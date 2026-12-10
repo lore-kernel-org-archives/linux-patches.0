@@ -1,54 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916597;
-	b=XHlapqMg90QS8zbntfzWZ2sYn4FBdF2pGAD0E8oC9KHh4vfY/ETO94KfNYHRhx6U1GLY
-	 SNcE/z3s7NkPaBRoZfZM7ykluwZUUZzF/rUNT3Rd+McJwU2k7EPXeFhdHVBcX1RLFTFSP
-	 ruS3swD8/5lXbsoGMCpyH4ZWrw11B+T3oj/v7xLJDe4TwokgaKLVPYPA2GNjeZvk0Md+f
-	 w8gfVKBUgsn34YGAeCMG5laUzcbm+kBWQQ4p7S/g5zR7w75coqEcgMeL5XsPCl/ilhAAb
-	 JBV80dR0kbPElE9pcFrx8un/nvEVjZg1ePAwFFVDD4Jjqdo53E52PquB8TyMJdMiouA==
+	t=1796916600;
+	b=PT71MSCYIVQ6X3ZKWVpICJKFNOsPqQqSz17BTRtFpEp67nk+eajYyXLHYeGcHmfWaX72
+	 hkqNIgeHH/Y9NI4DWta98yp1zS2koN0YneeQ7xLISw1aIF2uAoTPdh0YqN9cBCLZ+u5eo
+	 8FGez847YbRmqBxehBfxCZm74qCwLsbkv9FkKVmgZR7A5hTOC9zrgQMgrzjge/s6H96R8
+	 yc3fUPS4PxIG2PnhcO1d4TtpjGtHSpKUXQoM/+wZSO9f55hgxcsEBT2dPaxo8N9VCTN3H
+	 hjD1MxHyAVJbPvUBhvrfrc57pnDS/gVGevglfptLfnOuDn9uN/C0Eincl0zmsSVlApg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yeT+64G2i8Qy2oDPe2kTDz/r2Qo3uSxDGgoy3Ydisw0=;
-	b=lgkxxRMp3A6r+RcUt6WwHcPVWLj9VrqNO+T0VPPE4iQIznBqWEp82/hfAxOeTcAYqwjV
-	 3SodvwjPfedoQSk5evq2BZ9B2Y73gpaV4NvlaGdrG1FQCuarAE3d0dFLTER1cTe+kc5gv
-	 G4hFLwHbwxThVeVkTK7c6KCz2OALIwD1suNMxAv8UWMl5Yu+VvO6/ktqAL5lyw0fZCEkt
-	 Zr2quoZDxuHH6QttDo1a8Xw/nPVYd4Bze7WojiUh47m60QKr00Wxm8ntNij+HSkcdhNQf
-	 /A8xxEnqv+bXoLSENVcR0VMrAYZqwZfKvwVorTbIW2vkJgwlS4komRPOWIAw9fqI0Cw==
+	bh=9Aobn4JEdRbV4pV2KJG0EoXTIeYoJe2delxRQiwLIUc=;
+	b=pna/c1cGfRjalGdvbVeA5hLgN7Zw3/gwO81SnJvdqd1jIntt75M3MNiHDSdzYBYuBebs
+	 tE7xY7kRUNcAnhK1q8zJSzdUlNE7B9s7Y1sayEc1WwkQMndE3fajhSHMpIM5PKlN05i3v
+	 hUAVjuXBSDTRGZ+GT8sAe7ZAPLWjR9R571rUleO5KIdgvT3Wql5f/1vIVxg1Y0pqOKU8s
+	 NhOJmw1ySjWbQRJ30Gm5VqqTNwcigRRBZjP8+XwmrE3hvA8ynpF6aKNCCtrQmtZQyU8ku
+	 i+L8Q1yrYYZt9V5XLIBx8XbWXvwEeXaqfgi8XUPE4uAJP+kpoSGMWBQbG3zpFLecFHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ieVW0gE6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TS3a7fj1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B80F2606A325;
-	Thu, 10 Dec 2026 15:29:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48533606A33C;
+	Thu, 10 Dec 2026 15:30:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ieVW0gE6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA53D1F00A13;
-	Thu, 10 Dec 2026 15:29:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TS3a7fj1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D221F0092B;
+	Thu, 10 Dec 2026 15:29:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916597;
-	bh=yeT+64G2i8Qy2oDPe2kTDz/r2Qo3uSxDGgoy3Ydisw0=;
+	s=korg; t=1796916600;
+	bh=9Aobn4JEdRbV4pV2KJG0EoXTIeYoJe2delxRQiwLIUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ieVW0gE66oUIgMb2ORKB/1LLS5x2CHyoVLs77EfDAmr78Aw2Uy2PbSPYieEwm5Woc
-	 gatHPRYBBfQrpnRtTUK+g2thnpJ3HCkcm6Z1/H44bQILZV2ZdgAteUjZwP3opVS0CI
-	 SNIrbie/M+V5qri+p045E49P80kvul2GXKIvCAxc=
+	b=TS3a7fj1NyWhkt/00ZiEcBzfY08sMX7JoP/zpxf7su/ag7cCn7p1HmZ+WKyEvC/Rj
+	 abzFjMSXQO58OcHFodiDxZaJoHVuR0B6b+EOGHn7iW5/uemeFX2t/NHjkcNB2aFiuz
+	 bazLWwcs0j35PjVNC1kLu1qEh4ro84pbeyDWr+a4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qiang Han <qiangh@amd.com>,
-	Philip Yang <Philip.Yang@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 395/502] drm/amdkfd: wait for the queue quiesce in concurrent SVM evictions
-Date: Thu, 10 Dec 2026 14:39:03 +0100
-Message-ID: <20261210134033.629225870@linuxfoundation.org>
+Subject: [PATCH 6.6 431/502] Revert "ACPI: scan: Stop calling acpi_bus_init_power() early"
+Date: Thu, 10 Dec 2026 14:39:39 +0100
+Message-ID: <20261210134034.583145633@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,125 +66,204 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qiang Han <qiangh@amd.com>
+This reverts commit a46fa5192a934020ae7c1cf321bc13a29bda65e9.
 
-[ Upstream commit 8c417209754a9d2cd8dc1e78c0dfadefd0ad0e82 ]
-
-With XNACK off, svm_range_evict() leaves the GPU page tables in place
-and relies on the process's queues being stopped before the MMU
-notifier returns.
-
-Only the first eviction (evicted_ranges == 1) calls
-kgd2kfd_quiesce_mm(). The quiesce preempts every GPU the process has
-opened and takes milliseconds. Any other range invalidated in the
-meantime sees evicted_ranges > 1 and returns at once. The core mm then
-frees, migrates or reuses the page while the queues still run, and an
-in-flight SDMA or blit copy accesses it through the old GPU PTE. The
-result is silent corruption of the copy, or of whatever process now
-owns the page.
-
-Hold a new svms->evict_lock across the first evictor's quiesce, so that
-concurrent evictions return only after the queues have stopped. This is
-the scheme amdgpu_amdkfd_evict_userptr() uses with
-process_info->notifier_lock. evict_lock nests inside prange->lock and
-is taken nowhere else. Under it, the quiesce path takes the dqm lock,
-which is already used in MMU notifiers (memalloc_noreclaim).
-
-One way to reach this: a pageable hipMemcpy() larger than 1 MiB. ROCclr
-pins the buffer with hsa_amd_memory_lock(), libhsakmt registers it as
-a KFD SVM range, and host memory pressure (reclaim, compaction,
-allocator purge) invalidates the range.
-
-Fixes: 8a7c184a16d7 ("drm/amdkfd: svm range eviction and restore")
-Signed-off-by: Qiang Han <qiangh@amd.com>
-Signed-off-by: Philip Yang <Philip.Yang@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit d443bd2512c04a5d34c4473ce9ce2f2a6f7bf8f5)
-Cc: stable@vger.kernel.org
-[ sashal: Retained schedule_delayed_work() in place of the upstream queue_delayed_work(system_freezable_wq, ...) call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h |  2 ++
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c  | 35 ++++++++++++++++++---------
- 2 files changed, 25 insertions(+), 12 deletions(-)
+ drivers/acpi/device_pm.c | 62 ++++++++--------------------------------
+ drivers/acpi/scan.c      | 40 +++++++++-----------------
+ 2 files changed, 26 insertions(+), 76 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index b2683275ed017..4241446f84b5e 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -866,6 +866,8 @@ struct svm_range_list {
- 	struct list_head		deferred_range_list;
- 	struct list_head                criu_svm_metadata_list;
- 	spinlock_t			deferred_list_lock;
-+	/* serializes XNACK-off evictions with the queue quiesce */
-+	struct mutex			evict_lock;
- 	atomic_t			evicted_ranges;
- 	atomic_t			drain_pagefaults;
- 	struct delayed_work		restore_work;
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-index cd248f6e29c63..7144704769f49 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
-@@ -1980,21 +1980,30 @@ svm_range_evict(struct svm_range *prange, struct mm_struct *mm,
- 		if (prange->start <= last && prange->last >= start)
- 			atomic_inc(&prange->invalid);
+diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+index 368a495e6f5dc..cfc9700142959 100644
+--- a/drivers/acpi/device_pm.c
++++ b/drivers/acpi/device_pm.c
+@@ -23,8 +23,6 @@
+ #include "fan.h"
+ #include "internal.h"
  
-+		/* The MMU notifier must not return before the GPU has stopped
-+		 * accessing the invalidated pages. Only the first eviction stops
-+		 * the queues, which takes milliseconds (HWS preemption on every
-+		 * GPU of the process). Serialize all evictions of this process so
-+		 * that a concurrent invalidation of another range waits until
-+		 * that quiesce has completed instead of returning while queues
-+		 * still run on stale PTEs.
-+		 */
-+		mutex_lock(&svms->evict_lock);
- 		evicted_ranges = atomic_inc_return(&svms->evicted_ranges);
--		if (evicted_ranges != 1)
--			return r;
+-#define ACPI_D_STATE_INVALID	ACPI_D_STATE_COUNT
 -
--		pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
--			 prange->svms, prange->start, prange->last);
-+		if (evicted_ranges == 1) {
-+			pr_debug("evicting svms 0x%p range [0x%lx 0x%lx]\n",
-+				 prange->svms, prange->start, prange->last);
+ /**
+  * acpi_power_state_string - String representation of ACPI device power state.
+  * @state: ACPI device power state to return the string representation of.
+@@ -295,28 +293,24 @@ int acpi_bus_set_power(acpi_handle handle, int state)
+ }
+ EXPORT_SYMBOL(acpi_bus_set_power);
  
--		/* First eviction, stop the queues */
--		r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
--		if (r)
--			pr_debug("failed to quiesce KFD\n");
-+			/* First eviction, stop the queues */
-+			r = kgd2kfd_quiesce_mm(mm, KFD_QUEUE_EVICTION_TRIGGER_SVM);
-+			if (r)
-+				pr_debug("failed to quiesce KFD\n");
+-static int acpi_device_init_power(struct acpi_device *device)
++int acpi_bus_init_power(struct acpi_device *device)
+ {
+ 	int state;
+ 	int result;
  
--		pr_debug("schedule to restore svm %p ranges\n", svms);
--		schedule_delayed_work(&svms->restore_work,
--			msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
-+			pr_debug("schedule to restore svm %p ranges\n", svms);
-+			schedule_delayed_work(&svms->restore_work,
-+				msecs_to_jiffies(AMDGPU_SVM_RANGE_RESTORE_DELAY_MS));
-+		}
-+		mutex_unlock(&svms->evict_lock);
- 	} else {
- 		unsigned long s, l;
- 		uint32_t trigger;
-@@ -3229,6 +3238,7 @@ void svm_range_list_fini(struct kfd_process *p)
- 		svm_range_free(prange, true);
++	if (!device)
++		return -EINVAL;
++
++	device->power.state = ACPI_STATE_UNKNOWN;
++	if (!acpi_device_is_present(device)) {
++		device->flags.initialized = false;
++		return -ENXIO;
++	}
++
+ 	result = acpi_device_get_power(device, &state);
+ 	if (result)
+ 		return result;
+ 
+-	/*
+-	 * If the current power state of the device is D0 and it has a parent
+-	 * whose power state is not ignored, and the parent's power state
+-	 * initialization has failed, the parent's power state can be updated to
+-	 * D0 for consistency.
+-	 */
+-	if (!device->power.flags.ignore_parent && state == ACPI_STATE_D0) {
+-		struct acpi_device *parent = acpi_dev_parent(device);
+-
+-		if (parent && parent->power.state == ACPI_D_STATE_INVALID)
+-			parent->power.state = ACPI_STATE_D0;
+-	}
+-
+ 	if (state < ACPI_STATE_D3_COLD && device->power.flags.power_resources) {
+ 		/* Reference count the power resources. */
+ 		result = acpi_power_on_resources(device, state);
+@@ -346,36 +340,9 @@ static int acpi_device_init_power(struct acpi_device *device)
+ 		state = ACPI_STATE_D0;
+ 	}
+ 	device->power.state = state;
+-
+-	acpi_handle_debug(device->handle, "Initial power state: %s\n",
+-			  acpi_power_state_string(state));
+-
+ 	return 0;
+ }
+ 
+-int acpi_bus_init_power(struct acpi_device *device)
+-{
+-	int result;
+-
+-	if (device->power.state != ACPI_STATE_UNKNOWN)
+-		return 0;
+-
+-	/*
+-	 * The ACPI device power state can be only initialized once.  If this
+-	 * fails, ACPI power management will not be used for the device going
+-	 * forward.
+-	 */
+-	result = acpi_device_init_power(device);
+-	if (result) {
+-		device->flags.power_manageable = 0;
+-		device->power.state = ACPI_D_STATE_INVALID;
+-		acpi_handle_info(device->handle,
+-				 "Initial power state undetermined, ACPI PM disabled\n");
+-	}
+-
+-	return result;
+-}
+-
+ /**
+  * acpi_device_fix_up_power - Force device with missing _PSC into D0.
+  * @device: Device object whose power state is to be fixed up.
+@@ -497,13 +464,8 @@ static int acpi_power_up_if_adr_present(struct acpi_device *adev, void *not_used
+ 	if (!(adev->flags.power_manageable && adev->pnp.type.bus_address))
+ 		return 0;
+ 
+-	/*
+-	 * This is done during the PCI root initialization which occurs before
+-	 * acpi_bus_attach() is called for the device, so the ACPI power state
+-	 * of the device needs to be initialized here.
+-	 */
+-	if (acpi_bus_init_power(adev))
+-		return 0;
++	acpi_handle_debug(adev->handle, "Power state: %s\n",
++			  acpi_power_state_string(adev->power.state));
+ 
+ 	if (adev->power.state == ACPI_STATE_D3_COLD)
+ 		return acpi_device_set_power(adev, ACPI_STATE_D0);
+diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+index dabc4f985211c..99617596d7c37 100644
+--- a/drivers/acpi/scan.c
++++ b/drivers/acpi/scan.c
+@@ -17,7 +17,6 @@
+ #include <linux/kthread.h>
+ #include <linux/dmi.h>
+ #include <linux/dma-map-ops.h>
+-#include <linux/pci.h>
+ #include <linux/platform_data/x86/apple.h>
+ #include <linux/pgtable.h>
+ #include <linux/crc32.h>
+@@ -1155,7 +1154,8 @@ static void acpi_bus_get_power_flags(struct acpi_device *device)
+ 			device->power.states[ACPI_STATE_D3_COLD].flags.valid = 1;
  	}
  
-+	mutex_destroy(&p->svms.evict_lock);
- 	mutex_destroy(&p->svms.lock);
+-	device->power.state = ACPI_STATE_UNKNOWN;
++	if (acpi_bus_init_power(device))
++		device->flags.power_manageable = 0;
+ }
  
- 	pr_debug("pasid 0x%x svms 0x%p done\n", p->pasid, &p->svms);
-@@ -3241,6 +3251,7 @@ int svm_range_list_init(struct kfd_process *p)
+ static void acpi_bus_get_flags(struct acpi_device *device)
+@@ -2253,50 +2253,38 @@ static int acpi_scan_attach_handler(struct acpi_device *device)
+ static int acpi_bus_attach(struct acpi_device *device, void *first_pass)
+ {
+ 	bool skip = !first_pass && device->flags.visited;
+-	struct pci_dev *pci;
+ 	acpi_handle ejd;
+ 	int ret;
  
- 	svms->objects = RB_ROOT_CACHED;
- 	mutex_init(&svms->lock);
-+	mutex_init(&svms->evict_lock);
- 	INIT_LIST_HEAD(&svms->list);
- 	atomic_set(&svms->evicted_ranges, 0);
- 	atomic_set(&svms->drain_pagefaults, 0);
+ 	if (skip)
+ 		goto ok;
+ 
+-	device->flags.initialized = true;
+-
+ 	if (ACPI_SUCCESS(acpi_bus_get_ejd(device->handle, &ejd)))
+ 		register_dock_dependent_device(device, ejd);
+ 
+ 	acpi_bus_get_status(device);
+-	/*
+-	 * If the given ACPI device object has been already associated with a
+-	 * PCI device found on the bus, its status is effectively "present and
+-	 * enabled", and dependencies are not tracked for PCI devices, so it is
+-	 * not necessary or even useful to check the device's readiness in that
+-	 * case.
+-	 */
+-	pci = acpi_dev_get_pci_dev(device);
+-	if (pci) {
+-		acpi_handle_debug(device->handle, "PCI companion %s found\n",
+-				  pci_name(pci));
+-
+-		if (!acpi_device_is_present(device))
+-			pci_info(pci, FW_BUG "ACPI status differs from reality\n");
+-
+-		pci_dev_put(pci);
+-	} else if (!acpi_dev_ready_for_enumeration(device)) {
+-		/* The device is not ready (e.g. not present), so skip it. */
++	/* Skip devices that are not ready for enumeration (e.g. not present) */
++	if (!acpi_dev_ready_for_enumeration(device)) {
++		device->flags.initialized = false;
+ 		acpi_device_clear_enumerated(device);
++		device->flags.power_manageable = 0;
+ 		return 0;
+ 	}
+-
+ 	if (device->handler)
+ 		goto ok;
+ 
+ 	acpi_ec_register_opregions(device);
+ 
+-	acpi_bus_init_power(device);
++	if (!device->flags.initialized) {
++		device->flags.power_manageable =
++			device->power.states[ACPI_STATE_D0].flags.valid;
++		if (acpi_bus_init_power(device))
++			device->flags.power_manageable = 0;
+ 
+-	if (device->flags.visited)
++		device->flags.initialized = true;
++	} else if (device->flags.visited) {
+ 		goto ok;
++	}
+ 
+ 	ret = acpi_scan_attach_handler(device);
+ 	if (ret < 0)
 -- 
 2.53.0
 
