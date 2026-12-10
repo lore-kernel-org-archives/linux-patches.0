@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910759;
-	b=IEX06ZGcd8xMsJ5fKRMrpGoO50uj4/zj6DoHbQUQU+znwN0pV2Ju9n5UEUWVTGoTfKcI
-	 tmn2k3SvuMEtS3/3t58Hyszgfq7BSpIS5vUlP9UB+FjjZCsr0aWdsiMGlvTU+VjCip7eH
-	 IiQGyZzroZgM6amLkh0IVbgYd318IbGOuH07DfFHQNREeU8Bf7eTobxjT6YkqDZSYWcSk
-	 kTClu8K847TMgGJ1n4vK7cGSJVew+pZjMx/ZR6V4jap6YZW6jCr34RpCZ8DEKyxvr+aBg
-	 K7DXNODN6iSNyOh3Ayvo98qvmKnP/ZtjF2TJLkOAdeR+JNeZyn9JH9u/NqdV35c+NLw==
+	t=1796910762;
+	b=YgUCq3r/AjDS3FWgzDabBggJNbYWJ7t6cDeBaPP9G3PpbiXUqCONvIqWF7s9/KEWK/xp
+	 01JHlh2lbLgIV1KHEq6oeVFqZ6YLBi08XUH6s9tsiMSynB4JOcYEW3f5utWxR/aySoYLe
+	 jEdB46vYhn1hHRf0ptTxvzokZ5K3oFgZ4iZXCgiDXhIO66thYTsX19fCXPRR0ZJHgogip
+	 0e09KuMqPMsVlR/BCmEG3tJ8FHN1MKyV3YKeFdt2dCeULU++1a6/0RO0LBzw3zbKbJRP0
+	 /ujbe8KsvrOqzuF0oO40sifxt/Uk7n0VnqpwG9k/yJG9NBLEZOj+eWT/LbxJ5TK9/+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910762;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kObiapqxlo4FKYCpZCi+4PDmduGsClxebjqFQCT5jpk=;
-	b=5B4fDrIYxt56BKLdvYSZVXX1HgTNgqnX2pTSrLvDpL6zANQ48OpvghP0RAQHxMZ98ks5
-	 lvnLCMrSydveJt2dGtFAD5pMkRbR6XoEnWH59Pv5Q5l0dRUT4mwpOrtWku674XLc89vNZ
-	 WHu0szyF9LOPdK+ZfB2/iZVpFSc8hBiHVOJ19a9fvS238SeoB8+nybLJNvGeELoDXc2eL
-	 yvt9qQkyk3mEJUgRKBKdAzaz53QF+KEhrRCpNIvHQ54wRbFz8Dm9ww4DVyPIuXS3RC1Nv
-	 OqmRwe4/3+2H+hgaC3w8PENxeoPmjQQEAO/S4YDfGPXgykLCMm0OI7AeNyJuhbGKEsA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=t1fuCjGbtx94dTfKTuGc66kxbPDKIkY5mcugNUxSadU=;
+	b=W7QU4SQDPL9VLexgFAmiCgHd/Oi2KZwiLJP2UtTLCKWFiO2cL/v5TlFRlLJ+cAg/mIi+
+	 0RIo2p8kQFNhV6xMfqJUAGQ74mwNLLor4DAA4oXVuob7biE8JU3eeDWQdiwdBR9E2RIYU
+	 Ux3wmwBhbewY682etr40cV9MduyWpzCU9xi+wbFrVk5xH6CWXFA4DVs2uttOjKv/Rifxo
+	 IC8aGoUE5zgOcP3a1rWDyw//t4of3o5GXCXA0Yu8sAYexf1cLnow0/D7OghEXrjatlI5n
+	 Ci70LEcriR6jl9ShGx373R2ewFp2dCB1dfVYgoLiPjNiU4D3AXqnXvaUOk3925VHfDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CPn/YMf9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Aam82sxT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DC9B606A329;
-	Thu, 10 Dec 2026 13:52:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27346606A31A;
+	Thu, 10 Dec 2026 13:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CPn/YMf9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F7471F0092B;
-	Thu, 10 Dec 2026 13:52:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Aam82sxT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E9461F00936;
+	Thu, 10 Dec 2026 13:52:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910759;
-	bh=kObiapqxlo4FKYCpZCi+4PDmduGsClxebjqFQCT5jpk=;
+	s=korg; t=1796910761;
+	bh=t1fuCjGbtx94dTfKTuGc66kxbPDKIkY5mcugNUxSadU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CPn/YMf9IJE1pO7s2WSXimQfbM+6GIkJXl+/paLqAJTkY2ok4LeShpG/vKc9qQdAx
-	 k6ZNqINYjNwa/DKdvaiLoY5jo+A3oZRvD88cdcq4pZizYmRCfCvzpY8UZx2lnhbYLr
-	 XcIQcq1b30mOytceNvLp49RfEq9x4kd0ZAEkHv34=
+	b=Aam82sxTTzv/hS/YwAYsxMOwPc5++VcnR/Y27qZXKGOIjFzzBitIvNEN4l6Ir1AdG
+	 hmut6VIb3nh+6Ol0Cz+UP7CSld8aLPa5DvALAPfm2/7OqSg6tG8xyw02izBtibY6AU
+	 1UCkXtQZSZvYsabT6luNt7ZRwX/pn/H3cq1KNA4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 200/509] pinctrl: scmi: report an off setting as not set
-Date: Thu, 10 Dec 2026 14:35:47 +0100
-Message-ID: <20261210134028.671552509@linuxfoundation.org>
+Subject: [PATCH 7.3 227/509] pinctrl: qcom: hawi: mark egpio as a GPIO pin function
+Date: Thu, 10 Dec 2026 14:36:14 +0100
+Message-ID: <20261210134029.391069154@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -63,103 +62,45 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Clément Le Goffic <clegoffic@baylibre.com>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-[ Upstream commit f494a7b18275b8c90f0d6885644aaa89fb07573e ]
+[ Upstream commit f666ce3884316635cc2f7e371a62ec5167613626 ]
 
-A get of a setting that is on or off, the flags and the pulls, returned
-0 as a value, so every one of them showed as set on every pin. Return
--EINVAL when the platform answers 0, which is how pinconf reports a
-setting that is not active.
-The input, output and schmitt enables keep their value: 0 means disabled
-for them, and the pinctrl based GPIO driver reads the output enable to
-tell the direction of a line.
+The egpio function in the hawi driver is registered as a strict pin
+function. With strict pinmux, a pin muxed to egpio cannot then be
+requested as a GPIO.
 
-Fixes: eb524cb651b7 ("pinctrl: Implementation of the generic scmi-pinctrl driver")
-Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
-Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Use MSM_GPIO_PIN_FUNCTION() to tell the pinctrl core that this pin can
+be used as a GPIO.
+
+Fixes: 90700e10d2ad ("pinctrl: qcom: Add Hawi pinctrl driver")
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261126-qcom-pinctrl-egpio-v2-5-521fb057d3bd@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-scmi.c | 41 +++++++++++++++++++++++++++++-----
- 1 file changed, 35 insertions(+), 6 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-hawi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
-index c1debee917de1..5dcb6d882594f 100644
---- a/drivers/pinctrl/pinctrl-scmi.c
-+++ b/drivers/pinctrl/pinctrl-scmi.c
-@@ -270,13 +270,36 @@ static int pinctrl_scmi_map_pinconf_type(enum pin_config_param param,
- 	return 0;
- }
- 
--static u32 pinctrl_scmi_map_pinconf_arg_get(enum pin_config_param param,
--					    u32 value)
-+static bool pinctrl_scmi_pinconf_inactive_flag(enum pin_config_param param, u32 value)
- {
-+	if (value)
-+		return false;
-+
-+	switch (param) {
-+	case PIN_CONFIG_BIAS_BUS_HOLD:
-+	case PIN_CONFIG_BIAS_DISABLE:
-+	case PIN_CONFIG_BIAS_HIGH_IMPEDANCE:
-+	case PIN_CONFIG_BIAS_PULL_DOWN:
-+	case PIN_CONFIG_BIAS_PULL_PIN_DEFAULT:
-+	case PIN_CONFIG_BIAS_PULL_UP:
-+	case PIN_CONFIG_DRIVE_OPEN_DRAIN:
-+	case PIN_CONFIG_DRIVE_OPEN_SOURCE:
-+	case PIN_CONFIG_DRIVE_PUSH_PULL:
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
-+static int pinctrl_scmi_map_pinconf_arg_get(enum pin_config_param param, u32 *value)
-+{
-+	if (pinctrl_scmi_pinconf_inactive_flag(param, *value))
-+		return -EINVAL;
-+
- 	if (param == PIN_CONFIG_DRIVE_STRENGTH)
--		return value / MILLI;
-+		*value /= MILLI;
- 
--	return value;
-+	return 0;
- }
- 
- static int pinctrl_scmi_map_pinconf_type_get(enum pin_config_param param,
-@@ -331,7 +354,10 @@ static int pinctrl_scmi_pinconf_get(struct pinctrl_dev *pctldev,
- 	if (ret)
- 		return ret;
- 
--	config_value = pinctrl_scmi_map_pinconf_arg_get(config_type, config_value);
-+	ret = pinctrl_scmi_map_pinconf_arg_get(config_type, &config_value);
-+	if (ret)
-+		return ret;
-+
- 	*config = pinconf_to_config_packed(config_type, config_value);
- 
- 	return 0;
-@@ -489,7 +515,10 @@ static int pinctrl_scmi_pinconf_group_get(struct pinctrl_dev *pctldev,
- 	if (ret)
- 		return ret;
- 
--	config_value = pinctrl_scmi_map_pinconf_arg_get(config_type, config_value);
-+	ret = pinctrl_scmi_map_pinconf_arg_get(config_type, &config_value);
-+	if (ret)
-+		return ret;
-+
- 	*config = pinconf_to_config_packed(config_type, config_value);
- 
- 	return 0;
+diff --git a/drivers/pinctrl/qcom/pinctrl-hawi.c b/drivers/pinctrl/qcom/pinctrl-hawi.c
+index 3486a6d63d10e..6856ace6db1b2 100644
+--- a/drivers/pinctrl/qcom/pinctrl-hawi.c
++++ b/drivers/pinctrl/qcom/pinctrl-hawi.c
+@@ -1211,7 +1211,7 @@ static const struct pinfunction hawi_functions[] = {
+ 	MSM_PIN_FUNCTION(ddr_bist),
+ 	MSM_PIN_FUNCTION(ddr_pxi),
+ 	MSM_PIN_FUNCTION(dp_hot),
+-	MSM_PIN_FUNCTION(egpio),
++	MSM_GPIO_PIN_FUNCTION(egpio),
+ 	MSM_PIN_FUNCTION(gcc_gp),
+ 	MSM_PIN_FUNCTION(gnss_adc),
+ 	MSM_PIN_FUNCTION(host_rst),
 -- 
 2.53.0
 
