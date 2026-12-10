@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915978;
-	b=xQbs1ztXVuENjlnvW6GbkU5X5YoTBj7vi1TbBdilmMPOdJekRXbhEY32Zv3s1e3NvuNy
-	 XmQmuWLD309izjCmqLZV27he3DWoZ45mihPnDT0dgVmVYExzhdidiSmQ59iFL5pKJkNs+
-	 /9VmOqqgk7K3dBgJI5zgOWCXtXfCx1lE43/LbNzBlRSw1ict6/qr/7HgYCOJ5uufIWwmD
-	 6MILTFyLvjkX/VdEdO5y1RGz1g0GSsGre+xm97JzS412aXtSIfis8pn1UZGIHi8Gf95R1
-	 vx+qspsso1JwxhvfU5pNTxA+f+87SLEHymfksOh9hzZ/hRoVxTsV/e3dO3cOOtckPrA==
+	t=1796915980;
+	b=l851N455vblNE9mKdyfnokn5u1iLjq6lKK/4TAYqDkdM1Qf0Y6ZZi+wEb6QtBaNcuLIX
+	 0T7qovEQHDuhyToB45nexc3ahMG7UfMW4qPkS2fXYXvXHHG+sp9Yha+N4tjyMyQ1uG/1o
+	 kFvyCx/8FMvfrjwQwM0mOQS0xlPzhIBX3LD0EjAdQu1ERhNJayGbpci3LjVDQSg7rk/Hj
+	 SlOIfdl5dFYeetZeRAoOMHJuPqetIIotLWMmk4XcKyQd+GBX7Ui0IcAShxePY3LnCYTRZ
+	 hSmEWB9dObzf0CfBI9gs/Sj2GWTGcbczo3Dgi3VD6cE30AWr7tWvbqIihAIdXujiVpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kmsfcQcFFBMkthTMrqiwNzD6Om7V6hm5NxR8g8a74lg=;
-	b=pZjRA/xzNvCNr4mFfGadKseA0y/T+owLf+MOcQSYWmpAeaN8zvqQf+80yyxQOExaas7G
-	 wpPj1vakdWWO27eOb3J/Pw+du6B0pbS9yFge2TdD3CZMCywFPG/9w+N3kXpghVVW0Omjj
-	 Ivt8f2fMEtGDN95Qx9kYujbHAYhZRIHwXkgPzADSZHFEmcrPi9uiCRfLE2EeDA1HQOipy
-	 V1svZxcG7KirN1qH+L0uX6EibqoQ4NOwaNlUuMv5EqNyH1kCdrvf/Zlw0K4VFakbBGI0l
-	 Zo3a7yfRfMDUlqmJdsCnVh1nzU3+24YGVbOwSMLwpc7ePoOy9mMcmNXAOOcbSids+2Q==
+	bh=cQIwwjmzA8yjwFrHcZ0LaKdIl7C68SB91On0vclmmAE=;
+	b=DlCW2K2O0DGL1Yn82c4XW7dwLRq5f8STOqm0MzKq7Ihb8uNJ4EWGCLak2Cc3PCdaySCU
+	 IcC9CCNnSJBUTMSbuKdujICLrbHdS/ov3BCfDV04yrPlNnI2nreGhJghmmkC3tZo3OyJ2
+	 yJnj+fMwdh0RAf6I3+YLsr1mMtTnjZYVPV2YQrq9CgLBXMsTMTJM3Y3yOHfsoA1IBCZQs
+	 07EG3tjiKbr0xF+G+Ttn569ybf70keTA82olAw5VpwBWjr4Vgkal00WUCHMvBuOkdp8+5
+	 B8HZwyhp8XI7e8GJv/K9e3a+q3T5m11EQF3PdEsbZ2Eimb9oPzvPSE3WZojvDQ2sW3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=szrCf3z9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWi0uEQf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFCB606A330;
-	Thu, 10 Dec 2026 15:19:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6C0606A31A;
+	Thu, 10 Dec 2026 15:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=szrCf3z9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4966F1F00A07;
-	Thu, 10 Dec 2026 15:19:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWi0uEQf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F1BA1F0092B;
+	Thu, 10 Dec 2026 15:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915977;
-	bh=kmsfcQcFFBMkthTMrqiwNzD6Om7V6hm5NxR8g8a74lg=;
+	s=korg; t=1796915980;
+	bh=cQIwwjmzA8yjwFrHcZ0LaKdIl7C68SB91On0vclmmAE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=szrCf3z9a08H7YpuQoYsnsyEyJOCzWDvtG6zEPtoOV5+0WWjv0+qCSzgkElYTgsbv
-	 s31quE1h/nx/ub9AILDfx54I4kXh16pG+U4h4XPwQy4xBzvTc1ZFpwdvGZW17qI0vb
-	 JHYYfVyTvHo3R8qi6RwMmHtPlKV2oM/73HBZd4TQ=
+	b=zWi0uEQfDaSUodZqcT9JRkwVu0BnecACs+srTctLroqqU0Z8/LfZ9X4qRueyfEDGF
+	 h+fTAvFby8PTeCtID0OsgG4GdL7x6fzAIvn5QqFzeFwGLWB1eomV+ndbsFrQ2u938V
+	 hVmAsvffLuNeBLgzt51l0UnTyDE+uiZpTRKF8oA4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	syzbot+a2220efe757ca2a7358d@syzkaller.appspotmail.com,
+	Jiayi Zhang <zhangjiayi1014@gmail.com>,
+	Shuai Liu <847807867@qq.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 218/502] tipc: free the tunnel packets when failover tunnelling stops early
-Date: Thu, 10 Dec 2026 14:36:06 +0100
-Message-ID: <20261210134028.996378567@linuxfoundation.org>
+Subject: [PATCH 6.6 219/502] tap: do not take consumer_lock in tap_sock_destruct()
+Date: Thu, 10 Dec 2026 14:36:07 +0100
+Message-ID: <20261210134029.023429953@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,121 +70,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
 
-[ Upstream commit 1ad5ef488d42320cdec2cdaeef1ea4741c3207d6 ]
+[ Upstream commit b0d3ff0f5a22f6cbe8816815809b2ac6ceac00a1 ]
 
-tipc_link_tnl_prepare() returns from the middle of its tunnelling loop
-when a packet does not fit the tunnel link MTU and the peer lacks
-TIPC_TUNNEL_ENHANCED, when fragmenting such a packet fails, and when a
-tunnel packet cannot be allocated. The tunnel packets already built on
-the local tnlq are leaked, and for FAILOVER_MSG the receive side
-hand-over at the end of the function (drop_point, failover_reasm_skb,
-deferdq) is skipped.
+syzbot reported an inconsistent lock state for the consumer_lock of the
+ptr_ring of a tap queue:
 
-Purge tnlq on these paths and go on with the hand-over. The earlier
-return taken when the dummy tunnel packet can't be allocated leaks
-nothing but skips the same hand-over, so take the same exit there.
+  WARNING: inconsistent lock state
+  inconsistent {IN-SOFTIRQ-W} -> {SOFTIRQ-ON-W} usage.
+  (&r->consumer_lock#4){+.?.}-{3:3}, at: tap_sock_destruct+0x13b/0x330
+  {IN-SOFTIRQ-W} state was registered at:
+    ptr_ring_consume include/linux/ptr_ring.h:363 [inline]
+    ptr_ring_cleanup include/linux/ptr_ring.h:700 [inline]
+    tap_sock_destruct+0x13b/0x330 drivers/net/tap.c:444
+    __sk_destruct+0x85/0xb70 net/core/sock.c:2386
+    sock_wfree+0x254/0x7f0 net/core/sock.c:2754
+    [...]
+    llc_rcv+0x4d5/0xa70 net/llc/llc_input.c:112
+  Call Trace:
+    tap_sock_destruct+0x13b/0x330 drivers/net/tap.c:444
+    __sk_destruct+0x85/0xb70 net/core/sock.c:2386
+    tap_put_queue drivers/net/tap.c:179 [inline]
+    tap_release+0x2fc/0x450 drivers/net/tap.c:517
 
-Reproduced on net (af6737b90668) under QEMU with kmemleak, with two
-guests joined by two TIPC eth links: MTU 9000 (active) and MTU 1500
-(standby). The receiving guest runs the same kernel with
-TIPC_TUNNEL_ENHANCED removed from TIPC_NODE_CAPABILITIES, to stand in
-for a peer whose kernel predates that capability; the sending guest's
-kernel is unmodified. The sender blocks the MTU 9000 link in both
-directions with tc, sends three 100 byte messages and one 4000 byte
-message, and waits for the link to fail. Without this patch that logs
+tap_sock_destruct() drains the ring with ptr_ring_cleanup(), which takes
+consumer_lock with spin_lock(). The destructor runs in process context
+when tap_release() drops the last reference. It also runs in softirq
+context: skbs sent through the tap file are charged to the socket by
+sock_alloc_send_pskb(), so if some of them are still in flight when the
+file is closed, the socket is destroyed from sock_wfree() when the last
+one is freed, here by llc_rcv().
 
-  tipc: Link tunneling error, too large msg <0, 2>: 4040!
+All other users of the lock run in process context: tap_do_read(),
+tap_poll(), tap_peek_len() and vhost-net's vhost_net_buf_produce() take
+it with spin_lock(), tap_queue_resize() with spin_lock_bh().
 
-In four runs without this patch, kmemleak reported three skbs (six
-objects) allocated by tipc_link_tnl_prepare() in two, five leaks whose
-details were not captured in one, and nothing in one. From one of the
-two, run on a rebuild of the same commit with debug info enabled,
-decoded and trimmed:
+This cannot deadlock: a ring that is being destroyed has no other user,
+and lockdep complains because all tap rings share one lock class. When
+the destructor runs, the file and the device have dropped their
+references and the queue was unlinked from the device under RTNL.
+tap_handle_frame() can no longer reach it either: tap_put_queue() waits
+for an RCU grace period, and the dellink paths unregister the rx handler
+before tap_del_queues().
 
-  unreferenced object 0xff11000005117b80 (size 472):
-    backtrace (crc 539599dc):
-      __alloc_skb (net/core/skbuff.c:705 (discriminator 2))
-      tipc_buf_acquire (include/linux/skbuff.h:1441 net/tipc/msg.c:72)
-      tipc_link_tnl_prepare (net/tipc/link.c:2055)
-      __tipc_node_link_down (net/tipc/node.c:1053)
-      tipc_rcv (net/tipc/node.c:2008 net/tipc/node.c:2186)
-      tipc_l2_rcv_msg (net/tipc/bearer.c:721 (discriminator 1))
+So the destructor does not need the lock. Drain the ring with
+__ptr_ring_consume() and let ptr_ring_cleanup() only free the array.
+Making every user of the lock BH-safe instead would add work to the read
+path of tap and of vhost-net for a ring that nobody else can access.
 
-In one run with this patch the same test logs the warning and kmemleak
-reports nothing. With a 1000 byte message instead of the 4000 byte one,
-all four messages reach the receiver over the tunnel with and without
-this patch. The allocation failure paths and the skipped hand-over were
-found by reading the code and were not exercised. Apart from the
-receiver's capability change, no kernel changes, fault injection, debug
-code or delays were used. There are no TIPC selftests to run.
+Tested with lockdep and KASAN, using the syzbot config. The syzbot
+reproducer no longer triggers the report. I also wrote a test that
+closes a macvtap queue while frames are still unread in its ring and
+while frames it sent are held back by netem, so that the destructor
+runs in softirq. It triggers the same report on an unpatched kernel and
+runs clean with this patch. The tap selftest passes, and so does
+tools/virtio/vhost_net_test changed to use a macvtap queue as backend.
 
-Fixes: 2320bcdae628 ("tipc: fix changeover issues due to large packet")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261125155411.66090-1-astellman@stellman-greene.com
+Fixes: 362899b8725b ("macvtap: switch to use skb array")
+Reported-by: syzbot+a2220efe757ca2a7358d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=a2220efe757ca2a7358d
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Reviewed-by: Shuai Liu <847807867@qq.com>
+Tested-by: Shuai Liu <847807867@qq.com>
+Link: https://patch.msgid.link/20261126090306.3416278-1-zhangjiayi1014@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/link.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ drivers/net/tap.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/net/tipc/link.c b/net/tipc/link.c
-index 9bdb054eafaa4..12facdc7ed18a 100644
---- a/net/tipc/link.c
-+++ b/net/tipc/link.c
-@@ -2021,7 +2021,7 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
- 			      0, 0, TIPC_ERR_NO_PORT);
- 	if (!skb) {
- 		pr_warn("%sunable to create tunnel packet\n", link_co_err);
--		return;
-+		goto out;
- 	}
- 	__skb_queue_tail(&tnlq, skb);
- 	tipc_link_xmit(l, &tnlq, &tmpxq);
-@@ -2061,7 +2061,7 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
- 				if (rc) {
- 					pr_warn("%sunable to frag msg: rc %d\n",
- 						link_co_err, rc);
--					return;
-+					goto out;
- 				}
- 				pktcnt += skb_queue_len(&frags) - 1;
- 				pktcnt_need_update = true;
-@@ -2069,19 +2069,19 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
- 				continue;
- 			}
- 			/* Unluckily, peer doesn't have TIPC_TUNNEL_ENHANCED
--			 * => Just warn it and return!
-+			 * => Just warn it and stop tunnelling!
- 			 */
- 			pr_warn_ratelimited("%stoo large msg <%d, %d>: %d!\n",
- 					    link_co_err, msg_user(hdr),
- 					    msg_type(hdr), msg_size(hdr));
--			return;
-+			goto out;
- 		}
+diff --git a/drivers/net/tap.c b/drivers/net/tap.c
+index 44687d833f22c..4e884fe973881 100644
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -504,8 +504,12 @@ static void tap_sock_write_space(struct sock *sk)
+ static void tap_sock_destruct(struct sock *sk)
+ {
+ 	struct tap_queue *q = container_of(sk, struct tap_queue, sk);
++	struct sk_buff *skb;
  
- 		msg_set_size(&tnlhdr, pktlen + INT_H_SIZE);
- 		tnlskb = tipc_buf_acquire(pktlen + INT_H_SIZE, GFP_ATOMIC);
- 		if (!tnlskb) {
- 			pr_warn("%sunable to send packet\n", link_co_err);
--			return;
-+			goto out;
- 		}
- 		skb_copy_to_linear_data(tnlskb, &tnlhdr, INT_H_SIZE);
- 		skb_copy_to_linear_data_offset(tnlskb, INT_H_SIZE, hdr, pktlen);
-@@ -2099,6 +2099,9 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
- 		}
+-	ptr_ring_cleanup(&q->ring, __skb_array_destroy_skb);
++	/* The ring has no other user left: no need for consumer_lock. */
++	while ((skb = __ptr_ring_consume(&q->ring)))
++		kfree_skb(skb);
++	ptr_ring_cleanup(&q->ring, NULL);
+ }
  
- 	tipc_link_xmit(tnl, &tnlq, xmitq);
-+out:
-+	/* Empty unless tunnelling stopped early */
-+	__skb_queue_purge(&tnlq);
- 
- 	if (mtyp == FAILOVER_MSG) {
- 		tnl->drop_point = l->rcv_nxt;
+ static int tap_open(struct inode *inode, struct file *file)
 -- 
 2.53.0
 
