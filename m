@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917561;
-	b=TzyOqp4ssQ/CZHZhPoLpzcp8jCct6kPvvWxBx8d2q5uT7h+6pBitFGrtIqYOiAIPNC04
-	 7WEAUfDgKMt321XQfUoLVPIGxAPkPDl+pup3uFrLjnKN1THpLSm7BwXG9kqE2sLGNHAuG
-	 f3MWjYV/sNbjaLEJyPMADq0mYM1syLiR3MkeuZmcC1yc7qNaFU7gGNmv1Pkde6u5hsAec
-	 K2CUYEZxwsn9EBhW+SOmH1lMtt/xnOF2h2m1onZcpr08kSNGka/w6NWAN72AJ/o0b3Nhz
-	 8j2LWOdQU76MKTFaMm8shhPBvNgDy2ALJzSWYrGK5tp99phxu7AOFe+ZJJG2mgdyh9Q==
+	t=1796917564;
+	b=sq5EZ+RG68/T0/x+aCp1zSH5BYII4N5mdSZVvFBENkdCpaKzSTJdD2NhZy6pdWbMYAOS
+	 GLiSmik39wXPW3YpUDjA2aJIwQLPbovnyYdivXcEU4AqeZnK87Gu+ymaGBs8skct0KY9X
+	 vd1v+BZUVUDK8CZiv5k4bmGT6wvYDWtUxh8G6ZQyK/6iQ3odpIC/ZM4QO2jDiKO+pu3o1
+	 T7T1y8qKvboBbSU+4xbT5a59RfyYsSdEwGHVk58DzTRXdzjlUU6YKrKaNGDtgD+tYNYog
+	 MwYbk2p63REg4lozJb6IzN//ZXkT0zyCmkh0VYuVBRG/joI6FyiFXpwQnqibDeQxD5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917564;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2YPadF7dG+fiE0M7fOuYWNk0wB0bQfEuon0u0oMTSAE=;
-	b=vSNDpyErdAvuW9F2OdM5V/Ka4F/qwnFeIxLGCPpwr/mufflWVuAZTnFsFdvd57SJB/uH
-	 ETn71cZaa1EJwFOvPTfb3UsNRtZ9eJ7RKa+WRJcKusrVG3gXaJw3CvDMf1ejUZr7YuDmQ
-	 QtOgZiBjygOjjbIKrtwq6mo/Wasxwxvi106ahI5WrtiM9hFotaY0r0l4wYb9/UBGQGG+8
-	 e30fehg+mjFXTTtMOixaeaGS7LAmxbybNX+6E9Gw+QoqhUy+bU+eAjpwDrMnPS3ATYzIw
-	 uUrw6d3ousRXZh06OQSPnfxdgSnx/Z0yTDLQxRXlrQXwg7iRjw/7MOkN8qDxb+DaoGg==
+	bh=ZL+ncY8HlDCDoktfPbty2SmEAgiNNjOiLLsfVoYbyrE=;
+	b=y8scchx+Zx0NYrQRBtqzgeZshamo2f5B2gUYlBtEJJyzVuvGsjbsxEZrErmpokb2pkbv
+	 vp7/obrMYGzwmiZ35XDQC8UFP7JnOwQcK1jpfRqCtS8oaqOw9G/sU6LsKxRNphCmy4PoP
+	 nNMFMhDYQMGaCllOrq8SF05Gu9vPQTe2xB5MX+Rh6ofzENF72xYh3GhhjMLozxVumVfy5
+	 TLRc04SExnE0N/llPBJABAA394hoi5XBbenSylaqt4nbFwqOJHLmu+KCVgBoheoyq5ciy
+	 X/zz83wAmtOwYI51ofgtMldmj6ptgV1XfpHuC/8ewXl/WV1cg/xQ/N2Htp2u7novguQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HJXW2/nJ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Srn2RdY/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795C0606A32F;
-	Thu, 10 Dec 2026 15:46:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A837606A31D;
+	Thu, 10 Dec 2026 15:46:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HJXW2/nJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0371F0092B;
-	Thu, 10 Dec 2026 15:46:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Srn2RdY/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A0A1F0092B;
+	Thu, 10 Dec 2026 15:46:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917561;
-	bh=2YPadF7dG+fiE0M7fOuYWNk0wB0bQfEuon0u0oMTSAE=;
+	s=korg; t=1796917564;
+	bh=ZL+ncY8HlDCDoktfPbty2SmEAgiNNjOiLLsfVoYbyrE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HJXW2/nJPQUp0gI4u2MQ7cDGPU4VhqeZH3kY2OmPlQJ47SEaPYnvYClReOwz4qNyQ
-	 JMM6AMGSkx6dEPXBw+uOKwDfiNJEguRABfGb0Uo5Bztg5gjTJJDEF1KfDfjsqFd7Tj
-	 aNZf/+9ISE9VwwTTijRzgMdDevid6+cIs4Jn2VTk=
+	b=Srn2RdY/0pst79Ict4wk7iRX2437UEO19C16NfHfBojZYXX+EkgXsB3lrSUBORdOf
+	 jRro4Y/xY1V8/CnMDnXIKpmA+3sHiZeIWf60cAnWLUXWXkvv5ip66eRY4VbAuiZVLp
+	 X6p7nmNhe6ndOJ3/+kxGNdQhBdrzRm7aPbFZpOFA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Jason Zhang <jdz@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 235/443] ASoC: rockchip_spdif: select REGMAP_MMIO
-Date: Thu, 10 Dec 2026 14:37:18 +0100
-Message-ID: <20261210134026.382689948@linuxfoundation.org>
+Subject: [PATCH 6.1 236/443] ipv6: Flush rt->from in rt6_uncached_list_flush_dev().
+Date: Thu, 10 Dec 2026 14:37:19 +0100
+Message-ID: <20261210134026.407977239@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,53 +70,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jude Gyimah <jude.gyimah87@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 67a7e2073909e948c3cbd86c28d17e86c2958dd6 ]
+[ Upstream commit a0fe1a3f390a75152c7395fdf63fc39da77d7838 ]
 
-rockchip_spdif calls __devm_regmap_init_mmio_clk, which
-drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
+When a device is unregistered, rt6_uncached_list_flush_dev()
+iterates over uncached routes and switches the dying dev
+with blackhole_netdev.
 
-  rockchip_spdif.c:(.text+0xf67): undefined reference to
-    `__devm_regmap_init_mmio_clk'
+However, rt->from could be cached via sk->sk_rx_dst and
+hold the device reference.
 
-The driver can be built into vmlinux while REGMAP_MMIO is a module, in
-which case the symbol is not there at link time.
+Then, unregister_netdevice() gets stuck with the splat
+below. [0]
 
-Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
-only ever enabled by a select, so a depends on would leave
-SND_SOC_ROCKCHIP_SPDIF unselectable.
+Let's release rt->from in rt6_uncached_list_flush_dev().
 
-Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_SPDIF=y and
-CONFIG_REGMAP_MMIO=m.
+Note that ip6_rt_copy_init() could set rt->from even if
+in6_dev_get() returns NULL (e.g. mtu < IPV6_MIN_MTU is
+set concurrently).
 
-Found with kreach, a static check that compares what Kconfig allows
-against the symbols the compiled objects actually reference.
+Also, rt->from->nh could be replaced with another device
+than rt_dev and rt_idev->dev, and in such a case,
+nexthop_flush_dev() sets fib6_destroying before
+rt6_uncached_list_flush_dev().
 
-Fixes: f874b80e1571 ("ASoC: rockchip: Add rockchip SPDIF transceiver driver")
-Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
-Link: https://patch.msgid.link/20261103132537.3717496-6-jude.gyimah87@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+[0]:
+unregister_netdevice: waiting for dummy2 to become free. Usage count = 2
+ref_tracker: netdev@000000006fb9da8c has 1/1 users at
+     netdev_get_by_index+0x14c/0x170
+     fib6_nh_init+0x1ae/0x1950
+     ip6_route_info_create_nh+0x15d/0x780
+     ip6_route_add+0x55/0x150
+     inet6_rtm_newroute+0x15d/0x1360
+     rtnetlink_rcv_msg+0x606/0x710
+     netlink_rcv_skb+0x14f/0x2f0
+     netlink_unicast+0x71b/0x940
+     netlink_sendmsg+0x595/0x840
+     __sock_sendmsg+0x119/0x150
+     ____sys_sendmsg+0x3e9/0x5c0
+     ___sys_sendmsg+0x157/0x1a0
+     __x64_sys_sendmsg+0x119/0x170
+     do_syscall_64+0x109/0x330
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-[ sashal: Context-only conflict: kept the existing depends on HAVE_CLK && SND_SOC_ROCKCHIP line in the SPDIF Kconfig block and added select REGMAP_MMIO after it. ]
+Fixes: 93531c674315 ("net/ipv6: separate handling of FIB entries from dst based routes")
+Reported-by: Jason Zhang <jdz@google.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261101064418.2055158-3-kuniyu@google.com
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+
+[ sashal: Adapted to the older uncached list: this tree uses rt6i_uncached and a handled flag, so release_fib is set alongside it. ]
 
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/rockchip/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ net/ipv6/route.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
-index 7fc4984908c4b..e98fe06f4731f 100644
---- a/sound/soc/rockchip/Kconfig
-+++ b/sound/soc/rockchip/Kconfig
-@@ -43,6 +43,7 @@ config SND_SOC_ROCKCHIP_PDM
- config SND_SOC_ROCKCHIP_SPDIF
- 	tristate "Rockchip SPDIF Device Driver"
- 	depends on HAVE_CLK && SND_SOC_ROCKCHIP
-+	select REGMAP_MMIO
- 	select SND_SOC_GENERIC_DMAENGINE_PCM
- 	help
- 	  Say Y or M if you want to add support for SPDIF driver for
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 7fc91454ae1f7..6ab91775ca26e 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -173,12 +173,20 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
+ 		list_for_each_entry_safe(rt, safe, &ul->head, rt6i_uncached) {
+ 			struct inet6_dev *rt_idev = rt->rt6i_idev;
+ 			struct net_device *rt_dev = rt->dst.dev;
++			struct fib6_info *from;
++			bool release_fib;
+ 			bool handled = false;
+ 
++			rcu_read_lock();
++			from = rcu_dereference(rt->from);
++			release_fib = from && from->fib6_destroying;
++			rcu_read_unlock();
++
+ 			if (rt_idev && rt_idev->dev == dev) {
+ 				rt->rt6i_idev = in6_dev_get(blackhole_netdev);
+ 				in6_dev_put(rt_idev);
+ 				handled = true;
++				release_fib = true;
+ 			}
+ 
+ 			if (rt_dev == dev) {
+@@ -187,7 +195,14 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
+ 						   &rt->dst.dev_tracker,
+ 						   GFP_ATOMIC);
+ 				handled = true;
++				release_fib = true;
+ 			}
++
++			if (release_fib) {
++				from = unrcu_pointer(xchg(&rt->from, NULL));
++				fib6_info_release(from);
++			}
++
+ 			if (handled)
+ 				list_move(&rt->rt6i_uncached,
+ 					  &ul->quarantine);
 -- 
 2.53.0
 
