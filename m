@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915311;
-	b=w9+Qr3m2BAlCmSVx6wWRFTK2GeAwQkCGmuVchoCCYZxNsi5qyy2Yram64d3ixTMIiwBE
-	 U2vjULUdHuwXQZhTddLv852IiFgC319Uac1okjaH+CChe7l78ooqAlK8vpzCOXYuG+KKa
-	 Y0KnONT5k98zrki4R0AHAazoKvpLx77+w+P3AZelWMd27aODbDqJteLLZcwI8HfqVoWqZ
-	 f7vZbn5m8XUp5fpCDVgj2Z6kmegofUAGpKIhv6yjU8VQpbZR04wlVZxSVNJbcDJkgWIWm
-	 7dz9XRL8IHAvrhrZy8NMuYVcdfKt2iozOiMWbfGeHFETCFRrksLiArqys5X7v31yL3Q==
+	t=1796915313;
+	b=hppks+S+KunqmotKxa8gRMs/cz/scppGx8DeRDH+Zo5GUeCB8Md+YvjgB32mNVZktw3W
+	 6mc0w7sgyfkC4VOyj1HNdo6t+pmSjx2tQ5lIJ5XDma+WEpRjSzHaOYvOXxwdDaQU2TQee
+	 KAeOdPE3SBWcLLiKGRDrKwi5S7rczpAp4K6BFx+hGmSIZL7G5C+6HY+iLQYBZ/+OVF0ni
+	 9Vu8GO5U4o64rHUsS0bqt0GwnrjVMhV0h2ML4Jx8oNVhYDg+9edIdtEIa3J8upb0fKS21
+	 NEFolMDiQxvlQFeHKNPWjycguNtkuRuV/6XsOxr15FMwoh5HXmk69JusscA6mBKPkbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ymOlpyJ7cm17Adm8S3eyoa7cDdzPORvkxYjm9JadBxg=;
-	b=aUEx24VsojTC3b4r0JT2KCclL4a7FMLFXxttmr9HzdS9MtSmKkMxO0qlqvFdlud4wasp
-	 CUqoPbL0emAFzFgGH/4KhmYZqh4NV1E6wqBj19OBONIrSciJ/ffXYArxCmQkOCdmnme9y
-	 tflYLdUFVZuh1Y39ZLviEhqcT3cdezxSIrnG8EZfiM50oHx/ElS1OoRsIFGEnAWWsq1w8
-	 Bl8CS7+is3oLPN/aNPU8A1jiSNq31NNBOWmg15ax5sG99K7jtiEZ6Q0+JqSYSy3ZM4SjM
-	 FaRhvJYUz3wVwMSzEzmhzwUJBbMG8S5Qf++90OXHuTIbCQaeVaT05KFmdXQ0iq2pHCA==
+	bh=pksMDUwZQZxFeRLcm+8UoujMP2rYCUl9MpuuXSS/CzA=;
+	b=GiNh15Q74c6uBpeAAca6glBCQafmXZoLmS8nzOm3TU3FdkcKTREOSP6qCr384NV4x0X4
+	 zmlfx0BLhab0voozJIMCuG7WVO4h6XjxBnX3QQaRPBl9uHvNs880xftMIugkGV6DVeHER
+	 R4w0H5/BBMzsOObxIR7ey7t+1IhDWVTPanAny7JACUbXKWMxbok2e0vN30Tj8nRKti6uC
+	 6KpEAYMC9TV0RcXKWywEM8SaYP9ltRQOHZw2of4Muj+Fr+6xcOQ5gu9rnd+D/M2JWEEAg
+	 8DRnUN7g+xqxnN0vnKM1d0LO8UwmhlFv4QaRHFpCsnL4vvG9h1oTPpWQV9pyczE2Agw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H4VlE6zK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYpshFm2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65105606A31A;
-	Thu, 10 Dec 2026 15:08:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD259606A31A;
+	Thu, 10 Dec 2026 15:08:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H4VlE6zK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565B11F0092B;
-	Thu, 10 Dec 2026 15:08:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYpshFm2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7BD1F0092B;
+	Thu, 10 Dec 2026 15:08:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915310;
-	bh=ymOlpyJ7cm17Adm8S3eyoa7cDdzPORvkxYjm9JadBxg=;
+	s=korg; t=1796915313;
+	bh=pksMDUwZQZxFeRLcm+8UoujMP2rYCUl9MpuuXSS/CzA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H4VlE6zKF2hQBOViooBOmuTieKBAjF5gc5w9Ae6w3q3bZ3Cy/OD8RcaRuRVUaKWrP
-	 TM1dAEGDKQ0BSvRsMy65h4HoBvvmFwlZiUCwx8OFDLPs7dV3D/9PS8coWlmFhj3qJw
-	 evjNAEqEM9gKopRa1mAcJccGm3WVgM6FrgX8sMzg=
+	b=qYpshFm2lx1hC4iACFggTLvmHwAnxRUofqgIZXJXIiqexiXj+dgWMO6XIiAS2UqJD
+	 rll1lp44Ol6GVAWyFs1XZ9tu+GDAwfLLSSeSjL63SwIU2a7vJqO/oMlgTUxV/iQcPm
+	 RGebHTujkEW8dIeTwlmT/0HHvYzYObxsExOwjL48=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable@kernel.org,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Subject: [PATCH 6.12 578/592] usb: dwc2: fix fifo reinit in dwc2_hsotg_core_init_disconnected
-Date: Thu, 10 Dec 2026 14:40:49 +0100
-Message-ID: <20261210134046.781567016@linuxfoundation.org>
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Subject: [PATCH 6.12 579/592] usb: dwc2: wa for isoc packet tx fifo flush at periodic frame boundary
+Date: Thu, 10 Dec 2026 14:40:50 +0100
+Message-ID: <20261210134046.805968181@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,51 +70,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
 
-commit 3424a1e60694124595926538bf04a4e127671538 upstream.
+commit 8f89357faa07f99e1b5a9e5a0a92357e29c3e6f1 upstream.
 
-Currently, the fifo gets re-init, with a running DMA, e.g. when
-using_desc_dma():
-- dwc2_hsotg_init_fifo -> Flushes the FIFO, DMA may run in parallel
-- DCFG_DESCDMA_EN gets cleared (e.g. disables dma desc)
-- then DCFG_DESCDMA_EN gets set back again.
+If an isochronous packet is still being transmitted, when the end of
+periodic frame interval elapses, using dma desc on dwc2 controller,
+the device wrongly flushes the pending packets from the tx fifo.
+This can lead to a huge packet is sent on the bus, leading to the host
+finally reset the bus, and re-enumerate it.
 
-So move the dwc2_hsotg_init_fifo() call after DCFG_DESCDMA_EN gets
-cleared e.g. DCFG write. Then the FIFO can be flushed safely, before
-DCFG_DESCDMA_EN is set back on.
+Workaround it by tuning the periodic frame interval limit from 80% to 95%,
+on the affected cores (2.70a to 4.00a). It makes the issue very unlikely
+to occur.
 
-A BNA interrupt may happen on EP0, before this change. When it happens
-we can't recover to a working device.
-
-Fixes: a5c18f113150 ("usb: dwc2: gadget: Enable descriptor DMA mode")
+Fixes: 540ccba08599 ("usb: dwc2: gadget: Start and complete DDMA isoc transfers")
 Cc: stable@kernel.org
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
 Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
-Link: https://patch.msgid.link/20261104-dwc2-fifo-fixes-v2-v2-1-2bb13820f662@foss.st.com
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20261104-dwc2-fifo-fixes-v2-v2-2-2bb13820f662@foss.st.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc2/gadget.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/dwc2/core.h   |    1 +
+ drivers/usb/dwc2/gadget.c |   15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
 
+--- a/drivers/usb/dwc2/core.h
++++ b/drivers/usb/dwc2/core.h
+@@ -1105,6 +1105,7 @@ struct dwc2_hsotg {
+ 
+ 	/* DWC OTG HW Release versions */
+ #define DWC2_CORE_REV_4_30a	0x4f54430a
++#define DWC2_CORE_REV_2_70a	0x4f54270a
+ #define DWC2_CORE_REV_2_71a	0x4f54271a
+ #define DWC2_CORE_REV_2_72a     0x4f54272a
+ #define DWC2_CORE_REV_2_80a	0x4f54280a
 --- a/drivers/usb/dwc2/gadget.c
 +++ b/drivers/usb/dwc2/gadget.c
-@@ -3422,8 +3422,6 @@ void dwc2_hsotg_core_init_disconnected(s
+@@ -3447,6 +3447,21 @@ void dwc2_hsotg_core_init_disconnected(s
+ 	if (hsotg->params.ipg_isoc_en)
+ 		dcfg |= DCFG_IPG_ISOC_SUPPORDED;
  
- 	dwc2_phy_init(hsotg, true);
- 
--	dwc2_hsotg_init_fifo(hsotg);
--
- 	if (!is_usb_reset) {
- 		dwc2_set_bit(hsotg, DCTL, DCTL_SFTDISCON);
- 		if (hsotg->params.eusb2_disc)
-@@ -3451,6 +3449,8 @@ void dwc2_hsotg_core_init_disconnected(s
- 
++	/*
++	 * WA for Device Flushes Ongoing ISOC IN Packet at End-of-Periodic-Frame Boundary.
++	 * Once passed the end of periodic frame, and the controller is transmitting an
++	 * ISOC IN packet, the device flushes the transmit FIFO. Tune periodic frame
++	 * interval to 95% instead of 80% to avoid it.
++	 */
++	if (using_desc_dma(hsotg) &&
++	    ((hsotg->hw_params.snpsid >= DWC2_CORE_REV_2_70a &&
++	      hsotg->hw_params.snpsid <= DWC2_CORE_REV_4_00a) ||
++	     hsotg->hw_params.snpsid == DWC2_FS_IOT_REV_1_00a ||
++	     hsotg->hw_params.snpsid == DWC2_HS_IOT_REV_1_00a)) {
++		dcfg &= ~DCFG_PERFRINT_MASK;
++		dcfg |= DCFG_PERFRINT(DCFG_PERFRINT_LIMIT);
++	}
++
  	dwc2_writel(hsotg, dcfg,  DCFG);
  
-+	dwc2_hsotg_init_fifo(hsotg);
-+
- 	/* Clear any pending OTG interrupts */
- 	dwc2_writel(hsotg, 0xffffffff, GOTGINT);
- 
+ 	dwc2_hsotg_init_fifo(hsotg);
 
 
