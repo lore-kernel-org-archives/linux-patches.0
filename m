@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915666;
-	b=IQ6PjHUJW907RsAZEsoa9bBwD+Uiauvl6SbZwfjcVT2rTfMC6301aXb1MPT8xiKun1gq
-	 /ldgYjvuT72TtWI7wXl+2kTTHxCRVX4/mR3R4+Z1bi52ZitjljW/E8uoA7q6HwWZCehD5
-	 +EcaysU3JQO4WDn6DfIF7psXvgrO4z6aIzIdSntcDpbjKdGmRy/j+7cp9RCHuESBvXmkx
-	 M/1tXMxagJYpTzZHxemLFET2QJOFg93yHaXt2K6hmqkJkPonkk+qTSCY4h+ub3OfeFqcp
-	 uThKAWDTuchhDpY7pf7maNFxM53fUDjB+i0Plq2oz/TtfN9hDGbq5aIKr5KNNv17IDQ==
+	t=1796915669;
+	b=mOhDACc13Mgg6anOs2kH0hQxNFsSyKs1RkTk5soVMF8/OEmTh6SE1jFXup3lXot/Ogqj
+	 HXnM1GJ4D+epumVSwUBT4oS4t3WXm5C72I60u2wNEauTomve8JAnM1gJjoeAdnlgn/hVt
+	 l+NT2GoQzmTdzHrxuF/dxzXBA5QxRL90xAihoBN/icpfeiWCgmKewxUBn++oLK+7PQB4S
+	 q8DY8VW93frK0cT5tJbKKXEebjr+HU0ucGvWWuG4+4xjEVQKM9uKj68ANG52lg5Y2RO37
+	 wycRUxNeq+KGr21jPALxhDwR7ta9z74nq/8EuViMDbaZriKjrjbF/8FLQ9yqVCjAfZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915669;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w6OyYT/Pa4OrDeORsZeqvn73TgG3MednxsS4Mzy98Mw=;
-	b=e9ULniOkZkakN2+UoCh3tQr2TTAJnDh2BmRStTSRMNZpRUKQ8YUjKm1Dyo0BR84wR7OT
-	 tkrYN/OCS6zLVpE9lUqi11f9qN70nwTF96Tqjg6VrGtq+FBs+WGR9M8D6me74Qtw1XD5k
-	 NvbCyl/r290ntCM6WAQVQJHE2O649lz37QcwLrabLUKKDx4+aKUIBp9BzVHB62IAlGhpW
-	 wYiD9yIrwIR28C0KBwSOXdkB1S9ye2739QzIVsDVpNlurKwPCuhLqEixHIJ9Ih1RKg/Gq
-	 RyEvDO+Mzr33kX2lWyPG4udEKjDyN0YW72ocjEk2i7d5e/6eJLL8AW7zZn0Dw2tS8+w==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CXKAOGrCkfVPATrS88LEHWo/NN/XdaasvsEZSEbz9Fo=;
+	b=qd7EmQW2IjF76i6+342mTWycRkcfKN8CwpvCxuzBnC02tKu1naYfFuxyVyfZsOmUKQV/
+	 hrzLGp3RE4TcZ5sh9QBlc60SxxMXcINoE4vxY7z75YfxgeXip4Nm1mxfrdojJP8bB4a//
+	 c7x/szVIegJ4N2ofwVClMdHnPvHcxrmjWGQBvuNXOceEt3QGN4zQp7flEELiV5YjiDyrN
+	 pK89f8Oehx3tmz59WUkI3UYyZfpliFkUtcS6RzY4Sgc/JYb7aIqGweZOAikwrlDnNrtIs
+	 U7f6BdHjbJX88Dl1iWPu/kZFwKK4+RP9bBak4W1JbeZA9Qn2pnZP1N8fTbqHIxTXaDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIjoJZY1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yizpOahs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E65606A31A;
-	Thu, 10 Dec 2026 15:14:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFA4606A330;
+	Thu, 10 Dec 2026 15:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIjoJZY1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0CB81F00936;
-	Thu, 10 Dec 2026 15:14:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yizpOahs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1C91F00936;
+	Thu, 10 Dec 2026 15:14:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915666;
-	bh=w6OyYT/Pa4OrDeORsZeqvn73TgG3MednxsS4Mzy98Mw=;
+	s=korg; t=1796915669;
+	bh=CXKAOGrCkfVPATrS88LEHWo/NN/XdaasvsEZSEbz9Fo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UIjoJZY1T414d9FZvXaNptmh4swHQhYPbzAM4FdBI19UMbnJej6vPnwIg3c+ahVWL
-	 v7U2bOyghalkb3zAuLvmf98SCi2/He9Q2I5lfCWNW8ngFqYTpSYZMsybf6WP635Kk5
-	 8WfN8ulYTlQEXHDnR5l7gHxK1izglQwr/MGAk3jg=
+	b=yizpOahsSw11vP6Ih8WyV9PNzyj6X0DU+bee9wYOlY7IKyWhD/i5K11RRSAsYeov0
+	 WBdGUuq9IzvRoM1AcKOvDUiZT1MEOg6w8ycLfkk0mLKo5CNgZnlmMwe72fNfzoWKez
+	 iBynN/Ia6Ahi3qYiQO9lK9X+XW3pbvcQ0iZLBP9g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Elkin Cruz <elkin@google.com>,
-	=?UTF-8?q?R=C3=A9mi=20Denis-Courmont?= <courmisch@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 115/502] phonet: fix use-after-free in can_respond()
-Date: Thu, 10 Dec 2026 14:34:23 +0100
-Message-ID: <20261210134026.258042319@linuxfoundation.org>
+	Zijie Zhao <zzjas98@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Jan Kara <jack@suse.cz>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>
+Subject: [PATCH 6.6 116/502] ocfs2: dont free a NULL chunk in ocfs2_local_quota_add_chunk()
+Date: Thu, 10 Dec 2026 14:34:24 +0100
+Message-ID: <20261210134026.283628441@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,56 +66,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Elkin Cruz <elkin@google.com>
+From: Zijie Zhao <zzjas98@gmail.com>
 
-commit 250b42eb17b7986e9a2cf7f1de6142aced72b64f upstream.
+commit f437c9599d6906fd54fd09be6baebd7c6ef03e99 upstream.
 
-In can_respond(), ph is cached before pskb_may_pull(skb, 5). When
-ph->pn_res == PN_PREFIX and pskb_may_pull() reallocates skb->head,
-the check `if (ph->pn_res == PN_COMMGR)` dereferences the dangling ph
-pointer before the code re-acquires ph = pn_hdr(skb).
+ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after the
+local quota file has been extended.  If ocfs2_extend_no_holes() or
+ocfs2_simple_size_update() fails, for example with -ENOSPC on a full
+filesystem, or if kmem_cache_alloc() fails, the function jumps to the out
+label with chunk still NULL.  The out label then calls
+kmem_cache_free(ocfs2_qf_chunk_cachep, NULL).
 
-Check for PN_COMMGR before calling pskb_may_pull() to avoid accessing
-the potentially invalidated header pointer.
+Unlike kfree(), kmem_cache_free() does not accept NULL.  It calls
+virt_to_slab() on the pointer and reads the struct page derived from
+address 0.  This can oops, or warn about freeing an object that is not
+from a slab page.
 
-This issue was found while trying out new Clang static analysis checks for
-kernel bug classes. The finding was triaged and fixed, and this commit
-description was drafted with the help of AI, then verified by code
-inspection and compile-tested against linux-next (not reproduced and not
-runtime-tested on hardware).
+Allocate the chunk before the file is extended and return right away if
+the allocation fails.  Every jump to the out label then has a valid chunk
+to free.  A failed allocation also no longer leaves the local quota file
+grown by two unused blocks.
 
-Fixes: c3a90c788b74 ("Phonet: do not reply to indication reset packets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Elkin Cruz <elkin@google.com>
-Acked-by: Rémi Denis-Courmont <courmisch@gmail.com>
-Link: https://patch.msgid.link/20261125221627.1419412-1-elkin@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Found by a static analysis tool.
+
+The fix and this changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
+
+Link: https://patch.msgid.link/20261130-kbug-l1059-ocfs2-quota-v1-1-ea88bd28639b@gmail.com
+Fixes: 9e33d69f553a ("ocfs2: Implementation of local and global quota file handling")
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/phonet/af_phonet.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/net/phonet/af_phonet.c
-+++ b/net/phonet/af_phonet.c
-@@ -294,10 +294,10 @@ static inline int can_respond(struct sk_
- 		return 0;
+ fs/ocfs2/quota_local.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+---
+ fs/ocfs2/quota_local.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+--- a/fs/ocfs2/quota_local.c
++++ b/fs/ocfs2/quota_local.c
+@@ -996,6 +996,13 @@ static struct ocfs2_quota_chunk *ocfs2_l
+ 	struct buffer_head *bh = NULL, *dbh = NULL;
+ 	u64 p_blkno;
  
- 	ph = pn_hdr(skb);
--	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
--		return 0;
- 	if (ph->pn_res == PN_COMMGR) /* indications */
- 		return 0;
-+	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
-+		return 0;
++	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
++	if (!chunk) {
++		status = -ENOMEM;
++		mlog_errno(status);
++		return ERR_PTR(status);
++	}
++
+ 	/* We are protected by dqio_sem so no locking needed */
+ 	status = ocfs2_extend_no_holes(lqinode, NULL,
+ 				       i_size_read(lqinode) + 2 * sb->s_blocksize,
+@@ -1011,12 +1018,6 @@ static struct ocfs2_quota_chunk *ocfs2_l
+ 		goto out;
+ 	}
  
- 	ph = pn_hdr(skb); /* re-acquires the pointer */
- 	pm = pn_msg(skb);
+-	chunk = kmem_cache_alloc(ocfs2_qf_chunk_cachep, GFP_NOFS);
+-	if (!chunk) {
+-		status = -ENOMEM;
+-		mlog_errno(status);
+-		goto out;
+-	}
+ 	/* Local quota info and two new blocks we initialize */
+ 	handle = ocfs2_start_trans(OCFS2_SB(sb),
+ 			OCFS2_LOCAL_QINFO_WRITE_CREDITS +
 
 
