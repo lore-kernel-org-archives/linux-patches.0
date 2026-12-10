@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911950;
-	b=Ay6EAO2G553PbFogIvBOYKiC6YyVqe00i3t5zOj1jSCCUBLyb1YUlqVuXpjnVJiknFPl
-	 a9qHVoZ3LyuF91B898j+D/b2skQxQkCvKg/zefz5NCWXdPuEmJrqxZ9saUHRRFyiox63t
-	 4jhwHtN9rC/Q49u28kjueezGzDk6qliafjPHJyd6YNWErnH0Pcfo1JNjscs/7ok8r7CZX
-	 jnIxnNL4tFIHbH1yRRuOeoS3gIzh7ue2nGdGgwU0dOuR9588RlbsIZenfrFjm6Fiz6/iK
-	 dkNk4gK+uUgshaLFN6ejlNmyrPmxeslJ4Zf/mVieLRgYdOaHCqhL4EvORqeJMewrW9g==
+	t=1796911953;
+	b=OzAwj2teNcYQjyezUDJrL/bd4kXZ+QjrQPDdBNN8NowENY8u6NQl0LqVYvcyTzmqTFqv
+	 d1TwYudqFdWqmfFVjCygdWd/GispaIOCtaJY/90MnB/scTMXFC/iKY9qrLhnbK7XGGbId
+	 GpPDzRtjh0+4e3aJmn/HTyYDBWGPC/3Za8D5xIZTdXmjojM/HOExzMp41fZlApm4SNgF2
+	 ygNEys1q5UcBJEmAOJqqtjdVCFGnzdM/XF0wnx+No3491Q+dkjnb75tiAlYasJ8AFGEwG
+	 wx0N5PWRMe9kJJnV+1AA0SY+Jo7aMrxBzqVtUxp8G2IkEPIfjhBtJQPl15FMsPDYRAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911953;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oyKmhvugD8sti/AdFvqF4sLokXf4FQv7IT4EahPCeNk=;
-	b=vuAyqYEr83SJM5EAkGpEZQ7cuZczLZ4bTkDh8NN4iuYpV4+NVrFrKBwd66IAMNzaE3Xp
-	 ZiP7rxwJhHBkvRsPRPenX0t02A1w0z60GXm3h5KQvPRr18f0id+0O7Q8INp31Gw6rJZHO
-	 9u04zjOV5xI3zMvLmffAyuH8V6BfEV1foiq8ajbdL3ANx03QjOP+5yeCx2OuyeKevTV6p
-	 pLLtgvI9PCTdFuQv3zWKiBxcMHg6n0n08YaoUktYx4TnmVT6rpPkdNs3C7DbAXIneiazF
-	 a0J6+0qKi1s1S3p5cwv70KEp4OxLKpa+nLeM6Tkzs3UatQdwsPy/spSKkZUpfn6scAQ==
+	bh=YndinqGqJCo8/Rx2nbsSVZu8/LoDjmnwuSfMOJ2nd80=;
+	b=QGgSXQ4Wz4RezE0j9duZqMZmjqngPht9bqA/rj0iSRqnsLN44TTneyH4SdGpML3xRYIS
+	 aZ1jWB3GdqpGmKn88TctSTrwoQwOEaYNMr1zWacOQk1gMG6KSOf0e3Zt+18pxTMZA3zuO
+	 CcPbWZ79ChXVS8GWQe7mvVnLKZGgUigFOj9DoR1N243OB1uKJnQYrKYCkd/VqRJwq+KUO
+	 4MFx+KAbhvjsdwaurak3Clyx3ObAdmW2QzPy/atWjyiZls9xPoGG2bb8fXaZUDIJBpCKY
+	 AHusUARxVi0qD5BPWg8eOoXwEJPYb1YpFZdpqWmewGn2amu0tUAmEMX359jBQAIidoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y6Jut9mQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRbAgfec;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEA1606A31A;
-	Thu, 10 Dec 2026 14:12:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A020606A330;
+	Thu, 10 Dec 2026 14:12:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y6Jut9mQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0821F00A04;
-	Thu, 10 Dec 2026 14:12:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wRbAgfec
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A502B1F0092B;
+	Thu, 10 Dec 2026 14:12:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911950;
-	bh=oyKmhvugD8sti/AdFvqF4sLokXf4FQv7IT4EahPCeNk=;
+	s=korg; t=1796911953;
+	bh=YndinqGqJCo8/Rx2nbsSVZu8/LoDjmnwuSfMOJ2nd80=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y6Jut9mQkgzixOZGkKJkqKYtrVWB0PBmTcQqZq9Ro+WGftOtRhjXOySC0I2DRJHvL
-	 VcYiYwQtxUcpeNOD4cuwjXO8ItvB0VapVxPaVzk0cMLO/IanjdV41QeGf36JSC7p53
-	 wXZtRvDrC3sXARdIz/spm8OuXusmjLkITJSJm3Ao=
+	b=wRbAgfecIhu6ozt+bESF3y6PqJwXQOLrVcA8DlQKG4snbAoNyXSd8N7pa/0DZMAB0
+	 h8/GKYEgvXjzgORaGwtK3ONncGUvo9yuTVQDS3kdiSssZoytsropzYk5/f4EDLAe+b
+	 n5701NrivxD8jY3U/DifWF3Jt5YA+vH6KxuCUJao=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 139/588] xfrm: keep old state references until migration deletion completes
-Date: Thu, 10 Dec 2026 14:33:31 +0100
-Message-ID: <20261210134035.659658875@linuxfoundation.org>
+	Aleksa Sarai <cyphar@cyphar.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.18 103/588] namespace: allow bind mounts of ephemeral procfs files again
+Date: Thu, 10 Dec 2026 14:32:55 +0100
+Message-ID: <20261210134034.721080167@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,137 +68,129 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 8c031a30a93c09e5f7db9499de7622d3b8b34d57 ]
+commit aad0a8ec0312234fb5d52598399c5cb7a2ad1a3b upstream.
 
-xfrm_migrate() must retain the references returned by
-xfrm_migrate_state_find() until it finishes using the old states. The
-successful migration path instead calls xfrm_states_put() before
-xfrm_states_delete(), leaving the latter to use unreferenced pointers
-from x_cur[].
+Commit 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's
+being removed") made d_set_mounted() refuse dentries that dont_mount()
+was called on. I overlooked that procfs calls dont_mount() on the files
+in /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net when it
+creates them and that attach_recursive_mnt() makes a mountpoint out of
+the root of every source in case it goes beneath a mount. So
+bind-mounting one of these files fails with ENOENT now. libpathrs does
+that in its tests, e.g., by bind-mounting /proc/1/fd/0 over
+/proc/self/exe.
 
-With CONFIG_XFRM_MIGRATE enabled, a privileged XFRM_MSG_MIGRATE or
-SADB_X_MIGRATE request can reach this path for an SA with a finite hard
-lifetime and no other users. If migration is preempted after the put,
-the old SA can expire and be reclaimed before deletion resumes:
+Nothing may be mounted on top of these files but they can be the source
+of a mount. So drop the check from d_set_mounted() again and refuse such
+a root only if the source or one of its copies would go beneath a mount
+that is already there. attach_recursive_mnt() checks the source and
+propagate_mnt() checks each copy right after making it. The root is a
+mountpoint by then so either we see the flag or detach_mounts() finds
+the mount, same as before.
 
-  Migration task                 Hard-expiry timer / GC worker
-  --------------                 -----------------------------
-  xfrm_migrate_state_find()
-    hold old SA in x_cur[]
-  migrate state and policy
-  xfrm_states_put(x_cur, ...)
-    drop lookup reference
-                                 xfrm_timer_handler()
-                                   __xfrm_state_delete(old SA)
-                                     drop SAD reference
-                                 xfrm_state_gc_task()
-                                   synchronize_rcu()
-                                   free old SA
-  xfrm_states_delete(x_cur, ...)
-    xfrm_state_delete(old SA)
-      spin_lock_bh(&x->lock) /* use after free */
-
-The configuration mutex does not serialize migration with the timer or
-GC worker, and migration holds no RCU read lock across this interval.
-xfrm_state_delete() accesses the freed lock before it can check whether
-the state is already dead. Expiry before the migration put can open the
-same window, with that put dropping the last reference.
-
-Delete the old states before putting their lookup references. Each state
-then remains allocated through the lock access and the dead-state check,
-including when expiry has already removed it from the SAD.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
-    Read of size 1 at addr ffff88810967af48 by task python3/443
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     kasan_report+0xe0/0x110
-     __kasan_check_byte+0x36/0x50
-     lock_acquire+0x113/0x2f0
-     _raw_spin_lock_bh+0x38/0x50
-     xfrm_state_delete+0x26/0x60
-     xfrm_migrate+0xd26/0x1950
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-
-    Allocated by task 424:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_slab_alloc+0x89/0x90
-     kmem_cache_alloc_noprof+0x20b/0x5f0
-     xfrm_state_alloc+0x28/0x5d0
-     xfrm_add_sa+0xb81/0x5660
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     ____sys_sendmsg+0x88b/0x9d0
-     ___sys_sendmsg+0x125/0x1d0
-     __sys_sendmsg+0x13e/0x1e0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 66:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kmem_cache_free+0x242/0x580
-     xfrm_state_gc_task+0x534/0x780
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff88810967aec0
-     which belongs to the cache xfrm_state of size 936
-    The buggy address is located 136 bytes inside of
-     freed 936-byte region [ffff88810967aec0, ffff88810967b268)
-    ==================================================================
-
-Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's being removed")
+Cc: stable@vger.kernel.org
+Reported-by: Aleksa Sarai <cyphar@cyphar.com>
+Link: https://patch.msgid.link/20261126-work-mount-cant_mount-v1-1-781d911a32e1@kernel.org
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_policy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/dcache.c    |    5 ++---
+ fs/namespace.c |   25 +++++++++++++++++++++++++
+ fs/pnode.c     |    6 ++++++
+ fs/pnode.h     |    2 ++
+ 4 files changed, 35 insertions(+), 3 deletions(-)
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index b737139b3fc63..f59e8767f1563 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -4710,8 +4710,8 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
- 
- 	/* Stage 4 - delete old state(s) */
- 	if (nx_cur) {
--		xfrm_states_put(x_cur, nx_cur);
- 		xfrm_states_delete(x_cur, nx_cur);
-+		xfrm_states_put(x_cur, nx_cur);
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1447,8 +1447,7 @@ static __cacheline_aligned_in_smp DEFINE
+  *
+  * Only one of d_invalidate() and d_set_mounted() must succeed.  For
+  * this reason take rename_lock, d_set_mounted_lock and d_lock on dentry
+- * and ancestors.  Likewise for dont_mount() which marks a dentry that
+- * is being removed under d_lock.
++ * and ancestors.
+  */
+ int d_set_mounted(struct dentry *dentry)
+ {
+@@ -1466,7 +1465,7 @@ int d_set_mounted(struct dentry *dentry)
+ 		spin_unlock(&p->d_lock);
  	}
+ 	spin_lock(&dentry->d_lock);
+-	if (!d_unlinked(dentry) && !cant_mount(dentry)) {
++	if (!d_unlinked(dentry)) {
+ 		ret = -EBUSY;
+ 		if (!d_mountpoint(dentry)) {
+ 			dentry->d_flags |= DCACHE_MOUNTED;
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -2517,6 +2517,21 @@ int count_mounts(struct mnt_namespace *n
+ 	return 0;
+ }
  
- 	/* Stage 5 - announce */
--- 
-2.53.0
-
++/*
++ * Would @source_mnt or a copy of it go beneath a mount that is already at
++ * @mp on @parent? Call under namespace_sem, without mount_lock.
++ */
++bool mount_goes_beneath(struct mount *parent, struct mountpoint *mp,
++			struct mount *source_mnt)
++{
++	struct mount *q;
++
++	guard(mount_locked_reader)();
++	q = __lookup_mnt(&parent->mnt, mp->m_dentry);
++	/* a moved @source_mnt is gone from there by then */
++	return q && q != source_mnt;
++}
++
+ enum mnt_tree_flags_t {
+ 	MNT_TREE_BENEATH = BIT(0),
+ 	MNT_TREE_PROPAGATION = BIT(1),
+@@ -2633,6 +2648,16 @@ static int attach_recursive_mnt(struct m
+ 	if (err)
+ 		return err;
+ 
++	/*
++	 * Don't mount on top of a root that dont_mount() was called on. It's
++	 * a mountpoint now so a later detach_mounts() will find it.
++	 */
++	if (cant_mount(root.mp->m_dentry) &&
++	    mount_goes_beneath(dest_mnt, dest_mp, source_mnt)) {
++		err = -ENOENT;
++		goto out;
++	}
++
+ 	/* Is there space to add these mounts to the mount namespace? */
+ 	if (!moving) {
+ 		err = count_mounts(ns, source_mnt);
+--- a/fs/pnode.c
++++ b/fs/pnode.c
+@@ -351,6 +351,12 @@ int propagate_mnt(struct mount *dest_mnt
+ 			err = count_mounts(n->mnt_ns, this);
+ 			if (err)
+ 				break;
++			/* what is already there would end up on this root */
++			if (cant_mount(topmost_overmount(this)->mnt.mnt_root) &&
++			    mount_goes_beneath(n, dest_mp, source_mnt)) {
++				err = -ENOENT;
++				break;
++			}
+ 			type = CL_MAKE_SHARED;
+ 		} while ((n = next_peer(n)) != m);
+ 	}
+--- a/fs/pnode.h
++++ b/fs/pnode.h
+@@ -59,6 +59,8 @@ struct mount *copy_tree(struct mount *,
+ bool is_path_reachable(struct mount *, struct dentry *,
+ 			 const struct path *root);
+ int count_mounts(struct mnt_namespace *ns, struct mount *mnt);
++bool mount_goes_beneath(struct mount *parent, struct mountpoint *mp,
++			struct mount *source_mnt);
+ bool propagation_would_overmount(const struct mount *from,
+ 				 const struct mount *to,
+ 				 const struct mountpoint *mp);
 
 
