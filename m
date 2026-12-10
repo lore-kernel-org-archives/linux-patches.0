@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911134;
-	b=h4F9SVmzhUChPqJs6hJn9pxkNRPylgzvPtt0HnumjMMH3aLZgHNSvk2rTDfGiV0xMchJ
-	 zLK4CuWvYIpVbtx9SJBkRrnxx2UgwH4mXfERm17+oZhWOp2F4hDchjYjYsDU2nooE0ahA
-	 61qjUFgmaJ5TerkF0Zoz1V53UHI/qrSASOPiq424nDsvAkDYh256New7XVlnGbGbt8Pxc
-	 w/yal3ike5MQ/GppsnRn/6x6GygjoUhLphlNXcJXrVzmmvHcPoMmI9oUz4r7xD/vckQCF
-	 eDQqkPz49HbB2fzEanoAuCF/tqT4MW1rgFVXyFO8sfQRdFZ0cFjXGKNF4yssq4XILzQ==
+	t=1796911137;
+	b=FhKeEM2SCIV5rQ6ieunAIsh1+9Yd/gJN8vA5RPgYlH1y2YQLQS5lwvW3a/TW6vU8Eu8f
+	 ZcFtYbjZxyTgj07B2J8MOTy7ahsB1CFCcwpAYJbggYbTn/RzOw7qmjB+bLnAwfBwo0YOA
+	 ZDmAagiJiCq279aF6ME5xrT4K8aCH5RNuarrdzc3qVVZcwTuCtiUBE5RKtDn0xcTWiwGg
+	 0jPNsTWZKPCQOBtxloRPNdZsUExWx9H62FRAg+ez54gZ0RHX+GqdVY5T+D+tnVGlU23Tl
+	 djGKmgMetysCMJ3p+EitXU3Ke2sQzaDHte0op6DV51NTBmOLYRupy3V+8G2Q4MDik3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911137;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9VyU+/H+hfKfGT7PH42ECLJMo/OpBvXbGsFpV0Rih9Y=;
-	b=KCBGRxyZk8vivwjnRqF4zhYOwOTz91m4n7FAwU3TozY/wqdR66FnsMdiju47kSNBeUGa
-	 eOVXnJN/OoLb7JU1b0cMn34g416wlbqD0cOhIWN2LvRS6TDjvgLvTwhH8OMtLgXKCKbpL
-	 XF/yCmCgElUmRYfQ/XkPs9FJd5BG67dBvTfF8LvUqO8fLawDZh/osC95go0rsDUHo2EDU
-	 nXk4ApmZRqLz8OYBRqMKlRAmvxSMpQGCq9co8AOy3vUyz+UcdPlhRGmsBsl/9Ni2Vp34c
-	 JoYe8uyuTqx79BWNbw3z/H8N76znWZ5ss8I45LEPVGyZScbKIJFZpDj233WoD6YhjLQ==
+	bh=30SurDj3Af6uT6Hre8PJ4AGrnceX3+l7pCmD9BDIrJ4=;
+	b=Tl1kk05F32ghKoiTOyk02UiS6y+BOpIAb7+0gkToyOfUFI+FZnq4QQgMOO57AU0ZauE4
+	 B4RNI/8xv4OqT44pjC97FRT2sHy1mg7aTi2qg+IxDSPMR7KCgLoSXoT1+D81qNKgz1Wx1
+	 3jUALEvH1b29nDIYa39ZfRpAeBbnOqU8P2YvNUOiGwzHeNeCrgjv3le9iDMzxBjLxQosU
+	 hIYjFZyIz/7NQoeSTKyx+uwaaJYlyiMMdFm88EjZRDey142WF7txNdRoGAZTs3k8W7xF2
+	 KTG25qUIFWCIqY9wgM6O5x0n2BPBAtZLzDG66KPDOFmfnK2E/QZjiElYeIc4Djv2s6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaoRgmeN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="b7P5ha/d";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7CA606A325;
-	Thu, 10 Dec 2026 13:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FCF606A31A;
+	Thu, 10 Dec 2026 13:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaoRgmeN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6621F0092B;
-	Thu, 10 Dec 2026 13:58:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b7P5ha/d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECFBE1F0092B;
+	Thu, 10 Dec 2026 13:58:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911134;
-	bh=9VyU+/H+hfKfGT7PH42ECLJMo/OpBvXbGsFpV0Rih9Y=;
+	s=korg; t=1796911137;
+	bh=30SurDj3Af6uT6Hre8PJ4AGrnceX3+l7pCmD9BDIrJ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qaoRgmeNOfsm0tVIZviF2Ox52Rq82pZYcFSCDkEoceklv89hCTfDhGZPU/eUBx12M
-	 brTkwI1KPH8YFLHRNEuowzYGGwM7nJK2R7sOd5jyk5+z/UuRQ7BdpecCDzNG+R12y6
-	 cA0U7O4Hr9JHIDoAZE9rSGwYZqZmxYV1pQAvYh2g=
+	b=b7P5ha/dBTwKW/daJsKvtsbujLROksg2S3C5YvOULMWcOSdpJRTe6EtA9oqimuomk
+	 NntErmqurY+zqo//yoEqG9wmeCeuHuvSOQgzv9MjOrM5wgw6dH6S8muOXfHY13MW0P
+	 LaDCYF9BeNFhUOb+vS/ZuQ7nlGh/NGMTXihHbxCI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 358/509] bpf: Reject raw tracepoint links on coming modules
-Date: Thu, 10 Dec 2026 14:38:25 +0100
-Message-ID: <20261210134032.832824792@linuxfoundation.org>
+Subject: [PATCH 7.3 359/509] bpf: Reject kprobe_multi links on coming modules
+Date: Thu, 10 Dec 2026 14:38:26 +0100
+Message-ID: <20261210134032.857239662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,60 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit fd535e97a1f3718bb744a6da9ba83ec80c6beb54 ]
+[ Upstream commit 3d6bc938760f3c228307df6a6e5989d057ed7781 ]
 
-bpf_raw_tp_link_release() hits a use-after-free on link->btp if the
-tracepoint's module fails to load after the link was created.
+bpf_kprobe_multi_link_release() hits a use-after-free on struct module
+if a probed module fails to load.
 
-link->btp points into the module's data, and the link holds a module
-reference to keep it valid. But a failed load frees the module without
-checking refcnt, and try_module_get() in bpf_get_raw_tracepoint_module()
-succeeds for a module in MODULE_STATE_COMING:
+get_modules_for_addrs() pins each probed module with try_module_get(),
+which also succeeds in MODULE_STATE_COMING. But the error paths of
+load_module() and do_init_module() free the module without checking
+refcnt:
 
-    module load                       raw tracepoint link
-    ===========                       ===================
-    prepare_coming_module()
-      bpf_event_notify()
-        list_add()
-                                      bpf_raw_tp_link_attach()
-                                        bpf_get_raw_tracepoint()
-                                          try_module_get()
-                                        link->btp = btp
+    module load                         kprobe_multi link
+    ===========                         =================
+    complete_formation()
+      mod->state = MODULE_STATE_COMING
+                                        bpf_kprobe_multi_link_attach()
+                                          get_modules_for_addrs()
+                                            try_module_get()
     do_init_module()
       mod->init() fails
       free_module()
-                                      bpf_raw_tp_link_release()
-                                        bpf_probe_unregister()
-                                          btp->tp
+                                        bpf_kprobe_multi_link_release()
+                                          module_put()
                                             /* use after free */
 
 The fix used here is to pin a module only once it is live, as
 btf_try_get_module() does.
 
-Fixes: a38d1107f937 ("bpf: support raw tracepoints in modules")
+Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203202617.31741-2-mason@kernel.org
+Link: https://patch.msgid.link/20261203202617.31741-3-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/trace/bpf_trace.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index a9e6d3b517212..082d504c8850b 100644
+index 082d504c8850b..6642a89be46d3 100644
 --- a/kernel/trace/bpf_trace.c
 +++ b/kernel/trace/bpf_trace.c
-@@ -65,7 +65,9 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
- 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
- 			btp = &btm->module->bpf_raw_events[i];
- 			if (!strcmp(btp->tp->name, name)) {
--				if (try_module_get(btm->module))
-+				/* A failed load frees the module despite references */
-+				if (btm->module->state == MODULE_STATE_LIVE &&
-+				    try_module_get(btm->module))
- 					ret = btp;
- 				goto out;
+@@ -2767,7 +2767,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
+ 				skip_add = true;
+ 				break; /* scoped_guard */
  			}
+-			if (!try_module_get(mod))
++			/* A failed load frees the module despite references */
++			if (module_is_coming(mod))
++				err = -EBUSY;
++			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
+ 				err = -EINVAL;
+ 		}
+ 		if (skip_add)
 -- 
 2.53.0
 
