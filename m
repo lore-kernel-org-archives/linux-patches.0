@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917637;
-	b=BE6Fdfr6aqNSsIngkpn19u6DcCR2kmJv5F3hXv0RLjAbCnGrOrA7Ryj2ruSFe4kkzDpd
-	 Sg+e3ofWIwX+ZxggnO61Z7HSh76HWBi8jxMHYboDB/8utEe4x/18dcxoBRKjoEsRtiDuJ
-	 ykxweeEu4f4oICKXQ/iT6wsnPra9vbMaTKE+YvjmApiCS7CfGSawRhQrn6UANk3z+ITzW
-	 mU0CVIMohbBQVECAqP9XxwdYYgNubROxhsnVHatGIv796Xbk/VDpiOGIorXV9o4XRcRZJ
-	 xX7nHkh/hn4SyN7kCm/Sot5t6RYz9LJe7dPJKZXHdmrvYUe5L8L6a+QxJS/XnFVFg9w==
+	t=1796917640;
+	b=4xMEaF7l4MMZxDQeacHcSbJ9Yke/Zfxc4F7qPjCBUn9105icWh7WK+9RdwLazLhq67lO
+	 +EofUzxs41dVdt6NFBH+8xaWBwGCyFb6+4MgOcjCnA3PVQBVdUXnKliaxH/w9rG4x6nr8
+	 mfvFEPP78wBZfJzN2OrM3q4nDPLBegHwJqATsUciXB/hnLobS0vIMdQIcRkv7d0XafwGa
+	 sMXgTLmR3EDn1qY9ZzXxAxLTwrfc2ti3Nh2gUVrGHK3CklhuxnwysR4R6UXnJpMmUwruc
+	 sr3AnN/VyEnObetl6pUTRda6AquMdVjPkiBxvNjJy8h/fGHm3ljAeQV06zTHf+bBbiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917637;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917640;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FHmKfBWSs08t7EOMsUJdP5CzQQy7SVSq+6x6LH/52f8=;
-	b=MVjLp9gW0qLI/Q/5E45cr/CxR24/HZP4O/EVVmpAOSuDpT50gQ5YnliUub8JHtHTQX8Y
-	 zS4uNNjwCRVyaudBzvtLSb2ByNDCjf0UWWPHoz7aF2fpY4sBAVOkvoTpauMyMRWjiaCEl
-	 aXilnuDKPGKvo3d06b/zlrmhp2oE959Y4ELuQX0FjGJ1lCCzZvNA/qv/hp+mTtdWYpwXh
-	 QO2Mbx1PgeuQVlDeiipyd2YGNA0wmyBOomz9eaf6HGF61H2jrh9w55mbO9mM3QWFuGECZ
-	 yTbSlVl0VbsZBMjVrJL1mb9sNjFsnqr/3s6EtHjkvkE5zzSllDrUN//g1ybku+86UNw==
+	bh=bBfI0C6WSMstxmpK75WsOCxTICbtdsd0bpPUtbqctZc=;
+	b=UD0A5q/56TeDplymFeTWTcvZ3lKbbjukUw0IE9aMzoLQ10bAAeMk5YO23xDRFtm49eJM
+	 oWgfKRmOeEPJtTnwmVat6K+gw7q8GMIGnkJApS+aQK5SWNc0U/xnzzQsptCUZme4glCf8
+	 N/N9YMttElkTFLKQIDDK25LX7UxnT1HWGQca7VV/cM8xdw9MLF6bAqxVw8vylIY1qzbBz
+	 u6b29tvS+CuHtDoqJjvodpCN+KtV4QinvQubf1P1eoTx37w5HkRc94zWNBbXPp8BFHjFY
+	 Khk/RQSqyjKCx+wboqXooVfGGDnIdPj2cXIfchtsjwffw6b6EAo3i6HBzLBasVGj7Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XxNaeMuj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pzzi2e73;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16DF6606A31D;
-	Thu, 10 Dec 2026 15:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45CA60A2638;
+	Thu, 10 Dec 2026 15:47:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XxNaeMuj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31FC41F00A2B;
-	Thu, 10 Dec 2026 15:47:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pzzi2e73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2EDA1F0092B;
+	Thu, 10 Dec 2026 15:47:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917636;
-	bh=FHmKfBWSs08t7EOMsUJdP5CzQQy7SVSq+6x6LH/52f8=;
+	s=korg; t=1796917639;
+	bh=bBfI0C6WSMstxmpK75WsOCxTICbtdsd0bpPUtbqctZc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XxNaeMuj6kwOYLYO8JX1Eoa2wdGQZHzbJSGD/bA/+Uf5kjueYRlRcNh0xtpk4V8hG
-	 uZ/K3mlf2YrE9RcNVyBExha/f0yY1VRRIfaGNztc5mNsFu3tua0c5k54eaiXlCkNMk
-	 xp8ttNljnHSgKaWC9FzDRxiD7tOYH29Sbk7fTzls=
+	b=Pzzi2e73hLxlUwOQHhy/rcIVYxjwHlytjivef3iKMGfCDtOnpVm6dPO9BDNDVJYcv
+	 A3OQsJX6INZTRTK2bofEjhJCPF6ndyRGpUajJfE2l1a9WPsJ0BA6305/F380mXGP83
+	 jXXk4y3w549bhy/KI7TNoMwhkdkpDh1aTkmgUJ0s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jingxuan Xie <jingxuanxie@deeproute.ai>,
-	Willem de Bruijn <willemb@google.com>,
+	Piyus Kedia <piyus@iiitd.ac.in>,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 299/443] af_packet: avoid waiting for TPACKET_V3 copies at retirement
-Date: Thu, 10 Dec 2026 14:38:22 +0100
-Message-ID: <20261210134028.054973047@linuxfoundation.org>
+Subject: [PATCH 6.1 300/443] net: clear skb->mac_len in skb_unset_mac_header()
+Date: Thu, 10 Dec 2026 14:38:23 +0100
+Message-ID: <20261210134028.083738986@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,150 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingxuan Xie <jingxuanxie@deeproute.ai>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit d7f2d9b6c7d0ff0af7d19d889810d35dfe07da90 ]
+[ Upstream commit 7a505bb0168a132c2a3ab4efff4c6d6474ca3aa1 ]
 
-TPACKET_V3 retires a full or expired block while holding
-sk_receive_queue.lock. prb_retire_current_block() takes
-blk_fill_in_prog_lock for write to wait for in-flight skb_copy_bits()
-before publishing the block.
+skb_unset_mac_header() marks the mac header as unset but leaves
+skb->mac_len alone, so an skb can end up with no mac header and a
+non-zero mac_len. Code that uses mac_len to decide whether a mac
+header is present is then misled.
 
-On PREEMPT_RT a read lock can be held by a task that has been
-preempted or is running on another CPU. The packet path or the
-retirement timer then blocks on the write lock while holding
-sk_receive_queue.lock, and the receive path resumes only after the
-copy completes. This was observed as a receive stall of hundreds of
-milliseconds in a PREEMPT_RT deployment; manual inspection found the
-same unconditional write_lock() in both the full-block and the timer
-retirement paths.
+end_dt_vrf_rcv() (SRv6 End.DT4/End.DT6) unsets the mac header of the
+decapsulated packet so that the VRF device can rebuild it. The VRF
+device only does so when a packet sniffer is attached, so without one
+the skb continues up the stack with mac_len == 14. In
+xfrm4_remove_tunnel_encap() and xfrm6_remove_tunnel_encap(),
+skb_mac_header_rebuild() is a no-op for such an skb, and the following
 
-Try to take the write lock without blocking on PREEMPT_RT. If a copy
-is still in progress, leave the current block and its metadata
-untouched:
+        if (skb->mac_len)
+                eth_hdr(skb)->h_proto = skb->protocol;
 
-- the retirement timer re-arms itself and retries after the configured
-  interval;
+writes two bytes at skb->head + 0xffff + offsetof(struct ethhdr, h_proto):
 
-- packet allocation returns NULL, so tpacket_rcv() drops this capture
-  record and accounts it in tp_drops, while the original packet remains
-  in the network stack;
+  BUG: KASAN: slab-out-of-bounds in xfrm4_remove_tunnel_encap+0x17d/0x220
+  Write of size 2 at addr ffff88805f85800b by task syz-executor/10831
+   xfrm4_remove_tunnel_encap
+   xfrm_input
+   xfrm4_esp_rcv
+   ip_protocol_deliver_rcu
+   ip_local_deliver_finish
+   seg6_local_input_core
+   lwtunnel_input
+   __netif_receive_skb
+   netif_receive_skb
+   tun_rx_batched
+   tun_get_user
 
-- a later packet can retire the block once the copier has finished.
+__input_process_payload() in net/xfrm/xfrm_iptfs.c has the same three
+lines and reported as a use-after-free rather than an out-of-bounds. The
+address written is fixed relative to skb->head, so what it lands in is
+whatever the allocator placed sixteen pages past the skb: a live object
+gives slab-out-of-bounds, a freed one or a page back on the buddy free
+list gives use-after-free, and a different live object gives no report at
+all. Clearing mac_len at the source makes the guard false at all three
+sites.
 
-Do not dispatch the next block while the current block is still open.
-The existing lock order and completion ordering are preserved, and no
-new state or worker is introduced. The trade-off is a higher capture
-drop rate while a copy is in progress; original traffic is unaffected.
+Clear mac_len in skb_unset_mac_header() so that all callers leave the
+skb in a consistent state, and remove the now redundant assignment in
+skb_carve_reset_headers(). The other callers are on egress paths
+(__bpf_redirect_neigh(), bpf_lwt_push_ip_encap()) or only reach the
+helper when the mac header was already unset (bpf_update_srh_state()),
+and do not read mac_len afterwards. vrf_prepare_mac_header(), the rebuild
+end_dt_vrf_rcv() unsets the header for, pushes ETH_HLEN and then calls
+skb_reset_mac_header() and skb_reset_mac_len(), so it recomputes mac_len
+itself and never reads the stale value.
 
-Non-PREEMPT_RT kernels keep the unconditional write_lock(): there
-read_lock() disables preemption, so the writer only waits for the copy
-to finish, not for a scheduled-out task to run again.
+The issue was reported on the list by Piyus Kedia and Kapil Vaswani,
+who found it by fuzzing with AI assistance and reproduced the KASAN
+splat on v7.4-rc3. Their reproducer was not published.
 
-The stall was reproduced on QEMU arm64 SMP PREEMPT_RT by delaying a
-copier after frame reservation: without this change the next sender
-blocks until the copier is released, with this change only that
-capture record is dropped.
-
-Fixes: 632ca50f2cbd ("af_packet: TPACKET_V3: replace busy-wait loop")
-Signed-off-by: Jingxuan Xie <jingxuanxie@deeproute.ai>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261118135443.24767-1-jingxuanxie@deeproute.ai
+Fixes: 664d6f86868b ("seg6: add support for the SRv6 End.DT4 behavior")
+Reported-by: Piyus Kedia <piyus@iiitd.ac.in>
+Reported-by: Kapil Vaswani <kapil@presceralabs.ai>
+Closes: https://lore.kernel.org/netdev/20261116174531.2540348-2-piyus@iiitd.ac.in/
+Suggested-by: Kapil Vaswani <kapil@presceralabs.ai>
+Suggested-by: Piyus Kedia <piyus@iiitd.ac.in>
+Tested-by: Piyus Kedia <piyus@iiitd.ac.in>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Link: https://patch.msgid.link/20261117143612.95112-1-piyus@iiitd.ac.in
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted to the timer_list/mod_timer retire timer: the new helper is placed above the "Timer logic" comment and the existing refresh_timer: label is reused instead of adding one. ]
+[ sashal: Dropped the upstream skb_carve_reset_headers() cleanup hunk in net/core/skbuff.c because that function doesn't exist here; only the skb_unset_mac_header() mac_len reset was applied. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/packet/af_packet.c | 39 +++++++++++++++++++++++++++++----------
- 1 file changed, 29 insertions(+), 10 deletions(-)
+ include/linux/skbuff.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
-index 779e316c68d08..6105ce468b4d5 100644
---- a/net/packet/af_packet.c
-+++ b/net/packet/af_packet.c
-@@ -199,7 +199,7 @@ static void packet_increment_head(struct packet_ring_buffer *buff);
- static int prb_curr_blk_in_use(struct tpacket_block_desc *);
- static void *prb_dispatch_next_block(struct tpacket_kbdq_core *,
- 			struct packet_sock *);
--static void prb_retire_current_block(struct tpacket_kbdq_core *,
-+static bool prb_retire_current_block(struct tpacket_kbdq_core *,
- 		struct packet_sock *, unsigned int status);
- static int prb_queue_frozen(struct tpacket_kbdq_core *);
- static void prb_open_block(struct tpacket_kbdq_core *,
-@@ -700,6 +700,24 @@ static void _prb_refresh_rx_retire_blk_timer(struct tpacket_kbdq_core *pkc)
- 	pkc->last_kactive_blk_num = pkc->kactive_blk_num;
- }
- 
-+/*
-+ * Wait for an in-flight skb_copy_bits() before retiring the current block.
-+ * On PREEMPT_RT the read lock can be held by a task that has been preempted
-+ * or is running on another CPU, so do not block while holding
-+ * sk_receive_queue.lock; return false and let the caller retry.
-+ */
-+static bool prb_wait_for_copy_bits(struct tpacket_kbdq_core *pkc)
-+{
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT)) {
-+		if (!write_trylock(&pkc->blk_fill_in_prog_lock))
-+			return false;
-+	} else {
-+		write_lock(&pkc->blk_fill_in_prog_lock);
-+	}
-+	write_unlock(&pkc->blk_fill_in_prog_lock);
-+	return true;
-+}
-+
- /*
-  * Timer logic:
-  * 1) We refresh the timer only when we open a block.
-@@ -749,9 +767,9 @@ static void prb_retire_rx_blk_timer_expired(struct timer_list *t)
- 	 *
- 	 */
- 	if (BLOCK_NUM_PKTS(pbd)) {
--		/* Waiting for skb_copy_bits to finish... */
--		write_lock(&pkc->blk_fill_in_prog_lock);
--		write_unlock(&pkc->blk_fill_in_prog_lock);
-+		/* Retry later if a packet copy is still in progress. */
-+		if (!prb_wait_for_copy_bits(pkc))
-+			goto refresh_timer;
- 	}
- 
- 	if (pkc->last_kactive_blk_num == pkc->kactive_blk_num) {
-@@ -993,7 +1011,7 @@ static void *prb_dispatch_next_block(struct tpacket_kbdq_core *pkc,
- 	return (void *)pkc->nxt_offset;
- }
- 
--static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
-+static bool prb_retire_current_block(struct tpacket_kbdq_core *pkc,
- 		struct packet_sock *po, unsigned int status)
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index 70ec1295632a4..a51f1b79fd4ad 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -2948,6 +2948,7 @@ static inline u32 skb_mac_header_len(const struct sk_buff *skb)
+ static inline void skb_unset_mac_header(struct sk_buff *skb)
  {
- 	struct tpacket_block_desc *pbd = GET_CURR_PBLOCK_DESC_FROM_CORE(pkc);
-@@ -1010,13 +1028,13 @@ static void prb_retire_current_block(struct tpacket_kbdq_core *pkc,
- 		 * the timer-handler already handled this case.
- 		 */
- 		if (!(status & TP_STATUS_BLK_TMO)) {
--			/* Waiting for skb_copy_bits to finish... */
--			write_lock(&pkc->blk_fill_in_prog_lock);
--			write_unlock(&pkc->blk_fill_in_prog_lock);
-+			/* Do not wait for copies while holding the queue lock. */
-+			if (!prb_wait_for_copy_bits(pkc))
-+				return false;
- 		}
- 		prb_close_block(pkc, pbd, po, status);
--		return;
- 	}
-+	return true;
+ 	skb->mac_header = (typeof(skb->mac_header))~0U;
++	skb->mac_len = 0;
  }
  
- static int prb_curr_blk_in_use(struct tpacket_block_desc *pbd)
-@@ -1144,7 +1162,8 @@ static void *__packet_lookup_frame_in_block(struct packet_sock *po,
- 	}
- 
- 	/* Ok, close the current block */
--	prb_retire_current_block(pkc, po, 0);
-+	if (!prb_retire_current_block(pkc, po, 0))
-+		return NULL;
- 
- 	/* Now, try to dispatch the next block */
- 	curr = (char *)prb_dispatch_next_block(pkc, po);
+ static inline void skb_reset_mac_header(struct sk_buff *skb)
 -- 
 2.53.0
 
