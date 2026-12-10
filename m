@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913660;
-	b=sBx1shXN7ONAMG6Mp+ZLVMXG87+/Abw5Wf7facXdWiehG3MoV0iCeA/RZr/qnXFXaUBU
-	 WyCec/Oc9gLdy92HlpeF4vAgs1Z0XraJZQ5dqHzd3zhsNpNFwmM3pi3Mr/xoB7mklj1d6
-	 TVhsoO+j9PVsiw/y6A7cbYL7/OdakaFUphQfOefPPbpWpSYfFJ6DMXJBDhqr8emVB30iG
-	 AHCabBqCB2BfKv6ByruRxom6HjH6eetEvfcU0YA8hT49PZfevEAU5njI+g0yN2DDvucZO
-	 DEmHNX/E07Z7im1cNQxAcfJWIJ/fpp9smmMLAk4mTCNl3YQigd0YCXU9T3rNBu+jCUA==
+	t=1796913663;
+	b=h8vGONxIm8897OEQ9g2I2IZ/AfPpur0zJm8yQ9SaW+hWTxxxqcaZVD2TIPAHCDuPNK1r
+	 15OzBIV6wYcNOdjMzFhEarBQNVSFy+BRTuIOuBhRpCkaIxKfjviGyQ8GyRQE8tYXhrIN2
+	 1HfvUQnRCAWZwXR6qGCNtNl0U6aLIWCVHybyRE2af8FqGdxJffRp9O4GmxdrKiPbmcUJz
+	 nWG6anemFJ6CqDlpJGazH+ByyPzo+dJuCspwLbw8nqCRgRFMJdSDHLRrGTqjWuSorJjm0
+	 aJ2PGEzwdhufGiW/uaKpmDBn0QjY2oJJ+cECZ7yIkigQZDsKOgFbvg5dSQIdSYoNWjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V7+JiVSvmDRvHDQO+pNhbv+LL1JDlLPFkKywdV7+s9I=;
-	b=IvkToZkQDGG+IwGVbcXFTluru4ZklVWgFbvb2jbVdZEkXp0apSJKqwaQTw73lHRqbRlQ
-	 C6r3iMEPYexJicRZasFLY3fYYXECSmsEbdXl8Jm6LyFyuZBnYewsuvzxq0fp6rndSBZbP
-	 xrPjntakrFc5lglPOrLNnJ51SIlzOLlhbmfpKHqla1uZ8Kr/ZF0nBiIR5vo+W7ELaS0sx
-	 kPXfIJeRwCh7O5sBs4Q9q+JrhCjQ5aPQpBxFi+PbdXb6DTweii+TfVhGlZDtVTH40TzNS
-	 W1oC4wNp7rbvQG12wjl4NCFF02URJf/GesmKd9FBeHdCCK2WLY8+l1SH5lZP7v3yDwg==
+	bh=h0eKszrZHqXsT/13jHOegN9hpAXJocSIrSXHwRMoRWo=;
+	b=yex1QJeGwbR2jYuGT2YCph/Ss74R75jHv9JKmU8/iVvuvZzUeZwcnQ4RYtRd0uXNG8jH
+	 gf8KG1508+Yb0uIn0CozVtW6nMZwyV8fhC+2PzgUyIwfQ+Ry74zODf2pSqHFnWWSjdXek
+	 zgCoM3F9kWL5ngAVeeNQ38UlrlwOwttquz4thscHVdpMRTKccNOcrzRUgMHgEnooXLUnu
+	 Oey0oaVV+9jg/lpZwOzWVNryxhVoBnyg5s4tPpVOJvJx78YLCbCVJ+AzQgPTogNLrg+p8
+	 GDJ/GjfQQIvpmi36K8lHglnxfSsP+ojVqIl8chGnzzdNvYk/zzSzIThnF8VWZxXmpCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CY1lUP5U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ocwsTnuU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DF1606A31A;
-	Thu, 10 Dec 2026 14:41:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D25B5606A31A;
+	Thu, 10 Dec 2026 14:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CY1lUP5U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313B11F0092B;
-	Thu, 10 Dec 2026 14:41:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ocwsTnuU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0E41F0092B;
+	Thu, 10 Dec 2026 14:41:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913660;
-	bh=V7+JiVSvmDRvHDQO+pNhbv+LL1JDlLPFkKywdV7+s9I=;
+	s=korg; t=1796913663;
+	bh=h0eKszrZHqXsT/13jHOegN9hpAXJocSIrSXHwRMoRWo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CY1lUP5UYaekCfifom0zOl8yxR1s4u95NQjCmg40MjfjwJwIBc2a/mWJM209Y+bTX
-	 3QdkkSGR+nVaX4yqNVf/3ZR8MSBl/mKOXZfwtf29MZpJla/6g4B9xp6MPeTMyQEioz
-	 0ygFPk4TGR7WOA9778NhhUGFN4j3vjjc6XNvSObc=
+	b=ocwsTnuUupOR9pdDpcr1Dwn8QIFup0b9vrVDQYVd7r+7f7xizj4YgC+fNEK4g0hh4
+	 IdKP96PGFs9kE5rqFC+4MGsbwrnKv03UiZV57IXYtGIRMKkdXjGJ2+uxyN0ZoCzkr7
+	 +eS2ro7A6XWw5ZHJX7c3Lh9NZNqY6r3bMArMhd0c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	David Collin <davidcollin899@gmail.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH 6.18 577/588] usb: dwc3: host: fix props[] overflow when all quirks are enabled
-Date: Thu, 10 Dec 2026 14:40:49 +0100
-Message-ID: <20261210134046.496963760@linuxfoundation.org>
+	Yao Zi <me@ziyao.cc>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.18 560/588] pmdomain: rockchip: Only put clocks that have been successfully obtained
+Date: Thu, 10 Dec 2026 14:40:32 +0100
+Message-ID: <20261210134046.103325381@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,37 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Collin <davidcollin899@gmail.com>
+From: Yao Zi <me@ziyao.cc>
 
-commit 81cd3d5170197e618526927d23619ae6ca22a2ae upstream.
+commit c671660ea0afeada9b6694a5a25a276bbb81e2dc upstream.
 
-props[] is sized for exactly the number of properties
-dwc3_host_init() can populate, leaving no slot for the NULL
-terminator property_entries_dup() requires when usb3_lpm_capable,
-usb2_lpm_disable, and the <=3.00a PED quirk are all true. Size
-props[] for one more slot.
+Since pd->num_clks represents the number of clocks described in
+devicetree, invoking clk_bulk_put() with it will put invalid pointers
+when some clocks cannot be obtained, triggering a warning in CCF like,
 
-Fixes: 8da7644493b4 ("usb: dwc3: Specify maximum number of XHCI interrupters")
-Cc: stable@kernel.org
-Signed-off-by: David Collin <davidcollin899@gmail.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20260905164448.209348-2-davidcollin899@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  WARNING: drivers/clk/clk.c:4844 at __clk_put+0xf8/0x12c, CPU#0: swapper/0/1
+  Call trace:
+    __clk_put+0xf8/0x12c (P)
+    clk_put+0x10/0x20
+    clk_bulk_put+0x38/0x60
+    rockchip_pm_add_one_domain+0x2b0/0x468
+    rockchip_pm_domain_probe+0xd4/0x2f0
+    platform_probe+0x80/0xac
+    ...
+
+Invoke clk_bulk_put() with the counter used in the loop of obtaining
+clocks instead.
+
+Fixes: d8b384777066 ("pmdomain: rockchip: fix clock leak on domain probe failure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yao Zi <me@ziyao.cc>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc3/host.c |    2 +-
+ drivers/pmdomain/rockchip/pm-domains.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/usb/dwc3/host.c
-+++ b/drivers/usb/dwc3/host.c
-@@ -129,7 +129,7 @@ out:
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -900,7 +900,7 @@ static int rockchip_pm_add_one_domain(st
+ err_unprepare_clocks:
+ 	clk_bulk_unprepare(pd->num_clks, pd->clks);
+ err_put_clocks:
+-	clk_bulk_put(pd->num_clks, pd->clks);
++	clk_bulk_put(i, pd->clks);
+ 	return error;
+ }
  
- int dwc3_host_init(struct dwc3 *dwc)
- {
--	struct property_entry	props[6];
-+	struct property_entry	props[7];
- 	struct platform_device	*xhci;
- 	int			ret, irq;
- 	int			prop_idx = 0;
 
 
