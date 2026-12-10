@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911334;
-	b=RDswVJUDmmjT4IxG5aj9UqsDKflzszt7k8hxD0E4n+h0i7l1LwkjCsg6TslRgyE6idvX
-	 2ejFuyOiA4XipInwS4qtmuouzqql5BzrANYK6D/TphfLAKCcKlHXlB7Msd2r8Bg3QcHXT
-	 LDq42MH8a4NuBs3ZR42pM3q/6DD3zm3yTUOs9N+E93IPDYNGt3fLyqe+Q+h1MDTUjWoW8
-	 gPmemOTg/lfvF0aZ37suP2orcJkRjoeyGDovXoKJPWpvBSSBw4mKLXVdwvykYmYL8cRBG
-	 BFDTKsXPu29VqHZRM/rURr0f8ei4djMd5uBICFAQAHoyzFfKAHBn/97Fyhf2gClvHkQ==
+	t=1796911337;
+	b=mOMI7JhRimMNC/tStCpOPHzHWOiqXvVSaHyYpglGm8dFw+98grJQ6ZNptq/bBsbnISl/
+	 x9iMNR98FkK3TABjVtJ9whqkHryRXkBnXYl58szFzFKXxHhoSaBE9LMLM4oreNQkc+VAz
+	 +uIOCwQPTQLZg5WxLFBS9BEfci5GDWW/mKrWMhTeC5Is6ITLeM9iFZBuSXMThoTbaJDYq
+	 ZpRskt3p+J682lp73mViFtNOw9xBId5GYrkssJx6sUQU7OHIN8hy5TqFSJ7x247E5Hqq8
+	 kYcseCzkxsL+FyOyPF9PEUnm3KNthKpLDIKZfaKcrav0KE1XCqSBNL2jmsgurKlFZBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XwATn2THeqbk5RBK5hOWluWgl2oofNR/1mwPYcY8Vis=;
-	b=Eb1wKwyB4RlM5kaxCLMhW97Zw8wRHkORjl9urFSqkxN4O1YKqD/DJXbHkKjhU46BJvmw
-	 0BSdztol33TGdaHQqzOH7BLBX+1mpDkGahhHKTaCRtQcK6SjW4TssEW7nRWXCiAq9z/yY
-	 BsN/IAem6uu5IdriSYWQyKhW8dGwPNs/e/YknED8mzR/JiSSZiqgm0hSkbUe4qvW80bxn
-	 Ex6ezhuxCJRxCYiDqR2QM309iSsixaA5I9s0ry//rDoVToQa3BhwaXNGTWua+1hl6XTtV
-	 jAPRU1vAEd2r75k/IN1BU/4d/cUyh0IqSBvkfE3LC85y3Q3fKOYo+2zJpCc3zaLgwow==
+	bh=qBbm9wGxxgKeqqlBLQOpAuL33N6wGjJFhq8SGbmvuVQ=;
+	b=wVJKLjfitH456gt36ESrj3XqDbDf/gxXjakS4TSM/wW0iUvGY4uAfby0aR7Pzh+FE7OA
+	 m/qlMkYaMuSV9QXpu0mIxRxIJY5IV2Y9zCm9rb1x+7ajbuBIRo3beHUEPgVKYvjzoREHZ
+	 7YBPSXXv0S1Dckq5XscTEghHKwfL+xWhEIASnexMvLWnSkcVwUQmFk0OyEkNbRvBGRNVH
+	 meHG6I6LlU/fBzWTKpfs7+6zSBWognPkJsNMMEAMnanU1Hx0AYsxsjTGLYEnQunPiXEcb
+	 wkyWieYUA6EAedDJSWtHG/kC5dplpccHmQCwfXF4CRigKBmk99SjibA2MTHgzcQwA8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CBUeYIwL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gp28LOYe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121C3606A31A;
-	Thu, 10 Dec 2026 14:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3AB7606A325;
+	Thu, 10 Dec 2026 14:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CBUeYIwL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F01B1F0092B;
-	Thu, 10 Dec 2026 14:02:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gp28LOYe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40EBE1F0092B;
+	Thu, 10 Dec 2026 14:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911333;
-	bh=XwATn2THeqbk5RBK5hOWluWgl2oofNR/1mwPYcY8Vis=;
+	s=korg; t=1796911336;
+	bh=qBbm9wGxxgKeqqlBLQOpAuL33N6wGjJFhq8SGbmvuVQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CBUeYIwLepmvzfc9qg30jox3j+K9PyeTiC7th78mov48SpNSDkIqHS1Cc+Af8iwCT
-	 TJbysqf1GGJFtK1cgFttMYH0hGD/ea2EgTnlhrm+R7UP/WRgMhYCfSrbmHbI2Fftri
-	 FWxuzlYPNvLLb5BG7mmp58hY+1TAdEabGxJr4Ggk=
+	b=Gp28LOYeR9kHnRWzRESN6dPGDKVIok8bZ99IChki+CojbDQkGi6TlilfduwKU1xvZ
+	 Gt9DgESoguA5OUgv9IsrlomvGcwW3lIaoC5fyYHgksy/RLJLh+qm32ese5MSwarn4z
+	 i9rmyrrEra8zK2iwvyy7qAnmosidvi6eUQVbpweE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Zhiling Zou <zhilinz@nebusec.ai>,
+	Chengfeng Ye <nicoyip.dev@gmail.com>,
 	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 7.3 429/509] netfilter: xt_IDLETIMER: restrict to init_net
-Date: Thu, 10 Dec 2026 14:39:36 +0100
-Message-ID: <20261210134034.743045203@linuxfoundation.org>
+Subject: [PATCH 7.3 430/509] netfilter: conntrack: wait for RCU readers before freeing the hash
+Date: Thu, 10 Dec 2026 14:39:37 +0100
+Message-ID: <20261210134034.767020067@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,58 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+From: Chengfeng Ye <nicoyip.dev@gmail.com>
 
-commit 9f841ee30156dbfa9c3f4430be49c0ec4a5da6b0 upstream.
+commit 46a9489976c3f23338e140608c0eb2db877d7df7 upstream.
 
-IDLETIMER keeps its timer registry, reference counts, and sysfs files in
-module-global state, while Xtables invokes checkentry and destroy for
-rules in individual network namespaces. A matching label from another
-namespace can therefore reuse and control an existing timer.
+nf_ct_get_tuple_skb() calls into conntrack under rcu_read_lock() without
+holding a module reference. CAKE can use this hook to look up a packet
+without an attached conntrack, even during nf_conntrack module teardown.
 
-The sysfs interface is global and cannot represent per-namespace labels
-with the current target design. Reject IDLETIMER rules outside init_net
-so that global state stays in the namespace it was built for.
+nf_conntrack_cleanup_end() clears nf_ct_hook but frees nf_conntrack_hash
+without waiting for existing readers. The grace period in per-net cleanup
+runs while the hook is still published, so a later reader can race as
+follows:
 
-Fixes: 0902b469bd25 ("netfilter: xtables: idletimer target implementation")
+  CPU 0 (packet path)                 CPU 1 (module teardown)
+  rcu_read_lock()
+  ct_hook = rcu_dereference(nf_ct_hook)
+                                     RCU_INIT_POINTER(nf_ct_hook, NULL)
+                                     kvfree(nf_conntrack_hash)
+  ct_hook->get_tuple_skb()
+    nf_conntrack_find_get()
+      access freed hash bucket
+  rcu_read_unlock()
+
+The same missing grace period affects initialization failure after
+nf_conntrack_init_end() publishes the hook. During module teardown,
+KASAN reported:
+
+  BUG: KASAN: vmalloc-out-of-bounds in __nf_conntrack_find_get.isra.0
+  Read of size 8 at addr ffffc900012e2ae0 by task poc/90
+  Call Trace:
+   __nf_conntrack_find_get.isra.0+0xf87/0x10c0 [nf_conntrack]
+   nf_conntrack_get_tuple_skb+0x255/0x400 [nf_conntrack]
+   nf_ct_get_tuple_skb+0x75/0xb0
+   cake_hash+0xfdb/0x1e10
+   cake_enqueue+0x5cd/0x36e0
+   dev_qdisc_enqueue+0x40/0x170
+   __dev_queue_xmit+0x1e90/0x3110
+
+Wait for an RCU grace period after clearing nf_ct_hook, before releasing
+the hash table and the remaining conntrack resources.
+
+Fixes: b60a60405fb9 ("netfilter: Add nf_ct_get_tuple_skb global lookup function")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/xt_IDLETIMER.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ net/netfilter/nf_conntrack_core.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/net/netfilter/xt_IDLETIMER.c
-+++ b/net/netfilter/xt_IDLETIMER.c
-@@ -28,6 +28,7 @@
- #include <linux/kobject.h>
- #include <linux/workqueue.h>
- #include <linux/sysfs.h>
-+#include <net/net_namespace.h>
- 
- struct idletimer_tg {
- 	struct list_head entry;
-@@ -308,6 +309,9 @@ static int idletimer_tg_checkentry(const
- 	struct idletimer_tg_info *info = par->targinfo;
- 	int ret;
- 
-+	if (!net_eq(par->net, &init_net))
-+		return -EOPNOTSUPP;
-+
- 	ret = idletimer_tg_helper(info);
- 	if(ret < 0)
- 		return -EINVAL;
-@@ -341,6 +345,9 @@ static int idletimer_tg_checkentry_v1(co
- 	struct idletimer_tg_info_v1 *info = par->targinfo;
- 	int ret;
- 
-+	if (!net_eq(par->net, &init_net))
-+		return -EOPNOTSUPP;
-+
- 	if (info->send_nl_msg)
- 		return -EOPNOTSUPP;
+--- a/net/netfilter/nf_conntrack_core.c
++++ b/net/netfilter/nf_conntrack_core.c
+@@ -2455,6 +2455,7 @@ void nf_conntrack_cleanup_start(void)
+ void nf_conntrack_cleanup_end(void)
+ {
+ 	RCU_INIT_POINTER(nf_ct_hook, NULL);
++	synchronize_rcu();
+ 	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
+ 	kvfree(nf_conntrack_hash);
  
 
 
