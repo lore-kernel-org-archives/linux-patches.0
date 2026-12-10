@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917595;
-	b=DRPKeMPQcQve2YgA5m9J5tXZYtFZgOKV8EIOPcJDnGuFfhzqOOseS3LFhRl/KYnOhZfd
-	 QfhW09xfk5X7S6x0fGYIzXbE/5Kx0TstFWmbGFrHyfcPyDEQk4MShsXrjBQs5oF9xm3v/
-	 RJmhFZQFz6UXxDFDdV+ZNeiFMCJwtAi3KG8CT+2loPMKlx3I85r+5rq+UI47YRYuaXaCC
-	 2dl0qMvpBMLdTdU4RHPVywa5QeXFW5WI9eXm90hml4Beqnhu7BcmMgxthQm8RKn+7ggI1
-	 Ugmkzl4UulZo32ItLztgsty70TDAh8xzs324J1SnLLVioS/e5FRpBMmfBWQpMB21XjQ==
+	t=1796917597;
+	b=ySsGS3dNdEcTK34mJWo0WRS4WBrFzpqP3LuiBJM/DRIiOhwnB8g8cxZPj+5ZSBrayPri
+	 rKyYgxfCEolYPRPY6dBzvGc2Pb6YoB5oly+IQk8QsQS7rxZTLzkGZ3VGbNuHQXEGqY6TK
+	 ftKgoeHMgQp2e61AtVCfHN+LH+vu2IFRYOnTXBcwv2KB+QljfcDf/t8r+oySlfkb1ch/5
+	 uyLGkzYNujZ+Og9V/ogFrvnNsg481HXWHvzzhV8bKeKk3Zjr4JgebujPsWXZKN3bCTX0M
+	 Rct6IxVOGsz4RctFagmwXDp0GxlljfN9oRHC+u9tAtFlA/ijeZXfFGARYIXiurtjOEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mY/PYA3TX9tMcIp4DIp9OIhXGb0YCnHQF1jEizP3W04=;
-	b=i81lt1m8yTF8NlzmyxEl6D2nsyOkAcSB62k/luhC1WYcKKPjLuUQO2p1ODf8mbhelUoE
-	 ge8G30iEWf4Xn0c8i4VBrnWET2iFaXDvk8TcEdJNqtRpmqV0sEl+6YVfkv7x0//qgI7nH
-	 kXdWxxZprcpaKzyyHMTC2cg2Jc7cR61XFFJiDU5crdaAmYZgVuvs0DWNK1YSuB1hNXvG1
-	 lhL+Kn+EUqjCQow3dArdo6laegkxNR+Yo4EC8C1TSXHunpLTGM3nG2MfAxPvJ5vVi65dB
-	 AZhd2PUxGgw/vIrlgYGyE64xPp5hUf1jPyOEpCZcgmgiFSKArxu2gwT8CgOr7YPyM7Q==
+	bh=bL7kT8nvUSl+mmh+siYMWbiV/mp94TLM8os8O6xxjBM=;
+	b=RctxD3mpQI9HrKQYwloRuDIjaounvglsqhf8i+rJjosH/8VjN6Hp1cyBEi8xFo+5LnR6
+	 K/fS5Z+ilfZA59ekVVVJd/+dIY2VXwZRXodT2b041VPq7l2Xx9iPGmGJJOv5I9NwZXgzJ
+	 RP98C4lKBeNKIf3l2AkrepZKYDxTPW/XNJesqz6PYWtTPzjWg1Lk4Sxu+mxBbDN6QJuD7
+	 f8eOZ4ufZKEIJSym+tmaRAmQbPIMxJji9LWySBqgrAZW+4hR6oC+r40PLdpDezCyTybCU
+	 ug7rfSrkOgF3DFuFOOJt5JtYS1DNBFNyIwg2DWugfrN2CuZh7nhSWIkPVI4Du66jvVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGfnrz8l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaTxs5jh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B2A606A31A;
-	Thu, 10 Dec 2026 15:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA264606A31A;
+	Thu, 10 Dec 2026 15:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NGfnrz8l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034971F0092B;
-	Thu, 10 Dec 2026 15:46:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaTxs5jh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB11D1F0092B;
+	Thu, 10 Dec 2026 15:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917594;
-	bh=mY/PYA3TX9tMcIp4DIp9OIhXGb0YCnHQF1jEizP3W04=;
+	s=korg; t=1796917597;
+	bh=bL7kT8nvUSl+mmh+siYMWbiV/mp94TLM8os8O6xxjBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NGfnrz8l05DYur01GWBK1rKSgk/2ArnJKret3QlUVoWlgnzz70zg9GSe3liSU4Clk
-	 XTKuUDdTliokomYgumS3O/kYYhgoIoCkHr6BGK06m7hUX5c7ajdlab8e90YpuNDSQU
-	 X1shadSn/f4jShYwwjkoGVrN0a+uNJ5PnuFPpAao=
+	b=qaTxs5jh0jKjd2ZELfkmlfLHdx05FERah03OlmiKvc91mGXCph8zBtWfns1lp0FhZ
+	 2sPBncv5sBH3ecOzUgFM5f2t2XUPpqxau5SPYXaQTQT37qv9AxFgabTTDhNWRufmHW
+	 48pOFWhhB2aSZnqmqDszxo4cnKWu9yVa7MFBOGhs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	NeilBrown <neilb@suse.de>,
-	Trond Myklebust <trond.myklebust@hammerspace.com>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 286/443] NFS: avoid spurious warning of lost lock that is being unlocked.
-Date: Thu, 10 Dec 2026 14:38:09 +0100
-Message-ID: <20261210134027.717707457@linuxfoundation.org>
+Subject: [PATCH 6.1 287/443] NFSv4: wake blocking lock waiters when a delegated lock is released
+Date: Thu, 10 Dec 2026 14:38:10 +0100
+Message-ID: <20261210134027.743901662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,84 +68,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: NeilBrown <neilb@suse.de>
+From: Olga Kornievskaia <okorniev@redhat.com>
 
-[ Upstream commit ef8d98f20dfc79777d2b66a30926533225dc6efa ]
+[ Upstream commit e8433473eca284bc561373d0a0fff632f76aa594 ]
 
-When the NFSv4 state manager recovers state after a server restart, it
-reports that locks have been lost if it finds any lock state for which
-recovery hasn't been successful.  i.e. any for which
-NFS_LOCK_INITIALIZED is not set.
+When the client holds a delegation, _nfs4_proc_setlk() caches POSIX
+locks locally and never sends a LOCK to the server. It has to strip
+FL_SLEEP to do so, since that branch runs holding
+sp->so_delegreturn_mutex and nfsi->rwsem and F_SETLKW can block
+indefinitely. A contending waiter is therefore never placed on the VFS
+blocked-lock list, and locks_wake_up_blocks() does not reach it when the
+holder releases.
 
-However it only tries to recover locks that are still linked to
-inode->i_flctx.  So if a lock has been removed from inode->i_flctx, but
-the state for that lock has not yet been destroyed, then a spurious
-warning results.
+The waiter blocks in nfs4_retry_setlk() on clp->cl_lock_waitq instead,
+whose only waker is nfs4_callback_notify_lock(). The server never saw a
+LOCK for a cached lock, so it does not know anyone is waiting and will
+never send a CB_NOTIFY_LOCK; nfs4_proc_unlck() returns early without
+sending LOCKU for the same reason. The waiter sleeps out the full
+NFS4_LOCK_MAXTIMEOUT of 30s before retrying a lock that is long free.
 
-nfs4_proc_unlck() calls locks_lock_inode_wait() - which removes the lock
-from ->i_flctx - before sending the unlock request to the server and
-before the final nfs4_put_lock_state() is called.  This allows a window
-in which a spurious warning can be produced.
+Wake cl_lock_waitq when releasing a cached lock. The releasing thread
+cannot tell which waiter wants the lock, so the wakeup names only the
+inode; make the owner comparison in nfs4_wake_lock_waiter() conditional
+on cbnl_valid so that a CB_NOTIFY_LOCK still wakes exactly the owner it
+names. The inode restriction matters: without it every blocked locker
+for the server is woken, and those on non-delegated state each retry
+with a LOCK RPC.
 
-So add a new flag NFS_LOCK_UNLOCKING which is set once the decision has
-been made to unlock the lock.  This will prevent it from triggering any
-warning.
-
-Signed-off-by: NeilBrown <neilb@suse.de>
-Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
-Stable-dep-of: e8433473eca2 ("NFSv4: wake blocking lock waiters when a delegated lock is released")
+Fixes: a1d617d8f134 ("nfs: allow blocking locks to be awoken by lock callbacks")
+Assisted-by: Claude Opus 5
+Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/nfs4_fs.h   | 1 +
- fs/nfs/nfs4proc.c  | 3 ++-
- fs/nfs/nfs4state.c | 3 ++-
- 3 files changed, 5 insertions(+), 2 deletions(-)
+ fs/nfs/nfs4proc.c | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
-index 5a52401a60b4a..70f58a07572dc 100644
---- a/fs/nfs/nfs4_fs.h
-+++ b/fs/nfs/nfs4_fs.h
-@@ -149,6 +149,7 @@ struct nfs4_lock_state {
- 	struct nfs4_state *	ls_state;	/* Pointer to open state */
- #define NFS_LOCK_INITIALIZED 0
- #define NFS_LOCK_LOST        1
-+#define NFS_LOCK_UNLOCKING   2
- 	unsigned long		ls_flags;
- 	struct nfs_seqid_counter	ls_seqid;
- 	nfs4_stateid		ls_stateid;
 diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index 1856667561249..3aac136c403e4 100644
+index 3aac136c403e4..3e7ca8a2bc9ea 100644
 --- a/fs/nfs/nfs4proc.c
 +++ b/fs/nfs/nfs4proc.c
-@@ -7103,12 +7103,13 @@ static int nfs4_proc_unlck(struct nfs4_state *state, int cmd, struct file_lock *
- 		mutex_unlock(&sp->so_delegreturn_mutex);
- 		goto out;
- 	}
-+	lsp = request->fl_u.nfs4_fl.owner;
-+	set_bit(NFS_LOCK_UNLOCKING, &lsp->ls_flags);
- 	up_read(&nfsi->rwsem);
- 	mutex_unlock(&sp->so_delegreturn_mutex);
+@@ -7110,8 +7110,15 @@ static int nfs4_proc_unlck(struct nfs4_state *state, int cmd, struct file_lock *
  	if (status != 0)
  		goto out;
  	/* Is this a delegated lock? */
--	lsp = request->fl_u.nfs4_fl.owner;
- 	if (test_bit(NFS_LOCK_INITIALIZED, &lsp->ls_flags) == 0)
+-	if (test_bit(NFS_LOCK_INITIALIZED, &lsp->ls_flags) == 0)
++	if (test_bit(NFS_LOCK_INITIALIZED, &lsp->ls_flags) == 0) {
++		struct nfs_client *clp = NFS_SERVER(inode)->nfs_client;
++		struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
++
++		/* The server never saw it, so it will not notify waiters */
++		nfs_copy_fh(&cbnl.cbnl_fh, NFS_FH(inode));
++		__wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
  		goto out;
++	}
  	alloc_seqid = NFS_SERVER(inode)->nfs_client->cl_mvops->alloc_seqid;
-diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
-index 52903757beacc..dfd61b389d2d5 100644
---- a/fs/nfs/nfs4state.c
-+++ b/fs/nfs/nfs4state.c
-@@ -1662,7 +1662,8 @@ static int __nfs4_reclaim_open_state(struct nfs4_state_owner *sp, struct nfs4_st
- 		spin_lock(&state->state_lock);
- 		list_for_each_entry(lock, &state->lock_states, ls_locks) {
- 			trace_nfs4_state_lock_reclaim(state, lock);
--			if (!test_bit(NFS_LOCK_INITIALIZED, &lock->ls_flags))
-+			if (!test_bit(NFS_LOCK_INITIALIZED, &lock->ls_flags) &&
-+			    !test_bit(NFS_LOCK_UNLOCKING, &lock->ls_flags))
- 				*lost_locks += 1;
- 		}
- 		spin_unlock(&state->state_lock);
+ 	seqid = alloc_seqid(&lsp->ls_seqid, GFP_KERNEL);
+ 	status = -ENOMEM;
+@@ -7530,8 +7537,14 @@ nfs4_wake_lock_waiter(wait_queue_entry_t *wait, unsigned int mode, int flags, vo
+ 		struct nfs_lowner		*lowner = &cbnl->cbnl_owner,
+ 						*wowner = &waiter->owner;
+ 
+-		/* Only wake if the callback was for the same owner. */
+-		if (lowner->id != wowner->id || lowner->s_dev != wowner->s_dev)
++		/*
++		 * Only wake the owner a CB_NOTIFY_LOCK names. A lock cached
++		 * under a delegation is released locally, and the releasing
++		 * thread cannot tell which waiter wants it, so those wakeups
++		 * (cbnl_valid false) name only the inode and wake them all.
++		 */
++		if (cbnl->cbnl_valid &&
++		    (lowner->id != wowner->id || lowner->s_dev != wowner->s_dev))
+ 			return 0;
+ 
+ 		/* Make sure it's for the right inode */
 -- 
 2.53.0
 
