@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917983;
-	b=goT9alspBS8Zurl4fzcc322EE5RPRp+kuv5bNXSKNf1Ij+sfRzkZRdE2M14KFP7R+C78
-	 YxeflhiykI5NM05Yp6w5pwrbVFk81XkjOp1zdIn9fOZ/Hm8xH/DmlnBYThsLTl9ODzYzZ
-	 esUPyr7mFAtlAgcHftmwLrUvmgy00jWU2/yuLCVF1LZ+35SVK2sa4o9dVtNXLRCKzKHik
-	 7RwQBOoodeXL8pXin8P2Ny3pylD01nLrQaw3Ko1mwYiL/PX3yy7OINsDw96gjsyQ24Nxu
-	 2H+J5qWGvlk6JJ92RZCGtKAwXlxPhHwlyCsAZso3z30O3ILuzMIIeYK60jsMmeSghtg==
+	t=1796917986;
+	b=23OIUXeXKMzFUG11bUU/mCToau8Nb7gIl62RCFhlf9a92Js9m2BdZ9sAKqK7xwKjmuDd
+	 vF4hTQxrOAQY946T63PXsS9gJNTooSFQOjlwDBL/sdqBQTyv3D3+MegklWE9U8w+n9BAr
+	 1hQYuM3sDz2aNw9S4Tch+KoruEsMt8oB3BQutgD8K69KOSXKbyOl9e2KGe5AKU+h0EBoK
+	 xB/e907T0pj1vd4q0+A2VRXQf4igJSOwwDzeTf0ETN2N3x287hz6C/oSIK5OBlDnwOY9V
+	 O6PipjuHNhEh8ddDI4sbujxVJMC25tNuNjVkl76jAzlGQWOYZ/d/wk0XEIhceYR72nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917986;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MJvOnmjTSv7XTeqMHDWePSBPAwOcXJWdBkzhvebQaHQ=;
-	b=q3+Q9/Vp21MwpQkEKNwYmyl0iOAWB5BwfFUYakB+5O9VIqMkWFo3Snxig9C1lcHCAj4H
-	 t2lbXhnc2Rm0EeRiMQGlYAYaD/0YnzyZVPdDGrnvdzwDoGPFDk+azl1hOrGvWiXjA7yUa
-	 ybRqh77mUucrm/2HbdB0WIsPANNoGPPraHMooqFKcNTtuyBeAWvyLWN+iU6IuKFulgafD
-	 dVXGAOYXLbjG3tric528yp2tQf2xCvfr1nPc2E8uVmxtzFkmtykWcmIfaJhY8OhLvPxT9
-	 Xv7Y5bOmG4Ny32O34ZJCER64VnTEZsPm4BTiLptQ5EXoPXXwe8tM44/P+ScK4LBA3eA==
+	bh=nao4ztZ8VMKugH1aBCsVflq8XnEF6hqo6zUyClSdJ2w=;
+	b=27Q1kAKjoGu4XEXR4UL5WkZg8R8of+oakn215JBOS1Y0VzmKlPvlqaUAQhLm22aFvRvx
+	 wxzuikOfphV2LFKU8HURzM9R5yVxXB1wajTZ4dCJsPTl5cUBTyP/Q6HeIhN+xvyqrZREB
+	 tN6pfdzAnXOuoQ1fx1l9P+iYTxSYXdB20BM0XozFC8WZ3EbNLJjOtiIVpfole61rPnMXF
+	 ah8G4lL/lKBEXwnR9o9BxskEO4lirpbWCX3Rpdcau3Z8I6n+cRdswtJllwVSW1SE0+pZW
+	 8VeLiNxlilLLH6Sr1Q0jmn63b2+Z+7VtASqNYRebm0oPmX66xJMcc6FasJ198fPMdDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LUf95z4k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYBDY5iq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 697E9606A325;
-	Thu, 10 Dec 2026 15:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37486606A325;
+	Thu, 10 Dec 2026 15:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LUf95z4k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B828D1F0092B;
-	Thu, 10 Dec 2026 15:53:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zYBDY5iq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 899271F0092B;
+	Thu, 10 Dec 2026 15:53:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917983;
-	bh=MJvOnmjTSv7XTeqMHDWePSBPAwOcXJWdBkzhvebQaHQ=;
+	s=korg; t=1796917986;
+	bh=nao4ztZ8VMKugH1aBCsVflq8XnEF6hqo6zUyClSdJ2w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LUf95z4kPh//0iZT8Kd1hNRolijde2HVekLz21uVNIi5Js6dxsHH9cMl7veoqeN0y
-	 n7Ol90z8SQIEgF+1w8pSSffJl9LUEzUuj57UsIBLB/eISuvWrkldRJBfWG3F7gFfBg
-	 p615bDxVBSFzX1I7vxcHTU2EQZvJqwf0wtkpYHgI=
+	b=zYBDY5iq6mCFsfOYl4tyF3hP3Hkv7UuB0ePxd/A7vIBXqfj1+3FXIMTqGGgkrY7WV
+	 ECOJXVxabHuxEiOJXJRMneAr4lACs42MX5HdUk2Gwoe2vSpFjbE23s6fqByG7Tr8o8
+	 8uTZRuotXQoFnqDNWuDmg6gwHYhEogdzI/NgvpuE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 423/443] watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
-Date: Thu, 10 Dec 2026 14:40:26 +0100
-Message-ID: <20261210134031.317435873@linuxfoundation.org>
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <chuck.lever@oracle.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 397/443] nfsd: clear CALLBACK_RUNNING on failed delegation recall queue
+Date: Thu, 10 Dec 2026 14:40:00 +0100
+Message-ID: <20261210134030.627048620@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,76 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Jeff Layton <jlayton@kernel.org>
 
-commit f4bad0cee5aeeff5bfc515d8973d06279d050a82 upstream.
+[ Upstream commit b036727d334b1b7cd4c1f1fba3b59ba93a6bbe96 ]
 
-sbsa_gwdt_probe() calls sbsa_gwdt_get_version() and applies the
-MediaTek WS0 race workaround before attempting to request the WS0
-interrupt.  If platform_get_irq() or devm_request_irq() fails and the
-driver falls back to single-stage mode (action = 0), neither
-need_ws0_race_workaround nor wdd->min_timeout is updated, leaving
-MediaTek rev 0 hardware without the workaround.
+nfsd_break_one_deleg() sets NFSD4_CALLBACK_RUNNING via test_and_set_bit
+at entry to serialize recall work, then calls nfsd4_run_cb() to queue
+the recall.  When the queue attempt fails the refcount bump is undone,
+but the RUNNING bit is left set.  The only site that clears the bit is
+nfsd41_destroy_cb() (fs/nfsd/nfs4callback.c), which runs from the
+workqueue and is therefore unreachable when nothing was queued.
 
-Move sbsa_gwdt_get_version(), max_hw_heartbeat_ms initialisation, and the
-need_ws0_race_workaround check after the IRQ setup block.
+The bit becomes a permanent latch on dp->dl_recall.cb_flags: every
+subsequent break_lease() on the same delegation hits the early-return
+guard in nfsd_break_one_deleg() and silently skips the recall, so the
+delegation is never broken and the conflicting open or lock stalls.
 
-Fixes: 48defdf6b083 ("watchdog: sbsa: Adjust keepalive timeout to avoid MediaTek WS0 race condition")
-Closes: https://sashiko.dev/#/bug/linux-01e7e345-bbe4-47e2-a2be-00d65eb15869
+Fix by clearing NFSD4_CALLBACK_RUNNING on the !queued branch alongside
+the refcount_dec.
+
+Fixes: 1054e8ffc5c4 ("nfsd: prevent callback tasks running concurrently")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261203173039.1142495-5-lee@kernel.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Link: https://patch.msgid.link/20260526-cb_recall_any_callback_running_stuck-v1-2-310011a028f3@kernel.org
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/sbsa_gwdt.c |   30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ fs/nfsd/nfs4state.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/watchdog/sbsa_gwdt.c
-+++ b/drivers/watchdog/sbsa_gwdt.c
-@@ -329,20 +329,6 @@ static int sbsa_gwdt_probe(struct platfo
- 	wdd->timeout = DEFAULT_TIMEOUT;
- 	watchdog_set_drvdata(wdd, gwdt);
- 	watchdog_set_nowayout(wdd, nowayout);
--	sbsa_gwdt_get_version(wdd);
--	if (gwdt->version == 0)
--		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
--	else
--		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
--
--	if (gwdt->need_ws0_race_workaround) {
--		/*
--		 * A timeout of 3 seconds means that WOR will be set to 1.5
--		 * seconds and the heartbeat will be scheduled every 2.5
--		 * seconds.
--		 */
--		wdd->min_timeout = 3;
--	}
- 
- 	status = readl(cf_base + SBSA_GWDT_WCS);
- 	if (status & SBSA_GWDT_WCS_WS1) {
-@@ -373,6 +359,22 @@ static int sbsa_gwdt_probe(struct platfo
- 		if (!action)
- 			dev_warn(dev, "falling back to single stage mode.\n");
- 	}
-+
-+	sbsa_gwdt_get_version(wdd);
-+	if (gwdt->version == 0)
-+		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
-+	else
-+		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
-+
-+	if (gwdt->need_ws0_race_workaround) {
-+		/*
-+		 * A timeout of 3 seconds means that WOR will be set to 1.5
-+		 * seconds and the heartbeat will be scheduled every 2.5
-+		 * seconds.
-+		 */
-+		wdd->min_timeout = 3;
+diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
+index ef38ef7156957..9310b01053ea4 100644
+--- a/fs/nfsd/nfs4state.c
++++ b/fs/nfsd/nfs4state.c
+@@ -5083,8 +5083,10 @@ static void nfsd_break_one_deleg(struct nfs4_delegation *dp)
+ 	refcount_inc(&dp->dl_stid.sc_count);
+ 	queued = nfsd4_run_cb(&dp->dl_recall);
+ 	WARN_ON_ONCE(!queued);
+-	if (!queued)
++	if (!queued) {
+ 		refcount_dec(&dp->dl_stid.sc_count);
++		clear_bit(NFSD4_CALLBACK_RUNNING, &dp->dl_recall.cb_flags);
 +	}
-+
- 	/*
- 	 * In the single stage mode, The first signal (WS0) is ignored,
- 	 * the timeout is (WOR * 2), so the maximum timeout should be doubled.
+ }
+ 
+ /* Called from break_lease() with flc_lock held. */
+-- 
+2.53.0
+
 
 
