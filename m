@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916187;
-	b=cSOT3eavCQDZzMBqTzH5KW2WTOuIxUwKG+dDXxi79DbVGSObpgHIW/fFFp9zeysF6XhH
-	 7RuHiS/QIw8MbFr65XJAJiL2kH71KPU69LEoM290Mth1L0URdGdX2H4/0JI0LI+D8IA7r
-	 rLm9u7NiZPdwLXDnrMIZH2tOkh+Dkr/iFH5lQqtW2yVfg+y1lAz6fuPpdwd2/gceB/TlI
-	 E6Qw+pH0ke8Ma78jFaVv/+Mj6HkIvqGakHk4Zu2Ftbz7aLH3Pm0AupVSjd1EsNzUKpM/a
-	 ED/JSmgSbRsxbkeVb+mhEG6iqH8DJNACvS1m+a8ovmVu0fHu2VCloZazG+L2YvTKZ3Q==
+	t=1796916190;
+	b=I3sLbMWl5o634diD1nVCVA+havhLc+2PZwNRg3ew4/TaHrIyMuwopMyu1TSgplM+5qqs
+	 kl9AQPbjinRsLxMZgiu330cXZ4CqiO0bVcXl7Q/dFA10tmxmk5tlacPbqGSTPoUOEL6fs
+	 BjpyXm38RZnoQX7+dirU3syClfEXkawP/bHpzUl6wmsPzIyKDTxwzRj3LnvLvLP+8l9yg
+	 kR8miz0hMIxkAtUH0qZdWUqYdkh3/UacBaRP4x3tolVb6VGGBPXfUTCDjDeMZ+CseSWlL
+	 vfPYgj8NvCmnSaiL+UUZwEmDAuQIe0MY3ihvpHHXr38w3i7z/ZdIHbbv0BYEadiwXVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bUXK1mKMBAkJSVIPps2CQ22NSHTSCxcwH27ZZJ0GRFQ=;
-	b=Aw+CUylQZtbko3uDWuuDzBSucsNLN2Fgi5gkSeM6VsZRWq+g1kdT7IEoF8HbUhtZ2FHu
-	 wxqlz03x1sgCisOi/ZtU/VylE/2VYqY9hetC7DD1alrY7hWLmYs4U2Y2qwDat6F00EdHQ
-	 2hKekhusDyW44YtS4PsIbTMMCeZYh8xSm+6zBnoYXOCFDKkhmrduxDBZESHsntPOOZrnq
-	 tvZfA568ql0Vkf4Bilscuw3gLYLMqTYSb09p5h+E7kzEfcw0g2i3cJ5S/Gho6ney/fNhS
-	 tggfahdsQHlLOWUBokWB1ksVaknIr+ohtJ3niCtYsKSvRVROArIzBdB+Y72/9ZOB3cA==
+	bh=MCVI4RstIu67BCdzNTner/bhM5sSzxb2dS33I00keyU=;
+	b=a8NNaKjLv85m54JeVAVii4dckZeJ5gWipcmqTB+w0CRXQmF2Oim5oomgwXxBoEAI/sPZ
+	 yrVVfw0wwsLZbi5uC91thQCDZ6BAGYzpnv96XCgJt4knSqjeZvyH3TOhtMNiU0BMDzsqR
+	 XJTicCwyAs/pSrXjvGfTdWZr3T0PHA4flIeLIWCOlb9qPY31eGdN8LSI8NHnXHwNYU3PR
+	 6+QzU6Eq6JdE0kmH79c8cZ8d4dPlTEGG3HlrAk0I5Q59UG4GPWw0jyeXz825hqWzIaGnF
+	 jpr9CrxoEcaRV5oSlfzkvUnvyQmb9gdoKEeFCWqd87fvm3eojbTk5HXBUXiWICjLM0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xi3K4IhD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ywfiSZwc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3243B606A31A;
-	Thu, 10 Dec 2026 15:23:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54780606A327;
+	Thu, 10 Dec 2026 15:23:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xi3K4IhD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 712BF1F00936;
-	Thu, 10 Dec 2026 15:23:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ywfiSZwc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0A9A1F00A04;
+	Thu, 10 Dec 2026 15:23:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916187;
-	bh=bUXK1mKMBAkJSVIPps2CQ22NSHTSCxcwH27ZZJ0GRFQ=;
+	s=korg; t=1796916190;
+	bh=MCVI4RstIu67BCdzNTner/bhM5sSzxb2dS33I00keyU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xi3K4IhD27cpmuBsPZX2Yd6RV8+jU0E5BxZu8AJEocY2yagci0GlcZcQGbREK7NZk
-	 d2Y0UbblYdp3C4WF06Tokp/W+r66VovsF25n+w9kMEo1lqvzS2jEvC0lZGniXOX0jH
-	 dhOrskoyVNpwSnQ0WX+bLW99sc+M90sBystLFl30=
+	b=ywfiSZwcSoja6ATSgRwStI6GapgVA6B+Ly4uBgvlJ/006u3lQ+jSftVBws8nNRng7
+	 F9rxVyF4j2IDGAGZUJRTWZyuxf9Zz6xKPRNrfP4rCcSFsRqwztZ0J51/V3LtJz4jMT
+	 TPEgbsrdVvcyMMgf21KnTz492GHalKFQ1Hp/JJwk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Ben Segall <bsegall@google.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 290/502] perf: Fix racy update of cpc->hrtimer_interval
-Date: Thu, 10 Dec 2026 14:37:18 +0100
-Message-ID: <20261210134030.860848274@linuxfoundation.org>
+Subject: [PATCH 6.6 291/502] gpiolib: fix GPIO descriptor leak in gpiod_get_array()
+Date: Thu, 10 Dec 2026 14:37:19 +0100
+Message-ID: <20261210134030.886124263@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,67 +69,125 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Benjamin Segall <bsegall@google.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit 3bbd85b2f67aff58f2cbec9a7fb705677b94473b ]
+[ Upstream commit b2a161687acdc297aa91fec7fa0966b5aecf0d16 ]
 
-Updates to cpc->hrtimer_interval can race with reads either in the
-hrtimer itself, or other calls to perf_mux_hrtimer_restart. This is not
-exactly expected to be a common config change, but it's easy enough to
-fix.
+In gpiod_get_array(), descs->ndescs is used as the loop induction
+variable and is only incremented at the end of each iteration. When
+krealloc() fails on the first iteration (when index is 0),
+descs->desc[0] has already been acquired via gpiod_get_index(), but
+descs->ndescs is still 0. Consequently, gpiod_put_array() frees descs
+without releasing descs->desc[0], leaking the descriptor.
 
-Since there's already an IPI to each cpu to restart the timer, and all
-reads are with irqs disabled, just move the update onto the target cpu.
+Fix this by using a dedicated loop induction variable and incrementing
+descs->ndescs immediately upon storing the retrieved descriptor.
+Additionally, since the fast-path array_info setup only executes for the
+first element (index 0), simplify the bitmap_set() calls to start at bit
+0 for count bits instead of calculating offsets from the loop index.
 
-Fixes: 62b856397927 ("perf: Add sysfs entry to adjust multiplexing interval per PMU")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Ben Segall <bsegall@google.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://sashiko.dev/#/patchset/xm265wykhyrv.fsf%40google.com
-Link: https://patch.msgid.link/xm26se1ihlqb.fsf@google.com
-[ sashal: Replaced this_cpc() with this_cpu_ptr(pmu->cpu_pmu_context) because the per-CPU context is stored directly. ]
+Fixes: bf9346f5d47b ("gpiolib: Identify arrays matching GPIO hardware")
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-1-bb47ad58642d@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Kept the existing GPIO chip and line-state helpers, using i for line offsets. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ drivers/gpio/gpiolib.c | 38 ++++++++++++++++----------------------
+ 1 file changed, 16 insertions(+), 22 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index f7eb5463f3dc9..b13ec533a4388 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -1162,9 +1162,14 @@ static int perf_mux_hrtimer_restart(struct perf_cpu_pmu_context *cpc)
- 	return 0;
- }
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 3a3025287dc13..c987d172197f9 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -4404,21 +4404,21 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 	if (!descs)
+ 		return ERR_PTR(-ENOMEM);
  
--static int perf_mux_hrtimer_restart_ipi(void *arg)
-+static int perf_mux_hrtimer_interval_ipi(void *arg)
- {
--	return perf_mux_hrtimer_restart(arg);
-+	struct pmu *pmu = arg;
-+	struct perf_cpu_pmu_context *cpc = this_cpu_ptr(pmu->cpu_pmu_context);
-+	int ms = pmu->hrtimer_interval_ms;
-+
-+	cpc->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * ms);
-+	return perf_mux_hrtimer_restart(cpc);
- }
+-	for (descs->ndescs = 0; descs->ndescs < count; descs->ndescs++) {
+-		desc = gpiod_get_index(dev, con_id, descs->ndescs, flags);
++	for (int i = 0; i < count; i++) {
++		desc = gpiod_get_index(dev, con_id, i, flags);
+ 		if (IS_ERR(desc)) {
+ 			gpiod_put_array(descs);
+ 			return ERR_CAST(desc);
+ 		}
  
- void perf_pmu_disable(struct pmu *pmu)
-@@ -11543,13 +11548,8 @@ perf_event_mux_interval_ms_store(struct device *dev,
+-		descs->desc[descs->ndescs] = desc;
++		descs->desc[descs->ndescs++] = desc;
  
- 	/* update all cpuctx for this PMU */
- 	cpus_read_lock();
--	for_each_online_cpu(cpu) {
--		struct perf_cpu_pmu_context *cpc;
--		cpc = per_cpu_ptr(pmu->cpu_pmu_context, cpu);
--		cpc->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * timer);
--
--		cpu_function_call(cpu, perf_mux_hrtimer_restart_ipi, cpc);
--	}
-+	for_each_online_cpu(cpu)
-+		cpu_function_call(cpu, perf_mux_hrtimer_interval_ipi, pmu);
- 	cpus_read_unlock();
- 	mutex_unlock(&mux_interval_mutex);
+ 		gc = gpiod_to_chip(desc);
+ 		/*
+ 		 * If pin hardware number of array member 0 is also 0, select
+ 		 * its chip as a candidate for fast bitmap processing path.
+ 		 */
+-		if (descs->ndescs == 0 && gpio_chip_hwgpio(desc) == 0) {
++		if (i == 0 && gpio_chip_hwgpio(desc) == 0) {
+ 			struct gpio_descs *array;
  
+ 			bitmap_size = BITS_TO_LONGS(gc->ngpio > count ?
+@@ -4443,10 +4443,8 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 			array_info->desc = descs->desc;
+ 			array_info->size = count;
+ 			array_info->chip = gc;
+-			bitmap_set(array_info->get_mask, descs->ndescs,
+-				   count - descs->ndescs);
+-			bitmap_set(array_info->set_mask, descs->ndescs,
+-				   count - descs->ndescs);
++			bitmap_set(array_info->get_mask, 0, count);
++			bitmap_set(array_info->set_mask, 0, count);
+ 			descs->info = array_info;
+ 		}
+ 
+@@ -4456,37 +4454,33 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 
+ 		/* Unmark array members which don't belong to the 'fast' chip */
+ 		if (array_info->chip != gc) {
+-			__clear_bit(descs->ndescs, array_info->get_mask);
+-			__clear_bit(descs->ndescs, array_info->set_mask);
++			__clear_bit(i, array_info->get_mask);
++			__clear_bit(i, array_info->set_mask);
+ 		}
+ 		/*
+ 		 * Detect array members which belong to the 'fast' chip
+ 		 * but their pins are not in hardware order.
+ 		 */
+-		else if (gpio_chip_hwgpio(desc) != descs->ndescs) {
++		else if (gpio_chip_hwgpio(desc) != i) {
+ 			/*
+ 			 * Don't use fast path if all array members processed so
+ 			 * far belong to the same chip as this one but its pin
+ 			 * hardware number is different from its array index.
+ 			 */
+-			if (bitmap_full(array_info->get_mask, descs->ndescs)) {
++			if (bitmap_full(array_info->get_mask, i)) {
+ 				array_info = NULL;
+ 			} else {
+-				__clear_bit(descs->ndescs,
+-					    array_info->get_mask);
+-				__clear_bit(descs->ndescs,
+-					    array_info->set_mask);
++				__clear_bit(i, array_info->get_mask);
++				__clear_bit(i, array_info->set_mask);
+ 			}
+ 		} else {
+ 			/* Exclude open drain or open source from fast output */
+-			if (gpiochip_line_is_open_drain(gc, descs->ndescs) ||
+-			    gpiochip_line_is_open_source(gc, descs->ndescs))
+-				__clear_bit(descs->ndescs,
+-					    array_info->set_mask);
++			if (gpiochip_line_is_open_drain(gc, i) ||
++			    gpiochip_line_is_open_source(gc, i))
++				__clear_bit(i, array_info->set_mask);
+ 			/* Identify 'fast' pins which require invertion */
+ 			if (gpiod_is_active_low(desc))
+-				__set_bit(descs->ndescs,
+-					  array_info->invert_mask);
++				__set_bit(i, array_info->invert_mask);
+ 		}
+ 	}
+ 	if (array_info)
 -- 
 2.53.0
 
