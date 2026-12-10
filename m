@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910475;
-	b=QOwXG958sOhGmch8rpXkzET05L0n2pHGlkkpmnViWrkI3OessUmXsqq7HCLRk53XoNzh
-	 5v1dEhBf4u2Yw89RxyZz103hZ0MipuVWq1wHfulcUZ72bsAtSZcDVkInPNDPtUNWk5LJi
-	 j/CBSXUwsWTb4GbZNL6m9/FKX5VhtIZpDwHCaipp58xhGja2bOeddFNy8pdY8P1jKV+Wc
-	 QAh+D86atVXUdZ3qMbbtjhS9I+1E8kLBta/u/veAWVaHw6/tICoofFrmaCyL1EarX/OuG
-	 IXmNL7k8ZHGUyGJAgrz9Ta41lRMwC732IYUMWOFh9GMI/7x7+bcQ54crAEYbRmEfA1g==
+	t=1796910477;
+	b=BlXINmCkTD/nOWbr8JAcj3MVUPFdMeaMIASNQPdZmSPa0uVVeMTqjrxI474xfzMuQ82a
+	 7M28rwl2aiJVTmVfn0E3/jXbjN8YZkanJByBUSJsz/1Td9aICURnd1gafRCggDXwP84fh
+	 NGiHKRr5WBudlQr0/uwtfE4AUNOBt3E+B4J6/fv40+dtt/+6kHYNW746IDyVEGvExgX4I
+	 t89IpI9AvwywC4URlS97giDRXBXeHyZsaAAAN1Thb1lQe+GGbU7F60Tf3QSFU+H5eV3yL
+	 iEUWTIf29IPYzTiS3RmhyQEqcW4+0/XO7PYkr/2YlOgAKQDUFQJ9gKiQh4RbsimTn4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910475;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UicBsmdUuFDeNUBgNdAHadZnCA9Vp+G6qPqBPgNziug=;
-	b=q8AkeN5pNfXEub0UkZknmziyoJunaGQQslFdpBerG/t8VbGpX0WrgQMP/w6ZqOsYGCpR
-	 tzy51dU3gLuyHfaCFLZYAZfPgcS88mwhFc7D9hBbgrj8C6CTWJZUYdfivloZC0eJ3vI2+
-	 +f7T9M25ypTpMn44sqmpNikYzMDKC8ffvz3pk8jFFYpJotmy6TO3+P3buvAwCbUnyDw5F
-	 Krx5SOTlrFqixbe9aHYrZFhTVC03kXBBk0Y13oA+xHvYeFVet4UBRnjcydOEqAwyRRgmF
-	 qenxayxP9aiSQ9DCPtEstsFiY+9VfcF4qFUnO0uzqX4UoLuzQcbqzeLvPa9dZ7MhM/A==
+	bh=liEw2LPVKrJ3zjLmCCOuEUdyW66DN+1OGI39iOqfU6o=;
+	b=Em0TDnF6oteDnmEsHkszbB8IqBvt2rVdBRi/xN4//jbxUqCsdnHP10KL3BnqKTQL0RnT
+	 qvpilTwF7ynyrar7G1j64WGdQHrXihQuYw5l7VTQBoce39FjM7QzRxDhqkI69A+3P56nK
+	 5/CLOFHIYTvILWdVwfifQQ3MN8hZMKQVH2uOzX7lOuzT9mRazzQ2CMvkjkRbwnDZ/8WWb
+	 xd4257tLg3M8JQyEcKHeu9XaxHZY0gWYxw//pvIuxB9bHUZMuCGd/zl/Xf5WCUob7nvkw
+	 STEU4D4NCZIWhC6OrifrhGsAKHIWO5MTBNiQnubpET0Gc0bu/OKDq+ZYc/mhANes6DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mc7l+Jq1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKpdNKfE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15734606A33B;
-	Thu, 10 Dec 2026 13:47:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6327606A31D;
+	Thu, 10 Dec 2026 13:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mc7l+Jq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B631F00936;
-	Thu, 10 Dec 2026 13:47:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKpdNKfE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371AF1F0092B;
+	Thu, 10 Dec 2026 13:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910474;
-	bh=UicBsmdUuFDeNUBgNdAHadZnCA9Vp+G6qPqBPgNziug=;
+	s=korg; t=1796910477;
+	bh=liEw2LPVKrJ3zjLmCCOuEUdyW66DN+1OGI39iOqfU6o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mc7l+Jq1z2n/JeBboptOETsml2gljjUPA2J6v7vO8qC5WjrhTFfKpVONK5r7P4Q/B
-	 J74ikDbcbST6VEirmontTALDfzn6MLHkEp//Pd0lh6/k5yhS786S5h3C6Bookzg7bX
-	 NKP2jYkolJmPTxdSOtoySw7x4klfCetEvZ7WtafY=
+	b=qKpdNKfEFQJuFB3bNGQs8IlAlyrNxs2fNV15BpleBJzcbptpg4bz+0EKW4sfYF4ys
+	 hF+CVOpcKcVX/D4KjpO0LKuElnOaFy5LTKUzMYX54LktSUs163ruevxjCpDa2Wwv28
+	 J+S0uH840TgAk5DMo2mfJdQ5tJGL31oxiga3oQnA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Jeff Layton <jlayton@kernel.org>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 127/509] xattr: require inode owner or CAP_FOWNER to write user.* xattrs on sockets
-Date: Thu, 10 Dec 2026 14:34:34 +0100
-Message-ID: <20261210134026.733185605@linuxfoundation.org>
+Subject: [PATCH 7.3 128/509] fs: reintroduce SB_I_MULTIROOT
+Date: Thu, 10 Dec 2026 14:34:35 +0100
+Message-ID: <20261210134026.758806362@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,78 +68,128 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Christian Brauner <brauner@kernel.org>
 
-commit edc664da652c4c180af0c74b810ced2c78b741d1 upstream.
+commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 upstream.
 
-Commit dc0876b9846d ("xattr: support extended attributes on sockets")
-enabled user.* extended attributes on S_IFSOCK inodes so services can
-publish protocol discovery metadata (such as user.varlink=1 or /dev/log
-structured logging support) on bound UNIX domain sockets.
+On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
+well (again).
 
-However, connecting to a path-based AF_UNIX socket requires MAY_WRITE on
-the socket inode, so public system daemon sockets in /run and /dev are
-routinely created with mode 0666. Because xattr_permission() allows
-S_IFSOCK writes without checking inode_owner_or_capable(), any
-unprivileged local user who can connect to a 0666 socket can also call
-setxattr() or removexattr() to overwrite or delete the daemon's user.*
-attributes. Moreover, on tmpfs mounts such as /run (where unprivileged
-users normally cannot create files), shmem_xattr_handler_set() uses
-simple_xattr_set() and charges each attribute against the superblock's
-sbinfo->free_ispace pool, allowing an unprivileged user to exhaust /run
-inode space via a 0666 socket and cause -ENOSPC for privileged daemons.
+path_connected() makes ".." fail with ENOENT when the parent isn't
+reachable from the root of the mount anymore. It was added in
+commit 397d425dc26d ("vfs: Test for and handle paths that are
+unreachable from their mnt_root") for directories that get renamed out
+from under a bind mount. To avoid calling is_subdir() for every ".." it
+takes a shortcut. If the root of the mount is the root of the superblock
+every dentry is assumed to be reachable and the check is skipped.
 
-Require inode_owner_or_capable(idmap, inode) when mask & MAY_WRITE is
-requested for user.* extended attributes on S_IFSOCK inodes, matching
-sticky directories while keeping unprivileged MAY_READ discovery intact.
+That doesn't hold for nfs. By default the client shares a single
+superblock between mounts of the same server filesystem, i.e. mounts
+that report the same filesystem identifier and use the same mount
+options. Those mounts can be of disjoint subtrees, e.g. two
+subdirectories of one export. NFSv2 and NFSv3 provide no way to find
+the common root of these trees so s_root is simply the root of whatever
+subtree got mounted first. For that mount mnt_root == s_root and
+path_connected() never calls is_subdir().
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection; a standalone reproducer is
-available upon maintainers' request. The fix was compile-tested with
--Werror and checked with checkpatch.pl --strict; an equivalent fix was
-verified against the reproducer in QEMU/KVM.
+This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
+handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
+which nfs raised on every superblock it might share, and
+path_connected() stopped taking the shortcut for such superblocks.
 
-Fixes: dc0876b9846d ("xattr: support extended attributes on sockets")
+When nfs was converted to the new mount api in commit f2aedb713c28
+("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
+into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
+lost on the way. The changelog doesn't mention it. Nothing else raised
+the flag so from v5.6 onwards path_connected() took the shortcut for nfs
+again.
+
+Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
+noticed that the flag was dead, named the fs_context conversion as the
+commit that removed its last user, and removed the flag together with
+the check in path_connected().
+
+But the flag was only unused because the conversion had dropped it by
+accident. Et voila, we're back in 2018. Mount two disjoint
+subdirectories of the same export with vers=3 and without nosharecache:
+
+    mount -t nfs -o vers=3 srv:/export/a /mnt/a
+    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
+
+Both mounts share a superblock and s_root is the root of /mnt/a. A
+process sits in /mnt/a/D1/D. Someone with write access to both trees
+renames D into b/sub, either on the server, through another client or
+through a mount of a common parent on the same client. For a rename on
+the server it's enough that anyone looks up /mnt/b/D afterwards.
+nfs_lookup() finds the cached directory inode and d_splice_alias()
+moves the existing dentry under the root of /mnt/b.
+
+Now ".." from the old working directory lands in /mnt/b which isn't
+reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
+as well. And if the root of the export is mounted too and someone walks
+down to b/sub through it then the root of /mnt/b gets spliced in below
+it and ".." climbs all the way up to the root of the exported
+filesystem.
+
+This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
+knfsd and both subdirectories mounted over loopback. With this patch
+applied ".." fails with ENOENT instead.
+
+Only mounts whose root is s_root are affected, i.e. the subtree that got
+mounted first and bind mounts of its root. Mounts with nosharecache get
+their own superblock.
+
+Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
+where nfs_fs_mount_common() used to raise it. Like before nfs raises it
+on every superblock it may share, independent of the protocol version.
+That means ".." on such superblocks always goes through is_subdir()
+again.
+
+Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Link: https://patch.msgid.link/20261119192204.2648126-1-dmnk@google.com
+Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
+Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/xattr.c |   10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ fs/namei.c                     |    4 ++--
+ fs/nfs/super.c                 |    2 ++
+ include/linux/fs/super_types.h |    1 +
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
---- a/fs/xattr.c
-+++ b/fs/xattr.c
-@@ -152,9 +152,9 @@ xattr_permission(struct mnt_idmap *idmap
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -822,8 +822,8 @@ static bool path_connected(struct vfsmou
+ {
+ 	struct super_block *sb = mnt->mnt_sb;
+ 
+-	/* Bind mounts can have disconnected paths */
+-	if (mnt->mnt_root == sb->s_root)
++	/* Bind mounts and multi-root filesystems can have disconnected paths */
++	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
+ 		return true;
+ 
+ 	return is_subdir(dentry, mnt->mnt_root);
+--- a/fs/nfs/super.c
++++ b/fs/nfs/super.c
+@@ -1340,6 +1340,8 @@ int nfs_get_tree_common(struct fs_contex
+ 		error = nfs_get_cache_cookie(s, ctx);
+ 		if (error < 0)
+ 			goto error_splat_super;
++		if (!(server->flags & NFS_MOUNT_UNSHARED))
++			s->s_iflags |= SB_I_MULTIROOT;
  	}
  
- 	/*
--	 * In the user.* namespace, only regular files and directories can have
--	 * extended attributes. For sticky directories, only the owner and
--	 * privileged users can write attributes.
-+	 * In the user.* namespace, only regular files, directories, and
-+	 * sockets can have extended attributes. For sticky directories and
-+	 * sockets, only the owner and privileged users can write attributes.
- 	 */
- 	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
- 		switch (inode->i_mode & S_IFMT) {
-@@ -163,13 +163,13 @@ xattr_permission(struct mnt_idmap *idmap
- 		case S_IFDIR:
- 			if (!(inode->i_mode & S_ISVTX))
- 				break;
-+			fallthrough;
-+		case S_IFSOCK:
- 			if (!(mask & MAY_WRITE))
- 				break;
- 			if (inode_owner_or_capable(idmap, inode))
- 				break;
- 			return -EPERM;
--		case S_IFSOCK:
--			break;
- 		default:
- 			return xattr_permission_error(mask);
- 		}
+ 	error = nfs_get_root(s, fc);
+--- a/include/linux/fs/super_types.h
++++ b/include/linux/fs/super_types.h
+@@ -359,5 +359,6 @@ struct super_block {
+ #define SB_I_NOIDMAP	0x00002000	/* No idmapped mounts on this superblock */
+ #define SB_I_ALLOW_HSM	0x00004000	/* Allow HSM events on this superblock */
+ #define SB_I_NO_DATA_INTEGRITY	0x00008000 /* fs cannot guarantee data persistence on sync */
++#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
+ 
+ #endif /* _LINUX_FS_SUPER_TYPES_H */
 
 
