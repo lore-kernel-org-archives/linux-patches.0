@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914307;
-	b=ighaQAYZ+H1RNHsdo9DbUpL0XLRqrgfQrHtJPw5nAomIHYwAKSj65kFOpgjFkPyJXMs9
-	 KGEXI2Hj0byPA/U53uVSdmQx5iwomZiNqwDel5Z71C/yjWz1rS6R5cZlyO6MZbRaWQ/Ri
-	 2V5MtYfMvzj9kYSxBAtzxUeIuUWyL0Nna9T8AbkytU4jhr3+qrdK9nkdiwkKTfzTvzcAU
-	 TNBSDV8NdXNzLm+/Vm/4lOj2msUT35CSgQdINXuAjm/CmrUemQZKZkL5+HFN+4C3zovPy
-	 X0aO9Bqsxhq9nRNL4uCYVU8obu4VRhtuksjhu+oB8Z5k2utRSjJSRGxKZyG3vuoQSxg==
+	t=1796914309;
+	b=wAkJJfFp3Hu7izDJVlHbESL1wxzNMnTYJHvXPP1xue0aUklHQKe/WJsDtXuIySLFgyqx
+	 uUN1Ss0VVGmHYjqSTPURVIAZsiFdWCkv1UYZYT2JDN6P3EITrP0c1W0Q12nfZK4F1ZhPo
+	 iiCCjJ6eiCtdjE8jG5KkKfCxPlr5o02D8lhPdrCXQMU3VIn1KPqIjkXDeYHLQLqVtyXLC
+	 jQzbr8l2I88etwhPXeZBFsC9drxD1q8j1cbi6/s7dzsu9KCJCjH+FNi7VQkYkRQoi1zje
+	 idrz717PLASHfsovnHyBVL/d3f9BRhgVYFxX1BmoRcwg0HRPjs958pIu1ItUQ4MJQOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uFacqCGi3ki5GWCAy329fY39U+1+VAZPnNhZklUBj9o=;
-	b=B8xEdH9GslxPRUBoDktshEaIDD9MfQpHDfV00RU2Bv7QX9fsHAujLFW4FUymTWHmYjxp
-	 usgtmjWPhKCxcLvCcUB8uXi3AiRn24KUEj/U/dODo2hG4kOmKrYLA2WQM9Dge1YKYGlJc
-	 swKN5zydZRJ3iKma1sF3o57gQaDLopvRDmP4arUTIQ9H9mUE+5iFR6kIoMY8wpuy/f0lJ
-	 IH6vWu4GzXhdtkFnW4i5G0lp89DV4eGGg051c09hXjbNsjDczupsv4D4m6dxdULYN32pZ
-	 oaVFh/VGrMFDfAL1vCRkujixC69px1dmUts8oGjtVWj1j3BfCATdIS3RbOq0PWzpWuQ==
+	bh=/OnI3YV782KuIdO7xMh4KUq2BQvx3EN9r6kr6qAZUYw=;
+	b=eNXyz7u0kuyiHRO/mmD6Vhac8WT+YXl6+frzvhlYoQ2Zql67GBFdfU20t3b/2r/oIN/G
+	 L8T6LeXfrWyb6sYiD+pZI3oYsZqvqD3n4iwQMNa0mtplTBuuZIsahD4VJOaBwPgfgDv0H
+	 BsH4B5DmcIfeARxStgQZxB1YXV+4UoLJuNsZJ0kBDa7DKB4Vp+n+wEjemiLzFq9gy7Nyj
+	 KFY6CsWz4z+D40nZXTbwUbjppmitliEoTHYwKmdxYvOAqoEqEyP4raC2tqUGakfqALSMX
+	 fTisEHGwXe/9IatprVt+tKhwKN8zfNnoe3Pz7eilmJSOopVDnvcUi9U3HFS4nEQ2+mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A0xT3PeQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gluWrzD7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09A20606A31D;
-	Thu, 10 Dec 2026 14:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD22F606A31A;
+	Thu, 10 Dec 2026 14:51:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A0xT3PeQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFB31F0092B;
-	Thu, 10 Dec 2026 14:51:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gluWrzD7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EFAD1F0092B;
+	Thu, 10 Dec 2026 14:51:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914306;
-	bh=uFacqCGi3ki5GWCAy329fY39U+1+VAZPnNhZklUBj9o=;
+	s=korg; t=1796914309;
+	bh=/OnI3YV782KuIdO7xMh4KUq2BQvx3EN9r6kr6qAZUYw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A0xT3PeQfQiRLJM37D9RgFTg9Hcy4xltFpTecJBFpuY86YCMBGYzC/8Ul6ZgkXhWa
-	 mlReAD/d9SgViIkh5QKV16iqtsmEopiKosJdxPCW4Cl6nO1Ng2MQVM+f5+d8/ioX+9
-	 mcLY1t++hQe3dE1iNCgs1yJ/VO0/pB9/f2wkOSzY=
+	b=gluWrzD7gmeCgVJd0ftI12dWdesdtsK7+ltfSAV33cGty401gs3XXErNOxyMzhqVc
+	 T1nqTQ3eZYFKxpg2cLXeSvJ7E2UrkzUZFZY+AobM6A/qUYsZssr0fUtmUjEywhk0Gu
+	 LfL2Mooov+S/EQ+jWB5VAW/gFFIxfp8KVV9aExxA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Qu Wenruo <wqu@suse.com>,
 	Filipe Manana <fdmanana@suse.com>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 219/592] btrfs: zoned: dont release active zone reservations for conventional zones
-Date: Thu, 10 Dec 2026 14:34:50 +0100
-Message-ID: <20261210134038.023004820@linuxfoundation.org>
+Subject: [PATCH 6.12 220/592] btrfs: fix return value to report partial success for direct IO writes
+Date: Thu, 10 Dec 2026 14:34:51 +0100
+Message-ID: <20261210134038.048676723@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,51 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 2620bd97e03446f9497afc98297608242abd3e01 ]
+[ Upstream commit d7e82cd9c99ecc0deedce8f90e2ecd558e3c3255 ]
 
-On mount, btrfs_check_active_zone_reservation() releases a reserved
-active zone for each stripe of an active metadata or system block-group.
-Stripes on conventional zones usually hold no active zone on the device,
-so they use up the reservation. Once metadata moves to a sequential
-block-group, its activation fails and the transaction commit aborts
-with -EAGAIN.
+When a direct IO write in btrfs_direct_write() is only partially
+successful, the remaining data may trigger a page fault retry or a
+fallback to buffered I/O. If this subsequent operation encounters an
+error (for example -ENOSPC, -EFAULT, or -EAGAIN if we are in a NOWAIT
+context), the  current error handling logic drops the count of already
+successfully written bytes and returns the negative error code to
+user space:
 
-Only release reservations for stripes holding an active zone, matching
-what finishing the zone gives back.
+    return ret < 0 ? ret : written;
 
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
-Reviewed-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+This goes against the write(2) semantics, which dictate that if some data
+was successfully written before an error occurs, the system call should
+return the number of bytes written.
+
+By returning the error code instead of the short write count, user space
+applications are misled into believing the entire write operation failed
+and that no data was persisted to disk. For append-only workloads that
+blindly retry the entire buffer upon receiving an error, this results in
+a silent data duplication and corruption, as the initial partially
+successful direct IO write is repeated.
+
+Fix this by always returning the number of written bytes if we wrote
+anything, otherwise return an error.
+
+Fixes: 51bd9563b678 ("btrfs: fix deadlock due to page faults during direct IO reads and writes")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ fs/btrfs/direct-io.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 07410a5b393ad..910d8c3a4a76b 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2945,8 +2945,15 @@ void btrfs_check_active_zone_reservation(struct btrfs_fs_info *fs_info)
- 		      (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM)))
- 			continue;
- 
--		for (int i = 0; i < map->num_stripes; i++)
--			map->stripes[i].dev->zone_info->reserved_active_zones--;
-+		for (int i = 0; i < map->num_stripes; i++) {
-+			struct btrfs_zoned_device_info *zinfo = map->stripes[i].dev->zone_info;
-+			u64 physical = map->stripes[i].physical;
-+
-+			if (!test_bit(physical >> zinfo->zone_size_shift, zinfo->active_zones))
-+				continue;
-+
-+			zinfo->reserved_active_zones--;
-+		}
- 	}
- 	spin_unlock(&fs_info->zone_active_bgs_lock);
+diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+index 29b9a95423e2d..df664c41c2b73 100644
+--- a/fs/btrfs/direct-io.c
++++ b/fs/btrfs/direct-io.c
+@@ -1060,20 +1060,36 @@ ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 	/*
+ 	 * Ensure all data is persisted. We want the next direct IO read to be
+ 	 * able to read what was just written.
++	 * On success btrfs_buffered_write() incremented iocb->ki_pos already.
+ 	 */
+ 	endbyte = pos + written_buffered - 1;
+ 	ret = btrfs_fdatawrite_range(BTRFS_I(inode), pos, endbyte);
+-	if (ret)
++	if (ret) {
++		iocb->ki_pos = pos;
+ 		goto out;
++	}
+ 	ret = filemap_fdatawait_range(inode->i_mapping, pos, endbyte);
+-	if (ret)
++	if (ret) {
++		iocb->ki_pos = pos;
+ 		goto out;
++	}
+ 	written += written_buffered;
+-	iocb->ki_pos = pos + written_buffered;
+ 	invalidate_mapping_pages(file->f_mapping, pos >> PAGE_SHIFT,
+ 				 endbyte >> PAGE_SHIFT);
+ out:
+-	return ret < 0 ? ret : written;
++	if (ret == -EIOCBQUEUED)
++		return ret;
++	/*
++	 * Always report partial writes if we wrote something, otherwise it
++	 * could lead to silent corruption for some applications: for example
++	 * if an application does writes to a file opened with append only mode,
++	 * in case we succeed doing a part of the write and then fallback to
++	 * buffered IO and that fails (or return -EAGAIN because we are in a
++	 * NOWAIT context), we mislead the application into trying to write the
++	 * whole buffer again, resulting in duplicating part of the data and
++	 * therefore a corruption at the application level.
++	 */
++	return written > 0 ? written : ret;
  }
+ 
+ static int check_direct_read(struct btrfs_fs_info *fs_info,
 -- 
 2.53.0
 
