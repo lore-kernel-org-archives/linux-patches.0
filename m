@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910712;
-	b=XdsXvA1V692H2ESq16NywKl3WvDUwVXhPsQdiY+Ddno5IHtyjCJUxLrfZLAs/zrYl+ej
-	 tkjPDCX7hXgOo9WhiZ86wzj/VE+6fY2eOG77AnfK9c+4iPfNtc1K5TTVokBAAcl9UipGB
-	 9jI0yAnQEhPzWcAHo4147ra4fiSIkpdqSPA6tupIgo9ZH38PPByyVC5pr7wbKeEyi0ZLL
-	 NqOxop/lgJeGbudTRREyEbRjMnxQtpwd8Zo4GS4Xmsj7lOl74yzOACWLUKHRtvtqeeq32
-	 inFCufmNOmohhZhqWUs1XSVa04er/O7/6J7eq5F1/scsBiOMW15Fk7bvY+wo3Y47OoA==
+	t=1796910715;
+	b=ua0LPRCZgXz2BSb/Fd83tW8S72su2zKwXhyFIGVkwLCgsPqIbDqwS7044u/9DjsIkFeJ
+	 dxjBtmiGdR6kXVuxA+SJs7zMIW3eun+/IfLM4TLEe6CNZZ9KW3qwKnNQKGsxb4mc/Btfq
+	 2kYzx0Wq7WBraoxko18wpJ3mT89Qq9uGdEK+sxOxaL+t7dPv+kyue+KrpbaQ9DPN5dFD5
+	 P9xgbAd322BYVjftfvkPKdDWZWn27CEIINvtZBQDLV4qPCz7c01whkV34WVVfGqlI5GMk
+	 SS//LiHLQ8D3pvo5jSVt9PjWYkr+mnXozjtNt85ywHcprwq7FXqhyFDJXW01SmaWmvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910712;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910715;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WZazdnXSSVx79bliOOOSRINVNqzHj18FF4D78LLitYk=;
-	b=sSu2zEfGF7TrNTvmzZ4qUqbB3nmKWOpefmhxxa0RqhRIAMznOHHuSMPdqUD8wZPLGw3x
-	 AjcrRx+KJRnz48wdbJQX2gbx57ye1AVfHxXmtl3iCicpsxVtLCBH3AY3g7YwKvgOqFulo
-	 Ea5KXsrZYOYhzbACrYp9xypWuXLeep+bIFzN1pYdXJyG/RfoYldx5Hu1VPeDOWtVKQIJK
-	 JWOIzDICbXb2XZ0TOeQGG3DwWeDLA9roKexCGEa7BoYaRmg/yNCUT8VaaNPBi1e7WDoC4
-	 RE2efBabxaAwPdkS+YCFHt7jsN5P9OptRtRJ1aBTaa8nKoYU66tCg1pfad5zN7JmSDg==
+	bh=iPTQcnDsGE+xq4WB36/Dz97q2ZdZRTinsC6JnVtBQto=;
+	b=x/61TpbsiclH2mlStMEjafZafwTAdrCPr/I7LOveeUaAH4R7JKHlwoWAwNJoM6S9o5ZG
+	 nXYpVextj9hBwiTQntk/8vV3xEBPXh+PYf14BMkytIt8KgC637KIOeu1zWPmFTaujAcnf
+	 g+GwMjkQ+k1vE4te7BgNrkJBPtZY1hOAOTMUAevvgRctpTLhPg4wW7C9jAxCykUZHmYMb
+	 vAbNmAJtapM39PXaY3NTyy1K+r4WbESLzz8txeyEPW+Vbl12Uu/DTx0EgLZEeRIEDAGJP
+	 effY8y1a+8LV8YHeBaGE8Be5E0IAU19mzmiIGM00UE3cLOTQcJWPcoiptYtdWePeXTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWlk5klZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nbRh/GH/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB386606A329;
-	Thu, 10 Dec 2026 13:51:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81BD606A31A;
+	Thu, 10 Dec 2026 13:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BWlk5klZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45AFC1F0092B;
-	Thu, 10 Dec 2026 13:51:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbRh/GH/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 102431F0092B;
+	Thu, 10 Dec 2026 13:51:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910711;
-	bh=WZazdnXSSVx79bliOOOSRINVNqzHj18FF4D78LLitYk=;
+	s=korg; t=1796910714;
+	bh=iPTQcnDsGE+xq4WB36/Dz97q2ZdZRTinsC6JnVtBQto=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BWlk5klZYhW22vFyBi+I52hGRDFQ6QlFPYYsN9mMDRfDETfi2RcHn4vilfejEaZLB
-	 RtGAAgtvZe1k/EW4q33ermFD6QFGR5Gbxz9b++oXVX/oRy5YNVTwHFACx6cciHYSbK
-	 yn1xS/wrQFXKICXUeM4f2HJsq/+xGo7GeDDSxa3c=
+	b=nbRh/GH/hCd/8WACUpApNu7GMD6OKT1JqYzhjMbXQ7Yuegrg2INcOTxHPm2vHJMY/
+	 jetAeiipbGpiucd/nRZsm6QAf0tvP4WzDN+8UbQ07l0BV1Jdgx7lbWZgLr2tbnOYM/
+	 eKueCbwzPtxMAXjbWvj4E3TsgpKo85aUrvo83y/M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Mark Korenberg <socketpair@gmail.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 211/509] btrfs: zoned: dont treat a negative zone reservation as free zones
-Date: Thu, 10 Dec 2026 14:35:58 +0100
-Message-ID: <20261210134028.963366898@linuxfoundation.org>
+Subject: [PATCH 7.3 212/509] btrfs: tracepoints: fix wrong order when printing extent map type
+Date: Thu, 10 Dec 2026 14:35:59 +0100
+Message-ID: <20261210134028.988901794@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,85 +69,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Korenberg <socketpair@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit d459ee05a113f4d6abd2722ed0361a219bc6eaa5 ]
+[ Upstream commit 059a83670a1e626ca5a44b9f055e4323638a47d8 ]
 
-reserved_active_zones goes negative when more metadata and system block
-groups are active than were reserved. btrfs_can_activate_zone() then
-reports a free active zone for data even when none is left, so the
-allocator neither finishes a zone nor waits for one. find_free_extent()
-fails with -ENOSPC on a device with plenty of space and cow_file_range()
-drops the dirty range; only the next fsync() or syncfs() reports it.
+If the type is >= EXTENT_MAP_LAST_BYTE we have to print a symbolic string
+defined by __show_map_type(), otherwise we should print "-", however the
+logic is inverted in the show_map_type() macro, so fix the order.
 
-A negative reservation holds nothing back. Treat it as zero for data
-block groups.
-
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Mark Korenberg <socketpair@gmail.com>
+Fixes: 1abe9b8a138c ("Btrfs: add initial tracepoint support for btrfs")
+Link: https://sashiko.dev/#/bug/linux-3be22632-2176-447b-b5bc-5906fba873a8
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 17 ++++++++++++-----
- fs/btrfs/zoned.h |  6 +++++-
- 2 files changed, 17 insertions(+), 6 deletions(-)
+ include/trace/events/btrfs.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index 5070e6e34478c..34d26a888b79a 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2466,12 +2466,13 @@ bool btrfs_zone_activate(struct btrfs_block_group *block_group)
- 		if (zinfo->max_active_zones == 0)
- 			continue;
+diff --git a/include/trace/events/btrfs.h b/include/trace/events/btrfs.h
+index 6ecfab97c1a90..dd862d1f2a2cb 100644
+--- a/include/trace/events/btrfs.h
++++ b/include/trace/events/btrfs.h
+@@ -336,7 +336,7 @@ DEFINE_EVENT(btrfs__inode, btrfs_inode_evict,
+ 		{ EXTENT_MAP_INLINE,	"INLINE"	})
  
--		if (is_data)
--			reserved = zinfo->reserved_active_zones;
- 		/*
--		 * For the data block group, leave active zones for one
--		 * metadata block group and one system block group.
-+		 * For the data block group, leave the active zones reserved
-+		 * for metadata, tree-log and system block groups. A negative
-+		 * reservation holds nothing back, see btrfs_can_activate_zone().
- 		 */
-+		if (is_data)
-+			reserved = max(zinfo->reserved_active_zones, 0);
- 		if (atomic_read(&zinfo->active_zones_left) <= reserved) {
- 			ret = false;
- 			goto out_unlock;
-@@ -2745,8 +2746,14 @@ bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags)
- 			break;
- 		}
+ #define show_map_type(type)			\
+-	type, (type >= EXTENT_MAP_LAST_BYTE) ? "-" :  __show_map_type(type)
++	type, (type >= EXTENT_MAP_LAST_BYTE) ? __show_map_type(type) : "-"
  
-+		/*
-+		 * A negative reservation holds nothing back. Do not count it
-+		 * as free zones: the check below would pass with no active
-+		 * zone left, and the caller would allocate a chunk it cannot
-+		 * activate instead of finishing a zone, then fail with -ENOSPC.
-+		 */
- 		if (flags & BTRFS_BLOCK_GROUP_DATA)
--			reserved = zinfo->reserved_active_zones;
-+			reserved = max(zinfo->reserved_active_zones, 0);
- 
- 		switch (flags & BTRFS_BLOCK_GROUP_PROFILE_MASK) {
- 		case 0: /* single */
-diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
-index 510e9d118c7c8..2225090839f34 100644
---- a/fs/btrfs/zoned.h
-+++ b/fs/btrfs/zoned.h
-@@ -38,7 +38,11 @@ struct btrfs_zoned_device_info {
- 	u32 nr_zones;
- 	unsigned int max_active_zones;
- 	/*
--	 * Reserved active zones for one metadata and one system block group.
-+	 * Reserved active zones for one metadata, one tree-log and one system
-+	 * block group: the reservation made at mount minus the zones of such
-+	 * block groups active on this device now. It is negative when more of
-+	 * them are active than were reserved, which does not mean that there
-+	 * are extra active zones.
- 	 * It can vary per-device depending on the allocation status.
- 	 */
- 	int reserved_active_zones;
+ #define show_map_flags(flag)						\
+ 	__print_flags(flag, "|",					\
 -- 
 2.53.0
 
