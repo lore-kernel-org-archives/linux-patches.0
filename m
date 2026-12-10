@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916350;
-	b=1LmQOs+cQ51pq1th1UGps6f+W8t2d89er9Ny/bs7BOvjqnmXOTNZOs4tqtb+2NCXRxsO
-	 tJfNxfpuQY3MDUckVGAEAtpDK+I6YUR4HFWWXSbgykT593vq++JtbHzlkMPJdupIs3nfv
-	 RfU/JlSGVIdmiNFwv2dDkD2Qgv7ZxOwNagQoZe+n4wA1bjqQnOczuvIeoaYruqk1V/PXj
-	 S5Vb5VQTHlt7GoJL9X9bNCP9d6dcytUeKpKRNkxB5X+o5RgrW95FLHBECh3v2+HaOtwwp
-	 mNPqLWGQ+ZIFsAY8rymwZLfdxyP8UQdB7fccYhUbKSOwP/sHFV1xpzjQHGTqWNfmiQg==
+	t=1796916352;
+	b=mNuYRq3ytbGAXjjvf5j8Mt1FbNRVzK2Knw6iYdQsKSzx7Jsytztk03Fa2l0xNIAKMonp
+	 oY+3VUshVJPT6GB3qCqIYHqF3afFkkYMieV92gTkVCsineUkIWUESvA27rDi/no2Rtxnn
+	 PNyIQY6jtBhLBTQd7qgEmJ4YDCYrXQV0mQeMNklV7cjZnIxbYHXSNm5dNZZhR5Ya3iuCq
+	 il1K7iVmiG9Pja5WkLdHTGs93lxwFNA30Gvj7awVHMZue60xMvZnfp1fcPQJGx+bTVQKm
+	 RiqksDuzGPbE1U2oZnCzfdK2XeQdVbzFSehihBMv9xq3O3zw1tVM8eC8vccLMSqcFIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916350;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916352;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U3GzRHYJb072dxm+ZQbG8KxmPqrP33F5rvS5j5DiFyU=;
-	b=j3qxh5iKkgI78El58CbL9OOUafyMu2EG2BGqh45SBFx5rpQIsKmZUgDw8mPbc6Z0n9JK
-	 tHVxNic+Q9Py8TC+eBbBZr1+VKtARWguWr+UisjWOAQzRfaxiWCEX5kGAuXinUa0I9Ofs
-	 hP4NWfq98qR5qWOoDZ8bgx0wfIy7JALe40MTa6o4b88dKjeASUFFQGXJHOQE4gg+39377
-	 BH5KJplJPUisxzFLEiwsZqzrn/Xa/OLNdDLjsRxLr/bwr28Xo4WLkMhNA+LFZHJvtFwhD
-	 jtKa9U8zllpoafPx8IJmZrnEoYq07P4VJYByA+futPkjLJrHXs43WxcEeE08xi+Nlxw==
+	bh=felUjlkxR4v+zu4dyGlgM8dCwk4vDBKb6U2+uA49GQs=;
+	b=DGVOvlmQNyVM6QiBffWtLdlKC+Z75I8EexHAG+VMgbIzxIaxCMsrcyft9HvwnwHbb6rw
+	 gLwvehFvAouQmwQpYajuFSmmIPBodlLHaPFbuwmExTn1cFFKzyH3fS8gD4HfWr234ZxoF
+	 Fp4gUsNN6wmK5I8N//J3Zb/BcLbuicAUInzouz1Vk05r2jl+HLS9z8fFIA2TyOtDbsL/f
+	 2atk9GE+a0WPU/WVadHINY089qnHTc6eY4vTLvAJHTbFkpzytkexDxFvcuC8T114gFXMt
+	 xMyAbrKq2HXUogpNWuHj52tBgjIFlzJZTzQba1HJNhDxvO1dXIpDU+5MzNF4LkIpleA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hickFYUV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qj25Fh5Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21058606A31A;
-	Thu, 10 Dec 2026 15:25:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C48606A325;
+	Thu, 10 Dec 2026 15:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hickFYUV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBDC61F0092B;
-	Thu, 10 Dec 2026 15:25:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qj25Fh5Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7B691F0092B;
+	Thu, 10 Dec 2026 15:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916349;
-	bh=U3GzRHYJb072dxm+ZQbG8KxmPqrP33F5rvS5j5DiFyU=;
+	s=korg; t=1796916352;
+	bh=felUjlkxR4v+zu4dyGlgM8dCwk4vDBKb6U2+uA49GQs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hickFYUVEEzc4t9q239+GIPRIadubvwmnmRWixs1Mp/7U6GCUhoNAhhft4Ci9Ba/s
-	 bdThyKw9mIlX23X7b677WLrkiRrHb5aPm12zaLH9jwJiq5ClWKhglWHI9/t9xoY1DS
-	 dcj/YNUdI3VB/QD7MU5URun+iLpIlJMRAaieFJZc=
+	b=Qj25Fh5QOjTnPnzT8Ky0EK20mcoQc0I/rGcBVXjheyTWD5l7HUlDesKhzOt5aio43
+	 fTaTabMUBZStN3uNkecX8UTq5mJ0cYCh5BzEgHHvGjT/epozjdI4tlXzC+1G3w4Agj
+	 VYCXXl6iSU1lH3xgqUX4gjPr8JTgmbuhA6gX0jKo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 344/502] s390/cert_store: Unlink before invalidate in invalidate_keyring_keys()
-Date: Thu, 10 Dec 2026 14:38:12 +0100
-Message-ID: <20261210134032.290651344@linuxfoundation.org>
+Subject: [PATCH 6.6 345/502] Bluetooth: MGMT: Fix use-after-free in mgmt_powering_down()
+Date: Thu, 10 Dec 2026 14:38:13 +0100
+Message-ID: <20261210134032.316217548@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,44 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heiko Carstens <hca@linux.ibm.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit a1e3a45cac3d847e8ae81cc7e9db1b7b2c547a0e ]
+[ Upstream commit 7c8dcf322b0d978c80001632c1206d5fe1ee9ba7 ]
 
-If a key is invalidated, the key garbage collector may remove its link
-from the keyring at any time. If that happens the subsequent key_unlink()
-fails.
+mgmt_powering_down() looked up the Set Powered command and read its
+parameters after mgmt_pending_find() dropped mgmt_pending_lock, so the
+command could be unlinked and freed in between. Do the lookup and read the
+parameters while holding the lock.
 
-invalidate_keyring_keys() would then incorrectly return an error, which
-would lead to unregistering the cert_store key type.
-
-Unlink the key first and invalidate it afterwards to avoid this race.
-
-Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-e45413fa-48a6-43f1-90be-638841567534
+Fixes: 302a1f674c00 ("Bluetooth: MGMT: Fix possible UAFs")
+Assisted-by: OpenCode:claude-fable-5.2
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Adjusted the context in mgmt_powering_down() because the HCI_POWERING_DOWN check is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/cert_store.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/bluetooth/mgmt.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
-index 175e38733ca48..8d9fa1e5babc5 100644
---- a/arch/s390/kernel/cert_store.c
-+++ b/arch/s390/kernel/cert_store.c
-@@ -364,10 +364,10 @@ static int invalidate_keyring_keys(struct key *keyring)
- 			continue;
- 		pr_dbf_msg("Invalidating key %08x", current_key->serial);
+diff --git a/net/bluetooth/mgmt.c b/net/bluetooth/mgmt.c
+index 2187998fe8d52..35f5120a47a72 100644
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -10203,16 +10203,24 @@ bool mgmt_powering_down(struct hci_dev *hdev)
+ {
+ 	struct mgmt_pending_cmd *cmd;
+ 	struct mgmt_mode *cp;
++	bool powering_down = false;
  
--		key_invalidate(current_key);
- 		rc = key_unlink(keyring, current_key);
- 		if (rc)
- 			pr_dbf_msg("Couldn't unlink key %08x: %ld", current_key->serial, rc);
-+		key_invalidate(current_key);
- 		key_put(current_key);
- 		if (rc)
- 			break;
+-	cmd = pending_find(MGMT_OP_SET_POWERED, hdev);
+-	if (!cmd)
+-		return false;
++	mutex_lock(&hdev->mgmt_pending_lock);
+ 
+-	cp = cmd->param;
+-	if (!cp->val)
+-		return true;
++	list_for_each_entry(cmd, &hdev->mgmt_pending, list) {
++		if (hci_sock_get_channel(cmd->sk) != HCI_CHANNEL_CONTROL ||
++		    cmd->opcode != MGMT_OP_SET_POWERED)
++			continue;
+ 
+-	return false;
++		/* cmd can only be freed after it is unlinked under the lock */
++		cp = cmd->param;
++		powering_down = !cp->val;
++		break;
++	}
++
++	mutex_unlock(&hdev->mgmt_pending_lock);
++
++	return powering_down;
+ }
+ 
+ void mgmt_device_disconnected(struct hci_dev *hdev, bdaddr_t *bdaddr,
 -- 
 2.53.0
 
