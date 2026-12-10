@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917402;
-	b=NrttjRgWO9YPdO8+RXqF17ZW+jCe+Qp2mXKxcTDkoJU2B+GoLqVwTMBqcYHv7ZqkDGHv
-	 ivJttYx6n36BbLr4DLVffMVdZE8EDp9pXdtVTk6cSVR+Y8lzCUy6NjKDOkPU9xroJTLC6
-	 jhxTpoheAK+/4NsVRxi/8z2669sLjqu/PjqYV92Pqa2Gqu+HKaNz+13/YSrr0tyzGfzzf
-	 60qxdQYA8Lcmyx/JSP//PqPLWQEm38wiz+ZY5TkGUYf1KUShHCTXJuYc0xvL7HPsvsqWL
-	 t0PA7VD43Q6IfyGXT5dRDDaFY0F8bZXJXMbZzgZ/0+YYrS7RkUHW4hrC4aE2WGh6xJA==
+	t=1796917405;
+	b=RJz4Ioo2cKYAD1cOLm6nDqJF5ps880DpMnwRTtsTgqOSZY+JC6c4EXSeb3J8BsJ3wyUv
+	 wbvO5fVHARz6ZfAqfBruHvkKp4NMSHr8xYRIVaNyHIGMIVDRwYz0eSZJ41j9iwqVA5JtE
+	 97MrxobZ0vDCW4c49sadMmTBtFpnSSDrEIWaJWRZR3TOjgDIUqaRNqqhnB4ovXTm939iw
+	 yxr7XP4E8DRd/2X+eljqJ+09XJT6kDqkizJHZwX5HbEn3g8Sgcy+gfGHMJS5fVIUZ39Ht
+	 ihiWgxif+2ozwmZs7qhp0XfRrdpX4DTvVUcwqhDWoaoLL22U5KktamF2T1pGoy29VTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917405;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9MgdJqG0UagYfPwssJr092SmksDs0PPKDcOcErTx0QU=;
-	b=cQDxMaJHlSp2U9cDEtzrJlUCN/8GbxO/P+b0Lv/HXOcPOsc+ZPCIzHaSoQ8MH0ACCAZK
-	 i1LJHjL+l0OHWI7X9xUzWbL0QwwAhmi9QYh/BRD7uecOl5lFNJ3FqwUe9+0M4V2pAxgT+
-	 X5CKF31CUlgKdYwZlO9k/8pvMLvnSKTeQ9V2Si1ztQ31RWeALXMp6kEDThtd8fP/WW2G8
-	 AZhJfIOOuZswwEXRe4aA4T8i3xmrJVI/kv/5g7dvmViBb7tar9a7tZit2Sj/3JrFJMjDe
-	 SHOufzeglDRI8nF0GAGO3ZrK1RO+C+CVYYpLS2VXqbIpp/siS+tpncLSUBmWFASNc1Q==
+	bh=WC6MDMbgztJUcVBul3uuRFr444XbAPKoyIwRvBKPEVY=;
+	b=fKYA8AazknFlGwfAWBrcws/x97YwyS3zRbFtCDW6rUwkhEWBqBM3C/i4hWX5AZdm8cZe
+	 TNfroImt6ZZTa7Fbho8zHsgBH3+180cQN+r5THUdMJ4llYhRm5s91OnnVBuOq7PhFDZy3
+	 ZHafQk5zrrvE+IER+ISYeqIzIR1k1PQAWddwr6fIoG29gY8kpohbLwaaMpOsrmiRMEoAX
+	 mqzTMXMr7HLCVdAoc0zfBqXslM0shEVT9Gn0h4te4CxxPh0rHJZf3cuydtac3/GSfT+nz
+	 NC4wxfGy4E3tvcH9Y/rympFvDuRrdgkkpE0yEGWvttvfGtzcW+s2Re/2BerEaJwRGRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kz+jLWXq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ng/7T77z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE02606A31D;
-	Thu, 10 Dec 2026 15:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426F8606A31A;
+	Thu, 10 Dec 2026 15:43:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kz+jLWXq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC7801F0092B;
-	Thu, 10 Dec 2026 15:43:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ng/7T77z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96F5D1F00936;
+	Thu, 10 Dec 2026 15:43:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917402;
-	bh=9MgdJqG0UagYfPwssJr092SmksDs0PPKDcOcErTx0QU=;
+	s=korg; t=1796917405;
+	bh=WC6MDMbgztJUcVBul3uuRFr444XbAPKoyIwRvBKPEVY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kz+jLWXqw9D6gsVAr5lJkGCP9vFY+tWqEaElz5SbWA7FNRTtUC5rKBEesKlA7blO7
-	 xIKOt9N66ZjtpEPwJNNq9ngMdY3Ino1NHS5F6G+2kWzxfKWEIpqimiYaSRuOx1h3Jp
-	 8XPohAsJ9tLMw9oXOFRCoisIMY17/+al7QCRmVNA=
+	b=ng/7T77zamIEyLduOR/YUx2/TROCHxpmtwjzrONn9cF13G9Mr8WsEugKShF+kjdoL
+	 MiExlEn+KpOnEzgUqDbqIXMTLaw9dH5/x2kbKnUltmL6okhb4lY1mEOJN5zbDU58CG
+	 LrJQw/MbWfObHW5ZXEO/3i1r4csj6TooqJW+CO1Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yu Zhang <yuz08559@gmail.com>,
+	Stjepan Poljak <stjepan.poljak@gmail.com>,
+	Sergii Ushakov <sergiiushakov@google.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 216/443] vhost-vdpa: drop the parents vq callback before the call fd is released
-Date: Thu, 10 Dec 2026 14:36:59 +0100
-Message-ID: <20261210134025.886169831@linuxfoundation.org>
+Subject: [PATCH 6.1 217/443] virtio-blk: clamp max_segments to virtqueue ring size
+Date: Thu, 10 Dec 2026 14:37:00 +0100
+Message-ID: <20261210134025.912799926@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,130 +69,131 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yu Zhang <yuz08559@gmail.com>
+From: Sergii Ushakov <sergiiushakov@google.com>
 
-[ Upstream commit c9c1c1b7b31fc8b9a5d6c04f5f0ae647d081a39d ]
+[ Upstream commit 434d2bc41bd0c0ac576d4d259bd9f2ab49071174 ]
 
-VHOST_SET_VRING_CALL releases the previous call eventfd inside
-vhost_vring_ioctl() -- it swaps the new context into vq->call_ctx.ctx
-and then eventfd_ctx_put()s the old one, which is a synchronous
-kfree(). The parent vdpa device is only told about the change
-afterwards, when vhost_vdpa_vring_ioctl() reaches ops->set_vq_cb().
+In virtblk_add_req(), each request consumes 2 extra descriptors (out_hdr
+and in_hdr) in addition to the data scatter-gather segments.
 
-Parent drivers cache the pointer handed to them in
-vdpa_callback::trigger and do not take a reference on it, so
-throughout that window the parent holds a dangling eventfd_ctx and may
-signal it. The documentation added with the field describes what
-signalling it means but says nothing about how long it stays valid.
+When a hypervisor (e.g. QNX Hypervisor) advertises VIRTIO_BLK_F_SEG_MAX
+with seg_max = 1024 alongside a 1024-entry split ring (vring.num = 1024)
+and VIRTIO_RING_F_INDIRECT_DESC disabled, lim->max_segments is set to
+1024. When the block layer submits requests with 1023 or 1024 data
+segments, total_sg reaches 1025 or 1026. This exceeds vring.num (1024),
+causing virtqueue_add_split() to return -ENOSPC and permanently wedge
+the blk-mq queue.
 
-This is the same hazard that "vhost_vdpa: assign irq bypass producer
-token correctly" addressed for the irq bypass producer token, by
-moving vhost_vdpa_unsetup_vq_irq() ahead of the vhost_vring_ioctl()
-call. The producer token was only one of the two consumers of that
-pointer; the one the parent keeps via ->set_vq_cb() was left behind
-the free.
+Furthermore, the Virtio specification (2.7.5.3.1) requires that a
+descriptor chain never exceed the Queue Size, and virtqueue_add_split()
+falls back to direct descriptors if indirect table allocation fails.
 
-With VDUSE the window is directly reachable from userspace, because
-the device emulation daemon can inject an interrupt at any time from a
-different fd, and neither side shares a lock with the other: VDUSE
-takes vq->irq_lock, vhost takes vhost_dev.mutex + vq->mutex.
+Fix this by:
+1. Rejecting queues with ring_size < 3 at probe, or
+   ring_size < (queue_max_segments + 2) during resume/reset recovery in
+   init_vq().
+2. Unconditionally clamping sg_elems to (ring_size - 2) across all
+   virtqueues in virtblk_read_limits().
 
-  BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave+0x76/0xe0
-  Write of size 4 at addr ffff8881084e8788 by task vduse_uaf/2987
-
-  _raw_spin_lock_irqsave+0x76/0xe0
-  eventfd_signal_mask+0x69/0x120
-  vduse_dev_ioctl+0x337/0x1a60     <- vduse_vq_signal_irqfd(), inlined
-  __x64_sys_ioctl+0x120/0x170      <- VDUSE_VQ_INJECT_IRQ
-
-  Allocated by task 2986:
-   do_eventfd+0x50/0x200
-   __x64_sys_eventfd2+0x2e/0x40
-
-  kmalloc-64, freed 64-byte region [ffff8881084e8780, ffff8881084e87c0)
-
-One thread loops VHOST_SET_VRING_CALL on /dev/vhost-vdpa-N with a
-fresh eventfd and then unbinds it, while another loops
-VDUSE_VQ_INJECT_IRQ on /dev/vduse/<name>. This reproduces in 5 out of
-5 ten-second runs on v7.1.6 and 3 out of 3 on v7.2-rc6. With the patch
-there are no reports in 3 out of 3 runs on either, while the same
-workload still gets ~30000 interrupts per run delivered into live
-eventfds, so the path is still being exercised.
-
-Tell the parent to drop the callback before vhost_vring_ioctl() can
-free the eventfd, mirroring what is already done for the bypass
-producer, and restore it if the ioctl fails -- on failure the swap
-never happened, the old context is still installed, and leaving the
-parent without a callback would silently drop that vq's interrupts.
-
-Clearing the callback only stops a parent from starting to use the
-context; a handler that already loaded it can still be running. For
-parents with a real interrupt, wait for it with synchronize_irq() on
-the vq's irq. VDUSE does not implement get_vq_irq, so that case stays
-covered by the teardown above.
-
-Fixes: 5e68470f4e80 ("vdpa: Add eventfd for the vdpa callback")
-Signed-off-by: Yu Zhang <yuz08559@gmail.com>
+Reported-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Fixes: 0864b79a1533 ("virtio: block: dynamic maximum segments")
+Signed-off-by: Sergii Ushakov <sergiiushakov@google.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260918040436.47982-1-yuz08559@gmail.com>
-[ sashal: Context lines differ because this tree has an explicit producer.token = NULL line after the unsetup call, so the new block goes after it; the added code is otherwise identical to upstream. ]
+Message-ID: <20260918135120.1261150-1-sergiiushakov@google.com>
+[ sashal: Moved the ring-size clamp into virtblk_probe() because virtblk_read_limits() is absent, set vblk->disk to NULL before init_vq(), and added a vblk->vqs = NULL after kfree in init_vq()'s error path. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/vdpa.c | 35 ++++++++++++++++++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
+ drivers/block/virtio_blk.c | 48 ++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 46 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index aaaa180bfe9d2..c783341fdc457 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -578,13 +578,46 @@ static long vhost_vdpa_vring_ioctl(struct vhost_vdpa *v, unsigned int cmd,
- 			    VIRTIO_CONFIG_S_DRIVER_OK)
- 				vhost_vdpa_unsetup_vq_irq(v, idx);
- 			vq->call_ctx.producer.token = NULL;
-+			/*
-+			 * The parent caches call_ctx.ctx in cb.trigger without
-+			 * holding a reference, so it has to stop using it
-+			 * before vhost_vring_ioctl() drops the last one.
-+			 */
-+			cb.callback = NULL;
-+			cb.private = NULL;
-+			cb.trigger = NULL;
-+			ops->set_vq_cb(vdpa, idx, &cb);
-+
-+			/*
-+			 * A parent interrupt handler that loaded the callback
-+			 * before that store can still be running, so wait for
-+			 * it to finish with the context too.
-+			 */
-+			if (ops->get_vq_irq) {
-+				int irq = ops->get_vq_irq(vdpa, idx);
-+
-+				if (irq >= 0)
-+					synchronize_irq(irq);
-+			}
- 		}
- 		break;
- 	}
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 8e20eb74c0594..7a543b675936f 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -670,6 +670,30 @@ static int init_vq(struct virtio_blk *vblk)
+ 		goto out;
  
- 	r = vhost_vring_ioctl(&v->vdev, cmd, argp);
--	if (r)
-+	if (r) {
+ 	for (i = 0; i < num_vqs; i++) {
++		unsigned int ring_size = virtqueue_get_vring_size(vqs[i]);
 +		/*
-+		 * A failure here means the swap never happened and the old
-+		 * context is still installed, so give the parent back the
-+		 * callback that was torn down above.
++		 * Each request consumes 2 extra descriptors (out_hdr and
++		 * in_hdr) in addition to the data segments.
++		 *
++		 * At initial probe (!vblk->disk), each virtqueue must fit at
++		 * least 1 data segment + 2 header descriptors (3).
++		 * On resume/recovery (vblk->disk), each virtqueue must fit the
++		 * existing queue_max_segments() + 2 header descriptors.
 +		 */
-+		if (cmd == VHOST_SET_VRING_CALL && vq->call_ctx.ctx) {
-+			cb.callback = vhost_vdpa_virtqueue_cb;
-+			cb.private = vq;
-+			cb.trigger = vq->call_ctx.ctx;
-+			ops->set_vq_cb(vdpa, idx, &cb);
++		unsigned int min_ring_size = 3;
++
++		if (vblk->disk)
++			min_ring_size = queue_max_segments(vblk->disk->queue) + 2;
++
++		if (ring_size < min_ring_size) {
++			dev_err(&vdev->dev,
++				"virtqueue %u ring size %u is smaller than minimum %u\n",
++				i, ring_size, min_ring_size);
++			vdev->config->del_vqs(vdev);
++			err = -EINVAL;
++			goto out;
 +		}
- 		return r;
++
+ 		spin_lock_init(&vblk->vqs[i].lock);
+ 		vblk->vqs[i].vq = vqs[i];
+ 	}
+@@ -679,8 +703,10 @@ static int init_vq(struct virtio_blk *vblk)
+ 	kfree(vqs);
+ 	kfree(callbacks);
+ 	kfree(names);
+-	if (err)
++	if (err) {
+ 		kfree(vblk->vqs);
++		vblk->vqs = NULL;
 +	}
+ 	return err;
+ }
  
- 	switch (cmd) {
- 	case VHOST_SET_VRING_ADDR:
+@@ -888,7 +914,7 @@ static int virtblk_probe(struct virtio_device *vdev)
+ {
+ 	struct virtio_blk *vblk;
+ 	struct request_queue *q;
+-	int err, index;
++	int err, index, i;
+ 
+ 	u32 v, blk_size, max_size, sg_elems, opt_io_size;
+ 	u32 max_discard_segs = 0;
+@@ -931,6 +957,7 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	mutex_init(&vblk->vdev_mutex);
+ 
+ 	vblk->vdev = vdev;
++	vblk->disk = NULL;
+ 
+ 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
+ 
+@@ -938,6 +965,23 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	if (err)
+ 		goto out_free_vblk;
+ 
++	/*
++	 * virtblk_add_req() uses separate outgoing and incoming header
++	 * descriptors (out_hdr and in_hdr), consuming 2 extra descriptors
++	 * per request in addition to the data segments.
++	 *
++	 * Per virtio specification (2.7.5.3.1), a driver MUST NOT create a
++	 * descriptor chain longer than the Queue Size of the device.
++	 *
++	 * Clamp max_segments to (ring_size - 2) across all virtqueues so
++	 * that a request never exceeds the ring size of any queue.
++	 */
++	for (i = 0; i < vblk->num_vqs; i++) {
++		u32 ring_size = virtqueue_get_vring_size(vblk->vqs[i].vq);
++
++		sg_elems = min_t(u32, sg_elems, ring_size - 2);
++	}
++
+ 	/* Default queue sizing is to fill the ring. */
+ 	if (!virtblk_queue_depth) {
+ 		queue_depth = vblk->vqs[0].vq->num_free;
 -- 
 2.53.0
 
