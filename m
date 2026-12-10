@@ -1,71 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910424;
-	b=b2sOsIV+QZ8yfQqQxGee1tgMvFXHexLRIxK0Stum2JmfzQmC8GQ0J2PadJMn3zX2I6HF
-	 a3DdcNPQEyYl0hO8fQA+BvL6UjrVkzVlvZ5FD4WQI00EeEuPoJS0F9ZSpRmpXQMRVk7bG
-	 C2FHSKFYC57kipG8NF6FSyPXU3omVrRl9LRwYoSxIdOtJndoGmW8GHnkDz00nSejm2Fvi
-	 vx1LJ4OOrExirhX4AVFrdOpIsUCeuZLCd9GPitdWjnEoJh/jwqNxCg0cghfPkaZM7SnnP
-	 Q9kct9+qlZInAkAQMipqbIG5yMHIe5oFtZrK3EyYvus7HP9omoRJSsTzf+nLOHvMvTw==
+	t=1796910427;
+	b=xA/SiQt4DYl73dyI/b6dht98GOKl/e5xrdsDEM1CAYN6hRbmcKkLBGl7GjcthxGjkTRB
+	 5JfAbiHnZIvlN3uTY10v4HxudwN1ZE1zx8QYOK1vdOUV6b+JUGJfPHco+7qCEQpNXjAcv
+	 Yyao+2HY1nYVblL78jSkTZIkKKDKmlh7I6Qa92vFKv6waNP1OMUEVruSRcGpd5qPqNXOu
+	 w9+PIWOR5/8HNJ2HwUYafAT+U2E1ABzri0gxO3DHZImhHKkoRNnf8ylM/fCnhCmTfUnHw
+	 MXkKWbvtuMe7TXTsmngv4Gfh/IQjbWpM4GSOLNrhcO166JtbkT12LwbWq9kifyYJUSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F92gyYnaqU5LT8ctOS95eBGfqHspLCcoQl7R2wGPXXg=;
-	b=EsMAm6uih0p0InU087vJL0k1yAyym3iODE+vq3a2ijlSBtTKSaDXHA1820cO0xN8b4y0
-	 ASdRmotMXjarvh9PsnCqtsxFgc0ITv93t7JI6X/6ewZyD0P/Fhlej8HcnC0UVLk0nWd03
-	 lffgcCmP3aiaLpaE/Wb/XBnQAEfplckA3xEHWkBITCRAZt9e2q/Q7xVCIfF5gJqs3sHav
-	 6nEixLdO7SR8RCZ+lF9C01eRh+kQKV5j7wGO9JgR94E9AyTAaWsW/ef808k8CjROgFYxN
-	 oW3WByyaZ69Ee13sJng68mTOKSSGw5KV1O/mEReF02aat4qaRln6BGuzKVbyhNGklWA==
+	bh=Mf5BYU+DR3YkzK/+9ugN2HVr53Iq6esc7k34JgbhsZo=;
+	b=NA06UKigQrvqi3A0HVWEjVG7ENBYHivcQDsmlz5Uf/kHjeqkYnuflHydzY1gZCN1ZfQz
+	 mMw4s+VRQpqdv7pgp0U66MGzcZvzd5NWMg4XntBiKoqFz8j1x7wiIM6uL+Fa+PS7DhdrI
+	 oddfQwHPnTvdFKPubWqruDMM1eey+uY8L6MulpV6XOTIml/6H1ivmgyh7czARbvDH8GRy
+	 wfPgJZaFEj/LGVaHrDl66CmMgErLUHFdoqmHbUe6oyCBg6xo1WOKgbtJb4zuPMR//EF/x
+	 2mnl8xE9B6MfvmHtze+IGOZR8zpiklCgNoW9Y2JSrNImN8IdsA5KNgiULxMwKkZKDVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YLLR/HpI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RITjDL7R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C171606A31A;
-	Thu, 10 Dec 2026 13:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C163606A327;
+	Thu, 10 Dec 2026 13:47:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YLLR/HpI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C851F00A04;
-	Thu, 10 Dec 2026 13:47:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RITjDL7R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93A361F0092B;
+	Thu, 10 Dec 2026 13:47:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910424;
-	bh=F92gyYnaqU5LT8ctOS95eBGfqHspLCcoQl7R2wGPXXg=;
+	s=korg; t=1796910427;
+	bh=Mf5BYU+DR3YkzK/+9ugN2HVr53Iq6esc7k34JgbhsZo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YLLR/HpIziQhylm7XKSWM0kvOWzf82F4u0MNbn1tI+e22IrQ89k/i1v6N5QH+Eiis
-	 LFF9RsFe7nRyNzPCeNSf+NKezt1JOEkYfIDd2TcI6qDHL2g6w/haHrwYsuQktxdgFw
-	 N/MEcD2kZ7A5K1a7XI+wBDPQGEz0K24GimIdAbgc=
+	b=RITjDL7R24urimBAmvkLnwgnbZQsNPYQFNT9J9VBl455IL/lfFnYaVOcOLCmLLYpL
+	 YNZezx/umEPDH3sOKug9gMEmam6gYSjXJX4qO33na+Y74G+tcC8Y+6WwP8scnjUqMi
+	 1X1nV2VTfFC7d0GC/6IleRyLPlCJlJe56fyr6S0w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nhat Pham <nphamcs@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Lance Yang <lance.yang@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>,
 	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Christopher Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	ryncsn@gmail.com
-Subject: [PATCH 7.3 107/509] mm: vmscan: allow writeout of swapcache folios without anon mappings
-Date: Thu, 10 Dec 2026 14:34:14 +0100
-Message-ID: <20261210134026.209889931@linuxfoundation.org>
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 7.3 108/509] mm/huge_memory: flush dirty file PMDs before removing rmap
+Date: Thu, 10 Dec 2026 14:34:15 +0100
+Message-ID: <20261210134026.235576562@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -87,75 +73,207 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nhat Pham <nphamcs@gmail.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee upstream.
+commit c818150bf00b0b42ff02bffc6a2c36d4f0ff7a52 upstream.
 
-Patch series "mm: fix swapcache writeout and cluster table races", v2.
+Unmapping a file PMD can lose concurrent stores when it races with
+writeback. zap_huge_pmd() removes rmap and drops the PMD lock before the
+gather flushes the TLB. Writeback can then clean the folio while another
+thread can still write through a stale writable TLB entry. Those stores
+do not fault and dirty the folio again. Filesystem DAX has the same
+problem with its dirty tags.
 
-Reviews of vswap and v1 of this series found bugs in existing swap code.
-Allow swapcache writeout without anon mappings, publish cluster tables
-with the allocator locks held, and leave tableless clusters to the
-allocator.
+Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
+has been flushed") fixed the same race for PTEs by adding delayed rmap
+removal to the mmu_gather infrastructure. The PMD path still removes
+rmap before flushing.
 
+Flush the TLB under the PMD lock before removing rmap for dirty file
+PMDs. Skip the early flush at address-space teardown, when no users
+remain, and for mappings without writeback, including shmem and device
+DAX.
 
-This patch (of 3):
+Use tlb_can_delay_rmap() to share the PTE path's architecture checks.
+On s390, clearing the entry already handles TLB synchronization, and
+__tlb_remove_page_size() immediately drops the mapping reference, so
+rmap must be removed first. Make the predicate side-effect-free and set
+the gather's delayed_rmap flag when an entry is actually queued for
+delayed rmap removal.
 
-Unfaulted zswap readahead folios can be dirty and in swapcache without
-an anonymous mapping. pageout() rejects them before swap_writeout(),
-so reclaim cannot write them out while their swap entries remain
-referenced.
+Queue the folio before the early flush, while the gather still has a
+valid range. Keep batching references and drain a full batch only after
+dropping the PMD lock. The early flush resets the gather's TLB state,
+so draining the batch does not flush that range again.
 
-Allow swapcache folios through the filesystem folio check. They already
-have swap entries and can use the existing swap writeout path. Anonymous
-folios outside swapcache have no mapping and already return PAGE_KEEP.
+Although writing to files through mmap is generally discouraged,
+unmapping such mappings may become slower: each dirty file PMD now
+requires a TLB flush under the PMD lock. Future work should properly
+extend the delayed-rmap machinery to PMDs and hold the PMD spinlock
+across multiple entries, so their TLB invalidations and rmap removals
+can be batched.
 
-Link: https://lore.kernel.org/20261110151407.789960-1-nphamcs@gmail.com
-Link: https://patch.msgid.link/20261110151407.789960-2-nphamcs@gmail.com
-Fixes: 84798514db50 ("mm: Remove swap_writepage() and shmem_writepage()")
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-181078@kernel.org/
+Fixes: 4b4bb46d00b3 ("dax: clear dirty entry tags on cache flush")
+Cc: stable@vger.kernel.org
+Reported-by: Kiryl Shutsemau <kas@kernel.org>
+Closes: https://lore.kernel.org/linux-mm/aoWw_iKEDLjKL2jr@thinkstation/
+Reported-by: Chris Mason <mason@kernel.org>
+Link: https://git.kernel.org/linus/5df397dec7c4c08c23bd14f162f1228836faa4ce
+Suggested-by: Lance Yang <lance.yang@linux.dev>
+Suggested-by: Usama Arif <usama.arif@linux.dev>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <ryncsn@gmail.com>
-Cc: <stable@vger.kernel.org>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Fixes: 2d6692e642e7 ("drm/i915: Start writeback from the shrinker")
+Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-2-571883053174@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/vmscan.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
 ---
- mm/vmscan.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ include/asm-generic/tlb.h |   10 +++-------
+ mm/huge_memory.c          |   39 +++++++++++++++++++++++++++++++--------
+ mm/memory.c               |    2 +-
+ mm/mmu_gather.c           |    2 ++
+ 4 files changed, 37 insertions(+), 16 deletions(-)
 
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -642,7 +642,8 @@ static pageout_t pageout(struct swap_io_
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -295,11 +295,7 @@ extern bool __tlb_remove_page_size(struc
+ bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
+ 		unsigned int nr_pages, bool delay_rmap);
+ 
+-/*
+- * This both sets 'delayed_rmap', and returns true. It would be an inline
+- * function, except we define it before the 'struct mmu_gather'.
+- */
+-#define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
++#define tlb_can_delay_rmap() (true)
+ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+ 
+ #endif
+@@ -309,8 +305,8 @@ extern void tlb_flush_rmaps(struct mmu_g
+  * delay anything. That is used on S390, which flushes remote
+  * TLBs synchronously.
+  */
+-#ifndef tlb_delay_rmap
+-#define tlb_delay_rmap(tlb) (false)
++#ifndef tlb_can_delay_rmap
++#define tlb_can_delay_rmap() (false)
+ static inline void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma) { }
+ #endif
+ 
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -2502,10 +2502,12 @@ static inline void zap_deposited_table(s
+ 	mm_dec_nr_ptes(mm);
+ }
+ 
+-static void zap_huge_pmd_folio(struct mm_struct *mm, struct vm_area_struct *vma,
+-		pmd_t pmdval, struct folio *folio, bool is_present)
++static void zap_huge_pmd_folio(struct mmu_gather *tlb, struct vm_area_struct *vma,
++		pmd_t pmdval, struct folio *folio, bool is_present, bool *force_flush)
+ {
+ 	const bool is_device_private = pmd_is_device_private_entry(pmdval);
++	struct mm_struct *mm = tlb->mm;
++	bool delay_rmap = false;
+ 
+ 	if (folio_test_anon(folio)) {
+ 		add_mm_counter(mm, MM_ANONPAGES, -HPAGE_PMD_NR);
+@@ -2513,23 +2515,42 @@ static void zap_huge_pmd_folio(struct mm
+ 		add_mm_counter(mm, mm_counter_file(folio),
+ 			       -HPAGE_PMD_NR);
+ 
+-		if (is_present && pmd_dirty(pmdval))
++		if (is_present && pmd_dirty(pmdval)) {
+ 			folio_mark_dirty(folio);
++			/*
++			 * Remove rmap after the TLB flush if stale TLB entries
++			 * could still be used to write to a mapping that
++			 * supports writeback.
++			 */
++			if (!tlb->fullmm && vma->vm_file &&
++			    mapping_can_writeback(vma->vm_file->f_mapping))
++				delay_rmap = tlb_can_delay_rmap();
++		}
+ 		if (is_present && pmd_young(pmdval) &&
+ 		    likely(vma_has_recency(vma)))
+ 			folio_mark_accessed(folio);
+ 	}
+ 
++	if (!is_present && !is_device_private)
++		return;
++
+ 	/*
+ 	 * Present and device private folios are rmappable. Remove the
+ 	 * rmap after transferring young+dirty to the folio.
  	 */
- 	if (folio_ref_count(folio) != 1 + folio_nr_pages(folio) || !mapping)
- 		return PAGE_KEEP;
--	if (!shmem_mapping(mapping) && !folio_test_anon(folio))
-+	/* Anonymous folios outside swapcache returned PAGE_KEEP above. */
-+	if (!shmem_mapping(mapping) && !folio_test_swapcache(folio))
- 		return PAGE_ACTIVATE;
- 	if (!folio_clear_dirty_for_io(folio))
- 		return PAGE_CLEAN;
+-	if (is_present || is_device_private)
++	if (!delay_rmap)
+ 		folio_remove_rmap_pmd(folio, &folio->page, vma);
+ 
+-	/* Device private folios are pinned. */
++	/* Device private folios are pinned and don't need a TLB flush. */
+ 	if (is_device_private)
+ 		folio_put(folio);
++	else if (__tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE))
++		*force_flush = true;
++
++	if (delay_rmap) {
++		tlb_flush_mmu_tlbonly(tlb);
++		folio_remove_rmap_pmd(folio, &folio->page, vma);
++	}
+ }
+ 
+ static struct folio *normal_or_softleaf_folio_pmd(struct vm_area_struct *vma,
+@@ -2579,6 +2600,7 @@ bool zap_huge_pmd(struct mmu_gather *tlb
+ 	struct mm_struct *mm = tlb->mm;
+ 	struct folio *folio = NULL;
+ 	bool is_present = false;
++	bool force_flush = false;
+ 	bool has_deposit;
+ 	spinlock_t *ptl;
+ 	pmd_t orig_pmd;
+@@ -2603,13 +2625,14 @@ bool zap_huge_pmd(struct mmu_gather *tlb
+ 	folio = normal_or_softleaf_folio_pmd(vma, addr, orig_pmd, is_present);
+ 	has_deposit = has_deposited_pgtable(vma, orig_pmd, folio);
+ 	if (folio)
+-		zap_huge_pmd_folio(mm, vma, orig_pmd, folio, is_present);
++		zap_huge_pmd_folio(tlb, vma, orig_pmd, folio, is_present,
++				   &force_flush);
+ 	if (has_deposit)
+ 		zap_deposited_table(mm, pmd);
+ 
+ 	spin_unlock(ptl);
+-	if (is_present && folio)
+-		tlb_remove_page_size(tlb, &folio->page, HPAGE_PMD_SIZE);
++	if (force_flush)
++		tlb_flush_mmu(tlb);
+ 	return true;
+ }
+ 
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -1794,7 +1794,7 @@ static __always_inline void zap_present_
+ 		ptent = get_and_clear_full_ptes(mm, addr, pte, nr, tlb->fullmm);
+ 		if (pte_dirty(ptent)) {
+ 			folio_mark_dirty(folio);
+-			if (tlb_delay_rmap(tlb)) {
++			if (tlb_can_delay_rmap()) {
+ 				delay_rmap = true;
+ 				*force_flush = true;
+ 			}
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -169,6 +169,8 @@ static bool __tlb_remove_folio_pages_siz
+ 	struct mmu_gather_batch *batch;
+ 
+ 	VM_BUG_ON(!tlb->end);
++	if (delay_rmap)
++		tlb->delayed_rmap = 1;
+ 
+ #ifdef CONFIG_MMU_GATHER_PAGE_SIZE
+ 	VM_WARN_ON(tlb->page_size != page_size);
 
 
