@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912063;
-	b=dUVBa/JiuXKJu7Eu0Mcesot+EKfwaVlvLq5tr9hWozbZRuTzunQ+BCx0ShLmcJu0GPJD
-	 N/o340VoxvCbYOH8rThOU8qmOU58Kf9EiZ2JvEMH48T/JG+S2sEg7qnS42vKj0yFb1u9C
-	 MLLKNQOWXqrHy7i9dI+Tq57jBXaEJ/oGxZStUPsUDdS5lbGNt7EUx96fNIJHbvllCofVk
-	 6t0XlzpWePqlbgEwR7baWnk75cDqevTGIkvbAsIg+bUCGvhvCWcBzRREgwp7GXxQ55uYU
-	 uhYkuLVAYdycXyQSFEeGUtlMzNQrQgUfqN70rFsvX18+VgwzFXs9vHsvu/i9tX9woWw==
+	t=1796912066;
+	b=RvjTmwBtX8rVB1nrxu7HnNe5fGaOgCeV/j7ighzRqIcAc0mDrV+peDfoh6V6ed7At5U8
+	 J0Y26Q5OwqYOBxzJhXM3joBUnDXDP1pZbGnT3rP5sxDAiQFT9bpxG4Zd8Xx8K87I0xbIH
+	 M/JhQ7SsiPduXdUJ66IYc8JCyroZRzx9/cD7gE5iBC12XczHgEaeQ+5j2RAjj7AnqTfzs
+	 YIoztiqm4zf83PsLT6/4LH+NwEAlB/a0mDxJDTiGO0pCdh4d28ApChfpM6yMQvpQAi6jc
+	 dkwiknuuPgZHFe/xRdbXlH7e29pstPDHa4lYyOdW105SyMjAGrf/qV9rauO5OfpNEmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912066;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aiFB8drpeMfyNLhb315kRnbeMYXc5azYRIKHSvzerjU=;
-	b=J4zawQs5Zr5YMujM2iJXWTnk1LgU+37cRitUZdWiLCBaguJdHSRDreb9VS5RFU4O0+jz
-	 51R7iZLrCCsTHPNuQfB9CoYzfu7A18Cf8cetFxifYIzoUsKR6rSGdVA2phwXw+7dWpBtj
-	 7WNFJ5Baoek7PWZ56VzqW0yDubAy6DWvtDaaiTyiRHk7RaIXzf1pI9a5KGE9PX7NOlHqx
-	 jdkIrkNfhxaMM72puo6eqOXCWa6HeYcxUnxbwke71fr3B5F0pJbPTWwPHIsKWNEEL/uT2
-	 JE5tsanputv47RmDi4xnlh2ECpzGiUB+4foLjar6fmnwPRoEsFONm3HGiBKPsTPoC5g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6xR//ASJFF9uBILV8AuM1LUxbY3ljy+nE19cpBj/N5Q=;
+	b=sGMdp9A06iGJZ2vsDE35OlmLPHdj4nm/m52DjzpfjA7F/kPjvSR1tN+xy92OQ4HHlAJ8
+	 I1JGEUHbxWLhrrk7Kl/LIwpE5dmlfKNvY5pOenaAGajxXJLFXuNXh81cp1cRc+mskJv23
+	 ZOpYx9U5mLORdUJ0qbqpZO7OTWnxGLXITXXUHVCXsn1TV2vBpSDfLHq8LgUqfGWFUNVhN
+	 DzbZo+g3vXAdS09KHNeD1VD4pK53hXduiLhMeT3VT0ItwGTF7EEkwuAGarP+EeH2SgomW
+	 o0V991N1arZWEpkv4TBwNHfGXWbZVJGbJSwVqd56f/TvuJOfoTiSuxjN6FVwuTdAD2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8Mqk560;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ba8tCM+K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69C9606A325;
-	Thu, 10 Dec 2026 14:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8801D606A325;
+	Thu, 10 Dec 2026 14:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8Mqk560
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154101F00A04;
-	Thu, 10 Dec 2026 14:14:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ba8tCM+K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4151F00936;
+	Thu, 10 Dec 2026 14:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912063;
-	bh=aiFB8drpeMfyNLhb315kRnbeMYXc5azYRIKHSvzerjU=;
+	s=korg; t=1796912066;
+	bh=6xR//ASJFF9uBILV8AuM1LUxbY3ljy+nE19cpBj/N5Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m8Mqk560hBMnkbM+1VeDt/E82rXXi6VkBBUxx0YvByo9Tw8uj9tpH9igdodb2iU2X
-	 QE2EbGWWn2XNpRNev62l0L2U9iFV4WH7bHdGYVDEoZuB6GHdncHi/T06r/SH3KLC0P
-	 PZzhiR6Pvkf6lU/8Pk043clXyhH2ctr+0lnJuThY=
+	b=Ba8tCM+KZBM4ZvyKQW809dee/FM5EkPDoIcR1zgO7JGYwpQzohtDrtdAHRz/Lz6eN
+	 LSMVvJuerSLCmngywcbrdJkAYBgWrAWk33VTf4JnrJtSyDhRfWYBKKve4MMrkS3t7H
+	 Ux1XE0v59FDKzXs9XgDNTORsJpgnGn7jzSIhH00I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gu Bin <gubin@cmss.chinamobile.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 144/588] tools/virtio/virtio-trace: fix swapped read/write label in path error
-Date: Thu, 10 Dec 2026 14:33:36 +0100
-Message-ID: <20261210134035.790680866@linuxfoundation.org>
+Subject: [PATCH 6.18 180/588] Bluetooth: hci_event: Dont keep the handle of a failed PA sync
+Date: Thu, 10 Dec 2026 14:34:12 +0100
+Message-ID: <20261210134036.744839308@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,49 +62,62 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Gu Bin <gubin@cmss.chinamobile.com>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 2d1f56e5868d5d7c9cb804fa54eef4b580024599 ]
+[ Upstream commit 3bd17f726f20fe6bbc84d60d3c8966e6605de64f ]
 
-make_path() builds the path whose direction is given by
-this_is_write_path, but the pr_err() labels it with the opposite
-direction: "read" when building the write path and "write" when
-building the read path, pointing the user at the wrong side when
-path generation fails. This is a cosmetic fix: only the error
-message text is wrong, the path construction logic is unaffected.
+A failed LE Periodic Advertising Sync Established still stores its invalid
+handle, and the controller gives the same value to the next sync. The
+lookup by handle finds the failed connection first, so the PA reports of
+the next broadcaster go to it and bluetoothd never lists that broadcaster
+(btmon, shortened, on a 6.18.2 based vendor kernel):
 
-Swap the literals so the message matches the attempted path.
+    PA Sync Established: Connection Failed to be Established (0x3e)
+        Sync handle: 0, Advertiser address: 50:1E:2D:00:42:2D
+    PA Sync Established: Success
+        Sync handle: 0, Advertiser address: 50:1E:2D:A1:5F:1C
+    MGMT Device Connected: 50:1E:2D:00:42:2D
 
-Fixes: 108fc82596e3 ("tools: Add guest trace agent as a user tool")
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
-Acked-by: Eugenio Pérez <eperezma@redhat.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261104081903.1834-1-gubin@cmss.chinamobile.com>
+Store the handle only for an established sync.
+
+Fixes: d356c924e7a3 ("Bluetooth: ISO: Handle PA sync when no BIGInfo reports are generated")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/virtio/virtio-trace/trace-agent.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/bluetooth/hci_event.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/tools/virtio/virtio-trace/trace-agent.c b/tools/virtio/virtio-trace/trace-agent.c
-index 7e2d9bbf0b843..555521fc8bfd8 100644
---- a/tools/virtio/virtio-trace/trace-agent.c
-+++ b/tools/virtio/virtio-trace/trace-agent.c
-@@ -130,7 +130,7 @@ static const char *make_path(int cpu_num, bool this_is_write_path)
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 7e63e7a5fb752..0a3cc6d0924ec 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -6637,7 +6637,8 @@ static void hci_le_pa_sync_established_evt(struct hci_dev *hdev, void *data,
  
- 	if (ret <= 0) {
- 		pr_err("Failed to generate %s path(CPU#%d):%d\n",
--			this_is_write_path ? "read" : "write", cpu_num, ret);
-+			this_is_write_path ? "write" : "read", cpu_num, ret);
- 		goto error;
- 	}
+ 	clear_bit(HCI_CONN_CREATE_PA_SYNC, &conn->flags);
  
+-	conn->sync_handle = le16_to_cpu(ev->handle);
++	if (!ev->status)
++		conn->sync_handle = le16_to_cpu(ev->handle);
+ 	conn->sid = HCI_SID_INVALID;
+ 
+ 	mask |= hci_proto_connect_ind(hdev, &ev->bdaddr, PA_LINK,
+@@ -6657,7 +6658,8 @@ static void hci_le_pa_sync_established_evt(struct hci_dev *hdev, void *data,
+ 	if (IS_ERR(pa_sync))
+ 		goto unlock;
+ 
+-	pa_sync->sync_handle = le16_to_cpu(ev->handle);
++	if (!ev->status)
++		pa_sync->sync_handle = le16_to_cpu(ev->handle);
+ 
+ 	if (ev->status) {
+ 		set_bit(HCI_CONN_PA_SYNC_FAILED, &pa_sync->flags);
 -- 
 2.53.0
 
