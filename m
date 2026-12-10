@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915035;
-	b=gvxtSVB8tPcNt04/4sRtQse8vQy0pgIpBLUAtWaaVbke9/DOcAKSxZhtXiTKNOPuLgRE
-	 MgfzLGBHsVgsU8FtslzzDNnpLffRApDQjpc7Qu+LafDAG2wezCpvtZ/qkYAEKQcjNHx1p
-	 DdVnR1jBUTXSX8fSwvtuZxT2JY1EdpzJWqZ80ZzAhRhnM03DUe8LwuMp328ktqYdnqMpa
-	 eyDEPweCKTUOCuTb6l2kRJrqV3BKmaC+wjCbOfDSdLt3dlrXxwlMNxlqF1Nf4WuLO/Dse
-	 MWC6xtCCJtyLWSpJ2RD0ljYHibaZvI7zszeVcZ/HQM1Rm9eYYsuRo6qS6V5n9HRHJFw==
+	t=1796915038;
+	b=Rr+YsocZc+5ZQnsc9PczquxrGvnLr9GiiWPLMWGHZdcy6CibU6nX6CPBw/nD33WULCBz
+	 i41ZAnai4pVe5cz+3F6xEn2izlboLm6GWrkKJPcadVh9Z4Sjz81hbDGkhNLFASGARPUMS
+	 55vVlz55KxaiuB2H3InCp1f5u7u5DPNuzyIChkrUf48rk0NjLv5DqWq6zM0RDC4WkBzLA
+	 EhmR4EJMWeKXCuvtsrkzzDzu5bw/IeX2N8Tb0tiCjjaOw7D585iteGWapT7FJ1yIAPZD5
+	 7w6j39Y8zOe532J4szndNzcIv8l8q8MpW9T48/mSZweB495EXK/FEYm9reFvSN1KnVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915038;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A7zERUR7c9V7AfJ/eYoovyLWTIYB/y1FYJ0zk95aWMU=;
-	b=cmdkToBmawxA+OgvIEQvxMvJ4kq+4I0O5GTZD6xaaTtgm5hg1Wii5B9P/GmKYjyUT+0W
-	 pjsq6OOCLVzckeUsi3jm5CZN3JbtzRLwXUzACzsHKCBWxKSQ9/bKuRF1T6QEZdN3RMDjk
-	 UH6wM2ap88rZTjK7RTZ0Gn7XVlU/uG4T0QBlkN2eCAn8/7XArSUtQcc70xwO9Wv/fDncx
-	 gLU2JiSE1xR+Nhsw35TuaapFp7NudsfsC0leNWwV/bUZD/3sNA4FatRl/FxKf+FQmKPXU
-	 Huip3XvM2W/p//0Nq4A7zmVfpw4AwSl9zCPM0zxfeqvkm4ZwSrIbvTTx4DQQ2xaaS8g==
+	bh=G3K+Igo6lOGKnNNm1u/ZbwbswgOjklRfCozlvpsBhME=;
+	b=dMeanRInfcEb32SZ1Thf30ZS+mjttOwpL1Wp62cYLnzBrGZIM1a6iNUtX/ShtziYOYyT
+	 oz6BMyhumZ/5bEMrEaXGh/NEhrmYW29mj8sLFxFR1r1pGsIAEXkaUsba2SauZKgmIngMI
+	 Nn6lReUIIYaE1Qg+qKOSZceX6gNLqKUU2gDmUZxbUULrUBllnktIPgEqF+ccBrX+Fib2k
+	 fwuWfq1Dgq80YC3/foXWzCddJnL02lc7UrUyMinVRtl+aAK2ui79dP9/ZdFyItxgUra86
+	 rUkvz9/FaOgWvgc11Ew1+lQW4jZFn4oy7rgq4vkwrf30F2oe7WVJI3EbqR08lhaExfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IelZgfdu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SbTsyre0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE72606A31A;
-	Thu, 10 Dec 2026 15:03:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114C5606A31A;
+	Thu, 10 Dec 2026 15:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IelZgfdu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F0D81F00936;
-	Thu, 10 Dec 2026 15:03:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SbTsyre0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682931F0092B;
+	Thu, 10 Dec 2026 15:03:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915035;
-	bh=A7zERUR7c9V7AfJ/eYoovyLWTIYB/y1FYJ0zk95aWMU=;
+	s=korg; t=1796915037;
+	bh=G3K+Igo6lOGKnNNm1u/ZbwbswgOjklRfCozlvpsBhME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IelZgfduD2hoZyaA/5lVyOQH7Ktsi45rxA6KOEOxEta/c4DB4e98aF969tGUxN+OT
-	 pWr5HHxjWNSvVQFjPfFzDwW0KWV/S4GLEaXOXKt8sBHbqJah6qUxA04yHsCdt6VK1A
-	 UlMo5tZhKU02EuGqjzasjqk+uQNcKkYSPACjBD4Y=
+	b=SbTsyre0/X9NyusfLGLi0dTMqQP/tA9lLsu59pGe3TcYiU5U9h9Xz7kxYuun5oMX1
+	 24ZY3uWA+aLXJrY+U0TruYi/m01ANkBOMXFOrgtGz6NCY+6G2qWLIMrxKxplDo8qon
+	 qqu2H6sJMxMGWjxYxOlOttAMjhcX9pIERuX3Zt7c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Miloslav Brada <email@miloslavbrada.cz>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 481/592] smb: client: dont use read data that failed signature verification
-Date: Thu, 10 Dec 2026 14:39:12 +0100
-Message-ID: <20261210134044.459438582@linuxfoundation.org>
+Subject: [PATCH 6.12 482/592] ALSA: usb-audio: Dont queue playback URBs after stop
+Date: Thu, 10 Dec 2026 14:39:13 +0100
+Message-ID: <20261210134044.484347972@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,84 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit a1a0ef3ba8e802060bfc2b0ebf131a2cf98c3b71 ]
+[ Upstream commit 5a6fcabe156e91c6ef2435a74f2d16e6dd39f7c7 ]
 
-When smb2_readv_callback() finds a bad signature, it sets the error in
-rdata->result but leaves rdata->got_bytes alone. Further down, a short
-read that reaches the remote EOF clears the error again:
+Although we've tried to address the corrupted ready_list for the
+playback URBs due to the concurrent start/stop of streams, there seems
+still a slight race: namely, in snd_complete_urb(), the driver checks
+the EP check via ep_state_running() and process
+push_back_to_ready_list() only when the EP isn't stopped.  But since
+the EP state change can still happen between the EP state check and
+push_back_to_ready_list(), push_back_to_ready_list() may queue the
+URBs unexpectedly even after the EP gets stopped.  This may result in
+a list corruption when the stream is restarted.
 
-    size_t trans = rdata->subreq.transferred + rdata->got_bytes;
-    if (trans < rdata->subreq.len &&
-        rdata->subreq.start + trans >= netfs_read_remote_i_size(inode)) {
-            rdata->result = 0;
+The addition to the list itself is properly protected by a lock, so as
+a stop-gap, just add the EP state check again before actually adding
+to the list.
 
-and got_bytes is then added to subreq.transferred. So the last part of a
-file, or all of a small one, is returned even though its signature is
-wrong.
+In a long-term, we should reorganize the code to cover the EP state
+changes more consistently, but this should suffice for the particular
+race, at least.
 
-Clearing got_bytes is not enough on its own. If the read starts at or
-past the cached remote size, for example because the file has grown on
-the server since the size was last fetched, the check above still
-matches and the error turns into EOF, or into a zero-filled tail when
-NETFS_SREQ_CLEAR_TAIL is set.
-
-Clear got_bytes when the signature check fails, as the retry path in the
-same function already does, and only treat a short read as hitting the
-remote EOF when the read itself succeeded. That is what commit
-1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read") describes:
-"clear the error if a short read occurred without error and the read-to
-file position is now at the remote inode size".
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 1da29f2c39b6 ("netfs, cifs: Fix handling of short DIO read")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Stored the verifier error in rdata->result so the existing ictx->remote_i_size EOF check could use the upstream success guard. ]
+Reported-by: Miloslav Brada <email@miloslavbrada.cz>
+Closes: https://lore.kernel.org/awZs88beIhMcOchv@genesis.transkript.cz
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261125141057.2094719-1-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: Replaced the early return under the scoped lock with an ep_state_running(ep) check around list_add_tail() so both paths reach the explicit unlock. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2pdu.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ sound/usb/endpoint.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index c8d273cb3fb1d..522f3b10011e9 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -4652,9 +4652,13 @@ smb2_readv_callback(struct mid_q_entry *mid)
+diff --git a/sound/usb/endpoint.c b/sound/usb/endpoint.c
+index a7ec1e31da383..8d3e1cf87b1f5 100644
+--- a/sound/usb/endpoint.c
++++ b/sound/usb/endpoint.c
+@@ -451,7 +451,9 @@ static void push_back_to_ready_list(struct snd_usb_endpoint *ep,
+ 	unsigned long flags;
  
- 			iov_iter_truncate(&rqst.rq_iter, rdata->got_bytes);
- 			rc = smb2_verify_signature(&rqst, server);
--			if (rc)
-+			if (rc) {
- 				cifs_tcon_dbg(VFS, "SMB signature verification returned error = %d\n",
--					 rc);
-+					      rc);
-+				rdata->result = rc;
-+				/* the data can't be trusted, don't count it */
-+				rdata->got_bytes = 0;
-+			}
- 		}
- 		/* FIXME: should this be counted toward the initiating task? */
- 		task_io_account_read(rdata->got_bytes);
-@@ -4713,11 +4717,9 @@ smb2_readv_callback(struct mid_q_entry *mid)
- 		rdata->result = 0;
- 	} else {
- 		size_t trans = rdata->subreq.transferred + rdata->got_bytes;
--		if (trans < rdata->subreq.len &&
--		    rdata->subreq.start + trans >= ictx->remote_i_size) {
-+		if (!rdata->result && trans < rdata->subreq.len &&
-+		    rdata->subreq.start + trans >= ictx->remote_i_size)
- 			__set_bit(NETFS_SREQ_HIT_EOF, &rdata->subreq.flags);
--			rdata->result = 0;
--		}
- 	}
- 	trace_smb3_rw_credits(rreq_debug_id, subreq_debug_index, rdata->credits.value,
- 			      server->credits, server->in_flight,
+ 	spin_lock_irqsave(&ep->lock, flags);
+-	list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
++	/* don't re-queue after stop_urbs() flushed the list */
++	if (ep_state_running(ep))
++		list_add_tail(&ctx->ready_list, &ep->ready_playback_urbs);
+ 	spin_unlock_irqrestore(&ep->lock, flags);
+ }
+ 
 -- 
 2.53.0
 
