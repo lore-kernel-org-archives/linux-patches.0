@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915269;
-	b=U9wKWo1gdPlZPwejjNV/gtaEzIkJFnxtKjvtyd4NAV3+cFGy0yBh6A1HzhVA7szFSASw
-	 6tlCEdIOrp/vv5WesaGW+MGvfQxVKLTJiuewLE8yFXT9uodXA2yNx9knxJCaPOnTpTF05
-	 mpq4xkq1Aq1jKXt0vOs7otW1tD0H8E8Kiua90uaoKN1AuJTrOpH9wp0StIHZogii7Dtmu
-	 ms5AOmWCXFWmpDP/Zrc1e3k+llt/Wjfx4vPHM+HGSwp3lbZ86gJoirzoe9V22tvaqTF9i
-	 /S4gysGlPnWe4OuW9mAqV3vy/rKP8ggWbdirSPcBJ7a+dLd6WrHnBdy0xR0urytkUvA==
+	t=1796915272;
+	b=j9kE38j9nPpfDWPyMk1CBaJjdrMYVhkbI9lFY85nK1ZeIK6j5ts5yjvHKRsWPh06e183
+	 jDCxud//HgJNqI7Gqb2/YOvvZrGrIRRXp+/beM4PfsO1pf8C+eztyzWMLeNzghy7jUf2/
+	 Fa0dj28TOy7hnek+uy/f6d3HW4DV2xL2yPogeDSOdaKz1YDXISyEfeqMZGcbDN+j0k0bz
+	 NzcOLMcd2c/TlTCqHgYsVoZfi2bW5E30QARL+jVf3FgFV7OUQWjFcTB+YdIqI1sgHIzhp
+	 U0nhHOxoG4WbLxnOpduAAwIemjEtl7qYzaYQOd91j3VlSeE3huyFo/e2NnwZZrP0L3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915272;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a7r5BfRdladxmrS0CK7d90ay42CAZ+8iIc5mSV8cD2o=;
-	b=KrvIq+o72FgVZr+4ZXBfamHx35RDiD4FX7RaAcC5QuhzRF1PmtzRefMLmDgwH1PG3exE
-	 rK6lVk7KftLEf7lXpv71t5ZKH09mIU42706UJGI5bwjErGX1+05W0o7PiaVq7aHfmcIhC
-	 Gm7XeRt0ulM+mqSeDC2mRnthlDbXZxKlNguRsbtP/FWh9ZLqXmSqATAQj2IlGQT8TKYFD
-	 SUXM0O+ZByKOhezWmeXB+zs7g8/h6Jc1AoJUyDl6nTYR8yEdMAiIXuCe6GYVsn2cYQMXw
-	 rUePLHMqfi07t1h5s2lhkdjyr00wCHSnGEk9Mt5hNr1RcSpudOet79gV0S1XA6jY3HQ==
+	bh=Jb/Cq/JgcKZFu8Ap1QUjuevaCnglAXxsGLYPtJLqy4A=;
+	b=qhhNAZDPPdCnDqOjlbyze/TmbA14ddLFkAoxSZ6fwByfbpRUJTkIcNDvETUib7iJF2A1
+	 rFlnUoW08ydZfywIExB2CaoyJkhBbHmbOWlhYsatCd46IrJzfLHifokm1CgGOhL6duCAk
+	 PjFQ2Z8KeWgQY/rECsWkLVR6EkIMzMwLPp6EGtN4JVWsHrPAxqRMJZOTMBMeBkEsXVQEy
+	 /xIHqffcEJS7/N1iQravlz0Ii9pKGpD8GYnFdQ22RlnuW32/9vdTRl9Y92Wp0NSnn9rco
+	 YsvjcMRNC1ZGxVJ7/H+PKMJOOIyVmiYeS7CwLbmC9oS19hynfIFRxp2nL5XAfbgaWhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0CTvyRI6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1KcFKbxT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770FD606A31A;
-	Thu, 10 Dec 2026 15:07:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE1C606A31D;
+	Thu, 10 Dec 2026 15:07:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0CTvyRI6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C214A1F00936;
-	Thu, 10 Dec 2026 15:07:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1KcFKbxT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977F11F00936;
+	Thu, 10 Dec 2026 15:07:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915269;
-	bh=a7r5BfRdladxmrS0CK7d90ay42CAZ+8iIc5mSV8cD2o=;
+	s=korg; t=1796915272;
+	bh=Jb/Cq/JgcKZFu8Ap1QUjuevaCnglAXxsGLYPtJLqy4A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0CTvyRI6jrf+TPULjC82gVcXaK81wuphIslvLnGZD2KXFrNQQbAyx9U3qadLXOtxn
-	 uev7v4WsUF+86iOhKF4kwMPirsmbehglMMyUGWPnfP0sKwTkj4HMPEGZeaaplFcCe1
-	 INj38scbfzUWaRe7IaSbJOAKE4pVbfPyuwf3msuw=
+	b=1KcFKbxTDtTr8z0pkgwYdjN78PhzQrCApiA71Sm+AKNj2ImM4QsZzdg+HrIUXt3lE
+	 zwBQxWGBQNWwBgHO639KpUod3mJBjQMOp1GNEc8DRzCMnChyFkbKJFE4RAdIqj7Ije
+	 je8GBYHynFWvSCwFPWmPBUmU5nc6iQFLnXbeqqXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Turner <mattst88@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.12 564/592] parisc: Let RCU watch interrupts taken from idle
-Date: Thu, 10 Dec 2026 14:40:35 +0100
-Message-ID: <20261210134046.449508824@linuxfoundation.org>
+	David Yang <mmyangfl@gmail.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.12 565/592] dt-bindings: watchdog: arm,sp805: reference the PrimeCell binding
+Date: Thu, 10 Dec 2026 14:40:36 +0100
+Message-ID: <20261210134046.473410860@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,72 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matt Turner <mattst88@gmail.com>
+From: David Yang <mmyangfl@gmail.com>
 
-commit 3bcf3b48cf5642d018e06f50debbc6625f81d7ac upstream.
+commit 4aa6ef16095644ecd8ece085384ea65543867dca upstream.
 
-Commit 73cb4a2d8d7e ("parisc: Use irq_enter_rcu() to fix warning at
-kernel/context_tracking.c:367") switched do_cpu_irq_mask() from
-irq_enter() to irq_enter_rcu() to silence a lockdep_assert_irqs_disabled()
-in ct_irq_enter(). The irq_*_rcu() variants assume that the caller has
-already told RCU about the interrupt, which nothing on parisc does. An
-interrupt taken from the idle loop, where RCU is not watching, then runs
-its handlers with RCU still not watching:
+Unlike the other PrimeCell bindings, the binding ends in
+unevaluatedProperties: false without referencing
+/schemas/arm/primecell.yaml#, so arm,primecell-periphid is not an
+evaluated property on an arm,sp805 node. Two nodes in the tree carry
+that property regardless -- watchdog@a2c000 in hisi-x5hd2.dtsi and
+watchdog@8000 in mps2.dtsi.
 
-  RCU not watching for tracepoint
-  WARNING: include/trace/events/lock.h:68 at lock_release+0x428/0x708, CPU#3: swapper/3/0
-  ...
-  Backtrace:
-   ktime_get_update_offsets_now+0xf4/0x408
-   hrtimer_run_queues+0xd0/0x2e4
-   update_process_times+0xb0/0x2ac
-   tick_periodic+0xac/0x284
-   tick_handle_periodic+0x80/0x150
-   timer_interrupt+0xc0/0xd8
-   __handle_irq_event_percpu+0x10c/0x95c
-   handle_irq_event_percpu+0x34/0xc8
-   handle_percpu_irq+0x10c/0x154
-   generic_handle_irq+0x64/0xb0
-   call_on_stack+0x18/0x24
-   execute_on_irq_stack+0xd4/0x100
-   do_cpu_irq_mask+0x408/0x5c8
-   intr_return+0x0/0xc
-  hardirqs last  enabled at (112229): do_idle+0x158/0x584
+`make CHECK_DTBS=y`:
 
-That assertion fired only because lockdep did not know that interrupts
-are disabled on entry to do_cpu_irq_mask(). Commit a739c9192173
-("parisc: irq: Trace hardirq state in do_cpu_irq_mask()") fixed that by
-calling trace_hardirqs_off() first, so go back to irq_enter() and
-irq_exit().
+  watchdog@a2c000 (arm,sp805): Unevaluated properties are not allowed
+  ('arm,primecell-periphid' was unexpected)
 
-Fixes: 73cb4a2d8d7e ("parisc: Use irq_enter_rcu() to fix warning at kernel/context_tracking.c:367")
-Cc: stable@vger.kernel.org # v6.9+
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Add the reference so the property becomes evaluable; both nodes then
+validate.
+
+Fixes: 73d3e43f9813 ("dt-bindings: watchdog: sp-805: Convert to Json-schema")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261114184257.535546-1-mmyangfl@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/kernel/irq.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ Documentation/devicetree/bindings/watchdog/arm,sp805.yaml |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/arch/parisc/kernel/irq.c
-+++ b/arch/parisc/kernel/irq.c
-@@ -498,7 +498,7 @@ asmlinkage void do_cpu_irq_mask(struct p
+--- a/Documentation/devicetree/bindings/watchdog/arm,sp805.yaml
++++ b/Documentation/devicetree/bindings/watchdog/arm,sp805.yaml
+@@ -16,6 +16,7 @@ description: |+
  
- 	old_regs = set_irq_regs(regs);
- 	trace_hardirqs_off();
--	irq_enter_rcu();
-+	irq_enter();
+ allOf:
+   - $ref: /schemas/watchdog/watchdog.yaml#
++  - $ref: /schemas/arm/primecell.yaml#
  
- 	eirr_val = mfctl(23) & cpu_eiem & per_cpu(local_ack_eiem, cpu);
- 	if (!eirr_val)
-@@ -533,7 +533,7 @@ asmlinkage void do_cpu_irq_mask(struct p
- #endif /* CONFIG_IRQSTACKS */
- 
-  out:
--	irq_exit_rcu();
-+	irq_exit();
- 	set_irq_regs(old_regs);
- 	if (!irqs_disabled_flags(regs->gr[0]))
- 		trace_hardirqs_on();
+ # Need a custom select here or 'arm,primecell' will match on lots of nodes
+ select:
 
 
