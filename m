@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916770;
-	b=d/bXWRPTLAavk/tJdh6cBcj9tYhzxfFW0mZXVoKzPZYt4Hk+SEQG+MlnYvaoSz+uwk2o
-	 ST9PQIWYJjcnUk682GkNimAilmyhe7MGaqBY+HLfgqlLmWgDHayKoVlTtfoVlpmjpglLX
-	 6tPAmPQUTDiYHARQc+dpAuMMf07foB4CMk1WbjpPHBqZ/Vzl47w0L8hedGDza5j/Bl7Ad
-	 ea33FDDqmY+JKO7Yr98wOzb+UHvmVfBo5DgnAHLtwLMOtEuh69y/mlSg6VXud93/riEN5
-	 C5bLN3mVs4+UUluYT6qFKIou+W9IIW6bUmBYc/HNBkyLfdFQQgbOnuGZgd4dhU0NZSg==
+	t=1796916773;
+	b=faBg5Qtz2zGxdpdST5e6uvkyo1mHqKZ9aQja0AJtpEj8v0mpScByn+C9pmgx74uRK7q7
+	 /OTZwgAImhmjQNEPpTHWFZLCIfbXrtPaq2bJDez95z8rPM9w7wDPr0ryLqc7L7Oux0uTn
+	 bzbpZ1t/VPOUs+lMHjs8hJGYkgGWNdqJICWMJaAdv06ETxECqfDyyKRNs5RWEIZS9NAst
+	 jrzA3fNNv2uMrHXHY6UxYIkV4hxR3jyG6zh0xgizGhdBad++W+wUTYbEK3Rw0q9fNHStz
+	 +KrM9hlLIW7zUyhvHvTUHxbFUYE/4TmlaLfTbuvH9I3Xjl7aGrl66qCckcRa2xo1iCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916773;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hyLsdeHyxcZeCfIANKPM6GgNzNzV+TsUWhdcEYyabwo=;
-	b=lQx/xOuE+kE1YnuJKrWZe4hylPdyTrOy/6Qq8nZDXW8vPFBxtZkuf+b4kVRdXdun02Ke
-	 VPjwrMWI9vlOxkFXHfCe4GVtxJXKxCYgPcgrEYK/CxkgabyYJPVisti1AJgbNjkWz/Zwu
-	 lhnLIgq598MYOq10uSjJQmTJ/vcZz6lyT38TW55tAuehzwmDk4LQ0HdComhbGpyOi5Qcc
-	 Vq/qp3rMBKhql3obzoHCE2sbWXTD2CVvotckRInnBwXF16WX8r33zbpvFIQ2INQQrG9cW
-	 uT40xD9wO7snUCae1BXsRr37LTfw4sm4wAWSJVDfBvmbHtUpz8eM73jK89k6m6ndjRQ==
+	bh=w3XvoQcf66Y33H/S+WogvGpBXYZggNXU4HGbRkkedAo=;
+	b=RFYffO3v3zR+0yqafBKy5U08WzdC9Mm602oyT+rgNQ9r8BZR7H7UY4M1IsKZu2GrdNbR
+	 IaxQbjVa9Biy0S0TJwlh18Lyicv3SoS4ttpInvib/ivj8JJk6v5f0ht4nzbuYkYlVMpRj
+	 S5AHM6UhTRNOeVYnlE+oypDf+TOHqrlkVrhtVEphsFKfhXz+rzOPKIJxPUJAwGo90xFQ2
+	 Kj8pTyatnpv2tusKqCZU3xXHLO6hm8AunQRbIlba+/emZadeEArlLL7dWAoEVkRU4eLg0
+	 L2jOK7iVYTo2nGHdh8pbGaIbV7cD7ao5In6C+qcFIJyjAFZrZ6/+G3b4vNMTgUyTF5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKkBalIl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JpBpt4np;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE12606A32E;
-	Thu, 10 Dec 2026 15:32:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F603606A327;
+	Thu, 10 Dec 2026 15:32:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKkBalIl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C7A11F00A04;
-	Thu, 10 Dec 2026 15:32:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JpBpt4np
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0EEB1F0092B;
+	Thu, 10 Dec 2026 15:32:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916770;
-	bh=hyLsdeHyxcZeCfIANKPM6GgNzNzV+TsUWhdcEYyabwo=;
+	s=korg; t=1796916773;
+	bh=w3XvoQcf66Y33H/S+WogvGpBXYZggNXU4HGbRkkedAo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gKkBalIlncB3ZG9J3hI791Et+b9Jh3n0sl+rZ0Nq8GO2MAIRFsrlhLtmRA+wM+y9N
-	 lgw04GcDVJ2rgFrDOyVIoHBlac6/p+OhjwoJ01bIf4bNnMC3G5ptSWNGq9SAVxQf4m
-	 783x2p62mFP/hI2l1S/g9DBND6ElggntM+6PP/jI=
+	b=JpBpt4npkns7QVKeDZ1IMZ91dzDBNRQzoi5Q6GHhP4v+8l8VO0wySpui8H1kVLb/7
+	 Q1JRjGEmsn2YDNL653wmt5WzVtit38vL1FP7kZl895Yo5iVCmsPxc+UlwMHpg54CvR
+	 acPHdIF1KpjfWkc4OieA/M1kBvgrhsHSbl2VjO0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Quanye Yang <quanyeyang@proton.me>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.6 476/502] mptcp: push pending data after a sendmsg copy fault
-Date: Thu, 10 Dec 2026 14:40:24 +0100
-Message-ID: <20261210134035.737067093@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Minas Harutyunyan <hminas@synopsys.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.6 494/502] usb: dwc2: wait for the TT clear in endpoint_disable
+Date: Thu, 10 Dec 2026 14:40:42 +0100
+Message-ID: <20261210134036.211763901@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,56 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Quanye Yang <quanyeyang@proton.me>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 68f465e3d9ce46bf78c8543aadf147eefa9f9cf4 upstream.
+commit 826d8fe80db5450d5f526d57f33eaf3111428cca upstream.
 
-mptcp_sendmsg() copies into the msk write queue first, then
-__mptcp_push_pending() on the success path. tcp_sendmsg_locked()
-does the opposite: its do_error path jumps to out, and out
-calls tcp_push() when copied > 0.
+When a split transaction fails, dwc2_hc_handle_tt_clear() sets
+qh->tt_buffer_dirty and calls usb_hub_clear_tt_buffer(). The hub driver
+stores urb->ep in its list and hub_tt_work() hands it back to
+_dwc2_hcd_clear_tt_buffer_complete() after the CLEAR_TT_BUFFER request to
+the hub, which can take up to a second if the hub does not answer.
 
-A later iovec fault (copy_from_iter / -EFAULT) after a successful
-iteration therefore returns the partial byte count but leaves the
-already-queued dfrag on rtx_queue. No subflow packet is sent, no
-retransmission timer is armed, and DATA_FIN stays blocked on
-first_pending.
+Nothing keeps the endpoint until then. dwc2_hcd_endpoint_disable() only
+waits for the QTD list to drain and frees the QH. If the full or low
+speed device is unplugged, usb_disconnect() goes on to free the
+usb_device and its configurations, which hold the struct
+usb_host_endpoint. The callback then reads ep->hcpriv from freed memory
+and, if it is not NULL, clears a bit in whatever it points to. A change
+of the configuration or altsetting only frees the QH, under a callback
+which has loaded ep->hcpriv without the lock.
 
-Push in do_error when copied is already non-zero. Do not move
-the push to out: copied is a size_t, and sk_stream_error()
-stores a negative errno there.
+A device which contains a hub can provoke this: fail a transaction of
+the downstream device, report its disconnection and hold back the answer
+to CLEAR_TT_BUFFER.
 
-The issue was spot by Sashiko, but easy to reproduce with Packetdrill:
+The HCD has to wait, like ehci_endpoint_disable(),
+xhci_endpoint_disable() and fotg210_endpoint_disable() do. hub_tt_work()
+calls the callback for every entry, also if the request failed, and
+hub_quiesce() flushes the work, so the wait ends.
 
-  writev(4, [{..., 32728}, {NULL, 4096}], 2) = 32728
-
-Fixes: d9ca1de8c0cd ("mptcp: move page frag allocation in mptcp_sendmsg()")
-Cc: stable@vger.kernel.org
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/640
-Signed-off-by: Quanye Yang <quanyeyang@proton.me>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Fixes: d9ca1de8c0cd ("mptcp: move page frag allocation in mptcp_sendmsg()")
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-2-bf7656de653e@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 7359d482eb4d ("staging: HCD files for the DWC2 driver")
+Cc: stable <stable@kernel.org>
+Cc: Minas Harutyunyan <hminas@synopsys.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-19-b9751ddb9c7c@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/usb/dwc2/hcd.c |   15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -1962,8 +1962,10 @@ out:
- 	return copied;
+--- a/drivers/usb/dwc2/hcd.c
++++ b/drivers/usb/dwc2/hcd.c
+@@ -1993,6 +1993,21 @@ static int dwc2_hcd_endpoint_disable(str
+ 		}
+ 	}
  
- do_error:
--	if (copied)
-+	if (copied) {
-+		__mptcp_push_pending(sk, msg->msg_flags);
- 		goto out;
++	/*
++	 * The hub driver still has a pointer to the endpoint. Wait until it
++	 * has called _dwc2_hcd_clear_tt_buffer_complete().
++	 */
++	while (qh->tt_buffer_dirty) {
++		spin_unlock_irqrestore(&hsotg->lock, flags);
++		msleep(20);
++		spin_lock_irqsave(&hsotg->lock, flags);
++		qh = ep->hcpriv;
++		if (!qh) {
++			rc = -EINVAL;
++			goto err;
++		}
 +	}
++
+ 	dwc2_hcd_qh_unlink(hsotg, qh);
  
- 	copied = sk_stream_error(sk, msg->msg_flags, ret);
- 	goto out;
+ 	/* Free each QTD in the QH's QTD list */
 
 
