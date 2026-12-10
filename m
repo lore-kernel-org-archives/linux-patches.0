@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913425;
-	b=i547jyLx1lf/7+GUOMNeWofW1dYPV0szrGQpdwR1ujPu2dccrV3pDklI3BNEjbraTxDz
-	 ghRepRh0z5lcdYHannApD1hEJvVwWIujuHbyObEV+gyiAkPdCO7/qLa/FQd9m9KC/RzHm
-	 gAgGVHwOWCUj4oz9lNThd0pITJT7YMsMZnM6dOPhlUA2lKcaLobOzmi8vLsfrz7yrD9qj
-	 CH3+0zwDebppyYFKP+Aa32YtD/2LJZoI9pd6LAqzfPdf3U3L2JPa4jkCFcpLhK68LorkM
-	 jK/4r0iAypOvKVMnms99Y0O7fS0DH9O10ESzZu+K+JHJogLkAU/NA176b71LaN4BOHA==
+	t=1796913428;
+	b=W9y65fwYPXDexjqVVMPCb6IhlkUCqoMhS4gn6q4JoAzQcBOlRluYskKkzQT3PVmIxIne
+	 lCRU0kS0VKn5q9uz7+zMicVfJnv7lv7TFZIMBc/o3c0e+PT8mR/IRw36+JUa8Pt/pDNuk
+	 awYzV46xKLaNx4FPV527COaC9Hd0Z2mNt+BjINyraMJYDiV9OX/jwDxQLDkMYaSdcLbHo
+	 Lh1bse3xAvP5Wlle6Vt77NgKEvBbpl9+4kpxP9ip9zoBN9u1ZhY0iQdoz9boemVTWLRVD
+	 PAwsIs9gZSk4jAwgDhgh5ue9iPigwI9bOkfoucMeU1Pyrdu63jl2zMjhQSTJ9Zet0IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913428;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uG+nvwL/CFWfpwIsDezoKvypCa5i0u+vyKlCOAXqCp4=;
-	b=zi44fZbgTn0y4K7ct7nNJfCm3kaGgYtH+58v4RLQ1VIJpfGC0Z+dPiifGENdFXK44fTn
-	 A3u6qyPUuuzFRHN1aqvxU35DBbwxs43+L/jy+Ro42Wx5QZ+wZwCjppWaM9se+rnM4nQQW
-	 pi8/JGdDH5PwsBUiy7GF3T6iKNXz9+1CEMd3yrT1Ut713SRcwF67ogX4RVggXqZ0h8lBw
-	 rZgFhudGs4k9ltZhcTZ00BBKm6j1OEI/DDF46/lxkGz/QW+rXEJrPB3Fi7V/jcriNyyZf
-	 2lb3/glWQgAIgoZgw6A69Xx7JLB9VYO0s2tC7cwv68zBRVCzgQ+UlzFzZhD28P2l7OA==
+	bh=c9P3m7JE6IG2rPNxoytvpv9EtvtyO5Nk2tn98WdcxxE=;
+	b=B7mGrkUaaVsUNLhxRtDbK12b5B6+zePRIgTZDBQ64ivHX8swhRFb5dZjA6HrfUIV62X5
+	 pWrqtQPUsxcAYnjxBZHJtxq0CyzYfBfgGFVpieqU45cuU3FjWJbv4pNdAc+kEsMAfawso
+	 EMW263TiD5lozb5PJiKqtKYQri1DCqwMfVHz3ttjYIdgVguj9MJazx/TsuRvZZjAHgOif
+	 SKWBiqmdZNui+aW2hoahPeiDX7kxctVWctTmdJ9bs/jxi2XnMzQkQbezXSG4I02uQGOFS
+	 MNTkuYwuHKEapikCaba72QqgU91QPN7jd16T6LqZLB4gHgCHXzR8mNgmqOWBXoFEMlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N2WMPxIg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9REeIxb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F035606A32D;
-	Thu, 10 Dec 2026 14:37:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28396606A687;
+	Thu, 10 Dec 2026 14:37:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N2WMPxIg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D3F1F00936;
-	Thu, 10 Dec 2026 14:37:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9REeIxb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7857D1F0092B;
+	Thu, 10 Dec 2026 14:37:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913425;
-	bh=uG+nvwL/CFWfpwIsDezoKvypCa5i0u+vyKlCOAXqCp4=;
+	s=korg; t=1796913428;
+	bh=c9P3m7JE6IG2rPNxoytvpv9EtvtyO5Nk2tn98WdcxxE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N2WMPxIgapJDFy/u4EN4wDt94KCYV6Cerd+JL/3uMhn8S0I+lmGvku2gSMFLN0h/r
-	 OYvicC82d1eu5q1kip4aAff6GtcmcRdVwHVbCB0okG3gzuOsNbK8uCPNw3XgYoilaK
-	 EqsZGk/aui2GtSixzx0f8ycWPuantY2aJqGbaBx8=
+	b=W9REeIxbfTMYXY735AJ9Mx2JgWMTwI5yTrSVSt/hE7uYAO4aaBxJD6HlbcYIiVJEk
+	 ldF82UtwZ8IUYcxMlYsltDqpm3QiOEh2M8nWvUF98VRBsQGDuVIfklnzQ0Cv4Cdp5O
+	 fG8Rc8rMCAkZgfZZT8sn1dBhCeS+QMkWNG7sbr1s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 493/588] inet: move reqsk_queue_alloc() to net/ipv4/inet_connection_sock.c
-Date: Thu, 10 Dec 2026 14:39:25 +0100
-Message-ID: <20261210134044.460929885@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.18 476/588] tracing/histograms: Reject non-string fields for synthetic string fields
+Date: Thu, 10 Dec 2026 14:39:08 +0100
+Message-ID: <20261210134044.028819984@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,86 +67,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Lee Jones <lee@kernel.org>
 
-[ Upstream commit d5c539155431cfb93d3ea8080649ea093102a490 ]
+commit c7868604fda5e937678653b8a7f67bdbeed3cb3c upstream.
 
-Only called once from inet_csk_listen_start(), it can be static.
+In check_synth_field(), when a synthetic event field is a string
+(field->is_string) and the histogram field does not match the "char["
+dynamic string shortcut, validation falls through to the generic size
+comparison (which also skips signedness checks for string fields).
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260204055147.1682705-2-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 90fecf474972 ("tcp: drain the queues of a listen() that fails")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Because a dynamic string synthetic field ("__data_loc char[]") has a
+size of sizeof(u64), any 8-byte scalar histogram field, constant, or
+pointer field (including FILTER_PTR_STRING fields that
+create_hist_field() intentionally excludes from HIST_FIELD_FL_STRING)
+passes the fallback check.  Its scalar value is then dereferenced as a
+string pointer in get_field_size() and trace_string().  Likewise, an
+8-byte scalar can match a char[8] static string synthetic field, or a
+char[8] static string field can match an 8-byte scalar synthetic field
+and leak a kernel pointer address.
+
+Propagate HIST_FIELD_FL_STRING to variable references and field
+variables (matching HIST_FIELD_FL_STACKTRACE, with variable aliases
+already excluded from per-element string capture), and reject any
+mismatch between HIST_FIELD_FL_STRING and field->is_string in
+check_synth_field().
+
+Cc: stable@vger.kernel.org
+Fixes: b05e89ae7cf3 ("tracing: Accept different type for synthetic event fields")
+Link: https://patch.msgid.link/20261201142918.1849179-2-lee@kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/request_sock.h      |    2 --
- net/core/request_sock.c         |   24 ------------------------
- net/ipv4/inet_connection_sock.c |    9 +++++++++
- 3 files changed, 9 insertions(+), 26 deletions(-)
+ kernel/trace/trace_events_hist.c |   11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
---- a/include/net/request_sock.h
-+++ b/include/net/request_sock.h
-@@ -191,8 +191,6 @@ struct request_sock_queue {
- 					     */
- };
+--- a/kernel/trace/trace_events_hist.c
++++ b/kernel/trace/trace_events_hist.c
+@@ -2143,7 +2143,7 @@ static int init_var_ref(struct hist_fiel
+ 	ref_field->is_signed = var_field->is_signed;
+ 	ref_field->flags |= var_field->flags &
+ 		(HIST_FIELD_FL_TIMESTAMP | HIST_FIELD_FL_TIMESTAMP_USECS |
+-		 HIST_FIELD_FL_STACKTRACE);
++		 HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
  
--void reqsk_queue_alloc(struct request_sock_queue *queue);
--
- void reqsk_fastopen_remove(struct sock *sk, struct request_sock *req,
- 			   bool reset);
+ 	if (system) {
+ 		ref_field->system = kstrdup(system, GFP_KERNEL);
+@@ -3348,7 +3348,8 @@ static struct field_var *create_field_va
+ 		ret =  -ENOMEM;
+ 		goto err;
+ 	}
+-	var->flags |= val->flags & HIST_FIELD_FL_STACKTRACE;
++	var->flags |= val->flags &
++		(HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
  
---- a/net/core/request_sock.c
-+++ b/net/core/request_sock.c
-@@ -17,30 +17,6 @@
- #include <net/request_sock.h>
+ 	field_var->var = var;
+ 	field_var->val = val;
+@@ -3958,13 +3959,15 @@ static int check_synth_field(struct synt
  
- /*
-- * Maximum number of SYN_RECV sockets in queue per LISTEN socket.
-- * One SYN_RECV socket costs about 80bytes on a 32bit machine.
-- * It would be better to replace it with a global counter for all sockets
-- * but then some measure against one socket starving all other sockets
-- * would be needed.
-- *
-- * The minimum value of it is 128. Experiments with real servers show that
-- * it is absolutely not enough even at 100conn/sec. 256 cures most
-- * of problems.
-- * This value is adjusted to 128 for low memory machines,
-- * and it will increase in proportion to the memory of machine.
-- * Note : Dont forget somaxconn that may limit backlog too.
-- */
--
--void reqsk_queue_alloc(struct request_sock_queue *queue)
--{
--	queue->fastopenq.rskq_rst_head = NULL;
--	queue->fastopenq.rskq_rst_tail = NULL;
--	queue->fastopenq.qlen = 0;
--
--	queue->rskq_accept_head = NULL;
--}
--
--/*
-  * This function is called to set a Fast Open socket's "fastopen_rsk" field
-  * to NULL when a TFO socket no longer needs to access the request_sock.
-  * This happens only after 3WHS has been either completed or aborted (e.g.,
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1375,6 +1375,15 @@ static int inet_ulp_can_listen(const str
- 	return 0;
- }
+ 	field = event->fields[field_pos];
  
-+static void reqsk_queue_alloc(struct request_sock_queue *queue)
-+{
-+	queue->fastopenq.rskq_rst_head = NULL;
-+	queue->fastopenq.rskq_rst_tail = NULL;
-+	queue->fastopenq.qlen = 0;
++	if (!!(hist_field->flags & HIST_FIELD_FL_STRING) != field->is_string)
++		return -EINVAL;
 +
-+	queue->rskq_accept_head = NULL;
-+}
-+
- int inet_csk_listen_start(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	/*
+ 	 * A dynamic string synth field can accept static or
+ 	 * dynamic. A static string synth field can only accept a
+ 	 * same-sized static string, which is checked for later.
+ 	 */
+-	if (strstr(hist_field->type, "char[") && field->is_string
+-	    && field->is_dynamic)
++	if (field->is_string && field->is_dynamic)
+ 		return 0;
+ 
+ 	if (!!(hist_field->flags & HIST_FIELD_FL_STACKTRACE) != field->is_stack)
 
 
