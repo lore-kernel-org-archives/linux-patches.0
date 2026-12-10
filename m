@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917922;
-	b=jDblCCNTsqEwV9eove5mCUGLvSjmangaHT2kbN+ywoZNd/ACI7W9Uok64vEs8fbPEXdz
-	 KX4jPHboI+ISPfHLS1kAGy1Ud4wrjrSyxMsBIPSWlzYy1vJ6GzWrYPXLJA1X9bezdScUi
-	 EVtQWXcX2UYhA/RaDTiW3kGf5O6ygSeq6t70kpm0mXAFkT+Wqkw0365gJWCaYaNwQy0ey
-	 fthiK3FX7QH83yOBArRQuI3AGkf3mbuYClI7dQaHKVdNQYbMAEt6Ddu1swwwLvpMYh5jz
-	 OgAM9VcS5MVhOozt2lcJbHfNbpe2LqhErePou6ZWEaYBMnKODgQmYgjuGutzAdkBltA==
+	t=1796917925;
+	b=lHya/eShDvuWRK4z2K/IUdW3uVRECgKXKLNP6AFO81bh6zJSWiGNvIY37XIJ4YRRybfe
+	 J9OnrNgOx9no5g0+0sSYZBiEtr0W9CskC8B3msb6gDxMmMIPbwwYgK2/r1Q7RsUj8pu1X
+	 U/vftK0njSC8GWSoEzeJ8lqdzH5gGlU1co5Sg4/s9gaEOhpk13wzPhJEgiZUNfs88dMLl
+	 pCkzBjtqu6/jyo2K8VZojKyJIIsQbreyZAm+8FuWrU5nM769vGkbn81hXa3XHyKRlm6yI
+	 IXGsWFANJ3Q+fMT4ipYA+ioxd5JASzBjnp7/hHbxAAwCocE3WddV+MIKSwcM9VkPpZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=px/cTb7usnS1Rfd7hl/iEKqgnrOiJ1y9MEuru1/i9LE=;
-	b=p/qgNhrTcyJ4ijbVzPRBpe2OqoS9vyUapfAJyFmokVkLW/6KYYuDuykqdNsqmanfb9AF
-	 ePXaC5Ppcb8kUU+k9+88UdBjKNZ6aOTF6b+9NKoGETCj83t/RQzMkTf3+cm7bHLItGqHu
-	 t8iLRqfKuXgkvWTnhJXPhOHQ6KWH56ne7syALZojiFR6x8QHAYlre3sOsNMkkP8t8AsJV
-	 K6eMbmpeVo5T9sUq/2UBOmMqmuklwohnAEPnTKlMHO06lZESTxQiZPBFOCfyl+ZPLbMbR
-	 K68rYQn6MUygfqD18POss3JQLENL7HUYRDipjpxTgzgQv7ENc56XpaD+Y1iRG6Gz3vQ==
+	bh=Viq5qVuJoIhasNLsfvf115XWhspFYH8Vmcb+mdyjnrc=;
+	b=IwBPd763+Qy4o+xciGlpsHAfSCOgizRejITaGdX70yj3t80O5htK33/xKazy5ABuSuYI
+	 xj7kYAVj9GAL+X02uljFP1SNAfgiDm5xtgmUARRwsYlUND/ZiUK4h14Pp3XtA11rO6YKj
+	 9gMp+DP+bKkRu63zixTKLvotrJ2tqQ6XtRtygcPxv9Wjl/BB8WBdMYSaNOU2doDcUWbu4
+	 rFfeqNjUpiZofZEpt424Y1Wti6hFxSzv+f9lHwUijT186JtzZAfrw+wg+c5NLa2HZ6ykZ
+	 O6IiWNSxwHYcBuj+YDtD96jA85Ugk47eeDoC6xtaADL8ci5PIMP32j9NQX9Sh7kT2cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="J/ncFMTY";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nI6hO6eS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2691F606A31A;
-	Thu, 10 Dec 2026 15:52:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A61B606A31A;
+	Thu, 10 Dec 2026 15:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J/ncFMTY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 795F21F0092B;
-	Thu, 10 Dec 2026 15:52:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nI6hO6eS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432FB1F0092B;
+	Thu, 10 Dec 2026 15:52:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917922;
-	bh=px/cTb7usnS1Rfd7hl/iEKqgnrOiJ1y9MEuru1/i9LE=;
+	s=korg; t=1796917924;
+	bh=Viq5qVuJoIhasNLsfvf115XWhspFYH8Vmcb+mdyjnrc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J/ncFMTYRX5qh9fiOJoaQwzs7P9zRc/64azoonb4QL5n1anX9t39aRXyv+E31r/zD
-	 RCd/xKqZrj1WgyHImo3nEVmBgdDvB4YOnxJoLQd225rCh+zVU8ytm2Qm31BgaB1LP8
-	 nko+O7NgwJl3PMISkSHM4PPxlRibuDijnYtZJ+nY=
+	b=nI6hO6eSZL1sZcEDwl2MugOw+oqGu7Z6jIzw9XDuScAZR8AI5bhCFx1h7ByEkIyLc
+	 hHntZy7J6kZgq+VV82fUKEQurMxWfB+fWd22/LJLv+3EyPJzlDhZTZQVaXqE04jvmy
+	 kvuajJnjseJCRWlfkTIURZCtoMI+ww4yaon9YC7g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	Chuck Lever <chuck.lever@oracle.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 352/443] drm/amdgpu: release the IMU firmware with the other GFX microcode
-Date: Thu, 10 Dec 2026 14:39:15 +0100
-Message-ID: <20261210134029.452290746@linuxfoundation.org>
+Subject: [PATCH 6.1 395/443] nfsd: move cb_need_restart flag into cb_flags
+Date: Thu, 10 Dec 2026 14:39:58 +0100
+Message-ID: <20261210134030.576145732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,66 +68,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jesse Zhang <Jesse.Zhang@amd.com>
+From: Jeff Layton <jlayton@kernel.org>
 
-[ Upstream commit 85bea8c788852be6fd262381006dabd90946bda4 ]
+[ Upstream commit 32ce62c0f09cdc5a6b06bb38daec9b9a47302437 ]
 
-The IMU firmware of GFX11 and GFX12 is only released when loading the
-microcode fails. Every unload or unbind of such a device leaks it. On
-navi31, binding and unbinding the device leaves:
+Since there is now a cb_flags word, use a new NFSD4_CALLBACK_REQUEUE
+flag in that instead of a separate boolean.
 
-  unreferenced object 0xffff88810dd6cd80 (size 32):
-    comm "modprobe", pid 2891, jiffies 4294943088
-    backtrace:
-      _request_firmware+0x207/0xad0
-      request_firmware+0x3b/0x60
-      amdgpu_ucode_request+0x150/0x330 [amdgpu]
-      amdgpu_device_init+0x2d70/0xa650 [amdgpu]
-      amdgpu_driver_load_kms+0x1e/0x140 [amdgpu]
-
-a struct firmware of 132352 bytes, the size of gc_11_0_0_imu.bin.
-Release it in the free_microcode() functions; with that it's gone.
-
-Fixes: 289bcffb9d76 ("drm/amdgpu: support imu for gfx11")
-Fixes: 32d163768989 ("drm/amd/amdgpu: imu fw loading support")
-Fixes: a0f8297068cf ("drm/amdgpu: add imu support for gc 12_1")
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit ae8aff53de906d98982e3dc3c691a72eb81c844b)
-Cc: stable@vger.kernel.org
-[ sashal: Changed the GFX11 loader to use amdgpu_ucode_release() on validation failure so it clears imu_fw. ]
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
+[ sashal: requeue handling is open-coded on this tree, so both sites are converted to the flag; the trace.h hunk is left out because this tree has no callback lifetime tracepoint ]
+Stable-dep-of: 01c5d5f58a5d ("nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c | 1 +
- drivers/gpu/drm/amd/amdgpu/imu_v11_0.c | 2 +-
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ fs/nfsd/nfs4callback.c | 11 ++++-------
+ fs/nfsd/state.h        |  2 +-
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index b60f3b8a3ae5e..d19ba31f31552 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -447,6 +447,7 @@ static void gfx_v11_0_free_microcode(struct amdgpu_device *adev)
- 	adev->gfx.rlc_fw = NULL;
- 	release_firmware(adev->gfx.mec_fw);
- 	adev->gfx.mec_fw = NULL;
-+	amdgpu_ucode_release(&adev->gfx.imu_fw);
- 
- 	kfree(adev->gfx.rlc.register_list_format);
- }
-diff --git a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-index 3c21128fa1d82..5be3231c1b4f5 100644
---- a/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/imu_v11_0.c
-@@ -77,7 +77,7 @@ static int imu_v11_0_init_microcode(struct amdgpu_device *adev)
- 		dev_err(adev->dev,
- 			"gfx11: Failed to load firmware \"%s\"\n",
- 			fw_name);
--		release_firmware(adev->gfx.imu_fw);
-+		amdgpu_ucode_release(&adev->gfx.imu_fw);
+diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
+index b83ae67625d04..b2ef9e48d492e 100644
+--- a/fs/nfsd/nfs4callback.c
++++ b/fs/nfsd/nfs4callback.c
+@@ -1229,7 +1229,7 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
+ requeue:
+ 	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
+ 		task->tk_status = 0;
+-		cb->cb_need_restart = true;
++		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
  	}
+ 	return false;
+ }
+@@ -1252,7 +1252,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
+ 		if (RPC_SIGNALLED(task) &&
+ 		    !test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
+ 			task->tk_status = 0;
+-			cb->cb_need_restart = true;
++			set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
+ 		}
+ 	} else if (!nfsd4_cb_sequence_done(task, cb)) {
+ 		return;
+@@ -1285,7 +1285,7 @@ static void nfsd4_cb_release(void *calldata)
+ {
+ 	struct nfsd4_callback *cb = calldata;
  
- 	return err;
+-	if (cb->cb_need_restart)
++	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
+ 		nfsd4_queue_cb(cb);
+ 	else
+ 		nfsd41_destroy_cb(cb);
+@@ -1407,9 +1407,7 @@ nfsd4_run_cb_work(struct work_struct *work)
+ 	struct rpc_clnt *clnt;
+ 	int flags;
+ 
+-	if (cb->cb_need_restart) {
+-		cb->cb_need_restart = false;
+-	} else {
++	if (!test_and_clear_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags)) {
+ 		if (cb->cb_ops && cb->cb_ops->prepare)
+ 			cb->cb_ops->prepare(cb);
+ 	}
+@@ -1454,7 +1452,6 @@ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
+ 	INIT_WORK(&cb->cb_work, nfsd4_run_cb_work);
+ 	cb->cb_seq_status = 1;
+ 	cb->cb_status = 0;
+-	cb->cb_need_restart = false;
+ 	cb->cb_holds_slot = false;
+ }
+ 
+diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
+index d2134782b4021..10d1b418e0c7c 100644
+--- a/fs/nfsd/state.h
++++ b/fs/nfsd/state.h
+@@ -68,12 +68,12 @@ struct nfsd4_callback {
+ 	struct nfs4_client *cb_clp;
+ 	struct rpc_message cb_msg;
+ #define NFSD4_CALLBACK_RUNNING		(0)
++#define NFSD4_CALLBACK_REQUEUE		(1)
+ 	unsigned long cb_flags;
+ 	const struct nfsd4_callback_ops *cb_ops;
+ 	struct work_struct cb_work;
+ 	int cb_seq_status;
+ 	int cb_status;
+-	bool cb_need_restart;
+ 	bool cb_holds_slot;
+ };
+ 
 -- 
 2.53.0
 
