@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913811;
-	b=1dtyLo86OyyDQaipFhqHnfE/puFgcjdkJa+IEOdrw3c48rBLvyKVqlWzV9a9ZegRnPF9
-	 3W7Gb3pWPKWrhOI3aDRYAUWZXtVm0/cZV6yeGms1ZjrPmDnzxMkrxO08e+OqEXW8gOsRg
-	 5uVRaPxCf1Ootdi3/suGt4TrVG3udQ/xIqeE84wTNKSGVtKe9eTER+q8S/i4UcweKIfZk
-	 Bqq92F5lQ0VpxFl4MuTXMmsDN4rRVd8/FMmAPQ5UU+z1OOUAEvkZYyCxscI3v2oGhLAiy
-	 naq0rpGQ/eDoKCs9uigEAoZOR5mNNVmSI+2eDqSHjn0D44XK7fqew/wis+TlkhV4rSQ==
+	t=1796913814;
+	b=VTRcw4jliYfMHT3AKJEwPYtPQ86b/sS5+UK64BERKz1JDCOYQKkZZ3Ig+paf/QWsIccG
+	 Ztt9GtdG0BhWjeoy1JYjrlonF6Jn2cJOoJvisYSsZeFiHCaHGOZ7vGEboRI+/wH3NgMU5
+	 AwtPLz9RDKp3rJgAWzasS6ygYaEj7e4BTRXxBJJ+qJHrKvnBDD5a1y6T+qr2YemaYU/wZ
+	 Emb1Gx89iQ5DT6AYRE4mjBeOTdJzF2OUDu/cTdFyIcjnj1dLgB/gZ1UvFiDqcDKlVIqbd
+	 YSl3e/NHLkoX1yX1HiEFgqO9IM557qpgrqo3MZ8lc0qnGejPx9X/wU/tSPv7h3KGHHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913814;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=agS/x/6HPc7rfSuEeKTxuLqcKrVn5stc2+RKh+1GT/o=;
-	b=FBqUKl0TNmBGtm/sxbTy2xdeIuFtho2O8Gbfd+x7tn4K09KTDM842UejiuC5S0vXTX0J
-	 hMyMX5kg0SmbKPpbMEG/hBjjVf4z345uvmUw3HtOARAvWtMc+T3vBtTUBDXuZKrNqr0ma
-	 F8VRfeREZ7bGYY/oZysZJ0crM7sMe2Ywo93GQnto6KOdGk9MOodQgwG/Jn3YsqarBJ69n
-	 xDTzCwvJKR6JQFKrxkaGAnzQs6oSG0Usa4hK3dxX5ZYcbLwOHogSBuw23FcSCzCtFz9ZT
-	 Lq6DY1dGtyZE5r6POLgUc805YqxZCE/DkECBsBkJH4DO6JjKDnpKgjx3g7X+9ZoYbww==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lK9bp41EbgHjQRLQRWOvT32yKo1w4mbb/crUQFK7Ze0=;
+	b=iCrstzjWzYTk4+3lRtizRJ5tNL6KK2d5TvaBVOuaaxERzveiFdatOgx4eT1vJEolcJlA
+	 ibb9jI7Gv+ja3DohVUYOqvEokhf77ahCj11EdODNakoG/H8cYwhPh690OSq9L7NWj2bgk
+	 woGUa2hSYh1QAEYLMSnXDynvhkSh05u8+NLn9p1Vh5vou0skesM8vd9P+FgezpS1XehWE
+	 HZKxZOeBZZtiBfTWiEjrhS2H7489ipn8SCb32+k4g9naf6/QoMLnHRa2Jl14P0r2mFbXC
+	 u4jcTUTUMCT/KBYvk8Ocyoqtwr367/6a/dyyKhJV6+BeoiUQdVdjfky/SIXI5hVR/zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFoOWUN8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQ+u3ErV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E849606A31D;
-	Thu, 10 Dec 2026 14:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20399606A33A;
+	Thu, 10 Dec 2026 14:43:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFoOWUN8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BAA1F0092B;
-	Thu, 10 Dec 2026 14:43:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQ+u3ErV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A581F0092B;
+	Thu, 10 Dec 2026 14:43:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913811;
-	bh=agS/x/6HPc7rfSuEeKTxuLqcKrVn5stc2+RKh+1GT/o=;
+	s=korg; t=1796913814;
+	bh=lK9bp41EbgHjQRLQRWOvT32yKo1w4mbb/crUQFK7Ze0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lFoOWUN8W+ZazPFCM9aw384mzPH8tOYNrrYkl4/ZIejBiCk7TkWgUEJUrt6iEtqEh
-	 2LYea+lls3j3mcZKyjKK3t/y3ygHftCD3bW1HLSQiTOziNgchbz8VUPyq9cpq9d3WB
-	 x3pQvkrx31v1vQb6oJ8BauGgA7O/X/Tcfa0JzSe8=
+	b=mQ+u3ErVw947l+MetzLTy6FpRt6cVzylKeTNRdw10frOkQsNhNq70LaR9vKIkCJpF
+	 xuKq5LZ45G85ys6dvca0Wu8xgnHf//y/Mx/SidyZYZmhXnzitzzka+cffbKZURHM3L
+	 mhTik+cVCKPmQHodNH+cCRGkiTJfbk67fGweiZa4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Thomas Zimmermann <tzimmermann@suse.de>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maarten Lankhorst <dev@lankhorst.se>,
+	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
+	Mika Kahola <mika.kahola@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 043/592] drm/i915/display: fbdev: Move custom restore code to new callback
-Date: Thu, 10 Dec 2026 14:31:54 +0100
-Message-ID: <20261210134033.427623786@linuxfoundation.org>
+Subject: [PATCH 6.12 044/592] drm/i915/display: Flush the fbdev frontbuffer
+Date: Thu, 10 Dec 2026 14:31:55 +0100
+Message-ID: <20261210134033.454125729@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,104 +64,89 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Zimmermann <tzimmermann@suse.de>
+From: Jouni Högander <jouni.hogander@intel.com>
 
-[ Upstream commit 2ef5754c9649151ce438c9b30ec720840762d2a2 ]
+[ Upstream commit f1f5942c3fdac3bb553d0019f60d11ca35f9b836 ]
 
-i915's fbdev contains code for restoring the client's framebuffer. It
-is specific to i195 and cannot be ported to the common fbdev client.
+fbdev invalidates on set_par, blank, pan_display and restore, but never
+flushes. On i915, unrelated rendering may clear the bits; Xe has no
+ORIGIN_CS invalidation, so PSR and FBC can remain disabled indefinitely.
 
-Introduce the callback struct drm_fb_helper.fb_restore and implement
-it for i915. The fbdev helpers invoke the callback after restoring the
-fbdev client.
+Flush after these operations; they are already complete.
 
-Signed-off-by: Thomas Zimmermann <tzimmermann@suse.de>
-Reviewed-by: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Link: https://patchwork.freedesktop.org/patch/msgid/20241212170913.185939-6-tzimmermann@suse.de
-Signed-off-by: Maarten Lankhorst <dev@lankhorst.se>
-Stable-dep-of: f1f5942c3fda ("drm/i915/display: Flush the fbdev frontbuffer")
+Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+Cc: <stable@vger.kernel.org> # v6.8+
+Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
+Reviewed-by: Mika Kahola <mika.kahola@intel.com>
+Link: https://patch.msgid.link/20261102100051.272137-5-jouni.hogander@intel.com
+(cherry picked from commit ab965cbc781e4f4f8f81e48d01e0a0d78c94d369)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/drm_fb_helper.c            |  3 +++
- drivers/gpu/drm/i915/display/intel_fbdev.c | 10 ++++++++--
- include/drm/drm_fb_helper.h                | 13 +++++++++++++
- 3 files changed, 24 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/display/intel_fbdev.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/drm_fb_helper.c b/drivers/gpu/drm/drm_fb_helper.c
-index 2790c594744f8..889089a4b5248 100644
---- a/drivers/gpu/drm/drm_fb_helper.c
-+++ b/drivers/gpu/drm/drm_fb_helper.c
-@@ -243,6 +243,9 @@ __drm_fb_helper_restore_fbdev_mode_unlocked(struct drm_fb_helper *fb_helper,
- 	if (do_delayed)
- 		drm_fb_helper_hotplug_event(fb_helper);
- 
-+	if (fb_helper->funcs->fb_restore)
-+		fb_helper->funcs->fb_restore(fb_helper);
-+
- 	return ret;
- }
- 
 diff --git a/drivers/gpu/drm/i915/display/intel_fbdev.c b/drivers/gpu/drm/i915/display/intel_fbdev.c
-index d0074bd597bf6..780d44a8228c0 100644
+index 780d44a8228c0..1572c64da7e5d 100644
 --- a/drivers/gpu/drm/i915/display/intel_fbdev.c
 +++ b/drivers/gpu/drm/i915/display/intel_fbdev.c
-@@ -286,9 +286,17 @@ static int intelfb_dirty(struct drm_fb_helper *helper, struct drm_clip_rect *cli
- 	return 0;
+@@ -80,9 +80,10 @@ static struct intel_frontbuffer *to_frontbuffer(struct intel_fbdev *ifbdev)
+ 	return ifbdev->fb->frontbuffer;
  }
  
-+static void intelfb_restore(struct drm_fb_helper *fb_helper)
-+{
-+	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
-+
-+	intel_fbdev_invalidate(ifbdev);
-+}
-+
- static const struct drm_fb_helper_funcs intel_fb_helper_funcs = {
- 	.fb_probe = intelfb_create,
- 	.fb_dirty = intelfb_dirty,
-+	.fb_restore = intelfb_restore,
- };
+-static void intel_fbdev_invalidate(struct intel_fbdev *ifbdev)
++/* The console operation has already completed, hence flush not invalidate. */
++static void intel_fbdev_flush(struct intel_fbdev *ifbdev)
+ {
+-	intel_frontbuffer_invalidate(to_frontbuffer(ifbdev), ORIGIN_CPU);
++	intel_frontbuffer_flush(to_frontbuffer(ifbdev), ORIGIN_CPU);
+ }
  
- /*
-@@ -570,8 +578,6 @@ static int intel_fbdev_restore_mode(struct drm_i915_private *dev_priv, bool forc
- 	if (ret)
- 		return ret;
+ FB_GEN_DEFAULT_DEFERRED_IOMEM_OPS(intel_fbdev,
+@@ -96,7 +97,7 @@ static int intel_fbdev_set_par(struct fb_info *info)
+ 
+ 	ret = drm_fb_helper_set_par(info);
+ 	if (ret == 0)
+-		intel_fbdev_invalidate(ifbdev);
++		intel_fbdev_flush(ifbdev);
+ 
+ 	return ret;
+ }
+@@ -108,7 +109,7 @@ static int intel_fbdev_blank(int blank, struct fb_info *info)
+ 
+ 	ret = drm_fb_helper_blank(blank, info);
+ 	if (ret == 0)
+-		intel_fbdev_invalidate(ifbdev);
++		intel_fbdev_flush(ifbdev);
+ 
+ 	return ret;
+ }
+@@ -121,7 +122,7 @@ static int intel_fbdev_pan_display(struct fb_var_screeninfo *var,
+ 
+ 	ret = drm_fb_helper_pan_display(var, info);
+ 	if (ret == 0)
+-		intel_fbdev_invalidate(ifbdev);
++		intel_fbdev_flush(ifbdev);
+ 
+ 	return ret;
+ }
+@@ -290,7 +291,7 @@ static void intelfb_restore(struct drm_fb_helper *fb_helper)
+ {
+ 	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
  
 -	intel_fbdev_invalidate(ifbdev);
--
- 	return 0;
++	intel_fbdev_flush(ifbdev);
  }
  
-diff --git a/include/drm/drm_fb_helper.h b/include/drm/drm_fb_helper.h
-index f80abb89bad16..470f6eea91846 100644
---- a/include/drm/drm_fb_helper.h
-+++ b/include/drm/drm_fb_helper.h
-@@ -99,6 +99,19 @@ struct drm_fb_helper_funcs {
- 	 * 0 on success, or an error code otherwise.
- 	 */
- 	int (*fb_dirty)(struct drm_fb_helper *helper, struct drm_clip_rect *clip);
-+
-+	/**
-+	 * @fb_restore:
-+	 *
-+	 * Driver callback to restore internal fbdev state. If set, fbdev
-+	 * emulation will invoke this callback after restoring the display
-+	 * mode.
-+	 *
-+	 * Only for i915. Do not use in new code.
-+	 *
-+	 * TODO: Fix i915 to not require this callback.
-+	 */
-+	void (*fb_restore)(struct drm_fb_helper *helper);
- };
- 
- /**
+ static const struct drm_fb_helper_funcs intel_fb_helper_funcs = {
 -- 
 2.53.0
 
