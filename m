@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917755;
-	b=EFfTNFDNKS7SntLuUVuLv4ML56Yzo0E5X6dBAy9Pd6hGrrC8tfAUwDKORZhzPlo3VbXi
-	 4IoKF/A5zPQGCL9KBaW4thCbdftI4RBkUbBeezZsYbjoUIRxeUEDp0JSBVesuB4UvL17O
-	 aUplXOU50HpFjOKACCN8KhBj38/jCBEjz/sXe+8h7LoKtW4UtXibyRjPcNisT618TIKQu
-	 r0uVKu6KuUfZ+3Q1fHKtXZlyKY2SFpDb7sUgCchPDhmVfwtT60eBonqb5j/VnQ8YbZ72p
-	 tySykYHFPCm1YRsHarkXdCMJoCW73xboeS7S3gS63ffitDQJMAVyfDPmcq/+hIIam3w==
+	t=1796917758;
+	b=5bUOMztUlF7eNO95ikOZDNRUxmNXEe+ugDKgNa2hM5VG2uG0s7Y83lgVNnZShCE2Skh+
+	 7tsLDmUCNQ0wU5R085Q4fYbHd+Sp94KT0HxLZpGn2p9XZreDQ+HwSD5GFv+pnbHed7yEm
+	 g++Hnj8dgF2Dzhrqzx72m0hs7IEaAP+xk93HaKBEkUJ4WGSNcvl5LW0LFgf3ymsVcgbr3
+	 2e/rjRU/+tLD9UEAU06ZYcFkmon1FywAn7t7CY1+EWjup/Dkr8nPREnqJ0S3E+T3lCFr2
+	 oqHDyceIRhGm9jEAYo8+Eq8kwazF7k800eNvL1lWXlrFqUx1W9cQdl6h952/2Kr23Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917758;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ajamOp9IRoUJPavtW0YlRf/88OPgY3Xv8UeJqnSBq8g=;
-	b=uOZw6G0KmduvyVFw9sQKcvWg+QFD4BoHJlI2v4uBnRnhKJAAN0adou5JRTt0TfNPD68n
-	 O7jcm1l2XUYqtUP1JEstwIf8DETPXA1EK85BzonKe2Wuvqq13rzKMUt7fseVlSJ2Fo+wU
-	 UGz4/unhJADW281aJI0+sbEBGOCbAPY+1Kebx0bUxMtn5ARasVJKH9uSipOb5uUC5YOGK
-	 Uajt2A7XWb5n81asBq/OJ27CgzeIXcWj3Qe17O/NjdvxggJwl29FWPt7rxMXDHDgDWQCD
-	 Ei4UpsBweKrwpFPwx0M9tl/KgeLmXSgxaSkh05UfjHmJ8yTzGMyeOy/HQhsj3O9TqkA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QmilyuxLqNzOUCtGiR+oVcQZCDEFyNjvFuD+mJXTzPU=;
+	b=v0z2JDABGlMHSrkROHoHyDYERe75BADEseVhtpBqxgdcD+mMFiBnbS1VEI+gAoattMNK
+	 IeY+UyLn6jtQmc/bt1wLyMroQASTqNmWZvXda4x61/fERTWY8gl487P4vmSc3CA5LZdrB
+	 dhe7SZea8ZdeNjGzzahyv7HpNuszx2mDkD0HNM7jF+6uBDSMBE8GGXqHU3jubzdoyCzZ9
+	 tVTNhoIoWJhR39n1CsLwdaMMVzPceOq6UAtuK2MlBD7K2axl6DMS3kuT/kTTMJ0dkyfc7
+	 X5AB+QdWToMzwzqyxT/22KNL7F4GBK7w922a5qoiZX+t2s/yVxtAyEfCZ1bVLney1+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4OHtk8I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yn6Dbu2r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DCBC606A31D;
-	Thu, 10 Dec 2026 15:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEE2606A31D;
+	Thu, 10 Dec 2026 15:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4OHtk8I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C4541F0092B;
-	Thu, 10 Dec 2026 15:49:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yn6Dbu2r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8FB1F0092B;
+	Thu, 10 Dec 2026 15:49:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917755;
-	bh=ajamOp9IRoUJPavtW0YlRf/88OPgY3Xv8UeJqnSBq8g=;
+	s=korg; t=1796917757;
+	bh=QmilyuxLqNzOUCtGiR+oVcQZCDEFyNjvFuD+mJXTzPU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W4OHtk8I29Nx7wCs+Y+XRM39m4RBfdlp5YXG4xNdOlOhUfA4ztr00uWQzoNpxPIbq
-	 7FnADOPGZ6vCkmFzTg15IPf08jyl6ZXWdwJ75umVq47e3VFXbdemrJEBpZi1bmdLVK
-	 OOHDrfUr/VClBNjR8eB//mPZ1E9/tLmJiYAQxb0M=
+	b=Yn6Dbu2rEcTW4Av5zT0i0q8rc/HGliBV1SFWiGj5RTcnc2QRODw91VXa1p6hFAsIC
+	 f8vIvMeKU0iTksmDOQ7PBG6X3Kl/mrISrJ+4YDglwJBiCzcLFVgkyKYoVwZASFvOlu
+	 M/i3pfLosoVext1BLdEdfQqTEXHx/x7jUcNO72AE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
+	David Howells <dhowells@redhat.com>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 341/443] smb: client: fix double conversion of DFS path in setup_dfs_ref()
-Date: Thu, 10 Dec 2026 14:39:04 +0100
-Message-ID: <20261210134029.167957920@linuxfoundation.org>
+Subject: [PATCH 6.1 342/443] smb: client: dont write back through O_DIRECT handles
+Date: Thu, 10 Dec 2026 14:39:05 +0100
+Message-ID: <20261210134029.192741163@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,146 +62,122 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Paulo Alcantara <pc@manguebit.org>
 
-[ Upstream commit 92509ce64ffff02d05fe9f3c82b889e1cc500076 ]
+[ Upstream commit 0e85145af984f7cae2aadaa694cb8612009027ac ]
 
-setup_dfs_ref() converts the path from the mount charset to the DFS
-cache charset (utf8) via dfs_get_path(), and then passes that already
-converted string to dfs_get_referral().  dfs_cache_find() converts its
-input again, assuming it is still in the mount charset.
+Writeback uses the first writable handle of the inode, which may have
+been opened with O_DIRECT.  Such handles are opened with
+FILE_NO_INTERMEDIATE_BUFFERING, for which Windows rejects any unaligned
+I/O with STATUS_INVALID_PARAMETER.  Writeback of partly dirty pages and
+of the unaligned tail of a file through one of them fails, so netfs ends
+it with the folios clean and the data never reaches the server.
 
-When the mount charset is not utf8 (iocharset=iso8859-1, or a kernel
-built with a non-utf8 CONFIG_NLS_DEFAULT) and the DFS path contains
-non-ASCII characters, the utf8 bytes are interpreted as mount-charset
-characters and encoded a second time.  For example, "é" is sent as
-c3 83 c2 a9 instead of c3 a9.  The server then fails the second-level
-referral with STATUS_OBJECT_PATH_NOT_FOUND and the mount fails with
--ENOENT, even though the path exists.
+xfstests generic/051, where fsstress mixes both kinds of opens, loses
+about 1% of its writes this way:
 
-Pass the unconverted path to dfs_get_referral() so that it is converted
-exactly once.
+  smb3_write_err: ... offset=0xde90d7 len=0xbd0b rc=-22
 
-Such mounts now get past the second-level referral and reach
-dfs_parse_target_referral(), which is why this change depends on
-"smb: client: fix out-of-bounds read in dfs_parse_target_referral()".
+All the rejected writes in a network capture were unaligned writes on a
+no-buffering handle; none of the aligned ones, and none of the unaligned
+ones on regular handles, were.
 
-Tested with a Samba DFS root containing a link named "café", mounted
-with iocharset=iso8859-1 and the single Latin-1 byte 0xe9 in the path:
-before, the mount failed with -ENOENT; with both patches applied, it
-succeeds.
+Prefer a handle that was not opened with O_DIRECT, and use one that was
+only if there is no other.
 
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
-Cc: stable@vger.kernel.org
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Fixes: 1013e760d10e ("SMB3: Don't ignore O_SYNC/O_DSYNC and O_DIRECT flags")
+Reviewed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Adapted the setup_dfs_ref() change to use full_path + 1 in the separate link referral lookup and the caller's canonical path in dfs_cache_update_tgthint(). ]
+Cc: stable@vger.kernel.org
+[ sashal: Adapted handle selection in cifs_begin_writeback() to the separate bulk, single-page, and retry writeback paths. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/connect.c   |  5 ++---
- fs/smb/client/dfs_cache.c | 22 ++++++----------------
- fs/smb/client/dfs_cache.h |  3 +--
- 3 files changed, 9 insertions(+), 21 deletions(-)
+ fs/smb/client/cifsglob.h |  1 +
+ fs/smb/client/file.c     | 23 ++++++++++++++++++-----
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 8d2a586f9631c..a04d502d454f5 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -3797,8 +3797,7 @@ static int connect_dfs_target(struct mount_ctx *mnt_ctx, const char *full_path,
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 6658d6c532f80..27de45375c8be 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1755,6 +1755,7 @@ static inline bool is_retryable_error(int error)
+ #define FIND_WR_ANY         0
+ #define FIND_WR_FSUID_ONLY  1
+ #define FIND_WR_WITH_DELETE 2
++#define FIND_WR_NO_DIRECT   4
+ 
+ #define   MID_FREE 0
+ #define   MID_REQUEST_ALLOCATED 1
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 9b19917b57f25..3f0a589aed185 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -2276,6 +2276,9 @@ cifs_get_writable_file(struct cifsInodeInfo *cifs_inode, int flags,
+ 			continue;
+ 		if (with_delete && !(open_file->fid.access & DELETE))
+ 			continue;
++		if ((flags & FIND_WR_NO_DIRECT) &&
++		    (open_file->f_flags & O_DIRECT))
++			continue;
+ 		if (OPEN_FMODE(open_file->f_flags) & FMODE_WRITE) {
+ 			if (!open_file->invalidHandle) {
+ 				/* found a good writable file */
+@@ -2480,8 +2483,11 @@ cifs_writev_requeue(struct cifs_writedata *wdata)
+ 		wdata2->tailsz = tailsz;
+ 		wdata2->bytes = cur_len;
+ 
+-		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY,
++		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_NO_DIRECT,
+ 					    &wdata2->cfile);
++		if (rc)
++			rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY,
++						    &wdata2->cfile);
+ 		if (!wdata2->cfile) {
+ 			cifs_dbg(VFS, "No writable handle to retry writepages rc=%d\n",
+ 				 rc);
+@@ -2626,8 +2632,11 @@ static int cifs_partialpagewrite(struct page *page, unsigned from, unsigned to)
+ 	if (mapping->host->i_size - offset < (loff_t)to)
+ 		to = (unsigned)(mapping->host->i_size - offset);
+ 
+-	rc = cifs_get_writable_file(CIFS_I(mapping->host), FIND_WR_ANY,
++	rc = cifs_get_writable_file(CIFS_I(mapping->host), FIND_WR_NO_DIRECT,
+ 				    &open_file);
++	if (rc)
++		rc = cifs_get_writable_file(CIFS_I(mapping->host), FIND_WR_ANY,
++					    &open_file);
  	if (!rc) {
- 		if (cifs_is_referral_server(mnt_ctx->tcon, &ref))
- 			set_root_ses(mnt_ctx);
--		rc = dfs_cache_update_tgthint(mnt_ctx->xid, mnt_ctx->root_ses, cifs_sb->local_nls,
--					      cifs_remap(cifs_sb), ref_path, tit);
-+		rc = dfs_cache_update_tgthint(mnt_ctx->xid, mnt_ctx->root_ses, ref_path, tit);
- 	}
+ 		bytes_written = cifs_write(open_file, open_file->pid,
+ 					   write_data, to - from, &offset);
+@@ -2820,7 +2829,11 @@ static int cifs_writepages(struct address_space *mapping,
+ 		if (cfile)
+ 			cifsFileInfo_put(cfile);
  
- out:
-@@ -3875,7 +3874,7 @@ static int __follow_dfs_link(struct mount_ctx *mnt_ctx)
+-		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY, &cfile);
++		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_NO_DIRECT,
++					    &cfile);
++		if (rc)
++			rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY,
++						    &cfile);
  
- 	/* Get referral from dfs link */
- 	rc = dfs_cache_find(mnt_ctx->xid, mnt_ctx->root_ses, cifs_sb->local_nls,
--			    cifs_remap(cifs_sb), mnt_ctx->leaf_fullpath + 1, NULL, &tl);
-+			    cifs_remap(cifs_sb), full_path + 1, NULL, &tl);
- 	if (rc)
- 		goto out;
+ 		/* in case of an error store it to return later */
+ 		if (rc)
+@@ -2866,8 +2879,8 @@ static int cifs_writepages(struct address_space *mapping,
+ 		cfile = NULL;
  
-diff --git a/fs/smb/client/dfs_cache.c b/fs/smb/client/dfs_cache.c
-index f61ea70e81092..21c49b94c0d78 100644
---- a/fs/smb/client/dfs_cache.c
-+++ b/fs/smb/client/dfs_cache.c
-@@ -1057,35 +1057,27 @@ int dfs_cache_noreq_find(const char *path, struct dfs_info3_param *ref,
-  *
-  * @xid: syscall id
-  * @ses: smb session
-- * @cp: codepage
-- * @remap: type of character remapping for paths
-- * @path: path to lookup in DFS referral cache
-+ * @path: canonical DFS path to lookup in DFS referral cache
-  * @it: DFS target iterator
-  *
-  * Return zero if the target hint was updated successfully, otherwise non-zero.
-  */
- int dfs_cache_update_tgthint(const unsigned int xid, struct cifs_ses *ses,
--			     const struct nls_table *cp, int remap, const char *path,
--			     const struct dfs_cache_tgt_iterator *it)
-+			     const char *path, const struct dfs_cache_tgt_iterator *it)
- {
- 	struct cache_dfs_tgt *t;
- 	struct cache_entry *ce;
--	const char *npath;
- 	int rc = 0;
- 
--	npath = dfs_cache_canonical_path(path, cp, remap);
--	if (IS_ERR(npath))
--		return PTR_ERR(npath);
--
--	cifs_dbg(FYI, "%s: update target hint - path: %s\n", __func__, npath);
-+	cifs_dbg(FYI, "%s: update target hint - path: %s\n", __func__, path);
- 
--	rc = cache_refresh_path(xid, ses, npath);
-+	rc = cache_refresh_path(xid, ses, path);
- 	if (rc)
--		goto out_free_path;
-+		return rc;
- 
- 	down_write(&htable_rw_lock);
- 
--	ce = lookup_cache_entry(npath);
-+	ce = lookup_cache_entry(path);
- 	if (IS_ERR(ce)) {
- 		rc = PTR_ERR(ce);
- 		goto out_unlock;
-@@ -1107,8 +1099,6 @@ int dfs_cache_update_tgthint(const unsigned int xid, struct cifs_ses *ses,
- 
- out_unlock:
- 	up_write(&htable_rw_lock);
--out_free_path:
--	kfree(npath);
- 	return rc;
- }
- 
-diff --git a/fs/smb/client/dfs_cache.h b/fs/smb/client/dfs_cache.h
-index 52070d1df1897..d94326091e078 100644
---- a/fs/smb/client/dfs_cache.h
-+++ b/fs/smb/client/dfs_cache.h
-@@ -36,8 +36,7 @@ int dfs_cache_find(const unsigned int xid, struct cifs_ses *ses, const struct nl
- int dfs_cache_noreq_find(const char *path, struct dfs_info3_param *ref,
- 			 struct dfs_cache_tgt_list *tgt_list);
- int dfs_cache_update_tgthint(const unsigned int xid, struct cifs_ses *ses,
--			     const struct nls_table *cp, int remap, const char *path,
--			     const struct dfs_cache_tgt_iterator *it);
-+			     const char *path, const struct dfs_cache_tgt_iterator *it);
- int dfs_cache_noreq_update_tgthint(const char *path, const struct dfs_cache_tgt_iterator *it);
- int dfs_cache_get_tgt_referral(const char *path, const struct dfs_cache_tgt_iterator *it,
- 			       struct dfs_info3_param *ref);
+ 		if (!wdata->cfile) {
+-			cifs_dbg(VFS, "No writable handle in writepages rc=%d\n",
+-				 get_file_rc);
++			cifs_dbg(VFS, "%s: couldn't find writable handle: %d\n",
++				 __func__, get_file_rc);
+ 			if (is_retryable_error(get_file_rc))
+ 				rc = get_file_rc;
+ 			else
 -- 
 2.53.0
 
