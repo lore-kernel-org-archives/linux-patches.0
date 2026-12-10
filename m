@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914786;
-	b=UJXBxt16kUlWSFBbIQePO7xhh+/NrbrMAAEB++rRk6Sm1qWaZOtRGk4yoa+7idWQHQLf
-	 XemJnV4nT0a0GwM8AnDdsKbqIW7Auw9QD/pIqQ+J4FWnbsTDhhaG0xj45Gd1ZJhVFvF0Q
-	 e9CI8ixPtnnlfS2/V3gtL0OeoDtWXxZ2mjGhvYbXW12BVKj9pIaPkrbc1LC4YpAqPDXhg
-	 1mgw5twwnqh97MhkN/P/ihXpLTIkKkhvXxk43oK8KoXUw30C0tor0kjltbSBb4JhupEpG
-	 hgcdFs6+Zk5SWJiNESbzjijcxu81wJ6Wfkm7v8O6DIADLzybM8BdRAw3y+QvhuGD5gw==
+	t=1796914789;
+	b=VXPupVS6JVV+NQLCHy4zKkA4AjR1hXudomdNprxoZdO5HtpvM2ad/BARvJo1Rc4TiMjl
+	 4ijkGzD5+w7hTO/oq1PgzglTn90wKgG3Ch5Wn8wqSOgNG0ZqGRCzR0D7u+FYaOhxrWa0s
+	 v2iYmerkVrlBKZ6GRX4iwTjgsanaebILQBOWTPkbtMKhb7vjm0YYHiPLXmQJv1byT7WNg
+	 rt8BAq3aNeFlGFivS61TMXJNpGmI6HmKTx1vwhS1c5pv5cw3bFM8m9RLsrBS8GGbQX781
+	 UPNpSHTBDtHx+JYe23m3FvdzqcpyqqGedxKU5Qe7tfc1zqHGAxmWIugJt8FB1caTsKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914786;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914789;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a6CAbLZT7cnirrJrlZopcLYy35us3055jD7Fdm9uTaA=;
-	b=lcbVpWCyxZ/09/mVW6wH9Z5+tAauS59C6FWMLfJVCGyxPZf+uecjuJ0AE3RUiMLi5SAd
-	 kEeFARNEbIa6hlK4bQ7m8UqkkHtVc1Bzk0we3BrFdO8o+nDF6f5/NZHoj2Jm554N0SrSd
-	 L8/C4HLQitdnDq76VOCFNWzX0Se54XT6lis0PwJUO3rK7FQg0WKx/Y4XihWiCwSYnh5jO
-	 3HXpgRNYnBouYqPqK3bgsj32H8mK6wE6TODAZ9zFL4W34TxrH0Q/8XqWbuvYp/SONx9F/
-	 gkukfvna6xwpghFGfOhksY8WE/Q3d5mulp75SWxuG7ymBuqAWLF1ulW2KrC7cOZYDZA==
+	bh=66G1lQxoaYLJkt9sNx3aaTwAiIYWIhKDxv23q/W1JO0=;
+	b=2hQ1XGIH2WQdqG8QEqUEdIBbGS24F5X1DcghhyL2q9DXZYHtNRrsEY0ERmJATkpJ09E6
+	 Y1WdkSKF0CiDSek8g4mabSCqXPmROtDkodf3mVXUbTFdwrvTdt61F8PQ6MQWeFK92X+Ek
+	 7NHyB0jgl53nJEO5BXdy+AZX/V6O4frPe+PxPBlxiMEAnakI8PFeatV/zxBU7MGBpwYyF
+	 yy95AHGa94HnhBkJ3QSyIBVQSCyBXUq7GlL/Zw2Ijo/AZJ6CCJSy5e711HtI2+eyqX3uY
+	 HZ3XxVeUe8FvaaRH8yla8eUn4++PrUxWvtn2YknnJDqNoHfQgUKvNXn/syy8OH8T8tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N29axyd5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ApfK1SmW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFE8060A382D;
-	Thu, 10 Dec 2026 14:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8207B606A33F;
+	Thu, 10 Dec 2026 14:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N29axyd5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D693D1F00A14;
-	Thu, 10 Dec 2026 14:59:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ApfK1SmW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935E11F0092B;
+	Thu, 10 Dec 2026 14:59:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914786;
-	bh=a6CAbLZT7cnirrJrlZopcLYy35us3055jD7Fdm9uTaA=;
+	s=korg; t=1796914789;
+	bh=66G1lQxoaYLJkt9sNx3aaTwAiIYWIhKDxv23q/W1JO0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N29axyd5XSlwSx48R6DEqeu2+wHjkAAeRWSq8vbBV5wVnqUHpONpj7X4984HgEb5j
-	 U4rkD7XoQMVxSnV17SjmKzWZkRQGmndD7XMX5eUdoRIl1O/OfkgyUhOiOSc4BsrWib
-	 RkouuTCv96ZNmRrB4TQLmp7GD8U9XltvTmPWdpU8=
+	b=ApfK1SmWmI2I71U590yyAPuEN/lFZV3yIPbRA6enPZtfzDPxd93gARznR5lQfw+No
+	 gojbUWeHnHQ/DcLcC5F8fvflr6K2+TO1MDaYkw2CBI8Q+6Gpj5D5+EZPKiW6A3oYe6
+	 4tgmbD7ZJzkoBsBbPx14W53uHBFTQhKSrE/MeID4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jia Jia <physicalmtea@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	Vladimir Petrzhikovskii <vladimir@dfb.sh>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 354/592] vduse: avoid infinite loop when no affinity CPU is online
-Date: Thu, 10 Dec 2026 14:37:05 +0100
-Message-ID: <20261210134041.349824687@linuxfoundation.org>
+Subject: [PATCH 6.12 355/592] wifi: ath12k: dont advertise EHT-MCS15 to firmware unless we support it
+Date: Thu, 10 Dec 2026 14:37:06 +0100
+Message-ID: <20261210134041.373765817@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,79 +70,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jia Jia <physicalmtea@gmail.com>
+From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
 
-[ Upstream commit cf0a5805d43236e308f14188f9737ddcf83fb53a ]
+[ Upstream commit 83d689bbe8f90ce39961bcc3a64f2ca2ec184019 ]
 
-If all CPUs in vq->irq_affinity are offline, cpumask_next() walks to the
-end of the mask, and the loop then resets the cursor to IRQ_UNBOUND and
-restarts the scan. When VDUSE_VQ_INJECT_IRQ is issued, the intersection of
-vq->irq_affinity and cpu_online_mask is empty, so the caller busy-loops in
-kernel context on its current CPU (e.g. CPU2).
+ath12k_peer_assoc_h_eht() copies the peer's EHT PHY capabilities into
+the WMI peer assoc command as is, including the EHT-MCS15 support bits.
+Firmware rate control enables EHT-MCS15 for TX whenever those bits are
+set, without checking whether the local PHY supports MCS15.
 
-Replace the while loop in vduse_vq_update_effective_cpu() with
-cpumask_next_and_wrap() to find the intersection of vq->irq_affinity and
-cpu_online_mask in a single wrapped scan. If the intersection is empty, set
-curr_cpu to IRQ_UNBOUND and let the existing unbound workqueue handle
-injection, avoiding repeated rescans when all CPUs in the affinity are
-offline. Use cpus_read_lock()/cpus_read_unlock() to keep the selected CPU
-online.
+Currently WCN7850 firmware does not support EHT-MCS15 for TX and does
+not advertise it in its own EHT PHY capabilities. When connected to an
+AP that advertises MCS15 support, rate control may still select
+EHT-MCS15, and every PPDU at that rate is aborted by the PHY before it
+goes on the air. TX then stops for minutes while the association stays
+up, and frames sit in the queue until the firmware releases them as aged.
 
-Fixes: 28f6288eb63d ("vduse: Support set_vq_affinity callback")
-Signed-off-by: Jia Jia <physicalmtea@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260919083933.104437-1-physicalmtea@gmail.com>
-[ sashal: Replaced the unavailable cpumask_next_and_wrap() with a direct call to find_next_and_bit_wrap(). ]
+Keep only the peer's MCS15 support bits that we also support ourselves
+to fix it. Chips that support MCS15 are not affected.
+
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+
+Fixes: 17bbb8aa74fd ("wifi: ath12k: prepare EHT peer assoc parameters")
+Reported-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222136
+Tested-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
+Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261029-ath12k-mcs15-v1-1-3bcfab101f00@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+[ sashal: Added a lookup for own_eht_cap using the active band and interface type. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/vdpa_user/vduse_dev.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/drivers/vdpa/vdpa_user/vduse_dev.c b/drivers/vdpa/vdpa_user/vduse_dev.c
-index fa391515bab2f..c99c3e7012d8d 100644
---- a/drivers/vdpa/vdpa_user/vduse_dev.c
-+++ b/drivers/vdpa/vdpa_user/vduse_dev.c
-@@ -13,6 +13,7 @@
- #include <linux/module.h>
- #include <linux/cdev.h>
- #include <linux/device.h>
-+#include <linux/cpu.h>
- #include <linux/eventfd.h>
- #include <linux/slab.h>
- #include <linux/wait.h>
-@@ -1159,14 +1160,11 @@ static void vduse_vq_update_effective_cpu(struct vduse_virtqueue *vq)
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index 6f2df6d2b68d4..65f02f95a7ea8 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -2727,15 +2727,32 @@ static void ath12k_peer_assoc_h_eht(struct ath12k *ar,
+ 				    struct ath12k_wmi_peer_assoc_arg *arg)
  {
- 	int curr_cpu = vq->irq_effective_cpu;
+ 	const struct ieee80211_sta_eht_cap *eht_cap = &sta->deflink.eht_cap;
++	const struct ieee80211_sta_eht_cap *own_eht_cap;
+ 	const struct ieee80211_sta_he_cap *he_cap = &sta->deflink.he_cap;
+ 	const struct ieee80211_eht_mcs_nss_supp_20mhz_only *bw_20;
++	const struct ieee80211_sband_iftype_data *iftd;
+ 	const struct ieee80211_eht_mcs_nss_supp_bw *bw;
+ 	struct ath12k_vif *arvif = ath12k_vif_to_arvif(vif);
++	struct cfg80211_chan_def def;
+ 	u32 *rx_mcs, *tx_mcs;
++	u8 mcs15;
  
--	while (true) {
--		curr_cpu = cpumask_next(curr_cpu, &vq->irq_affinity);
--		if (cpu_online(curr_cpu))
--			break;
--
--		if (curr_cpu >= nr_cpu_ids)
--			curr_cpu = IRQ_UNBOUND;
--	}
-+	curr_cpu = find_next_and_bit_wrap(cpumask_bits(&vq->irq_affinity),
-+					  cpumask_bits(cpu_online_mask),
-+					  small_cpumask_bits, curr_cpu + 1);
-+	if (curr_cpu >= nr_cpu_ids)
-+		curr_cpu = IRQ_UNBOUND;
+ 	if (!sta->deflink.he_cap.has_he || !eht_cap->has_eht)
+ 		return;
  
- 	vq->irq_effective_cpu = curr_cpu;
- }
-@@ -1347,10 +1345,12 @@ static long vduse_dev_ioctl(struct file *file, unsigned int cmd,
- 		ret = 0;
- 		index = array_index_nospec(index, dev->vq_num);
- 		if (!vduse_vq_signal_irqfd(dev->vqs[index])) {
-+			cpus_read_lock();
- 			vduse_vq_update_effective_cpu(dev->vqs[index]);
- 			ret = vduse_dev_queue_irq_work(dev,
- 						&dev->vqs[index]->inject,
- 						dev->vqs[index]->irq_effective_cpu);
-+			cpus_read_unlock();
- 		}
- 		break;
- 	}
++	if (WARN_ON(ath12k_mac_vif_chan(vif, &def)))
++		return;
++
++	iftd = ieee80211_get_sband_iftype_data(&ar->mac.sbands[def.chan->band],
++					       vif->type);
++	if (!iftd) {
++		ath12k_warn(ar->ab,
++			    "unable to access iftype_data in struct ieee80211_supported_band\n");
++		return;
++	}
++
++	own_eht_cap = &iftd->eht_cap;
++
+ 	arg->eht_flag = true;
+ 
+ 	if ((eht_cap->eht_cap_elem.phy_cap_info[5] &
+@@ -2749,6 +2766,16 @@ static void ath12k_peer_assoc_h_eht(struct ath12k *ar,
+ 	memcpy(arg->peer_eht_cap_phy, eht_cap->eht_cap_elem.phy_cap_info,
+ 	       sizeof(eht_cap->eht_cap_elem.phy_cap_info));
+ 
++	/*
++	 * Firmware rate control enables EHT-MCS15 based only on the peer's
++	 * MCS15 support bits, so keep only the ones we support ourselves.
++	 */
++	mcs15 = u8_get_bits(eht_cap->eht_cap_elem.phy_cap_info[6] &
++			    own_eht_cap->eht_cap_elem.phy_cap_info[6],
++			    IEEE80211_EHT_PHY_CAP6_MCS15_SUPP_MASK);
++	u8p_replace_bits(&((u8 *)arg->peer_eht_cap_phy)[6], mcs15,
++			 IEEE80211_EHT_PHY_CAP6_MCS15_SUPP_MASK);
++
+ 	rx_mcs = arg->peer_eht_rx_mcs_set;
+ 	tx_mcs = arg->peer_eht_tx_mcs_set;
+ 
 -- 
 2.53.0
 
