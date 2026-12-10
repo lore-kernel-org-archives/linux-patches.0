@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912161;
-	b=wmdmj+utGxK3WwebCnj5oQakt2NjdC2JEdta+NcDCdm0teSbiwL0MWCdXldhKNjY6YEw
-	 0XOvWPoz3HFxFPoDX+BsIvhzpHQGCTR/l8IzGplA+k6U8f+eIBvmXoC0BhyuCQROKhLkv
-	 H6SwTk2dzgi3ngftHOWcE3+UyDflUWwh7QmdByuuhdonnXQQHHUI3YxepsjS+S7hlT5q0
-	 Wth5c0+Y2h8JbMndFpLZmaIciz7QS72EzUJDny54bBVfjHAUwbO0DdDapFiNCLdAt2KQm
-	 lSecs+YCYxeU3K38ZtaQpRjDNpayYiKGhWCS5mdmh6LA15fec/YslJjTMbVdCUD4zEQ==
+	t=1796912164;
+	b=qnpLj0KEPFl0gaVKGxBx8hb1rfm3zB4vAxMQnhlbfAFQkBZIpRCvQxJEOCNM0OxyX9E6
+	 sxmRFFsAb+arQYBZe7lfbgOayZhVI5W3Y6zAaqXgSyfaeDNyeUND/4zWKD3K1UbGRMd1z
+	 x/wnAg0xYQVSkWoMydrM4/QSVJ8q3ueJ8V3s5mlB70WqWUjnVjMg4Qp46ngUddkfwXb6l
+	 BRY1RWWaL2xvKZiYB0HHj8OnbxhWdEL2IwScCMU2IcVzE4qBGx6kAQhjyfbIwh/6Hc/WK
+	 TTGV/hzUJ3T+vPAAdDXY9AtyfsFm4dm33Iq9fKTGgZEYryvycuHFProI3OjuHYf7RMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912164;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X/BBZzKBHCFs2Y5HGBUnKvArEb5QSBFtOigbigVvIwA=;
-	b=nN2Vwxx3q65fEa3qhOLxAxjfe9V9u/WN/4FJkJYXmmCXbWXKG432SSMBXYorl2yQSc1Y
-	 mEeq56yk/1s7nncmmoZnCJf1EIqmu9AvxA/ikqPIQwaEhmzWqXfQq+ZyKoG/4fg9si0O0
-	 v/YgAbSl0mzeW3Naxviw9lT0Ozo/PZ818zU7zbFcDOW80oRWKFro+F35YmU649uS4oGaJ
-	 XgxpSDJg7WGJuq8U0sMmRf7HA27QvJdGtMBRx9WtWP4yAibLSYtH5DiQN81MofDCScATk
-	 P8S34urhKrvhp0YO17zjVb87pAXhEOeXXnOB2xjGoCgEU5AAznuCxsk62Fs9V0Y4mJg==
+	bh=QgH9lUojMv1KoLkgX21imu5Tz+B6iu9BoDWt/Pxn1s8=;
+	b=oYkrtSz8/I2YjlILvURikhhudgKPVBm7zcA6k/C5qfmEOjIfr9c2+/fnmI679XAyQy10
+	 8HDj6FqBvux4xNDIiGNducNrHfMDvUd4hSmrTwcOQHglvM1uWdnhqvcCccRftDitDbEgl
+	 rdZQ5V9u+enpkUzv7VPUDUMkaKQWMahcEDCnEREtybunf50ySLYsGBJXFdh0nQeO4URxf
+	 0CSxNm56dAui5nSH/hgsEJOES2/789z/s2C6R8vAWMHRCEQJ4WjR0Zlcgv6XS0TqGqXDm
+	 cpwRsFKHUJzQZSwqoniQWjyrAqU5Gx++lU2Oo3NFTS0D9OGuxvIY5Vt69osccX2ngZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUIF4aJk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mpzS+zy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C638B606A325;
-	Thu, 10 Dec 2026 14:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC95606A31A;
+	Thu, 10 Dec 2026 14:16:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUIF4aJk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252E41F0092B;
-	Thu, 10 Dec 2026 14:16:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mpzS+zy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1CDA1F0092B;
+	Thu, 10 Dec 2026 14:16:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912161;
-	bh=X/BBZzKBHCFs2Y5HGBUnKvArEb5QSBFtOigbigVvIwA=;
+	s=korg; t=1796912164;
+	bh=QgH9lUojMv1KoLkgX21imu5Tz+B6iu9BoDWt/Pxn1s8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YUIF4aJkCbb6dmH4nDq8xt9tS9fwZfhpV7fyqVvgAkNGsdH5hzdPtue+pWpS7xIGo
-	 x0TDaFuQAKKsGmbw4u9FF6JpeZDZYr1b9PF+Iqn6Ou2RGLWjE1+XYk7xbA31cDKuVt
-	 WnjLpyFIpYCj40Fd3zpgEnmw2DG1AEKY1U+9jfzY=
+	b=mpzS+zy09X4kLKUx6vrPgmvon9z6EDIeu6xhBjrr6SDimDDHQtywaVnwF/A9dsdil
+	 QirKUjIgSONCFqBR9SrRmpuPb4JXtr4RRCybB6Vj8S9H/VZmbxeSkWEfd5UKwLPTHl
+	 0iVUmZjp1VK8WG2RqgQgAMo1N27bctur9ktUuvWE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Wenbo Sun <sunwenbo@cmss.chinamobile.com>,
-	Simon Horman <horms@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Elad Nachman <enachman@marvell.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 215/588] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
-Date: Thu, 10 Dec 2026 14:34:47 +0100
-Message-ID: <20261210134037.641358531@linuxfoundation.org>
+Subject: [PATCH 6.18 216/588] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
+Date: Thu, 10 Dec 2026 14:34:48 +0100
+Message-ID: <20261210134037.665024434@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,78 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 2dc773eeace2600d16e788d788e9e3b5e5b39cef ]
+[ Upstream commit ab65bae7b4d788b83dbe349ecc0b5dd7aa902b6f ]
 
-In ipvlan_link_new(), port->flags is updated before calling
-ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
-when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
-calls unregister_netdevice(dev) via unlink_netdev.
+prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
+driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
+When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
+returns NET_XMIT_DROP (0x01) without freeing skb.
 
-While unregister_netdevice(dev) destroys the port when creating the
-first ipvlan device on a lower interface, struct ipvl_port is shared
-across all ipvlan interfaces on the same lower device (tracked via
-port->count). If another ipvlan interface already exists,
-unregister_netdevice(dev) only drops the extra reference and leaves the
-shared port alive with the updated port->flags, unintentionally altering
-the flags of existing ipvlan interfaces.
+Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
+dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
+driver has already consumed or freed the skb, leaking the packet buffer.
 
-Defer updating port->flags until after ipvlan_set_port_mode() succeeds
-so that a failure inside ipvlan_link_new() does not modify port->flags,
-matching ipvlan_nl_changelink(). Note that failures occurring in
-rtnl_newlink_create() after ops->newlink() returns 0 (such as
-do_set_master()) roll back via ops->dellink() (which shares the normal
-RTM_DELLINK path and does not revert shared port->mode or port->flags)
-and are outside the scope of ipvlan_link_new().
+Free the skb with dev_kfree_skb_any(), increment the core tx_dropped
+counter via dev_core_stats_tx_dropped_inc() (so .ndo_get_stats64 reports
+the software drop), and return NET_XMIT_DROP.
 
-This issue was identified with the assistance of an LLM-based code
-review tool, confirmed in a User-Mode Linux (UML) environment by
-creating a second ipvlan interface that fails in ipvlan_set_port_mode(),
-and verified in UML that the existing interface's port flags remain
-unchanged upon failure inside ipvlan_link_new().
+Found by enabling Clang's -Wassign-enum on an x86_64 allyesconfig build,
+with AI coding assistant help to audit the warning and prepare the fix.
+Build-tested with LLVM=1 W=1 (-Werror); not runtime-tested on Prestera
+switch hardware.
 
-Fixes: a190d04db937 ("ipvlan: introduce 'private' attribute for all existing modes.")
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261120032438.18789-1-sunwenbo@cmss.chinamobile.com
+Fixes: 501ef3066c89 ("net: marvell: prestera: Add driver for Prestera family ASIC devices")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Reviewed-by: Elad Nachman <enachman@marvell.com>
+Link: https://patch.msgid.link/20261122045305.17511-1-irogers@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ipvlan/ipvlan_main.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/marvell/prestera/prestera_rxtx.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index ac1387a071e94..0763f0dda9699 100644
---- a/drivers/net/ipvlan/ipvlan_main.c
-+++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -663,12 +663,6 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
- 	if (err)
- 		goto remove_ida;
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
+index 39d9bf82c1155..1855c264c9b79 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
+@@ -817,13 +817,18 @@ netdev_tx_t prestera_rxtx_xmit(struct prestera_port *port, struct sk_buff *skb)
+ 	dsa.port_num = port->hw_id;
  
--	/* Flags are per port and latest update overrides. User has
--	 * to be consistent in setting it just like the mode attribute.
--	 */
--	if (data && data[IFLA_IPVLAN_FLAGS])
--		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
--
- 	if (data && data[IFLA_IPVLAN_MODE])
- 		mode = nla_get_u16(data[IFLA_IPVLAN_MODE]);
+ 	if (skb_cow_head(skb, PRESTERA_DSA_HLEN) < 0)
+-		return NET_XMIT_DROP;
++		goto drop_skb;
  
-@@ -676,6 +670,12 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
- 	if (err)
- 		goto unlink_netdev;
+ 	skb_push(skb, PRESTERA_DSA_HLEN);
+ 	memmove(skb->data, skb->data + PRESTERA_DSA_HLEN, 2 * ETH_ALEN);
  
-+	/* Flags are per port and latest update overrides. User has
-+	 * to be consistent in setting it just like the mode attribute.
-+	 */
-+	if (data && data[IFLA_IPVLAN_FLAGS])
-+		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
+ 	if (prestera_dsa_build(&dsa, skb->data + 2 * ETH_ALEN) != 0)
+-		return NET_XMIT_DROP;
++		goto drop_skb;
+ 
+ 	return prestera_sdma_xmit(&port->sw->rxtx->sdma, skb);
 +
- 	mutex_lock(&port->pnodes_lock);
- 	list_add_tail_rcu(&ipvlan->pnode, &port->ipvlans);
- 	mutex_unlock(&port->pnodes_lock);
++drop_skb:
++	dev_kfree_skb_any(skb);
++	dev_core_stats_tx_dropped_inc(port->dev);
++	return NET_XMIT_DROP;
+ }
 -- 
 2.53.0
 
