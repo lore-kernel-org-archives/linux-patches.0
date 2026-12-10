@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913499;
-	b=Vl0Dn2LbLDGKzNnrziM3ffLKsEp5X3lDah265IwFG3k5KFzckk3S3n4Tz6AYJCX5GzUT
-	 LboiAwuNnBx8RBo8apQnPPmXSyaDlG8CElYGSoaTcSI5q/lDzmBnGCWHyn/V8dckH2lHk
-	 +ZgWyo71R0xSHA/YuJbHDXPQiCGfWClpt05kQjXI5n6Vh9T6H+2AxpMZDHONvFZF6yJaG
-	 0AwkifjhHb5q89thJsPmB74pTPrWA9tdM/e+b9FwFwNM0G23Nz6aiBJpjRkSevDQD9Vgy
-	 U6TxGPc0PTB6LlV4VEC13zhDgpo4rRRTX5r0rzxnQ7drU12FCF4gS+otAtbUmb9awEg==
+	t=1796913502;
+	b=b6+onoVOBU3gZH1N1QifRWwjK8xORX73+lplJwWKhGAPF7U7enmu+kxVsyZVDlwX6U+I
+	 KdKh/SU0i/FfRj56490TJQu77idL6DLDc/+H9vgXX1aChvQNwYKiyoq0tiQTvzs3s7UD1
+	 rIAVw8fCSZtR8emyASqkAX/VOF6BgU+KNuCdZhpPvIvJ8+8kt2rEsg5kkpyG9jdMqEXFQ
+	 SuBqKlw22ZVH+rJA1WCr+9sLjHZw9PT+rARRXvwNHesBj0TjARelGjQmSbNj3OB/tJilJ
+	 5KYWj3hk8Fl+b1z9uJVOsGYXYbFKT6KIhNsi3l9KZ+dEG70U0rFbD8cl6OAe947k8Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0uYyI+Ck02zTWusEF+qaZfRSxfAsmdThMQqafeGW4ik=;
-	b=Rnp8ep+5cfoOLwvT4uJlSeSU173RCV1itpI98tSbfaovuCCdd/QMXLGINAt1DtVGwiTi
-	 Dh/qKg6klUxMc9k2CqYW/dDB8ecdG68dLl8GrpkYsuMyM8KH34aKpTkGMcsqbt31l64Q4
-	 P9p76YutNI41PLAchtGTG9WYQ8MEwbyjilXCEVaHGI/55cxHj6hFMUd+kpBp8PR05Xtp5
-	 Lsj31zSArELA6RjBtLmXM2jBc8h9I+H4E0eVpiJ6H4GCjS2N/mMUmFV191z+HQMcLJVGM
-	 vONZ8Hl85yPEnDX3X6ZamvteW+VInodSJYK+XYVHnigyHFQ7g7Q91fvijMz9eeTK8/g==
+	bh=f0I0B4JeQsfXpfSVFbg6YKDkfFZdCkQsoldgG7p2Hng=;
+	b=DoEGF5r30/CodD4QCecixuArQi3hmncGA9ht0NcMwOUFfDq+Q45auPJ8pEUuyl3fWcyB
+	 K5vnaqmNGd1+ZDINFri9z4crWHyLdbUwJS510/lYiA2vTnIcLtFtSOs1YdCHSE4Wup6Tr
+	 KyZMLHYgnfMufB6wFaw6TPVAUdx8V2+tfd66U+KiGqPvgTVxLkEuOsPC0E9dQi6cNLbL8
+	 gMp+2M6JbiSfZ5J8RR9oad9jEf5n/qaOne+gyJUoFROjOZUhNCNq7uzUw2Kyj2Z1yQpOp
+	 d+NnXFeKF9pjhPRr4dSmKSxmJLj8J0Av0vWUnEsZeNGWSMrtGm9xECwZQc1DTX0OKIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vspMCRBd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H5BnBUgM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA007606A31A;
-	Thu, 10 Dec 2026 14:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C75B606A31A;
+	Thu, 10 Dec 2026 14:38:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vspMCRBd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 274111F00A06;
-	Thu, 10 Dec 2026 14:38:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H5BnBUgM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E02181F0092B;
+	Thu, 10 Dec 2026 14:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913499;
-	bh=0uYyI+Ck02zTWusEF+qaZfRSxfAsmdThMQqafeGW4ik=;
+	s=korg; t=1796913502;
+	bh=f0I0B4JeQsfXpfSVFbg6YKDkfFZdCkQsoldgG7p2Hng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vspMCRBdgKbLQ8qGx7yoB03vGB2QPacEcvC5pM14792P9v3b3nAcVer3s9SIaou5f
-	 uzgBaqn5q4z6GRy9vhziCs1HJMOQPQD73zn3aKS0xrqFBAB+Tvw02dYLCm0e6BK++U
-	 +a/2Fc5r6Hb9W/5dWDG3Z2HVUqSE8d/qeF42ZwCE=
+	b=H5BnBUgM+MNgpCtbQC9PI1Ei7ToIjYbZFIwyF5SOlmww3O9VMrcJDVOYG/hjGEWm4
+	 WLRKn7XS3j2/uZuZ6gf2PcFcMCpqwCFMVZoJgrbaPaVy0R+QV8RX86ngdp4wW2UfBt
+	 mJ1fE/EckT8pmbf1S6ynFZ6FZet1uZkVIjt6Xlmo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luke Wang <ziniu.wang_1@nxp.com>,
-	Bough Chen <haibo.chen@nxp.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Ulf Hansson <ulf.hansson@linaro.org>
-Subject: [PATCH 6.18 480/588] mmc: sdhci-esdhc-imx: wait for data transfer completion before reset
-Date: Thu, 10 Dec 2026 14:39:12 +0100
-Message-ID: <20261210134044.129933628@linuxfoundation.org>
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Jan Kara <jack@suse.cz>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>
+Subject: [PATCH 6.18 481/588] mm: report all-zero cachestat for DAX mappings
+Date: Thu, 10 Dec 2026 14:39:13 +0100
+Message-ID: <20261210134044.155407680@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,64 +71,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luke Wang <ziniu.wang_1@nxp.com>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-commit 8ceb70c9f970bfbdceb1e51578850a60b9de2236 upstream.
+commit a0b98d51112dc0f369c26d0b5db0e5a787d431cc upstream.
 
-On IMX7ULP platforms, certain SD cards (e.g. Kingston Canvas Go! Plus)
-cause system hangs and reboots during manual tuning. These cards exhibit
-large gaps (~16us) between tuning command response and data transmission.
-When cmd CRC errors occur during tuning, the code assumes data errors even
-tuning data hasn't been fully received and then reset host data circuit.
+filemap_cachestat() treats every xarray value entry as a workingset
+shadow.  On DAX mappings, value entries are DAX exceptional entries: same
+value bit, different bit layout (flags in the low bits, pfn above).
+Decoded as a shadow, a DAX entry yields a bogus node id; NODE_DATA() for
+it can be NULL, and lru_gen_test_recent() then dereferences it:
 
-Per IMX7ULP reference manual, reset operations (RESET_DATA/ALL) need to
-make sure no active data transfers. Previously, resetting while data was
-in-flight would clear data circuit, including ADMA/SDMA address, causing
-data to be transmitted to incorrect memory address. This patch adds
-polling for data transfer completion before executing resets.
+  Oops: general protection fault
+  RIP: 0010:lru_gen_test_recent+0xde/0x300
+  Call Trace:
+   workingset_test_recent
+   filemap_cachestat
+   __x64_sys_cachestat
 
-Signed-off-by: Luke Wang <ziniu.wang_1@nxp.com>
-Reviewed-by: Bough Chen <haibo.chen@nxp.com>
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
+Any writable file on a DAX mount triggers this once an mmap write fault
+has populated entries.
+
+DAX mappings have no page cache, so none of the cachestat fields make
+sense for them.  Skip the xarray walk for them and report all zeros, and
+document the behaviour in the syscall's kernel-doc.
+
+This issue was discovered by Tencent CodeBuddy Security.
+
+Link: https://patch.msgid.link/20261125030432.274396-1-bsdhenrymartin@gmail.com
+Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/mmc/host/sdhci-esdhc-imx.c |   18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
 
---- a/drivers/mmc/host/sdhci-esdhc-imx.c
-+++ b/drivers/mmc/host/sdhci-esdhc-imx.c
-@@ -216,6 +216,8 @@
- #define ESDHC_FLAG_DUMMY_PAD		BIT(19)
- 
- #define ESDHC_AUTO_TUNING_WINDOW	3
-+/* 100ms timeout for data inhibit */
-+#define ESDHC_DATA_INHIBIT_WAIT_US	100000
- 
- enum wp_types {
- 	ESDHC_WP_NONE,		/* no WP, neither controller nor gpio */
-@@ -1477,6 +1479,22 @@ static void esdhc_set_uhs_signaling(stru
- 
- static void esdhc_reset(struct sdhci_host *host, u8 mask)
- {
-+	u32 present_state;
-+	int ret;
+ mm/filemap.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+---
+ mm/filemap.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+--- a/mm/filemap.c
++++ b/mm/filemap.c
+@@ -4677,7 +4677,8 @@ static inline bool can_do_cachestat(stru
+  * The `flags` argument is unused for now, but is included for future
+  * extensibility. User should pass 0 (i.e no flag specified).
+  *
+- * Currently, hugetlbfs is not supported.
++ * Currently, hugetlbfs is not supported.  DAX mappings have no page
++ * cache, so cachestat() always reports all zeros for them.
+  *
+  * Because the status of a page can change after cachestat() checks it
+  * but before it returns to the application, the returned values may
+@@ -4722,7 +4723,10 @@ SYSCALL_DEFINE4(cachestat, unsigned int,
+ 		csr.len == 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
+ 	memset(&cs, 0, sizeof(struct cachestat));
+ 	mapping = fd_file(f)->f_mapping;
+-	filemap_cachestat(mapping, first_index, last_index, &cs);
 +
-+	/*
-+	 * For data or full reset, ensure any active data transfer completes
-+	 * before resetting to avoid system hang.
-+	 */
-+	if (mask & (SDHCI_RESET_DATA | SDHCI_RESET_ALL)) {
-+		ret = readl_poll_timeout_atomic(host->ioaddr + ESDHC_PRSSTAT, present_state,
-+						!(present_state & SDHCI_DATA_INHIBIT), 2,
-+						ESDHC_DATA_INHIBIT_WAIT_US);
-+		if (ret == -ETIMEDOUT)
-+			dev_warn(mmc_dev(host->mmc),
-+				 "timeout waiting for data transfer completion\n");
-+	}
-+
- 	sdhci_and_cqhci_reset(host, mask);
++	/* DAX mappings have no page cache; report all zeros. */
++	if (!dax_mapping(mapping))
++		filemap_cachestat(mapping, first_index, last_index, &cs);
  
- 	sdhci_writel(host, host->ier, SDHCI_INT_ENABLE);
+ 	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
+ 		return -EFAULT;
 
 
