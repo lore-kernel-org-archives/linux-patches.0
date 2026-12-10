@@ -1,62 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916916;
-	b=OjAPF+O5TTmWmXzFK59OxIPODtNb1kDJg6HxmUd0LlmfMKLszDe4kAQSqO+NFo+EJ8tl
-	 bHO7fl+1V2iVqlbJjqs/WudTrigsmGTbqTLAQT6fKgVjoud12InKPPabS9nJ0smdktoLS
-	 VR6adzfAYHXxrsB+iZR4gbmeJFsOuk4VZhzj6yYni8B5bw9AydS4vrEGTRCzbaHGcZNNk
-	 avnRJCODZjxuXT/JAwHLNMffdm17wvG3wusZIpW0z/UhBXEcJjRVRpHEd+ge7G/h7KmS2
-	 n5/Y1/rg4lKGsuXMGD0hUhm1dr+rGzq63fGK9C1SoHUsZnvtCIr+6E9JFKIzqkkdYMw==
+	t=1796916922;
+	b=bzwQf6qVHec6nhIqt+/k6UH254sjGDM7oBi00lqHCzYx1JGJ5InHhKG0boo2Nj0Ze93b
+	 VBSVODjFDLNdkAyHQzBUU/tIJ3q/7PdadYqPU6CcjPfpy1FbKRvf79MRC53nTNU2sNy9x
+	 vuPz3LQfQ9RCKZJ5WmUPgnmp5XfJ5wHyGSEVdQMNb24+2f0pfPWN2cbkemqVpneCcg+r4
+	 sFKAzLhCWi5CY+mlXBZtuXfAi/62H1IjXEl6RC65z2uNLB61y3tCyTPt+6lyB6RccsGhY
+	 hWHDlUujkynBlzvPqr/uUFPY1Rmnerk1bxyfkoObyFdZt/O4Vo3SoC9RWwD8U7ibFmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mu8RiCaX1fOOT5ER35WkP9ds5yEbifO44saJ24wUyG8=;
-	b=4UF9PwTYscsVo+0lL3Aaa1ngWaU/VB2Ibu/sN5AYS23IITWHGXkwzZZHdj5VJwnLovNV
-	 CBXGs2hi5BCz6ZynVN2BAik8r7D3DV2Uk7rTtdE5yl8gkzEmUjR+ZHaKcP6rgnDcbAhmg
-	 D8MSCtoSf340DmHph34FPwVK6SRX18oV2OLm9MBO863rm4uCHsHeqLmq0/29hMroUYbub
-	 fjZZYAiHnlqZ/TUmquB5oUolsai1eecGsX3HVGO4SyRVJCnBydZcuhQbp/SdHahp3zA8A
-	 6SetiLS4MiMF1SMUtSQwvjcuYrsZyqIsvtrxFdh5jlVMAb9UwUCEP7sL2pDQgp68ILw==
+	bh=GKcWxmMyuU4CL0mp93Q91+jgGtWbzOGqwzahtDQLUt0=;
+	b=YGTJNIecSw7mqbSWQHVaiR5hDThHihbsV1TWt6ciSrre8ZqovQbzVyCWJ6qLZKO0+f0m
+	 1B5yDA5p+iTcQht31836uRiPMqPSTeyY9nQyYhLreAqMattsi/2zp7wZN12/dBdNkNE66
+	 ASffqMdomJueMMg/L/pILFbUULACCc8DTgI32Oo43KSOXcVBcbDOTYXaA6BLwX4aWPgm/
+	 tOJmtW4QF7xyL4s4/QQ1NZGuJas5JAbmY7ZpYdShxaSo0adyi3eb5iWlDR5MXt1dscLLT
+	 m4+1ouGUpmmmCu0ExsFoPVj7NSnRbFtXley7+WE8fLohjTDrKhgQzbfDupHlsIJ0VZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p9i3JIjw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vLHn84kW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253E5606A33C;
-	Thu, 10 Dec 2026 15:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27843606A68E;
+	Thu, 10 Dec 2026 15:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p9i3JIjw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E8971F00A07;
-	Thu, 10 Dec 2026 15:35:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vLHn84kW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3626B1F0092B;
+	Thu, 10 Dec 2026 15:35:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916916;
-	bh=mu8RiCaX1fOOT5ER35WkP9ds5yEbifO44saJ24wUyG8=;
+	s=korg; t=1796916921;
+	bh=GKcWxmMyuU4CL0mp93Q91+jgGtWbzOGqwzahtDQLUt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p9i3JIjwaYfGLyxOpJpOW9+9vV1ca9sSwYyx/fkfCg7mRaC6+mMBI8OJ+DXAa+0hT
-	 Tgr2feiPrpOC1ayYiNCphY+Tcwbjp7pPUlVCzDzfyMcO+hFZ9Jj6EVh7a4nnRhpu8a
-	 F1EJ2vBay5bGhKnSq5iEej3t4O6jh9Km2qeyyjkg=
+	b=vLHn84kWC1mB8Chnylf0nNO//1jrV+HXk9Ja7vVyYw+5k+3bEq823qzoL8oLW3qhL
+	 7+/v2AxcRhs6xAPo4BEq+SjxXPW64fTTa8kk4D6laqKY23vY5Bhg74nsUdDcoPnHNH
+	 cwm9ojzjP84uS2nOE8Yt3lQumLEQHbxWFj6TNLCw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paul Moses <p@1g4.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Athira Rajeev <atrajeev@linux.vnet.ibm.com>,
-	Ian Rogers <irogers@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	James Clark <james.clark@linaro.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
 	Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Vineet Gupta <vineet.gupta@linux.dev>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 045/443] perf record: Reject CPU indices equal to the mask size
-Date: Thu, 10 Dec 2026 14:34:08 +0100
-Message-ID: <20261210134021.017063639@linuxfoundation.org>
+Subject: [PATCH 6.1 020/443] fgraph: Allocate shadow stacks inline with GFP_NOWAIT
+Date: Thu, 10 Dec 2026 14:33:43 +0100
+Message-ID: <20261210134020.368281328@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -78,59 +71,175 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Moses <p@1g4.org>
+From: Vineet Gupta <vineet.gupta@linux.dev>
 
-[ Upstream commit 82b4a28e758816365405e01d9ed09027d13ef77a ]
+[ Upstream commit 700e5c063fd765fd09c1007ec8a927bddd82798b ]
 
-record__mmap_cpu_mask_init() rejects CPU indices greater than nbits but
-accepts nbits itself. Valid indices end at nbits - 1. When nbits is a
-multiple of BITS_PER_LONG, __set_bit() accesses the word immediately past
-the bitmap allocation.
+When ftrace graphing is turned on, all tasks in the system missing
+return stack page are assigned one. This is done in a simplistic
+multi-sweep loop of FTRACE_RETSTACK_ALLOC_SIZE (currently 32) tasks
+at a time as follows:
 
-User specified recording thread masks reach this write before they are
-intersected with the selected CPU mask. For example, an affinity mask
-containing CPU 64 overruns a bitmap allocated for 64 possible CPUs.
+   start_graph_tracing()
+	do {
+		alloc_retstack_tasklist
+	} while (-EAGAIN);
 
-==40343==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x7bbab4000018 at pc 0x6195de57af45 bp 0x7ffe25545d20 sp 0x7ffe25545d18
-READ of size 8 at 0x7bbab4000018 thread T0
+   alloc_retstack_tasklist()
+	alloc x32           # GFP_KERNEL, may sleep
+	rcu_read_lock()     # preempt off
+		for_each_process_thread    walk N_total, no cond_resched
+                     t->ret_stack = new_page
+	rcu_read_unlock()   # preempt enable but no explicit yield
 
-Reject indices greater than or equal to nbits before setting a bit.
+Each successive iteration of loop invokes for_each_process_thread()
+which doesn't support cursor based resume and always restarts from the
+init_task. Thus each successive loop needs to skip the tasks assigned
+ret_stack in prior sweeps and thus take longer and longer to find the
+candidate 32 tasks. And while the loop end calls rcu unlock,
+and re-enables preemption briefly, there is no explicit yield.
 
-Fixes: cbd7bfc7fd99acdd ("tools/perf: Fix out of bound access to cpu mask array")
-Signed-off-by: Paul Moses <p@1g4.org>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Athira Rajeev <atrajeev@linux.vnet.ibm.com>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: James Clark <james.clark@linaro.org>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
+The total number of iterations turn out to be
+
+	N_total * N_null / (2 * FTRACE_RETSTACK_ALLOC_SIZE)
+
+where N_total is the number of threads on the system and N_null the number
+of those whose ret_stack is still NULL. After boot with no fgraph user that
+is every thread.
+
+This is not a tracing-only path. Since commit 4346ba160409 ("fprobe:
+Rewrite fprobe on function-graph tracer") fprobe is built on fgraph,
+so an ordinary kprobe_multi BPF attach that flips ftrace_graph_active
+from 0 to 1 pays the whole cost inside one bpf() syscall. Commit
+2c67dc457bc6 ("tracing: fprobe: optimization for entry only case")
+narrows that to return and session probes but does not remove it.
+
+A host running hundreds of thousands of threads, with the current batch
+size of 32, turns the ftrace_graph_active 0 -> 1 transition into a
+multi-second, and eventually multi-minute, operation which showed up as
+RCU stall and softlockup_panic on heavily loaded Meta Fleet machines
+with preemption disabled.
+
+    rcu: INFO: rcu_sched self-detected stall on CPU
+    rcu: 0-....: (20718 ticks this GP) (t=21000 jiffies g=913 q=8 ncpus=8)
+    CPU: 0 UID: 0 PID: 160141 Comm: bpftrace
+     ___slab_alloc+0x549/0xa20
+     kmem_cache_alloc_noprof+0x16c/0x340
+     register_ftrace_graph+0x3d7/0x6c0
+     register_fprobe_ips+0x2d5/0x310
+     bpf_kprobe_multi_link_attach+0x218/0x7e0
+     __sys_bpf+0x267a/0x27a0
+
+Fix this by allocating inline with GFP_NOWAIT instead of pre-allocating
+a fixed batch. GFP_NOWAIT does not sleep, so it is legal inside the RCU
+read-side critical section.
+
+A single sweep now serves every task, so the walk becomes O(N) rather
+than O(N_total * N_null), and the retry loop is no longer the normal
+path.
+
+The pre-allocated array remains as the fallback when GFP_NOWAIT fails.
+The runs below never needed it, so it was exercised with failslab
+injection: at a 100% failure rate every task falls back and -EAGAIN
+retries ~1560 times for 50000 threads, with no stall or splat.
+
+smp_store_release() is a drop-in replacement for the smp_wmb() and
+plain store it replaces.
+
+Measured on a 60-core Sapphire Rapids machine running a PREEMPT_LAZY
+kernel (CONFIG_PREEMPT_DYNAMIC=y, mode lazy), timing the write that
+drives the ftrace_graph_active 0 -> 1 transition. Threads are spawned
+while fgraph is inactive so every one of them has ret_stack == NULL,
+and the loop was instrumented to count sweeps:
+
+	threads   before              after
+	          sweeps   time       sweeps   time
+	100000     3126     15.3 s      1       0.019 s
+	200000     6253     59.1 s      1       0.047 s
+	400000    12503    227.8 s      1       0.092 s
+
+The sweep count is 1 throughout. Time now scales linearly with the
+thread count at roughly 230 ns per task, which is the allocation and
+initialisation of one shadow stack.
+
+Fixes: f201ae2356c7 ("tracing/function-return-tracer: store return stack into task_struct and allocate it dynamically")
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Tested-by: Vineet Gupta <vineet.gupta@linux.dev>
 Cc: stable@vger.kernel.org
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Link: https://patch.msgid.link/20261021174406.2891598-2-vineet.gupta@linux.dev
+Acked-by: Andrii Nakryiko <andrii@kernel.org>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Replaced the ret_stack_init_task_vars() and kmem_cache_alloc() calls with kmalloc_array() of ftrace_ret_stack entries, and kept curr_ret_stack = -1 with its comment instead of 0. Added __GFP_NOWARN to the GFP_NOWAIT allocation, since this tree lacks 16f5dfbc851b ("gfp: include __GFP_NOWARN in GFP_NOWAIT"). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/builtin-record.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/trace/fgraph.c | 39 +++++++++++++++++++++++++--------------
+ 1 file changed, 25 insertions(+), 14 deletions(-)
 
-diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
-index eac672d02e94b..19291f060e70e 100644
---- a/tools/perf/builtin-record.c
-+++ b/tools/perf/builtin-record.c
-@@ -3546,8 +3546,8 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
- 		return 0;
+diff --git a/kernel/trace/fgraph.c b/kernel/trace/fgraph.c
+index 383c8c7f11311..10cd7cd56ece1 100644
+--- a/kernel/trace/fgraph.c
++++ b/kernel/trace/fgraph.c
+@@ -376,13 +376,16 @@ trace_func_graph_ret_t ftrace_graph_return = ftrace_stub_graph;
+ trace_func_graph_ent_t ftrace_graph_entry = ftrace_graph_entry_stub;
+ static trace_func_graph_ent_t __ftrace_graph_entry = ftrace_graph_entry_stub;
  
- 	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
--		/* Return ENODEV is input cpu is greater than max cpu */
--		if ((unsigned long)cpu.cpu > mask->nbits)
-+		/* Return ENODEV if the CPU index is outside the mask. */
-+		if ((unsigned long)cpu.cpu >= mask->nbits)
- 			return -ENODEV;
- 		set_bit(cpu.cpu, mask->bits);
+-/* Try to assign a return stack array on FTRACE_RETSTACK_ALLOC_SIZE tasks. */
++/*
++ * Loop thru all the tasks in the system and assign ret_stack.
++ * The @ret_stack_list is a small pre-allocated fallback, in case
++ * the GFP_NOWAIT allocations here fail.
++ */
+ static int alloc_retstack_tasklist(struct ftrace_ret_stack **ret_stack_list)
+ {
+-	int i;
+-	int ret = 0;
+ 	int start = 0, end = FTRACE_RETSTACK_ALLOC_SIZE;
+ 	struct task_struct *g, *t;
++	int i, ret = 0;
+ 
+ 	for (i = 0; i < FTRACE_RETSTACK_ALLOC_SIZE; i++) {
+ 		ret_stack_list[i] =
+@@ -399,19 +402,27 @@ static int alloc_retstack_tasklist(struct ftrace_ret_stack **ret_stack_list)
+ 
+ 	rcu_read_lock();
+ 	for_each_process_thread(g, t) {
+-		if (start == end) {
+-			ret = -EAGAIN;
+-			goto unlock;
++		struct ftrace_ret_stack *rs;
++
++		if (t->ret_stack)
++			continue;
++
++		rs = kmalloc_array(FTRACE_RETFUNC_DEPTH,
++				   sizeof(struct ftrace_ret_stack),
++				   GFP_NOWAIT | __GFP_NOWARN);
++		if (!rs) {
++			if (start == end) {
++				ret = -EAGAIN;
++				goto unlock;
++			}
++			rs = ret_stack_list[start++];
+ 		}
+ 
+-		if (t->ret_stack == NULL) {
+-			atomic_set(&t->trace_overrun, 0);
+-			t->curr_ret_stack = -1;
+-			t->curr_ret_depth = -1;
+-			/* Make sure the tasks see the -1 first: */
+-			smp_wmb();
+-			t->ret_stack = ret_stack_list[start++];
+-		}
++		atomic_set(&t->trace_overrun, 0);
++		t->curr_ret_stack = -1;
++		t->curr_ret_depth = -1;
++		/* Make sure the tasks see the -1 first: */
++		smp_store_release(&t->ret_stack, rs);
  	}
+ 
+ unlock:
 -- 
 2.53.0
 
