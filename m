@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916119;
-	b=LyNbedaW26kcngyipBCkxuA7TgogHPNFgyVXN4TZvYzBSgb0CHDCKzsTQlaRORfgaB+V
-	 w+fWwlFjmsUfBQKcI4wgGxR8OO0kG1rpeL0zYWdtXJPRoFVgLymipsBwDtAN0uok4Iq7E
-	 84QX3PTwSPT3HRYDw9lr6pXu9R2gJNdmQUPfBu1TRmJXwqjYhdr7dtxFP6LvPfgIj0Ez6
-	 NSd2thnVojy4zX+J5Yz51aGevLvRfSHbGKXJNAJcIc7X60kDHlv1dYIOXSZvAA103DB04
-	 ikF++QKhrKvRmleK4EC/FnYpV4qgdeEzITBJof8plL6TR9ns1ZbKYS2yPu64ol49hRQ==
+	t=1796916122;
+	b=B0VL6dHimpbBhXFgr5Ln0Wxqv/UpFwno3641QPgUL9vqFdbWHUFWLRynS5VgiiaSnn6X
+	 Fim9OGT4/RQ3eFgkr7ejBhiUgWzbdSLh9mjfIXSbzicbhi+s2daO7Nbb3st0IN8s08BHp
+	 xoo6FubMw3Aj1UK8VjKBvF/E9cImYIzxgafkRjPCNSjE9gHhFTCUZHYegH5feSzHeiWbG
+	 vzcciKh4ABC6cX5jwjigtd4CpRDPlMMEsV1V4JE6dxQIIT7r8qWmFQQbLb7KUVdfO8em/
+	 P9c4+OIwXxFW6aHDiVcYMRN3fTa/eL+mNXTOqNUxvcEx/g63BfWc5jcg7/mXJDOjRhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916122;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ndVHxxyyit6W8GWNFPBI5o8ICRkAR9PKdw4Ju/i1yB8=;
-	b=2YJgada/fOl3I10HGvUkKnT6cLVyXMfHDlK0PtjLPDrETZFrYI9VA/2XYThVmN71v8+O
-	 RdBo1U3ThImFIjhgRiToDWXBZstOLoPd2dt757bN6UKsQSTu/TKO4NbbuewnI3ynbnHBs
-	 3RN8fWIN2tuXKaHYrqaodd65ikUG44S+W6XqB73gGWo9onUxRx3h1xhBGpo3xhf+sc7Pn
-	 Ms4YPnSsx7By+bdnErlXGcLXKzy/PQngqQ4/HrgkyJtePDwEIg8lsA3CVDmgHkBIihepp
-	 LhCHKytioHP8sCkB6RDmYu5g7/DLyxZ1A7rJZ5pTf9I81cEnI6/c/huscUQxZ20s5Gg==
+	bh=Hseisj5NBtOo8uDIyuMac7pcWL84rjTrq4BvebUpkkE=;
+	b=xy9XHFIGhTrOF+YEkECxZAFMWj1nn9ovQ5Oq4gs3gfsta4OVggx7M/Go5jFl7UMoPfb9
+	 1LZyEgQN2XM+jocDgwXAZj0iP276XRT43fYts7k3TZzyzrtEh5dgD3EaEFOtDac9642fk
+	 lsJ7GWYf2KnmAMdyzVgfVjaiBkdzzEf03A7jjbbo7d2vvJqnGbzSzGns1mPi/mjJmm71Y
+	 UFrSd1ujNK46lYTtrSTCDXU2U25eAtkQCPkPxEWxXZxKh8ectWWpHQWvxYGYz+yiQY3j0
+	 hK3Bsm78dN9MV1bKJ82hn9v6E50QTyGcmv4CICKTdro/oo69lQXpfVgPd6eOE4dXtpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h8Bl9GNx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pmGn516e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC47606A325;
-	Thu, 10 Dec 2026 15:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4409E606A338;
+	Thu, 10 Dec 2026 15:22:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h8Bl9GNx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61FAF1F00A04;
-	Thu, 10 Dec 2026 15:21:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pmGn516e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E46D1F00936;
+	Thu, 10 Dec 2026 15:22:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916118;
-	bh=ndVHxxyyit6W8GWNFPBI5o8ICRkAR9PKdw4Ju/i1yB8=;
+	s=korg; t=1796916121;
+	bh=Hseisj5NBtOo8uDIyuMac7pcWL84rjTrq4BvebUpkkE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h8Bl9GNxsKTOAEfb6rudzyckXuSLdbHVU70VPEjkQ8FcYw/9HJmA2/88/BqXl5cwG
-	 lkD/QVuzh7DDlqF44s0rRtaKSpPZx+46Uzx65Z3/vjrlX3wDBukNZJpeynrphYafoe
-	 7WkiZ5xsbcrLIgqzoBWs5d8OT7bimP4OnwuCrLMs=
+	b=pmGn516e3PL4NPSPS+1b9smPQCH5NzXITElyPnY0rHLI/1wNEpkQYrfIf+34q/ViA
+	 37kK3sZT211VRupjhhf6xgc4GtEe+uf1/tT9q4YKYGgRhrtYfgREXiTCEitllpyJhH
+	 336/m8hXPCm74nsPnJMfuD8M70wKIhiUsTACOhRI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mike Christie <michael.christie@oracle.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Stefan Hajnoczi <stefanha@redhat.com>,
+	Ralf Lici <ralf@mandelbit.com>,
+	Xia Yan <yanxia@cmss.chinamobile.com>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 265/502] vhost-scsi: Stop duplicating se_cmd fields
-Date: Thu, 10 Dec 2026 14:36:53 +0100
-Message-ID: <20261210134030.225568171@linuxfoundation.org>
+Subject: [PATCH 6.6 229/502] ipv6: advance the serial after rebalancing in fib6_ifup and fib6_ifdown
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134029.287444619@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,279 +71,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mike Christie <michael.christie@oracle.com>
+From: Ralf Lici <ralf@mandelbit.com>
 
-[ Upstream commit ddc5b5f68ec553a037a822f81150acbbdefa3ad1 ]
+[ Upstream commit 2ff07dc136d6c9aed4fa63d7eeea9f51e187b623 ]
 
-When setting up the command we will initially set values like lun and
-data direction on the vhost scsi command. We then pass them to LIO which
-stores them again on the LIO se_cmd. The se_cmd is actually stored in
-the vhost scsi command so we are storing these values twice on the same
-struct. So this patch has stop duplicating the storing of SCSI values
-like lun, data dir, data len, cdb, etc on the vhost scsi command and
-just pass them to LIO which will store them on the se_cmd.
+fib6_ifup and fib6_ifdown update the node serial before calling
+rt6_multipath_rebalance. A lookup that runs between the two can select a
+nexthop using the old ECMP upper bounds and read the new serial as its
+cookie. The cached dst then passes dst_check although it was selected
+from the old state, until the next relevant change.
 
-Signed-off-by: Mike Christie <michael.christie@oracle.com>
-Message-Id: <20241203191705.19431-7-michael.christie@oracle.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
-Stable-dep-of: 1f5bc40e33d8 ("vhost-scsi: do not count PI bytes in the data length")
+Update the serial after rt6_multipath_rebalance, so that it is published
+only after the routing state it describes. fib6_new_sernum allocates the
+serial with a fully ordered atomic_try_cmpxchg, which orders the
+rebalance before the serial update. The invalidation scope is unchanged:
+fib6_ifup still updates the node and its ancestors, fib6_ifdown only the
+node.
+
+Validating dsts against the generation sampled before the lookup, as
+proposed in "ipv6: validate cached dsts against the netns route
+generation", relies on this order as well: a lookup that reads the new
+generation must also observe the routing change it describes.
+
+Reported by Sashiko while reviewing an earlier version of this change.
+
+Fixes: d7dedee184e7 ("ipv6: Calculate hash thresholds for IPv6 nexthops")
+Fixes: 4bc852006b62 ("ipv6: update route serial number on NETDEV_CHANGE")
+Link: https://lore.kernel.org/netdev/cover.1795642432.git.dahern@nvidia.com/
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
+Reviewed-by: Xia Yan <yanxia@cmss.chinamobile.com>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261126081353.55240-1-ralf@mandelbit.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vhost/scsi.c | 90 ++++++++++++++++----------------------------
- 1 file changed, 32 insertions(+), 58 deletions(-)
+ net/ipv6/route.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 92d466e7be841..2410eac5b1520 100644
---- a/drivers/vhost/scsi.c
-+++ b/drivers/vhost/scsi.c
-@@ -62,21 +62,11 @@ struct vhost_scsi_inflight {
- struct vhost_scsi_cmd {
- 	/* Descriptor from vhost_get_vq_desc() for virt_queue segment */
- 	int tvc_vq_desc;
--	/* virtio-scsi initiator task attribute */
--	int tvc_task_attr;
- 	/* virtio-scsi response incoming iovecs */
- 	int tvc_in_iovs;
--	/* virtio-scsi initiator data direction */
--	enum dma_data_direction tvc_data_direction;
--	/* Expected data transfer length from virtio-scsi header */
--	u32 tvc_exp_data_len;
--	/* The Tag from include/linux/virtio_scsi.h:struct virtio_scsi_cmd_req */
--	u64 tvc_tag;
- 	/* The number of scatterlists associated with this cmd */
- 	u32 tvc_sgl_count;
- 	u32 tvc_prot_sgl_count;
--	/* Saved unpacked SCSI LUN for vhost_scsi_target_queue_cmd() */
--	u32 tvc_lun;
- 	u32 copied_iov:1;
- 	const void *saved_iter_addr;
- 	struct iov_iter saved_iter;
-@@ -85,16 +75,10 @@ struct vhost_scsi_cmd {
- 	struct scatterlist *tvc_prot_sgl;
- 	/* Pointer to response header iovec */
- 	struct iovec *tvc_resp_iov;
--	/* Pointer to vhost_scsi for our device */
--	struct vhost_scsi *tvc_vhost;
- 	/* Pointer to vhost_virtqueue for the cmd */
- 	struct vhost_virtqueue *tvc_vq;
--	/* Pointer to vhost nexus memory */
--	struct vhost_scsi_nexus *tvc_nexus;
- 	/* The TCM I/O descriptor that is accessed via container_of() */
- 	struct se_cmd tvc_se_cmd;
--	/* Copy of the incoming SCSI command descriptor block (CDB) */
--	unsigned char tvc_cdb[VHOST_SCSI_MAX_CDB_SIZE];
- 	/* Sense buffer that will be mapped into outgoing status */
- 	unsigned char tvc_sense_buf[TRANSPORT_SENSE_BUFFER];
- 	/* Completed commands list, serviced from vhost worker thread */
-@@ -620,24 +604,15 @@ static void vhost_scsi_complete_cmd_work(struct vhost_work *work)
- }
- 
- static struct vhost_scsi_cmd *
--vhost_scsi_get_cmd(struct vhost_virtqueue *vq, struct vhost_scsi_tpg *tpg,
--		   unsigned char *cdb, u64 scsi_tag, u16 lun, u8 task_attr,
--		   u32 exp_data_len, int data_direction)
-+vhost_scsi_get_cmd(struct vhost_virtqueue *vq)
- {
- 	struct vhost_scsi_virtqueue *svq = container_of(vq,
- 					struct vhost_scsi_virtqueue, vq);
- 	struct vhost_scsi_cmd *cmd;
--	struct vhost_scsi_nexus *tv_nexus;
- 	struct scatterlist *sg, *prot_sg;
- 	struct iovec *tvc_resp_iov;
- 	int tag;
- 
--	tv_nexus = tpg->tpg_nexus;
--	if (!tv_nexus) {
--		pr_err("Unable to locate active struct vhost_scsi_nexus\n");
--		return ERR_PTR(-EIO);
--	}
--
- 	tag = sbitmap_get(&svq->scsi_tags);
- 	if (tag < 0) {
- 		pr_err("Unable to obtain tag for vhost_scsi_cmd\n");
-@@ -652,17 +627,9 @@ vhost_scsi_get_cmd(struct vhost_virtqueue *vq, struct vhost_scsi_tpg *tpg,
- 	cmd->tvc_sgl = sg;
- 	cmd->tvc_prot_sgl = prot_sg;
- 	cmd->tvc_se_cmd.map_tag = tag;
--	cmd->tvc_tag = scsi_tag;
--	cmd->tvc_lun = lun;
--	cmd->tvc_task_attr = task_attr;
--	cmd->tvc_exp_data_len = exp_data_len;
--	cmd->tvc_data_direction = data_direction;
--	cmd->tvc_nexus = tv_nexus;
- 	cmd->inflight = vhost_scsi_get_inflight(vq);
- 	cmd->tvc_resp_iov = tvc_resp_iov;
- 
--	memcpy(cmd->tvc_cdb, cdb, VHOST_SCSI_MAX_CDB_SIZE);
--
- 	return cmd;
- }
- 
-@@ -762,14 +729,15 @@ vhost_scsi_calc_sgls(struct iov_iter *iter, size_t bytes, int max_sgls)
- 
- static int
- vhost_scsi_copy_iov_to_sgl(struct vhost_scsi_cmd *cmd, struct iov_iter *iter,
--			   struct scatterlist *sg, int sg_count)
-+			   struct scatterlist *sg, int sg_count,
-+			   int data_dir)
- {
- 	size_t len = iov_iter_count(iter);
- 	unsigned int nbytes = 0;
- 	struct page *page;
- 	int i, ret;
- 
--	if (cmd->tvc_data_direction == DMA_FROM_DEVICE) {
-+	if (data_dir == DMA_FROM_DEVICE) {
- 		cmd->saved_iter_addr = dup_iter(&cmd->saved_iter, iter,
- 						GFP_KERNEL);
- 		if (!cmd->saved_iter_addr)
-@@ -792,7 +760,7 @@ vhost_scsi_copy_iov_to_sgl(struct vhost_scsi_cmd *cmd, struct iov_iter *iter,
- 		nbytes = min_t(unsigned int, PAGE_SIZE, len);
- 		sg_set_page(&sg[i], page, nbytes, 0);
- 
--		if (cmd->tvc_data_direction == DMA_TO_DEVICE &&
-+		if (data_dir == DMA_TO_DEVICE &&
- 		    copy_page_from_iter(page, 0, nbytes, iter) != nbytes) {
- 			ret = -EFAULT;
- 			goto err;
-@@ -849,7 +817,7 @@ vhost_scsi_map_iov_to_sgl(struct vhost_scsi_cmd *cmd, struct iov_iter *iter,
- static int
- vhost_scsi_mapal(struct vhost_scsi_cmd *cmd,
- 		 size_t prot_bytes, struct iov_iter *prot_iter,
--		 size_t data_bytes, struct iov_iter *data_iter)
-+		 size_t data_bytes, struct iov_iter *data_iter, int data_dir)
- {
- 	int sgl_count, ret;
- 
-@@ -887,7 +855,7 @@ vhost_scsi_mapal(struct vhost_scsi_cmd *cmd,
- 	if (ret == -EINVAL) {
- 		sg_init_table(cmd->tvc_sgl, cmd->tvc_sgl_count);
- 		ret = vhost_scsi_copy_iov_to_sgl(cmd, data_iter, cmd->tvc_sgl,
--						 cmd->tvc_sgl_count);
-+						 cmd->tvc_sgl_count, data_dir);
+diff --git a/net/ipv6/route.c b/net/ipv6/route.c
+index 40e25c3a9c8a1..abda860cb6a21 100644
+--- a/net/ipv6/route.c
++++ b/net/ipv6/route.c
+@@ -4799,8 +4799,8 @@ static int fib6_ifup(struct fib6_info *rt, void *p_arg)
+ 	if (rt != net->ipv6.fib6_null_entry && !rt->nh &&
+ 	    rt->fib6_nh->fib_nh_dev == arg->dev) {
+ 		rt->fib6_nh->fib_nh_flags &= ~arg->nh_flags;
+-		fib6_update_sernum_upto_root(net, rt);
+ 		rt6_multipath_rebalance(rt);
++		fib6_update_sernum_upto_root(net, rt);
  	}
  
- 	if (ret < 0) {
-@@ -914,10 +882,13 @@ static int vhost_scsi_to_tcm_attr(int attr)
- 	return TCM_SIMPLE_TAG;
- }
- 
--static void vhost_scsi_target_queue_cmd(struct vhost_scsi_cmd *cmd)
-+static void vhost_scsi_target_queue_cmd(struct vhost_scsi_nexus *nexus,
-+					struct vhost_scsi_cmd *cmd,
-+					unsigned char *cdb, u16 lun,
-+					int task_attr, int data_dir,
-+					u32 exp_data_len)
- {
- 	struct se_cmd *se_cmd = &cmd->tvc_se_cmd;
--	struct vhost_scsi_nexus *tv_nexus;
- 	struct scatterlist *sg_ptr, *sg_prot_ptr = NULL;
- 
- 	/* FIXME: BIDI operation */
-@@ -931,15 +902,13 @@ static void vhost_scsi_target_queue_cmd(struct vhost_scsi_cmd *cmd)
- 	} else {
- 		sg_ptr = NULL;
- 	}
--	tv_nexus = cmd->tvc_nexus;
- 
- 	se_cmd->tag = 0;
--	target_init_cmd(se_cmd, tv_nexus->tvn_se_sess, &cmd->tvc_sense_buf[0],
--			cmd->tvc_lun, cmd->tvc_exp_data_len,
--			vhost_scsi_to_tcm_attr(cmd->tvc_task_attr),
--			cmd->tvc_data_direction, TARGET_SCF_ACK_KREF);
-+	target_init_cmd(se_cmd, nexus->tvn_se_sess, &cmd->tvc_sense_buf[0],
-+			lun, exp_data_len, vhost_scsi_to_tcm_attr(task_attr),
-+			data_dir, TARGET_SCF_ACK_KREF);
- 
--	if (target_submit_prep(se_cmd, cmd->tvc_cdb, sg_ptr,
-+	if (target_submit_prep(se_cmd, cdb, sg_ptr,
- 			       cmd->tvc_sgl_count, NULL, 0, sg_prot_ptr,
- 			       cmd->tvc_prot_sgl_count, GFP_KERNEL))
- 		return;
-@@ -1076,16 +1045,16 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
- 	struct vhost_scsi_tpg **vs_tpg, *tpg;
- 	struct virtio_scsi_cmd_req v_req;
- 	struct virtio_scsi_cmd_req_pi v_req_pi;
-+	struct vhost_scsi_nexus *nexus;
- 	struct vhost_scsi_ctx vc;
- 	struct vhost_scsi_cmd *cmd;
- 	struct iov_iter in_iter, prot_iter, data_iter;
--	u64 tag;
- 	u32 exp_data_len, data_direction;
- 	int ret, prot_bytes, i, c = 0;
- 	u16 lun;
- 	u8 task_attr;
- 	bool t10_pi = vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI);
--	void *cdb;
-+	u8 *cdb;
- 
- 	mutex_lock(&vq->mutex);
- 	/*
-@@ -1205,12 +1174,10 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
- 				iov_iter_truncate(&prot_iter, prot_bytes);
- 				iov_iter_advance(&data_iter, prot_bytes);
+ 	return 0;
+@@ -4903,8 +4903,8 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
  			}
--			tag = vhost64_to_cpu(vq, v_req_pi.tag);
- 			task_attr = v_req_pi.task_attr;
- 			cdb = &v_req_pi.cdb[0];
- 			lun = vhost_buf_to_lun(v_req_pi.lun);
- 		} else {
--			tag = vhost64_to_cpu(vq, v_req.tag);
- 			task_attr = v_req.task_attr;
- 			cdb = &v_req.cdb[0];
- 			lun = vhost_buf_to_lun(v_req.lun);
-@@ -1228,28 +1195,33 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
- 				scsi_command_size(cdb), VHOST_SCSI_MAX_CDB_SIZE);
- 				goto err;
+ 			rt6_multipath_nh_flags_set(rt, dev, RTNH_F_DEAD |
+ 						   RTNH_F_LINKDOWN);
+-			fib6_update_sernum(net, rt);
+ 			rt6_multipath_rebalance(rt);
++			fib6_update_sernum(net, rt);
  		}
--		cmd = vhost_scsi_get_cmd(vq, tpg, cdb, tag, lun, task_attr,
--					 exp_data_len + prot_bytes,
--					 data_direction);
-+
-+		nexus = tpg->tpg_nexus;
-+		if (!nexus) {
-+			vq_err(vq, "Unable to locate active struct vhost_scsi_nexus\n");
-+			goto err;
-+		}
-+
-+		cmd = vhost_scsi_get_cmd(vq);
- 		if (IS_ERR(cmd)) {
- 			vq_err(vq, "vhost_scsi_get_cmd failed %ld\n",
- 			       PTR_ERR(cmd));
- 			goto err;
- 		}
--		cmd->tvc_vhost = vs;
- 		cmd->tvc_vq = vq;
- 		for (i = 0; i < vc.in ; i++)
- 			cmd->tvc_resp_iov[i] = vq->iov[vc.out + i];
- 		cmd->tvc_in_iovs = vc.in;
+ 		return -2;
+ 	case NETDEV_CHANGE:
+@@ -4913,6 +4913,7 @@ static int fib6_ifdown(struct fib6_info *rt, void *p_arg)
+ 			break;
+ 		rt->fib6_nh->fib_nh_flags |= RTNH_F_LINKDOWN;
+ 		rt6_multipath_rebalance(rt);
++		fib6_update_sernum(net, rt);
+ 		break;
+ 	}
  
- 		pr_debug("vhost_scsi got command opcode: %#02x, lun: %d\n",
--			 cmd->tvc_cdb[0], cmd->tvc_lun);
-+			 cdb[0], lun);
- 		pr_debug("cmd: %p exp_data_len: %d, prot_bytes: %d data_direction:"
- 			 " %d\n", cmd, exp_data_len, prot_bytes, data_direction);
- 
- 		if (data_direction != DMA_NONE) {
- 			ret = vhost_scsi_mapal(cmd, prot_bytes, &prot_iter,
--					       exp_data_len, &data_iter);
-+					       exp_data_len, &data_iter,
-+					       data_direction);
- 			if (unlikely(ret)) {
- 				vq_err(vq, "Failed to map iov to sgl\n");
- 				vhost_scsi_release_cmd_res(&cmd->tvc_se_cmd);
-@@ -1262,7 +1234,9 @@ vhost_scsi_handle_vq(struct vhost_scsi *vs, struct vhost_virtqueue *vq)
- 		 * vhost_scsi_queue_data_in() and vhost_scsi_queue_status()
- 		 */
- 		cmd->tvc_vq_desc = vc.head;
--		vhost_scsi_target_queue_cmd(cmd);
-+		vhost_scsi_target_queue_cmd(nexus, cmd, cdb, lun, task_attr,
-+					    data_direction,
-+					    exp_data_len + prot_bytes);
- 		ret = 0;
- err:
- 		/*
 -- 
 2.53.0
 
