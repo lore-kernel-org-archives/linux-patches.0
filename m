@@ -1,59 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910421;
-	b=4XQRNQMBCtAKVOxqELS+qSQrmD8ECiSW/Kza89qRQwygILpDOdEfFpiLwt9qyqoaanEQ
-	 b8o0GWq0ZE4Xh13Rt0w/SoHViLcS6Fa5x2yijE3zqeZFQk/V92NOjTYYsBVznywMlskSm
-	 CaMK04qKdEyYPzLnSXqW0a15LmNPuLL3LkRD2vuMpmDK70iX1qxF5uu2z4d43Gh2NztCB
-	 M8zJu8In4/wsQRp3EqkulnmHIFNoXIBOIV+4lNV2Rd80VY+0znj+NHegN1rA/gRTOkE/E
-	 VmDcnUZmu0bSL8Rd5A3Lc/aslS10SKqeoT53bj/sp2LyHCnZtjqd21bM8gZwcQmi7DQ==
+	t=1796910424;
+	b=b2sOsIV+QZ8yfQqQxGee1tgMvFXHexLRIxK0Stum2JmfzQmC8GQ0J2PadJMn3zX2I6HF
+	 a3DdcNPQEyYl0hO8fQA+BvL6UjrVkzVlvZ5FD4WQI00EeEuPoJS0F9ZSpRmpXQMRVk7bG
+	 C2FHSKFYC57kipG8NF6FSyPXU3omVrRl9LRwYoSxIdOtJndoGmW8GHnkDz00nSejm2Fvi
+	 vx1LJ4OOrExirhX4AVFrdOpIsUCeuZLCd9GPitdWjnEoJh/jwqNxCg0cghfPkaZM7SnnP
+	 Q9kct9+qlZInAkAQMipqbIG5yMHIe5oFtZrK3EyYvus7HP9omoRJSsTzf+nLOHvMvTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bCD4cEkBhSUX5IGz4zlnWKBHwKYdrMsEnvkZ5xaOTyE=;
-	b=La8e+TjyZ2N/f2V4zQcdLZ0oPTeUDS3DKtY/an9g+ff+02ix6s5rBpstQDCRlL5+LEmp
-	 7Yw5uzCXKcZKiAcWOcEwlcg2LWhetkZFlvaxv0OcuFrS2vhcx3rm5pfLRB8Vymkucybcs
-	 /y45icRX8VbV+LHYHyUe4QUgdWtK6fXahgQMF6496mJYt641cyd57BkEkA8TTqBrN7yUn
-	 L5S0z4rBK8LpQNgb9NmmazZ1OyABmfaLWKykB5DBdFfOHx0WtjmY3M/5wBG9fYx29bh2z
-	 MCrrIVWwCvK3z9vHc6QYMHclwiv4MJTNt37Eyz6pBjh3YsndVO2a4YNhpM98FX3jSNg==
+	bh=F92gyYnaqU5LT8ctOS95eBGfqHspLCcoQl7R2wGPXXg=;
+	b=EsMAm6uih0p0InU087vJL0k1yAyym3iODE+vq3a2ijlSBtTKSaDXHA1820cO0xN8b4y0
+	 ASdRmotMXjarvh9PsnCqtsxFgc0ITv93t7JI6X/6ewZyD0P/Fhlej8HcnC0UVLk0nWd03
+	 lffgcCmP3aiaLpaE/Wb/XBnQAEfplckA3xEHWkBITCRAZt9e2q/Q7xVCIfF5gJqs3sHav
+	 6nEixLdO7SR8RCZ+lF9C01eRh+kQKV5j7wGO9JgR94E9AyTAaWsW/ef808k8CjROgFYxN
+	 oW3WByyaZ69Ee13sJng68mTOKSSGw5KV1O/mEReF02aat4qaRln6BGuzKVbyhNGklWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0FRiIMP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YLLR/HpI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E10606A31A;
-	Thu, 10 Dec 2026 13:47:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C171606A31A;
+	Thu, 10 Dec 2026 13:47:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e0FRiIMP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C22A1F00936;
-	Thu, 10 Dec 2026 13:47:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YLLR/HpI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C851F00A04;
+	Thu, 10 Dec 2026 13:47:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910421;
-	bh=bCD4cEkBhSUX5IGz4zlnWKBHwKYdrMsEnvkZ5xaOTyE=;
+	s=korg; t=1796910424;
+	bh=F92gyYnaqU5LT8ctOS95eBGfqHspLCcoQl7R2wGPXXg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e0FRiIMPrNDmNheNL/XjuguFoD95lo4XDExXFpS5pz7Xuu/z45zH9UulhlZtb2Qmm
-	 p9iHErUElFzUQw64YqAo2a0lgnzdYmHnG7eWtZqdccjSybhmdKNT/mevy+P0tLqj3s
-	 +A1/BN4xJM3HQlh7ds8Obuwx2LZaEWJMTznsFDAE=
+	b=YLLR/HpIziQhylm7XKSWM0kvOWzf82F4u0MNbn1tI+e22IrQ89k/i1v6N5QH+Eiis
+	 LFF9RsFe7nRyNzPCeNSf+NKezt1JOEkYfIDd2TcI6qDHL2g6w/haHrwYsuQktxdgFw
+	 N/MEcD2kZ7A5K1a7XI+wBDPQGEz0K24GimIdAbgc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
+	Nhat Pham <nphamcs@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Noah Feldt <noah@feldt.systems>,
-	Kairui Song <kasong@tencent.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Barry Song <baohua@kernel.org>,
 	Johannes Weiner <hannes@cmpxchg.org>,
 	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
 	Qi Zheng <qi.zheng@linux.dev>,
-	Kairui Song <ryncsn@gmail.com>
-Subject: [PATCH 7.3 106/509] mm: mglru: splice all generations when reparenting a memcg
-Date: Thu, 10 Dec 2026 14:34:13 +0100
-Message-ID: <20261210134026.185006950@linuxfoundation.org>
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Christopher Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	ryncsn@gmail.com
+Subject: [PATCH 7.3 107/509] mm: vmscan: allow writeout of swapcache folios without anon mappings
+Date: Thu, 10 Dec 2026 14:34:14 +0100
+Message-ID: <20261210134026.209889931@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -75,96 +87,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Nhat Pham <nphamcs@gmail.com>
 
-commit 9436a736a148e3499cc1932b866d840803fbf764 upstream.
+commit 4436e171b0a46e06c16b8eb7dcc9e7ff5436dcee upstream.
 
-Noah reported list_del corruption on single-node hosts running 7.2.11,
-which already has commit bf4ade7dbd76 ("memcg: keep folio's objcg same as
-its node").  The bad pointer is an MGLRU list head in a freed
-mem_cgroup_per_node:
+Patch series "mm: fix swapcache writeout and cluster table races", v2.
 
-  slab mem_cgroup_per_node start ff31bfa36a3c9e00 pointer offset 528 size 1920
-  list_del corruption. next->prev should be ffacf881ccc70e08, but was ff31bfa36a3ca010. (next=ff31bfa36a3ca010)
+Reviews of vswap and v1 of this series found bugs in existing swap code.
+Allow swapcache writeout without anon mappings, publish cluster tables
+with the allocator locks held, and leave tableless clusters to the
+allocator.
 
-When a memcg goes offline, __lru_gen_reparent_memcg() moves its MGLRU
-lists to the parent.  It moves only the generations (gens) from min_seq to
-max_seq, and it puts each list at the same index in the parent.
 
-A folio's gen in folio->flags can be ahead of the list it is on.  In the
-parent, the same index can stand for an older gen, so the folio's gen can
-end up older than its list.  Once the parent's min_seq passes that gen,
-sort_folio() puts the folio on the list for max_seq + 1, where it stays
-until the next aging.
+This patch (of 3):
 
-If the parent goes offline before that aging, the folio is not moved to
-the grandparent.  It stays on the parent's list after the parent is freed,
-and the next list_del() on it touches freed memory.  This needs two
-cgroups on one branch to go offline one after the other, such as a
-container and then its pod.
+Unfaulted zswap readahead folios can be dirty and in swapcache without
+an anonymous mapping. pageout() rejects them before swap_writeout(),
+so reclaim cannot write them out while their swap entries remain
+referenced.
 
-The parent always has MAX_NR_GENS gens at this point, so every index is
-valid in it.  Move all MAX_NR_GENS lists, not only the gens from min_seq
-to max_seq.
+Allow swapcache folios through the filesystem folio check. They already
+have swap entries and can use the existing swap writeout path. Anonymous
+folios outside swapcache have no mapping and already return PAGE_KEEP.
 
-A reproducer that drives these steps through the lru_gen debugfs file gets
-a KASAN use-after-free on the freed mem_cgroup_per_node without this
-patch, and no report with it.
-
-Link: https://patch.msgid.link/20261111000913.22943-1-shakeel.butt@linux.dev
-Fixes: f304652609ea ("mm: vmscan: prepare for reparenting MGLRU folios")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Link: https://lore.kernel.org/20261110151407.789960-1-nphamcs@gmail.com
+Link: https://patch.msgid.link/20261110151407.789960-2-nphamcs@gmail.com
+Fixes: 84798514db50 ("mm: Remove swap_writepage() and shmem_writepage()")
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Noah Feldt <noah@feldt.systems>
-Closes: https://lore.kernel.org/all/20261110132853.71228-1-noah@feldt.systems/
-Reviewed-by: Kairui Song <kasong@tencent.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-181078@kernel.org/
 Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Tested-by: Noah Feldt <noah@feldt.systems>
-  Link: https://lore.kernel.org/20261115124954.7146-1-noah@feldt.systems
-Reviewed-by: Barry Song <baohua@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>
 Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Kairui Song <ryncsn@gmail.com>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: <ryncsn@gmail.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- mm/vmscan.c |   12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ mm/vmscan.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 ---
- mm/vmscan.c |   12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ mm/vmscan.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -4587,19 +4587,25 @@ void max_lru_gen_memcg(struct mem_cgroup
-  * The same generation has different meanings in the parent and child memcg,
-  * so this compromise method will cause the LRU inversion problem. But as the
-  * system runs, this problem will be fixed automatically.
-+ *
-+ * Move all MAX_NR_GENS lists, not only the gens from min_seq to max_seq.
-+ * An earlier reparenting can leave a folio whose gen is older than the list
-+ * it is on. Once min_seq passes that gen, sort_folio() puts the folio on the
-+ * list for max_seq + 1, where it stays until the next aging. If that list
-+ * were skipped, the folio would stay behind on a memcg that is about to be
-+ * freed. The parent has MAX_NR_GENS gens here, so every index is valid in it.
-  */
- static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec *parent_lruvec,
- 				     int zone, int type)
- {
- 	struct lru_gen_folio *child_lrugen, *parent_lrugen;
- 	enum lru_list lru = type * LRU_INACTIVE_FILE;
--	int i;
-+	int gen;
- 
- 	child_lrugen = &child_lruvec->lrugen;
- 	parent_lrugen = &parent_lruvec->lrugen;
- 
--	for (i = 0; i < get_nr_gens(child_lruvec, type); i++) {
--		int gen = lru_gen_from_seq(child_lrugen->max_seq - i);
-+	for (gen = 0; gen < MAX_NR_GENS; gen++) {
- 		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
- 		int child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
- 		int parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
+@@ -642,7 +642,8 @@ static pageout_t pageout(struct swap_io_
+ 	 */
+ 	if (folio_ref_count(folio) != 1 + folio_nr_pages(folio) || !mapping)
+ 		return PAGE_KEEP;
+-	if (!shmem_mapping(mapping) && !folio_test_anon(folio))
++	/* Anonymous folios outside swapcache returned PAGE_KEEP above. */
++	if (!shmem_mapping(mapping) && !folio_test_swapcache(folio))
+ 		return PAGE_ACTIVATE;
+ 	if (!folio_clear_dirty_for_io(folio))
+ 		return PAGE_CLEAN;
 
 
