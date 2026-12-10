@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915801;
-	b=z+YXIy6MrEK0A4xHQqXA3MPNxStGX8QA949vxm04oYmA+9KRCvSHdEA6NVkhXUB2om1p
-	 2qoAbO0IipQJ3juBb4I0mLYEgRmDZUPrMEph+1Gnk0CLrvuO0brt2d8gi1vfLOGMNYqHj
-	 SvnKkWgIhoHFpOk+9H9Rlj9MxZl2qFsp6ei8MkIZvVhxifQX1pL0U4iC1cHVkQpf84os+
-	 Df2xRMh8YjoMcsbGUFocyRQvyypB/VR9UK0vEsw1Xc6CCsqNRq6B2f5lE042pJrh4PiHO
-	 9qPYKxP9Lg1tRQlM8zvZBPHV7GTkGCPwYcMohB3TozmoE2Zhcc1/k4OrYOKhyUPcmIg==
+	t=1796915803;
+	b=shaj+F8UCMZ+hO3G4yISKAC9RPVLDo9Rl1Jc+IGqyn4631pea/5WXm7heywCppDQRtOu
+	 y73k4Jn8L0PDV+3VcYwpDB6MzU4EaTqZ6Q3tN8twDQWJsB9Q43uZchuFfPyWv26r79/MI
+	 mPG1PdJ3RO0U4ecDGqwKymIrdlpENOcvHyCcdb1zvK9mdKQ7+Z2F9qSMqAZ5dL5mm6BH/
+	 tMySgna7wkOlc41k35ygNCEHceCJn+B0EC4uzMUoW8ry8LIxiN9qHSXW/UhuIDgmxl0zi
+	 PQieJZvV8ctFRqFtrutAAIaXGdhdsrDfmofAUjW9J5auH2VYWvhGcowHY5vM5K+/N1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915803;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ENortKjaoaN6MHueJBS4fMtGagARC8pn2KanpXd5FIs=;
-	b=foh8Ie7u44i8AG+NLASrpz5Vx1jKKnPyRFRjCQUoAS8Yqn0RJb5FGeyJUnDSHuOqucjT
-	 yIvuSREApMi44TL8ogEE3RKasdP7miK75T68vL0y46VCYaC5U34ihxGAezfnL/zZUWqg+
-	 0f5Rt7zqlR8NjsUYlalQF0jxjew1n5dQEkUWuW4HcgzSCBUG8wCLceFmaqcKcXNTRkJz7
-	 okhQvU0K9kHBbzYhf4QiLw+7ux6LX/F9iovVmf3zWYkhJQoE0mtATAe2Uy+NCOx9rXVO5
-	 Xoro1Xpa7zZthos7R8J02Cpnu/w1ThBOoO0rYdN0Vsj/bUibWAILQJubqJTHnO0gtHQ==
+	bh=PgYBNt5HeR1hKT0j45JcUVbqnsHCZbJbMQ8CGMpQRKo=;
+	b=JifXNVh2us0Dq20+Iqe/FiGkql/kcKRgiMRvMrJbtVPNbvTrijmJXLg4DBJycMaKE0Gv
+	 6sBNFyUBBgVbuZSjck3z68vDSH2zZTwGj0I3FCA3sjIvfYfgPuAsdiQh5ccuK46XSGzpN
+	 u0JT29bhl9CkAvpPQMs60lszawzdEOwYCBbkFzv73X0Ou82+ZBzWS0raQkohI+E39HlTt
+	 OfQr/iFI94Bh0t6emXl2A8B1xBrnXmBQO4zAVAj/S6kELHLaGQRiWH8Sotl+mYhy79YEV
+	 VOtGXxaKXZN1JynmFqEBSogTswRlEB2am/TqiVWk4iZ4r8ThteXLyycdqqw+4brqx3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUw2lV7T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=woJ0SyNa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E29D3606A31A;
-	Thu, 10 Dec 2026 15:16:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A27606A338;
+	Thu, 10 Dec 2026 15:16:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUw2lV7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415CC1F0092B;
-	Thu, 10 Dec 2026 15:16:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=woJ0SyNa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D73C1F00A07;
+	Thu, 10 Dec 2026 15:16:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915800;
-	bh=ENortKjaoaN6MHueJBS4fMtGagARC8pn2KanpXd5FIs=;
+	s=korg; t=1796915803;
+	bh=PgYBNt5HeR1hKT0j45JcUVbqnsHCZbJbMQ8CGMpQRKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sUw2lV7TrHZfknYgnX1MiYzuIJU1p09kIjnzGvS8A00GaCAYDAIXJC+KZgYk6OThP
-	 tYMbaIaQmXwohAl23dBVM1T7rKEZz2MWSeYO/YsbrwkB/4wkEsPwYNX5VW4ktvJUap
-	 TLBcMNcERIqUYXJeOlw4FZqI+bZdtYG757Pw3m3c=
+	b=woJ0SyNaq55LioR+Ym/q5XidwCeQS59Z5w9NBqi0wnFjeBrVsUB+ZYumU4BoCOa+4
+	 69Mts0t5X2dCW6mIyzAOinSEtuqQuFIchsROaa6vT5B5CgNy0UFRjvHmdV6edS/rMl
+	 84ZResfZ/YU89uHRfjnCB0F8CZirUvAasiS5ot44=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yaohan Li <shunsheng1218@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 160/502] virtio_console: defer HVC polling out of the virtqueue callback
-Date: Thu, 10 Dec 2026 14:35:08 +0100
-Message-ID: <20261210134027.447741545@linuxfoundation.org>
+	Tejun Heo <tj@kernel.org>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.6 143/502] kernfs: recheck of->released after acquiring the active reference
+Date: Thu, 10 Dec 2026 14:34:51 +0100
+Message-ID: <20261210134027.000824473@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,78 +69,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yaohan Li <shunsheng1218@gmail.com>
+From: Fan Wu <fanwu01@zju.edu.cn>
 
-[ Upstream commit bf04ebd04ece76f4d1f52ea45b518e0da9fde1aa ]
+commit 8996b7c8174a28ea4a490833c04b99bb08c3f84f upstream.
 
-The input virtqueue callback calls hvc_poll() on port->cons.hvc
-without any synchronization against HVC adapter removal.  A port
-removed via a VIRTIO_CONSOLE_PORT_REMOVE control message runs
-unplug_port() -> hvc_remove(), which drops the adapter's last
-tty_port reference and frees it, while the callback may still be
-about to dereference the freed adapter:
+kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
+in polling when open file is released"), tests @of->released before
+acquiring the active reference on @of->kn. A hide/drain/show cycle can
+run between the two steps: the drain path releases the open file, and
+the reactivation lets kernfs_get_active() succeed again, so a file
+operation can run on an already released open file. On the cgroup
+pressure files, the poll callback dereferences of->priv while forming
+&ctx->psi.trigger and can hit either stale, freed memory or NULL.
 
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_irqsave
-    BUG: KASAN: slab-use-after-free in __hvc_poll
+Re-check @of->released after the successful acquisition and drop the
+active reference again if it has been set. No lock is needed:
+@of->released is only ever set to true, the drain which sets it
+precedes the reactivation under kernfs_rwsem, and the fully-ordered
+RMW on @kn->active in kernfs_get_active() then orders the read after
+that reactivation.
 
-Both sides hold only the port kref; nothing protects
-struct hvc_struct between the callback's pointer read and its use.
+To allow the lockless reads to use READ_ONCE(), drop the :1 storage
+from @released and store it with WRITE_ONCE() to match.
 
-Do not touch the adapter from hard IRQ context at all.  Only wake
-the HVC worker with hvc_kick(): khvcd polls registered adapters
-while holding hvc_structs_mutex, which also serializes
-hvc_port_destruct() before it removes the adapter from the list
-and frees it, so the worker can never poll a removed adapter.  The
-callback now only reads the adapter pointer value (never
-dereferences it) to decide whether to kick; a stale value can cause
-at most a harmless extra kick.  The IS_ERR_OR_NULL() check also
-avoids waking the worker for a port whose hvc_alloc() failed.
+This issue was found by an in-house static analysis tool.
 
-The price is one extra scheduling latency for console input
-delivery.  A 64-byte echo benchmark over a virtio console port
-shows no significant difference (RTT p50 0.089 ms vs 0.083 ms,
-855 vs 767 msg/s).
-
-The race and the fix were verified with an injection-assisted QEMU
-setup: stalling the callback between the waitqueue wakeup and the
-adapter access while a QMP device_del removes the port produces six
-slab-use-after-free reports per run on the unpatched kernel and
-zero reports with this change.
-
-This issue was investigated and the fix was developed with AI
-assistance (ZCode/GLM-4).
-
-Fixes: 203baab8ba319 ("virtio: console: Introduce function to hand off data from host to readers")
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261105114450.971521-1-shunsheng1218@gmail.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 3c9ba2777d6c ("kernfs: Fix UAF in polling when open file is released")
+Cc: stable@vger.kernel.org
+Suggested-by: Tejun Heo <tj@kernel.org>
+Acked-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
+Link: https://patch.msgid.link/20260828040348.1809278-1-fanwu01@zju.edu.cn
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/char/virtio_console.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/kernfs/file.c       |   10 ++++++++--
+ include/linux/kernfs.h |    2 +-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-index 02a5bb356418a..1fdc8b073ef25 100644
---- a/drivers/char/virtio_console.c
-+++ b/drivers/char/virtio_console.c
-@@ -1794,7 +1794,14 @@ static void in_intr(struct virtqueue *vq)
+--- a/fs/kernfs/file.c
++++ b/fs/kernfs/file.c
+@@ -74,12 +74,18 @@ static struct kernfs_open_node *of_on(st
+ static struct kernfs_open_file *kernfs_get_active_of(struct kernfs_open_file *of)
+ {
+ 	/* Skip if file was already released */
+-	if (unlikely(of->released))
++	if (unlikely(READ_ONCE(of->released)))
+ 		return NULL;
  
- 	wake_up_interruptible(&port->waitqueue);
+ 	if (!kernfs_get_active(of->kn))
+ 		return NULL;
  
--	if (is_console_port(port) && hvc_poll(port->cons.hvc))
-+	/*
-+	 * Leave HVC polling to the khvcd thread: it walks its adapter list
-+	 * under hvc_structs_mutex, which also serializes adapter
-+	 * destruction, so it cannot poll a removed adapter.  Do not touch
-+	 * the adapter here: hvc_remove() can free it concurrently during
-+	 * port unplug and this callback holds no reference to it.
-+	 */
-+	if (!IS_ERR_OR_NULL(READ_ONCE(port->cons.hvc)))
- 		hvc_kick();
++	/* @of may have been drained in between: recheck. */
++	if (unlikely(READ_ONCE(of->released))) {
++		kernfs_put_active(of->kn);
++		return NULL;
++	}
++
+ 	return of;
+ }
  
- 	kref_put(&port->kref, remove_port);
--- 
-2.53.0
-
+@@ -804,7 +810,7 @@ static void kernfs_release_file(struct k
+ 		 * and being drained.  Don't use kernfs_ops().
+ 		 */
+ 		kn->attr.ops->release(of);
+-		of->released = true;
++		WRITE_ONCE(of->released, true);
+ 		of_on(of)->nr_to_release--;
+ 	}
+ }
+--- a/include/linux/kernfs.h
++++ b/include/linux/kernfs.h
+@@ -264,7 +264,7 @@ struct kernfs_open_file {
+ 
+ 	size_t			atomic_write_len;
+ 	bool			mmapped:1;
+-	bool			released:1;
++	bool			released;
+ 	const struct vm_operations_struct *vm_ops;
+ };
+ 
 
 
