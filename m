@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913999;
-	b=QO14j+dINjCCs1+LGo009i3I7RvP+i+hnQZoGwQBIv98Jvm1BHIrVC/txl4iT3FKgv2D
-	 F6Qb4kFVQjWR8oLp6Uxx8PbEmR6aQNrc2WqhxLb3YSO7Ohn8O0zOECXfxYJDc7Ln9wPM6
-	 GZqOlAU4N1Y2D9UY9AfDIZlb2sHyYyY8b1+E/fTlX8laVNscPajYfR4F5komd8s2qWnoY
-	 4hrfEgYE9aerXgLivLdRmrVJz3vsXsJ+vHUV0H2lM2UB8ucbQt1W80WYF7FJrcCZf6pUS
-	 QfGel6RJqK0pj5bRbCk4COpHic4eH2j9O8DNKJojX98zz/ECV/tqefbayiAq+gDitGQ==
+	t=1796914002;
+	b=KQ/CUPAnaxEaxOGepeK1acASV3o6zTfsCawXGPUgk0vuw92bEjNfQWd7na+UoC0sU52X
+	 NJiQuytugeJDQejMrvaYiYOwwfFQ6WFO3tBXN87wHA5wl9P/u4L/oXdXc/AHyAWw8Mz2T
+	 TyGNwGlMg75jNN1ix3nc2kTgeKnndiPr83RxMbV6xWaq53mWXWYMD+W1Fyun8XZNWM3qe
+	 a1ZbepIg5jY3eTL+lDcKD9x0YG6eJJHu3cA9nkgnX6tEbfqSInA6Mb4gJMOB3mVbgBHGm
+	 up5s4xZNpvMrolXV/huGHIXA/Wimq+2pUnsDL3a0nRpQV1Hmfv7kf8S97llmGrRs7MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914002;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4siYTPuOHksoDpGL7Yy293DHR1uAVWXB/fQY0gfXfTY=;
-	b=qGzBvEm7O5TfCDlLrGOgLw0PiRtMboJD0FLbGqHFzeQRoVZuIcCIjX2GrgnnnVuZDU4/
-	 2IfXkZMsCPtLd6HlMBb8BZNrkcNBT9HqX/34Hh4KqmHtTJTUMOHRb1RELbdl3PIjkYzcJ
-	 reswqP3NxRYnp1NYxk8ZCbReT5c7pQ+9XYqXP79vaXn+C1kPGbgSEND1FAvrL/MQfjG9T
-	 knAAKxiQYROHN9be2to66IrOho0MV9GW2SFnQcFCw23pbWkS5RKq+EUCxYxVeXDuaPwud
-	 q10OsQAjDQL6+6ZrRvm8PNkj2Bnug6EwYFG5CTWyAgXq7lolGzw9y/vLAvz/Nsk6QRg==
+	bh=gsqAsFYufLsHtL5xMWkAKlZinDWhjDiEmJ6COJwLHaY=;
+	b=v9ykIKgVCmmBl3MWprEWY0XhBpWDEWL825KU8GFaHzrpWywAzVg+AoJ625av1XCyI7iX
+	 qPAtEFgnF7VaRhkS8F5pAncYGJIoPV6utgP6sQQamDfDXE5A7NJzecnQKjL7phLgT23Gs
+	 TU6+A4vTOuOQZFoMXUJU3YhofAnOESv2KLCZI8/Z2n1ahGeqSnAZpIaYRzR1Dap13v7T2
+	 t7wIVSw3EjS0h7J74XOrWmAbPK5E/PzQIM6PmShvdS/Jshe69rEkCLVs/55apHuoGbQvY
+	 oN9AX69EbXeaUZvkGca/UwEiVdfrrcvVJZUAnReBIkAyn4kLhVGCizDey4n6bBeN2hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tLyZm71S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0Ia3j9M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F30C5606A330;
-	Thu, 10 Dec 2026 14:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08DBC606A31A;
+	Thu, 10 Dec 2026 14:46:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tLyZm71S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3815E1F0182E;
-	Thu, 10 Dec 2026 14:46:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0Ia3j9M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F34001F01D60;
+	Thu, 10 Dec 2026 14:46:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913998;
-	bh=4siYTPuOHksoDpGL7Yy293DHR1uAVWXB/fQY0gfXfTY=;
+	s=korg; t=1796914001;
+	bh=gsqAsFYufLsHtL5xMWkAKlZinDWhjDiEmJ6COJwLHaY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tLyZm71SQ5E1SBsCyZu4AgeD5LCsYQ+v42KwDuVU0rgbFUly2WFMDKMULcb5ERGem
-	 I9wIW8oxsyPKm2HdWnaFIuQPdiaf4g2OVPnuTIGZOMT48wWa7JczQx65tvXQkegKHD
-	 x1c/2p+DyFkagQuKJt8QM4JrMFaw73Su5YQaafY4=
+	b=k0Ia3j9M39fPwOTLlmolkqksHBPIKLEDVO4XQvzU1fb13FxctOC3ZAceYKXgOeyLf
+	 FPHkWiropjX9aK18Bf6cNlsuKoWcr0BJxPQSMX4OD4PRLVxikfw/hch4mU2YaxX5df
+	 yvk004dPROA5G7P1SeKPrOqDPAPIMlr+1n3icJNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adam Kim <adamkim@microsoft.com>,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 112/592] smb: client: fix busy dentry on unmount from persistent handle reopen
-Date: Thu, 10 Dec 2026 14:33:03 +0100
-Message-ID: <20261210134035.261861379@linuxfoundation.org>
+Subject: [PATCH 6.12 113/592] tracing/filters: Fix false success return in process_system_preds()
+Date: Thu, 10 Dec 2026 14:33:04 +0100
+Message-ID: <20261210134035.286836572@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,96 +68,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 340ca61e9d31c31403013dc9190550d615844828 ]
+[ Upstream commit 5d4eeee1697e63cc0010cf34910a72c0f4776e42 ]
 
-During unmount, cifs_kill_sb() waits on cifs_sb->outstanding_rreq for
-in-flight netfs I/O requests and oplock breaks to complete before
-flushing serverclose_wq and fileinfo_put_wq.
+In process_system_preds(), "fail" was initialized to true to indicate
+whether any event in the subsystem successfully applied the filter.
+However, "fail = false;" was placed at the end of the event loop outside
+the error check, unconditionally clearing "fail" on every iteration even
+when process_preds() returned an error.
 
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) remains on
-tcon->openFileList. On a mount using persistent handles, if a reconnect
-runs on cifsiod_wq during this window, smb2_reconnect_server() calls
-cifs_reopen_persistent_handles(), which walks tcon->openFileList and
-takes a new reference on open_file via cifsFileInfo_get() to reopen the
-handle over the network:
+As a result, if every event in the subsystem fails to match the filter
+(e.g., an invalid field), process_system_preds() returns 0 (success)
+instead of -EINVAL. Consequently, create_system_filter() considers the
+operation successful and silently resets the subsystem filter display to
+the default global filter message instead of reporting the parse error.
 
-  Thread 1 (umount)      Thread 2 (cifsiod_wq)    Thread 3 (workers)
-  -----------------      ---------------------    ------------------
-  cifs_kill_sb()
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         smb2_reconnect_server()
-                         cifs_reopen_persistent_handles()
-                           finds open_file on list
-                           cifsFileInfo_get(open_file)
-                           [cfile->count: 1 -> 2]
-                           cifs_reopen_file()
-                                                  cifs_free_request()
-                                                    cifsFileInfo_put()
-                                                    [cfile->count: 2 -> 1]
-                                                    dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
+Fix this by clearing "fail" only when at least one event filter succeeds.
+Consolidate the cleanup logic in fail and fail_mem by using ret
+initialized to -ENOMEM, setting ret to -EINVAL in fail, and falling
+through to fail_mem, freeing any replaced filters via delay_free_filter()
+if !list_empty(&filter_list->list).
 
-Fix this by incrementing cifs_sb->outstanding_rreq when
-cifs_reopen_persistent_handles() takes a reference on open_file and
-decrementing it after cifsFileInfo_put(open_file), so wait_var_event()
-in cifs_kill_sb() waits for any in-progress persistent handle reopen to
-finish and queue its final put before draining fileinfo_put_wq.
-
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
 Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Adapted to the older cifs_reopen_persistent_handles() (void return, no retry/rc handling) and used CIFS_SB(open_file->dentry->d_sb) instead of CIFS_SB(open_file->dentry). ]
+Fixes: 80765597bc58 ("tracing: Rewrite filter logic to be simpler and faster")
+Link: https://patch.msgid.link/179324101176.752804.17624386967710135045.stgit@devnote2
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Moved fail = false into the success branch and used the older local list/kzalloc/open-coded free loop in place of filter_head, kmalloc_obj and delay_free_filter(), so the old filters are freed after sync. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/file.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ kernel/trace/trace_events_filter.c | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index c18205d82e096..dcc9813054a97 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -1470,6 +1470,7 @@ void
- cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- {
- 	struct cifsFileInfo *open_file, *tmp;
-+	struct cifs_sb_info *cifs_sb;
- 	LIST_HEAD(tmp_list);
+diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+index 3191ad15ffada..cb3ee740a87e4 100644
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -2202,6 +2202,7 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 	struct filter_list *tmp;
+ 	LIST_HEAD(filter_list);
+ 	bool fail = true;
++	int ret = -ENOMEM;
+ 	int err;
  
- 	if (!tcon->use_persistent || !tcon->need_reopen_files)
-@@ -1484,16 +1485,21 @@ cifs_reopen_persistent_handles(struct cifs_tcon *tcon)
- 	list_for_each_entry(open_file, &tcon->openFileList, tlist) {
- 		if (!open_file->invalidHandle)
- 			continue;
-+		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
- 		cifsFileInfo_get(open_file);
-+		atomic_inc(&cifs_sb->outstanding_rreq);
- 		list_add_tail(&open_file->rlist, &tmp_list);
- 	}
- 	spin_unlock(&tcon->open_file_lock);
+ 	list_for_each_entry(file, &tr->events, list) {
+@@ -2222,9 +2223,10 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 			filter_disable(file);
+ 			parse_error(pe, FILT_ERR_BAD_SUBSYS_FILTER, 0);
+ 			append_filter_err(tr, pe, filter);
+-		} else
++		} else {
+ 			event_set_filtered_flag(file);
+-
++			fail = false;
++		}
  
- 	list_for_each_entry_safe(open_file, tmp, &tmp_list, rlist) {
-+		cifs_sb = CIFS_SB(open_file->dentry->d_sb);
- 		if (cifs_reopen_file(open_file, false /* do not flush */))
- 			tcon->need_reopen_files = true;
- 		list_del_init(&open_file->rlist);
- 		cifsFileInfo_put(open_file);
-+		if (atomic_dec_and_test(&cifs_sb->outstanding_rreq))
-+			wake_up_var(&cifs_sb->outstanding_rreq);
+ 		filter_item = kzalloc(sizeof(*filter_item), GFP_KERNEL);
+ 		if (!filter_item)
+@@ -2238,8 +2240,6 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 		filter_item->filter = event_filter(file);
+ 		event_set_filter(file, filter);
+ 		filter = NULL;
+-
+-		fail = false;
  	}
+ 
+ 	if (fail)
+@@ -2259,23 +2259,19 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+ 	return 0;
+  fail:
+ 	/* No call succeeded */
+-	list_for_each_entry_safe(filter_item, tmp, &filter_list, list) {
+-		list_del(&filter_item->list);
+-		kfree(filter_item);
+-	}
+ 	parse_error(pe, FILT_ERR_BAD_SUBSYS_FILTER, 0);
+-	return -EINVAL;
++	ret = -EINVAL;
+  fail_mem:
+ 	__free_filter(filter);
+-	/* If any call succeeded, we still need to sync */
+-	if (!fail)
++	/* If any filter was replaced, we still need to sync */
++	if (!list_empty(&filter_list))
+ 		tracepoint_synchronize_unregister();
+ 	list_for_each_entry_safe(filter_item, tmp, &filter_list, list) {
+ 		__free_filter(filter_item->filter);
+ 		list_del(&filter_item->list);
+ 		kfree(filter_item);
+ 	}
+-	return -ENOMEM;
++	return ret;
  }
  
+ static int create_filter_start(char *filter_string, bool set_str,
 -- 
 2.53.0
 
