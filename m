@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911043;
-	b=NtZwqSpbLWTPoSekzU7nDtipmtU3PH3pRzw39coZRXkGcXv8PjLgctJ1j2PqqMtNCjf4
-	 CjYFkDncAT3k6TYn+EAZupa2d2UVjfxiAwhj5kaEdFoIiUy4uayIt3OSg5fv6v+lcedcq
-	 JyenwGBHi7TpZoHTeitahTnpYLLUqMr1SI4ol/gU1C5NfDbVMYXoSqpRTGHm0RojEeNvc
-	 pIxRY0nUZvIJC+WgE2xkZfMlHHuf3XqO+1S+Z7xdzvZM87uHYfLFSNpMKXap7xD31og89
-	 6FpIf+YPqBYozGchOsnH8qDmk/JKzcooqNLrWgNrIdrPF8yifGs/kSp2dOj5+cTMbAg==
+	t=1796911046;
+	b=Sy2O+kCBKm//Cuc6a4eV1EvtAz5gNcZ8+CZguqKAZtcHMjOcCohFxzjIkBrs7+xUf3MA
+	 jikJ1JVAYOu/7j+UNcNFDU4CTiMSd/v5i6h/svHF5RKs39hbS3VuitStEi0gjhLEjWieK
+	 DalG47APNV6v61P/L+gB12TyiIgpRd7585RlbugsdqgQGLNMs8B0MfeS3Zt6xgvFmkkvJ
+	 0YqAEx+d1tz0zAAOhmUVDbrgj1+PwlR/KTgP4CjG4rXsa0W7szrwUfkWRV0ZBSu6lbfs1
+	 jnL5UPE711fLXb+rnUtOlPJIPpO4eQ+mgQRDBYBfLheT3YYnb+L6oSl4KBRwrjE/4vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bzxeOug6/ZbFNdQKNXd20knpJthK/1WBcjDMtEmH/Co=;
-	b=JuZBA8lZoosvvbnCK+5ISrYQEUKTHpvupG4wLlBaTsiibfknqLbcolRsj5BlnMAcdoRJ
-	 sx3UmS/41Vzda60e5WMWwjnf9D0kTFeCER5+1+Z8CQvpEya/MaFMQCaoOSUC3xI+OIw8y
-	 g7CQr/c51uZlDceKuG7HwdQq8f6gF2Y5uQaJgWNncdt4El9cxt8P8xoJ06F58TwTe4U6f
-	 uWECiVPzQjruOAh+zjCHRu8jhuJFOjbA9emfnwk6goFn52eY7AGzLgOXsFf6F2wrOvZay
-	 bo9zQn6bfnozF07PKHy37Lp6DPW8yn243zDfaxVLA578XwyGcuds4Ro9KVGvtIi/mLg==
+	bh=w2IJLpp+zNj+cnOzQhMvIJnqpplkdpWEvF0mfZJx2eA=;
+	b=MU9iGXW3OOjv/S0yAJTGxn7aYUJy8FOg/ofxbAu/QhjwdJuNy9uaw0pTQqtx++wmIgzG
+	 qWVtt2fBEUdcVKjg/B1sqFM/F5pntM/4ildemJkMv8vRsIDgx1ni+X+5Qk6EmGc5NyzNQ
+	 Ivs7Iwnvk6SvD97dzJka3sQPR+G21AtvCLN3SZdmOVgSd4D30fEefi53BSv2TTgUeGeGI
+	 lwkYJzvHVzfNsyQatEac+kHtSREeRnYb2QtpMmWiQAzc6Tfh6y4hfS24PgEGpNPEKu9aQ
+	 E7LwHs37hBK++Gv1KZfMv9TkYWuF8nwpDe2XlaRad7Lyvdu6rV+r2fKTwTT5ZrLHB2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kT08tb/l";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xd9vSJg1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99878606A327;
-	Thu, 10 Dec 2026 13:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D6C606A331;
+	Thu, 10 Dec 2026 13:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kT08tb/l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF57A1F00936;
-	Thu, 10 Dec 2026 13:57:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xd9vSJg1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB76D1F00A04;
+	Thu, 10 Dec 2026 13:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911043;
-	bh=bzxeOug6/ZbFNdQKNXd20knpJthK/1WBcjDMtEmH/Co=;
+	s=korg; t=1796911046;
+	bh=w2IJLpp+zNj+cnOzQhMvIJnqpplkdpWEvF0mfZJx2eA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kT08tb/lZPzsVtNbHKRS45GrmDYKkQZ8eYInU3rXBdGvem6kp6C/poTooPddvIMU+
-	 s1e2KU8ZcvmavF7YKdXzunA8GuZeU0J/YH0P/KhQO2DbyU94D3MG6RzBGvA86TbpK6
-	 dJ7VUit4j33wTFTY8nxkBGKuOs8LmKTBz2ly54po=
+	b=xd9vSJg12gnbezp0l4gVEpFU0ew8d9mcN6i8Dj5RBiI1cV4cjNaa/F5SaMjInHHSt
+	 vUSAC1ANc/ItMHf8zzOywvrrEBLq2v2Rb+YUV6bxU3GD+YH5SqLnk2BFI/D7148zik
+	 xuXhMFZqhb1THUOEXoikoAd+Bc8Gzsn7LL/GeJTQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	koraynilay <koray.fra@gmail.com>,
-	Amir Goldstein <amir73il@gmail.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ding Feng <dingf3ng@gmail.com>,
 	Jan Kara <jack@suse.cz>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 288/509] vfs: fix file_getattr hint to request xflags
-Date: Thu, 10 Dec 2026 14:37:15 +0100
-Message-ID: <20261210134030.979775240@linuxfoundation.org>
+Subject: [PATCH 7.3 289/509] statmount: retry an overflowed seq buffer before any other check
+Date: Thu, 10 Dec 2026 14:37:16 +0100
+Message-ID: <20261210134031.008157548@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,58 +70,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: koraynilay <koray.fra@gmail.com>
+From: Ding Feng <dingf3ng@gmail.com>
 
-[ Upstream commit 35258949f900d8719f7d11683bc4fd7edeb1f815 ]
+[ Upstream commit d9a8b561f8d3954b6973b4251d892e3a029ec7e1 ]
 
-When using a FUSE mount over an underlying filesystem that supports
-xflags, querying them from userspace with file_getattr() strips them
-because file_getattr sets flags_valid = true so FUSE uses
-FS_IOC_GETFLAGS instead of FS_IOC_FSGETXATTR.
+statmount_string() checks whether the seq_file overflowed only after
+two earlier returns, and both can hide the overflow.
 
-Fix it by setting fsx_valid = true instead.
+The size check runs first. After an overflow, seq->count equals
+seq->size, so every buffer of up to sizeof(struct statmount) +
+seq->size bytes gets -EOVERFLOW, and the retry with a larger seq buffer
+never runs. The result can still fit in such a buffer.
+statmount_mnt_root() and statmount_sb_source() write escaped strings
+and unescape them in place, so the escaped form can overflow the
+3 * PATH_MAX seq buffer while the final string is much shorter. A bind
+mount whose root is a 3765-byte path of spaces needs a 4.3 KiB buffer,
+but STATMOUNT_MNT_ROOT fails with -EOVERFLOW for every buffer up to
+12800 bytes and succeeds from 12801.
 
-Output when using a simple FUSE mount that simply forwards the ioctls to
-the underlying fs:
+The early return for a string that emits nothing runs before both. The
+NUL written after a string that ends one byte before the end of the seq
+buffer leaves seq->count == seq->size. The next string then emits
+nothing, and the early return drops it with no error and no retry. With
+a tmpfs mounted on a 12278-byte path, statmount() for
+STATMOUNT_FS_TYPE | STATMOUNT_MNT_ROOT | STATMOUNT_MNT_POINT |
+STATMOUNT_SB_SOURCE returns 0 without STATMOUNT_SB_SOURCE.
 
-before the fix:
+Check for the overflow before both, so the string is regenerated in a
+larger seq buffer.
 
-  /xfs/file: FS_IOC_FSGETXATTR: ret=0, projid=69
-  /xfs/file: file_getattr:      ret=0, projid=0
-  /ext4/file: FS_IOC_FSGETXATTR: ret=0, projid=42
-  /ext4/file: file_getattr:      ret=0, projid=0
-
-after the fix:
-
-  /xfs/file: FS_IOC_FSGETXATTR: ret=0, projid=69
-  /xfs/file: file_getattr:      ret=0, projid=69
-  /ext4/file: FS_IOC_FSGETXATTR: ret=0, projid=42
-  /ext4/file: file_getattr:      ret=0, projid=42
-
-Fixes: cb184dd19154 ("fs: init flags_valid before calling vfs_fileattr_get")
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Link: https://patch.msgid.link/20261124150108.189282-1-koray.fra@gmail.com
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
+Fixes: 68385d77c05b ("statmount: simplify string option retrieval")
+Fixes: 75ead69a7173 ("fs: don't let statmount return empty strings")
+Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Closes: https://lore.kernel.org/all/179552693473.1490262.10477620788152048784@gmail.com/
+Suggested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Link: https://patch.msgid.link/20261125-statmount-retry-v2-1-dingf3ng@gmail.com
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/file_attr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/namespace.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/fs/file_attr.c b/fs/file_attr.c
-index bfb00d256dd56..6e771b6eaa2c0 100644
---- a/fs/file_attr.c
-+++ b/fs/file_attr.c
-@@ -378,7 +378,7 @@ SYSCALL_DEFINE5(file_getattr, int, dfd, const char __user *, filename,
- 	struct path filepath __free(path_put) = {};
- 	unsigned int lookup_flags = 0;
- 	struct file_attr fattr;
--	struct file_kattr fa = { .flags_valid = true }; /* hint only */
-+	struct file_kattr fa = { .fsx_valid = true }; /* hint only */
- 	int error;
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 57ad45c1af9bb..61f410f866a71 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -5834,6 +5834,10 @@ static int statmount_string(struct kstatmount *s, u64 flag)
+ 		return -EINVAL;
+ 	}
  
- 	BUILD_BUG_ON(sizeof(struct file_attr) < FILE_ATTR_SIZE_VER0);
++	/* signal a retry */
++	if (unlikely(seq_has_overflowed(seq)))
++		return -EAGAIN;
++
+ 	/*
+ 	 * If nothing was emitted, return to avoid setting the flag
+ 	 * and terminating the buffer.
+@@ -5845,10 +5849,6 @@ static int statmount_string(struct kstatmount *s, u64 flag)
+ 	if (kbufsize >= s->bufsize)
+ 		return -EOVERFLOW;
+ 
+-	/* signal a retry */
+-	if (unlikely(seq_has_overflowed(seq)))
+-		return -EAGAIN;
+-
+ 	if (ret)
+ 		return ret;
+ 
 -- 
 2.53.0
 
