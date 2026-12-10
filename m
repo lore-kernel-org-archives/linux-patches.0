@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915850;
-	b=1OnM6xFeEdpp/jrPpb0ivNEJF6g23HVO18ZBDweV3z3eE9GUrX1JDQhjDCPx2j432PXC
-	 HR5T4kwmIjbVJARc2uvUurundOGgDaAp1Vq/ac7j2k8hSbPY4CMZE/aqT//Qs9aWoWr8E
-	 5gw5hWhT076V6vhuJJdyigTA7Zgz/BR8gbUL3riYnXq+9HhcHgvsu2thHszSzF5AkV8MQ
-	 9WqMQfWR7dSm9y/bFkaLwz+jJ9SQTTdx2mO/fGaZdN+XCau+FTF8UkSQ507IX+XLwOGSx
-	 0tttSdgTsTuSuDMWQxHIC/axwjV/tQIzD+TqZDcEdKrB1nXyXlLqhqi+7DA8ZvRQ0qg==
+	t=1796915853;
+	b=CMUFpYRfHoHZUbOtMsOTWQb05thIkQQKPbN3x7rBp6kNBRuMq4L1kJ8vqC4BISqapnlV
+	 OocclJMYh8gj1Cy9GQR4FeiuUJBYou1VK/6+dUAh/91X6T0II4gLORgwx9qnryln7oj0M
+	 jEfKv0gj3P6KeE21JRKxJQfi3Uvf/YL0t02Ud+b9ZU/7WJ174Q8s6+njgbM07Xf0Dsmcy
+	 ikjAfa7AE7Kqjx7S2MVA2pHOxgaJ2iVDmK0yRxOdtjQkrrTYhuIuVJuFp69qkDSjNTQK+
+	 YfmV9ig7nINH13oUdamdeJwou2QlmHDUuDKJIjMemGSTutp8v0yrurxq9wY+vpFQy2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UBlh4OeWId2dV8h3qcKWa1FnAUV9Qlh/c0frTJtpqK8=;
-	b=D+37A8kWSS2Vkxve7kVLHEyfhcEVW0XAJ6EhENk4wsnGDrzksQd0mw4MDioG3M2f/rZJ
-	 pNXaSoKX/CTLYJ/2y4ovX4jX9aa4WegAGttyNlLEV6GKw3SfMQDUZpBEacz/ZcDneIqPf
-	 cSVI2tvndE0Q14IfTy4l/tllZVTSR0nREdCQf2gv28zIcymKivxL448lwnqDykTtEYXm3
-	 LasAEMq2sn+WkBh6n7zcPxjT82mdoRI4D0Q40zcsF/okqog2Z/Vgnd6IezDpSpUnFSHLA
-	 +fpmSHZKESORkGHnOkp4LxsxNVDrNghUZAVdovs0PXHfY7cI9aCZ0L8WFV7TZa2TB5w==
+	bh=SuyVMCyZSXLmR9QRDUs+VnGJRe+oxUsWRBn4ROcQgGE=;
+	b=PUlE39So85I6ao2j94+zSibxt8L8+FXe0QbER/Pqu8OquE6ctxVGwERyoomvrmXtsY3h
+	 95vXAZ2lUBW0dKn7yRsHrcjGCU+RvD3EhwzhugXn+1d2iAm6tspzrzJK+oLNqDOAK4C08
+	 kv/J4QznRdsXyvTzRw9tcXaQD9qwJxyH4usJeVKnzvAgwQ9BfKQBWq6KzSDPKuQ5LCpO3
+	 0odsj+h6BimIYQ5Qvq6+7W39jYXiuVGwGDC/HsXyt9j5dWE86lcHCTF/3Qr4KOkEo9C78
+	 APQhP6bWEFzHpZguoobXOBeZ9O/hsVMaU0U7gyudiB/aDoFQXQ4o4+vBToGH/Q/BtYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KLKSE7Fm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rIWoRL0S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7301606A68D;
-	Thu, 10 Dec 2026 15:17:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71471606A6BB;
+	Thu, 10 Dec 2026 15:17:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KLKSE7Fm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45FE1F0092B;
-	Thu, 10 Dec 2026 15:17:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rIWoRL0S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 840611F00A17;
+	Thu, 10 Dec 2026 15:17:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915850;
-	bh=UBlh4OeWId2dV8h3qcKWa1FnAUV9Qlh/c0frTJtpqK8=;
+	s=korg; t=1796915853;
+	bh=SuyVMCyZSXLmR9QRDUs+VnGJRe+oxUsWRBn4ROcQgGE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KLKSE7FmkjovoYntqVh6lgW6yg+nS7RRoK0Jh86M2qN92wA148LG69/MN6kTVVc2O
-	 44RIRz6XO7LW+cLja6qVnQWjLOCUixtplwiCjfBz218q2EMrirXo+W4sKgUhmle06B
-	 A4PVdGSRNXNXFKl+mYUAYOkS1j2KxpISfWEWtMio=
+	b=rIWoRL0Sx0HK043vjA9tFDbls3AWFJEiu0YsGN++6/kIcipb3oh7WeqPPxQNkEur9
+	 FWsPjwrPSOzdwRStEBC4P7NybdRRjGeXjQIq04/L9QI/FQCo+N9xIDMKiRQJCbInsx
+	 4l9QqblJEGYYiyToJV9mFcAcnwipQDzr3bb4S6DU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com,
-	Aryan Arora <aryanarora.w1@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 175/502] mac802154: Cancel scan work synchronously during hardware teardown
-Date: Thu, 10 Dec 2026 14:35:23 +0100
-Message-ID: <20261210134027.841671091@linuxfoundation.org>
+Subject: [PATCH 6.6 176/502] pinctrl: meson: meson8: fix I2S pin group names
+Date: Thu, 10 Dec 2026 14:35:24 +0100
+Message-ID: <20261210134027.868448472@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,42 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aryan Arora <aryanarora.w1@gmail.com>
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-[ Upstream commit f89a03c1e1db40791665512cf0262fcae6f52560 ]
+[ Upstream commit 0f85a905e756d149e65a7f0de821334145321ad5 ]
 
-Scan cleanup uses cancel_delayed_work(), which does not wait for a
-running scan worker. The worker can requeue itself after cancellation,
-leaving an active delayed-work timer when the PHY allocation is freed.
+The I2S pin groups are registered without the _pins suffix, but the
+i2s_groups array still references them with the _pins suffix.
+Update the group names so that the I2S pin groups can be referenced.
 
-Cancel scan work synchronously before destroying the workqueue.
-
-Fixes: 57588c71177f ("mac802154: Handle passive scanning")
-Reported-by: syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=19cbce4cc656ecd4febc
-Tested-by: syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
-Signed-off-by: Aryan Arora <aryanarora.w1@gmail.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261012120934.64632-1-aryanarora.w1@gmail.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Fixes: 64f6d07ba74c ("pinctrl: meson: meson8: add support for the I2S and SPDIF pins")
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac802154/main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/pinctrl/meson/pinctrl-meson8.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/mac802154/main.c b/net/mac802154/main.c
-index 357ceb5f9ccd0..6fb2fd4d3aea6 100644
---- a/net/mac802154/main.c
-+++ b/net/mac802154/main.c
-@@ -282,6 +282,8 @@ void ieee802154_unregister_hw(struct ieee802154_hw *hw)
+diff --git a/drivers/pinctrl/meson/pinctrl-meson8.c b/drivers/pinctrl/meson/pinctrl-meson8.c
+index dd17100efdcfc..022165b7a3750 100644
+--- a/drivers/pinctrl/meson/pinctrl-meson8.c
++++ b/drivers/pinctrl/meson/pinctrl-meson8.c
+@@ -923,9 +923,9 @@ static const char * const i2c_b_groups[] = {
+ };
  
- 	rtnl_unlock();
+ static const char * const i2s_groups[] = {
+-	"i2s_out_ch45", "i2s_out_ch23_pins", "i2s_out_ch01_pins",
+-	"i2s_in_ch01_pins", "i2s_lr_clk_in_pins", "i2s_ao_clk_in_pins",
+-	"i2s_am_clk_pins", "i2s_out_ch78_pins"
++	"i2s_out_ch45", "i2s_out_ch23", "i2s_out_ch01",
++	"i2s_in_ch01", "i2s_lr_clk_in", "i2s_ao_clk_in",
++	"i2s_am_clk", "i2s_out_ch78"
+ };
  
-+	cancel_delayed_work_sync(&local->scan_work);
-+
- 	destroy_workqueue(local->mac_wq);
- 	destroy_workqueue(local->workqueue);
- 	wpan_phy_unregister(local->phy);
+ static const char * const sd_c_groups[] = {
 -- 
 2.53.0
 
