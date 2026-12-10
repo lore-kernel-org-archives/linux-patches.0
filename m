@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912248;
-	b=29OldXa0UptdhuXQOHk74XhR+bqPbyuei1PGFeI4JWZ/KepzbowOmIWrkoF8vRVD6Vp/
-	 FIlxQyKny4GTXmxdBjmrJmsZcqwCChk6A0LBCmK5z/XKuYOCwehs6nXhKbkXIrE9V7d05
-	 VxfzAPSUpawscaDVaNCDqyn03rBfX/osWLZA4EVmeFhYWMcD1wDQCqsR7j3kd9tTCaiej
-	 h5hV+J37bCPBrMf5lCHnlC7GQraHulN92v52WUHQgzimeM5hPxmn/lXSs5yiw05Krs3b7
-	 PPrZb/xW0SQcRPi3I+0B/9F7O+ETm0nItNcnzcWozRGPeeWlZR03hbOW2sSBH74WGZg==
+	t=1796912251;
+	b=YFCCkQtwkidGGayuwf+wkq/BmHMhB9my7xcxRAyv4HjIduEwJIQb6M5M9nVHc4q78DT+
+	 lfHQiKJi5eAtTUY11iPkS2RftYYmbJuMZeYHZfH7rYNwjiD/hxh6C+pnFo6P3a1d3U2aL
+	 tx8NTGlDLity0pI4xDpRs2uR2VtrOwk44RoD4VYbI0qk5aZrFmJvGxACqYL6SUysOgs4A
+	 fvGuyB7uNZlLKfDZfQPZifVtJphWN1xlJnmx88owAmQAEL2M3aEv1NhxbY2QnJ9zQg+Pu
+	 X80ZOVu9qUVAFeB9t+ltDhPLQC/FlX6SHVs8lSpUkPmQAE5loYDFakCWxiIthx2wm7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rcbc1gorET1xJ6b8a2bXKlZ3EddQp3NxiVcS/S9n1fo=;
-	b=xdfcKWl5HM9wdzxFsGD/QD1zgMLMaR9uw/khfrAD4BcggHlYneV8IguUqYhBa0UeXeka
-	 2Afc8CQFaJwzZI42d0uxk0VO0SQ+C2ovD7GVxUkUNoJ1pZ+jcUj4WAPPBUNshBw8DYPti
-	 gKVsCTDxHeBJevO0q5aGk2p7mxCrFRf6YTplXvVzaqVH7SqKDSsUBhZuI7x6trcW+tPoy
-	 0xkvcAIMkKVwaRjlNFT9TPHnC0OM1vrOkpz7y9cp8LvLj/aHv2c9kDHG0GDk1iDqLHQeE
-	 YFDYCTTbF9TlNlAPqrjWeZ7oxlKrUEU/Knr7Qlt3rHcqAY8PJd2Ce1SvFQewjsiu4Mw==
+	bh=ijD8VdUMu44yvonRPjDe/3SLM5Sn9bqnFb8Uee5CcxU=;
+	b=4HXYcotZbVN+VSA14hsUFfWHVv7JWWKL2gI3XqM75grPid7qSiOJr0+yjBSIkYfDytS4
+	 BxK/R2ZZcNanCan7e5a1TudaeF20pnAXt6u0ntdOAxo8oywUCML+hecOgMDQXx9XAP9KO
+	 kOeUa2j9tnJ5W21a8BkwRzwVSCCiwoXc3RWqJD61l3xXnbwOPBvIVAnLrgAARSE827kpb
+	 L2eG08phPgAHBBDPStrOQzK5hlZ8Zl41xZI+PKmsNOl/AV5fVvnvhvKaw5ICLB9u9QOSa
+	 V3oyhJraZdoaWc4flV3EzXsAy4cYSj//DlCC+1hkYVLxBZmAMBbYbWB/GHy7iL1Ll6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1g0OtCR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KTY4pdsZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B8A3606A31D;
-	Thu, 10 Dec 2026 14:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43F68606A325;
+	Thu, 10 Dec 2026 14:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D1g0OtCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDF11F0092B;
-	Thu, 10 Dec 2026 14:17:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KTY4pdsZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CBC41F0092B;
+	Thu, 10 Dec 2026 14:17:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912248;
-	bh=rcbc1gorET1xJ6b8a2bXKlZ3EddQp3NxiVcS/S9n1fo=;
+	s=korg; t=1796912251;
+	bh=ijD8VdUMu44yvonRPjDe/3SLM5Sn9bqnFb8Uee5CcxU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D1g0OtCR2j3HDM0/355jEABBrEYverFyXXJZF4+QrevAnJbz4NlDw1nEzIyHcFYxZ
-	 77Gr2P816RfD1ZeWG3eDiE3gMRlEPLoznuJG1uWDeVBmvVsiNcxHZM4xQVv6IJjoSu
-	 cwAb6RN8No765OG9pW7pqBl3+84yxaGqZp6ByPl0=
+	b=KTY4pdsZXlPviLsPAbHewSTCQabvSwRqVi6YNzrgMnO7x/svCGLI/r7qolqepD1c2
+	 fL8cLWPnFNHt4TkXdj1x6MRYhoIkApRLy2tJ7XJN0+6knkV9kRhiTiMSdAkQG8DPV2
+	 Qa2UH6wN5kjgnoi1ODlOIJFAzLgZDIiTOxpKDciw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Westphal <fw@strlen.de>,
+	Ma Xinmeng <1564938642@qq.com>,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Dominik Shaim Ulrich <info@openservis.cz>
-Subject: [PATCH 6.18 247/588] netfilter: synproxy: fix double tsoff application in server ACK TSecr
-Date: Thu, 10 Dec 2026 14:35:19 +0100
-Message-ID: <20261210134038.432956071@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 248/588] netfilter: nf_tables: only disable tables on a dormant transition
+Date: Thu, 10 Dec 2026 14:35:20 +0100
+Message-ID: <20261210134038.459752879@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,100 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Westphal <fw@strlen.de>
+From: Ma Xinmeng <1564938642@qq.com>
 
-[ Upstream commit 3b09b4aa5f5464748d1e6ff354cfe4c8296c223b ]
+[ Upstream commit ee5c04c7d9d5cefd08ca7eb6e9bf434fecf44f92 ]
 
-When SYNPROXY is active with timestamp options enabled, the handshake ACK
-sent to the backend carries a TSecr that is off by synproxy->tsoff.
+nf_tables_commit() calls nf_tables_table_disable() for every NEWTABLE
+transaction that has NFT_TABLE_F_DORMANT set and __NFT_TABLE_F_UPDATE.
+Since table adoption introduced __NFT_TABLE_F_WAS_ORPHAN, UPDATE no
+longer implies a dormant state change: re-owning an already dormant
+PERSIST orphan sets UPDATE because of the adoption, even though the
+table never left the dormant state. The commit then clears DORMANT,
+walks the basechains, and unregisters a hook that was never registered,
+which triggers WARN_ONCE("hook not found") in __nf_unregister_net_hook().
 
-The code swaps tsval and tsecr before calling synproxy_send_server_ack().
-The ACK is built with the correct TSecr (the server's TSval), but it
-re-enters ipv4_synproxy_hook() on its way out, where
-synproxy_tstamp_adjust() adds tsoff to TSecr a second time.
+Note that NAT hook refcount corruption is also possible along with
+WARN_ON(users == 0) since NAT hook unregistration follows a different
+path.
 
-Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received while in
-SYN_RECV state") Linux TCP performs stricter validation and such backends
-will drops the ACK. This will delay connection establishment until the
-server SYN-ACK retransmit, which may take a few seconds.
+Use __NFT_TABLE_F_WAS_AWAKEN, which records an awake-to-dormant
+transition, instead of the current DORMANT flag. This skips the disable
+for an already dormant adopted table while preserving the genuine
+awake-to-dormant path.
 
-Replace the swap() by explicit initialisation of tsval/tsecr for both
-the server and client ACKs.  Build the server ACK with TSecr
-pre-compensated (server TSval - tsoff), so that the adjustment on
-re-entry yields the server's actual TSval.
-
-Fixes: 48b1de4c110a ("netfilter: add SYNPROXY core/target")
-Reported-and-tested-by: Dominik Shaim Ulrich <info@openservis.cz>
-Closes: https://lore.kernel.org/netfilter-devel/CAFvzkdAXBNAWcHFNo6akAo63Wd8B_jvhkt=AEmuLR9fgPBEfGg@mail.gmail.com/
-Signed-off-by: Florian Westphal <fw@strlen.de>
+Fixes: 31bf508be656 ("netfilter: nf_tables: Implement table adoption support")
+Signed-off-by: Ma Xinmeng <1564938642@qq.com>
+Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nf_synproxy_core.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ net/netfilter/nf_tables_api.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
-index 3da11279cd100..fff80998a597a 100644
---- a/net/netfilter/nf_synproxy_core.c
-+++ b/net/netfilter/nf_synproxy_core.c
-@@ -660,6 +660,7 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
- 	const struct ip_ct_tcp *state;
- 	struct tcphdr *th, _th;
- 	unsigned int thoff;
-+	u32 tsval, tsecr;
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index a248dc75c5a0a..ae02d2591c5cf 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -10983,7 +10983,7 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
+ 					nft_trans_destroy(trans);
+ 					break;
+ 				}
+-				if (table->flags & NFT_TABLE_F_DORMANT)
++				if (table->flags & __NFT_TABLE_F_WAS_AWAKEN)
+ 					nf_tables_table_disable(net, table);
  
- 	ct = nf_ct_get(skb, &ctinfo);
- 	if (!ct)
-@@ -741,13 +742,18 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
- 				  NF_SYNPROXY_OPT_WSCALE |
- 				  NF_SYNPROXY_OPT_SACK_PERM);
- 
--		swap(opts.tsval, opts.tsecr);
-+		tsval = opts.tsval;
-+		tsecr = opts.tsecr;
-+
-+		opts.tsval = tsecr;
-+		opts.tsecr = tsval - synproxy->tsoff;
- 		synproxy_send_server_ack(net, state, skb, th, &opts);
- 
- 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
- 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
- 
--		swap(opts.tsval, opts.tsecr);
-+		opts.tsecr = tsecr;
-+		opts.tsval = tsval;
- 		synproxy_send_client_ack(net, skb, th, &opts);
- 
- 		consume_skb(skb);
-@@ -1092,6 +1098,7 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
- 	struct synproxy_options opts = {};
- 	const struct ip_ct_tcp *state;
- 	struct tcphdr *th, _th;
-+	u32 tsval, tsecr;
- 	__be16 frag_off;
- 	u8 nexthdr;
- 	int thoff;
-@@ -1180,13 +1187,18 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
- 				  NF_SYNPROXY_OPT_WSCALE |
- 				  NF_SYNPROXY_OPT_SACK_PERM);
- 
--		swap(opts.tsval, opts.tsecr);
-+		tsval = opts.tsval;
-+		tsecr = opts.tsecr;
-+
-+		opts.tsval = tsecr;
-+		opts.tsecr = tsval - synproxy->tsoff;
- 		synproxy_send_server_ack_ipv6(net, state, skb, th, &opts);
- 
- 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
- 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
- 
--		swap(opts.tsval, opts.tsecr);
-+		opts.tsecr = tsecr;
-+		opts.tsval = tsval;
- 		synproxy_send_client_ack_ipv6(net, skb, th, &opts);
- 
- 		consume_skb(skb);
+ 				table->flags &= ~__NFT_TABLE_F_UPDATE;
 -- 
 2.53.0
 
