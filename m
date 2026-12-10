@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915556;
-	b=Mb0b4zoG71id1IKp5Q4tA+BCQu77BIzKTz1hnB2p0C9oLQAoWOKT+QM71qKbLJ1e6oN0
-	 rmSHOpoWSlILV8sC91H7TTdXUy5LPOS+XOibfqp5HiM82hHQ18RcPDz9q94y1uyksgXsF
-	 jsI84osHM8EXV2Vi+90xWMgvofEatFv+JJFpP9+J9O6/9NcfwQG8xoCn+NXdZebQMKay0
-	 YkTDT9JCAQvpYiLXDzT4SsFVdZgusYHNQjPX9ilr/SOgMYyJMgioyGnCrk9txfGmMFaJ/
-	 C35GkPVggI5LuJgVKVFJs6+eXHHbgT6+rHmzPbSZ2aUDHJkDZn8ftVBcJ23Vu1b4z7g==
+	t=1796915558;
+	b=jxY1n4iv4MPhOYJKTs97Qg5ssIPK75sV6/h8DBcnXS87eImpnpadHOYPysVglSBBICVZ
+	 5Kir1x0Ba+5b+rbSs1LcdTg6shfll/HVa1DZM88j2OEzxQJelOKr0s4298SEM7pWYksj/
+	 etaeqjCA/N/91vUgwk18PiSmFOu68a+EjZXlt39o1ezJWzeGz2he52LOJz2a5p3UCXOkP
+	 YNKuhOePn+hnCyAyhJDO/WFw10NsSMrF3DQaK54OCepKNIL/i2hLI+ZYEyqzOR8BY8fd0
+	 O6I493T8uynFe3X54b/kmfdJS63Y4LVVMzlTL1uDNW9DtdXxPoLdJr+FmibQKsMzGrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915558;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TibjGqTsES6r115vY+FNkvRmEe0UiLrERM3g/yu9+Mg=;
-	b=S9zwVzBIZ7CHn/PZLQf2UIyR1Xmh/9bPf+h0tg3TDm+HADxaNd9qDeZgo7cAKCFhuRTy
-	 18lz7YMdfhutKkJ6U+SGRkpJsvfzx84kezGOrolhDM5EEk/pF+EsJMbZkv7yxetOCwmbK
-	 71AomDdCZRj57YCn8EPXQyF4FRGsTRbBXeb2/i3CQOrmKYZNt366VaANeikwTmv2NAaud
-	 Kd4LN7j/9DSFdEkdWZjF6rSeblNYb02q6girCpnq7yFvTfRbDG1lCzDl3MeUbSrWHI12L
-	 UPYg/dtArfJAdrcaR5ZJKD11RFUzOcmWXE2z9ptTamCcd3ztZfc0GFxk8Q6qOlDzoRw==
+	bh=r/YvzmJ4hI1GujrygKYLGP+PEDPKH0OV5KH2bHqJ/Ec=;
+	b=RX1Inz0hYLZtXG52sIxGS/w8RyNrAucn6e1FVfFsjyPlexrsN4H2Cys5AxI+xY7VNtBp
+	 S1tPCF9iM/zHzm+yk+Lwq91QPLKQVUVcSHJPKHPr8prgZqK199Lbuu0Cr2yq4ZlnprSmL
+	 qjfWC8OzEpnKgzleeDCSCtTcEBT1x3He5dL0Ysyn4xYnBKUA1Ox+Hkv3bxor8MRiftkUa
+	 ORnLks79MG6BnlEreMwrPhbKJEUmuC6egTpnqVmvVuYKquVlz78IuLkEMWLE9NQU+QFTB
+	 VrEW8h+vLKV2BegAi1vanFBmJ6l9t2LXxGt4WvlZQBrBe4ryhDlkkPV3uvEUBaglDOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B8hS8LbK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="I7eHil9/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14C08606A31D;
-	Thu, 10 Dec 2026 15:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C64A7606A31D;
+	Thu, 10 Dec 2026 15:12:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B8hS8LbK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65C5F1F0092B;
-	Thu, 10 Dec 2026 15:12:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7eHil9/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29B9E1F00936;
+	Thu, 10 Dec 2026 15:12:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915555;
-	bh=TibjGqTsES6r115vY+FNkvRmEe0UiLrERM3g/yu9+Mg=;
+	s=korg; t=1796915558;
+	bh=r/YvzmJ4hI1GujrygKYLGP+PEDPKH0OV5KH2bHqJ/Ec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B8hS8LbKM1g9VCgMoCp6v5jgit1ajL2AbVlLUnAZAelXZUZ7dbRoPkqrOP5hwmY9f
-	 LnZX5/LxyOyLXA2kt3gagxjPfUMJbNDv2kMJtvGj2qUBeakwy6o+Hg/7U6uUnG7K/8
-	 XMCpLVSgrvy1+O9z3xOXSZcxYlXuDpJZVkhvJ93U=
+	b=I7eHil9/LYMuu6FiALOrV0sW+yFFrJqf4oJ6xIS0QAI2iFHxAWS/5F1Qk0f8uiOJd
+	 XwU96bEtaUocMSPWqHTzsYrQ6/YRngsr8ZEcgL3xWLrZPnQFptyz/EoXeG1uGsp271
+	 KQCLaFlhV7bIemhm1odOm+n9mtsXvneU18Z2+tJg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+b1fc199a40b65d601b65@syzkaller.appspotmail.com,
+	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 076/502] io_uring/timeout: flush timeouts outside of the timeout lock
-Date: Thu, 10 Dec 2026 14:33:44 +0100
-Message-ID: <20261210134025.197127818@linuxfoundation.org>
+Subject: [PATCH 6.6 077/502] io_uring/cancel: always walk links under timeout_lock
+Date: Thu, 10 Dec 2026 14:33:45 +0100
+Message-ID: <20261210134025.227523710@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,167 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jens Axboe <axboe@kernel.dk>
+From: Chris Mason <mason@kernel.org>
 
-Commit a9c83a0ab66a5b02e914daed502fb8d3a8d3d619 upstream.
+Commit a6b53de207d3472f209e71fd4990be3dd3133d1f upstream.
 
-syzbot reports that a recent fix causes nesting issues between the (now)
-raw timeoutlock and the eventfd locking:
+The exit of a single thread that races with the close of its
+IORING_SETUP_DEFER_TASKRUN ring can cause a use-after-free of a linked
+timeout, if io-wq is the first to issue the request that the timeout is
+linked to.
 
-=============================
-[ BUG: Invalid wait context ]
-6.13.0-rc4-00080-g9828a4c0901f #29 Not tainted
------------------------------
-kworker/u32:0/68094 is trying to lock:
-ffff000014d7a520 (&ctx->wqh#2){..-.}-{3:3}, at: eventfd_signal_mask+0x64/0x180
-other info that might help us debug this:
-context-{5:5}
-6 locks held by kworker/u32:0/68094:
- #0: ffff0000c1d98148 ((wq_completion)iou_exit){+.+.}-{0:0}, at: process_one_work+0x4e8/0xfc0
- #1: ffff80008d927c78 ((work_completion)(&ctx->exit_work)){+.+.}-{0:0}, at: process_one_work+0x53c/0xfc0
- #2: ffff0000c59bc3d8 (&ctx->completion_lock){+.+.}-{3:3}, at: io_kill_timeouts+0x40/0x180
- #3: ffff0000c59bc358 (&ctx->timeout_lock){-.-.}-{2:2}, at: io_kill_timeouts+0x48/0x180
- #4: ffff800085127aa0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire+0x8/0x38
- #5: ffff800085127aa0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire+0x8/0x38
-stack backtrace:
-CPU: 7 UID: 0 PID: 68094 Comm: kworker/u32:0 Not tainted 6.13.0-rc4-00080-g9828a4c0901f #29
-Hardware name: linux,dummy-virt (DT)
-Workqueue: iou_exit io_ring_exit_work
-Call trace:
- show_stack+0x1c/0x30 (C)
- __dump_stack+0x24/0x30
- dump_stack_lvl+0x60/0x80
- dump_stack+0x14/0x20
- __lock_acquire+0x19f8/0x60c8
- lock_acquire+0x1a4/0x540
- _raw_spin_lock_irqsave+0x90/0xd0
- eventfd_signal_mask+0x64/0x180
- io_eventfd_signal+0x64/0x108
- io_req_local_work_add+0x294/0x430
- __io_req_task_work_add+0x1c0/0x270
- io_kill_timeout+0x1f0/0x288
- io_kill_timeouts+0xd4/0x180
- io_uring_try_cancel_requests+0x2e8/0x388
- io_ring_exit_work+0x150/0x550
- process_one_work+0x5e8/0xfc0
- worker_thread+0x7ec/0xc80
- kthread+0x24c/0x300
- ret_from_fork+0x10/0x20
+When io-wq calls io_match_task_safe(), ->timeout_lock alone protects the
+walk of the link chain against the removal of a linked timeout. The
+function takes the lock only if the head has REQ_F_LINK_TIMEOUT. But the
+first issue sets that flag. If that happens in an io-wq worker,
+cancellation can find the request as the current work of the worker
+before the flag is set:
 
-because after the preempt-rt fix for the timeout lock nesting inside
-the io-wq lock, we now have the eventfd spinlock nesting inside the
-raw timeout spinlock.
+    io_match_task_safe()          io-wq worker, timer, task_work
+    ====================          ==============================
+    REQ_F_LINK_TIMEOUT is clear
+    io_match_linked()
+      req = head->link
+                                  __io_issue_sqe()
+                                    __io_prep_linked_timeout()
+                                    io_queue_linked_timeout()
+                                  io_link_timeout_fn()
+                                  io_req_task_link_timeout()
+                                  __io_req_caches_free()
+      req = req->link
 
-Rather than play whack-a-mole with other nesting on the timeout lock,
-split the deletion and killing of timeouts so queueing the task_work
-for the timeout cancelations can get done outside of the timeout lock.
+The fix used here is to take ->timeout_lock for every walk, whatever the
+flags of the head say.
 
-Reported-by: syzbot+b1fc199a40b65d601b65@syzkaller.appspotmail.com
-Fixes: 020b40f35624 ("io_uring: make ctx->timeout_lock a raw spinlock")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 passes the task rather than the tctx to io_kill_timeouts()
-and io_match_task()]
+[axboe: 6.6 has io_match_task_safe() in io_uring.c]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/timeout.c | 45 +++++++++++++++++++++++++++++++--------------
- 1 file changed, 31 insertions(+), 14 deletions(-)
+ io_uring/io_uring.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/io_uring/timeout.c b/io_uring/timeout.c
-index 9c536c797a4c4..f9dbdfd3e776e 100644
---- a/io_uring/timeout.c
-+++ b/io_uring/timeout.c
-@@ -91,7 +91,27 @@ static void io_timeout_complete(struct io_kiocb *req, struct io_tw_state *ts)
- 	io_req_task_complete(req, ts);
- }
- 
--static bool io_kill_timeout(struct io_kiocb *req, int status)
-+static __cold bool io_flush_killed_timeouts(struct list_head *list, int err)
-+{
-+	if (list_empty(list))
-+		return false;
-+
-+	while (!list_empty(list)) {
-+		struct io_timeout *timeout;
-+		struct io_kiocb *req;
-+
-+		timeout = list_first_entry(list, struct io_timeout, list);
-+		list_del_init(&timeout->list);
-+		req = cmd_to_io_kiocb(timeout);
-+		if (err)
-+			req_set_fail(req);
-+		io_req_queue_tw_complete(req, err);
-+	}
-+
-+	return true;
-+}
-+
-+static void io_kill_timeout(struct io_kiocb *req, struct list_head *list)
- 	__must_hold(&req->ctx->timeout_lock)
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index 1dd7bfcfc80a8..7a05875d2b7da 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -210,6 +210,7 @@ static bool io_match_linked(struct io_kiocb *head)
+ bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
+ 			bool cancel_all)
  {
- 	struct io_timeout_data *io = req->async_data;
-@@ -99,21 +119,17 @@ static bool io_kill_timeout(struct io_kiocb *req, int status)
- 	if (hrtimer_try_to_cancel(&io->timer) != -1) {
- 		struct io_timeout *timeout = io_kiocb_to_cmd(req, struct io_timeout);
++	struct io_ring_ctx *ctx = head->ctx;
+ 	bool matched;
  
--		if (status)
--			req_set_fail(req);
- 		atomic_set(&req->ctx->cq_timeouts,
- 			atomic_read(&req->ctx->cq_timeouts) + 1);
--		list_del_init(&timeout->list);
--		io_req_queue_tw_complete(req, status);
--		return true;
-+		list_move_tail(&timeout->list, list);
- 	}
--	return false;
+ 	if (task && head->task != task)
+@@ -217,16 +218,13 @@ bool io_match_task_safe(struct io_kiocb *head, struct task_struct *task,
+ 	if (cancel_all)
+ 		return true;
+ 
+-	if (head->flags & REQ_F_LINK_TIMEOUT) {
+-		struct io_ring_ctx *ctx = head->ctx;
+-
+-		/* protect against races with linked timeouts */
+-		raw_spin_lock_irq(&ctx->timeout_lock);
+-		matched = io_match_linked(head);
+-		raw_spin_unlock_irq(&ctx->timeout_lock);
+-	} else {
+-		matched = io_match_linked(head);
+-	}
++	/*
++	 * Protect against races with linked timeouts. REQ_F_LINK_TIMEOUT can't
++	 * tell if there is one: an io-wq worker may set it during the walk.
++	 */
++	raw_spin_lock_irq(&ctx->timeout_lock);
++	matched = io_match_linked(head);
++	raw_spin_unlock_irq(&ctx->timeout_lock);
+ 	return matched;
  }
  
- __cold void io_flush_timeouts(struct io_ring_ctx *ctx)
- {
--	u32 seq;
- 	struct io_timeout *timeout, *tmp;
-+	LIST_HEAD(list);
-+	u32 seq;
- 
- 	raw_spin_lock_irq(&ctx->timeout_lock);
- 	seq = ctx->cached_cq_tail - atomic_read(&ctx->cq_timeouts);
-@@ -145,10 +161,11 @@ __cold void io_flush_timeouts(struct io_ring_ctx *ctx)
- 		if (events_got < events_needed)
- 			break;
- 
--		io_kill_timeout(req, 0);
-+		io_kill_timeout(req, &list);
- 	}
- 	ctx->cq_last_tm_flush = seq;
- 	raw_spin_unlock_irq(&ctx->timeout_lock);
-+	io_flush_killed_timeouts(&list, 0);
- }
- 
- static void io_req_tw_fail_links(struct io_kiocb *link, struct io_tw_state *ts)
-@@ -722,7 +739,7 @@ __cold bool io_kill_timeouts(struct io_ring_ctx *ctx, struct task_struct *tsk,
- 			     bool cancel_all)
- {
- 	struct io_timeout *timeout, *tmp;
--	int canceled = 0;
-+	LIST_HEAD(list);
- 
- 	/*
- 	 * completion_lock is needed for io_match_task(). Take it before
-@@ -733,11 +750,11 @@ __cold bool io_kill_timeouts(struct io_ring_ctx *ctx, struct task_struct *tsk,
- 	list_for_each_entry_safe(timeout, tmp, &ctx->timeout_list, list) {
- 		struct io_kiocb *req = cmd_to_io_kiocb(timeout);
- 
--		if (io_match_task(req, tsk, cancel_all) &&
--		    io_kill_timeout(req, -ECANCELED))
--			canceled++;
-+		if (io_match_task(req, tsk, cancel_all))
-+			io_kill_timeout(req, &list);
- 	}
- 	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	spin_unlock(&ctx->completion_lock);
--	return canceled != 0;
-+
-+	return io_flush_killed_timeouts(&list, -ECANCELED);
- }
 -- 
 2.53.0
 
