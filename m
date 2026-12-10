@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912583;
-	b=zcoM8iGrF4LyRbvuWSaSF7i7iQjjR0kmumMIm5D3N0MicnXY5rwZWzH/jVD3aYTVkfwz
-	 leKGkpr7ATFtYtaDP8y5hTOU7gVOyEO3qYtds7yyRQ1Yvja8l7xJlrRmd7PAfCX4fJxqc
-	 CDOpcFrQIxr87TgUJ0sB+NCASW/gO/ELsBmoP/fk6rZBkytGlxAW295cKRZwTIM1Bfhdt
-	 gE4mNiR53+t5ZlFAGE7Kg4+BnpQ0Mp5DuHW/iq0jqCmxQdXnc8uTHytTNgKzioyojZ7am
-	 NDXf3eYPUw3UWih3KH8BClDkz/v4czxigXLC/q14qJhSs43wYyT4tafDdHkgANd904g==
+	t=1796912586;
+	b=1wVQnE7xLda2vx2kk2oSvKvCBmVUz3xXd3645e9GDn0zKL6u3pZT/+esNmpQM3515LFq
+	 V3Pj7MFl3ZWjwQrFmcH+NlDmjoxcLWAWcmR/AxG5r2LkitsL89G3rQoV22UJ65CA2tsfT
+	 nFf+Nfe3OZzFS75L/+dVE0zPuWSquTEdmPF8J7kuqJ/m5Ls+XVGSF1TUhgjCTlosfUY16
+	 oAnu4jOQipl0xWIMwg05OdTy+7qwT+6AYYWMVkiEWsmxcKfOfqMNX/i9vV6LdlzwUhokP
+	 TeCTVL2OZy2aIXYZdT47kv6BGIP2qWpRghSCI0XvJbepWdB/7k2JnC8KZ3xw0dOyV2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912586;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ThknMDphQYaIAA/hpZ2CtHWC+pcQsz9oKnJvxE9cPvU=;
-	b=u/C9gSPDBZBSJq8ET9TCkXSKvMh+izvTZ7palBsajn9OLRn03oWuR+UPXmAeQ37IebXC
-	 0eKBLCMoPTRJQO6GVtouTPmL8M0cPSz5yIanx4TQbvxZ2rwtP7/9+cLA2OBnlJo0Qo8NU
-	 pULExESegIEunG7SH2hSjNcQ573EztwlYC9BTzGZx6t4FDtg0ncCkLwb+kFM++GGUa93J
-	 IOAlQJbVvZoeYhVblHAYSJg/StTedtJQYcN7Kef2u5l5lEjFTsmL7fyCAY0GAjEytT/B4
-	 MsuU6PO54SYdEKI4lDeF50OO7vhmZtXkM7HGo/jV8TSaqaVr2aKsf9nhpFvFzp7ia9w==
+	bh=HUeKBaqgG/PS5Dl3gZDfcGYFG/aCDNgwd2H0KDDB8MY=;
+	b=qT3anLu1i3YEK309y36cIh/sTvDvXgDKjQrshuN4doc7OrjtDdDtSJb+rcX3HCMvsNp0
+	 cCniff1GbTbXou9zA3kBSIsVRua6th6L5NqTueq+e9y7On6Kojd8hadox2OFNWpg5Q7b8
+	 pxBaoYGnuP0LG4h50cmPcVGjzRW4EcoKLdDpVp86Vg8nqot1nzcQcfmpMDuXseeutMCRf
+	 IQtYFHzgPywEbq4JQEIsNEERYpiH6CsR4Dst7waGBfV3jE14LpeIAJB0LtbCa0qn4igVk
+	 YejaMIFX3o+SntYWdiBPh4YnylKjyx6HiK6ckgH/fsZ/y8619wMl6MkSlSkoRApRYtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AcVxIRz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBKvNJ+Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42FB606A336;
-	Thu, 10 Dec 2026 14:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9AF606A31A;
+	Thu, 10 Dec 2026 14:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AcVxIRz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076FE1F00A04;
-	Thu, 10 Dec 2026 14:23:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBKvNJ+Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB1F1F0092B;
+	Thu, 10 Dec 2026 14:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912583;
-	bh=ThknMDphQYaIAA/hpZ2CtHWC+pcQsz9oKnJvxE9cPvU=;
+	s=korg; t=1796912586;
+	bh=HUeKBaqgG/PS5Dl3gZDfcGYFG/aCDNgwd2H0KDDB8MY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2AcVxIRz9BzNTm5xBURiie6FNVqPTwtyx2xU4cpi1FHbl4foTrf23iYgNEfPxdAJp
-	 DLKDxQUH8QJcnV2f7bhmvh4s2hkFT8hQmgdfkMk9f3OjjwstbaMUCgOq5mnlBK0VFJ
-	 9Tt+FHC3y/OyOXHuon7Avxj0ED354H03m2YBYRWI=
+	b=TBKvNJ+YbT9dpvCXMGBehH98zB0HmmNeESOKdOve/OQS3s7WG5KDGSPn7VOYrXOCU
+	 NDEJLhrkfeXjJfLKEh1nF+fW/lZrdnUdQoGoPwqhHRZq/RNUNiMFBZF60Og+L7ZmH+
+	 63VBpcuhgLW4lUDvgZZeLfa+DrSP0F8Ub7t6BbAc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
+	Alexei Lazar <alazar@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Shahar Shitrit <shshitrit@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 367/588] sched_ext: Reject DSQ iterator kfuncs in tracing programs
-Date: Thu, 10 Dec 2026 14:37:19 +0100
-Message-ID: <20261210134041.373156822@linuxfoundation.org>
+Subject: [PATCH 6.18 368/588] net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on RX init failure
+Date: Thu, 10 Dec 2026 14:37:20 +0100
+Message-ID: <20261210134041.397806955@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,94 +71,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tao Cui <cuitao@kylinos.cn>
+From: Alexei Lazar <alazar@nvidia.com>
 
-[ Upstream commit 700a332c3fe33014bbd5ae852d71ba679fc29e0a ]
+[ Upstream commit 3962ded998c1df8a449fdf986f44f478e9c09675 ]
 
-bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy() take the target
-user DSQ's raw spinlock, but they are in scx_kfunc_ids_any, which is
-also registered for BPF_PROG_TYPE_TRACING.
+mlx5e_attach_netdev() sets rx_mode_active before calling init_rx(), so
+any init_rx() failure after mlx5e_create_flow_steering() has succeeded
+makes mlx5e_destroy_flow_steering() trip
+WARN_ON_ONCE(fs->rx_mode_active) in mlx5e_del_vlan_rules().
 
-For an active root scheduler without ops.sub_attach, the compatibility
-path in scx_prog_sched() lets an unassociated tracing program resolve to
-that scheduler. The tracing program can then call the iterator kfuncs
-while the target DSQ lock is already held.
+Hit in internal regression testing, so kthread creation failed
+with -EINTR:
 
-For example, a scheduler which mixes FIFO and priority-queue insertions
-into a user DSQ triggers scx_error() from scx_dispatch_enqueue() while
-holding that DSQ's lock. scx_claim_exit() emits sched_ext_exit before
-the lock is released:
+  WARNING: CPU: 3 PID: 170 at drivers/net/ethernet/mellanox/mlx5/core/en_fs.c:564 mlx5e_del_vlan_rules+0x295/0x2b0 [mlx5_core]
+  mlx5e_destroy_flow_steering+0x34/0xc0 [mlx5_core]
+  mlx5e_init_nic_rx+0x137/0x200 [mlx5_core]
+  mlx5e_attach_netdev+0x105/0x360 [mlx5_core]
 
-  scx_dispatch_enqueue()
-    raw_spin_lock(&dsq->lock)
-    scx_error()
-      scx_claim_exit()
-        trace_sched_ext_exit()
-          tracing BPF program
-            bpf_iter_scx_dsq_new(dsq_id)
-            bpf_for_each(scx_dsq, p, dsq_id, 0)
-              bpf_iter_scx_dsq_next(it)
-                raw_spin_lock_irqsave(&dsq->lock)
+Fix it by creating NIC flow steering with rx_mode_active cleared and
+setting it only after profile->init_rx() succeeds. This also lets the
+internal error paths of mlx5e_create_flow_steering() destroy partially
+created steering without warning. The flag is set in
+mlx5e_attach_netdev() rather than mlx5e_init_nic_rx() so that non-NIC
+profiles, such as representors, also get it set after a detach/attach
+cycle.
 
-The tracing program recursively acquires the same raw spinlock and locks
-up the CPU. Because the tracepoint runs before scx_finish_exit(),
-disable_irq_work is not queued and the scheduler cannot enter its normal
-disable path.
-
-Reject the two iterator kfuncs from tracing programs at verification
-time. The kfuncs remain available to SCX struct_ops and syscall
-programs. bpf_iter_scx_dsq_destroy() has no independent live
-reproduction: its cursor only links into the DSQ after at least one
-successful next(), which deadlocks in the same window first. It is
-included for symmetry.
-
-This extends the coverage of commit b07a7450f6ef ("sched_ext: Reject
-rq-lock-taking kfuncs in tracing programs") and commit 4c2e0751d5e6
-("sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs").
-
-Fixes: 650ba21b131e ("sched_ext: Implement DSQ iterator")
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-
-[ sashal: Moved bpf_iter_scx_dsq_next and bpf_iter_scx_dsq_destroy from the any set to the no_tracing set, and dropped the sub-scheduler comment text since those kfuncs don't exist here. ]
-
+Fixes: 8c7353b6f716 ("net/mlx5e: Fix VLAN cleanup flow")
+Signed-off-by: Alexei Lazar <alazar@nvidia.com>
+Signed-off-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Shahar Shitrit <shshitrit@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261111082142.3131746-1-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Renamed state_destroy identifiers for rx_mode_active equivalents and dropped the err_cleanup_rx path and enable() error handling, since enable() returns void here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/ext.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../net/ethernet/mellanox/mlx5/core/en_main.c    | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index a5785898151c5..bfeced00518fc 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -7041,8 +7041,6 @@ BTF_KFUNCS_START(scx_kfunc_ids_any)
- BTF_ID_FLAGS(func, scx_bpf_kick_cpu)
- BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued)
- BTF_ID_FLAGS(func, bpf_iter_scx_dsq_new, KF_ITER_NEW | KF_RCU_PROTECTED)
--BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
--BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, scx_bpf_exit_bstr, KF_TRUSTED_ARGS)
- BTF_ID_FLAGS(func, scx_bpf_error_bstr, KF_TRUSTED_ARGS)
- BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_TRUSTED_ARGS)
-@@ -7080,12 +7078,16 @@ static const struct btf_kfunc_id_set scx_kfunc_set_any = {
-  * the CPU. They cannot be made safe for tracing programs, so keep them off
-  * the tracing hook.
-  *
-- * scx_bpf_destroy_dsq() takes a user DSQ lock. A tracing program can run while
-- * that lock is already held and recursively acquire it.
-+ * scx_bpf_destroy_dsq() takes a user DSQ lock. So do
-+ * bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy(), the latter only
-+ * after a successful next() has linked the cursor. A tracing program can
-+ * run while that lock is already held and recursively acquire it.
-  */
- BTF_KFUNCS_START(scx_kfunc_ids_no_tracing)
- BTF_ID_FLAGS(func, scx_bpf_cpuperf_set)
- BTF_ID_FLAGS(func, scx_bpf_destroy_dsq)
-+BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
- BTF_KFUNCS_END(scx_kfunc_ids_no_tracing)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 637fe1203a3e9..0423e29ba7dd9 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -5875,9 +5875,7 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
+ 	priv->dfs_root = debugfs_create_dir("nic",
+ 					    mlx5_debugfs_get_dev_root(mdev));
  
- static const struct btf_kfunc_id_set scx_kfunc_set_no_tracing = {
+-	fs = mlx5e_fs_init(priv->profile, mdev,
+-			   !test_bit(MLX5E_STATE_DESTROYING, &priv->state),
+-			   priv->dfs_root);
++	fs = mlx5e_fs_init(priv->profile, mdev, false, priv->dfs_root);
+ 	if (!fs) {
+ 		err = -ENOMEM;
+ 		mlx5_core_err(mdev, "FS initialization failed, %d\n", err);
+@@ -6391,9 +6389,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+ 	int err;
+ 
+ 	clear_bit(MLX5E_STATE_DESTROYING, &priv->state);
+-	if (priv->fs)
+-		mlx5e_fs_set_state_destroy(priv->fs,
+-					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
+ 
+ 	/* Validate the max_wqe_size_sq capability. */
+ 	if (WARN_ON_ONCE(mlx5e_get_max_sq_wqebbs(priv->mdev) < MLX5E_MAX_TX_WQEBBS)) {
+@@ -6451,6 +6446,9 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+ 	if (err)
+ 		goto err_cleanup_tx;
+ 
++	if (priv->fs)
++		mlx5e_fs_set_state_destroy(priv->fs, true);
++
+ 	if (profile->enable)
+ 		profile->enable(priv);
+ 
+@@ -6464,9 +6462,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+ out:
+ 	mlx5e_reset_channels(priv->netdev);
+ 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
+-	if (priv->fs)
+-		mlx5e_fs_set_state_destroy(priv->fs,
+-					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
+ 	cancel_work_sync(&priv->update_stats_work);
+ 	return err;
+ }
+@@ -6477,8 +6472,7 @@ void mlx5e_detach_netdev(struct mlx5e_priv *priv)
+ 
+ 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
+ 	if (priv->fs)
+-		mlx5e_fs_set_state_destroy(priv->fs,
+-					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
++		mlx5e_fs_set_state_destroy(priv->fs, false);
+ 
+ 	if (profile->disable)
+ 		profile->disable(priv);
 -- 
 2.53.0
 
