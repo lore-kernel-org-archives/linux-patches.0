@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916222;
-	b=IcyiUNJbFaznyB/h/n/P7BNN6I9CZbIFpkACDo6jexm0g3x230fVlfZOASI1FgtVi+r7
-	 ERBTH1ILp3ll+UEGI+5c+k8uXgivQzNJmFcmRIwfL68nI1hWOqdwlmSfvLrza6wD7P1Lh
-	 fVVITkElgPZWSXoQWQBYWzg0/VJFpufwj6uY3566u3dwMQRequ03VlxDG7gv8SNJu8yni
-	 q2qKDfq3WWDXs8jYXwebC+p9r+Fldd11QzI1EYzvgdxrdHQsIcBX0M0VF6Vdqs/sVJqmA
-	 rqKw8wi7PNca/gyPeNxoaXoRPAubeYTOJmD6wVLJt2BMjF1SC0hmKppQaoTwwjJKUUg==
+	t=1796916225;
+	b=Zy2cHhaJYJK81275xwjTMJM4O617fx4DHg1etCc6R9fgZP+2DLU1gAeybk+3LPYvqnWU
+	 ApYgAgLFKeB3dEnIY0VUdSVWQguKDprnJDsMUsRX2cJ0xX5wfnE1XQt49jA/nporoy08F
+	 pvmZB2PvAMJeVG9WiuB8c6BJr8y4vgdQaFOCwJo8YWpoxzGfIcItZNOfg3HW8xYKobfpY
+	 Lsbstk4X0j1lYzQFRve82NkhEm1Loqv/dy74TGZeC6D8L/gU717icyrsXyYEbbh/nG21T
+	 vE5nRGucoV+GAdroeL5WTgOYu45cbO1o0zqQlPWILW0QCsZXJNNxDPGcUgKzc2Lm9oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916225;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GQayx731gwpFipoDTuIsPxtXgRxx9KbAgeK+UbvzDtY=;
-	b=tRLlM9LLZnD76VM/8n8QXMR5cHWy9JwKZvFLEPP8yLERv9IaStWbJTA/DiHetK3PlpLP
-	 yyP31KEsNIP2gwxi9b8/0cxyJ+CC7FyKytjW/HOdLnfK6+djA+owBSU+uEJm39S+qD5JY
-	 YWQrxCHq2sUweKPcmuL+tKsJg5XvFudQdIYTQLb6qqHnKZHX2uPnBLItAjb2/Wwyc7peW
-	 7ck6kLXrenINLrBep3Q9r8B1nVKKS+r1wWdJZo8glTqpe6Ae+0MQ/lfhSA68dNPEYCweG
-	 UiEfjBJsaomfrlMbTT2fFI1J+K9bgaqkt5kEMX6SQTMPZMhXBhbsjT972NMTqc2smFQ==
+	bh=Oa3IAsf+dyUqhFSWk+Ch7hkSSn6dyUgvDzB14brFt4A=;
+	b=OhknFsXsAtgJgR3ZgfNzFjntQKviPqWdwIcTx3f3C2CWMEQT0aJ6eGdebB9Fqu+YiT3i
+	 ThiwnR9P6jt/fMKOEbNnS3oFb64KAk/TmHR9kpL35mgrvh2HSNJ4Y0PBlh62iEUS6mhTR
+	 9A4eFEfabxEZ/zwfPcfMrjUbm0J+8kglWc4Ce60ORk37ySuFanmGujjY7c1wHx1Rxh85x
+	 H3PJLTxe2NS/RA4IVZzwcw+Qa7Ek1vUAuUIW7JcnR71SwcEeV8KqId3MXFdvaKWa33Tn8
+	 o3LM598b8NOcoZhptpmige5EuvLKmGIO/9CaLzVnDP6VhHXPEiPT8/Pwfhj8mhlmN4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GWTRRgMl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aZl4qXb/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A378606A31D;
-	Thu, 10 Dec 2026 15:23:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1258D606A31D;
+	Thu, 10 Dec 2026 15:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GWTRRgMl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DF651F00936;
-	Thu, 10 Dec 2026 15:23:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aZl4qXb/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66DFC1F00936;
+	Thu, 10 Dec 2026 15:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916222;
-	bh=GQayx731gwpFipoDTuIsPxtXgRxx9KbAgeK+UbvzDtY=;
+	s=korg; t=1796916224;
+	bh=Oa3IAsf+dyUqhFSWk+Ch7hkSSn6dyUgvDzB14brFt4A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GWTRRgMl/uPKSIM+VGt+4SVZj22MgvYxmKvox6vPKYtl5teKyAKcWD/JytdYvysWO
-	 JwIRD70CWBd/wR6Zmft9z+yQBInWg09QGLlrcHfG2JA6xcX79997cURPQ95o4dXkDD
-	 How5Lq+YTDtIkyk+QmVO+WusLvt+ZMNDB1pXL0u8=
+	b=aZl4qXb/BaiTdBx0Cv1zkF9ARGAwSNanV9cHrkpDPYHkJs/sukoqPxl9U8XsozKBA
+	 0W0OwQnRGT3UEiVunSoA4EBPViFc0PebV13TmYhvYnbGT3ClRNZUqb3B1lYjZgETYY
+	 15ELJ8+vAT+DvCDQNWA1UvVwlySf3dOPGQQw0lkQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 301/502] ice: xsk: do not free in-flight frags on XDP_TX completion
-Date: Thu, 10 Dec 2026 14:37:29 +0100
-Message-ID: <20261210134031.162035129@linuxfoundation.org>
+Subject: [PATCH 6.6 302/502] ice: xsk: free stashed Rx frame when cleaning the ring
+Date: Thu, 10 Dec 2026 14:37:30 +0100
+Message-ID: <20261210134031.188735405@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -72,73 +72,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 
-[ Upstream commit 5a9b5e315e101dfa02af5d8d3b27d893ba3e5566 ]
+[ Upstream commit d5e7a86b7cd6c38a628635baace7eb2fdce14a43 ]
 
-ice_xmit_xdp_tx_zc() takes the frags of a multi-buffer frame off
-pool->xskb_list but leaves XDP_FLAGS_HAS_FRAGS set on the head. When
-the head completes, xsk_buff_free() frees whatever is on the list at
-that point, which are the frags of a frame still being received.
+ice_clean_rx_irq_zc() stashes a partially received multi-buffer frame
+in rx_ring->xsk, with its frags on pool->xskb_list. next_to_clean is
+already past its buffers, so ice_xsk_clean_rx_ring(), which walks
+next_to_clean..next_to_use, misses the frame, and ice_vsi_cfg_rxq()
+later clears the pointer via ring->xdp.data.
 
-If ice_xmit_xdp_tx_zc() completes such a head while cleaning the ring
-before sending another frame, xsk_buff_get_frag() returns NULL and
-xsk_buff_xdp_get_dma() dereferences it.
+The buffers are lost to user space and, as the pool outlives the ring
+across ifdown/ifup or a reset, the stale frags are taken as frags of
+the next frame. Before commit 93f53db9f9dc ("ice: switch to Page
+Pool"), the frame was tracked by rx_ring->first_desc and leaked the
+same way.
 
-Clear the flag on the head once its frags are on the ring. As
-xdp_get_buff_len() then covers only the head, count Rx bytes before
-running the XDP program, like libeth does.
+Free the stashed frame when cleaning the ring.
 
-Fixes: eeb2b5381038 ("ice: xsk: Tx multi-buffer support")
+Fixes: 1bbc04de607b ("ice: xsk: add RX multi-buffer support")
 Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Link: https://patch.msgid.link/20261102124950.958345-5-maciej.fijalkowski@intel.com
+Link: https://patch.msgid.link/20261102124950.958345-9-maciej.fijalkowski@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Adapted the xdp_len change to the existing vlan_tag and rx_ptype declarations and the four-argument ice_run_xdp_zc() call. ]
+[ sashal: Used the buffer at first_desc in place of rx_ring->xsk to locate the partial frame head. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_xsk.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/intel/ice/ice_xsk.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/net/ethernet/intel/ice/ice_xsk.c b/drivers/net/ethernet/intel/ice/ice_xsk.c
-index f0bf9db8d374d..75f96d02cf2c3 100644
+index 75f96d02cf2c3..f8c1ac9db0236 100644
 --- a/drivers/net/ethernet/intel/ice/ice_xsk.c
 +++ b/drivers/net/ethernet/intel/ice/ice_xsk.c
-@@ -742,6 +742,11 @@ static int ice_xmit_xdp_tx_zc(struct xdp_buff *xdp,
- 	tx_desc->cmd_type_offset_bsz |=
- 		cpu_to_le64(ICE_TX_DESC_CMD_EOP << ICE_TXD_QW1_CMD_S);
+@@ -1178,6 +1178,9 @@ void ice_xsk_clean_rx_ring(struct ice_rx_ring *rx_ring)
+ 	u16 ntc = rx_ring->next_to_clean;
+ 	u16 ntu = rx_ring->next_to_use;
  
-+	/* Each frag is now freed via its own Tx buffer. Completing the head
-+	 * must not release what is on the pool's frag list at that time.
-+	 */
-+	xdp_buff_clear_frags_flag(head);
++	if (ntc != rx_ring->first_desc)
++		xsk_buff_free(*ice_xdp_buf(rx_ring, rx_ring->first_desc));
 +
- 	return ICE_XDP_TX;
+ 	while (ntc != ntu) {
+ 		struct xdp_buff *xdp = *ice_xdp_buf(rx_ring, ntc);
  
- busy:
-@@ -873,6 +878,7 @@ int ice_clean_rx_irq_zc(struct ice_rx_ring *rx_ring, int budget)
- 		u16 stat_err_bits;
- 		u16 vlan_tag = 0;
- 		u16 rx_ptype;
-+		u32 xdp_len;
- 
- 		rx_desc = ICE_RX_DESC(rx_ring, ntc);
- 
-@@ -910,6 +916,7 @@ int ice_clean_rx_irq_zc(struct ice_rx_ring *rx_ring, int budget)
- 		if (ice_is_non_eop(rx_ring, rx_desc) || unlikely(!first))
- 			continue;
- 
-+		xdp_len = xdp_get_buff_len(first);
- 		xdp_res = ice_run_xdp_zc(rx_ring, first, xdp_prog, xdp_ring);
- 		if (likely(xdp_res & (ICE_XDP_TX | ICE_XDP_REDIR))) {
- 			xdp_xmit |= xdp_res;
-@@ -924,7 +931,7 @@ int ice_clean_rx_irq_zc(struct ice_rx_ring *rx_ring, int budget)
- 			goto construct_skb;
- 		}
- 
--		total_rx_bytes += xdp_get_buff_len(first);
-+		total_rx_bytes += xdp_len;
- 		total_rx_packets++;
- 
- 		first = NULL;
 -- 
 2.53.0
 
