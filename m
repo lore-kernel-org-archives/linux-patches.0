@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914652;
-	b=DejW8R6ML3MrkEvK3EcLGmsM8Tzkntp75zwbZj6j43rmFIAV3dk8obR3UYV/325tPdpA
-	 YvDifoHL/nuevZJ2nA+7U2hV40vSY+GD8E/lovo/T43RHK3RX5q+ceULFmX3JFPQil0aR
-	 cnwIuE8I9uynpn+wsGwyO3JdWfhlMIBZXBfnWuSkce7qxBbnoSmP/fBid3HykOYO5EOLy
-	 1djqaciRt5O74UtPdz3EIlnszZlSnDHD2N8zMT9uNru0lZJ2WD0iR3vwYRWx2wOJQiJ7Y
-	 FcPYhPCqI0iZ3tbBhl9u7EfaIuzts4z9wBLy9BVhmvXNYmx36jvXaOZk2RgbbiCom9g==
+	t=1796914655;
+	b=pPfc7jT/6jbdqng3KJ3NvjkhQyRlwvwbz88AVBvWlSZEhwEGjCqmlLPoHN4p2iiXVeUC
+	 3nL7LyEmfDuqMVoI/Gf9UFXMvLK32tTe9WfJTnRPoCSO6c3iSqpKlCg/XWiD1+E9rGJZi
+	 +GT+0s7HoH1R2wcCxTIxdtJeAzgXUjIwU1ceQm0d47amD4nNNEruSMdqUXcXSceNx4/6d
+	 rQhE2OZmU0fV8v1ri7Isx397UdT4PUTPEtmEtwP+nVcYj2W99JjuSk49WIT81Pk9ff/7P
+	 KZKhj6AnuAPtfxoo2TGILymtsPFhBaJSZpjczQluuGzvsg/lAQfgS+ddoD7dBzGRBgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914655;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zvh/+rS4bgK6fbCUbbFXiKmIb4u+TbbO4CAMflVudyg=;
-	b=c0ytyINBhGbGmCIDBHpXhMj/68gWvX1Dmqw7Wni9basEzkOusBPaKsNMNA0FXI8ImAR6
-	 WdY9u6HOiqZDfyXgX0EZBTbzqfHUBtRMIAfzuQq24AwTAqTLyFx/C6c+gZpBxgex39lyW
-	 3E1PR1SoErIBdaafT8tdY9pDalldbsHCr/tVoSJ5EUQijDMxv7PkfEBRHhjhVoLm+vFFC
-	 wKZBcUMfzdKg0556SS1wduCjFHVBvKKwnBLqbwKObPsu/cjc+X8z7UasLyNYsWPGfuIEL
-	 O7TOvQ2A2+8jdgBb4GI4bEUchAmCL3lHVqSg7aU7c84FE8dGZjtsm/74eRTHt3kJAvA==
+	bh=yVXHNSvLGDX2U6XRHeLIjE3kfbiCJpsM1EOlUbBiRZw=;
+	b=TJjCeMuc+YbXGrXncEcDMMtQRqA6SJnzYkeefWA5znFNr0/dtj83ujs0Uqs0yFLs2TDQ
+	 FWqzh6ITeoPSg7HWEb4M58Dhd6Oc2ZO/CpKNxntAsJRYykiUjh9M6GpQnHFtKr5q+BzgC
+	 jwd/uZ4iCcRKOCMLufOdTD6G7+g+neMCRaNf+QBpftgzCkK1lBzA//JKchMJ3RgSwAGqe
+	 SkYHwROfGJNFqMJ90kocrAskG1HRhDJhlHRlT2rvAIGSsTM8C1X1il9i5fYTan4WkcBxA
+	 /oU3ptAqwAO/odPWY0nHEzX2hGPuOq1dbJe0wOAvHC2QRkQYmu4xWgL2iwvwEJhZrlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJSIlPSg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="AI/902NJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C40606A31A;
-	Thu, 10 Dec 2026 14:57:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7186C606A31A;
+	Thu, 10 Dec 2026 14:57:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DJSIlPSg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16B041F0092B;
-	Thu, 10 Dec 2026 14:57:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AI/902NJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCED61F00A04;
+	Thu, 10 Dec 2026 14:57:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914652;
-	bh=Zvh/+rS4bgK6fbCUbbFXiKmIb4u+TbbO4CAMflVudyg=;
+	s=korg; t=1796914655;
+	bh=yVXHNSvLGDX2U6XRHeLIjE3kfbiCJpsM1EOlUbBiRZw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DJSIlPSgR9Fq/AY/BErSx1DWilUaeG2l2skxHulx/FkCCbyxJIhFBxuG2vDQyCYr2
-	 DAWnjRWyBODRGrHO24kgm9HxXvVDsKrXhKqSzzCFUGCbH/aG+MCSrzfAJtQioYAbCG
-	 stBpmI5kmJyKxrSysS4RKR9MVFH9rIdC1scDZKDI=
+	b=AI/902NJhZImNdiUPRg7/8Q86Y8KC5RHW2UZXW4Y4pEfR031fmBFH1mj12h7KP4vJ
+	 6zqpPfNKs9xN+lXOt3qBmjVcJofejrvxR1D79uja9GDuKaGCHrAv2g8PZR59JeXweM
+	 4P22uKF1JVqSVNaKonf9Mf8CMIVV3NlUG0EU6hyI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Katherine Leaver <kleaver@janestreet.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 343/592] ipmr, ip6mr: queue netlink route queries out of band
-Date: Thu, 10 Dec 2026 14:36:54 +0100
-Message-ID: <20261210134041.088273781@linuxfoundation.org>
+Subject: [PATCH 6.12 344/592] nvme-loop: delete the controller if a reset fails
+Date: Thu, 10 Dec 2026 14:36:55 +0100
+Message-ID: <20261210134041.109993246@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,431 +72,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 787268686c64be60023743b527645a907e38ccca ]
+[ Upstream commit bc2170d365861d29dce20f982093873baad09804 ]
 
-ipmr_get_route() and ip6mr_get_route() queue synthetic skbs on the
-unresolved MFC entry to answer RTM_GETROUTE requests once the route
-is resolved. These skbs carry a fake IP header with version 0, and
-ipmr_cache_resolve(), ipmr_destroy_unres(), ip6mr_cache_resolve()
-and ip6mr_destroy_unres() rely on this in-band tag to tell them
-apart from regular packets queued by the input and output paths.
+If the reconnect of a reset fails, nvme_loop_reset_ctrl_work() tears the
+controller down by hand with nvme_uninit_ctrl(). Since that was split
+from nvme_stop_ctrl() it no longer removes the namespaces, which hold
+references to the controller. A reset while the target no longer accepts
+the host (allow_any_host 0) is enough to get there: a sysfs reset hangs
+in kernfs_drain(), an ioctl reset leaves a controller stuck in
+CONNECTING with its block devices, the cntlid can't be reused, and
+module unload deletes the controller a second time and hits a
+use-after-free.
 
-The IP version is only validated once, in ip_rcv_core() and
-ip6_rcv_core(). A netfilter hook running later, for instance an
-nftables payload statement in a PREROUTING chain owned by an
-unprivileged user namespace, can rewrite the first header byte to
-zero. The SRv6 End.DX6 action also passes the decapsulated packet
-to ip6_mr_input() without checking that the inner header version
-is 6. If no MFC entry exists, the packet is queued and later handled
-as a netlink request: its payload is treated as an nlmsghdr and
-written to, mr_fill_mroute() may call skb_put() on a nonlinear skb
-(hitting SKB_LINEAR_ASSERT()), and the skb is unicast to a netlink
-portid taken from stale IPCB/IP6CB bytes in skb->cb[].
+Do what the other fabrics drivers do and call nvme_delete_ctrl(). The
+delete path quiesces the admin queue and only unquiesces it if the queue
+is live, which it isn't after a failed reset, so unquiesce it
+unconditionally before destroying it so a stuck request can't block the
+freeze.
 
-ipmr_cache_report() also relies on the same tag since
-commit 94a6736bb5ab ("ipmr: only copy pktinfo to cache reports").
-
-Stop trusting packet contents: queue route queries on a dedicated
-nl_queries list in the unresolved MFC entry, and pass an explicit
-nl_query flag from the callers.
-
-The per-entry limit of four queued skbs now applies to both lists
-combined, as before. The synthetic header keeps version 0, since it
-is copied into the NOCACHE report delivered to the mroute socket.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 7bc570c8b4f7 ("[IPV6] MROUTE: Support multicast forwarding.")
-Reported-by: Katherine Leaver <kleaver@janestreet.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261030092303.2749386-1-edumazet@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adapted context for an older tree: no ip_mr_output hunks, WHOLEPKT report in ipmr_queue_xmit, atomic_t queue length, and unresolved handling without a goto err path. ]
+Fixes: d09f2b45f346 ("nvme: split nvme_uninit_ctrl into stop and uninit")
+Cc: Christoph Hellwig <hch@lst.de>
+Cc: Sagi Grimberg <sagi@grimberg.me>
+Cc: Chaitanya Kulkarni <kch@nvidia.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[ sashal: Omitted two upstream hunks (admin tag-set removal and extra unquiesce/remove in delete_ctrl_host) since this tree's admin-queue teardown already handles them, keeping only the nvme_uninit_ctrl() to nvme_delete_ctrl() swap. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/mroute_base.h |   2 +
- net/ipv4/ipmr.c             | 100 +++++++++++++++++++-----------------
- net/ipv6/ip6mr.c            |  74 +++++++++++++-------------
- 3 files changed, 91 insertions(+), 85 deletions(-)
+ drivers/nvme/target/loop.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/mroute_base.h b/include/linux/mroute_base.h
-index 58a2401e4b551..4e840d36606fc 100644
---- a/include/linux/mroute_base.h
-+++ b/include/linux/mroute_base.h
-@@ -119,6 +119,7 @@ enum {
-  * @mfc_flags: entry flags
-  * @expires: unresolved entry expire time
-  * @unresolved: unresolved cached skbs
-+ * @nl_queries: queued RTM_GETROUTE requests waiting for resolution
-  * @last_assert: time of last assert
-  * @minvif: minimum VIF id
-  * @maxvif: maximum VIF id
-@@ -141,6 +142,7 @@ struct mr_mfc {
- 		struct {
- 			unsigned long expires;
- 			struct sk_buff_head unresolved;
-+			struct sk_buff_head nl_queries;
- 		} unres;
- 		struct {
- 			unsigned long last_assert;
-diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
-index 560c4cd60c609..3527dce5b79f8 100644
---- a/net/ipv4/ipmr.c
-+++ b/net/ipv4/ipmr.c
-@@ -107,7 +107,8 @@ static void ip_mr_forward(struct net *net, struct mr_table *mrt,
- 			  struct net_device *dev, struct sk_buff *skb,
- 			  struct mfc_cache *cache, int local);
- static int ipmr_cache_report(const struct mr_table *mrt,
--			     struct sk_buff *pkt, vifi_t vifi, int assert);
-+			     struct sk_buff *pkt, vifi_t vifi, int assert,
-+			     bool nl_query);
- static void mroute_netlink_event(struct mr_table *mrt, struct mfc_cache *mfc,
- 				 int cmd);
- static void igmpmsg_netlink_event(const struct mr_table *mrt, struct sk_buff *pkt);
-@@ -537,7 +538,7 @@ static netdev_tx_t reg_vif_xmit(struct sk_buff *skb, struct net_device *dev)
- 
- 	/* Pairs with WRITE_ONCE() in vif_add() and vif_delete() */
- 	ipmr_cache_report(mrt, skb, READ_ONCE(mrt->mroute_reg_vif_num),
--			  IGMPMSG_WHOLEPKT);
-+			  IGMPMSG_WHOLEPKT, false);
- 
- 	rcu_read_unlock();
- 	kfree_skb(skb);
-@@ -750,23 +751,21 @@ static void ipmr_destroy_unres(struct mr_table *mrt, struct mfc_cache *c)
- 
- 	atomic_dec(&mrt->cache_resolve_queue_len);
- 
--	while ((skb = skb_dequeue(&c->_c.mfc_un.unres.unresolved))) {
--		if (ip_hdr(skb)->version == 0) {
--			struct nlmsghdr *nlh = skb_pull(skb,
--							sizeof(struct iphdr));
--			nlh->nlmsg_type = NLMSG_ERROR;
--			nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
--			skb_trim(skb, nlh->nlmsg_len);
--			e = nlmsg_data(nlh);
--			e->error = -ETIMEDOUT;
--			memset(&e->msg, 0, sizeof(e->msg));
-+	while ((skb = skb_dequeue(&c->_c.mfc_un.unres.nl_queries))) {
-+		struct nlmsghdr *nlh = skb_pull(skb, sizeof(struct iphdr));
- 
--			rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
--		} else {
--			kfree_skb(skb);
--		}
-+		nlh->nlmsg_type = NLMSG_ERROR;
-+		nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
-+		skb_trim(skb, nlh->nlmsg_len);
-+		e = nlmsg_data(nlh);
-+		e->error = -ETIMEDOUT;
-+		memset(&e->msg, 0, sizeof(e->msg));
-+
-+		rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
- 	}
- 
-+	skb_queue_purge(&c->_c.mfc_un.unres.unresolved);
-+
- 	ipmr_cache_free(c);
+diff --git a/drivers/nvme/target/loop.c b/drivers/nvme/target/loop.c
+index 890b9f86cda1c..b4d91ee84582d 100644
+--- a/drivers/nvme/target/loop.c
++++ b/drivers/nvme/target/loop.c
+@@ -485,7 +485,7 @@ static void nvme_loop_reset_ctrl_work(struct work_struct *work)
+ 	nvme_loop_destroy_admin_queue(ctrl);
+ out_disable:
+ 	dev_warn(ctrl->ctrl.device, "Removing after reset failure\n");
+-	nvme_uninit_ctrl(&ctrl->ctrl);
++	nvme_delete_ctrl(&ctrl->ctrl);
  }
  
-@@ -996,6 +995,7 @@ static struct mfc_cache *ipmr_cache_alloc_unres(void)
- 
- 	if (c) {
- 		skb_queue_head_init(&c->_c.mfc_un.unres.unresolved);
-+		skb_queue_head_init(&c->_c.mfc_un.unres.nl_queries);
- 		c->_c.mfc_un.unres.expires = jiffies + 10 * HZ;
- 	}
- 	return c;
-@@ -1009,30 +1009,28 @@ static void ipmr_cache_resolve(struct net *net, struct mr_table *mrt,
- 	struct nlmsgerr *e;
- 
- 	/* Play the pending entries through our router */
--	while ((skb = __skb_dequeue(&uc->_c.mfc_un.unres.unresolved))) {
--		if (ip_hdr(skb)->version == 0) {
--			struct nlmsghdr *nlh = skb_pull(skb,
--							sizeof(struct iphdr));
--
--			if (mr_fill_mroute(mrt, skb, &c->_c,
--					   nlmsg_data(nlh)) > 0) {
--				nlh->nlmsg_len = skb_tail_pointer(skb) -
--						 (u8 *)nlh;
--			} else {
--				nlh->nlmsg_type = NLMSG_ERROR;
--				nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
--				skb_trim(skb, nlh->nlmsg_len);
--				e = nlmsg_data(nlh);
--				e->error = -EMSGSIZE;
--				memset(&e->msg, 0, sizeof(e->msg));
--			}
-+	while ((skb = __skb_dequeue(&uc->_c.mfc_un.unres.nl_queries))) {
-+		struct nlmsghdr *nlh = skb_pull(skb, sizeof(struct iphdr));
- 
--			rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
-+		if (mr_fill_mroute(mrt, skb, &c->_c, nlmsg_data(nlh)) > 0) {
-+			nlh->nlmsg_len = skb_tail_pointer(skb) - (u8 *)nlh;
- 		} else {
--			rcu_read_lock();
--			ip_mr_forward(net, mrt, skb->dev, skb, c, 0);
--			rcu_read_unlock();
-+			nlh->nlmsg_type = NLMSG_ERROR;
-+			nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
-+			skb_trim(skb, nlh->nlmsg_len);
-+			e = nlmsg_data(nlh);
-+			e->error = -EMSGSIZE;
-+			memset(&e->msg, 0, sizeof(e->msg));
- 		}
-+
-+		rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
-+	}
-+
-+	/* Play the pending packets through our router */
-+	while ((skb = __skb_dequeue(&uc->_c.mfc_un.unres.unresolved))) {
-+		rcu_read_lock();
-+		ip_mr_forward(net, mrt, skb->dev, skb, c, 0);
-+		rcu_read_unlock();
- 	}
- }
- 
-@@ -1041,7 +1039,8 @@ static void ipmr_cache_resolve(struct net *net, struct mr_table *mrt,
-  * Called under rcu_read_lock().
-  */
- static int ipmr_cache_report(const struct mr_table *mrt,
--			     struct sk_buff *pkt, vifi_t vifi, int assert)
-+			     struct sk_buff *pkt, vifi_t vifi, int assert,
-+			     bool nl_query)
- {
- 	unsigned char pkt_cb[sizeof(pkt->cb)];
- 	const int ihl = ip_hdrlen(pkt);
-@@ -1111,7 +1110,7 @@ static int ipmr_cache_report(const struct mr_table *mrt,
- 
- 	memset(skb->cb, 0, sizeof(skb->cb));
- 	/* Route queries from ipmr_get_route() carry NETLINK_CB, not IPCB. */
--	if (ip_hdr(pkt)->version) {
-+	if (!nl_query) {
- 		memcpy(pkt_cb, pkt->cb, sizeof(pkt_cb));
- 		ipv4_pktinfo_prepare(mroute_sk, pkt, false);
- 		*PKTINFO_SKB_CB(skb) = *PKTINFO_SKB_CB(pkt);
-@@ -1134,7 +1133,8 @@ static int ipmr_cache_report(const struct mr_table *mrt,
- /* Queue a packet for resolution. It gets locked cache entry! */
- /* Called under rcu_read_lock() */
- static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
--				 struct sk_buff *skb, struct net_device *dev)
-+				 struct sk_buff *skb, struct net_device *dev,
-+				 bool nl_query)
- {
- 	const struct iphdr *iph = ip_hdr(skb);
- 	struct mfc_cache *c;
-@@ -1166,7 +1166,8 @@ static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
- 		c->mfc_mcastgrp	= iph->daddr;
- 
- 		/* Reflect first query at mrouted. */
--		err = ipmr_cache_report(mrt, skb, vifi, IGMPMSG_NOCACHE);
-+		err = ipmr_cache_report(mrt, skb, vifi, IGMPMSG_NOCACHE,
-+					nl_query);
- 
- 		if (err < 0) {
- 			/* If the report failed throw the cache entry
-@@ -1189,7 +1190,8 @@ static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
- 	}
- 
- 	/* See if we can append the packet */
--	if (c->_c.mfc_un.unres.unresolved.qlen > 3) {
-+	if (skb_queue_len(&c->_c.mfc_un.unres.unresolved) +
-+	    skb_queue_len(&c->_c.mfc_un.unres.nl_queries) > 3) {
- 		kfree_skb(skb);
- 		err = -ENOBUFS;
- 	} else {
-@@ -1197,7 +1199,8 @@ static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
- 			skb->dev = dev;
- 			skb->skb_iif = dev->ifindex;
- 		}
--		skb_queue_tail(&c->_c.mfc_un.unres.unresolved, skb);
-+		skb_queue_tail(nl_query ? &c->_c.mfc_un.unres.nl_queries :
-+					  &c->_c.mfc_un.unres.unresolved, skb);
- 		err = 0;
- 	}
- 
-@@ -1890,7 +1893,7 @@ static void ipmr_queue_xmit(struct net *net, struct mr_table *mrt,
- 		WRITE_ONCE(vif->bytes_out, vif->bytes_out + skb->len);
- 		DEV_STATS_ADD(vif_dev, tx_bytes, skb->len);
- 		DEV_STATS_INC(vif_dev, tx_packets);
--		ipmr_cache_report(mrt, skb, vifi, IGMPMSG_WHOLEPKT);
-+		ipmr_cache_report(mrt, skb, vifi, IGMPMSG_WHOLEPKT, false);
- 		goto out_free;
- 	}
- 
-@@ -2043,10 +2046,11 @@ static void ip_mr_forward(struct net *net, struct mr_table *mrt,
- 			       c->_c.mfc_un.res.last_assert +
- 			       MFC_ASSERT_THRESH)) {
- 			c->_c.mfc_un.res.last_assert = jiffies;
--			ipmr_cache_report(mrt, skb, true_vifi, IGMPMSG_WRONGVIF);
-+			ipmr_cache_report(mrt, skb, true_vifi, IGMPMSG_WRONGVIF,
-+					  false);
- 			if (mrt->mroute_do_wrvifwhole)
- 				ipmr_cache_report(mrt, skb, true_vifi,
--						  IGMPMSG_WRVIFWHOLE);
-+						  IGMPMSG_WRVIFWHOLE, false);
- 		}
- 		goto dont_forward;
- 	}
-@@ -2216,7 +2220,7 @@ int ip_mr_input(struct sk_buff *skb)
- 
- 		vif = ipmr_find_vif(mrt, dev);
- 		if (vif >= 0)
--			return ipmr_cache_unresolved(mrt, vif, skb, dev);
-+			return ipmr_cache_unresolved(mrt, vif, skb, dev, false);
- 		kfree_skb(skb);
- 		return -ENODEV;
- 	}
-@@ -2342,7 +2346,7 @@ int ipmr_get_route(struct net *net, struct sk_buff *skb,
- 		iph->saddr = saddr;
- 		iph->daddr = daddr;
- 		iph->version = 0;
--		err = ipmr_cache_unresolved(mrt, vif, skb2, dev);
-+		err = ipmr_cache_unresolved(mrt, vif, skb2, dev, true);
- 		rcu_read_unlock();
- 		return err;
- 	}
-diff --git a/net/ipv6/ip6mr.c b/net/ipv6/ip6mr.c
-index 9f873dea80c12..5c64ecd9c3f22 100644
---- a/net/ipv6/ip6mr.c
-+++ b/net/ipv6/ip6mr.c
-@@ -797,19 +797,18 @@ static void ip6mr_destroy_unres(struct mr_table *mrt, struct mfc6_cache *c)
- 
- 	atomic_dec(&mrt->cache_resolve_queue_len);
- 
--	while ((skb = skb_dequeue(&c->_c.mfc_un.unres.unresolved)) != NULL) {
--		if (ipv6_hdr(skb)->version == 0) {
--			struct nlmsghdr *nlh = skb_pull(skb,
--							sizeof(struct ipv6hdr));
--			nlh->nlmsg_type = NLMSG_ERROR;
--			nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
--			skb_trim(skb, nlh->nlmsg_len);
--			((struct nlmsgerr *)nlmsg_data(nlh))->error = -ETIMEDOUT;
--			rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
--		} else
--			kfree_skb(skb);
-+	while ((skb = skb_dequeue(&c->_c.mfc_un.unres.nl_queries))) {
-+		struct nlmsghdr *nlh = skb_pull(skb, sizeof(struct ipv6hdr));
-+
-+		nlh->nlmsg_type = NLMSG_ERROR;
-+		nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
-+		skb_trim(skb, nlh->nlmsg_len);
-+		((struct nlmsgerr *)nlmsg_data(nlh))->error = -ETIMEDOUT;
-+		rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
- 	}
- 
-+	skb_queue_purge(&c->_c.mfc_un.unres.unresolved);
-+
- 	ip6mr_cache_free(c);
- }
- 
-@@ -1017,6 +1016,7 @@ static struct mfc6_cache *ip6mr_cache_alloc_unres(void)
- 	if (!c)
- 		return NULL;
- 	skb_queue_head_init(&c->_c.mfc_un.unres.unresolved);
-+	skb_queue_head_init(&c->_c.mfc_un.unres.nl_queries);
- 	c->_c.mfc_un.unres.expires = jiffies + 10 * HZ;
- 	return c;
- }
-@@ -1030,30 +1030,26 @@ static void ip6mr_cache_resolve(struct net *net, struct mr_table *mrt,
- {
- 	struct sk_buff *skb;
- 
--	/*
--	 *	Play the pending entries through our router
--	 */
-+	/* Answer the pending netlink route queries */
-+	while ((skb = __skb_dequeue(&uc->_c.mfc_un.unres.nl_queries))) {
-+		struct nlmsghdr *nlh = skb_pull(skb, sizeof(struct ipv6hdr));
- 
--	while ((skb = __skb_dequeue(&uc->_c.mfc_un.unres.unresolved))) {
--		if (ipv6_hdr(skb)->version == 0) {
--			struct nlmsghdr *nlh = skb_pull(skb,
--							sizeof(struct ipv6hdr));
--
--			if (mr_fill_mroute(mrt, skb, &c->_c,
--					   nlmsg_data(nlh)) > 0) {
--				nlh->nlmsg_len = skb_tail_pointer(skb) - (u8 *)nlh;
--			} else {
--				nlh->nlmsg_type = NLMSG_ERROR;
--				nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
--				skb_trim(skb, nlh->nlmsg_len);
--				((struct nlmsgerr *)nlmsg_data(nlh))->error = -EMSGSIZE;
--			}
--			rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
-+		if (mr_fill_mroute(mrt, skb, &c->_c, nlmsg_data(nlh)) > 0) {
-+			nlh->nlmsg_len = skb_tail_pointer(skb) - (u8 *)nlh;
- 		} else {
--			rcu_read_lock();
--			ip6_mr_forward(net, mrt, skb->dev, skb, c);
--			rcu_read_unlock();
-+			nlh->nlmsg_type = NLMSG_ERROR;
-+			nlh->nlmsg_len = nlmsg_msg_size(sizeof(struct nlmsgerr));
-+			skb_trim(skb, nlh->nlmsg_len);
-+			((struct nlmsgerr *)nlmsg_data(nlh))->error = -EMSGSIZE;
- 		}
-+		rtnl_unicast(skb, net, NETLINK_CB(skb).portid);
-+	}
-+
-+	/* Play the pending packets through our router */
-+	while ((skb = __skb_dequeue(&uc->_c.mfc_un.unres.unresolved))) {
-+		rcu_read_lock();
-+		ip6_mr_forward(net, mrt, skb->dev, skb, c);
-+		rcu_read_unlock();
- 	}
- }
- 
-@@ -1160,7 +1156,8 @@ static int ip6mr_cache_report(const struct mr_table *mrt, struct sk_buff *pkt,
- 
- /* Queue a packet for resolution. It gets locked cache entry! */
- static int ip6mr_cache_unresolved(struct mr_table *mrt, mifi_t mifi,
--				  struct sk_buff *skb, struct net_device *dev)
-+				  struct sk_buff *skb, struct net_device *dev,
-+				  bool nl_query)
- {
- 	struct mfc6_cache *c;
- 	bool found = false;
-@@ -1216,7 +1213,8 @@ static int ip6mr_cache_unresolved(struct mr_table *mrt, mifi_t mifi,
- 	}
- 
- 	/* See if we can append the packet */
--	if (c->_c.mfc_un.unres.unresolved.qlen > 3) {
-+	if (skb_queue_len(&c->_c.mfc_un.unres.unresolved) +
-+	    skb_queue_len(&c->_c.mfc_un.unres.nl_queries) > 3) {
- 		kfree_skb(skb);
- 		err = -ENOBUFS;
- 	} else {
-@@ -1225,7 +1223,8 @@ static int ip6mr_cache_unresolved(struct mr_table *mrt, mifi_t mifi,
- 			skb->skb_iif = dev->ifindex;
- 		}
- 		skb_dst_drop(skb);
--		skb_queue_tail(&c->_c.mfc_un.unres.unresolved, skb);
-+		skb_queue_tail(nl_query ? &c->_c.mfc_un.unres.nl_queries :
-+					  &c->_c.mfc_un.unres.unresolved, skb);
- 		err = 0;
- 	}
- 
-@@ -2291,7 +2290,8 @@ int ip6_mr_input(struct sk_buff *skb)
- 
- 		vif = ip6mr_find_vif(mrt, dev);
- 		if (vif >= 0) {
--			int err = ip6mr_cache_unresolved(mrt, vif, skb, dev);
-+			int err = ip6mr_cache_unresolved(mrt, vif, skb, dev,
-+							 false);
- 
- 			return err;
- 		}
-@@ -2365,7 +2365,7 @@ int ip6mr_get_route(struct net *net, struct sk_buff *skb, struct rtmsg *rtm,
- 		iph->saddr = rt->rt6i_src.addr;
- 		iph->daddr = rt->rt6i_dst.addr;
- 
--		err = ip6mr_cache_unresolved(mrt, vif, skb2, dev);
-+		err = ip6mr_cache_unresolved(mrt, vif, skb2, dev, true);
- 		rcu_read_unlock();
- 
- 		return err;
+ static const struct nvme_ctrl_ops nvme_loop_ctrl_ops = {
 -- 
 2.53.0
 
