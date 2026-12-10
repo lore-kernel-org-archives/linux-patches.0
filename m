@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916965;
-	b=hwf6mHjcyxQ+RHwUgnb0hAvq4U0zUVQthzmOzb2nTp8rFEfO/1x91yoJ8Vitfdo3t8zv
-	 ZcP1ZlmyAhTL0fGw8hE1WuyEFu5/2q532fJ1Mse9CLxprkmwZAoaukc9qgruiBTPYVq+e
-	 R0jisrJd2ZgfYEm9iK59AU34mzLWelu695iOYuRsr9KadLMoIRsNuHzqrFweuMDlZ/ot5
-	 7EwVDSupF6CYxCh7A8VAgrYrMQTsX6WncNE29lc1eWxwIStdMQ1Nny/pzr7Sds9iFQ2Jf
-	 0VomnXZLzRuSfh643Wdk/5M6XE2tKEmQ5UPW9AKa2cUjWV+rjsNLwFreh031qaLLXGQ==
+	t=1796916968;
+	b=RQkBgxxAVkLQg3I8HJr95VtxT9R/DX6PBjKaoQRlMozpa+E88ZyMnrvZG7b2OY+Qo1Uq
+	 3x30WjBoiRyL52vIoX7FdKqtaB8n8GklXJ7OpIruX5IwPdxAm5GlfPTT0uBvV/eEk0z4I
+	 5BjDoA8mUUM/eC8MGNx5aUBUSg2gc8aXjxCo2B4pD6rskuckfeaHrynB19qUmwsG1yEes
+	 Z1/La6veofuLz4kCh02kqut5Eor83GE1BwOISQCXwrdAoh0TWM89VBxjhzZ+SX8jDrYZO
+	 QXxIJRo8vUlwhyWPhWWIUJkdNeEnkp0b+TfqmmmsfW5MVJXXYTRB0J3sdsTc0eNvs3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=v0CI3AX1Lix1ADTCBOk6otVa9F1oRqd8xd8L0GmGTR8=;
-	b=NFNsXDfhea0BEN2dDWzlmuGYY+fWtnY81lt2wp33FXo+RgA1LWhcyPC0HNNdbbQcdhQj
-	 RQEehE2Wdk7Zri+T7Wt5oqiUG/hkiDvK3F1lgf+PhMsUazPb4dRFjFOpz2KLjgP+aHwKh
-	 swlo7zfdR7UgP0dVU9zQve1h9qgd+v3dBomOApHdjQimJkMMX070HDfhKyOy+7lSTdj36
-	 NxvwsfFsda6YZC+z3V64NCOlwkGxj/YgJSd9oWUDWyp5ZPoT16/xqwA4zvKkT/mGx1Qqh
-	 dSzWGFyXwbfg0QAQkENQtBaZmVCokxn+m5ISHJ6McqH3rpHHF5oPnvPIDq1+mKU84+w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=p1dz4cllxUgBbcwsIjUzxassPocmybnWcNzBH0Bk+gs=;
+	b=E9oOoUwbpX5xXOeZenv8l9vMOAbaRxT9tcspWlnk+ets+Y4bBb2kq+3l5l7f+YWzrO9E
+	 meNM2PDKLCIs7ZGCOgk7WvEvpMCFzIsN2BcdcYBG4R5nVFds5+x2nXJiIEY9Xkm9k8yro
+	 XVC6MuKgb4lLeYoX5bDg8Hgl+8yXsSHVTld9olh26M8soRrbcFBV8vuuTGTSwoAxv5KKy
+	 MF4uVOcT7/7u0nZw5XUPMZu4bjRM5KjmtV9QHM0MvvrA3Jr4Y+18OQ6I7/FBHDRcyBybz
+	 91RJdrXSGd4JI7sAn7lU5MYENi8eMPLMr6gx1Qwph/DbFg2MyezAF+5hPeV+uCQgYnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXmn06Do;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YK3zouye;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3766606A31A;
-	Thu, 10 Dec 2026 15:36:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D5E606A31A;
+	Thu, 10 Dec 2026 15:36:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXmn06Do
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AF921F00936;
-	Thu, 10 Dec 2026 15:36:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YK3zouye
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E79371F0092B;
+	Thu, 10 Dec 2026 15:36:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916965;
-	bh=v0CI3AX1Lix1ADTCBOk6otVa9F1oRqd8xd8L0GmGTR8=;
+	s=korg; t=1796916968;
+	bh=p1dz4cllxUgBbcwsIjUzxassPocmybnWcNzBH0Bk+gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TXmn06DoApIfzjUy0Qu6RYx4U/0pqakfI4kl7xaRa8bNTknUoUY6XFrgToM/u9875
-	 ndFakTPM8OMdZsXeD6xlFjKIZZMG78c0S8vHRx8JUVIrd8FsQ23/4u3lGIt2EHll10
-	 vgdYzpN/ImD0sKsKIq8xJElJyaktkPII67h9Il98=
+	b=YK3zouyeQpnQyyLAFn49R6Xord8erc2FboS7qpBqv2SxA2aVmJiXtjWMi1fPKEFCy
+	 aisESc9aA2qLQQryfDGEpiyPccQkPN8tmSf/L7LlxXy1fGHf1x5UpjhvaoRUXsGvQu
+	 +nnAKS//jVsbIifztIEOhNCUjgDF2tSRHcd5PzZ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Harry Wentland <harry.wentland@amd.com>,
-	Davey Hughes <davidralphhughes@gmail.com>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 023/443] drm/amd/display: Keep FreeSync flip timing across plane resets
-Date: Thu, 10 Dec 2026 14:33:46 +0100
-Message-ID: <20261210134020.444144662@linuxfoundation.org>
+Subject: [PATCH 6.1 024/443] drm/vc4: Drop BO usecnt before releasing the old FB
+Date: Thu, 10 Dec 2026 14:33:47 +0100
+Message-ID: <20261210134020.469419990@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -64,101 +62,122 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Davey Hughes <davidralphhughes@gmail.com>
+From: Maíra Canal <mcanal@igalia.com>
 
-[ Upstream commit fff46a322847a54cf11d5af3d7fc7fa07bc71b29 ]
+[ Upstream commit 43b85636ea0d33152bf16816b7601e785723596d ]
 
-dm_update_plane_state() replaces the DC plane with a newly allocated one
-whenever the plane is reset. The new plane's flip timing is zero, and
-mod_freesync_handle_preflip() runs before DC stores the new plane's
-first flip timestamp, so FreeSync takes the 32-bit microsecond timestamp
-itself as the last render time: the monotonic clock modulo about 71.6
-minutes.
+The async page flip completion drops the old FB reference before
+decrementing its BO usecnt. If that was the last reference, the BO is
+already freed or recycled into the BO cache when vc4_bo_dec_usecnt()
+runs, leading to a use-after-free or a refcount underflow. For example,
+while running glmark2-es2-drm in the Raspberry Pi 3, the following
+warning appears:
 
-On a panel with below-the-range compensation (BTR), that engages BTR and
-pins the frame time at the BTR mid-point (13.447 ms on a 48-165 Hz
-panel). A panel without BTR (max refresh below twice the min) goes
-through the fixed refresh path instead and locks to its max refresh
-after six frames.
+[  459.078834] ------------[ cut here ]------------
+[  459.078855] refcount_t: underflow; use-after-free.
+[  459.078952] WARNING: lib/refcount.c:96 at refcount_dec_not_one+0xa0/0xa8, CPU#0: swapper/0/0
+<snip>
+[  459.079316] Call trace:
+[  459.079323]  refcount_dec_not_one+0xa0/0xa8 (P)
+[  459.079335]  vc4_bo_dec_usecnt+0x30/0x118 [vc4]
+[  459.079371]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
+[  459.079395]  dma_fence_signal_timestamp_locked+0xb0/0x12c
+[  459.079408]  dma_fence_signal+0x3c/0x6c
+[  459.079416]  vc4_irq_render_job_done+0x24/0xbc [vc4]
+[  459.079440]  vc4_irq+0x120/0x138 [vc4]
 
-It takes a reset on every flip to keep the panel there, and color
-management changes reset the plane. DRM sets color_mgmt_changed whenever
-a color property is given a different blob, even one with the same
-contents, and KWin 6.8.1 with HDR enabled and its color accuracy setting
-at "Prefer efficiency" sets a new GAMMA_LUT blob on every commit
-(current KWin master no longer does). Plane resets for CRTC color
-changes, added by
-commit 7316c4ad2996 ("drm/amd/display: Reset planes for color management
-changes"), and later for plane color properties and colorops, made this
-reachable on every flip.
+This could happen when userspace removes the old FB and closes its GEM
+handle while the flip is still pending.
 
-Copy the flip timing from the old DC plane into the new one when the
-plane stays on the same CRTC. Do it in amdgpu_dm_commit_planes() before
-the preflip, after drm_atomic_helper_wait_for_dependencies() has waited
-for the previous commit, so the copy holds that commit's flip and does
-not race with DC writing it. This covers both the BTR and the fixed
-refresh path. A plane that is newly enabled or moved to another CRTC
-still starts without history.
+Decrement the BO usecnt before releasing the old FB reference. Do this
+by unifying the two fence callbacks and only decrementing the BO usecnt
+in VC4_GEN_4.
 
-Fixes: 180db303ff46 ("drm/amd/display: Add below the range support for FreeSync")
-Reviewed-by: Harry Wentland <harry.wentland@amd.com>
-Signed-off-by: Davey Hughes <davidralphhughes@gmail.com>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4acf82d2a2dcca2d7df8649ecafb3da6c1245003)
 Cc: stable@vger.kernel.org
-[ sashal: adapted to older tree: context differs (missing KUNIT helpers, drm_atomic_state instead of drm_atomic_commit, extra dc_state arg) and the gamma_correction pointer/color_mgmt condition differ. ]
+Fixes: 4d12c36fb73b ("drm/vc4: crtc: Move the BO handling out of common page-flip callback")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-1-d33cbe99ed5d@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Reworked the cleanup to the older tree's structure: uses !vc4->is_vc5 instead of vc4->gen == VC4_GEN_4, and moves the BO usecnt drop into the existing completion helper rather than the fence callbacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 22 +++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ drivers/gpu/drm/vc4/vc4_crtc.c | 39 +++++++++++++++++-----------------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 817cc28ced490..c441a0b17e8cb 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -7888,6 +7888,25 @@ static inline uint32_t get_mem_type(struct drm_framebuffer *fb)
- 	return abo->tbo.resource ? abo->tbo.resource->mem_type : 0;
+diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
+index 7258975331ca7..736c0697e57c6 100644
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -835,6 +835,7 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+ {
+ 	struct drm_crtc *crtc = flip_state->crtc;
+ 	struct drm_device *dev = crtc->dev;
++	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	struct drm_plane *plane = crtc->primary;
+ 
+ 	vc4_plane_async_set_fb(plane, flip_state->fb);
+@@ -849,8 +850,25 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+ 	drm_crtc_vblank_put(crtc);
+ 	drm_framebuffer_put(flip_state->fb);
+ 
+-	if (flip_state->old_fb)
++	if (flip_state->old_fb) {
++		/*
++		 * Decrement the BO usecnt in order to keep the inc/dec
++		 * calls balanced when the planes are updated through
++		 * the async update path.
++		 *
++		 * FIXME: we should move to generic async-page-flip when
++		 * it's available, so that we can get rid of this
++		 * hand-made cleanup_fb() logic.
++		 */
++		if (!vc4->is_vc5) {
++			struct drm_gem_dma_object *dma_bo =
++				drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
++
++			vc4_bo_dec_usecnt(to_vc4_bo(&dma_bo->base));
++		}
++
+ 		drm_framebuffer_put(flip_state->old_fb);
++	}
+ 
+ 	kfree(flip_state);
+ }
+@@ -859,27 +877,8 @@ static void vc4_async_page_flip_seqno_complete(struct vc4_seqno_cb *cb)
+ {
+ 	struct vc4_async_flip_state *flip_state =
+ 		container_of(cb, struct vc4_async_flip_state, cb.seqno);
+-	struct vc4_bo *bo = NULL;
+-
+-	if (flip_state->old_fb) {
+-		struct drm_gem_dma_object *dma_bo =
+-			drm_fb_dma_get_gem_obj(flip_state->old_fb, 0);
+-		bo = to_vc4_bo(&dma_bo->base);
+-	}
+ 
+ 	vc4_async_page_flip_complete(flip_state);
+-
+-	/*
+-	 * Decrement the BO usecnt in order to keep the inc/dec
+-	 * calls balanced when the planes are updated through
+-	 * the async update path.
+-	 *
+-	 * FIXME: we should move to generic async-page-flip when
+-	 * it's available, so that we can get rid of this
+-	 * hand-made cleanup_fb() logic.
+-	 */
+-	if (bo)
+-		vc4_bo_dec_usecnt(bo);
  }
  
-+/*
-+ * FreeSync times each frame from the plane's previous flip, and a plane
-+ * reset gives the new DC plane zeroed flip timing, so copy it over. Do
-+ * this at commit time, not in atomic check: by then the previous commit
-+ * has finished writing it.
-+ */
-+static void
-+dm_plane_inherit_flip_time(struct dc_plane_state *dc_plane_state,
-+			   struct drm_plane_state *old_plane_state,
-+			   struct drm_plane_state *new_plane_state)
-+{
-+	struct dc_plane_state *old_dc_plane_state =
-+		to_dm_plane_state(old_plane_state)->dc_state;
-+
-+	if (old_dc_plane_state && old_dc_plane_state != dc_plane_state &&
-+	    old_plane_state->crtc == new_plane_state->crtc)
-+		dc_plane_state->time = old_dc_plane_state->time;
-+}
-+
- static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
- 				    struct dc_state *dc_state,
- 				    struct drm_device *dev,
-@@ -7964,6 +7983,9 @@ static void amdgpu_dm_commit_planes(struct drm_atomic_state *state,
- 		if (!dc_plane)
- 			continue;
- 
-+		dm_plane_inherit_flip_time(dc_plane, old_plane_state,
-+					   new_plane_state);
-+
- 		bundle->surface_updates[planes_count].surface = dc_plane;
- 		if (new_pcrtc_state->color_mgmt_changed) {
- 			bundle->surface_updates[planes_count].gamma = dc_plane->gamma_correction;
+ static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
 -- 
 2.53.0
 
