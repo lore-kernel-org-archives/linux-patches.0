@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916254;
-	b=ZxaISZxPRmgBLm7Vy5O0U7pq0O3TQZuvIgSNOiB5tBiR1AgVKrRJXet67JzQiqNQdZFY
-	 KaZLjCLTnC8AzsnFNdYuMYsm20ecL0xVX4CC8Dt3eaKowsc5iP5eTCV8YtW704m7kshSG
-	 VWqTR9ylKMQTj2dR8DLpIFVqTvBYZj6PjFwZKDQ+2IIkjsZhg6fvEN9EPMeTjyDuMXqTN
-	 1LGVpzSMSs1Zbf4TrITaN0fmOxM3m57x52K8Z7jWioa54R2cdyVnbwc3h7ngkCCTfXM84
-	 zetBLKC8xZo586XEeU29/65MdmnPiOPNm+5qe1HjuCrR0ckrNHHdJSyVK0Osi0hSCGw==
+	t=1796916257;
+	b=Cbgt1S6WOcIUnWEv5+1D8BQpX07lpVwZekJIewNUqlctZPUiHWTfj2faeuou1S96R0AY
+	 pwnOe9yXkDIMiYRplBAlMnFItwX+o8Squfm7npm/netg6hB8OR0CwNLM73WDSi1ISF1sC
+	 P4NLPGqBxKVQF84OgGH0ecAjPPdFK5pUU83Uy8p0RoOIFASLTuq3viAr6JE1uKhZERYvL
+	 5oPVJDNYjT+Fz6efGROyO3CtJ55UziRTTVoo3LLIeTwNkOXac/pQMKlbZhTToB7kX8mW0
+	 vW/s2hG8oc0HUwKch+8jx/emeClnQfGhg6dQOtCC/ihsLhfxU0yCwhThLdsLTb/cHNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916254;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916257;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=YmlROw04kOzKy2EyPVkBob8szpbQiH/HxWSmCrfAR7k=;
-	b=cD2OQE/C9LjlZPwI6EReKOQwLYOSbchKC/u8ESFW1dHhMoHLOKGzahfeMuyiLO1AG2Ci
-	 JnY4/k0lIMKlRIDwqfST22vmtZ+wv/58IDJvHf7dUhasGz+/ROK7nm++h31Fx6jz8DQLk
-	 0FwyQKq0lhObet+DwfSKjPzto+2sDwLtchLPsHY7UYr49rDqOItArvOEi5E5opulCbgGL
-	 DwAIGkqAttP8nwUxPQi7iUNvgRlXcHg/kgK6Pv4Rk2ghxpzdrTo2+qDpd1WQWF9cp3kRR
-	 QYQHC2erwxFaMbs+7h/fUbVeJ+d4YbnBJlWEkRHpCzIi0x4WzpQxucFNPSoNGCym+LQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=eW43dMeUr4gDZ3ByLdkNFZcH7SjGr9WWs9UV6FqDq54=;
+	b=gl8DJyBfV6wPwOIyklEhfJDBQjHYVlDuRdnOpByjGd8Trr4ZPbDIe7H9yIbahq4C6ozM
+	 ERUo+P/k4kllosWa/BC8tbR8ulE/UssYQwj1vOTIxJoa501MPDK1mrJXfScxhmxs9yRCF
+	 TFTD4eMu6f8NPpbuahpBk1vvAAk0GOPMvzdkyPZ9ISrAz12ZHWNEQpMSEUmp6nNJ3rmsk
+	 WcT/jPx9/OKJVtcpILq0Ak/xL4FBYBMEOIy7hq7HIAae12Uge1Gkz+adKKEMhJVwzXxsc
+	 JknOE7EHf324WUPNObwbfMHgs4xSJRDLblhOWxa1xegfwnqYfP45NWfHJJZPJ+g5mUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKl175CP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bKWF8kZG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1942606A31A;
-	Thu, 10 Dec 2026 15:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5007606A31D;
+	Thu, 10 Dec 2026 15:24:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKl175CP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25DD41F00936;
-	Thu, 10 Dec 2026 15:24:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bKWF8kZG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EED51F00A06;
+	Thu, 10 Dec 2026 15:24:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916254;
-	bh=YmlROw04kOzKy2EyPVkBob8szpbQiH/HxWSmCrfAR7k=;
+	s=korg; t=1796916257;
+	bh=eW43dMeUr4gDZ3ByLdkNFZcH7SjGr9WWs9UV6FqDq54=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qKl175CPeWf0FnGhKKH7zu1kVOIg7qVYr6o1mH03Aw3FBZK61nEUVasaJsd+UcDrN
-	 ySdbUPDRjHnMl51quNvBCoH3OTWZRz1X1025k+InwgMMeNHW16K9zsHjCoC18aztlG
-	 pgIAhapHaztR+FRtGoPRO4D4ed9lTrXXugpK58g4=
+	b=bKWF8kZGQVxgixLFcUL06DRZHVJPggqjJN9lZO0w4lYximaUnd03JV5nxhEi+PnIK
+	 1jDUO9DkLpwLdn9JNKID+ydLd1n0+Pf21HFNxh3NKe7A2PAf59VFMqIgcrb/htzf5l
+	 58Vtu3ZskQ3I/tnhXkpWWB1Av+W47u/+4glp7ZdA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hannes Reinecke <hare@suse.de>,
-	Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 274/502] nvmet-auth: keep the old keys if the new ones fail
-Date: Thu, 10 Dec 2026 14:37:02 +0100
-Message-ID: <20261210134030.454210511@linuxfoundation.org>
+Subject: [PATCH 6.6 275/502] ASoC: rockchip_i2s: select REGMAP_MMIO
+Date: Thu, 10 Dec 2026 14:37:03 +0100
+Message-ID: <20261210134030.480157852@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,140 +62,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Jude Gyimah <jude.gyimah87@gmail.com>
 
-[ Upstream commit 41ad4af45ac90259c652135b24539a08a92a7491 ]
+[ Upstream commit 1c57404bf9bad3e05d5686d91c208bf4e2b733d8 ]
 
-AUTH_Negotiate on the admin queue has nvmet_setup_auth() reload the
-host's keys, and it frees the old host key first. If decoding the new
-secret fails, or an allocation does, the controller is left without a
-host key, which means no authentication at all: nvmet_check_auth_status()
-passes everything and I/O queue Connects no longer ask for it. configfs
-accepts any string starting with "DHHC-1:" and a digit, so one typo
-while changing a secret opens the namespaces to any connected admin
-queue.
+rockchip_i2s calls __devm_regmap_init_mmio_clk, which
+drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
 
-Decode the new keys first and only then replace the old ones.
+  rockchip_i2s.c:(.text+0x418): undefined reference to
+    `__devm_regmap_init_mmio_clk'
 
-Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
-Cc: Hannes Reinecke <hare@suse.de>
-Cc: Christoph Hellwig <hch@lst.de>
-Cc: Sagi Grimberg <sagi@grimberg.me>
-Cc: Chaitanya Kulkarni <kch@nvidia.com>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Replaced the fixed 10-byte offset with the separate prefix lengths recorded for the host and controller secrets. ]
+The driver can be built into vmlinux while REGMAP_MMIO is a module, in
+which case the symbol is not there at link time.
+
+Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
+only ever enabled by a select, so a depends on would leave
+SND_SOC_ROCKCHIP_I2S unselectable.
+
+Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_I2S=y and
+CONFIG_REGMAP_MMIO=m.
+
+Found with kreach, a static check that compares what Kconfig allows
+against the symbols the compiled objects actually reference.
+
+Fixes: 4495c89fcf26 ("ASoC: add driver for Rockchip RK3xxx I2S controller")
+Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
+Link: https://patch.msgid.link/20261103132537.3717496-2-jude.gyimah87@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Placed select REGMAP_MMIO immediately below the I2S driver’s existing depends on HAVE_CLK && SND_SOC_ROCKCHIP line. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/auth.c | 73 ++++++++++++++++----------------------
- 1 file changed, 30 insertions(+), 43 deletions(-)
+ sound/soc/rockchip/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index 87dbbdee7f054..f7fcd5177ed9f 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -136,6 +136,7 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
- 	int ret = 0;
- 	struct nvmet_host_link *p;
- 	struct nvmet_host *host = NULL;
-+	struct nvme_dhchap_key *host_key, *ctrl_key = NULL;
- 
- 	down_read(&nvmet_config_sem);
- 	if (nvmet_is_disc_subsys(ctrl->subsys))
-@@ -169,55 +170,41 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
- 		goto out_unlock;
- 	}
- 
--	if (host->dhchap_hash_id == ctrl->shash_id) {
--		pr_debug("Re-use existing hash ID %d\n",
--			 ctrl->shash_id);
--	} else {
--		ctrl->shash_id = host->dhchap_hash_id;
--	}
--
--	/* Skip the 'DHHC-1:XX:' prefix */
--	nvme_auth_free_key(ctrl->host_key);
--	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret +
--					       host->dhchap_key_offset,
--					       host->dhchap_key_hash);
--	if (IS_ERR(ctrl->host_key)) {
-+	/*
-+	 * Skip the 'DHHC-1:XX:' prefix. Keep the old keys until the new ones
-+	 * are there: a controller without a host key needs no authentication.
-+	 */
-+	host_key = nvme_auth_extract_key(host->dhchap_secret +
-+					 host->dhchap_key_offset,
-+					 host->dhchap_key_hash);
-+	if (IS_ERR(host_key)) {
- 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
--		ctrl->host_key = NULL;
--		goto out_free_hash;
-+		goto out_unlock;
- 	}
-+	if (host->dhchap_ctrl_secret) {
-+		ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
-+						 host->dhchap_ctrl_key_offset,
-+						 host->dhchap_ctrl_key_hash);
-+		if (IS_ERR(ctrl_key)) {
-+			nvme_auth_free_key(host_key);
-+			ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
-+			goto out_unlock;
-+		}
-+	}
-+	nvme_auth_free_key(ctrl->host_key);
-+	ctrl->host_key = host_key;
-+	nvme_auth_free_key(ctrl->ctrl_key);
-+	ctrl->ctrl_key = ctrl_key;
-+	ctrl->shash_id = host->dhchap_hash_id;
- 	pr_debug("%s: using hash %s key %*ph\n", __func__,
- 		 ctrl->host_key->hash > 0 ?
- 		 nvme_auth_hmac_name(ctrl->host_key->hash) : "none",
- 		 (int)ctrl->host_key->len, ctrl->host_key->key);
--
--	nvme_auth_free_key(ctrl->ctrl_key);
--	if (!host->dhchap_ctrl_secret) {
--		ctrl->ctrl_key = NULL;
--		goto out_unlock;
--	}
--
--	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
--					       host->dhchap_ctrl_key_offset,
--					       host->dhchap_ctrl_key_hash);
--	if (IS_ERR(ctrl->ctrl_key)) {
--		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
--		ctrl->ctrl_key = NULL;
--		goto out_free_hash;
--	}
--	pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
--		 ctrl->ctrl_key->hash > 0 ?
--		 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
--		 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
--
--out_free_hash:
--	if (ret) {
--		if (ctrl->host_key) {
--			nvme_auth_free_key(ctrl->host_key);
--			ctrl->host_key = NULL;
--		}
--		ctrl->shash_id = 0;
--	}
-+	if (ctrl->ctrl_key)
-+		pr_debug("%s: using ctrl hash %s key %*ph\n", __func__,
-+			 ctrl->ctrl_key->hash > 0 ?
-+			 nvme_auth_hmac_name(ctrl->ctrl_key->hash) : "none",
-+			 (int)ctrl->ctrl_key->len, ctrl->ctrl_key->key);
- out_unlock:
- 	up_read(&nvmet_config_sem);
- 
+diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
+index f98a2fa85edd6..02177b893ad56 100644
+--- a/sound/soc/rockchip/Kconfig
++++ b/sound/soc/rockchip/Kconfig
+@@ -10,6 +10,7 @@ config SND_SOC_ROCKCHIP
+ config SND_SOC_ROCKCHIP_I2S
+ 	tristate "Rockchip I2S Device Driver"
+ 	depends on HAVE_CLK && SND_SOC_ROCKCHIP
++	select REGMAP_MMIO
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	help
+ 	  Say Y or M if you want to add support for I2S driver for
 -- 
 2.53.0
 
