@@ -1,52 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915500;
-	b=mrVilNI4OzbPL2DQ3HsDNkW9RaYPFFW7RvlepxrNTg+iQCZKmOfInXsU9A49h4kYOTRp
-	 IBMMCbdfwrmA21YsG87XUZivLeBXDStyCIRhgQa5COCBPxJFq+hj46dodup2Tr3OIQ6gA
-	 CmXd0Cyx0xXBB+IQZBrow4MSUCUS6VCI1tKuqVEBEexAs9WBDyJUbn0OVdKOyXDSZ87Wk
-	 1td7eWOvXUf5vBw8Fz7ItqdmczPdD3tCWZw9ZXlfghq9vi7o7FBTvZ/PsFwSPTuAjppFH
-	 lVX+KEL7qYXoYauIz/xDTxzysNt9c1//ZdLaLAnlNQKQ4WYHfEuHdlYqP4gc+Db23aw==
+	t=1796915503;
+	b=qPSYLfv5LarR7qSqNEkyvswraQA8c1R+t+k8J0NCUDg5PmoxEvcHjobINWkQatq3Ie5l
+	 Wfkn9XxBliRjiCGtvQSUdbQ6n6YzXLnnPnMX2IoF4NPEV15QAo2kZ349Ng+h9B+1O0rOR
+	 lweTK5AoGBRpaJlWDNfilJQPrm/DRkqJlR7zVjhIzheCR986QZQLTaFtWEgDwlamXG6my
+	 qMZeFm2jIr37zwCyl6bfIOkPAFI8XB+TH5D/ayho2WrttYDZ5dj8lfByg/GzW9krsLLZh
+	 kiUeuGJhQ44BH10/kWMwiN41CL2dwI/EVuzRghKdscMVC/oOfABvX5CgLJJnKQAkjZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915503;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YhJD1plijN2l6NszWbkWXj/j2SQYFvOGlb7cdhfhZR0=;
-	b=i6UP0zC70Gh+7UoOSmGLbJRn9Oebv8yD+lsaqkybbyJMRCdrS0vT9O6AYwbYC2Gw7IEE
-	 NV/qneJX+QFixKoarRRsQfDeZf05UwlJJwhBo2CCn/gBdVOw03ugfY6txcukfM/V+UxoY
-	 If2UyCoQnSvLrHKQ/4uK8b7t1iB/OtzlTziKyLUX/UN+DZwm72XmS1CraE7igBKPEHL61
-	 GeEyQ2LbGarMaXoralwttIijb4c35WGY+Iza4FWIs/tcWj3Kg0M95Lt3WOCZLH5FVSc24
-	 J0MqjTXvtc5+FR4MIoVSbpyHuyuwiiUKSGwj1UNVl5leSl7U4K//YDy18NDmaiDHGkA==
+	bh=sq8rIQWjGJ9Lw8EIwCLdIXm1tYpH7MinuuWee8oqFD4=;
+	b=g5sTRkm8UYw7iC0PGabgWQ8Yk2I0lrxJSWIpBgGS69SgxFrarXaY0aNybgFHrihQeOw1
+	 JQjO6a9n/YAkJyNgC8j0j76KtWUkqS95rsq8rVl+o0o5Lszwg65vr3bSFgw7U/eVupT1y
+	 6kABSBdwJ9Al3qR3nuvMG87jN4ASbGXd1qJvzJsbYm9uSof5uyuJp+/E+/0N6vyHKhr3p
+	 XeRh8lICNjyIbgg+MTlNhHkAStDYlZsiQFglvHxEpQPOr8hPcH7uXDwN6WBr6u9NRNXw9
+	 HEAEeSo+to9xLnnT4hVU5RPFPVu6K1WYiS0yisnSy/OTDBjbkVMYLMScTOFq7jFYR4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NKgSMnuH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wEFE4xl/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4B7606A31A;
-	Thu, 10 Dec 2026 15:11:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3387606A325;
+	Thu, 10 Dec 2026 15:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NKgSMnuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 882411F0092B;
-	Thu, 10 Dec 2026 15:11:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wEFE4xl/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3775C1F0092B;
+	Thu, 10 Dec 2026 15:11:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915500;
-	bh=YhJD1plijN2l6NszWbkWXj/j2SQYFvOGlb7cdhfhZR0=;
+	s=korg; t=1796915502;
+	bh=sq8rIQWjGJ9Lw8EIwCLdIXm1tYpH7MinuuWee8oqFD4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NKgSMnuHtvJybTvZLYh31Co+E0T8QB8U+2SfG+RowHv29HIlzwoXq6U5XRJ9mRBvZ
-	 gETZrzGmIg1Plw4QA66xRToX0TvuM4fCd6WB5OLsra4KxLjvVOois9pY+KLvDjCBB9
-	 cfUgM9tWp2eXaYDFI1EA4ZH225NTwD29UIVOVzIU=
+	b=wEFE4xl/pR+mg9wmDH/aSNuaBhWW+AiXqh3rpl/6l5qcpJ3JC1iNU582hDyLFTQJy
+	 HhWkTrfDRBP+Ll1lGS+fvO3XQdwyoNDMMdD1M27T/d6XlNmZZEHN3MfqQ3ImuEYUev
+	 LyhyhT4y/59geRi3UaRvfRQQ03Sp7HPV+mzACM3M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Noah Weinberger <NoahWeinberger2003@proton.me>,
+	Tal Zussman <tz2294@columbia.edu>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Peter Xu <peterx@redhat.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 054/502] KVM: arm64: vgic: Linearise AP list pruning process
-Date: Thu, 10 Dec 2026 14:33:22 +0100
-Message-ID: <20261210134024.590996134@linuxfoundation.org>
+Subject: [PATCH 6.6 055/502] mm/vma: undo userfaultfd unmap preparation when unmapping fails
+Date: Thu, 10 Dec 2026 14:33:23 +0100
+Message-ID: <20261210134024.618577416@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,234 +77,171 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Zyngier <maz@kernel.org>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-commit 504fa43c028d491fd772eb9c264d56bd68a75460 upstream.
+[ Upstream commit f987d9f38a46216d45326b7a61c619c574b45837 ]
 
-The algorithm used to prune IRQs sitting in the AP list has a quadratic
-complexity, as any concurrent change in the list results in a restart of
-the processing. The locking is also rather complicated, as we have to
-take the locks for both source and target vcpus, plus the per-irq lock.
+vms_gather_munmap_vmas() collects VMAs to unmap and calls
+userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
+to the userfaultfd context, raises ctx->mmap_changing and queues an
+UFFD_EVENT_UNMAP on the caller's list.
 
-While this has served us well so far, people are finding new and amusing
-ways to abuse the locking and perform a DoS on the host. Not fun.
+If gathering fails half way, e.g. because one of the VMAs is sealed, or
+the operation fails after the VMAs were gathered, the original mappings
+stay intact but the queued events remain on the list.
 
-Instead, switch to a linear approach where potentially moved IRQs are
-taken off the AP list and then dispatched onto their new targets. This
-simplifies the locking (only one vcpu lock at any given time), and only
-the interrupts that have been changed during that process are evaluated
-again. This allows the pruning process to converge much quicker.
+Depending on the caller they are either delivered although nothing was
+unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
+(brk()). In the latter case the userfaultfd context and the mm_struct it
+pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
+UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
+-EAGAIN forever.
 
-[maz: locking/freeing adapted to the older code base]
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Reviewed-by: Oliver Upton <oupton@kernel.org>
-Cc: stable@vger.kernel.org
+With mseal() this is trivially triggered by an unprivileged process.
+
+Collect the events in do_vmi_align_munmap() on a local list and splice
+it to the caller's list only when the unmap completes, because mremap()
+may already have events for earlier unmaps on that list.
+
+Drop the pending events with a new userfaultfd_unmap_abort() helper when
+do_vmi_align_munmap() or __mmap_setup() fail.
+
+Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
+Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: <stable@vger.kernel.org>
+[ sashal: Moved the fix from mm/vma.c into do_vmi_align_munmap() in mm/mmap.c and fs/userfaultfd.c, using a local event list, and dropped the __mmap_setup() hunk, which has no counterpart here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kvm/vgic/vgic.c | 156 +++++++++++++++++++------------------
- 1 file changed, 80 insertions(+), 76 deletions(-)
+ fs/userfaultfd.c              | 19 +++++++++++++++++++
+ include/linux/userfaultfd_k.h |  5 +++++
+ mm/mmap.c                     | 17 +++++++++++++++--
+ 3 files changed, 39 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index 9a6e2eab84278..79348032054f2 100644
---- a/arch/arm64/kvm/vgic/vgic.c
-+++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -625,6 +625,26 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- 	return ret;
+diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
+index 460eb3017b23c..9a6ffd6df7a21 100644
+--- a/fs/userfaultfd.c
++++ b/fs/userfaultfd.c
+@@ -904,6 +904,25 @@ void userfaultfd_unmap_complete(struct mm_struct *mm, struct list_head *uf)
+ 	}
  }
  
-+/*
-+ * This helper checks the target *and* does the laundry, nuking the irq off
-+ * the ap_list when necessary, and doing the refcount drop on LPIs. -ENOENT
-+ * is returned when LPI release is warranted.
-+ */
-+static struct kvm_vcpu *vgic_predict_target(struct kvm *kvm, struct vgic_irq *irq)
++void userfaultfd_unmap_abort(struct list_head *uf)
 +{
-+	struct kvm_vcpu *target;
++	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
 +
-+	lockdep_assert_held(&irq->irq_lock);
++	if (!uf)
++		return;
 +
-+	target = vgic_target_oracle(irq);
-+	if (!target) {
-+		list_del(&irq->ap_list);
-+		irq->vcpu = NULL;
++	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
++		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
++
++		atomic_dec(&ctx->mmap_changing);
++		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
++		userfaultfd_ctx_put(ctx);
++
++		list_del(&unmap_ctx->list);
++		kfree(unmap_ctx);
 +	}
-+
-+	return target;
 +}
 +
- /**
-  * vgic_prune_ap_list - Remove non-relevant interrupts from the list
-  *
-@@ -636,109 +656,93 @@ int kvm_vgic_set_owner(struct kvm_vcpu *vcpu, unsigned int intid, void *owner)
- static void vgic_prune_ap_list(struct kvm_vcpu *vcpu)
+ static int userfaultfd_release(struct inode *inode, struct file *file)
  {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
-+	DECLARE_BITMAP(pend_map, VGIC_V3_MAX_CPUS) = {};
-+	DECLARE_BITMAP(kick_map, VGIC_V3_MAX_CPUS) = {};
-+	struct kvm_vcpu *irq_target;
- 	struct vgic_irq *irq, *tmp;
-+	LIST_HEAD(culling_list);
-+	int i;
+ 	struct userfaultfd_ctx *ctx = file->private_data;
+diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
+index f6c2daa878b50..b008d9d7c688f 100644
+--- a/include/linux/userfaultfd_k.h
++++ b/include/linux/userfaultfd_k.h
+@@ -174,6 +174,7 @@ extern int userfaultfd_unmap_prep(struct vm_area_struct *vma,
+ 		unsigned long start, unsigned long end, struct list_head *uf);
+ extern void userfaultfd_unmap_complete(struct mm_struct *mm,
+ 				       struct list_head *uf);
++void userfaultfd_unmap_abort(struct list_head *uf);
+ extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
  
- 	DEBUG_SPINLOCK_BUG_ON(!irqs_disabled());
- 
--retry:
- 	raw_spin_lock(&vgic_cpu->ap_list_lock);
- 
- 	list_for_each_entry_safe(irq, tmp, &vgic_cpu->ap_list_head, ap_list) {
--		struct kvm_vcpu *target_vcpu, *vcpuA, *vcpuB;
--		bool target_vcpu_needs_kick = false;
--
- 		raw_spin_lock(&irq->irq_lock);
--
- 		BUG_ON(vcpu != irq->vcpu);
- 
--		target_vcpu = vgic_target_oracle(irq);
--
--		if (!target_vcpu) {
--			/*
--			 * We don't need to process this interrupt any
--			 * further, move it off the list.
--			 */
--			list_del(&irq->ap_list);
--			irq->vcpu = NULL;
--			raw_spin_unlock(&irq->irq_lock);
--
--			/*
--			 * This vgic_put_irq call matches the
--			 * vgic_get_irq_kref in vgic_queue_irq_unlock,
--			 * where we added the LPI to the ap_list. As
--			 * we remove the irq from the list, we drop
--			 * also drop the refcount.
--			 */
--			vgic_put_irq(vcpu->kvm, irq);
--			continue;
--		}
--
--		if (target_vcpu == vcpu) {
--			/* We're on the right CPU */
-+		/*
-+		 * We skip the processing of an irq in a few cases:
-+		 * - the irq is on the correct target: nothing to do.
-+		 * - the target is NULL: vgic_predict_target() will have
-+		 *   culled the irq from the ap_list.
-+		 * - we get an error back: the LPI has been deleted.
-+		 */
-+		irq_target = vgic_predict_target(vcpu->kvm, irq);
-+		if (irq_target == vcpu || IS_ERR_OR_NULL(irq_target)) {
- 			raw_spin_unlock(&irq->irq_lock);
-+			if (!irq_target)
-+				vgic_put_irq(vcpu->kvm, irq);
- 			continue;
- 		}
- 
- 		/*
--		 * This interrupt looks like it has to be migrated,
--		 * make sure it is kept alive while locks are dropped.
-+		 * Snapshot the vcpus to visit (more may be added later),
-+		 * and move the IRQ onto the culling list.
- 		 */
--		vgic_get_irq_kref(irq);
--
-+		__set_bit(irq_target->vcpu_id, pend_map);
-+		list_move_tail(&irq->ap_list, &culling_list);
- 		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vgic_cpu->ap_list_lock);
--
--		/*
--		 * Ensure locking order by always locking the smallest
--		 * ID first.
--		 */
--		if (vcpu->vcpu_id < target_vcpu->vcpu_id) {
--			vcpuA = vcpu;
--			vcpuB = target_vcpu;
--		} else {
--			vcpuA = target_vcpu;
--			vcpuB = vcpu;
--		}
-+	}
- 
--		raw_spin_lock(&vcpuA->arch.vgic_cpu.ap_list_lock);
--		raw_spin_lock_nested(&vcpuB->arch.vgic_cpu.ap_list_lock,
--				      SINGLE_DEPTH_NESTING);
--		raw_spin_lock(&irq->irq_lock);
-+	raw_spin_unlock(&vgic_cpu->ap_list_lock);
- 
--		/*
--		 * If the interrupt is still ours and its affinity has
--		 * been preserved, move it around. Otherwise, it means
--		 * things have changed while the interrupt was unlocked
--		 * (it may even have been taken off the list with its
--		 * affinity left untouched), and we need to replay this.
--		 *
--		 * In all cases, we cannot trust the list not to have
--		 * changed, so we restart from the beginning.
--		 */
--		if (irq->vcpu == vcpu && target_vcpu == vgic_target_oracle(irq)) {
--			struct vgic_cpu *new_cpu = &target_vcpu->arch.vgic_cpu;
-+retry:
-+	BUG_ON(bitmap_empty(pend_map, VGIC_V3_MAX_CPUS) != list_empty(&culling_list));
- 
--			list_del(&irq->ap_list);
--			irq->vcpu = target_vcpu;
--			list_add_tail(&irq->ap_list, &new_cpu->ap_list_head);
--			target_vcpu_needs_kick = true;
--		}
-+	for_each_set_bit(i, pend_map, VGIC_V3_MAX_CPUS) {
-+		struct kvm_vcpu *target = kvm_get_vcpu_by_id(vcpu->kvm, i);
- 
--		raw_spin_unlock(&irq->irq_lock);
--		raw_spin_unlock(&vcpuB->arch.vgic_cpu.ap_list_lock);
--		raw_spin_unlock(&vcpuA->arch.vgic_cpu.ap_list_lock);
-+		guard(raw_spinlock)(&target->arch.vgic_cpu.ap_list_lock);
- 
--		vgic_put_irq(vcpu->kvm, irq);
-+		list_for_each_entry_safe(irq, tmp, &culling_list, ap_list) {
-+			raw_spin_lock(&irq->irq_lock);
- 
--		if (target_vcpu_needs_kick) {
--			kvm_make_request(KVM_REQ_IRQ_PENDING, target_vcpu);
--			kvm_vcpu_kick(target_vcpu);
-+			/*
-+			 * Check again, now that we hold all the locks.  If
-+			 * the irq has been moved again, leave it for later.
-+			 */
-+			irq_target = vgic_predict_target(vcpu->kvm, irq);
-+			if (IS_ERR_OR_NULL(irq_target)) {
-+				raw_spin_unlock(&irq->irq_lock);
-+				vgic_put_irq(vcpu->kvm, irq);
-+				continue;
-+			}
-+			/* Catch a potential affinity change */
-+			if (irq_target != target) {
-+				raw_spin_unlock(&irq->irq_lock);
-+				__set_bit(irq_target->vcpu_id, pend_map);
-+				continue;
-+			}
-+
-+			irq->vcpu = target;
-+			list_move_tail(&irq->ap_list, &target->arch.vgic_cpu.ap_list_head);
-+			__set_bit(target->vcpu_id, kick_map);
-+			raw_spin_unlock(&irq->irq_lock);
- 		}
- 
--		goto retry;
-+		__clear_bit(i, pend_map);
- 	}
- 
--	raw_spin_unlock(&vgic_cpu->ap_list_lock);
-+	/* Leftovers? Same player shoot again! */
-+	if (unlikely(!list_empty(&culling_list)))
-+		goto retry;
-+
-+	for_each_set_bit(i, kick_map, VGIC_V3_MAX_CPUS) {
-+		irq_target = kvm_get_vcpu_by_id(vcpu->kvm, i);
-+		kvm_make_request(KVM_REQ_IRQ_PENDING, irq_target);
-+		kvm_vcpu_kick(irq_target);
-+	}
+ #else /* CONFIG_USERFAULTFD */
+@@ -265,6 +266,10 @@ static inline void userfaultfd_unmap_complete(struct mm_struct *mm,
+ {
  }
  
- static inline void vgic_fold_lr_state(struct kvm_vcpu *vcpu)
++static inline void userfaultfd_unmap_abort(struct list_head *uf)
++{
++}
++
+ static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
+ {
+ 	return false;
+diff --git a/mm/mmap.c b/mm/mmap.c
+index c50f16c85419f..1ff02c95d48a0 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -2500,10 +2500,20 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	int count = 0;
+ 	int error = -ENOMEM;
+ 	unsigned long locked_vm = 0;
++	struct list_head *uf_unmaps;
++	LIST_HEAD(uf_new_unmaps);
+ 	MA_STATE(mas_detach, &mt_detach, 0, 0);
+ 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
+ 	mt_on_stack(mt_detach);
+ 
++	/*
++	 * @uf may already hold events of earlier successful unmaps, e.g. in
++	 * mremap().
++	 * Collect new events on a separate list so they can be dropped if this
++	 * unmap fails, and splice them into @uf on success.
++	 */
++	uf_unmaps = uf ? &uf_new_unmaps : NULL;
++
+ 	/*
+ 	 * If we need to split any vma, do it now to save pain later.
+ 	 *
+@@ -2550,7 +2560,7 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 			locked_vm += vma_pages(next);
+ 
+ 		count++;
+-		if (unlikely(uf)) {
++		if (unlikely(uf_unmaps)) {
+ 			/*
+ 			 * If userfaultfd_unmap_prep returns an error the vmas
+ 			 * will remain split, but userland will get a
+@@ -2560,7 +2570,7 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 			 * split, despite we could. This is unlikely enough
+ 			 * failure that it's not worth optimizing it for.
+ 			 */
+-			error = userfaultfd_unmap_prep(next, start, end, uf);
++			error = userfaultfd_unmap_prep(next, start, end, uf_unmaps);
+ 
+ 			if (error)
+ 				goto userfaultfd_error;
+@@ -2599,6 +2609,8 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 		goto clear_tree_failed;
+ 
+ 	/* Point of no return */
++	if (uf)
++		list_splice_tail(&uf_new_unmaps, uf);
+ 	mm->locked_vm -= locked_vm;
+ 	mm->map_count -= count;
+ 	if (unlock)
+@@ -2637,6 +2649,7 @@ do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	__mt_destroy(&mt_detach);
+ start_split_failed:
+ map_count_exceeded:
++	userfaultfd_unmap_abort(&uf_new_unmaps);
+ 	validate_mm(mm);
+ 	return error;
+ }
 -- 
 2.53.0
 
