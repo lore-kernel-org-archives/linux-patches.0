@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911661;
-	b=PEIhd5KHac6a2btRbPIY9DNNWqserZXnOJYOlBILqSiOYPSkJzxLgfO57i03bCfHogIa
-	 DnQjgpVMEW2tb+l/xBrhdeoApyTQs5AX15Ngh5iJHcbKfQTUs+Cf3lWBiePzH7+5Y3DPw
-	 DNcahGsNqvqTmsWJPOulBRX7Fft5JkYV8R+acf/tLwmmWEs75QGMXLO+v7eAh8PEwGBGL
-	 FCAvsMTbl5W4G9w+BeVN3DJY7w2NaNPqbw6PyGdltkPnXD+NVyyZjqwUWMTaQEoitrgtg
-	 8pA2Oy8041JZobZ+LjJKT6T8cFbFVasfYaKOzohMu5lDJke544FbjfsNBiQMmxBG9Sw==
+	t=1796911663;
+	b=ysE3jOHktiqvQYcIwU4MSTg6r9dF1Z/E9oP53oppeCfZpA0eTp4v1uXkQADrdWH3rKGJ
+	 A+ht6y2ekeR1R0d4llMn80GtoNwFzDRRnK+umVqhPvsKqoNdAdlQIVIlrwG+S6Cd7Ydpy
+	 /tF5D+Dy0zZFf5rG3gaPTvedj4FhRNvE8kqcSzkkskAycrIpESJ8bRlTMEgVs+LabTyne
+	 /ObzolQWX6ILuxLlezfbdqHLnrbNqdjKtZvkj0FxPaB8asMFxTNvfFcwOjd3IMiGlt7vc
+	 cnVc9dXx6D8B9xMISvMPsVQft0ZQHeCJHZdKTFVD2x5EyLe2xTrWjZI3vfgqziGJJPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911663;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g32llZHIy9EtOHI6qiXpdT8pcGbPBGZUJcWWoMtOMRQ=;
-	b=rTJoSWuDM14BuGpr7LMHPMhXCpktJU46XffF4yVG60Le6IFlqAAZutYsvC76QvA5+gbj
-	 xU1OyVUnl0n57nk4VlDHYJH6njZzyAoZt09VfcnWP85wD64PYYBzNk895A1XZob8sp1SI
-	 Nss5uQIwFDF8dey3yqBHPaYvOEaZ3V+AFyB+4R02CB8+1QfuRwahs2cNupWbv9akUDwsi
-	 RgOCnVBOxtt8WU7jecppwAtujP+fzBi3/6fsIuxdX98IRA0CzHlTtxuMvJMcGT9AaAHX6
-	 tbdH29OxOnxlGxrHRx4lBEFl3EAxbrtQP3MMzQVwYbre0PO3fWVVrs/mFHJInG54QhA==
+	bh=yi0zjHtaksNFDwVnHfxb7iaLnv+4jfDlSt+9NPM+qtc=;
+	b=UPYKjmqSbXnnD+H/3fqBvePORYzr13OVZqnHs3waN9YUYkVzRRLwLeR3EjnEz8hiPgEr
+	 J0//MXF0XmW4qpLPoI3NwnVw0GoZGutbfRYbue1h3qARcpJB7EGFqOegfWfrASIm28OAY
+	 6YiArfAI9GiDOi2Ygi5wR8Mhnp/QEEXxYCC+AnHLGb6zwjMBMIZdEc0GgCCBcja37rKo5
+	 e4s14zRg1VUAf9W5c0jlFQFPmrtPj6TIIV6ex1mNlV73UeuYZ72sGuqTFHYhmYX+46vfY
+	 1OGbf1M+KxVqzzj6JHlYyjYaUKHq5TEhRgdsPPCqZADRatFQT8Vmoc3q5CapZUW7Cgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PeRDfHfM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xz1ILes1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AE5606A329;
-	Thu, 10 Dec 2026 14:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC285606A31D;
+	Thu, 10 Dec 2026 14:07:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PeRDfHfM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FCC01F00A06;
-	Thu, 10 Dec 2026 14:07:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xz1ILes1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5E01F00A04;
+	Thu, 10 Dec 2026 14:07:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911660;
-	bh=g32llZHIy9EtOHI6qiXpdT8pcGbPBGZUJcWWoMtOMRQ=;
+	s=korg; t=1796911663;
+	bh=yi0zjHtaksNFDwVnHfxb7iaLnv+4jfDlSt+9NPM+qtc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PeRDfHfMXRsYDlCWwkqtG5ehnOoqKxTnhXLMyIlcMHMRTXc0TkgRHzY8BtLJOPz0X
-	 JrIuOxIKRUCRWujIFIiFrKNNIjCL017vZrsef83VbQ7azGWyrjvrPOyKuHnozw5AYb
-	 Or0CAT9xtd+AKY19QyG173tqs+Zkn+WKWWiQXh+A=
+	b=Xz1ILes1jlP0xRMoMrLgqJG7P0Qne4hRwf+T/strPsQHlM5p6ulJ+S7sDioPsZY/R
+	 pt3A+6+f+ghXwJQh/3S2cTd8AI/0wb+eKPnO0rLsCI3fzXTFfDRihSFYnfMbYi4k7Y
+	 oCCaQhKuFyd43X+2oW3pT+quIJe2Eg0y+wcek9mY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+b0e3b77ffaa8a4067ce5@syzkaller.appspotmail.com,
+	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 038/588] io_uring/tctx: add separate lock for list of tctxs in ctx
-Date: Thu, 10 Dec 2026 14:31:50 +0100
-Message-ID: <20261210134032.994596060@linuxfoundation.org>
+Subject: [PATCH 6.18 039/588] io_uring: free the task context after a grace period
+Date: Thu, 10 Dec 2026 14:31:51 +0100
+Message-ID: <20261210134033.022137136@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,314 +68,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jens Axboe <axboe@kernel.dk>
+From: Chris Mason <mason@kernel.org>
 
-Commit 5623eb1ed035f01dfa620366a82b667545b10c82 upstream.
+Commit 9f5315d3f4368590c9fe06d4313b7247470bcf15 upstream.
 
-ctx->tcxt_list holds the tasks using this ring, and it's currently
-protected by the normal ctx->uring_lock. However, this can cause a
-circular locking issue, as reported by syzbot, where cancelations off
-exec end up needing to remove an entry from this list:
+A task other than the owner can free a request, io_ring_exit_work()
+running the local task_work of a DEFER_TASKRUN ring for example, or
+io_do_iopoll() reaping completions. io_put_task() then takes the else
+branch:
 
-======================================================
-WARNING: possible circular locking dependency detected
-syzkaller #0 Tainted: G             L
-------------------------------------------------------
-syz.0.9999/12287 is trying to acquire lock:
-ffff88805851c0a8 (&ctx->uring_lock){+.+.}-{4:4}, at: io_uring_del_tctx_node+0xf0/0x2c0 io_uring/tctx.c:179
+    percpu_counter_sub(&tctx->inflight, 1);
+    if (unlikely(atomic_read(&tctx->in_cancel)))
+            wake_up(&tctx->wait);
+    put_task_struct(tctx->task);
 
-but task is already holding lock:
-ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: prepare_bprm_creds fs/exec.c:1360 [inline]
-ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb9/0x1400 fs/exec.c:1733
+The first line is what lets the owner leave io_uring_cancel_generic(),
+and on exec it frees the tctx right after. Nothing holds that off for
+the remaining three lines, the task reference only covers a tctx freed
+along with the task_struct. It used to work out because
+io_uring_del_tctx_node() took the uring_lock that the freeing side holds
+across io_put_task(), until that moved to tctx_lock.
 
-which lock already depends on the new lock.
+Free the tctx with kfree_rcu(), and enter an RCU read section in
+io_put_task() before the count is dropped.
 
-the existing dependency chain (in reverse order) is:
-
--> #2 (&sig->cred_guard_mutex){+.+.}-{4:4}:
-       __mutex_lock_common kernel/locking/mutex.c:614 [inline]
-       __mutex_lock+0x187/0x1350 kernel/locking/mutex.c:776
-       proc_pid_attr_write+0x547/0x630 fs/proc/base.c:2837
-       vfs_write+0x27e/0xb30 fs/read_write.c:684
-       ksys_write+0x145/0x250 fs/read_write.c:738
-       do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
-       do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #1 (sb_writers#3){.+.+}-{0:0}:
-       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
-       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
-       __sb_start_write include/linux/fs/super.h:19 [inline]
-       sb_start_write+0x4d/0x1c0 include/linux/fs/super.h:125
-       mnt_want_write+0x41/0x90 fs/namespace.c:499
-       open_last_lookups fs/namei.c:4529 [inline]
-       path_openat+0xadd/0x3dd0 fs/namei.c:4784
-       do_filp_open+0x1fa/0x410 fs/namei.c:4814
-       io_openat2+0x3e0/0x5c0 io_uring/openclose.c:143
-       __io_issue_sqe+0x181/0x4b0 io_uring/io_uring.c:1792
-       io_issue_sqe+0x165/0x1060 io_uring/io_uring.c:1815
-       io_queue_sqe io_uring/io_uring.c:2042 [inline]
-       io_submit_sqe io_uring/io_uring.c:2320 [inline]
-       io_submit_sqes+0xbf4/0x2140 io_uring/io_uring.c:2434
-       __do_sys_io_uring_enter io_uring/io_uring.c:3280 [inline]
-       __se_sys_io_uring_enter+0x2e0/0x2b60 io_uring/io_uring.c:3219
-       do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
-       do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
--> #0 (&ctx->uring_lock){+.+.}-{4:4}:
-       check_prev_add kernel/locking/lockdep.c:3165 [inline]
-       check_prevs_add kernel/locking/lockdep.c:3284 [inline]
-       validate_chain kernel/locking/lockdep.c:3908 [inline]
-       __lock_acquire+0x15a6/0x2cf0 kernel/locking/lockdep.c:5237
-       lock_acquire+0x107/0x340 kernel/locking/lockdep.c:5868
-       __mutex_lock_common kernel/locking/mutex.c:614 [inline]
-       __mutex_lock+0x187/0x1350 kernel/locking/mutex.c:776
-       io_uring_del_tctx_node+0xf0/0x2c0 io_uring/tctx.c:179
-       io_uring_clean_tctx+0xd4/0x1a0 io_uring/tctx.c:195
-       io_uring_cancel_generic+0x6ca/0x7d0 io_uring/cancel.c:646
-       io_uring_task_cancel include/linux/io_uring.h:24 [inline]
-       begin_new_exec+0x10ed/0x2440 fs/exec.c:1131
-       load_elf_binary+0x9f8/0x2d70 fs/binfmt_elf.c:1010
-       search_binary_handler fs/exec.c:1669 [inline]
-       exec_binprm fs/exec.c:1701 [inline]
-       bprm_execve+0x92e/0x1400 fs/exec.c:1753
-       do_execveat_common+0x510/0x6a0 fs/exec.c:1859
-       do_execve fs/exec.c:1933 [inline]
-       __do_sys_execve fs/exec.c:2009 [inline]
-       __se_sys_execve fs/exec.c:2004 [inline]
-       __x64_sys_execve+0x94/0xb0 fs/exec.c:2004
-       do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
-       do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
-       entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-other info that might help us debug this:
-
-Chain exists of:
-  &ctx->uring_lock --> sb_writers#3 --> &sig->cred_guard_mutex
-
- Possible unsafe locking scenario:
-
-       CPU0                    CPU1
-       ----                    ----
-  lock(&sig->cred_guard_mutex);
-                               lock(sb_writers#3);
-                               lock(&sig->cred_guard_mutex);
-  lock(&ctx->uring_lock);
-
- *** DEADLOCK ***
-
-1 lock held by syz.0.9999/12287:
- #0: ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: prepare_bprm_creds fs/exec.c:1360 [inline]
- #0: ffff88802db5a2e0 (&sig->cred_guard_mutex){+.+.}-{4:4}, at: bprm_execve+0xb9/0x1400 fs/exec.c:1733
-
-stack backtrace:
-CPU: 0 UID: 0 PID: 12287 Comm: syz.0.9999 Tainted: G             L      syzkaller #0 PREEMPT(full)
-Tainted: [L]=SOFTLOCKUP
-Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 10/25/2025
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2043
- check_noncircular+0x12e/0x150 kernel/locking/lockdep.c:2175
- check_prev_add kernel/locking/lockdep.c:3165 [inline]
- check_prevs_add kernel/locking/lockdep.c:3284 [inline]
- validate_chain kernel/locking/lockdep.c:3908 [inline]
- __lock_acquire+0x15a6/0x2cf0 kernel/locking/lockdep.c:5237
- lock_acquire+0x107/0x340 kernel/locking/lockdep.c:5868
- __mutex_lock_common kernel/locking/mutex.c:614 [inline]
- __mutex_lock+0x187/0x1350 kernel/locking/mutex.c:776
- io_uring_del_tctx_node+0xf0/0x2c0 io_uring/tctx.c:179
- io_uring_clean_tctx+0xd4/0x1a0 io_uring/tctx.c:195
- io_uring_cancel_generic+0x6ca/0x7d0 io_uring/cancel.c:646
- io_uring_task_cancel include/linux/io_uring.h:24 [inline]
- begin_new_exec+0x10ed/0x2440 fs/exec.c:1131
- load_elf_binary+0x9f8/0x2d70 fs/binfmt_elf.c:1010
- search_binary_handler fs/exec.c:1669 [inline]
- exec_binprm fs/exec.c:1701 [inline]
- bprm_execve+0x92e/0x1400 fs/exec.c:1753
- do_execveat_common+0x510/0x6a0 fs/exec.c:1859
- do_execve fs/exec.c:1933 [inline]
- __do_sys_execve fs/exec.c:2009 [inline]
- __se_sys_execve fs/exec.c:2004 [inline]
- __x64_sys_execve+0x94/0xb0 fs/exec.c:2004
- do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
- do_syscall_64+0xec/0xf80 arch/x86/entry/syscall_64.c:94
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7ff3a8b8f749
-Code: ff ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 a8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ff3a9a97038 EFLAGS: 00000246 ORIG_RAX: 000000000000003b
-RAX: ffffffffffffffda RBX: 00007ff3a8de5fa0 RCX: 00007ff3a8b8f749
-RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000200000000400
-RBP: 00007ff3a8c13f91 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007ff3a8de6038 R14: 00007ff3a8de5fa0 R15: 00007ff3a8f0fa28
- </TASK>
-
-Add a separate lock just for the tctx_list, tctx_lock. This can nest
-under ->uring_lock, where necessary, and be used separately for list
-manipulation. For the cancelation off exec side, this removes the
-need to grab ->uring_lock, hence fixing the circular locking
-dependency.
-
-Reported-by: syzbot+b0e3b77ffaa8a4067ce5@syzkaller.appspotmail.com
+Fixes: 5623eb1ed035 ("io_uring/tctx: add separate lock for list of tctx's in ctx")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.18 has no io_uring_free_tctx(), the tctx is freed in
+__io_uring_free()]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/io_uring_types.h | 8 +++++++-
- io_uring/cancel.c              | 5 +++++
- io_uring/io_uring.c            | 5 +++++
- io_uring/register.c            | 2 ++
- io_uring/tctx.c                | 8 ++++----
- 5 files changed, 23 insertions(+), 5 deletions(-)
+ include/linux/io_uring_types.h | 3 +++
+ io_uring/io_uring.c            | 2 ++
+ io_uring/tctx.c                | 2 +-
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 5d00cc2d396a2..97f8366544256 100644
+index 97f8366544256..bdb0dc928c6eb 100644
 --- a/include/linux/io_uring_types.h
 +++ b/include/linux/io_uring_types.h
-@@ -433,11 +433,17 @@ struct io_ring_ctx {
- 	struct user_struct		*user;
- 	struct mm_struct		*mm_account;
+@@ -130,6 +130,9 @@ struct io_uring_task {
+ 	atomic_t			inflight_tracked;
+ 	struct percpu_counter		inflight;
  
-+	/*
-+	 * List of tctx nodes for this ctx, protected by tctx_lock. For
-+	 * cancelation purposes, nests under uring_lock.
-+	 */
-+	struct list_head		tctx_list;
-+	struct mutex			tctx_lock;
++	/* the tctx is freed after a grace period, see io_put_task() */
++	struct rcu_head			rcu;
 +
- 	/* ctx exit and cancelation */
- 	struct llist_head		fallback_llist;
- 	struct delayed_work		fallback_work;
- 	struct work_struct		exit_work;
--	struct list_head		tctx_list;
- 	struct completion		ref_comp;
- 
- 	/* io-wq management, e.g. thread count */
-diff --git a/io_uring/cancel.c b/io_uring/cancel.c
-index 471d6f2e5f18f..92bee62c09ad6 100644
---- a/io_uring/cancel.c
-+++ b/io_uring/cancel.c
-@@ -197,7 +197,9 @@ static int __io_async_cancel(struct io_cancel_data *cd,
- 	} while (1);
- 
- 	/* slow path, try all io-wq's */
-+	__set_current_state(TASK_RUNNING);
- 	io_ring_submit_lock(ctx, issue_flags);
-+	mutex_lock(&ctx->tctx_lock);
- 	ret = -ENOENT;
- 	list_for_each_entry(node, &ctx->tctx_list, ctx_node) {
- 		/* has been done above, don't count what is running there */
-@@ -210,6 +212,7 @@ static int __io_async_cancel(struct io_cancel_data *cd,
- 			nr++;
- 		}
- 	}
-+	mutex_unlock(&ctx->tctx_lock);
- 	io_ring_submit_unlock(ctx, issue_flags);
- 	if (all)
- 		return nr;
-@@ -508,6 +511,7 @@ static __cold bool io_uring_try_cancel_iowq(struct io_ring_ctx *ctx)
- 	bool ret = false;
- 
- 	mutex_lock(&ctx->uring_lock);
-+	mutex_lock(&ctx->tctx_lock);
- 	list_for_each_entry(node, &ctx->tctx_list, ctx_node) {
- 		struct io_uring_task *tctx = node->task->io_uring;
- 
-@@ -520,6 +524,7 @@ static __cold bool io_uring_try_cancel_iowq(struct io_ring_ctx *ctx)
- 		cret = io_wq_cancel_cb(tctx->io_wq, io_cancel_ctx_cb, ctx, true);
- 		ret |= (cret != IO_WQ_CANCEL_NOTFOUND);
- 	}
-+	mutex_unlock(&ctx->tctx_lock);
- 	mutex_unlock(&ctx->uring_lock);
- 
- 	return ret;
+ 	struct { /* task_work */
+ 		struct llist_head	task_list;
+ 		struct callback_head	task_work;
 diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index df5f33a0f937b..75dc5659a8daf 100644
+index 75dc5659a8daf..fb4528bc3aac5 100644
 --- a/io_uring/io_uring.c
 +++ b/io_uring/io_uring.c
-@@ -344,6 +344,7 @@ static __cold struct io_ring_ctx *io_ring_ctx_alloc(struct io_uring_params *p)
- 	INIT_LIST_HEAD(&ctx->ltimeout_list);
- 	init_llist_head(&ctx->work_llist);
- 	INIT_LIST_HEAD(&ctx->tctx_list);
-+	mutex_init(&ctx->tctx_lock);
- 	ctx->submit_state.free_list.next = NULL;
- 	INIT_HLIST_HEAD(&ctx->waitid_list);
- 	xa_init_flags(&ctx->zcrx_ctxs, XA_FLAGS_ALLOC);
-@@ -3241,6 +3242,7 @@ static __cold void io_ring_exit_work(struct work_struct *work)
- 	exit.ctx = ctx;
- 
- 	mutex_lock(&ctx->uring_lock);
-+	mutex_lock(&ctx->tctx_lock);
- 	while (!list_empty(&ctx->tctx_list)) {
- 		WARN_ON_ONCE(time_after(jiffies, timeout));
- 
-@@ -3252,6 +3254,7 @@ static __cold void io_ring_exit_work(struct work_struct *work)
- 		if (WARN_ON_ONCE(ret))
- 			continue;
- 
-+		mutex_unlock(&ctx->tctx_lock);
- 		mutex_unlock(&ctx->uring_lock);
- 		/*
- 		 * See comment above for
-@@ -3268,7 +3271,9 @@ static __cold void io_ring_exit_work(struct work_struct *work)
- 		if (exit.in_cancel)
- 			schedule_timeout_idle(HZ / 20);
- 		mutex_lock(&ctx->uring_lock);
-+		mutex_lock(&ctx->tctx_lock);
- 	}
-+	mutex_unlock(&ctx->tctx_lock);
- 	mutex_unlock(&ctx->uring_lock);
- 	spin_lock(&ctx->completion_lock);
- 	spin_unlock(&ctx->completion_lock);
-diff --git a/io_uring/register.c b/io_uring/register.c
-index de49874e8502a..2de06dca8fe1d 100644
---- a/io_uring/register.c
-+++ b/io_uring/register.c
-@@ -321,6 +321,7 @@ static __cold int io_register_iowq_max_workers(struct io_ring_ctx *ctx,
- 		return 0;
- 
- 	/* now propagate the restriction to all registered users */
-+	mutex_lock(&ctx->tctx_lock);
- 	list_for_each_entry(node, &ctx->tctx_list, ctx_node) {
- 		tctx = node->task->io_uring;
- 		if (WARN_ON_ONCE(!tctx->io_wq))
-@@ -331,6 +332,7 @@ static __cold int io_register_iowq_max_workers(struct io_ring_ctx *ctx,
- 		/* ignore errors, it always returns zero anyway */
- 		(void)io_wq_max_workers(tctx->io_wq, new_count);
- 	}
-+	mutex_unlock(&ctx->tctx_lock);
- 	return 0;
- err:
- 	if (sqd) {
+@@ -724,6 +724,8 @@ static inline void io_put_task(struct io_kiocb *req)
+ 	if (likely(tctx->task == current)) {
+ 		tctx->cached_refs++;
+ 	} else {
++		guard(rcu)();
++
+ 		percpu_counter_sub(&tctx->inflight, 1);
+ 		if (unlikely(atomic_read(&tctx->in_cancel)))
+ 			wake_up(&tctx->wait);
 diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index 0e4445d3a83c9..b4a44675093e5 100644
+index b4a44675093e5..c7b08c9a1657f 100644
 --- a/io_uring/tctx.c
 +++ b/io_uring/tctx.c
-@@ -144,9 +144,9 @@ int __io_uring_add_tctx_node(struct io_ring_ctx *ctx)
- 			return ret;
- 		}
+@@ -62,7 +62,7 @@ void __io_uring_free(struct task_struct *tsk)
+ 	WARN_ON_ONCE(tctx->cached_refs);
  
--		mutex_lock(&ctx->uring_lock);
-+		mutex_lock(&ctx->tctx_lock);
- 		list_add(&node->ctx_node, &ctx->tctx_list);
--		mutex_unlock(&ctx->uring_lock);
-+		mutex_unlock(&ctx->tctx_lock);
- 	}
- 	return 0;
+ 	percpu_counter_destroy(&tctx->inflight);
+-	kfree(tctx);
++	kfree_rcu(tctx, rcu);
+ 	tsk->io_uring = NULL;
  }
-@@ -184,9 +184,9 @@ __cold void io_uring_del_tctx_node(unsigned long index)
- 	WARN_ON_ONCE(current != node->task);
- 	WARN_ON_ONCE(list_empty(&node->ctx_node));
  
--	mutex_lock(&node->ctx->uring_lock);
-+	mutex_lock(&node->ctx->tctx_lock);
- 	list_del(&node->ctx_node);
--	mutex_unlock(&node->ctx->uring_lock);
-+	mutex_unlock(&node->ctx->tctx_lock);
- 
- 	if (tctx->last == node->ctx)
- 		tctx->last = NULL;
 -- 
 2.53.0
 
