@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915046;
-	b=uSAXGRC5CJvbHe6R3WHF/DNM6SFGhN9u93h3/FuTKNWg3hRzDAE4HMJ+Hm2IySLYomr+
-	 eNyzC2tMxtzzsneGhCZ6Cx5zCrv3GiE7y+mUlYOQUH0dXchDlsFcU6lrxXFk7D3reAFX+
-	 sUPSoUYokoxEjlk3HwQ0NUvWRi5nBWSz6X9nNGVzhCAUjeCraQ0wBHwOa1pbSi+AyTZQ3
-	 BL/qh/U/ajeXMc11/nP1WN1aSZEORQD/varGV+gTCl2qlLtWLM+Rn3BX/Pj2zEm5/F+5D
-	 eGGVqhcBx2sEo8zTKyuLhkYbpl0kZKtm0qhusVvC2fqxB6GKNdvPE328yKFmN9JfCMg==
+	t=1796915049;
+	b=Xy/uLchExaXIt4xfbyxROFrC3R436N6Y8VkpKl366D9bYtdXo83TH20qcciPBydmrv8P
+	 HekuNTouMcvEj/arie07viVtYDrUVtgK7PrL8KgvilTyyUfqDAzQAfGRtx1Js3qYfbPkv
+	 w6GpqxNieHqkvj8AzGtryEGGMqyJxuyGFgeOZW8bfwuVAgCD784ARqT6jvSAOZBSoXFBo
+	 i3g7Q/AA2MDdzb1kIpZVEYE6Me4g71hDGy8ZA0trx9OB+uOyyTHfcXc07egJcpRVcskJY
+	 dUCf+tunM86e2iDSUw+Gd6F7DfR05gxIKIkJ8Js3bY26aJnlKp3V03Nq+UJkpw5/ckg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q7MXR1FPMedy6Utc2PlmiJNyI/xkQsJW/1LsUzi2VSw=;
-	b=f+ElXfFke/hmFfIJyrV3tsPNNNXaSOnN//ry34bh++xZ03gRmrtWYqdn1rBD0bJnWlGq
-	 sIrIhYVkbZyw2AdsctXtuV0YzEADjxBLOFQKAGrZCpi+Lu9Sq+GaLE3sPEYv9pVL1Y1if
-	 7vMigGXJH8jz3eVH4afUdjJc30da2UFbWzTx+lA3IgDrjQFSvdoYfVFvyxhXCsA7f0Lx4
-	 h6r77Z/PM20CqqD7bITiFA19VyOlCDkYhrvXHGZhGhR3YxT+iI4KSMdpAkY4YPHMlOTHd
-	 qwQe6NJReOYIfqi3hanny96zisq2l2V4EYOt7kwzAtnea21JpAMtGnG8XHDO878trJQ==
+	bh=OwyhoXG9Hm2MWgs4svmpLCyQXiClmO97VXK1nD6mMJM=;
+	b=aK5NuLSYuoW5twWytGviEImOB7YOogTUBNnEuecFCSKdn8vUGWv6Nu88z5WwfRhORn5u
+	 cFOTJg1uD2rf6LKyVf1u8Tf5Wi9UauifERZflI0eafV9YK1Z8is+WkqQqH52b+QBY3+Zx
+	 KTcoJWe4Msr/uOdUBz2Y0e3W5u13kbAYhIjRq/MuDFcD4CRNqw+KfWEPfCPitqTuvgorY
+	 TOP8tQ5rWtBWAen1AJxCZgxko6mIDiLhY7DlZKzxwVfuUrwBFZSsxsjAhJXZNdBHWd5Ja
+	 epCWmpdEUts7Um0aGHE2xJ22cGRoqPU4GV754oY+MWrnoAN+7aoEObztuc+OFxJtSEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wzRC7AUX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egzaVEUe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83D8C606A31A;
-	Thu, 10 Dec 2026 15:04:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 469BC606A31A;
+	Thu, 10 Dec 2026 15:04:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wzRC7AUX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D62261F0092B;
-	Thu, 10 Dec 2026 15:04:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egzaVEUe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C2651F0092B;
+	Thu, 10 Dec 2026 15:04:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915046;
-	bh=q7MXR1FPMedy6Utc2PlmiJNyI/xkQsJW/1LsUzi2VSw=;
+	s=korg; t=1796915049;
+	bh=OwyhoXG9Hm2MWgs4svmpLCyQXiClmO97VXK1nD6mMJM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wzRC7AUXXzh8MELhevU9R9AulCwY6osIITU/Hf5T+sdIFk+lT82QWMKz6O62g64Cf
-	 twIxa6UJ1P7nxUc70Z0vjGp8+WGQP9gSKPWDnAAG/lfsDjWgiAuHRyIvRihq7z+264
-	 iUhzb/AVZ9Cm9mgYeXyApKiXSoa6tMP/MZlt5i7U=
+	b=egzaVEUe7r+JVYjbqvOuLmprKiHZS8g0IJ6/dxORcXgxAQsa8Zz7Zmjh1FSgg0qFI
+	 252UwpJLPOncly9El6r5tdktcth7qC4npQV1uhPZNwKFMPa1f/jfJ4VXKgzuOPhgQC
+	 53KjbdXARnxwoZd8ZL0px7mK7RbH6FFpAKptgn0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Abhiraj Dutta <abhirajdutta7@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 485/592] ALSA: hda/realtek: Fix duplicate LEDs on HP Spectre x360 16-f2xxx
-Date: Thu, 10 Dec 2026 14:39:16 +0100
-Message-ID: <20261210134044.571404715@linuxfoundation.org>
+Subject: [PATCH 6.12 486/592] ipvs: fix problems during connection deletion
+Date: Thu, 10 Dec 2026 14:39:17 +0100
+Message-ID: <20261210134044.593852859@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,61 +68,332 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Abhiraj Dutta <abhirajdutta7@gmail.com>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 0ad50746fc640b68c24454500a513c4fd6293d75 ]
+[ Upstream commit 5ae07c10854f7ac38da02e8313a59dfcfeb44a61 ]
 
-The EU0XXX fixup already sets up the mute and mic-mute LEDs, so chaining
-ALC245_FIXUP_HP_X360_MUTE_LEDS after it registers both LEDs twice
-(hda::mute_1 and hda::micmute_1 appear). Use the EU0XXX fixup directly.
+Sashiko reports for problem when deleting connections.
 
-The original commit message also got the SSID wrong: under SOF the PCI
-SSID is 103c:891e, not 103c:0000.
+If connection timer expires, its callback can not be
+concurrently running but if connection is deleted
+the callback can be running on another CPU even
+after all references are released. Before now we
+continued with the connection freeing, risking the
+callback to access the deleted connection after it
+is freed. As ip_vs_conn_del() runs under RCU lock
+there is no risk for accessing a connection freed
+by concurrent timer callback. As Sashiko warns, the
+risk is present if normal connection expires and
+tries to delete its cp->control chain with
+ip_vs_conn_del_put() without holding a RCU read lock.
 
-Fixes: e30ec632e1f0 ("ALSA: hda/realtek: Add quirk for HP Spectre x360 2-in-1 Laptop 16-f2xxx")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abhiraj Dutta <abhirajdutta7@gmail.com>
-Link: https://patch.msgid.link/20261123-hp-spectre-16-f2-led-fix-v1-1-a2a333dceeb5@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+It is evident that as the pending timer and the
+running timer callback do not hold reference for
+the connection, there are races which is difficult
+to avoid.
+
+Change the connection refcounting as follows:
+
+* the connection hashing does not take reference anymore
+
+* new connection handoffs its reference to the timer
+if started in __ip_vs_conn_put_timer(), to hold it
+while it is pending.
+
+* if user finds connection in hash table it gets reference
+and can handoff this reference to the pending timer if
+this timer is started in __ip_vs_conn_put_timer(),
+otherwise puts its reference if the timer was already
+pending which is the common case.
+
+* the pending timer handoffs its reference to the
+running timer callback implicitly. By this way, the
+timer callback in the common case has the last reference.
+In rare cases, while the timer callback is running and
+before it changes refcnt from 1 to 0, other users can get
+reference and to handoff it again to the pending timer
+they arm. In this case, the expiration is deferred
+for later time.
+
+As result, cp->refcnt accounts all current connection
+users and the pending and running timer.
+
+Two paths can try to delete the connection: the
+normal expiration path and ip_vs_conn_del() if it
+successfully steals the connection reference from the
+pending timer. refcount_dec_if_one() will tell us if
+we were the last active user with no packets accessing
+the connection and no pending/running timers.
+
+Change ip_vs_conn_unlink() to directly unhash the
+connection because when we are the last user the
+connection's forwarding method can not change.
+Use smp_acquire__after_ctrl_dep() after refcount_dec_if_one()
+and before reading the connection fields.
+
+ip_vs_conn_expire() does not need to call timer_delete()
+anymore because the pending timer is already accounted
+in refcnt.
+
+Add explicit rcu_read_lock() while deleting the cp->control
+chain to protect from concurrent timer callback for ct to
+expire it before us and to cause use-after-free.
+
+During such races, try to keep 0 in cp->timeout as it is
+a request for deleting our cp->control chain immediately.
+Make sure we do not send timeout 0 (seconds) in the
+v1 sync message because the backup server will select some
+large default value which is not desired for small timeouts.
+
+Remove the smp_mb__before_atomic() call from __ip_vs_conn_put(),
+it is from the atomic_dec() era, now refcount_dec() has
+RELEASE semantics.
+
+Link: https://sashiko.dev/#/patchset/cover.1789435989.git.zihanx%40nebusec.ai
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1790266803.git.zihanx%40nebusec.ai
+Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: Adapted two-bucket connection removal to use ip_vs_conn_unhash() on a single hash node. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+ include/net/ip_vs.h             |   1 -
+ net/netfilter/ipvs/ip_vs_conn.c | 105 +++++++++++++++-----------------
+ net/netfilter/ipvs/ip_vs_sync.c |   2 +-
+ 3 files changed, 50 insertions(+), 58 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index f3cf38df18858..add8081e93626 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -8290,7 +8290,6 @@ enum {
- 	ALC256_FIXUP_HEADPHONE_AMP_VOL,
- 	ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX,
- 	ALC245_FIXUP_HP_SPECTRE_X360_16_AA0XXX,
--	ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX,
- 	ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A,
- 	ALC285_FIXUP_ASUS_GA403U,
- 	ALC285_FIXUP_ASUS_GA403U_HEADSET_MIC,
-@@ -10702,12 +10701,6 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc245_fixup_hp_spectre_x360_16_aa0xxx,
- 	},
--	[ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX] = {
--		.type = HDA_FIXUP_FUNC,
--		.v.func = alc245_fixup_hp_spectre_x360_eu0xxx,
--		.chained = true,
--		.chain_id = ALC245_FIXUP_HP_X360_MUTE_LEDS
--	},
- 	[ALC245_FIXUP_HP_ZBOOK_FIREFLY_G12A] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc245_fixup_hp_zbook_firefly_g12a,
-@@ -11114,7 +11107,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8902, "HP OMEN 16", ALC285_FIXUP_HP_MUTE_LED),
- 	SND_PCI_QUIRK(0x103c, 0x890e, "HP 255 G8 Notebook PC", ALC236_FIXUP_HP_MUTE_LED_COEFBIT2),
- 	SND_PCI_QUIRK(0x103c, 0x8919, "HP Pavilion Aero Laptop 13-be0xxx", ALC287_FIXUP_HP_GPIO_LED),
--	SND_PCI_QUIRK(0x103c, 0x891e, "HP Spectre x360 2-in-1 Laptop 16-f2xxx", ALC245_FIXUP_HP_SPECTRE_X360_16_F2XXX),
-+	SND_PCI_QUIRK(0x103c, 0x891e, "HP Spectre x360 2-in-1 Laptop 16-f2xxx", ALC245_FIXUP_HP_SPECTRE_X360_EU0XXX),
- 	SND_PCI_QUIRK(0x103c, 0x896d, "HP ZBook Firefly 16 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x896e, "HP EliteBook x360 830 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
- 	SND_PCI_QUIRK(0x103c, 0x8971, "HP EliteBook 830 G9", ALC245_FIXUP_CS35L41_SPI_2_HP_GPIO_LED),
+diff --git a/include/net/ip_vs.h b/include/net/ip_vs.h
+index 7053d16b3632c..bb74cf56c39be 100644
+--- a/include/net/ip_vs.h
++++ b/include/net/ip_vs.h
+@@ -1362,7 +1362,6 @@ static inline bool __ip_vs_conn_get(struct ip_vs_conn *cp)
+ /* put back the conn without restarting its timer */
+ static inline void __ip_vs_conn_put(struct ip_vs_conn *cp)
+ {
+-	smp_mb__before_atomic();
+ 	refcount_dec(&cp->refcnt);
+ }
+ void ip_vs_conn_put(struct ip_vs_conn *cp);
+diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+index e509755c00f37..fe0c04b8bdf1c 100644
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -176,7 +176,6 @@ static inline int ip_vs_conn_hash(struct ip_vs_conn *cp)
+ 
+ 	if (!(cp->flags & IP_VS_CONN_F_HASHED)) {
+ 		cp->flags |= IP_VS_CONN_F_HASHED;
+-		refcount_inc(&cp->refcnt);
+ 		hlist_add_head_rcu(&cp->c_list, &ip_vs_conn_tab[hash]);
+ 		ret = 1;
+ 	} else {
+@@ -194,14 +193,13 @@ static inline int ip_vs_conn_hash(struct ip_vs_conn *cp)
+ 
+ /*
+  *	UNhashes ip_vs_conn from ip_vs_conn_tab.
+- *	returns bool success. Caller should hold conn reference.
++ *	returns bool success. Caller must hold a reference or own final deletion.
+  */
+ static inline int ip_vs_conn_unhash(struct ip_vs_conn *cp)
+ {
+ 	unsigned int hash;
+ 	int ret;
+ 
+-	/* unhash it and decrease its reference counter */
+ 	hash = ip_vs_conn_hashkey_conn(cp);
+ 
+ 	ct_write_lock_bh(hash);
+@@ -210,7 +208,6 @@ static inline int ip_vs_conn_unhash(struct ip_vs_conn *cp)
+ 	if (cp->flags & IP_VS_CONN_F_HASHED) {
+ 		hlist_del_rcu(&cp->c_list);
+ 		cp->flags &= ~IP_VS_CONN_F_HASHED;
+-		refcount_dec(&cp->refcnt);
+ 		ret = 1;
+ 	} else
+ 		ret = 0;
+@@ -226,30 +223,28 @@ static inline int ip_vs_conn_unhash(struct ip_vs_conn *cp)
+  */
+ static inline bool ip_vs_conn_unlink(struct ip_vs_conn *cp)
+ {
+-	unsigned int hash;
+-	bool ret = false;
++	/* No more users and no running/pending timer except us? */
++	if (!refcount_dec_if_one(&cp->refcnt))
++		return false;
+ 
++	/* The ONE_PACKET connection is special:
++	 * - the flag is present only for normal connections, not for templates
++	 * - its timer is never started
++	 * - it is never hashed, so you can not find it and delete it
++	 * - it is not synced
++	 * - it has only one user
++	 * - it is freed after use immediately
++	 */
+ 	if (cp->flags & IP_VS_CONN_F_ONE_PACKET)
+-		return refcount_dec_if_one(&cp->refcnt);
+-
+-	hash = ip_vs_conn_hashkey_conn(cp);
+-
+-	ct_write_lock_bh(hash);
+-	spin_lock(&cp->lock);
+-
+-	if (cp->flags & IP_VS_CONN_F_HASHED) {
+-		/* Decrease refcnt and unlink conn only if we are last user */
+-		if (refcount_dec_if_one(&cp->refcnt)) {
+-			hlist_del_rcu(&cp->c_list);
+-			cp->flags &= ~IP_VS_CONN_F_HASHED;
+-			ret = true;
+-		}
+-	}
++		return true;
+ 
+-	spin_unlock(&cp->lock);
+-	ct_write_unlock_bh(hash);
++	/* Add the needed ACQUIRE barrier between the above
++	 * refcount_dec_if_one() call and the read of cp fields
++	 */
++	smp_acquire__after_ctrl_dep();
+ 
+-	return ret;
++	ip_vs_conn_unhash(cp);
++	return true;
+ }
+ 
+ 
+@@ -471,9 +466,12 @@ static void __ip_vs_conn_put_timer(struct ip_vs_conn *cp)
+ {
+ 	unsigned long t = (cp->flags & IP_VS_CONN_F_ONE_PACKET) ?
+ 		0 : cp->timeout;
+-	mod_timer(&cp->timer, jiffies+t);
+ 
+-	__ip_vs_conn_put(cp);
++	/* Handoff our reference to the timer if it was just armed,
++	 * put the reference if timer was already pending.
++	 */
++	if (mod_timer(&cp->timer, jiffies + t))
++		__ip_vs_conn_put(cp);
+ }
+ 
+ void ip_vs_conn_put(struct ip_vs_conn *cp)
+@@ -810,9 +808,18 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
+ 	kmem_cache_free(ip_vs_conn_cachep, cp);
+ }
+ 
+-/* Try to delete connection while not holding reference */
++/* Try to delete connection while not holding reference.
++ * It can be called concurrently and always under RCU lock
++ * to protect from connection deletion from others.
++ * Used when we need to remove the connection immediately
++ * and without overloading the timer processing.
++ * OTOH, we use ip_vs_conn_expire_now() when we prefer to
++ * leave the current context (packet processing) and to
++ * remove the connection from timer.
++ */
+ static void ip_vs_conn_del(struct ip_vs_conn *cp)
+ {
++	/* Steal reference from the pending timer */
+ 	if (del_timer(&cp->timer)) {
+ 		/* Drop cp->control chain too */
+ 		if (cp->control)
+@@ -821,20 +828,11 @@ static void ip_vs_conn_del(struct ip_vs_conn *cp)
+ 	}
+ }
+ 
+-/* Try to delete connection while holding reference */
+-static void ip_vs_conn_del_put(struct ip_vs_conn *cp)
+-{
+-	if (del_timer(&cp->timer)) {
+-		/* Drop cp->control chain too */
+-		if (cp->control)
+-			cp->timeout = 0;
+-		__ip_vs_conn_put(cp);
+-		ip_vs_conn_expire(&cp->timer);
+-	} else {
+-		__ip_vs_conn_put(cp);
+-	}
+-}
+-
++/* Connection is removed in the following steps:
++ * - timer expires (with ref) or connection is deleted (with stolen ref)
++ * - there should be no more users except us (pending/running timer,
++ * n_control>0 or refcnt>1)
++ */
+ static void ip_vs_conn_expire(struct timer_list *t)
+ {
+ 	struct ip_vs_conn *cp = from_timer(cp, t, timer);
+@@ -850,23 +848,18 @@ static void ip_vs_conn_expire(struct timer_list *t)
+ 	if (likely(ip_vs_conn_unlink(cp))) {
+ 		struct ip_vs_conn *ct = cp->control;
+ 
+-		/* delete the timer if it is activated by other users */
+-		del_timer(&cp->timer);
+-
+ 		/* does anybody control me? */
+ 		if (ct) {
+-			bool has_ref = !cp->timeout && __ip_vs_conn_get(ct);
+-
++			rcu_read_lock();
+ 			ip_vs_control_del(cp);
+ 			/* Drop CTL or non-assured TPL if not used anymore */
+-			if (has_ref && !atomic_read(&ct->n_control) &&
++			if (!cp->timeout && !atomic_read(&ct->n_control) &&
+ 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
+ 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
+ 				IP_VS_DBG(4, "drop controlling connection\n");
+-				ip_vs_conn_del_put(ct);
+-			} else if (has_ref) {
+-				__ip_vs_conn_put(ct);
++				ip_vs_conn_del(ct);
+ 			}
++			rcu_read_unlock();
+ 		}
+ 
+ 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
+@@ -898,8 +891,8 @@ static void ip_vs_conn_expire(struct timer_list *t)
+ 		  refcount_read(&cp->refcnt),
+ 		  atomic_read(&cp->n_control));
+ 
+-	refcount_inc(&cp->refcnt);
+-	cp->timeout = 60*HZ;
++	if (cp->timeout || atomic_read(&cp->n_control))
++		cp->timeout = 60 * HZ;
+ 
+ 	if (ipvs->sync_state & IP_VS_STATE_MASTER)
+ 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
+@@ -917,7 +910,7 @@ static void ip_vs_conn_expire(struct timer_list *t)
+ void ip_vs_conn_expire_now(struct ip_vs_conn *cp)
+ {
+ 	/* Using mod_timer_pending will ensure the timer is not
+-	 * modified after the final del_timer in ip_vs_conn_expire.
++	 * started without giving it new reference.
+ 	 */
+ 	if (timer_pending(&cp->timer) &&
+ 	    time_after(cp->timer.expires, jiffies))
+@@ -973,9 +966,9 @@ ip_vs_conn_new(const struct ip_vs_conn_param *p, int dest_af,
+ 	spin_lock_init(&cp->lock);
+ 
+ 	/*
+-	 * Set the entry is referenced by the current thread before hashing
+-	 * it in the table, so that other thread run ip_vs_random_dropentry
+-	 * but cannot drop this entry.
++	 * Set the entry as referenced by the current thread before starting
++	 * the timer and giving it our reference to allow other threads to
++	 * run ip_vs_random_dropentry() or any deletion method safely.
+ 	 */
+ 	refcount_set(&cp->refcnt, 1);
+ 
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index e0b5f36199709..4fa74d4fa0461 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -750,7 +750,7 @@ void ip_vs_sync_conn(struct netns_ipvs *ipvs, struct ip_vs_conn *cp, int pkts)
+ 	s->v4.vport = cp->vport;
+ 	s->v4.dport = cp->dport;
+ 	s->v4.fwmark = htonl(cp->fwmark);
+-	s->v4.timeout = htonl(cp->timeout / HZ);
++	s->v4.timeout = htonl(max(1UL, cp->timeout / HZ));
+ 	m->nr_conns++;
+ 
+ #ifdef CONFIG_IP_VS_IPV6
 -- 
 2.53.0
 
