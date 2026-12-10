@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911836;
-	b=m+nR4a2v3vwFVOVrn0x3WZZpuZqH5zGEDzS+wFKH90Eqzfo6amIv+wd+Go1PttlLFBWI
-	 0ATRtfBL17Jfu6vBkCFqZby376cWzi7Vy7NWnUfMzpGsxOIul4CG1nwHMZFeYfAfjiCok
-	 QrVn8zODGBouGoTy5gbw8wBsErqn4gl691cZHp//M06RTeX78k8/VqCrZ+TWv33YsGci2
-	 agmeUGxEVvVMFiekCyXqJCxaesXIspRCY+bOWGVxHuJwxMK7mdGZlEmV8IbOPvJ6KIuLK
-	 YKfRYDfSjo4nhVLdlMVmAg4SVrUbwjnAC43MUdkK6hVZOQH9a4HwvexDG/3rqVDsbAg==
+	t=1796911838;
+	b=19ogf4B3WtczSyDbf1ZxIP5G/AtpuSMR8R5WP5P86d+NWUtDrFFgfMXHjE8Yxjt7Xv4v
+	 z8d+BcD2bKYC/0aKRC7JdfbctHBrSvLl3Fd2j6iUFrHMS/8hyy5ImSyEPlfwg2SOtiIw/
+	 sF29xTJbaV1FFiKuzgZkL/LiHHmx7mRARIUKjxaeMKkzv0OOaCic2Iqp3JOvOc+LLnUkZ
+	 Wl8lk7c6ikRmtUZB6owggVbh0WKXMWls1zk6vMW3X4otZ/w9uVpvoIF9/zbTLkApIP6jY
+	 r7jguRb38+n0u35NHirA2uwIqVL0wRUw0W5HxwzM6PSIUAdsqzipFfOT72eEH1SyAJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Jm0eqarsiodoDzPIgoWBAzvaD2fBhVCWZmxRap/WIpA=;
-	b=Jncp6imbyfOt3j0237CQEwUNHuUnE2tL3Tk4zBsPOjv2dRAMysmIqAhf6UAGp1U93WlZ
-	 zg5CB+rgPW5sxgNN5dT6CUZ0lkCYHN3tbsVwjXXxrLcaKBk13FCSuJCVcmcgd5cse4h+V
-	 C9Y4HrT2a/BGBkIboy7VQlY+cc2in3O3xvljTSGknH1eu6EXXxNAUrxpsbI0sH7kdHoS8
-	 KUdPOmdMfRCe1xG5r3+ZnKrmfXGFAqgwcLG/jV/n4aYMC+xuFGjRn5tpi9FXdUHJJRoI+
-	 wiAmxzlxqMRfAM8MFJXDZfdFXcurq8mCAJlXeWMeNnkgGNk7RCj1dZkZzfHWVfB5BzQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=aiS0DyCbw84miv5GGrlQKvaT87C71FRdvgim12O56T0=;
+	b=ufGwvqv4D9kP+xEyHIEloyQxvfklLWYH8Ho4U/Q+ZMSSCKxZB4OsnWY2hGwScjfmgf4E
+	 IeiVrGxEfd2wfgFSAvohWgIXzeDOd9InWGBllwzBCUlv72uzhASAZyJBkhrwi7nneeTPj
+	 cbEfjB5gnNcaYu36EgLeaOHb2yU33KTkJ+Jt+7CfUhMsameWCVSrDKkLVhbwjPtzgFZnB
+	 BfsrDZUizDwdb2Prrl0h16/qUpgfvY32Srm3/qKrxjKLtFTLU1Ax1ulf9QWQAeclEQhLn
+	 RTI742Bl+JFs8cfmB7jBitL1xv3HcdwA9XtqnnKOIUQFEfZq/rv/1Z9LrZJnJjvRMug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPwEH2EY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HNlg9yYp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243B9606A31A;
-	Thu, 10 Dec 2026 14:10:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8D4606A31A;
+	Thu, 10 Dec 2026 14:10:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPwEH2EY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 784B61F0092B;
-	Thu, 10 Dec 2026 14:10:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HNlg9yYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3231F00A04;
+	Thu, 10 Dec 2026 14:10:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911836;
-	bh=Jm0eqarsiodoDzPIgoWBAzvaD2fBhVCWZmxRap/WIpA=;
+	s=korg; t=1796911838;
+	bh=aiS0DyCbw84miv5GGrlQKvaT87C71FRdvgim12O56T0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hPwEH2EYyrGrh1pSdJHTR7qCLj4h2tjS2Hj1waAl2c9mLGPh/u4op+n4KkeuSJbYN
-	 Hwq709ZlwfNdKaEZaPhQEF9zmlOjX0Zsh2g4yJyBPt7FXHH62YNQJsAy5B5CkjavaF
-	 V94KWmZKdF3YfmAA9jD5HVys3LraDpNAd6x9tlZI=
+	b=HNlg9yYpmv9yutpKXMcW+WNPmHewmeqEWbP+/ySoY4eP8mNbOnV6Vt6aUjgYH/Woc
+	 YKjZI2EdE6eUbMffI4LlHADrggkMSgMYEGAiEhXBW8dPF8q9tusHy+Tu/MEjwNPR6o
+	 hCv8X6RMvJwGAEo/Y8apA3yOGkJF5By2qVeoavnM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Jiri Kosina <jkosina@suse.com>,
-	Ibrahim Zain <zeroxjacks@gmail.com>
-Subject: [PATCH 6.18 062/588] HID: logitech-hidpp: Check bounds when deleting force-feedback effects
-Date: Thu, 10 Dec 2026 14:32:14 +0100
-Message-ID: <20261210134033.634288826@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.18 063/588] bootconfig: Avoid out-of-bounds pointer arithmetic in xbc_snprint_cmdline_filter()
+Date: Thu, 10 Dec 2026 14:32:15 +0100
+Message-ID: <20261210134033.661220387@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,55 +60,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Günther Noack <gnoack@google.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit e606d8329be1e19b7eb3e0c6c72a73cbbb25ae3d upstream.
+commit 919165d94fb4aeb2e41b6d0a60118750b1f75f26 upstream.
 
-Without this bounds check, this might otherwise overwrite index -1.
+xbc_snprint_cmdline_filter() passes `buf ? buf + len : NULL` to
+snprintf(). While this avoids NULL pointer arithmetic when @buf is NULL,
+if @buf is non-NULL and the rendered output exceeds @size (len > size),
+evaluating `buf + len` forms a pointer past the end of the @buf
+allocation, which is undefined behavior in C even though rest(len, size)
+is 0.
 
-Triggering this condition requires action both from the USB device and from
-userspace, which reduces the scenarios in which it can be exploited.
+Pass `buf && len < size ? buf + len : NULL` so that snprintf() receives
+NULL whenever the remaining buffer capacity is 0.
 
-Cc: Lee Jones <lee@kernel.org>
-Signed-off-by: Günther Noack <gnoack@google.com>
-Reviewed-by: Lee Jones <lee@kernel.org>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
-Cc: Ibrahim Zain <zeroxjacks@gmail.com>
+Link: https://lore.kernel.org/all/179530931041.109991.12049130742435464205.stgit@devnote2/
+
+Fixes: dec4d8118c17 ("bootconfig: fix NULL-pointer arithmetic in xbc_snprint_cmdline()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hid/hid-logitech-hidpp.c |   15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ lib/bootconfig.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/drivers/hid/hid-logitech-hidpp.c
-+++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -2505,12 +2505,15 @@ static void hidpp_ff_work_handler(struct
- 		}
- 		break;
- 	case HIDPP_FF_DESTROY_EFFECT:
--		if (wd->effect_id >= 0)
--			/* regular effect destroyed */
--			data->effect_ids[wd->params[0]-1] = -1;
--		else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
--			/* autocenter spring destroyed */
--			data->slot_autocenter = 0;
-+		slot = wd->params[0];
-+		if (slot > 0 && slot <= data->num_effects) {
-+			if (wd->effect_id >= 0)
-+				/* regular effect destroyed */
-+				data->effect_ids[slot-1] = -1;
-+			else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
-+				/* autocenter spring destroyed */
-+				data->slot_autocenter = 0;
-+		}
- 		break;
- 	case HIDPP_FF_SET_GLOBAL_GAINS:
- 		data->gain = (wd->params[0] << 8) + wd->params[1];
+--- a/lib/bootconfig.c
++++ b/lib/bootconfig.c
+@@ -444,8 +444,8 @@ int __init xbc_snprint_cmdline(char *buf
+ 
+ 		vnode = xbc_node_get_child(knode);
+ 		if (!vnode) {
+-			ret = snprintf(buf ? buf + len : NULL, rest(len, size),
+-				       "%s ", xbc_namebuf);
++			ret = snprintf(buf && len < size ? buf + len : NULL,
++				       rest(len, size), "%s ", xbc_namebuf);
+ 			if (ret < 0)
+ 				return ret;
+ 			len += ret;
+@@ -458,7 +458,8 @@ int __init xbc_snprint_cmdline(char *buf
+ 			 * whitespace.
+ 			 */
+ 			q = strpbrk(val, " \t\r\n") ? "\"" : "";
+-			ret = snprintf(buf ? buf + len : NULL, rest(len, size),
++			ret = snprintf(buf && len < size ? buf + len : NULL,
++				       rest(len, size),
+ 				       "%s=%s%s%s ", xbc_namebuf, q, val, q);
+ 			if (ret < 0)
+ 				return ret;
 
 
