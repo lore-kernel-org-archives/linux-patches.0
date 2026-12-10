@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916133;
-	b=mGE6GSgCmLNaseBWbkvfmxU76DYafKPFktLrxUh2NFEifC1iVhoife9Q4gf4oAehTRhb
-	 Z7ncwwVFeoPUPriS1mJN0e6l7KQnTJ1rPpR2qr9NMrXQgqThbxZchYccDCZ9dhQwr/2AX
-	 r4WNMbGQczndsk02sVsBF79+niVxTeJo6ZxwnJJY/TLVMdinUJnWvTYxOqqh4r34f1sX/
-	 DLg7FSSMs4K47EdLSTH1Zn4Yz0hNhdR5PiuJ6bsfC/hM0xkBwzYBMdIWoc5OfGBvHKVDB
-	 wD7VJr32ZPOb8J0qPlCoQz126V8TMMH5PrxQHmrAcDfS8c7wn05zwxEGtoDYRg3GZFA==
+	t=1796916136;
+	b=JWir03rW0szaRdDeyl6aC13aFTSRllPm//T2mmKzpGv4khdAw5y+biKOYmI035ntrP1V
+	 qRA6wGUShocXbyVMLkz8KpAzyaTiQHLC7Pl9qWOL8ZZA0NWNvQXSrN7/l7U20g1oht8Al
+	 y4HILIbMrUZbnNZOEqxkwhhHZhW4Fmr8/L+Ry7bAl2s12tmqJ9c+QU3kmwnFvAZeg9TEd
+	 PsFQquUbibHK818VsYG8nxv4LCmfY6mPs2UOEvUoCAL8lNZO4jUwNfAWUykP/3+HOzvJJ
+	 hU55HMfPg99YJ83yK0CPsJOsGQq6wybWeRrL8w8ze+SqWHwDUCZD3fLtYQ2K15vM3CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=btUNtAC4x4s/LGNG8wEuemxqWjxbCgPPAenug+BGRvg=;
-	b=vKvloUD2e+u/tUJW6VdEn42tD52rMDPYPyPYNkYTtMDcPfWc5wJ0Nu4OQtOH/1z56vfB
-	 izK4NMcyZjl3MiGWXGQffxW/bkqCjLaMAyNunQGbxjJX5kJExw8Ybx+PnsC3MFCYwBlIs
-	 I3qHUOPHKdnTVkUxYKSmnbnvAmF2CvM17EANIIQwt/R8kfLuhiUTQZ7cR9l3tFD7XyZ47
-	 gBSXkGV2HAtJlb5vJliPymjZZcO5JK6BYMARR4A4l1FW1ju47+ECGGWv9D4O71D1QnLgf
-	 Aeo9buJC/+ruVEfwo/x5+/iWjPdPDo6UoXsdt4/bAfRmN4znknFM5OWazKBJ1qbWXow==
+	bh=izjMX6XCiS8TIZ+9LVIkc18FfDH/ZRN+iTsk0/jXzdc=;
+	b=ZXh0or3s4zEuU41IZhvpKZxr6CXUOAmatoXPGV9zksxDWiJpn4KS1XO3pvBhgb7Y9q6p
+	 nQimNshNE2ntgJM9DqzL/9OexVHgdEgowcSsDcwwDaz3YdSrrm4E/W26HjMNmu//JNME2
+	 8zDjtiarAfhgq7b/rHxH2apWRO+UQ+1lRZqxlxKKsT19PT+B9lYPRfQlRs84IjmC8Cdx5
+	 UC5+zgO9lzx2yN4Vxl74fXPURrovRSQYDk4fHye+YBZS6pr1iSLIPBZjAaUFhuPFa6sH1
+	 UeCRV34WDyUkk6VRdONOkNEaMOXHU3OaTg3FfT120VfR32zZBn2Nv7vOelJY+eKvdjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpAFfwU1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=takv0G9O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CEB606A32D;
-	Thu, 10 Dec 2026 15:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDAA606A32D;
+	Thu, 10 Dec 2026 15:22:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hpAFfwU1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031671F00A06;
-	Thu, 10 Dec 2026 15:22:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=takv0G9O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143551F00936;
+	Thu, 10 Dec 2026 15:22:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916133;
-	bh=btUNtAC4x4s/LGNG8wEuemxqWjxbCgPPAenug+BGRvg=;
+	s=korg; t=1796916136;
+	bh=izjMX6XCiS8TIZ+9LVIkc18FfDH/ZRN+iTsk0/jXzdc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hpAFfwU17puMQoQhNzMLyy6CTGc5W9egL8Z0vF/+U7S3ibxtoJ5gYRk38d9mucmh8
-	 aty2BwPUiu2Lp1OQrMMFSu5SEUxoq6A3oQfJdpEcbgKJ/AbQMyFU/S3Jup+3iz8y+V
-	 7CSbpUFvJUuiAMzdxgUV6nqiOZhRyZ/CjV2nA/tQ=
+	b=takv0G9OOuaRms2bVwOHRed+s/rNzzF6fMvu/RIGa3Y/FzUWaOsMxIz6RlvcdTW2s
+	 TNSv84yIx3dl3feC8SKlFgK7RBUOaLD47DHOjqXBKzIhQo3t/rYuSFo2F+ZLJC6McZ
+	 iYE8CovRJeIDydhNaZ1gOgr6BytK8Ik5VyovEMkY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 233/502] gpio: Switch to irq_domain_create_*()
-Date: Thu, 10 Dec 2026 14:36:21 +0100
-Message-ID: <20261210134029.393428769@linuxfoundation.org>
+Subject: [PATCH 6.6 224/502] drm/bridge: lt9611uxc: report a failed firmware update as a failure
+Date: Thu, 10 Dec 2026 14:36:12 +0100
+Message-ID: <20261210134029.155451694@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,272 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-[ Upstream commit 9cf19f061ccc98b63367b16551c290016b7d6b13 ]
+[ Upstream commit c8b47ff592436c2dabd8001c6a5e653f80a40e64 ]
 
-irq_domain_add_*() interfaces are going away as being obsolete now.
-Switch to the preferred irq_domain_create_*() ones. Those differ in the
-node parameter: They take more generic struct fwnode_handle instead of
-struct device_node. Therefore, of_fwnode_handle() is added around the
-original parameter.
+The check after flashing is inverted: memcmp() returns 0 when the read
+back matches the image, so a good update is reported as "Firmware
+update failed", with a hex dump and -EINVAL to the sysfs writer (and a
+failed probe-time update for a blank chip), while a mismatch is
+reported as success.
 
-Note some of the users can likely use dev->fwnode directly instead of
-indirect of_fwnode_handle(dev->of_node). But dev->fwnode is not
-guaranteed to be set for all, so this has to be investigated on case to
-case basis (by people who can actually test with the HW).
+Treat a mismatch as the failure.
 
-[ tglx: Fix up subject prefix ]
-
-Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
-Signed-off-by: Thomas Gleixner <tglx@linutronix.de>
-Link: https://lore.kernel.org/all/20250319092951.37667-18-jirislaby@kernel.org
-Stable-dep-of: f4379936003e ("gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds")
+Fixes: 0cbbd5b1a012 ("drm: bridge: add support for lontium LT9611UXC bridge")
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/20261125-b4-lt9611uxc-fw-verify-v1-2-7aed8dec8018@oss.qualcomm.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-brcmstb.c   | 2 +-
- drivers/gpio/gpio-davinci.c   | 5 ++---
- drivers/gpio/gpio-em.c        | 5 +++--
- drivers/gpio/gpio-grgpio.c    | 2 +-
- drivers/gpio/gpio-lpc18xx.c   | 8 +++-----
- drivers/gpio/gpio-mvebu.c     | 2 +-
- drivers/gpio/gpio-mxc.c       | 2 +-
- drivers/gpio/gpio-mxs.c       | 4 ++--
- drivers/gpio/gpio-pxa.c       | 6 +++---
- drivers/gpio/gpio-rockchip.c  | 2 +-
- drivers/gpio/gpio-sa1100.c    | 2 +-
- drivers/gpio/gpio-sodaville.c | 2 +-
- drivers/gpio/gpio-tb10x.c     | 2 +-
- drivers/gpio/gpio-twl4030.c   | 5 ++---
- include/linux/gpio/driver.h   | 5 +++--
- 15 files changed, 26 insertions(+), 28 deletions(-)
+ drivers/gpu/drm/bridge/lontium-lt9611uxc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-brcmstb.c b/drivers/gpio/gpio-brcmstb.c
-index 3b13cc2c16c94..43e1cfd277a8a 100644
---- a/drivers/gpio/gpio-brcmstb.c
-+++ b/drivers/gpio/gpio-brcmstb.c
-@@ -439,7 +439,7 @@ static int brcmstb_gpio_irq_setup(struct platform_device *pdev,
- 	int err;
- 
- 	priv->irq_domain =
--		irq_domain_add_linear(np, priv->num_gpios,
-+		irq_domain_create_linear(of_fwnode_handle(np), priv->num_gpios,
- 				      &brcmstb_gpio_irq_domain_ops,
- 				      priv);
- 	if (!priv->irq_domain) {
-diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
-index 49c92e18b98dc..730958e2da626 100644
---- a/drivers/gpio/gpio-davinci.c
-+++ b/drivers/gpio/gpio-davinci.c
-@@ -525,9 +525,8 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
- 			return irq;
- 		}
- 
--		irq_domain = irq_domain_add_legacy(dev->of_node, ngpio, irq, 0,
--							&davinci_gpio_irq_ops,
--							chips);
-+		irq_domain = irq_domain_create_legacy(of_fwnode_handle(dev->of_node), ngpio, irq, 0,
-+						      &davinci_gpio_irq_ops, chips);
- 		if (!irq_domain) {
- 			dev_err(dev, "Couldn't register an IRQ domain\n");
- 			clk_disable_unprepare(clk);
-diff --git a/drivers/gpio/gpio-em.c b/drivers/gpio/gpio-em.c
-index 858e6ebbb584c..acde056fddb20 100644
---- a/drivers/gpio/gpio-em.c
-+++ b/drivers/gpio/gpio-em.c
-@@ -328,8 +328,9 @@ static int em_gio_probe(struct platform_device *pdev)
- 	irq_chip->irq_release_resources = em_gio_irq_relres;
- 	irq_chip->flags	= IRQCHIP_SKIP_SET_WAKE | IRQCHIP_MASK_ON_SUSPEND;
- 
--	p->irq_domain = irq_domain_add_simple(dev->of_node, ngpios, 0,
--					      &em_gio_irq_domain_ops, p);
-+	p->irq_domain = irq_domain_create_simple(of_fwnode_handle(dev->of_node),
-+						 ngpios, 0,
-+						 &em_gio_irq_domain_ops, p);
- 	if (!p->irq_domain) {
- 		dev_err(dev, "cannot initialize irq domain\n");
- 		return -ENXIO;
-diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
-index 637a4d45f8c77..fb86ff0db363f 100644
---- a/drivers/gpio/gpio-grgpio.c
-+++ b/drivers/gpio/gpio-grgpio.c
-@@ -389,7 +389,7 @@ static int grgpio_probe(struct platform_device *ofdev)
- 			return -EINVAL;
- 		}
- 
--		priv->domain = irq_domain_add_linear(np, gc->ngpio,
-+		priv->domain = irq_domain_create_linear(of_fwnode_handle(np), gc->ngpio,
- 						     &grgpio_irq_domain_ops,
- 						     priv);
- 		if (!priv->domain) {
-diff --git a/drivers/gpio/gpio-lpc18xx.c b/drivers/gpio/gpio-lpc18xx.c
-index ed3f653a1dfcc..8af8ef2f39aeb 100644
---- a/drivers/gpio/gpio-lpc18xx.c
-+++ b/drivers/gpio/gpio-lpc18xx.c
-@@ -241,11 +241,9 @@ static int lpc18xx_gpio_pin_ic_probe(struct lpc18xx_gpio_chip *gc)
- 
- 	raw_spin_lock_init(&ic->lock);
- 
--	ic->domain = irq_domain_add_hierarchy(parent_domain, 0,
--					      NR_LPC18XX_GPIO_PIN_IC_IRQS,
--					      dev->of_node,
--					      &lpc18xx_gpio_pin_ic_domain_ops,
--					      ic);
-+	ic->domain = irq_domain_create_hierarchy(parent_domain, 0, NR_LPC18XX_GPIO_PIN_IC_IRQS,
-+						 of_fwnode_handle(dev->of_node),
-+						 &lpc18xx_gpio_pin_ic_domain_ops, ic);
- 	if (!ic->domain) {
- 		pr_err("unable to add irq domain\n");
- 		ret = -ENODEV;
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index ede802d8a1c24..fbfd4e1f5b0de 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -1291,7 +1291,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
- 		return 0;
- 
- 	mvchip->domain =
--	    irq_domain_add_linear(np, ngpios, &irq_generic_chip_ops, NULL);
-+	    irq_domain_create_linear(of_fwnode_handle(np), ngpios, &irq_generic_chip_ops, NULL);
- 	if (!mvchip->domain) {
- 		dev_err(&pdev->dev, "couldn't allocate irq domain %s (DT).\n",
- 			mvchip->chip.label);
-diff --git a/drivers/gpio/gpio-mxc.c b/drivers/gpio/gpio-mxc.c
-index 5feac844c70bb..af56ba9d786d3 100644
---- a/drivers/gpio/gpio-mxc.c
-+++ b/drivers/gpio/gpio-mxc.c
-@@ -499,7 +499,7 @@ static int mxc_gpio_probe(struct platform_device *pdev)
- 		goto out_bgio;
+diff --git a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+index a2caf373d88dc..8ae5e60f2e3a0 100644
+--- a/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
++++ b/drivers/gpu/drm/bridge/lontium-lt9611uxc.c
+@@ -793,7 +793,7 @@ static int lt9611uxc_firmware_update(struct lt9611uxc *lt9611uxc)
+ 		goto out;
  	}
  
--	port->domain = irq_domain_add_legacy(np, 32, irq_base, 0,
-+	port->domain = irq_domain_create_legacy(of_fwnode_handle(np), 32, irq_base, 0,
- 					     &irq_domain_simple_ops, NULL);
- 	if (!port->domain) {
- 		err = -ENODEV;
-diff --git a/drivers/gpio/gpio-mxs.c b/drivers/gpio/gpio-mxs.c
-index 024ad077e98d7..b418fbccb26c0 100644
---- a/drivers/gpio/gpio-mxs.c
-+++ b/drivers/gpio/gpio-mxs.c
-@@ -303,8 +303,8 @@ static int mxs_gpio_probe(struct platform_device *pdev)
- 		goto out_iounmap;
- 	}
- 
--	port->domain = irq_domain_add_legacy(np, 32, irq_base, 0,
--					     &irq_domain_simple_ops, NULL);
-+	port->domain = irq_domain_create_legacy(of_fwnode_handle(np), 32, irq_base, 0,
-+						&irq_domain_simple_ops, NULL);
- 	if (!port->domain) {
- 		err = -ENODEV;
- 		goto out_iounmap;
-diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index 91cea97255fa6..c3dfaed45c431 100644
---- a/drivers/gpio/gpio-pxa.c
-+++ b/drivers/gpio/gpio-pxa.c
-@@ -636,9 +636,9 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (!pxa_last_gpio)
- 		return -EINVAL;
- 
--	pchip->irqdomain = irq_domain_add_legacy(pdev->dev.of_node,
--						 pxa_last_gpio + 1, irq_base,
--						 0, &pxa_irq_domain_ops, pchip);
-+	pchip->irqdomain = irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node),
-+						    pxa_last_gpio + 1, irq_base, 0,
-+						    &pxa_irq_domain_ops, pchip);
- 	if (!pchip->irqdomain)
- 		return -ENOMEM;
- 
-diff --git a/drivers/gpio/gpio-rockchip.c b/drivers/gpio/gpio-rockchip.c
-index 73ba9d521ee22..d963581bb5361 100644
---- a/drivers/gpio/gpio-rockchip.c
-+++ b/drivers/gpio/gpio-rockchip.c
-@@ -512,7 +512,7 @@ static int rockchip_interrupts_register(struct rockchip_pin_bank *bank)
- 	struct irq_chip_generic *gc;
- 	int ret;
- 
--	bank->domain = irq_domain_add_linear(bank->of_node, 32,
-+	bank->domain = irq_domain_create_linear(of_fwnode_handle(bank->of_node), 32,
- 					&irq_generic_chip_ops, NULL);
- 	if (!bank->domain) {
- 		dev_warn(bank->dev, "could not init irq domain for bank %s\n",
-diff --git a/drivers/gpio/gpio-sa1100.c b/drivers/gpio/gpio-sa1100.c
-index 242dad763ac4d..3f3ee36bc3cb1 100644
---- a/drivers/gpio/gpio-sa1100.c
-+++ b/drivers/gpio/gpio-sa1100.c
-@@ -319,7 +319,7 @@ void __init sa1100_init_gpio(void)
- 
- 	gpiochip_add_data(&sa1100_gpio_chip.chip, NULL);
- 
--	sa1100_gpio_irqdomain = irq_domain_add_simple(NULL,
-+	sa1100_gpio_irqdomain = irq_domain_create_simple(NULL,
- 			28, IRQ_GPIO0,
- 			&sa1100_gpio_irqdomain_ops, sgc);
- 
-diff --git a/drivers/gpio/gpio-sodaville.c b/drivers/gpio/gpio-sodaville.c
-index 4b16b73878828..8f8a1c8b35c09 100644
---- a/drivers/gpio/gpio-sodaville.c
-+++ b/drivers/gpio/gpio-sodaville.c
-@@ -172,7 +172,7 @@ static int sdv_register_irqsupport(struct sdv_gpio_chip_data *sd,
- 	if (ret)
- 		return ret;
- 
--	sd->id = irq_domain_add_legacy(pdev->dev.of_node, SDV_NUM_PUB_GPIOS,
-+	sd->id = irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node), SDV_NUM_PUB_GPIOS,
- 				sd->irq_base, 0, &irq_domain_sdv_ops, sd);
- 	if (!sd->id)
- 		return -ENODEV;
-diff --git a/drivers/gpio/gpio-tb10x.c b/drivers/gpio/gpio-tb10x.c
-index f96d260a4a19d..45478370f0d1c 100644
---- a/drivers/gpio/gpio-tb10x.c
-+++ b/drivers/gpio/gpio-tb10x.c
-@@ -183,7 +183,7 @@ static int tb10x_gpio_probe(struct platform_device *pdev)
- 		if (ret != 0)
- 			return ret;
- 
--		tb10x_gpio->domain = irq_domain_add_linear(np,
-+		tb10x_gpio->domain = irq_domain_create_linear(of_fwnode_handle(np),
- 						tb10x_gpio->gc.ngpio,
- 						&irq_generic_chip_ops, NULL);
- 		if (!tb10x_gpio->domain) {
-diff --git a/drivers/gpio/gpio-twl4030.c b/drivers/gpio/gpio-twl4030.c
-index bcd692229c7c7..0d17985a5fdc4 100644
---- a/drivers/gpio/gpio-twl4030.c
-+++ b/drivers/gpio/gpio-twl4030.c
-@@ -502,7 +502,6 @@ static void gpio_twl4030_power_off_action(void *data)
- static int gpio_twl4030_probe(struct platform_device *pdev)
- {
- 	struct twl4030_gpio_platform_data *pdata;
--	struct device_node *node = pdev->dev.of_node;
- 	struct gpio_twl4030_priv *priv;
- 	int ret, irq_base;
- 
-@@ -524,8 +523,8 @@ static int gpio_twl4030_probe(struct platform_device *pdev)
- 		return irq_base;
- 	}
- 
--	irq_domain_add_legacy(node, TWL4030_GPIO_MAX, irq_base, 0,
--			      &irq_domain_simple_ops, NULL);
-+	irq_domain_create_legacy(of_fwnode_handle(pdev->dev.of_node), TWL4030_GPIO_MAX, irq_base, 0,
-+				 &irq_domain_simple_ops, NULL);
- 
- 	ret = twl4030_sih_setup(&pdev->dev, TWL4030_MODULE_GPIO, irq_base);
- 	if (ret < 0)
-diff --git a/include/linux/gpio/driver.h b/include/linux/gpio/driver.h
-index d6e38a500833f..ee5455e3e1876 100644
---- a/include/linux/gpio/driver.h
-+++ b/include/linux/gpio/driver.h
-@@ -284,8 +284,9 @@ struct gpio_irq_chip {
- 	/**
- 	 * @first:
- 	 *
--	 * Required for static IRQ allocation. If set, irq_domain_add_simple()
--	 * will allocate and map all IRQs during initialization.
-+	 * Required for static IRQ allocation. If set,
-+	 * irq_domain_create_simple() will allocate and map all IRQs
-+	 * during initialization.
- 	 */
- 	unsigned int first;
- 
+-	if (!memcmp(readbuf, fw->data, fw->size)) {
++	if (memcmp(readbuf, fw->data, fw->size)) {
+ 		dev_err(lt9611uxc->dev, "Firmware update failed\n");
+ 		print_hex_dump(KERN_ERR, "fw: ", DUMP_PREFIX_OFFSET, 16, 1, readbuf, fw->size, false);
+ 		ret = -EINVAL;
 -- 
 2.53.0
 
