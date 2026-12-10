@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913310;
-	b=raWIZVrtAUveUEJndx4KxGYfeJ0V2ItybEcz80uBGrYXlRobgfmQosDAKKqBS+b+w1/q
-	 veO0E2rhYK1ixTuGwnMoc/FbDrHYbqrIWgvOH9c9N2LBT7uRHDypdxmHs0FjaiXNnX9Z9
-	 ow9ikTkt+mVm3Cfy7aiw6CRUXjcoM0fRomKK+FcGaJ7WSPkLHKG3NKwalUnNkMw4pse9f
-	 S8WXug8eCSj/4g4xvUcxck4KextRX+N29I7o4LjISaEmRUFLsw6D0GF6rO/ay9Cn1HLI8
-	 6S8dBRAbqsvvs4w8LTcEQiX2AoglIhaz2bHYNP5HCNNeNaKEG5HwD35HkVeUg+YVBNw==
+	t=1796913313;
+	b=F93FeMtM/MZiYlGsZ3LN/Bm7kOIRiWYU/8a+plzssNTSpZyql7YBXupZnTjOyBdsITUk
+	 8kmQ/nnfjwNMvDNjvOkgAG5E9mp+nRyTgeCBHrKhyM7smjjFYi4OzdGw8FuHLV+tVhp1e
+	 TvV7KOOJnJhptm6aYkttpk0OE4jHkRHOlqoIJ+p0ICJJn0nZR+V/Li4Fzc5SowBzVv8XG
+	 hzbCPinzAk1BcQGkdK7HTeJYqge/4B8GyrwqJ5kIUSvmuqD8TzZxMAzszn5k4BGmaMjNe
+	 8dEyAaAIrFBuKvX04ng4/cCgH2uHlv+sn3kDdm1W4gq7BQUHzjitZAPpVFuFVWh72QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hhRRnBAkWlOO4CvwWkSVUF4Ny27btOC9kZFK4kWxH94=;
-	b=J6IfIPruOgIwtprv94JFuOWPNYaCHzBWdFiG83yp3+A0WGq8XXNQBiBcSDsU5fymO+HK
-	 RtO2NV5ZzWuvQrwo3QBz+05bufZi20R9W6+MufTnGFk+Dra+qgCy847IKicnyuNmBPxNt
-	 hxP0N9uuuaSLkvJmQGQMqyxFQidvHe6ww2j+0xB0MfXtwISjMKpIsnjcN1PeKv+9Bbj90
-	 gXWP1FV5STGreOoDL0DxT1NLureaKypOEDaL2R63Cz6BsY7UG/xO/1D2PQmgHDFs8ygfT
-	 mrnUUCMOAy1B1WF/JjAHoicky4lNJUz8ALoc7KhzTwPBgC6anHg+0eEFrvq7stYVagA==
+	bh=DcMtBv4W/EGpmMiztNRlGAxKalROGS2eGy07ae4AheA=;
+	b=n16ZZ3XmemTWTZSMSyCCu6l1hjTHRzBlpTF+R2V2Yil/B0nZc1+i3Z8zVtAI3DR2Mbe8
+	 EFbQyw4C89Wocmdq/qsByE4FBKRx7ldsaiZVxjyPUah7YMioi3WI9WLVghltu3tQA+DAy
+	 3lB8JAj2RcIVKub7S5eXBv65CvG3NsCQJoq4kUFhDBDMlKEOi/L26RfU2CSWJBLV66Pvm
+	 OnIBLMa+TAyDtJF37UtDy+w5UK1izYYUrjDIC+YeiHIJpADmc+PPm6GJAwatVBnl3fEva
+	 Ry+gI44g8ksYJ2ZEToj7MkHVjBbdftD/cRB6I7Mgdf5UqPeMCdpfPRrDf74zh1z5aoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f2ZZmRaL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1TEg/rZw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE4C606A335;
-	Thu, 10 Dec 2026 14:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE61606A329;
+	Thu, 10 Dec 2026 14:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f2ZZmRaL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 016691F00A14;
-	Thu, 10 Dec 2026 14:35:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1TEg/rZw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C11E91F00A12;
+	Thu, 10 Dec 2026 14:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913310;
-	bh=hhRRnBAkWlOO4CvwWkSVUF4Ny27btOC9kZFK4kWxH94=;
+	s=korg; t=1796913313;
+	bh=DcMtBv4W/EGpmMiztNRlGAxKalROGS2eGy07ae4AheA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f2ZZmRaL9PfYJg6uslR9zqA/oWb9/oHIgS+F8A5rnMbzzlm5mdeDe8AuWEnezmCHr
-	 La2s1aM7u6PRlTTPR+jDgE0WpX2vo7z4Tvp+JKDHaIv3OPCMhCcr7XHavIJB2Ay3ZX
-	 Qh8K9eaQQqqMy0Uz1/ODI1c1B/aMFoWCYktIci5Q=
+	b=1TEg/rZwiwmP4d5v16CtYPXrRe95DpT816niSKpuuED/f5OA3ZRP8+wRoIUmVP4e9
+	 WPrR0OVUupAY4I7pngmzRiZkUFHfnDvXo5Zr3gA3gCxNEGVxprowJQsnlEJ4XaGicm
+	 +Kc1GZow00/qEJH3VnPmIgRnyo/sB+ZlRg7xJHDQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Tejun Heo <tj@kernel.org>,
+	Kuba Piecuch <jpiecuch@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 434/588] scsi: ufs: hwmon, debugfs: Propagate runtime PM resume errors
-Date: Thu, 10 Dec 2026 14:38:26 +0100
-Message-ID: <20261210134042.972682810@linuxfoundation.org>
+Subject: [PATCH 6.18 452/588] sched_ext: Fix this_rq() assumptions in dispatch kfuncs
+Date: Thu, 10 Dec 2026 14:38:44 +0100
+Message-ID: <20261210134043.412787718@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,100 +68,165 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Tejun Heo <tj@kernel.org>
 
-[ Upstream commit 9eb89611d95914e47cec62826e4000396df0f953 ]
+[ Upstream commit 3dd52416e44a70bc993adb96d2e0d71b9ea21359 ]
 
-ufs_hwmon_read(), ufs_hwmon_write(), and ufs_debugfs_get_user_access()
-resume the UFS device W-LUN with ufshcd_rpm_get_sync() and ignore its
-return value. For example, for a hwmon temperature read:
+Under core scheduling, dispatch runs from within the core-wide pick and can
+target a sibling rq, so ops.dispatch() may execute on a CPU different from
+the dispatched rq's. Several kfunc paths assumed the two always coincide:
 
- 1. The W-LUN is runtime suspended.
- 2. User space reads temp1_input of the UFS hwmon device.
- 3. ufs_hwmon_read() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_hwmon_read() sends an attribute query UPIU while the W-LUN is
-    still suspended.
+- scx_dsq_move() decided whether an rq lock is held by testing this_rq()'s
+  rq flags and lock-danced accordingly. A dispatch for a sibling took the
+  unlocked-context branch and acquired the source rq lock on top of the
+  already held dispatched rq lock which could deadlock.
 
-ufs_hwmon_write() and the debugfs writers that use
-ufs_debugfs_get_user_access() (exception_event_mask and tx_eq_ctrl) follow
-the same sequence.
+- scx_bpf_sub_dispatch() dispatched this_rq() with its stashed
+  sub_dispatch_prev, which is NULL when dispatching for a sibling.
 
-Convert all three call sites to ufshcd_rpm_resume_and_get() and release
-hba->host_sem before returning the error, ahead of __acquire(ufs_debugfs)
-in ufs_debugfs_get_user_access().
+- finish_dispatch(), scx_bpf_dsq_reenq() and scx_bpf_dsq_nr_queued()
+  resolved SCX_DSQ_LOCAL to this CPU's local DSQ rather than the dispatched
+  rq's. The latter two are callable from other rq-locked operations too,
+  where SCX_DSQ_LOCAL now likewise resolves to the op's rq. This changes
+  behavior also without core scheduling, e.g. for ops.enqueue() running a
+  remote wakeup on the waking CPU, and is intended: which CPU happens to
+  execute an operation is incidental, the op's rq is what it is operating
+  on, and the resolution now matches the insert side where SCX_DSQ_LOCAL
+  dispatches land on the task's rq.
 
-Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
-Fixes: e88e2d32200a ("scsi: ufs: core: Probe for temperature notification support")
-Fixes: adbabdcf0db0 ("scsi: ufs: core: Add support to retrain TX Equalization via debugfs")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-6-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Replaced ufshcd_rpm_get_sync() with the error-checked resume helper, but dropped the __acquire(ufs_debugfs) marker and kept the older __acquires(&hba->host_sem) annotation since the lock-context infrastructure is missing. ]
+Use the rq tracked by scx_locked_rq(), which is set to the dispatched rq
+around ops invocations and NULL in unlocked contexts.
+
+Fixes: 4c95380701f5 ("sched/ext: Fold balance_scx() into pick_task_scx()")
+Cc: stable@vger.kernel.org # v6.19+
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ jpiecuch: The bug affects 6.18.y because balance_scx() runs
+  balance_one() for SMT sibling rqs under core scheduling since commit
+  7b0888b7cc19 ("sched_ext: Implement core-sched support"). Adapted path
+  to kernel/sched/ext.c, kept scx_breather(), and dropped the
+  scx_bpf_sub_dispatch() and scx_bpf_dsq_reenq() hunks which do not exist
+  in 6.18.y. ]
+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/core/ufs-debugfs.c |  8 +++++++-
- drivers/ufs/core/ufs-hwmon.c   | 12 ++++++++++--
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ kernel/sched/ext.c | 45 ++++++++++++++++++++++++++-------------------
+ 1 file changed, 26 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-debugfs.c b/drivers/ufs/core/ufs-debugfs.c
-index 6dece24baad15..9b15a0fadce6b 100644
---- a/drivers/ufs/core/ufs-debugfs.c
-+++ b/drivers/ufs/core/ufs-debugfs.c
-@@ -68,12 +68,18 @@ static int ee_usr_mask_get(void *data, u64 *val)
- static int ufs_debugfs_get_user_access(struct ufs_hba *hba)
- __acquires(&hba->host_sem)
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 031fa419ce4ba..793a4e0e509a5 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -2084,7 +2084,7 @@ static void finish_dispatch(struct scx_sched *sch, struct rq *rq,
+ 
+ 	BUG_ON(!(p->scx.flags & SCX_TASK_QUEUED));
+ 
+-	dsq = find_dsq_for_dispatch(sch, this_rq(), dsq_id, p);
++	dsq = find_dsq_for_dispatch(sch, rq, dsq_id, p);
+ 
+ 	if (dsq->id == SCX_DSQ_LOCAL)
+ 		dispatch_to_local_dsq(sch, rq, dsq, p, enq_flags);
+@@ -5820,9 +5820,8 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
  {
-+	int err;
+ 	struct scx_sched *sch = scx_root;
+ 	struct scx_dispatch_q *src_dsq = kit->dsq, *dst_dsq;
+-	struct rq *this_rq, *src_rq, *locked_rq;
++	struct rq *p_rq, *src_rq, *locked_rq;
+ 	bool dispatched = false;
+-	bool in_balance;
+ 	unsigned long flags;
+ 
+ 	/*
+@@ -5838,19 +5837,23 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 		return false;
+ 
+ 	/*
+-	 * Can be called from either ops.dispatch() locking this_rq() or any
+-	 * context where no rq lock is held. If latter, lock @p's task_rq which
+-	 * we'll likely need anyway.
++	 * Can be called from either ops.dispatch() holding the dispatched rq's
++	 * lock or any context where no rq lock is held. If latter, lock @p's
++	 * task_rq which we'll likely need anyway.
+ 	 */
+ 	src_rq = task_rq(p);
+ 
+ 	local_irq_save(flags);
+-	this_rq = this_rq();
+-	in_balance = this_rq->scx.flags & SCX_RQ_IN_BALANCE;
+ 
+-	if (in_balance) {
+-		if (this_rq != src_rq)
+-			switch_rq_lock(this_rq, src_rq);
++	/*
++	 * Under core scheduling, dispatch can run for a sibling rq, so the
++	 * locked rq is not necessarily this CPU's.
++	 */
++	locked_rq = scx_locked_rq();
 +
- 	down(&hba->host_sem);
- 	if (!ufshcd_is_user_access_allowed(hba)) {
- 		up(&hba->host_sem);
- 		return -EBUSY;
++	if (locked_rq) {
++		if (locked_rq != src_rq)
++			switch_rq_lock(locked_rq, src_rq);
+ 	} else {
+ 		raw_spin_rq_lock(src_rq);
  	}
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err) {
-+		up(&hba->host_sem);
-+		return err;
-+	}
- 	return 0;
- }
+@@ -5862,7 +5865,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 	 */
+ 	scx_breather(src_rq);
  
-diff --git a/drivers/ufs/core/ufs-hwmon.c b/drivers/ufs/core/ufs-hwmon.c
-index 34194064367ff..cbdfd26d30010 100644
---- a/drivers/ufs/core/ufs-hwmon.c
-+++ b/drivers/ufs/core/ufs-hwmon.c
-@@ -61,7 +61,11 @@ static int ufs_hwmon_read(struct device *dev, enum hwmon_sensor_types type, u32
- 		return -EBUSY;
+-	locked_rq = src_rq;
++	p_rq = src_rq;
+ 	raw_spin_lock(&src_dsq->lock);
+ 
+ 	/*
+@@ -5878,7 +5881,7 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
  	}
  
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err) {
-+		up(&hba->host_sem);
-+		return err;
-+	}
+ 	/* @p is still on $src_dsq and stable, determine the destination */
+-	dst_dsq = find_dsq_for_dispatch(sch, this_rq, dsq_id, p);
++	dst_dsq = find_dsq_for_dispatch(sch, locked_rq ?: this_rq(), dsq_id, p);
  
- 	switch (attr) {
- 	case hwmon_temp_enable:
-@@ -113,7 +117,11 @@ static int ufs_hwmon_write(struct device *dev, enum hwmon_sensor_types type, u32
- 		return -EBUSY;
+ 	/*
+ 	 * Apply vtime and slice updates before moving so that the new time is
+@@ -5891,14 +5894,14 @@ static bool scx_dsq_move(struct bpf_iter_scx_dsq_kern *kit,
+ 		p->scx.slice = kit->slice;
+ 
+ 	/* execute move */
+-	locked_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
++	p_rq = move_task_between_dsqs(sch, p, enq_flags, src_dsq, dst_dsq);
+ 	dispatched = true;
+ out:
+-	if (in_balance) {
+-		if (this_rq != locked_rq)
+-			switch_rq_lock(locked_rq, this_rq);
++	if (locked_rq) {
++		if (locked_rq != p_rq)
++			switch_rq_lock(p_rq, locked_rq);
+ 	} else {
+-		raw_spin_rq_unlock_irqrestore(locked_rq, flags);
++		raw_spin_rq_unlock_irqrestore(p_rq, flags);
  	}
  
--	ufshcd_rpm_get_sync(hba);
-+	err = ufshcd_rpm_resume_and_get(hba);
-+	if (err) {
-+		up(&hba->host_sem);
-+		return err;
-+	}
+ 	kit->cursor.flags &= ~(__SCX_DSQ_ITER_HAS_SLICE |
+@@ -6330,6 +6333,10 @@ __bpf_kfunc void scx_bpf_kick_cpu(s32 cpu, u64 flags)
+  *
+  * Return the number of tasks in the DSQ matching @dsq_id. If not found,
+  * -%ENOENT is returned.
++ *
++ * %SCX_DSQ_LOCAL resolves to the local DSQ of the rq the current scheduler
++ * operation is locked to - e.g. the rq being dispatched for in ops.dispatch() -
++ * or the calling CPU's when no rq is locked.
+  */
+ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
+ {
+@@ -6346,7 +6353,7 @@ __bpf_kfunc s32 scx_bpf_dsq_nr_queued(u64 dsq_id)
+ 	}
  
- 	if (val == 1)
- 		err = ufshcd_update_ee_usr_mask(hba, MASK_EE_URGENT_TEMP, 0);
+ 	if (dsq_id == SCX_DSQ_LOCAL) {
+-		ret = READ_ONCE(this_rq()->scx.local_dsq.nr);
++		ret = READ_ONCE((scx_locked_rq() ?: this_rq())->scx.local_dsq.nr);
+ 		goto out;
+ 	} else if ((dsq_id & SCX_DSQ_LOCAL_ON) == SCX_DSQ_LOCAL_ON) {
+ 		s32 cpu = dsq_id & SCX_DSQ_LOCAL_CPU_MASK;
 -- 
 2.53.0
 
