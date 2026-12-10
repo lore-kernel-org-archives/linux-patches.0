@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911518;
-	b=OCQAcVxVaLZPmG6ZyJPu4+IU6MmErB/zR3DuLUkJJqNQbeSNDZvDTReQ1NzWy0L5RLuH
-	 XtzcxBAZWKIYcjCUFkYyFpSc3pLSUf8QqqFmbZciAgzk168zcnZZ3+KQPAqTrXcQyQpqk
-	 druF7W7AnwvbRLa1/CA3/QyFD8zz3dvml8rolZMMjijjakACSSHU6qyrqFq/0LHP59F5x
-	 wMLOnJiHxWjaFWw9FdB2/Vp70Z39MCzXClSFJpt+83vcBJ3rIQfrh0Euscl+M/X9QKUEA
-	 InZo03OHbEix9K8IthaZbzW1stJH48N7aGKdYVVA+jzXhVrdUS41XNdWvT2ImzORf/g==
+	t=1796911521;
+	b=5i+FTijpjg0pCeaKrLUp1s0h5qS2gTwBndv68/k2sWDkO8ADHIdDRtCCn1jqU5GNBh2C
+	 0rK/tfceVNTC3DJhMXt1vKEs2De2ReR5tRgqWdVYJs/Xe5mXaQoju4+2BLrPmYw9PAkin
+	 t8HuJpdpGh8UDtHRumoP355YIBkOh2qcpYJQ5lYiUzSRwO+/tJQjH7KJF/TNcYu0omBBx
+	 O47bfvWYGtase75FfOTr5hoq/izXWM2xeMRS2QEjFyd+5QOaAY5dDnJx1OmrklcNd0Wrn
+	 1ojHTonST0oSlA2nCf+QQLneZj3M4dQQRrvrGIjrwTLlk6Pr98b5KAst01Rpm/T4vHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7YkAUGwnfySL90Lc2PU+/SZ9uDx1l13fHsIT+qjJFaw=;
-	b=aPBlTh9Sm0gvHGJLImtOvo4H7saRW6W5JCaaZV+ad3CaUH0NKoE/R2YHLj3izYsaSJ1P
-	 ei0xVDGqqfvZTOogeqij5dPtgrwLREDEA0utgU+Ba+LfHVosGlEJcHNSxlsA0F7gcR7Go
-	 AL6u1LBu+TiEDXBhxGDnVpS0qJ+ahLVFo3GbLSgMH19WV1nHNmrd5TOc9EuGayNxJU6aF
-	 IVZkGCHSax9O+arjJLjKV866Q7xVs+aExbk5tlABFBNspxfmwLfwa0GwPg4fVgFkE20j/
-	 um4z2q4DrfyKRXW4SZy/7rNrboDWYspdNmlnx5uTzHr7CKerd+dK37G8sUI9WysLAWw==
+	bh=guqGlsqR1uX7xaiJxygtVdjjb+MVzJ3GXIOe7GFMfRk=;
+	b=DGFiwfZsBqXlECtEZHdbW4ak4BjsxFnSa9zRUFWKNcfH1x3QWNZjt8+CSVrVj/17DlxI
+	 Hx5eyFck336AUlRYser2dovt7jgKwMtWpf7yKRKGmevyG6Q9yQjRBCh9Vw1w1sTPchFmI
+	 iv/tr90jwOJ6s/v5BulgX8KKffA6ZpfAzu9RB9dNc4i4LUlWzxvuZRbiNtpgbnPHpEuZK
+	 0QHbHUjcnrrNqUzSHCsqiRV8jt9zKYCNR5J1omwGlcgKzRh4/PRZm1Orzy9WebO4CVFzi
+	 8zs21NgIjk5zqri0NI3K2jZ65asGXeus4m+0/oN4owGJaSty4qR/ivX2y0JC1CvfKXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEHIgv5V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPFlsP1a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED52606AEAA;
-	Thu, 10 Dec 2026 14:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA6B606A33E;
+	Thu, 10 Dec 2026 14:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEHIgv5V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDC691F00ACB;
-	Thu, 10 Dec 2026 14:05:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPFlsP1a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 939C71F00A1F;
+	Thu, 10 Dec 2026 14:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911518;
-	bh=7YkAUGwnfySL90Lc2PU+/SZ9uDx1l13fHsIT+qjJFaw=;
+	s=korg; t=1796911521;
+	bh=guqGlsqR1uX7xaiJxygtVdjjb+MVzJ3GXIOe7GFMfRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BEHIgv5VIOTKXPTGv+LcC1BS0LrbSFWs0UY9xxypBVmq8+LbixADrvGR3jfe+h1Y6
-	 HWhUJ7TnqfR0rAZ0pRJSYgxA1sB67H62lqMLQRcO6V6nTZXYQAZpdJPZtpwevwG8TE
-	 4uc+U8bBDBrqtJWU9IJR0lSl9EsrxhgrM80rAmcA=
+	b=XPFlsP1aPQAWsftfx0sFuSxPHHIobvexGMGNA5Xr3RlEnwgkXkRmucPPwRdbYtfbo
+	 WN92te0sLPkU3aRozPyKYjP+ZflUYiwcQInqXkcFNmPE7QDB93CdblNKJQIaFNuIMQ
+	 rEJa4xRMtOJ83PvNocdTKp9vtvNORB41GWjf1FTE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot <sashiko-bot@kernel.org>,
-	Yige Jiang <yigejiang86@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>
-Subject: [PATCH 7.3 455/509] virtio: Release the OF node when unregistering the device
-Date: Thu, 10 Dec 2026 14:40:02 +0100
-Message-ID: <20261210134035.413552299@linuxfoundation.org>
+	Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+	Jerome Mohm <jrmmhm.kernel@eldare.de>,
+	Stefano Garzarella <sgarzare@redhat.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 7.3 456/509] vsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE reads
+Date: Thu, 10 Dec 2026 14:40:03 +0100
+Message-ID: <20261210134035.442151294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,57 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yige Jiang <yigejiang86@gmail.com>
+From: Jerome Mohm <jrmmhm.kernel@eldare.de>
 
-commit b31ad78b6fc87209556621f615020fc02390f005 upstream.
+commit a4b5c8d6de914d4a9d78b1f5a30e0e66c031d650 upstream.
 
-virtio_device_of_init() acquires the OF node reference once during device
-registration. virtio_dev_remove() currently puts it on each driver unbind,
-although rebinding the driver does not acquire a new reference. Repeated
-unbinds can therefore consume references not owned by the virtio device.
-Conversely, unregistering a device that never bound to a driver leaves
-the reference held.
+On a vsock socket in a sockmap, vsock_bpf_recvmsg() sends zero-length,
+MSG_OOB and MSG_ERRQUEUE reads down the sockmap path whenever the psock
+queue has data or nothing is queued at all. That path copies from the
+psock queue and waits for data, and it handles none of these reads:
 
-Move the put to unregister_virtio_device() so it is paired with device
-registration. Save the node pointer before device_unregister(), which
-can free the virtio device, and put it after unregister has completed the
-driver removal.
+ - a zero-length read with data in the psock queue spins with the
+   socket lock held, and the delivery worker blocks on that lock;
+ - MSG_ERRQUEUE consumes stream bytes from the psock queue, and the
+   zero-length MSG_ERRQUEUE read that MSG_ZEROCOPY users make to collect
+   completions gets -EAGAIN or blocks instead of reading the error
+   queue;
+ - MSG_OOB consumes ordinary stream bytes or waits for data, where a
+   connected native socket returns -EOPNOTSUPP.
 
-Fixes: 694a1116b405 ("virtio: Bind virtio device to device-tree node")
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/sashiko-outbox-203883@kernel.org/
+Hand these reads to __vsock_recvmsg(), the path of a socket outside a
+sockmap, which does not wait for any of them. They now take one path,
+so the order of the checks no longer matters.
+
+Discovered by an LLM.
+
+Fixes: 634f1a7110b4 ("vsock: support sockmap")
+Suggested-by: Alexei Starovoitov <alexei.starovoitov@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261119085343.virtio-of-node-a02bd3cf522b@gmail.com>
+Signed-off-by: Jerome Mohm <jrmmhm.kernel@eldare.de>
+Acked-by: Stefano Garzarella <sgarzare@redhat.com>
+Link: https://patch.msgid.link/20261114-kbh3-1-022-fix-v2-v6-1-96b6029bbffa@eldare.de
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/virtio/virtio.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/vmw_vsock/vsock_bpf.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/virtio/virtio.c
-+++ b/drivers/virtio/virtio.c
-@@ -381,8 +381,6 @@ static void virtio_dev_remove(struct dev
+--- a/net/vmw_vsock/vsock_bpf.c
++++ b/net/vmw_vsock/vsock_bpf.c
+@@ -80,6 +80,9 @@ static int vsock_bpf_recvmsg(struct sock
+ 	struct vsock_sock *vsk;
+ 	int copied;
  
- 	/* Acknowledge the device's existence again. */
- 	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
--
--	of_node_put(dev->dev.of_node);
- }
- 
- /*
-@@ -604,10 +602,12 @@ EXPORT_SYMBOL_GPL(is_virtio_device);
- 
- void unregister_virtio_device(struct virtio_device *dev)
- {
-+	struct device_node *np = dev->dev.of_node;
- 	int index = dev->index; /* save for after device release */
- 
- 	virtio_debug_device_exit(dev);
- 	device_unregister(&dev->dev);
-+	of_node_put(np);
- 	ida_free(&virtio_index_ida, index);
- }
- EXPORT_SYMBOL_GPL(unregister_virtio_device);
++	if (unlikely(!len || (flags & (MSG_OOB | MSG_ERRQUEUE))))
++		return __vsock_recvmsg(sk, msg, len, flags);
++
+ 	psock = sk_psock_get(sk);
+ 	if (unlikely(!psock))
+ 		return __vsock_recvmsg(sk, msg, len, flags);
 
 
