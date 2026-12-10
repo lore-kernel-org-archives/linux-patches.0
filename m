@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914290;
-	b=ibLfCipWcdRzJQUZZiAAr7dmm0x7wNElldcThcUpjxqVhGt4r0c5GB9k1zni2A9TYLyo
-	 zgPjfAvmpu91a2VJhB9zUY7ihl9dZy6VNgmxupssy6Y8LluWHXVmADHtUi9lWmxfRNgzn
-	 XqZMmMXMuA7SEa1Gu9TBV+6z/tdwy9EvIlVBY137p6pe9qIwn9sEicgJZhQiSD8B6rxDi
-	 ICsYeBtdCRRFTrTqz3Jo/E7hj56CjXzs92gyz4ayWgagDTib7WBs6pEY5+Q26AhiVXS52
-	 wLOQwphpnjN+ZuxPf76iqkXjYCsJ5ovsm+sLRXo2THmJrFKZCsm6SlB9aPVwYqfxFMw==
+	t=1796914293;
+	b=0zHnq8tB9IS4sAHCah7uSkKIwJa2BXXfLQVTdBDdfLja2nAnI8BS3EnG9QQMoHhrv703
+	 97zXf9SwxqR9XPrcrz/cq6a5wUBsJ8wzwswk9iKIfwUMKC8e/Ws3btDn7d8RNSENBX53J
+	 bD+H22aBx4nciWQApHLeO7pJp6oQmgebbyQ0K5ed1eCVf2nGP4mZLYbRvJmiYvVLqTA5p
+	 6orvN46vmAbxeDRnwb0JlpSvjC/DtjuQ5UAHN+MAs7iYH2lt0htMyYTHR9kBxW+vuR9cc
+	 ptUnoGlcARdJckdrZBjgqjEUOk0p1MPrvO40HS4fAxj2w/dQYvLBpQ6cz6IF2PhFXhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914293;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jvgzfVc9tgFICxDs9soj+gN6MZj01cL1sCIBB8IoQNI=;
-	b=jK0FvQXYYcjbC+IO3Q3mPAr+qffnGFmwuqgA0ni2JyHEe3c30UjZssIij4+rfjMhj7w2
-	 A/SuSRk/BR/ASJFyvgj5QOi+5lP4IULiL2jQO3t0mhz6WaOPUteLBK+v1Err7Is7RTk/Z
-	 TSefOZZEPjHmbHtckFY5JxxnkFStrJnhDEzNNDU3H94ionYtyiesLgVAfO9m3vUKTbdwN
-	 QE7B/IHfN1sqCHsQ8TBMikIR+8Xng2eHlv7Q7jvAX/5n7/NDxB3GiuU6Br4TA7RQ5DmjX
-	 no0v1oniejHSLPsQpytRiNgZOX7QfA2P+FuJZSPlH6aNHB3B2+JWK5O6BS9sYb+WO7A==
+	bh=KszPLEwZ/uxHGOgkl011Sy+pYZM30FYn/5gz5ZWsSxI=;
+	b=tfq8YXv3HhbzSUJfU5PNZUtD839EJuZkaDD+yDLWHpyHoGado4esYv9fiGLiWt1oJhok
+	 LsdP9zezcdt0m+IVD5V0ajzVj7cwk7YBYANEH6HqukoK3oRmDY4qQS1o8WrCo/15GgZEK
+	 8HfrjExbxrdchTsOLK5uyJK2WC6irPOPF3vo06A3hz1keRSvB2wSasUdVwGTEGIw0+fxr
+	 SnfeFSZN54w16XqERjnlsrjtEhCke/sTSH1R1jM2Dv0HrYVBnEX1xQDjSlG25ba13zTX5
+	 NghYJQarIgeZCxm3KroQhlAcICb2KGULKKN6o2W4DRQbDpR/o4vbskSzLep6M1rC1cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8z6fhKH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EJ6H/Do/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9C6606A31D;
-	Thu, 10 Dec 2026 14:51:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21419606A329;
+	Thu, 10 Dec 2026 14:51:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8z6fhKH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7AD1F00936;
-	Thu, 10 Dec 2026 14:51:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EJ6H/Do/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7832B1F00936;
+	Thu, 10 Dec 2026 14:51:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914290;
-	bh=jvgzfVc9tgFICxDs9soj+gN6MZj01cL1sCIBB8IoQNI=;
+	s=korg; t=1796914293;
+	bh=KszPLEwZ/uxHGOgkl011Sy+pYZM30FYn/5gz5ZWsSxI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q8z6fhKHUsD7fAArMk2FkNieJfnURzyIp8fNmMqMcch6nVKNALWoKAboBp9x2iAJ6
-	 jS5Xa/BR9o0WqIbxARMqGDS9RaRCvNICK23/5vCAUi1OQYzBeD2kbFGcIFJx0hxfEl
-	 qbKrBqln0uqBl0CnvWYbVgbRuRXmI7FG72l9crLM=
+	b=EJ6H/Do/hBp0mG1fxYyJVaGmRIVBv2g0wcPw7bnCT4xB7hCfAWuJEfC2VkIigYsUd
+	 eNZLs7XNiP9jKJ0h0Lnxnqkax7EQd/vG2XRCn/xCHfOjWTdlDPaowyIZhKnL984j0D
+	 aocsZGhbLg9TZklI+mH996qtENHsNXxhpfijGy4o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Linus Walleij <linusw@kernel.org>,
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 214/592] pinctrl: meson: meson8: fix I2S pin group names
-Date: Thu, 10 Dec 2026 14:34:45 +0100
-Message-ID: <20261210134037.900090948@linuxfoundation.org>
+Subject: [PATCH 6.12 215/592] btrfs: fix anon_dev leak when snapshot creation races with a root read
+Date: Thu, 10 Dec 2026 14:34:46 +0100
+Message-ID: <20261210134037.924145742@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,40 +69,123 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 0f85a905e756d149e65a7f0de821334145321ad5 ]
+[ Upstream commit 3d636a60fcafca5fa70a5d419111708429c53d48 ]
 
-The I2S pin groups are registered without the _pins suffix, but the
-i2s_groups array still references them with the _pins suffix.
-Update the group names so that the I2S pin groups can be referenced.
+[BUG]
+When create_snapshot() fails after the new snapshot root is already
+cached (e.g. by a backref lookup), an anonymous block device ID can be
+leaked.
 
-Fixes: 64f6d07ba74c ("pinctrl: meson: meson8: add support for the I2S and SPDIF pins")
-Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+[CAUSE]
+The leak call chain looks like the following:
+
+ create_snapshot()
+ |- btrfs_commit_transaction()
+ |  \- create_pending_snapshot()
+ |     \- pending->snap = btrfs_get_new_fs_root()
+ |        \- btrfs_get_root_ref()
+ |           |- free_anon_bdev(*anon_dev);
+ |           |- *anon_dev = 0;
+ |           |  ^^^ found the cached root, freeing the preallocated
+ |           |      anon_dev and retry
+ |           |
+ |           |- root = btrfs_lookup_fs_root()
+ |           \- return root;
+ |              ^^^ now pending->snap is the cache root.
+ |
+ |- btrfs_orphan_cleanup() fails
+ \- fail:
+    \- pending_snapshot->snap->anon_dev = 0
+       ^^^ clears the cached root's ID which is not the preallocated ID.
+           Furthermore, the old ID is not released, causing a leak.
+
+[FIX]
+Make the ownership of the preallocated ID explicit: btrfs_get_root_ref()
+now sets *anon_dev to 0 whenever it consumes the ID.
+
+This makes pending_snapshot->anon_dev non-zero only if it has not been
+consumed, so the "prevent double freeing" hack in create_snapshot() is no
+longer needed.
+
+Remove it, along with the now redundant anon_dev resets in
+create_snapshot() and create_subvol().
+
+Thankfully this is really hard to hit, the window is pretty small, so
+it's just to make the ID ownership more explicit and consistent.
+
+Fixes: 2dfb1e43f57d ("btrfs: preallocate anon block device at first phase of snapshot creation")
+Assisted-by: LLM (planning and coding)
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/meson/pinctrl-meson8.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/btrfs/disk-io.c | 7 +++++++
+ fs/btrfs/ioctl.c   | 8 +-------
+ 2 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/pinctrl/meson/pinctrl-meson8.c b/drivers/pinctrl/meson/pinctrl-meson8.c
-index 3da7f3799c3f6..1f58752637a33 100644
---- a/drivers/pinctrl/meson/pinctrl-meson8.c
-+++ b/drivers/pinctrl/meson/pinctrl-meson8.c
-@@ -923,9 +923,9 @@ static const char * const i2c_b_groups[] = {
- };
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index e49072f7ea027..5f8b24ca928ab 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -1276,6 +1276,8 @@ void btrfs_free_fs_info(struct btrfs_fs_info *fs_info)
+  * @objectid:	root id
+  * @anon_dev:	preallocated anonymous block device number for new roots,
+  *		pass NULL for a new allocation.
++ *		If the ID is consumed, *@anon_dev is set to 0.
++ *		Otherwise the caller needs to release the ID.
+  * @check_ref:	whether to check root item references, If true, return -ENOENT
+  *		for orphan roots
+  */
+@@ -1362,6 +1364,9 @@ static struct btrfs_root *btrfs_get_root_ref(struct btrfs_fs_info *fs_info,
+ 		}
+ 		goto fail;
+ 	}
++	/* The new root owns the preallocated anon_dev now. */
++	if (anon_dev)
++		*anon_dev = 0;
+ 	return root;
+ fail:
+ 	/*
+@@ -1396,6 +1401,8 @@ struct btrfs_root *btrfs_get_fs_root(struct btrfs_fs_info *fs_info,
+  * @objectid:	tree objectid
+  * @anon_dev:	if NULL, allocate a new anonymous block device or use the
+  *		parameter value if not NULL
++ *		Check the comment of btrfs_get_root_ref() on the lifespan
++ *		of @anon_dev if not NULL.
+  */
+ struct btrfs_root *btrfs_get_new_fs_root(struct btrfs_fs_info *fs_info,
+ 					 u64 objectid, dev_t *anon_dev)
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index aa49622cd302a..1583379c7b8cb 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -738,10 +738,8 @@ static noinline int create_subvol(struct mnt_idmap *idmap,
+ 		btrfs_abort_transaction(trans, ret);
+ 		goto out;
+ 	}
+-	/* anon_dev is owned by new_root now. */
+-	anon_dev = 0;
+ 	BTRFS_I(new_inode_args.inode)->root = new_root;
+-	/* ... and new_root is owned by new_inode_args.inode now. */
++	/* new_root is owned by new_inode_args.inode now. */
  
- static const char * const i2s_groups[] = {
--	"i2s_out_ch45", "i2s_out_ch23_pins", "i2s_out_ch01_pins",
--	"i2s_in_ch01_pins", "i2s_lr_clk_in_pins", "i2s_ao_clk_in_pins",
--	"i2s_am_clk_pins", "i2s_out_ch78_pins"
-+	"i2s_out_ch45", "i2s_out_ch23", "i2s_out_ch01",
-+	"i2s_in_ch01", "i2s_lr_clk_in", "i2s_ao_clk_in",
-+	"i2s_am_clk", "i2s_out_ch78"
- };
+ 	ret = btrfs_record_root_in_trans(trans, new_root);
+ 	if (ret) {
+@@ -896,11 +894,7 @@ static int create_snapshot(struct btrfs_root *root, struct inode *dir,
  
- static const char * const sd_c_groups[] = {
+ 	d_instantiate(dentry, inode);
+ 	ret = 0;
+-	pending_snapshot->anon_dev = 0;
+ fail:
+-	/* Prevent double freeing of anon_dev */
+-	if (ret && pending_snapshot->snap)
+-		pending_snapshot->snap->anon_dev = 0;
+ 	btrfs_put_root(pending_snapshot->snap);
+ 	btrfs_block_rsv_release(fs_info, block_rsv, (u64)-1, NULL);
+ 	if (qgroup_reserved)
 -- 
 2.53.0
 
