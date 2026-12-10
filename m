@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916804;
-	b=Lar4np18V6HuAoRE5Y1b0d3Q5GYOWYjlYBqLLUKd9TpLLyi/iwOSPC6FNTT9B0cKQzDk
-	 QaBr30PlIAYZ8jacOgkQOLbPUpWJD8NClP9PlHRolrM0kRYG12YtLHXHzF0NcFKtsX6DB
-	 XuKSUNtBwX8ElvE42II3hNW4V7l918Ml+4193gKP0dSbYnpWbD7cKNrT1ZFnj3EuVGZA2
-	 udOPagLtbbfV/WU7h64AUPDaU9hh8YhTT4+KcqrUFREj6MSKTulzsDHy56xwXIyxX0ML8
-	 HyE6dyrw+9mvrqZXb217zhhd3hG1QyL89TOB+0+umHf29ndItIWhCd87P1x8QfzK//A==
+	t=1796916807;
+	b=dSJACVWvJyaN1vSJDzV+2ljiLkGVbg55vmpXsJlrm9P+AZk8jQcOke0FrlPD2ordtNnA
+	 84kIwdpO0wa6GuwpzZvEtLJg40A4NGTvzm6+m1IDSerZaRgNZ/7ef8+TWEEtcf1AqbFq8
+	 vJGk0Zi3FnUe4sjBahyyXcDy3NkyP0aQV8RmetMk9TmQ/MDyB2zysQcfqHXOXB78jQ4Iq
+	 oiggMghIpbxWF9vVuM1L8ic0/O3P+S8fp9lUWfuGsbgXTw8P8EViH8j3t7XOmex4svKZ/
+	 WxYoO3Boi0zb2P4AFWlabPkpWcr6ymim8FzsN7pui57UKJJUc6wgkrMayE8DNQhxHYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Djg5uJTwDFQP25M0TJlYvJdz4tS3PvbzUUClDI6QRyA=;
-	b=RWkXRP8zWOiewJmAFSUqxu5M4u7W4/aUt97KDpdt31Rau7cPvxEb5xqSAWymcyhH7XXv
-	 q1df1ZZ4Cj/c+2lSJ0Q3ACL6H3ud44WyJzRgLTKFF04fqZXj9BlYpsnKsJATpg8pdD5or
-	 tWlZI0VpugAPwiFhGbKzit8qa5hOq5TZvLThPfZveA/YJ7K5Yd003/KSqorw8YoQjxbMU
-	 6x8YMvH4YTF6hLbmygxztiSBTTQK4Kemqf6rcdVl5vuMlhDvDCDUxvYK4sPWgDXpVaG81
-	 edjqhQah5MpUYqRBc+fRnBGOwRXlowI+jc4UmBWFrj+7rDXe9NMAgsda5KAVAyF2a/w==
+	bh=SciQP/sxqTYIF69GsVOjCrhrHEuXyP9oUu+M8pYBh6E=;
+	b=nNFWQBZ+7XNJg5yreiVdI941zirjmNZRR3cbTPQjNtuFdTVTR3WZaAqIGgzf9/ngeDCv
+	 w5eC4pceffXpQtuA3+nd38WMEQDmfXZUYxHISJdJTCnfT6gzfIox5X4IQPqnmSuaOuC25
+	 ADdS8fo6V3g8eEOFNPoaQaFmIq2svKSI+vyOoAkUTGXlNykZSCmn0XKFqSz+wRE6uKD8x
+	 4NtF7H3XabFzSthHSkG7AnWf6H7PWN6C8VgQJv6FRFxqzrkRD/ApYRaEXClriZm8LPeT+
+	 iOKuth7W4xVmfQ1E7vl9fd4YZtQ4BTjGxgK7d/9+5ozS6WSV40vK0GdNXSgt/Gy8Qcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d0VVbezF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dcZ6p6MT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7785B606A31D;
-	Thu, 10 Dec 2026 15:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CAA606A329;
+	Thu, 10 Dec 2026 15:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d0VVbezF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C38871F00936;
-	Thu, 10 Dec 2026 15:33:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dcZ6p6MT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963C81F0092B;
+	Thu, 10 Dec 2026 15:33:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916804;
-	bh=Djg5uJTwDFQP25M0TJlYvJdz4tS3PvbzUUClDI6QRyA=;
+	s=korg; t=1796916807;
+	bh=SciQP/sxqTYIF69GsVOjCrhrHEuXyP9oUu+M8pYBh6E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d0VVbezFbiJRox3J1E3Hk/ULe6U+xjxf0gAEeNs3XunXcGN58MORTGlH7jNWrKOXg
-	 nL/A3wSxOtofc/uXdwVdhrR9EK4rO9/5f6ZKGezx2zOueP7ECK89iOUGgDO6Mp3E/7
-	 bEcnh5cvD1r/99XWbljAympEu96jfGfVIUEFqnfk=
+	b=dcZ6p6MTm3SpvGM1TxqpMUEu/Sy6x7F+/JFil/LOFrJ0eMFXqKddAGHUjtHZiXCV/
+	 6cU6sfTWM/pCDBOpmckEnHEqKbdIJsQBCcP+UXh3J8v5Q5Qd/KEW4D01EithI8Uxeu
+	 NbU264qGHjCi1XOtZgS88xMEOofnjq9yQ5WBGx8w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
+	David Yang <mmyangfl@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 479/502] watchdog: sbsa: Evaluate MediaTek WS0 workaround after IRQ fallback
-Date: Thu, 10 Dec 2026 14:40:27 +0100
-Message-ID: <20261210134035.815659456@linuxfoundation.org>
+Subject: [PATCH 6.6 480/502] watchdog: sp805: re-enable the clock in the restart handler
+Date: Thu, 10 Dec 2026 14:40:28 +0100
+Message-ID: <20261210134035.841125202@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,76 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: David Yang <mmyangfl@gmail.com>
 
-commit f4bad0cee5aeeff5bfc515d8973d06279d050a82 upstream.
+commit 53047bfedfb81a190c90c9b6b1713e770adc03cf upstream.
 
-sbsa_gwdt_probe() calls sbsa_gwdt_get_version() and applies the
-MediaTek WS0 race workaround before attempting to request the WS0
-interrupt.  If platform_get_irq() or devm_request_irq() fails and the
-driver falls back to single-stage mode (action = 0), neither
-need_ws0_race_workaround nor wdd->min_timeout is updated, leaving
-MediaTek rev 0 hardware without the workaround.
+wdt_restart() fail to reboot the system if the watchdog counter clock
+was previously disabled: If userspace cleanly stops the watchdog, the
+core calls wdt_disable() which disables wdt->clk. No reset comes.
 
-Move sbsa_gwdt_get_version(), max_hw_heartbeat_ms initialisation, and the
-need_ws0_race_workaround check after the IRQ setup block.
+Re-enable the clock in it as in npcm_wdt. The watchdog .restart()
+callback runs in atomic context: get the clock with
+devm_clk_get_optional_prepared() at probe time and keep it prepared for
+the lifetime of the driver, so the restart handler only needs
+clk_enable(), which is safe in atomic context.
 
-Fixes: 48defdf6b083 ("watchdog: sbsa: Adjust keepalive timeout to avoid MediaTek WS0 race condition")
-Closes: https://sashiko.dev/#/bug/linux-01e7e345-bbe4-47e2-a2be-00d65eb15869
+Link: https://lore.kernel.org/r/20260911031916.A8E051F000FF@smtp.kernel.org
+Fixes: 6c5c0d48b686 ("watchdog: sp805: add restart handler")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261203173039.1142495-5-lee@kernel.org
+Signed-off-by: David Yang <mmyangfl@gmail.com>
+Link: https://patch.msgid.link/20261121204528.2435533-1-mmyangfl@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/sbsa_gwdt.c |   30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ drivers/watchdog/sp805_wdt.c |   17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
---- a/drivers/watchdog/sbsa_gwdt.c
-+++ b/drivers/watchdog/sbsa_gwdt.c
-@@ -328,20 +328,6 @@ static int sbsa_gwdt_probe(struct platfo
- 	wdd->timeout = DEFAULT_TIMEOUT;
- 	watchdog_set_drvdata(wdd, gwdt);
- 	watchdog_set_nowayout(wdd, nowayout);
--	sbsa_gwdt_get_version(wdd);
--	if (gwdt->version == 0)
--		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
--	else
--		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
--
--	if (gwdt->need_ws0_race_workaround) {
--		/*
--		 * A timeout of 3 seconds means that WOR will be set to 1.5
--		 * seconds and the heartbeat will be scheduled every 2.5
--		 * seconds.
--		 */
--		wdd->min_timeout = 3;
--	}
+--- a/drivers/watchdog/sp805_wdt.c
++++ b/drivers/watchdog/sp805_wdt.c
+@@ -138,6 +138,13 @@ wdt_restart(struct watchdog_device *wdd,
+ {
+ 	struct sp805_wdt *wdt = watchdog_get_drvdata(wdd);
  
- 	status = readl(cf_base + SBSA_GWDT_WCS);
- 	if (status & SBSA_GWDT_WCS_WS1) {
-@@ -372,6 +358,22 @@ static int sbsa_gwdt_probe(struct platfo
- 		if (!action)
- 			dev_warn(dev, "falling back to single stage mode.\n");
- 	}
++	/*
++	 * For reset, we start the WDT clock and leave it running.
++	 * The clock was prepared at probe time; only clk_enable() is
++	 * safe in this atomic (restart notifier) context.
++	 */
++	clk_enable(wdt->clk);
 +
-+	sbsa_gwdt_get_version(wdd);
-+	if (gwdt->version == 0)
-+		wdd->max_hw_heartbeat_ms = U32_MAX / gwdt->clk * 1000;
-+	else
-+		wdd->max_hw_heartbeat_ms = GENMASK_ULL(47, 0) / gwdt->clk * 1000;
-+
-+	if (gwdt->need_ws0_race_workaround) {
-+		/*
-+		 * A timeout of 3 seconds means that WOR will be set to 1.5
-+		 * seconds and the heartbeat will be scheduled every 2.5
-+		 * seconds.
-+		 */
-+		wdd->min_timeout = 3;
-+	}
-+
- 	/*
- 	 * In the single stage mode, The first signal (WS0) is ignored,
- 	 * the timeout is (WOR * 2), so the maximum timeout should be doubled.
+ 	writel_relaxed(UNLOCK, wdt->base + WDTLOCK);
+ 	writel_relaxed(0, wdt->base + WDTCONTROL);
+ 	writel_relaxed(0, wdt->base + WDTLOAD);
+@@ -156,7 +163,7 @@ static int wdt_config(struct watchdog_de
+ 
+ 	if (!ping) {
+ 
+-		ret = clk_prepare_enable(wdt->clk);
++		ret = clk_enable(wdt->clk);
+ 		if (ret) {
+ 			dev_err(&wdt->adev->dev, "clock enable fail");
+ 			return ret;
+@@ -208,7 +215,7 @@ static int wdt_disable(struct watchdog_d
+ 	readl_relaxed(wdt->base + WDTLOCK);
+ 	spin_unlock(&wdt->lock);
+ 
+-	clk_disable_unprepare(wdt->clk);
++	clk_disable(wdt->clk);
+ 
+ 	return 0;
+ }
+@@ -252,7 +259,11 @@ sp805_wdt_probe(struct amba_device *adev
+ 	 */
+ 	device_property_read_u64(&adev->dev, "clock-frequency", &rate);
+ 
+-	wdt->clk = devm_clk_get_optional(&adev->dev, NULL);
++	/*
++	 * Keep the clock prepared for the lifetime of the driver:
++	 * wdt_restart() runs in atomic context and may only call clk_enable().
++	 */
++	wdt->clk = devm_clk_get_optional_prepared(&adev->dev, NULL);
+ 	if (IS_ERR(wdt->clk))
+ 		return dev_err_probe(&adev->dev, PTR_ERR(wdt->clk), "Clock not found\n");
+ 
 
 
