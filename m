@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913844;
-	b=D0yNenWAGIQ2wb8LOUVp7LpbUr4J8FFpqWRN10EV92GvIcFS1eWG+VdpkgeOLTqo9/3S
-	 IIsRPEJAzE45rDp3zlSCdcOZ0hilV4IlFqsOOzpvaV9b3gH76+P6SULGONFLji4ZHYBBu
-	 rCxK2yqfEDfwb6JSlc9ThRO45wPjp4/MUULXCRl16fQ2dkeSwPiEwBPvABBysEKXUv+Zi
-	 +Y5SdqgvO/NcfHfKZ48/yyKFw9yLq9CdoDhrRGuQPrUK/EmkDn6/c6XeOn4nEh3cfXgmQ
-	 020hPsKosFmUWfqn6eho1d7qtm5vw95H1hnOdJWd2DITqKt8OtDB8I1bvtY0Os0VYfw==
+	t=1796913847;
+	b=0YAm2NhpeijPMXqO6Q07cQuPlDpCbiCgSSXpxoM3+d2FnkUYr3LvwmuURTAL/m0+WYWn
+	 I3wZRu0rehKoK+xjqZ3E75PenTj+OPA5WAVq8QjjdUfTXaPj0IDH1YSLm5nR306KChRmu
+	 0mZapKKQu1UPglpV5KQC0yEIF6H2sXyo6RbzHUEVONmEiVGQFjJuMRblWJtT+ejjeZqA5
+	 UUfvZzap66Zf5TakqArim/V5GdoZU+pREe8SvXuPOeA70nHruxbT90iz16QOnxzn0NFQG
+	 1NKSffHDVwJx8oIogAgVOVa4c3qeqEZBiQfps6u6Zcyejyt2jvyvqvhfJFGj2qaZ6Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913847;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xNER37oFftRD4pmmcmY4l6Z1hyXH0OzijAHDNUYuWvA=;
-	b=1z7rmnqEqBvxM7sYcI7XAvrVx7efYJESbwFvs/KImcLVCosdUmIO9RBlS4yBsMfq655z
-	 xxxwrvb+tdqqMwYAHfiOhzOCkhk98gkvmk4tmfbACxJY4dxqrKkwEROg4XCd8QR+mUUxW
-	 OZuVovkH40lo6bbn3ZX8cJfdlubk/bqbG72HWpPeBe5O3PJ7YcxhyaGYpfvFU6Y1IlB1j
-	 EudMrj0FtqRE4pxVUa+3mFqWoUDwZj/FohzbAsvzflJbN7N5Hw8HqWEYB1pdg9pOMpQki
-	 IaE9AWUThyTQUtpTK6/V1cvWGNrn9NlYnEOvmKnyjbVhGOgKrZ7rHrsiuqCRtW60Hiw==
+	bh=0FMsxH4XhGgEEdkZbwNN730ruWg2+QcsDhmIt07aZyI=;
+	b=A5zEjt7XG4QuYoanj3F1FZlWKsC6YXciT0Hp8lMXE6yMzigFpFW3zmC+z1Al1bF2naKk
+	 DVtE6eli6OyyOJaApWA3IYMCKXbcfYAiXXdzdMnH4jrwCOj908nrfazszKnZTHw+cTbAF
+	 cqOZ6gZK//hBwOhu6R349cy4R4H0wisY6Ql75XMcLk9CFerplZmS4QP/2tXr6ZkcBT/Ak
+	 HE8SXNgjAaHlLsAN2BoFksyu24ZJcHNtbARWvkTROOUiOVdD9WwvqaQ+nG15zw8hZReaI
+	 31Vc9xdEE9oJQ+Xs+B4qdDpEjN5A0pBl/LNjBtOHkiVT1TN/RwPsYyCGv4SyKGfdMIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MDiYEwc4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YbLzJBl8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E4C6606A336;
-	Thu, 10 Dec 2026 14:44:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45E31606A31A;
+	Thu, 10 Dec 2026 14:44:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MDiYEwc4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2AD81F0092B;
-	Thu, 10 Dec 2026 14:44:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YbLzJBl8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B8DD1F0092B;
+	Thu, 10 Dec 2026 14:44:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913844;
-	bh=xNER37oFftRD4pmmcmY4l6Z1hyXH0OzijAHDNUYuWvA=;
+	s=korg; t=1796913847;
+	bh=0FMsxH4XhGgEEdkZbwNN730ruWg2+QcsDhmIt07aZyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MDiYEwc4qLYueIOYOGHpAlG2Uu4dHrv3rPEvwGisV6ElXgvCUoCxRdxTAqwqUbRI2
-	 mFnLhP7TcXRvVsA4YDPbiezKeDXtB+DW1/WlJNPWOOBsKbMwfrQWhlEPny6W27Zo/B
-	 IS2ZEsIDHG+12eEHTXZYsu8Prv9nOXSCe/WD3GZM=
+	b=YbLzJBl8rL+8Gc0/nc7lSXu25c3DlIPP2bIXnTjJuROepYZrFPruBE54+Ktn7bQOv
+	 4ltTRDPleS9q4h0w4gYOUkvxZfWH7b5SBFELMaxl+/YgA+44SU60NN8Kv6WUU7/ux/
+	 dokyPdGXIA2RQdbcufirhU0OEhVrACJyx+z4pQ6M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Louis Chauvet <louis.chauvet@bootlin.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 054/592] drm: Simplify drmm_alloc_ordered_workqueue return
-Date: Thu, 10 Dec 2026 14:32:05 +0100
-Message-ID: <20261210134033.726456386@linuxfoundation.org>
+Subject: [PATCH 6.12 018/592] KVM: x86: Grab lapic_timer in a local variable to cleanup periodic code
+Date: Thu, 10 Dec 2026 14:31:29 +0100
+Message-ID: <20261210134032.757541969@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,57 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthew Brost <matthew.brost@intel.com>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit 86c947b363f003153768d879ee15f8358cbf29c5 ]
+[ Upstream commit a091fe60c2d3943b058132a64682a509d55bd325 ]
 
-Rather than returning ERR_PTR or NULL on failure, replace the NULL
-return with ERR_PTR(-ENOMEM). This simplifies error handling at the
-caller. While here, add kernel documentation for
-drmm_alloc_ordered_workqueue.
+Stash apic->lapic_timer in a local "ktimer" variable in
+advance_periodic_target_expiration() to eliminate a few unaligned wraps,
+and to make the code easier to read overall.
 
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-Link: https://lore.kernel.org/r/20250702232831.3271328-2-matthew.brost@intel.com
-[ sashal: Backport omits the vkms_crtc.c hunk because this tree's vkms uses plain alloc_ordered_workqueue() rather than the drmm helper; the drm_managed.h change is identical to upstream. ]
+No functional change intended.
+
+Link: https://patch.msgid.link/20251113205114.1647493-5-seanjc@google.com
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/drm/drm_managed.h | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ arch/x86/kvm/lapic.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/include/drm/drm_managed.h b/include/drm/drm_managed.h
-index 53017cc609ac6..72bfac002c062 100644
---- a/include/drm/drm_managed.h
-+++ b/include/drm/drm_managed.h
-@@ -129,14 +129,25 @@ void __drmm_mutex_release(struct drm_device *dev, void *res);
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index 6e6d00b3c042b..dedae7a9260fa 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -2067,6 +2067,7 @@ static bool set_target_expiration(struct kvm_lapic *apic, u32 count_reg)
  
- void __drmm_workqueue_release(struct drm_device *device, void *wq);
+ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
+ {
++	struct kvm_timer *ktimer = &apic->lapic_timer;
+ 	ktime_t now = ktime_get();
+ 	u64 tscl = rdtsc();
+ 	ktime_t delta;
+@@ -2078,9 +2079,8 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
+ 	 * over time as differences in the periods accumulate, e.g. due to
+ 	 * differences in the underlying clocks or numerical approximation errors.
+ 	 */
+-	apic->lapic_timer.target_expiration =
+-		ktime_add_ns(apic->lapic_timer.target_expiration,
+-				apic->lapic_timer.period);
++	ktimer->target_expiration = ktime_add_ns(ktimer->target_expiration,
++						 ktimer->period);
  
-+/**
-+ * drmm_alloc_ordered_workqueue - &drm_device managed alloc_ordered_workqueue()
-+ * @dev: DRM device
-+ * @fmt: printf format for the name of the workqueue
-+ * @flags: WQ_* flags (only WQ_FREEZABLE and WQ_MEM_RECLAIM are meaningful)
-+ * @args: args for @fmt
-+ *
-+ * This is a &drm_device-managed version of alloc_ordered_workqueue(). The
-+ * allocated workqueue is automatically destroyed on the final drm_dev_put().
-+ *
-+ * Returns: workqueue on success, negative ERR_PTR otherwise.
-+ */
- #define drmm_alloc_ordered_workqueue(dev, fmt, flags, args...)					\
- 	({											\
- 		struct workqueue_struct *wq = alloc_ordered_workqueue(fmt, flags, ##args);	\
- 		wq ? ({										\
- 			int ret = drmm_add_action_or_reset(dev, __drmm_workqueue_release, wq);	\
- 			ret ? ERR_PTR(ret) : wq;						\
--		}) :										\
--			wq;									\
-+		}) : ERR_PTR(-ENOMEM);								\
- 	})
+ 	/*
+ 	 * If the new expiration is in the past, e.g. because userspace stopped
+@@ -2091,17 +2091,17 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
+ 	 * past will do nothing more than waste host cycles, and can even lead
+ 	 * to a hard lockup in extreme cases.
+ 	 */
+-	if (ktime_before(apic->lapic_timer.target_expiration, now))
+-		apic->lapic_timer.target_expiration = now;
++	if (ktime_before(ktimer->target_expiration, now))
++		ktimer->target_expiration = now;
  
- #endif
+ 	/*
+ 	 * Note, ensuring the expiration isn't in the past also prevents delta
+ 	 * from going negative, which could cause the TSC deadline to become
+ 	 * excessively large due to it an unsigned value.
+ 	 */
+-	delta = ktime_sub(apic->lapic_timer.target_expiration, now);
+-	apic->lapic_timer.tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
+-		nsec_to_cycles(apic->vcpu, delta);
++	delta = ktime_sub(ktimer->target_expiration, now);
++	ktimer->tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
++			      nsec_to_cycles(apic->vcpu, delta);
+ }
+ 
+ static void start_sw_period(struct kvm_lapic *apic)
 -- 
 2.53.0
 
