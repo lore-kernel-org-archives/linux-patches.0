@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917270;
-	b=OuswMSys/JE1UIgQutxJ0jf4QUj5ZPFWcWgzRJadsFg6JGlpNo7jTsbYQW8kGqTrzirZ
-	 Pce9StuxILl6zMJWCXBTyx5MV02KwEwcKAbQARMi8UtQFWrP0Jy8tJimNJoRQaCE35QH8
-	 R2wpAK44u6Vl0O029xtLanel8ioK6blxxhDkd4vtIonfJJfeVSKVYodGE0w4BSmGN7wVr
-	 wZOt3xfc+VLTUNbgCA+zkM13DIvcVtBg3zI1kMivgS5mbXlDIM6fvlylb2QRdZLTzTcYU
-	 XnU0ciW7T5DgrQFqChDSvPQ70a12CmOAeZMtICNqUTM5Mp9dmEbWPUeCGtaSwNm9c2g==
+	t=1796917273;
+	b=Vks8i7vHDjg+2dMtV/vSoBZNYsNEgNpw7VrukZ5ZQSbwONdT7XMSYXfJ2h8YSwheeQFP
+	 jEgnnVOLFCr7i6nR53ExPohk52gTaEClrzDsuTHjM0jpyxaxj0FqqheMaR0CACCq0n07B
+	 DiFXJy71qvUdXQXUdM2IAOw8sU3KnbbhJMTaet/GpSHEhQU7gZlYJKrLcK4BVqGvwG7pn
+	 3epcW1sjwnPC9hboJ3enjmzs0LdlKAM2e7NrV7pDF00aRP/FnznMor0NhsXARphuQHLVo
+	 E4Mqg6fafQMfdkIIQiOfo5gpjSgxgU2M/HLDyvedWRmQiJxcV2nhaxCL8P6149gGGvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9iUD3vUIFhBGqUnn29py3XBc4KjRY1P/jW8q8axkkp8=;
-	b=g+Qb4A7B9mnR4DR3hdfFJusK87tnF4xmJSvg4pEZ0eSwtPVaJUzdsQPQXW2X4jX3VpLZ
-	 Ght7OOkbyO27p2guwmjeTPg5OB2Nc1eSmDUr6yfgJqLQA0WPZLidIOoj142Ej/naHUi3/
-	 Z0IsbLkkc56vDfsrgRMk6Ksv6k1TQp/Da7yunBEo9ke87KW3/zs2/L8GP2HT/ZG0JRYgq
-	 1ZnYuffr+2USfdVtBS/DDTl+1cGW3kXMbZS3s1a7oymHBCbd47vxPIsruiCUtq21/xtil
-	 EFa1uPDSUvvS6aRnDh8CT7EoYnE0XzQB7FrZYbm2WCrmhOJ0frcnXqU23IvUM5Z+r3w==
+	bh=X6dsstHUR2Ql3CJOe7FNx/1Ah+awzetTswZmPfBNI3o=;
+	b=Fuv3HZwaCp2Y9vMc9bbYbBDObC1UEMdwq/e9KeJ341BKDpz+hgayfOo5sTbXAkTQsTZd
+	 KYmcY3sZBSnK/ocMJ2j988k/bAyz/sTQjm+S/JMgjGzZwzzQITMwKPuICE+UePDZWaPVw
+	 Z8W1j8EDSC1CXG43gYS5InJPgWSUE7b6MU4AzIUBOD8PLH/IVsQNggH9/Qbb4Wuk/xBZC
+	 HOYRjI+U6fbtZxZ0ThHoycb9M/PIsZCjTWiZPHNYn6XcRgwf1WdPrX9f4A/EPLJ5wJwzZ
+	 8PEvBEEkitMmUcFtrnZnXWj9QWbcovoIRXMso3zt2dFTXUuTYzL7WzdHqe+MRMm7DfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tnujN89f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BUA+Hs/L";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CFBF606A32D;
-	Thu, 10 Dec 2026 15:41:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0ED606A329;
+	Thu, 10 Dec 2026 15:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tnujN89f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89E781F00A07;
-	Thu, 10 Dec 2026 15:41:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BUA+Hs/L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AAF91F00A06;
+	Thu, 10 Dec 2026 15:41:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917270;
-	bh=9iUD3vUIFhBGqUnn29py3XBc4KjRY1P/jW8q8axkkp8=;
+	s=korg; t=1796917273;
+	bh=X6dsstHUR2Ql3CJOe7FNx/1Ah+awzetTswZmPfBNI3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tnujN89f6uNLW+ajdwrfza5BHUerwlq239eXHEYqeUDEDwfQsIKFQnn016JZb/XZL
-	 Qtj6yjcX/aR7jCEf2gFoVl4dWfpVS/UprRlsbVNU0yHgDwg4CgV2vAuFESkymkHuSn
-	 DsiwUeIgj4PSV4j8Uoa8QeWv4VDIUiR3En9zX9vc=
+	b=BUA+Hs/LE5Kc4TC3pBPM0PKxcDClh3ct7RlBd8NXfLxVA5LPZUztk0mwswdN4iIRb
+	 38Oqln6YxDHiJm6gX/WQBxqAqXbSeJpOLfIH1K6thTZ7s9059l5KjhFDSXkNMpUiPU
+	 dcUrS5mLU2ihYmQExr7wSWSWgmzFO6/kJ7bmmujg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 170/443] watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
-Date: Thu, 10 Dec 2026 14:36:13 +0100
-Message-ID: <20261210134024.590371580@linuxfoundation.org>
+Subject: [PATCH 6.1 171/443] tipc: require a NUL-terminated media name
+Date: Thu, 10 Dec 2026 14:36:14 +0100
+Message-ID: <20261210134024.618483860@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,41 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 0e4eff5bace439028089f7b81ba9b59cc86a5b78 ]
+[ Upstream commit a459df8f58b768e97b3916c2fe1b448c423ed46f ]
 
-watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
-watchdog driver module from being unloaded while /dev/watchdog is open,
-and watchdog_release() calls module_put(wdd->ops->owner). Because
-try_module_get(NULL) succeeds without incrementing any module reference
-count, omitting .owner = THIS_MODULE allows the module to be unloaded
-while the watchdog character device is open.
+TIPC_NLA_MEDIA_NAME is an NLA_STRING, which may lack a NUL terminator,
+but tipc_nl_media_get() and __tipc_nl_media_set() pass it to
+tipc_media_find(), which compares it with strcmp(). A name without a
+terminator at the end of the message makes strcmp() read past the
+attribute:
 
-Set .owner = THIS_MODULE in meson_gxbb_wdt_ops, found with Clang's
-require_explicit_initialization attribute.
+  BUG: KMSAN: uninit-value in strcmp (lib/string.c:267)
+   strcmp (lib/string.c:267)
+   __tipc_nl_media_set (net/tipc/bearer.c:82 net/tipc/bearer.c:1381)
+   tipc_nl_media_set (net/tipc/bearer.c:1426)
+   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+   genl_rcv_msg (net/netlink/genetlink.c:1209)
+   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
+  Uninit was created at:
+   __alloc_skb (net/core/skbuff.c:716)
+   netlink_alloc_large_skb (net/netlink/af_netlink.c:1202)
+   netlink_sendmsg (net/netlink/af_netlink.c:1896)
 
-Fixes: 683fa50f0e18 ("watchdog: Add Meson GXBB Watchdog Driver")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Link: https://patch.msgid.link/20261130225410.98349-6-irogers@google.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Make it an NLA_NUL_STRING bounded by TIPC_MAX_MEDIA_NAME, as the link
+and bearer names already are.
+
+Fixes: 46f15c6794fb ("tipc: add media get/dump to new netlink api")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179553307369.1670514.10258867019821056369@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/meson_gxbb_wdt.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/tipc/netlink.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/watchdog/meson_gxbb_wdt.c b/drivers/watchdog/meson_gxbb_wdt.c
-index 981a2f7c3bec2..1da4c53210439 100644
---- a/drivers/watchdog/meson_gxbb_wdt.c
-+++ b/drivers/watchdog/meson_gxbb_wdt.c
-@@ -104,6 +104,7 @@ static unsigned int meson_gxbb_wdt_get_timeleft(struct watchdog_device *wdt_dev)
- }
+diff --git a/net/tipc/netlink.c b/net/tipc/netlink.c
+index 575b6f71c09ec..64c094fa438fb 100644
+--- a/net/tipc/netlink.c
++++ b/net/tipc/netlink.c
+@@ -137,7 +137,8 @@ const struct nla_policy tipc_nl_bearer_policy[TIPC_NLA_BEARER_MAX + 1]	= {
  
- static const struct watchdog_ops meson_gxbb_wdt_ops = {
-+	.owner = THIS_MODULE,
- 	.start = meson_gxbb_wdt_start,
- 	.stop = meson_gxbb_wdt_stop,
- 	.ping = meson_gxbb_wdt_ping,
+ const struct nla_policy tipc_nl_media_policy[TIPC_NLA_MEDIA_MAX + 1] = {
+ 	[TIPC_NLA_MEDIA_UNSPEC]		= { .type = NLA_UNSPEC },
+-	[TIPC_NLA_MEDIA_NAME]		= { .type = NLA_STRING },
++	[TIPC_NLA_MEDIA_NAME]		= { .type = NLA_NUL_STRING,
++					    .len = TIPC_MAX_MEDIA_NAME },
+ 	[TIPC_NLA_MEDIA_PROP]		= { .type = NLA_NESTED }
+ };
+ 
 -- 
 2.53.0
 
