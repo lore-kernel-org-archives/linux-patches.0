@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914552;
-	b=YMJjRPVtdkSRJGuP+bjg/bDbDbTI19vft6KTRAAbCoDYoEt+B11WO0YSwI3Cgj8YjWZo
-	 9sPiB+WKvlxrF504uzKJnWCHaRL03EJERoBjk/+NjCitqVwFhi4udEyhc5aMOp/E9vDXH
-	 N2BrC8MzMzcQXSbvyeXy/0fUy8qrxd8XECLbNOqGx22cDl9cjKrc/gt0Mnoh+pBV7xd6k
-	 8a0ntZUPGG//qXEoRh8v7U2YEs0pgIybJ4ZnnwSKV+w5pDp9oWzn6axL9k9xtmfgHmMLk
-	 l9MzVuv+kd5zrNDR/ACHgmyEwgf2aT6FjFOvPW02mxZpgPRxwSUwgp9zx8ENXW2S7Fw==
+	t=1796914554;
+	b=UP3j/aAqgxKOpXtddadKNPSmHafRnJP+6xzgXRrRB6VCHj+3mp5spmOi7E7QJG2eLIP7
+	 foKVhewYzsRz1syzpRJCyL55JnG5KkFLECbjlFCsGr8y10rOdYOy+APj4nQPNNfg09lGA
+	 oQe3L0dOCKm06hK5QqbqRmcFDMb+fuxdgR0gogwpZ/rdKDhJqXX6uAYBx4MdzOFtJz7TM
+	 cwjeO1jt8GF3x3vO0ersXHV/7jqh/oONVbNlEJJP2krUB6t5M8BWKY0XvAo85JGTLY4Pp
+	 xBar9VDOvvbDR2LFNTqybqbOjCKkOKKYlqM8ATWOOzfaau/y6batXxeT9sVmzPyj0Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=85vc7UNx5TMayvdxE82rfupsb5DlLsyj76j56h42ovE=;
-	b=TZ1AEZ11ikGSyzCB5F4jPEbNBtWlGGF82eyNPhIshhVazydpPar0l0QGl1ig81AZ3Aaa
-	 CavVSHk54d6evGpidVOk1+gvNnGk8et2zY6Nd6m2eBeAWQrrz1dM7Yh7TgZ1pSwwASuf6
-	 IR2NKWK5xM/6yk9f3vzY4GieYEzMOFJB458exlDmMRi0HXfwRGoIJFyaGakJVh+5skZzV
-	 RPaCuyjjnJJqCyLOED9nX42FmpQnNxcrP1cqtPbkdY4O78fu31IlwsXbZc9VgYoKByL/J
-	 1Sq0iWuTH+jMPcGsCXACS4NqO9nys2gMemXHLlJGBY2TJYVQq5ODkzrCaTzfggau8EA==
+	bh=Q1RF5+kVREfaQGeCHy/I2tgFnGHn+mm2mPjuDVwd9Ng=;
+	b=CANueHZCCmrZmshSXXeSdZ/mQEzvUKFR/bBWqMzCpwGDzwZelsJpYRg2KCUlqchV61nw
+	 tonyTsrA6fgm1x/S42P1ZG2jsrAsZuWb/JQ6ynZC1hkpKzcnEAiaog7G4goXmPh5nqy8U
+	 cjR/6ubMdXaTbb3dxf0XCYdlk9QWa/U7wVtUdtAMvBjN5rqY0+PXAr+s7n4rRm8IhDoO/
+	 xRSy8FojaszMXYacmfblWdGCkhbvnXFMTZdH9pzh6iis9YS7pKwcyhboOuDWRnEk2y7lt
+	 cEAJJ/tLht0ggJX61kUJHH0o79xTzmWTwMtx/kO3uB78ni6SRYVSUYvUXr0henKDESw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sv3Mmuq9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQmU1IGC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0356A606A32D;
-	Thu, 10 Dec 2026 14:55:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29F3606A330;
+	Thu, 10 Dec 2026 14:55:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sv3Mmuq9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E9E1F00A04;
-	Thu, 10 Dec 2026 14:55:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQmU1IGC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149311F0092B;
+	Thu, 10 Dec 2026 14:55:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914551;
-	bh=85vc7UNx5TMayvdxE82rfupsb5DlLsyj76j56h42ovE=;
+	s=korg; t=1796914554;
+	bh=Q1RF5+kVREfaQGeCHy/I2tgFnGHn+mm2mPjuDVwd9Ng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sv3Mmuq99EfwxPL9oqDyNI+gLn1xokzFSTMYTOMFYl54p+6sxx435TpsqJ3x8wtOk
-	 VFwzgXIB2FbKb11aM55IWBMvf8t+g+9isLVYfX+KnWZTJncTiyWG3YrSuyYUFB7urt
-	 ETfbGTMJkpaGfnsALV5PdK1arKwOLau7wiAn8rBw=
+	b=rQmU1IGCauf7XpmsO1w9cVOBxEnEMmkgQzt4iNanE6vmJRyPktZnSlDfL4x30SY9B
+	 MBf3CzAXNQGfpQOlgtYmpFVJR3gcQhBIsP7PWhAYmIcD17xCUMzGIKN0GDdGm1sRZc
+	 l6DAvDGbr62zkew+CZNVuvRDWmVDeX/5ZHBhsMBs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 269/592] net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
-Date: Thu, 10 Dec 2026 14:35:40 +0100
-Message-ID: <20261210134039.303322987@linuxfoundation.org>
+Subject: [PATCH 6.12 270/592] sctp: keep the port of a bound socket when adding an address fails
+Date: Thu, 10 Dec 2026 14:35:41 +0100
+Message-ID: <20261210134039.325882431@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,59 +69,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tariq Toukan <tariqt@nvidia.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit ce0791c3406eebf7e969c635da3b2feb30c302b5 ]
+[ Upstream commit a0c304e6db0f8e54831369725c305808e385e91e ]
 
-alloc_branch_attr() gets the branch attribute from
-mlx5e_clone_flow_attr_for_post_act(), which also allocates its
-parse_attr. When the branch action cannot be offloaded, the error path
-frees the attribute but not its parse_attr, leaking it.
+Since commit 29b99f54a8e6 ("sctp: destroy bucket if failed to bind
+addr"), sctp_do_bind() releases the port when sctp_add_bind_addr()
+fails. sctp_bindx_add() also calls it for each extra address of a
+socket that is already bound, and possibly listening. There
+sctp_get_port_local() takes no new reference, but the failure path
+still calls sctp_put_port(), which unhashes the port and clears
+bind_hash and inet_num while the socket keeps its other addresses and
+stays listening. listen(0) then writes through the NULL bind_hash, and
+accept() of a pending association oopses in sctp_clone_sock():
 
-This happens, for example, when a police action's conform and exceed
-actions are both jumps: the exceed action fails with "Cannot offload
-flows with nested jumps".
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:sctp_inet_listen (net/sctp/socket.c:8723)
+  Call Trace:
+   __sys_listen (net/socket.c:2016)
+   __x64_sys_listen (net/socket.c:2021)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:61)
 
-Free the parse_attr too.
+Release the port only when this call took it, that is, when the socket
+had no bind_hash before.
 
-Found by LLM-assisted code inspection, while reviewing a fix for a
-double free on the same error path.
-
-Reproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by
-failing 50 times to offload such a filter on the uplink representor:
-
-  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \
-          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \
-          conform-exceed jump 1 / jump 1 action pass action drop
-
-Without this patch, kmemleak reported 29 unreferenced 4096-byte
-objects, all allocated by mlx5e_clone_flow_attr_for_post_act() from
-alloc_branch_attr(). With it, kmemleak reported none.
-
-Fixes: f86488cb4685 ("net/mlx5e: TC, initialize branch flow attributes")
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Link: https://patch.msgid.link/20261126122316.599831-1-tariqt@nvidia.com
+Fixes: 29b99f54a8e6 ("sctp: destroy bucket if failed to bind addr")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179560159232.2963157.3418291084812904092@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/sctp/socket.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-index 05a4d791d21b2..f1c7d12e11e0b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
-@@ -3919,7 +3919,8 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
+diff --git a/net/sctp/socket.c b/net/sctp/socket.c
+index 82612c1983da4..20e9b478ab598 100644
+--- a/net/sctp/socket.c
++++ b/net/sctp/socket.c
+@@ -420,6 +420,7 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
+ 	struct sctp_bind_addr *bp = &ep->base.bind_addr;
+ 	struct sctp_af *af;
+ 	unsigned short snum;
++	bool bound;
+ 	int ret = 0;
  
- 	return err;
- out_err:
--	kfree(*cond_attr);
-+	kvfree(attr->parse_attr);
-+	kfree(attr);
- 	*cond_attr = NULL;
- 	return err;
- }
+ 	/* Common sockaddr verification. */
+@@ -467,6 +468,7 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
+ 	 * The function sctp_get_port_local() does duplicate address
+ 	 * detection.
+ 	 */
++	bound = sp->bind_hash;
+ 	addr->v4.sin_port = htons(snum);
+ 	if (sctp_get_port_local(sk, addr))
+ 		return -EADDRINUSE;
+@@ -484,7 +486,8 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
+ 				 SCTP_ADDR_SRC, GFP_ATOMIC);
+ 
+ 	if (ret) {
+-		sctp_put_port(sk);
++		if (!bound)
++			sctp_put_port(sk);
+ 		return ret;
+ 	}
+ 	/* Copy back into socket for getsockname() use. */
 -- 
 2.53.0
 
