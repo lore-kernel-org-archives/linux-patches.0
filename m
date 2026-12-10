@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915766;
-	b=MWEUmV0yCiSrdPltqDHfGq02e90lJhfrcfbeBYFT9YmsJcUGrQb2kV3wY1KmP3w9WK2n
-	 jwWFXHxuIe/MTSIk2IfTby6pY6W0v5bCnT7SsikVSzz8VeMeufz0B07NZE357/bG+bvqg
-	 LyIZ/N3I0yawjFHJ+ISY2FCNeuIqqKsVuJBGNqryqxlelpcp2iYFdVU+hD+W3YJevnr9N
-	 v2aMZv8EfIkyMjcYrTvh0kHQvR/eHFSdqdVYGq1ouz/m2apL4B+BHTaAUFVd4aVl25eEl
-	 TJvRp79nqox12BC5Qp4KtMV9lq2tdGe+gCqJloVCFJ6mu38x2O+J7OAM7TqsC8Oj+sQ==
+	t=1796915769;
+	b=EjbJSFZ1p7XcM1yFqySLic1I7x3KJsMSwvKmx3KQBT7p/0z5YXQnGfm0X2G4wiM5zDv7
+	 53PI60UCbQlXgsTccc1Y3kkn7P0xGLSdsly4YQOvjTFYVGPjFRGIu7Nrnp3a7fa5TrxIW
+	 Wy8gCi658KrUk10rLvuNDsDEWqTJTTBGVZG9aNrYkbgvAcTfLjygeh0YEXvscDitzqAr/
+	 LTa7odx8BxOTIkJXW7PETQV/ykZ15j2/fQGx4Tx3mvAerYE5vY39zrP0JAxE/JBIWwfEQ
+	 l2ogrBNXw/Lh1/otrUgSHjKMBNJa20u7k24KB5TGf/pgTi2uZSWjkN/KV/Qv1X/kCiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915769;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fUorDhDVqTaFlY8jnYd7PZXTtdf7LP8EU2OrdDW0KYM=;
-	b=G+cffxt2/ksd94Diob+sV9AF9rstMEonA//N3LNTWuTV2kVHmG1Xu9BfqTYXBKW6gdlw
-	 GIHQMLDNhpdvfdDe12V+siHZDNGdjUBHzHtb83qV56tslAjVcNMC4B3M7j26GoCu/IJjA
-	 VLnhDnY6lh4Hn0hMs+ljkAShZQd46vZV80yJUzraRZLiVESX9LtOfScLtUAxflI+f+Ap4
-	 s4E4R9g3/jJzVaB/bOg60L38rpChtxbkqVvvm7IIAtv/p3kS5U07Z8cx0riko9DrcAPpE
-	 n6Lgjxf8M4/9mLdUx8swBgmx0L+XUbrM0GbVyk/Zp3aVK7gPuOXUo85Y6QKQPue7kcQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UI6y7HL2A6wSUjHBuHI1t91KQt2lNYcrXxQlMio5KJI=;
+	b=aZu/nNWaqhLIvv1uOYpT1qFRkkWA8q57M/MDui0C/pJsAEKcQWgJtar2Rl2PGLRPoxWB
+	 g+j8niHdcC+vn5OK5a52KQUmUscb8Qd2DLGaW9Wt67wLkss94+qGubPbxUCQFqUQ6Gwch
+	 hVB3TIKS1z+IJar6NzlQEYlE0lPWqgaXQtvNA1c7GjEp1ziw8rBTs16vthp4M6xJK0rqE
+	 WIUp/fUpOfNNp/TNtNeNH+R6ce3beujBJaFoi+V9DdtlyM+sBqhrF5Ioxo6eaj7fYB4HL
+	 avOH+LWzy/rd+mEIfEVuijbPjJr4yKZ4KmF/KljKfgGRq3IdxO91pXsPVq/okNGoCkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=07N8MLib;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f6530Fnp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74BAB606A31A;
-	Thu, 10 Dec 2026 15:16:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C111606A31A;
+	Thu, 10 Dec 2026 15:16:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=07N8MLib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC61B1F0092B;
-	Thu, 10 Dec 2026 15:16:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f6530Fnp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F71C1F0092B;
+	Thu, 10 Dec 2026 15:16:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915766;
-	bh=fUorDhDVqTaFlY8jnYd7PZXTtdf7LP8EU2OrdDW0KYM=;
+	s=korg; t=1796915769;
+	bh=UI6y7HL2A6wSUjHBuHI1t91KQt2lNYcrXxQlMio5KJI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=07N8MLibNdnPFV93aZ2H8CewZ0mfJqen5wLiRJK+ugo1o9p9nRuHM5LlL64J86Vdl
-	 yVY0TIMIK38JUz7bNXbflhFekPq4SevjrjuoF/B4m4m11led+2HgRBcrbe95JKAVaJ
-	 hMMgxLXkQFN/QZ849Bo5AhriH/1/1iAm1Etq/yyQ=
+	b=f6530FnpyWUd/i8ivuG4E4ap05cmTtm/R+VVy3fWO7GxG8+LMQ4bS900MBdHZRpiV
+	 +R5GUKEkcuUAo7YvMNsndpU/2sMCpnXrmfXA0IeRFDGrbETR1GcujPi3mLA6sY5zu0
+	 0YTt27sESe89tVNr7iWLbrpPr+g7/6st4GeQnSu8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.6 108/502] bootconfig: Fix xbc_verify_tree() to check subkeys of valued keys
-Date: Thu, 10 Dec 2026 14:34:16 +0100
-Message-ID: <20261210134026.076315572@linuxfoundation.org>
+	Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 099/502] smb: client: fix double conversion of DFS path in setup_dfs_ref()
+Date: Thu, 10 Dec 2026 14:34:07 +0100
+Message-ID: <20261210134025.832187986@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -60,53 +63,89 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
 
-commit 8e83fac77aa975cb0b2f2586d5072872a0147db6 upstream.
+[ Upstream commit 92509ce64ffff02d05fe9f3c82b889e1cc500076 ]
 
-When a key node has both a value and subkeys, the value node is always
-inserted as the first child of the key node (xbc_add_head_sibling()), and
-subkeys follow as next siblings of that value node.
+setup_dfs_ref() converts the path from the mount charset to the DFS
+cache charset (utf8) via dfs_get_path(), and then passes that already
+converted string to dfs_get_referral().  dfs_cache_find() converts its
+input again, assuming it is still in the mount charset.
 
-However, xbc_verify_tree() uses xbc_node_get_child(n) and checks
-xbc_node_is_key(m) to descend into subkeys. When a key node has a value,
-xbc_node_get_child(n) returns the value node, so xbc_node_is_key(m) is
-false and xbc_verify_tree() completely skips verifying all subkeys under
-that key. This allows subkeys under a valued key to bypass both the
-XBC_DEPTH_MAX (16) and XBC_KEYLEN_MAX (256) checks during xbc_init(),
-causing runtime -ERANGE failures in xbc_node_compose_key_after().
+When the mount charset is not utf8 (iocharset=iso8859-1, or a kernel
+built with a non-utf8 CONFIG_NLS_DEFAULT) and the DFS path contains
+non-ASCII characters, the utf8 bytes are interpreted as mount-charset
+characters and encoded a second time.  For example, "é" is sent as
+c3 83 c2 a9 instead of c3 a9.  The server then fails the second-level
+referral with STATUS_OBJECT_PATH_NOT_FOUND and the mount fails with
+-ENOENT, even though the path exists.
 
-Use xbc_node_get_subkey(n) so that subkeys of mixed value+subkey nodes
-are properly verified.
+Pass the unconverted path to dfs_get_referral() so that it is converted
+exactly once.
 
-Link: https://lore.kernel.org/all/179530929234.109991.150550090881188440.stgit@devnote2/
+Such mounts now get past the second-level referral and reach
+dfs_parse_target_referral(), which is why this change depends on
+"smb: client: fix out-of-bounds read in dfs_parse_target_referral()".
 
-Fixes: e5efaeb8a8f5 ("bootconfig: Support mixing a value and subkeys under a key")
+Tested with a Samba DFS root containing a link named "café", mounted
+with iocharset=iso8859-1 and the single Latin-1 byte 0xe9 in the path:
+before, the mount failed with -ENOENT; with both patches applied, it
+succeeds.
+
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/bootconfig.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/smb/client/dfs.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/lib/bootconfig.c
-+++ b/lib/bootconfig.c
-@@ -891,8 +891,8 @@ static int __init xbc_verify_tree(void)
- 			return xbc_parse_error("Too long key length",
- 				xbc_node_get_data(n));
+diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
+index c191a20f5f21e..47393988ddba6 100644
+--- a/fs/smb/client/dfs.c
++++ b/fs/smb/client/dfs.c
+@@ -100,6 +100,7 @@ static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
+ 	struct cifs_sb_info *cifs_sb = rw->mnt_ctx->cifs_sb;
+ 	struct smb3_fs_context *ctx = rw->mnt_ctx->fs_ctx;
+ 	char *ref_path, *full_path;
++	const char *raw_path;
+ 	int rc;
  
--		m = xbc_node_get_child(n);
--		if (m && xbc_node_is_key(m)) {
-+		m = xbc_node_get_subkey(n);
-+		if (m) {
- 			n = m;
- 			depth++;
- 			if (depth > XBC_DEPTH_MAX)
+ 	set_root_smb_session(rw->mnt_ctx);
+@@ -111,9 +112,10 @@ static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
+ 
+ 	if (!tgt || (tgt->server_type == DFS_TYPE_LINK &&
+ 		     DFS_INTERLINK(tgt->flags)))
+-		ref_path = dfs_get_path(cifs_sb, ctx->UNC);
++		raw_path = ctx->UNC;
+ 	else
+-		ref_path = dfs_get_path(cifs_sb, full_path);
++		raw_path = full_path;
++	ref_path = dfs_get_path(cifs_sb, raw_path);
+ 	if (IS_ERR(ref_path)) {
+ 		rc = PTR_ERR(ref_path);
+ 		kfree(full_path);
+@@ -122,9 +124,7 @@ static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
+ 	ref_walk_path(rw) = ref_path;
+ 	ref_walk_fpath(rw) = full_path;
+ 
+-	return dfs_get_referral(rw->mnt_ctx,
+-				ref_walk_path(rw) + 1,
+-				ref_walk_tl(rw));
++	return dfs_get_referral(rw->mnt_ctx, raw_path + 1, ref_walk_tl(rw));
+ }
+ 
+ static int __dfs_referral_walk(struct dfs_ref_walk *rw)
+-- 
+2.53.0
+
 
 
