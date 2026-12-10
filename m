@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911151;
-	b=DCJcjYlc16o3xoA3KksN4yp9jHXu2UrO5MvgzUotULxFkfXZ/+n7eUAYcmkZFiFjJrcz
-	 DgqmNV8iuOnSdGKAtl+WTDssghUHdbnM2fHlDLW5tcV6mcHFu6PePDANNJaf8m+k+j3wA
-	 dTTlxLhQ9eP0spDCUsZTAkmqYbKRzl32f5ta0zcD/tn63ASvGGDJ4fwek6rCuYBBXggRq
-	 Y/v9f6l0+8BIiFw/xYDh5U8cu1IDx+QytT1vdaMdQQ/xbiVLmo27WJqsy7Q7JMEEKBFTw
-	 +gWz7/e+uh1dH3C3Ke2YrXaQKrfcZuSeEroOQWwjg6ytjJ6G3Jc1Ml78r4OatoyNxDw==
+	t=1796911154;
+	b=Q1eWHKXJ624KzJF8iy0HAB440n9/wYdV4OSwJkwo26+e8Vgl0mHh7dFjQLSBt7oJaw75
+	 Wv3B0/XkK1N6Cs7JcxN7RYvWpx9qD+w8SHGDSbzExr7+pCGrswdueEXD03orl6rZ2d/h5
+	 ocvzETGChjDSh2P1f3+lQJLI01CuA0+maGSptmut3v8pP6knZXmlSgNqiQOVDdXaRGG+9
+	 Tw+NvqyJ3FuNsfZ/cS2wSUg2Vv87o3mW6LmNA/dT3PW2fDOCujnaCx0CyByjCghw4YQDv
+	 nH67CjThGdYskm3abYW2XQ1j+qL5fucRL3HzejjbD1Bna5e+Nt+hn/23O4axAZ3YnMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911154;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=h6w/v6K9rQvsBq9fnVFmmdF5LH57/nt2ZLgRfm8fqXQ=;
-	b=afpG/U9RTTmiqt31NauUFJdvMFTaZTeYPd6FQHpvPlZy5mf47QeECdgJkpfaumeMC5sE
-	 4UQUtwjc239jloMF//xIoITapBzyaTefx4EJv6WpcFaH3Zkx12P9PbakTu2hJok3kfd9g
-	 0Tz+7nU6xKPdG/WhDKAKx7bamyeplXn6FvcMBHotML1R4OBaaQ6H3ne6TPGbEFUnByNvB
-	 6t9l/TmO8l/y49aq/wGCLBs0p6wqNhB2z0I8/h7dkdRFRrF+NoP5a3rvzmnHpqjOLFPof
-	 25kvFjgbfn2gYv7zzlRa3DbJhcVQNSfX/rVS4XWaajr/n7j5q6bln2v2LQvhQWRycew==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=c7jT4Prjf2o5QIHQsojNTGPAECZ7XpNA21wIm5pIFUk=;
+	b=MSZ/CFabEFcBTGEo5UD2B+ClGHajpNPsPR8fu8NBZi6O8JziIXj/0ZJLBVGDCc9cAL75
+	 Ih4pmYveNRvn73XbTCZdzF/AFdDV1kSfKl5VjARFG0Gou1xH6Hy4U4e8SuorJZjZ9GKnF
+	 bbifl8KJ0WQdpJvPu7u8pIv26u2I0tcn6uH9CruXYxAgm9uEnSC00XGsG+ZjGj9xGdaKM
+	 RFYvcmEPlCHX+SkGjbwj373ne7dzAvjzLiyZpa0yqc+r/QnQiD1lVqYGIGCoiPcziqUtS
+	 GcJxz5nF3Q6TJMkK5CTgdxmNZoYA4d1XG2Bmb+CaVCw0ZzDk0UjVq38wSHM0r01kdKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QdblX9Ye;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QHJNFUdR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB65D606A31D;
-	Thu, 10 Dec 2026 13:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A4F606A31A;
+	Thu, 10 Dec 2026 13:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QdblX9Ye
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3728D1F00A04;
-	Thu, 10 Dec 2026 13:59:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QHJNFUdR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143701F00936;
+	Thu, 10 Dec 2026 13:59:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911151;
-	bh=h6w/v6K9rQvsBq9fnVFmmdF5LH57/nt2ZLgRfm8fqXQ=;
+	s=korg; t=1796911154;
+	bh=c7jT4Prjf2o5QIHQsojNTGPAECZ7XpNA21wIm5pIFUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QdblX9YepWk/uDUw8abPXC+afku97G4W9F8T4KhcExZwXrv8GOLkIx4FcHLZ43Ovv
-	 CMI0x/YV91rsTvRsZ6e2N29xix2zMLvmhZGrgvjnECTHPpgfQjduSqi/00XBnPZM4k
-	 nZAxIq5CievOzTbUAIfct3hh5rsDhY5zpbzH7AWA=
+	b=QHJNFUdRAiWv92oudRKtqGixFUnx7cs/MMdKHLwF80uNSRk7EgXUW6IJjzfHX6OOf
+	 8jaW3SvpGxWZDFaEOnJdNKegBD9dexLK48mtLLB63IBHzCeKaZQViRWWvL5DuSB+Oq
+	 H6eI/aXH2dR3iPsagzG0vD50kGnkRlLtJN0q7iLY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
+	Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>,
+	Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+	=?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 363/509] lib/buildid: Check the offset before __kernel_read()
-Date: Thu, 10 Dec 2026 14:38:30 +0100
-Message-ID: <20261210134032.968103073@linuxfoundation.org>
+Subject: [PATCH 7.3 328/509] drm/xe/pf: Restore default PF scheduling on failed VF enable
+Date: Thu, 10 Dec 2026 14:37:55 +0100
+Message-ID: <20261210134032.042804637@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -62,63 +64,54 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
 
-[ Upstream commit adfc32b685e82b11c7a89dd7c3f489e0a30b27a9 ]
+[ Upstream commit 46addf0c61ca327031ecdf8ca679329ac697c387 ]
 
-sysfs overflows the kernfs read buffer when a file dynptr reads a binary
-attribute at a negative offset.
+When VF enabling fails, xe_sriov_pf_unprovision_vfs() releases VF
+resources but does not restore PF scheduling parameters set by
+xe_gt_sriov_pf_config_set_fair_sched(). This leaves the PF with
+scheduling parameters (exec_quantum, preempt_timeout) set
+even though no VFs are enabled.
 
-__kernel_read() skips rw_verify_area(), so its caller has to reject a
-negative offset, and the sleepable branch of freader_fetch() doesn't. A
-file dynptr has a size of U64_MAX, so an offset of 2^63 or more can pass
-its bounds check. sysfs then grows count past the buffer that kernfs
-allocated:
+Add xe_sriov_pf_reprovision_default() to the failure path, mirroring
+what pf_disable_vfs() already does on the normal disable path.
 
-    kernfs_file_read_iter()
-      buf = kmalloc(8)
-      sysfs_kf_bin_read()          pos = -16, count = 8, size = 84
-        pos >= size                signed, false
-        pos + count > size         unsigned, true
-        count = size - pos         100
-        sysfs_bin_attr_simple_read()
-          memcpy(buf, attr->private + off, count)
+v2:
+- picked up from standalone patch and rebased (Piotr)
+  https://lore.kernel.org/all/20260806095046.1360538-1-marcin.bernatowicz@linux.intel.com/
 
-The fix used here is to check the offset in the sleepable branch, as
-rw_verify_area() does.
-
-Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20261203163126.48697-3-mason@kernel.org
+Fixes: afc480ff55c5 ("drm/xe/pf: Perform fair scheduling auto-provisioning")
+Signed-off-by: Marcin Bernatowicz <marcin.bernatowicz@linux.intel.com>
+Reviewed-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Link: https://patch.msgid.link/20261124105009.3431301-2-piotr.piorkowski@intel.com
+Signed-off-by: Piotr Piórkowski <piotr.piorkowski@intel.com>
+(cherry picked from commit 416ed3945d3fde97f48b009825b2bdc9c3e9a638)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/buildid.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/xe/xe_pci_sriov.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/buildid.c b/lib/buildid.c
-index 1331d29b15d16..22bbac1ee02f4 100644
---- a/lib/buildid.c
-+++ b/lib/buildid.c
-@@ -107,6 +107,12 @@ const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
- 			return NULL;
- 		}
+diff --git a/drivers/gpu/drm/xe/xe_pci_sriov.c b/drivers/gpu/drm/xe/xe_pci_sriov.c
+index 31abcee552115..3bf9957365026 100644
+--- a/drivers/gpu/drm/xe/xe_pci_sriov.c
++++ b/drivers/gpu/drm/xe/xe_pci_sriov.c
+@@ -178,6 +178,7 @@ static int pf_enable_vfs(struct xe_device *xe, int num_vfs)
  
-+		/* __kernel_read() skips the offset checks of rw_verify_area() */
-+		if (file_off < 0 || (loff_t)(file_off + sz) < 0) {
-+			r->err = -EINVAL;
-+			return NULL;
-+		}
-+
- 		ret = __kernel_read(r->file, r->buf, sz, &file_off);
- 		if (ret != sz) {
- 			r->err = (ret < 0) ? ret : -EIO;
+ failed:
+ 	pf_resize_vf_vram_bar(xe, xe->sriov.pf.device_total_vfs);
++	xe_sriov_pf_reprovision_default(xe);
+ 	xe_sriov_pf_unprovision_vfs(xe, num_vfs);
+ 	xe_pm_runtime_put(xe);
+ 	pf_finish_vfs_enabling(xe);
 -- 
 2.53.0
 
