@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917041;
-	b=sy60NidWVKMcIyRfMTfP/ABikSgtK4sh1KSaRbGV7nHgJwWqwc2LXCshpSo+nxdjIvC2
-	 BdMAAi7Yu1yi1v96J3uw9B+ofyfVI5JKsnGC9rVX/HpQD26yoV9SDk3cG01ynSG/6BcvX
-	 LNPsaA/hOYVDTHWkJ38svyfabGi5hydAFZzrYoBRu8/Glu9AljRe23t51hnoz1/1EWzX+
-	 bd1YVtBeBGC4UDk8Tsv/B15Pdc81seXP5VqSIhfpNCoOru+h1V2XjzUXiM8yLUZlFIZAN
-	 w+nqDdVEwUDxipwRiwJBdnaHnfYLmSJD4dBlESxkNxghM3mjcuWJnjaRdFfFF+vZI3Q==
+	t=1796917044;
+	b=XXD9PtNOCElme5z/jIOxzTe9Uti/Ws+lJ7HzA0jXMX05+patksyuf0i/jjq1zfYHJoxQ
+	 Jm3B3PN9++v3/6OF8fK6WpR26USN9oJxh1iLpvS8SzCLwqBsTX5kiftmTupAn+gq8qHeC
+	 2s9i7lQkDfiAljJLkglzGbPYhpSm6c+JF24ny0L2cV5buMYSnP/qdYhoud2vaIbqO2WMx
+	 yEFsNpN+9RCt+phhbjpzLqMq74+pA1Tspw4F6eAD+jjDy2nWNPNprDcdlYPcR1PKFvUNP
+	 b4fyCRzYWA3MwLLIXgArmvQNc360D+q0mAg8igFOZGCJV/nJfP6txBxfIaNtDTu29/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qejIBpskcqYKn+KfIOorueJCLZ05CZLIrLzLN/P8/fs=;
-	b=QPlv6DeJq9HqkuWFUwYObY80E8oZ76/7+ixV5Rmy+1hvrxqypuUE1z1zd9BoA/MQjsPa
-	 ubrjPZEnwDAo96YwrBuF+EGp+Hke4AaSabvC3O0cGIzdHSRwPB5tknFOt53cYiiePrzE+
-	 j2D4NBBeh7nhiBfK20NpxLvswF86+rivcfgtxrGO/sV8un73K9sSfnucKbeJSi/WowQQa
-	 h/vzk/EUsypHvjoV2Yn9UJ/6sHLLyMz5P6xHC/7TcRS5ibRdj9z4rGvfRz/lQqQAxmNCy
-	 /EeFYAfLAz0XQ78A+DW3tOqR8AUrO4UHHjo2hTaY83zdMI4HOsqu1yRGfCvJXKP9pXQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CMogWIwGjctO5cqZK9SFLy4L3ZA0ASoLlnk5cm88cc0=;
+	b=KPSfeqxfOFAfZz7ZkESWPFh2A1jjOaNKZvioflH3a6rI7herTBdDb5VF9At1dW3h8aXm
+	 ES/JNIbzv0i5HDuVS0UYSKPdEQK+9b27cxNROEG1gntN7uBZ94BUrk4Q1nagW1pKLuiEE
+	 d8Cnfhs1IPtR597feQNozkza42kHYZtSz5NvcOB3QvtbYBEtt3BM5K6+DB+lK3ZgbhYNx
+	 efWpApJckHDV2kj354SSvwwA7gWL2Bg18Uho+LGtfIS7VgobuEkY4FdudUdl3rx8xTxmG
+	 HnlTop1layoWrXUQj3Bmi+k898qax/TRWsFcBCzc94eg0JtX6cYYONwkhXz9nDudrvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A4Q0P6S2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1T6APZh8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 863F5606A338;
-	Thu, 10 Dec 2026 15:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ADC606A325;
+	Thu, 10 Dec 2026 15:37:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A4Q0P6S2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E9881F00A12;
-	Thu, 10 Dec 2026 15:37:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1T6APZh8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F4F1F00A06;
+	Thu, 10 Dec 2026 15:37:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917041;
-	bh=qejIBpskcqYKn+KfIOorueJCLZ05CZLIrLzLN/P8/fs=;
+	s=korg; t=1796917043;
+	bh=CMogWIwGjctO5cqZK9SFLy4L3ZA0ASoLlnk5cm88cc0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A4Q0P6S2cP2VIhVaVwJ6kQNYHu8Gb6ZPHV47MEekOdX3AGOxjzbrcNo1fKv/CB24l
-	 PP7iy09tDVSpV7AQUPeglXJE4ar+4oEo9rw0cSUmLLFzRkQXHNLH2nHzac5NsTAQtK
-	 gDACcuWWLY4caxaX4IVyRDhdO66mPxLM6vkqmLrc=
+	b=1T6APZh80/bRFUN5rWW/ZahF6qQUUWA9b84nTLY4pPnSFLBt8zqwo65d5sTInPu+s
+	 kpuULKQ9tLGtfoJUapwx8W8+Th/FALc30YR2Ny4Omy7Q3gDFVJ9AYUfmXvns5Vd5QI
+	 qhhVpDBEBztqbu0u7qCV3MuvWc1717eCp6SMFWo8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 062/443] io_uring/net: restore the cmsg buffer on recvmsg retry
-Date: Thu, 10 Dec 2026 14:34:25 +0100
-Message-ID: <20261210134021.553441011@linuxfoundation.org>
+	Elkin Cruz <elkin@google.com>,
+	=?UTF-8?q?R=C3=A9mi=20Denis-Courmont?= <courmisch@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.1 089/443] phonet: fix use-after-free in can_respond()
+Date: Thu, 10 Dec 2026 14:34:52 +0100
+Message-ID: <20261210134022.339315412@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,101 +62,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Elkin Cruz <elkin@google.com>
 
-Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
+commit 250b42eb17b7986e9a2cf7f1de6142aced72b64f upstream.
 
-A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
-the control messages of the failed attempt, and hide those that came
-with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
-gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
-descriptors that an SCM_RIGHTS message installed.
+In can_respond(), ph is cached before pskb_may_pull(skb, 5). When
+ph->pn_res == PN_PREFIX and pskb_may_pull() reallocates skb->head,
+the check `if (ph->pn_res == PN_COMMGR)` dereferences the dangling ph
+pointer before the code re-acquires ph = pn_hdr(skb).
 
-io_recvmsg() passes the msghdr that was set up at prep to each attempt,
-so a failed ->recvmsg() has to leave msg_control and msg_controllen as
-they were. recvmsg(2) doesn't depend on that, since it copies the user's
-msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
-whatever its result is, with a zeroed scm_cookie if the queue was empty,
-and put_cmsg() advances the control buffer. ____sys_recvmsg() then
-counts the reported length from where its call started, but the caller
-reads from the head of its buffer:
+Check for PN_COMMGR before calling pskb_may_pull() to avoid accessing
+the potentially invalidated header pointer.
 
-    msg_control = C, msg_controllen = 64
+This issue was found while trying out new Clang static analysis checks for
+kernel bug classes. The finding was triaged and fixed, and this commit
+description was drafted with the help of AI, then verified by code
+inspection and compile-tested against linux-next (not reproduced and not
+runtime-tested on hardware).
 
-    first attempt, the queue is empty
-      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
-      msg_control = C + 32, msg_controllen = 32
-      return -EAGAIN
-
-    second attempt
-      cmsg_ptr = C + 32
-      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
-      msg_control = C + 64, msg_controllen = 0
-      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
-
-The fix used here is to save the control buffer before each attempt, and
-to restore it if the attempt fails with -EAGAIN and will be retried.
-
-The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
-attempts had used up went on after a short receive until the data buffer
-was full. It now completes short, as every recvmsg with a control buffer
-does since commit 78d0d2063bab ("io_uring/net: disable partial retries
-for recvmsg with cmsg").
-
-Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.1 retries through io_setup_async_msg(), which copies the
-msghdr on the first -EAGAIN. Restore the control buffer before that
-call]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: c3a90c788b74 ("Phonet: do not reply to indication reset packets")
+Cc: stable@vger.kernel.org
+Signed-off-by: Elkin Cruz <elkin@google.com>
+Acked-by: Rémi Denis-Courmont <courmisch@gmail.com>
+Link: https://patch.msgid.link/20261125221627.1419412-1-elkin@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/net.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ net/phonet/af_phonet.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index 78ae996840c2e..4e06ecbf00ace 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -779,6 +779,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 	int ret, min_ret = 0;
- 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
- 	bool mshot_finished = true;
-+	void __user *control;
-+	size_t controllen;
+--- a/net/phonet/af_phonet.c
++++ b/net/phonet/af_phonet.c
+@@ -291,10 +291,10 @@ static inline int can_respond(struct sk_
+ 		return 0;
  
- 	sock = sock_from_file(req->file);
- 	if (unlikely(!sock))
-@@ -826,6 +828,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 		flags |= MSG_DONTWAIT;
+ 	ph = pn_hdr(skb);
+-	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
+-		return 0;
+ 	if (ph->pn_res == PN_COMMGR) /* indications */
+ 		return 0;
++	if (ph->pn_res == PN_PREFIX && !pskb_may_pull(skb, 5))
++		return 0;
  
- 	kmsg->msg.msg_get_inq = 1;
-+	control = kmsg->msg.msg_control_user;
-+	controllen = kmsg->msg.msg_controllen;
- 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
- 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
- 					   &mshot_finished);
-@@ -840,6 +844,12 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	if (ret < min_ret) {
- 		if (ret == -EAGAIN && force_nonblock) {
-+			/*
-+			 * Don't depend on the control buffer being untouched, a
-+			 * protocol may post a cmsg before it finds no data.
-+			 */
-+			kmsg->msg.msg_control_user = control;
-+			kmsg->msg.msg_controllen = controllen;
- 			ret = io_setup_async_msg(req, kmsg, issue_flags);
- 			if (ret == -EAGAIN && (issue_flags & IO_URING_F_MULTISHOT)) {
- 				io_kbuf_recycle(req, issue_flags);
--- 
-2.53.0
-
+ 	ph = pn_hdr(skb); /* re-acquires the pointer */
+ 	pm = pn_msg(skb);
 
 
