@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914856;
-	b=Oo58sii9Z6akwymKpqi/V0dQbyrVIvvIAt3FqzPYNQIiSlfj3DcX+Jaju+I793HsXkCy
-	 jHcPaKgQ38QwOS0F0KjSbEHFsa+u85F01OCMzLTfZCSeT7lUMH7vgW/iAnuDtzochC9P5
-	 /ASEv0BJPSD8LXEMboy6bj6+v6CEDDdoKFjJ/ZF0sJx9LN2YW1Rve/vSaZqzd2mCEruZ8
-	 5r5WLcKz6cTPQsgmIv0Spw9YYKVXPjOcCL91N75l/MDRsvQ35z0UxPCyWS8vhnHNU1vTR
-	 3oed0hemzHadk9z6XkP47dg9gvsLMvjWGfLhM2VhyzJdU5e7R/hlChr9ynWQmPv0XEA==
+	t=1796914859;
+	b=OKLxyE/ZnruBImF6HuKGhtyewYpr/T098GNOzbJ2xHv6577gtzapFLlx6NKz3quvFFFe
+	 sAGvG9M7uIL1RddBM86mdacfZZSmbi2IOQaS9siHg0kX6XxdLHnrMP2onJikLG/24ADPZ
+	 uMJx6/oIhQuSZoR5VFWd1urFlqHZzjRpVrgX6c9JD5dqCx2nHIQvHccj6lqH7Wkfw0oOe
+	 bt24unZJN7On40Qhc3+IlfJTrr1DmL2QMPcQkFoTkEiOSEXMNHgfxutgsfS303W3kepxj
+	 CuqnRwBAX5+zNFSbv7yTHYMKg7ilU0XkK72J6Sa88fTZGODXTg0nebUjMpC0b5ILu/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UpR04k01eRhxCBuvCp2udbwQjTl7Va5ZLKc3HZYhri4=;
-	b=aoGOmu1mxHi3gasSt3jXZYeqJi7uIIVjDCGsiaUwLhZOJ4WgVn6TI9CBdQP9jLHn3tFf
-	 xzozNFYXZaap6TTy+GTYxJpv/QMVCl6y+YWJhyv1qgg2wwrn1yEny6qTSRQJ2MQT+upgj
-	 KYCYG4lhUuZzyHxzhPgR99Bmq9ti9237PfOZNlU4/vijQvcLMETDuhnmEAJ/1FLq7EK9q
-	 Kr4ee08lw3aN9UlgRFftKw4RrFNE92F2KjkHszxQEY0X1cO8ZJUE2ZXTwQuyJmKfYE3wq
-	 vbh7n2INDfcPRQayCd+63bSijZiU1zbZsGrraNLQE6/pHYqzDtHIXh/XL6VLX3Et4mw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LPky4UTM5JO0YRAWSkt+0t6OMzKC0X/cUBlvrukgPAA=;
+	b=R7IhGhQBSiIsRoPMFekriZ81jrjo38iVFkk+LEW+dTHV6hjTFyw6WY1WZL7jwKuFxcKo
+	 DmtznwY5zXBT+LLFXE1HzoVLJnxHPWt/VIkCfoa5D/ToQUp9rkfvxOdZH2d5/kgccx8Ng
+	 l7ivL/UZK0l5LZwSAEdS+Yg+LkMgHoxL18DCc0jZGLCdRYI9obaTODbu1urJh4i8za3ie
+	 Eg+P93PJW94mNwsXJPe62SV3+bjEiddMmrIE3h+tIsgfVAbrzinsWvHeZ8wQzmey4ppML
+	 x53uzY/owqle/mDugmXRhHVSwhCcqDZWZjjZiQbZaolaLaF05ny9ADLzgCYRpGnWExQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjE1RWtj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TdUhazrd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398C460A383F;
-	Thu, 10 Dec 2026 15:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485F9606A331;
+	Thu, 10 Dec 2026 15:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjE1RWtj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92DFC1F00A13;
-	Thu, 10 Dec 2026 15:00:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TdUhazrd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5142C1F00936;
+	Thu, 10 Dec 2026 15:00:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914856;
-	bh=UpR04k01eRhxCBuvCp2udbwQjTl7Va5ZLKc3HZYhri4=;
+	s=korg; t=1796914858;
+	bh=LPky4UTM5JO0YRAWSkt+0t6OMzKC0X/cUBlvrukgPAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QjE1RWtj5rigcLn5w3txJNFd4kWOk+Wf0hUsmakgTUI9GVncfQ7qu/dK75Jj3mCDq
-	 sNOrKUNybK5bns0kcMFW6jT9S155EowVxBdgGExx49A5OT5+nGYWS/fnZpz18iPbRX
-	 xj8ypzEVLMRLn5mOAAz6hOQnp3NP8+sDzQJbwGDA=
+	b=TdUhazrdGGmoPuIPivSKeBF+SoS2sRCxAl/jToGyTfmlsn8SXrRHAmvpyCH4LfLga
+	 2/AJXZYw+Q8NZNXv45DO4+u3ca6c873EGD2T+ZGWhwR2JyS6Tp53uVDwl9xKblEWWK
+	 MRhyDNXFw9+YnXfG5l3KwfnOs3CTqOldMPkjsRyE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Roger=20Alas=C3=A0?= <vonbloom@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Tito Duarte <duartito@gmail.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 416/592] btrfs: fix the fsverity callback where unexpected range is verified
-Date: Thu, 10 Dec 2026 14:38:07 +0100
-Message-ID: <20261210134042.827980244@linuxfoundation.org>
+Subject: [PATCH 6.12 390/592] net/mlx5e: Serialize ipsec encap reservations with eswitch operations
+Date: Thu, 10 Dec 2026 14:37:41 +0100
+Message-ID: <20261210134042.206521279@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -65,76 +64,188 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Qu Wenruo <wqu@suse.com>
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit 254e15591ee4590064e0c55285cdcb4f4519133c ]
+[ Upstream commit b102f927c69e2d7cf849bcfb7f7b0cd6e52fc1b0 ]
 
-[BUG]
-There is a bug report that on v7.2 kernel, compressed extents with
-fsverity enabled can lead to warnings like the following:
+mlx5_eswitch_block_encap() takes mode_lock but ignores
+eswitch_operation_in_progress. mlx5_devlink_eswitch_encap_mode_set()
+claims the operation and drops mode_lock while rebuilding the FDB and
+updating offloads.encap, so a reservation can read a stale or
+rolled-back encap value. In diagram form:
 
- fs-verity (dm-3, inode 257): FILE CORRUPTED! pos=7471104, level=-1, want_hash=sha256:bedf0e7bc93b48694db719001a8d3e79229cc58ee638b41d4149193505090774, real_hash=sha256:ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7
+T1: first IPsec SA (NIC table)   T2: encap none -> basic
+                                 mlx5_devlink_eswitch_encap_mode_set()
+                                   down_write(&esw->mode_lock)
+                                   sees num_block_encap == 0
+                                   eswitch_operation_in_progress = true
+                                   up_write(&esw->mode_lock)
+                                   esw_destroy_offloads_fdb_tables()
+mlx5e_xfrm_add_state()
+  mlx5e_ipsec_fs_tunnel_allowed()
+    mlx5_eswitch_block_encap()
+      down_write(&esw->mode_lock)
+      reads encap == NONE
+      num_block_encap++
+      up_write(&esw->mode_lock)
+                                   esw->offloads.encap = BASIC
+                                   esw_create_offloads_fdb_tables()
 
-The read itself eventually succeeds, and no read error is returned to
-user space.
+The race happens therefore because offloads.encap is not consistently
+accessed under mode_lock. There are other variations of the above race
+(e.g. in rollback, or in tx_create()).
 
-[CAUSE]
-Since v7.2 btrfs has enabled large data folio support, now a folio can
-contain multiple blocks even if the page size matches the fs block size.
-And even before that, btrfs already has block size < page size support,
-thus all involved code should assume a folio can contain multiple
-blocks.
+Use mlx5_esw_lock() to reject a reservation while an operation is in
+progress. This implies changing mlx5e_ipsec_fs_tunnel_allowed() to
+propagate the error. Note that these are not new failure modes as it
+seems on first glance, because if the eswitch_operation_in_progress flag
+is set, rx_get()/tx_get()->mlx5_eswitch_block_mode() already fails with
+-EBUSY. The new code simply protects against an operation initiated in
+the short window after mlx5_eswitch_block_mode().
 
-However the function btrfs_verify_folio() calls fsverity_verify_folio(),
-which verifies the whole folio, even if the read range only covers part
-of the folio.
+This race was found by Sashiko during inspection of another patch of
+this series. No attempt has been made to trigger it, as it requires very
+precise timing.
 
-This forces fsverity to verify garbage data that is not yet read from
-disk, and causes verification failure.
-
-This is a long-standing bug, but previously it only affected bs < ps
-cases which is not that common.
-Now with the large folio support, it's much easier to trigger with bs ==
-ps cases.
-
-[FIX]
-Instead of calling fsverity_verify_folio(), call
-fsverity_verify_blocks() to verify only the read range.
-
-Reported-by: Roger Alasà <vonbloom@gmail.com>
-Link: https://lore.kernel.org/linux-btrfs/CAELqY9==Ter2XQPRp=gjW5T75T+7kcZCXpn5roF2L6tY6mQNxw@mail.gmail.com/
-Fixes: 146054090b08 ("btrfs: initial fsverity support")
-Tested-by: Roger Alasà <vonbloom@gmail.com>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Tested-by: Tito Duarte <duartito@gmail.com>
-Signed-off-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Omitted the fsverity_info argument from fsverity_verify_blocks() because the verifier retrieves it from the folio’s inode. ]
+Fixes: baac8351f74c ("net/mlx5e: Reduce eswitch mode_lock protection context")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261105211637.1083978-3-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Kept the existing one-argument mlx5_eswitch_block_encap() call in RX and TX flow-table creation only, since IPsec state setup already propagates creation errors. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/extent_io.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 18 ++++++++++---
+ .../net/ethernet/mellanox/mlx5/core/eswitch.h |  6 ++---
+ .../mellanox/mlx5/core/eswitch_offloads.c     | 26 ++++++++++++-------
+ 3 files changed, 33 insertions(+), 17 deletions(-)
 
-diff --git a/fs/btrfs/extent_io.c b/fs/btrfs/extent_io.c
-index dbb81c58a2e3c..0ff1f156c4397 100644
---- a/fs/btrfs/extent_io.c
-+++ b/fs/btrfs/extent_io.c
-@@ -447,7 +447,7 @@ static bool btrfs_verify_folio(struct folio *folio, u64 start, u32 len)
- 	    btrfs_folio_test_uptodate(fs_info, folio, start, len) ||
- 	    start >= i_size_read(folio->mapping->host))
- 		return true;
--	return fsverity_verify_folio(folio);
-+	return fsverity_verify_blocks(folio, len, offset_in_folio(folio, start));
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index 1c4c390ed5111..5e8d84680e21d 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -705,8 +705,12 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
+ 		goto err_add;
+ 
+ 	/* Create FT */
+-	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL)
+-		rx->allow_tunnel_mode = mlx5_eswitch_block_encap(mdev);
++	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL) {
++		err = mlx5_eswitch_block_encap(mdev);
++		if (err < 0)
++			goto err_encap;
++		rx->allow_tunnel_mode = err;
++	}
+ 	if (rx->allow_tunnel_mode)
+ 		flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
+ 	ft = ipsec_ft_create(attr.ns, attr.sa_level, attr.prio, 2, flags);
+@@ -763,6 +767,7 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
+ err_fs_ft:
+ 	if (rx->allow_tunnel_mode)
+ 		mlx5_eswitch_unblock_encap(mdev);
++err_encap:
+ 	mlx5_ipsec_rx_status_destroy(ipsec, rx);
+ err_add:
+ 	mlx5_destroy_flow_table(rx->ft.status);
+@@ -963,8 +968,12 @@ static int tx_create(struct mlx5e_ipsec *ipsec, struct mlx5e_ipsec_tx *tx,
+ 	if (err)
+ 		goto err_status_rule;
+ 
+-	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL)
+-		tx->allow_tunnel_mode = mlx5_eswitch_block_encap(mdev);
++	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL) {
++		err = mlx5_eswitch_block_encap(mdev);
++		if (err < 0)
++			goto err_encap;
++		tx->allow_tunnel_mode = err;
++	}
+ 	if (tx->allow_tunnel_mode)
+ 		flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
+ 	ft = ipsec_ft_create(tx->ns, attr.sa_level, attr.prio, 4, flags);
+@@ -1033,6 +1042,7 @@ static int tx_create(struct mlx5e_ipsec *ipsec, struct mlx5e_ipsec_tx *tx,
+ err_sa_ft:
+ 	if (tx->allow_tunnel_mode)
+ 		mlx5_eswitch_unblock_encap(mdev);
++err_encap:
+ 	mlx5_del_flow_rules(tx->status.rule);
+ err_status_rule:
+ 	mlx5_destroy_flow_table(tx->ft.status);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
+index af25da01181d8..ba2ac3dd01333 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
+@@ -852,7 +852,7 @@ void mlx5_eswitch_offloads_single_fdb_del_one(struct mlx5_eswitch *master_esw,
+ 					      struct mlx5_eswitch *slave_esw);
+ int mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw);
+ 
+-bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev);
++int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev);
+ void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev);
+ 
+ int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev);
+@@ -944,9 +944,9 @@ mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw)
+ 	return 0;
  }
  
- static void end_folio_read(struct folio *folio, bool uptodate, u64 start, u32 len)
+-static inline bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
++static inline int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
+ {
+-	return true;
++	return 1;
+ }
+ 
+ static inline void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+index c50573f5cd233..1105680465200 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+@@ -3941,23 +3941,29 @@ int mlx5_devlink_eswitch_inline_mode_get(struct devlink *devlink, u8 *mode)
+ 	return esw_inline_mode_to_devlink(esw->offloads.inline_mode, mode);
+ }
+ 
+-bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
++/* Return 1 if allowed, 0 if disallowed by the configuration, or -EBUSY
++ * if an eswitch operation is in progress.
++ */
++int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev)
+ {
+ 	struct mlx5_eswitch *esw = dev->priv.eswitch;
++	int ret;
+ 
+ 	if (!mlx5_esw_allowed(esw))
+-		return true;
++		return 1;
+ 
+-	down_write(&esw->mode_lock);
+-	if (esw->mode != MLX5_ESWITCH_LEGACY &&
+-	    esw->offloads.encap != DEVLINK_ESWITCH_ENCAP_MODE_NONE) {
+-		up_write(&esw->mode_lock);
+-		return false;
++	ret = mlx5_esw_lock(esw);
++	if (ret)
++		return ret;
++
++	if (esw->mode == MLX5_ESWITCH_LEGACY ||
++	    esw->offloads.encap == DEVLINK_ESWITCH_ENCAP_MODE_NONE) {
++		ret = 1;
++		esw->offloads.num_block_encap++;
+ 	}
++	mlx5_esw_unlock(esw);
+ 
+-	esw->offloads.num_block_encap++;
+-	up_write(&esw->mode_lock);
+-	return true;
++	return ret;
+ }
+ 
+ void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
 -- 
 2.53.0
 
