@@ -1,92 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915738;
-	b=fp3MJFAWJIU2mxr6PVOnQ1YcyDrrouTX58YGwBisPgRLt4FU8jUBebqehdmPovdihgp2
-	 BjMGKhl2zFuxeYFW/Y5YionqrodjZb9bMFzQisLrQxTVf2wBciGKr9mr6XvYET3Sm7Ciz
-	 y5QwKjz/SHoYHttdxKCRkwif7So1aNj7wf1BIEJmLl0102J0SBBh3EVt0ab/JqjytKRn+
-	 jk41fvbujAC6GgLcmBRPhKQF7nSawTujoYat3qoJXbuxr5oZn68tsJNHfKBHOt0WyQC73
-	 BEMN1KeHl7fwaa1cmNLFR8f2yUZNXOyXf2JJiSGo6HnvY2e9Yc51ZiYTcucChfi9ayg==
+	t=1796915740;
+	b=ultMR4HKwaZj1VhZCUbHU9cvC8SQQSnwxLpE0lg9ozH1XGyy/2gn6Wm1YaHx93G50D2Y
+	 tMd+TLptTQz6dfa7hlXteVdlF1NsUDQRI2NY4yDeVDmZSjIQ7dJhrUDqwG+7IdG8fPZoZ
+	 5e1qw/DOBi+btl+jpBTXTH5mzQDT34gz0OsBQ3aY0LhKCFp+T8HWHO4Th4HnC8NqMdpz3
+	 2ofvchthGOGS0zq4BLbw0IgH6Gm026Dc/pFvwS1IBSPgKPNwRPuwo/DS1qCrIWCCFS55e
+	 MnU3xV/NoVUbryREIP9h/QNQCcwkXkRQ7qn0DDsPuq6u/LWoQWoKdVYwSmJIFOZjDbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2xBaX5uSJmTbG5mR+NNOCI59JR4MmUqPfF1XQNBbBX4=;
-	b=plSepTiJ4uG5i05j1yCHOcyaE0n98HtEOORzBlomWHgr1dGG8irssSS1LhW4uWWYS2Jt
-	 cwBepXlqPa8eYkoRZ8oOtPHBVtHEIB2Dj2Qdwbfmv1ent4YBTzzT1bdInsk8r33jMcdFQ
-	 QBsvUiV2MvqXogKueJAKkWnKgt1OKa+BXonLWJ/CCcvNJLprm8cRgNxV+mdYbhJzHLbSG
-	 YeBqtUw8oEDeh0eaq9gtvdTpwjTI5fnP7eomuNaG3sZ5aSS4y4f3dlbttU0rmGrTKkUXU
-	 hOwCpssjBzdepZoPvWZ1MqVkEUd0y9LwnnPiKJfM8dFgSf/a0KX0b7dlrBdRNWtU3WA==
+	bh=5LRY76AgPl6fAH25Pt6kKCS71CP3wr3dogBbHdVEXi8=;
+	b=cdvCKWYtqCht//4l5RIhQb1C/nX7SOybkEvGGxJAxVxDmFbMkMKU136bJTR12F1RJr4H
+	 D2+9hFgy6HMs9ZS2N+2Zo8VmqtjploAbmR5Jqt2ryQNxsUsa2hIJdHLoywSTVuMEaHVWQ
+	 S+5yxrUhUr6AZQ5T67d2OcQxf7Hsz6yjj1iaQpS+2r9yvHl+QZ5F4wXTacEGoVQjoCS8E
+	 NgdhVmi3EDWtVm8DPawKpFzTiYi1FUupVqau2Gvc010yGUcSsMf/L6jDYES87vuILbqgE
+	 QzdOtiOF9wOxH7igUQrUoAS9fxiH+Lzd+uyLySRhsK8XmA/4xbrx+WTfs3QirLh/kMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x6kiE9H9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wy3BTra6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE044606A31D;
-	Thu, 10 Dec 2026 15:15:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CFE606A31A;
+	Thu, 10 Dec 2026 15:15:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x6kiE9H9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242131F00936;
-	Thu, 10 Dec 2026 15:15:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wy3BTra6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD841F0092B;
+	Thu, 10 Dec 2026 15:15:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915737;
-	bh=2xBaX5uSJmTbG5mR+NNOCI59JR4MmUqPfF1XQNBbBX4=;
+	s=korg; t=1796915740;
+	bh=5LRY76AgPl6fAH25Pt6kKCS71CP3wr3dogBbHdVEXi8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x6kiE9H9FJeaFJxEplcaACPTKtUhKUTJSLHU4oTpxrBiedMSktlmtKTCNzoTj2SI3
-	 ndCfPpfmMMRgArDPJjAVHFzpf4c0wmCnHVrrJFz2kxTKHNiH0ji5NKNW1LdzY+fvog
-	 rZFY+KacJodYYQhfeBU2MfyGofFaeZAkgzTZLcd0=
+	b=Wy3BTra6nWImo9F5ehlVzQwQXPI3nUEbazn3ftRraqDMqezPzNkA0R65RE2P8ITdu
+	 N6lJ2eM6kdf6dCKcvTWoWcmE27kAUMwXoZGPbh+NPrTLC1Nw0IgyCkwBqeJa7c+19S
+	 IlqOdQ7NySNmbBJALRD2Zc51894xCML0rroPYlkw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Andy Whitcroft <apw@canonical.com>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Rik van Riel <riel@surriel.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Peter Xu <peterx@redhat.com>,
-	Breno Leitao <leitao@debian.org>,
-	Will Deacon <will@kernel.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	luojiajun <luojiajun3@huawei.com>,
-	Ackerley Tng <ackerleytng@google.com>
-Subject: [PATCH 6.6 136/502] mm/hugetlb: fix mremap() racing with page migration
-Date: Thu, 10 Dec 2026 14:34:44 +0100
-Message-ID: <20261210134026.811113129@linuxfoundation.org>
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 6.6 137/502] mm/mmu_gather: delay rmap removal on UP as well
+Date: Thu, 10 Dec 2026 14:34:45 +0100
+Message-ID: <20261210134026.839594904@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -110,146 +71,87 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca upstream.
+commit 7260adf3a1225a9476f65b50162f0a37fd0831ae upstream.
 
-Migration of anon hugetlb folios walks the anon_vma, so the file's
-i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
+Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
+has been flushed") introduced delayed rmap removal of dirty pages until
+after the TLB flush, so writeback cannot clean a page that is still
+writable through a stale TLB entry.
 
-There are various issues with that. Most importantly, move_huge_pte()
-releases both page table locks before the TLB is flushed. Migration can
-then find the destination entry and finish migration, reusing the old
-folio while the TLB still has entries cached.
+It skips this on UP, because on UP there are no remote TLBs (single CPU)
+and because the PTL prevents preemption.
 
-Hold the anon_vma write lock across the move and the final TLB flush.
-This also prevents concurrent rmap walks from missing entries moved
-during rollback.
+The PTL prevents preemption while removing the rmap, but the local TLB
+flush is usually only performed after dropping the PTL.
 
-When we must allocate a destination page table, flush the TLB before
-dropping the anon_vma lock, then reacquire it after allocation.
+Consequently, after dropping the PTL we could reschedule to another
+thread of the same mm, which does not flush the TLB. A kworker could
+then run into the original race with writeback: it cleans the folio,
+but the other thread can still modify it through the stale TLB entries,
+and these writes get lost.
 
-Dropping the lock only works around lockdep: hugetlb folios are not
-reclaimed or migrated by allocation compaction, but their anon_vmas
-share the lock class used by ordinary anonymous memory. Having a
-separate lock class for hugetlb's anon_vma (like already done for
-i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
+Fix it by simply not special-casing UP. Now, only architectures that
+select MMU_GATHER_NO_GATHER (s390) will skip delay_rmap handling.
 
-There is a concern that this can block page migration of anonymous
-folios quite a while ... which is not really different to what happens
-to page-cache folios today. If ever a problem, we can temporarily
-release the lock.
-
-So let's keep it simple for now.
-
-It is a shame that hugetlb has to implement everything core-mm implements
-in a different way that just screams for problems.
-
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
-Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
+Fixes: 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB has been flushed")
+Cc: stable@vger.kernel.org
+Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Closes: https://lore.kernel.org/r/avrxOt_GyXLXNqtR@gremlin
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-1-571883053174@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/hugetlb.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
 ---
- mm/hugetlb.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ include/asm-generic/tlb.h |    6 +-----
+ mm/mmu_gather.c           |    2 --
+ 2 files changed, 1 insertion(+), 7 deletions(-)
 
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5288,6 +5288,7 @@ unsigned long move_hugetlb_page_tables(s
+--- a/include/asm-generic/tlb.h
++++ b/include/asm-generic/tlb.h
+@@ -265,23 +265,19 @@ extern bool __tlb_remove_page_size(struc
+ 				   struct encoded_page *page,
+ 				   int page_size);
+ 
+-#ifdef CONFIG_SMP
+ /*
+  * This both sets 'delayed_rmap', and returns true. It would be an inline
+  * function, except we define it before the 'struct mmu_gather'.
+  */
+ #define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
+ extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
+-#endif
+ 
+ #endif
+ 
+ /*
+  * We have a no-op version of the rmap removal that doesn't
+  * delay anything. That is used on S390, which flushes remote
+- * TLBs synchronously, and on UP, which doesn't have any
+- * remote TLBs to flush and is not preemptible due to this
+- * all happening under the page table lock.
++ * TLBs synchronously.
+  */
+ #ifndef tlb_delay_rmap
+ #define tlb_delay_rmap(tlb) (false)
+--- a/mm/mmu_gather.c
++++ b/mm/mmu_gather.c
+@@ -48,7 +48,6 @@ static bool tlb_next_batch(struct mmu_ga
+ 	return true;
+ }
+ 
+-#ifdef CONFIG_SMP
+ static void tlb_flush_rmap_batch(struct mmu_gather_batch *batch, struct vm_area_struct *vma)
  {
- 	struct hstate *h = hstate_vma(vma);
- 	struct address_space *mapping = vma->vm_file->f_mapping;
-+	struct anon_vma *anon_vma = vma->anon_vma;
- 	unsigned long sz = huge_page_size(h);
- 	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long old_end = old_addr + len;
-@@ -5311,6 +5312,8 @@ unsigned long move_hugetlb_page_tables(s
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	if (anon_vma)
-+		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
- 		const unsigned long offset_to_last_entry =
- 			(old_addr | last_addr_mask) - old_addr;
-@@ -5350,7 +5353,20 @@ unsigned long move_hugetlb_page_tables(s
- 			continue;
- 		}
+ 	for (int i = 0; i < batch->nr; i++) {
+@@ -81,7 +80,6 @@ void tlb_flush_rmaps(struct mmu_gather *
+ 		tlb_flush_rmap_batch(tlb->active, vma);
+ 	tlb->delayed_rmap = 0;
+ }
+-#endif
  
--		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+		dst_pte = hugetlb_walk(new_vma, new_addr, sz);
-+		if (!dst_pte) {
-+			/*
-+			 * We can allocate memory under anon_vma lock with hugetlb,
-+			 * but lockdep does not know about that. So for now we simply
-+			 * flush the TLB and temporarily drop the lock.
-+			 */
-+			tlb_flush_mmu_tlbonly(&tlb);
-+			if (anon_vma)
-+				anon_vma_unlock_write(anon_vma);
-+			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+			if (anon_vma)
-+				anon_vma_lock_write(anon_vma);
-+		}
- 		if (!dst_pte)
- 			break;
- 
-@@ -5358,7 +5374,10 @@ unsigned long move_hugetlb_page_tables(s
- 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
- 	}
- 
-+	/* Flush pending moves before allowing migration to walk the entries. */
- 	tlb_flush_mmu_tlbonly(&tlb);
-+	if (anon_vma)
-+		anon_vma_unlock_write(anon_vma);
- 	huge_pmd_unshare_flush(&tlb, vma);
- 
- 	mmu_notifier_invalidate_range_end(&range);
+ static void tlb_batch_pages_flush(struct mmu_gather *tlb)
+ {
 
 
