@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917679;
-	b=JbYOjX8aKxlHqk2iJQmFmETU/YJZNFFPMmw9tiTb/zie1Qz3HRsKnVLC3nYh9TVjySmG
-	 hzUq/a1exxozMxBrW/4FuplAh/HDdL2YEnxWqg1yTpsid9nchRNiCiZ8leA8zQxHiZLVS
-	 zk97n2ogXl88jpDYqoeTupxvmoli8sP34hgwh3s3K7aJLE4mnrZEb8YPF5OIuDSqTsaN5
-	 JV6lz9ZCuH9RS7p0Z6dRrdcxhQc6snfYdZ9tUgxzIjwBBsEw6xztocr0kzduEkXiQetyM
-	 v/yosBvQ+PX2W2RnIbih5RugV0XnKru0/bTXeDghwSX2eEk59jajQO5BH3rq3qGY5YA==
+	t=1796917682;
+	b=3hu97I4nsnX8FeZg981EqhJbMHquvcg7eT9OfrXuZUu+5FzaXsTuLD8AdUmviu52S7vR
+	 Y0NmXe89xb4uOYC6InySHAVgLHK+Jc7uNXlMT6URyeAVFbdEOT2a9tcwDLuxvoZKqByzp
+	 e1WfJzi7pzolPN4XBxiCg2i2xJx9h9oXt0vHl7l4xFjGBiJr/sITc+S5coHHyaNQQxclZ
+	 DD2w3pdswOcDMMesPW4icS7+n4ydNfFlwhqEoju4UIcCDvx1OKDt2sXzyR4uaSL2x21s/
+	 aKbXPBzAJb6WPKLSYhafW2Wfz5o/hv4YWLh5iiwEf4i5DSQP7/T8GAfF7Cc/xTA3O/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6njwDovLUW8NOU8sLZWGHlGX80WlMA9k7T44kJBY9AY=;
-	b=iOpiaUF/v6W3yUggo7y6j5dP6YuVGvj51lGOD2NxYZBOl3gN2b78P0qKFUpTgOFzidPX
-	 /96keSmEBkw+QotqDMFJYe11jcgn04tGi/PXT4ByF45ziNlPn3YG/J19PxbXOaovonCWu
-	 18n3W+XXYG7UJKqDJn1sJPb/2gzkhprXDZO49hJaL9CNSn6unvN+0PhMz5umAoJwhNO2U
-	 QizAQM+QRqlFBof3yrd0ccLnUEoACb0jv0igm2Is4FqdSXxtCyPFshyGl/bQC5b7sSZ5a
-	 qyRbjPJEmUXaoXpCEJO7sWdruEqbE+CeOzpvdmq9XMYQeR7Zs4rQfd+8X1QKnrJO7bw==
+	bh=/u0cxFatHH5CHUVBkoUYWO51TQa33R123xf/DRpkuFI=;
+	b=OoJJp0x0QKQITT0nYddPH4zvVZ9boYuM2omnSSIEchtTcLf6T4PyxSn+NxVXNxi9C7u8
+	 Ld1bhxcvwYE/0/6oq8WATKU9kxCieF9lU56ob2ocNCSFdVnwFZU113Ad11cY79QWd6CZv
+	 L9WEiqPiIseL0q8QAh0cK9caJF+dER0c4DyNCaOnbGQT5X8HDt5jTYnH0/dPTZ2zJRCa4
+	 yvNFCiaENWidbQLuucZxNHExgVS3xXH5KbDCPEKBY93vSvndvrevxLHTCCRtaRucjI+lJ
+	 0GH9X/cMV0aG8F53EEsvRrKRvkDBS7vlHNyNXdwvIQ0qFKog5OZ0sI1+DFHdk6SOW5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqto38u5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H8nYzB1z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27FEC606A31A;
-	Thu, 10 Dec 2026 15:47:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECCAD606A325;
+	Thu, 10 Dec 2026 15:48:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqto38u5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707121F0092B;
-	Thu, 10 Dec 2026 15:47:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H8nYzB1z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CE911F0092B;
+	Thu, 10 Dec 2026 15:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917679;
-	bh=6njwDovLUW8NOU8sLZWGHlGX80WlMA9k7T44kJBY9AY=;
+	s=korg; t=1796917681;
+	bh=/u0cxFatHH5CHUVBkoUYWO51TQa33R123xf/DRpkuFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tqto38u5OiOe5062R/nLF9c7znFDVjQLdGMQTgg5FjriyFY2Iqs2Rq1MtQoDDiUEQ
-	 SR0X20NuIQJLRu8ipgSoMd8XmIzdQmSFo+r4VJPsJSOaIL5UJkzsjkgf4QmwRsI3eC
-	 FzSBp9tESBdLA6YKbOZh53zZToaBYUNiIv2Vl5Bg=
+	b=H8nYzB1z+gPSrGkpp2CFbcfGJlOSmzAfTxQa44kW6elvgSkSHnkggWyh6WaF9bDAS
+	 zjBb+xtgZZphNwUoLlU/BCrJU6+l6qcl7O3VnASLJf1PG3mQLIkUU+50h0mP5pzrv8
+	 9SXnkGeiV7WyaJHodOtzT8AcKDbOXLSjvibyOGDk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Radensky <fradensky@nvidia.com>,
-	Vadim Pasternak <vadimp@nvidia.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 276/443] hwmon: (pmbus/mp2975) Get vout fault limits dynamically
-Date: Thu, 10 Dec 2026 14:37:59 +0100
-Message-ID: <20261210134027.448453343@linuxfoundation.org>
+Subject: [PATCH 6.1 277/443] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
+Date: Thu, 10 Dec 2026 14:38:00 +0100
+Message-ID: <20261210134027.474204726@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,329 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Felix Radensky <fradensky@nvidia.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-[ Upstream commit 00944852275efd39706fe7b9ce75c28edde983eb ]
+[ Upstream commit 9083da9dd3223068237395432323b407012aec1f ]
 
-The over- and under-voltage fault limits of the tracking mode are
-relative to the voltage reference, which follows the VID/AVS requests
-issued to the device and therefore changes at runtime.
+A malformed mesh A-MSDU subframe with a declared payload length near
+65535 bytes can pass validation against a much shorter aggregate.
 
-The driver reads the voltage reference once during probe and derives the
-limits from that snapshot, which the PMBus core caches in addition. As a
-result in2_crit and in2_lcrit reflect the operating point at probe, rather
-than the thresholds the device enforces. On systems where the device
-supplies the CPU core voltage, in2_crit was reported anywhere between
-1.15V and 1.70V across identical systems, causing false over-voltage
-reports once the CPU voltage exceeded the value latched at probe.
+ieee80211_amsdu_subframe_length() adds the mesh control length to the
+declared length in a u16, and ieee80211_is_valid_amsdu() stores the
+result in a u16 local. The sum therefore wraps before either walker
+compares it with the remaining aggregate length. The decomposer then
+splits and delivers the malformed aggregate instead of rejecting it.
 
-Read the voltage reference and the over-voltage offset selector whenever
-a limit is requested, and mark both limits with pmbus_set_update(), so
-that the core does not cache them. The voltage reference is available on
-page 3 only. Let the core change the page, so that the page it caches
-matches the device, except for a single rail configuration, for which the
-core does not issue PAGE commands, and the page is changed directly.
+Keep the computed length in unsigned int in both the helper and the
+validator so oversized subframes cannot wrap.
 
-With the selector read at runtime, a device configured with an
-unsupported selector no longer fails to probe. The OVP1 threshold, which
-does not depend on the selector, is reported for it instead, with a
-warning.
+LLM assistance was used to find the bug and review.
 
-Clamp the under-voltage limit to zero, since the offset can exceed a low
-voltage reference, while a negative value would be reported as a read
-error.
-
-Fixes: 2c6fcbb21149 ("hwmon: (pmbus) Add support for MPS Multi-phase mp2975 controller")
+Fixes: 6e4c0d0460bd ("wifi: mac80211: add a workaround for receiving non-standard mesh A-MSDU")
+Fixes: fe4a6d2db3ba ("wifi: mac80211: implement support for yet another mesh A-MSDU format")
 Cc: stable@vger.kernel.org
-Signed-off-by: Felix Radensky <fradensky@nvidia.com>
-Reviewed-by: Vadim Pasternak <vadimp@nvidia.com>
-Link: https://patch.msgid.link/20261105193200.1570996-1-fradensky@nvidia.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261028142149.13834-1-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[ sashal: widened the length local in ieee80211_is_valid_amsdu() from u16 to unsigned int inline, since the upstream ieee80211_amsdu_subframe_length() helper doesn't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/pmbus/mp2975.c | 201 ++++++++++++++++++++---------------
- 1 file changed, 113 insertions(+), 88 deletions(-)
+ net/wireless/util.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/pmbus/mp2975.c b/drivers/hwmon/pmbus/mp2975.c
-index 51986adfbf47c..5ccf0df38255a 100644
---- a/drivers/hwmon/pmbus/mp2975.c
-+++ b/drivers/hwmon/pmbus/mp2975.c
-@@ -60,10 +60,7 @@ struct mp2975_data {
- 	struct pmbus_driver_info info;
- 	int vout_scale;
- 	int vid_step[MP2975_PAGE_NUM];
--	int vref[MP2975_PAGE_NUM];
--	int vref_off[MP2975_PAGE_NUM];
- 	int vout_max[MP2975_PAGE_NUM];
--	int vout_ov_fixed[MP2975_PAGE_NUM];
- 	int vout_format[MP2975_PAGE_NUM];
- 	int curr_sense_gain[MP2975_PAGE_NUM];
- };
-@@ -214,12 +211,77 @@ mp2975_read_phases(struct i2c_client *client, struct mp2975_data *data,
- 	return ret;
- }
+diff --git a/net/wireless/util.c b/net/wireless/util.c
+index ddcc67ca04cd1..0a19fc63b9ab6 100644
+--- a/net/wireless/util.c
++++ b/net/wireless/util.c
+@@ -788,7 +788,7 @@ bool ieee80211_is_valid_amsdu(struct sk_buff *skb, bool mesh_hdr)
+ 		    __be16 len;
+ 		    u8 mesh_flags;
+ 		} hdr;
+-		u16 len;
++		unsigned int len;
  
-+/*
-+ * Let the PMBus core change the page, so that the page it caches matches the
-+ * device. The core does not issue PAGE commands for a single rail
-+ * configuration, thus change the page directly then.
-+ */
-+static int
-+mp2975_page_set(struct i2c_client *client, struct mp2975_data *data, int page)
-+{
-+	if (data->info.pages > 1)
-+		return pmbus_set_page(client, page, 0xff);
-+
-+	return i2c_smbus_write_byte_data(client, PMBUS_PAGE, page);
-+}
-+
-+/*
-+ * Voltage reference is available on page 3 only. The callers read a register
-+ * of the rail through the core first, thus the core caches the rail page.
-+ */
-+static int
-+mp2975_vref_get(struct i2c_client *client, struct mp2975_data *data, int page)
-+{
-+	int ret, vref;
-+
-+	ret = mp2975_page_set(client, data, 3);
-+	if (ret < 0)
-+		return ret;
-+
-+	vref = i2c_smbus_read_word_data(client, page ? MP2975_MFR_READ_VREF_R2 :
-+						       MP2975_MFR_READ_VREF_R1);
-+
-+	ret = mp2975_page_set(client, data, page);
-+	if (ret < 0)
-+		return ret;
-+
-+	return (vref < 0) ? vref : vref * data->vid_step[page];
-+}
-+
-+static int
-+mp2975_ovp2_offset_get(int ovp_th_set)
-+{
-+	switch ((ovp_th_set & GENMASK(5, 3)) >> 3) {
-+	case 1:
-+		return 140;
-+	case 2:
-+		return 220;
-+	case 4:
-+		return 400;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int
-+mp2975_vout_ovp2_get(struct i2c_client *client, struct mp2975_data *data,
-+		     int page, int vref_off)
-+{
-+	int vref;
-+
-+	vref = mp2975_vref_get(client, data, page);
-+	if (vref < 0)
-+		return vref;
-+
-+	return vref + DIV_ROUND_CLOSEST(vref_off * data->vout_scale, 10);
-+}
-+
- static int mp2975_read_word_data(struct i2c_client *client, int page,
- 				 int phase, int reg)
- {
- 	const struct pmbus_driver_info *info = pmbus_get_driver_info(client);
- 	struct mp2975_data *data = to_mp2975_data(info);
--	int ret;
-+	int ret, ovp1, vref_off, uv_off;
- 
- 	switch (reg) {
- 	case PMBUS_OT_FAULT_LIMIT:
-@@ -236,19 +298,35 @@ static int mp2975_read_word_data(struct i2c_client *client, int page,
- 		break;
- 	case PMBUS_VOUT_OV_FAULT_LIMIT:
- 		/*
--		 * Register provides two values for over-voltage protection
--		 * threshold for fixed (ovp2) and tracking (ovp1) modes. The
--		 * minimum of these two values is provided as over-voltage
--		 * fault alarm.
-+		 * Device provides dual over-voltage protection. OVP1 is
-+		 * referred to the maximum reference voltage, while OVP2 is
-+		 * referred to the current voltage reference, which is changed
-+		 * at runtime. Protection is tripped by any of them, thus the
-+		 * minimum of the two is exposed as over-voltage fault alarm,
-+		 * and OVP2 is obtained on each read.
- 		 */
- 		ret = mp2975_read_word_helper(client, page, phase,
- 					      MP2975_MFR_OVP_TH_SET,
--					      GENMASK(2, 0));
-+					      GENMASK(5, 0));
-+		if (ret < 0)
-+			return ret;
-+
-+		ovp1 = data->vout_max[page] + 50 * ((ret & GENMASK(2, 0)) + 1);
-+
-+		/* OVP1 still applies if the OVP2 threshold is unknown. */
-+		vref_off = mp2975_ovp2_offset_get(ret);
-+		if (vref_off < 0) {
-+			dev_warn_once(&client->dev,
-+				      "unsupported OVP2 selector, reporting OVP1 threshold\n");
-+			ret = ovp1;
-+			break;
-+		}
-+
-+		ret = mp2975_vout_ovp2_get(client, data, page, vref_off);
- 		if (ret < 0)
- 			return ret;
- 
--		ret = min_t(int, data->vout_max[page] + 50 * (ret + 1),
--			    data->vout_ov_fixed[page]);
-+		ret = min_t(int, ovp1, ret);
- 		break;
- 	case PMBUS_VOUT_UV_FAULT_LIMIT:
- 		ret = mp2975_read_word_helper(client, page, phase,
-@@ -257,8 +335,17 @@ static int mp2975_read_word_data(struct i2c_client *client, int page,
- 		if (ret < 0)
- 			return ret;
- 
--		ret = DIV_ROUND_CLOSEST(data->vref[page] * 10 - 50 *
--					(ret + 1) * data->vout_scale, 10);
-+		uv_off = 50 * (ret + 1) * data->vout_scale;
-+
-+		ret = mp2975_vref_get(client, data, page);
-+		if (ret < 0)
-+			return ret;
-+
-+		/*
-+		 * Offset can exceed the voltage reference, while a negative
-+		 * value would be reported as a read error.
-+		 */
-+		ret = max_t(int, DIV_ROUND_CLOSEST(ret * 10 - uv_off, 10), 0);
- 		break;
- 	case PMBUS_READ_VOUT:
- 		ret = mp2975_read_word_helper(client, page, phase, reg,
-@@ -494,60 +581,6 @@ mp2975_current_sense_gain_get(struct i2c_client *client,
- 	return 0;
- }
- 
--static int
--mp2975_vref_get(struct i2c_client *client, struct mp2975_data *data,
--		struct pmbus_driver_info *info)
--{
--	int ret;
--
--	ret = i2c_smbus_write_byte_data(client, PMBUS_PAGE, 3);
--	if (ret < 0)
--		return ret;
--
--	/* Get voltage reference value for rail 1. */
--	ret = i2c_smbus_read_word_data(client, MP2975_MFR_READ_VREF_R1);
--	if (ret < 0)
--		return ret;
--
--	data->vref[0] = ret * data->vid_step[0];
--
--	/* Get voltage reference value for rail 2, if connected. */
--	if (data->info.pages == MP2975_PAGE_NUM) {
--		ret = i2c_smbus_read_word_data(client, MP2975_MFR_READ_VREF_R2);
--		if (ret < 0)
--			return ret;
--
--		data->vref[1] = ret * data->vid_step[1];
--	}
--	return 0;
--}
--
--static int
--mp2975_vref_offset_get(struct i2c_client *client, struct mp2975_data *data,
--		       int page)
--{
--	int ret;
--
--	ret = i2c_smbus_read_word_data(client, MP2975_MFR_OVP_TH_SET);
--	if (ret < 0)
--		return ret;
--
--	switch ((ret & GENMASK(5, 3)) >> 3) {
--	case 1:
--		data->vref_off[page] = 140;
--		break;
--	case 2:
--		data->vref_off[page] = 220;
--		break;
--	case 4:
--		data->vref_off[page] = 400;
--		break;
--	default:
--		return -EINVAL;
--	}
--	return 0;
--}
--
- static int
- mp2975_vout_max_get(struct i2c_client *client, struct mp2975_data *data,
- 		    struct pmbus_driver_info *info, int page)
-@@ -626,11 +659,6 @@ mp2975_vout_per_rail_config_get(struct i2c_client *client,
- 		if (ret < 0)
- 			return ret;
- 
--		/* Obtain voltage reference offsets. */
--		ret = mp2975_vref_offset_get(client, data, i);
--		if (ret < 0)
--			return ret;
--
- 		/* Obtain maximum voltage values. */
- 		ret = mp2975_vout_max_get(client, data, info, i);
- 		if (ret < 0)
-@@ -644,16 +672,6 @@ mp2975_vout_per_rail_config_get(struct i2c_client *client,
- 		ret = mp2975_identify_vout_format(client, data, i);
- 		if (ret < 0)
- 			return ret;
--
--		/*
--		 * Set over-voltage fixed value. Thresholds are provided as
--		 * fixed value, and tracking value. The minimum of them are
--		 * exposed as over-voltage critical threshold.
--		 */
--		data->vout_ov_fixed[i] = data->vref[i] +
--					 DIV_ROUND_CLOSEST(data->vref_off[i] *
--							   data->vout_scale,
--							   10);
- 	}
- 
- 	return 0;
-@@ -721,11 +739,6 @@ static int mp2975_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
--	/* Obtain voltage reference values. */
--	ret = mp2975_vref_get(client, data, info);
--	if (ret)
--		return ret;
--
- 	/* Obtain vout over-voltage scales. */
- 	ret = mp2975_vout_ov_scale_get(client, data, info);
- 	if (ret < 0)
-@@ -736,7 +749,19 @@ static int mp2975_probe(struct i2c_client *client)
- 	if (ret)
- 		return ret;
- 
--	return pmbus_do_probe(client, info);
-+	ret = pmbus_do_probe(client, info);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * Vout over- and under-voltage fault limits are relative to the
-+	 * voltage reference, which is changed at runtime. Do not allow the
-+	 * PMBus core to cache them.
-+	 */
-+	pmbus_set_update(client, PMBUS_VOUT_OV_FAULT_LIMIT, true);
-+	pmbus_set_update(client, PMBUS_VOUT_UV_FAULT_LIMIT, true);
-+
-+	return 0;
- }
- 
- static const struct i2c_device_id mp2975_id[] = {
+ 		if (sizeof(hdr) > remaining)
+ 			return false;
 -- 
 2.53.0
 
