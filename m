@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913073;
-	b=pMLzDfpPtr/q6/bi6e/d1KGU1d1l1UNpr1NkGXeCU7gRpGL1NfrOnsM6EcRgqQlAd/wf
-	 hLfm//W9Wr12g9MkTxNC/PmtRih1XAQ45PowuuQRIj7YF38EWhgDnR39QJHPkejNMk0b+
-	 MLkaDGJOMC1bEPIfYMWBc7Eq+sxGm/3Rpqx2SgVYTSKL34FMHzPg/ba8Rg8+htHJCgelA
-	 C4tmV813SJsA0mBtqiEUasQ0eRx0yDWaVjkjVF5EU87oDY4aVPrapTXH/tvEzROQBpsPY
-	 IGawx2QJL+j+0INSGOPcuSFdCAXotXCw4wJmjjEouwrosjbPdffTs3eH3Vk7CVo6k4Q==
+	t=1796913076;
+	b=yg6dyI/AqthzIA79iyonGjwl7ltuLfdWTGhEbGrSItPQeSyHOVXFdNZgTFtn9OACdQPy
+	 mg5Mb2kZ6eMGH+FdKVfGK5UIyKEwr5UEM14ahjkMtWxznZPZX89EHcoDVepiP47PtH7RH
+	 gvKH+ac82rwzMJPdZv3HbIbEr+N8Enla9hqZjJk7TaLN7vjrQQs5yd87+Ake8hOf0yFq7
+	 NYHbgHixWCWjxhQyk3OosSixFnoEbIj/drs/avkNFXIeVQwPwE57jtLGW1NmYsbV30fuA
+	 yyTSln+3hhmALYSVq715bk9T/D/He17FtmzEaG0rOs0eN3x/jFAFAbhmR+01RcIXLBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913076;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CoEhZ/aKNVgvEP2mIMgPpma9AYcDqkqxJv72tkGqeW8=;
-	b=RAmpokLK0NpPj27n0Xx9XZRy+fNoroCeduvm8u61qOepxmrHOjXYec2mZsw/BtTH1oxc
-	 nMl6H02/u70UMJqGVPUcPSOSlesZktG4/4mX9lp1qjK1PGScad7zEo9emsTdUyVpdJTQR
-	 p0gLnRa1H2Cfl/sOemu22quQFY9fYXNbsMDXGWhAfClaCTqs+jJxGPvO8IwrCNF4K0/qT
-	 DDNb34wkM9zu+jkDzJsuOVKniUb5WxtRbUcivemN3FBmocj7LRXOPPvc8vkCoR4Huy4M5
-	 wc22taqcx3GuLrG4itkyuYyAGHdgzPo2zVrxdc/dcM7pE4rbpQrdpe/emAcghOiqqtQ==
+	bh=kCNL+756vVz6rE35CscxyFDBPfQZs/jDuvVHcuO13ks=;
+	b=dfZJGOodbOHlqJ8WMOWJbc3t6c8Ter43pZW3a9mvB3tvxV6jetqu/0oJPvlOFgJ6SDu/
+	 0P49GJmapm3FC07XbCGSf9yAoMJXIEqMBtLFCYkDas2hTPwZg00rpjXkfDLPI0h5/y4jK
+	 ws+IsI7dAY+LbWo6k9eDHI3MfZKC1NOFmR1Y7Kh9Zn+diFX4d6qkKwDzfsoKRpX3qycUp
+	 Fjm9fS6f+ITkM/4DGYDcmF5izm/DwHZQmNXSLZTld6c/8sXvzsnQv8Ht/b+ffS0HVLtql
+	 Tmvj9+jdj7w+kk1J8FkP38nLlBvzTHXVUG4/xalwAV4DhAIXHwQg6qyDkYtnqCaISnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tVQ4HV02;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VT0i0MkK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E12606A31D;
-	Thu, 10 Dec 2026 14:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DE1606A687;
+	Thu, 10 Dec 2026 14:31:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tVQ4HV02
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D551F00A22;
-	Thu, 10 Dec 2026 14:31:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VT0i0MkK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 509A01F00936;
+	Thu, 10 Dec 2026 14:31:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913073;
-	bh=CoEhZ/aKNVgvEP2mIMgPpma9AYcDqkqxJv72tkGqeW8=;
+	s=korg; t=1796913075;
+	bh=kCNL+756vVz6rE35CscxyFDBPfQZs/jDuvVHcuO13ks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tVQ4HV02rOO/lklXeETYx7fu5TYHv2nTUP/HJBw61VPYstlsI2ILAQHFng1BTZ6zw
-	 f0Fq7tUm6PdSnHwP++9iBnP3qTAqYCR5iyzqPLfabzOKLIDZACyOC5HOC4NLRZBrra
-	 Pj1VlwXYWE/3VySDQF17GQ/9GHUBHSVu0jWMF+r8=
+	b=VT0i0MkKu6Jx+FLO8lSCyOsyULujaBUS5d2jbDQrG1qs74uixlT8ThEC/tuaoSKpU
+	 zcYI+QXQBXdtbic6gOZ4XL3rT+88Jx1hZrp/qbPIHrDwyiLIBtCsVk1Uxs8biiGGlT
+	 n5z7UWC70AK4fXArPpLV7FVJMFLAsv4Z7YUsuDvk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
 	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 383/588] smb: client: retry writeback after losing the connection, share or handle
-Date: Thu, 10 Dec 2026 14:37:35 +0100
-Message-ID: <20261210134041.751741397@linuxfoundation.org>
+Subject: [PATCH 6.18 384/588] smb: client: let umount -f stop waiting for reconnects on hard mounts
+Date: Thu, 10 Dec 2026 14:37:36 +0100
+Message-ID: <20261210134041.775201753@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,435 +69,614 @@ Content-Transfer-Encoding: 8bit
 
 From: Paulo Alcantara <pc@manguebit.org>
 
-[ Upstream commit 59d223256f5912263a1a8d2b5b0c5abf9542cf7d ]
+[ Upstream commit f8ea398448ce4adf32493649ab6665ab1f858d10 ]
 
-Writeback still fails, dropping its data, when a write gets back an
-error that only means the client lost track of the server for a while:
+Requests waiting in smb2_reconnect() or cifs_reconnect_tcon() for a
+reconnect wait for as long as it takes on hard mounts.  With the server
+gone, writeback stuck there keeps umount -f hanging in sync_filesystem()
+while it waits for that writeback, even though retries of reads and
+writes started before it now give up.
 
- - -EHOSTDOWN from smb2_reconnect() when a soft mount's server stays
-   unreachable for longer than the reconnect wait, or from
-   STATUS_HOST_UNREACHABLE,
- - -EREMCHG from STATUS_NETWORK_NAME_DELETED, for which the receive path
-   already marks the tcon for reconnect,
- - -EBADF from STATUS_FILE_CLOSED or STATUS_INVALID_HANDLE, e.g. after
-   the server lost a durable handle,
- - -ENETRESET and -ESHUTDOWN from STATUS_CONNECTION_RESET and
-   STATUS_REMOTE_DISCONNECT,
- - any replayable error on SMB1, whose async write never retries them,
-   while it retries writes cut short by a reconnect forever, regardless
-   of soft mounts.
+Count umount -f attempts per tcon and stop waiting for reconnects, as on
+soft mounts, once one is made after the request started waiting, waking
+up such requests on all channels right away.  Do this for the master
+tcon and for the per-user tcons of a multiuser mount, skipping tcons
+another mount still uses.  Count the references mounts hold on a tcon
+for that, rather than relying on tc_count, which internal references
+such as a reconnect worker also raise: one per tlink in a superblock's
+tree, dropped when the tlink leaves it, and decide under the tree lock so
+that pruning or building a tlink can't skew it.  Have a handle reopen
+started before umount -f stop short of a reconnect it would otherwise
+wait for afterwards, and have a retried read check for umount -f again
+after backing off.  Requests started after umount -f are unaffected.
 
-Reopening the handle needed by a read or write is worse:
-cifs_prepare_write() and cifs_issue_read() retry cifs_reopen_file() only
-on -EAGAIN, with no limit and no delay, and fail on anything else.  A
-server failing the reopen with a status mapped to -EAGAIN, such as
-STATUS_INSUFFICIENT_RESOURCES, makes them spin forever, past umount -f
-and, when netfs retries from a worker, with no signal to stop them,
-while any of the errors above fails writeback right away.
-
-Retry writeback failing with any of these, as already done for
-interrupts and allocation failures, with backoff and giving up on umount
--f.  On -EBADF, have the retry mark the handle invalid, so that it gets
-reopened, unless it got reopened since the write was issued: a late
--EBADF would otherwise get the new handle replaced too, leaving it open
-on the server along with any byte-range locks pushed to it.  Subrequests
-of the same request can fail -EBADF concurrently on different channels,
-so record the bad reopen generation atomically (keeping the newest),
-decide the invalidation under the handle lock, and have a reopen publish
-its new fid before its generation so a -EBADF is attributed to the fid
-that was actually sent.
-
-When writeback finally gives up on any of these errors, record -EIO for
-it instead, so that fsync(2) and close(2) don't return transient or
-internal errors such as -EAGAIN or -ERESTARTSYS.
-
-Retry reopens as the read or write needing them gets retried: as above
-for writeback, otherwise per the hard and retrans mount options on
-replayable errors, with backoff and giving up on umount -f.  If any
-channel of the session got reconnected meanwhile, retry once regardless,
-as the reconnect may be what failed the reopen; the next attempt waits
-for the reconnect to finish.  Never retry reopens on interrupts or once
-the task is dying, so that dying tasks don't spin there; for writeback,
-issue the subrequest without credits instead, as done for dying tasks,
-so that it gets retried from the netfs collector, where no signals are
-pending.
-
-Don't reopen for requests that predate a umount -f either, unless it is
-a first attempt on a connected server, as with issuing them.  Once a
-reopen for writeback gives up, fail the other subrequests of the
-request right away, rather than each waiting out a retry window of its
-own.
-
-Reopen handles for reads in prepare, before acquiring credits, as
-already done for writes, so that reads don't hold credits across a
-reopen.  A read whose handle or credits went stale before it could be
-sent is retried regardless of mount options, after the backoff, so that
-prepare reopens and takes fresh credits; check a write's credits the
-same way.
-
-Fixes: 69c3c023af25 ("cifs: Implement netfslib hooks")
-Reviewed-by: David Howells <dhowells@redhat.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Cc: stable@vger.kernel.org
-[ sashal: omitted a duplicate cifs_writeback_dying() helper since the target tree already defines it, and the cifs_writev_callback() context lacks the server argument. ]
+[ sashal: Context-only differences: cifsfs.c also drops two stale cancel_brl_requests/cancel_notify_requests comment lines in the rewritten block, and the cifs_tcon_retry() helper sits after a different neighbor in cifsglob.h. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h |   4 +
- fs/smb/client/cifssmb.c  |   6 +-
- fs/smb/client/file.c     | 207 ++++++++++++++++++++++++++++++++++-----
- 3 files changed, 188 insertions(+), 29 deletions(-)
+ fs/smb/client/cifsfs.c    | 117 ++++++++++++++++++++++++++++----------
+ fs/smb/client/cifsglob.h  |   8 +++
+ fs/smb/client/cifsproto.h |   4 +-
+ fs/smb/client/cifssmb.c   |   9 ++-
+ fs/smb/client/connect.c   |  69 ++++++++++++++++++----
+ fs/smb/client/file.c      |  35 ++++++++++--
+ fs/smb/client/misc.c      |  16 +++++-
+ fs/smb/client/smb2pdu.c   |   9 ++-
+ 8 files changed, 211 insertions(+), 56 deletions(-)
 
+diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
+index 6d6d6cc287ab8..65b0cb1b84bcd 100644
+--- a/fs/smb/client/cifsfs.c
++++ b/fs/smb/client/cifsfs.c
+@@ -326,6 +326,64 @@ cifs_read_super(struct super_block *sb)
+ 	return rc;
+ }
+ 
++struct cifs_tcon_ref {
++	struct list_head	list;
++	struct tcon_link	*tlink;
++	struct cifs_tcon	*tcon;
++	bool			shared;
++};
++
++static bool used_by_other_mounts(struct cifs_tcon *tcon,
++				 struct list_head *tcons)
++{
++	struct cifs_tcon_ref *ref;
++	int n = 0;
++
++	list_for_each_entry(ref, tcons, list)
++		n += ref->tcon == tcon;
++
++	guard(spinlock)(&tcon->tc_lock);
++	return tcon->mnt_refs - tcon->mnt_unlinked > n;
++}
++
++static void get_sb_tcons(struct cifs_sb_info *cifs_sb, struct list_head *tcons)
++{
++	struct rb_root *root = &cifs_sb->tlink_tree;
++	struct cifs_tcon_ref *ref;
++	struct tcon_link *tlink;
++	struct cifs_tcon *tcon;
++	struct rb_node *node;
++
++	guard(spinlock)(&cifs_sb->tlink_tree_lock);
++	for (node = rb_first(root); node; node = rb_next(node)) {
++		tlink = rb_entry(node, struct tcon_link, tl_rbnode);
++		tcon = tlink_tcon(tlink);
++		if (IS_ERR_OR_NULL(tcon))
++			continue;
++
++		ref = kmalloc_obj(struct cifs_tcon_ref, GFP_ATOMIC);
++		if (!ref)
++			break;
++
++		ref->tlink = cifs_get_tlink(tlink);
++		ref->tcon = tcon;
++		list_add_tail(&ref->list, tcons);
++	}
++	list_for_each_entry(ref, tcons, list)
++		ref->shared = used_by_other_mounts(ref->tcon, tcons);
++}
++
++static void put_sb_tcons(struct list_head *tcons)
++{
++	struct cifs_tcon_ref *ref, *tmp;
++
++	list_for_each_entry_safe(ref, tmp, tcons, list) {
++		cifs_put_tlink(ref->tlink);
++		list_del(&ref->list);
++		kfree(ref);
++	}
++}
++
+ static void cifs_kill_sb(struct super_block *sb)
+ {
+ 	struct cifs_sb_info *cifs_sb = CIFS_SB(sb);
+@@ -865,49 +923,46 @@ cifs_show_options(struct seq_file *s, struct dentry *root)
+ 	return 0;
+ }
+ 
++static void abort_reconnect(struct cifs_tcon *tcon)
++{
++	scoped_guard(spinlock, &tcon->tc_lock)
++		trace_smb3_tcon_ref(tcon->debug_id, tcon->tc_count,
++				    netfs_trace_tcon_ref_see_umount);
++
++	atomic_inc(&tcon->umount_aborts);
++	if (tcon->ses && tcon->ses->server) {
++		cifs_dbg(FYI, "wake up tasks now - umount begin not complete\n");
++		cifs_wake_ses_waiters(tcon->ses);
++		msleep(1); /* yield */
++		/* we have to kick the requests once more */
++		cifs_wake_ses_waiters(tcon->ses);
++		msleep(1);
++	}
++}
++
+ static void cifs_umount_begin(struct super_block *sb)
+ {
+ 	struct cifs_sb_info *cifs_sb = CIFS_SB(sb);
+-	struct cifs_tcon *tcon;
++	struct cifs_tcon_ref *ref;
++	LIST_HEAD(tcons);
+ 
+ 	if (cifs_sb == NULL)
+ 		return;
+ 
+ 	atomic_inc(&cifs_sb->umount_aborts);
+-	tcon = cifs_sb_master_tcon(cifs_sb);
+ 
+-	spin_lock(&cifs_tcp_ses_lock);
+-	spin_lock(&tcon->tc_lock);
+-	trace_smb3_tcon_ref(tcon->debug_id, tcon->tc_count,
+-			    netfs_trace_tcon_ref_see_umount);
+-	if ((tcon->tc_count > 1) || (tcon->status == TID_EXITING)) {
+-		/* we have other mounts to same share or we have
+-		   already tried to umount this and woken up
+-		   all waiting network requests, nothing to do */
+-		spin_unlock(&tcon->tc_lock);
+-		spin_unlock(&cifs_tcp_ses_lock);
+-		return;
+-	}
+ 	/*
+-	 * can not set tcon->status to TID_EXITING yet since we don't know if umount -f will
+-	 * fail later (e.g. due to open files).  TID_EXITING will be set just before tdis req sent
++	 * Abort the reconnect waits of the master tcon and of any per-user
++	 * tcons of a multiuser mount that no other mount uses, pinning their
++	 * tlinks so that they stay alive, and aren't pruned, while we abort and
++	 * sleep outside the tree lock.
+ 	 */
+-	spin_unlock(&tcon->tc_lock);
+-	spin_unlock(&cifs_tcp_ses_lock);
+-
+-	/* cancel_brl_requests(tcon); */ /* BB mark all brl mids as exiting */
+-	/* cancel_notify_requests(tcon); */
+-	if (tcon->ses && tcon->ses->server) {
+-		cifs_dbg(FYI, "wake up tasks now - umount begin not complete\n");
+-		wake_up_all(&tcon->ses->server->request_q);
+-		wake_up_all(&tcon->ses->server->response_q);
+-		msleep(1); /* yield */
+-		/* we have to kick the requests once more */
+-		wake_up_all(&tcon->ses->server->response_q);
+-		msleep(1);
++	get_sb_tcons(cifs_sb, &tcons);
++	list_for_each_entry(ref, &tcons, list) {
++		if (!ref->shared)
++			abort_reconnect(ref->tcon);
+ 	}
+-
+-	return;
++	put_sb_tcons(&tcons);
+ }
+ 
+ static int cifs_freeze(struct super_block *sb)
 diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index b6da8c2f6f008..470d99424c8ba 100644
+index 470d99424c8ba..61fc355829ae2 100644
 --- a/fs/smb/client/cifsglob.h
 +++ b/fs/smb/client/cifsglob.h
-@@ -1470,6 +1470,7 @@ struct cifsFileInfo {
- 	int count;
- 	spinlock_t file_info_lock; /* protects four flag/count fields above */
- 	struct mutex fh_mutex; /* prevents reopen race after dead ses*/
-+	unsigned int reopens;
- 	struct cifs_search_info srch_inf;
- 	struct work_struct oplock_break; /* work for oplock breaks */
- 	struct work_struct put; /* work for the final part of _put */
-@@ -1495,6 +1496,8 @@ struct cifs_io_request {
- 	struct cifsFileInfo		*cfile;
- 	pid_t				pid;
- 	int				umount_aborts;
-+	bool				reopen_gave_up;
-+	atomic_t			bad_reopens;	/* 0 or bad gen + 1 */
- };
+@@ -1208,6 +1208,9 @@ struct cifs_tcon {
+ 	struct list_head tcon_list;
+ 	int debug_id;		/* Debugging for tracing */
+ 	int tc_count;
++	int mnt_refs;		/* refs held by mounts, under tc_lock */
++	int mnt_unlinked;	/* mnt_refs of tlinks being built */
++	atomic_t umount_aborts;	/* nr of umount -f attempts */
+ 	struct list_head rlist; /* reconnect list */
+ 	spinlock_t tc_lock;  /* protect anything here that is not protected */
+ 	atomic_t num_local_opens;  /* num of all opens including disconnected */
+@@ -2386,6 +2389,11 @@ static inline void mid_execute_callback(struct mid_q_entry *mid)
+ 	 (le32_to_cpu((tcon)->fsAttrInfo.Attributes) & \
+ 	  FILE_SUPPORTS_REPARSE_POINTS))
  
- /* asynchronous read support */
-@@ -1509,6 +1512,7 @@ struct cifs_io_subrequest {
- 	int				result;
- 	bool				have_xid;
- 	bool				replay;
-+	unsigned int			reopens;
- 	unsigned int			retries;	/* number of retries so far */
- 	unsigned int			cur_sleep;	/* time to sleep before replay */
- 	unsigned long			retry_deadline;
++static inline bool cifs_tcon_retry(struct cifs_tcon *tcon, int aborts)
++{
++	return tcon->retry && atomic_read(&tcon->umount_aborts) == aborts;
++}
++
+ static inline int cifs_open_create_options(unsigned int oflags, int opts)
+ {
+ 	/* O_SYNC also has bit for O_DSYNC so following check picks up either */
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 4e49b525d50cc..8b3bc949817dd 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -726,7 +726,9 @@ static inline int cifs_create_options(struct cifs_sb_info *cifs_sb, int options)
+ 		return options;
+ }
+ 
+-int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server, bool retry);
++void cifs_wake_ses_waiters(struct cifs_ses *ses);
++int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
++				   struct cifs_tcon *tcon, int aborts);
+ 
+ static inline void cifs_put_smb_ses(struct cifs_ses *ses)
+ {
 diff --git a/fs/smb/client/cifssmb.c b/fs/smb/client/cifssmb.c
-index b401f84a0ac6c..fd41085764486 100644
+index fd41085764486..8a9352ddfb6c8 100644
 --- a/fs/smb/client/cifssmb.c
 +++ b/fs/smb/client/cifssmb.c
-@@ -1914,12 +1914,14 @@ cifs_writev_callback(struct mid_q_entry *mid)
- 		break;
- 	case MID_REQUEST_SUBMITTED:
- 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_req_submitted);
--		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
-+		if (wdata->rreq->origin != NETFS_WRITEBACK)
-+			__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
- 		result = -EAGAIN;
- 		break;
- 	case MID_RETRY_NEEDED:
- 		trace_netfs_sreq(&wdata->subreq, netfs_sreq_trace_io_retry_needed);
--		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
-+		if (wdata->rreq->origin != NETFS_WRITEBACK)
-+			__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
- 		result = -EAGAIN;
- 		break;
- 	case MID_RESPONSE_MALFORMED:
+@@ -73,6 +73,7 @@ cifs_reconnect_tcon(struct cifs_tcon *tcon, int smb_command)
+ {
+ 	struct TCP_Server_Info *server;
+ 	struct cifs_ses *ses;
++	int aborts;
+ 	int rc;
+ 
+ 	/*
+@@ -83,6 +84,8 @@ cifs_reconnect_tcon(struct cifs_tcon *tcon, int smb_command)
+ 	if (!tcon)
+ 		return 0;
+ 
++	aborts = atomic_read(&tcon->umount_aborts);
++
+ 	ses = tcon->ses;
+ 	server = ses->server;
+ 
+@@ -102,7 +105,7 @@ cifs_reconnect_tcon(struct cifs_tcon *tcon, int smb_command)
+ 	spin_unlock(&tcon->tc_lock);
+ 
+ again:
+-	rc = cifs_wait_for_server_reconnect(server, tcon->retry);
++	rc = cifs_wait_for_server_reconnect(server, tcon, aborts);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -127,7 +130,7 @@ cifs_reconnect_tcon(struct cifs_tcon *tcon, int smb_command)
+ 	case CifsNeedReconnect:
+ 		spin_unlock(&server->srv_lock);
+ 		mutex_unlock(&ses->session_mutex);
+-		if (!tcon->retry)
++		if (!cifs_tcon_retry(tcon, aborts))
+ 			return -EHOSTDOWN;
+ 		goto again;
+ 	default:
+@@ -159,7 +162,7 @@ cifs_reconnect_tcon(struct cifs_tcon *tcon, int smb_command)
+ 	rc = cifs_negotiate_protocol(0, ses, server);
+ 	if (rc) {
+ 		mutex_unlock(&ses->session_mutex);
+-		if (!tcon->retry)
++		if (!cifs_tcon_retry(tcon, aborts))
+ 			return -EHOSTDOWN;
+ 		goto again;
+ 	}
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 4864fe6b19e30..0b59f355f26cd 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -2590,7 +2590,8 @@ static int match_tcon(struct cifs_tcon *tcon, struct smb3_fs_context *ctx)
+ }
+ 
+ static struct cifs_tcon *
+-cifs_find_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx)
++cifs_find_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx,
++	       bool unlinked)
+ {
+ 	struct cifs_tcon *tcon;
+ 
+@@ -2602,6 +2603,8 @@ cifs_find_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx)
+ 			continue;
+ 		}
+ 		++tcon->tc_count;
++		++tcon->mnt_refs;
++		tcon->mnt_unlinked += unlinked;
+ 		trace_smb3_tcon_ref(tcon->debug_id, tcon->tc_count,
+ 				    netfs_trace_tcon_ref_get_find);
+ 		spin_unlock(&tcon->tc_lock);
+@@ -2675,10 +2678,44 @@ cifs_put_tcon(struct cifs_tcon *tcon, enum smb3_tcon_ref_trace trace)
+ #endif
+ }
+ 
++void cifs_wake_ses_waiters(struct cifs_ses *ses)
++{
++	guard(spinlock)(&ses->chan_lock);
++	for (size_t i = 0; i < ses->chan_count; i++) {
++		struct TCP_Server_Info *server = ses->chans[i].server;
++
++		if (!server)
++			continue;
++		wake_up_all(&server->request_q);
++		wake_up_all(&server->response_q);
++	}
++}
++
++static void drop_mnt_ref(struct cifs_tcon *tcon)
++{
++	guard(spinlock)(&tcon->tc_lock);
++	tcon->mnt_refs--;
++}
++
++static void put_mnt_tcon(struct cifs_tcon *tcon, enum smb3_tcon_ref_trace trace)
++{
++	drop_mnt_ref(tcon);
++	cifs_put_tcon(tcon, trace);
++}
++
++static void erase_tlink(struct cifs_sb_info *cifs_sb, struct tcon_link *tlink)
++{
++	clear_bit(TCON_LINK_IN_TREE, &tlink->tl_flags);
++	rb_erase(&tlink->tl_rbnode, &cifs_sb->tlink_tree);
++	if (!IS_ERR(tlink_tcon(tlink)))
++		drop_mnt_ref(tlink_tcon(tlink));
++}
++
+ /**
+  * cifs_get_tcon - get a tcon matching @ctx data from @ses
+  * @ses: smb session to issue the request on
+  * @ctx: the superblock configuration context to use for building the
++ * @unlinked: the mount reference is for a tlink not yet in a superblock's tree
+  *
+  * - tcon refcount is the number of mount points using the tcon.
+  * - ses refcount is the number of tcon using the session.
+@@ -2698,13 +2735,13 @@ cifs_put_tcon(struct cifs_tcon *tcon, enum smb3_tcon_ref_trace trace)
+  *    decrement the ses refcount.
+  */
+ static struct cifs_tcon *
+-cifs_get_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx)
++cifs_get_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx, bool unlinked)
+ {
+ 	struct cifs_tcon *tcon;
+ 	bool nohandlecache;
+ 	int rc, xid;
+ 
+-	tcon = cifs_find_tcon(ses, ctx);
++	tcon = cifs_find_tcon(ses, ctx, unlinked);
+ 	if (tcon) {
+ 		/*
+ 		 * tcon has refcount already incremented but we need to
+@@ -2730,6 +2767,8 @@ cifs_get_tcon(struct cifs_ses *ses, struct smb3_fs_context *ctx)
+ 		rc = -ENOMEM;
+ 		goto out_fail;
+ 	}
++	tcon->mnt_refs = 1;
++	tcon->mnt_unlinked = unlinked;
+ 	tcon->nohandlecache = nohandlecache;
+ 
+ 	if (ctx->snapshot_time) {
+@@ -3658,7 +3697,7 @@ void cifs_mount_put_conns(struct cifs_mount_ctx *mnt_ctx)
+ 	int rc = 0;
+ 
+ 	if (mnt_ctx->tcon)
+-		cifs_put_tcon(mnt_ctx->tcon, netfs_trace_tcon_ref_put_mnt_ctx);
++		put_mnt_tcon(mnt_ctx->tcon, netfs_trace_tcon_ref_put_mnt_ctx);
+ 	else if (mnt_ctx->ses)
+ 		cifs_put_smb_ses(mnt_ctx->ses);
+ 	else if (mnt_ctx->server)
+@@ -3735,7 +3774,7 @@ int cifs_mount_get_tcon(struct cifs_mount_ctx *mnt_ctx)
+ 	cifs_sb = mnt_ctx->cifs_sb;
+ 
+ 	/* search for existing tcon to this server share */
+-	tcon = cifs_get_tcon(mnt_ctx->ses, ctx);
++	tcon = cifs_get_tcon(mnt_ctx->ses, ctx, false);
+ 	if (IS_ERR(tcon)) {
+ 		rc = PTR_ERR(tcon);
+ 		tcon = NULL;
+@@ -4042,8 +4081,7 @@ cifs_umount(struct cifs_sb_info *cifs_sb)
+ 	while ((node = rb_first(root))) {
+ 		tlink = rb_entry(node, struct tcon_link, tl_rbnode);
+ 		cifs_get_tlink(tlink);
+-		clear_bit(TCON_LINK_IN_TREE, &tlink->tl_flags);
+-		rb_erase(node, root);
++		erase_tlink(cifs_sb, tlink);
+ 
+ 		spin_unlock(&cifs_sb->tlink_tree_lock);
+ 		cifs_put_tlink(tlink);
+@@ -4327,7 +4365,7 @@ cifs_construct_tcon(struct cifs_sb_info *cifs_sb, kuid_t fsuid)
+ 	}
+ #endif
+ 
+-	tcon = cifs_get_tcon(ses, ctx);
++	tcon = cifs_get_tcon(ses, ctx, true);
+ 	if (IS_ERR(tcon)) {
+ 		cifs_put_smb_ses(ses);
+ 		goto out;
+@@ -4430,6 +4468,7 @@ cifs_sb_tlink(struct cifs_sb_info *cifs_sb)
+ {
+ 	struct tcon_link *tlink, *newtlink;
+ 	kuid_t fsuid = current_fsuid();
++	struct cifs_tcon *tcon;
+ 	int err;
+ 
+ 	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_MULTIUSER))
+@@ -4487,7 +4526,16 @@ cifs_sb_tlink(struct cifs_sb_info *cifs_sb)
+ 			goto wait_for_construction;
+ 	}
+ 
+-	tlink->tl_tcon = cifs_construct_tcon(cifs_sb, fsuid);
++	tcon = cifs_construct_tcon(cifs_sb, fsuid);
++	scoped_guard(spinlock, &cifs_sb->tlink_tree_lock) {
++		tlink->tl_tcon = tcon;
++		if (!IS_ERR(tcon)) {
++			scoped_guard(spinlock, &tcon->tc_lock)
++				tcon->mnt_unlinked--;
++			if (!test_bit(TCON_LINK_IN_TREE, &tlink->tl_flags))
++				drop_mnt_ref(tcon);
++		}
++	}
+ 	clear_bit(TCON_LINK_PENDING, &tlink->tl_flags);
+ 	wake_up_bit(&tlink->tl_flags, TCON_LINK_PENDING);
+ 
+@@ -4536,8 +4584,7 @@ cifs_prune_tlinks(struct work_struct *work)
+ 			continue;
+ 
+ 		cifs_get_tlink(tlink);
+-		clear_bit(TCON_LINK_IN_TREE, &tlink->tl_flags);
+-		rb_erase(tmp, root);
++		erase_tlink(cifs_sb, tlink);
+ 
+ 		spin_unlock(&cifs_sb->tlink_tree_lock);
+ 		cifs_put_tlink(tlink);
 diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 4db215cf64fb2..0ded95e18465f 100644
+index 0ded95e18465f..64762a58aa3f9 100644
 --- a/fs/smb/client/file.c
 +++ b/fs/smb/client/file.c
-@@ -101,6 +101,129 @@ static bool cifs_io_aborted(struct cifs_io_subrequest *subreq)
- 	       tcon->need_reconnect;
- }
- 
-+static bool cifs_writeback_transient(int rc)
-+{
-+	if (is_replayable_error(rc) || is_interrupt_error(rc))
-+		return true;
-+
-+	switch (rc) {
-+	case -ENOMEM:
-+	case -EHOSTDOWN:
-+	case -ENETRESET:
-+	case -ESHUTDOWN:
-+	case -EREMCHG:
-+	case -EBADF:
-+		return true;
-+	}
-+	return false;
-+}
-+
-+static int cifs_writeback_error(struct netfs_io_subrequest *subreq, int rc)
-+{
-+	if (subreq->rreq->origin == NETFS_WRITEBACK &&
-+	    cifs_writeback_transient(rc))
-+		return -EIO;
-+	return rc;
-+}
-+
-+static unsigned int cifs_ses_reconnects(struct cifs_ses *ses)
-+{
-+	unsigned int n = 0;
-+
-+	guard(spinlock)(&ses->chan_lock);
-+	for (size_t i = 0; i < ses->chan_count; i++) {
-+		struct TCP_Server_Info *server = ses->chans[i].server;
-+
-+		if (server)
-+			n += READ_ONCE(server->reconnect_instance);
-+	}
-+	return n;
-+}
-+
-+static bool cifs_tcon_reconnecting(struct cifs_tcon *tcon)
-+{
-+	struct cifs_ses *ses = tcon->ses;
-+
-+	if (tcon->need_reconnect)
-+		return true;
-+
-+	guard(spinlock)(&ses->chan_lock);
-+	for (size_t i = 0; i < ses->chan_count; i++) {
-+		struct TCP_Server_Info *server = ses->chans[i].server;
-+
-+		if (server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect)
-+			return true;
-+	}
-+	return false;
-+}
-+
-+static int cifs_reopen_file_retry(struct cifsFileInfo *cfile, bool can_flush,
-+				  struct cifs_io_subrequest *subreq)
-+{
-+	bool writeback = subreq->rreq->origin == NETFS_WRITEBACK;
-+	struct cifs_tcon *tcon = tlink_tcon(cfile->tlink);
-+	struct cifs_ses *ses = tcon->ses;
-+	unsigned int reconnects;
-+	bool free_retry = true;
-+	bool retrying = false;
-+	int rc;
-+
-+	if (writeback && READ_ONCE(subreq->req->reopen_gave_up))
-+		return -EIO;
-+
-+	for (;;) {
-+		if ((retrying && cifs_io_stopped(subreq)) ||
-+		    cifs_io_aborted(subreq))
-+			return -EIO;
-+		retrying = true;
-+		reconnects = cifs_ses_reconnects(ses);
-+		rc = cifs_reopen_file(cfile, can_flush);
-+		if (!rc || is_interrupt_error(rc) ||
-+		    cifs_writeback_dying(&subreq->subreq))
-+			return rc;
-+		if (!is_replayable_error(rc) &&
-+		    !(writeback && cifs_writeback_transient(rc)))
-+			return rc;
-+		if (free_retry && !cifs_io_stopped(subreq) &&
-+		    (cifs_ses_reconnects(ses) != reconnects ||
-+		     cifs_tcon_reconnecting(tcon))) {
-+			free_retry = false;
-+			continue;
-+		}
-+		if (!cifs_io_should_replay(subreq)) {
-+			if (writeback)
-+				WRITE_ONCE(subreq->req->reopen_gave_up, true);
-+			return rc;
-+		}
-+		msleep(subreq->cur_sleep);
-+	}
-+}
-+
-+/*
-+ * Record, as generation + 1 (0 means none), the newest reopen generation of a
-+ * handle that a writeback subrequest found bad (-EBADF).  Subrequests of the
-+ * same request can fail concurrently on different channels, so keep the newest.
-+ */
-+static void cifs_mark_bad_handle(struct cifs_io_request *req, unsigned int gen)
-+{
-+	int cur = atomic_read(&req->bad_reopens);
-+	int want = gen + 1;
-+
-+	while (want > cur && !atomic_try_cmpxchg(&req->bad_reopens, &cur, want))
-+		;
-+}
-+
-+static void cifs_invalidate_bad_handle(struct cifs_io_request *req)
-+{
-+	struct cifsFileInfo *cfile = req->cfile;
-+	unsigned int bad;
-+
-+	guard(mutex)(&cfile->fh_mutex);
-+	bad = atomic_read(&req->bad_reopens);
-+	if (bad && bad - 1 == cfile->reopens)
-+		cfile->invalidHandle = true;
-+}
-+
- /*
-  * Prepare a subrequest to upload to the server.  We need to allocate credits
-  * so that we know the maximum amount of data that we can include in it.
-@@ -139,15 +262,16 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- 	if (cifs_writeback_dying(subreq))
- 		goto defer;
- 
--retry:
-+	cifs_invalidate_bad_handle(req);
-+
- 	if (open_file->invalidHandle) {
--		rc = cifs_reopen_file(open_file, false);
-+		rc = cifs_reopen_file_retry(open_file, false, wdata);
- 		if (rc < 0) {
--			if (rc == -EAGAIN)
--				goto retry;
--			if (cifs_writeback_dying(subreq))
-+			if (subreq->rreq->origin == NETFS_WRITEBACK &&
-+			    (is_interrupt_error(rc) ||
-+			     fatal_signal_pending(current)))
- 				goto defer;
--			subreq->error = rc;
-+			subreq->error = cifs_writeback_error(subreq, rc);
- 			return netfs_prepare_write_failed(subreq);
- 		}
- 	}
-@@ -157,7 +281,7 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- 	if (rc < 0) {
- 		if (cifs_writeback_dying(subreq))
- 			goto defer;
--		subreq->error = rc;
-+		subreq->error = cifs_writeback_error(subreq, rc);
- 		return netfs_prepare_write_failed(subreq);
- 	}
- 	goto out;
-@@ -209,13 +333,18 @@ static void __cifs_issue_write(struct netfs_io_subrequest *subreq)
+@@ -486,8 +486,12 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
  	if (rc)
- 		goto fail;
- 
--	rc = -EAGAIN;
--	if (wdata->req->cfile->invalidHandle)
--		goto fail;
--
- 	if (wdata->replay && wdata->cur_sleep)
- 		msleep(wdata->cur_sleep);
- 
-+	rc = -EAGAIN;
-+	if (wdata->req->cfile->invalidHandle ||
-+	    (wdata->credits.value &&
-+	     wdata->credits.instance !=
-+	     READ_ONCE(wdata->server->reconnect_instance)))
-+		goto fail;
-+
-+	/* pairs with smp_store_release() in cifs_reopen_file() */
-+	wdata->reopens = smp_load_acquire(&wdata->req->cfile->reopens);
- 	wdata->server->ops->async_writev(wdata);
- out:
- 	return;
-@@ -236,12 +365,19 @@ static void cifs_issue_write_worker(struct work_struct *work)
- {
- 	struct cifs_io_subrequest *wdata;
- 	struct cifsFileInfo *cfile;
-+	int rc = 0;
- 
- 	wdata = container_of(work, struct cifs_io_subrequest, subreq.work);
- 	cfile = wdata->req->cfile;
--	while (cfile->invalidHandle &&
--	       cifs_reopen_file(cfile, false) == -EAGAIN)
--		;
-+	cifs_invalidate_bad_handle(wdata->req);
-+	if (cfile->invalidHandle)
-+		rc = cifs_reopen_file_retry(cfile, false, wdata);
-+	if (rc) {
-+		add_credits_and_wake_if(wdata->server, &wdata->credits, 0);
-+		cifs_write_subrequest_terminated(wdata,
-+				cifs_writeback_error(&wdata->subreq, rc));
-+		return;
-+	}
- 	__cifs_issue_write(&wdata->subreq);
- }
- 
-@@ -290,6 +426,12 @@ static int cifs_prepare_read(struct netfs_io_subrequest *subreq)
- 		cifs_negotiate_rsize(server, cifs_sb->ctx,
- 				     tlink_tcon(req->cfile->tlink));
- 
-+	if (req->cfile->invalidHandle) {
-+		rc = cifs_reopen_file_retry(req->cfile, true, rdata);
-+		if (rc)
-+			return rc;
-+	}
-+
- 	rc = server->ops->wait_mtu_credits(server, cifs_sb->ctx->rsize,
- 					   &size, &rdata->credits);
- 	if (rc)
-@@ -342,29 +484,32 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
- 
- 	rc = adjust_credits(server, rdata, cifs_trace_rw_credits_issue_read_adjust);
- 	if (rc)
--		goto failed;
-+		goto not_sent;
- 
--	if (req->cfile->invalidHandle) {
--		do {
--			rc = cifs_reopen_file(req->cfile, true);
--		} while (rc == -EAGAIN);
--		if (rc)
--			goto failed;
--	}
-+	if (rdata->replay && rdata->cur_sleep)
-+		msleep(rdata->cur_sleep);
-+
-+	rc = -EAGAIN;
-+	if (req->cfile->invalidHandle ||
-+	    (rdata->credits.value &&
-+	     rdata->credits.instance != READ_ONCE(server->reconnect_instance)))
-+		goto not_sent;
- 
- 	if (subreq->rreq->origin != NETFS_UNBUFFERED_READ &&
- 	    subreq->rreq->origin != NETFS_DIO_READ)
- 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ 		goto not_sent;
  
 -	if (rdata->replay && rdata->cur_sleep)
--		msleep(rdata->cur_sleep);
--
- 	trace_netfs_sreq(subreq, netfs_sreq_trace_submit);
- 	rc = rdata->server->ops->async_readv(rdata);
- 	if (rc)
- 		goto failed;
- 	return;
- 
-+not_sent:
-+	if (rc == -EAGAIN) {
-+		trace_netfs_sreq(subreq, netfs_sreq_trace_retry);
-+		__set_bit(NETFS_SREQ_NEED_RETRY, &subreq->flags);
++	if (rdata->replay && rdata->cur_sleep) {
+ 		msleep(rdata->cur_sleep);
++		rc = -EIO;
++		if (cifs_io_aborted(rdata))
++			goto failed;
 +	}
- failed:
- 	add_credits_and_wake_if(rdata->server, &rdata->credits, 0);
- 	subreq->error = rc;
-@@ -1532,6 +1677,8 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
- #ifdef CONFIG_CIFS_ALLOW_INSECURE_LEGACY
- reopen_success:
- #endif /* CONFIG_CIFS_ALLOW_INSECURE_LEGACY */
-+	/* pairs with smp_load_acquire() in __cifs_issue_write() */
-+	smp_store_release(&cfile->reopens, cfile->reopens + 1);
- 	cfile->invalidHandle = false;
- 	mutex_unlock(&cfile->fh_mutex);
- 	cinode = CIFS_I(inode);
-@@ -2697,14 +2844,20 @@ void cifs_write_subrequest_terminated(struct cifs_io_subrequest *wdata, ssize_t
- 			netfs_resize_file(ictx, wrend, true);
- 	}
  
--	if ((is_interrupt_error(result) || result == -ENOMEM) &&
--	    wreq->origin == NETFS_WRITEBACK && cifs_io_should_replay(wdata)) {
-+	if (wreq->origin == NETFS_WRITEBACK &&
-+	    !test_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags) &&
-+	    cifs_writeback_transient(result) && cifs_io_should_replay(wdata)) {
-+		if (result == -EBADF)
-+			cifs_mark_bad_handle(wdata->req, wdata->reopens);
- 		wdata->replay = true;
- 		trace_netfs_sreq(&wdata->subreq,
- 				 netfs_sreq_trace_io_retry_needed);
- 		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
- 	}
- 
-+	if (result < 0 &&
-+	    !test_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags))
-+		result = cifs_writeback_error(&wdata->subreq, result);
- 	netfs_write_subrequest_terminated(&wdata->subreq, result);
+ 	rc = -EAGAIN;
+ 	if (req->cfile->invalidHandle ||
+@@ -1540,6 +1544,16 @@ cifs_relock_file(struct cifsFileInfo *cfile)
+ 	return rc;
  }
  
++static bool reopen_aborted(struct cifs_tcon *tcon, int aborts)
++{
++	struct TCP_Server_Info *server;
++
++	if (atomic_read(&tcon->umount_aborts) == aborts)
++		return false;
++	server = cifs_pick_channel(tcon->ses);
++	return server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect;
++}
++
+ static int
+ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
+ {
+@@ -1558,7 +1572,10 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
+ 	int create_options = CREATE_NOT_DIR;
+ 	struct cifs_open_parms oparms;
+ 	int rdwr_for_fscache = 0;
++	int aborts;
+ 
++	tcon = tlink_tcon(cfile->tlink);
++	aborts = atomic_read(&tcon->umount_aborts);
+ 	xid = get_xid();
+ 	mutex_lock(&cfile->fh_mutex);
+ 	if (!cfile->invalidHandle) {
+@@ -1566,10 +1583,14 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
+ 		free_xid(xid);
+ 		return 0;
+ 	}
++	if (reopen_aborted(tcon, aborts)) {
++		mutex_unlock(&cfile->fh_mutex);
++		free_xid(xid);
++		return -EHOSTDOWN;
++	}
+ 
+ 	inode = d_inode(cfile->dentry);
+ 	cifs_sb = CIFS_SB(inode->i_sb);
+-	tcon = tlink_tcon(cfile->tlink);
+ 	server = tcon->ses->server;
+ 
+ 	/*
+@@ -1651,10 +1672,16 @@ cifs_reopen_file(struct cifsFileInfo *cfile, bool can_flush)
+ 	 * version of file size can be stale. If we knew for sure that inode was
+ 	 * not dirty locally we could do this.
+ 	 */
+-	rc = server->ops->open(xid, &oparms, &oplock, NULL);
++	if (reopen_aborted(tcon, aborts))
++		rc = -EHOSTDOWN;
++	else
++		rc = server->ops->open(xid, &oparms, &oplock, NULL);
+ 	if (rc == -ENOENT && oparms.reconnect == false) {
+ 		/* durable handle timeout is expired - open the file again */
+-		rc = server->ops->open(xid, &oparms, &oplock, NULL);
++		if (reopen_aborted(tcon, aborts))
++			rc = -EHOSTDOWN;
++		else
++			rc = server->ops->open(xid, &oparms, &oplock, NULL);
+ 		/* indicate that we need to relock the file */
+ 		oparms.reconnect = true;
+ 	}
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index 0dda0a8a63b03..c868fd73b9ac6 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -1415,7 +1415,15 @@ int cifs_inval_name_dfs_link_error(const unsigned int xid,
+ }
+ #endif
+ 
+-int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server, bool retry)
++static bool reco_wait_done(struct TCP_Server_Info *server,
++			   struct cifs_tcon *tcon, int aborts)
++{
++	return server->tcpStatus != CifsNeedReconnect ||
++		atomic_read(&tcon->umount_aborts) != aborts;
++}
++
++int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
++				   struct cifs_tcon *tcon, int aborts)
+ {
+ 	int timeout = 10;
+ 	int rc;
+@@ -1438,7 +1446,9 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server, bool retry)
+ 	 */
+ 	do {
+ 		rc = wait_event_interruptible_timeout(server->response_q,
+-						      (server->tcpStatus != CifsNeedReconnect),
++						      reco_wait_done(server,
++								     tcon,
++								     aborts),
+ 						      timeout * HZ);
+ 		if (rc < 0) {
+ 			cifs_dbg(FYI, "%s: aborting reconnect due to received signal\n",
+@@ -1453,7 +1463,7 @@ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server, bool retry)
+ 			return 0;
+ 		}
+ 		spin_unlock(&server->srv_lock);
+-	} while (retry);
++	} while (cifs_tcon_retry(tcon, aborts));
+ 
+ 	cifs_dbg(FYI, "%s: gave up waiting on reconnect\n", __func__);
+ 	return -EHOSTDOWN;
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 1b7ee4cfdc15d..1076343f37c69 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -222,6 +222,7 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	bool hold_server_ref = false;
+ 	struct cifs_ses *ses;
+ 	int rc = 0;
++	int aborts;
+ 	int xid;
+ 
+ 	/*
+@@ -232,6 +233,8 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	if (tcon == NULL)
+ 		return 0;
+ 
++	aborts = atomic_read(&tcon->umount_aborts);
++
+ 	if (smb2_command == SMB2_TREE_CONNECT)
+ 		return 0;
+ 
+@@ -288,7 +291,7 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	spin_unlock(&server->srv_lock);
+ 
+ again:
+-	rc = cifs_wait_for_server_reconnect(server, tcon->retry);
++	rc = cifs_wait_for_server_reconnect(server, tcon, aborts);
+ 	if (rc)
+ 		return rc;
+ 
+@@ -316,7 +319,7 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	case CifsNeedReconnect:
+ 		spin_unlock(&server->srv_lock);
+ 		mutex_unlock(&ses->session_mutex);
+-		if (!tcon->retry)
++		if (!cifs_tcon_retry(tcon, aborts))
+ 			return -EHOSTDOWN;
+ 		goto again;
+ 	default:
+@@ -347,7 +350,7 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	rc = cifs_negotiate_protocol(0, ses, server);
+ 	if (rc) {
+ 		mutex_unlock(&ses->session_mutex);
+-		if (!tcon->retry)
++		if (!cifs_tcon_retry(tcon, aborts))
+ 			return -EHOSTDOWN;
+ 		goto again;
+ 	}
 -- 
 2.53.0
 
