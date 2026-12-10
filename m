@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915868;
-	b=D8EUAAWCfd+dETOTRBwLsKLxz6D0oPw3mDohbWtsyBORHXtlKlWWO7X0rC5x+WqibMIz
-	 z/rQX4YLGvOIPbfjj4xBRSd5dGFhs5HOAkPUHLTzkzyh1uncWSp7QUxdWYFMcNJ9tTnLO
-	 AzDJN93zj/PiSqsZYetnEaAZuCeJa+MtUm3WUssSSzPwLfSfPJxU2L/22t5l7VG2RoinB
-	 DEpAgIMgZkNVA7HQ4O6jRuxJNcCHxH39iclyJ7WUZNQEBEILDIhLm3MyOZO+oJgjlIKoV
-	 daYuSt1LVJJjOaqrEHYB4PpqIqKh6HbKxVK1pO9QxvkZ7lLdA3r3vPUK4wJXuUtkQsQ==
+	t=1796915871;
+	b=BH7x7tc+Fkm1W6g1wlV5Wnfl5R3yKBFGoy5xK8/zGXXDuMgdhzfex2PfNectegQJRjFM
+	 /6nMmp/uvtSACdB7U3oQonDbl78MTWxRGRFCliZH0LZy8Ts61WohSmKkfS+e2TsDoz90F
+	 /ekoOTXVtU9sNS3k8D93+mnUuTLRvY/osF1ngPrWgf9EMQ6opu8uzCOumnHv+ItiRG1zA
+	 RQB1y2gXlUadtLUUK/brlwIb2skJ8jI8b+sI5X2O2nSrbRI5vVcI2U9tPbckLwLhc0rPd
+	 qnzZ2o39RTSiqHUBTN75f2c3pEuvuNLMcqvx4yCPXfPDC3dNHuUoOXWDWxdlL2x2GNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915871;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UK4g89UbEIvZz2m0wr2Df4dLxG2dNQ6/YcqpFw/Q6P8=;
-	b=RIfasqLbxpTmcbsyayPaI1syI4QfcahuoA1qqGr2rNPf25dfuqnB9hcGz6cKgqOPBFVF
-	 FudDma5PDYCbo1ArwENqsZpaDYgIba6+ohXBSvAZYMaX0quH9OVSKZVqOekDrOMjhZXpv
-	 EJkuLADF5dycDAFvl0TXa+YZhl5sYBuYZbHq1Ts3MM3hMTsxlnzgNqfaYtexPlexuVFUd
-	 O/PBJV2mHkOdrrUmaui+KeEHtXd6nRx7XYKPWlZrO0e3GHJsiWMJuHlGMnf5pfCweQYsO
-	 mnbBT+NnWOyVj+RieRMjkL5uIapV31GnCcTy+BXQvtbz4oq8vca+Sl9oXJzdIZ1GZlA==
+	bh=56RbQ0OtRzStgBZPJBBLD0C7huKhCpvlHm8aSsxy7Xo=;
+	b=g5hFueBR78/ImwlPLWXH/SytQ57CHeYtQxDjhGF5w9Jg7G1QQg/6I9eyGzzrFP4wJrUa
+	 z+3+QN79Dug6lm+dpw303iPQBS1oDxuY55i1vp+6CiLvJRUiWDqxTbtURG6cMWQ/cD9IP
+	 FhFmQDBu/bppszRx05ih7uOORNYIkSlcQTgvt9VTX8HCMrRqcpBW0L9Nx1W+5vxZuR/WR
+	 d8To/q5DeZ1Rg83Y5NLk6U44yae3Wa9HC7zqZ72dKUmkk5oqV5btX7HE9+SW8mYZtGfqU
+	 d7l3lJ4Gqf4l7PMJzYDKE35+uCmMjj82+TTnlv7dTCTDDOJExj8hPd7UdufJp6MzMFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZXG28Bvd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=czHCRS7Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DF5606A331;
-	Thu, 10 Dec 2026 15:17:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88242606A32E;
+	Thu, 10 Dec 2026 15:17:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZXG28Bvd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9931A1F00936;
-	Thu, 10 Dec 2026 15:17:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=czHCRS7Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976E71F0092B;
+	Thu, 10 Dec 2026 15:17:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915868;
-	bh=UK4g89UbEIvZz2m0wr2Df4dLxG2dNQ6/YcqpFw/Q6P8=;
+	s=korg; t=1796915871;
+	bh=56RbQ0OtRzStgBZPJBBLD0C7huKhCpvlHm8aSsxy7Xo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZXG28BvdIu/uqzTDGWfyN4aPNZ7tXHnWArDmSBgjA8ILFjG2c2HJDTkY+zkTx6vR2
-	 XHbj1QKHLr53R4X2DHsVgMmmkBJWqj0E2pSgZCwRe9UO0PnHLgKOkrySwJbYyzMBze
-	 8ZpMdOWFzJpJ6/L6Kvuq4/55CWuMHFYQLinDB3G8=
+	b=czHCRS7Y5mp8Jd0T0hjnUAgGW9MJg0R5mqOYZ2s1qhU9Dy1n8r7QDMZfT4rbXOCm6
+	 HPZIs9eJ49OPOUKLln3VWA2OTpV0/Qgo93ZBXtm3Ur8wCGCYiCZNsMyEhZmU2VPFo6
+	 OJq7mcY9ZEMq90Erwzx+xzIZOaYc8MsmmyQ2IYOc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 145/502] inet: release newly acquired port on inet_csk_listen_start() hash error
-Date: Thu, 10 Dec 2026 14:34:53 +0100
-Message-ID: <20261210134027.054827929@linuxfoundation.org>
+	Filipe Manana <fdmanana@suse.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	David Sterba <dsterba@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 181/502] btrfs: zoned: dont release active zone reservations for conventional zones
+Date: Thu, 10 Dec 2026 14:35:29 +0100
+Message-ID: <20261210134027.998211146@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,73 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
-commit 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b upstream.
+[ Upstream commit 2620bd97e03446f9497afc98297608242abd3e01 ]
 
-When inet_csk_listen_start() is called on a socket that has not been
-explicitly bound, sk->sk_prot->get_port() allocates an ephemeral port
-and links the socket into bhash and bhash2 without setting
-SOCK_BINDPORT_LOCK. If sk->sk_prot->hash() then fails (for example, when
-a prior failed connect() left icsk->unhashed_state set to TCP_SYN_SENT
-so inet_hash() returns -EINVAL), inet_csk_listen_start() resets sk_state
-to TCP_CLOSE and returns the error without releasing the newly acquired
-port.
+On mount, btrfs_check_active_zone_reservation() releases a reserved
+active zone for each stripe of an active metadata or system block-group.
+Stripes on conventional zones usually hold no active zone on the device,
+so they use up the reservation. Once metadata moves to a sequential
+block-group, its activation fails and the transaction commit aborts
+with -EAGAIN.
 
-Because inet->inet_num remains non-zero while SOCK_BINDPORT_LOCK is
-unset, a subsequent Fast Open connect on a dual-stack AF_INET6 socket
-can update sk_v6_rcv_saddr via tcp_v4_connect() without rehashing the
-bhash2 entry. Disconnecting with AF_UNSPEC then invokes
-__inet_put_port(), which locks the new address's bhash2 bucket while
-unlinking and freeing tb2 from the original bhash2 bucket without
-holding its spinlock.
+Only release reservations for stripes holding an active zone, matching
+what finishing the zone gives back.
 
-Record whether icsk->icsk_bind_hash was already populated before
-get_port(). If sk->sk_prot->hash() fails on a newly bound socket, call
-inet_put_port(sk) and clear inet->inet_sport before transitioning back
-to TCP_CLOSE. Explicitly bound sockets retain their port.
-
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261124180600.71138-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_connection_sock.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ fs/btrfs/zoned.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1307,6 +1307,7 @@ int inet_csk_listen_start(struct sock *s
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
- 	struct inet_sock *inet = inet_sk(sk);
-+	bool bound;
- 	int err;
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index 0a59ee945a482..a8eab4a60027b 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2569,8 +2569,15 @@ void btrfs_check_active_zone_reservation(struct btrfs_fs_info *fs_info)
+ 		      (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM)))
+ 			continue;
  
- 	err = inet_ulp_can_listen(sk);
-@@ -1323,6 +1324,7 @@ int inet_csk_listen_start(struct sock *s
- 	 * It is OK, because this socket enters to hash table only
- 	 * after validation is complete.
- 	 */
-+	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
- 	err = sk->sk_prot->get_port(sk, inet->inet_num);
- 	if (!err) {
-@@ -1333,6 +1335,11 @@ int inet_csk_listen_start(struct sock *s
- 
- 		if (likely(!err))
- 			return 0;
+-		for (int i = 0; i < map->num_stripes; i++)
+-			map->stripes[i].dev->zone_info->reserved_active_zones--;
++		for (int i = 0; i < map->num_stripes; i++) {
++			struct btrfs_zoned_device_info *zinfo = map->stripes[i].dev->zone_info;
++			u64 physical = map->stripes[i].physical;
 +
-+		if (!bound) {
-+			inet_put_port(sk);
-+			inet->inet_sport = 0;
++			if (!test_bit(physical >> zinfo->zone_size_shift, zinfo->active_zones))
++				continue;
++
++			zinfo->reserved_active_zones--;
 +		}
  	}
- 
- 	inet_sk_set_state(sk, TCP_CLOSE);
+ 	spin_unlock(&fs_info->zone_active_bgs_lock);
+ }
+-- 
+2.53.0
+
 
 
