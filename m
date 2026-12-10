@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914839;
-	b=oCPSQ/K8dqYO5p6dOBawsU8MrXy1X8gMvGgwObh1SHYoT7A6Q/ezxBnSPpRBJd9Oagpk
-	 niLYD1fdMUk6aNOJ/yGQqrw/yWHITDEvKr24h8haqao6w1D7XHNGmWIhpCy/URmrH9kYd
-	 FDzbsG8jPC0Xr5yuotZrkQtZFI9W2VXeSpwIF6V1lHdJuO2+8JgoX1Rk2+3bZt+LxXUP6
-	 PuQk+2zhckz+DGkghBZUXERIRMJ12c3UqcO+xnwpNvMVgAuyIwnc9BsvRxfcwRBnnXdvk
-	 3LnV/iWtxGHwl86p/ZoxJoWFGN2TJqGLTyctF7Q4575Q4+S7TAUoNapSzwGnXpSvQCw==
+	t=1796914843;
+	b=Gt6PT8xP8P8kuattqriPXYC/8/WJtTCZiyg8Px7ewlFjrlF8mueaDLq8sVxeRFrICBg4
+	 SP4i/C/2awvc/liXI4p9ZYLcFNff5k4LQq0yiJs+JLHudOwB0y/jQJnJxW735t8/KQDof
+	 GyH4JExjIcr/bgY7ZfHUhjDZ1WQFBSupZZ8R97O5eXDr3P4OQ1R/9TGRo2xnZ0V2LuL7u
+	 mhYVIlxsUFDmSgRND8hBl6lMzH41djMESDjtu+s3oVHJMkAr1p99f1QEkTdxJcrfwCl0A
+	 aARWBu4dgd7+zGnadcuI8vNHxhPbXr9DaZDbXLLsvhcvDZSZ8SuMlpY9ZRcuZHWL8fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914843;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+bCMeyv9syMk/U17iH4plN/28N20nm+iO2XSpsZ0HgA=;
-	b=wObipSQLPiilvBTzoELVAhb7IUQ+bKWLI5e0eNjOqEaOeP1oVoivMGt4TOoHVr+/6KCw
-	 8I6xE1N7PFBWrrXYPZ4Ck6AU9oz3gEWmGVHibKjcpedQ761MA1cJRLqyCOiLne/Kl+nTZ
-	 xxVSwGtzdNHbyTy1Q1coPhxeMy2O0BtVTwtT89CDPh4GqwsYBTOST+5qR8H3zPdAqCnJ3
-	 +tfJdWhNdnGV49T75Uv25fuFXVukulSXhptcdw2DFjVUYxss7FygalKHDUgxQhOFLd+dg
-	 IwIX7SF1vsmHhTJpytKpp2Lk1OnIQoP3Yszm2C7AGPMSvIziOlH8H5FwlXz9QlFcn8g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UE6hO8VX8Z5ncFrFpgOaTppEDFwzb3rkjGiSvBTPbPM=;
+	b=0f40hFmcWX52aYbKjQf7vrawE4lSdwddmfdElWhqFgMbPuz0Tgm+sDgrlDSWJgz0i4CH
+	 XFZhOmeizN05KoVMvyIbRgVodvBmj0aHio10oMiAdEV9Vu8+5SMyl/561vUVYThACfK8K
+	 /P9fEVLT9G+KHwz/ma06gUH6D4ljMVecY0+yMyohOMiPGcZlbD1Rs8ql0ymVkIUMzx+kB
+	 FmvW1MVyOG0S5nrZlsR1repL1Vb0tpM0etXM+Yg4RLFFJbBa6I26EQ6qWNELrTOCfEmM+
+	 K+zDAQxX3o8Sk5SCcjMj5PLpVANAs8UQEogJOUjiRhv+kZU36xY7dNhgPAgDSkBNXdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VnANVXnZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KpT5h/Cz";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A37B760A2639;
-	Thu, 10 Dec 2026 15:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAFE4606A32F;
+	Thu, 10 Dec 2026 15:00:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VnANVXnZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03EC21F0092B;
-	Thu, 10 Dec 2026 15:00:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KpT5h/Cz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C070F1F0092B;
+	Thu, 10 Dec 2026 15:00:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914839;
-	bh=+bCMeyv9syMk/U17iH4plN/28N20nm+iO2XSpsZ0HgA=;
+	s=korg; t=1796914842;
+	bh=UE6hO8VX8Z5ncFrFpgOaTppEDFwzb3rkjGiSvBTPbPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VnANVXnZHpI2QI2/FOosQDmc7xZLmDILV9wyYHfX3RkT+YiBixTezXSZq7bRsL0PD
-	 /Ed5W9kMZxypcuofFGm+ayjMU30sHw6SBS375xz24VsaaeuIJy8U3O+KOrZP/yrvWY
-	 DGcIOirYwv9XamxT3BouUNRVSmzCT/B8Hsysn5Xg=
+	b=KpT5h/Cz7GbkaMUCjcDs5pCWynC8HNIUt9DORzRG3zGSiFMqJSR7GdFGqivQCvdkL
+	 Ie0GLkDAAkCd9oEGMPyBsoLfGToyw7rGCFvpdppCoMC2gcTWUf1I567eb0isRMSXZz
+	 jjWw0TTqchy58xg9lAJCJloAtYSzAJdmY0ufovdg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	stable <stable@kernel.org>,
+	=?UTF-8?q?Antonio=20V=C3=A1zquez=20Blanco?= <antoniovazquezblanco@gmail.com>,
+	Alexander Usyskin <alexander.usyskin@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 410/592] gpiolib: synchronize updates of descriptor labels
-Date: Thu, 10 Dec 2026 14:38:01 +0100
-Message-ID: <20261210134042.682814688@linuxfoundation.org>
+Subject: [PATCH 6.12 411/592] mei: me: add ice lake point LP iTouch DID
+Date: Thu, 10 Dec 2026 14:38:02 +0100
+Message-ID: <20261210134042.704830660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -61,86 +63,83 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
 
-[ Upstream commit 82028344caeed2ea3536708906adee02e472633d ]
+[ Upstream commit 73383d06da9a1ded4c85845407cb4029aeecca39 ]
 
-desc_set_label() swaps desc->label with rcu_replace_pointer() but
-without any synchronization of concurrent updates. The swap is a plain
-read + write: two threads can observe the same old label and then call
-call_scru() on the same SRCU head corrupting the state of the chain.
+Add the device ID for the Intel Precise Touch & Stylus (iTouch) function
+on Ice Lake Point LP. It appears as PCI device 8086:34e4, next to the
+regular MEI function at 8086:34e0, on Microsoft Surface Pro 7 and
+Surface Laptop 3.
 
-Add a spinlock to struct gpio_device - we're using a single spinlock for
-all descriptors as using a per-descriptor lock would unnecessarily bloat
-the size of the desc array with very little chance and no consequences of
-contention - and use it to serialize the pointer update.
+Without this entry mei_me does not bind, the touch controller is
+unreachable, and neither the touchscreen nor the pen work. Users
+currently work around this by binding the device by hand at boot:
 
-Cc: stable@vger.kernel.org
-Fixes: 1f2bcb8c8ccd ("gpio: protect the descriptor label with SRCU")
-Closes: https://sashiko.dev/#/bug/linux-2f7ac8b6-5034-4ff1-9afa-5700ff44e3e9
-Link: https://patch.msgid.link/20261105-gpiolib-set-desc-label-corruption-v1-1-fa84726ceac0@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+  echo "8086 34e4 ffffffff ffffffff 0 0 9" > \
+          /sys/bus/pci/drivers/mei_me/new_id
+
+where the trailing 9 is the mei_me_cfgs[] index of MEI_ME_PCH12_CFG.
+That is fragile by construction, since the index is positional and any
+reordering of the config array silently changes which config the device
+gets.
+
+This ID was first reported in June 2020, together with Sunrise Point's
+0x9d3e, in "mei: me: Add itouch device IDs for SPT / ICP" [1]. That
+submission was declined over the server platform ID conflict, and the
+Sunrise Point half was subsequently added in commit 372a829862e5 ("mei:
+me: add MEI device for SPT with ITPS capability"). Ice Lake Point was
+never added.
+
+Use MEI_ME_PCH12_SPS_ITOUCH_CFG, so that the device is reported with the
+correct kind and the SPS firmware exclusion applies. Note this is not the
+config the manual new_id workaround above selects: it reports kind
+"itouch" rather than "mei", and it does not set up a DMA ring.
+
+Link: https://lore.kernel.org/all/20200601155954.764558-1-dorian.stoll@tmsp.io/ [1]
+Cc: stable <stable@kernel.org>
+Signed-off-by: Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
+Acked-by: Alexander Usyskin <alexander.usyskin@intel.com>
+Link: https://patch.msgid.link/20261029084859.4537-1-antoniovazquezblanco@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adapted the PCI_DEVICE_DATA entry to use MEI_PCI_DEVICE with the local device ID name MEI_DEV_ID_ICP_LP_3. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 11 ++++++++---
- drivers/gpio/gpiolib.h |  2 ++
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ drivers/misc/mei/hw-me-regs.h | 1 +
+ drivers/misc/mei/pci-me.c     | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 1f154968a1de2..00c3a4debb4cb 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -141,9 +141,12 @@ static int desc_set_label(struct gpio_desc *desc, const char *label)
- 		strcpy(new->str, label);
- 	}
+diff --git a/drivers/misc/mei/hw-me-regs.h b/drivers/misc/mei/hw-me-regs.h
+index fa30899a5fa26..a1864dcb713d5 100644
+--- a/drivers/misc/mei/hw-me-regs.h
++++ b/drivers/misc/mei/hw-me-regs.h
+@@ -92,6 +92,7 @@
+ #define MEI_DEV_ID_CDF        0x18D3  /* Cedar Fork */
  
--	old = rcu_replace_pointer(desc->label, new, 1);
--	if (old)
--		call_srcu(&desc->gdev->desc_srcu, &old->rh, desc_free_label);
-+	scoped_guard(spinlock, &desc->gdev->desc_lock) {
-+		old = rcu_replace_pointer(desc->label, new,
-+					  lockdep_is_held(&desc->gdev->desc_lock));
-+		if (old)
-+			call_srcu(&desc->gdev->desc_srcu, &old->rh, desc_free_label);
-+	}
+ #define MEI_DEV_ID_ICP_LP     0x34E0  /* Ice Lake Point LP */
++#define MEI_DEV_ID_ICP_LP_3   0x34E4  /* Ice Lake Point LP 3 (iTouch) */
+ #define MEI_DEV_ID_ICP_N      0x38E0  /* Ice Lake Point N */
  
- 	return 0;
- }
-@@ -970,6 +973,8 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 		goto err_free_ida;
- 	rcu_assign_pointer(gdev->chip, gc);
+ #define MEI_DEV_ID_JSP_N      0x4DE0  /* Jasper Lake Point N */
+diff --git a/drivers/misc/mei/pci-me.c b/drivers/misc/mei/pci-me.c
+index 1e4edf8969e1f..24bb4b43dcb53 100644
+--- a/drivers/misc/mei/pci-me.c
++++ b/drivers/misc/mei/pci-me.c
+@@ -97,6 +97,7 @@ static const struct pci_device_id mei_me_pci_tbl[] = {
+ 	{MEI_PCI_DEVICE(MEI_DEV_ID_CMP_H_3, MEI_ME_PCH8_ITOUCH_CFG)},
  
-+	spin_lock_init(&gdev->desc_lock);
-+
- 	ret = init_srcu_struct(&gdev->desc_srcu);
- 	if (ret)
- 		goto err_cleanup_gdev_srcu;
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index 87ce3753500e4..883d51981bdc5 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -32,6 +32,7 @@
-  * data for this device
-  * @descs: array of ngpio descriptors.
-  * @desc_srcu: ensures consistent state of GPIO descriptors exposed to users
-+ * @desc_lock: synchronizes the updates to descriptor labels
-  * @ngpio: the number of GPIO lines on this GPIO device, equal to the size
-  * of the @descs array.
-  * @can_sleep: indicate whether the GPIO chip driver's callbacks can sleep
-@@ -63,6 +64,7 @@ struct gpio_device {
- 	struct gpio_chip __rcu	*chip;
- 	struct gpio_desc	*descs;
- 	struct srcu_struct	desc_srcu;
-+	spinlock_t		desc_lock;
- 	unsigned int		base;
- 	u16			ngpio;
- 	bool			can_sleep;
+ 	{MEI_PCI_DEVICE(MEI_DEV_ID_ICP_LP, MEI_ME_PCH12_CFG)},
++	{MEI_PCI_DEVICE(MEI_DEV_ID_ICP_LP_3, MEI_ME_PCH12_SPS_ITOUCH_CFG)},
+ 	{MEI_PCI_DEVICE(MEI_DEV_ID_ICP_N, MEI_ME_PCH12_CFG)},
+ 
+ 	{MEI_PCI_DEVICE(MEI_DEV_ID_TGP_LP, MEI_ME_PCH15_CFG)},
 -- 
 2.53.0
 
