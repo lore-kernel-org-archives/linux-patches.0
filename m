@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912556;
-	b=IoPkMAFbnc76HMxeXRFPf7QNK3CEFol36TSv0SDfGOYz9G67g/ApdrDDlixcQx7f646R
-	 VqCmSjGZXFhzJHwweTt0r5Rnrh1xZX9p67zFQEXy3+SK1FMFLMLASY9YpgvMP7WS/0smq
-	 nlsZWHeG4pu40gqOdtmALzvFn1aKiplo/W+mYUyyjG4oYwqGBsCOMFeqLwtjCQ7IbEsO3
-	 hegd/PVWL3M0MPsA2trw6Z1yaU+dLj1uPp1fB3jdnP9QswLsXKaOEls1oLQOJwyiYMfjA
-	 bM0Jq1yR0N0vW4neZsretnkqvDqFcepV4jm1KgDliL+EqSnBQno1AS0Wf7Q9Z9VOvgw==
+	t=1796912559;
+	b=3s+lUWpeyKpTUsDkR09O9TW4N5FBMn6iamwpw5JxoUZXm23VZuv55KDIE3UETQOft81s
+	 UEd5wWlQjxI2fP0D81pK0X/m+T7/eNAw6K1jMFNn0TUbh4bc3H4YfGkvlQPClZ1dAiH54
+	 APpQafZ7rtrXQot3SbD1LbFLRaeP9+C8FFYQWwTtvRNmRnSKhPMDqo7xYFRXGe9SSzZY0
+	 oJ5CYvUq9xDaSUwtT4htmLvXM+OowgY+IlFU5gkMnaGFvQgz+GZ1jOhf8yJvxkC2k1Awf
+	 4AoWJCZjiLxC7Mt72CRZqQ2eJZ8I0M6z0xiZZgEFJqd8WoO0NQYbm+u1WM/gvXhC5Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912559;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LwfFU42hRWlSkXVuo0EMndOkHDhimRivKrLJEssSFUk=;
-	b=hEuuTMMObWL4cbWAI+gbdwoWt51mpgZIvpwXCzPoBGkF/CB0T1cnciXIStSpYqpJax+o
-	 xoczl2ySx0THihvcgexOwOnC/4BKcOIACX4KsTEwMhpycCz6HklbCL60O+TLAXVEjQ+G0
-	 HJk8/WIT9SbP1X9UiWlK5V11MNvlkoeGZNG6d6Fy4vvSurbLWU4T6Bg6BfnFZywWrNb0H
-	 F5KDKpaMK2twTx64qNtefKXwNZVUZ/keriMIYA+QAwyOrZULfQ3DoZUBsFm+APpa2OWQk
-	 ux5ObqIdJyACRB1MzV1belAbx5RIGuA5bylOHEaz05x4YJQTY21fujmFMc8/VJ1QsZQ==
+	bh=j2NmoSV6ANbCHRJnE62X/GP0lJ/x6IpPLx1ypVFmUcE=;
+	b=uKykecGY0Mi0bFyJ0JUJoyu9T7/Cs/mUexv0Gu1hRqYjm6BdzBYiJ7j4d3SikbYshVh8
+	 gFJsurGwV7tjTx4bUacO1R27nk47kdnMTvFvu/vJ79seEjC2DCQZZQkpiksMXElJnkX8A
+	 npRh0bJoKkyP4N4SkHY5ZUNSxUIi8akmDcxHCN8cl9Gs8/1xTCzrb0gKt02DTk3xa8qwN
+	 TfTsugUJ555Snd75LSUxrBru9zd2EstyJPRsa3E9LZ3AouJaFqjD6o/0248aaEE2kNEdI
+	 TGfJPfkE2WCUDKwDDTlpevNtsAyf5SQbYLUZUNHM9V7OOg9GvHEfWai6+P2Zhf1uSJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZvcbNw2m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irTIpXzO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A88606A31A;
-	Thu, 10 Dec 2026 14:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3414606A327;
+	Thu, 10 Dec 2026 14:22:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZvcbNw2m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8327D1F0092B;
-	Thu, 10 Dec 2026 14:22:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=irTIpXzO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4415C1F0092B;
+	Thu, 10 Dec 2026 14:22:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912556;
-	bh=LwfFU42hRWlSkXVuo0EMndOkHDhimRivKrLJEssSFUk=;
+	s=korg; t=1796912558;
+	bh=j2NmoSV6ANbCHRJnE62X/GP0lJ/x6IpPLx1ypVFmUcE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZvcbNw2mExEpJ2bWM+PtndGDE4cubmtEz4/dydesz0FcxJ/SF2W5ZNuq8yhtp/h+s
-	 ogfDuRyyrqjAlHb/41EMFmIqV8gJORRIhfBypchFXcyVFRCSFARN/NW663Dt1To/pB
-	 jWKqSOcHsrRJ4cZWaKEg+2AGO2q5Sd3gGAi5d0K4=
+	b=irTIpXzOrkFpiKMgJCChXhWOEKXq/jARHgDV4Z2tX1ZgqgKibEonFqOO3AJooOruP
+	 FzwfRvFr9Ib3sNPgUsZigzNUK1zbs0WNir/dkuJiN1AxR79KNOryBftjzZdyvb23Xv
+	 jD1KjS5NhsIFXcPAbXVliFhph1kWy70DUK91bqhM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>,
-	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
+	Karthik Poosa <karthik.poosa@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
 	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 348/588] drm/xe/pat: Return error from xe_pat_init_early() on unknown platform
-Date: Thu, 10 Dec 2026 14:37:00 +0100
-Message-ID: <20261210134040.922759618@linuxfoundation.org>
+Subject: [PATCH 6.18 350/588] drm/xe/hwmon: Fix pcode power limit handling
+Date: Thu, 10 Dec 2026 14:37:02 +0100
+Message-ID: <20261210134040.970355129@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,102 +70,196 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>
+From: Karthik Poosa <karthik.poosa@intel.com>
 
-[ Upstream commit 7539edbca32d63ce309f5e29cb9d595b0959466a ]
+[ Upstream commit 94099304b80e8c6e842c2626f603930577938f3a ]
 
-xe_pat_init_early() currently only logs an error when the platform's
-graphics version doesn't match any known PAT table, but continues
-probing with an uninitialized pat.ops. This can lead to a NULL
-pointer dereference later when pat.ops is used.
+Return early on pcode read failure in xe_hwmon_pcode_rmw_power_limit()
+and propagate errors to callers.
 
-Change xe_pat_init_early() to return an int and propagate -ENODATA
-to xe_device_probe() so the driver fails to load cleanly instead of
-continuing in a broken state.
+Replace boot_power_limit_read with per-channel
+read_power_limit_from_pcode[], set on the first successful pcode write,
+so reads and writes stay consistent even if the default limit write at
+boot fails.
 
-Fixes: 152d7f2db978 ("drm/xe/pat: Handle unicast vs MCR PAT registers")
-Signed-off-by: Dnyaneshwar Bhadane <dnyaneshwar.bhadane@intel.com>
-Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Link: https://patch.msgid.link/20261012122522.2307625-8-dnyaneshwar.bhadane@intel.com
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-(cherry picked from commit e952337c3dbccf600ddae3bb1d38e996172ac8f8)
+Also return PWR_LIM_EN for power label so card label visibility works.
+
+v2: Move default power limit writes to helper
+    xe_hwmon_pcode_set_default_power_limits().
+
+Fixes: 8aa7306631f0 ("drm/xe/hwmon: Fix xe_hwmon_power_max_write")
+Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20261015071434.1063785-2-karthik.poosa@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit c5b502e43f7cd6456663d5bae495551646a5e125)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Dave Airlie <airlied@redhat.com>
-[ sashal: Dropped the new unconditional pat.ops assert and the entry_dump assert, and re-anchored the xe_device.c hunk because this tree lacks xe_uid_probe(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_device.c |  4 +++-
- drivers/gpu/drm/xe/xe_pat.c    | 11 ++++++++++-
- drivers/gpu/drm/xe/xe_pat.h    |  4 +++-
- 3 files changed, 16 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/xe/xe_hwmon.c | 78 +++++++++++++++++++++++------------
+ 1 file changed, 51 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 21f7887bc1b2e..c88217bb003bc 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -803,7 +803,9 @@ int xe_device_probe(struct xe_device *xe)
- 	int err;
- 	u8 id;
+diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+index a1a78ecd2f554..6e7501e5198bd 100644
+--- a/drivers/gpu/drm/xe/xe_hwmon.c
++++ b/drivers/gpu/drm/xe/xe_hwmon.c
+@@ -131,8 +131,8 @@ struct xe_hwmon {
+ 	struct xe_hwmon_energy_info ei[CHANNEL_MAX];
+ 	/** @fi: Fan info for fanN_input */
+ 	struct xe_hwmon_fan_info fi[FAN_MAX];
+-	/** @boot_power_limit_read: is boot power limits read */
+-	bool boot_power_limit_read;
++	/** @read_power_limit_from_pcode: pcode accepted power limits write for the channel */
++	bool read_power_limit_from_pcode[CHANNEL_MAX];
+ 	/** @pl1_on_boot: power limit PL1 on boot */
+ 	u32 pl1_on_boot[CHANNEL_MAX];
+ 	/** @pl2_on_boot: power limit PL2 on boot */
+@@ -151,7 +151,7 @@ static int xe_hwmon_pcode_read_power_limit(const struct xe_hwmon *hwmon, u32 att
+ 						  (channel == CHANNEL_CARD) ?
+ 						  READ_PSYSGPU_POWER_LIMIT :
+ 						  READ_PACKAGE_POWER_LIMIT,
+-						  hwmon->boot_power_limit_read ?
++						  hwmon->read_power_limit_from_pcode[channel] ?
+ 						  READ_PL_FROM_PCODE : READ_PL_FROM_FW),
+ 						  &val0, &val1);
  
--	xe_pat_init_early(xe);
-+	err = xe_pat_init_early(xe);
-+	if (err)
-+		return err;
+@@ -168,14 +168,14 @@ static int xe_hwmon_pcode_read_power_limit(const struct xe_hwmon *hwmon, u32 att
+ 	else if (attr == PL2_HWMON_ATTR)
+ 		*uval = (val1 & PWR_LIM_EN) ? val1 : 0;
+ 	else if (attr == hwmon_power_label)
+-		*uval = (val0 & PWR_LIM_EN) ? 1 : (val1 & PWR_LIM_EN) ? 1 : 0;
++		*uval = (val0 | val1) & PWR_LIM_EN;
+ 	else
+ 		*uval = 0;
  
- 	err = xe_sriov_init(xe);
- 	if (err)
-diff --git a/drivers/gpu/drm/xe/xe_pat.c b/drivers/gpu/drm/xe/xe_pat.c
-index 9a321384b73da..7af3e4f62179a 100644
---- a/drivers/gpu/drm/xe/xe_pat.c
-+++ b/drivers/gpu/drm/xe/xe_pat.c
-@@ -381,7 +381,13 @@ static const struct xe_pat_ops xe2_pat_ops = {
- 	.dump = xe2_dump,
- };
- 
--void xe_pat_init_early(struct xe_device *xe)
-+/**
-+ * xe_pat_init_early() - Init early pat table operation.
-+ * @xe: the &xe_device
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int xe_pat_init_early(struct xe_device *xe)
- {
- 	if (GRAPHICS_VER(xe) == 30 || GRAPHICS_VER(xe) == 20) {
- 		xe->pat.ops = &xe2_pat_ops;
-@@ -444,6 +450,7 @@ void xe_pat_init_early(struct xe_device *xe)
- 		 */
- 		drm_err(&xe->drm, "Missing PAT table for platform with graphics version %d.%02d!\n",
- 			GRAPHICS_VER(xe), GRAPHICS_VERx100(xe) % 100);
-+		return -ENODATA;
- 	}
- 
- 	/* VFs can't program nor dump PAT settings */
-@@ -453,6 +460,8 @@ void xe_pat_init_early(struct xe_device *xe)
- 	xe_assert(xe, !xe->pat.ops || xe->pat.ops->dump);
- 	xe_assert(xe, !xe->pat.ops || xe->pat.ops->program_graphics);
- 	xe_assert(xe, !xe->pat.ops || MEDIA_VER(xe) < 13 || xe->pat.ops->program_media);
-+
-+	return 0;
+ 	return ret;
  }
  
- void xe_pat_init(struct xe_gt *gt)
-diff --git a/drivers/gpu/drm/xe/xe_pat.h b/drivers/gpu/drm/xe/xe_pat.h
-index 12cb6ec39d34c..7344b8d7c4803 100644
---- a/drivers/gpu/drm/xe/xe_pat.h
-+++ b/drivers/gpu/drm/xe/xe_pat.h
-@@ -34,8 +34,10 @@ struct xe_pat_table_entry {
- /**
-  * xe_pat_init_early - SW initialization, setting up data based on device
-  * @xe: xe device
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-  */
--void xe_pat_init_early(struct xe_device *xe);
-+int xe_pat_init_early(struct xe_device *xe);
+-static int xe_hwmon_pcode_rmw_power_limit(const struct xe_hwmon *hwmon, u32 attr, u8 channel,
++static int xe_hwmon_pcode_rmw_power_limit(struct xe_hwmon *hwmon, u32 attr, u8 channel,
+ 					  u32 clr, u32 set)
+ {
+ 	struct xe_tile *root_tile = xe_device_get_root_tile(hwmon->xe);
+@@ -186,13 +186,15 @@ static int xe_hwmon_pcode_rmw_power_limit(const struct xe_hwmon *hwmon, u32 attr
+ 						  (channel == CHANNEL_CARD) ?
+ 						  READ_PSYSGPU_POWER_LIMIT :
+ 						  READ_PACKAGE_POWER_LIMIT,
+-						  hwmon->boot_power_limit_read ?
++						  hwmon->read_power_limit_from_pcode[channel] ?
+ 						  READ_PL_FROM_PCODE : READ_PL_FROM_FW),
+ 						  &val0, &val1);
  
- /**
-  * xe_pat_init - Program HW PAT table
+-	if (ret)
+-		drm_dbg(&hwmon->xe->drm, "read failed ch %d val0 0x%08x, val1 0x%08x, ret %d\n",
++	if (ret) {
++		drm_err(&hwmon->xe->drm, "read failed ch %d val0 0x%08x, val1 0x%08x, ret %d\n",
+ 			channel, val0, val1, ret);
++		return ret;
++	}
+ 
+ 	if (attr == PL1_HWMON_ATTR)
+ 		val0 = (val0 & ~clr) | set;
+@@ -206,9 +208,36 @@ static int xe_hwmon_pcode_rmw_power_limit(const struct xe_hwmon *hwmon, u32 attr
+ 							     WRITE_PSYSGPU_POWER_LIMIT :
+ 							     WRITE_PACKAGE_POWER_LIMIT, 0),
+ 							     val0, val1, PL_WRITE_MBX_TIMEOUT_MS);
+-	if (ret)
++	if (ret) {
+ 		drm_dbg(&hwmon->xe->drm, "write failed ch %d val0 0x%08x, val1 0x%08x, ret %d\n",
+ 			channel, val0, val1, ret);
++		return ret;
++	}
++
++	/* Read from pcode once it holds a driver-written limit */
++	if (!hwmon->read_power_limit_from_pcode[channel])
++		hwmon->read_power_limit_from_pcode[channel] = true;
++
++	return 0;
++}
++
++static int xe_hwmon_pcode_set_default_power_limits(struct xe_hwmon *hwmon)
++{
++	int ret = 0;
++
++	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR, CHANNEL_CARD,
++						       PWR_LIM | PWR_LIM_TIME,
++						       hwmon->pl1_on_boot[CHANNEL_CARD]);
++	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR, CHANNEL_PKG,
++						       PWR_LIM | PWR_LIM_TIME,
++						       hwmon->pl1_on_boot[CHANNEL_PKG]);
++	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR, CHANNEL_CARD,
++						       PWR_LIM | PWR_LIM_TIME,
++						       hwmon->pl2_on_boot[CHANNEL_CARD]);
++	ret |= xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR, CHANNEL_PKG,
++						       PWR_LIM | PWR_LIM_TIME,
++						       hwmon->pl2_on_boot[CHANNEL_PKG]);
++
+ 	return ret;
+ }
+ 
+@@ -345,7 +374,9 @@ static int xe_hwmon_power_max_write(struct xe_hwmon *hwmon, u32 attr, int channe
+ 		if (hwmon->xe->info.has_mbx_power_limits) {
+ 			drm_dbg(&hwmon->xe->drm, "disabling %s on channel %d\n",
+ 				PWR_ATTR_TO_STR(attr), channel);
+-			xe_hwmon_pcode_rmw_power_limit(hwmon, attr, channel, PWR_LIM_EN, 0);
++			ret = xe_hwmon_pcode_rmw_power_limit(hwmon, attr, channel, PWR_LIM_EN, 0);
++			if (ret)
++				goto unlock;
+ 			xe_hwmon_pcode_read_power_limit(hwmon, attr, channel, &reg_val);
+ 		} else {
+ 			reg_val = xe_mmio_rmw32(mmio, rapl_limit, PWR_LIM_EN, 0);
+@@ -608,17 +639,21 @@ xe_hwmon_power_max_interval_store(struct device *dev, struct device_attribute *a
+ 
+ 	mutex_lock(&hwmon->hwmon_lock);
+ 
+-	if (hwmon->xe->info.has_mbx_power_limits)
+-		xe_hwmon_pcode_rmw_power_limit(hwmon, power_attr, channel, PWR_LIM_TIME, rxy);
+-	else
++	ret = count;
++	if (hwmon->xe->info.has_mbx_power_limits) {
++		ret = xe_hwmon_pcode_rmw_power_limit(hwmon, power_attr, channel, PWR_LIM_TIME, rxy);
++		if (!ret)
++			ret = count;
++	} else {
+ 		r = xe_mmio_rmw32(mmio, xe_hwmon_get_reg(hwmon, REG_PKG_RAPL_LIMIT, channel),
+ 				  PWR_LIM_TIME, rxy);
++	}
+ 
+ 	mutex_unlock(&hwmon->hwmon_lock);
+ 
+ 	xe_pm_runtime_put(hwmon->xe);
+ 
+-	return count;
++	return ret;
+ }
+ 
+ /* PSYS PL1 */
+@@ -1252,22 +1287,11 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
+ 		} else {
+ 			drm_info(&hwmon->xe->drm, "Using mailbox commands for power limits\n");
+ 			/* Write default limits to read from pcode from now on. */
+-			xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR,
+-						       CHANNEL_CARD, PWR_LIM | PWR_LIM_TIME,
+-						       hwmon->pl1_on_boot[CHANNEL_CARD]);
+-			xe_hwmon_pcode_rmw_power_limit(hwmon, PL1_HWMON_ATTR,
+-						       CHANNEL_PKG, PWR_LIM | PWR_LIM_TIME,
+-						       hwmon->pl1_on_boot[CHANNEL_PKG]);
+-			xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR,
+-						       CHANNEL_CARD, PWR_LIM | PWR_LIM_TIME,
+-						       hwmon->pl2_on_boot[CHANNEL_CARD]);
+-			xe_hwmon_pcode_rmw_power_limit(hwmon, PL2_HWMON_ATTR,
+-						       CHANNEL_PKG, PWR_LIM | PWR_LIM_TIME,
+-						       hwmon->pl2_on_boot[CHANNEL_PKG]);
++			if (xe_hwmon_pcode_set_default_power_limits(hwmon))
++				drm_warn(&hwmon->xe->drm, "Failed to set default power limits\n");
+ 			hwmon->scl_shift_power = PWR_UNIT;
+ 			hwmon->scl_shift_energy = ENERGY_UNIT;
+ 			hwmon->scl_shift_time = TIME_UNIT;
+-			hwmon->boot_power_limit_read = true;
+ 		}
+ 	} else {
+ 		drm_info(&hwmon->xe->drm, "Using register for power limits\n");
 -- 
 2.53.0
 
