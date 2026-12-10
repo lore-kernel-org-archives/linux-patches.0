@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916563;
-	b=LbVyQx2qrMsS8qX6IPV2X0DZg0I23Jj8yuj5mmD/SsmSloIc1JukEosmKJ92EetWElTy
-	 iGT8/EqQn7qS9KGmdL+IzIhcZay5cLnNDoHxVAzGALmwIWPLowme5vkYXUm7G7UluQCWL
-	 GIE6lX7GCifW4K1dgLGUgzwBcH4oKnJUBrUAE9zxa6l1gEFyua9LxdtG5SD+HsBePi1AO
-	 IFJLhFt3hT6xT6KHt1cwaRNMqhdHm0M4U4S4/U7kE3lihn/7EUwWzyDQw75LOW8SBf0mR
-	 n9o+x7Md1M1kyBs/qMi0EW8NM2zDwcu103BoywjqtTGgCiTXULDWU+iAwSpV0K4lZVA==
+	t=1796916567;
+	b=d7/+TJDeeZvrDSIa6JW1qxmGxch1cTyMNT+t1rwJo5ZK63o/fitY+WlX5IGZaSsqMHhf
+	 PhDTJnokDRyjqb++Gqbfj3spO7h4Em+a4UfTDHGIAsNmKeEMjWguYch0+uFL76mAzsRmE
+	 TflxLIqT995VwqysTuwJErLjOIVJ0FHeT5op+On8bqdxUZAlp6lVXAr8MGvIyeLo4SJ3j
+	 gQMs5d8teexQfh4vEwvgW+6upRTY/3ij6ShH1r4aae6WiYeBB1ETaZP9fF66XhiOcqCoS
+	 UpyPs1HrfEhmHCfhwn5eys6smL8iMHZj2EvThvktccL9ow+O5F/uPGQ/5+c97COkSAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Y3/XsCPfVhjMZAh7rd1wni0ZasTLIlqZLX1YmO29L5M=;
-	b=q4gItgPo2rCCDRYxznyaN15k5F96vfm/ez87gWoEUHkCfyF2Bp0w1/xVwZbu/a6rN50e
-	 iE7wN9ZNAIVsxZrbFObxXO+BPuMhYyxP83krKiJLdP2LKkIoNZBUPsKAQ0O/ZHQx7aSqZ
-	 HASxqUo8NS1uBUB1AOWoInrFP2W0sgXbI6IxKh9IgkhhUsRtK/lLtpxP4yLeHWyVdr2pe
-	 4yQEYybeN+wPhgdu1Mi8oofRDnWGma62DoFAP4/7aOeV6AN6l9w6K3Kmg4B6/0VOm0JXR
-	 5erl2ZJAYJPAbH3KwpfQVsV8QkGedUxzgVpus4mXo3Jhz6w6wKfXrrYJB98Ylxlhh6g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Lu/+TSTsWNW7+ltCjCotsKsnE6lwoSlzjpdJQY9+8S4=;
+	b=dzHhz3dMQ62UwafTVERAHjo3+3esRSTUqC78E/sOoz8IcSFA47GOd+C/Zd48VWwSLKMk
+	 G4ikcMcfco29UE8eafxOep3M6hzeqE5R3SDqTkIXtzoNVxjikSY9y7pnEGSKDILby/Epw
+	 ebSqPWy6/RmLJHOtTlh59FD+BJYHw35Kr13La7SczzIIE7cnBACDI627eykwbKUzwvWWf
+	 cJmsgsZuOpZ1CS1QTyMGvAkV+y70OjUrNTzZGOxZ5Lq0NmBIZoIFxRM5QxzRuLp1tpAKm
+	 JxSSXjyv41SEpMpAYEcSng1CQai8o7nms/4f1MMCjnep4JLYG2HX8GDDiEtZDLne9DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3K0DQVu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PyVX+dS2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B31606A325;
-	Thu, 10 Dec 2026 15:29:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03164606A31A;
+	Thu, 10 Dec 2026 15:29:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J3K0DQVu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED4981F00936;
-	Thu, 10 Dec 2026 15:29:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PyVX+dS2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D2D1F00936;
+	Thu, 10 Dec 2026 15:29:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916563;
-	bh=Y3/XsCPfVhjMZAh7rd1wni0ZasTLIlqZLX1YmO29L5M=;
+	s=korg; t=1796916566;
+	bh=Lu/+TSTsWNW7+ltCjCotsKsnE6lwoSlzjpdJQY9+8S4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J3K0DQVuJzYFd/RWCW4IsVWdf5y0NakZS7MpCxDGz2IblfAWnBXGxOjwZdx4qlc3E
-	 iaaOAH/u1oJjFX6JethNaVjU5YUhlpD+1mzOXtJyI34IgfUCj8+ozD57vw8GxUt+wX
-	 +rvrG99jWmVtisuKxB1g7q+QTH6jYiEjnR6baTqU=
+	b=PyVX+dS2bak0J+oHDTVERrwtPeizn3k/FI3ICcAe4eY8hhgh8C2Su6oCKBAWaydZz
+	 A5eLcDEJgbwu0xpfQjxmolIvI1i4wtPj1mn9/n4o98jC1FAzI6RqHK+8N0sWJ8WKI6
+	 9K12fBjdFS+9MztAIK5hBEtpOw3gqPW1KS6ICGd4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>,
-	Jiri Kosina <jkosina@suse.com>,
-	Ibrahim Zain <zeroxjacks@gmail.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Jesse Zhang <Jesse.Zhang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 420/502] HID: logitech-hidpp: Check bounds when deleting force-feedback effects
-Date: Thu, 10 Dec 2026 14:39:28 +0100
-Message-ID: <20261210134034.310755424@linuxfoundation.org>
+Subject: [PATCH 6.6 394/502] drm/amdkfd: keep the DMA addresses of a range intact if splitting fails
+Date: Thu, 10 Dec 2026 14:39:02 +0100
+Message-ID: <20261210134033.601808937@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -64,58 +63,105 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Günther Noack <gnoack@google.com>
+From: Jesse Zhang <Jesse.Zhang@amd.com>
 
-commit e606d8329be1e19b7eb3e0c6c72a73cbbb25ae3d upstream.
+[ Upstream commit 63b42ad2fdd371ae4a86658295943d60a86a519b ]
 
-Without this bounds check, this might otherwise overwrite index -1.
+svm_range_split_pages() splits the DMA address array of one GPU after
+the other, and each split replaces the old range's array by a shorter
+one. If a later GPU's array can't be allocated, the old range is left
+with the arrays of the earlier GPUs already shortened, but with its old
+size. Unmapping it then walks past their end.
 
-Triggering this condition requires action both from the USB device and from
-userspace, which reduces the scenarios in which it can be exploited.
+On navi31 with its iGPU, an SVM range accessible by both GPUs, and
+unmapping a page in its middle with allocations failing in turn through
+failslab:
 
-Cc: Lee Jones <lee@kernel.org>
-Signed-off-by: Günther Noack <gnoack@google.com>
-Reviewed-by: Lee Jones <lee@kernel.org>
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
-Signed-off-by: Ibrahim Zain <zeroxjacks@gmail.com>
+  BUG: KASAN: slab-out-of-bounds in svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
+  Read of size 8 at addr ffff88819ac32800 by task kworker/8:1/171
+   svm_range_dma_unmap_dev+0x13f/0x170 [amdgpu]
+   svm_range_dma_unmap+0x119/0x2c0 [amdgpu]
+   svm_range_free+0x312/0x520 [amdgpu]
+   svm_range_handle_list_op+0x326/0x500 [amdgpu]
+   svm_range_deferred_list_work+0x338/0x790 [amdgpu]
+  Allocated by task 2749:
+   svm_range_copy_array.constprop.0+0x55/0x190 [amdgpu]
+   svm_range_split+0x388/0x17b0 [amdgpu]
+   svm_range_unmap_split+0x254/0x370 [amdgpu]
+   svm_range_cpu_invalidate_pagetables+0xb29/0x11d0 [amdgpu]
+  The buggy address is located 0 bytes to the right of
+   allocated 2048-byte region [ffff88819ac32000, ffff88819ac32800)
+
+Split the arrays of all GPUs first and only replace the old ones once
+all succeeded. With that the 2759 unmaps of the same sweep give no
+report.
+
+Fixes: f80fe9d3c114 ("drm/amdkfd: map svm range to GPUs")
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Jesse Zhang <Jesse.Zhang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 3cbd0b498ac18821ec01c08e39050a4d22ea9eeb)
+Cc: stable@vger.kernel.org
+[ sashal: Kept the existing helper call in svm_range_split_pages() because its older signature omits VRAM page counts. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-logitech-hidpp.c | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c | 23 ++++++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hid/hid-logitech-hidpp.c b/drivers/hid/hid-logitech-hidpp.c
-index eb3066cd24d47..4344b68fce6ec 100644
---- a/drivers/hid/hid-logitech-hidpp.c
-+++ b/drivers/hid/hid-logitech-hidpp.c
-@@ -2530,12 +2530,15 @@ static void hidpp_ff_work_handler(struct work_struct *w)
- 		}
- 		break;
- 	case HIDPP_FF_DESTROY_EFFECT:
--		if (wd->effect_id >= 0)
--			/* regular effect destroyed */
--			data->effect_ids[wd->params[0]-1] = -1;
--		else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
--			/* autocenter spring destoyed */
--			data->slot_autocenter = 0;
-+		slot = wd->params[0];
-+		if (slot > 0 && slot <= data->num_effects) {
-+			if (wd->effect_id >= 0)
-+				/* regular effect destroyed */
-+				data->effect_ids[slot-1] = -1;
-+			else if (wd->effect_id >= HIDPP_FF_EFFECTID_AUTOCENTER)
-+				/* autocenter spring destoyed */
-+				data->slot_autocenter = 0;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index 65e9ec053d3a2..cd248f6e29c63 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -943,7 +943,7 @@ svm_range_split_array(void *ppnew, void *ppold, size_t size,
+ 		kvfree(new);
+ 		return -ENOMEM;
+ 	}
+-	kvfree(pold);
++	/* The caller frees pold once all arrays of the range are split */
+ 	*(void **)ppold = old;
+ 	*(void **)ppnew = new;
+ 
+@@ -954,15 +954,32 @@ static int
+ svm_range_split_pages(struct svm_range *new, struct svm_range *old,
+ 		      uint64_t start, uint64_t last)
+ {
++	dma_addr_t *old_dma[MAX_GPU_INSTANCE];
+ 	uint64_t npages = last - start + 1;
+ 	int i, r;
+ 
++	/*
++	 * Split the arrays of all GPUs before replacing any of them, the old
++	 * range must stay intact if one fails.
++	 */
+ 	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
+-		r = svm_range_split_array(&new->dma_addr[i], &old->dma_addr[i],
++		old_dma[i] = old->dma_addr[i];
++		r = svm_range_split_array(&new->dma_addr[i], &old_dma[i],
+ 					  sizeof(*old->dma_addr[i]), old->start,
+ 					  npages, new->start, new->npages);
+-		if (r)
++		if (r) {
++			/* new->dma_addr[] goes with the new range */
++			while (i--)
++				if (old_dma[i] != old->dma_addr[i])
++					kvfree(old_dma[i]);
+ 			return r;
 +		}
- 		break;
- 	case HIDPP_FF_SET_GLOBAL_GAINS:
- 		data->gain = (wd->params[0] << 8) + wd->params[1];
++	}
++	for (i = 0; i < MAX_GPU_INSTANCE; i++) {
++		if (old_dma[i] == old->dma_addr[i])
++			continue;
++		kvfree(old->dma_addr[i]);
++		old->dma_addr[i] = old_dma[i];
+ 	}
+ 
+ 	return 0;
 -- 
 2.53.0
 
