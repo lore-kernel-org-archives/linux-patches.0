@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917783;
-	b=nLo0URw49Aplw2mbGOV53XkFI77nfa5Es2LCv0cu1uI4pTcsaXx9AkhTgcO1mrvt0SHf
-	 0EXoD/2PeM4QTg5thBilvARmed3MbsqsYqMq2mYtyfbbpfbN0U5QwNu6gB51HrzrAmFMP
-	 OuT370Isc164E2xRRCW4pZcWXpiuHc2WqM1whyHYV228JNY5dfizMK1wBEIFlGKWvzZom
-	 xxvyEPeJweGUsfYbtMEz2h9Hu0mZIFTt8zsD57oRmaZg4du6CK1FGtfBWbNnquql5d9ke
-	 tMnj/q+xR/YYiY777KBl1O827cmLxamsThMPZoi7C4cljC/XyV8CnFs9Uzbw8gYqPfg==
+	t=1796917786;
+	b=Jj16ATPWA4CrpRY0G25170GTpCXPP9Fq7wKKM7Yy4DOU/n/ROU5WehuPbpVfEEFT/4To
+	 O1DQAqokch/MeTCIVDxMvf3O3JZTMrW9SKfFa9tTzMrdp+HUDB5eQFoAP7RB88RK0pE1v
+	 YIXOX3ugXXsbQULHhhYCJ109ym+bFOeNLQbPuxfrZqA0rC4rWZuCXBGa85P5kDytA0APW
+	 ftXXsm6o03F4T+0DoKQL/kPSrvCkcfXFfENMjnDEqClkjMqcJiXdSGKL8xmdfcKlLj7r0
+	 TLLe3lCGxAqO2vcTUukD48VW+35sKD6qKm9FC7IHtxktnDw9PQafGJUQl6LPtBrITWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=P1zQ/ea7EPstCpUa2Q7llrVpmdSQ+31afY8p6uVoatM=;
-	b=foPJl0EGGElIu1GMRgHe7MAaxWkv3J3WBL7fq17yVzx6w0TMGnJnCxYvZfORkxwr/jXM
-	 nnhTMIzOXaEE1tVNmwSdKk7iSSiwjye2g7t2fCV56QDxloiSGmKqMw+6fmxkKO/OGFr4P
-	 01Oqs66yk9bz1D0NkD0ENiSt9LoMJsXscI+p600mjtPL3/WgIDHxMt66T9MGaxKnWi4DK
-	 dYw0Sl5pyxGrGNl/D8CfElkfm2E1KmLraJ08rMWltE7SgzYOJOky1gqtPmjnvaTlUec8o
-	 1R2/T/O/c/Ak+wOpq5hCwAtOLxZQB1wXRomn1GcbUuPLRL4k0GHqGHLKG31DIBWo3Og==
+	bh=Yfyi59Hf88hamm37RPud87tRjuatEh4l/bFeRRDSKlE=;
+	b=dCIZut5gt2CfJZeBNPKAyVHH5J7zv1GGfykaZShhhR7PtSzvLCA4/w6wafMRE0CZh25j
+	 iZr/PJNkoqVTx3K3cSy+Eg0oNfj0xqrLUEvPKvtb+fZCzMcApjL9fWg/DwUFoQDhnyw/e
+	 t1Y0C9eaamvlU4zhSkhqSmA8gPOGgg0rYeT2Omk8/VPZF5wiFhcLchHknxa4IvdMd8b+r
+	 /1hD3ScKS39sA0C5Sn7EMfUmHcTbAEhMLB8/2SeuyN2JIAWKmTHV0Tf0Rn4b9uvFdabaT
+	 7bxixgrw66agYY6dBZ8NzjXB1F9mVwsguBroYL7bQrkQWJSaQHK0tJKrY2uVqZx5IjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvPTkngB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Juek/Iqr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543D4606A327;
-	Thu, 10 Dec 2026 15:49:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E12606A31A;
+	Thu, 10 Dec 2026 15:49:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IvPTkngB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A76161F00936;
-	Thu, 10 Dec 2026 15:49:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Juek/Iqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 741241F00936;
+	Thu, 10 Dec 2026 15:49:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917783;
-	bh=P1zQ/ea7EPstCpUa2Q7llrVpmdSQ+31afY8p6uVoatM=;
+	s=korg; t=1796917786;
+	bh=Yfyi59Hf88hamm37RPud87tRjuatEh4l/bFeRRDSKlE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IvPTkngBaQ2IOx5qDT88NTT5lNXE03dcIRUMQbLpnZpDmWskO7rWkz02/v+Se5LSk
-	 tRinlSCPdcXZmYW6mCkuiTVmD8OzTju4MusppuyYnRkIjnybhGDP6YdMtCnwD+6B1f
-	 gW7fVdGiZ9ew4e7LmMIMjEfu41A8ZvAmkLdS3ZpY=
+	b=Juek/IqrdaXjsGLYO3Lx79XkvpBnHAIAisAElj2yJGHSKbCS2UUywCUsLr/pjUePP
+	 kBfvLw3bx0mOBLNtT9HieD8HCfsvwgZS7xaImhL1HxUzqKyHIyIfdiFSR+qBYIDOhE
+	 d+K0NXb08gNjB5xO/n88EdneECE497OOV4iNDCjs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ambica Pramod <ambica.pramod@intel.com>,
 	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
 	Mika Kahola <mika.kahola@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 350/443] drm/i915/psr: Re-arm PSR after flush
-Date: Thu, 10 Dec 2026 14:39:13 +0100
-Message-ID: <20261210134029.399157076@linuxfoundation.org>
+Subject: [PATCH 6.1 351/443] drm/i915/psr: Clear CFF state on flip flush
+Date: Thu, 10 Dec 2026 14:39:14 +0100
+Message-ID: <20261210134029.426297459@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -73,76 +72,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Jouni Högander <jouni.hogander@intel.com>
 
-[ Upstream commit 4247f4e2c10eac8c17fc23c2db0e14911b1ba5ff ]
+[ Upstream commit 9bf9ced37e60a6c947a481385cd9ed919f14cf36 ]
 
 An ORIGIN_FLIP flush can clear the last busy frontbuffer bits without
-queuing the work that re-arms PSR.
+running _psr_flush_handle(), leaving the CFF state flag set.
 
-Queue the re-arm work after each flush when PSR is inactive and no
-frontbuffers are busy.
+Clear CFF state when no frontbuffer bits remain busy, and queue PSR
+work only when inactive and not paused.
 
-Move also pipe_frontbuffer_bits ==0 check to done right after pipe
-frontbuffer bits are figured out. Anyways nothing is currently done after
-in intel_psr_flush if the bits are 0.
-
-v2: Do not re-activate PSR on other pipe frontbuffer bits.
-
-Fixes: ef39826c12b4 ("drm/i915/display: Fix glitches when moving cursor with PSR2 selective fetch enabled")
-Cc: <stable@vger.kernel.org> # v5.16+
-Tested-by: Ambica Pramod <ambica.pramod@intel.com>
+Fixes: 805f04d42a6b ("drm/i915/display/psr: Use continuos full frame to handle frontbuffer invalidations")
+Cc: <stable@vger.kernel.org> # v5.19+
 Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
 Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-3-jouni.hogander@intel.com
-(cherry picked from commit 731ed8af13bdead02924b39a8c01d5f60d6a2e68)
+Link: https://patch.msgid.link/20261102100051.272137-4-jouni.hogander@intel.com
+(cherry picked from commit 233e3453eb705c0434f6f8467f211f0250c5832b)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-[ sashal: Kept cursor flushes on the DC3CO path only when selective fetch is disabled. ]
+[ sashal: Adjusted the context around the CFF flag clear to match the two register writes in _psr_flush_handle(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_psr.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/i915/display/intel_psr.c | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
 diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 6839b8fd61aef..0e8d844bf39c3 100644
+index 0e8d844bf39c3..9c45925f3af3e 100644
 --- a/drivers/gpu/drm/i915/display/intel_psr.c
 +++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -2401,9 +2401,6 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
- 		}
- 	} else {
- 		psr_force_hw_tracking_exit(intel_dp);
--
--		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
--			schedule_work(&intel_dp->psr.work);
- 	}
- }
+@@ -2390,7 +2390,6 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
+ 				intel_de_write(dev_priv, PSR2_MAN_TRK_CTL(intel_dp->psr.transcoder),
+ 					       val);
+ 				intel_de_write(dev_priv, CURSURFLIVE(intel_dp->psr.pipe), 0);
+-				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
+ 			}
+ 		} else {
+ 			/*
+@@ -2440,13 +2439,8 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
  
-@@ -2437,6 +2434,10 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
- 
- 		pipe_frontbuffer_bits &=
- 			INTEL_FRONTBUFFER_ALL_MASK(intel_dp->psr.pipe);
-+
-+		if (pipe_frontbuffer_bits == 0)
-+			goto unlock;
-+
  		intel_dp->psr.busy_frontbuffer_bits &= ~pipe_frontbuffer_bits;
  
- 		/*
-@@ -2451,14 +2452,15 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
- 		    (origin == ORIGIN_CURSOR_UPDATE &&
- 		     !intel_dp->psr.psr2_sel_fetch_enabled)) {
- 			tgl_dc3co_flush_locked(intel_dp, frontbuffer_bits, origin);
+-		/*
+-		 * If the PSR is paused by an explicit intel_psr_paused() call,
+-		 * we have to ensure that the PSR is not activated until
+-		 * intel_psr_resume() is called.
+-		 */
+ 		if (intel_dp->psr.paused)
 -			goto unlock;
 +			goto rearm;
- 		}
  
--		if (pipe_frontbuffer_bits == 0)
--			goto unlock;
--
- 		/* By definition flush = invalidate + flush */
+ 		if (origin == ORIGIN_FLIP ||
+ 		    (origin == ORIGIN_CURSOR_UPDATE &&
+@@ -2459,8 +2453,20 @@ void intel_psr_flush(struct drm_i915_private *dev_priv,
  		_psr_flush_handle(intel_dp);
+ 
+ rearm:
+-		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
+-			schedule_work(&intel_dp->psr.work);
++		if (!intel_dp->psr.busy_frontbuffer_bits) {
++			if (intel_dp->psr.psr2_sel_fetch_cff_enabled)
++				intel_dp->psr.psr2_sel_fetch_cff_enabled = false;
 +
-+rearm:
-+		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
-+			schedule_work(&intel_dp->psr.work);
++			/*
++			 * If the PSR is paused by an explicit
++			 * intel_psr_pause() call, we have to ensure that the
++			 * PSR is not activated until intel_psr_resume() is
++			 * called.
++			 */
++			if (!intel_dp->psr.active && !intel_dp->psr.paused)
++				schedule_work(&intel_dp->psr.work);
++		}
++
  unlock:
  		mutex_unlock(&intel_dp->psr.lock);
  	}
