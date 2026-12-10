@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914697;
-	b=amNCavcgyjeIp0/m7iBDAOSdxYMIQ16WAjQu+42tLb/g7Kn9KOJb+e/SAT9faFJ3MO1m
-	 kwfiZxq/uJBfkvZ4qFF8PFly8bIGrpChcfI8pn3mPpYMwE8DQah3NoZrP2CVZWQC0FFWr
-	 CxjyReHW3Xa3MycprZdTl+BUhG6k4Pv2DIuZ87/xvxsAWLiWzu/vwzL3hXCb1nHh0Tw6P
-	 N9pelkbk1cBJ8xIXFwl607/WaqKwNoTgjqvbxV+Vbh2JQR8jRHwK2q0PuJ1DRiE174MTM
-	 l9r1/z2knmNDF31bn5hL9UhiuBLXrx7i4YF73GdVcEYWn5JxFj7g71VfAqbf8EETkgg==
+	t=1796914700;
+	b=ykdMIiLC0e4zVp7kUWcectLVolfvuBY5dRrtOcoXYydx3Xv4T299s6fJ6LwKm0zfWa1M
+	 GnNKbF5PjOIkcHYVSLmffPqiW89/1ZTQ6ZqhA8ahKUtHHXnW3LsNGwtKI5P9Qwzauee2f
+	 LbHrOf5TgZp/CVsExeNfT6EqtHcEWbOFB7l5Srjtax1w8GSqtGzMTHRjk2/AwnZZNOpWd
+	 XjqY2n5og3kGostHPiEXtcGQr299LZZ9IuHcln1VIm38SRzKoo9SuxpWR0VFb2dh2CMw+
+	 Og98RTmdfD15gNKfSccJ/Odj/lQN8FfG6Uij7dKzNnHJDqLCbbWAjpXtEKFXAJptd3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914700;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HMidkQ7EC4cPRRSY4Ud4lpuMUOv1HVD7cgknnQD/pd4=;
-	b=KqsJD9WMQmJzrMq+B75mVDfn7i3251FwJJ5aB792wn6VTlvn2wud8Flbr4TmvqhuTNSC
-	 pqTHixSrBliRgAu5cr6G4bLVQtX/3sgNt7oKeSnLRWXWigWD5Ok48q6q+7m9WUADW9zdc
-	 D23gBp071I3jnDAn/swuIMTj5UPl+3fcyjdA2MU1XM16baWTXseGVp7eytk8k6klxTuMx
-	 ZHrucbWP5a/HHTTm56TClAm3YBWQvy03V1yzaUfOUHGhKEEF351GCgrlWKaqw8ktF9E3T
-	 oJVk4gIouqWop0RI2nb/wl0lf6KWUDfusNatYEi9PjtOPIOBBvvvM5j6g36+snJBh2A==
+	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
+	b=wWsygVCPXcgtMhDJuSxtrQjZDNm8rIEWtQ52gK6KSYU1Pm0oZYRruPj7GOtsmeUyuNpK
+	 w5qcue/rS9OlPZJW5cNw6dKj4FIOOYAzk0wIbxxoeuqahjFHoRtPVf9/eYIyFbxO33fHx
+	 KQqys4KP7NHkDOTH/p5PHIgHFlCgA0rU+TswWPQkI3kQkpViXQEhcqDHvJwRkn9CT0RfN
+	 bPYl9FsjvJlVlcvofqTUuW3fXMLzqInx+9K7bV1fUB3JG+Ub0dmwdwhqf6ZVFBP+T1cBT
+	 KfQuo6iLNcJhq43CHyfgllSw0DpWCmSuDmWYW6A38C3rmAIaCtNxf9LW0SB+l+3qT5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q2t4kgYT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3754D606A6B9;
-	Thu, 10 Dec 2026 14:58:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12291606A329;
+	Thu, 10 Dec 2026 14:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q2t4kgYT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BF21F00A12;
-	Thu, 10 Dec 2026 14:58:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B65A1F00A11;
+	Thu, 10 Dec 2026 14:58:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914696;
-	bh=HMidkQ7EC4cPRRSY4Ud4lpuMUOv1HVD7cgknnQD/pd4=;
+	s=korg; t=1796914699;
+	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q2t4kgYTBe3TQ1w4OCvwgCoukz76td/B4eA6YbeJ6yTdMUggCHSbFt5GGegDWSKf1
-	 gzm+WrtEu1dxO4fjATA4YyMnSJumgmxv3+rt1Xb0PD8a+l2pL9o2cqgh7cJkNb6zlQ
-	 FJl5c8kS8D7FczY3d0iapKLvlHMz+GWyEcy2wcC4=
+	b=XzYorbv3LEmU7PrnYaeqp0RSwVsE3uJ/guZVzWzTP/Gg8mfGsMgUGGd5brM7Z4ZhB
+	 qYvTVbYCPfud3VJb/RCqWqrx1mk++FtX980P8YzL0fMdhN2B1EOvwa4jA19iZjy/tO
+	 0WDd5gQwra8V1WuSYsVCpCbXYfyPK5wEcWpSak1w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xingyuan Mo <hdthky0@gmail.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Long Zhao <longzhao@ambarella.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 361/592] netfilter: nft_set_rbtree: check catchall_sync return before queue_done
-Date: Thu, 10 Dec 2026 14:37:12 +0100
-Message-ID: <20261210134041.516645827@linuxfoundation.org>
+Subject: [PATCH 6.12 362/592] gpio: regmap: free the irqchip if adding the irq domain fails
+Date: Thu, 10 Dec 2026 14:37:13 +0100
+Message-ID: <20261210134041.539979395@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,40 +70,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xingyuan Mo <hdthky0@gmail.com>
+From: Long Zhao <longzhao@ambarella.com>
 
-[ Upstream commit 1cec19d70bc282a8e7f7c42697d44046f60dc506 ]
+[ Upstream commit 80415a6ff295b03dab98ef55598c72be66945d82 ]
 
-nft_rbtree_gc_queue() passes the result of nft_trans_gc_catchall_sync()
-straight to nft_trans_gc_queue_sync_done(). When the catchall path flushes
-a full GC batch and nft_trans_gc_alloc() fails, catchall_sync returns
-NULL and queue_sync_done dereferences trans->net (NULL+0x10). Guard the
-call like the pipapo GC path already does.
+gpio_regmap_register() creates a regmap irqchip and then calls
+gpiochip_irqchip_add_domain(). If that call fails, the error path
+only removes the gpiochip, so the irqchip and its domain leak.
 
-Fixes: 7d259f021aaa ("netfilter: nft_set_rbtree: prefer sync gc to async worker")
-Assisted-by: opencode:deepseek-v4
-Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Placed the guard in nft_rbtree_gc() instead of nft_rbtree_gc_queue() because nft_rbtree_gc() handles batch finalization. ]
+Free the irqchip there when this function allocated it. An external
+irq domain is not affected: irq_chip_data stays NULL and the caller
+owns that domain.
+
+Fixes: 553b75d4bfe9 ("gpio: regmap: Allow to allocate regmap-irq device")
+Cc: Michael Walle <mwalle@kernel.org>
+Signed-off-by: Long Zhao <longzhao@ambarella.com>
+Reviewed-by: Michael Walle <mwalle@kernel.org>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261103-gpio-regmap-irqchip-leak-v1-1-d038a20840f7@ambarella.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Placed the unchanged upstream block immediately before err_free_bitmap because there is only one bitmap cleanup label. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nft_set_rbtree.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpio/gpio-regmap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
-index 48ad51a448e7b..fc7b4d78cbd0c 100644
---- a/net/netfilter/nft_set_rbtree.c
-+++ b/net/netfilter/nft_set_rbtree.c
-@@ -708,7 +708,8 @@ static void nft_rbtree_gc(struct nft_set *set)
+diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
+index 0eee7fca39df8..2801bcf91fb97 100644
+--- a/drivers/gpio/gpio-regmap.c
++++ b/drivers/gpio/gpio-regmap.c
+@@ -327,6 +327,11 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
  
- 	if (gc) {
- 		gc = nft_trans_gc_catchall_sync(gc);
--		nft_trans_gc_queue_sync_done(gc);
-+		if (gc)
-+			nft_trans_gc_queue_sync_done(gc);
- 		priv->last_gc = jiffies;
- 	}
- }
+ err_remove_gpiochip:
+ 	gpiochip_remove(chip);
++
++#ifdef CONFIG_REGMAP_IRQ
++	if (gpio->irq_chip_data)
++		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
++#endif
+ err_free_bitmap:
+ 	bitmap_free(gpio->fixed_direction_output);
+ err_free_gpio:
 -- 
 2.53.0
 
