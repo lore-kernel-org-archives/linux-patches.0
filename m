@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910330;
-	b=XLhWEu7zK/23nqmnWdUOFO5RJ0YPy2GReBQ77A3ur7AwMld+QnziFRzASEcdUd/3F9kg
-	 inPnnJPKzm89B13/XR1daq3BqEt837N6Zdwjg0cDzCnOzSN9V3HFIVTzqe372wFr2yQyK
-	 BaFUby26uxKaceVNKKotOpr3T5M+wNoNtlKIHtmNBCbdP8MBMQERs1HedSDVC6qeM9eYL
-	 mXKawVr6V35gR9G2XheMrfG4McNB4jHg6jPIjI8HrcIaBq8BxENj9tsPk45f8pKhkeXPf
-	 ce7dSuqDizV4bl6cX8DVe18UIrs/Whb+z8wJ/eLrjRj4kv9Ks0Xd6yAPxQ3gUITLHUg==
+	t=1796910333;
+	b=5Sdt9ACazZb6QFowoW6ad08XCg2VSnb0MHHPwzN+sTGZe7beuYhpnjJQ+A+NrFIkyVST
+	 RqRucE6aKBuGVmhr6u4Fv0WYTAEACfPFslyosWFArbkva2/AsMwtcfpoHE1E2EkRsJ2bE
+	 3PMzwkpQLsQVYCitHjIrQSSzOAEUrLgYgfO5DyxMfygTiP1k9AR/ZKqA8Tnl/VqgTmh1n
+	 AaCfbAoAjyHh80aP8ZRIj1bGHERmVziekdk5JMmGaE+sr721GWudTD/4ywGPRSSly0Pt1
+	 PwYAdKtRdtQf/nk0woF6U8LqYo2TGsPoyeVAq1ANvjH5ivHWXRxm9Bs4lf6BRz57TqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZzwUSwdqAlFNG/77QIS8o2whd3L5D40/2K9zeVmbI0o=;
-	b=xSPGMX+ooROXzDkgDdYo57BGIfHHVIFMeAoozCbeJIooA575QGzNi6pFNmPjOZ+ZbGYK
-	 WMIje+FE5zzBZoz+JXgQSjjRmGLWjnGVc+SBwXrtIwPvJa2SCzbqn3UQ2pQhnK3FW+EYo
-	 f2JOZuhMq3eJfp6An+cJr3wzAfqvwhJETaig4BLU0zsMaL2613YWNYzs1WTPm9l41Lu+w
-	 7AKqMU/yQ1R4/p0NH7JxoyoX1cnIT/EipXusqAx0GQ9Q/XX/jDqZUSJlNL0HqbVN1rBgw
-	 M37Q4ZZNVCZNAF5QttSTwT1d80aFJduG20Vl2xMlCyRF6gkvjyUlr9RN9ENG4G9znNA==
+	bh=z6s+L1AHVO2zWwtmG0Y5FmuwDo3F7Xnuu0MpGbgcmoc=;
+	b=pJsnB07ldPXA7xgAbl3nyADbgDaihDikVcoWeB3VnN+KhGhrqs1ycrchOPQi1v2+azRk
+	 JdjzR8vn60uEJU1SBhO5SAXGWFe4e3vNoOzIvHlKpIoj6wOLycHSlAAc5q6WCn8QbZNKd
+	 haiyJtPVhnzj/GLa4FNpgBERFdvNEJgE/WJIgBP/ZQKgV7Roi89CsufR7OrMRLIoKScev
+	 QWoShckhy4FJPyHpEV94sCAd9L3XlWx6b4kI438GmAXFlzx9wsvMPSNn5TDSnLHHzWaoB
+	 XPj93DotNHIt7i4mY3cJ955G3dfayzHNBhafydwpvj8qKzY3lMORjyAxujCfFVdxzGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y0KEGZss;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=keiMcon+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9264606A327;
-	Thu, 10 Dec 2026 13:45:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB1C606A31A;
+	Thu, 10 Dec 2026 13:45:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y0KEGZss
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E421F0092B;
-	Thu, 10 Dec 2026 13:45:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=keiMcon+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 740731F0092B;
+	Thu, 10 Dec 2026 13:45:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910330;
-	bh=ZzwUSwdqAlFNG/77QIS8o2whd3L5D40/2K9zeVmbI0o=;
+	s=korg; t=1796910333;
+	bh=z6s+L1AHVO2zWwtmG0Y5FmuwDo3F7Xnuu0MpGbgcmoc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y0KEGZssL5Y5AcnKO0jJrjmrjvliKNnx70DVOl4kHq4bRhi7vTD1EQGjtiSw72nAK
-	 ceH1hy++os1o1sc6+8KptgbmMl4YzqGKiPZFnRsIYBNuD2XLmIc+k7xfHyOO5cuNWN
-	 O2SxoiP0RpwzL+gBfwGIB68DmT5Fyv7+IOjoONso=
+	b=keiMcon+BIYc8Kh08CJu/2mx0f7RJYQWuD8po6jeuaHHKb4WgBmkaV/Z6iVvijDHi
+	 PO1ZhCnDk64OVn2+MFzAdDuFElwSQT5KXfy3cC5LyKWyKf2lqj2VrDJLzZ0htsegSa
+	 Osx9jpvFaiCux5HqrTUN9BCEkKjuMZBV2C4Q8hlc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 072/509] net: add __sk_net_refcnt_upgrade() with a GFP mask
-Date: Thu, 10 Dec 2026 14:33:39 +0100
-Message-ID: <20261210134025.254709489@linuxfoundation.org>
+	Andrea Parri <parri.andrea@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 7.3 036/509] io_uring/cancel: arm local work wakeups only for submitter
+Date: Thu, 10 Dec 2026 14:33:03 +0100
+Message-ID: <20261210134024.231062437@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,71 +67,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-commit fc9aa6e5c0fa57edd281f9e892e300d5c25c5b28 upstream.
+Commit 709d9af776febf3a0773727939742460a55e14e2 upstream.
 
-sk_net_refcnt_upgrade() gives a kernel socket a reference on its network
-namespace, with a netns tracker allocated with GFP_KERNEL. The next
-commit needs to do that for a socket created in atomic context: the
-child of a kernel MPTCP listener, created when an MP_JOIN request is
-accepted.
+io_uring_try_cancel_requests() arms cq_wait_nr on every DEFER_TASKRUN
+ring it visits, so that io_req_local_work_add() wakes the caller.  The
+wakeup goes to submitter_task, which need not be the caller.  A
+cancelling task can visit a ring whose local work belongs to another
+task, and ring release and io_ring_exit_work() call in as well.
 
-Add __sk_net_refcnt_upgrade(), taking the GFP mask to use, and make
-sk_net_refcnt_upgrade() call it with GFP_KERNEL: no functional change
-for the existing callers.
+A cancelling task can also visit a ring that is still disabled, where
+submitter_task is NULL.  A later ZCRX event then passes it to
+wake_up_state():
 
-The 'Fixes' tag here below is the same as the one from the next commit:
-this patch is needed to fix the issue introduced by this commit ID.
+  BUG: kernel NULL pointer dereference, address: 00000000000008e4
+  RIP: 0010:_raw_spin_lock_irqsave+0x1b/0x50
+  Call Trace:
+   try_to_wake_up+0x51/0x790
+   io_req_local_work_add+0xbb/0x1b0
+   zcrx_send_notif+0xf9/0x120
 
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
+On an enabled ring, the same arm can replace the submitter's cq_wait_nr
+batch threshold and cause an early wakeup.  If the submitter is not
+waiting on the ring, a later local work add can still find the count
+armed and wake the submitter from an unrelated interruptible sleep.
+
+Arm cq_wait_nr only when the caller is allowed to run the ring's local
+work.  The submitter-only rearm before cancellation sleeps already uses
+the same ownership check.
+
+ZCRX could skip disabled rings, as msg_ring does, but that leaves the
+wrong arm on enabled rings.  Work that ZCRX queues on a disabled ring
+waits there until the ring is enabled, or until io_ring_exit_work()
+drains it.
+
+ZCRX events are the only local work a disabled ring can receive, so the
+NULL pointer dereference needs commit 0719e10d826a ("io_uring/zcrx:
+notify user when out of buffers").  Older kernels only see the early
+wakeups.
+
+Tested in a 2-vCPU x86-64 KVM guest with a reproducer that execs with
+an io_uring request pending while ZCRX copy events target a disabled
+DEFER_TASKRUN ring.  v7.4-rc5 hit the NULL pointer dereference above.
+With this patch, 1000 runs completed.
+
+The bug was found with the help of an LLM, which was also used to write
+the fix, the changelog and the tests.
+
+Fixes: 360cd42c4e95 ("io_uring: optimise io_req_local_work_add")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-7-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Link: https://patch.msgid.link/20261204184949.185716-1-parri.andrea@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/sock.h |    1 +
- net/core/sock.c    |    9 +++++++--
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ io_uring/cancel.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/include/net/sock.h
-+++ b/include/net/sock.h
-@@ -1839,6 +1839,7 @@ static inline bool sock_allow_reclassifi
- struct sock *sk_alloc(struct net *net, int family, gfp_t priority,
- 		      struct proto *prot, int kern);
- void sk_free(struct sock *sk);
-+void __sk_net_refcnt_upgrade(struct sock *sk, gfp_t gfp);
- void sk_net_refcnt_upgrade(struct sock *sk);
- void sk_destruct(struct sock *sk);
- struct sock *sk_clone(const struct sock *sk, const gfp_t priority, bool lock);
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -2392,7 +2392,7 @@ static void __sk_destruct(struct rcu_hea
- 	sk_prot_free(sk->sk_prot_creator, sk);
- }
+--- a/io_uring/cancel.c
++++ b/io_uring/cancel.c
+@@ -543,7 +543,8 @@ __cold bool io_uring_try_cancel_requests
+ 	bool ret = false;
  
--void sk_net_refcnt_upgrade(struct sock *sk)
-+void __sk_net_refcnt_upgrade(struct sock *sk, gfp_t gfp)
- {
- 	struct net *net = sock_net(sk);
- 
-@@ -2400,9 +2400,14 @@ void sk_net_refcnt_upgrade(struct sock *
- 	__netns_tracker_free(net, &sk->ns_tracker, false);
- 	net_passive_dec(net);
- 	sk->sk_net_refcnt = 1;
--	get_net_track(net, &sk->ns_tracker, GFP_KERNEL);
-+	get_net_track(net, &sk->ns_tracker, gfp);
- 	sock_inuse_add(net, 1);
- }
-+
-+void sk_net_refcnt_upgrade(struct sock *sk)
-+{
-+	__sk_net_refcnt_upgrade(sk, GFP_KERNEL);
-+}
- EXPORT_SYMBOL_GPL(sk_net_refcnt_upgrade);
- 
- void sk_destruct(struct sock *sk)
+ 	/* set it so io_req_local_work_add() would wake us up */
+-	if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
++	if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
++	    io_allowed_defer_tw_run(ctx)) {
+ 		atomic_set(&ctx->cq_wait_nr, 1);
+ 		smp_mb();
+ 	}
 
 
