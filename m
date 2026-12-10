@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917853;
-	b=onKwqJQ+nqM4LXiNAjMr9kIFLgVYMYABeV/l1Zx5nynQdcbsHkInR/DmM9u2iDBNszSs
-	 y9sILUOxRP4lY1v91Kr5/KHkHrWn++CSExhNo80gHon/OK+uu3o4YLJdPSKOv6+8MNITH
-	 QSECsrTcZbaRPg8TvweawNCOWXhxDw4lEu1bXr8FcEEYTLw/QHZRaC+Tah1JbqB00Ztta
-	 Xzj/JVQBe5XCuHRaaZdRejFG+RrCF+QhDhMEmsBblpGJUrUUoI9NiW6vFCOlD0uEYdOUh
-	 K7jYbxjeLkMu2vka14sa+hRy50Ds6V7PkzDvrUHLmDa5Hzj4r+V71az3yvW6kzeKWkQ==
+	t=1796917855;
+	b=ArRpvIxm1mMBiMkc/thbR2yDXCivrdE5vBCPh7NliwBlocp9Obdo+33RhGIZ0Cd2XQGb
+	 TpIyG+oM9iSmVk9uzz/ode/7G63fhowxJZgbhS3wYadJA/3blieNOnZsRNWduTTwnVzYo
+	 4C9xWWmNUVtXy2/NgT/fFzyAkvPHHPm5vIp5d6pZ4ADvJsb+pFjzEH1ko5F+uPy1LcaEi
+	 PO1rtEKND7dzaW+VGOx10grj6KfZ/kary16riVDb3GzGfr0HqerpKjFZVSpJ5nrtTxtTT
+	 yUTyUfnlgRd33jR0eMc5bOZBVKCwyTBgFrnxhOIsT5odfmRhX/nh7WQTI5OYcjXUmSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gu4Druo03PJ8I6bgjIlYuRTRIUs5pMkj7qL38j+N8gw=;
-	b=HYAAKhd+QlPgMcwzygelVQgEVSPDjabLMizWxkLtbMXK1+GSVGvSLKmcxl0eE6sTx2HH
-	 7XeNlfuHPuWabIgDVihwCnJSCRUUL5HUW/w6qh7JybavJ9HpJD1MIJZaYWy+n3MVBB3W9
-	 yHzV+g3282SnL1nDHAapRS3NfQg7w7+dACSigpZ/r4skvIzZteB/UxcvpyCBUPqIRMCNe
-	 0NEcjXp8Jex8rLNWF/wBuIUvhNQ9TKtuXXUKaln7G0Up1peGkeNeb5uO5LOI/DVYWdV7F
-	 a4qlNGljlL6wxKZZHp4hnEi8i9Y5FewbTFKOwIPmuZSSJmngbLH8QIK/28r1KilnHjg==
+	bh=t4DEwhOuUHSbBuja8EUFnAYJr6Rdcgs3rpvwqXC+yP0=;
+	b=eiWZ4oSOaXgrixoPek/4fP0msaUo3qY6HszMt15lU/ghCo+/gWR/bpLJL8Q6XekjwbB+
+	 SpIdIxtbm3AqGdKkHLgPCleRI2cgwed+VavlnKGpZMhWv6P1W6gx09m8o15Q2qPoqwcIt
+	 z/fWziw9tFldtyyFXTM4SxD0pg6zWpYuzFmv50K/9UnKADMqim3VlrlZhEiDzo1T4tat9
+	 zMHmikSC8w+L7NOke2dt0sHxV8oduCE7/01xXvwHirRKwGjBKa2pG+UB/eBjlaJqGwQvR
+	 UjhnRAE/aPSBKlk65QTKI8Ff36QkQDJgS/8KFTY6Hj6ekebFPtynyCoMCE5IjMuFilg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Leyfw1G0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sA8eWV8o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113CE606A31A;
-	Thu, 10 Dec 2026 15:50:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1729606A325;
+	Thu, 10 Dec 2026 15:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Leyfw1G0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 647701F00936;
-	Thu, 10 Dec 2026 15:50:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sA8eWV8o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302B61F00936;
+	Thu, 10 Dec 2026 15:50:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917852;
-	bh=Gu4Druo03PJ8I6bgjIlYuRTRIUs5pMkj7qL38j+N8gw=;
+	s=korg; t=1796917855;
+	bh=t4DEwhOuUHSbBuja8EUFnAYJr6Rdcgs3rpvwqXC+yP0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Leyfw1G0wOTMpl7ehi8vUwIpzApmKOE0OL0o5ZWsejWUW+md0KxTX2ntpq6JWWybf
-	 ONypnzQV3IwfCXj8IzHjHC7Ejhu9oJYm/34Z0cneh1qp2ZjGZPn07vkOCHZlbk0Dpv
-	 Bj3MvyHs1Qv1vFPh1PkT/bIA9jiC5GCJgDw6kv5c=
+	b=sA8eWV8ocg3Dx0cpvLRo/v3GgaW5WoMVHBho0bPKDWnOHgY6rj++mAflPCLWL82Si
+	 QHcaNNIdCpt2kmPFhTl65acjoas89DirYnEmDWOoiu3qWiHB3hNQrMbgjwy54wXaEt
+	 NrhwtvkFPVNllcVUM++0bFLdz5p7l3oQw3O152x0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <andrey.misyrov@gmail.com>,
+	Zhao Li <enderaoelyther@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 377/443] Input: elan_i2c - release firmware on the too-small error path
-Date: Thu, 10 Dec 2026 14:39:40 +0100
-Message-ID: <20261210134030.114208007@linuxfoundation.org>
+Subject: [PATCH 6.1 378/443] wifi: mac80211: fix use-after-free when MLO link setup is rolled back
+Date: Thu, 10 Dec 2026 14:39:41 +0100
+Message-ID: <20261210134030.139818785@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,53 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <andrey.misyrov@gmail.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-The 6.1.y backport of upstream 76b0d0baa9ae, commit 331d49b4e1c9
-("Input: elan_i2c - validate firmware size before use"), returns
--EBADF when the firmware file is too small. Upstream that is fine: fw
-is declared with __free(firmware), so it is released on every exit.
-On 6.1.y fw is a plain pointer, released only at out_release_fw, so
-each write to update_fw with a too-small firmware file leaks the
-struct firmware and its data buffer:
+commit a155ef2ef79531c139244289c5b8f15c05d16a0e upstream.
 
-  __kmem_cache_alloc_node+0x367/0x5e0
-  kmalloc_trace+0x36/0xa0
-  _request_firmware+0x2ad/0xa90
-  request_firmware+0x41/0x70
-  elan_sysfs_update_fw.cold+0x35/0xbf8 [elan_i2c]
-  dev_attr_store+0x42/0x90
-  sysfs_kf_write+0x114/0x180
-  kernfs_fop_write_iter+0x337/0x530
-  vfs_write+0x54e/0xbe0
-  ksys_write+0x116/0x270
-  do_syscall_64+0x88/0x160
-  entry_SYSCALL_64_after_hwframe+0x6e/0xd8
+Rolling back an MLO link addition can free link containers while RCU
+readers still hold pointers to them. ieee80211_vif_update_links()
+publishes new links before checking for duplicate addresses and calling
+drv_change_vif_links(). If either fails, it restores the old pointers
+and frees the new containers without waiting for readers.
 
-Go to out_release_fw, like the other error paths after
-request_firmware().
+During a non-MLO to MLO transition, the published link 0 replaces the
+deflink, so existing link 0 users can acquire the new container. Readers
+such as ieee80211_csa_finish() and
+ieee80211_obss_color_collision_notify() can also queue work embedded in
+the link. If they queue after ieee80211_link_stop() cancels that work,
+it remains queued when the container is freed.
 
-Fixes: 331d49b4e1c9 ("Input: elan_i2c - validate firmware size before use")
-Signed-off-by: Andrey Misiurov <andrey.misyrov@gmail.com>
+Wait for RCU readers after restoring the old pointers and before
+stopping the new links, so their work is queued before it is cancelled.
+
+Fixes: d3e2439b0f33 ("wifi: mac80211: fix link manipulation")
+Cc: stable@vger.kernel.org # 7.2.x
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Link: https://patch.msgid.link/20261026152654.80697-1-enderaoelyther@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+[Zhao: Backport to 6.1.y, which lacks the later per-link rollback
+cleanup added by commit 952c02b33f56 ("wifi: mac80211: tear down new
+links on vif update error path"). Wait after restoring the old pointers
+and before freeing the new links. On this branch, the CSA and OBSS
+completion paths queue work on deflink.]
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/mouse/elan_i2c_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/mac80211/link.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/input/mouse/elan_i2c_core.c b/drivers/input/mouse/elan_i2c_core.c
-index 449fd18c83347..f0c0b5d687f8d 100644
---- a/drivers/input/mouse/elan_i2c_core.c
-+++ b/drivers/input/mouse/elan_i2c_core.c
-@@ -665,7 +665,8 @@ static ssize_t elan_sysfs_update_fw(struct device *dev,
- 
- 	if (fw->size < data->fw_signature_address + sizeof(signature)) {
- 		dev_err(dev, "firmware file too small\n");
--		return -EBADF;
-+		error = -EBADF;
-+		goto out_release_fw;
- 	}
- 
- 	/* Firmware file must match signature data */
+diff --git a/net/mac80211/link.c b/net/mac80211/link.c
+index 271bbb05bfde9..ff7232cc57ca9 100644
+--- a/net/mac80211/link.c
++++ b/net/mac80211/link.c
+@@ -263,6 +263,8 @@ static int ieee80211_vif_update_links(struct ieee80211_sub_if_data *sdata,
+ 		memcpy(sdata->link, old_data, sizeof(old_data));
+ 		memcpy(sdata->vif.link_conf, old, sizeof(old));
+ 		ieee80211_set_vif_links_bitmaps(sdata, old_links);
++		/* drain readers before freeing the newly published links */
++		synchronize_rcu();
+ 		/* and free (only) the newly allocated links */
+ 		memset(to_free, 0, sizeof(links));
+ 		goto free;
 -- 
 2.53.0
 
