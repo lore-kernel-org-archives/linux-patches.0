@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912586;
-	b=1wVQnE7xLda2vx2kk2oSvKvCBmVUz3xXd3645e9GDn0zKL6u3pZT/+esNmpQM3515LFq
-	 V3Pj7MFl3ZWjwQrFmcH+NlDmjoxcLWAWcmR/AxG5r2LkitsL89G3rQoV22UJ65CA2tsfT
-	 nFf+Nfe3OZzFS75L/+dVE0zPuWSquTEdmPF8J7kuqJ/m5Ls+XVGSF1TUhgjCTlosfUY16
-	 oAnu4jOQipl0xWIMwg05OdTy+7qwT+6AYYWMVkiEWsmxcKfOfqMNX/i9vV6LdlzwUhokP
-	 TeCTVL2OZy2aIXYZdT47kv6BGIP2qWpRghSCI0XvJbepWdB/7k2JnC8KZ3xw0dOyV2g==
+	t=1796912589;
+	b=IW/1UWB3x/vCzjI+ary9KdocHY5WrfFWzUMnV7jS5hfql1Ho8f28bpWm2RxaA/fQetJn
+	 gJbI96FOxkkPnhHlBbzv0js5G70umMG04pWc6l5ahZ4T0XyJdcClHb85IV13uF0NUqJrf
+	 m0To98TTz7ORTm2r+FZobC+uinK6qzPdmdI1IiMMq2RVChb/0uisl7/ZyZ1JHC5zEePOT
+	 aG+bgTW0yeq9ADrIG9VflSqmJtvvZL+EBRZu5Gtbv/KdPfjAGIzW/QFVd5cz+BK0sKnPo
+	 1l3tbN6HDviAaqWpQ7JHiu0nho2CY4vkh+W4QIBXN0wP/NEbIFLxBsMY2xjo80SH6ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912589;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HUeKBaqgG/PS5Dl3gZDfcGYFG/aCDNgwd2H0KDDB8MY=;
-	b=qT3anLu1i3YEK309y36cIh/sTvDvXgDKjQrshuN4doc7OrjtDdDtSJb+rcX3HCMvsNp0
-	 cCniff1GbTbXou9zA3kBSIsVRua6th6L5NqTueq+e9y7On6Kojd8hadox2OFNWpg5Q7b8
-	 pxBaoYGnuP0LG4h50cmPcVGjzRW4EcoKLdDpVp86Vg8nqot1nzcQcfmpMDuXseeutMCRf
-	 IQtYFHzgPywEbq4JQEIsNEERYpiH6CsR4Dst7waGBfV3jE14LpeIAJB0LtbCa0qn4igVk
-	 YejaMIFX3o+SntYWdiBPh4YnylKjyx6HiK6ckgH/fsZ/y8619wMl6MkSlSkoRApRYtg==
+	bh=MqbIdG7PvClUGkYuxqPEjrOurTT2jWc+esjoP2oer1A=;
+	b=aE1C8jWhYikW0CQa71KkfeNfZ9LKnlGjBosGLXn6YZc2q2/KW57npJiyviQ2f6Cp4Jsp
+	 /cqA6i1ooyWpcQnK1E4J9/xc27ueoQk1WrfeF8TEZFif8w5hIS6Ci8ocdrYueynK2zA6X
+	 lBIGxhz0EjCbbZnQWaz25qmQ4M+kMM/5+/9hsXsQKGOfD6cJiyL7D8PAq09FBoZm9v8+g
+	 oWbN60vt317piHOGDzlc3LV1Rr/FP3zh4BDqGfEFNLOPT78fd23X+6AM6sXeCIXUGj+tP
+	 Uu9ic+lha+bE6frOuKiIVJVPa0QCPSuMb4ZZ2dQP1lIvaUQDumg2K+EXqXvBJbPQE3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBKvNJ+Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YsO+lt0r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9AF606A31A;
-	Thu, 10 Dec 2026 14:23:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254BE606A31D;
+	Thu, 10 Dec 2026 14:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TBKvNJ+Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB1F1F0092B;
-	Thu, 10 Dec 2026 14:23:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YsO+lt0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F5E1F0092B;
+	Thu, 10 Dec 2026 14:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912586;
-	bh=HUeKBaqgG/PS5Dl3gZDfcGYFG/aCDNgwd2H0KDDB8MY=;
+	s=korg; t=1796912589;
+	bh=MqbIdG7PvClUGkYuxqPEjrOurTT2jWc+esjoP2oer1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TBKvNJ+YbT9dpvCXMGBehH98zB0HmmNeESOKdOve/OQS3s7WG5KDGSPn7VOYrXOCU
-	 NDEJLhrkfeXjJfLKEh1nF+fW/lZrdnUdQoGoPwqhHRZq/RNUNiMFBZF60Og+L7ZmH+
-	 63VBpcuhgLW4lUDvgZZeLfa+DrSP0F8Ub7t6BbAc=
+	b=YsO+lt0rVnyBxy3IX2wymVSqL4ZzeANS/0iIVUafZXWxOKZzv5iUvtse9M/vPkiY5
+	 bZwftwDxYoQn2vO+WB48sySpc6CvUAsEi5v9snQLVkuXEMvNuYi/pGulL3PuX264dj
+	 GW1U0aMQAVpoxK1p8b+5cvGsz/saIHd2M0sQ6XTc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Lazar <alazar@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Shahar Shitrit <shshitrit@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Raag Jadav <raag.jadav@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Matt Roper <matthew.d.roper@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 368/588] net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on RX init failure
-Date: Thu, 10 Dec 2026 14:37:20 +0100
-Message-ID: <20261210134041.397806955@linuxfoundation.org>
+Subject: [PATCH 6.18 351/588] drm/xe/gt: Use GT ordered workqueue for wedging
+Date: Thu, 10 Dec 2026 14:37:03 +0100
+Message-ID: <20261210134040.993382713@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,99 +70,190 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Lazar <alazar@nvidia.com>
+From: Raag Jadav <raag.jadav@intel.com>
 
-[ Upstream commit 3962ded998c1df8a449fdf986f44f478e9c09675 ]
+[ Upstream commit 8801081e5991e4939dc2d04564c46f33c3efe18d ]
 
-mlx5e_attach_netdev() sets rx_mode_active before calling init_rx(), so
-any init_rx() failure after mlx5e_create_flow_steering() has succeeded
-makes mlx5e_destroy_flow_steering() trip
-WARN_ON_ONCE(fs->rx_mode_active) in mlx5e_del_vlan_rules().
+Currently, xe_gt_declare_wedged() stops GuC CT and initiates exec queue
+teardown synchronously. This can result in tdr timeout in cases where
+the device is declared wedged while jobs are still in-flight.
 
-Hit in internal regression testing, so kthread creation failed
-with -EINTR:
+Introduce a worker for GT specific wedge handling and queue the teardown
+on GT ordered workqueue, so we don't disrupt the scheduler while jobs
+are still in-flight.
 
-  WARNING: CPU: 3 PID: 170 at drivers/net/ethernet/mellanox/mlx5/core/en_fs.c:564 mlx5e_del_vlan_rules+0x295/0x2b0 [mlx5_core]
-  mlx5e_destroy_flow_steering+0x34/0xc0 [mlx5_core]
-  mlx5e_init_nic_rx+0x137/0x200 [mlx5_core]
-  mlx5e_attach_netdev+0x105/0x360 [mlx5_core]
+While at it, introduce for_each_initialized_gt() macro and use it for
+wedging GT. This helps avoid races in case the device is declared wedged
+in probe sequence before GT is initialized.
 
-Fix it by creating NIC flow steering with rx_mode_active cleared and
-setting it only after profile->init_rx() succeeds. This also lets the
-internal error paths of mlx5e_create_flow_steering() destroy partially
-created steering without warning. The flag is set in
-mlx5e_attach_netdev() rather than mlx5e_init_nic_rx() so that non-NIC
-profiles, such as representors, also get it set after a detach/attach
-cycle.
-
-Fixes: 8c7353b6f716 ("net/mlx5e: Fix VLAN cleanup flow")
-Signed-off-by: Alexei Lazar <alazar@nvidia.com>
-Signed-off-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Shahar Shitrit <shshitrit@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261111082142.3131746-1-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Renamed state_destroy identifiers for rx_mode_active equivalents and dropped the err_cleanup_rx path and enable() error handling, since enable() returns void here. ]
+Fixes: c9474b726b93 ("drm/xe: Wedge the entire device")
+Signed-off-by: Raag Jadav <raag.jadav@intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261022051303.282805-2-raag.jadav@intel.com
+Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
+(cherry picked from commit 913d394eb2be6536c66995affde44255d1e36493)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+[ sashal: Folded the wedge worker disable into the existing xe_gt_fini() devm action, since this tree lacks gt_reset_worker_disable() to rename, and adjusted context lines for drift. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/mellanox/mlx5/core/en_main.c    | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/xe/xe_device.c   |  2 +-
+ drivers/gpu/drm/xe/xe_device.h   |  4 ++++
+ drivers/gpu/drm/xe/xe_gt.c       | 31 ++++++++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_gt_types.h |  9 +++++++++
+ drivers/gpu/drm/xe/xe_guc.c      |  1 -
+ 5 files changed, 40 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 637fe1203a3e9..0423e29ba7dd9 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -5875,9 +5875,7 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
- 	priv->dfs_root = debugfs_create_dir("nic",
- 					    mlx5_debugfs_get_dev_root(mdev));
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index c88217bb003bc..8e5c0d70c9337 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -1298,7 +1298,7 @@ void xe_device_declare_wedged(struct xe_device *xe)
+ 			dev_name(xe->drm.dev));
+ 	}
  
--	fs = mlx5e_fs_init(priv->profile, mdev,
--			   !test_bit(MLX5E_STATE_DESTROYING, &priv->state),
--			   priv->dfs_root);
-+	fs = mlx5e_fs_init(priv->profile, mdev, false, priv->dfs_root);
- 	if (!fs) {
- 		err = -ENOMEM;
- 		mlx5_core_err(mdev, "FS initialization failed, %d\n", err);
-@@ -6391,9 +6389,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
- 	int err;
+-	for_each_gt(gt, xe, id)
++	for_each_initialized_gt(gt, xe, id)
+ 		xe_gt_declare_wedged(gt);
  
- 	clear_bit(MLX5E_STATE_DESTROYING, &priv->state);
--	if (priv->fs)
--		mlx5e_fs_set_state_destroy(priv->fs,
--					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
+ 	if (xe_device_wedged(xe)) {
+diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
+index 0cdab55a1890a..0284a230c929d 100644
+--- a/drivers/gpu/drm/xe/xe_device.h
++++ b/drivers/gpu/drm/xe/xe_device.h
+@@ -135,6 +135,10 @@ static inline bool xe_device_uc_enabled(struct xe_device *xe)
+ 	for_each_gt((gt__), (tile__)->xe, (id__)) \
+ 		for_each_if((gt__)->tile == (tile__))
  
- 	/* Validate the max_wqe_size_sq capability. */
- 	if (WARN_ON_ONCE(mlx5e_get_max_sq_wqebbs(priv->mdev) < MLX5E_MAX_TX_WQEBBS)) {
-@@ -6451,6 +6446,9 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
- 	if (err)
- 		goto err_cleanup_tx;
- 
-+	if (priv->fs)
-+		mlx5e_fs_set_state_destroy(priv->fs, true);
++#define for_each_initialized_gt(gt__, xe__, id__) \
++	for_each_gt((gt__), (xe__), (id__)) \
++		for_each_if(READ_ONCE((gt__)->initialized))
 +
- 	if (profile->enable)
- 		profile->enable(priv);
- 
-@@ -6464,9 +6462,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
- out:
- 	mlx5e_reset_channels(priv->netdev);
- 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
--	if (priv->fs)
--		mlx5e_fs_set_state_destroy(priv->fs,
--					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
- 	cancel_work_sync(&priv->update_stats_work);
- 	return err;
+ static inline struct xe_force_wake *gt_to_fw(struct xe_gt *gt)
+ {
+ 	return &gt->pm.fw;
+diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
+index f0d7b2290010f..f0fba8ff28fc5 100644
+--- a/drivers/gpu/drm/xe/xe_gt.c
++++ b/drivers/gpu/drm/xe/xe_gt.c
+@@ -147,6 +147,7 @@ static void xe_gt_disable_host_l2_vram(struct xe_gt *gt)
  }
-@@ -6477,8 +6472,7 @@ void mlx5e_detach_netdev(struct mlx5e_priv *priv)
  
- 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
- 	if (priv->fs)
--		mlx5e_fs_set_state_destroy(priv->fs,
--					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
-+		mlx5e_fs_set_state_destroy(priv->fs, false);
+ static void gt_reset_worker(struct work_struct *w);
++static void gt_wedge_worker(struct work_struct *w);
  
- 	if (profile->disable)
- 		profile->disable(priv);
+ static int emit_job_sync(struct xe_exec_queue *q, struct xe_bb *bb,
+ 			 long timeout_jiffies)
+@@ -481,6 +482,8 @@ int xe_gt_init_early(struct xe_gt *gt)
+ 	xe_pat_init(gt);
+ 	xe_force_wake_put(gt_to_fw(gt), fw_ref);
+ 
++	INIT_WORK(&gt->reset.worker, gt_reset_worker);
++	INIT_WORK(&gt->wedge.worker, gt_wedge_worker);
+ 	return 0;
+ }
+ 
+@@ -646,6 +649,11 @@ static void xe_gt_fini(void *arg)
+ 	struct xe_gt *gt = arg;
+ 	int i;
+ 
++	WRITE_ONCE(gt->initialized, false);
++
++	if (disable_work_sync(&gt->wedge.worker))
++		xe_pm_runtime_put(gt_to_xe(gt));
++
+ 	for (i = 0; i < XE_ENGINE_CLASS_MAX; ++i)
+ 		xe_hw_fence_irq_finish(&gt->fence_irq[i]);
+ 
+@@ -657,8 +665,6 @@ int xe_gt_init(struct xe_gt *gt)
+ 	int err;
+ 	int i;
+ 
+-	INIT_WORK(&gt->reset.worker, gt_reset_worker);
+-
+ 	for (i = 0; i < XE_ENGINE_CLASS_MAX; ++i) {
+ 		gt->ring_ops[i] = xe_ring_ops_get(gt, i);
+ 		xe_hw_fence_irq_init(&gt->fence_irq[i]);
+@@ -700,6 +706,8 @@ int xe_gt_init(struct xe_gt *gt)
+ 	if (err)
+ 		return err;
+ 
++	/* Must be last */
++	WRITE_ONCE(gt->initialized, true);
+ 	return 0;
+ }
+ 
+@@ -1101,6 +1109,15 @@ struct xe_hw_engine *xe_gt_any_hw_engine(struct xe_gt *gt)
+ 	return NULL;
+ }
+ 
++static void gt_wedge_worker(struct work_struct *w)
++{
++	struct xe_gt *gt = container_of(w, typeof(*gt), wedge.worker);
++
++	xe_uc_declare_wedged(&gt->uc);
++	xe_tlb_inval_reset(&gt->tlb_inval);
++	xe_pm_runtime_put(gt_to_xe(gt));
++}
++
+ /**
+  * xe_gt_declare_wedged() - Declare GT wedged
+  * @gt: the GT object
+@@ -1110,8 +1127,12 @@ struct xe_hw_engine *xe_gt_any_hw_engine(struct xe_gt *gt)
+  */
+ void xe_gt_declare_wedged(struct xe_gt *gt)
+ {
+-	xe_gt_assert(gt, gt_to_xe(gt)->wedged.mode);
++	struct xe_device *xe = gt_to_xe(gt);
+ 
+-	xe_uc_declare_wedged(&gt->uc);
+-	xe_tlb_inval_reset(&gt->tlb_inval);
++	xe_gt_assert(gt, xe->wedged.mode);
++	xe_uc_reset_prepare(&gt->uc);
++
++	xe_pm_runtime_get_noresume(xe);
++	if (!queue_work(gt->ordered_wq, &gt->wedge.worker))
++		xe_pm_runtime_put(xe);
+ }
+diff --git a/drivers/gpu/drm/xe/xe_gt_types.h b/drivers/gpu/drm/xe/xe_gt_types.h
+index 66158105aca5a..6fa620ffae25f 100644
+--- a/drivers/gpu/drm/xe/xe_gt_types.h
++++ b/drivers/gpu/drm/xe/xe_gt_types.h
+@@ -186,6 +186,12 @@ struct xe_gt {
+ 		struct work_struct worker;
+ 	} reset;
+ 
++	/** @wedge: state for GT wedge */
++	struct {
++		/** @wedge.worker: worker for GT wedge to be done async */
++		struct work_struct worker;
++	} wedge;
++
+ 	/** @tlb_inval: TLB invalidation state */
+ 	struct xe_tlb_inval tlb_inval;
+ 
+@@ -422,6 +428,9 @@ struct xe_gt {
+ 
+ 	/** @eu_stall: EU stall counters subsystem per gt info */
+ 	struct xe_eu_stall_gt *eu_stall;
++
++	/** @initialized: GT is initialized */
++	bool initialized;
+ };
+ 
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
+index 1092af807d3e3..d728034074cb8 100644
+--- a/drivers/gpu/drm/xe/xe_guc.c
++++ b/drivers/gpu/drm/xe/xe_guc.c
+@@ -1689,7 +1689,6 @@ void xe_guc_declare_wedged(struct xe_guc *guc)
+ {
+ 	xe_gt_assert(guc_to_gt(guc), guc_to_xe(guc)->wedged.mode);
+ 
+-	xe_guc_reset_prepare(guc);
+ 	xe_guc_ct_stop(&guc->ct);
+ 	xe_guc_submit_wedge(guc);
+ }
 -- 
 2.53.0
 
