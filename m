@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916313;
-	b=FeWBJHGtGA9BbsrkRNzO7jl6EOeV2iR80sItSidhnB8LP9fjBCeNe12+BZXtCghx/2+T
-	 vkv5RA6s1SsAt3XtnjEUKdYwVNWAkeY97fkTksm0nHW6XE0EUImioN3IKV0RRIrdlIf2b
-	 E1Tq7IRQpooEfgLjSRfVAXScwx15TOeq0hMgs3Y1zAQR3KC6QJbPdMhJgHOW6cj1UyzlK
-	 zsBlgNZ4dOHH1/DQy3IEfZSJ26cCPj5guCqh6md9Vxi8cNsy+LL+oEaB3Jj7mzq5d1wpC
-	 azggtFjeA6l8DFN3H/k2h14ztP+nD4BFAXLdOcriX3kZ3RaqrUyOM/M/xYktPL67SgQ==
+	t=1796916316;
+	b=bgjR97ZQCY480+BXOUfKrxmoCDW0EaNpXhRe+PD4T0GXwQ3TlRaCCxIYBxmPrBrJ3Jcu
+	 YeSDVK84pEf5tLn8rrHeFQcufMkmTC2VQtl4QDsx9aa80OegeiI6A3wiTFcKqU3MsXw4d
+	 YYxF5TR2tPJ75URIG8BsXCTt7UnVKw7MD0cwAv+69AmrdNXtG1TCnIQ3mbiESa6YK3rJP
+	 jTUokfT04mymyxNrITQHeWpEmwZrcZIHcZIbLoY5Me6klK1NYp4RkD2SJPg18TjBLeWq4
+	 VOWuGhat0QD8Bo7M32qseiqXjs11WnXci96RCzaHt/Tc4xLdg+J2jLa5j9SBAf2yh4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916316;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=72sieJDDqhSB+h5G1IgINMsoenp9maF/o2Njuo5Lzt4=;
-	b=bQSlS3yYjWQVfWyLNsl6xUlk84AFlSADE9z3rj+9CibHzEusdXLKcz2n0RBR5Cgr2xVz
-	 fVr4TQMFtI6mHHgMcs7O2PYnMcUaqiXcRMXbgEGyv5tOXZPVkeEI0AO3lOJfsNgzsSv23
-	 GBt8d+TOuIP7AjcIOM8OLLC/5Ko75MSfxaDTMVtCjxgk8oe6g8hP0FPhfvMC4dQJinEk3
-	 O4SLvhQANfsj3iBrmqnRwaaNyN+mKFha0PW0PHmt8Y7GG/3u7/npz3IaJsGGQaUhaj+kd
-	 Yk/iVdjwhlPb19zVv+FWKE4DFBQTb4JTwIyQSuWbUZMHi8ls9D+LoLa0yoGn9gVp5qA==
+	bh=+jDoMnv0BlXLIKXRujvek5C4VtGMFXuw6VnMKc3fj7U=;
+	b=yo8U2JmlkyvPOKocYbS56HUIr1eTY4Yor4PYp4ejyFJMaHl1MdXK0QQgh/+f6jpQE04J
+	 SrrmaxS6kxH/4dGwTf3G7fLHEhykEYUumaActZI1FwH1EKdCku0GdWl2LB5WLiT8upNHj
+	 Ubj53kzkLFwHeJIBiXbVWaNLr0Dhg+u5EFj2ij6xpSjUQHU8i9I4jbi2XPYnI0AS6haL0
+	 23tEuRPy61zYthyXppmKnmoZZ+IBvfAg5s+rRFWWXG111g99Djned3sQMXY3qrOVrMnLI
+	 kmWen5MAcrc+KHge2mRAvvSH2vvcF8D41y77OEPNn/pZq053cRQjNdbkVFdRLUFv+Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6Q4jlDA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZFL0seWs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7F4606A31A;
-	Thu, 10 Dec 2026 15:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF40606A31A;
+	Thu, 10 Dec 2026 15:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d6Q4jlDA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D25691F00936;
-	Thu, 10 Dec 2026 15:25:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZFL0seWs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEC821F0092B;
+	Thu, 10 Dec 2026 15:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916313;
-	bh=72sieJDDqhSB+h5G1IgINMsoenp9maF/o2Njuo5Lzt4=;
+	s=korg; t=1796916316;
+	bh=+jDoMnv0BlXLIKXRujvek5C4VtGMFXuw6VnMKc3fj7U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d6Q4jlDAPYJQ+8V+xfi+ttgmFaj4cDmrEnfkXbfPL+syydJ89BC2vFSzTTzgPMgdj
-	 40SKlDR1lIV8xplJYRKXfrIonwyaZH/qVanWFGVhZ65EAPKpijQEGR5SSlt/Vkdtac
-	 QaCwa5uiuxuXSNeSB6+GeaLFvVpCdSAjaWgHd3xI=
+	b=ZFL0seWs4mEhHT1jRl9kHWq2g5EvAbSB0Ig6yb6I5qDYAqjy5QTn/hlf7NTW4iD1r
+	 HN7pKJknfaAkHO0O1ZlanbSpbcWG2RwXbpxJPkopz9W2JX7q8QrYUfhIoMjj/Oc5ZL
+	 JTkA3EfXVXA4FCV4iWG5ZN/TetKJtAU5Poml8VqE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Brendan Jackman <jackmanb@google.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vishal Moola <vishal.moola@gmail.com>,
+	Qiqi Liu <liuqiqi@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
 	Johannes Weiner <hannes@cmpxchg.org>,
 	Michal Hocko <mhocko@suse.com>,
+	Suren Baghdasaryan <surenb@google.com>,
 	Zi Yan <ziy@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 333/502] mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
-Date: Thu, 10 Dec 2026 14:38:01 +0100
-Message-ID: <20261210134032.007599575@linuxfoundation.org>
+Subject: [PATCH 6.6 334/502] mm/page_alloc: apply per-task GFP context in bulk allocator
+Date: Thu, 10 Dec 2026 14:38:02 +0100
+Message-ID: <20261210134032.034687881@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -75,59 +74,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Brendan Jackman <jackmanb@google.com>
+From: Qiqi Liu <liuqiqi@kylinos.cn>
 
-[ Upstream commit 1d05e1f6ac26263dc27cfb2796ef4e5e24e070f4 ]
+[ Upstream commit 1372648980b8524a5747a2732e90b20d3db10c3c ]
 
-These two variables are redundant, squash them to align
-alloc_pages_bulk_noprof() with the style used in
-alloc_frozen_pages_nolock_noprof().
+alloc_pages_bulk_noprof() does not call current_gfp_context(), so per-task
+scoped allocation constraints (PF_MEMALLOC_NOIO, PF_MEMALLOC_NOFS,
+PF_MEMALLOC_PIN) are not applied on the bulk fast path.
 
-Link: https://lore.kernel.org/20260331-b4-prepare_alloc_pages-flags-v1-1-ea2416def698@google.com
-Signed-off-by: Brendan Jackman <jackmanb@google.com>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Reviewed-by: Vishal Moola <vishal.moola@gmail.com>
+By ignoring PF_MEMALLOC_NOIO and PF_MEMALLOC_NOFS, the allocation can
+theoretically result in a deadlock.
+
+Ignoring PF_MEMALLOC_PIN also has consequences: without clearing
+__GFP_MOVABLE, prepare_alloc_pages() selects MIGRATE_MOVABLE for the PCP
+list, and a task with PF_MEMALLOC_PIN set receives movable pages from the
+bulk allocator.  Once pinned, these pages can no longer be migrated but
+remain in MOVABLE pageblocks, violating the mobility contract.  This can
+increase fragmentation and interfere with compaction or contiguous-memory
+allocations, eventually surfacing as higher allocation latency or
+allocation failures under memory pressure.
+
+Found via review of the bulk allocation tracepoint hooks [1].
+
+Link: https://sashiko.dev/#/patchset/20260907120949.418450-1-liuqiqi%40kylinos.cn
+Link: https://lore.kernel.org/all/20260907120949.418450-1-liuqiqi@kylinos.cn/ [1]
+Link: https://lore.kernel.org/20260915074928.327471-1-liuqiqi@kylinos.cn
+Fixes: 387ba26fb1cb ("mm/page_alloc: add a bulk page allocator")
+Signed-off-by: Qiqi Liu <liuqiqi@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Anshuman Khandual <anshuman.khandual@arm.com>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Michal Hocko <mhocko@suse.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Zi Yan <ziy@nvidia.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Stable-dep-of: 1372648980b8 ("mm/page_alloc: apply per-task GFP context in bulk allocator")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ mm/page_alloc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index f9ba41abb3b63..f2642673679dd 100644
+index f2642673679dd..b62654499acee 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4353,7 +4353,6 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
- 	struct per_cpu_pages *pcp;
- 	struct list_head *pcp_list;
- 	struct alloc_context ac;
--	gfp_t alloc_gfp;
- 	unsigned int alloc_flags = ALLOC_WMARK_LOW;
- 	unsigned int zonelist_iter_cookie;
- 	int nr_populated = 0, nr_account = 0;
-@@ -4393,13 +4392,12 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
- 		goto failed;
- #endif
+@@ -4396,6 +4396,7 @@ unsigned long __alloc_pages_bulk(gfp_t gfp, int preferred_nid,
  
-+	zonelist_iter_cookie = zonelist_iter_sample();
-+
  	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
  	gfp &= gfp_allowed_mask;
--	alloc_gfp = gfp;
--	zonelist_iter_cookie = zonelist_iter_sample();
--	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &alloc_gfp, &alloc_flags))
-+	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
++	gfp = current_gfp_context(gfp);
+ 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
  		goto out;
--	gfp = alloc_gfp;
  
- 	/* Read once; see get_page_from_freelist(). */
- 	preferred_zone = zonelist_zone(ac.preferred_zoneref);
 -- 
 2.53.0
 
