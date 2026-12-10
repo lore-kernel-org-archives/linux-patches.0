@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913203;
-	b=pxPocvEeHgsnr9ldgIMGuU9zLwYK1RVnn8rwOJeaEZBknG0KY1KqgYVQlVxl267dw9Sg
-	 ZfjO7XiJPRbUOGWBvckgO04SP8NXYJBJQAdXen/3aLNwQTibQfP3hFiHwdoryzVE1cU4S
-	 LMh2alduPhwUVTg2NdcfFququwOz8MX5ZSB2w/SofoUUEG8NjPhgCAnwaPdA85JDYeWlo
-	 Ah5kxW1NoeBeWL39fozFu6pEZ4pQDbR/FoS9KdfhemQUJ2cxESwoxpV4csQmPlqtHZ94T
-	 M7ycDIiL15zpQnk+YDs3doKXEHNzuUNh/wT7bLo5EgFs1NYB5ItxCPcjQiTfSOigoTg==
+	t=1796913206;
+	b=eNwl6FDeMvuHolV6rPTRCmIH9pI/qkXgm1d1fEVFCXU2AurxgB3cBPEs0r/46TxsbPIO
+	 OX3+NvqSG79/iMqtQiQBBvxbXVhe+4z+JszfpHW2Eug8wV778EvO2SYvYbqIwbQN+jBpa
+	 BewOPuLirEiwpTG7xsw/XY2qVZI95CRI4Qpveqf9Own2VoBo9DDeDpiG8AHBoH7tta/48
+	 LJLfkwmpb0D3LHOIKUYAbU3Pja5skWLEt1H2Q7AMbgdwilHh/RcFiEbwpNEEO41boi1Ml
+	 Alh/jSwu/DZntX7OCiWZhhEloIFBZeqVJa1yFm85QVmnllREYFJxnh7L4MTF9Ifh7fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kRRqpSlvr30Pr/bq8Onp1AoGXwZ/mYQ2ySigc20FQUA=;
-	b=Zvmuuwb8hartYYOPZHVhYzvKvVIEaJxFa+VBeJI0dLqeF4+2UhmZJJBow99GvO56yGm7
-	 28P5muLNMsbhBpzma0s3GDE2MXcUrp630NqqOfbPLE032wwYEAbJ/1BZsI0iv3Cl8v4Pm
-	 SBfi1oI+kTwTXwUG0N9GRHcOroLeaAhppIndwdU9LLCWAnaGBF++JpXH38hfT9TEx4aTq
-	 +Wegt7uDM87oQaf3/ScozrYKM+tlCowi4lQLXPtEOOOo4ZS7zM0NzYUyW+pQXLJYxoOAg
-	 Kuh6N8UqUR4/f1uwEn2vSZs4aCKAhyyt5NITBISRUbqFSPj99J3aUEkYTFSF9G1bbTg==
+	bh=4Jusn2D2vXCVJM93Ooai+ks/x79CHVvjQ/lqB6bAD2U=;
+	b=ITHs6JAP9qljuNxsnZftmzfDIDgvQ5qmNZGlV/5MAfhcHskPA1NfrKppp7bsPs0n5xKK
+	 pNXcfbZwp/uPhlkka01IF2Ph0fojSPSenrzaSAR2eZ65y9WL8Qvf622OMtVag/eZ5LVOI
+	 wghV5Y/v57lyzzOdYO07Hbb/8JpItvqihYBy+JD+fOdKpENQTuxcN1MHOoo+bODLgeNDG
+	 VkOFh7vcEezTtJf5cG+CIQiznuj68S50PCE4dmobLU6rt2ILFpJIZx9i/+c2qOkeG9NLT
+	 kFcLhiM5IcYW9T9zm1DtuoP2nAupuwlC2qNiqNwXyOfvyAkG+bioW1MYvTsBKJiu9GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=obuzArlj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mNYR53vz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66AAE606A338;
-	Thu, 10 Dec 2026 14:33:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34048606A31A;
+	Thu, 10 Dec 2026 14:33:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=obuzArlj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5BCC1F00A06;
-	Thu, 10 Dec 2026 14:33:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mNYR53vz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875101F00A06;
+	Thu, 10 Dec 2026 14:33:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913203;
-	bh=kRRqpSlvr30Pr/bq8Onp1AoGXwZ/mYQ2ySigc20FQUA=;
+	s=korg; t=1796913206;
+	bh=4Jusn2D2vXCVJM93Ooai+ks/x79CHVvjQ/lqB6bAD2U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=obuzArljk56H0ITZpXZrFdA78cKqjPAYfbv9LYIa1YrlvnhA4xZLGwNluMP2MBRv0
-	 x6bqJLMIp/MqfRigT9OXUiIgZAIhfYkeJzVxC5JTNW1fNQRkW5LRZcReA3f32G+yM+
-	 T9JoVSzxQ6vmka1bfYSZCoaI9/IUmmt2ZYpwhqz4=
+	b=mNYR53vzH6c4ByUzOYNLP9NBC4e29OuEHNU+eKNpN39cCw/0gVtvlU8Fm/4T/U6N+
+	 P30X3cxQxSTvLy0SweS2v4RZsD3zrBCReqA+5skdYDf+5P1eAjU0TyBIJ4oREw+av2
+	 8MNMshoMhakTt5z7yj4NgiKb+0GIo+mrnjxjWLus=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Francis <David.Francis@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Alexander Duyck <alexanderduyck@fb.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 429/588] drm/amdkfd: Acquire buffers in CRIU queue restore (again)
-Date: Thu, 10 Dec 2026 14:38:21 +0100
-Message-ID: <20261210134042.855408459@linuxfoundation.org>
+Subject: [PATCH 6.18 394/588] fbnic: Cover all of the HW stats with the stats lock
+Date: Thu, 10 Dec 2026 14:37:46 +0100
+Message-ID: <20261210134042.012001095@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,159 +68,167 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Francis <David.Francis@amd.com>
+From: Alexander Duyck <alexanderduyck@fb.com>
 
-[ Upstream commit 37820a7c716636b6ea499cc73875617886f4377f ]
+[ Upstream commit 52a64e64230e03b45c13c615d7cdf0aeea39b210 ]
 
-CRIU queue restore doesn't acquire the bo buffers in the same way
-normal queue creation does. In normal queue creation, the driver
-gets an additional reference on the queue's underlying buffers
-that lasts until the queue is destroyed; this prevents the
-queue's buffers from being removed from underneath it.
+The hw_stats lock covers the PHY, TMI, TTI, RPC, RXB, queue and PCIe
+stats, but the MAC stats are left to RTNL: the fbnic_reset_hw_stats
+function resets them outside the lock and asserts RTNL, on the grounds
+that the ethtool API is their only other user and holds RTNL. That is no
+longer the case. ethtool only takes RTNL on the Netlink path for the
+operations a driver lists in op_needs_rtnl, and fbnic lists only the
+pause getter among the stats ones, so the eth-mac, eth-ctrl and rmon
+getters update the MAC stats with only the netdev instance lock held,
+racing each other and the reset.
 
-Acquire them, but don't get the svm bo. SVM isn't yet fully
-restored by this point in CRIU and so there's no svm range to get.
-This will be addressed in the next patch.
+Take the stats lock around the MAC stats updates in those getters and in
+the reset, and drop the RTNL assertion. Take it in the pause getter as
+well: it still runs under RTNL, but that no longer serializes it against
+the reset once the reset does not rely on RTNL. The PCIe stats debugfs
+read never needed RTNL, as the fbnic_get_hw_stats function updates those
+stats under the stats lock, so drop it there too. The values are printed
+from their 64-bit fields without the lock, as the counters keep changing
+during the read anyway.
 
-v2: Don't use checkpoint ctl_stack_size
-v5: Also avoid cwsr in criu failure path
+The issue was found by code review.
 
-Signed-off-by: David Francis <David.Francis@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 56ca6fb5b148eb045aef34c4e05f1f56864611d5)
-Cc: stable@vger.kernel.org
-[ sashal: adapted the new is_criu signature at existing CRIU restore call sites, since earlier backports already added the acquire call and error handling that upstream adds here. ]
+Fixes: 45079e00133e ("net: ethtool: optionally skip rtnl_lock on Netlink path for GET ops")
+Signed-off-by: Alexander Duyck <alexanderduyck@fb.com>
+Link: https://patch.msgid.link/179460250360.8819.2203630667210523871.stgit@ahduyck-xeon-server.home.arpa
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 4b5153b38962 ("fbnic: Initialize and reset the HW stats before they can be read")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_chardev.c            |  4 ++--
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h               |  4 ++--
- .../gpu/drm/amd/amdkfd/kfd_process_queue_manager.c  |  8 ++++----
- drivers/gpu/drm/amd/amdkfd/kfd_queue.c              | 13 ++++++++++---
- 4 files changed, 18 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c  |  3 ---
+ drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c  |  8 ++++++++
+ drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c | 13 +------------
+ 3 files changed, 9 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-index 4560858f55210..76075deb36911 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
-@@ -358,7 +358,7 @@ static int kfd_ioctl_create_queue(struct file *filep, struct kfd_process *p,
- 		goto err_bind_process;
- 	}
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c b/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c
+index 3a98b28380d87..1c9a0cf10c038 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_debugfs.c
+@@ -3,7 +3,6 @@
  
--	err = kfd_queue_acquire_buffers(pdd, &q_properties);
-+	err = kfd_queue_acquire_buffers(pdd, &q_properties, false);
- 	if (err) {
- 		pr_debug("failed to acquire user queue buffers\n");
- 		goto err_acquire_queue_buf;
-@@ -403,7 +403,7 @@ static int kfd_ioctl_create_queue(struct file *filep, struct kfd_process *p,
+ #include <linux/debugfs.h>
+ #include <linux/pci.h>
+-#include <linux/rtnetlink.h>
+ #include <linux/seq_file.h>
  
- err_create_queue:
- 	kfd_queue_unref_bo_vas(pdd, &q_properties);
--	kfd_queue_release_buffers(pdd, &q_properties);
-+	kfd_queue_release_buffers(pdd, &q_properties, false);
- err_acquire_queue_buf:
- err_sdma_engine_id:
- err_bind_process:
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 401f5bc225483..ab13a73960d96 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1342,8 +1342,8 @@ void print_queue(struct queue *q);
- int kfd_queue_buffer_get(struct amdgpu_vm *vm, void __user *addr, struct amdgpu_bo **pbo,
- 			 u64 expected_size);
- void kfd_queue_buffer_put(struct amdgpu_bo **bo);
--int kfd_queue_acquire_buffers(struct kfd_process_device *pdd, struct queue_properties *properties);
--int kfd_queue_release_buffers(struct kfd_process_device *pdd, struct queue_properties *properties);
-+int kfd_queue_acquire_buffers(struct kfd_process_device *pdd, struct queue_properties *properties, bool is_criu);
-+int kfd_queue_release_buffers(struct kfd_process_device *pdd, struct queue_properties *properties, bool is_criu);
- void kfd_queue_unref_bo_va(struct amdgpu_vm *vm, struct amdgpu_bo **bo);
- int kfd_queue_unref_bo_vas(struct kfd_process_device *pdd,
- 			   struct queue_properties *properties);
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-index 17ccc209b3986..5921bce55a1a5 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -225,7 +225,7 @@ void pqm_uninit(struct process_queue_manager *pqm)
- 										     pqm->process);
- 			if (pdd) {
- 				kfd_queue_unref_bo_vas(pdd, &pqn->q->properties);
--				kfd_queue_release_buffers(pdd, &pqn->q->properties);
-+				kfd_queue_release_buffers(pdd, &pqn->q->properties, false);
- 			} else {
- 				WARN_ON(!pdd);
- 			}
-@@ -558,7 +558,7 @@ int pqm_destroy_queue(struct process_queue_manager *pqm, unsigned int qid)
- 				goto err_destroy_queue;
- 		}
- 		kfd_procfs_del_queue(pqn->q);
--		kfd_queue_release_buffers(pdd, &pqn->q->properties);
-+		kfd_queue_release_buffers(pdd, &pqn->q->properties, false);
- 		pqm_clean_queue_resource(pqm, pqn);
- 		uninit_queue(pqn->q);
- 	}
-@@ -1077,7 +1077,7 @@ int kfd_criu_restore_queue(struct kfd_process *p,
- 	mqd = q_extra_data;
- 	ctl_stack = mqd + q_data->mqd_size;
- 
--	ret = kfd_queue_acquire_buffers(pdd, &qp);
-+	ret = kfd_queue_acquire_buffers(pdd, &qp, true);
- 	if (ret) {
- 		pr_debug("failed to acquire user queue buffers for CRIU\n");
- 		goto exit;
-@@ -1088,7 +1088,7 @@ int kfd_criu_restore_queue(struct kfd_process *p,
- 	ret = pqm_create_queue(&p->pqm, pdd->dev, &qp, &queue_id, q_data, mqd, ctl_stack, NULL);
- 	if (ret) {
- 		kfd_queue_unref_bo_vas(pdd, &qp);
--		kfd_queue_release_buffers(pdd, &qp);
-+		kfd_queue_release_buffers(pdd, &qp, true);
- 		pr_err("Failed to create new queue err:%d\n", ret);
- 		goto exit;
- 	}
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
-index 4fee5303e52fa..b201f4c3aa4cd 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_queue.c
-@@ -240,7 +240,7 @@ static void kfd_queue_put_bos(struct queue_properties *properties)
- 	kfd_queue_buffer_put(&properties->cwsr_bo);
- }
- 
--int kfd_queue_acquire_buffers(struct kfd_process_device *pdd, struct queue_properties *properties)
-+int kfd_queue_acquire_buffers(struct kfd_process_device *pdd, struct queue_properties *properties, bool is_criu)
+ #include "fbnic.h"
+@@ -247,7 +246,6 @@ static int fbnic_dbg_pcie_stats_show(struct seq_file *s, void *v)
  {
- 	struct kfd_topology_device *topo_dev;
- 	u64 expected_queue_size;
-@@ -332,6 +332,12 @@ int kfd_queue_acquire_buffers(struct kfd_process_device *pdd, struct queue_prope
+ 	struct fbnic_dev *fbd = s->private;
  
- 	amdgpu_bo_unreserve(vm->root.bo);
+-	rtnl_lock();
+ 	fbnic_get_hw_stats(fbd);
  
-+	/* CRIU svm buffers are restored at a later stage than queues. They'll be in
-+	 * before the queue is actually used, so no risk here
-+	 */
-+	if (is_criu)
-+		return 0;
-+
- 	err = kfd_queue_buffer_svm_get(pdd, properties->ctx_save_restore_area_address,
- 				       total_cwsr_size);
- 	if (err)
-@@ -360,7 +366,7 @@ int kfd_queue_acquire_buffers(struct kfd_process_device *pdd, struct queue_prope
- 	return err;
- }
+ 	seq_printf(s, "ob_rd_tlp: %llu\n", fbd->hw_stats.pcie.ob_rd_tlp.value);
+@@ -266,7 +264,6 @@ static int fbnic_dbg_pcie_stats_show(struct seq_file *s, void *v)
+ 		   fbd->hw_stats.pcie.ob_rd_no_cpl_cred.value);
+ 	seq_printf(s, "ob_rd_no_np_cred: %llu\n",
+ 		   fbd->hw_stats.pcie.ob_rd_no_np_cred.value);
+-	rtnl_unlock();
  
--int kfd_queue_release_buffers(struct kfd_process_device *pdd, struct queue_properties *properties)
-+int kfd_queue_release_buffers(struct kfd_process_device *pdd, struct queue_properties *properties, bool is_criu)
- {
- 	struct kfd_topology_device *topo_dev;
- 	u64 total_cwsr_size;
-@@ -378,7 +384,8 @@ int kfd_queue_release_buffers(struct kfd_process_device *pdd, struct queue_prope
- 		return -EINVAL;
- 	total_cwsr_size = ALIGN(total_cwsr_size, PAGE_SIZE);
- 
--	kfd_queue_buffer_svm_put(pdd, properties->ctx_save_restore_area_address, total_cwsr_size);
-+	if (!is_criu)
-+		kfd_queue_buffer_svm_put(pdd, properties->ctx_save_restore_area_address, total_cwsr_size);
  	return 0;
  }
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+index 343e14d09561d..72eb38a856b7b 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_ethtool.c
+@@ -1721,10 +1721,12 @@ fbnic_get_pause_stats(struct net_device *netdev,
  
+ 	mac_stats = &fbd->hw_stats.mac;
+ 
++	spin_lock(&fbd->hw_stats.lock);
+ 	fbd->mac->get_pause_stats(fbd, false, &mac_stats->pause);
+ 
+ 	pause_stats->tx_pause_frames = mac_stats->pause.tx_pause_frames.value;
+ 	pause_stats->rx_pause_frames = mac_stats->pause.rx_pause_frames.value;
++	spin_unlock(&fbd->hw_stats.lock);
+ }
+ 
+ static void
+@@ -1780,6 +1782,7 @@ fbnic_get_eth_mac_stats(struct net_device *netdev,
+ 	mac_stats = &fbd->hw_stats.mac;
+ 	mac = fbd->mac;
+ 
++	spin_lock(&fbd->hw_stats.lock);
+ 	mac->get_eth_mac_stats(fbd, false, &mac_stats->eth_mac);
+ 
+ 	fbnic_set_counter(&eth_mac_stats->FramesTransmittedOK,
+@@ -1808,6 +1811,7 @@ fbnic_get_eth_mac_stats(struct net_device *netdev,
+ 			  &mac_stats->eth_mac.BroadcastFramesReceivedOK);
+ 	fbnic_set_counter(&eth_mac_stats->FrameTooLongErrors,
+ 			  &mac_stats->eth_mac.FrameTooLongErrors);
++	spin_unlock(&fbd->hw_stats.lock);
+ }
+ 
+ static void
+@@ -1820,12 +1824,14 @@ fbnic_get_eth_ctrl_stats(struct net_device *netdev,
+ 
+ 	mac_stats = &fbd->hw_stats.mac;
+ 
++	spin_lock(&fbd->hw_stats.lock);
+ 	fbd->mac->get_eth_ctrl_stats(fbd, false, &mac_stats->eth_ctrl);
+ 
+ 	eth_ctrl_stats->MACControlFramesReceived =
+ 		mac_stats->eth_ctrl.MACControlFramesReceived.value;
+ 	eth_ctrl_stats->MACControlFramesTransmitted =
+ 		mac_stats->eth_ctrl.MACControlFramesTransmitted.value;
++	spin_unlock(&fbd->hw_stats.lock);
+ }
+ 
+ static const struct ethtool_rmon_hist_range fbnic_rmon_ranges[] = {
+@@ -1855,6 +1861,7 @@ fbnic_get_rmon_stats(struct net_device *netdev,
+ 
+ 	mac_stats = &fbd->hw_stats.mac;
+ 
++	spin_lock(&fbd->hw_stats.lock);
+ 	fbd->mac->get_rmon_stats(fbd, false, &mac_stats->rmon);
+ 
+ 	rmon_stats->undersize_pkts =
+@@ -1870,6 +1877,7 @@ fbnic_get_rmon_stats(struct net_device *netdev,
+ 		rmon_stats->hist[i] = mac_stats->rmon.hist[i].value;
+ 		rmon_stats->hist_tx[i] = mac_stats->rmon.hist_tx[i].value;
+ 	}
++	spin_unlock(&fbd->hw_stats.lock);
+ 
+ 	*ranges = fbnic_rmon_ranges;
+ }
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
+index 8b9b2076beecd..c3b9e8fae396f 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_hw_stats.c
+@@ -1,8 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /* Copyright (c) Meta Platforms, Inc. and affiliates. */
+ 
+-#include <linux/rtnetlink.h>
+-
+ #include "fbnic.h"
+ 
+ static void fbnic_hw_stat_rst32(struct fbnic_dev *fbd, u32 reg,
+@@ -551,17 +549,8 @@ void fbnic_reset_hw_stats(struct fbnic_dev *fbd)
+ 	fbnic_reset_rxb_stats(fbd, &fbd->hw_stats.rxb);
+ 	fbnic_reset_hw_rxq_stats(fbd, fbd->hw_stats.hw_q);
+ 	fbnic_reset_pcie_stats_asic(fbd, &fbd->hw_stats.pcie);
+-	spin_unlock(&fbd->hw_stats.lock);
+-
+-	/* Once registered, the only other access to MAC stats is via the
+-	 * ethtool API which is protected by the rtnl_lock. The call to
+-	 * fbnic_reset_hw_stats() during PCI recovery is also protected
+-	 * by the rtnl_lock hence, we don't need the spinlock to access
+-	 * the MAC stats.
+-	 */
+-	if (fbd->netdev)
+-		ASSERT_RTNL();
+ 	fbnic_reset_hw_mac_stats(fbd, &fbd->hw_stats.mac);
++	spin_unlock(&fbd->hw_stats.lock);
+ }
+ 
+ void fbnic_init_hw_stats(struct fbnic_dev *fbd)
 -- 
 2.53.0
 
