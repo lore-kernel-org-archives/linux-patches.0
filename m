@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910995;
-	b=xWV1VMzwS4M+jJv90H2lz7aHQxqCOHn1swG7QBOZMrqHpucaXXL1suFtf5aj0fw7Q1gK
-	 /QB8yBvDYOqsCn93A256H3gnviGyVtzf+H9/8GNP3zn9Dga8/O7fzdnSlh4Q7n3/Wmby6
-	 GnTe9mbdEuoKRfKWiJbj7ImpEyIIgRs373+RW/8tz3WvAkxR4ZM2xnyQ2odgwqCogEZ4O
-	 qo6PklYoXQSEmYYpLr29X0Ej2DOU6LuVphaqLFenGbY6N1rKPnoOqZEvU6fAQKK5S0u2z
-	 RulV7qw7FUy7B27VTJPEvfHlEto8Pa2rnymfRtJawB+yc+TztBBlwBxf9qwdL35Ruog==
+	t=1796910997;
+	b=1u+M3Vla4G7xQlbLCXEnWuNkND0bcH+V75A8quoEhPTeAooSAdsg9JEDFWNHASUmL5/v
+	 q8fqc65OGEnCwozCTJLlJNeCckHrt4o9adiuV6jkHvteAclm6ykxlnCo6zwNCC/Y8+iAX
+	 rNczSDqeJBJFH8s5qszKfb7jqasHeb+F9iNUDiNFBSjOunyGbmRJcrP+VMMIf98Fg1Mvf
+	 q+P+IiPrF5jWEGHJHcVIxS6Lu6y9LWWC+nSJH++pggnIFY0xRsoTOKSzZzrFMy738pyl3
+	 9duwBKAl8hzCDiyOcV7lO/YUyHuteMZf+/zx564MyCA5KQT7+6U6HFGvloVDbZXKXdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910997;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D+ri7l0kxnUQX1B+qB/pR0Phz0MVRKQzHuWyOI3enOQ=;
-	b=DS74bsep3uUf3om/d0M7kcAgIIyHMpvs8Uc9y2MgMk5pfO2L+HQQiGPT3/Ycm7xafk7d
-	 zkwmrY7CpRfucj1mlGkqm5Xtioj2XerAEnEKup4AsJ8xKrU37QPtAsevs+6vIBFp9U8Xb
-	 NzcQDAVMESl5p/q9Sbcq2U4gvuvy10L1YaxLReRi5aGRUUOBwMMt9Dz8Ljfc63KBd4caG
-	 bNvZLEupaSflg+eSDb77ptELkYcnCD2K/koyEVdq6jvvTq/WD3X5CnrtOEuo25f67dGBE
-	 Kro1dhymwBFLacfttZroywszU0/oRRk6ubU72eCT9zrECgHCgTwqJdNZrT16IiXAW7w==
+	bh=oa0H9fPPoO5VAYCunBgNVHgwslw253Ku59hA+N6opCI=;
+	b=kBFTV+0BLOhOJM4LF0JQJx/FVgOfijqFiLK3u4BkhzADEVbk4L2jVMo6f6EYh77o4k7Z
+	 20HYgz+Tj22nSdg001bQJu20Pl28rYmQGJSsopnRePhaW7s29gOdJ2vlKBm3xaGoMLx3o
+	 BCsoXxEfMCbF92ACUdosj+aQaSuHxyAANE5dkbrb/ABSJMoSvGM3Q2sBIqSJM+HB01cjt
+	 iw6fa1QwpN4e7SmcpEZEdRIyUWKsRxlbxM/aRK1XywsNkNKiyb2uHyWiZnMmNgE2YBZDP
+	 4aPmqz0rqhusoBKjKQmp8IIY6D7hEnfD4LgRelP+JvZnRKEFH3smGYmDV/9zbAaTRMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBumD8Vd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zQ7bTcUi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AFEE606A31A;
-	Thu, 10 Dec 2026 13:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8426606A31D;
+	Thu, 10 Dec 2026 13:56:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBumD8Vd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D4C1F00936;
-	Thu, 10 Dec 2026 13:56:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zQ7bTcUi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397C01F0092B;
+	Thu, 10 Dec 2026 13:56:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910995;
-	bh=D+ri7l0kxnUQX1B+qB/pR0Phz0MVRKQzHuWyOI3enOQ=;
+	s=korg; t=1796910997;
+	bh=oa0H9fPPoO5VAYCunBgNVHgwslw253Ku59hA+N6opCI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LBumD8VdSQdKsNCFUFBy496G7dmScNG+eQUljG43lOlBp9lh64A8yjcbKEXjGWEG8
-	 gerIksvj6Zz9SDMt/wPadoiXPhtz48f0AFfVILGqGpZpj4qxNjpMn5BXtd547DWFSG
-	 KseYRwMSbJFyepMaShizOuZisrSbzX16bmzfJgP4=
+	b=zQ7bTcUi2qimyiDyDYhYio0+MHKwNsYvFus+INGTi4m/wpYH1bX3L/CtgDJBrraj7
+	 grOlhQJZEh07jQqI8nGnwPglhSU/A0YZHog7AXMXB2YmTGD1ia+Vk7Rscga8nEHmcf
+	 Tz5OhhovEzcH20kCpdEVO9Nhk6oG260J6nAtTx8g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Tzin <amirtz@nvidia.com>,
-	Shay Drori <shayd@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Hui Peng <benquike@gmail.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Simon Horman <horms@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 310/509] net/mlx5: Fix left shift overflow calculating sf_bar_length
-Date: Thu, 10 Dec 2026 14:37:37 +0100
-Message-ID: <20261210134031.568583995@linuxfoundation.org>
+Subject: [PATCH 7.3 284/509] can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
+Date: Thu, 10 Dec 2026 14:37:11 +0100
+Message-ID: <20261210134030.871171226@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,63 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Tzin <amirtz@nvidia.com>
+From: Hui Peng <benquike@gmail.com>
 
-[ Upstream commit 0f8829325889c7d2a600f2fcc8b4b89085139eec ]
+[ Upstream commit f8308e0e371505b0fee91e114aa4b6d2cf3481c6 ]
 
-If the log_min_sf_size firmware capability is >= 20, the calculation of
-sf_bar_length overflows [1]. Use BIT_ULL which cast the calculation to
-unsigned long long.
+In `j1939_sk_setsockopt_flag()`, after copying the integer option value
+`tmp` from userspace and updating `jsk->state`, the function returns
+`tmp` instead of `0`.
 
-[1]
-[] ------------[ cut here ]------------
-[] UBSAN: shift-out-of-bounds in
-   drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c:346:27
-[] shift exponent 34 is too large for 32-bit type 'int'
-[] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
-[] Hardware name: Nvidia BlueField-4/BlueField-4, BIOS 26.07.3 20260708
-[] Workqueue: events work_for_cpu_fn
-[] Call trace:
-[] show_stack+0x24/0x50 (C)
-[]  dump_stack_lvl+0x80/0x140
-[]  dump_stack+0x1c/0x38
-[]  __ubsan_handle_shift_out_of_bounds+0x154/0x260
-[]  mlx5_sf_dev_table_create+0x4e0/0x4f0 [mlx5_core]
-[]  mlx5_load+0x108/0x3e0 [mlx5_core]
-[]  mlx5_init_one_devl_locked+0x3d0/0x820 [mlx5_core]
-[]  probe_one+0x444/0x618 [mlx5_core]
-[]  local_pci_probe+0x4c/0xe0
-[]  work_for_cpu_fn+0x28/0x58
-[]  process_one_work+0x178/0x430
-[]  worker_thread+0x310/0x430
-[]  kthread+0x114/0x130
-[]  ret_from_fork+0x10/0x20
-[] ---[ end trace ]---
+If a caller passes a negative integer (e.g., `-1`) to enable
+`SO_J1939_BROADCAST` or `SO_J1939_PROMISC`, `if (tmp)` sets `jsk->state
+|= flag` and then returns the negative value as an error code from
+`setsockopt()`. If a caller passes a positive non-zero integer (e.g.,
+`1`), `setsockopt()` violates POSIX by returning `1` instead of `0`.
 
-Fixes: 90d010b8634b ("net/mlx5: SF, Add auxiliary device support")
-Signed-off-by: Amir Tzin <amirtz@nvidia.com>
-Reviewed-by: Shay Drori <shayd@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261126210849.766754-1-tariqt@nvidia.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Return `0` on success in `j1939_sk_setsockopt_flag()`.
+
+The author prepared this patch with the help of an LLM.
+
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Signed-off-by: Hui Peng <benquike@gmail.com>
+[o.rempel: replaced the Assisted-by tag with a sentence in the message]
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261201-ore-j1939-fixes-2026-11-30-v1-2-a40cb7bf9569@pengutronix.de
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c | 2 +-
+ net/can/j1939/socket.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-index e75cbf333898d..12f70f640006b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-@@ -343,7 +343,7 @@ void mlx5_sf_dev_table_create(struct mlx5_core_dev *dev)
- 	}
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 50a598ef5fd4a..1d4af472de4a0 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -688,7 +688,7 @@ static int j1939_sk_setsockopt_flag(struct j1939_sock *jsk, sockptr_t optval,
+ 	else
+ 		jsk->state &= ~flag;
+ 	release_sock(&jsk->sk);
+-	return tmp;
++	return 0;
+ }
  
- 	table->dev = dev;
--	table->sf_bar_length = 1 << (MLX5_CAP_GEN(dev, log_min_sf_size) + 12);
-+	table->sf_bar_length = BIT_ULL(MLX5_CAP_GEN(dev, log_min_sf_size) + 12);
- 	table->base_address = pci_resource_start(dev->pdev, 2);
- 	xa_init(&table->devices);
- 	dev->priv.sf_dev_table = table;
+ static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
 -- 
 2.53.0
 
