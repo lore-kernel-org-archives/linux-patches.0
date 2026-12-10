@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913107;
-	b=jWkcjkOSVUhpXq2S1Bi9b3/nrry9fE2PyMJBbwPT1Z+QHaVp7aTyoKBaYXbw/u0bwgd/
-	 SZW2czMMMba50Ntu8h1UQjZ3qFTEB66t/TjdWLP6yTC9jOfruCDNAd/Tvsr2NlBDsPV6L
-	 ogz2/TpXnwY1Ui18RSV7osOWBjR0RfdoSRPeFwc9C2ILilsKQlIRMES7TU7Eb2PQO4kb7
-	 xa+3o8DvVKchS7jCvwwa7F/anlAFtxFzn1B2z7eo+aesQjtB4UmZgPmfXiCFHEnJKP9iT
-	 7kY+lfr3lq70DlYTEAsHQ1kWkNOzUZDxdfhf8BoC7UhQumqH/xrySrzH+w9EvSsb7+g==
+	t=1796913110;
+	b=u6DX1kUkAL7qaqJPudR7xZ59cQY6ZdPRR1DvXxrdIYMAyCT6ZwBaFyvQnm/1/2aaLpKx
+	 VQkeghhMZIoubf/Mr9azc4WkGfgsIh+51lnuGPDkb3qwM46B57k7mEkfJ3j5SVb2RiMgR
+	 lM2ezakBHC7WWr+KmM2Y1e7UA8mrh6TDH4HhdjpvkyVyxiApshZXt5vRfVlNFwL97w85o
+	 uZ9qewfx8effcISxH1oT+FL6KEO1JjbvvF++cz1annM1xuSpWT7ySo8B5UfMmj172XWFo
+	 Kllwpad84DrLH0RSQJrCxZYqhvQqGQutX2zcaHnrVgOTAbrM3w3Y7SvQCRJUKd+qAcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913110;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HOLhCCTyQmS22OAOcopBMVs7s+Qat2mlKIuDozhZ+Qw=;
-	b=JNlAKBo6IOeJOmjziPMt80SO6MckulTnPD70RNuoSkIjwpeiA5S/yoU2lSulwm8rsUCw
-	 0jK3IOKhG2UuAsgF3D79wZ+Y0zdW82wm51zHMg1Fy+LLQHlbQndrzjXDdDjQYxJkVp+NN
-	 1fIbmp6o5tKnc09duKJPS5m23de4kwu8gRWWwZXB47mVvbjBnt8bMbkhpBWyRsmd26YE0
-	 wJ69P4dG2TMyIDp0NNVvw4ezhXdh2u8zDTLNlDWdLAvbm63IWnpjjmMgN7UpRgTNOvdpw
-	 o/W5StldEsLpGpLLGhR4ItKufDElmWqXy+OT73hjWPE/fAEjuZEHUTVAX2ELljuBK9w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=y/RHLsbcTV0azz+wIlXy7HIE8g6Dpd2IaFOB63ZySXE=;
+	b=dw83glJcdMSefsMnv0aEE1rUa6x9NqWjqJNuZW07AL2fXgGGLjtcWIwnoOTcIMhROP9d
+	 gdQ/SNik4FhkFzMTVVEAhon29SjMHQvfCW9OhJmGUT43OHKxIDLxWHOM1hwsJZSRysdKC
+	 KYCNZwzM6X6wvF1NfVXWKpnt7teqzQASAwHc+i9BlAjkZPkD2X4/rSjWdpB0j7LYfxkX7
+	 BFxh1PrudYMGK2SeTd9+dSTDKph+E1iSCdbCL2zhMbeVMbVA46U1J6jVKmPQaNMARr1vR
+	 laecxazlpnyQ1oJI/3aHb5n3ZLOX7g+EuXd4xHQNkuUnDpgjOtOTRMZqC22MYUD68Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8zr9mT0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BuCXf2tI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4A3606A31A;
-	Thu, 10 Dec 2026 14:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01CF606A31A;
+	Thu, 10 Dec 2026 14:31:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8zr9mT0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81711F00A11;
-	Thu, 10 Dec 2026 14:31:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BuCXf2tI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B64A31F0092B;
+	Thu, 10 Dec 2026 14:31:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913107;
-	bh=HOLhCCTyQmS22OAOcopBMVs7s+Qat2mlKIuDozhZ+Qw=;
+	s=korg; t=1796913110;
+	bh=y/RHLsbcTV0azz+wIlXy7HIE8g6Dpd2IaFOB63ZySXE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e8zr9mT0RPILhg97uqegAFHWQAPR62T7IiMvv48gn9vBhbmXGohLO0+Dnd9J9DQQZ
-	 Vb0CyZTtA83FCkrgaHB+xQ8RECCbrc352S6kiaBPVzauS0wNBwGSV++NulafN3tllp
-	 FzGozZp+/fU/LmakUya+v4byUcUJCduOH5jvKhhw=
+	b=BuCXf2tI95so5iwUmxdMWsx323Ea+TzlRhBfFX1SrG3M3oHWK+87SzWU133YpJJQy
+	 F/E3r3glNYSkZHb9GbN5vBuupVjtppv/1kH25r1pzEu/Xt+mFcr1a+zI1a+ap1liXI
+	 iQBNMMIOEY9e//tBpo+aykAsg6ofQCC7cxXdCuZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Layton <jlayton@kernel.org>,
-	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 358/588] NFS: stamp after the servers ctime when truncating under delegated times
-Date: Thu, 10 Dec 2026 14:37:10 +0100
-Message-ID: <20261210134041.157233399@linuxfoundation.org>
+Subject: [PATCH 6.18 349/588] drm/xe/guc: Protect timeout handling from device unplug
+Date: Thu, 10 Dec 2026 14:37:01 +0100
+Message-ID: <20261210134040.946657377@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -62,90 +64,80 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jeff Layton <jlayton@kernel.org>
+From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
 
-[ Upstream commit f13110f9cfb95a09d286eee561adc96c6a02664f ]
+[ Upstream commit 78945c8c44bb2cfd6e5d2f762535efce0cefb086 ]
 
-A size-changing SETATTR always has the server stamp c/mtime
-(__nfsd_setattr(), per RFC 5661 section 18.30.4). With delegated
-timestamps the client discards the reply's ctime and stamps its own in
-nfs_vmtruncate(), clamped only against its cached ctime. A coarse client
-stamp can still land before the server's, which then won't move ctime
-back when the holder returns its times, so ctime changes after
-DELEGRETURN.
+The GuC scheduler timeout callback accesses device and GT state while
+handling a timed-out job. Guard the callback with drm_dev_enter() and
+drm_dev_exit() so device unplug waits for in-flight timeout handling.
+If unplug has already started, mark the job with -ENODEV and return it
+to the scheduler for cleanup.
 
-- Raise the cached ctime to the reply's before nfs_vmtruncate() stamps,
-  so the delegated stamp lands after the server's.
-- Stamp before nfs_vmtruncate() drops i_lock for truncate_pagecache(),
-  not after. A delegation return starting in that window made the stamp
-  a no-op, and DELEGRETURN sent the pre-truncate mtime, which the server
-  could apply over its own truncate stamp.
-
-Fixes: e12912d94137 ("NFSv4: Add support for delegated atime and mtime attributes")
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Fixes: 6eb2aad402cc ("drm/xe: Move hw_engine_fini to devm managed")
+Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
+Assisted-by: LLM
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261013152417.3189567-7-satyanarayana.k.v.p@intel.com
+(cherry picked from commit 3e9a95f3df5b0f9de163c5ee4e4e287750ef9655)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+[ sashal: Adapted the guard to the older function body, with drm_dev_exit() inserted before the existing RESET return and the tail return since the handle_vf_resume label is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/nfs/inode.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
-index 542ae1b70a533..a34e6d869f2a5 100644
---- a/fs/nfs/inode.c
-+++ b/fs/nfs/inode.c
-@@ -659,6 +659,21 @@ static struct timespec64 nfs_delegated_stamp(struct inode *inode)
- 	return now;
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index 2072d77ad75e5..24c8ef621d9c5 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -1238,6 +1238,7 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
+ 	pid_t pid = -1;
+ 	int i = 0;
+ 	bool wedged = false, skip_timeout_check;
++	int idx;
+ 
+ 	/*
+ 	 * TDR has fired before free job worker. Common if exec queue
+@@ -1248,6 +1249,11 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
+ 	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &job->fence->flags))
+ 		return DRM_GPU_SCHED_STAT_NO_HANG;
+ 
++	if (!drm_dev_enter(&xe->drm, &idx)) {
++		xe_sched_job_set_error(job, -ENODEV);
++		return DRM_GPU_SCHED_STAT_NO_HANG;
++	}
++
+ 	/* Kill the run_job entry point */
+ 	xe_sched_submission_stop(sched);
+ 
+@@ -1423,6 +1429,7 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
+ 	/* Start fence signaling */
+ 	xe_hw_fence_irq_start(q->fence_irq);
+ 
++	drm_dev_exit(idx);
+ 	return DRM_GPU_SCHED_STAT_RESET;
+ 
+ sched_enable:
+@@ -1434,6 +1441,7 @@ guc_exec_queue_timedout_job(struct drm_sched_job *drm_job)
+ 	 * some thought, do this in a follow up.
+ 	 */
+ 	xe_sched_submission_start(sched);
++	drm_dev_exit(idx);
+ 	return DRM_GPU_SCHED_STAT_NO_HANG;
  }
  
-+/*
-+ * The server stamped c/mtime itself (e.g. for a size change). Raise the
-+ * cached ctime to the server's so that the next delegated stamp lands
-+ * after it.
-+ */
-+static void nfs_delegated_ctime_raise(struct inode *inode,
-+				      const struct nfs_fattr *fattr)
-+{
-+	struct timespec64 ctime = inode_get_ctime(inode);
-+
-+	if ((fattr->valid & NFS_ATTR_FATTR_CTIME) &&
-+	    timespec64_compare(&fattr->ctime, &ctime) > 0)
-+		inode_set_ctime_to_ts(inode, fattr->ctime);
-+}
-+
- static void nfs_set_timestamps_to_ts(struct inode *inode, struct iattr *attr)
- {
- 	unsigned int cache_flags = 0;
-@@ -831,10 +846,14 @@ static int nfs_vmtruncate(struct inode * inode, loff_t offset)
- 		nfs_ooo_clear(NFS_I(inode));
- 	}
- 	NFS_I(inode)->cache_validity &= ~NFS_INO_INVALID_SIZE;
-+	/*
-+	 * Stamp in the same i_lock section that checked the delegation and
-+	 * raised ctime, before a delegation return can start.
-+	 */
-+	nfs_update_delegated_mtime_locked(inode);
- 
- 	spin_unlock(&inode->i_lock);
- 	truncate_pagecache(inode, offset);
--	nfs_update_delegated_mtime_locked(inode);
- 	spin_lock(&inode->i_lock);
- out:
- 	return err;
-@@ -860,6 +879,8 @@ void nfs_setattr_update_inode(struct inode *inode, struct iattr *attr,
- 	if ((attr->ia_valid & ATTR_SIZE) != 0) {
- 		if (!nfs_have_delegated_mtime(inode))
- 			nfs_set_cache_invalid(inode, NFS_INO_INVALID_MTIME);
-+		else
-+			nfs_delegated_ctime_raise(inode, fattr);
- 		nfs_set_cache_invalid(inode, NFS_INO_INVALID_BLOCKS);
- 		nfs_inc_stats(inode, NFSIOS_SETATTRTRUNC);
- 		nfs_vmtruncate(inode, attr->ia_size);
 -- 
 2.53.0
 
