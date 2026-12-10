@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913872;
-	b=2AYGWUwh+MjFpF40xXoo1r/mzDwifMvTQ4eNHk/7DNPMsDNdJvr17XUoa66Us6eJRJcR
-	 mpvkFyQtAsuXdA0ATe7AvUKvGJaK4C1VMQ1HtQZRE1r1nhVquAPscRrcgEpyWp+1BPAQJ
-	 XIT9OH93aU5qNEs2+amzkNMrx5OBvNX2KTqo+cckIxRmQ5Yb+NG6fRa4rkvu4cAKQ2XyQ
-	 IlHulsDBRhDcgWLtYQdZVc+aOd6dGpom2m0iBQHespHrpBkhtjVW/7uzcOvU1zdkEZdXC
-	 qkYEUwSLUoIErzSjnK6cOGd4tGI7okx8kA376GBbEAXuiCQu4n7Je5uhB1zJE0PuAXw==
+	t=1796913876;
+	b=M3T7wyXrIcXPynVzyKGnueP90Nq30+Mdx+aoPTPkCENVyozSC/ajQw6XtEzJMhhWQgdo
+	 W86s6xZriB3hEZMZIspxdUZ12ogdrqI8L5qPgUONyNmVncjbK05QRM8pZQ3qBXp1+PD/O
+	 Z4xzDfMh9vqwBhUqqggYbar7LXw0PmF9ccdv+v8x/dQ2POceJ1OXg15asxY7yRno0gY/x
+	 VzrN8TJswSrrXoqwLn4+OzgDhSXy1JbqcphxyWwAQM6JLo9f/uJpEt14258FIKveu2CxS
+	 J4wLpczkb/MscDyW7B+Zl/RX5I9d5iiUGuotICG55M9JhycRXAt700dY6QJGPJsCjyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913872;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kJXklNLQ9MEj3gn/SMlSLRhbkNu/k+YZyRAZLzTq6wE=;
-	b=i13czc89n7S8/oLgNDW+2hhnIWR8uRrt76TrzXQn6oGPnYs1XWC33hz/Gie5CwjXp3N4
-	 zbqTzlNzUmCwgzjOt3kB3TFIIxh1isaV0m9MGFPK6ujXj2BWR3i5Voq2ojc21XEPOl/Et
-	 cE9+Qr8ckAaWGaMF0S6L0rOubevLQcUBRWqNqPh7ePLC117B0kyEk7xxZAIMZ2OzWEVuD
-	 /L6w4MchrlGdF8UUp99i7TJm1uorN0dqcorjUWH1zIisBEmZmro3aGyEItu/roZYLiA/K
-	 UJ2hoBWoN6xZrkv8OFqFI+0DLuiT2z+l7e6ckr/uRhdiW/Uv/8pJZx7SbE+feFoUzuQ==
+	bh=8ilXY6X86qoKxyCK9Zg6vgsdQNj9WVjejK54VQOKnVg=;
+	b=1zADQl7z7Z+uhuWkcTtwDnjcpSYfRR1n3nPQbEvTr1NntPEPbvS59xTgcR5/9rNwcoW7
+	 D40GQI0JvFwlDooFIac3QTnyi7uvXTnZ85ZH1/vvGulm2kixof19b5AM8PtCMXwezUAjy
+	 SsmFd/AIjesSQi8bzijbox32FXTHWbQqCgeQy+2WsLxAb/2AGuLKXzV8ED3HTzi+2vRC8
+	 3XnYZatXcDCEWhWRhN+wlx+XnyooFEDLL1b+80QVQ+y1jeMD6VnJ92dyDysD4Y6JhsWtX
+	 w5ikZONVe1PlIx9MLE+1HBBG27hnn2bAMMb7pcdB8EEyrFJVNBcgpgTqvhklh2AYQhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSQByBwX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EfVgHgdf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A095606A31D;
-	Thu, 10 Dec 2026 14:44:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53073606A31A;
+	Thu, 10 Dec 2026 14:44:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tSQByBwX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794321F00A04;
-	Thu, 10 Dec 2026 14:44:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EfVgHgdf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A0331F00A10;
+	Thu, 10 Dec 2026 14:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913872;
-	bh=kJXklNLQ9MEj3gn/SMlSLRhbkNu/k+YZyRAZLzTq6wE=;
+	s=korg; t=1796913876;
+	bh=8ilXY6X86qoKxyCK9Zg6vgsdQNj9WVjejK54VQOKnVg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tSQByBwXILPeXpyPm94GfZvnE0H+f5ZYPynI62Brjf5qdD9VcHceWK+hraPBvSnhe
-	 D2lKcs8se5H6dIk7khTab+tRSrbOWCWSjYZJKB54lLNN7UK0UiWOFcv/dAqKEuV0lm
-	 lgV5n28VSsOFxxQiDEJ+z9OtscUqkS/WVMDbxtug=
+	b=EfVgHgdfn0ZqhWqbCP3PsQ1ePnqGPJWq3xwYuquk6a/q8ACnpNr4ggqs+JOVreID9
+	 eOXjXCGgf2v9WmzvZxfeH9qdiC5cbXisg1tR4DRvG8FwHhSUPysWNd1r7yAsC+G8gV
+	 gnccWle9XaYSWgFGh4ytSR11Rt2PTcy7SJurbI0Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kiryl Shutsemau <kas@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Noah Weinberger <NoahWeinberger2003@proton.me>,
+	Tal Zussman <tz2294@columbia.edu>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
 	David Hildenbrand <david@kernel.org>,
-	Ye Liu <ye.liu@linux.dev>,
-	Zi Yan <ziy@nvidia.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Ye Liu <liuye@kylinos.cn>,
+	Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>,
+	Peter Xu <peterx@redhat.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 067/592] mm/huge_memory: prevent losing PG_waiters in __split_folio_to_order()
-Date: Thu, 10 Dec 2026 14:32:18 +0100
-Message-ID: <20261210134034.094881654@linuxfoundation.org>
+Subject: [PATCH 6.12 068/592] mm/vma: undo userfaultfd unmap preparation when unmapping fails
+Date: Thu, 10 Dec 2026 14:32:19 +0100
+Message-ID: <20261210134034.123564938@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -72,197 +77,185 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zi Yan <ziy@nvidia.com>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-[ Upstream commit 7183af7f01c839ecef87840a90c0d8c5843f37d7 ]
+[ Upstream commit f987d9f38a46216d45326b7a61c619c574b45837 ]
 
-__split_folio_to_order() calls prep_compound_page() on each new head page
-to create a compound page after clear_compound_head(). prep_compound_page()
-uses non atomic __SetPageHead(). It is mostly OK, since the folio is locked
-and frozen and no one else is supposed to modify the folio's flags.
+vms_gather_munmap_vmas() collects VMAs to unmap and calls
+userfaultfd_unmap_prep() for each of these VMAs. This takes a reference
+to the userfaultfd context, raises ctx->mmap_changing and queues an
+UFFD_EVENT_UNMAP on the caller's list.
 
-However, code calling migration_entry_wait() can reach the folio by PFN,
-then access its flags. It is because softleaf_entry_wait_on_locked() used
-by migration_entry_wait() sets PG_waiters concurrently without taking a
-reference and the frozen refcount during split cannot block it. Meanwhile,
-__SetPageHead() does a plain read and write, so PG_waiters atomically set
-by softleaf_entry_wait_on_locked() will be lost if the set happens after
-__SetPageHead()'s read and before its write.
+If gathering fails half way, e.g. because one of the VMAs is sealed, or
+the operation fails after the VMAs were gathered, the original mappings
+stay intact but the queued events remain on the list.
 
-One example code interleaving:
+Depending on the caller they are either delivered although nothing was
+unmapped (munmap(), mremap(), mmap(MAP_FIXED)), or silently dropped
+(brk()). In the latter case the userfaultfd context and the mm_struct it
+pins are leaked and mmap_changing is never lowered, so UFFDIO_COPY,
+UFFDIO_ZEROPAGE and all other ioctls that check mmap_changing fail with
+-EAGAIN forever.
 
-CPU0: __split_folio_to_order(new_order>0)  CPU1: do_swap_page()
+With mseal() this is trivially triggered by an unprivileged process.
 
-1. clear_compound_head(new_head)
-   new_head->compound_info = 0
-   (page_folio(new_head) == new_head now)
+Collect the events in do_vmi_align_munmap() on a local list and splice
+it to the caller's list only when the unmap completes, because mremap()
+may already have events for earlier unmaps on that list.
 
-                                           2. migration_entry_wait()
-                                             softleaf_to_folio(entry)
-                                             page_folio() -> new_head
-                                             (not the old head any more)
+Drop the pending events with a new userfaultfd_unmap_abort() helper when
+do_vmi_align_munmap() or __mmap_setup() fail.
 
-3. prep_compound_page(new_head, new_order)
-     __SetPageHead(new_head)
-       tmp = new_head->flags.f  <-- load; PG_waiters == 0 in tmp
-
-                                           4. folio_set_waiters(new_head)
-                                             set_bit(PG_waiters, &flags.f)
-                                             enqueue on waitqueue, sleep
-
-5.     new_head->flags.f = tmp | (1UL << PG_head)
-       <-- store; overwrites step 4, PG_waiters == 0 again
-
-Later, folio_unlock(new_folio) sees no PG_waiters, skips folio_wake_bit(),
-and CPU1 can remain blocked indefinitely.
-
-Fix it by setting PG_head along with other flags in new_folio->flags before
-smp_wmb() and clear_compound_head(). The remaining compound page metadata
-is set after clear_compound_head(). In that way, after
-clear_compound_head() makes new_folio visible, nothing overwrites the
-PG_waiters from softleaf_entry_wait_on_locked() by modifying
-new_folio->flags non-atomically.
-
-While at it, use data_race() to suppress the KCSAN issue reported by Ye
-Liu's patch (the second Closes) on reading folio->flags in
-__split_folio_to_order().
-
-Suggested-by: Kiryl Shutsemau <kas@kernel.org>
-Reported-by: David Hildenbrand <david@kernel.org>
-Closes: https://lore.kernel.org/all/DMHE8BEEER1H.2BIY52NXATPIA@nvidia.com/
-Reported-by: Ye Liu <ye.liu@linux.dev>
-Closes: https://lore.kernel.org/all/20261029-data_race_huge_mem-v1-1-112e331291c1@linux.dev/
-Fixes: c010d47f107f6 ("mm: thp: split huge page to any lower order pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Link: https://patch.msgid.link/20261110-fix-split_folio_to_order-race-v4-1-cc5042f33408@nvidia.com
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Replaced prep_compound_page() with __prep_compound_page() in __split_huge_page_tail() (no __split_folio_to_order() here), using plain unsigned long flags and migration_entry_wait() in comments. ]
+Link: https://lore.kernel.org/20261101-uffd-unmap-abort-v1-1-1588d7a7c61a@kernel.org
+Fixes: 65ac132027a8 ("userfaultfd: fix regression in userfaultfd_unmap_prep()")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Noah Weinberger <NoahWeinberger2003@proton.me>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: <stable@vger.kernel.org>
+[ sashal: Moved the UFFD unmap-abort calls from upstream's __mmap_setup() failure paths into __mmap_region(), calling abort only when clear_ptes is still set, plus a return error; to avoid fallthrough. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/huge_memory.c | 32 ++++++++++++++++++++++++++++----
- mm/internal.h    |  1 +
- mm/page_alloc.c  | 17 +++++++++++++++--
- 3 files changed, 44 insertions(+), 6 deletions(-)
+ fs/userfaultfd.c                 | 19 +++++++++++++++++++
+ include/linux/userfaultfd_k.h    |  5 +++++
+ mm/mmap.c                        |  4 ++++
+ mm/vma.c                         | 14 +++++++++++++-
+ tools/testing/vma/vma_internal.h |  4 ++++
+ 5 files changed, 45 insertions(+), 1 deletion(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 6d5a615107a80..5648ea00d94fa 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -3226,6 +3226,7 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
- 	 * Don't pass it around before clear_compound_head().
- 	 */
- 	struct folio *new_folio = (struct folio *)page_tail;
-+	unsigned long new_flags;
- 
- 	VM_BUG_ON_PAGE(atomic_read(&page_tail->_mapcount) != -1, page_tail);
- 
-@@ -3242,8 +3243,15 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
- 	 * unreferenced sub-pages of an anonymous THP: we can simply drop
- 	 * PG_anon_exclusive (-> PG_mappedtodisk) for these here.
- 	 */
--	page_tail->flags &= ~PAGE_FLAGS_CHECK_AT_PREP;
--	page_tail->flags |= (head->flags &
-+	new_flags = page_tail->flags & ~PAGE_FLAGS_CHECK_AT_PREP;
-+	/*
-+	 * data_race() is used because folio->flags is only read here,
-+	 * but a reference-less writer can still write to it, e.g.,
-+	 * PG_waiters update from migration_entry_wait().
-+	 * The flag is not transferred to new_flags as it is
-+	 * folio specific, so it is not lost.
-+	 */
-+	new_flags |= data_race(head->flags) &
- 			((1L << PG_referenced) |
- 			 (1L << PG_swapbacked) |
- 			 (1L << PG_swapcache) |
-@@ -3260,7 +3268,19 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
- 			 (1L << PG_arch_3) |
- #endif
- 			 (1L << PG_dirty) |
--			 LRU_GEN_MASK | LRU_REFS_MASK));
-+			 LRU_GEN_MASK | LRU_REFS_MASK);
-+
-+	/*
-+	 * Set PG_head before smp_wmb() and clear_compound_head().
-+	 * After clear_compound_head() marks page_tail as a folio of its
-+	 * own, page_tail->flags must not be modified by plain RMWs.
-+	 * A plain RMW can cause a loss of atomic PG_* updates from
-+	 * a reference-less writer, e.g., setting PG_waiters via
-+	 * migration_entry_wait().
-+	 */
-+	if (new_order)
-+		new_flags |= 1L << PG_head;
-+	WRITE_ONCE(page_tail->flags, new_flags);
- 
- 	/* ->mapping in first and second tail page is replaced by other uses */
- 	VM_BUG_ON_PAGE(tail > 2 && page_tail->mapping != TAIL_MAPPING,
-@@ -3290,7 +3310,11 @@ static void __split_huge_page_tail(struct folio *folio, int tail,
- 	 */
- 	clear_compound_head(page_tail);
- 	if (new_order) {
--		prep_compound_page(page_tail, new_order);
-+		/*
-+		 * PG_head is set above, so only set up the remaining
-+		 * metadata on head page and tail pages.
-+		 */
-+		__prep_compound_page(page_tail, new_order);
- 		folio_set_large_rmappable(new_folio);
+diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
+index 77b295cb39906..3f836108047a8 100644
+--- a/fs/userfaultfd.c
++++ b/fs/userfaultfd.c
+@@ -857,6 +857,25 @@ void userfaultfd_unmap_complete(struct mm_struct *mm, struct list_head *uf)
  	}
- 
-diff --git a/mm/internal.h b/mm/internal.h
-index 0cb49d2a51025..11f108f6d024e 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -729,6 +729,7 @@ static inline void prep_compound_tail(struct page *head, int tail_idx)
  }
  
- extern void prep_compound_page(struct page *page, unsigned int order);
-+void __prep_compound_page(struct page *page, unsigned int order);
- 
- void post_alloc_hook(struct page *page, unsigned int order, gfp_t gfp_flags);
- extern bool free_pages_prepare(struct page *page, unsigned int order);
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index f3383313d6d80..4cc138ca61dd8 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -590,18 +590,31 @@ static inline bool pcp_allowed_order(unsigned int order)
-  * This usage means that zero-order pages may not be compound.
-  */
- 
--void prep_compound_page(struct page *page, unsigned int order)
-+/*
-+ * Set up the metadata on head page and tail pages.
-+ * Caller must set PG_head before this.
-+ */
-+void __prep_compound_page(struct page *page, unsigned int order)
- {
- 	int i;
- 	int nr_pages = 1 << order;
- 
--	__SetPageHead(page);
- 	for (i = 1; i < nr_pages; i++)
- 		prep_compound_tail(page, i);
- 
- 	prep_compound_head(page, order);
- }
- 
-+/*
-+ * PG_head is set non-atomically. It should be used when no one else can modify
-+ * @page's flags.
-+ */
-+void prep_compound_page(struct page *page, unsigned int order)
++void userfaultfd_unmap_abort(struct list_head *uf)
 +{
-+	__SetPageHead(page);
-+	__prep_compound_page(page, order);
++	struct userfaultfd_unmap_ctx *unmap_ctx, *n;
++
++	if (!uf)
++		return;
++
++	list_for_each_entry_safe(unmap_ctx, n, uf, list) {
++		struct userfaultfd_ctx *ctx = unmap_ctx->ctx;
++
++		atomic_dec(&ctx->mmap_changing);
++		VM_WARN_ON_ONCE(atomic_read(&ctx->mmap_changing) < 0);
++		userfaultfd_ctx_put(ctx);
++
++		list_del(&unmap_ctx->list);
++		kfree(unmap_ctx);
++	}
 +}
 +
- static inline void set_buddy_order(struct page *page, unsigned int order)
+ static int userfaultfd_release(struct inode *inode, struct file *file)
  {
- 	set_page_private(page, order);
+ 	struct userfaultfd_ctx *ctx = file->private_data;
+diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
+index 630a46b62dd81..a8b42e03b09ec 100644
+--- a/include/linux/userfaultfd_k.h
++++ b/include/linux/userfaultfd_k.h
+@@ -279,6 +279,7 @@ extern int userfaultfd_unmap_prep(struct vm_area_struct *vma,
+ 		unsigned long start, unsigned long end, struct list_head *uf);
+ extern void userfaultfd_unmap_complete(struct mm_struct *mm,
+ 				       struct list_head *uf);
++void userfaultfd_unmap_abort(struct list_head *uf);
+ extern bool userfaultfd_wp_unpopulated(struct vm_area_struct *vma);
+ extern bool userfaultfd_wp_async(struct vm_area_struct *vma);
+ 
+@@ -401,6 +402,10 @@ static inline void userfaultfd_unmap_complete(struct mm_struct *mm,
+ {
+ }
+ 
++static inline void userfaultfd_unmap_abort(struct list_head *uf)
++{
++}
++
+ static inline bool uffd_disable_fault_around(struct vm_area_struct *vma)
+ {
+ 	return false;
+diff --git a/mm/mmap.c b/mm/mmap.c
+index e2c51c6ed83d2..388d0ab2c4907 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1595,8 +1595,12 @@ static unsigned long __mmap_region(struct file *file, unsigned long addr,
+ 		vm_unacct_memory(charged);
+ 
+ abort_munmap:
++	if (vms.clear_ptes)
++		userfaultfd_unmap_abort(uf);
+ 	vms_abort_munmap_vmas(&vms, &mas_detach);
++	return error;
+ gather_failed:
++	userfaultfd_unmap_abort(uf);
+ 	return error;
+ }
+ 
+diff --git a/mm/vma.c b/mm/vma.c
+index 6f50712eb9b6d..4d2854cebef57 100644
+--- a/mm/vma.c
++++ b/mm/vma.c
+@@ -1364,9 +1364,18 @@ int do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 	mt_init_flags(&mt_detach, vmi->mas.tree->ma_flags & MT_FLAGS_LOCK_MASK);
+ 	mt_on_stack(mt_detach);
+ 	struct vma_munmap_struct vms;
++	struct list_head *uf_unmaps;
++	LIST_HEAD(uf_new_unmaps);
+ 	int error;
+ 
+-	init_vma_munmap(&vms, vmi, vma, start, end, uf, unlock);
++	/*
++	 * @uf may already hold events of earlier successful unmaps, e.g. in
++	 * mremap().
++	 * Collect new events on a separate list so they can be dropped if this
++	 * unmap fails, and splice them into @uf on success.
++	 */
++	uf_unmaps = uf ? &uf_new_unmaps : NULL;
++	init_vma_munmap(&vms, vmi, vma, start, end, uf_unmaps, unlock);
+ 	error = vms_gather_munmap_vmas(&vms, &mas_detach);
+ 	if (error)
+ 		goto gather_failed;
+@@ -1376,12 +1385,15 @@ int do_vmi_align_munmap(struct vma_iterator *vmi, struct vm_area_struct *vma,
+ 		goto clear_tree_failed;
+ 
+ 	/* Point of no return */
++	if (uf)
++		list_splice_tail(&uf_new_unmaps, uf);
+ 	vms_complete_munmap_vmas(&vms, &mas_detach);
+ 	return 0;
+ 
+ clear_tree_failed:
+ 	reattach_vmas(&mas_detach);
+ gather_failed:
++	userfaultfd_unmap_abort(&uf_new_unmaps);
+ 	validate_mm(mm);
+ 	return error;
+ }
+diff --git a/tools/testing/vma/vma_internal.h b/tools/testing/vma/vma_internal.h
+index 213e40afa8ee3..a472f1b1c4fb2 100644
+--- a/tools/testing/vma/vma_internal.h
++++ b/tools/testing/vma/vma_internal.h
+@@ -834,6 +834,10 @@ static inline int userfaultfd_unmap_prep(struct vm_area_struct *vma,
+ 	return 0;
+ }
+ 
++static inline void userfaultfd_unmap_abort(struct list_head *)
++{
++}
++
+ static inline void mmap_write_downgrade(struct mm_struct *)
+ {
+ }
 -- 
 2.53.0
 
