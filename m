@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918034;
-	b=um9xwFcuVDpjZGYZ8fR6GFszLr0cR6dJAo5H3iUFHmwnng1WwL4q6mofgMLJPeXeF5wl
-	 7Xgg3X13kwYud31nZsbSfKiAFz35g47XZdqD5Rtky8U3oDilKfuws4r6sIpgSXLb41r+w
-	 6G997GDbKSP6lpccyX0Vq9V/9wQgIPPTvmWWP8WREZUv1AxFGXvMEgse1/JRtZHHL8tiB
-	 QvfSIxD84ba6lBZZCRdsVUHCocp7eEf7S1QXMR4eoLYsApbPLlT7jejU3zUAPw+WVAuHk
-	 D8ajFbg88oF8zipw6VSnrnq2qt1Vn23I/Q0SPTZu9A/Uf2+0dqFUC0BVpZkNWoZaerg==
+	t=1796918037;
+	b=aM7b9IJPdhkw/6THpg7URo6BCr36z9bXepy2gjbWyKklczKSOuZs3dJM2mSJF5qRdY1O
+	 y6d6ucJhdL5DcqGa0/k4CMmIF9QjP1z0uERGoBLtiX1av+s2sAuN0TbKTTmrbXdCk24+S
+	 Q5GN496FSzhy1p42vwqtc/r2JTMaj8FpdBD91e+xxRs9uOe9bQcB9WZ0wO+gagm4sbO1z
+	 etMnKYxi8dVLBN10VpBr+UFEXXnK7mfQ4RMom9VbOSCNIjvdF4fV5/OBxuj13dusOknNN
+	 rANa7N7ucyZlkBNtnAXfA64Uv1lYKwiSlfCGVtHnDrPmbQvmin5Tio/zlcN2e97BwOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=59C5kDR9XkLkXHQTXwLqVWpGwxIzNkbLfYmJngSnPtU=;
-	b=sPCzpHiGlk0T5uQHs/vLCLpnXZFbpTohnmEbGDa9LIwWbiD6Wg+d/MOEwPxbLpXk8Emq
-	 3XYoGUuz+xSOBYk+ibk53ZPJOs7qK43PGf40EozP5u3KqjxIzzU7plxCAqplzWD99PBGS
-	 8h0OMsB2DtqD/kfFqRJ6ml0E5BwLKw3D0daDfUX26zOWfgukytqrZ3EnCrgE92D8lWlhB
-	 LDA5XUDBSxCZZ7BsWRaITAqJ9MyOdaNhAaPpgjuht9ptjf0dw/EuueEGztj9bE68xT649
-	 phF308tPjFXVG2jvZd05VyQwsyuIYCwqMOgCjeiwYRjVBTmLRRZ+DLAUpDjhLA/OU1g==
+	bh=gIXPtJ6RqNxD2UmGAtVZ0sBEFfYFk+lHIxFJk0jVmGg=;
+	b=vrQqVjDrrSHVHm9q636LJNPC1u/rrECu7p6eGrvDiUM6yins6r7whzWvKKcfzfvK51c5
+	 UTzu8PNo7Rc/U47XwTwcFHi5ZsXLHr10GS8GOPKkG/W5iKfFmF+cAUe1cRUK3imPc/0kk
+	 dtZEuQrtYAXpo32TLsk9EgP1XiAzzAKe3IYUHpTta5APhZeGSoNsk3RFSvUISEYKOzU9p
+	 rR12VMR9s63e5tBpBuxiCwgg+eAd8DsYpWpfMGhw31qZCmI/0oLDTwVUiHJLTomB14CWi
+	 BhH1tRuyNs+ZKH7u7irkXjEEn8nePISj/m4z/F9ZPpgM0XiZFbMgHQVzHQNhMODlhcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xHaxxQRh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="n/Js0Urh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2CAD606A325;
-	Thu, 10 Dec 2026 15:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06114606A31D;
+	Thu, 10 Dec 2026 15:53:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xHaxxQRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52DD81F00A1A;
-	Thu, 10 Dec 2026 15:53:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n/Js0Urh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2220E1F00A14;
+	Thu, 10 Dec 2026 15:53:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918033;
-	bh=59C5kDR9XkLkXHQTXwLqVWpGwxIzNkbLfYmJngSnPtU=;
+	s=korg; t=1796918036;
+	bh=gIXPtJ6RqNxD2UmGAtVZ0sBEFfYFk+lHIxFJk0jVmGg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xHaxxQRhG7y7TNUKRMTxWFhBaXTc2auxsQUBwUoE4xlPr5ikrD3ZQfuAAh7hTZ6Vx
-	 almuXDLkFMZr2lX/BJXXiJNbUC5iBr7xhYe58tDOsRFvRYtJwJEA+WCnvxYSJVAX0W
-	 WPr0c4kCQ/lTnyHBLFDdO1EqAzcb1wAZdLzu/3lg=
+	b=n/Js0Urh7cGvG0MXKRsdi4CHaZ2Xa9Je8RBbKfavpR8VKEeCULa/cN1bRqszBjdIB
+	 SXS245TvY/ZcwO9+FhasGrcXb6BmnfXJHr9ng9hPNFfdXQrFWZi6D/wxcWTzkVq+GT
+	 b3DXJfxox06QEtnOEMGKrUucNa7GyB9CQs0HnLeQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiwoo Kim <arpe1618@gmail.com>,
-	Juergen Gross <jgross@suse.com>
-Subject: [PATCH 6.1 402/443] xen-netback: reset the hash configuration when the control ring goes away
-Date: Thu, 10 Dec 2026 14:40:05 +0100
-Message-ID: <20261210134030.753126949@linuxfoundation.org>
+	Mark Syms <mark.syms@citrix.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 403/443] xen-netfront: unregister the XDP rxq before destroying its page_pool
+Date: Thu, 10 Dec 2026 14:40:06 +0100
+Message-ID: <20261210134030.778394933@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,82 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiwoo Kim <arpe1618@gmail.com>
+From: Mark Syms <mark.syms@citrix.com>
 
-commit d369d8cad458e6d1cc66b92a3f9e03c7286b7b45 upstream.
+commit 98a283a1f3d66342eea6d766a836eaf23694e0a0 upstream.
 
-The hash configuration (algorithm, hash types, key and mapping size) is
-set up by the frontend through the control ring, but it is kept when the
-control ring is disconnected. xenvif_disconnect_ctrl() only flushes the
-hash cache, and only if a control ring was connected.
+Each receive queue registers its page_pool as the XDP memory model,
+which takes a second reference on the pool. On disconnect,
+xennet_disconnect_backend() calls page_pool_destroy() but never
+unregisters the rxq, so the pool's user count never reaches zero and
+the pool is never released, together with the receive buffers that
+xennet_release_rx_bufs() has just recycled into it. Every
+suspend/resume or backend reconnect therefore leaks one pool per
+receive queue. The pool never begins shutdown, so the page_pool stall
+warning does not fire and the leak is silent.
 
-Whether to provide a control ring is up to the frontend on every
-connection: connect_ctrl_ring() simply skips it when the frontend has
-not published "ctrl-ring-ref". If the frontend connects again without a
-control ring and with more than one queue, xenvif_select_queue() keeps
-hashing packets with the old algorithm and hash types and populates the
-hash cache. Nothing flushes the cache when that connection goes away,
-because there is no control ring. When the frontend later connects with
-a control ring again, xenvif_init_hash() finds a non-empty cache and
-hits BUG_ON(vif->hash.cache.count).
+Unregister the rxq before destroying the pool, and clear the pointer
+so that a second disconnect without a reconnect is harmless.
 
-The configuration has outlived the control ring since the control
-protocol was added. Commit c0fcded2e687 ("xen-netback: only
-deinitialized hash if it was initialized") made the flush conditional on
-a connected control ring, and commit a2288d4e3559 ("xen-netback: don't
-populate the hash cache on XenBus disconnect") added the BUG_ON() that
-now fires. With the stale algorithm, the backend also keeps passing hash
-values to a frontend that has not enabled hashing on the new connection.
+The leak was observed in CI testing: in XenServer suspend/resume
+stress runs, HVM guests lost available memory on every cycle until
+they stalled. Over 100 suspend/resume cycles the loss scaled with the
+number of VIFs, on Debian 12 (6.1.0-50) and Ubuntu 26.04 (7.0.0-30)
+guests alike; the missing unregister was then found by code
+inspection. Reproducing it needs no kernel modification: suspend and
+resume a guest repeatedly and compare MemAvailable.
 
-Reset the hash configuration in xenvif_deinit_hash(), right after the
-cache has been flushed. In xenvif_disconnect_ctrl(), unbind the control
-interrupt before calling xenvif_deinit_hash(), so that no control
-request still being handled can set the configuration again. A
-connection without a control ring then no longer hashes packets into
-the cache, and the cache is empty when the next control ring is
-connected.
+Tested on Debian 12 HVM guests on XenServer 9 (Xen 4.21, AMD EPYC),
+running two builds of the same 6.1.192 source with and without this
+patch. Over 100 suspend/resume cycles the unpatched kernel lost
+1107 KiB per cycle with one VIF and 2279 KiB with two; the patched
+kernel lost 51 and 42 KiB. On current mainline the patch builds
+without warnings at W=1 but was not boot-tested, and kernel selftests
+were not run.
 
-This is XSA-547.
+An AI coding assistant (Claude Code) was used to locate the cause,
+write the fix and draft this changelog.
 
-Fixes: 40d8abdee806 ("xen-netback: add control protocol implementation")
+Fixes: 6c5aa6fc4def ("xen networking: add basic XDP support for xen-netfront")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
-Reviewed-by: Juergen Gross <jgross@suse.com>
+Signed-off-by: Mark Syms <mark.syms@citrix.com>
+Link: https://patch.msgid.link/20261124091806.2736453-1-mark.syms@citrix.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/xen-netback/hash.c      |   10 ++++++++++
- drivers/net/xen-netback/interface.c |    2 +-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ drivers/net/xen-netfront.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/net/xen-netback/hash.c
-+++ b/drivers/net/xen-netback/hash.c
-@@ -464,4 +464,14 @@ void xenvif_init_hash(struct xenvif *vif
- void xenvif_deinit_hash(struct xenvif *vif)
- {
- 	xenvif_flush_hash(vif);
-+
-+	/* The hash configuration was set up through the control ring that
-+	 * is going away. Reset it, so that a later connection without a
-+	 * control ring does not keep hashing packets into the hash cache,
-+	 * which is only flushed when a control ring is disconnected.
-+	 */
-+	vif->hash.alg = XEN_NETIF_CTRL_HASH_ALGORITHM_NONE;
-+	vif->hash.flags = 0;
-+	memset(vif->hash.key, 0, sizeof(vif->hash.key));
-+	vif->hash.size = 0;
- }
---- a/drivers/net/xen-netback/interface.c
-+++ b/drivers/net/xen-netback/interface.c
-@@ -816,9 +816,9 @@ void xenvif_disconnect_data(struct xenvi
- void xenvif_disconnect_ctrl(struct xenvif *vif)
- {
- 	if (vif->ctrl_irq) {
--		xenvif_deinit_hash(vif);
- 		unbind_from_irqhandler(vif->ctrl_irq, vif);
- 		vif->ctrl_irq = 0;
-+		xenvif_deinit_hash(vif);
- 	}
+--- a/drivers/net/xen-netfront.c
++++ b/drivers/net/xen-netfront.c
+@@ -1857,7 +1857,10 @@ static void xennet_disconnect_backend(st
+ 		queue->tx.sring = NULL;
+ 		queue->rx.sring = NULL;
  
- 	if (vif->ctrl.sring) {
++		if (xdp_rxq_info_is_reg(&queue->xdp_rxq))
++			xdp_rxq_info_unreg(&queue->xdp_rxq);
+ 		page_pool_destroy(queue->page_pool);
++		queue->page_pool = NULL;
+ 	}
+ }
+ 
 
 
