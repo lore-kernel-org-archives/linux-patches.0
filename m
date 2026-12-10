@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914133;
-	b=JPSa9EQ7NAdQGf8zY+rgQglDILl5K37/yF6tnhzGdMXb6xd23ikUR69GicVzgjY9b9wl
-	 L7ypLtSy4YXX4O11G8zdU2MHxPS/OkyJbLO+BLzkBQlmvUAAyqfImKAUB0QDfMi4U1ro4
-	 TQ9m9leiSgv3A6XuXfJNlnwrlqlema5eBzbKJunLDHN1d91dUHnq2SnpuIZQegubFNDbX
-	 WTCwRXVijWNR3LXwUc4OVZlGbQVTY8YNrunTXckhsnZngSaW0kfzZ2OKr8EvzUCAaxm7X
-	 2bWoYn/N/GptN979ayD8RLdfNpFmjtxvGU6s6k0jGimJ3iVu/ePvpElu51rwgjuk41g==
+	t=1796914136;
+	b=WrMg+dNhOdOV9ifRKio6p1hpU6IKizfAn4lREoefuXXCMaHig9IyTPnDjMQGRRTv/a/V
+	 SERjE80/b7Z+FFNu2VH2ru3l8w/5U2atwZtJjlvUX++Pwk1jAcR8Olf/WsYrhaNwxmj/Y
+	 jMWsUM/Cdu84bQA5IKhXjv8Fzx8NjDmNtf03Gbnb+NpiuYzmK+rymrc2EkW+xkKTSlvz3
+	 vCn5Dy6o9Z2IIpmCCPpTWJp6Sy4lNbYtfLHC0HktBpg9xrIS+aBQtCB/Qn4TqPpKBC5RF
+	 jmGnfI24c8WW5dshAYrO4igCNhse1aoi8YSxkZKlNjxxcZo+k/SSTFrtRs/cDUFIK3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AT941Pi6eMmgtl3oUmLYaV5jVyP/xzyBDRE0BGwWebo=;
-	b=N+8CXavySdNckiy2Uj5FwXlBQPaI4BVYFwd+LECP6E8180QNhlDQGds06Hgm558iZ2MV
-	 g594D04q2NvqQVk4rvozDvsWkpIasc7GaeKl9G76ucqlP0FkQlJrPmGbc2YPDVjF2r9OC
-	 nDAxUGolBper0GFePqtawwG5+gBtx3Oi6ULbIdHkkWAPZ+1L0oD0DioNbzQ408q6/zvek
-	 O3VPFMERvgMG+wGrb4fB+6mOih2/Q5c9etUi3lm7s/KMcm2YWtdubenBOvSxJrUwjH1Uv
-	 vEjmNGs+DaU+nVqsfI0qioLL8HZFdNKqknlfFe7raJvt9L71n8rtaMqhgmmVVKGAJWw==
+	bh=W5leoMtLupBjV+WJlqUJJuqwLG2Z3cOGKHt7/tXBTNY=;
+	b=S/ALrqdY5TiAEMsZKiSZ/Wf/nAkEqBk4rFXtF/TglRLsfAhdtof+zPxgMAEY8czaMhlg
+	 xzxZe/9zekXwnwYeH4eXKp/qiCZy6TffS1pgOOBJqO82ZKuJXTtWbfYXikqz943qbBbE5
+	 a9CbF/TmaU9FD5cCfcSq4frfGZvET/zqXoN/A8Jh2quMlVCQMmgS9NuPqiYbDnlwCa+XV
+	 C0tMK4ya/bw2uHxWhNWfYdMRp2UohNJacv/5yACqTMVjKl3s+rLv7azSCBDPowx5kCODt
+	 HqyfLFOuNE6yNAHTQmfoFuz1tprH/4zVIBdMLl8NB54/+DT3ZSYSIqDHwpAYWmhi8Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IUSWSXbC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9cPa2OT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E2FD606A32E;
-	Thu, 10 Dec 2026 14:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0293606A330;
+	Thu, 10 Dec 2026 14:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IUSWSXbC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F3B31F0092B;
-	Thu, 10 Dec 2026 14:48:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c9cPa2OT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC0321F0092B;
+	Thu, 10 Dec 2026 14:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914132;
-	bh=AT941Pi6eMmgtl3oUmLYaV5jVyP/xzyBDRE0BGwWebo=;
+	s=korg; t=1796914135;
+	bh=W5leoMtLupBjV+WJlqUJJuqwLG2Z3cOGKHt7/tXBTNY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IUSWSXbCTw2dAFLEhQkRkRBF0xWcidDbbtDIaSKGl6MTkGtaI6fM9gF7HNnfbjEjt
-	 5uCz+DPWsUZewQ/hTJptvz8PpsBh7LbKZ5wnOq1M3ecR2TORQvnE7pKdnreTb+51qP
-	 d/sziDV9tyrApB79Oi+24Wm2aRmSbxg2QHW+tbnA=
+	b=c9cPa2OTcgprYx2HRW6C2TFVoQJif4L+xPYZQX9MBiSuBM575wHsAyFacwwbTK81M
+	 IbQuvWP/SCmr4zyBs1DjiMGR9dT3fHNO1txZ1+d4oZ4zgvq8fsJGHF4hEqJ+sslcO7
+	 b9t8vzO4wjpZVECtyojJeVjX60VH2DfG34Qg7FYY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Daehyeon Ko <4ncienth@gmail.com>,
+	Chris Mason <mason@kernel.org>,
 	Muchun Song <muchun.song@linux.dev>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
 	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
@@ -81,12 +80,13 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sven Schnelle <svens@linux.ibm.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	Gerd Hoffmann <kraxel@redhat.com>,
-	Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
 	luojiajun <luojiajun3@huawei.com>,
 	Ackerley Tng <ackerleytng@google.com>
-Subject: [PATCH 6.12 159/592] hugetlbfs: fix unmapping folios from private VMAs
-Date: Thu, 10 Dec 2026 14:33:50 +0100
-Message-ID: <20261210134036.503266584@linuxfoundation.org>
+Subject: [PATCH 6.12 160/592] mm/hugetlb: fix mremap() racing with page migration
+Date: Thu, 10 Dec 2026 14:33:51 +0100
+Message-ID: <20261210134036.531692614@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -108,33 +108,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit da48afefa78d358da74e7cef435e18c28451277a upstream.
+commit 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca upstream.
 
-hugetlb_unmap_file_folio() assumes vm_private_data points to a struct
-hugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA
-locking was extended to private VMAs, this can also happen when
-vm_private_data contains a resv_map pointer; treating it as a
-hugetlb_vma_lock corrupts memory and can cause crashes or hangs.
+Migration of anon hugetlb folios walks the anon_vma, so the file's
+i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
 
-Only take the VMA lock when a shareable lock exists, as additional locking
-is only needed for PMD table sharing. The fault mutex and i_mmap_rwsem
-already provide the required protection for private VMAs.
+There are various issues with that. Most importantly, move_huge_pte()
+releases both page table locks before the TLB is flushed. Migration can
+then find the destination entry and finish migration, reusing the old
+folio while the TLB still has entries cached.
 
-Fix generated by an LLM and sent by Josef Bacik in private.
+Hold the anon_vma write lock across the move and the final TLB flush.
+This also prevents concurrent rmap walks from missing entries moved
+during rollback.
 
-[david@kernel.org: simplify description and comment]
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
-Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+When we must allocate a destination page table, flush the TLB before
+dropping the anon_vma lock, then reacquire it after allocation.
+
+Dropping the lock only works around lockdep: hugetlb folios are not
+reclaimed or migrated by allocation compaction, but their anon_vmas
+share the lock class used by ordinary anonymous memory. Having a
+separate lock class for hugetlb's anon_vma (like already done for
+i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
+
+There is a concern that this can block page migration of anonymous
+folios quite a while ... which is not really different to what happens
+to page-cache folios today. If ever a problem, we can temporarily
+release the lock.
+
+So let's keep it simple for now.
+
+It is a shame that hugetlb has to implement everything core-mm implements
+in a different way that just screams for problems.
+
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
+Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Daehyeon Ko <4ncienth@gmail.com>
-  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
 Acked-by: Muchun Song <muchun.song@linux.dev>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490430300.482102.17633361840450824485.b4-reply@b4
+  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Oscar Salvador <osalvador@suse.de>
 Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
@@ -169,36 +186,70 @@ Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
 Cc: Sven Schnelle <svens@linux.ibm.com>
 Cc: Arnd Bergmann <arnd@arndb.de>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Chris Mason <mason@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
 Cc: luojiajun <luojiajun3@huawei.com>
 Cc: Ackerley Tng <ackerleytng@google.com>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- fs/hugetlbfs/inode.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/hugetlb.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 ---
- fs/hugetlbfs/inode.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ mm/hugetlb.c |   21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -486,6 +486,16 @@ retry:
- 		if (!hugetlb_vma_maps_page(vma, v_start, page))
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5525,6 +5525,7 @@ unsigned long move_hugetlb_page_tables(s
+ {
+ 	struct hstate *h = hstate_vma(vma);
+ 	struct address_space *mapping = vma->vm_file->f_mapping;
++	struct anon_vma *anon_vma = vma->anon_vma;
+ 	unsigned long sz = huge_page_size(h);
+ 	struct mm_struct *mm = vma->vm_mm;
+ 	unsigned long old_end = old_addr + len;
+@@ -5548,6 +5549,8 @@ unsigned long move_hugetlb_page_tables(s
+ 	/* Prevent race with file truncation */
+ 	hugetlb_vma_lock_write(vma);
+ 	i_mmap_lock_write(mapping);
++	if (anon_vma)
++		anon_vma_lock_write(anon_vma);
+ 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
+ 		const unsigned long offset_to_last_entry =
+ 			(old_addr | last_addr_mask) - old_addr;
+@@ -5587,7 +5590,20 @@ unsigned long move_hugetlb_page_tables(s
  			continue;
+ 		}
  
-+		/*
-+		 * We only need additional VMA locking here for PMD table
-+		 * sharing, which synchronizes on the shareable lock.
-+		 */
-+		if (!__vma_shareable_lock(vma)) {
-+			unmap_hugepage_range(vma, v_start, v_end, NULL,
-+					     ZAP_FLAG_DROP_MARKER);
-+			continue;
+-		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
++		dst_pte = hugetlb_walk(new_vma, new_addr, sz);
++		if (!dst_pte) {
++			/*
++			 * We can allocate memory under anon_vma lock with hugetlb,
++			 * but lockdep does not know about that. So for now we simply
++			 * flush the TLB and temporarily drop the lock.
++			 */
++			tlb_flush_mmu_tlbonly(&tlb);
++			if (anon_vma)
++				anon_vma_unlock_write(anon_vma);
++			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
++			if (anon_vma)
++				anon_vma_lock_write(anon_vma);
 +		}
-+
- 		if (!hugetlb_vma_trylock_write(vma)) {
- 			vma_lock = vma->vm_private_data;
- 			/*
+ 		if (!dst_pte)
+ 			break;
+ 
+@@ -5595,7 +5611,10 @@ unsigned long move_hugetlb_page_tables(s
+ 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
+ 	}
+ 
++	/* Flush pending moves before allowing migration to walk the entries. */
+ 	tlb_flush_mmu_tlbonly(&tlb);
++	if (anon_vma)
++		anon_vma_unlock_write(anon_vma);
+ 	huge_pmd_unshare_flush(&tlb, vma);
+ 
+ 	mmu_notifier_invalidate_range_end(&range);
 
 
