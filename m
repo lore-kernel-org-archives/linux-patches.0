@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916942;
-	b=bME6FpuYvO1NhLgDnbK3NfHkIZb7XyJqf42OP6nS6OsrfDv+b7IICs31Mg8f+sejshYh
-	 3Cfx2vf79nXcsADMmKE7sf99wKoQhhW4T8ZP9Gqmqx658QqTO1O5D7W4vVFKFoFVlr0em
-	 BtaVub5Cq58UA572+2jLQOAo+BvFpXfjBJJlaxWOdxNmBjEv3XKAG40s6zgXm6LX6g0Tm
-	 RlFyhnF5zMowDA2Zky9tneq+A9AtpemmZcc+rU+izYJgl8sWlJ30yfk9w/8+mB/2QVgQF
-	 ef0f3zzoqI4qH0wvbIR9d7KBpCMyh77m4MfaZp3REcunY66ACijF32gXtUjDu/yYC5g==
+	t=1796916946;
+	b=2INiTKWorT60o3LLd9Ec+vd3CUpKyZVOlV4YXJGTzMDwqIHYKDZqr7wx7FUFg6Ade8rn
+	 h7kWVlR9YqAqu3ltmRYSfd+ElYAbOn1VrBq26P0A18o7MYSc2deyILeR2t3+O1D5uNh2P
+	 tAmOWOHSy8iMwbIn23NU67n6vy8yTuUVmZOCmI7Vfnr3gLksof+VRN72dtgBYCU+RLqvu
+	 tvzjyORrxjRtTxlVQcrTzpnItDSXZ/tF7Lfc+4mHPaeafIy6XfWiD1XmCqwcQ4Csx2Yow
+	 7am66/UJYSdI0OSruPxYrCpcaYtj2FbAup6ZGTMpQHXugBlRLGziCpGWtEuzY0RbFjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916942;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5cweLonQpLvy0rA9QglKRJc8xfWvCgTd6UR3hwu4oXs=;
-	b=yVGF5FHxp9oY0uBIHhCjKIup/cobVsuABHw/CGdxPxZcnz12gSrdQ4aqH7Qy0L2ATTMz
-	 v3L6kreD6EbpSbbJA2kpT363uAhT6KkDpGiotpbipSxG61jJXthyE98EnRhvz5W6107qO
-	 /CTnuHVLkYXPAMYBWyAUidamtJ1i41xm+nGOGAihYy0GLGxgzCGOhdnjWRVwCZ0VnGhx0
-	 Y3YlEtAyNu9lHaZblrREP1t/05taKNVouR5YgZ8vjEju2zcK6JoZKJJdP5kRWOhPFAN8i
-	 NJlHN442U0NGqeWTHx5z87Kc2KWTe8Jq50MZFq+fwqKWPpVIIHrEVBY291i/CGdj6Bw==
+	bh=69wHRXnQ/ksjoagkDmjZwQe2RbYMf5RmhpbRBpIfh1M=;
+	b=T4Fm+/uk2i3fNSpbFQdIaWSePw7QJyHtRBY0KWQGi/rpOXv90KzFXCwa9KEGkZ01dSp4
+	 6UhSUjHm7WJacgMxzl+lGJRFMipm1HSRMQ8E7F3jJYkBOL7IzvB+RCEcSecx3PW+Rgm8C
+	 HBCr9cfV3ICOJm/iz39kIy7P21BTv6KSmzC6HzniC2/yMKsBXrImy+o2nF4xJOhgb7Xh9
+	 8SAkCLF8P/0pFb6yagi056xpXW4Armjsg9sjXS/3JsP2VUNGDBb2u3UTR6pu5Tzj4s6Gu
+	 LF/tfkm/qZBAQtT3loNxdi+b9a1ni0A8C/UnE8KbEbevMQloq8b6FS5dHpTFfHyp10Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0/zWA0x1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yCjqeppW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E66606A31D;
-	Thu, 10 Dec 2026 15:35:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22ED0606A31A;
+	Thu, 10 Dec 2026 15:35:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0/zWA0x1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746B11F00936;
-	Thu, 10 Dec 2026 15:35:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yCjqeppW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774911F0092B;
+	Thu, 10 Dec 2026 15:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916942;
-	bh=5cweLonQpLvy0rA9QglKRJc8xfWvCgTd6UR3hwu4oXs=;
+	s=korg; t=1796916946;
+	bh=69wHRXnQ/ksjoagkDmjZwQe2RbYMf5RmhpbRBpIfh1M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0/zWA0x16brYsxR1FnDZhTPaG5DhLXy0aY6I7AM/kUw1EdrawD4pvsGUfXMrNUy38
-	 R+L4woVBcJgjeh5x0g/ed/FAnbTpvVmyU4GO6S3cL4AnxHKcDkNqCQ4AmXxsHwp9aC
-	 5oLbjAoBzFv9kbqOutRec2j9Kl0FK/mmJzLWLnD8=
+	b=yCjqeppWVffodgBGQrniDJHTl9otvF03do3i7hZ9M0J51WO09F2Uyi8ZPo4cSCRy/
+	 XWr2YszXaMeJLLuMHvVVgGQq4vxaTdN7MFahtrgN4R/5knckg5xVVVSgyZp9BhdC09
+	 ulRBDyoGm1GW7V4MvvLE+HPlvmMoX4as6VYY2r3k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ridong Chen <chenridong@xiaomi.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	"Garg, Shivank" <shivankg@amd.com>,
+	Chris Mason <mason@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 053/443] mm/migrate: move NR_FILE_THPS on cross-node migration
-Date: Thu, 10 Dec 2026 14:34:16 +0100
-Message-ID: <20261210134021.302817235@linuxfoundation.org>
+Subject: [PATCH 6.1 054/443] io_uring/net: dont copy msg_name on a recvmsg retry
+Date: Thu, 10 Dec 2026 14:34:17 +0100
+Message-ID: <20261210134021.329026669@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -78,90 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ridong Chen <chenridong@xiaomi.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit a2108a958143de74b4e5ddca12b01f05ecd030f9 ]
+Commit bbdf19889585f036692a0c77a1402a37cf07c417 upstream.
 
-When a page cache folio is migrated to another node,
-__folio_migrate_mapping() moves the per-node and per-memcg counters
-that are keyed off the folio's node: NR_FILE_PAGES, NR_SHMEM,
-NR_SHMEM_THPS, NR_SWAPCACHE and NR_FILE_DIRTY.  NR_FILE_THPS is not
-moved, although __filemap_add_folio() charges it to the source node and
-filemap_unaccount_folio() takes it off whatever node the folio lives on
-when it is removed.
+IORING_OP_RECVMSG with MSG_WAITALL can write past the end of the user's
+msg_name buffer, if a partial receive is retried and the source address
+is longer than the buffer.
 
-Commit 0b52c420350e ("mm: fix shmem THP counters on migration") added
-the NR_SHMEM_THPS case but not its file-backed counterpart.  Now that
-ext4, xfs, btrfs and erofs can all have PMD-sized page cache folios,
-migrating them via NUMA balancing, mbind(), migratepages, demotion or
-memory offlining leaks FileHugePages on the source node and underflows
-it on the destination, in both /sys/devices/system/node/nodeN/meminfo
-and memory.numa_stat.  The global value is unaffected, which is why this
-went unnoticed.
+msg_namelen is an in/out field: move_addr_to_user() reads the size of
+the buffer from it, and then stores the untruncated length of the
+address there. So the size is valid for one call to ____sys_recvmsg()
+only. But io_recvmsg() passes the same umsg and uaddr again when it
+retries a partial receive, and nothing restores msg_namelen in between:
 
-Reproducer, on a 2-node QEMU guest with THP set to "always":
+    msg_namelen = 16, AF_UNIX source address of 110 bytes
 
-  1. read a 256M ext4 file through a MADV_HUGEPAGE mapping while bound
-     to node 0, so its page cache is 128 PMD-sized folios on node 0;
-  2. move the mapping to node 1 with mbind(MPOL_MF_MOVE);
-  3. unmap the file and drop its page cache.
+                 size read    bytes copied    msg_namelen stored
+    receive 1    16           16              110
+    receive 2    110          110             110
 
-nr_file_hugepages in /sys/devices/system/node/nodeN/vmstat after each
-step (in units of PMD-sized folios):
+If the copy in the retry faults, the result of the request lacks the
+data that the retry took off the socket. A retry that hits EOF has no
+address, so it stores a msg_namelen of 0 while the buffer holds the
+address. And an address that is longer than the one before it is
+truncated to the length of the one before.
 
-                    without this patch     with this patch
-                     node0     node1       node0     node1
-  1. cached           128         0         128         0
-  2. migrated         128         0           0       128
-  3. dropped          128         0 (*)       0         0
+The fix used here is to copy the address out with the first part of the
+data only, and to leave msg_name and msg_namelen alone in the retries.
 
-  (*) the counter has underflowed to -128; negative values read as 0.
+The address is now that of the first part of the data and no longer that
+of the last part. The two differ only if the source address changes
+within one request: on an unconnected SOCK_SEQPACKET socket that
+receives from several peers, or if an AF_UNIX peer binds between two
+parts. A program that passes a msg_namelen smaller than its buffer got
+the whole address from the second receive on, and now gets the truncated
+address, as from recvmsg(2).
 
-Without the patch the 128 folios stay accounted to node 0 forever, and
-every further round adds another 128.  The same happens to the per-memcg
-per-node counter: after step 3, memory.stat of the cgroup shows
-"file_thp 0", while memory.numa_stat still shows
-"file_thp N0=268435456 N1=0".  With the patch both are 0.
+The retries also no longer reach audit_sockaddr(), so with an audit rule
+for IORING_OP_RECVMSG the event of the retry that completes the request
+can lack its SOCKADDR record. The event that keeps the record is that of
+the first partial receive, which audit logs as failed with -EAGAIN.
 
-Move NR_FILE_THPS together with NR_FILE_PAGES, using the same condition
-filemap_unaccount_folio() uses to take it off, so that THPs in the swap
-cache are left alone.
-
-Link: https://lore.kernel.org/20261025110209.4105994-1-ridong.chen@linux.dev
-Fixes: d68eccad3706 ("mm/filemap: Allow large folios to be added to the page cache")
-Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Gregory Price <gourry@gourry.net>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: "Garg, Shivank" <shivankg@amd.com>
-Cc: <stable@vger.kernel.org>
+Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/migrate.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ io_uring/net.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/mm/migrate.c b/mm/migrate.c
-index 2ba17adb14134..c3bb2ac647e99 100644
---- a/mm/migrate.c
-+++ b/mm/migrate.c
-@@ -485,6 +485,10 @@ int folio_migrate_mapping(struct address_space *mapping,
- 				__mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
- 				__mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
- 			}
-+		} else if (!folio_test_swapbacked(folio) &&
-+			   folio_test_pmd_mappable(folio)) {
-+			mod_lruvec_state(old_lruvec, NR_FILE_THPS, -nr);
-+			mod_lruvec_state(new_lruvec, NR_FILE_THPS, nr);
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 669cd54cccf01..78ae996840c2e 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -849,6 +849,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
  		}
- #ifdef CONFIG_SWAP
- 		if (folio_test_swapcache(folio)) {
+ 		if (ret > 0 && io_net_retry(sock, flags)) {
+ 			sr->done_io += ret;
++			/* msg_name and msg_namelen are filled in, leave them */
++			kmsg->uaddr = NULL;
+ 			req->flags |= REQ_F_PARTIAL_IO;
+ 			return io_setup_async_msg(req, kmsg, issue_flags);
+ 		}
 -- 
 2.53.0
 
