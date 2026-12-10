@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911108;
-	b=GlBP2qHWimztky6JNS8AN+vJcBRe4vZ65ZIZSOEUQHc6EzckFeHKzCSu28Ih+6t86q3Z
-	 GEBdhssSDh35TJhPPt56fMeDf/vV2xUETz+249Jj1jkGI0FFRTMbGvKnJThOJOgPvoo1h
-	 PBlz/7vxQnLGtvuwtsbF8yXRdn41pL+AtPdZi+v6KjC6uRQs/1qMG1LfFTHToLG3ADXzk
-	 L9yPssPwGidlPEAmGy67ziN4LoDybj6XBfAjVX28uECuof4vBEVExR02iJw7VoKyBlIAK
-	 +8cHrkIT21l+FIqgevI8FKTmG7kxrCkzusB2wzpNrR5mP5z9/jyf050HTLaIxvSA/4g==
+	t=1796911110;
+	b=BIU2RTE5/kklfP5ZilzM1ZaOEgjMTizw30HvHAZJymeROxma8Tfh8M0LmGl5hkEqeax2
+	 xLMMmELzg0Bo0FpIgRMZolwuQYnv42IU1D9o2TaRy/l8+ffXmY6XyoYnjuO6/R6PjBLyK
+	 OsqCg9hbMvT8oFq2k6Kb9PcVAIU39Sd4FHRNYwqPYjZOhLFosiBVQHF5/XvH8GcF9oOXf
+	 i/CT/5cAtCC7i6k1d8uhXPrMh2T11ZeV3DHyEMDXrbgoAoKLvNSMs6l8kLxrcEd4ekAnk
+	 +V6wlrGusjNNbpjj108DGlBS6C8LSJi+JelG8R35Z2WNJYgCbD/WHAfyy7H9qvKMy6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911110;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wRC2F9K8MAVRdj4TnQbjmFjMjhY7WYgnZEu1LN0TnXI=;
-	b=y7ZHLjRbRrprlbZAiTwgVtmZ0+E55YgzkZTkK16DJ5hTgxaIohhU/AVakI5uJoGDtadg
-	 wMZvERvBGF/oBTJrg1fQFwmdh2wlt6g0uDrO4mytsl87k4Z+2AzwPAoMYcoLSLeOslaR/
-	 xaRI4zL4xf1FcaEKAlIFpq7AoFzwqePwblZuGYhJUfff4eBUa4S7RyBwCuYjRP0+hu7OZ
-	 45HQMVpOtshZQXKGChgIt9F76DjOkanZCRFdwaQhyczfbsHFmaoqNTZj9fNAyHrse8xXH
-	 o0xNZa9Qy7B5m8HN9TwME+ca6eYj4njVjR1gC/dxstQtLV71OpLUXWjNQyi6exYorKw==
+	bh=tjOHzKKrtg+6SYu5HJbOcK1QcgQi1rr5/5AdQvAetzw=;
+	b=CLN5irLUqS9PfFUveTAbmcqm61wFPrZMK/CyH4b43jv55iblT6Kx4+sjkX/IvJP5KdZH
+	 1Y9wABtFEHoKzfmx4fkeiaocYT6qtvgfFxgt/9A1bieQWod2pGYKdwlXRxqqCvPtknABv
+	 YMUxmnjT70qk9LbUF7fRIF9lYFtklKx9DJLqGRpcPzycbsDdWTZSP+vtO3KWfql5N9sR6
+	 29qB49VnZIw4AVrxZjkRwlJ6M5ZLppZJ2ni+Nlg0ctnR2mjJqf41fsaHBsxWI7a9KGfKY
+	 7b+l4uEGmtyY0TJz2nvgncz+Fn4H8qTCzazjv9qn0wi3SJkGnZS2Ob0y2K+8yuIeAwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rel0c9GG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LbjBGcD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F32E5606A329;
-	Thu, 10 Dec 2026 13:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B643606A32D;
+	Thu, 10 Dec 2026 13:58:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rel0c9GG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 291521F00A13;
-	Thu, 10 Dec 2026 13:58:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LbjBGcD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8EA1F00A04;
+	Thu, 10 Dec 2026 13:58:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911107;
-	bh=wRC2F9K8MAVRdj4TnQbjmFjMjhY7WYgnZEu1LN0TnXI=;
+	s=korg; t=1796911110;
+	bh=tjOHzKKrtg+6SYu5HJbOcK1QcgQi1rr5/5AdQvAetzw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rel0c9GGbmklqrOB1HbqxU7u27Xx5RyLPqstaE26D9cb6xwL92h0pFxUi60hJnXeY
-	 5mHQujzpvvUdxDkROTF2SsNkUSpA8dqcXlnt3OgkNwd4rEXKO/xuAWN4MeQKrvtNSB
-	 CQtSzlBhfRdQyW4t5uLdUM1c/fGt8mk3UiZMSb6s=
+	b=1LbjBGcDErZOblsJER8OIzIwmHceD6AGq/6AATdFTBESQBA1iDwC02OTYT7IObJGN
+	 Tfe1wg/b/mzQvAraM+vThV0oXoyrBUZ6yJeT3jgCzhOuzSJrmUfGgJ+ufCm6d/rJnF
+	 B4GiI8Dufm60TGB3cv964qOXxZfxcscMbyA4md6w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Alexander Sverdlin <alexander.sverdlin@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 350/509] gpio: avoid undersized array bitmap in get fastpath
-Date: Thu, 10 Dec 2026 14:38:17 +0100
-Message-ID: <20261210134032.625772834@linuxfoundation.org>
+Subject: [PATCH 7.3 351/509] gpio: ep93xx: skip IRQ state update before resource request
+Date: Thu, 10 Dec 2026 14:38:18 +0100
+Message-ID: <20261210134032.651056988@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,44 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
 
-[ Upstream commit 539b7b053a247ccc6cd2eec6978d794730cd6d64 ]
+[ Upstream commit c4d2c4f14086400519d45ef0611c8ea4b0ac39e4 ]
 
-The array get fast path passes the caller's value bitmap directly to
-get_multiple(). The bitmap is sized for the requested array, but
-providers such as gpio-sim process it for the entire chip. With a
-128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
-bitmap_replace() reads and writes two words when the caller has
-allocated only one. The second word is accessed even though its mask
-is zero.
+The GPIO sysfs export path calls gpiod_to_irq() from gpio_is_visible()
+while creating the exported line's sysfs attributes. Installing
+handle_bad_irq for the mapping makes the IRQ core mask and acknowledge it
+before IRQ resources have been requested. The ep93xx mask_ack callback
+then calls gpiochip_disable_irq() on a descriptor not yet marked as used
+as an IRQ, triggering a warning.
 
-Use the existing per-chip path when the chip needs more bitmap words
-than the caller provides. That path uses a chip-sized temporary bitmap
-and copies only the requested values back.
+Keep masking and acknowledging the hardware, but only update gpiolib's
+IRQ state when the line has been reserved as an IRQ.
 
-Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/179599846717.10686.17869004160600605139.c258-v2@gmail.com
+The warning is triggered by sysfs export:
+
+WARNING: drivers/gpio/gpiolib.c:4350 at gpiochip_disable_irq
+gpiochip_disable_irq
+ep93xx_gpio_irq_mask_ack
+mask_ack_irq
+__irq_do_set_handler
+__irq_set_handler
+gpiochip_irq_map
+...
+gpiod_to_irq
+gpio_is_visible
+...
+export_store
+
+Fixes: 42509588db15 ("gpio: ep93xx: use handle_bad_irq() as default IRQ handler")
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+Link: https://patch.msgid.link/20261201193107.1001032-1-alexander.sverdlin@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpio/gpio-ep93xx.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 67d68806310ee..85e014d7a1ff8 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -3543,6 +3543,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 	 */
- 	if (array_info && array_info->desc == desc_array &&
- 	    array_size <= array_info->size &&
-+	    BITS_TO_LONGS(array_info->gdev->ngpio) <= BITS_TO_LONGS(array_size) &&
- 	    (void *)array_info == desc_array + array_info->size) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->gdev->can_sleep);
+diff --git a/drivers/gpio/gpio-ep93xx.c b/drivers/gpio/gpio-ep93xx.c
+index 8784e433e1ffb..4568a35849ecc 100644
+--- a/drivers/gpio/gpio-ep93xx.c
++++ b/drivers/gpio/gpio-ep93xx.c
+@@ -152,7 +152,8 @@ static void ep93xx_gpio_irq_mask_ack(struct irq_data *d)
+ 	ep93xx_gpio_update_int_params(eic);
+ 
+ 	writeb(port_mask, eic->base + EP93XX_INT_EOI_OFFSET);
+-	gpiochip_disable_irq(gc, hwirq);
++	if (gpiochip_line_is_irq(gc, hwirq))
++		gpiochip_disable_irq(gc, hwirq);
+ }
+ 
+ static void ep93xx_gpio_irq_mask(struct irq_data *d)
 -- 
 2.53.0
 
