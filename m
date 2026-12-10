@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912502;
-	b=uc5AVYkP3rhl+sq52iM3fM0NwabjN5priKVAYpWc7qNsBu7HM5W6WBf9xGiLpmnmnGV2
-	 UIlZGPI/l5poPUzof2J58Hzp1kc2gBz41duQiWFHZlQ/DjwYky42Px0t69ftju8j0U+mc
-	 NhXTdHfkIsiy9i+TIw1XhV5PXA/UpokMr+wzwi0ZFLJtRm3bu68EdecPuyNmTU6+7hYob
-	 knxYaM2z9I0skRZZkaPl9mQuSs5engAWVtSs/e4CftX6CA6a35K9v1cikxYEcz3/2vfvC
-	 F74ZAg9zyUiVXA1X25iD82/Rde+5W9eUfPMEG8JKMO7ZJZ9/Xnj6T6ZiOG7I2oU7NQA==
+	t=1796912505;
+	b=eluSSt/pVz8hYGPUbS1X2YDeH3ll5+O5FV79Z32ERqh4NQYUSs5kbLcM9cv2Vcc9hnaN
+	 s3dsEXA/wnc6Jh0HwysSiHn5VqTEGC4PTk1JrXwFTRudyz1xQYqjLEHOim3HAPzF4QFan
+	 Uy3O+Y4HE6BHuelYukfpG4ppQvzXX906RYc14EqBsorV95OoR5YatRYtoZw6asQ523eFW
+	 ug+y7ohNZPwnDAvTrLSCF4TNXAuKLYQGbrjgxAPgLddlZIPHx1s/ILT3t7ZnfpQhH5tTa
+	 OdaWaL9OkKRYvoz6LBlbn+jHz42L1wzK9V6LDoSgrhh1G/VsWDyYoyIRLHFK6hhk7zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hVBds233yJZJD/g0eYqtMWVzX0l5ihSoSmSSi9e2cK4=;
-	b=dsiDULxPlOZSaPjIkUHYrFhgYwa6BEwpXACuFUC59/7bcQut4jdFFAeJWwZBMuVQtgg0
-	 VVXjcMAsItlJU1vU6lMDq+R/J3C9Ldg1uGA4MmD53yBH1LTaif5sNXlEV1xJSqov3x0ee
-	 ShrnxWFnn+cprlw79Dtc97Mp1UsfqmtF/4eg8kw4oELi0EzyGX+l3Cnip1C+3YeXWcRMU
-	 sYtdweCxI+IiGP/krhBYDpgsdJYJhllY607KMLcnHwEIxSSgjSVIW+Hujz1oaWTCGCCuk
-	 iN35jCl1qhtDrKzZ5TYN8sVKP/tQB1c5mwckBpACjy5c31a9yjH+MrguPVR0GJ/nFMA==
+	bh=Dn4L04NOT3v0aWTl9UFNZ/poHpW8EF/ywsTAZ2hd6Jo=;
+	b=jVzK5Kg7rsMYTtuNSTIf50ZCbG32iNnuGSekwNdBBWFTOdKvWudxW0Pj8W6i8OS67C8j
+	 HEMdBe4HNlC5m1Ye8I7hgELei/iqu8Uii2l3Wun28pYWH0D6J1JGXQgwnctuga/LEzKwN
+	 UXCxpAAeMg1+0pT5EBYpBaP4MhtdxDhxzcRBQ4wK9LA3o+QHpyYDpP5i+9eNi01epufXF
+	 YtvpqiomOZkI6V8U3W7eEXUckdGeNRduXvqokSLLyACQo8v/IfbX4ODVxG7qIgwt4SfZu
+	 rhKdQ9TjNDhTgRuM2bP9wbV9rGer30hr6f1EjzkE7ewin6G6gbcEwdfmSgzQjw8YIfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArUAQjZg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMP88Ji8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608CD606A6AC;
-	Thu, 10 Dec 2026 14:21:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59758606A33C;
+	Thu, 10 Dec 2026 14:21:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArUAQjZg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9963F1F00936;
-	Thu, 10 Dec 2026 14:21:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMP88Ji8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65CE61F00A22;
+	Thu, 10 Dec 2026 14:21:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912502;
-	bh=hVBds233yJZJD/g0eYqtMWVzX0l5ihSoSmSSi9e2cK4=;
+	s=korg; t=1796912504;
+	bh=Dn4L04NOT3v0aWTl9UFNZ/poHpW8EF/ywsTAZ2hd6Jo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ArUAQjZgtBNh6qIV45ZJLM/u2yLD98R7rhwFDD6DDqIAsNj3hUs3PsuI+7icCvFi3
-	 VOnfpvaJIix2sH8htdmvQN/nyTLiMoO8v3vejdh9VJ45AYNFHoxYuYgIs0slkAzmCR
-	 pDIatBpgV6wEPsaFoYGGZGH3OTGujk9wsnwn6DKI=
+	b=PMP88Ji8fGR1zAa7G5iyhkq56NmTMWogOc0zJrYElO71BkBGW3o42NuF8Cr6DvnhH
+	 A6sP+t1Smxz8mNgf1uLY4Q0wL/x9+mLM3CRI1lOaMwRFVOl4O5uGUk/lp6XVxQ5/d0
+	 eQm7UHIXyvrzumiu7h2/u2ojgMMyu+QpI8tfEypE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Yunye Zhao <yunye.zhao@linux.alibaba.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 310/588] bpf: Reject kprobe_multi links on coming modules
-Date: Thu, 10 Dec 2026 14:36:22 +0100
-Message-ID: <20261210134039.995099452@linuxfoundation.org>
+Subject: [PATCH 6.18 337/588] virtio_blk: freeze the virtqueue layout at probe time
+Date: Thu, 10 Dec 2026 14:36:49 +0100
+Message-ID: <20261210134040.656534106@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,60 +69,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 
-[ Upstream commit 3d6bc938760f3c228307df6a6e5989d057ed7781 ]
+[ Upstream commit d53c1a12ff1cfdb12770ddcfdf5603915d0ba0d8 ]
 
-bpf_kprobe_multi_link_release() hits a use-after-free on struct module
-if a probed module fails to load.
+init_vq() reads the writable num_request_queues and poll_queues module
+parameters both at probe and when recreating virtqueues after suspend
+or reset. However, virtio-blk does not update the blk-mq hardware queue
+count or queue maps on restore.
 
-get_modules_for_addrs() pins each probed module with try_module_get(),
-which also succeeds in MODULE_STATE_COMING. But the error paths of
-load_module() and do_init_module() free the module without checking
-refcnt:
+Increasing poll_queues can therefore remove the completion callback
+from a virtqueue still used for interrupt-driven I/O, leaving requests
+uncompleted. Reducing the effective request queue count through
+num_request_queues can instead leave existing hardware contexts
+indexing beyond the reallocated vblk->vqs array.
 
-    module load                         kprobe_multi link
-    ===========                         =================
-    complete_formation()
-      mod->state = MODULE_STATE_COMING
-                                        bpf_kprobe_multi_link_attach()
-                                          get_modules_for_addrs()
-                                            try_module_get()
-    do_init_module()
-      mod->init() fails
-      free_module()
-                                        bpf_kprobe_multi_link_release()
-                                          module_put()
-                                            /* use after free */
+Determine the virtqueue count and the split between interrupt-driven
+and polling queues once at probe, and reuse this layout when
+recreating the virtqueues. Changes to these module parameters then
+affect only subsequently probed devices.
 
-The fix used here is to pin a module only once it is live, as
-btf_try_get_module() does.
-
-Fixes: e22061b2d309 ("bpf: Take module reference on kprobe_multi link")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203202617.31741-3-mason@kernel.org
+Fixes: 0989c41bed96 ("virtio-blk: add num_request_queues module parameter")
+Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
+Reviewed-by: Stefan Hajnoczi <stefanha@redhat.com>
+Link: https://patch.msgid.link/20261102133740.88919-1-yunye.zhao@linux.alibaba.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Replaced kmalloc_objs(*vblk->vqs, num_vqs) with kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL) since the newer helper doesn't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/block/virtio_blk.c | 31 +++++++++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index ac0b5bf221442..20827496ad96a 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -2709,7 +2709,10 @@ static int get_modules_for_addrs(struct module ***mods, unsigned long *addrs, u3
- 				skip_add = true;
- 				break; /* scoped_guard */
- 			}
--			if (!try_module_get(mod))
-+			/* A failed load frees the module despite references */
-+			if (module_is_coming(mod))
-+				err = -EBUSY;
-+			else if (mod->state != MODULE_STATE_LIVE || !try_module_get(mod))
- 				err = -EINVAL;
- 		}
- 		if (skip_add)
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 8ee96de512395..b75b5ebbec998 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -963,16 +963,13 @@ static void virtblk_config_changed(struct virtio_device *vdev)
+ 	queue_work(virtblk_wq, &vblk->config_work);
+ }
+ 
+-static int init_vq(struct virtio_blk *vblk)
++/* Keep the queue layout unchanged for the lifetime of the tag set. */
++static int virtblk_init_queue_layout(struct virtio_blk *vblk)
+ {
+-	int err;
+-	unsigned short i;
+-	struct virtqueue_info *vqs_info;
+-	struct virtqueue **vqs;
++	struct virtio_device *vdev = vblk->vdev;
+ 	unsigned short num_vqs;
+ 	unsigned short num_poll_vqs;
+-	struct virtio_device *vdev = vblk->vdev;
+-	struct irq_affinity desc = { 0, };
++	int err;
+ 
+ 	err = virtio_cread_feature(vdev, VIRTIO_BLK_F_MQ,
+ 				   struct virtio_blk_config, num_queues,
+@@ -990,6 +987,7 @@ static int init_vq(struct virtio_blk *vblk)
+ 
+ 	num_poll_vqs = min_t(unsigned int, poll_queues, num_vqs - 1);
+ 
++	vblk->num_vqs = num_vqs;
+ 	vblk->io_queues[HCTX_TYPE_DEFAULT] = num_vqs - num_poll_vqs;
+ 	vblk->io_queues[HCTX_TYPE_READ] = 0;
+ 	vblk->io_queues[HCTX_TYPE_POLL] = num_poll_vqs;
+@@ -999,6 +997,20 @@ static int init_vq(struct virtio_blk *vblk)
+ 				vblk->io_queues[HCTX_TYPE_READ],
+ 				vblk->io_queues[HCTX_TYPE_POLL]);
+ 
++	return 0;
++}
++
++static int init_vq(struct virtio_blk *vblk)
++{
++	int err;
++	unsigned short i;
++	struct virtqueue_info *vqs_info;
++	struct virtqueue **vqs;
++	unsigned short num_vqs = vblk->num_vqs;
++	unsigned short num_poll_vqs = vblk->io_queues[HCTX_TYPE_POLL];
++	struct virtio_device *vdev = vblk->vdev;
++	struct irq_affinity desc = { 0, };
++
+ 	vblk->vqs = kmalloc_array(num_vqs, sizeof(*vblk->vqs), GFP_KERNEL);
+ 	if (!vblk->vqs)
+ 		return -ENOMEM;
+@@ -1054,7 +1066,6 @@ static int init_vq(struct virtio_blk *vblk)
+ 		spin_lock_init(&vblk->vqs[i].lock);
+ 		vblk->vqs[i].vq = vqs[i];
+ 	}
+-	vblk->num_vqs = num_vqs;
+ 
+ out:
+ 	kfree(vqs);
+@@ -1515,6 +1526,10 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 
+ 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
+ 
++	err = virtblk_init_queue_layout(vblk);
++	if (err)
++		goto out_free_vblk;
++
+ 	err = init_vq(vblk);
+ 	if (err)
+ 		goto out_free_vblk;
 -- 
 2.53.0
 
