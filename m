@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913391;
-	b=Ifr200nT8keLElkXpyfzs3kSq2Ajql1GZq6ouinEKBma/3vUvsLujb5ZNYEHeG4R0/41
-	 OJ8UbT2x3fCkIxFpJUI64CT26gYZNwu01l81sQE5XvP6+V4vmnBhl9417S1UfvV8P+5uP
-	 wNy9UiAWSv9P6AuZtTfKqeaBeNdJ4pBYH58o987QkXT9poN3PfUMTV5nOJ3rPROzf/att
-	 QHC16/xGmRp5ooKdN1WD0LJDozCo7S6pXzIcs0I66+ggiBU3urN0lyzWm4VnzT0IignVd
-	 0H2YKoKSTCNlsu856TBqCM3S4+x2zsg+S1EqULQaMfSg5mwKD84F6MuC2Oz3RXBHPXQ==
+	t=1796913394;
+	b=YkQ9p/Ctbrp/wCwTxIhDF5zQn6HZY55BYSdQH+1PFMraeB3II7QojFaRNeU9ibhUKqIM
+	 PpF7pTOzpajSH3ExI7FLKzP8xY32OKHhwYIzs6PoC4tE1xC+2yP/nrheerHr/Ah9o2wM2
+	 JHHgrzVc+uLluqsUAAMk/2+eTxNX30RniDLSbTcMM2KDbqalzcEGSPzsIdMgbssWGZz+0
+	 EQ2ZsSBA2GqlxsdCqPWHUlXI0ClUOCC9UhU+XH5hFgICFhEVx5+A52Ly6EXz8JaDDHLzL
+	 fo2gYjbCha/72/gEJwPdulG3m7rReqUWldF6vnmnkfbjJ90fepUjUrGDCTCypnkw2dw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hj73II6SNm7e4qV5N4UHJ1YTTHphoAD1mgG+PnjqONA=;
-	b=4iqaA+7OnW06lXB2QSKniYYeA9gIh2QFSd5472dEotb++JoelkNfMloND3rOXaLTYwef
-	 AFKZEsUgVTfef6GP0eAMIUprg0bu+NDZ4SttSmumVhuqxUFm1AlUimUEik/42P+/BLWQg
-	 DooWJ+ESoXglT8JS5vopVWrUqxGRw5bdwXId7xIIX4e+L/VU14StY2YhsUUQUIq0hcsp+
-	 ILVYz6DrdbKyXs/+isVEgC7xab7XEXlMT/pI7ECeF+nJhvpUFRzptR/5rSEnF5Hwdv4lj
-	 fuSVnpA7B/DdYS+ExSTtBhycNu9oh3qjgnRAgOOKwbeKXoE1tgj+1Zh0h0IaEO2wbmw==
+	bh=nc46wI+t4xy2oMvL27uXACvkThMQ8PeI3f/uDuYZoKk=;
+	b=bGSxFf73KASFowMMts2Sg3aM1sjTA56M7dj92qMBAdl8QXVWEJr2TcmIHLCMPimDEgR5
+	 7uJlkM5hCc5NfLrLPZsQ5CslWoyHlX1Xlme67xXPn5DHb6HdHHtk5khyIjnH/MjnzKstX
+	 CcYckXMZ9LvXcr8+tGg0oGcHP+yjUeuKoOq1DmefqhATM5ujSec0fSt2p6pqIqNXeR8+1
+	 bPtQo6EE2E6CeGX9LLLtzeg2Y52ANrW5ppFxBjzROJ2Ci+vAfb3CPUqb2Kdl0H5XgWWZm
+	 tJXPAPYdS3OzRKYcxDj9A0qPtDLRX9pVGGsQaet8Ag7uPcPJCNcySEaA1G6sX23qe/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8gZF3fI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wo08ZQV3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B28A606A31A;
-	Thu, 10 Dec 2026 14:36:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E915606A31A;
+	Thu, 10 Dec 2026 14:36:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8gZF3fI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 059FF1F0092B;
-	Thu, 10 Dec 2026 14:36:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wo08ZQV3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBE8F1F0092B;
+	Thu, 10 Dec 2026 14:36:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913391;
-	bh=hj73II6SNm7e4qV5N4UHJ1YTTHphoAD1mgG+PnjqONA=;
+	s=korg; t=1796913394;
+	bh=nc46wI+t4xy2oMvL27uXACvkThMQ8PeI3f/uDuYZoKk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K8gZF3fIe51Cfmh3t8/CfJeSxhpRTdaURZiiAnwSI/D6OhxGDS5GEcAxxYHwFV+rY
-	 Bdftwzf/WtaSn1cNRxyaJ6iPLvkR+OlW4hT/TQ3rf5ozCRCb3O+eBanSuOdIl3W0Ya
-	 WhwnxaEDyHrCERKnLWtx8LA6UsVKVPTiQAJW3O+k=
+	b=Wo08ZQV3ZW0wiAZE/foZBN+0lNzn1rxzP71q/IhP7p8BnlMdl3trWCBU6WBasIIM1
+	 kiWtp+0miSECByoyPi6IVFss49wZHbhIKpUR4OU3/pht6pSd6MrKJLs5/TSYvjtO19
+	 ikFu8GinvlR0N1cgzMxeYiRLPif6Ux+nIHXOVAL0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Luxing Yin <root@tr0jan.top>,
-	Zihan Xi <zihanx@nebusec.ai>,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Seohyeon Maeng <bioloidgp@gmail.com>,
+	minki@morningstarsec.dev,
+	Jason Wang <jasowangio@gmail.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 441/588] ipvs: avoid stack overflow from recursive connection expiration
-Date: Thu, 10 Dec 2026 14:38:33 +0100
-Message-ID: <20261210134043.144076915@linuxfoundation.org>
+Subject: [PATCH 6.18 432/588] vhost: split out-of-order used ring batches at every wrap
+Date: Thu, 10 Dec 2026 14:38:24 +0100
+Message-ID: <20261210134042.925387302@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,140 +70,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zihan Xi <zihanx@nebusec.ai>
+From: Michael S. Tsirkin <mst@redhat.com>
 
-[ Upstream commit d4e4cd04de2c47ed05f837a26edd20c56be3f097 ]
+[ Upstream commit 5570a998b884c988dbe105430d7e2d8e9411e37e ]
 
-When a controlled IPVS connection expires, its controller may be expired
-synchronously if it has no remaining controlled connections. A chain of
-controlled connections can then recurse through ip_vs_conn_expire() and
-exhaust the kernel stack during namespace cleanup.
+When a completion batch larger than the remaining space in the used
+ring is added without VIRTIO_F_IN_ORDER, vhost_add_used_n_ooo() splits
+it at the ring boundary only once. vhost-net can batch up to
+VHOST_NET_BATCH TX completions, so with a queue smaller than half the
+batch the tail of the second chunk runs past the end of the used ring
+and into whatever follows it in the vhost owner's address space: with
+a 32 entry queue, last_used_idx % 32 == 3 and a 64 entry batch, three
+used entries are written past the ring.
 
-Continue expiration with the controller after the current connection has
-been fully cleaned up instead of calling ip_vs_conn_del() recursively. Keep
-the expiration walk under RCU, preserve the immediate-drop timeout for a
-controller with its own controller, and switch to deletion mode before the
-next iteration.
+To fix, keep splitting the remaining batch at each wrap until it is
+exhausted.
 
-This keeps controlled-connection cleanup synchronous while using one stack
-frame for the whole chain. The timer callback race during connection
-deletion is handled by the preceding connection-deletion fix.
-
-This patch depends on "ipvs: fix problems during connection deletion" to
-protect the iterative controller cleanup from the timer callback race.
-
-Fixes: f9200a52eedf ("ipvs: avoid expiring many connections from timer")
 Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Co-developed-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Luxing Yin <root@tr0jan.top>
-Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+Cc: minki@morningstarsec.dev
+Fixes: 2b3b35eb989 ("vhost_net: batch used ring update in rx")
+Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+Cc: Jason Wang <jasowangio@gmail.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_conn.c | 40 ++++++++++++++++++++++++---------
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ drivers/vhost/vhost.c | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-index 67fcdf9cd9dfa..5a3fe7c1089f2 100644
---- a/net/netfilter/ipvs/ip_vs_conn.c
-+++ b/net/netfilter/ipvs/ip_vs_conn.c
-@@ -824,9 +824,23 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
- 	kmem_cache_free(ip_vs_conn_cachep, cp);
- }
- 
--/* Try to delete connection while not holding reference.
-+/* Try to steal the reference from the pending timer.
-  * It can be called concurrently and always under RCU lock
-  * to protect from connection deletion from others.
-+ */
-+static bool ip_vs_conn_del_reference(struct ip_vs_conn *cp)
-+{
-+	/* Steal reference from the pending timer */
-+	if (!timer_delete(&cp->timer))
-+		return false;
-+
-+	/* Drop cp->control chain too */
-+	if (cp->control)
-+		cp->timeout = 0;
-+	return true;
-+}
-+
-+/* Try to delete connection while not holding reference.
-  * Used when we need to remove the connection immediately
-  * and without overloading the timer processing.
-  * OTOH, we use ip_vs_conn_expire_now() when we prefer to
-@@ -835,13 +849,8 @@ static void ip_vs_conn_rcu_free(struct rcu_head *head)
-  */
- static void ip_vs_conn_del(struct ip_vs_conn *cp)
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index ae2ac36ce3d7d..da64eafa88887 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3110,18 +3110,21 @@ static int vhost_add_used_n_ooo(struct vhost_virtqueue *vq,
+ 				struct vring_used_elem *heads,
+ 				unsigned count)
  {
--	/* Steal reference from the pending timer */
--	if (timer_delete(&cp->timer)) {
--		/* Drop cp->control chain too */
--		if (cp->control)
--			cp->timeout = 0;
-+	if (ip_vs_conn_del_reference(cp))
- 		ip_vs_conn_expire(&cp->timer);
+-	int start, n, r;
++	unsigned int n;
++	int r;
+ 
+-	start = vq->last_used_idx & (vq->num - 1);
+-	n = vq->num - start;
+-	if (n < count) {
++	do {
++		unsigned int start = vq->last_used_idx & (vq->num - 1);
++
++		n = min(vq->num - start, count);
+ 		r = __vhost_add_used_n(vq, heads, n);
+ 		if (r < 0)
+ 			return r;
+ 		heads += n;
+ 		count -= n;
 -	}
+-	return __vhost_add_used_n(vq, heads, count);
++	} while (count);
++
++	return 0;
  }
  
- /* Connection is removed in the following steps:
-@@ -854,6 +863,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	struct ip_vs_conn *cp = timer_container_of(cp, t, timer);
- 	struct netns_ipvs *ipvs = cp->ipvs;
- 
-+	rcu_read_lock();
-+
-+repeat:
- 	/*
- 	 *	do I control anybody?
- 	 */
-@@ -863,19 +875,18 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 	/* Unlink conn if not referenced anymore */
- 	if (likely(ip_vs_conn_unlink(cp))) {
- 		struct ip_vs_conn *ct = cp->control;
-+		bool next = false;
- 
- 		/* does anybody control me? */
- 		if (ct) {
--			rcu_read_lock();
- 			ip_vs_control_del(cp);
- 			/* Drop CTL or non-assured TPL if not used anymore */
- 			if (!cp->timeout && !atomic_read(&ct->n_control) &&
- 			    (!(ct->flags & IP_VS_CONN_F_TEMPLATE) ||
- 			     !(ct->state & IP_VS_CTPL_S_ASSURED))) {
- 				IP_VS_DBG(4, "drop controlling connection\n");
--				ip_vs_conn_del(ct);
-+				next = ip_vs_conn_del_reference(ct);
- 			}
--			rcu_read_unlock();
- 		}
- 
- 		if ((cp->flags & IP_VS_CONN_F_NFCT) &&
-@@ -899,7 +910,11 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		else
- 			call_rcu(&cp->rcu_head, ip_vs_conn_rcu_free);
- 		atomic_dec(&ipvs->conn_count);
--		return;
-+		if (next) {
-+			cp = ct;
-+			goto repeat;
-+		}
-+		goto out;
- 	}
- 
-   expire_later:
-@@ -914,6 +929,9 @@ static void ip_vs_conn_expire(struct timer_list *t)
- 		ip_vs_sync_conn(ipvs, cp, sysctl_sync_threshold(ipvs));
- 
- 	__ip_vs_conn_put_timer(cp);
-+
-+out:
-+	rcu_read_unlock();
- }
- 
- /* Modify timer, so that it expires as soon as possible.
+ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
 -- 
 2.53.0
 
