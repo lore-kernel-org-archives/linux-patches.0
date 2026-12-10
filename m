@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912145;
-	b=ZdcmLD8i1aH1y3w7Y96oYpX837f6BZJnmcHkym8qCx4jdbmasibVEItDp1J+dw1uYm+i
-	 IGhC7DuEzgu7ZTEiC3ld2DpwUuZKdv+9nvOGod2DPQlhYkYiZ0HBG7XBilcfULKtYFCGW
-	 W2fs6kAdnrn9wB8iqQyH/6y+yOC8RQw2BiNAG734GyRc14D9PQ7oepNr0EXP2CKpbTDFf
-	 MSXJkPsK0DiAvwomzpsNgWDAfhQqIRXYHiVBlLHX+7C/6TaHFdXOc8HrlCcRkkFbCBnDG
-	 eeO5HNefrjJxlUEtpUp4nxrJ9k3FpsUec9w/FUym3KMJYs5wKcwN1ca7aeaDsiAdF5Q==
+	t=1796912148;
+	b=aF8r8NrvfgR1TP1tNxmJ7Tc+8aa2R9IaJne1wmfyp3x03AsU22xTIcmcJ8L0mHrP6Sgh
+	 9DizhPN4wnBq5XilEgbFgKW2tRDhEnQQ4cRiNKg683UXXbXivr3Rt0XB4/E2SqxEJP8qe
+	 1+5zOJo0PV0nBsf5lkhX4vqHUXiPo0OJ3lWoKjS+XqPb1BXIwBnkYrbUgKI2aHBySQP0M
+	 np+C2eVB+c6j4FaRz9x7C44HC2pEEWddP3oqUfUf5f+Yyd6QvTN0tM6/atakq1N7NZPX5
+	 4dUa+ph1VYMfMWoAuzD+HpJUOh1ROBtnxjXuUULSZNy4RiDtyr2CqP+6KJADA93EWbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912145;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912148;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AiKqjqu0HHsyHgE9ZAXZovoywtughzfEvQeKCn/rwZw=;
-	b=gQ/JJuQg7WcEol+Qz/i1A4Zlea3iCLZCYA00qnT6jclWArWMzxqYpOzs9d00Me5Np8ZV
-	 blKYVsy+3LnY9s+8MoPlaflynQRTbHj2Quh/McHUvqON9HglIbTTFrWmvMM3PY1amPTGR
-	 K+CuuB/GfBbneoj3nKkfV6J2k+iyWpoelMXVLEcjfcEzY32jxlTfb86hH2Kk6cWTPUTKb
-	 qDzEnie7JoRnuN17hjMk9JjQt2qjJMxhN1xOFW9KO8jnRH9L86YnYMewvuBS3uwUhFAyf
-	 yHFTlnJObmDN8w3Q2QIE08LTMPkqkPHPPx1WrfeCzf6r0r0uGgwhqTVU3wJ+AjOLCLw==
+	bh=gbC2Yjzo0gOQxQREkyb0MMkdR6Kdi9RqsdYUox6Euco=;
+	b=xkcJ26lgAv1gUiVjsLm2uOJTyFor8HdANxPmrh/eWKGrGeG6B+gszLfeotnen0rd7PdB
+	 Ymi7hdlb3f8a/LI7i0clh6k5maI7j3uTdl0l+eFcxT2g088q/RFCpBy+xmEK+BIaxNMyH
+	 ODGKqGIkMduJJQPhGGvQw7FXRYDF4Nt6iLIWrFPxDda8AE3mxcvrdQvY12K128iTLc7kb
+	 CnbDLuoUbzqqadRL3XPSgqnqx0p/ilhBrOwg6q9PgxrGCDGf28rpascWt01x1Q6e1D6Ln
+	 DLG7gDh1ATlfg6Wi6VT6MTXmh9IxZjLlomaDNS6rh6ZPL/RcLaIgM0PixadsHs774CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qtOdmgeY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0ywD/yGK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452E8606A31A;
-	Thu, 10 Dec 2026 14:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08147606A331;
+	Thu, 10 Dec 2026 14:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qtOdmgeY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F681F00A10;
-	Thu, 10 Dec 2026 14:15:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0ywD/yGK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C72E1F00A07;
+	Thu, 10 Dec 2026 14:15:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912145;
-	bh=AiKqjqu0HHsyHgE9ZAXZovoywtughzfEvQeKCn/rwZw=;
+	s=korg; t=1796912147;
+	bh=gbC2Yjzo0gOQxQREkyb0MMkdR6Kdi9RqsdYUox6Euco=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qtOdmgeYj31FZe8s3FaRFGL0LBrHQ2xDHix7ozVAXhuJHKOV+y6II//Bh3R22/276
-	 hd+/xdfERNtjvfmCvxyg2aTDIZm5a0miDP457tjtslXKtkNN4Xj0TmFOZr1orCkLbp
-	 0iR+3xvm7OnsBzKn4iP0SQl1lXu4/u9xIL2sVemM=
+	b=0ywD/yGK1lAio9NSsa7g95Nik+v5whIxgPakYINGWrLkrP7vDmAbH/AhHcF26Y39g
+	 D3UvQzf3QjqgrsZI92ihJW/caBjRQMOjj3TVzeMa73w2KejpZLZSB90YUyhl/dEZRC
+	 2UEX24rpOcPOAIgPWd//1K1OrNsImN2WO/Y9quag=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 210/588] net: sparx5/lan969x: only check the DSM calendar on sparx5
-Date: Thu, 10 Dec 2026 14:34:42 +0100
-Message-ID: <20261210134037.521340002@linuxfoundation.org>
+Subject: [PATCH 6.18 211/588] netfilter: synproxy: prevent unbounded recursion in transmit path
+Date: Thu, 10 Dec 2026 14:34:43 +0100
+Message-ID: <20261210134037.544215449@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,56 +68,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Fernando Fernandez Mancera <fmancera@suse.de>
 
-[ Upstream commit cc02d3b82669fa14a8dd26a7e482dbe719f33932 ]
+[ Upstream commit 62d0ccd038ec03544d10da71ce8115a252ca9d88 ]
 
-sparx5_config_dsm_calendar() calculates the DSM calendar of each taxi
-and checks it with sparx5_dsm_calendar_check(), which compares the slot
-distances of each device against data->avg_dist[]. Only
-sparx5_dsm_calendar_calc() fills in avg_dist[].
+Packets generated at synproxy_send_tcp() and synproxy_send_tcp_ipv6()
+are handled by ip_local_out() and ip6_local_out) which traverse
+LOCAL_OUT and POST_ROUTING. As SYNPROXY hooks are registered on
+POST_ROUTING, a payload mangling rule at OUTPUT with priority raw can
+rewrite the generated ACK to SYN|ACK before conntrack sees it.
 
-Before this patch, the check also runs on lan969x, where avg_dist[]
-stays 0. Any device with two or more slots, e.g. a 10G port sharing a
-taxi with four 1G ports, fails the check, and the switch fails to probe.
+This leaves the conntrack state in SYN_RECV state and synproxy sends two
+more ACKs repeating the cycle until the IRQ stack guard page is hit:
 
-Run the check only on sparx5, as the lan969x calculation computes no
-distance limits to check against.
+  BUG: IRQ stack guard page was hit
+  Oops: stack guard page: 0000 [#1] SMP NOPTI
+   synproxy_send_tcp
+   ipv4_synproxy_hook
+   nf_hook_slow
+   ip_output
+   ipv4_synproxy_hook
+   ...
 
-Reported by a customer, and reproduced by running the lan969x calendar
-calculation and the check in a userspace harness.
+Fix this by applying the per-CPU xmit recursion limit. Note that this
+cannot be triggered with iptables as it is not possible to modify the
+TCP flags from raw priority.
 
-Fixes: 5d2ba3941016 ("net: lan969x: add function for calculating the DSM calendar")
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261123-lan969x-dsm-calendar-check-v1-1-0891cf3f4259@microchip.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/microchip/sparx5/sparx5_calendar.c   | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ net/netfilter/nf_synproxy_core.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_calendar.c b/drivers/net/ethernet/microchip/sparx5/sparx5_calendar.c
-index 5c46d81de5300..867b8a51d52c0 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_calendar.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_calendar.c
-@@ -595,10 +595,13 @@ int sparx5_config_dsm_calendar(struct sparx5 *sparx5)
- 			dev_err(sparx5->dev, "DSM calendar calculation failed\n");
- 			goto cal_out;
- 		}
--		err = sparx5_dsm_calendar_check(sparx5, data);
--		if (err) {
--			dev_err(sparx5->dev, "DSM calendar check failed\n");
--			goto cal_out;
-+		if (is_sparx5(sparx5)) {
-+			err = sparx5_dsm_calendar_check(sparx5, data);
-+			if (err) {
-+				dev_err(sparx5->dev,
-+					"DSM calendar check failed\n");
-+				goto cal_out;
-+			}
- 		}
- 		err = sparx5_dsm_calendar_update(sparx5, taxi, data);
- 		if (err) {
+diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
+index 309bee4e1ed65..3da11279cd100 100644
+--- a/net/netfilter/nf_synproxy_core.c
++++ b/net/netfilter/nf_synproxy_core.c
+@@ -20,6 +20,7 @@
+ #include <net/netfilter/nf_conntrack_synproxy.h>
+ #include <net/netfilter/nf_conntrack_zones.h>
+ #include <net/netfilter/nf_synproxy.h>
++#include <net/netfilter/nf_recursion.h>
+ 
+ static DEFINE_MUTEX(synproxy_mutex);
+ 
+@@ -438,7 +439,16 @@ synproxy_send_tcp(struct net *net,
+ 		nf_conntrack_get(nfct);
+ 	}
+ 
++	local_bh_disable();
++	if (nf_dev_xmit_recursion()) {
++		local_bh_enable();
++		goto free_nskb;
++	}
++
++	nf_dev_xmit_recursion_inc();
+ 	ip_local_out(net, nskb->sk, nskb);
++	nf_dev_xmit_recursion_dec();
++	local_bh_enable();
+ 	return;
+ 
+ free_nskb:
+@@ -857,7 +867,16 @@ synproxy_send_tcp_ipv6(struct net *net,
+ 		nf_conntrack_get(nfct);
+ 	}
+ 
++	local_bh_disable();
++	if (nf_dev_xmit_recursion()) {
++		local_bh_enable();
++		goto free_nskb;
++	}
++
++	nf_dev_xmit_recursion_inc();
+ 	ip6_local_out(net, nskb->sk, nskb);
++	nf_dev_xmit_recursion_dec();
++	local_bh_enable();
+ 	return;
+ 
+ free_nskb:
 -- 
 2.53.0
 
