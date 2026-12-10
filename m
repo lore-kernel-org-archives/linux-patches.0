@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913530;
-	b=kuXzVpEdIQKqcU8TdiItSrmTQvBDMCHraH8C+RtTHmyzDvJ+TBcKNy1cT0iZzs4ln04s
-	 vZOSsL+fO+DMy4FOEr1lvSkvbi2ANHtzqHTdkgnS3UowVphRspWBMicR0AT5oYiBLn4NS
-	 8qL+wbFkKgR1hp4C/BUShB1elqvXzp2C+j9jdyQEs7xZksjNTuL5ivrd3hmtopn3xcAfh
-	 tpCsm/ODJJ9W57Qk8x0kReZFSRvFhv9xpoAi4AGv4Rfh0nuM4vpKGHwSnS43e8vo4iOTL
-	 qBl+zNCYBuQPkAjRCvWcIFwn9zYtJFSwgatJrmw2iagZynj5hoQ1Jp9UfIwnKGtgAYQ==
+	t=1796913533;
+	b=TqVJGw905YTI2UtovjkDCXT7OnreLilrhk/WQ63xLhVlXP5F6rXhQ91byEKyXp0EQZJE
+	 d7B6pmukSbWlD6cdt1ppFo6dhJtswpWAHat6HTMH1Rj2OsFa2J6N+3F1r2MLViYjDJGux
+	 N5zPH1Lm+QWlAnADYAwJLHr2zbzUWMUWS09Jv4qytb/die9/S7vHxp9pOiOR23WdPHvRj
+	 n6KAv2p0RBWs0AB5oDaFFR0vWb5Kas3jNxmcD3oCG6eL3lpmEqrezukDCOUtk7q95ZOs0
+	 dMCszYmXRL3O7TvzoU2SOASGp64y3c21pnyBCLMZ4LvxWlk31kXwj3yFII33vec0Ozg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ooa5gomi+tg5xRXqs1BNYFsfSNDrPm7AI683FHwqOOo=;
-	b=SCdiygm98ThpEDYYvMYrQemuqGP3oQUnK4ssHSRCwB1RHf/+OsT+Sxe21j3tFnWU9WeH
-	 5H2Cw+VZW68BIH7L8lz2Rs4xQ2Hi+hwbLYguXKZtq3sgkm8Pm5pBnOdN/dROA/L6PYH4J
-	 cVpw+iUJYXaRvmgKMldeFMTuuKHCyhFoUh7zCyAiOTHPx/CReiwTwvpE7fPfExanSaNIZ
-	 nxNszOdI7aJxTHubFUY5JL4nPoa93G0RDPaoISJkCxzfMu8jn4BHYdjR9nZPYSZ/kXZU6
-	 I/IzcAcIIxNox1G+xbYRwn1XtnxHjOz6N0Db/jl1TihluoFUyjfs2yMKIRgKZFnEmUw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=xdhjCKkpVHq2rt2YP36XTN+j7UEU/qJOVA2J1ZYDsps=;
+	b=a/AaHomls/0mOAK7xrq1ChXsDjjlMGgKmmkMFPECSE5tEtmjat4FTk1QJQRP/wTQlQlN
+	 4MjSehA3Db4tFYtvNHvwnYrk8OhtjYA4TwBaBtXwKpk1eCxLxu1ixnjae7NayOJ+yybi/
+	 aGdhHKZOSXW74YvLCUeCNEO7TQqVTTaMNNF4+nAX7GpOK1DrE+odk7kd6DmJUvGuS++2J
+	 zVlLswrdcJcOAflqnmznOyPohI9DoHoTmFRiYkEseaIj6/7ih/alqAo6f75mPieX98KJh
+	 CsX4F5RNBhcRdN5GmmJqQt/pzvPMSJM3qVaJsh2E9ytztlVfFQ1AG1ywbomX1FHGh1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=meEQNqZ2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JsxMt3dd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57258606A331;
-	Thu, 10 Dec 2026 14:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21DC2606A31D;
+	Thu, 10 Dec 2026 14:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=meEQNqZ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB5E81F00936;
-	Thu, 10 Dec 2026 14:38:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JsxMt3dd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75A801F0092B;
+	Thu, 10 Dec 2026 14:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913530;
-	bh=ooa5gomi+tg5xRXqs1BNYFsfSNDrPm7AI683FHwqOOo=;
+	s=korg; t=1796913533;
+	bh=xdhjCKkpVHq2rt2YP36XTN+j7UEU/qJOVA2J1ZYDsps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=meEQNqZ2NjAcaDmwfengYitA+uAKvuSspgDKlC+2xGWr99nbOxfffHGQWPe74D7k9
-	 2NOEuKdXLHelP0wsk7iBCtsQ6xMsQnvSCdgmNji2wfAkCVBUoT2YxWQWoqgk8k1lXg
-	 giXisptN4nAgYJWsR9aghpd+IWjHthojWdpBk/oE=
+	b=JsxMt3dduXvwtV4sVK4bzS0YVP6JA1k1UMJZmP25HHGyEnTo/I4l2tBaa7os4Ieo8
+	 EVkpqpesIQcT2011PXahleLcGfCDlsDHFBOVjTh8a/I/CblUTQp19gWW4FBb+iZYwK
+	 V7lqc0zxMwBq62E4XXGglJ2eY23wqC7kx1Iqr5FQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	Lorenzo Colitti <lorenzo@google.com>,
-	Sewook Seo <sewookseo@google.com>,
+	Andrii Tereshchenko <opensource@andrii.net>,
 	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 6.18 531/588] xfrm: check inner family via skb_dst for small_ipv6 DF clearing
-Date: Thu, 10 Dec 2026 14:40:03 +0100
-Message-ID: <20261210134045.404196666@linuxfoundation.org>
+Subject: [PATCH 6.18 532/588] xfrm/compat: pass on the translated length of a socket policy
+Date: Thu, 10 Dec 2026 14:40:04 +0100
+Message-ID: <20261210134045.430708658@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,79 +61,99 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Sewook Seo <sewookseo@google.com>
+From: Andrii Tereshchenko <opensource@andrii.net>
 
-commit fdec80191ba24cfa4f6f374156efa2dab3828bc1 upstream.
+commit 1213df0bc5993e479706c5eba5830243d778f164 upstream.
 
-Commit 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating
-IPv6 frames <= 1280 bytes.") intended to clear the outer IPv4 DF bit in
-xfrm4_tunnel_encap_add() when encapsulating inner IPv6 frames of at most
-IPV6_MIN_MTU (1280) bytes, by checking skb->protocol == htons(ETH_P_IPV6).
+xfrm_user_policy() compiles a 32-bit task's translated socket policy
+with the untranslated length, 4 bytes short, so the policy loses its
+last template: an ESP-required socket policy then sends in clear
+text. Have the translator return the translated length.
 
-However, its caller xfrm4_prepare_output() overwrites skb->protocol with
-htons(ETH_P_IP) before invoking xfrm4_tunnel_encap_add(), since
-commit 0c620e97b349 ("xfrm: remove output indirection from xfrm_mode").
-As a result, small_ipv6 always evaluates to false, leaving IP_DF set on
-outer IPv4 tunnel packets even when encapsulating <= 1280-byte IPv6
-frames.
+Made with an AI coding assistant, reviewed by the submitter.
 
-This issue was observed on devices in production use over IPv6-in-IPv4
-ESP-in-UDP tunnels where an intermediate IPv4 link has an MTU smaller
-than the encapsulated packet size (e.g. < 1362 bytes) and ICMPv4
-Fragmentation Needed errors are either filtered or not actionable below
-IPV6_MIN_MTU, causing encapsulated <= 1280-byte IPv6 packets to be
-dropped instead of fragmented by the outer IPv4 router.
-
-At the time xfrm4_tunnel_encap_add() runs, skb_dst(skb) has not been
-popped yet and still represents the inner packet destination entry, as
-already used a few lines below to set top_iph->protocol via
-xfrm_af2proto(skb_dst(skb)->ops->family), while skb->len still holds the
-unencapsulated inner packet length. Check dst->ops->family == AF_INET6
-instead of skb->protocol so small_ipv6 works as intended.
-
-Tested on User-Mode Linux (ARCH=um) with a four-namespace IPv6-over-IPv4
-XFRM ESP tunnel reproducer across a 1300-byte MTU router link with ICMPv4
-Fragmentation Needed filtered (verifying 1280-byte inner IPv6 frames fail
-before the fix and pass via outer IPv4 fragmentation with the fix, while
-larger frames still preserve outer IP_DF), and verified all tests pass in
-tools/testing/selftests/net/xfrm_state.sh.
-
-Fixes: 6821ad877034 ("xfrm: do not set IPv4 DF flag when encapsulating IPv6 frames <= 1280 bytes.")
+Fixes: 96392ee5a13b ("xfrm/compat: Translate 32-bit user_policy from sockptr")
 Cc: stable@vger.kernel.org
-Cc: Maciej Żenczykowski <maze@google.com>
-Cc: Lorenzo Colitti <lorenzo@google.com>
-Assisted-by: LLM
-Signed-off-by: Sewook Seo <sewookseo@google.com>
+Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xfrm/xfrm_output.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ include/net/xfrm.h     |    2 +-
+ net/xfrm/xfrm_compat.c |   18 ++++++++++++++----
+ net/xfrm/xfrm_state.c  |    2 +-
+ 3 files changed, 16 insertions(+), 6 deletions(-)
 
---- a/net/xfrm/xfrm_output.c
-+++ b/net/xfrm/xfrm_output.c
-@@ -276,11 +276,14 @@ static int xfrm4_beet_encap_add(struct x
-  */
- static int xfrm4_tunnel_encap_add(struct xfrm_state *x, struct sk_buff *skb)
- {
--	bool small_ipv6 = (skb->protocol == htons(ETH_P_IPV6)) && (skb->len <= IPV6_MIN_MTU);
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct iphdr *top_iph;
-+	bool small_ipv6;
- 	int flags;
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -2277,7 +2277,7 @@ struct xfrm_translator {
+ 			struct netlink_ext_ack *extack);
  
-+	small_ipv6 = (dst->ops->family == AF_INET6) &&
-+		     (skb->len <= IPV6_MIN_MTU);
+ 	/* Translate 32-bit user_policy from sockptr */
+-	int (*xlate_user_policy_sockptr)(u8 **pdata32, int optlen);
++	int (*xlate_user_policy_sockptr)(u8 **pdata32, int *optlen);
+ 
+ 	struct module *owner;
+ };
+--- a/net/xfrm/xfrm_compat.c
++++ b/net/xfrm/xfrm_compat.c
+@@ -639,16 +639,25 @@ static struct nlmsghdr *xfrm_user_rcv_ms
+ 	return h64;
+ }
+ 
+-static int xfrm_user_policy_compat(u8 **pdata32, int optlen)
++static int xfrm_user_policy_compat(u8 **pdata32, int *optlen)
+ {
+ 	struct compat_xfrm_userpolicy_info *p = (void *)*pdata32;
+ 	u8 *src_templates, *dst_templates;
+ 	u8 *data64;
+ 
+-	if (optlen < sizeof(*p))
++	/* The 64-bit layout only adds tail padding, and the templates
++	 * after it are the same in both layouts.
++	 */
++	BUILD_BUG_ON(sizeof(struct xfrm_userpolicy_info) -
++		     sizeof(struct compat_xfrm_userpolicy_info) != 4);
++	BUILD_BUG_ON(offsetof(struct xfrm_userpolicy_info, share) !=
++		     offsetof(struct compat_xfrm_userpolicy_info, share));
++	BUILD_BUG_ON(__alignof__(struct xfrm_user_tmpl) > 4);
 +
- 	if (!skb->inner_protocol) {
- 		skb_set_inner_network_header(skb, skb_network_offset(skb));
- 		skb_set_inner_transport_header(skb, skb_transport_offset(skb));
++	if (*optlen < sizeof(*p))
+ 		return -EINVAL;
+ 
+-	data64 = kmalloc_track_caller(optlen + 4, GFP_USER | __GFP_NOWARN);
++	data64 = kmalloc_track_caller(*optlen + 4, GFP_USER | __GFP_NOWARN);
+ 	if (!data64)
+ 		return -ENOMEM;
+ 
+@@ -657,10 +666,11 @@ static int xfrm_user_policy_compat(u8 **
+ 
+ 	src_templates = *pdata32 + sizeof(*p);
+ 	dst_templates = data64 + sizeof(*p) + 4;
+-	memcpy(dst_templates, src_templates, optlen - sizeof(*p));
++	memcpy(dst_templates, src_templates, *optlen - sizeof(*p));
+ 
+ 	kfree(*pdata32);
+ 	*pdata32 = data64;
++	*optlen += 4;
+ 	return 0;
+ }
+ 
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -3061,7 +3061,7 @@ int xfrm_user_policy(struct sock *sk, in
+ 			return -EOPNOTSUPP;
+ 		}
+ 
+-		err = xtr->xlate_user_policy_sockptr(&data, optlen);
++		err = xtr->xlate_user_policy_sockptr(&data, &optlen);
+ 		xfrm_put_translator(xtr);
+ 		if (err) {
+ 			kfree(data);
 
 
