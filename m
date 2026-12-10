@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912591;
-	b=S4gzJiXHzF+/JI7IgVYbpMZhRLTOJiX/NYwQxzCDrzYnA7S3Phq3TvhMkvXh87bLfoH8
-	 bF9wa7ulgnDMPbc4uv5VPfXw56ARzqij5Z0PVQkql1s8v2jI2U5gC4MeW+rMQbA/WFX2O
-	 G6DdaMLv3yoyR5KRCEFBHItsrnjt0GWYguMfWpwONB2H/wWXqeKpxuPO+vvCmC0EbfqmR
-	 lTuMRbD6IvZoe8cLdMLcJDTz+KtufbM4q+mlFEf6VmTaF4pM7W6CRHF10zn/iV/9Qwkph
-	 IYA/Pe9BQnUjG0C68QKcs7B3kQ0DnGxaqB39Ba/SaUcozL/xKYV47jOBRbyQIPV9CoQ==
+	t=1796912594;
+	b=mF7ypi0rgEXKNO1VVTn6BHkKK+lgxIlzxZqDs7YsDgxhb85zjpbBhv4yqO+rH9m7JnYW
+	 oYqQxw9bIaYDJAIQdNlAOzTwxcxBoBJUUERVE6aH4Z3eKOMZu+AJWKmRQejrdznQAEd3W
+	 QUWRsYCE4SJKd/xs+p4cvX3PIHmrAiMczCExaV7uu0pF911W/dTDyV6UIY9R0Qg1eNy0h
+	 3vXtMfXhzgw0SRNsP5MchjLOAicK2QQbgG+08GP9wJ6uWd0UqwXeuY2WWy8Aa0aGumafm
+	 vE6FrqtAsrWrUmTIBXmErho4TkXP8VRyaWMqsn5FYhv/R9oR5hGeZQ1RCIOE9M5bWDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=by2QRosfl3tLQr7kbK/0b2+YGQ4WEItIwTk2avTt9I4=;
-	b=Pr65mPoA5hZ+oF8GS53YvCBvFdlO0iVcpDWSc4pTRcvHw82V4rMRLwURqFtWEsTjb6Pi
-	 jx/87QQwUv3zGdgENGG7KWxhYtsB2foPjUoNw2C/uf5muQV+k+EvggVMsFuZlXNbpm85G
-	 a179mb/KhPBuaJUM9Jh/EKHHVkL5DQc7kdCCAmTOi947t+t2RJWuUfdZ4dtPzYbSr7dNn
-	 dEPX7l+CIRAkWHBWV/P09GX6irJ9Dif3wpMi7WAERo0YcfsOJhjh/O4m4Dxwyyv8U+023
-	 KZqixrTXADxt2LlMVGW+LQp/lpv+aeUXR/ZCR13mZ7aPxNElzyjCJr6MpSXlFiNS3JA==
+	bh=LYiUC4/mbqN4yAmE/G76xKWdk1egc609ydhOZuJYh0Q=;
+	b=fomtQhG1jb9JnDjfa2b1o61Akm7xz1zAz7I05WUyrCmew3vEBWV6q5tllcRUBj71ut4o
+	 hej3o9LWA9CYO7ytmVYb+y0uT1QXkutBoQ4q2XbwrY+rzfm5p1EZ8Mdp4LRSjn7rZN9Z3
+	 KjGhB6PCxEXZjEq+bDoN7PrJNrfCTjxFTUhUumwY3cJNs7zLPFV2b3NdWwHpOXNVCIaZz
+	 OxfqYJZaOu6Isr20hTPr6xXR8CNzJZ0RKURr8MlOfdVzQBnbMfBJdIUMtc0Y17jOc0LxN
+	 Si1AiSmc+PyeYhs2osK6pU4k74CArbbqcHv3f17QNbvxGo7jzQkN27JCM5diWhZXOSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OCULXBp9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ADUlh5H6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDFC606A325;
-	Thu, 10 Dec 2026 14:23:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF520606A31A;
+	Thu, 10 Dec 2026 14:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OCULXBp9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC501F0092B;
-	Thu, 10 Dec 2026 14:23:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ADUlh5H6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BA461F0092B;
+	Thu, 10 Dec 2026 14:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912591;
-	bh=by2QRosfl3tLQr7kbK/0b2+YGQ4WEItIwTk2avTt9I4=;
+	s=korg; t=1796912594;
+	bh=LYiUC4/mbqN4yAmE/G76xKWdk1egc609ydhOZuJYh0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OCULXBp9ArQgtGce33yWYus2uu/tGzid1ZjbbAVP1v7zLi8uMyCfxOL+4Rn/V46+/
-	 n8bWtGKYI/2F2/C4677DAJE88duhnzqHWws4dmsCl+KX250vaEqQRQ/YkMwwDA5RSh
-	 Kya2i83Z5DXRiJd1yXxqdIZS6CShM0d4rVPhigSA=
+	b=ADUlh5H6N+gKx/Af95D2ia2Wxq42mnR/F9G7f4P0w7tnxCyUrDzFeLg6QruCp7G4Y
+	 gQqemlUvjatzUHxdjlKeaUt4zWEJhx2/pT9WyHVeSOgrXVkTvb07FvTQoZEjKSs8rq
+	 LEkvbZjnzw7x4PhfkUxV8CTLqdZyNOuwdE/LJGUY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot <sashiko-bot@kernel.org>,
+	Sabrina Dubroca <sd@queasysnail.net>,
 	Chuck Lever <cel@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 369/588] tls: Break the connection after a burst of empty data records
-Date: Thu, 10 Dec 2026 14:37:21 +0100
-Message-ID: <20261210134041.422480502@linuxfoundation.org>
+Subject: [PATCH 6.18 370/588] tls: Consume empty data records in tls_sw_splice_read()
+Date: Thu, 10 Dec 2026 14:37:22 +0100
+Message-ID: <20261210134041.446527952@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,151 +69,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Chuck Lever <cel@kernel.org>
 
-[ Upstream commit 201f0531e413d6cdd9673a77bea340839e1713ae ]
+[ Upstream commit db6a6c6863bd22b2543e313cb8e4807fdd33778b ]
 
-TLS permits zero-length application_data records, and RFC 8446
-suggests them for generating cover traffic. Nothing bounds how many of
-them a reader processes back to back, though. They advance neither
-loop bound in tls_sw_recvmsg() and tls_sw_read_sock(), so a peer
-streaming them faster than the reader decrypts them keeps it in the
-kernel for as long as they arrive. recvmsg() does not check for signals
-while records are ready, and its peek and async paths queue every empty
-record on rx_list. read_sock consumers like nvme-tcp hold the socket
-lock throughout and never get control back.
+A zero-length application_data record decrypts to full_len == 0,
+so tls_sw_splice_read() splices zero bytes and returns zero. A zero
+return from a splice read means EOF, and the caller tears down a
+connection that is still live.
 
-Break the connection once a reader decrypts more than 128 consecutive
-empty data records without sleeping or returning to its caller in
-between, treating the burst as a protocol violation like a malformed
-record header. A stream of empty records which the reader keeps up with
-costs no more than any other traffic, so the count starts over on every
-read and whenever the reader waits for the next record. The strparser
-is stopped before it parses the next record, so the reader gets the
-error from tls_rx_rec_wait() and no later record is delivered.
-Returning to the caller and keeping the connection alive would need a
-way to wake read_sock consumers which installed their own sk_data_ready
-after the handshake, a lot of code for a peer that is either broken or
-malicious.
+Consume the record and fetch the next one, as tls_sw_read_sock()
+does. The cap on consecutive empty records bounds the loop.
 
-Consume empty records in recvmsg() rather than queuing them on rx_list,
-so that repeated MSG_PEEK cannot pile them up past the per-read count.
-Decrypt them synchronously, too. Once a recvmsg() call has decrypted a
-record asynchronously, recv_end replaces the error with the result of
-process_rx_list(), so a call that saw only empty records returns 0, a
-false EOF, instead of the error or -EAGAIN.
+When an empty record precedes a close_notify, splice(2) now returns
+-EINVAL from the control-record test instead of a false EOF. A
+splice that reaches an alert record already reports -EINVAL.
 
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/20260720-tcp-read-sock-v2-0-29545d034f3c@kernel.org?part=1
-Closes: https://sashiko.dev/#/patchset/20260630191551.875664-1-cel@kernel.org?part=1
-Link: https://lore.kernel.org/all/20261019-tls-follow-on-v6-0-ab01c4ecca0c@kernel.org/
 Fixes: c46234ebb4d1 ("tls: RX path for ktls")
-Fixes: 3be28e2c9cd0 ("net/tls: Consume empty data records in tls_sw_read_sock()")
-Reviewed-by: Chuck Lever <cel@kernel.org>
-Link: https://patch.msgid.link/20261111185522.2859004-2-kuba@kernel.org
+Reported-by: Sabrina Dubroca <sd@queasysnail.net>
+Closes: https://lore.kernel.org/netdev/akaoXcfamBp8_mYe@krikkit/
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261111185522.2859004-3-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Context adapted in the async condition to keep the tree's existing !bpf_strp_enabled guard, with the upstream && to_decrypt change applied on top. ]
+[ sashal: Adapted to the older tree by passing the extra psock argument (NULL) to tls_rx_rec_wait() and keeping the existing tls_err_abort() call on tls_rx_one_record() failure inside the new loop. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tls.h |  1 +
- net/tls/tls_sw.c  | 29 +++++++++++++++++++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
+ net/tls/tls_sw.c | 50 ++++++++++++++++++++++++++++--------------------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-diff --git a/include/net/tls.h b/include/net/tls.h
-index c7bcdb3afad75..b07765a2cd47a 100644
---- a/include/net/tls.h
-+++ b/include/net/tls.h
-@@ -133,6 +133,7 @@ struct tls_sw_context_rx {
- 	u8 zc_capable:1;
- 	u8 reader_contended:1;
- 	bool key_update_pending;
-+	u8 empty_run;
- 
- 	struct tls_strparser strp;
- 
 diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
-index e9373992baf42..003c96c8b5c95 100644
+index 003c96c8b5c95..2e4ba3b7d7b21 100644
 --- a/net/tls/tls_sw.c
 +++ b/net/tls/tls_sw.c
-@@ -1463,6 +1463,7 @@ tls_rx_rec_wait(struct sock *sk, struct sk_psock *psock, bool nonblock,
- 		if (!timeo)
- 			return -EAGAIN;
+@@ -2379,34 +2379,42 @@ ssize_t tls_sw_splice_read(struct socket *sock,  loff_t *ppos,
+ 	if (err)
+ 		goto splice_read_end;
  
-+		ctx->empty_run = 0;
- 		released = true;
- 		add_wait_queue(sk_sleep(sk), &wait);
- 		sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
-@@ -1881,6 +1882,7 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 			     struct tls_decrypt_arg *darg)
- {
- 	struct tls_context *tls_ctx = tls_get_ctx(sk);
-+	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
- 	struct tls_prot_info *prot = &tls_ctx->prot_info;
- 	struct strp_msg *rxm;
- 	int err;
-@@ -1896,6 +1898,19 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
- 	rxm->full_len -= prot->overhead_size;
- 	tls_advance_record_sn(sk, prot, &tls_ctx->rx);
+-	if (!skb_queue_empty(&ctx->rx_list)) {
+-		skb = __skb_dequeue(&ctx->rx_list);
+-	} else {
+-		struct tls_decrypt_arg darg;
++	for (;;) {
++		if (!skb_queue_empty(&ctx->rx_list)) {
++			skb = __skb_dequeue(&ctx->rx_list);
++		} else {
++			struct tls_decrypt_arg darg;
  
-+	/* A peer may send empty data records, e.g. as cover traffic, but
-+	 * a burst of them traps the reader in the kernel. Treat more than
-+	 * 128 in a row, without the reader sleeping or returning to the
-+	 * caller in between, as a protocol violation. Stop the strparser
-+	 * before the next record gets parsed, so the reader finds the
-+	 * error in tls_rx_rec_wait().
-+	 */
-+	if (rxm->full_len ||
-+	    tls_msg(darg->skb)->control != TLS_RECORD_TYPE_DATA)
-+		ctx->empty_run = 0;
-+	else if (unlikely(++ctx->empty_run > 128))
-+		tls_strp_abort_strp(&ctx->strp, -EBADMSG);
+-		err = tls_rx_rec_wait(sk, NULL, nonblock, true, false);
+-		if (err <= 0)
+-			goto splice_read_end;
++			err = tls_rx_rec_wait(sk, NULL, nonblock, true, false);
++			if (err <= 0)
++				goto splice_read_end;
+ 
+-		memset(&darg.inargs, 0, sizeof(darg.inargs));
++			memset(&darg.inargs, 0, sizeof(darg.inargs));
+ 
+-		err = tls_rx_one_record(sk, NULL, &darg);
+-		if (err < 0) {
+-			tls_err_abort(sk, -EBADMSG);
+-			goto splice_read_end;
++			err = tls_rx_one_record(sk, NULL, &darg);
++			if (err < 0) {
++				tls_err_abort(sk, -EBADMSG);
++				goto splice_read_end;
++			}
 +
- 	return tls_check_pending_rekey(sk, tls_ctx, darg->skb);
- }
++			tls_rx_rec_done(ctx);
++			skb = darg.skb;
+ 		}
  
-@@ -2071,6 +2086,7 @@ static int tls_rx_reader_acquire(struct sock *sk, struct tls_sw_context_rx *ctx,
+-		tls_rx_rec_done(ctx);
+-		skb = darg.skb;
+-	}
++		rxm = strp_msg(skb);
++		tlm = tls_msg(skb);
+ 
+-	rxm = strp_msg(skb);
+-	tlm = tls_msg(skb);
++		/* splice does not support reading control messages */
++		if (tlm->control != TLS_RECORD_TYPE_DATA) {
++			err = -EINVAL;
++			goto splice_requeue;
++		}
+ 
+-	/* splice does not support reading control messages */
+-	if (tlm->control != TLS_RECORD_TYPE_DATA) {
+-		err = -EINVAL;
+-		goto splice_requeue;
++		/* Splicing zero bytes would read as EOF */
++		if (rxm->full_len)
++			break;
++
++		consume_skb(skb);
  	}
  
- 	WRITE_ONCE(ctx->reader_present, 1);
-+	ctx->empty_run = 0;
- 
- 	return 0;
- }
-@@ -2193,9 +2209,11 @@ int tls_sw_recvmsg(struct sock *sk,
- 		    tlm->control == TLS_RECORD_TYPE_DATA)
- 			darg.zc = true;
- 
--		/* Do not use async mode if record is non-data */
-+		/* Do not use async mode if record is non-data or empty,
-+		 * recv_end would report an error after empty records as EOF.
-+		 */
- 		if (tlm->control == TLS_RECORD_TYPE_DATA && !bpf_strp_enabled)
--			darg.async = ctx->async_capable;
-+			darg.async = ctx->async_capable && to_decrypt;
- 		else
- 			darg.async = false;
- 
-@@ -2239,7 +2257,10 @@ int tls_sw_recvmsg(struct sock *sk,
- 
- 			DEBUG_NET_WARN_ON_ONCE(darg.skb == ctx->strp.anchor);
- 
--			if (async) {
-+			/* Consume empty records, even when peeking, so that
-+			 * they cannot pile up on rx_list.
-+			 */
-+			if (async && chunk) {
- 				/* TLS 1.2-only, to_decrypt must be text len */
- 				chunk = min_t(int, to_decrypt, len);
- 				async_copy_bytes += chunk;
-@@ -2272,7 +2293,7 @@ int tls_sw_recvmsg(struct sock *sk,
- 			if (err < 0)
- 				goto put_on_rx_list_err;
- 
--			if (is_peek) {
-+			if (is_peek && chunk) {
- 				peeked += chunk;
- 				goto put_on_rx_list;
- 			}
+ 	chunk = min_t(unsigned int, rxm->full_len, len);
 -- 
 2.53.0
 
