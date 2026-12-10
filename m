@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912256;
-	b=u8QJgeONfnMTUEQq7H+p/CZzYsknuTW6iR3qYM9mof0fYaDz1gDiS0fb/KhRZbaj4luZ
-	 QwhDLuM6+NPEjqhy7k+WxUqWRflJChJ/0rqMQnQmDVkBvz1e3rqtLHyoYSYli7DUzSO1r
-	 83Xy6B7w4U4O5xmwd5l7Ia7WzC84fNlyLU9C7BCLCIJDzmRYEMllgWOzYK60UaRrpau6A
-	 mUlco09pdgpvbYe7qoY3GFLoyDBH23qyCDsFqsoejEizlf3fVMchZ7/tG5MLvL9X7LmqW
-	 QCGLnJZT5k3xzPtsMjbK2CK+JRyhm5CqDtV3kkkQhjxtptL7QvnBg79ad89ELjA0lmA==
+	t=1796912259;
+	b=PYp2gArQzL1Wg/1Gjd4qSAi065qOueJ9ZBRE+eaD0RJC8CdeVY8xAA7pIXUAxVUUDJwb
+	 GMGToc7idHs6/MOTq6sDYioSSsZfC11MyNDgeXtTqryYWi37wTxEjKdEdLeVAwOGcFqm0
+	 gX/aOvJN1ElGJmUP/6Mf5kXhhBsx7xJLGAecjSv2bV1xRecMEY9rrlGswdJk1RM/J+0dX
+	 VpOyl4GascJEhHCKzl7i/jiUxwS2htn9NK4zn1MWisoOMWZ673olE4ZL9W+Vk7UkrPMV/
+	 W1BJquouZ5wP1aoi4z3zS3kYS6GBzIOvSRCK7YB2UPDwWszgqbfbEppM1IOQIRBtulw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y3OueGnDJlmu0uA3ePriK/ukej2d5IZpX5XFKFUdBQU=;
-	b=l/i2Hb9NqxSst5bkMfCdJIIwOL6D7ufU1nWSeO5XpOMmS3c/6TrHmOZ9X1l3zv/stMPZ
-	 yubFArieSpkmN7BJM4h/q1gm8JYngezJgCGvZAnsrIJy9Y3GytxdH+E7L7bu7KVyubT/p
-	 o6ZmIWXSOvR7kTIP47dzZOSltiTotOPKLu3Q1sXpebZhsoBdoq4yz44sntiGrdsK52abA
-	 Q03sWXp1i7yzmB2ibh1xuvCx+VrQFjVdZ6fYSO+sB6bd09HGr+xlsstrl5f/NVWsgaPTi
-	 q/r027sr5TYxDRlAe5mMCykpCuaE4Cx29+0yADH/JK3JrufJwOpEn7WUpcVQNZLne5Q==
+	bh=eu2VrF6avjbLlAvwPcSTwIIsXyr+wcQVRPV3sCND3Q4=;
+	b=Ut3RrfXqus2REMjztjuyIoXWOm9rK81b/z7T+/ojsd8dOx/1EI4nyPhg/6cd51LNINFV
+	 odBk8OfjK9hUBLzN8/pdBjTKJMTs3IB9EbZaL+9ubBW5DYfeYEBBi1v5wOx4/39rWrOFV
+	 uPEsKHr09rRUxR1BnuQQLn9x6LSGPmJDu/jqI9yrXN26syby4AY4EMCj3bx8sJSyuZBLO
+	 J64DpXQnZjwKMhrXAdd5mzZ4FrQPqb/iJhMatrDHIe+H9SYmcbCUtOBthwDJBfpC9C1OK
+	 1Piws3X2/t2fQXi5OCNdQ/djEA5aI+HCa0mFQ6fz8mahQxyGow5dclCqXX+Wfj92SfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgfL2td5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lw7un5kh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3524606A31A;
-	Thu, 10 Dec 2026 14:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D78E606A31A;
+	Thu, 10 Dec 2026 14:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgfL2td5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 259D71F00936;
-	Thu, 10 Dec 2026 14:17:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lw7un5kh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBFA1F0092B;
+	Thu, 10 Dec 2026 14:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912256;
-	bh=y3OueGnDJlmu0uA3ePriK/ukej2d5IZpX5XFKFUdBQU=;
+	s=korg; t=1796912259;
+	bh=eu2VrF6avjbLlAvwPcSTwIIsXyr+wcQVRPV3sCND3Q4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qgfL2td5+iez4Z1I0Xm6RpangIJpmfx1nIzCW5NeUp0N8/PC+JRVx47EcHJ2Q6FZV
-	 gmx/OmxATPWP3EH38QBOHyqYuIrj99JgHCUupZbh2IytbReTnY3c1OiSLPhfIGsz+c
-	 CmCfOw2iOWhDJmAD8YO88v8IN5lbSBQIzzL/YIQI=
+	b=lw7un5khVsSuBqduEQ1ntqsXARPlKX91RqEF57iDWOhanzcFPtf1VqaE4EMCGMTYF
+	 rWS9L4fS9BBBrazji5rzPXsFbVUupbrh5DbjPNdQarrx99He92gPiLs1/2M4CAoHFK
+	 a+Jsvstl8jldcNPvFu84F9JmYR0H/mP3t8GB+V30=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Artemii Mashanov <ralerrdirsardx@gmail.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 250/588] net: mlx4_en: report the actual RX classification rule count
-Date: Thu, 10 Dec 2026 14:35:22 +0100
-Message-ID: <20261210134038.510572700@linuxfoundation.org>
+Subject: [PATCH 6.18 251/588] bpf: Prevent reopening BPF token inodes
+Date: Thu, 10 Dec 2026 14:35:23 +0100
+Message-ID: <20261210134038.538040950@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,72 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Artemii Mashanov <ralerrdirsardx@gmail.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit fcf40733391f2c27a55c6d6357af43dec509f8f5 ]
+[ Upstream commit 290165095b08c2245d751f9d4a188b5e602c2bb2 ]
 
-mlx4_en_get_rxnfc() treats the input rule_cnt as the number of
-rules it needs to find for ETHTOOL_GRXCLSRLALL.
+bpf_token_create() assigns bpf_token_fops to the inode,
+but initializes private_data only on the original token
+file. Reopening the token through /proc/self/fd/N creates
+another file with the same operations and NULL
+private_data. Reading its fdinfo or using it as a BPF
+token can dereference the NULL pointer.
 
-With room for four locations and only one rule installed, the
-ioctl succeeds with rule_cnt still set to four and three extra
-zero entries. When the buffer has too few slots, the ioctl
-succeeds with an incomplete list.
+Keep the inode's default file operations so fresh opens
+fail with -ENXIO. The original token file continues to use
+bpf_token_fops, while duplicated and transferred token
+descriptors remain valid.
 
-Bound the scan by the rule table size, skip empty slots and
-propagate unexpected lookup errors. Return -EMSGSIZE when the next
-rule cannot fit and set rule_cnt to the number of copied locations
-on success.
+Reproduced on x86-64 using virtme-ng. The fresh open
+succeeded before the change and returned -ENXIO afterward.
+Also tested all three ordinary open modes, O_PATH,
+dup(), SCM_RIGHTS and token FD lifetime.
 
-The source-extracted ASan/UBSan regression tests passed.
-
-Fixes: 820672812f82 ("net/mlx4_en: Manage flow steering rules with ethtool")
-Signed-off-by: Artemii Mashanov <ralerrdirsardx@gmail.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261121001414.724236-1-ralerrdirsardx@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 35f96de04127 ("bpf: Introduce BPF token object")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261115082641.131459-1-thnkslprpt@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx4/en_ethtool.c | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ kernel/bpf/token.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c b/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
-index a68cd3f0304c6..c92b876033164 100644
---- a/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
-+++ b/drivers/net/ethernet/mellanox/mlx4/en_ethtool.c
-@@ -1732,8 +1732,9 @@ static int mlx4_en_get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *cmd,
- {
- 	struct mlx4_en_priv *priv = netdev_priv(dev);
- 	struct mlx4_en_dev *mdev = priv->mdev;
-+	u32 count = 0;
- 	int err = 0;
--	int i = 0, priority = 0;
-+	int i;
+diff --git a/kernel/bpf/token.c b/kernel/bpf/token.c
+index 0bbe412f854e9..6e385e893d665 100644
+--- a/kernel/bpf/token.c
++++ b/kernel/bpf/token.c
+@@ -163,7 +163,6 @@ int bpf_token_create(union bpf_attr *attr)
+ 		return PTR_ERR(inode);
  
- 	if ((cmd->cmd == ETHTOOL_GRXCLSRLCNT ||
- 	     cmd->cmd == ETHTOOL_GRXCLSRULE ||
-@@ -1754,12 +1755,17 @@ static int mlx4_en_get_rxnfc(struct net_device *dev, struct ethtool_rxnfc *cmd,
- 		break;
- 	case ETHTOOL_GRXCLSRLALL:
- 		cmd->data = MAX_NUM_OF_FS_RULES;
--		while ((!err || err == -ENOENT) && priority < cmd->rule_cnt) {
-+		for (i = 0; i < MAX_NUM_OF_FS_RULES; i++) {
- 			err = mlx4_en_get_flow(dev, cmd, i);
--			if (!err)
--				rule_locs[priority++] = i;
--			i++;
-+			if (err == -ENOENT)
-+				continue;
-+			if (err)
-+				return err;
-+			if (count == cmd->rule_cnt)
-+				return -EMSGSIZE;
-+			rule_locs[count++] = i;
- 		}
-+		cmd->rule_cnt = count;
- 		err = 0;
- 		break;
- 	default:
+ 	inode->i_op = &bpf_token_iops;
+-	inode->i_fop = &bpf_token_fops;
+ 	clear_nlink(inode); /* make sure it is unlinked */
+ 
+ 	file = alloc_file_pseudo(inode, path.mnt, BPF_TOKEN_INODE_NAME, O_RDWR, &bpf_token_fops);
 -- 
 2.53.0
 
