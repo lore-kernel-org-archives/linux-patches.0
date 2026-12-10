@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917416;
-	b=vFyysPjqTaiMWtX5iXi0xDjiuoex0j3GMqmBV/3NgC0c/Z1QpKQcQdKx1W4ZS+ztkEwp
-	 3dW5BGt2Ut8tYZ4tBt5ItxMtIOt0howsiqIM0vbSuxfrB3dQdE2TzeFlcfrG/1rNkPBrC
-	 mohfoMLYFfRjKoz2sZLjkWTsJDJY33NIZO6Y2UouZKP3XmbyDOt1vyRhYijaBiEiJje6Q
-	 PdHrG8MNWE59y1Au+2vKvnvTsatt7NQkg1d/RJmlS4c7PEst6DnBn92A/HuGp/Uk3ab9E
-	 K6pf6IQs5GCjIjzEjUlvnx9ZDPzsXx3X4uOS6aXAuhH2l4/Oo2H88k1JtlgoSupxtYw==
+	t=1796917419;
+	b=3RjF+GDyuAI0UsME7QQ3FC0Zta3GZsw4WK9HunpBBkJly2eu70/4GNjf0o2jdpQJY4y8
+	 3T/8bcRIjBZd0Antp4fRFb0j0IAAzDNbd5lf8h2hzrM4w5t1Y9+2L9/eopAqUkgWAbXzR
+	 wiUZ+kLXeX6rIvmUVRpZ+0ZtN0J+uc6qXh3wTIzTc/N3VQ5d9q6AEoF74a2IJVcIJiqBA
+	 Ie2+N9XWsERJ/vWHrSeLy7kPU5IA2LETlHSh8lgt1LWKIcLFhkn1oGqrGeHHnEISyn8rn
+	 KtO2/uu5rypbE9LTOAJXc8vw8oNc/dTgpPecI8LqJ6uHbB9q+j4X3GuA18YbvDiLYZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917419;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ot1PNMHTEcgcoExi5tFsx4yBtn6fhBrBRrUNGD21wP4=;
-	b=oo0o5ECfGWZDsl1rZwsQ6bCot+fWzhxSvnJ/SI3HQXlPa8WW4MTaq4RuCSEBrZrVRw0I
-	 Jst1iQTcIOPLb1/nThkLBHuvaQbAAA8MBTy2guWZaw3TewIsXsHuj8TpTdLX5ls4i10e/
-	 ef4dXCiQaN0sDpYvVqXk30jCv6qeWjQCioT1Y9hVVtxrU8mK4jafhCfhQ1EUgEjSCn85/
-	 Q7jQFSRnwT7sTupDeWa0gnzl9U3OUJipxfD9jqbf+j7gOYWVbpnXXMQacTz8EywyL7N8e
-	 N7qX6N0QpeEbwRwggu7iWHFb4jth9sVrMac0W3vDmXgEuMo2f4rouUR0FYtYFKNQ3Jw==
+	bh=8E562LiV4kcMCHr04kb8LVQx1flGN2e6GQmYd9Ke6h4=;
+	b=2ESwrBbPpsHW7Oo/M08l6VHgL7ejhMv3Fpf/FEdmm/6XhckJLsD0OG6dbbGHzPurxnkH
+	 lUiVfkOBRO4v3B3UsOGIdiTcLGnrlgnM1+50CfcPuTx8cyArkWROR8u8piVrkp6MSUCAO
+	 hPvnCKCuvSu9BskbnXvFXLQXhtBHJ9s/7dZEJEXTIN7ZhSZTvtmjU2tBuvlGLUecEUwyF
+	 yZYtHKsw731DAglIYKfMsdOsT4ot34XD05XzwusKxk7VrcZ/i1Kf8W8t258LiwMhGREqI
+	 SdsdAG1JHJfWaky0bnMwNqtZqgmFF4PjcBFAQtm05dmvnumGuG0WiOQG/2LomTILhWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCmCidub;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uF6Yednf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC4F606A31D;
-	Thu, 10 Dec 2026 15:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B59606A31A;
+	Thu, 10 Dec 2026 15:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCmCidub
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14901F0092B;
-	Thu, 10 Dec 2026 15:43:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uF6Yednf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6DBF1F0092B;
+	Thu, 10 Dec 2026 15:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917416;
-	bh=Ot1PNMHTEcgcoExi5tFsx4yBtn6fhBrBRrUNGD21wP4=;
+	s=korg; t=1796917419;
+	bh=8E562LiV4kcMCHr04kb8LVQx1flGN2e6GQmYd9Ke6h4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fCmCidubCXay/UD2OITG9WzJrOxoZupZjLGU/VzUcwnSCcoLgKzy9AYdTbSV9uqm2
-	 b0D2RscFu2YPw4m/rrvOkS5jWqJVe5Lp1PDtgoyAcN4Y2MMGixdk5X144olraduuo7
-	 Gg5Lc3JNnFsKZ4uHL4zN1tkMoe2JQ7QFdyscuBAQ=
+	b=uF6Yednff/goJig+d37LzPvXI8HL7r+AcZb36Hua4hCH6h7jfhjBRFNxIKIYrldAE
+	 PuQA5clUnCWiXq22Ht/f79Peadgox7r5M8V1EeWGofC0ObknA/xabpMj4qVak0qUpY
+	 pRP7VJK3yK3YpdbaMYTZmykfmhX0TZdSxWBR/OBs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 221/443] Bluetooth: SMP: Protect LTK encryption with RCU
-Date: Thu, 10 Dec 2026 14:37:04 +0100
-Message-ID: <20261210134026.020602373@linuxfoundation.org>
+Subject: [PATCH 6.1 222/443] Bluetooth: validate retained LE Create CIS command length
+Date: Thu, 10 Dec 2026 14:37:05 +0100
+Message-ID: <20261210134026.045893831@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,140 +68,113 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-[ Upstream commit add463a65802bb117e4a17b8c00d747fa70399fc ]
+[ Upstream commit 1eb52f35fc8fb06ab7f2973fff29cba81f96b947 ]
 
-smp_ltk_encrypt() checks the security level of the LTK returned by
-hci_find_ltk() and then starts encryption with its EDIV, Rand, value
-and key size. The finder ends its RCU read-side section before
-returning the borrowed entry, and neither caller holds hdev->lock: the
-SMP Security Request handler runs from the receive path, and
-setsockopt(BT_SECURITY) reaches smp_conn_security() with only the
-socket and channel locks held.
+hci_cs_le_create_cis() retrieves the parameters of the previously sent
+command without their length.  It then trusts num_cis and walks the
+flexible cis[] array when a controller reports a failed command.
 
-MGMT_OP_LOAD_LONG_TERM_KEYS can therefore free the LTK in between:
+A five-byte HCI command containing only num_cis can therefore make the
+handler read beyond the command skb.  KASAN reports:
 
-  Socket security request          Management / RCU reclamation
-  smp_ltk_encrypt()
-    key = hci_find_ltk()
-                                   load_long_term_keys()
-                                     hci_dev_lock(hdev)
-                                     hci_smp_ltks_clear(hdev)
-                                       list_del_rcu(), kfree_rcu()
-                                     hci_dev_unlock(hdev)
-                                   grace period ends, key is freed
-    smp_ltk_sec_level(key)
-    hci_le_start_enc(hcon, key->ediv, key->rand, key->val, ...)
+  BUG: KASAN: slab-out-of-bounds in hci_cs_le_create_cis
+  Read of size 2
+  hci_cs_le_create_cis
+  hci_cmd_status_evt
+  hci_event_packet
 
-Keep an RCU read-side section across the lookup and every use of the
-key. hci_le_start_enc() copies the key into the command and queues it
-with a GFP_ATOMIC allocation, so the whole sequence can stay inside the
-section.
+Add a length-returning saved-command helper and require the fixed header
+and complete CIS array before walking it.
 
-KFENCE reported this on a test kernel where the socket thread was
-paused after the lookup until the RCU callback had freed the key.
+The reproducer no longer triggers a KASAN report with this change.
 
-KFENCE report as below:
-
-    ==================================================================
-    BUG: KFENCE: use-after-free read in smp_ltk_encrypt.isra.0+0xf3/0x370
-
-    Use-after-free read at 0x00000000c45332eb (in kfence-#128):
-     smp_ltk_encrypt.isra.0+0xf3/0x370
-     smp_conn_security+0x489/0x9d0
-     l2cap_sock_setsockopt+0x1bbe/0x2300
-     do_sock_setsockopt+0x1fb/0x430
-     __sys_setsockopt+0x106/0x180
-     __x64_sys_setsockopt+0xc2/0x160
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    kfence-#128: 0x00000000d45af9b0-0x0000000053c1365e, size=72, cache=kmalloc-96
-
-    allocated by task 533 on cpu 0 at 50.484258s (0.449177s ago):
-     hci_add_ltk+0x1f5/0x3a0
-     load_long_term_keys+0x6ea/0x930
-     hci_sock_sendmsg+0x128b/0x22e0
-     sock_write_iter+0x4c0/0x550
-     vfs_write+0x637/0x1010
-     ksys_write+0x1b7/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    freed by task 0 on cpu 0 at 50.846944s (0.093664s ago):
-     __rcu_free_sheaf_prepare+0x261/0x2a0
-     rcu_free_sheaf_nobarn+0x1d/0x50
-     rcu_core+0x661/0x1d10
-     handle_softirqs+0x201/0x930
-     __irq_exit_rcu+0x110/0x1e0
-     irq_exit_rcu+0xe/0x20
-     sysvec_apic_timer_interrupt+0x6c/0x80
-     asm_sysvec_apic_timer_interrupt+0x1a/0x20
-     pv_native_safe_halt+0xf/0x20
-     default_idle+0x9/0x10
-     default_idle_call+0x6c/0xb0
-     do_idle+0x3a7/0x650
-     cpu_startup_entry+0x54/0x60
-     rest_init+0x15e/0x2b0
-     start_kernel+0x412/0x4b0
-     x86_64_start_reservations+0x18/0x30
-     x86_64_start_kernel+0x111/0x120
-     common_startup_64+0x13e/0x158
-
-    CPU: 2 UID: 0 PID: 534 Comm: l2cap-ltk-actor Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #5 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    ==================================================================
-
-Fixes: 988c5997d320 ("Bluetooth: Use the LTK after receiving a LE Security Request")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Fixes: 26afbd826ee3 ("Bluetooth: Add initial implementation of CIS connections")
+Closes: https://lore.kernel.org/linux-bluetooth/179317462624.87574.6271582002629080499@stu.pku.edu.cn/
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Kept &hcon->flags in the test_and_set_bit() and clear_bit() calls, since this tree's hcon->flags is a plain unsigned long where upstream passes hcon->flags directly. ]
+[ sashal: Adapted by making hci_sent_cmd_data() a wrapper around a new hci_sent_cmd_data_len() since this tree lacks hci_cmd_data()/req_skb, and dropped the missing "bool pending" context in hci_cs_le_create_cis(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ include/net/bluetooth/hci_core.h |  2 ++
+ net/bluetooth/hci_core.c         | 11 ++++++++++-
+ net/bluetooth/hci_event.c        |  7 ++++++-
+ 3 files changed, 18 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index c447ac9c36c0c..91b528d342298 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -2235,16 +2235,20 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index 1bac0d11cf9e4..9b86ee07eaf8e 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2016,6 +2016,8 @@ void hci_send_sco(struct hci_conn *conn, struct sk_buff *skb);
+ void hci_send_iso(struct hci_conn *conn, struct sk_buff *skb);
+ 
+ void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode);
++void *hci_sent_cmd_data_len(struct hci_dev *hdev, __u16 opcode,
++			    size_t *len);
+ void *hci_recv_event_data(struct hci_dev *hdev, __u8 event);
+ 
+ u32 hci_conn_get_phy(struct hci_conn *conn);
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 7fd5e63cfb60e..36b1c20b788e1 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -3148,7 +3148,7 @@ int __hci_cmd_send(struct hci_dev *hdev, u16 opcode, u32 plen,
+ EXPORT_SYMBOL(__hci_cmd_send);
+ 
+ /* Get data from the previously sent command */
+-void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode)
++void *hci_sent_cmd_data_len(struct hci_dev *hdev, __u16 opcode, size_t *len)
  {
- 	struct smp_ltk *key;
- 	struct hci_conn *hcon = conn->hcon;
-+	bool ret = false;
+ 	struct hci_command_hdr *hdr;
+ 
+@@ -3162,9 +3162,18 @@ void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode)
+ 
+ 	BT_DBG("%s opcode 0x%4.4x", hdev->name, opcode);
+ 
++	if (len)
++		*len = hdev->sent_cmd->len - HCI_COMMAND_HDR_SIZE;
 +
-+	rcu_read_lock();
- 
- 	key = hci_find_ltk(hcon->hdev, &hcon->dst, hcon->dst_type, hcon->role);
- 	if (!key)
--		return false;
-+		goto unlock;
- 
- 	if (smp_ltk_sec_level(key) < sec_level)
--		return false;
-+		goto unlock;
- 
-+	ret = true;
- 	if (test_and_set_bit(HCI_CONN_ENCRYPT_PEND, &hcon->flags))
--		return true;
-+		goto unlock;
- 
- 	hci_le_start_enc(hcon, key->ediv, key->rand, key->val, key->enc_size);
- 	hcon->enc_key_size = key->enc_size;
-@@ -2252,7 +2256,9 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
- 	/* We never store STKs for initiator role, so clear this flag */
- 	clear_bit(HCI_CONN_STK_ENCRYPT, &hcon->flags);
- 
--	return true;
-+unlock:
-+	rcu_read_unlock();
-+	return ret;
+ 	return hdev->sent_cmd->data + HCI_COMMAND_HDR_SIZE;
  }
  
- bool smp_sufficient_security(struct hci_conn *hcon, u8 sec_level,
++/* Get data from the previously sent command */
++void *hci_sent_cmd_data(struct hci_dev *hdev, __u16 opcode)
++{
++	return hci_sent_cmd_data_len(hdev, opcode, NULL);
++}
++
+ /* Get data from last received event */
+ void *hci_recv_event_data(struct hci_dev *hdev, __u8 event)
+ {
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index 4aba79ad6dd84..baa2a1ac3ba51 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -4276,6 +4276,7 @@ static void hci_cmd_complete_evt(struct hci_dev *hdev, void *data,
+ static void hci_cs_le_create_cis(struct hci_dev *hdev, u8 status)
+ {
+ 	struct hci_cp_le_create_cis *cp;
++	size_t len;
+ 	int i;
+ 
+ 	bt_dev_dbg(hdev, "status 0x%2.2x", status);
+@@ -4283,10 +4284,14 @@ static void hci_cs_le_create_cis(struct hci_dev *hdev, u8 status)
+ 	if (!status)
+ 		return;
+ 
+-	cp = hci_sent_cmd_data(hdev, HCI_OP_LE_CREATE_CIS);
++	cp = hci_sent_cmd_data_len(hdev, HCI_OP_LE_CREATE_CIS, &len);
+ 	if (!cp)
+ 		return;
+ 
++	if (len < sizeof(*cp) ||
++	    len < struct_size(cp, cis, cp->num_cis))
++		return;
++
+ 	hci_dev_lock(hdev);
+ 
+ 	/* Remove connection if command failed */
 -- 
 2.53.0
 
