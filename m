@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914424;
-	b=Q7vYvfuuV9SOpwjSJKnjJzNkZPRUDbdBK57+vorf0uXjUFb6cVW9F3zrUkvsImOwGWFn
-	 I0XX5tQRCm1gXDRNBZsoJ2uGO0HG3lbxLYO+r02GNTb6CIKtBOvBEi1lz6+iwPzBjmrpz
-	 f9CHs9qKK6Sci6hTTOrxvpckbNbfwgpuOnQr3knUzrSUE+NdkIY+GXzAql2Vn+Z5IhCY3
-	 zaTPC4TXBmkfBbXID4AaVbJeX3Bq4neWU6JRH7dINJUKg/L2rgMTtYWEvmleqUT0xCYxO
-	 vw+uoReT9H+cnACqvoSU8InNUfksEQFtKY8UeCcTd/3b6ELf8gHPDiNW4v9zhJGFy4Q==
+	t=1796914427;
+	b=zDhkxAoKpIYwSZYDc+8lDqWc9+DzPM0qF0Vn86/iS/n+rtky2ehQOyZMz5c/kidC4WKM
+	 /t3YxIKR9UsQDp6xayM/9+l2SLIkNNBFUKhHyhp0NJ06UKkAlnaDJTVkhl76QSVWs0Es+
+	 WgAxUP3KqQwOxtGw8Wo8HcdS7yhGBZZiVd2lwDFEwELNV9jQ3hZKidM4Z/Sb58ZmeZJla
+	 702zLS+1fC/+4AY8+0R2JlopjYyLUp/TUk2ked1UOq2ueRd0iRyDkYvSKi666kahfiDzJ
+	 pa0sI+WS2ivuRoOt3cUcjLHGfIWcVxP94r0pBLji+g6aYRGTcA53moiqwQ7m+IlKL5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tTwl8TZV8LarRXwlnLiuCYzgE1tBYV0bYonbRpUT6HM=;
-	b=ZgDHWn7UkkAUhePwoMqzpMy1uTY75McyRLOPAJUnIBhdmz0J3hyALNWFzzEr7IQmQ6Vc
-	 wRu0owjUrqlVdStJOMJFfps0Za6z7jPMXzurJxDxBHJQn76ouoQNbrl54TZvRNUv+OIiW
-	 0jFzNXXeoK6VIBytXjXW8rqdZjfr5zJY59rmv2EmCIqgK5xmel/Udx+RcPfRNe0yY2JDy
-	 WrukcEaZbYSNnRzgjwJQgTGITUkrXWyK/RVEtXP0FB88nLOt1fz7WBF1eM7iW5XV6mOpQ
-	 rNlWgftzlHmAh1zOA4YMPxbosb9kBLBbF/EIuWYdd7zP94JCoxQKMQzbuehKhXoaaIA==
+	bh=vfCKV/1h3CCZg9uiMdgZH37H7FjZBD6sKcDVlJIHZzA=;
+	b=RsEnHoMyFlUQgTlrOM7374c8pZTaGYyois5/ZSkOyKSQbvDxksH3OzE0wHH3Tb3uaJYC
+	 iwWQ02Ilip4rTgyXQNsYkdZxggXgle0jqss1ucAj6y5b6DSeFs2jvDFvuiHwxdJgjwiC0
+	 NHN2Kz8FaNXxB29WNgm5x08jovVp3hbWzD5KlnME2hY4LjphyvNXm8RasIrZCCnAC8IdD
+	 j0eig5ZvEKSXPcVRTiCbot94SBV6Qs9uSEsplLUcNyeXaNsEdFKtugWCAwmxPykkTfev0
+	 h7HR2byFnz6pwY7Iwv5E+/UooLRbAP6SFYjbj0Vp+KcG3N8qAEtar61+nySM3uCizSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftHndaax;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mK7bosCb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A117606A330;
-	Thu, 10 Dec 2026 14:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E346606A31D;
+	Thu, 10 Dec 2026 14:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ftHndaax
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6681F00936;
-	Thu, 10 Dec 2026 14:53:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mK7bosCb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F941F00A12;
+	Thu, 10 Dec 2026 14:53:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914424;
-	bh=tTwl8TZV8LarRXwlnLiuCYzgE1tBYV0bYonbRpUT6HM=;
+	s=korg; t=1796914427;
+	bh=vfCKV/1h3CCZg9uiMdgZH37H7FjZBD6sKcDVlJIHZzA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ftHndaaxpIXdfSFrvAkAhYC8RPJf1ttbTGhsp4+BG8YOWalD0OQcKd1sSisAtOYHi
-	 xxZ5kW1+rCWxbRi0+pbbRlq3rLYzwG/P4r58osQ6qbVfa8BX2zZE2Q3oQ3sksxv/jZ
-	 +VYEaOzx7SGtEVdDzHLY7jFYuxFDrKbvjR3SmmDk=
+	b=mK7bosCbnhWNowvyOsdIO8H1JtwmZ0HSSdWgP2BJ3xBxkd8BkMFkOSklX1Gevsv/O
+	 G5dBy+RyhOSpeDozjMIzIkQd4skpkOh9n/iWayvkdDmZ/+zzkAxMuEdAXMsUumFjOP
+	 caVvHeZg89JFDmZVWRuK0E5PwLLZwhXFBzu8CmcQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Hui Peng <benquike@gmail.com>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Simon Horman <horms@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 261/592] ALSA: hda/realtek: Restore headset mic COEF and restart HP JD on init
-Date: Thu, 10 Dec 2026 14:35:32 +0100
-Message-ID: <20261210134039.116804724@linuxfoundation.org>
+Subject: [PATCH 6.12 262/592] can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
+Date: Thu, 10 Dec 2026 14:35:33 +0100
+Message-ID: <20261210134039.139576787@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,69 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
+From: Hui Peng <benquike@gmail.com>
 
-[ Upstream commit 097bfe6923615945822c00eb7a1f6a2e00f63d98 ]
+[ Upstream commit f8308e0e371505b0fee91e114aa4b6d2cf3481c6 ]
 
-alc2xx_fixup_headset_mic() configures vendor COEF 0x45 for CTIA
-combo-jack headset mic routing only during HDA_FIXUP_ACT_PRE_PROBE.
-Because COEF 0x45 is not preserved across S3 suspend/resume, the
-headset microphone stops working after waking from sleep.
+In `j1939_sk_setsockopt_flag()`, after copying the integer option value
+`tmp` from userspace and updating `jsk->state`, the function returns
+`tmp` instead of `0`.
 
-Commit 655a830a248d ("ALSA: hda/realtek: Fix distorted headphone audio
-on Acer Predator PHN16-71") pulses Reset HP JD (COEF 0x4a BIT(15)) on
-HDA_FIXUP_ACT_INIT for Acer Predator PHN16-71 (Realtek ALC245,
-1025:170f). However, restoring COEF 0x45 alone (0xc689 -> 0x5289) or
-pulsing COEF 0x4a BIT(15) before restoring COEF 0x45 still leaves
-headphone audio distorted and the headset mic non-working until the
-headset is unplugged and replugged. Restoring COEF 0x45 first and then
-pulsing COEF 0x4a BIT(15) restores both cleanly.
+If a caller passes a negative integer (e.g., `-1`) to enable
+`SO_J1939_BROADCAST` or `SO_J1939_PROMISC`, `if (tmp)` sets `jsk->state
+|= flag` and then returns the negative value as an error code from
+`setsockopt()`. If a caller passes a positive non-zero integer (e.g.,
+`1`), `setsockopt()` violates POSIX by returning `1` instead of `0`.
 
-Add 0x10ec0245 to alc_combo_jack_hp_jd_restart() and invoke both the
-COEF 0x45 update and alc_combo_jack_hp_jd_restart() during
-HDA_FIXUP_ACT_INIT in alc2xx_fixup_headset_mic(). This makes the
-PHN16-71-specific ALC245_FIXUP_ACER_HP_JD_RESET wrapper redundant, so
-remove it and point 1025:170f back to ALC245_FIXUP_ACER_MICMUTE_LED
-(which chains to ALC2XX_FIXUP_HEADSET_MIC).
+Return `0` on success in `j1939_sk_setsockopt_flag()`.
 
-Verified on Acer Predator PHN16-71 with a custom build of this tree
-across cold boot, S3 suspend/resume, and unplug/replug.
+The author prepared this patch with the help of an LLM.
 
-An AI coding assistant was used to analyze the codec driver behavior
-and interpret COEF register values.
-
-Fixes: c8c0a03ec1be ("ALSA: hda/realtek - Fixed ASUS platform headset Mic issue")
-Signed-off-by: Nguyen Thanh Nhat <nguyenthanhnhat397@gmail.com>
-Link: https://patch.msgid.link/20261129162120.38166-1-nguyenthanhnhat397@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Signed-off-by: Hui Peng <benquike@gmail.com>
+[o.rempel: replaced the Assisted-by tag with a sentence in the message]
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261201-ore-j1939-fixes-2026-11-30-v1-2-a40cb7bf9569@pengutronix.de
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ net/can/j1939/socket.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index 2e5e7e647133f..506c591a3757b 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -7018,6 +7018,7 @@ static void alc285_fixup_invalidate_dacs(struct hda_codec *codec,
- static void alc_combo_jack_hp_jd_restart(struct hda_codec *codec)
- {
- 	switch (codec->core.vendor_id) {
-+	case 0x10ec0245:
- 	case 0x10ec0274:
- 	case 0x10ec0294:
- 	case 0x10ec0225:
-@@ -7813,6 +7814,10 @@ static void alc_fixup_headset_mic(struct hda_codec *codec,
- 		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
- 		spec->parse_flags |= HDA_PINCFG_HEADSET_MIC;
- 		break;
-+	case HDA_FIXUP_ACT_INIT:
-+		alc_update_coef_idx(codec, 0x45, 0xf<<12 | 1<<10, 5<<12);
-+		alc_combo_jack_hp_jd_restart(codec);
-+		break;
- 	}
+diff --git a/net/can/j1939/socket.c b/net/can/j1939/socket.c
+index 6341747fb0249..7f4ae83d8d090 100644
+--- a/net/can/j1939/socket.c
++++ b/net/can/j1939/socket.c
+@@ -684,7 +684,7 @@ static int j1939_sk_setsockopt_flag(struct j1939_sock *jsk, sockptr_t optval,
+ 	else
+ 		jsk->state &= ~flag;
+ 	release_sock(&jsk->sk);
+-	return tmp;
++	return 0;
  }
  
+ static int j1939_sk_setsockopt(struct socket *sock, int level, int optname,
 -- 
 2.53.0
 
