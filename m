@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916338;
-	b=XdxAOba3+uAlQu5MCJJYYZHt7ZwWWyHJ79yRMgFiEBWF+vIQ1VEEpH4H0/mf0PomzRVG
-	 skzVMFB8dMgKMwRNMGMvfKf9tXXrjbKIO8Yru+//sZi96k57GFtc3u7+T1FU2SdWSfYWc
-	 bAe/TcUeYfZbyXk445n+gcvdu27vphNTpp3UKSvEGFPlZKpTkhT4AT858C55UeTsVVKYQ
-	 SdnWTU4/g8wi8NjtT9//TlG/fO4a5e+mqIgNIlKfbooq6uthaM4cQc7JcpZ/vEWlflOAP
-	 Purzx+AUlvwE8nnYNg6UZTjPB+0yemj0+qFdWjo9d1Qmj8eHGqSrxqp4+SgIgYGppMw==
+	t=1796916341;
+	b=11Oc4rypAfKEa78Hd1LvQbJr8SYw9IFdRBDmMWMu4qUsWlYBtJLgiIVbOwuMi4KbiCwh
+	 D8P9ixWcpOionMppzQAWOVbFScpqJ497hT6QpO9CdqHVlGtmb33+lVHlOgmnf0JSKqe2m
+	 g2OYRkHCN3GBLPPaWi4EtVxkcXDzd0nNUn6QyZ7/SVOR6eYmz6QcHIDB4QcLLo6CYOV5+
+	 saNKOK+qFnwI4W99pvaPZcun1uvprOSYUNOQpNkTb/uEGgWvXDO8Vfcm/i27lixXWNWT3
+	 Qg0lHBvJk5P1/xqND0ZXlyJiqv6zDMLZqawDlFkUJdopqeiFRaPJTia+R1/4UHLx83g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916341;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HpAsFsjWzSkbr78JjPE9XYCAvA8a7T8DBQv87G1RGiU=;
-	b=1pXgbnb/GeY6HZIubxLL60D9IBDbiQyD0o05FASJ2qtw/bKZss9K/UVw6xLSJsL4NEuE
-	 on9ZNx0UnYhsjuid//ulhtHOKCdZFYI9ksvJUExMqbaavFyTCl71RQpykZxHuKKnmOL4b
-	 SkhlBH0Th5pmAw62rLfOOYfM+/uEJmRtkFfAUci2MbWB/OH5ytIWojralv63Vg8WMDsXs
-	 zFRRVGtMuSvFaiFhmKqSBJ9oxqq6XA4zpDiG2pemse3FUOlpCufpluT7B3rt8TPzTMWse
-	 ahW7S0c6FR74iOxbwlo0dIulPPNK87igSgaNZRKB2ZD3rhPnpoqVsK4imLfMLfvJd5Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=6qevbMBj1/xJvqLJ9VVAvQw52Ywy6G27JTv2dek06SM=;
+	b=SH0znRGFXB8YgnYeFjxWAtXcVjnKgSlhP+TqzrOLdZFzcWc4ziZn+C24CePdC8SQjJ8Z
+	 PoNm6aek8mZL5N9jolBHAN+r4QIYRk9tqbhej00h3CtPaL5SI/Ql3sSvMiEUuKL3ndqs5
+	 JyKVi062acqLb1ExauIFTTkSxJvbyPk909iAFUlgU9ynkdKzlPdIa3SpA4W6zjX1TLydC
+	 j7eK6cmrTngVvuxhL+Khq6AmR+uy7IRTZs8l9/RiOn3YjaYDjsg/kMpNry0mo/9p5Sjb3
+	 v0UU8uGyFc/4EyZtdGUI07QT6wUtHZtZJDgmShK1KsL07Kt3YyoKp0LXfPaayZkGsEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IxKc5hkV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrNHeNxt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328E6606A31A;
-	Thu, 10 Dec 2026 15:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 006BE606A31A;
+	Thu, 10 Dec 2026 15:25:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IxKc5hkV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 863221F0092B;
-	Thu, 10 Dec 2026 15:25:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrNHeNxt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540821F00936;
+	Thu, 10 Dec 2026 15:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916338;
-	bh=HpAsFsjWzSkbr78JjPE9XYCAvA8a7T8DBQv87G1RGiU=;
+	s=korg; t=1796916340;
+	bh=6qevbMBj1/xJvqLJ9VVAvQw52Ywy6G27JTv2dek06SM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IxKc5hkVgHqEXHrqOrvRLTvljx5VrT4Kgo01VUqZXteNQmJtj7aYqGZqFkT+TjMAf
-	 VOVhvNAZ/eM/YNN7RctuQj2iDVVsXGibZH8noZhS6BFdlt24aKlOu/IefOzkUeH2Iy
-	 mgEWMyizYVzDfFFxboLxPp38jM9gOtcgXyMNt0qA=
+	b=TrNHeNxt6QANsINHVBJFgp7pfMx/ZEKpw99bL3eOU2ijwYOBZVFiCrO4DZt4reLXm
+	 9XmNb4yKFhExwaNrTRNNJPv1wVJa9ufIJ/pZgtZiIw3qxW36pIfwxXbxwgKwdHu7xG
+	 eqPC2iK0SEAx1+IWA9ozrKUSj6BDFQK+8wO9f76E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 340/502] Bluetooth: hci_sync: Lock the lookup in hci_disable_ext_adv_instance_sync()
-Date: Thu, 10 Dec 2026 14:38:08 +0100
-Message-ID: <20261210134032.190109113@linuxfoundation.org>
+Subject: [PATCH 6.6 341/502] s390/cert_store: Hold keyring->sem while reading the keyring
+Date: Thu, 10 Dec 2026 14:38:09 +0100
+Message-ID: <20261210134032.215421832@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -62,57 +63,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit 8984b72f9508b2d03c58a82d73881b5e1e5f5bc4 ]
+[ Upstream commit 008b903f55eb4bdb1af77070bb93e6e1dfa9145d ]
 
-hci_disable_ext_adv_instance_sync() calls hci_find_adv_instance() and
-dereferences the instance without hdev->lock, racing with the removal of
-the instance. Look the instance up under the lock and only use the values
-copied while it is held.
+invalidate_keyring_keys() does not hold keyring->sem while calling
+keyring_read(), which is contrary to what keyring assumes from its callers,
+and can lead to recurring bugs.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-a364929c-cd00-492a-a83c-5425d042b09f
-Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Used the instance number directly in place of adv->handle, so only adv->enabled is copied under hdev->lock. ]
+KEY_FLAG_KEEP alone does not protect from e.g. the following call path:
+
+1. keyctl_keyring_move()
+2. key_move()
+3. __key_unlink()
+
+Address the issue by guarding the critical section.
+
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+[ sashal: Kept the existing kcalloc() call in invalidate_keyring_keys() in place of upstream’s kzalloc_objs(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ arch/s390/kernel/cert_store.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 5164830e79527..8d39059e886e7 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -1256,13 +1256,19 @@ static int hci_disable_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	/* If request specifies an instance that doesn't exist, fail */
- 	if (instance > 0) {
- 		struct adv_info *adv;
-+		bool enabled = false;
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 8e18c5f64ddac..6709d3c702d07 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -18,6 +18,7 @@
+ #include <linux/keyctl.h>
+ #include <linux/kobject.h>
+ #include <linux/module.h>
++#include <linux/rwsem.h>
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
+ #include <linux/sysfs.h>
+@@ -338,13 +339,17 @@ static int invalidate_keyring_keys(struct key *keyring)
+ 	struct key *current_key;
+ 	int rc;
  
-+		hci_dev_lock(hdev);
- 		adv = hci_find_adv_instance(hdev, instance);
-+		if (adv)
-+			enabled = adv->enabled;
-+		hci_dev_unlock(hdev);
+-	keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
+-	num_keys = keyring_payload_len / sizeof(key_serial_t);
+-	key_array = kcalloc(num_keys, sizeof(key_serial_t), GFP_KERNEL);
+-	if (!key_array)
+-		return -ENOMEM;
++	scoped_guard(rwsem_read, &keyring->sem) {
++		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
++		num_keys = keyring_payload_len / sizeof(key_serial_t);
 +
- 		if (!adv)
- 			return -EINVAL;
++		key_array = kcalloc(num_keys, sizeof(key_serial_t), GFP_KERNEL);
++		if (!key_array)
++			return -ENOMEM;
++
++		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
++	}
  
- 		/* If not enabled there is nothing to do */
--		if (!adv->enabled)
-+		if (!enabled)
- 			return 0;
- 	}
- 
+-	rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
+ 	if (rc != keyring_payload_len) {
+ 		pr_dbf_msg("Couldn't read keyring payload");
+ 		goto out;
 -- 
 2.53.0
 
