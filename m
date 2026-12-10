@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914772;
-	b=QcnIR2YiPzgi30ja3xPGwdh+qi/5iqD+Vf65BRX6Wf8sG4sMYKsnq2n423vWFExnaTHE
-	 RtA+3LCt2LQpHCgxaQeVRjcyuIAay2sdnz18j1GCxkKruUyL+TaeIGtKUnhP6nx3w2mbu
-	 /CFQfeH0ScNVgZacvsjTgfJRFuCDGdvkGOwxJU4GaegsfHrSw5zQDWYUHOaIwhRyQKpKB
-	 oMN16cNqtgx+ISPaJNWIHG/wwGpMms99lulE9QeDSM6rZ2lI3P246ygq2411bEF8N7xt2
-	 +419GNbz4ef8WrSqDPE8H1BC452btYFTpZBGAK0AmEFw+bCeDhrJZyrr3kvOROWRQyw==
+	t=1796914775;
+	b=rYy8RhNBoyI+VbcCkVE/xDm8XCTNCbx9tM5rotZkZ88F9grdO6ENbmpGS8ep9rx3loYO
+	 A7ccpwultQFrvzONVB5vyHfq8r6fWmP99XM2o1ihQWyLuNA0amy00gSn2qDzsxpauzg7v
+	 n7252gmblqot9XXi6q8zrD91+h0N+T1R3yr6/TMtKMZu2ufwUHOFgS0I64DDhRtDde9lt
+	 cJJ1q4FdIgZn+Ro71tyfdzL4tLyAgeuQ1BmAfX3RCOZmPaOeakXFfkjwFltC9uF38Y3vr
+	 v3MbIc8X2JRrbWjkdWiS93rMUp9odW32HxRhPeMiCC1WBU+0VFVYOEwybNkZLD6kdxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914775;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NWn4s6mk8YsAII+V52fJv/5wsM3CLLt0TppSxQtsV/w=;
-	b=ml5thWpJ+TnyQhzBcSiq03Gj5psRiDDCsgVSx7YMuBqnnm0QGBJpP9Ur6+PInByQNDaD
-	 Ep7lDlO5JJ0XaZBw2rWfqLO31qgsPfwWX/ckJEuZ6nnEYYJheCJizzuxCznj57uirsc3A
-	 WWiXVeXAAdDxo+KxcBQmP7jpT4BCkXKOk3NqUsX0vyk5rM7g8Cz5Vy6HqcuCX4fX7ESmn
-	 zz4ctU4/rObEzR5dJPRRCrCXwqAc4pauHNhXF+25dMxuGKfq/VjKHqmYkC/hSEMNpQGvD
-	 P6vnOvE689+jQuzCN/b9QMu7PlpoHLtHW7XBIIis6k0aJhHdYeT3KLEtqQnOu1A7wlQ==
+	bh=c+E28livKEl7SrD7CGI6+jbEvuZbS07n5yO38EJS/Os=;
+	b=Uo6YpDleuwRczXWXRr9C2qLtDy7GgHrnUswkWslrv45DS0nd9taRjUi0Wf0Sz+9DN9o5
+	 OTP2J/GkpEoPaRq/UihlVd7APjgEykFktfr4CFqSnxP8qfSE+7GVjmEYrVzFv6N2byFAr
+	 LzgmoBykQv7lr38ltqW14cRx0tPEG5Sqx7x9lwJhE7RKsK2BO8Kxfiz82ZwkX+Eaj8p3B
+	 FOhHcyx0Gl/iXdf8HHHAgpKximbE+R9yRnvTLxnWiIEQnRWMVmeNZZaaW6h6Atp/Zooz8
+	 IcmCuXjkoAa1fs32s6sdvuR17Ghmx/hPMWvd3Pzbsrlmr6P9uV0rLwapoAjbTya8SIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XltgbGKL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kO7jGDL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D34606A31A;
-	Thu, 10 Dec 2026 14:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37DA160A2614;
+	Thu, 10 Dec 2026 14:59:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XltgbGKL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBD321F00A06;
-	Thu, 10 Dec 2026 14:59:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kO7jGDL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9A91F00A10;
+	Thu, 10 Dec 2026 14:59:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914772;
-	bh=NWn4s6mk8YsAII+V52fJv/5wsM3CLLt0TppSxQtsV/w=;
+	s=korg; t=1796914775;
+	bh=c+E28livKEl7SrD7CGI6+jbEvuZbS07n5yO38EJS/Os=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XltgbGKLQLPXabaAS/OuXgXyzIscua3oSGxQNz0MpruaBlrrgZgQUfKrcZpj6qHSz
-	 s7Y/DzkYr2oWgueuZ9XEGCALsfpQnVNx+WFjSZll2xPCcSpHb1XmJl8EXv8SbuBlXJ
-	 9OsEVQKLqnh0W8146x/7s1pKsvx4O6EknZzNPlrs=
+	b=2kO7jGDLnIDyz/9twbY9sHW4cqZgY9KFM/lMTNFdUZScw40Bby3NS3fVwnlbYebs/
+	 VNikQNvr5u0sIKMhwE3b0IOHr9LyiVmXGXlVefenustQCQ2b+Uo95NPmmLNXNl6VNU
+	 O/Nbz3G+FbMYGk66nU5dQo/u38KVmuhAIfMcZAO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jude Gyimah <jude.gyimah87@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 350/592] ASoC: rockchip_spdif: select REGMAP_MMIO
-Date: Thu, 10 Dec 2026 14:37:01 +0100
-Message-ID: <20261210134041.251480327@linuxfoundation.org>
+Subject: [PATCH 6.12 386/592] NFS: stamp after the servers ctime when truncating under delegated times
+Date: Thu, 10 Dec 2026 14:37:37 +0100
+Message-ID: <20261210134042.112404636@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,51 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jude Gyimah <jude.gyimah87@gmail.com>
+From: Jeff Layton <jlayton@kernel.org>
 
-[ Upstream commit 67a7e2073909e948c3cbd86c28d17e86c2958dd6 ]
+[ Upstream commit f13110f9cfb95a09d286eee561adc96c6a02664f ]
 
-rockchip_spdif calls __devm_regmap_init_mmio_clk, which
-drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
+A size-changing SETATTR always has the server stamp c/mtime
+(__nfsd_setattr(), per RFC 5661 section 18.30.4). With delegated
+timestamps the client discards the reply's ctime and stamps its own in
+nfs_vmtruncate(), clamped only against its cached ctime. A coarse client
+stamp can still land before the server's, which then won't move ctime
+back when the holder returns its times, so ctime changes after
+DELEGRETURN.
 
-  rockchip_spdif.c:(.text+0xf67): undefined reference to
-    `__devm_regmap_init_mmio_clk'
+- Raise the cached ctime to the reply's before nfs_vmtruncate() stamps,
+  so the delegated stamp lands after the server's.
+- Stamp before nfs_vmtruncate() drops i_lock for truncate_pagecache(),
+  not after. A delegation return starting in that window made the stamp
+  a no-op, and DELEGRETURN sent the pre-truncate mtime, which the server
+  could apply over its own truncate stamp.
 
-The driver can be built into vmlinux while REGMAP_MMIO is a module, in
-which case the symbol is not there at link time.
-
-Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
-only ever enabled by a select, so a depends on would leave
-SND_SOC_ROCKCHIP_SPDIF unselectable.
-
-Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_SPDIF=y and
-CONFIG_REGMAP_MMIO=m.
-
-Found with kreach, a static check that compares what Kconfig allows
-against the symbols the compiled objects actually reference.
-
-Fixes: f874b80e1571 ("ASoC: rockchip: Add rockchip SPDIF transceiver driver")
-Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
-Link: https://patch.msgid.link/20261103132537.3717496-6-jude.gyimah87@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Dropped the select SND_PCM_IEC958 context line, which this tree lacks, so only select REGMAP_MMIO is added after the tristate line. ]
+Fixes: e12912d94137 ("NFSv4: Add support for delegated atime and mtime attributes")
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Inlined the comparison from nfs_delegated_ctime_raise() at its only call site in nfs_setattr_update_inode(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/rockchip/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ fs/nfs/inode.c | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
-index d0f081179d5bf..fe39be71f22a0 100644
---- a/sound/soc/rockchip/Kconfig
-+++ b/sound/soc/rockchip/Kconfig
-@@ -35,6 +35,7 @@ config SND_SOC_ROCKCHIP_PDM
+diff --git a/fs/nfs/inode.c b/fs/nfs/inode.c
+index a9c71ee97d50c..cf599a2dd7a3b 100644
+--- a/fs/nfs/inode.c
++++ b/fs/nfs/inode.c
+@@ -815,10 +815,14 @@ static int nfs_vmtruncate(struct inode * inode, loff_t offset)
+ 		nfs_ooo_clear(NFS_I(inode));
+ 	}
+ 	NFS_I(inode)->cache_validity &= ~NFS_INO_INVALID_SIZE;
++	/*
++	 * Stamp in the same i_lock section that checked the delegation and
++	 * raised ctime, before a delegation return can start.
++	 */
++	nfs_update_delegated_mtime_locked(inode);
  
- config SND_SOC_ROCKCHIP_SPDIF
- 	tristate "Rockchip SPDIF Device Driver"
-+	select REGMAP_MMIO
- 	select SND_SOC_GENERIC_DMAENGINE_PCM
- 	help
- 	  Say Y or M if you want to add support for SPDIF driver for
+ 	spin_unlock(&inode->i_lock);
+ 	truncate_pagecache(inode, offset);
+-	nfs_update_delegated_mtime_locked(inode);
+ 	spin_lock(&inode->i_lock);
+ out:
+ 	return err;
+@@ -842,8 +846,16 @@ void nfs_setattr_update_inode(struct inode *inode, struct iattr *attr,
+ 	spin_lock(&inode->i_lock);
+ 	NFS_I(inode)->attr_gencount = fattr->gencount;
+ 	if ((attr->ia_valid & ATTR_SIZE) != 0) {
+-		if (!nfs_have_delegated_mtime(inode))
++		if (!nfs_have_delegated_mtime(inode)) {
+ 			nfs_set_cache_invalid(inode, NFS_INO_INVALID_MTIME);
++		} else {
++			struct timespec64 ctime = inode_get_ctime(inode);
++
++			/* Raise ctime so the delegated stamp follows the server's. */
++			if ((fattr->valid & NFS_ATTR_FATTR_CTIME) &&
++			    timespec64_compare(&fattr->ctime, &ctime) > 0)
++				inode_set_ctime_to_ts(inode, fattr->ctime);
++		}
+ 		nfs_set_cache_invalid(inode, NFS_INO_INVALID_BLOCKS);
+ 		nfs_inc_stats(inode, NFSIOS_SETATTRTRUNC);
+ 		nfs_vmtruncate(inode, attr->ia_size);
 -- 
 2.53.0
 
