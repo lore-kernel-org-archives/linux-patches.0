@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918014;
-	b=R873OMToWb21sAFtwvjd9X9TSE9P58Y0Fwd2RKbR7mxJvGkBweUqPysY5eC9o5eTKuyx
-	 8D/I2Wpqp/7RGhbXeMLlGgyrslf0XbHw7HDv5GV3mj6jpgVkKs9gjZGZaIU84+hT27SdL
-	 ISbvpeWK7Uz0zEkHm1kVasYQGjSNQ+Enh9JUrFQsgER/ixcxf2DAwpERxbXGYOY5ukouR
-	 AMqJFdYo4i4M1MagxKhyu5Kju+yfVCQs+z7K01okkCt5boGd8TSIe1w8Vaeo12lXxp2d6
-	 wJYhYPcqezwHH3Mazsin0JEQw3YqS36VRci4zcugvhMIqP1wTWWbWs1wOvlSVJq4lRw==
+	t=1796918017;
+	b=ClfdFQjYiLcKP97fKuT1DIhGY27bbuPnjRWRJx8W0QkvvDdX2YeHO0dyItT6hDScNfpj
+	 3ZloM6VfNkwNeqZr/ssoMB6cMnqmpZ2lLBVKPSBNdIz6gUetIhRa2K9Ijc8XXqL2FK0J7
+	 rQhYQPNIcBp1MXgYXclDbiLeI8svAngyXvFi04cprYmMbzU7if+Dms3faJ4zxjBWA//eP
+	 AWzxql86Otl2PP2EXDpm1opInb+HlPU0f2IqKjURpV2leg8JdCfCC6VwLy1MfmJ+eB7YR
+	 KwCrr6fY7Y2dKbMjj1CETd+qvPibOC21IfixETLjimyHYspEGk2Cgk0TcAoDuLTIu2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918014;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u/SSDuERFhmhju6hiPDKRdTh58QSdXGt9Oe9EffIMXA=;
-	b=VWbuVAfzP81Rdxjuma0s5Gb+ER5bK1gU/0sIJ3qF2s4/pKEhpEQsbZ/u1XsdzvggO4jl
-	 rH9AEQpIgePQsRU1hvLhfvQIjNBKxucgBrLu5jtEcux3TcnqCPWpWtJ+Xz0/1+EWIp2sp
-	 6wFlYjQNGPlcho8qPZkMapu2VfsVFa2wsaLMHuYza2jh1yvvQOWrZ/23ig4letAO0jrb0
-	 PkEmCQL9xg7Kz7aHT7gUZdffgMi1c9H8IBi1xpx4R00ILfczWIeYFtqOvZX2Y6x+dEYlC
-	 gKBV0pF1tNb9XZutFTvDgnNpkXu7c9LRoMRqhvIIc1Hadwz+WSMqZw0spXRAc8+EMug==
+	bh=mQbjKw5qCYWPGwC0cxbVYFM8+MK8zUXoMfwYYK55b68=;
+	b=MGkchkIt3ln+nKc99L7g36EHmLPIZF+LF3AgUfwSkB2oWW3vgU3vHH7CX3uA+v57e9CW
+	 Tp+VhydhV3OkiHDq/KXnTl2+1ONJL6+ZD53aejV6s7Axmffd0BV8p95bJsSfoi12jZvF/
+	 CmA+pGx8AMN8xsSMk3CKE8MUdF3ol06yeHkADfin37LYmHXUzkj/45dzvthSDGZeDrs87
+	 13BQpqg7USwF9NT55sSDnC8JeRZ1YlRC3GKfuTykVwi2orDXLvfvDM7BD38fz9H86fGN6
+	 9qJLgOZd4S30/dda5cBZTEqeVCvo/Sob+H2xWBKU6TwM2FeGJWT2JXdt+8ORSh7omUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SEYnA+qe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VflnSuft;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484C4606A31D;
-	Thu, 10 Dec 2026 15:53:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 116E2606A32E;
+	Thu, 10 Dec 2026 15:53:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SEYnA+qe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 971D41F0092B;
-	Thu, 10 Dec 2026 15:53:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VflnSuft
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6557A1F00936;
+	Thu, 10 Dec 2026 15:53:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918014;
-	bh=u/SSDuERFhmhju6hiPDKRdTh58QSdXGt9Oe9EffIMXA=;
+	s=korg; t=1796918016;
+	bh=mQbjKw5qCYWPGwC0cxbVYFM8+MK8zUXoMfwYYK55b68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SEYnA+qeK8A9kqs2rBEHkQhHpOF6X/x+m8to+AHdIQHCDEXlih54+oeKOz2nlfIhm
-	 M1wZ2ieQRMGmJxZHxBqPfFgslGuLPTanPQACQDFuSgv1htWEqsD3rIFWUz420qUw/z
-	 zH7JBOB9x3pfEh9LwfOzUdyrf54eywNNoO5J2RXI=
+	b=VflnSuftmWn1GEO521JuJzdZnKc5MR7h2dUndNIlOtVJJQ0TvYeH45jI0CMjeO/Gf
+	 BV70Kbe5p1iSuqxBextMXxwenpq9x9Jm9ajh8DS7MqkKflcwm5VFx2tzLTkgyew4rA
+	 mhAmiSzDoxxjsdY9HgA2G9zo3CB0IHrsnXdSDmWI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.1 433/443] usb-storage: onetouch: Fix potential use-after-free on input failure
-Date: Thu, 10 Dec 2026 14:40:36 +0100
-Message-ID: <20261210134031.582590001@linuxfoundation.org>
+	Juergen Gross <jgross@suse.com>,
+	Andrew Cooper <andrew.cooper3@citrix.com>
+Subject: [PATCH 6.1 398/443] xen/events: take xenbus device reference for events
+Date: Thu, 10 Dec 2026 14:40:01 +0100
+Message-ID: <20261210134030.652205335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,52 +67,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Juergen Gross <jgross@suse.com>
 
-commit d3edf3c408198df8c8acd8dd3fe6a7a85881ec4e upstream.
+commit d03e35d8317a1bf2d8c0878472c37fb0aa181307 upstream.
 
-If input_register_device() fails, onetouch_connect_input() frees the
-onetouch state but leaves it installed in ss->extra. USB-storage cleanup
-then calls onetouch_release_input() on the freed state.
+A concurrent spurious event for a device which is just being torn down
+might access the already freed per-device data when incrementing the
+spurious event counter.
 
-Install the extra state and callbacks only after input registration
-succeeds.
+In order to avoid UAF, take a device reference when allocating a xenbus
+event and put the reference only when freeing the event.
 
-This issue was found by our static analysis tool under development.
+This is part of XSA-544.
 
-Fixes: 17efe155253e ("USB: onetouch - handle errors from input_register_device()")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261111-e5624093d6-usb-storage@mail.sdu.edu.cn
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 06f45fe96fcd ("xen/events: add per-xenbus device event statistics and settings")
+Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Andrew Cooper <andrew.cooper3@citrix.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/storage/onetouch.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/xen/events/events_base.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/storage/onetouch.c
-+++ b/drivers/usb/storage/onetouch.c
-@@ -237,16 +237,16 @@ static int onetouch_connect_input(struct
- 	onetouch->irq->transfer_dma = onetouch->data_dma;
- 	onetouch->irq->transfer_flags |= URB_NO_TRANSFER_DMA_MAP;
+--- a/drivers/xen/events/events_base.c
++++ b/drivers/xen/events/events_base.c
+@@ -319,6 +319,13 @@ static void delayed_free_irq(struct work
+ 	/* Remove the info pointer only now, with no potential users left. */
+ 	set_info_for_irq(irq, NULL);
  
-+	error = input_register_device(onetouch->dev);
-+	if (error)
-+		goto fail3;
++	if (info->type == IRQT_EVTCHN) {
++		struct xenbus_device *dev = info->u.interdomain;
 +
- 	ss->extra_destructor = onetouch_release_input;
- 	ss->extra = onetouch;
- #ifdef CONFIG_PM
- 	ss->suspend_resume_hook = usb_onetouch_pm_hook;
- #endif
++		if (dev)
++			put_device(&dev->dev);
++	}
++
+ 	kfree(info);
  
--	error = input_register_device(onetouch->dev);
--	if (error)
--		goto fail3;
--
- 	return 0;
+ 	xen_irq_free_desc(irq);
+@@ -357,8 +364,10 @@ static int xen_irq_info_evtchn_setup(str
  
-  fail3:	usb_free_urb(onetouch->irq);
+ 	ret = xen_irq_info_common_setup(info, IRQT_EVTCHN, evtchn, 0);
+ 	info->u.interdomain = dev;
+-	if (dev)
++	if (dev) {
+ 		atomic_inc(&dev->event_channels);
++		get_device(&dev->dev);
++	}
+ 
+ 	return ret;
+ }
 
 
