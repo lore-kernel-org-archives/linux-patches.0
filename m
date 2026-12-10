@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917391;
-	b=KO6T1Sr7/5czU42ByJI7xXUMcH/WOJzYn+XTWqwy9Fs6/q54S5yrtRZa+erubcxMc0yW
-	 XV3ywlQgdIi0jb4Rzw0gdQyN4SMioN+SC9A+3eWxkoyK6Pziy0sjJlpm+6tNij0jjdgea
-	 8mWZZY7PJjheymWLC+7byGq6WM3FkZwk6t2V4z/Xvc2g/gVcPWlqZiQDTl/pOr9GuU+4z
-	 lHUPaaKpO4ErgQVTTtbfq7kQwkwYv6HtrDlPVWCiT7xSEsSCRMb8slALlEAWNG5YKp56A
-	 XcT+r3JkcHhHxr4AMiP2jULqGRSr6WYhXoiZd1U9Hl1F+7C5GJMgLSCG4YohgODtdZA==
+	t=1796917394;
+	b=ki+TUzW89YTg01B6mdpttls0bBgq9sXuxESqaVf0IkFxF5POYzpffgptnVTq8dbpkj+J
+	 U8CITMtS1qjiM5unY1XyygHZJ8wJxNvGxV1KYR9QFRZsuAR2QzIemrctTZQBX0m/ctl9m
+	 TzQkJLYk4zXYgkjuAXMDwO9SvVz+q4d5mR8Uydqh6vRhzE4m4tdrw9AWCbpeV1EbPsO6X
+	 uzN/OAPV66t6Qk8bmnnrXy51VQ/iNjmVIN34EGriQ78B3ZgyaHuy7T093egvpEuYuPhyQ
+	 sl8RgtKEhwArcp4Vz2XRlnpcZedcOYW6ZuROnp7DzxwpzscuKQyvBopYiqA3qc+9d7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M1g+CKjEWE78Y+mq45WpJwK9+VQJzOd62hwhZ/aMiD8=;
-	b=3NtmQW0boiN5qpUs1aHw6d9jG9vmm3lh2oJmhmXQlYYR+7WzB9051jc6IgFkikn4+4Hd
-	 Ggut1UBq+PXffzAEgxSIdkTAykpqPKF96NS6L/M+w2k+BIWMCM2Uie74sAPA7NEFp1alW
-	 b6bFuwAOQ9WqL5BXU29wuqrD0XH9y3UwjS3o8Cu4H/aeMMmI/qsvyfEIOhEdyIRWVSF1k
-	 MjjZ9khv0KgMEwS1PGRcfde3FG8S4UBiOWVmpalkRikOiuvp4EULIRarraLNoO5GCY2iq
-	 F937EPHNbZcUe4uCPH6fvvMiWgLkEWLI2lmo+746Vr4zlaoCEg0DwdSk5yoq6TcYUHA==
+	bh=k2lC6XODRBqloFT8ImmR9FlLqwKTfMc6vIRliifrh+Y=;
+	b=pR4ODBGiWoJ3wKOVpQg+XBeFihQDWaKgN7TdbsPFaHwkhr6F6M72xB8t7VrY2sI5ObcG
+	 hSPhYn9QPl2NAdotG9w0B7fINZEVAeMq6I0GFuuAO04NEwGhxZVIxlBy7s+PYcYpD0wET
+	 Rf99FgetTLsdoYMoerUUMGYqR0el8QCu82vdi62aFxW431deE0iAh+HSbrPu+/MN8Dvt5
+	 J0Evvde50RUQtfZjgm7Nl2d/zkH/2DAqcdltKnk0fSavjtLfjFB04nlmpsnqYKUIQkQpU
+	 ypF5e8hNukIpy3FdTdVVIz3usFeYCj0p4xrFJUM/oXrdNQPcjdbJffFrNqUPBzBdn6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgYklNZ1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xQeiKtWa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC87606A31A;
-	Thu, 10 Dec 2026 15:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15EB9606A31A;
+	Thu, 10 Dec 2026 15:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dgYklNZ1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F331F0092B;
-	Thu, 10 Dec 2026 15:43:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xQeiKtWa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650B31F0092B;
+	Thu, 10 Dec 2026 15:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917391;
-	bh=M1g+CKjEWE78Y+mq45WpJwK9+VQJzOd62hwhZ/aMiD8=;
+	s=korg; t=1796917393;
+	bh=k2lC6XODRBqloFT8ImmR9FlLqwKTfMc6vIRliifrh+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dgYklNZ1K78AaT7crc6fpC9fy1Lq+9OaRIfIETWS7lsgYFZ//yIZ3GzPs5WiDa+37
-	 lYzVYj1T69KowrwK5N6EzbeEsKv4dI8kMWYrjqate5TdLRyzWplCT4/+N/VbGPTVod
-	 7Cbh9sCLy1SCmgZSLBhINOXGudbr12TmD/A3CbgY=
+	b=xQeiKtWa+C0rBqIqsTDzYALNjrr3vkug9curJpkPJIG4tVwePGYQfH707hmD30DBd
+	 AiUTlJP7Sqw3g191hFp92i1YEZyhPZAAjI8b52T0GgJDhtkgp3jlIrGvZxGLVkKVZr
+	 nNCR+RKNTZplbJuQKWjqzqmy86w22kbe/7C5X44o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 213/443] net: stmmac: fix VLAN tag stripping on short and non-linear RX frames
-Date: Thu, 10 Dec 2026 14:36:56 +0100
-Message-ID: <20261210134025.806990605@linuxfoundation.org>
+Subject: [PATCH 6.1 187/443] tcp: fix spurious RST when SYN_RECV race is lost
+Date: Thu, 10 Dec 2026 14:36:30 +0100
+Message-ID: <20261210134025.082392329@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,125 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit 68bdbffcae08699af5c16f7a2ec61a5489b78dbe ]
+[ Upstream commit 7e11cfaed2bd4eb2784b2ac43a9d054db64e9bdb ]
 
-stmmac_rx_vlan() reads the VLAN header straight from skb->data and
-removes it with skb_pull(), assuming the header is fully present in the
-linear part of the skb. XDP can change the frame length and head layout
-before the tag is stripped.
+When the last ACK of 3WHS and the first data packet are processed on
+different cpus, both can find the same req. The winner creates the
+child and adds it to the accept queue. If this makes the accept queue
+full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
+RST when tcp_abort_on_overflow is set. Only after that it finds the
+req was stolen, and the packet is fed to the child.
 
-An XDP program can use bpf_xdp_adjust_tail() to shrink a frame to as
-little as ETH_HLEN while bytes 12-13 still contain a VLAN ethertype. The
-driver then reads h_vlan_TCI past skb->len and pops the tag, leaving less
-than ETH_HLEN in the skb. eth_type_trans() cannot pull the MAC header, so
-a malformed skb is passed up. The TCI is also read from the wrong place
-when the tag is not fully in the linear head, e.g. when it spans into a
-frag.
+The client gets a RST for a connection the server has accepted, and
+the server application can even read the data.
 
-Read h_vlan_proto after pulling ETH_HLEN into the linear part, and check
-it together with the device features. Only if the tag is actually going
-to be popped, pull VLAN_ETH_HLEN and re-derive the header pointer
-afterwards, as pskb_may_pull() may reallocate the skb head. Return an
-error so the callers can drop a frame that claims a VLAN tag but cannot
-provide the full header. This also drops and counts frames shorter than
-ETH_HLEN in rx_dropped, even when VLAN RX offload is disabled;
-bpf_xdp_adjust_head() and bpf_xdp_adjust_tail() cannot produce such a
-frame, so it only affects a runt that reaches the driver, and dropping it
-is safer than handing it to eth_type_trans().
+Drop the req first, and do not send the RST if another cpu already
+took it.
 
-Also move the XDP metadata written with bpf_xdp_adjust_meta() together
-with the MAC header when the tag is popped, so data_meta still points at
-the metadata after eth_type_trans() anchors mac_header, instead of at the
-first bytes of the destination MAC.
-
-Fixes: 5fabb01207a2 ("net: stmmac: Add initial XDP support")
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-5-10eae8a093a8@oss.qualcomm.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adapted the two stmmac_rx_vlan() call sites to plain if checks, since this tree lacks the hw_vlan_en branch, and applied the hunk by hand because the surrounding context differed. ]
+Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261125124653.289409-1-jiayuan.chen@linux.dev
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 41 +++++++++++++++----
- 1 file changed, 32 insertions(+), 9 deletions(-)
+ net/ipv4/tcp_minisocks.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 318fe1b5447ae..182011f1fb74a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -4627,22 +4627,35 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
- 	return NETDEV_TX_OK;
- }
- 
--static void stmmac_rx_vlan(struct net_device *dev, struct sk_buff *skb)
-+static int stmmac_rx_vlan(struct net_device *dev, struct sk_buff *skb)
- {
--	struct vlan_ethhdr *veth = skb_vlan_eth_hdr(skb);
--	__be16 vlan_proto = veth->h_vlan_proto;
--	u16 vlanid;
-+	struct vlan_ethhdr *veth;
- 
--	if ((vlan_proto == htons(ETH_P_8021Q) &&
-+	if (!pskb_may_pull(skb, ETH_HLEN))
-+		return -EINVAL;
-+
-+	veth = skb_vlan_eth_hdr(skb);
-+	if ((veth->h_vlan_proto == htons(ETH_P_8021Q) &&
- 	     dev->features & NETIF_F_HW_VLAN_CTAG_RX) ||
--	    (vlan_proto == htons(ETH_P_8021AD) &&
-+	    (veth->h_vlan_proto == htons(ETH_P_8021AD) &&
- 	     dev->features & NETIF_F_HW_VLAN_STAG_RX)) {
-+		__be16 vlan_proto = veth->h_vlan_proto;
-+		u8 meta_len = skb_metadata_len(skb);
-+		u16 vlanid;
-+
- 		/* pop the vlan tag */
-+		if (!pskb_may_pull(skb, VLAN_ETH_HLEN))
-+			return -EINVAL;
-+
-+		veth = skb_vlan_eth_hdr(skb);
- 		vlanid = ntohs(veth->h_vlan_TCI);
--		memmove(skb->data + VLAN_HLEN, veth, ETH_ALEN * 2);
-+		memmove(skb->data - meta_len + VLAN_HLEN,
-+			skb->data - meta_len, meta_len + ETH_ALEN * 2);
- 		skb_pull(skb, VLAN_HLEN);
- 		__vlan_hwaccel_put_tag(skb, vlan_proto, vlanid);
- 	}
-+
-+	return 0;
- }
- 
- /**
-@@ -5010,7 +5023,12 @@ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
+diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
+index 0b0e40c3b9f9e..fc2e4f6506699 100644
+--- a/net/ipv4/tcp_minisocks.c
++++ b/net/ipv4/tcp_minisocks.c
+@@ -819,6 +819,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
  	}
  
- 	stmmac_get_rx_hwtstamp(priv, p, np, skb);
--	stmmac_rx_vlan(priv->dev, skb);
-+	if (stmmac_rx_vlan(priv->dev, skb)) {
-+		dev_kfree_skb_any(skb);
-+		priv->xstats.rx_dropped++;
-+		return;
-+	}
-+
- 	skb->protocol = eth_type_trans(skb, priv->dev);
- 
- 	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
-@@ -5538,7 +5556,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		/* Got entire packet into SKB. Finish it. */
- 
- 		stmmac_get_rx_hwtstamp(priv, p, np, skb);
--		stmmac_rx_vlan(priv->dev, skb);
-+		if (stmmac_rx_vlan(priv->dev, skb)) {
-+			dev_kfree_skb_any(skb);
-+			rx_dropped++;
-+			goto next;
+ embryonic_reset:
++	if (!fastopen) {
++		if (!inet_csk_reqsk_queue_drop(req->rsk_listener, req)) {
++			*req_stolen = true;
++			return NULL;
 +		}
-+
- 		skb->protocol = eth_type_trans(skb, priv->dev);
- 
- 		if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
++		__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
++	}
+ 	if (!(flg & TCP_FLAG_RST)) {
+ 		/* Received a bad SYN pkt - for TFO We try not to reset
+ 		 * the local connection unless it's really necessary to
+@@ -830,13 +837,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
+ 		reqsk_fastopen_remove(sk, req, true);
+ 		tcp_reset(sk, skb);
+ 	}
+-	if (!fastopen) {
+-		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
+-
+-		if (unlinked)
+-			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
+-		*req_stolen = !unlinked;
+-	}
+ 	return NULL;
+ }
+ EXPORT_SYMBOL(tcp_check_req);
 -- 
 2.53.0
 
