@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910430;
-	b=Qbw6T9BCpiQ87u+bkCKlaCmVxitZpKHHH7TQAZTqtgo0QBQEAxe3/E9u9BPseKdYqgwv
-	 J0EdiFLlHz65vxyiysRQDgg52vtQd1QTZeJGIMTL/jDQa3msem1+upPoe2DrmoZV86zG+
-	 OPQfkiUvq1Lp/sm1BjVnFyASQG5z5y6+3Avpk3Rqxy5MrJdh8eNuw7YgSggVUOdQqMwFa
-	 3m+frzfJPpk7/6yWxOzYNsZpnEX6j5zF/3VZvUSuyoY1rh0ZuZOQvEdPdCrGv5JPdhwvB
-	 S0/XEwTtXOhP9uOZgkk7JuDUn2QOBlXAgT8FU60FAYhAMIYNSv7m9oigA2Wmho2tkUQ==
+	t=1796910432;
+	b=YX9Z0JCgRW1MFAuxXA5H/RsbByHZWYG/IKskfMB0y3JkHgdMjKH2fSl2NVqzM8j53Ukt
+	 vWz6eiEpZ+uR9iFumwTzGjvVNKn3VW9NXpB+RVIOfARBmR3cr6zRZwY6rpktKojgvmdRi
+	 ou0BaQnF2hqqy45hqgeufzHexWt89eE5m9nRSxezeKKcXrCPxizzc2umzS2RJ1/WhdiW9
+	 Eo9sSmzb+NFhAhLOkQio0Gkbz+/bmG1xdPD2DKJp6XyWwGNjRRXlxttUGXE4asQc1it1r
+	 nRgN/TjfL7tLcKLaPzPjUUVaM9wHlHhPXc2bNK+ySY929wTpwHsDDPHVJ+Q5d51JWsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j+T57K5yn9KgZ/FdN30ycBqpaq9Ma7MnMIFh01CLG4k=;
-	b=PSSsps8NFkTkElORaRgK6eY0LwQk73cpVg0LYByyGOql2zMc6Q4JYGMIiPVf8G+wTnjJ
-	 pldT4jMtB4YdtFvBz+B01ayKJJ/MPnEuk22uIUMgk7lgB6hoUiR0KbBERldUe5rnh24+n
-	 dgz283Op8zxVkS0hy8pKWVtnYGB6mXBY/phbRt6HCVQx8LjIyeS87GTMmtLwk+aVlBFPK
-	 jSnn/c5OtNAupVBYSpDZSWYF62rHbivKNtBf3VuPEfaEheMJPLlEKztSeKpZKIsnbyORw
-	 I/grocxFDqYhiNgyP7QbyJeuQgsR/m0tqvfl/r4h7O9bm19a1J7zAjfKb5GsnsF218A==
+	bh=nysmDaXO5lAp2By9NlD8kcQmZLcUrKgkFHnyfmP9EtU=;
+	b=b3LR7QgB85pUTkMdOa2UP2n0NV7LhhVPGI/FjEZQf0x4XpBFTIYYUrM1lPA4XXRaXEhw
+	 T0yVYsOn+fpLgU5bGeCoA+7djukwClVNjYh+OhSVfHAJEMa6M4gvNVSDIUql+oResHWfU
+	 6mqtYQRARg2NRm6db/tBVEE/Xg9BRo6vHwthlxjmsoxH4WsMVEkFWZHm8XbPrJxv9ccz+
+	 ZtPSvA9jnKPFJLCNVn2xB2BbSZC/ljRImwYfLjw0+DCN8d7AnA3Ke3vaDSjXgVOckb8en
+	 FM2v8yH9gPW6dxBucvvkSWNDUxrA1wHCwpS8vDJOJ8b7I6IVzsgHtoB05hI1NrHiwOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZsD6QUcg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=si+1nZ5c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 119A4606A31A;
-	Thu, 10 Dec 2026 13:47:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC23606A31D;
+	Thu, 10 Dec 2026 13:47:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZsD6QUcg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559F81F0092B;
-	Thu, 10 Dec 2026 13:47:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=si+1nZ5c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D5D91F0092B;
+	Thu, 10 Dec 2026 13:47:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910429;
-	bh=j+T57K5yn9KgZ/FdN30ycBqpaq9Ma7MnMIFh01CLG4k=;
+	s=korg; t=1796910432;
+	bh=nysmDaXO5lAp2By9NlD8kcQmZLcUrKgkFHnyfmP9EtU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZsD6QUcg1ZA/hDR9mA86aIIiJyTtnF2z/K1jtnDhfVfLGkO7+68gznBtMMDJ74d3I
-	 GFDe0BodkKRdtaSYJcwkGJp6SMX/ScEfCrxI8BvX9vBgHI0RW77lfmjPdY06sMDOB3
-	 yEUVsjw6ss6ReenDYJCdnU2ftLeS0ULTmOxjB9kM=
+	b=si+1nZ5c5WptVeHeMDjRTCIbaqaU8YFAJcbQ/SCBrfjtaY9Wf8DXlraosDAu0e5aj
+	 Cou+G5i5U0bPSXoXVSYo0V83D4eYXYPJuXMzcNUt+VeV70N0WKtmQ58Hm0KeUpqxpL
+	 SCiZTFQ1GHsxf6ynDrbwciqU/XZdAIiagPGaKBaA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Josef Bacik <josef@toxicpanda.com>,
 	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Chris Down <chris@chrisdown.name>,
+	Balbir Singh <balbirs@nvidia.com>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 109/509] mm/migrate_device: allocate THP deferred split heads
-Date: Thu, 10 Dec 2026 14:34:16 +0100
-Message-ID: <20261210134026.263878048@linuxfoundation.org>
+Subject: [PATCH 7.3 110/509] mm/migrate_device: dont collect a range twice
+Date: Thu, 10 Dec 2026 14:34:17 +0100
+Message-ID: <20261210134026.290313135@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -74,61 +73,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit e983389736f21f3818dc060a986582f13454442e upstream.
+commit 4fc9c04065870100c0a068b7868a282fc1a3bb66 upstream.
 
-A THP that device migration maps into an empty PMD can end up on the wrong
-deferred split list when it is later queued for a deferred split.
+migrate_vma_collect_pmd() drops the page table lock to split a large folio
+which it finds in the middle of a page table, and then starts over at the
+"again" label. The entries for [start, addr) are in migrate->src[] and
+migrate->dst[] by then.
 
-This occurs if the memcg has no heads yet (resulting in a warning if
-CONFIG_DEBUG_VM is set), where deferred_split_folio() will then queue the
-folio on the parent's list.
+While the page table lock is dropped the page table can go away, in which
+case the restarted walk invokes migrate_vma_collect_huge_pmd(). However
+this is passed start rather than addr, so [start, addr) is collected a
+second time.
 
-Once a later THP fault in the same memcg allocates the heads,
-__folio_unqueue_deferred_split() and the split path resolve folio_memcg()
-to the memcg's own, now existing, list and take its lock.  They then
-list_del_init() a folio that is linked on the parent's list, racing with
-anything holding the parent's lock, and both lists' nr_items counts go
-wrong.
+This can result in migrate->npages exceeding the number of pages the
+caller asked for, and therefore in writes past the end of the
+migrate->src[] and migrate->dst[] arrays.
 
-Resolve the issue by calling folio_memcg_alloc_deferred() after the charge
-in migrate_vma_insert_huge_pmd_page() and falling back like a failed charge
-if that fails, as __do_huge_pmd_anonymous_page() does.
+Fix this by only handing over what has not yet been collected,
+page-by-page, and flush the TLB for those entries which have been
+previously replaced, similar to the other returns in the function.
 
-This was originally discovered by code inspection.
-
-Fixes: fafaeceb89a5 ("mm: switch deferred split shrinker to list_lru")
+Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
 Cc: stable@vger.kernel.org
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ ljs: tweak commit message, remove unnecessary comment ]
+[ ljs: cleanup commit message ]
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
+Acked-by: Balbir Singh <balbirs@nvidia.com>
 Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-4-50a2ed382b61@kernel.org
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-5-50a2ed382b61@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/migrate_device.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ mm/migrate_device.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 --- a/mm/migrate_device.c
 +++ b/mm/migrate_device.c
-@@ -831,6 +831,13 @@ static int migrate_vma_insert_huge_pmd_p
- 		goto abort;
+@@ -257,13 +257,17 @@ static int migrate_vma_collect_pmd(pmd_t
+ 	pte_t *ptep;
+ 
+ again:
++	/* [start, addr) is collected if we get here after splitting a folio */
+ 	if (pmd_trans_huge(*pmdp) || !pmd_present(*pmdp)) {
+-		int ret = migrate_vma_collect_huge_pmd(pmdp, start, end, walk, fault_folio);
++		int ret = migrate_vma_collect_huge_pmd(pmdp, addr, end, walk, fault_folio);
+ 
+ 		if (ret == -EAGAIN)
+ 			goto again;
+-		if (ret == 0)
++		if (ret == 0) {
++			if (unmapped)
++				flush_tlb_range(walk->vma, start, end);
+ 			return 0;
++		}
  	}
  
-+	if (folio_memcg_alloc_deferred(folio)) {
-+		count_vm_event(THP_FAULT_FALLBACK);
-+		count_mthp_stat(HPAGE_PMD_ORDER, MTHP_STAT_ANON_FAULT_FALLBACK);
-+		ret = -ENOMEM;
-+		goto abort;
-+	}
-+
- 	__folio_mark_uptodate(folio);
- 
- 	pgtable = pte_alloc_one(vma->vm_mm);
+ 	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
 
 
