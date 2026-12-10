@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914758;
-	b=KxkJbX+RfsWMOtzFuw2Eu5vLYGDkJ/wXCM9/FT7o7A5d56BSBjkm2ANwZ3htg+rDfZ5q
-	 cZoGqaJA0H3bVnrnzaC8ozDEgKVIDPBxi/WtiTcuzaHGniuxpZN8O1chYON9RT61m6Zet
-	 nZt4Ettywaq/wTLCKciWV3yA3TkGQ4d9S981sx7aPtmehrEDYce1RE4jz92r+EyAIGpKU
-	 ed3RRlq8eSr7Z9+VKbrfGMGcAHk7Z1Sc0vDV8QxB00PkcCLeKH2tUBeoZBGubfwkrTScY
-	 V2l69zOagB3ZhdrwV7GqYfrYBkhVhFA3XoGRR1NJgm6Ak0NXfcTIXZ1lMsDzE/+Ko6w==
+	t=1796914761;
+	b=L/t+CoFdlaVqdO2k0W+VqMf34o41u7v3aAmcm/ygu3oBS4ioem/c8a+87wtzDONJlkON
+	 +Kifwhn+COTMUC8HilKOgyRDHTeZOm7GAbl57xI8NhMiIlN0mtEk9YZyV249IwP0AOO1X
+	 1+1q4TuPM7Hd8sdF8LdzRgQebL+CNDRupdZlHXnqH6a/bb2E9eDFfm91SA4Z0tNpuOFMi
+	 JdzL6to3HTANgpvXgBNinO7d5aeSybNaYRxOdl4YbmmRT59hIk5lFko5eUdXcg3FfYASt
+	 olOvFvo3BFhqkgSqzm3Xh92wGW69aJoha/fXdxbl+CX7dSuWrpb6WXcups061ef+F6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914761;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=huc63hCAhxQExPljWzqR0DPZLfrryIqcB0f+7K81p2U=;
-	b=ev4WmYl9gGTOtpsWL2fis3JvqIpvQ90WLp3uJGTAZOfqaSb6evQmJBEHuplwuqTqm3yZ
-	 1mQrlkgARDrK+xoQjWps6+b38VRewfp0Ak9VIfO6bXWYKODl1giEXP2dY8p2vEjNlwn7L
-	 vpB2T1RHJoJkdyutZA5yhhU+CyZ44GFsrhi/sBis5zlBcTWRsNKcfPvcNlEZVhOp8iivj
-	 +/SQ3U8r/GGzdhx6/NtKULqolUVRiAxmHvyUU20vjikiEm8SGYS7S0RgHYTKgvHJ2zxhn
-	 dvNTCZ+qn+wBvoe6M0e7nSiwuVCbyEeB5XJ0QBibbOpBVHxx5s7o5Lx9CXLcD58BYag==
+	bh=o3OHjWiG16zkrjIhMgvn7Wwr+Urc37qzYM7kCaq4EQc=;
+	b=w7qb9xMbMYtiC74HiBy6Eapy7UoOExdN3W3fJQsWH2rUm+E1EqZVxArlABR/NDdaawr3
+	 QRCDuEUkvouyRKaM3KkBEQnnSk9XuJc2RV867kE1/pzhFrqjEiRrA5TqymmoKg7e73ndT
+	 D3JTbEnMzRPZRTyN6yiWs1yBlneX0LbVA4tQAenqkTSVs1qISKT8REbOy+1RTE+uotUhl
+	 hTvjfLv9Tpe1sxGQLR0wFpdhkfV7uuIQJi3DBBkxHrJoP0eCATC49gkefbjvj71nGHz5m
+	 tUKELQc1GCNMkDwyReUIyEqFgl8DGBsOxy4/BnDkW7bWGGi49BmgKdNww0GGDbrvd2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FixJGufE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EAlkNQMo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9951560A380F;
-	Thu, 10 Dec 2026 14:59:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37793606A32F;
+	Thu, 10 Dec 2026 14:59:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FixJGufE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B33971F00A10;
-	Thu, 10 Dec 2026 14:59:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EAlkNQMo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89E3D1F00A13;
+	Thu, 10 Dec 2026 14:59:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914758;
-	bh=huc63hCAhxQExPljWzqR0DPZLfrryIqcB0f+7K81p2U=;
+	s=korg; t=1796914761;
+	bh=o3OHjWiG16zkrjIhMgvn7Wwr+Urc37qzYM7kCaq4EQc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FixJGufENVxoKDlwBu+A90MOw3raRRwPuaYr16wkBOtPy0PdN63lvPMjjegEKjKcQ
-	 v+88n2nEzBNcF+O3uD4Jxzs4YOEQcAs8+nMH2nEDgbiGsjqrqqt/zbjZzXAm4G2ec+
-	 Lpuhc00sCLdLKyt4NCvosDxdMQrljEvb9iclqoVQ=
+	b=EAlkNQMoT5tt9DwKMS8xCtRO7DcUqWrgA4Krj2MAq08V8W37sZvHuL5B/XsIH3vb1
+	 V5dzUKWwW4np4Sel71Wp472qNgZxa93iAfdqNWNqjhOMXTB0+zI+VGEPqYqCwQ0wOy
+	 uMk2tSd+r5DGJyLjSbfaMV8VqrpATKTExFpRz9DA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Lim Chanyoun <onleaf322@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 381/592] net: raw: fix ICMP unreachable sent when receive queue is full
-Date: Thu, 10 Dec 2026 14:37:32 +0100
-Message-ID: <20261210134041.988377582@linuxfoundation.org>
+Subject: [PATCH 6.12 382/592] af_unix: Convert unsigned long to u64 for GC.
+Date: Thu, 10 Dec 2026 14:37:33 +0100
+Message-ID: <20261210134042.012143343@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,105 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 45441a94d50200f1478c52857725e6df624bf2ad ]
+[ Upstream commit d5f898d4c47217ce42506698a3a98741393217b7 ]
 
-It's found in a raw socket application. When the application doesn't
-read packets in time, the client receives ICMP Protocol Unreachable,
-which makes the client abort the session.
+Lim Chanyoun reported that unix_vertex_max_scc_index could
+wrap around on 32-bit kernels, which confuses GC into purging
+a live socket receive queue.
 
-The reason is that the server hits the sk_rcvbuf limit, and
-raw_v4_input() skips the socket before setting 'delivered', so it
-returns 0. Then ip_protocol_deliver_rcu() sees 'raw' is 0, thinks no one
-handles this protocol and calls icmp_send() to send ICMP Protocol
-Unreachable.
+I apparently designed GC with u64 in mind to avoid wraparound. [0]
 
-IPv6 has the same issue, ip6_protocol_deliver_rcu() sends ICMPv6
-Parameter Problem instead.
+Let's make it true on 32-bit kernels.
 
-Also, we'd better run icmp_filter() and ip_mc_sf_allow() (icmpv6_filter()
-for IPv6) before we check sk_rcvbuf, otherwise packets rejected by
-ICMP_FILTER/ICMPV6_FILTER or the multicast filter are counted in
-sk_drops. So move the check right before skb_clone().
+Note that unix_vertex.{out_degree,index} are converted for
+consistency; they are bounded by the number of allocated
+objects and do not exceed UINT_MAX on 32-bit kernels.
 
-Fixes: d721812aa875 ("ipv4: raw: check sk->sk_rcvbuf earlier")
-Fixes: 026763ece881 ("ipv6: raw: check sk->sk_rcvbuf earlier")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261104115732.322151-1-jiayuan.chen@linux.dev
+Fixes: 4090fa373f0e ("af_unix: Replace garbage collection algorithm.")
+Link: https://lore.kernel.org/netdev/20240228030508.31297-1-kuniyu@amazon.com/ #[0]
+Reported-by: Lim Chanyoun <onleaf322@gmail.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261104082058.452188-1-kuniyu@google.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced sk_drops_inc(sk) with atomic_inc(&sk->sk_drops) in both the IPv4 and IPv6 raw receive paths. ]
+[ sashal: Updated struct unix_vertex in its header and omitted the cyclic SCC counter changes because cycle tracking uses a boolean. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/raw.c | 15 ++++++++-------
- net/ipv6/raw.c | 15 ++++++++-------
- 2 files changed, 16 insertions(+), 14 deletions(-)
+ include/net/af_unix.h |  6 +++---
+ net/unix/garbage.c    | 10 +++++-----
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/net/ipv4/raw.c b/net/ipv4/raw.c
-index 3352d42c2bcdf..cf69419bffcc3 100644
---- a/net/ipv4/raw.c
-+++ b/net/ipv4/raw.c
-@@ -176,18 +176,19 @@ static int raw_v4_input(struct net *net, struct sk_buff *skb,
- 				  iph->saddr, iph->daddr, dif, sdif))
- 			continue;
+diff --git a/include/net/af_unix.h b/include/net/af_unix.h
+index 8cacc5290d8bb..f4aa7506d67dd 100644
+--- a/include/net/af_unix.h
++++ b/include/net/af_unix.h
+@@ -31,9 +31,9 @@ struct unix_vertex {
+ 	struct list_head edges;
+ 	struct list_head entry;
+ 	struct list_head scc_entry;
+-	unsigned long out_degree;
+-	unsigned long index;
+-	unsigned long scc_index;
++	u64 out_degree;
++	u64 index;
++	u64 scc_index;
+ };
  
--		if (atomic_read(&sk->sk_rmem_alloc) >=
--		    READ_ONCE(sk->sk_rcvbuf)) {
--			atomic_inc(&sk->sk_drops);
--			continue;
--		}
--
- 		delivered = 1;
- 		if ((iph->protocol != IPPROTO_ICMP || !icmp_filter(sk, skb)) &&
- 		    ip_mc_sf_allow(sk, iph->daddr, iph->saddr,
- 				   skb->dev->ifindex, sdif)) {
--			struct sk_buff *clone = skb_clone(skb, GFP_ATOMIC);
-+			struct sk_buff *clone;
-+
-+			if (atomic_read(&sk->sk_rmem_alloc) >=
-+			    READ_ONCE(sk->sk_rcvbuf)) {
-+				atomic_inc(&sk->sk_drops);
-+				continue;
-+			}
+ struct unix_edge {
+diff --git a/net/unix/garbage.c b/net/unix/garbage.c
+index 9c1afd8507c57..229c77f0b7e1a 100644
+--- a/net/unix/garbage.c
++++ b/net/unix/garbage.c
+@@ -135,8 +135,8 @@ enum unix_vertex_index {
+ 	UNIX_VERTEX_INDEX_START,
+ };
  
-+			clone = skb_clone(skb, GFP_ATOMIC);
- 			/* Not releasing hash table! */
- 			if (clone)
- 				raw_rcv(sk, clone);
-diff --git a/net/ipv6/raw.c b/net/ipv6/raw.c
-index 27bb9443c8848..fb6b5b2b9df43 100644
---- a/net/ipv6/raw.c
-+++ b/net/ipv6/raw.c
-@@ -161,12 +161,6 @@ static bool ipv6_raw_deliver(struct sk_buff *skb, int nexthdr)
- 				  inet6_iif(skb), inet6_sdif(skb)))
- 			continue;
+-static unsigned long unix_vertex_unvisited_index = UNIX_VERTEX_INDEX_MARK1;
+-static unsigned long unix_vertex_max_scc_index = UNIX_VERTEX_INDEX_START;
++static u64 unix_vertex_unvisited_index = UNIX_VERTEX_INDEX_MARK1;
++static u64 unix_vertex_max_scc_index = UNIX_VERTEX_INDEX_START;
  
--		if (atomic_read(&sk->sk_rmem_alloc) >=
--		    READ_ONCE(sk->sk_rcvbuf)) {
--			atomic_inc(&sk->sk_drops);
--			continue;
--		}
--
- 		delivered = true;
- 		switch (nexthdr) {
- 		case IPPROTO_ICMPV6:
-@@ -197,8 +191,15 @@ static bool ipv6_raw_deliver(struct sk_buff *skb, int nexthdr)
- 		if (filtered < 0)
- 			break;
- 		if (filtered == 0) {
--			struct sk_buff *clone = skb_clone(skb, GFP_ATOMIC);
-+			struct sk_buff *clone;
-+
-+			if (atomic_read(&sk->sk_rmem_alloc) >=
-+			    READ_ONCE(sk->sk_rcvbuf)) {
-+				atomic_inc(&sk->sk_drops);
-+				continue;
-+			}
+ static void unix_add_edge(struct scm_fp_list *fpl, struct unix_edge *edge)
+ {
+@@ -357,7 +357,7 @@ static bool unix_vertex_dead(struct unix_vertex *vertex)
+ }
  
-+			clone = skb_clone(skb, GFP_ATOMIC);
- 			/* Not releasing hash table! */
- 			if (clone)
- 				rawv6_rcv(sk, clone);
+ static LIST_HEAD(unix_visited_vertices);
+-static unsigned long unix_vertex_grouped_index = UNIX_VERTEX_INDEX_MARK2;
++static u64 unix_vertex_grouped_index = UNIX_VERTEX_INDEX_MARK2;
+ 
+ static bool unix_scc_dead(struct list_head *scc, bool fast)
+ {
+@@ -439,7 +439,7 @@ static bool unix_scc_cyclic(struct list_head *scc)
+ 	return false;
+ }
+ 
+-static void __unix_walk_scc(struct unix_vertex *vertex, unsigned long *last_index,
++static void __unix_walk_scc(struct unix_vertex *vertex, u64 *last_index,
+ 			    struct sk_buff_head *hitlist)
+ {
+ 	LIST_HEAD(vertex_stack);
+@@ -533,7 +533,7 @@ static void __unix_walk_scc(struct unix_vertex *vertex, unsigned long *last_inde
+ 
+ static void unix_walk_scc(struct sk_buff_head *hitlist)
+ {
+-	unsigned long last_index = UNIX_VERTEX_INDEX_START;
++	u64 last_index = UNIX_VERTEX_INDEX_START;
+ 
+ 	unix_graph_maybe_cyclic = false;
+ 	unix_vertex_max_scc_index = UNIX_VERTEX_INDEX_START;
 -- 
 2.53.0
 
