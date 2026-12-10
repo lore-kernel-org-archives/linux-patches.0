@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915345;
-	b=iXK7gYDY1uZX9gE/2jCwReNypH7Zldi/vM7krQ/MPza/7BNKJLg2rfxMDJmeW0f7PrKB
-	 /vDxpZ2XiB0nz2d0xNIBe5phscmpehCz2806/TgBsbrVFj5I38kBUV61qzrXbvt6Oomfu
-	 tErOM2BMvHNr7AMUKR2UoLT9ikLgGizXb9gxcI1Tv+sG6QpX//Sv/ZkUrNC8S+pPLhmmf
-	 rZw+9T7r6IlrXVQ4BKb/GSoG+9apC9vjZ7P8PTyrtq7qqubt/ujhHjSnzVXGc1i360/tT
-	 zxNB04rTEbKN1luQlSjfU9anJ8vgik3F36EWJ3ui+GNp0Y+EYBOrL3vcA649lfWNWOA==
+	t=1796915348;
+	b=oaVRUCrkUjSyWfIZth1+7PmS/5KiaL6h0TY5sEIhb5rZ3AMT40t59ToeXrU9Ej2npGPx
+	 Dyb+FT7XMtb5NDlLJEcdVzKeAO1HgHXus+LEQwa2qTxkoUtntIe3c74aH5DnxkJwcYxIT
+	 k9kQYkljFR7O6T/g0p4ixg+nF/P+y+FGqQSmmzRyYUHWSq5rlYEqJM++oPv3CMY312THj
+	 ti40zfnjTP8nppI0Ls/3SGARx2KK/qBIM4UKMm2gviyuRmLHCrZ7TqXvaK61bxnaVsBER
+	 eRpT+VyZBk3CJ9ivvJc0oM7vLaLBHwqQiZ3hT96Rw0fobSDkVn/ZfNVmb2sbpmrx+kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915348;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uYGePp7+2d7zr04OO4aGAqAtx7lrhBmmFi2XZhTI9mA=;
-	b=CVT5rZL3S7gIM2080FupoPTrAAOg6kDa3fCl3lR7EXzGc5wWL5qOzKb0uwjE7mc3h+nz
-	 sTrOCoMZhyWv2XNdQcQXKIFZdNgf+52+9ULIFdoo3SY3+03Np4SjuvPNiWeW9BQCdTOIP
-	 ii82QPWGzPX3FwYrwKRoTb68mHJIy1M21tn8p6E/maPPayQqprYGpaec6ibGD+ND2JS2H
-	 sKzP2ez77IqJN/0vBanJ6dnydEgHQGMxvgR/pT3N7ZQFgdJ5dmrMyxexUy+qA/1rMxIT/
-	 j0jnLgvNujIKpq77Ch00uwXuxFzJBSzAOUyu7SOCbVTvbnVmFKLUf7kTsso4LbCUj+A==
+	bh=+0DuOPun1SAldrr2OrFbA6NItnasVfJ4n8guELIKOkY=;
+	b=IREz8jjdWm0MlqOudkf5xD0aM6Cb97VGICdqpSHdvrNrNirj9ByODNELIS8Flt3d1E6B
+	 v+L2+B+9Dbw2tR/PxYZFVlDyuIhrlUEUJ8TeOc7ec/1TC5JFer3ogMnVs7LP8s0/Pglm+
+	 pPixILjL0JJ348HTbdoIZFxfJE1LpRgr+OfF6RyYww0GOuZ8SkQ//gEUNvw4PpWT7Q30B
+	 EKjZtqBCSynn0W14BiweVvzbow/Ynit1h7hY5rLBfl4I4jzw+u3wfUDC41yprKHFHjJ3R
+	 FzYoYc1L/fZeXPWbYlZKykJOetCn+O3uJq8Y2LlpXS00iu48e9XFizlE3pXmLJN8nNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXJlgLib;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgYnWH24;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBA3606A31A;
-	Thu, 10 Dec 2026 15:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B3A606A32F;
+	Thu, 10 Dec 2026 15:09:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AXJlgLib
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 686131F00A17;
-	Thu, 10 Dec 2026 15:09:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgYnWH24
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389E61F00936;
+	Thu, 10 Dec 2026 15:09:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915345;
-	bh=uYGePp7+2d7zr04OO4aGAqAtx7lrhBmmFi2XZhTI9mA=;
+	s=korg; t=1796915347;
+	bh=+0DuOPun1SAldrr2OrFbA6NItnasVfJ4n8guELIKOkY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AXJlgLibcGGHNe/PYzq9AU/Gewbkt/QY+u8mNJwo/2dGixaRFN8IUA+eMO9SZNTLw
-	 I7fAdpMbxruozr7+ekAroYc/drr+IHgFYDRVusW3ZgM/EYbV0C0KWz9O6QgJL5KXGg
-	 f/P0BRzRqGDcvs2qv5cZa3RHEM2anaS8Vt3UQrQM=
+	b=kgYnWH24nu6t3Dtjnt3LVnxDSJgfRrw+L37EiVPp+euSbqEg/6tWSmsKlASEwpIsq
+	 ndXf9Tuu+aTPAVdLOJF25z60EyeWEg9lCHvFPm6xHAPrxhpBNVvVChjqYWgtiGbJOH
+	 h6WHoWeiVSwY4XHxhAXAfEn+t4lYtWE3a5ibp2Po=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johan Hovold <johan@kernel.org>,
-	"William A. Kennington III" <william@wkennington.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.12 589/592] Revert "USB: cdc-acm: refuse writes after disconnect"
-Date: Thu, 10 Dec 2026 14:41:00 +0100
-Message-ID: <20261210134047.076780665@linuxfoundation.org>
+	Jon Hunter <jonathanh@nvidia.com>,
+	Brad Griffis <bgriffis@nvidia.com>,
+	Ido Schimmel <idosch@idosch.org>,
+	Furong Xu <0x1207@gmail.com>,
+	Thierry Reding <treding@nvidia.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.12 590/592] net: stmmac: Apply new page pool parameters when SPH is enabled
+Date: Thu, 10 Dec 2026 14:41:01 +0100
+Message-ID: <20261210134047.104119301@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,86 +72,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Furong Xu <0x1207@gmail.com>
 
-commit 35b44c7f0c7ac06c53c8e7a70cb57a7ca000b88c upstream.
+commit cb6cc8ed77177c7553c2f8ac8605d32de58f43ac upstream.
 
-This reverts commit b92566b2648c5661a571f693336dba7a32d5dc3b.
+Commit df542f669307 ("net: stmmac: Switch to zero-copy in
+non-XDP RX path") makes DMA write received frame into buffer at offset
+of NET_SKB_PAD and sets page pool parameters to sync from offset of
+NET_SKB_PAD. But when Header Payload Split is enabled, the header is
+written at offset of NET_SKB_PAD, while the payload is written at
+offset of zero. Uncorrect offset parameter for the payload breaks dma
+coherence [1] since both CPU and DMA touch the page buffer from offset
+of zero which is not handled by the page pool sync parameter.
 
-It's not the correct fix.
+And in case the DMA cannot split the received frame, for example,
+a large L2 frame, pp_params.max_len should grow to match the tail
+of entire frame.
 
-Reported-by: Johan Hovold <johan@kernel.org>
-Link: https://lore.kernel.org/r/awAtdlEpSLc1ges1@hovoldconsulting.com
-Fixes: b92566b2648c ("USB: cdc-acm: refuse writes after disconnect")
-Cc: William A. Kennington III <william@wkennington.com>
-Cc: Oliver Neukum <oneukum@suse.com>
+[1] https://lore.kernel.org/netdev/d465f277-bac7-439f-be1d-9a47dfe2d951@nvidia.com/
+
+Reported-by: Jon Hunter <jonathanh@nvidia.com>
+Reported-by: Brad Griffis <bgriffis@nvidia.com>
+Suggested-by: Ido Schimmel <idosch@idosch.org>
+Fixes: df542f669307 ("net: stmmac: Switch to zero-copy in non-XDP RX path")
+Signed-off-by: Furong Xu <0x1207@gmail.com>
+Tested-by: Jon Hunter <jonathanh@nvidia.com>
+Tested-by: Thierry Reding <treding@nvidia.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20250207085639.13580-1-0x1207@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |   18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -762,7 +762,6 @@ static void acm_port_destruct(struct tty
- 	if (acm->minor != ACM_MINOR_INVALID)
- 		acm_release_minor(acm);
- 	usb_put_intf(acm->control);
--	usb_put_intf(acm->data);
- 	kfree(acm->country_codes);
- 	kfree(acm);
- }
-@@ -849,11 +848,6 @@ static ssize_t acm_tty_write(struct tty_
- 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -2054,6 +2054,11 @@ static int __alloc_dma_rx_desc_resources
+ 	pp_params.offset = stmmac_rx_offset(priv);
+ 	pp_params.max_len = STMMAC_MAX_RX_BUF_SIZE(num_pages);
  
- 	spin_lock_irqsave(&acm->write_lock, flags);
--	if (acm->disconnected) {
--		spin_unlock_irqrestore(&acm->write_lock, flags);
--		return -ENODEV;
--	}
--
- 	wbn = acm_wb_alloc(acm);
- 	if (wbn < 0) {
- 		spin_unlock_irqrestore(&acm->write_lock, flags);
-@@ -861,6 +855,12 @@ static ssize_t acm_tty_write(struct tty_
- 	}
- 	wb = &acm->wb[wbn];
- 
-+	if (!acm->dev) {
-+		wb->use = false;
-+		spin_unlock_irqrestore(&acm->write_lock, flags);
-+		return -ENODEV;
++	if (priv->sph) {
++		pp_params.offset = 0;
++		pp_params.max_len += stmmac_rx_offset(priv);
 +	}
 +
- 	count = (count > acm->writesize) ? acm->writesize : count;
- 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
- 	memcpy(wb->buf, buf, count);
-@@ -890,9 +890,6 @@ static ssize_t acm_tty_write(struct tty_
- static unsigned int acm_tty_write_room(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
--
--	if (acm->disconnected)
--		return 0;
- 	/*
- 	 * Do not let the line discipline to know that we have a reserve,
- 	 * or it might get too enthusiastic.
-@@ -1403,7 +1400,6 @@ made_compressed_probe:
- 	acm->data = data_interface;
- 
- 	usb_get_intf(acm->control); /* undone in destruct() */
--	usb_get_intf(acm->data);
- 
- 	minor = acm_alloc_minor(acm);
- 	if (minor < 0) {
-@@ -1631,9 +1627,7 @@ static void acm_disconnect(struct usb_in
- 	if (!acm)
- 		return;
- 
--	spin_lock_irq(&acm->write_lock);
- 	acm->disconnected = true;
--	spin_unlock_irq(&acm->write_lock);
- 	/*
- 	 * there is a circular dependency. acm_softint() can resubmit
- 	 * the URBs in error handling so we need to block any
+ 	rx_q->page_pool = page_pool_create(&pp_params);
+ 	if (IS_ERR(rx_q->page_pool)) {
+ 		ret = PTR_ERR(rx_q->page_pool);
 
 
