@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917156;
-	b=Bk6+rgtxiWLrGn5K1NApzARw7AVSFOFmJTAhiF8uYFdghy4PVYGDdlHHyuulYqfWW+EL
-	 hXYZ4dy8ChhWhKe9KOhKXtNKenHkvMjdnJ7xbQ5IWcBJYzcel43z37dc6EDChxh2eaNNt
-	 NyOx0+Mdzi3DJrSBJMVG/1QAk27/PSalRnAL263M4NvBrorP8Yi/onH1Vq1b1pS5BK54S
-	 6DenuaK0T7FF9OgwHlJCBYkPwVPRF17mC6nfp9lcqqzPpAJFu5EOWi+u1Ae/8bkSuMZU1
-	 bYjCRAdESUhx4E8XVRSSNcrcHMAU1qwX0Hiby/IXFagRPmzzl5E2SG7QsGa/aqw18RA==
+	t=1796917159;
+	b=MpMp94VOyW2xO4/8J81yY2wLtJZSLPq80TMXWWB65VErN7MLK0JOVJEMXbErH+YA4I8u
+	 rjfdypoqINS8UbR87z1eSCN2N/rJmvoBBnUxCQVbHNptPIPl0UIY1E5lpm8fggyOlnjfJ
+	 vFF1eg1GXZnpa/vgw8ML3ROEssMvk9XfxVdlqgtOBT+52tELYZ5SvU3pl5t0AMbMkM7qR
+	 JKutZxmDZNBXbIpbnJ+Xf5b0TnZ96GJN0CWWzq7h///cvq1vhzJoM/d68gEQHevNqKnzu
+	 SoXdX3FsAnCv5g2ZzNzpJntWBfhMYTpROtHsRWntMbnB9diuTSz37V9DnrxLKjp/yWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917159;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OXLZD8/lj1Qc8XmVhr8cMNENfLhgINhC9FDR2uEblMo=;
-	b=M83GeEdUGpxw+flTteqoHufSX6Tq86VEE+7WPMnAvBRfBN301CmVSjGsnme9tt71VYIa
-	 BGTpT9Lcrok8j4pH7QjaYpMLuHf0jJFjazr2kmgnKoqnIaiVbsww8GgcjhOVw1n1WH00h
-	 +4eOEbonfQoSL71LqxfRgxa2dg8AiFrSNdfnj4O7WHLQHHJ1FocWvy5zbmhjewtCOyT/B
-	 61DxkPBtKnvDZw7KwQJEWQmqfQq+lkmgJnLSZXSqtYFIwd9xpu1Z+QvTyZZ/QmFEbIoPP
-	 J9tCA8Yt9V693MJkkUiMbNR+KSvgnlj7+SzF69FJo6SPSvSWfVXM2WXU8Rw/M7Xfjgw==
+	bh=7oolCC7QW38gohgVcqRfN82MsFTlrrFNL0Vipva5Nfw=;
+	b=BbB38O78u/UF/BWHv781G4Np7uhuZzS1/eTEyGGNhpxx9xkKXjLx2l/RPmlpme4wKmw3
+	 Rs7VAnMoyjUvBwkNmRuXIAOkxIc0fxM1zNgRZJdSoW/2VQd+ctI0Ss+D5ofZyOpkSKyx0
+	 cJecAsT3q3JPJN1lOe0YXpGsqquNkAx9GrdYvFBa0Tjws4gQoBZIKHeHRgn8PTSsdx3m9
+	 TTKSgn8MP7Cln5qXzjp1OLyTlYXeWTvEotHCXASLl/LHGw/FG1dFxXS59/TYZixF6nvgC
+	 b913Ekum3PvLrS+Lm2WGy2M6aOvybPI8tUsmlcXHOFLzAOesOfNWb202yd0zNckLRMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U30xdsw3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D93jEDYS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B51606A31A;
-	Thu, 10 Dec 2026 15:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89FD8606A31A;
+	Thu, 10 Dec 2026 15:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U30xdsw3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03C451F00A13;
-	Thu, 10 Dec 2026 15:39:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D93jEDYS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7D221F00A14;
+	Thu, 10 Dec 2026 15:39:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917156;
-	bh=OXLZD8/lj1Qc8XmVhr8cMNENfLhgINhC9FDR2uEblMo=;
+	s=korg; t=1796917159;
+	bh=7oolCC7QW38gohgVcqRfN82MsFTlrrFNL0Vipva5Nfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U30xdsw3/rQGnEyAAuDPgPVtCdi1KMwonY1mURBozIiveiMhws+FouihLxOa1rVVO
-	 mxGOLaeCZut5+O/2YQNTX/pj4XjcSqhdleIfiQuXEzATm3A+3MNIXCz4PB6Rzt5pyT
-	 kZPEIHADv6gOy165jZG3njxPGrrmEFuGWm+tBIO8=
+	b=D93jEDYS3E3MRdHy3GnwjjuOyikw5x3ugr2/L9U98hN8pX2ezdKzwXVCC3YecUs8j
+	 GggorGZkvK4kiDIRkI7vTZrGeFmGa/xy6KTvZTT1s2niI9S/s3Ws5/C+WZsnpLraOM
+	 U5iQj0RvZdFAOpkck8X+/Z+DvfkqHRZkxxsBgDck=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	TencentOS Corvus AI <corvus@tencent.com>,
-	Jun Yang <junvyyang@tencent.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 103/443] net/sched: act_csum: reject over-long packets before adding the offset
-Date: Thu, 10 Dec 2026 14:35:06 +0100
-Message-ID: <20261210134022.756212618@linuxfoundation.org>
+	Luca Leonardo Scorcia <l.scorcia@gmail.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 130/443] drm/mediatek: mtk_hdmi: Improve the secure output bit toggle
+Date: Thu, 10 Dec 2026 14:35:33 +0100
+Message-ID: <20261210134023.494161257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,72 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jun Yang <junvyyang@tencent.com>
+From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
 
-commit f544de87c3ee77f84e857c269ed6ee99226fe66e upstream.
+[ Upstream commit 0a4563eb3437035095ab01f07dff1c1a7c553e85 ]
 
-tcf_csum_skb_nextlayer() validates the claimed packet length @ipl by
-calling pskb_may_pull(skb, ipl + ntkoff), where @ntkoff is the offset of
-the network header from skb->data and @ipl is taken from the packet
-itself.
+The secure output control bit toggle for mt2701/mt8167 currently sets
+bit 0 (DEEP_COLOR_EN), 1-2 (DEEP_COLOR_MODE), 15 (HDMI_PSECUR_EN) and 31
+(HDMI_PCLK_FREE_RUN_EN) in the same operation, but only bit 15 is actually
+controlling the HDMI_PSECUR_EN bit, the rest of them are already being set
+in separate operations later. Add a define for bit 15 and clean up the bit
+update operation.
 
-For IPv6 the action honours the jumbo payload option, so @ipl is derived
-from an attacker controlled 32-bit value and can be made to wrap when
-@ntkoff is added:
-
-  ipl = 0xFFFFFFF2, ntkoff = 14  ->  ipl + ntkoff = 0
-
-pskb_may_pull(skb, 0) then succeeds and the ipl < hl check is also
-defeated, so tcf_csum_ipv6_udp() hands the packet's own (u16) UDPLITE
-length to csum_partial(), which reads up to 65535 bytes from an skb that
-is only a few dozen bytes long.  The ICMPv6, TCP and SCTP branches pass
-ipl - ihl, which is negative as an int, so they do not read.
-
-Reject any @ipl that does not fit in the skb before adding @ntkoff.
-
-BUG: KASAN: slab-use-after-free in do_csum (lib/checksum.c:64)
-Read of size 4 at addr ffff88803506ed88 by task act_csum/9648
-
-Call Trace:
- do_csum (lib/checksum.c:64)
- csum_partial (lib/checksum.c:119)
- tcf_csum_ipv6_udp (net/sched/act_csum.c:346)
- tcf_csum_act (net/sched/act_csum.c:601)
- tcf_action_exec (net/sched/act_api.c:1149)
- mall_classify (net/sched/cls_matchall.c:42)
- tcf_classify (net/sched/cls_api.c:1875)
- tc_run (net/core/dev.c:4635)
- __dev_queue_xmit (net/core/dev.c:5034)
-
-Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets checksums")
-Cc: stable@kernel.org
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Signed-off-by: Jun Yang <junvyyang@tencent.com>
-Link: https://patch.msgid.link/20261125071432.53293-1-juny24602@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 0fc721b2968e ("drm/mediatek: add hdmi driver for MT2701 and MT7623")
+Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-7-l.scorcia@gmail.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/act_csum.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/mediatek/mtk_hdmi.c      | 2 +-
+ drivers/gpu/drm/mediatek/mtk_hdmi_regs.h | 1 +
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
---- a/net/sched/act_csum.c
-+++ b/net/sched/act_csum.c
-@@ -133,8 +133,14 @@ static void *tcf_csum_skb_nextlayer(stru
- 				    unsigned int ihl, unsigned int ipl,
- 				    unsigned int jhl)
- {
--	int ntkoff = skb_network_offset(skb);
--	int hl = ihl + jhl;
-+	unsigned int ntkoff = skb_network_offset(skb);
-+	unsigned int hl = ihl + jhl;
-+
-+	/* @ipl comes from the packet and may exceed the skb; reject it before
-+	 * adding @ntkoff, which would otherwise wrap.
-+	 */
-+	if (ntkoff > skb->len || ipl > skb->len - ntkoff)
-+		return NULL;
- 
- 	if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
- 	    skb_try_make_writable(skb, hl + ntkoff))
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+index 058b4c042e499..6e9c4502f7802 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+@@ -247,7 +247,7 @@ static void mtk_hdmi_hw_make_reg_writable(struct mtk_hdmi *hdmi, bool enable)
+ 	if (hdmi->conf && hdmi->conf->tz_disabled)
+ 		regmap_update_bits(hdmi->sys_regmap,
+ 				   hdmi->sys_offset + HDMI_SYS_CFG20,
+-				   0x80008005, enable ? 0x80000005 : 0x8000);
++				   HDMI_PSECUR_EN, enable ? 0 : HDMI_PSECUR_EN);
+ 	else
+ 		arm_smccc_smc(MTK_SIP_SET_AUTHORIZED_SECURE_REG, 0x14000904,
+ 			      0x80000000, 0, 0, 0, 0, 0, &res);
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
+index 2050ba45b23aa..e0c35277c5534 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi_regs.h
+@@ -219,6 +219,7 @@
+ #define DEEP_COLOR_EN			BIT(0)
+ #define HDMI_AUDIO_TEST_SEL		BIT(8)
+ #define HDMI2P0_EN			BIT(11)
++#define HDMI_PSECUR_EN			BIT(15)
+ #define HDMI_OUT_FIFO_EN		BIT(16)
+ #define HDMI_OUT_FIFO_CLK_INV		BIT(17)
+ #define MHL_MODE_ON			BIT(28)
+-- 
+2.53.0
+
 
 
