@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912465;
-	b=oRr+Gutb7bvG4jvaCagUjTdiyizHdX7v4c5J+itudguSokvJH8i2QMNdBL9WGapp9D91
-	 /nYUUJLaJfIu7SlcQPHP6wjfBJ83otI7zEQrxbZkzfq/3B1y9LUjwF5EQICOTTSn80+p5
-	 DK/Sm1xiZeMZXquopABT/BCuo4sTOFjRc+poA+v58HJMAoOn/ve8Utu2TcZ9pr8gODBbV
-	 NRu+Bkd5LoBtl5uBxDz5TMiJ6hq8UomkFDQoTaQsLu/vALidF1e8MgYq8xc5kaCykwAEa
-	 /ElMfK2Ho3c+ORItxs8tMgR8c/RsP/CBsATA5SN06LFJwbHFpi2L4/kITEiFKkajcEw==
+	t=1796912468;
+	b=0vJ6WF8GtEYOknpiOxq0VLmX5DAyGQx1UvoTsgH3wMhjnlELepVHleU7zzKuaA1eCntC
+	 QQHE/j2F1oqym4ZxtWV2LRHKzBOnO3Jp6CPbOt6BvqGTC2fn/Ur7iKYkvLWuUESyTPBaK
+	 mvWB067PW23jQ0Rf5hg5SGlX7eu/jjOUeuoBu+9gqOnPvEiIAZE2sFzopndwjgsudPI4x
+	 hPkpyYQOModyRLzGzXjbk7g2HTHryR3dXYHWgCLzgNBVSy7tV3JdGC5D/iPKje3QpyzfE
+	 vmLhvLwJdGURjt3KbcxhEazYNnIFgKIIco2yM8YgBzfJ3VrARsCB4xIP6yyzOXrTv3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912468;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ix8qbgbjEFq7s0pRS/TWVeCq9dFHlQqOCWCxIVsiYrM=;
-	b=ZPFxswK0ZFNBWDTABq34ookBGO/XXuckTB3bAuyFJZVLtfFcGXCTcqX2VyYNGtKpy/wS
-	 rdHg170yPtxJbN9zYtHhOw2nnwZc9fvqhBt3tezZ+28sIQ+huVgIQDU288oF+qQQ2pYZn
-	 AJplxZHX1BOYTYNn7j923qP/xiwfMbPWHKS4DhzYcwfHqyTXZVYj1JenHKZkodauluaV3
-	 lx4kf044tZld469rMaSeIm6pDkPMoNI1gAZvk4diiXBdZ6GYlipokC8D3ivCTFRQTeCtd
-	 YD+HXKAbUHLCJ7eIK6h6nqMqQMcxZwvCqsHK1QjJ6Ptd2Ip9tsiNetu8E7NN1oPFqIw==
+	bh=3TvZFFjc6Ym7JeGDzOKZgeu4BwpaYVcLMr5AizzQJ14=;
+	b=WNpax3ft9XgrjyEpyWAnNP+HpQsmJLJd2uToVf2F1CM4555f+X4QdNQPRbM6Fl7wae3W
+	 UoTeX95yucbM1cFBh7UAGU0HOhPrkrMqb/Vi/wE9aXvsgs2Y1h6WntpBi/zlZbIRbbnBS
+	 tfcq1bVuxhhoZIwT+0N88Eao8Iufx2N/jdXSQwH/crcIT33JfIFbFpmBhF+2ynCfHliwX
+	 butU9dH2hxR2rEz45g6Lj9iJOa5btfT1GgA7Fd2UarvpvKRFHlvlNJ5zpM5CIwwXnr5eb
+	 7s7260cuSPUvIeM0Jtj4GsNmgsyDm2Wdb+aGQ7EH9ox4XHqnb511rdQhjEv+v0U4J6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xCnYK8MU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7cY7ZDe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D78C7606A327;
-	Thu, 10 Dec 2026 14:21:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C3B606A31A;
+	Thu, 10 Dec 2026 14:21:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xCnYK8MU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 389DE1F00A07;
-	Thu, 10 Dec 2026 14:21:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C7cY7ZDe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E90CF1F00A04;
+	Thu, 10 Dec 2026 14:21:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912465;
-	bh=Ix8qbgbjEFq7s0pRS/TWVeCq9dFHlQqOCWCxIVsiYrM=;
+	s=korg; t=1796912468;
+	bh=3TvZFFjc6Ym7JeGDzOKZgeu4BwpaYVcLMr5AizzQJ14=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xCnYK8MUkZm/suouqB6zBc5/amQ/jalXD7zuMYpnEyeBWvt9CwZl55YeXLI7V5EzU
-	 tiTLxNWN66MOqKJb0kbm1dJ2D/GBrunynvQDTrJ93gjMmsXZwzwiVttjXpCWM+NQ45
-	 UFEJWe7bWxZzZ2+nNKKA6jn3oZtLvy2YrlSBnvCM=
+	b=C7cY7ZDeY6/H9QUHVMqDKdfAIIENKwoRmdHkQgxwJaaRZrKs8syKMHj3nlmqQZ5Zg
+	 5cqBoDdiSfVQbK3eG8jib0bsfySIjpwBoys6u6t6ty5X8S/8l5kSBS9sqWhMVB/P8E
+	 ftg0fiC6A3Q1T6NJp/KWvAS7CM4X18j7f2Nb2O78=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Calligeros <jcalligeros99@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Daejun Park <daejun7.park@samsung.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 325/588] ASoC: tas2770: Configure transmit clock edge when setting DAI format
-Date: Thu, 10 Dec 2026 14:36:37 +0100
-Message-ID: <20261210134040.356413544@linuxfoundation.org>
+Subject: [PATCH 6.18 326/588] erofs: apply the stacked fs check to extra file-backed devices
+Date: Thu, 10 Dec 2026 14:36:38 +0100
+Message-ID: <20261210134040.391643383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,93 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Calligeros <jcalligeros99@gmail.com>
+From: Daejun Park <daejun7.park@samsung.com>
 
-[ Upstream commit 72da22e9cc380ecda175983d2a17b4494a4b9d15 ]
+[ Upstream commit e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf ]
 
-On reset, TAS2770 is configured to transmit on the falling edge
-of the I2S clock. If BCLK is inverted, we are also receiving on the
-falling edge. This can cause data leaving the codec to be corrupted.
-Transmit should happen on the rising edge of the clock when receiving
-on the falling edge, and vice versa.
+erofs_fc_fill_super() rejects a file-backed mount whose image is on a
+file-backed EROFS or on a filesystem with s_stack_depth set. This
+bounds the nesting of reads. Extra devices given by device= are not
+checked. File-backed mounts can still nest through them without limit.
 
-Fix up tas2770_set_fmt to take into account the BLCK polarity and
-always transmit on the correct edge of the clock. This fixes
-corrupted VISENSE data on Apple Silicon platforms at sample rates
-above 48 kHz.
+Apply the same check to extra devices.
 
-Fixes: 1a476abc723e ("tas2770: add tas2770 smart PA kernel driver")
-Signed-off-by: James Calligeros <jcalligeros99@gmail.com>
-Link: https://patch.msgid.link/20261031-tas2770-sdout-clkedge-v2-1-afeeba781cbb@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Added the whole missing Reg4 define block to tas2770.h, instead of only the new TX_EDGE/RISING/FALING defines, because the prerequisite feature commit isn't in this tree. ]
+Fixes: fb176750266a ("erofs: add file-backed mount support")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
+[ sashal: Kept the existing fileio-mode guard around the stacked-fs check and placed the new helper after the z_erofs_parse_cfgs() stub, due to context differences. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/codecs/tas2770.c |  9 +++++++++
- sound/soc/codecs/tas2770.h | 10 ++++++++++
- 2 files changed, 19 insertions(+)
+ fs/erofs/super.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/sound/soc/codecs/tas2770.c b/sound/soc/codecs/tas2770.c
-index 2ce3011119bdb..9eaf794414e73 100644
---- a/sound/soc/codecs/tas2770.c
-+++ b/sound/soc/codecs/tas2770.c
-@@ -353,6 +353,7 @@ static int tas2770_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 	struct tas2770_priv *tas2770 =
- 			snd_soc_component_get_drvdata(component);
- 	u8 tdm_rx_start_slot = 0, invert_fpol = 0, fpol_preinv = 0, asi_cfg_1 = 0;
-+	u8 tx_edge;
- 	int ret;
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index e6725e9847bed..b48aadd8ccb54 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -133,6 +133,14 @@ static int z_erofs_parse_cfgs(struct super_block *sb,
+ }
+ #endif
  
- 	switch (fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) {
-@@ -369,12 +370,14 @@ static int tas2770_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 		fallthrough;
- 	case SND_SOC_DAIFMT_NB_NF:
- 		asi_cfg_1 |= TAS2770_TDM_CFG_REG1_RX_RSING;
-+		tx_edge = TAS2770_TDM_CFG_REG4_TX_FALING;
- 		break;
- 	case SND_SOC_DAIFMT_IB_IF:
- 		invert_fpol = 1;
- 		fallthrough;
- 	case SND_SOC_DAIFMT_IB_NF:
- 		asi_cfg_1 |= TAS2770_TDM_CFG_REG1_RX_FALING;
-+		tx_edge = TAS2770_TDM_CFG_REG4_TX_RISING;
- 		break;
- 	default:
- 		dev_err(tas2770->dev, "ASI format Inverse is not found\n");
-@@ -387,6 +390,12 @@ static int tas2770_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
- 	if (ret < 0)
- 		return ret;
- 
-+	ret = snd_soc_component_update_bits(component, TAS2770_TDM_CFG_REG4,
-+					    TAS2770_TDM_CFG_REG4_TX_EDGE,
-+					    tx_edge);
-+	if (ret < 0)
-+		return ret;
++/* see the comment in erofs_fc_fill_super() */
++static bool erofs_is_stacked_file(struct file *file)
++{
++	struct super_block *sb = file_inode(file)->i_sb;
 +
- 	switch (fmt & SND_SOC_DAIFMT_FORMAT_MASK) {
- 	case SND_SOC_DAIFMT_I2S:
- 		tdm_rx_start_slot = 1;
-diff --git a/sound/soc/codecs/tas2770.h b/sound/soc/codecs/tas2770.h
-index 3fd2e7003c50b..318a0894ab6ba 100644
---- a/sound/soc/codecs/tas2770.h
-+++ b/sound/soc/codecs/tas2770.h
-@@ -67,6 +67,16 @@
- #define TAS2770_TDM_CFG_REG3_RXS_SHIFT 0x4
- #define TAS2770_TDM_CFG_REG3_30_MASK  GENMASK(3, 0)
- #define TAS2770_TDM_CFG_REG3_30_SHIFT 0
-+    /* TDM Configuration Reg4 */
-+#define TAS2770_TDM_CFG_REG4  TAS2770_REG(0X0, 0x0E)
-+#define TAS2770_TDM_CFG_REG4_TX_LSB_CFG BIT(7)
-+#define TAS2770_TDM_CFG_REG4_TX_KEEPER_CFG BIT(6)
-+#define TAS2770_TDM_CFG_REG4_TX_KEEPER BIT(5)
-+#define TAS2770_TDM_CFG_REG4_TX_FILL BIT(4)
-+#define TAS2770_TDM_CFG_REG4_TX_OFFSET_MASK GENMASK(3, 1)
-+#define TAS2770_TDM_CFG_REG4_TX_EDGE	BIT(0)
-+#define TAS2770_TDM_CFG_REG4_TX_RISING	0x0
-+#define TAS2770_TDM_CFG_REG4_TX_FALING	0x1
-     /* TDM Configuration Reg5 */
- #define TAS2770_TDM_CFG_REG5  TAS2770_REG(0X0, 0x0F)
- #define TAS2770_TDM_CFG_REG5_VSNS_MASK  BIT(6)
++	return (sb->s_op == &erofs_sops && !sb->s_bdev) || sb->s_stack_depth;
++}
++
+ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			     struct erofs_device_info *dif, erofs_off_t *pos)
+ {
+@@ -178,6 +186,11 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+ 			fput(file);
+ 			return -EINVAL;
++		} else if (erofs_is_stacked_file(file)) {
++			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
++				  dif->path);
++			fput(file);
++			return -EINVAL;
+ 		}
+ 		if (!dif->dax_dev && test_opt(&sbi->opt, DAX_ALWAYS)) {
+ 			erofs_info(sb, "DAX unsupported by %s. Turning off DAX.",
+@@ -660,10 +673,7 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		 * may also require adjusting FILESYSTEM_MAX_STACK_DEPTH.
+ 		 */
+ 		if (erofs_is_fileio_mode(sbi)) {
+-			inode = file_inode(sbi->dif0.file);
+-			if ((inode->i_sb->s_op == &erofs_sops &&
+-			     !inode->i_sb->s_bdev) ||
+-			    inode->i_sb->s_stack_depth) {
++			if (erofs_is_stacked_file(sbi->dif0.file)) {
+ 				erofs_err(sb, "file-backed mounts cannot be applied to stacked fses");
+ 				return -ENOTBLK;
+ 			}
 -- 
 2.53.0
 
