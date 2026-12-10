@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914591;
-	b=gjj8ImWu9ZqqH7RRrUyIATBnhq9HjqK7C1xUqL7IlIe8NzCgCG+wqiAgN4kTet8siY+d
-	 Zojcml1jTVSF9VNuonFZWUt8DDwlZBMqmymv23QH5XX/NSBWdMO8ego2NiCkVjNDVxwc+
-	 pUC261V6Se/xVhuqLFedwa4NlRQo4UiYCuWQrNrJd+jMk+1paNZv2rLE02kZ81raoCUG1
-	 lCDbVCrQz+SHopZ/S5C+cnVi2DHrlU+MNPMQ4Jxi4KKIPEJ3hGJ6R366MI4vgxZGov8Q1
-	 kDtO7/NJxSfBaa3uCEA11gjb7f1rU+PB5Wz60E46iPYApmPh6/3XPMpFJY2jBqJf6Dg==
+	t=1796914593;
+	b=hCJ9AuF6PVpYT+Sb0Lt6YmKvDT8XnOJDu5mTgAOa8xmU2Q/MKoeNDwZGODrtFskLxajw
+	 GEB2NoxIqHtNbW7nY+wQriB9m+j0tra69NdPZmc04r0HwQC1O7At43c1/m2ynGKxRZmam
+	 9LVytBr6OFLmNNVV0na5NIZnBMXYFP4rN/8Vnbae+aDo6b2FpRy8itMmfMEdnLWMiDxai
+	 JkFUPlCiEi7Ui7FqFfANVA3ssjnOkb48jcKapWG/1KjvhXmUoDfxtfIqu3CpR90IA6m9q
+	 CXtRTEdsoTSNNQv5dUfT4YhtoPe/tfaPPPdIxg48vA1jnYZAvSMZ11jO/eDRAuLtQPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914593;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IhtiU4+seFNbZ/+r3oh+lXd+9JiNrq0xOtyEZ4m1T88=;
-	b=PCX7RZJz2sL2gm+3vRU3yefGgsgJd2JuxBH3iobvds/Vl3XZckEkdAk5ZVqMtgqDi7XT
-	 oGhRvqag8mx2hfpc/7vUhaeCDpe7IQkxktpu17D7ShsKm3HYmgqzX7lwbaCaI05ngvncs
-	 BObsYEUOPp9I3P6BNPnDPoIa0s24nhstlMjua4bYLUSH74q7n4IesLkU+ZLBob1CXhet1
-	 wJ1lJ7u3LzXDh9x5NJL0uNYUGh4Gljg95ZqfHgct8nZH1qmkMXp3+akrgPePrp+aXyAvw
-	 5zE6IbwDks9OC+YicrVuNLpNjAjMTdynwEUkIX0AOHCQXYKrROu/ZKI99jQsGkgi0zA==
+	bh=M8qSRkpO944dH92z76pX2nlcuhtZfpNaIQw4iQ47Pyc=;
+	b=HCBrN9g9zAs80E5bI2KnW/t+cvyP4/BukSPNk2AaKypTcdaaEZ6FilVjR4MejdjeOHMt
+	 +tipg9PW3bpoRfCP4nlte5pQNosxFztYlAh7344iiogzpO0HkJiglYqCffOs0BodYx/+V
+	 l7A9WzulJyzhu6YN4MxlbFTVRwzWQ9CBtbpuGx+ZVhM/a/ap6/iXPMf/wI0Libd1FIqnL
+	 s1IBtH21afKaqq9Ozvgv8OmCFpoMqN0OMwyIEAB4bnIO31sDL9fBpcFDw8aSZ3a9F9k9r
+	 Kayuwte5yvEa9L/pFojUsU1QeVrfEB94V7K/K4aT1nqB8i5I948SpvZRzxI7Fx+JibQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZTKI6cU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CkaE+wEo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4117C606A31A;
-	Thu, 10 Dec 2026 14:56:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9656606A325;
+	Thu, 10 Dec 2026 14:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZTKI6cU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467961F00A10;
-	Thu, 10 Dec 2026 14:56:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CkaE+wEo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3F41F0092B;
+	Thu, 10 Dec 2026 14:56:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914590;
-	bh=IhtiU4+seFNbZ/+r3oh+lXd+9JiNrq0xOtyEZ4m1T88=;
+	s=korg; t=1796914593;
+	bh=M8qSRkpO944dH92z76pX2nlcuhtZfpNaIQw4iQ47Pyc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PZTKI6cUXLWTcvXKbrE2HjGIFuPvOAJQ1EUgIKNQvtf8FmGh1acoFEN28vTEE/AGD
-	 s+3RbuKP2rHWAPQ8956uxTrqJPb/S/Q+wfSFmVzewrFNxRdT7V2fMwF4vqNQ8P08PS
-	 cS+JvUs91FCAuECwhIvNE/B7LHS3rouTF8obwrH8=
+	b=CkaE+wEokk3oVUUWF0XteGIXDwfM8Gl9xmFi38vvRmBg8hzxk/lua6aBNVtaYwMJm
+	 dqW//mJFYyAvhkoCyefzBL0bulcD930V7+9kZFejpBMga9L7Mh1xFQD33ScbYKR1NN
+	 93GP0/hWAV/yNIqIW5ZglovQPMW9IXIAAsvoBZpM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
-	James Hilliard <james.hilliard1@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 323/592] ptp: vclock: preserve missing hardware timestamps
-Date: Thu, 10 Dec 2026 14:36:34 +0100
-Message-ID: <20261210134040.607671152@linuxfoundation.org>
+Subject: [PATCH 6.12 324/592] bpf: Dont let bpf_arena_free_pages() see a half-set user range
+Date: Thu, 10 Dec 2026 14:36:35 +0100
+Message-ID: <20261210134040.632241556@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,60 +67,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 63787dfd1b5ae720cc30dab5e66c8e4d81ff7391 ]
+[ Upstream commit 52498f14c2d26d67a9bf06998b797900827a06ad ]
 
-Socket timestamp delivery converts hardware timestamps to a bound
-virtual clock before checking whether a hardware timestamp is present.
-A zero timestamp means that the packet has no hardware timestamp, but
-timecounter_cyc2time() can turn that zero into a nonzero virtual time.
-The socket then reports a hardware timestamp which was never supplied.
+If map_extra is 0, the first arena_map_mmap() sets user_vm_start and
+user_vm_end. It holds arena->lock, but bpf_arena_free_pages() reads both
+fields without this mutex. The kfunc relies on the verifier, which rejects
+a prog if user_vm_start of its arena is 0. But this check covers only the
+maps in used_maps. The kfunc accepts any trusted pointer to struct bpf_map.
 
-Return zero without conversion when the input timestamp is absent.
-This also covers skb_get_tx_timestamp(), which checks for an absent
-timestamp after the same conversion.
+Thus the kfunc can run during arena_map_mmap() and read user_vm_start as 0
+and user_vm_end as vma->vm_end. Then min() does not limit page_cnt to the
+arena. arena_free_range() unmaps and frees pages of other vmalloc areas.
 
-This was identified during review of virtual clock sampling changes.
+Read user_vm_start one time and return if it is 0. This value means that no
+range is set, because arena_get_unmapped_area() rejects address 0. If only
+user_vm_end is still 0, uaddr_end is 0 and the kfunc returns, as today.
 
-Fixes: d7c088265588 ("net: socket: support hardware timestamp conversion to PHC bound")
-Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-5-e705612541f1@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Applied unchanged except the kernel-doc return line in ptp_clock_kernel.h, which keeps this tree's colon-less "Returns" wording while adding the zero-timestamp clause. ]
+Fixes: 317460317a02 ("bpf: Introduce bpf_arena.")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261101190535.1454146-5-alexei.starovoitov@gmail.com
+[ sashal: Added a local user_vm_start snapshot via READ_ONCE() in the much older arena_free_pages(), since the upstream context (spinlock, range tree, memcg locals) doesn't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ptp/ptp_vclock.c         | 2 ++
- include/linux/ptp_clock_kernel.h | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+ kernel/bpf/arena.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
-index c047a1222ea43..a9f846bba62dc 100644
---- a/drivers/ptp/ptp_vclock.c
-+++ b/drivers/ptp/ptp_vclock.c
-@@ -326,6 +326,8 @@ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index)
- 	u64 ns;
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index 5daffb7167925..ddc58f22d1008 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -515,6 +515,8 @@ static void zap_pages(struct bpf_arena *arena, long uaddr, long page_cnt)
  
- 	ns = ktime_to_ns(*hwtstamp);
-+	if (!ns)
-+		return 0;
- 
- 	srcu_idx = srcu_read_lock(&vclock_srcu);
- 
-diff --git a/include/linux/ptp_clock_kernel.h b/include/linux/ptp_clock_kernel.h
-index c892d22ce0a7b..9bb43029bad36 100644
---- a/include/linux/ptp_clock_kernel.h
-+++ b/include/linux/ptp_clock_kernel.h
-@@ -445,7 +445,7 @@ int ptp_get_vclocks_index(int pclock_index, int **vclock_index);
-  * @hwtstamp:     timestamp
-  * @vclock_index: phc index of ptp vclock.
-  *
-- * Returns converted timestamp, or 0 on error.
-+ * Returns converted timestamp, or 0 if @hwtstamp is zero or on error.
-  */
- ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index);
- #else
+ static void arena_free_pages(struct bpf_arena *arena, long uaddr, long page_cnt)
+ {
++	/* The first mmap() may be setting the user range right now */
++	u64 user_vm_start = READ_ONCE(arena->user_vm_start);
+ 	u64 full_uaddr, uaddr_end;
+ 	long kaddr, pgoff, i;
+ 	struct page *page;
+@@ -522,8 +524,8 @@ static void arena_free_pages(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 	/* only aligned lower 32-bit are relevant */
+ 	uaddr = (u32)uaddr;
+ 	uaddr &= PAGE_MASK;
+-	full_uaddr = clear_lo32(arena->user_vm_start) + uaddr;
+-	if (full_uaddr < arena->user_vm_start)
++	full_uaddr = clear_lo32(user_vm_start) + uaddr;
++	if (!user_vm_start || full_uaddr < user_vm_start)
+ 		return;
+ 	uaddr_end = min(arena->user_vm_end, full_uaddr + (page_cnt << PAGE_SHIFT));
+ 	if (full_uaddr >= uaddr_end)
 -- 
 2.53.0
 
