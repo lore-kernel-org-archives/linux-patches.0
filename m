@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910681;
-	b=CLCUpZQ7zQMlnVF8LuMaaLLh3WBJGrCBaV7PwHtgkBipm3lf3WB39hN1m0dbzKWkjoMC
-	 q7zJgDM8pCq5OGFJe5Dw+5aN1/ZsJ4XUT5Om5lDMq2OqGgv9Tc0QvvvvMzXPsc3g2LOrt
-	 hXHY2ywIE5yV9BOwrNEXNMqFBy/ZUbZG7UKbSas57BLhKUt7ovmLyDJzBuDABe9+SngtJ
-	 1DWtb2m26Zg/Z53VeOHulqfZ/zaIfud+7JDd3wwpqEt1KPHbFnzIpMVc1CbpRoFs2F/G0
-	 fCrVWi8sc3Zs9XwvOXqT4JxmTlU6CUkS2S7gW3+0g8WaA/SunL8efmuFftWQJlbK+2g==
+	t=1796910683;
+	b=wdZCXX6ugDKQAQ2ZY4ExMAV0F05C+KNzK3ZXMWFlXOa0nd/iCkkNxcLakqeSj4REgSzt
+	 8uxC9qMpW7ES/AXm0zY2PjAm9BltwtCcRyiPD4ms/fREt0LD1FW7yDvZ+6S1uRX3owxE/
+	 j+3+cGVl3uouyNicmxbxp1mgKnRi86iKLssPk7GN0QlYefc+Kpuc5abs555128fdzzcKe
+	 WiFdnIFVuKHpNHtHJ9dlGC08YuLFCXof/xk4771hOwBS2iL+tOd4lvPFxTb0FA1fZgdoj
+	 O+4IqYGV5rbvQn0EHPf2vUkSqxP/AFJVKRhTBE4ER1T5bRQRakj+SH89Dvk8RWncyqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qULsc9pqggzKd+vfa8tUma4pVOJdwHXM4WC5/hnENqM=;
-	b=jNBj57oinbkZk7eQAylBvatr9nOoNYiAN1Q8y/eXnkEo38lZEiunKfg+78BQDerd1q05
-	 BJvlSXVfhF9sPcaB2OQUZx4TPBAENNI4M4Y296yKy8nbEpx7Vaa1SbHRGt8BNx972h4fa
-	 NqLc1xbC6zcZYSp6S+JP+1GN/5GoV/O++k7FwgVaERR/5V2K6hdXpiuG9VlM4c+Akcn6p
-	 S3xZKly4UX8AerzrVNTzid83/Lt+mnd1u4OrRoVWZ4hXuLbAQCIz8vhC3kMoHDEbndfHW
-	 uAX1Ic4cY9anb6CzeEKGTHJBDh0u1qq+jZoujE02hiqfPp0i5yEE3Dd0LXdTUiBEfOA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=NYdhAQrLrEtuDQRmqDQGv0JhmyxYC2+FRdL05zRxEjI=;
+	b=RWew8esQH2CMPMjoFkTPHKpF/kZxhtGvcZ1jCGxdaFi7RsgNec0FrDOJTVKpU96dlIFg
+	 TF8WEjX/p2F1AGIN98uHyI1Tng54IZGxINSGHJRNRXT+tie49X1m9UnHOPhbbuWSYd/GZ
+	 8nTgDgB6bhzZAaRvp/kt/jzcSuBdLUvW/GZRP1e4HoWXpWy4vqu41j8bu6nyvekZPYgSd
+	 m9SjYIzOLlkL95zd2oCR58BXasjOBqfZlhjeSF4nXCrCPHlCpvuGYaFm/Ligx/1DGhW5u
+	 VoSQzKAICBm2HGnRpvmGrZ6+9F1WCFnTWtH4N4yji+/WV/GX5Z2tpQAoi/VLmFbUDWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxV61sa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HW3gwooR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1493F606A327;
-	Thu, 10 Dec 2026 13:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF3B8606A31A;
+	Thu, 10 Dec 2026 13:51:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxV61sa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A3CA1F00936;
-	Thu, 10 Dec 2026 13:51:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HW3gwooR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C941F00A17;
+	Thu, 10 Dec 2026 13:51:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910680;
-	bh=qULsc9pqggzKd+vfa8tUma4pVOJdwHXM4WC5/hnENqM=;
+	s=korg; t=1796910683;
+	bh=NYdhAQrLrEtuDQRmqDQGv0JhmyxYC2+FRdL05zRxEjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JBxV61saB9WuMtD0Nskq96Up/dtSkPJ3cjjW9vodTIe/LWzY9HLKDn9vs0IeCknnD
-	 bkkq2+yEfTg57vRQG3mHImW3dLN5It7eFBmK9tewlt9683iPikdGWxsbbvgqeS5K7O
-	 81xcLqPGOyDug8kaDW3g4M10H2t4hZUPPQSGlVhA=
+	b=HW3gwooRoU4b1qOXAa2t6YIgdpN5lb+p7rmCHPhCQIpyu7wrTlmp9tdwjpgpxCPSr
+	 OQBQYeOykUXliYTPWzrMZSqD9LnOS8iqBdTm8y/2Clc/k7B04kFDYuvNW9wGsjMbE1
+	 GhNAxQaQPHj+T7o+G9fFGTPntA0KzKvYzDo4mQNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuho Choi <oss.patchbox@gmail.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Gu Bin <gubin@cmss.chinamobile.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 160/509] virtio-mem: only mark the device ready in kdump mode with vmcore support
-Date: Thu, 10 Dec 2026 14:35:07 +0100
-Message-ID: <20261210134027.604201801@linuxfoundation.org>
+Subject: [PATCH 7.3 161/509] tools/virtio/virtio-trace: fix swapped read/write label in path error
+Date: Thu, 10 Dec 2026 14:35:08 +0100
+Message-ID: <20261210134027.631086693@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -63,58 +63,49 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Yuho Choi <oss.patchbox@gmail.com>
+From: Gu Bin <gubin@cmss.chinamobile.com>
 
-[ Upstream commit d2fd2fa64ed41fd752973fed1013e26e3d196f34 ]
+[ Upstream commit 2d1f56e5868d5d7c9cb804fa54eef4b580024599 ]
 
-virtio_mem_init_kdump() marks the device DRIVER_OK before it checks for
-CONFIG_PROC_VMCORE. Without vmcore support it then fails with -EBUSY,
-and virtio_mem_probe() deletes the virtqueue on that error path without
-resetting the device first. The device is left with DRIVER_OK set and a
-queue that points at freed memory. Nothing has been queued at that
-point, so the device has nothing to process, but the driver should not
-leave a device it is giving up on marked ready.
+make_path() builds the path whose direction is given by
+this_is_write_path, but the pr_err() labels it with the opposite
+direction: "read" when building the write path and "write" when
+building the read path, pointing the user at the wrong side when
+path generation fails. This is a cosmetic fix: only the error
+message text is wrong, the path construction logic is unaffected.
 
-Before commit a9403425b3cf ("virtio-mem: mark device ready before
-registering callbacks in kdump mode"), virtio_mem_probe() called
-virtio_device_ready() only after virtio_mem_init() had succeeded, so this
-path never exposed a ready device.
+Swap the literals so the message matches the attempted path.
 
-Move virtio_device_ready() into the CONFIG_PROC_VMCORE branch, right
-before the vmcore callbacks that need it are registered, so the -EBUSY
-path never sets DRIVER_OK.
-
-Fixes: a9403425b3cf ("virtio-mem: mark device ready before registering callbacks in kdump mode")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Fixes: 108fc82596e3 ("tools: Add guest trace agent as a user tool")
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261102203518.436327-2-oss.patchbox@gmail.com>
+Message-ID: <20261104081903.1834-1-gubin@cmss.chinamobile.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_mem.c | 2 +-
+ tools/virtio/virtio-trace/trace-agent.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/virtio/virtio_mem.c b/drivers/virtio/virtio_mem.c
-index e18dd736f2ece..b28d2da7d5b61 100644
---- a/drivers/virtio/virtio_mem.c
-+++ b/drivers/virtio/virtio_mem.c
-@@ -2817,9 +2817,9 @@ static int virtio_mem_vmcore_get_device_ram(struct vmcore_cb *cb,
+diff --git a/tools/virtio/virtio-trace/trace-agent.c b/tools/virtio/virtio-trace/trace-agent.c
+index 7e2d9bbf0b843..555521fc8bfd8 100644
+--- a/tools/virtio/virtio-trace/trace-agent.c
++++ b/tools/virtio/virtio-trace/trace-agent.c
+@@ -130,7 +130,7 @@ static const char *make_path(int cpu_num, bool this_is_write_path)
  
- static int virtio_mem_init_kdump(struct virtio_mem *vm)
- {
-+#ifdef CONFIG_PROC_VMCORE
- 	/* We must be prepared to receive a callback immediately. */
- 	virtio_device_ready(vm->vdev);
--#ifdef CONFIG_PROC_VMCORE
- 	dev_info(&vm->vdev->dev, "memory hot(un)plug disabled in kdump kernel\n");
- 	vm->vmcore_cb.pfn_is_ram = virtio_mem_vmcore_pfn_is_ram;
- #ifdef CONFIG_PROC_VMCORE_DEVICE_RAM
+ 	if (ret <= 0) {
+ 		pr_err("Failed to generate %s path(CPU#%d):%d\n",
+-			this_is_write_path ? "read" : "write", cpu_num, ret);
++			this_is_write_path ? "write" : "read", cpu_num, ret);
+ 		goto error;
+ 	}
+ 
 -- 
 2.53.0
 
