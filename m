@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911256;
-	b=B6zmtcE/46fjoJC+sdxjCVOP+Y+I/llg53UUG+WTPI3iFRrLjGhhUyiZf1jhjn529H7M
-	 9UBbJ4zRCfklFawY/yhm3ER9tfIQ7z974GMku5dda3x2krM2+VuRKBUD3iujDrcLBtyE7
-	 BJawp2FziqyMuK+20d66dohcYRY3IBP80x4K8zNJ3CMMytjrL0rjYiaIMdIATW3Et1hAo
-	 c69/S2rbog8qsxddVdgsrqacyX93FxUZCQAcLBqOTUQuoUPG4viA9S0JxsbDFzRcxeB/w
-	 usThSZg9mdgeujY5/gPZ7aaroqrp28naSkVfulZX84miWobdAHgcYJ9bNtVWrxo3CKQ==
+	t=1796911258;
+	b=eQ2TCpyXHxbRL6bgWdQxBWWOyDvrTSAIViUl/Qx+aXSiL3AWdDLfsyKweu6DNu+iiuLS
+	 YB+K/w0Hf5Mq0JgItSsclTNbn/Eh3V5Cgd5QhcH8xFo2IA1arMv2PdcMyLROLbmi5bhRT
+	 HuCYByknsZ9c1bF8ykaEmXcFnOtQRI/gdU2nHw7+C1rZArit6VvyfmnZWhIl7tqLYShpj
+	 dCcmMRwvO6HXdNIJV5RlpcV0xDQwtBW6xaupFvqzcRsAooyg1jqwnMPOD5ptFCqKI/tsc
+	 JuAvxkYZaY6MmFNdt7WKqyz9n1bdp+lOAyG3UA+5F1JczvrztTVJG8LgW1iEJMpA17g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911258;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cSn62uGckUBwTS/kZfmqfTyB9P1Rp8tP072MMgZvvL4=;
-	b=AVp45zJV8eAJuSCOPo5oNioe0ZhzjwtI4yqlJMA4L5jl2lq+eb9lOhOWGb/FcIOPq8dV
-	 F9hmGC/jaw1HaCX6i3j7YsHEJ1t6JYUX+deOKXKjK8VHo8MkytWVbli8meXZiU7Ore/zA
-	 mQzMPSZzrkeGBbJpG5RvoCDM8sNAMIgAPlFktPuHOZdgp6C5jJbc5L8tGcX3FO8lZpjAq
-	 GkQxwWKNihB145ArLQngBb+cYPuq/S3HbjYs4XpS44YNgarve3otghfKsqJ/uMudSmYlI
-	 sT0jKIJ86k52Ydgf3mpLz5/pWCM/dovkPG5oVkShb/QU1hHNpTawLRjs7MLe745L34Q==
+	bh=fmOS+Z6OyKIsGukixljwVk9Ro0xDoYJ0ZJJMnZxlDSQ=;
+	b=IU1Z+MEugQP+kncLj2Avm2HaawpD5XI2wikRbA7PtKHRptaW1hst2qVa/oMTFLJ3RwkN
+	 mv/1Xxopeh/+0KwmvgRpuEapdFRpOHvY6oVI5vuPv0Ur2RrzV57JX6X8JBqGsz9SXnliT
+	 LDPc22JjLm9jjvri5xgaway/bFW7wg7tJwpJW+7v7NER/uZJ0AaTxNbCtPTV+W4E3l+pf
+	 IqeXq3zy1qH/w7Nqo9SOHY+kv0o+8p75O+vU/7KCDm66rGrtedCFoEagNgvMhOLwpSTb3
+	 9ZYk9FkzpFLlTN9ITHQ/Ota73s8vKKtcaCiES15NaIwtyPSX4jmsSaA7KPifED9OtLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DYswhWVV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="12TW/xdZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35009606A31A;
-	Thu, 10 Dec 2026 14:00:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C68D9606A31D;
+	Thu, 10 Dec 2026 14:00:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DYswhWVV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4D11F00A04;
-	Thu, 10 Dec 2026 14:00:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=12TW/xdZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC5C51F00936;
+	Thu, 10 Dec 2026 14:00:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911255;
-	bh=cSn62uGckUBwTS/kZfmqfTyB9P1Rp8tP072MMgZvvL4=;
+	s=korg; t=1796911258;
+	bh=fmOS+Z6OyKIsGukixljwVk9Ro0xDoYJ0ZJJMnZxlDSQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DYswhWVV+ccYDdsUWurTm2uqPlESDTFjPVGERtHNxflGDWPiWSxKBdl+nVxAme0/0
-	 f/fau2AaWMKFkhZTMBwIfXqVq1rUgZ149cdbFTjEEIl5JG6Z+LIX9FR6SGrdTGwQP+
-	 NcI4bmgnUxxMUsAeI6amXjx8Yzq8Ep6O3uYvEQKU=
+	b=12TW/xdZx5i2/8UKMT8hXh3wSdFgWPZjpPbsttNxg49BpiYVLCRFkeJyptzA7LAmo
+	 tmju1MxcHYO5Q+ZaHr8kNMFk1ahdL7oWzL9614XzT67lYAvzlAIXBxne0NGrXxjIcZ
+	 WK2TXo4snwd0J0UiR0xALHnovea59xDvzuC9LlUc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
-	Pratap Nirujogi <pratap.nirujogi@amd.com>,
-	Bin Du <bin.du@amd.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 7.3 400/509] media: amd: isp4: hold buf_list_lock while sending buffers at stream start
-Date: Thu, 10 Dec 2026 14:39:07 +0100
-Message-ID: <20261210134033.977105570@linuxfoundation.org>
+	yong liu <pkfxxxing@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 7.3 401/509] scsi: target: core: Disable protection processing for zero-block transfers
+Date: Thu, 10 Dec 2026 14:39:08 +0100
+Message-ID: <20261210134034.006613624@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,80 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>
+From: yong liu <pkfxxxing@gmail.com>
 
-commit 6c6b3f2e6b537ae78a01671513bf8437dc2c1fb2 upstream.
+commit 6b745a4ae88a38871421eef2fd995cd308abce0a upstream.
 
-isp4vid_qops_start_streaming() walks isp_vdev->buf_list without
-buf_list_lock and passes each buffer to isp4sd_ioc_send_img_buf().
-Every other access to buf_list holds that lock.
+A READ(10) with its TRANSFER LENGTH field set to zero on a PI-enabled LUN
+can select TARGET_PROT_DIN_STRIP while leaving cmd->prot_length at
+zero. transport_generic_new_cmd() then allocates an empty protection
+scatterlist, causing a target-side Oops, which can also lead to
+use-after-free during subsequent iSCSI connection cleanup. A logged-in
+iSCSI initiator can trigger this on a FILEIO LUN with protection
+information enabled.
 
-vb2 serialises the walk against buf_queue(), but not against the
-firmware response thread. Once ISP4SD_MIN_BUF_CNT_BEF_START_STREAM
-buffers have been sent, isp4sd_ioc_send_img_buf() also sends
-START_STREAM, so the firmware can complete buffers while the walk is
-still running. isp4vid_handle_frame_done() then list_del()s the
-completed buffer from buf_list. If that buffer is the current entry of
-the walk, list_for_each_entry() follows the poisoned next pointer:
+After validating PROTECT, reset the protection operation, type and checks
+for zero-block commands in sbc_check_prot(). This avoids the empty
+allocation and prevents backends and fabrics from selecting PI processing
+without a protection payload. Preserve the existing data-length adjustment
+for commands carrying PI over the wire.
 
-  Oops: general protection fault, maybe for address 0xffff8e6944d97060
-  RIP: 0010:isp4if_alloc_buffer_node+0x37/0x50 [amd_isp4_capture]
-  RBX: dead0000000000b8 ... RSI: dead0000000000b8
-  Call Trace:
-   isp4sd_ioc_send_img_buf
-   isp4vid_qops_start_streaming
-   vb2_start_streaming
-   vb2_core_streamon
+The issue was discovered and fixed by Qihoo 360's Tulongfeng multi-agent
+system.
 
-The oopsing task holds the queue lock, so the video device can no
-longer be closed and the module cannot be unloaded until reboot.
-
-This was hit on a board that is not supported upstream yet, with an
-out-of-tree change that made one isp4sd_ioc_send_img_buf() call take
-over a second. With the stock driver the window is much shorter, but
-the list is still modified concurrently without the lock.
-
-Hold buf_list_lock across the walk. This adds the lock order
-buf_list_lock -> ops_mutex. No path takes them in the reverse order:
-isp4vid_handle_frame_done() runs in the response thread without
-ops_mutex. isp4sd_ioc_send_img_buf() only queues commands and does not
-wait for a firmware response, so the response thread is at most
-delayed until the initial buffers have been sent.
-
-Fixes: 2ccf48af2270 ("media: platform: amd: isp4 video node and buffers handling added")
+Fixes: 5835812f13e5 ("target: ensure se_cmd->t_prot_sg is allocated when required")
 Cc: stable@vger.kernel.org
-Signed-off-by: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>
-Reviewed-by: Pratap Nirujogi <pratap.nirujogi@amd.com>
-Reviewed-by: Bin Du <bin.du@amd.com>
-Tested-by: Pratap Nirujogi <pratap.nirujogi@amd.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: yong liu <pkfxxxing@gmail.com>
+Link: https://patch.msgid.link/20261111030544.1216434-1-pkfxxxing@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/platform/amd/isp4/isp4_video.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/target/target_core_sbc.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/media/platform/amd/isp4/isp4_video.c b/drivers/media/platform/amd/isp4/isp4_video.c
-index 856a2a0b4a12..58ea8d6ac3d0 100644
---- a/drivers/media/platform/amd/isp4/isp4_video.c
-+++ b/drivers/media/platform/amd/isp4/isp4_video.c
-@@ -567,9 +567,11 @@ static int isp4vid_qops_start_streaming(struct vb2_queue *vq,
- 		}
- 	}
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -721,6 +721,12 @@ sbc_check_prot(struct se_device *dev, st
+ 	if (sbc_set_prot_op_checks(protect, fabric_prot, pi_prot_type, is_write, cmd))
+ 		return TCM_INVALID_CDB_FIELD;
  
--	list_for_each_entry(isp4vid_buf, &isp_vdev->buf_list, list)
--		isp4sd_ioc_send_img_buf(isp_vdev->isp_sdev,
--					&isp4vid_buf->img_buf);
-+	scoped_guard(mutex, &isp_vdev->buf_list_lock) {
-+		list_for_each_entry(isp4vid_buf, &isp_vdev->buf_list, list)
-+			isp4sd_ioc_send_img_buf(isp_vdev->isp_sdev,
-+						&isp4vid_buf->img_buf);
++	if (!sectors) {
++		cmd->prot_op = TARGET_PROT_NORMAL;
++		cmd->prot_checks = 0;
++		pi_prot_type = TARGET_DIF_TYPE0_PROT;
 +	}
++
+ 	cmd->prot_type = pi_prot_type;
+ 	cmd->prot_length = dev->prot_length * sectors;
  
- 	isp_vdev->stream_started = true;
- 
--- 
-2.56.1
-
 
 
