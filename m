@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915272;
-	b=j9kE38j9nPpfDWPyMk1CBaJjdrMYVhkbI9lFY85nK1ZeIK6j5ts5yjvHKRsWPh06e183
-	 jDCxud//HgJNqI7Gqb2/YOvvZrGrIRRXp+/beM4PfsO1pf8C+eztyzWMLeNzghy7jUf2/
-	 Fa0dj28TOy7hnek+uy/f6d3HW4DV2xL2yPogeDSOdaKz1YDXISyEfeqMZGcbDN+j0k0bz
-	 NzcOLMcd2c/TlTCqHgYsVoZfi2bW5E30QARL+jVf3FgFV7OUQWjFcTB+YdIqI1sgHIzhp
-	 U0nhHOxoG4WbLxnOpduAAwIemjEtl7qYzaYQOd91j3VlSeE3huyFo/e2NnwZZrP0L3w==
+	t=1796915275;
+	b=I4tVRDCaZOUIWyNAtRlpr9x6WeyUQXiy4Jscq9YV6E+tdywSJYx/t/n1j8UtLN5b4B9M
+	 /OIGeSx3gXe+SeIDzYolnBqniYWLh3w11fN5t2Kus9qQUUSamsFSSqIWEcMlcNEDJ1qZj
+	 sM9ehHB1T2aBAlos4ueguc4jDfQuKkIY9CGko3S5VnNwVOiCz0KBDhbZd1Qcy6UZtw/F7
+	 znfFay2YanKDiJQJ0BoCJHUDaX2kSV3EVVXdnRLTl2IjU4AGBbO6nbU7XA1ZrJA4NU/ft
+	 LcN+pRDR7L+7r39ix7GFZ4wVMHYeW4dAX7/B62tZmgZEu4eG3y43czmsOjQy50J4Uew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jb/Cq/JgcKZFu8Ap1QUjuevaCnglAXxsGLYPtJLqy4A=;
-	b=qhhNAZDPPdCnDqOjlbyze/TmbA14ddLFkAoxSZ6fwByfbpRUJTkIcNDvETUib7iJF2A1
-	 rFlnUoW08ydZfywIExB2CaoyJkhBbHmbOWlhYsatCd46IrJzfLHifokm1CgGOhL6duCAk
-	 PjFQ2Z8KeWgQY/rECsWkLVR6EkIMzMwLPp6EGtN4JVWsHrPAxqRMJZOTMBMeBkEsXVQEy
-	 /xIHqffcEJS7/N1iQravlz0Ii9pKGpD8GYnFdQ22RlnuW32/9vdTRl9Y92Wp0NSnn9rco
-	 YsvjcMRNC1ZGxVJ7/H+PKMJOOIyVmiYeS7CwLbmC9oS19hynfIFRxp2nL5XAfbgaWhw==
+	bh=8h1uYm5m+qvYvRuxF5CuMWPv+c1tE1H/WDrIhNLYUZE=;
+	b=R6dxmyOELTmqOZil7hJt4d8kJF1zMP7qUX8dh2hvGM4DPNKpHCJhPvoarUcSmmk94AMY
+	 PW49SJuTsHkieE1hHG6ftaZw1Y7bd3iY2wOT5VoJUTh2ypqOJuLWNgMklzYhi6AY78x6X
+	 oEoPXKBSPCt1aEd+XYB+32ofhfx/d0+AkrMZ/QxugSPeHIHcoxyf5lbxIjEL64qzXhYgY
+	 z3YioCLE1dd8CobIn1Xzc+X04Yj+c8QDHexMSDfuxRq2t7EqWZAwu1+6SZK/A7ZB1VxTS
+	 H/muSncjtpKrA9tLaVecGg4Yemzv6rpkgoXq9L5yCpk5KV3TxIhxHCXDI52dSeK770A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1KcFKbxT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rS+ZNBn+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE1C606A31D;
-	Thu, 10 Dec 2026 15:07:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036E6606A327;
+	Thu, 10 Dec 2026 15:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1KcFKbxT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 977F11F00936;
-	Thu, 10 Dec 2026 15:07:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rS+ZNBn+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59D4E1F00A04;
+	Thu, 10 Dec 2026 15:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915272;
-	bh=Jb/Cq/JgcKZFu8Ap1QUjuevaCnglAXxsGLYPtJLqy4A=;
+	s=korg; t=1796915274;
+	bh=8h1uYm5m+qvYvRuxF5CuMWPv+c1tE1H/WDrIhNLYUZE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1KcFKbxTDtTr8z0pkgwYdjN78PhzQrCApiA71Sm+AKNj2ImM4QsZzdg+HrIUXt3lE
-	 zwBQxWGBQNWwBgHO639KpUod3mJBjQMOp1GNEc8DRzCMnChyFkbKJFE4RAdIqj7Ije
-	 je8GBYHynFWvSCwFPWmPBUmU5nc6iQFLnXbeqqXc=
+	b=rS+ZNBn+g/h/oQ4r6uZR3zLCqv688EAS/z8syE+3MXpTycJ8TNbzCtrMY2TH/3pkQ
+	 mfCUymTnZ3X5VG1VysVwnU3OMFqLmuw9wFQ1dqeUcUwVtBGJEUls3T0OXJvwMv4pNI
+	 mEfJgM8+V0f/gXLgffWeJL3U1jDZLDpgjzb1m0NQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Yang <mmyangfl@gmail.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.12 565/592] dt-bindings: watchdog: arm,sp805: reference the PrimeCell binding
-Date: Thu, 10 Dec 2026 14:40:36 +0100
-Message-ID: <20261210134046.473410860@linuxfoundation.org>
+	Yao Zi <me@ziyao.cc>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.12 566/592] pmdomain: rockchip: Only put clocks that have been successfully obtained
+Date: Thu, 10 Dec 2026 14:40:37 +0100
+Message-ID: <20261210134046.497961095@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,46 +67,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Yang <mmyangfl@gmail.com>
+From: Yao Zi <me@ziyao.cc>
 
-commit 4aa6ef16095644ecd8ece085384ea65543867dca upstream.
+commit c671660ea0afeada9b6694a5a25a276bbb81e2dc upstream.
 
-Unlike the other PrimeCell bindings, the binding ends in
-unevaluatedProperties: false without referencing
-/schemas/arm/primecell.yaml#, so arm,primecell-periphid is not an
-evaluated property on an arm,sp805 node. Two nodes in the tree carry
-that property regardless -- watchdog@a2c000 in hisi-x5hd2.dtsi and
-watchdog@8000 in mps2.dtsi.
+Since pd->num_clks represents the number of clocks described in
+devicetree, invoking clk_bulk_put() with it will put invalid pointers
+when some clocks cannot be obtained, triggering a warning in CCF like,
 
-`make CHECK_DTBS=y`:
+  WARNING: drivers/clk/clk.c:4844 at __clk_put+0xf8/0x12c, CPU#0: swapper/0/1
+  Call trace:
+    __clk_put+0xf8/0x12c (P)
+    clk_put+0x10/0x20
+    clk_bulk_put+0x38/0x60
+    rockchip_pm_add_one_domain+0x2b0/0x468
+    rockchip_pm_domain_probe+0xd4/0x2f0
+    platform_probe+0x80/0xac
+    ...
 
-  watchdog@a2c000 (arm,sp805): Unevaluated properties are not allowed
-  ('arm,primecell-periphid' was unexpected)
+Invoke clk_bulk_put() with the counter used in the loop of obtaining
+clocks instead.
 
-Add the reference so the property becomes evaluable; both nodes then
-validate.
-
-Fixes: 73d3e43f9813 ("dt-bindings: watchdog: sp-805: Convert to Json-schema")
+Fixes: d8b384777066 ("pmdomain: rockchip: fix clock leak on domain probe failure")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Yang <mmyangfl@gmail.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261114184257.535546-1-mmyangfl@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Yao Zi <me@ziyao.cc>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/devicetree/bindings/watchdog/arm,sp805.yaml |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/pmdomain/rockchip/pm-domains.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/Documentation/devicetree/bindings/watchdog/arm,sp805.yaml
-+++ b/Documentation/devicetree/bindings/watchdog/arm,sp805.yaml
-@@ -16,6 +16,7 @@ description: |+
+--- a/drivers/pmdomain/rockchip/pm-domains.c
++++ b/drivers/pmdomain/rockchip/pm-domains.c
+@@ -801,7 +801,7 @@ static int rockchip_pm_add_one_domain(st
+ err_unprepare_clocks:
+ 	clk_bulk_unprepare(pd->num_clks, pd->clks);
+ err_put_clocks:
+-	clk_bulk_put(pd->num_clks, pd->clks);
++	clk_bulk_put(i, pd->clks);
+ 	return error;
+ }
  
- allOf:
-   - $ref: /schemas/watchdog/watchdog.yaml#
-+  - $ref: /schemas/arm/primecell.yaml#
- 
- # Need a custom select here or 'arm,primecell' will match on lots of nodes
- select:
 
 
