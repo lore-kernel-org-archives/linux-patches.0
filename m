@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917925;
-	b=lHya/eShDvuWRK4z2K/IUdW3uVRECgKXKLNP6AFO81bh6zJSWiGNvIY37XIJ4YRRybfe
-	 J9OnrNgOx9no5g0+0sSYZBiEtr0W9CskC8B3msb6gDxMmMIPbwwYgK2/r1Q7RsUj8pu1X
-	 U/vftK0njSC8GWSoEzeJ8lqdzH5gGlU1co5Sg4/s9gaEOhpk13wzPhJEgiZUNfs88dMLl
-	 pCkzBjtqu6/jyo2K8VZojKyJIIsQbreyZAm+8FuWrU5nM769vGkbn81hXa3XHyKRlm6yI
-	 IXGsWFANJ3Q+fMT4ipYA+ioxd5JASzBjnp7/hHbxAAwCocE3WddV+MIKSwcM9VkPpZA==
+	t=1796917927;
+	b=3EJIC3g9aAA+t6sBy3fqCFQ3encckeJDIt5ya22tdYRD69HmmnJcpHQ2rz1bcHsRvYNQ
+	 8IpCL+RVdPGLVfnTNUvYTRd5SUTeq9PkYBLhrn1vl+3A2OVZZFvhN82OlyIgsZLmWZ1Qe
+	 o0KV/KUoGL+7PjtYBCI2Wx+5jtdWI29SDLCgeF1HQ4MsB+C9botIoc4D6S2c5tHE+qz6C
+	 0UTgdlzgSdEfJOwzrMlsYonIteLO06GIFWwWjG22xcoMp8JZyiABEffKbEjzUeDqURSY6
+	 yLr733o+mkGiqUg+SRZrToyPjAGWKLrT0sOO1IhAsAi5JdB1pt/jy0KlO8IcqChqh4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Viq5qVuJoIhasNLsfvf115XWhspFYH8Vmcb+mdyjnrc=;
-	b=IwBPd763+Qy4o+xciGlpsHAfSCOgizRejITaGdX70yj3t80O5htK33/xKazy5ABuSuYI
-	 xj7kYAVj9GAL+X02uljFP1SNAfgiDm5xtgmUARRwsYlUND/ZiUK4h14Pp3XtA11rO6YKj
-	 9gMp+DP+bKkRu63zixTKLvotrJ2tqQ6XtRtygcPxv9Wjl/BB8WBdMYSaNOU2doDcUWbu4
-	 rFfeqNjUpiZofZEpt424Y1Wti6hFxSzv+f9lHwUijT186JtzZAfrw+wg+c5NLa2HZ6ykZ
-	 O6IiWNSxwHYcBuj+YDtD96jA85Ugk47eeDoC6xtaADL8ci5PIMP32j9NQX9Sh7kT2cg==
+	bh=iejLjSxaBWXh+4SmA+B2Xv+hMjk39kywpvQc4idskOM=;
+	b=ubX9uvqHGmIkO+/2/fHt5CT5R+5At+Ci/UkbpCBWBPITGAq2lsDpqru+mJKN88A2D05d
+	 HWPA9JEciuSqweC5k2QY3F1GJ48SrxXTwN0586jsOEoi4SXqWGL9JlCmBJ+Q49QQn6ZQv
+	 NpQl2R/xYB/mPq9kRNUVWehpghl1nJZhcZe5PJf80kQQRivDu83P5dYcOcAzEnhnC1Cv+
+	 YjaTj65FJSJvwrAbdQtbL6yiVQG0BDDDMNhR/VJg8GZeN52YydiQu+ntbVRrijsfOcM9O
+	 pRkTcOAkZUlNbXu81gsBG6uAxhokE87lyp2791W0irFWDe9Un6gQkiLx/QLaxQW9f2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nI6hO6eS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kOnnrzln;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A61B606A31A;
-	Thu, 10 Dec 2026 15:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43FD606A338;
+	Thu, 10 Dec 2026 15:52:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nI6hO6eS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 432FB1F0092B;
-	Thu, 10 Dec 2026 15:52:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kOnnrzln
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07DFB1F00936;
+	Thu, 10 Dec 2026 15:52:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917924;
-	bh=Viq5qVuJoIhasNLsfvf115XWhspFYH8Vmcb+mdyjnrc=;
+	s=korg; t=1796917927;
+	bh=iejLjSxaBWXh+4SmA+B2Xv+hMjk39kywpvQc4idskOM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nI6hO6eSZL1sZcEDwl2MugOw+oqGu7Z6jIzw9XDuScAZR8AI5bhCFx1h7ByEkIyLc
-	 hHntZy7J6kZgq+VV82fUKEQurMxWfB+fWd22/LJLv+3EyPJzlDhZTZQVaXqE04jvmy
-	 kvuajJnjseJCRWlfkTIURZCtoMI+ww4yaon9YC7g=
+	b=kOnnrzlnCppUBpymWW4m3GlNtIm+ovDXz84JlSRnQ1fqmC30qdiIXjQ1nqFoeuR4Q
+	 VdWKqOpEvm2ORYO4bJa2X+PlkyXSq6keBKb+ncSdPN/04dyFxo2r+v+0hQ6y0jOgkD
+	 5Gm/SyH3nntXG1QqPbtrFKHDQ2F1zn2rtndmScA0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Layton <jlayton@kernel.org>,
-	Chuck Lever <chuck.lever@oracle.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 395/443] nfsd: move cb_need_restart flag into cb_flags
-Date: Thu, 10 Dec 2026 14:39:58 +0100
-Message-ID: <20261210134030.576145732@linuxfoundation.org>
+	sashiko-bot@kernel.org,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.1 404/443] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
+Date: Thu, 10 Dec 2026 14:40:07 +0100
+Message-ID: <20261210134030.803615328@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,93 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeff Layton <jlayton@kernel.org>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-[ Upstream commit 32ce62c0f09cdc5a6b06bb38daec9b9a47302437 ]
+commit 498a0cd25dc6beb2df2872dc72c082ff6b4813a8 upstream.
 
-Since there is now a cb_flags word, use a new NFSD4_CALLBACK_REQUEUE
-flag in that instead of a separate boolean.
+The lseek method for the "recursed_functions" file only handles
+seq_lseek() which is for when the file is opened for reading. If the file
+is opened for WRONLY, it will cause a NULL pointer dereferenced:
 
-Signed-off-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Chuck Lever <chuck.lever@oracle.com>
-[ sashal: requeue handling is open-coded on this tree, so both sites are converted to the flag; the trace.h hunk is left out because this tree has no callback lifetime tracepoint ]
-Stable-dep-of: 01c5d5f58a5d ("nfsd: RCU-protect cl_cb_session to fix use-after-free on session teardown")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
+ KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
+ CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
+ Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+ RIP: 0010:__mutex_lock+0x162/0x2550
+ Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
+ RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
+ RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
+ RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
+ RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
+ R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
+ R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
+ FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
+ CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+ CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
+ Call Trace:
+  <TASK>
+  ? seq_lseek+0x60/0x3d0
+  ? kmem_cache_free+0x14b/0x610
+  ? __pfx___mutex_lock+0x10/0x10
+  ? do_sys_openat2+0xd8/0x180
+  ? seq_lseek+0x60/0x3d0
+  seq_lseek+0x60/0x3d0
+  ? __pfx___x64_sys_openat+0x10/0x10
+  ksys_lseek+0x3c/0xb0
+  do_syscall_64+0xcd/0x6f0
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ RIP: 0033:0x7fb27d33fa17
+ Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
+ RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
+ RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
+ RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
+ RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
+ R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
+ R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
+  </TASK>
+ Modules linked in:
+ ---[ end trace 0000000000000000 ]---
+
+A helper function "tracing_lseek()" already exists for this use case. Have
+the file_operations for the recursed_functions file use that.
+
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/nfsd/nfs4callback.c | 11 ++++-------
- fs/nfsd/state.h        |  2 +-
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ kernel/trace/trace_recursion_record.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/nfsd/nfs4callback.c b/fs/nfsd/nfs4callback.c
-index b83ae67625d04..b2ef9e48d492e 100644
---- a/fs/nfsd/nfs4callback.c
-+++ b/fs/nfsd/nfs4callback.c
-@@ -1229,7 +1229,7 @@ static bool nfsd4_cb_sequence_done(struct rpc_task *task, struct nfsd4_callback
- requeue:
- 	if (!test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
- 		task->tk_status = 0;
--		cb->cb_need_restart = true;
-+		set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
- 	}
- 	return false;
- }
-@@ -1252,7 +1252,7 @@ static void nfsd4_cb_done(struct rpc_task *task, void *calldata)
- 		if (RPC_SIGNALLED(task) &&
- 		    !test_bit(NFSD4_CLIENT_CB_KILL, &clp->cl_flags)) {
- 			task->tk_status = 0;
--			cb->cb_need_restart = true;
-+			set_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags);
- 		}
- 	} else if (!nfsd4_cb_sequence_done(task, cb)) {
- 		return;
-@@ -1285,7 +1285,7 @@ static void nfsd4_cb_release(void *calldata)
- {
- 	struct nfsd4_callback *cb = calldata;
- 
--	if (cb->cb_need_restart)
-+	if (test_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags))
- 		nfsd4_queue_cb(cb);
- 	else
- 		nfsd41_destroy_cb(cb);
-@@ -1407,9 +1407,7 @@ nfsd4_run_cb_work(struct work_struct *work)
- 	struct rpc_clnt *clnt;
- 	int flags;
- 
--	if (cb->cb_need_restart) {
--		cb->cb_need_restart = false;
--	} else {
-+	if (!test_and_clear_bit(NFSD4_CALLBACK_REQUEUE, &cb->cb_flags)) {
- 		if (cb->cb_ops && cb->cb_ops->prepare)
- 			cb->cb_ops->prepare(cb);
- 	}
-@@ -1454,7 +1452,6 @@ void nfsd4_init_cb(struct nfsd4_callback *cb, struct nfs4_client *clp,
- 	INIT_WORK(&cb->cb_work, nfsd4_run_cb_work);
- 	cb->cb_seq_status = 1;
- 	cb->cb_status = 0;
--	cb->cb_need_restart = false;
- 	cb->cb_holds_slot = false;
- }
- 
-diff --git a/fs/nfsd/state.h b/fs/nfsd/state.h
-index d2134782b4021..10d1b418e0c7c 100644
---- a/fs/nfsd/state.h
-+++ b/fs/nfsd/state.h
-@@ -68,12 +68,12 @@ struct nfsd4_callback {
- 	struct nfs4_client *cb_clp;
- 	struct rpc_message cb_msg;
- #define NFSD4_CALLBACK_RUNNING		(0)
-+#define NFSD4_CALLBACK_REQUEUE		(1)
- 	unsigned long cb_flags;
- 	const struct nfsd4_callback_ops *cb_ops;
- 	struct work_struct cb_work;
- 	int cb_seq_status;
- 	int cb_status;
--	bool cb_need_restart;
- 	bool cb_holds_slot;
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -219,7 +219,7 @@ static const struct file_operations recu
+ 	.open           = recursed_function_open,
+ 	.write		= recursed_function_write,
+ 	.read           = seq_read,
+-	.llseek         = seq_lseek,
++	.llseek         = tracing_lseek,
+ 	.release        = recursed_function_release,
  };
  
--- 
-2.53.0
-
 
 
