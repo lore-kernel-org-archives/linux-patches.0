@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916099;
-	b=tkqRzAvBNiv6zMcM7HyPo5+46vcGlOEms6nPB9pyNRkOKn6BqJgk/pznS4Fo3Jtcg742
-	 a0JqiGxFAgX7BJizqhnLDHrzmDmY3kzZlSjzyH0j7Y6XLYSHSMCuUjW20PuyrsCGH7zz2
-	 ElodlWPgM7vM4tibXW4oWmUCC009IdSGzVpL92thidaQFsLwcvo0JrC6upV4aAv7jGD2K
-	 yog8lWROobXlHEOB0xFzTXGRLbJe3Mqnfdnea3fZcxYZqkV3aSgpdyHQ7FqtRP1VQYoZz
-	 AHxjWH4o9KaQ2W4YNJLZxzB6YGQFgUMT2Frn81GW6Tq3NXd2g5SF2XjEfNn28KKUDWA==
+	t=1796916101;
+	b=TVHQrXpmBf0LzHlGKnIG5aeI/aY1bJr93hGa11ihHqhjJKk65lUljTFOmgM6FlIXbZ27
+	 ssUITCRqhXr6UtjW9gEl4qPxxazwKxgSKSWJY0NwlUzNpuSZPN8kvlWhmdjzfEMts46VQ
+	 XNmH6ZoRhautkFkuicZowp0YAOCF6mbBhlDe1chGmsSBw7D/dI34Db3PpgV9B72/5Gixy
+	 F/i5FasevjmsfYYawk/UYlq4uSbfAkbfm/TTjyLrBhdFpVhkCI8J4WF0mmdtQls9Kmrj7
+	 oAXUzaJJlQeT0waohuxHfCBjfZ8/mmqM9nDEPK10otG5aUAVPkFU+I3uJfYZ5pus4Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916101;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jJ6IJBXH5xVJAJpKtXMiXS0qcU57K/SvKyljiCxhCmI=;
-	b=zqnBQjO7Y79gkiUISOjLTOVmrAh75Y9BO6aJBGNXxvHQjavwkoppnGc3cN7/RyOAV8xu
-	 U8t7f0AKsTK/X7uV7LFAmmZtUMiZWaGYdf1RzMOnGFqODfdt0/RHr5QaX4y9lvcL+QJYY
-	 nP/1f/GIREjw5qhSV2+KtMsR8wN/zD0AtBBqHqvDZcwOnIh+AmvIe9cVpl0QVaRQHnkSr
-	 tcjoszmU6PH0QiXFCzBKw3qLDfPmAYFm85wbHDLb88aL7WUPfNg717Am4Qvj9Fj8XZsLY
-	 hjAYR8jOthRDdqRFcli+L9PlboJVXwAz1MJpcwmbMinIy+eeKOsAtz64R9eaFk551kg==
+	bh=qDBMFJVS/EtV2WUMiERjxJENzbDRPd7nUw01OCsufLc=;
+	b=Rax1tOxOcc5i3zyNuALz1CNaBzR6EbMXndlVf0AxMvz9O1W7wYIMk7HkJdVNJM0jcfXP
+	 0LOn/7zCnERg9ULxrkEueU/bGgRvIqBxy0+y65yG7NrcW7afV9UDDTI3zWXLKpc/4Q+U2
+	 tvQr92KFbVbaLj0x669onDf9aFXwC/sDcWXxQgFwMByNZx0NmmNbEAu1zGngMKxfeodw0
+	 AE6b9HKaiKjgBEamQucqPkm4rbJKycAQTdp0WHKKNYePUBC5r1MCp97W9UolKEPnLG9cD
+	 tQYgLldabNxbX8dJClGKpgsOrvJNsT6eF5FP/pe3sd+gVuyItxT/bXlIQfzFeJUXEOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g/YyoTts";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dd9qusOP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D72606A32D;
-	Thu, 10 Dec 2026 15:21:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F74606A31D;
+	Thu, 10 Dec 2026 15:21:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g/YyoTts
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DF991F0092B;
-	Thu, 10 Dec 2026 15:21:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dd9qusOP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1232D1F00A10;
+	Thu, 10 Dec 2026 15:21:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916098;
-	bh=jJ6IJBXH5xVJAJpKtXMiXS0qcU57K/SvKyljiCxhCmI=;
+	s=korg; t=1796916101;
+	bh=qDBMFJVS/EtV2WUMiERjxJENzbDRPd7nUw01OCsufLc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g/YyoTts3jOcdBgvbSRc67ojWsnwREqf2LS7Y5TsgMQ+ybq8/W4vbpvZCkNogBSQi
-	 i10XlCBp+6qXpoqBtKtOHdpNrHMqNi/GtB/d5JQZeEG9M1XrfIoIljX+3UJH6agD1b
-	 SJkZ1Im+YTqk4cfI/3eHo3zLhuVipYBTmwQ0EhSE=
+	b=dd9qusOP1A4heq6vJCvrJSLKMDuBxzzsa15WY+uzXzMowNVYz1lPZD6wrvoYUUY2Y
+	 b8BXarSKS+QsukwMucyQ8wLRWRfWW/Saydv9FNS7gUfnTrMzi+aJHS6ypY0QU1L80j
+	 7Gea1w16b7TOHgUkMk0it8AaNpWclIIw/O2CUJ0g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 259/502] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-Date: Thu, 10 Dec 2026 14:36:47 +0100
-Message-ID: <20261210134030.070692805@linuxfoundation.org>
+Subject: [PATCH 6.6 260/502] Bluetooth: hci_sync: Copy the LE accept list under hdev->lock
+Date: Thu, 10 Dec 2026 14:36:48 +0100
+Message-ID: <20261210134030.097865699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,138 +68,237 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 5d005ded2cb14531c4d4ab5d02383407c75dbee6 ]
+[ Upstream commit 674006912777747170ad70d7727804ad4f2d047f ]
 
-Once encryption is enabled on an ACL link, the encryption key size is
-read from the controller, using hdev->min_enc_key_size in the meantime.
-Data received before the reply is processed with that key size, so a
-peer starting SMP over BR/EDR right after encryption, which it may do,
-gets its Pairing Request rejected with "Encryption Key Size" whenever
-the pending security level is FIPS, as that requires a 16 octet key:
+The LE accept-list mirror consists of bdaddr_list entries that are
+added, removed and freed under hdev->lock. The ordinary branch of
+hci_update_accept_list_sync() traverses this list without that lock.
+The request worker's req_lock does not serialize raw HCI completions,
+and the RCU sections protect connection and pending-action lookups,
+not the accept-list nodes.
 
-  > HCI Event: Encryption Change (0x08) plen 4
-  > ACL Data RX: Handle 1 flags 0x02 dlen 11
-        BR/EDR SMP: Pairing Request (0x01) len 6
-  @ MGMT Event: Authentication Failed (0x0011) plen 8
-        Status: Authentication Failed (0x05)
-  < HCI Command: Read Encryption Key Size (0x05|0x0008) plen 2
-  > HCI Event: Command Complete (0x0e) plen 7
-        Key size: 16
-  < ACL Data TX: Handle 1 flags 0x00 dlen 6
-        BR/EDR SMP: Pairing Failed (0x05) len 1
-        Reason: Encryption key size (0x06)
+Changing connectability can reach this iterator through
+set_connectable_sync(), hci_update_connectable_sync(),
+hci_update_passive_scan_sync() and hci_passive_scan_sync(). With a
+populated mirror, a privileged raw HCI sender can issue
+HCI_OP_LE_CLEAR_ACCEPT_LIST while request work is reconciling it:
 
-Mark the connection with HCI_CONN_ENC_KEY_SIZE_PEND while the key size
-is read and hold incoming L2CAP data back in pending_rx meanwhile,
-processing it once the reply is handled.
+  Request work                    HCI event work
+  select b and successor t
+                                  hci_cc_le_clear_accept_list()
+                                    hci_dev_lock(hdev)
+                                    hci_bdaddr_list_clear()
+                                      unlink nodes and kfree(b)
+                                    hci_dev_unlock(hdev)
+  read b->bdaddr_type
 
-Found with mgmt-tester "Pairing Acceptor - SMP over BR/EDR 2" under User
-Mode Linux time travel, where the emulated peer always replies before
-the key size is read.
+The clear completion can therefore free the selected node before its
+field read, or the saved successor before the iterator advances.
+KASAN reported a one-byte read of bdaddr_type from the freed node.
 
-Fixes: e3f6a257a73d ("Bluetooth: Use actual encryption key size for SMP over BR/EDR")
-Assisted-by: OpenCode:claude-opus-5.5
+Copy each entry's address and type under hdev->lock and reconcile the
+private array instead. Release the mutex before issuing synchronous
+commands, since their completion handlers also acquire it. Free the
+copy after iteration and use the existing error path to disable
+accept-list filtering if allocation fails.
+
+This change has not been runtime-tested.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in hci_passive_scan_sync+0x1cc4/0x1f80
+    Read of size 1 at addr ffff888105ee6c56 by task kworker/u17:1/499
+
+    Workqueue: hci0 hci_cmd_sync_work
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     kasan_report+0xe0/0x110
+     ? hci_passive_scan_sync+0x1cc4/0x1f80
+     hci_passive_scan_sync+0x1cc4/0x1f80
+     ? pmbd_gate_site_armed+0x31/0x1c0
+     ? __pfx_hci_passive_scan_sync+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_probe_hit_cookie+0x10/0x1c0
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     ? hci_update_passive_scan_sync+0x43f/0x9e0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_release+0xc8/0x280
+     hci_update_passive_scan_sync+0x473/0x9e0
+     hci_update_connectable_sync+0x13c/0x250
+     set_connectable_sync+0x39/0xb0
+     hci_cmd_sync_work+0x1b3/0x450
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     process_one_work+0x908/0x19c0
+     ? __pfx_process_one_work+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     worker_thread+0x65c/0xe40
+     ? __pfx_worker_thread+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 511:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     hci_bdaddr_list_add+0x179/0x390
+     hci_cc_le_add_to_accept_list+0x189/0x2d0
+     hci_cmd_complete_evt+0x373/0xab0
+     hci_event_packet+0x4e8/0xc70
+     hci_rx_work+0x367/0xf00
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    Freed by task 511:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kfree+0x307/0x580
+     hci_bdaddr_list_clear+0x134/0x230
+     hci_cc_le_clear_accept_list+0x80/0x1f0
+     hci_cmd_complete_evt+0x373/0xab0
+     hci_event_packet+0x4e8/0xc70
+     hci_rx_work+0x367/0xf00
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff888105ee6c40
+                                                                which
+                                belongs to the cache kmalloc-32 of size 32
+    The buggy address is located 22 bytes inside of
+                                                                freed
+                                32-byte region [ffff888105ee6c40,
+                                ffff888105ee6c60)
+
+    The buggy address belongs to the physical page:
+        page: refcount:0 mapcount:0 mapping:0000000000000000
+    index:0xffff888105ee69c0 pfn:0x105ee6
+    flags: 0x200000000000200(workingset|node=0|zone=2)
+    page_type: f5(slab)
+        raw: 0200000000000200 ffff888100042780 ffffea0004187150
+    ffffea00042534d0
+        raw: ffff888105ee69c0 000000000040003f 00000000f5000000
+    0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff888105ee6b00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+     ffff888105ee6b80: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+    >ffff888105ee6c00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+                                                     ^
+     ffff888105ee6c80: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+     ffff888105ee6d00: fa fb fb fb fc fc fc fc fa fb fb fb fc fc fc fc
+    ==================================================================
+
+Fixes: e8907f76544f ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 3")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Passed the address of the unsigned long flags field to all five bit operations on HCI_CONN_ENC_KEY_SIZE_PEND, which occupies bit 31. ]
+[ sashal: Inlined le_accept_list_copy() in hci_update_accept_list_sync() using kvcalloc() in place of kvzalloc_objs(), while keeping RCU locking inside the lookup helpers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci_core.h |  1 +
- net/bluetooth/hci_event.c        | 12 +++++++++++-
- net/bluetooth/l2cap_core.c       | 16 ++++++++++++++--
- 3 files changed, 26 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_sync.c | 40 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 30 insertions(+), 10 deletions(-)
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 18155e5219edf..8921d3beb5a88 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -969,6 +969,7 @@ enum {
- 	HCI_CONN_BIG_SYNC_FAILED,
- 	HCI_CONN_PA_SYNC,
- 	HCI_CONN_PA_SYNC_FAILED,
-+	HCI_CONN_ENC_KEY_SIZE_PEND,
- };
- 
- static inline bool hci_conn_ssp_enabled(struct hci_conn *conn)
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 6bfd795e2baf9..697655d15f7e0 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -737,6 +737,8 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
- 		goto done;
- 	}
- 
-+	clear_bit(HCI_CONN_ENC_KEY_SIZE_PEND, &conn->flags);
-+
- 	/* While unexpected, the read_enc_key_size command may fail. The most
- 	 * secure approach is to then assume the key size is 0 to force a
- 	 * disconnection.
-@@ -3083,6 +3085,7 @@ static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 8c335d7a05cce..70520f79588dc 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -2952,7 +2952,7 @@ static struct conn_params *conn_params_copy(struct list_head *list, size_t *n)
+ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
  {
- 	struct hci_cp_read_enc_key_size cp;
- 	u8 *key_enc_size = hci_conn_key_enc_size(conn);
-+	int err;
- 
- 	if (!read_key_size_capable(hdev)) {
- 		conn->enc_key_size = HCI_LINK_KEY_SIZE;
-@@ -3104,7 +3107,14 @@ static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
- 	else
- 		conn->enc_key_size = hdev->min_enc_key_size;
- 
--	return hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+	/* L2CAP holds incoming data back until the key size is known */
-+	set_bit(HCI_CONN_ENC_KEY_SIZE_PEND, &conn->flags);
+ 	struct conn_params *params;
+-	struct bdaddr_list *b, *t;
++	struct bdaddr_list *entry;
+ 	u8 num_entries = 0;
+ 	bool pend_conn, pend_report;
+ 	u8 filter_policy;
+@@ -2986,30 +2986,50 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	 * report. If not present in either list, then remove it from
+ 	 * the controller.
+ 	 */
+-	list_for_each_entry_safe(b, t, &hdev->le_accept_list, list) {
+-		if (hci_conn_hash_lookup_le(hdev, &b->bdaddr, b->bdaddr_type))
++	hci_dev_lock(hdev);
++	n = list_count_nodes(&hdev->le_accept_list);
++	params = kvcalloc(n, sizeof(*params), GFP_KERNEL);
++	if (!params) {
++		hci_dev_unlock(hdev);
++		err = -ENOMEM;
++		goto done;
++	}
 +
-+	err = hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+	if (err)
-+		clear_bit(HCI_CONN_ENC_KEY_SIZE_PEND, &conn->flags);
++	i = 0;
++	list_for_each_entry(entry, &hdev->le_accept_list, list) {
++		bacpy(&params[i].addr, &entry->bdaddr);
++		params[i].addr_type = entry->bdaddr_type;
++		i++;
++	}
++	hci_dev_unlock(hdev);
 +
-+	return err;
- }
++	for (i = 0; i < n; i++) {
++		if (hci_conn_hash_lookup_le(hdev, &params[i].addr,
++					    params[i].addr_type))
+ 			continue;
  
- static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index e8159a5275ac7..e118910ea48aa 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -7117,7 +7117,11 @@ static void l2cap_recv_frame(struct l2cap_conn *conn, struct sk_buff *skb)
- 	u16 cid, len;
- 	__le16 psm;
+ 		/* Pointers not dereferenced, no locks needed */
+ 		pend_conn = hci_pend_le_action_lookup(&hdev->pend_le_conns,
+-						      &b->bdaddr,
+-						      b->bdaddr_type);
+-		pend_report = hci_pend_le_action_lookup(&hdev->pend_le_reports,
+-							&b->bdaddr,
+-							b->bdaddr_type);
++						      &params[i].addr,
++						      params[i].addr_type);
++		pend_report = hci_pend_le_action_lookup(
++			&hdev->pend_le_reports, &params[i].addr,
++			params[i].addr_type);
  
--	if (hcon->state != BT_CONNECTED) {
-+	/* Also hold data back while the encryption key size is read, as
-+	 * the security of the link, e.g. for SMP over BR/EDR, depends on it.
-+	 */
-+	if (hcon->state != BT_CONNECTED ||
-+	    test_bit(HCI_CONN_ENC_KEY_SIZE_PEND, &hcon->flags)) {
- 		BT_DBG("queueing pending rx skb");
- 		skb_queue_tail(&conn->pending_rx, skb);
- 		return;
-@@ -7180,7 +7184,11 @@ static void process_pending_rx(struct work_struct *work)
+ 		/* If the device is not likely to connect or report,
+ 		 * remove it from the acceptlist.
+ 		 */
+ 		if (!pend_conn && !pend_report) {
+-			hci_le_del_accept_list_sync(hdev, &b->bdaddr,
+-						    b->bdaddr_type);
++			hci_le_del_accept_list_sync(hdev, &params[i].addr,
++						    params[i].addr_type);
+ 			continue;
+ 		}
  
- 	mutex_lock(&conn->lock);
- 
--	while ((skb = skb_dequeue(&conn->pending_rx)))
-+	/* l2cap_recv_frame() would queue it all again while the encryption
-+	 * key size is read, l2cap_security_cfm() schedules this once known.
-+	 */
-+	while (!test_bit(HCI_CONN_ENC_KEY_SIZE_PEND, &conn->hcon->flags) &&
-+	       (skb = skb_dequeue(&conn->pending_rx)))
- 		l2cap_recv_frame(conn, skb);
- 
- 	mutex_unlock(&conn->lock);
-@@ -7763,6 +7771,10 @@ static void l2cap_security_cfm(struct hci_conn *hcon, u8 status, u8 encrypt)
+ 		num_entries++;
  	}
  
- 	mutex_unlock(&conn->lock);
++	kvfree(params);
 +
-+	/* Process data held back while the encryption key size was read */
-+	if (!skb_queue_empty(&conn->pending_rx))
-+		queue_work(hcon->hdev->workqueue, &conn->pending_rx_work);
- }
- 
- /* Append fragment into frame respecting the maximum len of rx_skb */
+ 	/* Since all no longer valid accept list entries have been
+ 	 * removed, walk through the list of pending connections
+ 	 * and ensure that any new device gets programmed into
 -- 
 2.53.0
 
