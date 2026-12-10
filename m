@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914677;
-	b=0QvTYmgMWzWVcpf0LAixTTQvKOUYrRaJbaTZ4kF6YGIcrXTDgPfXqrLvQ+yn62ml6UKG
-	 jOIANndgs0AnqNDNc+ZSRTpwJ9/9QBwJgcR6o7cRiwhCpzrSkVGNfdTZYkhXACi6e5/bX
-	 55aYOZUWighCgEzo8WQuhPAOXBFs1NEpGqcO+59OhYjvZb6On9rrTBOm+eAgylXevlyzd
-	 Srep6TZSvCWQdFfN3G71gujvSDURtATA1AxaG7TUlNKezo9qb/IWa+PD2KJBpHYwXh690
-	 R/Wavs5q5N5y5/14uLZ7eTc8p2WgZvlV4b9YLPIAclQyemAtgghY74Nv3sY+BU68/dw==
+	t=1796914680;
+	b=m7FHNqieFDhdoxgucM9A2lImmPr+L10zY9+c1r3CEFco7/SxGdDILpy5EHILWg9FZIvC
+	 /ObvLHseanvtP6bWpouuv4Vp7ePtlXyVLwlpMbBHzW0ZMLOaU7CPQWiTQNvUFxgasaX7E
+	 LCDRW0t+YEC/XcOAdRg4YCOzMKyXgFBc2kWHmix70IzEVFRVLPKcPcj3E8BDMEicxaH/C
+	 OjuYfik9S/dwhjQx4bRbsCRovXo638FK5XnzZdh7WmMOiRJ56yqywIzDorA0UacJ+1hpK
+	 YukY0No63uuoJFWJh4/fWa4nGo6PFmwv8KXDs82wSqNuvfyna3rwY/stsFrsntpXRyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914677;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914680;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rhJnSQ/YENlnZMSSGfFr2H2q4zMbS/1op7+ZmCwyGhc=;
-	b=BnY4OkVTG+Su1VJTx8jNPR3Vlkr1Lo8pKapgUGW/RpBG5WP0v2CzI7IkuPBj74cWhhWe
-	 v2k6FDecf57PN60Un4vbZI64vfr+UPCfmvmB60B5KOMbuBvWM6w6mdRJSDVqp1bYf8LKC
-	 YuiyN85L7WnyGYOtlgRWUp9bXdKNhYeF4rfdrSeFm+JWaSvG4DuccGHZS5WhBfj99hTJN
-	 sToshdr4a/lfZdWlmAo2fYd75LjfSWBNopVF62au7hcxDrg+hWfjbtgEtaoi1TltsGMMZ
-	 zcYGqkChHKmmAaS9a3DqlgwyP/0dFe6Movq++7JK1tyXTbEKyXjutSQ97C5GkoWCKFA==
+	bh=K82yNOec/ecAeiFRKy7xwretGiyyLw07zEWYMaEsEx4=;
+	b=a7/Q8ED9oP3QZ7xeJHkWxkhChbLabQv66yf/IfMRGE5fz/X5SCF/9aIiX64djoIbPTC/
+	 7/9o5OI4iFCPl9foPzPj2Bsr6Fsq9EdnDeJ3qTeXHuTz+6KUtSXY2pZfJdSrH0INRdSm1
+	 yKOkQ91kJR3XRf4aLs0uEIa9B5U0tiQXeoghdQUzWuExU94MEVpGzZa8lGADR44VpWjJs
+	 qyOi1v13DqEYZazyu0mYm0dMD07aQjoAFxsT3e/wZRuoJ4pp3sAosbTVQKO2IFrFpoBKG
+	 ofd6S2oW/tbHUK99jCIvDQH7X/dhW3pG4QOF6lpqNeZz1xZlqi1HGy8GrXtJdfHY8Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nllzXOCV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S+yF9zUn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92FD5606A325;
-	Thu, 10 Dec 2026 14:57:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51051606A31D;
+	Thu, 10 Dec 2026 14:58:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nllzXOCV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4E091F0092B;
-	Thu, 10 Dec 2026 14:57:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S+yF9zUn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83DA1F00A04;
+	Thu, 10 Dec 2026 14:57:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914677;
-	bh=rhJnSQ/YENlnZMSSGfFr2H2q4zMbS/1op7+ZmCwyGhc=;
+	s=korg; t=1796914680;
+	bh=K82yNOec/ecAeiFRKy7xwretGiyyLw07zEWYMaEsEx4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nllzXOCVCzHhw+ZCraJwKjjeYg1zVVSa8eOeNEbPR/PNTzyQEoniTxi1QgYXeITjb
-	 9kN6z9IdRMVkBROM1Jg6LdLVqzuKwFz3TRcncJd0Djfuxu3nAndiHLZSjBeji/6eCV
-	 aH3ufug015MAC8rXz9LnIcC/w6HWa7grWQf6jJXQ=
+	b=S+yF9zUnaee1liCnvY8ULS+wX1YM8t7yv9+5036rgfE+Lkr2GUHzZsb6K7OrGFgKP
+	 ouxkTk2YSTTEDHJtdYOZj3q+BRN5looRdTdv97YioMbwDKRDdB1gI2MC8Qvi1oLzl9
+	 H96JSly64Fk35ui0Rm1aqQevn2CZlakbGVK1OMOM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Jude Gyimah <jude.gyimah87@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 305/592] gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
-Date: Thu, 10 Dec 2026 14:36:16 +0100
-Message-ID: <20261210134040.160020080@linuxfoundation.org>
+Subject: [PATCH 6.12 347/592] ASoC: rockchip_i2s: select REGMAP_MMIO
+Date: Thu, 10 Dec 2026 14:36:58 +0100
+Message-ID: <20261210134041.181853545@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,99 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Jude Gyimah <jude.gyimah87@gmail.com>
 
-[ Upstream commit f4379936003e4a233ed8d7b8ab299630bae85fec ]
+[ Upstream commit 1c57404bf9bad3e05d5686d91c208bf4e2b733d8 ]
 
-Probe errors and manual unbind can leave the legacy IRQ domain pointing
-to the old GPIO controller.
+rockchip_i2s calls __devm_regmap_init_mmio_clk, which
+drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
 
-Avoid leaving the IRQ domain behind on probe errors by creating it after
-the last fallible GPIO setup step. Defer GPIO-to-IRQ lookups until then
-and keep the built-in system GPIO controller bound once its IRQ and
-syscore users are active.
+  rockchip_i2s.c:(.text+0x418): undefined reference to
+    `__devm_regmap_init_mmio_clk'
 
-Fixes: 7a4d5079baf2 ("gpio: pxa: parse gpio from DTS file")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261129094739.1691742-1-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+The driver can be built into vmlinux while REGMAP_MMIO is a module, in
+which case the symbol is not there at link time.
+
+Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
+only ever enabled by a select, so a depends on would leave
+SND_SOC_ROCKCHIP_I2S unselectable.
+
+Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_I2S=y and
+CONFIG_REGMAP_MMIO=m.
+
+Found with kreach, a static check that compares what Kconfig allows
+against the symbols the compiled objects actually reference.
+
+Fixes: 4495c89fcf26 ("ASoC: add driver for Rockchip RK3xxx I2S controller")
+Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
+Link: https://patch.msgid.link/20261103132537.3717496-2-jude.gyimah87@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-pxa.c | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ sound/soc/rockchip/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-pxa.c b/drivers/gpio/gpio-pxa.c
-index b8cafa7ca2ceb..0d96097a464cf 100644
---- a/drivers/gpio/gpio-pxa.c
-+++ b/drivers/gpio/gpio-pxa.c
-@@ -248,8 +248,15 @@ static bool pxa_gpio_has_pinctrl(void)
- static int pxa_gpio_to_irq(struct gpio_chip *chip, unsigned offset)
- {
- 	struct pxa_gpio_chip *pchip = chip_to_pxachip(chip);
-+	struct irq_domain *domain;
+diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
+index fb4545e68169f..1eb7252f547ce 100644
+--- a/sound/soc/rockchip/Kconfig
++++ b/sound/soc/rockchip/Kconfig
+@@ -5,6 +5,7 @@ menu "Rockchip"
  
--	return irq_find_mapping(pchip->irqdomain, offset);
-+	/* The GPIO chip is visible before the legacy domain is initialized. */
-+	domain = smp_load_acquire(&pchip->irqdomain);
-+
-+	if (!domain)
-+		return -EPROBE_DEFER;
-+
-+	return irq_find_mapping(domain, offset);
- }
- 
- static int pxa_gpio_direction_input(struct gpio_chip *chip, unsigned offset)
-@@ -369,7 +376,7 @@ static int pxa_init_gpio_chip(struct pxa_gpio_chip *pchip, int ngpio, void __iom
- 		bank->regbase = regbase + BANK_OFF(i);
- 	}
- 
--	return gpiochip_add_data(&pchip->chip, pchip);
-+	return devm_gpiochip_add_data(pchip->dev, &pchip->chip, pchip);
- }
- 
- /* Update only those GRERx and GFERx edge detection register bits if those
-@@ -611,6 +618,7 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	struct pxa_gpio_bank *c;
- 	struct clk *clk;
- 	struct pxa_gpio_platform_data *info;
-+	struct irq_domain *domain;
- 	void __iomem *gpio_reg_base;
- 	int gpio, ret;
- 	int irq0 = 0, irq1 = 0, irq_mux;
-@@ -636,11 +644,6 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (!pxa_last_gpio)
- 		return -EINVAL;
- 
--	pchip->irqdomain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
--						    irq_base, 0, &pxa_irq_domain_ops, pchip);
--	if (!pchip->irqdomain)
--		return -ENOMEM;
--
- 	irq0 = platform_get_irq_byname_optional(pdev, "gpio0");
- 	irq1 = platform_get_irq_byname_optional(pdev, "gpio1");
- 	irq_mux = platform_get_irq_byname(pdev, "gpio_mux");
-@@ -667,6 +670,13 @@ static int pxa_gpio_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	domain = irq_domain_create_legacy(dev_fwnode(&pdev->dev), pxa_last_gpio + 1,
-+					  irq_base, 0, &pxa_irq_domain_ops, pchip);
-+	if (!domain)
-+		return -ENOMEM;
-+	/* Publish the fully initialized domain to concurrent GPIO-to-IRQ lookups. */
-+	smp_store_release(&pchip->irqdomain, domain);
-+
- 	/* clear all GPIO edge detects */
- 	for_each_gpio_bank(gpio, c, pchip) {
- 		writel_relaxed(0, c->regbase + GFER_OFFSET);
-@@ -721,6 +731,7 @@ static struct platform_driver pxa_gpio_driver = {
- 	.probe		= pxa_gpio_probe,
- 	.driver		= {
- 		.name	= "pxa-gpio",
-+		.suppress_bind_attrs = true,
- 		.of_match_table = of_match_ptr(pxa_gpio_dt_ids),
- 	},
- 	.id_table	= gpio_id_table,
+ config SND_SOC_ROCKCHIP_I2S
+ 	tristate "Rockchip I2S Device Driver"
++	select REGMAP_MMIO
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	help
+ 	  Say Y or M if you want to add support for I2S driver for
 -- 
 2.53.0
 
