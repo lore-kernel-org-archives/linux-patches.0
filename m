@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914731;
-	b=jPz6hD2gFW67zgQkUetL1E4yLaCT/MWdmulUy/nuz4AlAkKODDaBKo/E9+Agoqgonz0W
-	 yI4WSIEH/eCyFul0IBD+XTbB7uN0n8vJMDZ2l+wTkzLsxKMihns/SdFoQ/4GmtGO617nw
-	 xb2pHx8DN3+4vi9xpDyv94Gu6N+rVaEm2oKlTCC6upkTW/ZlWk4lkVuAYEcrq8LIF62qJ
-	 7FNTveD+DioAtptWrDe/eh6aXZDm8ZpDdoZQwkH+a9ZZgY1DZK8C6SSKNrDL4Rw0VaxDp
-	 JwbyZ0XoSYtMmQJxf2koJJsAo3zUqWZgWXQgOEcNPs/qBmiKg3RgHz0Zsfy5zwb6d6A==
+	t=1796914733;
+	b=OwUBrjQTi/DjPCqkvpH5kgJ4ATCUcbubRuKwEARG1jbyPdlSzUe3rEKEfFzwVvt7SXun
+	 gwmCNIRAxT9xKrdidw1lTIuLLalrvnkrDHym0Z3YxBqveCdmEmLmqxJYOncKxi3dr6HYH
+	 uAcf5zMKgtbWJuYIEe1o3Ofp9owpUHB5+LFYORyYN78KRtVk9dMUjTBawpJTmrwdzokGP
+	 sZh5Pd8YIM8AKBjmzI6U4qCXvyYR7LyGb/jc/mtWWWfxOZ0l8noisocwMx6WVcRClbk9i
+	 CW5U/uE7P4LMhqrHPnrvopNa/x2MVRyiJzC0RW/LRIBHMaro3joFLY/kIPObJ0HaR1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8Arglw5OylqqXr7GAv+MuJcHRyfZ0Oo6nAJ9E1xKu2I=;
-	b=abmmJ7HZZQeMvME8CqXwQ0/4gGVXPC0sc4H1Ku9davyl5FsIn5OwhVgHbGQk3oyNZ+4Z
-	 ld5N7JiBYRum18x3gahpQmvHDzMsAenHctKoZj6blTWaiDdPFyvR8kc3YJCiQlrdW+chM
-	 5GBnNI9Fe9afG8hbXoLHFW7fpkpoAqFKbeU2vi2L6u7z4qCaWs8O8mVlHNIktsSYdg8dl
-	 ZGwQ9GBZ1/6Ffq7+SNpdpWwqqXeWoPEwtPKTyDZset2CQE/0xYp1vKcMitrOsxLZPyppo
-	 2xHaCUkgmXaFitz8IhBR6xqeby9PQ42S5yQLkp9bEXZ//tQX+J700O/c4FQHNaxVZoQ==
+	bh=qSrknDNTUIXd5F++F40okYMfRi0hNNRemznvYLWKgAU=;
+	b=D0s2A3mxp051GCJq/3uXdWr3UdYVuvEWZlwoMwYshvMoBUXprWWPL6JszdK1VGQf/qez
+	 S+C7agyHWkPijd8BWtkYSf5St4r0BXgqv3t6cS01H52m/zUjhA5djOPrfZePgiFG6mIhM
+	 JLVpp3gCp5KPBeUS49Bluu+9nXhfJBa1+/rI9MN14zMn5rZgLal7WsCaY+bceXBas1xEg
+	 p2X8cMuqoEGAhhpfKGd+B5f6zzyrIXuNDUmxPOwHNxS5Y6+XV62SKpnTOw9jDB+blDwLW
+	 AooKKAMfRDmhHjLfmEQrHhOA49ahEcm6g1jy0dnQ/Y9HT/vA7NvUL8fLdV33p5qrxeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gScxDf2U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rL0UtNlf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0297160A5BC2;
-	Thu, 10 Dec 2026 14:58:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77F1B60A261B;
+	Thu, 10 Dec 2026 14:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gScxDf2U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11F3F1F00A2C;
-	Thu, 10 Dec 2026 14:58:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rL0UtNlf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD89B1F00A11;
+	Thu, 10 Dec 2026 14:58:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914730;
-	bh=8Arglw5OylqqXr7GAv+MuJcHRyfZ0Oo6nAJ9E1xKu2I=;
+	s=korg; t=1796914733;
+	bh=qSrknDNTUIXd5F++F40okYMfRi0hNNRemznvYLWKgAU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gScxDf2UI7QH5aGj3zQizL2rkZx9c3j4kx4T/momfealRI9qTAkHzV9MR4wqkgxjJ
-	 4COKedQOL70w9FiumJqWS/A81uofPEzuDsbs/EwGPX/Gih9l0enH4I5L2odXOxWKox
-	 HFo5JyPBk4KEqKcqVIEIRP3CTubxqMmr9bCC+nqQ=
+	b=rL0UtNlf2nK+mB3b8XOiMYOcCuiIKBijg4LB2N9eF/4JBNxiUHIMlL5ArgB8rQJsz
+	 6S/cn9XRv4+BjVkRn1rRSJO2E3vAYFUAP4Ug8eEbwJNQA3N2ghwmK2pod+SeU3Kxu2
+	 LwMqRy15CTe8D6UXXU9NkWCVT3Va2bPA3NadUdVc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 372/592] ASoC: qcom: x1e80100: recreate the headset jack on card rebind
-Date: Thu, 10 Dec 2026 14:37:23 +0100
-Message-ID: <20261210134041.775747328@linuxfoundation.org>
+Subject: [PATCH 6.12 373/592] ASoC: amd: ps: guard adata->sdw dereferences with NULL check in IRQ handler
+Date: Thu, 10 Dec 2026 14:37:24 +0100
+Message-ID: <20261210134041.801293085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,65 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+From: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
 
-[ Upstream commit 704251f9dad3cb5f93ef64ff2d547868d42de319 ]
+[ Upstream commit 41e06aaef9c000c1bb52d8a6f73ae66c9bd36d83 ]
 
-The headset jack is only created while jack_setup is false and nothing
-clears it, so after a card rebind it is not created again and the
-codecs keep a pointer to the freed jack.
+The ACP external IRQ handler is registered before sdw_amd_probe() assigns
+adata->sdw, so a stray interrupt in the probe window could reach the
+adata->sdw->pdev[i] dereference with adata->sdw still NULL.
 
-Clear it on link exit, as sc8280xp does.
+The same window exists on the teardown side: after sdw_amd_exit() frees
+the context but before adata->sdw is cleared by the caller.
 
-Fixes: 6b9dc2da6657 ("ASoC: qcom: Add x1e80100 sound machine driver")
-Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261106054333.2748248-3-tyler.baker@oss.qualcomm.com
+Add NULL checks for adata->sdw in acp63_irq_handler() before dereferencing
+->pdev[0] and ->pdev[1], and in handle_acp70_sdw_wake_event() for the same
+reason.  The interrupt-status register write that acknowledges the IRQ is
+kept outside the guard so the hardware bit is always cleared regardless of
+whether the SoundWire context is live.
+
+Fixes: e1cb350610ce ("ASoC: amd: ps: handle SoundWire interrupts in acp pci driver")
+Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+Link: https://patch.msgid.link/20261107175339.3547918-2-Vijendar.Mukunda@amd.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Replaced the unavailable qcom_snd_headset_jack_cleanup() call with its inline loop over codec DAIs. ]
+[ sashal: Omitted the ACP70 wake-event hunk because handle_acp70_sdw_wake_event() is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/qcom/x1e80100.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ sound/soc/amd/ps/pci-ps.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
-index 3645fafcd45a5..712b9071fc720 100644
---- a/sound/soc/qcom/x1e80100.c
-+++ b/sound/soc/qcom/x1e80100.c
-@@ -50,6 +50,26 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
- 	return qcom_snd_wcd_jack_setup(rtd, &data->jack, &data->jack_setup);
- }
+diff --git a/sound/soc/amd/ps/pci-ps.c b/sound/soc/amd/ps/pci-ps.c
+index 8875989d63651..831ea69c1808b 100644
+--- a/sound/soc/amd/ps/pci-ps.c
++++ b/sound/soc/amd/ps/pci-ps.c
+@@ -147,18 +147,22 @@ static irqreturn_t acp63_irq_handler(int irq, void *dev_id)
+ 	ext_intr_stat = readl(adata->acp63_base + ACP_EXTERNAL_INTR_STAT);
+ 	if (ext_intr_stat & ACP_SDW0_STAT) {
+ 		writel(ACP_SDW0_STAT, adata->acp63_base + ACP_EXTERNAL_INTR_STAT);
+-		amd_manager = dev_get_drvdata(&adata->sdw->pdev[0]->dev);
+-		if (amd_manager)
+-			schedule_work(&amd_manager->amd_sdw_irq_thread);
++		if (adata->sdw) {
++			amd_manager = dev_get_drvdata(&adata->sdw->pdev[0]->dev);
++			if (amd_manager)
++				schedule_work(&amd_manager->amd_sdw_irq_thread);
++		}
+ 		irq_flag = 1;
+ 	}
  
-+static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
-+{
-+	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
-+	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
-+	struct snd_soc_dai *codec_dai;
-+	int i;
-+
-+	switch (cpu_dai->id) {
-+	case DISPLAY_PORT_RX_0:
-+	case DISPLAY_PORT_RX_1 ... DISPLAY_PORT_RX_7:
-+		return;
-+	default:
-+		break;
-+	}
-+
-+	for_each_rtd_codec_dais(rtd, i, codec_dai)
-+		snd_soc_component_set_jack(codec_dai->component, NULL, NULL);
-+	data->jack_setup = false;
-+}
-+
- static void x1e80100_snd_shutdown(struct snd_pcm_substream *substream)
- {
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
-@@ -150,6 +170,7 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
- 	for_each_card_prelinks(card, i, link) {
- 		if (link->no_pcm == 1) {
- 			link->init = x1e80100_snd_init;
-+			link->exit = x1e80100_snd_exit;
- 			link->be_hw_params_fixup = x1e80100_be_hw_params_fixup;
- 			link->ops = &x1e80100_be_ops;
- 		}
+ 	ext_intr_stat1 = readl(adata->acp63_base + ACP_EXTERNAL_INTR_STAT1);
+ 	if (ext_intr_stat1 & ACP_SDW1_STAT) {
+ 		writel(ACP_SDW1_STAT, adata->acp63_base + ACP_EXTERNAL_INTR_STAT1);
+-		amd_manager = dev_get_drvdata(&adata->sdw->pdev[1]->dev);
+-		if (amd_manager)
+-			schedule_work(&amd_manager->amd_sdw_irq_thread);
++		if (adata->sdw) {
++			amd_manager = dev_get_drvdata(&adata->sdw->pdev[1]->dev);
++			if (amd_manager)
++				schedule_work(&amd_manager->amd_sdw_irq_thread);
++		}
+ 		irq_flag = 1;
+ 	}
+ 
 -- 
 2.53.0
 
