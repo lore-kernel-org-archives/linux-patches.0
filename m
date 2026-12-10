@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917133;
-	b=J/pfcAY3IeENuJJF7gfHW9Z/zFjfbli15yviXjwtPNyMr0mxJwF78+0hwn9JEnAOpatk
-	 1nhE6TZm+zchfi6gnfqmUoSXKcw6AMGIbF4RMm655tP1rBGfybCKSmCI8fw1x+ul5OtgF
-	 0sGv64n4UkqzPtr2sB8AgGO+5gq0FYqIcms5/DsirEnwJdvAhMaJHBO8UonZjhmrWMviM
-	 BFsL+GCVM3NJez7Oqnn+DV2+YHGlILEDGXoM7UOFzXQAPrF+RHx/h7Aypknvz/SOVi8Bm
-	 vAlivFCGRHKZPUvua8z+X8B2S+YpzuQU9N0PteDvp7Fr6y/XVddvzZ0CzVgbRUhctQA==
+	t=1796917136;
+	b=ccZfPfl4R2Fw2+Cm8oERBTyFu0BUBmmPCyEsxd1XcyHqX4VtUdpIBse4QadhYDH+JXPM
+	 0j4E7wicRYIUk45eik92VbK06CcK7ILWl6U9BJRpNWz/62TP5gePWOZw2ra8LN0Xzn66Y
+	 Vuh80yLR1FRu9enughn0SzoaXx8kitnMwm1k304EmiSe7SSi9QURnFFz7DlmkdY2EHaK/
+	 QPoUGWqZr+L0dR6RPmOnr41//d0Wn43vhUY0o0U19BslxAiwCP4pz2aQet8ItgNJVFhbw
+	 8Fr/whyZwrSJ4BI6wwDgHe3KPVjMf+NSjgIxF+xjgX/uy9ohz7X+nvwVCRzMG5aWGdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917133;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jWqxhrh09Aub/hdvaU0VsFRo9y0+DtB4OJyFPOP6X10=;
-	b=xz4xSG3TMJ0HdvjJnnuBW/VGlk15F3p8K9s63WObjPHQHKUQAxHXsrOa1RARHkXNeKxw
-	 aDkxouYPM8ZtJ1pztPtfyBt4HdPhNiwNElUPOxyNV5XFnv+JwUdOwTJRrE0y6HV2i+MZ9
-	 Q9LQWQgJxPNqnuHYTaqQXJ4UfKxv+mUW9dvLjW8wTGuGoXhwdDdbpgEaKHReWzcHQE5Q3
-	 y1aMyfbf2rIPlIM6IHMs3sY2rgHIiAiWali9CBXQGoNazxrO3aRGWQjU86H7WoF8aYC3N
-	 CfyY5Xnbz242uBueGiuPdCicInJnqAW4wZzhzeFlCrRTaijHPLtcvT+FBEd5clkr2Mg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YA19bIpn35d2HeBTBQbbqRIhx7v//EVcgOWW8/170Yo=;
+	b=vLQ74l1+WI3g2n8fOD/WKGBUXr3UI0SDJlTqNHdj9cqcWCrv6f5TA3FsgTCfTpQ8ueRX
+	 +nmUH3Vvrs5XMZSb0YTfl3OepVTm5mJVzwAdqIMSgaioPV3ivsaCvKlGr4HaG8rXcBzkY
+	 Ys/+4ndKeEHzj5Iqsz4JwH1gPhuT+Ls/HmyI+JUkzKCIfYWO1J/gp6Z2D5BfK/itvOQ0b
+	 uSqYqzQRdpeakbdvM3oXhnN2X6GgWvmJg29Kvi+O7ycCo+vs4GzLvhA4ZPvuXcFAaGCvp
+	 weeUo68a3nZhb6MdZMqktOp8OwVY45WbJjvf9DysIxpM7HEqOIJyhGwqmtHTVF6RwSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ln045tLj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WglZJOOb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6650606A6AB;
-	Thu, 10 Dec 2026 15:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902C0606A687;
+	Thu, 10 Dec 2026 15:38:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ln045tLj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097EA1F00A17;
-	Thu, 10 Dec 2026 15:38:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WglZJOOb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBF3E1F00A24;
+	Thu, 10 Dec 2026 15:38:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917133;
-	bh=jWqxhrh09Aub/hdvaU0VsFRo9y0+DtB4OJyFPOP6X10=;
+	s=korg; t=1796917136;
+	bh=YA19bIpn35d2HeBTBQbbqRIhx7v//EVcgOWW8/170Yo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ln045tLjSh2V+V27+cxiuZWps3t86bJdfbvp8qBOwaN9mqzmPtyIEB5as46m64NIs
-	 Dnq9JoEGW1g2S8/cCtqaNFRRYUfQlIVKYBH1cBSvvEM7qBD7TwIvPab0Z2m5AaVazJ
-	 zTXXyObJr+qbQmTLWtn5LSZW4JewB0l7YRYIhpJY=
+	b=WglZJOObumHtlt6MZ4gVydXyyG1pSILfk25tszRNohJCv2ixMUXNlAvndgmZVNc3G
+	 N9XgN7KjUgxDgwtERId3V568f6ju5tWTgGe6lhiPjiMs8sfUYMqLKv3N/F9UkEHNiW
+	 bcltEILgAgf8hVyLFUzcIAt6hMKU4e7MVGGBciAA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Gu Bin <gubin@cmss.chinamobile.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 122/443] xfrm: replay: Fix late packet handling with ESN crypto offload
-Date: Thu, 10 Dec 2026 14:35:25 +0100
-Message-ID: <20261210134023.271746924@linuxfoundation.org>
+Subject: [PATCH 6.1 123/443] tools/virtio/virtio-trace: fix swapped read/write label in path error
+Date: Thu, 10 Dec 2026 14:35:26 +0100
+Message-ID: <20261210134023.297314732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,85 +63,49 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Gu Bin <gubin@cmss.chinamobile.com>
 
-[ Upstream commit 923cfbb140b613ce102b1a62c63a42403a749c35 ]
+[ Upstream commit 2d1f56e5868d5d7c9cb804fa54eef4b580024599 ]
 
-xfrm_replay_seqhi() guesses seq_hi for a given ingress seq per RFC 4303
-section A2.2. Packets with seq < bottom are interpreted as being ahead
-and the function returns the next seq_hi. xfrm_replay_check_esn() redoes
-the same computation and defers to the ICV check.
+make_path() builds the path whose direction is given by
+this_is_write_path, but the pr_err() labels it with the opposite
+direction: "read" when building the write path and "write" when
+building the read path, pointing the user at the wrong side when
+path generation fails. This is a cosmetic fix: only the error
+message text is wrong, the path construction logic is unaffected.
 
-On SW crypto, such packets then fail the ICV check and are dropped,
-unless they're actual packets ~2^32 in the future (very unlikely).
+Swap the literals so the message matches the attempted path.
 
-But on crypto offload, the ICV check already happened in HW and isn't
-repeated. xfrm_replay_advance_esn() then increments replay_esn->seq_hi.
-
-The problem becomes visible when the HW state is renewed (e.g. bond
-failover or mlx5 mid-sequence ESN state update). The newly offloaded SA
-carries the wrong seq_hi and completely breaks ingress since all future
-packets fail ICV.
-
-This was verified on b2b ConnectX NICs, with an 'iperf3 -P 2' test over
-a pair of SAs over a bond device in active-backup mode.
-After ~10s of traffic at ~10 Gbps, replay_esn->seq_hi was ~2.5M due to
-the two streams sharing the ESN state.
-Forcing a bond failover on both sides breaks traffic permanently.
-
-Fix this by dropping packets up to 2^31 before the replay window for
-crypto offload, since the SW seq_hi guess cannot be validated. Packets
-up to 2^31 ahead are accepted as new, same as old code. A burst loss of
-more than 2^31 packets now stalls the SA (previously up to 2^32-wsize).
-
-SW crypto is unaffected.
-
-Fixes: 50bd870a9e5c ("xfrm: Add ESN support for IPSec HW offload")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Fixes: 108fc82596e3 ("tools: Add guest trace agent as a user tool")
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261104081903.1834-1-gubin@cmss.chinamobile.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_replay.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ tools/virtio/virtio-trace/trace-agent.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
-index ad54fe0b89ada..b28c6dad625b5 100644
---- a/net/xfrm/xfrm_replay.c
-+++ b/net/xfrm/xfrm_replay.c
-@@ -451,6 +451,7 @@ static int xfrm_replay_overflow_esn(struct xfrm_state *x, struct sk_buff *skb)
- static int xfrm_replay_check_esn(struct xfrm_state *x,
- 				 struct sk_buff *skb, __be32 net_seq)
- {
-+	struct xfrm_offload *xo = xfrm_offload(skb);
- 	unsigned int bitnr, nr;
- 	u32 diff;
- 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
-@@ -469,7 +470,18 @@ static int xfrm_replay_check_esn(struct xfrm_state *x,
+diff --git a/tools/virtio/virtio-trace/trace-agent.c b/tools/virtio/virtio-trace/trace-agent.c
+index cdfe77c2b4c8f..9c1cc56f509a7 100644
+--- a/tools/virtio/virtio-trace/trace-agent.c
++++ b/tools/virtio/virtio-trace/trace-agent.c
+@@ -126,7 +126,7 @@ static const char *make_path(int cpu_num, bool this_is_write_path)
  
- 	diff = top - seq;
+ 	if (ret <= 0) {
+ 		pr_err("Failed to generate %s path(CPU#%d):%d\n",
+-			this_is_write_path ? "read" : "write", cpu_num, ret);
++			this_is_write_path ? "write" : "read", cpu_num, ret);
+ 		goto error;
+ 	}
  
--	if (likely(top >= wsize - 1)) {
-+	if (xo && (xo->flags & CRYPTO_DONE)) {
-+		/* The ICV was already verified by HW with its own seq_hi,
-+		 * so the seq_hi guessed by xfrm_replay_seqhi() can't
-+		 * be validated in SW.
-+		 *
-+		 * Treat seq up to 2^31 ahead of top as new, everything else as
-+		 * behind: in-window ones go through the bitmap, the rest get
-+		 * dropped.
-+		 */
-+		if (likely(diff >= BIT(31)))
-+			return 0;
-+	} else if (likely(top >= wsize - 1)) {
- 		/* A. same subspace */
- 		if (likely(seq > top) || seq < bottom)
- 			return 0;
 -- 
 2.53.0
 
