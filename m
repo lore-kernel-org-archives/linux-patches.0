@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914828;
-	b=ZNKjNan+akHeNtCfM2BKthzu0UMCLubXDn3yUO9xHcZDMFHmPyqDKcFpNnDpYGfp6zFB
-	 QTyPm4RAE97XfdTFzNgz80nkH0/+exhcoa06AdUGTLLwkU9M8/gjYHFX3izzBxnAVh9kh
-	 tEj2yleAmLh/1uwTrsU3M6lYVTtwHuO7uTIOmBcNbKfyF63RHzVmvVOLW9p+jTneMA2zo
-	 mPy0cf/284GY+qSHh8sbdcLKD2qHIkk1Yd+n2b6rqLio4RXiGtiVB9fnL1WTWbWOuhILj
-	 O7a3oV2PxO+uLFL4BUAiYWZ5Yo8MBu/lZCn2dpdXE3dgeEP2ONYBucIHVU3ORR9n8Kw==
+	t=1796914831;
+	b=pusyKmNrikZo2R7ANlpevUo92DPk/YeG+IG5pMQv6q/TWGmib1o9sdqziljFjHl92Lcl
+	 PyA57fxEkv+ffPedRYPN05zVsrfO3jVJ9IpRU0cHgIlWOJTADHUuAR2ME8IuddJy5mVL2
+	 aMlwXb1iYFsMQ90DDN1/hucl8UN4OTbdxDdk3Cl+Cszj49TNf79lART0vWBle9tEBPZ2B
+	 NlRV11mmZsaTqp22zL+NZy7GIohYv1XOinEdcYCHrSViXV2XbY0UOPIBMn6sqIdPfqnhi
+	 UfVAjitMJI1xvY9vmDahV82T5FPu0vIJqzzZx/IjpgOolOJ+MPYV7HkhobncghHiM+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=A3nEzOBgeownu9A5pxiXAj343NQwLBVpdlo+tBmxyFE=;
-	b=zKmI0RCMVToE7csNufz96vKS8YxR8pNE+0pOGfbXDKWxPwrWVUtB8vWiSEB7UMrrw8e3
-	 kJMwEouNrPH8StMvAc/MLIdn0gaTeqC9MFW0W9D5L3aaiISQxa61Q3IlhyXh77uwfCeRs
-	 iGTm7ko+JTX1qU1Gy3EhNCYcedkjHu5/Ethc0tzps1PjbGZFwOaINaikK1VH805RJKi4l
-	 zVx7qVLRPw+uBhBYNa1ychZ+omkgFb+893PqCPCFvKBWnApg7unUCRZZic3S5NlS8lmGi
-	 r2IaqrRgsEGlyDci22z6F3zHrYMHCZkYg/gXSpi/BkLRoA24jII+hpp7MzsdsbXHlLw==
+	bh=sdnt82ZxG5gjbM3udiKzG7uAMucyo5E2ZOw30HXEV4c=;
+	b=j8GGLWXd2c+uzq8Rpl334v8nnHOSNMonblWkCDdM9Tz3Mpd9x3bp0qUXyr7v+kJiJrUe
+	 MVeZXcoWQrhhr34Nby3o61o6Lainy56Kk6JCrs9TxlrDumP6F78/y1yOGjPBktGnIFYk7
+	 kBKFIZk7W6EY1g+wy/ETZ0j1x+N+/V1XkUxKPb0k72HjSwnqAw6WnwUgXN3oEs3V63NCj
+	 SPy/FK6VcnM7vpVlN3+QdrdUBLvZEVcI/KvFJwflBhrEDPtAq7YYaAZRPIBZZUo4wFaTZ
+	 ywosdi3w8BvcLYjeW2EGX5lojgHc+BONqcit4pElnqUv9/0a3UACOUWWzTsu8SYyqyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QsONzyqA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PIAOZVmk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0B80606A33A;
-	Thu, 10 Dec 2026 15:00:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C0A60A2628;
+	Thu, 10 Dec 2026 15:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QsONzyqA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75F21F00A14;
-	Thu, 10 Dec 2026 15:00:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PIAOZVmk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B018C1F00A06;
+	Thu, 10 Dec 2026 15:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914828;
-	bh=A3nEzOBgeownu9A5pxiXAj343NQwLBVpdlo+tBmxyFE=;
+	s=korg; t=1796914831;
+	bh=sdnt82ZxG5gjbM3udiKzG7uAMucyo5E2ZOw30HXEV4c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QsONzyqAIvotUFasTHhjpr/WY8z6uwyeD63Jlvy5/Y7qKvQWRYEtaG1I7SZ7U5CtX
-	 ulAjlfraWiN9NbgYHoe+yVf4kGIVpVLgzwN+QVw6YSQtPgWZQvuOpsfHz2PkwRqrUP
-	 SO/DkKNuPgncoThc5Pq0H2isVEGP1AwHVrI3uDgI=
+	b=PIAOZVmkadRtfZ0famI5/ozzt8WrsYtE4qOzFW8MPaEaRbP8au/mS277CyvwskBmm
+	 EnHUWBxFZuhhU1g53O7LKfigouqc8IXKP/xIHyuGQ/YOo3z3wN3369zn8j8Uh6Y3X3
+	 ikZQb7EwnlU2XPZrV2G63L1dOVXZ/vD5fFSCJA0Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 389/592] net/mlx5e: Release IPsec root table reference on RX setup failure
-Date: Thu, 10 Dec 2026 14:37:40 +0100
-Message-ID: <20261210134042.184375112@linuxfoundation.org>
+Subject: [PATCH 6.12 407/592] btrfs: fix bio counter and bioc leak when async checksumming fails
+Date: Thu, 10 Dec 2026 14:37:58 +0100
+Message-ID: <20261210134042.608730749@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,115 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-[ Upstream commit e8303b58108519ff103241442c0a7602fa106af5 ]
+[ Upstream commit d27d0039bc1334be8a72c769e14c0b0c3efc317d ]
 
-Switchdev RX setup takes a root-chain table reference before creating
-its flow tables. If creation fails, rx_get() returns without
-incrementing the RX reference count, so rx_destroy() never releases the
-chain reference.
+A single failed checksum allocation can make a later device replace
+hang forever.  btrfs_submit_chunk() takes a dev-replace bio counter
+reference and a bioc before it hands a write to the checksum worker.
+If the checksum fails there (e.g., its allocation fails),
+run_one_async_done() ends the bio but drops neither.  The counter then
+never gets back to zero and the next replace waits for it:
 
-Extract the cleanup logic in a counter-partner to the function acquiring
-the root table ref, and call it on error to properly release everything.
-Also call it from the normal destroy path to reduce code duplication.
+  [ 8.369] BTRFS info (device ram0): dev_replace from /dev/ram0 (devid 1) to /dev/ram1 finished
+  [41.534] INFO: task btrfscsum:80 blocked for more than 20 seconds.
+  [41.534]  btrfs_rm_dev_replace_blocked+0x135/0x180
+  [41.534]  btrfs_dev_replace_finishing+0xefe/0x13b0
 
-mlx5_esw_ipsec_rx_status_pass_dest_get() ignored chain table acquisition
-errors, returning success with an error pointer as the destination. The
-new unwind could then release a reference that was never taken.
-Propagate the error so cleanup only runs after a successful get.
+The worker is only used when CONFIG_BTRFS_EXPERIMENTAL is off and the
+checksum isn't a fast one, e.g., sha256.  We hit it on a sha256
+filesystem.
 
-Discovered by Sashiko. Not triggered as it's an unlikely error path.
+We put the bioc and drop the counter in that error branch.  We also
+put the bioc on the synchronous error path and on the btrfs_split_bio()
+error path, which both only drop the counter.  With the fix, the
+replace doesn't hang anymore.
 
-Fixes: 1762f132d542 ("net/mlx5e: Support IPsec packet offload for RX in switchdev mode")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-2-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Repurposed the existing pass-rule teardown helper to release the root-table reference, moving rule deletion into its sole caller. ]
+This bug was identified and confirmed with the help of fault-injection
+testing on a deterministic hypervisor currently under development.  Our
+C reproducer however hits it within about 35s.
+
+Fixes: f8a53bb58ec7 ("btrfs: handle checksum generation in the storage layer")
+Fixes: c7c97ceff98c ("btrfs: handle bio_split() errors")
+CC: stable@vger.kernel.org # 6.6+
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 19 +++++++++----------
- .../mellanox/mlx5/core/esw/ipsec_fs.c         | 10 ++++++++--
- 2 files changed, 17 insertions(+), 12 deletions(-)
+ fs/btrfs/bio.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 573895aa9b240..1c4c390ed5111 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -152,16 +152,15 @@ static void ipsec_rx_status_drop_destroy(struct mlx5e_ipsec *ipsec,
- 	mlx5_destroy_flow_group(rx->status_drops.drop_all_group);
- }
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index b5f470377fd9a..6ce7d0acb2c12 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -573,6 +573,8 @@ static void run_one_async_done(struct btrfs_work *work, bool do_free)
  
--static void ipsec_rx_status_pass_destroy(struct mlx5e_ipsec *ipsec,
--					 struct mlx5e_ipsec_rx *rx)
-+static void ipsec_rx_status_pass_dest_put(struct mlx5e_ipsec *ipsec,
-+					  struct mlx5e_ipsec_rx *rx, u32 family)
- {
--	mlx5_del_flow_rules(rx->status.rule);
--
--	if (rx != ipsec->rx_esw)
--		return;
-+	mlx5_ipsec_fs_roce_rx_destroy(ipsec->roce, family, ipsec->mdev);
+ 	/* If an error occurred we just want to clean up the bio and move on. */
+ 	if (bio->bi_status) {
++		btrfs_put_bioc(async->bioc);
++		btrfs_bio_counter_dec(async->bbio->inode->root->fs_info);
+ 		btrfs_bio_end_io(async->bbio, bio->bi_status);
+ 		return;
+ 	}
+@@ -701,6 +703,7 @@ static bool btrfs_submit_chunk(struct btrfs_bio *bbio, int mirror_num)
+ 		split = btrfs_split_bio(fs_info, bbio, map_length);
+ 		if (IS_ERR(split)) {
+ 			status = errno_to_blk_status(PTR_ERR(split));
++			btrfs_put_bioc(bioc);
+ 			btrfs_bio_counter_dec(fs_info);
+ 			goto end_bbio;
+ 		}
+@@ -767,6 +770,7 @@ static bool btrfs_submit_chunk(struct btrfs_bio *bbio, int mirror_num)
+ 	return map_length == length;
  
- #ifdef CONFIG_MLX5_ESWITCH
--	mlx5_chains_put_table(esw_chains(ipsec->mdev->priv.eswitch), 0, 1, 0);
-+	if (rx == ipsec->rx_esw)
-+		mlx5_chains_put_table(esw_chains(ipsec->mdev->priv.eswitch),
-+				      0, 1, 0);
- #endif
- }
- 
-@@ -438,7 +437,7 @@ static int ipsec_rx_status_pass_create(struct mlx5e_ipsec *ipsec,
- static void mlx5_ipsec_rx_status_destroy(struct mlx5e_ipsec *ipsec,
- 					 struct mlx5e_ipsec_rx *rx)
- {
--	ipsec_rx_status_pass_destroy(ipsec, rx);
-+	mlx5_del_flow_rules(rx->status.rule);
- 	ipsec_rx_status_drop_destroy(ipsec, rx);
- }
- 
-@@ -614,7 +613,7 @@ static void rx_destroy(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- 	mlx5_ipsec_rx_status_destroy(ipsec, rx);
- 	mlx5_destroy_flow_table(rx->ft.status);
- 
--	mlx5_ipsec_fs_roce_rx_destroy(ipsec->roce, family, mdev);
-+	ipsec_rx_status_pass_dest_put(ipsec, rx, family);
- }
- 
- static void ipsec_rx_create_attr_set(struct mlx5e_ipsec *ipsec,
-@@ -768,7 +767,7 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- err_add:
- 	mlx5_destroy_flow_table(rx->ft.status);
- err_fs_ft_status:
--	mlx5_ipsec_fs_roce_rx_destroy(ipsec->roce, family, mdev);
-+	ipsec_rx_status_pass_dest_put(ipsec, rx, family);
- 	return err;
- }
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c
-index b4fec9d6bff41..520ea894cb994 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c
-@@ -34,9 +34,15 @@ void mlx5_esw_ipsec_rx_create_attr_set(struct mlx5e_ipsec *ipsec,
- int mlx5_esw_ipsec_rx_status_pass_dest_get(struct mlx5e_ipsec *ipsec,
- 					   struct mlx5_flow_destination *dest)
- {
--	dest->type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
--	dest->ft = mlx5_chains_get_table(esw_chains(ipsec->mdev->priv.eswitch), 0, 1, 0);
-+	struct mlx5_flow_table *ft;
-+
-+	ft = mlx5_chains_get_table(esw_chains(ipsec->mdev->priv.eswitch),
-+				   0, 1, 0);
-+	if (IS_ERR(ft))
-+		return PTR_ERR(ft);
- 
-+	dest->type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
-+	dest->ft = ft;
- 	return 0;
- }
- 
+ fail:
++	btrfs_put_bioc(bioc);
+ 	btrfs_bio_counter_dec(fs_info);
+ 	/*
+ 	 * We have split the original bbio, now we have to end both the current
 -- 
 2.53.0
 
