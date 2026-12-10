@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910802;
-	b=sMI575au/7/sjo3r7kC2eUprVaXjZjD7OwBTBlWCeAaid9M4gOzjrTbAonK3Z0bhyFYj
-	 2SGR9HZUzFCZtB4MWDKq29blL7kpdt112PaTlEpRha4BEIDYj7Hll4bXmR9PZK85nQGuD
-	 nrj4cM2R5GGOQ2lWk6Ri8ObQ7edJXt0n9BcRy0/rrElAqhdIn+M1dfrbRDx7ed87i4xMK
-	 HgM9Sfd2Ye0upFD2TWLQAzKqAJuNJeKrsh9Mmb34eCKhpT2DhlvY99Q8MW1r12xYLai42
-	 bRGFpeqE7JjkME7SZZFOm+D4sw9UnlwwM4e3HJedFwBE/ntVYfdgDEmBSr3aCa4I0ow==
+	t=1796910804;
+	b=nHyLlfRJLCxMuZLIRPy2JIlJjF9/a/HcGWQiDRPr4I2SCoao5NUJKEOVbHv1+AYEPdYM
+	 MlPQSQI+XQ/vyvTe8TloTKRRfiCBnELnctxPEq8QMvQYTxeRQhH+FV+WCSGOZFuO/j8iK
+	 cAxr/dD5CkSxDbe1aw+pL9XsZ1OEN54RI+jC2zaNKMyM+NHJQFG9vsduV3eHkOmQ1bC1+
+	 vjyM9MwkJDOZEvDt7msq/KFXMjPOoVFJWeWZJbVZboeRgOY0HsL2Ln+gpsT8cXDV2EPS0
+	 vG1msK1eq8024F75UJ+6LjJ3hj0tCAIKDNZr2yWcjqPw1DOE/onywIKFgClVIf0OVvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910804;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o18JOX3dO3SeRjrHfrmFfeOLHaZi7KT/WewcmmEedGk=;
-	b=kIICR8Ba36GrsJD4FHeX30q28ezW7lLDlKORt/Dxpa3/OQlFzdUdE4FlZFR/rOMI+ons
-	 dRTMH/2qWLdlNu+OeI0BDwP8tqCXKn546y27/LYS4oPU/kDKwhpjgTMFHpGvLAbEGQvwq
-	 vy1YdHXYtzlFETrbVK9Y9c3TzFcZeuU9w+udVujKBN3O++67RdnMcB92FETruReEZk8ql
-	 BUGMROSw1FVewkXqw+AWKXBpqFBXkdcP5zQdAvXmWkscpWQLARnWtjb1SuynO/kJp0qhp
-	 V7uP0lMUL2sGopXH+0NaU1vn2I8/nKihvETjD7cSSPYlZmuiGdl3aMJftVrmtlITJKA==
+	bh=Av4y5RgTVCCoc/eikKywT3asaITyMMbzgn6hQdthfJw=;
+	b=kkJsCLRzCaiaDBF14Fou5VSKsSj+xc5uDbBCbexiTIcKXPzgHPamZgAMn46+K+m/BTHZ
+	 HLO+iyGH0XK99QSDWZSrVMymix6B3w7ZueEywHnc/N+TuXJP92SS+RzLRkJsxd635migt
+	 L4E/wGW78ndpZPvasr4ouDSkE7JsEUK5S+B/3pymUVcJdP8QVsb2j6cMlMZjJLaa9Mlg0
+	 kn4VMjRnNfgxNhxMAxFZG1J9V+nIinrx0S18k9Kx+AZ/RpNoWn7FSAt/negEDAF+UQnm9
+	 Pc1LsuJR6VSbZ7IoA6STHjKzud2d4IaiW7wvwm5u4tpzaEX229BlwT4+5/BW4nc++VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z4fxi3O6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v5aWgXLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62EA606A31A;
-	Thu, 10 Dec 2026 13:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CB49606A31A;
+	Thu, 10 Dec 2026 13:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z4fxi3O6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 029341F0092B;
-	Thu, 10 Dec 2026 13:53:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v5aWgXLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8EF1F00936;
+	Thu, 10 Dec 2026 13:53:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910801;
-	bh=o18JOX3dO3SeRjrHfrmFfeOLHaZi7KT/WewcmmEedGk=;
+	s=korg; t=1796910804;
+	bh=Av4y5RgTVCCoc/eikKywT3asaITyMMbzgn6hQdthfJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z4fxi3O6sAI0gIfjYQI0UCuNZmH6DoB/us1uvxRY7rlrMJ9xp7fnNmHkwzaJ4wcHR
-	 W9J9lbTY5nronN5u7uFt/jBr63KufUrzq5jK0tRbiVt0+ghEWuyE08G8GW5ynPMoaU
-	 KoiLO682oEZzA7IXUfj0JVC9GGt6MS2Sp66PEBKU=
+	b=v5aWgXLzrKMlHu2noZp/7OuNCv+CxTQpP9KukZ2bGZm4U7nTIZRtCQzaG97yK++Wz
+	 v4OKFM31GZOUfyrAQHHP31n91yYX4j0RUjfX27Bc/pfL35IebKG9nwn4Gr70EntPLz
+	 srtNf92ZxV9kcWw+aBGohc1WuOCEIU19eABoFv4Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com,
-	Aryan Arora <aryanarora.w1@gmail.com>,
+	Andrey Misiurov <amisiurov@cloudlinux.com>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 203/509] mac802154: Cancel scan work synchronously during hardware teardown
-Date: Thu, 10 Dec 2026 14:35:50 +0100
-Message-ID: <20261210134028.750651916@linuxfoundation.org>
+Subject: [PATCH 7.3 204/509] ieee802154: keep the original error after a netns rollback
+Date: Thu, 10 Dec 2026 14:35:51 +0100
+Message-ID: <20261210134028.777475814@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,42 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aryan Arora <aryanarora.w1@gmail.com>
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-[ Upstream commit f89a03c1e1db40791665512cf0262fcae6f52560 ]
+[ Upstream commit 006dfe9c1d686698e76c72872dac22d3962a9ece ]
 
-Scan cleanup uses cancel_delayed_work(), which does not wait for a
-running scan worker. The worker can requeue itself after cancellation,
-leaving an active delayed-work timer when the PHY allocation is freed.
+cfg802154_switch_netns() moves all of a phy's netdevs into a new netns. If
+one move fails, it jumps to the errout label and moves the already-moved
+netdevs back to the old netns.
 
-Cancel scan work synchronously before destroying the workqueue.
+That rollback loop overwrites the same 'err' variable with the result of
+each move-back. The move-backs succeed, so 'err' ends up 0 and the function
+returns 0 -- success -- even though nothing moved and the phy stayed in the
+old netns. nl802154_wpan_phy_netns() then tells userspace the move worked.
 
-Fixes: 57588c71177f ("mac802154: Handle passive scanning")
-Reported-by: syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=19cbce4cc656ecd4febc
-Tested-by: syzbot+19cbce4cc656ecd4febc@syzkaller.appspotmail.com
-Signed-off-by: Aryan Arora <aryanarora.w1@gmail.com>
+Give the rollback loop its own 'err' so the original error survives and is
+returned.
+
+Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261012120934.64632-1-aryanarora.w1@gmail.com
+Link: https://lore.kernel.org/20261120065750.3274661-1-amisiurov@cloudlinux.com
 Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac802154/main.c | 2 ++
+ net/ieee802154/core.c | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/net/mac802154/main.c b/net/mac802154/main.c
-index 8ed6de111f5af..ba6311e98c8b8 100644
---- a/net/mac802154/main.c
-+++ b/net/mac802154/main.c
-@@ -285,6 +285,8 @@ void ieee802154_unregister_hw(struct ieee802154_hw *hw)
- 
- 	rtnl_unlock();
- 
-+	cancel_delayed_work_sync(&local->scan_work);
+diff --git a/net/ieee802154/core.c b/net/ieee802154/core.c
+index c0b8712018a16..f471744175182 100644
+--- a/net/ieee802154/core.c
++++ b/net/ieee802154/core.c
+@@ -255,6 +255,8 @@ int cfg802154_switch_netns(struct cfg802154_registered_device *rdev,
+ 	list_for_each_entry_continue_reverse(wpan_dev,
+ 					     &rdev->wpan_dev_list,
+ 					     list) {
++		int err;
 +
- 	destroy_workqueue(local->mac_wq);
- 	destroy_workqueue(local->workqueue);
- 	wpan_phy_unregister(local->phy);
+ 		if (!wpan_dev->netdev)
+ 			continue;
+ 		wpan_dev->netdev->netns_immutable = false;
 -- 
 2.53.0
 
