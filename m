@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912589;
-	b=IW/1UWB3x/vCzjI+ary9KdocHY5WrfFWzUMnV7jS5hfql1Ho8f28bpWm2RxaA/fQetJn
-	 gJbI96FOxkkPnhHlBbzv0js5G70umMG04pWc6l5ahZ4T0XyJdcClHb85IV13uF0NUqJrf
-	 m0To98TTz7ORTm2r+FZobC+uinK6qzPdmdI1IiMMq2RVChb/0uisl7/ZyZ1JHC5zEePOT
-	 aG+bgTW0yeq9ADrIG9VflSqmJtvvZL+EBRZu5Gtbv/KdPfjAGIzW/QFVd5cz+BK0sKnPo
-	 1l3tbN6HDviAaqWpQ7JHiu0nho2CY4vkh+W4QIBXN0wP/NEbIFLxBsMY2xjo80SH6ag==
+	t=1796912591;
+	b=S4gzJiXHzF+/JI7IgVYbpMZhRLTOJiX/NYwQxzCDrzYnA7S3Phq3TvhMkvXh87bLfoH8
+	 bF9wa7ulgnDMPbc4uv5VPfXw56ARzqij5Z0PVQkql1s8v2jI2U5gC4MeW+rMQbA/WFX2O
+	 G6DdaMLv3yoyR5KRCEFBHItsrnjt0GWYguMfWpwONB2H/wWXqeKpxuPO+vvCmC0EbfqmR
+	 lTuMRbD6IvZoe8cLdMLcJDTz+KtufbM4q+mlFEf6VmTaF4pM7W6CRHF10zn/iV/9Qwkph
+	 IYA/Pe9BQnUjG0C68QKcs7B3kQ0DnGxaqB39Ba/SaUcozL/xKYV47jOBRbyQIPV9CoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MqbIdG7PvClUGkYuxqPEjrOurTT2jWc+esjoP2oer1A=;
-	b=aE1C8jWhYikW0CQa71KkfeNfZ9LKnlGjBosGLXn6YZc2q2/KW57npJiyviQ2f6Cp4Jsp
-	 /cqA6i1ooyWpcQnK1E4J9/xc27ueoQk1WrfeF8TEZFif8w5hIS6Ci8ocdrYueynK2zA6X
-	 lBIGxhz0EjCbbZnQWaz25qmQ4M+kMM/5+/9hsXsQKGOfD6cJiyL7D8PAq09FBoZm9v8+g
-	 oWbN60vt317piHOGDzlc3LV1Rr/FP3zh4BDqGfEFNLOPT78fd23X+6AM6sXeCIXUGj+tP
-	 Uu9ic+lha+bE6frOuKiIVJVPa0QCPSuMb4ZZ2dQP1lIvaUQDumg2K+EXqXvBJbPQE3Q==
+	bh=by2QRosfl3tLQr7kbK/0b2+YGQ4WEItIwTk2avTt9I4=;
+	b=Pr65mPoA5hZ+oF8GS53YvCBvFdlO0iVcpDWSc4pTRcvHw82V4rMRLwURqFtWEsTjb6Pi
+	 jx/87QQwUv3zGdgENGG7KWxhYtsB2foPjUoNw2C/uf5muQV+k+EvggVMsFuZlXNbpm85G
+	 a179mb/KhPBuaJUM9Jh/EKHHVkL5DQc7kdCCAmTOi947t+t2RJWuUfdZ4dtPzYbSr7dNn
+	 dEPX7l+CIRAkWHBWV/P09GX6irJ9Dif3wpMi7WAERo0YcfsOJhjh/O4m4Dxwyyv8U+023
+	 KZqixrTXADxt2LlMVGW+LQp/lpv+aeUXR/ZCR13mZ7aPxNElzyjCJr6MpSXlFiNS3JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YsO+lt0r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OCULXBp9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 254BE606A31D;
-	Thu, 10 Dec 2026 14:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDDFC606A325;
+	Thu, 10 Dec 2026 14:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YsO+lt0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F5E1F0092B;
-	Thu, 10 Dec 2026 14:23:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OCULXBp9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC501F0092B;
+	Thu, 10 Dec 2026 14:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912589;
-	bh=MqbIdG7PvClUGkYuxqPEjrOurTT2jWc+esjoP2oer1A=;
+	s=korg; t=1796912591;
+	bh=by2QRosfl3tLQr7kbK/0b2+YGQ4WEItIwTk2avTt9I4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YsO+lt0rVnyBxy3IX2wymVSqL4ZzeANS/0iIVUafZXWxOKZzv5iUvtse9M/vPkiY5
-	 bZwftwDxYoQn2vO+WB48sySpc6CvUAsEi5v9snQLVkuXEMvNuYi/pGulL3PuX264dj
-	 GW1U0aMQAVpoxK1p8b+5cvGsz/saIHd2M0sQ6XTc=
+	b=OCULXBp9ArQgtGce33yWYus2uu/tGzid1ZjbbAVP1v7zLi8uMyCfxOL+4Rn/V46+/
+	 n8bWtGKYI/2F2/C4677DAJE88duhnzqHWws4dmsCl+KX250vaEqQRQ/YkMwwDA5RSh
+	 Kya2i83Z5DXRiJd1yXxqdIZS6CShM0d4rVPhigSA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Raag Jadav <raag.jadav@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
+	sashiko-bot <sashiko-bot@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 351/588] drm/xe/gt: Use GT ordered workqueue for wedging
-Date: Thu, 10 Dec 2026 14:37:03 +0100
-Message-ID: <20261210134040.993382713@linuxfoundation.org>
+Subject: [PATCH 6.18 369/588] tls: Break the connection after a burst of empty data records
+Date: Thu, 10 Dec 2026 14:37:21 +0100
+Message-ID: <20261210134041.422480502@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,190 +69,151 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Raag Jadav <raag.jadav@intel.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 8801081e5991e4939dc2d04564c46f33c3efe18d ]
+[ Upstream commit 201f0531e413d6cdd9673a77bea340839e1713ae ]
 
-Currently, xe_gt_declare_wedged() stops GuC CT and initiates exec queue
-teardown synchronously. This can result in tdr timeout in cases where
-the device is declared wedged while jobs are still in-flight.
+TLS permits zero-length application_data records, and RFC 8446
+suggests them for generating cover traffic. Nothing bounds how many of
+them a reader processes back to back, though. They advance neither
+loop bound in tls_sw_recvmsg() and tls_sw_read_sock(), so a peer
+streaming them faster than the reader decrypts them keeps it in the
+kernel for as long as they arrive. recvmsg() does not check for signals
+while records are ready, and its peek and async paths queue every empty
+record on rx_list. read_sock consumers like nvme-tcp hold the socket
+lock throughout and never get control back.
 
-Introduce a worker for GT specific wedge handling and queue the teardown
-on GT ordered workqueue, so we don't disrupt the scheduler while jobs
-are still in-flight.
+Break the connection once a reader decrypts more than 128 consecutive
+empty data records without sleeping or returning to its caller in
+between, treating the burst as a protocol violation like a malformed
+record header. A stream of empty records which the reader keeps up with
+costs no more than any other traffic, so the count starts over on every
+read and whenever the reader waits for the next record. The strparser
+is stopped before it parses the next record, so the reader gets the
+error from tls_rx_rec_wait() and no later record is delivered.
+Returning to the caller and keeping the connection alive would need a
+way to wake read_sock consumers which installed their own sk_data_ready
+after the handshake, a lot of code for a peer that is either broken or
+malicious.
 
-While at it, introduce for_each_initialized_gt() macro and use it for
-wedging GT. This helps avoid races in case the device is declared wedged
-in probe sequence before GT is initialized.
+Consume empty records in recvmsg() rather than queuing them on rx_list,
+so that repeated MSG_PEEK cannot pile them up past the per-read count.
+Decrypt them synchronously, too. Once a recvmsg() call has decrypted a
+record asynchronously, recv_end replaces the error with the result of
+process_rx_list(), so a call that saw only empty records returns 0, a
+false EOF, instead of the error or -EAGAIN.
 
-Fixes: c9474b726b93 ("drm/xe: Wedge the entire device")
-Signed-off-by: Raag Jadav <raag.jadav@intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261022051303.282805-2-raag.jadav@intel.com
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-(cherry picked from commit 913d394eb2be6536c66995affde44255d1e36493)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-[ sashal: Folded the wedge worker disable into the existing xe_gt_fini() devm action, since this tree lacks gt_reset_worker_disable() to rename, and adjusted context lines for drift. ]
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260720-tcp-read-sock-v2-0-29545d034f3c@kernel.org?part=1
+Closes: https://sashiko.dev/#/patchset/20260630191551.875664-1-cel@kernel.org?part=1
+Link: https://lore.kernel.org/all/20261019-tls-follow-on-v6-0-ab01c4ecca0c@kernel.org/
+Fixes: c46234ebb4d1 ("tls: RX path for ktls")
+Fixes: 3be28e2c9cd0 ("net/tls: Consume empty data records in tls_sw_read_sock()")
+Reviewed-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261111185522.2859004-2-kuba@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Context adapted in the async condition to keep the tree's existing !bpf_strp_enabled guard, with the upstream && to_decrypt change applied on top. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_device.c   |  2 +-
- drivers/gpu/drm/xe/xe_device.h   |  4 ++++
- drivers/gpu/drm/xe/xe_gt.c       | 31 ++++++++++++++++++++++++++-----
- drivers/gpu/drm/xe/xe_gt_types.h |  9 +++++++++
- drivers/gpu/drm/xe/xe_guc.c      |  1 -
- 5 files changed, 40 insertions(+), 7 deletions(-)
+ include/net/tls.h |  1 +
+ net/tls/tls_sw.c  | 29 +++++++++++++++++++++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index c88217bb003bc..8e5c0d70c9337 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -1298,7 +1298,7 @@ void xe_device_declare_wedged(struct xe_device *xe)
- 			dev_name(xe->drm.dev));
+diff --git a/include/net/tls.h b/include/net/tls.h
+index c7bcdb3afad75..b07765a2cd47a 100644
+--- a/include/net/tls.h
++++ b/include/net/tls.h
+@@ -133,6 +133,7 @@ struct tls_sw_context_rx {
+ 	u8 zc_capable:1;
+ 	u8 reader_contended:1;
+ 	bool key_update_pending;
++	u8 empty_run;
+ 
+ 	struct tls_strparser strp;
+ 
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index e9373992baf42..003c96c8b5c95 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -1463,6 +1463,7 @@ tls_rx_rec_wait(struct sock *sk, struct sk_psock *psock, bool nonblock,
+ 		if (!timeo)
+ 			return -EAGAIN;
+ 
++		ctx->empty_run = 0;
+ 		released = true;
+ 		add_wait_queue(sk_sleep(sk), &wait);
+ 		sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
+@@ -1881,6 +1882,7 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
+ 			     struct tls_decrypt_arg *darg)
+ {
+ 	struct tls_context *tls_ctx = tls_get_ctx(sk);
++	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
+ 	struct tls_prot_info *prot = &tls_ctx->prot_info;
+ 	struct strp_msg *rxm;
+ 	int err;
+@@ -1896,6 +1898,19 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
+ 	rxm->full_len -= prot->overhead_size;
+ 	tls_advance_record_sn(sk, prot, &tls_ctx->rx);
+ 
++	/* A peer may send empty data records, e.g. as cover traffic, but
++	 * a burst of them traps the reader in the kernel. Treat more than
++	 * 128 in a row, without the reader sleeping or returning to the
++	 * caller in between, as a protocol violation. Stop the strparser
++	 * before the next record gets parsed, so the reader finds the
++	 * error in tls_rx_rec_wait().
++	 */
++	if (rxm->full_len ||
++	    tls_msg(darg->skb)->control != TLS_RECORD_TYPE_DATA)
++		ctx->empty_run = 0;
++	else if (unlikely(++ctx->empty_run > 128))
++		tls_strp_abort_strp(&ctx->strp, -EBADMSG);
++
+ 	return tls_check_pending_rekey(sk, tls_ctx, darg->skb);
+ }
+ 
+@@ -2071,6 +2086,7 @@ static int tls_rx_reader_acquire(struct sock *sk, struct tls_sw_context_rx *ctx,
  	}
  
--	for_each_gt(gt, xe, id)
-+	for_each_initialized_gt(gt, xe, id)
- 		xe_gt_declare_wedged(gt);
+ 	WRITE_ONCE(ctx->reader_present, 1);
++	ctx->empty_run = 0;
  
- 	if (xe_device_wedged(xe)) {
-diff --git a/drivers/gpu/drm/xe/xe_device.h b/drivers/gpu/drm/xe/xe_device.h
-index 0cdab55a1890a..0284a230c929d 100644
---- a/drivers/gpu/drm/xe/xe_device.h
-+++ b/drivers/gpu/drm/xe/xe_device.h
-@@ -135,6 +135,10 @@ static inline bool xe_device_uc_enabled(struct xe_device *xe)
- 	for_each_gt((gt__), (tile__)->xe, (id__)) \
- 		for_each_if((gt__)->tile == (tile__))
- 
-+#define for_each_initialized_gt(gt__, xe__, id__) \
-+	for_each_gt((gt__), (xe__), (id__)) \
-+		for_each_if(READ_ONCE((gt__)->initialized))
-+
- static inline struct xe_force_wake *gt_to_fw(struct xe_gt *gt)
- {
- 	return &gt->pm.fw;
-diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
-index f0d7b2290010f..f0fba8ff28fc5 100644
---- a/drivers/gpu/drm/xe/xe_gt.c
-+++ b/drivers/gpu/drm/xe/xe_gt.c
-@@ -147,6 +147,7 @@ static void xe_gt_disable_host_l2_vram(struct xe_gt *gt)
- }
- 
- static void gt_reset_worker(struct work_struct *w);
-+static void gt_wedge_worker(struct work_struct *w);
- 
- static int emit_job_sync(struct xe_exec_queue *q, struct xe_bb *bb,
- 			 long timeout_jiffies)
-@@ -481,6 +482,8 @@ int xe_gt_init_early(struct xe_gt *gt)
- 	xe_pat_init(gt);
- 	xe_force_wake_put(gt_to_fw(gt), fw_ref);
- 
-+	INIT_WORK(&gt->reset.worker, gt_reset_worker);
-+	INIT_WORK(&gt->wedge.worker, gt_wedge_worker);
  	return 0;
  }
+@@ -2193,9 +2209,11 @@ int tls_sw_recvmsg(struct sock *sk,
+ 		    tlm->control == TLS_RECORD_TYPE_DATA)
+ 			darg.zc = true;
  
-@@ -646,6 +649,11 @@ static void xe_gt_fini(void *arg)
- 	struct xe_gt *gt = arg;
- 	int i;
+-		/* Do not use async mode if record is non-data */
++		/* Do not use async mode if record is non-data or empty,
++		 * recv_end would report an error after empty records as EOF.
++		 */
+ 		if (tlm->control == TLS_RECORD_TYPE_DATA && !bpf_strp_enabled)
+-			darg.async = ctx->async_capable;
++			darg.async = ctx->async_capable && to_decrypt;
+ 		else
+ 			darg.async = false;
  
-+	WRITE_ONCE(gt->initialized, false);
-+
-+	if (disable_work_sync(&gt->wedge.worker))
-+		xe_pm_runtime_put(gt_to_xe(gt));
-+
- 	for (i = 0; i < XE_ENGINE_CLASS_MAX; ++i)
- 		xe_hw_fence_irq_finish(&gt->fence_irq[i]);
+@@ -2239,7 +2257,10 @@ int tls_sw_recvmsg(struct sock *sk,
  
-@@ -657,8 +665,6 @@ int xe_gt_init(struct xe_gt *gt)
- 	int err;
- 	int i;
+ 			DEBUG_NET_WARN_ON_ONCE(darg.skb == ctx->strp.anchor);
  
--	INIT_WORK(&gt->reset.worker, gt_reset_worker);
--
- 	for (i = 0; i < XE_ENGINE_CLASS_MAX; ++i) {
- 		gt->ring_ops[i] = xe_ring_ops_get(gt, i);
- 		xe_hw_fence_irq_init(&gt->fence_irq[i]);
-@@ -700,6 +706,8 @@ int xe_gt_init(struct xe_gt *gt)
- 	if (err)
- 		return err;
+-			if (async) {
++			/* Consume empty records, even when peeking, so that
++			 * they cannot pile up on rx_list.
++			 */
++			if (async && chunk) {
+ 				/* TLS 1.2-only, to_decrypt must be text len */
+ 				chunk = min_t(int, to_decrypt, len);
+ 				async_copy_bytes += chunk;
+@@ -2272,7 +2293,7 @@ int tls_sw_recvmsg(struct sock *sk,
+ 			if (err < 0)
+ 				goto put_on_rx_list_err;
  
-+	/* Must be last */
-+	WRITE_ONCE(gt->initialized, true);
- 	return 0;
- }
- 
-@@ -1101,6 +1109,15 @@ struct xe_hw_engine *xe_gt_any_hw_engine(struct xe_gt *gt)
- 	return NULL;
- }
- 
-+static void gt_wedge_worker(struct work_struct *w)
-+{
-+	struct xe_gt *gt = container_of(w, typeof(*gt), wedge.worker);
-+
-+	xe_uc_declare_wedged(&gt->uc);
-+	xe_tlb_inval_reset(&gt->tlb_inval);
-+	xe_pm_runtime_put(gt_to_xe(gt));
-+}
-+
- /**
-  * xe_gt_declare_wedged() - Declare GT wedged
-  * @gt: the GT object
-@@ -1110,8 +1127,12 @@ struct xe_hw_engine *xe_gt_any_hw_engine(struct xe_gt *gt)
-  */
- void xe_gt_declare_wedged(struct xe_gt *gt)
- {
--	xe_gt_assert(gt, gt_to_xe(gt)->wedged.mode);
-+	struct xe_device *xe = gt_to_xe(gt);
- 
--	xe_uc_declare_wedged(&gt->uc);
--	xe_tlb_inval_reset(&gt->tlb_inval);
-+	xe_gt_assert(gt, xe->wedged.mode);
-+	xe_uc_reset_prepare(&gt->uc);
-+
-+	xe_pm_runtime_get_noresume(xe);
-+	if (!queue_work(gt->ordered_wq, &gt->wedge.worker))
-+		xe_pm_runtime_put(xe);
- }
-diff --git a/drivers/gpu/drm/xe/xe_gt_types.h b/drivers/gpu/drm/xe/xe_gt_types.h
-index 66158105aca5a..6fa620ffae25f 100644
---- a/drivers/gpu/drm/xe/xe_gt_types.h
-+++ b/drivers/gpu/drm/xe/xe_gt_types.h
-@@ -186,6 +186,12 @@ struct xe_gt {
- 		struct work_struct worker;
- 	} reset;
- 
-+	/** @wedge: state for GT wedge */
-+	struct {
-+		/** @wedge.worker: worker for GT wedge to be done async */
-+		struct work_struct worker;
-+	} wedge;
-+
- 	/** @tlb_inval: TLB invalidation state */
- 	struct xe_tlb_inval tlb_inval;
- 
-@@ -422,6 +428,9 @@ struct xe_gt {
- 
- 	/** @eu_stall: EU stall counters subsystem per gt info */
- 	struct xe_eu_stall_gt *eu_stall;
-+
-+	/** @initialized: GT is initialized */
-+	bool initialized;
- };
- 
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_guc.c b/drivers/gpu/drm/xe/xe_guc.c
-index 1092af807d3e3..d728034074cb8 100644
---- a/drivers/gpu/drm/xe/xe_guc.c
-+++ b/drivers/gpu/drm/xe/xe_guc.c
-@@ -1689,7 +1689,6 @@ void xe_guc_declare_wedged(struct xe_guc *guc)
- {
- 	xe_gt_assert(guc_to_gt(guc), guc_to_xe(guc)->wedged.mode);
- 
--	xe_guc_reset_prepare(guc);
- 	xe_guc_ct_stop(&guc->ct);
- 	xe_guc_submit_wedge(guc);
- }
+-			if (is_peek) {
++			if (is_peek && chunk) {
+ 				peeked += chunk;
+ 				goto put_on_rx_list;
+ 			}
 -- 
 2.53.0
 
