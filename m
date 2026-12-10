@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915960;
-	b=mGJ/QuzRLsizfqwMLOJs3xTWVuSyHX0bf8+zQa+9tICoU4Yd/zlWUsxEYX75X+GJ88mv
-	 tldummYMbw/RJZASG9UuSZb3ScFYGiPbtA01bzwA+eUcOmts9GBWPBgRwAFDeEStuDwPa
-	 hGGbxd8m2VGp+BsjlfaDpGfTB+YQ7rr/TcvLNS2kpeY6mzTY9ijEi54UNCxp1UKjMFcbH
-	 RTVY4E+r2OfeHbQcAFmpTpWULqGP+NZDzJtk0uUAqF3i9xLbF3uwEl9m5xS8pyE1pxRmB
-	 MEJmkyNOjcxgT9si/9j0s8KhQPdEvGmi+cTvOR1kuspGtI47hMNKzQzJBSM5v1xTJZQ==
+	t=1796915963;
+	b=YWr7Nmhb3FW/QMFsRRqUchp8n6LRJxP0DiwT3M8ph+/2sUGZ/lE1u6U2u+r6QnWcqduP
+	 /v68QS7rMmNmm8lHWEKqWEFcK2G+aF/ueMgZQvh188NDVM3uRuu5SZFPo+i+IbUozbgwM
+	 gOMFwBdP4tNYpi1S6xo19bwm7wUdgolBz98w9utCDx29wRfINwCAlmRZD6lipcG/SCwN1
+	 x6+kCssgrff+VMOYw1EKCb42c4mvsWl2huDRc0c5CjzyOop3yydIgqBew1xUgVO61rpjJ
+	 RLhOHmJFzPSazFifjoctpAQMyUPq/8O1xYBj2DhgKb0iZfdglxYYaT8GrTG8razURqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XbuzAKAjiSXRnmCl999jsgLwwRhY3OyX2W9t5ccDGu4=;
-	b=wX0dZhp6IlrEgXK4UTn4M5p5rig+h9PhENHLO+NY1u40k5lolrZK4N8VXuvFVODyABOH
-	 kd0jUzFyiEbGRW/AIGsCoa4AnHZy7gAGkLLsh3zbkC9DGSwt6VAj2T21rk+QG0HfsSAK/
-	 6BRN6BCvwyy6KGR4hXFIVZtAWA/NvZ0KANQeSells886S47F27by9ANVFQsSaIRJ+vFfy
-	 S4uLGVOik90+TYoZdoRFCb+RebixQ8Hh/q3YFvCMf+QPHw5rmClw1gWbmO50AXvuWjYYw
-	 36rThhtq/ikBR2fmMQRC8Zc3OursoPD7Jh35Cszpdc4TBqaQlpAB8PG4JyM/TKa6JdQ==
+	bh=Vdp8/HibusQkheALVhVtq9GfAY4TPIWAv8FhgnG8J0M=;
+	b=fQ0ObC9nVAGhR0eiFmJkXzcCs+kZwzNSyYmCEJlOr4qwmJiFu3g8ajy/jBg2skH+E6CX
+	 zVKldI5KZJIp6uVVyyvUHBrtdIGnwsTGNnO1+QD9w6u4bA49JVttrq+JKBh56dTEy/bTs
+	 +Quptu3kuiWGxoJ1LG4V1Wqy8uJmFw0Q9UD6W/K1RDcALbcvE3ik4jmjXtId/BHPIqlQW
+	 cFb/WV1UdBS8mf/rEJh8MOmPKCNIJEDNfbaszR0OcYHKUG+26tqfxGy5Xg/doLOMiDvSH
+	 ClOGlfgIg1X+nVIT6uwak+gTESMSXXSULQgFziyKb7ZI+s9VRTWfxSAvo5PucmTRHrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HM4X/SCR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDU5aZRH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E46606A327;
-	Thu, 10 Dec 2026 15:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35E37606A31D;
+	Thu, 10 Dec 2026 15:19:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HM4X/SCR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 750861F0092B;
-	Thu, 10 Dec 2026 15:19:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDU5aZRH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89C771F0092B;
+	Thu, 10 Dec 2026 15:19:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915960;
-	bh=XbuzAKAjiSXRnmCl999jsgLwwRhY3OyX2W9t5ccDGu4=;
+	s=korg; t=1796915963;
+	bh=Vdp8/HibusQkheALVhVtq9GfAY4TPIWAv8FhgnG8J0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HM4X/SCRrwpU++WrWAKJKTMtLeVlaHahoxErQQ6IHS+/tK4c5yP700OajEqBiSBEm
-	 hhny6XcExMVDMK3RUXPQBbvdWbOdj9eQmy0EjPpggvAB9Cy12uOXun/JBx0xVJejcp
-	 knC7BrjsSPtsXOZKn9FkXM98u3qPC4wnjRZxi9ig=
+	b=zDU5aZRHCbl07Q5Yc3BRNcAFLsGs49MnmiNfEZjvJEr75q5S/JJPaSI/ahlr55Zw8
+	 O9M4Gpvf57de9aNI6mAb6ythAhHoTxuRUQ4T2lTJpZZCeHIAS1oHlBlNvNVJcLI2eJ
+	 ZdYoy57b40yth5ctEx3W/pGwLwJI0+JKpAnuwb7M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ryan Prinz <rc4d5a@protonmail.com>,
-	Alexander Aring <aahringo@redhat.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 186/502] ieee802154: 6lowpan: validate fragment offset against datagram size
-Date: Thu, 10 Dec 2026 14:35:34 +0100
-Message-ID: <20261210134028.134031827@linuxfoundation.org>
+Subject: [PATCH 6.6 213/502] net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
+Date: Thu, 10 Dec 2026 14:36:01 +0100
+Message-ID: <20261210134028.864525645@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,52 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ryan Prinz <rc4d5a@protonmail.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit 9e16b3557ceded4a21ceee30ab8d39cefed3ee6b ]
+[ Upstream commit ce0791c3406eebf7e969c635da3b2feb30c302b5 ]
 
-A 6LoWPAN fragment carries the datagram's total size (d_size) and its
-own offset within it. lowpan_frag_queue() never checks that the
-offset, or offset plus length, fits inside d_size, and never rejects
-an empty fragment.
+alloc_branch_attr() gets the branch attribute from
+mlx5e_clone_flow_attr_for_post_act(), which also allocates its
+parse_attr. When the branch action cannot be offloaded, the error path
+frees the attribute but not its parse_attr, leaking it.
 
-A datagram is considered complete once enough bytes have been counted
-(fq->q.meat) toward d_size, regardless of whether those bytes actually
-form a contiguous range. So an out-of-range or empty fragment's length
-still counts toward completion, even though it doesn't belong anywhere
-in the datagram.
+This happens, for example, when a police action's conform and exceed
+actions are both jumps: the exceed action fails with "Cannot offload
+flows with nested jumps".
 
-IPv6's ip6_frag_queue() already bounds each fragment's end against
-IPV6_MAXPLEN and rejects zero-length fragments; 6LoWPAN had no
-equivalent checks.
+Free the parse_attr too.
 
-Fixed by rejecting any fragment that is empty, or whose offset (or
-offset + length) exceeds d_size.
+Found by LLM-assisted code inspection, while reviewing a fix for a
+double free on the same error path.
 
-Fixes: 7240cdec60b1 ("6lowpan: handling 6lowpan fragmentation via inet_frag api")
-Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-Acked-by: Alexander Aring <aahringo@redhat.com>
-Link: https://patch.msgid.link/20261124074531.1701179-1-rc4d5a@protonmail.com
+Reproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by
+failing 50 times to offload such a filter on the uplink representor:
+
+  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \
+          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \
+          conform-exceed jump 1 / jump 1 action pass action drop
+
+Without this patch, kmemleak reported 29 unreferenced 4096-byte
+objects, all allocated by mlx5e_clone_flow_attr_for_post_act() from
+alloc_branch_attr(). With it, kmemleak reported none.
+
+Fixes: f86488cb4685 ("net/mlx5e: TC, initialize branch flow attributes")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Link: https://patch.msgid.link/20261126122316.599831-1-tariqt@nvidia.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ieee802154/6lowpan/reassembly.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/ieee802154/6lowpan/reassembly.c b/net/ieee802154/6lowpan/reassembly.c
-index ea5dbcc300b15..3d1a0fd6e314a 100644
---- a/net/ieee802154/6lowpan/reassembly.c
-+++ b/net/ieee802154/6lowpan/reassembly.c
-@@ -103,6 +103,9 @@ static int lowpan_frag_queue(struct lowpan_frag_queue *fq,
- 	offset = lowpan_802154_cb(skb)->d_offset << 3;
- 	end = lowpan_802154_cb(skb)->d_size;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 4953f7883407c..4a2a92d6b728c 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -3803,7 +3803,8 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
  
-+	if (!skb->len || offset > end || skb->len > end - offset)
-+		goto err;
-+
- 	/* Is this the final fragment? */
- 	if (offset + skb->len == end) {
- 		/* If we already have some bits beyond end
+ 	return err;
+ out_err:
+-	kfree(*cond_attr);
++	kvfree(attr->parse_attr);
++	kfree(attr);
+ 	*cond_attr = NULL;
+ 	return err;
+ }
 -- 
 2.53.0
 
