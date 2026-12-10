@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917961;
-	b=BLRgcrLYCdAA4WgNUa+LWPCDa8X4WGxQjc9VwI7DqJDodn54nxRlPXl/0NoeDLO3eW82
-	 rhORlvQxDdKeYlhfaxVS6VeRIs6SxAZ70PMFn2uQXsMAPn3QMRDqhLreQS16dp/NA8CAz
-	 WfXOzO6z4GBA4eMhj10mYfjk0Q6vMPHhyXKHCdjJMhnmAM1NmKBhq0e0NDuPEMSRubkFl
-	 pqEscjfahdtxkRrM7lgXM2D8frnexNEHHwaA6qkC26WAWKS1Tp5Mq2j46kjdK/9AUO+gF
-	 tpvKT7QVIaxYCGvT5XSjJ0J8pgiJmX4IDbCyD8quutPDvVKoJHnE13UmgowhPFbBSSQ==
+	t=1796917963;
+	b=HkJWVUnVMgPp0lEqAxQrh9BLPawuf856wuOVqxU/HhZJm9NT5ierYwCDw5b576QtqBDD
+	 LVdHGVmYVrpa0jS+4PsjZFuvdtEmLYR78g7Q5g4+7oZmH87gEvFYzMAIRss/KV5cZm2tG
+	 hyPTG226cYKEG8fyPAP5V/wEHTR07c+Kwx7n3Dj3+gxqljMNrG1+kUeCZuBEEtxYCzvBC
+	 4eePhdxmv9QnF1R63UXCW7/4emEyjzTkTDPCrxkF6DWo9YVkGBQILcNjI+EW3cqt1MKsP
+	 FqhZyhnBvRHrABk/mMWzKngLtJIJ77QacZ/xx29p+4wfLVgANGqeKJ2U7bjjZfl08PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917963;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=phoAijHHDYQUrDZ2diey7N8xMfh0cuXgiR0WzqEvCX0=;
-	b=ozHoKq21xPe4aKatXP1y9GEh70s8t6xtQO/r4Y9hKfy3aVqHbdwCnbfks8jbTkzGpQYY
-	 HeSwD0EXkhkRqjKpE8WwGs2fMxytTwOgKT+r+FtMD1r8yTtqI3PpaIdzM/5iJE6yleXz+
-	 jlnS6UMkcFnOpLqOjp3Og7XMNJeQQz7HTlePLZhta46Ra1ZrkShLn5zI/G9QV9zDVvVzw
-	 4AEATFn7G/xlGImgNLzj16lLa/gHI3iYvzByb2NIWQ+twn+h+fWg/+m9JLR1muMFVSJSv
-	 G1IOn+YCxsjHtZnxfn1mTClBMPgfikOBgcngy2iAhuSFZe7jc83sibLyaY2z+aGPaWQ==
+	bh=nj+MYtpjsgiLglh+R8x6VoJxhhyY1RVpGsywNs/4i90=;
+	b=PThuAnDUvIuS1HFeAB5d0v5SiyjvBDw0dt9UBf8zNPCEtz9VzB8IeWDGBAUIAP9hjhYW
+	 oyauPYNahskUMjCq7uSsVkA2fEPUevfiAkTa5YwXqcuj7dhDeQEvfncQzyajq2bntPF9A
+	 0R1azGeOBMhDT8xlxX1O6HO0cjM2xvnrikmvEK04aYxLYsbPfZj2l7PyUSoDfunqSJvPZ
+	 WiWDOejBaR7viLpsascp51bzme0NgQmRGM+kyWDggvG/yRnjmmnDBBikMTiIkI2Gdd+MC
+	 HvMgqp7Yezkrzpd+y56jZqkwXx3r4YCPbSWMZ6RglH8meJA54aCP6CLCl4HsdzYzM8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=igHBwCvx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqDFfcFq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A2FD606A31D;
-	Thu, 10 Dec 2026 15:52:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF23E606A31D;
+	Thu, 10 Dec 2026 15:52:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=igHBwCvx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6911F0092B;
-	Thu, 10 Dec 2026 15:52:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqDFfcFq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39AB81F0092B;
+	Thu, 10 Dec 2026 15:52:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917960;
-	bh=phoAijHHDYQUrDZ2diey7N8xMfh0cuXgiR0WzqEvCX0=;
+	s=korg; t=1796917963;
+	bh=nj+MYtpjsgiLglh+R8x6VoJxhhyY1RVpGsywNs/4i90=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=igHBwCvxD8VORFg53KGkxImd/5QFikMjqd9tlW2yxBQP9p0sUAdn2uh2nq7Y6peyr
-	 MgYa2mQB7n4e/DyMFGPlX8ibPZV88WPz98ozu/tsNU7VxDFfNOMh5jYKgdsIuziMr8
-	 0C3dqCMtxKgJ5B/+cHf+UKHhigDJPxJYGCflU9+o=
+	b=tqDFfcFqhag574kdBWNFszrpim5FU+iRLmkm+JKAKL5g7jRkP7V6E3lyVvo3KqC10
+	 /q9Fb72S8nKlnEUC3T5sJSaVmk8/tqZ1hcooISRKyChzTRp2CdTzyb9Dr74bTbsKZp
+	 NTIPMNpNQOIUFz8vA4hTcxB5yYP/9hR111yf+Wvc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrii Tereshchenko <opensource@andrii.net>,
-	Steffen Klassert <steffen.klassert@secunet.com>
-Subject: [PATCH 6.1 415/443] xfrm/compat: pass on the translated length of a socket policy
-Date: Thu, 10 Dec 2026 14:40:18 +0100
-Message-ID: <20261210134031.102921528@linuxfoundation.org>
+	Shance Luo <luoshance@hygon.cn>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	stable@kernel.org
+Subject: [PATCH 6.1 416/443] x86/CPU: Fix FPDSS on Hygon
+Date: Thu, 10 Dec 2026 14:40:19 +0100
+Message-ID: <20261210134031.130004433@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,93 +68,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrii Tereshchenko <opensource@andrii.net>
+From: Shance Luo <luoshance@hygon.cn>
 
-commit 1213df0bc5993e479706c5eba5830243d778f164 upstream.
+commit 4c2abd86d10720ce4a2330c2ca01cca39bd727ab upstream.
 
-xfrm_user_policy() compiles a 32-bit task's translated socket policy
-with the untranslated length, 4 bytes short, so the policy loses its
-last template: an ESP-required socket policy then sends in clear
-text. Have the translator return the translated length.
+Hygon family 0x18 CPUs are affected by the same floating-point divider issue
+as AMD Zen1: the divider can leave partial results of previous operations
+behind, which another attacker thread can sample.
 
-Made with an AI coding assistant, reviewed by the submitter.
+Enable the mitigation.
 
-Fixes: 96392ee5a13b ("xfrm/compat: Translate 32-bit user_policy from sockptr")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrii Tereshchenko <opensource@andrii.net>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Shance Luo <luoshance@hygon.cn>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261119075330.961-1-luoshance@hygon.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/xfrm.h     |    2 +-
- net/xfrm/xfrm_compat.c |   18 ++++++++++++++----
- net/xfrm/xfrm_state.c  |    2 +-
- 3 files changed, 16 insertions(+), 6 deletions(-)
+ arch/x86/kernel/cpu/hygon.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -2066,7 +2066,7 @@ struct xfrm_translator {
- 			struct netlink_ext_ack *extack);
+--- a/arch/x86/kernel/cpu/hygon.c
++++ b/arch/x86/kernel/cpu/hygon.c
+@@ -353,6 +353,9 @@ static void init_hygon(struct cpuinfo_x8
  
- 	/* Translate 32-bit user_policy from sockptr */
--	int (*xlate_user_policy_sockptr)(u8 **pdata32, int optlen);
-+	int (*xlate_user_policy_sockptr)(u8 **pdata32, int *optlen);
- 
- 	struct module *owner;
- };
---- a/net/xfrm/xfrm_compat.c
-+++ b/net/xfrm/xfrm_compat.c
-@@ -626,16 +626,25 @@ static struct nlmsghdr *xfrm_user_rcv_ms
- 	return h64;
- }
- 
--static int xfrm_user_policy_compat(u8 **pdata32, int optlen)
-+static int xfrm_user_policy_compat(u8 **pdata32, int *optlen)
- {
- 	struct compat_xfrm_userpolicy_info *p = (void *)*pdata32;
- 	u8 *src_templates, *dst_templates;
- 	u8 *data64;
- 
--	if (optlen < sizeof(*p))
-+	/* The 64-bit layout only adds tail padding, and the templates
-+	 * after it are the same in both layouts.
-+	 */
-+	BUILD_BUG_ON(sizeof(struct xfrm_userpolicy_info) -
-+		     sizeof(struct compat_xfrm_userpolicy_info) != 4);
-+	BUILD_BUG_ON(offsetof(struct xfrm_userpolicy_info, share) !=
-+		     offsetof(struct compat_xfrm_userpolicy_info, share));
-+	BUILD_BUG_ON(__alignof__(struct xfrm_user_tmpl) > 4);
+ 	/* Hygon CPUs don't need fencing after x2APIC/TSC_DEADLINE MSR writes. */
+ 	clear_cpu_cap(c, X86_FEATURE_APIC_MSRS_FENCE);
 +
-+	if (*optlen < sizeof(*p))
- 		return -EINVAL;
- 
--	data64 = kmalloc_track_caller(optlen + 4, GFP_USER | __GFP_NOWARN);
-+	data64 = kmalloc_track_caller(*optlen + 4, GFP_USER | __GFP_NOWARN);
- 	if (!data64)
- 		return -ENOMEM;
- 
-@@ -644,10 +653,11 @@ static int xfrm_user_policy_compat(u8 **
- 
- 	src_templates = *pdata32 + sizeof(*p);
- 	dst_templates = data64 + sizeof(*p) + 4;
--	memcpy(dst_templates, src_templates, optlen - sizeof(*p));
-+	memcpy(dst_templates, src_templates, *optlen - sizeof(*p));
- 
- 	kfree(*pdata32);
- 	*pdata32 = data64;
-+	*optlen += 4;
- 	return 0;
++	pr_notice_once("Hygon FPDSS bug detected, enabling mitigation.\n");
++	msr_set_bit(MSR_AMD64_FP_CFG, MSR_AMD64_FP_CFG_ZEN1_DENORM_FIX_BIT);
  }
  
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -2545,7 +2545,7 @@ int xfrm_user_policy(struct sock *sk, in
- 			return -EOPNOTSUPP;
- 		}
- 
--		err = xtr->xlate_user_policy_sockptr(&data, optlen);
-+		err = xtr->xlate_user_policy_sockptr(&data, &optlen);
- 		xfrm_put_translator(xtr);
- 		if (err) {
- 			kfree(data);
+ static void cpu_detect_tlb_hygon(struct cpuinfo_x86 *c)
 
 
