@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916304;
-	b=MpkchgqltjGQxtyamhMcPA2sJuRwaAZWJH9Nq2dQ3UTVQou2ckKX6PMgVYMFwYIKLa5D
-	 u/7kxahOur57otHRy+Qt/QffIHhkOQe1k73SpT+aBw7cVeAk2j1NMQjHGNOle9QUqdUIc
-	 o5NkMNd7ix5UXXuqUeXIIFw1wEZ+D25WUq46KYYRRO/gn9KvtOc8WwSpbZwyV72e/JhTB
-	 YbWsLNojCrzC82wjk7sYi/Z9SDj12cvRKh60KLnC8AeFAQyCFXUNEJ7SiPJ6V4tnbpyNQ
-	 suujcXA1SNcrZ2V1E7pmLkB2qW0ZD90hm9lBZfx4pitpr4dcrHaBJyURHuvfTKwcjNA==
+	t=1796916307;
+	b=dYGR3+a0ojgLarZ1yKoBENrAF56WLkNYdLNjvRrJKARsKHa/i3DedKeHQlJMPUw68q+m
+	 qN52nmdNRPCjLSBGlTtyU7n/5/Oq+J6IpP+Jeuqw+k8snogSZ7C8Rl7NUdiqmL+Mfd56V
+	 K7LnVtl7Qz0a2eMyhdbuhu9akhJ6ri95T5loHvmTqxyPX3RSdpNAUE9lCc0akhprKqypH
+	 sxF8u3JK7f7GrysLLJuZwUoIxmUO2k3jlFlpcPiGGkjfLap3wk09wNfgy/J7NGYmbEFAq
+	 x5K9b5giDWplbZpCLqK1V0budm/uXIY0j04Ulsd3jDaGOK+IdSmgbAh0y24uOvC551Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xDqj/ti9M8wLI6fj6UaEIflLSwDaapyv7YbWgTr7MMU=;
-	b=lVHxc4513+0thyO6vegLbDpLRJZrpRrr2+7eCV0KDFM0bVQA8ZPBYU0hQwog/BfhPtq/
-	 6baINkOz1xNVeDsjF1oiVQofbOkfxIe6DSpkB7O6MXqnK4i4ETUk7H83hDZzJi2LNYH17
-	 Vt8ctkRbZlNtcXUpT/FpnoEcrTOVTl8qbiPAHpvISgRZ1DZMG1gviEZE0HHXA6LoWd/uv
-	 36ViIKNc11tcmPOOF5gHaFufdV9EJ0VyiO8BNZQTihnuZ+Tp0eDoj7uuHo6F1SohkL2j0
-	 YmcMn18+0qWYm5iPW7ORisw7CKKtxfsxrTlBWJeYN1j2IqZlyS36VLfIkkf9RdmdGkw==
+	bh=4VFDqffPxnWAPRmRPMLuAvUSYW/Kx+EIhiEfgMzLYTE=;
+	b=aaCTJPPzVXzSwPwKOnHBFfSFxChaRpccJEBzZmzVvkvLJ7SUVHRxcyOVjncRcaK7CpfJ
+	 yB1R6+ksj72QF/ec0xF7gueGdhQqJ2awTzU4INj07aos/1BGkfIfu0ibpyt34U4Aq/TA2
+	 kLc1VDPN6niSkgzQlc2qK5S9PB+IR3rlJh2RIrcojIYaGU7mOuLh5M8Occ8j5WvsgTKrc
+	 cxt8odZ/4kBC0yFD+u0Q3H14KwGFed0imQa2QxPXMG1YeHkoWrJD5iBw7xVD37qFQ9YkM
+	 Zhn1whJ3IZL5G4KvbcYW7HAA2rwmdwFS/Ff1aiflKIDRS2LyZWne1e3QXdn/EmCpLlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c58MCQII;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CNXYLXuo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D78D606A335;
-	Thu, 10 Dec 2026 15:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DBC606A329;
+	Thu, 10 Dec 2026 15:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c58MCQII
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F38501F0092B;
-	Thu, 10 Dec 2026 15:25:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CNXYLXuo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01101F00A10;
+	Thu, 10 Dec 2026 15:25:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916304;
-	bh=xDqj/ti9M8wLI6fj6UaEIflLSwDaapyv7YbWgTr7MMU=;
+	s=korg; t=1796916307;
+	bh=4VFDqffPxnWAPRmRPMLuAvUSYW/Kx+EIhiEfgMzLYTE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c58MCQIIx9KEbYS/S6jP913PT4HSOvc4GbFqalmIKTDNQu2RP3dKJks3KCY4yvAw7
-	 R5jOD093YYQ4oEhvRjwHZ7eHt/PjS5XBVZKufqCRKYucXAAvs4JTYq9xWlHiCB2BW6
-	 j0u6JGmUIMlRiP3ySa5dXxmJgjwOoA7JjWUyc4ys=
+	b=CNXYLXuop1QnGy+1YIK6mfqHtKx8nSr+df3WdzneHV9Jteb9OOURnC8knypco6ncT
+	 jhhHieppL4ADVLoVyjcFo7aNI7NffHyjU6Ked4MOTeUGsG5D5V5N7v5sbRbhU3FgYY
+	 p31N0qoX8zpjlcLNw5ad1KhXGW6Zhw+rlouwMN8Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	syzbot+5307e3bcacec2ce4c2f0@syzkaller.appspotmail.com,
+	Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 330/502] smb: client: dont write back through O_DIRECT handles
-Date: Thu, 10 Dec 2026 14:37:58 +0100
-Message-ID: <20261210134031.925870135@linuxfoundation.org>
+Subject: [PATCH 6.6 331/502] dm: Reject table setup after queue or disk teardown
+Date: Thu, 10 Dec 2026 14:37:59 +0100
+Message-ID: <20261210134031.954200786@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,107 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paulo Alcantara <pc@manguebit.org>
+From: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
 
-[ Upstream commit 0e85145af984f7cae2aadaa694cb8612009027ac ]
+[ Upstream commit ae310e4ad872a42f4707a596e66417f2aaa52826 ]
 
-Writeback uses the first writable handle of the inode, which may have
-been opened with O_DIRECT.  Such handles are opened with
-FILE_NO_INTERMEDIATE_BUFFERING, for which Windows rejects any unaligned
-I/O with STATUS_INVALID_PARAMETER.  Writeback of partly dirty pages and
-of the unaligned tail of a file through one of them fails, so netfs ends
-it with the folios clean and the data never reaches the server.
+A failed table load can leave a mapped device in a state where its
+queue has already been initialized or its disk has been removed, while
+md->type is still DM_TYPE_NONE. A later table load then calls
+blk_mq_init_allocated_queue() on the same queue. If del_gendisk() exited
+the old hardware contexts, blk_mq_exit_hctx() dereferences their cleared
+flush queue pointer.
 
-xfstests generic/051, where fsstress mixes both kinds of opens, loses
-about 1% of its writes this way:
+Reject setup attempts after queue initialization or disk removal. A
+failed request queue initialization still leaves md->tag_set NULL and
+can be retried. Set the request-based disk operations only after that
+initialization succeeds, so an unsuccessful attempt cannot leave a
+bio-based retry with request-based operations.
 
-  smb3_write_err: ... offset=0xde90d7 len=0xbd0b rc=-22
-
-All the rejected writes in a network capture were unaligned writes on a
-no-buffering handle; none of the aligned ones, and none of the unaligned
-ones on regular handles, were.
-
-Prefer a handle that was not opened with O_DIRECT, and use one that was
-only if there is no other.
-
-Fixes: 1013e760d10e ("SMB3: Don't ignore O_SYNC/O_DSYNC and O_DIRECT flags")
-Reviewed-by: David Howells <dhowells@redhat.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Reported-by: syzbot+5307e3bcacec2ce4c2f0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=5307e3bcacec2ce4c2f0
 Cc: stable@vger.kernel.org
-[ sashal: Adapted the cifs_begin_writeback() handle lookup to the three existing writeback sites using FIND_WR_* flags. ]
+Signed-off-by: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
+Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
+[ sashal: Placed the guard before the existing switch to preserve I/O statistics for bio-based devices. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h |  1 +
- fs/smb/client/file.c     | 20 ++++++++++++++++----
- 2 files changed, 17 insertions(+), 4 deletions(-)
+ drivers/md/dm.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 6ff12e9e3417c..6469c9ffc7f60 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1855,6 +1855,7 @@ static inline bool is_replayable_error(int error)
- #define FIND_WR_ANY         0
- #define FIND_WR_FSUID_ONLY  1
- #define FIND_WR_WITH_DELETE 2
-+#define FIND_WR_NO_DIRECT   4
+diff --git a/drivers/md/dm.c b/drivers/md/dm.c
+index ee729dafd924b..6ab55244aa818 100644
+--- a/drivers/md/dm.c
++++ b/drivers/md/dm.c
+@@ -2336,14 +2336,18 @@ int dm_setup_md_queue(struct mapped_device *md, struct dm_table *t)
+ 	struct table_device *td;
+ 	int r;
  
- #define   MID_FREE 0
- #define   MID_REQUEST_ALLOCATED 1
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index daa7e67c00fc2..317aabe107fb3 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -2494,6 +2494,9 @@ cifs_get_writable_file(struct cifsInodeInfo *cifs_inode, int flags,
- 			continue;
- 		if (with_delete && !(open_file->fid.access & DELETE))
- 			continue;
-+		if ((flags & FIND_WR_NO_DIRECT) &&
-+		    (open_file->f_flags & O_DIRECT))
-+			continue;
- 		if (OPEN_FMODE(open_file->f_flags) & FMODE_WRITE) {
- 			if (!open_file->invalidHandle) {
- 				/* found a good writable file */
-@@ -2695,8 +2698,11 @@ cifs_writev_requeue(struct cifs_writedata *wdata)
- 			 */
- 			cifs_undirty_folios(inode, fpos, cur_len);
- 
--		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY,
-+		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_NO_DIRECT,
- 					    &wdata2->cfile);
-+		if (rc)
-+			rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY,
-+						    &wdata2->cfile);
- 		if (!wdata2->cfile) {
- 			cifs_dbg(VFS, "No writable handle to retry writepages rc=%d\n",
- 				 rc);
-@@ -2807,8 +2813,11 @@ static int cifs_partialpagewrite(struct page *page, unsigned from, unsigned to)
- 	if (mapping->host->i_size - offset < (loff_t)to)
- 		to = (unsigned)(mapping->host->i_size - offset);
- 
--	rc = cifs_get_writable_file(CIFS_I(mapping->host), FIND_WR_ANY,
-+	rc = cifs_get_writable_file(CIFS_I(mapping->host), FIND_WR_NO_DIRECT,
- 				    &open_file);
-+	if (rc)
-+		rc = cifs_get_writable_file(CIFS_I(mapping->host), FIND_WR_ANY,
-+					    &open_file);
- 	if (!rc) {
- 		bytes_written = cifs_write(open_file, open_file->pid,
- 					   write_data, to - from, &offset);
-@@ -2986,9 +2995,12 @@ static ssize_t cifs_write_back_from_locked_folio(struct address_space *mapping,
- 	xid = get_xid();
- 	server = cifs_pick_channel(cifs_sb_master_tcon(cifs_sb)->ses);
- 
--	rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY, &cfile);
-+	rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_NO_DIRECT, &cfile);
-+	if (rc)
-+		rc = cifs_get_writable_file(CIFS_I(inode), FIND_WR_ANY, &cfile);
- 	if (rc) {
--		cifs_dbg(VFS, "No writable handle in writepages rc=%d\n", rc);
-+		cifs_dbg(VFS, "%s: couldn't find writable handle: %d\n",
-+			 __func__, rc);
- 		folio_unlock(folio);
- 		goto err_xid;
- 	}
++	/* A failed setup may have left the queue initialized or the disk dead. */
++	if (md->tag_set || test_bit(GD_DEAD, &md->disk->state))
++		return -ENODEV;
++
+ 	switch (type) {
+ 	case DM_TYPE_REQUEST_BASED:
+-		md->disk->fops = &dm_rq_blk_dops;
+ 		r = dm_mq_init_request_queue(md, t);
+ 		if (r) {
+ 			DMERR("Cannot initialize queue for request-based dm mapped device");
+ 			return r;
+ 		}
++		md->disk->fops = &dm_rq_blk_dops;
+ 		break;
+ 	case DM_TYPE_BIO_BASED:
+ 	case DM_TYPE_DAX_BIO_BASED:
 -- 
 2.53.0
 
