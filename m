@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911063;
-	b=B6Cvk30BZ5VCwepYe3i6irQxvpnD9n0IrWbWupKfEDOdvoGQ2L5chofKPwnIWzMbhV35
-	 y3V9OnTZJ9ZTdHQLW5W3k11cfhTFF0m0Qt+ukFm3PX0LlCmFldIbM4LrY7lu0OyJvyIg8
-	 Zyyu32u64JMztZyaI2pU2qeSUFzfe+6Ner5zxu9eRF5C3GWSYM/s7jLfAeGGv2RvmmjPf
-	 99WWiT1enLXmfraKSiEGl8x6UA9hvd2yulY87cJSGZY34zhGEuGdlkyD1mmPfXkTV1Eoz
-	 Rhs+lVWaITgEA2wurhA9go4wdh0+G84dUKFjNip3pY/unVwWQrxS/Xr0YNyrur95viQ==
+	t=1796911066;
+	b=ufZPaYF6i2nhOVeqjHfcaHADRLjvI/Cquh3IQoEU+h5EsI9iZKitq7MddZgq+ex76gRq
+	 FgxwhmSXtfxBK68lDXujiNmiNdHdC6jzODuE6uJjlX74ir7+esAOj8jQl3+ceOV+bgaZA
+	 Cx8F5+rbh0f1N6m/3M8KdvX1ZHte++QHZIDjk18fmZHVKQjwMSKNrbPmT6avDOc/3wCvi
+	 nf6ptA7vRDuvAlwirAQuCZO7uDDSPe9GkdeYc8ON/LVy/pEkkfWza9gnjTJ7JROTNOFFd
+	 r9QnflZg86mTb5uJH0YTRUzC8KWxjn9g2nmtzTzchJcdltqxwjZLu3CZGCTYVEdzmWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911066;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FjFWPWFIj57M9ofr2NWQLgvVWP5H/AFojtSgH1Gh2Ak=;
-	b=32stkCYp4C+hxFZYto31bTrxJ/WHar2jW6fF60cY0Wb7VeTWcFgR4blatAqC75cn03SZ
-	 Y263eRZF5A0aEt0KrnUeyO4QngPLsI/3wqCOJaofX/v2wdP3EGVPQXGBdlyHtUL9jhudW
-	 frP5/lYT8tSOWgWFRUGhovi5rMF4DJTaWgYnxDZrVKNf9rBGm0CU0woScysrwFYz27E35
-	 oZd5Gix7x48Is2nI2G5DRuKPcIZLV+R4RCvqrCV6z+NORH8dTTxBjn55H/rlgrTZjhoKF
-	 HGFd8ryeKWhfQjHRcDKOrY2E3uYyye4Z0McW/QOTq0BP03HcO3IKfu50eVS1WMxo9Dg==
+	bh=6TIe3wfhBkEPbNVETLIG4iNUpnZrb+VvRI120RNbOng=;
+	b=nQoeJmKZR5fQmsl2dtd7Rr99wAf/WlkfTZuwcQQl7l2Vly2vBat2a7qt8JO5tNpJP26u
+	 /4ny0P0FcOWxuytosmfPxLEQ4+GZk7vBZIWJZlEuEXAjSf7f6JGrTOLQskbxqigenNHyp
+	 iAGupE1lD8d1QQM7/U3PbCsrx1nCLfTwOaw38gEyBR5yAz+WIHhoQAN3hLJaCb61OA44M
+	 f7IC+e4II27sGpLjFyrh9AK+QJwtgU4cHDTJ1FpwP19rUIHDeU7PuSCutRBwGhyppWVgG
+	 NtCtVt3nbh4UTdL9SW+5pN3qYbND/hkwhQYnD3G0GCLwnqZbqsAXY0NqgxycRxsjL4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Dbjy/yg3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wujs4Lcq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DFC6606A31D;
-	Thu, 10 Dec 2026 13:57:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0850A606A31A;
+	Thu, 10 Dec 2026 13:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dbjy/yg3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 912D21F0092B;
-	Thu, 10 Dec 2026 13:57:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wujs4Lcq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C96F1F0092B;
+	Thu, 10 Dec 2026 13:57:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911063;
-	bh=FjFWPWFIj57M9ofr2NWQLgvVWP5H/AFojtSgH1Gh2Ak=;
+	s=korg; t=1796911065;
+	bh=6TIe3wfhBkEPbNVETLIG4iNUpnZrb+VvRI120RNbOng=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dbjy/yg3JAaNA2fdQi6kZb4D9dN0GaxswbgNhtScMudvh7TXIMY7zTxkVnhJkIcGq
-	 L1PWYZ896LyIZcCRgR1xnRtVjQm7lLYYFdy645+1WIUWxG4WxCoG6jBUrFNBMV8aH2
-	 kJiTbTfwWX16lPLgliVDJbJaPqXSTMLgXnDZH/II=
+	b=wujs4Lcql4QmPW6bzJCA2el8wOALB6GEXklINcLbzMzGWQcWwKLMRSLzlMY4TowFU
+	 od0Gdfj/XzZYlyTi7wrW1PtZ1SD+wWpHtSWnxnUTh7+93tpQS+CbC5jeAiNL1epWzB
+	 4qE5lakzXQwOcBNPfmyNjGsdVlyCXCtbes/WDhYc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stuart Summers <stuart.summers@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Martin Hodo <martin.hodo@intel.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Jesus Narvaez <jesus.narvaez@intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 335/509] drm/xe/configfs: Fix out-of-bounds read in parse_wa_bb_lines()
-Date: Thu, 10 Dec 2026 14:38:02 +0100
-Message-ID: <20261210134032.230479825@linuxfoundation.org>
+Subject: [PATCH 7.3 336/509] drm/xe/guc: Reject a duplicate deregister-done G2H
+Date: Thu, 10 Dec 2026 14:38:03 +0100
+Message-ID: <20261210134032.255910375@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,49 +70,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stuart Summers <stuart.summers@intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit d271007c14df6c3d712cb4703621d65d79663655 ]
+[ Upstream commit a8b342430e3529cb1773be45115a708213430517 ]
 
-The outer loop advances the cursor unconditionally at the end of each
-iteration. When the last token of a line is terminated by the NUL rather
-than by whitespace, e.g. "echo -n 'rcs cmd 1'", the cursor is already on
-the NUL and the increment steps past the end of the buffer, so the loop
-condition reads out of bounds. The leading strspn(p, " \t\n") already
-skips the line separators, and every iteration consumes at least the
-engine class token, so dropping the increment keeps the loop making
-progress.
+The registered bit is cleared by the first deregister-done, but the
+guc_id is only freed once the deferred destroy work has run, so there is
+a small window of time where a duplicate deregister can go through
+before the guc id is freed. Add an additional check to block a duplicate
+deregister.
 
-Fixes: 39ac06f70062 ("drm/xe/configfs: Add post context restore bb")
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
 
-Signed-off-by: Stuart Summers <stuart.summers@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20261130232438.584409-12-stuart.summers@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-(cherry picked from commit 999f1beb660d95b51da14717afe83ec3464438ac)
+Reported-by: Martin Hodo <martin.hodo@intel.com>
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
+Link: https://patch.msgid.link/20260908231854.1218934-5-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit aa3a67aa98495200ef8ad5e765907954c7673f77)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_configfs.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_guc_submit.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_configfs.c b/drivers/gpu/drm/xe/xe_configfs.c
-index 052cce9621611..eecb0c8f770d1 100644
---- a/drivers/gpu/drm/xe/xe_configfs.c
-+++ b/drivers/gpu/drm/xe/xe_configfs.c
-@@ -734,7 +734,11 @@ static ssize_t parse_wa_bb_lines(const char *lines,
- 	ssize_t dwords = 0, ret;
- 	const char *p;
+diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
+index d8e5c746f27cb..28f7eeb109f9d 100644
+--- a/drivers/gpu/drm/xe/xe_guc_submit.c
++++ b/drivers/gpu/drm/xe/xe_guc_submit.c
+@@ -3244,8 +3244,15 @@ int xe_guc_deregister_done_handler(struct xe_guc *guc, u32 *msg, u32 len)
+ 	if (unlikely(!q))
+ 		return -EPROTO;
  
--	for (p = lines; *p; p++) {
+-	if (!exec_queue_destroyed(q) || exec_queue_pending_disable(q) ||
+-	    exec_queue_pending_enable(q) || exec_queue_enabled(q)) {
 +	/*
-+	 * Each iteration consumes at least the engine class token if it doesn't
-+	 * error out, so the loop always makes progress without advancing @p.
++	 * The registered bit is cleared by the first deregister-done, but the
++	 * guc_id is only freed once the deferred destroy work has run, so the
++	 * lookup above still resolves in between. Checking it here makes a
++	 * duplicate notification an error rather than a second destroy.
 +	 */
-+	for (p = lines; *p;) {
- 		const struct engine_info *info = NULL;
- 		u32 val, val2;
- 
++	if (!exec_queue_registered(q) || !exec_queue_destroyed(q) ||
++	    exec_queue_pending_disable(q) || exec_queue_pending_enable(q) ||
++	    exec_queue_enabled(q)) {
+ 		xe_gt_err(guc_to_gt(guc),
+ 			  "DEREGISTER_DONE: Unexpected engine state 0x%04x, guc_id=%d",
+ 			  atomic_read(&q->guc->state), q->guc->id);
 -- 
 2.53.0
 
