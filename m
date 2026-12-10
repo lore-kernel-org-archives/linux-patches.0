@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911239;
-	b=E7WYTOGR8Oe8fRTEvvZCzxqoCHPRFSWjF5GscDBtxdpIKTldRoiTDhHBj+1Sonix9gyW
-	 NM9Mejt0ueXQyzja8hwReEXqGytZhUNd2S99O+yykQNce7+z2Lb0240wfW6k2cetOYE2Y
-	 EKlfWNjC2tJJf5KiILJ96m4ti1irfyDT/WUtEySgP+DX2ZtWXOCDv8Pd/F2hHZrWprG4m
-	 wsoQUSl3g2Hkzhs7KTlH8qBs+OkPYmb3QX6avygrcyVlxI5KUOgrJfxPrPdSCGlPKEWH5
-	 q80sNs6xD4pbU259Vx+R/8FPvwqrWIciwhw9Ro5U1O7StyeZqdrVRwvb29to1prqBdA==
+	t=1796911242;
+	b=UwmsqsvWBc++hWeJxmpVWz/ciQMlDRCfKVjfWV52g0jofyrGmjV9ljDHBGbzLJ2HEdye
+	 sMuI3gYLd5Pg6QqzIwkV/ob3fN+xq9LrEcCzJIrqDXykx5pTxu0xN9wfP1nsDoz2cv0No
+	 b/SJOZDcw/q6IAJhwfkiottrPXvUBeeDwetUAPtS3kXY+e5bWQSMKYCjTT34ppJuvLgDJ
+	 1nSZGlXI8YLDbDqhKKiTGKVK4jHR73uh7PfoB/p07mEwN57i2QM6Y0MjUNozHoCFm51wg
+	 lcnl3+uLakMGtE1ghd4oFPdkKUJ5xFH/X9EGhDZRvKXGXMfm2CD85063kjvjHsJXlBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RX8zJ52MrEjFF1q14pHpLlZLkzspNBWF8z1qmYrLqms=;
-	b=2qX0WSGTR2R6GzvJrtvuW6W7q0hlXaTvTMPlobqpD6SKH6p+0h7rxspcrExyegoo759Z
-	 pJQaLELpH8YEVd1zGsW6+12FkrG3fMb0Io6Jg8WGDX0O+OjhVKrQoZSdtxbepwKJfQ+G6
-	 xKmKsaCuAcZkBzBIcETQnaIWiQcdbsFYOfaiUDzR8adTy8cVz7Ci6+hP8mxF/+EwQUgII
-	 qSye0Dj7dAEFRSUaOrQFQ9ntY5g6RBMVzD6B0J6KVl8kjWOOn9CYuUdk4IsjVKpoeSQgB
-	 wN8bTMzR4C7To8VuqQc7dBB3XSTrJV1F26AwZRZr1pB4EjcuyS05OOx65X290EHpfGA==
+	bh=oBfKsH2hHRfby80Qbvm7LlYnQXvxnDHEFyoO58HdjXc=;
+	b=4vJCmkC0Yv7/85OnrQ8H6ZbkZ+I30eswQW30tpOA8MMFXSfXX7QHOsxrM/v6zKiyJUVJ
+	 y4yehoZpNO41DeApX3uV0uzOnk/E8ylgJxpjIAQE0bHWhfz83fiNsgV2jE2mmgZY9eN/G
+	 E7XUGkwlpJ6COeH/jchuBnPNQopKlRipV16vj33Tk/3tFScJgvYHG7mgGmXbmDsMuY6uy
+	 T1meS8u/EwneNMHPu9/tFBuOldQsI9kGkSc/Rbfk9h5AtycSuizVhGpyqZlOxf98x9s6Y
+	 R+dwMWLbavd0Bbj9fqhdtmee2ESrBNoHw5tkJstSl1Q8bcbPLtxukPlhPT/0gGLt+wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QY2RUIZV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gj8PsRkr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FFE606A31D;
-	Thu, 10 Dec 2026 14:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE0FA606A327;
+	Thu, 10 Dec 2026 14:00:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QY2RUIZV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494F91F00A06;
-	Thu, 10 Dec 2026 14:00:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gj8PsRkr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEFB1F00936;
+	Thu, 10 Dec 2026 14:00:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911238;
-	bh=RX8zJ52MrEjFF1q14pHpLlZLkzspNBWF8z1qmYrLqms=;
+	s=korg; t=1796911241;
+	bh=oBfKsH2hHRfby80Qbvm7LlYnQXvxnDHEFyoO58HdjXc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QY2RUIZVlDnidnAgHQ83W6p+qt8V1nAOY8GfMFKn3ySgoanyXtttxizoZYBDysOgd
-	 tcSckC45ldRSgEtbnwUAf4EUMGa09rI30kq08/IAyxjBikQ3FxUcayEl4cnlywL+85
-	 QzA1MHSlIarMEze3fWIfxp48R10OtXwPK+dh9t7k=
+	b=Gj8PsRkreTnkxjWlMWkzXvb8+3QJRb2701rjGDZI3DdpIvqqnyxaYEiq6+vrxZyRk
+	 yXasimDL01dy8fQ5dW9pYrQd9Ah5IP/8yyHi/K4xX144IQY3qL17r2m0WLtVCIgWmc
+	 c2xT6pZ5BET7DuXGUJZROD+VNvcKQ7hsX9REiwUs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antoine Tenart <atenart@kernel.org>,
+	sashiko-bot@kernel.org,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 394/509] tracing: Free all event filters after RCU synchronization
-Date: Thu, 10 Dec 2026 14:39:01 +0100
-Message-ID: <20261210134033.803586632@linuxfoundation.org>
+Subject: [PATCH 7.3 395/509] tracing: Fix crash on lseek of recursed_functions file in WRONLY mode
+Date: Thu, 10 Dec 2026 14:39:02 +0100
+Message-ID: <20261210134033.832193662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,339 +69,75 @@ Content-Transfer-Encoding: 8bit
 
 From: Steven Rostedt <rostedt@goodmis.org>
 
-commit 83df541b1f18c8cfde571fe1a9e23ecb61c93613 upstream.
+commit 498a0cd25dc6beb2df2872dc72c082ff6b4813a8 upstream.
 
-The global functions free_event_filter() and ftrace_profile_free_filter()
-do not wait the full tracepoint synchronization needed before freeing a
-filter. That is, if a tracepoint was activated and disabled, there could
-still be an in-flight reading of the tracepoint that accesses the filter.
-If the filter is freed before that RCU synchronization, it could cause a
-use-after-free bug.
+The lseek method for the "recursed_functions" file only handles
+seq_lseek() which is for when the file is opened for reading. If the file
+is opened for WRONLY, it will cause a NULL pointer dereferenced:
 
-Most of the filter freeing code uses a delay_free_filter() call or uses a
-try_delay_free_filter() to wait for the synchronization period to finish
-before freeing the filters.
+Oops: general protection fault, probably for non-canonical address 0xdffffc0000000012: 0000 [#1] SMP KASAN PTI
+ KASAN: null-ptr-deref in range [0x0000000000000090-0x0000000000000097]
+ CPU: 5 UID: 0 PID: 1100 Comm: lseek Not tainted 7.4.0-rc4-test-00006-g4dca8a8ee893 #36 PREEMPT(lazy)
+ Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.17.0-debian-1.17.0-1 04/01/2014
+ RIP: 0010:__mutex_lock+0x162/0x2550
+ Code: 08 84 d2 0f 85 a1 1c 00 00 44 8b 0d 38 cb df 03 45 85 c9 75 29 48 b8 00 00 00 00 00 fc ff df 48 8d 7b 58 48 89 fa 48 c1 ea 03 <80> 3c 02 00 0f 85 a6 1c 00 00 48 3b 5b 58 0f 85 3f 0e 00 00 bf 01
+ RSP: 0018:ffff8881211afd10 EFLAGS: 00010206
+ RAX: dffffc0000000000 RBX: 0000000000000038 RCX: 8000000000000000
+ RDX: 0000000000000012 RSI: ffffffff8588bdfb RDI: 0000000000000090
+ RBP: ffff8881211afe70 R08: 0000000000000001 R09: 0000000000000000
+ R10: ffff8881083f8000 R11: ffffed10247ebc54 R12: 0000000000000000
+ R13: 0000000000000000 R14: dffffc0000000000 R15: 1ffff11024235fac
+ FS:  00007fb27d236780(0000) GS:ffff8882b4581000(0000) knlGS:0000000000000000
+ CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+ CR2: 000055fb6eb6e008 CR3: 000000011d26e006 CR4: 0000000000172ef0
+ Call Trace:
+  <TASK>
+  ? seq_lseek+0x60/0x3d0
+  ? kmem_cache_free+0x14b/0x610
+  ? __pfx___mutex_lock+0x10/0x10
+  ? do_sys_openat2+0xd8/0x180
+  ? seq_lseek+0x60/0x3d0
+  seq_lseek+0x60/0x3d0
+  ? __pfx___x64_sys_openat+0x10/0x10
+  ksys_lseek+0x3c/0xb0
+  do_syscall_64+0xcd/0x6f0
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+ RIP: 0033:0x7fb27d33fa17
+ Code: 8b 05 fd 03 0e 00 64 c7 00 0d 00 00 00 eb b2 e8 ef 98 01 00 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 b8 08 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 8b 15 c9 03 0e 00 f7 d8 64 89 02 48
+ RSP: 002b:00007ffd486d0258 EFLAGS: 00000202 ORIG_RAX: 0000000000000008
+ RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007fb27d33fa17
+ RDX: 0000000000000002 RSI: 0000000000000000 RDI: 0000000000000003
+ RBP: 00007ffd486d0280 R08: 0000000000000000 R09: 0000000000000000
+ R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000002
+ R13: 00007fb27d482000 R14: 00007ffd486d03b0 R15: 000055fb6eb6cdd8
+  </TASK>
+ Modules linked in:
+ ---[ end trace 0000000000000000 ]---
 
-The try_delay_free_filter() allocates a temporary list object to use to
-hold the filters to attach to the RCU and work queue callbacks. If the
-allocation fails, it simply calls the trace RCU synchronization needed in
-the function (causing the caller to wait).
-
-Since filters are only created when used there's no reason to create a
-separate descriptor to hold the RCU and work queue fields. Just add them
-to the struct event_filter structure and then use the filter itself to
-add it to the RCU lists for freeing. This means that the
-try_delay_free_filter() call will always succeed.
-
-Instead of having a separate item and list head descriptor for the freeing
-of the filters, the event_filter itself is used. For freeing a list of
-filters, use the first one as the list_head and attach the rest to that
-filter and send that first one to the RCU function callbacks.
-
-The try_delay_free_filter() is replaced with a free_filter_init() that
-will initialize the filter->list to be an empty list and send it through
-the delay logic.
-
-Now update the free_event_filter() and the ftrace_profile_free_filter()
-functions to use the new free_filter_init() so that their filters wait the
-necessary duration before being freed. This also removes a lot of code and
-makes it simpler.
+A helper function "tracing_lseek()" already exists for this use case. Have
+the file_operations for the recursed_functions file use that.
 
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261201155010.3f9d268d@gandalf.local.home
-Fixes: a9d0aab5eb33 ("tracing: Fix regression of filter waiting a long time on RCU synchronization")
-Reported-by: Antoine Tenart <atenart@kernel.org>
-Tested-by: Antoine Tenart <atenart@kernel.org>
-Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-atenart@kernel.org/
+Link: https://patch.msgid.link/20261125162834.2df4c684@gandalf.local.home
+Fixes: 773c16705058e ("ftrace: Add recording of functions that caused recursion")
+Reported-by: sashiko-bot@kernel.org
+Closes: https://sashiko.dev/?list=org.kernel.vger.linux-trace-kernel#/patchset/20260502174741.39636-1-yashsuthar983%40gmail.com
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.h               |    5 +
- kernel/trace/trace_events_filter.c |  153 +++++++++++--------------------------
- 2 files changed, 54 insertions(+), 104 deletions(-)
+ kernel/trace/trace_recursion_record.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1592,6 +1592,11 @@ struct prog_entry;
- struct event_filter {
- 	struct prog_entry __rcu	*prog;
- 	char			*filter_string;
-+	struct list_head	list;
-+	union {
-+		struct rcu_head		rcu;
-+		struct rcu_work		rwork;
-+	};
+--- a/kernel/trace/trace_recursion_record.c
++++ b/kernel/trace/trace_recursion_record.c
+@@ -217,7 +217,7 @@ static const struct file_operations recu
+ 	.open           = recursed_function_open,
+ 	.write		= recursed_function_write,
+ 	.read           = seq_read,
+-	.llseek         = seq_lseek,
++	.llseek         = tracing_lseek,
+ 	.release        = recursed_function_release,
  };
  
- struct event_subsystem {
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1350,11 +1350,6 @@ static void __free_filter(struct event_f
- 	kfree(filter);
- }
- 
--void free_event_filter(struct event_filter *filter)
--{
--	__free_filter(filter);
--}
--
- static inline void __remove_filter(struct trace_event_file *file)
- {
- 	filter_disable(file);
-@@ -1373,45 +1368,31 @@ static void filter_free_subsystem_preds(
- 	}
- }
- 
--struct filter_list {
--	struct list_head	list;
--	struct event_filter	*filter;
--};
--
--struct filter_head {
--	struct list_head	list;
--	union {
--		struct rcu_head		rcu;
--		struct rcu_work		rwork;
--	};
--};
--
--static void free_filter_list(struct filter_head *filter_list)
-+static void free_filter_list(struct event_filter *filter_list)
- {
--	struct filter_list *filter_item, *tmp;
-+	struct event_filter *filter_item, *tmp;
- 
- 	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
--		__free_filter(filter_item->filter);
- 		list_del(&filter_item->list);
--		kfree(filter_item);
-+		__free_filter(filter_item);
- 	}
--	kfree(filter_list);
-+	__free_filter(filter_list);
- }
- 
- static void free_filter_list_work(struct work_struct *work)
- {
--	struct filter_head *filter_list;
-+	struct event_filter *filter_list;
- 
--	filter_list = container_of(to_rcu_work(work), struct filter_head, rwork);
-+	filter_list = container_of(to_rcu_work(work), struct event_filter, rwork);
- 	free_filter_list(filter_list);
- }
- 
- static void free_filter_list_tasks(struct rcu_head *rhp)
- {
--	struct filter_head *filter_list = container_of(rhp, struct filter_head, rcu);
-+	struct event_filter *filter = container_of(rhp, struct event_filter, rcu);
- 
--	INIT_RCU_WORK(&filter_list->rwork, free_filter_list_work);
--	queue_rcu_work(system_dfl_wq, &filter_list->rwork);
-+	INIT_RCU_WORK(&filter->rwork, free_filter_list_work);
-+	queue_rcu_work(system_dfl_wq, &filter->rwork);
- }
- 
- /*
-@@ -1420,43 +1401,25 @@ static void free_filter_list_tasks(struc
-  * Instead of waiting for it, simply call these via the call_rcu*()
-  * variants.
-  */
--static void delay_free_filter(struct filter_head *head)
-+static void delay_free_filter(struct event_filter *filter)
- {
--	call_rcu_tasks_trace(&head->rcu, free_filter_list_tasks);
-+	if (!filter)
-+		return;
-+	call_rcu_tasks_trace(&filter->rcu, free_filter_list_tasks);
- }
- 
--static void try_delay_free_filter(struct event_filter *filter)
-+static void free_filter_init(struct event_filter *filter)
- {
--	struct filter_head *head;
--	struct filter_list *item;
-+	if (!filter)
-+		return;
- 
--	head = kmalloc_obj(*head);
--	if (!head)
--		goto free_now;
--
--	INIT_LIST_HEAD(&head->list);
--
--	item = kmalloc_obj(*item);
--	if (!item) {
--		kfree(head);
--		goto free_now;
--	}
--
--	item->filter = filter;
--	list_add_tail(&item->list, &head->list);
--	delay_free_filter(head);
--	return;
--
-- free_now:
--	/* Make sure the filter is not being used */
--	tracepoint_synchronize_unregister();
--	__free_filter(filter);
-+	INIT_LIST_HEAD(&filter->list);
-+	delay_free_filter(filter);
- }
- 
--static inline void __free_subsystem_filter(struct trace_event_file *file)
-+void free_event_filter(struct event_filter *filter)
- {
--	__free_filter(event_filter(file));
--	file->filter = NULL;
-+	free_filter_init(filter);
- }
- 
- static inline void event_set_filter(struct trace_event_file *file,
-@@ -1475,47 +1438,33 @@ static void filter_free_subsystem_filter
- 					  struct event_filter *filter)
- {
- 	struct trace_event_file *file;
--	struct filter_head *head;
--	struct filter_list *item;
-+	struct event_filter *filter_list = NULL;
-+	struct event_filter *efilter;
- 
--	head = kmalloc_obj(*head);
--	if (!head)
--		goto free_now;
--
--	INIT_LIST_HEAD(&head->list);
-+	if (filter) {
-+		filter_list = filter;
-+		INIT_LIST_HEAD(&filter->list);
-+	}
- 
- 	list_for_each_entry(file, &tr->events, list) {
- 		if (file->system != dir)
- 			continue;
--		item = kmalloc_obj(*item);
--		if (!item)
--			goto free_now;
--		item->filter = event_filter(file);
--		list_add_tail(&item->list, &head->list);
--		event_clear_filter(file);
--	}
- 
--	item = kmalloc_obj(*item);
--	if (!item)
--		goto free_now;
--
--	item->filter = filter;
--	list_add_tail(&item->list, &head->list);
--
--	delay_free_filter(head);
--	return;
-- free_now:
--	tracepoint_synchronize_unregister();
-+		efilter = event_filter(file);
-+		if (!efilter)
-+			continue;
- 
--	if (head)
--		free_filter_list(head);
-+		if (!filter_list) {
-+			filter_list = efilter;
-+			INIT_LIST_HEAD(&efilter->list);
-+		} else {
-+			list_add_tail(&efilter->list, &filter_list->list);
-+		}
- 
--	list_for_each_entry(file, &tr->events, list) {
--		if (file->system != dir || !file->filter)
--			continue;
--		__free_subsystem_filter(file);
-+		event_clear_filter(file);
- 	}
--	__free_filter(filter);
-+
-+	delay_free_filter(filter_list);
- }
- 
- int filter_assign_type(const char *type)
-@@ -2302,14 +2251,14 @@ static int process_system_preds(struct t
- 				char *filter_string)
- {
- 	struct trace_event_file *file;
--	struct filter_list *filter_item;
- 	struct event_filter *filter = NULL;
--	struct filter_head *filter_list;
-+	struct event_filter *filter_list;
-+	struct event_filter *efilter;
- 	bool fail = true;
- 	int ret = -ENOMEM;
- 	int err;
- 
--	filter_list = kmalloc_obj(*filter_list);
-+	filter_list = kzalloc_obj(*filter_list);
- 	if (!filter_list)
- 		return -ENOMEM;
- 
-@@ -2338,18 +2287,16 @@ static int process_system_preds(struct t
- 			fail = false;
- 		}
- 
--		filter_item = kzalloc_obj(*filter_item);
--		if (!filter_item)
--			goto fail_mem;
--
--		list_add_tail(&filter_item->list, &filter_list->list);
- 		/*
- 		 * Regardless of if this returned an error, we still
- 		 * replace the filter for the call.
- 		 */
--		filter_item->filter = event_filter(file);
-+		efilter = event_filter(file);
- 		event_set_filter(file, filter);
- 		filter = NULL;
-+
-+		if (efilter)
-+			list_add_tail(&efilter->list, &filter_list->list);
- 	}
- 
- 	if (fail)
-@@ -2516,7 +2463,7 @@ int apply_event_filter(struct trace_even
- 
- 		event_clear_filter(file);
- 
--		try_delay_free_filter(filter);
-+		free_filter_init(filter);
- 
- 		return 0;
- 	}
-@@ -2539,9 +2486,7 @@ int apply_event_filter(struct trace_even
- 			filter_disable(file);
- 
- 		event_set_filter(file, filter);
--
--		if (tmp)
--			try_delay_free_filter(tmp);
-+		free_filter_init(tmp);
- 	}
- 
- 	return err;
-@@ -2591,7 +2536,7 @@ void ftrace_profile_free_filter(struct p
- 	struct event_filter *filter = event->filter;
- 
- 	event->filter = NULL;
--	__free_filter(filter);
-+	free_filter_init(filter);
- }
- 
- struct function_filter_data {
-@@ -2938,7 +2883,7 @@ static __init int ftrace_test_event_filt
- 
- 		mutex_unlock(&event_mutex);
- 
--		__free_filter(filter);
-+		free_filter_init(filter);
- 
- 		if (test_pred_visited) {
- 			printk(KERN_INFO
 
 
