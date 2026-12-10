@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912089;
-	b=sOXJNI+BlhZCnnDLWzNoYFhc0ZQaiE1jIh69BYASZd1ggjaolXCFQvvv4fpDoKkKpE74
-	 4/n/B8c5uU5qF120zSZKQopy69wvthVlQAdE8i5q+Y69/ntsuSNSO+BSuvZtzK0f1HEYK
-	 ozUfebVMvaykXv2NZN/iX4K1TISQOQeeL/GO+t0oQuHkUMZFMMAACUmWHKTLpR/fM2ZSF
-	 Gsz/ZSymVQxCDOrAhIjRARiU7PPOtBdOYULpTaYLZLwbSs+zs8eHWnuHHWZKkNpnLgO0A
-	 kA3vJXRn6voD7E2iUCNEP+LrCW86SfpVZjlBD4dfP1wlH111olbWfiqCYdctCvZSOLg==
+	t=1796912092;
+	b=CVtg/nYFkIcaym+JDXVKObagHXP02gdpKr8XnzVRJnyEI3eUYRFCD7TamC0J6uPDjEMw
+	 VSzUKtpLAJZXVFsEYXa0GeCZgU7e3sJapEddo+J4+NhYIgdPc/3ZFISGeUy8v7937er0r
+	 kAN2vp4+ZakVOmF2VSoJyLebJNjc/kWT4du/gTPVIK456loxk4XtlzlcHVXNVQW6TiNiG
+	 UufSFRBWAH4KMhNBLUlH4hFU3qyUM10SK60veP3Ar8YIy0X7mBtvAY0yGdQKBgh3EeZgE
+	 cp6hrbLId9N1VCB9rkf4Opp5xkke1PMK5kFp1R9qBD7f0WkjhLCzAZgZxMLutVqWkVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912089;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912092;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qJp2tPwkRaXwU65fmbq1tGKQ4CYkgg4ZmWIrrEJTaSc=;
-	b=RjaCKakyUyZjnlinPm0/DXLIPRb1neMcE47UELCkDgQlKOSB343aMryEXqvmINjhAL6E
-	 hneCAF2komls3qZy03LcnMdKsH0sG7FXsS0naN3LQsIJwyOHJPKfAHpL8L2bdlZWy6sIV
-	 Dx43+vpifUBhD1RqINwUKtA6D1LeLgUSMB11YR06of3U1DB+UeHfvl38W5PsUqYpRqkZA
-	 TRo9TfrbPuQKW6oHT3dpQydnkENdGGeDWbm7wGKKlABpK0uqEVYOkByVLlGT7PKXqjL37
-	 jxsYaAApvvfvo7xScsrX4C8QclRJN2QWghD7XG2MH9rN8AQ6Y36u3/y4baZi2Z18YOQ==
+	bh=vOTi8Nsc2mG+slN35/oLgm1F7y3Lj/bJaCDAkbHtoQ8=;
+	b=TjgPE/OJZh/18nzUiUaC1o49O3u7ba0W2Ghkcj/3JHEdk48nEltXhUAwR8PG1wXx5Hxh
+	 BZXDKI9zYKCrf1JdE67964rkgOCnDbudwi+z6Pz2FSzT+nWMqnatc/EwjZLQPg4l2otdT
+	 oAX6qw7jnUDaNJfNasudduubEIAqMUIxttHjkQzBYpmQnFLuRwamxM8Bn5XCaU/smosF2
+	 VqEkhEsMA8eiu8sD8qKEYKB1MtgY/oSAz/aShinM8Merp9SeSSS2qa3VJdxlqRwmaD7Rh
+	 E6Py/vtIuxM+ltYGkJNlOxfIiJhqhg3cvdlFrb1OBiKKhR+Ta47EcR81Ycm6qfItmZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxaJq2lD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jo2rDekA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEF50606A339;
-	Thu, 10 Dec 2026 14:14:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B24606A687;
+	Thu, 10 Dec 2026 14:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AxaJq2lD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D01C1F00936;
-	Thu, 10 Dec 2026 14:14:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jo2rDekA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF4A1F0092B;
+	Thu, 10 Dec 2026 14:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912088;
-	bh=qJp2tPwkRaXwU65fmbq1tGKQ4CYkgg4ZmWIrrEJTaSc=;
+	s=korg; t=1796912091;
+	bh=vOTi8Nsc2mG+slN35/oLgm1F7y3Lj/bJaCDAkbHtoQ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AxaJq2lD0WSN6dRwkfmsbL9UdEdfLSu9DIGVGOie7a8AGmD8v7L8SaZ6TXLTHhjhE
-	 151MLAZ6hkC4yhd0HBL2WOkm/pIt59Ev7huUXni9jWlDTluPthc9k+g4j5II8Afc3D
-	 AF74bc8Py21UQwMKIqQF+sm3pw98BnYqH/mNtIhs=
+	b=Jo2rDekAUos9ZHZv9fulWVbLrrNgPOXgFEO1GT/Qo+IKzPUIpbg9cD/hU5/wY0Tb7
+	 kz/P91DUmhNBUbw+/2mid5peuuxb+i3IdRp6406ss9BTE9guQ/SQGe5+FFfBAwpRN2
+	 zLx69SIrb6NGVt+3fAnh5vKizhFu/O2dstukTPA8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michal Dzik <michal.dzik@streamunlimited.com>,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Andrey Misiurov <amisiurov@cloudlinux.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 183/588] Bluetooth: hci_conn: Terminate a BIG before its periodic advertising
-Date: Thu, 10 Dec 2026 14:34:15 +0100
-Message-ID: <20261210134036.825790796@linuxfoundation.org>
+Subject: [PATCH 6.18 192/588] ieee802154: keep the original error after a netns rollback
+Date: Thu, 10 Dec 2026 14:34:24 +0100
+Message-ID: <20261210134037.057764798@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,150 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Dzik <michal.dzik@streamunlimited.com>
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-[ Upstream commit 8b55108e8ebf0c8b670035066afc42f70e9543e0 ]
+[ Upstream commit 006dfe9c1d686698e76c72872dac22d3962a9ece ]
 
-terminate_big_sync() disables the periodic advertising of a broadcast
-source and removes its advertising set first, and only then terminates
-the BIG: the same order in which they are created rather than the
-reverse. Every BIG has an associated periodic advertising train, which
-carries its BIGInfo ([Vol 6] Part B, Section 4.4.6.9), and the BIG
-exists until the controller reports HCI_LE_Terminate_BIG_Complete
-([Vol 4] Part E, Section 7.8.105), so removing the set first leaves a
-BIG without its train.
+cfg802154_switch_netns() moves all of a phy's netdevs into a new netns. If
+one move fails, it jumps to the errout label and moves the already-moved
+netdevs back to the old netns.
 
-Steps to reproduce, with btmon running: open an ISO socket for a BIS
-with BT_ISO_QOS and BT_ISO_BASE, connect() it, which creates a BIG
-with that one BIS, and close() it 3 s later.
+That rollback loop overwrites the same 'err' variable with the result of
+each move-back. The move-backs succeed, so 'err' ends up 0 and the function
+returns 0 -- success -- even though nothing moved and the phy stayed in the
+old netns. nl802154_wpan_phy_netns() then tells userspace the move worked.
 
-A Synaptics SYN43756 controller, with a 6.18.2 based vendor kernel,
-answers LE Terminate BIG with a Command Status, then sends 2690 vendor
-events instead of LE Terminate BIG Complete and answers no command
-after that, in 5 of 5 runs:
+Give the rollback loop its own 'err' so the original error survives and is
+returned.
 
-  < HCI Command: LE Set Periodic Advertising Enable (0x08|0x0040)
-          Periodic advertising: Disabled (0x00)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Set Extended Advertising Enable (0x08|0x0039)
-          Extended advertising: Disabled (0x00)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Success (0x00)
-  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
-          BIG Handle: 0x01
-  > HCI Event: Command Status (0x0f) plen 4
-          Status: Success (0x00)
-  > HCI Event: Vendor (0xff) plen 244
-
-The Zephyr controller (on an nRF54L15), with a 7.3-rc2 based kernel,
-does not remove the advertising set of a BIG, in 5 of 5 runs:
-
-  < HCI Command: LE Remove Advertising Set (0x08|0x003c)
-  > HCI Event: Command Complete (0x0e) plen 4
-          Status: Command Disallowed (0x0c)
-  < HCI Command: LE Terminate Broadcast Isochronous Group (0x08|0x006a)
-
-  Bluetooth: hci1: Opcode 0x203c failed: -16
-
-It terminates the BIG, but the advertising set stays in the controller
-and as an advertising instance in the host.
-
-Terminate the BIG first, and make hci_le_terminate_big_sync() wait for
-HCI_LE_Terminate_BIG_Complete, as hci_disconnect_sync() waits for
-HCI_Disconnection_Complete, before the advertising is disabled and
-removed. A controller that does not send the event delays the teardown
-by HCI_CMD_TIMEOUT, after which the advertising is disabled and removed
-as before. hci_iso_term_big_sync(), which terminates a BIG created after
-its BISes were closed, waits for the event too. The wait is in the
-cmd_sync work, so the teardown of one BIG cannot interleave with the
-creation of the next one on the same advertising set.
-
-With that, both controllers send LE Terminate BIG Complete, and the
-periodic advertising is disabled, the advertising disabled and the set
-removed after it, all with Success, in 5 of 5 runs with each.
-
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Signed-off-by: Michal Dzik <michal.dzik@streamunlimited.com>
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261120065750.3274661-1-amisiurov@cloudlinux.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci.h |  2 ++
- net/bluetooth/hci_conn.c    | 17 +++++++++++------
- net/bluetooth/hci_sync.c    |  9 +++++++--
- 3 files changed, 20 insertions(+), 8 deletions(-)
+ net/ieee802154/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index 87b3f99e6ebf1..029baf6f5e431 100644
---- a/include/net/bluetooth/hci.h
-+++ b/include/net/bluetooth/hci.h
-@@ -2899,6 +2899,8 @@ struct hci_evt_le_create_big_complete {
- 	__le16  bis_handle[];
- } __packed;
- 
-+#define HCI_EVT_LE_TERM_BIG_COMPLETE	0x1c
+diff --git a/net/ieee802154/core.c b/net/ieee802154/core.c
+index c0b8712018a16..f471744175182 100644
+--- a/net/ieee802154/core.c
++++ b/net/ieee802154/core.c
+@@ -255,6 +255,8 @@ int cfg802154_switch_netns(struct cfg802154_registered_device *rdev,
+ 	list_for_each_entry_continue_reverse(wpan_dev,
+ 					     &rdev->wpan_dev_list,
+ 					     list) {
++		int err;
 +
- #define HCI_EVT_LE_BIG_SYNC_ESTABLISHED 0x1d
- struct hci_evt_le_big_sync_established {
- 	__u8    status;
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 692b4b58d4797..6c7ca7415bfeb 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -790,18 +790,23 @@ static void bis_list(struct hci_conn *conn, void *data)
- static int terminate_big_sync(struct hci_dev *hdev, void *data)
- {
- 	struct iso_list_data *d = data;
-+	int err = 0;
- 
- 	bt_dev_dbg(hdev, "big 0x%2.2x bis 0x%2.2x", d->big, d->bis);
- 
-+	/* Only terminate BIG if it has been created. Terminate it before the
-+	 * periodic advertising that carries its BIGInfo, in the reverse order
-+	 * of creating them: some controllers fail to terminate a BIG whose
-+	 * advertising set has already been removed.
-+	 */
-+	if (d->big_term)
-+		err = hci_le_terminate_big_sync(hdev, d->big,
-+						HCI_ERROR_LOCAL_HOST_TERM);
-+
- 	hci_disable_per_advertising_sync(hdev, d->bis);
- 	hci_remove_ext_adv_instance_sync(hdev, d->bis, NULL);
- 
--	/* Only terminate BIG if it has been created */
--	if (!d->big_term)
--		return 0;
--
--	return hci_le_terminate_big_sync(hdev, d->big,
--					 HCI_ERROR_LOCAL_HOST_TERM);
-+	return err;
- }
- 
- static void terminate_big_destroy(struct hci_dev *hdev, void *data, int err)
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 168fff8c6e21c..906b419e720b7 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2140,8 +2140,13 @@ int hci_le_terminate_big_sync(struct hci_dev *hdev, u8 handle, u8 reason)
- 	cp.handle = handle;
- 	cp.reason = reason;
- 
--	return __hci_cmd_sync_status(hdev, HCI_OP_LE_TERM_BIG,
--				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
-+	/* Wait for HCI_LE_Terminate_BIG_Complete, so the periodic advertising
-+	 * of the BIG is not disabled while the BIG is still being terminated.
-+	 */
-+	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_TERM_BIG,
-+					sizeof(cp), &cp,
-+					HCI_EVT_LE_TERM_BIG_COMPLETE,
-+					HCI_CMD_TIMEOUT, NULL);
- }
- 
- int hci_schedule_adv_instance_sync(struct hci_dev *hdev, u8 instance,
+ 		if (!wpan_dev->netdev)
+ 			continue;
+ 		wpan_dev->netdev->netns_immutable = false;
 -- 
 2.53.0
 
