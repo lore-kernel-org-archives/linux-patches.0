@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914700;
-	b=ykdMIiLC0e4zVp7kUWcectLVolfvuBY5dRrtOcoXYydx3Xv4T299s6fJ6LwKm0zfWa1M
-	 GnNKbF5PjOIkcHYVSLmffPqiW89/1ZTQ6ZqhA8ahKUtHHXnW3LsNGwtKI5P9Qwzauee2f
-	 LbHrOf5TgZp/CVsExeNfT6EqtHcEWbOFB7l5Srjtax1w8GSqtGzMTHRjk2/AwnZZNOpWd
-	 XjqY2n5og3kGostHPiEXtcGQr299LZZ9IuHcln1VIm38SRzKoo9SuxpWR0VFb2dh2CMw+
-	 Og98RTmdfD15gNKfSccJ/Odj/lQN8FfG6Uij7dKzNnHJDqLCbbWAjpXtEKFXAJptd3Q==
+	t=1796914702;
+	b=p4bo6hErqIAmXwCLDq4nLLz6Y3xnWfW/G3OowAwI+3XU6pQvFKh0aUW0myjYYB+ByEuc
+	 x2RcBpYCNcHT4jVgAORYjDty3GDVsYKh6kgFOQqZQru02x+lFjwL9+sFsN+PiBJP1THIu
+	 HhmOwYfLpjcAq6zfxuV6cR/dudInzFuVjhmOzdnCxzOr7mEYDs/CXoLVz9dK7PhuoXodr
+	 yTP4w6IyNyZLE5X2dSe2TFtKg2oqEviUUSapUZ01/XtgrgFUOp/hBCD6z0+7iJ16PYjJ+
+	 rm30sS/8/ugUFFl1RoOTSwnGgQ7p40BMD+jNuqxGri+uAMLoGxE2DSzYKt2kGpKfahA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
-	b=wWsygVCPXcgtMhDJuSxtrQjZDNm8rIEWtQ52gK6KSYU1Pm0oZYRruPj7GOtsmeUyuNpK
-	 w5qcue/rS9OlPZJW5cNw6dKj4FIOOYAzk0wIbxxoeuqahjFHoRtPVf9/eYIyFbxO33fHx
-	 KQqys4KP7NHkDOTH/p5PHIgHFlCgA0rU+TswWPQkI3kQkpViXQEhcqDHvJwRkn9CT0RfN
-	 bPYl9FsjvJlVlcvofqTUuW3fXMLzqInx+9K7bV1fUB3JG+Ub0dmwdwhqf6ZVFBP+T1cBT
-	 KfQuo6iLNcJhq43CHyfgllSw0DpWCmSuDmWYW6A38C3rmAIaCtNxf9LW0SB+l+3qT5g==
+	bh=sq24X+yA9baleicXNGzLu60PLi0n1aIq8r1omJE+L0g=;
+	b=U+YJRF96AvrF9V4xTmuFQCF6q9TkX3anfZ70DE4SAD2xaMNR4oYOJKkTAw5+Gin33dA9
+	 Q6wpUcc+r/akJXAIl+KSHMi5EsQgatMChzyZJGzrHfLWMJSGpSUg4Kv/fiqkJFla1DHCV
+	 HqsztbORREqFdyQH8ekIi+O3BtUIn6wXYeCBNfoSXNAPo2wPwZyiU+a/hEu+3dTQeCDq8
+	 uq39GIoYt77QgM2VyA3ZxdW4qLFD88UI2RF1NxPGzs3tIjSbtU5TUmOe5itnInokCWTdO
+	 sgZHS3mSlb1TJA9PCndcLFOScfJL4pR2DgG2YhlVwTLU/wYxEFJacqxiK3/wlbEDNtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QTz98s6b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12291606A329;
-	Thu, 10 Dec 2026 14:58:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB4D606A31D;
+	Thu, 10 Dec 2026 14:58:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XzYorbv3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B65A1F00A11;
-	Thu, 10 Dec 2026 14:58:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QTz98s6b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE351F00A04;
+	Thu, 10 Dec 2026 14:58:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914699;
-	bh=rCUpxGZVtfpf7mvf9oROXOGtiCX+FSWZzw075acCNwg=;
+	s=korg; t=1796914702;
+	bh=sq24X+yA9baleicXNGzLu60PLi0n1aIq8r1omJE+L0g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XzYorbv3LEmU7PrnYaeqp0RSwVsE3uJ/guZVzWzTP/Gg8mfGsMgUGGd5brM7Z4ZhB
-	 qYvTVbYCPfud3VJb/RCqWqrx1mk++FtX980P8YzL0fMdhN2B1EOvwa4jA19iZjy/tO
-	 0WDd5gQwra8V1WuSYsVCpCbXYfyPK5wEcWpSak1w=
+	b=QTz98s6buU/KzLiLCH4orVCZMJGcqPWJsU44JjmDBTTnJdUHidTu62cUoM3mu/wSV
+	 ynKgZAOWjL1cXWbSuMs03sp5QHtaINhvoYhPYiMEJIOCnn3UjG+rlus9hV5GrGJbKX
+	 Y5sIrnsT7+E5vsyIgBGlhh//J2cYAAlCbt7gGHSM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Walle <mwalle@kernel.org>,
-	Long Zhao <longzhao@ambarella.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Chuck Lever <cel@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 362/592] gpio: regmap: free the irqchip if adding the irq domain fails
-Date: Thu, 10 Dec 2026 14:37:13 +0100
-Message-ID: <20261210134041.539979395@linuxfoundation.org>
+Subject: [PATCH 6.12 363/592] libfs: end offset readdir at positions past DIR_OFFSET_EOD
+Date: Thu, 10 Dec 2026 14:37:14 +0100
+Message-ID: <20261210134041.562904425@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,47 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Long Zhao <longzhao@ambarella.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 80415a6ff295b03dab98ef55598c72be66945d82 ]
+[ Upstream commit 45eb9737058fa78a73f17a5da55c8cb482c6d5bb ]
 
-gpio_regmap_register() creates a regmap irqchip and then calls
-gpiochip_irqchip_add_domain(). If that call fails, the error path
-only removes the gpiochip, so the irqchip and its domain leak.
+offset_dir_llseek() takes any position up to LONG_MAX but
+offset_readdir() only skips the walk for DIR_OFFSET_EOD itself. For a
+position past it mas_find_rev() starts the walk at the highest offset
+in the directory. So an lseek() past the end makes the next
+getdents64() return the whole directory again.
 
-Free the irqchip there when this function allocated it. An external
-irq domain is not affected: irq_chip_data stays NULL and the caller
-owns that domain.
+Before commit b9b588f22a0c ("libfs: Use d_children list to iterate
+simple_offset directories") the walk went up from the position and
+found nothing past the end, and dcache_readdir() returns nothing there
+either. So only walk for positions below DIR_OFFSET_EOD.
 
-Fixes: 553b75d4bfe9 ("gpio: regmap: Allow to allocate regmap-irq device")
-Cc: Michael Walle <mwalle@kernel.org>
-Signed-off-by: Long Zhao <longzhao@ambarella.com>
-Reviewed-by: Michael Walle <mwalle@kernel.org>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261103-gpio-regmap-irqchip-leak-v1-1-d038a20840f7@ambarella.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Placed the unchanged upstream block immediately before err_free_bitmap because there is only one bitmap cleanup label. ]
+Fixes: b9b588f22a0c ("libfs: Use d_children list to iterate simple_offset directories")
+Link: https://patch.msgid.link/20261101-work-libfs-offset_readdir-v2-3-c621125b56d1@kernel.org
+Reviewed-by: Chuck Lever <cel@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-regmap.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ fs/libfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index 0eee7fca39df8..2801bcf91fb97 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -327,6 +327,11 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+diff --git a/fs/libfs.c b/fs/libfs.c
+index 028f2cf729d5d..b4664a864689d 100644
+--- a/fs/libfs.c
++++ b/fs/libfs.c
+@@ -559,7 +559,7 @@ static int offset_readdir(struct file *file, struct dir_context *ctx)
  
- err_remove_gpiochip:
- 	gpiochip_remove(chip);
-+
-+#ifdef CONFIG_REGMAP_IRQ
-+	if (gpio->irq_chip_data)
-+		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-+#endif
- err_free_bitmap:
- 	bitmap_free(gpio->fixed_direction_output);
- err_free_gpio:
+ 	if (!dir_emit_dots(file, ctx))
+ 		return 0;
+-	if (ctx->pos != DIR_OFFSET_EOD)
++	if (ctx->pos < DIR_OFFSET_EOD)
+ 		offset_iterate_dir(file, ctx);
+ 	return 0;
+ }
 -- 
 2.53.0
 
