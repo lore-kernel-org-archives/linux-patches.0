@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911574;
-	b=G2/hnzR67FH30RRDYYwApqny5nkG14NNQoAbqgyQQjh3c5ku1o5EPJJ1r6UdfEj7CXMp
-	 tJOsKRoLCMkFImQ8fXkMxfC61jBlDIZ5iHZa+7Ud+hVPQkYyO0YWF2kE52yhAzHMfmHC6
-	 Q75gjiAvfMZ++vVVQgL07zS5XdmNl0fB6wqTEPFXg0Nbf0Ea05MUF34WSj3c0y4oOUO6i
-	 ntW8FkbNr2Jn5ceTKlhsY8OTNJsLOz5Z9OU6IEfAgMdXFeGTLuEiiwYShDaG0I7tH7g55
-	 P3qGbF7+9yPoWXvO1XjLEBdLa6Nj1oIQSpciNcm7/tDiGXk6bkEdc4OxcdR1af+7M0g==
+	t=1796911577;
+	b=sVwGhixaFuCjqhJ7HQyimcWp+MuX3zMd3Y+GEnrHLO1yFGtDmqoNZY69PPyU1iuiRBUF
+	 awcnSExuohpH2qyD4EEfnxUCot1RVChhKVHuYCJfv9z0k36D8eeZ36uZ69MgrPvnfgyAy
+	 dIbuu9Jqbwq3/XO5x+jRoTSGPOyXLZgRS+Z5RAoPSXuU3ZwLP46XZwH5zP9xoJRnd5Udb
+	 VXvnHKSFALPSTro7CJ82R8MOZhsMpONYWFy0lbs68zST0Z3CeCwwzqBeGoBOfmRG2Q+kH
+	 dOAT7O3ySxGo4GprH3G7lVxdpOMzprwkfaS8eqjnF+AJwHBwyrhDBtNipdihq/41DXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=M6MYdFMfb7XFM+y3sDcX8hNT5Mh546l1OtkEduYpe7Y=;
-	b=3mN+EbznfKg7Jf7NtoGFQfPJy99HHDEcfNYjM23jANio6PCcJ/8PYL2DKde2RYGNnmvj
-	 NvabQ8+wlCWoTTBoNjkuJzk+hB86Z/oYaZRQLjkfyLZcpdZR4CQ5m4e+Vm4+yX4T/fbyT
-	 1HyUjU6UxSCZQWTlP6VRNFZOSWzxW90/+s1Arw2q0IdQNLaYy9mhVPStQ53UkD7lgIwlp
-	 pJJcht1ZY0xd2X1lVPTOTMTLiJCO4AGx4WE+UogPr3yENOe9nZjsg0eZ/2CI4011R7nPi
-	 iEyGKxMsXk9L7oI1Oxtg88zNWfa/bw5PCncLFBXSSpkjuj87oo04Avi6Mnf67A0WC4A==
+	bh=OkYMgBOuSBUvdY6W54fuIAIHBlgSGMSHvJfAhnkSYvY=;
+	b=ExrqMag4Zfq0vLYbzmkeVzzgF4IQNfabt9pKvbTVL5zSR68ZEgfEnQJQzoAzF1YT2Pwy
+	 Zu5M/vEXT/5T+ui7+gDjH/KFTQJHO5/oq/nD6RuB6RxpRP0ppH5iMg/AplZwrDFmKMI1U
+	 KCXS4Xaswsk9MSQYffkTgRRrCcAVW/z0FJ1VfaMkA6/F1v4csiuVjlcC0qVSbB9EhAGir
+	 ytBNMehkVE9UhfnW4PpbirFwhykzIUHcpdfSQCXKlM/xGcOhfyI6duArfW5nTFv6+kDV0
+	 aM3sK0deAmAdBnHjZa7IjygncwDiaYVwrWlpgnsbu9CdnlYuL8nPrae5YUauiLrLn0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXsmDb0C;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N7wJXENp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E413606A32E;
-	Thu, 10 Dec 2026 14:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9471606A32E;
+	Thu, 10 Dec 2026 14:06:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vXsmDb0C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702551F0092B;
-	Thu, 10 Dec 2026 14:06:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N7wJXENp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EA6F1F00936;
+	Thu, 10 Dec 2026 14:06:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911574;
-	bh=M6MYdFMfb7XFM+y3sDcX8hNT5Mh546l1OtkEduYpe7Y=;
+	s=korg; t=1796911576;
+	bh=OkYMgBOuSBUvdY6W54fuIAIHBlgSGMSHvJfAhnkSYvY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vXsmDb0C7uaxqLsND+th8twwbXeFQDU9m/A/6OkTodaSZUgHpyBA7hU74PoxnEIhL
-	 tsZDKFZJ9z8LESaHfQfZ+DLkV2oOcAMinSEw5V+LHD08F+/Rb3EsQ9iqNr8gw/jrkW
-	 mF92UVk3GycyErrSZ+Xowv12diZk0/kLTQmt9D5Y=
+	b=N7wJXENpq1fkAN8IgMRyymBvy+elQ0eKhHvcAErKXjRf4qzo8x3mLAD0C92MAt1kg
+	 PgvNWONr9jr+JymPsptD2ok1Zl7fH+l9EA+BK2MCQWlvFQxShkozbJdp0HCHwBOk7a
+	 OiH3Xcy0aukL+QCZLLnTdImklaNTEJO61H/wSAnY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	David Collin <davidcollin899@gmail.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Subject: [PATCH 7.3 496/509] usb: dwc3: host: fix props[] overflow when all quirks are enabled
-Date: Thu, 10 Dec 2026 14:40:43 +0100
-Message-ID: <20261210134036.504516634@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Justin Chen <justin.chen@broadcom.com>,
+	Al Cooper <alcooperx@gmail.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Neill Kapron <nkapron@google.com>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 7.3 497/509] usb: gadget: bdc: the resume callback is optional
+Date: Thu, 10 Dec 2026 14:40:44 +0100
+Message-ID: <20261210134036.529482360@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,37 +71,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Collin <davidcollin899@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 81cd3d5170197e618526927d23619ae6ca22a2ae upstream.
+commit f859addb3f88d69e2a27c7361a3178e33951a99a upstream.
 
-props[] is sized for exactly the number of properties
-dwc3_host_init() can populate, leaving no slot for the NULL
-terminator property_entries_dup() requires when usb3_lpm_capable,
-usb2_lpm_disable, and the <=3.00a PED quirk are all true. Size
-props[] for one more slot.
+handle_link_state_change() tests gadget_driver->suspend before it calls
+it and sets DEVICE_SUSPENDED, but calls gadget_driver->resume untested
+when the link comes back. gadgetfs has a suspend callback and no resume
+callback: with it the first bus resume ends in a call of NULL.
 
-Fixes: 8da7644493b4 ("usb: dwc3: Specify maximum number of XHCI interrupters")
-Cc: stable@kernel.org
-Signed-off-by: David Collin <davidcollin899@gmail.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20260905164448.209348-2-davidcollin899@gmail.com
+Fixes: efed421a94e6 ("usb: gadget: Add UDC driver for Broadcom USB3.0 device controller IP BDC")
+Cc: stable <stable@kernel.org>
+Cc: Justin Chen <justin.chen@broadcom.com>
+Cc: Al Cooper <alcooperx@gmail.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: Neill Kapron <nkapron@google.com>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-7-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/dwc3/host.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/gadget/udc/bdc/bdc_udc.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/dwc3/host.c
-+++ b/drivers/usb/dwc3/host.c
-@@ -130,7 +130,7 @@ out:
- 
- int dwc3_host_init(struct dwc3 *dwc)
- {
--	struct property_entry	props[6];
-+	struct property_entry	props[7];
- 	struct platform_device	*xhci;
- 	int			ret, irq;
- 	int			prop_idx = 0;
+--- a/drivers/usb/gadget/udc/bdc/bdc_udc.c
++++ b/drivers/usb/gadget/udc/bdc/bdc_udc.c
+@@ -218,7 +218,8 @@ static void handle_link_state_change(str
+ 	case BDC_LINK_STATE_RESUME:
+ 		dev_dbg(bdc->dev, "Resumed from Suspend\n");
+ 		if (bdc->devstatus & DEVICE_SUSPENDED) {
+-			bdc->gadget_driver->resume(&bdc->gadget);
++			if (bdc->gadget_driver->resume)
++				bdc->gadget_driver->resume(&bdc->gadget);
+ 			bdc->devstatus &= ~DEVICE_SUSPENDED;
+ 		}
+ 		break;
 
 
