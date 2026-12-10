@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917715;
-	b=5WWwocGAYHZqjriGv2XyMP0J2QqjjNl1T5Ni4pV55bal4isN5gd8vh4fh38moFW8kLyk
-	 CmCsC/UwmXiSbS5EGgUF4/BFrcPTuWttP6q0opp6y/UfQpn1dmZOs1NUkXBrs+OBYYOsm
-	 K62/XGCa29U6zuc+z8kaoL1FqS2P+xdg645L2zRH1Ih4QVFZqjh9+WH1UNYJCVJ2oxEKA
-	 DRgCZjinqnxZnXiRJGZnJ9yu42hOPAgT/Ui41Ak0Cb4yBr5eybtTAeEsC5P0kqNb5g3sf
-	 yNDtNpMpbOjkp5LrRhaMsEAuBhbgoDVmLVq/s7xgjka+3Uy8WtkpX8wkekJhoard67Q==
+	t=1796917718;
+	b=I2033cBVM64oTEh6e/9C9/X1WO8mkgqePtgjl4DyL9xS8poxPx5ikAKJhiZvMARKVxCT
+	 TK/TWvQ6e0Dn5pOxKYqMQ5wi5dPKCei+kB0I/9aarAXJ+BkBDqW5eD0J8pBgSrJOiYZPX
+	 DW+0KeZc9rPUGtVkdvh18tXy1e345ZQlQ0EkaXy+TmPBm55adSeQUztlklEM/rvqWiCnw
+	 9s6m1Xynaw3b3Xj6YoPx6uEFLLzNvaMX3ifcPHsEBLgmMryURLbyLmezoB7+B1+o+bgqX
+	 1+swY5jLNsUQL3RIP4lAMEZ8/Elb+AuUXh1BxgPYbSujTd0pq9hIbeT3hQVHtiMKofA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917715;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oxVZar8PQ45r7ZlraDpJoGe5Q1eOXh0+ZqVtyY0yUXM=;
-	b=meRk+hn0JKNCDIr+RaSP/x7QUME8YQAHkNcRDFTxBRVTdNWDFwgEhKk2t8bYp+fCPUUW
-	 6kyAkWqoSwNHer+lPYAYE7dKWe001zq3asXwpuO5U/FVMg6fSV10NRm2Q9sQ0JBLhW3xY
-	 QhN+Bylep0JU8DkB/Wf7wyws239N58QaohBX/9ubTG5NSrbL7427qF7VPFoJIfhVIsaB1
-	 0cLx3ykRhMRsVEA2QEIcXS6CBoDU4WXchbbAT/KTS0SOYgTjGrVhWD+ADuYA+RNHnEtIO
-	 ntVTUNuSoDY6J0FUic+IAlsCkzJRnhx3uwk4gCYIRd8SlJIFrSVz6VPn5+hkCb3bh1w==
+	bh=o8NrN6MMJGhCDOR+mvflIKvgy49/HIcz0BFbS27YSdQ=;
+	b=OJt+tv6DeMYDIF82ChyvdbmaVlE366kpr6W1J/MXR5wP0ORk640frpwrUnVhVxg6b/pm
+	 QxfUul7su8oolVKGB/sk1S4He6bLs5BNNQAO2iN9Zc7s6HQJJCxZmffB3WJZDInmC6kGp
+	 lGNc8ENYlcfLqqx3noRXCQ0l0Yf2y+zHIohjt2Lk4BmUWBySOj4duWcZiSIC8iqLC0n2n
+	 iYPThQ5gGd0SMntTwAMT5DnJwgT6Vmmytr5Go38hD0FTR6MR5sSlhkIsuJJNUTVLv2nhy
+	 CsPFJQ8LBv0z7m4WopbOqC+6/Q75QK1gejps6CDj/ittn+qFPPx1AmRii6+UeMQtyQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jd3hDi9+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uDVJ0pmE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70E6606A31D;
-	Thu, 10 Dec 2026 15:48:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9756606A31A;
+	Thu, 10 Dec 2026 15:48:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jd3hDi9+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 372D11F0092B;
-	Thu, 10 Dec 2026 15:48:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uDVJ0pmE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 069E81F0092B;
+	Thu, 10 Dec 2026 15:48:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917715;
-	bh=oxVZar8PQ45r7ZlraDpJoGe5Q1eOXh0+ZqVtyY0yUXM=;
+	s=korg; t=1796917718;
+	bh=o8NrN6MMJGhCDOR+mvflIKvgy49/HIcz0BFbS27YSdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jd3hDi9+z7WJW9kcSZRw7KvTx+U9Pw3tpWq7xsrqT27pFKCB87bkaftOhsyPg432q
-	 yU/u+vzIEeJTgnGaTMvCpqRo3HUyjJYXKYddfl7+9tn1Pc/yYVc5Fp0ACccE0LT5Wj
-	 OUaqNLkbxT/dvu4k0e9n1nWzWdtP4oxPzmIAtJKM=
+	b=uDVJ0pmE6lb74jL0iSsRZFXI1yccHHlLgdkcm//U1zgVddWTMMTtPc1OiwOGyaMJR
+	 IZPvWimulyT421WbsSDvBDkmyULZ5SVvrm8mZ0VOgZ4GeXDwJJW62AljMlVwUSN7M2
+	 CSDDDkQlo8zbpRMEo8v+0+xFtv8v3/pJXgg7Itqo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikhail Malyshev <mike.malyshev@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Demi Marie Obenour <demi@invisiblethingslab.com>,
+	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 329/443] io_uring/io-wq: apply the current cpuset to new workers
-Date: Thu, 10 Dec 2026 14:38:52 +0100
-Message-ID: <20261210134028.853803411@linuxfoundation.org>
+Subject: [PATCH 6.1 312/443] efi: Apply allowlist to EFI configuration tables when running under Xen
+Date: Thu, 10 Dec 2026 14:38:35 +0100
+Message-ID: <20261210134028.404304105@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,137 +70,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikhail Malyshev <mike.malyshev@gmail.com>
+From: Demi Marie Obenour <demi@invisiblethingslab.com>
 
-[ Upstream commit 0659e44ce739ecd856164c75a5325b7959a2921d ]
+[ Upstream commit c0fecaa44dc341d86e4ce96efcda9ea8b4c106af ]
 
-Since commit 84eacf177faa ("io_uring/io-wq: inherit cpuset of cgroup in
-io worker"), io_wq_create() copies the cpuset of the creating task into
-wq->cpu_mask, and io_init_new_worker() gives each new worker that copy.
-A cpuset change, or a move of the task to another cgroup, updates the
-workers that exist but not the copy, so workers started later run on
-the CPUs the cgroup had when the io-wq was created, which may since
-have been given to other tasks. Workers come and go for the life of the
-io-wq, and a worker that cpuset moved is also retired at its next idle
-timeout and replaced on the old CPUs.
+As it turns out, Xen does not guarantee that EFI boot services data
+regions in memory are preserved, which means that EFI configuration
+tables pointing into such memory regions may be corrupted before the
+dom0 OS has had a chance to inspect them.
 
-Keep wq->cpu_mask for the affinity of the io-wq itself, all CPUs or the
-mask set with IORING_REGISTER_IOWQ_AFF, and intersect it with the cpuset
-of the worker when the worker starts, falling back to the cpuset if the
-two do not intersect, as __set_cpus_allowed_ptr() does. Use the same
-mask in the idle exit test, and go back to all CPUs when the registered
-affinity is removed.
+This is causing problems for Qubes OS when it attempts to perform system
+firmware updates, which requires that the contents of the EFI System
+Resource Table are valid when the fwupd userspace program runs.
 
-Fixes: 84eacf177faa ("io_uring/io-wq: inherit cpuset of cgroup in io worker")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mikhail Malyshev <mike.malyshev@gmail.com>
-Link: https://patch.msgid.link/20261111162705.1150983-1-mike.malyshev@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Adapted queue-wide CPU affinity handling to use each NUMA worker pool’s mask, preserving node-local defaults at pool creation and affinity reset. ]
+However, other configuration tables such as the memory attributes table
+or the runtime properties table are equally affected, and so we need a
+comprehensive workaround that works for any table type.
+
+So when running under Xen, check the EFI memory descriptor covering the
+start of the table, and disregard the table if it does not reside in
+memory that is preserved by Xen.
+
+Co-developed-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Demi Marie Obenour <demi@invisiblethingslab.com>
+Tested-by: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Stable-dep-of: 6863183e8b65 ("x86/efi: Disregard the INITRD and MEMATTR config tables after kexec")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io-wq.c | 36 +++++++++++++++++++++++-------------
- 1 file changed, 23 insertions(+), 13 deletions(-)
+ drivers/firmware/efi/efi.c | 13 ++++++++++---
+ drivers/xen/efi.c          | 25 +++++++++++++++++++++++++
+ include/linux/efi.h        | 10 ++++++++++
+ 3 files changed, 45 insertions(+), 3 deletions(-)
 
-diff --git a/io_uring/io-wq.c b/io_uring/io-wq.c
-index 0300bc6d17aeb..d6a8d6f521279 100644
---- a/io_uring/io-wq.c
-+++ b/io_uring/io-wq.c
-@@ -735,9 +735,18 @@ static int io_wqe_worker(void *data)
- 			break;
- 		}
- 		if (!ret) {
-+			cpumask_var_t cpus;
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index 45a5d4fbd16b4..a7b7216a17fe9 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -592,13 +592,20 @@ static __init int match_config_table(const efi_guid_t *guid,
+ 	int i;
+ 
+ 	for (i = 0; efi_guidcmp(table_types[i].guid, NULL_GUID); i++) {
+-		if (!efi_guidcmp(*guid, table_types[i].guid)) {
+-			*(table_types[i].ptr) = table;
++		if (efi_guidcmp(*guid, table_types[i].guid))
++			continue;
 +
- 			last_timeout = true;
--			exit_mask = !cpumask_test_cpu(raw_smp_processor_id(),
--							wqe->cpu_mask);
-+			exit_mask = false;
-+			if (alloc_cpumask_var(&cpus, GFP_KERNEL)) {
-+				cpuset_cpus_allowed(current, cpus);
-+				if (cpumask_intersects(cpus, wqe->cpu_mask))
-+					cpumask_and(cpus, cpus, wqe->cpu_mask);
-+				exit_mask = !cpumask_test_cpu(raw_smp_processor_id(),
-+							      cpus);
-+				free_cpumask_var(cpus);
-+			}
++		if (!efi_config_table_is_usable(guid, table)) {
+ 			if (table_types[i].name[0])
+-				pr_cont("%s=0x%lx ",
++				pr_cont("(%s=0x%lx unusable) ",
+ 					table_types[i].name, table);
+ 			return 1;
  		}
++
++		*(table_types[i].ptr) = table;
++		if (table_types[i].name[0])
++			pr_cont("%s=0x%lx ", table_types[i].name, table);
++		return 1;
  	}
  
-@@ -787,9 +796,18 @@ void io_wq_worker_sleeping(struct task_struct *tsk)
- static void io_init_new_worker(struct io_wqe *wqe, struct io_worker *worker,
- 			       struct task_struct *tsk)
- {
-+	cpumask_var_t cpus;
+ 	return 0;
+diff --git a/drivers/xen/efi.c b/drivers/xen/efi.c
+index 3c792353b7308..fb321cd6415a4 100644
+--- a/drivers/xen/efi.c
++++ b/drivers/xen/efi.c
+@@ -328,3 +328,28 @@ int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
+ 
+ 	return 0;
+ }
 +
- 	tsk->worker_private = worker;
- 	worker->task = tsk;
--	set_cpus_allowed_ptr(tsk, wqe->cpu_mask);
-+	/* Without a mask, the worker keeps its creator's CPUs. */
-+	if (alloc_cpumask_var(&cpus, GFP_KERNEL)) {
-+		cpuset_cpus_allowed(tsk, cpus);
-+		if (cpumask_intersects(cpus, wqe->cpu_mask))
-+			cpumask_and(cpus, cpus, wqe->cpu_mask);
-+		set_cpus_allowed_ptr(tsk, cpus);
-+		free_cpumask_var(cpus);
++bool __init xen_efi_config_table_is_usable(const efi_guid_t *guid,
++                                           unsigned long table)
++{
++	efi_memory_desc_t md;
++	int rc;
++
++	if (!efi_enabled(EFI_PARAVIRT))
++		return true;
++
++	rc = efi_mem_desc_lookup(table, &md);
++	if (rc)
++		return false;
++
++	switch (md.type) {
++	case EFI_RUNTIME_SERVICES_CODE:
++	case EFI_RUNTIME_SERVICES_DATA:
++	case EFI_ACPI_RECLAIM_MEMORY:
++	case EFI_ACPI_MEMORY_NVS:
++	case EFI_RESERVED_TYPE:
++		return true;
++	default:
++		return false;
 +	}
++}
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index effbf903ed882..927854fcc1ba5 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -1362,4 +1362,14 @@ struct linux_efi_initrd {
+ /* Header of a populated EFI secret area */
+ #define EFI_SECRET_TABLE_HEADER_GUID	EFI_GUID(0x1e74f542, 0x71dd, 0x4d66,  0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b)
  
- 	raw_spin_lock(&wqe->lock);
- 	hlist_nulls_add_head_rcu(&worker->nulls_node, &wqe->free_list);
-@@ -1242,7 +1260,6 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- {
- 	int ret, node, i;
- 	struct io_wq *wq;
--	cpumask_var_t allowed_mask;
- 
- 	if (WARN_ON_ONCE(!data->put_work || !data->free_work || !data->do_work))
- 		return ERR_PTR(-EINVAL);
-@@ -1263,9 +1280,6 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 	wq->do_work = data->do_work;
- 
- 	ret = -ENOMEM;
--	if (!alloc_cpumask_var(&allowed_mask, GFP_KERNEL))
--		goto err;
--	cpuset_cpus_allowed(current, allowed_mask);
- 	for_each_node(node) {
- 		struct io_wqe *wqe;
- 		int alloc_node = node;
-@@ -1278,8 +1292,7 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 		wq->wqes[node] = wqe;
- 		if (!alloc_cpumask_var(&wqe->cpu_mask, GFP_KERNEL))
- 			goto err;
--		if (!cpumask_and(wqe->cpu_mask, cpumask_of_node(node), allowed_mask))
--			cpumask_copy(wqe->cpu_mask, allowed_mask);
-+		cpumask_copy(wqe->cpu_mask, cpumask_of_node(node));
- 		wqe->node = alloc_node;
- 		wqe->acct[IO_WQ_ACCT_BOUND].max_workers = bounded;
- 		wqe->acct[IO_WQ_ACCT_UNBOUND].max_workers =
-@@ -1303,7 +1316,6 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 	wq->task = get_task_struct(data->task);
- 	atomic_set(&wq->worker_refs, 1);
- 	init_completion(&wq->worker_done);
--	free_cpumask_var(allowed_mask);
- 	return wq;
- err:
- 	io_wq_put_hash(data->hash);
-@@ -1314,7 +1326,6 @@ struct io_wq *io_wq_create(unsigned bounded, struct io_wq_data *data)
- 		free_cpumask_var(wq->wqes[node]->cpu_mask);
- 		kfree(wq->wqes[node]);
- 	}
--	free_cpumask_var(allowed_mask);
- err_wq:
- 	kfree(wq);
- 	return ERR_PTR(ret);
-@@ -1486,8 +1497,7 @@ int io_wq_cpu_affinity(struct io_uring_task *tctx, cpumask_var_t mask)
- 			else
- 				ret = -EINVAL;
- 		} else {
--			if (!cpumask_and(wqe->cpu_mask, cpumask_of_node(i), allowed_mask))
--				cpumask_copy(wqe->cpu_mask, allowed_mask);
-+			cpumask_copy(wqe->cpu_mask, cpumask_of_node(i));
- 		}
- 	}
- 	rcu_read_unlock();
++bool xen_efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table);
++
++static inline
++bool efi_config_table_is_usable(const efi_guid_t *guid, unsigned long table)
++{
++	if (!IS_ENABLED(CONFIG_XEN_EFI))
++		return true;
++	return xen_efi_config_table_is_usable(guid, table);
++}
++
+ #endif /* _LINUX_EFI_H */
 -- 
 2.53.0
 
