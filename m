@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912217;
-	b=I0on9dd8WRdUZNTLAFk+fQgpiys7uSwEopu+gprNNilz9rg5z2r8BNBTvF+3VxvKmvaU
-	 1cfnJKL5NBRiNQdNAsvoTygNNHrutG9Rfz8uyq1LrVpXcuvhsNDVkNuMErxGxTQY++3Op
-	 EvqQfgWi+OZEcSfszVbO+rVRrLJcBWQVe+J6a6qcy2XyZ0gB34zYIWi+gDUU+ENWQ0AzD
-	 2ovGa3qVwn5rzBdL15z/glzGmpBVAEPh3emHj4s2EugfH1r9Zl0SZtWddhVDCpcjuy9S8
-	 yycCKniqvDA0ptMfCnDbovgEDCOAp7dyz9YYkcBk8Heo9DsVC5wW0nlNzQY6Wnv4R2w==
+	t=1796912220;
+	b=Wjc+XQqoxbrfTdWo8raIVn7VbvXjdhybM844BY5ogX9taNgU3cImgCrwRfuO+irdjaQ+
+	 35TFL1NJtJ2Hr96jSVXkMAO1lR29DNUzOY1CJPvf8iyajf6iDB7M0FZUGLZbsOQmlhhET
+	 QEXtfHUUbyOPle7qHlOMk0YXmhJIh1xuHHmhuZZOzFBXAYksylxppsOY/iQK8wohNjM8n
+	 S8ZP21oKVUf4ty+/BD+XIBrP9WdgmSSvJr+CPFcQ4o4TBrO5uD8Qqnv0QZc6e2WFCqqv3
+	 haVjBKEEhSBRskBEMJr7eOSm13ubcvc27UG7fGQJ7weivE6a8zGXOWjZ5otc5GzdWEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hmkuS7rBXWtSaMp8rTYXtDG29Tpd0jSwmtIGy5O7MzI=;
-	b=w4HjEwdkXEpdu5FGoKVrYYzzc0Cnr9q0mwpCk4hmJM6PaPONvMWl3ge98NaK+Rt70pO8
-	 iWECyVaFs5U85pB3ERg7UsG0YPfKJkdraaobMMHlEgmjhMP5aDqXpaBD0Fyyf+6Imr3fw
-	 kPPqTsaGCKhoiZXT9RkI96xbWLZ53gxo2ITl8mTAZ2obhXXQOs72hDrwl/aoPUG82amQD
-	 SvzCOzdY4jX/Jbw/xnB9ahaTe9S8yJmxjVZJZzHLDXIkea+peYNUH4AQzRgC4+BT+a1OW
-	 bQxt01nGoGn6vnuMm30tSvfXhBvXZVmOthrWoUP3e/rNKMvsOEBKUtOAobYRsNmE93w==
+	bh=LCo3z1WHoVowk0H6YqkMxUAmt7GzFvmYJ0CS35YafK4=;
+	b=1Cf8aAp5O3Wm7+g7RxHZ5/KZthNtFOuCvUxZzwbKh/38LzgPc9qp4AagzocAM0negCuD
+	 rN7NCg7S6AMdGlX1Ifaec8MTqbbDrfm6XE6W9XuaXMrbgjnJZgbXd+1lcM8SKF9yA3epZ
+	 EuN/dFJk22Ba5I4VJdguATBpR0duwtog8zyX+5Bcsl1T1oWCs3YcCTldAziLRsvP01544
+	 /6JqBb/KhqD0k27z1EUQMZIrPcKN0WbOecXgeXy72Z/RNNUD7AcTxV8jbUpDDOfBI3nOH
+	 Vwi1piTee8YaG80zcRGvWzKzZv5r1qhWStFgdfHlJGvI+PZCFnfySs3m+IZanJunG9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xzk11yOP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDOOLsh0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DA8606A31A;
-	Thu, 10 Dec 2026 14:16:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDDC606A31A;
+	Thu, 10 Dec 2026 14:17:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xzk11yOP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93711F0092B;
-	Thu, 10 Dec 2026 14:16:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zDOOLsh0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B35DB1F0092B;
+	Thu, 10 Dec 2026 14:16:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912217;
-	bh=hmkuS7rBXWtSaMp8rTYXtDG29Tpd0jSwmtIGy5O7MzI=;
+	s=korg; t=1796912220;
+	bh=LCo3z1WHoVowk0H6YqkMxUAmt7GzFvmYJ0CS35YafK4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xzk11yOPXL2bnrGPUtzdbK9ZKDAxWIfJesEGwbVLQlYIaRb/LccYbH1+xTZrOiZte
-	 EwSV5vISt/P6TVP7LWC1Va5syH+fTyxCh3Wx5kny9nUtrpTQ6auLzDE0hsifIE2TDT
-	 QmzSl1PcoNSGhddahBeduUHYJwdIao5WCmq2uT2k=
+	b=zDOOLsh0UaR/WNZ0GwyULT6fmcypjj1TOR48Ii/A8uaeivwMANgou6DmT2np0R85R
+	 q2DMM1fyhg1H7zMknT0iKhHkhlXM3EUuxZZ92ZzNaZp86AkFpYU/WT8TsIXcMGCInM
+	 gjoI++3oQ3glzfR5FKo7lvGbpc7pQJ8u/9VOYNPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Jin Qi <jinvas@126.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 237/588] gpio: xlp: Unregister the GPIO chip on unbind
-Date: Thu, 10 Dec 2026 14:35:09 +0100
-Message-ID: <20261210134038.176041550@linuxfoundation.org>
+Subject: [PATCH 6.18 238/588] net/mlx5e: fix NULL pointer dereference in arfs_create_groups()
+Date: Thu, 10 Dec 2026 14:35:10 +0100
+Message-ID: <20261210134038.200861041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,37 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Jin Qi <jinvas@126.com>
 
-[ Upstream commit 00d1323b10c6d34d7b47fd9a9da8026c6f43214c ]
+[ Upstream commit 21a41535cf1730fb2dceed58d6fbd53f6d297f8a ]
 
-The XLP driver registers its GPIO chip without removing it on unbind.
-The GPIO chip and its IRQ parent array are both managed allocations.
+arfs_create_groups() creates up to two flow groups in ft->g[], and
+increments ft->num_groups for each group that was created successfully.
+If creating the second group fails, the error path frees ft->g and sets
+it to NULL, but leaves ft->num_groups at 1.
 
-Use managed GPIO registration so the chip is removed before its
-backing storage is freed.
+The only caller, arfs_create_table(), calls mlx5e_destroy_flow_table() on
+the error path, which calls mlx5e_destroy_groups(). The latter walks
+ft->g[] from ft->num_groups - 1 down to 0 and dereferences ft->g[0].
+Since ft->g was freed and set to NULL, this is a NULL pointer
+dereference, and the kernel oopses.
 
-Fixes: ff7188000679 ("gpio: xlp: GPIO controller for Netlogic XLP SoCs")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261128110229.875394-3-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+The same error path also leaks the flow group that was created
+successfully before the failure, since ft->g is freed without the group
+being destroyed.
+
+Freeing ft->g here was added by commit 3c6d5189246f ("net/mlx5e: fix a
+double-free in arfs_create_groups"). Before that commit, the group
+failure path did not touch ft->g at all, so the caller destroyed the
+flow groups that had been created and then freed the array. That
+commit fixed a double free in the allocation failure path by freeing
+ft->g here as well, and in doing so changed the group failure path
+too.
+
+Rather than also resetting ft->num_groups, leave the free of ft->g to
+the caller: mlx5e_destroy_flow_table() frees ft->g exactly once, and
+also destroys the flow groups that were created. This fixes the NULL
+pointer dereference and the leak, while keeping the double free fixed.
+
+The bug was hit on a virtual mlx5 device whose firmware answers host
+mailbox commands. The device took longer than the firmware's own
+timeout to answer one CREATE_FLOW_GROUP command, so the firmware
+reported the command as failed even though the device had completed it.
+The host then took the error path and oopsed:
+
+  Oops [#1]
+  epc : mlx5e_destroy_groups+0x38/0x6c
+   ra : mlx5e_destroy_flow_table+0x10/0x30
+  status: 0000000200000120 badaddr: 0000000000000000 cause: 000000000000000d
+
+Note that the host oopses on any error returned by CREATE_FLOW_GROUP,
+no matter where the error comes from, so the trigger is not specific to
+that firmware.
+
+The fix has not been tested: the patched kernel was not booted, only the
+original crash was reproduced.
+
+Fixes: 3c6d5189246f ("net/mlx5e: fix a double-free in arfs_create_groups")
+Signed-off-by: Jin Qi <jinvas@126.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261124091455.1714-2-jinvas@126.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-xlp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpio/gpio-xlp.c b/drivers/gpio/gpio-xlp.c
-index aede6324387f4..9921869ef015a 100644
---- a/drivers/gpio/gpio-xlp.c
-+++ b/drivers/gpio/gpio-xlp.c
-@@ -293,7 +293,7 @@ static int xlp_gpio_probe(struct platform_device *pdev)
- 	girq->default_type = IRQ_TYPE_NONE;
- 	girq->handler = handle_level_irq;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+index 93cf23278d93c..043cb020e8015 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c
+@@ -266,10 +266,8 @@ static int arfs_create_groups(struct mlx5e_flow_table *ft,
+ 		return -ENOMEM;
  
--	err = gpiochip_add_data(gc, priv);
-+	err = devm_gpiochip_add_data(&pdev->dev, gc, priv);
- 	if (err < 0)
- 		return err;
+ 	in = kvzalloc(inlen, GFP_KERNEL);
+-	if (!in) {
+-		err = -ENOMEM;
+-		goto err_free_g;
+-	}
++	if (!in)
++		return -ENOMEM;
+ 
+ 	mc = MLX5_ADDR_OF(create_flow_group_in, in, match_criteria);
+ 	outer_headers_c = MLX5_ADDR_OF(fte_match_param, mc,
+@@ -339,9 +337,6 @@ static int arfs_create_groups(struct mlx5e_flow_table *ft,
+ 	ft->g[ft->num_groups] = NULL;
+ err_free_in:
+ 	kvfree(in);
+-err_free_g:
+-	kfree(ft->g);
+-	ft->g = NULL;
+ 	return err;
+ }
  
 -- 
 2.53.0
