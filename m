@@ -1,51 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913294;
-	b=ErJrbVLKkVIBpkixzhdsOO2WGZk780s/SFPChmtqxnwAdL//6PnSRguqF/heWC/HFZ1b
-	 0Zw27m2OjkxfOeeNBTcFLRGkRY84xLn63veI2ghsHhy9ZQyMDA9KVtkjVrl8llYUPpYVY
-	 EXK+Npy9HlvBHV/0N0hnbXll66ltADJWh17/Tl/3qZS/d1aIs9tRCJVIkTyB9QZWPSv1d
-	 Q+3EY0TjFWVhxjF7UmI5o+sl7MvTIe5qwhobV3Klr/GjYokUSVQSlUgs7PctrfDjk6wat
-	 6nVAJyIiZ2WrZrjm32XgSWYKcIBJeZV/qwbo2hXNGN8G7oI8/TAcvE4Aaj5+oBHbBAw==
+	t=1796913297;
+	b=IksBvm4uybTFEw4D9k7fO4xWqJ4T9rgFxTe1gpPJ1f1QUtvyL7isNAZzraE5Xdtn4Gi3
+	 zRLMJxv0GBfvz+yntCvSHh5IBi7SgfJtQLAe7Nvp+F8cSh0E4WmwgTr3PGev+sGk8o6B3
+	 +z2cLKNL5tSOHbsvxiFDGKU//25O0HQsLym7oJ94DyFhgccYdAL/OCiD04XAEHQNSNyvD
+	 U3z4mA3CDZBjDVgK5se2zSbEQlwbaoNHzm39U295Dy65D1YEd0m+VeJ/EGAr0HbuMaYgp
+	 gLQn8qRC15jSY+SLdVPjlh32xeuf4B93m7fAbSKv3i0nwWq+DZw8DvYHLfDS3ho7F9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913297;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j6Z8mDjiWu2RSTX+aLZ3rav2pZgPxYzMwxUr0gveZAc=;
-	b=YF4BIHa+0iaegtP5JYY4RMm7iiREm+xwWPNYwDw41uOlE80joyB9xUrxmioxPMcXC3oq
-	 IPj2I073vu0G1A/h7S4wxplhrBdmA1eeaVLkHooAXwlRIsrufn026YwZvmbHWVNx8JA3+
-	 L4J9j4fy3h3w3jpeWm6Qw7112nt7/iBoKGDMntGGG+EMDJS+SOKSIe7KQxvhxWHVxgTf3
-	 8z4qELYFpZPtvhOWmQ5qbZP2+bnmh1okF4kxC31xUXhkJzGVJEbrFQFkF1TP3KJjLuk8+
-	 Rc96439XEyokjUA6zgLWzshfCUipLU4V7E+b7z/SNq1AWBFYDcvhvan1pLXgtyCQi1w==
+	bh=Zacj0/l8/2Y1qmpoqzN7Zti4GM1q9QnpPOSHo/9R0hw=;
+	b=HRTST4yDJyFKxk5TxOxWUxO37pH+PQMhdEETN5rfoCJbwiD9PgujPvUMqSIQtWQpFc1B
+	 y7iF93I0TynSo0CPP0FK8LDsFL8/gSrDuxsq6cLZ642i93bK033mSrD8RY4vnFWQ6mCL0
+	 I3e9F8uAWmYfK/MykMoSzCDqiq4PaiPaNoeaV6iE6ecelRaftdRFxWnqhpPK2uQJ2ZuO1
+	 d0BwOUp5wWY5sJ+DMIybSFTHQ1pH9sfMoIsWL3cmjabGcGvhGur4sRorpsy7oTe/ziYz6
+	 KTPl43mdkOPQsY0gKR+ueENQnRTbVgmTiSgdhdpjfi686RW6lV/afSzKdbGMm7vPeog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rww9Bd0r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SD1H3qod;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC22606A325;
-	Thu, 10 Dec 2026 14:34:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07FF1606A31A;
+	Thu, 10 Dec 2026 14:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rww9Bd0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76FE11F0092B;
-	Thu, 10 Dec 2026 14:34:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SD1H3qod
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EAA1F00936;
+	Thu, 10 Dec 2026 14:34:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913294;
-	bh=j6Z8mDjiWu2RSTX+aLZ3rav2pZgPxYzMwxUr0gveZAc=;
+	s=korg; t=1796913296;
+	bh=Zacj0/l8/2Y1qmpoqzN7Zti4GM1q9QnpPOSHo/9R0hw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rww9Bd0rRe8ngp1hxDkx1zo1Y5eakAvjatq0RFtKI/qaZcLjAqbS+VBs+wkoTizbq
-	 HxpWWyzq5GoxzmKtwiQQdVgWpNV6rgc02SKkY1wpl+c62sZBjxRF4mKwWBNBiIEw54
-	 v8PnHVqzneMQn7+MY5niUus50l54/BGR+6JB4hYw=
+	b=SD1H3qodPoqtBrHb/0xwL4TpiMCXanUWShxySy9H6xbabMvvGCKbWyr46tqJVtukn
+	 B0fVzzMmMkW0LnQz9YmgiJmSUqP4xPj+30BI4JOl0Z71aq6KJUMaZZ5/9O+J5XgjWf
+	 N14pz5MzajwVAi+skXfxZV0XwD8Rifyh3fhm5RwQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>,
+	Hui Zhu <zhuhui@kylinos.cn>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Barry Song <baohua@kernel.org>,
+	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Yu Zhao <yuzhao@google.com>,
+	Kairui Song <kasong@tencent.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 446/588] rose: let the application read data that arrived before CLEAR
-Date: Thu, 10 Dec 2026 14:38:38 +0100
-Message-ID: <20261210134043.261869520@linuxfoundation.org>
+Subject: [PATCH 6.18 447/588] mm/mglru: fix a no-op lru_gen_clear_refs() call in lru_lazyfree()
+Date: Thu, 10 Dec 2026 14:38:39 +0100
+Message-ID: <20261210134043.288018691@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,144 +78,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bernard Pidoux <bernard.f6bvp@gmail.com>
+From: Hui Zhu <zhuhui@kylinos.cn>
 
-rose_recvmsg() returns -ENOTCONN as soon as the call is no longer in
-the data transfer state, even when DATA packets received before the
-call was cleared are still on the receive queue. A peer often sends its
-last message and CLEAR REQUEST right after it; an application that
-reads a moment later gets -ENOTCONN and never sees that message.
+commit 448293c44d86abaff45d6f6919e6056ad97eaa31 upstream.
 
-Only return -ENOTCONN when nothing is left to read, on a listener, or
-when the head of the receive queue is a connection waiting for accept():
-a listener queues those there, each skb owned by the new socket, and
-recv() must not take them. rose_recvmsg() does not take lock_sock(), so
-the listener test stays: without it, accept() could empty the queue
-between the two queue tests, and recv() would sleep and take the next
-Call Request. A socket can stop listening with such connections still
-queued, through connect() or its device going down: rose_connect()
-now fails with -EINVAL on a listener, as for TCP, and while connections
-are still queued, so that they never end up in front of data.
+lru_lazyfree() calls lru_gen_clear_refs() after lruvec_del_folio(), but
+lru_gen_del_folio() has already cleared LRU_GEN_MASK, so folio_lru_gen()
+returns -1 and lru_gen_clear_refs() exits at its "gen < 0" check without
+clearing the refs or PG_workingset.
 
-Tested on two QEMU guests (KASAN, lockdep) linked by KISS:
+A MADV_FREE folio therefore keeps the state it had before madvise(2),
+even though madvise_free_pte_range() has already cleared the accessed and
+dirty bits of its PTEs.  lru_gen_folio_seq() places it one generation
+younger, and PG_workingset puts it in the last tier, so sort_folio()
+promotes and protects it instead of evicting it and charges it to
+lrugen->protected[], which read_ctrl_pos() uses to balance anon against
+file reclaim.  __folio_inc_gen() clears the refs but not PG_workingset,
+so this repeats every time the folio reaches the oldest generation.  If
+the folio is redirtied first, ttu_anon_lazyfree_folio() keeps it and
+lru_gen_eviction() packs the stale state into the shadow entry, so a
+later refault is promoted to the youngest generation.
 
- - A calls B, writes twelve messages of 200 bytes and closes the
-   socket; B starts reading after the call was cleared.
-   before: B's first read returns -ENOTCONN, 0 of the 12 messages
-   after:  B reads the messages that reached it before CLEAR REQUEST
-           (7 of 12 here, close() on A throws the others away), then
-           -ENOTCONN
+Call lru_gen_clear_refs() while the folio is still on the generation
+list, as deactivate_file_folio() and folio_deactivate() already do.  Its
+return value only says whether the folio is in the oldest generation,
+which lru_lazyfree() does not need because it re-adds the folio below.
+Keep folio_clear_referenced() unconditional: the classic LRU needs it,
+and it also covers the folios that lru_gen_clear_refs() skips.
 
- - B listens without accepting, A connects and sends one message, then
-   B calls recv() on the listener: it fails with ENOTCONN, accept()
-   returns the connection and B reads the message.
+Link: https://patch.msgid.link/20261109021611.22247-1-hui.zhu@linux.dev
+Fixes: cc8ec7be78ff ("mm/mglru: optimize deactivation")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Yu Zhao <yuzhao@google.com>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: <stable@vger.kernel.org>
 
- - Same, but B first calls connect() on the listener.
-   v2:    connect() goes ahead, recv() then takes the pending
-          connection, which can no longer be accepted
-   after: connect() fails with EINVAL, recv() with ENOTCONN, and
-          accept() still returns the connection with its message
+ mm/swap.c  |    6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
- - Same, but the device of B's listener goes down instead.
-   v2:    recv() takes the pending connection
-   after: recv() fails, and connect() fails with EINVAL while the
-          connection is still queued
-
- - B listens; a thread of B calls a blocking recv() on the listener
-   while B accepts A's first call, then A calls again. The test module
-   sleeps 1.5 s between the two queue tests, to widen the race.
-   v3:    recv() takes the second Call Request, which can no longer be
-          accepted
-   after: recv() fails with ENOTCONN, B accepts both calls and reads
-          both messages
-
-No KASAN, lockdep or WARN report.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Assisted-by: Claude:claude-opus-5-5
-(cherry picked from commit 7f1e3eccafab041ebc14b0aada9458cfafd15f29)
-[ v4: keep the TCP_LISTEN test in the recvmsg() guard, next to the
-  test of the skb at the head of the queue (Sasha Levin)
-  v3: look at the skb at the head of the queue instead of the socket
-  state, and refuse connect() on a listener or while connections are
-  queued; this folds in the mod-orphan follow-ups 03b0abf948b9
-  ("rose: don't let recvmsg() take a pending connection off a
-  listener") and "rose: don't hand a former listener's pending
-  connections to recvmsg()", pull request #111, not merged yet
-  v2: keep returning -ENOTCONN on a listening socket ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rose/af_rose.c | 42 +++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 41 insertions(+), 1 deletion(-)
+ mm/swap.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/net/rose/af_rose.c b/net/rose/af_rose.c
-index ba28058b991b8..d79c07b376db1 100644
---- a/net/rose/af_rose.c
-+++ b/net/rose/af_rose.c
-@@ -872,6 +872,26 @@ static int rose_bind(struct socket *sock, struct sockaddr *uaddr, int addr_len)
- 	return err;
- }
+diff --git a/mm/swap.c b/mm/swap.c
+index 20209e0efc2cd..1a4ab2f9ebf29 100644
+--- a/mm/swap.c
++++ b/mm/swap.c
+@@ -642,12 +642,10 @@ static void lru_lazyfree(struct lruvec *lruvec, struct folio *folio)
+ 	    folio_test_swapcache(folio) || folio_test_unevictable(folio))
+ 		return;
  
-+/*
-+ * A listener queues its pending connections on sk_receive_queue, at the
-+ * head, each skb owned by the new socket; data for this socket is owned by
-+ * it. A socket that stopped listening, through connect() or its device
-+ * going down, may still hold pending connections there.
-+ */
-+static bool rose_pending_connection(struct sock *sk)
-+{
-+	struct sk_buff *skb;
-+	unsigned long flags;
-+	bool pending;
-+
-+	spin_lock_irqsave(&sk->sk_receive_queue.lock, flags);
-+	skb = skb_peek(&sk->sk_receive_queue);
-+	pending = skb && skb->sk != sk;
-+	spin_unlock_irqrestore(&sk->sk_receive_queue.lock, flags);
-+
-+	return pending;
-+}
-+
- static int rose_connect(struct socket *sock, struct sockaddr *uaddr, int addr_len, int flags)
- {
- 	struct sock *sk = sock->sk;
-@@ -922,6 +942,15 @@ static int rose_connect(struct socket *sock, struct sockaddr *uaddr, int addr_le
- 		goto out_release;
- 	}
- 
-+	/*
-+	 * Not on a listener, nor while connections it took are still queued:
-+	 * recvmsg() would then hand one of them to the caller as data.
-+	 */
-+	if (sk->sk_state == TCP_LISTEN || rose_pending_connection(sk)) {
-+		err = -EINVAL;
-+		goto out_release;
-+	}
-+
- 	sk->sk_state   = TCP_CLOSE;
- 	sock->state = SS_UNCONNECTED;
- 
-@@ -1445,7 +1474,18 @@ static int rose_recvmsg(struct socket *sock, struct msghdr *msg, size_t size,
- 	 * This works for seqpacket too. The receiver has ordered the queue for
- 	 * us! We do one quick check first though
- 	 */
--	if (sk->sk_state != TCP_ESTABLISHED)
-+	/*
-+	 * Data that arrived before the call was cleared can still be read:
-+	 * the peer often sends its last message just before CLEAR REQUEST.
-+	 * A listening socket queues its pending connections there: never
-+	 * read those. Keep the TCP_LISTEN test: without lock_sock() a
-+	 * listener whose queue is empty here could sleep below and take the
-+	 * next Call Request.
-+	 */
-+	if (sk->sk_state != TCP_ESTABLISHED &&
-+	    (sk->sk_state == TCP_LISTEN ||
-+	     skb_queue_empty(&sk->sk_receive_queue) ||
-+	     rose_pending_connection(sk)))
- 		return -ENOTCONN;
- 
- 	/* Now we can treat all alike */
++	lru_gen_clear_refs(folio);
+ 	lruvec_del_folio(lruvec, folio);
+ 	folio_clear_active(folio);
+-	if (lru_gen_enabled())
+-		lru_gen_clear_refs(folio);
+-	else
+-		folio_clear_referenced(folio);
++	folio_clear_referenced(folio);
+ 	/*
+ 	 * Lazyfree folios are clean anonymous folios.  They have
+ 	 * the swapbacked flag cleared, to distinguish them from normal
 -- 
 2.53.0
 
