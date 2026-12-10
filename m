@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912564;
-	b=rFbZhtx1jgr1GTOIPp8KFQ6BhCO+gw7OyeYDYFKyeHR/nA6nNGT0uqMvSk1zMZSiE4bq
-	 9+CUYdb+tUJM70PNDHiqJCj6K+uHV/RciW3uFB5s8QJQFsMWQcUt8u8s95Ch1DekTnW8c
-	 IbqH714/LIRV0dgnjwzuUL242ZqACeB9oky09xnd5YJ+gi0meCxLQjhkYOhS1YDJOVaI6
-	 o/kw6EwLIrauGXmuJ1yRi53f0LRQrYLCzTCZvB3QF5w3+/TqXGxYFGXF2LnO7O4S9sG1O
-	 Usu0SWNJyqqCcLMi3J25Q+Wt/OZsDFyj+2c3QVdTxKx4SZw2toAVvE3r8CWBiCA0Ijg==
+	t=1796912567;
+	b=YQUQ+suQJ7LWmwZXSR/NTx9SreDup1haDWPUHovhEFEh1TRGzG0ayL6QUVxBUbAEBvLk
+	 TKFKZaw/ZsnWSMvTUc/LTjxmz6rbNjDns7XfZdqPUxXsZh8aZzgPnlM95oH51K/FV2cjI
+	 pqyN3QR2fWKjjo1zdb0YXyh+ob7AMY/wRR70jLUiNwJXf/PYwC1Y9W+qxipe1bzONDXC1
+	 qBipYjFgW2LPEc05ppVgGUJGT9M4w1y6Qr4XWZ5VZl0JpSvYM5f+At6LaZKPMQJ3M34eh
+	 NObwnx0lblvqfF2wDgvpHHSgcOvdnYIwqaUg+S70cz7voWGd/hUSx/j73DOqqymJXnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t1Dd+rKuyXn3Fr+VgG+2s9KjHvEkNFMasMH2byQOfsc=;
-	b=4M3YNOh2vXXMYMAyqkB8ecdypJ9PoIUQ6NSKRSz4OjUjW9/lWwskkOg8fgqYg2loas7k
-	 K87oZ5mbVXTt1fEJxKck+7kuwEIK6CVfjhZkMcJAxyIm0ZCEO+vNTmK+wf9KedvPZqfPN
-	 EgkaTjuiiUcF3p7VbOcCrlHXxoVUK5/tLVk+b9X3d3HdjwLY0JLWWgkbX4DoTWkjXqI2e
-	 ZtWiMEKp2GFEaohV6Hf56wx46IL87X3LrIMbrFygpENtDJOZR/VD0Erqv0SePrC+RQQlO
-	 G3PgmQjXhR29iA8GfW9kPlKFBSeKM6HRyG6nMvo0KzcAUv4Fz+akpHI2txPckzVaAww==
+	bh=RrC2NiPykh7fBzKOTXFF+iNi8GFDWADQSCGt/9unepQ=;
+	b=iO6AzpW320//tcftdpYoLpo/UnTFo7CwFFYLSTPxT/TFsQ1lRVU1FUJuJPepO48xLJSu
+	 UePFIH/eWPRyTiuAunHP9V3Z/ip6I15B2PYqzC5LPBT5jtpqzEv9xAiR/cUCR3azB8jqp
+	 L1wJU+pQWUnS4R9aBIFEnXL4la7F0orJyFpBSbJsJJOVoPDcwLthG7czHp5IxTjoz8O8a
+	 YcUQVpDIP2q9m1ZYMhc0jGHNknTFklWWrjzJ46mVf8f+b0FxT2fMf+IqzAsCg5OfMJ1FS
+	 SHFgCCSFWzKRdGXpMe88g/vBqJeUb5KejwWkf160E88hu5/9nBji3VmOergpnUNiE4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2Goo8T6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guKw3+2g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC18606A32D;
-	Thu, 10 Dec 2026 14:22:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 347BE606A31A;
+	Thu, 10 Dec 2026 14:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i2Goo8T6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5641F00A14;
-	Thu, 10 Dec 2026 14:22:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=guKw3+2g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90A771F0092B;
+	Thu, 10 Dec 2026 14:22:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912564;
-	bh=t1Dd+rKuyXn3Fr+VgG+2s9KjHvEkNFMasMH2byQOfsc=;
+	s=korg; t=1796912567;
+	bh=RrC2NiPykh7fBzKOTXFF+iNi8GFDWADQSCGt/9unepQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i2Goo8T6feicVtNgg6pL2gExXJk1rnqmTEa50JAO2GwMeT09hwsbvggHvWraY+pBm
-	 tDcpHl+K47ekroFIXxuX7fmRzcrsuBs4MnQ2UuIafXEm5N81AlB6Mfe1BIwf2mCgu+
-	 fKlm98A4MBGCQ6sVaRluYeASHBTFkzpVzeFwuvco=
+	b=guKw3+2gqHd+40GxRr9qqYMpQh0Hf81vCXTF3q63Ez+u98RO+ytj8dOVk4CONrGcy
+	 ZCvCg0/8VkRsEqUONfkK8HvLXvobXEvDSENiUiKtWsEuGvmqH1D7kRAt8zPHpd1grU
+	 ElUplIegJ2Jbr/xTJBr4/FrGZZMqgf/nOnCxKmnU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Cosmin Ratiu <cratiu@nvidia.com>,
 	Jianbo Liu <jianbol@nvidia.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 360/588] net/mlx5e: Serialize ipsec encap reservations with eswitch operations
-Date: Thu, 10 Dec 2026 14:37:12 +0100
-Message-ID: <20261210134041.204340763@linuxfoundation.org>
+Subject: [PATCH 6.18 361/588] net/mlx5e: Block E-Switch mode changes during IPsec policy creation
+Date: Thu, 10 Dec 2026 14:37:13 +0100
+Message-ID: <20261210134041.227033527@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,214 +73,192 @@ Content-Transfer-Encoding: 8bit
 
 From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit b102f927c69e2d7cf849bcfb7f7b0cd6e52fc1b0 ]
+[ Upstream commit d9e4ac08ea892da54c5aa7ae4a368f2d09db589c ]
 
-mlx5_eswitch_block_encap() takes mode_lock but ignores
-eswitch_operation_in_progress. mlx5_devlink_eswitch_encap_mode_set()
-claims the operation and drops mode_lock while rebuilding the FDB and
-updating offloads.encap, so a reservation can read a stale or
-rolled-back encap value. In diagram form:
+Eswitch mode changes can tear down the IPsec context while policy
+creation is accessing it. The mode-blocking reference acquired when
+creating a flow table comes too late: the table lookup already accesses
+the IPsec context before taking that reference.
 
-T1: first IPsec SA (NIC table)   T2: encap none -> basic
-                                 mlx5_devlink_eswitch_encap_mode_set()
-                                   down_write(&esw->mode_lock)
-                                   sees num_block_encap == 0
-                                   eswitch_operation_in_progress = true
-                                   up_write(&esw->mode_lock)
-                                   esw_destroy_offloads_fdb_tables()
-mlx5e_xfrm_add_state()
-  mlx5e_ipsec_fs_tunnel_allowed()
-    mlx5_eswitch_block_encap()
-      down_write(&esw->mode_lock)
-      reads encap == NONE
-      num_block_encap++
-      up_write(&esw->mode_lock)
-                                   esw->offloads.encap = BASIC
-                                   esw_create_offloads_fdb_tables()
+Take a temporary mode-blocking reference before checking the IPsec
+context and validating the policy. This gets dropped after successful
+setup, when the flow table holds its own reference.
 
-The race happens therefore because offloads.encap is not consistently
-accessed under mode_lock. There are other variations of the above race
-(e.g. in rollback, or in tx_create()).
+The temporary reservation must allow reuse of existing IPsec tables.
+For example:
+1. An offloaded inbound IPsec policy is added on the uplink.
+2. A TC flower rule is added on a VF representor.
+3. Another uplink policy is added using the same RX tables.
 
-Use mlx5_esw_lock() to reject a reservation while an operation is in
-progress. This implies changing mlx5e_ipsec_fs_tunnel_allowed() to
-propagate the error. Note that these are not new failure modes as it
-seems on first glance, because if the eswitch_operation_in_progress flag
-is set, rx_get()/tx_get()->mlx5_eswitch_block_mode() already fails with
--EBUSY. The new code simply protects against an operation initiated in
-the short window after mlx5_eswitch_block_mode().
+The third policy reuses the first policy's tables, so it must not be
+rejected merely because esw->user_count is nonzero. Add a check_users
+argument to mlx5_eswitch_block_mode(). Pass false for temporary policy
+reservations and true when creating the first table (rx_get()/tx_get()).
 
-This race was found by Sashiko during inspection of another patch of
-this series. No attempt has been made to trigger it, as it requires very
-precise timing.
+Temporary reservations take mode_lock and check operation ownership
+without requiring eswitch user_count to be zero.
 
-Fixes: baac8351f74c ("net/mlx5e: Reduce eswitch mode_lock protection context")
+mlx5e_xfrm_add_state() needs the same early mode reservation and is
+handled in the next patch.
+
+This was found by Sashiko, during review of the last patch in the
+series. No reproduction attempted, as it seems quite a tricky race to
+successfully trigger.
+
+Fixes: a5b8ca9471d3 ("net/mlx5e: Add XFRM policy offload logic")
 Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
 Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-3-tariqt@nvidia.com
+Link: https://patch.msgid.link/20261105211637.1083978-7-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: adjusted eswitch.h context, since the tree lacks the mlx5_eswitch_unload_reps() stub and declaration, so only the bool-to-int changes were applied. ]
+[ sashal: Kept the tree's kzalloc(sizeof(*pol_entry), GFP_KERNEL) instead of upstream's kzalloc_obj(*pol_entry) in mlx5e_xfrm_add_policy(), with the new error handling applied around it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec.c       |  5 ++++-
- .../mellanox/mlx5/core/en_accel/ipsec.h       |  2 +-
- .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 21 ++++++++++++-------
- .../net/ethernet/mellanox/mlx5/core/eswitch.h |  6 +++---
- .../mellanox/mlx5/core/eswitch_offloads.c     | 20 +++++++++++-------
- 5 files changed, 35 insertions(+), 19 deletions(-)
+ .../mellanox/mlx5/core/en_accel/ipsec.c       | 23 +++++++++++++++----
+ .../mellanox/mlx5/core/en_accel/ipsec_fs.c    |  4 ++--
+ .../net/ethernet/mellanox/mlx5/core/eswitch.h |  8 +++++--
+ .../mellanox/mlx5/core/eswitch_offloads.c     |  9 +++++---
+ 4 files changed, 32 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index 611876f204134..08e9b069737e6 100644
+index 08e9b069737e6..5f123f0daa096 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -822,7 +822,10 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
+@@ -816,7 +816,7 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
+ 		goto err_xfrm;
+ 	}
  
- 	if (x->props.mode == XFRM_MODE_TUNNEL &&
- 	    x->xso.type == XFRM_DEV_OFFLOAD_PACKET) {
--		allow_tunnel_mode = mlx5e_ipsec_fs_tunnel_allowed(sa_entry);
-+		err = mlx5e_ipsec_fs_tunnel_allowed(sa_entry);
-+		if (err < 0)
-+			goto unblock_mode;
-+		allow_tunnel_mode = err;
- 		if (!allow_tunnel_mode) {
- 			NL_SET_ERR_MSG_MOD(extack,
- 					   "Packet offload tunnel mode is disabled due to encap settings");
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-index abcbd38db9dbb..f4b2d7b950c00 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-@@ -320,7 +320,7 @@ void mlx5e_accel_ipsec_fs_del_rule(struct mlx5e_ipsec_sa_entry *sa_entry);
- int mlx5e_accel_ipsec_fs_add_pol(struct mlx5e_ipsec_pol_entry *pol_entry);
- void mlx5e_accel_ipsec_fs_del_pol(struct mlx5e_ipsec_pol_entry *pol_entry);
- void mlx5e_accel_ipsec_fs_modify(struct mlx5e_ipsec_sa_entry *sa_entry);
--bool mlx5e_ipsec_fs_tunnel_allowed(struct mlx5e_ipsec_sa_entry *sa_entry);
-+int mlx5e_ipsec_fs_tunnel_allowed(struct mlx5e_ipsec_sa_entry *sa_entry);
- 
- int mlx5_ipsec_create_sa_ctx(struct mlx5e_ipsec_sa_entry *sa_entry);
- void mlx5_ipsec_free_sa_ctx(struct mlx5e_ipsec_sa_entry *sa_entry);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-index 1046627d4080b..70fffa183fee7 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
-@@ -1072,9 +1072,12 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
- 		goto err_fs_ft_sa_sel;
- 
- 	/* Create FT */
--	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL)
--		rx->allow_tunnel_mode =
--			mlx5_eswitch_block_encap(mdev, rx == ipsec->rx_esw);
-+	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL) {
-+		err = mlx5_eswitch_block_encap(mdev, rx == ipsec->rx_esw);
-+		if (err < 0)
-+			goto err_fs_ft;
-+		rx->allow_tunnel_mode = err;
-+	}
- 
- 	if (rx->allow_tunnel_mode)
- 		flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
-@@ -1315,9 +1318,12 @@ static int tx_create(struct mlx5e_ipsec *ipsec, struct mlx5e_ipsec_tx *tx,
+-	err = mlx5_eswitch_block_mode(mdev);
++	err = mlx5_eswitch_block_mode(mdev, true);
  	if (err)
- 		goto err_status_rule;
+ 		goto unblock_ipsec;
  
--	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL)
--		tx->allow_tunnel_mode =
--			mlx5_eswitch_block_encap(mdev, tx == ipsec->tx_esw);
-+	if (mlx5_ipsec_device_caps(mdev) & MLX5_IPSEC_CAP_TUNNEL) {
-+		err = mlx5_eswitch_block_encap(mdev, tx == ipsec->tx_esw);
-+		if (err < 0)
-+			goto err_encap;
-+		tx->allow_tunnel_mode = err;
+@@ -1290,18 +1290,28 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ 		return -EBUSY;
+ 	}
+ 
++	/* Block esw mode changes until the policy holds its own block. */
++	err = mlx5_eswitch_block_mode(mdev, false);
++	if (err) {
++		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add policy");
++		return err;
++	}
++
+ 	if (!priv->ipsec) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Device doesn't support IPsec packet offload");
+-		return -EOPNOTSUPP;
++		err = -EOPNOTSUPP;
++		goto unblock_mode;
+ 	}
+ 
+ 	err = mlx5e_xfrm_validate_policy(mdev, x, extack);
+ 	if (err)
+-		return err;
++		goto unblock_mode;
+ 
+ 	pol_entry = kzalloc(sizeof(*pol_entry), GFP_KERNEL);
+-	if (!pol_entry)
+-		return -ENOMEM;
++	if (!pol_entry) {
++		err = -ENOMEM;
++		goto unblock_mode;
 +	}
  
- 	if (tx->allow_tunnel_mode)
- 		flags = MLX5_FLOW_TABLE_TUNNEL_EN_REFORMAT;
-@@ -1387,6 +1393,7 @@ static int tx_create(struct mlx5e_ipsec *ipsec, struct mlx5e_ipsec_tx *tx,
- err_sa_ft:
- 	if (tx->allow_tunnel_mode)
- 		mlx5_eswitch_unblock_encap(mdev);
-+err_encap:
- 	mlx5_del_flow_rules(tx->status.rule);
- err_status_rule:
- 	mlx5_destroy_flow_table(tx->ft.status);
-@@ -2835,7 +2842,7 @@ void mlx5e_accel_ipsec_fs_modify(struct mlx5e_ipsec_sa_entry *sa_entry)
- 	memcpy(sa_entry, &sa_entry_shadow, sizeof(*sa_entry));
+ 	pol_entry->x = x;
+ 	pol_entry->ipsec = priv->ipsec;
+@@ -1317,6 +1327,7 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ 		goto err_fs;
+ 
+ 	x->xdo.offload_handle = (unsigned long)pol_entry;
++	mlx5_eswitch_unblock_mode(mdev);
+ 	return 0;
+ 
+ err_fs:
+@@ -1324,6 +1335,8 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ ipsec_busy:
+ 	kfree(pol_entry);
+ 	NL_SET_ERR_MSG_MOD(extack, "Device failed to offload this policy");
++unblock_mode:
++	mlx5_eswitch_unblock_mode(mdev);
+ 	return err;
  }
  
--bool mlx5e_ipsec_fs_tunnel_allowed(struct mlx5e_ipsec_sa_entry *sa_entry)
-+int mlx5e_ipsec_fs_tunnel_allowed(struct mlx5e_ipsec_sa_entry *sa_entry)
- {
- 	struct mlx5e_ipsec *ipsec = sa_entry->ipsec;
- 	struct xfrm_state *x = sa_entry->x;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index 70fffa183fee7..c3353c32ad860 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -1134,7 +1134,7 @@ static int rx_get(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
+ 	if (rx->ft.refcnt)
+ 		goto skip;
+ 
+-	err = mlx5_eswitch_block_mode(mdev);
++	err = mlx5_eswitch_block_mode(mdev, true);
+ 	if (err)
+ 		return err;
+ 
+@@ -1427,7 +1427,7 @@ static int tx_get(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
+ 	if (tx->ft.refcnt)
+ 		goto skip;
+ 
+-	err = mlx5_eswitch_block_mode(mdev);
++	err = mlx5_eswitch_block_mode(mdev, true);
+ 	if (err)
+ 		return err;
+ 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-index 01f56519334cc..525a4a4f498c2 100644
+index 525a4a4f498c2..db2cd38641638 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch.h
-@@ -889,7 +889,7 @@ void mlx5_eswitch_offloads_single_fdb_del_one(struct mlx5_eswitch *master_esw,
- 					      struct mlx5_eswitch *slave_esw);
- int mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw);
- 
--bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev, bool from_fdb);
-+int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev, bool from_fdb);
+@@ -892,7 +892,7 @@ int mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw);
+ int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev, bool from_fdb);
  void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev);
  
- int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev);
-@@ -984,10 +984,10 @@ mlx5_eswitch_reload_ib_reps(struct mlx5_eswitch *esw)
+-int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev);
++int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev, bool check_users);
+ void mlx5_eswitch_unblock_mode(struct mlx5_core_dev *dev);
+ 
+ static inline int mlx5_eswitch_num_vfs(struct mlx5_eswitch *esw)
+@@ -994,7 +994,11 @@ static inline void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
+ {
+ }
+ 
+-static inline int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev) { return 0; }
++static inline int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev,
++					  bool check_users)
++{
++	return 0;
++}
+ static inline void mlx5_eswitch_unblock_mode(struct mlx5_core_dev *dev) {}
+ static inline bool mlx5_eswitch_block_ipsec(struct mlx5_core_dev *dev)
+ {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+index 0178ff2e867fc..02e05a507e62e 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+@@ -3900,7 +3900,7 @@ static int esw_inline_mode_to_devlink(u8 mlx5_mode, u8 *mode)
  	return 0;
  }
  
--static inline bool
-+static inline int
- mlx5_eswitch_block_encap(struct mlx5_core_dev *dev, bool from_fdb)
- {
--	return true;
-+	return 1;
- }
- 
- static inline void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-index 73cc170e2410c..0178ff2e867fc 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
-@@ -4214,25 +4214,31 @@ int mlx5_devlink_eswitch_inline_mode_get(struct devlink *devlink, u8 *mode)
- 	return esw_inline_mode_to_devlink(esw->offloads.inline_mode, mode);
- }
- 
--bool mlx5_eswitch_block_encap(struct mlx5_core_dev *dev, bool from_fdb)
-+/* Return 1 if allowed, 0 if disallowed by the configuration, or -EBUSY
-+ * if an eswitch operation is in progress.
-+ */
-+int mlx5_eswitch_block_encap(struct mlx5_core_dev *dev, bool from_fdb)
+-int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev)
++int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev, bool check_users)
  {
  	struct mlx5_eswitch *esw = dev->priv.eswitch;
- 	enum devlink_eswitch_encap_mode encap;
--	bool allow_tunnel = false;
-+	int ret;
- 
+ 	int err;
+@@ -3908,8 +3908,11 @@ int mlx5_eswitch_block_mode(struct mlx5_core_dev *dev)
  	if (!mlx5_esw_allowed(esw))
--		return true;
-+		return 1;
-+
-+	ret = mlx5_esw_lock(esw);
-+	if (ret)
-+		return ret;
+ 		return 0;
  
--	down_write(&esw->mode_lock);
- 	encap = esw->offloads.encap;
- 	if (esw->mode == MLX5_ESWITCH_LEGACY ||
- 	    (encap == DEVLINK_ESWITCH_ENCAP_MODE_NONE && !from_fdb)) {
--		allow_tunnel = true;
-+		ret = 1;
- 		esw->offloads.num_block_encap++;
- 	}
--	up_write(&esw->mode_lock);
-+	mlx5_esw_unlock(esw);
+-	/* Take TC into account */
+-	err = mlx5_esw_try_lock(esw);
++	/* Temporary reservations may reuse tables while TC users exist. */
++	if (check_users)
++		err = mlx5_esw_try_lock(esw);
++	else
++		err = mlx5_esw_lock(esw);
+ 	if (err < 0)
+ 		return err;
  
--	return allow_tunnel;
-+	return ret;
- }
- 
- void mlx5_eswitch_unblock_encap(struct mlx5_core_dev *dev)
 -- 
 2.53.0
 
