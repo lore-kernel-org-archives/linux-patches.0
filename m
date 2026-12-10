@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911026;
-	b=SmzcKX16DrynETULaA12LT4Q6on6TlLFpYo40ONWEaEZafXx7wptRE6YidpaMEKQwlua
-	 RPiEUtKnQZc43s5/DjQ3VsDftY0813FjV75T9M1xN57mJWG7pmH/h4HtWprl3Tj4tzhLC
-	 NFgi/MqmmOepk9TLodh36LGDL801GvPVthk6xuL/iCcH0epVYBHZ+HZ0TPBh/kRdthm4d
-	 rIxlzFI31XnFxjLv0jMxvQPe1xQgKjVFyiTuL5ZEtGLuABZofUi3cMzIlARBMGsyBOA+d
-	 J5oJfJA9B8tBWsSOzbNz+FD/7dT3Mkj5ONbIiV2ULavLKMPwlTYwwzlOwwlIvUGtUug==
+	t=1796911029;
+	b=xeHic21Xua9sj+Vvfr2V5UJdSTFjFlMlH154OkIe77Wy46zT4gOHfPbMRJhRwvbaYnl6
+	 j+prW8+Rs3yy/LQg9/VxSh5GaLM26YQ2Bul59ulydzBr0gjGLPCEnbgiWlqOsnLllsb8k
+	 3scRP7oHf69oxvLNMq2rEjx03GXISGmzydrSCqXI1Qwl3lH8AnukD/YH6i5MPqYh0ZDfB
+	 D8FwgWyr4yIBsVAKHnLWKCillloafpUxYMYw3dMXjm9wwMKmyJHGyWAhWEsHrRPa8QApM
+	 2o/KGtJTYMSy4zTA/2PZ3YIACFI0FhB23wGGNOmqDJEShIHjKZFSn7QlVlEk9IGaKFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qaS5JrOXaL3pQqNnQNI8aA/+cUFmA7phfNRt3ooNZxg=;
-	b=Oawdx3rBVKhZrT6s806Rq+p4ZBKEoOmjfVgEx8YxTFQh8FgoOqlS6helzy6NbvAq5Mej
-	 qE6tgA986WqZjjjMOImkbr0BN7SEnhIj0c7Zb6adormTpY2vNMFg4LrwvpJYkI8ZXO1CT
-	 C88UjU+OsJNBu8jWtzrMJHsTif/DXmiSaJguCIsNMicQ++y4qc6MzDxWrqoJ1POspQFUk
-	 WPEJfe+kOkkvFUjvmHAnjXjc79MVFmqvc7BWMQxZlt3O1mGkzLDn6WUzq0S24g28a8f87
-	 vIg8/HAO/MUtnOfzz82KOetUBHfHjBaV6aoD4gSOS77QduCKgVRBcq93aJQcVxGwFbg==
+	bh=dPbKT3ZPFjgbl5fMOpfHGXXRmE/MTaIRvennKBEGOhk=;
+	b=LSkc0wo7IP+ntWRiP1k1T78MWNWIhiLQulg42qsj76UD7+0Qyf9m6uKI5A3jr4NmOZlk
+	 ZY0k7R81764pwR/ATu4x+aod3g3bWsVdU/NX6vFeljrJcAMVrdJ5T2KXVnw9LYvhyCyIE
+	 k8h7FHSBuSQw294DYKVL7W8KH31hPsPTetXibgTdvAvuk7A3NLiZqJoDG9N6N0k1FXwxg
+	 8XYv7Uu4vyaq7Fqlid1vLd96PNL3FfNhgDQPgjeUTSR/gO/SVivWPI6DD59TAPTHWSH/J
+	 rkFZ/cuLI4m8v7y3mUDspBhQpmFCAf0JiOl64SA20huWq/RxsUYH6KZ5fgmCEmCC0+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="smxtrV4/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CSzbVEQJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB642606A31A;
-	Thu, 10 Dec 2026 13:57:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30F7606A31A;
+	Thu, 10 Dec 2026 13:57:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=smxtrV4/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 342C61F0092B;
-	Thu, 10 Dec 2026 13:57:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CSzbVEQJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02C0D1F0092B;
+	Thu, 10 Dec 2026 13:57:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911026;
-	bh=qaS5JrOXaL3pQqNnQNI8aA/+cUFmA7phfNRt3ooNZxg=;
+	s=korg; t=1796911029;
+	bh=dPbKT3ZPFjgbl5fMOpfHGXXRmE/MTaIRvennKBEGOhk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=smxtrV4/OIJhIqJyw8ExbJfUBy1+54MQbaEiTwbE6zojP5Xg/BV432jpsQBWMzBfR
-	 22kNh3jpmLkbcR1Zi45Q+PoIJGY+z+8op6V2XEjDGC0TocJ8qEjPW+Y9Bkihg+aUaf
-	 8dcXi1cwQ5jkOOwZ2U6ZQPyJ1wxse8yzB5fYdVVc=
+	b=CSzbVEQJXb/AdwzKngrm+LnX1vhgvTeRCHqg3U9hxJ5tgAOQ3J+mEStKxRIDBnNBj
+	 K7G9ma0/9GuBbIzA5Tc1j12pPyu4ReLBgF2yqSIGQ9uQI7/7HaaX/IJT7Xm83ma1W0
+	 EPWswG7/Ja6fsdHQzXI/gHGsV3GC79noXA9/hHR8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <amisiurov@cloudlinux.com>,
-	Simon Horman <horms@kernel.org>,
-	Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>,
+	Alexandre Cassen <acassen@corp.free.fr>,
+	Yevgeny Kliteynik <kliteyn@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 320/509] pfcp: drop packets until the device is initialised
-Date: Thu, 10 Dec 2026 14:37:47 +0100
-Message-ID: <20261210134031.833810759@linuxfoundation.org>
+Subject: [PATCH 7.3 285/509] net/mlx5: HWS, fix action STE double free on rule update
+Date: Thu, 10 Dec 2026 14:37:12 +0100
+Message-ID: <20261210134030.895851586@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,63 +69,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
+From: Alexandre Cassen <acassen@corp.free.fr>
 
-[ Upstream commit b6c8f45ed340f00bf2004d407cf7316fe3e24c48 ]
+[ Upstream commit 7903980261cb4e87fdbb8b523a06d98fc0571783 ]
 
-pfcp_newlink() creates the PFCP UDP socket (port 8805) and publishes it
-(sk_user_data = pfcp, encap_rcv = pfcp_encap_recv) before
-register_netdevice() runs ndo_init, which is where pfcp->dev is set. A
-datagram that arrives in that window passes the "pfcp != NULL" check in
-pfcp_encap_recv() and then dereferences a NULL pfcp->dev:
+An HWS rule keeps the chunk of its action STEs in rule->action_ste. An
+update saves it in rule->old_action_ste and frees it once the new match
+STE is written. When the new actions need no action STEs, the rule still
+points to that chunk. Its next update or its deletion free it again.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000108
-  #PF: supervisor read access in kernel mode
-  Oops: 0000 [#1] SMP PTI
-  CPU: 0 PID: 26516 Comm: pfcp_race
-  RIP: 0010:pfcp_encap_recv+0xeb/0x1d0 [pfcp]
+Two rules can then end up with the same action STEs. A packet of one can
+get the header rewrite or the meter of the other. The second free can
+also dereference an action STE table that the cleanup work has freed.
+Neither was observed.
+
+The buddy allocator counts the same segment as free twice. After a few
+updates of several rules, it finds no segment where it counts one:
+
+  ICM Buddy: failed finding free mem for order 0
+  WARNING: drivers/net/ethernet/mellanox/mlx5/core/steering/hws/buddy.c:93 at mlx5hws_buddy_alloc_mem+0x11a/0x140 [mlx5_core], CPU#34: tc/449154
   Call Trace:
-   <IRQ>
-   udp_queue_rcv_one_skb+0x24a/0x560
-   udp_queue_rcv_skb+0x4f/0x80
-   udp_unicast_rcv_skb+0x78/0xa0
-   __udp4_lib_rcv+0x519/0x5f0
-   udp_rcv+0x25/0x40
-   ip_protocol_deliver_rcu+0xd4/0x210
-   ip_local_deliver_finish+0x86/0x110
-   ip_local_deliver+0x65/0x110
-   ip_rcv+0x17d/0x190
-   __netif_receive_skb_one_core+0x8d/0xa0
+   <TASK>
+   hws_pool_buddy_db_get_chunk+0x25/0x50 [mlx5_core]
+   mlx5hws_pool_chunk_alloc+0x30/0x80 [mlx5_core]
+   mlx5hws_action_ste_chunk_alloc+0x85/0x480 [mlx5_core]
+   hws_rule_create_hws+0x860/0x9c0 [mlx5_core]
+   mlx5hws_rule_action_update+0x81/0x140 [mlx5_core]
+   mlx5hws_bwc_rule_action_update+0x10d/0x200 [mlx5_core]
+   mlx5_cmd_hws_update_fte+0xb0/0x140 [mlx5_core]
+   del_hw_fte+0x1b2/0x390 [mlx5_core]
+   mlx5_del_flow_rules+0x10f/0x270 [mlx5_core]
+   __mlx5_eswitch_del_rule+0x5c/0x1b0 [mlx5_core]
+   mlx5_eswitch_del_offloaded_rule+0x10/0x20 [mlx5_core]
+   mlx5e_tc_rule_unoffload+0x4b/0x100 [mlx5_core]
+   mlx5e_tc_unoffload_fdb_rules+0x35/0x80 [mlx5_core]
+   mlx5e_tc_del_fdb_flow+0x2ca/0x310 [mlx5_core]
+   mlx5e_tc_del_flow+0x63/0x610 [mlx5_core]
+   mlx5e_flow_put+0x3a/0x80 [mlx5_core]
+   mlx5e_delete_flower+0x29b/0x460 [mlx5_core]
+   mlx5e_setup_tc_cls_flower+0x7d/0x90 [mlx5_core]
+   mlx5e_setup_tc_block_cb+0x58/0x90 [mlx5_core]
+   tc_setup_cb_destroy+0xcc/0x1b0
+   fl_hw_destroy_filter+0xa1/0xe0 [cls_flower]
+   fl_change+0x1bf1/0x20a9 [cls_flower]
+   tc_new_tfilter+0x432/0xea0
+   rtnetlink_rcv_msg+0x384/0x460
+   netlink_rcv_skb+0x61/0x120
+   rtnetlink_rcv+0x15/0x30
+   netlink_unicast+0x2a1/0x3d0
+   netlink_sendmsg+0x237/0x490
+   ____sys_sendmsg+0x32d/0x350
+   ___sys_sendmsg+0xaf/0x110
+   __sys_sendmsg+0x93/0x100
+   __x64_sys_sendmsg+0x1d/0x30
+   x64_sys_call+0x821/0x23d0
+   do_syscall_64+0xbd/0x570
+   </TASK>
 
-The window is wide when register_netdevice() fails before ndo_init (e.g. an
-invalid name): the socket stays live until pfcp_del_sock() on the error
-path. A narrower window also exists on the normal success path.
+The pool then holds more free elements than its size at close:
 
-Drop the packet while pfcp->dev is not yet set or the device is not
-running.
+  mlx5_core 0000:31:00.0: mlx5hws_pool_destroy:386:(pid 448599): Attempting to destroy non-empty pool
 
-Fixes: 76c8764ef36a ("pfcp: add PFCP module")
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Dave Miller <davem@davem-thinkpadp1gen8.ibmlond.csb>
+Forget the chunk in rule->action_ste once it is saved, as the update
+flow did with the action STE index before the commit below.
+
+Triggered during an endurance test of a 5G UPF code, on flower rules
+that lose their police action in place. The reproduction below gives
+the trace above on a ConnectX-7 with firmware 28.48.1000. It only
+uses tc and devlink, with no kernel change. DEV is the uplink
+representor and PCI its devlink handle:
+
+  r() { for i in $(seq 128); do echo "filter $1 dev $DEV ingress prio 1 handle $i protocol ip flower skip_sw dst_ip 10.0.0.$i $2"; done | tc -b -; }
+  BIG="action pedit ex munge ip ttl set 63 pipe action csum ip pipe action police rate 1mbit burst 32k conform-exceed drop/pipe action drop"
+  devlink dev param set $PCI name flow_steering_mode value hmfs cmode runtime
+  devlink dev eswitch set $PCI mode switchdev
+  tc qdisc add dev $DEV ingress
+  r add "$BIG"
+  for n in 1 2 3; do r replace "action drop"; r replace "$BIG"; done
+  tc filter del dev $DEV ingress prio 1
+  devlink dev eswitch set $PCI mode legacy
+
+With this fix, the reproduction runs clean on the same ConnectX-7.
+It was not tested against kernel selftests.
+
+Not addressed here and not triggered: after a successful update,
+hws_rule_destroy_failed_hws() can free rule->old_action_ste again. A
+failed update can leak it now also when it needs no action STEs.
+
+Fixes: 3fc44ca44d7c ("net/mlx5: HWS, update flow - support through bigger action RTC")
+Signed-off-by: Alexandre Cassen <acassen@corp.free.fr>
+Reviewed-by: Yevgeny Kliteynik <kliteyn@nvidia.com>
+Link: https://patch.msgid.link/20261123221310.4045513-1-acassen@corp.free.fr
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/pfcp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/steering/hws/rule.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/net/pfcp.c b/drivers/net/pfcp.c
-index 51c67c914fad1..dc9b5a60fbee5 100644
---- a/drivers/net/pfcp.c
-+++ b/drivers/net/pfcp.c
-@@ -61,7 +61,7 @@ static int pfcp_encap_recv(struct sock *sk, struct sk_buff *skb)
- 		goto drop;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/rule.c b/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/rule.c
+index 0d4cb2b2393b9..cc94d3149d76a 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/rule.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/steering/hws/rule.c
+@@ -243,6 +243,8 @@ static void hws_rule_create_init(struct mlx5hws_rule *rule,
+ 		 * new action STEs and a corresponding match STE.
+ 		 */
+ 		rule->old_action_ste = rule->action_ste;
++		/* The rule may need no action STEs once updated */
++		rule->action_ste.action_tbl = NULL;
+ 	}
  
- 	pfcp = rcu_dereference_sk_user_data(sk);
--	if (unlikely(!pfcp))
-+	if (unlikely(!pfcp || !pfcp->dev || !netif_running(pfcp->dev)))
- 		goto drop;
- 
- 	unparsed = pfcp_hdr(skb);
+ 	rule->pending_wqes = 0;
 -- 
 2.53.0
 
