@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912044;
-	b=Ehg5xviLkSbTVE8xs09WSo4qkY8auLqSOJRTJUSWS6ICt+b141oM2IaNSiH7mk0muHgm
-	 2ov+ZXEbjW1sniok/sHIipXSxoJaZWnR003TX5SZ/hRZ66koFml550BgAC7eN1a7vMO6V
-	 xjSod4fU4FuBv608hpgbeRr3FSbevSe6qpDpOFCnNM8H9Qra7TWllwrD7Oecw/Rw2JG2o
-	 wnslF57RfkDp+2yvvgFSgixt2u/JjSzmjfDJLLetB121VF8k/DTou0WDgL295GvA/KPQ/
-	 9wu53pnhTZTTWzM9lXnQcn5rXDMVPKJk4KtTXv2ZpjqyN2FsDxFZnQEFw7R/uuxM5EQ==
+	t=1796912047;
+	b=2Lurf5iAnbHsCAO0vqmP+YbVtdv7zRw8YvJ/r9KlzhH3M8FRJBMp1YuuNIQo2FIXrpbF
+	 A39e1TW/QFmaBazbwLWhfTj/PJkn0vvijpRza3pbnDCKWkjusLP7kSchmTUi9tOGs38Cf
+	 fHkD0QsEt5MyRQP3FtDLLNo3GdEz26dv8a9dL/4Gjqmy0rdUV4hVwYA11Jsc0mowgZoUp
+	 X8bZd+r1Sfb/dopiU9RIv/pkoXvV+MV2wlZU8ITxGP+ctSXUgc1LbvLT70id1WkRr6jU9
+	 WcwOEVNnE5G/2hYZFeZ5GQvMTjQPOLS4HJF1kvTA/vsIkdIpf4QgKF4cfhk5VMsPRqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912047;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RDQD8Rh9GrwTJwY/zYbg+mX1DR9USU6bXmWHwF4CAas=;
-	b=1FwQRYcKo0l7d/QhzSMt3oV/HfYR2IsbqmgvRfhE8Z4PdrKSDYEJuORur9UYCPnWdA77
-	 W1GJ/+osdX0g/yuQDpqaCZaA5/m0BaaQb/RHghXy0nZnKpw/MiserFbmJ6B/uLpvph8XM
-	 ZNtANnuzELeTmriRGy65ZCxTekJ0/WPHfC2fyBwvj/ZHagmRmAd+hi6s7CeNv1q3nxbIn
-	 dw6uNOhvKwyoaOJOqvCLHIOXdjCIyaMzdSpa+HsljJxPw/86PaoGo4T5Pr2iHwagq01bE
-	 kqDdedxhhEQLc1vwN6WyG8jIEd2PuVVtkt3MOaU3FW+xdFFgL8rvijya/BkWDUOxW1Q==
+	bh=Sq8KMbZ1KqgDo+6Cri26EhivAHw5WMqaA80AQCs2Xpg=;
+	b=dQ8w88JXxQyeZOROz29UhuhE8XhBcNozlYA7fMk4/WrBIPYjFebn08Rmv8THi4mBTl9w
+	 WpPr+pCUgK6Q4uFXEAPhF5XCU4moESA1VDMM+a7cD745QYMcLiyIafG5g3v6S8Y0nf3cj
+	 40uAuSDaBlvHc1iRvw/HW4mSo30vE7lh8rEWZco/qYGC2gYGVA5mLSbcJ7+FY9a2kiGOW
+	 CI5Cxi7+nBDkVvgCgHP3MtKxo1IEe59iEmG5/it2HQbXE+dLIEPRHf+a18AvmQ0O2qi2d
+	 FCoSpsQB1cJ98648WL4QgsXXLahrwAEJ+WMEvCg3rJTO0/o70s7LDVHax3Ih0gktv8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sK5JyG+P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fRBfQlWR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E9B4606A325;
-	Thu, 10 Dec 2026 14:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED14A606A330;
+	Thu, 10 Dec 2026 14:14:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sK5JyG+P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8104A1F00A07;
-	Thu, 10 Dec 2026 14:14:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fRBfQlWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E79F1F00A10;
+	Thu, 10 Dec 2026 14:14:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912044;
-	bh=RDQD8Rh9GrwTJwY/zYbg+mX1DR9USU6bXmWHwF4CAas=;
+	s=korg; t=1796912046;
+	bh=Sq8KMbZ1KqgDo+6Cri26EhivAHw5WMqaA80AQCs2Xpg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sK5JyG+PntOIFoynIgMKbQyXfWF7LcaouOCN2NaMGheca+epz9slP7npz7+3antxv
-	 1AwClVAcfha53WpjwqXA/xOaOGdrt3UmE1z6FQToI8QfQQuDaSUbGt6IgTXMTPtPFp
-	 +ooVmLa5ha9nL3E0M2wbWdKsJxuXhHUozj7SsFDA=
+	b=fRBfQlWRGeXgBY0LmhAwwpZDkRx9tfLuLRZotCCDg9bQDbqegviUx8dBG8A4FxVAe
+	 m9Qoed+sQqE1kR1puvTrMZliBl9roTk1l0T7QTyctIuhZDRX/qj9TAhrpcivVS0lTM
+	 oo2UwiIrNG0X9RydnXLgOArox65/k6xtFS1TxMoI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com,
+	Leicheng Xie <leicheng.dev@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 173/588] Bluetooth: hci_sync: Write the default page timeout to the controller
-Date: Thu, 10 Dec 2026 14:34:05 +0100
-Message-ID: <20261210134036.558155594@linuxfoundation.org>
+Subject: [PATCH 6.18 174/588] Bluetooth: RFCOMM: Fix slab-use-after-free in rfcomm_dev_add()
+Date: Thu, 10 Dec 2026 14:34:06 +0100
+Message-ID: <20261210134036.582880107@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,111 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Leicheng Xie <leicheng.dev@gmail.com>
 
-[ Upstream commit 807f90650d22ab96dc8182f223fe99eaf75fb52f ]
+[ Upstream commit cc0b0a62cbdec439eb67fd94dd6e7e2c061c62eb ]
 
-MGMT Set Default System Configuration takes a page timeout (0x0007),
-and Read Default System Configuration reports it back, but nothing
-sends it to the controller: HCI_OP_WRITE_PG_TIMEOUT is defined and
-never used. BlueZ's PageTimeout in main.conf therefore has no effect,
-and the controller pages for its default 5.12 s. A page sent without a
-clock offset can need longer than that, so connecting to a device fails
-with a page timeout that a longer setting was meant to avoid.
+__rfcomm_dev_add() inserts the newly allocated struct rfcomm_dev into
+rfcomm_dev_list and releases rfcomm_dev_lock while holding only the
+initial tty_port reference. Back in rfcomm_dev_add(), the device is
+registered with tty_port_register_device() and further initialized
+(dev->tty_dev assignment, reparenting, drvdata, sysfs attributes, and
+reading dev->id).
 
-Write the page timeout during BR/EDR init when one is set, as every
-reset puts the controller back to its default, and write it at once
-when it is set while the controller is up. Zero, its value until it is
-set, leaves the controller's default.
+When RFCOMM_RELEASE_ONHUP is set, a concurrent task can open and close
+the RFCOMM TTY device as soon as it becomes visible on rfcomm_dev_list.
+rfcomm_tty_install() takes over the initial reference by setting
+RFCOMM_TTY_OWNED, and rfcomm_tty_cleanup() drops it to zero, freeing
+dev via rfcomm_dev_destruct() while rfcomm_dev_add() is still running:
 
-Steps to reproduce:
-1. Set PageTimeout = 16384 in the [BR] section of BlueZ's main.conf
-   and restart bluetoothd.
-2. btmon shows no HCI Write Page Timeout, and connecting to a device
-   that is out of range still ends with Page Timeout after 5.12 s.
+  BUG: KASAN: slab-use-after-free in rfcomm_dev_add
+  Write of size 8 at addr ffff88800e85b3e0 by task rfcomm_uaf_poc/179
 
-Fixes: 17896406ff35 ("Bluetooth: implement read/set default system parameters mgmt")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Hold an extra tty_port reference in __rfcomm_dev_add() before dropping
+rfcomm_dev_lock, and release it at the end of rfcomm_dev_add() after
+caching dev->id. On the tty_port_register_device() failure path, use
+test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status) before dropping the
+initial reference to match __rfcomm_release_dev() and prevent a leak or
+double-put if a concurrent open took ownership.
+
+Fixes: 5b899241874d ("Bluetooth: Release RFCOMM port when the last user closes the TTY")
+Reported-by: syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=11542ff1d167fdffa1fc
+Cc: stable@vger.kernel.org
+Signed-off-by: Leicheng Xie <leicheng.dev@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: 3f785ac73b3a ("Bluetooth: RFCOMM: hold port reference during TTY registration")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci_sync.h |  1 +
- net/bluetooth/hci_sync.c         | 16 ++++++++++++++++
- net/bluetooth/mgmt_config.c      |  8 ++++++++
- 3 files changed, 25 insertions(+)
+ net/bluetooth/rfcomm/tty.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/bluetooth/hci_sync.h b/include/net/bluetooth/hci_sync.h
-index d6552b5790872..490d21e403451 100644
---- a/include/net/bluetooth/hci_sync.h
-+++ b/include/net/bluetooth/hci_sync.h
-@@ -134,6 +134,7 @@ int hci_read_tx_power_sync(struct hci_dev *hdev, __le16 handle, u8 type);
- int hci_write_sc_support_sync(struct hci_dev *hdev, u8 val);
- int hci_read_clock_sync(struct hci_dev *hdev, struct hci_cp_read_clock *cp);
+diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
+index d09f3afbb79f9..2b1ccee160c33 100644
+--- a/net/bluetooth/rfcomm/tty.c
++++ b/net/bluetooth/rfcomm/tty.c
+@@ -306,6 +306,9 @@ static struct rfcomm_dev *__rfcomm_dev_add(struct rfcomm_dev_req *req,
+ 	   holds reference to this module. */
+ 	__module_get(THIS_MODULE);
  
-+int hci_write_page_timeout_sync(struct hci_dev *hdev);
- int hci_write_fast_connectable_sync(struct hci_dev *hdev, bool enable);
- int hci_update_scan_sync(struct hci_dev *hdev);
- int hci_update_scan(struct hci_dev *hdev);
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 00c990e45b9a6..168fff8c6e21c 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -3703,6 +3703,20 @@ static int hci_write_auth_enable_sync(struct hci_dev *hdev)
- 				     HCI_CMD_TIMEOUT);
- }
++	/* Hold an extra reference for rfcomm_dev_add() until setup completes */
++	tty_port_get(&dev->port);
++
+ 	mutex_unlock(&rfcomm_dev_lock);
+ 	return dev;
  
-+int hci_write_page_timeout_sync(struct hci_dev *hdev)
-+{
-+	__le16 timeout;
-+
-+	if (!hdev->def_page_timeout || !lmp_bredr_capable(hdev))
-+		return 0;
-+
-+	timeout = cpu_to_le16(hdev->def_page_timeout);
-+
-+	return __hci_cmd_sync_status(hdev, HCI_OP_WRITE_PG_TIMEOUT,
-+				     sizeof(timeout), &timeout,
-+				     HCI_CMD_TIMEOUT);
-+}
-+
- int hci_write_fast_connectable_sync(struct hci_dev *hdev, bool enable)
+@@ -319,6 +322,7 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
  {
- 	struct hci_cp_write_page_scan_activity cp;
-@@ -4308,6 +4322,8 @@ static const struct hci_init_stage hci_init2[] = {
- 	HCI_INIT(hci_read_local_ext_features_1_sync),
- 	/* HCI_OP_WRITE_AUTH_ENABLE */
- 	HCI_INIT(hci_write_auth_enable_sync),
-+	/* HCI_OP_WRITE_PG_TIMEOUT */
-+	HCI_INIT(hci_write_page_timeout_sync),
- 	{}
- };
+ 	struct rfcomm_dev *dev;
+ 	struct device *tty;
++	int id;
  
-diff --git a/net/bluetooth/mgmt_config.c b/net/bluetooth/mgmt_config.c
-index bfc317604b222..61cd631266af3 100644
---- a/net/bluetooth/mgmt_config.c
-+++ b/net/bluetooth/mgmt_config.c
-@@ -121,6 +121,11 @@ int read_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 	return ret;
+ 	BT_DBG("id %d channel %d", req->dev_id, req->channel);
+ 
+@@ -331,6 +335,8 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
+ 	tty = tty_port_register_device(&dev->port, rfcomm_tty_driver,
+ 			dev->id, NULL);
+ 	if (IS_ERR(tty)) {
++		if (!test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status))
++			tty_port_put(&dev->port);
+ 		tty_port_put(&dev->port);
+ 		return PTR_ERR(tty);
+ 	}
+@@ -345,7 +351,10 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
+ 	if (device_create_file(dev->tty_dev, &dev_attr_channel) < 0)
+ 		BT_ERR("Failed to create channel attribute");
+ 
+-	return dev->id;
++	id = dev->id;
++	tty_port_put(&dev->port);
++
++	return id;
  }
  
-+static int page_timeout_sync(struct hci_dev *hdev, void *data)
-+{
-+	return hci_write_page_timeout_sync(hdev);
-+}
-+
- #define TO_TLV(x)		((struct mgmt_tlv *)(x))
- #define TLV_GET_LE16(tlv)	le16_to_cpu(*((__le16 *)(TO_TLV(tlv)->value)))
- #define TLV_GET_U8(tlv)		(*((__u8 *)(TO_TLV(tlv)->value)))
-@@ -250,6 +255,9 @@ int set_def_system_config(struct sock *sk, struct hci_dev *hdev, void *data,
- 			break;
- 		case 0x0007:
- 			hdev->def_page_timeout = TLV_GET_LE16(buffer);
-+			if (test_bit(HCI_UP, &hdev->flags))
-+				hci_cmd_sync_queue(hdev, page_timeout_sync,
-+						   NULL, NULL);
- 			break;
- 		case 0x0008:
- 			hdev->sniff_min_interval = TLV_GET_LE16(buffer);
+ /* ---- Send buffer ---- */
 -- 
 2.53.0
 
