@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916586;
-	b=V3kaqV3eNfKJpk2wka5i3dSX+/wrZsLVBTTpK3sHRqwzQvS03UM1AO/wWH+rcQL/ReBW
-	 Y8Axn3n08mBk71LD7ve5J+EB3MnxjhH9EbDaEGescsL0+4WBTFk11ytq3qSFlvKJxE3oJ
-	 +HAbUehwxXKtiqcNwftITpx8AOdXUi2hwE0vk39lC/GEu3OT+NRu9v86AqM8i4eXcERVL
-	 CTPiM+cJlHIvvxCNpgAcSYWkCRQT9keamSDLd6KlhRg/ufBCWg1+zTJ8i63qS85j1GVXu
-	 B6PMiwybOrO5I5USBpz9mb7OjbzUCwFmsoDmoT0dRlQ7F1IaUsUr4XGNckY3S4ULYdA==
+	t=1796916589;
+	b=VXuLWCB4AbKEDYCKRmO22aUoglbtYmgCLkKFam8L5HjCjKuWZhShsAlMThGNRWjfKBze
+	 rk+oDNgo2GUJKG/0mLjNWFOqNL2A62gZOBwV0eY5YWLyGVyuJNBemed7AXvNj8+eSohAq
+	 RMH7dFFvj5xTd/HI/6OKb4GwUbtKocPnwZYMEYGuBYGujurx6EDoIgNXxKkW0JT7fldM7
+	 po5MFL+Tjx0vwUhJDLyIL81sQ8gQjtvfZulb69FJolWfAfrv3WuSnHI1tWYyyPyBu0ETL
+	 9NaDcHaC7s/MuUWaCs7r37nCHZ0e6thTzUXhBKucRBxusLqHmffHIDRTuc/n4oImJpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916589;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XoAq+N5ny95VKoFkzXw4fh+fSHcsqXHDGOFP1cou3Vw=;
-	b=QVgdC77rMejLsrdFOb3zrvtSuTqRsnSilLWvHUnm/PPKGCSB80MVv/HusSduDHPz7RYE
-	 Avzex0t01tfhfNteFxz7K83yImhQhL+zAOrpEQx4F3p/wy+p1Ib6Eu0Ap73Y69C4ilZIr
-	 8ZEakkQXfQj2H8p/HtLDfshEqgUxuOnqxxoU8fz9PeqPSvubChy5+FFsIUA8nNMWHdaSy
-	 HDoEjLU4bIEjKq4IgYItwNKUS1O3TKQNLi/Rqk3qjBltszZ5gSyi1wNON1jJExKGfV2F8
-	 gyIUGD0Uns98mV6TcYDnFJx/+IwAQT+rLbQyOrd/OGsw/w+dTEGzjM3MBxvs/NuZmCA==
+	bh=Tkxdz1G40Tw2q48CL1IqHhCmj/Rju6aCihRwjYrPSMs=;
+	b=3kjx65XfsNBP5l+y3ogNnvw8M3sOBue75YfvRQcbnQ3ABlbrJVNIy/mY3IpeCsf5c4mN
+	 FXU9wzg1fxCygGP/r4zDeiDZejnO2XxWd/flnru6c3zScLD7g+5VIKX7Kd28Wxxfo6hbR
+	 2szYX8q+5tKggexrJHlL4nfPMNbxv9N3L/6hOtzagGVsO/+kvriaHy1AX8qxANPAfNUgo
+	 e5oV7EjDeZP0zaPIc+S3npAl2WUdZi12e0LvqmmxfuD+HspvucWdk8CJDN7BWXZZk6OTa
+	 IuB7Wp5ocMPgX4b0B+VUP0DhcthmKTwIxZ06bhRwh4tY+NIY93BliaAtiSCMJ9DnYfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmWFJZ93;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ymLQM4Wr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4887C606A336;
-	Thu, 10 Dec 2026 15:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C80606A31A;
+	Thu, 10 Dec 2026 15:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rmWFJZ93
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51B841F00A12;
-	Thu, 10 Dec 2026 15:29:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ymLQM4Wr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1742A1F00A18;
+	Thu, 10 Dec 2026 15:29:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916585;
-	bh=XoAq+N5ny95VKoFkzXw4fh+fSHcsqXHDGOFP1cou3Vw=;
+	s=korg; t=1796916588;
+	bh=Tkxdz1G40Tw2q48CL1IqHhCmj/Rju6aCihRwjYrPSMs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rmWFJZ93p2D2GPx1I3rBqNrkvDZJcxx2i1bHx62dBTYWAE+QhcM/dUARyM1YCNhz/
-	 mwHO3RIn2/ltb12J9R9sffWTVEAd+A9RkhicOeWJIsJOsbBd6q5q9Rzfo9nLOv2Pbe
-	 aPX89GN1AwC3GUXXdU19hXrMzFCApUyo00cj7qQw=
+	b=ymLQM4WrU3BwXRJ15965cyC/KOW6vl8t/f71C+oI7FvTTwyUttDVRdUcELO/OfrFo
+	 qQ/4u7K/WUPrUs+R3SGWXu1LnaeBmzKRhPbQKFGJi05iRfM93szHWcX4P917WvxHMC
+	 bQrMVYHN9qxtJdq5pERxkgqfLpbyp8qt4lRR244k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,12 +44,11 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alice Mikityanska <alice@isovalent.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Eric Dumazet <edumazet@google.com>,
-	Michael Chan <michael.chan@broadcom.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 427/502] bnxt_en: Remove jumbo_remove step from TX path
-Date: Thu, 10 Dec 2026 14:39:35 +0100
-Message-ID: <20261210134034.481654238@linuxfoundation.org>
+Subject: [PATCH 6.6 428/502] gve: Remove jumbo_remove step from TX path
+Date: Thu, 10 Dec 2026 14:39:36 +0100
+Message-ID: <20261210134034.505418486@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -73,70 +72,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Mikityanska <alice@isovalent.com>
 
-[ Upstream commit 3f1bff1d7fd2458c40147275c91650f7f1b4a7a2 ]
+[ Upstream commit 275da93ce2b8fa2f82da1e8785d6f1930670ef88 ]
 
 Now that the kernel doesn't insert HBH for BIG TCP IPv6 packets, remove
-unnecessary steps from the bnxt_en TX path, that used to check and
-remove HBH.
+unnecessary steps from the gve TX path, that used to check and remove
+HBH.
 
 Signed-off-by: Alice Mikityanska <alice@isovalent.com>
 Acked-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Michael Chan <michael.chan@broadcom.com>
-Link: https://patch.msgid.link/20260205133925.526371-9-alice.kernel@fastmail.im
+Link: https://patch.msgid.link/20260205133925.526371-10-alice.kernel@fastmail.im
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 21 ---------------------
- 1 file changed, 21 deletions(-)
+ drivers/net/ethernet/google/gve/gve_tx_dqo.c | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 00df2b34ba742..34f20cf2ed8a2 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -432,9 +432,6 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
- 			return NETDEV_TX_BUSY;
- 	}
+diff --git a/drivers/net/ethernet/google/gve/gve_tx_dqo.c b/drivers/net/ethernet/google/gve/gve_tx_dqo.c
+index e3c46f791abdc..4f77781ee8157 100644
+--- a/drivers/net/ethernet/google/gve/gve_tx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_tx_dqo.c
+@@ -877,10 +877,6 @@ static int gve_try_tx_skb(struct gve_priv *priv, struct gve_tx_ring *tx,
+ 	int total_num_descs;
  
--	if (unlikely(ipv6_hopopt_jumbo_remove(skb)))
--		goto tx_free;
+ 	if (tx->dqo.qpl) {
+-		if (skb_is_gso(skb))
+-			if (unlikely(ipv6_hopopt_jumbo_remove(skb)))
+-				goto drop;
 -
- 	length = skb->len;
- 	len = skb_headlen(skb);
- 	last_frag = skb_shinfo(skb)->nr_frags;
-@@ -11464,7 +11461,6 @@ static bool bnxt_exthdr_check(struct bnxt *bp, struct sk_buff *skb, int nw_off,
- 			      u8 **nextp)
- {
- 	struct ipv6hdr *ip6h = (struct ipv6hdr *)(skb->data + nw_off);
--	struct hop_jumbo_hdr *jhdr;
- 	int hdr_count = 0;
- 	u8 *nexthdr;
- 	int start;
-@@ -11493,24 +11489,7 @@ static bool bnxt_exthdr_check(struct bnxt *bp, struct sk_buff *skb, int nw_off,
- 		if (hdrlen > 64)
- 			return false;
+ 		/* We do not need to verify the number of buffers used per
+ 		 * packet or per segment in case of TSO as with 2K size buffers
+ 		 * none of the TX packet rules would be violated.
+@@ -901,9 +897,6 @@ static int gve_try_tx_skb(struct gve_priv *priv, struct gve_tx_ring *tx,
+ 				goto drop;
+ 			}
  
--		/* The ext header may be a hop-by-hop header inserted for
--		 * big TCP purposes. This will be removed before sending
--		 * from NIC, so do not count it.
--		 */
--		if (*nexthdr == NEXTHDR_HOP) {
--			if (likely(skb->len <= GRO_LEGACY_MAX_SIZE))
--				goto increment_hdr;
+-			if (unlikely(ipv6_hopopt_jumbo_remove(skb)))
+-				goto drop;
 -
--			jhdr = (struct hop_jumbo_hdr *)hp;
--			if (jhdr->tlv_type != IPV6_TLV_JUMBO || jhdr->hdrlen != 0 ||
--			    jhdr->nexthdr != IPPROTO_TCP)
--				goto increment_hdr;
--
--			goto next_hdr;
--		}
--increment_hdr:
- 		hdr_count++;
--next_hdr:
- 		nexthdr = &hp->nexthdr;
- 		start += hdrlen;
- 	}
+ 			num_buffer_descs = gve_num_buffer_descs_needed(skb);
+ 		} else {
+ 			num_buffer_descs = gve_num_buffer_descs_needed(skb);
 -- 
 2.53.0
 
