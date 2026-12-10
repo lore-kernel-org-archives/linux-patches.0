@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911140;
-	b=Xp0QcQORGi0iW/t8Fk+ngLgHMTfXpjpqIC4Jzn/hMjlkC00mzCJ9KG4s9mLgTRKtc/X0
-	 6HBI5om5Sn58+hBsr9mAy+UodvVnyvHVr7b/u24glTsRKR01/xRLR6jcAC7EIeL2ynhig
-	 zOeczmbr1Lw5SQ+ep7rAh02a5PMBJ9H665/6YPJ5jXte9EsUYs3pATSqBHOAoIu1SjQf5
-	 iw52P8OH4yUq5EZHZpIgvljtyseLQfqAa2S/0GVNR1wXuKSuVofKdF73YQCN2z+vc6lpa
-	 wtH836YoNiYO+YEGtiwyhtmFYXppGIbKer/W4PTd99zVhwsobO+gGFMF4T35ZxDj4kQ==
+	t=1796911143;
+	b=cN9FBEXKCQcXIYXQ669g1EZleUCB/MSKNtYb4Xh3uvFvtlCjS+yCjpr8OGipK4diJl3A
+	 RSQw3AGV3DRamTUeQTAzOnqewfpNwZdLTu1EJVk6hEetwlW2GV8SPbp61KoZLwkahaxlm
+	 gS6Y1nJ7lwwqKjLTOKgbeqY4d4fQS0eZjCwqPnQfK3Ehrl4P2qwX1mlA0wKjTO6NdZri5
+	 QCR2ZCIB0rV3y6uodusVmNGZWoyj5KOMXqW06CCHX2w4DANZbwaVB7Rhd2aKXbLvdm/cz
+	 yQB1biLSbYVoY3BM2XkSAx5USkgdbjdlcoXCY56fQc8BenOhjjvc6awsFE5NaBqp0qQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cbPXNdwiRMdnfZHXrJt9aSls4SwsYteYM5b5QRTh3lY=;
-	b=obUr/APjplK/vrDPFRJaBEg0KmHYJps94N7wZxrT6r8Ru0oGRozn9BXkyIjFBKRtlHLr
-	 nbmOG/0dJzu2yy4eCPoatMg+GKRKSxiGx6Xsutz/3QTdeJkCUh5RwUAL+zlwNJAgoHGjX
-	 2xS1Sd5kd74WZ/HATp2kV4hMrmzl8u11fw0rowsjIM29ByT+lb857LNT2kv+ogqdThUWA
-	 Vdfyx7hsS2EF6sMBDBRizErAPWHsW1xF8Z2QxNMFoFqG/Ydz7K8KIU7fT8y3b3/2IEG2T
-	 s87UHUCERBMk2xMfGLhCBy9bCU+phGmsGdq28VEgYYC/4lWbPoUv4r2zD4dmciPnhkA==
+	bh=lnFzty43jCpjpbJboc+U9ngvSNC3ueFR+BrmJ8wVR48=;
+	b=RcwMIFzI0TKF0+/Dxvfuczi3geNVSJ3MLzbaTVT2s2mJnd6xwJ484vyqTiHJiFSia+Du
+	 02RSC8S6QodiwL3By9fGPHchRhQrCT9m2Wn4zrp9WR+GfmHHpQuCw2oLbQ1NFZQGAqNf1
+	 QMN+q02L6I6VRC9sKRvo+BPCQCSUmihQlfoBzroiJ0Dw3x6gt7wtVahLAvF4rP2yCz2+e
+	 xGh4y6Lke9KbvI38GpP7CumtBH/rX/JSSgZJFxFfatzbkBzh58DYIZyy+xUDjPhvcrgkv
+	 aiEnrlGaf+ZIku2qu1Pvn4I5hHEQuhz7h3GICp3sij+KYSGjdO93hl2HEksUE3r1CgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n4dJIrxw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PHk5RdMT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78610606A31A;
-	Thu, 10 Dec 2026 13:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1BE606A31A;
+	Thu, 10 Dec 2026 13:59:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n4dJIrxw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B231F00936;
-	Thu, 10 Dec 2026 13:58:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PHk5RdMT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7CAA1F0092B;
+	Thu, 10 Dec 2026 13:59:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911140;
-	bh=cbPXNdwiRMdnfZHXrJt9aSls4SwsYteYM5b5QRTh3lY=;
+	s=korg; t=1796911143;
+	bh=lnFzty43jCpjpbJboc+U9ngvSNC3ueFR+BrmJ8wVR48=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n4dJIrxwz3wGfEzTMjfIrqzNCFYKV7vX7dAErx7ou8zTLA98R8VA8mGop0iY5EbVS
-	 pf+FlmHFAYWhf0LDEruiM/XnUM8uyZiLPm/e+Tj9jO58qhK6pkHJxy+nb2DHvxMxLd
-	 aS4bc9BzAieRzB3XlLooG4TMsUcd5CZeOuoa+Tis=
+	b=PHk5RdMTQS0U0uwm7z5epwpCVAU2hsYJMxNJAWI+lfgTbBwDGBZ/kJE66KGODM4Zt
+	 zBGsRMRuVGQ0sfPVu/nHUjFJQiQmbyVRseB37T9WcORT/XT/aPbMRSmwKXhe/zHgZt
+	 181EbXrZHA1w9rhg4cPo7vYoyB1QrmrPQ+cgBR+Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	Changwoo Min <changwoo@igalia.com>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 360/509] bpf: Read the pid ns once in bpf_task_from_vpid()
-Date: Thu, 10 Dec 2026 14:38:27 +0100
-Message-ID: <20261210134032.888730353@linuxfoundation.org>
+Subject: [PATCH 7.3 361/509] sched_ext: Reset task fields after ops.exit_task()
+Date: Thu, 10 Dec 2026 14:38:28 +0100
+Message-ID: <20261210134032.916495300@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,70 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Changwoo Min <changwoo@igalia.com>
 
-[ Upstream commit 22d31f270ef63db85c939a16224282aa199dfd78 ]
+[ Upstream commit 82cd5232be43ff25236c47d7c9126b3f0777359d ]
 
-bpf_task_from_vpid() dereferences a NULL pid namespace if another CPU
-reaps current during the call.
+__scx_disable_and_exit_task() resets the task fields before
+ops.exit_task(). ops.exit_task() runs while @p is still on the scheduler,
+so scx_bpf_task_set_dsq_vtime() accepts its writes, and they outlive the
+reset. When @p moves between a parent scheduler and a sub-scheduler, the
+next scheduler's ops.enable() then finds the vtime the previous one left.
 
-Commit 50dff0061552 ("bpf: Fix NULL pointer dereference in
-bpf_task_from_vpid()") made the kfunc return early if current has no pid
-namespace. But find_task_by_vpid() reads current's namespace again. A
-program can run on a task that is between exit_notify() and its last
-context switch, and release_task() does not wait for that switch:
+Reset after ops.exit_task() instead. ops.disable() and ops.exit_task()
+still see the final values, and a cancelled init now gets the reset too.
 
-    bpf_task_from_vpid()               wait_task_zombie()
-    ====================               ==================
-    task_active_pid_ns(current)
-      is not NULL
-                                       release_task()
-                                         __exit_signal()
-                                           __unhash_process()
-                                             detach_pid()
-                                               thread_pid = NULL
-    find_task_by_vpid()
-      task_active_pid_ns(current)
-        is NULL
-      find_task_by_pid_ns()
-        find_pid_ns()
-          idr_find(&ns->idr)
-
-The fix used here is to read current's namespace once, and to use that
-value for both the test and the lookup.
-
-Fixes: 675c3596ff32 ("bpf: Add bpf_task_from_vpid() kfunc")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203201328.28379-1-mason@kernel.org
+Fixes: 5771e79e461e ("sched_ext: Reset dsq_vtime and slice when a task leaves SCX")
+Reported-by: Andrea Righi <arighi@nvidia.com>
+Link: https://lore.kernel.org/r/aw57uMvkiKrLBBBI@gpd4
+Signed-off-by: Changwoo Min <changwoo@igalia.com>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ kernel/sched/ext/ext.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index ed2e8db32728b..7c533e5aae4cd 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -3020,13 +3020,16 @@ __bpf_kfunc struct task_struct *bpf_task_from_pid(s32 pid)
-  */
- __bpf_kfunc struct task_struct *bpf_task_from_vpid(s32 vpid)
- {
-+	struct pid_namespace *ns;
- 	struct task_struct *p;
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index fbdf03214564d..3ec35233c06d8 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -4234,7 +4234,6 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
+ 		args.cancelled = true;
+ 		break;
+ 	case SCX_TASK_READY:
+-		scx_reset_task_fields(task_rq(p), p);
+ 		break;
+ 	case SCX_TASK_ENABLED:
+ 		scx_disable_task(sch, p);
+@@ -4246,6 +4245,12 @@ void __scx_disable_and_exit_task(struct scx_sched *sch, struct task_struct *p)
  
- 	guard(rcu)();
--	if (!task_active_pid_ns(current))
-+	/* A zombie current can be reaped at any time, so read its ns once. */
-+	ns = task_active_pid_ns(current);
-+	if (!ns)
- 		return NULL;
+ 	if (SCX_HAS_OP(sch, exit_task))
+ 		SCX_CALL_OP_TASK(sch, exit_task, task_rq(p), p, &args);
++
++	/*
++	 * After ops.disable() and ops.exit_task() have seen the final values.
++	 * ops.exit_task() can still write them while @p is on @sch.
++	 */
++	scx_reset_task_fields(task_rq(p), p);
+ }
  
--	p = find_task_by_vpid(vpid);
-+	p = find_task_by_pid_ns(vpid, ns);
- 	if (p)
- 		p = bpf_task_acquire(p);
- 
+ /*
 -- 
 2.53.0
 
