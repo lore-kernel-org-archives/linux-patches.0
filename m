@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916087;
-	b=KlAlmKdo8QyhuzZ+AbEp8ZfO9IsVNyZOyG/oEOn7HTM9QcYIoKj42PZo2yrVAiU3j5Rs
-	 0MWOU1Y7UWqgGgnzqN8wFpbphXI4V1OXgSxkM+slsTvUYAfhcDfPMqxbOpSXp9bEER6wQ
-	 +Trq0LmbALAMOckySTL1IucaqB2qjMlKxr7+eiXBDOZumemGWDTwYUSY9zpkdIKHUkl5u
-	 acK7DyWSCmdykFejzp2Bo00FHZTRk6gPlmGNv9ydMhomCoFdUclhUPGQs/Uv2cOYLircV
-	 s4wiIkq/Ku2iDOKcnFuzvHCCXzAgJpYG+0MwEEYVlsKIYI3Xb2vFNgr1Tnadz3uj3XA==
+	t=1796916090;
+	b=1Su9VJEdrNgTZTaB8AI4qeXpV8DDkpHWT8JFM7Us4fLKPGsyxLmu9Ybs6vlD77MycjnA
+	 pZWH13fhn9FahKw9Be9bzonHmFW6BQFwOqCBNj0worT085PsmCK98j7UxqvOgJ/NlLt+J
+	 Kkk6X3pWwPiVoJkP63eV+CCJDocvp7115+oQRbTWoGynKIYEOSfNa3J6BJobk6dALxAkR
+	 PSshwgto5MVVW8QQfi7EtNFQNyRWJfxvDTmctQPuMotCX2ZmlOpVHgjrHicbA/RtpSbR6
+	 jpjr+/wSv15y5UROgVCHbt6RbwOtErwNGtD3TOLsAXWQDVbz7gMxp3sSAyZWS9HHj0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916087;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XuxPVB9Zqi7egNkICg2lO1MS2dzLmd/JdDjqrcBNoTs=;
-	b=Nbc78SrfnesRLFXAtUMZyPvNe9VhumgcCDQ2VTQVbGTHIZsM1VPhTll9KT8YhzitP8iK
-	 GaY1re1sYcR7OOsq1YZE+5ixBBm9osnoz6TIj93uixV+XblKRm60CZAGsK4xqvsT6WrJM
-	 gPtjSBA0Lz5j6ZUmypwXLl8EtLUloiot1GuvYhXXS35e7Ao/QIRUAuebt3516F8obsRTr
-	 kOLM+phrmdz2GOUCm5REq38kBTvO13K8ICyolqh73KosV9gkLHR2L4KmpWT12sbUWThOK
-	 SUbEyzinwG8W5mRw1DfDtSuY2wnN7z0QcJ/ojV3Ku978s+E1+tBkF46CMvvAskA2MvA==
+	bh=+6IoUNzYGaahlxDvrunmEqdDTyTu03pAnWgYmehYQSQ=;
+	b=U6yI2Efl9G1PPsO6zy/aA17LnAqVgTaUUpWR+eSJOg57XzFcp8x7nryK3rkBeeQ1z106
+	 kqCU28p2e7U2smX+5lfTqJXmGzl5KmmpL0NMImi5GNW2wXgObmPp0STsW06l/j8Lphxv2
+	 XIOZH2yl/mfajt36lTT7//jOBdBiYzEq037jy0BtLP9wNeNO1TvHKFK3pi3ueOmVTvTP+
+	 YNubvrA0JmzEZgRoJQTNuXgb9m0wPRop4/kDgn7nJbZZLJFgXyOSLD15xGlRtepSoAxet
+	 cCnqUxBl1dKhfTz2lcwI44100mqSVWUfsS1I5h6zGgE/UxOYbiwEe2JxYK5GDQchw3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MnZuqaNT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d1nLqhQT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3147E606A31A;
-	Thu, 10 Dec 2026 15:21:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0749F606A31D;
+	Thu, 10 Dec 2026 15:21:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MnZuqaNT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AB231F0092B;
-	Thu, 10 Dec 2026 15:21:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d1nLqhQT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E2951F0092B;
+	Thu, 10 Dec 2026 15:21:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916086;
-	bh=XuxPVB9Zqi7egNkICg2lO1MS2dzLmd/JdDjqrcBNoTs=;
+	s=korg; t=1796916089;
+	bh=+6IoUNzYGaahlxDvrunmEqdDTyTu03pAnWgYmehYQSQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MnZuqaNTCeP0tc9G2FNBN8qSBq6SEUyvVFGZNBLdWhksQyq9UAhEbjAiVifGlOv71
-	 agpwBkxSTDRy1b+c3YIyKOCKKffxqT7EvhXsujmEdIHUSoB7HB/++/lMoyqQsA28V+
-	 eLZmoNxoKrphFRwwk2H4m/OeFhr3s478DNkL9sRU=
+	b=d1nLqhQTsLj67v7EsHd2KHUkSlZHaAiLrBqP1ithsQVmSwvvNqdWZS8M79SNlcQnP
+	 OoLcoZgxFF0BJ2MpgatvzS9Nu3YNd0XtXhLy8/91hokLwG4fJA7MXI9HbBUa+rr4mu
+	 LvtWFZFkjTME+fYPFD0fO8bZBTk46TxxCsp2mmO0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	Stjepan Poljak <stjepan.poljak@gmail.com>,
+	Sergii Ushakov <sergiiushakov@google.com>,
 	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 255/502] vdpa: invalidate DMA mappings before releasing memory
-Date: Thu, 10 Dec 2026 14:36:43 +0100
-Message-ID: <20261210134029.967040318@linuxfoundation.org>
+Subject: [PATCH 6.6 256/502] virtio-blk: clamp max_segments to virtqueue ring size
+Date: Thu, 10 Dec 2026 14:36:44 +0100
+Message-ID: <20261210134029.992435772@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,155 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Linfeng Sun <linfeng.sun.dev@gmail.com>
+From: Sergii Ushakov <sergiiushakov@google.com>
 
-[ Upstream commit acbf36deb53d9e14e4768bf58883795a8232aa5b ]
+[ Upstream commit 434d2bc41bd0c0ac576d4d259bd9f2ab49071174 ]
 
-vdpa can release pinned pages and file references before the device stops
-using the corresponding mappings, allowing stale DMA to corrupt memory.
+In virtblk_add_req(), each request consumes 2 extra descriptors (out_hdr
+and in_hdr) in addition to the data scatter-gather segments.
 
-Invalidate mappings before dropping their backing references. For set_map
-backends, publish an IOTLB without the invalidated range and keep the old
-references if that fails. Do this immediately even within a batch.
+When a hypervisor (e.g. QNX Hypervisor) advertises VIRTIO_BLK_F_SEG_MAX
+with seg_max = 1024 alongside a 1024-entry split ring (vring.num = 1024)
+and VIRTIO_RING_F_INDIRECT_DESC disabled, lim->max_segments is set to
+1024. When the block layer submits requests with 1023 or 1024 data
+segments, total_sg reaches 1025 or 1026. This exceeds vring.num (1024),
+causing virtqueue_add_split() to return -ENOSPC and permanently wedge
+the blk-mq queue.
 
-Serialize vdpa_sim set_map updates with its worker so publishing a new map
-cannot race an active transfer. Abort mlx5 map replacement when resumable
-virtqueues cannot be suspended, since changing the memory region while
-those queues remain active would preserve the same stale DMA window. Reject
-zero-sized and wrapping invalidations before calculating their inclusive
-range end.
+Furthermore, the Virtio specification (2.7.5.3.1) requires that a
+descriptor chain never exceed the Queue Size, and virtqueue_add_split()
+falls back to direct descriptors if indirect table allocation fails.
 
-I found this bug myself, though the patch was written with AI assistance.
+Fix this by:
+1. Rejecting queues with ring_size < 3 at probe, or
+   ring_size < (queue_max_segments + 2) during resume/reset recovery in
+   init_vq().
+2. Unconditionally clamping sg_elems to (ring_size - 2) across all
+   virtqueues in virtblk_read_limits().
 
-Fixes: 4c8cf31885f6 ("vhost: introduce vDPA-based backend")
-Assisted-by: OpenAI-Codex:GPT-5
-Signed-off-by: Linfeng Sun <linfeng.sun.dev@gmail.com>
-Message-ID: <20260911-fix-vdpa-iotlb-lifetime-v3-2-8766d371748e@gmail.com>
+Reported-by: Stjepan Poljak <stjepan.poljak@gmail.com>
+Fixes: 0864b79a1533 ("virtio: block: dynamic maximum segments")
+Signed-off-by: Sergii Ushakov <sergiiushakov@google.com>
 Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-[ sashal: Applied the DRIVER_OK && !suspended guard to the existing void suspend_vqs() call because mlx5 tears down the queues before replacing the map. ]
+Message-ID: <20260918135120.1261150-1-sergiiushakov@google.com>
+[ sashal: Moved the segment-limit loop from virtblk_read_limits() to virtblk_probe(), just before blk_queue_max_segments() and after virtqueue creation. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/vdpa/mlx5/net/mlx5_vnet.c |  3 ++-
- drivers/vdpa/vdpa_sim/vdpa_sim.c  |  3 +++
- drivers/vhost/vdpa.c              | 40 ++++++++++++++++++++++++-------
- 3 files changed, 36 insertions(+), 10 deletions(-)
+ drivers/block/virtio_blk.c | 44 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 43 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-index 822c23e73053b..8626b03135ed2 100644
---- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
-+++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
-@@ -2681,7 +2681,8 @@ static int mlx5_vdpa_change_map(struct mlx5_vdpa_dev *mvdev,
- 	struct mlx5_vdpa_net *ndev = to_mlx5_vdpa_ndev(mvdev);
- 	int err;
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index bf9fbe2f4efbc..ed0130513a6af 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -1089,6 +1089,30 @@ static int init_vq(struct virtio_blk *vblk)
+ 		goto out;
  
--	suspend_vqs(ndev);
-+	if ((mvdev->status & VIRTIO_CONFIG_S_DRIVER_OK) && !mvdev->suspended)
-+		suspend_vqs(ndev);
- 	err = save_channels_info(ndev);
- 	if (err)
- 		goto err_mr;
-diff --git a/drivers/vdpa/vdpa_sim/vdpa_sim.c b/drivers/vdpa/vdpa_sim/vdpa_sim.c
-index f11e73123f403..1fbac4cbb3300 100644
---- a/drivers/vdpa/vdpa_sim/vdpa_sim.c
-+++ b/drivers/vdpa/vdpa_sim/vdpa_sim.c
-@@ -615,6 +615,7 @@ static int vdpasim_set_map(struct vdpa_device *vdpa, unsigned int asid,
- 	if (asid >= vdpasim->dev_attr.nas)
- 		return -EINVAL;
- 
-+	mutex_lock(&vdpasim->mutex);
- 	spin_lock(&vdpasim->iommu_lock);
- 
- 	iommu = &vdpasim->iommu[asid];
-@@ -629,11 +630,13 @@ static int vdpasim_set_map(struct vdpa_device *vdpa, unsigned int asid,
- 			goto err;
+ 	for (i = 0; i < num_vqs; i++) {
++		unsigned int ring_size = virtqueue_get_vring_size(vqs[i]);
++		/*
++		 * Each request consumes 2 extra descriptors (out_hdr and
++		 * in_hdr) in addition to the data segments.
++		 *
++		 * At initial probe (!vblk->disk), each virtqueue must fit at
++		 * least 1 data segment + 2 header descriptors (3).
++		 * On resume/recovery (vblk->disk), each virtqueue must fit the
++		 * existing queue_max_segments() + 2 header descriptors.
++		 */
++		unsigned int min_ring_size = 3;
++
++		if (vblk->disk)
++			min_ring_size = queue_max_segments(vblk->disk->queue) + 2;
++
++		if (ring_size < min_ring_size) {
++			dev_err(&vdev->dev,
++				"virtqueue %u ring size %u is smaller than minimum %u\n",
++				i, ring_size, min_ring_size);
++			vdev->config->del_vqs(vdev);
++			err = -EINVAL;
++			goto out;
++		}
++
+ 		spin_lock_init(&vblk->vqs[i].lock);
+ 		vblk->vqs[i].vq = vqs[i];
  	}
- 	spin_unlock(&vdpasim->iommu_lock);
-+	mutex_unlock(&vdpasim->mutex);
- 	return 0;
- 
- err:
- 	vhost_iotlb_reset(iommu);
- 	spin_unlock(&vdpasim->iommu_lock);
-+	mutex_unlock(&vdpasim->mutex);
- 	return ret;
- }
- 
-diff --git a/drivers/vhost/vdpa.c b/drivers/vhost/vdpa.c
-index 36e0c8b314593..43ad7be5dd821 100644
---- a/drivers/vhost/vdpa.c
-+++ b/drivers/vhost/vdpa.c
-@@ -969,10 +969,10 @@ static void vhost_vdpa_va_unmap(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
- 	struct vdpa_map_file *map_file;
- 
- 	while ((map = vhost_iotlb_itree_first(iotlb, start, last)) != NULL) {
-+		vhost_vdpa_general_unmap(v, map, asid);
- 		map_file = (struct vdpa_map_file *)map->opaque;
- 		fput(map_file->file);
- 		kfree(map_file);
--		vhost_vdpa_general_unmap(v, map, asid);
- 		vhost_iotlb_map_free(iotlb, map);
- 	}
- }
-@@ -1045,21 +1045,39 @@ static int vhost_vdpa_map(struct vhost_vdpa *v, struct vhost_iotlb *iotlb,
- 	return 0;
- }
- 
--static void vhost_vdpa_unmap(struct vhost_vdpa *v,
--			     struct vhost_iotlb *iotlb,
--			     u64 iova, u64 size)
-+static int vhost_vdpa_unmap(struct vhost_vdpa *v,
-+			    struct vhost_iotlb *iotlb,
-+			    u64 iova, u64 size)
+@@ -1311,7 +1335,7 @@ static int virtblk_probe(struct virtio_device *vdev)
  {
- 	struct vdpa_device *vdpa = v->vdpa;
- 	const struct vdpa_config_ops *ops = vdpa->config;
-+	struct vhost_iotlb_map *map;
-+	struct vhost_iotlb new_iotlb;
- 	u32 asid = iotlb_to_asid(iotlb);
-+	u64 last = iova + size - 1;
-+	int ret;
+ 	struct virtio_blk *vblk;
+ 	struct request_queue *q;
+-	int err, index;
++	int err, index, i;
  
--	vhost_vdpa_iotlb_unmap(v, iotlb, iova, iova + size - 1, asid);
-+	if (ops->set_map && !ops->dma_map) {
-+		vhost_iotlb_init(&new_iotlb, iotlb->limit, iotlb->flags);
-+		list_for_each_entry(map, &iotlb->list, link) {
-+			if (map->start <= last && map->last >= iova)
-+				continue;
-+			ret = vhost_iotlb_add_range_ctx(&new_iotlb, map->start,
-+							map->last, map->addr,
-+							map->perm, map->opaque);
-+			if (ret)
-+				goto reset;
-+		}
+ 	u32 v, blk_size, max_size, sg_elems, opt_io_size;
+ 	u32 max_discard_segs = 0;
+@@ -1354,6 +1378,7 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	mutex_init(&vblk->vdev_mutex);
  
--	if (ops->set_map) {
--		if (!v->in_batch)
--			ops->set_map(vdpa, asid, iotlb);
-+		ret = ops->set_map(vdpa, asid, &new_iotlb);
-+reset:
-+		vhost_iotlb_reset(&new_iotlb);
-+		if (ret)
-+			return ret;
- 	}
+ 	vblk->vdev = vdev;
++	vblk->disk = NULL;
  
-+	vhost_vdpa_iotlb_unmap(v, iotlb, iova, last, asid);
-+	return 0;
- }
+ 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
  
- static int vhost_vdpa_va_map(struct vhost_vdpa *v,
-@@ -1309,7 +1327,11 @@ static int vhost_vdpa_process_iotlb_msg(struct vhost_dev *dev, u32 asid,
- 		r = vhost_vdpa_process_iotlb_update(v, iotlb, msg);
- 		break;
- 	case VHOST_IOTLB_INVALIDATE:
--		vhost_vdpa_unmap(v, iotlb, msg->iova, msg->size);
-+		if (!msg->size || msg->iova > U64_MAX - msg->size + 1) {
-+			r = -EINVAL;
-+			break;
-+		}
-+		r = vhost_vdpa_unmap(v, iotlb, msg->iova, msg->size);
- 		break;
- 	case VHOST_IOTLB_BATCH_BEGIN:
- 		v->batch_asid = asid;
+@@ -1412,6 +1437,23 @@ static int virtblk_probe(struct virtio_device *vdev)
+ 	if (virtio_has_feature(vdev, VIRTIO_BLK_F_RO))
+ 		set_disk_ro(vblk->disk, 1);
+ 
++	/*
++	 * virtblk_add_req() uses separate outgoing and incoming header
++	 * descriptors (out_hdr and in_hdr), consuming 2 extra descriptors
++	 * per request in addition to the data segments.
++	 *
++	 * Per virtio specification (2.7.5.3.1), a driver MUST NOT create a
++	 * descriptor chain longer than the Queue Size of the device.
++	 *
++	 * Clamp max_segments to (ring_size - 2) across all virtqueues so
++	 * that a request never exceeds the ring size of any queue.
++	 */
++	for (i = 0; i < vblk->num_vqs; i++) {
++		u32 ring_size = virtqueue_get_vring_size(vblk->vqs[i].vq);
++
++		sg_elems = min_t(u32, sg_elems, ring_size - 2);
++	}
++
+ 	/* We can handle whatever the host told us to handle. */
+ 	blk_queue_max_segments(q, sg_elems);
+ 
 -- 
 2.53.0
 
