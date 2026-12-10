@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910226;
-	b=2jmC8RH8hXmoa8i4DNof8h0qHy465GCiKDaUAQfu16eFOIgBJTGHaTXZfuJ91Qe4O7E/
-	 ZupA+WZBK2dNkl23LpaUxf/NLXbZc/hPYzAWWqfrfKFlL/PJm4gqJ68l93geyPa1yh3XT
-	 da9/7Ht/JAyMPcKFk+IT8GuvzdpqC1SFOw4BexgCeOjQUpt3iJBBBfzxMTp3nJtrRe4+M
-	 1mff7YEw9q4btxw2p93NxKsVhzMXt9B2TDFw1Rf8P1VU5gqQnz/pAUVglytitroIfDC6n
-	 ww6qjL6Ka7htVO6J3AkDbS5Q/BygZcTSfBUhmQ9AfHy+7/AmkybUn/Qf5nB3Z37PcoA==
+	t=1796910229;
+	b=wffPuYL5RrrfDA7FrooCzUAvuC3DaMyfVUjgqSnnFJGNIftNSJd732KXrzQztGb9tkmB
+	 eD5ub9EUAvdN0rR/rBCggbNQyvTvxCEtWweLdReqtQJObdOt2TmuntC+I/Nej4IXZI4Lm
+	 m0wd6YNsH+b5yhNE8pP7diOMHHuDlR/cH42DsRVs6ZgeW3aaOjCHvsVeXckRvi7hdoWzc
+	 4CZywd01ytlAJl4OOxEIuhlekiizEXU+kyRonW1WPOCk0dqv56SwfEhFISETkztanqkH8
+	 of6Xr+hDPFpttPWFsBsCclNHKedcK/Rg8Shj+IMSzn5M/LInoqNDUiF8SpK6sjYWXIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910226;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910229;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vk28IRlsP469q9xrUEerzcnwZlGkAmUQVS/Bij4Dh/A=;
-	b=lhbflVXqIk/5mTBsKXXvjhoMYfsIp8RBc4ONxq50FyAZD4rIMx5VuC8sRPqsi8JYY1ce
-	 KkjtCcqwq/QsAlXQGSTwQK2gFJYr3lEwAVOXtXXb6XMBo2VKTjGZxi3C4nyjgs7Z77IZ3
-	 lGNiRpy7fhwkLaTx4R1ttWMI0FmY3SmlQn9Jxg0OgbciFyz7G1kURCc1Tbxju93uNgpfY
-	 c6jOUk5vCH6o8r9soDgllPveKDIfuaVus5S1K8IZPYRRbCn19ZVja4vANGgBgLScCpQ4P
-	 y52I2t7lEe0g19p/jvebwJwS7Ho6QjcW64ATTqyUZy7VcyLgIOxvrsK+y6qD07Qg0tg==
+	bh=XcN/oY60npS4NEh7w886VhPMkukHbckmKquO9/kMO7M=;
+	b=bbtdgL89hQgOZ3qV9ITUQ4X/AB3oFopG6+yfCmaBvM0yVZ2PmHa2mnWWLtC2eS6gVS4x
+	 8BISHQey8aYa9KY8CjgfTsJ0EdQoUZ/MyR0qUuM3eY6FoyNRudl9a4atDf+sS+31XX+hi
+	 4Nr6gdQ0nSAU+PQXwjOaCCtLKlkMF9Z65onj4wm8IlSxXHF+P/45AXoLhfayB+M9bNWOu
+	 RVa4VwX+L8RbMY6YCgC+xFDlTfd+9jUf1QXvQ34FMWBml/ueWPKLeGgqeF0b4TKiO/Svd
+	 n6ZEm2HUo4j6h93Lmceo9+wr1KeqFglEOVfe/gYZNDFFekqwcQoCS7BvKtqCJZQlDOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="P/h2j6Yl";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="w6EG/mBP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CDD606A31A;
-	Thu, 10 Dec 2026 13:43:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B3E606A31A;
+	Thu, 10 Dec 2026 13:43:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P/h2j6Yl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9B71F00936;
-	Thu, 10 Dec 2026 13:43:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w6EG/mBP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AE2E1F0092B;
+	Thu, 10 Dec 2026 13:43:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910226;
-	bh=Vk28IRlsP469q9xrUEerzcnwZlGkAmUQVS/Bij4Dh/A=;
+	s=korg; t=1796910229;
+	bh=XcN/oY60npS4NEh7w886VhPMkukHbckmKquO9/kMO7M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/h2j6Ylou3UeaBijUwENly58jQ4nKWEbPU1tPK+Oa7gWqyf6hBQ2d1X/S6jhmHOo
-	 SRQ1USoD25Y+x4YsasOE7KqbBCdKFeZ2+96Uj1h1/MBGBxyx+d50Z9rdslYP7p2Lsn
-	 J1f8gcJNBuK6tiM0AP7e5VDFu7g3T7wGkl0MZO4M=
+	b=w6EG/mBP/e0M9T3EKalCKJBN8U8+j3m3RlqjpLgGuA/243ZH2iMzULuMYQJbfIVdN
+	 MnPDAsxzlyn/MecqGzhPVzYK4hx61zEq9xG0agz32W1VSzUw27IFRYWipxiENUKbLt
+	 LGkfxYunFp6MdeIDw+2aP84IDbbjoqO2EV4yrWeo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kevin Liu <kevin.liu@openai.com>,
-	Chris Mason <mason@kernel.org>,
-	Kyle Zeng <kylebot@openai.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Ivan Lipski <ivan.lipski@amd.com>,
+	Hugo Sales <hugo@hsal.es>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 012/509] KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield
-Date: Thu, 10 Dec 2026 14:32:39 +0100
-Message-ID: <20261210134023.582665882@linuxfoundation.org>
+Subject: [PATCH 7.3 003/509] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
+Date: Thu, 10 Dec 2026 14:32:30 +0100
+Message-ID: <20261210134023.325882177@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,67 +70,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Hugo Sales <hugo@hsal.es>
 
-[ Upstream commit 27e2443f180a769a6e58a8f3821cacd01325bfc4 ]
+commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 upstream.
 
-Immediately flush TLBs if a flush is pending after unmapping a GFN range,
-*before* returning to the caller, if the overall unmap operation may block,
-i.e. if a *future* call to kvm_unmap_gfn_range() may yield and drop
-mmu_lock.  Because kvm_unmap_gfn_range() starts with "flush = false", KVM
-incorrectly loses track of the pending flush if an overall unmap operation
-straddles multiple memslots.  KVM will still service the TLB flush before
-the *caller* completes, but KVM relies on its mappings being completely
-unreachable prior to dropping mmu_lock.
+amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
+state turns VRR on and drops it when a later state turns it off. It only
+looks at freesync_config.state, and disabling a CRTC keeps that state,
+so a suspend or DPMS off with VRR active keeps the reference
 
-E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
-but before TLBs are flushed, then the MMU notifier task can observe the
-missing PTE and return without issuing its own TLB flush, resulting in a
-use-after-free (if the to-be-invalidated page was freed or moved).
+On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
+which swaps the CRTC state for a zeroed one. The restored state then goes
+from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
+the first is never dropped. The vblank irq stays on for good, so the CRTC
+never idles and PSR is never entered
 
-Hack a fix into x86, but leave a TODO behind to undo the hack, or at least
-make it less awful.  By dumb luck, x86 is the only arch that conditionally
-yields *and* utilizes the common TLB flushing mechanism.
+A VRR change on a disabled CRTC can't take the reference at all, since
+vblank is off there and drm_crtc_vblank_get() fails with a WARN
 
-Fixes: e1eed5847b09 ("KVM: x86/mmu: Allow yielding during MMU notifier unmap/zap, if possible")
+On a Cezanne laptop with VRR always on, each suspend added one to the
+eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
+was turned off again
+
+Treat VRR as active for the reference only while the CRTC is active too.
+Disabling the CRTC then drops it and enabling it takes it again, which
+balances suspend, resume and DPMS, and the get only happens once
+manage_dm_interrupts() has turned vblank on
+
+Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
+Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
+Signed-off-by: Hugo Sales <hugo@hsal.es>
+Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
 Cc: stable@vger.kernel.org
-Reported-by: Kevin Liu <kevin.liu@openai.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Cc: Kyle Zeng <kylebot@openai.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119172647.64295-5-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+[ Hugo: dropped the KUnit changes, since this tree doesn't export
+  amdgpu_dm_handle_vrr_transition() to the test module ]
+Signed-off-by: Hugo Sales <hugo@hsal.es>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c   | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 92811a8010b89..49f96acc95ed4 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1699,6 +1699,21 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
- 	    range->slot->id == APIC_ACCESS_PAGE_PRIVATE_MEMSLOT)
- 		kvm_make_all_cpus_request(kvm, KVM_REQ_APIC_PAGE_RELOAD);
- 
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+index a51cf46d0e448..d5c511e2a30b3 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_freesync.c
+@@ -338,8 +338,16 @@ void amdgpu_dm_handle_vrr_transition(struct amdgpu_display_manager *dm,
+ 				     struct dm_crtc_state *new_state)
+ {
+ 	struct amdgpu_device *adev = dm->adev;
+-	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
+-	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
 +	/*
-+	 * Immediately flush TLBs if a *future* invocation of the current unmap
-+	 * operation may block, in which case the pending flush will be dropped
-+	 * due to starting with "flush = false" above.
-+	 *
-+	 * TODO: Plumb @flush around common KVM so that pending flushes can be
-+	 *       processed if and only if KVM actually yields, and so that this
-+	 *       code doesn't rely on may_block being constant for the entirety
-+	 *       of an unmap operation.
++	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
++	 * fails there because vblank is off. Hold the reference only while
++	 * the CRTC is active as well, which also covers resume, where the
++	 * reset state lost track of the reference taken before suspend
 +	 */
-+	if (flush && range->may_block) {
-+		kvm_flush_remote_tlbs(kvm);
-+		return false;
-+	}
-+
- 	return flush;
- }
++	bool old_vrr_active = old_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(old_state);
++	bool new_vrr_active = new_state->base.active &&
++			      amdgpu_dm_crtc_vrr_active(new_state);
  
+ 	/* Only DCE gates vupdate on VRR, keep it enabled for DCN */
+ 	bool vrr_gates_vupdate = amdgpu_ip_version(adev, DCE_HWIP, 0) == 0;
 -- 
 2.53.0
 
