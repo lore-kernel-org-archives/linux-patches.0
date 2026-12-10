@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910310;
-	b=Hmv7+/vikp5NWJEOhbGb8M69G430wywJWUlH456xIM7y3kyExUl/5/c14RybaVok1ZZF
-	 F0plAIsMRlYdQvFvkyRIglj+C5TnewQdX4iEvKPyzEpPqqY8upaZ/iVORb5aTCLvB2xh3
-	 giBcWz8UUw58QJcEgaVCOsqFd+VLTU+sSgbqIFaXwDbDYhP0MyQMW4BBzPmbaAfQgpd5B
-	 sBG3ae1YOvYIUPkJl1BYXb6mXuFwY7d+TYuXVOPQ0gaBToRVpB7lUmCRqDX8U3qgLoE62
-	 dXYfyIJZH9OCl2CApLN5onr65yR+ImyoXxg7CiHQHUZ6IBMk2A33YS3mXiLyRpCnMjg==
+	t=1796910313;
+	b=DbGAVMXg3lXtMVUtEZEzR9U50UuKipn5OHRi0Y1CZDqHALVU9WWQUsroQdw2Bwo6zYMr
+	 ImdIQEf7+XL/7cG7OYL5g4qLNGGlBw8s7djoTgwIKekzKR9mZTcHukn26yW7sHQDDOABY
+	 7MPfRG8S023RAch25ySm8mtGogthXAl8j2cdBEctZ5HQUuZVtqJEpca6qA06EvxTvcn/G
+	 QMdDIvnITOgVcRnBrlBP/r0D6WgC9UitqDJOTDcWdokCTye1fLfyLlOfWJNWXPLPkYJtb
+	 D/7Erolry9mJ1C7a8UA13dTPeZWv03zJXBmH4c5JSQaJ8LJuCUEvefYzQQR917vIXpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p0peOmwoH4t9BwzHa0NDvdvojuj9v6rAKVN5jnqadx4=;
-	b=R/a+Lu9SDXN57KyxbiqFdZoaMgMIjVVcUi546YckKcBf3jqmAzxm5KjRAjSsYQSh5Uuf
-	 LjGm67AA0wQr6yxblkdtPyTdKc4lRt5eaA2+CoeY3zd7SLoUv6oH8V/KWivDu1VhLxfYo
-	 f1IPlL9ABIPOotzNZN4SyjKwlwUTe1bUs7z4aheii4QeGUdpyuuNFJBZxw7tJcxsTlpNq
-	 nomiKFwi7aHY2ZRT4r10mG3bUcaVqjkyXlosXMd8Td5f9/UN4357IZFtJ7Vx+TiOYxaq4
-	 Vx82X4XUQnSnkaNtessxQg7WIX0iS6u/xqfE9qzW2d6W0iA2YFc9i2DwrXSNyiIJU7w==
+	bh=dq3B4OA3yWbX044b+ryA08kGMsiw7W5Z+icpKgN9Wb0=;
+	b=MmdwPHoALZxfqkZQKzt66YWjEK06Zt3cTZiAEBBWbFge3wvk3YieM1JdKma/uiOwUeYy
+	 6XmaKM7nNymkxYikDywxkSZD9tHsiqQrNyGi30ZNsWLZzPZ0Q1qTSbQZ5fIDs1SjFqvba
+	 +CkUtqfzZJvrtiWDaZy5kGAj1+Stm9tv0VJGQSgq1iIA1sCdi85tnCwVV+9Un2aYM8+Ke
+	 Xx1yCBX5A+SkKpS//FI0+ZzbZHdkh9CPRL84p3KFJk7jcsYR075LwM9tj5P0QzN2WZmhw
+	 z654LxmGiYQmNKESRCivzFy972Ir13NvRt+LLUjpJVkxKrBA0SRIbM55S5EEZTt0xng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h0OwEpRE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O1MjAzlm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7C8606A325;
-	Thu, 10 Dec 2026 13:45:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544FE606A325;
+	Thu, 10 Dec 2026 13:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h0OwEpRE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D58CA1F0092B;
-	Thu, 10 Dec 2026 13:45:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O1MjAzlm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A58551F0092B;
+	Thu, 10 Dec 2026 13:45:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910310;
-	bh=p0peOmwoH4t9BwzHa0NDvdvojuj9v6rAKVN5jnqadx4=;
+	s=korg; t=1796910313;
+	bh=dq3B4OA3yWbX044b+ryA08kGMsiw7W5Z+icpKgN9Wb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h0OwEpREFSiFsBnGQlN95QBKNXC1DnEbrqpDyPmJ7jL7Q/NMAD7BDBy3G64I1JCrF
-	 sDUtEYLm036M8R4L511rGGV0pdCSk7x/SozeCUKEITEFfgL/NvthTy1FqWwMQz81j0
-	 3FDIyN7MpkZ2XlkeQMUBsXSkTjrDbY9Ok0I3PRVk=
+	b=O1MjAzlm1y++jmI4yuc1Gme7vBX1D3Lwca2hFuI75EO6q5Bxub2UyUAJmTuUTDgVl
+	 tlkeaz9PXb5t2SXwCANyHJn+8aJMumPOvi6HkgZDnUB0s1CNzXxJIhJOE1Y2OK+/dg
+	 DorMkRmfsXiqNzVrimq+NX0ZsPeatxkf/tqGvlNA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Guixin Liu <kanie@linux.alibaba.com>,
 	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 066/509] nvmet: fix the CSTS state iteration in debugfs
-Date: Thu, 10 Dec 2026 14:33:33 +0100
-Message-ID: <20261210134025.082885536@linuxfoundation.org>
+Subject: [PATCH 7.3 067/509] nvmet: read CRTO from the capability register
+Date: Thu, 10 Dec 2026 14:33:34 +0100
+Message-ID: <20261210134025.109670272@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,56 +69,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit ba1fef1c8d050bf4252dcf55ad830e9cfbccfa22 upstream.
+commit 103d47f2e192d86e97f837ffeb9f6c94d68fcaa0 upstream.
 
-nvmet_ctrl_state_show() uses the size of a sparse name array as a
-bit count.  Its last index is NVME_CSTS_PP (BIT(5)), so the loop has
-33 iterations and evaluates BIT(32).  This exceeds the width of an
-unsigned long on 32-bit systems.  With GCC on x86 this can make a
-normal ready status print "ready|ready".
+The CRTO property reports the controller ready timeout, which lives in
+the CAP register. nvmet_execute_prop_get() extracts it from CSTS
+instead, where only the low bits are defined, so the property always
+reads zero. Any host or tool that reads CRTO directly then gets 0
+rather than the advertised CAP.TO.
 
-Iterate over the 32 bits of csts instead.  Check the name array bounds
-before indexing it and print unknown bits as unsigned values.  The
-out-of-bounds lookup requires a reserved status bit; the current target
-code does not set those bits.
+Read NVME_CAP_TIMEOUT() from ctrl->cap.
 
-Fixes: 107a23185d99 ("objtool, nvmet: Fix out-of-bounds stack access in nvmet_ctrl_state_show()")
+Fixes: 1e058089d28f5 ("nvmet: implement crto property")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/debugfs.c |    9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/nvme/target/fabrics-cmd.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/nvme/target/debugfs.c
-+++ b/drivers/nvme/target/debugfs.c
-@@ -78,18 +78,19 @@ static int nvmet_ctrl_state_show(struct
- 	bool sep = false;
- 	int i;
- 
--	for (i = 0; i < ARRAY_SIZE(csts_state_names); i++) {
--		int state = BIT(i);
-+	for (i = 0; i < BITS_PER_TYPE(u32); i++) {
-+		u32 state = BIT(i);
- 
- 		if (!(ctrl->csts & state))
- 			continue;
- 		if (sep)
- 			seq_puts(m, "|");
- 		sep = true;
--		if (csts_state_names[state])
-+		if (state < ARRAY_SIZE(csts_state_names) &&
-+		    csts_state_names[state])
- 			seq_puts(m, csts_state_names[state]);
- 		else
--			seq_printf(m, "%d", state);
-+			seq_printf(m, "%u", state);
- 	}
- 	if (sep)
- 		seq_printf(m, "\n");
+--- a/drivers/nvme/target/fabrics-cmd.c
++++ b/drivers/nvme/target/fabrics-cmd.c
+@@ -69,7 +69,7 @@ static void nvmet_execute_prop_get(struc
+ 			val = ctrl->csts;
+ 			break;
+ 		case NVME_REG_CRTO:
+-			val = NVME_CAP_TIMEOUT(ctrl->csts);
++			val = NVME_CAP_TIMEOUT(ctrl->cap);
+ 			break;
+ 		default:
+ 			status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
 
 
