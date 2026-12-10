@@ -1,52 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911769;
-	b=T78Ur/pTkiYfXLAekUNv4PJE0uv1CwQMbhS5P/PWOP24Fc0/fuBjvj5hiV5mLPiR2UtF
-	 0VDFIfkvppfKEuCQnkLhe6YwzWZcEv7RuxDrEoFI0k76WYh1NgJ3AhzR/IA7cVw0tpC6s
-	 XR7zP6xu5CgSrGnVv3GCyhdEhhG4iOejv1b7EbkqMSzbz85HUjSIjysmWwSIsa/hO8vsr
-	 L+Duxws7jW2E5wCsEGmJ9Ut61WyrbEDuSkVvJN+B79Knl4bFMwEykda3l+nvt8/i6OQSq
-	 rCEGhIZvGbipPggngYvPgJMAkItZDVMKWRla94BmG3+IYvJ8VE5mk0DTfnikkMcxIug==
+	t=1796911772;
+	b=hEzCP1WP6m7kyJRLVLMgPYmdUvidN2ZzxC73Wx1+NiUfbvp533KORQu+bkNxpPZb6bec
+	 w5qXeuInk2WAz5JJpg9KzRkNJZo8A0kGNDN4iJitUII7BauxDPj8N2d9jSMMAufUo6bKk
+	 V0EDYyc74DrXR5FTRWnkC9zZzHrB7Q5a8n25yXn8/Ed7ALw+nOMeWiLlzrA6jE9P2zoSY
+	 kc95EBf6B0QUalH4eVZeOctlkHMi+hEv7nkBH1hj9ADA9/OCsURVtW7ZnVJm9JaOdIcyz
+	 7xoL2zop6hdZVU3DurgqpNBD+rgioDKEyltlfS+gzfZjOOej2WswJGBSzyABe6QQS0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Kg6m8rPJT2r6tHgBYivMfGCeQOXuTqkQGFO6DfbrbrY=;
-	b=MWymrNLzEY7vtiuZ5CRQP4A+3KWRy5Jxo6y8OcThTo20pwXkaKxRD2r4eQtiOKNjSnkU
-	 gC5+TcYU/EBfJcUTC6+mGh3t0qrysDQTpngdxcNwY/OezqUVKpfuZkVqeL0iWCyoKFm6U
-	 1iEG/snJzIyCabC/sD1rmYEFkQXdAZv6sbKNbsE7XRIdDWMGKvK8OIPizDIdUdQFq3ksk
-	 aCQRMQ4jP2aKhbU23gEInoWLQVoU/V09CBxAljtnNFkttQUNxuzSJuNjxQsxSFUnZIxEG
-	 oDPCNC9VYfqPpy2THNmMlnhz0VjacpCfB729siTZamu+zHA/y7iKues1pYlRhXJh/Gw==
+	bh=ky0S7UqGBnJE3sKIGUVJGtkNuQxIYppDmDzc3/TFajY=;
+	b=v0gTytfBxhM4slwp5bmBXrprV1329a2CDZCbvo2u7p9gFOsdaZfZ+QpVntDupzJrTP7D
+	 +YuGj7eKVFZPKY0cJsWCS2TnDnZtWusxF3qKNq1lHlcBIxq1EP4Y10NiCdyXBgqHuhsOE
+	 mOAlcOdWQRdcBVLt86uyqrCNzCzV2yC/NPb4+QyuW36j2gOKZxdmuLuzoCsXGx3v9av2u
+	 D9+EsoQAdiqhbSXDAOZO0jJ5dqo3BJsNKb6C0AysI7+m/I8Y8CT3AUts1ti3DQZVH1Q4L
+	 NXGk7L3jI0IwWjGYdpk/wAbz3D8o88u+xQ84Bz0WSX323VeUwmIN2GfFekPKYuDVHCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cGuao9+v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJbHXzPc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F8F606A31A;
-	Thu, 10 Dec 2026 14:09:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403C2606A327;
+	Thu, 10 Dec 2026 14:09:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cGuao9+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DFE11F0092B;
-	Thu, 10 Dec 2026 14:09:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJbHXzPc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 565561F00A04;
+	Thu, 10 Dec 2026 14:09:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911769;
-	bh=Kg6m8rPJT2r6tHgBYivMfGCeQOXuTqkQGFO6DfbrbrY=;
+	s=korg; t=1796911771;
+	bh=ky0S7UqGBnJE3sKIGUVJGtkNuQxIYppDmDzc3/TFajY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cGuao9+vAfqvpid8V/bRJqYe79CTBz2iS4HlnuK6Y2ScxyNK6ZMpWSLf2mq30+1Jx
-	 oe64W5M6DuhhuVPl1Ts38I7Nhw7UGLR4lTF3CXZnGqdxRvbbcnyGaTf8T/TzlISGIx
-	 lCNLBNIpdVNi2qnpjh8Mah6WNL+j5+x2MDA1ClDI=
+	b=WJbHXzPcDxNHA1nKrw3TE2suzj5Qq0P1tX/oDn+WupI1e3XtH/uC/DE5IeALSUhda
+	 jeDgfYV/9PjT9RHstW4jZWtw33rFoIYlE5HYoMazi7CfFiCRaHsX8X9FcWGS3wwhWR
+	 I7sy8+Jkjc73OqGczrNiTu/mEtyLItsxcEKlbl5Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 059/588] KEYS: trusted: TEE: Synchronize session lifetime
-Date: Thu, 10 Dec 2026 14:32:11 +0100
-Message-ID: <20261210134033.553278689@linuxfoundation.org>
+	Andrew Morton <akpm@linux-foundation.org>,
+	syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Theodore Tso <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>
+Subject: [PATCH 6.18 077/588] ocfs2: unregister the JBD2 shrinker before journal shutdown
+Date: Thu, 10 Dec 2026 14:32:29 +0100
+Message-ID: <20261210134034.047883536@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,234 +74,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Andrew Morton <akpm@linux-foundation.org>
 
-[ Upstream commit b8d381d5ed7980db0bcdccdb61bb65f10f08f907 ]
+commit 3ed969df4756067a7bf633b48a173a2bb3d9b683 upstream.
 
-The parent TEE device can remove the client device while live instances
-keep trusted.ko loaded.
+sysbot reports a lockdep cycle through shrinker_mutex, filesystem reclaim
+and osb->journal_shutdown_sem.  Unmount holds the superblock's s_umount
+exclusively, while the OCFS2 reclaim path must first get its read side
+with super_trylock_shared().  That excludes the two paths for the same
+superblock; the report does not establish a runtime deadlock.  Still, the
+lock ordering is visible to lockdep and produces the warning.
 
-Guard session context state with a mutex, publish pvt_data.dev before
-registering key_type_trusted and sanitize pvt_data on probe failure and
-removal.
+The write side of journal_shutdown_sem must cover all of
+jbd2_journal_destroy(): ocfs2_clear_inode() can otherwise release a JBD2
+inode through a journal that is being destroyed.  Move only the JBD2
+shrinker unregister operation before taking the semaphore.
+shrinker_free() waits for active shrinker users, so the journal and its
+checkpoint counter remain alive while they finish.  A successfully
+initialized JBD2 journal always has a checkpoint counter.  Destroy it
+after unregistering the shrinker, whether unregistering happened here or
+before taking the OCFS2 semaphore.  The semaphore continues to protect
+JBD2 destruction, removal of osb->journal and freeing the OCFS2 journal.
 
-When an active TEE has not been bound, reject seal, unseal and get_random
-with -ENODEV.
+The userspace-visible result is removal of this lockdep warning during
+OCFS2 unmount; the report does not demonstrate a hung unmount.
 
-Cc: stable@vger.kernel.org # v5.15+
-Fixes: 0a95ebc91305 ("KEYS: trusted: Introduce TEE based Trusted Keys")
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
-[ sashal: Kept the older probe(struct device *dev) and int remove() signatures, so rng_device comes from to_tee_client_device(dev) and remove ends with return 0 instead of upstream's void form. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://lore.kernel.org/6b0257ca.6ccd1e40.868ea.001a.GAE@google.com
+Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: <syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=38fdbb551940270021f1
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261122093400.b726ecddf154f493dec1c892@linux-foundation.org
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Cen Zhang <zzzccc427@gmail.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Jan Kara <jack@suse.cz>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/trusted-keys/trusted_tee.c | 86 ++++++++++++++++++------
- 1 file changed, 65 insertions(+), 21 deletions(-)
+ fs/jbd2/journal.c    |   17 +++++++++++++----
+ fs/ocfs2/journal.c   |    1 +
+ include/linux/jbd2.h |    1 +
+ 3 files changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index aa3d477de6db5..fd887ee1d710c 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -9,6 +9,7 @@
- #include <linux/err.h>
- #include <linux/key-type.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/string.h>
- #include <linux/tee_drv.h>
-@@ -56,6 +57,8 @@ struct trusted_key_tee_private {
- };
- 
- static struct trusted_key_tee_private pvt_data;
-+/* Do not hold this mutex across key type registration or unregistration. */
-+static DEFINE_MUTEX(trusted_key_tee_mutex);
- 
- /*
-  * Have the TEE seal(encrypt) the symmetric key
-@@ -67,6 +70,12 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -74,7 +83,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_SEAL;
-@@ -100,7 +110,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -114,6 +125,12 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
-@@ -121,7 +138,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 					      sizeof(p->key) + sizeof(p->blob));
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_UNSEAL;
-@@ -147,7 +165,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -161,13 +180,20 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	struct tee_param param[4];
- 	struct tee_shm *reg_shm = NULL;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (!pvt_data.ctx) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
-+
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
- 	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, key, key_len);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "key shm register failed\n");
--		return PTR_ERR(reg_shm);
-+		ret = PTR_ERR(reg_shm);
-+		goto out_unlock;
- 	}
- 
- 	inv_arg.func = TA_CMD_GET_RANDOM;
-@@ -189,7 +215,8 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
- 	}
- 
- 	tee_shm_free(reg_shm);
--
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
-@@ -205,50 +232,67 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
- static int trusted_key_probe(struct device *dev)
- {
- 	struct tee_client_device *rng_device = to_tee_client_device(dev);
-+	struct tee_context *ctx;
- 	int ret;
- 	struct tee_ioctl_open_session_arg sess_arg;
- 
-+	mutex_lock(&trusted_key_tee_mutex);
-+	if (pvt_data.ctx) {
-+		ret = -EBUSY;
-+		goto out_unlock;
-+	}
-+
- 	memset(&sess_arg, 0, sizeof(sess_arg));
- 
--	pvt_data.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
--					       NULL);
--	if (IS_ERR(pvt_data.ctx))
--		return -ENODEV;
-+	ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
-+	if (IS_ERR(ctx)) {
-+		ret = -ENODEV;
-+		goto out_unlock;
-+	}
- 
- 	memcpy(sess_arg.uuid, rng_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
- 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
- 	sess_arg.num_params = 0;
- 
--	ret = tee_client_open_session(pvt_data.ctx, &sess_arg, NULL);
-+	ret = tee_client_open_session(ctx, &sess_arg, NULL);
- 	if ((ret < 0) || (sess_arg.ret != 0)) {
- 		dev_err(dev, "tee_client_open_session failed, err: %x\n",
- 			sess_arg.ret);
- 		ret = -EINVAL;
- 		goto out_ctx;
- 	}
-+	pvt_data.ctx = ctx;
- 	pvt_data.session_id = sess_arg.session;
--
--	ret = register_key_type(&key_type_trusted);
--	if (ret < 0)
--		goto out_sess;
--
- 	pvt_data.dev = dev;
-+	mutex_unlock(&trusted_key_tee_mutex);
- 
--	return 0;
-+	ret = register_key_type(&key_type_trusted);
-+	if (!ret)
-+		return 0;
- 
--out_sess:
--	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
-+	mutex_lock(&trusted_key_tee_mutex);
-+	tee_client_close_session(ctx, pvt_data.session_id);
- out_ctx:
--	tee_client_close_context(pvt_data.ctx);
--
-+	tee_client_close_context(ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+out_unlock:
-+	mutex_unlock(&trusted_key_tee_mutex);
- 	return ret;
- }
- 
- static int trusted_key_remove(struct device *dev)
- {
- 	unregister_key_type(&key_type_trusted);
-+
-+	mutex_lock(&trusted_key_tee_mutex);
- 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
- 	tee_client_close_context(pvt_data.ctx);
-+	pvt_data.ctx = NULL;
-+	pvt_data.dev = NULL;
-+	pvt_data.session_id = 0;
-+	mutex_unlock(&trusted_key_tee_mutex);
- 
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -75,6 +75,7 @@ EXPORT_SYMBOL(jbd2_journal_check_availab
+ EXPORT_SYMBOL(jbd2_journal_set_features);
+ EXPORT_SYMBOL(jbd2_journal_load);
+ EXPORT_SYMBOL(jbd2_journal_destroy);
++EXPORT_SYMBOL(jbd2_journal_unregister_shrinker);
+ EXPORT_SYMBOL(jbd2_journal_abort);
+ EXPORT_SYMBOL(jbd2_journal_errno);
+ EXPORT_SYMBOL(jbd2_journal_ack_err);
+@@ -2109,6 +2110,16 @@ int jbd2_journal_load(journal_t *journal
  	return 0;
  }
--- 
-2.53.0
-
+ 
++void jbd2_journal_unregister_shrinker(journal_t *journal)
++{
++	struct shrinker *shrinker = journal->j_shrinker;
++
++	if (!shrinker)
++		return;
++	journal->j_shrinker = NULL;
++	shrinker_free(shrinker);
++}
++
+ /**
+  * jbd2_journal_destroy() - Release a journal_t structure.
+  * @journal: Journal to act on.
+@@ -2180,10 +2191,8 @@ int jbd2_journal_destroy(journal_t *jour
+ 		brelse(journal->j_sb_buffer);
+ 	}
+ 
+-	if (journal->j_shrinker) {
+-		percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+-		shrinker_free(journal->j_shrinker);
+-	}
++	jbd2_journal_unregister_shrinker(journal);
++	percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+ 	if (journal->j_proc_entry)
+ 		jbd2_stats_proc_exit(journal);
+ 	iput(journal->j_inode);
+--- a/fs/ocfs2/journal.c
++++ b/fs/ocfs2/journal.c
+@@ -1119,6 +1119,7 @@ void ocfs2_journal_shutdown(struct ocfs2
+ 			mlog_errno(status);
+ 	}
+ 
++	jbd2_journal_unregister_shrinker(journal->j_journal);
+ 	/*
+ 	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
+ 	 * the journal is destroyed and freed.
+--- a/include/linux/jbd2.h
++++ b/include/linux/jbd2.h
+@@ -1544,6 +1544,7 @@ extern void	   jbd2_journal_clear_featur
+ 		   (journal_t *, unsigned long, unsigned long, unsigned long);
+ extern int	   jbd2_journal_load       (journal_t *journal);
+ extern int	   jbd2_journal_destroy    (journal_t *);
++extern void	   jbd2_journal_unregister_shrinker(journal_t *);
+ extern int	   jbd2_journal_recover    (journal_t *journal);
+ extern int	   jbd2_journal_wipe       (journal_t *, int);
+ extern int	   jbd2_journal_skip_recovery	(journal_t *);
 
 
