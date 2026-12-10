@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912455;
-	b=S8AEIJuoqThdHETCcK7TxhkpAXnZUyKNaJAzHRG47PmMHrGZERmqORKNSQiHr0HfhGN3
-	 /wUu6z+fruB0YIl3u/DcsttrasBHolo7JEnrEq77C/HW0Xt87OMFGu6bYafhCfAQpT09A
-	 ptAGQbO0E7NIxgNhiel+2e6Q905rqgOJyr8U+o/uXqlVgpZEUYD0DC13qIXQMoQVvno6j
-	 zWRM0aiK1MfOJYMSKP0cYSYo3xUU3ALzb9NgUz0Pmaaowd8aP+fe+O/GtyTBj+5hMtlKn
-	 9Ykx6c+t0+o8DvOW/UKGIuBTQDO7xSnRAZR8dBwAIqIPnYhpRzqAdY4CqDTUkZpsYPg==
+	t=1796912457;
+	b=Ly69Qp18NQ24C3udqImQCCpIAaWekHbuOckUXinKY2WWdw0SLwihRpRx+ggPHwlWwOyy
+	 EKQZN+HTjpCf8F/LIGY1PEB5rji2BvOghUNNCcHC6DbKgAWfSJtOZKBPnLQWyUBREZ2bt
+	 GzRCnHjeTS8Iw8g08KhTUHDSMf4WHQOU+ikV5dzCgE/8jKzAICAsfIAyAg3f9bJUfODK8
+	 gBJ7F5d7tRU5PVvPNvTqcSA+5LI0kkrmP5rEPQ5AoEoUdGfIK8ra9+vzyN9soUW/0EobY
+	 VYfE/WkviXrNjJHcKhtIO4JoPAGAERCTcUt0+6cA0+ISTVjPYVQdmHmKzbvqcoixkvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912457;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=889ralzBuz3Kjc2XnUjmTwFIko3sKVXuMra2DYpctNI=;
-	b=oehLY0imCD+gsLDhKwT8rhdtbp3bPx9EvjqD692AiIgLv2P4aTa4s1aiOrhcCSD4eGpH
-	 bzITXeYb14uvpB0t7Tqf8y/KFSVfXIAaAzX2ItjTH2iNb1Zm95VXRzeqPU/4pbhBwuDWP
-	 vxchwuzg9PvSXRhPpWmLIxD9Mjk7EDfFeA1e8HI+ysjJUZX6waOMb/Yk/wk4IR0KgvzQS
-	 sU+se98L5he7U8rjKyBE2+NkpA+nHPNZ5013fjm4jcCElyPBkdI4LnwR52rYww06JcOA6
-	 hfeIZ+AjhCwZkZ9Oh7GAUJwSWejjEO+1+y2p3KV7YDUOUczpltzfcLothRKjRMzxrDA==
+	bh=ubdUV1L0ZN4gIsHcfu6Vq+f2mLnIkynt38Nc0vElSJw=;
+	b=PXzRYnjytEZIptPQDQPzyId7HocUzhqvRKHHgZTPVCbvr+cUn7GKLxbM/rBA+81ZDXK8
+	 GJrVtWBM0LQsA0IEoHdlCQqVrOvaXT77t25/FED8HCModh/f0lKulXFMpE9Nk2S+xMLJy
+	 oK4yKwzluOlyBXap+YzMxsd9dajMxIXGBpFSHASbhTycut8BaqEm+HCEY7GSYyGt3+fS/
+	 Q6kbdVGAKf1EQiYAV057w+lWbzs/cfgm04+28QxJmI3j8iYOeUmYamC/WQxDo7EY7zmP2
+	 oBppyLJuEDhPfOfpDm4NUlwFz1aSQ9sON/JmktND/8GRkabXRiNFs921nt1OhyUus5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CLv5S7ac;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0fFANOHb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3368A606A31D;
-	Thu, 10 Dec 2026 14:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE35606A31A;
+	Thu, 10 Dec 2026 14:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CLv5S7ac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 572BA1F0092B;
-	Thu, 10 Dec 2026 14:20:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0fFANOHb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B6201F0092B;
+	Thu, 10 Dec 2026 14:20:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912454;
-	bh=889ralzBuz3Kjc2XnUjmTwFIko3sKVXuMra2DYpctNI=;
+	s=korg; t=1796912457;
+	bh=ubdUV1L0ZN4gIsHcfu6Vq+f2mLnIkynt38Nc0vElSJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CLv5S7ac6tjmUsNnmVtleju0XABAoXDu1xj6Lq2loDZ+6krvI6gh/whWE+d8+LXLW
-	 LhBCaci1g8zTlh6vmJ2gnyoBcd7Z0tto7Oz0MIk8Dp2sBekBzXj6WdzI1a3k3C6869
-	 zZc7WyAqhrDXGfYu89SDjepdoU+RNjLq1i8ncSkI=
+	b=0fFANOHbGJbaqAzBRsGDnPypIPVFGmMCyMI40w4WpSded1Re/K264bL2iDeNWiu6N
+	 0kGajVNa+u765mmuyM35ewq7gEqQoKNYbPK35qhkFLvpZFRqAI7Qj3QVpqCOnJcAvQ
+	 tHfWQLkJvQuGBQrH4eabnyGnQCE/abudzFebzy6E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
-	Ayushman Rout <ayushmanrout27@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 321/588] bpf: Fix bpf_dynptr_copy() for overlapping ranges in one packet
-Date: Thu, 10 Dec 2026 14:36:33 +0100
-Message-ID: <20261210134040.260067110@linuxfoundation.org>
+Subject: [PATCH 6.18 322/588] bpf: Dont let bpf_arena_free_pages() see a half-set user range
+Date: Thu, 10 Dec 2026 14:36:34 +0100
+Message-ID: <20261210134040.284669583@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,95 +67,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ayushman Rout <ayushmanrout27@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 696f0954e3b6280aa87ea4a6196153e506b0ab9c ]
+[ Upstream commit 52498f14c2d26d67a9bf06998b797900827a06ad ]
 
-When both dynptrs point into the same packet and the ranges overlap,
-bpf_dynptr_copy() can copy wrong data in two ways.
+If map_extra is 0, the first arena_map_mmap() sets user_vm_start and
+user_vm_end. It holds arena->lock, but bpf_arena_free_pages() reads both
+fields without this mutex. The kfunc relies on the verifier, which rejects
+a prog if user_vm_start of its arena is 0. But this check covers only the
+maps in used_maps. The kfunc accepts any trusted pointer to struct bpf_map.
 
-If one range fits into a segment and the other one does not, the slice
-of the first range is used as the buffer for __bpf_dynptr_read() or
-__bpf_dynptr_write(). The range that crosses into a frag is copied piece
-by piece, and an earlier piece can overwrite bytes that a later piece
-has yet to read.
+Thus the kfunc can run during arena_map_mmap() and read user_vm_start as 0
+and user_vm_end as vma->vm_end. Then min() does not limit page_cnt to the
+arena. arena_free_range() unmaps and frees pages of other vmalloc areas.
 
-If neither range fits into a segment, the chunks are copied from the
-start to the end through a 256 byte stack buffer. When the destination
-is above the source, a chunk written to the destination overwrites
-source bytes that later chunks have yet to read. For a copy of 1200
-bytes with the destination 100 bytes above the source, the first chunk
-writes source bytes 100..355 and the second chunk then reads bytes
-256..355 after they were overwritten.
+Read user_vm_start one time and return if it is 0. This value means that no
+range is set, because arena_get_unmapped_area() rejects address 0. If only
+user_vm_end is still 0, uaddr_end is 0 and the kfunc returns, as today.
 
-Do not use a slice as the buffer when both dynptrs share the same data,
-and copy the chunks from the end to the start when the destination is
-above the source, like memmove() does.
-
-The selftests added later in this series pass with this change.
-
-Fixes: daec295a7094 ("bpf/helpers: Introduce bpf_dynptr_copy kfunc")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Ayushman Rout <ayushmanrout27@gmail.com>
+Fixes: 317460317a02 ("bpf: Introduce bpf_arena.")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261026162810.12862-2-ayushmanrout27@gmail.com
-[ sashal: Adapted to this tree's older u32 and non-const bpf_dynptr_copy() signature, using u32 locals and min_t(u32, ...) instead of u64. ]
+Link: https://patch.msgid.link/20261101190535.1454146-5-alexei.starovoitov@gmail.com
+[ sashal: Adjusted context lines for an older tree lacking the sleepable parameter, memcg handling and arena_free_span; the three-line fix itself matches upstream. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ kernel/bpf/arena.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index e8c147d82e52d..1e658d874491b 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -2926,8 +2926,10 @@ __bpf_kfunc int bpf_dynptr_copy(struct bpf_dynptr *dst_ptr, u32 dst_off,
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index 5d0cb5917b3dc..91a595850990b 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -523,6 +523,8 @@ static void zap_pages(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 
+ static void arena_free_pages(struct bpf_arena *arena, long uaddr, long page_cnt)
  {
- 	struct bpf_dynptr_kern *dst = (struct bpf_dynptr_kern *)dst_ptr;
- 	struct bpf_dynptr_kern *src = (struct bpf_dynptr_kern *)src_ptr;
-+	bool same = src->data == dst->data;
- 	void *src_slice, *dst_slice;
- 	char buf[256];
-+	bool rev;
- 	u32 off;
- 
- 	src_slice = bpf_dynptr_slice(src_ptr, src_off, NULL, size);
-@@ -2938,25 +2940,31 @@ __bpf_kfunc int bpf_dynptr_copy(struct bpf_dynptr *dst_ptr, u32 dst_off,
- 		return 0;
- 	}
- 
--	if (src_slice)
-+	/* The other range is copied piece by piece. A slice of the same packet
-+	 * may overlap with it, so it cannot be the buffer for that.
-+	 */
-+	if (src_slice && !same)
- 		return __bpf_dynptr_write(dst, dst_off, src_slice, size, 0);
- 
--	if (dst_slice)
-+	if (dst_slice && !same)
- 		return __bpf_dynptr_read(dst_slice, size, src, src_off, 0);
- 
- 	if (bpf_dynptr_check_off_len(dst, dst_off, size) ||
- 	    bpf_dynptr_check_off_len(src, src_off, size))
- 		return -E2BIG;
- 
-+	/* like memmove(): from the end if the destination is above the source */
-+	rev = same && dst->offset + dst_off > src->offset + src_off;
- 	off = 0;
- 	while (off < size) {
- 		u32 chunk_sz = min_t(u32, sizeof(buf), size - off);
-+		u32 pos = rev ? size - off - chunk_sz : off;
- 		int err;
- 
--		err = __bpf_dynptr_read(buf, chunk_sz, src, src_off + off, 0);
-+		err = __bpf_dynptr_read(buf, chunk_sz, src, src_off + pos, 0);
- 		if (err)
- 			return err;
--		err = __bpf_dynptr_write(dst, dst_off + off, buf, chunk_sz, 0);
-+		err = __bpf_dynptr_write(dst, dst_off + pos, buf, chunk_sz, 0);
- 		if (err)
- 			return err;
- 
++	/* The first mmap() may be setting the user range right now */
++	u64 user_vm_start = READ_ONCE(arena->user_vm_start);
+ 	u64 full_uaddr, uaddr_end;
+ 	long kaddr, pgoff, i;
+ 	struct page *page;
+@@ -530,8 +532,8 @@ static void arena_free_pages(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 	/* only aligned lower 32-bit are relevant */
+ 	uaddr = (u32)uaddr;
+ 	uaddr &= PAGE_MASK;
+-	full_uaddr = clear_lo32(arena->user_vm_start) + uaddr;
+-	if (full_uaddr < arena->user_vm_start)
++	full_uaddr = clear_lo32(user_vm_start) + uaddr;
++	if (!user_vm_start || full_uaddr < user_vm_start)
+ 		return;
+ 	uaddr_end = min(arena->user_vm_end, full_uaddr + (page_cnt << PAGE_SHIFT));
+ 	if (full_uaddr >= uaddr_end)
 -- 
 2.53.0
 
