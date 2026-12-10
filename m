@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917537;
-	b=DMoJq6U5NEE8kXU5OnzrIYDHgV7MZOW548lN23t6FwSp4pccrLMd9x1xsw9pvhePmR+k
-	 XMvOX4PhvhOhsfIxfTwyWIO/LAwoEtZPy1wvnzOq2mOiOmJBRqA+NFHPmN9XrVt1doaKd
-	 pwiheXkYB+hDcXe4TEaYlbHwVVL6omjG8S3zoVArMcG3ObnNkGF7B++t9RenhmeXfOt3Y
-	 NZIfIuWNqIq5IORbMMKQUm70RLKIgfzqq3cn0tSiUuNS4OJwS4bQEpses+ZGlfwhDuozU
-	 MB1MpKL0fQaAALD27/98yNT8xmvqegVWZoj4CcESJ3soXDqnSN+vfpjGG8P0HC9SfcQ==
+	t=1796917540;
+	b=zJ5jHIC/Zay1rtbjfuzChcMgYMNN7+BJkoxbkIl6W+tHlRWOYzS8eVxeSvote6cSG3Bf
+	 sllefPgbni7YQ29w6Q0Y7iJ3+KSxrjJ0taE1UkK3d5t/13CkUIBQKusTSu6FAzYRTx0TY
+	 62novQWoB0KeD/Tgrj1IuOJBwtbZPA0iADZutKR5TuEHAJw9HpOhSgBtq08Ymbf56njsW
+	 sRhDbinYUlnNnflJE99EA+sM8ccaTDOLoawVjWq0senJEqO+EYrEPtG9T8E+6YILwmfVY
+	 7sqak4NOpdmOp5w0WZQVcRVKnWx5vnruwsxgey959VTAcZTAorAHKNl6cBGmNwi5EPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917540;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=35+k0LkxnubM2Fniugsmi+CxFgEDxyCC7DGJ9EOien4=;
-	b=m7zLZLIVWvQiOVwTiQy2r2qA3YB5c2MpD1hdorEkFpisY0BV+3h4EOxv0iLuKUrzKgGs
-	 35GZS9JNHdBiYD5qosIH0zifxVouvaj7s+LK5WZXGAcBmNdxF8zJLZ9Q6qwvJGEozaoaB
-	 JEr8WCh5Rw1xi4UxXqmqr72pXDyt0tbYLGkB1F1/Fjmb6IR+ndLXAFt3KRiuwpw54rpOV
-	 p6wdceHkXSBhuAUuAFe76HbHf70+vzUAXWoNU/5x8b0i3RN98v/LW8EMZImKROdQmzfeY
-	 B/fCDaTungZmpemwBMwdQcbjYyYuLaU/cgt0xK0GuXoZJkLfObu0ufOZPkGnFFMwfMA==
+	bh=NFxzlvgDnpLb5iydzXE1OyHrn12cbzOTTIrSXdNzc6Q=;
+	b=Yp+5vbLJ1aBPj10is/muyPjC7SLj5CP7tJNeMjSCdwAPGW9GXiEz35xOvI0Rx+34utTO
+	 jEUKbFXC8aoBW+KRbQU0faWjJcwda5sFQ9XWiUAJataERR6JikW181EQm5fnQVIeD8k6b
+	 dlQTfT4LX9ettQPa9fe/Fap38WDY6RZX+/Qi1yrYSbpuzpkWxSaH7zIdY8b4id5oUPSn9
+	 MdBTaCsKJO8bsvNIzatBdv1qcLRMbL94+0w53q7earIl+S7iqIvbKuWPlyEupMlCpaV5T
+	 oyLxyPq3aBWAMHgtpgTX9wrD+rclmr/MrqmLPD7iZVzM76oTfLXvUp17kGbWeRhWq/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRKGnh7m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cFgNYQlN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62C11606A330;
-	Thu, 10 Dec 2026 15:45:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26840606A329;
+	Thu, 10 Dec 2026 15:45:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRKGnh7m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B48BA1F00A10;
-	Thu, 10 Dec 2026 15:45:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cFgNYQlN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F8531F0092B;
+	Thu, 10 Dec 2026 15:45:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917537;
-	bh=35+k0LkxnubM2Fniugsmi+CxFgEDxyCC7DGJ9EOien4=;
+	s=korg; t=1796917540;
+	bh=NFxzlvgDnpLb5iydzXE1OyHrn12cbzOTTIrSXdNzc6Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RRKGnh7m73juQr8cInkvI5imL2x9imT8IR2Ieni0bJzrxR1MiAYhvjoxyCGH7b9wX
-	 VQLREp46a/om3NB5n1uxsgtVxkaAkgIdiQNVv5gvmrRS2Dm/D/3FjGQW9dW2clWlO0
-	 6WO+HdCcpftsZTWiVdf5lvih7f6hnkG1YFymMh0s=
+	b=cFgNYQlNQQ0liBFuyFD2SmiXSeWmQOFDFZoNOwcrzvD1AKTEFvcwVG2iD+MxTNCvt
+	 VWSPg6/CqY5JCJM99IzQ80f29fS6clbH2UCjcV7W8OcPXS/PrN9dG+8hr8JWBSNYPv
+	 ce/9TCLh3dyb23VenH2M6dgYpMuaKC6Kt3rkD2PY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Alexei Lazar <alazar@nvidia.com>,
+	Gal Pressman <gal@nvidia.com>,
+	Shahar Shitrit <shshitrit@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 264/443] tcp: Drop any segments if DEFER_CONNECT is set.
-Date: Thu, 10 Dec 2026 14:37:47 +0100
-Message-ID: <20261210134027.133810596@linuxfoundation.org>
+Subject: [PATCH 6.1 265/443] net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on RX init failure
+Date: Thu, 10 Dec 2026 14:37:48 +0100
+Message-ID: <20261210134027.159806839@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,89 +71,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Alexei Lazar <alazar@nvidia.com>
 
-[ Upstream commit 44809e49177992b15708a150437d9aebc5beea9c ]
+[ Upstream commit 3962ded998c1df8a449fdf986f44f478e9c09675 ]
 
-TCP Fast Open lets a client send data in its SYN. With
-TCP_FASTOPEN_CONNECT and a cached Fast Open cookie, which the server
-sent in the SYN-ACK of an earlier connection, the connection is set up
-in two steps:
+mlx5e_attach_netdev() sets rx_mode_active before calling init_rx(), so
+any init_rx() failure after mlx5e_create_flow_steering() has succeeded
+makes mlx5e_destroy_flow_steering() trip
+WARN_ON_ONCE(fs->rx_mode_active) in mlx5e_del_vlan_rules().
 
-- connect() sends nothing, so that the SYN can carry the data of the
-  first write(). It only sets DEFER_CONNECT and inserts the socket into
-  the hash table in SYN_SENT.
-- The first write() calls tcp_connect(), which runs tcp_connect_init()
-  and sends the SYN.
+Hit in internal regression testing, so kthread creation failed
+with -EINTR:
 
-A socket must not accept any segment before it has sent its SYN. But
-nothing on the receive path checks DEFER_CONNECT. So until the write(),
-the half-initialised socket processes segments like any socket in
-SYN_SENT, and a forged SYN is accepted.
+  WARNING: CPU: 3 PID: 170 at drivers/net/ethernet/mellanox/mlx5/core/en_fs.c:564 mlx5e_del_vlan_rules+0x295/0x2b0 [mlx5_core]
+  mlx5e_destroy_flow_steering+0x34/0xc0 [mlx5_core]
+  mlx5e_init_nic_rx+0x137/0x200 [mlx5_core]
+  mlx5e_attach_netdev+0x105/0x360 [mlx5_core]
 
-Similarly, ICMP with seq matching ISN is accepted in the state.
-Before commit 57889a8f6d49 ("tcp: initialize send sequence numbers
-before deferring TFO"), even seq 0 message was accepted.
+Fix it by creating NIC flow steering with rx_mode_active cleared and
+setting it only after profile->init_rx() succeeds. This also lets the
+internal error paths of mlx5e_create_flow_steering() destroy partially
+created steering without warning. The flag is set in
+mlx5e_attach_netdev() rather than mlx5e_init_nic_rx() so that non-NIC
+profiles, such as representors, also get it set after a detach/attach
+cycle.
 
-Drop any segments if DEFER_CONNECT is set.
-
-Fixes: 19f6d3f3c842 ("net/tcp-fastopen: Add new API support")
-Signed-off-by: Chris Mason <mason@kernel.org>
-[kuniyu: revised DEFER_CONNECT tests and the commit message]
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261107235720.3129212-3-kuniyu@google.com
+Fixes: 8c7353b6f716 ("net/mlx5e: Fix VLAN cleanup flow")
+Signed-off-by: Alexei Lazar <alazar@nvidia.com>
+Signed-off-by: Gal Pressman <gal@nvidia.com>
+Reviewed-by: Shahar Shitrit <shshitrit@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261111082142.3131746-1-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced inet_test_bit(DEFER_CONNECT, sk) with the plain inet_sk(sk)->defer_connect bitfield read, and dropped the TCP-AO sentence from the comment. ]
+[ sashal: Replaced the initial flag set in mlx5e_attach_netdev() with a set after init_rx(), using the older state_destroy helper and 3-arg mlx5e_fs_init(), and dropped the err_cleanup_rx hunk since enable() is void. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_input.c | 6 ++++++
- net/ipv4/tcp_ipv4.c  | 2 +-
- net/ipv6/tcp_ipv6.c  | 2 +-
- 3 files changed, 8 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index baee15fa28214..45eeaf082ca84 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -6640,6 +6640,12 @@ int tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
- 		goto discard;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index fb126c7e40c56..6ac4194cfa3dc 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -5203,8 +5203,7 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
  
- 	case TCP_SYN_SENT:
-+		/* We sent nothing yet, so no segment belongs to this connection. */
-+		if (unlikely(inet_sk(sk)->defer_connect)) {
-+			SKB_DR_SET(reason, NOT_SPECIFIED);
-+			goto discard;
-+		}
+ 	mlx5e_timestamp_init(priv);
+ 
+-	fs = mlx5e_fs_init(priv->profile, mdev,
+-			   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
++	fs = mlx5e_fs_init(priv->profile, mdev, false);
+ 	if (!fs) {
+ 		err = -ENOMEM;
+ 		mlx5_core_err(mdev, "FS initialization failed, %d\n", err);
+@@ -5683,9 +5682,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+ 	int err;
+ 
+ 	clear_bit(MLX5E_STATE_DESTROYING, &priv->state);
+-	if (priv->fs)
+-		mlx5e_fs_set_state_destroy(priv->fs,
+-					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
+ 
+ 	/* Validate the max_wqe_size_sq capability. */
+ 	if (WARN_ON_ONCE(mlx5e_get_max_sq_wqebbs(priv->mdev) < MLX5E_MAX_TX_WQEBBS)) {
+@@ -5739,6 +5735,9 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+ 	if (err)
+ 		goto err_cleanup_tx;
+ 
++	if (priv->fs)
++		mlx5e_fs_set_state_destroy(priv->fs, true);
 +
- 		tp->rx_opt.saw_tstamp = 0;
- 		tcp_mstamp_refresh(tp);
- 		queued = tcp_rcv_synsent_state_process(sk, skb, th);
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 59d87a314296e..279d7dc9f1bf2 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -528,7 +528,7 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
- 		if (!(type == ICMP_DEST_UNREACH && code == ICMP_FRAG_NEEDED))
- 			__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
- 	}
--	if (sk->sk_state == TCP_CLOSE)
-+	if (sk->sk_state == TCP_CLOSE || inet_sk(sk)->defer_connect)
- 		goto out;
+ 	if (profile->enable)
+ 		profile->enable(priv);
  
- 	if (static_branch_unlikely(&ip4_min_ttl)) {
-diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
-index 9125f082bbe77..ae8492c2ccde5 100644
---- a/net/ipv6/tcp_ipv6.c
-+++ b/net/ipv6/tcp_ipv6.c
-@@ -417,7 +417,7 @@ static int tcp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
- 	if (sock_owned_by_user(sk) && type != ICMPV6_PKT_TOOBIG)
- 		__NET_INC_STATS(net, LINUX_MIB_LOCKDROPPEDICMPS);
+@@ -5752,9 +5751,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+ out:
+ 	mlx5e_reset_channels(priv->netdev);
+ 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
+-	if (priv->fs)
+-		mlx5e_fs_set_state_destroy(priv->fs,
+-					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
+ 	cancel_work_sync(&priv->update_stats_work);
+ 	return err;
+ }
+@@ -5765,8 +5761,7 @@ void mlx5e_detach_netdev(struct mlx5e_priv *priv)
  
--	if (sk->sk_state == TCP_CLOSE)
-+	if (sk->sk_state == TCP_CLOSE || inet_sk(sk)->defer_connect)
- 		goto out;
+ 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
+ 	if (priv->fs)
+-		mlx5e_fs_set_state_destroy(priv->fs,
+-					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
++		mlx5e_fs_set_state_destroy(priv->fs, false);
  
- 	if (static_branch_unlikely(&ip6_min_hopcount)) {
+ 	if (profile->disable)
+ 		profile->disable(priv);
 -- 
 2.53.0
 
