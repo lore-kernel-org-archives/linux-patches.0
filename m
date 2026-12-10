@@ -1,58 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913890;
-	b=L/MeAfAyHU10Se09YlAhe9zXgsBv71UGf/15bhrISF2zti/h/UtjhCEh8OTKde4J0N25
-	 lVPX+rUTApXnyTOV2YX0GKmhYhTJp6IUGpH7yI2f/n2jf5lzT9TXV4A5MMD7xTVecV6eX
-	 rm1+3rID4HJ3XUPc8OxV3mcYizBATXeeNilzGJkzm/JcQe86ORTDEFWZLlPVAUq+XHBqZ
-	 eEU7i1L5thjx8mL1ZRNLEuu6XJlm9EMu1/Ij+qnqgOBPVgwRiRQ1TPnKoeibUP2qTapn0
-	 mE+j+5J9AVfUMk6lrXqdFynGy4nhV6ZjMfDppuzIJDlwlZshLrZoF3MtZ5p4EyddgUg==
+	t=1796913893;
+	b=YjvufEZ2HurbAWq24IPZ9Aa4Rf5ardFWBuK0PMH3TkD9Z0BZEqauFu4vNyNCeI86Ds34
+	 jYFwCdQlTMM6qNO5aGN8qR+UYFtLBpYq2VWru/eqnuDilb3eDPHKPxURasr1pP48i5CyM
+	 3z2fzbl3xi46BuPi8yCJj77fAjPc3KAo15vBTgnVqSDTcocm8DuGbPk9XW8zX5b+eNeDa
+	 QEHpIEEsWCwsZJ6VmHU9IXAW/PrmOFi26f1jFZD970C3fel6oL0Cb2gG9GixHprSKlDa0
+	 57dIm1nUPlwCo9M6OzXzIplUGpob3NbPLpl/zXkMC3QJ9rZOwuJdrb7tDmpfLwvtrmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913893;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b84tRz+NBdqyHzGJr1II5YXGS/JmJqUlJ+REzq18+Io=;
-	b=xLvE2VzNHLsU6HlddefNo0W7rBrjssaUMRfDrtpX56w/Q7DUegGdRV/TKoOMYRs9mZcY
-	 z4wcoY24McxkgRNxp8GQWva96JOwoSX83tem3E0ej2mfFLP2EXBVhFc/9XLIhRYaUUed6
-	 +HlQ7Bq21YFIdLWMgNrmUGvHCqGmRXNfTVODBBFugn2OwQPJL0e/uX50mOCJNbQGkqu93
-	 D9mxsRJ7/R9DsVWLlY/MO2L2ZrV0Sl/uSUVUhud3cfuYVb0ypJAETEXoeZ8KtAjFjBJ7K
-	 ZHqQsQdkbobVJ0WJdyMCVDqobKUcXFgRzKZod1jhcwMLZs7q3jUgKsx8rJHUY+PgDzw==
+	bh=b+Za16XYJmxZsJYl9fDoNwNbyHEZnFLcA7UGmUyto9w=;
+	b=VDkWYQQmrRYeTVUG/3cR5XrDMEQtHAQBAu7dWXVIJGfN8RaeoSqhbBF39vwyJHnTAot/
+	 euTuQUmoflloe3nAHiSxgxf/N4H5wD0cCB7sUs9+IkyshvNtY10FREHdLAfBOkcIy5WOq
+	 4hhh8ZXKAvPU4dZnnJ9S+CVHfHlrpJaEJoYlIws0QQtJfN8OqtUBKkiF95oX7AoNBtRZj
+	 CEFu2Y6ZGqckWpg6M8XPdcoNkmLrlxxpCDF31NHyLtYkU39qhprPcAapMKdt2BYa/oht/
+	 GfRzVepAopJqukNLLG95bcZvbCULCnmlG11gu/1oPn/bXLd8zYW+t5RFp3jOGFr6wuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnMncPMS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oDzdX7oZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BFB3606A31A;
-	Thu, 10 Dec 2026 14:44:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BC6606A31A;
+	Thu, 10 Dec 2026 14:44:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnMncPMS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0595C1F0092B;
-	Thu, 10 Dec 2026 14:44:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oDzdX7oZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB021F0092B;
+	Thu, 10 Dec 2026 14:44:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913890;
-	bh=b84tRz+NBdqyHzGJr1II5YXGS/JmJqUlJ+REzq18+Io=;
+	s=korg; t=1796913893;
+	bh=b+Za16XYJmxZsJYl9fDoNwNbyHEZnFLcA7UGmUyto9w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WnMncPMSxh5J4gGvVxz3kDIlXXYm0oFk6JHm1ZNJ1Q5dNxX+YGZNTbH/VyVxecPJE
-	 lMPr1RVbLyVVB/ftJTnz+FTkAZ1Jo3zgcNWSzdGLOtwSeVKpCCkgEgWRZpSxxC8Ldw
-	 M871J75NkGNYNXawJOcSE6gvGAGKHWpOsyv7aXO0=
+	b=oDzdX7oZ+v2mf/Vp9k7HHL58sp8KU3zZIAfhP4oVgqZ/Ljy8TbHfY6ncYJVJEbPaY
+	 RY+3pT9QVJRrFb75GpeEItl8ixtBiEEjuLalZAVqD+yFmw5a7ybMhgRrFe5NSvEWYk
+	 m6TgRCcHnRBKJws1bHHhSPauEnvmvCA8SdH4IEgk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Aaron Conole <aconole@redhat.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Louis Thiery <thiery.louis@gmail.com>,
+	Pavel Begunkov <asml.silence@gmail.com>,
+	Brian Martin <brayniac@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 073/592] ipv6: gro: limit the number of extension headers
-Date: Thu, 10 Dec 2026 14:32:24 +0100
-Message-ID: <20261210134034.253901761@linuxfoundation.org>
+Subject: [PATCH 6.12 074/592] io_uring/net: dont charge the folio offset to truesize for managed frags
+Date: Thu, 10 Dec 2026 14:32:25 +0100
+Message-ID: <20261210134034.277113159@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -74,84 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Louis Thiery <thiery.louis@gmail.com>
 
-[ Upstream commit 050f2adb60434a2b4dee2cf3350269379a32cf72 ]
+Commit aaa55c8ff9147b1ce1ba50267aa9f080d469a963 upstream.
 
-Hyunwoo Kim reported that a long chain of IPv6 extension headers
-can push the transport header offset of a GRO packet beyond what
-the 16-bit skb->transport_header can store. The truncated offset
-is later used by gro_receive_network_flush() to locate the network
-header of a packet held in the GRO list, leading to an out-of-bounds
-read.
+Registered buffers backed by huge pages are coalesced into one bvec per
+folio, so bv_offset is relative to the folio, not to a 4K page.
+io_sg_from_iter() adds PAGE_ALIGN(bv_len + bv_offset) to the skb
+truesize, which charges the socket for the whole run-up inside the
+folio. A 64K send from 1.5MB into a 2MB THP folio adds about 1.6MB of
+truesize, and sk_wmem_queued fills long before any real memory is used.
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing"), ip6_protocol_deliver_rcu() drops packets carrying more than
-IP6_MAX_EXT_HDRS_CNT extension headers, but ipv6_gro_pull_exthdrs()
-was left unbounded.
+The visible effect is a socket that looks full: with a 2MB send buffer
+only 4 of 128 queued 64K sends complete before the sender blocks,
+versus 30 of 128 with the same buffer registered as 4K pages, and most
+pipelined send_zc requests come back short.
 
-There is no point trying to aggregate packets that the stack is going
-to drop anyway if they are locally delivered. Apply the same limit in
-ipv6_gro_pull_exthdrs().
+Only the in-page part of the offset matters for how much memory a
+fragment ties up, so use offset_in_page(). This matches what
+zerocopy_fill_skb_from_iter() charges for the same data.
 
-When the limit is hit, @proto still designates an extension header.
-Extension header offloads have no gro_receive() callback, so
-ipv6_gro_receive() takes its existing "goto out" path with flush set,
-and the packet is given to the normal receive path. Local delivery
-drops it with SKB_DROP_REASON_IPV6_TOO_MANY_EXTHDRS, while forwarded
-packets are simply not aggregated.
-
-An extension header being at most 2048 bytes, this bounds a chain
-to 24576 bytes.
-
-Note that offsets can still accumulate over nested encapsulations,
-so the places storing them should be hardened separately.
-
-Fixes: 4b0ebbca3e16 ("net: gro: move L3 flush checks to tcp_gro_receive and udp_gro_receive_segment")
+Fixes: 57bebf807e2a ("io_uring/rsrc: optimise registered huge pages")
 Cc: stable@vger.kernel.org
-Reported-by: Hyunwoo Kim <imv4bel@gmail.com>
-Link: https://lore.kernel.org/netdev/avTTQNyvwPP6LtGx@v4bel/
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Cc: Daniel Borkmann <daniel@iogearbox.net>
-Cc: David Ahern <dsahern@kernel.org>
-Cc: Ido Schimmel <idosch@nvidia.com>
-Tested-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Reviewed-by: Aaron Conole <aconole@redhat.com>
-Link: https://patch.msgid.link/20261113124625.4010206-2-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Louis Thiery <thiery.louis@gmail.com>
+Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
+Reported-by: Brian Martin <brayniac@gmail.com>
+Closes: https://lore.kernel.org/io-uring/CAC+fX10wVVSqGnfCg+aazorsCxB34sUDV-XJiBPd6R3Kuqc-7Q@mail.gmail.com/
+Tested-by: Brian Martin <brayniac@gmail.com>
+Link: https://patch.msgid.link/20261119232935.1708458-1-thiery.louis@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_offload.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ io_uring/net.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/ip6_offload.c b/net/ipv6/ip6_offload.c
-index 1682e1af9fab3..ec59b378ba352 100644
---- a/net/ipv6/ip6_offload.c
-+++ b/net/ipv6/ip6_offload.c
-@@ -42,6 +42,7 @@ static int ipv6_gro_pull_exthdrs(struct sk_buff *skb, int off, int proto)
- {
- 	const struct net_offload *ops = NULL;
- 	struct ipv6_opt_hdr *opth;
-+	int exthdr_cnt = 0;
+diff --git a/io_uring/net.c b/io_uring/net.c
+index c6512064bdda7..53773b0d52760 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1414,7 +1414,12 @@ static int io_sg_from_iter(struct sk_buff *skb,
+ 		struct bio_vec v = mp_bvec_iter_bvec(from->bvec, bi);
  
- 	for (;;) {
- 		int len;
-@@ -54,6 +55,13 @@ static int ipv6_gro_pull_exthdrs(struct sk_buff *skb, int off, int proto)
- 		if (!(ops->flags & INET6_PROTO_GSO_EXTHDR))
- 			break;
- 
-+		/* Same limit as ip6_protocol_deliver_rcu().
-+		 * @proto is left pointing to an extension header,
-+		 * so that the caller does not aggregate this packet.
+ 		copied += v.bv_len;
+-		truesize += PAGE_ALIGN(v.bv_len + v.bv_offset);
++		/*
++		 * bv_offset is relative to the folio for coalesced huge page
++		 * registrations, so only the in-page part of it matters for
++		 * how much memory this fragment ties up.
 +		 */
-+		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-+			break;
-+
- 		opth = skb_gro_header(skb, off + sizeof(*opth), off);
- 		if (unlikely(!opth))
- 			break;
++		truesize += PAGE_ALIGN(v.bv_len + offset_in_page(v.bv_offset));
+ 		__skb_fill_page_desc_noacc(shinfo, frag++, v.bv_page,
+ 					   v.bv_offset, v.bv_len);
+ 		bvec_iter_advance_single(from->bvec, &bi, v.bv_len);
 -- 
 2.53.0
 
