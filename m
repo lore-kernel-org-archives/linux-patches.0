@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916999;
-	b=CbZWSRsEASxQ+gSzfSTGtvPZ/JE4Ha8f5cn6rDmJcrPMXoreta/4Y+W+qx7WCoCRj3zW
-	 byc42Yn0uiQOhVSYlYNDsoBixRj7AUlEfuInA5HU3veIJBOppc7LIaLoPqEe/C+MaJk6o
-	 GLh3a5Y25wrA9Ua51tyBseplR0NT06vjmImITTqylkY5uvanfSClHg/WHj5p+C5DUkXMH
-	 JCmPCxCGJGi9Euad3B+gKZX8AXFf54wCyrljnxXbk4N0D2gSpsneGYr0mW+tmiWQ3loKf
-	 xgOj5p+6qDqd8k0VvblBwYrbs2pLbrYZwZ5lDCky54ygXqIcUK8h5NR8usrbF449qoQ==
+	t=1796917002;
+	b=uzE8TOzRpWQu1lHnq4sADrUmeOUC8Pn8p5P5uulFUsCVzw5/nibSkHPwGUCqX/Sud6Pt
+	 F3yfI8HcFO5l4h0RlKp4zJaHS4l/IH+m1l03+iDBCyblCKcFWgr9tlcGtSzfJM4pextuZ
+	 x/HpSi+GQxlWo06pOhp8AdhEc+uxUY2gsvJ7gy9Nma9JMphp63RoDMnp1l2PTr3JSXcEh
+	 dBC7j4gBVzbsC9nSpcgBE3IkqDFs8T1hbCAbQ49ihZwY0D3wSEi50Q0VfuEg1858lxFka
+	 t96MTsSSS2MLfwSxch8NG9PXIYEwzDQ6klPpePGsHlll2HSCS7Vzcmuva8RE9F3b5PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917002;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r2XqG6wXM5x479caeFDSrjh9RIbQIBSizgmsUC6qE28=;
-	b=hNWqsDR1JPrJYIHKjrv2/uMTGE4RwX8M8x83U3lTr1z2FrOqaDDJNmyx0xNfpD7KDpTv
-	 KQFqG+2MX+1vFCTb1kZmBfVYfenW5NQgoH6/2c5lMrRYNy5htfzbwPPuaCzu5NsHr1ZYt
-	 a92sbbQNFJJhTr/rDmXxGqEHcZGOobcIIQs/RHVS7JJTUVTW9+lXIUaBEAmvJ5fBfAhCJ
-	 OEJUZEt03RNnL8BYAGBcvwHNDAYZJcC8/zo0v0nlF6QRFhteERnsH09kbFV8Xm5Gc+9Xb
-	 Z6giAAjV8VI9duzmNn4sl5fGwP1MmB5UVI7ri2waZdPA02HB+pxllb7/kvRtmgZ816Q==
+	bh=OgsPl/s/G1tyuugcLZcyUdn5/1MxrGPc3YQxhWeCUOg=;
+	b=btxTIbG+VawDOjdtY4NNHANFTx02T3x9pqgh8si1fEgqWdnfDiWGNvvBcsdHFFaKaagv
+	 8fMhrBPn7K0SGaRmdYhv+yBxwEuB5rhiNFgelMiaWH9PbJG9JPb5cBFiXvEHxe2qHWjwx
+	 tbF0AoNXaYdNrc3hMq3OuBhgCWxcIqz+BhC+iIlxQkKAMh5QzkonMPXDyaq8cbJCthTyH
+	 LlOYCHzQO25r02IpUtagLuvpgm7OMVNn+drLNk9KUpnmbVyIkf+4JnFi+lKGeKYKGdVXy
+	 VKIFbxGJ9xsICC384lJAuUUqrs+exJ5ubQ8GnTRLQS7m4kgSxsXz0xSDlkUEscRqNXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZktNCDv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j9DrJYR2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF4E606A31A;
-	Thu, 10 Dec 2026 15:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3E0606A31A;
+	Thu, 10 Dec 2026 15:36:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mZktNCDv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C412D1F00A04;
-	Thu, 10 Dec 2026 15:36:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j9DrJYR2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A541F0092B;
+	Thu, 10 Dec 2026 15:36:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916999;
-	bh=r2XqG6wXM5x479caeFDSrjh9RIbQIBSizgmsUC6qE28=;
+	s=korg; t=1796917002;
+	bh=OgsPl/s/G1tyuugcLZcyUdn5/1MxrGPc3YQxhWeCUOg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mZktNCDv+Se2+cpn7RoAzXeF+BnmJiOU95k677gxwSduBy273WhuFSEP8yzSgNwjB
-	 uLi+cb8hkuDbopmwIogxYravxa9P1O5iaFVVeRjRwQkBNd7DZVMhmk6J2x4073p/O8
-	 hN0owsu3wWF90ojKW3TuV/KMxe9J8S7DtByS7ZqY=
+	b=j9DrJYR2qX5oriXNuvRAfAk5KmqRFi7OQH0YC8Q3w33Q9oBL7niGqg0KCuCNTF55q
+	 wWuUtztkNkg3fhyn0K5jEmYL2hPOpGJIyqqsC+n1Pcg/A04zRwzH7BNL24lti2DaL7
+	 SK6asmth+J5fF1/GWuQr7eZ9nYXLzvxKjwczEXIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arun Iyengar <aiyengar1990@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 075/443] net: stmmac: drop the rest of the frame when napi_build_skb() fails
-Date: Thu, 10 Dec 2026 14:34:38 +0100
-Message-ID: <20261210134021.957759845@linuxfoundation.org>
+Subject: [PATCH 6.1 076/443] KEYS: trusted: TEE: Synchronize session lifetime
+Date: Thu, 10 Dec 2026 14:34:39 +0100
+Message-ID: <20261210134021.987172789@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,62 +68,232 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit ece404eac250fc4be7aa4cec82e8c248cca83c28 ]
+[ Upstream commit b8d381d5ed7980db0bcdccdb61bb65f10f08f907 ]
 
-If napi_build_skb() fails on the first buffer of a frame that spans
-several descriptors, stmmac_rx() drops that buffer but goes on with the
-next descriptor of the same frame as if a new frame started there. The
-rest of the frame is then passed up the stack as a frame of its own. A
-frame spans several descriptors when it does not fit in the RX buffers
-of one descriptor.
+The parent TEE device can remove the client device while live instances
+keep trusted.ko loaded.
 
-Mark the frame as errored instead, so that its remaining descriptors are
-discarded like those of a frame with a receive error. The frame is
-counted once in rx_dropped and once against the NAPI budget.
+Guard session context state with a mutex, publish pvt_data.dev before
+registering key_type_trusted and sanitize pvt_data on probe failure and
+removal.
 
-Found while working on the sun8i EMAC jumbo frame series, where frames
-over 2032 bytes span several descriptors. Tested on an Orange Pi Zero2
-(dwmac-sun8i, MTU 4070), w/ jumbo series and error injection.
+When an active TEE has not been bound, reject seal, unseal and get_random
+with -ENODEV.
 
-Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261113-stmmac-rx-skb-fail-v1-1-fcaae89f2d2c@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced the upstream goto next with count++; continue since this tree has no next: label, and adjusted context for the older napi_alloc_skb() allocation path. ]
+Cc: stable@vger.kernel.org # v5.15+
+Fixes: 0a95ebc91305 ("KEYS: trusted: Introduce TEE based Trusted Keys")
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+[ sashal: Kept the older probe(struct device *dev) and int remove() signatures, so rng_device comes from to_tee_client_device(dev) and remove ends with return 0 instead of upstream's void form. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ security/keys/trusted-keys/trusted_tee.c | 86 ++++++++++++++++++------
+ 1 file changed, 65 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 6d704f86a8729..48fb226aee3ab 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5479,7 +5479,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
- 			if (!skb) {
- 				rx_dropped++;
--				count++;
-+				error = 1;
- 				goto drain_data;
- 			}
+diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+index 24f67ca8d7131..3332dd72f8bee 100644
+--- a/security/keys/trusted-keys/trusted_tee.c
++++ b/security/keys/trusted-keys/trusted_tee.c
+@@ -9,6 +9,7 @@
+ #include <linux/err.h>
+ #include <linux/key-type.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/tee_drv.h>
+@@ -56,6 +57,8 @@ struct trusted_key_tee_private {
+ };
  
-@@ -5517,8 +5517,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- drain_data:
- 		if (likely(status & rx_not_ls))
- 			goto read_again;
--		if (!skb)
-+		if (!skb) {
-+			count++;
- 			continue;
-+		}
+ static struct trusted_key_tee_private pvt_data;
++/* Do not hold this mutex across key type registration or unregistration. */
++static DEFINE_MUTEX(trusted_key_tee_mutex);
  
- 		/* Got entire packet into SKB. Finish it. */
+ /*
+  * Have the TEE seal(encrypt) the symmetric key
+@@ -67,6 +70,12 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+ 	struct tee_param param[4];
+ 	struct tee_shm *reg_shm = NULL;
  
++	mutex_lock(&trusted_key_tee_mutex);
++	if (!pvt_data.ctx) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
+ 	memset(&inv_arg, 0, sizeof(inv_arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+@@ -74,7 +83,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+ 					      sizeof(p->key) + sizeof(p->blob));
+ 	if (IS_ERR(reg_shm)) {
+ 		dev_err(pvt_data.dev, "shm register failed\n");
+-		return PTR_ERR(reg_shm);
++		ret = PTR_ERR(reg_shm);
++		goto out_unlock;
+ 	}
+ 
+ 	inv_arg.func = TA_CMD_SEAL;
+@@ -100,7 +110,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+ 	}
+ 
+ 	tee_shm_free(reg_shm);
+-
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+@@ -114,6 +125,12 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+ 	struct tee_param param[4];
+ 	struct tee_shm *reg_shm = NULL;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (!pvt_data.ctx) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
+ 	memset(&inv_arg, 0, sizeof(inv_arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+@@ -121,7 +138,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+ 					      sizeof(p->key) + sizeof(p->blob));
+ 	if (IS_ERR(reg_shm)) {
+ 		dev_err(pvt_data.dev, "shm register failed\n");
+-		return PTR_ERR(reg_shm);
++		ret = PTR_ERR(reg_shm);
++		goto out_unlock;
+ 	}
+ 
+ 	inv_arg.func = TA_CMD_UNSEAL;
+@@ -147,7 +165,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+ 	}
+ 
+ 	tee_shm_free(reg_shm);
+-
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+@@ -161,13 +180,20 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
+ 	struct tee_param param[4];
+ 	struct tee_shm *reg_shm = NULL;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (!pvt_data.ctx) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
+ 	memset(&inv_arg, 0, sizeof(inv_arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+ 	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, key, key_len);
+ 	if (IS_ERR(reg_shm)) {
+ 		dev_err(pvt_data.dev, "key shm register failed\n");
+-		return PTR_ERR(reg_shm);
++		ret = PTR_ERR(reg_shm);
++		goto out_unlock;
+ 	}
+ 
+ 	inv_arg.func = TA_CMD_GET_RANDOM;
+@@ -189,7 +215,8 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
+ 	}
+ 
+ 	tee_shm_free(reg_shm);
+-
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+@@ -204,50 +231,67 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
+ static int trusted_key_probe(struct device *dev)
+ {
+ 	struct tee_client_device *rng_device = to_tee_client_device(dev);
++	struct tee_context *ctx;
+ 	int ret;
+ 	struct tee_ioctl_open_session_arg sess_arg;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (pvt_data.ctx) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
++
+ 	memset(&sess_arg, 0, sizeof(sess_arg));
+ 
+-	pvt_data.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
+-					       NULL);
+-	if (IS_ERR(pvt_data.ctx))
+-		return -ENODEV;
++	ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
++	if (IS_ERR(ctx)) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
+ 
+ 	memcpy(sess_arg.uuid, rng_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
+ 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
+ 	sess_arg.num_params = 0;
+ 
+-	ret = tee_client_open_session(pvt_data.ctx, &sess_arg, NULL);
++	ret = tee_client_open_session(ctx, &sess_arg, NULL);
+ 	if ((ret < 0) || (sess_arg.ret != 0)) {
+ 		dev_err(dev, "tee_client_open_session failed, err: %x\n",
+ 			sess_arg.ret);
+ 		ret = -EINVAL;
+ 		goto out_ctx;
+ 	}
++	pvt_data.ctx = ctx;
+ 	pvt_data.session_id = sess_arg.session;
+-
+-	ret = register_key_type(&key_type_trusted);
+-	if (ret < 0)
+-		goto out_sess;
+-
+ 	pvt_data.dev = dev;
++	mutex_unlock(&trusted_key_tee_mutex);
+ 
+-	return 0;
++	ret = register_key_type(&key_type_trusted);
++	if (!ret)
++		return 0;
+ 
+-out_sess:
+-	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
++	mutex_lock(&trusted_key_tee_mutex);
++	tee_client_close_session(ctx, pvt_data.session_id);
+ out_ctx:
+-	tee_client_close_context(pvt_data.ctx);
+-
++	tee_client_close_context(ctx);
++	pvt_data.ctx = NULL;
++	pvt_data.dev = NULL;
++	pvt_data.session_id = 0;
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+ static int trusted_key_remove(struct device *dev)
+ {
+ 	unregister_key_type(&key_type_trusted);
++
++	mutex_lock(&trusted_key_tee_mutex);
+ 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
+ 	tee_client_close_context(pvt_data.ctx);
++	pvt_data.ctx = NULL;
++	pvt_data.dev = NULL;
++	pvt_data.session_id = 0;
++	mutex_unlock(&trusted_key_tee_mutex);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
