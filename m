@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917405;
-	b=RJz4Ioo2cKYAD1cOLm6nDqJF5ps880DpMnwRTtsTgqOSZY+JC6c4EXSeb3J8BsJ3wyUv
-	 wbvO5fVHARz6ZfAqfBruHvkKp4NMSHr8xYRIVaNyHIGMIVDRwYz0eSZJ41j9iwqVA5JtE
-	 97MrxobZ0vDCW4c49sadMmTBtFpnSSDrEIWaJWRZR3TOjgDIUqaRNqqhnB4ovXTm939iw
-	 yxr7XP4E8DRd/2X+eljqJ+09XJT6kDqkizJHZwX5HbEn3g8Sgcy+gfGHMJS5fVIUZ39Ht
-	 ihiWgxif+2ozwmZs7qhp0XfRrdpX4DTvVUcwqhDWoaoLL22U5KktamF2T1pGoy29VTA==
+	t=1796917408;
+	b=AczTGZUScAKpDEBeW0Jm0JxAsvg2SjyPr2N2pp9xY/2nAUuLME1c8wXdXVgfbiUgI854
+	 Zb9ZP4pDx4teRtEd2Bq7QeCJPEvQOprZOiQ7cjK9OcUj/qXnJ77E0f43VNXObfgKQTrn+
+	 SeC8oVG2qtSek09HuRkqm/CZxqFe9mq72qxdXZ4kTRRkII/2D68s1sk/YIGfOukX8/udw
+	 JKgoD3CIXSg6NH5hKE40lbr9m4hh2SPcom+B13L4kGBAAGi2WFiOZ42nT2fcRhoLbTNjJ
+	 1EoAQmtA/5TtAPs7LuN/6Njk6FRsT9yKdEZ/Uva6anU4GTAzmg5KeJWgRFwdtzATk+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917405;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917408;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WC6MDMbgztJUcVBul3uuRFr444XbAPKoyIwRvBKPEVY=;
-	b=fKYA8AazknFlGwfAWBrcws/x97YwyS3zRbFtCDW6rUwkhEWBqBM3C/i4hWX5AZdm8cZe
-	 TNfroImt6ZZTa7Fbho8zHsgBH3+180cQN+r5THUdMJ4llYhRm5s91OnnVBuOq7PhFDZy3
-	 ZHafQk5zrrvE+IER+ISYeqIzIR1k1PQAWddwr6fIoG29gY8kpohbLwaaMpOsrmiRMEoAX
-	 mqzTMXMr7HLCVdAoc0zfBqXslM0shEVT9Gn0h4te4CxxPh0rHJZf3cuydtac3/GSfT+nz
-	 NC4wxfGy4E3tvcH9Y/rympFvDuRrdgkkpE0yEGWvttvfGtzcW+s2Re/2BerEaJwRGRA==
+	bh=gzQQ2F1LtCvLC75TvovgwFNZcndiibWzGq9LoFqhF58=;
+	b=RrnApBmwOtPhr9PjCGDHMqLmH+is9ijFpWHOyHepJuCSNhAgy4u23F4GMJHnHnxKYnpG
+	 zMkwARmV4ZryxqmVhEa2873lGEuirkNc3yc6sij8wLtcGathatwaEylu18JDYFmkEhLYn
+	 FWA9nhkA8PzVtbTHJeBKAAJkM2RtUOhRQeqBEbQ9mm2PFqPyBQQmaN9prPid2gWImzJj3
+	 Jtv5kzIbpPe7ABEDkM70NKXK3pBSYZAp4GdOxjLer3zw9e7Uxr80t08AwNQcb0POwmLHm
+	 g7L2TUjojBeg3EvuQ4I5d5d0LAAEYrBKZuI1mmTFX8VJKr2Za8ZLIXRivjO2ztcW9JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ng/7T77z";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i0GBqTe6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 426F8606A31A;
-	Thu, 10 Dec 2026 15:43:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6725A606A31A;
+	Thu, 10 Dec 2026 15:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ng/7T77z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96F5D1F00936;
-	Thu, 10 Dec 2026 15:43:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i0GBqTe6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EBDE1F00936;
+	Thu, 10 Dec 2026 15:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917405;
-	bh=WC6MDMbgztJUcVBul3uuRFr444XbAPKoyIwRvBKPEVY=;
+	s=korg; t=1796917408;
+	bh=gzQQ2F1LtCvLC75TvovgwFNZcndiibWzGq9LoFqhF58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ng/7T77zamIEyLduOR/YUx2/TROCHxpmtwjzrONn9cF13G9Mr8WsEugKShF+kjdoL
-	 MiExlEn+KpOnEzgUqDbqIXMTLaw9dH5/x2kbKnUltmL6okhb4lY1mEOJN5zbDU58CG
-	 LrJQw/MbWfObHW5ZXEO/3i1r4csj6TooqJW+CO1Q=
+	b=i0GBqTe6Y6+VG0Y09RMwiHkNYIsnvbrvXzE44f3kLKyUy9ytKZ58W7bh3nqPXJN6W
+	 wmWFpYzphlpPKMBjiQ48impFIH9imWqI6N3IDLc//8/bNLdYCghvcKOiiKFPpQPmHq
+	 dsQCbU/DaRcsRFxvgMhGgMPq22ObXoqcA7sCYHUg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stjepan Poljak <stjepan.poljak@gmail.com>,
-	Sergii Ushakov <sergiiushakov@google.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	syzbot+2344fb8002f3ef5b1712@syzkaller.appspotmail.com,
+	Akhil Arul <akhilarul324@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 217/443] virtio-blk: clamp max_segments to virtqueue ring size
-Date: Thu, 10 Dec 2026 14:37:00 +0100
-Message-ID: <20261210134025.912799926@linuxfoundation.org>
+Subject: [PATCH 6.1 218/443] Bluetooth: hci_core: Fix queuing rx_work while workqueue is drained
+Date: Thu, 10 Dec 2026 14:37:01 +0100
+Message-ID: <20261210134025.940524127@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,131 +69,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sergii Ushakov <sergiiushakov@google.com>
+From: Akhil Arul <akhilarul324@gmail.com>
 
-[ Upstream commit 434d2bc41bd0c0ac576d4d259bd9f2ab49071174 ]
+[ Upstream commit 19b4e5701712f74d005cc66a36374559e8dfd281 ]
 
-In virtblk_add_req(), each request consumes 2 extra descriptors (out_hdr
-and in_hdr) in addition to the data scatter-gather segments.
+hci_recv_frame() drops a frame unless HCI_UP or HCI_INIT is set, but the
+check is not synchronized with hci_dev_close_sync().  A driver can pass
+the check, then close clears HCI_UP, flushes rx_work and starts
+drain_workqueue(), and the late queue_work() of rx_work hits the
+draining workqueue:
 
-When a hypervisor (e.g. QNX Hypervisor) advertises VIRTIO_BLK_F_SEG_MAX
-with seg_max = 1024 alongside a 1024-entry split ring (vring.num = 1024)
-and VIRTIO_RING_F_INDIRECT_DESC disabled, lim->max_segments is set to
-1024. When the block layer submits requests with 1023 or 1024 data
-segments, total_sg reaches 1025 or 1026. This exceeds vring.num (1024),
-causing virtqueue_add_split() to return -ENOSPC and permanently wedge
-the blk-mq queue.
+  workqueue: cannot queue hci_rx_work on wq hci0
+  WARNING: kernel/workqueue.c:2352 at __queue_work+0x2c0/0x780
+  Call Trace:
+   queue_work_on+0xb2/0xc0
+   hci_recv_frame+0x18f/0x330
+   vhci_write+0x174/0x240
+   vfs_write+0x271/0x680
+   ksys_write+0x7c/0x110
 
-Furthermore, the Virtio specification (2.7.5.3.1) requires that a
-descriptor chain never exceed the Queue Size, and virtqueue_add_split()
-falls back to direct descriptors if indirect table allocation fails.
+Skipping the queue_work() while HCI_CMD_DRAIN_WORKQUEUE is set, as done
+for tx_work, does not work for rx_work: the flag covers the whole close,
+and events still have to be received in that window, for the commands
+sent by hdev->shutdown() and for the reset done with
+HCI_QUIRK_RESET_ON_CLOSE.
 
-Fix this by:
-1. Rejecting queues with ring_size < 3 at probe, or
-   ring_size < (queue_max_segments + 2) during resume/reset recovery in
-   init_vq().
-2. Unconditionally clamping sg_elems to (ring_size - 2) across all
-   virtqueues in virtblk_read_limits().
+Run hci_recv_frame() under rcu_read_lock() and wait with
+synchronize_rcu() once HCI_UP has been cleared, so that every caller
+which still saw HCI_UP has queued its work before the workqueue is
+drained, and later callers drop the frame.
 
-Reported-by: Stjepan Poljak <stjepan.poljak@gmail.com>
-Fixes: 0864b79a1533 ("virtio: block: dynamic maximum segments")
-Signed-off-by: Sergii Ushakov <sergiiushakov@google.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20260918135120.1261150-1-sergiiushakov@google.com>
-[ sashal: Moved the ring-size clamp into virtblk_probe() because virtblk_read_limits() is absent, set vblk->disk to NULL before init_vq(), and added a vblk->vqs = NULL after kfree in init_vq()'s error path. ]
+HCI_INIT does not reopen that window.  Apart from the
+HCI_QUIRK_RESET_ON_CLOSE reset, which runs after drain_workqueue() has
+returned, it is only set by hci_dev_init_sync() during open, and open
+and close are serialized by hci_req_sync_lock.  So once the grace period
+has ended, nothing can pass the check and queue rx_work until the drain
+is over.
+
+Tested in qemu with the syzbot C reproducer, one run per boot: the
+warning showed up on 12 of 30 boots before and on none of 42 boots after.
+Bringing a vhci controller up and down 50 times behaves the same with
+and without this change.
+
+Fixes: 76727c02c1e1 ("Bluetooth: Call drain_workqueue() before resetting state")
+Reported-by: syzbot+2344fb8002f3ef5b1712@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2344fb8002f3ef5b1712
+Signed-off-by: Akhil Arul <akhilarul324@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Dropped the u8 dev_pkt_type; context line and the missing HCI_VENDOR_PKT/HCI_DRV_PKT cases, so the hunks were re-anchored while the rcu_read_lock/unlock and synchronize_rcu additions stay identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/virtio_blk.c | 48 ++++++++++++++++++++++++++++++++++++--
- 1 file changed, 46 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_core.c | 9 +++++++++
+ net/bluetooth/hci_sync.c | 5 +++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
-index 8e20eb74c0594..7a543b675936f 100644
---- a/drivers/block/virtio_blk.c
-+++ b/drivers/block/virtio_blk.c
-@@ -670,6 +670,30 @@ static int init_vq(struct virtio_blk *vblk)
- 		goto out;
- 
- 	for (i = 0; i < num_vqs; i++) {
-+		unsigned int ring_size = virtqueue_get_vring_size(vqs[i]);
-+		/*
-+		 * Each request consumes 2 extra descriptors (out_hdr and
-+		 * in_hdr) in addition to the data segments.
-+		 *
-+		 * At initial probe (!vblk->disk), each virtqueue must fit at
-+		 * least 1 data segment + 2 header descriptors (3).
-+		 * On resume/recovery (vblk->disk), each virtqueue must fit the
-+		 * existing queue_max_segments() + 2 header descriptors.
-+		 */
-+		unsigned int min_ring_size = 3;
-+
-+		if (vblk->disk)
-+			min_ring_size = queue_max_segments(vblk->disk->queue) + 2;
-+
-+		if (ring_size < min_ring_size) {
-+			dev_err(&vdev->dev,
-+				"virtqueue %u ring size %u is smaller than minimum %u\n",
-+				i, ring_size, min_ring_size);
-+			vdev->config->del_vqs(vdev);
-+			err = -EINVAL;
-+			goto out;
-+		}
-+
- 		spin_lock_init(&vblk->vqs[i].lock);
- 		vblk->vqs[i].vq = vqs[i];
- 	}
-@@ -679,8 +703,10 @@ static int init_vq(struct virtio_blk *vblk)
- 	kfree(vqs);
- 	kfree(callbacks);
- 	kfree(names);
--	if (err)
-+	if (err) {
- 		kfree(vblk->vqs);
-+		vblk->vqs = NULL;
-+	}
- 	return err;
- }
- 
-@@ -888,7 +914,7 @@ static int virtblk_probe(struct virtio_device *vdev)
+diff --git a/net/bluetooth/hci_core.c b/net/bluetooth/hci_core.c
+index 0e7b06c9045fa..7fd5e63cfb60e 100644
+--- a/net/bluetooth/hci_core.c
++++ b/net/bluetooth/hci_core.c
+@@ -2940,8 +2940,14 @@ EXPORT_SYMBOL(hci_reset_dev);
+ /* Receive frame from HCI drivers */
+ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
  {
- 	struct virtio_blk *vblk;
- 	struct request_queue *q;
--	int err, index;
-+	int err, index, i;
- 
- 	u32 v, blk_size, max_size, sg_elems, opt_io_size;
- 	u32 max_discard_segs = 0;
-@@ -931,6 +957,7 @@ static int virtblk_probe(struct virtio_device *vdev)
- 	mutex_init(&vblk->vdev_mutex);
- 
- 	vblk->vdev = vdev;
-+	vblk->disk = NULL;
- 
- 	INIT_WORK(&vblk->config_work, virtblk_config_changed_work);
- 
-@@ -938,6 +965,23 @@ static int virtblk_probe(struct virtio_device *vdev)
- 	if (err)
- 		goto out_free_vblk;
- 
-+	/*
-+	 * virtblk_add_req() uses separate outgoing and incoming header
-+	 * descriptors (out_hdr and in_hdr), consuming 2 extra descriptors
-+	 * per request in addition to the data segments.
-+	 *
-+	 * Per virtio specification (2.7.5.3.1), a driver MUST NOT create a
-+	 * descriptor chain longer than the Queue Size of the device.
-+	 *
-+	 * Clamp max_segments to (ring_size - 2) across all virtqueues so
-+	 * that a request never exceeds the ring size of any queue.
++	/* Pairs with synchronize_rcu() in hci_dev_close_sync(), so rx_work is
++	 * not queued once the workqueue is being drained.
 +	 */
-+	for (i = 0; i < vblk->num_vqs; i++) {
-+		u32 ring_size = virtqueue_get_vring_size(vblk->vqs[i].vq);
++	rcu_read_lock();
 +
-+		sg_elems = min_t(u32, sg_elems, ring_size - 2);
-+	}
+ 	if (!hdev || (!test_bit(HCI_UP, &hdev->flags)
+ 		      && !test_bit(HCI_INIT, &hdev->flags))) {
++		rcu_read_unlock();
+ 		kfree_skb(skb);
+ 		return -ENXIO;
+ 	}
+@@ -2965,6 +2971,7 @@ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
+ 	case HCI_ISODATA_PKT:
+ 		break;
+ 	default:
++		rcu_read_unlock();
+ 		kfree_skb(skb);
+ 		return -EINVAL;
+ 	}
+@@ -2978,6 +2985,8 @@ int hci_recv_frame(struct hci_dev *hdev, struct sk_buff *skb)
+ 	skb_queue_tail(&hdev->rx_q, skb);
+ 	queue_work(hdev->workqueue, &hdev->rx_work);
+ 
++	rcu_read_unlock();
 +
- 	/* Default queue sizing is to fill the ring. */
- 	if (!virtblk_queue_depth) {
- 		queue_depth = vblk->vqs[0].vq->num_free;
+ 	return 0;
+ }
+ EXPORT_SYMBOL(hci_recv_frame);
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 2bfd74204d777..45546eff55c3a 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -5413,6 +5413,11 @@ int hci_dev_close_sync(struct hci_dev *hdev)
+ 		return err;
+ 	}
+ 
++	/* Wait for hci_recv_frame() callers that still saw HCI_UP, so that
++	 * none of them queues rx_work while the workqueue is drained below.
++	 */
++	synchronize_rcu();
++
+ 	hci_leds_update_powered(hdev, false);
+ 
+ 	/* Flush RX and TX works */
 -- 
 2.53.0
 
