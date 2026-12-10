@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914920;
-	b=sFR/dpi5isuI8OIaVFIMBZtD5aopQRfUx821UF6CG+oIFXUVBR33NKvnCEz2cJD/hwoO
-	 Cs31ZqP8VCALYVSxHOv+8jMzf2RIwRbzFEGqe55tk38Ewkm+iYjoKjDO5DUPPIJIdrlwF
-	 vni1EVzkoHTeT/3otkS9qwDK86MbR2Kkb/dVlg1j0oLaAwjeyZy+dfdqFfFy5AKNtT+9L
-	 OVzBmdZcTWweW2xaxCJ91ZuvS0qjh8XMQgAQXlbRaEyzhz2qo4qenscmsRD9U6Awgo/LJ
-	 xQfXvhWbeMhSOXE20D7LZxMaZ4R/DBRAMZJQzvQ3XgR779+iAOT4zslvQXb1ANRGDiw==
+	t=1796914923;
+	b=4RZojxY+dBygKFAslz/2gBRKqsx6Ru41d3VZTXysBYLUu8JnUgfWFXH+jukPIRLt1ryK
+	 ldRp5nQ1gMejQ8eptpIJ9j6yDltd1F7qKjFntgZwuRnsamxidPaKeZPMU4vWaZ654bzDR
+	 mCIvga/Ik+vixzJIcgX/dFzZwrJfZgDKG0mzycc0RerxjiWRnikCgPCuRcKIgTgddQuMS
+	 Uw2dcnWpSMeiBiQrOR74peMD0bDKEfsXLI7ptfdkwhe/elUj2xGQIbTiFAtP62YsWa9F9
+	 0rms9iVVJ2OMdxBArVMbnM0P7ptIS6jJI5jd/QVz4tws2jixE+a2ZIC82/4GW4KX8Aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914923;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pj1UPomtSwOEfL7E0CYJ3rUBYcIYA2bI/zAS6EMZNhA=;
-	b=Doe3aggkrTlJTyxOQLZqjbtasph0f87zflAA+wqbZl8lHv5ZIHPajlZl941X2VGysbFJ
-	 nUSWN+/q5Sx5+jOwJ1jRyzPyxsqKe7vBUjWb76eVqtHDF1NPiGqsHG6T14nVt4dwyfQ9Z
-	 P3DXBe4MlbEAPv33WLrRfQe9guY76QXQngui0q3RSpyx/tR8/Y28k0/dBIJ2v/qMIVOWW
-	 Ybt6T4dtqnTzxK1JMqb/6xUEQHpjg6j4RkjpM6NpXML/s1Rv5THo1SnUlkeg7jd/KyVNg
-	 KqwhbM01m2lYq7vh+ArnTOYRzHUDa5d3ZNK8IggTInENGcdUaRN/MOPQYN3jLO7POKQ==
+	bh=7G9YCBDZRcY3ZR1+RfGppuCGe6H5fIUvcRFt5SzQ/Gs=;
+	b=ziKO0oS1WeDMTjRGWmiWRaYJcm254g6HsBcYoSREGNyhuEICHYYBjtb8uedFRR9W+WKa
+	 XrC7hUyUY0T347/m4mi5WEXI0xushIldjryhYp0nNbdEKSClHdAZIcTOkxr2GAQ3qizS3
+	 3t6xrbv7nkMLOcowVvQEn8XUao2R57GGTEEIJEq+r32kRSoOwqqes2NnnaJtlMO83cucz
+	 ihPlch9HWEWIl6NKR9AUBDKw7WNdK1PD1c7l1I0B70pYQO5avwOehGBKKAPOb+aO+9mcH
+	 3907bLJ6/Nx/EF+M/T/baaxZ3KWuJgQibuJQhH4NewkdYXs3NMAay0aJy6vNBubToaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hAUiVAbA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Do/pYvIC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5BB606A33A;
-	Thu, 10 Dec 2026 15:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82DF3606A33C;
+	Thu, 10 Dec 2026 15:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hAUiVAbA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0F91F0092B;
-	Thu, 10 Dec 2026 15:01:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Do/pYvIC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34D61F0092B;
+	Thu, 10 Dec 2026 15:02:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914920;
-	bh=Pj1UPomtSwOEfL7E0CYJ3rUBYcIYA2bI/zAS6EMZNhA=;
+	s=korg; t=1796914923;
+	bh=7G9YCBDZRcY3ZR1+RfGppuCGe6H5fIUvcRFt5SzQ/Gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hAUiVAbAFmLCzU1gVaXCTR2bAQ/svxacojQWVcaUwNT/NiGHJNriQvWNpKA2ZK5oS
-	 L8GUqvzhCS6ycV1Xuc7ZLHR+gbzEPTVcRdwNMqulp3gMbHineq0FsWGJbltjpk3gS0
-	 0ZtDjGIE10swxJp16VQsQKpvQejVvc4L9IpLEVJM=
+	b=Do/pYvICbKi/4Wc7d8Teu2oh3Bm1byRf9WceE8l1itdIa/sIpgFfoGnpU6osJg+mL
+	 kfDoEWZE+vYQgO4rvGwgiNaKhRa6/ZqSdVJ0NvTLPug7f+KX1DIXTGMAVz+j+5i6vm
+	 T4MvNxT1XGXJQa2yoeYmkN0YnfBZjZAEpvKdPXaQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Jasmeet (Jazz) Bhatia" <jasmeet.bhatia.us@gmail.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Karthik Poosa <karthik.poosa@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 440/592] efi/tpm: Allocate the event log from EFI loader data again
-Date: Thu, 10 Dec 2026 14:38:31 +0100
-Message-ID: <20261210134043.412138338@linuxfoundation.org>
+Subject: [PATCH 6.12 441/592] drm/xe/hwmon: Unregister hwmon before the device is unplugged
+Date: Thu, 10 Dec 2026 14:38:32 +0100
+Message-ID: <20261210134043.438283300@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,90 +70,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Rodrigo Vivi <rodrigo.vivi@intel.com>
 
-[ Upstream commit cc919b0db7d322c65067801869bc6354669726dc ]
+[ Upstream commit 72296e02b46a34e52c8b97c5ebf95c2a970373fd ]
 
-The EFI stub currently allocates the TPM event log as
-EFI_ACPI_RECLAIM_MEMORY. On x86, this becomes an ACPI data entry
-in the E820 map.
+hwmon was registered with devm, so its sysfs attributes stayed
+reachable after drm_dev_unplug() until devres teardown. A reader in
+that window accesses an unplugged device, e.g. the PMT energy read
+on BMG.
 
-On a Framework Laptop 16 (AMD Ryzen AI 300 Series), the EFI allocator
-can place this allocation at different physical addresses across boots.
-Since x86 hibernation validates architecture-specific data from
-the firmware E820 map, this causes an otherwise valid hibernation image
-to be rejected on resume with the following error:
+Unregister it explicitly in xe_device_remove() and in the probe error
+path, before the device is unplugged. Removing the attributes waits
+for in-flight reads, so none can run afterwards.
 
-  Hibernate inconsistent memory map detected!
-  PM: hibernation: Image mismatch: architecture specific data
-
-Allocating the event log as EFI_LOADER_DATA avoids changing the E820
-map, but doing that alone would regress the kexec corruption issue fixed
-by commit 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event
-log to avoid corruption"): the E820 map that kexec passes on to the next
-kernel describes EFI loader data as ordinary RAM, and so the event log
-may get clobbered before the next kernel gets around to reserving it.
-
-So use the x86 implementation of efi_config_table_is_usable() to
-disregard the TPM event log table after kexec, just like the INITRD
-table, and go back to allocating it as EFI_LOADER_DATA. This is simpler
-than preserving the event log across kexec, e.g., by installing the
-memreserve table on x86 and using efi_mem_reserve_persistent(), and the
-utility of the event log after kexec is questionable to begin with.
-
-This also protects kexec'd kernels from a clobbered event log if the
-previous kernel predates the change above, and allocated the table from
-EFI loader data as well. The kexec issue was specific to x86, so other
-architectures can use EFI loader data as before.
-
-Tested-by: Jasmeet (Jazz) Bhatia <jasmeet.bhatia.us@gmail.com>
-Fixes: 77d48d39e991 ("efistub/tpm: Use ACPI reclaim memory for event log to avoid corruption")
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Cc: Karthik Poosa <karthik.poosa@intel.com>
+Cc: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Reviewed-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Fixes: fb1b70607f73 ("drm/xe/hwmon: Expose power attributes")
+Link: https://patch.msgid.link/20261120152753.1346010-2-rodrigo.vivi@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit 6bae3d8f569445db5e3385b61efa5f9ba9eed3d3)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: Adapted hwmon cleanup to the single probe failure path after registration and the DRM unplug in xe_device_remove_display(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/platform/efi/efi.c        | 8 ++++++++
- drivers/firmware/efi/libstub/tpm.c | 2 +-
- 2 files changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_device.c |  7 ++++++-
+ drivers/gpu/drm/xe/xe_hwmon.c  | 24 +++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_hwmon.h  |  2 ++
+ 3 files changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-index 08a771167bd86..c1e942752810f 100644
---- a/arch/x86/platform/efi/efi.c
-+++ b/arch/x86/platform/efi/efi.c
-@@ -443,6 +443,13 @@ static int __init efi_systab_init(unsigned long phys)
-  *   data, which is released to the page allocator once the kernel is up and
-  *   running, and so the table is stale by the time kexec boots the next kernel.
-  *
-+ * - The TPM event log table is installed by the EFI stub too. It is allocated
-+ *   from EFI loader data rather than ACPI reclaim memory, as the latter would
-+ *   create an E820 entry that may move around between boots, which breaks
-+ *   resume from hibernation. It is reserved by the kernel, but the E820 map
-+ *   that kexec passes on describes it as ordinary RAM, and so it may get
-+ *   clobbered before the next kernel gets around to reserving it.
-+ *
-  * - The Memory Attributes table may reside in EFI boot services data, which is
-  *   released to the page allocator as well. Even if it is still intact, the
-  *   sanity check in efi_memattr_init() may fail spuriously, given that only
-@@ -456,6 +463,7 @@ bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
- 		return true;
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index a2d10450e27d0..9b2420ae89fab 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -761,7 +761,11 @@ int xe_device_probe(struct xe_device *xe)
+ 	for_each_gt(gt, xe, id)
+ 		xe_gt_sanitize_freq(gt);
  
- 	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
-+	       efi_guidcmp(*guid, LINUX_EFI_TPM_EVENT_LOG_GUID) &&
- 	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
+-	return devm_add_action_or_reset(xe->drm.dev, xe_device_sanitize, xe);
++	err = devm_add_action_or_reset(xe->drm.dev, xe_device_sanitize, xe);
++	if (err)
++		xe_hwmon_unregister(xe);
++
++	return err;
+ 
+ err_fini_display:
+ 	xe_display_driver_remove(xe);
+@@ -796,6 +800,7 @@ void xe_device_remove(struct xe_device *xe)
+ 	struct xe_gt *gt;
+ 	u8 id;
+ 
++	xe_hwmon_unregister(xe);
+ 	xe_oa_unregister(xe);
+ 
+ 	xe_device_remove_display(xe);
+diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
+index aa11728e7e796..f67337b63b324 100644
+--- a/drivers/gpu/drm/xe/xe_hwmon.c
++++ b/drivers/gpu/drm/xe/xe_hwmon.c
+@@ -833,23 +833,22 @@ void xe_hwmon_register(struct xe_device *xe)
+ 	if (!hwmon)
+ 		return;
+ 
+-	xe->hwmon = hwmon;
+-
+ 	mutex_init(&hwmon->hwmon_lock);
+ 	if (devm_add_action_or_reset(dev, xe_hwmon_mutex_destroy, hwmon))
+ 		return;
+ 
+ 	/* There's only one instance of hwmon per device */
+ 	hwmon->xe = xe;
++	xe->hwmon = hwmon;
+ 
+ 	xe_hwmon_get_preregistration_info(xe);
+ 
+ 	drm_dbg(&xe->drm, "Register xe hwmon interface\n");
+ 
+ 	/*  hwmon_dev points to device hwmon<i> */
+-	hwmon->hwmon_dev = devm_hwmon_device_register_with_info(dev, "xe", hwmon,
+-								&hwmon_chip_info,
+-								hwmon_groups);
++	hwmon->hwmon_dev = hwmon_device_register_with_info(dev, "xe", hwmon,
++							   &hwmon_chip_info,
++							   hwmon_groups);
+ 
+ 	if (IS_ERR(hwmon->hwmon_dev)) {
+ 		drm_warn(&xe->drm, "Failed to register xe hwmon (%pe)\n", hwmon->hwmon_dev);
+@@ -858,3 +857,18 @@ void xe_hwmon_register(struct xe_device *xe)
+ 	}
  }
  
-diff --git a/drivers/firmware/efi/libstub/tpm.c b/drivers/firmware/efi/libstub/tpm.c
-index bf5dcde25d82a..539f569733a40 100644
---- a/drivers/firmware/efi/libstub/tpm.c
-+++ b/drivers/firmware/efi/libstub/tpm.c
-@@ -96,7 +96,7 @@ static void efi_retrieve_tcg2_eventlog(int version, efi_physical_addr_t log_loca
- 	}
++/**
++ * xe_hwmon_unregister - Remove the hwmon interface
++ * @xe: xe device
++ *
++ * Called before the device is unplugged, so that no hwmon attribute can
++ * be accessed afterwards.
++ */
++void xe_hwmon_unregister(struct xe_device *xe)
++{
++	if (!xe->hwmon)
++		return;
++
++	hwmon_device_unregister(xe->hwmon->hwmon_dev);
++	xe->hwmon = NULL;
++}
+diff --git a/drivers/gpu/drm/xe/xe_hwmon.h b/drivers/gpu/drm/xe/xe_hwmon.h
+index c42a1de2cd7a2..46045f836ca60 100644
+--- a/drivers/gpu/drm/xe/xe_hwmon.h
++++ b/drivers/gpu/drm/xe/xe_hwmon.h
+@@ -12,8 +12,10 @@ struct xe_device;
  
- 	/* Allocate space for the logs and copy them. */
--	status = efi_bs_call(allocate_pool, EFI_ACPI_RECLAIM_MEMORY,
-+	status = efi_bs_call(allocate_pool, EFI_LOADER_DATA,
- 			     sizeof(*log_tbl) + log_size, (void **)&log_tbl);
+ #if IS_REACHABLE(CONFIG_HWMON)
+ void xe_hwmon_register(struct xe_device *xe);
++void xe_hwmon_unregister(struct xe_device *xe);
+ #else
+ static inline void xe_hwmon_register(struct xe_device *xe) { };
++static inline void xe_hwmon_unregister(struct xe_device *xe) { }
+ #endif
  
- 	if (status != EFI_SUCCESS) {
+ #endif /* _XE_HWMON_H_ */
 -- 
 2.53.0
 
