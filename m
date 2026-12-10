@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916468;
-	b=x1RZOgvoJ3JW7j72fOE7atJJHHTpOq5ebKWI3NUT2vBJcthgxF7VQBigvQy9emTujqnZ
-	 EaAR93o/YZ5vi54QnZpywIpGcAryuRimsvbYp0OdF7FXDfvffuSpNMh3iaBIb7F4ew2jt
-	 FUmynh8oxfldfnl0olENTeTqgWaz+7VQt5G/q0vE7V9uo0tief95EZ7Xhlmf/+4txIUmY
-	 RqpI7eBekz+2k/qG8dYDfO5Rx02VNwznY0VCHHE/b/tBtGUfWw5VuUVk1jg28Mc12/Qjy
-	 DlrT4VFuc+KqMacmsudmDQfT8mq0/dEHMQAQm8lXGXIW7pq9xDGhhrmsFC7nXTRDCCQ==
+	t=1796916471;
+	b=G0xMG/M6Dt9QL8KwpBh5jL/rKMt1HjLQ9QVYRQvPKFV4+Wnbmt1QcV2fjcyJ7AXn+qC/
+	 PpDYxItvIGD/+LkcC9wwXU0G7vI4K3uNr6MymApqRSE6uLbwmLcdO5rs2nmoH5vuDpDnL
+	 D9ZrXH2Km/8revrGLrCn9ODA4MUM8ti7tFtqdJNgjwrc0MIvQBCkn+/N7xXDgOy3eqeYt
+	 7j8gshVI+psKodGpD+ypcnDWN9jMLGMvhQLQ2AzRkV88mvkyxVVMk2yuaMAp3/zfBo65s
+	 TPqBC1eLzMpkeNwJ1bm3Jes/ukT52A+xEEPK5pmuPR8Xpl2YQnPxIoOaFbLNfHEKpeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916471;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=m+c/2e7EIq0Lp+mvvC44QFlH5XVOeIDBrEp6kYbCz/g=;
-	b=Ym2U4gDu/I18YUfbjWNCgvQJRm8qKUnYbmOU4P6FY2YId3V6Sgi/qS0T90knnNxIlehb
-	 ktvBXhksfYB1KYlFoDilvObA8uSve0hvL+CZQ/EYTn14MiB4ngLLbdu7dcObw6vSNSNKV
-	 Ad0Hh0WY0sRQjUDVIGDDP31kzAQGfegNX3RpzMZA36iSFeFJG3MrhwNE8IQ9f5IXTnUC7
-	 fkx0Vb364bqHRfdKOdS6pbd5lNzWo8joONVyJd7Lo43H0Jhr1s3X8Gr+EPEzavGZAokdV
-	 +BfO5qlLmaMq2yT1xLLGKAh6/x5ukxJgQNKscZq4X+lkyFZWDDrs+fycmgBqbl40DJw==
+	bh=OJsorI11rMY/yjte+HVIR4W3xFqpfEdQibrLmB34A0A=;
+	b=VIWbxdqX15COzKXUkQ7XPXCDHUGp4by/sEOgmT1g+G3PMy/kV+TtwWBCuASTx+k1yf31
+	 ksJ91K5U+Zd4ndxV/9UVL+JPAVcMt7vr7iX/zLZwTHQB/S+wfM7qh8AoJw9BcmIAW2FLE
+	 JtxZHyG0e85IW2xj1+nq967GnNGvgAPw9N/xZTZqzJv+uFaGUeXKxJwW+/f+GYkbDJupk
+	 YcFp25P+ZSUCIhJnTuSt70nQ031KsSf2fgmqypjiZSNcZ1TscWdYRC0dXxJ7oRlhFsUNe
+	 Q9eySMcZtgfqI23gO4Vog3gq2/92tBO2O0MXjXf+13aJge6UjG1esT9eqVQJ/Ucn6SQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GCRLJ8UJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sk4kbHJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54E54606A31A;
-	Thu, 10 Dec 2026 15:27:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35ED9606A33A;
+	Thu, 10 Dec 2026 15:27:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GCRLJ8UJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44451F00A06;
-	Thu, 10 Dec 2026 15:27:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sk4kbHJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82BB91F0092B;
+	Thu, 10 Dec 2026 15:27:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916468;
-	bh=m+c/2e7EIq0Lp+mvvC44QFlH5XVOeIDBrEp6kYbCz/g=;
+	s=korg; t=1796916471;
+	bh=OJsorI11rMY/yjte+HVIR4W3xFqpfEdQibrLmB34A0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GCRLJ8UJKSFDRMrCuN1jCfNuCV2UVpybuMTgVTGuSlReurcVUh/ttPOdlqn3w/5Pr
-	 295fPsXGvsEW2mFDASzLe/ya0RSPedX9QMVnVBEmQC+QzizpLmbQXVqNiBQKoq7bzR
-	 2FBS5NMTosQmQVe+9M2S+hfm7uisiQjZZR4YEBI8=
+	b=sk4kbHJz5ukjAdADpzPWit/QoWB7RpyUxGP4b3NSHY4CqJPIQtNXZLalfYEa5qVip
+	 OGUKDbbwEnZTHQiMroXglIXugQ1PH3SAmow7wAr2o7O4voRKChR+2I/NbbeXOgZWM6
+	 hNaTVQ0gHOgQWcTBJiVBEbfutfQWPjPvkjGnukZo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Tengda Wu <wutengda@huaweicloud.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 385/502] tcp: fix negative sk_forward_alloc after MSG_ZEROCOPY append
-Date: Thu, 10 Dec 2026 14:38:53 +0100
-Message-ID: <20261210134033.374711140@linuxfoundation.org>
+Subject: [PATCH 6.6 386/502] perf: Fix sigtrap for software events
+Date: Thu, 10 Dec 2026 14:38:54 +0100
+Message-ID: <20261210134033.398753200@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,88 +68,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit e50436deae925d1b95b01936e2499428c4782a6a ]
+[ Upstream commit 38606d2911f7f2fe80388315da0c4a7fc98af0f8 ]
 
-Our local syzbot reported the following warning:
+perf_sigtrap() contains:
 
-  WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1e13/0x1f20
-  Modules linked in:
-  CPU: 3 UID: 0 PID: 377 Comm: syz.2.2248 Not tainted 7.4.0-rc2+ #398 PREEMPT
-  RIP: 0010:tcp_sendmsg_locked+0x1e13/0x1f20
-  Call Trace:
-   <TASK>
-   tcp_sendmsg+0x2c/0x50
-   inet_sendmsg+0x62/0xb0
-   __sys_sendto+0x2fe/0x350
-   __x64_sys_sendto+0x7f/0xb0
-   x64_sys_call+0x1375/0x27e0
-   do_syscall_64+0xe4/0x470
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-   </TASK>
+	WARN_ON_ONCE(event->ctx->task != current)
 
-The problem is here:
+The warning assumes that an event's ctx->task always matches the task
+that ends up running the pending task_work. That assumption can be
+broken by the context fast-swap path.
 
-  if (!skb_zcopy_pure(skb)) {
-          copy = tcp_wmem_schedule(sk, copy);
-          if (!copy)
-                  goto wait_for_space;
-  }
+The failure sequence is:
 
-When MSG_ZEROCOPY data is appended to a skb that already holds copied
-data, only the user length is scheduled, but the pinned pages are then
-charged by their truesize:
+  1. A -> B switch, perf_event_context_sched_out() takes the fast path
+     and does WRITE_ONCE(ctx->task, next) / WRITE_ONCE(next_ctx->task, task).
+     An NMI then hits while the context is swapped, and
+     __perf_event_overflow() queues pending task_work on the *current*
+     task (A), even though the event now belongs to B's swapped-in
+     context view.
 
- skb_zerocopy_iter_stream
-   __zerocopy_sg_from_iter
-    zerocopy_fill_skb_from_iter  //truesize += PAGE_ALIGN(copied + start)
-    sk_mem_charge(sk, truesize)  //sk_forward_alloc goes negative
+  2. B -> A switch. Because A now has pending task_work,
+     nr_no_switch_fast is non-zero, so the slow path is taken and
+     ctx->task is *not* swapped back.
 
-For example, sending 8 iovecs of 1 byte each schedules 8 bytes and
-charges 32768 with 4K pages.
+  3. A returns to user mode, task_work runs perf_pending_task() ->
+     perf_sigtrap(), and event->ctx->task no longer equals current,
+     tripping the WARN_ON_ONCE().
 
-On a later sendmsg() without MSG_ZEROCOPY, if sk_wmem_schedule() fails
-(e.g. tcp_mem hard limit is reached), tcp_wmem_schedule() returns
-min(copy, sk->sk_forward_alloc), which is negative. The negative copy
-is passed to skb_copy_to_page_nocache() and triggers the warning, and
-sendmsg() fails with -EFAULT.
+The nr_no_switch_fast bits hard rely on perf_pmu_disable() actually working. It
+turns out the software events do not implement the pmu::pmu_{dis,en}able()
+methods and generally ignore the state, making the above scenario worse in that
+an overflow can happen in the middle of swapping task contexts, making it
+impossible to reconstruct state.
 
-A few options were considered:
+Ensure software and tracepoint events respect the disable state.
 
-1) Schedule the truesize up front. It is not known before the pages
-   are pinned, it depends on the iovec layout.
-2) Do not append zerocopy data to a non pure skb. This splits a small
-   header and its zerocopy payload into two skbs.
-3) Schedule the missing part right after the pages are charged. They
-   are already in the skb at this point, so this can not fail.
-
-Go with 3).
-
-Fixes: 849b425cd091 ("tcp: fix possible freeze in tx path under memory pressure")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261123122432.297135-1-jiayuan.chen@linux.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Omitted the binding argument to match the five-argument skb_zerocopy_iter_stream() call. ]
+Fixes: ca6c21327c6a ("perf: Fix missing SIGTRAPs")
+Fixes: c5d93d23a260 ("perf: Enqueue SIGTRAP always via task_work.")
+Reported-by: Tengda Wu <wutengda@huaweicloud.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Tested-by: Tengda Wu <wutengda@huaweicloud.com>
+Link: https://patch.msgid.link/20261125161342.GP2669272%40noisy.programming.kicks-ass.net
+[ sashal: Read the local PMU disable count from pmu->pmu_disable_count instead of the per-CPU PMU context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp.c | 2 ++
- 1 file changed, 2 insertions(+)
+ kernel/events/core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 0c64d5c8377c7..3681c57074062 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -1242,6 +1242,8 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
- 			}
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index b13ec533a4388..5875a7b94ad13 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -9946,6 +9946,9 @@ static int perf_swevent_match(struct perf_event *event,
+ 				struct perf_sample_data *data,
+ 				struct pt_regs *regs)
+ {
++	if (*this_cpu_ptr(event->pmu->pmu_disable_count))
++		return 0;
++
+ 	if (event->attr.type != type)
+ 		return 0;
  
- 			err = skb_zerocopy_iter_stream(sk, skb, msg, copy, uarg);
-+			if (!skb_zcopy_pure(skb))
-+				sk_forced_mem_schedule(sk, 0);
- 			if (err == -EMSGSIZE || err == -EEXIST) {
- 				tcp_mark_push(tp, skb);
- 				goto new_segment;
+@@ -10330,6 +10333,9 @@ static int perf_tp_event_match(struct perf_event *event,
+ 				struct perf_raw_record *raw,
+ 				struct pt_regs *regs)
+ {
++	if (*this_cpu_ptr(event->pmu->pmu_disable_count))
++		return 0;
++
+ 	if (event->hw.state & PERF_HES_STOPPED)
+ 		return 0;
+ 	/*
 -- 
 2.53.0
 
