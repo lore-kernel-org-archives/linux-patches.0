@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914641;
-	b=Sc4XumbQKGC7CmymN/7L1s7SO5w5GrnXrd+6AeSmh2o7wKT0qAwwdoqqdry5lv+0LfaK
-	 4i4iSLbYmH7c7OuiecL6F6MKc3LzBY6fgvos3zROv/R/Nx9iznNcGVWdcSUm9cS4BlQM1
-	 c9/Un5ymLkgCeWlIjrn5BIDM0IfkcqMYpu1MXebRKAfYheD5MxZeKfErvM6YxbMtNP+Pz
-	 JV+/9XTgPtumvrxgeERjp/XDlW8wJER5z7M1ccdoDARSKwYSqCLpDP3XcT5b85BS4eSF1
-	 7xFmLsHL+UbSOU78seFBpI9tVKtix/MW1aQHOcWeMCDEi6umxAQNjUZVwKhL4jzuodw==
+	t=1796914644;
+	b=GvCK7U9/aDaF6xtxi/w6e+xCUkzpSB48ZDjx7KIgtweEIU7aAoLp3E1c6Irfd1GUto9+
+	 1slpm3S0N3f8EyKwlQiu5iL6jAH2F49nlbK4YK/15thTe6BvjmyDyzDIAy/wkDtUCnZpz
+	 NVPGEGmHVNBrKmXy31LB6FbVUWJyLwZjCAr5s79zoz10U6TDKDqAWU4oscdBAh5M7esX2
+	 nlbN7T0g7tqWUTPBe8rQikIhtHkOEpFIri81He870xmIlWJWBze3zkI4GUr4p66m2xSXU
+	 6f3HvGsLbie5H6kkRZH3384UJhzolem2tWH+pGH50r2o4a+1nijQ3OE7rkYQXl+a17g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914641;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914644;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8Pi332GWAR50VgdA6twvau8iU2lpVQn3DaT4LP66gzQ=;
-	b=JepH3K7PzbBZR4+5BpPWWEkeywYWnBnr5awLbxcofcsHHddyhTwNHUnsGhstB/C5MQjE
-	 O9xOAl0dp4OhKlf5YFYF5EhhCGII4yxy0LihKBtbBJc2xhlsrq58T3ESqnrHMYyE3tNcG
-	 lveARCsI5gyPpQak5eSsUyVpKFMfJjpmGOO+3NM/utTbvIXBlsU80+c1e0YP8HYqZ7nax
-	 DpKqRJHuYtGKJJsCLX1Ie0qv5vBNTdQuRhI4t65hP/IRa3OL1j5jsqAM+zfNWKchSDsUy
-	 xeH2qXWhDE4LR3ar2VqxqTV+cPtAFlhXQ071QEljMFTgrhMgc/sSH72EP2G/xlXbeEg==
+	bh=WDyOvScXeKynjIRDIPNUtFp9Sr2i8e7c5/JUIUIeM4Q=;
+	b=TeG4i9GRqvdetmj8R+68ickkB4JSW4aGyNFGW8oggcC+lqkILZpfZtkH7KgcrfxhEP2N
+	 UwoNYg6Zw8LbI1RKngUpHdGfRnbxdjG2Af7Vik0TCCFSl92t8dX4BaSnlPHFq8h15EJVP
+	 UwYvjQDxITCJXIhDaMx0mYgmVxGpIojyMI6hOX5MOSuwUSID04Ub1ccL4Gf1uRYEjze4/
+	 c/v3XPOb+ZV7l45bllqbZl17MtX40fgJLlCgrzldRsdsFTCOiLjm1oNfzja1h1dsDd1BB
+	 ya8kTMvfZTb/lqyJalpufLlNoz4z9Zz3XN3VWoejLxRsfYwpJ+nn7dNdK5kXrpfq2Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQHql+1J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2qseMKLI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28ADF606A330;
-	Thu, 10 Dec 2026 14:57:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09546606A31A;
+	Thu, 10 Dec 2026 14:57:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QQHql+1J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67B8E1F00936;
-	Thu, 10 Dec 2026 14:57:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2qseMKLI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 559FB1F0092B;
+	Thu, 10 Dec 2026 14:57:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914641;
-	bh=8Pi332GWAR50VgdA6twvau8iU2lpVQn3DaT4LP66gzQ=;
+	s=korg; t=1796914643;
+	bh=WDyOvScXeKynjIRDIPNUtFp9Sr2i8e7c5/JUIUIeM4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QQHql+1JzasVAS5+bJkapV5fg7lGRxsgGBt/Yo6mzJXl6RrHB+XrOUmKQ0Q7lsGax
-	 V9QS3Wqgu4C3SLUK5XG6uiVNqsjCihL5KHXrPvFbKI5ya6zsnyMTgT8SdkLal8dLrS
-	 FV+msF/zjb+qS3c2hneb8u9QsZWDHFOuqxuQMV34=
+	b=2qseMKLIplCfTVa8H1hNbXaFz5JzkuTfamDdQL1yiIw8+3PZO9cWuyoKwo5ItMotC
+	 cUKfFG3LuaRdsYr14CpGoYXnW4WIox+a9dX8YpO79bMAYALbvlZJ5UJvi5et/qpAO/
+	 BF7R6JRNO9hT9tiR1sK0wEsVP732ovy9B42xAaH0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	sungbyeongchan <tjdqudcks0424@naver.com>,
+	Jianan Huang <jnhuang95@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 339/592] virtio_ring: use shadow flags when detaching split descriptors
-Date: Thu, 10 Dec 2026 14:36:50 +0100
-Message-ID: <20261210134040.993857094@linuxfoundation.org>
+Subject: [PATCH 6.12 340/592] blk-mq: reset queue state on scheduler teardown
+Date: Thu, 10 Dec 2026 14:36:51 +0100
+Message-ID: <20261210134041.018102246@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,61 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: sungbyeongchan <tjdqudcks0424@naver.com>
+From: Jianan Huang <jnhuang95@gmail.com>
 
-[ Upstream commit e498eb93f961db1a1dfdabd373500f0d4019c9a4 ]
+[ Upstream commit 3a9892bca4dd0182db61702e131cad569b1d71e6 ]
 
-Split virtqueues save descriptor flags and next indexes in desc_extra
-before publishing descriptors to the device. The detach path uses the
-shadow next index, but decides whether to continue by rereading the NEXT
-flag from the shared descriptor.
+We observed I/O timeouts with requests stalled in per-CPU software
+queues.
 
-Use the shadow flags for the continuation decision as well. This keeps
-all detach metadata in the same driver-owned snapshot and avoids an
-unnecessary shared-ring read.
+The affected queue had no elevator, but QUEUE_FLAG_SQ_SCHED remained
+set. A failed elevator switch can leave this state when falling back to
+none without clearing the flag. With empty hctx dispatch lists, a
+queue-wide restart on CPU4 would skip requests pending in ctx5/ctx7:
 
-Fixes: 72b5e8958738 ("virtio-ring: store DMA metadata in desc_extra for split virtqueue")
-Acked-by: Michael S. Tsirkin <mst@redhat.com>
+CPU4: blk_mq_run_hw_queues(q)
+  sq_hctx = hctx4
+  hctx4: no pending requests   -> selected
+  hctx5: 9 reads in ctx5       -> skipped
+  hctx7: 3 writes in ctx7      -> skipped
+
+The pending requests may remain undispatched until another event runs
+their hardware queues.
+
+Clear the flag and restore nr_requests and async_depth to the driver
+queue depth in the common scheduler teardown path, covering both
+scheduler exit and failed initialization.
+
+Fixes: 4d337cebcb1c ("blk-mq: avoid to touch q->elevator without any protection")
 Assisted-by: LLM
-Signed-off-by: sungbyeongchan <tjdqudcks0424@naver.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261008050423.32221-1-tjdqudcks0424@naver.com>
-[ sashal: Also cleared the shadow NEXT flag on the tail descriptor of every direct chain in virtqueue_add_split(), since this tree's add path sets NEXT on all descriptors and the new detach loop reads that shadow flag. ]
+Signed-off-by: Jianan Huang <jnhuang95@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261023092611.116795-1-jnhuang95@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Dropped the q->async_depth reset because that field doesn't exist here, and adjusted the context to the existing blk_mq_exit_sched_shared_tags() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio_ring.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ block/blk-mq-sched.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/virtio/virtio_ring.c b/drivers/virtio/virtio_ring.c
-index a1caec073e0b0..cadbc9445c816 100644
---- a/drivers/virtio/virtio_ring.c
-+++ b/drivers/virtio/virtio_ring.c
-@@ -643,7 +643,7 @@ static inline int virtqueue_add_split(struct virtqueue *_vq,
- 	}
- 	/* Last one doesn't continue. */
- 	desc[prev].flags &= cpu_to_virtio16(_vq->vdev, ~VRING_DESC_F_NEXT);
--	if (!indirect && vq->do_unmap)
-+	if (!indirect)
- 		vq->split.desc_extra[prev & (vq->split.vring.num - 1)].flags &=
- 			~VRING_DESC_F_NEXT;
+diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
+index 451a2c1f1f321..900fae5376f28 100644
+--- a/block/blk-mq-sched.c
++++ b/block/blk-mq-sched.c
+@@ -400,7 +400,7 @@ static void blk_mq_exit_sched_shared_tags(struct request_queue *queue)
+ 	queue->sched_shared_tags = NULL;
+ }
  
-@@ -766,7 +766,6 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- 			     void **ctx)
+-/* called in queue's release handler, tagset has gone away */
++/* Clear scheduler tags and reset queue state. */
+ static void blk_mq_sched_tags_teardown(struct request_queue *q, unsigned int flags)
  {
- 	unsigned int i, j;
--	__virtio16 nextflag = cpu_to_virtio16(vq->vq.vdev, VRING_DESC_F_NEXT);
+ 	struct blk_mq_hw_ctx *hctx;
+@@ -416,6 +416,9 @@ static void blk_mq_sched_tags_teardown(struct request_queue *q, unsigned int fla
  
- 	/* Clear data ptr. */
- 	vq->split.desc_state[head].data = NULL;
-@@ -774,7 +773,7 @@ static void detach_buf_split(struct vring_virtqueue *vq, unsigned int head,
- 	/* Put back on free list: unmap first-level descriptors and find end */
- 	i = head;
+ 	if (blk_mq_is_shared_tags(flags))
+ 		blk_mq_exit_sched_shared_tags(q);
++
++	blk_queue_flag_clear(QUEUE_FLAG_SQ_SCHED, q);
++	q->nr_requests = q->tag_set->queue_depth;
+ }
  
--	while (vq->split.vring.desc[i].flags & nextflag) {
-+	while (vq->split.desc_extra[i].flags & VRING_DESC_F_NEXT) {
- 		vring_unmap_one_split(vq, i);
- 		i = vq->split.desc_extra[i].next;
- 		vq->vq.num_free++;
+ static int blk_mq_init_sched_shared_tags(struct request_queue *queue)
 -- 
 2.53.0
 
