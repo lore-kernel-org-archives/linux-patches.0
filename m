@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915889;
-	b=wl6ZmIZ9mvkcyU0I+wGQW1Up/PGqcGB1vnmMHz5W7MTjMM3XLp3JXEX3wCBb59aL8/Yx
-	 OncCxZs67wOncgpbdS2espTKkjs1BfA17J+Sxf9Ko1gwqaWUFLfGJe6UpJ4+ArYyx/a4z
-	 xuHzq9AOl3cjGGoyR3Er8D4oYecMAA8YtYWjvS9tAGpgfo/rv1rkm9ksdTiGtpdYoRZOy
-	 +sBCdZxE/SFXhq/yEDgtKFlSEvPFmZj2GtsWYtvAoOMmSjIDH2mT9gkcsDd7ulVyt6PCN
-	 bEvXJFzt0z7t7Cgk+txWqugqs+srN+hSSeP3yrtSTbu9Is2IkesDT8FVZXGce93pY1A==
+	t=1796915892;
+	b=TGHo2vsoJXAiRN26boEgcgbyldi1qrHowGTtSDOfqc4prFj44pAJdMh/03IO8IFwI1t3
+	 ht7/7YJNhvEbbRk7Atkkv+Ih/pqmKxt9Wh7UXfz7KD35Nx+f/gz+7KrjizOZrXuEIjRAX
+	 vphdlvwGT7ypdmE9XQ+pidEH+PT3dn54mX5Hi/92tS4qp0IoZwxHUWFCy4BmmXFSmmXrC
+	 ecggTgbk2zsf/vDvGKKmCR+JGDUez4k3/vcplGvBA9/A1RNmO5WtTRqs6F1/H4QDqw5Js
+	 +xlDsqveEdL2gJccRPQbjCGtuAWDm2B6+yT6sqUyWgPOF++X29a/neYHjA5vABIMZcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915892;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dB/UT9KnYhIgD2xtSWsVpgcf27nazVOoZiyk76QsV/g=;
-	b=E8V0zR1sxJJjguRPIEG2IwPZAJfEesrSLLucRd57zQrrKwkRsVzRLp0+Uj14bPHEhVjA
-	 uZDBVoh7SgQcB570YkIUYTt9FDfWnZAOvtPeBP7cCyBbcijWm+R/43GL9Mgq5JjS1dcG/
-	 sMHZTVWuk+5Z4pI/j7rwaPIZ3wXokOLqvLiGzZ/fVjdnGCuH6zphoVIyA7w6DqW53naqf
-	 wv2EOEQxdnfwfnHhBPDUmSe/6ruRNByXJrVugEkAxVrQxw4vA2r/cUpi3XMcLjjMO7N4S
-	 Hk26OkbXPjrrFeBhk1thYxMQHaHyx5bUDc5WCNshS8HY/dV8w1Q4ln7UDMdv90KqWuw==
+	bh=ikaxo4a1lWXJcmQ2Ritl5UorzAcmqamhITqL+lrhQ4U=;
+	b=DGnYvnja2/XbpwsWum9DrO8gkIwPoUi8TOTCGmNJmaWaGQf8ijm7HfU5/X86bapyRcb2
+	 hI9LcEawT84ywgovRX8yJyNqVUA6fDyyKS6/ATGNRq9oIeLh2zgdR02vbWuUGuGJ9NxfR
+	 Ye+8y9s8nHhRZF+izsRsbQ4higR9B5WuaBtNf1+2JgJ+u9QamUHZQj4SD2WK8TM29tQNy
+	 pz7WDuNr71a8tHltqneLr9kB9wNfQCayH9rZJAuu3a+4NGca7nxDb1LGuQ2a/+ZJtTs0c
+	 gHhPCnCZwLefTc6miDQToGm2Vo+dnJe3dy1XC3RqpZftBkAE/dW3eeleLvqoz6YqENQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="S/b8U+H0";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jARMwR6r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 190EB606A31D;
-	Thu, 10 Dec 2026 15:18:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092B6606A31D;
+	Thu, 10 Dec 2026 15:18:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S/b8U+H0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12FAB1F0092B;
-	Thu, 10 Dec 2026 15:18:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jARMwR6r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AD821F0092B;
+	Thu, 10 Dec 2026 15:18:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915888;
-	bh=dB/UT9KnYhIgD2xtSWsVpgcf27nazVOoZiyk76QsV/g=;
+	s=korg; t=1796915891;
+	bh=ikaxo4a1lWXJcmQ2Ritl5UorzAcmqamhITqL+lrhQ4U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S/b8U+H0V0PK4BHOFJmy+q+9170Q6FiXmev0z87nPcSfdpMoSrH6GlWNrt3IeZJlN
-	 IwLeONIhz/rQCSj8REJXOF3Wjk5Ug5SKqArTbtILma6ONI5BPPNvF+YcXK8Crd8DPD
-	 21O+AYFxguaNmcfjSpAC54f/Az5BKC8ZGpnbIt1I=
+	b=jARMwR6r2Gn5ZfJ0p8KvbvEzp36FRLYHlzMBpy5dEixP5FUhf7y4RObkljYpxXyA9
+	 zdIrXMrmBGxwnvYyYtTwzxAN9Dmr9pTFAdRpwhLKbz9j+u95hVnqhCCG8Svd3xfvFN
+	 xGnEUsucAqLEzcQkFJ3oi3E2M9Bc3FYh8x9wpfMw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qican Ma <goonsomeway@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 6.6 150/502] Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference
-Date: Thu, 10 Dec 2026 14:34:58 +0100
-Message-ID: <20261210134027.185334982@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Valentina Manea <valentina.manea.m@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Hongren Zheng <i@zenithal.me>,
+	Josef Bacik <josef@toxicpanda.com>
+Subject: [PATCH 6.6 141/502] usbip: vudc: free the unlink item if the send fails
+Date: Thu, 10 Dec 2026 14:34:49 +0100
+Message-ID: <20261210134026.946532666@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -67,129 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qican Ma <goonsomeway@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-commit 77bc0f253ff9fe1656f6e0fe9e9f5d3da91faf60 upstream.
+commit 12b2057f6e6f5d7887cb9c3b3d2466514fee0f61 upstream.
 
-rfcomm_sock_getsockopt_old() checks rfcomm_pi(sk)->dlc->session and then
-dereferences dlc->session->sock->sk while holding only lock_sock(sk).
-rfcomm_dlc_unlink() clears d->session and rfcomm_session_del() frees the
-session under rfcomm_mutex without taking the socket lock, leaving a
-check-then-dereference race against concurrent session teardown.
+v_send_ret() takes an item off udc->tx_queue, hands what it carries to
+v_send_ret_submit() or v_send_ret_unlink(), and frees only the item
+itself. v_send_ret_submit() releases its urbp on all paths behind the
+first check; v_send_ret_unlink() frees the struct v_unlink only after a
+complete send. When the connection breaks while a RET_UNLINK is being
+sent, the v_unlink is leaked.
 
-Commit 46f8ffd0a1f1 ("Bluetooth: RFCOMM: fix NULL dereference of
-dlc->session in RFCOMM_CONNINFO") added the NULL check for the
-post-disconnect case on deferred-setup sockets, but did not serialize
-the dereference against concurrent unlink and kfree().
+The reply has been built from it before the send: free it right after
+kernel_sendmsg().
 
-Add rfcomm_dlc_get_conninfo() to read the underlying L2CAP connection
-fields under rfcomm_lock(). Hold a reference on the DLC and drop the
-socket lock around the helper call to preserve the established
-rfcomm_mutex -> lock_sock(sk) lock ordering used by krfcommd.
-
-Found with an LLM-assisted code review tool and verified by inspection on
-v7.4-rc4 (b6a9fa34ce4). Build-tested only; no runtime reproducer was
-constructed for the narrow disconnect race window.
-
-Fixes: bb23c0ab8246 ("Bluetooth: Add support for deferring RFCOMM connection setup")
-Fixes: 46f8ffd0a1f1 ("Bluetooth: RFCOMM: fix NULL dereference of dlc->session in RFCOMM_CONNINFO")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qican Ma <goonsomeway@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: d62ba981a9de ("usbip: vudc: Add vudc_tx")
+Cc: stable <stable@kernel.org>
+Cc: Valentina Manea <valentina.manea.m@gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Hongren Zheng <i@zenithal.me>
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-3-b9751ddb9c7c@linuxfoundation.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/bluetooth/rfcomm.h |    2 ++
- net/bluetooth/rfcomm/core.c    |   23 +++++++++++++++++++++++
- net/bluetooth/rfcomm/sock.c    |   24 ++++++++++++------------
- 3 files changed, 37 insertions(+), 12 deletions(-)
+ drivers/usb/usbip/vudc_tx.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/include/net/bluetooth/rfcomm.h
-+++ b/include/net/bluetooth/rfcomm.h
-@@ -293,6 +293,8 @@ struct rfcomm_conninfo {
- 	__u8  dev_class[3];
- };
+--- a/drivers/usb/usbip/vudc_tx.c
++++ b/drivers/usb/usbip/vudc_tx.c
+@@ -59,13 +59,13 @@ static int v_send_ret_unlink(struct vudc
  
-+int rfcomm_dlc_get_conninfo(struct rfcomm_dlc *d, struct rfcomm_conninfo *ci);
-+
- #define RFCOMM_LM	0x03
- #define RFCOMM_LM_MASTER	0x0001
- #define RFCOMM_LM_AUTH		0x0002
---- a/net/bluetooth/rfcomm/core.c
-+++ b/net/bluetooth/rfcomm/core.c
-@@ -1430,6 +1430,29 @@ void rfcomm_dlc_accept(struct rfcomm_dlc
- 	rfcomm_unlock();
+ 	ret = kernel_sendmsg(udc->ud.tcp_socket, &msg, iov,
+ 			     1, txsize);
++	kfree(unlink);
+ 	if (ret != txsize) {
+ 		usbip_event_add(&udc->ud, VUDC_EVENT_ERROR_TCP);
+ 		if (ret >= 0)
+ 			return -EPIPE;
+ 		return ret;
+ 	}
+-	kfree(unlink);
+ 
+ 	return txsize;
  }
- 
-+int rfcomm_dlc_get_conninfo(struct rfcomm_dlc *d, struct rfcomm_conninfo *ci)
-+{
-+	struct l2cap_conn *conn;
-+	struct sock *l2cap_sk;
-+	int err = 0;
-+
-+	rfcomm_lock();
-+
-+	if (!d->session) {
-+		err = -ENOTCONN;
-+	} else {
-+		l2cap_sk = d->session->sock->sk;
-+		conn = l2cap_pi(l2cap_sk)->chan->conn;
-+
-+		memset(ci, 0, sizeof(*ci));
-+		ci->hci_handle = conn->hcon->handle;
-+		memcpy(ci->dev_class, conn->hcon->dev_class, 3);
-+	}
-+
-+	rfcomm_unlock();
-+	return err;
-+}
-+
- static void rfcomm_check_accept(struct rfcomm_dlc *d)
- {
- 	if (rfcomm_check_security(d)) {
---- a/net/bluetooth/rfcomm/sock.c
-+++ b/net/bluetooth/rfcomm/sock.c
-@@ -744,9 +744,8 @@ static int rfcomm_sock_setsockopt(struct
- static int rfcomm_sock_getsockopt_old(struct socket *sock, int optname, char __user *optval, int __user *optlen)
- {
- 	struct sock *sk = sock->sk;
--	struct sock *l2cap_sk;
--	struct l2cap_conn *conn;
- 	struct rfcomm_conninfo cinfo;
-+	struct rfcomm_dlc *d;
- 	int err = 0;
- 	size_t len;
- 	u32 opt;
-@@ -789,20 +788,21 @@ static int rfcomm_sock_getsockopt_old(st
- 		break;
- 
- 	case RFCOMM_CONNINFO:
--		if ((sk->sk_state != BT_CONNECTED &&
--		     !(sk->sk_state == BT_CONNECT2 &&
--		       rfcomm_pi(sk)->dlc->defer_setup)) ||
--		    !rfcomm_pi(sk)->dlc->session) {
-+		if (sk->sk_state != BT_CONNECTED &&
-+		    !(sk->sk_state == BT_CONNECT2 &&
-+		      rfcomm_pi(sk)->dlc->defer_setup)) {
- 			err = -ENOTCONN;
- 			break;
- 		}
- 
--		l2cap_sk = rfcomm_pi(sk)->dlc->session->sock->sk;
--		conn = l2cap_pi(l2cap_sk)->chan->conn;
--
--		memset(&cinfo, 0, sizeof(cinfo));
--		cinfo.hci_handle = conn->hcon->handle;
--		memcpy(cinfo.dev_class, conn->hcon->dev_class, 3);
-+		d = rfcomm_pi(sk)->dlc;
-+		rfcomm_dlc_hold(d);
-+		release_sock(sk);
-+		err = rfcomm_dlc_get_conninfo(d, &cinfo);
-+		rfcomm_dlc_put(d);
-+		lock_sock(sk);
-+		if (err)
-+			break;
- 
- 		len = min(len, sizeof(cinfo));
- 		if (copy_to_user(optval, (char *) &cinfo, len))
 
 
