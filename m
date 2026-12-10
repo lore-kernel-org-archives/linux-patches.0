@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912159;
-	b=ncP+Jn7TJVH3SYqy4rmYnC7N5PsEEjUW6jY1GdpUBqnn0is09XjPt1o3Dp6QN7J9bTFS
-	 4+7Zyc5BAG7CvbJp+UiQPqV7JreMeeV9IYZHv1I6tTR6ZhrUPMICOxTCn4Cq0sSIFrApD
-	 HfsIa01tqeE4WSrBVbr/E6D8NQP6CtMOQ5ShfEgoYZYnCBD3rCTMZ3YOk7tQD0U/nNNYp
-	 dIy+jn4fJzKvG3OlztgrSR3dTPSixPnqWk1kye0riOjo/5/dtTlwUw6jMdXh5NcJWjBM9
-	 70vw0NbbwRYLWUxqR8Nd5TCh/Dto6j2tfEqMNRWnuBHFdW+RH11kDp0Rv6eqz5kG8fg==
+	t=1796912161;
+	b=wmdmj+utGxK3WwebCnj5oQakt2NjdC2JEdta+NcDCdm0teSbiwL0MWCdXldhKNjY6YEw
+	 0XOvWPoz3HFxFPoDX+BsIvhzpHQGCTR/l8IzGplA+k6U8f+eIBvmXoC0BhyuCQROKhLkv
+	 H6SwTk2dzgi3ngftHOWcE3+UyDflUWwh7QmdByuuhdonnXQQHHUI3YxepsjS+S7hlT5q0
+	 Wth5c0+Y2h8JbMndFpLZmaIciz7QS72EzUJDny54bBVfjHAUwbO0DdDapFiNCLdAt2KQm
+	 lSecs+YCYxeU3K38ZtaQpRjDNpayYiKGhWCS5mdmh6LA15fec/YslJjTMbVdCUD4zEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912161;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=43B1KXYp2zoEVMxeFyMWjV2yrWxBlHQIEM7yphUyZr0=;
-	b=dxxUpK3ueKDbnAxq4Z8W7D0eWVFvdyhHDcLGQ4vXAFjKo5buizYlUUucBpVPYKeq3V5E
-	 aJviu+SWkcfaCcJItGSS75VIkwtvj9goBrITRkQSNhrK5VuKIc1+ZK49Haj5J7b/MxDsL
-	 ymQi6SxU8ICCzS6Doyjkw1xWesE5yRwYofQlx0EuZWOBG9NQAWe+DZaz58lGskXdU2MaP
-	 HevVEpmSsLVUN/qPk/tswinjNsVry6CyFkxVfC6ck/a28+uPTABVdHyzxWxBnHIt3M5WW
-	 Szeq4I7+uDMBVXZVPG0HWVQUYp4oYtGaikRY61EOK+KdWP3sm037cIrjpSNFcbtF8Iw==
+	bh=X/BBZzKBHCFs2Y5HGBUnKvArEb5QSBFtOigbigVvIwA=;
+	b=nN2Vwxx3q65fEa3qhOLxAxjfe9V9u/WN/4FJkJYXmmCXbWXKG432SSMBXYorl2yQSc1Y
+	 mEeq56yk/1s7nncmmoZnCJf1EIqmu9AvxA/ikqPIQwaEhmzWqXfQq+ZyKoG/4fg9si0O0
+	 v/YgAbSl0mzeW3Naxviw9lT0Ozo/PZ818zU7zbFcDOW80oRWKFro+F35YmU649uS4oGaJ
+	 XgxpSDJg7WGJuq8U0sMmRf7HA27QvJdGtMBRx9WtWP4yAibLSYtH5DiQN81MofDCScATk
+	 P8S34urhKrvhp0YO17zjVb87pAXhEOeXXnOB2xjGoCgEU5AAznuCxsk62Fs9V0Y4mJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nSpV++Uj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUIF4aJk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4748F606A331;
-	Thu, 10 Dec 2026 14:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C638B606A325;
+	Thu, 10 Dec 2026 14:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nSpV++Uj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6757D1F0092B;
-	Thu, 10 Dec 2026 14:15:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUIF4aJk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252E41F0092B;
+	Thu, 10 Dec 2026 14:16:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912158;
-	bh=43B1KXYp2zoEVMxeFyMWjV2yrWxBlHQIEM7yphUyZr0=;
+	s=korg; t=1796912161;
+	bh=X/BBZzKBHCFs2Y5HGBUnKvArEb5QSBFtOigbigVvIwA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nSpV++Uj4ELYWW5hS9RuCsDJlJWU0ojzx7hb/TTEAfA4ZkkAgc+qee18y/r9qrL0o
-	 6rUg4z16xSib37Harju5NIwql2nedIxhMgU+zfTpw0VddTMUoFHt7vRT9wyyX+dkV+
-	 yDz83lEQ/3wae9IM5w6VyyoH8QKKq2w51Fa+N1Ug=
+	b=YUIF4aJkCbb6dmH4nDq8xt9tS9fwZfhpV7fyqVvgAkNGsdH5hzdPtue+pWpS7xIGo
+	 x0TDaFuQAKKsGmbw4u9FF6JpeZDZYr1b9PF+Iqn6Ou2RGLWjE1+XYk7xbA31cDKuVt
+	 WnjLpyFIpYCj40Fd3zpgEnmw2DG1AEKY1U+9jfzY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Wenbo Sun <sunwenbo@cmss.chinamobile.com>,
+	Simon Horman <horms@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 214/588] ipvlan: Protect ipvl_port.ipvlans with mutex.
-Date: Thu, 10 Dec 2026 14:34:46 +0100
-Message-ID: <20261210134037.617376043@linuxfoundation.org>
+Subject: [PATCH 6.18 215/588] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
+Date: Thu, 10 Dec 2026 14:34:47 +0100
+Message-ID: <20261210134037.641358531@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,263 +70,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
 
-[ Upstream commit 35add1093e2fe62b755ef69b211d15b58ab915ab ]
+[ Upstream commit 2dc773eeace2600d16e788d788e9e3b5e5b39cef ]
 
-struct ipvl_port is shared between a lower device and its upper
-ipvlan devices.
+In ipvlan_link_new(), port->flags is updated before calling
+ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
+when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
+calls unregister_netdevice(dev) via unlink_netdev.
 
-All upper devices are linked to ipvl_port.ipvlans.
+While unregister_netdevice(dev) destroys the port when creating the
+first ipvlan device on a lower interface, struct ipvl_port is shared
+across all ipvlan interfaces on the same lower device (tracked via
+port->count). If another ipvlan interface already exists,
+unregister_netdevice(dev) only drops the extra reference and leaves the
+shared port alive with the updated port->flags, unintentionally altering
+the flags of existing ipvlan interfaces.
 
-Once RTNL is removed, the list can be modified concurrently from
-different netns due to device removal.
+Defer updating port->flags until after ipvlan_set_port_mode() succeeds
+so that a failure inside ipvlan_link_new() does not modify port->flags,
+matching ipvlan_nl_changelink(). Note that failures occurring in
+rtnl_newlink_create() after ops->newlink() returns 0 (such as
+do_set_master()) roll back via ops->dellink() (which shares the normal
+RTM_DELLINK path and does not revert shared port->mode or port->flags)
+and are outside the scope of ipvlan_link_new().
 
-Let's protect it with a per-port mutex.
+This issue was identified with the assistance of an LLM-based code
+review tool, confirmed in a User-Mode Linux (UML) environment by
+creating a second ipvlan interface that fails in ipvlan_set_port_mode(),
+and verified in UML that the existing interface's port flags remain
+unchanged upon failure inside ipvlan_link_new().
 
-NETDEV_PRECHANGEUPPER and NETDEV_CHANGEUPPER are explicitly
-skipped to avoid deadlock for netdev_upper_dev_unlink() called
-from NETDEV_UNREGISTER.
-
-Note that __ipvtap_dellink_ptr is added for CONFIG_IPVLAN=y
-but CONFIG_TAP=m and CONFIG_IPVTAP=m.
-
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20260703001009.1572444-14-kuniyu@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Stable-dep-of: 2dc773eeace2 ("ipvlan: update port flags only after ipvlan_set_port_mode() succeeds")
+Fixes: a190d04db937 ("ipvlan: introduce 'private' attribute for all existing modes.")
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Signed-off-by: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20261120032438.18789-1-sunwenbo@cmss.chinamobile.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ipvlan/ipvlan.h      |  8 +++++-
- drivers/net/ipvlan/ipvlan_main.c | 49 ++++++++++++++++++++++++++++----
- drivers/net/ipvlan/ipvtap.c      | 23 ++++++++++++---
- 3 files changed, 70 insertions(+), 10 deletions(-)
+ drivers/net/ipvlan/ipvlan_main.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ipvlan/ipvlan.h b/drivers/net/ipvlan/ipvlan.h
-index 78f9107fa752c..9d3835c14e5e4 100644
---- a/drivers/net/ipvlan/ipvlan.h
-+++ b/drivers/net/ipvlan/ipvlan.h
-@@ -91,6 +91,7 @@ struct ipvl_port {
- 	struct hlist_head	hlhead[IPVLAN_HASH_SIZE];
- 	spinlock_t		addrs_lock; /* guards hash-table and addrs */
- 	struct list_head	ipvlans;
-+	struct mutex		pnodes_lock;
- 	u16			mode;
- 	u16			flags;
- 	u16			dev_id_start;
-@@ -168,7 +169,7 @@ void ipvlan_count_rx(const struct ipvl_dev *ipvlan,
- 		     unsigned int len, bool success, bool mcast);
- int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
- 		    struct netlink_ext_ack *extack);
--void ipvlan_link_delete(struct net_device *dev, struct list_head *head);
-+void __ipvlan_link_delete(struct net_device *dev, struct list_head *head);
- void ipvlan_link_setup(struct net_device *dev);
- int ipvlan_link_register(struct rtnl_link_ops *ops);
- #ifdef CONFIG_IPVLAN_L3S
-@@ -207,4 +208,9 @@ static inline bool netif_is_ipvlan_port(const struct net_device *dev)
- 	return rcu_access_pointer(dev->rx_handler) == ipvlan_handle_frame;
- }
- 
-+#if IS_ENABLED(CONFIG_IPVTAP)
-+extern void (*__ipvtap_dellink_ptr)(struct net_device *dev,
-+				    struct list_head *head);
-+#endif
-+
- #endif /* __IPVLAN_H */
 diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index 831d369f93add..ac1387a071e94 100644
+index ac1387a071e94..0763f0dda9699 100644
 --- a/drivers/net/ipvlan/ipvlan_main.c
 +++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -7,6 +7,12 @@
+@@ -663,12 +663,6 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
+ 	if (err)
+ 		goto remove_ida;
  
- #include "ipvlan.h"
+-	/* Flags are per port and latest update overrides. User has
+-	 * to be consistent in setting it just like the mode attribute.
+-	 */
+-	if (data && data[IFLA_IPVLAN_FLAGS])
+-		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
+-
+ 	if (data && data[IFLA_IPVLAN_MODE])
+ 		mode = nla_get_u16(data[IFLA_IPVLAN_MODE]);
  
-+#if IS_ENABLED(CONFIG_IPVTAP)
-+void (*__ipvtap_dellink_ptr)(struct net_device *dev,
-+			     struct list_head *head);
-+EXPORT_SYMBOL(__ipvtap_dellink_ptr);
-+#endif
-+
- static int ipvlan_set_port_mode(struct ipvl_port *port, u16 nval,
- 				struct netlink_ext_ack *extack)
- {
-@@ -16,6 +22,8 @@ static int ipvlan_set_port_mode(struct ipvl_port *port, u16 nval,
- 
- 	ASSERT_RTNL();
- 	if (port->mode != nval) {
-+		mutex_lock(&port->pnodes_lock);
-+
- 		list_for_each_entry(ipvlan, &port->ipvlans, pnode) {
- 			flags = ipvlan->dev->flags;
- 			if (nval == IPVLAN_MODE_L3 || nval == IPVLAN_MODE_L3S) {
-@@ -40,6 +48,8 @@ static int ipvlan_set_port_mode(struct ipvl_port *port, u16 nval,
- 			ipvlan_l3s_unregister(port);
- 		}
- 		port->mode = nval;
-+
-+		mutex_unlock(&port->pnodes_lock);
- 	}
- 	return 0;
- 
-@@ -56,6 +66,8 @@ static int ipvlan_set_port_mode(struct ipvl_port *port, u16 nval,
- 					 NULL);
- 	}
- 
-+	mutex_unlock(&port->pnodes_lock);
-+
- 	return err;
- }
- 
-@@ -76,6 +88,7 @@ static int ipvlan_port_create(struct net_device *dev)
- 		INIT_HLIST_HEAD(&port->hlhead[idx]);
- 
- 	spin_lock_init(&port->addrs_lock);
-+	mutex_init(&port->pnodes_lock);
- 	skb_queue_head_init(&port->backlog);
- 	INIT_WORK(&port->wq, ipvlan_process_multicast);
- 	ida_init(&port->ida);
-@@ -663,7 +676,10 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
+@@ -676,6 +670,12 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
  	if (err)
  		goto unlink_netdev;
  
-+	mutex_lock(&port->pnodes_lock);
++	/* Flags are per port and latest update overrides. User has
++	 * to be consistent in setting it just like the mode attribute.
++	 */
++	if (data && data[IFLA_IPVLAN_FLAGS])
++		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
++
+ 	mutex_lock(&port->pnodes_lock);
  	list_add_tail_rcu(&ipvlan->pnode, &port->ipvlans);
-+	mutex_unlock(&port->pnodes_lock);
-+
- 	netif_stacked_transfer_operstate(phy_dev, dev);
- 	return 0;
- 
-@@ -677,7 +693,7 @@ int ipvlan_link_new(struct net_device *dev, struct rtnl_newlink_params *params,
- }
- EXPORT_SYMBOL_GPL(ipvlan_link_new);
- 
--void ipvlan_link_delete(struct net_device *dev, struct list_head *head)
-+void __ipvlan_link_delete(struct net_device *dev, struct list_head *head)
- {
- 	struct ipvl_dev *ipvlan = netdev_priv(dev);
- 	struct ipvl_addr *addr, *next;
-@@ -695,7 +711,16 @@ void ipvlan_link_delete(struct net_device *dev, struct list_head *head)
- 	unregister_netdevice_queue(dev, head);
- 	netdev_upper_dev_unlink(ipvlan->phy_dev, dev);
- }
--EXPORT_SYMBOL_GPL(ipvlan_link_delete);
-+EXPORT_SYMBOL(__ipvlan_link_delete);
-+
-+static void ipvlan_link_delete(struct net_device *dev, struct list_head *head)
-+{
-+	struct ipvl_dev *ipvlan = netdev_priv(dev);
-+
-+	mutex_lock(&ipvlan->port->pnodes_lock);
-+	__ipvlan_link_delete(dev, head);
-+	mutex_unlock(&ipvlan->port->pnodes_lock);
-+}
- 
- void ipvlan_link_setup(struct net_device *dev)
- {
-@@ -757,10 +782,16 @@ static int ipvlan_device_event(struct notifier_block *unused,
- 	struct ipvl_port *port;
- 	LIST_HEAD(lst_kill);
- 
-+	if (event == NETDEV_PRECHANGEUPPER ||
-+	    event == NETDEV_CHANGEUPPER)
-+		return ret;
-+
- 	port = ipvlan_port_get(dev);
- 	if (!port)
- 		return ret;
- 
-+	mutex_lock(&port->pnodes_lock);
-+
- 	switch (event) {
- 	case NETDEV_UP:
- 	case NETDEV_DOWN:
-@@ -787,9 +818,15 @@ static int ipvlan_device_event(struct notifier_block *unused,
- 		if (dev->reg_state != NETREG_UNREGISTERING)
- 			break;
- 
--		list_for_each_entry_safe(ipvlan, next, &port->ipvlans, pnode)
--			ipvlan->dev->rtnl_link_ops->dellink(ipvlan->dev,
--							    &lst_kill);
-+		list_for_each_entry_safe(ipvlan, next, &port->ipvlans, pnode) {
-+#if IS_ENABLED(CONFIG_IPVTAP)
-+			if (ipvlan->dev->rtnl_link_ops != &ipvlan_link_ops)
-+				__ipvtap_dellink_ptr(ipvlan->dev, &lst_kill);
-+			else
-+#endif
-+				__ipvlan_link_delete(ipvlan->dev, &lst_kill);
-+		}
-+
- 		unregister_netdevice_many(&lst_kill);
- 		break;
- 
-@@ -839,6 +876,8 @@ static int ipvlan_device_event(struct notifier_block *unused,
- 			call_netdevice_notifiers(event, ipvlan->dev);
- 	}
- 
-+	mutex_unlock(&port->pnodes_lock);
-+
- 	ipvlan_port_put(port);
- 
- 	return ret;
-diff --git a/drivers/net/ipvlan/ipvtap.c b/drivers/net/ipvlan/ipvtap.c
-index 2d6bbddd1edd5..99eaa29057b41 100644
---- a/drivers/net/ipvlan/ipvtap.c
-+++ b/drivers/net/ipvlan/ipvtap.c
-@@ -109,14 +109,24 @@ static int ipvtap_newlink(struct net_device *dev,
- 	return err;
- }
- 
-+static void __ipvtap_dellink(struct net_device *dev, struct list_head *head)
-+{
-+	struct ipvtap_dev *vlantap = netdev_priv(dev);
-+
-+	netdev_rx_handler_unregister(dev);
-+	tap_del_queues(&vlantap->tap);
-+	__ipvlan_link_delete(dev, head);
-+}
-+
- static void ipvtap_dellink(struct net_device *dev,
- 			   struct list_head *head)
- {
--	struct ipvtap_dev *vlan = netdev_priv(dev);
-+	struct ipvtap_dev *vlantap = netdev_priv(dev);
-+	struct ipvl_port *port = vlantap->vlan.port;
- 
--	netdev_rx_handler_unregister(dev);
--	tap_del_queues(&vlan->tap);
--	ipvlan_link_delete(dev, head);
-+	mutex_lock(&port->pnodes_lock);
-+	__ipvtap_dellink(dev, head);
-+	mutex_unlock(&port->pnodes_lock);
- }
- 
- static void ipvtap_setup(struct net_device *dev)
-@@ -198,6 +208,8 @@ static int __init ipvtap_init(void)
- {
- 	int err;
- 
-+	__ipvtap_dellink_ptr = __ipvtap_dellink;
-+
- 	err = tap_create_cdev(&ipvtap_cdev, &ipvtap_major, "ipvtap",
- 			      THIS_MODULE);
- 	if (err)
-@@ -224,6 +236,8 @@ static int __init ipvtap_init(void)
- out2:
- 	tap_destroy_cdev(ipvtap_major, &ipvtap_cdev);
- out1:
-+	__ipvtap_dellink_ptr = NULL;
-+
- 	return err;
- }
- module_init(ipvtap_init);
-@@ -234,6 +248,7 @@ static void __exit ipvtap_exit(void)
- 	unregister_netdevice_notifier(&ipvtap_notifier_block);
- 	class_unregister(&ipvtap_class);
- 	tap_destroy_cdev(ipvtap_major, &ipvtap_cdev);
-+	__ipvtap_dellink_ptr = NULL;
- }
- module_exit(ipvtap_exit);
- MODULE_ALIAS_RTNL_LINK("ipvtap");
+ 	mutex_unlock(&port->pnodes_lock);
 -- 
 2.53.0
 
