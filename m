@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915407;
-	b=T5Lh6aAYpYu2ZQiBJJFSsojlemwb2zIVAyPhToa0OReBanmYenf0Zn/5A7PT7g2kqsv6
-	 mLxfKz0EiGUQJDCTt7TvVf/C7xZjJRW7YJbkf1Jbd7fNObA9eawHDk1xlcE14aD41SRp6
-	 E3crPy2rm3Tjnb3Mro9ZavvEgamrh8+H5nyT3Q84bvOYaIXa8t1VuLjkq6U4kfyjKon8t
-	 Z3kaCNlvSH439/A53KTBnmj5+oTar2TDKijBl0styEQMCwmhBYUTCG/8tTeDJG5bcKccL
-	 FPbQGRzvJeJNadAz068NNQ8XRX5x0W/UdyaHonBpfCjOw7jmtohAP2B0bG5vIEXgejg==
+	t=1796915411;
+	b=A+Hljgw7jpStAKOSgB79FRbAO3OiJm0u0DWm1hXcEjPBQq+Ln10mKZHv/TIGZx3QgPfd
+	 fGTDvhKiGjEoN1onKj3i+VSSLJbf4yURUrRX79CNo1S+4EiCVgTaAjIInVn2yUtio0poZ
+	 4TeHF4YVHHPsln1TwCM3GG/cjJIrMbud9XPGpQPOov8sym5GcqsSAbnel4ViSA1O/ueHv
+	 Ah2QWOCSasu9hbPoaJ06tWZEXLjd0X4M1syl8ZhpjThiYpQRgYtvlGEprdLtIEJKTSAMI
+	 HZHypfy2ZPGK5CchsBgVL8YOnr9MpOmoYJi2BTGMUMMxKu7Cx1qW8iha+4+M1fZ912A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aIFzTPetw6Pf8t1BWyBXc8iq8HxcgP1us+3DJD+XZA8=;
-	b=Lv3VVHPVSdeDN1oNwWVUaklhIY+IKdU55hJG+kGUYMQIwAmU7YXS6U2kvnNisBeHkKzO
-	 tGEnthhAz+tkwBhHTPW/PCzNz6f6CJqEoyGpxCg2tfVn/IOIIC2YYuvCzmKi89k7OEPaT
-	 Ug96wonbZxZeAdtoGGiHrRlEUwBrzWkytLhRD0i//l9kN3J7Z00nHEvgAV7PtT+2PoRgY
-	 QUwCD/WkHlbnDCUT78eU4RprpABdMi+YK7BM4hX1RlS0mtQ54C6GYAnagoBfq1E+VJK1K
-	 t/NxduMVPARJUpwT0ryieM80Qevg9s4Iw3p6fXShZocRXOLUDGxb5K3p04seskl2tMQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XNlOL0BzG29vghn8WIgTvvfnmLveHQtFmpmxKlqSGhE=;
+	b=nr+duWD4ah79Swicu8qj+nkhT+qsbAg5wNkWrcijl7rA7jHt5gyMvcQ/7qIfZoHjalNj
+	 CnnClVR4FBzC+m+v3Sb9EE9zcGPozhJmQB+cwQsBWpYSIDjMWjS5PZkmvGh1FM1Plk65i
+	 iN4KFlRr8Xp0PqvWcvAtRVAQ+2lnN+guicYwkISLCJbzA3mK4bVGRfW07WPxUX+vLASgP
+	 OQDRfiYd3nkSdbMNmTOct8HX6g7MF7jldQw4oR+6StuS9b+7SK2SbcDrFKg3ZquGcaPKS
+	 YiLdHjS/G3aXeIVgDuwQ+dwuZKrQ1R8c6FcTHKtUgTPcDoJxwferuHPH1MsQIFICNSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PguOLnEO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4qRSVxc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3239B606A331;
-	Thu, 10 Dec 2026 15:10:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC076606A327;
+	Thu, 10 Dec 2026 15:10:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PguOLnEO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9581F00A06;
-	Thu, 10 Dec 2026 15:10:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4qRSVxc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09A571F00936;
+	Thu, 10 Dec 2026 15:10:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915406;
-	bh=aIFzTPetw6Pf8t1BWyBXc8iq8HxcgP1us+3DJD+XZA8=;
+	s=korg; t=1796915410;
+	bh=XNlOL0BzG29vghn8WIgTvvfnmLveHQtFmpmxKlqSGhE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PguOLnEO27EtyLfh6K7BkZMxN90TgICEBtud/PGDCGkzIggVQnxVDwko8Fn90N5xl
-	 5PQrnqZpCW+uzhIg7pYad5fSj0tz8qUNiGOnruJShXk+gPIN3+WgVgeqgA89/PCX9L
-	 xoUWhTzKhS/EFuj0rSDhCCMXhkLELMsbi8oSVpqQ=
+	b=B4qRSVxcYV9H/GyWoBOwh1a2mCdJPmeZX88TxR+u13Df74Rzt/3AfkxFVGTwdCAcE
+	 GuDj38xJT0tJ4Av2tZkFq1YhwZRYGUG5jV5y3/DSzJoo1j1f9TRahvYrLinegZUK4+
+	 J+Yosr+GlTQeoiMa/pdQGRFLic6mxdpN+0YlbizM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Sudeep Holla <sudeep.holla@arm.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Thadeu Lima de Souza Cascardo <cascardo@igalia.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 012/502] cpufreq: Consolidate some code in cpufreq_online()
-Date: Thu, 10 Dec 2026 14:32:40 +0100
-Message-ID: <20261210134023.444022185@linuxfoundation.org>
+Subject: [PATCH 6.6 003/502] drm/amdgpu: clear the entire mapping when partially unmapping
+Date: Thu, 10 Dec 2026 14:32:31 +0100
+Message-ID: <20261210134023.197563948@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -64,74 +63,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 
-[ Upstream commit 387b51709db546033cf9a940860b6614a5cda5b6 ]
+commit 8b899b15cb3f210f476e044760f0208f3182f9a5 upstream.
 
-Notice that the policy->cpu update in cpufreq_policy_alloc() can be
-moved to cpufreq_online() and then it can be carried out under the
-policy rwsem, along with the clearing of policy->governor (unnecessary
-in the "new policy" code branch, but also not harmful).  If this is
-done, the bottom parts of the "if (policy)" branches become identical
-and they can be collapsed and moved below the conditional.
+When we partially clear a BO mapping, we only add the partially unmapped
+region to the freed list. That will update the page table to clear that
+mapping and leave the other endpoints mapped.
 
-Modify the code accordingly which makes it somewhat easier to follow.
+However, we move the endpoints to the invalids list. When later closing
+that BO, it will simply free the mapping and not clear the GPU page
+tables.
 
-No intentional functional impact.
+Drop the optimization and clear the entire mapping from the page tables.
+As the endpoints are already in the invalids list, when that BO mapping
+needs to be accessed, the page tables will be updated.
 
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
-Acked-by: Sudeep Holla <sudeep.holla@arm.com>
-Tested-by: Sudeep Holla <sudeep.holla@arm.com>
-Link: https://patch.msgid.link/13741234.uLZWGnKmhe@rjwysocki.net
-Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
+Though that may clear, then write page table entries and even lead to
+new page table allocations in certain situations, those would already
+happen in the clear path.
+
+When measuring a given workload, it was noticed an extra allocation in
+less than 10% of the cases, but no noticeable extra latency. In any
+case, correctness is more important and this fixes the scenario
+described.
+
+Fixes: 387f49e54672 ("drm/amdgpu: fix clear_all and replace handling in the VM (v2)")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 3940c19c6371c54a2a503431a4ad736c75cc56ac)
+Cc: stable@vger.kernel.org
+Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index 7c9e7d6556d38..6450bca6e3b74 100644
---- a/drivers/cpufreq/cpufreq.c
-+++ b/drivers/cpufreq/cpufreq.c
-@@ -1323,7 +1323,6 @@ static struct cpufreq_policy *cpufreq_policy_alloc(unsigned int cpu)
- 	init_waitqueue_head(&policy->transition_wait);
- 	INIT_WORK(&policy->update, handle_update);
- 
--	policy->cpu = cpu;
- 	return policy;
- 
- err_min_qos_notifier:
-@@ -1411,17 +1410,18 @@ static int cpufreq_online(unsigned int cpu)
- 
- 		/* This is the only online CPU for the policy.  Start over. */
- 		new_policy = false;
--		down_write(&policy->rwsem);
--		policy->cpu = cpu;
--		policy->governor = NULL;
- 	} else {
- 		new_policy = true;
- 		policy = cpufreq_policy_alloc(cpu);
- 		if (!policy)
- 			return -ENOMEM;
--		down_write(&policy->rwsem);
- 	}
- 
-+	down_write(&policy->rwsem);
-+
-+	policy->cpu = cpu;
-+	policy->governor = NULL;
-+
- 	if (!new_policy && cpufreq_driver->online) {
- 		/* Recover policy->cpus using related_cpus */
- 		cpumask_copy(policy->cpus, policy->related_cpus);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index e58f759814e2c..e82daea501764 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -1780,12 +1780,6 @@ int amdgpu_vm_bo_clear_mappings(struct amdgpu_device *adev,
+ 	list_for_each_entry_safe(tmp, next, &removed, list) {
+ 		amdgpu_vm_it_remove(tmp, &vm->va);
+ 		list_del(&tmp->list);
+-
+-		if (tmp->start < saddr)
+-		    tmp->start = saddr;
+-		if (tmp->last > eaddr)
+-		    tmp->last = eaddr;
+-
+ 		tmp->bo_va = NULL;
+ 		list_add(&tmp->list, &vm->freed);
+ 		trace_amdgpu_vm_bo_unmap(NULL, tmp);
 -- 
 2.53.0
 
