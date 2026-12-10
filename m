@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914023;
-	b=ldViYJ83NkI59E8OZ8+ao5bItATca5XLFWNuq5JOwQ2gbVxzQ3SSDWdYyuON8jZ8Yli7
-	 bYcWmMfJNwP6SE+XJ5w41Zpc8bMzb9eBK9D6Q2leN1GFMc32poN+iTCBwWuoGFJSGEZ81
-	 52nGL6/TEz0epZpma4sOTK2LIVEbvNxnGdSwXXUIaXwLuI0vL1RrOigW2cwPkmAd2A3oz
-	 vZJaAqEmOhWZK2sB1/ugFJ/n/t3MLmNwM7f3wl1Od7DLdkragqVuEUJ8J4zcq2Li7GRFP
-	 /JnHiS8/1OBOgTvU+k1kF+pwHmHzM+yqfdp77x5TVSQVoAAN0hHFY5YHDnHnXWsgd2g==
+	t=1796914027;
+	b=WnSDDuZPNdJXsK4CHVJuF6gKJetnQCPlPysoxJIlEuvxlw1wz0TJehx1gdQl2t8ZNg4k
+	 Li6Ieey7MCN+cxXZzQTI+CMlsGXDt+bD+rb9DlJ99uMkgz2XC88/+UHkuhZJ+nxxvFAQm
+	 HcFan3mjAlenJRPwJ/JnsDG+P8B7wGwVf+dui/gRFkjGrTqQ5zEIoJzxMtSB0YJ2tVDjV
+	 n9Kypuj9wOwA19hOgtWqnJOwcVGJzvSJZxFtmngWX6qZbxB+6mcAqStu7dM2e2Hw1/AO4
+	 tciB7zIVIglBqHoiylguvxzKSnBXGjqxoyIdrmz8WHCl3Nbn0CO/loHWYl5oTzq4yIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914027;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PjrPNrTqvCP2jIScLLDdAIm0I/ypUtAV9JSBALkBw10=;
-	b=Ye2UmB1SDKP5rquJvyJbo+5TUHixhUGzMFSmZ9u3jvj/0Ew8F5LApRDwvtnmIDd8cQ4O
-	 RkhcK2tx9ASK3nHEZHVvLus4qNw5X5/qtu4HM7sIxewYWTcGfX1PeHFRk8DYllD0GOpG3
-	 9QezC2xBXCvrryi+Thc/GKBo4B0I7oKQiWZ9/ZZY1Z9qywx45PKDnxAHm0MZe0DDdoYoY
-	 4wWCM2uRJvBXdtZzcocYNsztiE+LJGtdiSUeTuWfyadQaaD1rYb1wfBgn+EfvAqzkHEqp
-	 H24YtQfwlfPQXhk9dwzMUK9cI46r/3SXMs7z+BBhfWtfiJ+AUol/UbBeN/U/T/avJTw==
+	bh=rm1yoqH4JuH0z+9hKN5/F5568rGZOKdZ/EGpJx0Jrdo=;
+	b=mUNetB8LHm2v0mEV6dLgmreLPqjoleDnkJkjTxGyH7uvGIlla2k4WabXpomlxyS4fSi+
+	 h3mjTgPI7AMVgKep9nJ/wQAg9cyHAQFg5b9Hc8AWBa9XZ/QYNQSddsWEf4N/Xq8Vh/yhN
+	 jV344Qka5nRwswP6NJ2d+MkkWXR+lMkdgfln+oaBfHrGNBWDoSiZUOj0ey0P73KxojPVY
+	 njm65qoamia2YqOGeWGLEBjB7L6KBK7eoplNHIk0vzPRzaCB2c822VYCGq77C7q/WhNvX
+	 mbW7Dmg8EbBhbj/Ko63A0pxk5vCyeK6OZGZmaUw8PJdm9udt8/NcrmINQX7zpiOTdHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oa3RlxYz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jJKPMYO4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE328606A685;
-	Thu, 10 Dec 2026 14:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2002606A31A;
+	Thu, 10 Dec 2026 14:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oa3RlxYz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 496DE1F00A04;
-	Thu, 10 Dec 2026 14:47:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jJKPMYO4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2B071F0092B;
+	Thu, 10 Dec 2026 14:47:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914023;
-	bh=PjrPNrTqvCP2jIScLLDdAIm0I/ypUtAV9JSBALkBw10=;
+	s=korg; t=1796914026;
+	bh=rm1yoqH4JuH0z+9hKN5/F5568rGZOKdZ/EGpJx0Jrdo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oa3RlxYzPSTkHOkMolDMWtw0Kuem0Q51ycnzjnWUFowoyQjfBS76/F9zS4H5Jxdij
-	 mf8ZOeO3EKq91Qrj//JXOGRn7y7yi48O2xFV4PndkKTK25hOl2k+ILh5DvnAtQuUrX
-	 4eDhpwOipyUAk3R/mKQG0r5yIcjfBUhl8mkIYZv4=
+	b=jJKPMYO4Yis+lanAWHYxC8CxqkTQTCj97dwxCF6UE5cCarlH7z0LMQw9gD6ukRX2y
+	 RjimpWq7Di5E8VuCIqI77Eg3SIrRvyvMxDxLxKF4RfB7lzP028mRQyVTJJJqwT14MU
+	 ouz1WCNa2UE/2fAqjoHj9EH1Ty7LbNLUKbLNRrRE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Takashi Iwai <tiwai@suse.de>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 120/592] ALSA: pcm: oss: Refine slave hw_params after setting format
-Date: Thu, 10 Dec 2026 14:33:11 +0100
-Message-ID: <20261210134035.470068458@linuxfoundation.org>
+Subject: [PATCH 6.12 121/592] KEYS: trusted: TEE: Synchronize session lifetime
+Date: Thu, 10 Dec 2026 14:33:12 +0100
+Message-ID: <20261210134035.500607660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,81 +68,232 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit ddea524e437eae0d5581482a90565b4c1e6d4b24 ]
+[ Upstream commit b8d381d5ed7980db0bcdccdb61bb65f10f08f907 ]
 
-Commit 93d7d38fa61d ("ALSA: aloop: add DSD formats") added DSD_U8 to
-the formats of snd-aloop. Before that, its narrowest format had 16 bits.
+The parent TEE device can remove the client device while live instances
+keep trusted.ko loaded.
 
-However, snd_pcm_oss_change_params_locked() sets the slave format with
-_snd_pcm_hw_param_set(), which does not refine the parameters, while
-the access, rate and channels before it are set with refining helpers.
-snd_pcm_oss_period_size() then reads a buffer size maximum that is
-still computed for the narrowest format, now DSD_U8, so the OSS period
-doubles. With the default U8 client format, the doubled period no
-longer fits in the format plugin, and snd_pcm_plugin_alloc() returns
--ENOMEM. As of now, an OSS program that asks snd-aloop for 8 channels
-at 192 kHz gets ENOMEM from SNDCTL_DSP_SPEED and from every later
-ioctl on the same file.
+Guard session context state with a mutex, publish pvt_data.dev before
+registering key_type_trusted and sanitize pvt_data on probe failure and
+removal.
 
-The issue can be reproduced with this program, where card 1 is
-snd-aloop:
+When an active TEE has not been bound, reject seal, unseal and get_random
+with -ENODEV.
 
-    #include <fcntl.h>
-    #include <stdio.h>
-    #include <sys/ioctl.h>
-    #include <sys/soundcard.h>
-
-    int main(void)
-    {
-            int fd = open("/dev/dsp1", O_WRONLY | O_NONBLOCK);
-            int ch = 8, rate = 192000, blk = 0;
-
-            ioctl(fd, SNDCTL_DSP_CHANNELS, &ch);
-            if (ioctl(fd, SNDCTL_DSP_SPEED, &rate) < 0)
-                    perror("SNDCTL_DSP_SPEED");
-            if (ioctl(fd, SNDCTL_DSP_GETBLKSIZE, &blk) < 0)
-                    perror("SNDCTL_DSP_GETBLKSIZE");
-            printf("block size %d\n", blk);
-            return 0;
-    }
-
-Before that commit, it prints "block size 65536". After that commit,
-the result is:
-
-    SNDCTL_DSP_SPEED: Cannot allocate memory
-    SNDCTL_DSP_GETBLKSIZE: Cannot allocate memory
-    block size 0
-
-This patch will set the format with snd_pcm_hw_param_set(), which
-refines the parameters, as is done for the channels just before.
-
-Fixes: 93d7d38fa61d ("ALSA: aloop: add DSD formats")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261125181005.3683575-1-hengyul@cs.unc.edu
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ sashal: kept the (__force int) cast on sformat, since 01edf81ac857 ("ALSA: oss: Drop __force casts") is not in this tree ]
+Cc: stable@vger.kernel.org # v5.15+
+Fixes: 0a95ebc91305 ("KEYS: trusted: Introduce TEE based Trusted Keys")
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+[ sashal: Kept the older probe(struct device *dev) and int remove() signatures, so rng_device comes from to_tee_client_device(dev) and remove ends with return 0 instead of upstream's void form. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/oss/pcm_oss.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ security/keys/trusted-keys/trusted_tee.c | 86 ++++++++++++++++++------
+ 1 file changed, 65 insertions(+), 21 deletions(-)
 
-diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 381df3bda3c90..d5504a860b470 100644
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -919,7 +919,8 @@ static int snd_pcm_oss_change_params_locked(struct snd_pcm_substream *substream)
- 		goto failure;
- 	}
-  format_found:
--	err = _snd_pcm_hw_param_set(sparams, SNDRV_PCM_HW_PARAM_FORMAT, (__force int)sformat, 0);
-+	err = snd_pcm_hw_param_set(substream, sparams,
-+				   SNDRV_PCM_HW_PARAM_FORMAT, (__force int)sformat, 0);
- 	if (err < 0)
- 		goto failure;
+diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+index aa3d477de6db5..fd887ee1d710c 100644
+--- a/security/keys/trusted-keys/trusted_tee.c
++++ b/security/keys/trusted-keys/trusted_tee.c
+@@ -9,6 +9,7 @@
+ #include <linux/err.h>
+ #include <linux/key-type.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+ #include <linux/tee_drv.h>
+@@ -56,6 +57,8 @@ struct trusted_key_tee_private {
+ };
  
+ static struct trusted_key_tee_private pvt_data;
++/* Do not hold this mutex across key type registration or unregistration. */
++static DEFINE_MUTEX(trusted_key_tee_mutex);
+ 
+ /*
+  * Have the TEE seal(encrypt) the symmetric key
+@@ -67,6 +70,12 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+ 	struct tee_param param[4];
+ 	struct tee_shm *reg_shm = NULL;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (!pvt_data.ctx) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
+ 	memset(&inv_arg, 0, sizeof(inv_arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+@@ -74,7 +83,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+ 					      sizeof(p->key) + sizeof(p->blob));
+ 	if (IS_ERR(reg_shm)) {
+ 		dev_err(pvt_data.dev, "shm register failed\n");
+-		return PTR_ERR(reg_shm);
++		ret = PTR_ERR(reg_shm);
++		goto out_unlock;
+ 	}
+ 
+ 	inv_arg.func = TA_CMD_SEAL;
+@@ -100,7 +110,8 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+ 	}
+ 
+ 	tee_shm_free(reg_shm);
+-
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+@@ -114,6 +125,12 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+ 	struct tee_param param[4];
+ 	struct tee_shm *reg_shm = NULL;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (!pvt_data.ctx) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
+ 	memset(&inv_arg, 0, sizeof(inv_arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+@@ -121,7 +138,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+ 					      sizeof(p->key) + sizeof(p->blob));
+ 	if (IS_ERR(reg_shm)) {
+ 		dev_err(pvt_data.dev, "shm register failed\n");
+-		return PTR_ERR(reg_shm);
++		ret = PTR_ERR(reg_shm);
++		goto out_unlock;
+ 	}
+ 
+ 	inv_arg.func = TA_CMD_UNSEAL;
+@@ -147,7 +165,8 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+ 	}
+ 
+ 	tee_shm_free(reg_shm);
+-
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+@@ -161,13 +180,20 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
+ 	struct tee_param param[4];
+ 	struct tee_shm *reg_shm = NULL;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (!pvt_data.ctx) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
++
+ 	memset(&inv_arg, 0, sizeof(inv_arg));
+ 	memset(&param, 0, sizeof(param));
+ 
+ 	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, key, key_len);
+ 	if (IS_ERR(reg_shm)) {
+ 		dev_err(pvt_data.dev, "key shm register failed\n");
+-		return PTR_ERR(reg_shm);
++		ret = PTR_ERR(reg_shm);
++		goto out_unlock;
+ 	}
+ 
+ 	inv_arg.func = TA_CMD_GET_RANDOM;
+@@ -189,7 +215,8 @@ static int trusted_tee_get_random(unsigned char *key, size_t key_len)
+ 	}
+ 
+ 	tee_shm_free(reg_shm);
+-
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+@@ -205,50 +232,67 @@ static int optee_ctx_match(struct tee_ioctl_version_data *ver, const void *data)
+ static int trusted_key_probe(struct device *dev)
+ {
+ 	struct tee_client_device *rng_device = to_tee_client_device(dev);
++	struct tee_context *ctx;
+ 	int ret;
+ 	struct tee_ioctl_open_session_arg sess_arg;
+ 
++	mutex_lock(&trusted_key_tee_mutex);
++	if (pvt_data.ctx) {
++		ret = -EBUSY;
++		goto out_unlock;
++	}
++
+ 	memset(&sess_arg, 0, sizeof(sess_arg));
+ 
+-	pvt_data.ctx = tee_client_open_context(NULL, optee_ctx_match, NULL,
+-					       NULL);
+-	if (IS_ERR(pvt_data.ctx))
+-		return -ENODEV;
++	ctx = tee_client_open_context(NULL, optee_ctx_match, NULL, NULL);
++	if (IS_ERR(ctx)) {
++		ret = -ENODEV;
++		goto out_unlock;
++	}
+ 
+ 	memcpy(sess_arg.uuid, rng_device->id.uuid.b, TEE_IOCTL_UUID_LEN);
+ 	sess_arg.clnt_login = TEE_IOCTL_LOGIN_REE_KERNEL;
+ 	sess_arg.num_params = 0;
+ 
+-	ret = tee_client_open_session(pvt_data.ctx, &sess_arg, NULL);
++	ret = tee_client_open_session(ctx, &sess_arg, NULL);
+ 	if ((ret < 0) || (sess_arg.ret != 0)) {
+ 		dev_err(dev, "tee_client_open_session failed, err: %x\n",
+ 			sess_arg.ret);
+ 		ret = -EINVAL;
+ 		goto out_ctx;
+ 	}
++	pvt_data.ctx = ctx;
+ 	pvt_data.session_id = sess_arg.session;
+-
+-	ret = register_key_type(&key_type_trusted);
+-	if (ret < 0)
+-		goto out_sess;
+-
+ 	pvt_data.dev = dev;
++	mutex_unlock(&trusted_key_tee_mutex);
+ 
+-	return 0;
++	ret = register_key_type(&key_type_trusted);
++	if (!ret)
++		return 0;
+ 
+-out_sess:
+-	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
++	mutex_lock(&trusted_key_tee_mutex);
++	tee_client_close_session(ctx, pvt_data.session_id);
+ out_ctx:
+-	tee_client_close_context(pvt_data.ctx);
+-
++	tee_client_close_context(ctx);
++	pvt_data.ctx = NULL;
++	pvt_data.dev = NULL;
++	pvt_data.session_id = 0;
++out_unlock:
++	mutex_unlock(&trusted_key_tee_mutex);
+ 	return ret;
+ }
+ 
+ static int trusted_key_remove(struct device *dev)
+ {
+ 	unregister_key_type(&key_type_trusted);
++
++	mutex_lock(&trusted_key_tee_mutex);
+ 	tee_client_close_session(pvt_data.ctx, pvt_data.session_id);
+ 	tee_client_close_context(pvt_data.ctx);
++	pvt_data.ctx = NULL;
++	pvt_data.dev = NULL;
++	pvt_data.session_id = 0;
++	mutex_unlock(&trusted_key_tee_mutex);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
