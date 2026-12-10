@@ -1,72 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911300;
-	b=sVBLO8rcEwvsdjm28k9qcha9pYfsbknBz4bJch7TwQZVPbL6s+1w0whi8u6DwxPQyCrI
-	 daxSj2Ws0TKPLblaibmoTqW3rLCTw6tXT3gRHm/Tc8WjGiQzhxw7Ctd+eXq3bzFobspa2
-	 AVtml4ziPSBaiL5ov7+U94p5KB1WPJRLCarUkhO1AWyAOaVLRAkhkBixf2z+vDDuQJlCZ
-	 G45SipQ6BPQW3GREV+zFvR8NjYFdJBDZWo4buPIxr+yc0mXKbXyOQL0KaBY8NpM+J3jZQ
-	 FmEf9t7VhSCwyQu9GlSAtUp8GgWP1AFDXhNJ2xGjulcxjXvA7gTBmu+Oov6qIJneWWA==
+	t=1796911303;
+	b=ToPBFZq1lrE/szQkfuxaDjXXqYrnNA/24KXNxw/j3REVm+CO3pgBKJNDDGdce5jrKPOO
+	 1tJFEJg6xjnGdtwTdHlUBAvT9DqxmlU9xvdrmY5Z0PKGoqd8sk4hncHmPw1Uuhq10jQUj
+	 gJOAf+dkvFW/vd0Iep7L1SFMQAdrZ4SG2Lmucken7d4Qe//ZoI9lMkZ8SRj63VWX7WFU/
+	 /2EUDc+9zszgPW/NfP4RPyKS12Hxz8aTlt+eKeJ1pzFbDz+Xs/rNOSddV4MwVHyH4IRVt
+	 m7ZWjCiyYid5/H6RKbKQwBsxIY0qWMRhk5mz8UBcruXr0eQKDPL4nLxqRF/W8NSofoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911300;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911303;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8qEHEJtGof0NEaqK25EJJFH6s7B/9iy25A5cTlApRO8=;
-	b=0bX+jXMPHdo7C+Ke0qJ4du9LYF5Le1RWHhKjXOSF4GbjN0U1qsonwxCnVFk0/SRZ6emV
-	 qTQCWnJNq7dbWmtx/ZWBWYz9vTZffQbITg+J5cvYAuSdTvEw8nf5mNlSI6/9ZFtoyKFAz
-	 4bJjZRwMxa35OjwZ2c2oIOsq1m1C9eNyFFZHeZKS7Pdf8dfwWdralq9KJGqmYt/l/+pWd
-	 W1J4lx1LFni+xBJiMzDIaB8cg3FhPGgI6KfQIQMWWmnStafxt02GixeUwO4UE8WG5kJyP
-	 sEfqdvC4j2xPBJu4TG2enG8Q3fL2bfcRShtyo7mMFDVRBWF/mUKBMgrq8US8XdsCLiw==
+	bh=CY5cvu1I6rh46uLVUkyLKcL7AQ4hkRGEOHzMdqB6N20=;
+	b=t30wG5OWaBfIBpr1FMTFvEkWL0mDl95kfPLfNYZJShZkI31SeJWXE7Ceb0QAuCN5ZeAz
+	 ekTnCuEc7rSSjnZK5Bj89zXZeTg1BCbzt7U5BUA8QvxNupgBrDg8QJeB1fLcxbEHEIrlx
+	 Q934q96jECfgto3lzwPDfEFdkjifjAbdIM3X8pojIAXuS356yYpbrdqV0SBxsfZY37Fcr
+	 uPl/IF8OL++J+rcyblBd55FPxKk2CUtsDyg1zOGFhSIxl9lhqdULycmTYFCT+KPG6LHSE
+	 3fsw+kPNwwuwU3TXD9JOVDTJylyQQev4thYjTgNRUHDqK0+M9fZT6eFZ+jOK/C6uP9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kR0kJpgw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+Z4b0U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97CB606A681;
-	Thu, 10 Dec 2026 14:01:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD6B606A329;
+	Thu, 10 Dec 2026 14:01:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kR0kJpgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79D11F00A12;
-	Thu, 10 Dec 2026 14:01:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+Z4b0U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AFC1F00936;
+	Thu, 10 Dec 2026 14:01:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911300;
-	bh=8qEHEJtGof0NEaqK25EJJFH6s7B/9iy25A5cTlApRO8=;
+	s=korg; t=1796911303;
+	bh=CY5cvu1I6rh46uLVUkyLKcL7AQ4hkRGEOHzMdqB6N20=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kR0kJpgwYL/vqhWMhl0aXru3WhstNLvr6Z0rw4hM4Djop8wpxXzKjMDH1GEubu+dC
-	 tNZITzDf4mSkFk7YxPvSMQN5ymqnnL3/q/xnj3/VJPq0rK7YDKP1idl7FSkyKKjE6k
-	 F5/EzlvOmp+XQXE2Ab25gW4ohaQLGU50ycD0F/vU=
+	b=wS+Z4b0U5+8qJDRRZr633OIKk3/rOc2BHKDfNEOPoHdqnjCKbMKdzBOOtEP1w/3eV
+	 It9LuvSR8UxmjJmbFBB79pWO7JEsRK2aOrfR4bJHy4yddCdYKzfztDOOUTkU325rmB
+	 ES3moLJDu62VI4lzo2nKeJtDn+i5fLezDnYzpIck=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nhat Pham <nphamcs@gmail.com>,
+	Zhijian Han <hanzhijian1991@gmail.com>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Kairui Song <ryncsn@gmail.com>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	David Hildenbrand <david@kernel.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Barry Song <baohua@kernel.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Christian Brauner <brauner@kernel.org>,
-	Christopher Li <chrisl@kernel.org>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Youngjun Park <youngjun.park@lge.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 418/509] mm/swap: publish cluster tables after reacquiring allocator locks
-Date: Thu, 10 Dec 2026 14:39:25 +0100
-Message-ID: <20261210134034.462507870@linuxfoundation.org>
+Subject: [PATCH 7.3 419/509] mm: fix typos in various comments
+Date: Thu, 10 Dec 2026 14:39:26 +0100
+Message-ID: <20261210134034.488624961@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -88,265 +68,212 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nhat Pham <nphamcs@gmail.com>
+From: Zhijian Han <hanzhijian1991@gmail.com>
 
-[ Upstream commit afc0507d6e15cb21244f2b570dd57ced09375350 ]
+[ Upstream commit c2d4ccfbba3fab536d7fccd8d96675d325bb4bc5 ]
 
-Under memory pressure, swap_cluster_populate() can publish a table
-while its locks are dropped for a sleeping allocation. A cached
-allocator can consume and free that table before the populating
-allocator resumes, leaving the resumed scan with a NULL table.
+Fix spelling errors found by codespell in several mm source files:
 
-    CPU0                           CPU1
-    alloc_swap_scan_list()
-      isolate_lock_cluster()
-        swap_cluster_populate()
-          drop local/global/ci locks
-          swap_cluster_alloc_table()
-            rcu_assign_pointer(ci->table, table)
-                                   folio_alloc_swap()
-                                     swap_alloc_fast()
-                                       alloc_swap_scan_cluster()
-                                         __swap_cluster_alloc_entries()
-                                     mem_cgroup_try_charge_swap()
-                                       return -ENOMEM
-                                     swap_cache_del_folio()
-                                       __swap_cache_del_folio()
-                                         __swap_cache_do_del_folio()
-                                           __swap_cluster_free_entries()
-                                             free_cluster()
-                                               __free_cluster()
-                                                 swap_cluster_free_table()
-          reacquire local/global/ci locks
-          return ci
-      alloc_swap_scan_cluster()
-        cluster_scan_range()
-          __swap_table_get()  /* NULL table */
+- "aray" -> "array" in include/linux/mm.h
+- "indiciate" -> "indicate" in include/linux/mm_types.h
+- "aggresive" -> "aggressive" in include/linux/mm_types.h
+- "progated" -> "propagated" in mm/huge_memory.c
+- "Pressumably" -> "Presumably" in mm/hugetlb.c
+- "fime" -> "time" in mm/hugetlb.c
+- "farest" -> "farthest" in mm/list_lru.c
+- "trivally" -> "trivially" in mm/madvise.c
+- "atmost" -> "at most" in mm/memcontrol.c
+- "splited" -> "split" in mm/memory-failure.c
+- "appliable" -> "applicable" in mm/memory.c
+- "incase" -> "in case" in mm/page_io.c
+- "contigous" -> "contiguous" in mm/vmalloc.c
+- "probablity" -> "probability" in mm/kfence/core.c
+- "possesss" -> "possesses" in mm/util.c
 
-Keep the count table, cgroup table and zero bitmap private until
-swap_cluster_alloc_table() restores all allocator locks. Install them
-under the cluster lock and retain it through the scan. Initial bad-slot
-setup takes only the cluster lock because the device is unpublished.
+No functional changes.
 
-The allocator releases its locks before the sleeping allocation. A
-reclaimer that dropped ci->lock earlier can then resume and put the
-cluster back on the free list. Abandon installation if the list state
-changes or a table appears, freeing only private allocations. Restore
-locks on allocation failure too, so the caller can return a still-isolated
-cluster to its free list.
-
-Link: https://lore.kernel.org/20261110151407.789960-3-nphamcs@gmail.com
-Link: https://lore.kernel.org/all/sashiko-outbox-181086@kernel.org/
-Fixes: cdd77f84d966 ("mm, swap: consolidate cluster allocation helpers")
-Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Link: https://lore.kernel.org/20260922031843.2857104-1-hanzhijian1991@gmail.com
+Signed-off-by: Zhijian Han <hanzhijian1991@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-181084@kernel.org/
-Suggested-by: Kairui Song <ryncsn@gmail.com>
-Acked-by: Kairui Song <kasong@tencent.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Christian Brauner <brauner@kernel.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <stable@vger.kernel.org>
-
- mm/swapfile.c |  106 ++++++++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 74 insertions(+), 32 deletions(-)
-
+Stable-dep-of: 65f208e1e608 ("mm/swapfile: drop a large unmapped swap-in folio in unuse_pte()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/swapfile.c |  106 ++++++++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 74 insertions(+), 32 deletions(-)
+ include/linux/mm.h       |    2 +-
+ include/linux/mm_types.h |    4 ++--
+ mm/huge_memory.c         |    2 +-
+ mm/hugetlb.c             |    4 ++--
+ mm/kfence/core.c         |    2 +-
+ mm/list_lru.c            |    2 +-
+ mm/madvise.c             |    2 +-
+ mm/memcontrol.c          |    2 +-
+ mm/memory-failure.c      |    2 +-
+ mm/memory.c              |    2 +-
+ mm/page_io.c             |    2 +-
+ mm/util.c                |    2 +-
+ mm/vmalloc.c             |    2 +-
+ 13 files changed, 15 insertions(+), 15 deletions(-)
 
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -451,15 +451,23 @@ static void swap_cluster_free_table(stru
- 	swap_cluster_free_count_table(table);
- }
- 
--static int swap_cluster_alloc_table(struct swap_cluster_info *ci, gfp_t gfp)
-+/*
-+ * Return with ci locked. An unlocked allocator also needs si's outer locks;
-+ * initial bad-slot setup passes NULL because the device is not published.
-+ */
-+static int swap_cluster_alloc_table(struct swap_info_struct *si,
-+				    struct swap_cluster_info *ci,
-+				    gfp_t gfp, bool locked)
- {
- 	struct swap_table *table = NULL;
-+#ifdef CONFIG_MEMCG
-+	struct swap_memcg_table *memcg_table = NULL;
-+#endif
-+#if !SWAP_TABLE_HAS_ZEROFLAG
-+	unsigned long *zero_bitmap = NULL;
-+#endif
- 	struct folio *folio;
--
--	/* The cluster must be empty and not on any list during allocation. */
--	VM_WARN_ON_ONCE(ci->flags || !cluster_is_empty(ci));
--	if (rcu_access_pointer(ci->table))
--		return 0;
-+	int ret = -ENOMEM;
- 
- 	if (SWP_TABLE_USE_PAGE) {
- 		folio = folio_alloc(gfp | __GFP_ZERO, 0);
-@@ -469,27 +477,49 @@ static int swap_cluster_alloc_table(stru
- 		table = kmem_cache_zalloc(swap_table_cachep, gfp);
- 	}
- 	if (!table)
--		return -ENOMEM;
-+		goto lock;
- 
- #ifdef CONFIG_MEMCG
- 	if (!mem_cgroup_disabled()) {
--		VM_WARN_ON_ONCE(ci->memcg_table);
--		ci->memcg_table = kzalloc_obj(*ci->memcg_table, gfp);
--		if (!ci->memcg_table) {
--			swap_cluster_free_count_table(table);
--			return -ENOMEM;
--		}
-+		memcg_table = kzalloc_obj(*ci->memcg_table, gfp);
-+		if (!memcg_table)
-+			goto lock;
- 	}
- #endif
- 
- #if !SWAP_TABLE_HAS_ZEROFLAG
--	VM_WARN_ON_ONCE(ci->zero_bitmap);
--	ci->zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
--	if (!ci->zero_bitmap) {
--		swap_cluster_free_table(ci);
--		swap_cluster_free_count_table(table);
--		return -ENOMEM;
-+	zero_bitmap = bitmap_zalloc(SWAPFILE_CLUSTER, gfp);
-+	if (!zero_bitmap)
-+		goto lock;
-+#endif
-+	ret = 0;
-+
-+lock:
-+	if (!locked) {
-+		if (si) {
-+			local_lock(&percpu_swap_cluster.lock);
-+			if (!(si->flags & SWP_SOLIDSTATE))
-+				spin_lock(&si->global_cluster_lock);
-+		}
-+		spin_lock(&ci->lock);
- 	}
-+	lockdep_assert_held(&ci->lock);
-+
-+	/* A stale reclaimer may have returned the cluster to the free list. */
-+	if (ci->flags != CLUSTER_FLAG_NONE || cluster_table_is_alloced(ci))
-+		ret = -EAGAIN;
-+	if (ret)
-+		goto free;
-+
-+	/* The cluster must be empty and not on any list during allocation. */
-+	VM_WARN_ON_ONCE(!cluster_is_empty(ci));
-+#ifdef CONFIG_MEMCG
-+	VM_WARN_ON_ONCE(ci->memcg_table);
-+	ci->memcg_table = memcg_table;
-+#endif
-+#if !SWAP_TABLE_HAS_ZEROFLAG
-+	VM_WARN_ON_ONCE(ci->zero_bitmap);
-+	ci->zero_bitmap = zero_bitmap;
- #endif
- 
- 	/*
-@@ -498,6 +528,17 @@ static int swap_cluster_alloc_table(stru
- 	 */
- 	rcu_assign_pointer(ci->table, table);
- 	return 0;
-+
-+free:
-+#ifdef CONFIG_MEMCG
-+	kfree(memcg_table);
-+#endif
-+#if !SWAP_TABLE_HAS_ZEROFLAG
-+	bitmap_free(zero_bitmap);
-+#endif
-+	if (table)
-+		swap_cluster_free_count_table(table);
-+	return ret;
- }
- 
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -4687,7 +4687,7 @@ static inline void mmap_action_simple_io
+  * @desc: The VMA descriptor for the VMA requiring kernel pags to be mapped.
+  * @start: The virtual address from which to map them.
+  * @pages: An array of struct page pointers describing the memory to map.
+- * @nr_pages: The number of entries in the @pages aray.
++ * @nr_pages: The number of entries in the @pages array.
+  */
+ static inline void mmap_action_map_kernel_pages(struct vm_area_desc *desc,
+ 		unsigned long start, struct page **pages,
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -759,7 +759,7 @@ static inline struct anon_vma_name *anon
  /*
-@@ -548,8 +589,8 @@ swap_cluster_populate(struct swap_info_s
- 		lockdep_assert_held(&si->global_cluster_lock);
- 	lockdep_assert_held(&ci->lock);
+  * While __vma_enter_locked() is working to ensure are no read-locks held on a
+  * VMA (either while acquiring a VMA write lock or marking a VMA detached) we
+- * set the VM_REFCNT_EXCLUDE_READERS_FLAG in vma->vm_refcnt to indiciate to
++ * set the VM_REFCNT_EXCLUDE_READERS_FLAG in vma->vm_refcnt to indicate to
+  * vma_start_read() that the reference count should be left alone.
+  *
+  * See the comment describing vm_refcnt in vm_area_struct for details as to
+@@ -1979,7 +1979,7 @@ enum {
+ /*
+  * MMF_HAS_PINNED: Whether this mm has pinned any pages.  This can be either
+  * replaced in the future by mm.pinned_vm when it becomes stable, or grow into
+- * a counter on its own. We're aggresive on this bit for now: even if the
++ * a counter on its own. We're aggressive on this bit for now: even if the
+  * pinned pages were unpinned later on, we'll still keep this bit set for the
+  * lifecycle of this mm, just for simplicity.
+  */
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3471,7 +3471,7 @@ static void __split_huge_pmd_locked(stru
+ 				swp_entry = make_readable_device_private_entry(
+ 							page_to_pfn(page + i));
+ 			/*
+-			 * Young and dirty bits are not progated via swp_entry
++			 * Young and dirty bits are not propagated via swp_entry
+ 			 */
+ 			entry = swp_entry_to_pte(swp_entry);
+ 			if (soft_dirty)
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -5414,7 +5414,7 @@ static void hugetlb_unmap_range(struct m
+ 			int rc = vma_needs_reservation(h, vma, address);
  
--	if (!swap_cluster_alloc_table(ci, __GFP_HIGH | __GFP_NOMEMALLOC |
--					  __GFP_NOWARN))
-+	if (!swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
-+					      __GFP_NOWARN, true))
- 		return ci;
- 
- 	/*
-@@ -562,8 +603,8 @@ swap_cluster_populate(struct swap_info_s
- 		spin_unlock(&si->global_cluster_lock);
- 	local_unlock(&percpu_swap_cluster.lock);
- 
--	ret = swap_cluster_alloc_table(ci, __GFP_HIGH | __GFP_NOMEMALLOC |
--					   GFP_KERNEL);
-+	ret = swap_cluster_alloc_table(si, ci, __GFP_HIGH | __GFP_NOMEMALLOC |
-+					     GFP_KERNEL, false);
- 
- 	/*
- 	 * Back to atomic context. We might have migrated to a new CPU with a
-@@ -573,13 +614,9 @@ swap_cluster_populate(struct swap_info_s
- 	 * could happen with ignoring the percpu cluster is fragmentation,
- 	 * which is acceptable since this fallback and race is rare.
+ 			if (rc < 0)
+-				/* Pressumably allocate_file_region_entries failed
++				/* Presumably allocate_file_region_entries failed
+ 				 * to allocate a file_region struct. Clear
+ 				 * hugetlb_restore_reserve so that global reserve
+ 				 * count will not be incremented by free_huge_folio.
+@@ -5645,7 +5645,7 @@ retry_avoidcopy:
+ 	 * In order to determine where this is a COW on a MAP_PRIVATE mapping it
+ 	 * is enough to check whether the old_folio is anonymous. This means that
+ 	 * the reserve for this address was consumed. If reserves were used, a
+-	 * partial faulted mapping at the fime of fork() could consume its reserves
++	 * partial faulted mapping at the time of fork() could consume its reserves
+ 	 * on COW instead of the full address range.
  	 */
--	local_lock(&percpu_swap_cluster.lock);
--	if (!(si->flags & SWP_SOLIDSTATE))
--		spin_lock(&si->global_cluster_lock);
--	spin_lock(&ci->lock);
--
- 	if (ret) {
--		move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
-+		if (ret != -EAGAIN)
-+			move_cluster(si, ci, &si->free_clusters, CLUSTER_FLAG_FREE);
- 		spin_unlock(&ci->lock);
- 		return NULL;
- 	}
-@@ -834,9 +871,13 @@ static int swap_cluster_setup_bad_slot(s
+ 	if (is_vma_resv_set(vma, HPAGE_RESV_OWNER) &&
+--- a/mm/kfence/core.c
++++ b/mm/kfence/core.c
+@@ -156,7 +156,7 @@ atomic_t kfence_allocation_gate = ATOMIC
+  * allocations of the same source filling up the pool.
+  *
+  * Assuming a range of 15%-85% unique allocations in the pool at any point in
+- * time, the below parameters provide a probablity of 0.02-0.33 for false
++ * time, the below parameters provide a probability of 0.02-0.33 for false
+  * positive hits respectively:
+  *
+  *	P(alloc_traces) = (1 - e^(-HNUM * (alloc_traces / SIZE)) ^ HNUM
+--- a/mm/list_lru.c
++++ b/mm/list_lru.c
+@@ -587,7 +587,7 @@ static int __memcg_list_lru_alloc(struct
+ 	 */
+ 	do {
+ 		/*
+-		 * Keep finding the farest parent that wasn't populated
++		 * Keep finding the farthest parent that wasn't populated
+ 		 * until found memcg itself.
+ 		 */
+ 		pos = memcg;
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -1307,7 +1307,7 @@ static bool is_discard(int behavior)
+  * We are restricted from madvise()'ing mseal()'d VMAs only in very particular
+  * circumstances - discarding of data from read-only anonymous SEALED mappings.
+  *
+- * This is because users cannot trivally discard data from these VMAs, and may
++ * This is because users cannot trivially discard data from these VMAs, and may
+  * only do so via an appropriate madvise() call.
+  */
+ static bool can_madvise_modify(struct madvise_behavior *madv_behavior)
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -713,7 +713,7 @@ struct memcg_vmstats {
+  *
+  * 2) Flush the stats synchronously on reader side only when there are more than
+  *    (MEMCG_CHARGE_BATCH * nr_cpus) update events. Though this optimization
+- *    will let stats be out of sync by atmost (MEMCG_CHARGE_BATCH * nr_cpus) but
++ *    will let stats be out of sync by at most (MEMCG_CHARGE_BATCH * nr_cpus) but
+  *    only for 2 seconds due to (1).
+  */
+ static void flush_memcg_stats_dwork(struct work_struct *w);
+--- a/mm/memory-failure.c
++++ b/mm/memory-failure.c
+@@ -2539,7 +2539,7 @@ try_again:
+ 	/*
+ 	 * We're only intended to deal with the non-Compound page here.
+ 	 * The page cannot become compound pages again as folio has been
+-	 * splited and extra refcnt is held.
++	 * split and extra refcnt is held.
+ 	 */
+ 	WARN_ON(folio_test_large(folio));
  
- 	ci = cluster_info + idx;
- 	/* Need to allocate swap table first for initial bad slot marking. */
--	if (!ci->count && swap_cluster_alloc_table(ci, GFP_KERNEL))
--		return -ENOMEM;
--	spin_lock(&ci->lock);
-+	if (!ci->count) {
-+		ret = swap_cluster_alloc_table(NULL, ci, GFP_KERNEL, false);
-+		if (ret)
-+			goto out;
-+	} else {
-+		spin_lock(&ci->lock);
-+	}
- 	/* Check for duplicated bad swap slots. */
- 	if (__swap_table_xchg(ci, ci_off, SWP_TB_BAD) != SWP_TB_NULL) {
- 		pr_warn("Duplicated bad slot offset %d\n", offset);
-@@ -844,6 +885,7 @@ static int swap_cluster_setup_bad_slot(s
- 	} else {
- 		ci->count++;
- 	}
-+out:
- 	spin_unlock(&ci->lock);
- 
- 	WARN_ON(ci->count > SWAPFILE_CLUSTER);
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5156,7 +5156,7 @@ check_folio:
+ 	 * have changed, so sub pages might got charged to the wrong cgroup,
+ 	 * or even should be shmem. So we have to free it and fallback.
+ 	 * Nothing should have touched it, both anon and shmem checks if a
+-	 * large folio is fully appliable before use.
++	 * large folio is fully applicable before use.
+ 	 *
+ 	 * This will be removed once we unify folio allocation in the swap cache
+ 	 * layer, where allocation of a folio stabilizes the swap entries.
+--- a/mm/page_io.c
++++ b/mm/page_io.c
+@@ -135,7 +135,7 @@ static bool is_folio_zero_filled(struct
+ 	for (i = 0; i < folio_nr_pages(folio); i++) {
+ 		data = kmap_local_folio(folio, i * PAGE_SIZE);
+ 		/*
+-		 * Check last word first, incase the page is zero-filled at
++		 * Check last word first, in case the page is zero-filled at
+ 		 * the start and has non-zero data at the end, which is common
+ 		 * in real-world workloads.
+ 		 */
+--- a/mm/util.c
++++ b/mm/util.c
+@@ -1253,7 +1253,7 @@ EXPORT_SYMBOL(__compat_vma_mmap);
+ /**
+  * compat_vma_mmap() - Apply the file's .mmap_prepare() hook to an
+  * existing VMA and execute any requested actions.
+- * @file: The file which possesss an f_op->mmap_prepare() hook.
++ * @file: The file which possesses an f_op->mmap_prepare() hook.
+  * @vma: The VMA to apply the .mmap_prepare() hook to.
+  *
+  * Ordinarily, .mmap_prepare() is invoked directly upon mmap(). However, certain
+--- a/mm/vmalloc.c
++++ b/mm/vmalloc.c
+@@ -3681,7 +3681,7 @@ vm_area_alloc_pages(gfp_t gfp, int nid,
+ 	/*
+ 	 * Initially, attempt to have the page allocator give us large order
+ 	 * pages. Do not attempt allocating smaller than order chunks since
+-	 * __vmap_pages_range() expects physically contigous pages of exactly
++	 * __vmap_pages_range() expects physically contiguous pages of exactly
+ 	 * order long chunks.
+ 	 */
+ 	while (large_order > order && nr_remaining) {
 
 
