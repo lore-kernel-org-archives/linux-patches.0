@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917483;
-	b=VAtT4JFqlcTnpfjwqaJmr4tjarwvgnpHhiwbck+Bfn7EHJxFHxDqAMq4z+wYpAMqVAWy
-	 ZAGsTGZJFNPHVIA8K+fVb6+m0mfaaB+5Q+tR/Cz8NJfj9taGBczohHLJILA9o37PHqR7V
-	 1MCzuOxIAct4ebts/24uTwajkKOonwOBqLYXuFARYQV6RuLR75mnW50Wts+WoaN4CsQGV
-	 xPWFxVcSwh+wf/BxhmXbBwW1IPQ8bJuVoGdP6kKbHzLPADKqWoJkxNgkSqSV17jTwEf5P
-	 bKPOp2bop/4rw5NZOVC4uiXWSB0+S1s6oZlW7bRve7c2GPC1dQGUZSyw6RG2/ju1oqQ==
+	t=1796917486;
+	b=PXJ/0hRuZJXNcuFswAJ7wkbzZPAdnBjKF3po6Tw/Zim9ebccMSbwk7PgrdQenWJdMZJL
+	 UWGCw7ChGH0uPFoJFx3NhK7jIll1RpDSD6I3ecddJAuPP9OPvvBpHvMojW9Bln0qzHlFw
+	 ak4JMiTm9K5uYGh7SbtaxZvd9DJRr9IZNRrNPuwHOgCwBTYNb+f9yZw7l1NPD9D7J6xip
+	 lcy4vnytV0RZf8DyiIHAe6Zj3eUamhT46SYeyJKqjMj1szIO41yOYCOyf1cIVVhImnTgt
+	 1HVI5qQsvFLx5+4zb38K7DBd/yoaMjR3gtL6TeW6izr7wrm1FBuI3KnG++lMQI4tkqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917486;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hA5lr9ZzUl6l/BeIeFuWHlLzvfDYf6IV3E9kklTlyFI=;
-	b=MYDXYBdamXXaOcpCBM7SAQsTI4YiylpGj+kuXmTP3AC+ibZYw0QH2tPgzqt1gV8OIcWV
-	 ielaxePSuyRwsaMtEH+CLPmC8NTfuy22nQ2g2ycm/FdYcUa95O7T1JI71/IFGoUiwTxh5
-	 cf3cIirpjJH9skhHwb9Z6J5fHimj8U6LqO62lZUccnn+MenKu8bVAkdRhrhn8KFoepZJR
-	 UWbvDIlmznNt+oyuo/075ihuRNJJOP3+Pf9UssxT96HsGPH23+M5gcvd67Lp5fO2xmmXt
-	 VH4Fs2P4QIwyf3VVqVnkd9RpiZl/QkKVp5/O3C/m1HOg/HNGC20lil7ESk01NtmLbxg==
+	bh=bjxpL0gwdJg3b4vabVOOzneuEpnAzOcNQzcpJe29sM0=;
+	b=agJfAdOwUP3pKReIyomNUw09rmKshzMPofvpUaQF1GiQgfZeX7lesG+pb3NY/zRCMeqX
+	 Hx0unXClkLAdNjwTB1Zo+owiOI5oR7A9AUkVyGgc4h0IHzkfEy8U9QnMB6BGzMWrQKELf
+	 oKUzcRltMtteUcguB19cdj09QnzpltDBbOToVtdfVJrQWqUO9EPHIKfhJXcGBdFd63YDn
+	 3PQC/a4G0/CfTqsOFO/49TEgd+R8Eo2zSpeZJHvbh3kU+3HxxSY1QYIMsqPSUOunArJm8
+	 WEB19JUYQOdd/qKZJU3O4HehKzjQ/q2QPdOi+MGBJPXKPAHCAEWoVYhkFolwyZsPFzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ttbNzYRg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f3EVQd3+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18F4606A31A;
-	Thu, 10 Dec 2026 15:44:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D938A606A31A;
+	Thu, 10 Dec 2026 15:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ttbNzYRg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 309541F0092B;
-	Thu, 10 Dec 2026 15:44:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f3EVQd3+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBCEB1F00936;
+	Thu, 10 Dec 2026 15:44:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917483;
-	bh=hA5lr9ZzUl6l/BeIeFuWHlLzvfDYf6IV3E9kklTlyFI=;
+	s=korg; t=1796917486;
+	bh=bjxpL0gwdJg3b4vabVOOzneuEpnAzOcNQzcpJe29sM0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ttbNzYRg2XRZ6BYtwdYFK/fbUjeuniOn2wo784f4GIBMXC7i19T3KLPKIbyHE/grX
-	 ZpCFG9bMInen2C8pDiA3NsqJ3wdzwEMa9AGOFfD+AMi5njVGKYvDDb28r50/PIUpWh
-	 kab/3dJBAddAfx4yc/WjpXKY4sgzWe3T2pr6MvA8=
+	b=f3EVQd3+cspK9CQN2SUVwy5+Bo3wKeNPQ8ZWfSPRu0kLyUQVZGzRFFpyISNYMCDM2
+	 3j97mdvFAwpTcb/kWh7pKCDlxawjgsIWPiB+R+MQXpVDF7+u+A6Sn1BcEb/6jxVZLl
+	 HY6oHhs7zJwXzI8pw/fm2RqjeyCkfx6yC9G52hPQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 229/443] can: dev: can_tdc_fill_info(): dont read automatic TDCV if interface is down
-Date: Thu, 10 Dec 2026 14:37:12 +0100
-Message-ID: <20261210134026.226764148@linuxfoundation.org>
+Subject: [PATCH 6.1 247/443] ata: libata-scsi: pass the whole mode page to the MODE SELECT handlers
+Date: Thu, 10 Dec 2026 14:37:30 +0100
+Message-ID: <20261210134026.691829983@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,58 +68,190 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit f5128a76726105f398d7ee70ee523dd4f68d62f4 ]
+[ Upstream commit 0fdb8eef88a886751e33600d446a66c529384f11 ]
 
-The automatic TDCV readback calls into the driver via do_get_auto_tdcv().
-Some drivers, such as xcan_get_auto_tdcv(), read controller registers
-without taking a runtime PM reference, so calling this while the
-interface is down can touch registers whose clocks are gated.
+ata_scsi_mode_select_xlat() strips the mode page header before calling
+the mode page handlers, which report the position of an invalid field
+as an offset relative to the mode page data. It then converts this
+offset into an offset in the parameter list by adding the length of the
+mode parameter header and of the block descriptors, but not the length
+of the mode page header. As a result, the FIELD POINTER of the INVALID
+FIELD IN PARAMETER LIST sense data points 2 bytes (page_0 format) or 4
+bytes (sub_page format) before the byte that is actually invalid. For
+example, changing byte 3 of the caching mode page in a MODE SELECT(10)
+parameter list without block descriptors reports byte 9 instead of
+byte 11.
 
-Gate do_get_auto_tdcv() on netif_running() in can_tdc_fill_info() and
-adjust can_tdc_get_size() and can_data_bittiming_get_size() so that only
-the automatic TDCV size is skipped when the interface is down. The other
-TDC parameters are still reported, as they are meaningful while the
-interface is down.
+Pass the whole mode page, starting with its mode page header, to the
+handlers instead, like the ata_msense_*() functions, which generate the
+whole mode page. Offsets in buf are then the byte numbers of the mode
+page, as used in the mode page definitions of SPC, SBC and SAT, the
+handlers can compare buf with the mode page generated by the matching
+ata_msense_*() function without adjusting offsets, and the conversion
+done by ata_scsi_mode_select_xlat() becomes correct. This also allows
+reporting an invalid PAGE LENGTH at the PAGE LENGTH field, which was not
+part of buf before. As ata_scsi_mode_select_xlat() rejects SUBPAGE CODE
+FFh and mode pages with a wrong SPF bit, each handler only gets its mode
+page in a single format, so the mode page header length is known.
 
-This is a defensive hardening based on code inspection; the automatic
-TDCV path has not been triggered on hardware.
+Document what buf, len and fp are, and the return values, in kernel-doc
+comments for all the handlers.
 
-Signed-off-by: ChunYuZhiQiang <chunyuzhiqiang@yinhe.ht>
-Reviewed-by: Vincent Mailhol <mailhol@kernel.org>
-Fixes: e8060f08cd69 ("can: netlink: add can_priv::do_get_auto_tdcv() to retrieve tdcv from device")
-Link: https://patch.msgid.link/20261027065012.191348-2-chunyuzhiqiang@yinhe.ht
-[mkl: fix open parenthesis alignment]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-[ sashal: Only ported the two netif_running() checks in netlink.c, since the signature and caller changes upstream don't apply to this tree's CAN layout and do_get_auto_tdcv lives in struct can_priv. ]
+Fixes: 7780081c1f04 ("libata-scsi: Set information sense field for invalid parameter")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Link: https://lore.kernel.org/r/20261103205448.931471-16-cassel@kernel.org
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+
+[ sashal: adjusted context: the 6.1 tree has no control sub-page 0 or ATA Feature Control handlers, so the same offset changes were applied to the single ata_mselect_control() handler. ]
+
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/can/dev/netlink.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/ata/libata-scsi.c | 71 +++++++++++++++++++--------------------
+ 1 file changed, 35 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/net/can/dev/netlink.c b/drivers/net/can/dev/netlink.c
-index e07b6e818a490..efc4d38092560 100644
---- a/drivers/net/can/dev/netlink.c
-+++ b/drivers/net/can/dev/netlink.c
-@@ -390,7 +390,7 @@ static size_t can_tdc_get_size(const struct net_device *dev)
+diff --git a/drivers/ata/libata-scsi.c b/drivers/ata/libata-scsi.c
+index eadbd177e4bfe..93706f5e9a51b 100644
+--- a/drivers/ata/libata-scsi.c
++++ b/drivers/ata/libata-scsi.c
+@@ -3731,14 +3731,22 @@ static unsigned int ata_scsi_zbc_out_xlat(struct ata_queued_cmd *qc)
+ /**
+  *	ata_mselect_caching - Simulate MODE SELECT for caching info page
+  *	@qc: Storage for translated ATA taskfile
+- *	@buf: input buffer
+- *	@len: number of valid bytes in the input buffer
+- *	@fp: out parameter for the failed field on error
++ *	@buf: Mode page, starting with the mode page header
++ *	@len: Length of the mode page, including the mode page header
++ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
+  *
+  *	Prepare a taskfile to modify caching information for the device.
+  *
++ *	The caller has stripped the mode parameter header and the block
++ *	descriptors, so @buf points at the mode page header, like the buffer
++ *	filled by the ata_msense_*() functions, and offsets in @buf, including
++ *	the one returned in @fp, are the byte numbers of the mode page.
++ *
+  *	LOCKING:
+  *	None.
++ *
++ *	RETURNS:
++ *	0 if a taskfile was prepared, -EINVAL if the mode page is invalid.
+  */
+ static int ata_mselect_caching(struct ata_queued_cmd *qc,
+ 			       const u8 *buf, int len, u16 *fp)
+@@ -3749,26 +3757,19 @@ static int ata_mselect_caching(struct ata_queued_cmd *qc,
+ 	u8 wce;
+ 	int i;
  
- 	if (can_tdc_is_enabled(priv)) {
- 		if (priv->ctrlmode & CAN_CTRLMODE_TDC_MANUAL ||
--		    priv->do_get_auto_tdcv)
-+		    (priv->do_get_auto_tdcv && netif_running(dev)))
- 			size += nla_total_size(sizeof(u32));	/* IFLA_CAN_TDCV */
- 		size += nla_total_size(sizeof(u32));		/* IFLA_CAN_TDCO */
- 		if (priv->tdc_const->tdcf_max)
-@@ -476,7 +476,7 @@ static int can_tdc_fill_info(struct sk_buff *skb, const struct net_device *dev)
- 		if (priv->ctrlmode & CAN_CTRLMODE_TDC_MANUAL) {
- 			tdcv = tdc->tdcv;
- 			err = 0;
--		} else if (priv->do_get_auto_tdcv) {
-+		} else if (priv->do_get_auto_tdcv && netif_running(dev)) {
- 			err = priv->do_get_auto_tdcv(dev, &tdcv);
+-	/*
+-	 * The first two bytes of def_cache_mpage are a header, so offsets
+-	 * in mpage are off by 2 compared to buf.  Same for len.
+-	 */
+-
+-	if (len != CACHE_MPAGE_LEN - 2) {
+-		*fp = min(len, CACHE_MPAGE_LEN - 2);
++	if (len != CACHE_MPAGE_LEN) {
++		*fp = 1;
+ 		return -EINVAL;
+ 	}
+ 
+-	wce = buf[0] & (1 << 2);
++	wce = buf[2] & (1 << 2);
+ 
+ 	/*
+ 	 * Check that read-only bits are not modified.
+ 	 */
+ 	ata_msense_caching(dev->id, mpage, false);
+-	for (i = 0; i < CACHE_MPAGE_LEN - 2; i++) {
+-		if (i == 0)
+-			continue;
+-		if (mpage[i + 2] != buf[i]) {
++	for (i = 3; i < CACHE_MPAGE_LEN; i++) {
++		if (mpage[i] != buf[i]) {
+ 			*fp = i;
+ 			return -EINVAL;
  		}
- 		if (!err && nla_put_u32(skb, IFLA_CAN_TDC_TDCV, tdcv))
+@@ -3785,14 +3786,23 @@ static int ata_mselect_caching(struct ata_queued_cmd *qc,
+ /**
+  *	ata_mselect_control - Simulate MODE SELECT for control page
+  *	@qc: Storage for translated ATA taskfile
+- *	@buf: input buffer
+- *	@len: number of valid bytes in the input buffer
+- *	@fp: out parameter for the failed field on error
++ *	@buf: Mode page, starting with the mode page header
++ *	@len: Length of the mode page, including the mode page header
++ *	@fp: Out parameter, offset in @buf of the first invalid byte on error
+  *
+  *	Prepare a taskfile to modify caching information for the device.
+  *
++ *	The caller has stripped the mode parameter header and the block
++ *	descriptors, so @buf points at the mode page header, like the buffer
++ *	filled by the ata_msense_*() functions, and offsets in @buf, including
++ *	the one returned in @fp, are the byte numbers of the mode page.
++ *
+  *	LOCKING:
+  *	None.
++ *
++ *	RETURNS:
++ *	0, as no ATA command needs to be sent, or -EINVAL if the mode page is
++ *	invalid.
+  */
+ static int ata_mselect_control(struct ata_queued_cmd *qc,
+ 			       const u8 *buf, int len, u16 *fp)
+@@ -3802,26 +3812,19 @@ static int ata_mselect_control(struct ata_queued_cmd *qc,
+ 	u8 d_sense;
+ 	int i;
+ 
+-	/*
+-	 * The first two bytes of def_control_mpage are a header, so offsets
+-	 * in mpage are off by 2 compared to buf.  Same for len.
+-	 */
+-
+-	if (len != CONTROL_MPAGE_LEN - 2) {
+-		*fp = min(len, CONTROL_MPAGE_LEN - 2);
++	if (len != CONTROL_MPAGE_LEN) {
++		*fp = 1;
+ 		return -EINVAL;
+ 	}
+ 
+-	d_sense = buf[0] & (1 << 2);
++	d_sense = buf[2] & (1 << 2);
+ 
+ 	/*
+ 	 * Check that read-only bits are not modified.
+ 	 */
+ 	ata_msense_control(dev, mpage, false);
+-	for (i = 0; i < CONTROL_MPAGE_LEN - 2; i++) {
+-		if (i == 0)
+-			continue;
+-		if (mpage[2 + i] != buf[i]) {
++	for (i = 3; i < CONTROL_MPAGE_LEN; i++) {
++		if (mpage[i] != buf[i]) {
+ 			*fp = i;
+ 			return -EINVAL;
+ 		}
+@@ -3930,17 +3933,13 @@ static unsigned int ata_scsi_mode_select_xlat(struct ata_queued_cmd *qc)
+ 			goto invalid_param;
+ 		}
+ 
+-		pg_len = get_unaligned_be16(&p[2]);
+-		p += 4;
+-		len -= 4;
++		pg_len = get_unaligned_be16(&p[2]) + 4;
+ 	} else {
+ 		if (len < 2)
+ 			goto invalid_param_len;
+ 
+ 		spg = 0;
+-		pg_len = p[1];
+-		p += 2;
+-		len -= 2;
++		pg_len = p[1] + 2;
+ 	}
+ 
+ 	/*
 -- 
 2.53.0
 
