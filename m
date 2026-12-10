@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913827;
-	b=NXP/FIOgZxtUbcEwHN3VzYwm2u1flGQhSNZkiomNCEhCBEc4LJShhuigpNyqIFVr5iAx
-	 v4Mj2jd9kMZHKK/pAyvoLU636cNfL5j9B0jiVXAijsFtAhBBHT8q/N/RbhRapJsoW4jmW
-	 QgvAcbvvuE/w61Nwe5krN6/CNpvuLN5bXn7vFlmyIDkdwek1+Czoumgp+fumAiv9mKqL4
-	 nGLDMdYVnCm+lNEJB8w9jN3k7DzB2qdhQTtB+5rQn3w0BCL9buYonr0hvnac2HdtXkERs
-	 6uHQcWk1KJHpt/EnO7A0GAgIzEBaEfcc0fA2Q9QvArzU8HaH6fKSQepG6mLXClWwBTw==
+	t=1796913830;
+	b=QI3k0kP4TfvDoTkjrQN01BAQyy1czkPfX8UKev0rSZHpGMyXlPS+O7O1wj2T8XafhR1/
+	 ngwocWw8+Vo2Hvhy1wun1GJEPkOm4nqSLjNFpPdbGSFGOg051Du6JQSfbbIJb0oCgyH7a
+	 L14UJH0qXk59SlvqpAfBCfi+qe1s6wiAWBBrq8FgsRGUAZ9jnRIhNwfISHUAjbiRfGz30
+	 ey9Ztk0RRv94T177nbh4Qnhg/GXdPyqglKVn8Od56WUptOTqVQE3pxjl9rwA4tYNu0coT
+	 HQMtuLw5Y+XhMiTXKiHVynlMZfousBQfaewV9yrBAZmjWff1Sul2z2rJa3G7TAaiZiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=n/6VFlCwZnzS64ByJHgOt2wmwmNYehJiPG/dhSNbalM=;
-	b=fvQ/bTQaXke+RCmqGJhDNWoDl0XOm/mxug9SOsoqBRUtjaT+y+sw8NMM2s7sZ6Hxyhgo
-	 P664A9uXhvCDwaWP6OHClFk0gia53wWPSpNaan62isqnUHKn2u2j7+o6SkSCzwYRt7VpG
-	 ngSbUHLQwM8bDy7zjU8isJlVP6yo2Blm8IWoAWqqKMxOmiehVQbnk58/dODIqPUp2GGfY
-	 +SOrg61rGQU1hrqMGlruQxTgIZUebn1r29Yl4iNEIrkeQVaV8lU1ywSfcVxNfsXU3yCZ8
-	 WQQ+ecwo6IyGtemVYON4BiNZ6bNdlvtP4lb8lcpqxgx3OwTQNLGvaRZjJw+pL1aFKzQ==
+	bh=nPxFyk6PtME530eolUWJLcmADZvMRXteS5g2d21YtUc=;
+	b=4/nTtEHVa//qB+ZYRxJczpwhQzFAMTICz5SV0nuW2TrXcU6PrWjQ+4ssPoayef3e+7vj
+	 sft3vVrS9pUNLcbVIwMyWWqHucCRlpv/c64+ozj1ZIsIBkkUEnF3uiI87GxKvbhw6p7ba
+	 XHe0riQLTwVRYyeVzK68zJn2XTTYOfsPYOuMJ/Ye1Iz2GbEc8cY4nz/hnG8+6JqB04cpS
+	 R+EMzMLSyKePEEONOnRRs0T1WeVloK80fcVrx3vNX3lr+t0wkvCZZaKref8SkB5YA8qfk
+	 jZVcHVoQz7EYUErTPVs1ebQY3AMUhwZuWtt6ZKVzzmNXmF9gPZ+7cxRKb9TnP7NNgpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KKkIUjr0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9aBgMDd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5765606A330;
-	Thu, 10 Dec 2026 14:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 866CC606A32E;
+	Thu, 10 Dec 2026 14:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KKkIUjr0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26DB71F0092B;
-	Thu, 10 Dec 2026 14:43:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W9aBgMDd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBE011F00936;
+	Thu, 10 Dec 2026 14:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913827;
-	bh=n/6VFlCwZnzS64ByJHgOt2wmwmNYehJiPG/dhSNbalM=;
+	s=korg; t=1796913830;
+	bh=nPxFyk6PtME530eolUWJLcmADZvMRXteS5g2d21YtUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KKkIUjr0txjuJmlOFpD+bGRC41ZPwvbhgwtI3192P8yXAaH6Ni/QrtaQocNqNXwEE
-	 P/I+l7UpogcyZwLQTjuT8SqhhPpF0xcsoUOMizD+1SwcZ6OqGKNjPLiz6DrsWlzdih
-	 hyDHOBBKxwgPZ+u9SBiyNXMORcNcVt6BA1HBlY3A=
+	b=W9aBgMDdeNZN51Rh1chOacm83q0wBeUALbzO3FxHv1ie05KSjSu+KsDTNhqkZmjHC
+	 y/n19NhKbCeeBmuA6eWzl9ErKLkKDY2FghFzzhf8q/k/ucmXm7CvLgTXzOsqL1ns2Q
+	 mL2ojfzk/sjOXPNRx7v6PLGOUqeRxiFahWGhVzeQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
-	Wentao Liang <vulab@iscas.ac.cn>,
+	Melissa Wen <mwen@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 049/592] drm/vc4: Fix firmware reference leak in vc4_hvs_bind()
-Date: Thu, 10 Dec 2026 14:32:00 +0100
-Message-ID: <20261210134033.593172945@linuxfoundation.org>
+Subject: [PATCH 6.12 050/592] drm/vc4: Use DMA Resv to implement VC4 wait BO IOCTL
+Date: Thu, 10 Dec 2026 14:32:01 +0100
+Message-ID: <20261210134033.618686290@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,65 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Maíra Canal <mcanal@igalia.com>
 
-[ Upstream commit af200e91c7b996177aa90981b2f0e794b085d43a ]
+[ Upstream commit 21bd85f82ec20ddfc65ae999f49356c86fb68a8d ]
 
-The firmware reference taken via rpi_firmware_get() is leaked when
-either of the devm_clk_get() calls for the core or display clocks
-fails, as both error paths return without releasing it.
+Since the BOs used by VC4 have DMA Reservation Objects attached to
+them, waiting for seqnos to check BO availability is unnecessary.
+Instead, `drm_gem_dma_resv_wait()` can be used.
 
-Fix it by moving the firmware lookup below the clock lookups, so that
-the reference is taken right before the firmware property is read and
-released immediately afterwards.  The rpi_firmware_find_node() call
-moves with it: the device node reference it returns would otherwise be
-leaked by those same error paths.
-
-The candidate was found by our static analysis tooling, and this change
-was prepared with assistance from DeepSeek-V4.1-Flash and GPT-6.1-Sol.
-
-Fixes: 2a001ca00ad5 ("drm/vc4: hdmi: Rework hdmi_enable_4kp60 detection code")
-Cc: stable@vger.kernel.org
-Suggested-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20261106092016.2282805-1-vulab@iscas.ac.cn
 Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Reordered so the core clock lookup comes before the firmware node/reference block, since this tree has a single clock and no disp_clk hunk to anchor the move. ]
+Reviewed-by: Melissa Wen <mwen@igalia.com>
+Link: https://patchwork.freedesktop.org/patch/msgid/20241220134204.634577-3-mcanal@igalia.com
+Stable-dep-of: 43b85636ea0d ("drm/vc4: Drop BO usecnt before releasing the old FB")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_hvs.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/vc4/vc4_gem.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_hvs.c b/drivers/gpu/drm/vc4/vc4_hvs.c
-index a52c4843a9929..cb1a6d07ab419 100644
---- a/drivers/gpu/drm/vc4/vc4_hvs.c
-+++ b/drivers/gpu/drm/vc4/vc4_hvs.c
-@@ -860,6 +860,12 @@ static int vc4_hvs_bind(struct device *dev, struct device *master, void *data)
- 		struct device_node *node;
- 		unsigned int max_rate;
+diff --git a/drivers/gpu/drm/vc4/vc4_gem.c b/drivers/gpu/drm/vc4/vc4_gem.c
+index 663426844d16e..c2977adfbbc03 100644
+--- a/drivers/gpu/drm/vc4/vc4_gem.c
++++ b/drivers/gpu/drm/vc4/vc4_gem.c
+@@ -1112,8 +1112,10 @@ vc4_wait_bo_ioctl(struct drm_device *dev, void *data,
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+ 	int ret;
+ 	struct drm_vc4_wait_bo *args = data;
+-	struct drm_gem_object *gem_obj;
+-	struct vc4_bo *bo;
++	unsigned long timeout_jiffies =
++		usecs_to_jiffies(div_u64(args->timeout_ns, 1000));
++	ktime_t start = ktime_get();
++	u64 delta_ns;
  
-+		hvs->core_clk = devm_clk_get(&pdev->dev, NULL);
-+		if (IS_ERR(hvs->core_clk)) {
-+			dev_err(&pdev->dev, "Couldn't get core clock\n");
-+			return PTR_ERR(hvs->core_clk);
-+		}
-+
- 		node = rpi_firmware_find_node();
- 		if (!node)
- 			return -EINVAL;
-@@ -869,12 +875,6 @@ static int vc4_hvs_bind(struct device *dev, struct device *master, void *data)
- 		if (!firmware)
- 			return -EPROBE_DEFER;
+ 	if (WARN_ON_ONCE(vc4->gen > VC4_GEN_4))
+ 		return -ENODEV;
+@@ -1121,17 +1123,18 @@ vc4_wait_bo_ioctl(struct drm_device *dev, void *data,
+ 	if (args->pad != 0)
+ 		return -EINVAL;
  
--		hvs->core_clk = devm_clk_get(&pdev->dev, NULL);
--		if (IS_ERR(hvs->core_clk)) {
--			dev_err(&pdev->dev, "Couldn't get core clock\n");
--			return PTR_ERR(hvs->core_clk);
--		}
--
- 		max_rate = rpi_firmware_clk_get_max_rate(firmware,
- 							 RPI_FIRMWARE_CORE_CLK_ID);
- 		rpi_firmware_put(firmware);
+-	gem_obj = drm_gem_object_lookup(file_priv, args->handle);
+-	if (!gem_obj) {
+-		DRM_DEBUG("Failed to look up GEM BO %d\n", args->handle);
+-		return -EINVAL;
+-	}
+-	bo = to_vc4_bo(gem_obj);
++	ret = drm_gem_dma_resv_wait(file_priv, args->handle,
++				    true, timeout_jiffies);
+ 
+-	ret = vc4_wait_for_seqno_ioctl_helper(dev, bo->seqno,
+-					      &args->timeout_ns);
++	/* Decrement the user's timeout, in case we got interrupted
++	 * such that the ioctl will be restarted.
++	 */
++	delta_ns = ktime_to_ns(ktime_sub(ktime_get(), start));
++	if (delta_ns < args->timeout_ns)
++		args->timeout_ns -= delta_ns;
++	else
++		args->timeout_ns = 0;
+ 
+-	drm_gem_object_put(gem_obj);
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
