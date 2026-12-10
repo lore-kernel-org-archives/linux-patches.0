@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917702;
-	b=R7+ov1CMj5/+by0j+FtZfzD3Ty1ooKlJpkqASXDLVOO68xnZZg9CKkNq9qHMv3sQsaGC
-	 OCmSHBB/IRrmEZUkdKbzFO3+gGx1uMGa5EMW3BgkexTTTe/ult4B/129YyJpPTXSl061o
-	 m0uFjfNRb023hf/ZgEDJmme422ohGaMOCP5/Q4hZPdrLVfh0eae2GORzxZo7eCT8guQNp
-	 HCL/AQpUADWutvYCisKkmYcQhKrIY2roa+GEIe+eg2y4cVd/+BmmpGWQ2EYnoBwh8PNeP
-	 cd7P2QPEBBpwJS223HmsEb5kG8n7aH6c5A53s0TIJjOlqn4kbpL6P2u5vDv8Wc06WhQ==
+	t=1796917704;
+	b=qn/0FWe2RJuGGl0ODhdzZNtAvsLiB4MNGrWMrDYhctOVhyD5QMsY1TLiOe1/zoyP05ZC
+	 EatQSj7QKnFIJM3P9YfmzuV35SWZEziADdd2Zz1bq98eM0JGOb5kF2lomNdl54H/1NhIG
+	 7uA13kCrhnQuld6/62dmSneagwuvXOkZYOZCaGvg7P6VfomyJVZpzIJfL8IrwpDXkYcdK
+	 Hgw3kAznLd+h3l9ebPROG1nyKtP4GacNgm+kzpYZHjrp0CMCw2mqDnFW8Tqa+WD904WRj
+	 6Ju+OpBUzN3AgO71XAc2jUzH+mICP4hkV/YvmcmAr3g3enz8Nno+05aIEKZeSKOe2rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HyUM8wa4ehKNl7yGrLIUQd3MIFOdfW/ud5AKTTAQ/k8=;
-	b=01SQf46hY3ro/ylt0WSgBn7cme277yPND5vRKIxMtHX06QotM9471aBfK59bS7VQmKGR
-	 Wl45av2tujNUrBnAHHx6dsvLIGKVXLuaFVWxJAOohvifTCY/uwRKfVIpNSc+6Pb2SMw12
-	 tfvDQT31D6pjj9oV2fhTwlKWIMYTWdFkMSyRZcJyheHnOMjEmVk8/mXeBKyEhYVmXU/Hx
-	 HwHK4IUQwKKPwLX6T6dwYwTEKsbIsuMsTEc3+baB+93N1buHYHmngubiF1BM0vqylHOvM
-	 vEEx81UJseU8N9cQJ9+0FED6AK/g9t9DzaJvtwLHw4Yr1eLD3imVRoCVEJtIH6y/uFw==
+	bh=HtfkN6GGO6A4Xn64rJZj1AYdS8UhIq7OebPk5gPCZnk=;
+	b=uIluDwEKTGkbxYQabtlM8FQuStiep5eaH30KJ7jeiPVys/jsD4gXjHXB7x0C6OYbOlo/
+	 mHamv1NrClLdLkbvvy3GFD8OsQuqUpX10BWnM7zbEY/TGZ2RQitSU4N60oLbV6yXcZeMj
+	 2QrLHSt+XF1CzC8WKWAhakj3FpcK+a66x6h3x9AXCzrltzgE4vUrYYUYhhQTTTQgw41br
+	 bwV2a9EKelLjDkzxmhcuzO2+nx7G8NGPafmA6pNBrGyzmi1AUxewt/LXfPXW/SjRPvrT3
+	 FmDa+t4aFso30Y1MLF/Qcz6iJWNWawdznwXvSc4LiRz3XPh7xyRxZ34EgBUfX+JU8mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ahaMjrUH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EW/Epr8h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87FB606A31A;
-	Thu, 10 Dec 2026 15:48:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD98F606A325;
+	Thu, 10 Dec 2026 15:48:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ahaMjrUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 463531F00936;
-	Thu, 10 Dec 2026 15:48:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EW/Epr8h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4D31F0092B;
+	Thu, 10 Dec 2026 15:48:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917701;
-	bh=HyUM8wa4ehKNl7yGrLIUQd3MIFOdfW/ud5AKTTAQ/k8=;
+	s=korg; t=1796917704;
+	bh=HtfkN6GGO6A4Xn64rJZj1AYdS8UhIq7OebPk5gPCZnk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ahaMjrUH6WST424mgdzRG1XcgqCM7A6+j+v3s+9d5UvOVVlLsn174CsEwiv7g/H3E
-	 Zg/A4qd3bX3erHc/yu6GN6+j7oGngKFbLW0whJYdzH6/7o1fhZC5zF616PbmixMYGh
-	 VUYtfaqTFkiPGpZ0JjXyjwOI51RNSF0LanH8SOSU=
+	b=EW/Epr8hN/gJnU7VS1K7/glasWUrrZngvGOBzhcBBG8HvEsD+KIBx1xnCyjvz2epD
+	 9sLYE+5ZfF8lioGJ4ZrdDFXukgnbuL3AWqwGZjBUsrSY07mpFSXt5Tj7WBK0DzlgoD
+	 9F2oxb1T/Kj41S4RYfASPhmIhVSzBj48UNQDAzQ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 324/443] bpf: Take the attach type of the target for tail calls of an extension
-Date: Thu, 10 Dec 2026 14:38:47 +0100
-Message-ID: <20261210134028.720867823@linuxfoundation.org>
+Subject: [PATCH 6.1 325/443] bpf: Reserve cookie and ip in the trampoline for tail calls
+Date: Thu, 10 Dec 2026 14:38:48 +0100
+Message-ID: <20261210134028.745741816@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,62 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 3d6d222bb9794a054188e9304b5c5f0c30a83063 ]
+[ Upstream commit bf675c92165500367509fc126338ef3dea4611ed ]
 
-A prog array compares expected_attach_type. It is 0 for an extension at
-the time of the check, so the extension can call programs that were
-checked for another attach type, and cannot share an array with its
-target. Take the attach type of the target.
+The trampoline has a session cookie and the address of the function
+only when the program that is attached asks for them. After a tail call
+bpf_get_func_ip() returns what is on the stack, and
+bpf_session_cookie() points to the first argument, which the trampoline
+passes to the function:
 
-Fixes: 4540aed51b12 ("bpf: Enforce expected_attach_type for tailcall compatibility")
+  KASAN: maybe wild-memory-access in range [0x4141414141414148-0x414141414141414f]
+  RIP: 0010:vfs_truncate+0x32/0x450
+
+Ask for both when the program has a tail call.
+
+Fixes: 9b99edcae5c8 ("bpf: Add bpf_get_func_ip helper for tracing programs")
+Fixes: eeee4239dbb1 ("bpf: support fsession for bpf_session_cookie")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-7-alexei.starovoitov@gmail.com
-[ sashal: Added a local attach_type variable (overridden by saved_dst_attach_type for EXT progs) in bpf_prog_map_compatible(), whose older name and missing sleepable context differ from upstream. ]
+Link: https://patch.msgid.link/20261125032938.670542-9-alexei.starovoitov@gmail.com
+[ sashal: Dropped the fsession call_session_cookie block and moved the one-line call_get_func_ip = 1 change from fixups.c into verifier.c's tail-call fixup. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ kernel/bpf/verifier.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index 3470ec89042eb..2db67625234cc 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -2178,6 +2178,7 @@ static unsigned int __bpf_prog_ret0_warn(const void *ctx,
- bool bpf_prog_map_compatible(struct bpf_map *map,
- 			     const struct bpf_prog *fp)
- {
-+	enum bpf_attach_type attach_type = fp->expected_attach_type;
- 	enum bpf_prog_type prog_type = resolve_prog_type(fp);
- 	struct bpf_prog_aux *aux = fp->aux;
- 	enum bpf_cgroup_storage_type i;
-@@ -2187,6 +2188,9 @@ bool bpf_prog_map_compatible(struct bpf_map *map,
- 	if (fp->kprobe_override)
- 		return ret;
- 
-+	if (fp->type == BPF_PROG_TYPE_EXT)
-+		attach_type = aux->saved_dst_attach_type;
-+
- 	spin_lock(&map->owner_lock);
- 	/* There's no owner yet where we could check for compatibility. */
- 	if (!map->owner) {
-@@ -2196,7 +2200,7 @@ bool bpf_prog_map_compatible(struct bpf_map *map,
- 		map->owner->type  = prog_type;
- 		map->owner->jited = fp->jited;
- 		map->owner->xdp_has_frags = aux->xdp_has_frags;
--		map->owner->expected_attach_type = fp->expected_attach_type;
-+		map->owner->expected_attach_type = attach_type;
- 		map->owner->attach_func_proto = aux->attach_func_proto;
- 		for_each_cgroup_storage_type(i) {
- 			map->owner->storage_cookie[i] =
-@@ -2210,7 +2214,7 @@ bool bpf_prog_map_compatible(struct bpf_map *map,
- 		      map->owner->xdp_has_frags == aux->xdp_has_frags;
- 		if (ret &&
- 		    map->map_type == BPF_MAP_TYPE_PROG_ARRAY &&
--		    map->owner->expected_attach_type != fp->expected_attach_type)
-+		    map->owner->expected_attach_type != attach_type)
- 			ret = false;
- 		for_each_cgroup_storage_type(i) {
- 			if (!ret)
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 3194b8f67c691..9dca1d522a613 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -14395,6 +14395,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+ 			 * the program array.
+ 			 */
+ 			prog->cb_access = 1;
++			prog->call_get_func_ip = 1;
+ 			if (!allow_tail_call_in_subprogs(env))
+ 				prog->aux->stack_depth = MAX_BPF_STACK;
+ 			prog->aux->max_pkt_offset = MAX_PACKET_OFF;
 -- 
 2.53.0
 
