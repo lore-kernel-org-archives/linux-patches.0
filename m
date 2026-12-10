@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913099;
-	b=xNbwHBBMI1IoUHSsA+ly33tM+7OLYrBB/AkpzC82YXdpxtrZgR53GwKraROSAqpwa4+x
-	 yE3lxjoIv9Y09qNrrzIPDDvvdDQHlWt7tysJWPdVXxkAWYwQb600VjDM6fbfG2lLHlt8B
-	 /GNtcfneEQWhwREhsMnmXftJsqo+u9NtQmaToUTh3or9XrPlmSahs7wb1lH/SKRRgjvjS
-	 vSrVbjLq3r4Ow2un/ROAUqJ7aHel0M/HznNzTLgTRD/rpeKOJ42fB9AO9kcxMlbm5TcNB
-	 20Th3iv1SWLcGqChypDgRN0o26FOVgsTYyw1kEYihWYHP8h60SDsnbyq6v0ZFxSJoew==
+	t=1796913102;
+	b=zPLBBuVsCHB+2yUCITA8A+WWhAU/0WGhklBYCEb2pmdiHmvL1jB1WfhJBGPa0TaIkws/
+	 KNFGhHZECDcHlzhBwgap2KRwFa2Yu0lYRR64jer7tcPY6htv54ba79QuMbVDqhTwmgqFr
+	 Elv/KPcT+Z7KELt2P1qhHOpEpHt9gW6Pz7oXEan+Wh4kEdt+eccFIfgjMkfNpNZno5qdG
+	 Z3VlmR8cdbPRbmLlxHy/XuFtaZwTjuw9ImjeU24PrHxIGwEVMVis2MCFj0/YaAlOEVI8u
+	 vXlIlzu1l99t/UM8nqyzsX8KnOX2pLY/c/3fl3eNpJftLBfhgEr/5jYEwG9ycm9BYbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913102;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o5RKe9Uwwu60sRVk6akud+Qf3GA2nhX/+ELYDBEVHyw=;
-	b=iratJ0rgDXj8rOBlNy7i+yJqpo1dQKurTD9/IKfw9kiiEhfLMTKaeAzpsOo8LYAwbjog
-	 lm/QEy8xtOUqI+z3PpKB2Fi2QUslef/EWx1qGYxlA0OhYrCnnqLiiQKjGOQKB8a2A5Vvw
-	 pX87dcdGVFTvzsA5ScyW4Vch0VOpfOvTahGWhObhd+3PdAZAJfIua2kfd5aYnUujyVkxN
-	 cT+1hf8Av++8hq8tAzcSfE09WxpwtRx7FZdGQw24hur7nyUJirLrsdueXUchIwIrEONgz
-	 NvuoUtAGjDjZWFJKk5DA/PHGEeE7LV9ZKi3NJ1LiHJyqWQ7r4YwJo7uSujez+ac6UPQ==
+	bh=ENEzs08S9tspffx8W/WzwYkEabmylEzpzu27A00I4Ek=;
+	b=y4+zjW9HCnra6tUGHrxbiDIpy3qxVcNtwP9AV697ozuRpFx8dSQbounNjPmxzEBguCX+
+	 Iczp3rKO8OnxyJ8pJ53Ybkpq8qoAN4z+EzcHSW6/ySSc6vjp70YdRa5EwXr4hvkVa44I8
+	 Et3fs2r4IE/U9DHPQOqPDqCqYTm0DWQujSO71J7UkDzESZBPT+McRzEd8+taRKO3rU64N
+	 gbuawrdbOPAxUXuFBR4DyiZjHCuEc+BKn76auDLskzEoVYRG0sgnUnxj/Pfs1BVaRvxHj
+	 Dq4i2nU7NV8gqrGwoBZ7DTmsC3c5jPxKSWJXH/OcJHeIMr/RrcJTLMIMvKQ/lcK0OEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J+Q5khPN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mt46oR0K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CCE606A31A;
-	Thu, 10 Dec 2026 14:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D245606A31D;
+	Thu, 10 Dec 2026 14:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J+Q5khPN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7711D1F0092B;
-	Thu, 10 Dec 2026 14:31:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mt46oR0K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595B11F00936;
+	Thu, 10 Dec 2026 14:31:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913099;
-	bh=o5RKe9Uwwu60sRVk6akud+Qf3GA2nhX/+ELYDBEVHyw=;
+	s=korg; t=1796913101;
+	bh=ENEzs08S9tspffx8W/WzwYkEabmylEzpzu27A00I4Ek=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J+Q5khPNG0oWAqvFLnJG3Lzi8BswOFd+z440qK5l94t1AmjQKqB+ztktjIdIOzzh/
-	 XP5mZrateXwJGyXYvhzf3cIjzG1gZExcTuHzK8D2Soq5aUFIo0ybj9OBsYyX3RRaUZ
-	 DFHekfOZH5dgWLn6C8V2SoLLyT4iXnzEw3mmOyAo=
+	b=mt46oR0KRndc2KBt/zFNOeqDAENqwlvPtndrW0+uwVMy7csC1q7SZMLIObIi71U96
+	 5Xxmz1k/hcJ8saNutsbyKNVtkvLi7LQvaB3eYplpNoKcYN5Yu3kYyuIEP/4hl51u56
+	 PZfmzdA9daVlad2hUQpoE3Hqi+avQp7N7AZ7qrWc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Orgad Shaneh <orgads@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 355/588] net: mana: fix XDP_REDIRECT of pre-allocated RX buffers
-Date: Thu, 10 Dec 2026 14:37:07 +0100
-Message-ID: <20261210134041.088818405@linuxfoundation.org>
+Subject: [PATCH 6.18 356/588] cgroup/cpuset: Protect current->mems_allowed read in cpuset_fork()
+Date: Thu, 10 Dec 2026 14:37:08 +0100
+Message-ID: <20261210134041.110670118@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,142 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Waiman Long <longman@redhat.com>
 
-[ Upstream commit 67869597fab06abaa5b977cb7004532269fc960b ]
+[ Upstream commit a25cc4c75fdd8921f160bc3950665889eba7374b ]
 
-mana_pre_alloc_rxbufs() fills the RX rings with plain pages from
-dev_alloc_pages() (from_pool == false), but the rxq is registered with
-MEM_TYPE_PAGE_POOL and mana_run_xdp() builds every xdp_buff with that
-rxq info. mana_rx_skb() frees a !from_pool buffer correctly on
-XDP_PASS, XDP_TX and XDP_DROP, but a redirected buffer is freed through
-its memory model: __xdp_return() hands the plain page to
-page_pool_put_full_netmem(). This triggers the WARN in
-include/net/page_pool/helpers.h, breaks the page refcount, RX refills
-fail and the queue stops receiving.
+Reading mems_allowed of the current task outside of cpuset_mutex critical
+section should be protected by using mems_allowed_seq seqlock as the
+nodemask can be updated concurrently leading to a torn read. Such
+protection is currently not implemented in cpuset_fork() for the
+!CLONE_INTO_CGROUP case. As a result, the child task may inherit an empty
+or corrupted mems_allowed nodemask. This violates NUMA memory policy
+constraints and causes subsequent page allocations to unconditionally
+fail, potentially leading to crashes or spurious OOM killer invocations
+for the child task.
 
-The pre-allocated buffers fill the whole ring of every rxq created by
-an MTU change, by ethtool -L / -G and, since
-commit 730ff06d3f5c ("net: mana: Use page pool fragments for RX buffers
-instead of full pages to improve memory efficiency."), by every XDP
-attach and detach. So on current kernels the first ring of redirected
-packets after attaching an XDP program always hits this.
+Fix that by using a read_mems_allowed_begin/read_mems_allowed_retry()
+loop to protect the mems_allowed read.
 
-Reproduced on 7.2.11, and on 6.12.113 after ethtool -L, on an Azure
-MANA VF: an XDP program that redirects UDP to an XSKMAP with an AF_XDP
-socket in copy mode gives WARNINGs at __xdp_return+0x249 (stack
-__xsk_map_redirect, xdp_do_redirect, mana_run_xdp, mana_poll), then
-the queue stops.
-
-Give each rxq a second xdp_rxq_info registered with
-MEM_TYPE_PAGE_SHARED, the model these buffers had before the page pool
-was added, and use it for buffers that are not from the pool. Those
-buffers are already DMA-unmapped by mana_refill_rx_oob() before XDP
-runs, and page_frag_free() frees them whatever their order. Allocating
-the pre-allocated buffers from the page pool instead would need the
-pools to exist before the rxqs and to outlive them, a much larger
-change.
-
-Found, fixed and tested with an AI coding assistant (Claude Code).
-
-Fixes: b1d13f7a3b53 ("net: mana: Add page pool for RX buffers")
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Link: https://patch.msgid.link/20261102064324.806414-1-orgads@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Dropped the unrelated DIM-work lines from the trailing context in mana_create_rxq(), since that code is missing here; the xdp_rxq_shared registration is otherwise unchanged. ]
+Fixes: 06f4e9489891 ("cpuset: make sure new tasks conform to the current config of the cpuset")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/bug/linux-601100b4-fa77-45fd-99f9-bfbd4385201f
+Signed-off-by: Waiman Long <longman@redhat.com>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: adapted if (cs == oldcs) context to the tree's existing if (same_cs) condition; the fix itself is unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microsoft/mana/mana_bpf.c |  9 +++++++--
- drivers/net/ethernet/microsoft/mana/mana_en.c  | 11 ++++++++++-
- include/net/mana/mana.h                        |  5 ++++-
- 3 files changed, 21 insertions(+), 4 deletions(-)
+ kernel/cgroup/cpuset.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_bpf.c b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-index caf77991a54e9..3903f83e12f1c 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_bpf.c
-@@ -78,7 +78,8 @@ int mana_xdp_xmit(struct net_device *ndev, int n, struct xdp_frame **frames,
- }
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index 60e650ff5e623..a2e9b5ccabc7c 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -4016,11 +4016,20 @@ static void cpuset_fork(struct task_struct *task)
+ 	rcu_read_unlock();
  
- u32 mana_run_xdp(struct net_device *ndev, struct mana_rxq *rxq,
--		 struct xdp_buff *xdp, void *buf_va, uint pkt_len)
-+		 struct xdp_buff *xdp, void *buf_va, bool from_pool,
-+		 uint pkt_len)
- {
- 	struct mana_stats_rx *rx_stats;
- 	struct bpf_prog *prog;
-@@ -90,7 +91,11 @@ u32 mana_run_xdp(struct net_device *ndev, struct mana_rxq *rxq,
- 	if (!prog)
- 		goto out;
+ 	if (same_cs) {
++		unsigned int seq;
++
+ 		if (cs == &top_cpuset)
+ 			return;
  
--	xdp_init_buff(xdp, PAGE_SIZE, &rxq->xdp_rxq);
-+	/* A redirected buffer is freed by its memory model, so a buffer not
-+	 * from the page pool must not claim MEM_TYPE_PAGE_POOL.
-+	 */
-+	xdp_init_buff(xdp, PAGE_SIZE,
-+		      from_pool ? &rxq->xdp_rxq : &rxq->xdp_rxq_shared);
- 	xdp_prepare_buff(xdp, buf_va, rxq->headroom, pkt_len, true);
- 
- 	act = bpf_prog_run_xdp(prog, xdp);
-diff --git a/drivers/net/ethernet/microsoft/mana/mana_en.c b/drivers/net/ethernet/microsoft/mana/mana_en.c
-index fb895df97fc47..e7f1df8dd30cb 100644
---- a/drivers/net/ethernet/microsoft/mana/mana_en.c
-+++ b/drivers/net/ethernet/microsoft/mana/mana_en.c
-@@ -1956,7 +1956,7 @@ static void mana_rx_skb(void *buf_va, bool from_pool,
+ 		set_cpus_allowed_ptr(task, current->cpus_ptr);
+-		task->mems_allowed = current->mems_allowed;
++		/*
++		 * A cpuset.mems update can update current->mems_allowed
++		 * concurrently, so retry it again if it really happens.
++		 */
++		do {
++			seq = read_mems_allowed_begin();
++			task->mems_allowed = current->mems_allowed;
++		} while (read_mems_allowed_retry(seq));
  		return;
  	}
  
--	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, pkt_len);
-+	act = mana_run_xdp(ndev, rxq, &xdp, buf_va, from_pool, pkt_len);
- 
- 	if (act == XDP_REDIRECT && !rxq->xdp_rc)
- 		return;
-@@ -2536,6 +2536,9 @@ static void mana_destroy_rxq(struct mana_port_context *apc,
- 	if (xdp_rxq_info_is_reg(&rxq->xdp_rxq))
- 		xdp_rxq_info_unreg(&rxq->xdp_rxq);
- 
-+	if (xdp_rxq_info_is_reg(&rxq->xdp_rxq_shared))
-+		xdp_rxq_info_unreg(&rxq->xdp_rxq_shared);
-+
- 	if (rxq->rxobj != INVALID_MANA_HANDLE)
- 		mana_destroy_wq_obj(apc, GDMA_RQ, rxq->rxobj);
- 
-@@ -2810,6 +2813,12 @@ static struct mana_rxq *mana_create_rxq(struct mana_port_context *apc,
- 	WARN_ON(xdp_rxq_info_reg_mem_model(&rxq->xdp_rxq, MEM_TYPE_PAGE_POOL,
- 					   rxq->page_pool));
- 
-+	/* The pre-allocated buffers (mana_pre_alloc_rxbufs) are plain pages */
-+	WARN_ON(xdp_rxq_info_reg(&rxq->xdp_rxq_shared, ndev, rxq_idx,
-+				 cq->napi.napi_id));
-+	WARN_ON(xdp_rxq_info_reg_mem_model(&rxq->xdp_rxq_shared,
-+					   MEM_TYPE_PAGE_SHARED, NULL));
-+
- 	napi_enable_locked(&cq->napi);
- 
- 	mana_gd_ring_cq(cq->gdma_cq, SET_ARM_BIT);
-diff --git a/include/net/mana/mana.h b/include/net/mana/mana.h
-index f03438a4b1dbd..685c11f653b45 100644
---- a/include/net/mana/mana.h
-+++ b/include/net/mana/mana.h
-@@ -359,6 +359,8 @@ struct mana_rxq {
- 
- 	struct bpf_prog __rcu *bpf_prog;
- 	struct xdp_rxq_info xdp_rxq;
-+	/* For buffers not from the page pool (from_pool == false) */
-+	struct xdp_rxq_info xdp_rxq_shared;
- 	void *xdp_save_va; /* for reusing */
- 	bool xdp_flush;
- 	int xdp_rc; /* XDP redirect return code */
-@@ -594,7 +596,8 @@ void mana_xdp_tx(struct sk_buff *skb, struct net_device *ndev);
- int mana_xdp_xmit(struct net_device *ndev, int n, struct xdp_frame **frames,
- 		  u32 flags);
- u32 mana_run_xdp(struct net_device *ndev, struct mana_rxq *rxq,
--		 struct xdp_buff *xdp, void *buf_va, uint pkt_len);
-+		 struct xdp_buff *xdp, void *buf_va, bool from_pool,
-+		 uint pkt_len);
- struct bpf_prog *mana_xdp_get(struct mana_port_context *apc);
- void mana_chn_setxdp(struct mana_port_context *apc, struct bpf_prog *prog);
- int mana_bpf(struct net_device *ndev, struct netdev_bpf *bpf);
 -- 
 2.53.0
 
