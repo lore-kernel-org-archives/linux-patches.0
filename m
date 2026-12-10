@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910391;
-	b=sfu1hg5wslYvbxo4xchrQ1PFnlygqtONBwCql+oDFi9h9DrXgJy52VtxzeRxvkgknYSL
-	 SL6zXo+H0s8YoW0viq63ObbAzg2VeT8O9W00L15HJeDlrJM/VfBZ6gCkO/UvnWce/Xius
-	 d2sONgjYxSZ8ERR9SqLI4azoGL4Ne82NLllW5b3/Y/wrkuO0Wd1PWPxIn752F07ihrL53
-	 rAPMydeiOkV7PgkciqQTAxw45/hTLI9+HoHViA76fXooun9Y1rBnCZ7MqQ4jIOmHPNr4b
-	 RYdQBFFLQDboqlxmdoV3Vzf2w/ZDB/kwUS9lY3KRXVS2ZkeBPcqso8MH1r393956Ibg==
+	t=1796910394;
+	b=Vbi0ef9wfzTMyGgFwN3LdHcc+OUE+lEr0EdYp9u79M80Lzhv14qC4JECt+CAhLTp41Oi
+	 9MVhMEO+BCaPr2+GJwAUVXZ3dNz8tFPt3eaPXYj2G/DNKx/skk73L0iaL5NbyP38vgg6l
+	 9rjqZ9yLIxOm6uwTVodbYxCrMm2K2ER+xWa4dih5hp4tLVkhm7WDHr/bbZr1H++bYuQwQ
+	 fEdpO1VUdkVuQU38b5xjVOa5iqXuuE8nfDwGz0+KtGjjfXdXsXhZ/8nr8Tf+PIrSi+M8+
+	 e2rNdVoOj0jGnGlIxCHJqebb7NBtYkNLcZjZQ0SDp2IYqNzirtCMm8mRYMZFVKlC7BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910394;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mvgbbavpgzb3tDKUAN3Nw/DCwCrHHNdZW8/eyLmPc88=;
-	b=FKMcpoJKc8gdXElH4Og4ZACLYUSpV340FSVhl9WGd8UIT117eo/49oy5UJfVOJvoZ1kQ
-	 wY0EVn07iRcIoPducLthxpM93OihagBeR/bDdOO/Qg1Zu9qthhl8TGL/yO7X8ThKrna9i
-	 MOEpbp87s/ostrBzDEHn2wapB8spPoqcw4cL6rbyrKnCZ08nxNoa2+83RoB3+tV7oWjAD
-	 SLUfDbNqxvQRV2RrivebrWUvTQjaQ9YToz+T2o6k3I2FFtmsLof3Vgi2cIgZhcHaF8tiv
-	 r3QTXsZOxxxPCUAY+kczby6CTueofmqdrRhxR26SG7wMwo3rRMHoJaJ1j3FFe3i3Y9w==
+	bh=/KF2KTyUTomPWJiOLfLxbtBxhiHyXtWLKqBVb+sKXmQ=;
+	b=T74UvEMA5S6xb4dSzjbkOsaJxCOij64bgTJnd9+1sK9x+Dg+NVQelQTCv8EbQZ5y4goX
+	 iEmK1Sf/5amzrOuUCvaCA5U7HqEGzHMa01+2AMJdvi+wobuD77MB/Itv6gwceOYMudzWn
+	 eQQG7IawdD8GmoklxL0mOa7i1nfCj84OYJ0XzBlEnap6TMywAmBW9F5KxbXDQXlTQAXEr
+	 uI/z3gq4d/xeuYWrGR3J2c+B2WfqTNV1OD2JK/EyvdWCw6nfVi5n4991dL+fttJfVEttz
+	 hpGwjXFPNvtnFFVhi9cfNRsiMzodo07y3urHHULYhAQL+WWnzuDnJqxqjmbVg8q/OSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FkTxxYqq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wTbniGF9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C3B0606A325;
-	Thu, 10 Dec 2026 13:46:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B5F606A31A;
+	Thu, 10 Dec 2026 13:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FkTxxYqq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7E321F0092B;
-	Thu, 10 Dec 2026 13:46:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wTbniGF9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C02A71F0092B;
+	Thu, 10 Dec 2026 13:46:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910391;
-	bh=Mvgbbavpgzb3tDKUAN3Nw/DCwCrHHNdZW8/eyLmPc88=;
+	s=korg; t=1796910394;
+	bh=/KF2KTyUTomPWJiOLfLxbtBxhiHyXtWLKqBVb+sKXmQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FkTxxYqqMmEfj/ns9eLDAertS+Owm6yYTUruWmGoqdD+FnvPg8v84wwYnVH1mP8vk
-	 mmh9ocYySmausqhb16gBwh8cnJn99WsU71sYbkQjW1fbv0up+JgICudl7sCswwm9rM
-	 yYHRahzgMrr4dpl5B6VqLGyh7wt8V6UD2TN77zV0=
+	b=wTbniGF9606ReP4AMftyHKMDH+zVD1eiQ2Ko+KtyyV6QnrIilPBAbWFS4IuctffKz
+	 UoyOgUOhyVs5NAh1mATOBAbAGQOBqA2q2bhiyOr3Y5HvkLKFeb6Bz08o3QjXEcAQB7
+	 rCoAUpwL+dTZ1oWvsSEVpJ+HeeMqpWAO1diSgzPw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 096/509] mm/madvise: fix MADV_FREE handling for PMD-mapped THPs
-Date: Thu, 10 Dec 2026 14:34:03 +0100
-Message-ID: <20261210134025.918467890@linuxfoundation.org>
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Daniel Wade <danjwade95@gmail.com>
+Subject: [PATCH 7.3 097/509] mm/memory: mark unshare copies dirty to fix MADV_FREE data loss
+Date: Thu, 10 Dec 2026 14:34:04 +0100
+Message-ID: <20261210134025.943990041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,212 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Daniel Wade <danjwade95@gmail.com>
 
-commit 18d1998802d770b29ec112175e0608f6c4bb0bdb upstream.
+commit e81dfb6df941a84ec004b1eff0a5492ca919d537 upstream.
 
-After MADV_FREE cleared the dirty flag of an anonymous folio, reclaim will
-later free the folio without writing it back if no mappings are dirty.
+wp_page_copy() only calls pte_mkdirty() for write faults, so the copy it
+makes for FAULT_FLAG_UNSHARE comes out clean. Nothing marks the folio
+dirty either and there is no swap entry.
 
-If our folio is still in the swap cache, the swap entries then point at
-swap slots that were never written, exposing stale content of the swap
-device. Bad.
+Unshare faults come from R/O GUP pins, like process_vm_readv() on a page
+shared with a child. If the process forks after the pin is gone,
+MADV_FREE in one of them marks the folio lazyfree and reclaim frees it.
+The other process then reads zeroes.
 
-madvise_free_pte_range() therefore frees the swap slots first, and skips
-the folio if that is impossible. madvise_free_huge_pmd() does not, and a
-PMD-mapped THP can be in the swap cache if try_to_unmap() failed during
-reclaim, for example due to a racing mlock().
+Mark the copy's PTE dirty. pte_mkdirty() also sets soft-dirty on x86, so
+take soft-dirty from the old PTE in both directions.
 
-Further, madvise_free_huge_pmd() checks whether the THP is mapped by
-other processes before taking the folio lock. Another process that still
-has swap entries for the THP can concurrently map it from the swap cache,
-and we might end up clearing the dirty flag of a shared folio.
+Side effect: smaps and numa_maps count an unshare copy as Private_Dirty
+or Shared_Dirty rather than _Clean.
 
-Fix it by factoring out the folio handling of madvise_free_pte_range()
-into madvise_free_try_prepare_folio(), and using it for PMD-mapped THPs
-as well. Hopefully this prevents further bugs.
-
-For PMD-mapped THPs, this change implies:
-
-1. We free the swap slots of a THP in the swap cache, and skip the THP if
-   that is impossible.
-2. We check the mapcount under the folio lock.
-3. We no longer lock and check THPs that are neither dirty nor in the
-   swap cache, just like for PTE-mapped folios.
-
-For PTE-mapped folios, this means:
-
-4. We check the mapcount once before taking the folio lock, to not lock
-   folios that are mapped by other processes.
-
-Only compile madvise_free_huge_pmd() with CONFIG_ADVISE_SYSCALLS to keep
-!CONFIG_ADVISE_SYSCALLS builds working.
-
-Chris and Sashiko reported the missing swap cache handling for PMD-mapped
-THPs, the other issue was found by code inspection.
-
-This has medium urgency.
-
-Fixes: bd4c82c22c36 ("mm, THP, swap: delay splitting THP after swapped out")
+Fixes: c89357e27f20 ("mm: support GUP-triggered unsharing of anonymous pages")
+Suggested-by: David Hildenbrand (Arm) <david@kernel.org>
 Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-202086@kernel.org/
-Acked-by: Michal Hocko <mhocko@suse.com>
-Acked-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261119-madv_free_thp-v1-1-a312919e1ee5@kernel.org
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261117100622.807-1-danjwade95@gmail.com
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/huge_memory.c |   19 +++++-----------
- mm/internal.h    |    1 
- mm/madvise.c     |   65 ++++++++++++++++++++++++++++---------------------------
- 3 files changed, 41 insertions(+), 44 deletions(-)
+ mm/memory.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -2422,6 +2422,7 @@ out_map:
- 	return 0;
- }
- 
-+#ifdef CONFIG_ADVISE_SYSCALLS
- /*
-  * Return true if we do MADV_FREE successfully on entire pmd page.
-  * Otherwise, return false.
-@@ -2457,20 +2458,12 @@ bool madvise_free_huge_pmd(struct mmu_ga
- 		goto out;
- 
- 	/*
--	 * If other processes are mapping this folio, we couldn't discard
--	 * the folio unless they all do MADV_FREE so let's skip the folio.
--	 */
--	if (folio_maybe_mapped_shared(folio))
--		goto out;
--
--	if (!folio_trylock(folio))
--		goto out;
--
--	/*
- 	 * If user want to discard part-pages of THP, split it so MADV_FREE
- 	 * will deactivate only them.
- 	 */
- 	if (next - addr != HPAGE_PMD_SIZE) {
-+		if (folio_maybe_mapped_shared(folio) || !folio_trylock(folio))
-+			goto out;
- 		folio_get(folio);
- 		spin_unlock(ptl);
- 		split_folio(folio);
-@@ -2479,9 +2472,8 @@ bool madvise_free_huge_pmd(struct mmu_ga
- 		goto out_unlocked;
- 	}
- 
--	if (folio_test_dirty(folio))
--		folio_clear_dirty(folio);
--	folio_unlock(folio);
-+	if (!madvise_free_try_prepare_folio(folio, 1))
-+		goto out;
- 
- 	if (pmd_young(orig_pmd) || pmd_dirty(orig_pmd)) {
- 		pmdp_invalidate(vma, addr, pmd);
-@@ -2499,6 +2491,7 @@ out:
- out_unlocked:
- 	return ret;
- }
-+#endif /* CONFIG_ADVISE_SYSCALLS */
- 
- static inline void zap_deposited_table(struct mm_struct *mm, pmd_t *pmd)
- {
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -64,6 +64,7 @@ void lru_add_drain_cpu(int cpu);
- void lru_add_drain_cpu_zone(struct zone *zone);
- void folio_deactivate(struct folio *folio);
- void folio_mark_lazyfree(struct folio *folio);
-+bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
- 
- /* mm/vmscan.c */
- unsigned long zone_reclaimable_pages(struct zone *zone);
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -660,6 +660,38 @@ static long madvise_pageout(struct madvi
- 	return 0;
- }
- 
-+bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings)
-+{
-+	if (!folio_test_swapcache(folio) && !folio_test_dirty(folio))
-+		return true;
-+
-+	if (folio_mapcount(folio) != nr_mappings || !folio_trylock(folio))
-+		return false;
-+
-+	/*
-+	 * KSM folios can gain new mappings at any time, so we must
-+	 * not clear their dirty flag.
-+	 */
-+	if (folio_test_ksm(folio))
-+		goto unlock;
-+
-+	/*
-+	 * Check under the folio lock that the folio is exclusive: we own all
-+	 * mappings, and there are no references from swap entries.
-+	 */
-+	if (folio_mapcount(folio) != nr_mappings)
-+		goto unlock;
-+	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
-+		goto unlock;
-+
-+	folio_clear_dirty(folio);
-+	folio_unlock(folio);
-+	return true;
-+unlock:
-+	folio_unlock(folio);
-+	return false;
-+}
-+
- static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
- 				unsigned long end, struct mm_walk *walk)
- 
-@@ -752,37 +784,8 @@ static int madvise_free_pte_range(pmd_t
- 			}
- 		}
- 
--		if (folio_test_swapcache(folio) || folio_test_dirty(folio)) {
--			if (!folio_trylock(folio))
--				continue;
--			/*
--			 * KSM folios can gain new mappings at any time, so we must
--			 * not clear their dirty flag.
--			 */
--			if (folio_test_ksm(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			/*
--			 * If we have a large folio at this point, we know it is
--			 * fully mapped so if its mapcount is the same as its
--			 * number of pages, it must be exclusive.
--			 */
--			if (folio_mapcount(folio) != folio_nr_pages(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			if (folio_test_swapcache(folio) &&
--			    !folio_free_swap(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			folio_clear_dirty(folio);
--			folio_unlock(folio);
--		}
-+		if (!madvise_free_try_prepare_folio(folio, folio_nr_pages(folio)))
-+			continue;
- 
- 		if (pte_young(ptent) || pte_dirty(ptent)) {
- 			clear_young_dirty_ptes(vma, addr, pte, nr, cydp_flags);
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -4086,8 +4086,11 @@ static vm_fault_t wp_page_copy(struct vm
+ 		entry = folio_mk_pte(new_folio, vma->vm_page_prot);
+ 		entry = pte_sw_mkyoung(entry);
+ 		if (unlikely(unshare)) {
++			entry = pte_mkdirty(entry);
+ 			if (pte_soft_dirty(vmf->orig_pte))
+ 				entry = pte_mksoft_dirty(entry);
++			else
++				entry = pte_clear_soft_dirty(entry);
+ 			if (pte_uffd(vmf->orig_pte)) {
+ 				entry = pte_mkuffd(entry);
+ 				if (userfaultfd_rwp(vma))
 
 
