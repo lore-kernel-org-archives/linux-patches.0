@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916460;
-	b=uHghVqMgoiQU5rxuxqAkzvA9R74FqtcThnO48adj8n4LrpLBSaicXIBrVWNfg00poxvQ
-	 cukEbHYQLPSWn3Zy9+KmX4doLCkhkSlSfJdCpp9mJDAvghgCEyIrByshMemxXD7NfZwO1
-	 fGdd3OcMKQJZm39Sf6YjO4xq/qKN4CdH8t7gx4OL12x3EhEUq0naspczHu0qkeCx0geuV
-	 KyW7wev8J2uCdNWTy/nKx+q1qTGbRSUJkKCmj25ErOic1lPy8OwBCv2NB39HSpcjHq5Am
-	 MkhNmzX+pMqKBTaVIORK173+xlyrnjBYzrdVSTDC07dS6D6rQRQscfmolJrTJ6S9Etw==
+	t=1796916462;
+	b=AgP50UTOTnhuGRhsrIGhOF2ORztVhTYDlEYYFQ8+tvgs7wlcA/4ZOCYDpMXNxA+lXNrR
+	 HPSqKJenfwLFQ+QuEHM3PC8AsYlGIwSEZfgJW6E75Lht+U2VXenrs6yZ0zklZ9E/1avlM
+	 IfrspQM4GGGaSwbTsZz7uUsIpj92yVFcJnxYpD3GwSHD1HlhRtju8SsltDYVemN9PA9Te
+	 nKikJQkvI/8Vtcqt4ChR/wGbSjllyXdbT1B+lSPLnq95xKCs6V/6vYuSCAUdo8GnM6jii
+	 eHYRTnOlzf45EBI3eoT1ACmzOGaWq8M+ZEw3lcNXGXKgF4511eDO8kpp+4m4Id3O5Ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916460;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916462;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xDeJvqRPBN0XMitDVU4pU3XdylI+qp2SOXtCa5y1TJE=;
-	b=fwXhaA7Q8O1Q6CygxYmlXxylu71YfgYu/DYwL13zbvb1bUypRjAAquorKOAU5BYPASGU
-	 A/1vHCjKqJeAn9+sQFSq4myE1yZFMTl5FM79y+zFpUHzQ4OD9FMLgJma2cfTsPPyQZwDE
-	 HK2EwnuYOffNK/k5EzqSfYu7FKGXCjvrk2pRQ3bnEerfdMaXZTPxEivpAcFjwbwksdWs8
-	 yjd1R/UhcH51r+qA/UEx52cVX+jGKJ/aIeeb5UsohZUugSLTCGBmo+BcTgaOUEeMuBdP7
-	 qrRc4aLsjqk2lnxvDcb8Njfa4d3Io7RVBSMbAj2gx9uVB3egI1tr8nHDwnKsQV82UNA==
+	bh=ujE5q84SHP2O3IKtLcx2Xinf8Yh9W8/GVM7BqEAmMiU=;
+	b=Iky+906bnwkU+UAX5Kc2lpKo33nk5Blt/pIzAYZO5Gn18OsLkCIl+CEobxg0bhGBvaU/
+	 48Ox1K8WD9Mrm04WnjzbWwS2GDAYZfC/RYJXcHdspw53hhgQ/3rvporKPzwSXuxRPAHWw
+	 lsrVL6P06EBYXxN7nYjMKDLss01dokz1tdhPHnnzdxQFIcE4W3gtcT3/H7ylEVbdPn9jF
+	 6wxB4j7UmGq1akwc9hmLjWY733MK5VOf7t/xFMRHYCdKmJW98xkxytACI/7kskt5igcZw
+	 m3WCiFMzM9AF5rkT4jtQsZoUA4BdRSD+ggTxmnv1/8XzyUeIGUuPlXQDaPxd5cHJLjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aP28V51v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nT5BJtF0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00631606A31A;
-	Thu, 10 Dec 2026 15:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B106C606A325;
+	Thu, 10 Dec 2026 15:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aP28V51v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 510E61F0092B;
-	Thu, 10 Dec 2026 15:27:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nT5BJtF0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130AC1F0092B;
+	Thu, 10 Dec 2026 15:27:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916459;
-	bh=xDeJvqRPBN0XMitDVU4pU3XdylI+qp2SOXtCa5y1TJE=;
+	s=korg; t=1796916462;
+	bh=ujE5q84SHP2O3IKtLcx2Xinf8Yh9W8/GVM7BqEAmMiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aP28V51vd3RTgPEI3sP/2wcUlH0uTwkDn8oMmGo3P+uKQFW2m7X5rIaJNfCV+7reV
-	 YGgFCPxCn+b1kr8wrabZEiCYHe1JOPgdyHhliSVN30jB98MIUcovm0AenhHv3MoWSt
-	 +ZiWy5e3nRh7tuo9qaWl1ZOq9BFbz1GwsUAFHeAQ=
+	b=nT5BJtF0zILkAh3aqfmeDQK8Wqg9mdiwBtb4ISMQDurDVWeSgKiAGKjmHRxi21oxp
+	 IrBi8CWI4jaioxKXrEtRkA1MkL/HEd8vbvga1TsVafGv/dRjc1BTN1Z8jTScYGkUAQ
+	 JUxL9Qv9A94Z+KvTpfkW1tYThAtZTSPQaAf6SnWg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 382/502] bpf: Fix slices behind the end of an XDP packet
-Date: Thu, 10 Dec 2026 14:38:50 +0100
-Message-ID: <20261210134033.290763441@linuxfoundation.org>
+Subject: [PATCH 6.6 383/502] bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()
+Date: Thu, 10 Dec 2026 14:38:51 +0100
+Message-ID: <20261210134033.321412309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,61 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 2fc7a1733992e28d4c89f57e2c237b85b236d83c ]
+[ Upstream commit c1b5decc73149f69db0b8d28ebcea204249e3b0b ]
 
-A dynptr keeps the size that the packet had at bpf_dynptr_from_xdp().
-When the packet has shrunk since, bpf_dynptr_slice() takes the error of
-bpf_xdp_pointer() for "not linear" and copies from the frags. A linear
-packet has none, its skb_shared_info is what the buffer held before.
+bpf_redirect_neigh() takes the neighbour from the route, the skb gets
+the device that the program has named. They are not always the same for
+IPv4, and the queue of a neighbour is purged with its own device only.
 
-Return NULL. Don't look at the frags of a linear packet for a length of
-0 at its end either.
+When a L3 master was named take a neighbour of that device, as IPv6
+does. Its driver drops the header and routes the packet, one entry does
+for all.
 
-Fixes: 66e3a13e7c2c ("bpf: Add bpf_dynptr_slice and bpf_dynptr_slice_rdwr")
+Fixes: ba452c9e996d ("bpf: Fix bpf_redirect_neigh helper api to support supplying nexthop")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-41-alexei.starovoitov@gmail.com
-[ sashal: Used the existing buffer__opt parameter name in bpf_dynptr_slice() in place of buffer__nullable. ]
+Link: https://patch.msgid.link/20261125032938.670542-43-alexei.starovoitov@gmail.com
+[ sashal: Retained the existing route lookup using skb_dst(skb) and container_of() in place of skb_rtable(skb). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 4 +++-
- net/core/filter.c    | 2 +-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ net/core/filter.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 9416ce326467e..a7d1d31a3c790 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -13,6 +13,7 @@
- #include <linux/sched.h>
- #include <linux/uidgid.h>
- #include <linux/filter.h>
-+#include <net/xdp.h>
- #include <linux/ctype.h>
- #include <linux/jiffies.h>
- #include <linux/pid_namespace.h>
-@@ -2454,7 +2455,8 @@ __bpf_kfunc void *bpf_dynptr_slice(const struct bpf_dynptr_kern *ptr, u32 offset
- 		if (!IS_ERR_OR_NULL(xdp_ptr))
- 			return xdp_ptr;
- 
--		if (!buffer__opt)
-+		/* the packet may be shorter than it was for bpf_dynptr_from_xdp() */
-+		if (!buffer__opt || ptr->offset + offset + len > xdp_get_buff_len(ptr->data))
- 			return NULL;
- 		bpf_xdp_copy_buf(ptr->data, ptr->offset + offset, buffer__opt, len, false);
- 		return buffer__opt;
 diff --git a/net/core/filter.c b/net/core/filter.c
-index d845f2ab8503c..354e91a5b5ba4 100644
+index 354e91a5b5ba4..e40806b2c14bf 100644
 --- a/net/core/filter.c
 +++ b/net/core/filter.c
-@@ -4160,7 +4160,7 @@ void *bpf_xdp_pointer(struct xdp_buff *xdp, u32 offset, u32 len)
- 	if (unlikely(offset + len > xdp_get_buff_len(xdp)))
- 		return ERR_PTR(-EINVAL);
+@@ -2358,7 +2358,11 @@ static int bpf_out_neigh_v4(struct net *net, struct sk_buff *skb,
+ 	}
  
--	if (likely(offset < size)) /* linear area */
-+	if (likely(offset < size || !xdp_buff_has_frags(xdp))) /* linear area */
- 		goto out;
+ 	rcu_read_lock();
+-	if (!nh) {
++	if (!nh && netif_is_l3_master(dev)) {
++		/* The route leads to another device, this one looks it up again */
++		skb_dst_drop(skb);
++		neigh = ip_neigh_gw4(dev, htonl(INADDR_ANY));
++	} else if (!nh) {
+ 		struct dst_entry *dst = skb_dst(skb);
+ 		struct rtable *rt = container_of(dst, struct rtable, dst);
  
- 	sinfo = xdp_get_shared_info_from_buff(xdp);
 -- 
 2.53.0
 
