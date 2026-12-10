@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910472;
-	b=B95mDcjRc+MBNrL2ftwREz1ugQ1+O/y6MGGy6znIKuIENamtv4rY1LOW+I2ZaLvUyLGs
-	 sVtJpSDiIQTAzdpoiyiwDn6v3tDoyB26UvMcNp18PrQgaxwi7+VUr22fsBpfBhiakSDGC
-	 awwsnmZZM56Il0X35chTkj8JgJc8KssC6aC8FKNNyXQ4xdpM8Lxdc2I3OFF2x7EipZhkK
-	 0XHNne45K8GxKPQ7RFwz/2Yjzv5u3iuOjRYQ4FxXCv1qDo6d8++RhebxtTNa6eIcBFSib
-	 x54V8/UK/+Gq1GXspveW1srwOfyrqAH254iorCLJdaE1nZ/zKXM3FMP1EGsWlE0i3eA==
+	t=1796910475;
+	b=QOwXG958sOhGmch8rpXkzET05L0n2pHGlkkpmnViWrkI3OessUmXsqq7HCLRk53XoNzh
+	 5v1dEhBf4u2Yw89RxyZz103hZ0MipuVWq1wHfulcUZ72bsAtSZcDVkInPNDPtUNWk5LJi
+	 j/CBSXUwsWTb4GbZNL6m9/FKX5VhtIZpDwHCaipp58xhGja2bOeddFNy8pdY8P1jKV+Wc
+	 QAh+D86atVXUdZ3qMbbtjhS9I+1E8kLBta/u/veAWVaHw6/tICoofFrmaCyL1EarX/OuG
+	 IXmNL7k8ZHGUyGJAgrz9Ta41lRMwC732IYUMWOFh9GMI/7x7+bcQ54crAEYbRmEfA1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910475;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=2GPDusqwttliipZ30UVNbqElOxLPurxOF6Qm67o3tow=;
-	b=SVD+dHAKETYKmquHdm3RFTwdaZerlW5cI0lwhvSbf+lQAYnFjKElir66lrGnOY8K0aBD
-	 nskoBt0txrU2JM7TqDjiTJWJ+S/8t0FnyY2m4mY1hCSc5SBQoqEJTEpBKoa8wf5z9G9dD
-	 9jqLvUox3lGapcPD7+nvJdNoDexsteEnXc9QT4LRxNaXF48vEGTJPUl0kc3UqSdNmhjV1
-	 yTZROVb3sBFvBvYceYuMfMjDWL6Wz+bog7eaCy5bP2deniV0jQxhXaUDGt9sg5LOmd5Ia
-	 t41U/V0mH4mkMj6TZLPYqiX3ro25xL2EiEleKuXKpptybbMHcGQJQm8xdNftDcnlFSA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UicBsmdUuFDeNUBgNdAHadZnCA9Vp+G6qPqBPgNziug=;
+	b=q8AkeN5pNfXEub0UkZknmziyoJunaGQQslFdpBerG/t8VbGpX0WrgQMP/w6ZqOsYGCpR
+	 tzy51dU3gLuyHfaCFLZYAZfPgcS88mwhFc7D9hBbgrj8C6CTWJZUYdfivloZC0eJ3vI2+
+	 +f7T9M25ypTpMn44sqmpNikYzMDKC8ffvz3pk8jFFYpJotmy6TO3+P3buvAwCbUnyDw5F
+	 Krx5SOTlrFqixbe9aHYrZFhTVC03kXBBk0Y13oA+xHvYeFVet4UBRnjcydOEqAwyRRgmF
+	 qenxayxP9aiSQ9DCPtEstsFiY+9VfcF4qFUnO0uzqX4UoLuzQcbqzeLvPa9dZ7MhM/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0I2WAeYb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mc7l+Jq1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35D21606A31A;
-	Thu, 10 Dec 2026 13:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15734606A33B;
+	Thu, 10 Dec 2026 13:47:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0I2WAeYb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86C721F00A04;
-	Thu, 10 Dec 2026 13:47:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mc7l+Jq1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66B631F00936;
+	Thu, 10 Dec 2026 13:47:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910472;
-	bh=2GPDusqwttliipZ30UVNbqElOxLPurxOF6Qm67o3tow=;
+	s=korg; t=1796910474;
+	bh=UicBsmdUuFDeNUBgNdAHadZnCA9Vp+G6qPqBPgNziug=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0I2WAeYbnQdbB3b+Mneh8gFfO1mbtC17OwYVg992DJtliPKAlqAQU2PCcCJumf+/6
-	 N1jtSx/rUQQJHagXQY2Pp6+9SnA3mjmmdDcIL7XQ+vXCbWtL13Fi6Va9mcV+yLowm5
-	 gbdGyd56+g2dp1T+f3t01ENGrmrqBB41EKMGNct4=
+	b=Mc7l+Jq1z2n/JeBboptOETsml2gljjUPA2J6v7vO8qC5WjrhTFfKpVONK5r7P4Q/B
+	 J74ikDbcbST6VEirmontTALDfzn6MLHkEp//Pd0lh6/k5yhS786S5h3C6Bookzg7bX
+	 NKP2jYkolJmPTxdSOtoySw7x4klfCetEvZ7WtafY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Ozan=20A=C4=9Fdepe=20 ?= <agdepeozan@gmail.com>,
-	Serge Hallyn <serge@hallyn.com>,
+	Dominik Maier <dmnk@google.com>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 126/509] user: dont let a chrooted task join a user namespace
-Date: Thu, 10 Dec 2026 14:34:33 +0100
-Message-ID: <20261210134026.707805120@linuxfoundation.org>
+Subject: [PATCH 7.3 127/509] xattr: require inode owner or CAP_FOWNER to write user.* xattrs on sockets
+Date: Thu, 10 Dec 2026 14:34:34 +0100
+Message-ID: <20261210134026.733185605@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -62,58 +61,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Dominik Maier <dmnk@google.com>
 
-commit 2f5b01184af4dc16db2beb0baef57daaba74ec19 upstream.
+commit edc664da652c4c180af0c74b810ced2c78b741d1 upstream.
 
-create_user_ns() refuses chrooted callers because CAP_SYS_CHROOT in the
-new user namespace would let them chroot() their way out. Joining a user
-namespace hands out the same capabilities but userns_install() never
-checks. So a chrooted task can setns() into any user namespace owned by
-its uid, e.g., one an unchrooted process of the same user created, and
-escape. It doesn't need any capabilities for that and with pidfds it
-doesn't need access to /proc either.
+Commit dc0876b9846d ("xattr: support extended attributes on sockets")
+enabled user.* extended attributes on S_IFSOCK inodes so services can
+publish protocol discovery metadata (such as user.varlink=1 or /dev/log
+structured logging support) on bound UNIX domain sockets.
 
-Refuse it unless the caller has CAP_SYS_CHROOT in its current user
-namespace. Such a caller can chroot() its way out anyway and this way we
-don't break root in a chroot that uses nsenter to join a user namespace.
+However, connecting to a path-based AF_UNIX socket requires MAY_WRITE on
+the socket inode, so public system daemon sockets in /run and /dev are
+routinely created with mode 0666. Because xattr_permission() allows
+S_IFSOCK writes without checking inode_owner_or_capable(), any
+unprivileged local user who can connect to a 0666 socket can also call
+setxattr() or removexattr() to overwrite or delete the daemon's user.*
+attributes. Moreover, on tmpfs mounts such as /run (where unprivileged
+users normally cannot create files), shmem_xattr_handler_set() uses
+simple_xattr_set() and charges each attribute against the superblock's
+sbinfo->free_ispace pool, allowing an unprivileged user to exhaust /run
+inode space via a 0666 socket and cause -ENOSPC for privileged daemons.
 
-Fixes: 3151527ee007 ("userns:  Don't allow creation if the user is chrooted")
+Require inode_owner_or_capable(idmap, inode) when mask & MAY_WRITE is
+requested for user.* extended attributes on S_IFSOCK inodes, matching
+sticky directories while keeping unprivileged MAY_READ discovery intact.
+
+This issue was discovered with an AI-assisted code review tool (ARTIST)
+and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
+kernel modifications or error injection; a standalone reproducer is
+available upon maintainers' request. The fix was compile-tested with
+-Werror and checked with checkpatch.pl --strict; an equivalent fix was
+verified against the reproducer in QEMU/KVM.
+
+Fixes: dc0876b9846d ("xattr: support extended attributes on sockets")
 Cc: stable@vger.kernel.org
-Reported-by: Ozan Ağdepe (NullSecurityX) <agdepeozan@gmail.com>
-Closes: https://lore.kernel.org/20261121193446.105396-1-agdepeozan@gmail.com
-Link: https://patch.msgid.link/20261201-work-mount-empty_mntns_chroot-v1-1-070c96c234bc@kernel.org
-Reviewed-by: Serge Hallyn <serge@hallyn.com>
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Link: https://patch.msgid.link/20261119192204.2648126-1-dmnk@google.com
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/user_namespace.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/xattr.c |   10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
---- a/kernel/user_namespace.c
-+++ b/kernel/user_namespace.c
-@@ -1361,6 +1361,15 @@ static int userns_install(struct nsset *
- 	if (current->fs->users != 1)
- 		return -EINVAL;
+--- a/fs/xattr.c
++++ b/fs/xattr.c
+@@ -152,9 +152,9 @@ xattr_permission(struct mnt_idmap *idmap
+ 	}
  
-+	/*
-+	 * Joining grants CAP_SYS_CHROOT in @user_ns, which lets a chrooted
-+	 * caller leave its chroot. Ask for CAP_SYS_CHROOT in the caller's
-+	 * user namespace then, like chroot() does.
-+	 */
-+	if (current_chrooted() &&
-+	    !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
-+		return -EPERM;
-+
- 	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
- 		return -EPERM;
- 
+ 	/*
+-	 * In the user.* namespace, only regular files and directories can have
+-	 * extended attributes. For sticky directories, only the owner and
+-	 * privileged users can write attributes.
++	 * In the user.* namespace, only regular files, directories, and
++	 * sockets can have extended attributes. For sticky directories and
++	 * sockets, only the owner and privileged users can write attributes.
+ 	 */
+ 	if (!strncmp(name, XATTR_USER_PREFIX, XATTR_USER_PREFIX_LEN)) {
+ 		switch (inode->i_mode & S_IFMT) {
+@@ -163,13 +163,13 @@ xattr_permission(struct mnt_idmap *idmap
+ 		case S_IFDIR:
+ 			if (!(inode->i_mode & S_ISVTX))
+ 				break;
++			fallthrough;
++		case S_IFSOCK:
+ 			if (!(mask & MAY_WRITE))
+ 				break;
+ 			if (inode_owner_or_capable(idmap, inode))
+ 				break;
+ 			return -EPERM;
+-		case S_IFSOCK:
+-			break;
+ 		default:
+ 			return xattr_permission_error(mask);
+ 		}
 
 
