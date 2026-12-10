@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911323;
-	b=ryYAA2g24uFnB22mfEbyhyNNjjAsLGAZjwKs1XkvgxraEHnJlYPrTwuxN5xk2PNsZGA7
-	 RM4PdoEPgPPXtSEINqnZPaaCzqpGqgpvy8eF4Tg7oFAkB3EVs3VibcogDxMQsQwyyinSo
-	 fcmyj2X8aUJMY5Xh86PNGLbNv4kR/kpz487YlWEJt4pQdh7HIIJSsi3D7Z59lsNJnWjOu
-	 RfFoHP7AOc4NVvX9+cTMpYya2H5YQfN9UDwvq9DHSygfRlctyurw3CM/jmmF6zrXdFN6v
-	 KRWqAk7G4VBGCoRyMZ7QlezRpqRSo6iS8Q4vbPV4DUjgX7kfpadO0360XkiQFjq82JQ==
+	t=1796911325;
+	b=HDFOfXHkk43VmUjst+TBhCPHo8Vq/21o+RiLb4yZ3G4aBgHuHOPA4J+vbFVjBTkhlfEW
+	 BKJDgzaxOyxnvmiKDe9zgssgVct7QE/r1IYpEnh7LwxyZOvHzUDVT80fB8yOQxC9CJL7x
+	 kL1wKE3UAn4WAss2CXEoUBq8nIZogqqDUBUdARmvcnda0XDwABC0QxlACm+Yg03Ehq3NP
+	 e9L+Lxz7efIHdySVwBYo1e7B8CeOg4buW/p2P4bK9/2UX2LXCIHy5Xyn7azTeYRTgZ+bi
+	 Pg6KKRsiNl6rYg1EHKufu709h9pwbG1P03f4us/MxkMpxkbbW6ZNZzIO7NA1Iw/GrtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911325;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VZSA4iBGqUrzMaikhgryIpanpFNkL/O8cfp0j/qwdgI=;
-	b=uJRVtGhDAJ8J2Sg1z35uhBkm9J4FfUJxAqkXWc3CGK7jsqicLFZBcQZZxGpKsWcWOZCD
-	 wOjiQRvw0gkJJos/rdVH6O8kMQvAvMsPvGoNjh1zEyasvI6bPb3HuKNk8+UyGvpo+gAil
-	 vYotSRkq7csFbvZyX38auRzv5KPEpMOJAA92BHZUcDnTCFz05ZJnKRi0qw2C30+HGs0wv
-	 mAIOfDOQMUX6cFiChP8IsqB3kJE5jcpeDmv5ccm2xdzcEagsBf6XYMWl8aN7wB31bnwiE
-	 v944aVMuSDiOzcUB8O4ifr1NUfFCUoVN1T2M5oFe0PQccSOnvZ30RBus17zQQs7/E2g==
+	bh=jXUN/GnpfkUF7w2rYoqEEQaUO8nJHZHPgMrnPA1dfyk=;
+	b=hnGp+rk/0kZRF39clKKkRuq+MFcmfWLGM7YCPA7A7H7wR+kPIB3MbmhU+xquT+ZdNZoz
+	 u1CzzTt9D0XSWPMjqux0FlBNgoF3l9RzZR2PrdqqxFkWqsxzqosHv/nK9Xbv3iWDZXTeE
+	 8+gQSfvVMZGE47qEtIIIsurGe3Tm4lOtDl6ziPB8Zkc6Lh7UNsHL4MuiZEZIjavX8PdbE
+	 30/aYdhUj0gQ84uQ7bL77XBQu5uzh8T9Pwo2Sytaid0+HWHZ7vMz0o/hcytWmdo1xXx7G
+	 mozD7bJrEsjEYvgZqmy2+MhstctiEKxhXm4go/vJHXM2RZEP0s0xxBCIxzeVgNQsh1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPlJ1X4s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PIsY3h+r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E193B606A684;
-	Thu, 10 Dec 2026 14:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60C1606A31A;
+	Thu, 10 Dec 2026 14:02:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPlJ1X4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E5131F00936;
-	Thu, 10 Dec 2026 14:02:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PIsY3h+r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076AA1F0092B;
+	Thu, 10 Dec 2026 14:02:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911322;
-	bh=VZSA4iBGqUrzMaikhgryIpanpFNkL/O8cfp0j/qwdgI=;
+	s=korg; t=1796911325;
+	bh=jXUN/GnpfkUF7w2rYoqEEQaUO8nJHZHPgMrnPA1dfyk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oPlJ1X4s6cc1dPCu12d4i1bIBvde6yXQ0jRqKnz0RCjjUZGDnPCQ6WGb3WR4xuq6f
-	 FEOzEUiQGq2H3MtDCApv23Yvofd9IelJgzWcJn2I6nwDRvWlHw3M840yai3nq2eG9v
-	 lO/nrFmsQEfCqNAIyPcggt7UfdHHmBCNQ4TPTmho=
+	b=PIsY3h+rAoWyEQZIEhpVIavmoeNbYUSzkaTFJ5t8p2FMGKjP42nMVJ7Xj+yQP/Wec
+	 9wJANWytuluMUqAgzYCoOD7RLqFhcwxAhp9adhNv9Qdu0gPEFeZdT0fAAP+sCXeixm
+	 5PC0vJndsYqHIr+UPeghjkrmWoTiuMFrcNEbKW9E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Sawyer <jamessawyer@outlook.com>,
-	syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 408/509] xsk: set network header on skb at generic transmit
-Date: Thu, 10 Dec 2026 14:39:15 +0100
-Message-ID: <20261210134034.207427257@linuxfoundation.org>
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 426/509] net: Make skb_ext_put_sp() idempotent
+Date: Thu, 10 Dec 2026 14:39:33 +0100
+Message-ID: <20261210134034.666967917@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,70 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jason Xing <kerneljasonxing@gmail.com>
+From: Jakub Sitnicki <jakub@cloudflare.com>
 
-commit ef7bf0628915c18d9391fb0c1fa78b581ab2c4be upstream.
+[ Upstream commit d7470cba6dfaac917710ef77192a94d57cb69f00 ]
 
-When constructing an skb in the XSK generic transmit path, neither
-xsk_build_skb() nor xsk_build_skb_zerocopy() calls
-skb_reset_network_header(). After __finalize_skb_around(), the
-network_header offset defaults to 0 (pointing to skb->head). The
-subsequent skb_reserve(skb, hr) moves skb->data forward by hr bytes,
-but leaves network_header still at 0. This makes skb_network_offset()
-return a negative value (-hr).
+The sec_path extension can be released either when it is deleted from an
+skb or when the last skb holding the extension block is freed. Make
+skb_ext_put_sp() safe to call from both paths by returning when
+sec_path->len is zero and clearing it after dropping the XFRM state
+references.
 
-When such an skb reaches a tunnel driver like ipgre_xmit(), the call
-chain pskb_inet_may_pull() -> pskb_network_may_pull_reason() computes:
+This will let __skb_ext_put() release the sec_path without checking whether
+the extension is present first, which is needed if we want to reuse skb_ext
+chunks area after skb scrubbing.
 
-    pskb_may_pull_reason(skb, skb_network_offset(skb) + nhlen)
-
-The negative int from skb_network_offset() is implicitly promoted to
-unsigned int, wrapping around to a huge value. This triggers the
-DEBUG_NET_WARN_ON_ONCE(len > INT_MAX) in pskb_may_pull_reason().
-
-Call trace from syzkaller:
-  ipgre_xmit+0x958/0xcd0 net/ipv4/ip_gre.c:658
-  __netdev_start_xmit include/linux/netdevice.h:5400
-  netdev_start_xmit include/linux/netdevice.h:5409
-  __dev_direct_xmit+0x4b6/0x730 net/core/dev.c:4942
-  __xsk_generic_xmit net/xdp/xsk.c:1079
-  xsk_generic_xmit+0x277a/0x40a0 net/xdp/xsk.c:1120
-
-Reset the network header so skb_network_offset() is valid (0). For the
-non-CHECKSUM_PARTIAL case, unlike AF_PACKET, AF_XDP does not need to
-locate the real L2/L3 boundary: an AF_XDP frame is always a complete,
-opaque blob from userspace. So resetting the network header is enough
-to restore the invariant and avoid the crash.
-
-Note this is not sufficient for CHECKSUM_PARTIAL skbs, where drivers
-derive the L2/L3 split from the header offsets for checksum offload;
-that will be handled separately after this patch.
-
-Fixes: 3914d88f7608 ("xsk: Respect device's headroom and tailroom on generic xmit path")
-Cc: stable@vger.kernel.org
-Reported-by: James Sawyer <jamessawyer@outlook.com>
-Reported-by: syzbot+f16c1b285c9f63994eec@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f16c1b285c9f63994eec
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Tested-by: James Sawyer <jamessawyer@outlook.com>
-Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261120073917.63158-1-kerneljasonxing@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Jakub Sitnicki <jakub@cloudflare.com>
+Link: https://patch.msgid.link/20260831-skb-ext-prep-work-v1-1-ecc2a8542fd9@cloudflare.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 0f48b1d42710 ("net: fix xfrm_state refcount underflow and leak in skb_ext COW")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/xdp/xsk.c |    2 ++
- 1 file changed, 2 insertions(+)
+ net/core/skbuff.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -930,6 +930,8 @@ static int xsk_skb_init_misc(struct sk_b
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7378,8 +7378,12 @@ static void skb_ext_put_sp(struct sec_pa
  {
- 	int err;
+ 	unsigned int i;
  
-+	skb_reset_network_header(skb);
++	if (!sp->len)
++		return;
 +
- 	err = xsk_skb_destructor_set_addr(skb, addr);
- 	if (unlikely(err))
- 		return err;
+ 	for (i = 0; i < sp->len; i++)
+ 		xfrm_state_put(sp->xvec[i]);
++	sp->len = 0;
+ }
+ #endif
+ 
+@@ -7402,10 +7406,8 @@ void __skb_ext_del(struct sk_buff *skb,
+ #ifdef CONFIG_XFRM
+ 	} else if (id == SKB_EXT_SEC_PATH &&
+ 		   refcount_read(&ext->refcnt) == 1) {
+-		struct sec_path *sp = skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH);
+ 
+-		skb_ext_put_sp(sp);
+-		sp->len = 0;
++		skb_ext_put_sp(skb_ext_get_ptr(ext, SKB_EXT_SEC_PATH));
+ #endif
+ 	}
+ }
 
 
