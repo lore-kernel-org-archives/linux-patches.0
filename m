@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912516;
-	b=p1YGmCTo7qk7683usPEHSvPytYhXQj3vln7C4eJ7gpLwV/+NC4m4x/HgdtjYd+hehV5d
-	 OQ3bbUT7oHiuRhcqYa0pfWYCh7FBMjMV5AJcB0l3JS5TUG4ICHX0vT2HVUFvnmuwg11eA
-	 E9Qnirw7pWr26I2bb8tP7pTOBT3Dnx/McZv1DptVBjvymtsW+mYd7diZlThO6JABkCl25
-	 uFN0p+oRy3BZDKlKw3dupn9j01FJL3ADLqmTUz3JOX7lQjNrt3v+bo+2ejMWgtxxtfPlq
-	 Y/FoOqnEqCQDrcPXst/IQdxlwrEcrbMHe99MvrmGhdz8GRH/OyuEPlfAy1OrbXorYGg==
+	t=1796912519;
+	b=oFZYXCsmy0vlic4Axw5HG327AwH4sdqbfJ30Ch1UUkvHZTT4L4P2eIu0ieMZxlsqTrX/
+	 l1l6DxlVJvGNJJIfF2wKYQp2tad26MKarObPq7QmPmW1ZciAx6TtunvUYgRHf6w4iwUtE
+	 PG9Y+kFnbKr6gUXTEKWQ66Q68xGdAZZuZGA5RQtD/EQcnf78diN7uhP9cIUPy4OzOIR/Z
+	 E/TtGug3zVxq4ZfchyFMjjBogKHpE88pU1w2DKcZbicd9wG+Fx6WrAv1ro4Cae1le6GfO
+	 /R0/r0HiM118PK5TgyH1QQu9JimxDTzE9g3MyB0YChgbyr/KO7UmyJcw/je/qwcTPfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912519;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dFmRbAX15o9cqg/5Pptx9HakoNoFJiEpcQPfD9W9j2k=;
-	b=ar5gwCgh+BZzOS1cZSqGAUH1ASBHmHk7nXh6fJwXLoGjbN093N6bveW0Suuogkv8VWT/
-	 y9P3EOTnJbfve+Dkj4cwtZ7F36RFGJ9FcA3mde5sX5GCVOAIJqoNGKtWcnpgEKsGEk01G
-	 wbwcb+zJGhiimfTVkJk1O6W8Mi+8AtzmIuj8Z6rlGVtu25fWNuioLaUFamZWc/BrOuS4C
-	 FlzmmfdJJAhm1ZFQTOeCKdte3qPFIq8IBnpWWb86n+/ZMBn6U0wigUncg2zX04OZbPMOi
-	 Kt6Uyr8TYS0KUaRL/lUOvMJXBS9wCPhvvHgtuGCYOLJHO+HWTgaqpb+PG9nZRPbMWFg==
+	bh=Z+hBF5mNpOdBgb50R8y6fpF+CSAuF++I2diOqJPBnDg=;
+	b=vRBdzKvdkbfdikdpijem1gLEvdRW5taBx9T6vFTZHPokLrHvSovzHRETT7S7cnFNVPJf
+	 5qN+gKlxqlpyH5fIq1kjPBfoXSv6Hk4dEGEAtRjxjuwUHGEB3trWCPiLvrhEzOe9It+1J
+	 bBDS7Uu8X5EJRjHSKmh6jfsmhB/b98J/1ZGIVTgSS+YVLgCDDeCjlO3x9QjSIsuoJi29V
+	 t//MSnh8bFRWJIdLGiEhaFdSTgulOfydFcNynu3uOs8VDN9vCed2C+lwCvgWnTLG5v+Wg
+	 3CeAUIQwlU5nv6AiF78O/AoBDGTkpr9yTcFVm5eMNYGEsG8J9fUnMYtH593rHv/8bxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xC+4ce12;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n0y4z9HQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7416C60A3823;
-	Thu, 10 Dec 2026 14:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7AB606A6BD;
+	Thu, 10 Dec 2026 14:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xC+4ce12
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 922221F00ACB;
-	Thu, 10 Dec 2026 14:21:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n0y4z9HQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 721A31F00AC9;
+	Thu, 10 Dec 2026 14:21:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912516;
-	bh=dFmRbAX15o9cqg/5Pptx9HakoNoFJiEpcQPfD9W9j2k=;
+	s=korg; t=1796912519;
+	bh=Z+hBF5mNpOdBgb50R8y6fpF+CSAuF++I2diOqJPBnDg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xC+4ce12OkgZzzN406pziEmaSAEEFUAkM+QmqxaTkOBl43pwNYi+BUs4A4/ENTBoH
-	 9ZFrnlLidmLMSX+8pGhwf8edZSML3BovBav/xRKLZQAAF2cooaJDmIbS8QlilXtC1Q
-	 6YA569cr3MUmFjoAooCqGPEO59spBhSx2J5yHo+k=
+	b=n0y4z9HQqYcaWOosPCafVKeY0kaQv/8xeObPacCrVdcVyGNMDM8+pQ0SGM/0UY357
+	 AMq61+UvNl3phcxmdjLKC9gsh+cZDGQVDpBq5Xbs93Ypz/IskFFjhjpUH4KKRD4Vvv
+	 eig5qdgjZwN9mBol5LxN2rAtbjEreGf4FMI9Sl5Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 312/588] lib/buildid: Check FMODE_READ before __kernel_read()
-Date: Thu, 10 Dec 2026 14:36:24 +0100
-Message-ID: <20261210134040.044156981@linuxfoundation.org>
+Subject: [PATCH 6.18 313/588] lib/buildid: Check the offset before __kernel_read()
+Date: Thu, 10 Dec 2026 14:36:25 +0100
+Message-ID: <20261210134040.066778882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,39 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit cb634df2b91e1f9c9ee476458b2757ca31188cc9 ]
+[ Upstream commit adfc32b685e82b11c7a89dd7c3f489e0a30b27a9 ]
 
-freader_fetch() hits the WARN_ON_ONCE() in __kernel_read() if a sleepable
-program reads a file dynptr whose file is not open for reading.
+sysfs overflows the kernfs read buffer when a file dynptr reads a binary
+attribute at a negative offset.
 
-__kernel_read() expects its caller to check FMODE_READ: without the flag
-it warns and returns -EINVAL. The sleepable branch of freader_fetch()
-passes r->file to it and doesn't check f_mode. Neither does
-bpf_dynptr_from_file(), which sets up a freader for any file the program
-passes in.
+__kernel_read() skips rw_verify_area(), so its caller has to reject a
+negative offset, and the sleepable branch of freader_fetch() doesn't. A
+file dynptr has a size of U64_MAX, so an offset of 2^63 or more can pass
+its bounds check. sysfs then grows count past the buffer that kernfs
+allocated:
 
-The fix used here is to check FMODE_READ in freader_fetch() and fail the
-fetch.
+    kernfs_file_read_iter()
+      buf = kmalloc(8)
+      sysfs_kf_bin_read()          pos = -16, count = 8, size = 84
+        pos >= size                signed, false
+        pos + count > size         unsigned, true
+        count = size - pos         100
+        sysfs_bin_attr_simple_read()
+          memcpy(buf, attr->private + off, count)
+
+The fix used here is to check the offset in the sleepable branch, as
+rw_verify_area() does.
 
 Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20261203163126.48697-2-mason@kernel.org
+Link: https://lore.kernel.org/bpf/20261203163126.48697-3-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  lib/buildid.c | 6 ++++++
  1 file changed, 6 insertions(+)
 
 diff --git a/lib/buildid.c b/lib/buildid.c
-index 015a1f9d2b48b..123faf1257d68 100644
+index 123faf1257d68..59f7deb21b1e7 100644
 --- a/lib/buildid.c
 +++ b/lib/buildid.c
-@@ -120,6 +120,12 @@ static const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
- 	if (r->may_fault) {
- 		ssize_t ret;
+@@ -126,6 +126,12 @@ static const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
+ 			return NULL;
+ 		}
  
-+		/* __kernel_read() warns if the file is not open for reading */
-+		if (!(r->file->f_mode & FMODE_READ)) {
++		/* __kernel_read() skips the offset checks of rw_verify_area() */
++		if (file_off < 0 || (loff_t)(file_off + sz) < 0) {
 +			r->err = -EINVAL;
 +			return NULL;
 +		}
