@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914887;
-	b=sxTRCZW6MRfemf1q1LTMfF8j83CpCv33HUGkcwokoA0oQWQEerg/yXhvluVHOI0XPnJG
-	 KRGJXiqHTC3QU/hit5vKXSPFiTidAvy+UvJjOaehngjbe5UMQk1aCcez5v4a+PwMB2Osy
-	 vkk1oDeMbt8PCdUjr+SPDgDMYEgycilyhyrtyc9wZog7g62HjEn60ODNpFOMM3MRg1wQU
-	 LIxE8yJTRq70mjH/bcoc6llM3omJAKnz/LQmuu5EQXhnXBEr3Y1yvdOJWicDPK66DFZw3
-	 w+ktnN+c3iY3O5rgmUISlPUvuudYkw/+us7zoCDD5+Wn7wv33D3RMff6c+IIkj6KAWg==
+	t=1796914890;
+	b=FckgxGV8vXsqCXUH4tvDpeyRUEUN7t5dY0y2PC5X0HuLPvc9DkAaBUpUg3MNpRFsKd8q
+	 +GINPvmVeJGGManCnqju9uUYTb75HukmRI886G/tMOTfoAYKOe+E3GvFOjclQjM3xk1Uy
+	 aMx8EhbjqBJZTILLEgkDGQMZBV6VYAdV/Vfnd+at91e7xzcOwVTZ0h3+WaRpba2M0hH2O
+	 ftgUIFXPR5ndQJkL+hBOvwcsAQnkO9hHlW+o3EtVaVcre7orKhDjuMAPDG0NcnOLG/eAP
+	 gGrV5wlAsaY2bPkfPiAmlx0x/qaBWJH0ROxC7UgFy8ZEx9o1UqiiGfptY0/4zAaD/Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9WiOnXPIVrwOvaKmiU93nHeX6Fyuo632B7ciO4eED4I=;
-	b=mVbF08TL88RyojEogmF41pnTp+XljsQq/dn12myl99TNRpvlmhvEfa3Q+0eTu4FKkoBs
-	 vZwjv+ZQo63wd1dZ5icUMsZxo/YiPhrZTM0urZaPKuQ2rT+WriexfCoORcwWzHPqQuL0K
-	 /0T9mx30dD8KKb2LuRuN3vjYlccvIvCGm6lBOHQiJNtXxBEoTs1O+yudTzzvK9DySSBbE
-	 lil9Y21jZujh8G8ZbFgOYs5ac1L0bme4bmx19uAMrxqtoY42Wz8jdDz6becw4SXO5S4IQ
-	 0PzsDPSTL8M0ILlIULW2I/0nmM4j4CNGR0HNfKPllbb/IbAkHbOTVEXMm+A7QrIEgEg==
+	bh=PJ5GGmpCrDArnYroh3tYzhgcj+4w+o8ooG5d8c9aaAM=;
+	b=XjvPJ/IihIXWfRU8ewI2F2UBjZmBiF9XLZbAeyf/vKjrb0djlBrDbsGLYuMfMos1LpXW
+	 qBoFgGEztlCgSsaY7Fd7CHgN3iUqiLAZbuVqMsXtKAfXXKcs7jdkkxfCvlPU6Msv0DImM
+	 i0r6TjVzhUlm+yI73kLPS5CFRaPBiCaIbi0DXkN/h7pjog+YYj74Hs8ePcqP4WwLNg9Ro
+	 UXWuKvHB10eYvktyoSR1KDyxCjNjTiJR+qx/hgf/BUlYrtYkYOyPcBlQeHYYyK54wbMYK
+	 s2f9eqZlR/u6OS8kBmfj3zWPf4gWN+soloP9wm1I+pJ57HBOsdBBd6vAHt2aPxjZQUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x9gDOyj1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrnHTNAt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3A5C606A69E;
-	Thu, 10 Dec 2026 15:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 351EA606A330;
+	Thu, 10 Dec 2026 15:01:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x9gDOyj1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57FB31F0092B;
-	Thu, 10 Dec 2026 15:01:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TrnHTNAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 177411F00A07;
+	Thu, 10 Dec 2026 15:01:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914886;
-	bh=9WiOnXPIVrwOvaKmiU93nHeX6Fyuo632B7ciO4eED4I=;
+	s=korg; t=1796914889;
+	bh=PJ5GGmpCrDArnYroh3tYzhgcj+4w+o8ooG5d8c9aaAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x9gDOyj1/noTOZ7FkhMlQTTwvzWDg1pTu4wLgHJlGEDZnzzSFbELiMEmenS0CxahN
-	 5aeyHBkGNY7EKLYWR1CCC7yxqmZCG8L0VbHiJg7OL06kuucnzYzkXNzPZWd3qxp52j
-	 +DKAOFK0zWyU05XboWXtrbMKRQwvhZuE2VK5XKGU=
+	b=TrnHTNAtqNeqIsKbiaQOjqeBZUdf7g/FmV3vepZGiCuRDAhaO/ZfSHX6cQ0FX+QGd
+	 FRiSi/oVcg6RtW6PDLzcIyRr925smON/xbNMSTx+UbczoS5zImB5wK8Atux8rBuPdx
+	 PcVbEHkpBv8tVmS3NNOMM+2t5K/NBStoxNhyoick=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 426/592] Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags
-Date: Thu, 10 Dec 2026 14:38:17 +0100
-Message-ID: <20261210134043.065313440@linuxfoundation.org>
+Subject: [PATCH 6.12 391/592] net/mlx5e: Fix ipsec core device access during profile changes
+Date: Thu, 10 Dec 2026 14:37:42 +0100
+Message-ID: <20261210134042.230038883@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,159 +70,169 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit b49abf5f92ea0e03ebc0fe41ce4af87b094fe9b5 ]
+[ Upstream commit 5b310ae1eff7531030b123bfcb192b0176d73075 ]
 
-The debugfs writers checked the current state of the flag, then blindly
-inverted it with hci_dev_change_flag(). Two concurrent writers both pass
-the check and the second inversion undoes the first one, leaving the flag
-out of sync with the actual controller/SMP channel state (e.g. DUT mode
-flag vs controller, or the BR/EDR SMP channel being leaked or removed
-twice).
+Devlink E-Switch mode changes replace the netdev profile without
+unregistering the netdev. XFRM state and policy creation can therefore
+run while mlx5e_priv_cleanup() clears priv with memset() or
+mlx5e_priv_init() initializes it again. Accesses to priv->mdev can
+observe NULL or a torn pointer, and repeated loads may return different
+values.
 
-Set or clear the flag explicitly instead, redo the dut_mode check under
-hci_req_sync_lock() and serialize smp_force_bredr() with hdev->lock. The
-same applies to the quirk attributes.
+Read priv->mdev once in each add callback and use the saved pointer
+throughout the callback, including error unwinding. The core device
+survives the in-place profile change, so a saved non-NULL pointer
+remains valid even if priv is cleared in the meantime.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-442108d5-76ce-44a1-a84d-16b44d6a26a6
-Fixes: 4b4148e9acc1 ("Bluetooth: Add support for setting DUT mode")
-Fixes: b55d1abf568c ("Bluetooth: Expose quirks through debugfs")
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Changed the bitmap argument in assign_bit() from hdev->quirk_flags to &hdev->quirks. ]
+A NULL priv->mdev means a profile change is in progress, which only
+happens during an eswitch mode change. Return -EBUSY in that case, as
+mlx5_eswitch_block_mode() does for the same mode change. -EOPNOTSUPP
+would make xfrm_dev_state_add() silently fall back to software for a
+crypto offload SA for its whole lifetime.
+
+Use WRITE_ONCE() when initializing priv->mdev and when clearing it
+before memset(). This makes the transition to NULL atomic; the
+subsequent bulk clear only writes zero bytes over an already NULL
+pointer. Annotate the READ_ONCE() snapshots with data_race() to allow
+that harmless overlap with the unmarked memset() without suppressing
+checks for the rest of priv.
+
+This fixes the core-device pointer accesses. Protecting the IPsec
+context itself during state and policy creation is handled separately.
+
+This was found by Sashiko, during review of the next patches in the
+series. No attempt was made at reproducing this race, the chances seem
+vanishingly small.
+
+Fixes: 7a9fb35e8c3a ("net/mlx5e: Do not reload ethernet ports when changing eswitch mode")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261105211637.1083978-6-tariqt@nvidia.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Adapted the pointer substitutions in mlx5e_xfrm_add_state() to its x->xso.real_dev lookup and the absence of eswitch mode and encapsulation calls. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_debugfs.c | 32 +++++++++++++++++++++++++-------
- net/bluetooth/smp.c         | 25 +++++++++++++++++++------
- 2 files changed, 44 insertions(+), 13 deletions(-)
+ .../mellanox/mlx5/core/en_accel/ipsec.c       | 28 +++++++++++++++----
+ .../net/ethernet/mellanox/mlx5/core/en_main.c |  4 ++-
+ 2 files changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/net/bluetooth/hci_debugfs.c b/net/bluetooth/hci_debugfs.c
-index 621f0edd885f2..050d066794c88 100644
---- a/net/bluetooth/hci_debugfs.c
-+++ b/net/bluetooth/hci_debugfs.c
-@@ -62,7 +62,7 @@ static ssize_t __name ## _write(struct file *file,			      \
- 	if (enable == test_bit(__quirk, &hdev->quirks))			      \
- 		return -EALREADY;					      \
- 									      \
--	change_bit(__quirk, &hdev->quirks);				      \
-+	assign_bit(__quirk, &hdev->quirks, enable);			      \
- 									      \
- 	return count;							      \
- }									      \
-@@ -780,7 +780,10 @@ static ssize_t force_static_address_write(struct file *file,
- 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_STATIC_ADDR))
- 		return -EALREADY;
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_STATIC_ADDR);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_STATIC_ADDR);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_STATIC_ADDR);
- 
- 	return count;
- }
-@@ -1184,7 +1187,10 @@ static ssize_t force_no_mitm_write(struct file *file,
- 	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_NO_MITM))
- 		return -EALREADY;
- 
--	hci_dev_change_flag(hdev, HCI_FORCE_NO_MITM);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_NO_MITM);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_NO_MITM);
- 
- 	return count;
- }
-@@ -1310,20 +1316,32 @@ static ssize_t dut_mode_write(struct file *file, const char __user *user_buf,
- 		return -EALREADY;
- 
- 	hci_req_sync_lock(hdev);
-+
-+	/* Check again now that concurrent writers are excluded */
-+	if (enable == hci_dev_test_flag(hdev, HCI_DUT_MODE)) {
-+		hci_req_sync_unlock(hdev);
-+		return -EALREADY;
-+	}
-+
- 	if (enable)
- 		skb = __hci_cmd_sync(hdev, HCI_OP_ENABLE_DUT_MODE, 0, NULL,
- 				     HCI_CMD_TIMEOUT);
- 	else
- 		skb = __hci_cmd_sync(hdev, HCI_OP_RESET, 0, NULL,
- 				     HCI_CMD_TIMEOUT);
--	hci_req_sync_unlock(hdev);
--
--	if (IS_ERR(skb))
-+	if (IS_ERR(skb)) {
-+		hci_req_sync_unlock(hdev);
- 		return PTR_ERR(skb);
-+	}
- 
- 	kfree_skb(skb);
- 
--	hci_dev_change_flag(hdev, HCI_DUT_MODE);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_DUT_MODE);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_DUT_MODE);
-+
-+	hci_req_sync_unlock(hdev);
- 
- 	return count;
- }
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index e1d3cb5c8609c..053f42dc5116e 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -3404,8 +3404,14 @@ static void smp_del_chan(struct l2cap_chan *chan)
- 
- int smp_force_bredr(struct hci_dev *hdev, bool enable)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
+index d389f55124be9..3de0a42ba23c5 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
+@@ -770,12 +770,20 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
  {
--	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP))
--		return -EALREADY;
-+	int err = 0;
-+
-+	hci_dev_lock(hdev);
-+
-+	if (enable == hci_dev_test_flag(hdev, HCI_FORCE_BREDR_SMP)) {
-+		err = -EALREADY;
-+		goto unlock;
+ 	struct mlx5e_ipsec_sa_entry *sa_entry = NULL;
+ 	struct net_device *netdev = x->xso.real_dev;
++	struct mlx5_core_dev *mdev;
+ 	struct mlx5e_ipsec *ipsec;
+ 	struct mlx5e_priv *priv;
+ 	gfp_t gfp;
+ 	int err;
+ 
+ 	priv = netdev_priv(netdev);
++	/* Profile cleanup can memset an already NULL mdev. */
++	mdev = data_race(READ_ONCE(priv->mdev));
++	/* NULL only during a profile change, which is an eswitch operation. */
++	if (!mdev) {
++		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add state");
++		return -EBUSY;
 +	}
+ 	if (!priv->ipsec)
+ 		return -EOPNOTSUPP;
  
- 	/* The channels are only registered while the controller is powered
- 	 * and LE capable. Otherwise just record the flag, smp_register() will
-@@ -3416,8 +3422,10 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
+@@ -792,11 +800,11 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
+ 	if (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ)
+ 		goto out;
  
- 		if (hdev->smp_data && !hdev->smp_bredr_data) {
- 			chan = smp_add_cid(hdev, L2CAP_CID_SMP_BREDR);
--			if (IS_ERR(chan))
--				return PTR_ERR(chan);
-+			if (IS_ERR(chan)) {
-+				err = PTR_ERR(chan);
-+				goto unlock;
-+			}
+-	err = mlx5e_xfrm_validate_state(priv->mdev, x, extack);
++	err = mlx5e_xfrm_validate_state(mdev, x, extack);
+ 	if (err)
+ 		goto err_xfrm;
  
- 			hdev->smp_bredr_data = chan;
- 		}
-@@ -3431,9 +3439,14 @@ int smp_force_bredr(struct hci_dev *hdev, bool enable)
- 		}
+-	if (!mlx5_eswitch_block_ipsec(priv->mdev)) {
++	if (!mlx5_eswitch_block_ipsec(mdev)) {
+ 		err = -EBUSY;
+ 		goto err_xfrm;
+ 	}
+@@ -876,7 +884,7 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
+ 		kfree(sa_entry->work->data);
+ 	kfree(sa_entry->work);
+ unblock_ipsec:
+-	mlx5_eswitch_unblock_ipsec(priv->mdev);
++	mlx5_eswitch_unblock_ipsec(mdev);
+ err_xfrm:
+ 	kfree(sa_entry);
+ 	NL_SET_ERR_MSG_WEAK_MOD(extack, "Device failed to offload this state");
+@@ -1222,16 +1230,24 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ {
+ 	struct net_device *netdev = x->xdo.dev;
+ 	struct mlx5e_ipsec_pol_entry *pol_entry;
++	struct mlx5_core_dev *mdev;
+ 	struct mlx5e_priv *priv;
+ 	int err;
+ 
+ 	priv = netdev_priv(netdev);
++	/* Profile cleanup can memset an already NULL mdev. */
++	mdev = data_race(READ_ONCE(priv->mdev));
++	if (!mdev) {
++		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add policy");
++		return -EBUSY;
++	}
++
+ 	if (!priv->ipsec) {
+ 		NL_SET_ERR_MSG_MOD(extack, "Device doesn't support IPsec packet offload");
+ 		return -EOPNOTSUPP;
  	}
  
--	hci_dev_change_flag(hdev, HCI_FORCE_BREDR_SMP);
-+	if (enable)
-+		hci_dev_set_flag(hdev, HCI_FORCE_BREDR_SMP);
-+	else
-+		hci_dev_clear_flag(hdev, HCI_FORCE_BREDR_SMP);
+-	err = mlx5e_xfrm_validate_policy(priv->mdev, x, extack);
++	err = mlx5e_xfrm_validate_policy(mdev, x, extack);
+ 	if (err)
+ 		return err;
  
--	return 0;
-+unlock:
-+	hci_dev_unlock(hdev);
-+	return err;
- }
+@@ -1242,7 +1258,7 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ 	pol_entry->x = x;
+ 	pol_entry->ipsec = priv->ipsec;
  
- int smp_register(struct hci_dev *hdev)
+-	if (!mlx5_eswitch_block_ipsec(priv->mdev)) {
++	if (!mlx5_eswitch_block_ipsec(mdev)) {
+ 		err = -EBUSY;
+ 		goto ipsec_busy;
+ 	}
+@@ -1256,7 +1272,7 @@ static int mlx5e_xfrm_add_policy(struct xfrm_policy *x,
+ 	return 0;
+ 
+ err_fs:
+-	mlx5_eswitch_unblock_ipsec(priv->mdev);
++	mlx5_eswitch_unblock_ipsec(mdev);
+ ipsec_busy:
+ 	kfree(pol_entry);
+ 	NL_SET_ERR_MSG_MOD(extack, "Device failed to offload this policy");
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index d6152dac2432e..e420e121d34ba 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -5947,7 +5947,7 @@ int mlx5e_priv_init(struct mlx5e_priv *priv,
+ 	node = dev_to_node(mlx5_core_dma_dev(mdev));
+ 
+ 	/* priv init */
+-	priv->mdev        = mdev;
++	WRITE_ONCE(priv->mdev, mdev);
+ 	priv->netdev      = netdev;
+ 	priv->max_nch     = nch;
+ 	priv->max_opened_tc = 1;
+@@ -6032,6 +6032,8 @@ void mlx5e_priv_cleanup(struct mlx5e_priv *priv)
+ 		mlx5e_mqprio_rl_free(priv->mqprio_rl);
+ 	}
+ 
++	/* Clear atomically before memset() for lockless XFRM readers. */
++	WRITE_ONCE(priv->mdev, NULL);
+ 	memset(priv, 0, sizeof(*priv));
+ 	if (destroying) /* restore destroying bit, to allow unload */
+ 		set_bit(MLX5E_STATE_DESTROYING, &priv->state);
 -- 
 2.53.0
 
