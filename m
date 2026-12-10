@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917080;
-	b=3SVjbMcwinUkm39NeHXOtMHTCDE+v0qwBHhzNmkC5mlQyaxMNNpfFuTUwQ67tG5rsG0C
-	 ZVRV3EkQ7GFTr8nn4lLNrxb78x0SMVxvm9vgZOXOwr/0BQ8wdX3qbs55vyQZC2v3ETuh0
-	 alsbXBNCzH7YhevYIaBYT1fdUlzaiNFVQJt4Rc0WavmPDJNghePr4qGSoVzrvbcFKtVUt
-	 W4v7SRW3UZ5PMKRBUfv07+fe2DfRIkFecnsLByNG3jd8UeEpSiQJWPy7Zp76pxDroBWqc
-	 ws3M3uEHPTPdMdK/RBXQpS//TTZgw5ZzzFMoRJRWjZC2xPcyDkcLR5/vK0FaDAgkONA==
+	t=1796917083;
+	b=qEJ3YLKHghRCNW8ffGXn15KqW3wil/fO2pposTwXcWD+F9wJ1TomhaYNvpzcc+VOFxue
+	 70XVVwsiGe6n8FmOpNqejsMGpNwYcfGx2UUur9rtxXT6LqcEJ27+weGzPWkZNF0VxXCHQ
+	 g3k0fGhoe7rw9TiERehV025nGv7SX1hjWGSbxHuMdFsRKhansoT4U2NEKAXl58L3ww2dl
+	 5XIjiGJJtMbNkRpN6QOlvhVITAEdRTRwTnJs49o0gIFybz9kif+dUfedhSajdJ8MLS5xe
+	 yWX1lHUYPmLxlt+0zfnhXBtCmMsN+rkTDPsSJ6qtyjSA4zJfVx08CVUL76NrEh0sj1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7hVImulCfQczSUNnqZmHlsT3KobL5C/vp7SCdDttk3w=;
-	b=yvR24ramagJlMUjv/ZjIyZRN/IZ8+ad8mF+DTcYm6PKiNk1dbKMMr8N2gjQ39Fn5lVsC
-	 hO33pDa+EO1D0awYqichj5dSfQ8LUs3cRJ+sXiHEztkQNL/7pDjp4Qt5GO4POPlUewc4L
-	 JCwY4FDZACThrWXuJw7xSoU4SbYuKigwWvEzydlCg5ZU3iYUOTXnGW/cC7ctHf5CtXZ77
-	 TLMIj9BCVBsNBZgi5RTlCIvYUJpqSp1ggbyv38RV2onLHCXlksOf5pK/ck91IsplfOpq1
-	 RYPYrShDRy3M1q4r9k/2UUBhS6K81myy5Jw8Z1lX3qnfkjisIwzeJKdaz43Rg1nWPRA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4/1GlhNsV3BAwFG3YdqPD0/ULpIAfe/tEpuh+nP+EPo=;
+	b=V4Ts/oWUXuDkB7EI/VQ3SpTkISWYa/ZLiaQL0D2wPFwHq6EtsIyWMSGG6H1HmT/l86YN
+	 n5mwBpJr3//hGxX+GgdA1JgkQL+OK1F/KYyX6jWnmj+gCUZCq2vgB67OKtJ8sNm9+bowi
+	 F/dkgYKH3OSBlCSzqfr069dS/nma3fAHibtoDtNJDQIMZQpFlRaCp+gXvtLW8Iwz0f+JH
+	 eCXGAl+mHzmYBJ3qdu9nW01Uw1smfy3LkukK1T1ZzS5a8X6sIK/mbmZXqpTswyzqod3iQ
+	 BFfGjRHKpbVVYANvVH7jh5OKZ6yrkvGJD/kKgfxVsGi0n+oGe4cIP/ywytdpAuEqpow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xy8G/xQ4";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMuBmwYY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A38C606A31D;
-	Thu, 10 Dec 2026 15:38:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20CC3606A31D;
+	Thu, 10 Dec 2026 15:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xy8G/xQ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3D71F0092B;
-	Thu, 10 Dec 2026 15:37:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMuBmwYY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766A61F00A04;
+	Thu, 10 Dec 2026 15:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917080;
-	bh=7hVImulCfQczSUNnqZmHlsT3KobL5C/vp7SCdDttk3w=;
+	s=korg; t=1796917083;
+	bh=4/1GlhNsV3BAwFG3YdqPD0/ULpIAfe/tEpuh+nP+EPo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xy8G/xQ46jlvVa+H2l285PoeLI7rGHAl8ZOwsnGg4jVhLs8innDMvorKfXHNjuDCh
-	 Yy3OWCtbxS8hYRhc1wmFCB/lGhZjtrawW2SgkAADq0zs65WeVq7EC+cEWZKplIsy+e
-	 DMzqlAviltlwXU5slxSRlL+uafErwgHy8tX8ZuGE=
+	b=sMuBmwYY91ZBu4Sg0HUYlW/09XocOXYlJxCCyiKpL0k2CWJG74DcakyWTJtHDvYPg
+	 vJjWSByceG3QluR+lajAZ5iQi3408RvCrPikq5mivlkiQKhApLgFp8qkFxkPFKHIG8
+	 iA8Itjs6ynt4evcJSzM14rq5la77v4AV7rG5T6Ds=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
+	fausten <yunfeng.li.nb@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 065/443] drm/vc4: Rebuild the V3D interrupt mask on every power transition
-Date: Thu, 10 Dec 2026 14:34:28 +0100
-Message-ID: <20261210134021.640031778@linuxfoundation.org>
+Subject: [PATCH 6.1 066/443] drm/vmwgfx: reserve cursor MOBs before unpinning them
+Date: Thu, 10 Dec 2026 14:34:29 +0100
+Message-ID: <20261210134021.670561563@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,120 +63,64 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-[ Upstream commit 83dd19480c105c8bf96c93fb18b2ea554b44445d ]
+[ Upstream commit 8a9b3b4c3a6cc95ea959183e20871d2421a6b986 ]
 
-The out-of-memory interrupt is armed once, by bin_bo_alloc(), when the
-binner BO is allocated. vc4_irq_disable() masks it on the way down,
-vc4_irq_enable() brings back only the render bits, and bin_bo_alloc() does
-not run again for a binner BO that is still referenced. An overflow after
-an autosuspend therefore raises nothing and the binner stalls, until the
-hangcheck resets the GPU and arms the interrupt again.
+vmw_cursor_mob_destroy() unpins cursor MOBs when discarding an image from
+the plane's cache or destroying the cursor plane. It calls ttm_bo_unpin()
+without reserving the BO, although TTM requires its reservation to be held
+when changing pin counts and LRU membership.
 
-Therefore, derive the out-of-memory bit in vc4_irq_enable() from whether a
-binner BO exists, which is the condition bin_bo_alloc() was standing in
-for.
+KMS clients issuing repeated nonblocking cursor updates can exhaust the
+cache and reach this path. On a lockdep-enabled kernel this triggers
+reservation assertions in ttm_bo_unpin() and ttm_resource_unevictable().
 
-While here, clear the complement of the wanted mask while enabling.
-V3D_INTENA and V3D_INTDIS are set/clear registers and the driver only ever
-set bits, so a source left enabled will stay enabled and can reach
-vc4_irq(), which returns IRQ_NONE for anything outside the three bits it
-handles.
+Reserve the MOB around ttm_bo_unpin(), then release the reservation before
+dropping the BO reference.
 
+Fixes: 485d98d472d5 ("drm/vmwgfx: Add support for CursorMob and CursorBypass 4")
 Cc: stable@vger.kernel.org
-Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-2-aa757bb742f2@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-[ sashal: Adapted to the older tree: vc4->gen > VC4_GEN_4 became vc4->is_vc5 and disable_irq() became synchronize_irq(). Unlike upstream, the V3D_DRIVER_IRQS define is kept, because vc4_irq_prepare() still uses it. ]
+Assisted-by: LLM
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Tested-by: fausten <yunfeng.li.nb@gmail.com>
+Link: https://patch.msgid.link/20261027211729.646988-7-zack.rusin@broadcom.com
+[ sashal: Adapted the fix into the older cursor MOB teardown function (plain TTM buffer objects), and dropped the explicit kfree() after ttm_bo_put() since the destructor already frees the buffer. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_irq.c | 37 ++++++++++++++++++++---------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_kms.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
-index e1e50198d9698..c4578b2ac6157 100644
---- a/drivers/gpu/drm/vc4/vc4_irq.c
-+++ b/drivers/gpu/drm/vc4/vc4_irq.c
-@@ -264,6 +264,7 @@ void
- vc4_irq_enable(struct drm_device *dev)
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+index 739e5e5ed8129..28f8dc30159c7 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_kms.c
+@@ -148,12 +148,17 @@ static void vmw_cursor_update_mob(struct vmw_private *dev_priv,
+ void vmw_du_destroy_cursor_mob_array(struct vmw_cursor_plane *vcp)
  {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
-+	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
+ 	size_t i;
++	int ret;
  
- 	if (WARN_ON_ONCE(vc4->is_vc5))
- 		return;
-@@ -271,10 +272,18 @@ vc4_irq_enable(struct drm_device *dev)
- 	if (!vc4->v3d)
- 		return;
- 
--	/* Enable the render done interrupts. The out-of-memory interrupt is
--	 * enabled as soon as we have a binner BO allocated.
-+	/* Arming the OOM interrupt before there is a binner BO would raise an
-+	 * interrupt nothing can clear.
- 	 */
--	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
-+	if (vc4->bin_bo)
-+		mask |= V3D_INT_OUTOMEM;
+ 	for (i = 0; i < ARRAY_SIZE(vcp->cursor_mob); i++) {
+ 		if (vcp->cursor_mob[i] != NULL) {
++			ret = ttm_bo_reserve(vcp->cursor_mob[i], false, false, NULL);
++			if (WARN_ON_ONCE(ret))
++				continue;
 +
-+	/* Clear any pending interrupts someone might have left around for us. */
-+	V3D_WRITE(V3D_INTCTL, mask);
-+
-+	/* Enable our set of interrupts, masking out any others. */
-+	V3D_WRITE(V3D_INTDIS, ~mask);
-+	V3D_WRITE(V3D_INTENA, mask);
- }
- 
- void
-@@ -289,14 +298,14 @@ vc4_irq_disable(struct drm_device *dev)
- 		return;
- 
- 	/* Disable sending interrupts for our driver's IRQs. */
--	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
--
--	/* Clear any pending interrupts we might have left. */
--	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
-+	V3D_WRITE(V3D_INTDIS, ~0);
- 
- 	/* Finish any interrupt handler still in flight. */
- 	synchronize_irq(vc4->irq);
- 
-+	/* Clear any pending interrupts we might have left. */
-+	V3D_WRITE(V3D_INTCTL, ~0);
-+
- 	cancel_work_sync(&vc4->overflow_mem_work);
- }
- 
-@@ -342,16 +351,12 @@ void vc4_irq_reset(struct drm_device *dev)
- 	if (WARN_ON_ONCE(vc4->is_vc5))
- 		return;
- 
--	/* Acknowledge any stale IRQs. */
--	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
--
--	/*
--	 * Turn all our interrupts on.  Binner out of memory is the
--	 * only one we expect to trigger at this point, since we've
--	 * just come from poweron and haven't supplied any overflow
--	 * memory yet.
-+	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
-+	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
- 	 */
--	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
-+	scoped_guard(mutex, &vc4->bin_bo_lock) {
-+		vc4_irq_enable(dev);
-+	}
- 
- 	spin_lock_irqsave(&vc4->job_lock, irqflags);
- 	vc4_cancel_bin_job(dev);
+ 			ttm_bo_unpin(vcp->cursor_mob[i]);
++			ttm_bo_unreserve(vcp->cursor_mob[i]);
+ 			ttm_bo_put(vcp->cursor_mob[i]);
+-			kfree(vcp->cursor_mob[i]);
+ 			vcp->cursor_mob[i] = NULL;
+ 		}
+ 	}
 -- 
 2.53.0
 
