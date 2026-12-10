@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913121;
-	b=B2c8XYdlzado3d+DeA55XOOlljcbImSoRTmHmndt8+K3qeZ2yTl6UJJHGSM/q/AifeyV
-	 Jg2FlhMIwsZheHUdWkzGoL4DXgJbzuHMlqyKwMER//TGHx1fsKvGEB0UcUsC05zdxgHK3
-	 3TRT08Gi05CmEji75YmML7uJ4hyPVJqeVGUZlxOskS6mjxjRYYwYMCaebbzJdcPR1D6YC
-	 +X0Ei9pBUhq34mEiw9+C6l5/50DCKTk7eIU8DomrJd8t2wJUgb+h90K2nXiOj5LZTkLEq
-	 fQ1x4zqczHHPhR0o7NelpIkoyfqD1DhwTyfCpac9/Do1Ag4wPHzrdQvTonF+JNOM3PA==
+	t=1796913124;
+	b=Z/I+1sm0dqgu24cDChbZxkwnQ+jaEeZxPM8lb7ky49NBh09uxiYjRvYJrazdM3Y56N1f
+	 cdshqS3Uc/oYt9DbehICu2eIWmlJjekQ7crInOf+4BxuiP2pTFskXMXDv2e7Jv6TKcF1/
+	 8FLRrC8ev2N2N4NUypjXfooyTxLtVYJHbf/wNS2OiqvfRGO+mSNsPaHnu8xogDMaD07FG
+	 qRRTCGJ8kjVv+aANdkNVX0VbgCSqTBVC5Wdyft7IElfcD3oyIwvHcsbgZI1KoJmWlOZg7
+	 gk1poR14qRVIFg/38B8ZYNRqfn9bhvC1CNWnIc+4eqyVggMwljk5CZCTzPaKc+5iP8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913121;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913124;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Pq3ClIvKXXq5XcAPlYQRIBYT9Ke3YQ5x/2JIhg0tUhY=;
-	b=w70vlnyaTIOnL8qdbjYc1QI7YqKBsK1VfNj0nwmAoDZsgNosWvHC7O+afyUM4c0i94zY
-	 73VXa8f2rlkTHpmA5M16HxWtMm9CT5x+S1tC8WsuNUVp2Cce6u76iJAV0oIbZxauECNU5
-	 EPZwvONKnqCSBslcjFqRyyt1NaOSRGnGknpgc7uBALpj3iwQQU4TErkQWjc1vJLOae0qA
-	 5HIp4lo8lVhqiU8fqIQO4+GSuvsEwexYjrUS2uOl+7lzN4GujmIn/1EDwubUbm8DJOvWV
-	 ZP/s0DBv8lrdi67INL9Sw5syeAIotZoUpj+os/KFsqcfJsD+jtl6fd8uZOjFUGPMa0A==
+	bh=G7BJzv5I3/TBK7BI4wbiqquS3VDuIYNypxRWMl4N4Pw=;
+	b=vDI4x8v2zUPmSWL5r50ZkCx1JLoAOnSglLaR4xnHMPv97eZmd4V13kMYV/5zt5NvYjCo
+	 JPJ3OrjavPSK02vR4iZM8cju403lBeAV23hQGSGBiOkHbRb56EAw8pgs8FbCD350vrTC/
+	 rhwL01x+eflLvfSje8zl8t2Pn/31HXGnw5afYRDmgHUzScvWKxYkg+PvF3bIlh3fYWxkc
+	 pTHE7pl/nLgb3WOQLi+2r56Uacetb3/0NY/P5SZNPomcS/uIU1c/WJTs3WBH8KoyNdgYx
+	 5ZYfAyHw1GM0DIztaFhEgYuDZwytKPl5ULYTSRqp7Y3gy+1j/qyAf01O9HjEV39luxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BRzYDj81;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hc0ig3Vw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10BF606A31A;
-	Thu, 10 Dec 2026 14:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AA7606A31A;
+	Thu, 10 Dec 2026 14:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BRzYDj81
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4781F0092B;
-	Thu, 10 Dec 2026 14:32:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hc0ig3Vw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE161F0092B;
+	Thu, 10 Dec 2026 14:32:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913121;
-	bh=Pq3ClIvKXXq5XcAPlYQRIBYT9Ke3YQ5x/2JIhg0tUhY=;
+	s=korg; t=1796913124;
+	bh=G7BJzv5I3/TBK7BI4wbiqquS3VDuIYNypxRWMl4N4Pw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BRzYDj81dFzgJeiGjTQj7YfBEUpXq+Ut6Cu+36daTO20TPtBM4RAPgwKmzyUeNieD
-	 bZt0w5qzmlOdFI5lh1TOrfLU4iY5XAYm+XXb90Y1BbXxbUePxnlCO6ZsbUUz0xiVuR
-	 QtEUUUDya6ncbWf/YgnP/WP6gh8wYMMzGqVE04wU=
+	b=hc0ig3Vw6+48CHJshftZ+Vk+m3N6p3tSChUDCArQSCWftyYa/NgHLBlcYFFj6/qHb
+	 eDD6ZbHafET2lhlKV683Y1BZ7AchnUgka3ukhFhqpXXxRwDPOOKAwdQLhO85dWgZhU
+	 kPvbcQR1hJWmOS3SqXX/u/ZuZV3Gim50SLPzG40g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Waiman Long <longman@redhat.com>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Ridong Chen <ridong.chen@linux.dev>,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Anton Protopopov <a.s.protopopov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 402/588] tick/sched: Make tick_nohz_full_mask and HK_TYPE_KERNEL_NOISE cpumask consistent
-Date: Thu, 10 Dec 2026 14:37:54 +0100
-Message-ID: <20261210134042.206119494@linuxfoundation.org>
+Subject: [PATCH 6.18 403/588] bpf: Check that an extension fits the hook of its target
+Date: Thu, 10 Dec 2026 14:37:55 +0100
+Message-ID: <20261210134042.230062487@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,124 +68,155 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Waiman Long <longman@redhat.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 884e88175b95a03ea9f4dc8c89acca5d5b33cbd2 ]
+[ Upstream commit f44d0e6a1d684167d4fc58d313077ba21ad6f301 ]
 
-When the nohz_full boot parameter is first set, the cpu list parameter is
-passed directly to tick_nohz_full_setup() to set up tick_nohz_full_mask
-cpumask. Then the HK_TYPE_KERNEL_NOISE cpumask will be set up as the
-inverse of given cpu list parameter. Some of the timer code and RCU
-uses tick_nohz_full_mask directly while other timer code, scheduler
-and other subsystems use the HK_TYPE_KERNEL_NOISE cpumask.
+An extension runs in the hook of its target, and the checks for the hook
+do not see it.
 
-With CONFIG_PM_SLEEP_SMP && !CONFIG_PM_SLEEP_SMP_NONZERO_CPU config
-options, the boot CPU will be cleared from tick_nohz_full_mask if set
-while the corresponding HK_TYPE_KERNEL_NOISE cpumask isn't touched.
-The nohz_full entry in kernel-parameters.txt does state that the boot
-CPU will be forced outside the range to maintain the timekeeping. So it
-makes sense that the HK_TYPE_KERNEL_NOISE should be modified accordingly.
+Tracing, LSM and struct_ops programs are checked against the BTF of
+their hook. An extension takes the type of its target, but it has no
+attach_btf and no st_ops, and attach_btf_id and the prototype are those
+of the function that it replaces:
 
-Fix this inconsistency problem by adding a new cpumask_set_cpu() init
-function to be called by tick_nohz_init() when the boot CPU is cleared
-from tick_nohz_full_mask.
+- tp_btf: it can read more arguments than the tracepoint has.
+- LSM: the range of bpf_get_retval() and bpf_set_retval(), and the
+  helpers that only some hooks have, are looked up by a wrong id.
+- tp_btf and struct_ops: the load can oops.
 
-In the special case that "nohz_full=0" and CPU 0 is cleared in
-tick_nohz_init(), tick_nohz_full_running will be set to false. However,
-housekeeping_enabled(HK_TYPE_KERNEL_NOISE) will stil be true with
-housekeeping_cpumask(HK_TYPE_KERNEL_NOISE) equal to cpu_possible_mask.
-So some unneeded code paths will be activated, but no harm will be done
-other than wasting some CPU cycles.
+fentry, fexit, fsession and iterators cannot be extended already. Refuse
+the rest. freplace of global functions of tp_btf, fmod_ret and LSM
+programs goes away. Targets of other types load with any
+expected_attach_type. Do not take their extension for tp_btf or for an
+iterator.
 
-Another problem that needs further thought but is not handled in
-this patch is when arch_irq_work_has_interrupt() turns out to be
-false. When this happens, tick_nohz_full_mask will be cleared and
-tick_nohz_full_running will be set back to false in tick_nohz_init().
+Some properties of a program are looked at when it is attached or run.
+Nobody looks at those of an extension:
 
-PM_SLEEP_SMP_NONZERO_CPU depends on ARCH_SUSPEND_NONZERO_CPU which can
-only be set for the PowerPC architecture. Moreover CONFIG_PM_SLEEP_SMP is
-on by default, it means most kernels will not allow CPU 0 to be set in
-the tick_nohz_full_mask and hence should be set in HK_TYPE_KERNEL_NOISE
-cpumask.
+- bpf_get_local_storage() returns the storage of the attached program,
+  the extension is verified against its own map.
+- bpf_override_return() needs a function that allows error injection.
+- skb->cb is saved, cleared and restored only for programs that access
+  it.
 
-Fixes: 6f1982fedd59 ("sched/isolation: Handle the nohz_full= parameter")
-Signed-off-by: Waiman Long <longman@redhat.com>
-Reviewed-by: Frederic Weisbecker <frederic@kernel.org>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-Acked-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Tested-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Ask for the storage map of the target, at load and at attach. Refuse the
+attach when the target does not call bpf_override_return() itself, or
+does not access skb->cb. A tail call counts as an access to skb->cb.
+
+Fixes: be8704ff07d2 ("bpf: Introduce dynamic program extensions")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Acked-by: Anton Protopopov <a.s.protopopov@gmail.com>
+Link: https://patch.msgid.link/20261125032938.670542-6-alexei.starovoitov@gmail.com
+[ sashal: Resolved the conflict by dropping the tree's shorter FENTRY/FEXIT-only extension check in favor of upstream's TRACING/LSM/STRUCT_OPS rejection, since the multi and fsession attach types don't exist here. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/sched/isolation.h |  2 ++
- kernel/sched/isolation.c        | 11 +++++++++++
- kernel/time/tick-sched.c        |  6 ++++++
- 3 files changed, 19 insertions(+)
+ kernel/bpf/syscall.c  | 18 ++++++++++++++++++
+ kernel/bpf/verifier.c | 34 +++++++++++++++++++++++++---------
+ 2 files changed, 43 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/sched/isolation.h b/include/linux/sched/isolation.h
-index d8501f4709b58..39f2539d27aed 100644
---- a/include/linux/sched/isolation.h
-+++ b/include/linux/sched/isolation.h
-@@ -31,6 +31,7 @@ extern const struct cpumask *housekeeping_cpumask(enum hk_type type);
- extern bool housekeeping_enabled(enum hk_type type);
- extern void housekeeping_affine(struct task_struct *t, enum hk_type type);
- extern bool housekeeping_test_cpu(int cpu, enum hk_type type);
-+extern void __init housekeeping_set_cpu(int cpu, enum hk_type type);
- extern void __init housekeeping_init(void);
+diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
+index c0901ade5b80c..61212c498f116 100644
+--- a/kernel/bpf/syscall.c
++++ b/kernel/bpf/syscall.c
+@@ -3741,6 +3741,24 @@ static int bpf_tracing_prog_attach(struct bpf_prog *prog,
+ 		err = -EINVAL;
+ 		goto out_unlock;
+ 	}
++	/* Where the return can be overridden is checked for the target only */
++	if (prog->type == BPF_PROG_TYPE_EXT &&
++	    prog->kprobe_override && !tgt_prog->kprobe_override) {
++		err = -EINVAL;
++		goto out_unlock;
++	}
++	/* bpf_prog_run_save_cb() and bpf_prog_run_clear_cb() look at the target only */
++	if (prog->type == BPF_PROG_TYPE_EXT &&
++	    (tgt_prog->type == BPF_PROG_TYPE_SOCKET_FILTER ||
++	     tgt_prog->type == BPF_PROG_TYPE_CGROUP_SKB ||
++	     tgt_prog->type == BPF_PROG_TYPE_LWT_IN ||
++	     tgt_prog->type == BPF_PROG_TYPE_LWT_OUT ||
++	     tgt_prog->type == BPF_PROG_TYPE_LWT_XMIT ||
++	     tgt_prog->type == BPF_PROG_TYPE_LWT_SEG6LOCAL) &&
++	    prog->cb_access && !tgt_prog->cb_access) {
++		err = -EINVAL;
++		goto out_unlock;
++	}
+ 	/*
+ 	 * The size of these contexts depends on what the program is attached
+ 	 * to, or run with. That is compared with max_ctx_offset of the program,
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 60d998aa34366..54c8ca1ae52ee 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -24405,6 +24405,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 	}
+ 	if (tgt_prog) {
+ 		struct bpf_prog_aux *aux = tgt_prog->aux;
++		enum bpf_cgroup_storage_type stype;
+ 		bool tgt_changes_pkt_data;
+ 		bool tgt_might_sleep;
  
- #else
-@@ -58,6 +59,7 @@ static inline bool housekeeping_test_cpu(int cpu, enum hk_type type)
- 	return true;
- }
- 
-+static inline void housekeeping_set_cpu(int cpu, enum hk_type type) { }
- static inline void housekeeping_init(void) { }
- #endif /* CONFIG_CPU_ISOLATION */
- 
-diff --git a/kernel/sched/isolation.c b/kernel/sched/isolation.c
-index a4cf17b1fab06..e2e58114812a5 100644
---- a/kernel/sched/isolation.c
-+++ b/kernel/sched/isolation.c
-@@ -84,6 +84,17 @@ bool housekeeping_test_cpu(int cpu, enum hk_type type)
- }
- EXPORT_SYMBOL_GPL(housekeeping_test_cpu);
- 
-+void __init housekeeping_set_cpu(int cpu, enum hk_type type)
-+{
-+	/* Only CPU setting of HK_TYPE_KERNEL_NOISE is currently supported */
-+	if (type != HK_TYPE_KERNEL_NOISE)
-+		return;
+@@ -24441,6 +24442,16 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 					"Extension programs should be JITed\n");
+ 				return -EINVAL;
+ 			}
++			/* bpf_get_local_storage() returns the storage of the target */
++			for_each_cgroup_storage_type(stype) {
++				struct bpf_map *storage = prog->aux->cgroup_storage[stype];
 +
-+	if (static_branch_unlikely(&housekeeping_overridden) &&
-+	    (housekeeping.flags & BIT(type)))
-+		cpumask_set_cpu(cpu, housekeeping.cpumasks[type]);
-+}
-+
- void __init housekeeping_init(void)
- {
- 	enum hk_type type;
-diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
-index ea0e7354930a4..04fde266218d6 100644
---- a/kernel/time/tick-sched.c
-+++ b/kernel/time/tick-sched.c
-@@ -22,6 +22,7 @@
- #include <linux/sched/stat.h>
- #include <linux/sched/nohz.h>
- #include <linux/sched/loadavg.h>
-+#include <linux/sched/isolation.h>
- #include <linux/module.h>
- #include <linux/irq_work.h>
- #include <linux/posix-timers.h>
-@@ -660,6 +661,11 @@ void __init tick_nohz_init(void)
- 			pr_warn("NO_HZ: Clearing %d from nohz_full range "
- 				"for timekeeping\n", cpu);
- 			cpumask_clear_cpu(cpu, tick_nohz_full_mask);
-+			housekeeping_set_cpu(cpu, HK_TYPE_KERNEL_NOISE);
-+			if (cpumask_empty(tick_nohz_full_mask)) {
-+				tick_nohz_full_running = false;
-+				return;
++				if (storage && storage != aux->cgroup_storage[stype]) {
++					bpf_log(log,
++						"Extension program has another cgroup storage than original\n");
++					return -EINVAL;
++				}
 +			}
+ 			/*
+ 			 * How much of the buffer of the tracepoint is used
+ 			 * is checked for the program that is attached to it.
+@@ -24491,12 +24502,14 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 			bpf_log(log, "Cannot recursively attach\n");
+ 			return -EINVAL;
  		}
+-		if (tgt_prog->type == BPF_PROG_TYPE_TRACING &&
+-		    prog_extension &&
+-		    (tgt_prog->expected_attach_type == BPF_TRACE_FENTRY ||
+-		     tgt_prog->expected_attach_type == BPF_TRACE_FEXIT)) {
+-			/* Program extensions can extend all program types
+-			 * except fentry/fexit. The reason is the following.
++		if (prog_extension &&
++		    (tgt_prog->type == BPF_PROG_TYPE_TRACING ||
++		     tgt_prog->type == BPF_PROG_TYPE_LSM ||
++		     tgt_prog->type == BPF_PROG_TYPE_STRUCT_OPS)) {
++			/*
++			 * These types are checked against the BTF of their hook,
++			 * and an extension has the BTF of its target instead.
++			 * There is one more reason for fentry/fexit.
+ 			 * The fentry/fexit programs are used for performance
+ 			 * analysis, stats and can be attached to any program
+ 			 * type. When extension program is replacing XDP function
+@@ -24509,7 +24522,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
+ 			 * beyond reasonable stack size. Hence extending fentry
+ 			 * is not allowed.
+ 			 */
+-			bpf_log(log, "Cannot extend fentry/fexit\n");
++			bpf_log(log, "Cannot extend tracing, LSM and struct_ops programs\n");
+ 			return -EINVAL;
+ 		}
+ 	} else {
+@@ -24832,10 +24845,13 @@ static int check_attach_btf_id(struct bpf_verifier_env *env)
+ 		prog->aux->saved_dst_attach_type = tgt_prog->expected_attach_type;
+ 	}
+ 
+-	if (prog->expected_attach_type == BPF_TRACE_RAW_TP) {
++	/* An extension has expected_attach_type of its target, it can be any value */
++	if (prog->type != BPF_PROG_TYPE_EXT &&
++	    prog->expected_attach_type == BPF_TRACE_RAW_TP) {
+ 		prog->aux->attach_btf_trace = true;
+ 		return 0;
+-	} else if (prog->expected_attach_type == BPF_TRACE_ITER) {
++	} else if (prog->type != BPF_PROG_TYPE_EXT &&
++		   prog->expected_attach_type == BPF_TRACE_ITER) {
+ 		return bpf_iter_prog_supported(prog);
  	}
  
 -- 
