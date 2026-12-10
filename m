@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916372;
-	b=aHD68t3gN3AUS4niMEEXvWBK2NClnXlFrL8JPpi4jNBUZKnWga+RXbOtPx77k+UFWTg+
-	 ZL6VyKYEJ+3/jKIHFfA6eupJpxg9WAuj2mmdzpA/HLzGYVs/929km/8ZUmLvvF3zlbKeJ
-	 j/5RXd9pQbeHSUdOO2eHR+rq9SYAhh/3d80ePTLJUBKbDMd6Qy/IoJfHypWFgJ+IhJvHx
-	 KYXHfZz1W7XAsFwcrBo37mpNo5Dci6aeS9fwJoxq2YaypQ9MIz1pfLBGppUHBlq/4HkD0
-	 9LsSvmICsNHCC/36pEG3ho70nGZvgfcuVVQlZ23QLlF3Nqcd7Makuu75LSE7SzL7zLg==
+	t=1796916375;
+	b=oh9HIS1axfoXKJ129f8KKWDvb4w/JUQk3Q/1qV2GI0N6H4gbwVuGEoKf/poc73M90a9s
+	 AzWt4waLFvmaHhAFCMC0N8yGwe90cF0D5QNLABuiGxcs5BTOY19s9pIRBcVHKxud2wYY5
+	 +zCqmYKd0UQQmS6Oj5CqgM35n80FM5fB1Ll5V4hRRguF7hQqNES3gXphEb+Z+7i/Fgd/g
+	 XUZy31BMPQiZpcRZ2VtLuRRa7VJwA4CSKK+WOyGwqwQQ1CY5qI7aZdwJ/ANyMX48bXpT3
+	 lbxjFA79SSmPrIwtXDU1nfXeFmHKPsXeP+76KTntz6dWEf9bGI0sycPyJ+ik+RFmbgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916372;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916375;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yT2YD/DXNC9tNXAThJFf/6+aLI5vyR5Q4bnq882gQYw=;
-	b=OrRcPLU37SGxbKINbJjeyyzKwei26rTDALSUMoGW4moOnlwU1qklgEC11GZMjho0IoB0
-	 +3mOuNNIMAxXNYqZd9n4RZCKIy9o0IuS2uTb9eMbC2tBJmrtjzLUccKzgGgeaEHBOWU5J
-	 Xza4Ipc54h1DvUKqRcyLiOPrbrRyhAkpBzucVEUUHsLS3lq0FJ+SMswCkjR8YOkeSdZkD
-	 ubap8d/38Bq4ixuRjgGmgAbXhJ2FsTKe+TZ0maiy1dZqgTPb6ooOpSeKlZuCShUzgAat7
-	 dLoq2x38GvRiYw7tN2HLv/Hdd+X4N5M4dyeBbIa5TQUKJOV4D1iyN1fcfNMGIAbxo4A==
+	bh=o6nucPu4ngnsc+5xhxXeNaKV1Pvqd1NRTlhc9aDo72g=;
+	b=h7TelMVFnfawUOG1bkaFFZF2fwvOPYg+thJsSCuwK18uRXzH79LdOfIzIkpTuxn4DH6K
+	 tGCqxkPiabMS8k3A0YbCxeWke6nXC+psqM4skjx722ydXGc1TkWgKx8zVWfZHY1mijvUe
+	 2Ym81jMuvSomSV2/x624PhbUA+kgQ3SabZ2QToVv+XME+TbFKWdLsXxtpP/hTJLNtZN2e
+	 9hbBk7Zt+1xrREHCTxeo9jZymxhlh8ALNbqQdnyXdZSkwuRy2NwfSL10B3f2f11KqLrXW
+	 WV3h2BOtknvz27WPGlaH6x1JIMILv/7bnb0PJTp3C+tNnifxlzD84/g2J+qsQP6vD+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UcaiPahA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZpP0AuG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDB5D606A31A;
-	Thu, 10 Dec 2026 15:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3E95606A31A;
+	Thu, 10 Dec 2026 15:26:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UcaiPahA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40C6A1F00936;
-	Thu, 10 Dec 2026 15:26:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dZpP0AuG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4C81F00A04;
+	Thu, 10 Dec 2026 15:26:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916372;
-	bh=yT2YD/DXNC9tNXAThJFf/6+aLI5vyR5Q4bnq882gQYw=;
+	s=korg; t=1796916375;
+	bh=o6nucPu4ngnsc+5xhxXeNaKV1Pvqd1NRTlhc9aDo72g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UcaiPahALCY/iu7yQKs9meaGdfeDWqr9msulodo0rSK1QyNPLGsvEaJcW6fD6QJ8z
-	 wRhO5sNbr1Ddjihkp6SyxWifipdq8kFO7rK5O9G8g2HFBIhyJQyJj6cyj45HQvdYwX
-	 lqxKr/cv2Puk9rKF/7OZDT9KCuPcZzcuzb5G1pF0=
+	b=dZpP0AuGBzarnyOGAZkf0aAC9+DJTKRw16PB8bu0b9qXJsfvhSBloI57Mc2xiW3jT
+	 0A5APSBPeHnJEz4HOGG0y6OaV3zUP58MiFM54UUoGodFNlnFbpfgDm87OL3EqH10Zi
+	 eqgRTyIFm6dQHjJ2EjdjjEjiS5RNPQz3qAipKr+M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 315/502] net/mlx5e: Block E-Switch mode changes during IPsec state creation
-Date: Thu, 10 Dec 2026 14:37:43 +0100
-Message-ID: <20261210134031.533126098@linuxfoundation.org>
+Subject: [PATCH 6.6 316/502] tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF
+Date: Thu, 10 Dec 2026 14:37:44 +0100
+Message-ID: <20261210134031.561321534@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,121 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 0d09de8e4f11391e8468219dbbc7af027e39e9b8 ]
+[ Upstream commit 8c011697f76abf3b2302718a7a1c50e36d849f28 ]
 
-mlx5e_xfrm_add_state() reads priv->ipsec before blocking eswitch mode
-changes. A concurrent profile change can free the saved IPsec context
-and cause use-after-free.
+After listen() + shutdown(), a TCP socket is moved to the closed
+section of its reuseport group, while TCP_NEW_SYN_RECV requests
+can still reference it as rsk_listener.
 
-The temporary mode reservation was added in commit 22239eb258bc
-("net/mlx5e: Prevent tunnel reformat when tunnel mode not allowed")
-after saving priv->ipsec but the race was actually enabled by the
-"Fixes" commit.
-Extend the reservation to cover obtaining the context as well.
+If SO_ATTACH_REUSEPORT_[CE]BPF is then used on this socket,
+reuseport_attach_prog() calls reuseport_alloc(), which resurrects
+it into the listening section of a new group, even though the
+socket is still in TCP_CLOSE.
 
-Use mlx5_eswitch_block_mode(mdev, false) for the temporary reservation,
-as policy creation does, to check operation ownership under mode_lock
-without rejecting existing eswitch users. This allows reusing existing
-IPsec tables while TC rules exist on VF representors.
+After close(), the socket stays in that group and the pending
+requests keep it allocated. When the final ACK arrives,
+reuseport_migrate_sock() can select this dead socket and
+inet_csk_clone_lock() clones it. With a ULP like espintcp installed
+while in TCP_CLOSE, the child inherits icsk_ulp_data and sk_destruct
+after tcp_cleanup_ulp() cleared icsk_ulp_ops, leading to a
+use-after-free in espintcp_destruct().
 
-Check the context only after taking the mode reservation, so a
-concurrent mode change consistently returns -EBUSY and a missing context
-returns -EOPNOTSUPP, preserving software fallback for crypto offload.
-Keep the atomic acquire-placeholder path exempt, since it creates no
-hardware state and cannot take sleeping locks.
+As done in commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions
+between ehash and lhash2."), deny this transition instead of adding
+checks to the fast path.
 
-This was found by Sashiko, during review of the last patch in the
-series. No reproduction attempted, as it seems quite a tricky race to
-successfully trigger.
+Only an unhashed former listener is affected. Applications can still
+attach a reuseport prog to a socket that never listened, or to a
+listener (including one that called listen() again after shutdown()).
 
-Fixes: 7a9fb35e8c3a ("net/mlx5e: Do not reload ethernet ports when changing eswitch mode")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-8-tariqt@nvidia.com
+Fixes: 333bb73f620e ("tcp: Keep TCP_CLOSE sockets in the reuseport group.")
+Reported-by: Kyle Zeng <kylebot@openai.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261106084300.2029567-1-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Added the E-Switch mode reservation before reading priv->ipsec because the older tunnel-offload code had no reservation to move. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec.c       | 33 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 8 deletions(-)
+ net/core/sock_reuseport.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index 565df58f3c892..3786c12b05510 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -684,6 +684,7 @@ static int mlx5e_ipsec_create_dwork(struct mlx5e_ipsec_sa_entry *sa_entry)
- static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 				struct netlink_ext_ack *extack)
- {
-+	bool is_acq = x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ;
- 	struct mlx5e_ipsec_sa_entry *sa_entry = NULL;
- 	struct net_device *netdev = x->xso.real_dev;
- 	struct mlx5_core_dev *mdev;
-@@ -700,20 +701,33 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add state");
- 		return -EBUSY;
- 	}
--	if (!priv->ipsec)
--		return -EOPNOTSUPP;
+diff --git a/net/core/sock_reuseport.c b/net/core/sock_reuseport.c
+index 5e92bb96f7bd7..f46c66501f543 100644
+--- a/net/core/sock_reuseport.c
++++ b/net/core/sock_reuseport.c
+@@ -6,6 +6,7 @@
+  * selecting the socket index from the array of available sockets.
+  */
+ 
++#include <net/inet_connection_sock.h>
+ #include <net/ip.h>
+ #include <net/sock_reuseport.h>
+ #include <linux/bpf.h>
+@@ -705,6 +706,14 @@ int reuseport_attach_prog(struct sock *sk, struct bpf_prog *prog)
+ 		if (!sk->sk_reuseport)
+ 			return -EINVAL;
+ 
++		/* Do not put a shutdown()ed TCP listener back into the
++		 * listening section of a reuseport group while it is in
++		 * TCP_CLOSE: requests can still migrate to it.
++		 */
++		if (sk_is_tcp(sk) &&
++		    inet_csk(sk)->unhashed_state == TCP_LISTEN)
++			return -EINVAL;
 +
-+	if (!is_acq) {
-+		err = mlx5_eswitch_block_mode(mdev, false);
-+		if (err)
-+			return err;
-+	}
- 
- 	ipsec = priv->ipsec;
--	gfp = (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ) ? GFP_ATOMIC : GFP_KERNEL;
-+	if (!ipsec) {
-+		err = -EOPNOTSUPP;
-+		goto unblock_mode;
-+	}
-+
-+	gfp = is_acq ? GFP_ATOMIC : GFP_KERNEL;
- 	sa_entry = kzalloc(sizeof(*sa_entry), gfp);
--	if (!sa_entry)
--		return -ENOMEM;
-+	if (!sa_entry) {
-+		err = -ENOMEM;
-+		goto unblock_mode;
-+	}
- 
- 	sa_entry->x = x;
- 	sa_entry->ipsec = ipsec;
- 	/* Check if this SA is originated from acquire flow temporary SA */
--	if (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ)
--		goto out;
-+	if (is_acq) {
-+		x->xso.offload_handle = (unsigned long)sa_entry;
-+		return 0;
-+	}
- 
- 	err = mlx5e_xfrm_validate_state(mdev, x, extack);
- 	if (err)
-@@ -784,8 +798,8 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- 		xa_unlock_bh(&ipsec->sadb);
- 	}
- 
--out:
- 	x->xso.offload_handle = (unsigned long)sa_entry;
-+	mlx5_eswitch_unblock_mode(mdev);
- 	return 0;
- 
- err_add_rule:
-@@ -803,6 +817,9 @@ static int mlx5e_xfrm_add_state(struct xfrm_state *x,
- err_xfrm:
- 	kfree(sa_entry);
- 	NL_SET_ERR_MSG_WEAK_MOD(extack, "Device failed to offload this state");
-+unblock_mode:
-+	if (!is_acq)
-+		mlx5_eswitch_unblock_mode(mdev);
- 	return err;
- }
- 
+ 		err = reuseport_alloc(sk, false);
+ 		if (err)
+ 			return err;
 -- 
 2.53.0
 
