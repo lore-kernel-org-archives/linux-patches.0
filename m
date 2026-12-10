@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915803;
-	b=shaj+F8UCMZ+hO3G4yISKAC9RPVLDo9Rl1Jc+IGqyn4631pea/5WXm7heywCppDQRtOu
-	 y73k4Jn8L0PDV+3VcYwpDB6MzU4EaTqZ6Q3tN8twDQWJsB9Q43uZchuFfPyWv26r79/MI
-	 mPG1PdJ3RO0U4ecDGqwKymIrdlpENOcvHyCcdb1zvK9mdKQ7+Z2F9qSMqAZ5dL5mm6BH/
-	 tMySgna7wkOlc41k35ygNCEHceCJn+B0EC4uzMUoW8ry8LIxiN9qHSXW/UhuIDgmxl0zi
-	 PQieJZvV8ctFRqFtrutAAIaXGdhdsrDfmofAUjW9J5auH2VYWvhGcowHY5vM5K+/N1Q==
+	t=1796915806;
+	b=UmuSAz3y0MywS+Hi8HJ4JpzPZG89XoWRSutdAizw84Gwag9//HuzdFzcrOVAX8K9xZVj
+	 03xgVdmk7nJ3ezEkK6NFzl20obhkmN+jZiUUSFcZRrZ3eQ1TaXRGC+wUokSow4G6Qqsz4
+	 4c+liNa7oa8N4uwuGaK+0Kivp96WzhNCwdKONfOMbsat/kEhtLZRwo/Wvo7T+745OsCZ2
+	 73er0TaYYanWTDk2pDjGcOx8valvLHjGIRi4S7TJiAu6nBr3LBjnd6J+jBC/P32Wzsi5W
+	 QxVBMLEYy8arehv5Iisj6bdszwAZY+mXUEj6Y4ETjRJ4IVfB6VWytq20VeSwhNchyXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915803;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915806;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PgYBNt5HeR1hKT0j45JcUVbqnsHCZbJbMQ8CGMpQRKo=;
-	b=JifXNVh2us0Dq20+Iqe/FiGkql/kcKRgiMRvMrJbtVPNbvTrijmJXLg4DBJycMaKE0Gv
-	 6sBNFyUBBgVbuZSjck3z68vDSH2zZTwGj0I3FCA3sjIvfYfgPuAsdiQh5ccuK46XSGzpN
-	 u0JT29bhl9CkAvpPQMs60lszawzdEOwYCBbkFzv73X0Ou82+ZBzWS0raQkohI+E39HlTt
-	 OfQr/iFI94Bh0t6emXl2A8B1xBrnXmBQO4zAVAj/S6kELHLaGQRiWH8Sotl+mYhy79YEV
-	 VOtGXxaKXZN1JynmFqEBSogTswRlEB2am/TqiVWk4iZ4r8ThteXLyycdqqw+4brqx3Q==
+	bh=WKWIQFSEDUH4P5NMedV61kfEa0QmQKipIvmdB5PR1l0=;
+	b=xarONO2C5ImlpwEzTONLHT8WLfmtId5Cm9Z+XX8g+tn9JeMlnCn3JwGtIFQ0vltjIGgx
+	 YQ+N6BQlxAMbApjOtHOHXtc9TL+KhJ5K1pn5EQ8wh18Rn6jh5AVputOj5iZgMXr96aIWR
+	 QC8LDLQbXqp7G2f+Y1mr4WAISLlMfQOYLlfQx1C1FBZ5vHwZ+dxfDKuNSxoLF090yMspR
+	 y6PQkuLUeQmInVgdF0a/MxNKKXb9hLXzPjSqUs0z+hLVuC6wAAXBdrtDHgBUWznWVN9wT
+	 wFvDcFK7V0RGnp0+SD7TUMLke0ClQt4G2o/zQe6Av9WrmKpKoDYMW3xRNRZQLWeJbeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=woJ0SyNa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ezdYAG8B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A27606A338;
-	Thu, 10 Dec 2026 15:16:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B75D1606A31A;
+	Thu, 10 Dec 2026 15:16:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=woJ0SyNa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D73C1F00A07;
-	Thu, 10 Dec 2026 15:16:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ezdYAG8B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 175A31F00936;
+	Thu, 10 Dec 2026 15:16:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915803;
-	bh=PgYBNt5HeR1hKT0j45JcUVbqnsHCZbJbMQ8CGMpQRKo=;
+	s=korg; t=1796915806;
+	bh=WKWIQFSEDUH4P5NMedV61kfEa0QmQKipIvmdB5PR1l0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=woJ0SyNaq55LioR+Ym/q5XidwCeQS59Z5w9NBqi0wnFjeBrVsUB+ZYumU4BoCOa+4
-	 69Mts0t5X2dCW6mIyzAOinSEtuqQuFIchsROaa6vT5B5CgNy0UFRjvHmdV6edS/rMl
-	 84ZResfZ/YU89uHRfjnCB0F8CZirUvAasiS5ot44=
+	b=ezdYAG8BY95pTMkkP13+n/E8+R3hyacsB5bIF/73UMt+x0LTFRZeFvY+iIHFtyfiz
+	 Qr5F2jC1FejxkjqHaY1r2Xc4WboX8G8whZpPI4qkTwTRyhtccpVKWaaJdS7akU+8em
+	 caD/8TxDzGJ4HcabqSYC8Z7qFMQHrqywREiR2laU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 6.6 143/502] kernfs: recheck of->released after acquiring the active reference
-Date: Thu, 10 Dec 2026 14:34:51 +0100
-Message-ID: <20261210134027.000824473@linuxfoundation.org>
+	"Denis V. Lunev" <den@openvz.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 161/502] virtio_balloon: factor out virtballoon_quiesce()
+Date: Thu, 10 Dec 2026 14:35:09 +0100
+Message-ID: <20261210134027.474165262@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,86 +69,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Denis V. Lunev <den@openvz.org>
 
-commit 8996b7c8174a28ea4a490833c04b99bb08c3f84f upstream.
+[ Upstream commit 29536a923a9412812eb3e378258019b54538a220 ]
 
-kernfs_get_active_of(), added by commit 3c9ba2777d6c ("kernfs: Fix UAF
-in polling when open file is released"), tests @of->released before
-acquiring the active reference on @of->kn. A hide/drain/show cycle can
-run between the two steps: the drain path releases the open file, and
-the reactivation lets kernfs_get_active() succeed again, so a file
-operation can run on an already released open file. On the cgroup
-pressure files, the poll callback dereferences of->priv while forming
-&ctx->psi.trigger and can hit either stale, freed memory or NULL.
+virtballoon_remove() stops all of the balloon's asynchronous work (the
+free page reporting worker, the inflate/deflate and stats workers, the
+OOM notifier and the free page shrinker) before tearing the device
+down. A following change needs the same teardown from a .shutdown
+handler, so move it into a virtballoon_quiesce() helper.
 
-Re-check @of->released after the successful acquisition and drop the
-active reference again if it has been set. No lock is needed:
-@of->released is only ever set to true, the drain which sets it
-precedes the reactivation under kernfs_rwsem, and the fully-ordered
-RMW on @kn->active in kernfs_get_active() then orders the read after
-that reactivation.
+No functional change.
 
-To allow the lockless reads to use READ_ONCE(), drop the :1 storage
-from @released and store it with WRITE_ONCE() to match.
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: 3c9ba2777d6c ("kernfs: Fix UAF in polling when open file is released")
-Cc: stable@vger.kernel.org
-Suggested-by: Tejun Heo <tj@kernel.org>
-Acked-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260828040348.1809278-1-fanwu01@zju.edu.cn
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Denis V. Lunev <den@openvz.org>
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20260624140846.2616797-3-den@openvz.org>
+Stable-dep-of: f92b99703030 ("virtio_balloon: drain update works on probe error paths")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/kernfs/file.c       |   10 ++++++++--
- include/linux/kernfs.h |    2 +-
- 2 files changed, 9 insertions(+), 3 deletions(-)
+ drivers/virtio/virtio_balloon.c | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
---- a/fs/kernfs/file.c
-+++ b/fs/kernfs/file.c
-@@ -74,12 +74,18 @@ static struct kernfs_open_node *of_on(st
- static struct kernfs_open_file *kernfs_get_active_of(struct kernfs_open_file *of)
+diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
+index 34296c1c6bf1f..56b5a0aaa540e 100644
+--- a/drivers/virtio/virtio_balloon.c
++++ b/drivers/virtio/virtio_balloon.c
+@@ -1029,26 +1029,39 @@ static void remove_common(struct virtio_balloon *vb)
+ 	vb->vdev->config->del_vqs(vb->vdev);
+ }
+ 
+-static void virtballoon_remove(struct virtio_device *vdev)
++/*
++ * Stop all asynchronous balloon work. The device must still be alive so that
++ * in-flight requests can drain via the host before it is reset or freed.
++ */
++static void virtballoon_quiesce(struct virtio_balloon *vb)
  {
- 	/* Skip if file was already released */
--	if (unlikely(of->released))
-+	if (unlikely(READ_ONCE(of->released)))
- 		return NULL;
+-	struct virtio_balloon *vb = vdev->priv;
++	struct virtio_device *vdev = vb->vdev;
  
- 	if (!kernfs_get_active(of->kn))
- 		return NULL;
- 
-+	/* @of may have been drained in between: recheck. */
-+	if (unlikely(READ_ONCE(of->released))) {
-+		kernfs_put_active(of->kn);
-+		return NULL;
-+	}
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_REPORTING))
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_REPORTING))
+ 		page_reporting_unregister(&vb->pr_dev_info);
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_DEFLATE_ON_OOM))
+ 		unregister_oom_notifier(&vb->oom_nb);
+-	if (virtio_has_feature(vb->vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		virtio_balloon_unregister_shrinker(vb);
 +
- 	return of;
- }
+ 	spin_lock_irq(&vb->stop_update_lock);
+ 	vb->stop_update = true;
+ 	spin_unlock_irq(&vb->stop_update_lock);
+ 	cancel_work_sync(&vb->update_balloon_size_work);
+ 	cancel_work_sync(&vb->update_balloon_stats_work);
  
-@@ -804,7 +810,7 @@ static void kernfs_release_file(struct k
- 		 * and being drained.  Don't use kernfs_ops().
- 		 */
- 		kn->attr.ops->release(of);
--		of->released = true;
-+		WRITE_ONCE(of->released, true);
- 		of_on(of)->nr_to_release--;
- 	}
- }
---- a/include/linux/kernfs.h
-+++ b/include/linux/kernfs.h
-@@ -264,7 +264,7 @@ struct kernfs_open_file {
+-	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT)) {
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		cancel_work_sync(&vb->report_free_page_work);
++}
++
++static void virtballoon_remove(struct virtio_device *vdev)
++{
++	struct virtio_balloon *vb = vdev->priv;
++
++	virtballoon_quiesce(vb);
++
++	if (virtio_has_feature(vdev, VIRTIO_BALLOON_F_FREE_PAGE_HINT))
+ 		destroy_workqueue(vb->balloon_wq);
+-	}
  
- 	size_t			atomic_write_len;
- 	bool			mmapped:1;
--	bool			released:1;
-+	bool			released;
- 	const struct vm_operations_struct *vm_ops;
- };
- 
+ 	remove_common(vb);
+ 	kfree(vb);
+-- 
+2.53.0
+
 
 
