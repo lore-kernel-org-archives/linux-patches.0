@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911224;
-	b=JO0HGQkN30x31BJ8wQVvjFn5B1tNc0QfKsLsCCQ4W+TOORFDdFYCIgoKBoHC/v7U6hXy
-	 450cwsn+lrgXB19zHogxywwvpprUEdfON152s2KJcvqvGdUyv3qAN/JVgIzNfWr6NMWvs
-	 nT5d4mupQd78d2Qz9hkI3nFDzZIZqThUEncXkaa+fcprfpD1zHGPs2Qu3xCVY0eS7Kw4c
-	 OUBCq8h90O92/b20BysRajGK7I1qEdElgrVT5rllaxWxLok4dl6i2I9/b2/VjZ58ZnYIo
-	 E3mkl97mjJiZCsQRB2UBqIerzK2V9fpdoC/vLmEGfXoxrL6jBURQ5LIZrxH7Cq0PwJQ==
+	t=1796911227;
+	b=hSabFuNTWrJzqON60GK4mGc7+nGrKfwa6hyhAXUajhDFwJamY3jsQNIT0STNyFHkBoMI
+	 jgAJiYuq5yvPyjIDb7+cp1huAN7se7l8TP73GlSsT3Co+n3EMUJxEfAK66jpCtNny3sCt
+	 WVNp3398TtFokSAupn+yY2qPkBkVtrDJbZ3QPNflTatQydIxH41BJad8mrVGuEM5/sPf5
+	 pZYf5p+3Sl0AWJIvgiuaPYLb31YYpByld7xLOqGzN2BApIVmYQnJ3YEtpAhgLvJZp9K7G
+	 5Z5jL3tvZh8nobcbJq0aMP9h+C/uouyNSi9UG8PkvIEikZF6Ki/gtOF9wF7+rmg5InA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911227;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wqlFo8J2PjjKzZhGk6w0sS9mxCY3efuqnjn/bsRes2c=;
-	b=p/MkS8iy7q8tbr9fDvqBSl4hyHYNcwr6XHGn61OJzSZd6I5jPT+njk2M9HZcCamMIQsF
-	 5rKwmNzEI7pBevGRyM9QEI7RSB28j/e13L9cFpom1DUujp0J53I0V5E64pOr/BkC1n8+k
-	 osOcuvg0gkZrEYtbHlBbAorNemV7edZfJEuuMyzQxd/7VN/iYcsywrvm4I/3ycft0hfvv
-	 /R9ac2dM71EZAD1oqpkeolfLsWmTkM1uWr4+uR4l2Og5VFG7s/8J4hVM5Er+gWe1c4DAy
-	 DqWCHSq9Kyo/K4fQexy+a8bXIHaRgPg7H8nz5SUY8dw02tGxs50avngly8s4FrbyM4Q==
+	bh=SzaHwaqWfxP21Y8iRBTs3IMIcUXeEb94rsMgCvDbYcE=;
+	b=aiiKRVtlZ8w3awUtjbhG6SllOxY6F8swRqAFULkZQE1Hvh+IDIzzNYmnLgxhEtb0yPKO
+	 Gw4qioVNdG0C+qnDOLowZSbO/RjCTvbzY1JOy7DeBep4HxIpEcq2jKGJgrLsH3Z7e2JZK
+	 x8BuzVupMEd+SU5TGA4Tf4f0mMDOas8i1jgKZU1ktv5kJiJ2E+dYbAWdoc6U7mbFOwXQe
+	 CLypO+W6b+x3SKBQqHvN3zyyTPThwIfPh2GVxdTorNy7ix5s37eCSRGChLLNGBONZezGu
+	 D8S+KLVBL2nkA2Y9NHENZPwtJKfb96p9fRCGPwF1//R0EKBquNHZndDDeSZgIBI0ozw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hxoHXQZ8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=au4JiBy9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1AC606A33F;
-	Thu, 10 Dec 2026 14:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D85606A325;
+	Thu, 10 Dec 2026 14:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hxoHXQZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 414DF1F00936;
-	Thu, 10 Dec 2026 14:00:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=au4JiBy9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E5E1F0092B;
+	Thu, 10 Dec 2026 14:00:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911224;
-	bh=wqlFo8J2PjjKzZhGk6w0sS9mxCY3efuqnjn/bsRes2c=;
+	s=korg; t=1796911227;
+	bh=SzaHwaqWfxP21Y8iRBTs3IMIcUXeEb94rsMgCvDbYcE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hxoHXQZ8r+DRyIUlhgqEVRy5VeRA+vY/696sz18uWQWoyA8aa9cYnyLos4/RZFZZl
-	 zPikt+g7bp9jZ6yLF2gOGqVFGqAn9um2HqgrAfAzNGFA2av4KFmGRpEZnIrXpYHQ4V
-	 Km7sBqMksDL4k8CGaCzRX6633ORrCw77p6as4+mg=
+	b=au4JiBy9JWlnyUePvk0xYlyrhBq88ZG9/Qrmer5sBwf06di6rQp/SaATVHUbGeiJk
+	 nQwG4GV+EHolNmDDy/UkvdmRmVYWCus85w12tLk/yYDOEtDLRYZQLVZqJVXaVXa8bs
+	 S8KnS1J8YrYjBaB1LQ/CpQXiKyPTgmzivRhARl94=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 7.3 390/509] tracing: Reject backup instance opens only after autoremove is queued
-Date: Thu, 10 Dec 2026 14:38:57 +0100
-Message-ID: <20261210134033.698506661@linuxfoundation.org>
+Subject: [PATCH 7.3 391/509] tracing: Hold file reference in splice buffer_ref
+Date: Thu, 10 Dec 2026 14:38:58 +0100
+Message-ID: <20261210134033.723767092@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,85 +69,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit a6a40ab36abb91e698b08cc7a0d3dc9455fcfaf4 upstream.
+commit b26dd76962f7f80947e7b346e2e479a3d7b2953d upstream.
 
-Commit eca33fdab47b ("tracing: Remove the backup instance automatically
-after read") sets tr->free_on_close in update_last_data() once all
-previous-boot data has been read out or cleared, and queues
-autoremove_work in __trace_array_put() when the last user reference is
-dropped (tr->ref == 1). However, __trace_array_get() rejects new
-references with -ENODEV as soon as tr->free_on_close is set, even while
-existing file descriptors still hold tr->ref > 1 and autoremove has not
-yet been queued.
+tracing_buffers_splice_read() stores a raw pointer to
+iter->array_buffer->buffer in each struct buffer_ref attached to the pipe
+buffers, and buffer_ref_release() later dereferences ref->buffer in
+ring_buffer_free_read_page() when the pipe drains or closes.
 
-This breaks userspace consumers that keep multiple file descriptors open
-on the backup instance while finishing a dump. For example, a reader
-that keeps per_cpu/cpu*/trace_pipe_raw open across CPUs and drains them
-via read() triggers update_last_data_if_empty() on the final empty read,
-setting tr->free_on_close while those pipe file descriptors are still
-open. Any subsequent open of another file in the same instance before
-closing the pipes -- such as reading per_cpu/cpu*/stats or opening trace
-with O_WRONLY | O_TRUNC to clear the buffer -- then fails with -ENODEV.
+However, struct buffer_ref does not hold a reference to the source file
+(and thus the owning struct trace_array). If the trace_pipe_raw file
+descriptor is closed while spliced pages are still sitting in the pipe
+and the trace instance is then destroyed (via manual rmdir or backup
+instance autoremove), ring_buffer_free_read_page() dereferences the freed
+trace_buffer, causing a use-after-free.
 
-Introduce a tr->autoremove_queued flag set when autoremove_work is
-queued, and check it in __trace_array_get() instead of tr->free_on_close.
-This allows opening files while existing references remain, while still
-blocking new opens once autoremove is queued.
+Store a get_file(file) reference in struct buffer_ref for each spliced
+page and release it via fput() in buffer_ref_release() after
+ring_buffer_free_read_page(). Holding the file reference keeps the
+trace_array (including tr->trace_ref, so tracer switches and instance
+removal return -EBUSY until the pipe drains) and its ring buffer alive
+without taking trace_types_lock on the splice data path.
 
 Cc: stable@vger.kernel.org
-Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-Link: https://patch.msgid.link/179622393332.9100.10906884385392450114.stgit@mhiramat.c.googlers.com
+Fixes: 73a757e63114 ("ring-buffer: Return reader page back into existing ring buffer")
+Link: https://patch.msgid.link/179636441309.1289712.3872630578310009929.stgit@mhiramat.c.googlers.com
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c |   12 +++++++++---
- kernel/trace/trace.h |    4 ++++
- 2 files changed, 13 insertions(+), 3 deletions(-)
+ kernel/trace/trace.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
 --- a/kernel/trace/trace.c
 +++ b/kernel/trace/trace.c
-@@ -585,8 +585,12 @@ static struct workqueue_struct *autoremo
- 
- static void trace_array_kick_autoremove(struct trace_array *tr)
- {
--	if (autoremove_wq)
-+	lockdep_assert_held(&trace_types_lock);
-+
-+	if (autoremove_wq && !tr->autoremove_queued) {
-+		tr->autoremove_queued = true;
- 		queue_work(autoremove_wq, &tr->autoremove_work);
-+	}
+@@ -42,6 +42,7 @@
+ #include <linux/init.h>
+ #include <linux/panic_notifier.h>
+ #include <linux/poll.h>
++#include <linux/file.h>
+ #include <linux/nmi.h>
+ #include <linux/fs.h>
+ #include <linux/trace.h>
+@@ -7227,6 +7228,7 @@ int tracing_buffers_release(struct inode
  }
  
- static void trace_array_cancel_autoremove(struct trace_array *tr)
-@@ -619,8 +623,10 @@ LIST_HEAD(ftrace_trace_arrays);
+ struct buffer_ref {
++	struct file			*file;
+ 	struct trace_buffer		*buffer;
+ 	struct buffer_data_read_page	*rpage;
+ 	int				cpu;
+@@ -7238,6 +7240,7 @@ static void buffer_ref_release(struct bu
+ 	if (!refcount_dec_and_test(&ref->refcount))
+ 		return;
+ 	ring_buffer_free_read_page(ref->buffer, ref->cpu, ref->rpage);
++	fput(ref->file);
+ 	kfree(ref);
+ }
  
- static int __trace_array_get(struct trace_array *this_tr)
- {
--	/* When free_on_close is set, this is not available anymore. */
--	if (autoremove_wq && this_tr->free_on_close)
-+	lockdep_assert_held(&trace_types_lock);
-+
-+	/* Once autoremove is queued, this is not available anymore. */
-+	if (this_tr->autoremove_queued)
- 		return -ENODEV;
+@@ -7356,6 +7359,7 @@ ssize_t tracing_buffers_splice_read(stru
+ 			break;
+ 		}
  
- 	this_tr->ref++;
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -462,8 +462,12 @@ struct trace_array {
- 	/*
- 	 * If the ring buffer is a read only backup instance, it will be
- 	 * removed after dumping all data via pipe, because no readable data.
-+	 * @free_on_close is set once the buffer is drained or cleared, and
-+	 * @autoremove_queued is set when the last reference is released and
-+	 * @autoremove_work is queued.
- 	 */
- 	bool free_on_close;
-+	bool autoremove_queued;
- 	struct work_struct	autoremove_work;
- };
++		ref->file = get_file(file);
+ 		page = virt_to_page(ring_buffer_read_page_data(ref->rpage));
  
+ 		spd.pages[i] = page;
 
 
