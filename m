@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916521;
-	b=qGBFVwHYy30qU7l+0tQajjo+RJKhXzH1B2jSwmWD7xHl5gtejS/0l2werl1VG/sjSfjJ
-	 pOKu1r8/B6EiKLCWrFXmBSW7//bVxArZ3mRaXikBpBJ2q9qFtzMOXppZM3kP1f8ZZLcyS
-	 cw4hEXN0TJcF8cTcsfpO/CPrksnUUk1YZyVNfB7NT0MmhMU8vRZZIU3lJH5y9jjbBZam4
-	 rP59TlE2UCGJDr/GSMV19nj6uv1z3apqbN0RjVfSWmfGippfOrois0CCsTfFMn5LAQloT
-	 1JSEZ1mIQKqvFilY+nDxMhK9lhI1UnCrlPnIxIAV27aBMvf8Vd76r2MFV5qnDDCUqag==
+	t=1796916524;
+	b=DfShMsQ6OQioEz+H3BLLzk8iYBIsXaooMsdPt9EYcPSDUwLRBBfCfUffmYyc3zdlgDPt
+	 DqcJHZUoN0upi1/+sBH4Y4dhE1p2kuMwXhWoyo5kJj8wb+S1A2e7dR1c1RzjpksH7w9ny
+	 wR/iO4wez0CS/BVvExRGFl9b4WazrLuPpEYdEJEViUGjUOZZhnQQNignENw4asmyWVmBA
+	 UDIQ4bmLBQ7Ai/BSLPLufidDNghJqYSH1+a4bCPFAzljBPwkbcQufQBHsyMBapVFe+Ldl
+	 h7XyyQLNMCxiPXqMz/+B9IOx38Z25kEly25SwufWWGGKAlsP9MaW6eegA4qE7YzknLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916521;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uge7Qlnx7n3L+f614aMGvR/A76BFUpxN0oXzCa205bw=;
-	b=WMW7Ri7Txj19Ow0twr9m1Zh35v3Lq/pONAHklrEcPmdhkhUXesSRTndwb0fEVzGeDb+B
-	 tPaVm2ty7k3N1gB8mKlvcUq2dvoYDKd2xWiCvhngJurVqFuwbs7cs4EanU8nPifZnYu46
-	 sSJwgfCo7fvjToIoaTfgVRSOZ2R5Yq00eu9UyqxP/qNzYFvBjJcdZYK4gWKp9Zd0BMw53
-	 ZbNm2shAFhzuTtjxJRv43mPVm0maYvb3o/Z0TLJbomyLnxFvxNe+rQZ8+OBROX5eheGmE
-	 D5o1bHyp4ofeZFDVZSnEOv3hNs9woEn/VHNaDYnMV5HxDTrKiAZYSIeJbTyY28lo3Sg==
+	bh=vH8SnVazy8RKxD5c70khRkMUSnKBhKit4MPL60L6QyQ=;
+	b=cTYWYw+liaZ9U7+hdUXaaMsgOBnS5oc/yREQCXoANjpTZBV/hisaYHLBt/SLLuYij884
+	 UlIF5AUgsMnqAAkuH9oMY4HgrVwE+GMxFVngmdE9RwMGBjExLIZoPTYtte3qMrGHigh1G
+	 pLMxVU1xetXSH1wBAQurEluJ1Rnx4LDviFDYfOGHUkcQ7uRPQGvLmCYB8D6uJVlkQxo13
+	 ZBUpDZtQR+kIddalHzzEzDzuJQSCZ1SjccYDkW5g3NDK8cbIszn0xdf5RWiOLlqVIr0yH
+	 BR9wSQ+Nm4KRH/OMUd8pnTZLN8r1CHSDQll586SqH0shzoR0i8jj3s9vuJMol5Qty+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4AoJlY7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lkVh093B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71699606A31A;
-	Thu, 10 Dec 2026 15:28:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406C4606A32E;
+	Thu, 10 Dec 2026 15:28:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4AoJlY7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9041F00A11;
-	Thu, 10 Dec 2026 15:28:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lkVh093B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6821F00A24;
+	Thu, 10 Dec 2026 15:28:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916521;
-	bh=uge7Qlnx7n3L+f614aMGvR/A76BFUpxN0oXzCa205bw=;
+	s=korg; t=1796916524;
+	bh=vH8SnVazy8RKxD5c70khRkMUSnKBhKit4MPL60L6QyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b4AoJlY7uXr0ByTAsMpCgkCc6gCJ2jjlUzfdo0geAItkxtG40P0Vm5Umzf5e5UE8b
-	 CYbJ5xr1jDtetr6vHl93NsIzjV1+PxEOurUUlqw76lUvOTnH3P4pCqtg4QRVxS8uCL
-	 /u0lQLMR8gaCaT9+Pp/GKAB9QeONuRGDk8HuwpG4=
+	b=lkVh093BABav0I+5F5i5uVbnQI+1r9LznXumBVaXoz4kK8dyzeDMHSDrHX9uq7j7s
+	 5f3DIN449nvyFOMWp8ueFLiTl9EsTvRuRow9PGcfbGr+v1ws/3QzRT4DKJ7LlHBGX4
+	 uGtLLeaugiKDCRKHDq6d5pbzM/8IzfYdDpaXm8Js=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Tal Zussman <tz2294@columbia.edu>,
-	Peter Xu <peterx@redhat.com>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 406/502] userfaultfd: clear uffd state in child PTEs if uffd is released during fork
-Date: Thu, 10 Dec 2026 14:39:14 +0100
-Message-ID: <20261210134033.918315708@linuxfoundation.org>
+Subject: [PATCH 6.6 407/502] nvmet: zero the entire Get Log Page transfer buffer
+Date: Thu, 10 Dec 2026 14:39:15 +0100
+Message-ID: <20261210134033.947697044@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,62 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-[ Upstream commit 111894c595a078d8481db34f3355e8531990668e ]
+[ Upstream commit ad606ae5635b68e324005aaa06421be752619dab ]
 
-With UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the
-child process, the child VMAs are registered with the new context, and
-uffd protection state from the parent PTEs is copied into the child.
+Several fixed-size Get Log Page handlers copy only the log structure
+and leave the rest of the host buffer untouched.  The transport buffers
+are not zeroed, so a host requesting more bytes than the structure
+receives stale kernel memory.
 
-If the parent's userfaultfd is released before the fork event is read,
-userfaultfd_release_new() resets the VMA flags but keeps uffd state in the
-child PTEs.
+Zero the entire transfer length before filling the buffer in the
+Supported Log Pages, Commands Supported and Effects, Supported
+Features, Endurance Group, Rotational Media Information and Reservation
+handlers.  For the Error log, also clamp the ring walk to the requested
+length and propagate copy failures instead of completing with success.
 
-This leaves the child's VMAs in an inconsistent state: they are not
-registered with userfaultfd but their mappings carry uffd protection
-state.
+The Rotational Media Information handler now accepts a buffer larger
+than its fixed structure.
 
-If the child registers the range with userfaultfd again, the stale state
-turns into protection the child never asked for.
-
-When a write fault makes such a PTE writable without copying the page, the
-uffd bit remains set and page_table_check_pte_flags() warns about it.
-
-Split resolving of the uffd PTE state out of userfaultfd_clear_vma() and
-call it from userfaultfd_release_new() before resetting the VMA.
-
-Link: https://lore.kernel.org/20261031-uffd-prot-bits-fork-event-v2-1-c448e57df417@kernel.org
-Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Tal Zussman <tz2294@columbia.edu>
-Tested-by: Tal Zussman <tz2294@columbia.edu>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: <stable@vger.kernel.org>
-[ sashal: Adapted the userfaultfd_release_new() cleanup to use uffd_wp_range() in userfaultfd_event_wait_completion(). ]
+Fixes: 11ad507784ed ("nvmet: add error log page cmd handler")
+Fixes: 83acb24e6de7 ("nvmet: implement supported log pages")
+Fixes: 0866bf0c3778 ("nvmet: add commands supported and effects log page")
+Fixes: e973c91727d4 ("nvmet: implement supported features log")
+Fixes: 266b652c65b4 ("nvmet: implement endurance groups")
+Fixes: 5fd075cdaf36 ("nvmet: implement rotational media information log")
+Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[ sashal: Omitted hunks for five missing NVMe log-page handlers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/userfaultfd.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/nvme/target/admin-cmd.c | 33 +++++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
-diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
-index 9a6ffd6df7a21..85b102a706bf3 100644
---- a/fs/userfaultfd.c
-+++ b/fs/userfaultfd.c
-@@ -674,6 +674,10 @@ static void userfaultfd_event_wait_completion(struct userfaultfd_ctx *ctx,
- 		for_each_vma(vmi, vma) {
- 			if (vma->vm_userfaultfd_ctx.ctx == release_new_ctx) {
- 				vma_start_write(vma);
-+				if (userfaultfd_wp(vma))
-+					uffd_wp_range(vma, vma->vm_start,
-+						      vma->vm_end - vma->vm_start,
-+						      false);
- 				vma->vm_userfaultfd_ctx = NULL_VM_UFFD_CTX;
- 				userfaultfd_set_vm_flags(vma,
- 							 vma->vm_flags & ~__VM_UFFD_FLAGS);
+diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+index 18987d9cf94a6..9e5050fa7a574 100644
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -49,16 +49,35 @@ static void nvmet_execute_get_log_page_error(struct nvmet_req *req)
+ {
+ 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
+ 	unsigned long flags;
+-	off_t offset = 0;
++	u32 offset = 0;
++	u32 len;
+ 	u64 slot;
+ 	u64 i;
++	u16 status = 0;
++
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (status) {
++		nvmet_req_complete(req, status);
++		return;
++	}
++
++	len = min_t(u32, req->transfer_len,
++		    NVMET_ERROR_LOG_SLOTS * sizeof(struct nvme_error_slot));
+ 
+ 	spin_lock_irqsave(&ctrl->error_lock, flags);
++
++	/*
++	 * The NVMe base specification requires the most recent error to be
++	 * the first log entry, so walk the ring backwards from the slot of
++	 * the last error and stop at the end of the requested buffer.
++	 */
+ 	slot = ctrl->err_counter % NVMET_ERROR_LOG_SLOTS;
+ 
+-	for (i = 0; i < NVMET_ERROR_LOG_SLOTS; i++) {
+-		if (nvmet_copy_to_sgl(req, offset, &ctrl->slots[slot],
+-				sizeof(struct nvme_error_slot)))
++	for (i = 0; i < NVMET_ERROR_LOG_SLOTS &&
++	     offset + sizeof(struct nvme_error_slot) <= len; i++) {
++		status = nvmet_copy_to_sgl(req, offset, &ctrl->slots[slot],
++					   sizeof(struct nvme_error_slot));
++		if (status)
+ 			break;
+ 
+ 		if (slot == 0)
+@@ -68,7 +87,7 @@ static void nvmet_execute_get_log_page_error(struct nvmet_req *req)
+ 		offset += sizeof(struct nvme_error_slot);
+ 	}
+ 	spin_unlock_irqrestore(&ctrl->error_lock, flags);
+-	nvmet_req_complete(req, 0);
++	nvmet_req_complete(req, status);
+ }
+ 
+ static u16 nvmet_get_smart_log_nsid(struct nvmet_req *req,
+@@ -219,7 +238,9 @@ static void nvmet_execute_get_log_cmd_effects_ns(struct nvmet_req *req)
+ 		goto free;
+ 	}
+ 
+-	status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
++	status = nvmet_zero_sgl(req, 0, req->transfer_len);
++	if (!status)
++		status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
+ free:
+ 	kfree(log);
+ out:
 -- 
 2.53.0
 
