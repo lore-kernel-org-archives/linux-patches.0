@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917287;
-	b=T1f3lbcm4hW3OI+dNcnAnzSGPtp/qRTGU1l5B8d3OR2gZYuzNxfITDAsNYcfaBI1Gb4m
-	 Uu9ZxiQDRXwFuvG1+erWQOfLEThsSkktI+sjdSuwoMyHzjO06gBpy85hhD4+86+7x1lhX
-	 5qkRS2u2NLAsDQ6OSiYQMJak5guAPR8yoDjqGJdef5SUyF4twJKWmscTyEhSkK3tqrvDf
-	 hgJadefz+6WBM+NVECRceLSQ3vwWPFrWQSEfNo1gdAJSewjajvMv6fxD1Z6fBTMYk5hB5
-	 SF2Cg9x1TcGcAefHDfFZrcWn5cUGixLSrFDYGKOkHxiedoB3LeyCL4yytSq6SJjko2A==
+	t=1796917290;
+	b=s+CpeOJ3FcNe0BDXqLCazlUyX4Yw5JhIUbPlK1Lwxt5TWGiiLd81sytGXhAA63fwCuJe
+	 y47wW/egcy1tADG6oPV3RcjssqMHB175aPTtUNpdPZ9qrmL+yvPtiAGtW8XRuGksTP5rJ
+	 DrYreTeNDpsa8U7jb5SDeiHjwZk/vRiYiFg9xQlvr8XNTMD8G4Oq1f3hzuq1qy2Dab3wn
+	 gT890T3B3jHNREVULbXLGvxsrQlgwzhyjMwYge5rJLfe/EPwEbhleHzg+S6B5qwaoenTw
+	 Sna/j94gjVRZxSJLEvI4OUdSxReoR591hmbGz4nv1If0dtlEAP3l1XfuI4QIA0FgPyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1XV9qziEJo1ty8NN0vrUQlG8365Fqh11VTHW1Xv19oc=;
-	b=DdVRmBlXQd7gVWJepWsTPdk3iR8GUuoCYJ4AVuvm5ZxmyfTbMCchE11Q/BkhTlJHC1A2
-	 2fBVlYMH0C0lEbRLi27Md2SqUhRXvDK32J23EzHQr6cMWcyMCQhW8rnxj1j1Olrvs0KGs
-	 oxeRNUoTLg4cN8+IjeribUm2goHA0kyhDZitsgSVUmSzvzC9/UAfLofrnxK3BKT3/gWf3
-	 8PZqAuTxMlJiM57u22pEcS8RETv836Z+LobobgSz4L0/JN5VOkSuyjD7kDxNSrIoLNCIO
-	 tNWPdfhgVfJhNgX2RGfYJpq6MVniOY8pkDCptxcpAv1MUK1/lpuwsAS2MLU+dFF8JBw==
+	bh=kCvLU+aAp3lAiEb4RKzu9O0ZkecYl7k4K8FN3ZpgtIo=;
+	b=0FE4ZaUN+KRJQ8r6glGvAAg8f8T7VzX4OMMuTCTutv2jkPnmjwgg1u8DtjiHgC+2NNfg
+	 RlikA07/AHkUjJaWR6OR6idM1LxTjep/cqMUQg8yZ76p5veO7BjU+VGXa8H6Pz865LLlS
+	 nEcSsp4hH9UWFysdqIetod/75Y/eyYCNIHPyASgOWjcYg8qEkrOEQO9oUcI5ObGI/uG5j
+	 5VlW33BNDlaq4v9VSEG1+BgmT20DVt2JCJlpzdK2VmULoHrpXwxWSrzJ0Agmr7XK27lkF
+	 9ibmzNlkJ2URZfjJxU2XAyg/eceJWq7b0IIMk6KUnZWSqcszuhUt/bmi9B60O0Q/urg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1bwAwyF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tpA+CtGJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3B8606A325;
-	Thu, 10 Dec 2026 15:41:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46F35606A31A;
+	Thu, 10 Dec 2026 15:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1bwAwyF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AEDF1F00936;
-	Thu, 10 Dec 2026 15:41:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tpA+CtGJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615001F0092B;
+	Thu, 10 Dec 2026 15:41:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917287;
-	bh=1XV9qziEJo1ty8NN0vrUQlG8365Fqh11VTHW1Xv19oc=;
+	s=korg; t=1796917289;
+	bh=kCvLU+aAp3lAiEb4RKzu9O0ZkecYl7k4K8FN3ZpgtIo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m1bwAwyF51Yelze4nhoYVgj+MutHySiT/B/8477feh3dDHrqduHsPJwQtVGuvCyxU
-	 dN5oRyHJPX7EqLjeZ/6wRyWaKUdC6Rwz65lmxbOlQBtvqcccwoJcsbGXp197JoMshY
-	 MlPmum0f2fT0/LpOxoDusnTx2kZj632fyLPUdgSI=
+	b=tpA+CtGJ53Spa8cXQk7MTDsdPRO8EHBgo+reULKgKlUlOZ3SS+JnRWWchOFRva3sC
+	 i7CVAJjheAq/N8dnCw5lROtRLktuEHXdE8SeRhrDlXQyTdz3BOaOdLav+XysfTcyjQ
+	 1q8bS1bqE7MZrzExv38GSAX64WTVO+d/X5pRxt6M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Andrew Stellman <astellman@stellman-greene.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 175/443] vlan: drop the promisc/allmulti references on the real device on delete
-Date: Thu, 10 Dec 2026 14:36:18 +0100
-Message-ID: <20261210134024.730741592@linuxfoundation.org>
+Subject: [PATCH 6.1 176/443] tipc: free the tunnel packets when failover tunnelling stops early
+Date: Thu, 10 Dec 2026 14:36:19 +0100
+Message-ID: <20261210134024.759916309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,91 +69,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-[ Upstream commit 04ca6fe63d63bafec1e97c187c108f2ddf2328ce ]
+[ Upstream commit 1ad5ef488d42320cdec2cdaeef1ea4741c3207d6 ]
 
-Since commit 27b918007d96 ("net: vlan: don't propagate flags on open"),
-vlan_dev_change_rx_flags() passes IFF_PROMISC and IFF_ALLMULTI changes
-on to the real device whether or not the VLAN device is up, and
-vlan_dev_open()/vlan_dev_stop() no longer take or drop those references.
-Nothing drops them when the VLAN device is deleted, so the real device
-stays promiscuous or allmulti for good:
+tipc_link_tnl_prepare() returns from the middle of its tunnelling loop
+when a packet does not fit the tunnel link MTU and the peer lacks
+TIPC_TUNNEL_ENHANCED, when fragmenting such a packet fails, and when a
+tunnel packet cannot be allocated. The tunnel packets already built on
+the local tnlq are leaked, and for FAILOVER_MSG the receive side
+hand-over at the end of the function (drop_point, failover_reasm_skb,
+deferdq) is skipped.
 
-  ip link add link veth0 name vlan10 type vlan id 10
-  ip link set vlan10 promisc on
-  ip link del vlan10
-  ip -d link show veth0    # promiscuity 1
+Purge tnlq on these paths and go on with the hand-over. The earlier
+return taken when the dummy tunnel packet can't be allocated leaks
+nothing but skips the same hand-over, so take the same exit there.
 
-Drop them in vlan_dev_uninit(). The device flags are still set there,
-and no instance lock is held, so this does not bring back the recursive
-locking that the commit above removed.
+Reproduced on net (af6737b90668) under QEMU with kmemleak, with two
+guests joined by two TIPC eth links: MTU 9000 (active) and MTU 1500
+(standby). The receiving guest runs the same kernel with
+TIPC_TUNNEL_ENHANCED removed from TIPC_NODE_CAPABILITIES, to stand in
+for a peer whose kernel predates that capability; the sending guest's
+kernel is unmodified. The sender blocks the MTU 9000 link in both
+directions with tc, sends three 100 byte messages and one 4000 byte
+message, and waits for the link to fail. Without this patch that logs
 
-After that, stop passing flag changes on to the real device. When a
-VLAN and a VLAN stacked on it are deleted in one batch
-("ip link del group N"), the upper VLAN's vlan_dev_uninit() can run
-after the lower one's and clear its IFF_PROMISC or IFF_ALLMULTI, which
-would drop the real device's reference a second time.
+  tipc: Link tunneling error, too large msg <0, 2>: 4040!
 
-Fixes: 27b918007d96 ("net: vlan: don't propagate flags on open")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/179562437889.3453587.11037378125876087336@gmail.com
+In four runs without this patch, kmemleak reported three skbs (six
+objects) allocated by tipc_link_tnl_prepare() in two, five leaks whose
+details were not captured in one, and nothing in one. From one of the
+two, run on a rebuild of the same commit with debug info enabled,
+decoded and trimmed:
+
+  unreferenced object 0xff11000005117b80 (size 472):
+    backtrace (crc 539599dc):
+      __alloc_skb (net/core/skbuff.c:705 (discriminator 2))
+      tipc_buf_acquire (include/linux/skbuff.h:1441 net/tipc/msg.c:72)
+      tipc_link_tnl_prepare (net/tipc/link.c:2055)
+      __tipc_node_link_down (net/tipc/node.c:1053)
+      tipc_rcv (net/tipc/node.c:2008 net/tipc/node.c:2186)
+      tipc_l2_rcv_msg (net/tipc/bearer.c:721 (discriminator 1))
+
+In one run with this patch the same test logs the warning and kmemleak
+reports nothing. With a 1000 byte message instead of the 4000 byte one,
+all four messages reach the receiver over the tunnel with and without
+this patch. The allocation failure paths and the skipped hand-over were
+found by reading the code and were not exercised. Apart from the
+receiver's capability change, no kernel changes, fault injection, debug
+code or delays were used. There are no TIPC selftests to run.
+
+Fixes: 2320bcdae628 ("tipc: fix changeover issues due to large packet")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261125155411.66090-1-astellman@stellman-greene.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/if_vlan.h |  2 ++
- net/8021q/vlan_dev.c    | 10 ++++++++++
- 2 files changed, 12 insertions(+)
+ net/tipc/link.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/include/linux/if_vlan.h b/include/linux/if_vlan.h
-index 38a74f67ff5c0..367d08d2dfbad 100644
---- a/include/linux/if_vlan.h
-+++ b/include/linux/if_vlan.h
-@@ -171,6 +171,7 @@ struct netpoll;
-  *	@vlan_proto: VLAN encapsulation protocol
-  *	@vlan_id: VLAN identifier
-  *	@flags: device flags
-+ *	@uninit: the promisc/allmulti references on @real_dev were dropped
-  *	@real_dev: underlying netdevice
-  *	@dev_tracker: refcount tracker for @real_dev reference
-  *	@real_dev_addr: address of underlying netdevice
-@@ -186,6 +187,7 @@ struct vlan_dev_priv {
- 	__be16					vlan_proto;
- 	u16					vlan_id;
- 	u16					flags;
-+	bool					uninit;
+diff --git a/net/tipc/link.c b/net/tipc/link.c
+index 6c6d8546c5786..4a0efdaf767fa 100644
+--- a/net/tipc/link.c
++++ b/net/tipc/link.c
+@@ -2021,7 +2021,7 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
+ 			      0, 0, TIPC_ERR_NO_PORT);
+ 	if (!skb) {
+ 		pr_warn("%sunable to create tunnel packet\n", link_co_err);
+-		return;
++		goto out;
+ 	}
+ 	__skb_queue_tail(&tnlq, skb);
+ 	tipc_link_xmit(l, &tnlq, &tmpxq);
+@@ -2061,7 +2061,7 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
+ 				if (rc) {
+ 					pr_warn("%sunable to frag msg: rc %d\n",
+ 						link_co_err, rc);
+-					return;
++					goto out;
+ 				}
+ 				pktcnt += skb_queue_len(&frags) - 1;
+ 				pktcnt_need_update = true;
+@@ -2069,19 +2069,19 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
+ 				continue;
+ 			}
+ 			/* Unluckily, peer doesn't have TIPC_TUNNEL_ENHANCED
+-			 * => Just warn it and return!
++			 * => Just warn it and stop tunnelling!
+ 			 */
+ 			pr_warn_ratelimited("%stoo large msg <%d, %d>: %d!\n",
+ 					    link_co_err, msg_user(hdr),
+ 					    msg_type(hdr), msg_size(hdr));
+-			return;
++			goto out;
+ 		}
  
- 	struct net_device			*real_dev;
- 	netdevice_tracker			dev_tracker;
-diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
-index 37ccd570419c3..f2fe3752afb1e 100644
---- a/net/8021q/vlan_dev.c
-+++ b/net/8021q/vlan_dev.c
-@@ -489,6 +489,8 @@ static void vlan_dev_change_rx_flags(struct net_device *dev, int change)
- {
- 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+ 		msg_set_size(&tnlhdr, pktlen + INT_H_SIZE);
+ 		tnlskb = tipc_buf_acquire(pktlen + INT_H_SIZE, GFP_ATOMIC);
+ 		if (!tnlskb) {
+ 			pr_warn("%sunable to send packet\n", link_co_err);
+-			return;
++			goto out;
+ 		}
+ 		skb_copy_to_linear_data(tnlskb, &tnlhdr, INT_H_SIZE);
+ 		skb_copy_to_linear_data_offset(tnlskb, INT_H_SIZE, hdr, pktlen);
+@@ -2099,6 +2099,9 @@ void tipc_link_tnl_prepare(struct tipc_link *l, struct tipc_link *tnl,
+ 		}
  
-+	if (vlan_dev_priv(dev)->uninit)
-+		return;
- 	if (change & IFF_ALLMULTI)
- 		dev_set_allmulti(real_dev, dev->flags & IFF_ALLMULTI ? 1 : -1);
- 	if (change & IFF_PROMISC)
-@@ -626,6 +628,14 @@ void vlan_dev_free_egress_priority(const struct net_device *dev)
+ 	tipc_link_xmit(tnl, &tnlq, xmitq);
++out:
++	/* Empty unless tunnelling stopped early */
++	__skb_queue_purge(&tnlq);
  
- static void vlan_dev_uninit(struct net_device *dev)
- {
-+	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
-+
-+	if (dev->flags & IFF_ALLMULTI)
-+		dev_set_allmulti(real_dev, -1);
-+	if (dev->flags & IFF_PROMISC)
-+		dev_set_promiscuity(real_dev, -1);
-+	vlan_dev_priv(dev)->uninit = true;
-+
- 	vlan_dev_free_egress_priority(dev);
- }
- 
+ 	if (mtyp == FAILOVER_MSG) {
+ 		tnl->drop_point = l->rcv_nxt;
 -- 
 2.53.0
 
