@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910828;
-	b=KLYSX4U8IL+3U+m3lexgmnYOaUsb2n/ElIUBaNuovROnzzbI/C355XvbXDXJI7vbXk0t
-	 aL5W+qbZNYLmhIaHdRdKgKByuA73h96PXxCxHr2Dd8oL9xoiX9WDVEw9v97YhtlWlRc8X
-	 fczBs3+81f3hPzO97HrZ+km4LMif7PHiWn5fLGYu4hHl2rbZTB6F9ww9mlZWIvmkA4NMS
-	 zBh5mvtREFta5lVKQohfDyN8m8naXrynluXNlo/0Tg0SPzUzKb1yWs3Y4Szg2NrMQmXs4
-	 I2/lzGwO+nN6x5glx97Wn8BHsVDoXB/3z7ilSqSI4sqvktkAWZJD1eOHtqpewTNH3yQ==
+	t=1796910831;
+	b=F3vhBeatuyP/lCBxcvn13zhDeftXGp2M3iRgLGT0EoKLtqqr7Ch6zk8ibs3JxbxLStE/
+	 a0GgiIbqM/Qf9YZhajsGKnNXtykRYuuazBiGPdg7rsHvmFGo3CQCwc1S2J7/+hQ7J2ml1
+	 z/2fN4OiWXTj3f/0jgK/jKTfQWioFT8HsQr0PVvkgkH3QIAWdOHmmTfz7wLH8XN27HcGd
+	 JKMbQ+n6lOITHZiq9YCTbWp2ukcYz/YulfeeEI6xQgp43VwBM777lajgIIF4/GrI/fCBM
+	 vyUO8lopk4463CzaLUzkpvp3/NUDuaIWYUdNvCqkcq9FNHd06tjwVukYkbYahrP5qqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vnLMAAombXYdY+6y94Ce01O6WzFnpKrXYrJq6f9xYTs=;
-	b=sfzb00RezRe82/L1F6rHWoa8g/TzXaJtRakO4tY+vZ7BAV1aKX1fPJkkqutpDqe9LnjD
-	 e6zL1hl0otgZUCRe3OJXLtHpjcQWjEi5DjIAidk+d8wWrjgkoiGXUO/0rfD6VS9S8WsgD
-	 ViIU+pgzMHkZYaxigBuekf8fFaM0Tap1PyGDz+qE2rWXLQQ/jl2Dpg+VlIAysN2ITPxhq
-	 BY5SJRjCXLZwx1ELb3fU1Qi2DrDjr2qIFTre0ePss3K0J5t3VyBl1C4e/5xHW4lkZmvSM
-	 8yOYYz8Bc7/LLwoqCGrSdp8M345t82DX9QjPwJev0sy821HkHyn7govyKZ3D/Q4oB+Q==
+	bh=7quKS+A8OSymFsb4XBWYuJZDeTSwoZIrneWO/U7uWq8=;
+	b=ua30GFjly4k+LUQrrq5KTp+KO2yN+fJso6ulFeaKQRoHDQaMzxoKGowWq28p2yB2IMYP
+	 y4gKtQT7ZSCe3mQS76fvDxspyyPnNqLjfWPo4tPYSQZYg5zGNmzGP4PACYbqGpYCl2Lld
+	 k/023+Yw2XcWUXZrbz2OOcvnGjn7HEOeL4Bw1f/BWO212imzWhXvoQQLyU+7MVPkwQIij
+	 59UshIS1teKWHigmx2hJ/KRZ1QPcpkHLgBBCGKfHkkp65fV7+yYWyRQ9OlL+0T7lcMy/J
+	 oN3g8dk/9QE/YyMtB2E1mnzfNNuCzLB1VH9Qvj/iigtFNjBHpvXRoJgm1yieAlKL0zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dwQ4xOq2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=onDmeXMd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB9B7606A32D;
-	Thu, 10 Dec 2026 13:53:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F44A606A331;
+	Thu, 10 Dec 2026 13:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dwQ4xOq2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BA461F00A06;
-	Thu, 10 Dec 2026 13:53:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=onDmeXMd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 034A91F00936;
+	Thu, 10 Dec 2026 13:53:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910828;
-	bh=vnLMAAombXYdY+6y94Ce01O6WzFnpKrXYrJq6f9xYTs=;
+	s=korg; t=1796910831;
+	bh=7quKS+A8OSymFsb4XBWYuJZDeTSwoZIrneWO/U7uWq8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dwQ4xOq2zTiVKjutzHs7mdeURIdw93dn2qxrFkLHx8uAKwc74FzXqUiVFeIhasWoB
-	 QpnvQnDexnYYatqTHsdd2wUiMf8zpF2oGOOK+7RtMf/DShKjU/+8ud2Ri8uoQJZ2h9
-	 PgVP1bzCM0eRTNje8wTxaqGqamj2yJ+grz1n4fuY=
+	b=onDmeXMd48yG3i2Jqmg5413apI7xw8Lvp0VZOOkUdAWZ4fK6ELkNI8pFUIERzANQ4
+	 24DV5kUrnHCceASfWKSgpgHnxZi+jWKB4oSCURJ5o3eBQmw7hX5wPQDiJG3ZTghDPT
+	 gXsYTAED0HfShLn5EVfF9chSmLj+s0+YCr0km/BM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Carolina Jubran <cjubran@nvidia.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 252/509] xfrm: Serialize device state teardown
-Date: Thu, 10 Dec 2026 14:36:39 +0100
-Message-ID: <20261210134030.049924519@linuxfoundation.org>
+Subject: [PATCH 7.3 253/509] xfrm: Wait for an RCU grace period before freeing device state
+Date: Thu, 10 Dec 2026 14:36:40 +0100
+Message-ID: <20261210134030.077331794@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,180 +71,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit fee0b300b693f5dcfdc5dd9170a4990558d16640 ]
+[ Upstream commit d4a171f1bcd67668f107ecf7ae169749c6155a29 ]
 
-Commit 89fefad9f971 ("xfrm: serialize state GC with device state
-flush") stopped the state GC and xfrm_dev_state_flush() from freeing
-the same device state at once, but a third caller is not covered.
+xfrm_dev_state_flush() can call xdo_dev_state_free() immediately after
+xdo_dev_state_delete(), without waiting for pre-existing RCU readers
+of the driver's SA state to complete.
 
-xfrm_state_find() frees a packet offload acquire state when km_query()
-fails. It runs under RCU and can't take the mutex.
-xfrm_dev_state_delete() first puts the state on xfrm_state_dev_gc_list
-with xso->dev still set, so a device flush can find it there and call
-xfrm_dev_state_free() too. Both callers see xso->dev set and both
-unlink the state, so the second hlist_del() hits a poisoned node.
+The normal state GC path waits for an RCU grace period before
+destroying the state, but the device flush path does not.
 
-Claim the device in xfrm_dev_state_free() by clearing xso->dev under
-x->lock and xfrm_state_dev_gc_lock, so only one caller unlinks the
-state, invokes xdo_dev_state_free() and drops the netdevice reference.
-x->lock also keeps xso->dev stable for the stats updates that hold it.
+Remove the immediate xfrm_dev_state_free() following
+xfrm_state_delete(). The delete path queues the state on
+xfrm_state_dev_gc_list. The subsequent collection pass picks it up if
+a reference is left. If the flush dropped the last one, the state GC
+frees it after its own grace period and xfrm_flush_gc() waits for it.
 
-In the flush, take a state reference before removing a state from the
-device GC list, so it stays alive while the flush owns it. Skip a
-state with no reference left, the state GC frees it.
-
-Keep xso->type unchanged after detaching the device, so lockless
-readers of xso->type do not see a packet offload state as a software
-state. Reject offloaded states with no device in
-xfrm_dev_offload_ok(): a packet offload state would otherwise pass
-the !dev check there, and xfrm_output() would send the packet with no
-ESP or use the NULL device in xfrm_dev_direct_output().
-
-Found by the AI review of the commit above (see Link) and reproduced
-on ConnectX-7 with a packet offload policy that has no SA, an acquire
-listener that never reads, UDP senders hitting the policy and the
-device taken down in a loop:
-
-[  167.689163] Oops: general protection fault, probably for non-canonical address 0xdead000000000122: 0000 [#1] SMP
-[  167.690938] CPU: 11 UID: 0 PID: 2093 Comm: python3 Not tainted 7.4.0-rc1+ #10 PREEMPTLAZY
-[  167.694337] RIP: 0010:xfrm_dev_state_free+0x41/0xe0
-[  167.699068] RAX: dead000000000122 RBX: ff1100014f543800 RCX: ff11000103bbf800
-[  167.700247] RDX: dead000000000100 RSI: 0000000000000001 RDI: ffffffff82da8c68
-[  167.716897] Call Trace:
-[  167.717405]  <TASK>
-[  167.717863]  xfrm_state_find+0x19b0/0x1ab0
-[  167.718629]  xfrm_resolve_and_create_bundle+0x17d/0x11e0
-[  167.722070]  xfrm_lookup_with_ifid+0x1e7/0xb50
-[  167.722872]  xfrm_lookup_route+0x1d/0xa0
-[  167.723593]  udp_sendmsg+0x8da/0xc90
-[  167.724273]  __sock_sendmsg+0x38/0x70
-[  167.724988]  __sys_sendto+0x119/0x180
-[  167.727954]  __x64_sys_sendto+0x20/0x30
-[  167.728666]  do_syscall_64+0x72/0x3b0
-[  167.729357]  entry_SYSCALL_64_after_hwframe+0x4b/0x53
-[  167.741064]  </TASK>
-[  167.752388] Kernel panic - not syncing: Fatal exception in interrupt
-
-With this series the same test ran 400 cycles with no crash, and 150
-cycles on a kernel with KASAN and lockdep.
+Wait for one RCU grace period after collecting the states and before
+freeing them. This establishes the required
+xdo_dev_state_delete() -> synchronize_rcu() -> xdo_dev_state_free()
+ordering while using a single grace period for the whole flush.
 
 Fixes: 07b87f9eea0c ("xfrm: Fix unregister netdevice hang on hardware offload.")
-Link: https://lore.kernel.org/netdev/20260908224854.1591115-1-kuba@kernel.org/
 Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
 Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_device.c |  4 ++--
- net/xfrm/xfrm_state.c  | 51 ++++++++++++++++++++++++++++--------------
- 2 files changed, 36 insertions(+), 19 deletions(-)
+ net/xfrm/xfrm_state.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_device.c b/net/xfrm/xfrm_device.c
-index f153bf695b9dd..3bbb970cd337f 100644
---- a/net/xfrm/xfrm_device.c
-+++ b/net/xfrm/xfrm_device.c
-@@ -422,11 +422,11 @@ bool xfrm_dev_offload_ok(struct sk_buff *skb, struct xfrm_state *x)
- 	int mtu;
- 	struct dst_entry *dst = skb_dst(skb);
- 	struct xfrm_dst *xdst = (struct xfrm_dst *)dst;
--	struct net_device *dev = x->xso.dev;
-+	struct net_device *dev = READ_ONCE(x->xso.dev);
- 	bool check_tunnel_size;
- 
- 	if (!x->type_offload ||
--	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED && x->encap))
-+	    (x->xso.type == XFRM_DEV_OFFLOAD_UNSPECIFIED ? !!x->encap : !dev))
- 		return false;
- 
- 	if ((!dev || dev == xfrm_dst_path(dst)->dev) &&
 diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index a3fc5c1204c67..fea5cdd967ba2 100644
+index fea5cdd967ba2..35369983c5bde 100644
 --- a/net/xfrm/xfrm_state.c
 +++ b/net/xfrm/xfrm_state.c
-@@ -790,20 +790,28 @@ EXPORT_SYMBOL_GPL(xfrm_dev_state_delete);
- void xfrm_dev_state_free(struct xfrm_state *x)
- {
- 	struct xfrm_dev_offload *xso = &x->xso;
--	struct net_device *dev = READ_ONCE(xso->dev);
-+	struct net_device *dev;
+@@ -1000,7 +1000,6 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
+ 				spin_unlock_bh(&net->xfrm.xfrm_state_lock);
  
--	if (dev && dev->xfrmdev_ops) {
--		spin_lock_bh(&xfrm_state_dev_gc_lock);
--		if (!hlist_unhashed(&x->dev_gclist))
--			hlist_del(&x->dev_gclist);
--		spin_unlock_bh(&xfrm_state_dev_gc_lock);
-+	if (!READ_ONCE(xso->dev))
-+		return;
+ 				err = xfrm_state_delete(x);
+-				xfrm_dev_state_free(x);
  
--		if (dev->xfrmdev_ops->xdo_dev_state_free)
--			dev->xfrmdev_ops->xdo_dev_state_free(dev, x);
--		WRITE_ONCE(xso->dev, NULL);
--		xso->type = XFRM_DEV_OFFLOAD_UNSPECIFIED;
--		netdev_put(dev, &xso->dev_tracker);
-+	spin_lock_bh(&x->lock);
-+	spin_lock(&xfrm_state_dev_gc_lock);
-+	dev = xso->dev;
-+	if (!dev || !dev->xfrmdev_ops) {
-+		spin_unlock(&xfrm_state_dev_gc_lock);
-+		spin_unlock_bh(&x->lock);
-+		return;
- 	}
-+	if (!hlist_unhashed(&x->dev_gclist))
-+		hlist_del(&x->dev_gclist);
-+	WRITE_ONCE(xso->dev, NULL);
-+	spin_unlock(&xfrm_state_dev_gc_lock);
-+	spin_unlock_bh(&x->lock);
-+
-+	if (dev->xfrmdev_ops->xdo_dev_state_free)
-+		dev->xfrmdev_ops->xdo_dev_state_free(dev, x);
-+	netdev_put(dev, &xso->dev_tracker);
- }
- #endif
- 
-@@ -974,6 +982,7 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
- 	struct hlist_node *tmp;
- 	struct xfrm_dev_offload *xso;
- 	int i, err = 0, cnt = 0;
-+	HLIST_HEAD(flush_list);
- 
- 	spin_lock_bh(&net->xfrm.xfrm_state_lock);
- 	err = xfrm_dev_state_flush_secctx_check(net, dev, task_valid);
-@@ -1012,21 +1021,29 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
- 
- 	mutex_lock(&xfrm_state_gc_mutex);
- 	spin_lock_bh(&xfrm_state_dev_gc_lock);
--restart_gc:
- 	hlist_for_each_entry_safe(x, tmp, &xfrm_state_dev_gc_list, dev_gclist) {
- 		xso = &x->xso;
- 
- 		if (xso->dev == dev) {
--			spin_unlock_bh(&xfrm_state_dev_gc_lock);
--			xfrm_dev_state_free(x);
--			spin_lock_bh(&xfrm_state_dev_gc_lock);
--			goto restart_gc;
-+			if (!refcount_inc_not_zero(&x->refcnt))
-+				continue;
-+			hlist_del_init(&x->dev_gclist);
-+			/* xfrm_dev_state_free() may consume dev_gclist. The
-+			 * reference prevents state GC from using gclist until
-+			 * this flush removes it and drops the reference.
-+			 */
-+			hlist_add_head(&x->gclist, &flush_list);
- 		}
--
- 	}
+ 				xfrm_audit_state_delete(x, err ? 0 : 1,
+ 							task_valid);
+@@ -1038,6 +1037,9 @@ int xfrm_dev_state_flush(struct net *net, struct net_device *dev, bool task_vali
  	spin_unlock_bh(&xfrm_state_dev_gc_lock);
  	mutex_unlock(&xfrm_state_gc_mutex);
  
-+	hlist_for_each_entry_safe(x, tmp, &flush_list, gclist) {
-+		hlist_del_init(&x->gclist);
-+		xfrm_dev_state_free(x);
-+		xfrm_state_put(x);
-+	}
++	if (!hlist_empty(&flush_list))
++		synchronize_rcu();
 +
- 	xfrm_flush_gc();
- 
- 	return err;
+ 	hlist_for_each_entry_safe(x, tmp, &flush_list, gclist) {
+ 		hlist_del_init(&x->gclist);
+ 		xfrm_dev_state_free(x);
 -- 
 2.53.0
 
