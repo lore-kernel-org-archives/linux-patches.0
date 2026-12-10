@@ -1,74 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910408;
-	b=Lf6VIaT1V1n600kLkRKBTWzXU21Y7s0tSpthXzqGqLlhER5o0crG84rDW0ApVy7lo0Ix
-	 iQ4tF5xnXUy6Urm3kDyVL1fYNRw/hoiwg1SwBiC4iiX0go4x4kcaA4oNfmdYGcWJhHWVP
-	 ormc2Ks0MYo58iKD0D8o1eYkY/xcsPL2/H6AoB3zJaYI6Xct+/qY9w6rp3WtKPjgDOW5k
-	 XNaBPY9fG60+kB4tHVmXYyHqPv2sVjjGr+OlRAMTzJx7qEQMN78cG77D1gAWTxMogcS4T
-	 tC+/k7w39XLZzAGfxBFRbgDV+DS5nKhMyMYjcsz41iydswN4F3q7obod0ffbH9MYUiw==
+	t=1796910411;
+	b=L7P2aKMzqYi+UAdSzLKzKnQDUJnRH/1wg2G/gSfK5B2iNRbtM94BvYiMYyojhpnCLLPU
+	 nyCiK9/mEDj9wWxBm6PaCZGwoavkfidSwG594WMbNFV18+Kzpw8e/B/qBMdr6isLVFmGO
+	 XMkZzVqyQtvw0pIVbMHpQZgi+0BZxI2377lEA32EbNLyUL0sMEm8xE4wORGO9Zl1PwJQT
+	 iqAC3564d09U2A0nvF6txCLkzgjlFsPREgwERaclWPiDMa4zILWQZ/JU2wKaJhmSIWjdG
+	 YTnG/wGBWz48oSZK0UyelziADF2hqA/SidZl78XR/h30OVGBsiBokN06sJcHJzCx8Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ro4JBtxznrD/t8o6qfeLQfIRVPJBXMhMB+79RDfMBvA=;
-	b=yRi6h9YrBCWqqw3ju3qPg67VwloyqZrCQvGKDykNVQ/j0w9cvI4tvCLe8L/m+GuQly89
-	 ONnZq8mtlC/1ajGLmHw57Pn/uYHVfDTqDN7U0JCwtolEJMg1swAzMoJEsze9YrkJ4foeG
-	 W30gZTW8ZZj9Ecntw3fKlViw9FE8nIXnNQ8TyGAAv6Za0nKFjXsp8aCftAMZ5+pQcnqZ0
-	 lRtk/4JZ2hFuuY96i9GlC/HH2XL8QQHVQcyTmW7gLAZ00dInCTi1HlVCnaMg9daQFpmg/
-	 Viu6xGM3rqm0Fggj7DqhyNcpfXVcrhNXH9G39JqxDklmkCIIitKh+6XbzsnnyJrFp+Q==
+	bh=unvWtX4XYq0uJxZW5dYyWFf/7S7AdV/ydhDDKboeWAM=;
+	b=zTUCGcAPCYNA2NbUJfY8jua4TEd3BsdcWHEguZMxgJ+Zeq9AmjaNAPsaXQNvrbgeqvEX
+	 flGMmEhLJBctdIKdsEkbW9BeejxFQfuqEM7QSSUgRwGqf7jVZylTiuAKcKeZSDuQ8zRJC
+	 E2dqhHuXqDSpH0C/vCgxZpRDBKmOA5xKIeoL2VFEhMBNbhphmq8KtlRF8cq6/96sCJmnn
+	 +agKopSnScawACbaFlWIQjIpmBzIymmfpwAqz3x1Mz3CrqvJqGVNYEt37UvRcUeUCK97a
+	 NbGJPbMNTzIxDfulwJAT2jTnc5SS3M7/n5aREFlr+lhJi8tGY0vyYJE4vfYnCLYxqZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="he4z/yXZ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GP6t3S5W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3536C606A31A;
-	Thu, 10 Dec 2026 13:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4B2606A31A;
+	Thu, 10 Dec 2026 13:46:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=he4z/yXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85CC41F0092B;
-	Thu, 10 Dec 2026 13:46:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GP6t3S5W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE691F0092B;
+	Thu, 10 Dec 2026 13:46:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910408;
-	bh=Ro4JBtxznrD/t8o6qfeLQfIRVPJBXMhMB+79RDfMBvA=;
+	s=korg; t=1796910410;
+	bh=unvWtX4XYq0uJxZW5dYyWFf/7S7AdV/ydhDDKboeWAM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=he4z/yXZSTzqRR5O734mdYwep+QyunrZrU58kxsW5Uw+DfsJjJIijMsVLs8PiRUt2
-	 8jqZyeAUqQtKBQuj77e5p/awwl26kyIAyCpLcqM9DjCk72NO3Ec/YaTNi/ZTPSqUlV
-	 h/lPsLVjkTi9b3rYseJPtF10QAstQScBJKKw/rcI=
+	b=GP6t3S5WTVNmxR5rNJm/UJJZ84qBwAzv+adWNZ4LEZZPW5ukcK00e8Pty2U77LZuj
+	 wiH8N9mNAcCeiLMKygdkzvIZoZ12fmMLgPt5vb8DY+8HtSpmg3nbTmtKGCGNH/Ey1J
+	 q5Ucf8Z787kF+Wdc02pMK2VWC/XdVia7SRBnP69k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Benjamin Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Kees Cook <kees@kernel.org>,
-	David Hildenbrand <david@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Jann Horn <jannh@google.com>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>
-Subject: [PATCH 7.3 102/509] mm/vma: drop mm asynchronously in vma_start_read()
-Date: Thu, 10 Dec 2026 14:34:09 +0100
-Message-ID: <20261210134026.080067685@linuxfoundation.org>
+	Hassan Sultan <hassansultan@google.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 076/509] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
+Date: Thu, 10 Dec 2026 14:33:43 +0100
+Message-ID: <20261210134025.359974016@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -90,198 +68,160 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+From: Willem de Bruijn <willemb@google.com>
 
-commit 44926897b6c21a5fc2ab034bf0b72d358309655c upstream.
+commit ab5b219a7340b0083fca4ea4d55409d126512856 upstream.
 
-Commit bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to
-per-VMA locks") open-codes a lock_next_vma() implementation that does
-roughly the same thing in bpf_iter_task_vma_find_next(), only without
-fallback to an mmap_lock.
+skb_segment_list() keeps the original headers and checksum state of the
+frag_list members. It ignores the checksum features and does not set up
+the SKB_GSO_CB() checksum state. This breaks:
 
-This is because bpf_iter_task_vma_find_next() can be called from
-non-sleepable contexts.
+1. Outer tunnel checksums. __skb_udp_tunnel_segment() and
+   gre_gso_segment() compute these with gso_make_checksum(), which
+   reads stale SKB_GSO_CB() state, and needs an inner payload sum that
+   skb_segment_list() does not compute.
 
-However, lock_vma_under_rcu() gave no guarantee as to which contexts it is
-safe to be called from, and indeed it turns out this assumption is unsafe.
+2. CHECKSUM_PARTIAL packets, e.g., from veth or tun, sent to a device
+   without checksum offload. Unlike skb_segment(), skb_segment_list()
+   does not resolve these.
 
-Since commit 9bbffee67ffd ("mm: fix a UAF when vma->mm is freed after
-vma->vm_refcnt got dropped"), this call chain is possible on x86:
+Extend the existing fallback to skb_segment() for modified geometry and
+SKB_GSO_DODGY, from
+commit 17bd3bd82f9f ("net: gso: fix tcp fraglist segmentation after pull
+from frag_list"), to when:
 
-lock_vma_under_rcu()
-  -> vma_start_read()
-    -> mmdrop()
-      -> __mmdrop()
-        -> mm_free_pgd()
-          -> pgd_free()
-            -> pgd_dtor()
-              -> spin_lock(&pgd_lock)
+- skb_tnl_header_len() is non-zero: UDP, GRE and MPLS tunnels (case 1).
+- the features cannot checksum a CHECKSUM_PARTIAL packet (case 2).
+- skb->encapsulation is set: encapsulations not seen by
+  skb_tnl_header_len(). For example, ESP with xfrm offload in transport
+  mode, as skb_segment_list() does not copy the ESP header and IV to
+  the frag_list members. IPIP and SIT are excluded too, for simplicity.
 
-Thus, a plain spin_lock() can occur when lock_vma_under_rcu() is
-called. Since bpf_iter_task_vma_find_next() can be called in softirq
-context, this can deadlock, for example:
+Share this test between TCP and UDP in skb_gso_fraglist_ok().
 
-pgd_alloc()
-  -> spin_lock(&pgd_lock)
-    <softirq>
-    bpf_iter_task_vma_next()
-      -> lock_vma_under_rcu()
-        ...
-	  -> spin_lock(&pgd_lock) [ DEADLOCK ]
+This moves some correctly handled tunnel traffic to the slower
+skb_segment(). Fraglist GRO is off by default.
 
-Alexei Starovoitov also pointed out that a BPF program attached to
-trace_contention_end() can similarly cause a deadlock:
+Discovered through analysis by an LLM. Reproduced on an unmodified
+kernel and verified with LLM-generated reproducers in virtme-ng.
 
-  pgd_alloc()
-    spin_lock(&pgd_lock)
-      queued_spin_lock_slowpath()
-        trace_contention_end()          <- pgd_lock is held
-          tp_btf/contention_end prog
-            bpf_iter_task_vma_next()
-              lock_vma_under_rcu()
-                vma_start_read()
-                  mmdrop(other_mm)      <- last put takes pgd_lock again
-
-Resolve the issue by having vma_start_read() use mmdrop_async() instead of
-mmdrop() so the work is deferred to a work queue.
-
-Make mmdrop_async() an internal mm function, defined in mm/internal.h, to
-avoid abuse elsewhere (kernel/fork.c includes this header, so still retains
-access).
-
-Commit 0b16f8bed19c ("mm: change vma_start_read() to drop RCU lock on
-failure") accounted for the fact that the RCU lock had to be dropped for
-this operation, which is no longer applicable.
-
-For the sake of a backported fix, retain this behaviour, however drop the
-RCU lock last and remove the now irrelevant comment.
-
-[akpm@linux-foundation.org: tweak comment, per Lorenzo]
-  Link: https://lore.kernel.org/awXHR007d8MlhJUC@gremlin
-[akpm@linux-foundation.org: comment fixup, per Suren]
-  Link: https://lore.kernel.org/CAJuCfpEmFEX5iqLw_c94a97rVrC+xBWpKnO4rVpeDgkUfAPq7Q@mail.gmail.com
-Link: https://patch.msgid.link/20261124-vma-read-lock-mmdrop-async-v1-1-257f99f551de@kernel.org
-Link: https://lore.kernel.org/all/DN267JUKDRNS.2VMV07CQ58R4X@gmail.com/
-Fixes: bee9ef4a40a2 ("bpf: switch task_vma iterator from mmap_lock to per-VMA locks")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Suren Baghdasaryan <surenb@google.com>
-Acked-by: Pedro Falcato <pfalcato@suse.de>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Benjamin Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Jann Horn <jannh@google.com>
-Cc: Puranjay Mohan <puranjay@kernel.org>
-Cc: Alexei Starovoitov <ast@kernel.org>
-Cc: <stable@vger.kernel.org>
+Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
+Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
+Cc: stable@vger.kernel.org
+Reported-by: Hassan Sultan <hassansultan@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261120044733.222627-3-willemdebruijn.kernel@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- kernel/fork.c  |   16 ----------------
- mm/internal.h  |    3 +++
- mm/mmap_lock.c |   25 ++++++++++++++++++++-----
- 3 files changed, 23 insertions(+), 21 deletions(-)
 ---
- kernel/fork.c  |   16 ----------------
- mm/internal.h  |    3 +++
- mm/mmap_lock.c |   25 ++++++++++++++++++++-----
- 3 files changed, 23 insertions(+), 21 deletions(-)
+ include/net/gso.h        |   33 +++++++++++++++++++++++++++++++++
+ net/ipv4/tcp_offload.c   |    5 ++---
+ net/ipv4/udp_offload.c   |    5 +++--
+ net/ipv6/tcpv6_offload.c |    6 +++---
+ 4 files changed, 41 insertions(+), 8 deletions(-)
 
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -744,22 +744,6 @@ void __mmdrop(struct mm_struct *mm)
- }
- EXPORT_SYMBOL_GPL(__mmdrop);
+--- a/include/net/gso.h
++++ b/include/net/gso.h
+@@ -3,6 +3,7 @@
+ #ifndef _NET_GSO_H
+ #define _NET_GSO_H
  
--static void mmdrop_async_fn(struct work_struct *work)
--{
--	struct mm_struct *mm;
--
--	mm = container_of(work, struct mm_struct, async_put_work);
--	__mmdrop(mm);
--}
--
--static void mmdrop_async(struct mm_struct *mm)
--{
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
--		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
--		schedule_work(&mm->async_put_work);
--	}
--}
--
- static inline void free_signal_struct(struct signal_struct *sig)
++#include <linux/netdevice.h>
+ #include <linux/skbuff.h>
+ 
+ /* Keeps track of mac header offset relative to skb->head.
+@@ -37,6 +38,38 @@ static inline int skb_tnl_header_len(con
+ 		SKB_GSO_CB(inner_skb)->mac_offset;
+ }
+ 
++/**
++ * skb_gso_fraglist_ok - test whether skb_segment_list() can segment an skb
++ * @skb: SKB_GSO_FRAGLIST skb to segment
++ * @features: features for the output path
++ * @hdrlen: transport header length
++ * @proto: network protocol, for checksum offload
++ *
++ * Return: false if the skb must be passed to the more general skb_segment().
++ */
++static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
++				       netdev_features_t features,
++				       unsigned int hdrlen, __be16 proto)
++{
++	/* Geometry modified, e.g., by a pull from frag_list */
++	if (skb_pagelen(skb) - hdrlen != skb_shinfo(skb)->gso_size)
++		return false;
++
++	if (skb_shinfo(skb)->gso_type & SKB_GSO_DODGY)
++		return false;
++
++	/* Tunnel headers and outer checksums are not rebuilt */
++	if (skb->encapsulation || skb_tnl_header_len(skb))
++		return false;
++
++	/* Checksums are not resolved in software */
++	if (skb->ip_summed == CHECKSUM_PARTIAL &&
++	    !can_checksum_protocol(features, proto))
++		return false;
++
++	return true;
++}
++
+ static inline int gso_pskb_expand_head(struct sk_buff *skb, int extra)
  {
- 	taskstats_tgid_free(sig);
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1687,4 +1687,7 @@ static inline bool can_spin_trylock(void
- 	return true;
- }
+ 	int new_headroom, headroom;
+--- a/net/ipv4/tcp_offload.c
++++ b/net/ipv4/tcp_offload.c
+@@ -105,11 +105,10 @@ static struct sk_buff *tcp4_gso_segment(
+ 		return ERR_PTR(-EINVAL);
  
-+/* mmap_lock.c */
-+void mmdrop_async(struct mm_struct *mm);
-+
- #endif	/* __MM_INTERNAL_H */
---- a/mm/mmap_lock.c
-+++ b/mm/mmap_lock.c
-@@ -303,17 +303,16 @@ err:
- err_unstable:
- 	/*
- 	 * If vma got attached to another mm from under us, that mm is not
--	 * stable and can be freed in the narrow window after vma->vm_refcnt
-+	 * stable and can be reused in the narrow window after vma->vm_refcnt
- 	 * is dropped and before rcuwait_wake_up(mm) is called. Grab it before
- 	 * releasing vma->vm_refcnt.
- 	 */
--	other_mm = vma->vm_mm; /* use a copy as vma can be freed after we drop vm_refcnt */
-+	other_mm = vma->vm_mm; /* use a copy as vma can be reused after we drop vm_refcnt */
+ 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
+-		struct tcphdr *th = tcp_hdr(skb);
+ 		int err;
  
--	/* __mmdrop() is a heavy operation, do it after dropping RCU lock. */
--	rcu_read_unlock();
- 	mmgrab(other_mm);
- 	vma_refcount_put(vma);
--	mmdrop(other_mm);
-+	mmdrop_async(other_mm);
-+	rcu_read_unlock();
+-		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
+-		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
++		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
++					htons(ETH_P_IP)))
+ 			return __tcp4_gso_segment_list(skb, features);
  
- 	return NULL;
- }
-@@ -527,6 +526,22 @@ void __mm_reset_vma_seqcounts(struct mm_
- EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
- #endif /* CONFIG_PER_VMA_LOCK */
+ 		err = skb_cow_head(skb, 0);
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -519,8 +519,9 @@ struct sk_buff *__udp_gso_segment(struct
+ 		 * the frag_list skbs still have the IP family we segment for,
+ 		 * as their network headers are not rebuilt.
+ 		 */
+-		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
+-		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
++		if (skb_gso_fraglist_ok(gso_skb, features, sizeof(*uh),
++					is_ipv6 ? htons(ETH_P_IPV6) :
++						  htons(ETH_P_IP)) &&
+ 		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
+ 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
  
-+static void mmdrop_async_fn(struct work_struct *work)
-+{
-+	struct mm_struct *mm;
-+
-+	mm = container_of(work, struct mm_struct, async_put_work);
-+	__mmdrop(mm);
-+}
-+
-+void mmdrop_async(struct mm_struct *mm)
-+{
-+	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
-+		schedule_work(&mm->async_put_work);
-+	}
-+}
-+
- #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
- #include <linux/extable.h>
+--- a/net/ipv6/tcpv6_offload.c
++++ b/net/ipv6/tcpv6_offload.c
+@@ -9,6 +9,7 @@
+ #include <linux/skbuff.h>
+ #include <net/inet6_hashtables.h>
+ #include <net/gro.h>
++#include <net/gso.h>
+ #include <net/protocol.h>
+ #include <net/tcp.h>
+ #include <net/ip6_checksum.h>
+@@ -177,11 +178,10 @@ static struct sk_buff *tcp6_gso_segment(
+ 		return ERR_PTR(-EINVAL);
  
+ 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
+-		struct tcphdr *th = tcp_hdr(skb);
+ 		int err;
+ 
+-		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
+-		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
++		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
++					htons(ETH_P_IPV6)))
+ 			return __tcp6_gso_segment_list(skb, features);
+ 
+ 		err = skb_cow_head(skb, 0);
 
 
