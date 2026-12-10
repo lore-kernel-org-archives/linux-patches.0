@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912608;
-	b=BwPCTtbQBOcaZihRgkMVCcUuMfULg9Y1nMJLUcHy5yr3pluwl2xLdecYzCp0xG/VUhVZ
-	 PRcWZE3wAxGwYaVbYRkZo8X9uUaMU2UvECVjROvU8bGMt76S1WRQfFwRzU5hrV3P54prl
-	 QqBbqUGksAFuRoSAPITYRwF8c6MVhlYga7iSlqCLDl+zrV1TtVLWaTjTsRfHSPu2Fpgu3
-	 hIbDA295e4QjBMPIIz1NIhbIlUDMKAd9CTDymyRovbnejfOiMCwHdXESgFyuC/HXZZ9KG
-	 4Y+SoAfIsjHTPFH65iyimCDik5yArmSum3EesV8XD4YgCw3oYDbA2HKhmoevhEIQ8JA==
+	t=1796912611;
+	b=chglA6wRZKjNjahES+3oRQWkX2yS8qhz6pL23RLY4CI8V+cBXmXFOwJqST5wm2tY13lK
+	 V8JVMzTksy5Vt+7saZydxqGksf8BLsltU6hn7zg13bt+5VZ0TK04lvgAosVOUJBvX2YNn
+	 LVDZbghpeF4C3n+Im8Z7JhsU0CyzcgbI7U2DF+IWcHd3Hqq2fc0qt9pnVputxPDnQ636M
+	 m2UCwN0H2Z0/TzOnSkVCHKAjLw9kbUMDN7K7+Dp6MADb4Pa9on/WE0hHjx+oj9PrNe9+t
+	 6N2510wcV9z/OotNPbRtQ8sG26Vj8i01Gld3wjWFE19s36mzSXQOZ1JjaNAQP7W+uwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912608;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912611;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xxrJlRbW1U0Vsjk6wcPPu1iEdpgwcUnTU79xwRUaevo=;
-	b=mjpKsKIRYPv5HZAkLllxk3BlhOw7TEuAc/QRFm7o5JYXdRhAeZY+RT4ja6Zez6YDG1dc
-	 pqiUpvhaiOQfiC6i0pGnntegWiTMWVQOS+sS9a4xSCqn8KWzlaRPkwW686hNUuC9jhBA2
-	 m9Hj8gprIFqluVR2Ru4EPENPBIc0zepmKMLBtnSdS0tbJrzhFseXSn6/ntnbsWLiPAl2l
-	 9C/vE6OWuvgc168d1ERakMZG9KTBxqHKHVcbGwE+AYW047WKudhOkvN4hdmWmhjuA8ti5
-	 0UmQ6NDLHAdoS+WhmseIpikZWsIgdsWVjVSStlL4hdQ9a9DPnlVuVoTC1I7TYxkrnJg==
+	bh=PebJ53FdWMJinkJTAThCEWj1DQQxEYgM36Yk2QaxgEI=;
+	b=bd2dvgmZZU2xNgvijuftDCSh29bckHX6tJnvKXZlWkYyUOBPBEaYfZKL3/9HB8XuEI5E
+	 JaLE69RC4IcKjbpsNZV26WeqJf3pf2zwyliLnpP0ZAzdOn3Yj1jTpFYqAKwdf/DhlPnXr
+	 ruVbErhXWCjtYK8QD6129NSPGzE05PJ9/32JhbvNv7sjVbkwhb0K1ekUlYRE0PYB41irX
+	 k9O4+hK77LvlvJMy0Nf6mK2TBoQl/4ymhrpEsL5OC2D1S2MaS+tIdZIQWtwMhEJvgBDAo
+	 HaXKQUgqpK1OYnN3/YnsSPaO5aPSVg1qIqYG1aNgpN3UTYxXqUp4VPH+Y42bNMcUDxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hClWcsQ4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1F78H8mm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F3606A31D;
-	Thu, 10 Dec 2026 14:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57EA3606A33F;
+	Thu, 10 Dec 2026 14:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hClWcsQ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19ED1F0092B;
-	Thu, 10 Dec 2026 14:23:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1F78H8mm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6FCE1F00A11;
+	Thu, 10 Dec 2026 14:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912608;
-	bh=xxrJlRbW1U0Vsjk6wcPPu1iEdpgwcUnTU79xwRUaevo=;
+	s=korg; t=1796912611;
+	bh=PebJ53FdWMJinkJTAThCEWj1DQQxEYgM36Yk2QaxgEI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hClWcsQ4hhWyWK62ZZR4k2xML8IhaXHKFu//yPkocNiFhC9JBrUvzwmHCyafKuPxp
-	 zZsa7XC/PBHCYmfRCkK4fdBktf0Td8klhH2cTVX1EC5XlzY4dLW97wVLrXkZHgLn8o
-	 YKCfvL1QMWmFkxWF0q1+PCPPGkyWIFAFRvIM8uzM=
+	b=1F78H8mmh1rftiRlFslU2UGhL3GLJPmmaNvnpt09oXSIHFXpLnXW68szfE/nazasU
+	 YlmDDL7OTVtHHuFTsWoWbuW5m7NPuKfHoAqyyXQaDn+BVpWesmZMzdHppJhR7UgAV5
+	 LJW5WsrX+IqRaR5xrYSZ5TfJd1YUqISWIX333SDk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	David Howells <dhowells@redhat.com>,
+	Paulo Alcantara <pc@manguebit.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 375/588] gpiolib: synchronize updates of descriptor labels
-Date: Thu, 10 Dec 2026 14:37:27 +0100
-Message-ID: <20261210134041.561313054@linuxfoundation.org>
+Subject: [PATCH 6.18 376/588] smb: client: retry writeback on interrupts and allocation failures
+Date: Thu, 10 Dec 2026 14:37:28 +0100
+Message-ID: <20261210134041.585569777@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,80 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Paulo Alcantara <pc@manguebit.org>
 
-[ Upstream commit 82028344caeed2ea3536708906adee02e472633d ]
+[ Upstream commit fb39fbd782bcd2dccd05f633bc6ac348209dc272 ]
 
-desc_set_label() swaps desc->label with rcu_replace_pointer() but
-without any synchronization of concurrent updates. The swap is a plain
-read + write: two threads can observe the same old label and then call
-call_scru() on the same SRCU head corrupting the state of the chain.
+Issuing writes from a worker only helps when the task is already dying
+at issue time.  A fatal signal can still arrive after that check and
+before __smb_send_rqst() checks again, or while waiting for a credit in
+cifs_call_async(), or in the middle of a send.  The write then fails
+with -ERESTARTSYS, which isn't a replayable error, so netfs marks the
+subrequest failed and drops its folios clean:
 
-Add a spinlock to struct gpio_device - we're using a single spinlock for
-all descriptors as using a per-descriptor lock would unnecessarily bloat
-the size of the desc array with very little chance and no consequences of
-contention - and use it to serialize the pointer update.
+  netfs_sreq: R=000041f6[2] UPLD SUBMT ... s=400000 0/400000
+  smb3_write_err: R=000041f6[2] ... offset=0x400000 len=0x400000 rc=-512
+  netfs_failure: R=000041f6[2] UPLD ... upload e=-512
 
+losing 4MiB of a 64MiB file closed by a task killed meanwhile.  A failed
+memory allocation while building or sending a write drops its data the
+same way.
+
+No server status maps to an interrupt error or to -ENOMEM, so for
+writeback such errors always mean the client gave up locally.  Mark the
+subrequest for retry, with backoff and giving up on umount -f, as cifs
+did with is_retryable_error() before switching to netfslib and as NFS
+does for these errors.  netfs collects writeback from a workqueue, so
+the retry gets prepared and issued with no signals pending.
+
+Only the SMB2 read and write paths sleep before replaying, so SMB1 would
+resend such writes right away.  Move the sleep to cifs_issue_read() and
+__cifs_issue_write().
+
+Fixes: 3ee1a1fc3981 ("cifs: Cut over to using netfslib")
+Reviewed-by: David Howells <dhowells@redhat.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Cc: stable@vger.kernel.org
-Fixes: 1f2bcb8c8ccd ("gpio: protect the descriptor label with SRCU")
-Closes: https://sashiko.dev/#/bug/linux-2f7ac8b6-5034-4ff1-9afa-5700ff44e3e9
-Link: https://patch.msgid.link/20261105-gpiolib-set-desc-label-corruption-v1-1-fa84726ceac0@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 11 ++++++++---
- drivers/gpio/gpiolib.h |  2 ++
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ fs/smb/client/file.c    | 14 ++++++++++++++
+ fs/smb/client/smb2pdu.c | 12 ++----------
+ 2 files changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index b9b3a526695eb..e1beb7be69012 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -155,9 +155,12 @@ static int desc_set_label(struct gpio_desc *desc, const char *label)
- 		strcpy(new->str, label);
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 19b7b6809e8c1..4db215cf64fb2 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -213,6 +213,9 @@ static void __cifs_issue_write(struct netfs_io_subrequest *subreq)
+ 	if (wdata->req->cfile->invalidHandle)
+ 		goto fail;
+ 
++	if (wdata->replay && wdata->cur_sleep)
++		msleep(wdata->cur_sleep);
++
+ 	wdata->server->ops->async_writev(wdata);
+ out:
+ 	return;
+@@ -353,6 +356,9 @@ static void cifs_issue_read(struct netfs_io_subrequest *subreq)
+ 	    subreq->rreq->origin != NETFS_DIO_READ)
+ 		__set_bit(NETFS_SREQ_CLEAR_TAIL, &subreq->flags);
+ 
++	if (rdata->replay && rdata->cur_sleep)
++		msleep(rdata->cur_sleep);
++
+ 	trace_netfs_sreq(subreq, netfs_sreq_trace_submit);
+ 	rc = rdata->server->ops->async_readv(rdata);
+ 	if (rc)
+@@ -2691,6 +2697,14 @@ void cifs_write_subrequest_terminated(struct cifs_io_subrequest *wdata, ssize_t
+ 			netfs_resize_file(ictx, wrend, true);
  	}
  
--	old = rcu_replace_pointer(desc->label, new, 1);
--	if (old)
--		call_srcu(&desc->gdev->desc_srcu, &old->rh, desc_free_label);
-+	scoped_guard(spinlock, &desc->gdev->desc_lock) {
-+		old = rcu_replace_pointer(desc->label, new,
-+					  lockdep_is_held(&desc->gdev->desc_lock));
-+		if (old)
-+			call_srcu(&desc->gdev->desc_srcu, &old->rh, desc_free_label);
++	if ((is_interrupt_error(result) || result == -ENOMEM) &&
++	    wreq->origin == NETFS_WRITEBACK && cifs_io_should_replay(wdata)) {
++		wdata->replay = true;
++		trace_netfs_sreq(&wdata->subreq,
++				 netfs_sreq_trace_io_retry_needed);
++		__set_bit(NETFS_SREQ_NEED_RETRY, &wdata->subreq.flags);
 +	}
- 
- 	return 0;
- }
-@@ -1065,6 +1068,8 @@ int gpiochip_add_data_with_key(struct gpio_chip *gc, void *data,
- 		goto err_free_ida;
- 	rcu_assign_pointer(gdev->chip, gc);
- 
-+	spin_lock_init(&gdev->desc_lock);
 +
- 	ret = init_srcu_struct(&gdev->desc_srcu);
- 	if (ret)
- 		goto err_cleanup_gdev_srcu;
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index 2b4f479d32123..08124af7992a6 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -34,6 +34,7 @@
-  * @valid_mask: If not %NULL, holds bitmask of GPIOs which are valid to be
-  * used from the chip.
-  * @desc_srcu: ensures consistent state of GPIO descriptors exposed to users
-+ * @desc_lock: synchronizes the updates to descriptor labels
-  * @ngpio: the number of GPIO lines on this GPIO device, equal to the size
-  * of the @descs array.
-  * @can_sleep: indicate whether the GPIO chip driver's callbacks can sleep
-@@ -68,6 +69,7 @@ struct gpio_device {
- 	struct gpio_desc	*descs;
- 	unsigned long		*valid_mask;
- 	struct srcu_struct	desc_srcu;
-+	spinlock_t		desc_lock;
- 	unsigned int		base;
- 	u16			ngpio;
- 	bool			can_sleep;
+ 	netfs_write_subrequest_terminated(&wdata->subreq, result);
+ }
+ 
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 8cecfb37c1196..1b7ee4cfdc15d 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4844,12 +4844,8 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
+ 
+ 	shdr = (struct smb2_hdr *)buf;
+ 
+-	if (rdata->replay) {
+-		/* Back-off before retry */
+-		if (rdata->cur_sleep)
+-			msleep(rdata->cur_sleep);
++	if (rdata->replay)
+ 		smb2_set_replay(server, &rqst);
+-	}
+ 
+ 	if (rdata->credits.value > 0) {
+ 		shdr->CreditCharge = cpu_to_le16(DIV_ROUND_UP(io_parms.length,
+@@ -5258,12 +5254,8 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
+ 	}
+ #endif
+ 
+-	if (wdata->replay) {
+-		/* Back-off before retry */
+-		if (wdata->cur_sleep)
+-			msleep(wdata->cur_sleep);
++	if (wdata->replay)
+ 		smb2_set_replay(server, &rqst);
+-	}
+ 
+ 	cifs_dbg(FYI, "async write at %llu %u bytes iter=%zx\n",
+ 		 io_parms->offset, io_parms->length, iov_iter_count(&wdata->subreq.io_iter));
 -- 
 2.53.0
 
