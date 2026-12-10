@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910347;
-	b=ZNtd4vu9OhGP0OouQxOthPi6B2GeuDuyZuCicUVsYjg9oKPvbbVpweppP78YbmGt21Ts
-	 GbRyKdwQVnxJeyazbOzJND6l/jAsBWfo1UeRiCFBbfkmsKvtBDqyAjrE8uvXerWhn8ZzS
-	 CmCij+e5/TxDMZLlfEdpZ1pzI+3dr4UojWZXhWCm2ZRZdNrYLZPntLmSfAWpBNfHXM4uA
-	 Kg2l8cvxqOhN7jNrmQIVZ21Z+/rekQgWQwBPL3i9lpgKM30B4qB8IkxM6jkG3gX2R629+
-	 2iNDIF2cJqFLgbmILA9/1OGL92euJEA/4DI8g84XNyemteMERLgazo8WioIlzIQsBNQ==
+	t=1796910349;
+	b=p+MN3qqLvwezJu9tU6Zj+GcdjtfBg1pSgn1Ek14KXsUdYzO+3HP444Gr3eO5ibD9Fq6p
+	 r+IFfJeqsQfBnb+o8kZaR8ubt7K/6kvbmBnXQvlae0QBWuewikL4M43ZqGYM+PjDfmt+d
+	 Rxe/kCMzUExTipGltO1cK+hM+1zfXymRBSeP2ajUHB+8ALr4gA5HviR8etv6sv9tA7tAs
+	 n+QUf2selb4o1myngStZUrWT/fXSRDosDg8LMZLsVGq7CvP3BA+fs4e4gmCvN5L6ovmz/
+	 Lj37eAujbLWJdb/Ez9A74EpfB6jAvyXdn8GEB535IAaom/pON013LH8K9OKoMYJGcvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910347;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dq05AoW25efVOD9UbAg9jBcj0eehMPsrSlGQ7qKBIMc=;
-	b=mF2Ctc3+waW7uW/0vxnPzuHQGFkF9L2mkbtjDPoa6xpyW29G1Km+TXNjt7ZtXd7U3ZtL
-	 jKoiYaNPPtP5K9dYCOmSfz6CD6xAWgRxOXbP8w1E5XXC6yQr3kw6A7OKI608EX3jsfBM6
-	 3rzftPSLhSMkcvev+SLQjb101ZXm0k2VMfqy3Fmw32DRy76vFpfrk2HfWfp4pZG+I8T4P
-	 5lDZd5bo0/+Q9g1LJQpeXWsE2W8llrYsbeApXiv4WSPccpMWbHzkZMmjXgdAY9NZUl6VM
-	 iLejiK6p+MSrogUb6iD/CIAiPpfUVchtr1fpvxfcafpKEFuI8dtUPzQljkoAl9R5iZA==
+	bh=scfMiFPYwszb6PPxEhYafdnXKo16YPStihn6MNgbBb0=;
+	b=19cd7RdBoYqfxgmwYc5kLvLQM5mEXKn7MuCLEG9UkWEfrVEmNvzOWVdrvlQ71pgfuCSd
+	 lLNYVmqFycYQFDCf2+XuT9VZJmXx+xKS6//xbVrUmYw1hzRExrlcRwC7tfLPLcjtMoyCH
+	 9l+YXWIeWzNiVX5izMPe8FtXuvRaDy6Hi0DkD1OIjdNYzpGyImntjHOw1JRUmNV5zoFma
+	 Hc6NUaB3XxMNja9VBl3xzR84K3A8ua9GPexF2HPfAu+Vkwczj/3F3fNNzbTT4yXQU1cyO
+	 wbdCnDLMiuErg8XldKOuwjIE6q0K8gKmVVv2WbYRNERcO9+nQoPy+zIvo4OP28j68Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AMie4pd3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYEWyHWv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3039606A327;
-	Thu, 10 Dec 2026 13:45:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDC66606A325;
+	Thu, 10 Dec 2026 13:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AMie4pd3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55FAD1F00936;
-	Thu, 10 Dec 2026 13:45:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oYEWyHWv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F2AF1F0092B;
+	Thu, 10 Dec 2026 13:45:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910346;
-	bh=dq05AoW25efVOD9UbAg9jBcj0eehMPsrSlGQ7qKBIMc=;
+	s=korg; t=1796910349;
+	bh=scfMiFPYwszb6PPxEhYafdnXKo16YPStihn6MNgbBb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AMie4pd31i2NjtGjCKjo2/X2KY6NzFQJCzBaojJaKISmvEiw7GsoHxEizxtv7U3D5
-	 p/CP/ZpZRews7ShPDfwkjN0wvkFs76gF7ehq1fGZlXohVS+l+J8bw4O82UCwak0yJs
-	 HhH7TK0lrhLsXDMk4+r3WN+TbqAnNcfP1Q+pxGNs=
+	b=oYEWyHWvYncfG/tifWCJOEoPhroQM28rryLEABFWtumO1P8Ejn84Po48wdrNw0wxX
+	 91erl6XY8/H0IcidPSZjRV3E66IFxD2EpuQ7C2OlnaMhcIWFDiLselVB1Ns5zESDMM
+	 OlKFLS0rdaVe2pVPYMzKsr5jAkGqAfk4+tb47eQM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 031/509] io_uring/net: dont count the buffers of a send bundle
-Date: Thu, 10 Dec 2026 14:32:58 +0100
-Message-ID: <20261210134024.097329551@linuxfoundation.org>
+	Blake Alexander <blake.alexander@airbus.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 074/509] net: dsa: mv88e6xxx: do not override PHYIDs on external MDIO
+Date: Thu, 10 Dec 2026 14:33:41 +0100
+Message-ID: <20261210134025.307940703@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,61 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Blake Alexander <blake.alexander@airbus.com>
 
-Commit 449c7dc8502404b3a95ffa75cf5b54be5350fc49 upstream.
+commit dd206ec7ed36be3883d08def9eca8faab7a38ee5 upstream.
 
-A bundle send on a packet socket with a TX ring can cause a
-slab-out-of-bounds read, if the frames in the ring hold more bytes than
-the iovecs of the send.
+Some variants of the Marvell 88E6xxx family (such as MV88E6390) support
+an external MDIO bus (in addition to the internal MDIO bus for
+configuring internal PHYs). A typical use-case for the external bus is
+to configure PHYs that are external to the switch. On switches that do
+not assign a PHYID for internal PHYs (i.e. the value is 0), the
+mv88e6xxx_mdio_read() function traps read calls to the PHYID registers
+and sets the PHYID equal to the family ID of the switch.
 
-io_send_finish() hands the result of the send to io_bundle_nbufs(),
-which walks the iovec array and subtracts each iov_len from the result.
-The walk only stops at zero, so the iovecs have to cover the result. But
-io_send() only tests if the result is below the count of the iter, and
-tpacket_snd() ignores msg_iter and returns the length of the frames that
-it took from the TX ring:
+The mv88e6xxx_mdio_read() function is reused for both internal and mdio
+bus operations. The PHYID overwrite trap does not check whether the MDIO
+bus is internal or external and wrongly modifies the PHYID of devices on
+the external bus when their PHYID2 register reports a value of 0. When a
+C22 device reports a PHYID of 0, get_phy_device() will reprobe the
+device as C45 and if successful create a C45 device. Overriding the
+PHYID in this case will prevent a C45 device (such as Aquantia AQR115)
+from being reprobed and their driver will fail to bind.
 
-    iovecs                 = 2, of 1 byte each
-    frames in the TX ring  = 1, of 64 bytes
-    sock_sendmsg()         = 64
-    64 - iov[0].iov_len    = 63
-    63 - iov[1].iov_len    = 62
-    62 - iov[2].iov_len      is out of bounds
+This was observed on a development board during the bring-up phase. The
+board included an MV88E6393X with external AQR115 PHYs. The MDIO bus of
+the PHYs was connected to the external MDIO bus of the Marvell switch.
+Prior to applying this patch, the aquantia driver failed to detect the
+AQR115 and instead detected a generic C22 device (as a PHYID of
+0x00000393 does not match a known PHY). After applying this fix, the
+external AQR115s were detected correctly and their respective driver
+bound to them successfully.
 
-The send side doesn't use the number of buffers: io_buffers_select()
-commits them at selection, so at completion io_kbuf_commit() returns
-before it reads the number.
+Do not modify the returned PHYID in mv88e6xxx_mdio_read() when reading
+from a device on the external MDIO bus.
 
-The fix used here is to put the buffers of a send bundle without
-counting them, so that nothing walks the iovecs with the result of the
-send.
-
-Fixes: a05d1f625c7a ("io_uring/net: support bundles for send")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: da9f33018e2c ("net: dsa: mv88e6xxx: Workaround missing PHY ID on mv88e6390")
+Cc: stable@vger.kernel.org
+Signed-off-by: Blake Alexander <blake.alexander@airbus.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Link: https://patch.msgid.link/20261119-mv88e6xxx-fix-v1-1-2db604f3516f@airbus.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/net.c |    8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ drivers/net/dsa/mv88e6xxx/chip.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -515,12 +515,10 @@ static inline bool io_send_finish(struct
- 	bool bundle_finished = sel->val <= 0;
- 	unsigned int cflags;
+--- a/drivers/net/dsa/mv88e6xxx/chip.c
++++ b/drivers/net/dsa/mv88e6xxx/chip.c
+@@ -3778,7 +3778,7 @@ static int mv88e6xxx_mdio_read(struct mi
+ 	mv88e6xxx_reg_unlock(chip);
  
--	if (!(sr->flags & IORING_RECVSEND_BUNDLE)) {
--		cflags = io_put_kbuf(req, sel->val, sel->buf_list);
-+	/* Committed at selection time, so a bundle needs no buffer count */
-+	cflags = io_put_kbuf(req, sel->val, sel->buf_list);
-+	if (!(sr->flags & IORING_RECVSEND_BUNDLE))
- 		goto finish;
--	}
--
--	cflags = io_put_kbufs(req, sel->val, sel->buf_list, io_bundle_nbufs(kmsg, sel->val));
- 
- 	/*
- 	 * Don't start new bundles if the buffer list is empty, or if the
+ 	/* Some internal PHYs don't have a model number. */
+-	if (reg == MII_PHYSID2 && !(val & 0x3f0) &&
++	if (!mdio_bus->external && reg == MII_PHYSID2 && !(val & 0x3f0) &&
+ 	    chip->info->family < ARRAY_SIZE(family_prod_id_table)) {
+ 		prod_id = family_prod_id_table[chip->info->family];
+ 		if (prod_id)
 
 
