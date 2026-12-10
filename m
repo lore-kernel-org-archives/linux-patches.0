@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910207;
-	b=lmOKV8JQd8pBgVny9laXiZlDIwr6HBs2BrTqZsVBr8VnVQkdbRyMQVjWneeYm6JgPlJK
-	 Mk+0pjRCWjeduPPn7uL6npwd38r3AhFxv+lE9p6+KTeaw2R3Q6PnBgEvPSe3Nr9fEmzFC
-	 +GysZOyzYXLCQ1uv5keI9akT5Idpke9/E5gBTOM7yRLYrqe3OTHQtQwb7zvjWt2BHOY/g
-	 FOM6yYQKHWQvdSUTs7a6f8f+dq2NsYr7L0eJnLdmohIFqFfo6nlFMteU0jgoU389805V3
-	 NhUcpHWSwCBFqAUlRqxoHwUdHWfc4IHCsj7QrG9ng3e0L7dCV2J2QCq0e4PiEBHnxYw==
+	t=1796910209;
+	b=iG3srdBy6xrkoLvhCbH+4v0YKEFYrnVTpa/N+5EyHbv4NudXzzpUhd1G8dT5f+v72nNC
+	 9exTTCMhXKUOsnjErV8/UCbPxBt5Ra8hbqk3juVFSlnneb3F1pRwGUeIf1WDKhUFxzWTa
+	 On+eAth2RKwbNTpozdYx9aptRhtqNscYKv0yb+KE8rGYQoS/UV523KO26NiSXxCTHaCsy
+	 z0NuA5HrWEMN4Yb9lvRcDij/dXzw+k6TFplOIEjSpMi7K5T4fJAouDvWhE/RP2OnqwJjM
+	 NGKV7E5lh2AdvjexU2xWOK8NO0fkedD1dKl09CDw8vsluOOgvGxkN2mCTgOU5nvwd2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=01qFsJBaADh0kje1SYQUvU4rIhSI6a3QJ0fNkkrEPV4=;
-	b=uKawuzk8b5DkYivA8I/68TbuUYg2S43lEXdv2muE59mVl30/jDAZxTwCTmHigm4LBaTA
-	 mvJxELJqvtiqFc3ZP5H9jqdjDUJkb9J+XlozATFJhZbdOczdoPZl4AOQBWi0NWRhm8aUC
-	 gf0Hqe/P9LMdOd5ZvNBV3HtI55/9TLyo3T+H2xDvVI030cvxXIeUXRSYNqNzKc0SnTi8b
-	 uOZeiaTOGA70gs9a6VHiVVaT1XJ9fIB+N18U1HgFGLAfoV6DCZwaNowgYtzcUORx14eHH
-	 UidiEXaGBiL+s0eFJQHDKtQkCq/YG7gZmmsuRZiYoZvxMWxhccgfBGLB5mwP5pXaJ5A==
+	bh=/7rIMvTeZfY7PCt/ItqJURbG+v009rLEDEmuyWT9ruw=;
+	b=4hi8ipCAzTIw/rIVk/YOoa/JiULm4ETCinaZY9zzgXu0XesZlGEBfUyPVL5H07lc7Zpn
+	 H1B1Y1IFOq3NkwxqyBRUhI1Tr2CPVinqLBCa2pUZ0FhiPd2yD9SKqctl2tAekiKXhOnge
+	 gwtmqn6ARHnyzRexP4tsI9fNqcHK37z0a1CzYCOSXIG4Khj4vQDrChNJmdpHF9SpESfQv
+	 N5FuRrWfU866LWH9NpEsZeGdS54CbD9AiAvGfTdaKXv0Cl1vWs3C7+9LljIPhD4qK/mpC
+	 g9tF3+3doNHB8Kiu1+j0+Pgbsos9O0lXEXaVMhwphn/l4/yecuh986vPnT/3KUB7Vsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aM1j8eN0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iIaPMWMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098B0606A33A;
-	Thu, 10 Dec 2026 13:43:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEB96606A31A;
+	Thu, 10 Dec 2026 13:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aM1j8eN0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FBCC1F00A07;
-	Thu, 10 Dec 2026 13:43:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iIaPMWMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB4F1F00A04;
+	Thu, 10 Dec 2026 13:43:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910206;
-	bh=01qFsJBaADh0kje1SYQUvU4rIhSI6a3QJ0fNkkrEPV4=;
+	s=korg; t=1796910209;
+	bh=/7rIMvTeZfY7PCt/ItqJURbG+v009rLEDEmuyWT9ruw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aM1j8eN0ntzujapjOAVqZqFRBGQQKl+NQzwfkD+vts3vHM6Nvy/JFTbfenF12NU2o
-	 7LyvxgYHhJ3gjjleKsVumKUdZuW9yW+kFY5fCsGzuZDwHmW1rXhNHAc0E3r5kx4LYU
-	 1mjRSDUa4ydwFYT+NwoCO0j2Uyp8sX2q11Mav4nc=
+	b=iIaPMWMzVPb1jUBvC6BuQ4keAsf4aIp978TDflzUV5A1tutfN5JWCLqVfIfpx5qF4
+	 wSefePlHOm4ZV/8hh0Sv4vsZ53I791Zif4GOiEOxc18QX6Xxw0SBLcAJoQXBm7YWsi
+	 ncFkvMABZnh/b+wpkRdyx1oQJEWWwRUBehtIdHtY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 030/509] io_uring/cancel: always walk links under timeout_lock
-Date: Thu, 10 Dec 2026 14:32:57 +0100
-Message-ID: <20261210134024.071869566@linuxfoundation.org>
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 006/509] KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add()
+Date: Thu, 10 Dec 2026 14:32:33 +0100
+Message-ID: <20261210134023.411598641@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,78 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Sean Christopherson <seanjc@google.com>
 
-Commit a6b53de207d3472f209e71fd4990be3dd3133d1f upstream.
+[ Upstream commit 4e29a0c758a9ef3668f7e52305a6727796ff516b ]
 
-The exit of a single thread that races with the close of its
-IORING_SETUP_DEFER_TASKRUN ring can cause a use-after-free of a linked
-timeout, if io-wq is the first to issue the request that the timeout is
-linked to.
+When recycling all rmaps, propagate the result of kvm_zap_all_rmap_sptes()
+out of __rmap_add() instead of unconditionally returning "true", to make it
+more obvious why a TLB flush is required.  Barring a KVM bug elsewhere that
+corrupts the rmaps (mmu_lock is held for write), it's impossible for
+kvm_zap_all_rmap_sptes() to return "false".  And if rmaps are corrupted,
+KVM has far bigger problems then potentially leaving behind stale TLB
+entries.
 
-When io-wq calls io_match_task_safe(), ->timeout_lock alone protects the
-walk of the link chain against the removal of a linked timeout. The
-function takes the lock only if the head has REQ_F_LINK_TIMEOUT. But the
-first issue sets that flag. If that happens in an io-wq worker,
-cancellation can find the request as the current work of the worker
-before the flag is set:
+Assuming there are no egregious, fatals bug elsewhere in KVM, no functional
+change intended.
 
-    io_match_task_safe()          io-wq worker, timer, task_work
-    ====================          ==============================
-    REQ_F_LINK_TIMEOUT is clear
-    io_match_linked()
-      req = head->link
-                                  __io_issue_sqe()
-                                    __io_prep_linked_timeout()
-                                    io_queue_linked_timeout()
-                                  io_link_timeout_fn()
-                                  io_req_task_link_timeout()
-                                  __io_req_caches_free()
-      req = req->link
-
-The fix used here is to take ->timeout_lock for every walk, whatever the
-flags of the head say.
-
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sean Christopherson <seanjc@google.com>
+Link: https://patch.msgid.link/20261113155010.442816-3-seanjc@google.com
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/cancel.c |   18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
---- a/io_uring/cancel.c
-+++ b/io_uring/cancel.c
-@@ -438,6 +438,7 @@ static bool io_match_linked(struct io_ki
- bool io_match_task_safe(struct io_kiocb *head, struct io_uring_task *tctx,
- 			bool cancel_all)
- {
-+	struct io_ring_ctx *ctx = head->ctx;
- 	bool matched;
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index bf5e69499c0a7..8b10417433467 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -1718,10 +1718,9 @@ static bool __rmap_add(struct kvm *kvm,
  
- 	if (tctx && head->tctx != tctx)
-@@ -445,16 +446,13 @@ bool io_match_task_safe(struct io_kiocb
- 	if (cancel_all)
- 		return true;
- 
--	if (head->flags & REQ_F_LINK_TIMEOUT) {
--		struct io_ring_ctx *ctx = head->ctx;
--
--		/* protect against races with linked timeouts */
--		raw_spin_lock_irq(&ctx->timeout_lock);
--		matched = io_match_linked(head);
--		raw_spin_unlock_irq(&ctx->timeout_lock);
--	} else {
--		matched = io_match_linked(head);
+ 	if (rmap_count > kvm->stat.max_mmu_rmap_size)
+ 		kvm->stat.max_mmu_rmap_size = rmap_count;
+-	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
+-		kvm_zap_all_rmap_sptes(kvm, rmap_head);
+-		return true;
 -	}
-+	/*
-+	 * Protect against races with linked timeouts. REQ_F_LINK_TIMEOUT can't
-+	 * tell if there is one: an io-wq worker may set it during the walk.
-+	 */
-+	raw_spin_lock_irq(&ctx->timeout_lock);
-+	matched = io_match_linked(head);
-+	raw_spin_unlock_irq(&ctx->timeout_lock);
- 	return matched;
++	if (rmap_count > RMAP_RECYCLE_THRESHOLD)
++		return kvm_zap_all_rmap_sptes(kvm, rmap_head);
++
+ 	return false;
  }
  
+-- 
+2.53.0
+
 
 
