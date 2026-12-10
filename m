@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911897;
-	b=J8dPJqEjcM6J1xU4vfuBVsXlWxMg9nUtl5oPu3r8upHjvMQLPXMJiMpuNrC9fAVe9/35
-	 BE7RUXg6JxT4znLx7I8NilMs+Ai9LhWLAS1XRu+5YZGTMcP7aVLcvFXTSD8+DkeMlMI5z
-	 HtQxsMxN43WteXh/Ke33/vq9vc04XDwGi9+KcAZaeXS4X5aI4c67a/hXaAv1rmLKtwUpm
-	 eeZ7n/C45BRNOHmZOwcazltcdFHbnkCXgYcF1HvKrr/HEc5ge/hRQBXFfTZxvwxTIyZUZ
-	 mIjwT8bt9LozdbUG5k3YQ+z6zAG6cj9/1WJ1Ko62OEuCCGq1NpZfwUbV4chLFLOdTug==
+	t=1796911900;
+	b=aTS0csEuHzwgvtCZgQAOdPOm/kGjwqb6mwi5nJX9btAqaTkCnsHMvx+oidIzYOCIHtXE
+	 xPP7pNtlbH/tAdAwFtbBEhk7YS0UJdt2DK6NysKNExE+RoK0tx/DyM79DibBUU9gFcVkn
+	 Cpr2f1QsNqlumx8cBEViLh8jWmWk9VkWiq/WbNstJJl6l/cWxW4/2iyen2lg9FRDX2XoB
+	 0K+5/5xPMsd5CfRZ7IUMxXxwk6ObzMEOFoH+Ay7eM4hBT601wOT/iCiDvwwO823ibzS/S
+	 cf0Q0VzN1knMFFAJGc7R3/FHxB7XaJUgh/r7FvQXcqa6fsUDM0QE/x6kYnFuN2UrQlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911900;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AxRna794JEkay7YBN8CRRMPGEDpJOxsExDDaGNxk65M=;
-	b=CIR1ad4C2JtHKQ6OA79qEaPC24G61cQ3369TQDnmrXIR9gvAoVjzMZPlewfFc0j/SSiX
-	 RT4nBEJpRScJlRivP8uZypXUtDUVwV1ttrrh3CZab0y4xX4mT5BkGiWKcCaPOeiVAITOy
-	 pObA5rzHAtRg0D4a3esS9N7jSQb8KpjblNOTqsB+nlIyP8vxIpQynbo4WeIau//l7P3Yv
-	 VYAYneOxHvanMF4Z8brOYERnDV0XeJBSxIOYS1MTJHEcGS/GGjyMPZyNPkEmOo+eEy0Jl
-	 SPLWfdAMOU2B3rsLeLHdWyGsvkw43f0TgkOv7YTraFScQsM9Bm0TRw2xkbYkg8HeVUg==
+	bh=po7563awzd8JXHAM3Iiy5XNc9B6u5GacIvRzB3AwIJA=;
+	b=ZFDMEQBSTqIvgQZuBCeuTawj954AyfqvtNMO3dpIbAvRg75o7WRhQPQIRvNyvR+uc8pK
+	 KBDbl1uW1t0wdQEmd1zISD7kkMxyr9AehznK/WnrnqtgDSavzJIrkgeZeHWo6heHVReF9
+	 Kz1ijNT9GDPgFbJ7Qv5xibZFeyBx2We23rqxeAMOz1cBg36nLIUGscpus0QnAXteGSK4/
+	 LqdHHSl4MT7phrsr+a68YcWmcozyTPwYFd2Ec10jgyCiv3WgzS/F0qy1aLVKIuYp3zufa
+	 nSKUkjwfXBIHQtHKbXL+pr3hBi86w6XYNAmufafIW6xdE5hTW7eLZj6vaU12zuTbPXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4cSntUj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rHI9UFsr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A33FD606A31A;
-	Thu, 10 Dec 2026 14:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7EB0606A325;
+	Thu, 10 Dec 2026 14:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4cSntUj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037501F00936;
-	Thu, 10 Dec 2026 14:11:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rHI9UFsr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C04DC1F0092B;
+	Thu, 10 Dec 2026 14:11:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911897;
-	bh=AxRna794JEkay7YBN8CRRMPGEDpJOxsExDDaGNxk65M=;
+	s=korg; t=1796911900;
+	bh=po7563awzd8JXHAM3Iiy5XNc9B6u5GacIvRzB3AwIJA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b4cSntUjzvJdEf+Hefd8NPsIWlaX6grSgP6y/+RBGi8qSckWx2KUYwN9hUW++A/Vq
-	 zP51Y9VFTpxKytqnzBhnqD4EM4nKd9ose/EGxRPSySg52eoMfZu0Nq8J7LWW+c4IeX
-	 ANekCfkY44EIAbN5mWEqB83dPzbvAgkqgVHLl0yg=
+	b=rHI9UFsrr58tlP0SkHPcB/mgdMN4hWzPiCF95UAW+xK2tpkbDGmF0BclZkMuNSFPW
+	 XASIG31vXVOWrNrDadXgqDwVMfq758K5bE8U55zOrKMA9EzoibZE9ZbMBfJ0g+54iQ
+	 lvn5SOy1xEFK1mI2UtCkHJ2/SqO8QdHmbHHx19UY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Dominik Maier <dmnk@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
-	Wentao Guan <guanwentao@uniontech.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 122/588] inet: reject unhashed sockets during timewait purge
-Date: Thu, 10 Dec 2026 14:33:14 +0100
-Message-ID: <20261210134035.199103868@linuxfoundation.org>
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 123/588] inet: release newly acquired port on inet_csk_listen_start() hash error
+Date: Thu, 10 Dec 2026 14:33:15 +0100
+Message-ID: <20261210134035.222593630@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,46 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Guan <guanwentao@uniontech.com>
+From: Dominik Maier <dmnk@google.com>
 
-commit 780a1d2de86a923b0dd6fb8e1fdf4ab3fcf7b0ea upstream.
+commit 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b upstream.
 
-A shared ehash can retain a stale pointer that is recycled as an
-unhashed SYN-cookie request from another dead namespace. The namespace
-recheck alone accepts that request, and
-inet_csk_reqsk_queue_drop_and_put() can then operate on an uninitialized
-timer.
+When inet_csk_listen_start() is called on a socket that has not been
+explicitly bound, sk->sk_prot->get_port() allocates an ephemeral port
+and links the socket into bhash and bhash2 without setting
+SOCK_BINDPORT_LOCK. If sk->sk_prot->hash() then fails (for example, when
+a prior failed connect() left icsk->unhashed_state set to TCP_SYN_SENT
+so inet_hash() returns -EINVAL), inet_csk_listen_start() resets sk_state
+to TCP_CLOSE and returns the error without releasing the newly acquired
+port.
 
-This is the inet_twsk_purge() counterpart of the validation added for
-established lookups. Recheck the nulls node after taking the reference.
-If it is unhashed, drop the reference and restart the purge instead of
-operating on the recycled request.
+Because inet->inet_num remains non-zero while SOCK_BINDPORT_LOCK is
+unset, a subsequent Fast Open connect on a dual-stack AF_INET6 socket
+can update sk_v6_rcv_saddr via tcp_v4_connect() without rehashing the
+bhash2 entry. Disconnecting with AF_UNSPEC then invokes
+__inet_put_port(), which locks the new address's bhash2 bucket while
+unlinking and freeing tb2 from the original bhash2 bucket without
+holding its spinlock.
 
-This was found by review
-commit 4e2b3ef19e0e ("inet: reject unhashed sockets during established lookups")
+Record whether icsk->icsk_bind_hash was already populated before
+get_port(). If sk->sk_prot->hash() fails on a newly bound socket, call
+inet_put_port(sk) and clear inet->inet_sport before transitioning back
+to TCP_CLOSE. Explicitly bound sockets retain their port.
 
-Fixes: 740ea3c4a0b2 ("tcp: Clean up kernel listener's reqsk in inet_twsk_purge()")
+Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
 Cc: stable@vger.kernel.org
+Signed-off-by: Dominik Maier <dmnk@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
-Link: https://patch.msgid.link/F92442AF3AAD7C83+20261125023123.4185642-2-guanwentao@uniontech.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261124180600.71138-1-dmnk@google.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/inet_timewait_sock.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/ipv4/inet_connection_sock.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/net/ipv4/inet_timewait_sock.c
-+++ b/net/ipv4/inet_timewait_sock.c
-@@ -344,7 +344,8 @@ restart:
- 			if (unlikely(!refcount_inc_not_zero_acquire(&sk->sk_refcnt)))
- 				continue;
+--- a/net/ipv4/inet_connection_sock.c
++++ b/net/ipv4/inet_connection_sock.c
+@@ -1378,6 +1378,7 @@ int inet_csk_listen_start(struct sock *s
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+ 	struct inet_sock *inet = inet_sk(sk);
++	bool bound;
+ 	int err;
  
--			if (check_net(sock_net(sk))) {
-+			if (unlikely(hlist_nulls_unhashed_lockless(&sk->sk_nulls_node) ||
-+				     check_net(sock_net(sk)))) {
- 				sock_gen_put(sk);
- 				goto restart;
- 			}
+ 	err = inet_ulp_can_listen(sk);
+@@ -1394,6 +1395,7 @@ int inet_csk_listen_start(struct sock *s
+ 	 * It is OK, because this socket enters to hash table only
+ 	 * after validation is complete.
+ 	 */
++	bound = !!icsk->icsk_bind_hash;
+ 	inet_sk_state_store(sk, TCP_LISTEN);
+ 	err = sk->sk_prot->get_port(sk, inet->inet_num);
+ 	if (!err) {
+@@ -1404,6 +1406,11 @@ int inet_csk_listen_start(struct sock *s
+ 
+ 		if (likely(!err))
+ 			return 0;
++
++		if (!bound) {
++			inet_put_port(sk);
++			inet->inet_sport = 0;
++		}
+ 	}
+ 
+ 	inet_sk_set_state(sk, TCP_CLOSE);
 
 
