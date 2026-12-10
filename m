@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914909;
-	b=YLzmSFjBwjk2Fxv0wijIsO3svT3BM6Mpdh+a4FAI3vJtKlF88orp42jTD/C9Jh0IIbTq
-	 wZxUL19OuLiCKd0MYEQwgZqM3iNgLE7tDB0bLaQziB57b1+xO1wfBQmFGQ30DVilSwkpA
-	 uWGbgXFxh7Cp54rqQ2hFt9+e9MaJ6x87hOIGs4PM6UTIO3LN6v3KQdX4GESJ15s9WEQbX
-	 THAu5dHINknrojDYeax1TEAKjC8m83mazLSuc/1m+EJGLasG2Emh3J5ihN90SIARE7Jbu
-	 rTPrk8hl4s0L20FP1b6GXEpTlSa/ZnywlRuT8Xy64bsuj/m6O/Dlg+/RBgrDaRmiT1A==
+	t=1796914912;
+	b=QHPJtzxgzmzovauJaEHysOgAUcfaCVVT7wZeCL9vhp3B1/Sz4Uvh2l8kzsn/rfysxJ1+
+	 CdOmVAk3UhPbCeCWwbNdf0DXCnE0jUeekPbnxpJpkX7V0POvZuuf/EVMa6XJWG/1EfUTE
+	 OCp+YVCAo7yJV+4fdIOuG/3cWU9ACLkJKdPkNs7W/+Y8i7uWeccFY8ahM0WOWZDlXPKLD
+	 DoVA/N8oxmQ0m9FuBLaoAh7M2UPEhcLFPZyB7Nowi5oOS17UXNVFn1qfLNRYYFSDlhn4V
+	 7MN4E+AlnPmaL+NJldPRT7dk01VpE2MytB5wti1R2KaBE2ucAUSjgfhyAI1YbzXaejw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914912;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CGkRngywxQcDSqf868Xlo+fn1jPNpfO91OqMGaGcod0=;
-	b=LlxzuYPk+V6ogAnFHRSP5Lu6DYPefbmBd3bH7vPgPCixMZ2XjWm+V6D/beXDiqc+NPPa
-	 5CgojI/Iocsmoz47WTSnV0nR/K3XakqtsasEOq7xAX4+LEpqRzcH5JdCCJ1U6ThEzt+tA
-	 xM/H4Y94Z30NP6GIzmqZSjraOuA+GFtHkLjtn4vTly2NKpxJjpHvmcLMDhAXrTV6a850M
-	 9o8I2g69VUHXr3ZZUAE02D5GIjMGf7KzWO+U6DvSy2sbhDv8fFsZJVMR4+NrcIiO5mSBx
-	 4+h3ATBFjgVpYnxwjLmjk4lWUdvqCECxS96l8BVAw7lcRsEEZ3wLHJaFKtG/FQ+7ZNA==
+	bh=LtOgYrNXEb3DYqpv3PUSIct96aywwalHT6L/Qq1NvaE=;
+	b=QC3DM6WsPvs+LZ6CPUCShLpnagPPfNCBUU42b66hAcuW/CVMmpkXji9lJq6PGXXc/ATS
+	 vLsquJ5H+sTIBTBHZD3F4CvO0LbCT2OLodBaxMcs9R/h/+zWMZ4dAD6DSBok3HRSgNehB
+	 pyJlLGPDaTLb/H95sDTgjLebefE3JPtCLo2bDBSqdePIDHIQwjZ6a0pY507Xu9Jv7Uuuu
+	 IXTczavY42l6xag+tfOOPjy8+6GcL0wPTuAu8SWEirfyDw7r8q4O4zD/W4mYY/eA2qhDB
+	 frfZNcL8vPN31xmdcDLtdbI9/oaM5t3scHfAaibS2BXLNED/8ZZXs64vUVc8iSGt42A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HlPMnps2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e+lv4Y7g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD50D60A260D;
-	Thu, 10 Dec 2026 15:01:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334B260A3804;
+	Thu, 10 Dec 2026 15:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HlPMnps2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4A41F00A04;
-	Thu, 10 Dec 2026 15:01:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e+lv4Y7g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89B771F0092B;
+	Thu, 10 Dec 2026 15:01:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914909;
-	bh=CGkRngywxQcDSqf868Xlo+fn1jPNpfO91OqMGaGcod0=;
+	s=korg; t=1796914912;
+	bh=LtOgYrNXEb3DYqpv3PUSIct96aywwalHT6L/Qq1NvaE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HlPMnps2P+bJfynMFETTw4Iwfa5G7Gd4lCXnlwsk0HPu0WUN2kqslNkUkXdEi6vKo
-	 /6d1ZjEwBor82AIMCWnet5cu5BpDonvSIB/GjuQhCzNrCnDpOSsdNnqZbaMRewS/V6
-	 L6RJABXlPLj1KcVmByWm0oR8vv3pq+gMdec3qOD8=
+	b=e+lv4Y7g7UPn8YQTb0mfLfqvP7M3O3X492eox9dBJ527tQbxOMVuxzCV3IWeuEORw
+	 m5Dj4Y58U8wmvVdZZ3DHxEhKpSF2OlTyFh517HtR06mQv0BO/4qqF3cjfllQd98v6d
+	 VDWOaLAcrplzQabpxwtJi2FKkjDljGvlKJGTjiJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tao Cui <cuitao@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 396/592] sched_ext: Reject DSQ iterator kfuncs in tracing programs
-Date: Thu, 10 Dec 2026 14:37:47 +0100
-Message-ID: <20261210134042.346650658@linuxfoundation.org>
+Subject: [PATCH 6.12 387/592] NFSv4: remember that the server may send CB_NOTIFY_LOCK
+Date: Thu, 10 Dec 2026 14:37:38 +0100
+Message-ID: <20261210134042.137708257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,88 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tao Cui <cuitao@kylinos.cn>
+From: Olga Kornievskaia <okorniev@redhat.com>
 
-[ Upstream commit 700a332c3fe33014bbd5ae852d71ba679fc29e0a ]
+[ Upstream commit 4fdc29eb6730207b4a6f63f81575c7aa5c2a4ff1 ]
 
-bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy() take the target
-user DSQ's raw spinlock, but they are in scx_kfunc_ids_any, which is
-also registered for BPF_PROG_TYPE_TRACING.
+Two processes contending for a POSIX lock on one file see occasional
+acquisitions of almost exactly 1, 3 or 7 seconds when the client holds a
+delegation, although the holder releases within microseconds.
 
-For an active root scheduler without ops.sub_attach, the compatibility
-path in scx_prog_sched() lets an unassociated tracing program resolve to
-that scheduler. The tracing program can then call the iterator kfuncs
-while the target DSQ lock is already held.
+nfs4_retry_setlk() only parks a waiter on clp->cl_lock_waitq when
+NFS_STATE_MAY_NOTIFY_LOCK is set. Otherwise it uses
+nfs4_retry_setlk_simple(), which has no waitqueue at all and sleeps on a
+bare timeout starting at NFS4_LOCK_MINTIMEOUT and doubling, so a waiter
+that loses one poll waits a second, then two, then four.
 
-For example, a scheduler which mixes FIFO and priority-queue insertions
-into a user DSQ triggers scx_error() from scx_dispatch_enqueue() while
-holding that DSQ's lock. scx_claim_exit() emits sched_ext_exit before
-the lock is released:
+NFS_STATE_MAY_NOTIFY_LOCK is set in _nfs4_open_and_get_state() from the
+OPEN reply rflags. It describes the server, but is recorded per
+nfs4_state and can only be learned from a reply. Once a delegation is
+held, further opens are satisfied from it with no OPEN on the wire, so
+o_res.rflags is zero and the new state starts out believing no callback
+can arrive, even though the open that obtained the delegation was told
+otherwise.
 
-  scx_dispatch_enqueue()
-    raw_spin_lock(&dsq->lock)
-    scx_error()
-      scx_claim_exit()
-        trace_sched_ext_exit()
-          tracing BPF program
-            bpf_iter_scx_dsq_new(dsq_id)
-            bpf_for_each(scx_dsq, p, dsq_id, 0)
-              bpf_iter_scx_dsq_next(it)
-                raw_spin_lock_irqsave(&dsq->lock)
+Record the capability on the nfs_client the first time an OPEN reply
+carries it, and apply it to every state built for that client.
+nfs_client is the right scope: the flag describes one server,
+CB_NOTIFY_LOCK arrives on that client's backchannel, and cl_lock_waitq
+is per nfs_client.
 
-The tracing program recursively acquires the same raw spinlock and locks
-up the CPU. Because the tracepoint runs before scx_finish_exit(),
-disable_irq_work is not queued and the scheduler cannot enter its normal
-disable path.
+This also covers a case the per-state flag misses. After the delegation
+is recalled the state has neither NFS_DELEGATED_STATE nor
+NFS_STATE_MAY_NOTIFY_LOCK, so locks go to the server and the server does
+send CB_NOTIFY_LOCK, but the client is in the backoff loop and ignores
+it.
 
-Reject the two iterator kfuncs from tracing programs at verification
-time. The kfuncs remain available to SCX struct_ops and syscall
-programs. bpf_iter_scx_dsq_destroy() has no independent live
-reproduction: its cursor only links into the DSQ after at least one
-successful next(), which deadlocks in the same window first. It is
-included for symmetry.
-
-This extends the coverage of commit b07a7450f6ef ("sched_ext: Reject
-rq-lock-taking kfuncs in tracing programs") and commit 4c2e0751d5e6
-("sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs").
-
-Fixes: 650ba21b131e ("sched_ext: Implement DSQ iterator")
-Signed-off-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Used scx_kfunc_ids_unlocked instead of scx_kfunc_ids_no_tracing for the two iterator registrations. ]
+Fixes: a8ce377a5db8 ("nfs: track whether server sets MAY_NOTIFY_LOCK flag")
+Assisted-by: Claude Opus 5
+Signed-off-by: Olga Kornievskaia <okorniev@redhat.com>
+Signed-off-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+[ sashal: Placed cl_may_notify_lock immediately after the CONFIG_NFS_V4_1 guard, inside the CONFIG_NFS_V4 guard. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/ext.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ fs/nfs/nfs4proc.c         | 2 ++
+ include/linux/nfs_fs_sb.h | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 53862dca26e00..16b006111b296 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -6803,8 +6803,13 @@ __bpf_kfunc_end_defs();
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index adc2af3328571..e45f330a803ac 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -3156,6 +3156,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+ 	if (server->caps & NFS_CAP_POSIX_LOCK)
+ 		set_bit(NFS_STATE_POSIX_LOCKS, &state->flags);
+ 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_MAY_NOTIFY_LOCK)
++		server->nfs_client->cl_may_notify_lock = true;
++	if (server->nfs_client->cl_may_notify_lock)
+ 		set_bit(NFS_STATE_MAY_NOTIFY_LOCK, &state->flags);
+ 	if (opendata->o_res.rflags & NFS4_OPEN_RESULT_PRESERVE_UNLINKED)
+ 		set_bit(NFS_INO_PRESERVE_UNLINKED, &NFS_I(state->inode)->flags);
+diff --git a/include/linux/nfs_fs_sb.h b/include/linux/nfs_fs_sb.h
+index 9b06695c79665..05b51c72422a4 100644
+--- a/include/linux/nfs_fs_sb.h
++++ b/include/linux/nfs_fs_sb.h
+@@ -118,6 +118,7 @@ struct nfs_client {
+ #if IS_ENABLED(CONFIG_NFS_V4_1)
+ 	wait_queue_head_t	cl_lock_waitq;
+ #endif /* CONFIG_NFS_V4_1 */
++	bool			cl_may_notify_lock;
+ #endif /* CONFIG_NFS_V4 */
  
- BTF_KFUNCS_START(scx_kfunc_ids_unlocked)
- BTF_ID_FLAGS(func, scx_bpf_create_dsq, KF_SLEEPABLE)
--/* A tracing program could already hold the target user DSQ's lock. */
-+/*
-+ * A tracing program could already hold the target user DSQ's lock.
-+ * Iterator destruction takes the lock only after next() links the cursor.
-+ */
- BTF_ID_FLAGS(func, scx_bpf_destroy_dsq)
-+BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
-+BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, scx_bpf_dispatch_from_dsq_set_slice, KF_RCU)
- BTF_ID_FLAGS(func, scx_bpf_dispatch_from_dsq_set_vtime, KF_RCU)
- BTF_ID_FLAGS(func, scx_bpf_dispatch_from_dsq, KF_RCU)
-@@ -7509,8 +7514,6 @@ BTF_KFUNCS_START(scx_kfunc_ids_any)
- BTF_ID_FLAGS(func, scx_bpf_kick_cpu)
- BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued)
- BTF_ID_FLAGS(func, bpf_iter_scx_dsq_new, KF_ITER_NEW | KF_RCU_PROTECTED)
--BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
--BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, scx_bpf_exit_bstr, KF_TRUSTED_ARGS)
- BTF_ID_FLAGS(func, scx_bpf_error_bstr, KF_TRUSTED_ARGS)
- BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_TRUSTED_ARGS)
+ 	/* Our own IP address, as a null-terminated string.
 -- 
 2.53.0
 
