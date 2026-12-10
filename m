@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911863;
-	b=4vE9zEgNrE7v8IBn6I9AIsomJ6HD4RrD4W0c9RNjFSvzeahxWrbjZdQN+7sPXcNWZHlQ
-	 H49iOS1yTIPVyUzYMVR2tlWQfLvpxzpyxZp8b0D8tgeZ63vdrwHMQ494a2UlOG2WivPfR
-	 Z6NA6Nq+xRyvrxSWG3iXtI/lFc1UOh94upURkGacVt9X+8hYMoca7HU20hgrmhGY4ZBLC
-	 QEp9MCfzxbmDacWwaAF/INOsSk1tODJQqFLvr5KQqYf03sDHOjJUys2v1WFkOE0xtOHvy
-	 oPu96kMNTyeEStqbhQiK0GwZeqoGHSACZJA0oO8wxsQvEuIWwTKrKHnTIiLeEdb8/qw==
+	t=1796911866;
+	b=0F6nWiH3uNx1jADZu2U1v2UidCHnHfTZTSjrT50zJPGrmb2/R0OdjBc4pvp/oZTIAXYd
+	 fDmFiGZVT6O64LNa9YMoP8XOTcbCjtOrHUUOrEnrs4Xkn2Qi9km8exkn0kuWU+3LbvVYL
+	 4UDZIFJZDBtdtlhen/krrx97vRVh3sVxy+snpoHGuV5WblYFjL2dSQnW0V1SFG73RlHCU
+	 4cwaAPknYxVzTHQ4Cm0anu6gExSNrwdEuf9daXm2Q5LmmJl6uiz1S3xKVHUcPj8Bg/M1Y
+	 Wz0hJHJhgtg0phJSxfoudrQ4a2kRx7QYiZB7hM1G4+hlj0bLquOlQli9vlOPs1i0X0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/T5yHyFyo2OxJ20TJ2sJqNPd21yO4gjxfZyk2tHkB3Y=;
-	b=B7xW2mFViY/Krlf6zue4qblIFOTZB77RLHlmZu3lvS4X8pdW+dwDPfIboxECrXIYunrN
-	 tx1cgi7KwAraVjEZprTuay+II+TlXzipW3YUUWND+yZHJ9syfmSAXJ0eCxDlPHepwpFqp
-	 TkoSfey38kvqXCKVq+xqSvsOuTeyK2Hera8O6aV9d/OW4a4J7Vr5SvIGVBEdNGQ03l4ii
-	 nxQF/BPBaQGm3RZCq6yI5X3HNrcXn7XzQBp52dmRhcZrw4eE2tOVXT+yTyVDni5tSpjFq
-	 AG/367xL/X4t2KSj1U0M6EKapZxN5Vj/cdY4IlIpMr4K1abQ1DSG60ceLWzx8T3tI8A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TAbY5VlIbbRa3npeunphsYsuHf4prDDpVBnMOJy6/kE=;
+	b=mx9BFWvHYUnga8xAqosamUyWKYGlHhP4Pt5pEZMkUWNFvKvmaeWN5qIYTHJqudzlm7SO
+	 GjytI87HFmNKnouHmUS2/efaVX0Gk91bLwcq0BpB7bSAVXSbM+LFY1LoVUe/yaPWp1fy7
+	 JzW1n2B0AIhEBzjVs4u48ui0S/H76ZyAWtZql04U7uuRiqu2TiU98DsZq1zW6IsEIXpyP
+	 +5eXcKGyuV1PIlziDEvXUWGOikS6OK2zU10/p3/CL2gdJCVDTVLmKRT07iu0STlzZ7LAG
+	 +n5FNqUz4m3uNuOmiFtyCW3O+e7zsomlfBcE83p8va+u+56dANNmxOAik/G7kqchipQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hYtoSmdP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oIuVnFXR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA2E9606A31D;
-	Thu, 10 Dec 2026 14:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F23E606A31D;
+	Thu, 10 Dec 2026 14:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hYtoSmdP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C3D21F0092B;
-	Thu, 10 Dec 2026 14:11:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oIuVnFXR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3C2B1F0092B;
+	Thu, 10 Dec 2026 14:11:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911863;
-	bh=/T5yHyFyo2OxJ20TJ2sJqNPd21yO4gjxfZyk2tHkB3Y=;
+	s=korg; t=1796911866;
+	bh=TAbY5VlIbbRa3npeunphsYsuHf4prDDpVBnMOJy6/kE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hYtoSmdPL1EZJ8AGlgesw3J9llqTt0H61WURrwpbJtG+v/au2cNScBCuRdIaN2h2t
-	 aSWL+t4IOchLHm8xTIstxPDOzrBw7mNGBOrBEm6XCEwCu/YMpZTf/6qAqNAIlGvnj5
-	 oWf/tR49FbZe8Pe+SPUVBARbuxU9Hjpom0OKhAZM=
+	b=oIuVnFXRY4ylxxjHR4VPecIJN5+jOzX7/w6FjhzJTtsT2W+o7ODk1tUrhndRp98vr
+	 85CkYjUAn0UiqjOaZurvd4awDp1n0Eed1gcSCAD/PUNFwS7AZe+Rqkcf2gsSt6pqlo
+	 R9KiJQnwJjJwWkCKLsk6g9zy8Hzse50J3rg068hY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.18 111/588] mm: flush stale TLB entries before installing a CoWed folio
-Date: Thu, 10 Dec 2026 14:33:03 +0100
-Message-ID: <20261210134034.920737176@linuxfoundation.org>
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 112/588] net: skbuff: limit folio refcount when splicing from sockets
+Date: Thu, 10 Dec 2026 14:33:04 +0100
+Message-ID: <20261210134034.944579410@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -64,7 +61,6 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
@@ -73,91 +69,161 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit a643a82e27eeb681cff6f8c1270eb565579d6157 upstream.
+commit ee511454c59ba3d8a5a8e4118dcc659204db81ba upstream.
 
-Zapping PTEs in zap_pte_range() defers the TLB flush until after dropping
-the PTL for clean page-cache folios.
+Various networking features support splicing data from sockets into
+pipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an
+additional page reference for each fragment, while the skb keeps its own
+reference until it was fully consumed. This allows for exceeding folio
+refcount limits.
 
-A concurrent write fault in a MAP_PRIVATE mapping can then CoW the
-page-cache folio and install a new anon folio without a prior TLB
-flush:
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-	CPU0				CPU1
-	LOAD(ADDR)
-	 -> #PF
-	    installs R/O PTE -> A
-					fuse_open()
-					 -> invalidate_inode_pages2()
-					    -> zap_pte_range()
-					       clears R/O PTE
-					       // delayed flush
-	// Other CPUs (incl CPU0) still cache ADDR -> A
-	STORE(ADDR)
-	 -> #PF
-	    do_cow_fault()
-	    copies A to B, installs R/W PTE -> B
-	    // no TLB flush: PTE was none
+Let's use try_get_page() in spd_fill_page() and stop splicing with
+-EFAULT if that fails. To propagate the error, add an "err" output
+parameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().
 
-CPUs with stale TLB entries will still read from the old folio while writes
-go to the new folio, until the TLB is flushed.
+If we could not splice anything, return the error from skb_splice_bits():
+returning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,
+although data is still queued. The callers already handle errors.
 
-We really must process pending TLB flushes if we are not faulting the
-same folio back in.
+Use -EFAULT, consistent with splice_folio_into_pipe().
 
-Fix it by flushing the TLB before installing an anon (CoW'ed) folio in
-set_pte_range() if a TLB flush is pending. Zapping itself stays as fast
-as before.
-
-Other faults are not affected: unmap_mapping_*() users only remove
-folios from the page-cache after their own TLB flush, so until then, a
-refault maps the same folio again. The exception is a concurrent
-invalidation that removes the already-unmapped folio from the
-page-cache before the zapper flushed the TLB; that is an unlikely corner
-case that we'll not handle for now.
-
-Note that we don't care about MADV_DONTNEED followed by a new read
-fault, as MADV_DONTNEED only guarantees its semantics once the operation
-completed. CoW faults will flush the TLB either way.
-
-For example, imagine that MADV_DONTNEED zaps a page-cache folio and
-doesn't flush the TLB (but still holds a reference). If the page-cache
-replaces the folio, a new read fault might map the new folio without
-flushing the TLB. That's okay, as MADV_DONTNEED did not complete yet.
-Same applies to MADV_DONTNEED of CoW'ed folios when re-faulting the
-page-cache folio.
-
-Memory reclaim, which removes folios from the page-cache before performing
-its own batched TLB flush, will be handled separately.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Debugged-by: Cenk Yılmaz <cenk@deepfinresearch.com>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Tested-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261118-file_folio_flush-v1-1-e9e739ed14e0@kernel.org
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-4-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/memory.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ net/core/skbuff.c |   38 +++++++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5515,6 +5515,12 @@ void set_pte_range(struct vm_fault *vmf,
- 	/* copy-on-write page */
- 	if (write && !(vma->vm_flags & VM_SHARED)) {
- 		VM_BUG_ON_FOLIO(nr != 1, folio);
-+		/*
-+		 * Concurrent zapping might have dropped the PTL but not flushed
-+		 * the TLB yet. Flush before installing a new folio.
-+		 */
-+		if (mm_tlb_flush_pending(vma->vm_mm))
-+			flush_tlb_page(vma, addr);
- 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
- 		folio_add_lru_vma(folio, vma);
- 	} else {
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -3100,11 +3100,12 @@ static bool spd_can_coalesce(const struc
+ }
+ 
+ /*
+- * Fill page/offset/length into spd, if it can hold more pages.
++ * Fill page/offset/length into spd, if it can hold more pages and we can
++ * take a page reference.
+  */
+ static bool spd_fill_page(struct splice_pipe_desc *spd, struct page *page,
+ 			  unsigned int *len, unsigned int offset, bool linear,
+-			  struct sock *sk)
++			  struct sock *sk, int *err)
+ {
+ 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
+ 		return true;
+@@ -3118,7 +3119,10 @@ static bool spd_fill_page(struct splice_
+ 		spd->partial[spd->nr_pages - 1].len += *len;
+ 		return false;
+ 	}
+-	get_page(page);
++	if (!try_get_page(page)) {
++		*err = -EFAULT;
++		return true;
++	}
+ 	spd->pages[spd->nr_pages] = page;
+ 	spd->partial[spd->nr_pages].len = *len;
+ 	spd->partial[spd->nr_pages].offset = offset;
+@@ -3131,7 +3135,7 @@ static bool __splice_segment(struct page
+ 			     unsigned int plen, unsigned int *off,
+ 			     unsigned int *len,
+ 			     struct splice_pipe_desc *spd, bool linear,
+-			     struct sock *sk)
++			     struct sock *sk, int *err)
+ {
+ 	if (!*len)
+ 		return true;
+@@ -3150,7 +3154,7 @@ static bool __splice_segment(struct page
+ 	do {
+ 		unsigned int flen = min(*len, plen);
+ 
+-		if (spd_fill_page(spd, page, &flen, poff, linear, sk))
++		if (spd_fill_page(spd, page, &flen, poff, linear, sk, err))
+ 			return true;
+ 		poff += flen;
+ 		plen -= flen;
+@@ -3164,11 +3168,12 @@ static bool __splice_segment(struct page
+ 
+ /*
+  * Map linear and fragment data from the skb to spd. It reports true if the
+- * pipe is full or if we already spliced the requested length.
++ * pipe is full, if we already spliced the requested length, or on error.
+  */
+ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			      unsigned int *offset, unsigned int *len,
+-			      struct splice_pipe_desc *spd, struct sock *sk)
++			      struct splice_pipe_desc *spd, struct sock *sk,
++			      int *err)
+ {
+ 	struct sk_buff *iter;
+ 	int seg;
+@@ -3183,7 +3188,7 @@ static bool __skb_splice_bits(struct sk_
+ 			     skb_headlen(skb),
+ 			     offset, len, spd,
+ 			     skb_head_is_locked(skb),
+-			     sk))
++			     sk, err))
+ 		return true;
+ 
+ 	/*
+@@ -3200,7 +3205,7 @@ static bool __skb_splice_bits(struct sk_
+ 
+ 		if (__splice_segment(skb_frag_page(f),
+ 				     skb_frag_off(f), skb_frag_size(f),
+-				     offset, len, spd, false, sk))
++				     offset, len, spd, false, sk, err))
+ 			return true;
+ 	}
+ 
+@@ -3210,10 +3215,10 @@ static bool __skb_splice_bits(struct sk_
+ 			continue;
+ 		}
+ 		/* __skb_splice_bits() only fails if the output has no room
+-		 * left, so no point in going over the frag_list for the error
+-		 * case.
++		 * left or on error, so no point in going over the frag_list
++		 * for the error case.
+ 		 */
+-		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk))
++		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk, err))
+ 			return true;
+ 	}
+ 
+@@ -3222,7 +3227,8 @@ static bool __skb_splice_bits(struct sk_
+ 
+ /*
+  * Map data from the skb to a pipe. Should handle both the linear part,
+- * the fragments, and the frag list.
++ * the fragments, and the frag list. Returns the number of bytes spliced,
++ * or an error if splicing failed.
+  */
+ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
+ 		    struct pipe_inode_info *pipe, unsigned int tlen,
+@@ -3237,12 +3243,14 @@ int skb_splice_bits(struct sk_buff *skb,
+ 		.ops = &nosteal_pipe_buf_ops,
+ 		.spd_release = sock_spd_release,
+ 	};
+-	int ret = 0;
++	int ret = 0, err = 0;
+ 
+-	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk);
++	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk, &err);
+ 
+ 	if (spd.nr_pages)
+ 		ret = splice_to_pipe(pipe, &spd);
++	else if (err)
++		ret = err;
+ 
+ 	return ret;
+ }
 
 
