@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910578;
-	b=y+vjtI/u9ihj8lC0CZzErXPHQnZtaxrOIX37HD9wLSx318UnUyXUQFihbCtTcGLA7W46
-	 jrL0A9MfN2fHMqGfTRz0OGG1zDF/F6CK3/hqUm4HnoX6mY65dyJwTC9TfM3g6mf0iaFqW
-	 reLfOkpnFPHdaT5O7b14gKY1zvCizJa/Nv9wF1pSpFhgW1BdWtoSQv8ty95WzCEsoE7AJ
-	 apXeUDZGB9i3k6HCo934JEhjsCoVxeLnTJdkQ8pL8IoRBVFqOWEmmLYqpit6TtNC9aQOx
-	 TXhPIsx5POrXX5/wkRtuPEZEI5kvMlVQ47k8ee9QrpG6j3s3jqJKgnjPmwUQCmDATNg==
+	t=1796910580;
+	b=e7ht3m4ZJ0azwk2d9Rls9unRv/ZP2ep9n3T8lVc8H/3q/LPQHZqNDW9YjrOKhEDUwPw9
+	 02xxjsBwYj8Gn+rybd/kTH+ZLdQuWDA+f+uF5p3gz5GWA+rHeE/sRTTvwefIpqY02KhtL
+	 6jlqoQ25Vmet9UBBjCUNmB0O91Z8cM6Iov/XoN7/dqx0dMt9EDoetPKW/FY7o81HeH5oP
+	 a22wjiailUzAXpGIRkHdYKAAVuWkxr9dndsDunCorTzhKzmiWLedXAidbDqKTWivTR9m/
+	 hucsKfqtfvNLCDNu751ZDgXfXkzm3eqTVfLaukMK9OqpHfKc6pYrqD5paMhznWtUplA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910578;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910580;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0EYjOf3crL7jFo6e/txQ2vdvg+t6r/tNO+t8FnP4aX8=;
-	b=Txv6JGqu4At1Xn9bJjzxCcrEofayLpqAIJXAYV3wp11qT8toH3GC2MJpSS5zguYkhIsh
-	 3tC2HJ/xL8eYYA+eVaFVXoDxz9anjPSxNu1qnKf3ODsUBQ920zk1WY/90GLUyMkmPsacN
-	 zbkebg+8lNK0AuuRGuG/6pn8tu5L7Cx5uktuvOkBVm2qLv2iR8O/IGVhUTwp+RsvaAY4N
-	 GY2qDi7yaZi408NRiNClnjf8i4SKeYqEyxam4ech/XfuWBDnVrreF+I7lp4PzkSlOq0nR
-	 p3GVhekO/zU9uxAfuez2n5l1kaC07hGM4Ool1Ghru5H8sR0TF/eeO4Ip4yrfmT/7ZsQ==
+	bh=EB8g8R0rvzzoHKQDeIZzGIfPZfqJxrmmRMrPEptJomA=;
+	b=kp9g/Mq6s/4dd5GwP4U+rR7pSBIQhE4lRu7UkScmQK1r2TwSXqegYIYtY6RFLqmdjEHN
+	 2drm2S+E6vbFwy+szIERpxn3M2/pNmn/IAbjCMufO23gZ5i8k1A6duIZsNN9/cLY73l8E
+	 6yox4sOZGEfNP4rL8f5YxB8l3zR8UaNEBj1+I+O7PqLrmUmlHUz3c24FzhGW8pGg94abt
+	 XR4xc1Mmqk4x/tDVZw0aQ2OSDNtOgF0QrMs8qYUKSTEwtVkAoy6+ULkQ7DcRFbpeJ3UIe
+	 FN3OtUKTYTNSIcOY7x+12Vu+Di/3Xo44apKzqO/S8wpT8czBRZmVwSpfudpjfoahWLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FstCOLCn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CR83YyV+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 228A5606A31A;
-	Thu, 10 Dec 2026 13:49:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B702D606A31D;
+	Thu, 10 Dec 2026 13:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FstCOLCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CAD71F0092B;
-	Thu, 10 Dec 2026 13:49:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CR83YyV+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CFE11F00936;
+	Thu, 10 Dec 2026 13:49:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910577;
-	bh=0EYjOf3crL7jFo6e/txQ2vdvg+t6r/tNO+t8FnP4aX8=;
+	s=korg; t=1796910580;
+	bh=EB8g8R0rvzzoHKQDeIZzGIfPZfqJxrmmRMrPEptJomA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FstCOLCn0Utub1wnktfYfxUdMgK6nPiXPNl/2bfGDrRA5p4NY+RDvqqKEXq1sp/2a
-	 A6bxpLJAWn8d6IUi4rePQoK11bbMyTVRkBxo9pn9yapklHEqvXBEau45Ua7yO0S67z
-	 QPUvGu+Tr9FVvtkvDQP/dy5dDadoyr2UsdkBUsWA=
+	b=CR83YyV+Pt1YF8j9Tj9S0bPTIBfTeM5zp9ErawJJcOLlvB9/oDUmbADFBDYouJxBw
+	 s0O48kkIZQ5BFbyWpab9O9qBcvy4p1Y8dZ2+Hv0bvTvKOCZF/vO7aXevmdPzkqqH0c
+	 NYyRfYXWXQTcsoljE3g1qZON4PKo4+9u17nnz100=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Chris Down <chris@chrisdown.name>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 114/509] mm/migrate_device: look up fault folio after a split
-Date: Thu, 10 Dec 2026 14:34:21 +0100
-Message-ID: <20261210134026.395702587@linuxfoundation.org>
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 156/509] media: videobuf2: finish prepared buffers in VIDIOC_REMOVE_BUFS
+Date: Thu, 10 Dec 2026 14:35:03 +0100
+Message-ID: <20261210134027.499256243@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,55 +68,149 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Karl Mehltretter <kmehltretter@gmail.com>
 
-commit 9804b9e0e796da9ca99d1a7d62ec40e97b132a50 upstream.
+[ Upstream commit b1466305390c6368148cf456278139ef4deebe89 ]
 
-migrate_vma_collect_pmd() looks up the folio of migrate->fault_page once,
-when it is entered, at which point the folio is locked.
+VIDIOC_PREPARE_BUF leaves a buffer DEQUEUED after calling buf_prepare()
+and the prepare() memory operation. VIDIOC_REMOVE_BUFS accepts that state
+but frees the buffer without calling the matching finish operations.
 
-The fault folio is assumed not to change after this, however if
-migrate_vma_split_folio() splits a PTE-mapped large folio which contains
-the fault page, the fault page ends up in a different folio.
+With VIDEO_ADV_DEBUG, vivid reports:
 
-Resolve the issue by looking up fault_folio again after each restart of the
-walk.
+  unbalanced counters for queue 000000009fa716f8, buffer 0:
+       buf_prepare: 1 buf_finish: 0
+       prepare: 1 finish: 0
 
-Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ ljs: pared down commit message ]
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Balbir Singh <balbirs@nvidia.com>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-7-50a2ed382b61@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Factor the per-buffer cancellation tail out of __vb2_queue_cancel() into
+__vb2_buf_cancel() and call it from vb2_core_remove_bufs() after the
+range check, so prepared buffers are finished and reinitialized before
+being freed.
+
+Fixes: a3293a85381e ("media: v4l2: Add REMOVE_BUFS ioctl")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/migrate_device.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../media/common/videobuf2/videobuf2-core.c   | 88 ++++++++++---------
+ 1 file changed, 47 insertions(+), 41 deletions(-)
 
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -233,11 +233,14 @@ static int migrate_vma_collect_pmd(pmd_t
- 	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long addr = start, unmapped = 0;
- 	spinlock_t *ptl;
--	struct folio *fault_folio = migrate->fault_page ?
--		page_folio(migrate->fault_page) : NULL;
-+	struct folio *fault_folio;
- 	pte_t *ptep;
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index b0a6084f17573..29e539ee002e9 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -1717,6 +1717,46 @@ int vb2_core_prepare_buf(struct vb2_queue *q, struct vb2_buffer *vb, void *pb)
+ }
+ EXPORT_SYMBOL_GPL(vb2_core_prepare_buf);
  
- again:
-+	/* The fault page is in another folio once its folio has been split */
-+	fault_folio = migrate->fault_page ?
-+		page_folio(migrate->fault_page) : NULL;
++static void __vb2_buf_cancel(struct vb2_buffer *vb)
++{
++	struct media_request *req = vb->req_obj.req;
 +
- 	/* [start, addr) is collected if we get here after splitting a folio */
- 	if (pmd_trans_huge(*pmdp) || !pmd_present(*pmdp)) {
- 		int ret = migrate_vma_collect_huge_pmd(pmdp, addr, end, walk, fault_folio);
++	/*
++	 * If a request is associated with this buffer, then
++	 * call buf_request_cancel() to give the driver to complete()
++	 * related request objects. Otherwise those objects would
++	 * never complete.
++	 */
++	if (req) {
++		enum media_request_state state;
++		unsigned long flags;
++
++		spin_lock_irqsave(&req->lock, flags);
++		state = req->state;
++		spin_unlock_irqrestore(&req->lock, flags);
++
++		if (state == MEDIA_REQUEST_STATE_QUEUED)
++			call_void_vb_qop(vb, buf_request_complete, vb);
++	}
++
++	__vb2_buf_mem_finish(vb);
++
++	if (vb->prepared) {
++		call_void_vb_qop(vb, buf_finish, vb);
++		vb->prepared = 0;
++	}
++	__vb2_dqbuf(vb);
++
++	if (vb->req_obj.req) {
++		media_request_object_unbind(&vb->req_obj);
++		media_request_object_put(&vb->req_obj);
++	}
++	if (vb->request)
++		media_request_put(vb->request);
++	vb->request = NULL;
++	vb->copied_timestamp = 0;
++}
++
+ int vb2_core_remove_bufs(struct vb2_queue *q, unsigned int start, unsigned int count)
+ {
+ 	unsigned int i, ret = 0;
+@@ -1746,6 +1786,10 @@ int vb2_core_remove_bufs(struct vb2_queue *q, unsigned int start, unsigned int c
+ 			goto unlock;
+ 		}
+ 	}
++
++	for (i = start; i < start + count; i++)
++		__vb2_buf_cancel(vb2_get_buffer(q, i));
++
+ 	__vb2_queue_free(q, start, count);
+ 	dprintk(q, 2, "%u buffers removed\n", count);
+ 
+@@ -2253,48 +2297,10 @@ static void __vb2_queue_cancel(struct vb2_queue *q)
+ 	 * be changed, so we can't move the buf_finish() to __vb2_dqbuf().
+ 	 */
+ 	for (i = 0; i < q->max_num_buffers; i++) {
+-		struct vb2_buffer *vb;
+-		struct media_request *req;
+-
+-		vb = vb2_get_buffer(q, i);
+-		if (!vb)
+-			continue;
+-
+-		req = vb->req_obj.req;
+-		/*
+-		 * If a request is associated with this buffer, then
+-		 * call buf_request_cancel() to give the driver to complete()
+-		 * related request objects. Otherwise those objects would
+-		 * never complete.
+-		 */
+-		if (req) {
+-			enum media_request_state state;
+-			unsigned long flags;
+-
+-			spin_lock_irqsave(&req->lock, flags);
+-			state = req->state;
+-			spin_unlock_irqrestore(&req->lock, flags);
+-
+-			if (state == MEDIA_REQUEST_STATE_QUEUED)
+-				call_void_vb_qop(vb, buf_request_complete, vb);
+-		}
+-
+-		__vb2_buf_mem_finish(vb);
+-
+-		if (vb->prepared) {
+-			call_void_vb_qop(vb, buf_finish, vb);
+-			vb->prepared = 0;
+-		}
+-		__vb2_dqbuf(vb);
++		struct vb2_buffer *vb = vb2_get_buffer(q, i);
+ 
+-		if (vb->req_obj.req) {
+-			media_request_object_unbind(&vb->req_obj);
+-			media_request_object_put(&vb->req_obj);
+-		}
+-		if (vb->request)
+-			media_request_put(vb->request);
+-		vb->request = NULL;
+-		vb->copied_timestamp = 0;
++		if (vb)
++			__vb2_buf_cancel(vb);
+ 	}
+ }
+ 
+-- 
+2.53.0
+
 
 
