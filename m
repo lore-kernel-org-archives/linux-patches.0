@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913752;
-	b=0bnauYnl+dMJjR7qtNV92D0gyBWkoVXkEjYX8fT2/gyRHhuhN1VELnPGosq6HuPNJG5f
-	 tHZ+PuHTmFTiIEAr25iD5Ac1PQAF9V/TtVgSreCQmcelMILhnUxYEBAgOzpzmGi6lUnnC
-	 yhJPK1+ykZIBogeQByt1JA5RftB5owG1fC3Cry+LHY2zbZ+6RQKMRumpeNYcE60KE4Hkj
-	 6iVcl9QWtadKEh6pK6/sJ+e6USegon+GKV0MgLOxmctf/hz/IFs9gtaLGYJoqLLHx3P49
-	 Bux27udA8FuubzFZlawC7qUJ98Qju7Hp+fJXlCGirUlQm9udqI5eNLdGXrmWVezFKzw==
+	t=1796913755;
+	b=od13vA+n4/OyNQEL55BOBOSFid1z9t/E9VyysSJV4bmfQBwmq518qjUhOLvuHtrDBkzc
+	 vSQPj28a3OJ6PqVAe5nUwtwwzlJiZSzKSw8lprKGC8BqyZaHtlRF7x2tXa3LbwoWvXLpa
+	 oDInGtq1vni4ZwDHVkDf9Xgw3DIjmhAHWTqPFbEqx42cNZ5t+pFJ6v2kty3syBIaj429Y
+	 xxm48tVld47cS1pIeO3LStOshnt3wcGnIIjOQb0uCzkyQShhaBNFK2jWOZfU6PipLc2l7
+	 AQyf0uC06x2V1Z5YBtvbxiGvLZE1838lC5jfsIqT5mOtQGX4QvpLV5f1e5VtBizqwEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913752;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913755;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ricVMPcToXZrFLOur9pesztc+t4NC2V6zvEfXkXbXhE=;
-	b=4Jqucm564wBmhk2PYmgZJenZUr2lG/r4hr+Yy2EEcBa7Rut/0csS3JU+tIYIzA5Jqkmg
-	 frdVdySQ8EyzXcJCoD9CNx+/A2O4p/VRSjc3RvMeysjh1EqMeEjI6+z5oXlT2v8pZcDg9
-	 oyNsMYdzWInKqU8cwWhsciElcbWLYMdhCKlEgV4jw6Q9WLF2nb2E1Ad0VEOiJCiSVk6iV
-	 aG9mvXaq1K+BcJ9rVrOmHgDntsG/XmkRaZkQXh3doi+NJN/IGhOp43Uj28B/1WqvpNK+1
-	 X6kt6z/UOQX9ArR7Qkpj2HQC10Cb4ac0BjYIVQaluutaw4f3jHZOfMNzlrrUKApxUeg==
+	bh=a7bi1QY2Ca8zVMfE2MQdEd1bBsHn/JJ6EaoAuOqk7CQ=;
+	b=3gyYx7oSROimy3DvhUVdKVo/G7gVmREBBRISH+JlPOBmd7JTtCe5yoyOpCn8hC0TeODl
+	 Izs63rzRUpjGTWx36rHRSyf93DRzz0+UoKvR2ibR9qMLmfbmVXuunrJOL7rc+81Vk1QPA
+	 nN/fShzSNcOL1fGCKgchuuF4vJVKWK1mSFzImvj+yoGcIsml+01zxHKliooeXylcqBfjF
+	 vwW52ELDLaRqaQ6iq5LWDZN+Cb3fOKUwlPIPOJXzk+0peJ6yt8W3xu+aC/S78YH/d7HtO
+	 Bfh62LkWSg0pYuTYCC8DbiT6uOq+4CUAdstya4ynd5btlcY8QQI+KAxzewa8kQNKPbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEMYWM+d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqMa1na1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 245F3606A31A;
-	Thu, 10 Dec 2026 14:42:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 434A4606A31A;
+	Thu, 10 Dec 2026 14:42:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BEMYWM+d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82FEA1F00936;
-	Thu, 10 Dec 2026 14:42:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LqMa1na1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 422C91F0092B;
+	Thu, 10 Dec 2026 14:42:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913752;
-	bh=ricVMPcToXZrFLOur9pesztc+t4NC2V6zvEfXkXbXhE=;
+	s=korg; t=1796913754;
+	bh=a7bi1QY2Ca8zVMfE2MQdEd1bBsHn/JJ6EaoAuOqk7CQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BEMYWM+dhHitQY8QV0wCV+PXSKcklNuozZcCZ5Hp4tt6sk5SjbBR9sVUY8V6elL9s
-	 qtzj1gWXeB+pl/+vIHIay8jMGSat5Zx3dNlLPG2h45uQNVUQjkacAx/RejeER3z9CN
-	 d7597lSJpheNHlmOC3NYceM3RG22tTLeeQRZZloo=
+	b=LqMa1na1BB7j2LUaRAYW5Vj9CpRB7dbyNjdA9O4a18wt25bdTe+TPPjDBSg5JnaA0
+	 3f9VTsEFZZcyGzkNItOHi2dzlbRczACfk99bYtO2D4tij79Vhb8mPAPjUR5x1iyptt
+	 T34sHc515W1ltm6f2pjhvQGhUGJ+6YbnegZhzvJ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kevin Liu <kevin.liu@openai.com>,
-	Stefan Teodorescu <fane@google.com>,
-	Ulfar Erlingsson <ulfar@google.com>,
+	Chris Mason <mason@kernel.org>,
 	Kyle Zeng <kylebot@openai.com>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 024/592] KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding
-Date: Thu, 10 Dec 2026 14:31:35 +0100
-Message-ID: <20261210134032.918675448@linuxfoundation.org>
+Subject: [PATCH 6.12 025/592] KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield
+Date: Thu, 10 Dec 2026 14:31:36 +0100
+Message-ID: <20261210134032.942989028@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -72,53 +71,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit dc3709f44c9617c9fa6d5d0e71dc5b82f47a57b7 ]
+[ Upstream commit 27e2443f180a769a6e58a8f3821cacd01325bfc4 ]
 
-Flush *all* TLB entries, not just the currently visible range of GFNs, when
-yielding and dropping mmu_lock the shadow MMU, as a pending flush may cover
-a bigger range than what is currently in scope, e.g. from a different
-memslot or from a different page-table level.  Flushing only the range of
-GFNs that are directly relevant to the current slot+level result in KVM
-failing to TLB flush entries for previously-zapped SPTEs when running on
-Hyper-V (the only time the range-based flushing is used).
+Immediately flush TLBs if a flush is pending after unmapping a GFN range,
+*before* returning to the caller, if the overall unmap operation may block,
+i.e. if a *future* call to kvm_unmap_gfn_range() may yield and drop
+mmu_lock.  Because kvm_unmap_gfn_range() starts with "flush = false", KVM
+incorrectly loses track of the pending flush if an overall unmap operation
+straddles multiple memslots.  KVM will still service the TLB flush before
+the *caller* completes, but KVM relies on its mappings being completely
+unreachable prior to dropping mmu_lock.
 
-Fixes: f285c633cb6d ("kvm: mmu: Used range based flushing in slot_handle_level_range")
+E.g. if a MMU notifier invalidation event runs after mmu_lock is dropped,
+but before TLBs are flushed, then the MMU notifier task can observe the
+missing PTE and return without issuing its own TLB flush, resulting in a
+use-after-free (if the to-be-invalidated page was freed or moved).
+
+Hack a fix into x86, but leave a TODO behind to undo the hack, or at least
+make it less awful.  By dumb luck, x86 is the only arch that conditionally
+yields *and* utilizes the common TLB flushing mechanism.
+
+Fixes: e1eed5847b09 ("KVM: x86/mmu: Allow yielding during MMU notifier unmap/zap, if possible")
 Cc: stable@vger.kernel.org
 Reported-by: Kevin Liu <kevin.liu@openai.com>
-Reported-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Ulfar Erlingsson <ulfar@google.com>
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-[sean: split to separate patch, write changelog, rewrite comment, add more reporters]
+Reported-by: Chris Mason <mason@kernel.org>
+Cc: Kyle Zeng <kylebot@openai.com>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119172647.64295-4-seanjc@google.com
+Link: https://patch.msgid.link/20261119172647.64295-5-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/x86/kvm/mmu/mmu.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index bf72fd6781753..e00e7e64dc2c5 100644
+index e00e7e64dc2c5..8580ff1eb9801 100644
 --- a/arch/x86/kvm/mmu/mmu.c
 +++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1501,8 +1501,12 @@ static __always_inline bool __walk_slot_rmaps(struct kvm *kvm,
+@@ -1572,6 +1572,21 @@ bool kvm_unmap_gfn_range(struct kvm *kvm, struct kvm_gfn_range *range)
+ 	    range->slot->id == APIC_ACCESS_PAGE_PRIVATE_MEMSLOT)
+ 		kvm_make_all_cpus_request(kvm, KVM_REQ_APIC_PAGE_RELOAD);
  
- 		if (need_resched() || rwlock_needbreak(&kvm->mmu_lock)) {
- 			if (flush && flush_on_yield) {
--				kvm_flush_remote_tlbs_range(kvm, start_gfn,
--							    iterator.gfn - start_gfn + 1);
-+				/*
-+				 * DO NOT do a range-based flush, as the caller
-+				 * may be zapping a range greater than what is
-+				 * visible here!
-+				 */
-+				kvm_flush_remote_tlbs(kvm);
- 				flush = false;
- 			}
- 			cond_resched_rwlock_write(&kvm->mmu_lock);
++	/*
++	 * Immediately flush TLBs if a *future* invocation of the current unmap
++	 * operation may block, in which case the pending flush will be dropped
++	 * due to starting with "flush = false" above.
++	 *
++	 * TODO: Plumb @flush around common KVM so that pending flushes can be
++	 *       processed if and only if KVM actually yields, and so that this
++	 *       code doesn't rely on may_block being constant for the entirety
++	 *       of an unmap operation.
++	 */
++	if (flush && range->may_block) {
++		kvm_flush_remote_tlbs(kvm);
++		return false;
++	}
++
+ 	return flush;
+ }
+ 
 -- 
 2.53.0
 
