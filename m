@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917628;
-	b=4k/JGk+e/MmhP4FzyoZ7u5WdDR+dX+aDhbV8fMb6sIcuBHzBbEP/wxtOk6tTcxt/d6y7
-	 4VA1s5VI67NifhqVP38cRdqE9N4t6fYNQwc/PPWVDcjQWXzvXDE+PRic1AUyHuGw3ouok
-	 jpP2/bbwbPr1bLMk4Fv/ckX6T2vyNlDbLrgUqzflMq4CeEyiIMYnrs957hkuERtPAgC9r
-	 mDlmW+e7K1ragtv7G4zBC1VXqxyhmQNs+X56+V8QvyoXTDMTlZkaPB4JY6o8kR+otXQ5i
-	 X08649s/g4dlWnAY/Ikvj6adIkTJ5vXfFXfcZl5T2FoRhrrMWDaICElz6khcKXtqNaQ==
+	t=1796917631;
+	b=FWywj7zAJi+eQaqoDngJnx10VjCYsW/f2c7lf/rcarLJdwghawwFZgIgqSpQObhEup1r
+	 tfM0NueTy4pviEpZzxTOGjo6BlHMdr3b3d1dWmah+znbUCZfXsGRUMVa5N2mfNczYWcBF
+	 EuwwhBuXmaEh09zlRH2xaEdCXVc5Po14D4TMDQFVs29R7dFGYzT6eP6vzBZZwAfF+aJk4
+	 jAKO4oEcufGa5xOrc9ftFx/UnTfQmnT+jEiLEVCpMQUZwF6+2O5ealQv3cuf6FAg+1GKN
+	 xqb5sjLBnuX6jt2uB2ZzuzedwX6d2IrrBI68vvaGfZLib7057n+tg+4tBU7I8BJnwAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917628;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917631;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8XTWmzdT8gjGxGVw871Y4T3BM9IK7FkBZP00k1VXrr8=;
-	b=l5Aev3oV5loBk46OSdfozk/Ofz2HWw6tHagDzTOo6Vt0m0aGt/PzkuI2rED5CLETnOeF
-	 xjx5hLnU8xdeZEgAsQnCN0ciYfBSsbmX0DN+NZGjexeNdAj2DdLZpbtRRA9LVQJAWRe0t
-	 Z8u4D/CA6Z4vQLiWy7mqfJypBzd1uEgt5MVRNEX7Fafp6wf0gz3U3vwlAQsy4xWI+pKf4
-	 3aG674gWEIOQjudg4VkFDPgthGDkHr6OUoid9z6Hh5JzFWiajz3zGEGBbd8WN7ss51nfK
-	 vnHn//srEmwt+yMyfR70PsaVtU9qJEZOe5QJ1mPhtChZdbGycL2r7NXWRskvWdJYcPw==
+	bh=zT6e8/1EKu7hAQwu9kDdZIk4wIk546k4WeawbEv/5mQ=;
+	b=4/mII4KUWyIn/O85uv7scBnoKOjqHJSiq2nYeT+67m/t11jvWx4+EfwyZYcEZdsTQ3It
+	 WvCAcU5UM+bWQoj6EYW5P//QYqTlvYAvWhhfEcG9BQjAhu9t3p6Vw/+qM/HA1LV3EXDV2
+	 Odp/2QANDzTeZBq0bm2mF2CgWOAuuzBFOKGeF+M1m32FzQWBcpTEkITWZBzQr6IL+GTgN
+	 bysziMaH4nPP53KlodOSGxCnhY2IRL6Y1RR0pkDaE9Rf9hLfWkSsfOyBsgJvr7qjZnIBb
+	 8zqeWRWzbakEnsREgdx4yF6iAI2ATzOn55/8C22ilYLA8Ba+NWds3PPI9EnfFfXaRwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mmZhAkRX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFqlbvVc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4064360A2618;
-	Thu, 10 Dec 2026 15:47:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D23606A31A;
+	Thu, 10 Dec 2026 15:47:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mmZhAkRX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C801F00A12;
-	Thu, 10 Dec 2026 15:47:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFqlbvVc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 807631F00A07;
+	Thu, 10 Dec 2026 15:47:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917628;
-	bh=8XTWmzdT8gjGxGVw871Y4T3BM9IK7FkBZP00k1VXrr8=;
+	s=korg; t=1796917631;
+	bh=zT6e8/1EKu7hAQwu9kDdZIk4wIk546k4WeawbEv/5mQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mmZhAkRXb3KlbZHX9YsOVnHdJfU7sY8+ZW5nFcP91JrGiD+f6GJXt2L15Cep94w/9
-	 3sAy0zU2URD4DZ9ZD7Jglo1gqriEyFDVab8okc5AiOZyJMKDJcItpC528zd17z+c0j
-	 zhAvzWQnbpGwV0lfc2844wXQoa9Xu3zNuknQZ3YU=
+	b=XFqlbvVcPlF2IlpK8+3t16bdymaY+5DUNcw+JyV77/q6Es72saf57XZlNYwH06Hf2
+	 YcTjgobIBBLt0i6B+vyiL0EkS3qlXpIvSFg/uzsUa26sT96QPaF0gWIiakAwoWXPAM
+	 cYLe+t+h0ZCRh9vIOFWJexsBc+77+Xo2VbdePd7Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Terrence Adams <tadamsjr@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Zi Yan <ziy@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 297/443] scsi: pm8001: Offset hardware queue index for MSI-X pre-vector
-Date: Thu, 10 Dec 2026 14:38:20 +0100
-Message-ID: <20261210134028.004075990@linuxfoundation.org>
+Subject: [PATCH 6.1 271/443] mm/mmzone: read each zoneref slot once when filtering by nodemask
+Date: Thu, 10 Dec 2026 14:37:54 +0100
+Message-ID: <20261210134027.318195989@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,156 +69,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Terrence Adams <tadamsjr@google.com>
+From: Gregory Price (Meta) <gourry@gourry.net>
 
-[ Upstream commit 3ad578b22f7a34a2391ca8910dfc931b01cc94f6 ]
+[ Upstream commit e55119ab611a0e47595db7e1d2ac1e69f7a73ff0 ]
 
-When MSI-X interrupt vectors are configured in pm8001_setup_msix(), the
-driver requests vector affinity with .pre_vectors = 1 to reserve Vector 0
-for non-affinitized housekeeping interrupts.
+__next_zones_zonelist() tests a slot's zone for NULL, then reads the
+slot again to look up the zone's node. Offlining a zone's last block
+rebuilds the zonelists in place, so the second read can return the
+terminator:
 
-blk_mq_map_hw_queues() maps hardware queues (hwq 0 to nr_hw_queues - 1)
-with an offset of 1, mapping hwq 0 to Vector 1, hwq 1 to Vector 2, etc.
+  CPU 0                             CPU 1
+  __next_zones_zonelist(nodemask)
+    zonelist_zone(slot 1) = NORMAL
+                                    offline_pages()
+                                      build_all_zonelists()
+                                        [MOVABLE, NORMAL, NULL]
+                                        -> [NORMAL, NULL]
+    zref_in_nodemask(slot 1)
+      zone_to_nid(NULL)
 
-However, pm80xx_chip_get_q_index() retrieves the queue index directly from
-blk_mq_unique_tag_to_hwq(tag) without adding 1 for the pre-vector
-offset. Consequently, commands on hwq 0 are issued with responseQueue 0
-(firing unmanaged Vector 0 on CPU 0), while hwq k fires Vector k (the CPU
-affinitized to hwq k-1).
+Current GCC and clang merge the two reads, but nothing requires it.
+With mm/mmzone.o built with -fno-inline -fno-ipa-sra, holding a
+nodemask allocation between the reads while the node's last movable
+block goes offline oopses every time:
 
-This results in 100% of I/O completion interrupts being delivered to the
-wrong CPU core, causing heavy cross-CPU IPIs, cache line bouncing, and
-increased kernel and IRQ CPU processing overhead.
+  BUG: kernel NULL pointer dereference, address: 0000000000000060
+  RIP: 0010:zone_to_nid+0x0/0x10
+  Call Trace:
+   zref_in_nodemask+0x9/0x20
+   __next_zones_zonelist+0x23/0x70
+   prepare_alloc_pages.constprop.0+0x16c/0x190
+   __alloc_frozen_pages_noprof+0xaf/0x330
 
-Define PM8001_PRE_VECTORS for the reserved housekeeping vector and use it
-consistently across MSI-X vector allocation, hardware queue setup and
-mapping, and queue index lookup. Update pm80xx_chip_get_q_index() to accept
-pm8001_ha and add PM8001_PRE_VECTORS to blk_mq_unique_tag_to_hwq() whenever
-multi-queue is enabled (number_of_intr > PM8001_PRE_VECTORS), routing
-completion interrupts to their affinitized CPU cores.
+Read the slot once and test that zone. A NULL zone still ends the walk.
+To achieve that, rename zref_in_nodemask() to zone_in_nodemask() and
+pass a zone instead of zoneref pointer.
 
-Note that offsetting completions by PM8001_PRE_VECTORS routes the highest
-hardware queue to outbound queue max_q_num - 1, which pm80xx_chip_init()
-also programs as the fatal error interrupt vector.  As a result,
-process_oq() now reads MSGU_SCRATCH_PAD_1 (and MSGU_SCRATCH_PAD_RSVD_0 when
-no fatal error is reported) on every interrupt for that queue, matching the
-behavior before commit 42f22fe36d51 ("scsi: pm8001: Expose hardware queues
-for pm80xx").
-
-Fixes: 42f22fe36d51 ("scsi: pm8001: Expose hardware queues for pm80xx")
-Signed-off-by: Terrence Adams <tadamsjr@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Link: https://patch.msgid.link/20261118180344.1159617-1-tadamsjr@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Replaced blk_mq_map_hw_queues() with the older blk_mq_pci_map_queues() and used the scmd/task->uldd_task lookup in place of sas_task_find_rq() in pm80xx_chip_get_q_index(). ]
+Fixes: 11cd8638c37f ("mm, page_alloc: remove stop_machine from build_all_zonelists")
+Cc: stable@vger.kernel.org
+Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Link: https://patch.msgid.link/20261101021340.2251928-8-gourry@gourry.net
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Signed-off-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+[ sashal: Dropped const from the zone and nodes parameters of the renamed zone_in_nodemask() helper, because this tree's zone_to_nid() and __next_zones_zonelist() take non-const pointers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/pm8001/pm8001_defs.h |  1 +
- drivers/scsi/pm8001/pm8001_init.c | 15 +++++++++------
- drivers/scsi/pm8001/pm80xx_hwi.c  | 15 ++++++++++-----
- 3 files changed, 20 insertions(+), 11 deletions(-)
+ mm/mmzone.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/scsi/pm8001/pm8001_defs.h b/drivers/scsi/pm8001/pm8001_defs.h
-index ff7b282090792..4119cc40af132 100644
---- a/drivers/scsi/pm8001/pm8001_defs.h
-+++ b/drivers/scsi/pm8001/pm8001_defs.h
-@@ -178,6 +178,7 @@ enum port_type {
- #define	PM8001_MAX_INB_NUM	 64
- #define	PM8001_MAX_OUTB_NUM	 64
- #define	PM8001_CAN_QUEUE	 508	/* SCSI Queue depth */
-+#define	PM8001_PRE_VECTORS	 1	/* non-affinitized housekeeping vector */
- 
- /* Inbound/Outbound queue size */
- #define IOMB_SIZE_SPC		64
-diff --git a/drivers/scsi/pm8001/pm8001_init.c b/drivers/scsi/pm8001/pm8001_init.c
-index 6b913fe79f7c6..c4ccc010735f0 100644
---- a/drivers/scsi/pm8001/pm8001_init.c
-+++ b/drivers/scsi/pm8001/pm8001_init.c
-@@ -87,8 +87,9 @@ static void pm8001_map_queues(struct Scsi_Host *shost)
- 	struct pm8001_hba_info *pm8001_ha = sha->lldd_ha;
- 	struct blk_mq_queue_map *qmap = &shost->tag_set.map[HCTX_TYPE_DEFAULT];
- 
--	if (pm8001_ha->number_of_intr > 1) {
--		blk_mq_pci_map_queues(qmap, pm8001_ha->pdev, 1);
-+	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
-+		blk_mq_pci_map_queues(qmap, pm8001_ha->pdev,
-+				      PM8001_PRE_VECTORS);
- 		return;
- 	}
- 
-@@ -952,10 +953,11 @@ static u32 pm8001_setup_msix(struct pm8001_hba_info *pm8001_ha)
- 		 * include in the affinity spreading.
- 		 */
- 		struct irq_affinity desc = {
--			.pre_vectors = 1,
-+			.pre_vectors = PM8001_PRE_VECTORS,
- 		};
- 		rc = pci_alloc_irq_vectors_affinity(
--				pm8001_ha->pdev, 2, PM8001_MAX_MSIX_VEC,
-+				pm8001_ha->pdev, PM8001_PRE_VECTORS + 1,
-+				PM8001_MAX_MSIX_VEC,
- 				PCI_IRQ_MSIX | PCI_IRQ_AFFINITY, &desc);
- 	}
- 
-@@ -1132,8 +1134,9 @@ static int pm8001_pci_probe(struct pci_dev *pdev,
- 
- 	PM8001_CHIP_DISP->chip_post_init(pm8001_ha);
- 
--	if (pm8001_ha->number_of_intr > 1) {
--		shost->nr_hw_queues = pm8001_ha->number_of_intr - 1;
-+	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
-+		shost->nr_hw_queues = pm8001_ha->number_of_intr -
-+				      PM8001_PRE_VECTORS;
- 		/*
- 		 * For now, ensure we're not sent too many commands by setting
- 		 * host_tagset. This is also required if we start using request
-diff --git a/drivers/scsi/pm8001/pm80xx_hwi.c b/drivers/scsi/pm8001/pm80xx_hwi.c
-index 9d17beeea222a..5b97578b2f379 100644
---- a/drivers/scsi/pm8001/pm80xx_hwi.c
-+++ b/drivers/scsi/pm8001/pm80xx_hwi.c
-@@ -4364,7 +4364,8 @@ static int check_enc_sat_cmd(struct sas_task *task)
- 	return ret;
+diff --git a/mm/mmzone.c b/mm/mmzone.c
+index 9e268ee0a34db..34a1d89486752 100644
+--- a/mm/mmzone.c
++++ b/mm/mmzone.c
+@@ -43,12 +43,13 @@ struct zone *next_zone(struct zone *zone)
+ 	return zone;
  }
  
--static u32 pm80xx_chip_get_q_index(struct sas_task *task)
-+static u32 pm80xx_chip_get_q_index(struct pm8001_hba_info *pm8001_ha,
-+				   struct sas_task *task)
+-static inline int zref_in_nodemask(struct zoneref *zref, nodemask_t *nodes)
++/* A NULL zone terminates the zonelist, so it ends the search. */
++static inline bool zone_in_nodemask(struct zone *zone, nodemask_t *nodes)
  {
- 	struct scsi_cmnd *scmd = NULL;
- 	u32 blk_tag;
-@@ -4383,8 +4384,12 @@ static u32 pm80xx_chip_get_q_index(struct sas_task *task)
- 	if (!scmd)
- 		return 0;
- 
--	blk_tag = blk_mq_unique_tag(scsi_cmd_to_rq(scmd));
--	return blk_mq_unique_tag_to_hwq(blk_tag);
-+	if (pm8001_ha->number_of_intr > PM8001_PRE_VECTORS) {
-+		blk_tag = blk_mq_unique_tag(scsi_cmd_to_rq(scmd));
-+		return blk_mq_unique_tag_to_hwq(blk_tag) + PM8001_PRE_VECTORS;
-+	}
-+
-+	return 0;
+ #ifdef CONFIG_NUMA
+-	return node_isset(zonelist_node_idx(zref), *nodes);
++	return !zone || node_isset(zone_to_nid(zone), *nodes);
+ #else
+-	return 1;
++	return true;
+ #endif /* CONFIG_NUMA */
  }
  
- /**
-@@ -4423,7 +4428,7 @@ static int pm80xx_chip_ssp_io_req(struct pm8001_hba_info *pm8001_ha,
- 	ssp_cmd.ssp_iu.efb_prio_attr |= (task->ssp_task.task_attr & 7);
- 	memcpy(ssp_cmd.ssp_iu.cdb, task->ssp_task.cmd->cmnd,
- 		       task->ssp_task.cmd->cmd_len);
--	q_index = pm80xx_chip_get_q_index(task);
-+	q_index = pm80xx_chip_get_q_index(pm8001_ha, task);
+@@ -66,7 +67,7 @@ struct zoneref *__next_zones_zonelist(struct zoneref *z,
+ 			z++;
+ 	else
+ 		while (zonelist_zone_idx(z) > highest_zoneidx ||
+-				(zonelist_zone(z) && !zref_in_nodemask(z, nodes)))
++		       !zone_in_nodemask(zonelist_zone(z), nodes))
+ 			z++;
  
- 	/* Check if encryption is set */
- 	if (pm8001_ha->chip->encrypt &&
-@@ -4563,7 +4568,7 @@ static int pm80xx_chip_sata_req(struct pm8001_hba_info *pm8001_ha,
- 	u32 opc = OPC_INB_SATA_HOST_OPSTART;
- 	memset(&sata_cmd, 0, sizeof(sata_cmd));
- 
--	q_index = pm80xx_chip_get_q_index(task);
-+	q_index = pm80xx_chip_get_q_index(pm8001_ha, task);
- 
- 	if (task->data_dir == DMA_NONE && !task->ata_task.use_ncq) {
- 		ATAP = 0x04; /* no data*/
+ 	return z;
 -- 
 2.53.0
 
