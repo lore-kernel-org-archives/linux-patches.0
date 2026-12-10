@@ -1,56 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910438;
-	b=KpWXyHyV3Ulq0IXM/RTLRaqtSvWRhC0zuzeWleU2bIhXAzZygIZQN8qe+CGuBUXMTM8J
-	 QUcTeSLiDwiovRYUjM23FLYId5S8P4BW3O0obzefzOCDIYk1KigjvQk9P0nkF8SIZDVTY
-	 QMXjGfW+wsVCt/4/P1QyTXqJeKMzmMfC3PoGCKrbmQ6NVSSsRhNj5IK4eX/jdGXIEhAWU
-	 Ez8ldHzM/5AtXOecrEZ+6upy0M+jUNrajg4nZPHeheMj6bF8LDWNJthjNUdiXaLX/R/aJ
-	 RZ/mkIKivq+gm+F4/uQeXhhQdwzO29R0SYK5X4OowvJlsuWbx2ti9UgbIxepZ1GxJDA==
+	t=1796910441;
+	b=T0qhUiYm66y1g1OcGsKl2qnA9EA2fDD77ioZcuUbyIJ8qRgqlKQttUupDyiXM25PpDkZ
+	 AmlHqbyVKaVdFeqf34x0y6yX0fPd0skHO64X11fCLaLWQXPFDI7xHhtRLdcr1+OOAQX4Y
+	 8S01dEbL3hw1CvKzs6IJQrXssE4PLYwkyLtCiIXaLtvdU/s8WeG7dvxVAmvII0EjvgEzA
+	 3euZ+CP3TSZ9DwEjaCSWWiEUGXuKgWv9ebAUrXEcch6hlwlqMLdTR0jZhzFG7fpWmXUlH
+	 cyYESsKs2Rkk4GMZZeQVdz5iiGEAF0Jh7t1pa+QVhvVGEpyiz2gSN4mcTIsVh0WoW2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910438;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910441;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E8ZOC+/0g9KnSSnLN15zH1jFv2aam7mScavd8/tClSg=;
-	b=q6e2XQyw8BNUQaQKlaK2gkXWR3FHhFHTv1k2+guy5XhZgxoPqt2Nf7n7qbh1hqrTgr5m
-	 Nyn5AbSDSs/w2qfR+lvQw3WYywzrjR+w2bjSAuweP4CB5k+ybu2ezSDTxQ6SPri33kFdf
-	 VZStu8/Ln1UbkqBnhWqwvRgIAaT9wSUpguMHdkSOYW7Qr/fmONioSaGyvFY7h9FYsw4Gl
-	 OSD+VRnrl4aEBxccy/qSqPVv/ye/nx3OG/sY2LqzxVSijgjSCX1DIItsde/9KVxZqgRFc
-	 RHE/CsLa8ZUe+Bwf2CVQPXlhbZhfD3h89URkNFelJq/HfCoNJDT+2fPn6A3EeAF3ssA==
+	bh=oBe9/yi9spheh2JAmCzrpP6f3sIOloah2T26JSmK60Q=;
+	b=Xq/oQWqM2WIvPDBr9QphKILuo4RggYhQDhPWP297ND1j9cr/Q/NuIHlPclvJ1YdRBwA+
+	 iVAD1xDV4f0dUy6M2MXDBtuGS2IAImfE2lpiDoiocBGWPNZRApBwcaWadA3CQv1/QUwUt
+	 Omv0wAi8otB8q9UZzbZsPW6PkRazIEv7v7ITZCJBSxLPd+mqSbGqBZJyTuwiamWU6gyqz
+	 SjltplugYziOzjORkLkox0/ZQqxsi/95bnOUY8GjsNozdGx4hWxUd6yKSGQUtG6BZmzeW
+	 fxzLaTnS0OHhvMq+aQS1ujZWA7qdhaT3qtHr3gFxqmkjCPfdKO8NyHCglMhSZPa3l6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyQxaJOX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZnAbQi0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B37D606A31A;
-	Thu, 10 Dec 2026 13:47:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BD2F606A31D;
+	Thu, 10 Dec 2026 13:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyQxaJOX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2CB41F0092B;
-	Thu, 10 Dec 2026 13:47:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZnAbQi0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7360D1F00936;
+	Thu, 10 Dec 2026 13:47:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910438;
-	bh=E8ZOC+/0g9KnSSnLN15zH1jFv2aam7mScavd8/tClSg=;
+	s=korg; t=1796910441;
+	bh=oBe9/yi9spheh2JAmCzrpP6f3sIOloah2T26JSmK60Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gyQxaJOXsI/+9tWf6CUuj824IwU+++FoSkpyZpCdyBruU/SF4BGs/u5oFcwqSQawd
-	 WS56w4vF0ggX9xCjx4+HYzEfko54ytomhqOE7+4xPhSYriYhLpnzWWowC6S4bi+HMN
-	 i3GAGT+RFHaFacwtXk7796sSX6s95VpLj6LMLzpY=
+	b=BZnAbQi0TMQWJ706lLXTDq35MLmlUYbCBEdEbQhwlwEMisSFgY5FDMOZnlG9+TgL7
+	 mMlrHvHYhA+rnhuyuCl+A0mawEmKSVjKIJXQIeX4nxYlLIjoKVdB3AXDz1hfmyKOt8
+	 RqtYUJSZPbtF7GwqiYYtxUsNPwEvitwzUC/Y6acM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	Balbir Singh <balbirs@nvidia.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 112/509] mm/migrate_device: fix ksmd oops on a migrated KSM page
-Date: Thu, 10 Dec 2026 14:34:19 +0100
-Message-ID: <20261210134026.343739586@linuxfoundation.org>
+	Jinjie Ruan <ruanjinjie@huawei.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 077/509] net: hinic: Dont fail probe when firmware lacks rx-vlan-filter
+Date: Thu, 10 Dec 2026 14:33:44 +0100
+Message-ID: <20261210134025.390450280@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -72,55 +67,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
 
-commit 0f41c57aae7fb679e77e8a36f22acc34bc097fe8 upstream.
+commit c712df600d056cc35ef7621e43c8e12513bae886 upstream.
 
-After a KSM page is migrated to device private memory, ksmd can oops,
-and KSM then stops until reboot. A process that maps the page can also
-loop in page faults when it next accesses the page.
+nic_dev_init() calls set_features() with force_change set, so it
+unconditionally sends HINIC_PORT_CMD_SET_VLAN_FILTER because
+NETIF_F_HW_VLAN_CTAG_FILTER is advertised.  Firmware that predates
+rx-vlan-filter support answers with HINIC_MGMT_CMD_UNSUPPORTED (0xff).
 
-The problem arises because KSM doesn't know not to try to look at device
-private memory that does not exist in the direct map.
+set_features() treats that as fatal: it folds it into err and returns
+-EIO, so nic_dev_init() bails out and the only visible symptom is
 
-In addition, ksmd skips all device pages when it scans, so it drops its
-rmap of a KSM page which was migrated to device private or device
-coherent memory.
+	hinic 0000:29:00.0: Failed to initialize NIC device
+	hinic 0000:29:00.0: probe with driver hinic failed with error -5
 
-Disallow migrating a KSM page to either by explicitly testing for this
-in __migrate_device_pages().
+although nothing is actually broken.  The bit is not in hw_features
+either, so ethtool cannot turn it off.
 
-Fixes: a5430dda8a3a ("mm/migrate: support un-addressable ZONE_DEVICE page in migration")
+Keep the feature advertised and let the probe succeed.
+
+Also make hinic_set_vlan_fliter() trust the reply status only once the
+command has been delivered and a full reply has come back.  On a send
+error or a timeout nothing is written to buf_out, so the status read back
+is stale stack contents, and a stray 0xff would now be mistaken for
+"firmware does not support this" instead of failing the probe.
+
+Fixes: 2acf960e3be6 ("net: hinic: Add support for configuration of rx-vlan-filter by ethtool")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ ljs: tweak commit message, comment, also refuse device coherent ]
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Balbir Singh <balbirs@nvidia.com>
-Reviewed-by: Alistair Popple <apopple@nvidia.com>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-Acked-by: David Hildenbrand (Arm) <david@kernel.org>
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-8-50a2ed382b61@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Link: https://patch.msgid.link/20261124030946.1229396-2-ruanjinjie@huawei.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/migrate_device.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/net/ethernet/huawei/hinic/hinic_main.c |    5 +++-
+ drivers/net/ethernet/huawei/hinic/hinic_port.c |   28 +++++++++++++++----------
+ 2 files changed, 21 insertions(+), 12 deletions(-)
 
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -1202,6 +1202,11 @@ static void __migrate_device_pages(unsig
+--- a/drivers/net/ethernet/huawei/hinic/hinic_main.c
++++ b/drivers/net/ethernet/huawei/hinic/hinic_main.c
+@@ -1098,9 +1098,12 @@ static int set_features(struct hinic_dev
+ 		ret = hinic_set_vlan_fliter(nic_dev,
+ 					    !!(features &
+ 					       NETIF_F_HW_VLAN_CTAG_FILTER));
+-		if (ret) {
++		if (ret && ret != HINIC_MGMT_CMD_UNSUPPORTED) {
+ 			err = ret;
+ 			failed_features |= NETIF_F_HW_VLAN_CTAG_FILTER;
++		} else if (ret) {
++			dev_info(&nic_dev->hwdev->hwif->pdev->dev,
++				 "Firmware does not support rx-vlan-filter, feature left enabled\n");
+ 		}
+ 	}
  
- 		if (folio_is_device_private(newfolio) ||
- 		    folio_is_device_coherent(newfolio)) {
-+			/* KSM does not scan or track device pages. */
-+			if (folio_test_ksm(folio)) {
-+				src_pfns[i] &= ~MIGRATE_PFN_MIGRATE;
-+				goto next;
-+			}
- 			if (mapping) {
- 				/*
- 				 * For now only support anonymous memory migrating to
+--- a/drivers/net/ethernet/huawei/hinic/hinic_port.c
++++ b/drivers/net/ethernet/huawei/hinic/hinic_port.c
+@@ -462,19 +462,25 @@ int hinic_set_vlan_fliter(struct hinic_d
+ 	err = hinic_port_msg_cmd(hwdev, HINIC_PORT_CMD_SET_VLAN_FILTER,
+ 				 &vlan_filter, sizeof(vlan_filter),
+ 				 &vlan_filter, &out_size);
+-	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED) {
+-		err = HINIC_MGMT_CMD_UNSUPPORTED;
+-	} else if ((err == HINIC_MBOX_VF_CMD_ERROR) &&
+-			   HINIC_IS_VF(hwif)) {
+-		err = HINIC_MGMT_CMD_UNSUPPORTED;
+-	} else if (err || !out_size || vlan_filter.status) {
+-		dev_err(&pdev->dev,
+-			"Failed to set vlan filter, err: %d, status: 0x%x, out size: 0x%x\n",
+-			err, vlan_filter.status, out_size);
+-		err = -EINVAL;
++	if (err == HINIC_MBOX_VF_CMD_ERROR && HINIC_IS_VF(hwif))
++		return HINIC_MGMT_CMD_UNSUPPORTED;
++
++	if (err || !out_size) {
++		dev_err(&pdev->dev, "Failed to set vlan filter, err: %d, out size: 0x%x\n",
++			err, out_size);
++		return -EINVAL;
++	}
++
++	if (vlan_filter.status == HINIC_MGMT_CMD_UNSUPPORTED)
++		return HINIC_MGMT_CMD_UNSUPPORTED;
++
++	if (vlan_filter.status) {
++		dev_err(&pdev->dev, "Failed to set vlan filter, status: 0x%x\n",
++			vlan_filter.status);
++		return -EINVAL;
+ 	}
+ 
+-	return err;
++	return 0;
+ }
+ 
+ int hinic_set_max_qnum(struct hinic_dev *nic_dev, u8 num_rqs)
 
 
