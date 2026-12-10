@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916908;
-	b=x67acvCukawYhPnTfeZ33nmmI3ZDwLBJxKyl15i8hGShoiZnvtcEzIJY8ROsTNgn/SU2
-	 gZuV9n6OwZ8QFRIFxt9hZAd5/jk3HT692FgVoPzMbLR2ngfICRZ+40Sf8BHO9zJMQJAQy
-	 hEWZFOIPGYwnDXF3mMqrhPaZGilpmq27Ke0aqmtg4kvGmbDkrQiyZo0vYcdYoGqxRVWRm
-	 wnkVjtJP7BBGRlKYGwno8mQVmtBj9SOllPF8MYJPHCjlyIZVOypDAZ/TnoIK9QaFphlBm
-	 arO/KDWp6EvDW9SGbJ0TeDpNsXMHcGyS9WdvmzMT1Dtgslm4X/NW1bpZHv955RQ5/WA==
+	t=1796916910;
+	b=Snx7HopW5go2dvA6rWl/L6NhmCiDIvJH+bdLzMzbCNcVb5ku7WgIMNXbmV+2VyXdb6AA
+	 3BC3OjcraXI7EVZZW6Opse9Om53waKjVSHUMve5h5FNefXNW/psbHSGjPIPF7fDkZY+Rs
+	 tEyhbMJPogGnLPwhRPIiRFqmOgrPGOmTHdTjXF8NqQXja3ATjq3wEChhhVzwh+xybexHy
+	 IOn8FM02bFG1ZrWMiPvEx6b+ZMsKLbnhZRdjlrN7Maam9D92I3AbWQNCQNLARxMC0HnAg
+	 89cGVLf3+7a6cDbnwoXIkQFwS/Id0V4ScdzdfU9jgenKSJuRd7MDsaQTQGtZi1zd2AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916908;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916910;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fu7Fwopjm/ANKn7GQe/3GzjJUF14S5DHWQ0fgyhuoEw=;
-	b=pFCQBoHfkJLGllF6KUvyJrI+F1k4ZBsOFnsXWbZReyeWCI4seb2qsSdrCUzzOKI9dH7/
-	 7qktKvB8/Aa8Oa8zT7kwSZGWBlKQ9qpCs+uDtqMQco9OOmDGfVljfGQ0bHrbgrY8dsEuT
-	 LkDp8WY4Fn4jUZWrumXzE4JWQ1okrvVo9Ddj6ovgVB8UXlAYFN2swj7JYWUGCkUIwNsNk
-	 AD8Fb7sAH1ZO71zE1IKJ6wrls17sSerD3coATPE6RyoHwJLjz/uIh1W/VF7O7pW51pTeK
-	 RlmviDB+UN56RvL+3/HJvn0ZXrGYe4/gpszpvTyq7K85vBud9t8Ts9Okv2zHdb9uS3g==
+	bh=j1DS5j3J+C09Ca/+WGOaMa0qUNqPNW1y9SEJRAWsqMY=;
+	b=T4oy3WI41Suwj8rj8fMo5c/C9gcEgpwxKHuB96DBjbkV5Pvo2AgpVO+OIRy/EMKvLE9z
+	 DT92wv34hQuwFzhicdjrnPJyPdByT8mq70GsjZWyzIZrOFWCVCWjNM1HM4PvAkGr1gkW3
+	 ntqW+/7LXC1EFjHneFcPUK5i9boAD/lNAbGFthGxwUlbxK9MYeMZm04b9QbBhqe5NiNlC
+	 OpGlzpN8KoazTCR+MbKcj8y9PxG1EycF2IUfQnmm0kqLjuZ85lwkBc+P9Xbb7lwsh7j6N
+	 Y/KXP+swG964rWxBG7tKHETTR6LcmLyQDjAlKp1FGYUKQ9osy8WnAG+z0bHy+lesm4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qK+1/wdo";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnujkL3Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EF31606A69C;
-	Thu, 10 Dec 2026 15:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9C2606A685;
+	Thu, 10 Dec 2026 15:35:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qK+1/wdo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74D7D1F00AC7;
-	Thu, 10 Dec 2026 15:35:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnujkL3Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119E21F00ADD;
+	Thu, 10 Dec 2026 15:35:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916908;
-	bh=fu7Fwopjm/ANKn7GQe/3GzjJUF14S5DHWQ0fgyhuoEw=;
+	s=korg; t=1796916910;
+	bh=j1DS5j3J+C09Ca/+WGOaMa0qUNqPNW1y9SEJRAWsqMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qK+1/wdolhniBp5Gxp4Cy65GraA3LirrW5Er3F+OeWY/Rjli5LEtZGcjWI6d4J8R4
-	 FBHHp0++LFn4sCeQGmhV/s69MIAzLqTPw5s9+FT/zw5UTs3xszoRhhAxyfNUqvAjeT
-	 kfx5Yc6SyWuWD1H6v2Q9SX0hReiiT/ryI146Oqt8=
+	b=WnujkL3YuiK17J/QQpWy8CwdFO5Yf4S998XdHC0NwVgeNR2WsLB36UxDD7d6JNBOb
+	 qgVSL1yDmWydS6Vi88G/usvesO50rISKobaPf1iudaqWDnmkLZQIt7O+v8awEHHctn
+	 0a6UUUqYWDBdmpc0XVRFRKd8VkoMET6efS4zm7CU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adam Kim <adamkim@microsoft.com>,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Chris Mason <mason@kernel.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	Hugh Dickins <hughd@google.com>,
+	Zi Yan <ziy@nvidia.com>,
+	Zach OKeefe <zokeefe@google.com>,
+	SJ Park <sj@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Lance Yang <lance.yang@linux.dev>,
+	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 042/443] smb: client: fix busy dentry and inode on unmount from late oplock break
-Date: Thu, 10 Dec 2026 14:34:05 +0100
-Message-ID: <20261210134020.934883732@linuxfoundation.org>
+Subject: [PATCH 6.1 043/443] mm/khugepaged: dont map folios that are not uptodate in MADV_COLLAPSE
+Date: Thu, 10 Dec 2026 14:34:06 +0100
+Message-ID: <20261210134020.963462048@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,137 +77,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit a10ec8dba77799a0460a4b3dfcac040ac452a325 ]
+[ Upstream commit 043a2260b96ffc13121a1dd65282e67eb2e1d8a8 ]
 
-During unmount, cifs_kill_sb() flushes cifsoplockd_wq and deferredclose_wq
-before waiting on cifs_sb->outstanding_rreq for in-flight netfs I/O
-requests to finish their cleanup_work in cifs_free_request().
+madvise(MADV_COLLAPSE) can map PMD-sized pagecache folios that are not
+uptodate. For example, shmem fallocate() can put such folios into the
+page cache.
 
-While cifs_kill_sb() is waiting on outstanding_rreq, any cifsFileInfo
-referenced by an in-flight request (req->cfile) still has cfile->count >= 1
-and remains on tcon->openFileList. If the SMB server sends a lease or
-oplock break for that file during this window, the demultiplex thread
-(cifsd) finds cfile on tcon->openFileList and calls
-cifs_queue_oplock_break(cfile), which takes a new reference on cfile and
-queues cfile->oplock_break onto cifsoplockd_wq after cifsoplockd_wq was
-already flushed:
+collapse_file() already refuses to proceed with folios that are not
+uptodate. Let's just do the same in try_collapse_pte_mapped_thp() and skip
+such folios, leaving handling to the page faults.
 
-  Thread 1 (umount)      Thread 2 (cifsd)       Thread 3 (workers)
-  -----------------      ----------------       ------------------
-  cifs_kill_sb()
-  flush(cifsoplockd_wq)
-  flush(deferredclose_wq)
-  wait(outstanding_rreq)
-    [blocks: rreq == 1]
-                         SMB2 Lease Break
-                         finds cfile on list
-                         cifs_queue_oplock_break()
-                           queue(cifsoplockd_wq)
-                           cifsFileInfo_get(cfile)
-                           [cfile->count: 1 -> 2]
-                                                cifs_oplock_break()
-                                                  ihold(inode)
-                                                cifs_free_request()
-                                                  cifsFileInfo_put()
-                                                  [cfile->count: 2 -> 1]
-                                                  dec(outstanding_rreq)
-    [wakes: rreq == 0]
-  flush(serverclose_wq)
-  flush(fileinfo_put_wq)
-  kill_anon_super(sb)
-    -> generic_shutdown_super()
-       BUG: Dentry still in use (1)
-       VFS: Busy inodes after unmount!
+Note that collapse_file() effectively clears shmem folios through
+shmem_get_folio(); let's keep this fix simple and simply let the page
+fault path deal with that.
 
-Furthermore, cifs_oplock_break() itself holds the inode via ihold() after
-dropping cfile and may initiate writeback via filemap_fdatawrite(),
-spawning new netfs I/O requests.
-
-Fix this by counting queued oplock breaks in cifs_sb->outstanding_rreq
-from when cifs_queue_oplock_break() queues the work until
-cifs_oplock_break() finishes, so wait_var_event() in cifs_kill_sb() waits
-for both in-flight I/O requests and any late oplock breaks to complete.
-
-Fixes: 340cea84f691 ("cifs: open files should not hold ref on superblock")
+Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: stable@vger.kernel.org
-Reported-by: Adam Kim <adamkim@microsoft.com>
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Adapted to the older outstanding_aio counter instead of outstanding_rreq, and used CIFS_SB(cfile->dentry->d_sb) with a new cifs_sb local in cifs_oplock_break(). ]
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Acked-by: Hugh Dickins <hughd@google.com>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Zach O'Keefe <zokeefe@google.com>
+Reviewed-by: SJ Park <sj@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+Link: https://patch.msgid.link/20261105-set_huge_pmd_uptodate-v1-1-a78d8a1b7117@kernel.org
+Reviewed-by: Pedro Falcato <pfalcato@suse.de>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: added the PageUptodate(hpage) check to the older page-based collapse_pte_mapped_thp(), jumping to drop_hpage, instead of folio_test_uptodate(folio) and drop_folio. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsfs.c | 8 ++++----
- fs/smb/client/file.c   | 3 +++
- fs/smb/client/misc.c   | 6 +++++-
- 3 files changed, 12 insertions(+), 5 deletions(-)
+ mm/khugepaged.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/smb/client/cifsfs.c b/fs/smb/client/cifsfs.c
-index 3e85bd5bc2608..953276516d638 100644
---- a/fs/smb/client/cifsfs.c
-+++ b/fs/smb/client/cifsfs.c
-@@ -300,10 +300,10 @@ static void cifs_kill_sb(struct super_block *sb)
- 		flush_workqueue(deferredclose_wq);
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 81a5665377ced..69421c9d72d26 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -1507,6 +1507,12 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
+ 		goto drop_hpage;
+ 	}
  
- 		/*
--		 * Wait for all in-flight AIO contexts to finish cleanup so
--		 * that their cifsFileInfo final puts have been queued, then
--		 * drain the workqueues so the dentry refs are dropped before
--		 * kill_anon_super().
-+		 * Wait for all in-flight AIO contexts and oplock breaks to
-+		 * finish cleanup so that their cifsFileInfo final puts have
-+		 * been queued, then drain the workqueues so the dentry refs
-+		 * are dropped before kill_anon_super().
- 		 */
- 		wait_var_event(&cifs_sb->outstanding_aio,
- 			       !atomic_read(&cifs_sb->outstanding_aio));
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index 55f33278078d1..4e1c7b3f87fee 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -5245,6 +5245,7 @@ void cifs_oplock_break(struct work_struct *work)
- 	struct cifsFileInfo *cfile = container_of(work, struct cifsFileInfo,
- 						  oplock_break);
- 	struct inode *inode = d_inode(cfile->dentry);
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(inode->i_sb);
- 	struct cifsInodeInfo *cinode = CIFS_I(inode);
- 	struct cifs_tcon *tcon;
- 	struct TCP_Server_Info *server;
-@@ -5338,6 +5339,8 @@ void cifs_oplock_break(struct work_struct *work)
- out:
- 	cifs_done_oplock_break(cinode);
- 	iput(inode);
-+	if (atomic_dec_and_test(&cifs_sb->outstanding_aio))
-+		wake_up_var(&cifs_sb->outstanding_aio);
- }
- 
- /*
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index 5efcda855c215..929fbd7ecd243 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -634,6 +634,8 @@ void cifs_put_writer(struct cifsInodeInfo *cinode)
-  */
- void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- {
-+	struct cifs_sb_info *cifs_sb = CIFS_SB(cfile->dentry->d_sb);
-+
- 	/*
- 	 * Bump the handle refcount now while we hold the
- 	 * open_file_lock to enforce the validity of it for the oplock
-@@ -642,8 +644,10 @@ void cifs_queue_oplock_break(struct cifsFileInfo *cfile)
- 	 *
- 	 * Only take a reference if the work is actually queued.
- 	 */
--	if (queue_work(cifsoplockd_wq, &cfile->oplock_break))
-+	if (queue_work(cifsoplockd_wq, &cfile->oplock_break)) {
- 		cifsFileInfo_get(cfile);
-+		atomic_inc(&cifs_sb->outstanding_aio);
++	/* Leave any uninitialized folios to the page fault path. */
++	if (!PageUptodate(hpage)) {
++		result = SCAN_FAIL;
++		goto drop_hpage;
 +	}
- }
- 
- void cifs_done_oplock_break(struct cifsInodeInfo *cinode)
++
+ 	switch (result) {
+ 	case SCAN_SUCCEED:
+ 		break;
 -- 
 2.53.0
 
