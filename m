@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914068;
-	b=BZwvO7R7cJqaenrJEgV4O827DnNXou4PwBg/ytIA5ru0ewzGPv0FUUHyQOX+RAYuawro
-	 E/Li51IiZ9m0LPrZ116GdKQ6arY1Y0368qy2xCKNxAlQVuC0JICW/vcCdnftaOA5xXR/M
-	 W5tofmmfX2r4nHb9TTGxmzJSeO4Wp8J1HglbZFIAZ1j0K85ec1vFNRAiwKvLPAMssEYgf
-	 TtmIDPXZBtJNSagJ2qCxe/xl/o9pG6BH2kJZIpbPbd5x06NB+1iDUc+1bNRd1jRECbl5n
-	 4noghnOzeJaXHFp1vTXXDsuO7ZIB/VSNqHPbVF5+qqosws4q+I/6YMLedwHuvFWRdhA==
+	t=1796914071;
+	b=wrk5tS5fgI1546zi3i8kpc04b/mKS+/GV4dxSGHuGbRri6SUlGUkI9blzlFlcVHvJeSN
+	 WJ5ZLOkAZENiFKY9i+d6QpOSNhcRrPTwOcvubnZdGrDdbWfQR5+HT5ivWiudMHJRhbOYm
+	 mtjO3eKY75Eo/oI4JTS6z2HZVdPL2a9IT6Q2twWUPS/iQPWOJc9ZlV8HUIgZNRK60wtCk
+	 zL98GDkpyl1mGUDYBL2dMHlHg21rvuoS1fhKyugR2i1+zBzr1EC9AXl+ZTtv10oHwsyZW
+	 NGnACC2F2MLV4xjGplxg1GIoPrsb+aHvYCeETZ03cxNHEVxNElAVHoCGylXzWEk1vCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914068;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914071;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2bI0cs8zF4LgtbURZ+uwCORSOasPB6cldEZPySgbuFk=;
-	b=klGslAix1Jo3mCSEWBwBd5Z0lzGAr/bFImFlSSFiFn1HSTobQle+VAR3NTe2tRSb/OcV
-	 NBNVOx/cRTqnPDs60x/vCUf0k42LcssPM3IkXCNG1yQbZAto592/vBLTWwNr8/pPkeLCz
-	 ZCBkLgnGYiI2HU2rhsTv3g2UleVY3iOGf4dgiwrVZeg6R+ixDyVyZkIlbusYKksOhpSLL
-	 EIANir1xUbkUZslyrPdyWjbUU5qmNGF6WycmFy89gxc8+MRhAIl2kU7E3yevFuX/Ps4DH
-	 kKTqmd/9LrwQXXbsH3az8KXqFXwczcOAGUNYoEq0IyM0eEjpAfBro4qQLcDeBwSObDQ==
+	bh=Z170ZyZsjwqP2rtLTHV/GHMUgVGIWWrdERI9rQ5qWz4=;
+	b=hIENBuxIPz+pDxrPitYc5+9ZDu6WRMvO5oT6bc05XggyjmH6e/IatP4mD7FD4GRqOAtT
+	 PvgNCV+RycJbAZd+lkYQiooFfpEcwL8FPX40pEw2ENZty4ECRipXFVoKriyT3LMMQ3l5A
+	 h21MqYLEDtgpmDynmRYFctTLck8PtM0DsHEuYYuYZUUFlrpwS56EbEqum1Aglw2DpfYp4
+	 W6qyS9Qwy6HjGvw7+GkpTyYDE12r9w3eQPWeZPy1AyZqHSUrJWTz1VLQd1mePCFIesXWV
+	 dFaGN99U6Qj8mRxgpfSlm2h56ZtByclOgOZysSqL9kEPe7OUjBaRP7rFqTQyTXKI8kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UCzRyqFD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M+fDgg4b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37590606A33A;
-	Thu, 10 Dec 2026 14:47:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1998B606A327;
+	Thu, 10 Dec 2026 14:47:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UCzRyqFD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D1501F0092B;
-	Thu, 10 Dec 2026 14:47:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M+fDgg4b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 689D51F0092B;
+	Thu, 10 Dec 2026 14:47:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914068;
-	bh=2bI0cs8zF4LgtbURZ+uwCORSOasPB6cldEZPySgbuFk=;
+	s=korg; t=1796914071;
+	bh=Z170ZyZsjwqP2rtLTHV/GHMUgVGIWWrdERI9rQ5qWz4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UCzRyqFDPdyi56XWKZZMCwILS/O0/45ESpleh1I9lGT3r+hT86OPbJu5Pix4yujur
-	 TIs5AF6XCI0BaHNhljnxdSLSOIrA1ubdpcf25rz0ZNc9SS/ONgwD8WrOgM9HXhP3+r
-	 Okj02yZDdXi71kdswGdZQud6AiCuIAmRqau3egF8=
+	b=M+fDgg4bGGkhYgi03F0cxp5pHHYWlea9NkHQ/0Rtxj2zi0B9NP95Z0MiTNPHbR2wx
+	 aHmNUZfsvmITObIH4goDu8u5fKlch6+2NKRh9Wvu9rDxPs8jYthfosqQ+QaMZA/Sgz
+	 GWp0Hr04gVY+9U6yPM+ozMA+oTjbalwpcPyC6+4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jure Rebernik <jure.rebernik@luxonis.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 135/592] r8169: clear RxOverflow before unmasking interrupts
-Date: Thu, 10 Dec 2026 14:33:26 +0100
-Message-ID: <20261210134035.870032747@linuxfoundation.org>
+	Julian Anastasov <ja@ssi.bg>,
+	Axel Mierczuk <axel.mierczuk@1password.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 100/592] ipvs: skip cport 0 connections in ip_vs_conn_out_get()
+Date: Thu, 10 Dec 2026 14:32:51 +0100
+Message-ID: <20261210134034.930534641@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,97 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jure Rebernik <jure.rebernik@luxonis.com>
+From: Axel Mierczuk <axel.mierczuk@1password.com>
 
-commit 9d71a9bfd9cb92614d171af1b95b83db6a5d1d25 upstream.
+[ Upstream commit 5c8d6e2596e0935e2ace0b94e86ffb99e8434cd9 ]
 
-When the RTL8125B runs out of RX descriptors it sets RxOverflow
-(RxDescUnavail in the vendor driver) and stops receiving until
-RxOverflow is cleared in IntrStatus, even after the driver has returned
-the descriptors. Since commit 6994520a3328 ("r8169: disable interrupt
-source RxOverflow") nothing may clear it:
+ip_vs_conn_out_get() does not filter templates. A template with
+cport 0 is matched by a packet sent to client port 0 that traverses
+the out hook, and handle_response() then runs ip_vs_set_state() and
+the timeout update on a connection that must never see packets. A
+backup server receives such templates over the unauthenticated sync
+protocol. An ordinary connection scheduled for a client that uses
+source port 0 has cport 0 as well and is matched the same way.
 
- 1. The ring fills. The chip completes the last frames (RxOK), then
-    sets RxOverflow and stops receiving.
- 2. rtl8169_interrupt() read IntrStatus before RxOverflow was set, so it
-    clears only RxOK.
- 3. NAPI empties the ring and unmasks the interrupts.
- 4. The stopped receiver raises no new RxOK, and RxOverflow is not an
-    interrupt source, so reception stays stopped until another event,
-    such as TxOK, makes the handler clear all status bits.
+Apply the rule used by __ip_vs_conn_in_get(): a lookup for client
+port 0 matches only connections flagged IP_VS_CONN_F_NO_CPORT, which
+still wait for their cport, and a lookup for a nonzero client port
+matches only connections without this flag. Test p->vport, which was
+already compared with cp->cport, instead of reading cp->cport again.
 
-This was observed on an RTL8125B (XID 641) on an arm64 Qualcomm QCS8550
-with a 2.5 Gbit/s link, running v7.2.6 and receiving UDP at
-1500 Mbit/s: reception stopped for seconds in most 30 s runs. During
-stops in earlier runs, RxOverflow was set with all RX descriptors owned
-by the NIC, and clearing only RxOverflow from user space restarted
-reception. The order of steps 1 and 2 is inferred from that state.
-Reproducing the stall needs no kernel change.
+ip_vs_ftp_out() relies on the first case: it looks up the data
+connection with client port 0 to find the IP_VS_CONN_F_NO_CPORT entry
+created for an earlier PASV or EPSV reply. That lookup keeps working.
 
-Clear RxOverflow in rtl8169_poll() whenever rtl_rx() stops at a
-descriptor owned by the NIC, before napi_complete_done(). Clearing it
-only when NAPI completes is not enough: with threaded busy polling NAPI
-never completes and reception would stay stopped.
-
-The clear runs on all chips that use rtl8169_poll(), that is all except
-RTL8127 with more than one interrupt vector, but was tested only on
-RTL8125B. Where RxOverflow is not set, the write has no effect.
-
-Testing on v7.2.6 with two RTL8125B boards; a stall means reception
-stopped for at least 1 s:
-
- - Inbound UDP at 1500 Mbit/s, switching between the old and the new
-   behaviour on the same boot, 40 runs of 30 s each: old, 30 runs
-   stalled and 11% of the datagrams were lost; new, no run stalled and
-   0.012% were lost, almost all counted in rx_missed while the default
-   256-entry ring was briefly full.
- - Threaded busy polling with the NAPI thread starved for 20 ms of every
-   200 ms, inbound UDP at 800 and 1500 Mbit/s, 12 runs of 40 s each:
-   old, no frame was received in any run; new, frames were received
-   throughout.
-
-On this tree the patch was only built. rtl8169_poll() and
-rtl_ack_events() changed since v7.2 for multiple RX queues
-(36af5aac9545, 5df447aee076), but the changed lines behave the same on
-single-vector chips.
-
-The investigation was done with an AI coding assistant (Claude Code):
-it wrote the HIL test scripts, the debugfs instrumentation and the
-register tools used above, proposed this change and drafted this
-changelog. I reviewed the change and the evidence, and the test
-results above come from runs on our hardware.
-
-Fixes: 6994520a3328 ("r8169: disable interrupt source RxOverflow")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jure Rebernik <jure.rebernik@luxonis.com>
-Link: https://patch.msgid.link/20261126083755.1530514-1-jure.rebernik@luxonis.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Suggested-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Axel Mierczuk <axel.mierczuk@1password.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: adapted to the older flat hash-chain loop in ip_vs_conn_out_get(); the condition there still carries cp->ipvs == p->ipvs ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/realtek/r8169_main.c |   13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ net/netfilter/ipvs/ip_vs_conn.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/net/ethernet/realtek/r8169_main.c
-+++ b/drivers/net/ethernet/realtek/r8169_main.c
-@@ -4796,8 +4796,17 @@ static int rtl8169_poll(struct napi_stru
- 
- 	work_done = rtl_rx(dev, tp, budget);
- 
--	if (work_done < budget && napi_complete_done(napi, work_done))
--		rtl_irq_enable(tp);
-+	if (work_done < budget) {
-+		/* At least the RTL8125B stops receiving after running out of
-+		 * RX descriptors until RxOverflow is cleared. All descriptors
-+		 * are back with the chip now, so clear it, also when busy
-+		 * polling keeps NAPI from completing.
-+		 */
-+		rtl_ack_events(tp, RxOverflow);
-+
-+		if (napi_complete_done(napi, work_done))
-+			rtl_irq_enable(tp);
-+	}
- 
- 	return work_done;
- }
+diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+index f88c99a1ca5b7..e509755c00f37 100644
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -427,6 +427,8 @@ struct ip_vs_conn *ip_vs_conn_out_get(const struct ip_vs_conn_param *p)
+ 		if (p->cport == sport && cp->af == p->af &&
+ 		    ip_vs_addr_equal(p->af, p->vaddr, &cp->caddr) &&
+ 		    ip_vs_addr_equal(p->af, p->caddr, saddr) &&
++		    (!p->vport ^
++		     (!(cp->flags & IP_VS_CONN_F_NO_CPORT))) &&
+ 		    p->protocol == cp->protocol &&
+ 		    cp->ipvs == p->ipvs) {
+ 			if (!__ip_vs_conn_get(cp))
+-- 
+2.53.0
+
 
 
