@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916275;
-	b=XY5303ufWMk1xxCFqbUGWnfQH9pHGXTApJpm5f6TFsto7huZqYUnBmtKkcUIIe204GrR
-	 mRVF1TgPjLxMJQG0I5TUltcebHfmCu5/Y7Kl70HNYS5i2Uy7wClDFCTpHZ8f32Hp03bca
-	 djeba2ydq3/1J1Jd85Kj1pnxx5Q2AEJ4y80n3V80f6dMDQVffi6Ysxt/ERDzxpTDbyTXB
-	 Z3SgEZcpf73cLbEV2LN90yQ/UC4n2vLejcCTHjcs1sm0dGZBtTFkIMyTmS3//KKWe8yEz
-	 pRJO3NyiqJcPuEuIzNY8QfElt7BjMcM7065nLkhpFVfFRjGTJKIO5wn7MD2gTA8+NvA==
+	t=1796916278;
+	b=VWCiUs08JT2rN7DRAfN2g2t4dPQY3ztbteCNr3OE0C2FD0ONrCzrBzpy4M7gJ+DwJvGv
+	 yHX1moK0u4DIPMpKfLojuK8tMiP0o9IEv+LXY85otspCey7BhANirzyeFcgaG65A5Wgt7
+	 37Hxs+7dEXPZnh3WxMDPiY/J7l8q4/e1qOGMcWEdLE9RjVqClDBkYIAoPpGVvk7Fb3972
+	 GOQXqg+hKZ4X3TyPfgBMu1j6ZgtQwkEeNQrRD7r5r+82szhriH5fDn8UQdfcgqHxtFknj
+	 jHBTLQ99wRJvYxJcdgxo1VcCv3ie3RiCFMzkgHR23bD+l2apJXBome4jBe0BAuABlDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916275;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916278;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FWdazrvEIjzSEePKmeMO4GGyZAr/PwnEOH9xLpTtBnk=;
-	b=SWfT3rYecRgjYrZZHsc38URMsY8rXHskqhpmS/B5lo9QC6GJVU7gqU0zOesoAhh2S9wU
-	 yIrtAvpDoOj4ENrp9EJEswG5mjDw15xqx2SlqaBJ/xr4Xred+XcjXkOJwPPPEnipO4hPk
-	 D9pTROLePWkM+BM6w2YGe2t4Zv+zA8X7fii3E4K8enw19RPGO+cjS/yjQTr4yRhJLLUO9
-	 nikf3FDXT6JhQv8SGV1m4TUsxLZuJqWiicL1OOUxf46JwwrCJANrq2bpCIavXEj8Ie3+x
-	 kbkaRIFVtbx74cq3IXkSERZJ7hzCoxXHlg3tjELw4nYYZU5acV2wnWPIrtcmc4rMdgA==
+	bh=At9I7Z5IDhCQJb9SgBKK29kb9L5P3xWJ6ADmBhgvn7U=;
+	b=iiV4Ue7dMX/YFbIdJ6XNdCxtwFiXhmUMyc67UOsOiXagXxUINyeQ10NItEgVWd6SvFUT
+	 zxisINuymja2efXCDTckwF+GMQ4sNfjYyivDlZ8IUk7SY/4aAbi3gdUGdhM5cZqO0LvIS
+	 LmZg/cWLzrWY/1rnIbbzvFHUDoNE2DmVjtuxGvfyj7j6uTBMuboXO4kHO1iJUT+8ft3qr
+	 PDvbt0qsxseQZ3cR1HmOqOvGBVrizqfLJj+iiz/nYy+8lQiJkwweXea907y2n9cpXDRzQ
+	 gEYlI3n5X8QvWjX/Me9gPwf4pQy0slvn+vp4TCAgnrfWqfvxDpNfrxN7MJ66r3XPqeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWB8haBF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vP3dRW8w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69AB5606A31D;
-	Thu, 10 Dec 2026 15:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608A7606A31D;
+	Thu, 10 Dec 2026 15:24:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWB8haBF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA60D1F0092B;
-	Thu, 10 Dec 2026 15:24:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vP3dRW8w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BFC71F0092B;
+	Thu, 10 Dec 2026 15:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916275;
-	bh=FWdazrvEIjzSEePKmeMO4GGyZAr/PwnEOH9xLpTtBnk=;
+	s=korg; t=1796916278;
+	bh=At9I7Z5IDhCQJb9SgBKK29kb9L5P3xWJ6ADmBhgvn7U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NWB8haBF73vGmYs8k9/YM9uW8IjU+f+pg+OAdyV96EWE6MsCtnbm4zdBg7NzRToOS
-	 twqBP4kXFtUJqdikemzsxPcgJHhb9spFH7BYRT4BeSXByqKpwTxNSB7fBDFbeaiTSp
-	 rMa7S6vgfaZYcOIQyddd4+cIJbf1dUGBdD8A7cvQ=
+	b=vP3dRW8wNRLhUKmbXBPeyPI3a24bfRaNufg/WCMQ0jcBFHb7+uUtBqQMjt9IbSGgB
+	 i/jOQWQdo9A7ElUQ97mo+IaEkPLQ9pKRloGui0pwMDsGhuXKMMMZznfMERu6/pq89b
+	 bNzVpXSvrK6ioZ+OqNflu5Yr7u264VHbAnlPx/Ck=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Angel J <iamanaws@httpd.dev>,
-	Takashi Iwai <tiwai@suse.de>,
+	Jaewon Jung <jaewon8868@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 321/502] ALSA: hda/realtek: Fix the Dell XPS 8940 headset microphone
-Date: Thu, 10 Dec 2026 14:37:49 +0100
-Message-ID: <20261210134031.696893528@linuxfoundation.org>
+Subject: [PATCH 6.6 322/502] selftests/ftrace: Add missing spaces after ! in probe syntax tests
+Date: Thu, 10 Dec 2026 14:37:50 +0100
+Message-ID: <20261210134031.722099976@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,70 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Angel J <iamanaws@httpd.dev>
+From: Jaewon Jung <jaewon8868@gmail.com>
 
-[ Upstream commit ae28ba98f55a2f30fed57371899b8cecd7cbde64 ]
+[ Upstream commit 36990c8fda77d918b1e52d5d6df3a144b552d86e ]
 
-The Dell XPS 8940 (1028:09c5) has an ALC3861 codec (0x10ec0899).
-Its BIOS marks the headset microphone pin at NID 0x19 as disconnected
-(0x411111f0). With no external microphone input in the pin configuration,
-the generic parser creates a shared headphone/mic input on NID 0x1b
-instead. Headphone playback works, but the headset microphone is silent.
+Add the missing space between ! and grep. Otherwise, the shell tries
+to run !grep and reports "!grep: not found". This always skips the
+conditional checks without checking for kernel return probe argument
+support.
 
-Override NID 0x19 as a front microphone without independent presence
-detection. This gives the generic parser the dedicated microphone
-input and preserves NID 0x1b for simultaneous headphone playback.
-
-I encountered this issue on my XPS 8940. Similar symptoms were also
-reported by a user on Ubuntu:
-https://bugs.launchpad.net/bugs/1971232
-
+Link: https://lore.kernel.org/r/20261025075044.1750113-1-jaewon8868@gmail.com
+Fixes: 25f00e40ce79 ("tracing/probes: Support $argN in return probe (kprobe and fprobe)")
 Cc: stable@vger.kernel.org
-Assisted-by: Codex (GPT-6.1 Sol)
-Signed-off-by: Angel J <iamanaws@httpd.dev>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261103150336.507675-1-iamanaws@httpd.dev
-[ sashal: Applied the ALC882 fixup hunks verbatim to the unsplit Realtek driver. ]
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc  | 4 ++--
+ .../selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index adfa7168ea494..ab8b6f424eacd 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -1987,6 +1987,7 @@ enum {
- 	ALC889_FIXUP_MP41_VREF,
- 	ALC882_FIXUP_INV_DMIC,
- 	ALC882_FIXUP_NO_PRIMARY_HP,
-+	ALC898_FIXUP_DELL_XPS8940_MIC,
- 	ALC887_FIXUP_ASUS_BASS,
- 	ALC887_FIXUP_BASS_CHMAP,
- 	ALC1220_FIXUP_GB_DUAL_CODECS,
-@@ -2491,6 +2492,13 @@ static const struct hda_fixup alc882_fixups[] = {
- 		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc882_fixup_no_primary_hp,
- 	},
-+	[ALC898_FIXUP_DELL_XPS8940_MIC] = {
-+		.type = HDA_FIXUP_PINS,
-+		.v.pins = (const struct hda_pintbl[]) {
-+			{ 0x19, 0x02a19130 }, /* headset mic, no separate jack detect */
-+			{}
-+		},
-+	},
- 	[ALC887_FIXUP_ASUS_BASS] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
-@@ -2588,6 +2596,8 @@ static const struct hda_quirk alc882_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x1025, 0x0259, "Acer Aspire 5935", ALC889_FIXUP_DAC_ROUTE),
- 	SND_PCI_QUIRK(0x1025, 0x026b, "Acer Aspire 8940G", ALC882_FIXUP_ACER_ASPIRE_8930G),
- 	SND_PCI_QUIRK(0x1025, 0x0296, "Acer Aspire 7736z", ALC882_FIXUP_ACER_ASPIRE_7736),
-+	SND_PCI_QUIRK(0x1028, 0x09c5, "Dell XPS 8940",
-+		      ALC898_FIXUP_DELL_XPS8940_MIC),
- 	SND_PCI_QUIRK(0x1043, 0x13c2, "Asus A7M", ALC882_FIXUP_EAPD),
- 	SND_PCI_QUIRK(0x1043, 0x1873, "ASUS W90V", ALC882_FIXUP_ASUS_W90V),
- 	SND_PCI_QUIRK(0x1043, 0x1971, "Asus W2JC", ALC882_FIXUP_ASUS_W2JC),
+diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
+index 61877d1664511..26349cbbd8e0e 100644
+--- a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
++++ b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
+@@ -34,7 +34,7 @@ check_error 'f vfs_read ^$stack10000'	# BAD_STACK_NUM
+ 
+ check_error 'f vfs_read ^$arg10000'	# BAD_ARG_NUM
+ 
+-if !grep -q 'kernel return probes support:' README; then
++if ! grep -q 'kernel return probes support:' README; then
+ check_error 'f vfs_read $retval ^$arg1' # BAD_VAR
+ fi
+ check_error 'f vfs_read ^$none_var'	# BAD_VAR
+@@ -101,7 +101,7 @@ if grep -q "<argname>" README; then
+ check_error 'f vfs_read args=^$arg*'		# BAD_VAR_ARGS
+ check_error 'f vfs_read +0(^$arg*)'		# BAD_VAR_ARGS
+ check_error 'f vfs_read $arg* ^$arg*'		# DOUBLE_ARGS
+-if !grep -q 'kernel return probes support:' README; then
++if ! grep -q 'kernel return probes support:' README; then
+ check_error 'f vfs_read%return ^$arg*'		# NOFENTRY_ARGS
+ fi
+ check_error 'f vfs_read ^hoge'			# NO_BTFARG
+diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc
+index 8f1c58f0c2397..84cd7f15003b2 100644
+--- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc
++++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc
+@@ -108,7 +108,7 @@ if grep -q "<argname>" README; then
+ check_error 'p vfs_read args=^$arg*'		# BAD_VAR_ARGS
+ check_error 'p vfs_read +0(^$arg*)'		# BAD_VAR_ARGS
+ check_error 'p vfs_read $arg* ^$arg*'		# DOUBLE_ARGS
+-if !grep -q 'kernel return probes support:' README; then
++if ! grep -q 'kernel return probes support:' README; then
+ check_error 'r vfs_read ^$arg*'			# NOFENTRY_ARGS
+ fi
+ check_error 'p vfs_read+20 ^$arg*'		# NOFENTRY_ARGS
 -- 
 2.53.0
 
