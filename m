@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914141;
-	b=TKT2U3qSi1xQekEIDlK6PCqv4xUk1Zn0WUAEjSQ9KmtVL6bnhgs9u+3KfkqBKNYMs8uh
-	 NT5zF+rmOU5GS20vH/o8pQ4AUoI0TWx/ZoX6gOSuBTTJZT/7NN96gPRvo8h713Rdw53ba
-	 U6z6Id9OQTo62/5NULGK5MApf6GPlE4lFdfwMkOcgw72D+oEf+BCT1tvk3UkPIrugDvO3
-	 IbRWfflW5udOHL6YMWb+6EWJ1CIeUTAoYqgtEYH3qMV+iEGdLxzxIEtpdxeg7p+1pIB0g
-	 rhmyLjzari5D6MSTo51IqHLZFH8uhrXebT7k+7zjG+x2sHEM0CMCQmtK7cWMTC1yXqw==
+	t=1796914144;
+	b=yut10Sl5yY47sn4emWQQJ11S9LeKYqIW9NUMxMehbzbUDZYwJ9bvxPXBMBu/CBw11MhV
+	 U4LoLfd/tgfNT27x9/jjR2rqYQIVHhFeeqOXhYDwp2TPUprLNmETLwfrnSVG+yh7pZULq
+	 +O4oE+RPmG0aPqigdDFDotzIWSruVy/upEI2rIzR7NuPmWONyp73EBJRyEtRlKjNsi8Kt
+	 0P75hvdRp2NeIXsl07eBUCOAlfXGUKbYL9XgT1mkyg9V5x+ZfAkW2Us6s6gu0y4KHmHh6
+	 p1mHj24oOioiPjJyYSpcJsgLsKMjzS+NlGNDdsJScU3q46zqaOdGpLJHSei//p/inxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914144;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=85bFH0nwd2Re+5c+/8VfrQ106bfl4d+zAjgyAcu/WRc=;
-	b=uRqlX9+I0nGa+LmjQirAyIGyJmXFu3Y6dIN3feG24cEmiV0Owxxt8IKDhcg+zDhDCsoI
-	 NNskPIoScfbj3RyzBIQRLJ+eEg+AnyV8omLXuy2e9kxao6+6pf01g4cwkkEqz0eEbbz29
-	 aM47yZ4I6UASheewPDeDNy/RKbnHIH6golR+g4qinHX7vcR62i1YmluvK7oLjtsZ649XQ
-	 U4G49ev63iabr154z4rB+G1J4aDv4M3l4kIbKrNQSvR3Deu02t7LnvuNndUEA+eERp0fO
-	 0qpRRTZZws1I9wMVMJ6i7dsMPdBjqVoIYWQE1KQV+rSu2A32X/eC7Smgo5PXTReRKmQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=U0EToyKomUZNwfea2VLWuRpAJ1RWTOJ4tlqqm6m/Rg0=;
+	b=MxM0RPzINqdvnraAjDFdT9FYw6Sb75HYAK11rmnR5nJWJZN8JC/M08xGh+NND6UVq8TV
+	 0NGqe33+NWe1tf3/k6r3UDEQj11FyWKtZXNOcGHl8qHT1e6ZZpcwUAEgRc2ni8cXXQRkt
+	 OfJjIQ5n0/LSd8lwiGuCTT1vIfMHkFj9FCjiajegeSccXCPvcrpwTrkkGK7Mg3YrS1UrD
+	 F6xUmrvr+00eY5VyzNJUtGl2auCZI/BhHSm+DH+GMJsUVdgCBO7AgSjFGCwoyQm7kBC0e
+	 /9E/8QkFMs38LLoKPrvI8ww4AbnNvMX9IVot2sYDXvGVodNkMLGYfzvHxA3KTx0y9fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GfYGWljI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FImjWRKQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF1F606A31A;
-	Thu, 10 Dec 2026 14:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF992606A31A;
+	Thu, 10 Dec 2026 14:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GfYGWljI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995DB1F0092B;
-	Thu, 10 Dec 2026 14:49:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FImjWRKQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40BD71F0092B;
+	Thu, 10 Dec 2026 14:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914141;
-	bh=85bFH0nwd2Re+5c+/8VfrQ106bfl4d+zAjgyAcu/WRc=;
+	s=korg; t=1796914143;
+	bh=U0EToyKomUZNwfea2VLWuRpAJ1RWTOJ4tlqqm6m/Rg0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GfYGWljI7kQcjZZYuaFxZDWSRm3YJbwlJGvFQccLotF++sU4uFfXVgJksjVnx34lO
-	 Em9MK0f28PBCVRS+5X4JTXKWyxhHTkTQQV8kRfaBQ6zklVRkoAnhlxUBQMriwZIuzz
-	 lrpOsR6MAf95R+GC+pXbHUjOBi4LBqxJqPTzRwJ8=
+	b=FImjWRKQVkBwgveZ0MsD1XEvJTA8E8qnyRdeXN2jBAE2SQMWDHzTEXpicGqToib/q
+	 aa6u+KA7TSxZs0+rMP5ZbVtg+k92RPeBAqtlmdKWRCuufd2Oj6WftU1CyBQZHNo30f
+	 A5Uh3nVJL0gznRszLMDYs2QbX4w9mGJLXe2Jv7QA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.12 162/592] mm: flush stale TLB entries before installing a CoWed folio
-Date: Thu, 10 Dec 2026 14:33:53 +0100
-Message-ID: <20261210134036.585596193@linuxfoundation.org>
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.12 163/592] net: skbuff: limit folio refcount when splicing pages into skbs
+Date: Thu, 10 Dec 2026 14:33:54 +0100
+Message-ID: <20261210134036.611139083@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -64,7 +62,6 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
@@ -73,91 +70,69 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit a643a82e27eeb681cff6f8c1270eb565579d6157 upstream.
+commit 7cdb6670b716c39b1fdb7e033d2f0f2b5d602ba2 upstream.
 
-Zapping PTEs in zap_pte_range() defers the TLB flush until after dropping
-the PTL for clean page-cache folios.
+Various networking features use MSG_SPLICE_PAGES to add pages to skbs,
+whereby skb_append_pagefrags() takes a page reference for each fragment it
+adds. Pages spliced from pipes were already checked when entering the
+pipe, but in-kernel users like sunrpc pass pagecache pages directly. This
+allows for exceeding folio refcount limits.
 
-A concurrent write fault in a MAP_PRIVATE mapping can then CoW the
-page-cache folio and install a new anon folio without a prior TLB
-flush:
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-	CPU0				CPU1
-	LOAD(ADDR)
-	 -> #PF
-	    installs R/O PTE -> A
-					fuse_open()
-					 -> invalidate_inode_pages2()
-					    -> zap_pte_range()
-					       clears R/O PTE
-					       // delayed flush
-	// Other CPUs (incl CPU0) still cache ADDR -> A
-	STORE(ADDR)
-	 -> #PF
-	    do_cow_fault()
-	    copies A to B, installs R/W PTE -> B
-	    // no TLB flush: PTE was none
+Let's use try_get_page() in skb_append_pagefrags() and fail with -EFAULT.
+Don't use -EMSGSIZE, as TCP would just retry with a new skb. The only
+caller, skb_splice_from_iter(), handles that.
 
-CPUs with stale TLB entries will still read from the old folio while writes
-go to the new folio, until the TLB is flushed.
+For nfsd, such a failure while sending a reply tears down the
+connection. That can only happen if someone pushed the refcount of an
+exported folio close to the limit, so it's not relevant in practice;
+nfsd could handle that more gracefully in the future.
 
-We really must process pending TLB flushes if we are not faulting the
-same folio back in.
-
-Fix it by flushing the TLB before installing an anon (CoW'ed) folio in
-set_pte_range() if a TLB flush is pending. Zapping itself stays as fast
-as before.
-
-Other faults are not affected: unmap_mapping_*() users only remove
-folios from the page-cache after their own TLB flush, so until then, a
-refault maps the same folio again. The exception is a concurrent
-invalidation that removes the already-unmapped folio from the
-page-cache before the zapper flushed the TLB; that is an unlikely corner
-case that we'll not handle for now.
-
-Note that we don't care about MADV_DONTNEED followed by a new read
-fault, as MADV_DONTNEED only guarantees its semantics once the operation
-completed. CoW faults will flush the TLB either way.
-
-For example, imagine that MADV_DONTNEED zaps a page-cache folio and
-doesn't flush the TLB (but still holds a reference). If the page-cache
-replaces the folio, a new read fault might map the new folio without
-flushing the TLB. That's okay, as MADV_DONTNEED did not complete yet.
-Same applies to MADV_DONTNEED of CoW'ed folios when re-faulting the
-page-cache folio.
-
-Memory reclaim, which removes folios from the page-cache before performing
-its own batched TLB flush, will be handled separately.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Debugged-by: Cenk Yılmaz <cenk@deepfinresearch.com>
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Tested-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261118-file_folio_flush-v1-1-e9e739ed14e0@kernel.org
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Acked-by: Pedro Falcato <pfalcato@suse.de>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- mm/memory.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ net/core/skbuff.c |   12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -5095,6 +5095,12 @@ void set_pte_range(struct vm_fault *vmf,
- 	/* copy-on-write page */
- 	if (write && !(vma->vm_flags & VM_SHARED)) {
- 		VM_BUG_ON_FOLIO(nr != 1, folio);
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4594,8 +4594,13 @@ int skb_append_pagefrags(struct sk_buff
+ 	if (skb_can_coalesce(skb, i, page, offset)) {
+ 		skb_frag_size_add(&skb_shinfo(skb)->frags[i - 1], size);
+ 	} else if (i < max_frags) {
 +		/*
-+		 * Concurrent zapping might have dropped the PTL but not flushed
-+		 * the TLB yet. Flush before installing a new folio.
++		 * Don't use -EMSGSIZE, as callers would just retry with a new
++		 * skb.
 +		 */
-+		if (mm_tlb_flush_pending(vma->vm_mm))
-+			flush_tlb_page(vma, addr);
- 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
- 		folio_add_lru_vma(folio, vma);
++		if (!try_get_page(page))
++			return -EFAULT;
+ 		skb_zcopy_downgrade_managed(skb);
+-		get_page(page);
+ 		skb_fill_page_desc_noacc(skb, i, page, offset, size);
  	} else {
+ 		return -EMSGSIZE;
+@@ -7336,8 +7341,9 @@ static void skb_splice_csum_page(struct
+  * possible, copying them to fragments if not possible (such as if they're slab
+  * pages).
+  *
+- * Returns the amount of data spliced/copied or -EMSGSIZE if there's
+- * insufficient space in the buffer to transfer anything.
++ * Returns the amount of data spliced/copied, -EMSGSIZE if there's
++ * insufficient space in the buffer to transfer anything, or -EFAULT if we
++ * could not take a page reference.
+  */
+ ssize_t skb_splice_from_iter(struct sk_buff *skb, struct iov_iter *iter,
+ 			     ssize_t maxsize, gfp_t gfp)
 
 
