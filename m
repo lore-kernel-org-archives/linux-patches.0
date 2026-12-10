@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910558;
-	b=ChBjIQ8lojL/MEXxkH14QGnUyb/wtRNtd8IfrBF+hxX/ilmSQ3rnjbpMLJmnUBrEwYY2
-	 MGFggDvcMyCPvRPH1lIEYdDI0BVrCselBwOIaAlIcELpzIMjUOJC2nM3k6AbAbKo3SY+/
-	 0Ddadzk2xypy9NBywgSaq1dgDYsvM2e+gEtW+5ZRZWoNvWx5VwRVwuOVJDg4T9EC9ojOX
-	 oNVXwG9dqjO7VjtMVMdplubZ7HuGg9ELs/ewX51CZhNvB5gl/NaibS6NWM8SScOSXw/6M
-	 tYJUDxuIJmdXBrqzuA9WvFVIbhhMlN0R2uKdp5tQWjbl89pP7PUe+5IkJlty3EMrAJQ==
+	t=1796910561;
+	b=0j1z0Q8R4neCUM+O1DMjrEPFsZpIa62/epcwMXIA+MxuFmXDm5fIWoBdl3VcpkexXiCI
+	 D5gEDUlRYvkGiUcksQtgrUZ+k3Ytc7FTDn6E2o/8J/szj8+2oyVC+YfGnmdBffpcIlx7K
+	 6gsv1+JlXEIAOPoItrGhnC9YdbYt3O0szDRJUZ4IojNLAGSjkQIy+A8HIDV8YIMfwnfNG
+	 ZQTcNUe2jvZkCESUqr1JQhT7u+aim059iHZhgNKW1iJUJv3FPrqpvzDfri9t3Q5C/2yHx
+	 333XbvwvY12qLuQ+r0UFxpo9rtv3kIpbgE4Tj7RGMo380kIMrRm0tBN87ucFcy6GEbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910558;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910561;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SmWukmmaiyyhaKv6egswDq2CA3CuU7Ez4TERggBDu5I=;
-	b=GdwZKz0fsnkymknx5ieNuEh9pxiYq/IL73QgkCBQlZId9kGkxBJRyOIf6BH1oBMeEe3+
-	 RV8O4Ktv8zi3k5wCxqcsxMYokMky5HgXJzwhAMKY7Mlus0zZXi8w5XEn2GmQ6ds7/2PIA
-	 WZKWASl0mY8sXRXdcHJ4gOLMzclzza48zEcSlMIYfehXzHJwvp84ma+8oSBZOQQwuOA3o
-	 fpPqKHnFkEqOuQjujCSQUsSggvVFh+LHh62eGR+kx/aOoi4Wqd6ByCO6rKL/U3r0ipI64
-	 L2dPzTBoeWOAtNlN2cPFq/U6kegGZJyb2b28+aEJ4tru1ncFHm1O3Hs+Bk0X9jrYVpQ==
+	bh=zBEzz8Fo4jTrDQ1C1y/spXMfethq4ZQ0tvrbgSEoeRI=;
+	b=u5yv+IqMaX2qWApbYeYm4mJcAEhWrAaf9aT9/59+LNbtsAzITLLEq2KoAJOdFUo98dl+
+	 ElRDS4cJ9zxZtx31TmHdLWbYOhu6hSZhJJThmMTOqYHeAF5R6eoXJkJtyh1tHXmUsU1N5
+	 nuRHjcDHiJV6y0D/yCg31RhIRNck1QPBE174Ttxw6yZSv6WQ0aQmbz6FliJSD9Ms/wT9F
+	 G8r0P5VaGuX1LkgIPYfaSS+/+sAkAuxiN6SbHUpJKo+P+iX5SIH4uKLTVD6jWjME3umjN
+	 KkgSfaV+g0aYwWx7qxN11t35kS63LavoCd30yZJsXUTIovqwNBdRWvSgig6dXbiXIEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNYnLAnC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR22ew9e;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5636E606A31A;
-	Thu, 10 Dec 2026 13:49:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DAA7606A31D;
+	Thu, 10 Dec 2026 13:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNYnLAnC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A537B1F0092B;
-	Thu, 10 Dec 2026 13:49:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wR22ew9e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718D61F0092B;
+	Thu, 10 Dec 2026 13:49:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910558;
-	bh=SmWukmmaiyyhaKv6egswDq2CA3CuU7Ez4TERggBDu5I=;
+	s=korg; t=1796910561;
+	bh=zBEzz8Fo4jTrDQ1C1y/spXMfethq4ZQ0tvrbgSEoeRI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PNYnLAnCoXfQ8ExCHRvY+0n7ii1nJYnV6YilWoe8AkGphuzJFgxQwBKxm0hKOSaS+
-	 Yp6ibOnhFTQ+2383aLVz8ZBRFYS4L5/IKay8SUBQ2aBfO4pHFpLLKa9hzFVwmurjqP
-	 a3qz6aj2VimJFIkvRPo9kl2AYKdhIaSEq7/rFSDs=
+	b=wR22ew9eFaPL6WrwC9H+Uj3cbXWfo3Iu026okfItth1dR6/TdIXAC/2R+NHFMSSh2
+	 RdEDAh3sX+DqoK/lV01QbhCtYaa0azDBDLYvPtDb1LmqGqOU9NGg9MkKOsI9tgtMqI
+	 doz38k7ltRb/HUTLc4nqWBvw73W0MgyO5DiV63Uo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	"William A. Kennington III" <william@wkennington.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 7.3 118/509] USB: cdc-acm: refuse writes after disconnect
-Date: Thu, 10 Dec 2026 14:34:25 +0100
-Message-ID: <20261210134026.499794420@linuxfoundation.org>
+	Cen Zhang <zzzccc427@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 154/509] xfrm: keep old state references until migration deletion completes
+Date: Thu, 10 Dec 2026 14:35:01 +0100
+Message-ID: <20261210134027.448558190@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,107 +68,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: William A. Kennington III <william@wkennington.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-commit b92566b2648c5661a571f693336dba7a32d5dc3b upstream.
+[ Upstream commit 8c031a30a93c09e5f7db9499de7622d3b8b34d57 ]
 
-Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
-warning)") stopped clearing acm->dev in acm_disconnect() and replaced
-ACM_READY() with acm->disconnected, but left the write path checking
-!acm->dev and dropped the disconnect check from acm_tty_write_room().
-Because acm_disconnect() frees the write buffers with
-usb_free_coherent() and acm_probe() only pins acm->control, a late
-acm_tty_write() call dereferences freed memory.
+xfrm_migrate() must retain the references returned by
+xfrm_migrate_state_find() until it finishes using the old states. The
+successful migration path instead calls xfrm_states_put() before
+xfrm_states_delete(), leaving the latter to use unreferenced pointers
+from x_cur[].
 
-This can happen when a CDC-ACM device disconnects while a file
-descriptor remains open with a line discipline such as mctp-serial
-attached. Hangup closes the line discipline, but a subsequent reopen of
-the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
-c_line before acm_tty_open() fails with -ENODEV. Because the original
-descriptor keeps tty->count non-zero, the reinitialized mctp-serial
-instance stays attached and faults in memcpy() inside acm_tty_write() on
-the freed wb->buf when transmitting.
+With CONFIG_XFRM_MIGRATE enabled, a privileged XFRM_MSG_MIGRATE or
+SADB_X_MIGRATE request can reach this path for an SA with a finite hard
+lifetime and no other users. If migration is preempted after the put,
+the old SA can expire and be reclaimed before deletion resumes:
 
-Pin acm->data alongside acm->control until acm_port_destruct() so the
-unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
-check acm->disconnected at the start of the write_lock critical section,
-report zero room in acm_tty_write_room() once disconnected, and set
-acm->disconnected under write_lock in acm_disconnect() so any concurrent
-writer finishes before the URBs are poisoned and the buffers are freed.
+  Migration task                 Hard-expiry timer / GC worker
+  --------------                 -----------------------------
+  xfrm_migrate_state_find()
+    hold old SA in x_cur[]
+  migrate state and policy
+  xfrm_states_put(x_cur, ...)
+    drop lookup reference
+                                 xfrm_timer_handler()
+                                   __xfrm_state_delete(old SA)
+                                     drop SAD reference
+                                 xfrm_state_gc_task()
+                                   synchronize_rcu()
+                                   free old SA
+  xfrm_states_delete(x_cur, ...)
+    xfrm_state_delete(old SA)
+      spin_lock_bh(&x->lock) /* use after free */
 
-Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
-Cc: stable <stable@kernel.org>
-Signed-off-by: William A. Kennington III <william@wkennington.com>
-Acked-by: Oliver Neukum <oneukum@suse.com>
-Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The configuration mutex does not serialize migration with the timer or
+GC worker, and migration holds no RCU read lock across this interval.
+xfrm_state_delete() accesses the freed lock before it can check whether
+the state is already dead. Expiry before the migration put can open the
+same window, with that put dropping the last reference.
+
+Delete the old states before putting their lookup references. Each state
+then remains allocated through the lock access and the dead-state check,
+including when expiry has already removed it from the SAD.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
+    Read of size 1 at addr ffff88810967af48 by task python3/443
+
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     kasan_report+0xe0/0x110
+     __kasan_check_byte+0x36/0x50
+     lock_acquire+0x113/0x2f0
+     _raw_spin_lock_bh+0x38/0x50
+     xfrm_state_delete+0x26/0x60
+     xfrm_migrate+0xd26/0x1950
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
+
+    Allocated by task 424:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_slab_alloc+0x89/0x90
+     kmem_cache_alloc_noprof+0x20b/0x5f0
+     xfrm_state_alloc+0x28/0x5d0
+     xfrm_add_sa+0xb81/0x5660
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     ____sys_sendmsg+0x88b/0x9d0
+     ___sys_sendmsg+0x125/0x1d0
+     __sys_sendmsg+0x13e/0x1e0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 66:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kmem_cache_free+0x242/0x580
+     xfrm_state_gc_task+0x534/0x780
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff88810967aec0
+     which belongs to the cache xfrm_state of size 936
+    The buggy address is located 136 bytes inside of
+     freed 936-byte region [ffff88810967aec0, ffff88810967b268)
+    ==================================================================
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/class/cdc-acm.c |   18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ net/xfrm/xfrm_policy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -762,6 +762,7 @@ static void acm_port_destruct(struct tty
- 	if (acm->minor != ACM_MINOR_INVALID)
- 		acm_release_minor(acm);
- 	usb_put_intf(acm->control);
-+	usb_put_intf(acm->data);
- 	kfree(acm->country_codes);
- 	kfree(acm);
- }
-@@ -848,6 +849,11 @@ static ssize_t acm_tty_write(struct tty_
- 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index f6f40ba713d5a..510dcfd3ee992 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -4729,8 +4729,8 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
  
- 	spin_lock_irqsave(&acm->write_lock, flags);
-+	if (acm->disconnected) {
-+		spin_unlock_irqrestore(&acm->write_lock, flags);
-+		return -ENODEV;
-+	}
-+
- 	wbn = acm_wb_alloc(acm);
- 	if (wbn < 0) {
- 		spin_unlock_irqrestore(&acm->write_lock, flags);
-@@ -855,12 +861,6 @@ static ssize_t acm_tty_write(struct tty_
+ 	/* Stage 4 - delete old state(s) */
+ 	if (nx_cur) {
+-		xfrm_states_put(x_cur, nx_cur);
+ 		xfrm_states_delete(x_cur, nx_cur);
++		xfrm_states_put(x_cur, nx_cur);
  	}
- 	wb = &acm->wb[wbn];
  
--	if (!acm->dev) {
--		wb->use = false;
--		spin_unlock_irqrestore(&acm->write_lock, flags);
--		return -ENODEV;
--	}
--
- 	count = (count > acm->writesize) ? acm->writesize : count;
- 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
- 	memcpy(wb->buf, buf, count);
-@@ -890,6 +890,9 @@ static ssize_t acm_tty_write(struct tty_
- static unsigned int acm_tty_write_room(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
-+
-+	if (acm->disconnected)
-+		return 0;
- 	/*
- 	 * Do not let the line discipline to know that we have a reserve,
- 	 * or it might get too enthusiastic.
-@@ -1400,6 +1403,7 @@ made_compressed_probe:
- 	acm->data = data_interface;
- 
- 	usb_get_intf(acm->control); /* undone in destruct() */
-+	usb_get_intf(acm->data);
- 
- 	minor = acm_alloc_minor(acm);
- 	if (minor < 0) {
-@@ -1627,7 +1631,9 @@ static void acm_disconnect(struct usb_in
- 	if (!acm)
- 		return;
- 
-+	spin_lock_irq(&acm->write_lock);
- 	acm->disconnected = true;
-+	spin_unlock_irq(&acm->write_lock);
- 	/*
- 	 * there is a circular dependency. acm_softint() can resubmit
- 	 * the URBs in error handling so we need to block any
+ 	/* Stage 5 - announce */
+-- 
+2.53.0
+
 
 
