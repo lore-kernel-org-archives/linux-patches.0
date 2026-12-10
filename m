@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914968;
-	b=us0C3MX2ABrIWqtO9kHn6aZ8UQIn8d8Xzj1gxf0guYnwKeD3IsWcSsC8PZ+lcnRfoiTm
-	 Zf6aoNFsSiW8gHT6+ruVj79bGgBzRSbIuPpA/r5xKPwqyF8AnscmHulRoVSDOZIy2diC6
-	 Hy6E+H0LnysM+I3y/g/hEwT5Qc5fzwziYsPRz6/DqaCBfMsUUr5QM9MjaPUDF3slGCWTe
-	 99nCDcQkAW9PXTc9UaWgqPXkz+olA3Cx191uCvIcQlLmIxsuOLIdeh+HS01qLJGXmMQYF
-	 x4ho2e5sRRd7FOLCy5MrfSFDoEHKAEVXxhAs+5R0qn4noFV5NSEo+VcNUJz20h+EU4g==
+	t=1796914970;
+	b=YI2WojJRbn7BxiJhfJeBiJDCs3GCSx0CnTEYiraXWZi5BfSG1iD1QoIxyD9puaunY+a4
+	 wEtlhZuMZdWTbJskcpo0zUB2eLFYA6pFG42Z+7lLKeQmMzGU2kQYZf9QHrBzQpnkA3Qy1
+	 TxLl5vICLFdKWRwiuLbgmfVDWTcpS2BwFDe10nBa87Bfuezvwymchyqkuv4CEKpwyiRN5
+	 NQeOQoFnpAdKdXxJ0xh1UVSIUDnfQtxHZBaMcq+QhXO2Fw0IuqdtAr3GX24p7uTsQOzAs
+	 lODyycTfI7iN9c/yNUs9TEGoYz1CaDYC/AqhmfStzThVQonACKZvled8YDv8osMtRcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914970;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=93/ph2NLjTKPeuSfSG2gGOHGVg63neVR6dRa83S7dpI=;
-	b=GZmTCfJfwSAXwP5dBaXZQQEVxwSy87NQddT4BrrAPfsmWcLvQXk+6WxY6cw52wDhUFsh
-	 ylhAj0jXoyPX9TRTgXcWIHq1g2uDgfQ5D8H7ikQZ+WgECiYRZdRnvqXHAmNI5Ey5PV3k/
-	 BIHqc3ofX6Q1YmEhfihkAlzyBORexSjRhfBKltOIWU+isN5zCrwSv9F1NEafwp/SOfV0m
-	 Lr1qptmGcJ5jC+Qmy7exS/V5yqN75JwyqzdaiLHOmlDA7S5RZHQMtHDw57EKrzbegEbRp
-	 orN0Uyp7cSJuC/ohblA3i/BYkKsh7Wti1kOSOVTywnsSTUq34AxCdSHiKn7xNPjzGOg==
+	bh=8SXRaMwLx5dFU3gyeEUue4ehRNPLog2cRH1YCW20fH0=;
+	b=EprkAlM95t0gg7U+ddv9S/TKDNJ+lJAOF/JJoWIkZp90o6/7E3aKrYHRxuteouw9M3Jx
+	 f8d7fzJZ/9HkK7Qs1cPPPlKN8KJIfjFZU7bO8qVBFBO701PZUK91710uU5dKZMMIoHfKE
+	 3cQ+7oJEB/vuyF2n+QJXvdlnctAGk02FnvJ+213Sg8ARr+ghM92qJkgW8FgUO4TGBzNej
+	 g735dV+TmRcuvgvBNpWfBvl620rbHLLwO5Z3rQ1eG5jP8cT4qzbh5PkfsjAEDS8UvciBS
+	 15LiULtJg7FNx9UZBnOO2zEk+rj4TEWBUNpJVsfrQitS0R8jC13EQb7cjDXtJKV/5Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdXZxdqD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0UdHE2U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2997606A31A;
-	Thu, 10 Dec 2026 15:02:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9EBE606A32F;
+	Thu, 10 Dec 2026 15:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sdXZxdqD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465671F00936;
-	Thu, 10 Dec 2026 15:02:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c0UdHE2U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095D31F0092B;
+	Thu, 10 Dec 2026 15:02:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914967;
-	bh=93/ph2NLjTKPeuSfSG2gGOHGVg63neVR6dRa83S7dpI=;
+	s=korg; t=1796914970;
+	bh=8SXRaMwLx5dFU3gyeEUue4ehRNPLog2cRH1YCW20fH0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sdXZxdqD4cjg1ykmCqDgSE3ULBkLgp6cqQQHWcRVJCsjprAQZHztBK0iFpX0pF84C
-	 OuJbhlgNSGo+Pif02Ijb7JiviKRx/MRics4HZxrfDuo+dgnBSOH6cWYrMk8ahXHW4e
-	 Ci7TGM6Ow2XBYggpXZStqYVTJT5qNuBGcLf3BmSU=
+	b=c0UdHE2U57Yw9l5Lhk3BgM9XutqVXgb5U7URR5AhFxdUA6mw5cVvq1Wjq0B+twgRS
+	 ASRzurD/W+I6tSZQwr4bxSDh6KSzA6tb5v/Rxj+foRAt7OYpEXuCLKlcMbPU0eT/Up
+	 Xf9SZxxMpsp72h+9qndVVcYvfkLRCplPxU9UPmAw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anton Protopopov <aspsk@isovalent.com>,
+	Feng Yang <yangfeng@kylinos.cn>,
 	Andrii Nakryiko <andrii@kernel.org>,
+	Song Liu <song@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 456/592] bpf: Refactor check_pseudo_btf_id
-Date: Thu, 10 Dec 2026 14:38:47 +0100
-Message-ID: <20261210134043.822178867@linuxfoundation.org>
+Subject: [PATCH 6.12 457/592] bpf: Streamline allowed helpers between tracing and base sets
+Date: Thu, 10 Dec 2026 14:38:48 +0100
+Message-ID: <20261210134043.847183807@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,221 +69,166 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anton Protopopov <aspsk@isovalent.com>
+From: Feng Yang <yangfeng@kylinos.cn>
 
-[ Upstream commit 76145f7255326761dafb76721a785799d8a00d5f ]
+[ Upstream commit 6aca583f90b0eb159cfd79c1b7f28d7c0108aed6 ]
 
-Introduce a helper to add btfs to the env->used_maps array. Use it
-to simplify the check_pseudo_btf_id() function. This new helper will
-also be re-used in a consequent patch.
+Many conditional checks in switch-case are redundant
+with bpf_base_func_proto and should be removed.
 
-Signed-off-by: Anton Protopopov <aspsk@isovalent.com>
+Regarding the permission checks bpf_base_func_proto:
+The permission checks in bpf_prog_load (as outlined below)
+ensure that the trace has both CAP_BPF and CAP_PERFMON capabilities,
+thus enabling the use of corresponding prototypes
+in bpf_base_func_proto without adverse effects.
+bpf_prog_load
+	......
+	bpf_cap = bpf_token_capable(token, CAP_BPF);
+	......
+	if (type != BPF_PROG_TYPE_SOCKET_FILTER &&
+	    type != BPF_PROG_TYPE_CGROUP_SKB &&
+	    !bpf_cap)
+		goto put_token;
+	......
+	if (is_perfmon_prog_type(type) && !bpf_token_capable(token, CAP_PERFMON))
+		goto put_token;
+	......
+
+Signed-off-by: Feng Yang <yangfeng@kylinos.cn>
 Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20241213130934.1087929-4-aspsk@isovalent.com
+Acked-by: Song Liu <song@kernel.org>
+Link: https://lore.kernel.org/bpf/20250423073151.297103-1-yangfeng59949@163.com
 Stable-dep-of: 419c69483a62 ("bpf: Limit reads of variables of the kernel")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/verifier.c | 132 ++++++++++++++++++++++++------------------
- 1 file changed, 76 insertions(+), 56 deletions(-)
+ kernel/trace/bpf_trace.c | 72 ----------------------------------------
+ 1 file changed, 72 deletions(-)
 
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 31d086cea6d66..b8beb8fb2631f 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -19401,50 +19401,68 @@ static int find_btf_percpu_datasec(struct btf *btf)
- 	return -ENOENT;
- }
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index 779e8a622de15..6e17466e783d5 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -1449,56 +1449,14 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 	const struct bpf_func_proto *func_proto;
  
-+/*
-+ * Add btf to the used_btfs array and return the index. (If the btf was
-+ * already added, then just return the index.) Upon successful insertion
-+ * increase btf refcnt, and, if present, also refcount the corresponding
-+ * kernel module.
-+ */
-+static int __add_used_btf(struct bpf_verifier_env *env, struct btf *btf)
-+{
-+	struct btf_mod_pair *btf_mod;
-+	int i;
-+
-+	/* check whether we recorded this BTF (and maybe module) already */
-+	for (i = 0; i < env->used_btf_cnt; i++)
-+		if (env->used_btfs[i].btf == btf)
-+			return i;
-+
-+	if (env->used_btf_cnt >= MAX_USED_BTFS)
-+		return -E2BIG;
-+
-+	btf_get(btf);
-+
-+	btf_mod = &env->used_btfs[env->used_btf_cnt];
-+	btf_mod->btf = btf;
-+	btf_mod->module = NULL;
-+
-+	/* if we reference variables from kernel module, bump its refcount */
-+	if (btf_is_module(btf)) {
-+		btf_mod->module = btf_try_get_module(btf);
-+		if (!btf_mod->module) {
-+			btf_put(btf);
-+			return -ENXIO;
-+		}
-+	}
-+
-+	return env->used_btf_cnt++;
-+}
-+
- /* replace pseudo btf_id with kernel symbol address */
--static int check_pseudo_btf_id(struct bpf_verifier_env *env,
--			       struct bpf_insn *insn,
--			       struct bpf_insn_aux_data *aux)
-+static int __check_pseudo_btf_id(struct bpf_verifier_env *env,
-+				 struct bpf_insn *insn,
-+				 struct bpf_insn_aux_data *aux,
-+				 struct btf *btf)
- {
- 	const struct btf_var_secinfo *vsi;
- 	const struct btf_type *datasec;
--	struct btf_mod_pair *btf_mod;
- 	const struct btf_type *t;
- 	const char *sym_name;
- 	bool percpu = false;
- 	u32 type, id = insn->imm;
--	struct btf *btf;
- 	s32 datasec_id;
- 	u64 addr;
--	int i, btf_fd, err;
--
--	btf_fd = insn[1].imm;
--	if (btf_fd) {
--		btf = btf_get_by_fd(btf_fd);
--		if (IS_ERR(btf)) {
--			verbose(env, "invalid module BTF object FD specified.\n");
--			return -EINVAL;
--		}
--	} else {
--		if (!btf_vmlinux) {
--			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
--			return -EINVAL;
--		}
--		btf = btf_vmlinux;
--		btf_get(btf);
--	}
-+	int i;
- 
- 	t = btf_type_by_id(btf, id);
- 	if (!t) {
- 		verbose(env, "ldimm64 insn specifies invalid btf_id %d.\n", id);
--		err = -ENOENT;
--		goto err_put;
-+		return -ENOENT;
+ 	switch (func_id) {
+-	case BPF_FUNC_map_lookup_elem:
+-		return &bpf_map_lookup_elem_proto;
+-	case BPF_FUNC_map_update_elem:
+-		return &bpf_map_update_elem_proto;
+-	case BPF_FUNC_map_delete_elem:
+-		return &bpf_map_delete_elem_proto;
+-	case BPF_FUNC_map_push_elem:
+-		return &bpf_map_push_elem_proto;
+-	case BPF_FUNC_map_pop_elem:
+-		return &bpf_map_pop_elem_proto;
+-	case BPF_FUNC_map_peek_elem:
+-		return &bpf_map_peek_elem_proto;
+-	case BPF_FUNC_map_lookup_percpu_elem:
+-		return &bpf_map_lookup_percpu_elem_proto;
+-	case BPF_FUNC_ktime_get_ns:
+-		return &bpf_ktime_get_ns_proto;
+-	case BPF_FUNC_ktime_get_boot_ns:
+-		return &bpf_ktime_get_boot_ns_proto;
+-	case BPF_FUNC_tail_call:
+-		return &bpf_tail_call_proto;
+-	case BPF_FUNC_get_current_task:
+-		return &bpf_get_current_task_proto;
+-	case BPF_FUNC_get_current_task_btf:
+-		return &bpf_get_current_task_btf_proto;
+-	case BPF_FUNC_task_pt_regs:
+-		return &bpf_task_pt_regs_proto;
+ 	case BPF_FUNC_get_current_uid_gid:
+ 		return &bpf_get_current_uid_gid_proto;
+ 	case BPF_FUNC_get_current_comm:
+ 		return &bpf_get_current_comm_proto;
+-	case BPF_FUNC_trace_printk:
+-		return bpf_get_trace_printk_proto();
+ 	case BPF_FUNC_get_smp_processor_id:
+ 		return &bpf_get_smp_processor_id_proto;
+-	case BPF_FUNC_get_numa_node_id:
+-		return &bpf_get_numa_node_id_proto;
+ 	case BPF_FUNC_perf_event_read:
+ 		return &bpf_perf_event_read_proto;
+-	case BPF_FUNC_get_prandom_u32:
+-		return &bpf_get_prandom_u32_proto;
+-	case BPF_FUNC_probe_read_user:
+-		return &bpf_probe_read_user_proto;
+-	case BPF_FUNC_probe_read_kernel:
+-		return security_locked_down(LOCKDOWN_BPF_READ_KERNEL) < 0 ?
+-		       NULL : &bpf_probe_read_kernel_proto;
+-	case BPF_FUNC_probe_read_user_str:
+-		return &bpf_probe_read_user_str_proto;
+-	case BPF_FUNC_probe_read_kernel_str:
+-		return security_locked_down(LOCKDOWN_BPF_READ_KERNEL) < 0 ?
+-		       NULL : &bpf_probe_read_kernel_str_proto;
+ #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
+ 	case BPF_FUNC_probe_read:
+ 		return security_locked_down(LOCKDOWN_BPF_READ_KERNEL) < 0 ?
+@@ -1508,10 +1466,6 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		       NULL : &bpf_probe_read_compat_str_proto;
+ #endif
+ #ifdef CONFIG_CGROUPS
+-	case BPF_FUNC_cgrp_storage_get:
+-		return &bpf_cgrp_storage_get_proto;
+-	case BPF_FUNC_cgrp_storage_delete:
+-		return &bpf_cgrp_storage_delete_proto;
+ 	case BPF_FUNC_current_task_under_cgroup:
+ 		return &bpf_current_task_under_cgroup_proto;
+ #endif
+@@ -1519,20 +1473,6 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_send_signal_proto;
+ 	case BPF_FUNC_send_signal_thread:
+ 		return &bpf_send_signal_thread_proto;
+-	case BPF_FUNC_perf_event_read_value:
+-		return &bpf_perf_event_read_value_proto;
+-	case BPF_FUNC_ringbuf_output:
+-		return &bpf_ringbuf_output_proto;
+-	case BPF_FUNC_ringbuf_reserve:
+-		return &bpf_ringbuf_reserve_proto;
+-	case BPF_FUNC_ringbuf_submit:
+-		return &bpf_ringbuf_submit_proto;
+-	case BPF_FUNC_ringbuf_discard:
+-		return &bpf_ringbuf_discard_proto;
+-	case BPF_FUNC_ringbuf_query:
+-		return &bpf_ringbuf_query_proto;
+-	case BPF_FUNC_jiffies64:
+-		return &bpf_jiffies64_proto;
+ 	case BPF_FUNC_get_task_stack:
+ 		return prog->sleepable ? &bpf_get_task_stack_sleepable_proto
+ 				       : &bpf_get_task_stack_proto;
+@@ -1540,12 +1480,6 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		return &bpf_copy_from_user_proto;
+ 	case BPF_FUNC_copy_from_user_task:
+ 		return &bpf_copy_from_user_task_proto;
+-	case BPF_FUNC_snprintf_btf:
+-		return &bpf_snprintf_btf_proto;
+-	case BPF_FUNC_per_cpu_ptr:
+-		return &bpf_per_cpu_ptr_proto;
+-	case BPF_FUNC_this_cpu_ptr:
+-		return &bpf_this_cpu_ptr_proto;
+ 	case BPF_FUNC_task_storage_get:
+ 		if (bpf_prog_check_recur(prog))
+ 			return &bpf_task_storage_get_recur_proto;
+@@ -1554,18 +1488,12 @@ bpf_tracing_func_proto(enum bpf_func_id func_id, const struct bpf_prog *prog)
+ 		if (bpf_prog_check_recur(prog))
+ 			return &bpf_task_storage_delete_recur_proto;
+ 		return &bpf_task_storage_delete_proto;
+-	case BPF_FUNC_for_each_map_elem:
+-		return &bpf_for_each_map_elem_proto;
+-	case BPF_FUNC_snprintf:
+-		return &bpf_snprintf_proto;
+ 	case BPF_FUNC_get_func_ip:
+ 		return &bpf_get_func_ip_proto_tracing;
+ 	case BPF_FUNC_get_branch_snapshot:
+ 		return &bpf_get_branch_snapshot_proto;
+ 	case BPF_FUNC_find_vma:
+ 		return &bpf_find_vma_proto;
+-	case BPF_FUNC_trace_vprintk:
+-		return bpf_get_trace_vprintk_proto();
+ 	default:
+ 		break;
  	}
- 
- 	if (!btf_type_is_var(t) && !btf_type_is_func(t)) {
- 		verbose(env, "pseudo btf_id %d in ldimm64 isn't KIND_VAR or KIND_FUNC\n", id);
--		err = -EINVAL;
--		goto err_put;
-+		return -EINVAL;
- 	}
- 
- 	sym_name = btf_name_by_offset(btf, t->name_off);
-@@ -19452,8 +19470,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 	if (!addr) {
- 		verbose(env, "ldimm64 failed to find the address for kernel symbol '%s'.\n",
- 			sym_name);
--		err = -ENOENT;
--		goto err_put;
-+		return -ENOENT;
- 	}
- 	insn[0].imm = (u32)addr;
- 	insn[1].imm = addr >> 32;
-@@ -19461,7 +19478,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 	if (btf_type_is_func(t)) {
- 		aux->btf_var.reg_type = PTR_TO_MEM | MEM_RDONLY;
- 		aux->btf_var.mem_size = 0;
--		goto check_btf;
-+		return 0;
- 	}
- 
- 	datasec_id = find_btf_percpu_datasec(btf);
-@@ -19492,8 +19509,7 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 			tname = btf_name_by_offset(btf, t->name_off);
- 			verbose(env, "ldimm64 unable to resolve the size of type '%s': %ld\n",
- 				tname, PTR_ERR(ret));
--			err = -EINVAL;
--			goto err_put;
-+			return -EINVAL;
- 		}
- 		aux->btf_var.reg_type = PTR_TO_MEM | MEM_RDONLY;
- 		aux->btf_var.mem_size = tsize;
-@@ -19502,39 +19518,43 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
- 		aux->btf_var.btf = btf;
- 		aux->btf_var.btf_id = type;
- 	}
--check_btf:
--	/* check whether we recorded this BTF (and maybe module) already */
--	for (i = 0; i < env->used_btf_cnt; i++) {
--		if (env->used_btfs[i].btf == btf) {
--			btf_put(btf);
--			return 0;
--		}
--	}
- 
--	if (env->used_btf_cnt >= MAX_USED_BTFS) {
--		err = -E2BIG;
--		goto err_put;
--	}
-+	return 0;
-+}
- 
--	btf_mod = &env->used_btfs[env->used_btf_cnt];
--	btf_mod->btf = btf;
--	btf_mod->module = NULL;
-+static int check_pseudo_btf_id(struct bpf_verifier_env *env,
-+			       struct bpf_insn *insn,
-+			       struct bpf_insn_aux_data *aux)
-+{
-+	struct btf *btf;
-+	int btf_fd;
-+	int err;
- 
--	/* if we reference variables from kernel module, bump its refcount */
--	if (btf_is_module(btf)) {
--		btf_mod->module = btf_try_get_module(btf);
--		if (!btf_mod->module) {
--			err = -ENXIO;
--			goto err_put;
-+	btf_fd = insn[1].imm;
-+	if (btf_fd) {
-+		CLASS(fd, f)(btf_fd);
-+
-+		btf = __btf_get_by_fd(f);
-+		if (IS_ERR(btf)) {
-+			verbose(env, "invalid module BTF object FD specified.\n");
-+			return -EINVAL;
- 		}
-+	} else {
-+		if (!btf_vmlinux) {
-+			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
-+			return -EINVAL;
-+		}
-+		btf = btf_vmlinux;
- 	}
- 
--	env->used_btf_cnt++;
-+	err = __check_pseudo_btf_id(env, insn, aux, btf);
-+	if (err)
-+		return err;
- 
-+	err = __add_used_btf(env, btf);
-+	if (err < 0)
-+		return err;
- 	return 0;
--err_put:
--	btf_put(btf);
--	return err;
- }
- 
- static bool is_tracing_prog_type(enum bpf_prog_type type)
 -- 
 2.53.0
 
