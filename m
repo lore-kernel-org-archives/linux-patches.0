@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916449;
-	b=Do7Nps1Ocdvcx2QMhtHffZTMmzediG1r9Kq65L9AwL/8kvAQLzW+Pl+AQnOyT+gSoiVB
-	 nYNyX+Wkn4dxP+SDv6mHJbmLFUzeQJG90YD1Ywnso4FIEtj01Dy9vHagiS98FDwUPRQUW
-	 8bcHlL2ifRa5z4x94crwQQYkx86jUKlIeQjJdSy5w+Q0ah88NOIGwVAqvu4cmYND16buf
-	 HFUYblL/gs0z/q41eCDI9rbPKg+U0ePJLHv6YwPyUk7cXGvoYJgzsAuR6ZuKrgQwdL8dZ
-	 kSJBnxT5RK/BY93tUFUC7ZGs6XVawHEtzSVgaKNSJI1A7QD1iYEOZiSXuiL6wF0ewMg==
+	t=1796916451;
+	b=Y5u+LhKd5lzaapXr6kh7qAZljzHPVXqT1dbm4lRrDW0cUj9mSzebsgN3vKnO/I2ppBlj
+	 5sTWcN+GvcHIL0f7CoZnmOf5skvH17W+VNS8kt50lhv/GR5sbyjy56NbvqKj70Z7eoRhK
+	 zRq6luXu3VionVsb19ENW7SfFoyWxKzsqGtySNpCmW7YfSQHgSBeMqxP9B1PJjGWI6nzn
+	 i9P4Y9QvvJgjnMgLtQ78eBXRVKFtGmijmTZij+TnSLCyx9T5e/Yg5rWnPqFXgiqB/mZct
+	 dHQl0EKs+UbITAkGWXUtBa3HQVhMxpEx7hmCDtchpZdx3gosDnVpO0v0tWyHjClO9gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916451;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rT9ernhumzHj/eAODKx95dVF5pUzFYR2Lzc6CFwafPo=;
-	b=aZXNJsY5NlrI4HmTYaD8Br4oRQJyeAuLDZ89458SjHgbfXIvv4NpjbP3IGJ3TPyHW3ca
-	 xqxgO3jlzRsoLwPVZOzjTWUXLHgxrdjZJzSMTYJNKMc9rOhtuMFNfsoMDnnZJcIiqzpI4
-	 tmZbQfNJ04/7XcCMWK6O1qh30T6kLIQTI5Fk2o0kuY/PrSAIaa0gWRe7XhjLbG3s0nWGM
-	 o7U5mhrLpSQqblaHmC0z/FXadZzlSaAvf26XEUFVYw4nK9sbNrRYbIyYGBOQhyrpU+o4e
-	 CeMREUcpm5NuzXxVlXJLNPknFWeQkngv/Ds/wtgpTUA7gplUYl5TVzzJdC2rezCIp/Q==
+	bh=hrPRsK345UrxYGNV6eNKWCMhQLhMn3lzZa2DCeURbyM=;
+	b=L4DfGQcGFOKWaF6AEMYxkoafuN497q5/FPT8uf0/yPGCV/eyfYuqIOgQiyxR3fu+bUxu
+	 a6FOgH04yXEF0IiIMRhbWbncShpz15Qo8+HU9wFrW73Doasn703Mb6i3tI1Cqu1aVeaqJ
+	 0s8qtfADOHoDQuoTp9RhdfMPDm0rD2ejVDyVh/VUTvQcdoL96RrPbVqSMnG3sVAEbXBHh
+	 lQivdi28UMYHGFXPWbbKCowEpIZA3f/GST8eB3iBQO9sAOiUi1qS9rQNiafilFIUZ47d4
+	 LRKqqVcd6i9WLZYflZ1uJTSeKgyGMvW5m9qR+Z8nR0j0P/S7DndIP42rUy2YAr2LX6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="iOe7/TpX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dftbm8by;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B116606A31A;
-	Thu, 10 Dec 2026 15:27:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97431606A31D;
+	Thu, 10 Dec 2026 15:27:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iOe7/TpX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB591F0092B;
-	Thu, 10 Dec 2026 15:27:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dftbm8by
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC4BD1F00936;
+	Thu, 10 Dec 2026 15:27:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916448;
-	bh=rT9ernhumzHj/eAODKx95dVF5pUzFYR2Lzc6CFwafPo=;
+	s=korg; t=1796916451;
+	bh=hrPRsK345UrxYGNV6eNKWCMhQLhMn3lzZa2DCeURbyM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iOe7/TpXwVYs6MafU3nOaNcxp2hkZ5h6oc5Av1eHdEf9c/bJk7PN4tgf2J0AQYofn
-	 f9CNySeytgQK1xrMYgiQhvzWz5F5/sD+rbUU57ZRFUzVDkcdE+YaDSTmrywqglUnN2
-	 p/qhyhF/0+/gdS7Za8QferrndFjx6ZmcYOScUqsg=
+	b=dftbm8byvU8kiT7zA5oiaPD3YfPPsMKHN3ON7/Q/VlEVEt1mUgXxksokgCFWx2tMO
+	 lrAxZtW4+QzFvyzDFcVXCZQ7lnOUkR/o76UO4rmermp0mihyo00TyFJLv4kQdJI7Eh
+	 6s6yG6C4a2fLqoIH3ZltDKcqkE9GAZzf60/Bmd2I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Peter Wang <peter.wang@mediatek.com>,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 352/502] scsi: ufs-mediatek: Use devm_regulator_get() for the va09 regulator
-Date: Thu, 10 Dec 2026 14:38:20 +0100
-Message-ID: <20261210134032.504034442@linuxfoundation.org>
+Subject: [PATCH 6.6 379/502] bpf: Limit reads of variables of the kernel
+Date: Thu, 10 Dec 2026 14:38:47 +0100
+Message-ID: <20261210134033.212411229@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,80 +67,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit def1745a6a8bc44b39e8670c737c27fd38b3595c ]
+[ Upstream commit 419c69483a62c9b91654e9fa32e3782efea5dc7c ]
 
-ufs_mtk_init_va09_pwr_ctrl() obtains the va09 regulator with
-regulator_get() but the reference is never released with regulator_put(),
-neither on driver unbind nor on probe failure. The other regulators handled
-by this driver (dvfsrc-vcore) are already obtained with
-devm_regulator_get_optional().
+ld_imm64 of a variable that is not a struct gives readable memory, so do
+bpf_per_cpu_ptr() and bpf_this_cpu_ptr(). Many variables hold addresses,
+and CAP_BPF is enough to read them. The size comes from BTF, and that
+can be BTF of the program. Loads from such memory are not probed.
 
-Use devm_regulator_get() so that the reference is released automatically
-when the UFS device is detached.
+Ask for CAP_PERFMON, as for the access to a struct. Addresses of
+functions and of per-cpu variables can be loaded as before. Take BTF of
+the kernel and of modules only, libbpf passes no other.
 
-This alone is not enough, though: ufs_mtk_init() powers the M-PHY on, which
-enables the va09 regulator, and nothing powers it off again on the way out.
-The variant operations have no .exit callback and ufshcd_pltfrm_remove()
-only resumes the device.  The devm release would then hit
-WARN_ON(regulator->enable_count) in _regulator_put() and leak the enable
-reference.
-
-Balance the use count by adding an .exit callback which powers the M-PHY
-off, in the same spirit as the .exit callbacks of ufs-exynos and ufs-qcom.
-ufshcd_hba_exit() invokes it both on driver unbind and on ufshcd_init()
-failure after the variant init, so the enable count is always balanced by
-the time devm releases the regulator.  It relies on the state tracking in
-ufs_mtk_mphy_power_on() and is a no-op if the M-PHY was never powered on.
-
-Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261119071611.117-2-laixiangwu@cmss.chinamobile.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Adjusted the insertion context for ufs_mtk_exit() because ufs_mtk_pmc_via_fastauto() follows ufs_mtk_init(). ]
+Fixes: eaa6bcb71ef6 ("bpf: Introduce bpf_per_cpu_ptr()")
+Fixes: 541c3bad8dc5 ("bpf: Support BPF ksym variables in kernel modules")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-29-alexei.starovoitov@gmail.com
+[ sashal: Adjusted helper placement because find_vma lives in the tracing dispatcher and reused err_put for verifier cleanup. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-mediatek.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ kernel/bpf/helpers.c  |  8 ++++----
+ kernel/bpf/verifier.c | 12 ++++++++++++
+ 2 files changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-index e7f5990ac70cc..8488c161a39ce 100644
---- a/drivers/ufs/host/ufs-mediatek.c
-+++ b/drivers/ufs/host/ufs-mediatek.c
-@@ -606,7 +606,7 @@ static void ufs_mtk_init_va09_pwr_ctrl(struct ufs_hba *hba)
- {
- 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
+diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
+index b25eb03f762ec..9416ce326467e 100644
+--- a/kernel/bpf/helpers.c
++++ b/kernel/bpf/helpers.c
+@@ -1883,10 +1883,6 @@ bpf_base_func_proto(enum bpf_func_id func_id)
+ 		return &bpf_spin_unlock_proto;
+ 	case BPF_FUNC_jiffies64:
+ 		return &bpf_jiffies64_proto;
+-	case BPF_FUNC_per_cpu_ptr:
+-		return &bpf_per_cpu_ptr_proto;
+-	case BPF_FUNC_this_cpu_ptr:
+-		return &bpf_this_cpu_ptr_proto;
+ 	case BPF_FUNC_timer_init:
+ 		return &bpf_timer_init_proto;
+ 	case BPF_FUNC_timer_set_callback:
+@@ -1959,6 +1955,10 @@ bpf_base_func_proto(enum bpf_func_id func_id)
+ 		return &bpf_task_pt_regs_proto;
+ 	case BPF_FUNC_trace_vprintk:
+ 		return bpf_get_trace_vprintk_proto();
++	case BPF_FUNC_per_cpu_ptr:
++		return &bpf_per_cpu_ptr_proto;
++	case BPF_FUNC_this_cpu_ptr:
++		return &bpf_this_cpu_ptr_proto;
+ 	default:
+ 		return NULL;
+ 	}
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 6bafa57950d27..75f99b8cfd54a 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -17794,6 +17794,11 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+ 			verbose(env, "invalid module BTF object FD specified.\n");
+ 			return -EINVAL;
+ 		}
++		if (!btf_is_kernel(btf)) {
++			verbose(env, "BTF fd for ksym is not a kernel BTF\n");
++			err = -EINVAL;
++			goto err_put;
++		}
+ 	} else {
+ 		if (!btf_vmlinux) {
+ 			verbose(env, "kernel is missing BTF, make sure CONFIG_DEBUG_INFO_BTF=y is specified in Kconfig.\n");
+@@ -17844,6 +17849,13 @@ static int check_pseudo_btf_id(struct bpf_verifier_env *env,
+ 		}
+ 	}
  
--	host->reg_va09 = regulator_get(hba->dev, "va09");
-+	host->reg_va09 = devm_regulator_get(hba->dev, "va09");
- 	if (IS_ERR(host->reg_va09))
- 		dev_info(hba->dev, "failed to get va09");
- 	else
-@@ -1044,6 +1044,14 @@ static int ufs_mtk_init(struct ufs_hba *hba)
- 	return err;
- }
- 
-+static void ufs_mtk_exit(struct ufs_hba *hba)
-+{
-+	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
++	if (!percpu && !env->allow_ptr_leaks) {
++		verbose(env, "access to '%s' is allowed only to CAP_PERFMON and CAP_SYS_ADMIN\n",
++			sym_name);
++		err = -EPERM;
++		goto err_put;
++	}
 +
-+	if (host)
-+		ufs_mtk_mphy_power_on(hba, false);
-+}
-+
- static bool ufs_mtk_pmc_via_fastauto(struct ufs_hba *hba,
- 				     struct ufs_pa_layer_attr *dev_req_params)
- {
-@@ -1776,6 +1784,7 @@ static int ufs_mtk_config_esi(struct ufs_hba *hba)
- static const struct ufs_hba_variant_ops ufs_hba_mtk_vops = {
- 	.name                = "mediatek.ufshci",
- 	.init                = ufs_mtk_init,
-+	.exit                = ufs_mtk_exit,
- 	.get_ufs_hci_version = ufs_mtk_get_ufs_hci_version,
- 	.setup_clocks        = ufs_mtk_setup_clocks,
- 	.hce_enable_notify   = ufs_mtk_hce_enable_notify,
+ 	type = t->type;
+ 	t = btf_type_skip_modifiers(btf, type, NULL);
+ 	if (percpu) {
 -- 
 2.53.0
 
