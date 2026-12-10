@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916036;
-	b=J/q+DXfaorQPUfLbGc35xfvWoI5AoxicuwUBAnFKBq9F6y8k75rvJoVLGH8Ci+3/PmOi
-	 7MBEyMa5yqTqOD+6RLzUcNZri6mPzFwnoTYy0MbbR8eAh+LNZr/43bad+qxMBcZsIQ+eM
-	 irGv992+URzMGN45mnPJ2+IUT6n2030exUZB6eT0vqu26gXH3T2FF4d5P305kOTZkOMYa
-	 BD9qM+6syHS2VOtgPiVmbyjoOaDUCzOyu9/0QpNdNDO6mUbiBcdES4UnzUERsLZ7bxXFL
-	 zsXRFAOOmtP5aX+zWyytrkGzaqpsr0QZuhtB/gySbjs9OVuqSw5bLSOFXx4aSldpjFw==
+	t=1796916038;
+	b=rkY0S8GXsijaSyrap72ymGASZppkitew0t03kPYD4nwObAOJgX6xzlXKIeo7HiqR2p/1
+	 0pV6rYftyrXn3UAK+kypq0M8cvJ6eNwSdoALS2C8kM+zmPegh02Y5imx99StdUSMhUsmG
+	 4vxRKPOjbz2iAQdZfp1+qSPJwXkuGcDelrZrL57RNAF9f1Z0PVih4H9h4q606hpON9O/p
+	 uaoDoA1nnFtM9hf6Gks64ZNyIxPMqntVgCpHPdCfFh1SVLWGIWX/YlmvlJ2oPm0jwegu2
+	 sbWofFUhjiLWgJmum7nyS6Iy41449fdjHp7iY2wANSgzdKchudO1/xhOkNYPa6Jva0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916038;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D5Xtn+lNWMTVF/xWUHum+G85XfJ4W0UpfEGfOPr811k=;
-	b=kokPGNwFb286b1bLjOatRgb7Zfkw3W989etCLZfsBtHE5363sKzcIQSaa4aAKQR75qL7
-	 Io2lDvytEbybewo2a8AdU4k/BRtoqGf5TgJEzuxY2pDJpEz13QXtphGHO/zc//Uy9C8tT
-	 x/l0T/HimUREU7Pq/CyyirdGfvssg6k2kN8CkFrf+uiKPMrQ8f9XJ0JziJttRYWLpLLE8
-	 rLJAXSW7WoVCx1NjlDmORbeMFsqhn9zgBUxUeKvtnW2mMWTudiPX1dQprPCf7TW65vTrs
-	 fruwM2O9rw4eGOy1aKAZshG/Q9lFr3MTUAIJtP8pZgJypgC4ILywJVqhl0vnNWuVAZA==
+	bh=jlWHMIH3lPxYmEz8QgOqV51j7QaC4NY6S1oQE9swJ4g=;
+	b=oufSlNthdYA/iIik/ei9+tW0Kqq0xwakpMbAtu9gJUqQfV7ZkzIOGly6/mPMfqHMixb0
+	 PnDfsugd62vRG4Cx7J7clIrTM7V8adWpCaNVyzSH+k+7SJBAPcNk+x6o1UwA02yG4uhit
+	 vvffs0/MMa9K4Ksd7IxvQ4MznUo5KGPKmiGddXlniBCNMATeo0GFd2QtN5U4xLi5235vw
+	 +nN3NnAMizUTkJkTvMC1r78D3O2b8VMmfHAfJTWoxqRpBPhp4sCR6ebRjPm9UC6vaMR1B
+	 r0ilPUBK7wAcGRi0Hoi10PkBRICF2X0P6gY1PuSFUdzSTZV+OgLJmQKvhOzZaej82uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U83+fkMA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbT6H6o5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BAD4606A31A;
-	Thu, 10 Dec 2026 15:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE7B606A325;
+	Thu, 10 Dec 2026 15:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U83+fkMA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B9CE1F0092B;
-	Thu, 10 Dec 2026 15:20:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbT6H6o5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6C11F0092B;
+	Thu, 10 Dec 2026 15:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916035;
-	bh=D5Xtn+lNWMTVF/xWUHum+G85XfJ4W0UpfEGfOPr811k=;
+	s=korg; t=1796916038;
+	bh=jlWHMIH3lPxYmEz8QgOqV51j7QaC4NY6S1oQE9swJ4g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U83+fkMAFI2ZdzKGJBz0KwI0vk1aZrJYSkzaZOd1kkFLZiYOaCFLI8p5cSFClE8wN
-	 VjKFpQfOLsOqN/6pSEKQuJibVMa/QWSD0FUD1YvJVn7KEiLCZdWhGo6PR0zpaRE0GD
-	 +ISnPt5fgh4hY0dbhJBeeRe7FjEZv3uEMSNVRRyA=
+	b=FbT6H6o5Gvio8YR/5n7gr9LHh34+XFcoXr/m/8Rv3l5yD38gY0LQZAVVxPRYYvgUA
+	 kqfoKdGjTMf6gYZG9oUExhiJDB8bOl/1RD3/Xg7fazPR/Mrj9/739M6k33cY8Ytznh
+	 jQuZWdFSSnvGtyggob3VDwxB/DoKfZqhkK6452m8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
+	Nathan Malo <nathan.malo@ovhcloud.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 239/502] bpf: Reject raw tracepoint links on coming modules
-Date: Thu, 10 Dec 2026 14:36:27 +0100
-Message-ID: <20261210134029.551639444@linuxfoundation.org>
+Subject: [PATCH 6.6 240/502] bpf: Fix stale skb->csum in bpf_redirect_neigh()
+Date: Thu, 10 Dec 2026 14:36:28 +0100
+Message-ID: <20261210134029.577391308@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,62 +69,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit fd535e97a1f3718bb744a6da9ba83ec80c6beb54 ]
+[ Upstream commit e52523bdef238da29c42b6eff1dce00b09685fe3 ]
 
-bpf_raw_tp_link_release() hits a use-after-free on link->btp if the
-tracepoint's module fails to load after the link was created.
+Nathan Malo reported a "hw csum failure" splat on a veth peer when a
+tc ingress program redirects packets from a NIC with
+bpf_redirect_neigh().
 
-link->btp points into the module's data, and the link holds a module
-reference to keep it valid. But a failed load frees the module without
-checking refcnt, and try_module_get() in bpf_get_raw_tracepoint_module()
-succeeds for a module in MODULE_STATE_COMING:
+A CHECKSUM_COMPLETE skb carries the checksum of the whole packet in
+skb->csum, as computed by the NIC. When such a skb is redirected with
+bpf_redirect_neigh() from tc ingress, skb->csum ends up wrong:
 
-    module load                       raw tracepoint link
-    ===========                       ===================
-    prepare_coming_module()
-      bpf_event_notify()
-        list_add()
-                                      bpf_raw_tp_link_attach()
-                                        bpf_get_raw_tracepoint()
-                                          try_module_get()
-                                        link->btp = btp
-    do_init_module()
-      mod->init() fails
-      free_module()
-                                      bpf_raw_tp_link_release()
-                                        bpf_probe_unregister()
-                                          btp->tp
-                                            /* use after free */
+- __bpf_redirect_neigh() calls bpf_push_mac_rcsum(), which adds the
+  received L2 header to skb->csum, and then drops that header with a
+  plain skb_pull(), so it is never subtracted again.
 
-The fix used here is to pin a module only once it is live, as
-btf_try_get_module() does.
+- neigh_output() then pushes the new L2 header without adding it to
+  skb->csum.
 
-Fixes: a38d1107f937 ("bpf: support raw tracepoints in modules")
-Signed-off-by: Chris Mason <mason@kernel.org>
+The packet itself is fine, only skb->csum no longer matches it. This
+is a transmit path and nobody validates a packet against skb->csum
+there, so nothing notices as long as the target is a real NIC.
+
+A veth target is different, the skb is received by the peer as is,
+still marked CHECKSUM_COMPLETE. The peer then validates the packet
+against the stale skb->csum:
+
+  v1: hw csum failure
+  csum(0x401e814 start=59412 offset=1025 ip_summed=2 complete_sw=0 valid=0 level=0)
+  Call Trace:
+   <IRQ>
+   dump_stack_lvl+0xc1/0xf0
+   dump_stack+0x10/0x20
+   netdev_rx_csum_fault+0x6c/0x80
+   __skb_checksum_complete+0x285/0x2f0
+   udp_rcv+0x125b/0x2e80
+   ip_protocol_deliver_rcu+0x23b/0x4a0
+   ip_local_deliver_finish+0x369/0x5c0
+   ip_local_deliver+0x165/0x1d0
+   ip_rcv+0x284/0x320
+   __netif_receive_skb_one_core+0x16b/0x1c0
+   __netif_receive_skb+0x21/0x150
+   process_backlog+0x3ec/0x14d0
+   __napi_poll.constprop.0+0xa5/0x5e0
+   net_rx_action+0x4ed/0xeb0
+   handle_softirqs+0x251/0xa70
+   __do_softirq+0x10/0x18
+   do_softirq.part.0+0xab/0x100
+   </IRQ>
+
+The NIC driver is not at fault here, the value is broken by
+bpf_redirect_neigh().
+
+Keeping skb->csum correct is not really an option, the new L2 header
+is pushed deep inside neigh_output(). This is a forwarding path, so do
+what ip_forward() does and call skb_forward_csum(). skb->csum is not
+used after that, so drop the bpf_push_mac_rcsum() call as well.
+
+Fixes: b4ab31414970 ("bpf: Add redirect_neigh helper as redirect drop-in")
+Reported-by: Nathan Malo <nathan.malo@ovhcloud.com>
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203202617.31741-2-mason@kernel.org
+Tested-by: Nathan Malo <nathan.malo@ovhcloud.com>
+Link: https://patch.msgid.link/20261204102812.36739-1-jiayuan.chen@linux.dev
+Closes: https://lore.kernel.org/netdev/F6F168C5-A1C7-4029-90D3-CD402BC11E33@corp.ovh.com/
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/core/filter.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 26e4d00e8ff08..8ffd68d62241f 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -64,7 +64,9 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
- 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
- 			btp = &btm->module->bpf_raw_events[i];
- 			if (!strcmp(btp->tp->name, name)) {
--				if (try_module_get(btm->module))
-+				/* A failed load frees the module despite references */
-+				if (btm->module->state == MODULE_STATE_LIVE &&
-+				    try_module_get(btm->module))
- 					ret = btp;
- 				goto out;
- 			}
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 6c1d63c0a3522..0104ae44fe95c 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2453,13 +2453,13 @@ static int __bpf_redirect_neigh(struct sk_buff *skb, struct net_device *dev,
+ 	if (unlikely(skb_network_offset(skb) < ETH_HLEN ||
+ 		     !pskb_may_pull(skb, ETH_HLEN)))
+ 		goto out;
+-	bpf_push_mac_rcsum(skb);
+ 	if (is_multicast_ether_addr(eth_hdr(skb)->h_dest))
+ 		goto out;
+ 
+ 	skb_pull(skb, ETH_HLEN);
+ 	skb_unset_mac_header(skb);
+ 	skb_reset_network_header(skb);
++	skb_forward_csum(skb);
+ 
+ 	if (skb->protocol == htons(ETH_P_IP))
+ 		return __bpf_redirect_neigh_v4(skb, dev, nh);
 -- 
 2.53.0
 
