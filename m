@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916169;
-	b=oiFNOrQ51qYXTwA5xO6OWVzpRg6FpCQ/fLGWDXBrHRIgqlK2/AYNoMszm3n7vXadt078
-	 ZxxRG5Erfx1lGA95ofgcGDMQ1GnHscxOk2gnufd2hj/3HIYARXd1UdOzMMuGw5uSCVqHP
-	 P5EGjo0vLtnckDIj4RKZCMBJoz5tXWGHTonVQH0xfbNGMtic5y/kOwO/y43S+P0eK2CC9
-	 bm0IoA9nxqB4TDRRTdMmTsJc8FPNhaWdQlKJLRT6yXIdsprwTMVJ5m6iCakAUW3QwAQ7Q
-	 5IhSgBqt4jY4qoAyIrPFXtXSxxe4RBhEwPViJgMtgtuFT5IvqH/9oUTeom8N01XtoCg==
+	t=1796916172;
+	b=uSC5eYYGaXGJEApKcQsrMQuWkseSbsQWZEs5FR9FOIiyw47oXnotgwwGQ7pHmK46SoJo
+	 ignfcNWQZ73F9qI1orTuSdUNDP/OjVoKSJXhjIJfIUQzI7BzDJD54OeQ40+RnotNISHLH
+	 zWMeD90xrgKyeRSLZC9bXoWi0dDnGS/7FOwzpghKEqkRGxyGfq97mnAM5E6nwiRUw6CFX
+	 wTf+gEFrSmkKuiQJSc5Eb5NwWRN1LANn6mav9DPX7hMAs/Gkasf7fe+uXBmiBOnvDil+N
+	 U/nrH8X9FaFkNqwd/4Gm771+bGY12GstG8C/PNHQdh/Ih4deEyiYRUAghI3gKTm4PSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916172;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3IpTBuStH/xIlx4uuWkTWKzMkFKoPoRaxJXoWUh62ug=;
-	b=AdELPaiY7ZMyBzmeEJSklP9aTT5c2t6BDZkA7RPIC6TNKuHLouO4pCkAZDuB86jAybGm
-	 MeYH3j6YZE0J6QkOk7queN6wAa+s524Ysxaeh4B/sR32kT/jchQtp5yxvhWSm4W2ZI2yC
-	 1e3U77FQ2fHc7t2wjoJ/Ecfe8Gthv/Yla3hgsKYJ63Y+pP94iKrS9Q1d0j2pRCMmUABG7
-	 JuczES4nsfHMmFAyevvt1wAnvD6FubJStr2mtz2//vYhIoZQs2pSQK8ffsBRsPGGxWu8i
-	 PM6fdEea0xPQgK2pA66CsKpt9KUg0cCCHnARxqTZPiY/NWdqfavXJkZZIwW4iY4VAGA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QY2PyxJ2q/t33/DB0qhWL4N1L1HK3T2obsYNxwpqAj8=;
+	b=Fxkhx+du6jB9za4nng6tdvQPmbDTvKMHd9VbwSQ0hiPorxE+giYjjZtTPNf3i0dNkO3x
+	 3gsBBlmJdjfyARmrwmJOe2eyxRgdoYEH5KMHYGV/moovO96KQ9yRNraiqS8G7D8KWwVd1
+	 fYP4KQOJx2saoLEEx2ILzKdb7yppnNgr+N5yih+zKomuJZN4casuiS9IVngOEcALv9mxh
+	 eGg3JLtE7QI35jXsn6JUcKOFMb8dU9YmKONNiGHvy1CfxicZu3/ktC8RasOMF4n7AIIWy
+	 U8xMdWQg4WlcFYdXaslI4CUE7lj9OpyIOdyGnHC02WxdsqXcrQbt79z4+EOflVJ7A9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u5/79ZQE";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKHdNE1W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9464A606A31D;
-	Thu, 10 Dec 2026 15:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AE3606A33C;
+	Thu, 10 Dec 2026 15:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u5/79ZQE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2A1E1F00A07;
-	Thu, 10 Dec 2026 15:22:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKHdNE1W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA77D1F00A07;
+	Thu, 10 Dec 2026 15:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916169;
-	bh=3IpTBuStH/xIlx4uuWkTWKzMkFKoPoRaxJXoWUh62ug=;
+	s=korg; t=1796916172;
+	bh=QY2PyxJ2q/t33/DB0qhWL4N1L1HK3T2obsYNxwpqAj8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u5/79ZQEhCXiUdapHtr6eN+ltW35yYI9b+Jk+nVQ2HO0FuMuOhbd1Pf6RZG2iL3Ts
-	 H6OORtTNAycpePahi7ewATb0u5a3MXT6Q0bxvVFq9TA3moSNJJAmoANCfNVkQ0BmEg
-	 jsTBNTUf6FNUI4Qyjz6NeeUjzYWfclT4XpsRkANo=
+	b=pKHdNE1WKO74Z4dL97dS77CbSnBlpF7jysY+Cp/XJ/PWVZ8rI5/mPrZ8dUk92EVAM
+	 vmmm0kpEIRg2+JVazHZq5fVxOxX5yuC6JDUmYspcBOSF78b1HZ8gv8knGVQ+UV3kg4
+	 9dcWrJFMH4Cuua1c3fs6C64SOyNU4DoI7oyT6bfk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Walle <mwalle@kernel.org>,
-	Long Zhao <longzhao@ambarella.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Jianan Huang <jnhuang95@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 285/502] gpio: regmap: free the irqchip if adding the irq domain fails
-Date: Thu, 10 Dec 2026 14:37:13 +0100
-Message-ID: <20261210134030.730526378@linuxfoundation.org>
+Subject: [PATCH 6.6 268/502] blk-mq: reset queue state on scheduler teardown
+Date: Thu, 10 Dec 2026 14:36:56 +0100
+Message-ID: <20261210134030.301792984@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -64,54 +63,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Long Zhao <longzhao@ambarella.com>
+From: Jianan Huang <jnhuang95@gmail.com>
 
-[ Upstream commit 80415a6ff295b03dab98ef55598c72be66945d82 ]
+[ Upstream commit 3a9892bca4dd0182db61702e131cad569b1d71e6 ]
 
-gpio_regmap_register() creates a regmap irqchip and then calls
-gpiochip_irqchip_add_domain(). If that call fails, the error path
-only removes the gpiochip, so the irqchip and its domain leak.
+We observed I/O timeouts with requests stalled in per-CPU software
+queues.
 
-Free the irqchip there when this function allocated it. An external
-irq domain is not affected: irq_chip_data stays NULL and the caller
-owns that domain.
+The affected queue had no elevator, but QUEUE_FLAG_SQ_SCHED remained
+set. A failed elevator switch can leave this state when falling back to
+none without clearing the flag. With empty hctx dispatch lists, a
+queue-wide restart on CPU4 would skip requests pending in ctx5/ctx7:
 
-Fixes: 553b75d4bfe9 ("gpio: regmap: Allow to allocate regmap-irq device")
-Cc: Michael Walle <mwalle@kernel.org>
-Signed-off-by: Long Zhao <longzhao@ambarella.com>
-Reviewed-by: Michael Walle <mwalle@kernel.org>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261103-gpio-regmap-irqchip-leak-v1-1-d038a20840f7@ambarella.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Kept the existing err_free_bitmap label in place of upstream’s err_free_bitmap_output. ]
+CPU4: blk_mq_run_hw_queues(q)
+  sq_hctx = hctx4
+  hctx4: no pending requests   -> selected
+  hctx5: 9 reads in ctx5       -> skipped
+  hctx7: 3 writes in ctx7      -> skipped
+
+The pending requests may remain undispatched until another event runs
+their hardware queues.
+
+Clear the flag and restore nr_requests and async_depth to the driver
+queue depth in the common scheduler teardown path, covering both
+scheduler exit and failed initialization.
+
+Fixes: 4d337cebcb1c ("blk-mq: avoid to touch q->elevator without any protection")
+Assisted-by: LLM
+Signed-off-by: Jianan Huang <jnhuang95@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261023092611.116795-1-jnhuang95@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Added an explicit reset to the nominal driver depth on shared scheduler tag allocation failure because initialization changes nr_requests before allocation. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-regmap.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ block/blk-mq-sched.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-regmap.c b/drivers/gpio/gpio-regmap.c
-index f0bcb2c2c6748..9c7121ae51404 100644
---- a/drivers/gpio/gpio-regmap.c
-+++ b/drivers/gpio/gpio-regmap.c
-@@ -327,6 +327,11 @@ struct gpio_regmap *gpio_regmap_register(const struct gpio_regmap_config *config
+diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
+index 67c95f31b15bb..98bfae980b309 100644
+--- a/block/blk-mq-sched.c
++++ b/block/blk-mq-sched.c
+@@ -402,7 +402,7 @@ static void blk_mq_exit_sched_shared_tags(struct request_queue *queue)
+ 	queue->sched_shared_tags = NULL;
+ }
  
- err_remove_gpiochip:
- 	gpiochip_remove(chip);
+-/* called in queue's release handler, tagset has gone away */
++/* Clear scheduler tags and reset queue state. */
+ static void blk_mq_sched_tags_teardown(struct request_queue *q, unsigned int flags)
+ {
+ 	struct blk_mq_hw_ctx *hctx;
+@@ -418,6 +418,9 @@ static void blk_mq_sched_tags_teardown(struct request_queue *q, unsigned int fla
+ 
+ 	if (blk_mq_is_shared_tags(flags))
+ 		blk_mq_exit_sched_shared_tags(q);
 +
-+#ifdef CONFIG_REGMAP_IRQ
-+	if (gpio->irq_chip_data)
-+		regmap_del_irq_chip(gpio->regmap_irq_line, gpio->irq_chip_data);
-+#endif
- err_free_bitmap:
- 	bitmap_free(gpio->fixed_direction_output);
- err_free_gpio:
++	blk_queue_flag_clear(QUEUE_FLAG_SQ_SCHED, q);
++	q->nr_requests = q->tag_set->queue_depth;
+ }
+ 
+ static int blk_mq_init_sched_shared_tags(struct request_queue *queue)
+@@ -458,8 +461,10 @@ int blk_mq_init_sched(struct request_queue *q, struct elevator_type *e)
+ 
+ 	if (blk_mq_is_shared_tags(flags)) {
+ 		ret = blk_mq_init_sched_shared_tags(q);
+-		if (ret)
++		if (ret) {
++			q->nr_requests = q->tag_set->queue_depth;
+ 			return ret;
++		}
+ 	}
+ 
+ 	queue_for_each_hw_ctx(q, hctx, i) {
 -- 
 2.53.0
 
