@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911496;
-	b=XYuz81OLx7VMUSegHlhrCGIai/6k3HwVkpPtVAPKBA9TCwPB2pA8RPsZ5zFp4ZNphj5a
-	 es2dWqIKrk0/EmkJZ/ZsEHmi2kcELeLOpaOh+v72fTVJCESNOKycdPF03g7xvDj7izODQ
-	 Zm9Cqox1ZeTSxA1tvnhJsCZwef2e9HTN15bC5SR1t/mo2gud7w2Geam58s5qxLtYoHjyS
-	 l8fsg9WMnM82Yjnin+CF/AwOZmFcERuv5P8PFT8ge53DanUmAcaggb8sMyCf8q47Hrth4
-	 I2RPYL71cRSsdy53dRO0qCn6AQPN8vqJJvUxFzrAEgl5qBQeMsPrC8K+e16Mhnba3HA==
+	t=1796911499;
+	b=gBrPjHf+qWStouU4yFy94l4ZVTZRLxLw4uAB1PKzdoxPganD5sg4FUkDpDoxQ2gbQCSc
+	 f6/PZc8fPpWpEoPdFshsTURxA4rpsBmNtZwY6fAqo8out7aFYXeVJTB8upCsZ4Hm2bo3M
+	 L+2vqdqJmc5xOLUMttwCBA7WEh5acW3lfbqa7Sa4My4BYrgvNLxcJ5PIT+TEAemE1Gz8u
+	 WwDliDxv/qJvHg626lQcSD44xLnANmBdh1b0UJsP2OehHAj9eOl1LOBigGniHDBLXRuOW
+	 NQWhVecrFFa5ZsKrV+gC2NmSwkxZSq0UbcP/3OxcddOz/rSbqEwxtQv8mg0CxhDXP7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911499;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NUYW4pHpRSEhW6MTKyKXc+bvnLMi9a1Avy3UNnjNxuI=;
-	b=YAkK61Awfa+DIuaz3mMSHNbqdEOInawKvuCABluBqPQhRfzbcNcV/ijErI56p0TVs34I
-	 D4KevrrwqW7SpdGlIXaEaWzhETPlSo6uRUIQyDcmWoTt+waSZWHuYXm+KWPeRnuPmrnDd
-	 /r/raBInUSHtUCd9/f3o70WcJGcqHxJhXMAG+MuFH/yGoGjwV8m32g84FifxKqi7Cx904
-	 7zuWxnl+lfsFyK3+TGR33qpXEd0XgcESLfjG9vZGWSKZ4p/oJz3XIvoHnK1jSUnfglBro
-	 DMPvhd+Wpm8gWBmMt33Nx9uCD3Z3Ie/gWhpwy8jykrMzD3pFQRf956T59ZTCH9Bwulw==
+	bh=pzaY3RPQjfJvQ7gp3P422E2GHmupv8i9TmEBmPfZ4yQ=;
+	b=wpmhj8W/9UuBUY7aL5FlP5P5SLPiFMh4Bglk9P886k58K7oOGmzEauZlhOryuAtpTN9x
+	 q4Cz7QXQStp3MieFeEqvzdP+TThnDUZxfoiQh8fHTdTbNd2k03WFeznMPezXmhXykxs9v
+	 /Ie7cl17CZa3FLghxi0JlHrGC5z6uZVxebuO+wAnaYGI5karEUO6j8k3yoe33tyyIHqSv
+	 pPSl+5vxfRyAqx2z0eppKEj7SClfF1RuAF2h23WmLz6s5mdRmTGpAO3nmk1eJQrAyJcox
+	 WS5ZJWf7KBBHe5n8H+5HVb4LKF3geG6epIQOz9SIt627EoN6CaSMQhxWKijiGCxMpQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jmZyp3wl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="hej22Zj/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CE48606A32F;
-	Thu, 10 Dec 2026 14:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A9960A2600;
+	Thu, 10 Dec 2026 14:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jmZyp3wl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870CD1F00A11;
-	Thu, 10 Dec 2026 14:04:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hej22Zj/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E6751F00A2E;
+	Thu, 10 Dec 2026 14:04:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911496;
-	bh=NUYW4pHpRSEhW6MTKyKXc+bvnLMi9a1Avy3UNnjNxuI=;
+	s=korg; t=1796911498;
+	bh=pzaY3RPQjfJvQ7gp3P422E2GHmupv8i9TmEBmPfZ4yQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jmZyp3wlSySmRbN+cVeDvpwAmzMvwFAfWMnIVKpJupq4HUaYYDKpma3Jz0yYghVql
-	 ORc/kKFuyamz/84VJFXvSxlCX/uG0GvY720zw9lwUr8XtTScGaSVLCxn50ptDubni4
-	 fiIGgPfR7Lo5tFJ+LIg8dkVVS8UgiTDv/jZ3K6P8=
+	b=hej22Zj/Wa4gfo1URuSXFEXCRVlMvaoRziU/Z8C2szATC6v2r0VdvBYUBXTC2xs4H
+	 71TOey+33HInndhVydVXEeiYsZWBvgyD+MqLsxc7nJIHpX0FjYt/V842q1QTfXwll+
+	 4CXjJMiMxg8jrMb7fPywj+RqQR0TykPtTsz4y8Ls=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	syzbot+4a5c87a01894ca37f25c@syzkaller.appspotmail.com,
-	Rafael Alejandro Diaz Cruz <rafad900@gmail.com>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 7.3 485/509] USB: gadget: Fix UAF in gadgetfs_fill_super()
-Date: Thu, 10 Dec 2026 14:40:32 +0100
-Message-ID: <20261210134036.219995403@linuxfoundation.org>
+	stable@kernel.org,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Peter Chen <peter.chen@kernel.org>
+Subject: [PATCH 7.3 486/509] usb: cdns3: imx: fix kernel panic on remove due to kfree of static platform_data
+Date: Thu, 10 Dec 2026 14:40:33 +0100
+Message-ID: <20261210134036.247201019@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,45 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael Alejandro Diaz Cruz <rafad900@gmail.com>
+From: Xu Yang <xu.yang_2@nxp.com>
 
-commit a784e99201af43d07fcd5cebd4ac00c1c7865443 upstream.
+commit ce05cc49d8c4d41549f53c382a1588a43cb1c0be upstream.
 
-When gadgetfs_fill_super() fails, it's error path calls
-put_dev() which drops refcount inside the_device to 0
-and frees the objet. But the_device pointer is not
-cleared, leading to point at freed memory.
+When cdns_imx_remove() calls of_platform_depopulate(), the child
+platform device is destroyed. platform_device_release() then calls
+kfree(pdev->dev.platform_data), but cdns3-imx assigns a pointer to
+a static global variable as platform_data, so kfree() on it triggers
+a kernel panic.
 
-VFS will then call gadgetfs_kill_sb() after mount
-failure leading to put_dev() to be called on the
-already freed pointer.
+[   56.809541] Call trace:
+[   56.811982]  kfree+0x44/0x398 (P)
+[   56.815300]  platform_device_release+0x24/0x4c
+[   56.819747]  device_release+0x3c/0xa0
+[   56.823413]  kobject_put+0xa0/0x120
+[   56.826906]  klist_children_put+0x18/0x28
+[   56.830920]  klist_prev+0xb4/0x1c0
+[   56.834325]  device_for_each_child_reverse+0x7c/0xc8
+[   56.839294]  of_platform_depopulate+0x34/0x80
+[   56.843664]  cdns_imx_remove+0x34/0xcc [cdns3_imx]
 
-Fix by setting the_device = NULL during error path
-before calling put_dev() inside gadgetfs_fill_super()
-so that gadgetfs_kill_sb() skips put_dev().
+Fix this by iterating over child devices and clearing platform_data
+to NULL before of_platform_depopulate() is called, preventing the
+invalid kfree().
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable <stable@kernel.org>
-Reported-by: syzbot+4a5c87a01894ca37f25c@syzkaller.appspotmail.com
-Link: https://syzkaller.appspot.com/bug?extid=4a5c87a01894ca37f25c
-Signed-off-by: Rafael Alejandro Diaz Cruz <rafad900@gmail.com>
-Reviewed-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20260905003558.1686039-1-rafad900@gmail.com
+Fixes: ff6d6e6c6778 ("usb: cdns3: imx: add glue layer runtime pm implementation")
+Cc: stable@kernel.org
+Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Acked-by: Peter Chen <peter.chen@kernel.org>
+Link: https://patch.msgid.link/20261019084944.2051097-1-xu.yang_2@oss.nxp.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/legacy/inode.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/cdns3/cdns3-imx.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/drivers/usb/gadget/legacy/inode.c
-+++ b/drivers/usb/gadget/legacy/inode.c
-@@ -2070,6 +2070,7 @@ gadgetfs_fill_super (struct super_block
- 	rc = gadgetfs_create_file(sb, CHIP, dev, &ep0_operations);
- 	if (rc) {
- 		put_dev(dev);
-+		the_device = NULL;
- 		goto Enomem;
- 	}
+--- a/drivers/usb/cdns3/cdns3-imx.c
++++ b/drivers/usb/cdns3/cdns3-imx.c
+@@ -218,12 +218,20 @@ err:
+ 	return ret;
+ }
  
++static int cdns_imx_reset_pdata(struct device *dev, void *data)
++{
++	if (device_is_compatible(dev, "cdns,usb3"))
++		dev->platform_data = NULL;
++	return 0;
++}
++
+ static void cdns_imx_remove(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct cdns_imx *data = dev_get_drvdata(dev);
+ 
+ 	pm_runtime_get_sync(dev);
++	device_for_each_child(dev, NULL, cdns_imx_reset_pdata);
+ 	of_platform_depopulate(dev);
+ 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
+ 	pm_runtime_disable(dev);
 
 
