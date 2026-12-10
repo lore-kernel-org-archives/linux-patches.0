@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913974;
-	b=FlX8LUlVVuXIjwE75jO2ZN7pK1za+3Eh7wBodgiUZYkzUswJdia5do8O4dmztxnq2Icc
-	 9PJcQdzkV0C/igAw7UcrQ1+2Qvhwt8sq/ST7XsC91AFYYxixAnp5M+AHkPzZfcW5Xiilp
-	 /5grCGg1v4LCdKEZRmh5YMfeN5gmFMHUFQL3iJS6B9g/uXe9dBYCjzlQfx/ggS5fHFbd8
-	 lFlfBDWcAUMqTGKJq7NtVnF2HitdekDzJRoAuau8Tp9dI6rrrH+VRVj2ETnGBpWN/aGNX
-	 arCXKOr9zM4HnpwWlyzG4maQRPCyk7fV09VDKZTTwjKPxgrxiUHLnc66kl2TYYcHw4g==
+	t=1796913976;
+	b=fr+a6hrZpu89NwA4aZK2w784MpNgICDW3LSggcIMbNdBN78hhxRXr/m6f+KOBgsJgr2N
+	 dbXZ7ieoZtmm2sBM3xaR6o+gCpb2izd317P34FbBC+nhxko9mAV5VLBzsM2xxJ6P364SL
+	 kuiSr+7zWKDpALszAloitwq/TczAcDy++BG0/HKiVKHVQtXf2X4NwWbIeD71CXWzfGUkV
+	 l5H+Hm4og4BNUIHNcNRM/VLv1flxREQPo5LkRxJLtC1RJTvWFqeSZ0V6ujqRK5ScjUkuN
+	 rZ7lnz6CSqw2mAMNM7Spa6r65SfCHIccRAfrK5BYq2JkIEeIhLsz8CE5QvMvafFUILA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iHXAGpbT0T9JY6fRyCY2+OFGAbkQvDSG3hCW4droZ+I=;
-	b=rvLy7VY6I3PuoOhliNsX6XQ4ahziEXo9KXo/gOJLLg7idNYmO+MXpi1VZV44EgnKeggU
-	 YFGM448nUYhkruD02mRHQj4pVR+YnE2SoECx1wIZyjo3i7DOEgjstLF9vTZwSm+lXdJHm
-	 eHOxuA0qPkVyKiunxL80qjYFCdDOUUsqkI2LIRPYsJDTDeVDQf3mm9ueuSvy2jAsPv/vh
-	 4E0WsGuDlH5vMffNdahoPnJEtavi4eRNgxUIDB8xvrDL+MKs9ip74hInw4lJtREXrAGuS
-	 d/sA4jjsl7vvZJh4TjDbfiIyinu5Z8Dhh8856VfcTjLoNM7V1n/11E+wIlHpfliQsEA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1ggogoNbMcSAPgtlOIEbmBhaHGjkUWsmeT9bmIVuW0Y=;
+	b=Qh7R07ruPpudzzItohuyGQy1bAsUzYC1URSy/cw+0UVxE8Js96HakXLbKT6EZyaHHMA2
+	 URXwZasmnvPB7OjEeFtsx+BLpNX948t5KkEWlg5bxucoB14wCiow2voRUE4mogmjCatb0
+	 MuCnfOvNqrntrx45NgGj+kpl2uc080C8UMZJ2xs2AMc7EXXuDtRlvmUlc1AhibaiaR2Wz
+	 vNqW6dijvL+DoauPZ41S9C437+nhDJ/V0l3VgLEK9l2418r2dJvJ57UzM/W4qCXW5jBn9
+	 dx1btSFq0uOdbv5ct2g3ivF1Atr6vthqUcae+cxLaCx0TkGMpq+bYRAQSuhRU+Nsw5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Xdl6/45m";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+APEkwL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D52D606A31A;
-	Thu, 10 Dec 2026 14:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDAB7606A31A;
+	Thu, 10 Dec 2026 14:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xdl6/45m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682ED1F00936;
-	Thu, 10 Dec 2026 14:46:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+APEkwL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E6FA1F0092B;
+	Thu, 10 Dec 2026 14:46:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913974;
-	bh=iHXAGpbT0T9JY6fRyCY2+OFGAbkQvDSG3hCW4droZ+I=;
+	s=korg; t=1796913976;
+	bh=1ggogoNbMcSAPgtlOIEbmBhaHGjkUWsmeT9bmIVuW0Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xdl6/45msjkw9kPpfeEn66Eoy4j3xjK+cIDV9aPoxIa4sigFY9aW4pLm6xM6PZPwh
-	 JVcmqpH9jaARzFVQMhnfp41njJ24d9SNqzl1EcV2GkS94kwap/vxZlmahE3vddAtM7
-	 rS5/GHIgwneypuGCqO+D2baMyn3lS+CAq+iqbJDQ=
+	b=f+APEkwLM+Xs2/ZdmxQLp6ipe9z6HUZ68n0T1YmziRPmeojEynIOhYJTfXDkXrpq/
+	 v/1T21j7ihS7jOolpDXwgJjK2YGgJdw3YXyR7/BHoEYPYeoCR+hODQoiMLBFVU25OA
+	 hO9Y2ETV4tVszsp8GJ2UInUaaUu+YJPFEgD5BvaA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	Marc Zyngier <maz@kernel.org>,
-	Damiano Melotti <melotti@google.com>,
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 064/592] irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
-Date: Thu, 10 Dec 2026 14:32:15 +0100
-Message-ID: <20261210134034.008055494@linuxfoundation.org>
+Subject: [PATCH 6.12 055/592] drm/vc4: Complete async page flips from an ordered workqueue
+Date: Thu, 10 Dec 2026 14:32:06 +0100
+Message-ID: <20261210134033.751529544@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,46 +62,191 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Marc Zyngier <maz@kernel.org>
+From: Maíra Canal <mcanal@igalia.com>
 
-commit 6ddf1c750857c66c25bf1e7d13b29bcfd06634f5 upstream.
+[ Upstream commit 12a321af56c436e299414d8c276457dcf387e0cf ]
 
-Do not blindly trust the vINTID field coming from KVM, and reject
-anything that is out of the boundaries that the hardware ITS is
-configured to support. These LPIs can still be injected as purely
-virtual interrupt.
+Async page flips complete from a dma_fence callback, which runs in the
+fence signaling context: the VC4 render job IRQ handler on RPi 0-3 since
+commit e8941ac97f28 ("drm/vc4: Remove BOs seqnos"), and the V3D IRQ
+handler on RPi 4-5 since commit d19e00ee06a9 ("drm/vc4: crtc: Fix out of
+order frames during asynchronous page flips").
 
-Fixes: d011e4e654d7f ("irqchip/gic-v3-its: Add VLPI map/unmap operations")
-Reported-by: Stefan Teodorescu <fane@google.com>
+Completing the flip may sleep: on RPi 0-3, vc4_bo_dec_usecnt() takes
+bo->madv_lock, and on all platforms, dropping the last framebuffer
+reference takes fb_lock and can free the BO. When running the kernel
+with CONFIG_DEBUG_ATOMIC_SLEEP=y on RPi 3, this triggers the following
+warning:
+
+[ 2511.636319] BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+[ 2511.636667] in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 0, name: swapper/0
+[ 2511.636681] preempt_count: 1000002, expected: 0
+[ 2511.636689] RCU nest depth: 0, expected: 0
+[ 2511.636698] locks held by swapper/0/0: 1, on CPU#0:
+[ 2511.636711]  #0: ffff000037183198 (&fence->inline_lock){-...}-{3:3}, at: dma_fence_signal+0x88/0xec
+<snip>
+[ 2511.636892] Hardware name: Raspberry Pi 3 Model B Plus Rev 1.3 (DT)
+[ 2511.636899] Call trace:
+<snip>
+[ 2511.636991]  mutex_lock_nested+0x24/0x30
+[ 2511.637002]  vc4_bo_dec_usecnt+0x40/0x124 [vc4]
+[ 2511.637070]  vc4_async_page_flip_complete_with_cleanup+0xa0/0xc4 [vc4]
+[ 2511.637102]  dma_fence_signal_timestamp_locked+0x118/0x290
+[ 2511.637116]  dma_fence_signal+0x9c/0xec
+[ 2511.637126]  vc4_irq_render_job_done+0x24/0x114 [vc4]
+[ 2511.637158]  vc4_irq+0x16c/0x274 [vc4]
+
+Make the fence callback only queue a work item on a per-CRTC ordered
+workqueue and complete the flip from it. Flips with no fence or an already
+signaled one still complete inline, but only after flushing that workqueue,
+so they can't complete before earlier flips on the same CRTC whose fence
+already signaled.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-Signed-off-by: Damiano Melotti <melotti@google.com>
-Signed-off-by: Marc Zyngier <maz@kernel.org>
+Fixes: d19e00ee06a9 ("drm/vc4: crtc: Fix out of order frames during asynchronous page flips")
+Fixes: e8941ac97f28 ("drm/vc4: Remove BOs seqnos")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261114-vc4-async-flip-fixes-v2-2-d33cbe99ed5d@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/irqchip/irq-gic-v3-its.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/vc4/vc4_crtc.c | 51 +++++++++++++++++++++-------------
+ drivers/gpu/drm/vc4/vc4_drv.h  |  6 ++++
+ 2 files changed, 38 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
-index a14ce3c422b7e..06c57aaa40cd6 100644
---- a/drivers/irqchip/irq-gic-v3-its.c
-+++ b/drivers/irqchip/irq-gic-v3-its.c
-@@ -1925,7 +1925,8 @@ static int its_vlpi_map(struct irq_data *d, struct its_cmd_info *info)
- 	struct its_device *its_dev = irq_data_get_irq_chip_data(d);
- 	u32 event = its_get_event_id(d);
+diff --git a/drivers/gpu/drm/vc4/vc4_crtc.c b/drivers/gpu/drm/vc4/vc4_crtc.c
+index a616023319c4e..3938ee43ceb8b 100644
+--- a/drivers/gpu/drm/vc4/vc4_crtc.c
++++ b/drivers/gpu/drm/vc4/vc4_crtc.c
+@@ -832,15 +832,18 @@ struct vc4_async_flip_state {
+ 	struct drm_framebuffer *fb;
+ 	struct drm_framebuffer *old_fb;
+ 	struct drm_pending_vblank_event *event;
++	struct dma_fence *fence;
+ 	struct dma_fence_cb cb;
++	struct work_struct work;
+ };
  
--	if (!info->map)
-+	if (!info->map || info->map->vintid < 8192 ||
-+	    info->map->vintid >= BIT_ULL(LPI_NRBITS))
- 		return -EINVAL;
+-/* Called when the V3D execution for the BO being flipped to is done, so that
+- * we can actually update the plane's address to point to it.
++/* Executed when the V3D execution for the BO being flipped to is done, so
++ * that we can actually update the plane's address to point to it.
+  */
+-static void
+-vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
++static void vc4_async_page_flip_work(struct work_struct *work)
+ {
++	struct vc4_async_flip_state *flip_state =
++		container_of(work, struct vc4_async_flip_state, work);
+ 	struct drm_crtc *crtc = flip_state->crtc;
+ 	struct drm_device *dev = crtc->dev;
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
+@@ -878,17 +881,19 @@ vc4_async_page_flip_complete(struct vc4_async_flip_state *flip_state)
+ 		drm_framebuffer_put(flip_state->old_fb);
+ 	}
  
- 	if (!its_dev->event_map.vm) {
++	dma_fence_put(flip_state->fence);
+ 	kfree(flip_state);
+ }
+ 
+-static void vc4_async_page_flip_fence_complete(struct dma_fence *fence,
+-					       struct dma_fence_cb *cb)
++static void vc4_async_page_flip_fence_cb(struct dma_fence *fence,
++					 struct dma_fence_cb *cb)
+ {
+ 	struct vc4_async_flip_state *flip_state =
+ 		container_of(cb, struct vc4_async_flip_state, cb);
++	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
+ 
+-	vc4_async_page_flip_complete(flip_state);
+-	dma_fence_put(fence);
++	/* Completing the flip may sleep, so defer it to a worker. */
++	queue_work(vc4_crtc->async_flip_wq, &flip_state->work);
+ }
+ 
+ static int vc4_async_set_fence_cb(struct drm_device *dev,
+@@ -896,23 +901,26 @@ static int vc4_async_set_fence_cb(struct drm_device *dev,
+ {
+ 	struct drm_framebuffer *fb = flip_state->fb;
+ 	struct drm_gem_dma_object *dma_bo = drm_fb_dma_get_gem_obj(fb, 0);
+-	struct dma_fence *fence;
++	struct vc4_crtc *vc4_crtc = to_vc4_crtc(flip_state->crtc);
+ 	int ret;
+ 
+-	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ, &fence);
++	INIT_WORK(&flip_state->work, vc4_async_page_flip_work);
++
++	ret = dma_resv_get_singleton(dma_bo->base.resv, DMA_RESV_USAGE_READ,
++				     &flip_state->fence);
+ 	if (ret)
+ 		return ret;
+ 
+-	/* If there's no fence, complete the page flip immediately */
+-	if (!fence) {
+-		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
++	if (flip_state->fence &&
++	    !dma_fence_add_callback(flip_state->fence, &flip_state->cb,
++				    vc4_async_page_flip_fence_cb))
+ 		return 0;
+-	}
+ 
+-	/* If the fence has already been completed, complete the page flip */
+-	if (dma_fence_add_callback(fence, &flip_state->cb,
+-				   vc4_async_page_flip_fence_complete))
+-		vc4_async_page_flip_fence_complete(fence, &flip_state->cb);
++	/* No fence or the fence has already signaled. Complete the flip
++	 * immediately, after earlier queued flips.
++	 */
++	flush_workqueue(vc4_crtc->async_flip_wq);
++	vc4_async_page_flip_work(&flip_state->work);
+ 
+ 	return 0;
+ }
+@@ -938,7 +946,7 @@ vc4_async_page_flip_common(struct drm_crtc *crtc,
+ 
+ 	/* Save the current FB before it's replaced by the new one in
+ 	 * drm_atomic_set_fb_for_plane(). We'll need the old FB in
+-	 * vc4_async_page_flip_complete() to decrement the BO usecnt and keep
++	 * vc4_async_page_flip_work() to decrement the BO usecnt and keep
+ 	 * it consistent.
+ 	 * FIXME: we should move to generic async-page-flip when it's
+ 	 * available, so that we can get rid of this hand-made cleanup_fb()
+@@ -1317,6 +1325,11 @@ int __vc4_crtc_init(struct drm_device *drm,
+ 
+ 	drm_crtc_helper_add(crtc, crtc_helper_funcs);
+ 
++	vc4_crtc->async_flip_wq = drmm_alloc_ordered_workqueue(drm, "%s-async-flip",
++							       0, crtc->name);
++	if (IS_ERR(vc4_crtc->async_flip_wq))
++		return PTR_ERR(vc4_crtc->async_flip_wq);
++
+ 	if (vc4->gen == VC4_GEN_4) {
+ 		drm_mode_crtc_set_gamma_size(crtc, ARRAY_SIZE(vc4_crtc->lut_r));
+ 		drm_crtc_enable_color_mgmt(crtc, 0, false, crtc->gamma_size);
+diff --git a/drivers/gpu/drm/vc4/vc4_drv.h b/drivers/gpu/drm/vc4/vc4_drv.h
+index 6d200141006b0..b22352abc6c42 100644
+--- a/drivers/gpu/drm/vc4/vc4_drv.h
++++ b/drivers/gpu/drm/vc4/vc4_drv.h
+@@ -562,6 +562,12 @@ struct vc4_crtc {
+ 	 * access to that value.
+ 	 */
+ 	unsigned int current_hvs_channel;
++
++	/**
++	 * @async_flip_wq: Ordered workqueue completing the CRTC's async
++	 * page flips.
++	 */
++	struct workqueue_struct *async_flip_wq;
+ };
+ 
+ #define to_vc4_crtc(_crtc)					\
 -- 
 2.53.0
 
