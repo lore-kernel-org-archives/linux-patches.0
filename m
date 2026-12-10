@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912530;
-	b=2KvW7Kf6MO0AaCxm2OcD2Lr+dXW2cSHfX4L2OhcrEjytLTXNwKUq2XopLyv921Y7/iF4
-	 ynsBj9fv2RhkOK6Bsr6SM30PXhiPWPt/NQkWKnxgoZvwTMVc1Er/1CiO7p6dendLQR5xi
-	 lmqoENuAOh/qQJkKyoEvvlR1/VvTKvEJD1Bpwa/6KO7sL5w2BFAKX+QzmVnzOtR7azJ3y
-	 V5Bw+zp2X2zGuu8z7kpGRYKC0IkXSKJVbjSsEOmitHoCJ1MHo69f8ra+G72O0mb+7EdLe
-	 AzmXdUKgw+yRZfUqbVgfK31jXdolJOmZM/eZO4cwRcbXRVxWSuwlnJXu75Y4BdHP0rw==
+	t=1796912534;
+	b=hGgprbDSWLC8aiU74rn3uo5T2TgZEs2SHIyKv5CyiQNBqrp+cJnTXUifHiu0MW8NGip2
+	 5tBgEBbai8pDU4pOWouhW1S2p9del8OaSRwy44x1M/g1sz959MJ/3PovQpJBF4aFuY20f
+	 K0y6Kjjg3JlhvqpbMt3pa4z+A95KGDv6LcUrY/exA2w3Wz4dygQRhEPRq30VvhoyGFcjW
+	 dV0ORAL4DdjauHPj77g0jj6Rz368lIrup+gouNotftQs4RCf9+2UIn9OhwSun6fGvuZ5u
+	 qjlJUC6u5N7GvdDCRfuBQLjXjhCsDfPszYSKkK3lnnaUf2KMctXuPQKJtE3P7fcGvDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912534;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Vp19amPrTcpGq+PQXxw9+Ue3XCaq7tj8jue91b+P5Uk=;
-	b=QSdof21XNpgsVN1PaO1Khcn//n/XVll57Bpg7ty/LC42uyYpwBtkMnyLCjbVGfzr0V6i
-	 vwKAjdYDZVRa/AgbVm5WJDNxXJ6f45Rw8q5IIIugpXbvoGOJS5kNvlGzUm4DkJul9p8Hc
-	 Y3wlhnGoJro8jd4qW2oDjkf2esbx15YBcyy3UVfAqlJWHU7QIVR8sC6eBhOLVYRlw6l4K
-	 n5QZAFegKI5RrCW+6hXCriFRmDjEvbZVR3vbYN3z1i85pOVSWe7d3uiCQ5ESNeCb0YqM8
-	 iOplTsdMbJ94Y7IF0emB1tIt8PEAv9VqSJvLOrEYfbRtl3mBpeSZ60He0nkVcZ5IqyQ==
+	bh=ZcjkyRXbjQOLxqI6xqc5F8dtIEnmKTO6PF8fbeTqllc=;
+	b=41WMBe1RIbwDRVXPDes6QMhRm9xNNrGjGLCxDAFnSZnVyVEdg1ce5+ZolIJs9T23bHXx
+	 8LaQKO8Z7yW8K5EgNdF1A5SpShRkLwRO5uAVYvkPNfGK/7CIwCAF3gybCjYcwaacnRfQ+
+	 pI4iaHNGA/wcT4CNrIAEojPq2baljbvdgpGXQn30rZFebAc7FiGp62LHUjSV/ZIv05OgH
+	 oaRNz46YUjV8yAoFB0X8YYq8aFjfZ56UHmkC8k79lMTAbO4KBC7TCQPg5C/Mh2A+Gdagp
+	 CNusKyN3i1VoJTlgN5+T2eVPd9eIgY/3U6YEGXzxFuQZe3DrV4sXxWuBkaFO1LKuWcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZH+i+my;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ak3GgVmX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A3E606A330;
-	Thu, 10 Dec 2026 14:22:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3548606A32D;
+	Thu, 10 Dec 2026 14:22:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZH+i+my
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7D231F0092B;
-	Thu, 10 Dec 2026 14:22:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ak3GgVmX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048B61F00A11;
+	Thu, 10 Dec 2026 14:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912530;
-	bh=Vp19amPrTcpGq+PQXxw9+Ue3XCaq7tj8jue91b+P5Uk=;
+	s=korg; t=1796912533;
+	bh=ZcjkyRXbjQOLxqI6xqc5F8dtIEnmKTO6PF8fbeTqllc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sZH+i+myc/QbVMsBifoW9AQLvvTjFg1X0hQ24IB3K1l2+acMwmXZjSPQrVPgVaaD8
-	 uh9CNXTld4nklpas8eYixgqLqnh8wq1zx+THSzWqe9NXr3LY1xzD/cc5UkcqIuEHmt
-	 nCz6lszyUockpV0XroR/M/RdowDZtktDSOGZHVAA=
+	b=Ak3GgVmXYpBxV9PxInM+2IO/ErCfbBZSMOS8k+ocEz0yGsk5ARoKFvnxSMV43eLVV
+	 DtQQAx1/T9KvMXjicghUs7ePJIG0JwqERYjz2WC0Y/gy0c4HlJuiGKbuGXfyISrO5a
+	 ao0nU9TG+sM5VF3UmU0xoNWCmTLk6b+E7BrQAEHg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Eric Dumazet <edumazet@google.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 307/588] nvme-hwmon: clamp threshold input before Kelvin conversion
-Date: Thu, 10 Dec 2026 14:36:19 +0100
-Message-ID: <20261210134039.923521382@linuxfoundation.org>
+Subject: [PATCH 6.18 340/588] net: do not delay zero-copy skbs in skb_attempt_defer_free()
+Date: Thu, 10 Dec 2026 14:36:52 +0100
+Message-ID: <20261210134040.730194700@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,39 +70,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit d647c9807cc0b0d3ae6fc4258ee473bb326603a7 ]
+[ Upstream commit 0943404b1f3b178e1e54386dadcbf4f2729c7762 ]
 
-nvme_set_temp_thresh() calls millicelsius_to_kelvin() before clamping
-the value. From reading the code, an input close to LONG_MAX
-overflows in that conversion, so the clamp then programs 0 K instead
-of the maximum.
+After the blamed commit, TCP tx zero copy notifications could be
+arbitrarily delayed and cause regressions in applications waiting
+for them.
 
-Clamp the millidegree input before converting it.
-
-Fixes: 52deba0f02a9 ("nvme: hwmon: provide temperature min and max values for each sensor")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Fixes: e20dfbad8aab ("net: fix napi_consume_skb() with alien skbs")
+Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20260216193653.627617-1-edumazet@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 241dec6f9ab7 ("net: stop defer_count outliving the deferred-free list")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/hwmon.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/core/skbuff.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/nvme/host/hwmon.c b/drivers/nvme/host/hwmon.c
-index 89a1a1043d63b..4c8319c3dcf44 100644
---- a/drivers/nvme/host/hwmon.c
-+++ b/drivers/nvme/host/hwmon.c
-@@ -43,6 +43,8 @@ static int nvme_set_temp_thresh(struct nvme_ctrl *ctrl, int sensor, bool under,
- 	unsigned int threshold = sensor << NVME_TEMP_THRESH_SELECT_SHIFT;
- 	int ret;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 84fcdeb4294ec..7983ce7454f7a 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -7363,6 +7363,10 @@ void skb_attempt_defer_free(struct sk_buff *skb)
+ 	unsigned int defer_max;
+ 	bool kick;
  
-+	temp = clamp_val(temp, ABSOLUTE_ZERO_MILLICELSIUS,
-+			 kelvin_to_millicelsius(NVME_TEMP_THRESH_MASK));
- 	temp = millicelsius_to_kelvin(temp);
- 	threshold |= clamp_val(temp, 0, NVME_TEMP_THRESH_MASK);
- 
++	/* zero copy notifications should not be delayed. */
++	if (skb_zcopy(skb))
++		goto nodefer;
++
+ 	my_cpu = raw_smp_processor_id();
+ 	if (cpu == my_cpu ||
+ 	    WARN_ON_ONCE(cpu >= nr_cpu_ids) ||
 -- 
 2.53.0
 
