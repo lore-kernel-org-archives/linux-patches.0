@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915373;
-	b=cVbP9+mjP3omzIZNgbIWu8RKOWS9eg5Cpbk4ibli87CEyOzmfoGSYG6Iq9JuRf8N0KHn
-	 Pw4nsuiorYKLbE7+zj4TpNNQhWVLMa/hxCPjxYIhMZnKWzfbUysSekLd0MWNX4XMv1ct/
-	 Kk1NlrvHQcpm+TAAtcy6zkwNOCmQvH+ATNpx8VkIMX2z2rNPAbieaH7yo7errhupo4icW
-	 lQu0WlvzDXY1076b/Ekc7c554oNARSneeyQDL76QVJ2vnNnBqjkGyracbYQaM3qSm7XVF
-	 /CddL9aZoaeIpNp4K3D4xKlOYjaRrxlQLKuL1BhCDUOM0e20riEN8zjUNuKqbHKS02g==
+	t=1796915376;
+	b=t27E1Yv7g/7ivmoMioPy0u0HnKHwA98fo4R9qYnEPuTfxz+WTNFbWxnNabPFvTbvwIFo
+	 UbLU8kcZFJFfISz5X/MGhQFlzf4Ys00o6g+vzSdPibyM0bsUE5xzl3D1j/QC77W4J2ozi
+	 KnnVo7/y5Wjy5qacTCkvddC9pw7thzbXc9MY4/Ifs7tE6qyMz9OxpXIetCW/WBCxrUgpo
+	 N7SOSUvAUgmcwsJeW6ITtkdw+NEGROcPOo4plwyZNxsbs2x1YVblfV0ELC1B/cBf8ZYfF
+	 iXQkRIdatnQLt5DMPfVAHY07b9AJGPLtNVk9W8hvYp3GtF6o99oQy0F8BBWCH5+rcDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915376;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iBtT9XjzyhBf9epOY8I9oEQulLwTEw+sEoM704acfx8=;
-	b=W/36+uQ4JqIaiDOYUZfilcMIoDhV9QlFFrsexW28rN+nWV89yrQ/CsJXga4U0Drpmx2h
-	 P8JjpYoJcOPptZjLoKLpjjSOWtDpAcw475hnMq3MctYPPe8vRl0Q1XAOwlXPcUrQcQnVB
-	 eYETMO0jeRAzx1Ybmou6i4AeYZdkCmbbOXy9mi8RKtDfi9jtfx3GHeYlt/eKznZ8pnGS7
-	 T4LSGDdIbd2lm1uXqPYKu36x6xiX2fMpQexoCvkAqH6nH7L6hDLCj3TXcMNHJrC++7UTh
-	 F9pEhGfZntD5Ddqdu+xwfu6r5GaRyFPjLGazOeOmzl2L6NMreMZ+WXEgeS+D1xPgLaw==
+	bh=rtSMtqxcjcwO/6FrYY2kS1NPsClZcmjnrp8Yq9+NC3k=;
+	b=CFcXNOXxw9kT5FXJVFUHKPjqbAG9shIPbjaa4vYVNEztzNBw79zDz63P75o7i5o/fYEp
+	 0P5PMggi+VC1q5zQFoEH7WE855tCTanbq0sko2TOFNgaIovQX89a1/5+aTm9Axi1NQQsD
+	 dPxg5xDwi9sRaHYN+DHzzSUSiSffr8uFm6lKoce6mgT83NophkwcZh6+sO2XOyNZba1q7
+	 NTKQz3LrGL78iqEaA8dg4UHuuUIKqioxwcx/OTU8t+fcOUFy9OcRAyWVEsbmmlXZi+T6K
+	 cITIakURj8G8KRDosK31MnFD7/n02Y6koFZdF9S56zqtz512JjPgMP1mo9BV4r3zTiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hoz0y3rb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yQ/tv0p3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21888606A31A;
-	Thu, 10 Dec 2026 15:09:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4419F606A31A;
+	Thu, 10 Dec 2026 15:09:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hoz0y3rb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7314F1F0092B;
-	Thu, 10 Dec 2026 15:09:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQ/tv0p3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478E61F00A07;
+	Thu, 10 Dec 2026 15:09:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915373;
-	bh=iBtT9XjzyhBf9epOY8I9oEQulLwTEw+sEoM704acfx8=;
+	s=korg; t=1796915375;
+	bh=rtSMtqxcjcwO/6FrYY2kS1NPsClZcmjnrp8Yq9+NC3k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hoz0y3rbAIng8E8X0VBolky05MV4t+mf+BkcqMYXD80EQoA+RbxkKdSlLZesOVKca
-	 smTtlEXlLZbNtx/t9PuZ+Ho6C4/aR5rhy9aW1g4y2SWoF2+u47NZx/E6te/xtbLR0W
-	 dt6jZTH3oaLL50oFag6MBrgM+azE3B5GCqLAb8gc=
+	b=yQ/tv0p3CtrznP85vhVZSx4KK3j4aq/3gtM1eSUWBjiYR+Ugm00RHFk2UeX2c3L09
+	 Camen8OYl2MQSzJrMljT+XjddISFCn9f9M+7sdc8ZWSkXysX+zvjkseQPNILae1KCu
+	 cEuDEsgw8qzwQ7tV0tInqUML2/oKS6XMGi5HCy7M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 553/592] mptcp: dont leak an orphan when the PM closes its last subflow
-Date: Thu, 10 Dec 2026 14:40:24 +0100
-Message-ID: <20261210134046.193325146@linuxfoundation.org>
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 004/502] nvmet-auth: store the DH-CHAP key offset instead of hardcoding it
+Date: Thu, 10 Dec 2026 14:32:32 +0100
+Message-ID: <20261210134023.223485751@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
-References: <20261210134032.263532301@linuxfoundation.org>
+In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
+References: <20261210134023.102649807@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -63,78 +65,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 78289c2e39ef95cccdf24873f92258830a4c95de upstream.
+commit 62dae895f986f7459fea1deebd89a0bce76a886f upstream.
 
-Once close() has returned, an orphaned MPTCP socket is only destroyed by
-mptcp_worker(), in the run that sees it in TCP_CLOSE: later on, the
-worker returns at once for an msk in this state, and
-mptcp_schedule_work() no longer queues it.
+nvmet_auth_set_key() accepts variable-width hash identifiers, but
+nvmet_setup_auth() always skips ten bytes before extracting the key.
+For "DHHC-1:1:" this starts one byte past the allocated string's NUL
+terminator, causing an out-of-bounds read in nvme_auth_extract_key().
+Other nonstandard prefix widths also select the wrong key bytes.
 
-__mptcp_close_ssk() moves an orphan to TCP_CLOSE when, after the closure
-of a subflow, only the initial one remains, and it is closed. This
-function is not only called by the worker: path manager commands also
-close subflows of any msk of the netns, orphans included, under the msk
-lock: e.g. 'ip mptcp endpoint delete' or 'flush' with the in-kernel PM,
-or MPTCP_PM_CMD_SUBFLOW_DESTROY with the userspace one. In this case,
-nothing destroys the orphan: it stays in TCP_CLOSE until the reboot,
-with its token, its initial subflow, and its reference to the netns,
-which is then never freed.
+Use %n to validate the complete prefix and record its actual length
+for both host and controller secrets.  Keep the offsets as int, matching
+the scan result, so whitespace or leading zeroes in the hash identifier
+do not truncate the saved offset.
 
-This can happen when the initial subflow has been reset or has timed
-out, and the connection is closed -- the orphan then waits for the end
-of the DATA_FIN exchange, up to TCP_TIMEWAIT_LEN -- before the endpoint
-used by another subflow is removed, e.g. when an interface goes down.
+This is a backport to 6.6.y.  nvmet_auth_set_key() in this tree has no
+empty-secret branch, so the offset reset that the upstream commit adds
+for a cleared key does not apply here.  The %n parsing, the offset
+storage and the nvmet_setup_auth() lookup are otherwise unchanged.
 
-Only the worker can close an orphan, as it must then destroy it. So
-here, mark its close timeout as expired, and queue the worker, like it
-is done for an msk in the accept queue. The worker then closes the
-orphan with mptcp_do_fastclose() -- nothing is sent: the only subflow
-left is closed -- and destroys it. If __mptcp_close_ssk() was called by
-the worker, this happens later in the same run.
-
-This issue has been found by an AI code review agent, while reviewing
-the code of the commit "mptcp: leave an orphan's DATA_FIN to the
-worker", and confirmed with a new Packetdrill test: the initial subflow
-of an orphan waiting for the end of the DATA_FIN exchange is reset, then
-the endpoint of the other subflow is removed. Without this patch, the
-orphan stayed:
-
-  UNCONN 0      0      192.168.0.1:8080 192.0.2.1:39933
-  kernel_orphan_last_subflow.pkt:39: error executing `! ss -HMan | grep -v LISTEN` command: non-zero status 1
-
-Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-6-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/protocol.c |    9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ drivers/nvme/target/auth.c  | 12 +++++++++---
+ drivers/nvme/target/nvmet.h |  2 ++
+ 2 files changed, 11 insertions(+), 3 deletions(-)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2626,8 +2626,13 @@ out:
- 	 */
- 	if (list_is_singular(&msk->conn_list) && msk->first &&
- 	    inet_sk_state_load(msk->first) == TCP_CLOSE) {
--		if (sk->sk_state != TCP_ESTABLISHED ||
--		    msk->in_accept_queue || sock_flag(sk, SOCK_DEAD)) {
-+		if (sock_flag(sk, SOCK_DEAD)) {
-+			/* let the worker close and destroy the orphan */
-+			mptcp_set_close_tout(sk, tcp_jiffies32 -
-+					     (mptcp_close_timeout(sk) + 1));
-+			mptcp_schedule_work(sk);
-+		} else if (sk->sk_state != TCP_ESTABLISHED ||
-+			   msk->in_accept_queue) {
- 			mptcp_set_state(sk, TCP_CLOSE);
- 			mptcp_close_wake_up(sk);
- 		} else {
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 6ed832c4ec964..43e9555f66c5e 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -24,8 +24,10 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ {
+ 	unsigned char key_hash;
+ 	char *dhchap_secret;
++	int offset = 0;
+ 
+-	if (sscanf(secret, "DHHC-1:%hhd:%*s", &key_hash) != 1)
++	if (sscanf(secret, "DHHC-1:%hhd:%n", &key_hash, &offset) != 1 ||
++	    !offset)
+ 		return -EINVAL;
+ 	if (key_hash > 3) {
+ 		pr_warn("Invalid DH-HMAC-CHAP hash id %d\n",
+@@ -48,10 +50,12 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 		kfree(host->dhchap_ctrl_secret);
+ 		host->dhchap_ctrl_secret = strim(dhchap_secret);
+ 		host->dhchap_ctrl_key_hash = key_hash;
++		host->dhchap_ctrl_key_offset = offset;
+ 	} else {
+ 		kfree(host->dhchap_secret);
+ 		host->dhchap_secret = strim(dhchap_secret);
+ 		host->dhchap_key_hash = key_hash;
++		host->dhchap_key_offset = offset;
+ 	}
+ 	return 0;
+ }
+@@ -172,7 +176,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 
+ 	/* Skip the 'DHHC-1:XX:' prefix */
+ 	nvme_auth_free_key(ctrl->host_key);
+-	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret + 10,
++	ctrl->host_key = nvme_auth_extract_key(host->dhchap_secret +
++					       host->dhchap_key_offset,
+ 					       host->dhchap_key_hash);
+ 	if (IS_ERR(ctrl->host_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+@@ -190,7 +195,8 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl)
+ 		goto out_unlock;
+ 	}
+ 
+-	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret + 10,
++	ctrl->ctrl_key = nvme_auth_extract_key(host->dhchap_ctrl_secret +
++					       host->dhchap_ctrl_key_offset,
+ 					       host->dhchap_ctrl_key_hash);
+ 	if (IS_ERR(ctrl->ctrl_key)) {
+ 		ret = NVME_AUTH_DHCHAP_FAILURE_NOT_USABLE;
+diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
+index b62f9300c0e64..2fbe1cf18275b 100644
+--- a/drivers/nvme/target/nvmet.h
++++ b/drivers/nvme/target/nvmet.h
+@@ -301,6 +301,8 @@ struct nvmet_host {
+ 	struct config_group	group;
+ 	u8			*dhchap_secret;
+ 	u8			*dhchap_ctrl_secret;
++	int			dhchap_key_offset;
++	int			dhchap_ctrl_key_offset;
+ 	u8			dhchap_key_hash;
+ 	u8			dhchap_ctrl_key_hash;
+ 	u8			dhchap_hash_id;
+-- 
+2.53.0
+
 
 
