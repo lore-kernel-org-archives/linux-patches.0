@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911038;
-	b=hPlCznbJcY2H+ktljww75S7h3DkMdFxi0rX3CRnCoRAhroNjs7LkfOsqBbf9bPpm7kHw
-	 mSdVqkZWSq+zvyuh6pkYwMZW3753EgHiYDPirIGK2wOVnCl5S8W04g7c7WEcXVBwJ2P3w
-	 o6hwjjPxjFSzPotjw8uQGloAqxpihVyVqAEmt5WmiMz34NgU6lXeSKv7R/GEDlEPYfGlH
-	 x9bNNoPesAfTTOuOJMmoNWnCp7HS7MsYj9m7UsbPlMTpP0UqQIt8qNNj90b3oRYGu7jxN
-	 J8RxsjmJfH7BvbQpfK77DR6ZDou+BaRCv+4vcCKkW3F7QvgTBFwKGsiTQsgK4FFLklw==
+	t=1796911041;
+	b=iPG7UiEVvQvOw02zowJ78T+1Fb/UKVJQvgjkDqZxBHYF6O0+41yvVWMXe29QpPQOHGNg
+	 8v/VxhaOFd+3IW2fUX4y1uPcgBpxyiHMqRvRjcQfjiGVHzRTZzEGHq16TnAdFjJ3zUUvE
+	 vAO3qdtCc9jIYZhEyVOqaCfdkBANtVYu2L0Sj1F/azwfWebEMbM7/Ja1foeMzmB4GEAts
+	 Lk8EcFsFfhg1UzbaI+jCYx82Yvr91xruHWoOdg/2DdMbBmsJ0Po2p5R37qN4E/wFYZA81
+	 ZBdmCZ/YzXPKeGrTC2YPzYwBmVKuBrzz+cN74UujMYTPrrIXCwWjTy+kDLA/Dq0I2CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ALPGDy02BcdeFxui3vAxMEt8XFR1Mz3ikGLZ5rl0nRY=;
-	b=SWdibZAufoeUNOH1paivjKQWlvFvqZdupgkqTUn3gbJFE7jt8zK6RZ3/RuZfsuC5s3bH
-	 AZKK4TiKeJFbTvx7QdDIwP72aHg1YBKoGZhvH/lHkPT9WSkoRBnxsXLKjlEYiRGCiP+6n
-	 NR5YxExCBGQlaxcpbbEWm+B/magvqNFCnCOBun0lnrD5CkFNKb3au+7CVJOqmJESqxzI7
-	 xQinihaVS+KnGPhLkZ9kvgmmcrl1Vgw20t4Anq0RRWRHrYpxQqK8xVRHBIQSjTbDsNTal
-	 uiGYlxyXHxUSEBmtt5INhHdSN6Ft46Wr5OcF9Hg1Oc/1C3PL4u5yz//WyZwOfq4Md5A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LrRVkGYXRPeEzaNi41Sy4HIQhZqVnMHOIT8t7T2nd8M=;
+	b=Gai2j0eHx/kW8B/FbJgcNKE53NkNNWUXNB3PJit/Pmlhx4gfJRSCuQlyUm/L18ZLxWP8
+	 0IKVVOtcGqdxRdByYRXb1RUlb4K4f8xYSVkbjf41uzOt5YfUbeysXYEjynN4B4cDU4PM8
+	 FksNkqrQjlim+mo8/AZLwRAG/WVQVnJH/la+RqMYLbYXwRH2/eLDF3lQgMdaq8QzPZLyK
+	 DNa1idYGIzF1j1b77A/uNwjipRxg3pe3lFiZ/qBvwgrRKEliBy+y08phu2GF6GXwT/73w
+	 y5NDBu6zC04Xp6X0sThtkmxNElf2VQ1AAxjp130/EcYZlj59ubVnoCVLS7FMBd2tZiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kStgNEMj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qy6NK40V;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F6D606A31D;
-	Thu, 10 Dec 2026 13:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159BF606A31D;
+	Thu, 10 Dec 2026 13:57:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kStgNEMj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68F131F0092B;
-	Thu, 10 Dec 2026 13:57:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qy6NK40V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 362951F00936;
+	Thu, 10 Dec 2026 13:57:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911037;
-	bh=ALPGDy02BcdeFxui3vAxMEt8XFR1Mz3ikGLZ5rl0nRY=;
+	s=korg; t=1796911040;
+	bh=LrRVkGYXRPeEzaNi41Sy4HIQhZqVnMHOIT8t7T2nd8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kStgNEMjjXDgNA87hTCxbFIB5M3jehnHWXcP3EgXlLToqah93oATwQ25PjrN1jvSO
-	 vPe4hMJgWkL1f1mQKYbVHSmueJS+BUYYnJ5ST/Y5lyYmYeciZbfNRUOtG8T2jx3clp
-	 mS90rdz+p6G7q7NeOrfGzivSYrKYzetxDRsqm2VE=
+	b=Qy6NK40VRPy/mOgnJ2tntWT6uxQIE825q/2DWPuYT5vQUpqypuX456g9kIErGbwRy
+	 ZwnJrGCYOgmO0Hj8iw/h8BLeOYLDR9Xonp4zIixnq/FhLsKTHVKiVL64WXhhQZUNCO
+	 G1E6Y4X3qc2w/6Os5afH4gXxTAllEyfAmV2sCPqA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Uma Shankar <uma.shankar@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	Vidya Srinivas <vidya.srinivas@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Breno Leitao <leitao@debian.org>,
+	Christoph Hellwig <hch@lst.de>,
+	"Pankaj Raghav (Samsung)" <pankaj.raghav@linux.dev>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 286/509] drm/i915/cdclk: Fix 2 PPC hscale adjustment for min CDCLK
-Date: Thu, 10 Dec 2026 14:37:13 +0100
-Message-ID: <20261210134030.921170086@linuxfoundation.org>
+Subject: [PATCH 7.3 287/509] iomap: dont update i_size of block devices on buffered write
+Date: Thu, 10 Dec 2026 14:37:14 +0100
+Message-ID: <20261210134030.951459728@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -64,117 +64,88 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uma Shankar <uma.shankar@intel.com>
+From: Breno Leitao <leitao@debian.org>
 
-[ Upstream commit 5e42db3b6a25a91d8361af84705a835f710a9c64 ]
+[ Upstream commit dfd4ce60416c46e4ce997300a77c54029d2f25e5 ]
 
-The horizontal scaler filter works at 2 PPC, but still needs a full
-clock for a fractional shift of just one pixel. It doesn't shift by
-two pixels and re-align the taps, so the extra clock doesn't average
-out.
+We are seeing this warning on an arm64 linux-next host while the ublk
+selftests run (stress_01 deletes the ublk disks under fio buffered
+writes):
 
-Bspec now documents the downscale amount used for the min CDCLK
-calculation as:
+  WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x37c/0x490, CPU#40: iou-wrk-3496756/3497370
+  Call trace:
+   pagecache_isize_extended+0x37c/0x490 (P)
+   iomap_file_buffered_write+0x38c/0x5d0
+   blkdev_buffered_write+0xcc/0x138
+   blkdev_write_iter+0x32c/0x4e0
+   io_write+0x77c/0xff8
 
-  hscale_ppc = int(hscale) + min(1, ppc * frac(hscale))
-  downscale  = max(hscale_ppc, hscale * vscale)
+The theory is that the disk shrank under the write. del_gendisk() sets
+the capacity to 0, which writes the bdev inode's i_size under
+bd_size_lock only. A writer whose mapping predates that reads
+old_size == 0 in iomap_write_iter(), sets i_size to pos + written and
+calls pagecache_isize_extended(inode, 0, pos). blkdev_buffered_write()
+holds i_rwsem shared, so a writer at a lower offset can store a smaller
+i_size in between, and WARN_ON(to > inode->i_size) fires. Even without
+the warning, the write path regrows the size of a dead disk. The block
+layer owns that size (bdev_set_nr_sectors()), and blkdev_write_end()
+never touched it before the switch to iomap.
 
-Compared to the empirical formula we have now, the fractional penalty
-is capped at one extra clock, and since the scaler filters vertically
-first the penalty does not multiply with the vertical downscale factor.
-Update the code to match.
+A reproducer on linux-next supports the theory: 128 threads doing 64K
+buffered writes to a loop device, while another thread flips its
+capacity between 1M and 1G with LOOP_SET_STATUS64, hit the warning 6
+to 18 times per 30 second run (4 runs). With this patch it never fires,
+and data written through the page cache still reads back intact.
 
-Platforms without 2 PPC (ppc == 1) are unaffected as the formula then
-reduces to hscale * vscale.
+Skip the size update and pagecache_isize_extended() for block devices.
 
-Bspec: 68858
-Fixes: f69946f6d891 ("drm/i915/cdclk: Deal with 2 PPC hscale issues when calculating min CDCLK")
-Signed-off-by: Uma Shankar <uma.shankar@intel.com>
-Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Tested-by: Vidya Srinivas <vidya.srinivas@intel.com>
-Link: https://patch.msgid.link/20261126191032.1961148-1-uma.shankar@intel.com
-(cherry picked from commit ccae40c76f58d3eca0b955e596d2d927cdb95e0a)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Fixes: 487c607df790 ("block: use iomap for writes to block devices")
+Signed-off-by: Breno Leitao <leitao@debian.org>
+Link: https://patch.msgid.link/20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Pankaj Raghav (Samsung) <pankaj.raghav@linux.dev>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_plane.c | 42 ++++++++++++++--------
- 1 file changed, 27 insertions(+), 15 deletions(-)
+ fs/iomap/buffered-io.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
-index c1c5a6128614f..67905c75e84cf 100644
---- a/drivers/gpu/drm/i915/display/intel_plane.c
-+++ b/drivers/gpu/drm/i915/display/intel_plane.c
-@@ -266,25 +266,28 @@ unsigned int intel_adjusted_rate(const struct drm_rect *src,
- }
- 
- static unsigned int hscale_cdclk(const struct drm_rect *src,
--				 const struct drm_rect *dst,
--				 unsigned int ppc)
-+				 const struct drm_rect *dst)
+diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
+index e56d1266a718e..146d2145dfb0c 100644
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1191,6 +1191,8 @@ static int iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i,
  {
- 	unsigned int hscale;
+ 	int status = 0;
+ 	struct address_space *mapping = iter->inode->i_mapping;
++	bool update_isize = !S_ISBLK(iter->inode->i_mode) &&
++			    !(iter->iomap.flags & IOMAP_F_FSVERITY);
+ 	size_t chunk = mapping_max_folio_size(mapping);
+ 	unsigned int bdp_flags = (iter->flags & IOMAP_NOWAIT) ? BDP_ASYNC : 0;
  
- 	hscale = drm_rect_calc_hscale(src, dst, 0, INT_MAX);
- 	hscale = max(hscale, 0x10000);
+@@ -1256,14 +1258,13 @@ static int iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i,
+ 		 * unlock and release the folio.
+ 		 */
+ 		old_size = iter->inode->i_size;
+-		if (pos + written > old_size &&
+-		    !(iter->iomap.flags & IOMAP_F_FSVERITY)) {
++		if (pos + written > old_size && update_isize) {
+ 			i_size_write(iter->inode, pos + written);
+ 			iter->iomap.flags |= IOMAP_F_SIZE_CHANGED;
+ 		}
+ 		__iomap_put_folio(iter, write_ops, written, folio);
  
--	/*
--	 * Double the fractional part due to some 2 PPC granularity issue
--	 *
--	 * FIXME: BSpec calls for doubling only the <0.5 fractional part,
--	 * and rounding it down to a unit fraction. In practice that is
--	 * not sufficient, and we need a more aggressive CDCLK bump in
--	 * many cases. The updated formula was derived empirically.
--	 * This may need to be updated once we have better undestading
--	 * of what's happening in the hardware...
--	 */
--	return (hscale & ~0xffff) + ppc * (hscale & 0xffff);
-+	return hscale;
-+}
-+
-+/*
-+ * Bspec: 68858
-+ *
-+ * The horizontal filter works at 2 PPC but still needs a full clock
-+ * for a fractional shift of just 1 pixel, so the fractional part of
-+ * the horizontal downscale factor costs PPC times more, but at most
-+ * one full extra clock.
-+ */
-+static unsigned int hscale_ppc_cdclk(unsigned int hscale,
-+				     unsigned int ppc)
-+{
-+	return (hscale & ~0xffff) + min(ppc * (hscale & 0xffff), 0x10000);
- }
+-		if (old_size < pos && !(iter->iomap.flags & IOMAP_F_FSVERITY))
++		if (old_size < pos && update_isize)
+ 			pagecache_isize_extended(iter->inode, old_size, pos);
  
- static unsigned int vscale_cdclk(const struct drm_rect *src,
-@@ -303,10 +306,19 @@ unsigned int intel_adjusted_rate_cdclk(const struct drm_rect *src,
- 				       unsigned int rate,
- 				       unsigned int ppc)
- {
--	unsigned int hscale = hscale_cdclk(src, dst, ppc);
-+	unsigned int hscale = hscale_cdclk(src, dst);
- 	unsigned int vscale = vscale_cdclk(src, dst);
-+	u64 scale;
-+
-+	/*
-+	 * The scaler filters vertically first, so the horizontal
-+	 * PPC inefficiency doesn't multiply with the vertical
-+	 * downscale factor. .32 fixed point.
-+	 */
-+	scale = max((u64)hscale_ppc_cdclk(hscale, ppc) << 16,
-+		    mul_u32_u32(hscale, vscale));
- 
--	return DIV64_U64_ROUND_UP((u64)rate * hscale * vscale, 1ull << 32);
-+	return DIV64_U64_ROUND_UP(rate * scale, 1ull << 32);
- }
- 
- unsigned int intel_plane_pixel_rate(const struct intel_crtc_state *crtc_state,
+ 		cond_resched();
 -- 
 2.53.0
 
