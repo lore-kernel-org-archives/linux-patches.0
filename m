@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911253;
-	b=Gl/+jnJfFFK7zKhI77mrVW6r6eY6pspJLWbl3O335tbSqXF2GdYzvtU99NXpxHiPcJBv
-	 oLkUNJvkbkvS7W2x1F65i0nsssOi954lGGMPSB8jog6EH4dAo+vpQVmq6/hrTpVRkSC3q
-	 JUBJmRtbjjPIQ7hMHFW47XTi8DOtGyGzM4GUfgyZPZkggHiFtXAt2JdTks4xfybQeSP51
-	 Yg/SoPeMWjXxhYxLQZKI9I2VXf8+6SFdxn9f0YAPtgPwlTorjrRv01CggqmN6gR+kcTxM
-	 abSpRK1HchdZPj62KDeeIcx7G7LO1EEdth5CQckij4pqgkfXDaRnnfzAhoba3hSleUg==
+	t=1796911256;
+	b=B6zmtcE/46fjoJC+sdxjCVOP+Y+I/llg53UUG+WTPI3iFRrLjGhhUyiZf1jhjn529H7M
+	 9UBbJ4zRCfklFawY/yhm3ER9tfIQ7z974GMku5dda3x2krM2+VuRKBUD3iujDrcLBtyE7
+	 BJawp2FziqyMuK+20d66dohcYRY3IBP80x4K8zNJ3CMMytjrL0rjYiaIMdIATW3Et1hAo
+	 c69/S2rbog8qsxddVdgsrqacyX93FxUZCQAcLBqOTUQuoUPG4viA9S0JxsbDFzRcxeB/w
+	 usThSZg9mdgeujY5/gPZ7aaroqrp28naSkVfulZX84miWobdAHgcYJ9bNtVWrxo3CKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911253;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911256;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hebFrtscpP9l7ccXGsDHcPUkdAkr1WqO4VNv6Fy+qrc=;
-	b=PMnDh+1rrSmlw4r0dDVSbLCVOHDN6BZ/xSbPRyEYRlRhevwCPvfjPsUAE4KXmA31q/J9
-	 DCMu1DE7darJ3dFNajAIiwv5gwJt9wohxSjHxniJXtgvXWlc3DsUV+twnpxMFhAfAFj6c
-	 VXCzq3uqvrLXiAXXvaOYIFy+BIlNaTOoKSzL0f7bX7Cg2Ys+vnYi+dIoOit8OiYPHcucG
-	 nYFvi65O+y38gu7Rgk5Ek4GHvDbUez94FTsxgEC5S4IsKk7QHUYxsu/RMWOg6Er/O8sJG
-	 8ANe6eQCEo30Q1RA6daUN8k7rP32DAaLX8ngm+XGG3PBcs1Ag9dGE0S2dvCUzdK6h7Q==
+	bh=cSn62uGckUBwTS/kZfmqfTyB9P1Rp8tP072MMgZvvL4=;
+	b=AVp45zJV8eAJuSCOPo5oNioe0ZhzjwtI4yqlJMA4L5jl2lq+eb9lOhOWGb/FcIOPq8dV
+	 F9hmGC/jaw1HaCX6i3j7YsHEJ1t6JYUX+deOKXKjK8VHo8MkytWVbli8meXZiU7Ore/zA
+	 mQzMPSZzrkeGBbJpG5RvoCDM8sNAMIgAPlFktPuHOZdgp6C5jJbc5L8tGcX3FO8lZpjAq
+	 GkQxwWKNihB145ArLQngBb+cYPuq/S3HbjYs4XpS44YNgarve3otghfKsqJ/uMudSmYlI
+	 sT0jKIJ86k52Ydgf3mpLz5/pWCM/dovkPG5oVkShb/QU1hHNpTawLRjs7MLe745L34Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zhx1sVJj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DYswhWVV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0958606A327;
-	Thu, 10 Dec 2026 14:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35009606A31A;
+	Thu, 10 Dec 2026 14:00:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zhx1sVJj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 492031F00A06;
-	Thu, 10 Dec 2026 14:00:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DYswhWVV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4D11F00A04;
+	Thu, 10 Dec 2026 14:00:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911252;
-	bh=hebFrtscpP9l7ccXGsDHcPUkdAkr1WqO4VNv6Fy+qrc=;
+	s=korg; t=1796911255;
+	bh=cSn62uGckUBwTS/kZfmqfTyB9P1Rp8tP072MMgZvvL4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zhx1sVJjaiI2ZDAU3cztvzBZWLpHdxonso8Nui4xPwLg5JfcKaRnU/QIou96IVa45
-	 FHm8Q4u8dmlfTRN+tJzsH044dUBWWaKAI5tFuFiU3zjuUQQ45THWRujDCZXGdEPJ7s
-	 WeoiedFoR4VIR7gDQ2ncJIP/N4TBEYlE2WkYPYi0=
+	b=DYswhWVV+ccYDdsUWurTm2uqPlESDTFjPVGERtHNxflGDWPiWSxKBdl+nVxAme0/0
+	 f/fau2AaWMKFkhZTMBwIfXqVq1rUgZ149cdbFTjEEIl5JG6Z+LIX9FR6SGrdTGwQP+
+	 NcI4bmgnUxxMUsAeI6amXjx8Yzq8Ep6O3uYvEQKU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Jan Kara <jack@suse.cz>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Johannes Weiner <hannes@cmpxchg.org>
-Subject: [PATCH 7.3 399/509] mm: report all-zero cachestat for DAX mappings
-Date: Thu, 10 Dec 2026 14:39:06 +0100
-Message-ID: <20261210134033.948585875@linuxfoundation.org>
+	Seifelden Abdelmonem <saif.elden.hatim@gmail.com>,
+	Pratap Nirujogi <pratap.nirujogi@amd.com>,
+	Bin Du <bin.du@amd.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: [PATCH 7.3 400/509] media: amd: isp4: hold buf_list_lock while sending buffers at stream start
+Date: Thu, 10 Dec 2026 14:39:07 +0100
+Message-ID: <20261210134033.977105570@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,72 +70,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>
 
-commit a0b98d51112dc0f369c26d0b5db0e5a787d431cc upstream.
+commit 6c6b3f2e6b537ae78a01671513bf8437dc2c1fb2 upstream.
 
-filemap_cachestat() treats every xarray value entry as a workingset
-shadow.  On DAX mappings, value entries are DAX exceptional entries: same
-value bit, different bit layout (flags in the low bits, pfn above).
-Decoded as a shadow, a DAX entry yields a bogus node id; NODE_DATA() for
-it can be NULL, and lru_gen_test_recent() then dereferences it:
+isp4vid_qops_start_streaming() walks isp_vdev->buf_list without
+buf_list_lock and passes each buffer to isp4sd_ioc_send_img_buf().
+Every other access to buf_list holds that lock.
 
-  Oops: general protection fault
-  RIP: 0010:lru_gen_test_recent+0xde/0x300
+vb2 serialises the walk against buf_queue(), but not against the
+firmware response thread. Once ISP4SD_MIN_BUF_CNT_BEF_START_STREAM
+buffers have been sent, isp4sd_ioc_send_img_buf() also sends
+START_STREAM, so the firmware can complete buffers while the walk is
+still running. isp4vid_handle_frame_done() then list_del()s the
+completed buffer from buf_list. If that buffer is the current entry of
+the walk, list_for_each_entry() follows the poisoned next pointer:
+
+  Oops: general protection fault, maybe for address 0xffff8e6944d97060
+  RIP: 0010:isp4if_alloc_buffer_node+0x37/0x50 [amd_isp4_capture]
+  RBX: dead0000000000b8 ... RSI: dead0000000000b8
   Call Trace:
-   workingset_test_recent
-   filemap_cachestat
-   __x64_sys_cachestat
+   isp4sd_ioc_send_img_buf
+   isp4vid_qops_start_streaming
+   vb2_start_streaming
+   vb2_core_streamon
 
-Any writable file on a DAX mount triggers this once an mmap write fault
-has populated entries.
+The oopsing task holds the queue lock, so the video device can no
+longer be closed and the module cannot be unloaded until reboot.
 
-DAX mappings have no page cache, so none of the cachestat fields make
-sense for them.  Skip the xarray walk for them and report all zeros, and
-document the behaviour in the syscall's kernel-doc.
+This was hit on a board that is not supported upstream yet, with an
+out-of-tree change that made one isp4sd_ioc_send_img_buf() call take
+over a second. With the stock driver the window is much shorter, but
+the list is still modified concurrently without the lock.
 
-This issue was discovered by Tencent CodeBuddy Security.
+Hold buf_list_lock across the walk. This adds the lock order
+buf_list_lock -> ops_mutex. No path takes them in the reverse order:
+isp4vid_handle_frame_done() runs in the response thread without
+ops_mutex. isp4sd_ioc_send_img_buf() only queues commands and does not
+wait for a firmware response, so the response thread is at most
+delayed until the initial buffers have been sent.
 
-Link: https://patch.msgid.link/20261125030432.274396-1-bsdhenrymartin@gmail.com
-Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: <stable@vger.kernel.org>
+Fixes: 2ccf48af2270 ("media: platform: amd: isp4 video node and buffers handling added")
+Cc: stable@vger.kernel.org
+Signed-off-by: Seifelden Abdelmonem <saif.elden.hatim@gmail.com>
+Reviewed-by: Pratap Nirujogi <pratap.nirujogi@amd.com>
+Reviewed-by: Bin Du <bin.du@amd.com>
+Tested-by: Pratap Nirujogi <pratap.nirujogi@amd.com>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/filemap.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
 ---
- mm/filemap.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/media/platform/amd/isp4/isp4_video.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -4771,7 +4771,8 @@ static inline bool can_do_cachestat(stru
-  * The `flags` argument is unused for now, but is included for future
-  * extensibility. User should pass 0 (i.e no flag specified).
-  *
-- * Currently, hugetlbfs is not supported.
-+ * Currently, hugetlbfs is not supported.  DAX mappings have no page
-+ * cache, so cachestat() always reports all zeros for them.
-  *
-  * Because the status of a page can change after cachestat() checks it
-  * but before it returns to the application, the returned values may
-@@ -4816,7 +4817,10 @@ SYSCALL_DEFINE4(cachestat, unsigned int,
- 		csr.len == 0 ? ULONG_MAX : (csr.off + csr.len - 1) >> PAGE_SHIFT;
- 	memset(&cs, 0, sizeof(struct cachestat));
- 	mapping = fd_file(f)->f_mapping;
--	filemap_cachestat(mapping, first_index, last_index, &cs);
-+
-+	/* DAX mappings have no page cache; report all zeros. */
-+	if (!dax_mapping(mapping))
-+		filemap_cachestat(mapping, first_index, last_index, &cs);
+diff --git a/drivers/media/platform/amd/isp4/isp4_video.c b/drivers/media/platform/amd/isp4/isp4_video.c
+index 856a2a0b4a12..58ea8d6ac3d0 100644
+--- a/drivers/media/platform/amd/isp4/isp4_video.c
++++ b/drivers/media/platform/amd/isp4/isp4_video.c
+@@ -567,9 +567,11 @@ static int isp4vid_qops_start_streaming(struct vb2_queue *vq,
+ 		}
+ 	}
  
- 	if (copy_to_user(cstat, &cs, sizeof(struct cachestat)))
- 		return -EFAULT;
+-	list_for_each_entry(isp4vid_buf, &isp_vdev->buf_list, list)
+-		isp4sd_ioc_send_img_buf(isp_vdev->isp_sdev,
+-					&isp4vid_buf->img_buf);
++	scoped_guard(mutex, &isp_vdev->buf_list_lock) {
++		list_for_each_entry(isp4vid_buf, &isp_vdev->buf_list, list)
++			isp4sd_ioc_send_img_buf(isp_vdev->isp_sdev,
++						&isp4vid_buf->img_buf);
++	}
+ 
+ 	isp_vdev->stream_started = true;
+ 
+-- 
+2.56.1
+
 
 
