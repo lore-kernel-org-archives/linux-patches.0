@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911945;
-	b=kxh4I6/3W4p5YI/CGl5fykFJU604lWQZ4rIxPsD22Wt2kNEWMdNLTHNZ8AjFkQBgt24j
-	 w77jojnt9+xdCTj2qLBAA841Bl58ROTrgTEzPY53xwqefFrq/uhJ/oxm30MHJ0mZ4r8SN
-	 se/xqnL+L78w0vPwyPjyY3U03+auDjz1FPfHkDfVZjvTwJ8LVVeJ/dpA3B9KwvLZBd01Q
-	 RL/pSzNXfVjRDShkJpMmtfIMwzKdiD0Dga9L99chs99QlI1Yh0Un70CNteCHU8T8SyU1M
-	 tL70T2WBVSaZjtvN3WXPmW5bpw4Nes6MAvpCovMz4ksqh/MzvX0gZtD1IgiyVHM+vSA==
+	t=1796911947;
+	b=1Hg6LwB8KJsg2nxv0AWaxnS21dGHui/MNmtsrw2EOTjphEerUTsZvUMF8etYeIzz0tc0
+	 /0jWtcp0zB1UZuLcBP3Ea9w8Y9rCqDH/4Jdk2jrnEw6a+GaTVAe/phP3vLR1vNioo67x/
+	 WUZKYYqAPrVLZFZth7uozkmvzOCr9vKmeOPNzmH8+wongOYRB5UhyCzW1FoPKI95vbV3B
+	 qUcVOmlgVpLopDUmw52mzAlQsJQt8e99oXBtUU5UF9xq+M1XGp1rnKNUhVeNgmgrYCY57
+	 1qpDhVOItEdVTibe0TIkOyo2JARSLn2PAd3CcOBjnSy+b0YoVbzOHzVXPgszH1FmQ5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z+8i0ML9Ls+43XCjVYdJe8MPo43Ie8elZuhX5wF82Nc=;
-	b=IAzeCb+xrmt3cwsfyEqgOV5Ja4FmdKiLYGyL3RDUzpHd0GS71efXSXS7dRz+K13KS+un
-	 zKTORH37SFRFoDg9z+9jaNMTGtKYOC/IqYrYS6VsVfqyKqrQdrIa4jSFUepD/162M/8TV
-	 f1gjI5m2qwEFxz4+bdk7DtJwccRzvaQ/ft2Jb0flqYasFoJP/KdZO+JPuL5W0b6SSDLRK
-	 pmUo+wvBgvUzyEfzEu7V4FXSY+rYm7h5lfiapulVi6W+1eY4hu02YN/SYFkpVpPHtJICR
-	 yw9fGdzsNIxY8/oepDIIJrBC7t6p7R5sXzsipB05k5L/J33IuTWckVd2u6oG5UZel8Q==
+	bh=XCqUkC22kLZSCJgaChTI/E4cz8GaoA5gzpr4/QYxq44=;
+	b=ypPF2O/RpPzf7q3dTitiFSaBUWeT0l7on0HorHerWEoxdcaNLMy7uCbF7UcApoSBy3Zf
+	 S/hOINcuIkRNb/IA6CNdaEKvLh3H9w4NaJ+HA8Ro/IE7vqxjjIY5HFC50+fc0P03VVq7x
+	 cngPTHxgBAGFqEUzqtTWcpzlUXryL52IJUI/jVolq6lsdv4goUePEZJWpdCyTnmpfwAlI
+	 2jTKp2KMqX2HgRrcPVfQV6ytCY3kqxM28jx/febzcsTBSuZDvyuuLp4Hi05znUG0Ktuj5
+	 DN/JvmuuPX8QogUirBJWLVXFZbsBIVl1qV5+Xx5amykI49YlEqUno6u6C6CEAZfxk2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=evxEhpWk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ocn95Z2I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E91AB606A31A;
-	Thu, 10 Dec 2026 14:12:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A66CF606A31D;
+	Thu, 10 Dec 2026 14:12:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=evxEhpWk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 471061F00936;
-	Thu, 10 Dec 2026 14:12:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ocn95Z2I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090B01F0092B;
+	Thu, 10 Dec 2026 14:12:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911944;
-	bh=Z+8i0ML9Ls+43XCjVYdJe8MPo43Ie8elZuhX5wF82Nc=;
+	s=korg; t=1796911947;
+	bh=XCqUkC22kLZSCJgaChTI/E4cz8GaoA5gzpr4/QYxq44=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=evxEhpWkanqrr1wrnO5zBRQjhd1C8qIBeEpSeDGPWAFDMAWP8u6nSj2H9mc2jab2O
-	 MFGCUZnxHoguuRqA8Mely904K8T+NqAVeS2XbrLLLnLqnn3mp7s3mS9TUVyDpexJd4
-	 pA6d7d56AFU/qLl1yzMdSayFc1ir5DYSlsfZIpdg=
+	b=Ocn95Z2IS8siserwHyzUCweeuZs746EYPL8nNtywDPpoLf4TGOr701B66Gf0YOe3B
+	 Ab7W2HF88HhKBV6cPHLzmOqL39gaHdj5bcGBH6rDpgxiEbtkiTKxUhDAIYTGrsL0L8
+	 I7xN85vfuh1vCIDIn/AcVjj1GqqaUUSjtiO3PxgQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	TencentOS Corvus AI <corvus@tencent.com>,
-	Jun Yang <junvyyang@tencent.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 102/588] net/sched: act_csum: reject over-long packets before adding the offset
-Date: Thu, 10 Dec 2026 14:32:54 +0100
-Message-ID: <20261210134034.696747672@linuxfoundation.org>
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 138/588] clk: qcom: gcc-glymur: use collapse-voting for PCIe GDSCs
+Date: Thu, 10 Dec 2026 14:33:30 +0100
+Message-ID: <20261210134035.633331099@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,72 +70,153 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jun Yang <junvyyang@tencent.com>
+From: Taniya Das <taniya.das@oss.qualcomm.com>
 
-commit f544de87c3ee77f84e857c269ed6ee99226fe66e upstream.
+[ Upstream commit 60521e4ff9e7f1b41758f387842d73667a7f0410 ]
 
-tcf_csum_skb_nextlayer() validates the claimed packet length @ipl by
-calling pskb_may_pull(skb, ipl + ntkoff), where @ntkoff is the offset of
-the network header from skb->data and @ipl is taken from the packet
-itself.
+The PCIe GDSCs can be shared with other masters and should use the APCS
+collapse-vote register when updating the power state.
 
-For IPv6 the action honours the jumbo payload option, so @ipl is derived
-from an attacker controlled 32-bit value and can be made to wrap when
-@ntkoff is added:
+This is also needed to disable power domains that boot firmware enabled
+through the vote register.
 
-  ipl = 0xFFFFFFF2, ntkoff = 14  ->  ipl + ntkoff = 0
+Describe the collapse-vote register and mask for every PCIe and PCIe PHY
+GDSC.
 
-pskb_may_pull(skb, 0) then succeeds and the ipl < hl check is also
-defeated, so tcf_csum_ipv6_udp() hands the packet's own (u16) UDPLITE
-length to csum_partial(), which reads up to 65535 bytes from an skb that
-is only a few dozen bytes long.  The ICMPv6, TCP and SCTP branches pass
-ipl - ihl, which is negative as an int, so they do not read.
-
-Reject any @ipl that does not fit in the skb before adding @ntkoff.
-
-BUG: KASAN: slab-use-after-free in do_csum (lib/checksum.c:64)
-Read of size 4 at addr ffff88803506ed88 by task act_csum/9648
-
-Call Trace:
- do_csum (lib/checksum.c:64)
- csum_partial (lib/checksum.c:119)
- tcf_csum_ipv6_udp (net/sched/act_csum.c:346)
- tcf_csum_act (net/sched/act_csum.c:601)
- tcf_action_exec (net/sched/act_api.c:1149)
- mall_classify (net/sched/cls_matchall.c:42)
- tcf_classify (net/sched/cls_api.c:1875)
- tc_run (net/core/dev.c:4635)
- __dev_queue_xmit (net/core/dev.c:5034)
-
-Fixes: eb4d40654505 ("net/sched: add ACT_CSUM action to update packets checksums")
-Cc: stable@kernel.org
-Reported-by: TencentOS Corvus AI <corvus@tencent.com>
-Signed-off-by: Jun Yang <junvyyang@tencent.com>
-Link: https://patch.msgid.link/20261125071432.53293-1-juny24602@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: efe504300a17 ("clk: qcom: gcc: Add support for Global Clock Controller")
+Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261028-gcc_glymur_pcie-v1-1-a2163e1d2b9b@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sched/act_csum.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/clk/qcom/gcc-glymur.c | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
---- a/net/sched/act_csum.c
-+++ b/net/sched/act_csum.c
-@@ -135,8 +135,14 @@ static void *tcf_csum_skb_nextlayer(stru
- 				    unsigned int ihl, unsigned int ipl,
- 				    unsigned int jhl)
- {
--	int ntkoff = skb_network_offset(skb);
--	int hl = ihl + jhl;
-+	unsigned int ntkoff = skb_network_offset(skb);
-+	unsigned int hl = ihl + jhl;
-+
-+	/* @ipl comes from the packet and may exceed the skb; reject it before
-+	 * adding @ntkoff, which would otherwise wrap.
-+	 */
-+	if (ntkoff > skb->len || ipl > skb->len - ntkoff)
-+		return NULL;
- 
- 	if (!pskb_may_pull(skb, ipl + ntkoff) || (ipl < hl) ||
- 	    skb_try_make_writable(skb, hl + ntkoff))
+diff --git a/drivers/clk/qcom/gcc-glymur.c b/drivers/clk/qcom/gcc-glymur.c
+index 4c94a42d3bca7..793c4665418f4 100644
+--- a/drivers/clk/qcom/gcc-glymur.c
++++ b/drivers/clk/qcom/gcc-glymur.c
+@@ -7584,6 +7584,8 @@ static struct gdsc gcc_pcie_0_tunnel_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(2),
+ 	.pd = {
+ 		.name = "gcc_pcie_0_tunnel_gdsc",
+ 	},
+@@ -7596,6 +7598,8 @@ static struct gdsc gcc_pcie_1_tunnel_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(1),
+ 	.pd = {
+ 		.name = "gcc_pcie_1_tunnel_gdsc",
+ 	},
+@@ -7608,6 +7612,8 @@ static struct gdsc gcc_pcie_2_tunnel_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(3),
+ 	.pd = {
+ 		.name = "gcc_pcie_2_tunnel_gdsc",
+ 	},
+@@ -7620,6 +7626,8 @@ static struct gdsc gcc_pcie_3a_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(4),
+ 	.pd = {
+ 		.name = "gcc_pcie_3a_gdsc",
+ 	},
+@@ -7632,6 +7640,8 @@ static struct gdsc gcc_pcie_3a_phy_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0x2,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(5),
+ 	.pd = {
+ 		.name = "gcc_pcie_3a_phy_gdsc",
+ 	},
+@@ -7644,6 +7654,8 @@ static struct gdsc gcc_pcie_3b_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(6),
+ 	.pd = {
+ 		.name = "gcc_pcie_3b_gdsc",
+ 	},
+@@ -7656,6 +7668,8 @@ static struct gdsc gcc_pcie_3b_phy_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0x2,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(7),
+ 	.pd = {
+ 		.name = "gcc_pcie_3b_phy_gdsc",
+ 	},
+@@ -7668,6 +7682,8 @@ static struct gdsc gcc_pcie_4_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(10),
+ 	.pd = {
+ 		.name = "gcc_pcie_4_gdsc",
+ 	},
+@@ -7680,6 +7696,8 @@ static struct gdsc gcc_pcie_4_phy_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0x2,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(11),
+ 	.pd = {
+ 		.name = "gcc_pcie_4_phy_gdsc",
+ 	},
+@@ -7692,6 +7710,8 @@ static struct gdsc gcc_pcie_5_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(8),
+ 	.pd = {
+ 		.name = "gcc_pcie_5_gdsc",
+ 	},
+@@ -7704,6 +7724,8 @@ static struct gdsc gcc_pcie_5_phy_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0x2,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(9),
+ 	.pd = {
+ 		.name = "gcc_pcie_5_phy_gdsc",
+ 	},
+@@ -7716,6 +7738,8 @@ static struct gdsc gcc_pcie_6_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0xf,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(12),
+ 	.pd = {
+ 		.name = "gcc_pcie_6_gdsc",
+ 	},
+@@ -7728,6 +7752,8 @@ static struct gdsc gcc_pcie_6_phy_gdsc = {
+ 	.en_rest_wait_val = 0x2,
+ 	.en_few_wait_val = 0x2,
+ 	.clk_dis_wait_val = 0x2,
++	.collapse_ctrl = 0x6214c,
++	.collapse_mask = BIT(13),
+ 	.pd = {
+ 		.name = "gcc_pcie_6_phy_gdsc",
+ 	},
+-- 
+2.53.0
+
 
 
