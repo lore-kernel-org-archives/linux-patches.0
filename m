@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913330;
-	b=cc31+tASKix2dab592CqVD8yRx7Vvzev1TxWI4R1li9zkgcRnrFQKrzga8kKhcGtqL2I
-	 e3idmzmgjbQAzEXFMZ78yc55Zb6jakm3uzGVIYh1XDHkuEboZZcSFARNpWmYmTf1XhxOF
-	 /0YX7XJ030W/oWTenmhopzn1gM9TDsVVQZwt/+ecNUt4jGRE/1uqgeNqXg+97yAVSQjuR
-	 rCLjTsQuOnvgmn1teEhi9Ed4sYLLiY6JGsHBbyDie9gz1xV9KtPo+G/GIq5QgHQKeYfh/
-	 R6rjeBqbbsa7VRG+HvoHsCc56qmzXWNx2rhAr3v+DULLdnx+nat6sNsvbw9Sn+MC8Qg==
+	t=1796913333;
+	b=Msh9gwMpGw73xtjn9E3EvH5sYFURT0F/NBOJATKoqq9oTku1Us87CrqQkXy4JpGKUOq7
+	 bjmVdxLdUwZTqcSO4rYcMEEkfUXN4ooi4cYhHVLOEdScE7oYNuWw5gKqNpby7ioZipsqZ
+	 3o8Xzgyth0UJj0ddLuDqoAyJrm5qbwLWva92Mr98su5VYQb+b4A9Fn8a5amKjn4RUCxOQ
+	 IRvDGFdfdtjoAhhYUkhaL35IQTqb76/GKJM4ZLAknpgiz7w0Vrx5E5oGI3rP6+faVCDkH
+	 PQSH8sSkisgLWHbPPWF1f/ZVVR0+p6WCT+ca1zkYyz+fFHCvj6q0WBH9iAec2Woq/LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913330;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913333;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=L3OTC+IlHw0d/Ow2D35sLHprfm7gby/KLODjPrV+0Hk=;
-	b=urI7nNTMsHIR29e/f1VRY+i6aOTRDmKFljVKLUgVxuUC7i1bJ5GtjsKxqqLR5+dfQ4p4
-	 znBk5L529G4TBZ4RjhCbgW/uYW2gLzq/Z3H/+hq2QkjfWfI2l6vAz+uO06qTfzdMyxE9D
-	 qTNj1IrqQqvL9oHqkUV/TJWdUBPWtSSEDSeCvBUId+RHmOVD7zuQg2lI+I5QLFSoA2pI4
-	 08TgiyYW9W6QHs7t1etVLYC56B95XCCI2mJ1HeTwirKqITlVoTM09k9sxgaZVPkG8pUpu
-	 SABTgbI36PlIkpmRCydjDQFCYBsRexBWtphWleKPG5jG4/wrRy4DlwFvhYYXVSk+n0g==
+	bh=xBJieGFWji+sN6f5ysr6TYsxrfGuMfzzGpf9PdYbyIQ=;
+	b=QX7gSQyA0LjwmqXK2JuBmO7ibQdWqJEVaRbqz9CqHk6/qwb7md5c9V7YCSAXq71U2276
+	 XFI10WBLvGP1wn7BgHcH4ICP/+qYbdKU0Z5jACk9//8N0sHDurge37ipi0bl7XG3Ip//2
+	 jtgnWKQZqhSInXTwyeo9fFEwWtF/eTFJp6bfvdFPwsl5rlABq9PldRcy1cQi7Lgicdk4y
+	 VJtlA08J3rij0CZH+rph2YYub4MURK9+kD72l/RXeT+42xIl1rSihCYbfn5AeRXYJWATn
+	 xUwoowQTfvoNUcmwIxH156Z28K47Z73zCv4dYu3/+BLDoHuAZ7PHTnjVtIf1RKwjX+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q9CtfEOF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8ktJzjI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1495606A31A;
-	Thu, 10 Dec 2026 14:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADAE606A31A;
+	Thu, 10 Dec 2026 14:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q9CtfEOF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E16F81F00936;
-	Thu, 10 Dec 2026 14:35:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8ktJzjI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 795BC1F0092B;
+	Thu, 10 Dec 2026 14:35:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913330;
-	bh=L3OTC+IlHw0d/Ow2D35sLHprfm7gby/KLODjPrV+0Hk=;
+	s=korg; t=1796913333;
+	bh=xBJieGFWji+sN6f5ysr6TYsxrfGuMfzzGpf9PdYbyIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q9CtfEOFTaF8QyIYPrIHspAo3RagD+Cyk9oRik7k4vaC8ubF6rVDgsMnG93XIQo36
-	 W9bfBuwwTKameVvfVI0MuJR9O83uEYeUlsku81gvAmf5I/Pi4lzVV8exI2dNlAnuE1
-	 kQfFSdK/lSFp4LWw68sEw+T+AFqv1ShC0jDc7WPQ=
+	b=D8ktJzjImESANAY0WCOsrlb4uF2IDTu/TcZsHsTmxUaKl1JyQL9KZxQFdCYooe4Dy
+	 JSeVaHCrdVZmlDnEmiXrquT7JEY5P0lEnVrBBGibagMny2X8ZCoG8hRqf4xA8DiX5Y
+	 kBoEVPWBaqQ2OrObnGDCjocanpSl3lRVZL04t3ek=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,11 +44,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Alice Mikityanska <alice@isovalent.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Eric Dumazet <edumazet@google.com>,
+	Michael Chan <michael.chan@broadcom.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 458/588] ice: Remove jumbo_remove step from TX path
-Date: Thu, 10 Dec 2026 14:38:50 +0100
-Message-ID: <20261210134043.567567855@linuxfoundation.org>
+Subject: [PATCH 6.18 459/588] bnxt_en: Remove jumbo_remove step from TX path
+Date: Thu, 10 Dec 2026 14:38:51 +0100
+Message-ID: <20261210134043.595816993@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,36 +73,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Mikityanska <alice@isovalent.com>
 
-[ Upstream commit 8b76102c5e00d1f090e0c31d17b060c76d8fa859 ]
+[ Upstream commit 3f1bff1d7fd2458c40147275c91650f7f1b4a7a2 ]
 
 Now that the kernel doesn't insert HBH for BIG TCP IPv6 packets, remove
-unnecessary steps from the ice TX path, that used to check and remove
-HBH.
+unnecessary steps from the bnxt_en TX path, that used to check and
+remove HBH.
 
 Signed-off-by: Alice Mikityanska <alice@isovalent.com>
 Acked-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-8-alice.kernel@fastmail.im
+Reviewed-by: Michael Chan <michael.chan@broadcom.com>
+Link: https://patch.msgid.link/20260205133925.526371-9-alice.kernel@fastmail.im
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_txrx.c | 3 ---
- 1 file changed, 3 deletions(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 21 ---------------------
+ 1 file changed, 21 deletions(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_txrx.c b/drivers/net/ethernet/intel/ice/ice_txrx.c
-index 9752d61a0a5f1..6126db9351c0b 100644
---- a/drivers/net/ethernet/intel/ice/ice_txrx.c
-+++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
-@@ -2115,9 +2115,6 @@ ice_xmit_frame_ring(struct sk_buff *skb, struct ice_tx_ring *tx_ring)
- 	/* record the location of the first descriptor for this packet */
- 	first = &tx_ring->tx_buf[tx_ring->next_to_use];
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 6ea04df46b292..4c6eb1bfbf072 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -522,9 +522,6 @@ static netdev_tx_t bnxt_start_xmit(struct sk_buff *skb, struct net_device *dev)
+ 			return NETDEV_TX_BUSY;
+ 	}
  
 -	if (unlikely(ipv6_hopopt_jumbo_remove(skb)))
--		goto out_drop;
+-		goto tx_free;
 -
- 	count = ice_xmit_desc_count(skb);
- 	if (ice_chk_linearize(skb, count)) {
- 		if (__skb_linearize(skb))
+ 	length = skb->len;
+ 	len = skb_headlen(skb);
+ 	last_frag = skb_shinfo(skb)->nr_frags;
+@@ -14004,7 +14001,6 @@ static bool bnxt_exthdr_check(struct bnxt *bp, struct sk_buff *skb, int nw_off,
+ 			      u8 **nextp)
+ {
+ 	struct ipv6hdr *ip6h = (struct ipv6hdr *)(skb->data + nw_off);
+-	struct hop_jumbo_hdr *jhdr;
+ 	int hdr_count = 0;
+ 	u8 *nexthdr;
+ 	int start;
+@@ -14033,24 +14029,7 @@ static bool bnxt_exthdr_check(struct bnxt *bp, struct sk_buff *skb, int nw_off,
+ 		if (hdrlen > 64)
+ 			return false;
+ 
+-		/* The ext header may be a hop-by-hop header inserted for
+-		 * big TCP purposes. This will be removed before sending
+-		 * from NIC, so do not count it.
+-		 */
+-		if (*nexthdr == NEXTHDR_HOP) {
+-			if (likely(skb->len <= GRO_LEGACY_MAX_SIZE))
+-				goto increment_hdr;
+-
+-			jhdr = (struct hop_jumbo_hdr *)hp;
+-			if (jhdr->tlv_type != IPV6_TLV_JUMBO || jhdr->hdrlen != 0 ||
+-			    jhdr->nexthdr != IPPROTO_TCP)
+-				goto increment_hdr;
+-
+-			goto next_hdr;
+-		}
+-increment_hdr:
+ 		hdr_count++;
+-next_hdr:
+ 		nexthdr = &hp->nexthdr;
+ 		start += hdrlen;
+ 	}
 -- 
 2.53.0
 
