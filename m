@@ -1,53 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910402;
-	b=l2GPuPOmBrYKJXpId8mm+y5TuOu2s5Hj7rZcQY8xi3POy9oRhAWGltpCqR9EhZviK1kK
-	 sZ9gIkiZEsHinh5N/+Z01Z/wL6ltouOmHlXhtVWvBG+eqb0AHYs/BvT7QWSRK+Js8K92G
-	 xY1nHgebFCjPkyYzSL7gNVv651O7EDRr6H10GvrfmvFqyVEKCaC1Z0IPrEgoKdSAsRHfx
-	 h+z9SC+SaY9bG4D1QklyMBthDzemBzbERo5escHBIEEN5YX8I+v2W3syY3M5vgFbbXKxn
-	 jYkKrklnrWW7KqzNQsSb6qU/FE98KIQ9TGAJOfLkuwA84Lk738851Us39JfR4wkLcyA==
+	t=1796910405;
+	b=VGDHgjkJiwv3cdGaOE5Mjt/j5lIYpC3XSXr2p5I+l5IN923XHgbq9xYFN5Sm+a4SnZZa
+	 QzAd+nf1tMYy2hh2eoWJyHw9XWFkfQoyzNBdInoEtPXrhcsQjNL3VaUwJgT9xpCpoPRIY
+	 jCjNv8meBN2I+WEU6NKLlRTkKQJvA5/dHPPAH9fBGMHpDYs3Pf5okIdqxn+wII0tZaAY0
+	 E2yx/5pCq5SjlEL1DrJYInZe/0fsoV9mBwGwhxBJTLDE5B4j+BhYX7golIz3hdY2K1/Ea
+	 K9tfhtV5MyohJel9s35X08gpBBAsqeZ/mMEz9iF+HbdQ92pjDOgeC+UldFiYhvPlrWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910402;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910405;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/6P5th8XK5bimBjfRb9t1LcHiGPth0a3jxhbwgXOiYA=;
-	b=GzKhUhsYFDf/UTqd+5dH8hD03y9vyd0m4phSrnurpcl4I3VXNOclzSAdueksbRTuvG4S
-	 OZsRH6DCx1ibpN0hffN/eGT3EsrFZE2NysySUMVvv5ek4Gpld4ChTVxXFO0Fwgr3tPCe+
-	 fasMBC9Ev+6ENqU3boJ2G3N2VG/JvE6VeAIoDe7K+OK+EfyoaSiJ9XB8M8MJOIteuUTS2
-	 JGyKSS04E5YkJZP5Bi0EgxjbPC/3IergGvOH6dl/dJnP/JdDJNM4zvLxetexbD8Kd2p2w
-	 LtvGEwim+yo+DcSy+iS1Cf7lNTaFuo+DsjMCaY8AMBvINtmhpOQcPrpknb+iUwtq6tA==
+	bh=As7ZhybUeKd9Tp9lt6+LQzGyOT+fqNOFK3vItH8+BTs=;
+	b=vnCtEzEpf6nGpPQwQ3lqj4gwi1zMoK75rRYqK8X7TJlaALHTZLXxjqW1mdqvvvxJ/RNt
+	 romMXl6GD1e9w+bagd4/bvwLAa1ezel1kmHB2wl+WtM8DCr2chX/eLX8J3qfdNsIUGcjI
+	 P+IDMtWkxuF41F49NJYIvWHV/tGANmcKMzPT8bXWY7cSd7Nf+Ed0svgZfLhmsT6WenLu6
+	 N6ThuoXOOeHfsM1vYhmmqgFSLNyeOmMBykACFDKx83+fwcHcTGGAp+qkkSXiaKu1e8NOs
+	 peTm5V1k9mb0fvX9c3xbFUtz9IVlGtdRDnycmhymHh4bEPrMpFIOtOe+mIBJVFlM0mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H5qTQahx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=STALnIEK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E4E606A31D;
-	Thu, 10 Dec 2026 13:46:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F409606A31A;
+	Thu, 10 Dec 2026 13:46:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H5qTQahx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22C0E1F0092B;
-	Thu, 10 Dec 2026 13:46:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=STALnIEK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76531F0092B;
+	Thu, 10 Dec 2026 13:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910402;
-	bh=/6P5th8XK5bimBjfRb9t1LcHiGPth0a3jxhbwgXOiYA=;
+	s=korg; t=1796910405;
+	bh=As7ZhybUeKd9Tp9lt6+LQzGyOT+fqNOFK3vItH8+BTs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H5qTQahx2vvCPNwnhHPas/ptD0r26zScds5qoZ1IxXkel9p8jcP4/Q9X8ViIREgI/
-	 YNbMdQEJ1oi2XJOMzfqwWBJloslU5HRH9hyu+WsGk36eM+M7r6gE9LH3AhV2CupNEy
-	 /WGJwAFc3xfwO7cjdnOjwUzg4wvEwS4TGaJzoBIw=
+	b=STALnIEKPsxByI24LtQtqQoqDr9YHnhsbLLLWzfVxrgvnYC+kvrvSXKL3jHUaiiL/
+	 5+9PsgMOjYSX2wTwvB885eXMfS+tr3WMXLEY5OVz0mIeYkbM4mkykBY9OdXCQRpAYR
+	 pC6xYR1kTiHyCXTEH7bXgGCaTfbfdfsQZ3NiOYDo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 7.3 100/509] mm/mmu_gather: delay rmap removal on UP as well
-Date: Thu, 10 Dec 2026 14:34:07 +0100
-Message-ID: <20261210134026.023902957@linuxfoundation.org>
+	Nhat Pham <nphamcs@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Christian Brauner <brauner@kernel.org>,
+	Christopher Li <chrisl@kernel.org>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	ryncsn@gmail.com
+Subject: [PATCH 7.3 101/509] mm/swap: skip relocation of tableless clusters
+Date: Thu, 10 Dec 2026 14:34:08 +0100
+Message-ID: <20261210134026.052463880@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,89 +87,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Nhat Pham <nphamcs@gmail.com>
 
-commit 7260adf3a1225a9476f65b50162f0a37fd0831ae upstream.
+commit f6f10d976c8ad7c96c33eb90ef071e15f79010b6 upstream.
 
-Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
-has been flushed") introduced delayed rmap removal of dirty pages until
-after the TLB flush, so writeback cannot clean a page that is still
-writable through a stale TLB entry.
+A stale reclaimer can reach relocate_cluster() after another allocator
+re-isolates an emptied cluster and drops its locks to populate the table.
+The cluster has zero count, CLUSTER_FLAG_NONE and no table, so relocation
+can free it again and dereference NULL in the DEBUG_VM empty check.
 
-It skips this on UP, because on UP there are no remote TLBs (single CPU)
-and because the PTL prevents preemption.
+    CPU0                                    CPU1
+    Reclaimer                               Allocator
+    alloc_swap_scan_cluster()
+      cluster_reclaim_range()
+        spin_unlock(&ci->lock)
+        __try_to_reclaim_swap()
+          swap_cache_del_folio()
+            __swap_cache_del_folio()
+              __swap_cache_do_del_folio()
+                __swap_cluster_free_entries()
+                  free_cluster()
+                    __free_cluster()
+                      swap_cluster_free_table()
+            swap_cluster_unlock(ci)
+                                            isolate_lock_cluster()
+                                              swap_cluster_populate()
+                                                drop ci and outer locks
+                                                swap_cluster_alloc_table()
+        spin_lock(&ci->lock)
+      relocate_cluster()
+        free_cluster()
+          __free_cluster()
+            swap_cluster_assert_empty()
+              __swap_table_get()  /* NULL table */
 
-The PTL prevents preemption while removing the rmap, but the local TLB
-flush is usually only performed after dropping the PTL.
+Leave tableless clusters to the allocator under ci->lock. This also stops
+a stale reclaimer from returning a cluster to the free list while table
+population is pending, avoiding the resulting FREE-to-NONE state cycle.
+The existing cluster lock serializes the table check and relocation with
+population.
 
-Consequently, after dropping the PTL we could reschedule to another
-thread of the same mm, which does not flush the TLB. A kworker could
-then run into the original race with writeback: it cleans the folio,
-but the other thread can still modify it through the stale TLB entries,
-and these writes get lost.
-
-Fix it by simply not special-casing UP. Now, only architectures that
-select MMU_GATHER_NO_GATHER (s390) will skip delay_rmap handling.
-
-Fixes: 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB has been flushed")
-Cc: stable@vger.kernel.org
-Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Closes: https://lore.kernel.org/r/avrxOt_GyXLXNqtR@gremlin
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-1-571883053174@kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261110151407.789960-4-nphamcs@gmail.com
+Fixes: 07adc4cf1ecd ("mm, swap: implement dynamic allocation of swap table")
+Signed-off-by: Nhat Pham <nphamcs@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-203018@kernel.org/
+Acked-by: Kairui Song <kasong@tencent.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Youngjun Park <youngjun.park@lge.com>
+Cc: <ryncsn@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- include/asm-generic/tlb.h |    6 +-----
- mm/mmu_gather.c           |    2 --
- 2 files changed, 1 insertion(+), 7 deletions(-)
 
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -295,23 +295,19 @@ extern bool __tlb_remove_page_size(struc
- bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
- 		unsigned int nr_pages, bool delay_rmap);
+ mm/swapfile.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+---
+ mm/swapfile.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -770,6 +770,13 @@ static void relocate_cluster(struct swap
+ 	if (cluster_is_discard(ci))
+ 		return;
  
--#ifdef CONFIG_SMP
- /*
-  * This both sets 'delayed_rmap', and returns true. It would be an inline
-  * function, except we define it before the 'struct mmu_gather'.
-  */
- #define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
- extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
--#endif
- 
- #endif
- 
- /*
-  * We have a no-op version of the rmap removal that doesn't
-  * delay anything. That is used on S390, which flushes remote
-- * TLBs synchronously, and on UP, which doesn't have any
-- * remote TLBs to flush and is not preemptible due to this
-- * all happening under the page table lock.
-+ * TLBs synchronously.
-  */
- #ifndef tlb_delay_rmap
- #define tlb_delay_rmap(tlb) (false)
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -49,7 +49,6 @@ static bool tlb_next_batch(struct mmu_ga
- 	return true;
- }
- 
--#ifdef CONFIG_SMP
- static void tlb_flush_rmap_batch(struct mmu_gather_batch *batch, struct vm_area_struct *vma)
- {
- 	struct encoded_page **pages = batch->encoded_pages;
-@@ -91,7 +90,6 @@ void tlb_flush_rmaps(struct mmu_gather *
- 		tlb_flush_rmap_batch(tlb->active, vma);
- 	tlb->delayed_rmap = 0;
- }
--#endif
- 
- /*
-  * We might end up freeing a lot of pages. Reschedule on a regular
++	/*
++	 * An allocator may still be preparing the table.
++	 * Leave the cluster to it.
++	 */
++	if (!cluster_table_is_alloced(ci))
++		return;
++
+ 	if (!ci->count) {
+ 		if (ci->flags != CLUSTER_FLAG_FREE)
+ 			free_cluster(si, ci);
 
 
