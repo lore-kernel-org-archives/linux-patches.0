@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917436;
-	b=ft1n6xlXH7WEGdVNYJOjzVzFZ0aytFHaG1WCTY2umXcU46nBhq0XP+qg8bOuJQMdRDHT
-	 4yq0ztqmhuXzHO6x+BBMG35rZQraxf0Xu0g3zLovW4O/e4wbt1NHjpPhBJnUjwwVAQ5Z0
-	 PRp1Q68loQLkfXXB3/A6zLVpnGCZaw3IuQDAn8Ox0Fp/60vGIIuG22Tm+/6GQjrEdtDmS
-	 Agb7gX2f0P6LaYWFj83DOx6mt8ivIkXsyOkHvDDC8gq8rSqeikif7cJr0n2y91i783kLT
-	 bq5UtwQrJD7gRVycOzJDE5be/osd8dWVIxasLaSkf/a7iQjinnFswm0Snh4YbGWd9ZA==
+	t=1796917439;
+	b=INwdUEcUxpi7yEY4GUIPeyQJCURBt4OkKEPF9GMIyBSuYGIAzyCSvRZFUKehYwSZLmH8
+	 ReoBgI0bq1T/GCLnD7svojfke0Hc6D0bDGb6yTf3xNeA2SYMOnX0AMCINBZf6Hrt6fDN4
+	 P3pN2VvbU1lQ9wbjrFTF5plh3s4R5LOyrxgDMJDwiOEfV+hxF69J4/5EEnjFMmPK8m26/
+	 xyaG4QIUtg/BDeSXnAZkx8QaNaOa4XvxVqwBF2B8dCpvuxiDtZKOdoTjDxaynpSliL3zL
+	 mztgfPvFcRyVdPDzqIlOBlnWH2+lckPqh9igD4y2ow3GdvZsg1WyBqa75QtI/8HHLHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917439;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XqHVEXYJg9cmP/32Hp7yzTamqPrJJQnIG5O1EpW+pTo=;
-	b=SFgVliHIJFd1dYXUjYFHEI62Yxthn3nieH4g2svlN5f6BGEEcU5kM9LLc7dq9wWCf+lG
-	 rKzxap3NeTJ6u7Ng+qpneuU+PAi7MbdU0ekAGLViUrXcbrRU9a0g1gTaqES4bec5VAklO
-	 2uU2WcYHM+4C3bYPTwq15JbAl1ZCXK5u5QZ88ecXeaAW9BbcmjrQ6h5yDVKeamKPp2GgK
-	 Mr+2qpZFg5x+0Fn2t/sUvdLS3HDccBeOajlI/lBup8GUbFr/LsAPBihb1ndxzz0BgxzOK
-	 o20BlJ1JdBVz9TkhSnHiHoMki8Y1RBGtVRJALaHnTfP/Q6WKkexUuJbyUuymVsSwYwg==
+	bh=bwUjkr8pB8dOeSsQnbJWAKrBJWugUz3WZn9gM8WVtUs=;
+	b=Ak1L/PN9U5HwIpXSuFyGyzfPqX+WBvEqNAcF9mb1MTSONxLgxpg2pLHCmgzg7q/Q6wa6
+	 XAfdUlai+ZnbP6cUq+7CHprQON7YRrbak68ex8xu7Ssh7Oid9R2epHn1/9vNyYvOfV3Uf
+	 df4lhc2Q04f0rwIQr9nNBrm94qcYwiNQhwxuLc+WEerrujJY/1ut4HNbfynybqMn2ND9Y
+	 T6BQbWp8YxNVLWV6Hqn40vdYnWmKpqNIPPnFfMTQoLd3+IAB9Kx4jiAFyiifTt2b0Gn/N
+	 BSzG32trvBrBn6GjoI6uMFZ4AZ/wDRnbNpukFfLwqZeA2GcsA/49XC+tArFYD9LoXrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sCB/H4N7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TmzoARcv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B530606A31A;
-	Thu, 10 Dec 2026 15:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C51606A31A;
+	Thu, 10 Dec 2026 15:43:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sCB/H4N7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5141F0092B;
-	Thu, 10 Dec 2026 15:43:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TmzoARcv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 809201F0092B;
+	Thu, 10 Dec 2026 15:43:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917436;
-	bh=XqHVEXYJg9cmP/32Hp7yzTamqPrJJQnIG5O1EpW+pTo=;
+	s=korg; t=1796917439;
+	bh=bwUjkr8pB8dOeSsQnbJWAKrBJWugUz3WZn9gM8WVtUs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sCB/H4N74mO8O+Fo45Q5G45/ra34ipgNEn8pySDq+XdMFtOzNgMAvYq2Z4LIZGCn3
-	 obPwRqQleuoHribh3vSklObvjY1EmYDVy95PEjuVwFJ8PFHNE4vExcPgo7yGoCwms5
-	 umpWNkvOJjqux8+v6znN5MidpQJlIbEXIEpflgTw=
+	b=TmzoARcvYcVsg3PqlhDrGULlZRkjKhsTg+dN0urZk3XcECyUaXMgdyv6laKUt8/wK
+	 25xIOhb4UoTdsem4ERhG+3daqzz66DX8l8r1/6SuhSj/xcqObZwCsgz/+lcDWWIWQI
+	 PutldzOxrP9/OaUtwtXPBBzBCX0PInvi7ZNYHRfE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Eric Dumazet <edumazet@google.com>,
+	Soheil Hassas Yeganeh <soheil@google.com>,
 	"David S. Miller" <davem@davemloft.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 189/443] tcp: set TCP_SYNCNT locklessly
-Date: Thu, 10 Dec 2026 14:36:32 +0100
-Message-ID: <20261210134025.138073579@linuxfoundation.org>
+Subject: [PATCH 6.1 190/443] tcp: set TCP_USER_TIMEOUT locklessly
+Date: Thu, 10 Dec 2026 14:36:33 +0100
+Message-ID: <20261210134025.168767662@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,90 +71,178 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit d44fd4a767b3755899f8ad1df3e8eca3961ba708 ]
+[ Upstream commit d58f2e15aa0c07f6f03ec71f64d7697ca43d04a1 ]
 
-icsk->icsk_syn_retries can safely be set without locking the socket.
-
-We have to add READ_ONCE() annotations in tcp_fastopen_synack_timer()
-and tcp_write_timeout().
+icsk->icsk_user_timeout can be set locklessly,
+if all read sides use READ_ONCE().
 
 Signed-off-by: Eric Dumazet <edumazet@google.com>
+Acked-by: Soheil Hassas Yeganeh <soheil@google.com>
 Signed-off-by: David S. Miller <davem@davemloft.net>
 Stable-dep-of: a4a304f126da ("bpf: Use the checked TCP header length in the syncookie helpers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp.c       | 15 ++++++---------
- net/ipv4/tcp_timer.c |  9 ++++++---
- 2 files changed, 12 insertions(+), 12 deletions(-)
+ include/linux/tcp.h  |  2 +-
+ net/ipv4/tcp.c       | 23 ++++++++++-------------
+ net/ipv4/tcp_timer.c | 37 ++++++++++++++++++++++---------------
+ 3 files changed, 33 insertions(+), 29 deletions(-)
 
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index f9f479cdf7731..32339438834c0 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -564,6 +564,6 @@ void __tcp_sock_set_nodelay(struct sock *sk, bool on);
+ void tcp_sock_set_nodelay(struct sock *sk);
+ void tcp_sock_set_quickack(struct sock *sk, int val);
+ int tcp_sock_set_syncnt(struct sock *sk, int val);
+-void tcp_sock_set_user_timeout(struct sock *sk, u32 val);
++int tcp_sock_set_user_timeout(struct sock *sk, int val);
+ 
+ #endif	/* _LINUX_TCP_H */
 diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 0a63700e98909..582b861cffe1f 100644
+index 582b861cffe1f..269567cf59b89 100644
 --- a/net/ipv4/tcp.c
 +++ b/net/ipv4/tcp.c
-@@ -3453,9 +3453,7 @@ int tcp_sock_set_syncnt(struct sock *sk, int val)
- 	if (val < 1 || val > MAX_TCP_SYNCNT)
- 		return -EINVAL;
- 
--	lock_sock(sk);
- 	WRITE_ONCE(inet_csk(sk)->icsk_syn_retries, val);
--	release_sock(sk);
- 	return 0;
+@@ -3458,11 +3458,16 @@ int tcp_sock_set_syncnt(struct sock *sk, int val)
  }
  EXPORT_SYMBOL(tcp_sock_set_syncnt);
-@@ -3640,6 +3638,12 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
- 	if (copy_from_sockptr(&val, optval, sizeof(val)))
- 		return -EFAULT;
  
-+	/* Handle options that can be set without locking the socket. */
-+	switch (optname) {
-+	case TCP_SYNCNT:
-+		return tcp_sock_set_syncnt(sk, val);
-+	}
+-void tcp_sock_set_user_timeout(struct sock *sk, u32 val)
++int tcp_sock_set_user_timeout(struct sock *sk, int val)
+ {
+-	lock_sock(sk);
++	/* Cap the max time in ms TCP will retry or probe the window
++	 * before giving up and aborting (ETIMEDOUT) a connection.
++	 */
++	if (val < 0)
++		return -EINVAL;
 +
- 	sockopt_lock_sock(sk);
+ 	WRITE_ONCE(inet_csk(sk)->icsk_user_timeout, val);
+-	release_sock(sk);
++	return 0;
+ }
+ EXPORT_SYMBOL(tcp_sock_set_user_timeout);
  
+@@ -3642,6 +3647,8 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
  	switch (optname) {
-@@ -3747,13 +3751,6 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
- 		else
- 			WRITE_ONCE(tp->keepalive_probes, val);
+ 	case TCP_SYNCNT:
+ 		return tcp_sock_set_syncnt(sk, val);
++	case TCP_USER_TIMEOUT:
++		return tcp_sock_set_user_timeout(sk, val);
+ 	}
+ 
+ 	sockopt_lock_sock(sk);
+@@ -3789,16 +3796,6 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
+ 		err = tp->af_specific->md5_parse(sk, optname, optval, optlen);
  		break;
--	case TCP_SYNCNT:
--		if (val < 1 || val > MAX_TCP_SYNCNT)
+ #endif
+-	case TCP_USER_TIMEOUT:
+-		/* Cap the max time in ms TCP will retry or probe the window
+-		 * before giving up and aborting (ETIMEDOUT) a connection.
+-		 */
+-		if (val < 0)
 -			err = -EINVAL;
 -		else
--			WRITE_ONCE(icsk->icsk_syn_retries, val);
+-			WRITE_ONCE(icsk->icsk_user_timeout, val);
 -		break;
 -
- 	case TCP_SAVE_SYN:
- 		/* 0: disable, 1: enable, 2: start from ether_header */
- 		if (val < 0 || val > 2)
+ 	case TCP_FASTOPEN:
+ 		if (val >= 0 && ((1 << sk->sk_state) & (TCPF_CLOSE |
+ 		    TCPF_LISTEN))) {
 diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
-index d086026018d62..ea88bf645e38e 100644
+index ea88bf645e38e..b9e671732d53a 100644
 --- a/net/ipv4/tcp_timer.c
 +++ b/net/ipv4/tcp_timer.c
-@@ -235,7 +235,8 @@ static int tcp_write_timeout(struct sock *sk)
- 	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV)) {
- 		if (icsk->icsk_retransmits)
- 			__dst_negative_advice(sk);
--		retry_until = icsk->icsk_syn_retries ? :
-+		/* Paired with WRITE_ONCE() in tcp_sock_set_syncnt() */
-+		retry_until = READ_ONCE(icsk->icsk_syn_retries) ? :
- 			READ_ONCE(net->ipv4.sysctl_tcp_syn_retries);
- 		expired = icsk->icsk_retransmits >= retry_until;
- 	} else {
-@@ -412,8 +413,10 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
+@@ -26,14 +26,15 @@
+ static u32 tcp_clamp_rto_to_user_timeout(const struct sock *sk)
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+-	u32 elapsed, start_ts;
++	u32 elapsed, start_ts, user_timeout;
+ 	s32 remaining;
  
- 	req->rsk_ops->syn_ack_timeout(req);
+ 	start_ts = tcp_sk(sk)->retrans_stamp;
+-	if (!icsk->icsk_user_timeout)
++	user_timeout = READ_ONCE(icsk->icsk_user_timeout);
++	if (!user_timeout)
+ 		return icsk->icsk_rto;
+ 	elapsed = tcp_time_stamp(tcp_sk(sk)) - start_ts;
+-	remaining = icsk->icsk_user_timeout - elapsed;
++	remaining = user_timeout - elapsed;
+ 	if (remaining <= 0)
+ 		return 1; /* user timeout has passed; fire ASAP */
  
--	/* add one more retry for fastopen */
--	max_retries = icsk->icsk_syn_retries ? :
-+	/* Add one more retry for fastopen.
-+	 * Paired with WRITE_ONCE() in tcp_sock_set_syncnt()
-+	 */
-+	max_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
- 		READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_synack_retries) + 1;
+@@ -43,16 +44,17 @@ static u32 tcp_clamp_rto_to_user_timeout(const struct sock *sk)
+ u32 tcp_clamp_probe0_to_user_timeout(const struct sock *sk, u32 when)
+ {
+ 	struct inet_connection_sock *icsk = inet_csk(sk);
+-	u32 remaining;
++	u32 remaining, user_timeout;
+ 	s32 elapsed;
  
- 	if (req->num_timeout >= max_retries) {
+-	if (!icsk->icsk_user_timeout || !icsk->icsk_probes_tstamp)
++	user_timeout = READ_ONCE(icsk->icsk_user_timeout);
++	if (!user_timeout || !icsk->icsk_probes_tstamp)
+ 		return when;
+ 
+ 	elapsed = tcp_jiffies32 - icsk->icsk_probes_tstamp;
+ 	if (unlikely(elapsed < 0))
+ 		elapsed = 0;
+-	remaining = msecs_to_jiffies(icsk->icsk_user_timeout) - elapsed;
++	remaining = msecs_to_jiffies(user_timeout) - elapsed;
+ 	remaining = max_t(u32, remaining, TCP_TIMEOUT_MIN);
+ 
+ 	return min_t(u32, remaining, when);
+@@ -261,7 +263,7 @@ static int tcp_write_timeout(struct sock *sk)
+ 	}
+ 	if (!expired)
+ 		expired = retransmits_timed_out(sk, retry_until,
+-						icsk->icsk_user_timeout);
++						READ_ONCE(icsk->icsk_user_timeout));
+ 	tcp_fastopen_active_detect_blackhole(sk, expired);
+ 
+ 	if (BPF_SOCK_OPS_TEST_FLAG(tp, BPF_SOCK_OPS_RTO_CB_FLAG))
+@@ -375,13 +377,16 @@ static void tcp_probe_timer(struct sock *sk)
+ 	 * corresponding system limit. We also implement similar policy when
+ 	 * we use RTO to probe window in tcp_retransmit_timer().
+ 	 */
+-	if (!icsk->icsk_probes_tstamp)
++	if (!icsk->icsk_probes_tstamp) {
+ 		icsk->icsk_probes_tstamp = tcp_jiffies32;
+-	else if (icsk->icsk_user_timeout &&
+-		 (s32)(tcp_jiffies32 - icsk->icsk_probes_tstamp) >=
+-		 msecs_to_jiffies(icsk->icsk_user_timeout))
+-		goto abort;
++	} else {
++		u32 user_timeout = READ_ONCE(icsk->icsk_user_timeout);
+ 
++		if (user_timeout &&
++		    (s32)(tcp_jiffies32 - icsk->icsk_probes_tstamp) >=
++		     msecs_to_jiffies(user_timeout))
++		goto abort;
++	}
+ 	max_probes = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_retries2);
+ 	if (sock_flag(sk, SOCK_DEAD)) {
+ 		const bool alive = inet_csk_rto_backoff(icsk, TCP_RTO_MAX) < TCP_RTO_MAX;
+@@ -755,13 +760,15 @@ static void tcp_keepalive_timer (struct timer_list *t)
+ 	elapsed = keepalive_time_elapsed(tp);
+ 
+ 	if (elapsed >= keepalive_time_when(tp)) {
++		u32 user_timeout = READ_ONCE(icsk->icsk_user_timeout);
++
+ 		/* If the TCP_USER_TIMEOUT option is enabled, use that
+ 		 * to determine when to timeout instead.
+ 		 */
+-		if ((icsk->icsk_user_timeout != 0 &&
+-		    elapsed >= msecs_to_jiffies(icsk->icsk_user_timeout) &&
++		if ((user_timeout != 0 &&
++		    elapsed >= msecs_to_jiffies(user_timeout) &&
+ 		    icsk->icsk_probes_out > 0) ||
+-		    (icsk->icsk_user_timeout == 0 &&
++		    (user_timeout == 0 &&
+ 		    icsk->icsk_probes_out >= keepalive_probes(tp))) {
+ 			tcp_send_active_reset(sk, GFP_ATOMIC);
+ 			tcp_write_err(sk);
 -- 
 2.53.0
 
