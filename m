@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912415;
-	b=Llmi1aPzVeWjlbfZNFeTX25BVHrLpCGcapsmG9K2hf/DbvdqXiQRDcUT8YeAvDBSGjD6
-	 6ncegFKAUh6O/LLjvJIrJSi1TQli9sSEuEnmgafaLRjS4zInhefQDc18aMtEELZbmD0SY
-	 0zY27fj33O9JAgCEQpuTbaBPUBBsawgkhfIQ1Lktxtwj3mDS7B/Hubb3r2Odz6nNqlGh9
-	 TQPJ06hwwPF3ODRAbttlB0dPLngDJHmWWjXoCvPWrGcTpChMwbrI2p5ldAVr0vwMO/86H
-	 B7Y31oVZT7B8ERaJ7ZwCQy3EkrpsjnE1NJo7tjtt3DeyeD1rjJM/jyxp4XnoQ8/pTTA==
+	t=1796912418;
+	b=h8wzeGYM5dNTBd7rC/WR2NyvXorPwFlO2YLlm9zWY36C6JHG50TAFcEJyBXqNpDz+5dS
+	 gKiwZ+zYHvTcFQVkSCc0HxXMyWBXAg4Ae2nWTi9+xv3lXw8NBGcdJtuLIJ+UYimBEGbMi
+	 UTQWgxpEhn9xwRKdBBmpg455XQn3I4FC1QaoCg1yrEOv0lf7O/XZbCf0e6LAmPPT+OTQ9
+	 vCKcuB+igTN4sxJvce7/GCGrvu+lCcGr9RLS+nO73l6y9KiyLqEXqV8EKjZsDxFWw/qKb
+	 EMdjBVLGICkLUWEyPXJwII/we0uESj7Qp6WiUOGc6WEsW1Ihvb0cQYtROHhstWbZTGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912418;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zKO7Qiri3bx6Lwbpk+DCRnBXuZmjnZMxBXRFVYH+CZU=;
-	b=4CKYsD0a1IpxaTnb7oiUBwy/QM6v65mbjF6RC+b6j7ZxAInrNgfDmcQ2/7aRmzuqPjGO
-	 wYLITJ0kk1HyH7jLuKHm1oFe9IbRTHeMwSSrlEPZIpWNU1kkOnbid32ilyOOhWI5BpqTu
-	 7Y/Cigaug1iGIcX4FlBGlDvBOhUVi/e5t5nqbuFw/IN1BhEiwswQ1BLa22gDd9OWPdR/s
-	 tPoNmIUnOkLcmkW+Y8onCO5bcCuWwQ8u8bnWfw09mUXSfPGs3JrnIHIUiW7hdK+3Ccop7
-	 4sjl9N351MdrneZf8u/0pw79NMkyD7tcr6XTTc+zMBhgfvcM8QTP2tFt0Bs7GXBcINw==
+	bh=ZOHtc1rPBbhWJaj2mt1XRgvkUjfJJ9XqIKZmVdln9wE=;
+	b=tOP2wDgIw+so0akApf+gLA4ly2ImGKeiz1cYmKO4b7TfN2zFUQST8+cAQ6RHkm0GEATY
+	 HtqJ6HrGrC5kfdSc/gkg5+mCyFFcYOlWcdccogKt0YpJ0h+cNfTJ2ywzpNVI6nkvWsa6G
+	 b+uDCU/QRjMmGS37FVWZIIHZ7hzLfai1ketFExyOODcXDrNTRfBzp/E7HXnuPVOfU27Ci
+	 eXMUmLP7TEzJdPUBSYahkB9A9FgJaD803vILeFPuMNd2li3/14JKBj5NoAMRRoem0YP+/
+	 PWXaTJCc7++6U7rk7GuaAxyJCqQrdyFaJiNSvmwGmtsjAlsvDF16aI96E1Pdce1xJCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1IUGBKu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1XW26iY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A331;
-	Thu, 10 Dec 2026 14:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85BCD606A335;
+	Thu, 10 Dec 2026 14:20:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1IUGBKu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8431F00936;
-	Thu, 10 Dec 2026 14:20:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1XW26iY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DACD21F00936;
+	Thu, 10 Dec 2026 14:20:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912415;
-	bh=zKO7Qiri3bx6Lwbpk+DCRnBXuZmjnZMxBXRFVYH+CZU=;
+	s=korg; t=1796912418;
+	bh=ZOHtc1rPBbhWJaj2mt1XRgvkUjfJJ9XqIKZmVdln9wE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I1IUGBKuVnoBOCedlohmY24PJYaLslXbsmdJyGNkPbj522V8KYkVm1H/63ZrZZwjY
-	 812xVuIAmduOm1X+YnJ5MgCx0pbaSY7qO1XICeiMbA5LXSfZGPn6KbXiYIBPvyV/OZ
-	 vAJZitOHcJI2JX/JH2beGoTwow3KNm4VcJeNNy2s=
+	b=W1XW26iYAoxtdtERpSddxWY4iOiCoemuOXRNI48PMZyf7AN4AhZWLMSXvjGTQFAON
+	 EilsNPjZIIDlQWjufS+uO1jJ1wnUhPuqeFw6S5LQg6qXXI1HY3X8pW78B+rLTWRBVG
+	 S6hTflWDheTr7NqqyamuQHrEJU1uaJFgTB1HkmZU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Ivan Vecera <ivecera@redhat.com>,
+	Petr Oros <poros@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 305/588] tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
-Date: Thu, 10 Dec 2026 14:36:17 +0100
-Message-ID: <20261210134039.873298633@linuxfoundation.org>
+Subject: [PATCH 6.18 270/588] dpll: send the device delete notification on the last unregistration
+Date: Thu, 10 Dec 2026 14:35:42 +0100
+Message-ID: <20261210134039.042797158@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,92 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Ivan Vecera <ivecera@redhat.com>
 
-[ Upstream commit fe72539089a585e6f65f9d6024096b559c0c716c ]
+[ Upstream commit adaec0098d5d81c36e8d85c0b7ccc9298e70741c ]
 
-tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
-when that metric is locked, i.e. the route has "cwnd lock N".
+A DPLL device can be registered more than once. mlx5 does this when
+several functions of one NIC share a device. dpll_device_register()
+sends the create notification only on the first registration, but
+dpll_device_unregister() sends the delete notification on every
+unregistration. Removing one function then tells userspace that the
+device is gone while it is still registered and still listed by
+device-get.
 
-tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
-first and only then updates TCP_METRIC_CWND from
-dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
-when an entry that had no cwnd metric (value 0) is refreshed from a
-route with a locked cwnd we can have:
+Send the delete notification only when the last registration goes
+away. Send it before that registration is removed, so the message can
+still be filled.
 
-  CPU0                                 CPU1
-  tcpm_suck_dst()                      tcp_init_metrics()
-    WRITE_ONCE(tm->tcpm_lock, val)
-                                         tcp_metric_locked(tm, TCP_METRIC_CWND)
-                                           -> true
-                                         tcp_metric_get(tm, TCP_METRIC_CWND)
-                                           -> 0, not updated yet
-                                         tp->snd_cwnd_clamp = 0
-    tcp_metric_set(tm, TCP_METRIC_CWND,
-                   dst_metric_raw(dst, RTAX_CWND))
-
-So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
-363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
-prevent.
-
-With an mdelay() added after the tcpm_lock write to widen the window,
-I can hit:
-
- WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
- Call Trace:
-  <TASK>
-  tcp_finish_connect+0xec/0x2f0
-  tcp_rcv_state_process+0x8ae/0x3060
-  tcp_v4_do_rcv+0xbe/0x580
-  __release_sock+0x1a2/0x1d0
-  release_sock+0x133/0x150
-  inet_stream_connect+0x5d/0x80
-  __sys_connect_file+0xad/0xf0
-  __sys_connect+0xa8/0xe0
-  __x64_sys_connect+0x42/0x60
-  x64_sys_call+0x2554/0x27e0
-  do_syscall_64+0xe4/0x470
-  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  </TASK>
-
-Writing the value before the lock bit does not help, changing the route
-the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
-since the lock bit and the value are read separately.
-
-Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
-already rejects a locked cwnd of 0 from the route config, so a 0 here
-can only come from a half updated entry. Just ignore it and keep the
-current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
-
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261127045059.142247-1-jiayuan.chen@linux.dev
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 9d71b54b65b1 ("dpll: netlink: Add DPLL framework base functions")
+Signed-off-by: Ivan Vecera <ivecera@redhat.com>
+Reviewed-by: Petr Oros <poros@redhat.com>
+Link: https://patch.msgid.link/20261125170234.294969-1-ivecera@redhat.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_metrics.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/dpll/dpll_core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
-index 5a83f09cdbd7d..e6ea4fa961182 100644
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -494,9 +494,11 @@ void tcp_init_metrics(struct sock *sk)
- 		goto reset;
+diff --git a/drivers/dpll/dpll_core.c b/drivers/dpll/dpll_core.c
+index aaa576562ae42..32ada393af653 100644
+--- a/drivers/dpll/dpll_core.c
++++ b/drivers/dpll/dpll_core.c
+@@ -485,12 +485,14 @@ void dpll_device_unregister(struct dpll_device *dpll,
+ 
+ 	mutex_lock(&dpll_lock);
+ 	ASSERT_DPLL_REGISTERED(dpll);
+-	dpll_device_delete_ntf(dpll);
+ 	reg = dpll_device_registration_find(dpll, ops, priv);
+ 	if (WARN_ON(!reg)) {
+ 		mutex_unlock(&dpll_lock);
+ 		return;
  	}
- 
--	if (tcp_metric_locked(tm, TCP_METRIC_CWND))
--		tp->snd_cwnd_clamp = min(tcp_metric_get(tm, TCP_METRIC_CWND),
--					 TCP_MAX_SND_CWND);
-+	if (tcp_metric_locked(tm, TCP_METRIC_CWND)) {
-+		val = tcp_metric_get(tm, TCP_METRIC_CWND);
-+		if (val)
-+			tp->snd_cwnd_clamp = min(val, TCP_MAX_SND_CWND);
-+	}
- 
- 	val = READ_ONCE(net->ipv4.sysctl_tcp_no_ssthresh_metrics_save) ?
- 	      0 : tcp_metric_get(tm, TCP_METRIC_SSTHRESH);
++	/* The device goes away with its last registration */
++	if (list_is_singular(&dpll->registration_list))
++		dpll_device_delete_ntf(dpll);
+ 	list_del(&reg->list);
+ 	__dpll_device_put(dpll);
+ 	kfree(reg);
 -- 
 2.53.0
 
