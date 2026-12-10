@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912164;
-	b=qnpLj0KEPFl0gaVKGxBx8hb1rfm3zB4vAxMQnhlbfAFQkBZIpRCvQxJEOCNM0OxyX9E6
-	 sxmRFFsAb+arQYBZe7lfbgOayZhVI5W3Y6zAaqXgSyfaeDNyeUND/4zWKD3K1UbGRMd1z
-	 x/wnAg0xYQVSkWoMydrM4/QSVJ8q3ueJ8V3s5mlB70WqWUjnVjMg4Qp46ngUddkfwXb6l
-	 BRY1RWWaL2xvKZiYB0HHj8OnbxhWdEL2IwScCMU2IcVzE4qBGx6kAQhjyfbIwh/6Hc/WK
-	 TTGV/hzUJ3T+vPAAdDXY9AtyfsFm4dm33Iq9fKTGgZEYryvycuHFProI3OjuHYf7RMQ==
+	t=1796912167;
+	b=hERqKESDOtIblF8wFi/Mr591ICZq2XgAUNn0+ExEpVZHtAC3G6XcGToB4AqHM698n1wn
+	 xgKk1A1rFUsqXwZGrtcL+rOAzvPwTuDeHfFEiTenY8DHzEN1QttxeDaWKPPccISZfOV6n
+	 CSgt2rVSmJOegagvg41djvOpUjBbU/Xwg5bcFrbibbn1ydFhhuQIlNeCTGEQCq/GuGLGu
+	 5oYqD24O4xQS/kZctD5DNA15oAONvl1trY+phQgTZO+RV8NMgd1zfuyjhD+1pHX2IOW41
+	 58LwJwjbDWcPjKUh0JSbUq/RuwBrC71kBIEbgMsA7HMdApJO85kRxsL45pODP2vVXjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QgH9lUojMv1KoLkgX21imu5Tz+B6iu9BoDWt/Pxn1s8=;
-	b=oYkrtSz8/I2YjlILvURikhhudgKPVBm7zcA6k/C5qfmEOjIfr9c2+/fnmI679XAyQy10
-	 8HDj6FqBvux4xNDIiGNducNrHfMDvUd4hSmrTwcOQHglvM1uWdnhqvcCccRftDitDbEgl
-	 rdZQ5V9u+enpkUzv7VPUDUMkaKQWMahcEDCnEREtybunf50ySLYsGBJXFdh0nQeO4URxf
-	 0CSxNm56dAui5nSH/hgsEJOES2/789z/s2C6R8vAWMHRCEQJ4WjR0Zlcgv6XS0TqGqXDm
-	 cpwRsFKHUJzQZSwqoniQWjyrAqU5Gx++lU2Oo3NFTS0D9OGuxvIY5Vt69osccX2ngZg==
+	bh=AvV4JTRoWGB5OKNw0wBjxzZWhV03rp9S/9l7G73LIM4=;
+	b=qtDQHfNkBDWpKZoISvy+YVi9yN5p0y6pHgMarFZmm+WgauI2RrxUnD1cNE7ruVCb+HRl
+	 0L3kKcEwYlfIrpCqmJB8HpHOvqtit+bTNpIeXtBt6MNU28ihPQaQJZT5Ft7WxIWChCct/
+	 8wBDLDkmEdJfk4O2BkbwD7d5c+kuRMi0zjERev9plrPBMfX1LRoy/DFk+YHqzE6YH5tyr
+	 eLxHeJcFtZ4J5pA2AFeMxOslKoiyF/nzNrzDdHNfsUVgEQRxUzLBJg8O6dwpTgACEwjGM
+	 GtkQMc6xXrA/VPJLpNjPM8w5LRB1zhtiEh22njIRSGIhpXvBo6m/fOtjAUMFo2/Gt5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mpzS+zy0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vkppcZA7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC95606A31A;
-	Thu, 10 Dec 2026 14:16:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5580E606A31A;
+	Thu, 10 Dec 2026 14:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mpzS+zy0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1CDA1F0092B;
-	Thu, 10 Dec 2026 14:16:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vkppcZA7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAE561F00936;
+	Thu, 10 Dec 2026 14:16:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912164;
-	bh=QgH9lUojMv1KoLkgX21imu5Tz+B6iu9BoDWt/Pxn1s8=;
+	s=korg; t=1796912167;
+	bh=AvV4JTRoWGB5OKNw0wBjxzZWhV03rp9S/9l7G73LIM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mpzS+zy09X4kLKUx6vrPgmvon9z6EDIeu6xhBjrr6SDimDDHQtywaVnwF/A9dsdil
-	 QirKUjIgSONCFqBR9SrRmpuPb4JXtr4RRCybB6Vj8S9H/VZmbxeSkWEfd5UKwLPTHl
-	 0iVUmZjp1VK8WG2RqgQgAMo1N27bctur9ktUuvWE=
+	b=vkppcZA7puJcctyIvp/ucEvHe2r/7bFDAobIMVkg7CpG2enCzHRPF4G8yAHi3Ks+Q
+	 z/jpTLpaCq/j/a1oJ+Gnex0WpnF5kCAt8UY/bl7tmkOP+regPfg2kfFkIrKSnSX/Jg
+	 w4JqAxk4RXGRmUZZeY+oseG/zfC0R0E3rhO8GQ4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Elad Nachman <enachman@marvell.com>,
+	Sashiko AI review <netdev-bot+sashiko@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 216/588] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
-Date: Thu, 10 Dec 2026 14:34:48 +0100
-Message-ID: <20261210134037.665024434@linuxfoundation.org>
+Subject: [PATCH 6.18 217/588] sctp: pick the AUTH key by the data chunk type that is sent
+Date: Thu, 10 Dec 2026 14:34:49 +0100
+Message-ID: <20261210134037.688771369@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,63 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit ab65bae7b4d788b83dbe349ecc0b5dd7aa902b6f ]
+[ Upstream commit 1ca5a3b4c2350c7b5850d8c12cdb9bfad6f2c8ac ]
 
-prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
-driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
-When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
-returns NET_XMIT_DROP (0x01) without freeing skb.
+sctp_datamsg_from_user() takes the chunk key only when the peer asked
+to authenticate DATA, but with stream interleaving the message is sent
+as I-DATA chunks, and _sctp_make_chunk() marks those for AUTH when the
+peer asked for I-DATA. If the peer lists I-DATA but not DATA, the chunk
+has auth set and no key, and bundling the AUTH chunk dereferences it:
 
-Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
-dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
-driver has already consumed or freed the skb, leaking the packet buffer.
+  KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+  RIP: 0010:sctp_packet_append_chunk (net/sctp/output.c:264)
+  Call Trace:
+   <TASK>
+   sctp_packet_transmit_chunk (net/sctp/output.c:189)
+   sctp_outq_flush (net/sctp/outqueue.c:1112 net/sctp/outqueue.c:1218)
+   sctp_do_sm (net/sctp/sm_sideeffect.c:1826)
+   sctp_primitive_SEND (net/sctp/primitive.c:163)
+   sctp_sendmsg_to_asoc (net/sctp/socket.c:1919)
+   sctp_sendmsg (net/sctp/socket.c:2086)
+   __sys_sendto (net/socket.c:2283)
 
-Free the skb with dev_kfree_skb_any(), increment the core tx_dropped
-counter via dev_core_stats_tx_dropped_inc() (so .ndo_get_stats64 reports
-the software drop), and return NET_XMIT_DROP.
+In the opposite case, DATA listed and I-DATA not, the chunks carry a
+key but no AUTH, and room for an AUTH chunk is reserved for nothing.
 
-Found by enabling Clang's -Wassign-enum on an x86_64 allyesconfig build,
-with AI coding assistant help to audit the warning and prepare the fix.
-Build-tested with LLVM=1 W=1 (-Werror); not runtime-tested on Prestera
-switch hardware.
+Ask about the chunk type that will actually be built.
 
-Fixes: 501ef3066c89 ("net: marvell: prestera: Add driver for Prestera family ASIC devices")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Reviewed-by: Elad Nachman <enachman@marvell.com>
-Link: https://patch.msgid.link/20261122045305.17511-1-irogers@google.com
+Fixes: 0c3f6f655487 ("sctp: implement make_datafrag for sctp_stream_interleave")
+Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179540440300.3135.8565987128928534228@kernel.org/
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179542222978.3276016.1235014191109840927@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/marvell/prestera/prestera_rxtx.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/sctp/chunk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
-index 39d9bf82c1155..1855c264c9b79 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
-@@ -817,13 +817,18 @@ netdev_tx_t prestera_rxtx_xmit(struct prestera_port *port, struct sk_buff *skb)
- 	dsa.port_num = port->hw_id;
+diff --git a/net/sctp/chunk.c b/net/sctp/chunk.c
+index c655b571ca01b..4a0904e40d6f2 100644
+--- a/net/sctp/chunk.c
++++ b/net/sctp/chunk.c
+@@ -183,7 +183,8 @@ struct sctp_datamsg *sctp_datamsg_from_user(struct sctp_association *asoc,
+ 	 * we need to account for bundling of the AUTH chunks along with
+ 	 * DATA.
+ 	 */
+-	if (sctp_auth_send_cid(SCTP_CID_DATA, asoc)) {
++	if (sctp_auth_send_cid(asoc->peer.intl_capable ? SCTP_CID_I_DATA :
++							 SCTP_CID_DATA, asoc)) {
+ 		const struct sctp_hmac *hmac_desc =
+ 			sctp_auth_asoc_get_hmac(asoc);
  
- 	if (skb_cow_head(skb, PRESTERA_DSA_HLEN) < 0)
--		return NET_XMIT_DROP;
-+		goto drop_skb;
- 
- 	skb_push(skb, PRESTERA_DSA_HLEN);
- 	memmove(skb->data, skb->data + PRESTERA_DSA_HLEN, 2 * ETH_ALEN);
- 
- 	if (prestera_dsa_build(&dsa, skb->data + 2 * ETH_ALEN) != 0)
--		return NET_XMIT_DROP;
-+		goto drop_skb;
- 
- 	return prestera_sdma_xmit(&port->sw->rxtx->sdma, skb);
-+
-+drop_skb:
-+	dev_kfree_skb_any(skb);
-+	dev_core_stats_tx_dropped_inc(port->dev);
-+	return NET_XMIT_DROP;
- }
 -- 
 2.53.0
 
