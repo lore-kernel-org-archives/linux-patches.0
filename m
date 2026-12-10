@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915769;
-	b=EjbJSFZ1p7XcM1yFqySLic1I7x3KJsMSwvKmx3KQBT7p/0z5YXQnGfm0X2G4wiM5zDv7
-	 53PI60UCbQlXgsTccc1Y3kkn7P0xGLSdsly4YQOvjTFYVGPjFRGIu7Nrnp3a7fa5TrxIW
-	 Wy8gCi658KrUk10rLvuNDsDEWqTJTTBGVZG9aNrYkbgvAcTfLjygeh0YEXvscDitzqAr/
-	 LTa7odx8BxOTIkJXW7PETQV/ykZ15j2/fQGx4Tx3mvAerYE5vY39zrP0JAxE/JBIWwfEQ
-	 l2ogrBNXw/Lh1/otrUgSHjKMBNJa20u7k24KB5TGf/pgTi2uZSWjkN/KV/Qv1X/kCiA==
+	t=1796915772;
+	b=AncW8QTWQIhB1mQmLVn+Xb9OvF2+GrikUpieT/riHGS/8sQjZWuGsShkvM4LSILtpfQI
+	 Sho8fCTzEYtLWtu0KjKnNiZSbpXl6da3xJp1nod6GU0LqzSlPISvpNKlrEPqXKsJFbZld
+	 1fdhyjGDyxtkOiIN93DbILtjYY16+rpXMaMh5LkqnIepn0J7GAI0DwHtCv2j3bSKdiQZO
+	 uqCA7DDw9FbeIu1xFFiqHlgWLAKL8h4d0Kz9Nk0U6C907zOo4eL1HMHBcozIWkGAWXYyD
+	 8u76pLzfslXAJEAGYjOs4DR2eC8B4F+2+rJ+WY6i9Y7kPvfRdsSJgvBMHi/R7TgUXiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915769;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UI6y7HL2A6wSUjHBuHI1t91KQt2lNYcrXxQlMio5KJI=;
-	b=aZu/nNWaqhLIvv1uOYpT1qFRkkWA8q57M/MDui0C/pJsAEKcQWgJtar2Rl2PGLRPoxWB
-	 g+j8niHdcC+vn5OK5a52KQUmUscb8Qd2DLGaW9Wt67wLkss94+qGubPbxUCQFqUQ6Gwch
-	 hVB3TIKS1z+IJar6NzlQEYlE0lPWqgaXQtvNA1c7GjEp1ziw8rBTs16vthp4M6xJK0rqE
-	 WIUp/fUpOfNNp/TNtNeNH+R6ce3beujBJaFoi+V9DdtlyM+sBqhrF5Ioxo6eaj7fYB4HL
-	 avOH+LWzy/rd+mEIfEVuijbPjJr4yKZ4KmF/KljKfgGRq3IdxO91pXsPVq/okNGoCkA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qLKu/okgO55PLF6kUsag5U8nBcXZAiaEUfgpvEU6VTs=;
+	b=wWK/PQeX6lvcthfnvmhNGiq9dPJlH6ZQ7/Y9aERUAOGeqw5ZttLacwhbqk95rjofKQrk
+	 b4R3/neTzexU1mG1fVEdtUIkwYsRwb/KFTKQPV3+sCoQt9/7PNEwGDzXCj3nLSNNORbxl
+	 B18NHZfERbynKY/dlH+9+za7xcfs6dD1LvU08wkMnxGbElPX9/g4WOdkWLr2JqAyPBaVF
+	 MQsJZv9DbAZGfUnW/qWIxVCkdCfkaJFEUMi8Ny0T24IW0eiDrGkgo8seRzJFm6mqycnT1
+	 Kig0w/CCatRTuRkRRvf47P6JKwvFVdA7OQKr4hWk66wsvALODweRrDPH1q73BHEZXag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f6530Fnp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A1BZbOGm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C111606A31A;
-	Thu, 10 Dec 2026 15:16:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D15D606A325;
+	Thu, 10 Dec 2026 15:16:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f6530Fnp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F71C1F0092B;
-	Thu, 10 Dec 2026 15:16:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A1BZbOGm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6193C1F00936;
+	Thu, 10 Dec 2026 15:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915769;
-	bh=UI6y7HL2A6wSUjHBuHI1t91KQt2lNYcrXxQlMio5KJI=;
+	s=korg; t=1796915772;
+	bh=qLKu/okgO55PLF6kUsag5U8nBcXZAiaEUfgpvEU6VTs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f6530FnpyWUd/i8ivuG4E4ap05cmTtm/R+VVy3fWO7GxG8+LMQ4bS900MBdHZRpiV
-	 +R5GUKEkcuUAo7YvMNsndpU/2sMCpnXrmfXA0IeRFDGrbETR1GcujPi3mLA6sY5zu0
-	 0YTt27sESe89tVNr7iWLbrpPr+g7/6st4GeQnSu8=
+	b=A1BZbOGmH3npUk5cfpMCTpLcV5rbMPUOljFp2H/MCV1C5QBe+888tQwLzzT2mpdaX
+	 N2m4xk1vEaZdePoeZQK3fr+A4kZJa0WKh0iRry/Krn1XXxqPvdRfMlOWyfUXYS3Gfj
+	 qrVUhXGRXPczuHZlJDNZobwoaywQxmG1T1+62CYI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 099/502] smb: client: fix double conversion of DFS path in setup_dfs_ref()
-Date: Thu, 10 Dec 2026 14:34:07 +0100
-Message-ID: <20261210134025.832187986@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Cheng Yongkang <teel4res@gmail.com>,
+	Shuah Khan <skhan@linuxfoundation.org>
+Subject: [PATCH 6.6 142/502] usbip: clear actual_length after a failed receive
+Date: Thu, 10 Dec 2026 14:34:50 +0100
+Message-ID: <20261210134026.975936894@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -63,89 +62,52 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Cheng Yongkang <teel4res@gmail.com>
 
-[ Upstream commit 92509ce64ffff02d05fe9f3c82b889e1cc500076 ]
+commit f55a3f02ab4162121d275125a96d74e6e96d721c upstream.
 
-setup_dfs_ref() converts the path from the mount charset to the DFS
-cache charset (utf8) via dfs_get_path(), and then passes that already
-converted string to dfs_get_referral().  dfs_cache_find() converts its
-input again, assuming it is still in the mount charset.
+vhci_recv_ret_submit() receives the transfer buffer for an IN URB.  When
+usbip_recv_xbuff() fails, it sets urb->status to -EPROTO and gives the URB
+back, but leaves urb->actual_length at the value supplied by the usbip
+peer.  A malicious peer can set actual_length larger than
+transfer_buffer_length; usbfs then copies that many bytes from the
+kmalloc(transfer_buffer_length) buffer to userspace:
 
-When the mount charset is not utf8 (iocharset=iso8859-1, or a kernel
-built with a non-utf8 CONFIG_NLS_DEFAULT) and the DFS path contains
-non-ASCII characters, the utf8 bytes are interpreted as mount-charset
-characters and encoded a second time.  For example, "é" is sent as
-c3 83 c2 a9 instead of c3 a9.  The server then fails the second-level
-referral with STATUS_OBJECT_PATH_NOT_FOUND and the mount fails with
--ENOENT, even though the path exists.
+  BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0
+  Read of size 88 at addr ...
+  copy_urb_data_to_user+0x36f/0x480
 
-Pass the unconverted path to dfs_get_referral() so that it is converted
-exactly once.
+Clear actual_length on the failure path so the failed URB never carries a
+peer-controlled length.  The URB is completed with -EPROTO and userspace
+observes a zero-length, failed transfer.
 
-Such mounts now get past the second-level referral and reach
-dfs_parse_target_referral(), which is why this change depends on
-"smb: client: fix out-of-bounds read in dfs_parse_target_referral()".
-
-Tested with a Samba DFS root containing a link named "café", mounted
-with iocharset=iso8859-1 and the single Latin-1 byte 0xe9 in the path:
-before, the mount failed with -ENOENT; with both patches applied, it
-succeeds.
-
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
-Cc: stable@vger.kernel.org
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()")
+Cc: stable <stable@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
+Reviewed-by: Shuah Khan <skhan@linuxfoundation.org>
+Link: https://patch.msgid.link/179328314074.648427.388274461758949120@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/usb/usbip/vhci_rx.c |    1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
-index c191a20f5f21e..47393988ddba6 100644
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -100,6 +100,7 @@ static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
- 	struct cifs_sb_info *cifs_sb = rw->mnt_ctx->cifs_sb;
- 	struct smb3_fs_context *ctx = rw->mnt_ctx->fs_ctx;
- 	char *ref_path, *full_path;
-+	const char *raw_path;
- 	int rc;
+--- a/drivers/usb/usbip/vhci_rx.c
++++ b/drivers/usb/usbip/vhci_rx.c
+@@ -79,6 +79,7 @@ static void vhci_recv_ret_submit(struct
+ 	/* recv transfer buffer */
+ 	if (usbip_recv_xbuff(ud, urb) < 0) {
+ 		urb->status = -EPROTO;
++		urb->actual_length = 0;
+ 		goto error;
+ 	}
  
- 	set_root_smb_session(rw->mnt_ctx);
-@@ -111,9 +112,10 @@ static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
- 
- 	if (!tgt || (tgt->server_type == DFS_TYPE_LINK &&
- 		     DFS_INTERLINK(tgt->flags)))
--		ref_path = dfs_get_path(cifs_sb, ctx->UNC);
-+		raw_path = ctx->UNC;
- 	else
--		ref_path = dfs_get_path(cifs_sb, full_path);
-+		raw_path = full_path;
-+	ref_path = dfs_get_path(cifs_sb, raw_path);
- 	if (IS_ERR(ref_path)) {
- 		rc = PTR_ERR(ref_path);
- 		kfree(full_path);
-@@ -122,9 +124,7 @@ static int setup_dfs_ref(struct dfs_info3_param *tgt, struct dfs_ref_walk *rw)
- 	ref_walk_path(rw) = ref_path;
- 	ref_walk_fpath(rw) = full_path;
- 
--	return dfs_get_referral(rw->mnt_ctx,
--				ref_walk_path(rw) + 1,
--				ref_walk_tl(rw));
-+	return dfs_get_referral(rw->mnt_ctx, raw_path + 1, ref_walk_tl(rw));
- }
- 
- static int __dfs_referral_walk(struct dfs_ref_walk *rw)
--- 
-2.53.0
-
 
 
