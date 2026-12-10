@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910195;
-	b=bPCAnny5Akq5NAL78ZYSZiuM8YJNW5FFIPzVKXeA6kbaxExZ1/aSf9zvncL4FIkrMS4m
-	 uR/aZxeoMRsekxfQL/N1OgXvFFuVc+y6vxGDb0cD+D9ztTTwrfEj00WU46ElLED++97L6
-	 KVVqb0extc6R/dz1j+9ljUGvAfmnHjRwUL0SCovRmActc2d7la4fjUQ8gIX+LKpP3rNcH
-	 P10czarvgyehoAR10xlaVRHR3Vc7pVGNXX3f0qK9lDdZwZxvutGHZ1Agqgqha87nOgI5n
-	 hRVr9tuB6TrtsyRdzsAeSmwGiaIqBdWUfpeCHGYEjJCFzrtd8VsNhmqaGwgnI4jYo7Q==
+	t=1796910198;
+	b=WcLwQ2qr4LP4TSURCuMYuSHrygqYEratILeEjOdMaVkEdGGAD6mvbfz5Oo7Y8VYJp7/+
+	 /HfgvcngDNngUTQB8C+yxdPKEAHrcLYi2x5GEqjUwHWAdHyuKZApT0x4s1diAQSqFVnND
+	 ZMg49Om7KlsEq9PaXuAPwq1+ulgg4k8LZ3YbNsgOAUxOdH3RwunLQQhjqBeCEscy8jOCl
+	 B1nfpctj99VFJNU4cEbRZeNOwWWabq+p0JAZ70qdBXoBoRvJd35c/0JVu6CeByxpJPwZB
+	 rtrV4kr8FsLz13qTW6aYeLdbRsMNAFLaJ+CYFrerjdg5D5T5NyzWS42bNv7H0HughSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iZwOejsblTArKOKXgW03So9M1IFbHQE7np6kRgZaqfE=;
-	b=XdKbVqQDOf4SXSgxvDGXoRWAW1Mn4KTBgffz5VGvTkfZEMunGM1F+SWcCLfKDpRK+QcT
-	 KPvuB31hfCBnQQKfnNIM7ONEixRqRg8thSvaQDKJ7ncVJ0iKgKdjvmPGYzAPiJjQzmlLT
-	 mr6ur1HGHsrfGbEAVE2SVT23RD5Wybkti7kDWxf0FNr/AqGH/ZUJcDHrpORU3W96FVqVe
-	 0wuJFWyn6+HA8UuIySDb+lnCLNhlseOelqCLBJnma3c9uL14IxjEckxrW6/ZfXqpgKsmp
-	 rEtAkx8E6IKS9hzM7gP3Hmw+P3eS6YP8uueBSi6LJVNt0WISOydZdrK8byGDWF4HdjQ==
+	bh=lR27nbuAooDqy1hbwhvCmgBFCingb/2zn0PNqyvs5VE=;
+	b=S98B0doGxtHTDQbheuC3aU9vp0tuhHl089OCGlt/h1hQ76fPUowoyrq6mpvA8Cd4UNnf
+	 hsQiU5XM7HVemrpbKd3PE3sQQ+j+YP0hR7CvG5Iekqq6a8LuhEJiCbtiddYFEeOa1IuCz
+	 2bU0JBMd8R9ufCOD+oIIrqtRtMzCJYZiDEhlHydOL2Bz0zRxK2s9NFK+yFoWR1D5ddKUr
+	 W8yUUf8rnNP7NlboQ2tNYhOKAdnQTeCCJZg69UN2tPfwuiHxTWjiqrksjyMKUh9K/v6Gi
+	 nP3FhdN4VGNYqqtUEQu3aKcEIu7PBKs0hilH1KvT4YUl7lyGmePYDdD57dWq1afjaKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ey4mme0T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0GOOlLM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2C4606A688;
-	Thu, 10 Dec 2026 13:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73436606A31D;
+	Thu, 10 Dec 2026 13:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ey4mme0T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E9C1F00A10;
-	Thu, 10 Dec 2026 13:43:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0GOOlLM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B81AD1F00936;
+	Thu, 10 Dec 2026 13:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910194;
-	bh=iZwOejsblTArKOKXgW03So9M1IFbHQE7np6kRgZaqfE=;
+	s=korg; t=1796910198;
+	bh=lR27nbuAooDqy1hbwhvCmgBFCingb/2zn0PNqyvs5VE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ey4mme0TrneG7We0SjpvwTkPQM8smdREsN1UCOMrUTMdEeYpMm2f9ZtyeEZ38qdRu
-	 pbIKr+40/myjABZkhQ5vR65dzKD3EbDOzhJzK2tNi82A74J/VkFRSPcHQBYnkmNt1/
-	 DvqvyLogUYg9K3MIzcEAyGi4miNCm9jK9zqnTXJk=
+	b=b0GOOlLMArIHxylMFm25WPnDugwDcJNR2HYtYE3zAAV9lZt9WY8YAd8sLq1KEAR6X
+	 0vuDZDc93iMCEXn8zbQkaJKcMpbKYgfgylLdOLxYMvh7XtVkUpHPtqEbkHvO15fGp1
+	 zfCLQBdW0Rg3puWfBFIvnUL2xsQd7NpRdCfNm5nI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 026/509] io_uring/kbuf: clear REQ_F_BL_NO_RECYCLE on buffer put
-Date: Thu, 10 Dec 2026 14:32:53 +0100
-Message-ID: <20261210134023.968627901@linuxfoundation.org>
+Subject: [PATCH 7.3 027/509] io_uring: free the ring after a grace period
+Date: Thu, 10 Dec 2026 14:32:54 +0100
+Message-ID: <20261210134023.994386959@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,59 +69,87 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit 2f70f2cf62e87b908f301fd78b2d01308cbf2ea4 upstream.
+Commit 0e433c705aff3846356f402e8b054d6e4ebbdbe0 upstream.
 
-A bundle receive with MSG_WAITALL can hit a NULL pointer dereference in
-io_net_kbuf_can_retry(), or share ring provided buffers with another
-request of the buffer group, if another reader of the socket takes the
-data that the receive is about to append.
+On !PREEMPT_RT, a task that removes its tctx node on exit or exec can
+race with the exit work of a closed ring and cause a use-after-free of
+the io_ring_ctx.
 
-The buffer list is only known within the issue that selected from it, so
-io_recv() has to commit or recycle ring provided buffers before it
-returns IOU_RETRY. On -EAGAIN it calls io_kbuf_recycle(), which does
-nothing if REQ_F_BL_NO_RECYCLE is set. A partial transfer sets that flag
-for the buffer that holds the data, and nothing ever clears it. That was
-fine while only a multishot receive selected more than once, as
-multishot excludes MSG_WAITALL. But since commit 7c71a0af81ba
-("io_uring/net: improve recv bundles") any bundle receive can put its
-buffers and select new ones, and the stale flag covers these too:
+A mutex has to stay allocated until mutex_unlock() has returned. But
+io_uring_del_tctx_node() holds no reference on the ring, only its node
+on ->tctx_list keeps it, and io_ring_exit_work() frees the ring once it
+has tctx_lock and finds the list empty. If the exit work has queued as
+a waiter, it can get there while the unlock still needs the mutex:
 
-    io_recv()                    partial transfer
-      io_net_kbuf_recyle()       sets the flag, commits the buffer
-      return IOU_RETRY
-    io_recv()                    fills the buffer, msg_inq > 1
-      io_recv_finish()
-        io_put_kbufs()           leaves the flag set
-      io_buffers_peek()          sets REQ_F_BUFFERS_COMMIT
-      sock_recvmsg()             -EAGAIN, the data is gone
-      io_kbuf_recycle()          does nothing
-      return IOU_RETRY           buffers mapped, but not committed
-    io_recv()                    sel.buf_list is NULL, no selection
-      sock_recvmsg()             partial transfer
-      io_net_kbuf_can_retry()    reads bl->flags
+    io_uring_del_tctx_node()        io_ring_exit_work()
+    ========================        ===================
+    mutex_lock(tctx_lock)
+    list_del()
+                                    mutex_lock(tctx_lock)
+                                      lock wait_lock
+                                      set MUTEX_FLAG_WAITERS
+    mutex_unlock(tctx_lock)
+      clear the owner
+                                      __mutex_trylock() succeeds
+                                      unlock wait_lock
+                                    list_empty() is true
+                                    mutex_unlock(tctx_lock)
+                                    io_ring_ctx_free()
+                                      kfree(ctx)
+      lock wait_lock
+      waiter = lock->first_waiter
 
-The fix used here is to clear the flag when the request puts the buffers
-that the flag was set for.
+Each node used to hold a file reference that was dropped after the
+unlock. Commit eebd2e37e662 ("io_uring: don't take task ring-file
+notes") removed it, and relies on the exit work to wait for the nodes.
 
-Fixes: 7c71a0af81ba ("io_uring/net: improve recv bundles")
+The fix used here is to do the unlock inside an RCU read section, and to
+free the io_ring_ctx only after a grace period.
+
+Fixes: eebd2e37e662 ("io_uring: don't take task ring-file notes")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/kbuf.c |    3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/io_uring_types.h |    2 ++
+ io_uring/io_uring.c            |    2 +-
+ io_uring/tctx.c                |    3 +++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
---- a/io_uring/kbuf.c
-+++ b/io_uring/kbuf.c
-@@ -428,6 +428,9 @@ unsigned int __io_put_kbufs(struct io_ki
+--- a/include/linux/io_uring_types.h
++++ b/include/linux/io_uring_types.h
+@@ -516,6 +516,8 @@ struct io_ring_ctx {
  
- 	ret = IORING_CQE_F_BUFFER | (req->buf_index << IORING_CQE_BUFFER_SHIFT);
+ 	/* ctx exit and cancelation */
+ 	struct work_struct		exit_work;
++	/* the ctx is freed after a grace period, see io_uring_del_tctx_node() */
++	struct rcu_head			rcu;
+ 	struct completion		ref_comp;
  
-+	/* only covers the buffer(s) being put, not a later selection */
-+	req->flags &= ~REQ_F_BL_NO_RECYCLE;
-+
- 	if (unlikely(!(req->flags & REQ_F_BUFFER_RING))) {
- 		io_kbuf_drop_legacy(req);
- 		return ret;
+ 	/* io-wq management, e.g. thread count */
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -2323,7 +2323,7 @@ static __cold void io_ring_ctx_free(stru
+ 	xa_destroy(&ctx->io_bl_xa);
+ 	xa_destroy(&ctx->hpage_acct);
+ 	xa_destroy(&ctx->personalities);
+-	kfree(ctx);
++	kfree_rcu(ctx, rcu);
+ }
+ 
+ static __cold void io_activate_pollwq_cb(struct callback_head *cb)
+--- a/io_uring/tctx.c
++++ b/io_uring/tctx.c
+@@ -231,7 +231,10 @@ __cold void io_uring_del_tctx_node(unsig
+ 
+ 	mutex_lock(&node->ctx->tctx_lock);
+ 	list_del(&node->ctx_node);
++	/* keeps the ctx until the unlock is done, see io_ring_ctx_free() */
++	rcu_read_lock();
+ 	mutex_unlock(&node->ctx->tctx_lock);
++	rcu_read_unlock();
+ 
+ 	if (tctx->last == node->ctx)
+ 		tctx->last = NULL;
 
 
