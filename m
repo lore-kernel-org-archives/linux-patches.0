@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914441;
-	b=JJV0n+uVjwGiE6lzfUWWL4OjVoqJXKn8dxKMYwVpJMm4P5jXekq0BgHEdC2Q1NlO9DQF
-	 sICIop/67XmahQH6twi4vsWRT6wtL+UDXuEU6risjO4V2Qlb6Sm/yHCvB+Gg71ajIk8Ph
-	 4w+J5lfB3QIh4/imKxtfSc2kqmF8PtyfSxdD//turr2wO4o9cg8HRZ+FKI6fVl78aBFLf
-	 SInxku9ms48bIrGLHJIPF34JDxumK7Jlt7vspcNTFJ01u9CDGxkaNa0/vInvVEWbl5IWn
-	 UOKOsM/2ghZ0YdZ8SnMuvAMWjR3Lcz2V6veFALWtjFfldWATThbgsjaTME3gNyILikg==
+	t=1796914444;
+	b=A5wsiqFNR9tNTNkne+rCj7ZmlMhBGuPEEyn9qkOOkgvdwjzDOQawDlj9huZ6LzOcr4Sv
+	 eq+A/7mv+hyLCo7bKe4P78F7IReJfIGm/E8SkFiL7vPEkfme1Vqwa6BSEgxrZVCaNFU/m
+	 Wf6Rch98lOAjSJMEsLXbN/BSsR+lCgigxG0actoBl8By9A3inUb1NG+27yiWoLmUsRxrh
+	 NzjgXYhPfzXzsHmA/Y5ifhcvIMQBEupFuJJX6kA3jZziEP7ioUzNyw7YIZV/ek1g/jrCj
+	 yczokjIJ53awlRhG+URu3DxYfXQVcXm/qXtcwWzGOn3KqnXwmeeniGsbXB+lFBDWEPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=u3Cn2uSAtZsDKMemm1kqJ4wIdWl7eeXAic79BWcnvqc=;
-	b=yFrBxXQ9EJoKAWZI3FR3Flf1g5HFHm/30KAT/dSospymbxBy/C11SxhvMfzq9q1orA/R
-	 WxvfzsLVZsn/sWosSZeoD3B1M1OT+s7WwRvXqTV4mE4XJ8OYS5B64fkX0w7yPL2AreufO
-	 D4kIys0wMVx1efpR5fwdP+Y0tW/NqmauBEqRTNJ8/HFmr7F0zlfSj4WBXMli8jVCtG5kb
-	 210LU8hTEBfAFikfwniVBXKbRxffb/Gb0PngluZSXN4gcZXM0FPKvzuLbylmcS2erjnoK
-	 3SsjoQVloh6E/kzFujyBw+TjWKI2/iYhzQwaSRTZor8YadpZMxhuj52AAxKNu13NpSw==
+	bh=smGqxeLUc0HOQR7dQgi0FkownPRSlgjqnqk+MKswimE=;
+	b=rKhe/NWUZxo1tOeqZ+Xqb4kBPifIYYzLE3ZOKZpbe1FJnTEVkoLPF2JfDK3EyEY93IqI
+	 xaSGxI424RsCmxpWSKeYKLLytyZBl0fTfad5W2PRmQLOzc52AZBy+ehoq5eVh1/YCcCsO
+	 cTc3L8yw/fsb0P27Z2tH3ScGYeAYb/1giEuHUplYtI53agY8+bVi3zG3ghTdXt0u73Wg0
+	 7OtSYJgHfdJ+W0oQ6DzMfxuf0NczFcqKhgn1IY47+DKbMdEbWrmxDn4wq+I/gs/K3znyb
+	 BPuZ8aXZyqk3TJqb9kuuChnrkqKFnWeHID/Sz+G1/7fFD1UOUj7pXHyQIxODxJE9kjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fNc1mIgh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=piMWSKDU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FDA606A31A;
-	Thu, 10 Dec 2026 14:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D689606A31A;
+	Thu, 10 Dec 2026 14:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fNc1mIgh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC501F0092B;
-	Thu, 10 Dec 2026 14:54:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=piMWSKDU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FB561F0092B;
+	Thu, 10 Dec 2026 14:54:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914441;
-	bh=u3Cn2uSAtZsDKMemm1kqJ4wIdWl7eeXAic79BWcnvqc=;
+	s=korg; t=1796914444;
+	bh=smGqxeLUc0HOQR7dQgi0FkownPRSlgjqnqk+MKswimE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fNc1mIghECpSOryg7SNoek6skQ/2curUdWuhP93DSk5vjhBQvHXTC06B905cTmUgF
-	 OmZANiH9okMfGAI+M9Cq0d85iCtMGNW8VltvqxRU4wL2GqI8M/QfQO6L0Aa6CzHJHd
-	 aQVmlDycvEoZypwfnJHkbRuA6LMLnTpBfYX2EG74=
+	b=piMWSKDUgMxlCaawysJ8vx1/IbYOFQSb3XATxuwCHi+Qo6vEfXn7TSwwxkQeoc0yN
+	 b6vA8ldS/aiVFgwXdLsmc9SDMm+h6scYiVjDP3EtDe3rYhQHj1waMW9z+OLt0YGIWS
+	 gjUx28MQnCtq/NAOqBlY8QO3nktanLZw6687KAgY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jakub Kicinski <kuba@kernel.org>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Oleg Nesterov <oleg@redhat.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 230/592] iavf: dont unintentionally switch to symmetric RSS hash
-Date: Thu, 10 Dec 2026 14:35:01 +0100
-Message-ID: <20261210134038.305407068@linuxfoundation.org>
+Subject: [PATCH 6.12 221/592] signal: fix lockup in complete_signal() racing with mt exec
+Date: Thu, 10 Dec 2026 14:34:52 +0100
+Message-ID: <20261210134038.077289855@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,47 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Oleg Nesterov <oleg@redhat.com>
 
-[ Upstream commit 16ba42d2265d2f26ad0402009cd1a63969278fee ]
+[ Upstream commit bcf94025ade670a86ed9876d61fb0864a1aaa9fc ]
 
-RXH_XFRM_NO_CHANGE is 0xff, iavf looks at this field to check if
-RXH_XFRM_SYM_XOR bit is set, without first checking for the
-special NO_CHANGE value.
+Nickolai Zeldovich says:
 
-This causes any ethtool -X invocation without explicitly
-specifying input_xfrm to try to enable symmetric-hashing.
-On VFs without input_xfrm support, NO_CHANGE would have
-returned -EOPNOTSUPP.
+    kill(2) of a process while a non-leader thread of it is in execve()
+    can lock up the machine: complete_signal() loops forever with siglock
+    held and interrupts off, and de_thread() then spins on siglock in
+    release_task() with tasklist_lock held.
 
-NIPA HW tests would catch this but there's no runner testing iavf.
-iavf was pointed out by an LLM, fix was compile-tested only.
+    The curr_target walk uses next_thread(), which wraps from the last
+    thread to ->group_leader on the assumption that the leader is first
+    on signal->thread_head. de_thread() makes the exec'ing thread, the
+    last one, the leader before release_task() unlinks the old leader,
+    so a walk that starts at the old leader stays on the new one if
+    that thread blocks the signal, and never gets back to curr_target.
 
-Fixes: 0dd415d15505 ("net: ethtool: add a NO_CHANGE uAPI for new RXFH's input_xfrm")
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261123205600.1794292-3-kuba@kernel.org
-Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Change complete_signal() to use list_next_entry_circular() instead
+of next_thread().
+
+Other users of next_thread/while_each_thread/for_other_threads look safe,
+so this patch only changes complete_signal() to make a simple fix for
+-stable. However, in the longer term we should update next_thread()
+or add another helper, but this needs more work; next_thread() should
+work even when signal->thread_head is empty.
+
+Fixes: d639cf4abb4d ("change next_thread() to use __next_thread() ?: group_leader")
+Reported-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Link: https://lore.kernel.org/all/CADGQE7EusFrrSoBnhXhdE20tZJrp1EDe=2623mS8vEMY9hn53A@mail.gmail.com/
+Originally-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Signed-off-by: Oleg Nesterov <oleg@redhat.com>
+Link: https://patch.msgid.link/auXxUSMHCh4vA3yV@redhat.com
+Tested-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Reviewed-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/iavf/iavf_ethtool.c | 3 ++-
+ kernel/signal.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-index cf04ffb15a08a..8b1c77d06076b 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-@@ -1777,7 +1777,8 @@ static int iavf_set_rxfh(struct net_device *netdev,
- 	    rxfh->hfunc != ETH_RSS_HASH_TOP)
- 		return -EOPNOTSUPP;
- 
--	if ((rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
-+	if (rxfh->input_xfrm != RXH_XFRM_NO_CHANGE &&
-+	    (rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
- 	    adapter->hfunc != VIRTCHNL_RSS_ALG_TOEPLITZ_SYMMETRIC) {
- 		if (!ADV_RSS_SUPPORT(adapter))
- 			return -EOPNOTSUPP;
+diff --git a/kernel/signal.c b/kernel/signal.c
+index b89ff1e615adc..4fb2a657835d4 100644
+--- a/kernel/signal.c
++++ b/kernel/signal.c
+@@ -1016,7 +1016,8 @@ static void complete_signal(int sig, struct task_struct *p, enum pid_type type)
+ 		 */
+ 		t = signal->curr_target;
+ 		while (!wants_signal(sig, t)) {
+-			t = next_thread(t);
++			t = list_next_entry_circular(t, &signal->thread_head,
++							thread_node);
+ 			if (t == signal->curr_target)
+ 				/*
+ 				 * No thread needs to be woken.
 -- 
 2.53.0
 
