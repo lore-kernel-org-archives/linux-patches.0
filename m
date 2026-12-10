@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915924;
-	b=bu6n0KIWJEfiy1mo0kYuEHEUiMmKR1+5ZKYztXyRQnPc0UxE6frhGgqTe3bH9R1DjP/B
-	 RK7Zaxw50KVYTjqsRvqqNKNLa8Zc2jMQvhNQbV3Tnn/+V7Kg6c8MkmbgbgMyuXyqADsQ5
-	 FcF3MFCfUrvJSIhL927p3D1cphDY7OiUmx81mslmOtj9zyX1tD2Z4tHQEm7js4mmpqVpf
-	 S0+62J1Lkm21RxhH1feTGvn5mfrG3ENF1SFczhs+hstbK6wHNQ7dhYH0zScEqTTWW+G9t
-	 K3HYv4PFkFmC0Pt/SwieSOnKr6PvS7fEyD1OHBHF0B7L5KlraxhMsOVH9wG1aGVvLTw==
+	t=1796915927;
+	b=jetuk6gWA9Dk67XhJvj+4u2VfNT3eT6yoo80V/fiRCXsf9t6tpMlqJpNVrHqOuCzsmU9
+	 3Xd/vQY/IqfPCUAbd1dAcmZGjmx+WVrju4aaDfiVGYnC+fgUeqzPLK7Xqx31bKcBmDXdG
+	 SQxqVsU1e4hSN1bw7yQnokMveC+PbIfXADGeIHYCX15CcxDvIDa//uDi5uQ/5IJwj57rv
+	 tKnmoBRLi6zs9QGdY8WAWvvgUwvnTKTS577w+o7wFCLO/7stU9OVsT30a1WJ2SCwJCkW5
+	 sv81lNjT/b2qFS5zHu2UeJPjZ8xZQn/HkZuBPjLHzJC5PCKBNjtRN7T7hlqQrvloXYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915924;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915927;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FMTXsTPWP0hX4yPNVrvJA5cu/bgPPrONiVHooE5sjnE=;
-	b=d3H7d3KuR7g4kT43qyidvO3xs7M72vabaylXMvXKqId8KaFNawKdS7dNQpm5ZtXCRKCu
-	 uxMysF4xF4IAyFqK8DjtdtjLAHqVakeg1e4HkqJMV2duM91zVIoAQqTcTF2S5K6MKoH46
-	 jORRi/W+cx7XpDS8qdVh5bWh42lGIhlVfaR1qSGMcXBsx9ciNHXG2QqBuQJOmCtlpSryt
-	 U+k194UOgFlBtYbZnn6DvX+dOLe+1l0ny/pROOgs+DXpHTr7BxxJzK7LSSRWDbt7R1Q+J
-	 5ENDI84TbNqbrlyqJc8OxNT+uQwZStsbfGkM12rYuo3cTlezCT+TPT+rLURrtiZCifw==
+	bh=39hOf+yQXA7h/opxF/FGlzuoS5CEMgTORexVde3+rGc=;
+	b=Jvb2XKXZ5zIWzcC8OABDuUhDmOTlrSW0SqdpI5UTwH3KkeC8tvSDkwLojQlRExOo30h9
+	 zNj1FPvsgZPb2VapJBxbp58WUooXUPiDBwOdBDCGmUkwezzFXnlX6lUd+JpzFCABOov/G
+	 JXAGOxOIlL5gmB3HczSYdZzIu6hT14qb4/NkKpW4o8xVpW7Z703jgiCpkoHyxkwgXqOmJ
+	 5n+7V8vY3MyXSW8Y/t6gycHpxU1Y1FN0B7trxJ0S+IlgKsSSFyA68apGZ6NuhE2xvgxHn
+	 qY27OIMM+2snOW2na8jqOMpn/U4GCtk5DlxmChYU5Oceyi6lueGZpx4wXGMnOAuzDOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQqPwYhM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBpxJKKB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B46606A31D;
-	Thu, 10 Dec 2026 15:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C136606A31D;
+	Thu, 10 Dec 2026 15:18:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQqPwYhM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFB131F0092B;
-	Thu, 10 Dec 2026 15:18:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBpxJKKB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2ED61F0092B;
+	Thu, 10 Dec 2026 15:18:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915924;
-	bh=FMTXsTPWP0hX4yPNVrvJA5cu/bgPPrONiVHooE5sjnE=;
+	s=korg; t=1796915927;
+	bh=39hOf+yQXA7h/opxF/FGlzuoS5CEMgTORexVde3+rGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qQqPwYhMGDrDS2AcEMMUWd/emPl7/4VqugUHZZ8lO69sSEXaN8E9s5O2fF8yScGPJ
-	 QJtdRI625xxjJG2JbOnniVXyimoLx8xGTKej8pz314TWAhlEVBVND2+IgaNnhE4izN
-	 Wc4+TVKroUliYLv4qofZ33CyisJ64G14AeTOic7w=
+	b=JBpxJKKB32FAvTThlQ3ncHu79Yu7cCzv4dvZUePdmalS6hvsQK4Hmavklv8NtCj0r
+	 P5I1LmeQBWAbBHtdwJ1EvjKghAOwW1esN0Szg0uJXliYfyxTHFAg4s26YzlUh/JhlQ
+	 X6IylKS07szHe1I5/voQkbBI7oeXCOGLRCJx56lg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com,
-	syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Muhammad Zuhayr al-Tayyar <mzuhayr@earthlink.iq>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 202/502] netfilter: nft_synproxy: only handle pure SYN and ACK packets
-Date: Thu, 10 Dec 2026 14:35:50 +0100
-Message-ID: <20261210134028.570447691@linuxfoundation.org>
+Subject: [PATCH 6.6 185/502] net/mlx5: E-Switch, Fix offloaded nf flowtable rules never being hit
+Date: Thu, 10 Dec 2026 14:35:33 +0100
+Message-ID: <20261210134028.106234408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,74 +71,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit b3d348de3e99733c0791740914ad387e25145243 ]
+[ Upstream commit a00e4afd118e30ecc1bae127e1eadafd8391c427 ]
 
-nft_synproxy treats any segment with SYN set as a client's initial SYN
-and any segment with ACK set as the client's final ACK. A SYN-ACK thus
-gets answered with a fresh SYN-ACK cookie.
+In switchdev mode, nf flowtable entries offloaded to the FDB are
+installed but never hit, and the traffic keeps going through the slow
+path.
 
-If that reply is routed back to the same host, e.g. to a peer address
-covered by an address on lo, it re-enters the input hook, is answered
-again, and never stops. Every such SYN starts its own endless loop over
-the loopback backlog, so NET_RX softirq keeps the CPU busy and memory
-fills with skbs and rtable entries until workqueues stall and the
-machine OOMs.
+esw_chains_create() opens the nf flowtable chain, then the root table
+(chain 0, prio 1), and only then sets the nf flowtable table as the end
+table of the chains. mlx5_chains_create_prio() takes the miss
+destination of a new prio from the end table when the prio is created,
+which for the root is still the default table, i.e. the slow path. So
+the root misses to the slow path, and the nf flowtable chain is never
+reached.
 
-Use the same flag checks as ip(6)t_SYNPROXY: SYN without ACK, FIN or
-RST is an initial SYN; ACK without SYN, FIN or RST is the client ACK.
-Anything else falls through to the next expression.
+Another chain 0 prio, e.g. of a tc rule, hides the issue: the root's
+miss is rewired to it, and its own miss goes to the nf flowtable chain.
+This stays so after that prio is destroyed, until the eswitch is set up
+again. Setups that always have such a prio, like OVS, don't hit it.
 
-Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
-Reported-by: syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=d7795c8487ca4e20ed88
-Reported-by: syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=d0d2f1a65f45b319d25d
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Set the end table before opening the root, as it was before the
+offending commit.
+
+Tested on ConnectX-6 Dx in switchdev mode, with two VFs routed through
+their representors and an nftables flowtable with offload on them.
+Without this patch, the connections are HW_OFFLOAD but 99% of their
+packets go through the representors until a chain 0 prio 2 tc rule is
+added; with it, they are forwarded by the eswitch from the start, in
+both SMFS and DMFS.
+
+Fixes: ae430332557a ("net/mlx5: Refactor multi chains and prios support")
+Reported-by: Muhammad Zuhayr al-Tayyar <mzuhayr@earthlink.iq>
+Closes: https://lore.kernel.org/netdev/AM0PR02MB4307F6D53A2B0AD628D91C81C6682@AM0PR02MB4307.eurprd02.prod.outlook.com/
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261125115815.87909-1-tariqt@nvidia.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nft_synproxy.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/net/netfilter/nft_synproxy.c b/net/netfilter/nft_synproxy.c
-index a6253595a1676..5520a7986f09b 100644
---- a/net/netfilter/nft_synproxy.c
-+++ b/net/netfilter/nft_synproxy.c
-@@ -52,13 +52,13 @@ static void nft_synproxy_eval_v4(const struct nft_synproxy *priv,
- 	struct synproxy_net *snet = synproxy_pernet(net);
- 	struct sk_buff *skb = pkt->skb;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+index e69e0f2c33964..53e29ea8e2716 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+@@ -1580,6 +1580,11 @@ esw_chains_create(struct mlx5_eswitch *esw, struct mlx5_flow_table *miss_fdb)
+ 		goto nf_ft_err;
+ 	}
  
--	if (tcp->syn) {
-+	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
- 		/* Initial SYN from client */
- 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
- 		synproxy_send_client_synack(net, skb, tcp, opts);
- 		consume_skb(skb);
- 		regs->verdict.code = NF_STOLEN;
--	} else if (tcp->ack) {
-+	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
- 		/* ACK from client */
- 		if (synproxy_recv_client_ack(net, skb, tcp, opts,
- 					     ntohl(tcp->seq))) {
-@@ -83,13 +83,13 @@ static void nft_synproxy_eval_v6(const struct nft_synproxy *priv,
- 	struct synproxy_net *snet = synproxy_pernet(net);
- 	struct sk_buff *skb = pkt->skb;
++	/* Set the end table before opening the root, so that the root's
++	 * miss rule goes to the nf flowtable chain, not to the slow path.
++	 */
++	mlx5_chains_set_end_ft(chains, nf_ft);
++
+ 	/* Always open the root for fast path */
+ 	ft = mlx5_chains_get_table(chains, 0, 1, 0);
+ 	if (IS_ERR(ft)) {
+@@ -1594,8 +1599,6 @@ esw_chains_create(struct mlx5_eswitch *esw, struct mlx5_flow_table *miss_fdb)
+ 			goto level_1_err;
+ 	}
  
--	if (tcp->syn) {
-+	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
- 		/* Initial SYN from client */
- 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
- 		synproxy_send_client_synack_ipv6(net, skb, tcp, opts);
- 		consume_skb(skb);
- 		regs->verdict.code = NF_STOLEN;
--	} else if (tcp->ack) {
-+	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
- 		/* ACK from client */
- 		if (synproxy_recv_client_ack_ipv6(net, skb, tcp, opts,
- 						  ntohl(tcp->seq))) {
+-	mlx5_chains_set_end_ft(chains, nf_ft);
+-
+ 	return 0;
+ 
+ level_1_err:
 -- 
 2.53.0
 
