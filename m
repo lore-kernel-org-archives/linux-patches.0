@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913926;
-	b=NpkrmryZLsQGFnfLyAXnmR0vldmAOY5K9jmS9a3CDhesiyVi8EayR2NlMsLFhbUJwexL
-	 QXxp8zlBffKMe4ROeVi19nVFwRwwmMs5gloQurkBnCAXboy+zNQ4/SCAX3z8cWVgtHEfJ
-	 SCZ2/LRxRU4QIGJamEvK7HtOZtPvtreU6VGkc/1T4NZGQoWur9NiFdP4Cj0AlsHsmHPAa
-	 NgLr9Iy5FBE5cgs9+CQmaY0/0GfxUkQbf7EfqCnptLjeoDbPCoAbqlNLaP26PcT82QkS0
-	 MxtvceWmlVRn/hr5P0MEr1dAwWAhjANOBesJJgeCKvXp6R3wGC5hGoev4zuGi41FMXA==
+	t=1796913929;
+	b=izzmgT4WupD1+aFvj43ftY1/NczodkM2hmEdhEf//vMvp0mCO+G8uXyrGsczuhlIakyL
+	 edxUa0GNJfm3OdUWYr8vVkB9R9ISKp9yFHDkzVm+0q/pNP7knGq3HziBqu2ZhDuON+GJB
+	 IoKOy7VD13gfXc81XHm1w1hZ371d1o3TRjwGc+f2U9J6VIYJmkRS8DvZCHNdR6MHmC4Vk
+	 SkEeQR44x6262iYW3BWTcbsWMkaq9rELog2vJUzGlqU/v8kjXQZqwHBVKSjrq6elCVXiP
+	 7eWs83HX6zOWf4UHoLFKdWk/Y5oIn6sbZ4aeQ+aZllFJpsbSbvo9FM96PEqHvEKSdeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913929;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mjxHRrJYDBv6EgbJtEny0SUBaRpNBgtbY52yfm7qYxE=;
-	b=RnpJyHdDYQLRPUQm0xMneoN57Jk+yYlthxKQ3XMQLMg4k/CQj0Xk3iE5yJ0HyiNPLX9/
-	 Lji+ZK7PydfkkG3OJkTJVOYwN7c5JzNBE7KBV/tCWRLSo8IdD6GJs+rGqKRBtZaNxzmhj
-	 jUMl35375003B6bSaPCQghgG7huCEq9l0I1zyeUVHCgNR+4CYsK9vm5Lgwam1ciFyGULW
-	 xgFmy5uIdBOsojUhG9Jjo4XMBUsnYC9lAddmijNv+uI/fVdYOTXaiCrftjuv/HT6tjSrP
-	 d0t6ex9wdTI/Q6aNMZaDs8JSNFEQ5skYTZMxtD89/RVhgl3w3lnVy8nTCQ9B662dWEg==
+	bh=wbcfa196XxAjbiMLEhE0aOZyc0qyvRmlb4iIOnTsxNU=;
+	b=BcSl0Zg4GlWGbTWY+XqKNeIc2Gy9SB4lGU9ER9NMHYLCxoMjcUwEaeZ2W8Lm0fjUVRkM
+	 OPp7pyCNvfbLmIzKqCkjPp6HpEs1KMqCo5UReMkWuv5aKH5DaqiYNk7yGmZMmaO0z8tmH
+	 vy4F4H1MOiy18eoLHAi13MVDNcsRJv4C4sxLIX1onidCqhjSbE/f/XeVkKlsL8dufPYYq
+	 CrHwvnxdml9wX8pc2E+Az7dn1LWOV2NF1eDBmWe5+amLWnV6HbxIKfQUwCk/lNbEph5+Q
+	 h+0oCx9CnlhYRWZmQ1l4eALCQwZKLQHgVoALg3OFUUdXK+LFhlfZU8g8IR0Afp/3+GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZMBYKM2r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LUE34QWR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DDC606A329;
-	Thu, 10 Dec 2026 14:45:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B60606A32F;
+	Thu, 10 Dec 2026 14:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZMBYKM2r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C764D1F00A06;
-	Thu, 10 Dec 2026 14:45:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LUE34QWR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D0D1F0092B;
+	Thu, 10 Dec 2026 14:45:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913926;
-	bh=mjxHRrJYDBv6EgbJtEny0SUBaRpNBgtbY52yfm7qYxE=;
+	s=korg; t=1796913929;
+	bh=wbcfa196XxAjbiMLEhE0aOZyc0qyvRmlb4iIOnTsxNU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZMBYKM2renk4ib7jKKCPiYsQYPPiBmYVwbNcnFTl+31C0D18+ZJtIxGf6lDrR7WwK
-	 BGZ82EitPcyGh2yqmmsMUzfmTgPU2sGC+yIz6S1zPy4yt1NLPu8ql364AtJ+wjtjRI
-	 if6PmT+GHx6p7oBfIk7+IILHUWKdGJwSdhSJ4KI4=
+	b=LUE34QWR2Ozhqho6I28jKcOYXcT0rhEv6wmh7GTLn9OSRw8bDcbyYfTPO5DCbFS5+
+	 JDrFbZKQz47JipVEz1mTubdEIhVpxhTpzBmPMZS42ZMKvkKVkPDnQEqV4O2+yUXpIF
+	 Vcba/AIrgx554V6Yv8jYB2NTMugOeh2oVI6R97EY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bernard Pidoux <bernard.f6bvp@gmail.com>,
-	Tanuj Sharma <ertanuj96@gmail.com>,
-	Sasha Levin <sashal@kernel.org>,
-	"Claude Opus 4.6" <noreply@anthropic.com>
-Subject: [PATCH 6.12 058/592] net: rose: fix OOB read in CCITT facility parsing
-Date: Thu, 10 Dec 2026 14:32:09 +0100
-Message-ID: <20261210134033.832876315@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 085/592] io_uring/net: restore the cmsg buffer on recvmsg retry
+Date: Thu, 10 Dec 2026 14:32:36 +0100
+Message-ID: <20261210134034.557888028@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,55 +68,90 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tanuj Sharma <ertanuj96@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-In rose_parse_ccitt(), the 0xC0 (variable-length) case validates that
-len >= 2 and that the length field l is in range [10, 20], but does not
-check that the remaining buffer can actually hold l + 2 bytes before
-performing memcpy operations at offsets p+7 and p+12.
+Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
 
-With a short facilities field (e.g. 2 bytes) and l=10, the memcpy calls
-read up to 15 bytes past the buffer into adjacent heap memory. The
-overread itself does not reach userspace: rose_parse_facilities()
-catches the overshoot with WARN_ON(len >= facilities_len) and returns 0,
-so the facilities struct (a local variable) is dropped before
-getsockname()/getpeername() can see it. However, any ROSE neighbour can
-trigger the WARN remotely (over the air or via AXUDP) with a crafted
-CALL REQUEST, which causes a reboot on systems with panic_on_warn set.
+A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
+the control messages of the failed attempt, and hide those that came
+with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
+gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
+descriptors that an SCM_RIGHTS message installed.
 
-Add the same bounds check that rose_parse_national() already uses for
-its own 0xC0 case: if (len < 2 + l) return -1.
+io_recvmsg() passes the msghdr that was set up at prep to each attempt,
+so a failed ->recvmsg() has to leave msg_control and msg_controllen as
+they were. recvmsg(2) doesn't depend on that, since it copies the user's
+msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
+whatever its result is, with a zeroed scm_cookie if the queue was empty,
+and put_cmsg() advances the control buffer. ____sys_recvmsg() then
+counts the reported length from where its call started, but the caller
+reads from the head of its buffer:
 
-Found by manual code inspection during a security audit of bounds
-checking patterns in facility parsing. Confirmed with a userspace ASan
-reproduction of the same code path.
+    msg_control = C, msg_controllen = 64
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Reviewed-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
+    first attempt, the queue is empty
+      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
+      msg_control = C + 32, msg_controllen = 32
+      return -EAGAIN
 
-Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
-Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
-(cherry picked from commit 781bf5939b1a3203916f43e8240af20f0fd56c15)
+    second attempt
+      cmsg_ptr = C + 32
+      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
+      msg_control = C + 64, msg_controllen = 0
+      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
+
+The fix used here is to save the control buffer before each attempt, and
+to restore it if the attempt fails with -EAGAIN and will be retried.
+
+The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
+attempts had used up went on after a short receive until the data buffer
+was full. It now completes short, as every recvmsg with a control buffer
+does since commit 78d0d2063bab ("io_uring/net: disable partial retries
+for recvmsg with cmsg").
+
+Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/rose/rose_subr.c | 2 ++
- 1 file changed, 2 insertions(+)
+ io_uring/net.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
-index 3f5effe7977f0..cd9201eeaee0e 100644
---- a/net/rose/rose_subr.c
-+++ b/net/rose/rose_subr.c
-@@ -369,6 +369,8 @@ static int rose_parse_ccitt(unsigned char *p, struct rose_facilities_struct *fac
- 			/* Prevent overflows*/
- 			if (l < 10 || l > 20)
- 				return -1;
-+			if (len < 2 + l)
-+				return -1;
+diff --git a/io_uring/net.c b/io_uring/net.c
+index 01a3ad67474b4..6564d24e49c27 100644
+--- a/io_uring/net.c
++++ b/io_uring/net.c
+@@ -1037,6 +1037,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 	int ret, min_ret = 0;
+ 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
+ 	bool mshot_finished = true;
++	void __user *control;
++	size_t controllen;
+ 	int consumed = 0;
+ 	size_t len;
  
- 			if (*p == FAC_CCITT_DEST_NSAP) {
- 				memcpy(&facilities->source_addr, p + 7, ROSE_ADDR_LEN);
+@@ -1074,6 +1076,8 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 
+ 	kmsg->msg.msg_get_inq = 1;
+ 	kmsg->msg.msg_inq = -1;
++	control = kmsg->msg.msg_control_user;
++	controllen = kmsg->msg.msg_controllen;
+ 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
+ 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
+ 					   &mshot_finished);
+@@ -1098,6 +1102,12 @@ int io_recvmsg(struct io_kiocb *req, unsigned int issue_flags)
+ 
+ 	if (ret < min_ret) {
+ 		if (ret == -EAGAIN && force_nonblock) {
++			/*
++			 * Don't depend on the control buffer being untouched, a
++			 * protocol may post a cmsg before it finds no data.
++			 */
++			kmsg->msg.msg_control_user = control;
++			kmsg->msg.msg_controllen = controllen;
+ 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
+ 			if (issue_flags & IO_URING_F_MULTISHOT)
+ 				return IOU_ISSUE_SKIP_COMPLETE;
 -- 
 2.53.0
 
