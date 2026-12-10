@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916290;
-	b=qkXo9mhP6rMJFhFYWT0HsRfVF2N3BbGPbf64EcnKBuHdfaoNiW7ltdfiKYzZzQKsI4Tb
-	 dDIpjIuytNeId1+ApyuS4Xy4QoAqJo7Ee7ft0NMSnJMLGTx8T04ErtTYeqeDu/haT6Ww2
-	 1rnLVn43Kw3e0m6fEUdQWecQoKeBVkMJyTqo2J66f9aqcLb3qy6INFHCsCTj56QsvZS41
-	 OL8H3scEwn1P3r10FJN4NFn7K27zGw+JIJ9oXS2GH9aZY+IFf9zEYWeAFyhMuXG3vWd2b
-	 8HrIlKc9nQzHdyxj3tVg3owuQ4bo0UoLMGq7wYTL/AE2W+0jzEJgSwQ0rmSkLmYyQNg==
+	t=1796916293;
+	b=luMu57ifFjapEu6F/K/dWX+HAIPtlZj3MThVD2fjPJl4cv+7zgILiU+DXfP2VXVGqf4e
+	 74+g+rbbSYL2t1T13lqCYXR2tdYfJJbJ+tbeNLs5NsRDvJNWwfY6ApCST0fH+WBUyRBSP
+	 UY6K5ItbTIOcIrP4yO/047alw37rIOpusZayQWvQVdwUrcvI9BBMJpwRTZtSHlEkChm+D
+	 VILDwWjiRSw1snrZ7ey/iEMl7mR34tQd0ipgmGFntYFncVepLUuk6lF7ugSEXpunptADJ
+	 dTCijK1W8AUJmGhwnJrfB+uTLXoPoxMvtRSwGpM+4oXzfjH9fLq21R4F0gDs23q4r/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916293;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HDZH8EsF3bLgcukfye7Ckh7wG3citdE3T6rpzBSdip4=;
-	b=xyRtSxUEq+A43M1VEal1Gkj1RgAP4e0LEPzawQ0tsSHzjL2vot4he27yYm0LxJgzTrJi
-	 XZvFAdMT/VwkEbYCExEk7LBjvlgyaGtPdNvlcu+APsERsC/l8DcJ8ib/Rt55eOIITAjPM
-	 4FVP9ndZdZ3kcQXYKYwX3SufBg1uv3apK/RvqrVZiOYk5trtECUkLfx2uJR7RnptmQAsX
-	 dkAeIMrLSNFQRNj4Axq1KbU1KN3bavjjoupJayhZr2KYOhh8wkrn5cLZFYR9qJD4ikYHI
-	 umO0azvQsP35Vumxf9V9ecMAW1twqBsGtVpGuOKhDn9Y4RgZSZIxBdGmhcOSI21qSaw==
+	bh=aPnfx+Q0bBCCMbX0R8HLAZnDyjb44RGbvNtVmageJaE=;
+	b=5daQf/K+AjwMdPMZ3wQ38H8VKamp7Apb0iQyUnWxyavr7DJNCoA5PZG32Tz9CH3bZGQy
+	 csWe24ggjI80q/VekTjglTVdwdgLi6e36sZcdPHgmmsoM2tDTZywSAO6FG1iwNjH9Scny
+	 wo/n7aCAKa1f04Bj7f7JhisMo2lTO6BRrxshQXzAOds0oMhr6epCZZuZ8zop2VhKJkXq0
+	 pwD4m9ge7tq5z6NRFCMVedovF63RxPi4yoTN9Y327mKXR1HpOUxjtRn6uPIMObLV5mbJt
+	 wALQWIlGydw76rdDEozarcgHfFUr+YE8T6+k5Rl4SeKaPD5Oro08LJuY73tEheeSf1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i77DVP+v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AWXcBUsc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DB2606A31A;
-	Thu, 10 Dec 2026 15:24:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D590606A31A;
+	Thu, 10 Dec 2026 15:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i77DVP+v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682541F00A12;
-	Thu, 10 Dec 2026 15:24:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AWXcBUsc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FCF61F0092B;
+	Thu, 10 Dec 2026 15:24:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916289;
-	bh=HDZH8EsF3bLgcukfye7Ckh7wG3citdE3T6rpzBSdip4=;
+	s=korg; t=1796916292;
+	bh=aPnfx+Q0bBCCMbX0R8HLAZnDyjb44RGbvNtVmageJaE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i77DVP+vcq86l7cKrgx4KR7YBS/UzfLjRwtkgYy3HiZJclrNgwuMVVv3ByWq90bqX
-	 Jb0EgxiPyk1sEYH9TPs0hSRI1V2R1G86/iVQp/csGSgZN01D5XtsS8dAifcA0HCPOM
-	 RNBVI+AlB75iJsU78SmVf+ewGmk74u5GWByp/r6Y=
+	b=AWXcBUsc5lG35oVOAwDZ44H/UlQgniyRG0vpi061OTx6j1dzcbQI7l02B1w9QHBdD
+	 jZY/HJmm/DKPYouSCOg1muL/8iTHJ/avpZ19EVBdE+dX9MjdTzguWj5SpXCqi3tFLL
+	 411o+6OaISvNPCpU2XpFhT7CQlniTpvkNyrznico=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Taesoo Kim <tsgatesv@gmail.com>,
-	Cen Zhang <cenzhang@linux.microsoft.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Beata Michalska <beata.michalska@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 326/502] net: gro: invalidate frag0 after a pull
-Date: Thu, 10 Dec 2026 14:37:54 +0100
-Message-ID: <20261210134031.825981393@linuxfoundation.org>
+Subject: [PATCH 6.6 327/502] arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
+Date: Thu, 10 Dec 2026 14:37:55 +0100
+Message-ID: <20261210134031.850487184@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,189 +68,142 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Beata Michalska <beata.michalska@arm.com>
 
-[ Upstream commit 98d949a15ff9d3fffaa6983223178374aab92db6 ]
+[ Upstream commit 139a9b7d5a07a570d5f636db02105025ece99e16 ]
 
-Since commit bd56a29c7a4e ("net: gro: change skb_gro_network_header()"),
-skb_gro_header_slow() no longer invalidates NAPI_GRO_CB(skb)->frag0
-after pskb_may_pull(). skb_gro_may_pull() keeps comparing against the
-frag0_len value set in skb_gro_reset_offset(), assuming that after a
-slow pull, all later accesses are beyond frag0_len.
+The erratum causing significant inaccuracies in the AMU CNT_CYCLES
+counter due to WFI/WFE has been identified in additional
+microarchitectures.
+Extend the existing workaround to cover these implementations,
+which are affected by the following errata:
 
-This is not true:
+ - ARM Cortex-A725 erratum 3821522 (SDEN-2832921)
+ - ARM Cortex-A720 erratum 4689339 (SDEN-2439421)
+ - ARM Cortex-A720AE erratum 4689340 (SDEN-3090091)
+ - ARM Neoverse N3 erratum 4689341 (SDEN-3050973)
+ - ARM C1-Pro erratum 4689344 (SDEN-3273080)
 
-- udp4_gro_receive() and udp6_gro_receive() read the network header
-  with skb_gro_network_header() after udp_gro_udphdr() pulled the
-  UDP header.
-
-- vxlan_gro_receive() calls skb_gro_remcsum_cleanup() at a lower
-  offset after the inner handlers pulled their headers.
-
-- skb_gro_remcsum_process() can pull beyond the inner Ethernet header
-  before eth_gro_receive() reads it.
-
-- napi_frags_skb() calls __skb_pull(skb, ETH_HLEN) after a slow pull,
-  so frag0 still points to the Ethernet header.
-
-If the pull consumed the first page fragment, __skb_pull_tail() released
-it. If the head had to grow, pskb_expand_head() freed the old one.
-These reads, and the 2-byte write in skb_gro_remcsum_cleanup(), then
-access memory the skb no longer holds a reference on.
-
-esp4_gro_receive(), esp6_gro_receive(), skb_gro_receive_list() and
-udp_gro_receive_segment() also pull directly and never invalidated
-frag0.
-
-Add skb_gro_frag0_invalidate(), which only clears frag0_len, and call
-it before each of these pulls. This is a single store in the slow path,
-and frag0 stays non NULL, so skb_gro_network_header() does not need
-a NULL test.
-
-frag0 must be invalidated even if the pull fails: __pskb_pull_tail()
-can return NULL after pskb_expand_head() freed the old head, for
-instance if a frag_list member has to be cloned or pulled.
-
-As frag0 is now invalidated before a pull that can fail,
-gro_try_pull_from_frag0() can see an skb whose linear part does not
-cover skb_gro_offset() while frag0 still points to the start of the
-packet, for instance after skb_gro_remcsum_cleanup() pulled a shorter
-length. Copying from frag0 would then corrupt the headers: only use
-frag0 while frag0_len is not zero, and use pskb_may_pull() otherwise.
-If this pull fails, for instance after a failed pskb_pull() in
-esp4_gro_receive(), do not hold the packet: later GRO lookups and
-gro_complete() handlers expect its headers in the linear part.
-
-This was found by Taesoo Kim and Cen Zhang, using LLM assisted code
-analysis, and confirmed with reproducers.
-
-Fixes: bd56a29c7a4e ("net: gro: change skb_gro_network_header()")
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Cc: stable@vger.kernel.org
-Reported-by: Taesoo Kim <tsgatesv@gmail.com>
-Reported-by: Cen Zhang <cenzhang@linux.microsoft.com>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261104151042.1157782-3-edumazet@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Used the existing skb_gro_frag0_invalidate() helper at the UDP pull site because skb_gro_receive_list() has no pull of its own. ]
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Beata Michalska <beata.michalska@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+[ sashal: Adjusted the errata table context for absent Neoverse-V1 and C1-Ultra rows and added missing Cortex-A720AE and C1-Pro part numbers and MIDR model macros. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/gro.h       |  6 +++++-
- net/core/gro.c          | 19 +++++++++++++++----
- net/ipv4/esp4_offload.c |  1 +
- net/ipv4/udp_offload.c  |  1 +
- net/ipv6/esp6_offload.c |  1 +
- 5 files changed, 23 insertions(+), 5 deletions(-)
+ Documentation/arch/arm64/silicon-errata.rst |  8 ++++++++
+ arch/arm64/Kconfig                          | 12 +++++++++---
+ arch/arm64/include/asm/cputype.h            |  4 ++++
+ arch/arm64/kernel/cpu_errata.c              |  8 ++++++++
+ 4 files changed, 29 insertions(+), 3 deletions(-)
 
-diff --git a/include/net/gro.h b/include/net/gro.h
-index 886e267528d26..3c1fcd0b2d2ff 100644
---- a/include/net/gro.h
-+++ b/include/net/gro.h
-@@ -162,6 +162,10 @@ static inline int skb_gro_header_hard(struct sk_buff *skb, unsigned int hlen)
- 	return NAPI_GRO_CB(skb)->frag0_len < hlen;
- }
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index 3f38103c85d4c..e79b04a9f57fb 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -163,6 +163,10 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3821522        | ARM64_ERRATUM_3821522       |
+@@ -217,6 +221,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-N3     | #3456111        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Neoverse-N3     | #4689341        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V1     | #3324341        | ARM64_ERRATUM_3194386       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Neoverse-V1     | #4193790        | ARM64_ERRATUM_4118414       |
+@@ -237,6 +243,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | C1-Pro          | #4193714        | ARM64_ERRATUM_4193714       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | C1-Pro          | #4689344        | ARM64_ERRATUM_3821522       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | C1-Ultra        | #4193780        | ARM64_ERRATUM_4118414       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | MMU-500         | #841119,826419  | N/A                         |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 1b534385c7fbb..6cb8e01555326 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -1078,14 +1078,20 @@ config ARM64_ERRATUM_2645198
+ 	  If unsure, say Y.
  
-+/* A pull can release the page fragment frag0 points to, or reallocate
-+ * skb->head, even if it fails. Call this before the pull, to make sure later
-+ * skb_gro_header() and skb_gro_network_header() calls no longer use frag0.
-+ */
- static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
- {
- 	NAPI_GRO_CB(skb)->frag0 = NULL;
-@@ -171,10 +175,10 @@ static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
- static inline void *skb_gro_header_slow(struct sk_buff *skb, unsigned int hlen,
- 					unsigned int offset)
- {
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_may_pull(skb, hlen))
- 		return NULL;
- 
--	skb_gro_frag0_invalidate(skb);
- 	return skb->data + offset;
- }
- 
-diff --git a/net/core/gro.c b/net/core/gro.c
-index b5017d3387657..e3bb10468061c 100644
---- a/net/core/gro.c
-+++ b/net/core/gro.c
-@@ -456,12 +456,19 @@ static void gro_pull_from_frag0(struct sk_buff *skb, int grow)
- 	}
- }
- 
--static void gro_try_pull_from_frag0(struct sk_buff *skb)
-+static bool gro_try_pull_from_frag0(struct sk_buff *skb)
- {
- 	int grow = skb_gro_offset(skb) - skb_headlen(skb);
- 
--	if (grow > 0)
-+	if (grow <= 0)
-+		return true;
+ config ARM64_ERRATUM_3821522
+-	bool "Cortex-A725: 3821522: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
++	bool "Cortex-*/Neoverse-*/C1-*: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
+ 	depends on ARM64_AMU_EXTN
+ 	select ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT
+ 	default y
+ 	help
+-	  This option adds the workaround for ARM Cortex-A725 erratum 3821522.
++	  This option adds the workaround for the following errata:
 +
-+	/* frag0 can only be used if no pull happened. */
-+	if (likely(NAPI_GRO_CB(skb)->frag0_len)) {
- 		gro_pull_from_frag0(skb, grow);
-+		return true;
-+	}
-+	return pskb_may_pull(skb, skb_gro_offset(skb));
- }
++	  * ARM Cortex-A725 erratum 3821522
++	  * ARM Cortex-A720 erratum 4689339
++	  * ARM Cortex-A720AE erratum 4689340
++	  * ARM Neoverse N3 erratum 4689341
++	  * ARM C1-Pro erratum 4689344
  
- static void gro_flush_oldest(struct napi_struct *napi, struct list_head *head)
-@@ -563,13 +570,17 @@ static enum gro_result dev_gro_receive(struct napi_struct *napi, struct sk_buff
- 	if (NAPI_GRO_CB(skb)->flush)
- 		goto normal;
+-	  On affected A725 cores, the CNT_CYCLES event may incur a significant
++	  On affected cores, the CNT_CYCLES event may incur a significant
+ 	  increment error when entering and subsequently exiting WFx.
+ 	  As a result, the CNT_CYCLES may diverge from the system counter
+ 	  frequency at which it is expected to increment.
+diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
+index 62bcd8ff1e637..3479077a887c3 100644
+--- a/arch/arm64/include/asm/cputype.h
++++ b/arch/arm64/include/asm/cputype.h
+@@ -97,8 +97,10 @@
+ #define ARM_CPU_PART_NEOVERSE_V3	0xD84
+ #define ARM_CPU_PART_CORTEX_X925	0xD85
+ #define ARM_CPU_PART_CORTEX_A725	0xD87
++#define ARM_CPU_PART_CORTEX_A720AE	0xD89
+ #define ARM_CPU_PART_C1_ULTRA		0xD8C
+ #define ARM_CPU_PART_NEOVERSE_N3	0xD8E
++#define ARM_CPU_PART_C1_PRO		0xD8B
+ #define ARM_CPU_PART_C1_PREMIUM		0xD90
  
-+	/* Must be called before setting NAPI_GRO_CB(skb)->{age|last}.
-+	 * A held packet must have its headers in the linear part.
-+	 */
-+	if (unlikely(!gro_try_pull_from_frag0(skb)))
-+		goto normal;
-+
- 	if (unlikely(gro_list->count >= MAX_GRO_SKBS))
- 		gro_flush_oldest(napi, &gro_list->list);
- 	else
- 		gro_list->count++;
- 
--	/* Must be called before setting NAPI_GRO_CB(skb)->{age|last} */
--	gro_try_pull_from_frag0(skb);
- 	NAPI_GRO_CB(skb)->age = jiffies;
- 	NAPI_GRO_CB(skb)->last = skb;
- 	if (!skb_is_gso(skb))
-diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
-index 0984f33036274..34319e94b49f6 100644
---- a/net/ipv4/esp4_offload.c
-+++ b/net/ipv4/esp4_offload.c
-@@ -36,6 +36,7 @@ static struct sk_buff *esp4_gro_receive(struct list_head *head,
- 	__be32 seq;
- 	__be32 spi;
- 
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_pull(skb, offset))
- 		return NULL;
- 
-diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-index 8d6c6201635ff..b2943723d137d 100644
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -597,6 +597,7 @@ static struct sk_buff *udp_gro_receive_segment(struct list_head *head,
- 			pp = p;
- 		} else {
- 			if (NAPI_GRO_CB(skb)->is_flist) {
-+				skb_gro_frag0_invalidate(skb);
- 				if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
- 					NAPI_GRO_CB(skb)->flush = 1;
- 					return NULL;
-diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
-index 84affcc7f4d76..00e7d118ad348 100644
---- a/net/ipv6/esp6_offload.c
-+++ b/net/ipv6/esp6_offload.c
-@@ -58,6 +58,7 @@ static struct sk_buff *esp6_gro_receive(struct list_head *head,
- 	__be32 spi;
- 	int nhoff;
- 
-+	skb_gro_frag0_invalidate(skb);
- 	if (!pskb_pull(skb, offset))
- 		return NULL;
- 
+ #define APM_CPU_PART_XGENE		0x000
+@@ -188,8 +190,10 @@
+ #define MIDR_NEOVERSE_V3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_V3)
+ #define MIDR_CORTEX_X925 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_X925)
+ #define MIDR_CORTEX_A725 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A725)
++#define MIDR_CORTEX_A720AE MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A720AE)
+ #define MIDR_C1_ULTRA MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_ULTRA)
+ #define MIDR_NEOVERSE_N3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_N3)
++#define MIDR_C1_PRO MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PRO)
+ #define MIDR_C1_PREMIUM MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PREMIUM)
+ #define MIDR_THUNDERX	MIDR_CPU_MODEL(ARM_CPU_IMP_CAVIUM, CAVIUM_CPU_PART_THUNDERX)
+ #define MIDR_THUNDERX_81XX MIDR_CPU_MODEL(ARM_CPU_IMP_CAVIUM, CAVIUM_CPU_PART_THUNDERX_81XX)
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 599812d8d8461..667c053981f52 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -282,8 +282,16 @@ static const struct midr_range workaround_amu_constcnt_list[] = {
+ 	MIDR_RANGE(MIDR_CORTEX_A510, 0, 0, 1, 1),
+ #endif
+ #ifdef CONFIG_ARM64_ERRATUM_3821522
++	/* Cortex-A720 r0p0 - r0p2 */
++	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 2),
++	/* Cortex-A720AE r0p0 - r0p1 */
++	MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
+ 	/* Cortex-A725 r0p0 - r0p2 */
+ 	MIDR_RANGE(MIDR_CORTEX_A725, 0, 0, 0, 2),
++	/* Neoverse N3 r0p0 - r0p1 */
++	MIDR_RANGE(MIDR_NEOVERSE_N3, 0, 0, 0, 1),
++	/* C1-Pro r0p0 - r1p3 */
++	MIDR_RANGE(MIDR_C1_PRO, 0, 0, 1, 3),
+ #endif
+ 	{}
+ };
 -- 
 2.53.0
 
