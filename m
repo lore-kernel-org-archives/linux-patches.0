@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915572;
-	b=PZd6cRbptBWtD6h6Nj0HmiqMC/hGLwwh0AcsLL9L3lEUWwZiq3jcUuEClN7FYtkVocdL
-	 BJrNm764ZJofpXzXCTtRidzx5eiqAKrC+fKHpZfjR8st1tq436OBM4GXRn12vL38s7VZG
-	 AaF6ZHVDGr8/koe6hYFN3Gb6XvhNQd+uZ5PnHk0+DvlnoKflmOVTBsQsIDAwBKn8phqRu
-	 XND+jgp6kfGrFWNlHWW6UJqpZ9hQc/DkxcshuqkHyjCGanE9rPhQ+vSo1jXnGGi/SjhKg
-	 t9MmYONQtsq2vOJ7K2yLAG1cPhcJhnWiyfAcmRpl0FeywF6ufRsXQSYVsFViRv3TqJw==
+	t=1796915578;
+	b=XxMstTL3Jh4dWka8FwqFJZpKa5LkCMANmYKXWWd7bJuaosodUbZurbVQnCX7fMVyOCxf
+	 nU9vKCFqmclcxjBX2269sR9uu3qTZH57GaKBUuMJlHCeAPCFxcOcp7rhRrkQ9VxU3fDj4
+	 PQ1Jecrg395NPRQYcytxsFIRFzcRzGEL+Wc2pEBWtnP5vHPTiexFPQL6YRAnues5nvlZi
+	 Gfoa8NPrTfjMKNQ4KUJpoA++TMI9SsDAxBbWKDW1XOjJi/gpSTzjafWDNitjsAvrMbFCc
+	 VaUJjUa2EF3oQWPeC651NkcYZPgLo9Yn8ZgvEc6kEGLmwpW0/XO2cVkx4kuqE47EfPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915578;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RGrZ01JyS+JnRFLtV0hmazgRZWDAewPiWl+cCJ7FuCE=;
-	b=qv319SiVncGtd+RDK1bzLn8NI/QX8V1iD7LygPnNspeEuQNiaxAfU7kyU8PC5s6e+avg
-	 U74AgguKuNtTopodoGKSy+8I2BwKMgRRCIuCvSw3H/c6DLr/XF5+k4odkuRGnQ0W2u3iz
-	 HZCbUw17ls1+O2sgZHHYIVaHYndA9TKUNnzpsEI2VaEn4NRLJMFdLafaxbazqGqlOGWfW
-	 pHLJtOy6dUxKEQEr0vYSJC5/Uayr5dxFfmSoUaEPYrVO7sexsv79HUY+ymqEzNW7EeJ+A
-	 JRXpdu6X3ekwgI7yahwYRr3PqWTQZx0vhEnaom9EMXBRcHC/JzyTz+AnCgORJ30LOEA==
+	bh=FosD0nFf3yZFTTY+XdikxfeVs6QTWJWF3BlLfZFH6Uo=;
+	b=H+pUlJCTbGyIjGLTvD0wvWMDtiir4PXQCcc2uw/DobZ6SvMjgZW4cBOBh9er9PQFSjuh
+	 70gnxlMRr+upsGvS+bZtVH5+uSHHj1y6Lh0+oNmf2UfclrBXQ4AWmRu+brsSy+s2sz6Qk
+	 9qTJ/kQTQ8KRE7Jn1WoP7gBfMa6BigqpNCnBhcMj+/U1JDRn2jorcFOU+fXLZvLQyUZ0h
+	 J9qw4VObbtyegIV+3Jzti+V/I44VxBtvhthkX8vrs/m9RUmb1PxOrimfxMWJlMOEVqpKH
+	 y0ZYnTkq6iqCrC6P1jYWsAlfK01n0hP6kAzOmc5YAIsC1ldISrq8w/zC3vADs4BoSkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S8nuxzDO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BTaY0O8c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6ECB606A325;
-	Thu, 10 Dec 2026 15:12:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDE5606A31D;
+	Thu, 10 Dec 2026 15:12:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S8nuxzDO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234511F00A04;
-	Thu, 10 Dec 2026 15:12:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BTaY0O8c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCF381F0092B;
+	Thu, 10 Dec 2026 15:12:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915572;
-	bh=RGrZ01JyS+JnRFLtV0hmazgRZWDAewPiWl+cCJ7FuCE=;
+	s=korg; t=1796915578;
+	bh=FosD0nFf3yZFTTY+XdikxfeVs6QTWJWF3BlLfZFH6Uo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S8nuxzDOzLi/wbU63XGBl/oh2EWnJK1gWRPVU9J1j2KpLtCrBifQw41xthX5SfGh/
-	 17Fp4ckOIFcQBNKrol4aZOuPomtLmi4B3M8m4KQD8qHaT8H/sGknIupGQDomFlKIOH
-	 MEap+b3Bb6lqDQ8gdiRqk4KBb2IvrE/5TVmuQQNM=
+	b=BTaY0O8cQxykARCCcnXPY7FHU83Zc4K7c3BktQ98TM6KQkML4BMY3kPkNF0/1Wfpb
+	 jmsUKPW8NIPc3tMdNILMxINtbTaMJZPX2BBdej9J//zRevUWArjtz+whOMIaFI3m4E
+	 Jdtas7oc1Gw4GlaOf/vTwwubUL+NSymqdV0OOhSE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Boris Burkov <boris@bur.io>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 081/502] io_uring/cancel: arm local work wakeups only for submitter
-Date: Thu, 10 Dec 2026 14:33:49 +0100
-Message-ID: <20261210134025.334307633@linuxfoundation.org>
+Subject: [PATCH 6.6 083/502] btrfs: fix barrier usage in btrfs_record_root_in_trans()
+Date: Thu, 10 Dec 2026 14:33:51 +0100
+Message-ID: <20261210134025.389216240@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,79 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-Commit 709d9af776febf3a0773727939742460a55e14e2 upstream.
+[ Upstream commit 1b934cad5c0e025e85f76aafec6edf55795b5252 ]
 
-io_uring_try_cancel_requests() arms cq_wait_nr on every DEFER_TASKRUN
-ring it visits, so that io_req_local_work_add() wakes the caller.  The
-wakeup goes to submitter_task, which need not be the caller.  A
-cancelling task can visit a ring whose local work belongs to another
-task, and ring release and io_ring_exit_work() call in as well.
+The barrier usage in btrfs_record_root_in_trans() is wrong, as the writer
+side, in record_root_in_trans(), sets BTRFS_ROOT_IN_TRANS_SETUP, does a
+write barrier and then sets the root's last transaction. This means the
+reader side must check the root's last transaction, issue a read barrier
+and then check for BTRFS_ROOT_IN_TRANS_SETUP. However, currently we issue
+a read barrier and then check the root's last transaction and the bit
+BTRFS_ROOT_IN_TRANS_SETUP, which can be problematic because the CPU is
+free to reorder the checks and the following can happen:
 
-A cancelling task can also visit a ring that is still disabled, where
-submitter_task is NULL.  A later ZCRX event then passes it to
-wake_up_state():
+1) Before reading the root's last_trans, it checks that
+   BTRFS_ROOT_IN_TRANS_SETUP is not set.
 
-  BUG: kernel NULL pointer dereference, address: 00000000000008e4
-  RIP: 0010:_raw_spin_lock_irqsave+0x1b/0x50
-  Call Trace:
-   try_to_wake_up+0x51/0x790
-   io_req_local_work_add+0xbb/0x1b0
-   zcrx_send_notif+0xf9/0x120
+2) A writer sets BTRFS_ROOT_IN_TRANS_SETUP, does smp_wmb() and updates
+   the root's last_trans.
 
-On an enabled ring, the same arm can replace the submitter's cq_wait_nr
-batch threshold and cause an early wakeup.  If the submitter is not
-waiting on the ring, a later local work add can still find the count
-armed and wake the submitter from an unrelated interruptible sleep.
+3) The reader then sees the root's last_trans matches the current
+   transaction and falsely concludes the root setup is completes and
+   returns without waiting for the writer task to complete the setup
+   (calling btrfs_init_reloc_root()).
 
-Arm cq_wait_nr only when the caller is allowed to run the ring's local
-work.  The submitter-only rearm before cancellation sleeps already uses
-the same ownership check.
+So fix the reading ordered as previously described: check the root's
+last_trans, issue read barrier and then check BTRFS_ROOT_IN_TRANS_SETUP
+(the reverse of what the writer side does).
 
-ZCRX could skip disabled rings, as msg_ring does, but that leaves the
-wrong arm on enabled rings.  Work that ZCRX queues on a disabled ring
-waits there until the ring is enabled, or until io_ring_exit_work()
-drains it.
-
-ZCRX events are the only local work a disabled ring can receive, so the
-NULL pointer dereference needs commit 0719e10d826a ("io_uring/zcrx:
-notify user when out of buffers").  Older kernels only see the early
-wakeups.
-
-Tested in a 2-vCPU x86-64 KVM guest with a reproducer that execs with
-an io_uring request pending while ZCRX copy events target a disabled
-DEFER_TASKRUN ring.  v7.4-rc5 hit the NULL pointer dereference above.
-With this patch, 1000 runs completed.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: 360cd42c4e95 ("io_uring: optimise io_req_local_work_add")
-Cc: stable@vger.kernel.org
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261204184949.185716-1-parri.andrea@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[axboe: 6.6 has io_uring_try_cancel_requests() in io_uring.c]
+Assisted-by: LLM
+Reviewed-by: Boris Burkov <boris@bur.io>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Replaced btrfs_get_root_last_trans(root) with a direct root->last_trans read, since this tree lacks that helper, and adjusted the context line's force argument from false to 0. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/io_uring.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/btrfs/transaction.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 0f5b7ce5f6183..d5bca05c6b21b 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -3501,7 +3501,8 @@ static __cold bool io_uring_try_cancel_requests(struct io_ring_ctx *ctx,
- 	bool ret = false;
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index 769dfed15f00e..fef93a5188496 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -511,10 +511,11 @@ int btrfs_record_root_in_trans(struct btrfs_trans_handle *trans,
+ 	 * see record_root_in_trans for comments about IN_TRANS_SETUP usage
+ 	 * and barriers
+ 	 */
+-	smp_rmb();
+-	if (root->last_trans == trans->transid &&
+-	    !test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
+-		return 0;
++	if (root->last_trans == trans->transid) {
++		smp_rmb();
++		if (!test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
++			return 0;
++	}
  
- 	/* set it so io_req_local_work_add() would wake us up */
--	if (ctx->flags & IORING_SETUP_DEFER_TASKRUN) {
-+	if ((ctx->flags & IORING_SETUP_DEFER_TASKRUN) &&
-+	    io_allowed_defer_tw_run(ctx)) {
- 		atomic_set(&ctx->cq_wait_nr, 1);
- 		smp_mb();
- 	}
+ 	mutex_lock(&fs_info->reloc_mutex);
+ 	ret = record_root_in_trans(trans, root, 0);
 -- 
 2.53.0
 
