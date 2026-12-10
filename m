@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916151;
-	b=pDwlCSK9fqNDTd7WRT7BTcZNHHlmxN6NrGuCFVf+MEvDUG+weLZnD3f6V/1f6Xx57Mv6
-	 3hiniCl68g5wjv0FonbRTgfeLYwBFR92olCoSC3n5JHEzZ/Z3Kvj9QCOU+2yCPr5Ay71e
-	 PNI4k9iQZq1qmwUUUL/sm/omc7yUJtTpCsMHzuIUPcfuOoNp8/SixnWTvXv5v5vlNZC5d
-	 KmXSSTDPUm/7ILfbydNklNPyEnXYPJDa8f9FEw2HkbjJjyAEDiyOJujAx/KqQQXSRfrw4
-	 SgjuZtHo//TbCXi/bh8/sH7JJMiCSTU+mG2+RWzw14eJK8EjuB5NSuHNxL269pSxdnA==
+	t=1796916154;
+	b=GSzam2/dQ8tqVb+nDN/q34E4yqlxAAQsCoazDtmWk7Rj3Zkzbg7pOfkdmtO0SmOB+hTZ
+	 alTkH62A2Lf+cOLinXEHtxZs3BIMb9rvLMbFAG8lyN9APFQ1FtVUmXv+FITDGPQmWH3QA
+	 2V4dNBoNX5GhiCbujzQ+hlqtX7AsaXuxpKq5n4cpEBYi57h/5nMw0JpAGmZ3mi2QH4Xsz
+	 +6pXZLuYEDyn2IAOeWji8TA4h/PQQvijvAfDCfD7pdWNwY6VzGr3zLRnfGcTndc5FCbAw
+	 LYZZ+ze+6TbvXZkfxArbSEfNGQmTNQP1dw3WDk0wIs7pV6ejve2jOfRy4NpitGftD+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916154;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wfqiuE7KmBy/Lekv1A0IlLX/+YBur4/+5rsi9OI4nyw=;
-	b=r+K7AOffEdsKAQEnHTiyACIkyh6Ih4zWd73zo9jsxBJ8vLxdkWdfbymfh3mwa5WLP6WV
-	 cDjfVdL4Eq9pZ1ChXTogBXu3n6M2KDJoRoJwfDjCVrRdFeiQ09qwV8KzUTcCE9b34hNdq
-	 xg65rf2MFhoq0IgBj8yUaSZRD9OIku4kYgfUYD3XILIhwxerDaqCoThjhl1s7ilH15YZV
-	 pzQmLotQStHNAYel3/pg9I2nAmlCIp0vD/XcjiAQ2+OAM0cfVe5/GTN4mfEW3TbzhjMnq
-	 OxJLm6Ik6tmYirwNSU5d1dyx6diI880OgI52rsK2SeSMjSTj2q2prPbdHxXg3X+FdVQ==
+	bh=iKRL4f6UsCrQU2HGDTnO2mIlhdJX9RrXsfDgO+ZRr3A=;
+	b=oId1FeM+CJF7wsEULmUOnWoZ6yh1b8pAZshmwLHz/RMyqr7tFePQyWBehhC7EtOJGqqv
+	 vRfCEKSX9DBVTiZXvvy7P49LElbLTeL+il3f06z6ZYOcRcRHQIS4HQK07Sz7tQRqtjVeh
+	 miglamWY86deSwRk6DtHThLNbFdPrev2iUrvq0vxUMMySt9QotKqvT9eIMVV/mZ4PheHD
+	 h+nrIP8oFYEG7FiYWosrFsfm+BdFoSKyiKPt4aupChH3TJ0j7nyzHDv28onzcUuGUst5M
+	 W91qz1UZKlVE4CAi9pxZ5YBi95O3R6d9oZBalETXpAROlv78xYuyQDj+aEf70qGnkwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXomzGlS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NKJpnjGC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC31606A325;
-	Thu, 10 Dec 2026 15:22:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9CCA606A32D;
+	Thu, 10 Dec 2026 15:22:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kXomzGlS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4F91F0092B;
-	Thu, 10 Dec 2026 15:22:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NKJpnjGC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9E7D1F00A04;
+	Thu, 10 Dec 2026 15:22:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916151;
-	bh=wfqiuE7KmBy/Lekv1A0IlLX/+YBur4/+5rsi9OI4nyw=;
+	s=korg; t=1796916154;
+	bh=iKRL4f6UsCrQU2HGDTnO2mIlhdJX9RrXsfDgO+ZRr3A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kXomzGlSt2xlovY54+O078OA163ANcchTiz3JWaJmf8q42UTFpmUqLJuv/opJZGyl
-	 dp2pcP/XsrgBkmS2KKicif4l+Db/Gsk5h21wymm99Gv8JCigJ6KUSoxaCuDkINN63x
-	 MNwcUTwydOxxocIHlh7/mGTjuMyIjS7AQ68gojyo=
+	b=NKJpnjGCWj4m1WYbpigiFBvF1leigme5amaoqOqhT9Y5o1iK4dBSC/JAhwlcLPQj5
+	 h/l67aXrIW0dW9eWrUFX3tzBpQp+pX6eJ75c7/poYTgmtpnW4psdd7pTg3uQn7zIk8
+	 UbFaYSGEz63ocGMMbowH+a4JdMCmTSSgjprbR21A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Zhang <jdz@google.com>,
+	Anvik Loitongbam <permissiontogallop@gmail.com>,
+	Yingjie Wang <x-professor@outlook.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Neal Cardwell <ncardwell@google.com>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 279/502] ipv6: Flush rt->from in rt6_uncached_list_flush_dev().
-Date: Thu, 10 Dec 2026 14:37:07 +0100
-Message-ID: <20261210134030.580271126@linuxfoundation.org>
+Subject: [PATCH 6.6 280/502] tcp: ipv6: do not read ireq->pktopts from tcp_v6_send_synack()
+Date: Thu, 10 Dec 2026 14:37:08 +0100
+Message-ID: <20261210134030.605979198@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,94 +73,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit a0fe1a3f390a75152c7395fdf63fc39da77d7838 ]
+[ Upstream commit 8e069fd3fd396b89af417e50b359bc9892dd41cd ]
 
-When a device is unregistered, rt6_uncached_list_flush_dev()
-iterates over uncached routes and switches the dying dev
-with blackhole_netdev.
+When IPV6_FL_F_REFLECT is set on a listener, or the
+net.ipv6.flowlabel_reflect sysctl has FLOWLABEL_REFLECT_ESTABLISHED,
+tcp_v6_send_synack() reflects the flowlabel of the SYN packet,
+reading it from the skb stored in ireq->pktopts.
 
-However, rt->from could be cached via sk->sk_rx_dst and
-hold the device reference.
+Since commit 079096f103fa ("tcp/dccp: install syn_recv requests
+into ehash table"), request sockets are processed without holding
+the listener lock. A cpu can then process a retransmitted SYN for a
+request socket, and send a SYNACK from tcp_check_req(), while another
+cpu receives the ACK completing the 3WHS. tcp_v6_syn_recv_sock()
+consumes ireq->pktopts when it wins the hashdance, and the first cpu
+reads a freed skb:
 
-Then, unregister_netdevice() gets stuck with the splat
-below. [0]
+  BUG: KASAN: slab-use-after-free in tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
+  Read of size 8 at addr ffff88802b08b608 by task poc-ipv6-pktopt/5076
 
-Let's release rt->from in rt6_uncached_list_flush_dev().
+  Call Trace:
+   <IRQ>
+   tcp_v6_send_synack (include/linux/skbuff.h:3152 include/linux/ipv6.h:110 net/ipv6/tcp_ipv6.c:582)
+   tcp_rtx_synack (net/ipv4/tcp_output.c:4719)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:762)
+   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:534)
+   ip6_input (include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:545)
+   ipv6_rcv (include/net/dst.h:481 net/ipv6/ip6_input.c:119 include/linux/netfilter.h:325 include/linux/netfilter.h:319 net/ipv6/ip6_input.c:351)
 
-Note that ip6_rt_copy_init() could set rt->from even if
-in6_dev_get() returns NULL (e.g. mtu < IPV6_MIN_MTU is
-set concurrently).
+  Freed by task 5074 on cpu 0 at 15.412249s:
+   kmem_cache_free (include/linux/kasan.h:235 mm/slub.c:2780 mm/slub.c:6630 mm/slub.c:6757)
+   tcp_v6_syn_recv_sock (net/ipv6/tcp_ipv6.c:1528)
+   tcp_check_req (net/ipv4/tcp_minisocks.c:934)
+   tcp_v6_rcv (net/ipv6/tcp_ipv6.c:1826)
+   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
+   ip6_input_finish (net/ipv6/ip6_input.c:534)
 
-Also, rt->from->nh could be replaced with another device
-than rt_dev and rt_idev->dev, and in such a case,
-nexthop_flush_dev() sets fib6_destroying before
-rt6_uncached_list_flush_dev().
+Request socket migration has the same issue: reqsk_migrate_reset()
+transfers ireq->pktopts to the clone, which can be freed while
+another cpu holding a reference on the old request socket is still
+sending a SYNACK.
 
-[0]:
-unregister_netdevice: waiting for dummy2 to become free. Usage count = 2
-ref_tracker: netdev@000000006fb9da8c has 1/1 users at
-     netdev_get_by_index+0x14c/0x170
-     fib6_nh_init+0x1ae/0x1950
-     ip6_route_info_create_nh+0x15d/0x780
-     ip6_route_add+0x55/0x150
-     inet6_rtm_newroute+0x15d/0x1360
-     rtnetlink_rcv_msg+0x606/0x710
-     netlink_rcv_skb+0x14f/0x2f0
-     netlink_unicast+0x71b/0x940
-     netlink_sendmsg+0x595/0x840
-     __sock_sendmsg+0x119/0x150
-     ____sys_sendmsg+0x3e9/0x5c0
-     ___sys_sendmsg+0x157/0x1a0
-     __x64_sys_sendmsg+0x119/0x170
-     do_syscall_64+0x109/0x330
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+The SYNACK timer itself is not an issue, because
+inet_csk_reqsk_queue_drop() calls timer_delete_sync().
 
-Fixes: 93531c674315 ("net/ipv6: separate handling of FIB entries from dst based routes")
-Reported-by: Jason Zhang <jdz@google.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261101064418.2055158-3-kuniyu@google.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Save the flowlabel of the SYN in the request socket instead, so that
+tcp_v6_send_synack() no longer needs ireq->pktopts.
+
+As a side effect, the flowlabel is also reflected for SYN packets
+reusing a TIME_WAIT socket, as ireq->pktopts is not set in this case.
+
+Fixes: e994b2f0fb92 ("tcp: do not lock listener to process SYN packets")
+Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Fixes: c905dee62232 ("tcp: Migrate TCP_NEW_SYN_RECV requests at retransmitting SYN+ACKs.")
+Reported-by: Anvik Loitongbam <permissiontogallop@gmail.com>
+Reported-by: Yingjie Wang <x-professor@outlook.com>
+Closes: https://lore.kernel.org/netdev/82c31e4d5043f3dbd11b44177cfba779d335aae3.1793599929.git.x-professor@outlook.com/
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261102075441.3771550-1-edumazet@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Reused the existing handled flag where upstream sets release_fib on a device match. ]
+[ sashal: Adapted the SYN-ACK flow label reflection check to use the existing np->repflow flag. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ include/linux/tcp.h | 3 +++
+ net/ipv6/tcp_ipv6.c | 5 +++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index abda860cb6a21..b3c8cfefb6fd3 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -173,7 +173,14 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
- 		list_for_each_entry_safe(rt, safe, &ul->head, dst.rt_uncached) {
- 			struct inet6_dev *rt_idev = rt->rt6i_idev;
- 			struct net_device *rt_dev = rt->dst.dev;
-+			struct fib6_info *from;
- 			bool handled = false;
-+			bool release_fib;
-+
-+			rcu_read_lock();
-+			from = rcu_dereference(rt->from);
-+			release_fib = from && from->fib6_destroying;
-+			rcu_read_unlock();
+diff --git a/include/linux/tcp.h b/include/linux/tcp.h
+index 6900a55193779..5a470db0fc4f1 100644
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -165,6 +165,9 @@ struct tcp_request_sock {
+ 						  * after data-in-SYN.
+ 						  */
+ 	u8				syn_tos;
++#if IS_ENABLED(CONFIG_IPV6)
++	__be32				syn_flowlabel;
++#endif
+ };
  
- 			if (rt_idev && rt_idev->dev == dev) {
- 				rt->rt6i_idev = in6_dev_get(blackhole_netdev);
-@@ -188,6 +195,12 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
- 						   GFP_ATOMIC);
- 				handled = true;
- 			}
-+
-+			if (handled || release_fib) {
-+				from = unrcu_pointer(xchg(&rt->from, NULL));
-+				fib6_info_release(from);
-+			}
-+
- 			if (handled)
- 				list_move(&rt->dst.rt_uncached,
- 					  &ul->quarantine);
+ static inline struct tcp_request_sock *tcp_rsk(const struct request_sock *req)
+diff --git a/net/ipv6/tcp_ipv6.c b/net/ipv6/tcp_ipv6.c
+index 1b42fc0e1ac80..9ac27c269a498 100644
+--- a/net/ipv6/tcp_ipv6.c
++++ b/net/ipv6/tcp_ipv6.c
+@@ -541,8 +541,8 @@ static int tcp_v6_send_synack(const struct sock *sk, struct dst_entry *dst,
+ 				    &ireq->ir_v6_rmt_addr);
+ 
+ 		fl6->daddr = ireq->ir_v6_rmt_addr;
+-		if (np->repflow && ireq->pktopts)
+-			fl6->flowlabel = ip6_flowlabel(ipv6_hdr(ireq->pktopts));
++		if (np->repflow)
++			fl6->flowlabel = tcp_rsk(req)->syn_flowlabel;
+ 
+ 		tclass = READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_reflect_tos) ?
+ 				(tcp_rsk(req)->syn_tos & ~INET_ECN_MASK) |
+@@ -774,6 +774,7 @@ static void tcp_v6_init_req(struct request_sock *req,
+ 
+ 	ireq->ir_v6_rmt_addr = ipv6_hdr(skb)->saddr;
+ 	ireq->ir_v6_loc_addr = ipv6_hdr(skb)->daddr;
++	tcp_rsk(req)->syn_flowlabel = ip6_flowlabel(ipv6_hdr(skb));
+ 
+ 	/* So that link locals have meaning */
+ 	if ((!sk_listener->sk_bound_dev_if || l3_slave) &&
 -- 
 2.53.0
 
