@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914450;
-	b=lRDUC7wZqOkX0tltIowyHgHiWzZwJSF3IZ1sisghjHsBbPRHEGYiquE+T4GJ8ObBoZ4A
-	 +P76+9k0FyM77Z+G+GUpvjLY5XRb+iE1QivHL++SHGM5OHpKvoQ6HznwK7yu830jfs7tn
-	 C+wWwBbS1mi/89V9BzqxkuMHiQ5neTPjSH6NRDSxm3IvIB95xBmtHiHymvWYTyvPbZ5pc
-	 HosAEJQc3d+0h28zrJaN2BjOmxzW+jxYJ4Ksd5/LUuokfXO1327OGy4+q1M+2FwtNW3Ax
-	 9/SRJDTDftF9E0sgwNk3QH1LYHWcAJOm3EgE42SE7OsjACmmEDVxNRyvfkCLkVcgzpg==
+	t=1796914452;
+	b=oNrS6RdJexfBXBJXUTRZ2dw/ML3oz9PZYbf4ULdw5pdrx5Xx8Pb3b3cL88aaODOLXyT/
+	 OVXeoDEaDTyv/NMHovNcV9X0aHQEzmaqsGEuvjEhgz9Y0sXGxrKXBQuh6ZMYwmoPa9Uef
+	 lP2hGZszIj+RKy7n8griTOa6EAhkwkZCMNWpg4X3MULYlLBwkYS34xxuQuBH6HGJHB5Ds
+	 Rri9CUORx/7pzgtXHIj40O9EJKzZxJ0/ZP2QKmqk2zA2/mM/q1929XLWK2Ag2fiJnuSRU
+	 VCXZytYPPLpiXtTZ7XXrx3E2qqey/wKMIMYCCm1/Mz4BcX+BJuUobWiMRUg8Q6P8V5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914450;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bArIj2PrekiuOL6mBZMAfLYKErLpnn3ckGnTBcl5VFM=;
-	b=pJYyxLrglFb3y2zouf6Cer07BmNkNiDrP02geirujC8YpEbENfIkCrGSx5P3w9/nQz/n
-	 2G/7U/HiWKqEcKncAaesPMDlWuft+bjQq+Tp/Ktn6oPpth1SUvHB3dAFcJdDcm2I2rHWP
-	 OyUkck/yE8ilr6ji3mxlWNw7etWHI90W2lvhB1mW2Ic44nh/Tw3DQQnwk4BODC+raSFTC
-	 FeIyS0lYR7/0a9Fyj03wmG1NGJAMmuI3nrWujDbKE/M9w5viSazt9CQ5CzW7xrxQl+QDv
-	 cXrLHPHR3z8STtWvz8YSvINbn8pVsN/FLk6KIC0vr6D/0YdCgKYYumfKL3Jpx7ZFEKg==
+	bh=c3/IJtltG8R27gpugdGPFfk1k8Xvnlry/QAJdga7eMk=;
+	b=hDiGxlor5rAwCV65vhEtXgaptYZMDw4+QY+uHqGpXmnslsJLwmBeyFpB6kZZIOmj/JiH
+	 BBAdouX8lCKZgFGnF98etiYthiUmINuTk89yUXa+39w/HrbJBk0PA0m+soLN0ZXKUJMix
+	 PUy0z1QU0N7e2GKOaBfRgPHPsopuBkMB4W82SUoedQYaxBnrUcVgzgtdW2sWOb/ZHzjNz
+	 sTX3oNL8Pdx/73IAFiWD0PG/aDkQ6TbssuB4ZHzoqIV8Dk5jY8yRs2WdkbsCp/5kwoYrK
+	 Mom9+j5OJDW5ixKRda+QfbIkWTbsCSoNbIqPqjVH/lrpcGZ8GRPXzHJ71c+FkE76iqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="RI/pUKJ8";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvXKGqHd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E3A606A325;
-	Thu, 10 Dec 2026 14:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E53A606A31A;
+	Thu, 10 Dec 2026 14:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RI/pUKJ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 169E51F0092B;
-	Thu, 10 Dec 2026 14:54:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvXKGqHd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00311F0092B;
+	Thu, 10 Dec 2026 14:54:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914449;
-	bh=bArIj2PrekiuOL6mBZMAfLYKErLpnn3ckGnTBcl5VFM=;
+	s=korg; t=1796914452;
+	bh=c3/IJtltG8R27gpugdGPFfk1k8Xvnlry/QAJdga7eMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RI/pUKJ8CuRQ5Op5TWlsMRm9XyuNA9F0kEsKKySu9OCn5eIBhJf7DXuuQG2Q/fl1x
-	 +etOXxCJD/3xTO2wBCKiWXrtS2H4YgqSPPX6vqxkupH6QosBL+tSQAwTvby4OkP33K
-	 RyZziYQFI71ZhQCPIo7Ja3vhomewtaedPvyjTM8c=
+	b=GvXKGqHd5Ij9FXSn5lYf4iKzhWdWcNHRuvwwfmek6su1fubLGQHN6qLeGVC4lcuVx
+	 wSeeVxBf/1TO9HBrVTjZYk+6QppeP0y54n7NLWnepDh9gsP3hG0aXh2eVn2v/Pemc5
+	 AkyubHe+cjIz2Atz7/iI7dC20Iap1Uf4lgqIWD0Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivan Vecera <ivecera@redhat.com>,
-	Petr Oros <poros@redhat.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 273/592] dpll: send the device delete notification on the last unregistration
-Date: Thu, 10 Dec 2026 14:35:44 +0100
-Message-ID: <20261210134039.397997589@linuxfoundation.org>
+Subject: [PATCH 6.12 274/592] ipv6: skip walkers of other tables when a route leaves the tree
+Date: Thu, 10 Dec 2026 14:35:45 +0100
+Message-ID: <20261210134039.420238293@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,52 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ivan Vecera <ivecera@redhat.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit adaec0098d5d81c36e8d85c0b7ccc9298e70741c ]
+[ Upstream commit 5e16fbd6c96b58d0684cf4f08c309cd114b66283 ]
 
-A DPLL device can be registered more than once. mlx5 does this when
-several functions of one NIC share a device. dpll_device_register()
-sends the create notification only on the first registration, but
-dpll_device_unregister() sends the delete notification on every
-unregistration. Removing one function then tells userspace that the
-device is gone while it is still registered and still listed by
-device-get.
+fib6_walkers_replace_leaf() runs under the tb6_lock of the route's
+table but checks every walker of the netns, including walkers of other
+tables, which run under their own table's lock. Such a walker can be
+anywhere in its walk: fib6_walk_continue() sets w->state to FWS_C
+before it sets w->leaf, and the walker of fib6_clean_tree() starts with
+an uninitialized w->leaf on the stack. A route delete in one table
+while a link change cleans another one compares that value:
 
-Send the delete notification only when the last registration goes
-away. Send it before that registration is removed, so the message can
-still be filled.
+  BUG: KMSAN: uninit-value in fib6_del (net/ipv6/ip6_fib.c:103)
+   fib6_del (net/ipv6/ip6_fib.c:103 ip6_fib.c:123 ip6_fib.c:2056)
+   __ip6_del_rt_siblings (net/ipv6/route.c:4086)
+   ip6_route_del (net/ipv6/route.c:4235)
+   inet6_rtm_delroute (net/ipv6/route.c:5686)
+   rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
+  Local variable c.i created at:
+   __fib6_clean_all (net/ipv6/ip6_fib.c:2315 net/ipv6/ip6_fib.c:2344)
+   fib6_clean_all (net/ipv6/ip6_fib.c:2355)
 
-Fixes: 9d71b54b65b1 ("dpll: netlink: Add DPLL framework base functions")
-Signed-off-by: Ivan Vecera <ivecera@redhat.com>
-Reviewed-by: Petr Oros <poros@redhat.com>
-Link: https://patch.msgid.link/20261125170234.294969-1-ivecera@redhat.com
+A walker of another table never rests on a route of this table, so
+skip it.
+
+Fixes: c71099acce93 ("[IPV6]: Multiple Routing Tables")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/179561512100.3216623.16734853197511150282@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/dpll/dpll_core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/ipv6/ip6_fib.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/dpll/dpll_core.c b/drivers/dpll/dpll_core.c
-index aaa576562ae42..32ada393af653 100644
---- a/drivers/dpll/dpll_core.c
-+++ b/drivers/dpll/dpll_core.c
-@@ -485,12 +485,14 @@ void dpll_device_unregister(struct dpll_device *dpll,
+diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
+index 257318e8c4a40..1e55c0a2b5904 100644
+--- a/net/ipv6/ip6_fib.c
++++ b/net/ipv6/ip6_fib.c
+@@ -100,6 +100,9 @@ static void fib6_walkers_replace_leaf(struct net *net, struct fib6_info *old,
  
- 	mutex_lock(&dpll_lock);
- 	ASSERT_DPLL_REGISTERED(dpll);
--	dpll_device_delete_ntf(dpll);
- 	reg = dpll_device_registration_find(dpll, ops, priv);
- 	if (WARN_ON(!reg)) {
- 		mutex_unlock(&dpll_lock);
- 		return;
- 	}
-+	/* The device goes away with its last registration */
-+	if (list_is_singular(&dpll->registration_list))
-+		dpll_device_delete_ntf(dpll);
- 	list_del(&reg->list);
- 	__dpll_device_put(dpll);
- 	kfree(reg);
+ 	read_lock(&net->ipv6.fib6_walker_lock);
+ 	FOR_WALKERS(net, w) {
++		/* Only walkers of this table are serialized by its tb6_lock */
++		if (w->root != &old->fib6_table->tb6_root)
++			continue;
+ 		if (w->state == FWS_C && w->leaf == old) {
+ 			pr_debug("walker %p adjusted by unlink of %p\n", w, old);
+ 			w->leaf = new;
 -- 
 2.53.0
 
