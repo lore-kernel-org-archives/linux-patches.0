@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917413;
-	b=ElRQ7C1+HQCKaMM+UTSR+lCQdYTRNv8wTYlgr9/kis4C3XtmL3d1H4L0AanPYzukLC10
-	 567hfosk2Yb7PglNHr9bJcYaw4Ypj0H1OvbhTlf0huu8nfzvqlesCBOsD2f200CeTZ1i4
-	 J1MLPY0TryNRZqzkxtRnjnSe4NtcB9JrYF+WyUiksBPSjEZRSgwAlvg7uTd2D1JZCP6aU
-	 INMu+nWm63MC4QybGgd59J9dwLzQq0SC/YDQszkrddShUb4GLcg0R/iywuPvYXqdMH6eg
-	 WC1Xkn6KThWRzWDR0sjgIsKe4VyEbTRkQacQEenUOjpgUuKogw0IyuYHOcYc8luM9lQ==
+	t=1796917416;
+	b=vFyysPjqTaiMWtX5iXi0xDjiuoex0j3GMqmBV/3NgC0c/Z1QpKQcQdKx1W4ZS+ztkEwp
+	 3dW5BGt2Ut8tYZ4tBt5ItxMtIOt0howsiqIM0vbSuxfrB3dQdE2TzeFlcfrG/1rNkPBrC
+	 mohfoMLYFfRjKoz2sZLjkWTsJDJY33NIZO6Y2UouZKP3XmbyDOt1vyRhYijaBiEiJje6Q
+	 PdHrG8MNWE59y1Au+2vKvnvTsatt7NQkg1d/RJmlS4c7PEst6DnBn92A/HuGp/Uk3ab9E
+	 K6pf6IQs5GCjIjzEjUlvnx9ZDPzsXx3X4uOS6aXAuhH2l4/Oo2H88k1JtlgoSupxtYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iVXBb3oM/EBQTIWl/661sUnC5JlB4NtlbrHUx/Cgkfo=;
-	b=18GEkdTvyVnc7ztbi0i46oezbJUMIegE4GlSJCExx4qfkhfHShpxtyojTah6PInLWKiv
-	 pxvTsZw2WPsL3SCU3/qYVACkycughw/MM1UjwmE8hFhc6s6YdpU7Ep7ifMA3yG5+Pt1iK
-	 pWmy8uVV0yACdyY/uDm/9ddHZnEBrUMGn/dlgF+aBWPvSe+oRLZ6cVDjrwp4UEOUrwGc+
-	 WcfILqLL9wX/akye20mMMs6RzT82o/AfhZa4kgj/k+Z7W1LZc8f/mwuRdlpmjQ7LaJ6ZW
-	 IBgh/adlxZwoPw6nyyYZoy+NDHeEqEadMwHtENvgNFFO1BmebmFIOrC1kNTXD6fJkRA==
+	bh=Ot1PNMHTEcgcoExi5tFsx4yBtn6fhBrBRrUNGD21wP4=;
+	b=oo0o5ECfGWZDsl1rZwsQ6bCot+fWzhxSvnJ/SI3HQXlPa8WW4MTaq4RuCSEBrZrVRw0I
+	 Jst1iQTcIOPLb1/nThkLBHuvaQbAAA8MBTy2guWZaw3TewIsXsHuj8TpTdLX5ls4i10e/
+	 ef4dXCiQaN0sDpYvVqXk30jCv6qeWjQCioT1Y9hVVtxrU8mK4jafhCfhQ1EUgEjSCn85/
+	 Q7jQFSRnwT7sTupDeWa0gnzl9U3OUJipxfD9jqbf+j7gOYWVbpnXXMQacTz8EywyL7N8e
+	 N7qX6N0QpeEbwRwggu7iWHFb4jth9sVrMac0W3vDmXgEuMo2f4rouUR0FYtYFKNQ3Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EipKAlrc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCmCidub;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FF5606A31A;
-	Thu, 10 Dec 2026 15:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC4F606A31D;
+	Thu, 10 Dec 2026 15:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EipKAlrc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2187A1F0092B;
-	Thu, 10 Dec 2026 15:43:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fCmCidub
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E14901F0092B;
+	Thu, 10 Dec 2026 15:43:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917413;
-	bh=iVXBb3oM/EBQTIWl/661sUnC5JlB4NtlbrHUx/Cgkfo=;
+	s=korg; t=1796917416;
+	bh=Ot1PNMHTEcgcoExi5tFsx4yBtn6fhBrBRrUNGD21wP4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EipKAlrch/A1bBsB8vwegFvAtdZ5FC7cL0te+SXTTjJf+VuhoBSvtgaFlprm2FqAA
-	 RYuQLSLPMvwvZFufdlnuq3J5JQlxqnDdMfrgvEHH26PVFOH+whvXEAcdlljBCj4hUs
-	 1ZMeAp+TO+mKrYYIAbi9Ydb+kyt6L6s98xDvOCzM=
+	b=fCmCidubCXay/UD2OITG9WzJrOxoZupZjLGU/VzUcwnSCcoLgKzy9AYdTbSV9uqm2
+	 b0D2RscFu2YPw4m/rrvOkS5jWqJVe5Lp1PDtgoyAcN4Y2MMGixdk5X144olraduuo7
+	 Gg5Lc3JNnFsKZ4uHL4zN1tkMoe2JQ7QFdyscuBAQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Cen Zhang <zzzccc427@gmail.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 220/443] Bluetooth: SMP: Protect link keys during LTK derivation
-Date: Thu, 10 Dec 2026 14:37:03 +0100
-Message-ID: <20261210134025.993047020@linuxfoundation.org>
+Subject: [PATCH 6.1 221/443] Bluetooth: SMP: Protect LTK encryption with RCU
+Date: Thu, 10 Dec 2026 14:37:04 +0100
+Message-ID: <20261210134026.020602373@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,222 +70,138 @@ Content-Transfer-Encoding: 8bit
 
 From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit ebc4f217c1fbe8364b5ef2ad8e3a8e9a1b2701a7 ]
+[ Upstream commit add463a65802bb117e4a17b8c00d747fa70399fc ]
 
-sc_generate_ltk() reads the type and value of the peer link key after
-hci_find_link_key() has returned. The finder ends its RCU read-side
-section before returning the borrowed entry, and the SMP receive path
-does not hold hdev->lock: l2cap_recv_acldata() releases it before the
-PDU is dispatched. The L2CAP connection and channel locks held by SMP
-do not serialize with management link-key removal.
+smp_ltk_encrypt() checks the security level of the LTK returned by
+hci_find_ltk() and then starts encryption with its EDIV, Rand, value
+and key size. The finder ends its RCU read-side section before
+returning the borrowed entry, and neither caller holds hdev->lock: the
+SMP Security Request handler runs from the receive path, and
+setsockopt(BT_SECURITY) reaches smp_conn_security() with only the
+socket and channel locks held.
 
-When BR/EDR Secure Connections pairing derives an LTK from the stored
-link key, MGMT_OP_LOAD_LINK_KEYS can free that key mid-derivation:
+MGMT_OP_LOAD_LONG_TERM_KEYS can therefore free the LTK in between:
 
-  HCI RX worker (SMP)              Management / RCU reclamation
-  sc_generate_ltk()
-    key = hci_find_link_key()
-                                   load_link_keys()
+  Socket security request          Management / RCU reclamation
+  smp_ltk_encrypt()
+    key = hci_find_ltk()
+                                   load_long_term_keys()
                                      hci_dev_lock(hdev)
-                                     hci_link_keys_clear(hdev)
+                                     hci_smp_ltks_clear(hdev)
                                        list_del_rcu(), kfree_rcu()
                                      hci_dev_unlock(hdev)
                                    grace period ends, key is freed
-    read key->type
-    smp_h6() or smp_h7() reads key->val
+    smp_ltk_sec_level(key)
+    hci_le_start_enc(hcon, key->ediv, key->rand, key->val, ...)
 
-Hold an RCU read-side section from the lookup until the type and value
-have been consumed. smp_h6() and smp_h7() only run the synchronous
-AES-CMAC library code, which neither sleeps nor allocates. Release the
-section before sc_add_ltk(), which allocates with GFP_KERNEL.
+Keep an RCU read-side section across the lookup and every use of the
+key. hci_le_start_enc() copies the key into the command and queues it
+with a GFP_ATOMIC allocation, so the whole sequence can stay inside the
+section.
 
-KASAN reported this on a test kernel whose scheduling hook paused the
-receive worker after the lookup; the hook frames appear in the trace.
+KFENCE reported this on a test kernel where the socket thread was
+paused after the lookup until the RCU callback had freed the key.
 
-KASAN report as below:
+KFENCE report as below:
 
     ==================================================================
-    BUG: KASAN: slab-use-after-free in smp_distribute_keys+0x2983/0x2b70
-    Read of size 1 at addr ffff88810618e9a6 by task kworker/u17:0/500
+    BUG: KFENCE: use-after-free read in smp_ltk_encrypt.isra.0+0xf3/0x370
 
-    CPU: 0 UID: 0 PID: 500 Comm: kworker/u17:0 Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #1 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    Workqueue: hci1 hci_rx_work
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? smp_distribute_keys+0x2983/0x2b70
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? smp_distribute_keys+0x2983/0x2b70
-     kasan_report+0xe0/0x110
-     ? smp_distribute_keys+0x2983/0x2b70
-     smp_distribute_keys+0x2983/0x2b70
-     ? __pfx_smp_distribute_keys+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_gate_maybe+0x47/0x60
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xe7/0x1c0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? pmbd_probe_hit_cookie+0xee/0x1c0
-     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __asan_memset+0x23/0x50
-     ? smp_recv_cb+0x12e2/0x8f30
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     smp_recv_cb+0x12e2/0x8f30
-     ? __pfx_smp_recv_cb+0x10/0x10
-     ? __pfx___might_resched+0x10/0x10
-     ? __pfx_sched_balance_find_src_group+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __mutex_lock+0x182c/0x2590
-     ? l2cap_recv_frame+0x9ef/0x8830
-     ? __pfx___mutex_lock+0x10/0x10
-     ? __lock_acquire+0x466/0x2260
-     ? __pfx_l2cap_chan_hold_unless_zero+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? l2cap_recv_frame+0x13cc/0x8830
-     ? __pfx_smp_recv_cb+0x10/0x10
-     l2cap_recv_frame+0x13cc/0x8830
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __mutex_lock+0x182c/0x2590
-     ? __pfx_l2cap_recv_frame+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? find_held_lock+0x2b/0x80
-     ? l2cap_recv_acldata+0x1eb/0x10e0
-     ? __pfx___mutex_lock+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __mutex_unlock_slowpath+0x147/0x920
-     ? __pfx_l2cap_conn_hold_unless_zero+0x10/0x10
-     ? __pfx_hci_conn_enter_active_mode+0x10/0x10
-     ? l2cap_recv_acldata+0x13d/0x10e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     l2cap_recv_acldata+0xe9f/0x10e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_rx_work+0x5a6/0xf00
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     process_one_work+0x908/0x19c0
-     ? __pfx_process_one_work+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     worker_thread+0x65c/0xe40
-     ? __pfx_worker_thread+0x10/0x10
-     kthread+0x34f/0x460
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork+0x659/0x940
-     ? __pfx_ret_from_fork+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __switch_to+0x74f/0xf80
-     ? __pfx_kthread+0x10/0x10
-     ret_from_fork_asm+0x1a/0x30
-     </TASK>
+    Use-after-free read at 0x00000000c45332eb (in kfence-#128):
+     smp_ltk_encrypt.isra.0+0xf3/0x370
+     smp_conn_security+0x489/0x9d0
+     l2cap_sock_setsockopt+0x1bbe/0x2300
+     do_sock_setsockopt+0x1fb/0x430
+     __sys_setsockopt+0x106/0x180
+     __x64_sys_setsockopt+0xc2/0x160
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
 
-    Allocated by task 500:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     hci_add_link_key+0x474/0x840
-     hci_link_key_notify_evt+0x492/0xce0
-     hci_event_packet+0x894/0xc70
-     hci_rx_work+0x367/0xf00
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
+    kfence-#128: 0x00000000d45af9b0-0x0000000053c1365e, size=72, cache=kmalloc-96
 
-    Freed by task 0:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     __rcu_free_sheaf_prepare+0x65/0x2a0
-     rcu_free_sheaf+0x1f/0xe0
+    allocated by task 533 on cpu 0 at 50.484258s (0.449177s ago):
+     hci_add_ltk+0x1f5/0x3a0
+     load_long_term_keys+0x6ea/0x930
+     hci_sock_sendmsg+0x128b/0x22e0
+     sock_write_iter+0x4c0/0x550
+     vfs_write+0x637/0x1010
+     ksys_write+0x1b7/0x200
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    freed by task 0 on cpu 0 at 50.846944s (0.093664s ago):
+     __rcu_free_sheaf_prepare+0x261/0x2a0
+     rcu_free_sheaf_nobarn+0x1d/0x50
      rcu_core+0x661/0x1d10
      handle_softirqs+0x201/0x930
      __irq_exit_rcu+0x110/0x1e0
      irq_exit_rcu+0xe/0x20
      sysvec_apic_timer_interrupt+0x6c/0x80
      asm_sysvec_apic_timer_interrupt+0x1a/0x20
+     pv_native_safe_halt+0xf/0x20
+     default_idle+0x9/0x10
+     default_idle_call+0x6c/0xb0
+     do_idle+0x3a7/0x650
+     cpu_startup_entry+0x54/0x60
+     rest_init+0x15e/0x2b0
+     start_kernel+0x412/0x4b0
+     x86_64_start_reservations+0x18/0x30
+     x86_64_start_kernel+0x111/0x120
+     common_startup_64+0x13e/0x158
 
-    The buggy address belongs to the object at ffff88810618e980
-     which belongs to the cache kmalloc-64 of size 64
-    The buggy address is located 38 bytes inside of
-     freed 64-byte region [ffff88810618e980, ffff88810618e9c0)
-
-    The buggy address belongs to the physical page:
-    page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x10618e
-    flags: 0x200000000000000(node=0|zone=2)
-    page_type: f5(slab)
-    raw: 0200000000000000 ffff8881000428c0 dead000000000122 0000000000000000
-    raw: 0000000000000000 0000000000200020 00000000f5000000 0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff88810618e880: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810618e900: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-    >ffff88810618e980: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-                                   ^
-     ffff88810618ea00: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
-     ffff88810618ea80: fa fb fb fb fb fb fb fb fc fc fc fc fc fc fc fc
+    CPU: 2 UID: 0 PID: 534 Comm: l2cap-ltk-actor Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #5 PREEMPT(lazy)
+    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
     ==================================================================
 
-Fixes: b5ae344d4c0f ("Bluetooth: Add full SMP BR/EDR support")
+Fixes: 988c5997d320 ("Bluetooth: Use the LTK after receiving a LE Security Request")
 Assisted-by: LLM
 Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Kept the smp->tfm_cmac first argument on the smp_h6()/smp_h7() calls, since this tree's helpers still take the CMAC tfm, while otherwise matching the upstream RCU locking. ]
+[ sashal: Kept &hcon->flags in the test_and_set_bit() and clear_bit() calls, since this tree's hcon->flags is a plain unsigned long where upstream passes hcon->flags directly. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ net/bluetooth/smp.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
 diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index adef1324a9405..c447ac9c36c0c 100644
+index c447ac9c36c0c..91b528d342298 100644
 --- a/net/bluetooth/smp.c
 +++ b/net/bluetooth/smp.c
-@@ -1200,9 +1200,13 @@ static void sc_generate_ltk(struct smp_chan *smp)
- 	struct hci_conn *hcon = smp->conn->hcon;
- 	struct hci_dev *hdev = hcon->hdev;
- 	struct link_key *key;
-+	int err;
+@@ -2235,16 +2235,20 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
+ {
+ 	struct smp_ltk *key;
+ 	struct hci_conn *hcon = conn->hcon;
++	bool ret = false;
 +
 +	rcu_read_lock();
  
- 	key = hci_find_link_key(hdev, &hcon->dst);
- 	if (!key) {
-+		rcu_read_unlock();
- 		bt_dev_err(hdev, "no Link Key found to generate LTK");
- 		return;
- 	}
-@@ -1214,16 +1218,19 @@ static void sc_generate_ltk(struct smp_chan *smp)
- 		/* SALT = 0x000000000000000000000000746D7032 */
- 		const u8 salt[16] = { 0x32, 0x70, 0x6d, 0x74 };
+ 	key = hci_find_ltk(hcon->hdev, &hcon->dst, hcon->dst_type, hcon->role);
+ 	if (!key)
+-		return false;
++		goto unlock;
  
--		if (smp_h7(smp->tfm_cmac, key->val, salt, smp->tk))
--			return;
-+		err = smp_h7(smp->tfm_cmac, key->val, salt, smp->tk);
- 	} else {
- 		/* From core spec. Spells out in ASCII as 'tmp2'. */
- 		const u8 tmp2[4] = { 0x32, 0x70, 0x6d, 0x74 };
+ 	if (smp_ltk_sec_level(key) < sec_level)
+-		return false;
++		goto unlock;
  
--		if (smp_h6(smp->tfm_cmac, key->val, tmp2, smp->tk))
--			return;
-+		err = smp_h6(smp->tfm_cmac, key->val, tmp2, smp->tk);
- 	}
++	ret = true;
+ 	if (test_and_set_bit(HCI_CONN_ENCRYPT_PEND, &hcon->flags))
+-		return true;
++		goto unlock;
  
+ 	hci_le_start_enc(hcon, key->ediv, key->rand, key->val, key->enc_size);
+ 	hcon->enc_key_size = key->enc_size;
+@@ -2252,7 +2256,9 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
+ 	/* We never store STKs for initiator role, so clear this flag */
+ 	clear_bit(HCI_CONN_STK_ENCRYPT, &hcon->flags);
+ 
+-	return true;
++unlock:
 +	rcu_read_unlock();
-+
-+	if (err)
-+		return;
-+
- 	if (smp_h6(smp->tfm_cmac, smp->tk, brle, smp->tk))
- 		return;
++	return ret;
+ }
  
+ bool smp_sufficient_security(struct hci_conn *hcon, u8 sec_level,
 -- 
 2.53.0
 
