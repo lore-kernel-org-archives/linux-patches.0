@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917775;
-	b=5ceCB0DXUtEyBgZGstXnHqPGc+SNB0izjLvU+fSog98UeGneUdxb+VAwVQn2NNf9IKXL
-	 +z4B+PGuZmQQVLx1/qI3QL+5fpZT8uYkORm4yysseiodXJK+QoyEgUvPZF5/wngtBpCsc
-	 Pjmhf7yzFB0KLlmhz9526XnmtbdKZ3oIoyhxZi/owyZXSHdvrzsiDYbAqHegdwNr3PlbP
-	 SeoVssBj9p3//bngtqhwh9//TwM7H4OspCMoM/kyhe0o3BgK2PuERo3nqAQuj9lM160Yk
-	 HXsYMV8Rj0ewxhz9s3ZDI5DJF6zebmJTsNneN3wd/0ywNKgdw47LupdCaHridRUSujw==
+	t=1796917778;
+	b=wwJBueLizJnKNufuF5QBpzKOti5m6ok6AsaBaZBJywcD08PkllYONvB2q/f+KKMXOW+l
+	 CtXXPuR9Db4kvwK5F89JMZ/pJO6EBY+GjshgK2gnxNF4qP37HC6TF3OReFH6nNRoaD6vB
+	 zCQHFI5aZdOvSMr9ctszPJE2ulJoqyMKHvCr5vUy3kIVQtbbFGehyz0OHCIa/g+VC1Kxe
+	 wfOpitoY8tKSXDOi9Jh4rooGyQp2EERHV9tflYzMJC87ykNPgDXqq3oNhtnCWzfVm+sfg
+	 7opbeQMFuyIk2UNfHFhoyVz+qSSEUbDm0gJ1LPtIZ4IWAmuZ1rIGpIVNDZUuS68aCZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917778;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/Qpb4l9xEWd1iYw7XPc6UtWBQJKlaASVudum8SCAshw=;
-	b=bJAMduhVRZoEzEZabofdEfOHGqmh3Pmt6nqSC9Jz4Z1sDBmawj1XqeBqwbehjmL+DXyI
-	 kfJD8JR9E+XSZ+SlXylyQtdSAOHjN58ui1ParYpOKMyHdYW1dD5HaHsj61vEfZ4ubhaEw
-	 lskOGPOxBOQ5W2AIZsukG3QDycwLlURuvcQyvQpX5+39wraS8KzSdp1Q67Xg5qX5II44c
-	 igLae0E8G/S4ETeeQbSwCYsgcZFAMnXGZzit4YdHVJzBFjGDbUVWKJX/tGeO6s9TGJmNF
-	 g25c9zZH9hTQdHrazkQLvEuduhpo1odDig/Zxvq8Sg1A8pYh6xYfUYy9+AUu4wGuxdw==
+	bh=ko8C/DAh1VmI3dG/ygTld9jS0Bkh00DdVvVPnkqOBk0=;
+	b=CGt2+wW4JaWXRScBmMO5gw8AUKPSh05J9WzMalN/vdum8tK/wtUNe2zxd0LrR5BBTmqI
+	 0JQYc8EhlypM8PG9UchkP6TgizR/aE4hQU+tmp7SNsr2ll01VSUpU5n3OuDaxAdh5wmQ2
+	 5K8YD6SdqTEts3k0Dpbf/lL2GJq+y+bo0ZBO+5v0JB8nm07TjJ9Si/FO8p3iWdFDltqtT
+	 bbZk2y6YBjAtQ0NsQvM0IAhehVWE5ln/n1BTzDVib+s1E6zDoU0RsY46UrwFN92iy7pVa
+	 L/CAPmtx/QWLLI7gB9i9oZNPqfvo040biymnS0UpfMDzRo1Fm1XM+JGMEWLO+q92dFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPMvlRKO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D7vrKAcX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD2E606A336;
-	Thu, 10 Dec 2026 15:49:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10BB0606A329;
+	Thu, 10 Dec 2026 15:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oPMvlRKO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E8931F00936;
-	Thu, 10 Dec 2026 15:49:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D7vrKAcX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 275141F0092B;
+	Thu, 10 Dec 2026 15:49:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917774;
-	bh=/Qpb4l9xEWd1iYw7XPc6UtWBQJKlaASVudum8SCAshw=;
+	s=korg; t=1796917777;
+	bh=ko8C/DAh1VmI3dG/ygTld9jS0Bkh00DdVvVPnkqOBk0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oPMvlRKOZLOu+dOctiLDu+zS+smhXoqGudbfewdZFjqoiOfNr6HZuiVm+f1Ccyrh+
-	 AokruZEQMD57Q+0D8CoKKHCgJAlbsdqI/TKfDQil9lbcE1Nj263YVf3PzezweWJHdQ
-	 y4U2/J5ic2XORSBri0z2lmeRScL1m7fjiLluau8U=
+	b=D7vrKAcX/EvHvp4l40t7a5GbwFQnvq6mHXFaT4cMNnrzoiyXYlCCUTdVzyJz5HCs3
+	 fjopqQErFsenzRjxMfGjByLp9bHh0oQQMcb27w3XNefin3yKfXJi0X8Qe9P1L3xBMl
+	 jjnpxY9vly3Jag4tjTu6V0OKS8ic5SzR2v3mrmRI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tengda Wu <wutengda@huaweicloud.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Zizhi Wo <wozizhi@huawei.com>,
+	Yu Kuai <yukuai@fygo.io>,
+	Christoph Hellwig <hch@lst.de>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 348/443] perf: Fix sigtrap for software events
-Date: Thu, 10 Dec 2026 14:39:11 +0100
-Message-ID: <20261210134029.347233309@linuxfoundation.org>
+Subject: [PATCH 6.1 349/443] block: fix BLKSECDISCARD zero-length range causing page cache invalidation
+Date: Thu, 10 Dec 2026 14:39:12 +0100
+Message-ID: <20261210134029.373519978@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,86 +71,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: Zizhi Wo <wozizhi@huawei.com>
 
-[ Upstream commit 38606d2911f7f2fe80388315da0c4a7fc98af0f8 ]
+[ Upstream commit aea1c2ec03b399434ff1bafbb2f0d5076f74ce03 ]
 
-perf_sigtrap() contains:
+Commit 697ba0b6ec4a ("block: fix integer overflow in BLKSECDISCARD") fixed
+the start+len overflow via check_add_overflow() but did not handle the
+start=0, len=0 case. There, start + len = 0, so end = 0 passes all checks,
+and truncate_bdev_range()->truncate_inode_pages_range() is then called with
+lend=UINT64_MAX, whitch is the "truncate to the end of file" sentinel, so
+the entire page cache is invalidated.
 
-	WARN_ON_ONCE(event->ctx->task != current)
+Fix this by replacing the validation with blk_validate_byte_range(), which
+already rejects a zero-length range and is what BLKDISCARD uses. This also
+switches the alignment check from a hardcoded 512 to
+bdev_logical_block_size().
 
-The warning assumes that an event's ctx->task always matches the task
-that ends up running the pending task_work. That assumption can be
-broken by the context fast-swap path.
-
-The failure sequence is:
-
-  1. A -> B switch, perf_event_context_sched_out() takes the fast path
-     and does WRITE_ONCE(ctx->task, next) / WRITE_ONCE(next_ctx->task, task).
-     An NMI then hits while the context is swapped, and
-     __perf_event_overflow() queues pending task_work on the *current*
-     task (A), even though the event now belongs to B's swapped-in
-     context view.
-
-  2. B -> A switch. Because A now has pending task_work,
-     nr_no_switch_fast is non-zero, so the slow path is taken and
-     ctx->task is *not* swapped back.
-
-  3. A returns to user mode, task_work runs perf_pending_task() ->
-     perf_sigtrap(), and event->ctx->task no longer equals current,
-     tripping the WARN_ON_ONCE().
-
-The nr_no_switch_fast bits hard rely on perf_pmu_disable() actually working. It
-turns out the software events do not implement the pmu::pmu_{dis,en}able()
-methods and generally ignore the state, making the above scenario worse in that
-an overflow can happen in the middle of swapping task contexts, making it
-impossible to reconstruct state.
-
-Ensure software and tracepoint events respect the disable state.
-
-Fixes: ca6c21327c6a ("perf: Fix missing SIGTRAPs")
-Fixes: c5d93d23a260 ("perf: Enqueue SIGTRAP always via task_work.")
-Reported-by: Tengda Wu <wutengda@huaweicloud.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Tested-by: Tengda Wu <wutengda@huaweicloud.com>
-Link: https://patch.msgid.link/20261125161342.GP2669272%40noisy.programming.kicks-ass.net
-[ sashal: Replaced the upstream helper with inline checks of the per-CPU disable counts for both the event PMU and the context PMU in the software event and tracepoint matchers. ]
+Fixes: 0bd1ed4860d0 ("block: pass inclusive 'lend' parameter to truncate_inode_pages_range")
+Signed-off-by: Zizhi Wo <wozizhi@huawei.com>
+Reviewed-by: Yu Kuai <yukuai@fygo.io>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261102080420.3774409-1-wozizhi@huaweicloud.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Used inline range checks in the secure-erase handler because blk_validate_byte_range() is unavailable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ block/ioctl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 412a8b68f8bdd..4519baa7e98d6 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9627,6 +9627,13 @@ static int perf_swevent_match(struct perf_event *event,
- 				struct perf_sample_data *data,
- 				struct pt_regs *regs)
- {
-+	struct pmu *ctx_pmu = READ_ONCE(event->ctx->pmu);
-+
-+	/* A context switch disables the context PMU, which may be shared. */
-+	if (this_cpu_read(*event->pmu->pmu_disable_count) ||
-+	    this_cpu_read(*ctx_pmu->pmu_disable_count))
-+		return 0;
-+
- 	if (event->attr.type != type)
- 		return 0;
+diff --git a/block/ioctl.c b/block/ioctl.c
+index 60a564ffae746..d1394cb0d0a24 100644
+--- a/block/ioctl.c
++++ b/block/ioctl.c
+@@ -142,7 +142,7 @@ static int blk_ioctl_secure_erase(struct block_device *bdev, fmode_t mode,
  
-@@ -9967,6 +9974,12 @@ static int perf_tp_event_match(struct perf_event *event,
- 				struct perf_sample_data *data,
- 				struct pt_regs *regs)
- {
-+	struct pmu *ctx_pmu = READ_ONCE(event->ctx->pmu);
-+
-+	if (this_cpu_read(*event->pmu->pmu_disable_count) ||
-+	    this_cpu_read(*ctx_pmu->pmu_disable_count))
-+		return 0;
-+
- 	if (event->hw.state & PERF_HES_STOPPED)
- 		return 0;
- 	/*
+ 	start = range[0];
+ 	len = range[1];
+-	if ((start & 511) || (len & 511))
++	if (!len || !IS_ALIGNED(start | len, bdev_logical_block_size(bdev)))
+ 		return -EINVAL;
+ 	if (check_add_overflow(start, len, &end) ||
+ 	    end > bdev_nr_bytes(bdev))
 -- 
 2.53.0
 
