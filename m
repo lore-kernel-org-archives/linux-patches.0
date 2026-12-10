@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915812;
-	b=fKLewwFGAPEeDFPPjIAVhjNRhm8kCMqBOCq35JVPXcvBdAQW9Chun5Hj0q7mpAhUUvuB
-	 mk1SwJFZl9ElCPLcEn9GOJ+jALjF/u4Gy/G7N3diW77C1GYvceqL9Xtnr2cI3iLsKzTpj
-	 pca5+ItUPjWKjjcfu5at2+KMSrGyu3U6E4JX7tNpMxIGYx7FXJbskEnPHxvKdcjoxl/af
-	 Uxba9h56PZgkojmslTxV5aDxek4jFSxFbCAhH7KWcDvyQVXnLoRrTUiaELvtxiVjHsTbE
-	 IuWqrbT96yTYCKmMkwr52fa9gkkvdDd8WVRpyoR5LeVq/tT+9yLwpGHIk3ick2W+jsQ==
+	t=1796915815;
+	b=1bE5homcaoQP/MFIywjdEcfqr1DvyGbgSMQaS2IQzQ85TBmYx7UzxY/p2CjQrj5PXbB7
+	 3biYCMbQuCfDbu+q4lE4uR+Wc/SNoV58aZfosu2V+CJC8qYNke8lXGjGXOggHEa2+0vaH
+	 OzjEbOGFDpNhe8UvFZNyept28gsdCzTPqzbCd5AmzIWRvfGQJqpwXNYJL9I1O6RucUV8u
+	 QW2F+Z40xY2UUJ7a3hSnJuweGmTwRRHTl363YeWL7bbKoxvmxrXNh90o82IuSEQzj74Dg
+	 1uAuz4TNGdPpRv0pPjnHeHVhXMIonTZJbaRmY4euEMtSkZ6s3U3DpRW0Ho0axCzJjWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915815;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qc4QaeWEB4FNSrQLweXqtYkr4VZcTg/IFbEH7bcqRp4=;
-	b=sGWI4yzbmAnANeN5sLyGAJJ2QbSrZs6oF/NZayR1bWfTNgUH94oKHxmklvse837m8X/s
-	 GNoAT24mqm7u/iLR9SbwAL4A7cGUrBz4Ai4DETT9c8OvLcG+ClBrvM5ftcM68PPI69plx
-	 3kKxFxXXSLN72Et2NdqB73XmRj+VbSfkPFJSULyxIJc/bEBr+3s3bf+UBorbek125R0ql
-	 NNMobK5hDMpTYFs4ScJ5404ncjqPhJQt9vgeKLzfjteWZ+iDQOEIs7smzTt0KuUzAp0h7
-	 sam7Y388ihhG8Fx3phueL+KDsasNl8p2tFo5JIYPA/mQGot2BqwhM+nBUaqJUGqc+UQ==
+	bh=A4WrWMHa3RLwkSRQ5+ixzbiq3/vdLJ8SYLh3TU3BTKs=;
+	b=22wxlfJYC0zmE8syqMEz/97qLIa8v8hEcxIOK939Dsw41OVxRfPwH8j/eN2zMY0l28jd
+	 /cnyisph5Az7MdtZQmW/14UwDGSxUCRRjdwYjnqSCAM6gO8hgKvw5k6tw3ZKAqL+jBInl
+	 C4RBcnzeOXWNjbV8odUUenlID0NYr1eB3XqzEtbyj8TO4zq+hlmOXJKfO0+MTSJg7V9Ib
+	 xmGpuNutZmP3/3Nr5ujT3+5Q2dcT2RQfzHUWduC5qu38t1DSm/WIqf7HllSrWaQYdKadw
+	 +uqZsn2eNo44c69Bge+6bGB6EiqnBQNxbcwaTCad/Hc6BXVj54LyzLzf03KEtr8F0Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dGH4rwXi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QHHJHRHT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F78A606A31A;
-	Thu, 10 Dec 2026 15:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25C6E606A31D;
+	Thu, 10 Dec 2026 15:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dGH4rwXi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2B2F1F00A06;
-	Thu, 10 Dec 2026 15:16:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QHHJHRHT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7106C1F0092B;
+	Thu, 10 Dec 2026 15:16:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915812;
-	bh=Qc4QaeWEB4FNSrQLweXqtYkr4VZcTg/IFbEH7bcqRp4=;
+	s=korg; t=1796915815;
+	bh=A4WrWMHa3RLwkSRQ5+ixzbiq3/vdLJ8SYLh3TU3BTKs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dGH4rwXinIiC7UZSliKRGHTTh3Cgw/wMw/vB9g80FlNWeL9HymcnJObDcE53NIgYE
-	 vK+g/o3fn7EnIQvzpu0C8WHIG+GB4BwZK9ORzMkse7KlIJOgKXLvNcH7ohUkHnqMEW
-	 7dGup2fTK1Z2JRgUTpU4/lrx1QxN9QkyhQ8sZhVQ=
+	b=QHHJHRHTrPUcfx33HPNEczpT2ml8lodq1rApsxsLdyKfpjASbIE7GUPA/RwRWt8ii
+	 A5PwEwNWjLErn+AbvOwNHEEP17CE7k9jNeQJqFxbtyx22mZ6VAX8LD78LScmG6V+Xg
+	 Use4ntT6H/MQWCifLCCUkuuIMoxcMf6ANYIti7SU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kevinshq <kevinshq@163.com>,
-	Shuai Liu <847807867@qq.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Xie Renfeng <xierenfeng@huawei.com>,
+	Hou Tao <houtao1@huawei.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 163/502] mtd: rawnand: samsung: fix pages_per_eraseblock calculation
-Date: Thu, 10 Dec 2026 14:35:11 +0100
-Message-ID: <20261210134027.525758287@linuxfoundation.org>
+Subject: [PATCH 6.6 164/502] nvme-pci: handle the missed doorbell write due to passthrough req
+Date: Thu, 10 Dec 2026 14:35:12 +0100
+Message-ID: <20261210134027.551776030@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,57 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shuai Liu <847807867@qq.com>
+From: Hou Tao <houtao1@huawei.com>
 
-[ Upstream commit 50ac56fbcb843c706265b2bd82db5842e304e190 ]
+[ Upstream commit 4af3ea9d8049d883a912a5fab5eeb483982ad9a9 ]
 
-In samsung_nand_decode_id(), the division by memorg->pagesize binds
-tighter than the left shift due to C operator precedence, so the
-expression is evaluated as:
+Commit 1cc4cdae2a3b ("nvme-pci: fix missed admin queue sq doorbell
+write") lets blk-mq invoke ->commit_rqs when nvme_queue_rq returns
+failure or there are still pending requests in the dispatch list.
+However, it doesn't handle the case when only passthrough reqs are
+queued after the req initiated from nvme_init_ctrl_finish().
+nvme_queue_rq() will return BLK_STS_OK for these passthrough reqs due to
+REQ_FAILFAST_DRIVER flag, and the controller reset will fail.
 
-    (128 * 1024) << (shift / pagesize)
+Fix it by invoking nvme_commit_rqs when nvme_queue_rq() returns
+BLK_STS_OK and bd->last is true.
 
-The shift amount is at most 7 while pagesize is at least 2048, so the
-integer division always yields 0 and pages_per_eraseblock ends up
-being 131072 regardless of the actual chip geometry.
-
-nanddev_init() later computes mtd->erasesize as
-pagesize * pages_per_eraseblock, overwriting the correct value set in
-this function with an astronomic value (e.g. 0x20000000, 512 MiB, for
-a chip with 4096-byte pages).  MTD then rejects partitions not
-starting on such an eraseblock boundary and forces them read-only,
-breaking the rootfs on affected boards.
-
-Add parentheses around the shift expression so that the eraseblock
-size is computed before being divided by the page size.
-
-Reported-by: kevinshq <kevinshq@163.com>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222140
-Fixes: 629a442cad5f ("mtd: rawnand: Fill memorg during detection")
-Signed-off-by: Shuai Liu <847807867@qq.com>
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Fixes: 1cc4cdae2a3b ("nvme-pci: fix missed admin queue sq doorbell write")
+Reported-by: Xie Renfeng <xierenfeng@huawei.com>
+Signed-off-by: Hou Tao <houtao1@huawei.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mtd/nand/raw/nand_samsung.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/nvme/host/pci.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/nand_samsung.c b/drivers/mtd/nand/raw/nand_samsung.c
-index 0be6b75638058..765c0a7d8b573 100644
---- a/drivers/mtd/nand/raw/nand_samsung.c
-+++ b/drivers/mtd/nand/raw/nand_samsung.c
-@@ -63,9 +63,9 @@ static void samsung_nand_decode_id(struct nand_chip *chip)
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 931645a1a60ec..40701528c71a8 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -890,8 +890,12 @@ static blk_status_t nvme_queue_rq(struct blk_mq_hw_ctx *hctx,
+ 	if (unlikely(!test_bit(NVMEQ_ENABLED, &nvmeq->flags)))
+ 		return BLK_STS_IOERR;
  
- 		/* Get blocksize */
- 		extid >>= 2;
--		memorg->pages_per_eraseblock = (128 * 1024) <<
--					       (((extid >> 1) & 0x04) |
--						(extid & 0x03)) /
-+		memorg->pages_per_eraseblock = ((128 * 1024) <<
-+						(((extid >> 1) & 0x04) |
-+						 (extid & 0x03))) /
- 					       memorg->pagesize;
- 		mtd->erasesize = (128 * 1024) <<
- 				 (((extid >> 1) & 0x04) | (extid & 0x03));
+-	if (unlikely(!nvme_check_ready(&dev->ctrl, req, true)))
+-		return nvme_fail_nonready_command(&dev->ctrl, req);
++	if (unlikely(!nvme_check_ready(&dev->ctrl, req, true))) {
++		ret = nvme_fail_nonready_command(&dev->ctrl, req);
++		if (ret == BLK_STS_OK && bd->last)
++			nvme_commit_rqs(hctx);
++		return ret;
++	}
+ 
+ 	ret = nvme_prep_rq(dev, req);
+ 	if (unlikely(ret))
 -- 
 2.53.0
 
