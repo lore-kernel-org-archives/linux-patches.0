@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917653;
-	b=VpqE4kZnP70Rs1FM6N/SIlKfo+HteKmBAUcDCkpgJ0X+kYn6oa+MjvJJon0Unz/JuN2o
-	 GEeGreGGEjiye24O2f943a1vqErzQp6dW7NLlQLa0bkrgaB2gIkAW+AMDFOxOyDUlvrCc
-	 hHdJMlj3cuiK/CVcDa9N/8zlDpnv3GkSY3GXyg1NCV70lZZJM7WyP/Jg+2aeNDbPXyb06
-	 hT7twMwe3Lmwd7JenPxEg9sV2gQCOxdj3B4hUH6mzVkA5sGDhdWcV2+6nTfx/glVXeuhJ
-	 g2mgqFDaTH8G7rhvKyjpdAoS3OAEZcPCxEM6TPNCfH5glGr1qWYs7aFlTdTRhlCH+7w==
+	t=1796917656;
+	b=mWVWk3Tph+Y+1xP2ZuK8msL87fePlVhpn1dfpjY1DZeGGxTSyBVqmNe5q9yqRTF+nE3v
+	 hlVASI2UhJA/fa1M1C79s9NbCUhsPRXABpmxuTpGqg2ksahpcD1EFiksBZbi3o2fjG8FX
+	 SlOxBh6trZOJbv08VOSgS1gETZ085tsp+1c0hU7qF2y1AEuTnA/fcPOX+nP2pEOLCSKqA
+	 nsa2rEjpiU5dPQ9pYmpOoZnErmrOcEYfUd6Nqljk/gSrq1h+n2d+T5LvjVeT20jg6yAlw
+	 pGbC0PpGj9kx2QxQi0Q21iCfetoOLdaz+WedgJwZ7ZRgR5A4Op+YCz7GHldIdNMxpuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917656;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NVHAxC+e/eTty29OuSqVenolDpoGHkQ01kG+bJXuuOY=;
-	b=IgCB1zstTJdqLqK1gx4A4dK18vn3/E0kcag7XNmyLO6O2y5vzsRNWqKMsFUMfnl/DEPN
-	 11lQ8ByvC1Ph2pGRuF8qPt+crZm530YYXQnR726b/C58xn8RkjO63i5zC9za31hRoOKqp
-	 s6WHWjLoWWycr90hplbz1rUYQXS9Nx7FDrRyQeA62CWfKoIRFNv/1iOqycxmigpPyluhe
-	 Oqxq2o8uU097d1TDXnKDcLsbuAzuzQA7NpCeFbThPiAztPePD0SvxdcpThP5Hkga45e9q
-	 hKLQqupbcGID36E78WaK0ctHS27rDRYtSsjV4NhzPyP1DIx3FensasklXXkMEd1fTfw==
+	bh=DHH+hN+xt9NJeoYsCjFAV3fbxsYQQsVQ15qercEZEZY=;
+	b=4OvKMFtGB4maunD4u5+GMxOtQbKLTspftm2EZGExVk4KwZFu/4EBxQci1VQ41actGkT5
+	 sh5ruTujL4FHt0+biqFMKgKzZyZBT7QnkcJ3qDJAxqKJz3sLySQaZFqDsR2pufSlGgg8Z
+	 n5u5X7Hjmag/EM5j6y+8om+njX6+uk8gb7NWX6CqE4mMHkdKBMxMwZbp3WH+LPuHY/VfE
+	 Jz9ovBCXkkoZ6jb6Fd79rhCL/04jtkwiX3Rba1BZacP244hWu934PFrGO0WXU/Q8N71hA
+	 SlJWgCPWd0flr6g1bPZ8dd7Y1xpFOpoMrd2lxQ60HLev6dvUm+4XK0vJ434wWDINagA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iKCjybcN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OssW0ieC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C8F9606A327;
-	Thu, 10 Dec 2026 15:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 902D5606A31D;
+	Thu, 10 Dec 2026 15:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iKCjybcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7031F00A04;
-	Thu, 10 Dec 2026 15:47:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OssW0ieC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B021F00936;
+	Thu, 10 Dec 2026 15:47:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917653;
-	bh=NVHAxC+e/eTty29OuSqVenolDpoGHkQ01kG+bJXuuOY=;
+	s=korg; t=1796917656;
+	bh=DHH+hN+xt9NJeoYsCjFAV3fbxsYQQsVQ15qercEZEZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iKCjybcNeGYAe+BG0LOeLmVorSAChhPHFizyN25VfBsD036OQGdj1T2cTBinKb7FT
-	 5Uq0TMxYcKu/pZU20BFvBuUAErdv1HK3YFVTG0DStkuqo08s3G2HqV4DMPKarrpQJd
-	 NkvN2KTxbbuO54NWQ4ZfzVMjZthxXrTJX0eQLERs=
+	b=OssW0ieCCWIfvQXvwbRyp2hJF14Y0Vb5p0NbTAbDMuYOmsFZN5PWi+0UzsqPc0o6e
+	 ZT934fN4Wposyn4LJgyQodX3hFnSlL9I8sk2KqDpaMNkYsCPIURUhrZndU1Vo2tznR
+	 ivNBKK7t1CE8j0ZYu/rBbsFBdkVTnWekmVI4TTv0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Qu Wenruo <wqu@suse.com>,
-	Cheng Yongkang <teel4res@gmail.com>,
+	Filipe Manana <fdmanana@suse.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 305/443] btrfs: remove devid kobject when deleting a missing device
-Date: Thu, 10 Dec 2026 14:38:28 +0100
-Message-ID: <20261210134028.215813455@linuxfoundation.org>
+Subject: [PATCH 6.1 306/443] btrfs: fix race between concurrent sync direct IO writes
+Date: Thu, 10 Dec 2026 14:38:29 +0100
+Message-ID: <20261210134028.245252539@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,76 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cheng Yongkang <teel4res@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 9383a7fdcb27142d97e65fc76f28475018980b35 ]
+[ Upstream commit ad4bb983915d8588dc9dd3aeb60cf58aff574e3b ]
 
-btrfs_rm_device() removes the sysfs device entry only when
-device->bdev_file is non-NULL.  A missing device (created by
-add_missing_dev() for an absent disk) has bdev_file == NULL, but
-btrfs_sysfs_add_device() still registers its devid kobject under
-/sys/fs/btrfs/<uuid>/devinfo/<devid>.
+If we have a direct IO write within i_size, we lock the inode's VFS lock
+in shared mode, which allows for concurrent direct IO writes within
+different ranges of the file, which is an important optimization for many
+applications such as databases.
 
-When such a device is deleted, btrfs_free_device() frees the
-btrfs_device while the devid kobject remains registered.  The kobject is
-embedded in the freed btrfs_device and its show functions use
-container_of() to reach it, so reading any devinfo attribute is a
-use-after-free:
+However if we have a sync direct IO write within i_size, it locks the
+inode in shared mode and then enters fsync through the call to the
+iomap_dio_complete() function from iomap using the shared lock. This
+means that if we have another concurrent direct IO write that locks the
+inode in shared mode and the fsync is in fast mode (the inode flag
+BTRFS_INODE_NEEDS_FULL_SYNC is not set), the fsync does not wait for
+the ordered extent created by the concurrent direct IO write to complete
+before logging its extent map. The fsync code relies on direct IO writes
+to create ordered extents and wait for their IO to finish while holding
+the inode's lock, while the fsync should hold the inode lock in exclusive
+mode. This means that this race can end up persisting a log tree with
+file extent items that point to extents that were not yet written when
+the log is synced.
 
-  BUG: KASAN: slab-use-after-free in sysfs_kf_seq_show+0x157/0x490
-  Read of size 8 at addr ffff88801d8172a8 by task poc/9385
-  ...
-  Freed by task 9385:
-   kfree
-   btrfs_rm_device+0x11ee/0x17b0
-   btrfs_ioctl_rm_dev+0x265/0x400
-  Allocated by task 9390:
-   btrfs_alloc_device+0x7e/0x400
-   device_list_add
-   btrfs_scan_one_device
-   btrfs_control_ioctl
+Fix this by always taking the inode lock in exclusive mode if we have a
+sync write.
 
-The freed object is kmalloc-1k and the faulting access is 680 bytes
-inside it (offsetof(struct btrfs_device, devid_kobj) = 640 plus
-offsetof(struct kobject, ktype) = 40), confirming the embedded
-devid_kobj.
+This issue was identified by Sashiko in the link below, which identifies
+two different races between direct IO writes and fsync. The race fixed
+here is the second case identified by Sashiko in the link below. The first
+race is already being fixed in a separate patch from Josef.
 
-btrfs_sysfs_remove_device() already skips the block-device link when
-device->bdev is NULL and only touches the devid kobject when it is
-initialized.  Call it for missing devices too.
-
-Fixes: 668e48af7a94 ("btrfs: sysfs, add devid/dev_state kobject and device attributes")
+Link: https://sashiko.dev/#/bug/linux-ee047626-2fa7-46d5-b543-861136993fc7
+Fixes: 939b656bc8ab ("btrfs: fix corruption after buffer fault in during direct IO append write")
 Reviewed-by: Qu Wenruo <wqu@suse.com>
-Assisted-by: LLM
-Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Replaced device->bdev_file with device->bdev in btrfs_rm_device(), since this tree predates the bdev_file conversion; the rest matches upstream. ]
+[ sashal: Moved the direct IO write change from direct-io.c into btrfs_direct_write() in file.c, using inode and err in place of BTRFS_I(inode) and ret. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/btrfs/file.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index 2ce649351e769..ec03d020206af 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -2382,11 +2382,11 @@ int btrfs_rm_device(struct btrfs_fs_info *fs_info,
+diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
+index d34407035b6a1..147d45528c645 100644
+--- a/fs/btrfs/file.c
++++ b/fs/btrfs/file.c
+@@ -1433,9 +1433,13 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 	 * If the write DIO is within EOF, use a shared lock and also only if
+ 	 * security bits will likely not be dropped by file_remove_privs() called
+ 	 * from btrfs_write_check(). Either will need to be rechecked after the
+-	 * lock was acquired.
++	 * lock was acquired. Also if this is a sync write we will need to fsync
++	 * and therefore we must lock in exclusive mode, otherwise we would race
++	 * with other concurrent DIO writes and the fsync would not wait for
++	 * their ordered extent to finish IO before logging the new extent maps.
+ 	 */
+-	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) && IS_NOSEC(inode))
++	if (iocb->ki_pos + iov_iter_count(from) <= i_size_read(inode) &&
++	    IS_NOSEC(inode) && !iocb_is_dsync(iocb))
+ 		ilock_flags |= BTRFS_ILOCK_SHARED;
  
- 	btrfs_assign_next_active_device(device, NULL);
+ relock:
+@@ -1450,6 +1454,13 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 		goto relock;
+ 	}
  
--	if (device->bdev) {
-+	if (device->bdev)
- 		cur_devices->open_devices--;
--		/* remove sysfs entry */
--		btrfs_sysfs_remove_device(device);
--	}
++	/* Sync writes must use exclusive locking, see the comment above. */
++	if ((ilock_flags & BTRFS_ILOCK_SHARED) && iocb_is_dsync(iocb)) {
++		btrfs_inode_unlock(inode, ilock_flags);
++		ilock_flags &= ~BTRFS_ILOCK_SHARED;
++		goto relock;
++	}
 +
-+	/* Remove sysfs entry, including for a missing device. */
-+	btrfs_sysfs_remove_device(device);
- 
- 	num_devices = btrfs_super_num_devices(fs_info->super_copy) - 1;
- 	btrfs_set_super_num_devices(fs_info->super_copy, num_devices);
+ 	err = generic_write_checks(iocb, from);
+ 	if (err <= 0) {
+ 		btrfs_inode_unlock(inode, ilock_flags);
 -- 
 2.53.0
 
