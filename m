@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914728;
-	b=mFh9J5B+fK+r0HCVVTtcrvtW9jQs6UKrKS5eSW7qa2gGQngOBOSPBD/Ayw/Fpfz2aaVF
-	 7vymLwNM+N1BPt2pW9eOoLJ8MpLTpPsN8LDzSACLt+6P+byB1ETJJsA20CpcuMLKKNsqt
-	 4v40V141F4eoAgCVH/Vt3uYQUZsrSLTwy/THXeAKMsDWqO6G+A29DVaiB/0Zh3qABg2so
-	 Ka/27j378lSXqwKmIr3mNeuQjLtKmxpgplmMdXpxAx6TMeYd10Bddn8kykb+xP4WS03oI
-	 BfaJDtLfl9ZeP/KDOxsw5PLULc3aw2/lfS08CEKXAbNkif+j4r41ogBYJH4N9eFYlVA==
+	t=1796914731;
+	b=jPz6hD2gFW67zgQkUetL1E4yLaCT/MWdmulUy/nuz4AlAkKODDaBKo/E9+Agoqgonz0W
+	 yI4WSIEH/eCyFul0IBD+XTbB7uN0n8vJMDZ2l+wTkzLsxKMihns/SdFoQ/4GmtGO617nw
+	 xb2pHx8DN3+4vi9xpDyv94Gu6N+rVaEm2oKlTCC6upkTW/ZlWk4lkVuAYEcrq8LIF62qJ
+	 7FNTveD+DioAtptWrDe/eh6aXZDm8ZpDdoZQwkH+a9ZZgY1DZK8C6SSKNrDL4Rw0VaxDp
+	 JwbyZ0XoSYtMmQJxf2koJJsAo3zUqWZgWXQgOEcNPs/qBmiKg3RgHz0Zsfy5zwb6d6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914731;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SRFa8uSklvJPXXIOvrtgWLvRT7QgA1DzRCBNaB93nTA=;
-	b=PUPLc/rttgvB7jFJ1h4ZlDd/FnjXxa6Lk1b3xJkTmXUSPUAux2jjhFxHNVlpUmr1Uz22
-	 dqG/373p/xcAqTCzlAj0oaoBBn/FGQPYgtd+96iB1flWPjLJvlo2xxqYxATehA+bB928d
-	 KORlpxAvztsV6lDSrXwY6PpgRHO8/h+5Ufue/Rg+V13h5L5o4+yro5MfgAib2ttPXSGu/
-	 Y1NRN3rrtLdx3WFlndd6uy4OPsEPs34BSSlj8Z1gDbmcaMFWdj8v/ME1jBWYcQPGBSfbx
-	 WDmgyABABOEZhSi4hSRjtsVxLLG+jZMdIlQCz5o2navN1g5UO6gkNMhc8whxgDnI6ig==
+	bh=8Arglw5OylqqXr7GAv+MuJcHRyfZ0Oo6nAJ9E1xKu2I=;
+	b=abmmJ7HZZQeMvME8CqXwQ0/4gGVXPC0sc4H1Ku9davyl5FsIn5OwhVgHbGQk3oyNZ+4Z
+	 ld5N7JiBYRum18x3gahpQmvHDzMsAenHctKoZj6blTWaiDdPFyvR8kc3YJCiQlrdW+chM
+	 5GBnNI9Fe9afG8hbXoLHFW7fpkpoAqFKbeU2vi2L6u7z4qCaWs8O8mVlHNIktsSYdg8dl
+	 ZGwQ9GBZ1/6Ffq7+SNpdpWwqqXeWoPEwtPKTyDZset2CQE/0xYp1vKcMitrOsxLZPyppo
+	 2xHaCUkgmXaFitz8IhBR6xqeby9PQ42S5yQLkp9bEXZ//tQX+J700O/c4FQHNaxVZoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNPRC0i8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gScxDf2U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F893606A689;
-	Thu, 10 Dec 2026 14:58:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0297160A5BC2;
+	Thu, 10 Dec 2026 14:58:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNPRC0i8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 497471F00AC9;
-	Thu, 10 Dec 2026 14:58:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gScxDf2U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11F3F1F00A2C;
+	Thu, 10 Dec 2026 14:58:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914727;
-	bh=SRFa8uSklvJPXXIOvrtgWLvRT7QgA1DzRCBNaB93nTA=;
+	s=korg; t=1796914730;
+	bh=8Arglw5OylqqXr7GAv+MuJcHRyfZ0Oo6nAJ9E1xKu2I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNPRC0i8yYOl6t2CGPCqC/IAC8DJSlOE52YQ8nkZCGxRI9pIUp7vDB/oX3CmDP4w9
-	 j8St6uG2fCn3AmC5R4YkXb3ZxpNi2Q5gmhOFirSRuIwifOU0g2nRD58Xq7O+tG2p2H
-	 jazXt7HcOw35uqLoNCxeonHuT24VWVntd2ODYjws=
+	b=gScxDf2UI7QH5aGj3zQizL2rkZx9c3j4kx4T/momfealRI9qTAkHzV9MR4wqkgxjJ
+	 4COKedQOL70w9FiumJqWS/A81uofPEzuDsbs/EwGPX/Gih9l0enH4I5L2odXOxWKox
+	 HFo5JyPBk4KEqKcqVIEIRP3CTubxqMmr9bCC+nqQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 371/592] gpiolib: fix fast-path cancellation in gpiod_get_array()
-Date: Thu, 10 Dec 2026 14:37:22 +0100
-Message-ID: <20261210134041.752187515@linuxfoundation.org>
+Subject: [PATCH 6.12 372/592] ASoC: qcom: x1e80100: recreate the headset jack on card rebind
+Date: Thu, 10 Dec 2026 14:37:23 +0100
+Message-ID: <20261210134041.775747328@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,43 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
-[ Upstream commit 51c85306270972f672737dc5e28332e2b41b26f1 ]
+[ Upstream commit 704251f9dad3cb5f93ef64ff2d547868d42de319 ]
 
-In gpiod_get_array(), when a pin on the same chip is not in hardware
-order and the preceding pins form a contiguous block, the fast path is
-cancelled by setting array_info to NULL. However, descs->info was
-already populated with the array_info pointer during the first
-iteration, leaving descs->info pointing to the aborted array_info.
-Consequently, subsequent array operations still use the fast path with
-remaining bits set in the masks and wrong hardware pin numbers.
+The headset jack is only created while jack_setup is false and nothing
+clears it, so after a card rebind it is not created again and the
+codecs keep a pointer to the freed jack.
 
-Clear descs->info alongside array_info when cancelling the fast path so
-callers do not erroneously use the aborted array_info.
+Clear it on link exit, as sc8280xp does.
 
-Fixes: c4c958aa64f3 ("gpiolib: Fix array members of same chip processed separately")
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-2-bb47ad58642d@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 6b9dc2da6657 ("ASoC: qcom: Add x1e80100 sound machine driver")
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261106054333.2748248-3-tyler.baker@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Replaced the unavailable qcom_snd_headset_jack_cleanup() call with its inline loop over codec DAIs. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/qcom/x1e80100.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 6bc0cfd5b3538..1f154968a1de2 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -4881,6 +4881,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 			 * hardware number is different from its array index.
- 			 */
- 			if (bitmap_full(array_info->get_mask, i)) {
-+				descs->info = NULL;
- 				array_info = NULL;
- 			} else {
- 				__clear_bit(i, array_info->get_mask);
+diff --git a/sound/soc/qcom/x1e80100.c b/sound/soc/qcom/x1e80100.c
+index 3645fafcd45a5..712b9071fc720 100644
+--- a/sound/soc/qcom/x1e80100.c
++++ b/sound/soc/qcom/x1e80100.c
+@@ -50,6 +50,26 @@ static int x1e80100_snd_init(struct snd_soc_pcm_runtime *rtd)
+ 	return qcom_snd_wcd_jack_setup(rtd, &data->jack, &data->jack_setup);
+ }
+ 
++static void x1e80100_snd_exit(struct snd_soc_pcm_runtime *rtd)
++{
++	struct x1e80100_snd_data *data = snd_soc_card_get_drvdata(rtd->card);
++	struct snd_soc_dai *cpu_dai = snd_soc_rtd_to_cpu(rtd, 0);
++	struct snd_soc_dai *codec_dai;
++	int i;
++
++	switch (cpu_dai->id) {
++	case DISPLAY_PORT_RX_0:
++	case DISPLAY_PORT_RX_1 ... DISPLAY_PORT_RX_7:
++		return;
++	default:
++		break;
++	}
++
++	for_each_rtd_codec_dais(rtd, i, codec_dai)
++		snd_soc_component_set_jack(codec_dai->component, NULL, NULL);
++	data->jack_setup = false;
++}
++
+ static void x1e80100_snd_shutdown(struct snd_pcm_substream *substream)
+ {
+ 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+@@ -150,6 +170,7 @@ static void x1e80100_add_be_ops(struct snd_soc_card *card)
+ 	for_each_card_prelinks(card, i, link) {
+ 		if (link->no_pcm == 1) {
+ 			link->init = x1e80100_snd_init;
++			link->exit = x1e80100_snd_exit;
+ 			link->be_hw_params_fixup = x1e80100_be_hw_params_fixup;
+ 			link->ops = &x1e80100_be_ops;
+ 		}
 -- 
 2.53.0
 
