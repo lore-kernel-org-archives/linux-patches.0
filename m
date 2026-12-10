@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911035;
-	b=OLu9ed8au/6Lk82IrUUWXvLNa8GrnvKGNe9fkGaRB93hnPdIYuVP+x88mj0wDaaTHFTq
-	 7gtg0iUjAG3jGK/qo4kOIXoN2gIzMMxYPckz4iCtWxrEjO93MjXtrkk1RRO/lWG1t3H0d
-	 VB47BXZjeq78078keftdDzrFSFrRp6YBojxA0ilEhPf0ofMlCIwSBrWk85Hes7cHLzuAu
-	 cRYQJNwFqJHGH6973ppgDnIabdcc0UZG6pr06brCTp4mqbEqCTPDzVLrcphTXbx7KOKvw
-	 02S/F0NTOElDVeaEscoYWPqcBfsf7Js/gfkVhq6MrskVUpDEm0kn62BcJkwTZshywaA==
+	t=1796911038;
+	b=hPlCznbJcY2H+ktljww75S7h3DkMdFxi0rX3CRnCoRAhroNjs7LkfOsqBbf9bPpm7kHw
+	 mSdVqkZWSq+zvyuh6pkYwMZW3753EgHiYDPirIGK2wOVnCl5S8W04g7c7WEcXVBwJ2P3w
+	 o6hwjjPxjFSzPotjw8uQGloAqxpihVyVqAEmt5WmiMz34NgU6lXeSKv7R/GEDlEPYfGlH
+	 x9bNNoPesAfTTOuOJMmoNWnCp7HS7MsYj9m7UsbPlMTpP0UqQIt8qNNj90b3oRYGu7jxN
+	 J8RxsjmJfH7BvbQpfK77DR6ZDou+BaRCv+4vcCKkW3F7QvgTBFwKGsiTQsgK4FFLklw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911038;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lGk6DzGqIeH8X0qN5Pi9wZf+sl+bUajLjHkU3ofXEwQ=;
-	b=Iyxi3Kuv7keTuSVLU8utQhmUPuPunEAjTswl105c22cKppAkgXjED1xDPCmvPArdxugj
-	 nvp5AHzGoXclGfZZN01+5qq9tfksFE7PCpPiiJf1LbLDRCfmDht4BooUfLTIMNAoDcgEA
-	 1XliPsbFa4ci5TlNreEqgmXfC025skjPdECJNi3acWT8nhthDBQz2k+tqI9XbyM7K6hfa
-	 Ga6w4R6D7Q5iZekgl+be5Lzx4qHxXXf8/yzCIrNTyP2ER2Y/ymsrOvyxhmPO/lLSwMIdg
-	 PYLq7A7rn+PEg8aer/j6twDKX9l4RNS08YRAhKy3fPZU4zAKPRdLbKnmTM95OCcPiSg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ALPGDy02BcdeFxui3vAxMEt8XFR1Mz3ikGLZ5rl0nRY=;
+	b=SWdibZAufoeUNOH1paivjKQWlvFvqZdupgkqTUn3gbJFE7jt8zK6RZ3/RuZfsuC5s3bH
+	 AZKK4TiKeJFbTvx7QdDIwP72aHg1YBKoGZhvH/lHkPT9WSkoRBnxsXLKjlEYiRGCiP+6n
+	 NR5YxExCBGQlaxcpbbEWm+B/magvqNFCnCOBun0lnrD5CkFNKb3au+7CVJOqmJESqxzI7
+	 xQinihaVS+KnGPhLkZ9kvgmmcrl1Vgw20t4Anq0RRWRHrYpxQqK8xVRHBIQSjTbDsNTal
+	 uiGYlxyXHxUSEBmtt5INhHdSN6Ft46Wr5OcF9Hg1Oc/1C3PL4u5yz//WyZwOfq4Md5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y3WjJLoA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kStgNEMj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46FD2606A31A;
-	Thu, 10 Dec 2026 13:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14F6D606A31D;
+	Thu, 10 Dec 2026 13:57:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y3WjJLoA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 990631F0092B;
-	Thu, 10 Dec 2026 13:57:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kStgNEMj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68F131F0092B;
+	Thu, 10 Dec 2026 13:57:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911035;
-	bh=lGk6DzGqIeH8X0qN5Pi9wZf+sl+bUajLjHkU3ofXEwQ=;
+	s=korg; t=1796911037;
+	bh=ALPGDy02BcdeFxui3vAxMEt8XFR1Mz3ikGLZ5rl0nRY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y3WjJLoAhHlmk6RYRLsCB29Ltfpc98idKm5TEwl4FrPViNc0WmHKoJk50Ei+HBbRs
-	 7pbIzZAB2bxKsnhTk3/LOKVf24kSOsNWam7v+cxsYhziQ7lKUjXA+EJD7mcKRl5fGM
-	 9Zx56yUZEssnRCJ4IKwan3ndLtdMJyFiGphu5lbw=
+	b=kStgNEMjjXDgNA87hTCxbFIB5M3jehnHWXcP3EgXlLToqah93oATwQ25PjrN1jvSO
+	 vPe4hMJgWkL1f1mQKYbVHSmueJS+BUYYnJ5ST/Y5lyYmYeciZbfNRUOtG8T2jx3clp
+	 mS90rdz+p6G7q7NeOrfGzivSYrKYzetxDRsqm2VE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Keith Busch <kbusch@kernel.org>,
+	Uma Shankar <uma.shankar@intel.com>,
+	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
+	Vidya Srinivas <vidya.srinivas@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 322/509] nvmet: introduce struct nvmet_passthru
-Date: Thu, 10 Dec 2026 14:37:49 +0100
-Message-ID: <20261210134031.886344432@linuxfoundation.org>
+Subject: [PATCH 7.3 286/509] drm/i915/cdclk: Fix 2 PPC hscale adjustment for min CDCLK
+Date: Thu, 10 Dec 2026 14:37:13 +0100
+Message-ID: <20261210134030.921170086@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -63,477 +64,117 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Nilay Shroff <nilay@linux.ibm.com>
+From: Uma Shankar <uma.shankar@intel.com>
 
-[ Upstream commit 9e7fe5ade9fd1058be20ff8cc43a944ef435662c ]
+[ Upstream commit 5e42db3b6a25a91d8361af84705a835f710a9c64 ]
 
-Currently, passthru parameters are grouped under struct nvmet_subsys.
-Since passthru can be configured through configfs and all passthru
-parameters are exposed under a separate configfs subdirectory, group
-these parameters under a new struct nvmet_passthru.
+The horizontal scaler filter works at 2 PPC, but still needs a full
+clock for a fractional shift of just one pixel. It doesn't shift by
+two pixels and re-align the taps, so the extra clock doesn't average
+out.
 
-Grouping passthru-specific parameters in a separate structure makes
-the code easier to maintain and reason about.
+Bspec now documents the downscale amount used for the min CDCLK
+calculation as:
 
-This also allows the passthru structure to be allocated on demand,
-avoiding the memory overhead for subsystems that do not use passthru.
-The structure is allocated when passthru configuration is needed and
-its configfs attributes are accessed under subsys->lock. The passthru
-configfs group is still created when the subsystem is allocated.
+  hscale_ppc = int(hscale) + min(1, ppc * frac(hscale))
+  downscale  = max(hscale_ppc, hscale * vscale)
 
-There are no functional changes intended.
+Compared to the empirical formula we have now, the fractional penalty
+is capped at one extra clock, and since the scaler filters vertically
+first the penalty does not multiply with the vertical downscale factor.
+Update the code to match.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Stable-dep-of: 24ceb59772a2 ("nvmet: use scnprintf() in the passthru device_path show")
+Platforms without 2 PPC (ppc == 1) are unaffected as the formula then
+reduces to hscale * vscale.
+
+Bspec: 68858
+Fixes: f69946f6d891 ("drm/i915/cdclk: Deal with 2 PPC hscale issues when calculating min CDCLK")
+Signed-off-by: Uma Shankar <uma.shankar@intel.com>
+Reviewed-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
+Tested-by: Vidya Srinivas <vidya.srinivas@intel.com>
+Link: https://patch.msgid.link/20261126191032.1961148-1-uma.shankar@intel.com
+(cherry picked from commit ccae40c76f58d3eca0b955e596d2d927cdb95e0a)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/configfs.c | 90 +++++++++++++++++++++++++++++-----
- drivers/nvme/target/core.c     | 12 ++++-
- drivers/nvme/target/nvmet.h    | 34 ++++++++++---
- drivers/nvme/target/passthru.c | 52 ++++++++++++--------
- 4 files changed, 148 insertions(+), 40 deletions(-)
+ drivers/gpu/drm/i915/display/intel_plane.c | 42 ++++++++++++++--------
+ 1 file changed, 27 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index 81d7ada2fa05f..de36d72cfb98c 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -913,21 +913,34 @@ static ssize_t nvmet_passthru_device_path_show(struct config_item *item,
- 		char *page)
- {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	ssize_t ret;
- 
--	return snprintf(page, PAGE_SIZE, "%s\n", subsys->passthru_ctrl_path);
-+	mutex_lock(&subsys->lock);
-+	ret = snprintf(page, PAGE_SIZE, "%s\n",
-+		       subsys->passthru && subsys->passthru->ctrl_path ?
-+		       subsys->passthru->ctrl_path : "");
-+	mutex_unlock(&subsys->lock);
-+	return ret;
+diff --git a/drivers/gpu/drm/i915/display/intel_plane.c b/drivers/gpu/drm/i915/display/intel_plane.c
+index c1c5a6128614f..67905c75e84cf 100644
+--- a/drivers/gpu/drm/i915/display/intel_plane.c
++++ b/drivers/gpu/drm/i915/display/intel_plane.c
+@@ -266,25 +266,28 @@ unsigned int intel_adjusted_rate(const struct drm_rect *src,
  }
  
- static ssize_t nvmet_passthru_device_path_store(struct config_item *item,
- 		const char *page, size_t count)
+ static unsigned int hscale_cdclk(const struct drm_rect *src,
+-				 const struct drm_rect *dst,
+-				 unsigned int ppc)
++				 const struct drm_rect *dst)
  {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	struct nvmet_passthru *passthru;
- 	size_t len;
- 	int ret;
+ 	unsigned int hscale;
  
- 	mutex_lock(&subsys->lock);
+ 	hscale = drm_rect_calc_hscale(src, dst, 0, INT_MAX);
+ 	hscale = max(hscale, 0x10000);
  
-+	passthru = nvmet_subsys_passthru(subsys);
-+	if (!passthru) {
-+		ret = -ENOMEM;
-+		goto out_unlock;
-+	}
-+
- 	ret = -EBUSY;
--	if (subsys->passthru_ctrl)
-+	if (passthru->ctrl)
- 		goto out_unlock;
- 
- 	ret = -EINVAL;
-@@ -935,10 +948,10 @@ static ssize_t nvmet_passthru_device_path_store(struct config_item *item,
- 	if (!len)
- 		goto out_unlock;
- 
--	kfree(subsys->passthru_ctrl_path);
-+	kfree(passthru->ctrl_path);
- 	ret = -ENOMEM;
--	subsys->passthru_ctrl_path = kstrndup(page, len, GFP_KERNEL);
--	if (!subsys->passthru_ctrl_path)
-+	passthru->ctrl_path = kstrndup(page, len, GFP_KERNEL);
-+	if (!passthru->ctrl_path)
- 		goto out_unlock;
- 
- 	mutex_unlock(&subsys->lock);
-@@ -954,8 +967,13 @@ static ssize_t nvmet_passthru_enable_show(struct config_item *item,
- 		char *page)
- {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	ssize_t ret;
- 
--	return sprintf(page, "%d\n", subsys->passthru_ctrl ? 1 : 0);
-+	mutex_lock(&subsys->lock);
-+	ret = sprintf(page, "%d\n",
-+		subsys->passthru && subsys->passthru->ctrl ? 1 : 0);
-+	mutex_unlock(&subsys->lock);
-+	return ret;
- }
- 
- static ssize_t nvmet_passthru_enable_store(struct config_item *item,
-@@ -980,18 +998,34 @@ CONFIGFS_ATTR(nvmet_passthru_, enable);
- static ssize_t nvmet_passthru_admin_timeout_show(struct config_item *item,
- 		char *page)
- {
--	return sprintf(page, "%u\n", to_subsys(item->ci_parent)->admin_timeout);
-+	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	ssize_t ret;
-+
-+	mutex_lock(&subsys->lock);
-+	ret = sprintf(page, "%u\n", subsys->passthru ?
-+			subsys->passthru->admin_timeout : 0);
-+	mutex_unlock(&subsys->lock);
-+	return ret;
- }
- 
- static ssize_t nvmet_passthru_admin_timeout_store(struct config_item *item,
- 		const char *page, size_t count)
- {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	struct nvmet_passthru *passthru;
- 	unsigned int timeout;
- 
- 	if (kstrtouint(page, 0, &timeout))
- 		return -EINVAL;
--	subsys->admin_timeout = timeout;
-+
-+	mutex_lock(&subsys->lock);
-+	passthru = nvmet_subsys_passthru(subsys);
-+	if (!passthru) {
-+		mutex_unlock(&subsys->lock);
-+		return -ENOMEM;
-+	}
-+	passthru->admin_timeout = timeout;
-+	mutex_unlock(&subsys->lock);
- 	return count;
- }
- CONFIGFS_ATTR(nvmet_passthru_, admin_timeout);
-@@ -999,18 +1033,34 @@ CONFIGFS_ATTR(nvmet_passthru_, admin_timeout);
- static ssize_t nvmet_passthru_io_timeout_show(struct config_item *item,
- 		char *page)
- {
--	return sprintf(page, "%u\n", to_subsys(item->ci_parent)->io_timeout);
-+	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	ssize_t ret;
-+
-+	mutex_lock(&subsys->lock);
-+	ret = sprintf(page, "%u\n",
-+		subsys->passthru ? subsys->passthru->io_timeout : 0);
-+	mutex_unlock(&subsys->lock);
-+	return ret;
- }
- 
- static ssize_t nvmet_passthru_io_timeout_store(struct config_item *item,
- 		const char *page, size_t count)
- {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	struct nvmet_passthru *passthru;
- 	unsigned int timeout;
- 
- 	if (kstrtouint(page, 0, &timeout))
- 		return -EINVAL;
--	subsys->io_timeout = timeout;
-+
-+	mutex_lock(&subsys->lock);
-+	passthru = nvmet_subsys_passthru(subsys);
-+	if (!passthru) {
-+		mutex_unlock(&subsys->lock);
-+		return -ENOMEM;
-+	}
-+	passthru->io_timeout = timeout;
-+	mutex_unlock(&subsys->lock);
- 	return count;
- }
- CONFIGFS_ATTR(nvmet_passthru_, io_timeout);
-@@ -1018,18 +1068,34 @@ CONFIGFS_ATTR(nvmet_passthru_, io_timeout);
- static ssize_t nvmet_passthru_clear_ids_show(struct config_item *item,
- 		char *page)
- {
--	return sprintf(page, "%u\n", to_subsys(item->ci_parent)->clear_ids);
-+	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	ssize_t ret;
-+
-+	mutex_lock(&subsys->lock);
-+	ret = sprintf(page, "%u\n",
-+		subsys->passthru ? subsys->passthru->clear_ids : 0);
-+	mutex_unlock(&subsys->lock);
-+	return ret;
- }
- 
- static ssize_t nvmet_passthru_clear_ids_store(struct config_item *item,
- 		const char *page, size_t count)
- {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
-+	struct nvmet_passthru *passthru;
- 	unsigned int clear_ids;
- 
- 	if (kstrtouint(page, 0, &clear_ids))
- 		return -EINVAL;
--	subsys->clear_ids = clear_ids;
-+
-+	mutex_lock(&subsys->lock);
-+	passthru = nvmet_subsys_passthru(subsys);
-+	if (!passthru) {
-+		mutex_unlock(&subsys->lock);
-+		return -ENOMEM;
-+	}
-+	passthru->clear_ids = clear_ids;
-+	mutex_unlock(&subsys->lock);
- 	return count;
- }
- CONFIGFS_ATTR(nvmet_passthru_, clear_ids);
-diff --git a/drivers/nvme/target/core.c b/drivers/nvme/target/core.c
-index 9bda7089b91b3..60d1b24e3571d 100644
---- a/drivers/nvme/target/core.c
-+++ b/drivers/nvme/target/core.c
-@@ -1656,8 +1656,16 @@ struct nvmet_ctrl *nvmet_alloc_ctrl(struct nvmet_alloc_ctrl_args *args)
- 
- #ifdef CONFIG_NVME_TARGET_PASSTHRU
- 	/* By default, set loop targets to clear IDS by default */
--	if (ctrl->port->disc_addr.trtype == NVMF_TRTYPE_LOOP)
--		subsys->clear_ids = 1;
-+	if (ctrl->port->disc_addr.trtype == NVMF_TRTYPE_LOOP) {
-+		mutex_lock(&subsys->lock);
-+		subsys->passthru = nvmet_subsys_passthru(subsys);
-+		if (!subsys->passthru) {
-+			mutex_unlock(&subsys->lock);
-+			goto out_free_ctrl;
-+		}
-+		subsys->passthru->clear_ids = 1;
-+		mutex_unlock(&subsys->lock);
-+	}
- #endif
- 
- 	INIT_WORK(&ctrl->async_event_work, nvmet_async_event_work);
-diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-index 4427814197f24..8bc242267591f 100644
---- a/drivers/nvme/target/nvmet.h
-+++ b/drivers/nvme/target/nvmet.h
-@@ -322,6 +322,14 @@ struct nvmet_ctrl {
- 	struct nvmet_pr_log_mgr pr_log_mgr;
- };
- 
-+struct nvmet_passthru {
-+	struct nvme_ctrl	*ctrl;
-+	char			*ctrl_path;
-+	unsigned int		admin_timeout;
-+	unsigned int		io_timeout;
-+	unsigned int		clear_ids;
-+};
-+
- struct nvmet_subsys {
- 	enum nvme_subsys_type	type;
- 
-@@ -361,12 +369,8 @@ struct nvmet_subsys {
- 	char			*firmware_rev;
- 
- #ifdef CONFIG_NVME_TARGET_PASSTHRU
--	struct nvme_ctrl	*passthru_ctrl;
--	char			*passthru_ctrl_path;
-+	struct nvmet_passthru	*passthru;
- 	struct config_group	passthru_group;
--	unsigned int		admin_timeout;
--	unsigned int		io_timeout;
--	unsigned int		clear_ids;
- #endif /* CONFIG_NVME_TARGET_PASSTHRU */
- 
- #ifdef CONFIG_BLK_DEV_ZONED
-@@ -805,7 +809,20 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req);
- u16 nvmet_parse_passthru_io_cmd(struct nvmet_req *req);
- static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
- {
--	return subsys->passthru_ctrl;
-+	return subsys->passthru && subsys->passthru->ctrl;
+-	/*
+-	 * Double the fractional part due to some 2 PPC granularity issue
+-	 *
+-	 * FIXME: BSpec calls for doubling only the <0.5 fractional part,
+-	 * and rounding it down to a unit fraction. In practice that is
+-	 * not sufficient, and we need a more aggressive CDCLK bump in
+-	 * many cases. The updated formula was derived empirically.
+-	 * This may need to be updated once we have better undestading
+-	 * of what's happening in the hardware...
+-	 */
+-	return (hscale & ~0xffff) + ppc * (hscale & 0xffff);
++	return hscale;
 +}
 +
-+static inline struct nvmet_passthru *nvmet_subsys_passthru(
-+		struct nvmet_subsys *subsys)
++/*
++ * Bspec: 68858
++ *
++ * The horizontal filter works at 2 PPC but still needs a full clock
++ * for a fractional shift of just 1 pixel, so the fractional part of
++ * the horizontal downscale factor costs PPC times more, but at most
++ * one full extra clock.
++ */
++static unsigned int hscale_ppc_cdclk(unsigned int hscale,
++				     unsigned int ppc)
 +{
-+	lockdep_assert_held(&subsys->lock);
++	return (hscale & ~0xffff) + min(ppc * (hscale & 0xffff), 0x10000);
+ }
+ 
+ static unsigned int vscale_cdclk(const struct drm_rect *src,
+@@ -303,10 +306,19 @@ unsigned int intel_adjusted_rate_cdclk(const struct drm_rect *src,
+ 				       unsigned int rate,
+ 				       unsigned int ppc)
+ {
+-	unsigned int hscale = hscale_cdclk(src, dst, ppc);
++	unsigned int hscale = hscale_cdclk(src, dst);
+ 	unsigned int vscale = vscale_cdclk(src, dst);
++	u64 scale;
 +
-+	if (!subsys->passthru) {
-+		subsys->passthru = kzalloc_obj(*subsys->passthru);
-+		if (!subsys->passthru)
-+			return NULL;
-+	}
-+	return subsys->passthru;
- }
- #else /* CONFIG_NVME_TARGET_PASSTHRU */
- static inline void nvmet_passthru_subsys_free(struct nvmet_subsys *subsys)
-@@ -826,6 +843,11 @@ static inline bool nvmet_is_passthru_subsys(struct nvmet_subsys *subsys)
- {
- 	return NULL;
- }
-+static inline struct nvmet_passthru *nvmet_subsys_passthru(
-+		struct nvmet_subsys *subsys)
-+{
-+	return NULL;
-+}
- #endif /* CONFIG_NVME_TARGET_PASSTHRU */
++	/*
++	 * The scaler filters vertically first, so the horizontal
++	 * PPC inefficiency doesn't multiply with the vertical
++	 * downscale factor. .32 fixed point.
++	 */
++	scale = max((u64)hscale_ppc_cdclk(hscale, ppc) << 16,
++		    mul_u32_u32(hscale, vscale));
  
- static inline bool nvmet_is_passthru_req(struct nvmet_req *req)
-diff --git a/drivers/nvme/target/passthru.c b/drivers/nvme/target/passthru.c
-index dcbe73a406c3d..e7b0d4cbfc3c2 100644
---- a/drivers/nvme/target/passthru.c
-+++ b/drivers/nvme/target/passthru.c
-@@ -26,7 +26,7 @@ void nvmet_passthrough_override_cap(struct nvmet_ctrl *ctrl)
- 	 * Multiple command set support can only be declared if the underlying
- 	 * controller actually supports it.
- 	 */
--	if (!nvme_multi_css(ctrl->subsys->passthru_ctrl))
-+	if (!nvme_multi_css(ctrl->subsys->passthru->ctrl))
- 		ctrl->cap &= ~(1ULL << 43);
+-	return DIV64_U64_ROUND_UP((u64)rate * hscale * vscale, 1ull << 32);
++	return DIV64_U64_ROUND_UP(rate * scale, 1ull << 32);
  }
  
-@@ -39,7 +39,7 @@ static u16 nvmet_passthru_override_id_descs(struct nvmet_req *req)
- 	void *data;
- 	u8 csi;
- 
--	if (!ctrl->subsys->clear_ids)
-+	if (!ctrl->subsys->passthru->clear_ids)
- 		return status;
- 
- 	data = kzalloc(NVME_IDENTIFY_DATA_SIZE, GFP_KERNEL);
-@@ -89,7 +89,7 @@ static u16 nvmet_passthru_override_id_descs(struct nvmet_req *req)
- static u16 nvmet_passthru_override_id_ctrl(struct nvmet_req *req)
- {
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
--	struct nvme_ctrl *pctrl = ctrl->subsys->passthru_ctrl;
-+	struct nvme_ctrl *pctrl = ctrl->subsys->passthru->ctrl;
- 	u16 status = NVME_SC_SUCCESS;
- 	struct nvme_id_ctrl *id;
- 	unsigned int max_hw_sectors;
-@@ -213,7 +213,7 @@ static u16 nvmet_passthru_override_id_ns(struct nvmet_req *req)
- 	 */
- 	id->mc = 0;
- 
--	if (req->sq->ctrl->subsys->clear_ids) {
-+	if (req->sq->ctrl->subsys->passthru->clear_ids) {
- 		memset(id->nguid, 0, NVME_NIDT_NGUID_LEN);
- 		memset(id->eui64, 0, NVME_NIDT_EUI64_LEN);
- 	}
-@@ -310,7 +310,8 @@ static int nvmet_passthru_map_sg(struct nvmet_req *req, struct request *rq)
- 
- static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
- {
--	struct nvme_ctrl *ctrl = nvmet_req_subsys(req)->passthru_ctrl;
-+	struct nvmet_passthru *passthru = nvmet_req_subsys(req)->passthru;
-+	struct nvme_ctrl *ctrl = passthru->ctrl;
- 	struct request_queue *q = ctrl->admin_q;
- 	struct nvme_ns *ns = NULL;
- 	struct request *rq = NULL;
-@@ -330,9 +331,9 @@ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
- 		}
- 
- 		q = ns->queue;
--		timeout = nvmet_req_subsys(req)->io_timeout;
-+		timeout = passthru->io_timeout;
- 	} else {
--		timeout = nvmet_req_subsys(req)->admin_timeout;
-+		timeout = passthru->admin_timeout;
- 	}
- 
- 	rq = blk_mq_alloc_request(q, nvme_req_op(req->cmd), 0);
-@@ -391,7 +392,7 @@ static void nvmet_passthru_execute_cmd(struct nvmet_req *req)
-  */
- static void nvmet_passthru_set_host_behaviour(struct nvmet_req *req)
- {
--	struct nvme_ctrl *ctrl = nvmet_req_subsys(req)->passthru_ctrl;
-+	struct nvme_ctrl *ctrl = nvmet_req_subsys(req)->passthru->ctrl;
- 	struct nvme_feat_host_behavior *host;
- 	u16 status = NVME_SC_INTERNAL;
- 	int ret;
-@@ -591,15 +592,17 @@ u16 nvmet_parse_passthru_admin_cmd(struct nvmet_req *req)
- 
- int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- {
-+	struct nvmet_passthru *passthru;
- 	struct nvme_ctrl *ctrl;
- 	struct file *file;
- 	int ret = -EINVAL;
- 	void *old;
- 
- 	mutex_lock(&subsys->lock);
--	if (!subsys->passthru_ctrl_path)
-+	passthru = subsys->passthru;
-+	if (!passthru || !passthru->ctrl_path)
- 		goto out_unlock;
--	if (subsys->passthru_ctrl)
-+	if (passthru->ctrl)
- 		goto out_unlock;
- 
- 	if (subsys->nr_namespaces) {
-@@ -607,7 +610,7 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 		goto out_unlock;
- 	}
- 
--	file = filp_open(subsys->passthru_ctrl_path, O_RDWR, 0);
-+	file = filp_open(passthru->ctrl_path, O_RDWR, 0);
- 	if (IS_ERR(file)) {
- 		ret = PTR_ERR(file);
- 		goto out_unlock;
-@@ -616,7 +619,7 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 	ctrl = nvme_ctrl_from_file(file);
- 	if (!ctrl) {
- 		pr_err("failed to open nvme controller %s\n",
--		       subsys->passthru_ctrl_path);
-+		       passthru->ctrl_path);
- 
- 		goto out_put_file;
- 	}
-@@ -631,7 +634,7 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 	if (old)
- 		goto out_put_file;
- 
--	subsys->passthru_ctrl = ctrl;
-+	passthru->ctrl = ctrl;
- 	subsys->ver = ctrl->vs;
- 
- 	if (subsys->ver < NVME_VS(1, 2, 1)) {
-@@ -641,7 +644,7 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 		subsys->ver = NVME_VS(1, 2, 1);
- 	}
- 	nvme_get_ctrl(ctrl);
--	__module_get(subsys->passthru_ctrl->ops->module);
-+	__module_get(passthru->ctrl->ops->module);
- 	ret = 0;
- 
- out_put_file:
-@@ -653,12 +656,17 @@ int nvmet_passthru_ctrl_enable(struct nvmet_subsys *subsys)
- 
- static void __nvmet_passthru_ctrl_disable(struct nvmet_subsys *subsys)
- {
--	if (subsys->passthru_ctrl) {
--		xa_erase(&passthru_subsystems, subsys->passthru_ctrl->instance);
--		module_put(subsys->passthru_ctrl->ops->module);
--		nvme_put_ctrl(subsys->passthru_ctrl);
-+	struct nvmet_passthru *passthru = subsys->passthru;
-+
-+	if (!passthru)
-+		return;
-+
-+	if (passthru->ctrl) {
-+		xa_erase(&passthru_subsystems, passthru->ctrl->instance);
-+		module_put(passthru->ctrl->ops->module);
-+		nvme_put_ctrl(passthru->ctrl);
- 	}
--	subsys->passthru_ctrl = NULL;
-+	passthru->ctrl = NULL;
- 	subsys->ver = NVMET_DEFAULT_VS;
- }
- 
-@@ -673,6 +681,10 @@ void nvmet_passthru_subsys_free(struct nvmet_subsys *subsys)
- {
- 	mutex_lock(&subsys->lock);
- 	__nvmet_passthru_ctrl_disable(subsys);
-+	if (subsys->passthru) {
-+		kfree(subsys->passthru->ctrl_path);
-+		kfree(subsys->passthru);
-+		subsys->passthru = NULL;
-+	}
- 	mutex_unlock(&subsys->lock);
--	kfree(subsys->passthru_ctrl_path);
- }
+ unsigned int intel_plane_pixel_rate(const struct intel_crtc_state *crtc_state,
 -- 
 2.53.0
 
