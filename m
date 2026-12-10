@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913130;
-	b=Cg7/iA7JGi3jEFxQTG4Rv28UPpGIbGGGmfYLkBL77dEQnxShIR5dcO1oEUuVb5iFSMkh
-	 RG5Zi81BPx5MszzGv2J+bXkXCQpnNuwG3M8Ti33lqbvkIs1fT/3Vq2zAhAng1iI6rBA/L
-	 9D7CdE+nk25Hx4NczvXIIlf5RrRQc0W2jYvRuq+MeeoBGHzpeE3WWvHKw2p06ZYzX1bFX
-	 kHb2P+szDKpt+UP6dg4eiohftDLPtWGmIcxBwJpFZ7xZGtKoq7GOYBuO87A6PmJeFSpNy
-	 SMZDu6HfHn08X0BLFDxRgGlrnVteLyc0yca2asvjqb/jnhJLdv3UOoJVTRmZHk6fZjw==
+	t=1796913133;
+	b=oqmp26ClINRaykjVL/mWOwxceSJ2zX3NteLgvlAnlhSdjeqhXEJfR7unxfGmYqeif5VS
+	 8yKZVZOSIGZ5wHsMROQtk2PXccZeEdXemT6793T3wDDOCBCUEhnrJRKrZ2uBZRHJIba7r
+	 1YvfRXckOWQ1GCXfencTtzWVOZ5hLWAJbqhS+H0M9nMhTgX4BjrEkLuwo8U1Jp5oXIrlh
+	 rTqU7PR+mLOn+m1TMQkmirfg7o9TPYl2PLnj2TuW32Ov20gAS9i1zQAKPF8hmyvf4yz5j
+	 Vrz4iEbp+3Agohd8hybmXywTi4eH/rBMMONoBxtwtgcnEf7f8XGNY903UNngbsHIzWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R+mEwEfoeLNqIFsOEj+v6d35K9UW+RO1E9PhWC5Q2tI=;
-	b=UNv+7cTmKoz1/Jcrh2nkG7ecH/92QhiDGiAIzExZlYSoQUTYtsTrQMLR/aaaGn/nSuNj
-	 XjZ3MfiGBe7OjTJcj3wCth1kBXfa3C229tUJiE8uT8BbDXlhyIKkTgg46Y87EwE4bm3+w
-	 IhitlNlswIbfcmvnS97o9uL3cOGjIqJdpy4nV9H30LDHT1TvBaiUVuYvwKNnBpnkjUbR6
-	 XfqXVr2lVTy6ykWIviZO8YRFPv6TFmRsTTSlQkSJgtRRIaVVJpDkndAL7EMs/0472ajfR
-	 0VEJferV7bNmY1oZ03bFOBRwyCxUD3pAXTkW1/d4aQZjui44aESlVAeVGQeamoiwWZg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uxkWYEI5k8pn42A1nlVXyRKICsdISLOKBpvyvBXiJPw=;
+	b=nAZHKmY5xoZezbGAYoi45CLOwHEl2Uwf4C+3zOOzNHv5ci5w2vnyQUtAQ487kALtUTR6
+	 dOc1z6ClZZ2A/zDlrW9MFqtmixQlDXmxjyJtTNP///TT3+Emz62QWt3S+f+duVfHYU4Sd
+	 CRpe2pqGicI8+0XLxEVlcznaiQ4rVJFIEfAfcFOo3I1ehYIwLakF3B61awMyHZTPcVf1n
+	 DdL9JzgryqhyGnGvWdwzKCUEMD1pDaZAFfURsKPunUAp0fPKDuOHezwN6ApMT5T1UML5v
+	 pxqn5LT2tkxFBoFf/Bg8mtiTDPgyn3WDiq1dcKmHbNaCd8UlQWWyjEE/zzV/K/ixgGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LcX4PCG9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Li+9MqZR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B11606A31A;
-	Thu, 10 Dec 2026 14:32:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B315606A31A;
+	Thu, 10 Dec 2026 14:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LcX4PCG9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991191F0092B;
-	Thu, 10 Dec 2026 14:32:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Li+9MqZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BDEA1F0092B;
+	Thu, 10 Dec 2026 14:32:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913130;
-	bh=R+mEwEfoeLNqIFsOEj+v6d35K9UW+RO1E9PhWC5Q2tI=;
+	s=korg; t=1796913133;
+	bh=uxkWYEI5k8pn42A1nlVXyRKICsdISLOKBpvyvBXiJPw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LcX4PCG99DdXBl6x6CdDXCEzadrd9EOrJd7+FeUX+z8kNmZtdB6D1VI5Ed5WySkpr
-	 nGAO89qyPz6u9Wreh1DHo1T1eKx+M/qv0pBPB0xydbQv04faeleiZapAa7AGr2Nbjr
-	 /ehtOiG7mB/shNEACrj0+JXIfbQd7pkmDRuzSaXY=
+	b=Li+9MqZRlDEk3Fsv1Asz/53jm/ABZX7sWSCYPg3OnQs04vNphBVW7VrAVPlxW3fwR
+	 fdVLVr5IPV1ZEayJkdPX05YoMvwX3oZ4wmJrI4qWp7Qk4uuIWugcXc594PRoHo6SmY
+	 AlBGRunOqACNheByJSTiRKG46crcTb4NVrURKoW4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Eduard Zingerman <eddyz87@gmail.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 405/588] bpf: generalize and export map_get_next_key for arrays
-Date: Thu, 10 Dec 2026 14:37:57 +0100
-Message-ID: <20261210134042.276456591@linuxfoundation.org>
+Subject: [PATCH 6.18 406/588] bpf: make bpf_insn_successors to return a pointer
+Date: Thu, 10 Dec 2026 14:37:58 +0100
+Message-ID: <20261210134042.298836326@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,6 +63,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
@@ -71,122 +72,296 @@ Content-Transfer-Encoding: 8bit
 
 From: Anton Protopopov <a.s.protopopov@gmail.com>
 
-[ Upstream commit 44481e4925327d833f2e37c8741406e4cabfe054 ]
+[ Upstream commit 2f69c5685427308d2f312646779313f3677536bc ]
 
-The kernel/bpf/array.c file defines the array_map_get_next_key()
-function which finds the next key for array maps. It actually doesn't
-use any map fields besides the generic max_entries field. Generalize
-it, and export as bpf_array_get_next_key() such that it can be
-re-used by other array-like maps.
+The bpf_insn_successors() function is used to return successors
+to a BPF instruction. So far, an instruction could have 0, 1 or 2
+successors. Prepare the verifier code to introduction of instructions
+with more than 2 successors (namely, indirect jumps).
+
+To do this, introduce a new struct, struct bpf_iarray, containing
+an array of bpf instruction indexes and make bpf_insn_successors
+to return a pointer of that type. The storage for all instructions
+is allocated in the env->succ, which holds an array of size 2,
+to be used for all instructions.
 
 Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
 Acked-by: Eduard Zingerman <eddyz87@gmail.com>
-Link: https://lore.kernel.org/r/20251019202145.3944697-4-a.s.protopopov@gmail.com
+Link: https://lore.kernel.org/r/20251019202145.3944697-10-a.s.protopopov@gmail.com
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Stable-dep-of: 3d6d222bb979 ("bpf: Take the attach type of the target for tail calls of an extension")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bpf.h   |  6 ++++++
- kernel/bpf/arraymap.c | 19 +++++++++----------
- 2 files changed, 15 insertions(+), 10 deletions(-)
+ include/linux/bpf_verifier.h | 12 +++++++-
+ kernel/bpf/liveness.c        | 36 ++++++++++++++--------
+ kernel/bpf/verifier.c        | 60 ++++++++++++++++++++++++------------
+ 3 files changed, 75 insertions(+), 33 deletions(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index d5b8d5c8de432..337f65a6473fe 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2109,6 +2109,12 @@ struct bpf_array {
- 	};
- };
+diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+index 56a6c5b8625d8..c3733c14a3b07 100644
+--- a/include/linux/bpf_verifier.h
++++ b/include/linux/bpf_verifier.h
+@@ -515,6 +515,15 @@ struct bpf_map_ptr_state {
+ #define BPF_ALU_SANITIZE		(BPF_ALU_SANITIZE_SRC | \
+ 					 BPF_ALU_SANITIZE_DST)
  
 +/*
-+ * The bpf_array_get_next_key() function may be used for all array-like
-+ * maps, i.e., maps with u32 keys with range [0 ,..., max_entries)
++ * An array of BPF instructions.
++ * Primary usage: return value of bpf_insn_successors.
 + */
-+int bpf_array_get_next_key(struct bpf_map *map, void *key, void *next_key);
++struct bpf_iarray {
++	int cnt;
++	u32 items[];
++};
 +
- #define BPF_COMPLEXITY_LIMIT_INSNS      1000000 /* yes. 1M insns */
- #define MAX_TAIL_CALL_CNT 33
+ struct bpf_insn_aux_data {
+ 	union {
+ 		enum bpf_reg_type ptr_type;	/* pointer type for load/store insns */
+@@ -840,6 +849,7 @@ struct bpf_verifier_env {
+ 	/* array of pointers to bpf_scc_info indexed by SCC id */
+ 	struct bpf_scc_info **scc_info;
+ 	u32 scc_cnt;
++	struct bpf_iarray *succ;
+ };
  
-diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
-index 859fb807ea899..9cc47e081d317 100644
---- a/kernel/bpf/arraymap.c
-+++ b/kernel/bpf/arraymap.c
-@@ -335,18 +335,17 @@ int bpf_percpu_array_copy(struct bpf_map *map, void *key, void *value)
+ static inline struct bpf_func_info_aux *subprog_aux(struct bpf_verifier_env *env, int subprog)
+@@ -1065,7 +1075,7 @@ u32 bpf_vlog_alignment(u32 pos);
+ 
+ struct bpf_subprog_info *bpf_find_containing_subprog(struct bpf_verifier_env *env, int off);
+ int bpf_jmp_offset(struct bpf_insn *insn);
+-int bpf_insn_successors(struct bpf_prog *prog, u32 idx, u32 succ[2]);
++struct bpf_iarray *bpf_insn_successors(struct bpf_verifier_env *env, u32 idx);
+ void bpf_fmt_stack_mask(char *buf, ssize_t buf_sz, u64 stack_mask);
+ bool bpf_calls_callback(struct bpf_verifier_env *env, int insn_idx);
+ bool bpf_subprog_is_global(const struct bpf_verifier_env *env, int subprog);
+diff --git a/kernel/bpf/liveness.c b/kernel/bpf/liveness.c
+index 1e6538f59a786..78fbde2d2b96a 100644
+--- a/kernel/bpf/liveness.c
++++ b/kernel/bpf/liveness.c
+@@ -34,7 +34,7 @@
+  *   - read and write marks propagation.
+  * - The propagation phase is a textbook live variable data flow analysis:
+  *
+- *     state[cc, i].live_after = U [state[cc, s].live_before for s in insn_successors(i)]
++ *     state[cc, i].live_after = U [state[cc, s].live_before for s in bpf_insn_successors(i)]
+  *     state[cc, i].live_before =
+  *       (state[cc, i].live_after / state[cc, i].must_write) U state[i].may_read
+  *
+@@ -54,7 +54,7 @@
+  *   The equation for "must_write_acc" propagation looks as follows:
+  *
+  *     state[cc, i].must_write_acc =
+- *       ∩ [state[cc, s].must_write_acc for s in insn_successors(i)]
++ *       ∩ [state[cc, s].must_write_acc for s in bpf_insn_successors(i)]
+  *       U state[cc, i].must_write
+  *
+  *   (An intersection of all "must_write_acc" for instruction successors
+@@ -447,7 +447,12 @@ int bpf_jmp_offset(struct bpf_insn *insn)
+ __diag_push();
+ __diag_ignore_all("-Woverride-init", "Allow field initialization overrides for opcode_info_tbl");
+ 
+-inline int bpf_insn_successors(struct bpf_prog *prog, u32 idx, u32 succ[2])
++/*
++ * Returns an array of instructions succ, with succ->items[0], ...,
++ * succ->items[n-1] with successor instructions, where n=succ->cnt
++ */
++inline struct bpf_iarray *
++bpf_insn_successors(struct bpf_verifier_env *env, u32 idx)
+ {
+ 	static const struct opcode_info {
+ 		bool can_jump;
+@@ -474,19 +479,25 @@ inline int bpf_insn_successors(struct bpf_prog *prog, u32 idx, u32 succ[2])
+ 		_J(BPF_JSET,  {.can_jump = true,  .can_fallthrough = true}),
+ 	#undef _J
+ 	};
++	struct bpf_prog *prog = env->prog;
+ 	struct bpf_insn *insn = &prog->insnsi[idx];
+ 	const struct opcode_info *opcode_info;
+-	int i = 0, insn_sz;
++	struct bpf_iarray *succ;
++	int insn_sz;
++
++	/* pre-allocated array of size up to 2; reset cnt, as it may have been used already */
++	succ = env->succ;
++	succ->cnt = 0;
+ 
+ 	opcode_info = &opcode_info_tbl[BPF_CLASS(insn->code) | BPF_OP(insn->code)];
+ 	insn_sz = bpf_is_ldimm64(insn) ? 2 : 1;
+ 	if (opcode_info->can_fallthrough)
+-		succ[i++] = idx + insn_sz;
++		succ->items[succ->cnt++] = idx + insn_sz;
+ 
+ 	if (opcode_info->can_jump)
+-		succ[i++] = idx + bpf_jmp_offset(insn) + 1;
++		succ->items[succ->cnt++] = idx + bpf_jmp_offset(insn) + 1;
+ 
+-	return i;
++	return succ;
  }
  
- /* Called from syscall */
--static int array_map_get_next_key(struct bpf_map *map, void *key, void *next_key)
-+int bpf_array_get_next_key(struct bpf_map *map, void *key, void *next_key)
- {
--	struct bpf_array *array = container_of(map, struct bpf_array, map);
- 	u32 index = key ? *(u32 *)key : U32_MAX;
- 	u32 *next = (u32 *)next_key;
+ __diag_pop();
+@@ -546,11 +557,12 @@ static inline bool update_insn(struct bpf_verifier_env *env,
+ 	struct bpf_insn_aux_data *aux = env->insn_aux_data;
+ 	u64 new_before, new_after, must_write_acc;
+ 	struct per_frame_masks *insn, *succ_insn;
+-	u32 succ_num, s, succ[2];
++	struct bpf_iarray *succ;
++	u32 s;
+ 	bool changed;
  
--	if (index >= array->map.max_entries) {
-+	if (index >= map->max_entries) {
- 		*next = 0;
- 		return 0;
+-	succ_num = bpf_insn_successors(env->prog, insn_idx, succ);
+-	if (unlikely(succ_num == 0))
++	succ = bpf_insn_successors(env, insn_idx);
++	if (succ->cnt == 0)
+ 		return false;
+ 
+ 	changed = false;
+@@ -562,8 +574,8 @@ static inline bool update_insn(struct bpf_verifier_env *env,
+ 	 * of successors plus all "must_write" slots of instruction itself.
+ 	 */
+ 	must_write_acc = U64_MAX;
+-	for (s = 0; s < succ_num; ++s) {
+-		succ_insn = get_frame_masks(instance, frame, succ[s]);
++	for (s = 0; s < succ->cnt; ++s) {
++		succ_insn = get_frame_masks(instance, frame, succ->items[s]);
+ 		new_after |= succ_insn->live_before;
+ 		must_write_acc &= succ_insn->must_write_acc;
  	}
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 172558dd3c28a..9b077a48b332b 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -18415,6 +18415,22 @@ static int mark_fastcall_patterns(struct bpf_verifier_env *env)
+ 	return 0;
+ }
  
--	if (index == array->map.max_entries - 1)
-+	if (index == map->max_entries - 1)
- 		return -ENOENT;
++static struct bpf_iarray *iarray_realloc(struct bpf_iarray *old, size_t n_elem)
++{
++	size_t new_size = sizeof(struct bpf_iarray) + n_elem * sizeof(old->items[0]);
++	struct bpf_iarray *new;
++
++	new = kvrealloc(old, new_size, GFP_KERNEL_ACCOUNT);
++	if (!new) {
++		/* this is what callers always want, so simplify the call site */
++		kvfree(old);
++		return NULL;
++	}
++
++	new->cnt = n_elem;
++	return new;
++}
++
+ /* Visits the instruction at index t and returns one of the following:
+  *  < 0 - an error occurred
+  *  DONE_EXPLORING - the instruction was fully explored
+@@ -18638,8 +18654,9 @@ static int check_cfg(struct bpf_verifier_env *env)
+  */
+ static int compute_postorder(struct bpf_verifier_env *env)
+ {
+-	u32 cur_postorder, i, top, stack_sz, s, succ_cnt, succ[2];
++	u32 cur_postorder, i, top, stack_sz, s;
+ 	int *stack = NULL, *postorder = NULL, *state = NULL;
++	struct bpf_iarray *succ;
  
- 	*next = index + 1;
-@@ -796,7 +795,7 @@ const struct bpf_map_ops array_map_ops = {
- 	.map_alloc_check = array_map_alloc_check,
- 	.map_alloc = array_map_alloc,
- 	.map_free = array_map_free,
--	.map_get_next_key = array_map_get_next_key,
-+	.map_get_next_key = bpf_array_get_next_key,
- 	.map_release_uref = array_map_free_internal_structs,
- 	.map_lookup_elem = array_map_lookup_elem,
- 	.map_update_elem = array_map_update_elem,
-@@ -822,7 +821,7 @@ const struct bpf_map_ops percpu_array_map_ops = {
- 	.map_alloc_check = array_map_alloc_check,
- 	.map_alloc = array_map_alloc,
- 	.map_free = array_map_free,
--	.map_get_next_key = array_map_get_next_key,
-+	.map_get_next_key = bpf_array_get_next_key,
- 	.map_lookup_elem = percpu_array_map_lookup_elem,
- 	.map_gen_lookup = percpu_array_map_gen_lookup,
- 	.map_update_elem = array_map_update_elem,
-@@ -1213,7 +1212,7 @@ const struct bpf_map_ops prog_array_map_ops = {
- 	.map_poke_track = prog_array_map_poke_track,
- 	.map_poke_untrack = prog_array_map_poke_untrack,
- 	.map_poke_run = prog_array_map_poke_run,
--	.map_get_next_key = array_map_get_next_key,
-+	.map_get_next_key = bpf_array_get_next_key,
- 	.map_lookup_elem = fd_array_map_lookup_elem,
- 	.map_delete_elem = fd_array_map_delete_elem,
- 	.map_fd_get_ptr = prog_fd_array_get_ptr,
-@@ -1317,7 +1316,7 @@ const struct bpf_map_ops perf_event_array_map_ops = {
- 	.map_alloc_check = fd_array_map_alloc_check,
- 	.map_alloc = array_map_alloc,
- 	.map_free = perf_event_fd_array_map_free,
--	.map_get_next_key = array_map_get_next_key,
-+	.map_get_next_key = bpf_array_get_next_key,
- 	.map_lookup_elem = fd_array_map_lookup_elem,
- 	.map_delete_elem = fd_array_map_delete_elem,
- 	.map_fd_get_ptr = perf_event_fd_array_get_ptr,
-@@ -1353,7 +1352,7 @@ const struct bpf_map_ops cgroup_array_map_ops = {
- 	.map_alloc_check = fd_array_map_alloc_check,
- 	.map_alloc = array_map_alloc,
- 	.map_free = cgroup_fd_array_free,
--	.map_get_next_key = array_map_get_next_key,
-+	.map_get_next_key = bpf_array_get_next_key,
- 	.map_lookup_elem = fd_array_map_lookup_elem,
- 	.map_delete_elem = fd_array_map_delete_elem,
- 	.map_fd_get_ptr = cgroup_fd_array_get_ptr,
-@@ -1438,7 +1437,7 @@ const struct bpf_map_ops array_of_maps_map_ops = {
- 	.map_alloc_check = fd_array_map_alloc_check,
- 	.map_alloc = array_of_map_alloc,
- 	.map_free = array_of_map_free,
--	.map_get_next_key = array_map_get_next_key,
-+	.map_get_next_key = bpf_array_get_next_key,
- 	.map_lookup_elem = array_of_map_lookup_elem,
- 	.map_delete_elem = fd_array_map_delete_elem,
- 	.map_fd_get_ptr = bpf_map_fd_get_ptr,
+ 	postorder = kvcalloc(env->prog->len, sizeof(int), GFP_KERNEL_ACCOUNT);
+ 	state = kvcalloc(env->prog->len, sizeof(int), GFP_KERNEL_ACCOUNT);
+@@ -18663,11 +18680,11 @@ static int compute_postorder(struct bpf_verifier_env *env)
+ 				stack_sz--;
+ 				continue;
+ 			}
+-			succ_cnt = bpf_insn_successors(env->prog, top, succ);
+-			for (s = 0; s < succ_cnt; ++s) {
+-				if (!state[succ[s]]) {
+-					stack[stack_sz++] = succ[s];
+-					state[succ[s]] |= DISCOVERED;
++			succ = bpf_insn_successors(env, top);
++			for (s = 0; s < succ->cnt; ++s) {
++				if (!state[succ->items[s]]) {
++					stack[stack_sz++] = succ->items[s];
++					state[succ->items[s]] |= DISCOVERED;
+ 				}
+ 			}
+ 			state[top] |= EXPLORED;
+@@ -25171,14 +25188,13 @@ static int compute_live_registers(struct bpf_verifier_env *env)
+ 		for (i = 0; i < env->cfg.cur_postorder; ++i) {
+ 			int insn_idx = env->cfg.insn_postorder[i];
+ 			struct insn_live_regs *live = &state[insn_idx];
+-			int succ_num;
+-			u32 succ[2];
++			struct bpf_iarray *succ;
+ 			u16 new_out = 0;
+ 			u16 new_in = 0;
+ 
+-			succ_num = bpf_insn_successors(env->prog, insn_idx, succ);
+-			for (int s = 0; s < succ_num; ++s)
+-				new_out |= state[succ[s]].in;
++			succ = bpf_insn_successors(env, insn_idx);
++			for (int s = 0; s < succ->cnt; ++s)
++				new_out |= state[succ->items[s]].in;
+ 			new_in = (new_out & ~live->def) | live->use;
+ 			if (new_out != live->out || new_in != live->in) {
+ 				live->in = new_in;
+@@ -25231,11 +25247,11 @@ static int compute_scc(struct bpf_verifier_env *env)
+ 	const u32 insn_cnt = env->prog->len;
+ 	int stack_sz, dfs_sz, err = 0;
+ 	u32 *stack, *pre, *low, *dfs;
+-	u32 succ_cnt, i, j, t, w;
++	u32 i, j, t, w;
+ 	u32 next_preorder_num;
+ 	u32 next_scc_id;
+ 	bool assign_scc;
+-	u32 succ[2];
++	struct bpf_iarray *succ;
+ 
+ 	next_preorder_num = 1;
+ 	next_scc_id = 1;
+@@ -25342,12 +25358,12 @@ static int compute_scc(struct bpf_verifier_env *env)
+ 				stack[stack_sz++] = w;
+ 			}
+ 			/* Visit 'w' successors */
+-			succ_cnt = bpf_insn_successors(env->prog, w, succ);
+-			for (j = 0; j < succ_cnt; ++j) {
+-				if (pre[succ[j]]) {
+-					low[w] = min(low[w], low[succ[j]]);
++			succ = bpf_insn_successors(env, w);
++			for (j = 0; j < succ->cnt; ++j) {
++				if (pre[succ->items[j]]) {
++					low[w] = min(low[w], low[succ->items[j]]);
+ 				} else {
+-					dfs[dfs_sz++] = succ[j];
++					dfs[dfs_sz++] = succ->items[j];
+ 					goto dfs_continue;
+ 				}
+ 			}
+@@ -25364,8 +25380,8 @@ static int compute_scc(struct bpf_verifier_env *env)
+ 			 * or if component has a self reference.
+ 			 */
+ 			assign_scc = stack[stack_sz - 1] != w;
+-			for (j = 0; j < succ_cnt; ++j) {
+-				if (succ[j] == w) {
++			for (j = 0; j < succ->cnt; ++j) {
++				if (succ->items[j] == w) {
+ 					assign_scc = true;
+ 					break;
+ 				}
+@@ -25427,6 +25443,9 @@ int bpf_check(struct bpf_prog **prog, union bpf_attr *attr, bpfptr_t uattr, __u3
+ 		goto err_free_env;
+ 	for (i = 0; i < len; i++)
+ 		env->insn_aux_data[i].orig_idx = i;
++	env->succ = iarray_realloc(NULL, 2);
++	if (!env->succ)
++		goto err_free_env;
+ 	env->prog = *prog;
+ 	env->ops = bpf_verifier_ops[env->prog->type];
+ 
+@@ -25675,6 +25694,7 @@ int bpf_check(struct bpf_prog **prog, union bpf_attr *attr, bpfptr_t uattr, __u3
+ 	bpf_stack_liveness_free(env);
+ 	kvfree(env->cfg.insn_postorder);
+ 	kvfree(env->scc_info);
++	kvfree(env->succ);
+ 	kvfree(env);
+ 	return ret;
+ }
 -- 
 2.53.0
 
