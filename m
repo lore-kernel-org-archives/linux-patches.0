@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917102;
-	b=TKXkR/fXWjgLofls/VSLFPwnqJ8X0qk2YReZ+KC00FI226mPRtms/r0CSmj2huOZdpFc
-	 mSkjv33KMf/Vz2puXH5vJa2JTvxVokVTgrl1WhkWmiD83yTWz/7+QAgK9nakHiM4nj887
-	 A3ZF8mGYpsN+nNpXz5jwBSxCRtgJ5Kpr22Ft3wNQ/jLVurUtWoUKQOHUBikF6f7BWACiv
-	 S3o7DEZSlfGAobTCwAvhZaeQOvbGdXcbuLiPz2vv2lcHEk7+E1Zt1Nz9+gTFdRl3N1bzM
-	 Xs3vy9IY9hN3OU0J0+bXEMsiq8wxUisA+UjlwaVS0Sq2ACeDxmx9dN3v66+ReKgY28g==
+	t=1796917105;
+	b=UgtqnLjNv4TcAV5Y9HZ1Vgx9SL4TzulYN7Kf+U5C7P2LUlVNc+noKM/q8phbBN6eZyOK
+	 yC5binIr23kRTAgDInW42EpyVvHhc336YDKCQmz2wiXDyjr84Dl+V5RGDQqW5mG4I0hXO
+	 RRhu689py8OTtMxZioAh3bTA0D+DCzGUqzQGCjcFqAna9fcN57ovHvksSJdz2Mz/BLh0+
+	 U/1d1l9xc/pNKllOwng+4s0W1EEiyDfL5fOLLuLOIOiGbgltyKclxxwjI3hneYnU4EjbP
+	 EjQOM+/uKRMXvNt+UKlw3R/BatvTkxAwIJHdkuHOsXfWPYNW8zlmAbxsiAk+zEl/lpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917105;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SotNBGJsStpbNHUxqLXAqFze4zx0ucIm8fGewjlA8VM=;
-	b=I403LghJVfmlqK4ONKPWrYfnShtGJcHQaQFJ/jMieoVvSMBkG8pOiqhjP/2y0zBidx1G
-	 fpZ2ZoVzH2AHCe3/FP9nsTxv4nWjl9x82UyGMBhKMt0yOjVvK+DTebY5tcS8PowaEeVM8
-	 HxgewodXkrYp2PnFT9cRW/xOKFNTuDxOxu+AH0gtlNiDvJFTJvQkOVm92a+H65la6Dklh
-	 ldGRCq/PhMZfnIVWRfvv84QTw5HFdlMoUlkYenTIHkW1okhw82kEm39xnAIwQxT0iGmi8
-	 1ueIBsXiuf7nfvOzHgZSQ9c22N9NleGU1nwxqfXjReYgHwHN4wVt1ndo9s2ZcAgg/hg==
+	bh=gB0FWbg60+cRVsh/nKdUOmOj9LnK1PKmjAlkcutbNIU=;
+	b=cUo6nu7aVpvYLzPF4jlZHqDXtkU5eFjxOyPIf+bFNDR2t9MVgSsO7SvVFCGyeA4KfS6J
+	 /Ihwt7/ViwqyC9Xh7FD9kJikOJhA3oU08UvSOYfhQ8y/q7D+WpCjvKHBzeuKCq00ylLqF
+	 Ca7X4IP3nUnWEPS2fzobcZNorG0vzesvcSCkhpuZNidgqyFD+q7jpRo/8+E0C7FGYQSvM
+	 jz9ERIS/dYRk1G8+wFSc18NI8xZQCrzy11aULgAE0OuuCr34BwlExhAiJleoBdyRLJgWK
+	 QWhKLqDytwhm+reJ941tPo/6swK2OBTDwrTgcjkHhqa3eyCFX2ZDN1c2NuWbyouwI1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kEc7Sjcp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uDFboM36;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5D83606A327;
-	Thu, 10 Dec 2026 15:38:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8F2606A325;
+	Thu, 10 Dec 2026 15:38:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kEc7Sjcp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131F21F0092B;
-	Thu, 10 Dec 2026 15:38:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uDFboM36
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E09CC1F00A04;
+	Thu, 10 Dec 2026 15:38:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917102;
-	bh=SotNBGJsStpbNHUxqLXAqFze4zx0ucIm8fGewjlA8VM=;
+	s=korg; t=1796917105;
+	bh=gB0FWbg60+cRVsh/nKdUOmOj9LnK1PKmjAlkcutbNIU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kEc7SjcpSBvafqe2dpMSpUNHBrg5NHGB1EJXEGt0WJM8CM0bOWO58GeeZwMXeqqDb
-	 KRXE7qeC1kfTRQkEmWYail0OHMoG7s3HYIIkytslDof6AKaiTzagryYOcYLDoznnn+
-	 40yWBXTpNYtkHBWcmBlJvsGy6ND0FC8De/XR5FRc=
+	b=uDFboM36Rl8wyWXg4p996A4KdJut5uytFBx+sHZLzWmrfX7lTw4BqKNvtRFFBqGnj
+	 0YrAX9jaP2oeEM6g9DcYuAuAFbnHOAr8J2ewZguWt7BHdomT/MydxxYloPCw1F7oOw
+	 Ghw/6Nhjc47LBd5VvKfDzhCzvVXQxyLCgxGuIvOE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 112/443] inet: release newly acquired port on inet_csk_listen_start() hash error
-Date: Thu, 10 Dec 2026 14:35:15 +0100
-Message-ID: <20261210134023.008795476@linuxfoundation.org>
+	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 113/443] kcm: reject TLS on attached TCP sockets
+Date: Thu, 10 Dec 2026 14:35:16 +0100
+Message-ID: <20261210134023.034486015@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,73 +67,160 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Rishikesh Jethwani <rjethwani@purestorage.com>
 
-commit 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b upstream.
+commit 746dbdc5fa60f29bab06c08f2126f3ae7ee92506 upstream.
 
-When inet_csk_listen_start() is called on a socket that has not been
-explicitly bound, sk->sk_prot->get_port() allocates an ephemeral port
-and links the socket into bhash and bhash2 without setting
-SOCK_BINDPORT_LOCK. If sk->sk_prot->hash() then fails (for example, when
-a prior failed connect() left icsk->unhashed_state set to TCP_SYN_SENT
-so inet_hash() returns -EINVAL), inet_csk_listen_start() resets sk_state
-to TCP_CLOSE and returns the error without releasing the newly acquired
-port.
+Neither kcm_attach() nor tls_init() rejects the other, so KCM and kTLS RX
+can be stacked on the same TCP socket in either order. This breaks in
+several ways:
 
-Because inet->inet_num remains non-zero while SOCK_BINDPORT_LOCK is
-unset, a subsequent Fast Open connect on a dual-stack AF_INET6 socket
-can update sk_v6_rcv_saddr via tcp_v4_connect() without rehashing the
-bhash2 entry. Disconnecting with AF_UNSPEC then invokes
-__inet_put_port(), which locks the new address's bhash2 bucket while
-unlinking and freeing tb2 from the original bhash2 bucket without
-holding its spinlock.
+- KCM calls read_sock() from its receive callback in atomic context.
+  With kTLS RX this reaches tls_sw_read_sock(), which can sleep.
+- Before tls_sw_read_sock() existed, read_sock was tcp_read_sock(), so
+  KCM consumed raw ciphertext from the receive queue that TLS parses.
+- Both install socket callbacks. kcm_unattach() restores the pre-KCM
+  sk_data_ready over tls_data_ready, so TLS RX stops getting notified.
 
-Record whether icsk->icsk_bind_hash was already populated before
-get_port(). If sk->sk_prot->hash() fails on a newly bound socket, call
-inet_put_port(sk) and clear inet->inet_sport before transitioning back
-to TCP_CLOSE. Explicitly bound sockets retain their port.
+The sleep in atomic context was reproduced on an unmodified kernel with
+CONFIG_DEBUG_ATOMIC_SLEEP.
 
-Fixes: 28044fc1d495 ("net: Add a bhash2 table hashed by port and address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261124180600.71138-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reject sockets with a ULP in kcm_attach(), and make tls_init() fail while
+KCM is attached. A tcp_sock boolean, present when CONFIG_AF_KCM is
+enabled, tracks attachment. It is set and cleared under the transport
+socket lock.
+
+Also switch the transport check to sk_is_tcp(). The family and protocol
+checks alone also accept raw IPPROTO_TCP sockets, which have no tcp_sock.
+
+Validated with KASAN and lockdep: connected IPv4/IPv6 raw sockets, both
+attach orders, detach, and concurrent installation.
+
+Backports without commit 8cc3aef0cb198 ("tcp: Do not allow buggy
+transitions between ehash and lhash2.") must also prevent attached
+sockets from becoming listeners after disconnect.
+
+Fixes: c46234ebb4d1 ("tls: RX path for ktls")
+Cc: <stable@vger.kernel.org> # needs 8cc3aef0cb198 or equivalent, see above
+Link: https://lore.kernel.org/netdev/3108e934-ec00-458b-8720-450554b35b55@linux.dev/
+Signed-off-by: Rishikesh Jethwani <rjethwani@purestorage.com>
+Link: https://patch.msgid.link/20261116190111.3317976-1-rjethwani@purestorage.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/inet_connection_sock.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ Documentation/networking/kcm.rst |    3 +++
+ include/linux/tcp.h              |    3 +++
+ include/net/tcp.h                |    9 +++++++++
+ net/kcm/kcmsock.c                |   16 +++++++++++++---
+ net/tls/tls_main.c               |    3 +++
+ 5 files changed, 31 insertions(+), 3 deletions(-)
 
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1307,6 +1307,7 @@ int inet_csk_listen_start(struct sock *s
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
- 	struct inet_sock *inet = inet_sk(sk);
-+	bool bound;
- 	int err;
+--- a/Documentation/networking/kcm.rst
++++ b/Documentation/networking/kcm.rst
+@@ -167,6 +167,9 @@ The kcm_attach structure contains:
+   - fd: file descriptor for TCP socket being attached
+   - bpf_prog_fd: file descriptor for compiled BPF program downloaded
  
- 	err = inet_ulp_can_listen(sk);
-@@ -1323,6 +1324,7 @@ int inet_csk_listen_start(struct sock *s
- 	 * It is OK, because this socket enters to hash table only
- 	 * after validation is complete.
- 	 */
-+	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
- 	err = sk->sk_prot->get_port(sk, inet->inet_num);
- 	if (!err) {
-@@ -1333,6 +1335,11 @@ int inet_csk_listen_start(struct sock *s
- 
- 		if (likely(!err))
- 			return 0;
++The transport socket must be a TCP stream socket with no TCP ULP installed.
++TLS cannot be enabled on a transport socket while it is attached to KCM.
 +
-+		if (!bound) {
-+			inet_put_port(sk);
-+			inet->inet_sport = 0;
-+		}
+ Unattach transport sockets
+ --------------------------
+ 
+--- a/include/linux/tcp.h
++++ b/include/linux/tcp.h
+@@ -429,6 +429,9 @@ struct tcp_sock {
+ #if IS_ENABLED(CONFIG_MPTCP)
+ 	bool	is_mptcp;
+ #endif
++#if IS_ENABLED(CONFIG_AF_KCM)
++	bool	kcm_attached;
++#endif
+ #if IS_ENABLED(CONFIG_SMC)
+ 	bool	(*smc_hs_congested)(const struct sock *sk);
+ 	bool	syn_smc;	/* SYN includes SMC */
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -2363,6 +2363,15 @@ void tcp_cleanup_ulp(struct sock *sk);
+ void tcp_update_ulp(struct sock *sk, struct proto *p,
+ 		    void (*write_space)(struct sock *sk));
+ 
++static inline bool tcp_kcm_attached(const struct sock *sk)
++{
++#if IS_ENABLED(CONFIG_AF_KCM)
++	return tcp_sk(sk)->kcm_attached;
++#else
++	return false;
++#endif
++}
++
+ #define MODULE_ALIAS_TCP_ULP(name)				\
+ 	__MODULE_INFO(alias, alias_userspace, name);		\
+ 	__MODULE_INFO(alias, alias_tcp_ulp, "tcp-ulp-" name)
+--- a/net/kcm/kcmsock.c
++++ b/net/kcm/kcmsock.c
+@@ -28,6 +28,7 @@
+ #include <net/kcm.h>
+ #include <net/netns/generic.h>
+ #include <net/sock.h>
++#include <net/tcp.h>
+ #include <uapi/linux/kcm.h>
+ 
+ unsigned int kcm_net_id;
+@@ -1377,9 +1378,10 @@ static int kcm_attach(struct socket *soc
+ 
+ 	lock_sock(csk);
+ 
+-	/* Only allow TCP sockets to be attached for now */
+-	if ((csk->sk_family != AF_INET && csk->sk_family != AF_INET6) ||
+-	    csk->sk_protocol != IPPROTO_TCP) {
++	/* Only allow TCP sockets to be attached for now. A raw socket
++	 * created with IPPROTO_TCP has that sk_protocol but no icsk.
++	 */
++	if (!sk_is_tcp(csk)) {
+ 		err = -EOPNOTSUPP;
+ 		goto out;
+ 	}
+@@ -1390,6 +1392,12 @@ static int kcm_attach(struct socket *soc
+ 		goto out;
  	}
  
- 	inet_sk_set_state(sk, TCP_CLOSE);
++	/* KCM and ULPs cannot share the receive path and socket callbacks. */
++	if (inet_csk_has_ulp(csk)) {
++		err = -EOPNOTSUPP;
++		goto out;
++	}
++
+ 	psock = kmem_cache_zalloc(kcm_psockp, GFP_KERNEL);
+ 	if (!psock) {
+ 		err = -ENOMEM;
+@@ -1423,6 +1431,7 @@ static int kcm_attach(struct socket *soc
+ 	psock->save_write_space = csk->sk_write_space;
+ 	psock->save_state_change = csk->sk_state_change;
+ 	csk->sk_user_data = psock;
++	tcp_sk(csk)->kcm_attached = true;
+ 	WRITE_ONCE(csk->sk_data_ready, psock_data_ready);
+ 	WRITE_ONCE(csk->sk_write_space, psock_write_space);
+ 	csk->sk_state_change = psock_state_change;
+@@ -1504,6 +1513,7 @@ static void kcm_unattach(struct kcm_psoc
+ 	WRITE_ONCE(csk->sk_write_space, psock->save_write_space);
+ 	csk->sk_state_change = psock->save_state_change;
+ 	strp_stop(&psock->strp);
++	tcp_sk(csk)->kcm_attached = false;
+ 
+ 	if (WARN_ON(psock->rx_kcm)) {
+ 		write_unlock_bh(&csk->sk_callback_lock);
+--- a/net/tls/tls_main.c
++++ b/net/tls/tls_main.c
+@@ -1074,6 +1074,9 @@ static int tls_init(struct sock *sk)
+ 	if (sk->sk_state != TCP_ESTABLISHED)
+ 		return -ENOTCONN;
+ 
++	if (tcp_kcm_attached(sk))
++		return -EBUSY;
++
+ 	/* allocate tls context */
+ 	write_lock_bh(&sk->sk_callback_lock);
+ 	ctx = tls_ctx_create(sk);
 
 
