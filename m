@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913383;
-	b=PFs/42pv8cNSqnlvFxHdguWeogK0mQz+U5zaF1fUR5MPhzUC904PWJWi2zzq2khwmdza
-	 Cy6FJpUHPJLulAWthBJiB6FvlmrPMT/wPavBO5QwMuCNIZMAa7/9afQX1pleJt0TpN6TU
-	 MBp5s9lPcPpNKPMxGbNtxLpLnaxixi18kTOIfRfCBf1r9wpFl2QfyADeOKr5TdJHVDDmz
-	 bEbyNtCHAqi2u/6QVcvHbbjKz3XI/J5hLT4sBtAWfF8dS5WNPJxYI0WWYZG0LrK/hDtAR
-	 QePBazao8viGuYRxDZuAMaC/Zd22i2CMuYfjxm4sb+r1lfQE9JQu0S/wU2A6Hg5iWIA==
+	t=1796913386;
+	b=qS/nWXdrSBwLNmOHpVFxFOMKUjTHw1kUW133V5zw4x0XAdrLxGGoH7DEjrO//e2rY1jv
+	 VEHhqBj7Z/ZEVsaH/4P7k3zWRDsTfsSaj1rDBW95xkS2L3Yb04fZOGhIiwIhUrwgBYjrZ
+	 aVXH+eMHeeOwHHI6uGPRWBicXQdH0z/8qSN7DjXaPX9rG3ySKuiRrgww8lzRJBrYu2LvB
+	 rgeQd9k4XQvaXm1VHTTnxn3n0ihIMGM7OHzSQTZ9IVOFY73Bj9s5fV9HnRyjrxU2jSDUK
+	 cK0QDoYlVyBNLyqz1IOCAGejdkf9E0ixTiVKgWfCoo5EF4EJXcGjk3l88slSJDeexCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913383;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913386;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5vcvrq70sAt4DFPRrydzaEL8Xfmt1P9IiWqhFHEWdoM=;
-	b=fexQ+ipPyQl0baWZji8iAD+r7WNTRIuVZLI1QQIT78F6+VzYZIZEZQEqqErvtfFGG+VG
-	 kFfqjcmCk+4KbrVk9iiTtMkPz0521hrWvI8rWE/M1AGz/UNDqPL2J2Oyr3A0Ey5FxJGCH
-	 +/E9jhkcAquwtWZX/SDtLXLO4skyawv2USFBpz5qV0rG6Yg/wu9gh6kTya/tcedci2as+
-	 PHbX0BU2LAAEHZ4fMKtBYSITXYHkGv6wS9loO+sHt3t3Nc2ZSbvDUDg3m1j21Qc1JOda4
-	 9aysDM3DIyIlvrvGceM3twYyAbZoG2Kgr4zii/1QI2pu5l5sVAbFJIXcz06ImaoDWdA==
+	bh=qumCCUrLQjpPy1j7z4lLT/SS5nIbKw/zaM/j77vAhHM=;
+	b=oIV5tkjBDwjWRQvGD5Fg5OfKbUPKGnI5CenvtbCtYK/5DglIm9RCw6WNGQ8oQyaKzzau
+	 JVCDsE2N0W8ai7ztvxMubfxrbdWuWHA6BWEdvwAEPt++xhEpdAxVnml5VveoZb67mVcFA
+	 568zid56tw9q/kDpcF9+n0mHYE2FwGKhCDrf3hS1IVO0Y9+7frLQ29Sra8TwGKVu3Ws/s
+	 09PJ9sr9eaVIjmh1EBoXxW2SX9vDQbV4k+wKj7KocOAj3c5cF7wj5MJeasLKnIVwurmzu
+	 5LMo4ojPsfN63PwZ/v4Ugovfi+vm1oZMh5sAIIoA37RgVNX/SGR4lcp8iEa3Ym1KuRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjqzGMsF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZb2+FaS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B14606A31A;
-	Thu, 10 Dec 2026 14:36:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDD6606A31A;
+	Thu, 10 Dec 2026 14:36:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GjqzGMsF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB9441F00936;
-	Thu, 10 Dec 2026 14:36:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZb2+FaS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 775C41F0092B;
+	Thu, 10 Dec 2026 14:36:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913383;
-	bh=5vcvrq70sAt4DFPRrydzaEL8Xfmt1P9IiWqhFHEWdoM=;
+	s=korg; t=1796913386;
+	bh=qumCCUrLQjpPy1j7z4lLT/SS5nIbKw/zaM/j77vAhHM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GjqzGMsF8yeNiG0Rx+SPcFcUPbLFQk33dNf0110YHWEdT/aEUGb28gNPifNpVDJAQ
-	 ERaW97CmUloDp1XmL0erJ1ZV+HJKQvSoYXfe4wXKeroyZdEPRiCIm5xMr2g5lcqMMQ
-	 pjUyHqA9RgMCFqgHyKyXkmjej18KUU590UsnLCLM=
+	b=BZb2+FaSLPx7kbXHPgUp7snzpemgQpcICgsupNSqx1fg+dlbaKmLyBjpqcgwYBIrb
+	 D9227NZSq43+MuL5ENBuVYXA3Mtx9PjFBaWAWHy7QC3M5IcgMcheBIaMPethU1E7GS
+	 Lrmf/e/qj/ZAQusResHHAe15TCPFp2zHv4kLaLj0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rongen Wang <security@nitrohex.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>,
+	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 438/588] ALSA: timer: Protect the slave instance flags with the timer lock
-Date: Thu, 10 Dec 2026 14:38:30 +0100
-Message-ID: <20261210134043.067376227@linuxfoundation.org>
+Subject: [PATCH 6.18 439/588] wifi: ath12k: Fix failure to create ath12k_dp_peer on MLO reconnect
+Date: Thu, 10 Dec 2026 14:38:31 +0100
+Message-ID: <20261210134043.091568509@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,151 +70,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rongen Wang <security@nitrohex.com>
+From: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
 
-[ Upstream commit 8e324d767bdc5ab38b0e1e921e786ff9ea514188 ]
+[ Upstream commit 843a011534b007a609ae25a91581c5c535e78741 ]
 
-snd_timer_start_slave() and snd_timer_stop_slave() set and clear
-SNDRV_TIMER_IFLG_RUNNING in timeri->flags while holding only
-timeri_lock.  For a slave that is linked to a master, the interrupt
-path updates the same word under timer->lock:
-snd_timer_process_callbacks() sets SNDRV_TIMER_IFLG_CALLBACK before it
-calls the instance callback and clears it afterwards.  Both sides do a
-plain read-modify-write, so when they overlap one of the two updates is
-lost.
+In ath12k_mac_op_sta_state(), when transitioning an MLO station from
+IEEE80211_STA_NOTEXIST to IEEE80211_STA_NONE, after ath12k_dp_peer_create()
+succeeds, on is_sta_assoc_link verification failure, it takes the
+'goto exit' path instead of 'goto peer_delete', leaving a stale dp_peer on
+the dp_peers_list.
 
-If the set of SNDRV_TIMER_IFLG_CALLBACK is lost,
-snd_timer_close_locked() does not wait for the callback that is still
-running, the owner frees the instance, and the interrupt path clears
-the flag in the freed object:
+On the next connection attempt, ath12k_dp_peer_create() finds the stale
+entry and returns -EEXIST (-17):
 
-  BUG: KASAN: slab-use-after-free in snd_timer_process_callbacks+0x269/0x2b0
-  Read of size 4 at addr ffff888007e5cc10 by task poc/90
-   snd_timer_process_callbacks+0x269/0x2b0
-   snd_timer_interrupt+0x7b8/0x1100
-   snd_utimer_ioctl+0x7c/0xb0
-  Freed by task 91:
-   kfree+0x127/0x3b0
-   __snd_timer_user_ioctl.isra.0+0xe93/0x28f0
+    wlP4p1s0: failed to insert STA entry for the AP (error -17)
 
-If the clear is lost instead, the flag stays set: the instance gets no
-further callbacks, and closing it spins in the drain loop of
-snd_timer_close_locked() with register_mutex held, which blocks every
-other open and close of an ALSA timer.
+Fix it by changing 'goto exit' to 'goto free_unassign_link'.
 
-Take timer->lock around the whole flag update of a linked slave, as
-snd_timer_start1() and snd_timer_stop1() do for master instances.  The
-callers hold timeri_lock, so timeri->timer is stable, and the lock
-order is the one these functions already use.  A slave that is not
-linked to a master cannot be reached from any timer and needs no
-additional protection.
+Also, there is another error path in ath12k_mac_op_sta_state() that
+jumps to peer_delete after ath12k_mac_assign_link_sta() succeeds, without
+undoing the assignment through ath12k_mac_free_unassign_link_sta().
+As a result, the link RCU pointer remains assigned and a stale bit is
+left in ahsta->links_map, which can trigger the same -EEXIST failure
+on subsequent reconnect attempts. Fix this by redirecting that error
+path to free_unassign_link instead.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rongen Wang <security@nitrohex.com>
-Link: https://patch.msgid.link/20261126-alsa-timer-slave-flags-v2-1-8e07a536fea3@nitrohex.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+
+Fixes: 0cd46d1f36ce ("wifi: ath12k: identify assoc link vif in station mode")
+Fixes: ee16dcf573d5 ("wifi: ath12k: Define ath12k_dp_peer structure & APIs for create & delete")
+Signed-off-by: Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>
+Reviewed-by: Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>
+Reviewed-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915080053.918500-1-miaoqing.pan@oss.qualcomm.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+[ sashal: Dropped the ath12k_dp_peer deletion and rerouted failure cleanup to unassign the link and call ath12k_peer_ml_delete(), since this tree lacks the dp_peer infrastructure. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/timer.c | 50 +++++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 43 insertions(+), 7 deletions(-)
+ drivers/net/wireless/ath/ath12k/mac.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/sound/core/timer.c b/sound/core/timer.c
-index 37c298aa287c0..bdeb7b342d0fa 100644
---- a/sound/core/timer.c
-+++ b/sound/core/timer.c
-@@ -605,9 +605,12 @@ static int snd_timer_start1(struct snd_timer_instance *timeri,
- 	return result;
- }
+diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
+index e644922f17cdf..7563ec0ecff31 100644
+--- a/drivers/net/wireless/ath/ath12k/mac.c
++++ b/drivers/net/wireless/ath/ath12k/mac.c
+@@ -7177,7 +7177,7 @@ static int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 				ath12k_hw_warn(ah, "failed to verify assoc link setting with link id %u\n",
+ 					       link_id);
+ 				ret = -EINVAL;
+-				goto exit;
++				goto free_unassign_link;
+ 			}
  
--/* start/continue a slave timer */
--static int snd_timer_start_slave(struct snd_timer_instance *timeri,
--				 bool start)
-+/*
-+ * start/continue a slave timer;
-+ * called with timer->lock held when the slave is linked to a master
-+ */
-+static int __snd_timer_start_slave(struct snd_timer_instance *timeri,
-+				   bool start)
- {
- 	guard(spinlock_irqsave)(&slave_active_lock);
- 	if (timeri->flags & SNDRV_TIMER_IFLG_DEAD)
-@@ -616,7 +619,6 @@ static int snd_timer_start_slave(struct snd_timer_instance *timeri,
- 		return -EBUSY;
- 	timeri->flags |= SNDRV_TIMER_IFLG_RUNNING;
- 	if (timeri->master && timeri->timer) {
--		guard(spinlock)(&timeri->timer->lock);
- 		list_add_tail(&timeri->active_list,
- 			      &timeri->master->slave_active_head);
- 		snd_timer_notify1(timeri, start ? SNDRV_TIMER_EVENT_START :
-@@ -625,6 +627,27 @@ static int snd_timer_start_slave(struct snd_timer_instance *timeri,
- 	return 1; /* delayed start */
- }
- 
-+/*
-+ * start/continue a slave timer
-+ *
-+ * The flags of a slave linked to a master are updated also from the timer
-+ * interrupt (SNDRV_TIMER_IFLG_CALLBACK in snd_timer_process_callbacks())
-+ * under timer->lock.  Change them only under the same lock, otherwise one
-+ * of the two read-modify-write updates may get lost.  The caller holds
-+ * timeri_lock, hence timeri->timer can't change here; an unlinked slave is
-+ * not reachable from any timer and needs no further protection.
-+ */
-+static int snd_timer_start_slave(struct snd_timer_instance *timeri,
-+				 bool start)
-+{
-+	struct snd_timer *timer = timeri->timer;
+ 			arsta->is_assoc_link = true;
+@@ -7232,7 +7232,12 @@ static int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 		if (ret) {
+ 			ath12k_hw_warn(ah, "unable to move link sta %d of sta %pM from state %d to %d",
+ 				       link_id, arsta->addr, old_state, new_state);
+-			goto exit;
 +
-+	if (!timer)
-+		return __snd_timer_start_slave(timeri, start);
-+	guard(spinlock)(&timer->lock);
-+	return __snd_timer_start_slave(timeri, start);
-+}
-+
- /* stop/pause a master timer */
- static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
- {
-@@ -667,8 +690,11 @@ static int snd_timer_stop1(struct snd_timer_instance *timeri, bool stop)
- 	return 0;
- }
++			if (old_state == IEEE80211_STA_NOTEXIST &&
++			    new_state == IEEE80211_STA_NONE)
++				goto free_unassign_link;
++			else
++				goto exit;
+ 		}
+ 	}
  
--/* stop/pause a slave timer */
--static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
-+/*
-+ * stop/pause a slave timer;
-+ * called with timer->lock held when the slave is linked to a master
-+ */
-+static int __snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- {
- 	bool running;
+@@ -7264,7 +7269,12 @@ static int ath12k_mac_op_sta_state(struct ieee80211_hw *hw,
+ 		ath12k_mac_ml_station_remove(ahvif, ahsta);
  
-@@ -676,7 +702,6 @@ static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- 	running = timeri->flags & SNDRV_TIMER_IFLG_RUNNING;
- 	timeri->flags &= ~SNDRV_TIMER_IFLG_RUNNING;
- 	if (timeri->timer) {
--		guard(spinlock)(&timeri->timer->lock);
- 		list_del_init(&timeri->ack_list);
- 		list_del_init(&timeri->active_list);
- 		if (running)
-@@ -686,6 +711,17 @@ static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
- 	return running ? 0 : -EBUSY;
- }
+ 	ret = 0;
++	goto exit;
  
-+/* stop/pause a slave timer; see snd_timer_start_slave() for the locking */
-+static int snd_timer_stop_slave(struct snd_timer_instance *timeri, bool stop)
-+{
-+	struct snd_timer *timer = timeri->timer;
-+
-+	if (!timer)
-+		return __snd_timer_stop_slave(timeri, stop);
-+	guard(spinlock)(&timer->lock);
-+	return __snd_timer_stop_slave(timeri, stop);
-+}
-+
- /*
-  *  start the timer instance
-  */
++free_unassign_link:
++	ath12k_mac_free_unassign_link_sta(ah, ahsta, link_id);
++	if (sta->mlo)
++		ath12k_peer_ml_delete(ah, sta);
+ exit:
+ 	/* update the state if everything went well */
+ 	if (!ret)
 -- 
 2.53.0
 
