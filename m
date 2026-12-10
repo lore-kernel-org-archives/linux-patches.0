@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914287;
-	b=1l50hmEu1RLVUOPZiPwRs/8L891sOWpR3LrTbzcPIx/ygnISRieXNVQ0fgPJZC3xqlQF
-	 R8essK6N0/a+mh7RFPkXlQmMpmYT+RXK1QT3KSmRyzvsq+wnvSJqk5naopzcYdxC1O4VH
-	 mhMRxrkFsXiBuYcQ3T4wrG+Ehctu7z/kSR3ha4+pwb/A6b6zry00Gp/8dxBeKG1icZR/v
-	 by5wxGtMFAO+IVddFPcS2XwEJybsaxhpQ+6bCoksxs5pEfxUxgnxLKSJN+euEKwueTCRk
-	 cd7+6AisX2ZY9Bi/2E9g4L8WhUYf7SKLr+QeO1ReMtJgtinXzLKGYGmwTPAlZDKGAzA==
+	t=1796914290;
+	b=ibLfCipWcdRzJQUZZiAAr7dmm0x7wNElldcThcUpjxqVhGt4r0c5GB9k1zni2A9TYLyo
+	 zgPjfAvmpu91a2VJhB9zUY7ihl9dZy6VNgmxupssy6Y8LluWHXVmADHtUi9lWmxfRNgzn
+	 XqZMmMXMuA7SEa1Gu9TBV+6z/tdwy9EvIlVBY137p6pe9qIwn9sEicgJZhQiSD8B6rxDi
+	 ICsYeBtdCRRFTrTqz3Jo/E7hj56CjXzs92gyz4ayWgagDTib7WBs6pEY5+Q26AhiVXS52
+	 wLOQwphpnjN+ZuxPf76iqkXjYCsJ5ovsm+sLRXo2THmJrFKZCsm6SlB9aPVwYqfxFMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XIyJaZX3oEbC8dX0xA1S1dNUdhKNaAZopMG1NHta1WA=;
-	b=fwiZtcVXZwvnTvp+2FinXIZGav9UmvnDLHeBBdG5E/C7swOBbzdJOy96wsS2djQ3q9tJ
-	 nu1fsmX1bkVRIirFNtMmHhlKwl5sIO0dKVPUwVnPoNcddkRtjgT0c/C/Hg8sVMKIU4gcu
-	 B9tYtDRZm+5VYzFxkPeI1sB1+too6unUewggFE0WXfr8lFh+y8kZtnWhKlzzhFugLB+8i
-	 D38Y6C9raLeou97LC9uf7v2bn80twoqyc0tZ/V0apF+6d+i9RRt5ZvR/kNcdJX2osUtgP
-	 YWcLvZKip+s/eC6eu7kDvrNdPIKtrJqiXfntsYCIkr/AW2Dt+RlmpvySgFgctUjrrrg==
+	bh=jvgzfVc9tgFICxDs9soj+gN6MZj01cL1sCIBB8IoQNI=;
+	b=jK0FvQXYYcjbC+IO3Q3mPAr+qffnGFmwuqgA0ni2JyHEe3c30UjZssIij4+rfjMhj7w2
+	 A/SuSRk/BR/ASJFyvgj5QOi+5lP4IULiL2jQO3t0mhz6WaOPUteLBK+v1Err7Is7RTk/Z
+	 TSefOZZEPjHmbHtckFY5JxxnkFStrJnhDEzNNDU3H94ionYtyiesLgVAfO9m3vUKTbdwN
+	 QE7B/IHfN1sqCHsQ8TBMikIR+8Xng2eHlv7Q7jvAX/5n7/NDxB3GiuU6Br4TA7RQ5DmjX
+	 no0v1oniejHSLPsQpytRiNgZOX7QfA2P+FuJZSPlH6aNHB3B2+JWK5O6BS9sYb+WO7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ps6VawkX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8z6fhKH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FBC606A329;
-	Thu, 10 Dec 2026 14:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9C6606A31D;
+	Thu, 10 Dec 2026 14:51:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ps6VawkX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21F61F00936;
-	Thu, 10 Dec 2026 14:51:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8z6fhKH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF7AD1F00936;
+	Thu, 10 Dec 2026 14:51:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914287;
-	bh=XIyJaZX3oEbC8dX0xA1S1dNUdhKNaAZopMG1NHta1WA=;
+	s=korg; t=1796914290;
+	bh=jvgzfVc9tgFICxDs9soj+gN6MZj01cL1sCIBB8IoQNI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ps6VawkXSHlESobabCTZ7/J5AmnwgQukL+iZ6Q/1bbewwHLXogvuGqPW29Ot3EIFU
-	 agwYag0pmz6HBj4xAyfLMxALwvz774iOPWweGNnX10iR5BKsyiRnKXoqVXCpV3GzX3
-	 0WoCIiG1AFfQBLJlwEf6ilITEaDJxV9G+Ysnj6lU=
+	b=q8z6fhKHUsD7fAArMk2FkNieJfnURzyIp8fNmMqMcch6nVKNALWoKAboBp9x2iAJ6
+	 jS5Xa/BR9o0WqIbxARMqGDS9RaRCvNICK23/5vCAUi1OQYzBeD2kbFGcIFJx0hxfEl
+	 qbKrBqln0uqBl0CnvWYbVgbRuRXmI7FG72l9crLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Keon-Hyeong <leegun25@proton.me>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 213/592] mac802154: look up children by extended address
-Date: Thu, 10 Dec 2026 14:34:44 +0100
-Message-ID: <20261210134037.876841158@linuxfoundation.org>
+Subject: [PATCH 6.12 214/592] pinctrl: meson: meson8: fix I2S pin group names
+Date: Thu, 10 Dec 2026 14:34:45 +0100
+Message-ID: <20261210134037.900090948@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,53 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Keon-Hyeong <leegun25@proton.me>
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-[ Upstream commit b6148aaa5eb5b9f5471cc215f37eafb1299afe1c ]
+[ Upstream commit 0f85a905e756d149e65a7f0de821334145321ad5 ]
 
-The source address of an ASSOC REQ is always an extended address, but
-mac802154_process_association_req() builds the lookup key with the
-address mode chosen for the new child.  With alloc_addr=1 the new child
-has short-address mode, and cfg802154_pan_device_is_matching() rejects
-short-mode queries, so the lookup never matches.  Every retransmission
-is then appended as a new child, consuming an association slot and a
-short address.
+The I2S pin groups are registered without the _pins suffix, but the
+i2s_groups array still references them with the _pins suffix.
+Update the group names so that the I2S pin groups can be referenced.
 
-Look up the existing child by its extended address.
-
-With max_associations=2, two association requests from the same peer
-exhaust all available slots and prevent another peer from associating.
-
-I found this during an LLM-assisted code review and reproduced it with
-mac802154_hwsim.
-
-In a separate mac802154_hwsim test, 64 requests from the same peer
-left 64 child entries on the unpatched kernel.  With both patches
-applied, the same test left one entry.  Kernel selftests were not run.
-
-Fixes: 601f160b61b2 ("mac802154: Handle association requests from peers")
-Signed-off-by: Lee Keon-Hyeong <leegun25@proton.me>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261124085905.710751-2-leegun25@proton.me
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Fixes: 64f6d07ba74c ("pinctrl: meson: meson8: add support for the I2S and SPDIF pins")
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac802154/scan.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/pinctrl/meson/pinctrl-meson8.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/mac802154/scan.c b/net/mac802154/scan.c
-index ef41d246d5b4e..f3c6947fc257e 100644
---- a/net/mac802154/scan.c
-+++ b/net/mac802154/scan.c
-@@ -881,7 +881,7 @@ int mac802154_process_association_req(struct ieee802154_sub_if_data *sdata,
- 	/* Ensure this child is not already associated (might happen due to
- 	 * retransmissions), in this case drop the ex structure.
- 	 */
--	tmp.mode = child->mode;
-+	tmp.mode = IEEE802154_EXTENDED_ADDRESSING;
- 	tmp.extended_addr = child->extended_addr;
- 	exchild = cfg802154_device_is_child(wpan_dev, &tmp);
- 	if (exchild) {
+diff --git a/drivers/pinctrl/meson/pinctrl-meson8.c b/drivers/pinctrl/meson/pinctrl-meson8.c
+index 3da7f3799c3f6..1f58752637a33 100644
+--- a/drivers/pinctrl/meson/pinctrl-meson8.c
++++ b/drivers/pinctrl/meson/pinctrl-meson8.c
+@@ -923,9 +923,9 @@ static const char * const i2c_b_groups[] = {
+ };
+ 
+ static const char * const i2s_groups[] = {
+-	"i2s_out_ch45", "i2s_out_ch23_pins", "i2s_out_ch01_pins",
+-	"i2s_in_ch01_pins", "i2s_lr_clk_in_pins", "i2s_ao_clk_in_pins",
+-	"i2s_am_clk_pins", "i2s_out_ch78_pins"
++	"i2s_out_ch45", "i2s_out_ch23", "i2s_out_ch01",
++	"i2s_in_ch01", "i2s_lr_clk_in", "i2s_ao_clk_in",
++	"i2s_am_clk", "i2s_out_ch78"
+ };
+ 
+ static const char * const sd_c_groups[] = {
 -- 
 2.53.0
 
