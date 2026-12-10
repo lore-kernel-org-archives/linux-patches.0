@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913217;
-	b=cas4k/Xb+5AiQNp3Pn4oaE6sE3uJV6suqQTgkZfgtABs2zGYFbaDi08/h010kRMkSI56
-	 JFE7DlYEWMR5/qQNW7dEddEn1RUw1VzK3nyXitazlKBgMWo3MRKh/X/uRP4/qkHSjcczQ
-	 DB+0MjTMcRb/MmTvTZyY2AnFs6luZWEuT9hWSi1yhIgSmWNjHWXXS9hGAHXGcOUe68PN6
-	 l7X9KUuFDq0yfj88CLgHou8A0OHO4GcZkyJICdNBeieRzseU1GdleD5QfTM2BFALxouzc
-	 xi5QcCEHIEZWkXsLV3ke5h/lmPWuVygnuyMm/1wU7ckPOGGTOhHGYIj20zXJzkIJXQw==
+	t=1796913220;
+	b=iyTz/SiI1NcM9lbxXVrpUHiyvjNXCRvKwJGTutBPakYvq17K55vEgU15YufzypL6wzXz
+	 2hlg1XBozcDqJ56Komi9miVnz1gL++b/SgJLAVzPs58z04hsXh5c2sFnj5MJvBM3s4+Pe
+	 ghS896YufxDqcAfb70fLn+aJ9suo+QT2WjwqGbLIScScOlwrRyWG4YpWvM2k5NovB7GVg
+	 o5N2SwUo+znenO7VRQYmUaISkQsw2KFfYmSRftrQT8EKuncLSazFPZWTirOusr77KT7cl
+	 f8qVEkqz6W3DwWZ8QGhMjRmzUEZrwuaH23GHXZYuKngkSVbh/mZH9q1XBB2AzBgmiyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913220;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AMlnv2rFIga8R4s55lRkhG7l0bFQJ0XVZr34t9z9KeY=;
-	b=taPGA5Ks9shT61AE+PX51vSjEJDYpkqsM7ijC2k0d+Wv3rrC66cLSDLG9wHdfWvDjiDU
-	 LGLOYS4p3661/rYmAfl1rD9T0B/h501jlykN18YuXaafBri+jr3hyx+FGD8Tyso+LEpET
-	 7Hrgjf0/IUTjo6p00+Fj/7shEhKXFitwjgzuhbY1qVJ8D3cjBzjxJ0sGp1Vznzhy7uTPt
-	 5iJFoi58HijBWizm/s/T2kKDjV/meeFiBAdv+2uOnwvm9XXZZtfZgpDi+SfycD4FDlT1o
-	 6ezwf0wCvUHr+W/Gh/rFDXsNf9M5lvHzjospbrbxOK94TcVFnT1Sk3bUt+VWaQjeelQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=q0Zvq6Q+MFmMc6BlJuYRAxXsIP9DV09a0tA8ujt4ko0=;
+	b=4exQZ/TMu/9XeOYd3RSt/eSrfQbcxDqbWtgx35SquYLfSEmXGiQcmeBLiLh8TTTN188o
+	 dP5uK5PCORKnOWKBFVLGfXQrUQBrdgiuKs9jFEdFNWT2J4EJU7ecAPLReQbMhclX7g9Gz
+	 SlfuS9v12k/uNPJW5J6WXc+HtIV5Hc4Mc5r9i8v9LeeICOvqcj4lSkl2R+YrsqPeRTk1q
+	 bEvqiNjTKxnInKFC+vzPXRp4Dsd9QZ8akiT7uKa2SsTWHNKHfbHnmWbSr/hdP5t81dSWl
+	 tMLFrzPbjstXrUhO0EnW1wlgqPCc7DPW7U+VWFRlzYPkN+n6IWzgqWWjKdPEiS0hJOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ed1fDHZs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suWe0ADH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AED606A327;
-	Thu, 10 Dec 2026 14:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65791606A31D;
+	Thu, 10 Dec 2026 14:33:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ed1fDHZs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1B5D1F00A04;
-	Thu, 10 Dec 2026 14:33:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suWe0ADH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABE811F00A04;
+	Thu, 10 Dec 2026 14:33:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913217;
-	bh=AMlnv2rFIga8R4s55lRkhG7l0bFQJ0XVZr34t9z9KeY=;
+	s=korg; t=1796913220;
+	bh=q0Zvq6Q+MFmMc6BlJuYRAxXsIP9DV09a0tA8ujt4ko0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ed1fDHZsw+7POGDgSFDb6jzOlz0XX+RnwSWEbWYz2sAd2/9wlz17QAM+SxQs256FS
-	 7GsVj2dX5gykzFDU9g9+ectzMieqz2tD01Q+aUiWY3R+vOn0KQ2NqzpvyEyYgZSTry
-	 HT3C7zDZvBMJQ8Bvyj1BTBEfayI50Tho7borlzKE=
+	b=suWe0ADHDqZORvx7gZAIQKWLFTibEg9v+CH1v0kxRUvVIzx/s+YixBbWkDInteAwq
+	 K2HNGkuSS4G5WJW63dF95al6xe2mIgxGnFptls6kXmZu/CexMgOHi1Wp7jxto24yUk
+	 xYB7f6VCvTXu0NYTBzkwvnFOYs5F0l9OKZ6oS8tM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Kiran K <kiran.k@intel.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Dimitri Daskalakis <daskald@meta.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 396/588] Bluetooth: btintel_pcie: Fold MAC_INIT into btintel_pcie_get_mac_access()
-Date: Thu, 10 Dec 2026 14:37:48 +0100
-Message-ID: <20261210134042.058973415@linuxfoundation.org>
+Subject: [PATCH 6.18 397/588] eth: fbnic: wait on the correct queues in fbnic_queue_stop()
+Date: Thu, 10 Dec 2026 14:37:49 +0100
+Message-ID: <20261210134042.083475760@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,91 +63,116 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Kiran K <kiran.k@intel.com>
+From: Dimitri Daskalakis <daskald@meta.com>
 
-[ Upstream commit 4fe38719e6738feaa90486e36b0790dd5d960a96 ]
+[ Upstream commit 7bc16d84facd37b44ff508d4970bac6636329eb9 ]
 
-MAC_INIT and MAC_ACCESS_REQ are the function control register bits
-required to acquire MAC access for target reads. Currently, MAC_INIT is
-set separately by btintel_pcie_mac_init(), which is called right before
-btintel_pcie_read_device_mem() in btintel_parse_mbox_tlv(),
-btintel_pcie_read_hwexp() and btintel_pcie_dump_fwtrigger_event().
+fbnic_queue_stop() waits for every queue of the NAPI vector to go idle
+before tearing it down, using sub0.q_idx as the queue index. We set
+q_idx on submission queues for Tx, and completion queues on Rx, so
+this waits on queue 0 for every Rx queue.
 
-btintel_pcie_dump_traces() also reads device memory under MAC access,
-but it never called btintel_pcie_mac_init(), so MAC_INIT was missing on
-the coredump path.
+For non-combined channels, stopping an Rx queue always stops/wakes
+Tx queue 0.
 
-Fold the MAC_INIT handling into btintel_pcie_get_mac_access() so that
-every user of MAC access programs MAC_INIT. Set MAC_INIT and
-MAC_ACCESS_REQ with a single register write when either bit is not
-already set. Drop btintel_pcie_mac_init() along with its three call
-sites. This also fixes btintel_pcie_dump_traces().
+Set the queue id on Tx completion rings so we don't have to distinguish
+between ring types to get the correct queue id, and don't stop/wake
+disabled rings.
 
-Fixes: 07e6bddb54b4 ("Bluetooth: btintel_pcie: Add support for device coredump")
-Assisted-by: Copilot:Gemini 4 Argon
-Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
-Signed-off-by: Kiran K <kiran.k@intel.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: Dropped the upstream hunks for btintel_parse_mbox_tlv() and btintel_pcie_dump_fwtrigger_event() and the btintel_pcie_mac_init() calls in them, since those functions don't exist in this tree. ]
+This bug was found by AI and verified on HW.
+
+Reproduced by binding a devmem dmabuf to one Rx queue (netdev bind-rx).
+Added a printk to fbnic_wait_queue_idle(), and traced Tx queue stop/wake
+with bpftrace.
+
+  combined 79, bind rxq 1:
+    before:
+      netif_stop_subqueue(1)
+      fbnic_wait_queue_idle(tx, 1)
+      fbnic_wait_queue_idle(rx, 0)
+      netif_wake_subqueue(1)
+    after:
+      netif_stop_subqueue(1)
+      fbnic_wait_queue_idle(tx, 1)
+      fbnic_wait_queue_idle(rx, 1)
+      netif_wake_subqueue(1)
+
+  rx 34 tx 34, bind rxq 5:
+    before:
+      netif_stop_subqueue(0)
+      fbnic_wait_queue_idle(tx, 0)
+      fbnic_wait_queue_idle(rx, 0)
+      netif_wake_subqueue(0)
+    after:
+      fbnic_wait_queue_idle(tx, 39)
+      fbnic_wait_queue_idle(rx, 5)
+                                ^ no more stop/wake of Tx queue 0
+      (tx 39 is the XDP Tx queue of rxq 5's vector,
+       Rx queues always get an XDP Tx queue)
+
+Fixes: da43127a8edc ("eth: fbnic: support queue ops / zero-copy Rx")
+Signed-off-by: Dimitri Daskalakis <daskald@meta.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261117215416.1901246-2-dimitri.daskalakis1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Context-only adjustments: the surrounding lines differ from upstream because a later debugfs call is absent here, but the three code hunks are identical. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/btintel_pcie.c | 24 ++++++------------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+ drivers/net/ethernet/meta/fbnic/fbnic_txrx.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index c590f071e6889..49c37fcdcd2bd 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -551,28 +551,18 @@ static int btintel_pcie_reset_bt(struct btintel_pcie_data *data)
- 	return reg == 0 ? 0 : -ENODEV;
+diff --git a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+index b7e8e33d3b9bd..fc8c2bb538e06 100644
+--- a/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
++++ b/drivers/net/ethernet/meta/fbnic/fbnic_txrx.c
+@@ -1736,7 +1736,7 @@ static int fbnic_alloc_napi_vector(struct fbnic_dev *fbd, struct fbnic_net *fbn,
+ 
+ 		/* Configure Tx completion queue */
+ 		db = &uc_addr[FBNIC_QUEUE(txq_idx) + FBNIC_QUEUE_TCQ_HEAD];
+-		fbnic_ring_init(&qt->cmpl, db, 0, 0);
++		fbnic_ring_init(&qt->cmpl, db, txq_idx, 0);
+ 
+ 		/* Update Tx queue index */
+ 		txt_count--;
+@@ -2942,8 +2942,11 @@ static void __fbnic_nv_restart(struct fbnic_net *fbn,
+ 	fbnic_wr32(fbd, FBNIC_INTR_SET(nv->v_idx / 32), BIT(nv->v_idx % 32));
+ 	fbnic_wrfl(fbd);
+ 
+-	for (i = 0; i < nv->txt_count; i++)
++	for (i = 0; i < nv->txt_count; i++) {
++		if (nv->qt[i].sub0.flags & FBNIC_RING_F_DISABLED)
++			continue;
+ 		netif_wake_subqueue(fbn->netdev, nv->qt[i].sub0.q_idx);
++	}
  }
  
--static void btintel_pcie_mac_init(struct btintel_pcie_data *data)
--{
--	u32 reg;
--
--	reg = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_FUNC_CTRL_REG);
--	if (!(reg & BTINTEL_PCIE_CSR_FUNC_CTRL_MAC_INIT)) {
--		reg |= BTINTEL_PCIE_CSR_FUNC_CTRL_MAC_INIT;
--		btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_FUNC_CTRL_REG, reg);
--	}
--}
--
- static int btintel_pcie_get_mac_access(struct btintel_pcie_data *data)
- {
--	u32 reg;
-+	u32 reg, val;
- 	int retry = 15;
-+	const u32 req = BTINTEL_PCIE_CSR_FUNC_CTRL_MAC_INIT |
-+			BTINTEL_PCIE_CSR_FUNC_CTRL_MAC_ACCESS_REQ;
+ static int fbnic_queue_start(struct net_device *dev,
+@@ -2982,13 +2985,16 @@ static int fbnic_queue_stop(struct net_device *dev, void *qmem, int idx)
+ 	napi_disable_locked(&nv->napi);
+ 	fbnic_nv_irq_disable(nv);
  
- 	reg = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_FUNC_CTRL_REG);
+-	for (i = 0; i < nv->txt_count; i++)
++	for (i = 0; i < nv->txt_count; i++) {
++		if (nv->qt[i].sub0.flags & FBNIC_RING_F_DISABLED)
++			continue;
+ 		netif_stop_subqueue(dev, nv->qt[i].sub0.q_idx);
++	}
+ 	fbnic_nv_disable(fbn, nv);
  
--	if (!(reg & BTINTEL_PCIE_CSR_FUNC_CTRL_MAC_ACCESS_REQ)) {
--		reg |= BTINTEL_PCIE_CSR_FUNC_CTRL_MAC_ACCESS_REQ;
--		btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_FUNC_CTRL_REG, reg);
--	}
-+	val = reg | req;
-+	if (val != reg)
-+		btintel_pcie_wr_reg32(data, BTINTEL_PCIE_CSR_FUNC_CTRL_REG, val);
- 
- 	do {
- 		reg = btintel_pcie_rd_reg32(data, BTINTEL_PCIE_CSR_FUNC_CTRL_REG);
-@@ -1250,8 +1240,6 @@ static void btintel_pcie_read_hwexp(struct btintel_pcie_data *data)
- 	if (!buf)
- 		goto exit_on_error;
- 
--	btintel_pcie_mac_init(data);
--
- 	err = btintel_pcie_read_device_mem(data, buf, addr, len);
- 	if (err)
- 		goto exit_on_error;
+ 	for (t = 0; t < nv->txt_count + nv->rxt_count; t++) {
+ 		err = fbnic_wait_queue_idle(fbn, t >= nv->txt_count,
+-					    nv->qt[t].sub0.q_idx);
++					    nv->qt[t].cmpl.q_idx);
+ 		if (err)
+ 			goto err_restart;
+ 	}
 -- 
 2.53.0
 
