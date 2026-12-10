@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914357;
-	b=HYa/+wsATQ6jbsvyc3NxICcA11Cqj0Cjneo3IHsPfwLOt2KWz4EBlfZZ17JPdhLYmp5j
-	 fV2WgF5sCtyLrSENX1a7qgDClfTZvL9yC7W/pLvH+XW34s0djvpApyq2UhaX6uKG9qFg4
-	 UcxdylE9/cPJwRNoz99G9cMteFTrf4JMpyfnE/XDsY737TAEKAV8a1QjW+PtPFrW7LDK4
-	 dCd8St41+7Hk7PvG1E/jJUyYa/iLXKhW0PtEVmVrhZXONt4vHmXR1D84QniktyTth381x
-	 FZDd9avzuIGL3VbO5NApjc9UXAycrmLle8FEf7rb5TzOorRM50h43Dyirpdjle6wwdA==
+	t=1796914360;
+	b=IPO1lzlw8oFQQ9xswNoo4MM+aMRDAUCNahutO/5noLANrObbnBGJrQccUu86gN2q+hnL
+	 hui8J0q6L7UmDeWbUfvqc0mDH0nRIaRLhfuLiVBdNIuMC8Hzrygu5S74Ol3SsmwGFPmbz
+	 y57vOPK+9s2mYXSr2WDXkm1N6+Nhan17aexAejWEvUyD+bfu8OO4fpNVlkbmo2La/I3pN
+	 8fHlgm3UBr0z0FvGlFZ36qPMuYLUCjtT5Zc7uPE6Oylz9ck8a94G08vkpECWMqs/DdZ+P
+	 2JI6+7jBXcwiKDRB1NrjwsHglbN698O/lQnaUwgFJxZc9VGfGbXerjt4H46psnm7nww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914357;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914360;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pmIteF3h/bJ7f60nGVVVzkAzbfK47LpCYdJR0e7ynz0=;
-	b=AZDIKSFNJuo45supGDN89Mw3YV1l3iuctJpbE+aavDdHsrKPuUe2lVWPrkxQr9huetO9
-	 Yd7KuYTP4TzWqJyoSBYDqoPp1iEqGcqf6GnCEDWwfrb++eeD1C8uluvRtHIP0JtxB3uSD
-	 K2I+W+byX6RvdlY+I+t4FHt9lzEMqxp0yDGvWAI+wd9R0UtjnQ0K7LN5TIX/P3+pjEbXc
-	 PxENv3xL51NNTh36kuVUi4NRg5RQVFK0g8oMNMsarPJ+DLYcDeBXbmg6txy9LezcsmV3C
-	 UkF4hEPxx/oODnDz9o5SIhJnvNo9ObxWcaDhXMS9VX5ZREPgA/hXDwXXL4p++SpdjtA==
+	bh=j/RqI9ooO2fUV18VTdx9k+u0ZGnOktwBpRdraxzTyfM=;
+	b=1cFCBJqqhHOSoG9zlbchPUI50hiAG0PSsMsgB2pxYfFygZU4GT/oA7aWxe/vFki6ikaR
+	 cWkqRleop7y55+A1pn/SjBUQntzQ18H0FyJxqlYE934P0/oAYf4M0nbDsyE4awFEQ0eLk
+	 tlcFpocz2w7ciNSoDIhFlwsfXIw9TLz/5OKTmpqIbPwGAWfFSPXAp9S2qlE/yf3yA10LS
+	 QFNMypjgRxgUMhhZHxo3ibeiFxEhYRKIEdUtxoJrnr875wu0DXoHb9vA9pxuTZML78l4F
+	 rApEkcrmrAavgjp3kp8EmkrTqIyANAQQn3aR9mDjkNQ916D0ajmfjSk6n48+NQj33aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcqRZGgK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JXj2YoSC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5804E606A31A;
-	Thu, 10 Dec 2026 14:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B959606A31A;
+	Thu, 10 Dec 2026 14:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hcqRZGgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A637C1F0092B;
-	Thu, 10 Dec 2026 14:52:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JXj2YoSC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7199F1F00936;
+	Thu, 10 Dec 2026 14:52:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914357;
-	bh=pmIteF3h/bJ7f60nGVVVzkAzbfK47LpCYdJR0e7ynz0=;
+	s=korg; t=1796914360;
+	bh=j/RqI9ooO2fUV18VTdx9k+u0ZGnOktwBpRdraxzTyfM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hcqRZGgKdeGTfl3Wae1f8Yg3FAtrVNczwT+i20rjINBSwKytrEOavK0KzZsfeVoKF
-	 rg11UCn1R3vrZbxZcDBmDnt+FxxCuyYeUkodu5GzT/dDPQJC9a698mitqsZzqeyiG2
-	 n4bm5DIYt30Uz4tkZkpNo51FbuUQYAZm7lrRfJVI=
+	b=JXj2YoSCX7yv6kcV8F86lG208P+7ZxlXThhUjsq5EX5tss9sxp+VN2SnfLUjAcN7Z
+	 0fUORIpKoZZg6ZW00+Jp5ROgNZzairMzWu6BaJOdl96d5sZlyNd8Ax6dGcq2oVYYT2
+	 Agg1H5voyb83weqTXMPNEthaNP8AytcMO6WpiM8g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 240/592] tcp: fix CA module refcount underflow in tcp_v4_syn_recv_sock()
-Date: Thu, 10 Dec 2026 14:35:11 +0100
-Message-ID: <20261210134038.567175542@linuxfoundation.org>
+Subject: [PATCH 6.12 223/592] net: lan966x: use a dedicated device for DMA operations
+Date: Thu, 10 Dec 2026 14:34:54 +0100
+Message-ID: <20261210134038.127520429@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,107 +69,229 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 431f957cb67c29426cd056bb2f3bbcbedb01c314 ]
+[ Upstream commit f83ac2d94a2a0e36cc45434d7ba8b79306fde04a ]
 
-Issue found by sashiko [1].
+In preparation for the PCIe FDMA implementation, add lan966x->dma_dev,
+resolved once at probe time, and use it for every DMA operation the
+FDMA path performs: coherent allocations, streaming mappings and the RX
+page pool. Natively, dma_dev is lan966x->dev, so there is no functional
+change.
 
-tcp_v4_syn_recv_sock() creates the child with tcp_create_openreq_child(),
-which inherits icsk->icsk_ca_ops from the listener without taking a
-reference. The reference is only taken later in tcp_ca_openreq_child().
-If inet_csk_route_child_sock() fails in between, we go to put_and_exit
-and tcp_done() ends up in tcp_cleanup_congestion_control(), which puts
-the reference unconditionally. The one dropped belongs to the listener.
+Since dma_dev differs from dev only on the PCIe path, add
+lan966x_is_pci() on top of it, for the later PCIe patches to key off.
 
-Seen with a listener using bbr (built as a module) and TCP_DEFER_ACCEPT:
-make the route to the client prohibited once the handshake is done, then
-let the client send data.
-
-  WARNING: kernel/module/main.c:969 at module_put.part.0+0x97/0x160, CPU#1: swapper/1/0
-  Modules linked in: tcp_bbr(OE)
-  RIP: 0010:module_put.part.0+0x97/0x160
-  Call Trace:
-   <IRQ>
-   module_put+0x13/0x30
-   tcp_cleanup_congestion_control+0xae/0xe0
-   tcp_v4_destroy_sock+0x103/0x360
-   inet_csk_destroy_sock+0xb7/0x1e0
-   tcp_done+0x146/0x1e0
-   tcp_v4_syn_recv_sock+0x73a/0x9f0
-   tcp_check_req+0x351/0x1130
-   tcp_v4_rcv+0xe82/0x22e0
-   ip_protocol_deliver_rcu+0x5f/0x340
-   ip_local_deliver_finish+0x19f/0x3a0
-   ip_local_deliver+0xc9/0xf0
-   ip_rcv+0x1b1/0x1c0
-   __netif_receive_skb_one_core+0xc4/0xe0
-   __netif_receive_skb+0x23/0xb0
-   process_backlog+0x27a/0x950
-   __napi_poll.constprop.0+0x61/0x2c0
-   net_rx_action+0x372/0x800
-   handle_softirqs+0x109/0x570
-   </IRQ>
-
-Options considered:
- 1. Take the reference in tcp_create_openreq_child(), see the diff below
-    the "---". It adds a get/put pair on the passive open path.
- 2. Point the child at tcp_reno (built in, no owner) on this error path,
-    so the put becomes a no-op. It works but looks odd.
-
-Instead, clear icsk_ca_ops on this error path and make
-tcp_cleanup_congestion_control() skip a socket without a CA.
-
-[1] https://sashiko.dev/#/message/20260606095014.2531B1F00893%40smtp.kernel.org
-
-Fixes: 81164413ad09 ("net: tcp: add per route congestion control")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261124062625.264148-1-jiayuan.chen@linux.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260928-lan966x-pci-fdma-v9-7-a17caf60f89a@microchip.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: 0651cae60e84 ("net: lan966x: return an error for XDP frames that are not queued")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_cong.c | 3 +++
- net/ipv4/tcp_ipv4.c | 5 ++++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ .../ethernet/microchip/lan966x/lan966x_fdma.c | 30 +++++++++----------
+ .../ethernet/microchip/lan966x/lan966x_main.c | 16 ++++++++++
+ .../ethernet/microchip/lan966x/lan966x_main.h | 10 +++++++
+ 3 files changed, 41 insertions(+), 15 deletions(-)
 
-diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
-index 5b8e46be69200..eba40a8ab3fa1 100644
---- a/net/ipv4/tcp_cong.c
-+++ b/net/ipv4/tcp_cong.c
-@@ -270,6 +270,9 @@ void tcp_cleanup_congestion_control(struct sock *sk)
- {
- 	struct inet_connection_sock *icsk = inet_csk(sk);
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
+index 6dad3c019f01c..bc81948f492c2 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
+@@ -80,7 +80,7 @@ static int lan966x_fdma_rx_alloc_page_pool(struct lan966x_rx *rx)
+ 		.flags = PP_FLAG_DMA_MAP | PP_FLAG_DMA_SYNC_DEV,
+ 		.pool_size = rx->fdma.n_dcbs,
+ 		.nid = NUMA_NO_NODE,
+-		.dev = lan966x->dev,
++		.dev = lan966x->dma_dev,
+ 		.dma_dir = DMA_FROM_DEVICE,
+ 		.offset = XDP_PACKET_HEADROOM,
+ 		.max_len = rx->max_mtu -
+@@ -118,7 +118,7 @@ static int lan966x_fdma_rx_alloc(struct lan966x_rx *rx)
+ 	if (lan966x_fdma_rx_alloc_page_pool(rx))
+ 		return PTR_ERR(rx->page_pool);
  
-+	if (!icsk->icsk_ca_ops)
-+		return;
-+
- 	if (icsk->icsk_ca_initialized && icsk->icsk_ca_ops->release)
- 		icsk->icsk_ca_ops->release(sk);
- 	icsk->icsk_ca_initialized = 0;
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index 7699a99177891..5bc7608fa6c59 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -1795,7 +1795,7 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
- 	if (!dst) {
- 		dst = inet_csk_route_child_sock(sk, newsk, req);
- 		if (!dst)
--			goto put_and_exit;
-+			goto clear_ca_and_exit;
- 	} else {
- 		/* syncookie case : see end of cookie_v4_check() */
+-	err = fdma_alloc_coherent(lan966x->dev, fdma);
++	err = fdma_alloc_coherent(lan966x->dma_dev, fdma);
+ 	if (err) {
+ 		page_pool_destroy(rx->page_pool);
+ 		return err;
+@@ -209,7 +209,7 @@ static int lan966x_fdma_tx_alloc(struct lan966x_tx *tx)
+ 	if (!tx->dcbs_buf)
+ 		return -ENOMEM;
+ 
+-	err = fdma_alloc_coherent(lan966x->dev, fdma);
++	err = fdma_alloc_coherent(lan966x->dma_dev, fdma);
+ 	if (err)
+ 		goto out;
+ 
+@@ -227,7 +227,7 @@ static void lan966x_fdma_tx_free(struct lan966x_tx *tx)
+ 	struct lan966x *lan966x = tx->lan966x;
+ 
+ 	kfree(tx->dcbs_buf);
+-	fdma_free_coherent(lan966x->dev, &tx->fdma);
++	fdma_free_coherent(lan966x->dma_dev, &tx->fdma);
+ }
+ 
+ static void lan966x_fdma_tx_activate(struct lan966x_tx *tx)
+@@ -365,7 +365,7 @@ static void lan966x_fdma_tx_clear_buf(struct lan966x *lan966x, int weight)
+ 
+ 		dcb_buf->used = false;
+ 		if (dcb_buf->use_skb) {
+-			dma_unmap_single(lan966x->dev,
++			dma_unmap_single(lan966x->dma_dev,
+ 					 dcb_buf->dma_addr,
+ 					 dcb_buf->len,
+ 					 DMA_TO_DEVICE);
+@@ -374,7 +374,7 @@ static void lan966x_fdma_tx_clear_buf(struct lan966x *lan966x, int weight)
+ 				napi_consume_skb(dcb_buf->data.skb, weight);
+ 		} else {
+ 			if (dcb_buf->xdp_ndo)
+-				dma_unmap_single(lan966x->dev,
++				dma_unmap_single(lan966x->dma_dev,
+ 						 dcb_buf->dma_addr,
+ 						 dcb_buf->len,
+ 						 DMA_TO_DEVICE);
+@@ -410,7 +410,7 @@ static int lan966x_fdma_rx_check_frame(struct lan966x_rx *rx, u64 *src_port)
+ 	if (unlikely(!page))
+ 		return FDMA_ERROR;
+ 
+-	dma_sync_single_for_cpu(lan966x->dev,
++	dma_sync_single_for_cpu(lan966x->dma_dev,
+ 				(dma_addr_t)fdma_db_dataptr_get(db) +
+ 				XDP_PACKET_HEADROOM,
+ 				fdma_db_len_get(db),
+@@ -646,11 +646,11 @@ int lan966x_fdma_xmit_xdpf(struct lan966x_port *port, void *ptr, u32 len)
+ 		lan966x_ifh_set_bypass(ifh, 1);
+ 		lan966x_ifh_set_port(ifh, BIT_ULL(port->chip_port));
+ 
+-		dma_addr = dma_map_single(lan966x->dev,
++		dma_addr = dma_map_single(lan966x->dma_dev,
+ 					  xdpf->data - IFH_LEN_BYTES,
+ 					  xdpf->len + IFH_LEN_BYTES,
+ 					  DMA_TO_DEVICE);
+-		if (dma_mapping_error(lan966x->dev, dma_addr)) {
++		if (dma_mapping_error(lan966x->dma_dev, dma_addr)) {
+ 			ret = NETDEV_TX_OK;
+ 			goto out;
+ 		}
+@@ -666,7 +666,7 @@ int lan966x_fdma_xmit_xdpf(struct lan966x_port *port, void *ptr, u32 len)
+ 		lan966x_ifh_set_port(ifh, BIT_ULL(port->chip_port));
+ 
+ 		dma_addr = page_pool_get_dma_addr(page);
+-		dma_sync_single_for_device(lan966x->dev,
++		dma_sync_single_for_device(lan966x->dma_dev,
+ 					   dma_addr + XDP_PACKET_HEADROOM,
+ 					   len + IFH_LEN_BYTES,
+ 					   DMA_TO_DEVICE);
+@@ -746,9 +746,9 @@ int lan966x_fdma_xmit(struct sk_buff *skb, __be32 *ifh, struct net_device *dev)
+ 	memcpy(skb->data, ifh, IFH_LEN_BYTES);
+ 	skb_put(skb, 4);
+ 
+-	dma_addr = dma_map_single(lan966x->dev, skb->data, skb->len,
++	dma_addr = dma_map_single(lan966x->dma_dev, skb->data, skb->len,
+ 				  DMA_TO_DEVICE);
+-	if (dma_mapping_error(lan966x->dev, dma_addr)) {
++	if (dma_mapping_error(lan966x->dma_dev, dma_addr)) {
+ 		dev->stats.tx_dropped++;
+ 		err = NETDEV_TX_OK;
+ 		goto release;
+@@ -854,7 +854,7 @@ static int lan966x_fdma_reload(struct lan966x *lan966x, int new_mtu)
+ 			page_pool_put_full_page(page_pool,
+ 						old_pages[i][j], false);
+ 
+-	fdma_free_coherent(lan966x->dev, &fdma_rx_old);
++	fdma_free_coherent(lan966x->dma_dev, &fdma_rx_old);
+ 
+ 	page_pool_destroy(page_pool);
+ 
+@@ -1001,7 +1001,7 @@ int lan966x_fdma_init(struct lan966x *lan966x)
+ 
+ 	err = lan966x_fdma_tx_alloc(&lan966x->tx);
+ 	if (err) {
+-		fdma_free_coherent(lan966x->dev, &lan966x->rx.fdma);
++		fdma_free_coherent(lan966x->dma_dev, &lan966x->rx.fdma);
+ 		page_pool_destroy(lan966x->rx.page_pool);
+ 		return err;
  	}
-@@ -1852,6 +1852,9 @@ struct sock *tcp_v4_syn_recv_sock(const struct sock *sk, struct sk_buff *skb,
- exit:
- 	tcp_listendrop(sk);
- 	return NULL;
-+clear_ca_and_exit:
-+	/* newsk holds no reference on the inherited CA yet. */
-+	inet_csk(newsk)->icsk_ca_ops = NULL;
- put_and_exit:
- 	newinet->inet_opt = NULL;
- 	inet_csk_prepare_forced_close(newsk);
+@@ -1023,7 +1023,7 @@ void lan966x_fdma_deinit(struct lan966x *lan966x)
+ 	napi_disable(&lan966x->napi);
+ 
+ 	lan966x_fdma_rx_free_pages(&lan966x->rx);
+-	fdma_free_coherent(lan966x->dev, &lan966x->rx.fdma);
++	fdma_free_coherent(lan966x->dma_dev, &lan966x->rx.fdma);
+ 	page_pool_destroy(lan966x->rx.page_pool);
+ 	lan966x_fdma_tx_free(&lan966x->tx);
+ }
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+index 300f0751c707a..f6f658e3f3333 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_main.c
+@@ -7,6 +7,7 @@
+ #include <linux/ip.h>
+ #include <linux/of.h>
+ #include <linux/of_net.h>
++#include <linux/pci.h>
+ #include <linux/phy/phy.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
+@@ -1095,6 +1096,20 @@ static int lan966x_reset_switch(struct lan966x *lan966x)
+ 	return 0;
+ }
+ 
++/* When enumerated over PCIe, dev is a platform device with no
++ * iommus/dma-ranges of its own, so DMA must target the PCIe endpoint instead.
++ * The result differs from dev only in that case; lan966x_is_pci() relies on it.
++ */
++static struct device *lan966x_get_dma_dev(struct device *dev)
++{
++	for (struct device *p = dev->parent; p; p = p->parent) {
++		if (dev_is_pci(p))
++			return p;
++	}
++
++	return dev;
++}
++
+ static int lan966x_probe(struct platform_device *pdev)
+ {
+ 	struct fwnode_handle *ports, *portnp;
+@@ -1108,6 +1123,7 @@ static int lan966x_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, lan966x);
+ 	lan966x->dev = &pdev->dev;
++	lan966x->dma_dev = lan966x_get_dma_dev(lan966x->dev);
+ 
+ 	if (!device_get_mac_address(&pdev->dev, mac_addr)) {
+ 		ether_addr_copy(lan966x->base_mac, mac_addr);
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_main.h b/drivers/net/ethernet/microchip/lan966x/lan966x_main.h
+index 14484ea77cbed..e1e7c2e7b03e9 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_main.h
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_main.h
+@@ -270,6 +270,9 @@ struct lan966x_skb_cb {
+ struct lan966x {
+ 	struct device *dev;
+ 
++	/* Device used for DMA; the PCIe endpoint when enumerated over PCIe. */
++	struct device *dma_dev;
++
+ 	u8 num_phys_ports;
+ 	struct lan966x_port **ports;
+ 
+@@ -562,6 +565,13 @@ void lan966x_fdma_deinit(struct lan966x *lan966x);
+ irqreturn_t lan966x_fdma_irq_handler(int irq, void *args);
+ int lan966x_fdma_reload_page_pool(struct lan966x *lan966x);
+ 
++/* dma_dev differs from dev only on the PCIe path. */
++static inline bool lan966x_is_pci(struct lan966x *lan966x)
++{
++	return IS_ENABLED(CONFIG_MCHP_LAN966X_PCI) &&
++	       lan966x->dma_dev != lan966x->dev;
++}
++
+ int lan966x_lag_port_join(struct lan966x_port *port,
+ 			  struct net_device *brport_dev,
+ 			  struct net_device *bond,
 -- 
 2.53.0
 
