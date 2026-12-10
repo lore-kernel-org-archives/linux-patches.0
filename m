@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914563;
-	b=p31zs9hRwe153s0yZuYVeal5DLS/+qOrIngreKA6tPrtFhwDF0sNNeYsShcLkQ+jV5IZ
-	 BsdsB2R5jRx+hBeTOwkoEe5DxkOlbDSr8BfHEwGd0oxVRG6ubnU2wrp9UQDfFcTS27iYJ
-	 c5m3sThAn02+rg5BGxGtRVDQGBL2fBHBJ8Lw1I4RzS3VJ+8H6q5zNJSq2uK1UtU1GHGtK
-	 yZ7zo6rryHyy/f97EJ7m7GrbCR3avmh535ZrMwxr/kNc2LvbTCS47wOGPnVnshdcjRFOz
-	 LnXq/Jg41tFK4nb6ohv5qhgwQMifGbJOJplEzMq/V+JDZ3rkqcwNmFAOO3okwc/Nfug==
+	t=1796914566;
+	b=sSporSLRZhvXdca69Dpu2xIrNIOiapHoSyXxmHhp6h8X8djtx4GD/IBVyyACxW7FJk7y
+	 qz82QKIy28vh1UDeZ3IzRqtYtGFz5Vw/3Qw9JlzhePvxP/b/j8b+DBSoNULBIqGX3DgPw
+	 0/fiw5d8kJk+lytWvjOUYKbShPYtvhigx4O1OXDPTrfBLxaoIxNWUgYXwgWGyu7rj1ZWh
+	 U6qVRS/Ouhv2zc0rvBojiB6F4th8+ag/YNYntc8LBsfNo596J5Qzh1Wjgy+NcAcZRWYUL
+	 3Mo/D8Ud1Sw5eDqaIFMoTt6rFypAkgJFu8Fdi2RGJaQDVqm5OBbE3/XtqCrfQXz89LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MnGQFUnvwqCixizDIysPFsIU8XRFlUwxk253Uleofuo=;
-	b=hEtYbevfb3zWPy7QMAuwXfGXf8y1yQbFdMS5qMEWF6yPjIiQRlkEfyjeEsKM+f8ro7GE
-	 euSskOkU4bNaibRHJ1k2GcYWGlW+KSP/f1bGqZNqteAVBj4uHDMR7VoOZB2/aLhGBg5mK
-	 tx0S3jbt23+4vLmaSNLNv11ry4sIk6gTj3RiUm0rjGeutbZpnp6idYD9PJkgr4soKKZ4a
-	 HBN3UECjAy2KN2PZ8FwqAPo1dnhTZmelZQW/k3ar02cgsgcGCoerdd2+G3ozzI6+4RmB6
-	 Pu8PgIjIkEA8P0UJQg/AqBSReVB66DfMwUephoePmD/e0stp4J2WkJUttEhMilEw7YQ==
+	bh=evKYWNy/+KO+lQi9CFqP4J9fVya+8EHLv9yvCC5yxTw=;
+	b=0eYeicnXgHyUK8SWMy5H0rqYRS3recivetZLP3rMd4iRJYrb8qODxCfhbU1ygXOjsEdq
+	 lv7VCm7HosBA6DmRnXTdGLzVkhpJ4qsmq2ND4b1FXG3BG9Hv7gAyww1fe4LXmZUhsxWhJ
+	 MvtyPlgO4zDUdn0I6WR28gA9ObNiqkCbikLri98A3PqSiw8tKWewnyvuTXGP71jbIhIs9
+	 T7g4uURHJFBlzphqSni09F8lb0eEa22zkDdeKqn4nT8aKEiz6KMiVG4z/CFCNriWKRD9+
+	 5Bc7WkblCR4XOjkUbuBmMc3HBHTACfGL6S9beTksqXaGDnr8clzTIHBT8dV44DksYqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVBYFU32;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOmHlC6y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12821606A31A;
-	Thu, 10 Dec 2026 14:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA10606A32E;
+	Thu, 10 Dec 2026 14:56:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVBYFU32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 666971F00A04;
-	Thu, 10 Dec 2026 14:56:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOmHlC6y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E3FE1F00A06;
+	Thu, 10 Dec 2026 14:56:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914562;
-	bh=MnGQFUnvwqCixizDIysPFsIU8XRFlUwxk253Uleofuo=;
+	s=korg; t=1796914565;
+	bh=evKYWNy/+KO+lQi9CFqP4J9fVya+8EHLv9yvCC5yxTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bVBYFU32iyEJe995FlSpGC77YHdau5RT7V2LAYu07wlh+PvmP6wnVKdwgCLqyr8JB
-	 QbqknucJqIvdW5EZUxAC5pkRt/Y0g5oMauLXlm0nqHzf+jfuIQNb/ubI0THb5F33KH
-	 zNxOk7pOOTAwNzhx93BVfMmXc5t8wdFfCeLQ+VyA=
+	b=rOmHlC6yGc8IFLdXBJtxl17qs5OrUeAMSPhHmLw7r132hZP1CFcHdUbkllsQtiYEB
+	 dQBbdR/4wI2M7Di6Sde++8Pz4P5CNMBdtnJ6OrvJfGJGQA2wiYvNK+LbIX73rVruHB
+	 yYU/6JaH7JogWS130XYgtZLZ8dU7Xh8ixsHhlhSU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fengnan Chang <changfengnan@bytedance.com>,
-	Christoph Hellwig <hch@lst.de>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 263/592] iomap: disable I/O polling when direct I/O must wait
-Date: Thu, 10 Dec 2026 14:35:34 +0100
-Message-ID: <20261210134039.163163952@linuxfoundation.org>
+Subject: [PATCH 6.12 306/592] tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134040.184119648@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,59 +69,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fengnan Chang <changfengnan@bytedance.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit a302736c8c0a9311280ee6b354eb10776bf68f2d ]
+[ Upstream commit fe72539089a585e6f65f9d6024096b559c0c716c ]
 
-With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
-asynchronous kiocb in the submission path. That wait does not poll, and
-the caller, such as io_uring, cannot poll before __iomap_dio_rw()
-returns.
+tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
+when that metric is locked, i.e. the route has "cwnd lock N".
 
-Such writes usually do not poll, because a mapping that needs
-completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
-that mapping is reached, and a bio for an earlier mapping may already
-have been submitted as polled.
+tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
+first and only then updates TCP_METRIC_CWND from
+dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
+when an entry that had no cwnd metric (value 0) is refreshed from a
+route with a locked cwnd we can have:
 
-For example, an ext4 unaligned write that covers a written block
-followed by an unwritten block needs sub-block zeroing, so ext4 passes
-IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
-polled, and the task then waits for it without polling. On a poll
-queue the write stalls until the request times out; NVMe then reaps
-the completion from its timeout handler, after 30 seconds by default.
+  CPU0                                 CPU1
+  tcpm_suck_dst()                      tcp_init_metrics()
+    WRITE_ONCE(tm->tcpm_lock, val)
+                                         tcp_metric_locked(tm, TCP_METRIC_CWND)
+                                           -> true
+                                         tcp_metric_get(tm, TCP_METRIC_CWND)
+                                           -> 0, not updated yet
+                                         tp->snd_cwnd_clamp = 0
+    tcp_metric_set(tm, TCP_METRIC_CWND,
+                   dst_metric_raw(dst, RTAX_CWND))
 
-Like synchronous kiocbs, do not poll the bios if the caller will wait
-for them: clear IOCB_HIPRI before submitting any bio.
+So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
+363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
+prevent.
 
-Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
-such an ext4 file on a null_blk device with poll queues: the write
-failed with -ETIMEDOUT after the request timeout. With this change it
-completes and reads back correctly.
+With an mdelay() added after the tcpm_lock write to widen the window,
+I can hit:
 
-Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
-Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
-Link: https://patch.msgid.link/20261201034922.203226-1-changfengnan@bytedance.com
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+ WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
+ Call Trace:
+  <TASK>
+  tcp_finish_connect+0xec/0x2f0
+  tcp_rcv_state_process+0x8ae/0x3060
+  tcp_v4_do_rcv+0xbe/0x580
+  __release_sock+0x1a2/0x1d0
+  release_sock+0x133/0x150
+  inet_stream_connect+0x5d/0x80
+  __sys_connect_file+0xad/0xf0
+  __sys_connect+0xa8/0xe0
+  __x64_sys_connect+0x42/0x60
+  x64_sys_call+0x2554/0x27e0
+  do_syscall_64+0xe4/0x470
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  </TASK>
+
+Writing the value before the lock bit does not help, changing the route
+the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
+since the lock bit and the value are read separately.
+
+Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
+already rejects a locked cwnd of 0 from the route config, so a 0 here
+can only come from a half updated entry. Just ignore it and keep the
+current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
+
+Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261127045059.142247-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/iomap/direct-io.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/ipv4/tcp_metrics.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
-index 92eb494aa0f0f..a26369fda873b 100644
---- a/fs/iomap/direct-io.c
-+++ b/fs/iomap/direct-io.c
-@@ -605,6 +605,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
- 	dio->submit.iter = iter;
- 	dio->submit.waiter = current;
+diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
+index ecec29fec56c2..52bbbd3f83bfd 100644
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -494,9 +494,11 @@ void tcp_init_metrics(struct sock *sk)
+ 		goto reset;
+ 	}
  
-+	if (wait_for_completion)
-+		iocb->ki_flags &= ~IOCB_HIPRI;
-+
- 	if (iocb->ki_flags & IOCB_NOWAIT)
- 		iomi.flags |= IOMAP_NOWAIT;
+-	if (tcp_metric_locked(tm, TCP_METRIC_CWND))
+-		tp->snd_cwnd_clamp = min(tcp_metric_get(tm, TCP_METRIC_CWND),
+-					 TCP_MAX_SND_CWND);
++	if (tcp_metric_locked(tm, TCP_METRIC_CWND)) {
++		val = tcp_metric_get(tm, TCP_METRIC_CWND);
++		if (val)
++			tp->snd_cwnd_clamp = min(val, TCP_MAX_SND_CWND);
++	}
  
+ 	val = READ_ONCE(net->ipv4.sysctl_tcp_no_ssthresh_metrics_save) ?
+ 	      0 : tcp_metric_get(tm, TCP_METRIC_SSTHRESH);
 -- 
 2.53.0
 
