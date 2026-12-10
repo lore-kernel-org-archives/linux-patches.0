@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915151;
-	b=chohuhREayjzLMLtJx6rjMJo9Yrmt8eeXDq3bKawCtO6m22SlsptmF2uoVCER87zDlfJ
-	 Dt16bBAE+agHy09UN4r4vbVB2wmq/2140YBDocYOili7DonvFj5WYxPuyFO/ug4HMFKcp
-	 z3V4Z6ERzL4+Cr5IpKmC5Bqp1NQbvy9pP9uksblxk4PHqjku6Rfgfn1/t4wy3sVUZ7ysr
-	 zQqSEhqfp7ZPHMJnzdNehiQyP2HnfTNBwvtKO6nYXFRl3lSviS4JkE/gv7UeSQh+2W/z7
-	 w8+ettrJHfFv8kbFzGEfFawtYLidP4YR//bG2zg2O63T97SkD8EEkSHexT495H6nhtw==
+	t=1796915154;
+	b=pbpkL7acwyUvCX42A6ij6jX0VAOlgYf+hJJdxgw8mMvjBSuM78phAFNy9Bv6F0wlLKmU
+	 B2ZpstQ2QJiP8jl3JBvYTcuhKy0E4g7eS6KfSjvQmnWvuL8dsTJWWXnjmeakmGbT+yGml
+	 /ArSmRWZ2KWxh4/z6RSqfxaM366HU0OJ8OQVPhmb73ThXSM3No+IRCu+uyoOJ3eqQukLj
+	 11y+xv1Vd5jJXSNJe6LUnp4NwHxN7ReKdYGxjuPsVy3AhxMCDJNu4sSJHmLo4pLxNz1C+
+	 Fkjtx++iQarmqy7TCJTJH8GP5YT0OhPiRDKGuR6q9LjQtkcWOlu0oIn/WCumsbLMoYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915154;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wg64ooKq8/vyhLPVhL9ZLkrMypVpJfg/y8SBzrADils=;
-	b=GmczUBFvQEQWtoZPnFv2kruls6ZSJMKFZ0btT8mKPMBL9e2ca8FZpfZM49BwgiE4/e0g
-	 UgXs/TshEt4WvLk6Q0/Lc7NXirfkzMTPvhzJbAp57EPrGnPsaG7rjWUH7RkjkQpRnhvd8
-	 wtI/xeaSjvxVJYLuOLx/a51G+Khpyh9GQsFNUG6gt8rnq1OrNR/+U03ZSweMyTX35vZ9Q
-	 K5pTivkXlhwRX6la8QPGq27LCWahcjHynROb2Er65odX3hSUSsAHnhRFTPAIaDB8s+Hfr
-	 K9yzLPyZ7Vx0pQHW5k+sTNkXrHIErL8UyVU5zM68pGgm4uPO9Ge8Mp6Ub2lT24D5ulw==
+	bh=BB84jDocYrtau0UBnNv3kCObFJwE1LOko3/rpH4hPW0=;
+	b=IcPtDJ/LlVX+ma77boKR16Ta8zESQtSFJ8wlGrdZ/DW0+7KXLURTQO2ZN4mljn9D2TwF
+	 9y7jVA3cXdJZa39VpYLjiuNOu0Jrf2uJaoGmbgqoF32dbCBzd3CRBTmGtOdXaD7FeipKl
+	 M+Iu76WWMZoVv2tlXmPZDpYScBCN/jvW40/tYZTWTyzpBv2A7Ieqlk1wwmw7tF6xNRRxf
+	 pjbBcDlqIzTMR5YDzHfLF7uJQRF7Idij2lBV2fob3CdHjd4fU1hw/ehqoxxSMucI8uhli
+	 g/kls9SbkOPuRe8O5vp/WpNvt9YclHcoHRkli5FEUPGiuRtFAReRye5v0/CsvCui1gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rEvgNPKG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0Hc7Dn2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FE5A606A325;
-	Thu, 10 Dec 2026 15:05:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B4A606A31A;
+	Thu, 10 Dec 2026 15:05:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rEvgNPKG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59831F0092B;
-	Thu, 10 Dec 2026 15:05:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0Hc7Dn2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC6B1F0092B;
+	Thu, 10 Dec 2026 15:05:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915151;
-	bh=Wg64ooKq8/vyhLPVhL9ZLkrMypVpJfg/y8SBzrADils=;
+	s=korg; t=1796915154;
+	bh=BB84jDocYrtau0UBnNv3kCObFJwE1LOko3/rpH4hPW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rEvgNPKGN/ko/u2ev0lo/LmG9ZGeBOWOjr7BHkbAA4Kn8/ODAI4HNVyvQ/kT9sq0t
-	 jNTVkLPgI7MAqy5VmIFYCrLFCHCidR/emvQLcJRHhGDCPZZVL+9Zigu9xKGI2852e1
-	 kbbudzW6n+ts7rM6qaKdsSwsjt901GZH+x9kz+VY=
+	b=u0Hc7Dn2qJF4qz2+3kt6b/LWC3pr8/S20vsZ2W9b3E3FX5X+XL3MUOw/NDT1RISRy
+	 vXFhf+n5TeRLTXimdBObms2z5/p0ukD1RJzSe5eHz04xfLbu/8qmrK/my3B5zVsdJ0
+	 ca2dEbN9wVY4i2c8JSpmC6lvNbcDTsAFJ+1EuvWc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Jiwoo Kim <arpe1618@gmail.com>,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH 6.12 522/592] xen-netback: serialise multicast filter list updates across queues
-Date: Thu, 10 Dec 2026 14:39:53 +0100
-Message-ID: <20261210134045.450945876@linuxfoundation.org>
+Subject: [PATCH 6.12 523/592] xen-netback: reset the hash configuration when the control ring goes away
+Date: Thu, 10 Dec 2026 14:39:54 +0100
+Message-ID: <20261210134045.476308408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,96 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 From: Jiwoo Kim <arpe1618@gmail.com>
 
-commit eefd1a52182c4b44dfff3eaaf2b987bbf25ca23d upstream.
+commit d369d8cad458e6d1cc66b92a3f9e03c7286b7b45 upstream.
 
-The frontend adds and removes multicast filter addresses with
-XEN_NETIF_EXTRA_TYPE_MCAST_ADD/DEL extra info segments, which it can
-send on any of its transmit queues. xenvif_tx_build_gops() handles them
-by calling xenvif_mcast_add() and xenvif_mcast_del(). These update the
-per-vif fe_mcast_addr list and fe_mcast_count without a lock, based on
-the assumption that they "are only ever invoked from NAPI poll".
+The hash configuration (algorithm, hash types, key and mapping size) is
+set up by the frontend through the control ring, but it is kept when the
+control ring is disconnected. xenvif_disconnect_ctrl() only flushes the
+hash cache, and only if a control ring was connected.
 
-With a multi-queue frontend, each queue has its own NAPI instance, and
-the polls of different queues can run at the same time on different
-CPUs. Two queues can then update the shared list concurrently: two
-deletions of the same address can both unlink the entry and queue it
-for kfree_rcu(), concurrent additions and deletions can corrupt the
-list, and several concurrent additions can all pass the
-XEN_NETBK_MCAST_MAX check.
+Whether to provide a control ring is up to the frontend on every
+connection: connect_ctrl_ring() simply skips it when the frontend has
+not published "ctrl-ring-ref". If the frontend connects again without a
+control ring and with more than one queue, xenvif_select_queue() keeps
+hashing packets with the old algorithm and hash types and populates the
+hash cache. Nothing flushes the cache when that connection goes away,
+because there is no control ring. When the frontend later connects with
+a control ring again, xenvif_init_hash() finds a non-empty cache and
+hits BUG_ON(vif->hash.cache.count).
 
-Serialise the updates with a per-vif spinlock. xenvif_mcast_match()
-still walks the list under RCU. Both update functions only run from
-NAPI poll, so a plain spin_lock() is sufficient.
+The configuration has outlived the control ring since the control
+protocol was added. Commit c0fcded2e687 ("xen-netback: only
+deinitialized hash if it was initialized") made the flush conditional on
+a connected control ring, and commit a2288d4e3559 ("xen-netback: don't
+populate the hash cache on XenBus disconnect") added the BUG_ON() that
+now fires. With the stale algorithm, the backend also keeps passing hash
+values to a frontend that has not enabled hashing on the new connection.
 
-This is XSA-546.
+Reset the hash configuration in xenvif_deinit_hash(), right after the
+cache has been flushed. In xenvif_disconnect_ctrl(), unbind the control
+interrupt before calling xenvif_deinit_hash(), so that no control
+request still being handled can set the configuration again. A
+connection without a control ring then no longer hashes packets into
+the cache, and the cache is empty when the next control ring is
+connected.
 
-Fixes: 210c34dcd8d9 ("xen-netback: add support for multicast control")
+This is XSA-547.
+
+Fixes: 40d8abdee806 ("xen-netback: add control protocol implementation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/xen-netback/common.h    |    1 +
- drivers/net/xen-netback/interface.c |    1 +
- drivers/net/xen-netback/netback.c   |   15 +++++++++++----
- 3 files changed, 13 insertions(+), 4 deletions(-)
+ drivers/net/xen-netback/hash.c      |   10 ++++++++++
+ drivers/net/xen-netback/interface.c |    2 +-
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
---- a/drivers/net/xen-netback/common.h
-+++ b/drivers/net/xen-netback/common.h
-@@ -284,6 +284,7 @@ struct xenvif {
- 	u8               fe_dev_addr[6];
- 	struct list_head fe_mcast_addr;
- 	unsigned int     fe_mcast_count;
-+	spinlock_t       fe_mcast_lock; /* serialises list updates */
- 
- 	/* Frontend feature information. */
- 	int gso_mask;
+--- a/drivers/net/xen-netback/hash.c
++++ b/drivers/net/xen-netback/hash.c
+@@ -464,4 +464,14 @@ void xenvif_init_hash(struct xenvif *vif
+ void xenvif_deinit_hash(struct xenvif *vif)
+ {
+ 	xenvif_flush_hash(vif);
++
++	/* The hash configuration was set up through the control ring that
++	 * is going away. Reset it, so that a later connection without a
++	 * control ring does not keep hashing packets into the hash cache,
++	 * which is only flushed when a control ring is disconnected.
++	 */
++	vif->hash.alg = XEN_NETIF_CTRL_HASH_ALGORITHM_NONE;
++	vif->hash.flags = 0;
++	memset(vif->hash.key, 0, sizeof(vif->hash.key));
++	vif->hash.size = 0;
+ }
 --- a/drivers/net/xen-netback/interface.c
 +++ b/drivers/net/xen-netback/interface.c
-@@ -523,6 +523,7 @@ struct xenvif *xenvif_alloc(struct devic
- 
- 	spin_lock_init(&vif->lock);
- 	INIT_LIST_HEAD(&vif->fe_mcast_addr);
-+	spin_lock_init(&vif->fe_mcast_lock);
- 
- 	dev->netdev_ops	= &xenvif_netdev_ops;
- 	dev->hw_features = NETIF_F_SG |
---- a/drivers/net/xen-netback/netback.c
-+++ b/drivers/net/xen-netback/netback.c
-@@ -838,15 +838,20 @@ static bool tx_credit_exceeded(struct xe
- 	return false;
- }
- 
--/* No locking is required in xenvif_mcast_add/del() as they are
-- * only ever invoked from NAPI poll. An RCU list is used because
-- * xenvif_mcast_match() is called asynchronously, during start_xmit.
-+/* xenvif_mcast_add/del() are invoked from NAPI poll of the queue the
-+ * request arrived on. With multiple queues, the polls of different queues
-+ * can run concurrently on different CPUs, so updates to the per-vif list
-+ * and its count are serialised by fe_mcast_lock. An RCU list is used
-+ * because xenvif_mcast_match() is called asynchronously, during
-+ * start_xmit.
-  */
- 
- static int xenvif_mcast_add(struct xenvif *vif, const u8 *addr)
+@@ -818,9 +818,9 @@ void xenvif_disconnect_data(struct xenvi
+ void xenvif_disconnect_ctrl(struct xenvif *vif)
  {
- 	struct xenvif_mcast_addr *mcast;
+ 	if (vif->ctrl_irq) {
+-		xenvif_deinit_hash(vif);
+ 		unbind_from_irqhandler(vif->ctrl_irq, vif);
+ 		vif->ctrl_irq = 0;
++		xenvif_deinit_hash(vif);
+ 	}
  
-+	guard(spinlock)(&vif->fe_mcast_lock);
-+
- 	if (vif->fe_mcast_count == XEN_NETBK_MCAST_MAX) {
- 		if (net_ratelimit())
- 			netdev_err(vif->dev,
-@@ -869,7 +874,9 @@ static void xenvif_mcast_del(struct xenv
- {
- 	struct xenvif_mcast_addr *mcast;
- 
--	list_for_each_entry_rcu(mcast, &vif->fe_mcast_addr, entry) {
-+	guard(spinlock)(&vif->fe_mcast_lock);
-+
-+	list_for_each_entry(mcast, &vif->fe_mcast_addr, entry) {
- 		if (ether_addr_equal(addr, mcast->addr)) {
- 			--vif->fe_mcast_count;
- 			list_del_rcu(&mcast->entry);
+ 	if (vif->ctrl.sring) {
 
 
