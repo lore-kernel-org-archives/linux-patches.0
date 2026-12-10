@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913858;
-	b=Y+FHrvzk5Slfa+mAQoDOTj/+1TKnQSk67d2GUX9M2nsC07jSjXhHwP70LCUBnZFMvsD/
-	 k4+r6+dgIGQaEhn8HP9xX4Y3AR0WgIgeRippD5lSuLyB56STFn/Y6jfLNXNWylp0SGY/w
-	 Xl83J4P7uImgZIM4aZqCVnBF1NKxfSnYxKIeYM7jZnvalNzElz5IrXwMj/IG3jz81NROW
-	 YDdUt522qrB1nYa4WCV1vBVzBsokT2HymUXrd9wYxRsWjniJgrAiM6Oczo8b+RcOppmd6
-	 hm+APgxgHqe/iOieJHxWAC6hkszHoJDdRCjjuZ5qx2go1r/na3/nMqS0P2SgLKqe8rQ==
+	t=1796913861;
+	b=kPTGK+rOJYylfTxDI/ZLqDcQiKgjE0LAr1yfFqqp0vIHI++12VgsdaSVkssYND30ed8C
+	 qT1nGVgJlETMkRd2sMPK5e3+NyXAk7mo0Tl9f1gwQxhiHl9clrnYWICHWGOSgGARc6J8x
+	 T79Ubqi68KMz+ZJlzFagANzyAvNmSR3TBaKRNOw1WNHUHfVGxpPBWX7X6j/bgYxmUYiO/
+	 IiF1fkvtRFEMHgCoSOzXTtti0NzTOr0pRBLpaEtOJvtLJINVF8ap39n5vJN+KF2qVlYbU
+	 fA35ootwcaKNrtXJqq/YoteRGQyAQcASzEMPUrTwpNufZXCy4c4LaIc+WkXeLhHiUtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LJt7GJ48soIWxfXNEJVcKgZdQxqbceb7YsBfFuk6K5g=;
-	b=RE3b/IQkbbdVlN+GruHUQfeKJNzQKZkhhGIrwL++U9iZ+F67XwAN8soZ7WMg/jgbEV4A
-	 TKuqd90LWE/0zbnD2w2E1fKjXb/jhtLiQCXmbjBsDCqIt+3jU9Kz3htmx91fsvAjuctnS
-	 nf0CPHgQjdlQ84V+tYbDkwgloJftAvc03pqTeYGBTBoJxd227XgFVXNt1UHsCijE5DmnU
-	 F2il5sHGLsFZvYOsiWxFPu070XGynnhXy7oQkn1jc0KP+X1gEquWOJfgg+cF11rS632vo
-	 6D/Pv03tbFINoAV8AcNzCNYNovbpemxPysXla1eR6XQhkb3FnWf57wK0xcFWrCVl8wg==
+	bh=zb0KndVHDTIif4iYDIpP+IOFU7XmbciMbdMyyZ4qrh4=;
+	b=SEPw//8q1MPAjUtV7rKnHxoc5jpbrp0C88NCsy5G4LGD7CQF0t5QOmYWdUV67srgJLXb
+	 GYAXi82XJF+pT8tt8tmpe3k7qi3tFXZo9sfYFctoMNhLZMLiHWL/Nbad1lNXwlNvL71Tw
+	 1Ue1RRf2xyGRHpNTYpMVe7hUcH/6CAqvbm3E5XFsD0v2M0QeXQz5Ua6pYz1v5kpD4MLRQ
+	 pwM8F0z3zQjcq9O6TknGWo/c7lbvrWUfmdloEXA9jvgG7vh+xlyOY4Rqzj714Z5B0XzcL
+	 nuEwlCegRnS7oM3enae8zuTNhRLeLtSCMek3C9EJhzjrAZOnSgN4nPQabGoYizzM9cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eIx4KuDD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cZcuJ5eD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEFB606A330;
-	Thu, 10 Dec 2026 14:44:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CB9D606A31D;
+	Thu, 10 Dec 2026 14:44:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eIx4KuDD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28D21F00936;
-	Thu, 10 Dec 2026 14:44:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cZcuJ5eD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61AD81F0092B;
+	Thu, 10 Dec 2026 14:44:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913858;
-	bh=LJt7GJ48soIWxfXNEJVcKgZdQxqbceb7YsBfFuk6K5g=;
+	s=korg; t=1796913860;
+	bh=zb0KndVHDTIif4iYDIpP+IOFU7XmbciMbdMyyZ4qrh4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eIx4KuDD2aHnjZYUPP6vZVe0r5OmZZzH6ulvneI1wbSsGJLmwQ26iHj8JLxQTM09o
-	 b/6v5blRnJ4i8znEn1FmwsnajMMpj6FhGI+267EV3sYsbAaQePHiGs89sZRMEBiFPf
-	 M/fsnwrV5q0NmjtScUbSD6cS0odzLBP6mGQkL6T4=
+	b=cZcuJ5eD9AqkE5x/gSzQUwW5vqf98S/MEsGnNxPMFDM8+yDrx3JkZ3w6T2RfmGwfd
+	 ngp6KtSHO70clEFDf/4yV6Kp9s22Qe0IxEtSxbXzon84bJfkcVbOgM4eLKtbCtDCYn
+	 a1FbjF+rkDcOX+npQ4BUblUBfSc6fe75w0CygB/s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Marc Herrero <marcht@proton.me>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 022/592] KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
-Date: Thu, 10 Dec 2026 14:31:33 +0100
-Message-ID: <20261210134032.862525538@linuxfoundation.org>
+Subject: [PATCH 6.12 013/592] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
+Date: Thu, 10 Dec 2026 14:31:24 +0100
+Message-ID: <20261210134032.629831843@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,139 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Marc Herrero <marcht@proton.me>
 
-[ Upstream commit c876175f4bb87e3e19c6ecdf9b67beb895fe8bda ]
+[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
 
-Reset all of the local APIC timer's metadata that's tied to the current
-state of the timer on INIT (and RESET) and KVM_SET_LAPIC, *except* for the
-TSC deadline when doing KVM_SET_LAPIC, as kvm_timer.tscdeadline subtly
-holds/tracks the value of MSR_IA32_TSC_DEADLINE and isn't computed by
-__start_apic_timer().  In particular, leaving the target expiration as-is
-allows a misbehaving guest to induce a divide error by overflowing a u64.
+SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
+audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
+set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
+PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
+packed 3-byte words.
 
-After INIT (or RESET), the divide count register is '0', which translates
-to an actual divisor of '2'.  The other divisors are 1, 4, 8, 16, 32, 64,
-and 128, so the guest can scale the target_expiration from 2x-64x after
-every INIT (or cut it in half, but that's uninteresting).  After enough
-multiplications, things go kablooie.  E.g. setting the target_expiration
-to -1u (TMICT is a 32-bit value) and then scaling by 64x via a divisor
-of 128 generates a #DE after 6 rounds of INIT:
+q6apm-dai advertises S24_LE, so with a topology that allows it on a
+playback front end the DSP walks the buffer with the wrong stride. On
+QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
 
-  Oops: divide error: 0000 [#1] SMP
-  CPU: 0 UID: 1000 PID: 604 Comm: div_error Not tainted 7.3.0-rc7-e86da2bfcc430-sink-all #7307 PREEMPTLAZY
-  Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 0.0.0 02/06/2015
-  RIP: 0010:kvm_lapic_reg_write+0x364/0x7d0 [kvm]
-   <TASK>
-   kvm_set_msr_common+0x649/0x1540 [kvm]
-   vmx_set_msr+0xdb5/0x13a0 [kvm_intel]
-   __kvm_set_msr+0xc4/0x2a0 [kvm]
-   kvm_set_msr_ignored_check+0x1d/0x140 [kvm]
-   __kvm_emulate_wrmsr+0x36/0x170 [kvm]
-   vt_handle_exit+0x1e/0x50 [kvm_intel]
-   kvm_arch_vcpu_ioctl_run+0x972/0x21c0 [kvm]
-   kvm_vcpu_ioctl+0x2c7/0x960 [kvm]
-   __x64_sys_ioctl+0x90/0xd0
-   do_syscall_64+0x9c/0x4d0
-   entry_SYSCALL_64_after_hwframe+0x4b/0x53
-  RIP: 0033:0x421d1b
-   </TASK>
-  Modules linked in: kvm_intel kvm irqbypass
+  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
+  q6apm-lpass-dais ...: Failed to start APM port 113
+  remoteproc remoteproc0: crash detected in adsp: type fatal error
 
-Opportunistically purge the target_expiration and expired_tscdeadline when
-the timer mode changes to/from deadline mode, even though that path should
-be fine (it doesn't interact with the divide count).
+Use the container size (32) for 24-bit data and keep bit_width = 24,
+alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
+playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
+WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
+48, 96 and 192 kHz.
 
-Fixes: c301b909e4b9 ("KVM: LAPIC: Apply change to TDCR right away to the timer")
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
+The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
+sign-extended into the top byte, as alsa-lib's conversions do.
+
+Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261028183358.1798566-3-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Signed-off-by: Marc Herrero <marcht@proton.me>
+Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: adapted the context lines because the surrounding code lacks the channel-mapping loop and uses a simple memcpy of the channel map instead ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/lapic.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ sound/soc/qcom/qdsp6/audioreach.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
-index 01f887c7ea45e..080758a31494a 100644
---- a/arch/x86/kvm/lapic.c
-+++ b/arch/x86/kvm/lapic.c
-@@ -1778,6 +1778,23 @@ static void cancel_apic_timer(struct kvm_lapic *apic)
- 	atomic_set(&apic->lapic_timer.pending, 0);
- }
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index 3f5eed5afce55..edf3837aac98f 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1092,7 +1092,12 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
+ 	media_cfg->interleaved = module->interleave_type;
+ 	media_cfg->num_channels = mcfg->num_channels;
+ 	media_cfg->q_factor = mcfg->bit_width - 1;
+-	media_cfg->bits_per_sample = mcfg->bit_width;
++	/*
++	 * bit_width is the number of valid bits in a sample, bits_per_sample
++	 * the size of the container it is stored in. S24_LE keeps 24 valid
++	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
++	 */
++	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
+ 	memcpy(media_cfg->channel_mapping, mcfg->channel_map, mcfg->num_channels);
  
-+static void __kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+{
-+	struct kvm_timer *ktimer = &apic->lapic_timer;
-+
-+	cancel_apic_timer(apic);
-+
-+	ktimer->period = 0;
-+	ktimer->target_expiration = 0;
-+	ktimer->expired_tscdeadline = 0;
-+}
-+
-+static void kvm_lapic_reset_timer(struct kvm_lapic *apic)
-+{
-+	__kvm_lapic_reset_timer(apic);
-+	apic->lapic_timer.tscdeadline = 0;
-+}
-+
- static void apic_update_lvtt(struct kvm_lapic *apic)
- {
- 	u32 timer_mode = kvm_lapic_get_reg(apic, APIC_LVTT) &
-@@ -1786,10 +1803,8 @@ static void apic_update_lvtt(struct kvm_lapic *apic)
- 	if (apic->lapic_timer.timer_mode != timer_mode) {
- 		if (apic_lvtt_tscdeadline(apic) != (timer_mode ==
- 				APIC_LVT_TIMER_TSCDEADLINE)) {
--			cancel_apic_timer(apic);
-+			kvm_lapic_reset_timer(apic);
- 			kvm_lapic_set_reg(apic, APIC_TMICT, 0);
--			apic->lapic_timer.period = 0;
--			apic->lapic_timer.tscdeadline = 0;
- 		}
- 		apic->lapic_timer.timer_mode = timer_mode;
- 		limit_periodic_timer_frequency(apic);
-@@ -2839,8 +2854,7 @@ void kvm_lapic_reset(struct kvm_vcpu *vcpu, bool init_event)
- 	if (!apic)
- 		return;
- 
--	/* Stop the timer in case it's a reset to an active apic */
--	hrtimer_cancel(&apic->lapic_timer.timer);
-+	kvm_lapic_reset_timer(apic);
- 
- 	/* The xAPIC ID is set at RESET even if the APIC was already enabled. */
- 	if (!init_event)
-@@ -2877,7 +2891,6 @@ void kvm_lapic_reset(struct kvm_vcpu *vcpu, bool init_event)
- 	}
- 	kvm_apic_update_apicv(vcpu);
- 	update_divide_count(apic);
--	atomic_set(&apic->lapic_timer.pending, 0);
- 
- 	vcpu->arch.pv_eoi.msr_val = 0;
- 	apic_update_ppr(apic);
-@@ -3182,6 +3195,9 @@ int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s)
- 		kvm_recalculate_apic_map(vcpu->kvm);
- 		return r;
- 	}
-+
-+	__kvm_lapic_reset_timer(apic);
-+
- 	memcpy(vcpu->arch.apic->regs, s->regs, sizeof(*s));
- 
- 	atomic_set_release(&apic->vcpu->kvm->arch.apic_map_dirty, DIRTY);
-@@ -3189,8 +3205,6 @@ int kvm_apic_set_state(struct kvm_vcpu *vcpu, struct kvm_lapic_state *s)
- 	kvm_apic_set_version(vcpu);
- 
- 	apic_update_ppr(apic);
--	cancel_apic_timer(apic);
--	apic->lapic_timer.expired_tscdeadline = 0;
- 	apic_update_lvtt(apic);
- 	apic_manage_nmi_watchdog(apic, kvm_lapic_get_reg(apic, APIC_LVT0));
- 	update_divide_count(apic);
+ 	rc = q6apm_send_cmd_sync(graph->apm, pkt, 0);
+@@ -1146,7 +1151,8 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
+ 		cfg->sample_rate = mcfg->sample_rate;
+ 		cfg->bit_width = mcfg->bit_width;
+ 		cfg->alignment = PCM_LSB_ALIGNED;
+-		cfg->bits_per_sample = mcfg->bit_width;
++		/* S24_LE: 24 valid bits in a 32-bit container, see above */
++		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
+ 		cfg->q_factor = mcfg->bit_width - 1;
+ 		cfg->endianness = PCM_LITTLE_ENDIAN;
+ 		cfg->num_channels = mcfg->num_channels;
 -- 
 2.53.0
 
