@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916163;
-	b=mHm24hms9qWccLd49GKy1RcjAXG5UwL5i8a+9a+ucP5kKRRmGdpZLdOWToRU/hcmPtB8
-	 YJ48OIHSp+KUpSRi4b5F2M1PN8pNq8HzMYG+khfGiI+ABgTCX+DF0QnockVWQVWuzMosq
-	 0g6WzZv56vYwFXgYwZ0b8hl1wtulzTw1UVSj9rRsZ6gLPFhLRhP4eZUovs58Zgq0DkMFB
-	 /Wt2IRGiS+WNY4KjNwaxHawrYz9OBVF18guH2DD96tA1/DMf2futqzRuw4dK0q2IpRuc3
-	 WxiGvYKUpY1dGT8jZRM8lF5u4EhkazzUDnlnTWZFJvrla+gbbU2YrTYXD45BcM91OCQ==
+	t=1796916166;
+	b=uIyv+6IXkn9EJtMsWrvSoD6NUlFWETU9QSNZuapJlzYUCjLcnuHb3BK7CNI0/CWqMxyA
+	 kJu4ZCD9o4FZWQ15wNjUNvyZV20k53z1fhhZqktiyE66lRBEgtFczSkVWBebr9EsDyxDs
+	 81fDGWK4XNNJSwGINBnaqBrJpe8GPxEYdALZUHq5hx68ETe6/fF3zIek1dxbKOPEw8kHc
+	 AkxDhh0xyWAR5YgDtuMjEb0Va/U83jLtF1yBMOQGn5PitV6skSYGkLoRsYHV3jSN1Mqel
+	 p4ZJDU4UmTMWP1gErAWIvhVtg40bRbeKl+LeuPcDVFtNpDkRbtvMUpK6iBC0H5+F7QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916166;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oxv+373ha/T1B11QFQkfXghs3ACumEqxULy4oFt4LpM=;
-	b=RAmeSgSPefrE4vANfkh+Wh146E7hR2i3Wm5Q2EZfer37vFSWdDjtJ0YnZ60Iz3ovaq6j
-	 wRKMC4ulo10H7+PME+MhyCydCTpiNaDoSKWCua0NwOfQeKLj+zChvSFoU4yfoy35cw5U+
-	 QJZMH6X2sPuxQ0oPtQ2IzgXFxsC5zK4+pKEP4MW7t9fZYw3v3yPxXW0NmQa8+jKxqENLz
-	 P/gqYveJBDmCuRcpKLfhJ2bwS9y+nzqDIWL/6w34Fx8jwGi0ONNmcxoQuUxV0kd/CGp+2
-	 oUIEywmanPnUuOXm5sRCABxnFxfoa1Jmu5Wo7kE3M+6Fv3VpRe0HPlkTdWtEzk4VjDg==
+	bh=MNf8tqEs1kb2h1hC6YBWq/0RPv22td/FXToBw7laIHA=;
+	b=MJUN6E/jq0ZwAQBIgFS1U/2zqPhghp6tCZUEu5o5k3/AREPdjggOtRtgqdMKRp0JaDZP
+	 UH2FbqNZBswVQaVza97xADaWIXvHm5D6sPWYEfcZ46vENq4u5ctxbIGzNNdiSMz/EoGqG
+	 zRMFP+cP7QQkE4cOmoir0BihXBWsrxNb19SNG83zxd0nguq2QwAOKedXmtyEjcl0X2VZ8
+	 4bQ3Lv3hWX4KRyasTnME7ocQsxh1mYE9OkBjBWWP+5oZ8z5rVQiVOiIMo9RfW3JUmjIxe
+	 OLKAjRdiYmhMfnFdtXcvHo3inc0TlPQdgeUL+NCmf6fD03g+0ykC1icnnZTMVNB5khQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fy3iuN5X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEmc6pvF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C96606A32E;
-	Thu, 10 Dec 2026 15:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C85F5606A6A0;
+	Thu, 10 Dec 2026 15:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fy3iuN5X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26B81F00936;
-	Thu, 10 Dec 2026 15:22:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OEmc6pvF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CA5F1F00A18;
+	Thu, 10 Dec 2026 15:22:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916163;
-	bh=oxv+373ha/T1B11QFQkfXghs3ACumEqxULy4oFt4LpM=;
+	s=korg; t=1796916166;
+	bh=MNf8tqEs1kb2h1hC6YBWq/0RPv22td/FXToBw7laIHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fy3iuN5XtmhqFlZy3uDKq8FxkzFYsxl4YTIvB+qbousrlU0VXDy43ueJvgi+499yz
-	 lrDNi10/Z7YIKqE1DwIATLgfW1biDZJRy5P12fI+RcO1vKdPA0R3oXcsu5xBkFH+pu
-	 7m0SPs8dK3EwIPE+Ijc5LOVFOJipAUydrksvTg68=
+	b=OEmc6pvF5M8F2hN0Ffa5fx53ruEVO+Pe00V7Dwq0i2QQg7tMX42aBW6nJIXiLmnh1
+	 82cqTIEG5Hz41xR1TU1bZkw6ed9UV5VkmZtu6NrP8O8WVkaKyFs5cBsuLrAv5O+EDf
+	 hELZfmKlGqgs0HaPrijCTQOh4ZQ4UWGjzUubAOts=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Xingyuan Mo <hdthky0@gmail.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 283/502] net: stmmac: set XDP metadata length on the page_pool RX path
-Date: Thu, 10 Dec 2026 14:37:11 +0100
-Message-ID: <20261210134030.680019766@linuxfoundation.org>
+Subject: [PATCH 6.6 284/502] netfilter: nft_set_rbtree: check catchall_sync return before queue_done
+Date: Thu, 10 Dec 2026 14:37:12 +0100
+Message-ID: <20261210134030.705312085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,74 +68,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+From: Xingyuan Mo <hdthky0@gmail.com>
 
-[ Upstream commit 6d9b7c85af57305ec2bd5907124478867edcc60b ]
+[ Upstream commit 1cec19d70bc282a8e7f7c42697d44046f60dc506 ]
 
-stmmac_rx() initializes the XDP buffer with the metadata area valid, so
-an XDP program can reserve metadata with bpf_xdp_adjust_meta() and write
-it in [xdp->data_meta, xdp->data), for example to export the RX hardware
-timestamp obtained from the metadata kfunc. When such a frame is passed
-to the stack, the skb is built in place around the same page with
-napi_build_skb(), but skb_metadata_set() is never called.
+nft_rbtree_gc_queue() passes the result of nft_trans_gc_catchall_sync()
+straight to nft_trans_gc_queue_sync_done(). When the catchall path flushes
+a full GC batch and nft_trans_gc_alloc() fails, catchall_sync returns
+NULL and queue_sync_done dereferences trans->net (NULL+0x10). Guard the
+call like the pipapo GC path already does.
 
-napi_build_skb() clears skb_shared_info up to dataref, which includes
-meta_len, so skb_metadata_len() stays zero. The stack and TC BPF then see
-an empty metadata range even though the bytes are present in the skb
-headroom. The AF_XDP zero-copy path already records the length in
-stmmac_construct_skb_zc().
-
-Record the metadata length after reserving the headroom and adding the
-frame data. No copy is needed because the skb is built over the buffer the
-XDP program wrote to. With the length recorded, the software VLAN
-stripping path can move the metadata together with the MAC header, as it
-already does for zero-copy frames.
-
-Fixes: e3f9c3e34840 ("net: stmmac: add Rx HWTS metadata to XDP receive pkt")
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261102-stmmac_meatada_pp_path-v1-1-d93cc4f9a864@oss.qualcomm.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Extended the fresh skb allocation and copy to include metadata from xdp.data_meta, reserving the copied prefix as headroom. ]
+Fixes: 7d259f021aaa ("netfilter: nft_set_rbtree: prefer sync gc to async worker")
+Assisted-by: opencode:deepseek-v4
+Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: Moved the batch finalization guard from nft_rbtree_gc_queue() to nft_rbtree_gc(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ net/netfilter/nft_set_rbtree.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 432bbac1f9fa6..c1ac7f0602d25 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5521,10 +5521,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		}
+diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
+index 4ea4b65a4d793..1414a27e0eb65 100644
+--- a/net/netfilter/nft_set_rbtree.c
++++ b/net/netfilter/nft_set_rbtree.c
+@@ -706,7 +706,8 @@ static void nft_rbtree_gc(struct nft_set *set)
  
- 		if (!skb) {
-+			unsigned int metasize = ctx.xdp.data - ctx.xdp.data_meta;
-+
- 			/* XDP program may expand or reduce tail */
- 			buf1_len = ctx.xdp.data_end - ctx.xdp.data;
- 
--			skb = napi_alloc_skb(&ch->rx_napi, buf1_len);
-+			skb = napi_alloc_skb(&ch->rx_napi, metasize + buf1_len);
- 			if (!skb) {
- 				rx_dropped++;
- 				error = 1;
-@@ -5532,8 +5534,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			}
- 
- 			/* XDP program may adjust header */
--			skb_copy_to_linear_data(skb, ctx.xdp.data, buf1_len);
-+			skb_copy_to_linear_data(skb, ctx.xdp.data_meta,
-+						metasize + buf1_len);
-+			skb_reserve(skb, metasize);
- 			skb_put(skb, buf1_len);
-+			if (metasize)
-+				skb_metadata_set(skb, metasize);
- 
- 			/* Data payload copied into SKB, page ready for recycle */
- 			page_pool_recycle_direct(rx_q->page_pool, buf->page);
+ 	if (gc) {
+ 		gc = nft_trans_gc_catchall_sync(gc);
+-		nft_trans_gc_queue_sync_done(gc);
++		if (gc)
++			nft_trans_gc_queue_sync_done(gc);
+ 		priv->last_gc = jiffies;
+ 	}
+ }
 -- 
 2.53.0
 
