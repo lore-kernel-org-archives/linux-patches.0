@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915107;
-	b=BSTB3TePPgYEkgdKz9jxhcFLabetFbGvbHzKM213zbhiN7IeGHGBLHUTtkqUfh5qt8yr
-	 6vlcypvyNtfd7Sho2zRMl08M0fmd9+/hPNW6RM9u4lo7FvGEAFRGSrsRMSv6m3FCh82+a
-	 05vMWqu3vPH1c+RqSRRFJFzcjESmknIzxdW5J+3jYQColmyaXBcQsYR2PMvdC7p+oya+K
-	 WRm92482+ly3RUumlmBo3u7vKRF+hfBz0Ri/yQ8mU+uUT7LlKqbIAPorLJD0sa6BIW41s
-	 CD6vPhOCD4OLpdlZ08OTKYSnbmoy33pVxmuQXYm9iSYBCaOQ9/hanWREXPebpiQV67A==
+	t=1796915110;
+	b=Ce6CwBGdrYgYLjBcNMs4KPloS+sEwXhvtHxUaLXC/iizhw8OgIXOJmK6EazKt36Mn4UG
+	 s17VTMJ+3gCnK42xKO5hNdnXU3OLUsv5sMAETj0SImv3ob+qkV8U14vC7Eia9UrIWL9SX
+	 qztTA/1zIQSnkvKFYMkgvkxLbA60D6LgDzo8tTivy0llWXZ81thk6M4OCh0Pea3DG9kQX
+	 p40N67o3ODHt5bMhADyLoKQvRQ0ePqvDPGUgz451rFwieClKU7zQ5b5gVRm6oo28vOfQD
+	 zvpMdHTJyPQADKhaNC/ItvJ1oYGpvSrMvEJOdGkg1pZNs/EMT4RWpPbfQnAixLjeK4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915107;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915110;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5D9gOt/U30L2PIdQeKcx1d6DJfHmjh0uq6MxecP9EEw=;
-	b=qnTqpS3k3Glgw0awWw4Z8y0nX5oBwFrab9HSs0ORJNiffycBkxpnBuAMBS/STqG+XrW9
-	 MWsU/aEZAIv9JYjptax0YxU9qqP8rpMNiZja9OcJAv8XKrO0sQvW6Sa/upXYDq7NR5K2v
-	 C45ktsa0fVEGwcX4bXO1ifXfsDCxhF0DxiVT5vXDDFh3X0YRNuCpBKzeBaJemtfD/IWVz
-	 Ubl0LFgbRagA+nw7d+qU55gopFyuG4rSjYr2HXzGbIAem1J2vOjf61bEGZsydjfEtRJWk
-	 TT6Vx0pqg9IRvlvvGKdyP5N5zbd4hdUzVAZfrth2YoGcTeStbMflR3pLw7aucF4WtNQ==
+	bh=oFdJFFhqYudO08+KzJ0Oe+swWFdbvIb1o6S8tzdDtqE=;
+	b=qT29+hTUiyWgeJwzXMCfOsQLMWWUtmRLbJ+ePz8zjtH1DhfngSQ+frAmF2QbTlkcGZJr
+	 n+j74fKTAMcpG75DKDPONiSrzZbyFP+trMrIaJtwNZYQxcgv68pHfQobaIRLCaDjqTkV/
+	 5Hphg4g84+XH5KnrkXIc1RQprmJfUdHi2J9zwkMFJMRyeZUR3eM1a+ZGIrwRX6vxwxuYN
+	 qqGvJBqKvUnV2OayMqkCWvqyWi3jPfXKfaaVuQQBfFtHN+krTbxkwvMANX62syFgvZVVu
+	 7dhb5o244vXWzfw+jGT1N2CElSyOA8lYeYrQay6UsYn1ZTn0c2iaq958zoMt+vI9BiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6i2Wk3j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fEqcnBcY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379DB606A31A;
-	Thu, 10 Dec 2026 15:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF85606A325;
+	Thu, 10 Dec 2026 15:05:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6i2Wk3j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 533A61F0092B;
-	Thu, 10 Dec 2026 15:05:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fEqcnBcY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FEE81F0092B;
+	Thu, 10 Dec 2026 15:05:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915106;
-	bh=5D9gOt/U30L2PIdQeKcx1d6DJfHmjh0uq6MxecP9EEw=;
+	s=korg; t=1796915109;
+	bh=oFdJFFhqYudO08+KzJ0Oe+swWFdbvIb1o6S8tzdDtqE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z6i2Wk3j3dzBV10qJ5lRypS2hnC6SImL3heC2wOg0jsCGjp9xfwlJLjSjt5iCkopA
-	 qqLTRYtg8AIgcpF9gVDUZdqP5jzyOjchDJQnEoTacDUt5UAZotYoLIxep0phcq9UVo
-	 iaMZ1hB6LeS5QnGQUuKP9HD8t2JP8rjbJFmihClM=
+	b=fEqcnBcYz6svMH7m7xedQu1H7u47r2EWasx8SGYuruKr012xjR0gouMMO4xAAClwi
+	 t9vGL5py9PIJit2djdoBtI8LCxNMzBSwsjyZIox4ejuvZXBiO7Sy8OyJy8nxHz+tzQ
+	 A/LvBdk/7wNjwyeUUo3XrQGBm2uqMy2EqrVF2xSw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 504/592] net/mlx5e: Remove jumbo_remove step from TX path
-Date: Thu, 10 Dec 2026 14:39:35 +0100
-Message-ID: <20261210134045.020737309@linuxfoundation.org>
+Subject: [PATCH 6.12 505/592] net/mlx4: Remove jumbo_remove step from TX path
+Date: Thu, 10 Dec 2026 14:39:36 +0100
+Message-ID: <20261210134045.044488913@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -72,114 +72,111 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Mikityanska <alice@isovalent.com>
 
-[ Upstream commit bda5896e469c0f3b878c65df7b28baadd08281da ]
+[ Upstream commit 94379a588037de77b823c325d8848d3be7d801f6 ]
 
 Now that the kernel doesn't insert HBH for BIG TCP IPv6 packets, remove
-unnecessary steps from the mlx5e and mlx5i TX path, that used to check
-and remove HBH.
+unnecessary steps from the mlx4 TX path, that used to check and remove
+HBH.
 
 Signed-off-by: Alice Mikityanska <alice@isovalent.com>
 Acked-by: Paolo Abeni <pabeni@redhat.com>
 Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-6-alice.kernel@fastmail.im
+Link: https://patch.msgid.link/20260205133925.526371-7-alice.kernel@fastmail.im
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/mellanox/mlx5/core/en_tx.c   | 75 +++----------------
- 1 file changed, 12 insertions(+), 63 deletions(-)
+ drivers/net/ethernet/mellanox/mlx4/en_tx.c | 42 +++++-----------------
+ 1 file changed, 8 insertions(+), 34 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-index f8c7912abe0e3..cbc6d6357d017 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
-@@ -146,12 +146,11 @@ mlx5e_txwqe_build_eseg_csum(struct mlx5e_txqsq *sq, struct sk_buff *skb,
-  * to inline later in the transmit descriptor
-  */
- static inline u16
--mlx5e_tx_get_gso_ihs(struct mlx5e_txqsq *sq, struct sk_buff *skb, int *hopbyhop)
-+mlx5e_tx_get_gso_ihs(struct mlx5e_txqsq *sq, struct sk_buff *skb)
+diff --git a/drivers/net/ethernet/mellanox/mlx4/en_tx.c b/drivers/net/ethernet/mellanox/mlx4/en_tx.c
+index 6e077d202827a..485f98fd066de 100644
+--- a/drivers/net/ethernet/mellanox/mlx4/en_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx4/en_tx.c
+@@ -641,28 +641,20 @@ static int get_real_size(const struct sk_buff *skb,
+ 			 struct net_device *dev,
+ 			 int *lso_header_size,
+ 			 bool *inline_ok,
+-			 void **pfrag,
+-			 int *hopbyhop)
++			 void **pfrag)
  {
- 	struct mlx5e_sq_stats *stats = sq->stats;
- 	u16 ihs;
+ 	struct mlx4_en_priv *priv = netdev_priv(dev);
+ 	int real_size;
  
--	*hopbyhop = 0;
- 	if (skb->encapsulation) {
- 		if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4)
- 			ihs = skb_inner_transport_offset(skb) +
-@@ -161,17 +160,12 @@ mlx5e_tx_get_gso_ihs(struct mlx5e_txqsq *sq, struct sk_buff *skb, int *hopbyhop)
- 		stats->tso_inner_packets++;
- 		stats->tso_inner_bytes += skb->len - ihs;
- 	} else {
--		if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4) {
-+		if (skb_shinfo(skb)->gso_type & SKB_GSO_UDP_L4)
- 			ihs = skb_transport_offset(skb) + sizeof(struct udphdr);
--		} else {
-+		else
- 			ihs = skb_tcp_all_headers(skb);
--			if (ipv6_has_hopopt_jumbo(skb)) {
+ 	if (shinfo->gso_size) {
+ 		*inline_ok = false;
+-		*hopbyhop = 0;
+ 		if (skb->encapsulation) {
+ 			*lso_header_size = skb_inner_tcp_all_headers(skb);
+ 		} else {
+-			/* Detects large IPV6 TCP packets and prepares for removal of
+-			 * HBH header that has been pushed by ip6_xmit(),
+-			 * mainly so that tcpdump can dissect them.
+-			 */
+-			if (ipv6_has_hopopt_jumbo(skb))
 -				*hopbyhop = sizeof(struct hop_jumbo_hdr);
--				ihs -= sizeof(struct hop_jumbo_hdr);
--			}
--		}
- 		stats->tso_packets++;
--		stats->tso_bytes += skb->len - ihs - *hopbyhop;
-+		stats->tso_bytes += skb->len - ihs;
- 	}
- 
- 	return ihs;
-@@ -233,7 +227,6 @@ struct mlx5e_tx_attr {
- 	__be16 mss;
- 	u16 insz;
- 	u8 opcode;
--	u8 hopbyhop;
- };
- 
- struct mlx5e_tx_wqe_attr {
-@@ -270,16 +263,14 @@ static void mlx5e_sq_xmit_prepare(struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 	struct mlx5e_sq_stats *stats = sq->stats;
- 
- 	if (skb_is_gso(skb)) {
--		int hopbyhop;
--		u16 ihs = mlx5e_tx_get_gso_ihs(sq, skb, &hopbyhop);
-+		u16 ihs = mlx5e_tx_get_gso_ihs(sq, skb);
- 
- 		*attr = (struct mlx5e_tx_attr) {
- 			.opcode    = MLX5_OPCODE_LSO,
- 			.mss       = cpu_to_be16(skb_shinfo(skb)->gso_size),
- 			.ihs       = ihs,
- 			.num_bytes = skb->len + (skb_shinfo(skb)->gso_segs - 1) * ihs,
--			.headlen   = skb_headlen(skb) - ihs - hopbyhop,
--			.hopbyhop  = hopbyhop,
-+			.headlen   = skb_headlen(skb) - ihs,
- 		};
- 
- 		stats->packets += skb_shinfo(skb)->gso_segs;
-@@ -433,7 +424,6 @@ mlx5e_sq_xmit_wqe(struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 	struct mlx5_wqe_data_seg *dseg;
- 	struct mlx5e_tx_wqe_info *wi;
- 	u16 ihs = attr->ihs;
+ 			*lso_header_size = skb_tcp_all_headers(skb);
+ 		}
+ 		real_size = CTRL_SIZE + shinfo->nr_frags * DS_SIZE +
+-			ALIGN(*lso_header_size - *hopbyhop + 4, DS_SIZE);
++			ALIGN(*lso_header_size + 4, DS_SIZE);
+ 		if (unlikely(*lso_header_size != skb_headlen(skb))) {
+ 			/* We add a segment for the skb linear buffer only if
+ 			 * it contains data */
+@@ -889,7 +881,6 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	int desc_size;
+ 	int real_size;
+ 	u32 index, bf_index;
 -	struct ipv6hdr *h6;
- 	struct mlx5e_sq_stats *stats = sq->stats;
- 	int num_dma;
+ 	__be32 op_own;
+ 	int lso_header_size;
+ 	void *fragptr = NULL;
+@@ -898,7 +889,6 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
+ 	bool stop_queue;
+ 	bool inline_ok;
+ 	u8 data_offset;
+-	int hopbyhop;
+ 	bool bf_ok;
  
-@@ -450,28 +440,7 @@ mlx5e_sq_xmit_wqe(struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 	if (ihs) {
- 		u8 *start = eseg->inline_hdr.start;
+ 	tx_ind = skb_get_queue_mapping(skb);
+@@ -908,7 +898,7 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		goto tx_drop;
  
--		if (unlikely(attr->hopbyhop)) {
+ 	real_size = get_real_size(skb, shinfo, dev, &lso_header_size,
+-				  &inline_ok, &fragptr, &hopbyhop);
++				  &inline_ok, &fragptr);
+ 	if (unlikely(!real_size))
+ 		goto tx_drop_count;
+ 
+@@ -961,7 +951,7 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
+ 		data = &tx_desc->data;
+ 		data_offset = offsetof(struct mlx4_en_tx_desc, data);
+ 	} else {
+-		int lso_align = ALIGN(lso_header_size - hopbyhop + 4, DS_SIZE);
++		int lso_align = ALIGN(lso_header_size + 4, DS_SIZE);
+ 
+ 		data = (void *)&tx_desc->lso + lso_align;
+ 		data_offset = offsetof(struct mlx4_en_tx_desc, lso) + lso_align;
+@@ -1026,31 +1016,15 @@ netdev_tx_t mlx4_en_xmit(struct sk_buff *skb, struct net_device *dev)
+ 			((ring->prod & ring->size) ?
+ 				cpu_to_be32(MLX4_EN_BIT_DESC_OWN) : 0);
+ 
+-		lso_header_size -= hopbyhop;
+ 		/* Fill in the LSO prefix */
+ 		tx_desc->lso.mss_hdr_size = cpu_to_be32(
+ 			shinfo->gso_size << 16 | lso_header_size);
+ 
++		/* Copy headers;
++		 * note that we already verified that it is linear
++		 */
++		memcpy(tx_desc->lso.header, skb->data, lso_header_size);
+ 
+-		if (unlikely(hopbyhop)) {
 -			/* remove the HBH header.
 -			 * Layout: [Ethernet header][IPv6 header][HBH][TCP header]
 -			 */
--			if (skb_vlan_tag_present(skb)) {
--				mlx5e_insert_vlan(start, skb, ETH_HLEN + sizeof(*h6));
--				ihs += VLAN_HLEN;
--				h6 = (struct ipv6hdr *)(start + sizeof(struct vlan_ethhdr));
--			} else {
--				unsafe_memcpy(start, skb->data,
--					      ETH_HLEN + sizeof(*h6),
--					      MLX5_UNSAFE_MEMCPY_DISCLAIMER);
--				h6 = (struct ipv6hdr *)(start + ETH_HLEN);
--			}
+-			memcpy(tx_desc->lso.header, skb->data, ETH_HLEN + sizeof(*h6));
+-			h6 = (struct ipv6hdr *)((char *)tx_desc->lso.header + ETH_HLEN);
 -			h6->nexthdr = IPPROTO_TCP;
 -			/* Copy the TCP header after the IPv6 one */
 -			memcpy(h6 + 1,
@@ -187,59 +184,15 @@ index f8c7912abe0e3..cbc6d6357d017 100644
 -					sizeof(struct hop_jumbo_hdr),
 -			       tcp_hdrlen(skb));
 -			/* Leave ipv6 payload_len set to 0, as LSO v2 specs request. */
--		} else if (skb_vlan_tag_present(skb)) {
-+		if (skb_vlan_tag_present(skb)) {
- 			mlx5e_insert_vlan(start, skb, ihs);
- 			ihs += VLAN_HLEN;
- 			stats->added_vlan_packets++;
-@@ -491,7 +460,7 @@ mlx5e_sq_xmit_wqe(struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 	}
- 
- 	dseg += wqe_attr->ds_cnt_ids;
--	num_dma = mlx5e_txwqe_build_dsegs(sq, skb, skb->data + attr->ihs + attr->hopbyhop,
-+	num_dma = mlx5e_txwqe_build_dsegs(sq, skb, skb->data + attr->ihs,
- 					  attr->headlen, dseg);
- 	if (unlikely(num_dma < 0))
- 		goto err_drop;
-@@ -1013,34 +982,14 @@ void mlx5i_sq_xmit(struct mlx5e_txqsq *sq, struct sk_buff *skb,
- 	eseg->mss = attr.mss;
- 
- 	if (attr.ihs) {
--		if (unlikely(attr.hopbyhop)) {
--			struct ipv6hdr *h6;
--
--			/* remove the HBH header.
--			 * Layout: [Ethernet header][IPv6 header][HBH][TCP header]
--			 */
--			unsafe_memcpy(eseg->inline_hdr.start, skb->data,
--				      ETH_HLEN + sizeof(*h6),
--				      MLX5_UNSAFE_MEMCPY_DISCLAIMER);
--			h6 = (struct ipv6hdr *)((char *)eseg->inline_hdr.start + ETH_HLEN);
--			h6->nexthdr = IPPROTO_TCP;
--			/* Copy the TCP header after the IPv6 one */
--			unsafe_memcpy(h6 + 1,
--				      skb->data + ETH_HLEN + sizeof(*h6) +
--						  sizeof(struct hop_jumbo_hdr),
--				      tcp_hdrlen(skb),
--				      MLX5_UNSAFE_MEMCPY_DISCLAIMER);
--			/* Leave ipv6 payload_len set to 0, as LSO v2 specs request. */
 -		} else {
--			unsafe_memcpy(eseg->inline_hdr.start, skb->data,
--				      attr.ihs,
--				      MLX5_UNSAFE_MEMCPY_DISCLAIMER);
+-			/* Copy headers;
+-			 * note that we already verified that it is linear
+-			 */
+-			memcpy(tx_desc->lso.header, skb->data, lso_header_size);
 -		}
-+		unsafe_memcpy(eseg->inline_hdr.start, skb->data,
-+			      attr.ihs,
-+			      MLX5_UNSAFE_MEMCPY_DISCLAIMER);
- 		eseg->inline_hdr.sz = cpu_to_be16(attr.ihs);
- 		dseg += wqe_attr.ds_cnt_inl;
- 	}
+ 		ring->tso_packets++;
  
--	num_dma = mlx5e_txwqe_build_dsegs(sq, skb, skb->data + attr.ihs + attr.hopbyhop,
-+	num_dma = mlx5e_txwqe_build_dsegs(sq, skb, skb->data + attr.ihs,
- 					  attr.headlen, dseg);
- 	if (unlikely(num_dma < 0))
- 		goto err_drop;
+ 		i = shinfo->gso_segs;
 -- 
 2.53.0
 
