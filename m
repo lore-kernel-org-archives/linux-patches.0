@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913344;
-	b=JuHd0a/HPkj2AEkcD1EWyATOWn4RB7W+3oaLpCu3K/XERmKKZAQYMfLFDWMlG690WDd/
-	 OL4ynqDcwyY/oXxcNN9dtyLnnc4HchXWkHuM+XQ9krE4+9bXAr2Gv4UjUoQf8X+W3lYHr
-	 nd2vpAWFE1rnPqGit3Py0rwdlPXAUC1vXINXu8f9EqogagDkYcIQH0ZO95TeRqs/Inv8p
-	 YgIZd6vXJyQmPhAA3ZVbdXn2KBbANxS/4vlrnLzqUnmh5p8hY8cX5crv9NqqpN2UeBmd5
-	 FqW9X8FjlaKNH6D0cMynYkwMmfbfAeJ3usyc3FaAxQ/45UHzQh+2qDyfUeX+jngADDg==
+	t=1796913346;
+	b=Cl6gRJI/yHPGM6WRBYpHdxX5jIu9edmTHrm8f3HfqI3f+Ah2vBrYvSB4tw2nHZArAmGy
+	 FpmESmBiX9zj6WfPnTsTfljr53fQeOEliJ5oIw2dObxyqmwC+VIwu5D9oU0Z45tsk6tDH
+	 DeyESOf7+bB+rSTGXsJ0jEki01Oq7oIFcjMZemUsupkSiS9Q51LsiENEc65ot8wKLOqPJ
+	 H8WCSBd7mve2lrnrWyWsuodjY1AM8XmgpCHu2xdkyYBL/EnHfoKafy6692owolzfN0poO
+	 +3FJVfOwksJ8YmdInY2jp4jIYNSrLLLu4lS7WQe52SrwrHlaHSCZ01pQuh54xO6T7Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AkMA2dimPmCQlkJoaB0R2FIjPjExFYRg5i4WhUKJYEs=;
-	b=Jrc0CXlAXIICePwUeyHxoTOwU4xh/6C9H3ZHsrOfxl5rtOZf/57bYe5Z/sSyQtf4jfFd
-	 PQrtBlfkis5cgMXvpQmrHcNyEU4r3YRvKtqe7b1CDVDBX0CCCcm3vywv26Rhft6agMuyK
-	 7tH3KTranzim5o8muRWLeuhqGwTDWpatUFS0LaPSVzf9YMYstXfLfXjeE2kfAY52/sM39
-	 GWaGaeHQDEj5P9ISF+YCoUGPJVGz7f2wIcIaei3QvbH3ot3+G1GKco51gnsP0RqmCKwla
-	 U8ZtQN+ndEqHsWYu3t0+2eDpk22tHxfIJGr2dTK9QfMuZK2o5R01/WCHhJSRHPQC0Pw==
+	bh=SW8CSefPtGDqJ19wAOvP2X7QYmD/my8cHwYJAkhZcw0=;
+	b=WF2p7pvOU/qFSpYC5/hCSLphuoLrYOEw6F2jq4jgy1s73jzAGnEABeicUnm5krpXmzc7
+	 ZQKuPrpNiE6ilvALeIBsymz7H121h19dmzJslyNXfOEHh1xm86Ifzc/BmwnYHVKpPWCet
+	 Ncuo9Ody1xRi/jIWG9d/dMVp96x04KKGnCmEs+2EBRi5y9DZ85ECd5K7TG0SYtuHvTZCY
+	 qjXA016l+GsO5w4453lvmkSLwRwYjwv4UAV+dmA/tbjNHOxSQ64UZkVAXiEKX21fqMRTC
+	 7bMQV/Cc9lPrDKk/J5x0AuUY/EQYgFAjRcxnFZwFAk4lhVRvUi42ba5rLI4GOyP52gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vxVVbMkK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q3TAdJ9H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605EF606A31A;
-	Thu, 10 Dec 2026 14:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D944C606A31A;
+	Thu, 10 Dec 2026 14:35:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vxVVbMkK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A8E91F00936;
-	Thu, 10 Dec 2026 14:35:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q3TAdJ9H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C5E1F0092B;
+	Thu, 10 Dec 2026 14:35:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913344;
-	bh=AkMA2dimPmCQlkJoaB0R2FIjPjExFYRg5i4WhUKJYEs=;
+	s=korg; t=1796913346;
+	bh=SW8CSefPtGDqJ19wAOvP2X7QYmD/my8cHwYJAkhZcw0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vxVVbMkKmiRZBm1bVAl+XwhMaJ7roryEaJxZ4XZ/s3RrJoQ6ILFBZMq+RYnW+suPA
-	 jg4Wz6kjnpBsyF/RpoudKDERoFoSmMg3DXBwI0qB+f/LAnem+TJe3XevalKoFTMle4
-	 crPWyJ2Xbv6WApRYdFYdMirryF8YfWzkz1GbEDTE=
+	b=q3TAdJ9Hi5UwMLZilPPiNN+2Gfn2u8eMi77XG1+G55MdTRsSBIJhRCqamluiV/Lcz
+	 4Ggg2m9Kbkc4I78hylF1v7C8aBJ9QbfAJQjuq+RBMRWYKaNS/TVndMXyCf0bgo5+dQ
+	 ysTXalvTcjsvtk0UEBIM2T0BtyhQ4MdbYTOBKLJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Mikityanska <alice@isovalent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Rong Xu <xur@google.com>,
+	Snehasish Kumar <snehasishk@google.com>,
+	Douglas Anderson <dianders@chromium.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Han Wang <nesthanwang@google.com>,
+	Yabin Cui <yabinc@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 462/588] net/ipv6: Remove HBH helpers
-Date: Thu, 10 Dec 2026 14:38:54 +0100
-Message-ID: <20261210134043.669662114@linuxfoundation.org>
+Subject: [PATCH 6.18 463/588] kbuild: AutoFDO: Disable Profi (-fno-sample-profile-use-profi)
+Date: Thu, 10 Dec 2026 14:38:55 +0100
+Message-ID: <20261210134043.699888368@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,118 +73,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Mikityanska <alice@isovalent.com>
+From: Douglas Anderson <dianders@chromium.org>
 
-[ Upstream commit 35f66ce900370ed0eab6553977adc0a2fb9cccfb ]
+commit 3df238d7a9f5ac7d78115958fd7a36139f61ca34 upstream.
 
-Now that the HBH jumbo helpers are not used by any driver or GSO, remove
-them altogether.
+Starting in Clang 21 (LLVM commit 2fc4a4a9d3a8 ("[Driver][SamplePGO]
+Enable -fsample-profile-use-profi (#146795)") [1]), the Clang driver
+automatically passes -mllvm -sample-profile-use-profi whenever
+-fprofile-sample-use is specified, enabling LLVM's flow-based profile
+inference algorithm (Profi) by default.
 
-Signed-off-by: Alice Mikityanska <alice@isovalent.com>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-13-alice.kernel@fastmail.im
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+However, as Rong Xu noted [2], the kernel's AutoFDO implementation uses
+flow-sensitive discriminators (FS-AFDO), and Profi has known issues with
+FS-AFDO that degrade runtime performance compared to LLVM's original
+profile propagation algorithm. In addition, Profi's min-cost max-flow
+solver (applyFlowInference) can hit pathological compile times (30+
+minutes or hangs) on certain kernel control-flow graphs when profiles
+drift slightly or when combined with GCOV [3].
+
+Pass -fno-sample-profile-use-profi to disable Profi and restore the
+original profile propagation behavior that kernel AutoFDO was tested
+with. Guard the flag with clang-min-version 210000 since it was
+introduced in Clang 21 alongside the default change, whereas
+CONFIG_AUTOFDO_CLANG supports Clang 17+. Note that cc-option cannot be
+used to probe for the flag because cc-option invokes Clang with -Werror
+but without -fprofile-sample-use, causing Clang to fail the probe with
+-Werror,-Wunused-command-line-argument.
+
+Although SampleProfileUseProfi currently defaults to false in the LLVM
+backend and is only enabled by the Clang driver, explicitly pass
+-Cllvm-args=-sample-profile-use-profi=false in RUSTFLAGS_AUTOFDO_CLANG
+and --mllvm=-sample-profile-use-profi=false in KBUILD_LDFLAGS as well so
+that C, Rust, and ThinLTO flags remain consistent even if rustc or LLVM
+defaults change in the future. Unlike the Clang driver flag
+-fno-sample-profile-use-profi (added in Clang 21), the underlying LLVM
+-sample-profile-use-profi option was introduced in LLVM 14, which
+predates the LLVM 17+ requirement of CONFIG_AUTOFDO_CLANG, so no version
+checks are needed for the Rust or linker flags.
+
+Cc: stable@vger.kernel.org
+Fixes: 315ad8780a12 ("kbuild: Add AutoFDO support for Clang build")
+Suggested-by: Rong Xu <xur@google.com>
+Reviewed-by: Rong Xu <xur@google.com>
+Reviewed-by: Snehasish Kumar <snehasishk@google.com>
+Link: https://github.com/llvm/llvm-project/commit/2fc4a4a9d3a87a9e11c48ef25522aa17c2a71003 [1]
+Link: https://lore.kernel.org/r/CAF1bQ=S52KWHopqxksctbBirFEr5Mz1dKKMAoWh-dqLHii3Nig@mail.gmail.com [2]
+Link: https://github.com/ClangBuiltLinux/linux/issues/2188 [3]
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
+Reported-by: Han Wang <nesthanwang@google.com>
+Reported-by: Yabin Cui <yabinc@google.com>
+Link: https://patch.msgid.link/20261106113800.v2.1.I0b27923381ef34cc99cdf8b65fea2e1bafce6370@changeid
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+[dianders: Drop the RUSTFLAGS_AUTOFDO_CLANG change; not in 6.18]
+Signed-off-by: Douglas Anderson <dianders@chromium.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ipv6.h | 77 ----------------------------------------------
- 1 file changed, 77 deletions(-)
+ scripts/Makefile.autofdo | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/include/net/ipv6.h b/include/net/ipv6.h
-index d001d6046c280..017dd337f7d41 100644
---- a/include/net/ipv6.h
-+++ b/include/net/ipv6.h
-@@ -152,17 +152,6 @@ struct frag_hdr {
- 	__be32	identification;
- };
+diff --git a/scripts/Makefile.autofdo b/scripts/Makefile.autofdo
+index 0b14a05726ada..19864df44443a 100644
+--- a/scripts/Makefile.autofdo
++++ b/scripts/Makefile.autofdo
+@@ -11,11 +11,13 @@ endif
+ ifdef CLANG_AUTOFDO_PROFILE
+   CFLAGS_AUTOFDO_CLANG += -fprofile-sample-use=$(CLANG_AUTOFDO_PROFILE) -ffunction-sections
+   CFLAGS_AUTOFDO_CLANG += -fsplit-machine-functions
++  CFLAGS_AUTOFDO_CLANG += $(if $(call clang-min-version,210000),-fno-sample-profile-use-profi)
+ endif
  
--/*
-- * Jumbo payload option, as described in RFC 2675 2.
-- */
--struct hop_jumbo_hdr {
--	u8	nexthdr;
--	u8	hdrlen;
--	u8	tlv_type;	/* IPV6_TLV_JUMBO, 0xC2 */
--	u8	tlv_len;	/* 4 */
--	__be32	jumbo_payload_len;
--};
--
- #define	IP6_MF		0x0001
- #define	IP6_OFFSET	0xFFF8
- 
-@@ -465,72 +454,6 @@ bool ipv6_opt_accepted(const struct sock *sk, const struct sk_buff *skb,
- struct ipv6_txoptions *ipv6_update_options(struct sock *sk,
- 					   struct ipv6_txoptions *opt);
- 
--/* This helper is specialized for BIG TCP needs.
-- * It assumes the hop_jumbo_hdr will immediately follow the IPV6 header.
-- * It assumes headers are already in skb->head.
-- * Returns: 0, or IPPROTO_TCP if a BIG TCP packet is there.
-- */
--static inline int ipv6_has_hopopt_jumbo(const struct sk_buff *skb)
--{
--	const struct hop_jumbo_hdr *jhdr;
--	const struct ipv6hdr *nhdr;
--
--	if (likely(skb->len <= GRO_LEGACY_MAX_SIZE))
--		return 0;
--
--	if (skb->protocol != htons(ETH_P_IPV6))
--		return 0;
--
--	if (skb_network_offset(skb) +
--	    sizeof(struct ipv6hdr) +
--	    sizeof(struct hop_jumbo_hdr) > skb_headlen(skb))
--		return 0;
--
--	nhdr = ipv6_hdr(skb);
--
--	if (nhdr->nexthdr != NEXTHDR_HOP)
--		return 0;
--
--	jhdr = (const struct hop_jumbo_hdr *) (nhdr + 1);
--	if (jhdr->tlv_type != IPV6_TLV_JUMBO || jhdr->hdrlen != 0 ||
--	    jhdr->nexthdr != IPPROTO_TCP)
--		return 0;
--	return jhdr->nexthdr;
--}
--
--/* Return 0 if HBH header is successfully removed
-- * Or if HBH removal is unnecessary (packet is not big TCP)
-- * Return error to indicate dropping the packet
-- */
--static inline int ipv6_hopopt_jumbo_remove(struct sk_buff *skb)
--{
--	const int hophdr_len = sizeof(struct hop_jumbo_hdr);
--	int nexthdr = ipv6_has_hopopt_jumbo(skb);
--	struct ipv6hdr *h6;
--
--	if (!nexthdr)
--		return 0;
--
--	if (skb_cow_head(skb, 0))
--		return -1;
--
--	/* Remove the HBH header.
--	 * Layout: [Ethernet header][IPv6 header][HBH][L4 Header]
--	 */
--	memmove(skb_mac_header(skb) + hophdr_len, skb_mac_header(skb),
--		skb_network_header(skb) - skb_mac_header(skb) +
--		sizeof(struct ipv6hdr));
--
--	__skb_pull(skb, hophdr_len);
--	skb->network_header += hophdr_len;
--	skb->mac_header += hophdr_len;
--
--	h6 = ipv6_hdr(skb);
--	h6->nexthdr = nexthdr;
--
--	return 0;
--}
--
- static inline bool ipv6_accept_ra(const struct inet6_dev *idev)
- {
- 	s32 accept_ra = READ_ONCE(idev->cnf.accept_ra);
+ ifdef CONFIG_LTO_CLANG_THIN
+   ifdef CLANG_AUTOFDO_PROFILE
+     KBUILD_LDFLAGS += --lto-sample-profile=$(CLANG_AUTOFDO_PROFILE)
++    KBUILD_LDFLAGS += --mllvm=-sample-profile-use-profi=false
+   endif
+   KBUILD_LDFLAGS += --mllvm=-enable-fs-discriminator=true --mllvm=-improved-fs-discriminator=true -plugin-opt=thinlto
+   KBUILD_LDFLAGS += $(call ld-option,-plugin-opt=-function-splitting=all,-plugin-opt=-split-machine-functions)
 -- 
 2.53.0
 
