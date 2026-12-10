@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914237;
-	b=hOQ3RwW4gqgFpGj8jgS6NzyBO6cyNkSKKH4JfOA3krN2uoF+Sm9Y19YdQDXgM+7gAk/i
-	 N+2CtA9ML92iuP1fgnxkcLL2ZUx0bH6HSOk3AhpbHF48ua2t94eKZuTURTGPsHnfIoqNu
-	 JN+71BcCebB5ZTXnaYTtdtQPLF2tmCubAfuAawQsg67iFgA//QgsNyubKocR9Nw+961aQ
-	 KKEdWZvEjWHgvQU476PqOf42l+l+uFk8RVZIL4zYsnsXVEQhLNvYPVHR5c+tVKJd5RAkw
-	 fL1nzCk0QB6uIC9zrPW2lQN2ws1oxoorhQzk/5FJzo2NYwtLrdAF13Mvguu2Mi2i06Q==
+	t=1796914240;
+	b=T5zFQQliE0fXVXP8UC710c+gpzRZRyWajF9FoefxLnaGUO8k+HnkNFx2xECJsAgsqMut
+	 QboFRdZzzUrvTcf7W1K/TDNWIhm4S6bJfduUxhAXWPQy+weBhfEfdmVFrRWBndLoK5Ysd
+	 4Fl8GHxndn4/JeX9CglHsj96PigCUY8UANTaQsBD+KojqmWLpVdnZSR5Fk7+zoQUE+fK2
+	 oPV0380SePCuFK2hjk7w4PmW4vfWHGWZvOjWfnLX2DzUUWC7mhK3SdQCFbKlbWmnTesNM
+	 it9J0IMCBji5DDw6eJEBumeVlWfDKChmFTewtpdZ/hKhAXRgMPR79/40WfgnerHsBaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914240;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ck56ZoGYo1xUuRRR63c1OLq1iTqDnAjx2hZNAneJOOs=;
-	b=svXiXyIbR9ubUJWzuj/+S87BrPvfIMF9M7mNrOt90MvNqjKNRO+aQOzM9vBThFj++EoM
-	 xNCvH/4siAJFR5SZQmISQ4AZxLrYP5eny5PPUl5OgGD+WwOGX5aJXYz68VAEFjy+l+oyL
-	 aqnnd10kMWeCS1e/1wO+WP+MIzfi8ysU+oHv30c/NzicThh0DbRD3EG/e6shYx8SwDeUQ
-	 2LTpM5falBu35CJUQxHQ02DGFuzF1tOq5fcYLNoXnylPGyG31BWTbF6cE/XRgaTIR0KTX
-	 Zc6tcNhA6VNQUxbLb7NqtLiYRt8uqwwO2OhD/dydj6Itz7H7OKlMNBsE/mVinN6mKNw==
+	bh=6KA+0EWB0TqnSlveNqmkzqmFKhuBsxZgBexZiWblwHI=;
+	b=Dwe7Y0HFIuDvG5z04UwGKb1jmQDgCHl6UFRDNFWe5B2Qff3kri8AQdEygFO+pig09hzM
+	 S76QOvp7hGKCX/2IFVZN3mghazkA1soCX1XqzJ8AGm0xXLxuOD+X8L5bdjlJfm5uGFjPq
+	 zgWD451cvo495D4xBe35vOQ3bE9eY51GOZ+BXEiq4PXNFt8J2Ka9QS6O3+FKd4Kt6liwk
+	 96vdKNbHyNVk689TjvmfKRuFgL6cmw7K9ZtjTCVIZioFxTe1qQwU++mktFnfpCtm6995a
+	 KAbBtIPlDrQd0889jQv7IyJD4JvGcLtSRSDR5LbbRXiHQjdPQcznVWkYtacJg88i+vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sow7+t9N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4oNXAv8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9BD606A31A;
-	Thu, 10 Dec 2026 14:50:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F868606A31A;
+	Thu, 10 Dec 2026 14:50:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sow7+t9N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DF9A1F00936;
-	Thu, 10 Dec 2026 14:50:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4oNXAv8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D126A1F0092B;
+	Thu, 10 Dec 2026 14:50:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914237;
-	bh=ck56ZoGYo1xUuRRR63c1OLq1iTqDnAjx2hZNAneJOOs=;
+	s=korg; t=1796914240;
+	bh=6KA+0EWB0TqnSlveNqmkzqmFKhuBsxZgBexZiWblwHI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sow7+t9NjqgPaABvrjPqyfp82ldtAx2+0tUv/3KMsGFapPoqJQ5Fpq1BxOXXRlGFN
-	 LQI4ayNOWasSAlbBAkZbrEdoW/cWdGIsnJGyKx7RGb1z8poXL7iElLR7h8n6z55qwv
-	 Vsc0KBVFXOAbazZ9hXnZI3vi3zB0HCL+Ep67GYX4=
+	b=s4oNXAv8TaWck5/xTiPLEdZgRS35MtnNh+NQlPeESAV769ddzcU/RG0xbUccrH0zU
+	 uxn5XuTHBTR7M2ajFMy4FV7fmqW4lmdht/GFc3KTpBbIfWCnVh+WEx5cwgFG0RRoCg
+	 CTcnfJz+nJCzoD1ZDnwKl/l7mH9wvPmNIwKrB/8Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zoan37 <agentzoan@gmail.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 197/592] drm/mediatek: mtk_crtc: Pick the connector route on every CRTC enable
-Date: Thu, 10 Dec 2026 14:34:28 +0100
-Message-ID: <20261210134037.497356302@linuxfoundation.org>
+Subject: [PATCH 6.12 198/592] Bluetooth: hci_event: Dont report a cancelled PA sync as failed
+Date: Thu, 10 Dec 2026 14:34:29 +0100
+Message-ID: <20261210134037.520214737@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,61 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: zoan37 <agentzoan@gmail.com>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 6f0901b538b0e04c59ed9b762192636e1f80c957 ]
+[ Upstream commit a9e7a232ef4de03b9d7691f123f5db168a97f959 ]
 
-mtk_crtc_update_output() only picks the output component of a CRTC
-with connector routes when connectors_changed is set in the commit that
-enables the CRTC. But connectors_changed only says that the connectors
-changed in that commit, not since the CRTC was last enabled. A connector
-can be attached to (or moved to) the CRTC while it is inactive, and the
-later commit that only sets ACTIVE then has active_changed but not
-connectors_changed:
+When HCI_LE_Periodic_Advertising_Sync_Established is not received in
+time, hci_le_pa_create_sync() cancels the request and returns
+-ETIMEDOUT, which create_pa_complete() reports to the ISO layer.
 
-- If the CRTC had never been enabled, the route slot is still NULL and
-  mtk_crtc_ddp_hw_init() dereferences it (mtk_ddp_comp_clk_enable()
-  and so on).
-- If the CRTC was driven through another route before, e.g. a CRTC
-  shared by an HDMI bridge on DSI and a DisplayPort output that is
-  switched off (DPMS) while the monitor moves from one to the other,
-  the pipeline is set up for the old output.
+The controller then generates the event with status Operation Cancelled
+by Host, after the command complete of the cancel, so it may be handled
+only after create_pa_complete() has cleared HCI_CONN_CREATE_PA_SYNC and
+the next queued hci_le_pa_create_sync() has set it in the connection of
+another request. hci_le_pa_sync_established_evt() then takes the stale
+event for that request and clears its flag, so the event the controller
+generates for that request finds no connection and is dropped.
 
-update_output() only runs from atomic_enable and the lookup is a short
-loop over the routes, so do it on every enable.
+Handled earlier, the event is either logged as received for an unknown
+connection or, before create_pa_complete() runs, reported as a failure
+of the timed out request, which create_pa_complete() then reports again
+unless "Bluetooth: hci_sync: Don't report a timed out PA sync twice" is
+applied.
 
-Fixes: 01389b324c97 ("drm/mediatek: Add connector dynamic selection capability")
-Signed-off-by: zoan37 <agentzoan@gmail.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261011004248.1117649-4-agentzoan@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Ignore the event with that status.
+
+Fixes: e2d471b7806b ("Bluetooth: ISO: Fix not using SID from adv report")
+Fixes: 41bf23338a50 ("Bluetooth: hci_conn: Fix not cleaning up PA_LINK connections")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_crtc.c | 6 ------
- 1 file changed, 6 deletions(-)
+ net/bluetooth/hci_event.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
-index 0b0dedb97e332..b723ce2123866 100644
---- a/drivers/gpu/drm/mediatek/mtk_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
-@@ -694,18 +694,12 @@ static void mtk_crtc_update_output(struct drm_crtc *crtc,
- 	struct mtk_drm_private *priv;
- 	unsigned int encoder_mask = crtc_state->encoder_mask;
+diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
+index ba15618645c00..dfe65d4320263 100644
+--- a/net/bluetooth/hci_event.c
++++ b/net/bluetooth/hci_event.c
+@@ -6530,6 +6530,13 @@ static void hci_le_pa_sync_estabilished_evt(struct hci_dev *hdev, void *data,
  
--	if (!crtc_state->connectors_changed)
--		return;
--
- 	if (!mtk_crtc->num_conn_routes)
- 		return;
+ 	bt_dev_dbg(hdev, "status 0x%2.2x", ev->status);
  
- 	priv = mtk_crtc->mmsys_priv;
- 	dev = priv->dev;
++	/* HCI_LE_Periodic_Advertising_Create_Sync_Cancel is only sent when
++	 * hci_le_pa_create_sync() times out, which create_pa_complete()
++	 * already reports.
++	 */
++	if (ev->status == HCI_ERROR_CANCELLED_BY_HOST)
++		return;
++
+ 	hci_dev_lock(hdev);
+ 	hci_store_wake_reason(hdev, &ev->bdaddr, ev->bdaddr_type);
  
--	dev_dbg(dev, "connector change:%d, encoder mask:0x%x for crtc:%d\n",
--		crtc_state->connectors_changed, encoder_mask, crtc_index);
--
- 	for (i = 0; i < mtk_crtc->num_conn_routes; i++) {
- 		unsigned int comp_id = mtk_crtc->conn_routes[i].route_ddp;
- 		struct mtk_ddp_comp *comp = &priv->ddp_comp[comp_id];
 -- 
 2.53.0
 
