@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910572;
-	b=tuZzRQEMcPi4v8hsd5l0mNvTpdC7r4ZPZkBEoXnjL3m7bJIpn68Kv+IydoMszMhnAgMv
-	 fPI0OZbdyrSf+DB3B46aiHsveY0Cxpj1e7qsXmtQXx8ZzUmpg2zMO68+zfXrxnGgRmIhh
-	 Dax67UPZ2eiWAxE1PATtqR9ctPzj00nldsvw8/hsAsxzkhjsgXxE9xUr5dMhLzC0zLNSD
-	 IxfFqLVDDaw42cm7H0Z6ZajrfTliK+JFjAJg7fwUsX4UnLmpMZ1RJtNGH7lj/ilKb/i4R
-	 1OedUcqmAX/fDTxPHV/EDEYSZfVTxeeEG69zu9yCxBU9qQoLXuyEjKUzw3lIdjyKlXg==
+	t=1796910575;
+	b=bUPrcK1oYE+MR9ybxSvRr9SeFD2iGTd1nWXnZz4FhN4bmq7xclWtuWWwU/hoQpXAszlG
+	 Ct3lSKyuZv3gkfQV/pgflGjFbQUolm9pZ1GlxdPs2A72NSKy3IHF3eZcPtrP01/HdYcKl
+	 uwtJui1Zs83gT2IdJmTONgLcjM762cgFrXVCNHC9amZcjWLsVxzCEx8FDbdN07baqawww
+	 1b3EFaKlQxNMEQ1NviXbNC75BmfPAe2IFAcDFuuZB6berOH2S7Fw6mMoFGPxYThPWVDiI
+	 f8OxS2CXL9TgM7jdsLn1mZ2O0h0mtebNp8z68TKsbkoFcgjB07yfS/9bIK0MjA9G0dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910575;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n05qNYtEQJpwR42JuzkV4OcX3C4fz3kYHlwx9HO4SAg=;
-	b=5JV/SWzqUVVFkhJe7QKMBOO2qN9gBlBDvmSJB35MfjPwXd5LNtBBV/2m5eiXI5I8N75L
-	 xWadisB9HfmzI0WQesaH3u+8NoXD1DHeUK5G12pmR78jmqRC7i/7Me8nGgC2vhQEreW86
-	 x60ral8FEdvclYm0S9uP51CUphXvbAHN3ZnHUyLI4/zRoU5N8YHI80A//J8Nq/l9bws+K
-	 6ekBpOjGodk9bN9fF222MmvvjlbfW4LR2+uEqAspYR0ySu7odilbe/t+Vume10q189EIv
-	 kgt5aeddohpy8p1vyNKrjt0RSZskkz/049et1ykNH1gAar+2nSkP4Jd4e/YZRm32IzQ==
+	bh=Npj+lcJUFMzzN9EgsRYoJyisXsrz6jeR8cNnX0n/4vU=;
+	b=uNCntZq+HwHfVVZJqf90BAPl+BZRWUJytr4xHLovC0nk+3d3TMynuGg9BoWk04+mxBH/
+	 IX3WwgfrDMVEKu0xTLrdj3pEJW8d1q9j8xUmFz6U6ryLw0rz38ou28zpzBxbqijpbnoOq
+	 BNfI4b236X4jK+DErw1LrvsKZwnUf8G9hE7yo/ZqvxCTZo0LwzO1Ad2P8KmOeW0cATC+E
+	 bvz+pnP9XTmyjp9BYm5ib0LCqmb/GCkxGZ6Kt+jTW3cjHtKF9lbzgzHeqcA6tnBOQQGmx
+	 +FsZj0xTLrssTK5Zl46EFg1AWi58GN8q3+HCzO4Ks84wPBVBX0qrs45ZzpAbIZHNJsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=npFICerC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yVHdT0KI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32931606A31D;
-	Thu, 10 Dec 2026 13:49:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D5D606A31A;
+	Thu, 10 Dec 2026 13:49:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=npFICerC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856871F00A04;
-	Thu, 10 Dec 2026 13:49:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yVHdT0KI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 625521F00936;
+	Thu, 10 Dec 2026 13:49:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910572;
-	bh=n05qNYtEQJpwR42JuzkV4OcX3C4fz3kYHlwx9HO4SAg=;
+	s=korg; t=1796910574;
+	bh=Npj+lcJUFMzzN9EgsRYoJyisXsrz6jeR8cNnX0n/4vU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=npFICerCaPcaf4mSAQvxEWe4YMnmX30neadi9QL2QFRMnkJtukNXsevCQAyL+4rns
-	 VT306TQw/6D5vQyqLTsIa2fcI2m8Jvr1XKKFFf3urCIDOtEY2X4y29OpDjMBaXqQqx
-	 Ez0A902khbNmPJOJxfZUjXZjKzX4BU+kO4ehDlWo=
+	b=yVHdT0KIbxDnM4dN7l3m/fmlxITWhZuhalQDPxCbfZ0C3so/D7PMXxbh7TJiF60K/
+	 KejMJClqpFh198ZBcKpag0xpe3v+VaS64KHmYYw3Euh8pKar+u6851nad5GGl5GGUa
+	 Z+YU52oFevayJw3SIbetJSCpug1EXqz98yYxEeKE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Shashank Mohan Jain <jain.sm@gmail.com>,
+	Brian Foster <bfoster@redhat.com>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>
-Subject: [PATCH 7.3 122/509] fhandle: only warn about disconnected directories
-Date: Thu, 10 Dec 2026 14:34:29 +0100
-Message-ID: <20261210134026.602232173@linuxfoundation.org>
+Subject: [PATCH 7.3 123/509] iomap: fix offset truncation in iomap_fill_dirty_folios() on 32-bit
+Date: Thu, 10 Dec 2026 14:34:30 +0100
+Message-ID: <20261210134026.629235008@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -66,82 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Shashank Mohan Jain <jain.sm@gmail.com>
 
-commit 7d7a30aa59b5815446466dfaa61145dfc68e12e8 upstream.
+commit 8b1737750979339165398897c3a805864ead5fda upstream.
 
-When I relaxed the permission checks for open_by_handle_at() in
-commit 620c266f3949 ("fhandle: relax open_by_handle_at() permission
-checks") I added a warning for when walking up from a decoded directory
-ends neither at the root of the mount fd nor at the root of the
-superblock. But a superblock can have more than one root. nfs shares a
-superblock between mounts of disjoint subtrees of the same server
-filesystem and each of them has its own root dentry. If the decoded
-directory lives below one of the other roots the walk ends there and we
-warn.
+iomap_fill_dirty_folios() turns the page index at which the dirty
+folio lookup ended into the file offset it returns to the caller:
 
-Mount two subdirectories of the same export with vers=3, encode a
-directory below the second mount with name_to_handle_at() and decode it
-from a new user and mount namespace with open_by_handle_at() and the
-first mount as the mount fd:
+	*start = (pstart << PAGE_SHIFT);
 
-  WARNING: fs/fhandle.c:260 at vfs_dentry_acceptable+0x2e3/0x4b0
-  Call Trace:
-   <TASK>
-   exportfs_decode_fh_raw+0x1de/0x840
-   do_handle_open+0x46e/0xb20
-   do_syscall_64+0x110/0x600
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+pstart is a pgoff_t. On a 32-bit kernel the shift is done in 32 bits
+and the upper bits are lost for every offset at or above 4 GiB.
 
-The handle is still refused because the directory isn't reachable from
-the mount fd. But an unprivileged user can trigger the warning if the
-directories involved belong to them, e.g. if their home directory is
-one of the mounts.
+XFS uses the returned offset in xfs_buffered_write_iomap_begin() to
+trim an unwritten mapping to the range covered by the lookup. With the
+truncated offset the end of that range is below its start and
+xfs_trim_extent() leaves a mapping of zero length. iomap_iter_done()
+warns about it,
 
-nfs isn't the only filesystem with more than one root per superblock.
-Every root that d_obtain_root() creates is IS_ROOT() without
-DCACHE_DISCONNECTED. reconnect_path() stops there and so does our walk.
-nilfs2 shares one superblock between the current tree and all read-only
-snapshot mounts and the root of each snapshot comes from
-d_obtain_root(). So decoding a directory handle from a snapshot with the
-main mount as the mount fd warns the same way. ceph gives the snapdir of
-a snapshotted directory whose head directory was unlinked a root from
-d_obtain_root() too.
+  WARNING: fs/iomap/iter.c:38 at iomap_iter+0x33c/0x36c
+  WARNING: fs/iomap/iter.c:39 at iomap_iter+0x34c/0x36c
 
-What the warning is supposed to catch is a walk that ends at a
-disconnected dentry, i.e., exportfs_decode_fh_raw() handing us a
-directory that reconnect_path() didn't connect. The root of the
-superblock and every root from d_obtain_root() are fine. So only warn if
-the walk ends at a dentry with DCACHE_DISCONNECTED.
+and iomap_zero_range() does not terminate: a mapping of zero length is
+what the iterator takes for the start of an iteration, so it asks for
+the next mapping again and again without checking how much of the
+range is left.
 
-Not warning for superblocks with SB_I_MULTIROOT would work for nfs but
-nilfs2 and ceph would have to raise it as well and then path_connected()
-would call is_subdir() for every ".." on them.
+On i386 with XFS (4k blocks) this is enough to trigger it:
 
-Fixes: 620c266f3949 ("fhandle: relax open_by_handle_at() permission checks")
+	fd = open("f", O_RDWR | O_CREAT, 0644);
+	fallocate(fd, 0, 5ULL << 30, 1 << 20);
+	ftruncate(fd, (5ULL << 30) + 1000);
+
+ftruncate() never returns. The task spins in iomap_zero_range() with
+the inode locked and does not react to SIGKILL. A write behind an
+unaligned EOF which is in an unwritten block above 4 GiB fails with
+EFSCORRUPTED instead, after "XFS (vda): Access to block zero in inode
+132 start_block: 0 start_off: 140002 blkcnt: 0 extent-state: 0":
+
+	fallocate(fd, 0, 5ULL << 30, 1000);
+	pwrite(fd, buf, 100, (5ULL << 30) + 8192);
+
+The same calls work below 4 GiB, and v6.19 behaves like v7.3-rc6.
+
+Cast the page index to loff_t before the shift.
+
+Tested with an i386 kernel in qemu and XFS on a virtio disk: the two
+sequences above hang and fail without this change and succeed with
+it.
+
+Fixes: 395ed1ef0012 ("iomap: optional zero range dirty folio processing")
 Cc: stable@vger.kernel.org
+Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
+Link: https://patch.msgid.link/20261117164756.97065-1-jain.sm@gmail.com
+Reviewed-by: Brian Foster <bfoster@redhat.com>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fhandle.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/iomap/buffered-io.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/fhandle.c
-+++ b/fs/fhandle.c
-@@ -254,10 +254,11 @@ static int vfs_dentry_acceptable(void *c
- 	/*
- 	 * exportfs_decode_fh_raw() does not call acceptable() callback with
- 	 * a disconnected directory dentry, so we should have reached either
--	 * mount fd directory or sb root.
-+	 * mount fd directory or a root that isn't disconnected. That's the sb
-+	 * root or another root from d_obtain_root().
- 	 */
- 	if (ctx->fh_flags & EXPORT_FH_DIR_ONLY)
--		WARN_ON_ONCE(d != root && d != root->d_sb->s_root);
-+		WARN_ON_ONCE(d != root && (d->d_flags & DCACHE_DISCONNECTED));
- 	dput(d);
- 	return retval;
+--- a/fs/iomap/buffered-io.c
++++ b/fs/iomap/buffered-io.c
+@@ -1731,7 +1731,7 @@ iomap_fill_dirty_folios(
+ 	}
+ 
+ 	count = filemap_get_folios_dirty(mapping, &pstart, pend, iter->fbatch);
+-	*start = (pstart << PAGE_SHIFT);
++	*start = (loff_t)pstart << PAGE_SHIFT;
+ 	*iomap_flags |= IOMAP_F_FOLIO_BATCH;
+ 	return count;
  }
 
 
