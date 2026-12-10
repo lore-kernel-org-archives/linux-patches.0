@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917077;
-	b=MYhY7CWJVcxqTbe1/Eld6su8nwKlxGMVhAtVOlNs4eTsXPpVgIw2285zSvcFLE3TDNBz
-	 14pWc+iSyZFmsLqYmsOkUtG/JtGmwywNnhxKq7W4SnMG0sv5NdvxvOBG/bl9dUnzeiMKS
-	 Kb40FOIzF/aGHFz5UUwRp3k5kekF2Far0mCX/BhxAZ31pDVOpvdZXsRoYKaTUcjnIIjSC
-	 XprrdoHwcMIL4FJ4TWDhXAWFl/J6+NIhhJkTnQBIttVEhqOERA065YSdeagmGc4LqxoG7
-	 RjNoMYga+txPRKVdzjyv8RiFrOqujba4O3/XwJnGmPcQpB5Tm61pIWJFcHacGMPQzSw==
+	t=1796917080;
+	b=3SVjbMcwinUkm39NeHXOtMHTCDE+v0qwBHhzNmkC5mlQyaxMNNpfFuTUwQ67tG5rsG0C
+	 ZVRV3EkQ7GFTr8nn4lLNrxb78x0SMVxvm9vgZOXOwr/0BQ8wdX3qbs55vyQZC2v3ETuh0
+	 alsbXBNCzH7YhevYIaBYT1fdUlzaiNFVQJt4Rc0WavmPDJNghePr4qGSoVzrvbcFKtVUt
+	 W4v7SRW3UZ5PMKRBUfv07+fe2DfRIkFecnsLByNG3jd8UeEpSiQJWPy7Zp76pxDroBWqc
+	 ws3M3uEHPTPdMdK/RBXQpS//TTZgw5ZzzFMoRJRWjZC2xPcyDkcLR5/vK0FaDAgkONA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917080;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=F+RT3aYnjSeUgRMJHfsB7ndDJGN5DPGn49b61ZdRm4w=;
-	b=br4+y75EqL9zNqUWfRMgTM1PWwZjA/glPH85lYWnxRdrwMmdEaq44M8DF90SrE3kgmj8
-	 DLxDAWfuUORaHWyR+S6PqAvwfGhxndCBjTEfMqLxBMNXK3yOjS6dbjtIx9qa/YVlE5eI1
-	 G2WEen0TyRrabulbz+LuraZAiu4N8QS89t5r4X6LCtIA0Jl3+x+VwTLJ3YzRs85qAYE3q
-	 kfXv5YjlVPJzbMtpGFKiTaakWxBiEb4JJX3UsFYuSy85ojzl9nZjJy9s0aNnDQuaPA23J
-	 smY/IgdMgihty0FWCSKui2gykDpsacB4JDJdJtJqj7atx/exKD11VcskGhQNz0O/1ZQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=7hVImulCfQczSUNnqZmHlsT3KobL5C/vp7SCdDttk3w=;
+	b=yvR24ramagJlMUjv/ZjIyZRN/IZ8+ad8mF+DTcYm6PKiNk1dbKMMr8N2gjQ39Fn5lVsC
+	 hO33pDa+EO1D0awYqichj5dSfQ8LUs3cRJ+sXiHEztkQNL/7pDjp4Qt5GO4POPlUewc4L
+	 JCwY4FDZACThrWXuJw7xSoU4SbYuKigwWvEzydlCg5ZU3iYUOTXnGW/cC7ctHf5CtXZ77
+	 TLMIj9BCVBsNBZgi5RTlCIvYUJpqSp1ggbyv38RV2onLHCXlksOf5pK/ck91IsplfOpq1
+	 RYPYrShDRy3M1q4r9k/2UUBhS6K81myy5Jw8Z1lX3qnfkjisIwzeJKdaz43Rg1nWPRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KjzicGCI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xy8G/xQ4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89953606A31A;
-	Thu, 10 Dec 2026 15:37:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A38C606A31D;
+	Thu, 10 Dec 2026 15:38:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KjzicGCI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDFFF1F0092B;
-	Thu, 10 Dec 2026 15:37:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xy8G/xQ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA3D71F0092B;
+	Thu, 10 Dec 2026 15:37:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917077;
-	bh=F+RT3aYnjSeUgRMJHfsB7ndDJGN5DPGn49b61ZdRm4w=;
+	s=korg; t=1796917080;
+	bh=7hVImulCfQczSUNnqZmHlsT3KobL5C/vp7SCdDttk3w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KjzicGCIBR+H6IOzBnqQiFiX3TnNugsBT47rEcPoQrtZaziX/zZZDCZyz1J1zxq8x
-	 iC2yMx3YrQYi9Cqi8+5HzkqOiMD9AogP6SRBVUk96R+34o3zdarYJA9uOvf2UoEApv
-	 RupK92NWROORF5dnRERwcaO2TJtbeTQijmH2hldU=
+	b=xy8G/xQ46jlvVa+H2l285PoeLI7rGHAl8ZOwsnGg4jVhLs8innDMvorKfXHNjuDCh
+	 Yy3OWCtbxS8hYRhc1wmFCB/lGhZjtrawW2SgkAADq0zs65WeVq7EC+cEWZKplIsy+e
+	 DMzqlAviltlwXU5slxSRlL+uafErwgHy8tX8ZuGE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Boris Burkov <boris@bur.io>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Iago Toral Quiroga <itoral@igalia.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 064/443] btrfs: fix barrier usage in btrfs_record_root_in_trans()
-Date: Thu, 10 Dec 2026 14:34:27 +0100
-Message-ID: <20261210134021.614372268@linuxfoundation.org>
+Subject: [PATCH 6.1 065/443] drm/vc4: Rebuild the V3D interrupt mask on every power transition
+Date: Thu, 10 Dec 2026 14:34:28 +0100
+Message-ID: <20261210134021.640031778@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,70 +62,120 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Maíra Canal <mcanal@igalia.com>
 
-[ Upstream commit 1b934cad5c0e025e85f76aafec6edf55795b5252 ]
+[ Upstream commit 83dd19480c105c8bf96c93fb18b2ea554b44445d ]
 
-The barrier usage in btrfs_record_root_in_trans() is wrong, as the writer
-side, in record_root_in_trans(), sets BTRFS_ROOT_IN_TRANS_SETUP, does a
-write barrier and then sets the root's last transaction. This means the
-reader side must check the root's last transaction, issue a read barrier
-and then check for BTRFS_ROOT_IN_TRANS_SETUP. However, currently we issue
-a read barrier and then check the root's last transaction and the bit
-BTRFS_ROOT_IN_TRANS_SETUP, which can be problematic because the CPU is
-free to reorder the checks and the following can happen:
+The out-of-memory interrupt is armed once, by bin_bo_alloc(), when the
+binner BO is allocated. vc4_irq_disable() masks it on the way down,
+vc4_irq_enable() brings back only the render bits, and bin_bo_alloc() does
+not run again for a binner BO that is still referenced. An overflow after
+an autosuspend therefore raises nothing and the binner stalls, until the
+hangcheck resets the GPU and arms the interrupt again.
 
-1) Before reading the root's last_trans, it checks that
-   BTRFS_ROOT_IN_TRANS_SETUP is not set.
+Therefore, derive the out-of-memory bit in vc4_irq_enable() from whether a
+binner BO exists, which is the condition bin_bo_alloc() was standing in
+for.
 
-2) A writer sets BTRFS_ROOT_IN_TRANS_SETUP, does smp_wmb() and updates
-   the root's last_trans.
+While here, clear the complement of the wanted mask while enabling.
+V3D_INTENA and V3D_INTDIS are set/clear registers and the driver only ever
+set bits, so a source left enabled will stay enabled and can reach
+vc4_irq(), which returns IRQ_NONE for anything outside the three bits it
+handles.
 
-3) The reader then sees the root's last_trans matches the current
-   transaction and falsely concludes the root setup is completes and
-   returns without waiting for the writer task to complete the setup
-   (calling btrfs_init_reloc_root()).
-
-So fix the reading ordered as previously described: check the root's
-last_trans, issue read barrier and then check BTRFS_ROOT_IN_TRANS_SETUP
-(the reverse of what the writer side does).
-
-Assisted-by: LLM
-Reviewed-by: Boris Burkov <boris@bur.io>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: used READ_ONCE(root->last_trans) in place of the missing btrfs_get_root_last_trans() helper, since this tree has no such helper. ]
+Cc: stable@vger.kernel.org
+Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
+Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
+Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-2-aa757bb742f2@igalia.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
+[ sashal: Adapted to the older tree: vc4->gen > VC4_GEN_4 became vc4->is_vc5 and disable_irq() became synchronize_irq(). Unlike upstream, the V3D_DRIVER_IRQS define is kept, because vc4_irq_prepare() still uses it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/transaction.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/vc4/vc4_irq.c | 37 ++++++++++++++++++++---------------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-index 245dc18e89470..d0c3202260ace 100644
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -497,10 +497,11 @@ int btrfs_record_root_in_trans(struct btrfs_trans_handle *trans,
- 	 * see record_root_in_trans for comments about IN_TRANS_SETUP usage
- 	 * and barriers
+diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
+index e1e50198d9698..c4578b2ac6157 100644
+--- a/drivers/gpu/drm/vc4/vc4_irq.c
++++ b/drivers/gpu/drm/vc4/vc4_irq.c
+@@ -264,6 +264,7 @@ void
+ vc4_irq_enable(struct drm_device *dev)
+ {
+ 	struct vc4_dev *vc4 = to_vc4_dev(dev);
++	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
+ 
+ 	if (WARN_ON_ONCE(vc4->is_vc5))
+ 		return;
+@@ -271,10 +272,18 @@ vc4_irq_enable(struct drm_device *dev)
+ 	if (!vc4->v3d)
+ 		return;
+ 
+-	/* Enable the render done interrupts. The out-of-memory interrupt is
+-	 * enabled as soon as we have a binner BO allocated.
++	/* Arming the OOM interrupt before there is a binner BO would raise an
++	 * interrupt nothing can clear.
  	 */
--	smp_rmb();
--	if (root->last_trans == trans->transid &&
--	    !test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
--		return 0;
-+	if (READ_ONCE(root->last_trans) == trans->transid) {
-+		smp_rmb();
-+		if (!test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
-+			return 0;
+-	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
++	if (vc4->bin_bo)
++		mask |= V3D_INT_OUTOMEM;
++
++	/* Clear any pending interrupts someone might have left around for us. */
++	V3D_WRITE(V3D_INTCTL, mask);
++
++	/* Enable our set of interrupts, masking out any others. */
++	V3D_WRITE(V3D_INTDIS, ~mask);
++	V3D_WRITE(V3D_INTENA, mask);
+ }
+ 
+ void
+@@ -289,14 +298,14 @@ vc4_irq_disable(struct drm_device *dev)
+ 		return;
+ 
+ 	/* Disable sending interrupts for our driver's IRQs. */
+-	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
+-
+-	/* Clear any pending interrupts we might have left. */
+-	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
++	V3D_WRITE(V3D_INTDIS, ~0);
+ 
+ 	/* Finish any interrupt handler still in flight. */
+ 	synchronize_irq(vc4->irq);
+ 
++	/* Clear any pending interrupts we might have left. */
++	V3D_WRITE(V3D_INTCTL, ~0);
++
+ 	cancel_work_sync(&vc4->overflow_mem_work);
+ }
+ 
+@@ -342,16 +351,12 @@ void vc4_irq_reset(struct drm_device *dev)
+ 	if (WARN_ON_ONCE(vc4->is_vc5))
+ 		return;
+ 
+-	/* Acknowledge any stale IRQs. */
+-	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
+-
+-	/*
+-	 * Turn all our interrupts on.  Binner out of memory is the
+-	 * only one we expect to trigger at this point, since we've
+-	 * just come from poweron and haven't supplied any overflow
+-	 * memory yet.
++	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
++	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
+ 	 */
+-	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
++	scoped_guard(mutex, &vc4->bin_bo_lock) {
++		vc4_irq_enable(dev);
 +	}
  
- 	mutex_lock(&fs_info->reloc_mutex);
- 	ret = record_root_in_trans(trans, root, 0);
+ 	spin_lock_irqsave(&vc4->job_lock, irqflags);
+ 	vc4_cancel_bin_job(dev);
 -- 
 2.53.0
 
