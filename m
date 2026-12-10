@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914240;
-	b=T5zFQQliE0fXVXP8UC710c+gpzRZRyWajF9FoefxLnaGUO8k+HnkNFx2xECJsAgsqMut
-	 QboFRdZzzUrvTcf7W1K/TDNWIhm4S6bJfduUxhAXWPQy+weBhfEfdmVFrRWBndLoK5Ysd
-	 4Fl8GHxndn4/JeX9CglHsj96PigCUY8UANTaQsBD+KojqmWLpVdnZSR5Fk7+zoQUE+fK2
-	 oPV0380SePCuFK2hjk7w4PmW4vfWHGWZvOjWfnLX2DzUUWC7mhK3SdQCFbKlbWmnTesNM
-	 it9J0IMCBji5DDw6eJEBumeVlWfDKChmFTewtpdZ/hKhAXRgMPR79/40WfgnerHsBaQ==
+	t=1796914243;
+	b=HxqsjZQJmr9m52Iqr8g/BNHtr35hdxqSltE1XzCHZzLBZwHtubnBNlDsIvoJD5bi42Mj
+	 maTaTnHaiRkt/BZezM/sGFdPrg/frOv7NhBdLZX/NI6p3pv3clqAMvOLRXotvVhdSKI+D
+	 ir862Fmo0ymgz62ocNCbaqt0YJfLvcuLGx7gfWBhkCcLxqm6blxOPoqdgb56CuTLuLG6p
+	 hWuA9Q+2znZI2Mws5BzEciA1K3KOIIdvJYqe8ztHJEzIVTR4eOx9jew1qRM0asrQnussV
+	 hKwkET258L1bj+LHCxL0tS2RYEHcWOEfhy7D5j2xiobUBSNccvrsDC6iq4GfWADC3gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914243;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6KA+0EWB0TqnSlveNqmkzqmFKhuBsxZgBexZiWblwHI=;
-	b=Dwe7Y0HFIuDvG5z04UwGKb1jmQDgCHl6UFRDNFWe5B2Qff3kri8AQdEygFO+pig09hzM
-	 S76QOvp7hGKCX/2IFVZN3mghazkA1soCX1XqzJ8AGm0xXLxuOD+X8L5bdjlJfm5uGFjPq
-	 zgWD451cvo495D4xBe35vOQ3bE9eY51GOZ+BXEiq4PXNFt8J2Ka9QS6O3+FKd4Kt6liwk
-	 96vdKNbHyNVk689TjvmfKRuFgL6cmw7K9ZtjTCVIZioFxTe1qQwU++mktFnfpCtm6995a
-	 KAbBtIPlDrQd0889jQv7IyJD4JvGcLtSRSDR5LbbRXiHQjdPQcznVWkYtacJg88i+vQ==
+	bh=5+UHfaSCxmun3YrcPpEmOrs7rRFtjdi53ge3D2OjWuo=;
+	b=KwDutIL+5Hf4X5icKaAXPmwv7sHxPlTyLGgNTeQenF7GBBW+MdOqeKmFlfcLxMLIl9ul
+	 9rhF6fRC+pzU96TPwrJ/EI3N9J/UjLvX+E9xny0WMjA8BDMsf5KAhHEw1x/TN9gt8a0Jg
+	 6t34K6AYsfyM0OqvkmHpSF+bgg+HLflvdcLZyiBC3ItEZYOw9qnjCO79c775SQgesQsax
+	 WEHemWUU1OL5pdwJ6mt8yHgMyMqP50qFosRqzjbcm9OQB7/N55jkw387B3f+kUiq6ZUhU
+	 maL4AYmtVapTH3BlgWalqeVnXWJ6w6JEKgFaPQiOXca0mZIh0K9lXuMKPVG+A4uebKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4oNXAv8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0ZrMya6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F868606A31A;
-	Thu, 10 Dec 2026 14:50:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54630606A31A;
+	Thu, 10 Dec 2026 14:50:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s4oNXAv8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D126A1F0092B;
-	Thu, 10 Dec 2026 14:50:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0ZrMya6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A590B1F0092B;
+	Thu, 10 Dec 2026 14:50:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914240;
-	bh=6KA+0EWB0TqnSlveNqmkzqmFKhuBsxZgBexZiWblwHI=;
+	s=korg; t=1796914243;
+	bh=5+UHfaSCxmun3YrcPpEmOrs7rRFtjdi53ge3D2OjWuo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s4oNXAv8TaWck5/xTiPLEdZgRS35MtnNh+NQlPeESAV769ddzcU/RG0xbUccrH0zU
-	 uxn5XuTHBTR7M2ajFMy4FV7fmqW4lmdht/GFc3KTpBbIfWCnVh+WEx5cwgFG0RRoCg
-	 CTcnfJz+nJCzoD1ZDnwKl/l7mH9wvPmNIwKrB/8Y=
+	b=Z0ZrMya64tm6gRTcO+CwrqedDCdtW1UeqRw+GmJHyqjwaDUI6AC0iivyKMjEkBQjh
+	 +I6umkPDIxvh9AuR6JxUwn7M8ZrfnY+j+b3yYbpSgfh54dtSHR+QA1ypDmSSnVhvmr
+	 xiJZ726A8XICqBfyc9KN9XgpB4boArGAlOJIcI74=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 198/592] Bluetooth: hci_event: Dont report a cancelled PA sync as failed
-Date: Thu, 10 Dec 2026 14:34:29 +0100
-Message-ID: <20261210134037.520214737@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.12 181/592] lsm: put the copy up creds when an LSM hook fails
+Date: Thu, 10 Dec 2026 14:34:12 +0100
+Message-ID: <20261210134037.083066115@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,59 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit a9e7a232ef4de03b9d7691f123f5db168a97f959 ]
+commit 1868b4bac64325bf0059bd141d0185c0de5469c7 upstream.
 
-When HCI_LE_Periodic_Advertising_Sync_Established is not received in
-time, hci_le_pa_create_sync() cancels the request and returns
--ETIMEDOUT, which create_pa_complete() reports to the ISO layer.
+security_inode_copy_up() leaks a struct cred when one LSM allocates new
+creds for an overlayfs copy up and a later LSM then denies the copy up.
+One such pair is SELinux and a BPF LSM program that denies
+inode_copy_up. Enabling both LSMs and loading the program requires
+root. After that, each denied copy up leaks one struct cred, no matter
+which user triggers it.
 
-The controller then generates the event with status Operation Cancelled
-by Host, after the command complete of the cancel, so it may be handled
-only after create_pa_complete() has cleared HCI_CONN_CREATE_PA_SYNC and
-the next queued hci_le_pa_create_sync() has set it in the connection of
-another request. hci_le_pa_sync_established_evt() then takes the stale
-event for that request and clears its flag, so the event the controller
-generates for that request finds no connection and is dropped.
+The hook calls each enabled LSM in turn. SELinux or Smack allocates the
+creds and returns them through a pointer argument of the hook. A later
+LSM can still return an error, and the hook then returns that error with
+the creds still allocated. Its kernel-doc does not say that the caller
+owns them on error, and the only caller, overlayfs, does not put them.
 
-Handled earlier, the event is either logged as received for an unknown
-connection or, before create_pa_complete() runs, reported as a failure
-of the timed out request, which create_pa_complete() then reports again
-unless "Bluetooth: hci_sync: Don't report a timed out PA sync twice" is
-applied.
+Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
+and chmods by an unprivileged user on an overlayfs mount left 36000
+struct cred objects allocated, which kmemleak reported.
 
-Ignore the event with that status.
+Fix this by putting the creds in security_inode_copy_up() when the hook
+fails, so the caller gets either creds that it owns or none.
 
-Fixes: e2d471b7806b ("Bluetooth: ISO: Fix not using SID from adv report")
-Fixes: 41bf23338a50 ("Bluetooth: hci_conn: Fix not cleaning up PA_LINK connections")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bluetooth/hci_event.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ security/security.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index ba15618645c00..dfe65d4320263 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -6530,6 +6530,13 @@ static void hci_le_pa_sync_estabilished_evt(struct hci_dev *hdev, void *data,
- 
- 	bt_dev_dbg(hdev, "status 0x%2.2x", ev->status);
- 
-+	/* HCI_LE_Periodic_Advertising_Create_Sync_Cancel is only sent when
-+	 * hci_le_pa_create_sync() times out, which create_pa_complete()
-+	 * already reports.
-+	 */
-+	if (ev->status == HCI_ERROR_CANCELLED_BY_HOST)
-+		return;
+--- a/security/security.c
++++ b/security/security.c
+@@ -2773,18 +2773,26 @@ void security_inode_getsecid(struct inod
+ /**
+  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
+  * @src: union dentry of copy-up file
+- * @new: newly created creds
++ * @new: newly created creds, must point to NULL on entry
+  *
+  * A file is about to be copied up from lower layer to upper layer of overlay
+  * filesystem. Security module can prepare a set of new creds and modify as
+  * need be and return new creds. Caller will switch to new creds temporarily to
+  * create new file and release newly allocated creds.
+  *
+- * Return: Returns 0 on success or a negative error code on error.
++ * Return: Returns 0 on success or a negative error code on error, in which
++ *         case @new is left pointing to NULL.
+  */
+ int security_inode_copy_up(struct dentry *src, struct cred **new)
+ {
+-	return call_int_hook(inode_copy_up, src, new);
++	int rc = call_int_hook(inode_copy_up, src, new);
 +
- 	hci_dev_lock(hdev);
- 	hci_store_wake_reason(hdev, &ev->bdaddr, ev->bdaddr_type);
++	/* An earlier LSM may have prepared creds before a later one failed */
++	if (unlikely(rc < 0) && *new) {
++		put_cred(*new);
++		*new = NULL;
++	}
++	return rc;
+ }
+ EXPORT_SYMBOL(security_inode_copy_up);
  
--- 
-2.53.0
-
 
 
