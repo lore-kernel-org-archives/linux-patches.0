@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914138;
-	b=NHWnE8oHz5QZmuLM18yJlA352hCV/6qMPRaqOUqixQqn8RtJLoJI/CcXWi81FrxmjYwT
-	 mdP8ERbPzgewNmjCcByoXEbk6BxUrUmfT55BAUeoT3jVhzD/nRzLROvjt1sAlOQHGjrHj
-	 8+EIascFQD8A19MlPN+W1PSWlSA/SKUavi+VRxYWyTQy072idHJ48QmLEc1N3h1MZapll
-	 I5+WOr4b3aSD04b8zXMXXVRbZPIi18hpPkCFAW3vQBTGla46jc/XEIQy/K2+g4e0KFi5T
-	 SmsZ0+Pz2r2GpsTdLNwd6/JAtrdipZfIhzQNxOogrYP3tRoH0RhXTB6cvdGS9fITtAg==
+	t=1796914141;
+	b=TKT2U3qSi1xQekEIDlK6PCqv4xUk1Zn0WUAEjSQ9KmtVL6bnhgs9u+3KfkqBKNYMs8uh
+	 NT5zF+rmOU5GS20vH/o8pQ4AUoI0TWx/ZoX6gOSuBTTJZT/7NN96gPRvo8h713Rdw53ba
+	 U6z6Id9OQTo62/5NULGK5MApf6GPlE4lFdfwMkOcgw72D+oEf+BCT1tvk3UkPIrugDvO3
+	 IbRWfflW5udOHL6YMWb+6EWJ1CIeUTAoYqgtEYH3qMV+iEGdLxzxIEtpdxeg7p+1pIB0g
+	 rhmyLjzari5D6MSTo51IqHLZFH8uhrXebT7k+7zjG+x2sHEM0CMCQmtK7cWMTC1yXqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914141;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FnQWCDsEZVbuK7eJTJ8/+SYLvIaf7SiAATRXPaf8AuE=;
-	b=s2M9+5EOrSwKq725iTYLTP1L75RY4yD3oSPdMH9t7AP59AnQOF0KctsdCBa7Acvq3fpm
-	 jBiXb4tDcfPE26vHfeuAgKp8gDxMLu6u2nq6DQp0HACT9ASGLchI0gjsXReiHfsZhNBfX
-	 bARC9RyJ5GN3wJm2G53MIy+78PZ2arTNtPH4bAM46iNvfoPJGv4/BAn9tERbUme8GnhSz
-	 xGnHV+u72uZNpwk4t6wzy0Y5flNgnoEjAvptqFNPj5XgA1S4aoBgUJKlYqaSc1wWnGc7E
-	 hlTrrD31uiY6HNasDmfTn3654l+QS3gnZ4LeckZg5E39zBEsjC8OLsLgqjYvSkqrFdA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=85bFH0nwd2Re+5c+/8VfrQ106bfl4d+zAjgyAcu/WRc=;
+	b=uRqlX9+I0nGa+LmjQirAyIGyJmXFu3Y6dIN3feG24cEmiV0Owxxt8IKDhcg+zDhDCsoI
+	 NNskPIoScfbj3RyzBIQRLJ+eEg+AnyV8omLXuy2e9kxao6+6pf01g4cwkkEqz0eEbbz29
+	 aM47yZ4I6UASheewPDeDNy/RKbnHIH6golR+g4qinHX7vcR62i1YmluvK7oLjtsZ649XQ
+	 U4G49ev63iabr154z4rB+G1J4aDv4M3l4kIbKrNQSvR3Deu02t7LnvuNndUEA+eERp0fO
+	 0qpRRTZZws1I9wMVMJ6i7dsMPdBjqVoIYWQE1KQV+rSu2A32X/eC7Smgo5PXTReRKmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O88paY3L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GfYGWljI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95154606A336;
-	Thu, 10 Dec 2026 14:48:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CF1F606A31A;
+	Thu, 10 Dec 2026 14:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O88paY3L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C06DE1F0092B;
-	Thu, 10 Dec 2026 14:48:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GfYGWljI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 995DB1F0092B;
+	Thu, 10 Dec 2026 14:49:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914138;
-	bh=FnQWCDsEZVbuK7eJTJ8/+SYLvIaf7SiAATRXPaf8AuE=;
+	s=korg; t=1796914141;
+	bh=85bFH0nwd2Re+5c+/8VfrQ106bfl4d+zAjgyAcu/WRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O88paY3L+avyTmxJelAikJJSmqa1dr5kqms5Yc/8Q+KUnquweK6Q6lJE2+xHfdX8e
-	 0s3Ne+LRR9BrBhOJVst3hYBsBWafY2VXutQyAwuRbAxuTzSy3/ZEqnoolJUrgOiw+v
-	 bv2za5gyT3jnA8I40NEcUzDFFkTMInQfWXppy8ow=
+	b=GfYGWljI7kQcjZZYuaFxZDWSRm3YJbwlJGvFQccLotF++sU4uFfXVgJksjVnx34lO
+	 Em9MK0f28PBCVRS+5X4JTXKWyxhHTkTQQV8kRfaBQ6zklVRkoAnhlxUBQMriwZIuzz
+	 lrpOsR6MAf95R+GC+pXbHUjOBi4LBqxJqPTzRwJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
 	Zi Yan <ziy@nvidia.com>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
 	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.12 161/592] mm/mmu_gather: delay rmap removal on UP as well
-Date: Thu, 10 Dec 2026 14:33:52 +0100
-Message-ID: <20261210134036.559371259@linuxfoundation.org>
+Subject: [PATCH 6.12 162/592] mm: flush stale TLB entries before installing a CoWed folio
+Date: Thu, 10 Dec 2026 14:33:53 +0100
+Message-ID: <20261210134036.585596193@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,6 +64,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
@@ -71,87 +73,91 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 7260adf3a1225a9476f65b50162f0a37fd0831ae upstream.
+commit a643a82e27eeb681cff6f8c1270eb565579d6157 upstream.
 
-Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
-has been flushed") introduced delayed rmap removal of dirty pages until
-after the TLB flush, so writeback cannot clean a page that is still
-writable through a stale TLB entry.
+Zapping PTEs in zap_pte_range() defers the TLB flush until after dropping
+the PTL for clean page-cache folios.
 
-It skips this on UP, because on UP there are no remote TLBs (single CPU)
-and because the PTL prevents preemption.
+A concurrent write fault in a MAP_PRIVATE mapping can then CoW the
+page-cache folio and install a new anon folio without a prior TLB
+flush:
 
-The PTL prevents preemption while removing the rmap, but the local TLB
-flush is usually only performed after dropping the PTL.
+	CPU0				CPU1
+	LOAD(ADDR)
+	 -> #PF
+	    installs R/O PTE -> A
+					fuse_open()
+					 -> invalidate_inode_pages2()
+					    -> zap_pte_range()
+					       clears R/O PTE
+					       // delayed flush
+	// Other CPUs (incl CPU0) still cache ADDR -> A
+	STORE(ADDR)
+	 -> #PF
+	    do_cow_fault()
+	    copies A to B, installs R/W PTE -> B
+	    // no TLB flush: PTE was none
 
-Consequently, after dropping the PTL we could reschedule to another
-thread of the same mm, which does not flush the TLB. A kworker could
-then run into the original race with writeback: it cleans the folio,
-but the other thread can still modify it through the stale TLB entries,
-and these writes get lost.
+CPUs with stale TLB entries will still read from the old folio while writes
+go to the new folio, until the TLB is flushed.
 
-Fix it by simply not special-casing UP. Now, only architectures that
-select MMU_GATHER_NO_GATHER (s390) will skip delay_rmap handling.
+We really must process pending TLB flushes if we are not faulting the
+same folio back in.
 
-Fixes: 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB has been flushed")
+Fix it by flushing the TLB before installing an anon (CoW'ed) folio in
+set_pte_range() if a TLB flush is pending. Zapping itself stays as fast
+as before.
+
+Other faults are not affected: unmap_mapping_*() users only remove
+folios from the page-cache after their own TLB flush, so until then, a
+refault maps the same folio again. The exception is a concurrent
+invalidation that removes the already-unmapped folio from the
+page-cache before the zapper flushed the TLB; that is an unlikely corner
+case that we'll not handle for now.
+
+Note that we don't care about MADV_DONTNEED followed by a new read
+fault, as MADV_DONTNEED only guarantees its semantics once the operation
+completed. CoW faults will flush the TLB either way.
+
+For example, imagine that MADV_DONTNEED zaps a page-cache folio and
+doesn't flush the TLB (but still holds a reference). If the page-cache
+replaces the folio, a new read fault might map the new folio without
+flushing the TLB. That's okay, as MADV_DONTNEED did not complete yet.
+Same applies to MADV_DONTNEED of CoW'ed folios when re-faulting the
+page-cache folio.
+
+Memory reclaim, which removes folios from the page-cache before performing
+its own batched TLB flush, will be handled separately.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Reported-by: Cenk Yılmaz <cenk@deepfinresearch.com>
+Debugged-by: Cenk Yılmaz <cenk@deepfinresearch.com>
 Cc: stable@vger.kernel.org
-Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Closes: https://lore.kernel.org/r/avrxOt_GyXLXNqtR@gremlin
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-1-571883053174@kernel.org
+Tested-by: Cenk Yılmaz <cenk@deepfinresearch.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-1-e9e739ed14e0@kernel.org
+Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/asm-generic/tlb.h |    6 +-----
- mm/mmu_gather.c           |    2 --
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ mm/memory.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -272,23 +272,19 @@ extern bool __tlb_remove_page_size(struc
- bool __tlb_remove_folio_pages(struct mmu_gather *tlb, struct page *page,
- 		unsigned int nr_pages, bool delay_rmap);
- 
--#ifdef CONFIG_SMP
- /*
-  * This both sets 'delayed_rmap', and returns true. It would be an inline
-  * function, except we define it before the 'struct mmu_gather'.
-  */
- #define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
- extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
--#endif
- 
- #endif
- 
- /*
-  * We have a no-op version of the rmap removal that doesn't
-  * delay anything. That is used on S390, which flushes remote
-- * TLBs synchronously, and on UP, which doesn't have any
-- * remote TLBs to flush and is not preemptible due to this
-- * all happening under the page table lock.
-+ * TLBs synchronously.
-  */
- #ifndef tlb_delay_rmap
- #define tlb_delay_rmap(tlb) (false)
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -48,7 +48,6 @@ static bool tlb_next_batch(struct mmu_ga
- 	return true;
- }
- 
--#ifdef CONFIG_SMP
- static void tlb_flush_rmap_batch(struct mmu_gather_batch *batch, struct vm_area_struct *vma)
- {
- 	struct encoded_page **pages = batch->encoded_pages;
-@@ -90,7 +89,6 @@ void tlb_flush_rmaps(struct mmu_gather *
- 		tlb_flush_rmap_batch(tlb->active, vma);
- 	tlb->delayed_rmap = 0;
- }
--#endif
- 
- /*
-  * We might end up freeing a lot of pages. Reschedule on a regular
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5095,6 +5095,12 @@ void set_pte_range(struct vm_fault *vmf,
+ 	/* copy-on-write page */
+ 	if (write && !(vma->vm_flags & VM_SHARED)) {
+ 		VM_BUG_ON_FOLIO(nr != 1, folio);
++		/*
++		 * Concurrent zapping might have dropped the PTL but not flushed
++		 * the TLB yet. Flush before installing a new folio.
++		 */
++		if (mm_tlb_flush_pending(vma->vm_mm))
++			flush_tlb_page(vma, addr);
+ 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+ 		folio_add_lru_vma(folio, vma);
+ 	} else {
 
 
