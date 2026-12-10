@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914722;
-	b=Pls5as/emCwL1T4Su5TD7rrrsU5RFd8o7zb/34FlbQ6v3XWg1yoRDhXzKQNMpyCL0rkV
-	 0pBqJ+OkxfppqZ1XqfS5s7AwqxW3cCm+XE/C/OEb6PTZX28o7yJfOk+QmofzGTsygRJEx
-	 OtcVhcnlO/af2VGDMkGyiQ1Ip8rDUMy5mfRpOxreny5irSPnD360XAgms7D97VgQlqWcl
-	 KzqZPADtv+sUHW47/gmPAz1noGgXAEjfz/qyJqEYnbsAkNTj26SVKHq+gvCpXfnapGqeL
-	 pcBWDbhNH/QQ/imkiyqnHNWz7ZFfnoZoC5yjhSKFi4s1LckxCwgRLzdwD9Ny3hZZwTQ==
+	t=1796914725;
+	b=BDGW/pBld2yDnWaw0TPiCNamCIJt5Gmw/7X1MBM0Cgbh/kYV7Gp69c0AiwnsyYOmJhg9
+	 HbfJSjNLOukzdYMzoNRtzhp9o+nfBMzjJC5LAxvM0ctVkD6yR61cyBtFD5zmoXfNC+rFt
+	 OkLIm2vr1Jk0PSXL0G67ZbiWfFCdayhllkYuT4kS7lpJyKEvNnIRftC+Hnkk+6S9KvRXO
+	 NEYzd38d9yuNPMW2/+5FlWutr0/Cum6TkMGmOmLdRRo0iun5a+mzH73Tk5En+iDYQTiDy
+	 UoHRpFQD4wtzA4meRM29u/Wd7KFoKeYY4zlzER4FAM+EysutHhOK3sC3qh0HWZ6+tew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914725;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wd0Y8rIeP89bDyzLAbg0D3MLFh4wKTsrklrKBeHFDzQ=;
-	b=nw3dcGS+MlTv/ldCBnW3mNEs/CwNQlwE4vwhrkJQNHsBN5MnoI6dS8Eh3TUVwwD0Yws6
-	 elndvECuV3oroRjJDdvJjqN+0nXNll08oL+9gJaJNxTMLTv8y+48EFVI+jK/2/GGHkXDJ
-	 8JpFrLdw0skkkwuSAUXT8dDgCc5NJZxhenjmrGLvmNrALRV/MI5/bSqI7ktElRfG305FU
-	 2kyocoPKmNY8mPoikLrN9tywvwOyXcaVrDd1E8vMcvlAG0pW7IEAwDuo7u+UjkURzrAzp
-	 BdyZsx+shUUdkw1wwipdHrpAzllXQjeK139UjudCYOGF9XoD6kgWr7ydMbGcoh40bmA==
+	bh=x7b6r7dTN5QaX/vkXx71KY0bEx82EB9WkxrhySdF324=;
+	b=dLGq9SGzNssWSxlP9lk/9JmhTiJBniDr/9gNjWkaWQsKh3TwBgWiIiCIQGStny8jx0Z8
+	 dfh1Hd2/iFFZNagHdE51PBjG9ZQ7DkIlU56FZykDu1ZjfKh1AmGpljnLrVVNwP9lMXzGW
+	 qLtcjzehV2qvVz/kaXgOrEDt80yZQ44RYmpHc27W+TxbUZE0eNW5L4yHXrTkIzXIikf1A
+	 DmLogHEzpbOVC8aRlpH3BFX6V72F+RoNDZewqK2aKoI8M5YNaJp5i42mnib68iMHN6MHh
+	 LHqTAaJWHyJnfM76cx04QEq4bPCg8IDnmTby83JgrgAuANaq80qeHPwESVCh7ElxOAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oisC6HL4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JnYu1qjY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9084560A382A;
-	Thu, 10 Dec 2026 14:58:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB8B606A32D;
+	Thu, 10 Dec 2026 14:58:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oisC6HL4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5FE91F00A06;
-	Thu, 10 Dec 2026 14:58:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JnYu1qjY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A89AA1F00AD2;
+	Thu, 10 Dec 2026 14:58:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914722;
-	bh=Wd0Y8rIeP89bDyzLAbg0D3MLFh4wKTsrklrKBeHFDzQ=;
+	s=korg; t=1796914725;
+	bh=x7b6r7dTN5QaX/vkXx71KY0bEx82EB9WkxrhySdF324=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oisC6HL4WeGSjNJCQx7sl36QIa28v3rm2DeauIIHDmI/+HVF7s+VlXjgA1KDcsCGt
-	 eCAFPrfuwlQ+Xr8vcd0uevVduA8jF7wJvrm/w2jfXaqECq8c1p/L8Qtpn8gGj6O7Zp
-	 AAeAfzmevHrq8VnLcD0OkbYJOSs3Oop9LTdUUHko=
+	b=JnYu1qjYgNoGxhfcqCPQzsa7BYNVuIvyoY6cCbPaCW5OJ10hhBQ6EVEhfSRcjQubB
+	 /0Q60YMPrM1GEdS2eh8tSyNpJy1a04xbULsKZy5NGPEFM10JBl32NNX7iBLk7w4cGu
+	 EsQPIumrLSa+fIzAV6YFpUI9cxuUN01gOJmsroow=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jagmeet Randhawa <jagmeet.randhawa@intel.com>,
-	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 369/592] drm/xe/guc: Do not attribute a TDR disable to a pending suspend
-Date: Thu, 10 Dec 2026 14:37:20 +0100
-Message-ID: <20261210134041.704931552@linuxfoundation.org>
+Subject: [PATCH 6.12 370/592] gpiolib: fix GPIO descriptor leak in gpiod_get_array()
+Date: Thu, 10 Dec 2026 14:37:21 +0100
+Message-ID: <20261210134041.728813040@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,121 +69,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jagmeet Randhawa <jagmeet.randhawa@intel.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit eb1f465e9119f7680458218a63bbb8d32844908e ]
+[ Upstream commit b2a161687acdc297aa91fec7fa0966b5aecf0d16 ]
 
-handle_sched_done() treats any SCHED_DONE with runnable_state 0 as the
-completion of a suspend whenever q->guc->suspend_pending is set. That is
-not sufficient to tell apart the two producers of a scheduling disable.
+In gpiod_get_array(), descs->ndescs is used as the loop induction
+variable and is only incremented at the end of each iteration. When
+krealloc() fails on the first iteration (when index is 0),
+descs->desc[0] has already been acquired via gpiod_get_index(), but
+descs->ndescs is still 0. Consequently, gpiod_put_array() frees descs
+without releasing descs->desc[0], leaking the descriptor.
 
-When a queue is suspended, __guc_exec_queue_suspend() sets
-suspend_pending and queues a SUSPEND message. If a job times out before
-that message runs, guc_exec_queue_timedout_job() stops submission, which
-traps the message, bans the queue and issues a disable of its own via
-disable_scheduling(). When the GuC acknowledges that disable,
-suspend_pending is still set, so handle_sched_done() misattributes the
-reply to the trapped SUSPEND message.
+Fix this by using a dedicated loop induction variable and incrementing
+descs->ndescs immediately upon storing the retrieved descriptor.
+Additionally, since the fast-path array_info setup only executes for the
+first element (index 0), simplify the bitmap_set() calls to start at bit
+0 for count bits instead of calculating offsets from the loop index.
 
-This signals the suspend fence for a queue that was never suspended,
-tripping the exec_queue_suspended() assert in suspend_fence_signal(), and
-skips the wake_up_all() the TDR is waiting on, so the TDR stalls for its
-full 5s timeout and then triggers an unnecessary GT reset.
-
-The suspend path marks the queue suspended before disabling scheduling,
-and a trapped SUSPEND message never does, so exec_queue_suspended()
-distinguishes the two cases. Use it to qualify the attribution, the same
-way the VF migration replay path already does. The trapped message is not
-lost: it completes the suspend once submission restarts at the end of the
-TDR.
-
-While here, wake guc->ct.wq after clearing pending_disable rather than
-before, so a waiter observes the updated state on its first re-check, and
-wake unconditionally since the suspend and destroy paths have waiters too.
-
-v2: Rebase onto drm-xe-next. The suspend_pending check moved under
-    sched->msg_lock in commit cf4171a20d13 ("drm/xe/guc: Fix race
-    around q->guc->suspend_pending access"), so the
-    exec_queue_suspended() qualification is folded into that locked
-    snapshot rather than reinstating an unlocked check. No functional
-    change from v1.
-
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Signed-off-by: Jagmeet Randhawa <jagmeet.randhawa@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261020190705.20127-1-jagmeet.randhawa@intel.com
-Signed-off-by: Dave Airlie <airlied@redhat.com>
-[ sashal: Adapted handle_sched_done() to check suspend_pending directly while preserving the !check_timeout guard on deregistration. ]
+Fixes: bf9346f5d47b ("gpiolib: Identify arrays matching GPIO hardware")
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-1-bb47ad58642d@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: Retained the local names gpio_chip_hwgpio(), FLAG_OPEN_DRAIN and FLAG_OPEN_SOURCE in gpiod_get_array(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_guc_submit.c | 48 ++++++++++++++++++------------
- 1 file changed, 29 insertions(+), 19 deletions(-)
+ drivers/gpio/gpiolib.c | 34 ++++++++++++++--------------------
+ 1 file changed, 14 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_submit.c b/drivers/gpu/drm/xe/xe_guc_submit.c
-index e1a8087627a7f..b62743004cab2 100644
---- a/drivers/gpu/drm/xe/xe_guc_submit.c
-+++ b/drivers/gpu/drm/xe/xe_guc_submit.c
-@@ -1921,30 +1921,40 @@ static void handle_sched_done(struct xe_guc *guc, struct xe_exec_queue *q,
- 		xe_gt_assert(guc_to_gt(guc), runnable_state == 0);
- 		xe_gt_assert(guc_to_gt(guc), exec_queue_pending_disable(q));
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 6fc37b5e2c93d..6bc0cfd5b3538 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -4817,21 +4817,21 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 	if (!descs)
+ 		return ERR_PTR(-ENOMEM);
  
--		if (q->guc->suspend_pending) {
-+		/*
-+		 * A TDR stops the scheduler, which can trap a queued SUSPEND
-+		 * message, and then issues a disable of its own. suspend_pending
-+		 * is still set in that case, so only attribute this SCHED_DONE
-+		 * to a suspend if the SUSPEND message actually ran, i.e. it
-+		 * marked the queue suspended before disabling scheduling. The
-+		 * trapped message completes the suspend once submission
-+		 * restarts.
-+		 */
-+		if (q->guc->suspend_pending && exec_queue_suspended(q)) {
- 			clear_exec_queue_pending_disable(q);
- 			suspend_fence_signal(q);
- 		} else {
--			if (exec_queue_banned(q) || check_timeout) {
--				smp_wmb();
--				wake_up_all(&guc->ct.wq);
--			}
--			if (!check_timeout && exec_queue_destroyed(q)) {
--				/*
--				 * Make sure to clear the pending_disable only
--				 * after sampling the destroyed state. We want
--				 * to ensure we don't trigger the unregister too
--				 * early with something intending to only
--				 * disable scheduling. The caller doing the
--				 * destroy must wait for an ongoing
--				 * pending_disable before marking as destroyed.
--				 */
--				clear_exec_queue_pending_disable(q);
-+			/*
-+			 * Make sure to clear the pending_disable only after
-+			 * sampling the destroyed state. We want to ensure we
-+			 * don't trigger the unregister too early with something
-+			 * intending to only disable scheduling. The caller
-+			 * doing the destroy must wait for an ongoing
-+			 * pending_disable before marking as destroyed.
-+			 */
-+			bool destroyed = !check_timeout && exec_queue_destroyed(q);
-+
-+			clear_exec_queue_pending_disable(q);
-+			if (destroyed)
- 				deregister_exec_queue(guc, q);
--			} else {
--				clear_exec_queue_pending_disable(q);
--			}
+-	for (descs->ndescs = 0; descs->ndescs < count; descs->ndescs++) {
+-		desc = gpiod_get_index(dev, con_id, descs->ndescs, flags);
++	for (int i = 0; i < count; i++) {
++		desc = gpiod_get_index(dev, con_id, i, flags);
+ 		if (IS_ERR(desc)) {
+ 			gpiod_put_array(descs);
+ 			return ERR_CAST(desc);
  		}
-+
-+		/*
-+		 * Wake after pending_disable is cleared, not before, so waiters
-+		 * such as the TDR see the updated state on the first re-check.
-+		 */
-+		smp_wmb();
-+		wake_up_all(&guc->ct.wq);
- 	}
- }
  
+-		descs->desc[descs->ndescs] = desc;
++		descs->desc[descs->ndescs++] = desc;
+ 
+ 		gdev = gpiod_to_gpio_device(desc);
+ 		/*
+ 		 * If pin hardware number of array member 0 is also 0, select
+ 		 * its chip as a candidate for fast bitmap processing path.
+ 		 */
+-		if (descs->ndescs == 0 && gpio_chip_hwgpio(desc) == 0) {
++		if (i == 0 && gpio_chip_hwgpio(desc) == 0) {
+ 			struct gpio_descs *array;
+ 
+ 			bitmap_size = BITS_TO_LONGS(gdev->ngpio > count ?
+@@ -4856,10 +4856,8 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 			array_info->desc = descs->desc;
+ 			array_info->size = count;
+ 			array_info->gdev = gdev;
+-			bitmap_set(array_info->get_mask, descs->ndescs,
+-				   count - descs->ndescs);
+-			bitmap_set(array_info->set_mask, descs->ndescs,
+-				   count - descs->ndescs);
++			bitmap_set(array_info->get_mask, 0, count);
++			bitmap_set(array_info->set_mask, 0, count);
+ 			descs->info = array_info;
+ 		}
+ 
+@@ -4869,38 +4867,34 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
+ 
+ 		/* Unmark array members which don't belong to the 'fast' chip */
+ 		if (array_info->gdev != gdev) {
+-			__clear_bit(descs->ndescs, array_info->get_mask);
+-			__clear_bit(descs->ndescs, array_info->set_mask);
++			__clear_bit(i, array_info->get_mask);
++			__clear_bit(i, array_info->set_mask);
+ 		}
+ 		/*
+ 		 * Detect array members which belong to the 'fast' chip
+ 		 * but their pins are not in hardware order.
+ 		 */
+-		else if (gpio_chip_hwgpio(desc) != descs->ndescs) {
++		else if (gpio_chip_hwgpio(desc) != i) {
+ 			/*
+ 			 * Don't use fast path if all array members processed so
+ 			 * far belong to the same chip as this one but its pin
+ 			 * hardware number is different from its array index.
+ 			 */
+-			if (bitmap_full(array_info->get_mask, descs->ndescs)) {
++			if (bitmap_full(array_info->get_mask, i)) {
+ 				array_info = NULL;
+ 			} else {
+-				__clear_bit(descs->ndescs,
+-					    array_info->get_mask);
+-				__clear_bit(descs->ndescs,
+-					    array_info->set_mask);
++				__clear_bit(i, array_info->get_mask);
++				__clear_bit(i, array_info->set_mask);
+ 			}
+ 		} else {
+ 			dflags = READ_ONCE(desc->flags);
+ 			/* Exclude open drain or open source from fast output */
+ 			if (test_bit(FLAG_OPEN_DRAIN, &dflags) ||
+ 			    test_bit(FLAG_OPEN_SOURCE, &dflags))
+-				__clear_bit(descs->ndescs,
+-					    array_info->set_mask);
++				__clear_bit(i, array_info->set_mask);
+ 			/* Identify 'fast' pins which require invertion */
+ 			if (gpiod_is_active_low(desc))
+-				__set_bit(descs->ndescs,
+-					  array_info->invert_mask);
++				__set_bit(i, array_info->invert_mask);
+ 		}
+ 	}
+ 	if (array_info)
 -- 
 2.53.0
 
