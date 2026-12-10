@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915948;
-	b=dzALkKqYlNfDdEbN2/xsUR1mbpQYk7rZNNAZvAPhtIb6ikOOmcZq8nsPWqG8uM4q2vHn
-	 aLYPS8E05WJaFUX22uPWo+4pqxh7X4OkGqLx2nOGYMe3zcFKBAvnpNRDPyX502RLsly6a
-	 wEJ8z33RoDYkT9tyO4tNq5t75Ieudvx04VesYIc3Rj62ba9la7LWOfDonWokoANdyvh1Y
-	 a6GCjZheWWqZOdvH+x+rY7c+wtFOjModNxFgyjs+m3Bt8+r0iEBqlEWpsNqDRtn9KM+rt
-	 ov5HQFmEmGyPxRbXPu1ewDpabbkbrAuetRkhAE9lj8WAzGPdH4YZE4wK81QBahTO5Tw==
+	t=1796915951;
+	b=CZ7KFxOHCftJRN0Onyk6j1LHa0juB3ZwCJ8SO06bkwWCDDIYsObKaBsKU7waGGWx3eXF
+	 EHiYcS8lEW84gHt3zGY5L7C3430uMg33ylo2v+5bIFOUMghCA3UuxoF47FEiXtxBvLZTU
+	 PPeE8YOCHkIeGvN1nuZieCVZfnneVJZOW7HAecvvr6i7Eh3Mf/wt4gtEFS1uYm+vehnok
+	 s3dUBPG/y4rc54p7P6Iypsdnkm2J2uZ3biWq8ev+03EhgN5QgZBtvyCnGbx+3i95YLvRu
+	 stghiZf3v9kle469VOhXQn8SVnmhhZ+6hZ2PquXFZiawBRuNxXuYdX5Ls0sXAp97gkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E1vkrCC1A2gbOcU7SFU+bHC3chJkgajRt+ZHx3w+nio=;
-	b=sPHE/UArIMJ2lCI5hkISdgzKpC7ub81m56Atp2qgybmTwaP8vGryQN3YPcRdwqAE1Sg2
-	 G8Z42wCXs3eC8j28WLvmrfUQINki9YNoPx4qKHovwfUk0XVbJPs5TrTB+oQucUvnE2QYm
-	 JZ2u85G8sKHPv6wGhYUClXulGHRPNcve+nWcBdRdzuOQRG4x0d6qYopmZsCxidpfyWePX
-	 mRbKPZrQ4EwcpO1tHqWw2XeFAoCetgF5D47NLCpzR4UA19JvBRY8ibDnnyfdZAjXy33Za
-	 DY80mmh7GlR+kvGKPTxjfaAtw1dVZE6OGux40909Rgib2lndGWKXn/tigoAZfnQGsDg==
+	bh=rlwb4ILbaEOMK8yk0PTHf8l0ELlc4gAo6kiIOGZ0Zrc=;
+	b=zOLV/xIHeDEg2pDpKUqPEDqb3NExTn2YmGB+znnmHfHYAYPf9mbzUzEzqDKGSJBt/5gr
+	 9eMp1iIEkfZxf/xi8sXbHdKizkrpWn05qi01YYGAORxK4/lu46XCiVn+A8sUhdqmv9+hL
+	 okbHG8td/LEnIeMToKp1TglJMTMESkTFhibXDFNi3NTwNfxZ9OCy+Kmf73mNgU69q0nxP
+	 O5yb2f/1ETGFp14Yi72XKnmuSOfzGykrX/+CmjJr0VBotFuJWtQAX4r1U/aykGbctTZhF
+	 wYzW/3ojJG7XjIfBSbxMVbeC9fkS/Ux/GGFQ05Z/HgrVCcpfHq4vS5CsYfWQ1ZurTow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cO/etFqr";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O1HPEWLB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D207606A31A;
-	Thu, 10 Dec 2026 15:19:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F42A606A31D;
+	Thu, 10 Dec 2026 15:19:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cO/etFqr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A03481F00936;
-	Thu, 10 Dec 2026 15:19:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O1HPEWLB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1CD81F00936;
+	Thu, 10 Dec 2026 15:19:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915948;
-	bh=E1vkrCC1A2gbOcU7SFU+bHC3chJkgajRt+ZHx3w+nio=;
+	s=korg; t=1796915951;
+	bh=rlwb4ILbaEOMK8yk0PTHf8l0ELlc4gAo6kiIOGZ0Zrc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cO/etFqrqVSbGDQM2/HoXg85qHSM/WEiu4+TpddrwNjLk9ONiOotA/7KGfckZBLcm
-	 qHr/HVI/kCZ5W9oghBjcovGMniTkkeMTXY8fURrlzo7sEx/eZNqQbx0dO3pFfT6k1d
-	 TcBGjt1PRqJWOipN1lEa+F1iRJ0z2OpPiiLh3dAc=
+	b=O1HPEWLBmKXqCCnVugxkabskWru4k+dHiAp0aBgq8MqnzxwXplnoe6/cOGmtoXhQb
+	 Kd4g4cBo9XcqPaKRmpXF9lahjntU2rziDJDUhHky78JGXz2C/QcB1E70fccLIzUlzw
+	 8DaMb32X9JxmNhNgTyU2NNT9P3qTgutqalCuR3zE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Ian Rogers <irogers@google.com>,
 	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 209/502] watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
-Date: Thu, 10 Dec 2026 14:35:57 +0100
-Message-ID: <20261210134028.757750789@linuxfoundation.org>
+Subject: [PATCH 6.6 210/502] watchdog: max77620: Set .owner = THIS_MODULE in watchdog_ops
+Date: Thu, 10 Dec 2026 14:35:58 +0100
+Message-ID: <20261210134028.785617077@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,7 +70,7 @@ Content-Transfer-Encoding: 8bit
 
 From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit b00c038c67ae4b3ca4446f64fba32f9342748157 ]
+[ Upstream commit 169059a389b5b49d4524f9bdb5caad2005843ffe ]
 
 watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
 watchdog driver module from being unloaded while /dev/watchdog is open,
@@ -79,30 +79,30 @@ try_module_get(NULL) succeeds without incrementing any module reference
 count, omitting .owner = THIS_MODULE allows the module to be unloaded
 while the watchdog character device is open.
 
-Set .owner = THIS_MODULE in ebc_c384_wdt_ops, found with Clang's
+Set .owner = THIS_MODULE in max77620_wdt_ops, found with Clang's
 require_explicit_initialization attribute.
 
-Fixes: c36a483d8007 ("watchdog: Add watchdog timer support for the WinSystems EBC-C384")
+Fixes: ff3bb2f5c3cd ("watchdog: max77620: Add support for watchdog timer")
 Signed-off-by: Ian Rogers <irogers@google.com>
-Link: https://patch.msgid.link/20261130225410.98349-4-irogers@google.com
+Link: https://patch.msgid.link/20261130225410.98349-5-irogers@google.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/ebc-c384_wdt.c | 1 +
+ drivers/watchdog/max77620_wdt.c | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/watchdog/ebc-c384_wdt.c b/drivers/watchdog/ebc-c384_wdt.c
-index 8ef4b0df3855f..94826112b8c5c 100644
---- a/drivers/watchdog/ebc-c384_wdt.c
-+++ b/drivers/watchdog/ebc-c384_wdt.c
-@@ -77,6 +77,7 @@ static int ebc_c384_wdt_set_timeout(struct watchdog_device *wdev, unsigned t)
- }
+diff --git a/drivers/watchdog/max77620_wdt.c b/drivers/watchdog/max77620_wdt.c
+index 33835c0b06de5..b2ee0c8df3032 100644
+--- a/drivers/watchdog/max77620_wdt.c
++++ b/drivers/watchdog/max77620_wdt.c
+@@ -149,6 +149,7 @@ static const struct watchdog_info max77620_wdt_info = {
+ };
  
- static const struct watchdog_ops ebc_c384_wdt_ops = {
-+	.owner = THIS_MODULE,
- 	.start = ebc_c384_wdt_start,
- 	.stop = ebc_c384_wdt_stop,
- 	.set_timeout = ebc_c384_wdt_set_timeout
+ static const struct watchdog_ops max77620_wdt_ops = {
++	.owner		= THIS_MODULE,
+ 	.start		= max77620_wdt_start,
+ 	.stop		= max77620_wdt_stop,
+ 	.ping		= max77620_wdt_ping,
 -- 
 2.53.0
 
