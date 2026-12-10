@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914504;
-	b=SfJZuArEC2GYTzdUStw0XvfB/gJozqJEC5ktihG1skbYkBUwYf0RlR4etrK86zMyXpT1
-	 3K52h6prfmN5a/B+4Uks+HbPGzmjn9CfgX+xg6tcMduwB/7SoWbSRR3l9TaHX2GwT7a3Q
-	 8OK5SgX+Kert+k8Kw8I4jHHFZKs8KKDKLiLINoDmPGyEtcslw++K6GJvtLVEbIXcAVv0y
-	 bSRni8Z/RFAnnacnHHLiadwtgUf51JB1UczmoRUxR1QuxtHQblS4hWDBQ1YQB9N1MMXnQ
-	 I0YELcRToLgjpSsQbcxX9g0B430Ju8+Dk37OArYN/EzwTO8zW8+2kqr+lw46C2ty0EQ==
+	t=1796914507;
+	b=x9TVi/16CUKzzkhZmU6gKjBByPWf8uPz246GFuoJXkVcdnX+PTGd56k/KQFkWbpfRDaG
+	 E5g5ljAl8cTBZfjzknAC/UaHnQbk2vL4Q8PTflMLOsPBiFtZw2cR8n2siIyCsVNAIkG5p
+	 eRnIs5Cod5fR7hwG0rDxS8l8fpvo8ZRGwq8mzeUVAveJ6GF52tT0WdJ+IHfxk/LLUo3Kv
+	 ktxk+OdMusmunyDAjfKDg83Q0AUx5KTe4YB0l5WnmEpgcnXmiq0N1RhtRokt+C3fns9y8
+	 ejS7eC234PubSMQEcgbrhGqNw9RUFb2Ai2KAJFo4DPw4SB+qFQu9pdSVT898ir6OIpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ydtpr57pGDQij+N78dReSU1GzKYTSJ3zcuYUbBIacPE=;
-	b=ZvXEZPNfsisEMt632IC3kx752jj/yHwrOJyN5PXXjOyChM8L/DktYXVgkzI+UvEmVw/D
-	 iRoKdY+pF8o90rLUdb6tIi90DyNkVeQ6uAYJRJ8MhUFprDRcsU2AVFmPnQp8PIXPqF4sL
-	 3fbgbL5jZKtpPuM1Rq9aA4cvVbbpcmTXpDz0HtrNXjIWBAP/Lmndo6v+GRjwPtUJ935dV
-	 1oiCONNO6tckxHPEiS+fLFfrOC4VXTXlZwu63VVmlezxVFvt4AZZyYExebVol3/mF4kvw
-	 y/2Or8u1I5K/6yUl0dnSC2p+V/8LiDYDbEf4Dt/onS2c1RxEDS9mK69VFivUBSO6O3g==
+	bh=+X60K2TsJW12XWFiQB41vHBXbB5r7BFze3zc8rh9jOk=;
+	b=AXrCizvVQc6q+0YkGgLSGvUAJ8MI8ZyQDkHupDCnPWxuB2z2UFEWaehAj64b0SbgOf4V
+	 EJqjB3M/XrApIB9P+AbrtyCRcymhUjY/AL+tmDmX7WoRctuo/tduykgAI0LnGGH8Kylit
+	 lLXVcu9DSxWGQf3d5yIjyCIHfdhWlC4IX03js4OxPJU1WLNBwd8q9Wl1bE9EIdZphdAwJ
+	 HGgJs9f+J2lGU4W9MXMAhTpQ86cxFQlVF+e+V2AELw+HnnZ3zdZU7Q2/mBtnueNZW3Phy
+	 hwxM9LMFQG5sqcgSQdSp1lWVFGUeAZ/CED/w3THdtPUfxLypLhBtyfiPNYZ0GsQE1ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RAhodMG2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IZYvZNSL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D11DA606A31A;
-	Thu, 10 Dec 2026 14:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EDD606A31D;
+	Thu, 10 Dec 2026 14:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RAhodMG2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B1A21F00A06;
-	Thu, 10 Dec 2026 14:55:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IZYvZNSL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94EA1F00936;
+	Thu, 10 Dec 2026 14:55:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914504;
-	bh=Ydtpr57pGDQij+N78dReSU1GzKYTSJ3zcuYUbBIacPE=;
+	s=korg; t=1796914507;
+	bh=+X60K2TsJW12XWFiQB41vHBXbB5r7BFze3zc8rh9jOk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RAhodMG23XKihR9a5SUMEj6WuRvqs8kUm7Kj7f6uPrOZxx6wXGtbm7JIfoGe/7HyI
-	 cWvQh1rAwDzwM9wF9quUhBmEtQQSFpT1Ato8vhNTp9DxTRR1LfGt3nbXbRQs/67FAe
-	 7+VhX+MGEEEuzNeuaMrVtQPIqS+79JwwiBtrwIW4=
+	b=IZYvZNSLyEom8tAIHjNlChLGv5i4YJXVvQHBJnhHOUYelEvWRiIw6ESikvJUueokZ
+	 yewRWN3ZKXf4FHCjipH6tubWha+doqBQX9z7YUaBhp1LGRqaCrsxUHZ1RP9Sj9+ITg
+	 ASfxfdQuz+drlOhf6j3EJ9faDFy/28hxlg0+QUPs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Brad Fitzpatrick <bradfitz@tailscale.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	Zi-Hao Huang <zi-hao.huang@mediatek.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 291/592] um: time-travel: dont use uninitialized fds from START ACK
-Date: Thu, 10 Dec 2026 14:36:02 +0100
-Message-ID: <20261210134039.824573158@linuxfoundation.org>
+Subject: [PATCH 6.12 292/592] drm/mediatek: dsi: Dont let a signal cut the IRQ wait short
+Date: Thu, 10 Dec 2026 14:36:03 +0100
+Message-ID: <20261210134039.848369436@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,83 +69,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Brad Fitzpatrick <bradfitz@tailscale.com>
+From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
 
-[ Upstream commit 5223181839096ad60d55b98d98497e939247bd0c ]
+[ Upstream commit fae85bb910f1c5c70d49d7d72e699ee1783902eb ]
 
-When the kernel connects to an external time-travel controller, it
-expects the ACK of its UM_TIMETRAVEL_START message to carry two file
-descriptors: the shared memory area and a log file. It reads them with
-os_rcv_fd_msg() into an uninitialized on-stack array, and then uses
-both array elements whenever the message itself was received in full.
+mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
+wait_event_interruptible_timeout(). If it returns early, for example
+with -ERESTARTSYS when a signal is pending, both callers still treat the
+command as done, because they only handle a return value of 0 as a
+failure.
 
-os_rcv_fd_msg() leaves the array untouched if the message came without
-an SCM_RIGHTS control message. That is what any controller that does
-not implement the shared memory extension sends, which the protocol
-allows: such controllers are why the kernel falls back to message
-based scheduling. In that case the kernel passes stack garbage to
-mmap() and then close()s both values.
+On an MT8196 board this led to a hard lockup during shutdown. The wait
+returned before the IRQ arrived, the panel disable sequence went on and
+restarted video mode, and the late CMD_DONE interrupt was then handled
+by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
+clears, but DSI_BUSY stays set while video mode is running, so the CPU
+never leaves the handler until the watchdog fires. Forcing the wait to
+return early reproduces the lockup every time, and it no longer
+happens once the wait cannot return early.
 
-With CONFIG_INIT_STACK_ALL_ZERO, the default where the compiler
-supports it, the garbage is 0, so the kernel closes its own stdin. The
-next file descriptor it opens, the epoll instance used for IRQs, then
-becomes fd 0:
+The wait synchronises the driver with the hardware, and it is bounded by
+its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
+the timeout.
 
-  $ ls -l /proc/$(pidof linux)/fd
-  0 -> anon_inode:[eventpoll]
-  1 -> /tmp/uml.log
-  2 -> /tmp/uml.log
-  3 -> /dev/shm/#200843
-  4 -> socket:[216518625]
+wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
+switch mtk_dsi_irq() to wake_up(). Without it every wait would last
+until its timeout.
 
-Without stack initialization the kernel may instead close, or map as
-the scheduling area, any file descriptor at all.
-
-Initialize the array to -1 and only use the descriptors that were
-actually received. With the fix, fd 0 stays what it was and the epoll
-instance gets the next free number.
-
-Fixes: bfb80d8bc92f ("um: add shared memory optimisation for time-travel=ext")
-Signed-off-by: Brad Fitzpatrick <bradfitz@tailscale.com>
-Link: https://patch.msgid.link/20261116-bradfitz-um-tt-start-ack-fds-v1-1-c98901dfba85@tailscale.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
+Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/um/kernel/time.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/mediatek/mtk_dsi.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/arch/um/kernel/time.c b/arch/um/kernel/time.c
-index 29b27b90581fb..82ec268877844 100644
---- a/arch/um/kernel/time.c
-+++ b/arch/um/kernel/time.c
-@@ -129,15 +129,23 @@ static void time_travel_handle_message(struct um_timetravel_msg *msg,
+diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
+index 57e8abc5c5f6f..3080bfd4fc563 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -624,9 +624,8 @@ static s32 mtk_dsi_wait_for_irq_done(struct mtk_dsi *dsi, u32 irq_flag,
+ 	s32 ret = 0;
+ 	unsigned long jiffies = msecs_to_jiffies(timeout);
+ 
+-	ret = wait_event_interruptible_timeout(dsi->irq_wait_queue,
+-					       dsi->irq_data & irq_flag,
+-					       jiffies);
++	ret = wait_event_timeout(dsi->irq_wait_queue,
++				 dsi->irq_data & irq_flag, jiffies);
+ 	if (ret == 0) {
+ 		DRM_WARN("Wait DSI IRQ(0x%08x) Timeout\n", irq_flag);
+ 
+@@ -653,7 +652,7 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
+ 
+ 		mtk_dsi_mask(dsi, DSI_INTSTA, status, 0);
+ 		mtk_dsi_irq_data_set(dsi, status);
+-		wake_up_interruptible(&dsi->irq_wait_queue);
++		wake_up(&dsi->irq_wait_queue);
  	}
  
- 	if (unlikely(mode == TTMH_READ_START_ACK)) {
--		int fd[UM_TIMETRAVEL_SHARED_MAX_FDS];
-+		int fd[UM_TIMETRAVEL_SHARED_MAX_FDS] = {
-+			[0 ... UM_TIMETRAVEL_SHARED_MAX_FDS - 1] = -1,
-+		};
- 
- 		ret = os_rcv_fd_msg(time_travel_ext_fd, fd,
- 				    ARRAY_SIZE(fd), msg, sizeof(*msg));
- 		if (ret == sizeof(*msg)) {
--			time_travel_setup_shm(fd[UM_TIMETRAVEL_SHARED_MEMFD],
--					      msg->time & UM_TIMETRAVEL_START_ACK_ID);
-+			/*
-+			 * A controller without shared memory support
-+			 * sends no file descriptors with its ACK.
-+			 */
-+			if (fd[UM_TIMETRAVEL_SHARED_MEMFD] >= 0)
-+				time_travel_setup_shm(fd[UM_TIMETRAVEL_SHARED_MEMFD],
-+						      msg->time & UM_TIMETRAVEL_START_ACK_ID);
- 			/* we don't use the logging for now */
--			os_close_file(fd[UM_TIMETRAVEL_SHARED_LOGFD]);
-+			if (fd[UM_TIMETRAVEL_SHARED_LOGFD] >= 0)
-+				os_close_file(fd[UM_TIMETRAVEL_SHARED_LOGFD]);
- 		}
- 	} else {
- 		ret = os_read_file(time_travel_ext_fd, msg, sizeof(*msg));
+ 	return IRQ_HANDLED;
 -- 
 2.53.0
 
