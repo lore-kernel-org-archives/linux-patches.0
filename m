@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917833;
-	b=Y+sPhRGlxG7/6eglP2LbnhVU5BlclqqzHwXS0XQV9vVzS+HWUUL8oD34rjRQ9d5d/DkC
-	 Tnusn/vUcG6cG5ea/qlNuvcRPOk8nhL1VzbhhlxtRQcL5LHrdTJNiFI0qwWiTY7tFsF+S
-	 tc2ejmbBrC1/GJbg0y7cGXwejiKPxO9RG8uVX9RZIn4bJCsVKRdrHRjTYDorffk3jz2qJ
-	 p4YaCJGFq4u/4U/pGTGakp1zIDvj4oyeLx7Jze/3rZWAM9zuQCeAzNEK7Hf/9hEheb69X
-	 CFRF+55ltBZLclVP9fOzMHL+ktTkrdnxJADVIe/T8+rf7izipECfTkQSx7hlmCrIJ9w==
+	t=1796917836;
+	b=QIf6/wWqEzb83lyvjEzP6IfMWAEp1kAzx6U8F0LdzhTBOzHGAZYMLPnChUrvFQ2eWLk4
+	 vNALKhsPLw9G9wS0KDpGqY/0W72LL1HlpoHn9IO53wtcA0oEFtzTtt9B6byiKygnnDtyt
+	 3+QdsqqRfPWkzYz3vzgUAeW+eODjbvIqk8GFq4sG3m1ZImPe5Qm7/zmP/nq0IYEEmrtXZ
+	 QQ+A6acSbxineM0idVHP5fguP/zWg5jjMU/HVaKDIUuLF9tNDQ25zpaPjKCe5wyqanH1i
+	 iwkbY5Z05b5fJzZfcxMn1Sc+kjtz9N+8B1tXXBsl3Jvkh5UGP9EslLzDK8vusq761vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917833;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917836;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=19n64glnTRiWlouF2OihZI/qFzNpCck7w8NTyLfr5vM=;
-	b=xS15+zHkcMugWqHxlkNLxhiWXEtIdshaCBqKstauXev+TcLXFuVUc/0TrphmonwDPlsj
-	 9WqqE6KvpZMdSf4hUPAH1LL7X9e9a615TFLAKDgYja+/e6mElYUqhr3V/2EZmIIz0NvM6
-	 Yn30UI8f0FLsrWD9biLKzrwYG8vOIWV4tg5z67x09xWf2Zh5yEZXf8ZmValXVNt9gZXts
-	 7m4vJkgJEpZ7yFIx8/IGSmG/onjk7s0MuYhvWT1VVOh0X0cpQV0hXgmnREOb5rglAIZNQ
-	 nzWCROlPvFhSYj2oWtYnV1oh9IHxmIy1ru/2TRyrvbBLG5+R7zxUZOFsohgCR3dQoQA==
+	bh=tthlsKJuyuKSsstKqNbZ1erf4/5H/Y+Cka6mrIuguZ8=;
+	b=1Vph1voICb93o+DYxK+vkLnqy0Cg19pktA1PsNtdTU6Az3voOsKcWN5M9OehVyEVrUUI
+	 jK+LvzBoslvQQWnGqP7unTtMYAJ7zcTsimKD2t7Mg1xkqtCHIPOUVnuPRVvvE5w4dKxoi
+	 vi9j8akgcBs0XvLbiyVOoHNsRBLjbhr17J4etSeUGJuwxXhogyYpcZ4HOfGPwBMsrpgxf
+	 +f9KAWVmOb4TTcegZ3v0DQHhquFgSgEhgjhATFc69liit0YKDKROczizq8bUp8rXzqwCk
+	 YvAQBITJdBLJMEcGLQq3RGcz1HqMG+Ulml/HVPKbPmynvY757m5zVqMZQLkLQaA2uHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WNp55k72;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m5umJiEk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CAD1606A31A;
-	Thu, 10 Dec 2026 15:50:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A013606A31A;
+	Thu, 10 Dec 2026 15:50:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WNp55k72
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1A5B1F0092B;
-	Thu, 10 Dec 2026 15:50:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m5umJiEk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98BEE1F0092B;
+	Thu, 10 Dec 2026 15:50:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917833;
-	bh=19n64glnTRiWlouF2OihZI/qFzNpCck7w8NTyLfr5vM=;
+	s=korg; t=1796917836;
+	bh=tthlsKJuyuKSsstKqNbZ1erf4/5H/Y+Cka6mrIuguZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WNp55k72EqBrB/hh6nthwkVuGdpuN4I2sTcTy27qniiw89ZA5EJdeckK6ODc/jiz5
-	 HzUfFyJl5uNwYldOlvfwWTz04Kc8FRC4fRsUbtXXF5P47HEIv0fNBy+98noBlNF478
-	 cIT5R36eQ1WAZHS51HL6ng4xDOOzwu/Dd0ydDr7o=
+	b=m5umJiEkhxxltG4b9eNGNZCsTs5mtGUVjCVaY9ayHrOxKDd34cm7MekrVLTm6N7GP
+	 bEbCMlCDlaAbT50Nax22WVaIjHH9uVJOV7TmVfpnz+Qpzfibv28kLXW+WrejmHu2zB
+	 49jbXn5oM3fgMle2ggGYBw3VuaGeq3RaxhGAMJEk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Peter Wang <peter.wang@mediatek.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Apurv Mishra <Apurv.Mishra@amd.com>,
+	Philip Yang <Philip.Yang@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 371/443] scsi: ufs: sysfs: Propagate runtime PM resume errors
-Date: Thu, 10 Dec 2026 14:39:34 +0100
-Message-ID: <20261210134029.954570409@linuxfoundation.org>
+Subject: [PATCH 6.1 354/443] drm/amdkfd: Dont reuse a VRAM page that is still referenced
+Date: Thu, 10 Dec 2026 14:39:17 +0100
+Message-ID: <20261210134029.506205937@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,141 +69,139 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Apurv Mishra <Apurv.Mishra@amd.com>
 
-[ Upstream commit 93891d1c486efcef2267c32e6e73ca2fd243704e ]
+[ Upstream commit 8cd5429d429eced2441173b3306f7e137a4dc31f ]
 
-All 14 ufshcd_rpm_get_sync() callers in ufs-sysfs.c resume the UFS device
-W-LUN and ignore the return value. For example, for a UFS descriptor read:
+In svm_migrate_copy_to_vram(), skip VRAM pages with a non-zero refcount
+and leave those pages in system memory for this migration.
 
- 1. The W-LUN is runtime suspended.
- 2. User space reads a UFS descriptor attribute in sysfs.
- 3. ufs_sysfs_read_desc_param() calls ufshcd_rpm_get_sync().
- 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
- 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
- 6. ufs_sysfs_read_desc_param() sends a query UPIU while the W-LUN is
-    still suspended.
+When an svm_bo is reused, a VRAM page can still be held by an in-flight
+CPU fault (do_swap_page -> svm_migrate_to_ram). Migrating to VRAM then
+re-initializes the page via zone_device_page_init(), resetting its
+refcount. The fault's late put_page() frees the page mid-migration, so
+migrate_vma_finalize() never restores that PTE. It is left pointing at a
+freed system page and hmm_range_fault() hits BUG_ON in
+pfn_swap_entry_to_page() (swapops.h).
 
-The other sysfs callers follow the same sequence. They send other query
-UPIUs, or read a host register in ufshcd_read_hci_reg().
-
-Switch all 14 sysfs callers to ufshcd_rpm_resume_and_get() and return the
-error after releasing any held buffer and hba->host_sem.
-
-Fixes: aef80fd1da32 ("scsi: ufs: sysfs: Resume the proper SCSI device")
-Fixes: b9d104465a6c ("scsi: ufs: Prepare to add HCI capabilities sysfs")
-Fixes: 600edc6620a4 ("scsi: ufs: sysfs: Make max_number_of_rtt read-write")
-Fixes: 6c4148ce7cc1 ("scsi: ufs: wb: Add explicit flush sysfs attribute")
-Fixes: 500d4b742e0c ("scsi: ufs: core: Add WB buffer resize support")
-Fixes: ae7795a8c258 ("scsi: ufs: core: Add HID support")
-Fixes: 1fd2e77b8897 ("scsi: ufs: core: Add device level exception support")
-Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Bart Van Assche <bvanassche@acm.org>
-Reviewed-by: Peter Wang <peter.wang@mediatek.com>
-Link: https://patch.msgid.link/20261029040003.2100003-4-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Adapted the host-register resume check to the direct timer read in auto_hibern8_show(), reusing its existing unlock path. ]
+Signed-off-by: Apurv Mishra <Apurv.Mishra@amd.com>
+Reviewed-by: Philip Yang <Philip.Yang@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1f19aa7acacbce35584dd8f75a30880096fda6a4)
+Cc: stable@vger.kernel.org
+[ sashal: Placed the refcount check immediately before svm_migrate_get_vram_page() to fit the loop that visits every destination slot. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/core/ufs-sysfs.c | 35 +++++++++++++++++++++++++++--------
- 1 file changed, 27 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c | 45 ++++++++++++++----------
+ 1 file changed, 26 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-sysfs.c b/drivers/ufs/core/ufs-sysfs.c
-index ff30e2d22d906..5df3f77067923 100644
---- a/drivers/ufs/core/ufs-sysfs.c
-+++ b/drivers/ufs/core/ufs-sysfs.c
-@@ -167,7 +167,9 @@ static ssize_t auto_hibern8_show(struct device *dev,
- 		goto out;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+index c964850b667f9..917d0f18addf6 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
+@@ -258,7 +258,7 @@ static unsigned long svm_migrate_successful_pages(struct migrate_vma *migrate)
+ 	unsigned long i;
+ 
+ 	for (i = 0; i < migrate->npages; i++) {
+-		if (migrate->src[i] & MIGRATE_PFN_VALID &&
++		if (migrate->dst[i] & MIGRATE_PFN_VALID &&
+ 		    migrate->src[i] & MIGRATE_PFN_MIGRATE)
+ 			cpages++;
+ 	}
+@@ -300,14 +300,23 @@ svm_migrate_copy_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
+ 	amdgpu_res_first(prange->ttm_res, ttm_res_offset,
+ 			 npages << PAGE_SHIFT, &cursor);
+ 	for (i = j = 0; i < npages; i++) {
+-		struct page *spage;
++		struct page *spage = migrate_pfn_to_page(migrate->src[i]);
+ 
+ 		dst[i] = cursor.start + (j << PAGE_SHIFT);
+ 		migrate->dst[i] = svm_migrate_addr_to_pfn(adev, dst[i]);
+-		svm_migrate_get_vram_page(prange, migrate->dst[i]);
+-		migrate->dst[i] = migrate_pfn(migrate->dst[i]);
+-
+-		spage = migrate_pfn_to_page(migrate->src[i]);
++		/*
++		 * A reused svm_bo page may still be held by a CPU fault.
++		 * Reinitializing it would free it under this migration,
++		 * so leave this page in system memory.
++		 */
++		if (page_ref_count(pfn_to_page(migrate->dst[i]))) {
++			dst[i] = 0;
++			migrate->dst[i] = 0;
++			spage = NULL;
++		} else {
++			svm_migrate_get_vram_page(prange, migrate->dst[i]);
++			migrate->dst[i] = migrate_pfn(migrate->dst[i]);
++		}
+ 		if (spage && !is_zone_device_page(spage)) {
+ 			src[i] = dma_map_page(dev, spage, 0, PAGE_SIZE,
+ 					      DMA_BIDIRECTIONAL);
+@@ -360,24 +369,20 @@ svm_migrate_copy_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
+ out_free_vram_pages:
+ 	if (r) {
+ 		pr_debug("failed %d to copy memory to vram\n", r);
+-		while (i--) {
++		for (i = 0; i < npages; i++) {
++			if (!migrate->dst[i])
++				continue;
+ 			svm_migrate_put_vram_page(adev, dst[i]);
+ 			migrate->dst[i] = 0;
+ 		}
  	}
  
--	pm_runtime_get_sync(hba->dev);
-+	ret = pm_runtime_resume_and_get(hba->dev);
-+	if (ret)
-+		goto out;
- 	ufshcd_hold(hba, false);
- 	ahit = ufshcd_readl(hba, REG_AUTO_HIBERNATE_IDLE_TIMER);
- 	ufshcd_release(hba);
-@@ -247,7 +249,9 @@ static ssize_t wb_on_store(struct device *dev, struct device_attribute *attr,
- 		goto out;
+ #ifdef DEBUG_FORCE_MIXED_DOMAINS
+-	for (i = 0, j = 0; i < npages; i += 4, j++) {
+-		if (j & 1)
++	for (i = 0; i < npages; i++) {
++		if (((i / 4) & 1) || !migrate->dst[i])
+ 			continue;
+ 		svm_migrate_put_vram_page(adev, dst[i]);
+ 		migrate->dst[i] = 0;
+-		svm_migrate_put_vram_page(adev, dst[i + 1]);
+-		migrate->dst[i + 1] = 0;
+-		svm_migrate_put_vram_page(adev, dst[i + 2]);
+-		migrate->dst[i + 2] = 0;
+-		svm_migrate_put_vram_page(adev, dst[i + 3]);
+-		migrate->dst[i + 3] = 0;
  	}
+ #endif
  
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle(hba, wb_enable);
- 	ufshcd_rpm_put_sync(hba);
+@@ -395,6 +400,7 @@ svm_migrate_vma_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
+ 	struct dma_fence *mfence = NULL;
+ 	struct migrate_vma migrate = { 0 };
+ 	unsigned long cpages = 0;
++	unsigned long mpages = 0;
+ 	dma_addr_t *scratch;
+ 	void *buf;
+ 	int r = -ENOMEM;
+@@ -443,8 +449,9 @@ svm_migrate_vma_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
+ 	r = svm_migrate_copy_to_vram(adev, prange, &migrate, &mfence, scratch, ttm_res_offset);
+ 	migrate_vma_pages(&migrate);
+ 
++	mpages = svm_migrate_successful_pages(&migrate);
+ 	pr_debug("successful/cpages/npages 0x%lx/0x%lx/0x%lx\n",
+-		svm_migrate_successful_pages(&migrate), cpages, migrate.npages);
++		mpages, cpages, migrate.npages);
+ 
+ 	svm_migrate_copy_done(adev, mfence);
+ 	migrate_vma_finalize(&migrate);
+@@ -459,12 +466,12 @@ svm_migrate_vma_to_vram(struct amdgpu_device *adev, struct svm_range *prange,
+ out_free:
+ 	kvfree(buf);
  out:
-@@ -289,7 +293,9 @@ static ssize_t enable_wb_buf_flush_store(struct device *dev,
- 		goto out;
+-	if (!r && cpages) {
++	if (!r && mpages) {
+ 		pdd = svm_range_get_pdd_by_adev(prange, adev);
+ 		if (pdd)
+-			WRITE_ONCE(pdd->page_in, pdd->page_in + cpages);
++			WRITE_ONCE(pdd->page_in, pdd->page_in + mpages);
+ 
+-		return cpages;
++		return mpages;
  	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	res = ufshcd_rpm_resume_and_get(hba);
-+	if (res)
-+		goto out;
- 	res = ufshcd_wb_toggle_buf_flush(hba, enable_wb_buf_flush);
- 	ufshcd_rpm_put_sync(hba);
- 
-@@ -620,7 +626,9 @@ static ssize_t ufs_sysfs_read_desc_param(struct ufs_hba *hba,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_read_desc_param(hba, desc_id, desc_index,
- 				param_offset, desc_buf, param_size);
- 	ufshcd_rpm_put_sync(hba);
-@@ -1013,7 +1021,12 @@ static ssize_t _name##_show(struct device *dev,				\
- 		up(&hba->host_sem);					\
- 		return -ENOMEM;						\
- 	}								\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret) {							\
-+		kfree(desc_buf);					\
-+		up(&hba->host_sem);					\
-+		return ret;						\
-+	}								\
- 	ret = ufshcd_query_descriptor_retry(hba,			\
- 		UPIU_QUERY_OPCODE_READ_DESC, QUERY_DESC_IDN_DEVICE,	\
- 		0, 0, desc_buf, &desc_len);				\
-@@ -1079,7 +1092,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_flags(QUERY_FLAG_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	ret = ufshcd_query_flag(hba, UPIU_QUERY_OPCODE_READ_FLAG,	\
- 		QUERY_FLAG_IDN##_uname, index, &flag);			\
- 	ufshcd_rpm_put_sync(hba);					\
-@@ -1150,7 +1165,9 @@ static ssize_t _name##_show(struct device *dev,				\
- 	}								\
- 	if (ufshcd_is_wb_attrs(QUERY_ATTR_IDN##_uname))			\
- 		index = ufshcd_wb_get_query_index(hba);			\
--	ufshcd_rpm_get_sync(hba);					\
-+	ret = ufshcd_rpm_resume_and_get(hba);				\
-+	if (ret)							\
-+		goto out;						\
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,	\
- 		QUERY_ATTR_IDN##_uname, index, 0, &value);		\
- 	ufshcd_rpm_put_sync(hba);					\
-@@ -1312,7 +1329,9 @@ static ssize_t dyn_cap_needed_attribute_show(struct device *dev,
- 		goto out;
- 	}
- 
--	ufshcd_rpm_get_sync(hba);
-+	ret = ufshcd_rpm_resume_and_get(hba);
-+	if (ret)
-+		goto out;
- 	ret = ufshcd_query_attr(hba, UPIU_QUERY_OPCODE_READ_ATTR,
- 		QUERY_ATTR_IDN_DYN_CAP_NEEDED, lun, 0, &value);
- 	ufshcd_rpm_put_sync(hba);
+ 	return r;
+ }
 -- 
 2.53.0
 
