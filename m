@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917433;
-	b=Y9DNHtLt79MjFI7RpKYtqKN0v4ZtvhBiaEpSNi9nfQav1RMZbiy38SG+YuUcv3Bu30co
-	 17YJ7VFEcHsjXx56y4DATGr9XnCG4XC9E9hmCIpHBGervZR4yMLZ8gWjCiflyRoA+PltD
-	 BFUxByha+6D8NP+j0aLgGZy2P4R1y2BFWcz3T3zT67Tkzqk8DQppkArx6jrgToHiVbfrw
-	 TLw+pa0ynn2c1fsHlS43aFeyn4McSTrS9QlC8xruwF0Myk+3xefM+CepaFH7iFvRinO7t
-	 iUgivX11TbuIvoSFOUPCiTBBlFWjvjuAEAtWcchjrFOj6lvgB6dFpycPQuMjDDGYw/A==
+	t=1796917436;
+	b=ft1n6xlXH7WEGdVNYJOjzVzFZ0aytFHaG1WCTY2umXcU46nBhq0XP+qg8bOuJQMdRDHT
+	 4yq0ztqmhuXzHO6x+BBMG35rZQraxf0Xu0g3zLovW4O/e4wbt1NHjpPhBJnUjwwVAQ5Z0
+	 PRp1Q68loQLkfXXB3/A6zLVpnGCZaw3IuQDAn8Ox0Fp/60vGIIuG22Tm+/6GQjrEdtDmS
+	 Agb7gX2f0P6LaYWFj83DOx6mt8ivIkXsyOkHvDDC8gq8rSqeikif7cJr0n2y91i783kLT
+	 bq5UtwQrJD7gRVycOzJDE5be/osd8dWVIxasLaSkf/a7iQjinnFswm0Snh4YbGWd9ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GqAa5XMbvWqXaWC2uF1suuI2ioHMrUq8Qw2jAZFVClA=;
-	b=PsYVCDhdHuEuf8MAA/hGodmoI5nDJKONj+fNwjFByQurnd4yuSknvrJJ/7rrytZhRxJI
-	 G9XbZPHXUe8EnbChX2byPdLMKfLm/c/y3Z1OzAedMsYYe9z+Bvug7z8q4M7X4+ddwFS2o
-	 qMvho+jvoeM6P1sxBSqRSEM331KbYSnKFymxZXwlJOw3LPO1LEQpKYjUsnaQey+SzJ3Pl
-	 q6U8Euq/RCNPvvl4wPmedhtXKQscSw2anyl9CkmhUAXFMOhUcGHpD5EF1fErQu07gjM74
-	 HodSWLflHQaikqmHSU7gHJz8ICxt6bbP9DuuT+gpBuv/JDBHAhg1oewA6vwfMxhk1Ew==
+	bh=XqHVEXYJg9cmP/32Hp7yzTamqPrJJQnIG5O1EpW+pTo=;
+	b=SFgVliHIJFd1dYXUjYFHEI62Yxthn3nieH4g2svlN5f6BGEEcU5kM9LLc7dq9wWCf+lG
+	 rKzxap3NeTJ6u7Ng+qpneuU+PAi7MbdU0ekAGLViUrXcbrRU9a0g1gTaqES4bec5VAklO
+	 2uU2WcYHM+4C3bYPTwq15JbAl1ZCXK5u5QZ88ecXeaAW9BbcmjrQ6h5yDVKeamKPp2GgK
+	 Mr+2qpZFg5x+0Fn2t/sUvdLS3HDccBeOajlI/lBup8GUbFr/LsAPBihb1ndxzz0BgxzOK
+	 o20BlJ1JdBVz9TkhSnHiHoMki8Y1RBGtVRJALaHnTfP/Q6WKkexUuJbyUuymVsSwYwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sj7oFQUH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sCB/H4N7";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65583606A32E;
-	Thu, 10 Dec 2026 15:43:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B530606A31A;
+	Thu, 10 Dec 2026 15:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sj7oFQUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7AF91F00936;
-	Thu, 10 Dec 2026 15:43:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sCB/H4N7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5141F0092B;
+	Thu, 10 Dec 2026 15:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917433;
-	bh=GqAa5XMbvWqXaWC2uF1suuI2ioHMrUq8Qw2jAZFVClA=;
+	s=korg; t=1796917436;
+	bh=XqHVEXYJg9cmP/32Hp7yzTamqPrJJQnIG5O1EpW+pTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sj7oFQUHD9JSzv3TIpvgTr1/0cD+Ja2rnr8yJM9UIlvIhe6aYJ7lvXLQJ1/4cIjB2
-	 MC+ThiDPTfLQ6UKW3DPUbiMbMrlTRDqIJ3NVBaJVT+UEENdiLdKRSVMzzswDXJw2fs
-	 JKi734V8aFAEOA+fASWQU1xOIxfUNk+zG9hBQniA=
+	b=sCB/H4N74mO8O+Fo45Q5G45/ra34ipgNEn8pySDq+XdMFtOzNgMAvYq2Z4LIZGCn3
+	 obPwRqQleuoHribh3vSklObvjY1EmYDVy95PEjuVwFJ8PFHNE4vExcPgo7yGoCwms5
+	 umpWNkvOJjqux8+v6znN5MidpQJlIbEXIEpflgTw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianan Huang <jnhuang95@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Jens Axboe <axboe@kernel.dk>,
+	Eric Dumazet <edumazet@google.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 226/443] blk-mq: reset queue state on scheduler teardown
-Date: Thu, 10 Dec 2026 14:37:09 +0100
-Message-ID: <20261210134026.148910673@linuxfoundation.org>
+Subject: [PATCH 6.1 189/443] tcp: set TCP_SYNCNT locklessly
+Date: Thu, 10 Dec 2026 14:36:32 +0100
+Message-ID: <20261210134025.138073579@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,78 +68,92 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianan Huang <jnhuang95@gmail.com>
+From: Eric Dumazet <edumazet@google.com>
 
-[ Upstream commit 3a9892bca4dd0182db61702e131cad569b1d71e6 ]
+[ Upstream commit d44fd4a767b3755899f8ad1df3e8eca3961ba708 ]
 
-We observed I/O timeouts with requests stalled in per-CPU software
-queues.
+icsk->icsk_syn_retries can safely be set without locking the socket.
 
-The affected queue had no elevator, but QUEUE_FLAG_SQ_SCHED remained
-set. A failed elevator switch can leave this state when falling back to
-none without clearing the flag. With empty hctx dispatch lists, a
-queue-wide restart on CPU4 would skip requests pending in ctx5/ctx7:
+We have to add READ_ONCE() annotations in tcp_fastopen_synack_timer()
+and tcp_write_timeout().
 
-CPU4: blk_mq_run_hw_queues(q)
-  sq_hctx = hctx4
-  hctx4: no pending requests   -> selected
-  hctx5: 9 reads in ctx5       -> skipped
-  hctx7: 3 writes in ctx7      -> skipped
-
-The pending requests may remain undispatched until another event runs
-their hardware queues.
-
-Clear the flag and restore nr_requests and async_depth to the driver
-queue depth in the common scheduler teardown path, covering both
-scheduler exit and failed initialization.
-
-Fixes: 4d337cebcb1c ("blk-mq: avoid to touch q->elevator without any protection")
-Assisted-by: LLM
-Signed-off-by: Jianan Huang <jnhuang95@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Link: https://patch.msgid.link/20261023092611.116795-1-jnhuang95@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-[ sashal: Dropped the q->async_depth reset because 6.1 has no such field, and added a reset of nr_requests on the shared-tags allocation failure path in blk_mq_init_sched(), which upstream doesn't have. ]
+Signed-off-by: Eric Dumazet <edumazet@google.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+Stable-dep-of: a4a304f126da ("bpf: Use the checked TCP header length in the syncookie helpers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-mq-sched.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/ipv4/tcp.c       | 15 ++++++---------
+ net/ipv4/tcp_timer.c |  9 ++++++---
+ 2 files changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/block/blk-mq-sched.c b/block/blk-mq-sched.c
-index 91fb5d1465cac..c6a601add0098 100644
---- a/block/blk-mq-sched.c
-+++ b/block/blk-mq-sched.c
-@@ -517,7 +517,7 @@ static void blk_mq_exit_sched_shared_tags(struct request_queue *queue)
- 	queue->sched_shared_tags = NULL;
+diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+index 0a63700e98909..582b861cffe1f 100644
+--- a/net/ipv4/tcp.c
++++ b/net/ipv4/tcp.c
+@@ -3453,9 +3453,7 @@ int tcp_sock_set_syncnt(struct sock *sk, int val)
+ 	if (val < 1 || val > MAX_TCP_SYNCNT)
+ 		return -EINVAL;
+ 
+-	lock_sock(sk);
+ 	WRITE_ONCE(inet_csk(sk)->icsk_syn_retries, val);
+-	release_sock(sk);
+ 	return 0;
  }
+ EXPORT_SYMBOL(tcp_sock_set_syncnt);
+@@ -3640,6 +3638,12 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
+ 	if (copy_from_sockptr(&val, optval, sizeof(val)))
+ 		return -EFAULT;
  
--/* called in queue's release handler, tagset has gone away */
-+/* Clear scheduler tags and reset queue state. */
- static void blk_mq_sched_tags_teardown(struct request_queue *q, unsigned int flags)
- {
- 	struct blk_mq_hw_ctx *hctx;
-@@ -533,6 +533,9 @@ static void blk_mq_sched_tags_teardown(struct request_queue *q, unsigned int fla
- 
- 	if (blk_mq_is_shared_tags(flags))
- 		blk_mq_exit_sched_shared_tags(q);
++	/* Handle options that can be set without locking the socket. */
++	switch (optname) {
++	case TCP_SYNCNT:
++		return tcp_sock_set_syncnt(sk, val);
++	}
 +
-+	blk_queue_flag_clear(QUEUE_FLAG_SQ_SCHED, q);
-+	q->nr_requests = q->tag_set->queue_depth;
- }
+ 	sockopt_lock_sock(sk);
  
- static int blk_mq_init_sched_shared_tags(struct request_queue *queue)
-@@ -579,8 +582,10 @@ int blk_mq_init_sched(struct request_queue *q, struct elevator_type *e)
+ 	switch (optname) {
+@@ -3747,13 +3751,6 @@ int do_tcp_setsockopt(struct sock *sk, int level, int optname,
+ 		else
+ 			WRITE_ONCE(tp->keepalive_probes, val);
+ 		break;
+-	case TCP_SYNCNT:
+-		if (val < 1 || val > MAX_TCP_SYNCNT)
+-			err = -EINVAL;
+-		else
+-			WRITE_ONCE(icsk->icsk_syn_retries, val);
+-		break;
+-
+ 	case TCP_SAVE_SYN:
+ 		/* 0: disable, 1: enable, 2: start from ether_header */
+ 		if (val < 0 || val > 2)
+diff --git a/net/ipv4/tcp_timer.c b/net/ipv4/tcp_timer.c
+index d086026018d62..ea88bf645e38e 100644
+--- a/net/ipv4/tcp_timer.c
++++ b/net/ipv4/tcp_timer.c
+@@ -235,7 +235,8 @@ static int tcp_write_timeout(struct sock *sk)
+ 	if ((1 << sk->sk_state) & (TCPF_SYN_SENT | TCPF_SYN_RECV)) {
+ 		if (icsk->icsk_retransmits)
+ 			__dst_negative_advice(sk);
+-		retry_until = icsk->icsk_syn_retries ? :
++		/* Paired with WRITE_ONCE() in tcp_sock_set_syncnt() */
++		retry_until = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 			READ_ONCE(net->ipv4.sysctl_tcp_syn_retries);
+ 		expired = icsk->icsk_retransmits >= retry_until;
+ 	} else {
+@@ -412,8 +413,10 @@ static void tcp_fastopen_synack_timer(struct sock *sk, struct request_sock *req)
  
- 	if (blk_mq_is_shared_tags(flags)) {
- 		ret = blk_mq_init_sched_shared_tags(q);
--		if (ret)
-+		if (ret) {
-+			q->nr_requests = q->tag_set->queue_depth;
- 			return ret;
-+		}
- 	}
+ 	req->rsk_ops->syn_ack_timeout(req);
  
- 	queue_for_each_hw_ctx(q, hctx, i) {
+-	/* add one more retry for fastopen */
+-	max_retries = icsk->icsk_syn_retries ? :
++	/* Add one more retry for fastopen.
++	 * Paired with WRITE_ONCE() in tcp_sock_set_syncnt()
++	 */
++	max_retries = READ_ONCE(icsk->icsk_syn_retries) ? :
+ 		READ_ONCE(sock_net(sk)->ipv4.sysctl_tcp_synack_retries) + 1;
+ 
+ 	if (req->num_timeout >= max_retries) {
 -- 
 2.53.0
 
