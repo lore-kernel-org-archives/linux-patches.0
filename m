@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918059;
-	b=5B52tSczdR+lw2wEhTrJvgmG/vx1+IVCY5V3QWRMhXS51v0HzfXC3znvmUSLjCHLaB2S
-	 OLmbuY+Xq0WT9qhRd8nAXIC86Eb6D389BK97sdL9aZOsojZ+rwd1EG+KikqH7X8AdzdBO
-	 vLu5S5SWCTAUGwy7y3ZRJCoNM4ZyoaTkM8PNjUXU/fXj1UMoZ3mejxoDh+3iLsKKQMjrp
-	 riOKLHH3ux+iiF5LK6ZpM4MptQ/gEB87g1idrU2BuMJVj9Y1hzBFoygNdYQeYKaxkcNA/
-	 WsGBmnMj/BRyY1pgoGZLzbdbYOuUaDjyOLyCitkwZ2iEOE7HYFXdSVP/kezedad9qxw==
+	t=1796918062;
+	b=2cCMLZIeVzkxe+LDgNAg1g8L+U2+4r8STCfDt9drzwNYFtKbgqiW06+muvIIB17dv0+G
+	 2cWhBiJ6AtgVRKLvQAZ/VfDNm3KyVVyKc0/W0efOFOMhiO9cKEmycvE+vZCvHU1WNIlra
+	 Mg8+HgdfkZVkgr/9Ucw4A4+yk2dchnTaT9ahdWrcU1WHDIuSQxeG2+HOmYdEx9ujHNNxu
+	 8SndPrj0OVbdvCIDeYwJyOyU4MMVZQdJRWTa506mkpGE4UQrzRa/qPZ2H5ijgXRER1EEp
+	 3mJ2P/I2jUyV6oua9HxEU1DsJyZlb5Rmbj3khhajeQAm+u4cj13ZCtRhg5a7Q6WrEVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918062;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=joylGFzkmrSGp9KInKKI9FkTnv+GTb75ylUAxeXJG+M=;
-	b=bc3HSSPJyn59pqVvrOVlpfgVFf9aF9i1C8BphwVuDwKqAr6amGX6NNWPhfts7Nd4BcWr
-	 +lPh+FLjBSAq61DKRH8jMj/E+Hqi55eQgC5y6+Op0uc47nGwD0BMYHVMLaN3oouyWZxC5
-	 D7KZWHEZeFS7njv0pXNbzhF3CCzvSpeJZMqNDsOHuJ3NpsKF5IaBiFAzcs6Wx9JuPHn55
-	 0KYInkctrfun5N5IYRG0TjjAXWZS5r0nYrmFX0w+qDReEbogD7Fz0WcmV/cLR3+7dqoGD
-	 frv0pa3NawlN/Y/jq/HKrwHA8MGU2Xmod7CBMdgjqMd2asz/uPdIF5TEdyiDY/Csx/g==
+	bh=IX59w20FHVuHk4uC8szmv+CI+yo7vFcfNwpc9Rbq3oI=;
+	b=RqmVmiGPcPK0UoQyKjhwe6ediPxP/Xv8dwPTPqnLF0eodujqP42jF9zMk3xgVRecbpr9
+	 836g0n2PL3oTrnk7heyKzdHMmlfgInuuMrIr8gX0225RQvFQFBLAS/bIDgxRZgg+I6zmI
+	 bI1vvm8a4V4J4CHqm/jgRvazz3IFWWBJNOy+uixXVnG/ppSn6gwVt+yXzmaWd8MvXqaYT
+	 j1SGnlUXbj70waf/rT9KFQQtbyz7nrE85Abxp955mAHFceQtz+D/tbU6FfYGjHmkl6bDO
+	 jXno3ezrYp7eDscZfPvgCC6szBfgw4gzinSPA7CKisHqPpidKdUy+I80ByHwdkkzL8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="A8pj4M/H";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zjX+PHCw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E02C606A325;
-	Thu, 10 Dec 2026 15:54:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B9DA606A31A;
+	Thu, 10 Dec 2026 15:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8pj4M/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95C2D1F0092B;
-	Thu, 10 Dec 2026 15:54:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zjX+PHCw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BA1D1F0092B;
+	Thu, 10 Dec 2026 15:54:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918059;
-	bh=joylGFzkmrSGp9KInKKI9FkTnv+GTb75ylUAxeXJG+M=;
+	s=korg; t=1796918062;
+	bh=IX59w20FHVuHk4uC8szmv+CI+yo7vFcfNwpc9Rbq3oI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8pj4M/HdKipVyz9/iwjvGsKm3WgTG3vQH/jbPuUhI+5EcS6rCzTh0hzHIquq5bl3
-	 SKxomBDwLzJb4ZVHztFppRAy4DbchR21J1rSrx7LRtcVBUQsPH6ir/kPOiwdZwcOW6
-	 uPhvOMsUx2pkgRnImzJprR3QHUrkO8837/Vf9nFk=
+	b=zjX+PHCw5NxZ4JDGXqybUvpZyLQKowJoJpCjlD052hcI6Qe68irHyL9OY+CGTf/5x
+	 KsjVmrctzo6SMVD0A2GvftVrgEv4By8H6tpJCesRu8ePAuvqw+j80gAzZyrCAruR8H
+	 S5nB6ozWRRb1vAjv2j1phjQ62NlNrVSinKakk0tM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Douglas Anderson <dianders@chromium.org>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Subject: [PATCH 6.1 443/443] drm/mediatek: dp: drm_err => dev_err in HPD path to avoid NULL ptr
-Date: Thu, 10 Dec 2026 14:40:46 +0100
-Message-ID: <20261210134031.845674208@linuxfoundation.org>
+	stable@kernel.org,
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Subject: [PATCH 6.1 436/443] usb: dwc3-am62: shut down refclk on remove
+Date: Thu, 10 Dec 2026 14:40:39 +0100
+Message-ID: <20261210134031.665306616@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,64 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Douglas Anderson <dianders@chromium.org>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-commit 106a6de46cf4887d535018185ec528ce822d6d84 upstream.
+commit 9fb790aeb56b91c7c8a62dcc4bb64497b52f164c upstream.
 
-The function mtk_dp_wait_hpd_asserted() may be called before the
-`mtk_dp->drm_dev` pointer is assigned in mtk_dp_bridge_attach().
-Specifically it can be called via this callpath:
- - mtk_edp_wait_hpd_asserted
- - [panel probe]
- - dp_aux_ep_probe
+dwc3_ti_remove() relies on pm_runtime_put_sync() to invoke the
+runtime-suspend callback and disable the USB2 reference clock.  The
+callback is not guaranteed to run: autosuspend may defer it, and a
+reference held by pm_runtime_forbid() keeps the usage count above zero.
+The following pm_runtime_disable() then cancels pending work while the
+clock remains enabled.
 
-Using "drm" level prints anywhere in this callpath causes a NULL
-pointer dereference. Change the error message directly in
-mtk_dp_wait_hpd_asserted() to dev_err() to avoid this. Also change the
-error messages in mtk_dp_parse_capabilities(), which is called by
-mtk_dp_wait_hpd_asserted().
+Balance only the reference acquired by remove without requesting a suspend,
+then disable runtime PM to drain any operation in progress.  Disable the
+clock explicitly when the stable runtime status shows that the device was
+not already suspended.  This also handles CONFIG_PM=n, where the runtime-PM
+calls are stubs, without double-disabling the clock after a failed resume.
 
-While touching these prints, also add the error code to them to make
-future debugging easier.
+This issue was identified during our ongoing static-analysis research while
+reviewing kernel code.
 
-Fixes: 7eacba9a083b ("drm/mediatek: dp: Add .wait_hpd_asserted() for AUX bus")
-Signed-off-by: Douglas Anderson <dianders@chromium.org>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/dri-devel/patch/20250116094249.1.I29b0b621abb613ddc70ab4996426a3909e1aa75f@changeid/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Fixes: 6661befe4100 ("usb: dwc3-am62: fix module unload/reload behavior")
+Cc: stable@kernel.org
+Assisted-by: OpenAI:GPT-5.6
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/CAGEsz8EXYLRxnOFOD=FxKn6QFFFTGhqDpsvs3q_dZw5dna8fTg@mail.gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dp.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/usb/dwc3/dwc3-am62.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/mediatek/mtk_dp.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dp.c
-@@ -1619,7 +1619,7 @@ static int mtk_dp_parse_capabilities(str
+--- a/drivers/usb/dwc3/dwc3-am62.c
++++ b/drivers/usb/dwc3/dwc3-am62.c
+@@ -263,9 +263,11 @@ static int dwc3_ti_remove(struct platfor
+ 	reg &= ~USBSS_MODE_VALID;
+ 	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
  
- 	ret = drm_dp_dpcd_readb(&mtk_dp->aux, DP_MSTM_CAP, &val);
- 	if (ret < 1) {
--		drm_err(mtk_dp->drm_dev, "Read mstm cap failed\n");
-+		dev_err(mtk_dp->dev, "Read mstm cap failed: %zd\n", ret);
- 		return ret == 0 ? -EIO : ret;
- 	}
+-	pm_runtime_put_sync(dev);
++	pm_runtime_put_noidle(dev);
+ 	pm_runtime_disable(dev);
+ 	pm_runtime_dont_use_autosuspend(dev);
++	if (!pm_runtime_status_suspended(dev))
++		clk_disable_unprepare(am62->usb2_refclk);
+ 	pm_runtime_set_suspended(dev);
  
-@@ -1629,7 +1629,7 @@ static int mtk_dp_parse_capabilities(str
- 					DP_DEVICE_SERVICE_IRQ_VECTOR_ESI0,
- 					&val);
- 		if (ret < 1) {
--			drm_err(mtk_dp->drm_dev, "Read irq vector failed\n");
-+			dev_err(mtk_dp->dev, "Read irq vector failed: %zd\n", ret);
- 			return ret == 0 ? -EIO : ret;
- 		}
- 
-@@ -1916,7 +1916,7 @@ static int mtk_dp_wait_hpd_asserted(stru
- 
- 	ret = mtk_dp_parse_capabilities(mtk_dp);
- 	if (ret) {
--		drm_err(mtk_dp->drm_dev, "Can't parse capabilities\n");
-+		dev_err(mtk_dp->dev, "Can't parse capabilities: %d\n", ret);
- 		return ret;
- 	}
- 
+ 	platform_set_drvdata(pdev, NULL);
 
 
