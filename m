@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912581;
-	b=5IuVzvS8A2VGNGQJtNLvtCfThHjWQku/gMCMHzE+yEUdSowdDvN5MTqgtzFWnqQLdmnM
-	 /YPtYyQcCdBpL70BsmTkID56yl3rwqi/i9PWNbY9tO13aHSk7caWBrz8qoNeq4B0kgdt8
-	 MY95iFczLct3JUgGDz4dvEPVREyWM/Wn+xSUJ4BSbXWKxaE1sLO4zf9UCu2Skt5AtDr67
-	 62R8tqDMvWt6ghNC6MH6dMmynP6ak5tMO449WoFj1Qk9viLJTUrU4/tYb1CWt5cvajZH8
-	 tJzr4hhuuw7LHpswDAMlaJJVS/QMklmgI+9lyb1BUQbTcVSne2jmtbYx1FWCp0FATug==
+	t=1796912583;
+	b=zcoM8iGrF4LyRbvuWSaSF7i7iQjjR0kmumMIm5D3N0MicnXY5rwZWzH/jVD3aYTVkfwz
+	 leKGkpr7ATFtYtaDP8y5hTOU7gVOyEO3qYtds7yyRQ1Yvja8l7xJlrRmd7PAfCX4fJxqc
+	 CDOpcFrQIxr87TgUJ0sB+NCASW/gO/ELsBmoP/fk6rZBkytGlxAW295cKRZwTIM1Bfhdt
+	 gE4mNiR53+t5ZlFAGE7Kg4+BnpQ0Mp5DuHW/iq0jqCmxQdXnc8uTHytTNgKzioyojZ7am
+	 NDXf3eYPUw3UWih3KH8BClDkz/v4czxigXLC/q14qJhSs43wYyT4tafDdHkgANd904g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=m6tLNqb5r4FbVNSN4+wgA9HI0p8l3ED385OSuSLs65Q=;
-	b=yAH1U0MhswhuZryA9jfuhRRDh+RVyZyaNWwX9ssdVrvh2UuGuFUFJcESW+lsbNdpN5DX
-	 2K+vm+2FoHo9NqW90QOeQZY+3LqqLFpvxuoT8MMYIzRCRTfIYHQWbu02aN5vuq6tEWQ5j
-	 3yzOn5bM5v0l74wHR1F829FhFEgwQAfNOvLG/Y7kZ4TLpPVwXDttONsH2ft4UNSQyhf2Y
-	 dLTOYoY2+h5Y8UERf3pfqyNfceNHYYuVyjhLukrnHq6ypEfXKZV812SME0j56BJ9FdRRG
-	 qPSdSmONSsx/R9XQqydch3iN/1KQV/Di9BQ0JQTnEOoekXD/i4H5bh7+lCM8Qu4dfaQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ThknMDphQYaIAA/hpZ2CtHWC+pcQsz9oKnJvxE9cPvU=;
+	b=u/C9gSPDBZBSJq8ET9TCkXSKvMh+izvTZ7palBsajn9OLRn03oWuR+UPXmAeQ37IebXC
+	 0eKBLCMoPTRJQO6GVtouTPmL8M0cPSz5yIanx4TQbvxZ2rwtP7/9+cLA2OBnlJo0Qo8NU
+	 pULExESegIEunG7SH2hSjNcQ573EztwlYC9BTzGZx6t4FDtg0ncCkLwb+kFM++GGUa93J
+	 IOAlQJbVvZoeYhVblHAYSJg/StTedtJQYcN7Kef2u5l5lEjFTsmL7fyCAY0GAjEytT/B4
+	 MsuU6PO54SYdEKI4lDeF50OO7vhmZtXkM7HGo/jV8TSaqaVr2aKsf9nhpFvFzp7ia9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXCJSVfE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AcVxIRz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30DDC606A32D;
-	Thu, 10 Dec 2026 14:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42FB606A336;
+	Thu, 10 Dec 2026 14:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pXCJSVfE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44D2B1F0092B;
-	Thu, 10 Dec 2026 14:23:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2AcVxIRz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076FE1F00A04;
+	Thu, 10 Dec 2026 14:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912580;
-	bh=m6tLNqb5r4FbVNSN4+wgA9HI0p8l3ED385OSuSLs65Q=;
+	s=korg; t=1796912583;
+	bh=ThknMDphQYaIAA/hpZ2CtHWC+pcQsz9oKnJvxE9cPvU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pXCJSVfEOYdnvK5uxn/NGsIq21Zq71PjpEbvORHHU1vRxKqYsWOeEGvh9XpIBa6bF
-	 AfJlcRwdbUPhd7ZDXjZSPvWoMNLeaHbWPMrjfHNIhT112IAFwlBVGXvYfuKT4iMjs6
-	 6S1b/szkHSK864SPmg2fo980ZCkEKMRV6kaIYRAk=
+	b=2AcVxIRz9BzNTm5xBURiie6FNVqPTwtyx2xU4cpi1FHbl4foTrf23iYgNEfPxdAJp
+	 DLKDxQUH8QJcnV2f7bhmvh4s2hkFT8hQmgdfkMk9f3OjjwstbaMUCgOq5mnlBK0VFJ
+	 9Tt+FHC3y/OyOXHuon7Avxj0ED354H03m2YBYRWI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Satyanarayana K V P <satyanarayana.k.v.p@intel.com>,
-	=?UTF-8?q?Piotr=20Pi=C3=B3rkowski?= <piotr.piorkowski@intel.com>,
-	=?UTF-8?q?Micha=C5=82=20Winiarski?= <michal.winiarski@intel.com>,
-	Stuart Summers <stuart.summers@intel.com>,
-	Matt Roper <matthew.d.roper@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Tao Cui <cuitao@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 366/588] drm/xe/pf: Program LMTT directory pointer from each GTs init path
-Date: Thu, 10 Dec 2026 14:37:18 +0100
-Message-ID: <20261210134041.348795693@linuxfoundation.org>
+Subject: [PATCH 6.18 367/588] sched_ext: Reject DSQ iterator kfuncs in tracing programs
+Date: Thu, 10 Dec 2026 14:37:19 +0100
+Message-ID: <20261210134041.373156822@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -66,223 +62,100 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
+From: Tao Cui <cuitao@kylinos.cn>
 
-[ Upstream commit 3654a4d734df960d303d2494037606c72525c0a3 ]
+[ Upstream commit 700a332c3fe33014bbd5ae852d71ba679fc29e0a ]
 
-The LMTT directory pointer is configured on every GT of the tile only
-from the primary GT's init/reset flow. On new platforms, both primary and
-media GTs have their own forcewake. Primary GT's init holds only its own
-forcewake, so the media GT write can be lost.
+bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy() take the target
+user DSQ's raw spinlock, but they are in scx_kfunc_ids_any, which is
+also registered for BPF_PROG_TYPE_TRACING.
 
-Program the LMTT directory pointer from each GT's own init and restart
-path, while that GT's forcewake is held.
+For an active root scheduler without ops.sub_attach, the compatibility
+path in scx_prog_sched() lets an unassociated tracing program resolve to
+that scheduler. The tracing program can then call the iterator kfuncs
+while the target DSQ lock is already held.
 
-Also use MCR registers for primary GT and unicast registers for media GT.
+For example, a scheduler which mixes FIFO and priority-queue insertions
+into a user DSQ triggers scx_error() from scx_dispatch_enqueue() while
+holding that DSQ's lock. scx_claim_exit() emits sched_ext_exit before
+the lock is released:
 
-Fixes: ad69d62588cd ("drm/xe/pf: Program LMTT directory pointer on all GTs within a tile")
-Signed-off-by: Satyanarayana K V P <satyanarayana.k.v.p@intel.com>
-Cc: Piotr Piórkowski <piotr.piorkowski@intel.com>
-Cc: Michał Winiarski <michal.winiarski@intel.com>
-Cc: Stuart Summers <stuart.summers@intel.com>
-Cc: Matt Roper <matthew.d.roper@intel.com>
-Reviewed-by: Matt Roper <matthew.d.roper@intel.com>
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-Link: https://patch.msgid.link/20261105114923.880265-4-satyanarayana.k.v.p@intel.com
-(cherry picked from commit a8653bee6a0404e9962e80894eae0afab355cbd3)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Adapted to a tree without MERT support: dropped the MERT_LMEM_CFG write and unused locals, adjusted includes and register-header context, and kept the existing xe_gt_sriov_pf_init() call in the PF init block. ]
+  scx_dispatch_enqueue()
+    raw_spin_lock(&dsq->lock)
+    scx_error()
+      scx_claim_exit()
+        trace_sched_ext_exit()
+          tracing BPF program
+            bpf_iter_scx_dsq_new(dsq_id)
+            bpf_for_each(scx_dsq, p, dsq_id, 0)
+              bpf_iter_scx_dsq_next(it)
+                raw_spin_lock_irqsave(&dsq->lock)
+
+The tracing program recursively acquires the same raw spinlock and locks
+up the CPU. Because the tracepoint runs before scx_finish_exit(),
+disable_irq_work is not queued and the scheduler cannot enter its normal
+disable path.
+
+Reject the two iterator kfuncs from tracing programs at verification
+time. The kfuncs remain available to SCX struct_ops and syscall
+programs. bpf_iter_scx_dsq_destroy() has no independent live
+reproduction: its cursor only links into the DSQ after at least one
+successful next(), which deadlocks in the same window first. It is
+included for symmetry.
+
+This extends the coverage of commit b07a7450f6ef ("sched_ext: Reject
+rq-lock-taking kfuncs in tracing programs") and commit 4c2e0751d5e6
+("sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs").
+
+Fixes: 650ba21b131e ("sched_ext: Implement DSQ iterator")
+Signed-off-by: Tao Cui <cuitao@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+
+[ sashal: Moved bpf_iter_scx_dsq_next and bpf_iter_scx_dsq_destroy from the any set to the no_tracing set, and dropped the sub-scheduler comment text since those kfuncs don't exist here. ]
+
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/regs/xe_gt_regs.h |  1 +
- drivers/gpu/drm/xe/xe_gt.c           | 11 ++---
- drivers/gpu/drm/xe/xe_lmtt.c         | 60 +++++++++++++++++++++-------
- drivers/gpu/drm/xe/xe_lmtt.h         |  5 ++-
- 4 files changed, 54 insertions(+), 23 deletions(-)
+ kernel/sched/ext.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/regs/xe_gt_regs.h b/drivers/gpu/drm/xe/regs/xe_gt_regs.h
-index 7d90e4dd86d0e..be90843b81d20 100644
---- a/drivers/gpu/drm/xe/regs/xe_gt_regs.h
-+++ b/drivers/gpu/drm/xe/regs/xe_gt_regs.h
-@@ -93,6 +93,7 @@
- #define VE1_AUX_INV				XE_REG(0x42b8)
- #define   AUX_INV				REG_BIT(0)
- 
-+#define XE2_LMEM_CFG_MCR			XE_REG_MCR(0x48b0)
- #define XE2_LMEM_CFG				XE_REG(0x48b0)
- 
- #define XEHP_TILE_ADDR_RANGE(_idx)		XE_REG_MCR(0x4900 + (_idx) * 4)
-diff --git a/drivers/gpu/drm/xe/xe_gt.c b/drivers/gpu/drm/xe/xe_gt.c
-index f0fba8ff28fc5..ed42ba5f6bf0a 100644
---- a/drivers/gpu/drm/xe/xe_gt.c
-+++ b/drivers/gpu/drm/xe/xe_gt.c
-@@ -626,10 +626,8 @@ static int gt_init_with_all_forcewake(struct xe_gt *gt)
- 		xe_gt_apply_ccs_mode(gt);
- 	}
- 
--	if (IS_SRIOV_PF(gt_to_xe(gt)) && xe_gt_is_main_type(gt))
--		xe_lmtt_init_hw(&gt_to_tile(gt)->sriov.pf.lmtt);
--
- 	if (IS_SRIOV_PF(gt_to_xe(gt))) {
-+		xe_lmtt_init_hw(gt);
- 		xe_gt_sriov_pf_init(gt);
- 		xe_gt_sriov_pf_init_hw(gt);
- 	}
-@@ -828,11 +826,10 @@ static int do_gt_restart(struct xe_gt *gt)
- 	if (err)
- 		return err;
- 
--	if (IS_SRIOV_PF(gt_to_xe(gt)) && xe_gt_is_main_type(gt))
--		xe_lmtt_init_hw(&gt_to_tile(gt)->sriov.pf.lmtt);
--
--	if (IS_SRIOV_PF(gt_to_xe(gt)))
-+	if (IS_SRIOV_PF(gt_to_xe(gt))) {
-+		xe_lmtt_init_hw(gt);
- 		xe_gt_sriov_pf_init_hw(gt);
-+	}
- 
- 	xe_mocs_init(gt);
- 
-diff --git a/drivers/gpu/drm/xe/xe_lmtt.c b/drivers/gpu/drm/xe/xe_lmtt.c
-index 62fc5a1a332d7..6a6eb608cca24 100644
---- a/drivers/gpu/drm/xe/xe_lmtt.c
-+++ b/drivers/gpu/drm/xe/xe_lmtt.c
-@@ -11,13 +11,15 @@
- 
- #include "xe_assert.h"
- #include "xe_bo.h"
--#include "xe_tlb_inval.h"
-+#include "xe_gt.h"
-+#include "xe_gt_mcr.h"
- #include "xe_lmtt.h"
- #include "xe_map.h"
- #include "xe_mmio.h"
- #include "xe_res_cursor.h"
- #include "xe_sriov.h"
- #include "xe_sriov_printk.h"
-+#include "xe_tlb_inval.h"
- 
- /**
-  * DOC: Local Memory Translation Table
-@@ -190,40 +192,70 @@ int xe_lmtt_init(struct xe_lmtt *lmtt)
- 	return err;
- }
- 
--static void lmtt_setup_dir_ptr(struct xe_lmtt *lmtt)
-+static void lmtt_setup_dir_ptr_gt(struct xe_gt *gt, u32 config)
-+{
-+	struct xe_device *xe = gt_to_xe(gt);
-+	struct xe_reg_mcr reg_mcr;
-+	struct xe_reg reg;
-+	u32 val_read;
-+
-+	if (GRAPHICS_VER(xe) < 20) {
-+		reg = LMEM_CFG;
-+		xe_mmio_write32(&gt->mmio, reg, config);
-+		return;
-+	}
-+
-+	if (xe_gt_is_main_type(gt)) {
-+		reg_mcr = XE2_LMEM_CFG_MCR;
-+		xe_gt_mcr_multicast_write(gt, reg_mcr, config);
-+		val_read = xe_gt_mcr_unicast_read_any(gt, reg_mcr);
-+		xe_gt_assert_msg(gt, val_read == config, "LMEM_CFG_MCR: %#x != %#x\n",
-+				 config, val_read);
-+	} else {
-+		reg = XE2_LMEM_CFG;
-+		xe_mmio_write32(&gt->mmio, reg, config);
-+
-+		if (MEDIA_VER(xe) >= 35) {
-+			val_read = xe_mmio_read32(&gt->mmio, reg);
-+			xe_gt_assert_msg(gt, val_read == config, "LMEM_CFG: %#x != %#x\n",
-+					 config, val_read);
-+		}
-+	}
-+}
-+
-+static void lmtt_setup_dir_ptr(struct xe_lmtt *lmtt, struct xe_gt *gt)
- {
--	struct xe_tile *tile = lmtt_to_tile(lmtt);
--	struct xe_device *xe = tile_to_xe(tile);
- 	dma_addr_t offset = xe_bo_main_addr(lmtt->pd->bo, XE_PAGE_SIZE);
--	struct xe_gt *gt;
--	u8 id;
-+	u32 config;
- 
- 	lmtt_debug(lmtt, "DIR offset %pad\n", &offset);
- 	lmtt_assert(lmtt, xe_bo_is_vram(lmtt->pd->bo));
- 	lmtt_assert(lmtt, IS_ALIGNED(offset, SZ_64K));
- 
--	for_each_gt_on_tile(gt, tile, id)
--		xe_mmio_write32(&gt->mmio,
--				GRAPHICS_VER(xe) >= 20 ? XE2_LMEM_CFG : LMEM_CFG,
--				LMEM_EN | REG_FIELD_PREP(LMTT_DIR_PTR, offset / SZ_64K));
-+	config = LMEM_EN | REG_FIELD_PREP(LMTT_DIR_PTR, offset / SZ_64K);
-+
-+	lmtt_setup_dir_ptr_gt(gt, config);
- }
- 
- /**
-  * xe_lmtt_init_hw - Perform LMTT hardware initialization.
-- * @lmtt: the &xe_lmtt to initialize
-+ * @gt: the &xe_gt for which lmtt is initialized
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index a5785898151c5..bfeced00518fc 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -7041,8 +7041,6 @@ BTF_KFUNCS_START(scx_kfunc_ids_any)
+ BTF_ID_FLAGS(func, scx_bpf_kick_cpu)
+ BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued)
+ BTF_ID_FLAGS(func, bpf_iter_scx_dsq_new, KF_ITER_NEW | KF_RCU_PROTECTED)
+-BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
+-BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, scx_bpf_exit_bstr, KF_TRUSTED_ARGS)
+ BTF_ID_FLAGS(func, scx_bpf_error_bstr, KF_TRUSTED_ARGS)
+ BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_TRUSTED_ARGS)
+@@ -7080,12 +7078,16 @@ static const struct btf_kfunc_id_set scx_kfunc_set_any = {
+  * the CPU. They cannot be made safe for tracing programs, so keep them off
+  * the tracing hook.
   *
-  * This function is a second step of the LMTT initialization.
-- * This function registers LMTT Root Directory prepared in xe_lmtt_init().
-+ * This function registers LMTT Root Directory prepared in xe_lmtt_init()
-+ * on the given GT.
-  *
-  * This function shall be called after every hardware reset.
-  * This function shall be called only when running as a PF driver.
+- * scx_bpf_destroy_dsq() takes a user DSQ lock. A tracing program can run while
+- * that lock is already held and recursively acquire it.
++ * scx_bpf_destroy_dsq() takes a user DSQ lock. So do
++ * bpf_iter_scx_dsq_next() and bpf_iter_scx_dsq_destroy(), the latter only
++ * after a successful next() has linked the cursor. A tracing program can
++ * run while that lock is already held and recursively acquire it.
   */
--void xe_lmtt_init_hw(struct xe_lmtt *lmtt)
-+void xe_lmtt_init_hw(struct xe_gt *gt)
- {
-+	struct xe_lmtt *lmtt = &gt_to_tile(gt)->sriov.pf.lmtt;
-+
- 	if (!lmtt->pd)
- 		return;
+ BTF_KFUNCS_START(scx_kfunc_ids_no_tracing)
+ BTF_ID_FLAGS(func, scx_bpf_cpuperf_set)
+ BTF_ID_FLAGS(func, scx_bpf_destroy_dsq)
++BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
++BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
+ BTF_KFUNCS_END(scx_kfunc_ids_no_tracing)
  
--	lmtt_setup_dir_ptr(lmtt);
-+	lmtt_setup_dir_ptr(lmtt, gt);
- }
- 
- static int lmtt_invalidate_hw(struct xe_lmtt *lmtt)
-diff --git a/drivers/gpu/drm/xe/xe_lmtt.h b/drivers/gpu/drm/xe/xe_lmtt.h
-index 75a234fbf3670..3a429ddb467a7 100644
---- a/drivers/gpu/drm/xe/xe_lmtt.h
-+++ b/drivers/gpu/drm/xe/xe_lmtt.h
-@@ -9,12 +9,13 @@
- #include <linux/types.h>
- 
- struct xe_bo;
-+struct xe_gt;
- struct xe_lmtt;
- struct xe_lmtt_ops;
- 
- #ifdef CONFIG_PCI_IOV
- int xe_lmtt_init(struct xe_lmtt *lmtt);
--void xe_lmtt_init_hw(struct xe_lmtt *lmtt);
-+void xe_lmtt_init_hw(struct xe_gt *gt);
- void xe_lmtt_invalidate_hw(struct xe_lmtt *lmtt);
- int xe_lmtt_prepare_pages(struct xe_lmtt *lmtt, unsigned int vfid, u64 range);
- int xe_lmtt_populate_pages(struct xe_lmtt *lmtt, unsigned int vfid, struct xe_bo *bo, u64 offset);
-@@ -22,7 +23,7 @@ void xe_lmtt_drop_pages(struct xe_lmtt *lmtt, unsigned int vfid);
- u64 xe_lmtt_estimate_pt_size(struct xe_lmtt *lmtt, u64 size);
- #else
- static inline int xe_lmtt_init(struct xe_lmtt *lmtt) { return 0; }
--static inline void xe_lmtt_init_hw(struct xe_lmtt *lmtt) { }
-+static inline void xe_lmtt_init_hw(struct xe_gt *gt) { }
- #endif
- 
- #endif
+ static const struct btf_kfunc_id_set scx_kfunc_set_no_tracing = {
 -- 
 2.53.0
 
