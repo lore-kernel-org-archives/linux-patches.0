@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911185;
-	b=Bs0nM8rP2wDbPOa3UDdLFqYfMs826hOvL/cWSoByLA5SKGFKiKhE2VA+WKH4pZ1bmWfm
-	 Bf7ecIhG6Fawiz53YjnsCaJ+sk099Oa/MhjhAkXEl2cZer2i8WauWIuDv+wNga8FHujZx
-	 1/5DJBCJkFxonYz3S/dG3Wg/HXHEFQon/zkb+b3Wh2YWB+YANmV/T5ZaJLPyARBSZtvG8
-	 YDFhZHFf5wwseFU88Ed8e4CVyE3CWE8uRPDA6mJSdhFk24dR6GVSYye4Ahmq0QD2nWUdv
-	 fZ0H20rbreGMzVEjdIEPH1azircZy2n1NXG/jwRRyoTxJb9AOYL+FbFqElJKXy8djAw==
+	t=1796911188;
+	b=B/5Rwv9C2ZHnaTJtZdkc+qBvuwaobxmcZALUyMrZ5yxfWyveowuw2ttkZyNglTZPYFzd
+	 3QCvVUZM2s3vn5ctyjE+qs+q+f+55cdPaI+nQBvwnxaFzfE1AZMyy5J5vgJRMxPj/DYRa
+	 M+nx8Av48O/hjFCBKTgx07jHmTyfXmQ3iHQXlegrfUXWKTs+i+4NrwGgUHAgQ+KnYE2UJ
+	 TUfJiorBgDiUmMQgfz4j3HZiySUZ4cListW3QhNL+v8Q7a27MQTMj1K5THOwwZ/7XbHH1
+	 yXFL7k2VboGahMptEZ3s7PFX+j4azhtfbMNM1qJBNJyFQAsmrZYVPJmhtGNIwHnFhiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911188;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jwm9mDJvhC4kJc+UvHKaIzvp5I3UIkuh+KlN/f/m8og=;
-	b=vqVg5B4AH9Q3MLVzN3UZ8gfFeJNfDn+5shGS+lLXjQVyeGWPInlj/IR9dxbafTalMk6f
-	 ltqCHyarO34hqM/s0RqIhXdwT1no6yAUcQCiuE1EHU/JhMGzuiXYdA3j5+PO3awJvDlRp
-	 NO3V7PJisVOJhI7OFRsM97wgxpWoz0qGxeDpKcHcTEh8qi+v/BzRwNPCg1R/g5Wt5Kabd
-	 GKPrzGpn3kN2I75LjR/1j2/jV8J0vtIAN3KwngWOTKbVkj2UTC4nwse2s6MLGYAD+P0Rj
-	 vdJ4CkHzybca77PZG30dJNHasJZR8Zxpcc6xUpDDoxLZguSb/dkODzcCTmwE+QqECQw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=XBxjo0AE5MoD613lf2dXV2w5QZvPQ+X5/N2wyzP0FvE=;
+	b=ff15pNB8zd/X0kMNGs0MlXB76d084Riry+FFqnMLT3p27NtFJSuIlbF8pM4y7i00aI+M
+	 FnyS4tdVGLs2rOQYOOCb+CNr05RaFSUdT7oL8EOq0+wQVDIeri+wDmqTvz8n7KiQ/o1e3
+	 TrDpOb40+oAiydKZq5Skm2qaRTOHfWNgp0FpVKKdjuJMa2/g3MfDmQ8aq23X6VVoHRuEX
+	 ca96e/tMh9cTOLU20tSz1QTiHbDxFgxcjdy5sRwWzpW07UX2eT2kT5OZ6l9jeYC91eWAG
+	 ijtMpYvtREi0/RMFozpgRAyNuAvIPmvATK4TRJTQTVLAgXGeg3UD11vO3L5/LJi//Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yT7UFCnD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GzluLS+D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE2F0606A31A;
-	Thu, 10 Dec 2026 13:59:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FC8606A31D;
+	Thu, 10 Dec 2026 13:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yT7UFCnD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 076491F00936;
-	Thu, 10 Dec 2026 13:59:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GzluLS+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0031F0092B;
+	Thu, 10 Dec 2026 13:59:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911185;
-	bh=Jwm9mDJvhC4kJc+UvHKaIzvp5I3UIkuh+KlN/f/m8og=;
+	s=korg; t=1796911188;
+	bh=XBxjo0AE5MoD613lf2dXV2w5QZvPQ+X5/N2wyzP0FvE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yT7UFCnDwBXU0foLmSmb8yNSJkarcsiIV2WBVSDnWBcMLQpBf5bBBiNfa8Rp1BR0c
-	 1ySS+aKXeyoE0VloQ/Ti3JDIe1ma4onlYdCbkFiiesnD6kLqt4tI2pmeS13cwxIsOS
-	 aNeU8GClo5jQh84h9ZRYsyiWxLE7fLxPDwz3hoY4=
+	b=GzluLS+Dw8iglAJS4GuEPcdASvDTi3unABLklbNBrfs7+G3wrVakUwCJYjVdkQ8CG
+	 9f4xN1yZKNDbkLUuJlbPVdYH6tLw/ZJzMbTajAPe+BS35y58EPNhq7mQ4opAkkBvff
+	 JhzoFXR7ek9JYeBO3aVfbqQcrVHbWX0zsx9KdO2M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Juergen Gross <jgross@suse.com>,
-	Andrew Cooper <andrew.cooper3@citrix.com>
-Subject: [PATCH 7.3 378/509] xen/events: take xenbus device reference for events
-Date: Thu, 10 Dec 2026 14:38:45 +0100
-Message-ID: <20261210134033.378808261@linuxfoundation.org>
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>
+Subject: [PATCH 7.3 379/509] xen/blkback: avoid freeing xenbus-device before end of use
+Date: Thu, 10 Dec 2026 14:38:46 +0100
+Message-ID: <20261210134033.406049544@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -61,6 +61,7 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
@@ -69,52 +70,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Juergen Gross <jgross@suse.com>
 
-commit d03e35d8317a1bf2d8c0878472c37fb0aa181307 upstream.
+commit 9a4a429a9682a019397fe138615ea4aa99c6203b upstream.
 
-A concurrent spurious event for a device which is just being torn down
-might access the already freed per-device data when incrementing the
-spurious event counter.
+The struct xen_blkif memory is freed by xen_blkif_free() via a worker
+thread. xen_blkif_free() calls xen_blkif_disconnect(), which might
+use the xenbus-device.
 
-In order to avoid UAF, take a device reference when allocating a xenbus
-event and put the reference only when freeing the event.
+Avoid to free the xenbus-device before xen_blkif_free() is being
+called by letting connect_ring() take a reference to the device and
+drop that reference in xen_blkif_disconnect().
 
 This is part of XSA-544.
 
-Fixes: 06f45fe96fcd ("xen/events: add per-xenbus device event statistics and settings")
+Fixes: 814d04e7dfc4 ("xen-blkback: defer freeing blkif to avoid blocking xenwatch")
 Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Andrew Cooper <andrew.cooper3@citrix.com>
+Acked-by: Roger Pau Monné <roger@xenproject.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/xen/events/events_base.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/block/xen-blkback/xenbus.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/drivers/xen/events/events_base.c
-+++ b/drivers/xen/events/events_base.c
-@@ -320,6 +320,13 @@ static void delayed_free_irq(struct work
- 	/* Remove the info pointer only now, with no potential users left. */
- 	set_info_for_irq(irq, NULL);
+--- a/drivers/block/xen-blkback/xenbus.c
++++ b/drivers/block/xen-blkback/xenbus.c
+@@ -25,6 +25,7 @@ struct backend_info {
+ 	unsigned		major;
+ 	unsigned		minor;
+ 	char			*mode;
++	bool			device_ref;
+ };
  
-+	if (info->type == IRQT_EVTCHN) {
-+		struct xenbus_device *dev = info->u.interdomain;
-+
-+		if (dev)
-+			put_device(&dev->dev);
+ static struct kmem_cache *xen_blkif_cachep;
+@@ -340,6 +341,11 @@ static int xen_blkif_disconnect(struct x
+ 	if (busy)
+ 		return -EBUSY;
+ 
++	if (blkif->be->device_ref) {
++		put_device(&blkif->be->dev->dev);
++		blkif->be->device_ref = false;
 +	}
 +
- 	kfree(info);
+ 	blkif->nr_ring_pages = 0;
+ 	/*
+ 	 * blkif->rings was allocated in connect_ring, so we should free it in
+@@ -1084,6 +1090,9 @@ static int connect_ring(struct backend_i
  
- 	xen_irq_free_desc(irq);
-@@ -358,8 +365,10 @@ static int xen_irq_info_evtchn_setup(str
+ 	pr_debug("%s %s\n", __func__, dev->otherend);
  
- 	ret = xen_irq_info_common_setup(info, IRQT_EVTCHN, evtchn, 0);
- 	info->u.interdomain = dev;
--	if (dev)
-+	if (dev) {
- 		atomic_inc(&dev->event_channels);
-+		get_device(&dev->dev);
-+	}
- 
- 	return ret;
- }
++	be->device_ref = true;
++	get_device(&dev->dev);
++
+ 	blkif->blk_protocol = BLKIF_PROTOCOL_DEFAULT;
+ 	err = xenbus_scanf(XBT_NIL, dev->otherend, "protocol",
+ 			   "%63s", protocol);
 
 
