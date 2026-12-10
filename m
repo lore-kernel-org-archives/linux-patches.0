@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914610;
-	b=omsMIrYHUwpx3QINy6H7oVEWKo3KijAVg7FuO19S0hFsG3xtP8K3nGTa6Sx5W6PPqI6y
-	 NVcU48YQ8nID3CJSPcDTZ7rR/Fz4QImhYbP9UVvDFBuNz4jHe4W3gx49A/9kMqe6QI2xE
-	 AMiUAtDQScvUnAK3uaxeOqNzZKjH3+wvVkBpgrJ+LSlUSGjdwlmeYK4wTJJK/M7RMM7rv
-	 Tm7Mt8RAwqoGdTPalSRkW7nTotluvCej8n+guz2GR8vDCL98JYiveeZeUfgjRvYisqQ43
-	 HmeBb2hovH6ALwgcRhLEpEPsYWghzhzSjq3CHhHBwo5W+wF9GDK7cqaFVwXMjd4cVgQ==
+	t=1796914613;
+	b=wPbf4RaPwtVkdrDtiSYwJYUkrcvD1HLrNJycsySGil8rBQQQoeCba05WMMkyQ3IduQax
+	 JSvRK2pDEpuCPCs/Xhw0CpM8C4XQzJHcAPOp+fuEIruZU6z8CvwT61ROOk5anPGGMIez/
+	 iBSYEbsvWEzsXy12UoVh75kWikbTjtMFI0h16kfJp9L6QT2Nlln7cghadM73oh7Rt1Fwt
+	 uzWbDAraK5uScCDVOO03IQMAte3N7YlTRgD/gg8YfG1O5xehpSoS+7/lpgr0XQCp98Bnj
+	 ZYapxOnQWePDI2QHtXj/L1lG2E3IUcAO3KANkaVwrPGt/lcGZ9LeRwvJ5CiAIqBjabg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914610;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914613;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KUieEqxxp64blfK0diRWyk+++blgFwb+6PVN8v+H0yU=;
-	b=A5E+pBHaOk9OL5oG2xIKelDIxaLnDAEFtnwqZqvNP7fR7emjnYWZ2R2e0sLU/rpF72qo
-	 LxaJrtq2GRx/FmSOL36Ew+97TD4yyivsIzx/3s+7OVTDpRCderqeejgiZpAjgdpUyPrRE
-	 w8mjFH3ufLN/8OhqbNY3LtpTTYtGsYzrkMhDG0zlXepFawx7s6VKp/awjrS/DkMcczSxe
-	 ukBQMh7nojO2ntTq776Knv9YMx4srZpw534tyPUNF5fD0dJ6lKy6F3KdFNk4vQAmZPjt5
-	 aCsPyF+XmIVlfIN5+OMaAE9xzRV3q2234W7ZQDfunuG4dCi+mRGhdtZCJ8DgX9iyTrQ==
+	bh=jgJEi/JFWftABb5azl7PVDQ0bhNYLDW6uoHUChXyjlI=;
+	b=VKC3omlLmYIytM/mxZ/ekLdFnsowIsUPi9JYibbDUJCtl3gIk9hDXDPFNpIaawt4VVB0
+	 6rBsbrV3oFaLQoNNnDWo5LsIXfURH9ufU44SeqffHABas3qOEPSbiSUe8JyOFeVt7o1sa
+	 FizcnJcbEv7uaQtZi7IAbu01H0MmVfcYtSGIkxjmSJwI+Czg1LiiktZJ/PP5Bx74co/xk
+	 y5v/azSfwkjt4ki8YRSjzPlwygqISKsG1sN/zG+AyNIBYeeEtjMRT05BzaoCEdoUQ1U3b
+	 Z99+6bs0pGdLGOFimGUrTJEH7mdXr5BQCzx+8IRY/0Y1+uvQc5eEKWtxphitMVlnECQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JzJ+baf3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrFeVvyd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6F9606A329;
-	Thu, 10 Dec 2026 14:56:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E5F606A31A;
+	Thu, 10 Dec 2026 14:56:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JzJ+baf3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C66781F0092B;
-	Thu, 10 Dec 2026 14:56:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrFeVvyd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B7B61F0092B;
+	Thu, 10 Dec 2026 14:56:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914610;
-	bh=KUieEqxxp64blfK0diRWyk+++blgFwb+6PVN8v+H0yU=;
+	s=korg; t=1796914613;
+	bh=jgJEi/JFWftABb5azl7PVDQ0bhNYLDW6uoHUChXyjlI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JzJ+baf38T542kTX+ine7GiJoR6nm3ly2stwqrno3ZLg0SRlsC9YfiMaaE+gAABee
-	 ApRzn3pKdNV2D8wzgbxFIA8KKBj76F1QsrYDCKe8LTuwCciuG4mv7fC06G3N+0lZw0
-	 ftS1j29paKeOHddM+wuZIeiLUcaxSbDwZ4XJo7tE=
+	b=RrFeVvydH8DWL2P2CKQJey2ZZyv9+SLqKNLEy+xR6zKhOcYOoKCENpaGjM+nSxwAV
+	 HIguKuT26lT3y/sUVFal5KK34Dd99FoegtZhPjOD/s1qAohqwZ9+1FiMnhDuVklQSW
+	 lIg+77TzaXlcdAxfYwyMqgBp9rQbcP0CTIX/4eVM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 329/592] net: stmmac: drop multi-buffer frames in XDP mode
-Date: Thu, 10 Dec 2026 14:36:40 +0100
-Message-ID: <20261210134040.755950982@linuxfoundation.org>
+Subject: [PATCH 6.12 330/592] net: stmmac: fix VLAN tag stripping on short and non-linear RX frames
+Date: Thu, 10 Dec 2026 14:36:41 +0100
+Message-ID: <20261210134040.779415165@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,141 +71,133 @@ Content-Transfer-Encoding: 8bit
 
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-[ Upstream commit 52ffd771e0029c5ad0504b1b4a8b7f932b65eea3 ]
+[ Upstream commit 68bdbffcae08699af5c16f7a2ec61a5489b78dbe ]
 
-stmmac_rx() runs the XDP program once per descriptor buffer and uses
-skb == NULL as the only marker for the start of a frame. A frame larger
-than one buffer is split by the hardware across several descriptors;
-GMAC4 enables jumbo frames unconditionally (GMAC_CONFIG_JE in
-GMAC_CORE_INIT), so an on-link peer can deliver such a frame even when
-the interface MTU is left at 1500.
+stmmac_rx_vlan() reads the VLAN header straight from skb->data and
+removes it with skb_pull(), assuming the header is fully present in the
+linear part of the skb. XDP can change the frame length and head layout
+before the tag is stripped.
 
-When an XDP verdict ends a non-last descriptor, skb is cleared and the
-next descriptor of the same hardware frame is parsed as a new frame.
-For XDP_CONSUMED this happens via read_again with len preserved, so
-stmmac_rx_buf1_len() then returns min(dma_buf_sz, plen - len) for the
-last descriptor, which can be as small as 0-3 bytes. buf1_len -=
-ETH_FCS_LEN underflows and xdp_prepare_buff() puts data_end far past
-data; on XDP_PASS this produces an skb whose length is close to 4G that
-reaches the network stack (skb->tail and skb->len are 32-bit and wrap
-below skb->end, so skb_over_panic() does not fire). A 4+ byte tail is
-instead offered to the XDP program and delivered as a standalone
-mid-payload Ethernet frame on XDP_PASS. XDP_TX/XDP_REDIRECT instead
-falls through to the next iteration, resetting the running length, so
-the tail is re-parsed as a full-size new frame.
+An XDP program can use bpf_xdp_adjust_tail() to shrink a frame to as
+little as ETH_HLEN while bytes 12-13 still contain a VLAN ethertype. The
+driver then reads h_vlan_TCI past skb->len and pops the tag, leaving less
+than ETH_HLEN in the skb. eth_type_trans() cannot pull the MAC header, so
+a malformed skb is passed up. The TCI is also read from the wrong place
+when the tag is not fully in the linear head, e.g. when it spans into a
+frag.
 
-The same fault exists when a single descriptor uses its second buffer:
-buffer2 is now handed to the hardware for non-SPH frames on GMAC4/XGMAC,
-so a frame up to 2 * dma_buf_sz can land on a single descriptor while the
-XDP program still only sees the first buffer. XDP_TX then transmits a
-truncated frame, and XDP_PASS appends the second buffer only after the
-program has already run over the first one.
+Read h_vlan_proto after pulling ETH_HLEN into the linear part, and check
+it together with the device features. Only if the tag is actually going
+to be popped, pull VLAN_ETH_HLEN and re-derive the header pointer
+afterwards, as pskb_may_pull() may reallocate the skb head. Return an
+error so the callers can drop a frame that claims a VLAN tag but cannot
+provide the full header. This also drops and counts frames shorter than
+ETH_HLEN in rx_dropped, even when VLAN RX offload is disabled;
+bpf_xdp_adjust_head() and bpf_xdp_adjust_tail() cannot produce such a
+frame, so it only affects a runt that reaches the driver, and dropping it
+is safer than handing it to eth_type_trans().
 
-XDP does not support scatter-gather frames until the multi-buffer
-rework, so drop the whole frame instead. When a non-last descriptor is
-seen while an XDP program is attached, mark the frame as errored and
-drain the remaining descriptors, including the last. A descriptor that
-uses its second buffer is dropped directly before the program runs as
-well; in XDP mode it is necessarily the last descriptor of the frame,
-so it does not need the error marker. Removing the re-parse lets both
-XDP verdict branches simply complete the packet via next.
-
-The buffers consumed by the discard path are no longer returned to the
-page pool, and the new SG and second-buffer drops do not return them
-either. They stay in rx_q->buf_pool[] and stmmac_rx_refill() reuses them
-in place, allocating only when a slot is empty. This is safe because the
-drop checks run before the buffer is synced for CPU access or
-prefetched. The discard-path change and the in-place reuse apply with or
-without an XDP program attached.
-
-The !error guard on the discard check also changes the accounting for
-errored multi-descriptor frames on dwmac100/dwmac1000: rx_errors is
-incremented once per frame instead of once per descriptor. This too is
-independent of XDP mode.
-
-Note: the subsequent "net: stmmac: rework stmmac_rx to support XDP rx
-multi-buff" accumulates the whole frame into a single xdp_buff and
-supersedes this patch; the fix is kept so the net portion of the series
-stands on its own.
+Also move the XDP metadata written with bpf_xdp_adjust_meta() together
+with the MAC header when the tag is popped, so data_meta still points at
+the metadata after eth_type_trans() anchors mac_header, instead of at the
+first bytes of the destination MAC.
 
 Fixes: 5fabb01207a2 ("net: stmmac: Add initial XDP support")
-Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
 Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-3-10eae8a093a8@oss.qualcomm.com
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-5-10eae8a093a8@oss.qualcomm.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/stmicro/stmmac/stmmac_main.c | 35 ++++++++++---------
- 1 file changed, 19 insertions(+), 16 deletions(-)
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 48 +++++++++++++------
+ 1 file changed, 33 insertions(+), 15 deletions(-)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 81c98780ac321..78b348fa14a74 100644
+index 78b348fa14a74..857db7795d60e 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5601,18 +5601,23 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 							   status);
- 		}
+@@ -4806,22 +4806,35 @@ static netdev_features_t stmmac_features_check(struct sk_buff *skb,
+ 	return vlan_features_check(skb, features);
+ }
  
--		if (unlikely(status & discard_frame)) {
--			page_pool_put_page(rx_q->page_pool, buf->page, 0, true);
--			buf->page = NULL;
-+		if (unlikely(!error && (status & discard_frame))) {
- 			error = 1;
- 			if (!priv->hwts_rx_en)
- 				rx_errors++;
- 		}
+-static void stmmac_rx_vlan(struct net_device *dev, struct sk_buff *skb)
++static int stmmac_rx_vlan(struct net_device *dev, struct sk_buff *skb)
+ {
+-	struct vlan_ethhdr *veth = skb_vlan_eth_hdr(skb);
+-	__be16 vlan_proto = veth->h_vlan_proto;
+-	u16 vlanid;
++	struct vlan_ethhdr *veth;
  
--		if (unlikely(error && (status & rx_not_ls)))
--			goto read_again;
-+		/* We do not support SG in XDP mode */
-+		if (unlikely(!error && (status & rx_not_ls) &&
-+			     stmmac_xdp_is_enabled(priv))) {
-+			rx_dropped++;
-+			error = 1;
-+		}
- 
- 		if (unlikely(error)) {
-+			if (status & rx_not_ls)
-+				goto read_again;
+-	if ((vlan_proto == htons(ETH_P_8021Q) &&
++	if (!pskb_may_pull(skb, ETH_HLEN))
++		return -EINVAL;
 +
- 			dev_kfree_skb(skb);
- 			goto next;
- 		}
-@@ -5628,6 +5633,14 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		buf2_len = stmmac_rx_buf2_len(priv, p, status, len);
- 		len += buf2_len;
++	veth = skb_vlan_eth_hdr(skb);
++	if ((veth->h_vlan_proto == htons(ETH_P_8021Q) &&
+ 	     dev->features & NETIF_F_HW_VLAN_CTAG_RX) ||
+-	    (vlan_proto == htons(ETH_P_8021AD) &&
++	    (veth->h_vlan_proto == htons(ETH_P_8021AD) &&
+ 	     dev->features & NETIF_F_HW_VLAN_STAG_RX)) {
++		__be16 vlan_proto = veth->h_vlan_proto;
++		u8 meta_len = skb_metadata_len(skb);
++		u16 vlanid;
++
+ 		/* pop the vlan tag */
++		if (!pskb_may_pull(skb, VLAN_ETH_HLEN))
++			return -EINVAL;
++
++		veth = skb_vlan_eth_hdr(skb);
+ 		vlanid = ntohs(veth->h_vlan_TCI);
+-		memmove(skb->data + VLAN_HLEN, veth, ETH_ALEN * 2);
++		memmove(skb->data - meta_len + VLAN_HLEN,
++			skb->data - meta_len, meta_len + ETH_ALEN * 2);
+ 		skb_pull(skb, VLAN_HLEN);
+ 		__vlan_hwaccel_put_tag(skb, vlan_proto, vlanid);
+ 	}
++
++	return 0;
+ }
  
-+		/* Drop the packet if it is split over buf1 and buf2 on a
-+		 * single descriptor if the interface is running in XDP mode.
-+		 */
-+		if (unlikely(stmmac_xdp_is_enabled(priv) && buf2_len)) {
+ /**
+@@ -5196,12 +5209,15 @@ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
+ 	}
+ 
+ 	stmmac_get_rx_hwtstamp(priv, p, np, skb);
+-	if (priv->hw->hw_vlan_en)
++	if (priv->hw->hw_vlan_en) {
+ 		/* MAC level stripping. */
+ 		stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+-	else
+-		/* Driver level stripping. */
+-		stmmac_rx_vlan(priv->dev, skb);
++	} else if (stmmac_rx_vlan(priv->dev, skb)) {
++		dev_kfree_skb_any(skb);
++		priv->xstats.rx_dropped++;
++		return;
++	}
++
+ 	skb->protocol = eth_type_trans(skb, priv->dev);
+ 
+ 	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
+@@ -5751,12 +5767,14 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		stmmac_get_rx_hwtstamp(priv, p, np, skb);
+ 
+-		if (priv->hw->hw_vlan_en)
++		if (priv->hw->hw_vlan_en) {
+ 			/* MAC level stripping. */
+ 			stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
+-		else
+-			/* Driver level stripping. */
+-			stmmac_rx_vlan(priv->dev, skb);
++		} else if (stmmac_rx_vlan(priv->dev, skb)) {
++			dev_kfree_skb_any(skb);
 +			rx_dropped++;
 +			goto next;
 +		}
-+
- 		/* ACS is disabled; strip manually. */
- 		if (likely(!(status & rx_not_ls))) {
- 			if (buf2_len) {
-@@ -5674,17 +5687,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 							   sync_len, true);
- 					buf->page = NULL;
- 					rx_dropped++;
--
--					/* Clear skb as it was set as
--					 * status by XDP program.
--					 */
--					skb = NULL;
--
--					if (unlikely((status & rx_not_ls)))
--						goto read_again;
--
--					count++;
--					continue;
-+					goto next;
- 				} else if (xdp_res & (STMMAC_XDP_TX |
- 						      STMMAC_XDP_REDIRECT)) {
- 					xdp_status |= xdp_res;
+ 
+ 		skb->protocol = eth_type_trans(skb, priv->dev);
+ 
 -- 
 2.53.0
 
