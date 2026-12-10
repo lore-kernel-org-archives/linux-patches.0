@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917930;
-	b=JKyS6cjEn9sbVnlYUIISfiyMfqu/6hAmBFgT+baBsI0+aQR4EP8F2zgqnU8IdUhfJP9I
-	 gP24R8FsgRfhM+sv6gYQOX8tOAKeucNNUE6aI05RuRAZo1k0jG2TRxIq+5Y2ZazqMVZ7P
-	 e0Nppp17iAAfgbePzEKUFGOyklJvnCiWGVDdUCI+smlYvDveSwtXvf5BS+KONxWVhqvHi
-	 rXX9axIY9FtEftals0DJSgql/EN35l45MNRUQN/oGAZcyGihXPuAVNZlQEcIQrp44N2ei
-	 3RatQhHEeq2Bx2mfj7sQZ8mhxEOE2WWT1hf2NpEzmXokDYBZUb567Fp8M3k3FqZC4jQ==
+	t=1796917933;
+	b=rWT7RXVBUCIxTlNxZNWuZ2xc85WIh6pDrVgNG8NGWDn8jSvE/W5+AB/oMnd0AC4PpKTQ
+	 p8UdNSTX9Ncpu96bmYjrxN7UP3Dwh/BIaaf4QIXWLUkcNkHm6juWWeO/A9ReqN3h4foO8
+	 DTZMcI+j3NB5a+Xk9xO3O8FwNtnz19AytPqWll2E/ZgBzxe0Vd7SzGp3iDPXBaOMA1qnv
+	 /aAcNAxisWM7HXcuA408xIFztjaoXW/QDIe/EmZV9OWxoevu8e7Ivjgun6Ba1krkbfNRv
+	 sWDky6Xsq7TPF2qPmDlONgGsii2JkqDREMH0anMUipOkGX01X5Lk4fcnh8E5tuemr9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917933;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bNbO7ow4W/z+AZojnbavjh3wkTilVhbevHwlyMk6FMc=;
-	b=xvBKpMA0T/J/WBQQND4/giJ0oGWaQfUJK5kR+inYz0ZgQp1EGLM46166qx3joyaKcphW
-	 NvuvY0r5jrn7k7rxCAZlzam8t1lb/PUDeB/Tt3TjBGWxMBAQ8vkk9z0WE7t8OYEiih9O+
-	 N0kz8gc6fCaUOA9FKD8Tr6ApwYsoynSx9TOtM+zUKWcn2a/EQfJMeBrZCxWWR4mA4f5Mp
-	 xO1Heqf0OQwOeieM/RtD2qGnFzIow05irMZ817yuNMF3fT9LlrAVaijCTd+Ls0nMzROnU
-	 g6/XT84J18JK+8sflVQXBdSmATUVKqchtCco6TBGu1ze2mFgB6ouveIhLCrkyezVEDA==
+	bh=um2NHBPwVS2BI/WDMGMYHxGSB2y7QHMDYVD6of2PzdU=;
+	b=fjWWjnvxdimUXQYxbimGIGt4Ne5ijUSzVKHWzz5OZGSnt8NHr+/tdseKDNs0dhbGA4Q+
+	 LfClpMhzvHKi9S/SdKcD5K9/JiKebN+uJd3VzxMPxKheGEQnLaxt8m666VyV88CGy3T6A
+	 F9CmIJIJm/lX/jT7G71lpJC4zi0apENHkhAnpar+iur48aKsTDerX6KPq6biZj9LuEi3C
+	 bdxPYt9VGU32eeYyAO/Q7dD7DCBISkk4R7ejGhE6KV0oYTgzvpxciNDKfYGsUL+jBJ+y3
+	 hageIfwQmm2ITqgFqRT9x8P1keri62JROFVs4EZmDRuC7Mq5cwglJa37XV55uwokCUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fJgnhZtj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4arKwox;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B445606A31A;
-	Thu, 10 Dec 2026 15:52:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728D7606A31A;
+	Thu, 10 Dec 2026 15:52:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fJgnhZtj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C043B1F0092B;
-	Thu, 10 Dec 2026 15:52:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W4arKwox
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8DB1F0092B;
+	Thu, 10 Dec 2026 15:52:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917930;
-	bh=bNbO7ow4W/z+AZojnbavjh3wkTilVhbevHwlyMk6FMc=;
+	s=korg; t=1796917933;
+	bh=um2NHBPwVS2BI/WDMGMYHxGSB2y7QHMDYVD6of2PzdU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fJgnhZtjJR2nkInjsrMJgxeywFNWRAhBi8+vqg27ZFQhXIcs/SC8DmJ7MjXup/tgT
-	 jE5tRR/OFDMXqPq3+SpsAzbyr54McsdDL3ZguJgXdZgJOggTyFFoBDVuNxPci1qJyT
-	 /AAfhzlCEnpViIXnTnaiXI8frDBxaGfHH2jH2x2g=
+	b=W4arKwoxPATdycfJ8r9uCfF3DL0xXdMcynApmg35+hONt6qw9IiHO7vNLqQkNM+Xo
+	 eShOtMIdTyT5XcTOsX6rpjOot90zwK1uNFBIwvw0cV2INoWCa6XeD6kF0UcyOgJJuj
+	 S5dscYtKdHuqBDxWnwMC3Qu8dGiSjwY3RJDkiwWk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
+	David Carlier <devnexen@gmail.com>,
 	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.1 405/443] tracing/histograms: Reject non-string fields for synthetic string fields
-Date: Thu, 10 Dec 2026 14:40:08 +0100
-Message-ID: <20261210134030.828505772@linuxfoundation.org>
+Subject: [PATCH 6.1 406/443] tracing/filters: Fix glob matching on zero size string fields
+Date: Thu, 10 Dec 2026 14:40:09 +0100
+Message-ID: <20261210134030.854432634@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,79 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: David Carlier <devnexen@gmail.com>
 
-commit c7868604fda5e937678653b8a7f67bdbeed3cb3c upstream.
+commit 83d6d1287410333dccad24573cbfb1c99b260e44 upstream.
 
-In check_synth_field(), when a synthetic event field is a string
-(field->is_string) and the histogram field does not match the "char["
-dynamic string shortcut, validation falls through to the generic size
-comparison (which also skips signedness checks for string fields).
+The "buf" field of the ftrace print event is a char[] of size zero,
+and filter_pred_string() passes that size as the length. The regex
+callbacks take a zero length as a NUL-terminated string of unknown
+length, but since regex_match_glob() was switched to glob_match_len()
+it treats it as an empty string, so a glob never matches:
 
-Because a dynamic string synthetic field ("__data_loc char[]") has a
-size of sizeof(u64), any 8-byte scalar histogram field, constant, or
-pointer field (including FILTER_PTR_STRING fields that
-create_hist_field() intentionally excludes from HIST_FIELD_FL_STRING)
-passes the fallback check.  Its scalar value is then dereferenced as a
-string pointer in get_field_size() and trace_string().  Likewise, an
-8-byte scalar can match a char[8] static string synthetic field, or a
-char[8] static string field can match an 8-byte scalar synthetic field
-and leak a kernel pointer address.
+  # echo 'snapshot if buf ~ "st*r*"' > events/ftrace/print/trigger
+  # echo start > trace_marker
 
-Propagate HIST_FIELD_FL_STRING to variable references and field
-variables (matching HIST_FIELD_FL_STACKTRACE, with variable aliases
-already excluded from per-element string capture), and reject any
-mismatch between HIST_FIELD_FL_STRING and field->is_string in
-check_synth_field().
+Use glob_match() when the length is zero.
 
 Cc: stable@vger.kernel.org
-Fixes: b05e89ae7cf3 ("tracing: Accept different type for synthetic event fields")
-Link: https://patch.msgid.link/20261201142918.1849179-2-lee@kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Fixes: 0a6070839b1e ("tracing: Prevent out-of-bounds read in glob matching")
+Link: https://patch.msgid.link/20261126215220.1205315-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_events_hist.c |   11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ kernel/trace/trace_events_filter.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -2095,7 +2095,7 @@ static int init_var_ref(struct hist_fiel
- 	ref_field->is_signed = var_field->is_signed;
- 	ref_field->flags |= var_field->flags &
- 		(HIST_FIELD_FL_TIMESTAMP | HIST_FIELD_FL_TIMESTAMP_USECS |
--		 HIST_FIELD_FL_STACKTRACE);
-+		 HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -976,6 +976,10 @@ static int regex_match_end_dynstr(char *
  
- 	if (system) {
- 		ref_field->system = kstrdup(system, GFP_KERNEL);
-@@ -3261,7 +3261,8 @@ static struct field_var *create_field_va
- 		ret =  -ENOMEM;
- 		goto err;
- 	}
--	var->flags |= val->flags & HIST_FIELD_FL_STACKTRACE;
-+	var->flags |= val->flags &
-+		(HIST_FIELD_FL_STRING | HIST_FIELD_FL_STACKTRACE);
- 
- 	field_var->var = var;
- 	field_var->val = val;
-@@ -3870,13 +3871,15 @@ static int check_synth_field(struct synt
- 
- 	field = event->fields[field_pos];
- 
-+	if (!!(hist_field->flags & HIST_FIELD_FL_STRING) != field->is_string)
-+		return -EINVAL;
+ static int regex_match_glob(char *str, struct regex *r, int len)
+ {
++	/* Zero is reserved for a NUL-terminated string of unknown length. */
++	if (!len)
++		return glob_match(r->pattern, str);
 +
- 	/*
- 	 * A dynamic string synth field can accept static or
- 	 * dynamic. A static string synth field can only accept a
- 	 * same-sized static string, which is checked for later.
- 	 */
--	if (strstr(hist_field->type, "char[") && field->is_string
--	    && field->is_dynamic)
-+	if (field->is_string && field->is_dynamic)
- 		return 0;
+ 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
+ }
  
- 	if (!!(hist_field->flags & HIST_FIELD_FL_STACKTRACE) != field->is_stack)
 
 
