@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915772;
-	b=AncW8QTWQIhB1mQmLVn+Xb9OvF2+GrikUpieT/riHGS/8sQjZWuGsShkvM4LSILtpfQI
-	 Sho8fCTzEYtLWtu0KjKnNiZSbpXl6da3xJp1nod6GU0LqzSlPISvpNKlrEPqXKsJFbZld
-	 1fdhyjGDyxtkOiIN93DbILtjYY16+rpXMaMh5LkqnIepn0J7GAI0DwHtCv2j3bSKdiQZO
-	 uqCA7DDw9FbeIu1xFFiqHlgWLAKL8h4d0Kz9Nk0U6C907zOo4eL1HMHBcozIWkGAWXYyD
-	 8u76pLzfslXAJEAGYjOs4DR2eC8B4F+2+rJ+WY6i9Y7kPvfRdsSJgvBMHi/R7TgUXiw==
+	t=1796915775;
+	b=cVfVx3jQrXbXkadYlW6n/XmGmgx18FivBMBjqJvxVU1WfV98vDpycB81EBbyCc5eXaL3
+	 OudxFFYAcPNSOuoVqfDY8h4QWkFQbcd9Uc256jDRgehkITmvcbxf79ioqgEYjiZu/ipKc
+	 ZmmOtbYpkGIND+D8Z7nXE1jHDuZiVad4VUpyzCYYPfC1HuDO1Jg/FXi9oAEo1h0RfENTy
+	 iQ0RtSlTVcdCEitacSqjVUf4pLLbHn09+SVvoXgmo6ceqtE3+jYyTgY5ZPjRUIeX2YIW3
+	 RtWaMKuHdseiu/s6SFGEL7n8hdYYgBHPHvUIdlFipaSitCIMAtQ/Fx1vNuUCRbZWzAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915772;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915775;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qLKu/okgO55PLF6kUsag5U8nBcXZAiaEUfgpvEU6VTs=;
-	b=wWK/PQeX6lvcthfnvmhNGiq9dPJlH6ZQ7/Y9aERUAOGeqw5ZttLacwhbqk95rjofKQrk
-	 b4R3/neTzexU1mG1fVEdtUIkwYsRwb/KFTKQPV3+sCoQt9/7PNEwGDzXCj3nLSNNORbxl
-	 B18NHZfERbynKY/dlH+9+za7xcfs6dD1LvU08wkMnxGbElPX9/g4WOdkWLr2JqAyPBaVF
-	 MQsJZv9DbAZGfUnW/qWIxVCkdCfkaJFEUMi8Ny0T24IW0eiDrGkgo8seRzJFm6mqycnT1
-	 Kig0w/CCatRTuRkRRvf47P6JKwvFVdA7OQKr4hWk66wsvALODweRrDPH1q73BHEZXag==
+	bh=CaSyiFFvL7+iQ7gY/IvLgatbO109T3s3yqaNIZlsesM=;
+	b=vFpznYdzTFXm0LfjFQimU8PMf23MMak2WvcMi2M1eAbh1u5hwqrI11s9IY+/R5MOVYZ+
+	 Vy+606dwL9goaIvgbMZ5I4TyHQEF3v4NryH4JrI7HsMRfAjSy1hGIECv0SppfnJU5c3sW
+	 EzgcfGlSQfQUhODJrrYHMn7DbRsYCFM+aKUN1zfUzLz0KqAF7DkpeaJLYpemlEGAFzLwo
+	 P3FMST1xUOjKBlvpwIgo1bCjEhAWDC2rAvp+7HT569/YEnuhyvhKwjU5ecKC1rNYR5mi3
+	 hGCERMmAo1MlBjPATRXxSAsmF1JQxh1z65oLz9CsKXlzESGwNtHDyJwgEBK5XnfX33Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A1BZbOGm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ts6f1G0M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D15D606A325;
-	Thu, 10 Dec 2026 15:16:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5883606A31A;
+	Thu, 10 Dec 2026 15:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A1BZbOGm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6193C1F00936;
-	Thu, 10 Dec 2026 15:16:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ts6f1G0M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E581F0092B;
+	Thu, 10 Dec 2026 15:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915772;
-	bh=qLKu/okgO55PLF6kUsag5U8nBcXZAiaEUfgpvEU6VTs=;
+	s=korg; t=1796915774;
+	bh=CaSyiFFvL7+iQ7gY/IvLgatbO109T3s3yqaNIZlsesM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A1BZbOGmH3npUk5cfpMCTpLcV5rbMPUOljFp2H/MCV1C5QBe+888tQwLzzT2mpdaX
-	 N2m4xk1vEaZdePoeZQK3fr+A4kZJa0WKh0iRry/Krn1XXxqPvdRfMlOWyfUXYS3Gfj
-	 qrVUhXGRXPczuHZlJDNZobwoaywQxmG1T1+62CYI=
+	b=ts6f1G0MqZh7UDP0bH2z8Wb3T0Y7b0+kFVKoolZemCVmymGc4FBFwwDbmRmCObO8s
+	 Z3Cy44fSBwGxtdL8kA6hvQ54IFCTKrBfwwHVyw1DDSSQdm34Nu3OOH73A21T4v5c2P
+	 bnDw5ISWjmbl/4wXiFp8A/Adi1YEMolesAb5MtXg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Cheng Yongkang <teel4res@gmail.com>,
-	Shuah Khan <skhan@linuxfoundation.org>
-Subject: [PATCH 6.6 142/502] usbip: clear actual_length after a failed receive
-Date: Thu, 10 Dec 2026 14:34:50 +0100
-Message-ID: <20261210134026.975936894@linuxfoundation.org>
+	Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.6 151/502] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
+Date: Thu, 10 Dec 2026 14:34:59 +0100
+Message-ID: <20261210134027.212386869@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,46 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cheng Yongkang <teel4res@gmail.com>
+From: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
 
-commit f55a3f02ab4162121d275125a96d74e6e96d721c upstream.
+commit 6112677a4669683646ec0a73d8e4919573490e86 upstream.
 
-vhci_recv_ret_submit() receives the transfer buffer for an IN URB.  When
-usbip_recv_xbuff() fails, it sets urb->status to -EPROTO and gives the URB
-back, but leaves urb->actual_length at the value supplied by the usbip
-peer.  A malicious peer can set actual_length larger than
-transfer_buffer_length; usbfs then copies that many bytes from the
-kmalloc(transfer_buffer_length) buffer to userspace:
+Add DMI quirk entry for MSI Crosshair A16 HX D8WGKG (MS-15PL) to enable
+the internal digital microphone (DMIC) on the AMD Audio Coprocessor.
 
-  BUG: KASAN: slab-out-of-bounds in _copy_to_user+0x79/0xb0
-  Read of size 88 at addr ...
-  copy_urb_data_to_user+0x36f/0x480
-
-Clear actual_length on the failure path so the failed URB never carries a
-peer-controlled length.  The URB is completed with -EPROTO and userspace
-observes a zero-length, failed transfer.
-
-Fixes: aabb5b833872 ("usbip: Fix error path of vhci_recv_ret_submit()")
-Cc: stable <stable@kernel.org>
-Assisted-by: LLM
-Signed-off-by: Cheng Yongkang <teel4res@gmail.com>
-Reviewed-by: Shuah Khan <skhan@linuxfoundation.org>
-Link: https://patch.msgid.link/179328314074.648427.388274461758949120@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
+Link: https://patch.msgid.link/20261128205832.18165-1-jrodriiguezgmaker@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/usbip/vhci_rx.c |    1 +
- 1 file changed, 1 insertion(+)
+ sound/soc/amd/yc/acp6x-mach.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/usb/usbip/vhci_rx.c
-+++ b/drivers/usb/usbip/vhci_rx.c
-@@ -79,6 +79,7 @@ static void vhci_recv_ret_submit(struct
- 	/* recv transfer buffer */
- 	if (usbip_recv_xbuff(ud, urb) < 0) {
- 		urb->status = -EPROTO;
-+		urb->actual_length = 0;
- 		goto error;
- 	}
- 
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -587,6 +587,13 @@ static const struct dmi_system_id yc_acp
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D8WGKG"),
++		}
++	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "HP"),
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "OMEN by HP Gaming Laptop 16z-n000"),
+ 		}
 
 
