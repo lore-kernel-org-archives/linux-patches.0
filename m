@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911933;
-	b=dO1KHtd8ucyZsZHfPKaWjDP6nLGIfqSkWYSIPlaLqX8f0H32LiDmaG7cXaOLr9X6Irsu
-	 i7P9tWNT11XQQoNuXTR0ZNj4V9UtsFV8GFy+5l0267RPuxqwutC9JS2Rw6siCCxH50etq
-	 gE9Vm2S6ZfTsmv0cmXog2dWPEdCt6UEvPzmPhnr/S/HzKCOnJ+NI3otVXKOrQdCKCfgwb
-	 xJvs10oILHIcQO0hs5gN3psm5l/7usWR6jql+/giYkyjz5YnmFk2As0ZNyBp4HLyVG/O4
-	 5XnmTN+HFVusSfRl18nvirD+5fTPdWArYKOaFQFh/cuc9jr7EXMT6QXIM8BijeVzsQg==
+	t=1796911936;
+	b=sNZl1Xb28TVIu+UPOGNG1mtPLj2NoccbikWxpchzu/6QoY5rZqacPuYrrpZCSmvLbuvG
+	 dIoZFoWbYso83qycBrJTWyWjWyPHaYWME/u+xXlkAGj8WQCYIosGqbQzih4FxB5q6N6lE
+	 ZUSvkOihRFtAiJASvoKZC4hShvUozCeoijmpiszebUOO+t+jH4d25Z4Yj2x6sjGy1qAMd
+	 dpas1kaRNOCtCYd7d/EtpdJKP+tTeY3nzpmoIskmX5xl70p7E+fQXIfOGXcNJYwty00R5
+	 Ibc5Myud8SkpUvERs/meh1TYzy2AdLPcLpQKQXj63qcvorbVWRO1AdGCeFshTzbeeTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1vqCyKqaY/MTH21pHEbhRbkJ2yDzENwJYLebGxKn6gA=;
-	b=wYBWCQ/pYivoWyq5/UKfi3K2CKeN1eHuO3+D+zNjfNSb1mj51ki/nTKq4+gw+Y9gzsXX
-	 /nKLaeWBGJ/BH90vrPVZv6b7Npp3Hbp+oDDuesLjG4cPn+iyGNdiqV8oyaytIM7+9R5MK
-	 zCFUTIBW9P6xKjbZenQhn/+iUou5wBPeVkhbxMA1tsIrsyAPxdFD5X0TrUNid0tZmI/st
-	 /YeMpmHdGsOb0qOxPtdIkPHNqC10nIzu5GOT9lZaN3nwuYyzX3KBZv03M/qnLogWcX4fR
-	 DnvG7FBoTcJ/lzRogAdYQSMz17T1NDeTkFLx5uvclgH5djNrjLHLQW2/iIrj9xcYCSQ==
+	bh=vTBvC2A0+SWYKaCq5XRnyepW8CPPZwvTl7bedvouc7U=;
+	b=ORMaxN14f3FhXecGKvwfqieaUkE1p15VJr+gYymUGg3IHZF9wUHAOfTa3qBBQAh4jUCV
+	 CspzYlU3RMkyYxzkJisbMQquD/Z3cgrvCISvxkJX0iZ/JE7Mkv5DZ/O8H/xtt7+Xp48lr
+	 M1sO81bgOC6Hdght8k/0NftgR4WyL5q2wpQ9zzQMgwSefdj49tOZKWAICn4bdEYlDvaRQ
+	 YOMXrHW/R09u99prHvcvb5RTwvjCx3XyzcwgQUECzcJgehEK8qJ0AYzE9Uy7F10Fs49/G
+	 RCMCGK5E7mUZxOEvrcJiR4kvf1j479kHWtC/HrcfCtrS/j8ogLFXk1hRz7lUAVplqEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xe8dgV3z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cXMs9C/5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C333A606A31D;
-	Thu, 10 Dec 2026 14:12:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B6A0606A31D;
+	Thu, 10 Dec 2026 14:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xe8dgV3z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AC691F0092B;
-	Thu, 10 Dec 2026 14:12:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cXMs9C/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE6981F0092B;
+	Thu, 10 Dec 2026 14:12:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911933;
-	bh=1vqCyKqaY/MTH21pHEbhRbkJ2yDzENwJYLebGxKn6gA=;
+	s=korg; t=1796911936;
+	bh=vTBvC2A0+SWYKaCq5XRnyepW8CPPZwvTl7bedvouc7U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xe8dgV3zKc+oLX+Ba8aiTXqt/wHDii+IAdWGN+CsZ29DPtAYHDDw9sGyvMb+no7hA
-	 UKDdCL++CakfjTraeQAHtZHNKpE+qNgX+0XRVj34DmfnC8DNOLorqtSEIsyT70M3ks
-	 pIiMBF7pXa/fCCt1mk/th3OdE3cxnWRhKjT36Go0=
+	b=cXMs9C/5Xo+oA6RKan6yVcME9Y8kYQ2um+dRodz3HKnKIqZmFIEtt5IIoYpwcfNY6
+	 wuv9I8jPK62iT7EImB//1AJUd+CHMUVuHFnvPlSpWbCwzS0Irn50PwqUkPKPboIBBU
+	 y2zcDhgYo5N7NU1stVDMaj0p+fjLf4TZ6IbLOtcI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Pedro Falcato <pfalcato@suse.de>
-Subject: [PATCH 6.18 134/588] filemap: prefault writes starting beyond EOF
-Date: Thu, 10 Dec 2026 14:33:26 +0100
-Message-ID: <20261210134035.522792409@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.18 135/588] lsm: put the copy up creds when an LSM hook fails
+Date: Thu, 10 Dec 2026 14:33:27 +0100
+Message-ID: <20261210134035.550350878@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -72,64 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-commit 76e1b20670b51a6cb31dc65877fc9a10f06366a2 upstream.
+commit 1868b4bac64325bf0059bd141d0185c0de5469c7 upstream.
 
-Since prefaulting moved to the slow write path, a buffered write can reach
-->write_begin() and ->write_end() before discovering that its source
-buffer is unreadable.  Several filesystems can extend i_size in these
-callbacks even when no data was copied.  For example, a one-byte pwrite()
-at offset 4096 into an empty file can fail with EFAULT but leave a
-4096-byte file.
+security_inode_copy_up() leaks a struct cred when one LSM allocates new
+creds for an overlayfs copy up and a later LSM then denies the copy up.
+One such pair is SELinux and a BPF LSM program that denies
+inode_copy_up. Enabling both LSMs and loading the program requires
+root. After that, each denied copy up leaks one struct cred, no matter
+which user triggers it.
 
-Prefault the source before ->write_begin() when the write position is
-beyond EOF, and return EFAULT if no source bytes can be made readable.
-Overwrites and appends continue to skip this prefault.  Keep the existing
-slow-path faulting for forward progress after a failed atomic copy.
+The hook calls each enabled LSM in turn. SELinux or Smack allocates the
+creds and returns them through a pointer argument of the hook. A later
+LSM can still return an error, and the hook then returns that error with
+the creds still allocated. Its kernel-doc does not say that the caller
+owns them on error, and the only caller, overlayfs, does not put them.
 
-This also leaves intentional zero-length ->write_end() calls used by
-generic_cont_expand_simple() unchanged.  As with the previous prefaulting
-behavior, a concurrent userspace unmap can still race with the later copy.
+Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
+and chmods by an unprivileged user on an overlayfs mount left 36000
+struct cred objects allocated, which kmemleak reported.
 
-Link: https://patch.msgid.link/20261104071002.49693-1-dennylin0707@gmail.com
-Fixes: 665575cff098 ("filemap: move prefaulting out of hot write path")
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Kiryl Shutsemau <kas@kernel.org>
-Link: https://lore.kernel.org/all/at-XtWBQg3jv3H8Z@thinkstation/
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: <stable@vger.kernel.org>
+Fix this by putting the creds in security_inode_copy_up() when the hook
+fails, so the caller gets either creds that it owns or none.
+
+Cc: stable@vger.kernel.org
+Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/filemap.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
 ---
- mm/filemap.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ security/security.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -4284,6 +4284,16 @@ retry:
- 			break;
- 		}
- 
-+		/*
-+		 * Some filesystems can extend i_size even when nothing was copied.
-+		 * Prefault writes beyond EOF to catch unreadable source buffers.
-+		 */
-+		if (unlikely(pos > i_size_read(mapping->host)) &&
-+		    fault_in_iov_iter_readable(i, bytes) == bytes) {
-+			status = -EFAULT;
-+			break;
-+		}
+--- a/security/security.c
++++ b/security/security.c
+@@ -2846,18 +2846,26 @@ void security_inode_getlsmprop(struct in
+ /**
+  * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
+  * @src: union dentry of copy-up file
+- * @new: newly created creds
++ * @new: newly created creds, must point to NULL on entry
+  *
+  * A file is about to be copied up from lower layer to upper layer of overlay
+  * filesystem. Security module can prepare a set of new creds and modify as
+  * need be and return new creds. Caller will switch to new creds temporarily to
+  * create new file and release newly allocated creds.
+  *
+- * Return: Returns 0 on success or a negative error code on error.
++ * Return: Returns 0 on success or a negative error code on error, in which
++ *         case @new is left pointing to NULL.
+  */
+ int security_inode_copy_up(struct dentry *src, struct cred **new)
+ {
+-	return call_int_hook(inode_copy_up, src, new);
++	int rc = call_int_hook(inode_copy_up, src, new);
 +
- 		status = a_ops->write_begin(iocb, mapping, pos, bytes,
- 						&folio, &fsdata);
- 		if (unlikely(status < 0))
++	/* An earlier LSM may have prepared creds before a later one failed */
++	if (unlikely(rc < 0) && *new) {
++		put_cred(*new);
++		*new = NULL;
++	}
++	return rc;
+ }
+ EXPORT_SYMBOL(security_inode_copy_up);
+ 
 
 
