@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917564;
-	b=sq5EZ+RG68/T0/x+aCp1zSH5BYII4N5mdSZVvFBENkdCpaKzSTJdD2NhZy6pdWbMYAOS
-	 GLiSmik39wXPW3YpUDjA2aJIwQLPbovnyYdivXcEU4AqeZnK87Gu+ymaGBs8skct0KY9X
-	 vd1v+BZUVUDK8CZiv5k4bmGT6wvYDWtUxh8G6ZQyK/6iQ3odpIC/ZM4QO2jDiKO+pu3o1
-	 T7T1y8qKvboBbSU+4xbT5a59RfyYsSdEwGHVk58DzTRXdzjlUU6YKrKaNGDtgD+tYNYog
-	 MwYbk2p63REg4lozJb6IzN//ZXkT0zyCmkh0VYuVBRG/joI6FyiFXpwQnqibDeQxD5A==
+	t=1796917567;
+	b=mIGCPgxpnrRYNDMYUGotrtrbPi9bn+ZOJctCZFPrj1Uqys+dGZMfml4SaPDTp0KxhOkg
+	 aNsgnBvKtPcEL+6d0d1HfXUdLqYDVUgn04AO8AjbYMGAHvfDFF7IvXmxFpIfeA88CdkiG
+	 j7ywBxvPMfR28zpd8f620cqjYEICvOvhxf35yxTmzgJt9uaA6HdW77LS5ORiClxD/424n
+	 2QsHF1xaC7t7wHyKQfufxUTTTmc7L4yF4tWkAUpK96LFZWyr1A+UeQ4QBlkP25HSC05Pa
+	 8vZXMfrb3woOC770wxduoWAZsWWiTG5d/sRS9VY6EEOUbuQvupJNHtaDEXPlFJ1MFeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917567;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZL+ncY8HlDCDoktfPbty2SmEAgiNNjOiLLsfVoYbyrE=;
-	b=y8scchx+Zx0NYrQRBtqzgeZshamo2f5B2gUYlBtEJJyzVuvGsjbsxEZrErmpokb2pkbv
-	 vp7/obrMYGzwmiZ35XDQC8UFP7JnOwQcK1jpfRqCtS8oaqOw9G/sU6LsKxRNphCmy4PoP
-	 nNMFMhDYQMGaCllOrq8SF05Gu9vPQTe2xB5MX+Rh6ofzENF72xYh3GhhjMLozxVumVfy5
-	 TLRc04SExnE0N/llPBJABAA394hoi5XBbenSylaqt4nbFwqOJHLmu+KCVgBoheoyq5ciy
-	 X/zz83wAmtOwYI51ofgtMldmj6ptgV1XfpHuC/8ewXl/WV1cg/xQ/N2Htp2u7novguQ==
+	bh=dhKeyh24vi/7GFdpzsO3POaOsGwMmOZTCboloIq0NOM=;
+	b=ETOj3BeP+SRXsGpTpgF+3ZocqSrz8Qp56NLpIMfykFe80e3Nd4plhltS+PxzaJ/Abgpy
+	 dOZk8Lb/jdW/9ufLR0rbEre0tWqz0USJgqxeiaPTLjY8/fZXxA4DDn06kpr97yONncH0m
+	 eUo4am/FoI7YzM4RU2tBezFbao2leTVnnd48qcTkuVfPclGDmBakwIAMOraPk/yFJRLfa
+	 dFH9bO808yeKy7rQVvJnQ0337VtNqi6OggAe2mysq7r1Zo2ya+9Vs8EOR0RQcfsHLnkKz
+	 yhtc0xO7175T48UOkmzvfS2ojkH+1YAU3cAAm8aP73E6CItxpf8LUsFAk84uJ43kGIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Srn2RdY/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0r53PUV9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A837606A31D;
-	Thu, 10 Dec 2026 15:46:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0180F606A31A;
+	Thu, 10 Dec 2026 15:46:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Srn2RdY/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94A0A1F0092B;
-	Thu, 10 Dec 2026 15:46:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0r53PUV9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56B381F00936;
+	Thu, 10 Dec 2026 15:46:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917564;
-	bh=ZL+ncY8HlDCDoktfPbty2SmEAgiNNjOiLLsfVoYbyrE=;
+	s=korg; t=1796917566;
+	bh=dhKeyh24vi/7GFdpzsO3POaOsGwMmOZTCboloIq0NOM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Srn2RdY/0pst79Ict4wk7iRX2437UEO19C16NfHfBojZYXX+EkgXsB3lrSUBORdOf
-	 jRro4Y/xY1V8/CnMDnXIKpmA+3sHiZeIWf60cAnWLUXWXkvv5ip66eRY4VbAuiZVLp
-	 X6p7nmNhe6ndOJ3/+kxGNdQhBdrzRm7aPbFZpOFA=
+	b=0r53PUV9hVSsSdT/VJ8X7dyd6jbcErBK6RaPpAVu20QBwpbyoprJuN8K+3Zt0XDr1
+	 D3YRQWhNN5asiRwBsO5Dq4ZBmuQPDMvRP38eaApxgM5WtFyhPI0wXXmXzqgd0FBBtK
+	 hsVqDSDLaxlrU2XETwkwdk788EmrOXWvPHuVG8R8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Zhang <jdz@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 236/443] ipv6: Flush rt->from in rt6_uncached_list_flush_dev().
-Date: Thu, 10 Dec 2026 14:37:19 +0100
-Message-ID: <20261210134026.407977239@linuxfoundation.org>
+Subject: [PATCH 6.1 227/443] block: report the correct discard alignment in sysfs
+Date: Thu, 10 Dec 2026 14:37:10 +0100
+Message-ID: <20261210134026.174586343@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,104 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit a0fe1a3f390a75152c7395fdf63fc39da77d7838 ]
+[ Upstream commit 2516f0413f8704a7370ef8a2eeae26c9bc438978 ]
 
-When a device is unregistered, rt6_uncached_list_flush_dev()
-iterates over uncached routes and switches the dying dev
-with blackhole_netdev.
+disk_discard_alignment_show() reports the physical I/O alignment offset
+instead of the discard alignment. Devices can specify these offsets
+independently, so the discard_alignment sysfs attribute can report the
+wrong value.
 
-However, rt->from could be cached via sk->sk_rx_dst and
-hold the device reference.
+Use bdev_discard_alignment() for the whole-disk attribute, as is already
+done for partitions.
 
-Then, unregister_netdevice() gets stuck with the splat
-below. [0]
-
-Let's release rt->from in rt6_uncached_list_flush_dev().
-
-Note that ip6_rt_copy_init() could set rt->from even if
-in6_dev_get() returns NULL (e.g. mtu < IPV6_MIN_MTU is
-set concurrently).
-
-Also, rt->from->nh could be replaced with another device
-than rt_dev and rt_idev->dev, and in such a case,
-nexthop_flush_dev() sets fib6_destroying before
-rt6_uncached_list_flush_dev().
-
-[0]:
-unregister_netdevice: waiting for dummy2 to become free. Usage count = 2
-ref_tracker: netdev@000000006fb9da8c has 1/1 users at
-     netdev_get_by_index+0x14c/0x170
-     fib6_nh_init+0x1ae/0x1950
-     ip6_route_info_create_nh+0x15d/0x780
-     ip6_route_add+0x55/0x150
-     inet6_rtm_newroute+0x15d/0x1360
-     rtnetlink_rcv_msg+0x606/0x710
-     netlink_rcv_skb+0x14f/0x2f0
-     netlink_unicast+0x71b/0x940
-     netlink_sendmsg+0x595/0x840
-     __sock_sendmsg+0x119/0x150
-     ____sys_sendmsg+0x3e9/0x5c0
-     ___sys_sendmsg+0x157/0x1a0
-     __x64_sys_sendmsg+0x119/0x170
-     do_syscall_64+0x109/0x330
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Fixes: 93531c674315 ("net/ipv6: separate handling of FIB entries from dst based routes")
-Reported-by: Jason Zhang <jdz@google.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261101064418.2055158-3-kuniyu@google.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-
-[ sashal: Adapted to the older uncached list: this tree uses rt6i_uncached and a handled flag, so release_fib is set alongside it. ]
-
+Fixes: 4e1462ffe899 ("block: remove queue_discard_alignment")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20261031102023.3644494-2-thnkslprpt@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Replaced sysfs_emit() with sprintf() in disk_discard_alignment_show() because this tree's version of the function uses sprintf(), which was the only source of the context mismatch. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ block/genhd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 7fc91454ae1f7..6ab91775ca26e 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -173,12 +173,20 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
- 		list_for_each_entry_safe(rt, safe, &ul->head, rt6i_uncached) {
- 			struct inet6_dev *rt_idev = rt->rt6i_idev;
- 			struct net_device *rt_dev = rt->dst.dev;
-+			struct fib6_info *from;
-+			bool release_fib;
- 			bool handled = false;
+diff --git a/block/genhd.c b/block/genhd.c
+index f06195e53571c..f688578d4f4b0 100644
+--- a/block/genhd.c
++++ b/block/genhd.c
+@@ -1077,7 +1077,7 @@ static ssize_t disk_discard_alignment_show(struct device *dev,
+ {
+ 	struct gendisk *disk = dev_to_disk(dev);
  
-+			rcu_read_lock();
-+			from = rcu_dereference(rt->from);
-+			release_fib = from && from->fib6_destroying;
-+			rcu_read_unlock();
-+
- 			if (rt_idev && rt_idev->dev == dev) {
- 				rt->rt6i_idev = in6_dev_get(blackhole_netdev);
- 				in6_dev_put(rt_idev);
- 				handled = true;
-+				release_fib = true;
- 			}
+-	return sprintf(buf, "%d\n", bdev_alignment_offset(disk->part0));
++	return sprintf(buf, "%u\n", bdev_discard_alignment(disk->part0));
+ }
  
- 			if (rt_dev == dev) {
-@@ -187,7 +195,14 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
- 						   &rt->dst.dev_tracker,
- 						   GFP_ATOMIC);
- 				handled = true;
-+				release_fib = true;
- 			}
-+
-+			if (release_fib) {
-+				from = unrcu_pointer(xchg(&rt->from, NULL));
-+				fib6_info_release(from);
-+			}
-+
- 			if (handled)
- 				list_move(&rt->rt6i_uncached,
- 					  &ul->quarantine);
+ static ssize_t diskseq_show(struct device *dev,
 -- 
 2.53.0
 
