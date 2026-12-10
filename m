@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917130;
-	b=FtyJKJUUNs06ctQbR+liuo5LPWejlRRBBBL3zX0yBnE0G1P4Mb1MbLuCetvijB3d3eL2
-	 fA8j5MJ9jnxtAvVFbWxQBW5b0UsUMVpJNMuaceey4tRxTZZ4NC2sxHzJSspoq08aJFMoE
-	 AIow9qPNPNUXtlF90+ogosnFVS3uFb4vAKydl2CdS0IuuXpujXxOPk754qmnD1xuqnCXC
-	 P93a8Omsu9TOKHEBgaMxlRxMuSzGi2C70fuX3CA2AtJgeNe33SQKqS+5XmRz2KsaZ7G2l
-	 pRbUD1y0muZosuln1kcMcmBpL+VV3QweTDsepA6mAfza0LEN3BIV0WOo/jqDtz7vmmA==
+	t=1796917133;
+	b=J/pfcAY3IeENuJJF7gfHW9Z/zFjfbli15yviXjwtPNyMr0mxJwF78+0hwn9JEnAOpatk
+	 1nhE6TZm+zchfi6gnfqmUoSXKcw6AMGIbF4RMm655tP1rBGfybCKSmCI8fw1x+ul5OtgF
+	 0sGv64n4UkqzPtr2sB8AgGO+5gq0FYqIcms5/DsirEnwJdvAhMaJHBO8UonZjhmrWMviM
+	 BFsL+GCVM3NJez7Oqnn+DV2+YHGlILEDGXoM7UOFzXQAPrF+RHx/h7Aypknvz/SOVi8Bm
+	 vAlivFCGRHKZPUvua8z+X8B2S+YpzuQU9N0PteDvp7Fr6y/XVddvzZ0CzVgbRUhctQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xgjYQVK5xYmyarIM59tHjK5Giak6VzlleVPw2Ed83n4=;
-	b=lFZQEwFYHUFvh8rSMMxzmuAnhKTTPnn2t8+ICi2FzMAdsCULo9ZCtY3xuVZI5re3X3cb
-	 6NPGkeofPdYE3jPr/9zbyuxW3vVthRiMqzRyo0ccrighWxa2POQ8L/+R47uy0X3ZfgTRZ
-	 sBnsyq0PujeXaUok1WOzSK+6cdstObcKsDVpqOu3zP1G6tY/tMyHrednOheryKVqloN/A
-	 g5Aw9z1/VXk59R48naVCx75rN11o2A0nBMJubw0uUNKAiJWIZA9dv8twLepyT8xOApYB3
-	 Z10crtIiavEdp/XfncQxZaZi7obllzlvYg4KKTv9GynYwrB8IJCCEy5DWE4H/LBxUrQ==
+	bh=jWqxhrh09Aub/hdvaU0VsFRo9y0+DtB4OJyFPOP6X10=;
+	b=xz4xSG3TMJ0HdvjJnnuBW/VGlk15F3p8K9s63WObjPHQHKUQAxHXsrOa1RARHkXNeKxw
+	 aDkxouYPM8ZtJ1pztPtfyBt4HdPhNiwNElUPOxyNV5XFnv+JwUdOwTJRrE0y6HV2i+MZ9
+	 Q9LQWQgJxPNqnuHYTaqQXJ4UfKxv+mUW9dvLjW8wTGuGoXhwdDdbpgEaKHReWzcHQE5Q3
+	 y1aMyfbf2rIPlIM6IHMs3sY2rgHIiAiWali9CBXQGoNazxrO3aRGWQjU86H7WoF8aYC3N
+	 CfyY5Xnbz242uBueGiuPdCicInJnqAW4wZzhzeFlCrRTaijHPLtcvT+FBEd5clkr2Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iDO9lDE6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ln045tLj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBDE606A692;
-	Thu, 10 Dec 2026 15:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6650606A6AB;
+	Thu, 10 Dec 2026 15:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iDO9lDE6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD761F00A17;
-	Thu, 10 Dec 2026 15:38:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ln045tLj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 097EA1F00A17;
+	Thu, 10 Dec 2026 15:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917130;
-	bh=xgjYQVK5xYmyarIM59tHjK5Giak6VzlleVPw2Ed83n4=;
+	s=korg; t=1796917133;
+	bh=jWqxhrh09Aub/hdvaU0VsFRo9y0+DtB4OJyFPOP6X10=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iDO9lDE6YOOLfi3jseBtfwExO7aSrDkGBRvrcgGRWE92WCY6ZS4L1UmOTAXN6wrJz
-	 Y5DAAZXPsmscE4JuaKhgRgKFaKs+hJsMh7PRSUFzBZY3rSM1AbUbwni+CmH+sMnWrz
-	 YIk8kEVArHQp4HSr9nYr0MHZkkw/rSBxpZlPpAdA=
+	b=Ln045tLjSh2V+V27+cxiuZWps3t86bJdfbvp8qBOwaN9mqzmPtyIEB5as46m64NIs
+	 Dnq9JoEGW1g2S8/cCtqaNFRRYUfQlIVKYBH1cBSvvEM7qBD7TwIvPab0Z2m5AaVazJ
+	 zTXXyObJr+qbQmTLWtn5LSZW4JewB0l7YRYIhpJY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yasuaki Torimaru <yasuakitorimaru@gmail.com>,
+	Cosmin Ratiu <cratiu@nvidia.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 121/443] xfrm: account XFRMA_MARK in xfrm_sa_len()
-Date: Thu, 10 Dec 2026 14:35:24 +0100
-Message-ID: <20261210134023.244950066@linuxfoundation.org>
+Subject: [PATCH 6.1 122/443] xfrm: replay: Fix late packet handling with ESN crypto offload
+Date: Thu, 10 Dec 2026 14:35:25 +0100
+Message-ID: <20261210134023.271746924@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,62 +68,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
+From: Cosmin Ratiu <cratiu@nvidia.com>
 
-[ Upstream commit c5236b0f752149e2a537f4a1ca81e8f2043399f9 ]
+[ Upstream commit 923cfbb140b613ce102b1a62c63a42403a749c35 ]
 
-xfrm_notify_sa() sizes its netlink message with xfrm_sa_len(), while
-copy_to_user_state_extra() appends XFRMA_MARK whenever the state carries
-a mark.  xfrm_sa_len() does not count that attribute.  Only the
-XFRM_MSG_DELSA path adds it to the length separately, so for a marked
-state the XFRM_MSG_NEWSA and XFRM_MSG_UPDSA messages are sized short by
-nla_total_size(sizeof(struct xfrm_mark)), 12 bytes.  The other length
-calculations in this file already account for the mark; xfrm_sa_len() is
-the only one that does not.
+xfrm_replay_seqhi() guesses seq_hi for a given ingress seq per RFC 4303
+section A2.2. Packets with seq < bottom are interpreted as being ahead
+and the function returns the next seq_hi. xfrm_replay_check_esn() redoes
+the same computation and defers to the ICV check.
 
-Instrumenting xfrm_notify_sa() on an x86-64 KASAN build under qemu to
-print the accounted length while adding a marked state confirms the gap:
-accounting the mark raises the computed length by exactly 12 bytes
-(348 -> 360), matching nla_total_size(sizeof(struct xfrm_mark)).
+On SW crypto, such packets then fail the ICV check and are dropped,
+unless they're actual packets ~2^32 in the future (very unlikely).
 
-Whether the shortfall is reached depends on the skb allocation, which is
-rounded up: xfrm_notify_sa() fails with -EMSGSIZE only when that slack is
-exhausted.  km_state_notify() discards the return value, so such a
-failure would be silent.  This was not reproduced.
+But on crypto offload, the ICV check already happened in HW and isn't
+repeated. xfrm_replay_advance_esn() then increments replay_esn->seq_hi.
 
-Count the mark in xfrm_sa_len() for every event and drop the now
-redundant addition in the DELSA path.  The message content is unchanged;
-only the computed length changes.
+The problem becomes visible when the HW state is renewed (e.g. bond
+failover or mlx5 mid-sequence ESN state update). The newly offloaded SA
+carries the wrong seq_hi and completely breaks ingress since all future
+packets fail ICV.
 
-Fixes: 6f26b61e177e ("xfrm: Allow user space config of SAD mark")
-Signed-off-by: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
+This was verified on b2b ConnectX NICs, with an 'iperf3 -P 2' test over
+a pair of SAs over a bond device in active-backup mode.
+After ~10s of traffic at ~10 Gbps, replay_esn->seq_hi was ~2.5M due to
+the two streams sharing the ESN state.
+Forcing a bond failover on both sides breaks traffic permanently.
+
+Fix this by dropping packets up to 2^31 before the replay window for
+crypto offload, since the SW seq_hi guess cannot be validated. Packets
+up to 2^31 ahead are accepted as new, same as old code. A burst loss of
+more than 2^31 packets now stalls the SA (previously up to 2^32-wsize).
+
+SW crypto is unaffected.
+
+Fixes: 50bd870a9e5c ("xfrm: Add ESN support for IPSec HW offload")
+Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_user.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/xfrm/xfrm_replay.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index a5623ec400a43..024ec9e6c94c1 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -3255,6 +3255,8 @@ static inline unsigned int xfrm_sa_len(struct xfrm_state *x)
- 		l += nla_total_size(sizeof(*x->encap));
- 	if (x->tfcpad)
- 		l += nla_total_size(sizeof(x->tfcpad));
-+	if (x->mark.v | x->mark.m)
-+		l += nla_total_size(sizeof(struct xfrm_mark));
- 	if (x->replay_esn)
- 		l += nla_total_size(xfrm_replay_state_esn_len(x->replay_esn));
- 	else
-@@ -3299,7 +3301,6 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
- 	if (c->event == XFRM_MSG_DELSA) {
- 		len += nla_total_size(headlen);
- 		headlen = sizeof(*id);
--		len += nla_total_size(sizeof(struct xfrm_mark));
- 	}
- 	len += NLMSG_ALIGN(headlen);
+diff --git a/net/xfrm/xfrm_replay.c b/net/xfrm/xfrm_replay.c
+index ad54fe0b89ada..b28c6dad625b5 100644
+--- a/net/xfrm/xfrm_replay.c
++++ b/net/xfrm/xfrm_replay.c
+@@ -451,6 +451,7 @@ static int xfrm_replay_overflow_esn(struct xfrm_state *x, struct sk_buff *skb)
+ static int xfrm_replay_check_esn(struct xfrm_state *x,
+ 				 struct sk_buff *skb, __be32 net_seq)
+ {
++	struct xfrm_offload *xo = xfrm_offload(skb);
+ 	unsigned int bitnr, nr;
+ 	u32 diff;
+ 	struct xfrm_replay_state_esn *replay_esn = x->replay_esn;
+@@ -469,7 +470,18 @@ static int xfrm_replay_check_esn(struct xfrm_state *x,
  
+ 	diff = top - seq;
+ 
+-	if (likely(top >= wsize - 1)) {
++	if (xo && (xo->flags & CRYPTO_DONE)) {
++		/* The ICV was already verified by HW with its own seq_hi,
++		 * so the seq_hi guessed by xfrm_replay_seqhi() can't
++		 * be validated in SW.
++		 *
++		 * Treat seq up to 2^31 ahead of top as new, everything else as
++		 * behind: in-window ones go through the bitmap, the rest get
++		 * dropped.
++		 */
++		if (likely(diff >= BIT(31)))
++			return 0;
++	} else if (likely(top >= wsize - 1)) {
+ 		/* A. same subspace */
+ 		if (likely(seq > top) || seq < bottom)
+ 			return 0;
 -- 
 2.53.0
 
