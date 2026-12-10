@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913062;
-	b=AXYiupvlmjw8qYZ+i2lkBEBJhyse5V5bmjH6Ss53UF+zzKTY5n6iPyE2M5HYKGzgbxy5
-	 vLva9IzgJPnPnqEXsPGeVHE+hG/ELEpljz7R8xHbWmDLiyzZXqaC/w+fQIisUxw5KgdDB
-	 CTy1VhZKb22cBk4KIV3xBWb6Op/6U/zQXuT4yJmL38A6LS2ymQC8bstRHnNW6zfd4+pvz
-	 /r8IZQcRNc1SURMO3UWOjvBHEVYwb74u1/tFy+RdwepsHfmY1ZyQQs7kS7YjiFFtGSdGd
-	 mFNz+7mQmvQAvumCCkbvOAOIrRespDp33X0ZoZFWy6CkWsA08HVyYi/Bge+6zBnNy7g==
+	t=1796913065;
+	b=x485T0jTGBXawbn9bNJjJpdqjbT0f0h24WeZoYZs54aYUUrrQuWbhTzGi/1zyfPZI/1L
+	 R8YPI51mYMj/Hc7mNfjfkDdq0NJXDKAXjxnwTNOinFmyeHPp1yYg9G7c2O60oij+uRrc2
+	 ZWpQ6ZPkR0GuRj42xQ3ATaHypDxWI3d60FvEgLi1+vE3e2CyK9eM3cVlb1T8KJwJD76Ka
+	 5foHohuPW1oWlm5HJoeyTBx1dCUGTZNLJPR4PcvF4AiFPlcRfDR/U2fG6v38W/Y356ScK
+	 6RJPfXEjIaj2ixzlOwaddsG1KgnG6jU8YH2oUCWW6vp3QQVM9e+c60cHe4d9/UJan8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913065;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AFLhcY4hs6G/evDL9iaTgjUC6cidwGctYQCknzjOBMI=;
-	b=ENAXCKCBlfN06gnTnw7DQBCZ/dg1I1koOqTzfLX1UjMUFKV3bNbXsI5t1Fh8oqjSSO2C
-	 AjKDz6+tdy/FHJ/f17Bwbosn5FD01v0nnYUPLPgGVqLBK7OikTsabKahhLcIVApYGNLIp
-	 pd6dYwh57kFCvdJXVKfBorS2SxwzdhpUmHpd17ZV/zgddZef51H/INTbTnYCt5LplE/tV
-	 2c0Q773BEmP24MgtOz8XdRKYw01qQ9UdHoxpc1A9ipCof9eQNwdIl1Bu+Rm5kmoyQHtkC
-	 iRYQSCnADnEnx25EmbyLtHxUCDfgLrOGILPQM6MgnMcCPocX7iC+CautkHFRpYIVy+A==
+	bh=wwmqny+lpz5R2hYgAgkD9bs/Z5klbGHgSoSsjo4AoKA=;
+	b=jjYK8E8kvhRl2FM7q0k6DU4tOkNLjgxiH7Y2L9MrDUL5Fp+j3hYTWsSgl/A4La1/qdhi
+	 nNquA6HUu3avcffJaPsmwwrr8U5FMTfHQn6piGz9MLFyBI5BPFsHrRfdD9ckb9sQ6y+LV
+	 9WoK2rMSz8txsQ+2ol06CVKg0X4Pz8XqiBm15xoF6Jlgvcn7KIXI4/M21lxWbBen1UBaS
+	 nIsSO3ScAabrypP2E9rtGDbm6WxJcRyBdGjPDcJavLT/KLlqjfHOD/7wpSiW0czHR8mWr
+	 bJuM5KOnxKA5pZubh5ArkNKMeAEkANCHnq6pSBaAnWaX0poAkwRfyFavCw070jWsjFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EIjRMBP/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lyl7pkHz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8AA606A31D;
-	Thu, 10 Dec 2026 14:31:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12974606A31D;
+	Thu, 10 Dec 2026 14:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EIjRMBP/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6499E1F00A04;
-	Thu, 10 Dec 2026 14:31:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lyl7pkHz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A1941F0092B;
+	Thu, 10 Dec 2026 14:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913061;
-	bh=AFLhcY4hs6G/evDL9iaTgjUC6cidwGctYQCknzjOBMI=;
+	s=korg; t=1796913064;
+	bh=wwmqny+lpz5R2hYgAgkD9bs/Z5klbGHgSoSsjo4AoKA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EIjRMBP/y2rIlkcjLvcqb4PJAR1CIqd/+RDvnDR1xr/mDrfHZdNoi1pwaqCfhTfhd
-	 7SeonvqhQXYle5m33ZQChnLxvDFYSzikee+2z5Su3IMFyaBMiFVy3Gzt2uwufmMkTr
-	 D1jIZlR129MDzIGV1LApIlDrc/nhhdLKE8jE2rZg=
+	b=lyl7pkHzkl2Pr7qc885nr1tnNf4R3AXpjP4VbilMJ6yF2TOoFocE00QePkVKsU+r2
+	 G4rl7YRSs6fqZnsQFQpSalF2kP4/g32YJMz023WhRojW1RLWIRYdPYkDoLX8rwcLYc
+	 uCp4Z+lSPos4SdIvE1xKPbz00jxwha6az96MVT/U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qiqi Liu <liuqiqi@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Zi Yan <ziy@nvidia.com>,
+	Kang Chen <k.chen@smail.nju.edu.cn>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 379/588] mm/page_alloc: apply per-task GFP context in bulk allocator
-Date: Thu, 10 Dec 2026 14:37:31 +0100
-Message-ID: <20261210134041.655152386@linuxfoundation.org>
+Subject: [PATCH 6.18 380/588] sched_ext: make DSQ iterator stay drained after NULL
+Date: Thu, 10 Dec 2026 14:37:32 +0100
+Message-ID: <20261210134041.680300725@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -74,57 +68,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qiqi Liu <liuqiqi@kylinos.cn>
+From: Kang Chen <k.chen@smail.nju.edu.cn>
 
-[ Upstream commit 1372648980b8524a5747a2732e90b20d3db10c3c ]
+[ Upstream commit fcbff7b56a881bbe041b6c5ba12831a3c1ac1bb4 ]
 
-alloc_pages_bulk_noprof() does not call current_gfp_context(), so per-task
-scoped allocation constraints (PF_MEMALLOC_NOIO, PF_MEMALLOC_NOFS,
-PF_MEMALLOC_PIN) are not applied on the bulk fast path.
+nldsq_cursor_next_task() unlinks the iteration cursor when it reaches the
+end of the DSQ.  A later call sees list_empty(&cursor->node), starts
+from the DSQ head again, and returns the first task of the same
+iteration.
 
-By ignoring PF_MEMALLOC_NOIO and PF_MEMALLOC_NOFS, the allocation can
-theoretically result in a deadlock.
+The verifier relies on the iterator contract that once next() returns
+NULL it keeps returning NULL: process_iter_next_call() marks the
+iterator DRAINED and treats the result of later next() calls as the
+constant zero.  A restarted DSQ iteration therefore hands the BPF
+program a task pointer while the verifier believes R0 == 0.
 
-Ignoring PF_MEMALLOC_PIN also has consequences: without clearing
-__GFP_MOVABLE, prepare_alloc_pages() selects MIGRATE_MOVABLE for the PCP
-list, and a task with PF_MEMALLOC_PIN set receives movable pages from the
-bulk allocator.  Once pinned, these pages can no longer be migrated but
-remain in MOVABLE pageblocks, violating the mobility contract.  This can
-increase fragmentation and interfere with compaction or contiguous-memory
-allocations, eventually surfacing as higher allocation latency or
-allocation failures under memory pressure.
+Remember the drained state in the cursor flags and return NULL on every
+later next() call.  The cursor has spare flag bits and the BPF-visible
+iterator layout is unchanged.
 
-Found via review of the bulk allocation tracepoint hooks [1].
-
-Link: https://sashiko.dev/#/patchset/20260907120949.418450-1-liuqiqi%40kylinos.cn
-Link: https://lore.kernel.org/all/20260907120949.418450-1-liuqiqi@kylinos.cn/ [1]
-Link: https://lore.kernel.org/20260915074928.327471-1-liuqiqi@kylinos.cn
-Fixes: 387ba26fb1cb ("mm/page_alloc: add a bulk page allocator")
-Signed-off-by: Qiqi Liu <liuqiqi@kylinos.cn>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Zi Yan <ziy@nvidia.com>
+Fixes: 650ba21b131e ("sched_ext: Implement DSQ iterator")
+Signed-off-by: Kang Chen <k.chen@smail.nju.edu.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Moved the logic inline into bpf_iter_scx_dsq_next() because the helper nldsq_cursor_next_task() doesn't exist here, and dropped the HAS_REENQ enum context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/page_alloc.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/ext.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 72d45fe02661e..132eb5f43a428 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -5261,6 +5261,7 @@ unsigned long alloc_pages_bulk_noprof(gfp_t gfp, int preferred_nid,
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index bfeced00518fc..5856ae05d7322 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -436,11 +436,13 @@ enum scx_dsq_iter_flags {
+ 	/* iterate in the reverse dispatch order */
+ 	SCX_DSQ_ITER_REV		= 1U << 16,
  
- 	/* May set ALLOC_NOFRAGMENT, fragmentation will return 1 page. */
- 	gfp &= gfp_allowed_mask;
-+	gfp = current_gfp_context(gfp);
- 	if (!prepare_alloc_pages(gfp, 0, preferred_nid, nodemask, &ac, &gfp, &alloc_flags))
- 		goto out;
++	__SCX_DSQ_ITER_DRAINED		= 1U << 28,
+ 	__SCX_DSQ_ITER_HAS_SLICE	= 1U << 30,
+ 	__SCX_DSQ_ITER_HAS_VTIME	= 1U << 31,
  
+ 	__SCX_DSQ_ITER_USER_FLAGS	= SCX_DSQ_ITER_REV,
+ 	__SCX_DSQ_ITER_ALL_FLAGS	= __SCX_DSQ_ITER_USER_FLAGS |
++					  __SCX_DSQ_ITER_DRAINED |
+ 					  __SCX_DSQ_ITER_HAS_SLICE |
+ 					  __SCX_DSQ_ITER_HAS_VTIME,
+ };
+@@ -6428,7 +6430,7 @@ __bpf_kfunc struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *i
+ 	struct task_struct *p;
+ 	unsigned long flags;
+ 
+-	if (!kit->dsq)
++	if (!kit->dsq || (kit->cursor.flags & __SCX_DSQ_ITER_DRAINED))
+ 		return NULL;
+ 
+ 	raw_spin_lock_irqsave(&kit->dsq->lock, flags);
+@@ -6454,6 +6456,12 @@ __bpf_kfunc struct task_struct *bpf_iter_scx_dsq_next(struct bpf_iter_scx_dsq *i
+ 			list_move(&kit->cursor.node, &p->scx.dsq_list.node);
+ 	} else {
+ 		list_del_init(&kit->cursor.node);
++		/*
++		 * The verifier relies on an iterator which returned NULL to
++		 * keep returning NULL (see process_iter_next_call()), so
++		 * remember the drained state.
++		 */
++		kit->cursor.flags |= __SCX_DSQ_ITER_DRAINED;
+ 	}
+ 
+ 	raw_spin_unlock_irqrestore(&kit->dsq->lock, flags);
 -- 
 2.53.0
 
