@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912488;
-	b=gn2BO7U944eCkSbwjob9NT17tsK4YVl3cjqsdbtU4MdLaLNMoLgWGbjhG1so/SI5lRvY
-	 B1xEo/gmreN0Jnj4YI9ghzJLqar/upKX7qTgO1iepP9THRQRSFraiL0xNIFJtZS0Zblwv
-	 xWE1F/b1xLNvs07mnrypy0YrEp1n8vv/4GCc3x11ijBkMM+KA2j7Fjau70/BXmC6hU7z0
-	 R6b4h3pnV6CyW0cUXcrAErs5ON5icFsLfXlh5yH1ZWL+FoH2UYKZmulWE8eVBzdgE0mTW
-	 cHFl6xGASfOGgt82IbOUXkPg/mrMf6zsRUaY3eVP7XAhs/Ll58Wg6LZRAtiIRvZOCtg==
+	t=1796912491;
+	b=F9Cx/EVeXhtOXGIBpj6q38pkiVsk2R2yJstrtQhuGnEAPtGiYJRjruSBAdOCP3yYS9dP
+	 EUub33RE9jAY1KABihz6/S94uQNG02dOLnWiUUUxJjyhAOUuhNRuC+QYXDXfbqTeBwn8M
+	 PWBLjf/zN2NNV63Z4Mc1gDprbrO/jiFkHAg0xdU67V5g7MRtZG/NHkMSmcDjdgKkPiuYH
+	 nVMcy+29OiYpFPXtJZo0GZGVznj5yDYCdy3/3J3zkP6jWTMaZswqDRCs4BkIbulH4D2EH
+	 YjSShqZUUl0JN1cCcetYlfTXu2xJFb3ZXP49RKgSi5kvBRjcbbGa2TvpYpalow823QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912491;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wn/e4zOefSg7z65Y4DLpzC9a5NS6yO5MbEUUFVGCI6U=;
-	b=q57tGc3NRT62EctBlHXf1d2/p9xq+sW3415e+laI8RuFjraYzbDGxT4bxEWJQLhbdsQk
-	 S3wGbxH5EX8GhqqIYLmFD6cm8p/Az2lg1OmlWp/+lGvrm5h4HIElmbMmJifAC9Gal6Abw
-	 7+QFOzDNLSTiwsqAyKD79C9AfoXR2WrPPBMnwPMSBWdQ+u1urIAmp8ST+nniylGGGkGDF
-	 EBKmFHT+ASiiTkgXreXiGi09Q/l50aeTj/NbHtM9zLJZE9U5OklCJ4FVg9qXAlzIryWqQ
-	 tVOd3Hdz6JwnmBxZ01iM8TzAQqx78dAxUOQeJRSbQt2iSJ4jWaDHPIbVhBgmexGeL9A==
+	bh=1z1NQgTxU95vWYKmwu1pIyyqHpiiZVhWsOniS8b5Bzw=;
+	b=0WQMABzfz3tU5ORB/LaO0OYTjD6zbiATYXgqXq1nCHzlEzRnXYGvmxLim6PIWMAm77pR
+	 ivpQu9l32Zsx05Wsxd8NDxWr6EN9hj71zGgW31R3t2KyaaEtFdVdICh9DfnyAl34I0uMh
+	 v0ubwY38j/vNY6c44FqL0RQcq/fb74Wb3zLprFiMo7E+s4nCts3Pt5VQYQJa49xb7YIRX
+	 ++rjJVZ+XAI6GqN/nGV4OVapo/8x+marTsVlsgn8Hx0EWI0EB4aOZwdIcDbrywBml082U
+	 SCCTEoEEBRo0h27lgYO9tKhbw4scWbxVhaRPVhHNT76oH27WBvM5lqtZapvSBjc9cZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzhK9N3f;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTQNagti;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52802606A6A3;
-	Thu, 10 Dec 2026 14:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B90D606A69C;
+	Thu, 10 Dec 2026 14:21:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzhK9N3f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 956F71F00A1B;
-	Thu, 10 Dec 2026 14:21:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aTQNagti
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F6B11F00A15;
+	Thu, 10 Dec 2026 14:21:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912488;
-	bh=wn/e4zOefSg7z65Y4DLpzC9a5NS6yO5MbEUUFVGCI6U=;
+	s=korg; t=1796912490;
+	bh=1z1NQgTxU95vWYKmwu1pIyyqHpiiZVhWsOniS8b5Bzw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DzhK9N3fk0MyjMmTQ/NnVD0twxY05YakxKlrpnWPjFDk/7GwFBw+AIU4LOOpAmMbQ
-	 ZI+bxVtpEl/Gon8w9TkUS90ny+Bmo+HkFHysPOo2XMiBkS+EJvRGs6dW/B0dXin0gV
-	 zGgFM6xFKW7ntvRGzJSImTHmVNOQhGn5YzFmcAhU=
+	b=aTQNagtipRmf3LDvrG3+hTANIxPQ8AkJcw+L7bhsYNBbB+cIwJDzEJqZK+yu4ckvq
+	 ZpZUr52Hm1I1h6VGU2rBCkGHUCKYiIIIa48jl2qx44E4c7gMO+dth3gL+o/1RlOBSk
+	 2r3BHC/LOXscW+onmtsDFO68x7TH1c7rxaocB54w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 332/588] Bluetooth: SMP: Protect LTK encryption with RCU
-Date: Thu, 10 Dec 2026 14:36:44 +0100
-Message-ID: <20261210134040.534602421@linuxfoundation.org>
+Subject: [PATCH 6.18 333/588] bpf: Emit timed may_goto for JITed progs only
+Date: Thu, 10 Dec 2026 14:36:45 +0100
+Message-ID: <20261210134040.558471245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,140 +67,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit add463a65802bb117e4a17b8c00d747fa70399fc ]
+[ Upstream commit 1ddffb57b36239e84b8224b12e34b87f6031b29c ]
 
-smp_ltk_encrypt() checks the security level of the LTK returned by
-hci_find_ltk() and then starts encryption with its EDIV, Rand, value
-and key size. The finder ends its RCU read-side section before
-returning the borrowed entry, and neither caller holds hdev->lock: the
-SMP Security Request handler runs from the receive path, and
-setsockopt(BT_SECURITY) reaches smp_conn_security() with only the
-socket and channel locks held.
+The timed form of may_goto calls arch_bpf_timed_may_goto(). This function
+takes its argument and returns its result in BPF_REG_AX, in a register of
+the cpu. Only JITed code can call it.
 
-MGMT_OP_LOAD_LONG_TERM_KEYS can therefore free the LTK in between:
+The verifier emits the timed form when the arch has a JIT that supports it.
+It does not look at the prog. With CONFIG_BPF_JIT_ALWAYS_ON=n the
+interpreter can run such a prog: the JIT is off, or it fails. The
+interpreter calls the function like a helper. The function takes what the C
+code left in that register for a pointer, and bpf_check_timed_may_goto()
+reads and writes through it.
 
-  Socket security request          Management / RCU reclamation
-  smp_ltk_encrypt()
-    key = hci_find_ltk()
-                                   load_long_term_keys()
-                                     hci_dev_lock(hdev)
-                                     hci_smp_ltks_clear(hdev)
-                                       list_del_rcu(), kfree_rcu()
-                                     hci_dev_unlock(hdev)
-                                   grace period ends, key is freed
-    smp_ltk_sec_level(key)
-    hci_le_start_enc(hcon, key->ediv, key->rand, key->val, ...)
+Emit the timed form only when the prog asks for a JIT, and make the JIT
+mandatory for such a prog. All other progs get the form that counts down
+from BPF_MAX_LOOPS.
 
-Keep an RCU read-side section across the lookup and every use of the
-key. hci_le_start_enc() copies the key into the command and queues it
-with a GFP_ATOMIC allocation, so the whole sequence can stay inside the
-section.
+One test of verifier_may_goto_1 shows the insns of the timed form. Load it
+only when progs are JITed.
 
-KFENCE reported this on a test kernel where the socket thread was
-paused after the lookup until the RCU callback had freed the key.
-
-KFENCE report as below:
-
-    ==================================================================
-    BUG: KFENCE: use-after-free read in smp_ltk_encrypt.isra.0+0xf3/0x370
-
-    Use-after-free read at 0x00000000c45332eb (in kfence-#128):
-     smp_ltk_encrypt.isra.0+0xf3/0x370
-     smp_conn_security+0x489/0x9d0
-     l2cap_sock_setsockopt+0x1bbe/0x2300
-     do_sock_setsockopt+0x1fb/0x430
-     __sys_setsockopt+0x106/0x180
-     __x64_sys_setsockopt+0xc2/0x160
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    kfence-#128: 0x00000000d45af9b0-0x0000000053c1365e, size=72, cache=kmalloc-96
-
-    allocated by task 533 on cpu 0 at 50.484258s (0.449177s ago):
-     hci_add_ltk+0x1f5/0x3a0
-     load_long_term_keys+0x6ea/0x930
-     hci_sock_sendmsg+0x128b/0x22e0
-     sock_write_iter+0x4c0/0x550
-     vfs_write+0x637/0x1010
-     ksys_write+0x1b7/0x200
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    freed by task 0 on cpu 0 at 50.846944s (0.093664s ago):
-     __rcu_free_sheaf_prepare+0x261/0x2a0
-     rcu_free_sheaf_nobarn+0x1d/0x50
-     rcu_core+0x661/0x1d10
-     handle_softirqs+0x201/0x930
-     __irq_exit_rcu+0x110/0x1e0
-     irq_exit_rcu+0xe/0x20
-     sysvec_apic_timer_interrupt+0x6c/0x80
-     asm_sysvec_apic_timer_interrupt+0x1a/0x20
-     pv_native_safe_halt+0xf/0x20
-     default_idle+0x9/0x10
-     default_idle_call+0x6c/0xb0
-     do_idle+0x3a7/0x650
-     cpu_startup_entry+0x54/0x60
-     rest_init+0x15e/0x2b0
-     start_kernel+0x412/0x4b0
-     x86_64_start_reservations+0x18/0x30
-     x86_64_start_kernel+0x111/0x120
-     common_startup_64+0x13e/0x158
-
-    CPU: 2 UID: 0 PID: 534 Comm: l2cap-ltk-actor Not tainted 7.2.0-rc6-pmb-bt-functional-v1+ #5 PREEMPT(lazy)
-    Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-    ==================================================================
-
-Fixes: 988c5997d320 ("Bluetooth: Use the LTK after receiving a LE Security Request")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: adjusted context because this tree uses &hcon->flags in the test_and_set_bit() and clear_bit() calls where upstream uses hcon->flags. ]
+Fixes: e723608bf428 ("bpf: Add verifier support for timed may_goto")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261031215543.682284-2-alexei.starovoitov@gmail.com
+[ sashal: Moved the fixup changes from fixups.c into do_misc_fixups() in verifier.c and used the older is_may_goto_insn() helper name. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ kernel/bpf/verifier.c                                   | 9 ++++++---
+ tools/testing/selftests/bpf/progs/verifier_may_goto_1.c | 1 +
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index d54e45484d248..df4bc0733b133 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -2248,16 +2248,20 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
- {
- 	struct smp_ltk *key;
- 	struct hci_conn *hcon = conn->hcon;
-+	bool ret = false;
-+
-+	rcu_read_lock();
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index c21799fbaf341..60d998aa34366 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -22830,6 +22830,8 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+ 	struct bpf_subprog_info *subprogs = env->subprog_info;
+ 	u16 stack_depth = subprogs[cur_subprog].stack_depth;
+ 	u16 stack_depth_extra = 0;
++	/* arch_bpf_timed_may_goto() takes and returns AX in a cpu register: for JITs only */
++	bool timed_may_goto = prog->jit_requested && bpf_jit_supports_timed_may_goto();
  
- 	key = hci_find_ltk(hcon->hdev, &hcon->dst, hcon->dst_type, hcon->role);
- 	if (!key)
--		return false;
-+		goto unlock;
+ 	if (env->seen_exception && !env->exception_callback_subprog) {
+ 		struct bpf_insn *patch = insn_buf;
+@@ -23088,7 +23090,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+ 			goto next_insn;
+ 		}
  
- 	if (smp_ltk_sec_level(key) < sec_level)
--		return false;
-+		goto unlock;
+-		if (is_may_goto_insn(insn) && bpf_jit_supports_timed_may_goto()) {
++		if (is_may_goto_insn(insn) && timed_may_goto) {
+ 			int stack_off_cnt = -stack_depth - 16;
+ 			/*
+ 			 * AX is used as an argument to pass in stack_off_cnt
+@@ -23118,6 +23120,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+ 			 * after subtraction, rinse and repeat.
+ 			 */
+ 			stack_depth_extra = 16;
++			prog->jit_required = 1;
+ 			cnt = may_goto_expand(insn_buf, insn->off, stack_off_cnt,
+ 					      tail, ARRAY_SIZE(tail));
  
-+	ret = true;
- 	if (test_and_set_bit(HCI_CONN_ENCRYPT_PEND, &hcon->flags))
--		return true;
-+		goto unlock;
+@@ -23677,7 +23680,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
  
- 	hci_le_start_enc(hcon, key->ediv, key->rand, key->val, key->enc_size);
- 	hcon->enc_key_size = key->enc_size;
-@@ -2265,7 +2269,9 @@ static bool smp_ltk_encrypt(struct l2cap_conn *conn, u8 sec_level)
- 	/* We never store STKs for initiator role, so clear this flag */
- 	clear_bit(HCI_CONN_STK_ENCRYPT, &hcon->flags);
+ 	env->prog->aux->stack_depth = subprogs[0].stack_depth;
+ 	for (i = 0; i < env->subprog_cnt; i++) {
+-		int delta = bpf_jit_supports_timed_may_goto() ? 2 : 1;
++		int delta = timed_may_goto ? 2 : 1;
+ 		int subprog_start = subprogs[i].start;
+ 		int stack_slots = subprogs[i].stack_extra / 8;
+ 		int slots = delta, cnt = 0;
+@@ -23691,7 +23694,7 @@ static int do_misc_fixups(struct bpf_verifier_env *env)
+ 		}
  
--	return true;
-+unlock:
-+	rcu_read_unlock();
-+	return ret;
- }
+ 		stack_depth = subprogs[i].stack_depth;
+-		if (bpf_jit_supports_timed_may_goto()) {
++		if (timed_may_goto) {
+ 			insn_buf[cnt++] = BPF_ST_MEM(BPF_DW, BPF_REG_FP, -stack_depth,
+ 						     BPF_MAX_TIMED_LOOPS);
+ 			insn_buf[cnt++] = BPF_ST_MEM(BPF_DW, BPF_REG_FP, -stack_depth + 8, 0);
+diff --git a/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c b/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c
+index 6d1edaef92138..b4cccb429c943 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c
++++ b/tools/testing/selftests/bpf/progs/verifier_may_goto_1.c
+@@ -76,6 +76,7 @@ __naked void may_goto_batch_1(void)
  
- bool smp_sufficient_security(struct hci_conn *hcon, u8 sec_level,
+ SEC("raw_tp")
+ __description("may_goto batch with offsets 2/0")
++__load_if_JITed()
+ __arch_x86_64
+ __arch_s390x
+ __arch_arm64
 -- 
 2.53.0
 
