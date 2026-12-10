@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915699;
-	b=Poln1ASybqXhNom7Xp5S4TKOl5AMYf6yJ+hCCMclfDJ+yeyD3Uur6yQ2oML5A9Lb4UYX
-	 XeXJx4Aqnc4IRc74Xpdso2t5sjun7ft8lV889VUbWbUMGC2jM9bUwDhbxkFUYcnsk2VnL
-	 v8Fj/3yVMvboB5sNNIjp5YKf4jKpJfp8NPkvDOUoll40MjtIqxbwCC6Nf8MKCU0gnKr+3
-	 /ASRZboJwP9HM6HyUGVN3WbHelQLUeLEZgLGhU6V8VnUmXifrV/Jqyrz6seZqYt+EXfSW
-	 zcRClqHSO8csifQSce8omRxXnChJlQ5B2V2LGQ9d1jCDgedDY43YeKZlUz3zShbZzkQ==
+	t=1796915704;
+	b=MD9hnTak15XasMbwqjyukzAl1XKoNSvfJS0mXdW5ulJ3fMRyEsphb0er8ybNWmeF4XDE
+	 ZuptRXw/J01cOm09j/aMWeAhwffWNY4AF0XfZ4OCPT/nNxfqyC6c+WIhgDtpGGc5jlLry
+	 vXbPlTzhRsSQv7b/TRL9TpY+U7wBp7HWFVuARo6VSypj6Fq3Q57W6u+xD1BG4SkDv1MTQ
+	 ynWTExvEy8MRKQc/fL2Ft9Eo9ISKD1EfshG0o2+AglRgp9DVPPZj+Sf4PdM5xbj7mKa08
+	 MuzEKVssHIPoG+RHsmGm3DsnNpe/pLFOO5mbtt+PH2qQqZjy+hFkJpaKs3a3CNDuQVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9D4Xhi+nDS86w4GRHhpZV5WAS99sL5eGbYOQ3y/gv50=;
-	b=VVFkDRuuk65QN6YGUWdgLVPpuiNwdBm3B7lUnC6+5ST8VyMw5JaleTbCOpFn9kj4F5o3
-	 w3XDbRwkt/5nfCPJCrwk9g5CykKgZAwVjnRIWuRYMt5IQ1Ht8NFeMSDyMlcVcBMFve0cu
-	 Tu3UKfnXQ65/m/CQvyu9HIpn/kaOSFhDnpgSJAN8qi1PM7Xq4OM3sJqa6z62nxkLqQNpZ
-	 4VJdSrx8aqrfO10xi4gxMMAXOyc8wGNJRyrZTZ6Td4Il8kUEtq/okfkspnZvmGDzc+b4h
-	 kUiukBvS3izQ2U9XDGmifitw30/GNa04f3fVTmEjQhDriFtqVEJLzGqdmfBdg3CJcSg==
+	bh=CV4+gudRI7dsReTCmVclmL8AM2JV1GC90dzF4znkLDE=;
+	b=bBDHzImKbQaoIPjD2A/zR+IG9kkgIWGhJut8d9df+DDv3OwpjjOZ2nJQjkeYIxNL0j5O
+	 8Gzex7xO6qiPnqA78uSXIb9oKD7A1UtuVHS9xL1+X2TtvFuq9PT+nrk7jooY07ZULwOuX
+	 Ka/TUriolHNQ9Pvr01lISwKZnYa6qXClSIwml9BOqJuYgEDbXX8iw+OJ8/5i6v/vyHa2e
+	 2zR1uujUkQyqaPb5ODW8PT1JZvWmN2MBIjkokWit02eOi4Au7b0Xt02R+iV/m9I2UT2uW
+	 SIaHs9+AZo5SQvaLa1RNZ5e9UWtUrXHhclWtjcLOyeNBJgQimEm5GxFAWSzDka9Fk0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDkYosBF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGYEVLwi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796BC606A31A;
-	Thu, 10 Dec 2026 15:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1063606A325;
+	Thu, 10 Dec 2026 15:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDkYosBF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BB2A1F0092B;
-	Thu, 10 Dec 2026 15:14:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hGYEVLwi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A1551F0092B;
+	Thu, 10 Dec 2026 15:15:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915699;
-	bh=9D4Xhi+nDS86w4GRHhpZV5WAS99sL5eGbYOQ3y/gv50=;
+	s=korg; t=1796915704;
+	bh=CV4+gudRI7dsReTCmVclmL8AM2JV1GC90dzF4znkLDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nDkYosBFAGbFPn0ybFjUf/xVFW5KiEOy7z3IQJS6Xy7+8wGi3kO4LNJ2Ldt4qG0ib
-	 awuSWEkEfrx5QJAKgZ1d5PmdrmUQGaXS/nxGwyXoWoLfZ8OHhrN17h4zWI2Q25SLNw
-	 kNAcx1NIpeQPpNifoVcTjXGpYJd+ab1V0eFRI6Ws=
+	b=hGYEVLwip7S4xSX5hqrY+3SyjaaZBX48FggKnRkvkL2t39+qnhq8/rdlcHyR5hrce
+	 9TqW9eMeqeSfs2LRcsKa5DVNiNOY8PcyuHz3pbO8HwyY+/whAsrSCzocq1W0kBKgEP
+	 wrMuIDgbwyOjNpMnTce4WTDvq4t6ZuCLRsJuPB7c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hassan Sultan <hassansultan@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 125/502] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
-Date: Thu, 10 Dec 2026 14:34:33 +0100
-Message-ID: <20261210134026.520161862@linuxfoundation.org>
+	Ilya Maximets <i.maximets@ovn.org>,
+	Kyle Zeng <kylebot@openai.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.6 126/502] net: openvswitch: make transport checksums writable
+Date: Thu, 10 Dec 2026 14:34:34 +0100
+Message-ID: <20261210134026.546647335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,160 +68,211 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Willem de Bruijn <willemb@google.com>
+From: Kyle Zeng <kylebot@openai.com>
 
-commit ab5b219a7340b0083fca4ea4d55409d126512856 upstream.
+commit a428e36d7c614bf147c0b02253bd071d21f3c910 upstream.
 
-skb_segment_list() keeps the original headers and checksum state of the
-frag_list members. It ignores the checksum features and does not set up
-the SKB_GSO_CB() checksum state. This breaks:
+OVS can still rewrite an IP address after transport-header extraction
+fails. The checksum helpers check skb->len, which includes non-linear
+data, before directly accessing the L4 checksum. If the transport header
+was not pulled into the linear head, the checksum update can read or
+write beyond it.
 
-1. Outer tunnel checksums. __skb_udp_tunnel_segment() and
-   gre_gso_segment() compute these with gso_make_checksum(), which
-   reads stale SKB_GSO_CB() state, and needs an inner payload sum that
-   skb_segment_list() does not compute.
+Call skb_ensure_writable() before IPv4 TCP/UDP and IPv6 TCP/UDP/ICMPv6
+checksum updates. Save the original addresses and reload header pointers,
+since even a failed pull can move the skb head.
 
-2. CHECKSUM_PARTIAL packets, e.g., from veth or tun, sent to a device
-   without checksum offload. Unlike skb_segment(), skb_segment_list()
-   does not resolve these.
+Keep failures nonfatal to preserve the existing policy of rewriting IP
+addresses when the transport header is unavailable. A failed pull or
+unshare may leave a stale checksum or CHECKSUM_PARTIAL seed; the receiver
+may discard the packet.
 
-Extend the existing fallback to skb_segment() for modified geometry and
-SKB_GSO_DODGY, from
-commit 17bd3bd82f9f ("net: gso: fix tcp fraglist segmentation after pull
-from frag_list"), to when:
+The issue was found by an LLM.
 
-- skb_tnl_header_len() is non-zero: UDP, GRE and MPLS tunnels (case 1).
-- the features cannot checksum a CHECKSUM_PARTIAL packet (case 2).
-- skb->encapsulation is set: encapsulations not seen by
-  skb_tnl_header_len(). For example, ESP with xfrm offload in transport
-  mode, as skb_segment_list() does not copy the ESP header and IV to
-  the frag_list members. IPIP and SIT are excluded too, for simplicity.
-
-Share this test between TCP and UDP in skb_gso_fraglist_ok().
-
-This moves some correctly handled tunnel traffic to the slower
-skb_segment(). Fraglist GRO is off by default.
-
-Discovered through analysis by an LLM. Reproduced on an unmodified
-kernel and verified with LLM-generated reproducers in virtme-ng.
-
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
+Fixes: ccb1352e76cf ("net: Add Open vSwitch kernel components.")
+Fixes: 3fdbd1ce11e5 ("openvswitch: add ipv6 'set' action")
+Suggested-by: Ilya Maximets <i.maximets@ovn.org>
 Cc: stable@vger.kernel.org
-Reported-by: Hassan Sultan <hassansultan@google.com>
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Reviewed-by: Ilya Maximets <i.maximets@ovn.org>
+Link: https://patch.msgid.link/20261120191115.39932-1-kylebot@openai.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261120044733.222627-3-willemdebruijn.kernel@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/gso.h        |   33 +++++++++++++++++++++++++++++++++
- net/ipv4/tcp_offload.c   |    5 ++---
- net/ipv4/udp_offload.c   |    5 +++--
- net/ipv6/tcpv6_offload.c |    6 +++---
- 4 files changed, 41 insertions(+), 8 deletions(-)
+ net/openvswitch/actions.c |   80 +++++++++++++++++++++++++++++-----------------
+ 1 file changed, 52 insertions(+), 28 deletions(-)
 
---- a/include/net/gso.h
-+++ b/include/net/gso.h
-@@ -3,6 +3,7 @@
- #ifndef _NET_GSO_H
- #define _NET_GSO_H
- 
-+#include <linux/netdevice.h>
- #include <linux/skbuff.h>
- 
- /* Keeps track of mac header offset relative to skb->head.
-@@ -37,6 +38,38 @@ static inline int skb_tnl_header_len(con
- 		SKB_GSO_CB(inner_skb)->mac_offset;
+--- a/net/openvswitch/actions.c
++++ b/net/openvswitch/actions.c
+@@ -343,20 +343,22 @@ static int pop_nsh(struct sk_buff *skb,
+ 	return 0;
  }
  
-+/**
-+ * skb_gso_fraglist_ok - test whether skb_segment_list() can segment an skb
-+ * @skb: SKB_GSO_FRAGLIST skb to segment
-+ * @features: features for the output path
-+ * @hdrlen: transport header length
-+ * @proto: network protocol, for checksum offload
-+ *
-+ * Return: false if the skb must be passed to the more general skb_segment().
-+ */
-+static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
-+				       netdev_features_t features,
-+				       unsigned int hdrlen, __be16 proto)
-+{
-+	/* Geometry modified, e.g., by a pull from frag_list */
-+	if (skb_pagelen(skb) - hdrlen != skb_shinfo(skb)->gso_size)
-+		return false;
-+
-+	if (skb_shinfo(skb)->gso_type & SKB_GSO_DODGY)
-+		return false;
-+
-+	/* Tunnel headers and outer checksums are not rebuilt */
-+	if (skb->encapsulation || skb_tnl_header_len(skb))
-+		return false;
-+
-+	/* Checksums are not resolved in software */
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    !can_checksum_protocol(features, proto))
-+		return false;
-+
-+	return true;
-+}
-+
- static inline int gso_pskb_expand_head(struct sk_buff *skb, int extra)
+-static void update_ip_l4_checksum(struct sk_buff *skb, struct iphdr *nh,
+-				  __be32 addr, __be32 new_addr)
++static void update_ip_l4_checksum(struct sk_buff *skb, __be32 addr,
++				  __be32 new_addr)
  {
- 	int new_headroom, headroom;
---- a/net/ipv4/tcp_offload.c
-+++ b/net/ipv4/tcp_offload.c
-@@ -105,11 +105,10 @@ static struct sk_buff *tcp4_gso_segment(
- 		return ERR_PTR(-EINVAL);
+-	int transport_len = skb->len - skb_transport_offset(skb);
++	struct iphdr *nh = ip_hdr(skb);
  
- 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
--		struct tcphdr *th = tcp_hdr(skb);
- 		int err;
+ 	if (nh->frag_off & htons(IP_OFFSET))
+ 		return;
  
--		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
--		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
-+		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
-+					htons(ETH_P_IP)))
- 			return __tcp4_gso_segment_list(skb, features);
+ 	if (nh->protocol == IPPROTO_TCP) {
+-		if (likely(transport_len >= sizeof(struct tcphdr)))
++		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
++						sizeof(struct tcphdr))))
+ 			inet_proto_csum_replace4(&tcp_hdr(skb)->check, skb,
+ 						 addr, new_addr, true);
+ 	} else if (nh->protocol == IPPROTO_UDP) {
+-		if (likely(transport_len >= sizeof(struct udphdr))) {
++		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
++						sizeof(struct udphdr)))) {
+ 			struct udphdr *uh = udp_hdr(skb);
  
- 		err = skb_cow_head(skb, 0);
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -358,8 +358,9 @@ struct sk_buff *__udp_gso_segment(struct
- 		 * the frag_list skbs still have the IP family we segment for,
- 		 * as their network headers are not rebuilt.
- 		 */
--		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
--		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
-+		if (skb_gso_fraglist_ok(gso_skb, features, sizeof(*uh),
-+					is_ipv6 ? htons(ETH_P_IPV6) :
-+						  htons(ETH_P_IP)) &&
- 		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
- 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
+ 			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
+@@ -369,32 +371,37 @@ static void update_ip_l4_checksum(struct
+ 	}
+ }
  
---- a/net/ipv6/tcpv6_offload.c
-+++ b/net/ipv6/tcpv6_offload.c
-@@ -8,6 +8,7 @@
- #include <linux/indirect_call_wrapper.h>
- #include <linux/skbuff.h>
- #include <net/gro.h>
-+#include <net/gso.h>
- #include <net/protocol.h>
- #include <net/tcp.h>
- #include <net/ip6_checksum.h>
-@@ -107,11 +108,10 @@ static struct sk_buff *tcp6_gso_segment(
- 		return ERR_PTR(-EINVAL);
+-static void set_ip_addr(struct sk_buff *skb, struct iphdr *nh,
+-			__be32 *addr, __be32 new_addr)
++/* May move the skb head; callers must reload packet pointers. */
++static void set_ip_addr(struct sk_buff *skb, __be32 new_addr, bool saddr)
+ {
+-	update_ip_l4_checksum(skb, nh, *addr, new_addr);
+-	csum_replace4(&nh->check, *addr, new_addr);
++	__be32 old_addr = saddr ? ip_hdr(skb)->saddr : ip_hdr(skb)->daddr;
++
++	update_ip_l4_checksum(skb, old_addr, new_addr);
++	csum_replace4(&ip_hdr(skb)->check, old_addr, new_addr);
++
+ 	skb_clear_hash(skb);
+ 	ovs_ct_clear(skb, NULL);
+-	*addr = new_addr;
++
++	if (saddr)
++		ip_hdr(skb)->saddr = new_addr;
++	else
++		ip_hdr(skb)->daddr = new_addr;
+ }
  
- 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
--		struct tcphdr *th = tcp_hdr(skb);
- 		int err;
++/* Neither addr nor new_addr may point into the skb, since
++ * skb_ensure_writable() can move the skb head even on failure.
++ */
+ static void update_ipv6_checksum(struct sk_buff *skb, u8 l4_proto,
+ 				 __be32 addr[4], const __be32 new_addr[4])
+ {
+-	int transport_len;
+-
+-	if (l4_proto == NEXTHDR_FRAGMENT)
+-		return;
+-
+-	transport_len = skb->len - skb_transport_offset(skb);
+-
+ 	if (l4_proto == NEXTHDR_TCP) {
+-		if (likely(transport_len >= sizeof(struct tcphdr)))
++		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
++						sizeof(struct tcphdr))))
+ 			inet_proto_csum_replace16(&tcp_hdr(skb)->check, skb,
+ 						  addr, new_addr, true);
+ 	} else if (l4_proto == NEXTHDR_UDP) {
+-		if (likely(transport_len >= sizeof(struct udphdr))) {
++		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
++						sizeof(struct udphdr)))) {
+ 			struct udphdr *uh = udp_hdr(skb);
  
--		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
--		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
-+		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
-+					htons(ETH_P_IPV6)))
- 			return __tcp6_gso_segment_list(skb, features);
+ 			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
+@@ -405,7 +412,8 @@ static void update_ipv6_checksum(struct
+ 			}
+ 		}
+ 	} else if (l4_proto == NEXTHDR_ICMP) {
+-		if (likely(transport_len >= sizeof(struct icmp6hdr)))
++		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
++						sizeof(struct icmp6hdr))))
+ 			inet_proto_csum_replace16(&icmp6_hdr(skb)->icmp6_cksum,
+ 						  skb, addr, new_addr, true);
+ 	}
+@@ -420,16 +428,28 @@ static void mask_ipv6_addr(const __be32
+ 	masked[3] = OVS_MASKED(old[3], addr[3], mask[3]);
+ }
  
- 		err = skb_cow_head(skb, 0);
++/* May move the skb head; callers must reload packet pointers. */
+ static void set_ipv6_addr(struct sk_buff *skb, u8 l4_proto,
+-			  __be32 addr[4], const __be32 new_addr[4],
++			  const __be32 new_addr[4], bool saddr,
+ 			  bool recalculate_csum)
+ {
+-	if (recalculate_csum)
+-		update_ipv6_checksum(skb, l4_proto, addr, new_addr);
++	struct ipv6hdr *nh = ipv6_hdr(skb);
++	__be32 old_addr[4];
++
++	if (recalculate_csum) {
++		memcpy(old_addr, saddr ? &nh->saddr : &nh->daddr,
++		       sizeof(old_addr));
++		update_ipv6_checksum(skb, l4_proto, old_addr, new_addr);
++		nh = ipv6_hdr(skb);
++	}
+ 
+ 	skb_clear_hash(skb);
+ 	ovs_ct_clear(skb, NULL);
+-	memcpy(addr, new_addr, sizeof(__be32[4]));
++
++	if (saddr)
++		memcpy(&nh->saddr, new_addr, sizeof(nh->saddr));
++	else
++		memcpy(&nh->daddr, new_addr, sizeof(nh->daddr));
+ }
+ 
+ static void set_ipv6_dsfield(struct sk_buff *skb, struct ipv6hdr *nh, u8 ipv6_tclass, u8 mask)
+@@ -503,16 +523,18 @@ static int set_ipv4(struct sk_buff *skb,
+ 		new_addr = OVS_MASKED(nh->saddr, key->ipv4_src, mask->ipv4_src);
+ 
+ 		if (unlikely(new_addr != nh->saddr)) {
+-			set_ip_addr(skb, nh, &nh->saddr, new_addr);
++			set_ip_addr(skb, new_addr, true);
+ 			flow_key->ipv4.addr.src = new_addr;
++			nh = ip_hdr(skb);
+ 		}
+ 	}
+ 	if (mask->ipv4_dst) {
+ 		new_addr = OVS_MASKED(nh->daddr, key->ipv4_dst, mask->ipv4_dst);
+ 
+ 		if (unlikely(new_addr != nh->daddr)) {
+-			set_ip_addr(skb, nh, &nh->daddr, new_addr);
++			set_ip_addr(skb, new_addr, false);
+ 			flow_key->ipv4.addr.dst = new_addr;
++			nh = ip_hdr(skb);
+ 		}
+ 	}
+ 	if (mask->ipv4_tos) {
+@@ -557,10 +579,11 @@ static int set_ipv6(struct sk_buff *skb,
+ 		mask_ipv6_addr(saddr, key->ipv6_src, mask->ipv6_src, masked);
+ 
+ 		if (unlikely(memcmp(saddr, masked, sizeof(masked)))) {
+-			set_ipv6_addr(skb, flow_key->ip.proto, saddr, masked,
++			set_ipv6_addr(skb, flow_key->ip.proto, masked, true,
+ 				      true);
+ 			memcpy(&flow_key->ipv6.addr.src, masked,
+ 			       sizeof(flow_key->ipv6.addr.src));
++			nh = ipv6_hdr(skb);
+ 		}
+ 	}
+ 	if (is_ipv6_mask_nonzero(mask->ipv6_dst)) {
+@@ -579,10 +602,11 @@ static int set_ipv6(struct sk_buff *skb,
+ 							     NULL, &flags)
+ 					       != NEXTHDR_ROUTING);
+ 
+-			set_ipv6_addr(skb, flow_key->ip.proto, daddr, masked,
++			set_ipv6_addr(skb, flow_key->ip.proto, masked, false,
+ 				      recalc_csum);
+ 			memcpy(&flow_key->ipv6.addr.dst, masked,
+ 			       sizeof(flow_key->ipv6.addr.dst));
++			nh = ipv6_hdr(skb);
+ 		}
+ 	}
+ 	if (mask->ipv6_tclass) {
 
 
