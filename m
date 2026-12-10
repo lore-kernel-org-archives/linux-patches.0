@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915057;
-	b=NpTkitSGKOqcQ4iYfiPm1WWp1egi2GmBdY4VOpk8glJ7Aekml/PGQ8CfN+4JMGRrNFXW
-	 VuJSDT8hRF6KT2wMEmxZPf6lVk41+xyHPPYft5Qe/uM7U/GT5Yeg/BCvgAHhBHijbUMEc
-	 FTWIEMbleFuckHX4Ypfo+NbsA28LrFeicEaTDTARIKk0wOknWW9k0lMpp0kxQztCMXwDg
-	 tpUNSp3oxL2IZjQI/Lt3qZNr+xTwm8P/s0x9gJlRKs3gfIPEpxu50lxKCYHX+8HsahC2R
-	 0xiD0H+r/y9dgrKgoBQeY9nenlv2QWNeOTUoZb754DdmLom9id4mUdOVCF+8cSTwZ2Q==
+	t=1796915060;
+	b=LczvZtjq+92GLtP6GAdiZYB4gfZDsneErOaPcXoXdhVhWwhCM1kmkCLj3WLr/NvI6eW3
+	 uAOielZt5/s8hdgzerLA4h0EthEvp9mcCIorwkXvhjbwiCDW+wvF2ma4w8pBMDCUy9+Lq
+	 QY0FanZSpZbwDIgGPAz8vLDds+SWbKF2ne60U+s8nbY0u0GB6QLZ/zYTX058Id/fOrVq1
+	 eTtvkRUMoQmYQXsUBqUY4vMIZi4q7DYODe0ZyvsKy7+/KDtO0z0P4eHRKDUg7khB0gwW2
+	 RoOsKP1Hb1kRS53sZNV4sUA/Eu867J0Zpi752M9H15Nh1hY2wVB8WTwZ+m1wxfwcyXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915057;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915060;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UL7PHe8zteDYqZ2iyNzZ6Ki2q8TZ1tTSA5vaq6B87zU=;
-	b=l7OG8HgqGDivb9q3vFmc2R47Pxg1IZAyBDXZPOrgZriYyfft1PtrVbz5A0aJjYPA1jRo
-	 wV8DIC1YnQZMhLDEF/erIzvUy8kifDLKJUKnPUNcBO0fbs2mDwg4v8FNpZfn8711kgmWP
-	 SNWsr8zZu2n7SQkWLphR1TP7e6qLMuPwtiMM95t6mk3Jkzvg/xjl0nZ8iQayfIs+HONRB
-	 OETDSFRjHFSumwzmMjgq+mwsURqyACRVxHTF/1bHX3loUr6RPlvHGYEshoVSpw21k794f
-	 h49vWSLwo5Mp7Gq/LIo9NF+UMmDzNahQfl3hQbS42WGO0rMimY0PgZXjMPKU0jn9nUQ==
+	bh=tTgsRFnB1QR7F/kLKVNKBVBx7Rn1ilXGz4/k/+6Hwvg=;
+	b=XwlkE4pDb96hlNdE0FfqqHwU3SFws3ao9AZYiweG2p4XAaG31221AK3LXQIZRTmJeQz4
+	 RGVwktaezUZR3dQySKcEm0nEe0OtM4b1dBy/BVa7oWPYJ0uvxBP5NJgPQs/So/um/koPV
+	 b2Gu7G1Owd00vRx7RWMnLVOVd4n6OLZju07cGOE2Ietu7i2J6X3Rqq5iBPR008GjMD00c
+	 eL1aCPcTMrQREF9Y6/RbBFWbQYbLDfCroXjODlypG49zYQor1JxsLgTzxfqoL+rZDkz8z
+	 YfE5dPuAxKVmVsawGe1RRyGAiNqPkzXCOJU+glEVaKQHQ4dl+X8nXSXV/AXUtPWRlLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oqf4JVVW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuUYqZ9t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CD60606A31A;
-	Thu, 10 Dec 2026 15:04:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EE5606A31D;
+	Thu, 10 Dec 2026 15:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Oqf4JVVW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAD371F0092B;
-	Thu, 10 Dec 2026 15:04:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xuUYqZ9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55CB1F00936;
+	Thu, 10 Dec 2026 15:04:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915057;
-	bh=UL7PHe8zteDYqZ2iyNzZ6Ki2q8TZ1tTSA5vaq6B87zU=;
+	s=korg; t=1796915060;
+	bh=tTgsRFnB1QR7F/kLKVNKBVBx7Rn1ilXGz4/k/+6Hwvg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Oqf4JVVWP2O5KsEY0dIFScTS9IohJuig5iF3GGl6TBU/xXbH/y9LzDP923dXyPy4P
-	 5S7Lz1Q9xi221O2QssuyTtcnZyCdr4hIFT8ESCWyyPK2UAEnyLEDLwb349KUIhHCwz
-	 c098lDcmCOiijSIcSz3kekYBDiARu9Vhtt+d5Am0=
+	b=xuUYqZ9t0Moi8u4h1ReaDYDjwOhxvL8ec/5MYVTQV05NlZPPjxzENsOu9XUR1Oi42
+	 /EdS+RKU6W9YsmxmeXMlLdmltLUtdbqUs9zuBnlvdvT5WTfFFFxhm6ZPUYJdU+lbva
+	 wErpPtiHUsVkePSvtvjIep8ejXQVzbyjUXnBI5R0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Rutland <mark.rutland@arm.com>,
-	Will Deacon <will@kernel.org>,
-	James Morse <james.morse@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Lang Yu <lang.yu@amd.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 489/592] arm64: cputype: Add C1-Pro definitions
-Date: Thu, 10 Dec 2026 14:39:20 +0100
-Message-ID: <20261210134044.661716747@linuxfoundation.org>
+Subject: [PATCH 6.12 472/592] drm/amdkfd: Remove an unused parameter in queue creation
+Date: Thu, 10 Dec 2026 14:39:03 +0100
+Message-ID: <20261210134044.233215138@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,49 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Catalin Marinas <catalin.marinas@arm.com>
+From: Lang Yu <lang.yu@amd.com>
 
-[ Upstream commit 2c99561016c591f4c3d5ad7d22a61b8726e79735 ]
+[ Upstream commit bc4688aed5c87ea1cc2263a1117431c50a5fd922 ]
 
-Add cputype definitions for C1-Pro. These will be used for errata
-detection in subsequent patches.
+struct file *f is unused in queue creation, remove it.
 
-These values can be found in "Table A-303: MIDR_EL1 bit descriptions" in
-issue 07 of the C1-Pro TRM:
-
-  https://documentation-service.arm.com/static/6930126730f8f55a656570af
-
-Acked-by: Mark Rutland <mark.rutland@arm.com>
-Cc: Will Deacon <will@kernel.org>
-Cc: James Morse <james.morse@arm.com>
-Reviewed-by: Will Deacon <will@kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[ sashal: Placed the C1-Pro definitions before C1-Ultra instead of after Neoverse-N3 to preserve part-number order. ]
+Signed-off-by: Lang Yu <lang.yu@amd.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+Stable-dep-of: 37820a7c7166 ("drm/amdkfd: Acquire buffers in CRIU queue restore (again)")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/include/asm/cputype.h | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpu/drm/amd/amdkfd/kfd_chardev.c               |  2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h                  |  1 -
+ drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c | 10 ++++------
+ 3 files changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
-index befb9c62621ae..78307a111c598 100644
---- a/arch/arm64/include/asm/cputype.h
-+++ b/arch/arm64/include/asm/cputype.h
-@@ -98,6 +98,7 @@
- #define ARM_CPU_PART_CORTEX_X925	0xD85
- #define ARM_CPU_PART_CORTEX_A725	0xD87
- #define ARM_CPU_PART_CORTEX_A720AE	0xD89
-+#define ARM_CPU_PART_C1_PRO		0xD8B
- #define ARM_CPU_PART_C1_ULTRA		0xD8C
- #define ARM_CPU_PART_NEOVERSE_N3	0xD8E
- #define ARM_CPU_PART_C1_PREMIUM		0xD90
-@@ -190,6 +191,7 @@
- #define MIDR_CORTEX_X925 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_X925)
- #define MIDR_CORTEX_A725 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A725)
- #define MIDR_CORTEX_A720AE MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_CORTEX_A720AE)
-+#define MIDR_C1_PRO MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PRO)
- #define MIDR_C1_ULTRA MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_ULTRA)
- #define MIDR_NEOVERSE_N3 MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_NEOVERSE_N3)
- #define MIDR_C1_PREMIUM MIDR_CPU_MODEL(ARM_CPU_IMP_ARM, ARM_CPU_PART_C1_PREMIUM)
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+index 818b641ed0606..83099581b5f72 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_chardev.c
+@@ -369,7 +369,7 @@ static int kfd_ioctl_create_queue(struct file *filep, struct kfd_process *p,
+ 			p->pasid,
+ 			dev->id);
+ 
+-	err = pqm_create_queue(&p->pqm, dev, filep, &q_properties, &queue_id,
++	err = pqm_create_queue(&p->pqm, dev, &q_properties, &queue_id,
+ 			NULL, NULL, NULL, &doorbell_offset_in_process);
+ 	if (err != 0)
+ 		goto err_create_queue;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+index 001685e4376a3..3a80ce550edd7 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
+@@ -1378,7 +1378,6 @@ int pqm_init(struct process_queue_manager *pqm, struct kfd_process *p);
+ void pqm_uninit(struct process_queue_manager *pqm);
+ int pqm_create_queue(struct process_queue_manager *pqm,
+ 			    struct kfd_node *dev,
+-			    struct file *f,
+ 			    struct queue_properties *properties,
+ 			    unsigned int *qid,
+ 			    const struct kfd_criu_queue_priv_data *q_data,
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+index 386e517af7dcd..997c401fe5ea9 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
+@@ -243,7 +243,7 @@ void pqm_uninit(struct process_queue_manager *pqm)
+ static int init_user_queue(struct process_queue_manager *pqm,
+ 				struct kfd_node *dev, struct queue **q,
+ 				struct queue_properties *q_properties,
+-				struct file *f, unsigned int qid)
++				unsigned int qid)
+ {
+ 	int retval;
+ 
+@@ -306,7 +306,6 @@ static int init_user_queue(struct process_queue_manager *pqm,
+ 
+ int pqm_create_queue(struct process_queue_manager *pqm,
+ 			    struct kfd_node *dev,
+-			    struct file *f,
+ 			    struct queue_properties *properties,
+ 			    unsigned int *qid,
+ 			    const struct kfd_criu_queue_priv_data *q_data,
+@@ -396,7 +395,7 @@ int pqm_create_queue(struct process_queue_manager *pqm,
+ 		 * allocate_sdma_queue() in create_queue() has the
+ 		 * corresponding check logic.
+ 		 */
+-		retval = init_user_queue(pqm, dev, &q, properties, f, *qid);
++		retval = init_user_queue(pqm, dev, &q, properties, *qid);
+ 		if (retval != 0)
+ 			goto err_create_queue;
+ 		pqn->q = q;
+@@ -417,7 +416,7 @@ int pqm_create_queue(struct process_queue_manager *pqm,
+ 			goto err_create_queue;
+ 		}
+ 
+-		retval = init_user_queue(pqm, dev, &q, properties, f, *qid);
++		retval = init_user_queue(pqm, dev, &q, properties, *qid);
+ 		if (retval != 0)
+ 			goto err_create_queue;
+ 		pqn->q = q;
+@@ -1083,8 +1082,7 @@ int kfd_criu_restore_queue(struct kfd_process *p,
+ 
+ 	print_queue_properties(&qp);
+ 
+-	ret = pqm_create_queue(&p->pqm, pdd->dev, NULL, &qp, &queue_id, q_data, mqd, ctl_stack,
+-				NULL);
++	ret = pqm_create_queue(&p->pqm, pdd->dev, &qp, &queue_id, q_data, mqd, ctl_stack, NULL);
+ 	if (ret) {
+ 		kfd_queue_unref_bo_vas(pdd, &qp);
+ 		kfd_queue_release_buffers(pdd, &qp);
 -- 
 2.53.0
 
