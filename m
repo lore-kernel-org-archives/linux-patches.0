@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912471;
-	b=Fv+stCS9AHBdAFX2vsoB0dCEM/l0VdbzSXMCYmnOKqDndRl7VSUeDQ8Iu7ZjjX9qTopD
-	 3lW/Mu2W0A1rXs3swxXQj0tAOrsiB3bxroWz0PLiD5qR42B253efyx+LNpsdYQqXrKZhU
-	 huj1c+5SxLdasMwXAxZjtqNHifr2i4cO2HY6r6jT0Eo1PxGqgDe8nwVq04HrkBrWsnMHn
-	 T3qowzlSa4A9xWvMqjexcN7CuPSDUKV/Vq3T9gSAY18qjDKXAj8kYOs/9zg6i5CISCcDR
-	 gIJbqZceWkf65lWRJ+EgtK8PaUbTh1bDBSWsbdjvqF8QMJ7/kV1THMo4illOUFpWbDw==
+	t=1796912474;
+	b=cWGS7+wR3tH3Acy9qOEwarh0J+wwWN2ZXK4uHrr7PVe9qcVLwIyraapyaB4D3+iKAnRq
+	 MMJoYQbOIQNuLaEIxJ3WfmUTTru2GqHUHkH2GzEJEDShQZIpZc60qWhmYqxhxqvZ6fqVT
+	 z7LDHwuaFTU0P5SNQTdDabtD5KkcXTuP5+L/qVUM9g9aEbGyea2JNaLonfE/r4exdU1Tm
+	 CFUZt8xo/oTwBRwYEvzZwe8eRqoguTibsiUnDHogRs38EOBQ3dw3nOlk4OqDNI0xFB5Pm
+	 A7FoWAja23jS1toDNVfMQZwS32K76NiQADBKGWBdTpRx1CahoPzMWnYamXwwc1Q4UfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912474;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nCGwmQJ34uvAfysTFu1g7mpGuEpGo5gx6lcYKsZseaQ=;
-	b=KQXsbfdL+MAYJEXS0Y3H9pkMtnnKtA+ATxFVzrc8GnmEwARfPYG9KqcLfJPpW+r2APdx
-	 CaqbxTsMenJ3w0iWwRCc1PSklRB4RYRp5MC0sVLFpioCWTjCGA7C0AZfxY4ff9xoZ3Fti
-	 deaaZoQ5qbdIppx3kOOXVgrQ2PwUAQ6dh2tDmYQfgW1rq+tAk0U0z0kUqEjJH2O+ggL6L
-	 +ouWGRyaUB7TXWy1YxuKwQGclB6id8ab+S+ucwjJHsK29Y8DYht3q7JiTTGTS0pVYnDLz
-	 wHkiXPDV9wh+u0rVdaA+BXykj2qFm00IW+xU8XdgM9H2XgD2V03P64K774yie9fZmaw==
+	bh=rC6dlGVgw3g+IULNKwFy/YlxwoB9QAPpdgpX4Jz1pdQ=;
+	b=TXYeqkTu7kUitstg0p6I6JRyxiVkqFodUx+OrpQOeHhrbZTmCUX8i/W+pcssO/rrN/nw
+	 L09VlpzlDY0y4SS0vrjYry4tBAg6jEO1WH5SQhN0NUTRL2nSrmLQ12+aojCPyl1/l4duf
+	 76A35RhBrG7A6uFigy6hHNFZQFXYotls3jn87i8U94/+d+/gobIcOo0e9x5tPz4U5Gix2
+	 MJGM58QR8jSohqActBjCMtRNYEcXcTexQ6w4kpgu92ZJmqK5PxbTF1qnNIG8NX0qC6qcn
+	 OhPxZJufEBkFEE0pssHYvILPqgXLTlRtOuA4FISLZa6HE2AiEA++2QlWfQ0oXGO1k0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EnL6jnmR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZuJzHecJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D2E606A339;
-	Thu, 10 Dec 2026 14:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C11F606A31D;
+	Thu, 10 Dec 2026 14:21:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EnL6jnmR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADB1E1F00A11;
-	Thu, 10 Dec 2026 14:21:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZuJzHecJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72BA61F00936;
+	Thu, 10 Dec 2026 14:21:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912471;
-	bh=nCGwmQJ34uvAfysTFu1g7mpGuEpGo5gx6lcYKsZseaQ=;
+	s=korg; t=1796912474;
+	bh=rC6dlGVgw3g+IULNKwFy/YlxwoB9QAPpdgpX4Jz1pdQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EnL6jnmRf5ofV+4vyHAUCBvZRCwOa6r6Rh+sA63672kYYO8U2nVpd+uV2TQ76tWif
-	 i4HM/NWuMfv4VGIdTdPbfM7DR8yDUfhFBwXjP+t0rdap3Vv4R4xMaEfn30aqDoIeBq
-	 Ct5cDnFDixAXq7v/4VNCm+BhvufctuHSaF7oJnIA=
+	b=ZuJzHecJKEMFXNM9fzPcWiH6pheEHfiCvvEygpyViO3k0tIytObEPGe1WJZEhfbA0
+	 c8R51eGP+vm7trr4815LdTLkhRsPxDrfHA+KgWDw80Itpd1ET9O/lblEP/2tbGN3qK
+	 HXDO6631Wky6lfse/k3sfBLn6qCCltNsfUR2W84o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
+	syzbot+583f42a41879bb60de32@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 309/588] bpf: Reject raw tracepoint links on coming modules
-Date: Thu, 10 Dec 2026 14:36:21 +0100
-Message-ID: <20261210134039.970060589@linuxfoundation.org>
+Subject: [PATCH 6.18 327/588] net: phy: dont require RTNL to detach a PHY from an unregistered netdev
+Date: Thu, 10 Dec 2026 14:36:39 +0100
+Message-ID: <20261210134040.413239305@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,62 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit fd535e97a1f3718bb744a6da9ba83ec80c6beb54 ]
+[ Upstream commit d1cf56164dc25c2c54853b23eab42369f53c8329 ]
 
-bpf_raw_tp_link_release() hits a use-after-free on link->btp if the
-tracepoint's module fails to load after the link was created.
+phy_detach_internal() reads dev->hwprov with rtnl_dereference(), but
+MAC drivers commonly attach and detach PHYs while their net_device is
+not registered, without holding RTNL. Before register_netdev(), a failed
+phylink_connect_phy() or phy_attach_direct() unwinds through
+phy_detach_internal(). After unregister_netdev(), a driver's remove path
+may call phy_disconnect(). Both trip lockdep:
 
-link->btp points into the module's data, and the link holds a module
-reference to keep it valid. But a failed load frees the module without
-checking refcnt, and try_module_get() in bpf_get_raw_tracepoint_module()
-succeeds for a module in MODULE_STATE_COMING:
+  WARNING: suspicious RCU usage
+  drivers/net/phy/phy_device.c:1831 suspicious rcu_dereference_protected() usage!
+   phy_detach_internal+0x6a5/0x830 drivers/net/phy/phy_device.c:1831
+   phylink_connect_phy+0x22e/0x2b0 drivers/net/phy/phylink.c:2452
+   ax88772_bind+0xbb1/0x1520 drivers/net/usb/asix_devices.c:925
+   usbnet_probe+0xbb3/0x27e0 drivers/net/usb/usbnet.c:1812
 
-    module load                       raw tracepoint link
-    ===========                       ===================
-    prepare_coming_module()
-      bpf_event_notify()
-        list_add()
-                                      bpf_raw_tp_link_attach()
-                                        bpf_get_raw_tracepoint()
-                                          try_module_get()
-                                        link->btp = btp
-    do_init_module()
-      mod->init() fails
-      free_module()
-                                      bpf_raw_tp_link_release()
-                                        bpf_probe_unregister()
-                                          btp->tp
-                                            /* use after free */
+syzbot hits this with an emulated asix device. phy_eee_rx_clock_stop()
+fails on a USB MDIO error, so phylink_bringup_phy() fails and the PHY is
+detached from inside usbnet_probe(), before the netdev is registered.
 
-The fix used here is to pin a module only once it is live, as
-btf_try_get_module() does.
+hwprov is only set through ethtool, under RTNL, on a registered device.
+reg_state also changes only under RTNL. So if the device is not
+registered, no one else can reach hwprov, and RTNL is not needed. Tell
+lockdep that. A detach from a registered device without RTNL still
+warns.
 
-Fixes: a38d1107f937 ("bpf: support raw tracepoints in modules")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203202617.31741-2-mason@kernel.org
+Fixes: 35f7cad1743e ("net: Add the possibility to support a selected hwtstamp in netdevice")
+Reported-by: syzbot+583f42a41879bb60de32@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=583f42a41879bb60de32
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Kory Maincent <kory.maincent@bootlin.com>
+Link: https://patch.msgid.link/20261029142423.93573-1-ngocthang2710.1999@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Replaced rtnl_dereference() with rcu_dereference_protected() in phy_detach() instead of phy_detach_internal(), which doesn't exist here, and omitted the upstream comment line that wasn't present. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/bpf_trace.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/net/phy/phy_device.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index cc4686070003e..ac0b5bf221442 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -63,7 +63,9 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
- 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
- 			btp = &btm->module->bpf_raw_events[i];
- 			if (!strcmp(btp->tp->name, name)) {
--				if (try_module_get(btm->module))
-+				/* A failed load frees the module despite references */
-+				if (btm->module->state == MODULE_STATE_LIVE &&
-+				    try_module_get(btm->module))
- 					ret = btp;
- 				goto out;
- 			}
+diff --git a/drivers/net/phy/phy_device.c b/drivers/net/phy/phy_device.c
+index 26b08e3dbd1de..879e4b0c89293 100644
+--- a/drivers/net/phy/phy_device.c
++++ b/drivers/net/phy/phy_device.c
+@@ -1853,7 +1853,12 @@ void phy_detach(struct phy_device *phydev)
+ 	if (dev) {
+ 		struct hwtstamp_provider *hwprov;
+ 
+-		hwprov = rtnl_dereference(dev->hwprov);
++		/* Drivers may detach without RTNL while dev is unregistered,
++		 * but then nothing else can reach hwprov.
++		 */
++		hwprov = rcu_dereference_protected(dev->hwprov,
++						   lockdep_rtnl_is_held() ||
++						   dev->reg_state != NETREG_REGISTERED);
+ 		/* Disable timestamp if it is the one selected */
+ 		if (hwprov && hwprov->phydev == phydev) {
+ 			rcu_assign_pointer(dev->hwprov, NULL);
 -- 
 2.53.0
 
