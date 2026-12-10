@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911680;
-	b=v5MTaT8KBRlPxrxwwZhQDUQJVlE0mzNi+pr8yvUcIRkE4A/HCJzbaa3IEP8OOv2uHAgw
-	 9J0h9sKd0rh7htv6MbabfjD5XOewr/uBj33tk/Vz3MrO+74E8gEdvk8HhKr/aNIuUGLKa
-	 B/C12rSyHLBVW7m/oy9HqS5LpUNXa+3CRshcy45cZ8OM4fnmOXttM9VVrz6iCvImQPBr0
-	 +WoIqRJmGVeFhYUCAVxpdnJX2TKnk3nsDFTC1EU7iMlGb6Pr1+Cqb4IsyaRJVBrX7blFP
-	 MDIEwJykVxKAjd+uAk0IRYFLaXBzGS//EaVsitTFjCCfJJmUIDokxq/hozkKmr7NP0w==
+	t=1796911683;
+	b=qWqezcar6BpXDEkSsozgN4sIooiGacWptT1ikSeH8xEm1l77YGxvh0fiOF2RJJpjTtoE
+	 VaVpkOxmcfppjspzZ8KcOfBoXNT8J6kA6DhxryBZkeEUcy1VHhecVhqQ7akoK7lKGv7ee
+	 0bOHqld0qHupDH5GXQEz8dSe09dty8h43D1KsrNcEHyq+oWt6TDG8sDBCglkoXS6VMF3Z
+	 UwfvarcaSUWBETHUl4BSZCKJNRsd4czoGsJs/1vPwom7/xeYmIhdsYhD2sV6PX7bZ3rwk
+	 d9T0+RdsGvZjqx7eymB2FgdcexS6OGOy+HyyFAIodt9Hk5D/WQUj9r/t1G7EkBxmS3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y0DuPI+3o/moI9/1BDwuiaB07xG75G/ItbQ/D7xPA0g=;
-	b=E7QrQxRa1al3RlfmaiDg+q6N8P6buu09L90mpf8OGILV+zpI4cioevUlzLgjN9RsUZCp
-	 puSJQ0bq/Rmo3b0EK7NKycGg3PTavC3NMUiGdNZJz7gBS2hwTkaM6G+vrIeSZoBLT241o
-	 sPyIqFREvHua2k4HG0hR8Yufp9RdLXPyDXyXaLwu6x4JBOg4gCVulfU+ZLzE56iDyGGdH
-	 c/sEIi3MAOid27C+uECjy7k3kf/e/JxJm1uvkcrTRD+ShAl3K4M0azHU8IoOmfuwNg0cx
-	 zDqF+wEne3MN4DivcXTHCZ+mL9VADi7CmjRfnlYh4dNQ+GjPZ3AheZIaW3Bu+aiOIDA==
+	bh=3eW8T9xXx45TOrSPEJi3emRzO6vop3MDDRzSTSQiSd8=;
+	b=5Dd6p7M/EZhT7EHpBnC0/MZQzq70+FY4HLtTDcps8RKiBUMDTzQwZLIWl3MnmF72ksfu
+	 Cf4SUPRbJlSAq5YgPKiPkUXPZ8mSEE7+e8HlBWRD1y2kK0WUAp7/Qq8JTEqxF0A0s96n4
+	 PREh+jIZyy1hcVNUKkYXy7bp1an9z1+TEjGNet7S0GqaE1by6Rw91dWBoeZxmHTtTiutX
+	 +5BvFeSZ2p0PxbirH7bo2AK33NT7GsyrKy5MDgfb+E6dEgq2q1pXVe7wHVNWKwBgBa/vc
+	 n51I/gn3pCxmmO8MHydqv/gUWXVDozdXsT2+Z+TV4GPeiurd/e2cUeEmGqT+dIN5/Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PWTPdPPY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tz2H5RbU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 970F7606A32D;
-	Thu, 10 Dec 2026 14:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FB1A606A687;
+	Thu, 10 Dec 2026 14:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PWTPdPPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49021F0092B;
-	Thu, 10 Dec 2026 14:07:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tz2H5RbU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBA0C1F00936;
+	Thu, 10 Dec 2026 14:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911680;
-	bh=Y0DuPI+3o/moI9/1BDwuiaB07xG75G/ItbQ/D7xPA0g=;
+	s=korg; t=1796911683;
+	bh=3eW8T9xXx45TOrSPEJi3emRzO6vop3MDDRzSTSQiSd8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PWTPdPPYDP4TwqtEvC2fl382x3e3w2quqWyUNxS7o/kP7NRcGJ9x63jE0zj3lH3VV
-	 2Dfky+DhpVin/L6Rm2GZN0M7a10usS76q3350y3Cc2xL6j89+D6Ilvn4kGtuouhYcd
-	 pcqK2uzEYV0GV3dJAGDqaQAJHV666Z9aNyIZ6RsM=
+	b=Tz2H5RbUL+KkrdN98Xl/AIL+oj6n2+1B8jTpPemcv9P/UGgaJ7/1y5693G1j9x4P+
+	 r18F8fKbjWxe6uYc84BpIUSH7bih1AktYSmDoXZ0oT835w2d+tmVWezCmZHKiSQNqg
+	 DntCHkF9S42sdPRbyB4cYYPSXl7M2LMXEq+E8shs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>,
-	Chris Mason <mason@kernel.org>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Andrea Parri <parri.andrea@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 018/588] KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying
-Date: Thu, 10 Dec 2026 14:31:30 +0100
-Message-ID: <20261210134032.471012414@linuxfoundation.org>
+Subject: [PATCH 6.18 045/588] io_uring: close poll activation race when enabling rings
+Date: Thu, 10 Dec 2026 14:31:57 +0100
+Message-ID: <20261210134033.188522727@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,130 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Andrea Parri <parri.andrea@gmail.com>
 
-[ Upstream commit c4424cbaaf04f3d3113d838ef836529a533b390a ]
+Commit e20a070b2a2ba35411251850c8969c1ac1838433 upstream.
 
-Invalidate all GPCs in kvm_flush_shadow_all(), i.e. when a VM or its owning
-process is dying, to ensure a GPC can't be used after the associated mm has
-exited, e.g. via a timer callback.  Take care to invalidate the caches
-before notifying arch code that memory has been reclaimed, as all in-flight
-accesses must complete before KVM SEV performs cache maintenance on the
-affected memory.
+An epoll waiter can hang with completions pending when polling a
+disabled SINGLE_ISSUER ring races with IORING_REGISTER_ENABLE_RINGS:
 
-  BUG: KASAN: use-after-free in kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
-  Write of size 8 at addr ffff88852702c800 by task swapper/4/0
-  CPU: 4 UID: 0 PID: 0 Comm: swapper/4 Not tainted 7.3.0-rc3-master-g587858367581-dirty-kasan #1 PREEMPT(lazy)
-  Hardware name: LENOVO 21HMCTO1WW/21HMCTO1WW, BIOS N3XET48W (1.23 ) 11/01/2023
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0x91/0xf0
-   print_report+0xd1/0x630
-   kasan_report+0xf3/0x130
-   kasan_check_range+0x11c/0x200
-   __kasan_check_write+0x14/0x30
-   kvm_xen_set_evtchn_fast+0x3fe/0xfd0 [kvm]
-   xen_timer_callback+0x1eb/0x2b0 [kvm]
-   __hrtimer_run_queues+0x43e/0x8b0
-   hrtimer_interrupt+0x3aa/0xa00
-   __sysvec_apic_timer_interrupt+0xc1/0x3a0
-   sysvec_apic_timer_interrupt+0x8d/0xd0
-   </IRQ>
-   <TASK>
-   asm_sysvec_apic_timer_interrupt+0x1b/0x20
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x7965608db pfn:0x52702c
-  flags: 0x17ffffc0000000(node=0|zone=2|lastcpupid=0x1fffff)
-  raw: 0017ffffc0000000 ffffea0014864108 ffffea001c118e48 0000000000000000
-  raw: 00000007965608db 0000000000000000 00000000ffffffff 0000000000000000
-  page dumped because: kasan: bad access detected
+        CPU0                            CPU1
+        ----                            ----
+        io_activate_pollwq()
+          submitter_task == NULL
+                                        submitter_task = current
+                                        wq_has_sleeper() == false
+        poll_wait()
 
-Alternatively, invalidate_all() could reuse invalidate_start(), but that'd
-require tweaking invalidate_start() to special case "all", as simply
-in 0=>ULONG_MAX is subtly misleading/wrong.  Because invalidate_start()
-takes an exclusive @end, using ULONG_MAX wouldn't strictly guarantee that
-all GPCs are invalidated.  That's somewhat of a moot point since GPCs only
-ever deal with user addresses and CONFIG_HAVE_KVM_PFNCACHE is only selected
-by x86, which guarantees ULONG_MAX is a kernel address.  But getting the
-logic "right" the first time is easy enough.
+Neither side retries the activation.  The activation flag remains
+clear, so completion and deferred task work paths skip poll_wq wakeups.
 
-Reusing invalidate_start() would also be suboptimal, as it requires taking
-the per-GPC lock twice.  That's extremely unlikely to matter in practice,
-but again, open coding invalidate_all() isn't complex, and avoids making
-invalidate_start() itself (slightly) more complex.
+Cure this by registering the poll waiter before trying to activate
+poll_wq.  The full barrier in poll_wait() pairs with the barrier in
+wq_has_sleeper(), which ensures that either the poller observes
+submitter_task or the ring enable path observes the waiter.
 
-Fixes: 982ed0de4753 ("KVM: Reinstate gfn_to_pfn_cache with invalidation support")
+Tested in a 2-vCPU x86-64 KVM guest with a reproducer that races
+EPOLL_CTL_ADD on a disabled ring against IORING_REGISTER_ENABLE_RINGS.
+v7.4-rc5 missed the wakeup in each of three runs, at iterations 177,
+505 and 26826.  With this patch, three runs of 100000 iterations passed.
+
+The bug was found with the help of an LLM, which was also used to write
+the fix, the changelog and the tests.
+
+Fixes: bca39f390585 ("io_uring: add lazy poll_wq activation")
 Cc: stable@vger.kernel.org
-Reported-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Closes: https://lore.kernel.org/all/20261017193911.40182-1-amirmohammad.eftekhar@cispa.de
-Suggested-by: Amirmohammad Eftekhar <amirmohammad.eftekhar@cispa.de>
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-6-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
+Link: https://patch.msgid.link/20261204174710.131485-1-parri.andrea@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[axboe: 6.18 has ctx->poll_activated rather than
+IO_RING_F_POLL_ACTIVATED in ctx->int_flags]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- virt/kvm/kvm_main.c |  1 +
- virt/kvm/kvm_mm.h   |  2 ++
- virt/kvm/pfncache.c | 12 ++++++++++++
- 3 files changed, 15 insertions(+)
+ io_uring/io_uring.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
-index 99020bf848959..15f03a5d5e6f3 100644
---- a/virt/kvm/kvm_main.c
-+++ b/virt/kvm/kvm_main.c
-@@ -902,6 +902,7 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
+index d300026c74bf6..2a8fb7a43c80f 100644
+--- a/io_uring/io_uring.c
++++ b/io_uring/io_uring.c
+@@ -3115,13 +3115,14 @@ static __poll_t io_uring_poll(struct file *file, poll_table *wait)
+ 	struct io_ring_ctx *ctx = file->private_data;
+ 	__poll_t mask = 0;
  
- 	idx = srcu_read_lock(&kvm->srcu);
- 	kvm_arch_flush_shadow_all(kvm);
-+	gfn_to_pfn_cache_invalidate_all(kvm);
- 	kvm_arch_guest_memory_reclaimed(kvm);
- 	srcu_read_unlock(&kvm->srcu, idx);
- }
-diff --git a/virt/kvm/kvm_mm.h b/virt/kvm/kvm_mm.h
-index 9db0a64d9d541..23bbf785afd7a 100644
---- a/virt/kvm/kvm_mm.h
-+++ b/virt/kvm/kvm_mm.h
-@@ -62,12 +62,14 @@ kvm_pfn_t hva_to_pfn(struct kvm_follow_pfn *kfp);
- void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
- 				       unsigned long start,
- 				       unsigned long end);
-+void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm);
- #else
- static inline void gfn_to_pfn_cache_invalidate_start(struct kvm *kvm,
- 						     unsigned long start,
- 						     unsigned long end)
- {
- }
-+static inline void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm) { }
- #endif /* HAVE_KVM_PFNCACHE */
+-	if (unlikely(!ctx->poll_activated))
+-		io_activate_pollwq(ctx);
+ 	/*
+-	 * provides mb() which pairs with barrier from wq_has_sleeper
+-	 * call in io_commit_cqring
++	 * The poll_wait() barrier pairs with wq_has_sleeper() on the CQ
++	 * wakeup and ring enable paths.
+ 	 */
+ 	poll_wait(file, &ctx->poll_wq, wait);
++	/* A stale flag only causes a redundant activation attempt. */
++	if (unlikely(!ctx->poll_activated))
++		io_activate_pollwq(ctx);
  
- #ifdef CONFIG_KVM_GUEST_MEMFD
-diff --git a/virt/kvm/pfncache.c b/virt/kvm/pfncache.c
-index 728d2c1b488a8..57f53fe6f5839 100644
---- a/virt/kvm/pfncache.c
-+++ b/virt/kvm/pfncache.c
-@@ -19,6 +19,18 @@
+ 	rcu_read_lock();
  
- #include "kvm_mm.h"
- 
-+void gfn_to_pfn_cache_invalidate_all(struct kvm *kvm)
-+{
-+	struct gfn_to_pfn_cache *gpc;
-+
-+	guard(spinlock)(&kvm->gpc_lock);
-+
-+	list_for_each_entry(gpc, &kvm->gpc_list, list) {
-+		guard(write_lock_irq)(&gpc->lock);
-+		gpc->valid = false;
-+	}
-+}
-+
- /*
-  * MMU notifier 'invalidate_range_start' hook.
-  */
 -- 
 2.53.0
 
