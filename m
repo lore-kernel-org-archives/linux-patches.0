@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912176;
-	b=bJ0FD1pMePOvtwDA+uZXRAIoR07fAyc9IATLahtBd5hTBQrYPPGoywKFAkOPvyPSsCIU
-	 GHrs9R92Q6sbsQDQ86zzcVVKTS40QuhQiFno+O76EdnUnnUBaVYIeolcptDX3bhxHqtF8
-	 qLePvSGArF8E2mqmRBcqJPM+qx8eis2cHahVqIWlypbS36rE262CUBYWy1Py6OFyZ0tFo
-	 kmE2jYrh4rJ2G//C+k4PHpGn6unvvLoE7FrVtge0KNgZ/vX1Kmbpp9T8vO7aDqma9E5ep
-	 vln1hAdhbgjC9MJQu4LqAZgvdKKQHFSf31v3Q71HTd/CT6Fz6HCU5w48FJ9wTBy/Z6A==
+	t=1796912178;
+	b=hU9oHfaKrB3WhdDEX6ZjbJWDjwM8gybRbv7ZHJIlHJQaR4QicT945cobIEDHplVf20UN
+	 BdIsZH/fPAlSeehuJaHdngw7hMfvqo9a+0MgRaHZhuG8imr/xF0qzPLBUvQJr7HqfxdfZ
+	 DnqqlUsv53F0XBvrLMQjXXqZFnRYkvrMLzVY4RLk1ouGitQXOUo7Vbar9MhEcGcFvnXKG
+	 H+23dj1ovS4BowywbNyRWagnSxmiRvEtjPyEPnw7fcpwhabc8e7boJt6kOYVmVBlm1PI4
+	 PzNACMA0phVDzlR0OWANZYlFcOiRUywSLzKgSrQ/1tV4PgOPQMrPvGgZ9oJmEby8iDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912178;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XKkGZ/+DBso3MfWayqzbLj3A50zxU89zHnVz/PtJuiA=;
-	b=uAvPUjiic/btPeOVZonYFkTEu9I3NOkClw93KPosX4fb44iWhOnpl8lUTUl5eZwTitA2
-	 ivt1etf6u6SOEUXyrEI+rsEHIniBFu8NO5tK02YhztNM/uN48oNjQjCgn320EaSUCxbN2
-	 YEBe5mIhfyvFHAfXdK0tqfPbCNLA0SjZboV97flT3P/hSn318PD+1H7rDnmzuwtraorhZ
-	 7ijnH8BXWYB28Y5YA0aFPpkA79MaVqHWl4ZI0Au9MnQTamTgiVpUv4toKT33xUAnBelba
-	 tvyn6EY4abJNdZ/VDNIYUa3vlrc4wkk8LIpobe5vGDxDIBTXuwAE9rHn9LTQuWftOYg==
+	bh=zBUFe/xe7IMiGgbvBGUQzxVLrvfjyFYAPPD59AhwgEM=;
+	b=NdXKWp0i1lL28gIckiK4S1af43hi6hLADd4WdbX9+OmNijoROS/yd+Hvwyj58ZXBN8oi
+	 +OksSHhQN1V/9iwzvzOSj+5p1as019PVhSgYy2EJOe3PmH3C619Xmw/mmkMncPVpHzTtg
+	 mZobmiNn+NP7pzjW0Sx0CTmN0OHQ+60V7DHYGwwZVACYu/Due2/DZtvKsvZmo1D1pGjYA
+	 Gt/O2ouImPXcK4jjk9JJxYwOH2qNx+sbVTueD4c/QYhdky4mVjkb/1YfKKOkBu/MFz7OZ
+	 vTEGoiLoOkDMZI0lNvOzKxBehEhGND4y/ckNywCBP56K0q7Iw1YlEFLTC8uHs3Ib1dA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2OI9hDBV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQSucFrS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1851606A31A;
-	Thu, 10 Dec 2026 14:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FCE606A31A;
+	Thu, 10 Dec 2026 14:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2OI9hDBV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1555A1F00A15;
-	Thu, 10 Dec 2026 14:16:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQSucFrS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B461F00A04;
+	Thu, 10 Dec 2026 14:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912175;
-	bh=XKkGZ/+DBso3MfWayqzbLj3A50zxU89zHnVz/PtJuiA=;
+	s=korg; t=1796912178;
+	bh=zBUFe/xe7IMiGgbvBGUQzxVLrvfjyFYAPPD59AhwgEM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2OI9hDBVXFXMgItGKHo0W/SXaxKv2JZnxCbAaSyrrVs2687FqWtOmqtUzGSWPlvYn
-	 HiGMelIsLV3TsWmZERDq2Gd67QPwQBr/RCEz3beDfN5mVSBSrYY4ZoOLujrOBIM8W/
-	 nLH8/XeN4lzvDJwZxVOF5zGmdbzk6ff1lTupB6Gc=
+	b=tQSucFrSURKJ4zyjYoh74ryT+uXiF+OVnDcG5p1z3zxLHHGoYL1k73cRDyvFcr+Dt
+	 bqVaZC3Xd7qNEUzyZMSVqKRt6O0L1Ap/cMcb87DOHjHZgnq/UxL1bh+VwWsMTfUB9r
+	 Re7y9hFlQbmaxTK9iIs8zBqVzeVPUkRag3QUo8Xg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jakub Kicinski <kuba@kernel.org>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Kory Maincent <kory.maincent@bootlin.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 220/588] iavf: dont unintentionally switch to symmetric RSS hash
-Date: Thu, 10 Dec 2026 14:34:52 +0100
-Message-ID: <20261210134037.760893140@linuxfoundation.org>
+Subject: [PATCH 6.18 221/588] net: pse-pd: tps23881: Fix reported power class
+Date: Thu, 10 Dec 2026 14:34:53 +0100
+Message-ID: <20261210134037.783604488@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,47 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jakub Kicinski <kuba@kernel.org>
+From: Kory Maincent <kory.maincent@bootlin.com>
 
-[ Upstream commit 16ba42d2265d2f26ad0402009cd1a63969278fee ]
+[ Upstream commit 239610a7f309e47667a86d2870367ab7395b3a7e ]
 
-RXH_XFRM_NO_CHANGE is 0xff, iavf looks at this field to check if
-RXH_XFRM_SYM_XOR bit is set, without first checking for the
-special NO_CHANGE value.
+The driver reports an incorrect class for values above 4.
 
-This causes any ethtool -X invocation without explicitly
-specifying input_xfrm to try to enable symmetric-hashing.
-On VFs without input_xfrm support, NO_CHANGE would have
-returned -EOPNOTSUPP.
+The power class read from the classification register is not 1:1
+aligned with the IEEE 802.3 class value. Add a lookup table to report
+the correct class.
 
-NIPA HW tests would catch this but there's no runner testing iavf.
-iavf was pointed out by an LLM, fix was compile-tested only.
-
-Fixes: 0dd415d15505 ("net: ethtool: add a NO_CHANGE uAPI for new RXFH's input_xfrm")
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261123205600.1794292-3-kuba@kernel.org
-Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
+Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
+Link: https://patch.msgid.link/20261123133420.708557-1-kory.maincent@bootlin.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/iavf/iavf_ethtool.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/pse-pd/tps23881.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-index 9ed1fb9432fc7..9c6b79f78dfe8 100644
---- a/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-+++ b/drivers/net/ethernet/intel/iavf/iavf_ethtool.c
-@@ -1723,7 +1723,8 @@ static int iavf_set_rxfh(struct net_device *netdev,
- 	    rxfh->hfunc != ETH_RSS_HASH_TOP)
- 		return -EOPNOTSUPP;
+diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
+index b724b222ab44c..06b7c452bd485 100644
+--- a/drivers/net/pse-pd/tps23881.c
++++ b/drivers/net/pse-pd/tps23881.c
+@@ -404,6 +404,25 @@ tps23881_pi_get_chan_current(struct tps23881_priv *priv, u8 chan)
+ 	return (int)tmp_64;
+ }
  
--	if ((rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
-+	if (rxfh->input_xfrm != RXH_XFRM_NO_CHANGE &&
-+	    (rxfh->input_xfrm & RXH_XFRM_SYM_XOR) &&
- 	    adapter->hfunc != VIRTCHNL_RSS_ALG_TOEPLITZ_SYMMETRIC) {
- 		if (!ADV_RSS_SUPPORT(adapter))
- 			return -EOPNOTSUPP;
++static int tps23881_class_table[] = {
++	0,
++	1,
++	2,
++	3,
++	4,
++	0,
++	0,
++	0,
++	5,
++	6,
++	7,
++	8,
++	4,
++	5,
++	0,
++	0,
++};
++
+ static int tps23881_pi_get_pw_class(struct pse_controller_dev *pcdev,
+ 				    int id)
+ {
+@@ -418,7 +437,8 @@ static int tps23881_pi_get_pw_class(struct pse_controller_dev *pcdev,
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	return tps23881_calc_val(ret, chan, 4, 0x0f);
++	ret = tps23881_calc_val(ret, chan, 4, 0x0f);
++	return tps23881_class_table[ret];
+ }
+ 
+ static int
 -- 
 2.53.0
 
