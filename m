@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914124;
-	b=PAvPxoiw780bSyBygQDwsghH0qJrnH8Mz9wfyLWAYuk6sRaGBdN76bJxJQ7SEJ1bAAvQ
-	 v1cGJ0HDLGsIK6k+TbsZdS6F4j+V6aMFlpeTYCP7yWZP8kgVRTeIH2WJx9UE6LyTKDFIM
-	 r79POjdjKsvhA2rMMHrTYG1GDIIPgPENQ0H+6KPEUf4lB3oi0i0o6+5z/4+jVMj7/TdZr
-	 br0F4wbOFTX5uNDLiwPIpWDXcFJmnnrfDHLpokx+oPqs9x9K1MP4aLGyWxELnPoo0KHoP
-	 5tJB9GnJGOaFf2Ovy92e7UjNOTwoj/6v3dYZwO44KpbNaYt/oHXbtEMKjtmGFSmlTjQ==
+	t=1796914127;
+	b=k2mceViotcnSNBrUl8DUdb8N12yp0QELImsh24Wu5H579AtcAjfJcg8jR/bm22kXKKba
+	 j5oEnW5QEwSZIVrz6NMBy5dBp1alwdKnOGPPuOsSjOm19LKCSXZRzYnE54JyHEeASNU7S
+	 GX8/DVIqd1LPlGLRJw4TTWR9v5+Arys+cESX/i0LtIIp0Bfm/2fDVVqMt8bb58+tJKaqG
+	 VYPAOOvH4GwG+4wxMAqvxez8r/LpBFQq763jKjPP2IMlVML69huodrKqmFeQOBXymSNsq
+	 FTXrU6/fyVqa6qYI45WFynnP8OHdA2IXoWcnFNjGh2SVRCkLzunRVHT+8UCe0+xjDLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914127;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/Jt/9rbc8Qg4ojTTmOAnCIvmTh7b8wzjMrL+grKxcSY=;
-	b=4ESZkWsFgfpG+E6UW1K505BqG5kn6sjKocY0BQTa47WbPyhj1Rnl+JtcN5kzG6nU2xlU
-	 Arw5aZvvY697QKeTaciySD9KN+Y4Byu/pOLY+UudJgQ02Ib/CNxrHw1JYYcWQH4MlefJe
-	 Xhntiw9grWp48SyvdJzhdjVuwO0586xiUGFCMb+jxxNS29fTM4T1GFkrvH1pwNC9IrVyh
-	 m7/Hmuts8HsoJd/zM1Ak28sSG/m0Q2nzkiYfowAq53kHu4sv0w5lfrFFsQTNShuA4Bqq1
-	 8pLE6gSwT3NGAp7fszPbmXgDpHzuCzNSQuU29ecbuqvAM1PWqZNfgdl5ArgRYMo3xOg==
+	bh=gUe7NfWItwhqxLRfMcsxUL3dEOX6E3LPhOt5HTEL8uw=;
+	b=Y7Z7/iCIhD4Nm514GvO2jptdwCrzDHMgwvb4iBQQmacD9LwZBX0F1U+7bWw6afgvJ8Ek
+	 zrl640kUZ5m+nAVo85YDMyztmy9LPMbIifERKXFeaWeRPc1MFGE2hWcUIIHgqE3DXEXL9
+	 8xb//7QFqrlIVqCOWO7jEIwO+IFlOqgMqdoAJmYSE1OxE6D2VbaGXwm1vmZmrg6mxtumI
+	 KIdYbZ5G8RlIOtdijJMQhBSmeLuviyKkgoa45KJHzoOaKL/Dlwrwu6jhyG5StLICDecoT
+	 j5NV0XtYivSLTWOxeirNf2rq090SPb8u4vuzFGbhWpH24Apn0r3s3vbeEmDhvyttbcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xH5IG38F;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ReJl+ru1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57029606A31D;
-	Thu, 10 Dec 2026 14:48:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39487606A31D;
+	Thu, 10 Dec 2026 14:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xH5IG38F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B08D31F0092B;
-	Thu, 10 Dec 2026 14:48:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ReJl+ru1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 862E91F0092B;
+	Thu, 10 Dec 2026 14:48:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914124;
-	bh=/Jt/9rbc8Qg4ojTTmOAnCIvmTh7b8wzjMrL+grKxcSY=;
+	s=korg; t=1796914127;
+	bh=gUe7NfWItwhqxLRfMcsxUL3dEOX6E3LPhOt5HTEL8uw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xH5IG38FAcjwt2R+YvT0DXfXImOiud6XPDJQVbhNpGoLyAOWqzGIDswoNwN5WDpc9
-	 2g1Mhg6LTpBvd5ZPxJaBdu/hH6XHMffU6msLMB5xJj0L+YVbV9IbVJWwGVh7eMn3pX
-	 u+1ecfbLZ3D4I6jGP7RtR5HKQyq1kulufeakJjbE=
+	b=ReJl+ru1nTdK4KIxoTBlZ/LqC/MSzrs2lqme3QgZimRCsg1sj55J2wA6cdppFmb4M
+	 05eQLtCGU0u5A5a9mzD/9AIkHwEXV0ercqRMrDdrdEXIJBTfaNfyWAAGnWB+Bbfpn1
+	 nndsS/vFZw3A2Z2dh9gl4smOA3GLrcGg9auYSleI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Bradley Morgan <bradley.morgan@linux.dev>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.12 157/592] fork: clear p->mm when copy_process() fails
-Date: Thu, 10 Dec 2026 14:33:48 +0100
-Message-ID: <20261210134036.451962102@linuxfoundation.org>
+	co+018500376d4b835e@bugs.sh,
+	Weiming Shi <bestswngs@gmail.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.12 140/592] nvmet-tcp: reserve connect header digest and align PDUs
+Date: Thu, 10 Dec 2026 14:33:31 +0100
+Message-ID: <20261210134036.010790608@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -72,94 +69,108 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Weiming Shi <bestswngs@gmail.com>
 
-commit dab101c9414da2c0efed8b8db07ba79d88fe2fbe upstream.
+commit 04dcdfc5a636ae63f5674dc03703c2bf7b8b027d upstream.
 
-When copy_process() fails after copy_mm(), the error path drops the mm
-reference but leaves p->mm set. Perf and BPF can still reach the
-task, and take a reference on the already freed mm through get_task_mm()
-or bpf_find_vma(), resulting in a use-after-free:
+With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening
+TCP target port configured by an administrator via configfs,
+nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect)
+on accept before any socket read. At that point queue->hdr_digest is
+false and nvmet_tcp_hdgst_len() returns 0, so the response, data, and
+R2T PDU buffers on queue->connect are allocated at 24 bytes each.
 
-    copy_process()               PERF_EVENT_IOC_SET_FILTER
-    ==============               =========================
-    perf_event_init_task(p)
-    copy_mm(p)
-    a later step fails
-    mmput(p->mm)
-      /* frees the mm */
-                                 perf_event_addr_filters_apply()
-                                   get_task_mm(p)
-                                     /* use-after-free */
+When a remote peer enables NVME_TCP_HDR_DIGEST_ENABLE in ICReq,
+nvmet_tcp_handle_icreq() sets queue->hdr_digest to true without resizing
+queue->connect. Subsequent commands handled on queue->connect, including
+Connect itself, then write 4 digest bytes past the 24-byte allocation in
+nvmet_setup_response_pdu() or nvmet_setup_r2t_pdu(), and
+nvmet_try_send_response() or nvmet_try_send_r2t() sends 28 bytes.
+Because nvmet_tcp_alloc_cmd() carves PDUs from queue->pf_cache using
+page_frag_alloc(), those 4 bytes overwrite the next fragment without
+triggering KASAN. Replacing those allocations with kmalloc() exposes the
+overflow:
 
-Similarly, a BPF program on the task_free LSM hook can call bpf_find_vma(p)
-before the task is freed.
+  BUG: KASAN: slab-out-of-bounds in nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
+  Write of size 4 at addr ffff8880230f2818 by task kworker/1:0H/26
+  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
+  Call Trace:
+   kasan_report (mm/kasan/report.c:595)
+   nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
+   nvmet_tcp_io_work (drivers/nvme/target/tcp.c:641 drivers/nvme/target/tcp.c:866 drivers/nvme/target/tcp.c:914 drivers/nvme/target/tcp.c:1519)
+   process_one_work (kernel/workqueue.c:3495)
+   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
+  Allocated by task 51:
+   __kmalloc_noprof (./include/linux/kasan.h:267 mm/slub.c:5531 mm/slub.c:5556)
+   nvmet_tcp_alloc_cmd (./include/linux/slab.h:995 drivers/nvme/target/tcp.c:1549)
+   nvmet_tcp_accept_work (drivers/nvme/target/tcp.c:2023 drivers/nvme/target/tcp.c:2105)
+  The buggy address is located 0 bytes to the right of
+   allocated 24-byte region [ffff8880230f2800, ffff8880230f2818)
 
-Fix it by clearing p->mm under task_lock() before dropping the reference,
-just like exit_mm() does.
+Reserve NVME_TCP_DIGEST_LENGTH for queue->connect and keep using
+nvmet_tcp_hdgst_len(queue) for queue->cmds, which are allocated after
+ICReq. Drop the unused digest space from c->cmd_pdu, which only receives
+copied commands via memcpy() and never holds a header digest. Round
+every page_frag_alloc() size up with ALIGN(..., 8) so 28-byte PDUs do
+not misalign following rsp_pdu->cqe or cmd_pdu->cmd allocations that
+contain 64-bit fields. Using page_frag_alloc() with aligned sizes avoids
+page_frag_alloc_align(), whose fourth argument changed from align_mask
+to align in v6.9 and which did not exist before v5.12.
 
-Further, if copy_process() fails before copy_mm(), p->mm is still the
-parent's mm pointer copied by dup_task_struct(), without having taken a
-reference. While nobody can access it concurrently, there is the
-chance that it might get accessed later when a BPF program is attached
-to free_task().
-
-With CONFIG_MEMCG the task is freed after an RCU grace period, so the
-parent might already be gone and p->mm in the child points at something
-that was already freed. So let's just clear p->mm before freeing the
-task. No lock is required as there cannot be concurrent access (and we
-might not even have the lock initialized yet).
-
-This has medium urgency.
-
-Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
-Fixes: 7c7e3d31e785 ("bpf: Introduce helper bpf_find_vma")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-180866@kernel.org/
+Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
+Reported-by: co+018500376d4b835e@bugs.sh
+Assisted-by: LLM
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify description and comments ]
-Acked-by: Michal Hocko <mhocko@suse.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-Link: https://patch.msgid.link/20261119-mm_failed_fork-v1-1-b3019f43d197@kernel.org
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/fork.c |   15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/nvme/target/tcp.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2682,8 +2682,14 @@ bad_fork_cleanup_namespaces:
- 	exit_task_namespaces(p);
- bad_fork_cleanup_mm:
- 	if (p->mm) {
--		mm_clear_owner(p->mm, p);
--		mmput(p->mm);
-+		struct mm_struct *mm = p->mm;
-+
-+		/* Perf events and BPF programs can still reach p. */
-+		task_lock(p);
-+		p->mm = NULL;
-+		task_unlock(p);
-+		mm_clear_owner(mm, p);
-+		mmput(mm);
- 	}
- bad_fork_cleanup_signal:
- 	if (!(clone_flags & CLONE_THREAD))
-@@ -2715,6 +2721,11 @@ bad_fork_cleanup_count:
- 	dec_rlimit_ucounts(task_ucounts(p), UCOUNT_RLIMIT_NPROC, 1);
- 	exit_creds(p);
- bad_fork_free:
-+	/*
-+	 * If set, p->mm points at the parent's mm without a reference. Nobody
-+	 * can access it concurrently anymore, but prevent later access.
-+	 */
-+	p->mm = NULL;
- 	WRITE_ONCE(p->__state, TASK_DEAD);
- 	exit_task_stack_account(p);
- 	put_task_stack(p);
+--- a/drivers/nvme/target/tcp.c
++++ b/drivers/nvme/target/tcp.c
+@@ -1594,30 +1594,35 @@ static void nvmet_tcp_io_work(struct wor
+ static int nvmet_tcp_alloc_cmd(struct nvmet_tcp_queue *queue,
+ 		struct nvmet_tcp_cmd *c)
+ {
+-	u8 hdgst = nvmet_tcp_hdgst_len(queue);
++	u8 hdgst = (c == &queue->connect) ?
++		NVME_TCP_DIGEST_LENGTH : nvmet_tcp_hdgst_len(queue);
+ 
+ 	c->queue = queue;
+ 	c->req.port = queue->nport;
+ 
+ 	c->cmd_pdu = page_frag_alloc(&queue->pf_cache,
+-			sizeof(*c->cmd_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
++			ALIGN(sizeof(*c->cmd_pdu), 8),
++			GFP_KERNEL | __GFP_ZERO);
+ 	if (!c->cmd_pdu)
+ 		return -ENOMEM;
+ 	c->req.cmd = &c->cmd_pdu->cmd;
+ 
+ 	c->rsp_pdu = page_frag_alloc(&queue->pf_cache,
+-			sizeof(*c->rsp_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
++			ALIGN(sizeof(*c->rsp_pdu) + hdgst, 8),
++			GFP_KERNEL | __GFP_ZERO);
+ 	if (!c->rsp_pdu)
+ 		goto out_free_cmd;
+ 	c->req.cqe = &c->rsp_pdu->cqe;
+ 
+ 	c->data_pdu = page_frag_alloc(&queue->pf_cache,
+-			sizeof(*c->data_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
++			ALIGN(sizeof(*c->data_pdu) + hdgst, 8),
++			GFP_KERNEL | __GFP_ZERO);
+ 	if (!c->data_pdu)
+ 		goto out_free_rsp;
+ 
+ 	c->r2t_pdu = page_frag_alloc(&queue->pf_cache,
+-			sizeof(*c->r2t_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
++			ALIGN(sizeof(*c->r2t_pdu) + hdgst, 8),
++			GFP_KERNEL | __GFP_ZERO);
+ 	if (!c->r2t_pdu)
+ 		goto out_free_data;
+ 
 
 
