@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913283;
-	b=uxtPYrniS9DZfUMmknaMRPmYCbBinKfjS0sOD4EqXWjJW0ID0Ip++nvbYjXfmpfGdhi7
-	 a1NDW30+/bxg8XZuoPiSbrl+FAC7fjjPAMIa/N94x0ZgL9rw576RL1CZiJS+xsmtPsqS2
-	 jQTJ8GE+A5C3J6fTPGbyZ6KlXCAgYHxB4aNtfzRpB9rdBDzoubTJwcDYFPLoEAD8ynVEN
-	 /LLIjMmi0b/5sO6a2/Qi3K7njyFUA8mRWPHPr/sVShmvAENqhweGy8xDVgYunF8X1znAU
-	 bPTBHekrj5ufWg1RO+18Em/Jp1wO9fSoPE3b1S5CHDQ7RFzL78MdamrX4sk4cYkhGXw==
+	t=1796913286;
+	b=VJ0C962nWtr3y6Uu0JxyLhYxksAOE4SJToZHx1/cnEnqTqy4gRHwSFiOWUNIngWokGa4
+	 0nEyquEUSX2nikgcR5G0zdZDJkK2Uuz82oQc/OHDTXTVgvJYLCMH98bDCr7REIgq5tduH
+	 QUMSAiqc1pDvTPAKAE8IQmrAu3ydF1k9Aovt4wbISnKhGiMUSf5l1CEfrQKfllbrb+AfH
+	 GzNohYcahtIG69o8DX6zwdweONWoXmstaTvqqV9q0mG7A302RHGo7HkX50S6+YUOyk0Jo
+	 I9XxQsoP2Wwn9yYU1DoEkCvHHGhsjQr50+kW2i1qScF1i/zqhnAVgwBM2RlXvKBUFXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913286;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nRa+qQdv15YLO9x/qZqjK7xV79B7Dj2uky5AwIMLEtM=;
-	b=ZbuteaI9NyjryCXkIOKFcXU61dvBmJ1jmob/E4YGzGsp8GkkOS0tz3CES+26/FSQu3n5
-	 YPmj3rMq7VJF7XDSEgekrLo5pi51UEfyPHZoH09CPimqc/7sI/SFPBtYtd2x4aA/x6c3T
-	 v2hnWXrir0RZsd/SeAQAd7wjEu784TDFDr5dfth0U3r4wxYkmcT8usTfeTTxcLVn8LFed
-	 WY4y6gkeavbthpFF03RbfGpAvhmYagNdxxlSmG1Oai5L26F6FBGohmKPdwzF8FnV+/ev4
-	 zpbBC2RSNYw5VwcgBaNdmiYE5jXJIbQemv62sqmZ28yh0C2+KSbHQPJo6/nzEEpX9TA==
+	bh=1LmxvkvRdvc+nWuy0GZ7GQ9B5cl+RvVGKIvr43e2KXo=;
+	b=HSsvZ7wqi/S15YpGRkjayfVjkcpCij+dC3axtlYvYr4T1mF6ad0QUzigpZImqETIV7B9
+	 v/adWQ5iauRVxtxM3PpXd3WUd2oMq1wRTVn4XQMqiTXIIeJ6cEa+QFjhB2omGiNFFnq6P
+	 nv9NYtE9UaHd/S500jdeUwbtk28T+LWmdZ4n7VdEgggrukueWHuBVsgoItvrczFeVRsjK
+	 SrHpcuqVCCkieZ9eOahQP39I1AaNLOeiohy6ZUC84ZrOx7chzJlXiD0vX/JIw6BJkai0y
+	 vLnTBlC4qDUF+r3RI6rAAPA8TRw8h8EzHPjmiX+WArMUoy43cA+l1e0rXF2OODlz5nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wP3lsJd1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="DOAnm1R/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990F8606A689;
-	Thu, 10 Dec 2026 14:34:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE3C1606A690;
+	Thu, 10 Dec 2026 14:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wP3lsJd1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BF491F00A10;
-	Thu, 10 Dec 2026 14:34:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DOAnm1R/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DD31F00A04;
+	Thu, 10 Dec 2026 14:34:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913282;
-	bh=nRa+qQdv15YLO9x/qZqjK7xV79B7Dj2uky5AwIMLEtM=;
+	s=korg; t=1796913285;
+	bh=1LmxvkvRdvc+nWuy0GZ7GQ9B5cl+RvVGKIvr43e2KXo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wP3lsJd1ClOUxpXXwA4VeazdIlUNAYZC+8Gd7Vx8KM9gZ1f4s2Kn7VGdrOsL+6fSp
-	 S6GJV05ciT/zSa2blcO/ElZ7Ubss3Gf3OkVEhMh4XKdoMVYmrQY4PHIFLNP4giO+s4
-	 KOmIDX1MwvnacV5RiFugbumV7n4VXNNM/avhmScA=
+	b=DOAnm1R/EuZV9Fu04B/9ByJ3F6SUDYgF2+KNhLp1B0Zk5q29odJZP0BP7vat33Ghk
+	 l5ElezLqhRMYwMwZYL1lazi7rWAqgS9vr3fhZ5OfeL1bH3AxLKnw8SNLS4jnlXa+CP
+	 dplzya19xaygm3Xth1DM73CmX6mpZJDqJeTxOm88=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 442/588] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-Date: Thu, 10 Dec 2026 14:38:34 +0100
-Message-ID: <20261210134043.168562969@linuxfoundation.org>
+Subject: [PATCH 6.18 443/588] bpf: Check that a program and a struct_ops map are for the same struct
+Date: Thu, 10 Dec 2026 14:38:35 +0100
+Message-ID: <20261210134043.191731828@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,138 +67,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 5d005ded2cb14531c4d4ab5d02383407c75dbee6 ]
+[ Upstream commit 80184a7381c11eae0103f0c432e2adf6a5fd476f ]
 
-Once encryption is enabled on an ACL link, the encryption key size is
-read from the controller, using hdev->min_enc_key_size in the meantime.
-Data received before the reply is processed with that key size, so a
-peer starting SMP over BR/EDR right after encryption, which it may do,
-gets its Pairing Request rejected with "Encryption Key Size" whenever
-the pending security level is FIPS, as that requires a 16 octet key:
+A map takes a program when the id of the struct and the index of the
+member are the same. Ids of types are not unique among modules. Compare
+BTF too.
 
-  > HCI Event: Encryption Change (0x08) plen 4
-  > ACL Data RX: Handle 1 flags 0x02 dlen 11
-        BR/EDR SMP: Pairing Request (0x01) len 6
-  @ MGMT Event: Authentication Failed (0x0011) plen 8
-        Status: Authentication Failed (0x05)
-  < HCI Command: Read Encryption Key Size (0x05|0x0008) plen 2
-  > HCI Event: Command Complete (0x0e) plen 7
-        Key size: 16
-  < ACL Data TX: Handle 1 flags 0x00 dlen 6
-        BR/EDR SMP: Pairing Failed (0x05) len 1
-        Reason: Encryption key size (0x06)
+BPF_PROG_ASSOC_STRUCT_OPS takes any struct_ops map, and the callers of
+bpf_prog_get_assoc_struct_ops() take the result for their own struct.
+Pass the struct_ops that the caller wants, return NULL for another one.
+The callers are scx_prog_sched() of sched_ext and bpf_testmod, they
+change with the prototype.
 
-Mark the connection with HCI_CONN_ENC_KEY_SIZE_PEND while the key size
-is read and hold incoming L2CAP data back in pending_rx meanwhile,
-processing it once the reply is handled.
-
-Found with mgmt-tester "Pairing Acceptor - SMP over BR/EDR 2" under User
-Mode Linux time travel, where the emulated peer always replies before
-the key size is read.
-
-Fixes: e3f6a257a73d ("Bluetooth: Use actual encryption key size for SMP over BR/EDR")
-Assisted-by: OpenCode:claude-opus-5.5
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ sashal: The backport replaces the upstream bitmap flag with a per-connection bool named enc_key_size_pending, accessed through READ_ONCE() and WRITE_ONCE(). ]
+Fixes: f6be98d19985 ("bpf, net: switch to dynamic registration")
+Fixes: b5709f6d26d6 ("bpf: Support associating BPF program with struct_ops")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261125032938.670542-10-alexei.starovoitov@gmail.com
+[ sashal: Omitted the hunks that depend on BPF_PROG_ASSOC_STRUCT_OPS because the feature is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/hci_core.h |  1 +
- net/bluetooth/hci_event.c        | 12 +++++++++++-
- net/bluetooth/l2cap_core.c       | 16 ++++++++++++++--
- 3 files changed, 26 insertions(+), 3 deletions(-)
+ kernel/bpf/bpf_struct_ops.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index d080a5d9d1d56..1f6a43850bcec 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -712,6 +712,7 @@ struct hci_conn {
- 	__u8		pending_sec_level;
- 	__u8		pin_length;
- 	__u8		enc_key_size;
-+	bool		enc_key_size_pending;
- 	__u8		io_capability;
- 	__u32		passkey_notify;
- 	__u8		passkey_entered;
-diff --git a/net/bluetooth/hci_event.c b/net/bluetooth/hci_event.c
-index 90c2f769b51ab..896db5aa86691 100644
---- a/net/bluetooth/hci_event.c
-+++ b/net/bluetooth/hci_event.c
-@@ -736,6 +736,8 @@ static u8 hci_cc_read_enc_key_size(struct hci_dev *hdev, void *data,
- 		goto done;
- 	}
+diff --git a/kernel/bpf/bpf_struct_ops.c b/kernel/bpf/bpf_struct_ops.c
+index 472c93b3ff1b6..442c6ce5a31f6 100644
+--- a/kernel/bpf/bpf_struct_ops.c
++++ b/kernel/bpf/bpf_struct_ops.c
+@@ -806,6 +806,7 @@ static long bpf_struct_ops_map_update_elem(struct bpf_map *map, void *key,
+ 		}
  
-+	WRITE_ONCE(conn->enc_key_size_pending, false);
-+
- 	/* While unexpected, the read_enc_key_size command may fail. The most
- 	 * secure approach is to then assume the key size is 0 to force a
- 	 * disconnection.
-@@ -3127,6 +3129,7 @@ static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
- {
- 	struct hci_cp_read_enc_key_size cp;
- 	u8 *key_enc_size = hci_conn_key_enc_size(conn);
-+	int err;
- 
- 	if (!read_key_size_capable(hdev)) {
- 		conn->enc_key_size = HCI_LINK_KEY_SIZE;
-@@ -3148,7 +3151,14 @@ static int hci_read_enc_key_size(struct hci_dev *hdev, struct hci_conn *conn)
- 	else
- 		conn->enc_key_size = hdev->min_enc_key_size;
- 
--	return hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+	/* L2CAP holds incoming data back until the key size is known */
-+	WRITE_ONCE(conn->enc_key_size_pending, true);
-+
-+	err = hci_send_cmd(hdev, HCI_OP_READ_ENC_KEY_SIZE, sizeof(cp), &cp);
-+	if (err)
-+		WRITE_ONCE(conn->enc_key_size_pending, false);
-+
-+	return err;
- }
- 
- static void hci_conn_complete_evt(struct hci_dev *hdev, void *data,
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index f478041321e01..78aae0391b543 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -7189,7 +7189,11 @@ static void l2cap_recv_frame(struct l2cap_conn *conn, struct sk_buff *skb)
- 	u16 cid, len;
- 	__le16 psm;
- 
--	if (hcon->state != BT_CONNECTED) {
-+	/* Also hold data back while the encryption key size is read, as
-+	 * the security of the link, e.g. for SMP over BR/EDR, depends on it.
-+	 */
-+	if (hcon->state != BT_CONNECTED ||
-+	    READ_ONCE(hcon->enc_key_size_pending)) {
- 		BT_DBG("queueing pending rx skb");
- 		skb_queue_tail(&conn->pending_rx, skb);
- 		return;
-@@ -7252,7 +7256,11 @@ static void process_pending_rx(struct work_struct *work)
- 
- 	mutex_lock(&conn->lock);
- 
--	while ((skb = skb_dequeue(&conn->pending_rx)))
-+	/* l2cap_recv_frame() would queue it all again while the encryption
-+	 * key size is read, l2cap_security_cfm() schedules this once known.
-+	 */
-+	while (!READ_ONCE(conn->hcon->enc_key_size_pending) &&
-+	       (skb = skb_dequeue(&conn->pending_rx)))
- 		l2cap_recv_frame(conn, skb);
- 
- 	mutex_unlock(&conn->lock);
-@@ -7822,6 +7830,10 @@ static void l2cap_security_cfm(struct hci_conn *hcon, u8 status, u8 encrypt)
- 	}
- 
- 	mutex_unlock(&conn->lock);
-+
-+	/* Process data held back while the encryption key size was read */
-+	if (!skb_queue_empty(&conn->pending_rx))
-+		queue_work(hcon->hdev->workqueue, &conn->pending_rx_work);
- }
- 
- /* Append fragment into frame respecting the maximum len of rx_skb */
+ 		if (prog->type != BPF_PROG_TYPE_STRUCT_OPS ||
++		    prog->aux->attach_btf != st_map->btf ||
+ 		    prog->aux->attach_btf_id != st_ops_desc->type_id ||
+ 		    prog->expected_attach_type != i) {
+ 			bpf_prog_put(prog);
 -- 
 2.53.0
 
