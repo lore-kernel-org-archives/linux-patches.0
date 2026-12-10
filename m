@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913783;
-	b=pIBHsp3irXPTTWrncENZO0AfgTypMHLZzDgNONGdUhuCIS8NB30DxHoOSfD6dDH83Ddg
-	 c3gL9wLKt6xZ6Xl8UH0k20QTbX0pbm5DgNQh6ibP2rHrwvoe1/1ov2j0b6sTgv9cgHu8P
-	 cUnwlFq5kWeWvQEPS/QMHyW38KqYkq54KflH5eORDinh+VlBvvYfUQE6zNJyRZMuBEGkZ
-	 cB89jv6uTOXbhr0sGidaIwjH3EHMlJQw+TsEZ6C4wLwlXcPdQHTc3Ft3HyyXWcND7YeJ+
-	 shB+XnI2B5JUOnSfk1NooEOyUc/cJGubC5P/OPdOrpdWXCIA2RO6Zk8k6I/+Yu+r/+A==
+	t=1796913786;
+	b=p0he3AkbfLEz7UFS9pWKz4u84IA9CimllDNNjglxwn8T03en1Y4h1lth+4e1E/620zyT
+	 lZRITImjr9Tm7RP4IPyH0OlJKVFhgyL+2Z3MUogHioiAPxIy1uA5DbcQIc0dZpaNa6g4W
+	 /JErEKEYxgfQIuoLiHrbh7jDaPaSd19N9l+j6Ra/tyZKaX26UNOQ4UzM6n9qJk5ymMCI3
+	 GwYNeTrF1kmUhJVNY2bQWlcxdnXLiCqA40IUrUuP/kXOyYC9TqauFOUPCA6ogkM0Cxg/T
+	 2y9Zb5obXh1EjUvh3R4L8urqju+9JZku1qUM2bg5gPoeC1znSSUdeE9jqT3eedo0G2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913783;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v4AQoZC3SdPrJylouzdc0BaX3gqPKhJRCTj2QgxnClQ=;
-	b=3mY+Df+1WpB6eOx09FEK9jZeVHSRefa3ge9mBwWYTBwAgnaaz6vfIxh7sORJ4B4j3WEV
-	 GfquLcWfC7ynfb1pjvYbq/KMNrSwfjfDplr2PIRAP7YzHVk6ahw+ottTV9DY/L11QEE5y
-	 1qQnwWOTYpPNUHzzTVbX0hASoq2A7S+jo+5seiKCY/A/eT6nxmF1ccKwa83PqRzBUHG/9
-	 /oZ9Du+HKfLDnbEZ2TDfJHcpCYkfQ8cSGcka8ygEe9IyINpTh9LsQSHepgoIGiGDDYymW
-	 Xs0w3hNRoES96WKrga762UoIjLLG4+F4ir53bRlDflZ4ixWX8jdVKPKRoHYij2d3OQw==
+	bh=0b6gsCQDmsER0rZsFa4qMnHqb1bIsOfegp+UsrlPyDo=;
+	b=sRPky9zUlEiKkyAMVO5CTT2XfQhyaIz0Q/CCMU5du3jFKWks6Brw+nLysNAoc/ZZYnNu
+	 9K8S7DQdhSl3m4ONZd+R7ltntstADHeK1O69WbZue2EJB0pCrnsb17F9+5sJIAkNRulRN
+	 ZgD1K+uHPns5nivFYGUGiRWvMwpOLU6RmOhhjCIZO7sW0qKgtXpIsSDxaTqlBXpJcMHWZ
+	 f6qz5BPhT7X5WDHWdyX/ptSABgD/jyjAhscpRuel9CkZzFytA0XZ/2zRAMLyMvK3lLEqQ
+	 uHxG5L36Yh9iBavW2VTh3SxhwQg4eYk3ZSJYD9tkINOX5rvwXKH5iH24Fh2vTUfItDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=glp+bqOB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IOo5L/jm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D6A606A31A;
-	Thu, 10 Dec 2026 14:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27D16606A327;
+	Thu, 10 Dec 2026 14:43:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=glp+bqOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3BB71F00936;
-	Thu, 10 Dec 2026 14:43:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOo5L/jm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C5A71F00A07;
+	Thu, 10 Dec 2026 14:43:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913783;
-	bh=v4AQoZC3SdPrJylouzdc0BaX3gqPKhJRCTj2QgxnClQ=;
+	s=korg; t=1796913786;
+	bh=0b6gsCQDmsER0rZsFa4qMnHqb1bIsOfegp+UsrlPyDo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=glp+bqOB0U6SjYYv43hN9o0Bzj1SO5vao6PhjZwMZY5JTaeZnmWQH3XZfUOIya4OG
-	 Mcvy/bto7/fd2i6j5Mmn9eloGheXG9b14J25LaVaVhIqbAlpWKO56yfrLpSWGxfKa6
-	 d/Kt85HnbYTJaB4LgyIRKDKq7pO0rN/bNiwlJiOA=
+	b=IOo5L/jmb0sAucyZO5sCKJ48eTDLeIw1LQt48PabhCRX5w2ssP76eKDzVfgrP1G4r
+	 HVoRqIyUAIHXAGE6TBgsmR6po9sc3AJc5xrIMEzaWFu0DMJa72r4EQmZCJUwJ44Mxd
+	 hwt209Z1DgqcYrW5KN6EPQupmYGgJ3VIG9cEuQ30=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	Sagi Shahar <sagis@google.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	Giorgi Kobakhia <gkobakhi@asu.edu>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 034/592] KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ
-Date: Thu, 10 Dec 2026 14:31:45 +0100
-Message-ID: <20261210134033.186887544@linuxfoundation.org>
+Subject: [PATCH 6.12 035/592] dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
+Date: Thu, 10 Dec 2026 14:31:46 +0100
+Message-ID: <20261210134033.214253782@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,116 +69,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 55abfb5917d39e9511ca89d37f86cdc3a1d1797b ]
+[ Upstream commit 5b4b87935bf9c6c81b603558c2e167fc27c22a1b ]
 
-Verify the target pCPU is valid before sending an IPI to trigger CPU=>CPU
-posted IRQ processing, as TDX invalidates vcpu->cpu when disassociating a
-pCPU from a vCPU.  Ensure the relevant reads and writes are performed once,
-to prevent vcpu->cpu from being re-read after it's been validated.
+All other paths creating a swiotlb pool ensure that nslabs is a multiple
+of IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit
+0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization") a
+restricted pool can have an arbitrary size taken from the device tree.
 
-If a TDX vCPU's task is migrated immediately after a VM-Exit, and the CPU
-sending the IPI is sufficiently delayed, KVM will attempt to send an IPI to
-pCPU '-1', generate an out-of-bounds read, and ultimately crash.
+If the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is
+partial and swiotlb_release_slots() reads mem->slots[index + nslabs],
+which is one past the end of the slots array when the freed buffer ends
+at the end of the pool:
 
-  BUG: unable to handle page fault for address: ffffffff88021be8
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  PGD 10a0815067 P4D 10a0815067 PUD 0
-  Oops: 0000 [#1] SMP NOPTI
-  CPU: 0 PID: 173535 Comm: repro Tainted: G           O       6.6.103-smp-1301.106.448.13 #1
-  Hardware name: Google Izumi/Izumi, BIOS 0.20260728.0-16 07/28/2026
-  RIP: 0010:memcpy+0xc/0x20
-  Call Trace:
-   <TASK>
-   ? __x2apic_send_IPI_mask+0x71/0x160
-   tdx_deliver_interrupt+0x75/0xe0 [kvm_intel]
-   __apic_accept_irq+0xdf/0x240 [kvm]
-   kvm_irq_delivery_to_apic+0x1df/0x2e0 [kvm]
-   kvm_apic_send_ipi+0xa3/0x100 [kvm]
-   kvm_x2apic_icr_write+0x47/0xc0 [kvm]
-   __kvm_set_msr+0xa0/0x1c0 [kvm]
-   kvm_set_msr_ignored_check+0x18/0xf0 [kvm]
-   kvm_emulate_wrmsr+0x74/0x180 [kvm]
-   tdx_handle_exit+0x238/0x13a0 [kvm_intel]
+ BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots
+ Read of size 2
 
-Note, using the "mask" variant to send the IPI is stupid and inefficient,
-and actively contributed to making the bug worse.  Because TDX requires
-x2APIC, if KVM had used the more obvious send_IPI(), then attempting to
-send an IPI to '-1' would have morphed into a broadcast the IRQ to all CPUs
-instead of an out-of-bounds read.  That wart will be fixed shortly.
+Round the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit
+of memory, and warn about it.
 
-Note #2, the flaw has existed since commit 705699a13994 ("KVM: nVMX: Enable
-nested posted interrupt processing"), but was unreachable until TDX came
-along and invalidated the CPU of a live vCPU.
-
-Note #3, __kvm_vcpu_kick() and kvm_make_vcpu_request() already guard
-against an invalid pCPU.
-
-Note #4, tdx_vcpu_free() checks vcpu->cpu without using READ_ONCE(), but
-that's a-ok since the vCPU is unreachable, i.e. vcpu->cpu can't change.
-
-Note #5, invalidating vcpu->cpu probably means TDX is triggering a VM-wide
-blast of IPIs to do KVM_REQ_GLOBAL_CLOCK_UPDATE => KVM_REQ_CLOCK_UPDATE,
-because kvm_arch_vcpu_load() thinks the vCPU has never been loaded on any
-CPU.  That too will be fixed in the near future.
-
-Note #6, related to note #5, invoking kvm_x86_call(vcpu_load)(vcpu, cpu) in
-the middle of kvm_arch_vcpu_load() changes vcpu->cpu to -1 for TDX vCPUs,
-i.e. fixing that would fix #5 as well (although it's simpler to just make
-the request during vCPU creation).
-
-Note #7, the only reason reading vcpu->cpu multiple times when loading a
-vCPU isn't completely broken is because loading a vCPU is mutually
-exclusive with disassociating a vCPU from a pCPU, outside of the
-aforementioned self-induced pain with .vcpu_load(), thanks to commit
-15945e9ec195 ("KVM: TDX: Guard VM state transitions with "all" the locks").
-
-Fixes: d789fa6efac9 ("KVM: TDX: Handle vCPU dissociation")
-Cc: stable@vger.kernel.org
-Reported-by: Stefan Teodorescu <fane@google.com>
-Cc: Sagi Shahar <sagis@google.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119173451.67434-1-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Reported-by: Giorgi Kobakhia <gkobakhi@asu.edu>
+Closes: https://lore.kernel.org/all/20261026032007.1957949-1-gkobakhi@asu.edu/
+Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
+CC: stable@vger.kernel.org
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Link: https://lore.kernel.org/r/20261103155016.1107958-1-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+[ sashal: adapted to older tree: kzalloc(sizeof(*mem), GFP_KERNEL) instead of kzalloc_obj, and the size fix applied to the plain set_memory_decrypted() call (no cc_shared/ret error handling). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/vmx/vmx.c | 5 +++--
- arch/x86/kvm/x86.c     | 2 +-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ kernel/dma/swiotlb.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index 8e23e901a7593..f2c8618c6a9c3 100644
---- a/arch/x86/kvm/vmx/vmx.c
-+++ b/arch/x86/kvm/vmx/vmx.c
-@@ -4224,9 +4224,10 @@ static inline void kvm_vcpu_trigger_posted_interrupt(struct kvm_vcpu *vcpu,
- 		 * not wait for any requested interrupts in PIR, and sending a
- 		 * notification event also results in a benign, spurious event.
- 		 */
-+		int cpu = READ_ONCE(vcpu->cpu);
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index c0cc95297222b..58eba9f70b0f6 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -1849,6 +1849,19 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 	mem = rmem->priv;
+ 	if (!mem) {
+ 		struct io_tlb_pool *pool;
++		unsigned long aligned_nslabs = ALIGN_DOWN(nslabs, IO_TLB_SEGSIZE);
++
++		if (aligned_nslabs != nslabs) {
++			dev_warn(dev, "Restricted DMA pool size %zu is not a multiple of %lu, rounding down to %lu bytes\n",
++				 (size_t)rmem->size,
++				 (unsigned long)IO_TLB_SEGSIZE << IO_TLB_SHIFT,
++				 aligned_nslabs << IO_TLB_SHIFT);
++			nslabs = aligned_nslabs;
++		}
++		if (!nslabs) {
++			dev_err(dev, "Restricted DMA pool is too small\n");
++			return -EINVAL;
++		}
  
--		if (vcpu != kvm_get_running_vcpu())
--			__apic_send_IPI_mask(get_cpu_mask(vcpu->cpu), pi_vec);
-+		if (cpu >= 0 && vcpu != kvm_get_running_vcpu())
-+			__apic_send_IPI_mask(get_cpu_mask(cpu), pi_vec);
- 		return;
- 	}
- #endif
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 5068282e20705..dc8cb949400d6 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -4616,7 +4616,7 @@ void kvm_arch_vcpu_load(struct kvm_vcpu *vcpu, int cpu)
- 			kvm_make_request(KVM_REQ_GLOBAL_CLOCK_UPDATE, vcpu);
- 		if (vcpu->cpu != cpu)
- 			kvm_make_request(KVM_REQ_MIGRATE_TIMER, vcpu);
--		vcpu->cpu = cpu;
-+		WRITE_ONCE(vcpu->cpu, cpu);
- 	}
+ 		mem = kzalloc(sizeof(*mem), GFP_KERNEL);
+ 		if (!mem)
+@@ -1870,7 +1883,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 		}
  
- 	kvm_make_request(KVM_REQ_STEAL_UPDATE, vcpu);
+ 		set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
+-				     rmem->size >> PAGE_SHIFT);
++				     (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
+ 		swiotlb_init_io_tlb_pool(pool, rmem->base, phys_to_virt(rmem->base),
+ 					 nslabs,
+ 					 false, nareas);
 -- 
 2.53.0
 
