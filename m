@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911236;
-	b=CgetCCa/uJ0SgyPct6ZmcdxSDhXKa/it3n8be3ij3d5f9izA+JRrjNl+vey4hmh8JSLn
-	 qhmImmoVwTgqHbq56KW1n9uDhQG2lpr5nmG18JtwoYBB8Vt+srQ7wPbt+4J6yOPdxoa/6
-	 ZtYClG/KwBfuW5AX1qPbl8CDYj0t7qiv6p0JcUndd8zin4cf6EAer91xkx1a65lHTvwnc
-	 GRgcMHDkk0Rp1VF+DSHYvYZ74+XufdhtLGOzzDYNzF0jrBev1ZhF7U/mdmFNENAY07Yfn
-	 BYxOzVUxA6z+HUdRWC+PyvEICzgGZZwW6gdN3wHeYLgg8boSMDsyukE+GHgzBOL5prA==
+	t=1796911239;
+	b=E7WYTOGR8Oe8fRTEvvZCzxqoCHPRFSWjF5GscDBtxdpIKTldRoiTDhHBj+1Sonix9gyW
+	 NM9Mejt0ueXQyzja8hwReEXqGytZhUNd2S99O+yykQNce7+z2Lb0240wfW6k2cetOYE2Y
+	 EKlfWNjC2tJJf5KiILJ96m4ti1irfyDT/WUtEySgP+DX2ZtWXOCDv8Pd/F2hHZrWprG4m
+	 wsoQUSl3g2Hkzhs7KTlH8qBs+OkPYmb3QX6avygrcyVlxI5KUOgrJfxPrPdSCGlPKEWH5
+	 q80sNs6xD4pbU259Vx+R/8FPvwqrWIciwhw9Ro5U1O7StyeZqdrVRwvb29to1prqBdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911239;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LhzhHwEaUPQYv4f7BfWZdG4vmGo182e8VGFh1cbv7mA=;
-	b=o14EiIQxyU2dLsZfttAkLfvIpF4SGDUKH8lP4aHSR9weBb3UpkYUfSkyT4cwTycWng/n
-	 geoq9Jj7OJnxMFJxroCNdSRiDeMJ5gKwe6mT4FxzjAK4YcCFLn/tMrkR3rTXhnfQuuaCf
-	 M1FlsdkdGNKKhPtjOPDCsUF3olfhVhZhgO5RKnpjPXTGRLpl5YyG7dB+zNBS832sY6MOQ
-	 455O1kpfrIrpgJ92OacDnR914LpM9pjKBr5K7wMOUOEEzTNyc3D3d4DTzU+vh3BBeGp8M
-	 VlXDQpvWniM8N3qyolF7yqPBaJe4/hkiIUfwMZW+6XOGipCPhBQRKTCRn7iJRCroOww==
+	bh=RX8zJ52MrEjFF1q14pHpLlZLkzspNBWF8z1qmYrLqms=;
+	b=2qX0WSGTR2R6GzvJrtvuW6W7q0hlXaTvTMPlobqpD6SKH6p+0h7rxspcrExyegoo759Z
+	 pJQaLELpH8YEVd1zGsW6+12FkrG3fMb0Io6Jg8WGDX0O+OjhVKrQoZSdtxbepwKJfQ+G6
+	 xKmKsaCuAcZkBzBIcETQnaIWiQcdbsFYOfaiUDzR8adTy8cVz7Ci6+hP8mxF/+EwQUgII
+	 qSye0Dj7dAEFRSUaOrQFQ9ntY5g6RBMVzD6B0J6KVl8kjWOOn9CYuUdk4IsjVKpoeSQgB
+	 wN8bTMzR4C7To8VuqQc7dBB3XSTrJV1F26AwZRZr1pB4EjcuyS05OOx65X290EHpfGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IG7om1NQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QY2RUIZV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3A2606A325;
-	Thu, 10 Dec 2026 14:00:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FFE606A31D;
+	Thu, 10 Dec 2026 14:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IG7om1NQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78E6A1F00936;
-	Thu, 10 Dec 2026 14:00:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QY2RUIZV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 494F91F00A06;
+	Thu, 10 Dec 2026 14:00:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911236;
-	bh=LhzhHwEaUPQYv4f7BfWZdG4vmGo182e8VGFh1cbv7mA=;
+	s=korg; t=1796911238;
+	bh=RX8zJ52MrEjFF1q14pHpLlZLkzspNBWF8z1qmYrLqms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IG7om1NQPcaiNwgyxzpvbcLRjfliI+0jwo4T/l7+mPz1WyMTvknsT1MrNZw7n2yLT
-	 wnR5OjZH6zHi/BKW7kci681jZnnYTEiHp8OcVIpYUvU/05Ata00D3F7ljueaV6FX5A
-	 OhlvpwuBM7BF9D1h6TM/p69p8JQ8SHtvfc/ZWecI=
+	b=QY2RUIZVlDnidnAgHQ83W6p+qt8V1nAOY8GfMFKn3ySgoanyXtttxizoZYBDysOgd
+	 tcSckC45ldRSgEtbnwUAf4EUMGa09rI30kq08/IAyxjBikQ3FxUcayEl4cnlywL+85
+	 QzA1MHSlIarMEze3fWIfxp48R10OtXwPK+dh9t7k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 367/509] bpf: Destroy inode storage after an RCU grace period
-Date: Thu, 10 Dec 2026 14:38:34 +0100
-Message-ID: <20261210134033.078076110@linuxfoundation.org>
+	Antoine Tenart <atenart@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 7.3 394/509] tracing: Free all event filters after RCU synchronization
+Date: Thu, 10 Dec 2026 14:39:01 +0100
+Message-ID: <20261210134033.803586632@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,191 +67,341 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-[ Upstream commit f6f85b59efbda05fcc03472f57012759879f9875 ]
+commit 83df541b1f18c8cfde571fe1a9e23ecb61c93613 upstream.
 
-BPF inode storage hits a use-after-free on the inode if an RCU path walk
-creates an element after security_inode_free().
+The global functions free_event_filter() and ftrace_profile_free_filter()
+do not wait the full tracepoint synchronization needed before freeing a
+filter. That is, if a tracepoint was activated and disabled, there could
+still be an in-flight reading of the tracepoint that accesses the filter.
+If the filter is freed before that RCU synchronization, it could cause a
+use-after-free bug.
 
-bpf_local_storage_destroy() expects that BPF programs and syscalls can no
-longer add or delete elements. But bpf_inode_storage_free() calls it from
-security_inode_free(), and an RCU path walk can still run a BPF LSM
-program on that inode until a grace period has passed:
+Most of the filter freeing code uses a delay_free_filter() call or uses a
+try_delay_free_filter() to wait for the synchronization period to finish
+before freeing the filters.
 
-    RCU path walk                       evict()
-    =============                       =======
-    security_inode_permission()
-                                        security_inode_free()
-                                          bpf_inode_storage_free()
-      bpf_inode_storage_get(F_CREATE)
-        storage->owner = inode
-                                        call_rcu(i_callback)
+The try_delay_free_filter() allocates a temporary list object to use to
+hold the filters to attach to the RCU and work queue callbacks. If the
+allocation fails, it simply calls the trace RCU synchronization needed in
+the function (causing the caller to wait).
 
-bpf_local_storage_map_free() later dereferences the stale storage->owner.
+Since filters are only created when used there's no reason to create a
+separate descriptor to hold the RCU and work queue fields. Just add them
+to the struct event_filter structure and then use the filter itself to
+add it to the RCU lists for freeing. This means that the
+try_delay_free_filter() call will always succeed.
 
-The fix used here is to destroy the storage from the
-inode_free_security_rcu() hook, and to make the LSM blob its owner.
+Instead of having a separate item and list head descriptor for the freeing
+of the filters, the event_filter itself is used. For freeing a list of
+filters, use the first one as the list_head and attach the rest to that
+filter and send that first one to the RCU function callbacks.
 
-Fixes: 8ea636848aca ("bpf: Implement bpf_local_storage for inodes")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261203163706.50213-1-mason@kernel.org
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The try_delay_free_filter() is replaced with a free_filter_init() that
+will initialize the filter->list to be an empty list and send it through
+the delay logic.
+
+Now update the free_event_filter() and the ftrace_profile_free_filter()
+functions to use the new free_filter_init() so that their filters wait the
+necessary duration before being freed. This also removes a lot of code and
+makes it simpler.
+
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261201155010.3f9d268d@gandalf.local.home
+Fixes: a9d0aab5eb33 ("tracing: Fix regression of filter waiting a long time on RCU synchronization")
+Reported-by: Antoine Tenart <atenart@kernel.org>
+Tested-by: Antoine Tenart <atenart@kernel.org>
+Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-atenart@kernel.org/
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/linux/bpf_lsm.h        |  4 ++--
- kernel/bpf/bpf_inode_storage.c | 40 +++++++++++++++++++---------------
- security/bpf/hooks.c           |  2 +-
- 3 files changed, 25 insertions(+), 21 deletions(-)
+ kernel/trace/trace.h               |    5 +
+ kernel/trace/trace_events_filter.c |  153 +++++++++++--------------------------
+ 2 files changed, 54 insertions(+), 104 deletions(-)
 
-diff --git a/include/linux/bpf_lsm.h b/include/linux/bpf_lsm.h
-index dda272d78f013..c1d15bc21db37 100644
---- a/include/linux/bpf_lsm.h
-+++ b/include/linux/bpf_lsm.h
-@@ -44,7 +44,7 @@ static inline struct bpf_storage_blob *bpf_inode(
- 
- extern const struct bpf_func_proto bpf_inode_storage_get_proto;
- extern const struct bpf_func_proto bpf_inode_storage_delete_proto;
--void bpf_inode_storage_free(struct inode *inode);
-+void bpf_inode_storage_free(void *inode_security);
- 
- void bpf_lsm_find_cgroup_shim(const struct bpf_prog *prog, bpf_func_t *bpf_func);
- 
-@@ -82,7 +82,7 @@ static inline struct bpf_storage_blob *bpf_inode(
- 	return NULL;
- }
- 
--static inline void bpf_inode_storage_free(struct inode *inode)
-+static inline void bpf_inode_storage_free(void *inode_security)
- {
- }
- 
-diff --git a/kernel/bpf/bpf_inode_storage.c b/kernel/bpf/bpf_inode_storage.c
-index f9e81060c1f45..fdae59b25cd34 100644
---- a/kernel/bpf/bpf_inode_storage.c
-+++ b/kernel/bpf/bpf_inode_storage.c
-@@ -20,15 +20,12 @@
- 
- DEFINE_BPF_STORAGE_CACHE(inode_cache);
- 
-+/* The owner is the blob: the inode can be freed ahead of it. */
- static struct bpf_local_storage __rcu **
- inode_storage_ptr(void *owner)
- {
--	struct inode *inode = owner;
--	struct bpf_storage_blob *bsb;
-+	struct bpf_storage_blob *bsb = owner;
- 
--	bsb = bpf_inode(inode);
--	if (!bsb)
--		return NULL;
- 	return &bsb->storage;
- }
- 
-@@ -53,14 +50,12 @@ static struct bpf_local_storage_data *inode_storage_lookup(struct inode *inode,
- 	return bpf_local_storage_lookup(inode_storage, smap, cacheit_lockit);
- }
- 
--void bpf_inode_storage_free(struct inode *inode)
-+void bpf_inode_storage_free(void *inode_security)
- {
- 	struct bpf_local_storage *local_storage;
- 	struct bpf_storage_blob *bsb;
- 
--	bsb = bpf_inode(inode);
--	if (!bsb)
--		return;
-+	bsb = inode_security + bpf_lsm_blob_sizes.lbs_inode;
- 
- 	rcu_read_lock_dont_migrate();
- 
-@@ -89,14 +84,16 @@ static long bpf_fd_inode_storage_update_elem(struct bpf_map *map, void *key,
- 					     void *value, u64 map_flags)
- {
- 	struct bpf_local_storage_data *sdata;
-+	struct bpf_storage_blob *bsb;
- 	CLASS(fd_raw, f)(*(int *)key);
- 
- 	if (fd_empty(f))
- 		return -EBADF;
--	if (!inode_storage_ptr(file_inode(fd_file(f))))
-+	bsb = bpf_inode(file_inode(fd_file(f)));
-+	if (!bsb)
- 		return -EBADF;
- 
--	sdata = bpf_local_storage_update(file_inode(fd_file(f)),
-+	sdata = bpf_local_storage_update(bsb,
- 					 (struct bpf_local_storage_map *)map,
- 					 value, map_flags, false);
- 	return PTR_ERR_OR_ZERO(sdata);
-@@ -126,29 +123,35 @@ BPF_CALL_4(bpf_inode_storage_get, struct bpf_map *, map, struct inode *, inode,
- 	   void *, value, u64, flags)
- {
- 	struct bpf_local_storage_data *sdata;
-+	struct bpf_storage_blob *bsb;
- 
- 	WARN_ON_ONCE(!bpf_rcu_lock_held());
- 	if (flags & ~(BPF_LOCAL_STORAGE_GET_F_CREATE))
- 		return (unsigned long)NULL;
- 
--	/* explicitly check that the inode_storage_ptr is not
-+	if (!inode)
-+		return (unsigned long)NULL;
-+
-+	/* explicitly check that the blob is not
- 	 * NULL as inode_storage_lookup returns NULL in this case and
- 	 * bpf_local_storage_update expects the owner to have a
- 	 * valid storage pointer.
- 	 */
--	if (!inode || !inode_storage_ptr(inode))
-+	bsb = bpf_inode(inode);
-+	if (!bsb)
- 		return (unsigned long)NULL;
- 
- 	sdata = inode_storage_lookup(inode, map, true);
- 	if (sdata)
- 		return (unsigned long)sdata->data;
- 
--	/* This helper must only called from where the inode is guaranteed
--	 * to have a refcount and cannot be freed.
-+	/* This helper must only be called from places where the lifetime of the
-+	 * inode is guaranteed. Either by being refcounted or by being protected
-+	 * by an RCU read-side critical section.
- 	 */
- 	if (flags & BPF_LOCAL_STORAGE_GET_F_CREATE) {
- 		sdata = bpf_local_storage_update(
--			inode, (struct bpf_local_storage_map *)map, value,
-+			bsb, (struct bpf_local_storage_map *)map, value,
- 			BPF_NOEXIST, false);
- 		return IS_ERR(sdata) ? (unsigned long)NULL :
- 					     (unsigned long)sdata->data;
-@@ -164,8 +167,9 @@ BPF_CALL_2(bpf_inode_storage_delete,
- 	if (!inode)
- 		return -EINVAL;
- 
--	/* This helper must only called from where the inode is guaranteed
--	 * to have a refcount and cannot be freed.
-+	/* This helper must only be called from places where the lifetime of the
-+	 * inode is guaranteed. Either by being refcounted or by being protected
-+	 * by an RCU read-side critical section.
- 	 */
- 	return inode_storage_delete(inode, map);
- }
-diff --git a/security/bpf/hooks.c b/security/bpf/hooks.c
-index 7b98f5d1e2be8..7a06c2eba5348 100644
---- a/security/bpf/hooks.c
-+++ b/security/bpf/hooks.c
-@@ -14,7 +14,7 @@ static struct security_hook_list bpf_lsm_hooks[] __ro_after_init = {
- 	LSM_HOOK_INIT(NAME, bpf_lsm_##NAME),
- 	#include <linux/lsm_hook_defs.h>
- 	#undef LSM_HOOK
--	LSM_HOOK_INIT(inode_free_security, bpf_inode_storage_free),
-+	LSM_HOOK_INIT(inode_free_security_rcu, bpf_inode_storage_free),
+--- a/kernel/trace/trace.h
++++ b/kernel/trace/trace.h
+@@ -1592,6 +1592,11 @@ struct prog_entry;
+ struct event_filter {
+ 	struct prog_entry __rcu	*prog;
+ 	char			*filter_string;
++	struct list_head	list;
++	union {
++		struct rcu_head		rcu;
++		struct rcu_work		rwork;
++	};
  };
  
- static const struct lsm_id bpf_lsmid = {
--- 
-2.53.0
-
+ struct event_subsystem {
+--- a/kernel/trace/trace_events_filter.c
++++ b/kernel/trace/trace_events_filter.c
+@@ -1350,11 +1350,6 @@ static void __free_filter(struct event_f
+ 	kfree(filter);
+ }
+ 
+-void free_event_filter(struct event_filter *filter)
+-{
+-	__free_filter(filter);
+-}
+-
+ static inline void __remove_filter(struct trace_event_file *file)
+ {
+ 	filter_disable(file);
+@@ -1373,45 +1368,31 @@ static void filter_free_subsystem_preds(
+ 	}
+ }
+ 
+-struct filter_list {
+-	struct list_head	list;
+-	struct event_filter	*filter;
+-};
+-
+-struct filter_head {
+-	struct list_head	list;
+-	union {
+-		struct rcu_head		rcu;
+-		struct rcu_work		rwork;
+-	};
+-};
+-
+-static void free_filter_list(struct filter_head *filter_list)
++static void free_filter_list(struct event_filter *filter_list)
+ {
+-	struct filter_list *filter_item, *tmp;
++	struct event_filter *filter_item, *tmp;
+ 
+ 	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
+-		__free_filter(filter_item->filter);
+ 		list_del(&filter_item->list);
+-		kfree(filter_item);
++		__free_filter(filter_item);
+ 	}
+-	kfree(filter_list);
++	__free_filter(filter_list);
+ }
+ 
+ static void free_filter_list_work(struct work_struct *work)
+ {
+-	struct filter_head *filter_list;
++	struct event_filter *filter_list;
+ 
+-	filter_list = container_of(to_rcu_work(work), struct filter_head, rwork);
++	filter_list = container_of(to_rcu_work(work), struct event_filter, rwork);
+ 	free_filter_list(filter_list);
+ }
+ 
+ static void free_filter_list_tasks(struct rcu_head *rhp)
+ {
+-	struct filter_head *filter_list = container_of(rhp, struct filter_head, rcu);
++	struct event_filter *filter = container_of(rhp, struct event_filter, rcu);
+ 
+-	INIT_RCU_WORK(&filter_list->rwork, free_filter_list_work);
+-	queue_rcu_work(system_dfl_wq, &filter_list->rwork);
++	INIT_RCU_WORK(&filter->rwork, free_filter_list_work);
++	queue_rcu_work(system_dfl_wq, &filter->rwork);
+ }
+ 
+ /*
+@@ -1420,43 +1401,25 @@ static void free_filter_list_tasks(struc
+  * Instead of waiting for it, simply call these via the call_rcu*()
+  * variants.
+  */
+-static void delay_free_filter(struct filter_head *head)
++static void delay_free_filter(struct event_filter *filter)
+ {
+-	call_rcu_tasks_trace(&head->rcu, free_filter_list_tasks);
++	if (!filter)
++		return;
++	call_rcu_tasks_trace(&filter->rcu, free_filter_list_tasks);
+ }
+ 
+-static void try_delay_free_filter(struct event_filter *filter)
++static void free_filter_init(struct event_filter *filter)
+ {
+-	struct filter_head *head;
+-	struct filter_list *item;
++	if (!filter)
++		return;
+ 
+-	head = kmalloc_obj(*head);
+-	if (!head)
+-		goto free_now;
+-
+-	INIT_LIST_HEAD(&head->list);
+-
+-	item = kmalloc_obj(*item);
+-	if (!item) {
+-		kfree(head);
+-		goto free_now;
+-	}
+-
+-	item->filter = filter;
+-	list_add_tail(&item->list, &head->list);
+-	delay_free_filter(head);
+-	return;
+-
+- free_now:
+-	/* Make sure the filter is not being used */
+-	tracepoint_synchronize_unregister();
+-	__free_filter(filter);
++	INIT_LIST_HEAD(&filter->list);
++	delay_free_filter(filter);
+ }
+ 
+-static inline void __free_subsystem_filter(struct trace_event_file *file)
++void free_event_filter(struct event_filter *filter)
+ {
+-	__free_filter(event_filter(file));
+-	file->filter = NULL;
++	free_filter_init(filter);
+ }
+ 
+ static inline void event_set_filter(struct trace_event_file *file,
+@@ -1475,47 +1438,33 @@ static void filter_free_subsystem_filter
+ 					  struct event_filter *filter)
+ {
+ 	struct trace_event_file *file;
+-	struct filter_head *head;
+-	struct filter_list *item;
++	struct event_filter *filter_list = NULL;
++	struct event_filter *efilter;
+ 
+-	head = kmalloc_obj(*head);
+-	if (!head)
+-		goto free_now;
+-
+-	INIT_LIST_HEAD(&head->list);
++	if (filter) {
++		filter_list = filter;
++		INIT_LIST_HEAD(&filter->list);
++	}
+ 
+ 	list_for_each_entry(file, &tr->events, list) {
+ 		if (file->system != dir)
+ 			continue;
+-		item = kmalloc_obj(*item);
+-		if (!item)
+-			goto free_now;
+-		item->filter = event_filter(file);
+-		list_add_tail(&item->list, &head->list);
+-		event_clear_filter(file);
+-	}
+ 
+-	item = kmalloc_obj(*item);
+-	if (!item)
+-		goto free_now;
+-
+-	item->filter = filter;
+-	list_add_tail(&item->list, &head->list);
+-
+-	delay_free_filter(head);
+-	return;
+- free_now:
+-	tracepoint_synchronize_unregister();
++		efilter = event_filter(file);
++		if (!efilter)
++			continue;
+ 
+-	if (head)
+-		free_filter_list(head);
++		if (!filter_list) {
++			filter_list = efilter;
++			INIT_LIST_HEAD(&efilter->list);
++		} else {
++			list_add_tail(&efilter->list, &filter_list->list);
++		}
+ 
+-	list_for_each_entry(file, &tr->events, list) {
+-		if (file->system != dir || !file->filter)
+-			continue;
+-		__free_subsystem_filter(file);
++		event_clear_filter(file);
+ 	}
+-	__free_filter(filter);
++
++	delay_free_filter(filter_list);
+ }
+ 
+ int filter_assign_type(const char *type)
+@@ -2302,14 +2251,14 @@ static int process_system_preds(struct t
+ 				char *filter_string)
+ {
+ 	struct trace_event_file *file;
+-	struct filter_list *filter_item;
+ 	struct event_filter *filter = NULL;
+-	struct filter_head *filter_list;
++	struct event_filter *filter_list;
++	struct event_filter *efilter;
+ 	bool fail = true;
+ 	int ret = -ENOMEM;
+ 	int err;
+ 
+-	filter_list = kmalloc_obj(*filter_list);
++	filter_list = kzalloc_obj(*filter_list);
+ 	if (!filter_list)
+ 		return -ENOMEM;
+ 
+@@ -2338,18 +2287,16 @@ static int process_system_preds(struct t
+ 			fail = false;
+ 		}
+ 
+-		filter_item = kzalloc_obj(*filter_item);
+-		if (!filter_item)
+-			goto fail_mem;
+-
+-		list_add_tail(&filter_item->list, &filter_list->list);
+ 		/*
+ 		 * Regardless of if this returned an error, we still
+ 		 * replace the filter for the call.
+ 		 */
+-		filter_item->filter = event_filter(file);
++		efilter = event_filter(file);
+ 		event_set_filter(file, filter);
+ 		filter = NULL;
++
++		if (efilter)
++			list_add_tail(&efilter->list, &filter_list->list);
+ 	}
+ 
+ 	if (fail)
+@@ -2516,7 +2463,7 @@ int apply_event_filter(struct trace_even
+ 
+ 		event_clear_filter(file);
+ 
+-		try_delay_free_filter(filter);
++		free_filter_init(filter);
+ 
+ 		return 0;
+ 	}
+@@ -2539,9 +2486,7 @@ int apply_event_filter(struct trace_even
+ 			filter_disable(file);
+ 
+ 		event_set_filter(file, filter);
+-
+-		if (tmp)
+-			try_delay_free_filter(tmp);
++		free_filter_init(tmp);
+ 	}
+ 
+ 	return err;
+@@ -2591,7 +2536,7 @@ void ftrace_profile_free_filter(struct p
+ 	struct event_filter *filter = event->filter;
+ 
+ 	event->filter = NULL;
+-	__free_filter(filter);
++	free_filter_init(filter);
+ }
+ 
+ struct function_filter_data {
+@@ -2938,7 +2883,7 @@ static __init int ftrace_test_event_filt
+ 
+ 		mutex_unlock(&event_mutex);
+ 
+-		__free_filter(filter);
++		free_filter_init(filter);
+ 
+ 		if (test_pred_visited) {
+ 			printk(KERN_INFO
 
 
