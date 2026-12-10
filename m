@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912212;
-	b=Tx4nOdgmpQ+nwkYzRvsjzv9Ir6cxfeniwu+0oETo2FdylN5v7SpeHZEv+CkBOiQTrg7B
-	 xev3viUfvVgw83Gd+ahc4nX+voxGPt3Jdkl1fIz9g2rhjje4m7z9KGo17DyvmKXtNGWYN
-	 Vf5By4j36MgA3F5UsYVDMTs/Pq8AS4VMp5hFrWdomE2D8JvgedhzQxGGMXCZSTbVacOBK
-	 we3BtMEcj4vBG9OMJcweXgZGv1MyfCHFG6rgtu/E6LB4os26lvhT/TA6cpI2C6fMTtEkd
-	 ZQxvMW1Ou6keqQsVEr5/feAkaCBym6+mz38R5SxBQjrivDdPhaaGakU2BlPKJzvJmHQ==
+	t=1796912215;
+	b=nnOumF8teZP+bVl+m+YKs4ern82djIDkkIIFbM0ACa9rGweV4ayLt9K0/F28kzK8StOY
+	 rkPIbRCoBKznyZV83GDmuMs7rWW9TwMnIcvt+RnKwydvDwJIzbs8Tx82ANtnli/dKNp14
+	 FVTTkauG1GrOwYB2GDMeZiImkBb1bUlF5pDsnnJavAxX/fC3lfY7r8AVdvE0PEvMQGTiM
+	 LdtbLLarL83lWlrmmbqQP6vbRxjp1iNhDHOnxbq72ZqJ8dwY4UkDInRmhRXTSP6yiVtxt
+	 hbevvNoO3Q+qQKGfjUxUCyCiYDwgefWkK7pb7I5UMwbIDKfrWxq+KOVgyRST0HlstvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912215;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ucwUPZaTHzxAhUQCWISyCfIHIIfSJqNtODhf2jUvNpQ=;
-	b=s7Nigf+uEZXjgGdHzeZnXyzB9yuAtHLO1dO9l73NXmjFttqCOca/IpZcpe2N7YY85/cI
-	 SPhmdJf6WIu72qkRIk5Gs8Mao5tx7Evsp4f4ff5d6Q54sLqySv7UDU3qV9gkvcCR6Lg+s
-	 RPPoxeJo0LLPf+qYnFCxnGvO88uuIBWAbsW4++ADpZ+Bmh+is3dNe5a9srIZ/8HIeAisa
-	 IIMCdkxJo+xoWKhQrXSXT0BKBN/1se74iZHm5Ls4d/0fj7bNO6Aql4DnsZgB8K+KmL8M0
-	 nXa0wuZ8Az5ggWdL/HxdQ0pmhNn3vFc9wlzuG4t9fW+vxK8lQFf66bSibVcBDqCC8eA==
+	bh=3gwJeItd9JxW9o+WysGz6Ie0wtjbYGEiZsYYmb+oVsI=;
+	b=qY6n/kOp+A9lpXP4JRtClB18dpPYNvDSzFsXwm826Ju8U0RYLiSrAnTwThGDlHXefPKb
+	 zH35fWi8P4efL/qpwQInmicKdPQSbewREkVNF4b/shwRuxJJb+wgKYmS8tQs9AebkkHkm
+	 0akrikxd4fgB9iBSzKIxQnewUX/37qam0aLZDpkcjZQ5L70EUnS5znD5KaMj1sdgJUyD1
+	 GO4oMbZ1uilq1gOjtrvTXVWfw+d+7wDFtPVNo7Tywv+v88gNfeecpIiS7qwQFy5xf94+S
+	 Q6p4g3ePX4jSPN/+YzgS6ZT3wl2U4bK4mQv2PA/Btr4KqHGFqC1o8d90sCaOfHTOBPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG9AhLdn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MxZnfmXY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3C36606A31D;
-	Thu, 10 Dec 2026 14:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14376606A31D;
+	Thu, 10 Dec 2026 14:16:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vG9AhLdn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52EA11F00936;
-	Thu, 10 Dec 2026 14:16:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MxZnfmXY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C10D1F0092B;
+	Thu, 10 Dec 2026 14:16:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912211;
-	bh=ucwUPZaTHzxAhUQCWISyCfIHIIfSJqNtODhf2jUvNpQ=;
+	s=korg; t=1796912214;
+	bh=3gwJeItd9JxW9o+WysGz6Ie0wtjbYGEiZsYYmb+oVsI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vG9AhLdng54cGTsRmD0vZILWo53LUgTFfdRoP8fyZ1NFJrMA+WZ/RbOzQZLWo1a5d
-	 Cv8ZVvGF2NDApzDXzHoVL0uVGxbH+0ZgMUHCfXK0KprZRIQcjYWRL9rCCggiEOe+o3
-	 ldKxqt2H+knOTcDOPBibqMfm7ibIx20fr9NPryS8=
+	b=MxZnfmXYSARzDf+OBWKei6QOkC/r52Wzex51Nbir/LThrGvE5oMHk2IYPYzV/eM27
+	 jBNV1W7pXEr594ryqcqNuCQY8gV/bJhgwWlD7l3+nib1TtivZUPK93fhgGtDP1j3P6
+	 HE2QDISYMsSfUOeboj01OtkmKalEaDRwFbqgqSAA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 235/588] gpio: loongson: Fix potential use-after-free on unbind
-Date: Thu, 10 Dec 2026 14:35:07 +0100
-Message-ID: <20261210134038.128387168@linuxfoundation.org>
+Subject: [PATCH 6.18 236/588] gpio: sifive: Unregister the GPIO chip on unbind
+Date: Thu, 10 Dec 2026 14:35:08 +0100
+Message-ID: <20261210134038.152450858@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,36 +70,36 @@ Content-Transfer-Encoding: 8bit
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-[ Upstream commit 001879cb06d3a1ace78a2a36f1c8a1024eb39a14 ]
+[ Upstream commit 842e752b40bfd8c5becab4edef14e87194abc88b ]
 
-The GPIO chip is allocated with devres but its registration is not
-managed. Unbinding the platform driver frees a chip still registered
-with the GPIO core.
+The SiFive driver registers a GPIO chip embedded in managed storage.
+The chip remains registered when the driver unbinds and that storage
+is released.
 
-Use managed registration to remove the chip before freeing it.
+Use devm_gpiochip_add_data() to unregister the chip on unbind.
 
-Fixes: 70e703e7410c ("gpio: loongson: Create a dynamic platform device")
+Fixes: 96868dce644d ("gpio/sifive: Add GPIO driver for SiFive SoCs")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261126132802.4091101-1-202300460064@mail.sdu.edu.cn
+Link: https://patch.msgid.link/20261128110229.875394-2-202300460064@mail.sdu.edu.cn
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-loongson.c | 2 +-
+ drivers/gpio/gpio-sifive.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-loongson.c b/drivers/gpio/gpio-loongson.c
-index f3e0559f969d5..ecffd82a9dff9 100644
---- a/drivers/gpio/gpio-loongson.c
-+++ b/drivers/gpio/gpio-loongson.c
-@@ -110,7 +110,7 @@ static int loongson_gpio_probe(struct platform_device *pdev)
- 	gc->direction_input = loongson_gpio_direction_input;
- 	gc->direction_output = loongson_gpio_direction_output;
+diff --git a/drivers/gpio/gpio-sifive.c b/drivers/gpio/gpio-sifive.c
+index e9a992cd4b9cd..731930abb4d6c 100644
+--- a/drivers/gpio/gpio-sifive.c
++++ b/drivers/gpio/gpio-sifive.c
+@@ -252,7 +252,7 @@ static int sifive_gpio_probe(struct platform_device *pdev)
+ 	girq->handler = handle_bad_irq;
+ 	girq->default_type = IRQ_TYPE_NONE;
  
--	return gpiochip_add_data(gc, NULL);
-+	return devm_gpiochip_add_data(dev, gc, NULL);
+-	return gpiochip_add_data(&chip->gen_gc.gc, chip);
++	return devm_gpiochip_add_data(dev, &chip->gen_gc.gc, chip);
  }
  
- static struct platform_driver loongson_gpio_driver = {
+ static const struct of_device_id sifive_gpio_match[] = {
 -- 
 2.53.0
 
