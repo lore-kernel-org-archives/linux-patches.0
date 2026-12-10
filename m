@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912446;
-	b=pIgIQMkwMcQ6PlrGawVKPmA1hjrw1np4erFdfpvg5B7SG2/v5rC7udEeOJtEpq9JA6vV
-	 nM91+UrBEIWajUCENykB0NOh2pu04UcYH66c9nYol/AdBWPbv+dbbKUgpzcC05xtcoG7v
-	 cKIlsm6Me+Pwzvd/3cfH6R5IuZrSr3oRd2rAGDny4x+zcqmkNMbA3Pvc8q7uUsuspVpZn
-	 lNoLRb8L8LEAx6xn0Qk6Ji3lGvoW5t7m/TiiaY8G23Mb9JHMV4MUbMV+beahZTQTa/GOs
-	 pZpvhG2aAGrEmRudhF8/NhNOqCvl+JlA3paNHmZqX7aL7YCWl+ip7T8dL/0+cTvuXpg==
+	t=1796912449;
+	b=R0pS4O1uxdWQnONXHpwFWQE3V6+D47ZGCWG3Mb46iuUnwNrfRZsDv5Ia+wb2q5Gbb6Zn
+	 GMKEaLSNuuX2fkLCjalhSmYL3Gk9zQObORbUAeAvq813/D+esh5yHo0uX8hdCWAJlCCU9
+	 JykF021RPm59FR8VzakDWyVVOUCFKQXBOFlKX8m5oJHFQv1L+RmnmtcfEceoLj4S1SFP3
+	 ZxQg8T/iGWltLmHe7jfR+BNWl3bjrbWjzDdU/GsnGXygC/egzlejuiArZz0r09iI7gUOi
+	 l4h0lwiiGJ/tOr/T1ZKJh1zrKH9iLfYZjwVA8S+4yBpFEhXo5sUrv/cU3QviJfOYRMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912449;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5AzX/udOL64tTM2zr1aorHuEq79IxqMQhcQtcXJN5qE=;
-	b=YrfHpAxdGyjn55R+859T2p2NFJlkJ8CI0fzf2ap8GhmGecq7sNuAxAZAr2pms+XEOsRd
-	 sy33+UbIVOFhH4c+0pJ/+N8lthxjRZyKp1qsr+LBPsKNqL14oqlCzOsYsgVV43WPG9TnH
-	 dlInPqpWWlebGO6uOmDhS+mtAJbWms5CnjcHvgjKd0iWg3dNOGpqAFebVKsQ4CjQG60l3
-	 hKe2iO26mM2x/SyBKHdw9vGhQhM1Z/P7BE98s1DqmYGC2m2vDGpuUp6wkM0TZUZVGVFNo
-	 D+KKQ2XoUb6BDh1g+UGdgunM8Eptb7RFYfWjPs9mlv/UhA3PyjLSrU6ZxSJmdu4eVOg==
+	bh=t1MBOOLuczWLPfetTjqi5Rkqod+e6oWWNHdHotspKTU=;
+	b=XPR9+rBBX2Iq1dBZT6k0AN8uzUvHAQllQML6bs/6cuV6zINeQpSWbh527/dannvr8J6r
+	 D/PtQHfv3td82HlnFcODock4i/KN2naIAR6fQ3jZ3QtlaC+jmPJOVgcXWEGy5x6dHTYZC
+	 m51ER1/Y1CI4DioPjtdmIdHx0M1Ac71wI/LycyuaP5nbvY8Pk/mWgDXnix8wd6FSROMo9
+	 qqbCGrD/wj6dJa/9X58nkke/2g1vbAOffx3vgdNL6Y7TAHmrUNnIXJ3TV8KcwdxYOKBdy
+	 JQdmmEEekopxUdkGFRPt/x8FaWMIKQhKxjqzXY2vnfSnS+JS5PqwSitk/k1AWDNqdJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KYNy5KmM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BCgw8dlh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D01D8606A31D;
-	Thu, 10 Dec 2026 14:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682D9606A327;
+	Thu, 10 Dec 2026 14:20:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KYNy5KmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025DE1F0092B;
-	Thu, 10 Dec 2026 14:20:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BCgw8dlh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDFC1F0092B;
+	Thu, 10 Dec 2026 14:20:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912446;
-	bh=5AzX/udOL64tTM2zr1aorHuEq79IxqMQhcQtcXJN5qE=;
+	s=korg; t=1796912449;
+	bh=t1MBOOLuczWLPfetTjqi5Rkqod+e6oWWNHdHotspKTU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KYNy5KmMe6U1pLRKWX6bhPzo+BlHqmK4U23mD85yzxFTI/Py5OO06ldPOtEH5SaVB
-	 h529GfgPIcZKamuSi2iRZ4sjRZO0/FFFGkPgXjeEKqigiJ4rpW+GQcVL0UNqXG67Ny
-	 LVsX9wKGE4zI5pAj7py+M/8PJT+QmlixPW8IAlyY=
+	b=BCgw8dlh79Pczy0rIf/Pf6gGbz4gyXUSykizDX1q0stCZVmrBJD01+BrKZbH7NmkN
+	 wY63IthUy3ZLFJO0oJlsKUNZsRuKxTwKuboQomvPKrij9LHnzeAnalnahiCaOTnU/A
+	 vkFA65gwjPtDb+L51WxWqY9GUfbxr63BAfRGwkH4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antony Antony <antony.antony@secunet.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Filippo Falezza <effeffe99@gmail.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
+	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 318/588] xfrm: state: exact mark/mask match for SPI-keyed control-plane SA lookups
-Date: Thu, 10 Dec 2026 14:36:30 +0100
-Message-ID: <20261210134040.184262837@linuxfoundation.org>
+Subject: [PATCH 6.18 319/588] wifi: ath10k: Stop unanswered temperature reads
+Date: Thu, 10 Dec 2026 14:36:31 +0100
+Message-ID: <20261210134040.210902359@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,236 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antony Antony <antony.antony@secunet.com>
+From: Filippo Falezza <effeffe99@gmail.com>
 
-[ Upstream commit 6362f459bfc485d805f0439ae4566c1b014abfa4 ]
+[ Upstream commit 2a87e367c62856b87a90f745c6b7d2eb91e0c51f ]
 
-Add __xfrm_state_lookup_exact(); wire it into DELSA/GETSA, GETAE/NEWAE,
-EXPIRE, MIGRATE_STATE.  xfrm_state_update() (UPDSA) keeps wildcard match
-because ALLOCSPI's larval state may be unmarked (mark 0/0), so an
-exact-match UPDSA would not find it and the ADD fallback would then
-fail with -EEXIST via xfrm_state_add().
+Reading the ath10k hwmon temperature sends WMI_PDEV_GET_TEMPERATURE and
+waits up to 5 s (ATH10K_THERMAL_SYNC_TIMEOUT_HZ) for the reply event,
+holding conf_mutex. Not all firmware answers: the WCN3990 firmware
+WLAN.HL.3.3.1-00694-QCAHLSWMTPLZ-1 on a Motorola Moto G 5G Plus
+codename nairo (SM7250) never sends the event, so every read of
+temp1_input stalls for 5 s, logs
 
-Fixes: 3d6acfa7641f ("xfrm: SA lookups with mark")
-Signed-off-by: Antony Antony <antony.antony@secunet.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Dropped the xfrm_do_migrate_state() hunk since this tree has no MIGRATE_STATE code, and converted only the four existing lookup callers to the exact lookup. ]
+  ath10k_snoc 18800000.wifi: failed to synchronize thermal read
+
+and returns -ETIMEDOUT. Tools that read all hwmon sensors, such as
+lm-sensors, hang for 5 s on every run, and configuration changes of the
+interface wait for conf_mutex in the meantime.
+
+Whether the firmware answers cannot be told from the chip: firmware that
+answers and firmware that does not both advertise
+WMI_SERVICE_THERM_THROT, and WCN3990 firmware differs between devices.
+Instead, remember that the running firmware did not answer, and return
+-EOPNOTSUPP right away on later reads. Forget it when the firmware
+starts, so that a restarted or updated firmware is asked again.
+
+The first read after each firmware start still takes 5 s when the
+firmware does not answer. Reads on firmware that answers are unchanged.
+
+Fixes: e98199a8c27f ("ath10k: enable QCA6174/QCA9377 to read the chip temperature")
+Signed-off-by: Filippo Falezza <effeffe99@gmail.com>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-ath10k-temperature-v2-1-0793e80d73bc@gmail.com
+Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/xfrm.h    |  3 +++
- net/xfrm/xfrm_state.c | 56 +++++++++++++++++++++++++++++++++++--------
- net/xfrm/xfrm_user.c  | 23 +++++++++---------
- 3 files changed, 61 insertions(+), 21 deletions(-)
+ drivers/net/wireless/ath/ath10k/core.c    | 1 +
+ drivers/net/wireless/ath/ath10k/thermal.c | 9 ++++++++-
+ drivers/net/wireless/ath/ath10k/thermal.h | 2 ++
+ 3 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/xfrm.h b/include/net/xfrm.h
-index 8fde258d1eb24..d7fda8a8d6997 100644
---- a/include/net/xfrm.h
-+++ b/include/net/xfrm.h
-@@ -1751,6 +1751,9 @@ struct xfrm_state *xfrm_state_lookup_byaddr(struct net *net, u32 mark,
- 					    const xfrm_address_t *saddr,
- 					    u8 proto,
- 					    unsigned short family);
-+struct xfrm_state *xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
-+					   const xfrm_address_t *daddr, __be32 spi,
-+					   u8 proto, unsigned short family);
- #ifdef CONFIG_XFRM_SUB_POLICY
- void xfrm_tmpl_sort(struct xfrm_tmpl **dst, struct xfrm_tmpl **src, int n,
- 		    unsigned short family);
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 0e80906227dda..5e812b1a50ff5 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -1203,11 +1203,19 @@ static struct xfrm_state *__xfrm_state_lookup_all(const struct xfrm_hash_state_p
- 	return NULL;
- }
+diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
+index 9ae3595fb6986..f57105ad09759 100644
+--- a/drivers/net/wireless/ath/ath10k/core.c
++++ b/drivers/net/wireless/ath/ath10k/core.c
+@@ -2986,6 +2986,7 @@ int ath10k_core_start(struct ath10k *ar, enum ath10k_firmware_mode mode,
+ 	clear_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
  
--static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
--					      u32 mark,
--					      const xfrm_address_t *daddr,
--					      __be32 spi, u8 proto,
--					      unsigned short family)
-+static bool xfrm_state_mark_matches(const struct xfrm_state *x, u32 mark, u32 mask, bool exact)
-+{
-+	if (exact)
-+		return x->mark.v == mark && x->mark.m == mask;
-+	return (mark & x->mark.m) == x->mark.v;
-+}
-+
-+static struct xfrm_state *
-+__xfrm_state_lookup(const struct xfrm_hash_state_ptrs *state_ptrs,
-+		    u32 mark, u32 mask, bool exact,
-+		    const xfrm_address_t *daddr,
-+		    __be32 spi, u8 proto,
-+		    unsigned short family)
- {
- 	unsigned int h = __xfrm_spi_hash(daddr, spi, proto, family, state_ptrs->hmask);
- 	struct xfrm_state *x;
-@@ -1219,7 +1227,7 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
- 		    !xfrm_addr_equal(&x->id.daddr, daddr, family))
- 			continue;
+ 	ar->running_fw = fw;
++	ar->thermal.broken = false;
  
--		if ((mark & x->mark.m) != x->mark.v)
-+		if (!xfrm_state_mark_matches(x, mark, mask, exact))
- 			continue;
- 		if (!xfrm_state_hold_rcu(x))
- 			continue;
-@@ -1229,6 +1237,17 @@ static struct xfrm_state *__xfrm_state_lookup(const struct xfrm_hash_state_ptrs
- 	return NULL;
- }
- 
-+static struct xfrm_state *
-+__xfrm_state_lookup_exact(const struct xfrm_hash_state_ptrs *state_ptrs,
-+			  const struct xfrm_mark *mark,
-+			  const xfrm_address_t *daddr,
-+			  __be32 spi, u8 proto,
-+			  unsigned short family)
-+{
-+	return __xfrm_state_lookup(state_ptrs, mark->v, mark->m, true,
-+				   daddr, spi, proto, family);
-+}
-+
- struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
- 					   const xfrm_address_t *daddr,
- 					   __be32 spi, u8 proto,
-@@ -1259,7 +1278,7 @@ struct xfrm_state *xfrm_input_state_lookup(struct net *net, u32 mark,
- 
- 	xfrm_hash_ptrs_get(net, &state_ptrs);
- 
--	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
-+	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
- 	if (x) {
- 		spin_lock(&net->xfrm.xfrm_state_lock);
- 		if (x->km.state != XFRM_STATE_VALID) {
-@@ -1309,7 +1328,7 @@ static struct xfrm_state *__xfrm_state_lookup_byaddr(const struct xfrm_hash_stat
- 	return NULL;
- }
- 
--static inline struct xfrm_state *
-+static struct xfrm_state *
- __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
- {
- 	struct xfrm_hash_state_ptrs state_ptrs;
-@@ -1319,7 +1338,7 @@ __xfrm_state_locate(struct xfrm_state *x, int use_spi, int family)
- 	xfrm_hash_ptrs_get(net, &state_ptrs);
- 
- 	if (use_spi)
--		return __xfrm_state_lookup(&state_ptrs, mark, &x->id.daddr,
-+		return __xfrm_state_lookup(&state_ptrs, mark, 0, false, &x->id.daddr,
- 					   x->id.spi, x->id.proto, family);
- 	else
- 		return __xfrm_state_lookup_byaddr(&state_ptrs, mark,
-@@ -2371,7 +2390,7 @@ xfrm_state_lookup(struct net *net, u32 mark, const xfrm_address_t *daddr, __be32
- 	rcu_read_lock();
- 	xfrm_hash_ptrs_get(net, &state_ptrs);
- 
--	x = __xfrm_state_lookup(&state_ptrs, mark, daddr, spi, proto, family);
-+	x = __xfrm_state_lookup(&state_ptrs, mark, 0, false, daddr, spi, proto, family);
- 	rcu_read_unlock();
- 	return x;
- }
-@@ -2395,6 +2414,23 @@ xfrm_state_lookup_byaddr(struct net *net, u32 mark,
- }
- EXPORT_SYMBOL(xfrm_state_lookup_byaddr);
- 
-+struct xfrm_state *
-+xfrm_state_lookup_exact(struct net *net, const struct xfrm_mark *mark,
-+			const xfrm_address_t *daddr, __be32 spi,
-+			u8 proto, unsigned short family)
-+{
-+	struct xfrm_hash_state_ptrs state_ptrs;
-+	struct xfrm_state *x;
-+
-+	rcu_read_lock();
-+	xfrm_hash_ptrs_get(net, &state_ptrs);
-+
-+	x = __xfrm_state_lookup_exact(&state_ptrs, mark, daddr, spi, proto, family);
-+	rcu_read_unlock();
-+	return x;
-+}
-+EXPORT_SYMBOL(xfrm_state_lookup_exact);
-+
- struct xfrm_state *
- xfrm_find_acq(struct net *net, const struct xfrm_mark *mark, u8 mode, u32 reqid,
- 	      u32 if_id, u32 pcpu_num, u8 proto, const xfrm_address_t *daddr,
-diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
-index 2646ac6e7a1db..d923df2c6679f 100644
---- a/net/xfrm/xfrm_user.c
-+++ b/net/xfrm/xfrm_user.c
-@@ -1070,11 +1070,12 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
- 	struct xfrm_state *x = NULL;
- 	struct xfrm_mark m;
- 	int err;
--	u32 mark = xfrm_mark_get(attrs, &m);
-+
-+	xfrm_mark_get(attrs, &m);
- 
- 	if (xfrm_id_proto_match(p->proto, IPSEC_PROTO_ANY)) {
- 		err = -ESRCH;
--		x = xfrm_state_lookup(net, mark, &p->daddr, p->spi, p->proto, p->family);
-+		x = xfrm_state_lookup_exact(net, &m, &p->daddr, p->spi, p->proto, p->family);
- 	} else {
- 		xfrm_address_t *saddr = NULL;
- 
-@@ -1085,7 +1086,7 @@ static struct xfrm_state *xfrm_user_state_lookup(struct net *net,
- 		}
- 
- 		err = -ESRCH;
--		x = xfrm_state_lookup_byaddr(net, mark,
-+		x = xfrm_state_lookup_byaddr(net, m.v & m.m,
- 					     &p->daddr, saddr,
- 					     p->proto, p->family);
- 	}
-@@ -2751,14 +2752,13 @@ static int xfrm_get_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	struct sk_buff *r_skb;
- 	int err;
- 	struct km_event c;
--	u32 mark;
- 	struct xfrm_mark m;
- 	struct xfrm_aevent_id *p = nlmsg_data(nlh);
- 	struct xfrm_usersa_id *id = &p->sa_id;
- 
--	mark = xfrm_mark_get(attrs, &m);
-+	xfrm_mark_get(attrs, &m);
- 
--	x = xfrm_state_lookup(net, mark, &id->daddr, id->spi, id->proto, id->family);
-+	x = xfrm_state_lookup_exact(net, &m, &id->daddr, id->spi, id->proto, id->family);
- 	if (x == NULL)
- 		return -ESRCH;
- 
-@@ -2799,7 +2799,6 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	struct xfrm_state *x;
- 	struct km_event c;
- 	int err = -EINVAL;
--	u32 mark = 0;
- 	struct xfrm_mark m;
- 	struct xfrm_aevent_id *p = nlmsg_data(nlh);
- 	struct nlattr *rp = attrs[XFRMA_REPLAY_VAL];
-@@ -2819,9 +2818,10 @@ static int xfrm_new_ae(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		return err;
+ 	if (!test_bit(ATH10K_FW_FEATURE_NON_BMI,
+ 		      ar->running_fw->fw_file.fw_features)) {
+diff --git a/drivers/net/wireless/ath/ath10k/thermal.c b/drivers/net/wireless/ath/ath10k/thermal.c
+index 8b15ec07b1071..9b81f9ae58d74 100644
+--- a/drivers/net/wireless/ath/ath10k/thermal.c
++++ b/drivers/net/wireless/ath/ath10k/thermal.c
+@@ -75,6 +75,12 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
+ 		goto out;
  	}
  
--	mark = xfrm_mark_get(attrs, &m);
-+	xfrm_mark_get(attrs, &m);
- 
--	x = xfrm_state_lookup(net, mark, &p->sa_id.daddr, p->sa_id.spi, p->sa_id.proto, p->sa_id.family);
-+	x = xfrm_state_lookup_exact(net, &m, &p->sa_id.daddr, p->sa_id.spi,
-+				    p->sa_id.proto, p->sa_id.family);
- 	if (x == NULL)
- 		return -ESRCH;
- 
-@@ -2955,9 +2955,10 @@ static int xfrm_add_sa_expire(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	struct xfrm_user_expire *ue = nlmsg_data(nlh);
- 	struct xfrm_usersa_info *p = &ue->state;
- 	struct xfrm_mark m;
--	u32 mark = xfrm_mark_get(attrs, &m);
- 
--	x = xfrm_state_lookup(net, mark, &p->id.daddr, p->id.spi, p->id.proto, p->family);
-+	xfrm_mark_get(attrs, &m);
++	/* Don't stall every read on firmware that never answers */
++	if (ar->thermal.broken) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
 +
-+	x = xfrm_state_lookup_exact(net, &m, &p->id.daddr, p->id.spi, p->id.proto, p->family);
- 
- 	err = -ENOENT;
- 	if (x == NULL)
+ 	reinit_completion(&ar->thermal.wmi_sync);
+ 	ret = ath10k_wmi_pdev_get_temperature(ar);
+ 	if (ret) {
+@@ -90,7 +96,8 @@ static ssize_t ath10k_thermal_show_temp(struct device *dev,
+ 	time_left = wait_for_completion_timeout(&ar->thermal.wmi_sync,
+ 						ATH10K_THERMAL_SYNC_TIMEOUT_HZ);
+ 	if (!time_left) {
+-		ath10k_warn(ar, "failed to synchronize thermal read\n");
++		ath10k_warn(ar, "failed to synchronize thermal read, not asking again until the firmware restarts\n");
++		ar->thermal.broken = true;
+ 		ret = -ETIMEDOUT;
+ 		goto out;
+ 	}
+diff --git a/drivers/net/wireless/ath/ath10k/thermal.h b/drivers/net/wireless/ath/ath10k/thermal.h
+index 1f4de9fbf2b30..d1fb5b958c37c 100644
+--- a/drivers/net/wireless/ath/ath10k/thermal.h
++++ b/drivers/net/wireless/ath/ath10k/thermal.h
+@@ -19,6 +19,8 @@ struct ath10k_thermal {
+ 	/* protected by conf_mutex */
+ 	u32 throttle_state;
+ 	u32 quiet_period;
++	/* the running firmware did not answer a temperature request */
++	bool broken;
+ 	/* temperature value in Celsius degree
+ 	 * protected by data_lock
+ 	 */
 -- 
 2.53.0
 
