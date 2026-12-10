@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916993;
-	b=GLTebv0ViS2ynU1Eb2jTt73V7OEVDPXVJiXXEBEfVanIFbkG/UkE8A4qmxNBrCfg6Qk7
-	 bvm5Mbme8X9++A5wNBVJ/qS/YbnirOfqxqvX3kpRjfBki/eekfshNiFC/d4a9Dhv8H7IA
-	 EnHsMaY/iNoeH1BteOohgkiEHHe08UPPDMwAg2bk2HMii5aMBAzSGH/+wShBffi2LX4N8
-	 X6xzvURNI4TJgLp1Qd9iPD/p5sbPGBM8diBFocEJHSCIFjNAzQnj7uy467QZjxpITia1h
-	 FhgXV0JgGInCSbH9T7W1FDDBpOlj2dIiWTWxddCAFXaU8Uh0IXqzD5A+4LLlHy0XlUw==
+	t=1796916996;
+	b=Vl7HWWdXpuhcsSyPKg32+lpPZ+04+OikTTqZdCBEEkZ1Y+C9GZloN3smYuthYZ3RoIsr
+	 Jw0gj0hyiSExAiAFpE5aZ610PPErn8c4N/ogClfo/x0US+K4WKloLihFFusWzJ7MavQ/X
+	 VzzVK8Tg0UTwFuD8yg6ElCu/lKGvjmeWKlA1PTw4sY+H6fzGUjqKgKDk6qK8+wm4c7m6P
+	 WgB1VoA534izUYNuB7iD3gI8SU1Zfk5lEDWijgZEz6a5lygfNPMWEHxOc7q6JnaReOW9l
+	 pNFZb/HQ1mXWcJoxTr61TjmRwCJcVQwNV7z97ulGIl9CC3IAFxmSUxKG6mzjk5FByXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916996;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1U3w376qcszo1/ckQW29W7bD9iO9d7PAHq2k4Jp3E0g=;
-	b=YZR5D5c7tgeAYhzQs3h8b6sodIG3yuejWdhR0UjzesknxY+eMoWATiuC8Ldtz4anor8t
-	 vjjapFySDrqXwZZ5tj+hVCMmNyahIYcR1PgzF5X2+x4ru7bn3Eu+ApPhdOLNvtWlcCUCG
-	 5ZYRzl3JT6JueTX/Yf7V+DzdTRZ7SGiVdH4laGoAP7PomR+LIQ9z6JnTioOySNb2U2LTW
-	 XEPq42L4FMoiVgQt6sbgE2Z4TM71m/NduJwQqTL1h47U0Q3Im48zNrr1YnkWf8ciO3eiF
-	 J85SejqZAAfKE7cra45WaJntH6xQDrhZjrTroyrQbtAAnVy6mW/OK+3prWsrjhGWo4Q==
+	bh=tRMedjpLR057gR5CKBRPCDhsB7RpnuC/wFZj/8ysnhw=;
+	b=EjFFEw+0LYeXOmcpnNAgcQ8Hdq1di9Dy1p/KUWwqSMUnKmU+3HB7ZmFwpmRYTM6UYA5d
+	 R5WZVnK4i55yrJ9R54iKYkc3411we7lSkjwEAptrPcC3XDui6fALiOurrpVnXDl/fqqce
+	 Z/trUZ9fQuBUNfal2LENi4pcDIFehKAqYPFVVsbgLHkWep3F1yzj7lGLTahoxFeLt+Z3X
+	 JcG3zyGYbfvlRm/NE60WwDXc8DKrRgQ1rMvy4Jb4uP+C1KLhBMQX1N0XzEgDreVa7qbvX
+	 0Y9wKfY1bBqHpEBFTp2/OyPMoz6MBHcyBFptxy3KxnVa5g0/u28B1dbYxAtHup9j9sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXKkrVGC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BmlAWnvp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8EE3606A31D;
-	Thu, 10 Dec 2026 15:36:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA5E3606A31A;
+	Thu, 10 Dec 2026 15:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXKkrVGC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A5C1F00A06;
-	Thu, 10 Dec 2026 15:36:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BmlAWnvp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 036661F0092B;
+	Thu, 10 Dec 2026 15:36:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916993;
-	bh=1U3w376qcszo1/ckQW29W7bD9iO9d7PAHq2k4Jp3E0g=;
+	s=korg; t=1796916996;
+	bh=tRMedjpLR057gR5CKBRPCDhsB7RpnuC/wFZj/8ysnhw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uXKkrVGCMv/GXQffRKdDJJYxivVe+AZuw6V2AWTVl6OpS3lAcQIBiXbBHLaySFfj+
-	 faMbiTDHldpx99p2wYXk7yZVCLIE/6SmRHdGCnjHzdbRMhb2htLIcA15606a387Y3+
-	 mypeoD8cRl69avd8f5DRcha/kyk2cyTiPMZwLfFU=
+	b=BmlAWnvpQla+DKDcbJjwosq6Z0wBmg7uIR16j/a0TRwg3AQ9uryZv6qL7ZgMmn15L
+	 TpBiqRaLYKe81S/ngiM1DWF+O05/QdqZBW6etWZGw40TDMRzdi4zYo0aeQPpvvyarn
+	 OYHFJrv9KdKLLUa9SBAlVWQo3EmCMlJVRr690p+4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 073/443] tracing/filters: Fix false success return in process_system_preds()
-Date: Thu, 10 Dec 2026 14:34:36 +0100
-Message-ID: <20261210134021.892212982@linuxfoundation.org>
+Subject: [PATCH 6.1 074/443] tracing/filters: Fix MATCH_END_ONLY regex matching for fixed-size strings
+Date: Thu, 10 Dec 2026 14:34:37 +0100
+Message-ID: <20261210134021.924141124@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,100 +70,104 @@ Content-Transfer-Encoding: 8bit
 
 From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 5d4eeee1697e63cc0010cf34910a72c0f4776e42 ]
+[ Upstream commit b82178ad9e282e20c3f3636bde5c52143ed5b933 ]
 
-In process_system_preds(), "fail" was initialized to true to indicate
-whether any event in the subsystem successfully applied the filter.
-However, "fail = false;" was placed at the end of the event loop outside
-the error check, unconditionally clearing "fail" on every iteration even
-when process_preds() returned an error.
+regex_match_end() calculates string length as "len - 1", assuming @len
+is the string length including trailing '\0'. For dynamic strings
+(filter_pred_strloc) and pointer strings (filter_pchar), this assumption
+holds and allows O(1) constant-time suffix matching.
 
-As a result, if every event in the subsystem fails to match the filter
-(e.g., an invalid field), process_system_preds() returns 0 (success)
-instead of -EINVAL. Consequently, create_system_filter() considers the
-operation successful and silently resets the subsystem filter display to
-the default global filter message instead of reporting the parse error.
+However, for fixed-size string fields (FILTER_STATIC_STRING) and "comm"
+(FILTER_COMM), the callers pass the buffer capacity rather than the
+actual string length (field->size for filter_pred_string, and
+TASK_COMM_LEN for filter_pred_comm). Because these buffers hold
+null-terminated strings (e.g. prev_comm in sched_switch holding "bash"
+in a 16-byte buffer), regex_match_end() tests against the tail of the
+buffer capacity (typically trailing '\0' padding at offset 13) rather
+than the actual string end. Consequently, suffix matching like
+comm ~ "*sh" or prev_comm ~ "*sh" fails for all strings shorter than
+the buffer capacity.
 
-Fix this by clearing "fail" only when at least one event filter succeeds.
-Consolidate the cleanup logic in fail and fail_mem by using ret
-initialized to -ENOMEM, setting ret to -EINVAL in fail, and falling
-through to fail_mem, freeing any replaced filters via delay_free_filter()
-if !list_empty(&filter_list->list).
+Furthermore, for trace events like ftrace/print (trace_marker), the
+"buf" field is defined with size 0, denoting an unbounded NUL-terminated
+string. regex_match_end() and regex_match_end_str() return 0 when len
+is 0, causing suffix matching to fail on ftrace/print events as well.
+
+To fix this without penalizing dynamic and pointer strings with an
+unnecessary scan on every event:
+- Introduce regex_match_end_str() using strnlen(str, len) for fixed-size
+  buffers (FILTER_COMM and FILTER_STATIC_STRING with field->size > 0).
+- Introduce regex_match_end_dynstr() using strlen(str) for unbounded
+  strings (FILTER_STATIC_STRING with field->size == 0).
+
+Assign these match callbacks in parse_pred() when MATCH_END_ONLY is
+requested.
 
 Cc: stable@vger.kernel.org
-Fixes: 80765597bc58 ("tracing: Rewrite filter logic to be simpler and faster")
-Link: https://patch.msgid.link/179324101176.752804.17624386967710135045.stgit@devnote2
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
+Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
+Link: https://patch.msgid.link/179323785497.740114.7643531772387726730.stgit@devnote2
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adapted to the older list_head-based filter_list handling and kzalloc(), using tracepoint_synchronize_unregister() and an open-coded list free instead of delay_free_filter()/free_filter_list(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ kernel/trace/trace_events_filter.c | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 4ff941f309210..7a587e8750b33 100644
+index 7a587e8750b33..f653ebbaea8bc 100644
 --- a/kernel/trace/trace_events_filter.c
 +++ b/kernel/trace/trace_events_filter.c
-@@ -1831,6 +1831,7 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 	struct filter_list *tmp;
- 	LIST_HEAD(filter_list);
- 	bool fail = true;
-+	int ret = -ENOMEM;
- 	int err;
- 
- 	list_for_each_entry(file, &tr->events, list) {
-@@ -1851,9 +1852,10 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 			filter_disable(file);
- 			parse_error(pe, FILT_ERR_BAD_SUBSYS_FILTER, 0);
- 			append_filter_err(tr, pe, filter);
--		} else
-+		} else {
- 			event_set_filtered_flag(file);
--
-+			fail = false;
-+		}
- 
- 		filter_item = kzalloc(sizeof(*filter_item), GFP_KERNEL);
- 		if (!filter_item)
-@@ -1867,8 +1869,6 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
- 		filter_item->filter = event_filter(file);
- 		event_set_filter(file, filter);
- 		filter = NULL;
--
--		fail = false;
- 	}
- 
- 	if (fail)
-@@ -1888,23 +1888,19 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
+@@ -950,6 +950,30 @@ static int regex_match_end(char *str, struct regex *r, int len)
  	return 0;
-  fail:
- 	/* No call succeeded */
--	list_for_each_entry_safe(filter_item, tmp, &filter_list, list) {
--		list_del(&filter_item->list);
--		kfree(filter_item);
--	}
- 	parse_error(pe, FILT_ERR_BAD_SUBSYS_FILTER, 0);
--	return -EINVAL;
-+	ret = -EINVAL;
-  fail_mem:
- 	__free_filter(filter);
--	/* If any call succeeded, we still need to sync */
--	if (!fail)
-+	/* If any filter was replaced, we still need to sync */
-+	if (!list_empty(&filter_list))
- 		tracepoint_synchronize_unregister();
- 	list_for_each_entry_safe(filter_item, tmp, &filter_list, list) {
- 		__free_filter(filter_item->filter);
- 		list_del(&filter_item->list);
- 		kfree(filter_item);
- 	}
--	return -ENOMEM;
-+	return ret;
  }
  
- static int create_filter_start(char *filter_string, bool set_str,
++static int regex_match_end_str(char *str, struct regex *r, int len)
++{
++	int slen;
++
++	if (len < r->len)
++		return 0;
++
++	slen = strnlen(str, len);
++	if (slen >= r->len &&
++	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
++		return 1;
++	return 0;
++}
++
++static int regex_match_end_dynstr(char *str, struct regex *r, int len)
++{
++	int slen = strlen(str);
++
++	if (slen >= r->len &&
++	    memcmp(str + slen - r->len, r->pattern, r->len) == 0)
++		return 1;
++	return 0;
++}
++
+ static int regex_match_glob(char *str, struct regex *r, int len)
+ {
+ 	return glob_match_len(r->pattern, str, len) ? 1 : 0;
+@@ -1550,10 +1574,18 @@ static int parse_pred(const char *str, void *data,
+ 
+ 		if (field->filter_type == FILTER_COMM) {
+ 			pred->fn_num = FILTER_PRED_FN_COMM;
++			if (pred->regex->match == regex_match_end)
++				pred->regex->match = regex_match_end_str;
+ 
+ 		} else if (field->filter_type == FILTER_STATIC_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRING;
+ 			pred->regex->field_len = field->size;
++			if (pred->regex->match == regex_match_end) {
++				if (!field->size)
++					pred->regex->match = regex_match_end_dynstr;
++				else
++					pred->regex->match = regex_match_end_str;
++			}
+ 
+ 		} else if (field->filter_type == FILTER_DYN_STRING) {
+ 			pred->fn_num = FILTER_PRED_FN_STRLOC;
 -- 
 2.53.0
 
