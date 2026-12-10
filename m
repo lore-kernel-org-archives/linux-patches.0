@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914778;
-	b=Lv5a6Z79ZFw9lZpG0zStzi2J+i/dY1v20rgilPqL9VG8VKEfPDXImfnprQ7pSlF71GAF
-	 94WS40+VTfAHjQ4C2/julfEAQLZGRTGbUGKtcz44dzxkqAjzmHUyi869JEBuGZ23lY1b7
-	 YGlO+W2pcKn2wKRHGKn3NpFHW2QKzxGBCz6qA92gsvfMUu328UD6USDIK/PA+pOxXhOve
-	 u6HUFW3lIkxOihodok2uuTURftIyqhKE3SQN0sM1Jc3+tJtI+B4ndu8oaxkYm9VWJQkJA
-	 LWqen4N1R7mCtN2lD6pct8w0OdEFDnbQSFnxqzDzusF6RafVhj7FosEhdaRC84CmQQA==
+	t=1796914781;
+	b=JaVvkXfZvsz4ADAb3Lx+FEpqPxfWCfj3EhE5QjGJD3sdE/DTih1fLaxESub1ynaK9C4i
+	 gWTtSlWfeEBu/w98AlXj/RDYurzNWTglr5zmVzV2Nse9MfYsGvAPGkFMKpa/glTJRIoeb
+	 Qh8Kh+EaB8C2+bs1J51ZTP7N/c2V4uqwB/63Y+iAZBTjVe21ozbhlezVKE5mPsEOzHg3F
+	 NN33by3jFeFDKqu2qD9Z/UtnCdBdqEY79VbHnrwwlZSapcPdy5/JExur4hl64bCeZ7Z5Q
+	 uUPTzmJgV+Q265hHoOiRXexjMA13Gaxz5/iCNp9IOJthw2plLQHQVMTxxUF59hmjUmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914778;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914781;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LKsiXJQpyVNyfEwDPn4dQuO+/zCo6unStfcDNosAWqk=;
-	b=wHiJKvQ0lnTUAzcyyd1DRgBiMbOS4BVFfSmoz+J+bBFMf8/P2Vu471UoNydNT51MldX2
-	 P76tqWDiEsFuQs7tq8NWH6d/Lno/LE0PdWZq71/Ll+2f3CZKWVAlsljwbAgYQQZpViijx
-	 V9u/TdKcyFMXQncWOk3swdaoWsVbDjcbCwRZoHKr97UxcSZnCT01yp68SR8h3yxiK7b59
-	 K0wRmILo3yrThyi4XwzSDYztx3c9+5LZMKokX28m+/lyD7kKRzrb9i1nppLz60lLXeNKQ
-	 BaZThOE017M7bobNraBItva4l2qOH+IiAaKeToEcX7c25c/oQAlCHWUAhUp4f3E8L3w==
+	bh=vA840m9wxHZtli3UVd5ePNxZRjKRvCw5CQBuVT69opE=;
+	b=ITGpoaQEc2/Ism+eHiRKZvo2S3W1aicK4rCSJnGb8mJMLtTzDZQciQXtb0lUHecHLxhA
+	 gYHt0g5vWB8PxoIit2EH79Oi4ohMtVWBSSNAFQplJ3Cl/Fzn5G8o0/+TX/AD74uPnMVth
+	 3wjyU10JE1aTc194w1c04n+pc5Tvt7DaqM1os0ahIkKzJC+FJ3R8BHf9yukP7FNRTvaQR
+	 RHfSDJbHXxn14SDoVjwLrzOAnKD6fVf4yEwmFWOHrcxTvcWcjwEOSuoD8QdUOhAEPqTDz
+	 fY+qU/rGGwQ8WHblAUoKb1e/XMMCs71Wt8rVJcL55lbg6y4tpByBzV522maiivI3bLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XYzzrYIv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EEFPtgGE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014D0606A31D;
-	Thu, 10 Dec 2026 14:59:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99AB60A3821;
+	Thu, 10 Dec 2026 14:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XYzzrYIv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54C621F00A13;
-	Thu, 10 Dec 2026 14:59:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EEFPtgGE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4018E1F00A1E;
+	Thu, 10 Dec 2026 14:59:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914777;
-	bh=LKsiXJQpyVNyfEwDPn4dQuO+/zCo6unStfcDNosAWqk=;
+	s=korg; t=1796914780;
+	bh=vA840m9wxHZtli3UVd5ePNxZRjKRvCw5CQBuVT69opE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XYzzrYIvlx1PVuTGJnhOGTYX28LLNiIckAjJYSA0iX6QITlbPbGe4aN3x4qbY8DRv
-	 beZ4b+lIhkV3hPTxIiOe8SCIEj+nNdeVy00jI2ba38HckPl8DiNZbCmEUNtz0tU8Lj
-	 9nJXhMlw7dbn4NJ98v7YPaRDTVh6+rSMRLbaA0kI=
+	b=EEFPtgGEACsXHOVbNbDFkT0um5ZYScY/wsp9Lo+yDveOHlSjwaP0XswLPAkqVt1Gb
+	 pyLTxRjvTz0HLNTb6CsV3KU5fJMeM2nCugSjq5JVrcRAIbJ4uMioggTQbAg03bKcK3
+	 JmmpsFS32aTOI4nLtWMu+Y7QfFObEIFmX3Wnx6C8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jason Zhang <jdz@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Shivam Madlani <shivammadlani5@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 351/592] ipv6: Flush rt->from in rt6_uncached_list_flush_dev().
-Date: Thu, 10 Dec 2026 14:37:02 +0100
-Message-ID: <20261210134041.273864150@linuxfoundation.org>
+Subject: [PATCH 6.12 352/592] ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
+Date: Thu, 10 Dec 2026 14:37:03 +0100
+Message-ID: <20261210134041.298987432@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,102 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Shivam Madlani <shivammadlani5@gmail.com>
 
-[ Upstream commit a0fe1a3f390a75152c7395fdf63fc39da77d7838 ]
+[ Upstream commit 5cdee541b37c6d29a6e05cb2a875a365cfbcf520 ]
 
-When a device is unregistered, rt6_uncached_list_flush_dev()
-iterates over uncached routes and switches the dying dev
-with blackhole_netdev.
+The HP OmniBook 7 Laptop 14-fr0xxx (PCI SSID 103c:8e3b) uses an ALC245
+codec with CS35L41 amplifiers. The existing quirk
+ALC287_FIXUP_CS35L41_I2C_2 does not configure the speaker mute or
+mic-mute LEDs, leaving them non-functional.
 
-However, rt->from could be cached via sk->sk_rx_dst and
-hold the device reference.
+Switch to ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED, which controls
+the speaker mute LED via COEF index 0x0b, the mic-mute LED via GPIO
+0x04, and chains to the CS35L41 amplifier setup. Also update the model
+name from the internal board codename ("HP Agusta") to the retail
+product name.
 
-Then, unregister_netdevice() gets stuck with the splat
-below. [0]
-
-Let's release rt->from in rt6_uncached_list_flush_dev().
-
-Note that ip6_rt_copy_init() could set rt->from even if
-in6_dev_get() returns NULL (e.g. mtu < IPV6_MIN_MTU is
-set concurrently).
-
-Also, rt->from->nh could be replaced with another device
-than rt_dev and rt_idev->dev, and in such a case,
-nexthop_flush_dev() sets fib6_destroying before
-rt6_uncached_list_flush_dev().
-
-[0]:
-unregister_netdevice: waiting for dummy2 to become free. Usage count = 2
-ref_tracker: netdev@000000006fb9da8c has 1/1 users at
-     netdev_get_by_index+0x14c/0x170
-     fib6_nh_init+0x1ae/0x1950
-     ip6_route_info_create_nh+0x15d/0x780
-     ip6_route_add+0x55/0x150
-     inet6_rtm_newroute+0x15d/0x1360
-     rtnetlink_rcv_msg+0x606/0x710
-     netlink_rcv_skb+0x14f/0x2f0
-     netlink_unicast+0x71b/0x940
-     netlink_sendmsg+0x595/0x840
-     __sock_sendmsg+0x119/0x150
-     ____sys_sendmsg+0x3e9/0x5c0
-     ___sys_sendmsg+0x157/0x1a0
-     __x64_sys_sendmsg+0x119/0x170
-     do_syscall_64+0x109/0x330
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Fixes: 93531c674315 ("net/ipv6: separate handling of FIB entries from dst based routes")
-Reported-by: Jason Zhang <jdz@google.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261101064418.2055158-3-kuniyu@google.com
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adapted the hunk to the older rt6_uncached_list_flush_dev(), which is static, always has a non-NULL dev, and uses a handled flag, instead of the dev ? conditions and blackhole_netdev check. ]
+Fixes: 7150d57c370f ("ALSA: hda/realtek: Add support for HP Agusta using CS35L41 HDA")
+Signed-off-by: Shivam Madlani <shivammadlani5@gmail.com>
+Link: https://patch.msgid.link/20261101143818.17714-1-shivammadlani5@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ sashal: Changed the file path to the pre-split sound/pci/hda/patch_realtek.c, with the same one-line quirk edit applied. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/route.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ sound/pci/hda/patch_realtek.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 619dd2576dbdc..14f115372a5fc 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -173,12 +173,20 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
- 		list_for_each_entry_safe(rt, safe, &ul->head, dst.rt_uncached) {
- 			struct inet6_dev *rt_idev = rt->rt6i_idev;
- 			struct net_device *rt_dev = rt->dst.dev;
-+			struct fib6_info *from;
-+			bool release_fib;
- 			bool handled = false;
- 
-+			rcu_read_lock();
-+			from = rcu_dereference(rt->from);
-+			release_fib = from && from->fib6_destroying;
-+			rcu_read_unlock();
-+
- 			if (rt_idev && rt_idev->dev == dev) {
- 				rt->rt6i_idev = in6_dev_get(blackhole_netdev);
- 				in6_dev_put(rt_idev);
- 				handled = true;
-+				release_fib = true;
- 			}
- 
- 			if (rt_dev == dev) {
-@@ -187,7 +195,14 @@ static void rt6_uncached_list_flush_dev(struct net_device *dev)
- 						   &rt->dst.dev_tracker,
- 						   GFP_ATOMIC);
- 				handled = true;
-+				release_fib = true;
- 			}
-+
-+			if (release_fib) {
-+				from = unrcu_pointer(xchg(&rt->from, NULL));
-+				fib6_info_release(from);
-+			}
-+
- 			if (handled)
- 				list_del_init(&rt->dst.rt_uncached);
- 		}
+diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
+index 506c591a3757b..0eda3b7921d94 100644
+--- a/sound/pci/hda/patch_realtek.c
++++ b/sound/pci/hda/patch_realtek.c
+@@ -11304,7 +11304,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x103c, 0x8e36, "HP 14 Enstrom OmniBook X", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e37, "HP 16 Piston OmniBook X", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e3a, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
+-	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP Agusta", ALC287_FIXUP_CS35L41_I2C_2),
++	SND_PCI_QUIRK(0x103c, 0x8e3b, "HP OmniBook 7", ALC245_FIXUP_CS35L41_I2C_2_MUTE_MICMUTE_LED),
+ 	SND_PCI_QUIRK(0x103c, 0x8e60, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e61, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x103c, 0x8e62, "HP Trekker ", ALC287_FIXUP_CS35L41_I2C_2),
 -- 
 2.53.0
 
