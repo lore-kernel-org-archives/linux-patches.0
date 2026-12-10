@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910661;
-	b=DmSdZPP8MOYTOIGUDUHyQ0nutcrGhZ/v86R4ShYNPUL9PSAN551vCnOSB4F7LAafi4YR
-	 ZkuWCZenCTVQc7fWr6mYr5nBNOykbQT9APUXLtzV+GsHljoKM/GBt8LfowPmkgNir0/Vy
-	 XwmfsP6f+kBflPsxYJ0JqY1Zd5xK0Wi0YfRwY4Re+2It8gw/bMiP4hzhmZfVYeiAKx1ki
-	 nPbFPxuEvwf6XA2A1kpefbYC34V8DusXMNZq2x4pClpgltWd5+SU8pgijNmeVZ69+WLG+
-	 4b2KJZNuScTRJR6geWee+1Qx7e1RvHwOkbjhjQ+zB8hnbg93H17BMa6/fBqBOQyV4pQ==
+	t=1796910664;
+	b=5ED4NfWmG6WD39lPye7Oz2Dbm3sox7yZ+IM4Dsox85J5t8NxqGX5D2FKeuJWvTcO2v9p
+	 ou5Bit09TK91rP2cx2tm7LDVS3ZCs9nUqECdwXjsgDcOangEdn/Q1J99mur7k/ISfAZw/
+	 KwGeiet95D7x00o9TDMqHZ/RsAWyyI/1dIdLOOasOnCHiyZ3S+gexASd/3t4qM6y69F3g
+	 CVPjqRrYwU3buc5l35HuslFr0pslN3pDVZCWRpfhzldMyFoBEtGiBwPx/cPvIXcQ4nvQJ
+	 eje2uBFFunb9LtZ+4fWrpIXoJQj59+hiIi0r886olRNyH836DA4bUrkjsrY0q7BPBzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910664;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hxT3W7/tgtkq5ARaFC+twKey8eSDth9KVvB8J1Odi54=;
-	b=r+IhQDJ8+Vj7SBhYir7KNFdrkU33BkW2SJxI6YUYSyAibSht4TZ/MH5fZ31R4r/90LJn
-	 kdh/6iZffvl5VyLTI0ke1+up/3zPBwUXub0BwWBgD4R3WFcCoWtwzNciSTjcYhVrrs8Eu
-	 HPQutAf0Z/NCW9edKrlcLEbC3EzkR1pZdBhgT4lji/5bgDjTbe1BfqX0huG2JKhQ+Cmt1
-	 ZXoCHKHAEcQ4dzrqrspBNrZlXlqf7H7657dPx1XWZuRO9WgYdvX8xD23vdLCRuMVug0DX
-	 /5XnWNNV8VIn9mMFEPlAB079KGcoD2bZTNPXUyuCkLm/G8T94hSO827n4mka2nwwfPQ==
+	bh=TZD0X4arEdyaJuq88JkJJBB0XiobQygh9quB+DBiiAA=;
+	b=u8Hj31P7ciJ6TNEUlFUGAI6LJglDuOiibZ33dZPEM6iOBkV5ztkiUboTDB8Av2KqrCu0
+	 X1IhYleR0teiyr+KFIeSJih+dJsXWJMWDisUzuV7fXVC10E3feu7pApNMMYJDbukEt3Fn
+	 JzwGi1dCFEIgSv3cDWpRGdQsFBYLgq+oaB1dTB/IzlWo1BLgoNIviMstlh7qeMwPooxeO
+	 Qy2CFX/kfzWP2e75h1M5y0mkzLCjbl9RBmjagz+vk9c8bRKSjyNy+aiZ4cTD+0gxTBABW
+	 RbFCMjpG//kK4K0BsdFs27NClv2ljNHBH2rjx4RF7kk0lBraQ+4mlOoWYSXB0Tq4+dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5IFDYYz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c3vzwFO8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7234D606A31A;
-	Thu, 10 Dec 2026 13:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 337C3606A325;
+	Thu, 10 Dec 2026 13:51:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d5IFDYYz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6E051F0092B;
-	Thu, 10 Dec 2026 13:51:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c3vzwFO8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87D3F1F00936;
+	Thu, 10 Dec 2026 13:51:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910661;
-	bh=hxT3W7/tgtkq5ARaFC+twKey8eSDth9KVvB8J1Odi54=;
+	s=korg; t=1796910664;
+	bh=TZD0X4arEdyaJuq88JkJJBB0XiobQygh9quB+DBiiAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5IFDYYzQJ4iYukgbzjV/VKR0rUI7uGRQm/R95hsVJkA273ySB2OZr7oJQ17/vAlR
-	 XmmbAEJYvu8BaCCVUuVZibv83Ptw+Ed32kSX/pXqJ8UY6rL7I9IazZGKffJds/S1YK
-	 moi+Z/ncpCLgGRaOnvyH1HlCd0v7if60xU4RLTVM=
+	b=c3vzwFO8mNjAhWi4v8rAqdah57Wt9hP4Cq6Zdnux2q32xmBDJkzDJREThW2/5KaLh
+	 VkyItqmiH4+XH66ZWaWZROGgk+N3DidTEag0kYGJanewubeDYs0M6puAFU6CiVW93v
+	 mdyn/7FQQjfGEcQW4KK3C1LZr5GiPJCDqaF0oxn0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Ian Rogers <irogers@google.com>,
+	Eric Sandeen <sandeen@redhat.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Carlos Maiolino <cem@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 191/509] Bluetooth: SMP: Check the key size against le_min_key_size
-Date: Thu, 10 Dec 2026 14:35:38 +0100
-Message-ID: <20261210134028.434022734@linuxfoundation.org>
+Subject: [PATCH 7.3 192/509] xfs: initialize error in xfs_getfsmap_rtdev_rtbitmap()
+Date: Thu, 10 Dec 2026 14:35:39 +0100
+Message-ID: <20261210134028.460606412@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,39 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 770318402e35b44bd9271cdcad76529c793d7db8 ]
+[ Upstream commit c43e28d4f2d2000777478a5b87946bba65c3dfdd ]
 
-The minimum LE encryption key size can be raised through the
-le_min_key_size debugfs entry, but pairing still checks the peer's
-maximum key size against SMP_MIN_ENC_KEY_SIZE, so the setting has no
-effect and a shorter key is accepted.
+When xfs_getfsmap_rtdev_rtbitmap() was converted to iterate over realtime
+groups with xfs_rtgroup_next_range(), 'error' was left uninitialized. If a
+continuation or range-bounded FS_IOC_GETFSMAP query has start_rgno >
+end_rgno (for example when keys[0].fmr_physical + keys[0].fmr_length lies
+in a higher realtime group than keys[1].fmr_physical while both remain
+below eofs), the while loop executes zero iterations and returns the
+uninitialized stack variable 'error' directly to userspace as the ioctl()
+return value.
 
-Check against le_min_key_size. PTS test GAP/SEC/SEM/BI-10-C needs the
-minimum raised this way.
+Initialize 'error' to 0, matching xfs_getfsmap_rtdev_rmapbt().
 
-Fixes: b1f663c91c9d ("Bluetooth: Add debugfs support for min LE encryption key size")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with
+-Wconditional-uninitialized enabled; fix and changelog drafted with an AI
+coding assistant. Build-tested with LLVM=1 W=1 and
+-Wconditional-uninitialized; not runtime-tested on a live XFS realtime
+filesystem.
+
+Fixes: e3088ae2dcae ("xfs: move RT bitmap and summary information to the rtgroup")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Reviewed-by: Eric Sandeen <sandeen@redhat.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Carlos Maiolino <cem@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 2 +-
+ fs/xfs/xfs_fsmap.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index 33445d1988a26..3731abbacab8f 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -712,7 +712,7 @@ static u8 check_enc_key_size(struct l2cap_conn *conn, __u8 max_key_size)
- 		return SMP_ENC_KEY_SIZE;
+diff --git a/fs/xfs/xfs_fsmap.c b/fs/xfs/xfs_fsmap.c
+index 041bb2105ec64..3ccf3ce233328 100644
+--- a/fs/xfs/xfs_fsmap.c
++++ b/fs/xfs/xfs_fsmap.c
+@@ -760,7 +760,7 @@ xfs_getfsmap_rtdev_rtbitmap(
+ 	xfs_rgnumber_t			start_rgno, end_rgno;
+ 	struct xfs_rtgroup		*rtg = NULL;
+ 	uint64_t			eofs;
+-	int				error;
++	int				error = 0;
  
- 	if (max_key_size > hdev->le_max_key_size ||
--	    max_key_size < SMP_MIN_ENC_KEY_SIZE)
-+	    max_key_size < hdev->le_min_key_size)
- 		return SMP_ENC_KEY_SIZE;
- 
- 	smp->enc_key_size = max_key_size;
+ 	eofs = XFS_FSB_TO_BB(mp, mp->m_sb.sb_rblocks);
+ 	if (keys[0].fmr_physical >= eofs)
 -- 
 2.53.0
 
