@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914538;
-	b=bQEgQnwI9GYxHtIsvDVeryPyCEJJV1LOBsTQ21IIXa3A9q9WtwNkQrNJw5qjsNsA5FWs
-	 6b090gpGJE5c6K7fHJsE4d50X+xKsd+TMFUeHdeZD/+ujp3pY/6pwlA7hDYePdsg9hycn
-	 zOlY4z7wgk3clvZ12sNY6WDB5GGx7WtAXnrUfKsdBlGYeQ///+BWCPxoQCDizjDCMl+SH
-	 Yo00V7nt/7OTNwfVHbKFrJwHghu7kDW6wQAHC0Gdh0WBHfD+59id8XxHXdzFsNguvypgy
-	 ErB2mzLcKEZPct/N/wl7n1U8bxYXoE8TJt8OQTgadvtcD/fqt2e8kBLh1To95u5Lm+w==
+	t=1796914541;
+	b=Un5DXOUvPirizHQO2WN7uHF1xfb/aBhNTWTv2f23viIfUStVNF6KoeLKigi4Ri8orSiT
+	 KsplquNNKc95IqDCivhgE63TeKEug6+z7u753WgXZ2V2f6zcoOXWkaZBUF0O+MHqLtLh4
+	 KEktwJIPyEc/a4dbwubqDnQTBi0MR3BpKW4/XudS8G8Lz3C8+kCxZlv1yww7Mdsa4dlov
+	 ZMtak3UDKiSIrBmlBIh4bGDugZE1D0uUTXn7jaaEqVnBV5W17zWtXhc0+LIuxvRw0qMKT
+	 rsvGGuECkZKFeKqnvPnkdtGx6xg55mcHcGQUss3hUEd756e+WehF9kVlaEeuA774eRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tSyGov+Nu7TiEMhqKpUWkJYUaHzH4VwhVl3Nhjv09Kw=;
-	b=i/sIm6+NQjooe+I/sHHILPKht6BtMi7K++p/MfiLvcXLgLZh2GEnOEg/fAIsb4Z51tjg
-	 onqItnleemwMrdwa18BYb/Fel2bFiNUJi92tqrl0/SZ+sZgwCZygaR6IMpFj/HcDvHgiY
-	 NRPtA5KriMKE/8b1ls9DeSbxhPArQdvyq8bGU2qAhlo/5WAFXPQAsvK+Tt7HV5Vyg+VTb
-	 PSigx95yz0sNcTVHXoGhTbcNzVa49P0Ot3YpGkNmthdWTqqEL4KiYYYnFj18cvy08RCNJ
-	 DPem/wbWud7JCAN1ntVZcr86b3SzwZM+elr7XMjOCjnn5YaCy0c9hTmkCYZYU0S/6Dg==
+	bh=BeUf3Uh4BooXKUYIrcBOA+l6VYBLOJgw/UZmjMfomjI=;
+	b=s7s/9xsOhDpxayfZv8GJhocSbJ97l8GLBD9fOqNGHAAg20TTl52heKopZaQfXa/N08rA
+	 /VuxsZEGE6XOEqRkp+/8Ya/vFc2wd8gBmpujkhmqZBAUyOTgL7isT6laj2WOzpoNsv4bF
+	 E46Ambvp5/pGkwMhucXUMN+TxNK2yVjx2wzEZeamdGLlPWL5yLygMcPjE11v+HhFzjdxm
+	 GYBZJto+X496fi0t+sjiiRXrOTBTe44tSUYMaFDgRkaugGvmSrCw0kZCLD0o2NjuNMZOs
+	 NLQe2LFCJtQkAml+sfeLW8GDcD6JjPA3VYikMgRiJKtaacqbR/Ws1xQHt8Y3tIH5mxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s03h+dKv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jbwrSMaF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C8DA606A329;
-	Thu, 10 Dec 2026 14:55:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E32CE606A32F;
+	Thu, 10 Dec 2026 14:55:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s03h+dKv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E911F00A04;
-	Thu, 10 Dec 2026 14:55:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jbwrSMaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40ED91F00A04;
+	Thu, 10 Dec 2026 14:55:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914538;
-	bh=tSyGov+Nu7TiEMhqKpUWkJYUaHzH4VwhVl3Nhjv09Kw=;
+	s=korg; t=1796914540;
+	bh=BeUf3Uh4BooXKUYIrcBOA+l6VYBLOJgw/UZmjMfomjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=s03h+dKvKyIii10a0E7uvQrF5tGaadfcnffDcBWtj+GDTjdwe7HczEooU2kng/tQz
-	 ZhlywKl1URYYKQEdBhfnESjyijjr3IoSJCUSMp+OIxp0fs4hzgLGzVLY+owKE9pdTO
-	 1+0Fa/Ne4Os0L+JroKBo2X+vRqx1Y5kLjvxbMzgk=
+	b=jbwrSMaFBYnhXyCZmV3h+zzN9yRw4J1in5+T+rJeltKBCkQ3DybwqL7GkDIerN705
+	 Tv9Z7OMExLfZoAqKuEMHrNcy/0lkmycrb7HffYKm0PNEy1p3cwT9RsRLZQKFVX0KcE
+	 DRmUZFeuM9ViBJdCg8KOKjhwqamI/FN+JvkwUwNk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lin Tzu Yang <rongh7426@gmail.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Ian Rogers <irogers@google.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 302/592] gpio: virtuser: refuse the atomic attributes for lines that can sleep
-Date: Thu, 10 Dec 2026 14:36:13 +0100
-Message-ID: <20261210134040.090753856@linuxfoundation.org>
+Subject: [PATCH 6.12 267/592] watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Date: Thu, 10 Dec 2026 14:35:38 +0100
+Message-ID: <20261210134039.257156261@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,131 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lin Tzu Yang <rongh7426@gmail.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit d6b9cf7be9315cde6470a760d047c3b358625dc1 ]
+[ Upstream commit 0e4eff5bace439028089f7b81ba9b59cc86a5b78 ]
 
-The *_atomic debugfs attributes run the non-sleeping GPIO calls from a
-hard irq_work, but they are created for every line, also for lines on
-chips that can sleep. Using them on such a line, for example one of
-gpio-sim, makes gpiolib warn and the chip driver sleep in hard
-interrupt context. Reading value_atomic of a gpio-sim line gives:
+watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+watchdog driver module from being unloaded while /dev/watchdog is open,
+and watchdog_release() calls module_put(wdd->ops->owner). Because
+try_module_get(NULL) succeeds without incrementing any module reference
+count, omitting .owner = THIS_MODULE allows the module to be unloaded
+while the watchdog character device is open.
 
-  WARNING: drivers/gpio/gpiolib.c:3689 at gpiod_get_value+0xb4/0x128
-  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  [ BUG: Invalid wait context ]
-  cat/108 is trying to lock:
-   (mutex_){+.+.}-{4:4}, at: gpio_sim_get+0x30/0xb4
-   ...
-   gpio_sim_get+0x30/0xb4
-   gpiochip_get+0x78/0x150
-   gpiod_get_raw_value_commit+0x10c/0x2ac
-   gpiod_get_value+0x74/0x128
-   gpio_virtuser_get_value_atomic+0x34/0x9c
-   irq_work_single+0xb0/0x1e0
+Set .owner = THIS_MODULE in meson_gxbb_wdt_ops, found with Clang's
+require_explicit_initialization attribute.
 
-and value_atomic writes and values_atomic reads and writes hit the
-matching warnings in gpiod_set_value() and the array helpers.
-
-Return -EOPNOTSUPP from the atomic variants when a line can sleep,
-before queueing the irq_work. Lines on chips that don't sleep behave
-as before.
-
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Link: https://patch.msgid.link/20261201144950.901806-1-rongh7426@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 683fa50f0e18 ("watchdog: Add Meson GXBB Watchdog Driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Link: https://patch.msgid.link/20261130225410.98349-6-irogers@google.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-virtuser.c | 33 +++++++++++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
+ drivers/watchdog/meson_gxbb_wdt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpio/gpio-virtuser.c b/drivers/gpio/gpio-virtuser.c
-index 48e72aa530bdc..01b871e589821 100644
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -117,6 +117,22 @@ static void gpio_virtuser_dbgfs_emit_value_array(char *buf,
- 	buf[i++] = '\n';
+diff --git a/drivers/watchdog/meson_gxbb_wdt.c b/drivers/watchdog/meson_gxbb_wdt.c
+index a48622d11ad72..6dd36a2886992 100644
+--- a/drivers/watchdog/meson_gxbb_wdt.c
++++ b/drivers/watchdog/meson_gxbb_wdt.c
+@@ -107,6 +107,7 @@ static unsigned int meson_gxbb_wdt_get_timeleft(struct watchdog_device *wdt_dev)
  }
  
-+/*
-+ * The *_atomic attributes call the GPIO API from hard interrupt context,
-+ * which only works for lines whose chip doesn't sleep.
-+ */
-+static bool gpio_virtuser_descs_cansleep(struct gpio_descs *descs)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < descs->ndescs; i++) {
-+		if (gpiod_cansleep(descs->desc[i]))
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void gpio_virtuser_get_value_array_atomic(struct irq_work *work)
- {
- 	struct gpio_virtuser_irq_work_context *ctx =
-@@ -138,6 +154,9 @@ static int gpio_virtuser_get_array_value(struct gpio_descs *descs,
- 						      descs->desc,
- 						      descs->info, values);
- 
-+	if (gpio_virtuser_descs_cansleep(descs))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_array_atomic);
- 	ctx.descs = descs;
-@@ -218,6 +237,9 @@ static int gpio_virtuser_set_array_value(struct gpio_descs *descs,
- 						      descs->desc,
- 						      descs->info, values);
- 
-+	if (gpio_virtuser_descs_cansleep(descs))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_array_atomic);
- 	ctx.descs = descs;
-@@ -347,6 +369,8 @@ static ssize_t gpio_virtuser_direction_do_read(struct file *file,
- 
- 	if (!atomic)
- 		dir = gpiod_get_direction(desc);
-+	else if (gpiod_cansleep(desc))
-+		return -EOPNOTSUPP;
- 	else
- 		dir = gpio_virtuser_get_direction_atomic(desc);
- 	if (dir < 0)
-@@ -379,6 +403,9 @@ static int gpio_virtuser_set_direction_atomic(struct gpio_desc *desc,
- {
- 	struct gpio_virtuser_irq_work_context ctx;
- 
-+	if (gpiod_cansleep(desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_do_set_direction_atomic);
- 	ctx.desc = desc;
-@@ -525,6 +552,9 @@ static int gpio_virtuser_value_atomic_get(void *data, u64 *val)
- 	struct gpio_virtuser_line_data *ld = data;
- 	struct gpio_virtuser_irq_work_context ctx;
- 
-+	if (gpiod_cansleep(ld->ad.desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_get_value_atomic);
- 	ctx.desc = ld->ad.desc;
-@@ -556,6 +586,9 @@ static int gpio_virtuser_value_atomic_set(void *data, u64 val)
- 	if (val > 1)
- 		return -EINVAL;
- 
-+	if (gpiod_cansleep(ld->ad.desc))
-+		return -EOPNOTSUPP;
-+
- 	gpio_virtuser_init_irq_work_context(&ctx);
- 	ctx.work = IRQ_WORK_INIT_HARD(gpio_virtuser_set_value_atomic);
- 	ctx.desc = ld->ad.desc;
+ static const struct watchdog_ops meson_gxbb_wdt_ops = {
++	.owner = THIS_MODULE,
+ 	.start = meson_gxbb_wdt_start,
+ 	.stop = meson_gxbb_wdt_stop,
+ 	.ping = meson_gxbb_wdt_ping,
 -- 
 2.53.0
 
