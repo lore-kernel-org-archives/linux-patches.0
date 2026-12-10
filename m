@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911208;
-	b=Hb8dVOr+6dV+R1EcNOWcGcLWiWeJqtL7AsP58CNbL2h4DM1bPKDJ7KYWaeE0BVDo4uYb
-	 F8GhLpC0xZRKLm8qMFrdtEUu0qYS6dYKHiyNOGMDpXacFHCCwG1wnkeHGKaY1uSvKrx/3
-	 zyujUJAo6FghQ4YD8BMAChp7/j3N1dFYYzFVSQZlrKxteFyiqNp4T+T1HpwRHxMpBceD6
-	 m0hkTZhf4TnBfMy+cKEFRn/RnUr9cz6Y+XFrbanxxelHzVBA2G2hbyg8Udve7AwTG4T4d
-	 r13BzzNfC4eiCTl24AIbmyOJQpenbmFVV2QJPqAu1dGoNjo/75MRqdPH0F3g6ds5qJQ==
+	t=1796911211;
+	b=ltVls7Cy5+IvSer3TvwMojIXQuqa7+bjSFYH9A1VmgakS/mDfaIRPMZ/xH8UIK/5egRK
+	 JxKt++fun2xdTTulwsHAk0ubFvC1E/iK2p/lLre/40rwlymeJJWp8yHHPwC50yJ8oTX4e
+	 jfsPUHF16BbcV9fXSRKrHNBQuOBxvYrQ8AYg9W0YCO8JUEBRy3L2K74k/VSmzthfzkmfD
+	 bTywlcOmxfUWMgWJJTYIbmTz49/QRxyJwdFZayO3/G4aBvtKK7GZK2jL2EvOK4LnYMxRZ
+	 AtPZb0evLNUZt7HLIVPyTbUHGFAB6jD4ZloSiWEHO0fnJxdYeR+wZmYTKPS6s0tMHwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911208;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911211;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=poP+ogxnzkPzmt7Se/C63LT2MdiIysHwbf1GEcNj4O4=;
-	b=gZEyjntNQasvN9mZ82+ufJEJyNPa3JzuWcXseCnHS+S1ooaRnjsCWZ2ndOuJmDV67ngG
-	 +8XVQGZkNnz2HujHzB37nfnrVuOKSn8vZzs22fAzC02RAm4g9s0zoLN2SzVCOPHhU3AtF
-	 9i5LuBnta9VZT/JYjoyx7j5Vq5EGHM2rLt07kMzK7s9CHzGwXN54NQMjTjaKsJB3I4WkD
-	 GQfMd34WRRvl6zelVaY50+grie3QvVu5K70lJDEeKTvHAibhwX4vWCIsp+7/cRqZbLqny
-	 C4iX6z/tFDIbuOYi5wbgZbhFp+GCFvUVX6jTTGZkglnWeQQNY8ecLuYNlBdnpfw7NSw==
+	bh=s7DMUyCv4bXCJY3YhGkrfwnB3sUH+DBjBy7SJMvK4c0=;
+	b=Ye+FpuavbbChlev9bzthxUFwrUntGdn5HAfYIgcJndqydIlzBvU8/jFQH37FpnmNPYrM
+	 8i/scay/dk6CYLagbG2PqpswPuBxDjv27kp4MTsi6AF9S+oJoROL/F5I4zSU2RVfqzTtH
+	 dIGcqPjtwqyrWBPCq/mdvySRCAR0qmm0BXLyOHVd68Dz7rFmyxBl0Ve89pjrwndwSiQpv
+	 oDUhpg7pJ+JXXG1B6PvGSyDaA2LaUHNlzyVJRlHctXO37c28WKRBYUQy5b9ajU/ko9l2Z
+	 gWYBorYZscgqt7/9Cg6AjgojZvR32BxzCEtJqXonK/gJdlWb33I2sovUvGsNiesVWIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGAM4cDT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QcoHAIEM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25180606A331;
-	Thu, 10 Dec 2026 14:00:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AF2E606A6A1;
+	Thu, 10 Dec 2026 14:00:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FGAM4cDT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762D71F0092B;
-	Thu, 10 Dec 2026 14:00:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QcoHAIEM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643411F00A10;
+	Thu, 10 Dec 2026 14:00:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911208;
-	bh=poP+ogxnzkPzmt7Se/C63LT2MdiIysHwbf1GEcNj4O4=;
+	s=korg; t=1796911211;
+	bh=s7DMUyCv4bXCJY3YhGkrfwnB3sUH+DBjBy7SJMvK4c0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FGAM4cDTcUBFQKnYJj/oaYgCHONXpSRc8d2jLFOuipOnb9PBfpGHi+FsOqJltZ7Nx
-	 ecwtv/67PW/U23BobwBTviU/CntonZTV9IByEOMJ7iM4MsHwI8IqDIwj4jUwagN4yQ
-	 bGUqQsGa2As1Wt9kLuGX2VaqSxufLB5hqiHnVzgU=
+	b=QcoHAIEMxs9uIWvoJ+1/J6eR2H3qP4uiXEVotLih/NP32qafpaICxYHzbsEl8SPOL
+	 Pq7w0Ig/FJKAOlpg7iN9RbaCYOssDnWnPg1xoRE3P+fPve6jR7May1Fk0wPPhDfQ8t
+	 mXV/AwZ9MHCaMzM5yGNnoQp2y2bjReH8Yok7I/gM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifan Feng <evanfengff@gmail.com>,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Carlier <devnexen@gmail.com>
-Subject: [PATCH 7.3 384/509] mm/damon/core: fix damos_walk() hang with zero watermarks interval
-Date: Thu, 10 Dec 2026 14:38:51 +0100
-Message-ID: <20261210134033.534870548@linuxfoundation.org>
+	Yvan Janssens <yvanj@cyber.gent>,
+	Janosch Frank <frankja@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>
+Subject: [PATCH 7.3 385/509] KVM: s390: vsie: Rewind the PSW of ESA mode guests in the right format
+Date: Thu, 10 Dec 2026 14:38:52 +0100
+Message-ID: <20261210134033.561310345@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,77 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: Yvan Janssens <yvanj@cyber.gent>
 
-commit c66912d6e0beb291786154849f4ab69901d1e607 upstream.
+commit d3b0c4110059343eec3ec32468c085f4d8863c58 upstream.
 
-kdamond_wait_activation() cancels damos_walk() requests while all
-schemes are deactivated by their watermarks.  But it returns without
-waiting when the watermarks check interval of a deactivated scheme is
-zero, which is the default of the DAMON sysfs interface.  The kdamond
-main loop then runs with all schemes deactivated.
+ESA-mode guests in vsie have existed since commit b0ad874d9852 ("KVM:
+s390: vsie: Allow non-zarch guests"); they use the 8-byte short PSW -
+the mask and instruction address share one doubleword.
 
-In that state, kdamond_apply_schemes() finds no scheme to apply and
-returns before it calls damos_walk_complete().  The walk request is
-neither completed nor cancelled, so damos_walk() waits until the
-watermarks activate a scheme again, possibly forever.
+vsie's PSW rewind originally still changed the second doubleword, which
+is unused in ESA mode, so the instruction is skipped instead of
+repeated. One visible effect is that the first STFLE after entering SIE
+does nothing in a nested guest.
 
-For example, with a scheme that has the free_mem_rate metric, zero
-interval_us and a high watermark below the current free memory rate,
-writing update_schemes_tried_regions to the kdamond state file never
-returns and cannot be killed.  The writer holds damon_sysfs_lock, so all
-other DAMON sysfs writes including "off" fail with -EBUSY meanwhile.
+This patch adds a vsie-specific rewind function that handles both
+formats; no short-PSW type is introduced - for ESA guests mask and
+address are written into the mask field.
 
-Cancel the walk request in kdamond_apply_schemes() when no scheme is
-activated, as kdamond_wait_activation() does for a non-zero interval.
-
-Link: https://patch.msgid.link/20261123150049.81317-3-sj@kernel.org
-Link: https://lore.kernel.org/20261121025626.75981-1-evanfengff@gmail.com
-Fixes: bf0eaba0ff9c ("mm/damon/core: implement damos_walk()")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: SJ Park <sj@kernel.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Cc: David Carlier <devnexen@gmail.com>
-Cc: <stable@vger.kernel.org> # 6.14.x
+Fixes: b0ad874d9852 ("KVM: s390: vsie: Allow non-zarch guests")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Yvan Janssens <yvanj@cyber.gent>
+Reviewed-by: Janosch Frank <frankja@linux.ibm.com>
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+[frankja@de.ibm.com: Changed commit message as suggested by Christian]
+Signed-off-by: Janosch Frank <frankja@linux.ibm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/damon/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 ---
- mm/damon/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ arch/s390/kvm/s390/vsie.c |   18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3308,9 +3308,13 @@ static void kdamond_apply_schemes(struct
- 	struct damon_target *t;
- 	struct damos *s;
- 	bool has_schemes_to_apply = false;
-+	bool has_activated_schemes = false;
- 	unsigned long max_region_sz;
+--- a/arch/s390/kvm/s390/vsie.c
++++ b/arch/s390/kvm/s390/vsie.c
+@@ -987,6 +987,20 @@ static inline void clear_vsie_icpt(struc
+ 	vsie_page->scb_s.icptcode = 0;
+ }
  
- 	damon_for_each_scheme(s, c) {
-+		if (s->wmarks.activated)
-+			has_activated_schemes = true;
++static void vsie_rewind_psw(struct kvm_s390_sie_block *scb, int ilen)
++{
++	u64 addr_mask;
 +
- 		if (time_before(c->passed_sample_intervals, s->next_apply_sis))
- 			continue;
- 
-@@ -3322,8 +3326,12 @@ static void kdamond_apply_schemes(struct
- 		damos_adjust_quota(c, s);
- 	}
- 
--	if (!has_schemes_to_apply)
-+	if (!has_schemes_to_apply) {
-+		/* The walk cannot be completed while no scheme is activated */
-+		if (!has_activated_schemes)
-+			damos_walk_cancel(c);
- 		return;
++	if (atomic_read(&scb->cpuflags) & CPUSTAT_ZARCH) {
++		scb->gpsw.addr = __rewind_psw(scb->gpsw, ilen);
++		return;
 +	}
++	/* ESA short PSW: mask and address both live in gpsw.mask */
++	addr_mask = scb->gpsw.mask & PSW32_ADDR_AMODE ? PSW32_ADDR_INSN : 0x00ffffffUL;
++	scb->gpsw.mask = (scb->gpsw.mask & ~PSW32_ADDR_INSN) |
++			 ((scb->gpsw.mask - ilen) & addr_mask);
++}
++
+ /* rewind the psw and clear the vsie icpt, so we can retry execution */
+ static void retry_vsie_icpt(struct vsie_page *vsie_page)
+ {
+@@ -999,7 +1013,7 @@ static void retry_vsie_icpt(struct vsie_
+ 		if (!ilen)
+ 			ilen = 4;
+ 	}
+-	scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, ilen);
++	vsie_rewind_psw(scb_s, ilen);
+ 	clear_vsie_icpt(vsie_page);
+ }
  
- 	max_region_sz = damon_region_sz_limit(c);
- 	mutex_lock(&c->walk_control_lock);
+@@ -1452,7 +1466,7 @@ static int vsie_run(struct kvm_vcpu *vcp
+ 		scb_s->icptcode = ICPT_PROGI;
+ 		scb_s->iprcc = PGM_ADDRESSING;
+ 		scb_s->pgmilc = 4;
+-		scb_s->gpsw.addr = __rewind_psw(scb_s->gpsw, 4);
++		vsie_rewind_psw(scb_s, 4);
+ 		rc = 1;
+ 	}
+ 	return rc;
 
 
