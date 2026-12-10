@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910316;
-	b=q/s8pXvqs/mZa9SZpOuzUqPmcgWlGHYO0UdEXMv7fItgMEOn4D9b76Q0xeFxzJzL8Gvt
-	 m5Ct/c29Rqco87qll7qZeGem6A6GmAsQK/ozN3pQJp7sEL3agF1c1s4YwFxocoB+UG0yZ
-	 2btmDSq/qTSvsEeFjwi9X3A5lCyW8681fSrdwVfQw9mTN/t13YSe+1iM1IDbRkBKcaFBJ
-	 GsRX/5/7SNwa+wArWYqXLxKS1XfNgWuWhX9y9EndaMaOgh64x8VDaP7uHrWdaauXu7KYX
-	 dFmD0T6zOVVYbqvxL7BH2RsvG+SoGP4cqp+jPuqUVlZozz1gfFSlIQnC/V5S6NHI3rA==
+	t=1796910319;
+	b=n3ybXt4uwCJDIOiv+GTaUU0bcevv+WvHt/KnOfRCBB1RcmfEx6a+F0+YNV+Sdam41CGI
+	 m+edII2qR7VV1Np5aQHXMpfLQnQr6N5+ViQzvrZ2SDAZnY+6f2YZ28pt0JAEeQHtKXX+y
+	 ftns1vWh8ti9WorVknBclfkLPs9aT/qMR01NJavFsL42p3hHmIp0CvXP8CPFuBzA+exb0
+	 rHiRUtWxA11UByrU3M+ldKM11Uanm4rw92p8uMdKwzYRXf4IKHPHRAL9y7kljG+w4GjEk
+	 /aeSpDoFQZX2efZJVARMRQQPn33nYzLRqBcCBG4KJgjNgmOhgxdf9GE350T4x5ma+Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Anm6VnCaMsnUNM/bjx8PXQGrm8OpEFQgl22fDtuNhPI=;
-	b=gR6I/Y1t3jVb85H40BxN3tG5vqDnRt6Oo9Z0OocKp5740ShL7IszlFRxv7sDTsc0ci6v
-	 +O96HwS5HV7/g02kga6JZqMj/+cwDv6pCgI+E88vq7etd1+6adQ8ckIElf407uyugL64M
-	 RY8Zu6Thfy8+u5XBWPoY+7UoONB0JX2ALLJEfT0we5FNhWX2DaSUofkRlmqKi4Ug2tIlV
-	 zARTvc783x6iEApBmBToscuuZtn9FM+WUAW3pnZXXf0MZUGUnuI3SUrYP6d6bMvql8K4M
-	 SVaY+HASRHvMxza11QWwAUvlnnDYrPvoETxAyx3Upai6g59dDfUKEruA3HDseC6JDyA==
+	bh=1Lue0aVPvZjUGCiiJU4sYN+HKf0YelUSJHt/evaNuBA=;
+	b=yfpzhDRHP1eOymXMH82iDdROcMiVr//N98jtWRqaqEXg9rgIp0VBfJrRVoCrJSDFPB9o
+	 LtU2wxx2joORl9CaGIrcXobF2NXK9n/ujCJZjIWCqE0DWuyZMEhedhVizvbmDsRJG4RYH
+	 EGFFDQb1Ff1TON3yAwK/cGoLUkNCVv2q0SZ83t2E9f93c1A5GezJOTSlBEaTv9KK/i8oI
+	 j4k6vFQj1zVSzzZ6G45WXjtOIYHFFbL6JeY9Pj0Hiv7mrxFAMMRbdhppCMleBWrQL6jN+
+	 DfZAmzazgfKxuZciQshqMxGna1Jdxlu/qWOLHJ62cHVWI2MA/VcI0+X9D9CBR59j7Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZsRgl1in;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oWmVVUHX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B88C606A327;
-	Thu, 10 Dec 2026 13:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015F7606A325;
+	Thu, 10 Dec 2026 13:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZsRgl1in
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888A71F0092B;
-	Thu, 10 Dec 2026 13:45:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oWmVVUHX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54BF21F0092B;
+	Thu, 10 Dec 2026 13:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910316;
-	bh=Anm6VnCaMsnUNM/bjx8PXQGrm8OpEFQgl22fDtuNhPI=;
+	s=korg; t=1796910318;
+	bh=1Lue0aVPvZjUGCiiJU4sYN+HKf0YelUSJHt/evaNuBA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZsRgl1inUBSYwKZhb2m+lPVTlziEZnHfpLdgUftu7uRfZLs7ZeY+gQsm/CgS+UIZV
-	 QAWnFqC9f6Usb35LcmShicR622kMu1beeu0QD0iKt0sVIFqrHBB8FLz6f6hR9Ujiod
-	 zrk7tIxeCirc6Fwkpck7Wsu6pnwKzmT5LBiBAZ5s=
+	b=oWmVVUHXCBwUhvQMOKaysuipx/PBcwT/4lSASlMia2TNWMteuIVrKNys/MlPNDG5F
+	 i0Lct/OXlDJcFlVxEXG2AWXsI3JQ3viAaP5Vrv1eb+wkFgaF0QLlAf4KPgme+uHc1q
+	 ZPJU+TqvGRNct5ahqL/prwWFZHXWtqx9PgBtNv3c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Guixin Liu <kanie@linux.alibaba.com>,
 	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 068/509] nvmet: validate the LBA format count of a passthrough namespace
-Date: Thu, 10 Dec 2026 14:33:35 +0100
-Message-ID: <20261210134025.135585402@linuxfoundation.org>
+Subject: [PATCH 7.3 069/509] nvmet: zero the reservation report tail beyond NUMD
+Date: Thu, 10 Dec 2026 14:33:36 +0100
+Message-ID: <20261210134025.168345458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,50 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit 063f5831d8c123d28967568768cf30255741e28c upstream.
+commit 781066b4224d6fab8523720e0689b224c54d3887 upstream.
 
-nvmet_passthru_override_id_ns() clears the metadata size of every LBA
-format reported by the backing controller:
+The reservation report handler allocates a buffer of 4 * (NUMD + 1)
+bytes and copies it to the command SGL, but the data is sent back to
+the host using the SGL length, which is independent of NUMD. When the
+host supplies a buffer larger than NUMD, the tail beyond the copied
+data is returned uninitialised, leaking kernel heap contents to a
+fabric host.
 
-	for (i = 0; i < (id->nlbaf + 1); i++)
-		if (id->lbaf[i].ms)
-			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
+Zero the SGL tail beyond the transferred data, as the discovery log
+page handler already does.
 
-The Identify Namespace data comes from the backing controller and nlbaf
-is a u8 in that structure, while the LBA format table has only 64
-entries.  A broken or malicious backing controller can report nlbaf =
-0xff, which makes the loop clear the vendor specific fields that follow
-the LBA format table and return an inconsistent identify structure to
-the host, e.g. a format count that does not match the table.
-
-Reject such an identify data structure and return an internal error
-instead of rewriting unrelated fields.
-
-Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
+Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/passthru.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/nvme/target/pr.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/nvme/target/passthru.c
-+++ b/drivers/nvme/target/passthru.c
-@@ -195,6 +195,11 @@ static u16 nvmet_passthru_override_id_ns
- 	if (status)
- 		goto out_free;
+--- a/drivers/nvme/target/pr.c
++++ b/drivers/nvme/target/pr.c
+@@ -900,6 +900,9 @@ static void nvmet_execute_pr_report(stru
  
-+	if (id->nlbaf >= ARRAY_SIZE(id->lbaf)) {
-+		status = NVME_SC_INTERNAL;
-+		goto out_free;
-+	}
-+
- 	for (i = 0; i < (id->nlbaf + 1); i++)
- 		if (id->lbaf[i].ms)
- 			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
+ 	put_unaligned_le16(num_ctrls, data->regctl);
+ 	status = nvmet_copy_to_sgl(req, 0, data, num_bytes);
++	if (!status && req->transfer_len > num_bytes)
++		status = nvmet_zero_sgl(req, num_bytes,
++					req->transfer_len - num_bytes);
+ 	kfree(data);
+ out:
+ 	nvmet_req_complete(req, status);
 
 
