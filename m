@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914040;
-	b=2k3IIsS9/DwbEEO4V8H/hFeclUqxPOj8kLSUPoydt2kyk99fixLApPfJG+S19P/M+R5s
-	 qcNDk1PU9GB15h2mnAEh/sDq6khm04WVifq9j5Q7WWRQq1FNUOwosZmJVqilLUJ3+vf6I
-	 bKqKgrCbFkAwW8fFqqHkC9GbnEJeAw41rFEDM8R5kCgup/B6aYJ2UCxvXaHWZUyga6XDu
-	 diwLEDzQpLcf98dHnWXltccHjpg5u02zlYVQv5HtCotY3BRvBJv9a6amJsXYySCRy/las
-	 8qxUJsFfD8B5oEMzOLSmWWh5ZbyxGBwV0y/HlLYHulTxHHzlNHMoaMu2qTmXaSeum2g==
+	t=1796914043;
+	b=QjZfeln7QerBHJFe01aomds2CKsR83hVYdUQoOkuZDklz7O8CNSnZtvA6S4lTLv5MwlA
+	 VflxGu9dIXj3UguENi6U9M5m6xmf/0Dw8/D4QD9//FANhG7IA2qBTiXSiZtCLrzENyFGW
+	 BLRkW6aj26IzjeazIGYLUgb5qFN6IdOUqajVxhT2dmUb3C30hlMG1eW9Um1obMlPGwjMr
+	 vdIFGikpe/Db1Pq9LnTpzUokFLAfRmgpkfwo7HLLC25ORdQ35garkFP+M4arW6QqHpjcf
+	 qgR2OgkTImAQs0/oOmJ0Jjh5A6GTS+7qKq/dn9f+0OSjOdhEaWKq0mE3nIGVIc4Wnbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914043;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=j2VB8F2kgAUB+ofB4SMxJ4XQY1aYzEizbljWgEActYc=;
-	b=wtrCqKMOYbeFl0+flv8RHsQgeIU+rJ0fbj6R0L0cX0tclGWkq/8qaPuUP6qZvioNPEVS
-	 W5rXi68/oS6iCGs3OAruJga0+xLykGfGjNibhEF+8JjZOPnxX47Gafq6mKXLJc/S6U+90
-	 AvNhDGLAY/HAQ0kKb0aymkcZCfa+eBDZFDvpcpjKzQm6qV9TzfTJTQuiTARJBzpq5z/lI
-	 x7z/qAE3T89QFAS8LcdNYHwM+f0VCrK/UHkIzR96RDhENr4qCcUEYc/RNfLKHn1+xgUVl
-	 clTSx3U8kVd2s/zW+D1sy2y8OpjK4dhEwRUZbJqyVgMgue+2zIn3FO8FUN9iOLKuWYQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=UCHfwHrKxX3U3b3Rjgc8XFOFiHrvm04uipMTHt2DvGE=;
+	b=PglSezEFUCHNZa88NhwTLOGYjuq0QPYAfMi7GwUkKnyJdOIa4QYogDNJdvsxp+xkbD41
+	 kGb6YW3zbHgRXcSdcmrbkUUhAnWyGwTVZNDNM1ZnKR5nNtfnZ5PjPEyADh/jNjsP0hIms
+	 gIYkHhtLbHXVqiGk+8IGL/mJ8/ty/d48f08PfrD8FeMePAuItxRTednkLxvEto43dEVOm
+	 9I4rhiM9flTq1IcHD35Z7WZc9PMWFMefVNcXK7QieHa4paRUBP7WXJVJBvm5YDe0FGkHJ
+	 IIruAM2RRiTRxcdPWKRRJ+BUUHcjRThxy9lKpc4P9BbQe0sa0m7yUw2aLM5Bg6Haj0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lJSH3Oc8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2Yw0zu9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C9E606A32E;
-	Thu, 10 Dec 2026 14:47:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5834D606A327;
+	Thu, 10 Dec 2026 14:47:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lJSH3Oc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D064E1F00936;
-	Thu, 10 Dec 2026 14:47:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L2Yw0zu9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75761F0092B;
+	Thu, 10 Dec 2026 14:47:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914040;
-	bh=j2VB8F2kgAUB+ofB4SMxJ4XQY1aYzEizbljWgEActYc=;
+	s=korg; t=1796914043;
+	bh=UCHfwHrKxX3U3b3Rjgc8XFOFiHrvm04uipMTHt2DvGE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lJSH3Oc83HlDmtMbFsiKSizjWon2edggC37AgrqMaCbdQvKKIcwMjZeQQtBEg8M4I
-	 eonFJfC42Bcx7tI+8jy1CCKBb3pXDJ/NHCpJALO2EWiJnbCoqChD55PoT9XTFMAAp8
-	 csFOFlsbjpJVM6OJmhyE1vwgSmY51Bq7lQ0iE4E8=
+	b=L2Yw0zu9v4QgFuEDV9N4Gb84TWg9OfqLQveegD63XVIC8OtfJG211qZmGDqej5YuH
+	 o7T0fGtQV44uL/3ReRHQ8y1mIltwVmM8GUSCQrjd6D/973peEoDgwnq84pKlici4ez
+	 sqnGaJM/6Uj2Xx2RlD6PQa2Sh/qQP2qN3Fo9c6+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dwi Siswanto <me@dw1.io>,
-	=?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack3000@gmail.com>,
-	=?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 099/592] landlock: Fix layer composition of LANDLOCK_ACCESS_FS_REFER
-Date: Thu, 10 Dec 2026 14:32:50 +0100
-Message-ID: <20261210134034.907409445@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.12 126/592] bootconfig: Fix xbc_node_compose_key_after() for value nodes
+Date: Thu, 10 Dec 2026 14:33:17 +0100
+Message-ID: <20261210134035.634313415@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -63,104 +60,62 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Günther Noack <gnoack3000@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 0ad8ea7fa7dc0f0d0e45f7ed4933d5433dac4291 ]
+commit 2913c7c94b786a7193faf67390a305895b8180ee upstream.
 
-In landlock_get_fs_access_mask(), only add the
-LANDLOCK_ACCESS_FS_REFER right if any filesystem access rights are
-handled at all.  This prevents us from accidentally treating
-non-filesystem layers as if they handled LANDLOCK_ACCESS_FS_REFER.
+Fix two issues in xbc_node_compose_key_after() when @node is a value node:
 
-landlock_get_fs_access_mask() is used when initializing the layer
-masks for doing access right checks, so this bug meant that we
-unintentionally denied "refer" (e.g., link, rename) operations in
-layered cases, where the same operation would have been accepted if
-only either one of the two layers had been enforced.  If the rulesets
-individually allow an operation, the composition of these rulesets
-should also allow it.
+1. Since array values are chained via the child pointer in
+   xbc_parse_array(), the 2nd and subsequent value nodes of an array have
+   the preceding value node as their parent rather than the owning key
+   node. Climbing only one parent (if (xbc_node_is_value(node))) caused
+   preceding array value strings to be included in the composed key
+   (e.g. "foo.bar.val1" instead of "foo.bar").
 
-The bug only manifests as soon as one other layer handles filesystem
-access rights.  Otherwise, Landlock filesystem path walk is guarded by
-an early exit for the case that no filesystem-enforcing layer exists.
+2. Checking `if (!node || node == root)` before climbing to the owning
+   key node allowed a value node belonging to the subtree @root key node
+   itself (e.g. `foo = "val"` with `@root = xbc_find_node("foo")`) to
+   pass the check, climb to @root, skip the key-collection loop
+   (depth == 0), and return 0 without writing anything (not even a NUL
+   terminator) to @buf.
 
-Reported-by: Dwi Siswanto <me@dw1.io>
-Closes: https://github.com/landlock-lsm/linux/issues/67
-Closes: https://github.com/landlock-lsm/go-landlock/issues/66
-Fixes: fff69fb03dde ("landlock: Support network rules with TCP bind and connect")
+Climb parent pointers in a loop while the node is a value node, and
+perform the `if (!node || node == root)` check afterward.
+
+Link: https://lore.kernel.org/all/179530930140.109991.1418783350874051238.stgit@devnote2/
+
+Fixes: ca24306d83a1 ("bootconfig: Change array value to use child node")
 Cc: stable@vger.kernel.org
-Signed-off-by: Günther Noack <gnoack3000@gmail.com>
-Link: https://patch.msgid.link/20261113-b4-landlock-refer-nonfs-layer-v3-1-02d7e42bcdfd@gmail.com
-Signed-off-by: Mickaël Salaün <mic@digikod.net>
-[ sashal: Adapted the fix to the older layout by patching landlock_get_fs_access_mask() in ruleset.h (struct landlock_ruleset, unprefixed INITIALLY_DENIED macro) and fitting the erratum hunk to different context in abi-4.h. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/landlock/errata/abi-4.h | 21 +++++++++++++++++++++
- security/landlock/ruleset.h      | 13 ++++++++++---
- 2 files changed, 31 insertions(+), 3 deletions(-)
+ lib/bootconfig.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/security/landlock/errata/abi-4.h b/security/landlock/errata/abi-4.h
-index c052ee54f89f6..e678a4d79d535 100644
---- a/security/landlock/errata/abi-4.h
-+++ b/security/landlock/errata/abi-4.h
-@@ -13,3 +13,24 @@
-  * protocols to operate without unnecessary restrictions.
-  */
- LANDLOCK_ERRATUM(1)
-+
-+/**
-+ * DOC: erratum_5
-+ *
-+ * Erratum 5: Denial of ``LANDLOCK_ACCESS_FS_REFER`` in layered domains
-+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+ *
-+ * This fix addresses an issue where ``LANDLOCK_ACCESS_FS_REFER`` was implicitly
-+ * handled in domain layers that handle no filesystem access rights.
-+ *
-+ * With this fix, a reparenting operation is allowed in a layered Landlock
-+ * domain if and only if each layer, enforced on its own, would allow it.
-+ *
-+ * Impact:
-+ *
-+ * In kernels without this fix, if a domain combined a layer that handles
-+ * filesystem access rights with a layer that doesn't, the resulting layered
-+ * domain would deny all ``LANDLOCK_ACCESS_FS_REFER`` operations, even when the
-+ * filesystem layer granted these operations with a rule.
-+ */
-+LANDLOCK_ERRATUM(5)
-diff --git a/security/landlock/ruleset.h b/security/landlock/ruleset.h
-index 631e24d4ffe96..aaa3651c761ce 100644
---- a/security/landlock/ruleset.h
-+++ b/security/landlock/ruleset.h
-@@ -364,9 +364,16 @@ static inline access_mask_t
- landlock_get_fs_access_mask(const struct landlock_ruleset *const ruleset,
- 			    const u16 layer_level)
- {
--	/* Handles all initially denied by default access rights. */
--	return ruleset->access_masks[layer_level].fs |
--	       LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
-+	access_mask_t handled = ruleset->access_masks[layer_level].fs;
-+
-+	/*
-+	 * Handles all initially denied by default access rights, but only for
-+	 * layers handling filesystem accesses.
-+	 */
-+	if (handled)
-+		handled |= LANDLOCK_ACCESS_FS_INITIALLY_DENIED;
-+
-+	return handled;
- }
+--- a/lib/bootconfig.c
++++ b/lib/bootconfig.c
+@@ -295,12 +295,12 @@ int __init xbc_node_compose_key_after(st
+ 	uint16_t keys[XBC_DEPTH_MAX];
+ 	int depth = 0, ret = 0, total = 0;
  
- static inline access_mask_t
--- 
-2.53.0
-
++	while (node && xbc_node_is_value(node))
++		node = xbc_node_get_parent(node);
++
+ 	if (!node || node == root)
+ 		return -EINVAL;
+ 
+-	if (xbc_node_is_value(node))
+-		node = xbc_node_get_parent(node);
+-
+ 	while (node && node != root) {
+ 		if (depth == XBC_DEPTH_MAX)
+ 			return -ERANGE;
 
 
