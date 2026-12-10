@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917128;
-	b=l1tmSh7gWprHYZNkwvdH60ONydNf96lsWtAqOAsfsGv7FrTHLpUxxFAWCSSxTE11iwtl
-	 aH+wV+wV9LYVtTQqgW74MURjoqh8HQyl7xjgTHqLpkl8TY3Qhg/ps5TSWGYAGEQ9SJI/e
-	 PsbPobZSP6X1s6v0yVgs2vqvRIhC/Pod1JjymtiNCmWnSIPaVachlT1OA37RcYBtQKctj
-	 pbyGl3GSNLEGgv0wOFI47e2y+s7E4VvLZ57NBQQn3yNYriah7L9H6pkTHgZGbhwFIyv/e
-	 8o25R/uX66xuNrrY2V+qoqTAjQD5VHPylBdX7PI9xTH0ltJFNr1ldVP5EZq8QxQLbvg==
+	t=1796917130;
+	b=FtyJKJUUNs06ctQbR+liuo5LPWejlRRBBBL3zX0yBnE0G1P4Mb1MbLuCetvijB3d3eL2
+	 fA8j5MJ9jnxtAvVFbWxQBW5b0UsUMVpJNMuaceey4tRxTZZ4NC2sxHzJSspoq08aJFMoE
+	 AIow9qPNPNUXtlF90+ogosnFVS3uFb4vAKydl2CdS0IuuXpujXxOPk754qmnD1xuqnCXC
+	 P93a8Omsu9TOKHEBgaMxlRxMuSzGi2C70fuX3CA2AtJgeNe33SQKqS+5XmRz2KsaZ7G2l
+	 pRbUD1y0muZosuln1kcMcmBpL+VV3QweTDsepA6mAfza0LEN3BIV0WOo/jqDtz7vmmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917130;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3nRvXlbFIzvlSiTPL1USv+Kx6Pefw6ig+L4Is3buc6I=;
-	b=d7iHyQrpKZtcEYGzlKufnnauNwOqjeG4eKH+/bMtplbh7X5/2+O6iBqjBEAIrG9jZxCm
-	 ntPsQ1WT/GlJS25fRdXARnHh+uB+fh1ym73OhHEYdo+PBFXWqGlL2sZFHkVhGvkAXoZHe
-	 h356RDrnw9gyeoglI8nwqDwWiLpiZHxFxSHMnuxIpe9lDq8ATk0Wk9Sh452g3hDLchmxY
-	 ZSALYoNWfBXOkeXngZikFmUVxFv4XldAFVUu0hBCJDDxqlk4YmbRhetlVsf/T/q5GuJ1P
-	 Z5uXaR68WoRQgHmnnXM2Pnx3jfWU+9LhkaNfRzkasIRbX5lDeSVzqzlCi5zRKje2RjA==
+	bh=xgjYQVK5xYmyarIM59tHjK5Giak6VzlleVPw2Ed83n4=;
+	b=lFZQEwFYHUFvh8rSMMxzmuAnhKTTPnn2t8+ICi2FzMAdsCULo9ZCtY3xuVZI5re3X3cb
+	 6NPGkeofPdYE3jPr/9zbyuxW3vVthRiMqzRyo0ccrighWxa2POQ8L/+R47uy0X3ZfgTRZ
+	 sBnsyq0PujeXaUok1WOzSK+6cdstObcKsDVpqOu3zP1G6tY/tMyHrednOheryKVqloN/A
+	 g5Aw9z1/VXk59R48naVCx75rN11o2A0nBMJubw0uUNKAiJWIZA9dv8twLepyT8xOApYB3
+	 Z10crtIiavEdp/XfncQxZaZi7obllzlvYg4KKTv9GynYwrB8IJCCEy5DWE4H/LBxUrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GlYSD21b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iDO9lDE6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18601606A33C;
-	Thu, 10 Dec 2026 15:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBDE606A692;
+	Thu, 10 Dec 2026 15:38:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GlYSD21b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E3311F00936;
-	Thu, 10 Dec 2026 15:38:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iDO9lDE6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD761F00A17;
+	Thu, 10 Dec 2026 15:38:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917127;
-	bh=3nRvXlbFIzvlSiTPL1USv+Kx6Pefw6ig+L4Is3buc6I=;
+	s=korg; t=1796917130;
+	bh=xgjYQVK5xYmyarIM59tHjK5Giak6VzlleVPw2Ed83n4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GlYSD21bgDgq+lFvBrgcT+wvTt3HwV4PhKqCQHEFN+kV3sR3/UfSUhWKXGsLeEOyg
-	 uk2V4PG5dJIuNvLG/OQHAY30Y78Hvhii+Plx6R4gESI5Q2v4X5i/Dz9Ujx4DcYjirx
-	 9NFG/AH+cu+UPLuqrDDRXez3fQ+116EG5rHW6Mlc=
+	b=iDO9lDE6YOOLfi3jseBtfwExO7aSrDkGBRvrcgGRWE92WCY6ZS4L1UmOTAXN6wrJz
+	 Y5DAAZXPsmscE4JuaKhgRgKFaKs+hJsMh7PRSUFzBZY3rSM1AbUbwni+CmH+sMnWrz
+	 YIk8kEVArHQp4HSr9nYr0MHZkkw/rSBxpZlPpAdA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
+	Yasuaki Torimaru <yasuakitorimaru@gmail.com>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 120/443] xfrm: keep old state references until migration deletion completes
-Date: Thu, 10 Dec 2026 14:35:23 +0100
-Message-ID: <20261210134023.216944456@linuxfoundation.org>
+Subject: [PATCH 6.1 121/443] xfrm: account XFRMA_MARK in xfrm_sa_len()
+Date: Thu, 10 Dec 2026 14:35:24 +0100
+Message-ID: <20261210134023.244950066@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,135 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
 
-[ Upstream commit 8c031a30a93c09e5f7db9499de7622d3b8b34d57 ]
+[ Upstream commit c5236b0f752149e2a537f4a1ca81e8f2043399f9 ]
 
-xfrm_migrate() must retain the references returned by
-xfrm_migrate_state_find() until it finishes using the old states. The
-successful migration path instead calls xfrm_states_put() before
-xfrm_states_delete(), leaving the latter to use unreferenced pointers
-from x_cur[].
+xfrm_notify_sa() sizes its netlink message with xfrm_sa_len(), while
+copy_to_user_state_extra() appends XFRMA_MARK whenever the state carries
+a mark.  xfrm_sa_len() does not count that attribute.  Only the
+XFRM_MSG_DELSA path adds it to the length separately, so for a marked
+state the XFRM_MSG_NEWSA and XFRM_MSG_UPDSA messages are sized short by
+nla_total_size(sizeof(struct xfrm_mark)), 12 bytes.  The other length
+calculations in this file already account for the mark; xfrm_sa_len() is
+the only one that does not.
 
-With CONFIG_XFRM_MIGRATE enabled, a privileged XFRM_MSG_MIGRATE or
-SADB_X_MIGRATE request can reach this path for an SA with a finite hard
-lifetime and no other users. If migration is preempted after the put,
-the old SA can expire and be reclaimed before deletion resumes:
+Instrumenting xfrm_notify_sa() on an x86-64 KASAN build under qemu to
+print the accounted length while adding a marked state confirms the gap:
+accounting the mark raises the computed length by exactly 12 bytes
+(348 -> 360), matching nla_total_size(sizeof(struct xfrm_mark)).
 
-  Migration task                 Hard-expiry timer / GC worker
-  --------------                 -----------------------------
-  xfrm_migrate_state_find()
-    hold old SA in x_cur[]
-  migrate state and policy
-  xfrm_states_put(x_cur, ...)
-    drop lookup reference
-                                 xfrm_timer_handler()
-                                   __xfrm_state_delete(old SA)
-                                     drop SAD reference
-                                 xfrm_state_gc_task()
-                                   synchronize_rcu()
-                                   free old SA
-  xfrm_states_delete(x_cur, ...)
-    xfrm_state_delete(old SA)
-      spin_lock_bh(&x->lock) /* use after free */
+Whether the shortfall is reached depends on the skb allocation, which is
+rounded up: xfrm_notify_sa() fails with -EMSGSIZE only when that slack is
+exhausted.  km_state_notify() discards the return value, so such a
+failure would be silent.  This was not reproduced.
 
-The configuration mutex does not serialize migration with the timer or
-GC worker, and migration holds no RCU read lock across this interval.
-xfrm_state_delete() accesses the freed lock before it can check whether
-the state is already dead. Expiry before the migration put can open the
-same window, with that put dropping the last reference.
+Count the mark in xfrm_sa_len() for every event and drop the now
+redundant addition in the DELSA path.  The message content is unchanged;
+only the computed length changes.
 
-Delete the old states before putting their lookup references. Each state
-then remains allocated through the lock access and the dead-state check,
-including when expiry has already removed it from the SAD.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
-    Read of size 1 at addr ffff88810967af48 by task python3/443
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     kasan_report+0xe0/0x110
-     __kasan_check_byte+0x36/0x50
-     lock_acquire+0x113/0x2f0
-     _raw_spin_lock_bh+0x38/0x50
-     xfrm_state_delete+0x26/0x60
-     xfrm_migrate+0xd26/0x1950
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-
-    Allocated by task 424:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_slab_alloc+0x89/0x90
-     kmem_cache_alloc_noprof+0x20b/0x5f0
-     xfrm_state_alloc+0x28/0x5d0
-     xfrm_add_sa+0xb81/0x5660
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     ____sys_sendmsg+0x88b/0x9d0
-     ___sys_sendmsg+0x125/0x1d0
-     __sys_sendmsg+0x13e/0x1e0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 66:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kmem_cache_free+0x242/0x580
-     xfrm_state_gc_task+0x534/0x780
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff88810967aec0
-     which belongs to the cache xfrm_state of size 936
-    The buggy address is located 136 bytes inside of
-     freed 936-byte region [ffff88810967aec0, ffff88810967b268)
-    ==================================================================
-
-Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Fixes: 6f26b61e177e ("xfrm: Allow user space config of SAD mark")
+Signed-off-by: Yasuaki Torimaru <yasuakitorimaru@gmail.com>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_policy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/xfrm/xfrm_user.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index 4a1242716724d..fbb1a9d67f459 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -4509,8 +4509,8 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
- 
- 	/* Stage 4 - delete old state(s) */
- 	if (nx_cur) {
--		xfrm_states_put(x_cur, nx_cur);
- 		xfrm_states_delete(x_cur, nx_cur);
-+		xfrm_states_put(x_cur, nx_cur);
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index a5623ec400a43..024ec9e6c94c1 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -3255,6 +3255,8 @@ static inline unsigned int xfrm_sa_len(struct xfrm_state *x)
+ 		l += nla_total_size(sizeof(*x->encap));
+ 	if (x->tfcpad)
+ 		l += nla_total_size(sizeof(x->tfcpad));
++	if (x->mark.v | x->mark.m)
++		l += nla_total_size(sizeof(struct xfrm_mark));
+ 	if (x->replay_esn)
+ 		l += nla_total_size(xfrm_replay_state_esn_len(x->replay_esn));
+ 	else
+@@ -3299,7 +3301,6 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
+ 	if (c->event == XFRM_MSG_DELSA) {
+ 		len += nla_total_size(headlen);
+ 		headlen = sizeof(*id);
+-		len += nla_total_size(sizeof(struct xfrm_mark));
  	}
+ 	len += NLMSG_ALIGN(headlen);
  
- 	/* Stage 5 - announce */
 -- 
 2.53.0
 
