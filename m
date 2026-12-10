@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917825;
-	b=HvtWV91W9jQHwZem5Ah6UhhMdy3w1+PXVBSWFAPFgP/gRkoRt/tYLAQwJVPZ1Oa6dH90
-	 q7ZZhlv7CqQoNSEVt/w2YAwOqf8chtHoXvnXaAVPYhavvLUtDj4qo46LMQ1oCvBK8K/Wa
-	 d6FKLutfhN4wX+VY2PUM5TC3IvOpG4fMtOrkVmmpjJbI0AIxxuKXyy5clGTvdN4uNH8w1
-	 LoTctBa940+WLmovAiFA2SzkaHy7T75H+erEFjr3U8S1OuY/sTv+mcqSeRbJDNf4uLHei
-	 tSo6IA4dIuabEE7hP8houS6uSe5L+DNeDXb3oIdBD7dbMBmxxwIVs8se/jMGgrplhmw==
+	t=1796917828;
+	b=42SVgwVHjD0IQmoPtyDJhm6JSCT8dzRb+Nakglm/iTTig1rjWaE6qVuR6bOI5Z3dBb9F
+	 JlFOMEZyJLgkrMBRBbPYm1ApIet1G1CbspsGLVY3ZPAWn18BCl8x2AC2ro9JYZf3ckDfk
+	 bhUtOAH8/b9mltH0ScLfraCH+8V0vS3cejLqdeFboaodFH0Y2oL02HZLH0ul0cXMbaSTp
+	 kayOG2sJA06U1+qKeHtcB97GRLgWc1D1knRk+s+AQ6QfseL0c+be+C8nor6EkXQ/FPlCb
+	 w01vabFybr170eDbpCaBajbxcb8TgCnFcqe6MzSns3gtP0s6UxthkgTfyXSLAxDhJxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917828;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D9QDzMkIkhMicbnTebhQHQUofFBBGr/ORY9e/peVryg=;
-	b=jDxAXhed0aun5hj6dibJM0imPwaIvfP8VNqAVQbv0WBFDtOaGeHgg4pwC2q4yqyQiq7S
-	 jxFIRZdakMtRkTjU159jZJ0rn+y6oIDBRceNnqouDEfoXDEukSey2yyJQgss9/4EjRmKx
-	 mthUzw12x2++w0IP9NtamjdBqrYJRCwmJfYgr4ooENxWB//BaIqr/lEb1K8xgT3l8dtrw
-	 uQf9gzWcXrPsaMCBUgOeHnCcpAaM6GlUsXEeTunkITOSvRfKt2x/D9uHaae+xEI0ulJqk
-	 odnyEOl1554WnbvtmtUu45EfnEd5kZbRNtW6TrGLWnvnBNS63SCoBAKNV4X+iD9fTeg==
+	bh=EVtnSJw6Va4c1NrrsCAwOv+4j5Z1O9pqVJv/Cr4fx/o=;
+	b=mKBE82r1WZq0G7n0WADH1TpFdwI1fQI7gjS0DsdwKmDXRHupFO1++VAWpHfCqojajkta
+	 +CaQ8b4HRX+hQZ3GW/XtIlGbYDz25Kkn+6KrunaDFDE1bQBOuz6azL9C7tgjdLBcBRqmy
+	 KMpM9F8gwCQn08ujhqWm4mJJEyoiQNw6Z9NALEvpwwVcOW9Usfxe6xNE62Z6SugXaUmd3
+	 GQYMy+pj6eDiRLq9TFoT6TjBT01KpZIZk8MpjTYiPM+LSA9QUoBFzpylNtSwURb7pTk5q
+	 BqYW8LLHstAMg94VDfYuxG4u5ty/nVTfaL/mdg3gfGucecnvMtwYPlUEWn3kGsrPxmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p1GqgbiE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KDXOVUCe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D692606A31A;
-	Thu, 10 Dec 2026 15:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9699606A31A;
+	Thu, 10 Dec 2026 15:50:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p1GqgbiE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82A8A1F00936;
-	Thu, 10 Dec 2026 15:50:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KDXOVUCe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48B911F0092B;
+	Thu, 10 Dec 2026 15:50:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917825;
-	bh=D9QDzMkIkhMicbnTebhQHQUofFBBGr/ORY9e/peVryg=;
+	s=korg; t=1796917827;
+	bh=EVtnSJw6Va4c1NrrsCAwOv+4j5Z1O9pqVJv/Cr4fx/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p1GqgbiEV6p2EY7nixmX0SK4ktZq7sPJ49MM2xkRGw+sHp/S7KijejSBkH2K7ec9b
-	 68HDQTRALHLrgrVqg+ltc/tuToHOxwG8YVvqSrMFrvuj1iZbAr2gJ/z2HMUvj6uDoM
-	 QLIF7d6WSCDmarXvvrmIXhcwo/3nGU4h1SdiWKZ0=
+	b=KDXOVUCe2HKwHhA+LQOnfdc8dpz0wfD34eZR5giFbqklVrGzIK539yYLwLOviF3jl
+	 +SgjPBDZOtK1NrQ/KElqUXQvZHB/hbwlu1XHUHy9f7Cv8ACCzdkueaD41kHcs9gMVM
+	 1NCms4qwOs7a8+4DY9oMpKwDyDmh4RSLsEyteIM4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Keith Busch <kbusch@kernel.org>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Peter Wang <peter.wang@mediatek.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 368/443] nvmet: zero the entire Get Log Page transfer buffer
-Date: Thu, 10 Dec 2026 14:39:31 +0100
-Message-ID: <20261210134029.876137535@linuxfoundation.org>
+Subject: [PATCH 6.1 369/443] scsi: ufs: bsg: Abort ufs_bsg_request() when runtime resume fails
+Date: Thu, 10 Dec 2026 14:39:32 +0100
+Message-ID: <20261210134029.902369532@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,104 +70,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-[ Upstream commit ad606ae5635b68e324005aaa06421be752619dab ]
+[ Upstream commit 2b8541edf7c43f0294c45d2e687bbc1288292f4e ]
 
-Several fixed-size Get Log Page handlers copy only the log structure
-and leave the rest of the host buffer untouched.  The transport buffers
-are not zeroed, so a host requesting more bytes than the structure
-receives stale kernel memory.
+ufs_bsg_request() resumes the UFS device W-LUN with ufshcd_rpm_get_sync()
+and ignores its return value:
 
-Zero the entire transfer length before filling the buffer in the
-Supported Log Pages, Commands Supported and Effects, Supported
-Features, Endurance Group, Rotational Media Information and Reservation
-handlers.  For the Error log, also clamp the ring walk to the requested
-length and propagate copy failures instead of completing with success.
+ 1. The W-LUN is runtime suspended.
+ 2. User space submits a BSG request.
+ 3. ufs_bsg_request() calls ufshcd_rpm_get_sync().
+ 4. The W-LUN runtime resume fails and the W-LUN stays suspended.
+ 5. ufshcd_rpm_get_sync() returns a negative errno, which is ignored.
+ 6. ufs_bsg_request() dispatches the BSG command while the W-LUN is
+    still suspended.
 
-The Rotational Media Information handler now accepts a buffer larger
-than its fixed structure.
+Use ufshcd_rpm_resume_and_get() and jump to out_complete on error so the
+BSG job is completed via bsg_job_done() with the failure code without
+dropping an unacquired runtime PM reference.
 
-Fixes: 11ad507784ed ("nvmet: add error log page cmd handler")
-Fixes: 83acb24e6de7 ("nvmet: implement supported log pages")
-Fixes: 0866bf0c3778 ("nvmet: add commands supported and effects log page")
-Fixes: e973c91727d4 ("nvmet: implement supported features log")
-Fixes: 266b652c65b4 ("nvmet: implement endurance groups")
-Fixes: 5fd075cdaf36 ("nvmet: implement rotational media information log")
-Fixes: 5a47c2080a73 ("nvmet: support reservation feature")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Omitted changes to five log handlers that are absent from the backport target. ]
+Fixes: b294ff3e3449 ("scsi: ufs: core: Enable power management for wlun")
+Cc: stable@vger.kernel.org # needs "scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper"
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Link: https://patch.msgid.link/20261029040003.2100003-5-stanleyjhu@google.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Changed the error jump target from out_complete to out. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/admin-cmd.c | 33 +++++++++++++++++++++++++++------
- 1 file changed, 27 insertions(+), 6 deletions(-)
+ drivers/ufs/core/ufs_bsg.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
-index 6d028b497c5f9..426e4321d0287 100644
---- a/drivers/nvme/target/admin-cmd.c
-+++ b/drivers/nvme/target/admin-cmd.c
-@@ -49,16 +49,35 @@ static void nvmet_execute_get_log_page_error(struct nvmet_req *req)
- {
- 	struct nvmet_ctrl *ctrl = req->sq->ctrl;
- 	unsigned long flags;
--	off_t offset = 0;
-+	u32 offset = 0;
-+	u32 len;
- 	u64 slot;
- 	u64 i;
-+	u16 status = 0;
-+
-+	status = nvmet_zero_sgl(req, 0, req->transfer_len);
-+	if (status) {
-+		nvmet_req_complete(req, status);
-+		return;
-+	}
-+
-+	len = min_t(u32, req->transfer_len,
-+		    NVMET_ERROR_LOG_SLOTS * sizeof(struct nvme_error_slot));
+diff --git a/drivers/ufs/core/ufs_bsg.c b/drivers/ufs/core/ufs_bsg.c
+index f09ebdfe711e7..b76eb949b2771 100644
+--- a/drivers/ufs/core/ufs_bsg.c
++++ b/drivers/ufs/core/ufs_bsg.c
+@@ -103,7 +103,9 @@ static int ufs_bsg_request(struct bsg_job *job)
  
- 	spin_lock_irqsave(&ctrl->error_lock, flags);
-+
-+	/*
-+	 * The NVMe base specification requires the most recent error to be
-+	 * the first log entry, so walk the ring backwards from the slot of
-+	 * the last error and stop at the end of the requested buffer.
-+	 */
- 	slot = ctrl->err_counter % NVMET_ERROR_LOG_SLOTS;
+ 	memset(job->reply, 0, job->reply_len);
  
--	for (i = 0; i < NVMET_ERROR_LOG_SLOTS; i++) {
--		if (nvmet_copy_to_sgl(req, offset, &ctrl->slots[slot],
--				sizeof(struct nvme_error_slot)))
-+	for (i = 0; i < NVMET_ERROR_LOG_SLOTS &&
-+	     offset + sizeof(struct nvme_error_slot) <= len; i++) {
-+		status = nvmet_copy_to_sgl(req, offset, &ctrl->slots[slot],
-+					   sizeof(struct nvme_error_slot));
-+		if (status)
- 			break;
+-	ufshcd_rpm_get_sync(hba);
++	ret = ufshcd_rpm_resume_and_get(hba);
++	if (ret)
++		goto out;
  
- 		if (slot == 0)
-@@ -68,7 +87,7 @@ static void nvmet_execute_get_log_page_error(struct nvmet_req *req)
- 		offset += sizeof(struct nvme_error_slot);
- 	}
- 	spin_unlock_irqrestore(&ctrl->error_lock, flags);
--	nvmet_req_complete(req, 0);
-+	nvmet_req_complete(req, status);
- }
- 
- static u16 nvmet_get_smart_log_nsid(struct nvmet_req *req,
-@@ -217,7 +236,9 @@ static void nvmet_execute_get_log_cmd_effects_ns(struct nvmet_req *req)
- 		goto free;
- 	}
- 
--	status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
-+	status = nvmet_zero_sgl(req, 0, req->transfer_len);
-+	if (!status)
-+		status = nvmet_copy_to_sgl(req, 0, log, sizeof(*log));
- free:
- 	kfree(log);
- out:
+ 	msgcode = bsg_request->msgcode;
+ 	switch (msgcode) {
 -- 
 2.53.0
 
