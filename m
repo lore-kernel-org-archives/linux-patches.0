@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911342;
-	b=qZS2C1pjiYGT1qp52nmburUpLRihu0Ua3Rg1xH16mPc0GDAYnWxnX9OyZRqbGvM/8aA1
-	 pdV8ld8BHokcNiIM0QXZ5XWt185N0R/WMmbJ9iCbjBM5GAP8EHaeuAD2En7h/PKmjQfv5
-	 gNKPVxYpSln1buvNOWIt6FXum9caGkho8psOQgj33q7cguBw5kb+MC12EPluQMU6UVyqZ
-	 erKGsm07N1MDYYk0/LAKeVBD4IjaBfbQUckx1rNvSFR0nvkIZ0cBcVLptpU50XaTOmdsb
-	 DADjXw0W3dF9RweMmHHebwBZA06YDIzJclwLgDl2V0PLMmoDwqlTjW08yTEE3/DC3pA==
+	t=1796911345;
+	b=DkCL6eDnea+vFbRN+0XNYOJDnZe1Urohunbp+7EyLdI909zNIE+OsD+PVSNZiJNOjFXK
+	 iiUUxDdpIB30q+0Wkc25CY8u8+kB3Hjs7fYXE8TTIQZi5cspIYAJC42+xu9ukE3HHRreT
+	 ReT4+pGDlz957FzCs1hVeL7EHxgjOQe+0CMua+Y/NUQ5py76A7aIqLzRZhKDuTK+blPbr
+	 IvCgd5Nz+Yp2B2v2mROjjwl5ifNOmPfFvqGCyyQvxVY9ox/vW+lUKsoCITqvA9aHook94
+	 zfczidXtbzYQpDFPRB8cbWjYAW5V/YebOPAUcRc5Lz2S5aPuXavzzfCpwpunaP53FFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R5w5dl5FZ64N8qJ7qXUNUFr79pIz6qTwZGzoTfORovM=;
-	b=KEEzgolPlLhfIJAQWAQK8n+xxZx21cyuTCdt4KcjXJANrOeQtIpI0k1kdNVuN21C0rX2
-	 wDaVk9OOPgslE4k4mEnAkzlcAFDiUL2pab51REOFb/fOJGR/IqfFq9Sl3z7VjduAQzgmM
-	 xomi/iWGqBoGL43/BmvlcQaJuIZTXTUoUuht0RgVJstfSp6croLJrPeNXnq1qS8idusmy
-	 ivKRf5yXNAB020fnTGVNCBA1VyyQUaXbJBLMcXNQiY48/rPi17i8UUOYFeJ8YRVuFpTmU
-	 DIO7bi/H0VSGX+dBMMUpdhlX6h8bqVVVluOI99OkvMmtorno16H8r3Ik++poQl6soTA==
+	bh=x+DZd1soTZmDAaspqDCS74KK9PT92eIYVBrGoe28Uz4=;
+	b=tfk4QOT7shHboXuBFN1s7re9gACmSvcb0pB3m4K0S6x/1S0h3ap5hGB5AgHSnO5F8nOz
+	 iSLMnF6bA8aYMMIhWfDzYYAYFl1vAaXz/h2FAMekSNPdCoPj2oVS/wQhYZZ2onwUm+tUJ
+	 bPC6n7oPsPAG4GtqmV+LAPuQP4KKPTauCS/5DDqHsJy3aGuE2bjOwxvLc2HIA9ayE9/II
+	 HIR9dx1GbpmhYSeOJjjHzSIm6KxITuMeDaGLDIi+KXpinzVrzuA8kopeevyquY6LizOsL
+	 KZ792aNjZmWIkc9fPXhZfnnhkSrv3DHWt6Jj7n3kxelnAUMnnJkkCqL+/pUdTnnrBqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUzappET;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ze9GPVV+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84F3606A31A;
-	Thu, 10 Dec 2026 14:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81127606A31A;
+	Thu, 10 Dec 2026 14:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUzappET
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCAA61F00936;
-	Thu, 10 Dec 2026 14:02:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ze9GPVV+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDC151F00936;
+	Thu, 10 Dec 2026 14:02:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911342;
-	bh=R5w5dl5FZ64N8qJ7qXUNUFr79pIz6qTwZGzoTfORovM=;
+	s=korg; t=1796911345;
+	bh=x+DZd1soTZmDAaspqDCS74KK9PT92eIYVBrGoe28Uz4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KUzappETwJFU6M8MncRXZNRF1t75euJUnspM41qWJtuRCRRRIP8alZsl1QRGOxmiy
-	 xhxCgZGhWGkjl9P9W5wHBjbmU2RxRRKpIXUvWpfA3ZiRqFEPlTRrmFjFa+gI0xD9Bz
-	 kY63wKI80uZUrO2PJ6mV8pe8nCZmEqseSLf+bPAI=
+	b=ze9GPVV+J+68M1qvsJTKcrOpQ6h792PmpHQexXsWrReyj4Yhq93qgSMP1ho5z43d0
+	 sM5TFl7h0zDZlbI/3abKa/Bu1c8PpiemkyNdrzUbARQAkoxQewIDCRYVmoZ74wqH4O
+	 cALml2RhyV/DgmYWDXonFZlRrx8P8m9ukcJh2vXI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaeyeong Lee <iostreampy@proton.me>,
+	VEGA <vega@nebusec.ai>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Luxiao Xu <rakukuip@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
+	Florian Westphal <fw@strlen.de>,
 	Pablo Neira Ayuso <pablo@netfilter.org>
-Subject: [PATCH 7.3 432/509] netfilter: conntrack: prevent helper extension relocation
-Date: Thu, 10 Dec 2026 14:39:39 +0100
-Message-ID: <20261210134034.816585300@linuxfoundation.org>
+Subject: [PATCH 7.3 433/509] netfilter: bridge: detach conntrack template on invalid IP frames
+Date: Thu, 10 Dec 2026 14:39:40 +0100
+Message-ID: <20261210134034.840982698@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,104 +71,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaeyeong Lee <iostreampy@proton.me>
+From: Luxiao Xu <rakukuip@gmail.com>
 
-commit 9efdefb098e568d077a0a6223b1de27aab44dcd1 upstream.
+commit 75dc1bad7897766e722e1552e5408e2497d6be36 upstream.
 
-nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
-when the current allocation is too small. struct nf_conn_help embeds the
-hlist head for the master's expectations. The first expectation's
-lnode.pprev therefore points into that extension blob.
+A bridge rule such as nftables `ct zone set` can attach a conntrack
+template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
+a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
+performs header pull, length trimming, and nf_ct_br_ip_check() /
+nf_ct_br_ipv6_check() validation before invoking defragmentation and
+nf_conntrack_in().
 
-An nftables CT expectation object can link an expectation before a later
-NAT expression adds extensions to the same unconfirmed conntrack. If an
-addition relocates the blob, the copied hlist head still points to the
-expectation, but the expectation's pprev continues to point into the
-freed old blob. Removing the expectation later executes hlist_del_rcu()
-and writes through this stale pointer.
+If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
+immediately without passing the skb to nf_conntrack_in(), which would
+normally clear skb->_nfct and drop the template reference on parse
+failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
+ctinfo before rejecting template objects, the retained template causes
+malformed, truncated, or wrong-version IP frames to match `ct state new`
+instead of `ct state invalid`.
 
-Reserve enough storage for every extension whenever the helper extension
-is added. Account for the alignment padding that may be required between
-extensions so the reservation is independent of their addition order.
-No expectation can be linked before its master has a helper extension,
-so subsequent additions fit in the existing allocation and cannot
-invalidate expectation list pointers. Conntracks without helpers are
-unaffected.
+Jump to a shared error path that calls nf_reset_ct(skb) before returning
+NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
+template reference is released and the frame is treated as invalid,
+even on kernels without downstream template filtering in ct readers.
 
-Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
+  exhausted. --pablo ]
+
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
+Reported-by: VEGA <vega@nebusec.ai>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
+Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/nf_conntrack_extend.c |   31 +++++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ net/bridge/netfilter/nf_conntrack_bridge.c |   16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
---- a/net/netfilter/nf_conntrack_extend.c
-+++ b/net/netfilter/nf_conntrack_extend.c
-@@ -54,35 +54,38 @@ static const u8 nf_ct_ext_type_len[NF_CT
- #endif
- };
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -257,28 +257,28 @@ static unsigned int nf_ct_bridge_pre(voi
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
+-			return NF_ACCEPT;
++			goto invalid;
  
-+#define NF_CT_EXT_TYPE_SIZE(type) \
-+	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
+ 		len = skb_ip_totlen(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
+ 
+ 		if (nf_ct_br_ip_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV4;
+ 		ret = nf_ct_br_defrag4(skb, &bridge_state);
+ 		break;
+ 	case htons(ETH_P_IPV6):
+ 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			return NF_DROP;
+ 
+ 		if (nf_ct_br_ipv6_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV6;
+ 		ret = nf_ct_br_defrag6(skb, &bridge_state);
+@@ -293,6 +293,10 @@ static unsigned int nf_ct_bridge_pre(voi
+ 		return ret;
+ 
+ 	return nf_conntrack_in(skb, &bridge_state);
 +
- static __always_inline unsigned int total_extension_size(void)
- {
- 	/* remember to add new extensions below */
- 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
- 
- 	return sizeof(struct nf_ct_ext) +
--	       sizeof(struct nf_conn_help)
-+	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
- #if IS_ENABLED(CONFIG_NF_NAT)
--		+ sizeof(struct nf_conn_nat)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
- #endif
--		+ sizeof(struct nf_conn_seqadj)
--		+ sizeof(struct nf_conn_acct)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
- #ifdef CONFIG_NF_CONNTRACK_EVENTS
--		+ sizeof(struct nf_conntrack_ecache)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
--		+ sizeof(struct nf_conn_tstamp)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
--		+ sizeof(struct nf_conn_timeout)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_LABELS
--		+ sizeof(struct nf_conn_labels)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
- #endif
- #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
--		+ sizeof(struct nf_conn_synproxy)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
- #endif
- #if IS_ENABLED(CONFIG_NET_ACT_CT)
--		+ sizeof(struct nf_conn_act_ct_ext)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
- #endif
- 	;
++invalid:
++	nf_reset_ct(skb);
++	return NF_ACCEPT;
  }
-@@ -112,6 +115,14 @@ void *nf_ct_ext_add(struct nf_conn *ct,
- 	newlen = newoff + nf_ct_ext_type_len[id];
  
- 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
-+	/*
-+	 * nf_conn_help contains the expectation list head.  Once an
-+	 * expectation is linked, its lnode.pprev points into this allocation,
-+	 * so later extension additions must not be allowed to relocate it.
-+	 */
-+	if (id == NF_CT_EXT_HELPER)
-+		alloc = max(alloc, total_extension_size());
-+
- 	new = krealloc(ct->ext, alloc, gfp);
- 	if (!new)
- 		return NULL;
+ static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
 
 
