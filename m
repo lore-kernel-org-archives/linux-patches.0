@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912231;
-	b=z7iG+Pqh36315YwTnJ9IvBRYnN2VOzEFXwxNTmngYRtTwYz5XANlzLBpNAE78pXOZ0Gk
-	 z6PBY1uO3f3pxApO3KwHsUx8qfY+4q1ADZQCy8qCcNn6Rkcdu4X4FZCdYSRQbrUFXgHmf
-	 qHKYByRDnqIMW/FKeUK1RPyi3M/lP3oJPMCjOEQnRoGTF8Cm2Ygh7PfGM2HgMidCjUuoy
-	 nLyhnVEUEt/1KHkuLga7FBkUzMR6xKP1QmCfPqJarB86lANhtKCj37VULeJlWyc4m/QpK
-	 NisHCSuk1A/6jzxyEhApcEMFWTdJUmXKQJugo+azodD7qDTCZ7IJT1MOJLdMyzCgaCg==
+	t=1796912234;
+	b=5X7jnWaUxizwwMqlKDLOFRcYZkR2mxGTPmQkz6HdW+reXyd7D8h5g6+bYQlbqbydbnXt
+	 IzXBLLVBDjAMpJYJmRCITrlxiZS0vr6uDXuLMhljaWybnbqlFFauA9/EWoe7Np9qCwfDu
+	 cNZMXA1cnrb+GffjXNZhrIJ14BDUTtbPomLS+COrNpKaBs654qvSOPsg2KmvV19iPzPzq
+	 3AM9krIMSoW6656qWS/zmfKoip6+hRCbqHEba7H9dZSE3yDQDnTllnAmqYfTfUeT6tgOv
+	 uBX2j4SNtFQgr15m7sRoRkVrGUQvYS8i9eofFWHMsNricZTrD4QbMHFlyTtsu5ULcHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UJJx1LxCcdYm6KMcn8cGxecpV8cFGDhf4wk34EA6Mhk=;
-	b=WeHtOBTzZopG/pM/zAFwj/NxtULtXilxXjXjoiNPxbfaEUH+1WGmh1jsWRr+nPz7JRkp
-	 OJUIVtRB7K2xKAo6qamTE/rC08+63JH2jFyFd2Oz5ArzCRgirO+VS2X3COspihO+VMP61
-	 bvCGJQgUCdvgJmc6Hmguy3yCXHsbyYnOZq4wiFauOfSoW8byewcqD4RIgjo9iRKn9LzP4
-	 pzvons0W9zgMN+AMnyRGolRxub3QEf3F7OEgqBOaDLzKb9/Hql2zi/UyQQvNYy7FTaKUX
-	 zvoD3WEIQf3OZy+KidSmL5Rdhwal3VFDfashKMXIiHDP80ABB92YIE0b/jT/8USPRzQ==
+	bh=j+wQwJ+Xv+kqDXpc0B1eR3IyRKIEi5DBKKWgikky0XM=;
+	b=hb6PlTNTIMt2S5xk3cUAaMU8gvZ3fVuFPiRHSVQ52eCwI/XvvdBpqkx3qiV3Ao4uxd5Z
+	 Dcn+fKANFo/Ozy1N33lVzYpT4waEvkVydDuAyRuUIJcs53nLpR581rllFMUpy45f96y3G
+	 j+1VcHKtgWUxHNv2+qrhGORBjmGn1IHVZGetCdLdKyLCgOMzU1No+urc/h/n9PgdzMqGj
+	 mLsH3lsSz/ViwP9rRaeVafB5EIozyaSsU8yexzRRrQlbHjcFe4bNi/bom+T72GrZuwOnd
+	 bOo77gOCjTQlRwvgZnD445AdSC9I1aEf42tAh3BO9z92HDTC28T6jg5w0K1bXNGmxlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UvAdWtnm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KCu32pnN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55301606A325;
-	Thu, 10 Dec 2026 14:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309FD606A31A;
+	Thu, 10 Dec 2026 14:17:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UvAdWtnm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA6931F0092B;
-	Thu, 10 Dec 2026 14:17:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KCu32pnN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71A1E1F0092B;
+	Thu, 10 Dec 2026 14:17:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912231;
-	bh=UJJx1LxCcdYm6KMcn8cGxecpV8cFGDhf4wk34EA6Mhk=;
+	s=korg; t=1796912234;
+	bh=j+wQwJ+Xv+kqDXpc0B1eR3IyRKIEi5DBKKWgikky0XM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UvAdWtnmvtO2sSpoIqWCxsRBVphvYYqTbduDbKIqy2U58YJf3olUYuOWzx8xRr2Wc
-	 Oks9YT4GbcHFPemi5+MZAvOO47zY8X9bn6mwH365RXWFz3uixnReg7WfURZ4TZF7j3
-	 Ku/2L0SFVnsI3a4fFEAARJulCLh8gWrWWT0MKu8k=
+	b=KCu32pnNpWs8F8hfgFOObGS6WnceLX/JyivE/67l8ZlchkZcd4lgtT8VGh44nT5vy
+	 1VuW4FDmMA5fqxgVAWhH+UmcL07+yO0UWyhVCABCzRZI5mvDYQsVprGCrN/ddF10qg
+	 Dy0iUcc9J4IwDEZmP6Bvj4MCpE5+sEMESi+DrrqE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Seiji Nishikawa <snishika@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
+	Hannes Reinecke <hare@kernel.org>,
+	Andrew Stellman <astellman@stellman-greene.com>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 242/588] nvme-tcp: fix use of a released socket in nvme_tcp_poll()
-Date: Thu, 10 Dec 2026 14:35:14 +0100
-Message-ID: <20261210134038.305504501@linuxfoundation.org>
+Subject: [PATCH 6.18 243/588] nvme-auth: validate DH value length when reusing a group
+Date: Thu, 10 Dec 2026 14:35:15 +0100
+Message-ID: <20261210134038.332086605@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,107 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Seiji Nishikawa <snishika@redhat.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-[ Upstream commit dec3191a73935e2ed7eadffaa0bd3b723a7122a8 ]
+[ Upstream commit 5cce12122887aec39b5b9d289cd058c8c5ca2d16 ]
 
-A controller reset while polled I/O is running crashes the kernel:
+When a DH-HMAC-CHAP challenge names the DH group that's already in use,
+nvme_auth_process_dhchap_challenge() skips the DH value length checks.
+A challenge with an empty DH value for a non-NULL group, or with a DH
+value for the NULL group, then returns 0, even though the same
+challenge for a new group is rejected.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000018
-  #PF: supervisor read access in kernel mode
-  #PF: error_code(0x0000) - not-present page
-  Oops: Oops: 0000 [#1] SMP PTI
-  CPU: 2 UID: 0 PID: 2585 Comm: fio
-  RIP: 0010:nvme_tcp_poll+0x14/0xd0 [nvme_tcp]
-  Call Trace:
-   <TASK>
-   blk_mq_poll+0x6e/0xc0
-   bio_poll+0x8e/0x140
-   iocb_bio_iopoll+0x2e/0x50
-   io_do_iopoll+0xda/0x470
-   __se_sys_io_uring_enter+0x43f/0x7a0
-   do_syscall_64+0xe9/0x340
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+Run the same two checks before reusing the group.
 
-nvme_tcp_poll() reads queue->sock->sk before it checks NVME_TCP_Q_LIVE.
-The reset stops the queue and then nvme_tcp_free_queue() releases the
-socket and sets queue->sock to NULL. Nothing keeps nvme_tcp_poll() out
-of the queue while this happens, so it reads a NULL queue->sock.
-Checking NVME_TCP_Q_LIVE before the read of queue->sock does not suffice
-because the socket can be released after the check.
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook).
 
-In the vmcore of the crash above, the controller is in
-NVME_CTRL_CONNECTING, and the queue that was polled has sock == NULL and
-flags == 0. The reset work has freed all I/O queues and waits for the
-admin queue connect command.
-
-The crash is always reproducible by resetting the controller while
-polled I/O is running on a poll queue. For example, connect with
---nr-poll-queues=4, run fio with --ioengine=io_uring --hipri on the
-device, and run "nvme reset" every 10 seconds.
-
-Take queue_lock in nvme_tcp_poll() and check NVME_TCP_Q_LIVE under it
-before using the socket. nvme_tcp_stop_queue_nowait() clears
-NVME_TCP_Q_LIVE under queue_lock, and nvme_tcp_free_queue() releases the
-socket under queue_lock. So nvme_tcp_poll() sees either NVME_TCP_Q_LIVE
-cleared or a valid socket, and the reset waits until nvme_tcp_poll()
-drops the lock. nvme_tcp_get_address() already uses queue_lock in the
-same way.
-
-Use mutex_trylock() so that nvme_tcp_poll() does not sleep on the lock.
-If the trylock fails, nvme_tcp_poll() returns 0 and the caller polls
-again.
-
-Fixes: 1a9460cef571 ("nvme-tcp: support simple polling")
-Signed-off-by: Seiji Nishikawa <snishika@redhat.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Fixes: b61775d185a3 ("nvme-auth: Diffie-Hellman key exchange support")
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/tcp.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ drivers/nvme/host/auth.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/nvme/host/tcp.c b/drivers/nvme/host/tcp.c
-index a5621222c5cb2..144e378e072d7 100644
---- a/drivers/nvme/host/tcp.c
-+++ b/drivers/nvme/host/tcp.c
-@@ -3128,18 +3128,32 @@ static void nvme_tcp_map_queues(struct blk_mq_tag_set *set)
- static int nvme_tcp_poll(struct blk_mq_hw_ctx *hctx, struct io_comp_batch *iob)
- {
- 	struct nvme_tcp_queue *queue = hctx->driver_data;
--	struct sock *sk = queue->sock->sk;
--	int ret;
-+	struct sock *sk;
-+	int ret = 0;
+diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
+index a64ca50e925fa..b68315fc59ad9 100644
+--- a/drivers/nvme/host/auth.c
++++ b/drivers/nvme/host/auth.c
+@@ -238,6 +238,19 @@ static int nvme_auth_process_dhchap_challenge(struct nvme_ctrl *ctrl,
  
--	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
-+	/*
-+	 * A controller reset stops the queue and releases the socket under
-+	 * queue_lock. Hold queue_lock so that the socket stays valid while it
-+	 * is used here. Do not sleep on the lock. If the trylock fails, return
-+	 * 0 and the caller polls again.
-+	 */
-+	if (!mutex_trylock(&queue->queue_lock))
- 		return 0;
- 
-+	if (!test_bit(NVME_TCP_Q_LIVE, &queue->flags))
-+		goto out_unlock;
-+
-+	sk = queue->sock->sk;
- 	set_bit(NVME_TCP_Q_POLLING, &queue->flags);
- 	if (sk_can_busy_loop(sk) && skb_queue_empty_lockless(&sk->sk_receive_queue))
- 		sk_busy_loop(sk, true);
- 	ret = nvme_tcp_try_recv(queue);
- 	clear_bit(NVME_TCP_Q_POLLING, &queue->flags);
--	return ret < 0 ? ret : queue->nr_cqe;
-+	if (ret >= 0)
-+		ret = queue->nr_cqe;
-+out_unlock:
-+	mutex_unlock(&queue->queue_lock);
-+	return ret;
- }
- 
- static int nvme_tcp_get_address(struct nvme_ctrl *ctrl, char *buf, int size)
+ 	if (chap->dhgroup_id == data->dhgid &&
+ 	    (data->dhgid == NVME_AUTH_DHGROUP_NULL || chap->dh_tfm)) {
++		if (data->dhgid != NVME_AUTH_DHGROUP_NULL && !dhvlen) {
++			dev_warn(ctrl->device, "qid %d: empty DH value\n",
++				 chap->qid);
++			chap->status = NVME_AUTH_DHCHAP_FAILURE_DHGROUP_UNUSABLE;
++			return -EPROTO;
++		}
++		if (data->dhgid == NVME_AUTH_DHGROUP_NULL && dhvlen) {
++			dev_warn(ctrl->device,
++				 "qid %d: invalid DH value for NULL DH\n",
++				 chap->qid);
++			chap->status = NVME_AUTH_DHCHAP_FAILURE_INCORRECT_PAYLOAD;
++			return -EPROTO;
++		}
+ 		dev_dbg(ctrl->device,
+ 			"qid %d: reuse existing DH group %s\n",
+ 			chap->qid, gid_name);
 -- 
 2.53.0
 
