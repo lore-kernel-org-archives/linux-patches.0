@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912178;
-	b=hU9oHfaKrB3WhdDEX6ZjbJWDjwM8gybRbv7ZHJIlHJQaR4QicT945cobIEDHplVf20UN
-	 BdIsZH/fPAlSeehuJaHdngw7hMfvqo9a+0MgRaHZhuG8imr/xF0qzPLBUvQJr7HqfxdfZ
-	 DnqqlUsv53F0XBvrLMQjXXqZFnRYkvrMLzVY4RLk1ouGitQXOUo7Vbar9MhEcGcFvnXKG
-	 H+23dj1ovS4BowywbNyRWagnSxmiRvEtjPyEPnw7fcpwhabc8e7boJt6kOYVmVBlm1PI4
-	 PzNACMA0phVDzlR0OWANZYlFcOiRUywSLzKgSrQ/1tV4PgOPQMrPvGgZ9oJmEby8iDA==
+	t=1796912181;
+	b=v6tPtF9h8ZUx94v9q0YTFvvxKSJtdWbcIMKg40Ptay4PeaWjMY93ZK4F2AjRh70RjKHg
+	 cjNUu9SxQMe2sO/nZL4Ie32utSInrs9hdTIXpG7EWL+kJUBFB8Iv4UVsJ8/wmX4lOmg1i
+	 tDEQk0LO0qdzKyF9qGaMaZUBPjFRM3KVSWKrHC60kkZf7io+gyZC2ZgDpQ5/7TZ/MQH1J
+	 z70GPHPQJS1Q8X/m4kiCEUbiB67/8EVC/9ocTKfIVaCx6Ynj82ISrMqz6NFdj1EXiF6YY
+	 /t4trHjI0kAr8bPXJzAa2w6tntBB8mXZLQsgUdwbYSkjpumtmjW33LpuQ2TtVIzOCZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912178;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912181;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zBUFe/xe7IMiGgbvBGUQzxVLrvfjyFYAPPD59AhwgEM=;
-	b=NdXKWp0i1lL28gIckiK4S1af43hi6hLADd4WdbX9+OmNijoROS/yd+Hvwyj58ZXBN8oi
-	 +OksSHhQN1V/9iwzvzOSj+5p1as019PVhSgYy2EJOe3PmH3C619Xmw/mmkMncPVpHzTtg
-	 mZobmiNn+NP7pzjW0Sx0CTmN0OHQ+60V7DHYGwwZVACYu/Due2/DZtvKsvZmo1D1pGjYA
-	 Gt/O2ouImPXcK4jjk9JJxYwOH2qNx+sbVTueD4c/QYhdky4mVjkb/1YfKKOkBu/MFz7OZ
-	 vTEGoiLoOkDMZI0lNvOzKxBehEhGND4y/ckNywCBP56K0q7Iw1YlEFLTC8uHs3Ib1dA==
+	bh=5VbXykyDamz9QO9FncbNGCQnh8phGp+w4wy0886YW3c=;
+	b=dtUlzAXP5pcaXaRjZ7x6YNuUXlAneuO+HhRCPhcJvZdL/LSQNF7QjANqeOPKqffx+GCs
+	 Z8xsJV9Ufhu+KMd+MKS2W1g5LYq78s8dViJgOaHSsf6Fj1mpFqzGJ+lNmvcCOFqUTvNtD
+	 KIlbmwlanEKn4aI+j4bIsiBpvuAxImcdZVR70Xlvt4657lJKtAR80u2xsTlkfmthYxU4t
+	 BlZnyoOB1WEH1S529mKXSmnKXGDvxl1Gpdl3HbCYEnC+4p9QhbIOxQ0VLMke/X8ypdyxw
+	 2HGCtGz5KWh/W4Wq/r4DrpxaUmCQ5oApG4nEJsYnLltKZvaWCUpDkOWIfBC3mPVNcqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQSucFrS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Z9XpXPk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FCE606A31A;
-	Thu, 10 Dec 2026 14:16:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40A72606A31D;
+	Thu, 10 Dec 2026 14:16:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQSucFrS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9B461F00A04;
-	Thu, 10 Dec 2026 14:16:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Z9XpXPk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93C821F0092B;
+	Thu, 10 Dec 2026 14:16:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912178;
-	bh=zBUFe/xe7IMiGgbvBGUQzxVLrvfjyFYAPPD59AhwgEM=;
+	s=korg; t=1796912181;
+	bh=5VbXykyDamz9QO9FncbNGCQnh8phGp+w4wy0886YW3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tQSucFrSURKJ4zyjYoh74ryT+uXiF+OVnDcG5p1z3zxLHHGoYL1k73cRDyvFcr+Dt
-	 bqVaZC3Xd7qNEUzyZMSVqKRt6O0L1Ap/cMcb87DOHjHZgnq/UxL1bh+VwWsMTfUB9r
-	 Re7y9hFlQbmaxTK9iIs8zBqVzeVPUkRag3QUo8Xg=
+	b=2Z9XpXPkc0GT895NxixlbjN4rMn06IZq/TxjnSmDf1w8Wfy5GfrVonTLSCPTR+XjE
+	 mZIYZCgBo6Vvyvr1RzJtz8nhbXAx3UJ5rQrh9jbNUiCjUfjala5mMReL4ZLgKdPISO
+	 LQyrTv/PmwX+BLx4+Nha9+95+ZrVXB7SAjKsyihg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Dan Carpenter <dan.carpenter@linaro.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 221/588] net: pse-pd: tps23881: Fix reported power class
-Date: Thu, 10 Dec 2026 14:34:53 +0100
-Message-ID: <20261210134037.783604488@linuxfoundation.org>
+Subject: [PATCH 6.18 186/588] pinctrl: scmi: ignore PIN_CONFIG_PERSIST_STATE
+Date: Thu, 10 Dec 2026 14:34:18 +0100
+Message-ID: <20261210134036.903734450@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,65 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kory Maincent <kory.maincent@bootlin.com>
+From: Dan Carpenter <dan.carpenter@linaro.org>
 
-[ Upstream commit 239610a7f309e47667a86d2870367ab7395b3a7e ]
+[ Upstream commit f20e81322f3a071db248f050c32713b503ae1fa4 ]
 
-The driver reports an incorrect class for values above 4.
+The PIN_CONFIG_PERSIST_STATE setting ensures that the pin state persists
+across a sleep or controller reset.  The SCMI spec does not have an
+equivalent command to this so just ignore it.
 
-The power class read from the classification register is not 1:1
-aligned with the IEEE 802.3 class value. Add a lookup table to report
-the correct class.
-
-Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
-Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
-Link: https://patch.msgid.link/20261123133420.708557-1-kory.maincent@bootlin.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Dan Carpenter <dan.carpenter@linaro.org>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+Stable-dep-of: cc2f90768e97 ("pinctrl: scmi: send the drive strength in microamperes")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/pse-pd/tps23881.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ drivers/pinctrl/pinctrl-scmi.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index b724b222ab44c..06b7c452bd485 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -404,6 +404,25 @@ tps23881_pi_get_chan_current(struct tps23881_priv *priv, u8 chan)
- 	return (int)tmp_64;
- }
- 
-+static int tps23881_class_table[] = {
-+	0,
-+	1,
-+	2,
-+	3,
-+	4,
-+	0,
-+	0,
-+	0,
-+	5,
-+	6,
-+	7,
-+	8,
-+	4,
-+	5,
-+	0,
-+	0,
-+};
-+
- static int tps23881_pi_get_pw_class(struct pse_controller_dev *pcdev,
- 				    int id)
+diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
+index 65ca4279bc23c..a98ebf9ed10bd 100644
+--- a/drivers/pinctrl/pinctrl-scmi.c
++++ b/drivers/pinctrl/pinctrl-scmi.c
+@@ -366,7 +366,7 @@ static int pinctrl_scmi_pinconf_set(struct pinctrl_dev *pctldev,
+ 				    unsigned long *configs,
+ 				    unsigned int num_configs)
  {
-@@ -418,7 +437,8 @@ static int tps23881_pi_get_pw_class(struct pse_controller_dev *pcdev,
- 	if (ret < 0)
+-	int i, ret;
++	int i, cnt, ret;
+ 	struct scmi_pinctrl *pmx = pinctrl_dev_get_drvdata(pctldev);
+ 	enum scmi_pinctrl_conf_type config_type[SCMI_NUM_CONFIGS];
+ 	u32 config_value[SCMI_NUM_CONFIGS];
+@@ -382,17 +382,21 @@ static int pinctrl_scmi_pinconf_set(struct pinctrl_dev *pctldev,
+ 	if (ret)
  		return ret;
  
--	return tps23881_calc_val(ret, chan, 4, 0x0f);
-+	ret = tps23881_calc_val(ret, chan, 4, 0x0f);
-+	return tps23881_class_table[ret];
- }
++	cnt = 0;
+ 	for (i = 0; i < num_configs; i++) {
+ 		param = pinconf_to_config_param(configs[i]);
+-		ret = pinctrl_scmi_map_pinconf_type_set(param, &p_config_type[i]);
++		if (param == PIN_CONFIG_PERSIST_STATE)
++			continue;
++		ret = pinctrl_scmi_map_pinconf_type_set(param, &p_config_type[cnt]);
+ 		if (ret) {
+ 			dev_err(pmx->dev, "Error map pinconf_type %d\n", ret);
+ 			goto free_config;
+ 		}
+-		p_config_value[i] = pinconf_to_config_argument(configs[i]);
++		p_config_value[cnt] = pinconf_to_config_argument(configs[i]);
++		cnt++;
+ 	}
  
- static int
+-	ret = pinctrl_ops->settings_conf(pmx->ph, pin, PIN_TYPE, num_configs,
++	ret = pinctrl_ops->settings_conf(pmx->ph, pin, PIN_TYPE, cnt,
+ 					 p_config_type,  p_config_value);
+ 	if (ret)
+ 		dev_err(pmx->dev, "Error parsing config %d\n", ret);
 -- 
 2.53.0
 
