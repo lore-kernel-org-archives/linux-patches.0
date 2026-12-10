@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914588;
-	b=Jtu+CsU/gu7I0F/Mv3xpUec4NiWbYDg2o9tf+UIM2Zn1b6gADHJ5Wf3vE2uuqW6Mjrcd
-	 /P1RAUiLqCAKTxhNb4QCN40ZdGudMJiZCuv35G+6C7xefq7FYEEScfHi4Iazn9F+O5Syd
-	 zqfQzQjZtaY0noNv5YZ0QZ8iPapg3XsEWy0awtQQoOdmknMxsikV9izaG2MsxDKxFq+e4
-	 M/1u4+Fz/C/aOVq60xIZhyACj5rvDM4zb38FAzRywXn7ZEOMg8jbATZ6FoPQ0f7cNP0jC
-	 2kOpyFfeYmSnnhTP+5cakR8p2/BhyAoakMoJZvES/GCobvU5pk6VT3ngGa1OwaAYNlw==
+	t=1796914591;
+	b=gjj8ImWu9ZqqH7RRrUyIATBnhq9HjqK7C1xUqL7IlIe8NzCgCG+wqiAgN4kTet8siY+d
+	 Zojcml1jTVSF9VNuonFZWUt8DDwlZBMqmymv23QH5XX/NSBWdMO8ego2NiCkVjNDVxwc+
+	 pUC261V6Se/xVhuqLFedwa4NlRQo4UiYCuWQrNrJd+jMk+1paNZv2rLE02kZ81raoCUG1
+	 lCDbVCrQz+SHopZ/S5C+cnVi2DHrlU+MNPMQ4Jxi4KKIPEJ3hGJ6R366MI4vgxZGov8Q1
+	 kDtO7/NJxSfBaa3uCEA11gjb7f1rU+PB5Wz60E46iPYApmPh6/3XPMpFJY2jBqJf6Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BvzildhpjSQG1JvVjPUb4G4b5ar1vpZ5MtHEpnjeWto=;
-	b=rdvZkfQ8blyXctyHG67G63fSxztBdCVLQZfnKqW3k2kQtP0XdWo7bo2RODfPyTkNvMs1
-	 +8MaZi0WVh+ygW1TZumgM453LykQNfFKftZooKRyq6IPUsqwor+dVk/K0btq7hc0OFttJ
-	 sv4/8knkAy9tg8sCvkjIgHU4XEzqXZ3tenTIgdHqpJqx5YPTtSqrP6djio4ZXWuoXT1fP
-	 p1ImuCGHubS4Gjyz6j3fdybJo4RdrvlOw/GC+ic2RM/JZtvZQGQ6/QbiVfE9SSwhW8DWl
-	 ywWhqcktbTEiiABmjEAPVW04SwuBF557vQrKMIVGCc10JioAJEVtglZz8H7ofSG2HOw==
+	bh=IhtiU4+seFNbZ/+r3oh+lXd+9JiNrq0xOtyEZ4m1T88=;
+	b=PCX7RZJz2sL2gm+3vRU3yefGgsgJd2JuxBH3iobvds/Vl3XZckEkdAk5ZVqMtgqDi7XT
+	 oGhRvqag8mx2hfpc/7vUhaeCDpe7IQkxktpu17D7ShsKm3HYmgqzX7lwbaCaI05ngvncs
+	 BObsYEUOPp9I3P6BNPnDPoIa0s24nhstlMjua4bYLUSH74q7n4IesLkU+ZLBob1CXhet1
+	 wJ1lJ7u3LzXDh9x5NJL0uNYUGh4Gljg95ZqfHgct8nZH1qmkMXp3+akrgPePrp+aXyAvw
+	 5zE6IbwDks9OC+YicrVuNLpNjAjMTdynwEUkIX0AOHCQXYKrROu/ZKI99jQsGkgi0zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ptPKOP0r;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZTKI6cU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFCD606A6A4;
-	Thu, 10 Dec 2026 14:56:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4117C606A31A;
+	Thu, 10 Dec 2026 14:56:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ptPKOP0r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 847481F0092B;
-	Thu, 10 Dec 2026 14:56:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZTKI6cU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 467961F00A10;
+	Thu, 10 Dec 2026 14:56:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914588;
-	bh=BvzildhpjSQG1JvVjPUb4G4b5ar1vpZ5MtHEpnjeWto=;
+	s=korg; t=1796914590;
+	bh=IhtiU4+seFNbZ/+r3oh+lXd+9JiNrq0xOtyEZ4m1T88=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ptPKOP0r3cdnFEUR4tgjowNVPXeqVruO/hGvGES0/SbKrqzd4UXH1694R7gRkE98i
-	 fcXp+8eXAcQoRuwffGhYt2KRBYAOGck4rgcyygGwyGCeZNqnU4GgvOhF/vqOrnaSga
-	 J4VMYrFT0XbyPh4CZuyZiSNEyUYrpb6EV4TLkpRE=
+	b=PZTKI6cUXLWTcvXKbrE2HjGIFuPvOAJQ1EUgIKNQvtf8FmGh1acoFEN28vTEE/AGD
+	 s+3RbuKP2rHWAPQ8956uxTrqJPb/S/Q+wfSFmVzewrFNxRdT7V2fMwF4vqNQ8P08PS
+	 cS+JvUs91FCAuECwhIvNE/B7LHS3rouTF8obwrH8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Puranjay Mohan <puranjay@kernel.org>,
+	Vadim Fedorenko <vadim.fedorenko@linux.dev>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 322/592] bpf: Drop percpu_counter from the htab element count
-Date: Thu, 10 Dec 2026 14:36:33 +0100
-Message-ID: <20261210134040.584185228@linuxfoundation.org>
+Subject: [PATCH 6.12 323/592] ptp: vclock: preserve missing hardware timestamps
+Date: Thu, 10 Dec 2026 14:36:34 +0100
+Message-ID: <20261210134040.607671152@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,197 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Puranjay Mohan <puranjay@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 1cd28b5354ab77c727ed87255bf289a87178b415 ]
+[ Upstream commit 63787dfd1b5ae720cc30dab5e66c8e4d81ff7391 ]
 
-The element count of a large non-preallocated hash map is a
-percpu_counter, whose slow path takes fbc->lock with
-raw_spin_lock_irqsave(). That is not safe against BPF programs that run
-while the lock is held or contended: NMI programs and, as
-queued_spin_lock_slowpath() calls trace_contention_end() with the lock
-already held, programs attached to the contention_end tracepoint. If such
-a program updates the same map it spins on the lock its own CPU holds:
+Socket timestamp delivery converts hardware timestamps to a bound
+virtual clock before checking whether a hardware timestamp is present.
+A zero timestamp means that the packet has no hardware timestamp, but
+timecounter_cyc2time() can turn that zero into a nonzero virtual time.
+The socket then reports a hardware timestamp which was never supplied.
 
-  WARNING: possible recursive locking detected
-  cend/250 is trying to acquire lock:
-  (key#5){....}-{2:2}, at: _raw_spin_lock_irqsave+0x18/0x30
-  but task is already holding lock:
-  (key#5){....}-{2:2}, at: _raw_spin_lock_irqsave+0x18/0x30
-    percpu_counter_add_batch+0xd8/0x160
-    alloc_htab_elem+0x408/0x480
-    htab_map_update_elem+0x1e8/0x6a0
-    bpf_prog_7a29a1ae68aedf07_cend+0x14c/0x1f8
-    __bpf_trace_contention_end+0x14/0x20
-    queued_spin_lock_slowpath+0x2e8/0x468
-    percpu_counter_add_batch+0xd8/0x160
-    alloc_htab_elem+0x408/0x480
-    htab_map_update_elem+0x1e8/0x6a0
+Return zero without conversion when the input timestamp is absent.
+This also covers skb_get_tx_timestamp(), which checks for an absent
+timestamp after the same conversion.
 
-is_map_full() is affected too, as __percpu_counter_compare() falls back
-to percpu_counter_sum(), which takes the same lock.
+This was identified during review of virtual clock sampling changes.
 
-map.elem_count already is a lockless per-cpu count of the same elements.
-Make htab->count follow it in steps of PERCPU_COUNTER_BATCH and let
-is_map_full() sum elem_count once count is within nr_cpu_ids * batch of
-max_entries. Each cpu's elem_count is ahead of count by less than the
-batch, so that is exact, in NMI as well.
-
-Fixes: 86fe28f7692d ("bpf: Optimize element count in non-preallocated hash map.")
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261021185117.650403-1-puranjay@kernel.org
-[ sashal: adapted context in hashtab.c and bpf.h to the older tree (u32 n_buckets, map_locked cleanup lines), with the functional percpu_counter removal and elem_count changes unchanged. ]
+Fixes: d7c088265588 ("net: socket: support hardware timestamp conversion to PHC bound")
+Reviewed-by: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Link: https://patch.msgid.link/20261026-ptp-vclock-sampling-v6-5-e705612541f1@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Applied unchanged except the kernel-doc return line in ptp_clock_kernel.h, which keeps this tree's colon-less "Returns" wording while adding the zero-timestamp clause. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/bpf.h  |  2 ++
- kernel/bpf/hashtab.c | 64 ++++++++++++++++++--------------------------
- 2 files changed, 28 insertions(+), 38 deletions(-)
+ drivers/ptp/ptp_vclock.c         | 2 ++
+ include/linux/ptp_clock_kernel.h | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 9e8d82248cf56..bdb15adc7d9c8 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2399,6 +2399,8 @@ static inline void bpf_map_dec_elem_count(struct bpf_map *map)
- 	this_cpu_dec(*map->elem_count);
- }
+diff --git a/drivers/ptp/ptp_vclock.c b/drivers/ptp/ptp_vclock.c
+index c047a1222ea43..a9f846bba62dc 100644
+--- a/drivers/ptp/ptp_vclock.c
++++ b/drivers/ptp/ptp_vclock.c
+@@ -326,6 +326,8 @@ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index)
+ 	u64 ns;
  
-+s64 bpf_map_sum_elem_count(const struct bpf_map *map);
-+
- extern int sysctl_unprivileged_bpf_disabled;
+ 	ns = ktime_to_ns(*hwtstamp);
++	if (!ns)
++		return 0;
  
- bool bpf_token_capable(const struct bpf_token *token, int cap);
-diff --git a/kernel/bpf/hashtab.c b/kernel/bpf/hashtab.c
-index a6ffc4a8dc43f..43c794906f41a 100644
---- a/kernel/bpf/hashtab.c
-+++ b/kernel/bpf/hashtab.c
-@@ -95,10 +95,10 @@ struct bpf_htab {
- 		struct bpf_lru lru;
- 	};
- 	struct htab_elem *__percpu *extra_elems;
--	/* number of elements in non-preallocated hashtable are kept
--	 * in either pcount or count
-+	/* number of elements in non-preallocated hashtable. With
-+	 * use_percpu_counter it only follows map.elem_count in steps of
-+	 * PERCPU_COUNTER_BATCH, see is_map_full()
- 	 */
--	struct percpu_counter pcount;
- 	atomic_t count;
- 	bool use_percpu_counter;
- 	u32 n_buckets;	/* number of hash buckets */
-@@ -644,29 +644,20 @@ static struct bpf_map *htab_map_alloc(union bpf_attr *attr)
+ 	srcu_idx = srcu_read_lock(&vclock_srcu);
  
- 	htab_init_buckets(htab);
- 
--/* compute_batch_value() computes batch value as num_online_cpus() * 2
-- * and __percpu_counter_compare() needs
-- * htab->max_entries - cur_number_of_elems to be more than batch * num_online_cpus()
-- * for percpu_counter to be faster than atomic_t. In practice the average bpf
-- * hash map size is 10k, which means that a system with 64 cpus will fill
-- * hashmap to 20% of 10k before percpu_counter becomes ineffective. Therefore
-- * define our own batch count as 32 then 10k hash map can be filled up to 80%:
-+/* is_map_full() needs htab->max_entries - cur_number_of_elems to be more than
-+ * batch * nr_cpu_ids for the percpu counter to be faster than atomic_t. In
-+ * practice the average bpf hash map size is 10k. With batch count of 32 a 10k
-+ * hash map on a system with 64 cpus can be filled up to 80%:
-  * 10k - 8k > 32 _batch_ * 64 _cpus_
-- * and __percpu_counter_compare() will still be fast. At that point hash map
-+ * and is_map_full() will still be fast. At that point hash map
-  * collisions will dominate its performance anyway. Assume that hash map filled
-  * to 50+% isn't going to be O(1) and use the following formula to choose
-- * between percpu_counter and atomic_t.
-+ * between the percpu counter and atomic_t. The batch has to be a power of 2.
+diff --git a/include/linux/ptp_clock_kernel.h b/include/linux/ptp_clock_kernel.h
+index c892d22ce0a7b..9bb43029bad36 100644
+--- a/include/linux/ptp_clock_kernel.h
++++ b/include/linux/ptp_clock_kernel.h
+@@ -445,7 +445,7 @@ int ptp_get_vclocks_index(int pclock_index, int **vclock_index);
+  * @hwtstamp:     timestamp
+  * @vclock_index: phc index of ptp vclock.
+  *
+- * Returns converted timestamp, or 0 on error.
++ * Returns converted timestamp, or 0 if @hwtstamp is zero or on error.
   */
- #define PERCPU_COUNTER_BATCH 32
--	if (attr->max_entries / 2 > num_online_cpus() * PERCPU_COUNTER_BATCH)
-+	if (attr->max_entries / 2 > nr_cpu_ids * PERCPU_COUNTER_BATCH)
- 		htab->use_percpu_counter = true;
- 
--	if (htab->use_percpu_counter) {
--		err = percpu_counter_init(&htab->pcount, 0, GFP_KERNEL);
--		if (err)
--			goto free_map_locked;
--	}
--
- 	if (prealloc) {
- 		err = prealloc_init(htab);
- 		if (err)
-@@ -697,8 +688,6 @@ static struct bpf_map *htab_map_alloc(union bpf_attr *attr)
- free_prealloc:
- 	prealloc_destroy(htab);
- free_map_locked:
--	if (htab->use_percpu_counter)
--		percpu_counter_destroy(&htab->pcount);
- 	for (i = 0; i < HASHTAB_MAP_LOCK_COUNT; i++)
- 		free_percpu(htab->map_locked[i]);
- 	bpf_map_area_free(htab->buckets);
-@@ -1008,30 +997,33 @@ static void htab_put_fd_value(struct bpf_htab *htab, struct htab_elem *l)
- 
- static bool is_map_full(struct bpf_htab *htab)
- {
--	if (htab->use_percpu_counter)
--		return __percpu_counter_compare(&htab->pcount, htab->map.max_entries,
--						PERCPU_COUNTER_BATCH) >= 0;
--	return atomic_read(&htab->count) >= htab->map.max_entries;
-+	s64 count = atomic_read(&htab->count);
-+
-+	/* each cpu's elem_count is ahead of count by less than the batch */
-+	if (htab->use_percpu_counter &&
-+	    count + nr_cpu_ids * PERCPU_COUNTER_BATCH >= htab->map.max_entries)
-+		count = bpf_map_sum_elem_count(&htab->map);
-+	return count >= htab->map.max_entries;
- }
- 
- static void inc_elem_count(struct bpf_htab *htab)
- {
--	bpf_map_inc_elem_count(&htab->map);
-+	s64 cnt = this_cpu_inc_return(*htab->map.elem_count);
- 
--	if (htab->use_percpu_counter)
--		percpu_counter_add_batch(&htab->pcount, 1, PERCPU_COUNTER_BATCH);
--	else
-+	if (!htab->use_percpu_counter)
- 		atomic_inc(&htab->count);
-+	else if (!(cnt & (PERCPU_COUNTER_BATCH - 1)))
-+		atomic_add(PERCPU_COUNTER_BATCH, &htab->count);
- }
- 
- static void dec_elem_count(struct bpf_htab *htab)
- {
--	bpf_map_dec_elem_count(&htab->map);
-+	s64 cnt = this_cpu_dec_return(*htab->map.elem_count);
- 
--	if (htab->use_percpu_counter)
--		percpu_counter_add_batch(&htab->pcount, -1, PERCPU_COUNTER_BATCH);
--	else
-+	if (!htab->use_percpu_counter)
- 		atomic_dec(&htab->count);
-+	else if (!((cnt + 1) & (PERCPU_COUNTER_BATCH - 1)))
-+		atomic_sub(PERCPU_COUNTER_BATCH, &htab->count);
- }
- 
- 
-@@ -1681,8 +1673,6 @@ static void htab_map_free(struct bpf_map *map)
- 	bpf_map_area_free(htab->buckets);
- 	bpf_mem_alloc_destroy(&htab->pcpu_ma);
- 	bpf_mem_alloc_destroy(&htab->ma);
--	if (htab->use_percpu_counter)
--		percpu_counter_destroy(&htab->pcount);
- 	for (i = 0; i < HASHTAB_MAP_LOCK_COUNT; i++)
- 		free_percpu(htab->map_locked[i]);
- 	lockdep_unregister_key(&htab->lockdep_key);
-@@ -2383,9 +2373,7 @@ static u64 htab_map_mem_usage(const struct bpf_map *map)
- 	} else {
- #define LLIST_NODE_SZ sizeof(struct llist_node)
- 
--		num_entries = htab->use_percpu_counter ?
--					  percpu_counter_sum(&htab->pcount) :
--					  atomic_read(&htab->count);
-+		num_entries = bpf_map_sum_elem_count(map);
- 		usage += (htab->elem_size + LLIST_NODE_SZ) * num_entries;
- 		if (percpu) {
- 			usage += (LLIST_NODE_SZ + sizeof(void *)) * num_entries;
+ ktime_t ptp_convert_timestamp(const ktime_t *hwtstamp, int vclock_index);
+ #else
 -- 
 2.53.0
 
