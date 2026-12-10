@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917551;
-	b=rfQ5cumufqk3UyeMt2UU5CHJ7/0Ub9lB7JHAcz1EfGjz9Y/HvQdrMVxpVILAWkaXQbQ7
-	 zqxq6DBm5pw0V5Ms5vHlrlJGdJeAwsttLzkKuRlZnumcu9TM2MY1bAodI/dhAmFpSvR/2
-	 wZENhJ22X7msej128f/MwvHGFn2xsvLUT0651xTrzyVQDi4WXdHOAVzectgWt2LdCP3+t
-	 7eXZVu+HveIAh/jiZKYBOcwfO8fLG1MqXowTn74AVH3iVGfLoJv9v9YLQCQhqrvkO7Ggh
-	 8yYEM0m2ZPdNfAuF99/NcyjrrehuKxCsz4aewLQdGbNi7ql0icx7wTlfe6wsGupDiSQ==
+	t=1796917555;
+	b=2ZlG4OmerzTopldJoFQkX9kWzmLTe1UQFm7qXTo1wL2kgtBe39LD9X6dx9fTQXlr/mwP
+	 VgWia32yXZ3S+944+lQIJ3ZeAxkGCpdV9gWMWnZ7Z6677aGgquuxJJH3zQKjtXSViHXUY
+	 /Ow7Lsd5MyF5H2E+DvYX7luc9qoM7S6M0/eNhmnP2ynsA60YUcVdWkZR6MUaSJ7T2tVuX
+	 tyfEUS4XjaDvZF2AYkAG3DKLAzatvjmLYiIcqQ6vlUc2LUjeyHXAh1EZWRBgdV6WWI0+b
+	 OToIG2RtjKwayALxfQcVIPfRG6QQc+Hc30j35BfS/024ZO1eKrWkcU4Pb69JxKxfvVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YBwtrGmUMEvy/ZMckBXnvHtlZBi8ZK/2Uotr849bL/E=;
-	b=nLnS0Agc6eVcaSc+Gxm1yrRM29oEpqsRW8+G7n4wV3aebZx1cj9mlDOIxhpFkP9V8zUT
-	 cHyvljhAeceRy2Dkm3oGsjHdOzD2K1JHXOXWBdLdFVE+hzCyM/Ugu8IfbQOZQfOQqgZsy
-	 luVCbwxLGsqiRYK36jqFug3JOgMSGSkt/OaGkGL7ObfFuHsLN1PHc4XOE54QF4+b8yERY
-	 +woNmsfhK5q+hAlOQUl89oEAs8oZHD85YbfjwU/11wWUzgvxy0aTQZrfFoKsrWnWTD2aa
-	 hynmTsLcX6u5Yb7xTTM7lDvev+GNVB8iwH5yhh0kCOZ8qZlk772cHzBlUT4VHqyvbSQ==
+	bh=je9vEjWCcGDieZnlGaL87zYO67kX4+uO/nQgC38vKNs=;
+	b=R7dtuz39CpoFSM8bDIJ7M7QpzcDOLgsUngNBqoD8hA7s8ydyZZ5eDR8k+Ju6qEYCEXca
+	 YQY72GkTK1dpAuFq74do1AI2t0FyPL3YkcrUYEPM+zjzRjvOwxN/usO7kjijb1e/NK4cs
+	 bPioczd0KZz9kG0Uk//sjrG1SpfV1aWFalXhuBfHAWGjCRDj8B6IvLo89thw7Q333uqiF
+	 e34rCk2TCd6aDvd3VYapTAFw1CusCowOm2yMfOv3l8YnN+zDIxqG1wfgMFT0WBUvPLepZ
+	 6UZuHYU/xNvwawTZlkpzW7ogH8W/TvcTz11SzUCmh9FUeBE8FodI0ajkAA3nhcN0wrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X4+0E6N0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L8Kau3CK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F846606A32D;
-	Thu, 10 Dec 2026 15:45:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2192F606A32F;
+	Thu, 10 Dec 2026 15:45:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X4+0E6N0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 948881F0092B;
-	Thu, 10 Dec 2026 15:45:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L8Kau3CK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2A021F00A04;
+	Thu, 10 Dec 2026 15:45:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917551;
-	bh=YBwtrGmUMEvy/ZMckBXnvHtlZBi8ZK/2Uotr849bL/E=;
+	s=korg; t=1796917554;
+	bh=je9vEjWCcGDieZnlGaL87zYO67kX4+uO/nQgC38vKNs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X4+0E6N0lZEoqAYOqfMjRX6u/hKcuOquyuDI2HnRbSFlsPSJjoL7671x/aoZD5FrU
-	 +IZYkw48hZPMmoWLl3pLGgsyuYTUzk7qQcVwSenBG5H/NMyXJnzAms8q6C0sVVz98o
-	 B9wdZOOeNYghrX6GTU5IgnTyUEvizTQdYBF7K7Aw=
+	b=L8Kau3CKqDXr7kgQ/0gt7YfSOcue+BpysJB+q5QOv68Z6iRMh5FcTT8c5CqDZu2pX
+	 WUieKkLR4HO4H3DU2ssuftvCz7If9Qr4Y6JT+ZcB+c18GtMWIrW9Z9b8pphDy5Aw0I
+	 iLKa+emcuTRiE16S5F/40JkKiM993GH2QbcMG5xY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jude Gyimah <jude.gyimah87@gmail.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 232/443] ASoC: rockchip_i2s: select REGMAP_MMIO
-Date: Thu, 10 Dec 2026 14:37:15 +0100
-Message-ID: <20261210134026.304022684@linuxfoundation.org>
+Subject: [PATCH 6.1 233/443] ASoC: rockchip_i2s_tdm: select REGMAP_MMIO
+Date: Thu, 10 Dec 2026 14:37:16 +0100
+Message-ID: <20261210134026.329584280@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,12 +70,12 @@ Content-Transfer-Encoding: 8bit
 
 From: Jude Gyimah <jude.gyimah87@gmail.com>
 
-[ Upstream commit 1c57404bf9bad3e05d5686d91c208bf4e2b733d8 ]
+[ Upstream commit b8284f2b73f8de157be52b48d9968645f4ad6f7c ]
 
-rockchip_i2s calls __devm_regmap_init_mmio_clk, which
+rockchip_i2s_tdm calls __devm_regmap_init_mmio_clk, which
 drivers/base/regmap/regmap-mmio.c provides under REGMAP_MMIO.
 
-  rockchip_i2s.c:(.text+0x418): undefined reference to
+  rockchip_i2s_tdm.c:1304:(.text+0x14b1b6): undefined reference to
     `__devm_regmap_init_mmio_clk'
 
 The driver can be built into vmlinux while REGMAP_MMIO is a module, in
@@ -83,36 +83,36 @@ which case the symbol is not there at link time.
 
 Select rather than depend on: REGMAP_MMIO has no prompt of its own and is
 only ever enabled by a select, so a depends on would leave
-SND_SOC_ROCKCHIP_I2S unselectable.
+SND_SOC_ROCKCHIP_I2S_TDM unselectable.
 
-Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_I2S=y and
+Reproduced on v7.3, x86_64, with CONFIG_SND_SOC_ROCKCHIP_I2S_TDM=y and
 CONFIG_REGMAP_MMIO=m.
 
 Found with kreach, a static check that compares what Kconfig allows
 against the symbols the compiled objects actually reference.
 
-Fixes: 4495c89fcf26 ("ASoC: add driver for Rockchip RK3xxx I2S controller")
+Fixes: 081068fd6414 ("ASoC: rockchip: add support for i2s-tdm controller")
 Signed-off-by: Jude Gyimah <jude.gyimah87@gmail.com>
-Link: https://patch.msgid.link/20261103132537.3717496-2-jude.gyimah87@gmail.com
+Link: https://patch.msgid.link/20261103132537.3717496-3-jude.gyimah87@gmail.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Added the Kconfig select REGMAP_MMIO line after an existing depends on HAVE_CLK && SND_SOC_ROCKCHIP line that upstream lacks, so only the hunk context differs. ]
+[ sashal: Context-only conflict: kept the existing depends on HAVE_CLK && SND_SOC_ROCKCHIP line in the Kconfig block and added select REGMAP_MMIO right after it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  sound/soc/rockchip/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
 diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
-index 42f76bc0fb02e..d33ca0105b484 100644
+index d33ca0105b484..920b3b1f84f8d 100644
 --- a/sound/soc/rockchip/Kconfig
 +++ b/sound/soc/rockchip/Kconfig
-@@ -10,6 +10,7 @@ config SND_SOC_ROCKCHIP
- config SND_SOC_ROCKCHIP_I2S
- 	tristate "Rockchip I2S Device Driver"
+@@ -20,6 +20,7 @@ config SND_SOC_ROCKCHIP_I2S
+ config SND_SOC_ROCKCHIP_I2S_TDM
+ 	tristate "Rockchip I2S/TDM Device Driver"
  	depends on HAVE_CLK && SND_SOC_ROCKCHIP
 +	select REGMAP_MMIO
  	select SND_SOC_GENERIC_DMAENGINE_PCM
  	help
- 	  Say Y or M if you want to add support for I2S driver for
+ 	  Say Y or M if you want to add support for the I2S/TDM driver for
 -- 
 2.53.0
 
