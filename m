@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913483;
-	b=2Hh0vjT0HusHyk+k/CQxDmeH6SNKLa5ziIXb3KRtMJPnOY2FrNt40QFOT/h4rGqq5aS5
-	 bTRjqkPyBceg1f9eJyoT9RYK3YHOrHljXNDGRkHA5PxVoRQFS7sUq+EpqfVSGwtNNYB74
-	 ns4mEHvTnDln2d0/ILPCdDfHsBUNcY15Sz/PuamLQy5rT5C5T9CQcA6Wqufi+6mZlobcI
-	 fOYjlq7poEpaoyvH89581vCj2/tEjrlQSWN3gbyeZQEzEvZACtpIDC3SBbQ6oheFnOMbb
-	 SeDm3/vVkYLAEPQFyJ9iSTiq8n+qSTSl7+OBy601A0o9IAMedQ+gQMQf1bQ+LlPoPkw==
+	t=1796913485;
+	b=gyNNwtPjVagiRbKQQpLsIp+h0ev4vRck3yaAlmGP1HhxaMEUFOzlycMWbo3NpBKHyRhR
+	 DvWcD76pgCcwOZV54/YvhPHiamYG3F+NiGw6x3vDCSvytRrzY7Xt+l8gTVabzTF0XI6QI
+	 RuLPRXxe87htU6XyxIwXQZxMpkpdTrXZfu0FwBJYkFuRrDkJDecZFSWq+rspO2MDI20Ng
+	 4zvo3MvqgP5xSbadirk+S0fwrwNKmW9Vh/YJTTyzF+NSluSD9VhpOzxHubMel/U9wrq8g
+	 Ofwo5L969YFzNXI0kFLw3yKhguM4NuR3awW9Phry8NMLmPduOGjPgM+dNhOob2Av7MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ISLcQU20uMcRUtHjdrrDM7rmtEJHPjvOjyDLSe2uXUI=;
-	b=KMeLc0JHgId0opL63ojKIpdRZOXIaDKIlXNihbKejc6dBz4Zqyw8mtAVWRp3S451gSer
-	 c5hr69frvCiXw4UowbF0/KHJYmcjem11yIntaNIFb+fsba/xZgjBV3wBJmSjB8Hxi+HLy
-	 dJqi9PyU68FSKT6ITPtcMmdFlHjp1BFVX7F8dqg/0GrLDasL8o7i14dPZNs44v1dtgKsE
-	 njWiYE+IVslF5k6MaaFp9/FSHdUvX2GR3Qnvj0ku/8EzBJvxE0oKtSzvWfo456iqg4l47
-	 oa/V5KDn+hihfZuteCTGQGFBsAoIt4yxSFQAA5mEddzLYzE6WofkTkdNzaNyU8ePkUQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c793/skb9yDvw7SMNgtCyw6saC+nSMqJQcHY52Uuy0M=;
+	b=WYBVzuSXhUrj7hb8n5E54dhtUCSvquX8FqWHg2EtkAjb1A7CwgtcGsh/GIgm84PC1sUW
+	 v8cVIhftlOp6UIobt9Qg2mQxTY/8JrGs51/AzW8OlqluE+3nELMr0wIxVfyeJD6M8PM8F
+	 Fzj6O7wQks4bM52Ujc8tKjc/gPe2VDZA0wtCv7uO0Fgb8BV6OzKZaJW78FrTqtnslphUe
+	 ltFAv5hoxJVX6izs0HIUusl0LxMmaoobauI0Gt9K43E8HBD1l1js+87a64towU8T3oEZT
+	 zRctILnIS47NuC2uASGjFa/BhP4o2weQkOCkqLPwH+HwtGwKFtKeaQT+nFVKggGKOXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kLbSzoHV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxpXZz3I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06149606A31A;
-	Thu, 10 Dec 2026 14:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9016606A31A;
+	Thu, 10 Dec 2026 14:38:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kLbSzoHV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B0C21F00A06;
-	Thu, 10 Dec 2026 14:38:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VxpXZz3I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EAF71F00A06;
+	Thu, 10 Dec 2026 14:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913482;
-	bh=ISLcQU20uMcRUtHjdrrDM7rmtEJHPjvOjyDLSe2uXUI=;
+	s=korg; t=1796913485;
+	bh=c793/skb9yDvw7SMNgtCyw6saC+nSMqJQcHY52Uuy0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kLbSzoHVCU2MpODQ7P5wB3Vx3EeOnhjbozTJqW9SqytKis92UvZ8UhjmY30hcAW5b
-	 4LDUY99mSqxd9Feyd6dmi0ZAkAE9+fmzx/1HUIGiVS1EuurGl/qoYlBY7JvNZP9rGP
-	 2GDLFnHg9bGpYJ0kRcJq/0h6hQnITIf18jNy6NGo=
+	b=VxpXZz3IOEVHsyn7eJi/wDeA/PuDxsX5c73UUsJHRyf1JWGyU1UCvWfpUhL39fm97
+	 xz80MlWw3StMZra/hd7nBvCqbhwdxKmI0lrEUZHKwyjs98TQ0LED0mwfP3P89pzoiO
+	 IL54s8TTKgaCdkoheNt8xp/CW+RnMA8VBTKaTT8M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Iv=C3=A1n=20Ezequiel=20Rodriguez?= <ivanrwcm25@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Barry Song <baohua@kernel.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Zi Yan <ziy@nvidia.com>,
 	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>,
+	Chris Down <chris@chrisdown.name>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 512/588] mm: use PFN_PHYS() in phys_mem_access_prot()
-Date: Thu, 10 Dec 2026 14:39:44 +0100
-Message-ID: <20261210134044.950676161@linuxfoundation.org>
+Subject: [PATCH 6.18 513/588] mm/huge_memory: use NOFS when allocating while splitting folios
+Date: Thu, 10 Dec 2026 14:39:45 +0100
+Message-ID: <20261210134044.974665962@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,63 +69,112 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-[ Upstream commit fe7e4ee305cf62f86e2545b7f657949399af8aeb ]
+[ Upstream commit b4f63023d7cc2cd824f982a6f76ceb462b51fed7 ]
 
-phys_mem_access_prot() stores "pfn << PAGE_SHIFT" in a phys_addr_t.  The
-shift is evaluated as unsigned long, so on a 32-bit kernel with
-CONFIG_PHYS_ADDR_T_64BIT an address above 4 GiB is truncated before
-uncached_access() compares it with __pa(high_memory).
+Splitting a file folio might allocate memory for the xarray and call
+filemap_release_folio(). If either ends up in direct reclaim or
+compaction with __GFP_FS, we can deadlock on the folio lock.
 
-mmap_mem_prepare() already shifts in phys_addr_t, so the mapping is
-accepted and then left cacheable.  PFN_PHYS() casts before the shift.
+For example, when reclaim evicts the inode through the dcache shrinker
+it can wait in truncate_inode_pages_final() for the folio that we hold
+locked:
 
-On a MIPS32 XPA Malta guest, mmap of /dev/mem at 0xf00000000 without
-O_DSYNC used the boot CCA.  The same mapping with O_DSYNC was uncached.
-With PFN_PHYS() both are uncached.
+    try_split_folio()
+      folio_lock(A)
+      split_folio_to_list(A)
+        xas_split_alloc()
+          try_to_free_pages()
+            super_cache_scan()
+              prune_dcache_sb()
+                iput_final()
+                  evict()
+                    truncate_inode_pages_final()
+                      folio_lock(A)
 
-Link: https://patch.msgid.link/20261113193812.1239880-1-ivanrwcm25@gmail.com
-Fixes: 7e6735c3578e ("/dev/mem: use phys_addr_t for physical addresses")
-Signed-off-by: Iván Ezequiel Rodriguez <ivanrwcm25@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: <stable@vger.kernel.org>
+This example requires that nothing else holds a reference on the inode,
+and can be triggered most easily with FUSE, which evicts inodes on the
+last reference.
 
- drivers/char/mem.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We really must not allocate with __GFP_FS while holding a folio lock. As
+Willy explains [1], direct compaction can also trigger deadlocks.
 
+Further, xas_split_alloc() charges the XArray nodes to the memcg, and on
+cgroup v1, memcg reclaim waits for file folios under writeback if
+__GFP_FS is set. That can deadlock if writeback waits for a folio lock
+that we hold, for example with ext4.
+
+Let's fix it by splitting folios in a NOFS scope, so callers don't have
+to care. A NOFS scope also covers allocations that filesystems make with
+their own gfp flags, for example in filemap_release_folio().
+
+On NFS, splitting folios with pending writes or ongoing writes to
+fscache might now fail slightly more often, until these writes have
+completed. On netfs, only folios that are being written to fscache are
+affected. All fairly irrelevant.
+
+This has medium urgency.
+
+Fixes: 6b24ca4a1a8d ("mm: Use multi-index entries in the page cache")
+Fixes: eef88fe45ac9 ("s390/uv: Split large folios in gmap_make_secure()")
+Fixes: 789763523fb4 ("xarray: honor XA_FLAGS_ACCOUNT in xas_split_alloc()")
+Cc: stable@vger.kernel.org
+Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Barry Song <baohua@kernel.org>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Link: https://lore.kernel.org/r/awSgk1VTUsiVQOAT@casper.infradead.org [1]
+Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-1-03cc147e1e36@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adjusted context in __folio_split() to match the out_no_memcg error path and the direct comparison with HPAGE_PMD_ORDER. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/char/mem.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ mm/huge_memory.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
---- a/drivers/char/mem.c
-+++ b/drivers/char/mem.c
-@@ -270,7 +270,7 @@ static pgprot_t phys_mem_access_prot(str
- 				     unsigned long size, pgprot_t vma_prot)
- {
- #ifdef pgprot_noncached
--	phys_addr_t offset = pfn << PAGE_SHIFT;
-+	phys_addr_t offset = PFN_PHYS(pfn);
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3867,11 +3867,20 @@ static int __folio_split(struct folio *f
+ 	int nr_shmem_dropped = 0;
+ 	enum ttu_flags ttu_flags = 0;
+ 	pgoff_t end = 0;
++	unsigned int nofs_flags;
+ 	int ret;
  
- 	if (uncached_access(file, offset))
- 		return pgprot_noncached(vma_prot);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_locked(folio), folio);
+ 	VM_WARN_ON_ONCE_FOLIO(!folio_test_large(folio), folio);
+ 
++	/*
++	 * We might allocate memory while holding the folio lock. Direct
++	 * reclaim or compaction could try evicting the inode, isolating and
++	 * locking our folio, or wait for writeback on cgroup v1, to then
++	 * deadlock on folio locks.
++	 */
++	nofs_flags = memalloc_nofs_save();
++
+ 	if (folio != page_folio(split_at) || folio != page_folio(lock_at)) {
+ 		ret = -EINVAL;
+ 		goto out_no_memcg;
+@@ -4172,6 +4181,7 @@ out_no_memcg:
+ 	if (old_order == HPAGE_PMD_ORDER)
+ 		count_vm_event(!ret ? THP_SPLIT_PAGE : THP_SPLIT_PAGE_FAILED);
+ 	count_mthp_stat(old_order, !ret ? MTHP_STAT_SPLIT : MTHP_STAT_SPLIT_FAILED);
++	memalloc_nofs_restore(nofs_flags);
+ 	return ret;
+ }
+ 
 
 
