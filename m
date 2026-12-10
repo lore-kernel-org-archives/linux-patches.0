@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916883;
-	b=i2BJ8FKPfGVWPVgoa7SPyKoWQw4e8953rPe3LK2ed2g/LRWNi5IEDVyvM6gMZck3dCmK
-	 hEvxMV1u4mfJSnQSpHYQDWku+5FSG0h6zOW2GF+h8RS9dw7+PjXn//kPTvNl9BeI38QoR
-	 1ezGLxDa0Z9u+PWg2SD5V6QG+lVUagutX3xKdDEKCQkICpyklv8k+hF2TnD5fykJHpLj6
-	 WkzOkC5WNZAGpcoMHu/ZklH3cT1hx6iTjLWdXZvRdZmt6siH2wjKhT/SWjjH4/dnmHoV7
-	 5SgA9BrZ9bw8Xlt+vrt/aRADrK4eIztvsjiuGYdOky+eORxTBH3hGl9NvS6+EcfZ3Vw==
+	t=1796916886;
+	b=Q8+BsBoIdJSpv72c03BC+0urRRqnaqmvN3CP4fQHBCWVDJrEzlGxxuznrnIuU9XbvVtx
+	 adLC81dAhzaHAwYKXfXu+018Ay/s7El/azzhHMX2v8b9orL+BpdeKimUB6ly0+0FSs6po
+	 5+LpzezbGJxePY84SYEsl5L2z7tvM3y4fGYERQEElhrfwCquZipjuVgFxfwl7/opGHiQm
+	 OhymcN27ov1lxyP5yQO74sDCE6rmVwQ0JW9emUSBPCxmSWaZy8a8g4xUE+VcXnQyyAeMs
+	 3P4qJYtOsdZOC+0M/gWV+35G4gLsjI2Lbb1xUDCQaDCejd26hK/9Dr8e7AYsk6eZ80w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916883;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916886;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hZgPR4h65NIH/zdIoB5unN2WhOUVueS6hX/jqPWCqlU=;
-	b=cTOGEHOrF7QnYkvXdVwnhRiZ+y2KiPpD3wOc7xZbVK6PnlLX6ZogJ/ySTqv2Yihq9u6w
-	 9pDswcInrgS33BTgLGqQ81wZOlmuEwpTqFm7Vd2M6uCFkK23nOXbyccMXLzbh5T27nfG9
-	 mX9uf5NwQYrNSvYNyvlpUTDD94gWrCy7U5g7hrxDHGnIOSoJQB6CWOYpjA/D9eGmXr5gc
-	 GXm4onxdwC4IJS1JpDch4v315hOyH/a4au0wb5QEe22unbsEaj2CNBi91A/WGLCLqkzTs
-	 yU/RuVHw1rJ+gNFbIQavqGK2tgicRsRzc3o60FFHxFwwmjANlqPVDXEONrgOxP7/WTA==
+	bh=f6wvRoEu5LDZgGV9YSo3+l/HXYfwbHgJdCmHdTfSFI4=;
+	b=S7GdfIZY+BubdfGguHA6nge7Cublj4w0Qa7YhShxRK74qWXMWESJ/VvbbHQBLBL1zQ/E
+	 M1/NDVk5y+z6apot8pnb3YOdkLKQpVlYJ4YhhoeRR7obR+QEXthflqtxtM8eZKcpQeSUl
+	 280eA8n+USFtSRbKLJWczm68Juow+uZpmFmLOrm/+eeoazYS9Igb/Vfs/OhSOSNnkHYKA
+	 xn9sLm5tS7FbOBtgGOTcTFmJ1k/RbZVTyuvP2lwOF7UvdHgHGnv7oCrO+ykR2SKHNecYO
+	 GtHIfWdxGdXXTxJEr1Fa4uQQDdiv3ih9OIUae83rc5TcrS9DpzBMRZZpVyNpaxKqAAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRGV+hwZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="dR9V1/Jb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 138A8606A325;
-	Thu, 10 Dec 2026 15:34:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25AEC606A335;
+	Thu, 10 Dec 2026 15:34:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRGV+hwZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636AD1F0092B;
-	Thu, 10 Dec 2026 15:34:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dR9V1/Jb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351361F0092B;
+	Thu, 10 Dec 2026 15:34:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916882;
-	bh=hZgPR4h65NIH/zdIoB5unN2WhOUVueS6hX/jqPWCqlU=;
+	s=korg; t=1796916885;
+	bh=f6wvRoEu5LDZgGV9YSo3+l/HXYfwbHgJdCmHdTfSFI4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oRGV+hwZi0KaDaW99jTvGXxj6VQpy0ox8gTyNfeL3dQI8Rj1pnzvnQxyQdfUSLvRn
-	 AKXWdd0AdOy4fY91DigHUlCjigIzkBGEABmKmHzydglXSY95lQQy5kxxyj2tBuqLoC
-	 qc+G576PoFM7ynRjOUrmQUWWFtGWaPgxFLqeDoPk=
+	b=dR9V1/JbqTGaTgEyARoH27Foq9pM8wTGqEDVU887cRa+52fsjPyrbkcBhjM0gIOtl
+	 g7ukeXcZQsfgagP8xaOU5fgVU/HAoq7F0YpzqBmXVCKF91uh0UbD1WcqJwcWjY5uN7
+	 5tVVejgA0sdbhFeZAb19DHQEVVGJOoAeBcpIjS0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Zack Rusin <zack.rusin@broadcom.com>,
+	Maaz Mombasawala <maaz.mombasawala@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 034/443] tracing/filters: Treat zero-length dynamic strings as empty
-Date: Thu, 10 Dec 2026 14:33:57 +0100
-Message-ID: <20261210134020.728944195@linuxfoundation.org>
+Subject: [PATCH 6.1 035/443] drm/vmwgfx: log MOB limits outside the manager spinlock
+Date: Thu, 10 Dec 2026 14:33:58 +0100
+Message-ID: <20261210134020.754133011@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,120 +68,128 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Zack Rusin <zack.rusin@broadcom.com>
 
-[ Upstream commit 97adb02064c6e3f378523b35563848cedbc23ec7 ]
+[ Upstream commit eee4285a8c3c918bbd21791e17f2bb261a709792 ]
 
-The regex callbacks use a length of zero for NUL-terminated strings of
-unknown size, such as the trailing buffer in a trace_marker record.
-However, filter_pred_strloc() and filter_pred_strrelloc() pass the length
-from a data locator directly to those callbacks. A zero-length locator
-has no data and need not point at a NUL byte.
+vmw_gmrid_man_get_node reports MOB limit expansion and allocation
+failures through vmw_host_printf while holding gman->lock. The helper
+formats its messages with GFP_KERNEL allocations, which may sleep.
 
-In particular, syscall entry events can contain an empty captured array
-or a failed user-string copy. Matching such a field with an equality,
-prefix, or substring filter can read beyond the record. The per-CPU perf
-trace buffer is reused, so an unprivileged counting syscall event can
-disclose bytes left by a previous kernel tracepoint even when raw
-sampling is denied and exclude_kernel prevents counting that tracepoint.
+KDE startup and desktop mode changes can reach this path, producing
+"BUG: sleeping function called from invalid context" from kvasprintf()
+while the manager spinlock is held. That's likely a separate bug
+because KDE shouldn't be using that much memory but to debug
+that properly stop filling kernel logs with warnings.
 
-Handle both locator formats through a common helper. For a zero-length
-field, pass an empty string and its actual size to the regex callback.
-This gives all matching modes the empty-string semantics without reading
-the locator's target. Keep nonzero fields and the legacy trace_marker
-unknown-length convention unchanged.
+Defer both host messages until after dropping the spinlock. Capture the
+failed allocation's page limit and roll back its accounting while locked,
+then report the error and free the resource after unlocking. Use
+drm_warn for the guest messages so they identify the device.
 
-Fixes: 10f20e9f9da9 ("tracing: Have zero size length in filter logic be full string")
+Fixes: cfdc3458db8a ("drm/vmwgfx: Be a lot more flexible with MOB limits")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261006225642.58778-1-kylebot@openai.com
-Assisted-by: Codex:gpt-6-astra
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Assisted-by: LLM
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Reviewed-by: Maaz Mombasawala <maaz.mombasawala@broadcom.com>
+Link: https://patch.msgid.link/20261029215700.3009996-1-zack.rusin@broadcom.com
+[ sashal: Replaced the missing vmw_priv_from_ttm() helper with container_of() on bo->bdev, and kept the older kmalloc(sizeof(**res)), num_pages accounting and "kB" log strings. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 38 +++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c | 55 ++++++++++++-------
+ 1 file changed, 34 insertions(+), 21 deletions(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 194116bf0c1ed..4ff941f309210 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -806,6 +806,25 @@ static int filter_pred_pchar_user(struct filter_pred *pred, void *event)
- 	return filter_pchar(pred, str);
- }
- 
-+static __always_inline int filter_dyn_string(struct filter_pred *pred,
-+					     char *str, int len)
-+{
-+	int cmp;
-+
-+	/*
-+	 * The regex callbacks use zero for an unknown-length, NUL-terminated
-+	 * string. A zero-length data_loc or rel_loc field has no bytes at all.
-+	 * Match an empty string instead of reading past the end of the field.
-+	 */
-+	if (!len) {
-+		str = "";
-+		len = 1;
-+	}
-+
-+	cmp = pred->regex->match(str, pred->regex, len);
-+	return cmp ^ pred->not;
-+}
-+
- /*
-  * Filter predicate for dynamic sized arrays of characters.
-  * These are implemented through a list of strings at the end
-@@ -822,13 +841,8 @@ static int filter_pred_strloc(struct filter_pred *pred, void *event)
- 	int str_loc = str_item & 0xffff;
- 	int str_len = str_item >> 16;
- 	char *addr = (char *)(event + str_loc);
--	int cmp, match;
--
--	cmp = pred->regex->match(addr, pred->regex, str_len);
- 
--	match = cmp ^ pred->not;
--
--	return match;
-+	return filter_dyn_string(pred, addr, str_len);
- }
- 
- /*
-@@ -845,13 +859,8 @@ static int filter_pred_strrelloc(struct filter_pred *pred, void *event)
- 	int str_loc = str_item & 0xffff;
- 	int str_len = str_item >> 16;
- 	char *addr = (char *)(&item[1]) + str_loc;
--	int cmp, match;
--
--	cmp = pred->regex->match(addr, pred->regex, str_len);
- 
--	match = cmp ^ pred->not;
--
--	return match;
-+	return filter_dyn_string(pred, addr, str_len);
- }
- 
- /* Filter predicate for CPUs. */
-@@ -895,7 +904,8 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
-  *
-  * @str: the string to be searched
-  * @r:   the regex structure containing the pattern string
-- * @len: the length of the string to be searched (including '\0')
-+ * @len: the length of the string to be searched (including '\0'), or zero
-+ *       for a NUL-terminated string of unknown length
-  *
-  * Note:
-  * - @str might not be NULL-terminated if it's of type DYN_STRING
-@@ -904,7 +914,7 @@ static int filter_pred_comm(struct filter_pred *pred, void *event)
- 
- static int regex_match_full(char *str, struct regex *r, int len)
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
+index b9e5c8cd31001..5b16985e22c63 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c
+@@ -55,8 +55,11 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
+ 				  const struct ttm_place *place,
+ 				  struct ttm_resource **res)
  {
--	/* len of zero means str is dynamic and ends with '\0' */
-+	/* Zero is reserved for a NUL-terminated string of unknown length. */
- 	if (!len)
- 		return strcmp(str, r->pattern) == 0;
++	struct vmw_private *vmw = container_of(bo->bdev, struct vmw_private, bdev);
+ 	struct vmwgfx_gmrid_man *gman = to_gmrid_manager(man);
+-	int id;
++	u32 max_gmr_pages = 0;
++	bool mob_overflow = false;
++	int id, ret = 0;
  
+ 	*res = kmalloc(sizeof(**res), GFP_KERNEL);
+ 	if (!*res)
+@@ -86,43 +89,53 @@ static int vmw_gmrid_man_get_node(struct ttm_resource_manager *man,
+ 			const unsigned long max_graphics_pages = totalram_pages() / 2;
+ 			uint32_t new_max_pages = 0;
+ 
+-			DRM_WARN("vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
+-			vmw_host_printf("vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
++			mob_overflow = true;
++			drm_warn(&vmw->drm,
++				 "vmwgfx: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
+ 
+ 			if (gman->max_gmr_pages > (max_graphics_pages / 2)) {
+-				DRM_WARN("vmwgfx: guest requires more than half of RAM for graphics.\n");
++				drm_warn(&vmw->drm,
++					 "vmwgfx: guest requires more than half of RAM for graphics.\n");
+ 				new_max_pages = max_graphics_pages;
+ 			} else
+ 				new_max_pages = gman->max_gmr_pages * 2;
+ 			if (new_max_pages > gman->max_gmr_pages && new_max_pages >= gman->used_gmr_pages) {
+-				DRM_WARN("vmwgfx: increasing guest mob limits to %u kB.\n",
+-					 ((new_max_pages) << (PAGE_SHIFT - 10)));
++				drm_warn(&vmw->drm,
++					 "vmwgfx: increasing guest mob limits to %u kB.\n",
++					 new_max_pages << (PAGE_SHIFT - 10));
+ 
+ 				gman->max_gmr_pages = new_max_pages;
+ 			} else {
+-				char buf[256];
+-				snprintf(buf, sizeof(buf),
+-					 "vmwgfx, error: guest graphics is out of memory (mob limit at: %ukB).\n",
+-					 ((gman->max_gmr_pages) << (PAGE_SHIFT - 10)));
+-				vmw_host_printf(buf);
+-				DRM_WARN("%s", buf);
+-				goto nospace;
++				max_gmr_pages = gman->max_gmr_pages;
++				gman->used_gmr_pages -= (*res)->num_pages;
++				ret = -ENOSPC;
++				goto out_unlock;
+ 			}
+ 		}
+ 	}
+ 
+ 	(*res)->start = id;
+ 
++out_unlock:
+ 	spin_unlock(&gman->lock);
+-	return 0;
+ 
+-nospace:
+-	gman->used_gmr_pages -= (*res)->num_pages;
+-	spin_unlock(&gman->lock);
+-	ida_free(&gman->gmr_ida, id);
+-	ttm_resource_fini(man, *res);
+-	kfree(*res);
+-	return -ENOSPC;
++	/* Host logging allocates with GFP_KERNEL and must run unlocked. */
++	if (mob_overflow)
++		vmw_host_printf("%s",
++				"vmwgfx, warning: mob memory overflow. Consider increasing guest RAM and graphicsMemory.\n");
++	if (ret) {
++		char buf[256];
++
++		snprintf(buf, sizeof(buf),
++			 "vmwgfx, error: guest graphics is out of memory (mob limit at: %ukB).\n",
++			 max_gmr_pages << (PAGE_SHIFT - 10));
++		vmw_host_printf("%s", buf);
++		drm_warn(&vmw->drm, "%s", buf);
++		ida_free(&gman->gmr_ida, id);
++		ttm_resource_fini(man, *res);
++		kfree(*res);
++	}
++	return ret;
+ }
+ 
+ static void vmw_gmrid_man_put_node(struct ttm_resource_manager *man,
 -- 
 2.53.0
 
