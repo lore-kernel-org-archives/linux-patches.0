@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917382;
-	b=UKufD6PqmtSCPHPm/Y0/mH/mTGFtgkbzYlpkO52nWQISKzM4+WmmpQktbarY9+z6+i6T
-	 UHd2w6UrNCgJlW6AMBRU0KTiV6BMEVLLZDrPabseGwBed4BjiMbhB8EWTsdoaGwp/j8rb
-	 BNzDiAWUkLFh7KNwLW8NpFItiJoPr6Putk8hxrq+1bqkciUhGbxYZebQHtNOO3DZqsyrz
-	 MIqajW0Qywclqr/RWdKutT8tfQqDiuHbuvI7RKAM715f0leRGm3Xpl2fZeBjvc+4Y2Dfq
-	 gqeoJbOekyZSaGme4S1EAcVYUUGR1rQoOD0/l9hP9oAsNCDYJTUYsoZTbImi/Gh4Lbg==
+	t=1796917385;
+	b=Cr0sQKIqDS6abdg9FnktNerzN2XOtECgGxiNMjJ0Ndvlw6ur6F1gPDBdwzTkFfAEGhkj
+	 YX7aas1BTStXyaT6A3dPnhjxh8q1C6/aBGTYXNU4u8+1kep6aD87M/61U6bwrsFCRXBWG
+	 FGhfQS4JiRB5+TRiIud/y4NbqbbADznvjZHqNjhh6/17hZjAn+VCyt6Y6NlpXSqjd1d6i
+	 42iu9aTX7aZNdna9nZ1EZlaS65KI3tgf/ZTFDje2o+pp+2zcrcdODBigVBMxwewEEHw5H
+	 uAJkY7tv/cvIJoMl5JFw9L3zkVs3n52SqZFxrtnb7tjwxscakxXj0hAlZeXlxE82gZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917385;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5WmDpZBCM7gV8j0L+9AePy+96f9+cDo2yVg0EkgAju8=;
-	b=BYmZqYb34waON/Yvj+VHJ43YeeEj9F7I8YrUu02f+iBhWoQHF39RJDWGdYzNoWDLLwop
-	 UtDr1hvVzcjVkSnSJE5nO6tRerWur5RNamrbc2O3phDEmjjcSUUyfQp+b0ouMM79SqD/o
-	 aj8w4trGAkcVmSjeBQ+4T1GCzCfKH+p/DnnG295XsUCNZiQuNQbpoGhXhnEwrnAxno/P5
-	 q1z05OYGDjeWhnTZnO9DoAX5bAs0lI1xQZrQqUuLc5+QnPEUshA5H7sYC7mJo3y0yjMk1
-	 RVicplaBW7ugsItMAxjP024sA6MDbFL7dbmJlQPvn8rgTi4Iyv/hsHGztTxvM4gau3w==
+	bh=CMXJn4i8S6z9o3xhqMWQFWDjuKfXoQrNsnu+Sj+F15A=;
+	b=ZJtV07ateds5KBTxcwgjRE5hkCYwAHhCNXhCc3xaRsXJDqdfn6geRf3deW7ltyCIWcbs
+	 PPBJw4yBwaPxBHu/2/s3IaszirH6se8YzAc3MFUwtyi5Z/eVBQmDLyf2ysVlC/4a3tTz5
+	 mFjY6sJoL8YVA/WTjcO4DagiuBXQh85sVGGE3DeZHU7XzZG9IKNd/WmJKWWbU8lse6+u7
+	 +I8qWEU1o5GVy+t7SbUu9Bwq2JAC9EtEtSl5S7qPfmVhaT0Ny/G22rQqJuzhN1O4v6kKh
+	 da2n/VyvrfH4vdfTY5/AG2ZMIukZxWMucyHgfaAW88IMJwniJeyMX+ilHEX6k0haZPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="AcJ/CUvd";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwtrfC1J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB734606A336;
-	Thu, 10 Dec 2026 15:43:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C57D606A31D;
+	Thu, 10 Dec 2026 15:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AcJ/CUvd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129861F00A04;
-	Thu, 10 Dec 2026 15:43:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mwtrfC1J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFC9D1F0092B;
+	Thu, 10 Dec 2026 15:43:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917382;
-	bh=5WmDpZBCM7gV8j0L+9AePy+96f9+cDo2yVg0EkgAju8=;
+	s=korg; t=1796917385;
+	bh=CMXJn4i8S6z9o3xhqMWQFWDjuKfXoQrNsnu+Sj+F15A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AcJ/CUvdE3+Lsjx7IIm3eJXrW3hgzAzXoZYZ+ulimrD8LGCWhjFAhi6MMdUYX+FPc
-	 Gkx/OLnS4i6L5hoj3GdDmyTxfiXKaiXdBnYZMfOdUOQp6wHaQ6o2ECBCXsNTvYSqmc
-	 uWOZ5JwO68RGmz6CLWvr1dSwBP4qTESlA0qm70hs=
+	b=mwtrfC1JEl/HhMNK1iHmzcnOx5vBfl6Z6RZ/QPACKuVyicvCPNRVL4dc2hM4HaKzF
+	 qrtY5PxmRVhre9wFAU2hKhaYEYJomCYpBnUL5/yf1daA/gQ2wV+7GVXmEFkgFHujLj
+	 Vs6ozf8H+Ec89gQgBowq61dRL8CER+t1Y1pi4Gcg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Igor Pylypiv <ipylypiv@google.com>,
-	Niklas Cassel <cassel@kernel.org>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 210/443] ata: libata-eh: Retry non-NCQ commands when their sense data asks for it
-Date: Thu, 10 Dec 2026 14:36:53 +0100
-Message-ID: <20261210134025.722045411@linuxfoundation.org>
+Subject: [PATCH 6.1 211/443] net: stmmac: take ownership of saved RX state at poll entry
+Date: Thu, 10 Dec 2026 14:36:54 +0100
+Message-ID: <20261210134025.748619660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,66 +70,246 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-[ Upstream commit 597be4104c4045d73979c05307fa5fc778d1dbde ]
+[ Upstream commit 26219e9402c22181f021034f127a8e278d40545f ]
 
-When a failed command has valid sense data, ata_eh_analyze_tf() asks
-scsi_check_sense() whether the command should be retried, and sets
-ATA_QCFLAG_RETRY if it should. ata_eh_link_autopsy() then clears
-AC_ERR_DEV and AC_ERR_OTHER from qc->err_mask, relying on that decision.
+When a saved partial packet completes with a poll budget of one, the
+old loop can leave state_saved and state.skb pointing at an skb that
+has already been delivered or freed. The next poll then reuses that
+pointer, causing a use-after-free or double free.
 
-For an NCQ command, qc->err_mask still has AC_ERR_NCQ, so
-ata_eh_finish() honors ATA_QCFLAG_RETRY. For a non-NCQ command, whose
-sense data comes from REQUEST SENSE DATA EXT, qc->err_mask is now zero,
-and ata_eh_finish() completes the command with scmd->retries set to
-scmd->allowed, without looking at ATA_QCFLAG_RETRY. Such a command is
-thus never retried, even when its sense data asks for a retry, e.g. a
-transient error reported as ABORTED COMMAND.
+Take the saved state at poll entry and clear the stored ownership
+immediately. Save it again only if the packet remains incomplete,
+including when the next descriptor is still DMA-owned.
 
-Make ata_eh_finish() honor ATA_QCFLAG_RETRY for commands with valid
-sense data. ata_eh_qc_retry() cannot be used for this: as qc->err_mask
-is zero, it increments scmd->allowed, so every retry would allow one
-more, and a persistent error would be retried forever. Instead,
-complete the command without touching scmd->allowed or scmd->retries,
-so that the SCSI midlayer retries it at most scmd->allowed times, like
-any other failed command.
+Track the frame-in-progress flag independently of the status read from
+the next descriptor. The old code keyed the save on the status of the
+last descriptor looked at, so a loop stopped at a DMA-owned descriptor
+(rx status not yet valid) could drop the saved error/length bookkeeping
+in stmmac_rx_zc().
 
-Fixes: 3852e3738266 ("libata: evaluate SCSI sense code")
-Reviewed-by: Igor Pylypiv <ipylypiv@google.com>
-Link: https://lore.kernel.org/r/20261030090047.407906-2-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-[ sashal: Dropped the ATA_QCFLAG_EH_SUCCESS_CMD term, which doesn't exist in this tree, so the old SENSE_VALID condition becomes an else-if after the new SENSE_VALID && RETRY branch. ]
+Drop the saved state both when the queue parameters are reset and when
+the ring is destroyed. stmmac_reset_rx_queue() is reached from
+__stmmac_open(), stmmac_xdp_open(), stmmac_resume() and
+stmmac_enable_rx_queue(); without draining it there, a partial frame
+saved before suspend (or before a queue is disabled and re-enabled)
+survives while cur_rx and dirty_rx are rewound to zero. On the resume
+path the ring is only re-armed in place: stmmac_clear_descriptors()
+sets the ownership bits and stmmac_init_dma_engine() restores the tail
+pointer, but the RX buffer addresses are not reprogrammed. The first
+poll would then resume the stale skb against a ring position that no
+longer matches the descriptors it was built from.
+__free_dma_rx_desc_resources() releases it on teardown.
+
+Apply the same state handling to stmmac_rx_zc(), which also leaves
+state_saved set when a saved frame finishes at the budget boundary.
+That path saves only error and length bookkeeping, not an skb pointer.
+
+Fixes: ec222003bd94 ("net: stmmac: Prepare to add Split Header support")
+Fixes: bba2556efad6 ("net: stmmac: Enable RX via AF_XDP zero-copy")
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+Co-developed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-1-10eae8a093a8@oss.qualcomm.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Dropped the upstream FCS-trim hunk, since this tree has no such block and its existing if (!skb) { count++; continue; } is already equivalent to the new goto next. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-eh.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 68 +++++++++++--------
+ 1 file changed, 41 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/ata/libata-eh.c b/drivers/ata/libata-eh.c
-index 21cb05e50c26a..764b5985d2077 100644
---- a/drivers/ata/libata-eh.c
-+++ b/drivers/ata/libata-eh.c
-@@ -3860,7 +3860,19 @@ void ata_eh_finish(struct ata_port *ap)
- 			else
- 				ata_eh_qc_complete(qc);
- 		} else {
--			if (qc->flags & ATA_QCFLAG_SENSE_VALID) {
-+			if (qc->flags & ATA_QCFLAG_SENSE_VALID &&
-+			    qc->flags & ATA_QCFLAG_RETRY) {
-+				/*
-+				 * The sense data asks for a retry, see
-+				 * ata_eh_analyze_tf(). ata_eh_link_autopsy()
-+				 * cleared qc->err_mask, so ata_eh_qc_retry()
-+				 * would increment scmd->allowed. Leave
-+				 * scmd->allowed alone, so that upper layer
-+				 * only retries the command if it has not
-+				 * already been retried too many times.
-+				 */
-+				__ata_eh_qc_complete(qc);
-+			} else if (qc->flags & ATA_QCFLAG_SENSE_VALID) {
- 				ata_eh_qc_complete(qc);
- 			} else {
- 				/* feed zero TF to sense generation */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 48fb226aee3ab..3287a288c4929 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -1922,6 +1922,9 @@ static void __free_dma_rx_desc_resources(struct stmmac_priv *priv,
+ 	else
+ 		dma_free_rx_skbufs(priv, dma_conf, queue);
+ 
++	dev_kfree_skb_any(rx_q->state.skb);
++	rx_q->state.skb = NULL;
++	rx_q->state_saved = false;
+ 	rx_q->buf_alloc_num = 0;
+ 	rx_q->xsk_pool = NULL;
+ 
+@@ -5093,12 +5096,12 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 	unsigned int count = 0, error = 0, len = 0;
+ 	int dirty = stmmac_rx_dirty(priv, queue);
+ 	unsigned int next_entry = rx_q->cur_rx;
++	bool in_progress = rx_q->state_saved;
+ 	u32 rx_errors = 0, rx_dropped = 0;
+ 	unsigned int desc_size;
+ 	struct bpf_prog *prog;
+ 	bool failure = false;
+ 	int xdp_status = 0;
+-	int status = 0;
+ 
+ 	if (netif_msg_rx_status(priv)) {
+ 		void *rx_head;
+@@ -5115,22 +5118,24 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
+ 				    rx_q->dma_rx_phy, desc_size);
+ 	}
++
++	if (rx_q->state_saved) {
++		error = rx_q->state.error;
++		len = rx_q->state.len;
++		rx_q->state_saved = false;
++	}
++
+ 	while (count < limit) {
+ 		struct stmmac_rx_buffer *buf;
+ 		unsigned int buf1_len = 0;
+ 		struct dma_desc *np, *p;
+-		int entry;
++		int entry, status;
+ 		int res;
+ 
+-		if (!count && rx_q->state_saved) {
+-			error = rx_q->state.error;
+-			len = rx_q->state.len;
+-		} else {
+-			rx_q->state_saved = false;
++		if (!in_progress) {
+ 			error = 0;
+ 			len = 0;
+ 		}
+-
+ read_again:
+ 		if (count >= limit)
+ 			break;
+@@ -5175,6 +5180,8 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 		if (!buf->xdp)
+ 			break;
+ 
++		in_progress = status & rx_not_ls;
++
+ 		if (priv->extend_desc) {
+ 			/* Read the extended status after the own bit */
+ 			dma_rmb();
+@@ -5251,7 +5258,7 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ 		count++;
+ 	}
+ 
+-	if (status & rx_not_ls) {
++	if (in_progress) {
+ 		rx_q->state_saved = true;
+ 		rx_q->state.error = error;
+ 		rx_q->state.len = len;
+@@ -5293,9 +5300,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+ 	struct stmmac_channel *ch = &priv->channel[queue];
+ 	unsigned int count = 0, error = 0, len = 0;
+-	int status = 0, coe = priv->hw->rx_csum;
+ 	unsigned int next_entry = rx_q->cur_rx;
++	bool in_progress = rx_q->state_saved;
+ 	enum dma_data_direction dma_dir;
++	int coe = priv->hw->rx_csum;
+ 	unsigned int desc_size;
+ 	struct sk_buff *skb = NULL;
+ 	struct stmmac_xdp_buff ctx;
+@@ -5320,25 +5328,28 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		stmmac_display_ring(priv, rx_head, priv->dma_conf.dma_rx_size, true,
+ 				    rx_q->dma_rx_phy, desc_size);
+ 	}
++
++	if (rx_q->state_saved) {
++		skb = rx_q->state.skb;
++		error = rx_q->state.error;
++		len = rx_q->state.len;
++		rx_q->state.skb = NULL;
++		rx_q->state_saved = false;
++	}
++
+ 	while (count < limit) {
+ 		unsigned int buf1_len = 0, buf2_len = 0;
+ 		enum pkt_hash_types hash_type;
+ 		struct stmmac_rx_buffer *buf;
+ 		struct dma_desc *np, *p;
+-		int entry;
++		int entry, status;
+ 		u32 hash;
+ 
+-		if (!count && rx_q->state_saved) {
+-			skb = rx_q->state.skb;
+-			error = rx_q->state.error;
+-			len = rx_q->state.len;
+-		} else {
+-			rx_q->state_saved = false;
++		if (!in_progress) {
+ 			skb = NULL;
+ 			error = 0;
+ 			len = 0;
+ 		}
+-
+ read_again:
+ 		if (count >= limit)
+ 			break;
+@@ -5373,6 +5384,8 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		prefetch(np);
+ 
++		in_progress = status & rx_not_ls;
++
+ 		if (priv->extend_desc) {
+ 			/* Read the extended status after the own bit */
+ 			dma_rmb();
+@@ -5391,11 +5404,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		if (unlikely(error && (status & rx_not_ls)))
+ 			goto read_again;
++
+ 		if (unlikely(error)) {
+ 			dev_kfree_skb(skb);
+-			skb = NULL;
+-			count++;
+-			continue;
++			goto next;
+ 		}
+ 
+ 		/* Buffer is good. Go on. */
+@@ -5465,9 +5477,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 						      STMMAC_XDP_REDIRECT)) {
+ 					xdp_status |= xdp_res;
+ 					buf->page = NULL;
+-					skb = NULL;
+-					count++;
+-					continue;
++					goto next;
+ 				}
+ 			}
+ 		}
+@@ -5539,14 +5549,15 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 
+ 		skb_record_rx_queue(skb, queue);
+ 		napi_gro_receive(&ch->rx_napi, skb);
+-		skb = NULL;
+-
+ 		rx_packets++;
+ 		rx_bytes += len;
++next:
++		in_progress = false;
++		skb = NULL;
+ 		count++;
+ 	}
+ 
+-	if (status & rx_not_ls || skb) {
++	if (in_progress || skb) {
+ 		rx_q->state_saved = true;
+ 		rx_q->state.skb = skb;
+ 		rx_q->state.error = error;
+@@ -7696,6 +7707,9 @@ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
+ {
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+ 
++	dev_kfree_skb_any(rx_q->state.skb);
++	rx_q->state.skb = NULL;
++	rx_q->state_saved = false;
+ 	rx_q->cur_rx = 0;
+ 	rx_q->dirty_rx = 0;
+ }
 -- 
 2.53.0
 
