@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914187;
-	b=MqySj7+jKkQ3hervkLC7YlPHlDLOfapwCUu4CDZ0AGIxBO/gV29OX6QeA+IECxkCtNcT
-	 TEJPr72Vo98grV/LkzFxVqSjfRs37HE4ECBlSuCqw6Mjr6ZMcsRLlvBxXKF2M8BOipefo
-	 tlPvWwtA3upYEaG/5rX/uNr+0fXxgcUw9H12eMPbOHAO8FguO9uYue3rTIOqT+hFc6h+n
-	 PP7Gc3J9JPGezOkSwOzBPaUlpx+wDN9CQc6xDQjIRRYCuSRvpktTpxXIQ2hJINV/HhDSI
-	 0aGRG3KXrcn9FHB+HFvzbJMPaS5vUiZMT4tJLuDDnKqf5Zo4RU3yN/F81Bw1++aIzzQ==
+	t=1796914190;
+	b=pGgvFY9ZCXglaz0OcgbjoUH4fdYxA+AAMHe2hJE+Jgdaj+L0EwlWxb52dQxpmXipZMt1
+	 oVslZW9U51QfSmS1I/gr5Ak2gA8fjX/n2VG5+J20iwVesD9jW3IUIOLizwWGGgTyoNvRg
+	 eTGLFm7ueW6ob+8eGat8GYr5caeDGTxyD/9j7ERrAnSdfHIYxiCGqg0bMPVY3S1eNIDdK
+	 OwbpzkVgKtLRIo0g9g5QNYt0D0JuSWhPGHtL1R9KZdPzDJ/QQiaFFNHH1Zh9+bSBIQ9qS
+	 p/5hWP1HQCJtF+9+W5ny3feDxvco7eDVQyuJhBPLxfU0B4yssDpMjrZXO/F2otajuyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cQLq5mz0OgwtmzMPV91qPexzXbpG/pe2X7BbtTN0kyY=;
-	b=vNgD1ryGW7yjCpOd/aEvUw/xLSGYAAblTrJPR/4eqNayfwMRq1iAgTyrhB0eXoN7JCEf
-	 Z+Yr8BB8WYXebHGG497fuljR3aBpW9Ni/BCK2hFsaCIx7tXSy8jm9e1ObQ/Hmit53wwW1
-	 f9l318T6UdMuxjFoOsS8n3UWhnxnT1wWqKyReSPRlZmYORrcy4oJF5TjjfueoI4E3Q55y
-	 pK68YQm1ctDBm+K6FLpeQbhQNrQVPnxI2U1lr+2Ubpwev1mr5Kk2sZDv/AcUa3+vREiPP
-	 EjvfX3QlRqdMK4TWc7z1vmUVY6PeyW9JHxbwo25m/Dum3NGNq+I83aUaQMhSe87DLAQ==
+	bh=VkEhUOP55BhaGiBFo/d5Mfkb0aIEtmAgwfDQZPfnGKs=;
+	b=LetEDwhilqE/3fYywd47Cfm0D0Aft9jHDgEYH4X7y/Ht0j2ieaFTGJfH5IvrTWhKjAV8
+	 3UeH3Zfwzh7/0/aBoxnQxAQbYSmVeq6g7IyVq9Rj52RhxmgibAYhqHEJTQJUUnZGy+iik
+	 +lN7g/NkEshDyxTsTqUJena3N6aAd8GJAQZqei7bPPIWXALfmK1MIqCEkIBvhoGtqdahl
+	 dhgR1SwGm4YbjNMSgbgIsStw7LkA3ydVRI+gEcLjnS05VnP4TKYy4e5plYfP4y+VmOzMA
+	 Jpv1R8YN9I5JcpovAtrKzl3mkBq9Sb1AZL2eUgPMQ40my7cgfiw55psZ4XW1zolxz8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFjL85ZP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7pgKXRV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC8FE606A31A;
-	Thu, 10 Dec 2026 14:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0C4606A327;
+	Thu, 10 Dec 2026 14:49:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFjL85ZP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE7AD1F00A11;
-	Thu, 10 Dec 2026 14:49:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I7pgKXRV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B79F51F00936;
+	Thu, 10 Dec 2026 14:49:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914187;
-	bh=cQLq5mz0OgwtmzMPV91qPexzXbpG/pe2X7BbtTN0kyY=;
+	s=korg; t=1796914190;
+	bh=VkEhUOP55BhaGiBFo/d5Mfkb0aIEtmAgwfDQZPfnGKs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gFjL85ZPF2mNMHEBuTanSGxvlpuX+RPthOIEr2EkfsAMOUpYlQqpdKO6aSBzFoJ3/
-	 cpS4dHP7AC/GtXMyPasNEluqNz5w9hOGWGEAqMaptI6RfnV4c8DwCrJT86DRiI2jdP
-	 Rk0dWH/LsfwPeKgGL3qSbGSWrVwiGJl9hXmjg5zY=
+	b=I7pgKXRV+VzLLRfXOO6BNVIMzLhxD2GDFrx4vKOzE2cCjfqM1xkrU2MeSCxJt2QSd
+	 lbjvmPawBs92wnQF4terZdwCnT2nc9QAjJMPUBTqkqzow/rAqjw5ngurC7cr1puH6L
+	 afK92oR59qlXTbHGBhYTwCsO5s8bsfWm4suoZkJE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohammad Harsij Sani <mohammadsaniac@gmail.com>,
-	Niklas Cassel <cassel@kernel.org>
-Subject: [PATCH 6.12 177/592] ata: libata-core: Disable LPM on ADATA SU650 with firmware XD0R3C0F
-Date: Thu, 10 Dec 2026 14:34:08 +0100
-Message-ID: <20261210134036.981910922@linuxfoundation.org>
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.12 142/592] nvmet: validate the LBA format count of a passthrough namespace
+Date: Thu, 10 Dec 2026 14:33:33 +0100
+Message-ID: <20261210134036.061999261@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -67,34 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit eca06bf5923526338291ef62501b359596d2ac9d upstream.
+commit 063f5831d8c123d28967568768cf30255741e28c upstream.
 
-ADATA SU650 SSDs with firmware XD0R3C0F drop off the bus with NCQ command
-timeouts when LPM is enabled. Disable LPM for this firmware only, as the
-SU650 has shipped with several different controllers.
+nvmet_passthru_override_id_ns() clears the metadata size of every LBA
+format reported by the backing controller:
 
-Reported-by: Mohammad Harsij Sani <mohammadsaniac@gmail.com>
-Closes: https://lore.kernel.org/linux-ide/CACeOiPg=3_wY40upkFVkWQvJouomoTF6Ro+eL_DimkunYVSUFQ@mail.gmail.com/
+	for (i = 0; i < (id->nlbaf + 1); i++)
+		if (id->lbaf[i].ms)
+			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
+
+The Identify Namespace data comes from the backing controller and nlbaf
+is a u8 in that structure, while the LBA format table has only 64
+entries.  A broken or malicious backing controller can report nlbaf =
+0xff, which makes the loop clear the vendor specific fields that follow
+the LBA format table and return an inconsistent identify structure to
+the host, e.g. a format count that does not match the table.
+
+Reject such an identify data structure and return an internal error
+instead of rewriting unrelated fields.
+
+Fixes: c1fef73f793b ("nvmet: add passthru code to process commands")
 Cc: stable@vger.kernel.org
-Tested-by: Mohammad Harsij Sani <mohammadsaniac@gmail.com>
-Link: https://lore.kernel.org/r/20261126142406.2753290-2-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ata/libata-core.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/nvme/target/passthru.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -4147,6 +4147,7 @@ static const struct ata_dev_quirks_entry
- 						ATA_QUIRK_FIRMWARE_WARN },
+--- a/drivers/nvme/target/passthru.c
++++ b/drivers/nvme/target/passthru.c
+@@ -195,6 +195,11 @@ static u16 nvmet_passthru_override_id_ns
+ 	if (status)
+ 		goto out_free;
  
- 	/* ADATA devices with LPM issues. */
-+	{ "ADATA SU650",	"XD0R3C0F",	ATA_QUIRK_NOLPM },
- 	{ "ADATA SU680",	NULL,		ATA_QUIRK_NOLPM },
- 
- 	/* Seagate disks with LPM issues */
++	if (id->nlbaf >= ARRAY_SIZE(id->lbaf)) {
++		status = NVME_SC_INTERNAL;
++		goto out_free;
++	}
++
+ 	for (i = 0; i < (id->nlbaf + 1); i++)
+ 		if (id->lbaf[i].ms)
+ 			memset(&id->lbaf[i], 0, sizeof(id->lbaf[i]));
 
 
