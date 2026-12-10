@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910910;
-	b=Qlq2CgaMHvKMXPZ1mvhCwDp9HCVkZPPK5GZpKM1Qg89JcqISCWG9tnwkK9ZGDQUAuj+c
-	 i0oe2bD9U/yhK0TPJVWMj36k0qfKbE1GWGx8frKw0IwpmvmIQ2J14LpvXnkCKurHDi5Nt
-	 4JHL8wOxI2Grl6sUwZVGA3++4Ruw9IOXg7ZJcOxAMVT+4+WTtJVLRoED7ycxKuhuXI4SA
-	 BL2J0IfnCDTHltsI93OrnNtEU1ruykGn2c0DioP+tvZHQraCBSEw6HQcY9Q1DA89fyQ+5
-	 smtbb8MC5P39ISeirYKYKVkovmyTpt4py1ne+MbNDfMh4yqwF0SgwBsh2p2CQ8qblGg==
+	t=1796910912;
+	b=2wzUtiZ3X5D355Hzz8NDOHPn8aEZwGZckOcAsuiWlI2oX8El6DS22V6hj147u84PioP0
+	 Ma8rPa5TE6BtzZbbLYxshr3/j13dIumDQn8XwZobQJLtevQRP92CbBpeWM1GVH+GbiKCC
+	 x7TXmf3S9/Y1b9x0ECecSKXmlEj0HQQanBEjh47JmyXXz5j8qkxeKIKT5XspUBMX6g57x
+	 +fxVEjHiZ0eEZqZVfM23NlwHdKkmqxLmuSRSsfUJyxENSkjMeT95ITJcUqkK9xpvYoqSF
+	 QUKfPLfyjluxmBqDb4QUDkxzPKNVZ/La4jzHYm/F1Sg9nAz7YoYHLS74wbGTaFNmHOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910912;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CixAgJbMN03kxu2yXyBpUED1ZPpzd1g1Gcmt+cLHM5s=;
-	b=Wcd3g4Pb3wOm0kUiQvFtFFKKcs+aKsgRmYnTPlT0LGNMCJsDy2z2RAFHEByRy7y0amxy
-	 3ODt7zcmw15/+a4/OhFrV4LqIBtn9m53W6fWEBnPM2AnpkvXw2MdKgTXaScmqC8kEpr04
-	 Ynq3KO0R62dyv8BJHv+aQsWk3Ezcx5giFRhLFalENGQLweyadHHU/A4oN5dkoJte+67Cj
-	 VcLx8hqLddo+QQzrjgwREDjeL3Iq5T2KW/lJ28jSE2tZW5PlpUn2+45H0OdEOWtpSM5Mw
-	 IfXmYRpk7xod6cknATqPZZR0lolkLCqC92ugmQkv2MlM5JkKDAmA7O/cdmtJQXgfCfw==
+	bh=1lDjMScH+hXPthAY9e5Qwcpr1H7QyZMrQcutwTzH7TE=;
+	b=ZKMqafJTEmskQ1CpJByVcwWmuMiujIHbmVDHCKju/RHLSm7r7Wz0kFxQv21IgM12ehQv
+	 nDubeS+ctvzMQ4+84P+sLCRNZ0O8SXZKrFWTpXKl7rZZj14NJXqlECfhd7PszTmTOdnve
+	 uLRupzmakCPMsYSiuaSkW9AC/OuXm4Iu3kIg8i5mJA460KNzvm/Z8gN14t0d3WZsPFhX7
+	 LZHYpItuFEQCzPs4i3xD0/wtDyO7TA7UYBN0D6/yHh66HfT66b54xMYwFHs2QN2EQN6eZ
+	 tNz7rQ2L85AGX4GABuuMJQEW/R38O9NOqpMPIN0DA3oDeMQzYcxVS8vfgk5XrDKd3JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0GkXgxgU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u6HXek6I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDCF606A31A;
-	Thu, 10 Dec 2026 13:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1658606A31A;
+	Thu, 10 Dec 2026 13:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0GkXgxgU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 779A81F0092B;
-	Thu, 10 Dec 2026 13:55:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u6HXek6I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1781F0092B;
+	Thu, 10 Dec 2026 13:55:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910909;
-	bh=CixAgJbMN03kxu2yXyBpUED1ZPpzd1g1Gcmt+cLHM5s=;
+	s=korg; t=1796910912;
+	bh=1lDjMScH+hXPthAY9e5Qwcpr1H7QyZMrQcutwTzH7TE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0GkXgxgUvfxNPaxptAG5Xh6jusvx6Zsmdd5lUD1HlWNMo7uJlR5WU23Vrf+j15Uia
-	 s0CkLZGARhGGmJccXihSJAPFjNOhAo2OEmJiXg4nIcmJTTu2d5Z0kanM4xiHCHOVuJ
-	 CueUw/0+MZRVWeGlNLn32KJ/gvVqtiLug/y7kf7Y=
+	b=u6HXek6IqI+Rre8liru3ozKfF3bq5XFuQ98rX3hxRElKDRJRppuKCSI91o231OImL
+	 6whe1ugRvoxwkjFD0frDn8Ks8VNmiQrPKFf4EWO0uqsVVNQwDmugFOydTW1lDYMp3C
+	 t7BSwx70jWDodvSG86JWbNrqasFr96Bkk2VcbyX8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kory Maincent <kory.maincent@bootlin.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Avi Weiss <thnkslprpt@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 243/509] net: pse-pd: tps23881: Fix reported power class
-Date: Thu, 10 Dec 2026 14:36:30 +0100
-Message-ID: <20261210134029.811245634@linuxfoundation.org>
+Subject: [PATCH 7.3 279/509] bpf: Clear invalid tail bits when populating a cpumask
+Date: Thu, 10 Dec 2026 14:37:06 +0100
+Message-ID: <20261210134030.742909333@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,65 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kory Maincent <kory.maincent@bootlin.com>
+From: Avi Weiss <thnkslprpt@gmail.com>
 
-[ Upstream commit 239610a7f309e47667a86d2870367ab7395b3a7e ]
+[ Upstream commit 12e84ae1e0bd1f221eb804ecfa2a1e2105270015 ]
 
-The driver reports an incorrect class for values above 4.
+bpf_cpumask_populate() uses bitmap_copy(), which copies the full last
+word without clearing source bits above nr_cpu_ids. Those bits do not
+represent valid CPUs, but cpumask operations that scan a whole word
+can still observe them.
 
-The power class read from the classification register is not 1:1
-aligned with the IEEE 802.3 class value. Add a lookup table to report
-the correct class.
+With CONFIG_NR_CPUS=64 and four possible CPUs, populating a bitmap
+filled with 0xaa makes bpf_cpumask_weight() return 32 instead of 2.
 
-Fixes: 7f076ce3f1733 ("net: pse-pd: tps23881: Add support for power limit and measurement features")
-Signed-off-by: Kory Maincent <kory.maincent@bootlin.com>
-Link: https://patch.msgid.link/20261123133420.708557-1-kory.maincent@bootlin.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Use bitmap_copy_clear_tail() to mask off the unused bits in the last
+copied word.
+
+Fixes: 950ad93df2fc ("bpf: add kfunc for populating cpumask bits")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/cdb1367b32ba590c822461688e96660b1ce2d035.1794724099.git.thnkslprpt@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/pse-pd/tps23881.c | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ kernel/bpf/cpumask.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 8a3bbd623412b..ac9a7687fa2cd 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -402,6 +402,25 @@ tps23881_pi_get_chan_current(struct tps23881_priv *priv, u8 chan)
- 	return (int)tmp_64;
+diff --git a/kernel/bpf/cpumask.c b/kernel/bpf/cpumask.c
+index 1336a4efa7553..203f93077a0c3 100644
+--- a/kernel/bpf/cpumask.c
++++ b/kernel/bpf/cpumask.c
+@@ -467,7 +467,7 @@ __bpf_kfunc int bpf_cpumask_populate(struct bpf_cpumask *cpumask, void *src, siz
+ 		!IS_ALIGNED(source, sizeof(long)))
+ 		return -EINVAL;
+ 
+-	bitmap_copy(cpumask_bits(&cpumask->cpumask), src, nr_cpu_ids);
++	bitmap_copy_clear_tail(cpumask_bits(&cpumask->cpumask), src, nr_cpu_ids);
+ 
+ 	return 0;
  }
- 
-+static int tps23881_class_table[] = {
-+	0,
-+	1,
-+	2,
-+	3,
-+	4,
-+	0,
-+	0,
-+	0,
-+	5,
-+	6,
-+	7,
-+	8,
-+	4,
-+	5,
-+	0,
-+	0,
-+};
-+
- static int tps23881_pi_get_pw_class(struct pse_controller_dev *pcdev,
- 				    int id)
- {
-@@ -416,7 +435,8 @@ static int tps23881_pi_get_pw_class(struct pse_controller_dev *pcdev,
- 	if (ret < 0)
- 		return ret;
- 
--	return tps23881_calc_val(ret, chan, 4, 0x0f);
-+	ret = tps23881_calc_val(ret, chan, 4, 0x0f);
-+	return tps23881_class_table[ret];
- }
- 
- static int
 -- 
 2.53.0
 
