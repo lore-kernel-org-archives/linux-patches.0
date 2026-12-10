@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917243;
-	b=CxlVsTbLwPWjdmw7zFzHki7gYigNNE97w/f1c519Wd+FUAkN7qltI61StZVBmTAtIyqP
-	 WWUmPDSGyO7MKcgcaS4BbLDc8NjlL72mc/69qGDqVINEFvAIkxayT+pzB7zra/3JkbPVi
-	 l/wHnL/v+KaXS6nE8KOtUN5wF4WIktJKzsuWORBt0YgZzQo7Ba/XsNAdRNsIDiNF8c11V
-	 qEgexGMJl7rzjWzd45UlmB/4SvxgKaJbRygKKmIrMkb6mBkhau73jF7rrTPS9IogvfP8H
-	 pAsFyhOc6Whp2lE6+g5ryb7pYj4c/7Pg5+V3tDfh3T2THu4Q//yhOTFpjZO4DFjfD7A==
+	t=1796917246;
+	b=fP3nuk/8Sau2maabNtRKgKoxgAxX2oE5Uo1Ij32U9dD65Q9vvP5+eQeM7eBck6R6fEPB
+	 5m3G1UUEAETk4UOXKBnTeyNb5nS1bqd+FzuhDfpjJlLsUMkKBH/pgIPhs86pcr83REhZB
+	 JMvyoLl79BPxrEDbL+sbZk2+wfFW/R6DcvJHhV4YVCIj1Wh/4SZ9MofJhpU7dKPuRH+oQ
+	 B8rcI6kSRaWH8b9KlLdPDOlJ3Up0WtVXlYnWiFNADTLPU60euDjRaXPRi50+3an/UsIOK
+	 pNw3QL5h3UqUFIHZvh1mqUkMNtt5CjWbHBhiNXm6X2iEX26L0r93fNhidEbKpSQE95g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YMNbOpgIypF3sUFzUhUtHaXlgWNm5JJ609nPSxD8dkg=;
-	b=f3JF/etmS/FechVpc4Y7Q27DbgaLTzZFI/Fvjhyj/q5fA/N0K88YuylUw8sRqv6geOcf
-	 Kmed7sGZJ5kw7KP1AlQdXHzmjEznWbVUbEVvkgjye9rCGUYsZH8hR9vUBLtrv5zXmYaYA
-	 K+L+MokaUD0l88ktk1VMG58SqYeSre5e7SE+IfW6qm/mKicSf1Dzvu+hcBw4S1hnDR5zS
-	 eQZqSqniEn0ic9QdaWxcxdUtfQ6EjMfxm/PWs4yCdTJBFcPT9Fd530blIYKdQvhsQqa9G
-	 5W6WTKiJDFvn6CPhN32FiCBL60LCpRbHt7IwwG8GRa0LslO4OKR/C3zPbob77ZffEPQ==
+	bh=SBmAFovdpw5ylPlBfzjWaMFGnpYYOlml2uZo/MvKXmE=;
+	b=4XF72d/yvCkRhcsghqMzjcx0NAW/p6jBlGs+qaB2Yuyz+7mtzQuRsVHsrvZ4eprCDtW1
+	 mgXakb2MBK3G8FkAon4sr8uqjdD0NEOus1KgiwfigiXZkclnhFSfpOJN00GtcPrQK5wyV
+	 rsbjeTEcDrfPltHH2PRMceKe6szIWvQi5kkZfYnM0JHT7IY7xLFkWa32DoFLNKvCq+8Y2
+	 IhasKsyfLOBvD9u9HqUDeCDVzdqkUjYPD+eP0Pw1i3Vv+n1NFVnwWWZxMnrXkoEhbQEyC
+	 a0VCPZYwmcjhHgyZBs7g4AZfQAGYqj9blgvYe4qVePEL0ZqvNXfm6lR0FoAgIFbKFWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pl3J5sCw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nB+osuJv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BC41606A33B;
-	Thu, 10 Dec 2026 15:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92F6D606A32D;
+	Thu, 10 Dec 2026 15:40:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pl3J5sCw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F69C1F0092B;
-	Thu, 10 Dec 2026 15:40:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nB+osuJv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78DC61F00A04;
+	Thu, 10 Dec 2026 15:40:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917243;
-	bh=YMNbOpgIypF3sUFzUhUtHaXlgWNm5JJ609nPSxD8dkg=;
+	s=korg; t=1796917246;
+	bh=SBmAFovdpw5ylPlBfzjWaMFGnpYYOlml2uZo/MvKXmE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pl3J5sCwIud/cb37l3iDSXOFCWWYWYr/FoGk41eL1YzUGD2jjshF7CWfAINRZpa6/
-	 jxNrBhvzR69JC1GRESSytu0DafGVLz9Nc0TjjU3c5Q4x/1bG85OJ3nsE59BEvgHr+n
-	 D9fJnf9n4EnRKvGTmgJqul6c/C2QG/IyYe/rIAMo=
+	b=nB+osuJvt50uJn6cQZi/qfYOGlmA3LDGs3HtsSHgAunbt4jO6KLq0GmEEPh3A2Vnr
+	 ahSZQeMdaFA5+P1zarZtGIm/8vR29ldBnxYv9e/CyBq4hUYHXW+49lEAfF8LfYojkD
+	 er8qfo9H3XAtUEY3rvofrsuq5Z6J4i5C/f0RRcxs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Elad Nachman <enachman@marvell.com>,
-	Willem de Bruijn <willemb@google.com>,
+	syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com,
+	syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com,
+	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
+	Fernando Fernandez Mancera <fmancera@suse.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 144/443] net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
-Date: Thu, 10 Dec 2026 14:35:47 +0100
-Message-ID: <20261210134023.881428480@linuxfoundation.org>
+Subject: [PATCH 6.1 162/443] netfilter: nft_synproxy: only handle pure SYN and ACK packets
+Date: Thu, 10 Dec 2026 14:36:05 +0100
+Message-ID: <20261210134024.374284940@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,63 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-[ Upstream commit ab65bae7b4d788b83dbe349ecc0b5dd7aa902b6f ]
+[ Upstream commit b3d348de3e99733c0791740914ad387e25145243 ]
 
-prestera_rxtx_xmit() is invoked directly from prestera_port_xmit(), the
-driver's .ndo_start_xmit() callback, whose return type is netdev_tx_t.
-When skb_cow_head() or prestera_dsa_build() fails, prestera_rxtx_xmit()
-returns NET_XMIT_DROP (0x01) without freeing skb.
+nft_synproxy treats any segment with SYN set as a client's initial SYN
+and any segment with ACK set as the client's final ACK. A SYN-ACK thus
+gets answered with a fresh SYN-ACK cookie.
 
-Because NET_XMIT_DROP (0x01) is less than NET_XMIT_MASK (0x0f),
-dev_xmit_complete() returns true and dev_hard_start_xmit() assumes the
-driver has already consumed or freed the skb, leaking the packet buffer.
+If that reply is routed back to the same host, e.g. to a peer address
+covered by an address on lo, it re-enters the input hook, is answered
+again, and never stops. Every such SYN starts its own endless loop over
+the loopback backlog, so NET_RX softirq keeps the CPU busy and memory
+fills with skbs and rtable entries until workqueues stall and the
+machine OOMs.
 
-Free the skb with dev_kfree_skb_any(), increment the core tx_dropped
-counter via dev_core_stats_tx_dropped_inc() (so .ndo_get_stats64 reports
-the software drop), and return NET_XMIT_DROP.
+Use the same flag checks as ip(6)t_SYNPROXY: SYN without ACK, FIN or
+RST is an initial SYN; ACK without SYN, FIN or RST is the client ACK.
+Anything else falls through to the next expression.
 
-Found by enabling Clang's -Wassign-enum on an x86_64 allyesconfig build,
-with AI coding assistant help to audit the warning and prepare the fix.
-Build-tested with LLVM=1 W=1 (-Werror); not runtime-tested on Prestera
-switch hardware.
-
-Fixes: 501ef3066c89 ("net: marvell: prestera: Add driver for Prestera family ASIC devices")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Reviewed-by: Elad Nachman <enachman@marvell.com>
-Link: https://patch.msgid.link/20261122045305.17511-1-irogers@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Reported-by: syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d7795c8487ca4e20ed88
+Reported-by: syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d0d2f1a65f45b319d25d
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/marvell/prestera/prestera_rxtx.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/netfilter/nft_synproxy.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
-index 9277a8fd1339d..a5b67f47064a8 100644
---- a/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
-+++ b/drivers/net/ethernet/marvell/prestera/prestera_rxtx.c
-@@ -811,13 +811,18 @@ netdev_tx_t prestera_rxtx_xmit(struct prestera_port *port, struct sk_buff *skb)
- 	dsa.port_num = port->hw_id;
+diff --git a/net/netfilter/nft_synproxy.c b/net/netfilter/nft_synproxy.c
+index 08e9e1416b87c..0474c76202dc3 100644
+--- a/net/netfilter/nft_synproxy.c
++++ b/net/netfilter/nft_synproxy.c
+@@ -52,13 +52,13 @@ static void nft_synproxy_eval_v4(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
  
- 	if (skb_cow_head(skb, PRESTERA_DSA_HLEN) < 0)
--		return NET_XMIT_DROP;
-+		goto drop_skb;
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack(net, skb, tcp, opts,
+ 					     ntohl(tcp->seq))) {
+@@ -83,13 +83,13 @@ static void nft_synproxy_eval_v6(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
  
- 	skb_push(skb, PRESTERA_DSA_HLEN);
- 	memmove(skb->data, skb->data + PRESTERA_DSA_HLEN, 2 * ETH_ALEN);
- 
- 	if (prestera_dsa_build(&dsa, skb->data + 2 * ETH_ALEN) != 0)
--		return NET_XMIT_DROP;
-+		goto drop_skb;
- 
- 	return prestera_sdma_xmit(&port->sw->rxtx->sdma, skb);
-+
-+drop_skb:
-+	dev_kfree_skb_any(skb);
-+	dev_core_stats_tx_dropped_inc(port->dev);
-+	return NET_XMIT_DROP;
- }
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack_ipv6(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack_ipv6(net, skb, tcp, opts,
+ 						  ntohl(tcp->seq))) {
 -- 
 2.53.0
 
