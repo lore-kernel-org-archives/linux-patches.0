@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911083;
-	b=TmO2cSnDIcfT2yF0HejIRInX0DrTfVSqOo0MH1SZ6MgUEjjDjqkw3Pz/i8UiiVmm9wdh
-	 pwRwqxBzpcaA/3QrczBWyVr7J/UClaaG+YsxaO5ZapHlDzY6RvNlY2aKnNDCO+C7VDzDK
-	 i9j4B8zSC1ayzZe/Fwo9AOKH8EjMheOVf0RyghI37P7+WbdKyJDYjzqnPqG9iNzNxzKlk
-	 Tw90Q/Rcunn+//dtPmKfCpOM+nSj+oLPEKwdpilpmFFwZOzm7jKlER3KiVvvInytmXlWt
-	 bxaSR/nqSk1bS09eHmsfU6Juwh05MHqNXy85aADcunbL25qBIR0J+RBwOtwi5rpKHPQ==
+	t=1796911085;
+	b=aRulodrSkOjOUm6gEGrSL33UA+r7JMhHA1kaC4y+qy6IrhkSzJ6qiYEoFK+TaoNEVgp5
+	 Fh2J8D5m2RyrSLyErStmE7PkftkUnKPtHJ79Xa6/bqGUw3ZhOm3oO4I8OlQTTBABbM7Jn
+	 eiDK6+sRQlcqWe2PqHTKq428mZZhY5H5o/r98rNfhm8dQCVwo5Wm/jeP0NOem+CdnO+fV
+	 IZkE684O+Eq2Ie4rSdPo1cgZ8KWrVvnTmM2bOcaTULQRVsz26IPhTBkLhthb+Rl7eerD2
+	 xpe8BIM9up6gIb3DfYZvmTP8YfFxNbIBU2BBwZ7FAcKKZo+pYoQM/4GLAph6ORCn5Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=apB6XuupCZuy/QV6gc1xtlljctCNGCgO3bjrjNOKevA=;
-	b=E623FI47pD10IiNWma6mmxDeMBDDJ69CkMRVWL6iwcqKuEQFXmScfl9KXPNDcPpnXa1S
-	 p+2VU9Ky+hLSJ16EO6VFFr331/qy7Mx3nvTWkPPgZoZInjXmuqyPo/Y1b/28EkecDZBkO
-	 nm5t72MOUpFgBAL+DQlZ8ixyclXdWlC+A1nKkJVLQvSgPa0wEPVqT4ngZzTrIpcdjWC5W
-	 JxzI6hLXRmXMhPn2o09fT6qiuqRNv8G56rLdmT4HhWI1tj4OL224bsq1sCNFOesWUmNLK
-	 v8ec4RPhHWd0RJ4LyPrXnbYJ+yKO7c5CPZ0BsOI4xXaG9xpqaD00ZvvAGTx4jy1IptQ==
+	bh=1TllGanXVH73F80DZR/lNmQbJ4n7E47IlFk2D039RDQ=;
+	b=aF8A432cDGclfQa40KF/5YFjxnaSDS6crxKWCkr25lBsrem1GA09adt1o5xWTkBAay0c
+	 7PEXdGhbmVsgL8M+itjp2jrGQ9Q2ir0xOoAV7nkU2xsefB0KR5oFyoPj+fPflUh89AV7S
+	 YVsQUdGGoygzM+owty9fpNe3ZyY9li4c5JGUuaMokeVhdt0Nme5CHAKjdhYKcomHpp/OL
+	 RmkfuL7o038qh1SlZys7GMObslzYr2VNZc+dn/FzQQ+CL4YXJRA+DY4iPf6sgNKCof1qn
+	 SKJxveU4luCUbzqHgLJxgvi4J+nwnyCb6O7NOStq58Ct2W0j01sZDdD0UWuE2g1eGrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6kaYEaU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTEbnz0J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3D4606A31D;
-	Thu, 10 Dec 2026 13:58:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50CA606A31A;
+	Thu, 10 Dec 2026 13:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6kaYEaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B8911F00936;
-	Thu, 10 Dec 2026 13:58:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTEbnz0J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF3A1F0092B;
+	Thu, 10 Dec 2026 13:58:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911082;
-	bh=apB6XuupCZuy/QV6gc1xtlljctCNGCgO3bjrjNOKevA=;
+	s=korg; t=1796911085;
+	bh=1TllGanXVH73F80DZR/lNmQbJ4n7E47IlFk2D039RDQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z6kaYEaUU9yspu78Mui+p8WimahVxqO3tWJ5A543tnE9t4Eo+46zVASw02WCiCbo5
-	 xUHPgj9Gpqv4VKs9hwE9ZRi29Ipx18f9zJJrFv5jins6dsps9d/e7PK/dPdR2yqfTd
-	 R6Z3h8LIgHp10l/adLvz8os+ZQYIZf9VE4Ge8HaQ=
+	b=yTEbnz0JsdbuzBy8wIpKmdg5fMma0tzuSAwDnqSjghntv6Jr1x+eTCL0qGfjMJBpV
+	 nvDwqH5zkQt+xN0i1E0bMq/mTYRQwV6POmVyfCM/eJOtdDAFlTAIbXcewbmo1LrHcV
+	 EGE/pNTcW33thpnE/EGmxZVJNvHeytNopU5jDVgM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Bommu Krishnaiah <krishnaiah.bommu@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 342/509] drm/mediatek: Initialize ret in mtk_drm_of_ddp_path_build()
-Date: Thu, 10 Dec 2026 14:38:09 +0100
-Message-ID: <20261210134032.416395585@linuxfoundation.org>
+Subject: [PATCH 7.3 325/509] drm/xe: Hold a fence reference while waiting for migration
+Date: Thu, 10 Dec 2026 14:37:52 +0100
+Message-ID: <20261210134031.965971761@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,46 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
 
-[ Upstream commit 006c69fd0b6f7204da97aef8fc7ba05f2c597d80 ]
+[ Upstream commit 9380796af998e82fc9165ccd98c6876a1afddac3 ]
 
-of_graph_is_present() returns true when a port or ports node exists in
-Device Tree even if it has zero enabled endpoint children. In that
-case, for_each_endpoint_of_node() in mtk_drm_of_ddp_path_build()
-executes zero iterations and 'if (ret)' evaluates an uninitialized
-stack variable, aborting probe with stack garbage.
+xe_migrate_wait() reads m->fence without job_mutex, while migration
+submissions replace the pointer and drop the previous reference under
+that mutex. A concurrent replacement could leave the waiter accessing
+a fence whose reference has been released.
 
-Initialize ret to 0.
+Take a fence reference under job_mutex, then wait and release
+the reference outside the lock. This protects the snapshot without holding
+the submission mutex throughout the wait. Callers must still quiesce
+submissions when they require the migration context to be idle.
 
-Found via Clang -Wconditional-uninitialized on an x86_64 allyesconfig
-build. Verified by building drivers/gpu/drm/mediatek/mtk_drm_drv.o
-with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized; not
-runtime-tested on MediaTek SoC hardware.
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
 
-Fixes: 4c932840db1d ("drm/mediatek: Implement OF graphs support for display paths")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261119171053.1537233-1-irogers@google.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Bommu Krishnaiah <krishnaiah.bommu@intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261120070822.3834209-2-krishnaiah.bommu@intel.com
+(cherry picked from commit bf8dbfda7968df072e703d8742d6f53d733af71e)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_drm_drv.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/xe/xe_migrate.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_drm_drv.c b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-index dc8e3e917dd77..99cacbe34ee74 100644
---- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-+++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-@@ -1006,7 +1006,7 @@ static int mtk_drm_of_ddp_path_build(struct device *dev, struct device_node *nod
- 	struct device_node *ep_node;
- 	struct of_endpoint of_ep;
- 	bool output_present[MAX_CRTC] = { false };
--	int ret;
-+	int ret = 0;
+diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
+index f79d0047bec69..80e3b481188bd 100644
+--- a/drivers/gpu/drm/xe/xe_migrate.c
++++ b/drivers/gpu/drm/xe/xe_migrate.c
+@@ -2091,8 +2091,16 @@ xe_migrate_update_pgtables(struct xe_migrate *m,
+  */
+ void xe_migrate_wait(struct xe_migrate *m)
+ {
+-	if (m->fence)
+-		dma_fence_wait(m->fence, false);
++	struct dma_fence *fence;
++
++	mutex_lock(&m->job_mutex);
++	fence = dma_fence_get(m->fence);
++	mutex_unlock(&m->job_mutex);
++
++	if (fence) {
++		dma_fence_wait(fence, false);
++		dma_fence_put(fence);
++	}
+ }
  
- 	for_each_endpoint_of_node(node, ep_node) {
- 		ret = of_graph_parse_endpoint(ep_node, &of_ep);
+ static u32 pte_update_cmd_size(u64 size)
 -- 
 2.53.0
 
