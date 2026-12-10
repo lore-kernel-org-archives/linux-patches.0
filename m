@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911046;
-	b=Sy2O+kCBKm//Cuc6a4eV1EvtAz5gNcZ8+CZguqKAZtcHMjOcCohFxzjIkBrs7+xUf3MA
-	 jikJ1JVAYOu/7j+UNcNFDU4CTiMSd/v5i6h/svHF5RKs39hbS3VuitStEi0gjhLEjWieK
-	 DalG47APNV6v61P/L+gB12TyiIgpRd7585RlbugsdqgQGLNMs8B0MfeS3Zt6xgvFmkkvJ
-	 0YqAEx+d1tz0zAAOhmUVDbrgj1+PwlR/KTgP4CjG4rXsa0W7szrwUfkWRV0ZBSu6lbfs1
-	 jnL5UPE711fLXb+rnUtOlPJIPpO4eQ+mgQRDBYBfLheT3YYnb+L6oSl4KBRwrjE/4vA==
+	t=1796911049;
+	b=YNGm04JbEYX4XZ3jXrXb21KK9qB/9DbC5b2iaKo6/0Ytm3oGub3qe3clCWnngjIYBQCc
+	 DK3vwq2Al8eQJ7sOz5GmeTMQXL93HIUPFlLcalV0H6UtlnfiX5uFYMmniayVh8FxfEoKe
+	 MmJ3OKd07ZWO6osNoHXkm1VoW+Xv/Mb9Nh0aPQ9Y8WGXh1xN0PZvGhk8FPyBMXjG+RGsT
+	 COdSurZuM9BahT/Gw/8WdsjxqKpu8EEsX4ZG3pr6mk2hV/O+fO6H8w1UTZ04k5qNZmYNV
+	 UbXcoPoQH2lqw79u96mHJOmxVjC1tmf1gYEYZMikt7k2ts3QPXPAVEwgGsxPtIueqiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w2IJLpp+zNj+cnOzQhMvIJnqpplkdpWEvF0mfZJx2eA=;
-	b=MU9iGXW3OOjv/S0yAJTGxn7aYUJy8FOg/ofxbAu/QhjwdJuNy9uaw0pTQqtx++wmIgzG
-	 qWVtt2fBEUdcVKjg/B1sqFM/F5pntM/4ildemJkMv8vRsIDgx1ni+X+5Qk6EmGc5NyzNQ
-	 Ivs7Iwnvk6SvD97dzJka3sQPR+G21AtvCLN3SZdmOVgSd4D30fEefi53BSv2TTgUeGeGI
-	 lwkYJzvHVzfNsyQatEac+kHtSREeRnYb2QtpMmWiQAzc6Tfh6y4hfS24PgEGpNPEKu9aQ
-	 E7LwHs37hBK++Gv1KZfMv9TkYWuF8nwpDe2XlaRad7Lyvdu6rV+r2fKTwTT5ZrLHB2A==
+	bh=dXTko5N96KY+edRNk96A+E7deRSy+xSIba5LHzy4If8=;
+	b=TSQNp4RJG7tbu06SbJIxU7FhxeANEGIeFfUEvt152emC9SG4dhyNsmQmCI8/P1ypDDHZ
+	 mo3UdfuWKXHr1VqVi7bQUkP+t5o7AUmfxqMrfKJvbSqRkHC3OB7xyfknfjOsZgn0I640R
+	 JF86LDgC6GQpVzSgqt2bkBb//61NIepDoZextAx6arX4MwTF/8Y+75urgYclR5zHr5yDt
+	 DzjCS2F1RwClkjKlsdbBDClAIaigloFisBYQc0Ra46Yr9ZIBY6RsQ53A48hXLBosoo1nk
+	 H6M6/WEuwyhtZ739l8ZmUd+o+5ehHtNXpn2aE9oYNVKSzdyxtq7Nxqy4VyGBm7se+DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xd9vSJg1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6u6CAeh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D6C606A331;
-	Thu, 10 Dec 2026 13:57:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D30A606A31A;
+	Thu, 10 Dec 2026 13:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xd9vSJg1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB76D1F00A04;
-	Thu, 10 Dec 2026 13:57:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6u6CAeh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7228C1F00936;
+	Thu, 10 Dec 2026 13:57:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911046;
-	bh=w2IJLpp+zNj+cnOzQhMvIJnqpplkdpWEvF0mfZJx2eA=;
+	s=korg; t=1796911049;
+	bh=dXTko5N96KY+edRNk96A+E7deRSy+xSIba5LHzy4If8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xd9vSJg12gnbezp0l4gVEpFU0ew8d9mcN6i8Dj5RBiI1cV4cjNaa/F5SaMjInHHSt
-	 vUSAC1ANc/ItMHf8zzOywvrrEBLq2v2Rb+YUV6bxU3GD+YH5SqLnk2BFI/D7148zik
-	 xuXhMFZqhb1THUOEXoikoAd+Bc8Gzsn7LL/GeJTQ=
+	b=z6u6CAehZfep8XdC5JbG6ad8KmMGijezpZvbPqttu562y5PX+m63mEHFomE509bJq
+	 yVitSEtcO8ARXigVncIRCgKOF55KXDdfgINzpwotQ6tNpsJh46adX0/41xi8vKRAPz
+	 eW7zpY1yJ0FQjulg1WWgTYc49ru1ST8uEo48GkNc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Ding Feng <dingf3ng@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	Fengnan Chang <changfengnan@bytedance.com>,
+	Christoph Hellwig <hch@lst.de>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 289/509] statmount: retry an overflowed seq buffer before any other check
-Date: Thu, 10 Dec 2026 14:37:16 +0100
-Message-ID: <20261210134031.008157548@linuxfoundation.org>
+Subject: [PATCH 7.3 290/509] iomap: disable I/O polling when direct I/O must wait
+Date: Thu, 10 Dec 2026 14:37:17 +0100
+Message-ID: <20261210134031.035960928@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,75 +69,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ding Feng <dingf3ng@gmail.com>
+From: Fengnan Chang <changfengnan@bytedance.com>
 
-[ Upstream commit d9a8b561f8d3954b6973b4251d892e3a029ec7e1 ]
+[ Upstream commit a302736c8c0a9311280ee6b354eb10776bf68f2d ]
 
-statmount_string() checks whether the seq_file overflowed only after
-two earlier returns, and both can hide the overflow.
+With IOMAP_DIO_FORCE_WAIT, __iomap_dio_rw() waits for the bios of an
+asynchronous kiocb in the submission path. That wait does not poll, and
+the caller, such as io_uring, cannot poll before __iomap_dio_rw()
+returns.
 
-The size check runs first. After an overflow, seq->count equals
-seq->size, so every buffer of up to sizeof(struct statmount) +
-seq->size bytes gets -EOVERFLOW, and the retry with a larger seq buffer
-never runs. The result can still fit in such a buffer.
-statmount_mnt_root() and statmount_sb_source() write escaped strings
-and unescape them in place, so the escaped form can overflow the
-3 * PATH_MAX seq buffer while the final string is much shorter. A bind
-mount whose root is a 3765-byte path of spaces needs a 4.3 KiB buffer,
-but STATMOUNT_MNT_ROOT fails with -EOVERFLOW for every buffer up to
-12800 bytes and succeeds from 12801.
+Such writes usually do not poll, because a mapping that needs
+completion work clears IOCB_HIPRI. But IOCB_HIPRI is only cleared once
+that mapping is reached, and a bio for an earlier mapping may already
+have been submitted as polled.
 
-The early return for a string that emits nothing runs before both. The
-NUL written after a string that ends one byte before the end of the seq
-buffer leaves seq->count == seq->size. The next string then emits
-nothing, and the early return drops it with no error and no retry. With
-a tmpfs mounted on a 12278-byte path, statmount() for
-STATMOUNT_FS_TYPE | STATMOUNT_MNT_ROOT | STATMOUNT_MNT_POINT |
-STATMOUNT_SB_SOURCE returns 0 without STATMOUNT_SB_SOURCE.
+For example, an ext4 unaligned write that covers a written block
+followed by an unwritten block needs sub-block zeroing, so ext4 passes
+IOMAP_DIO_FORCE_WAIT. The bio for the written block is submitted as
+polled, and the task then waits for it without polling. On a poll
+queue the write stalls until the request times out; NVMe then reaps
+the completion from its timeout handler, after 30 seconds by default.
 
-Check for the overflow before both, so the string is regenerated in a
-larger seq buffer.
+Like synchronous kiocbs, do not poll the bios if the caller will wait
+for them: clear IOCB_HIPRI before submitting any bio.
 
-Fixes: 68385d77c05b ("statmount: simplify string option retrieval")
-Fixes: 75ead69a7173 ("fs: don't let statmount return empty strings")
-Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Closes: https://lore.kernel.org/all/179552693473.1490262.10477620788152048784@gmail.com/
-Suggested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Signed-off-by: Ding Feng <dingf3ng@gmail.com>
-Link: https://patch.msgid.link/20261125-statmount-retry-v2-1-dingf3ng@gmail.com
-Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
+Reproduced with an io_uring IOPOLL write of 4 KiB at offset 2 KiB to
+such an ext4 file on a null_blk device with poll queues: the write
+failed with -ETIMEDOUT after the request timeout. With this change it
+completes and reads back correctly.
+
+Fixes: 9650b453a3d4 ("block: ignore RWF_HIPRI hint for sync dio")
+Signed-off-by: Fengnan Chang <changfengnan@bytedance.com>
+Link: https://patch.msgid.link/20261201034922.203226-1-changfengnan@bytedance.com
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/namespace.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/iomap/direct-io.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/namespace.c b/fs/namespace.c
-index 57ad45c1af9bb..61f410f866a71 100644
---- a/fs/namespace.c
-+++ b/fs/namespace.c
-@@ -5834,6 +5834,10 @@ static int statmount_string(struct kstatmount *s, u64 flag)
- 		return -EINVAL;
- 	}
+diff --git a/fs/iomap/direct-io.c b/fs/iomap/direct-io.c
+index 06566073a88c4..b0feb3bb8266a 100644
+--- a/fs/iomap/direct-io.c
++++ b/fs/iomap/direct-io.c
+@@ -733,6 +733,9 @@ __iomap_dio_rw(struct kiocb *iocb, struct iov_iter *iter,
+ 	dio->submit.iter = iter;
+ 	dio->submit.waiter = current;
  
-+	/* signal a retry */
-+	if (unlikely(seq_has_overflowed(seq)))
-+		return -EAGAIN;
++	if (wait_for_completion)
++		iocb->ki_flags &= ~IOCB_HIPRI;
 +
- 	/*
- 	 * If nothing was emitted, return to avoid setting the flag
- 	 * and terminating the buffer.
-@@ -5845,10 +5849,6 @@ static int statmount_string(struct kstatmount *s, u64 flag)
- 	if (kbufsize >= s->bufsize)
- 		return -EOVERFLOW;
- 
--	/* signal a retry */
--	if (unlikely(seq_has_overflowed(seq)))
--		return -EAGAIN;
--
- 	if (ret)
- 		return ret;
+ 	if (iocb->ki_flags & IOCB_NOWAIT)
+ 		iomi.flags |= IOMAP_NOWAIT;
  
 -- 
 2.53.0
