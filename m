@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915401;
-	b=y7dqSJq6ha3LSNUGZvNTXU+knzjuHQpW7IRB1jSidXbZ4Jr6RE7LWQzRvekaHMF78ja3
-	 7O3eHaVJkbrOdYhM8dkzHdblBEnLO4dpo3PrbqxX7es4Pq7hSYFBbrI9V7AXsJ/H1TD6g
-	 Z4iNIyZZzVy31JBvv+6szB0t6KmLAtonBTksxw+VU+Ehv30cvOUfFjTRjjHJfO93peGAM
-	 Go4StGvSb7KOiGDecQ+YBN33teiBC1xt3Iac3p41UR2wsIZoM7H2Zn1HCGl//GO9S47Zi
-	 Kvd8B6sl2fKe+Quaz81A+//6EVfC74f5lmtHnKJCECCsd+s7HPSfh9UVElHYVIdZfwg==
+	t=1796915407;
+	b=T5Lh6aAYpYu2ZQiBJJFSsojlemwb2zIVAyPhToa0OReBanmYenf0Zn/5A7PT7g2kqsv6
+	 mLxfKz0EiGUQJDCTt7TvVf/C7xZjJRW7YJbkf1Jbd7fNObA9eawHDk1xlcE14aD41SRp6
+	 E3crPy2rm3Tjnb3Mro9ZavvEgamrh8+H5nyT3Q84bvOYaIXa8t1VuLjkq6U4kfyjKon8t
+	 Z3kaCNlvSH439/A53KTBnmj5+oTar2TDKijBl0styEQMCwmhBYUTCG/8tTeDJG5bcKccL
+	 FPbQGRzvJeJNadAz068NNQ8XRX5x0W/UdyaHonBpfCjOw7jmtohAP2B0bG5vIEXgejg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915401;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915407;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UKGR7zGBB0r+7ypmDnvBAxzQcw8w9kXR4uD1aILrHm4=;
-	b=TWoWbWdawSWZMm+AqCWGOHDgPcosHNexGPqYJyNfydXGT40wDAyD96VkyvGC9tdE1eAQ
-	 J7SEVeZFW5KPmqGIdzpMsJhUDzGOtW2WsrOn4LNlqeuj/28VZdNcknqIH8IBoabB6F3ox
-	 +B6sEJlI0QDWc1DOwnDzU3N10GhYJVHLyfm9wm+7q7oscrAzdMj3DPlbK/eqPIDzK7hWR
-	 +y2/W2bk1PUJRayVZyjLPaNh47eey0YHCXznqnpuiANwnO7pMYmdnniQ7qj/zThqIC/FL
-	 w7ypq2YqPGjPCilKxbick8W1AMmlKPBNNqz49EAtgPc/ryeiiuiq2I7f+7DB4qf9j+g==
+	bh=aIFzTPetw6Pf8t1BWyBXc8iq8HxcgP1us+3DJD+XZA8=;
+	b=Lv3VVHPVSdeDN1oNwWVUaklhIY+IKdU55hJG+kGUYMQIwAmU7YXS6U2kvnNisBeHkKzO
+	 tGEnthhAz+tkwBhHTPW/PCzNz6f6CJqEoyGpxCg2tfVn/IOIIC2YYuvCzmKi89k7OEPaT
+	 Ug96wonbZxZeAdtoGGiHrRlEUwBrzWkytLhRD0i//l9kN3J7Z00nHEvgAV7PtT+2PoRgY
+	 QUwCD/WkHlbnDCUT78eU4RprpABdMi+YK7BM4hX1RlS0mtQ54C6GYAnagoBfq1E+VJK1K
+	 t/NxduMVPARJUpwT0ryieM80Qevg9s4Iw3p6fXShZocRXOLUDGxb5K3p04seskl2tMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEMK4k2N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PguOLnEO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BF0606A331;
-	Thu, 10 Dec 2026 15:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3239B606A331;
+	Thu, 10 Dec 2026 15:10:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bEMK4k2N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EEA11F0092B;
-	Thu, 10 Dec 2026 15:10:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PguOLnEO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9581F00A06;
+	Thu, 10 Dec 2026 15:10:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915400;
-	bh=UKGR7zGBB0r+7ypmDnvBAxzQcw8w9kXR4uD1aILrHm4=;
+	s=korg; t=1796915406;
+	bh=aIFzTPetw6Pf8t1BWyBXc8iq8HxcgP1us+3DJD+XZA8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bEMK4k2NUlnw/88iGROTih1rjUqnahi2aP8jPGFKJrMbos4HXoUCiQJfpHTd/hLM+
-	 9e2oFRlgFvxujeIQihl5j/JxRK3q+x1gO9jJMkGbe7XEFnpHWughSmdYtKR4xVCcOw
-	 JOFrm9qD54SyW0GRI9tPbPB4boX967vjRia9wHXQ=
+	b=PguOLnEO27EtyLfh6K7BkZMxN90TgICEBtud/PGDCGkzIggVQnxVDwko8Fn90N5xl
+	 5PQrnqZpCW+uzhIg7pYad5fSj0tz8qUNiGOnruJShXk+gPIN3+WgVgeqgA89/PCX9L
+	 xoUWhTzKhS/EFuj0rSDhCCMXhkLELMsbi8oSVpqQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Marc Herrero <marcht@proton.me>,
-	Mark Brown <broonie@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Sudeep Holla <sudeep.holla@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 010/502] ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
-Date: Thu, 10 Dec 2026 14:32:38 +0100
-Message-ID: <20261210134023.390470669@linuxfoundation.org>
+Subject: [PATCH 6.6 012/502] cpufreq: Consolidate some code in cpufreq_online()
+Date: Thu, 10 Dec 2026 14:32:40 +0100
+Message-ID: <20261210134023.444022185@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,73 +70,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Herrero <marcht@proton.me>
+From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-[ Upstream commit feb416ba626e95b12fc238587f8fee93cae66c9c ]
+[ Upstream commit 387b51709db546033cf9a940860b6614a5cda5b6 ]
 
-SNDRV_PCM_FORMAT_S24_LE carries 24 valid bits in a 32-bit container, but
-audioreach_shmem_set_media_format() and audioreach_pcm_set_media_format()
-set bits_per_sample = bit_width = 24 in PARAM_ID_MEDIA_FORMAT and
-PARAM_ID_PCM_OUTPUT_FORMAT_CFG, which tells the DSP that the samples are
-packed 3-byte words.
+Notice that the policy->cpu update in cpufreq_policy_alloc() can be
+moved to cpufreq_online() and then it can be carried out under the
+policy rwsem, along with the clearing of policy->governor (unnecessary
+in the "new policy" code branch, but also not harmful).  If this is
+done, the bottom parts of the "if (policy)" branches become identical
+and they can be collapsed and moved below the conditional.
 
-q6apm-dai advertises S24_LE, so with a topology that allows it on a
-playback front end the DSP walks the buffer with the wrong stride. On
-QCS6490 (Radxa Dragon Q6A) this crashes the ADSP audio_process:
+Modify the code accordingly which makes it somewhat easier to follow.
 
-  PDM: service 'audio_process' crash: 'EX:audio_process:0x2:...'
-  q6apm-lpass-dais ...: Failed to start APM port 113
-  remoteproc remoteproc0: crash detected in adsp: type fatal error
+No intentional functional impact.
 
-Use the container size (32) for 24-bit data and keep bit_width = 24,
-alignment = PCM_LSB_ALIGNED and q_factor = 23. With this change S24_LE
-playback works on the headphone path (codec DMA RX -> LPASS RX macro ->
-WCD9385), tested with the back end at S16_LE, S24_LE and S32_LE and at
-48, 96 and 192 kHz.
-
-The DSP then reads each 32-bit word as Q23, so S24_LE samples must be
-sign-extended into the top byte, as alsa-lib's conversions do.
-
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Cc: stable@vger.kernel.org
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Marc Herrero <marcht@proton.me>
-Link: https://patch.msgid.link/20261116-q6apm-fixes-v2-1-ea89fb43316a@proton.me
-Signed-off-by: Mark Brown <broonie@kernel.org>
-[ sashal: Adjusted the first hunk's context because this tree has an older num_channels == 1/2 channel-mapping block instead of the physical-to-logical channel map loop; the two bits_per_sample edits are identical. ]
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
+Acked-by: Sudeep Holla <sudeep.holla@arm.com>
+Tested-by: Sudeep Holla <sudeep.holla@arm.com>
+Link: https://patch.msgid.link/13741234.uLZWGnKmhe@rjwysocki.net
+Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/qcom/qdsp6/audioreach.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ drivers/cpufreq/cpufreq.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 3eab43e9efb32..3a61961191f2c 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1088,7 +1088,12 @@ static int audioreach_pcm_set_media_format(struct q6apm_graph *graph,
- 	media_cfg->interleaved = module->interleave_type;
- 	media_cfg->num_channels = mcfg->num_channels;
- 	media_cfg->q_factor = mcfg->bit_width - 1;
--	media_cfg->bits_per_sample = mcfg->bit_width;
-+	/*
-+	 * bit_width is the number of valid bits in a sample, bits_per_sample
-+	 * the size of the container it is stored in. S24_LE keeps 24 valid
-+	 * bits in a 32-bit container, so it is 24/32, not packed 24/24.
-+	 */
-+	media_cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
+diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+index 7c9e7d6556d38..6450bca6e3b74 100644
+--- a/drivers/cpufreq/cpufreq.c
++++ b/drivers/cpufreq/cpufreq.c
+@@ -1323,7 +1323,6 @@ static struct cpufreq_policy *cpufreq_policy_alloc(unsigned int cpu)
+ 	init_waitqueue_head(&policy->transition_wait);
+ 	INIT_WORK(&policy->update, handle_update);
  
- 	if (num_channels == 1) {
- 		media_cfg->channel_mapping[0] = PCM_CHANNEL_L;
-@@ -1149,7 +1154,8 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
--		cfg->bits_per_sample = mcfg->bit_width;
-+		/* S24_LE: 24 valid bits in a 32-bit container, see above */
-+		cfg->bits_per_sample = mcfg->bit_width == 24 ? 32 : mcfg->bit_width;
- 		cfg->q_factor = mcfg->bit_width - 1;
- 		cfg->endianness = PCM_LITTLE_ENDIAN;
- 		cfg->num_channels = mcfg->num_channels;
+-	policy->cpu = cpu;
+ 	return policy;
+ 
+ err_min_qos_notifier:
+@@ -1411,17 +1410,18 @@ static int cpufreq_online(unsigned int cpu)
+ 
+ 		/* This is the only online CPU for the policy.  Start over. */
+ 		new_policy = false;
+-		down_write(&policy->rwsem);
+-		policy->cpu = cpu;
+-		policy->governor = NULL;
+ 	} else {
+ 		new_policy = true;
+ 		policy = cpufreq_policy_alloc(cpu);
+ 		if (!policy)
+ 			return -ENOMEM;
+-		down_write(&policy->rwsem);
+ 	}
+ 
++	down_write(&policy->rwsem);
++
++	policy->cpu = cpu;
++	policy->governor = NULL;
++
+ 	if (!new_policy && cpufreq_driver->online) {
+ 		/* Recover policy->cpus using related_cpus */
+ 		cpumask_copy(policy->cpus, policy->related_cpus);
 -- 
 2.53.0
 
