@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916287;
-	b=MY6FLaRbF+Qr76cxXGy4Ur0GzCScJ42kKm4xQ6n1zFfF/oVlLJSAhmSmUOt1j/hvqfVc
-	 ibCKG/Ffn1+EqUXCoe0fIjmlmg4Tg/8vt28YV1/6xoBD5z5alDQQgTCV832OUMWUP9hkV
-	 cNO4kutodjDppJ3PL2BSR97wnEoB+oWD7vn8XtvE7J9CB+ywAfnB9tnpKWvC3msRFMysT
-	 0Q8od7jUC3tG/2RyZGQuscJwxWx/ijZP8OlqdloKFxbM0AWPVVpoEN9Y5T/rjA1WTLZd1
-	 PoBe06Rv6H4nqxd3ZJfefXRlR6Y9naeWOA0nC3m2qWKqVBm2H+clT5myzWXxZX3ekgg==
+	t=1796916290;
+	b=qkXo9mhP6rMJFhFYWT0HsRfVF2N3BbGPbf64EcnKBuHdfaoNiW7ltdfiKYzZzQKsI4Tb
+	 dDIpjIuytNeId1+ApyuS4Xy4QoAqJo7Ee7ft0NMSnJMLGTx8T04ErtTYeqeDu/haT6Ww2
+	 1rnLVn43Kw3e0m6fEUdQWecQoKeBVkMJyTqo2J66f9aqcLb3qy6INFHCsCTj56QsvZS41
+	 OL8H3scEwn1P3r10FJN4NFn7K27zGw+JIJ9oXS2GH9aZY+IFf9zEYWeAFyhMuXG3vWd2b
+	 8HrIlKc9nQzHdyxj3tVg3owuQ4bo0UoLMGq7wYTL/AE2W+0jzEJgSwQ0rmSkLmYyQNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916290;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yORgz+WALuBI6terxPET3w9YLCGXqriEiy9FMO9v9ps=;
-	b=scnXJ/G0nAt9vF2yiEV4p+pvgvlTWIjaeHyJlHYFOk7ZuFvMPtaraga+p0rQBh1doXa3
-	 3dtPlxu4r0usLCDLX1dlaSOdrabfUCWsAfK5lwD3KQ+5+SmF13sKX4dYfVa9psP/miiG1
-	 l4Vqww71t7JdqHsdJIni4OF05BSqNcl0uef/jNA6Gx8h7QWCz11HxV1BGIRDUu3ngS9lp
-	 Xcoboq6VornrGx3EH4z06kkt2OjFz6yPLqcbu4Tin+hFFj51PPLpoZii3RAC2FyOnzet3
-	 T32qxULZWlzFGur615mUosJGta5eT9lA4arbX7mVmKxWTI7RKF84MZgqgTKhWoPopUw==
+	bh=HDZH8EsF3bLgcukfye7Ckh7wG3citdE3T6rpzBSdip4=;
+	b=xyRtSxUEq+A43M1VEal1Gkj1RgAP4e0LEPzawQ0tsSHzjL2vot4he27yYm0LxJgzTrJi
+	 XZvFAdMT/VwkEbYCExEk7LBjvlgyaGtPdNvlcu+APsERsC/l8DcJ8ib/Rt55eOIITAjPM
+	 4FVP9ndZdZ3kcQXYKYwX3SufBg1uv3apK/RvqrVZiOYk5trtECUkLfx2uJR7RnptmQAsX
+	 dkAeIMrLSNFQRNj4Axq1KbU1KN3bavjjoupJayhZr2KYOhh8wkrn5cLZFYR9qJD4ikYHI
+	 umO0azvQsP35Vumxf9V9ecMAW1twqBsGtVpGuOKhDn9Y4RgZSZIxBdGmhcOSI21qSaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCWf8j5m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i77DVP+v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E4F606A31A;
-	Thu, 10 Dec 2026 15:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DB2606A31A;
+	Thu, 10 Dec 2026 15:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCWf8j5m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927F91F00A11;
-	Thu, 10 Dec 2026 15:24:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i77DVP+v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 682541F00A12;
+	Thu, 10 Dec 2026 15:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916287;
-	bh=yORgz+WALuBI6terxPET3w9YLCGXqriEiy9FMO9v9ps=;
+	s=korg; t=1796916289;
+	bh=HDZH8EsF3bLgcukfye7Ckh7wG3citdE3T6rpzBSdip4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uCWf8j5mnnL6pBEoOTT2CczBhTm0YnZd+4IFo3mKWL35h3V0hcxYGa5ZeD09T5uSz
-	 qsrZby6n5B6kALXK00gKwF9OVvBk3GR5IAJGzHeIHir/PVVyQSoaMwBucS4+MbdhnG
-	 Th1GTg49MTMySxcnUVO1duwcUJ8lW0TrtSz3G3K0=
+	b=i77DVP+vcq86l7cKrgx4KR7YBS/UzfLjRwtkgYy3HiZJclrNgwuMVVv3ByWq90bqX
+	 Jb0EgxiPyk1sEYH9TPs0hSRI1V2R1G86/iVQp/csGSgZN01D5XtsS8dAifcA0HCPOM
+	 RNBVI+AlB75iJsU78SmVf+ewGmk74u5GWByp/r6Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Kyle Zeng <kylebot@openai.com>,
+	Taesoo Kim <tsgatesv@gmail.com>,
+	Cen Zhang <cenzhang@linux.microsoft.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 325/502] net: gro: avoid parsing headers from shared fragments
-Date: Thu, 10 Dec 2026 14:37:53 +0100
-Message-ID: <20261210134031.798808438@linuxfoundation.org>
+Subject: [PATCH 6.6 326/502] net: gro: invalidate frag0 after a pull
+Date: Thu, 10 Dec 2026 14:37:54 +0100
+Message-ID: <20261210134031.825981393@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,67 +70,189 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit 44818c9a826d766dc0e21179dc76f229334f1dda ]
+[ Upstream commit 98d949a15ff9d3fffaa6983223178374aab92db6 ]
 
-When an skb has an empty linear head, skb_gro_reset_offset() can expose
-the first page fragment directly to GRO header parsers. For an
-SKBFL_SHARED_FRAG skb, those bytes may still be writable through a file
-mapping. Headers validated during receive can therefore differ from the
-headers later copied into the linear head and used during completion.
+Since commit bd56a29c7a4e ("net: gro: change skb_gro_network_header()"),
+skb_gro_header_slow() no longer invalidates NAPI_GRO_CB(skb)->frag0
+after pskb_may_pull(). skb_gro_may_pull() keeps comparing against the
+frag0_len value set in skb_gro_reset_offset(), assuming that after a
+slow pull, all later accesses are beyond frag0_len.
 
-For example, changing an IPv6 destination-options length between the
-short and full header fetches in ipv6_gro_pull_exthdrs() can make
-ipv6_gro_complete() pass an out-of-bounds offset to udp6_gro_complete().
-A userspace reproducer triggered a KASAN slab-out-of-bounds read there
-on an unmodified kernel as UID 1000. The same completion path can write
-the UDP checksum and length through the invalid offset. The packet has
-trusted TCP GSO metadata and spliced file data, so it reaches completion
-without an skb zerocopy destructor or a second GRO packet.
+This is not true:
 
-Disable the direct-fragment fast path for skbs with externally writable
-fragments. With an empty linear head, frag0_len remains zero, so
-skb_gro_header_slow() pulls each required header into the linear head
-before it is inspected. Subsequent pulls preserve the validated prefix.
-This covers both gro_receive_skb() and napi_gro_frags(), including other
-protocols using the same helpers. Linear headers and private fragments
-retain their existing fast paths.
+- udp4_gro_receive() and udp6_gro_receive() read the network header
+  with skb_gro_network_header() after udp_gro_udphdr() pulled the
+  UDP header.
 
-Codex assisted with review of the supplied report, reproducer and draft
-fix, related-path analysis, and this changelog. The patched
-net/core/gro.o builds with W=1 using the supplied x86-64 configuration,
-allyesconfig and allmodconfig. The fix was checked by code-path analysis;
-the reproducer and kernel selftests have not been run on a booted
-patched kernel.
+- vxlan_gro_receive() calls skb_gro_remcsum_cleanup() at a lower
+  offset after the inner handlers pulled their headers.
 
-The issue was found by an LLM.
+- skb_gro_remcsum_process() can pull beyond the inner Ethernet header
+  before eth_gro_receive() reads it.
 
-Fixes: dff0b0161ad5 ("net: gro: parse ipv6 ext headers without frag0 invalidation")
-Cc: stable@kernel.org
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Link: https://patch.msgid.link/20261031050752.31869-1-kylebot@openai.com
+- napi_frags_skb() calls __skb_pull(skb, ETH_HLEN) after a slow pull,
+  so frag0 still points to the Ethernet header.
+
+If the pull consumed the first page fragment, __skb_pull_tail() released
+it. If the head had to grow, pskb_expand_head() freed the old one.
+These reads, and the 2-byte write in skb_gro_remcsum_cleanup(), then
+access memory the skb no longer holds a reference on.
+
+esp4_gro_receive(), esp6_gro_receive(), skb_gro_receive_list() and
+udp_gro_receive_segment() also pull directly and never invalidated
+frag0.
+
+Add skb_gro_frag0_invalidate(), which only clears frag0_len, and call
+it before each of these pulls. This is a single store in the slow path,
+and frag0 stays non NULL, so skb_gro_network_header() does not need
+a NULL test.
+
+frag0 must be invalidated even if the pull fails: __pskb_pull_tail()
+can return NULL after pskb_expand_head() freed the old head, for
+instance if a frag_list member has to be cloned or pulled.
+
+As frag0 is now invalidated before a pull that can fail,
+gro_try_pull_from_frag0() can see an skb whose linear part does not
+cover skb_gro_offset() while frag0 still points to the start of the
+packet, for instance after skb_gro_remcsum_cleanup() pulled a shorter
+length. Copying from frag0 would then corrupt the headers: only use
+frag0 while frag0_len is not zero, and use pskb_may_pull() otherwise.
+If this pull fails, for instance after a failed pskb_pull() in
+esp4_gro_receive(), do not hold the packet: later GRO lookups and
+gro_complete() handlers expect its headers in the linear part.
+
+This was found by Taesoo Kim and Cen Zhang, using LLM assisted code
+analysis, and confirmed with reproducers.
+
+Fixes: bd56a29c7a4e ("net: gro: change skb_gro_network_header()")
+Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
+Cc: stable@vger.kernel.org
+Reported-by: Taesoo Kim <tsgatesv@gmail.com>
+Reported-by: Cen Zhang <cenzhang@linux.microsoft.com>
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261104151042.1157782-3-edumazet@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Inverted the upstream early-return check to use !skb_has_shared_frag(skb) in the existing condition that sets frag0. ]
+[ sashal: Used the existing skb_gro_frag0_invalidate() helper at the UDP pull site because skb_gro_receive_list() has no pull of its own. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/gro.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/net/gro.h       |  6 +++++-
+ net/core/gro.c          | 19 +++++++++++++++----
+ net/ipv4/esp4_offload.c |  1 +
+ net/ipv4/udp_offload.c  |  1 +
+ net/ipv6/esp6_offload.c |  1 +
+ 5 files changed, 23 insertions(+), 5 deletions(-)
 
+diff --git a/include/net/gro.h b/include/net/gro.h
+index 886e267528d26..3c1fcd0b2d2ff 100644
+--- a/include/net/gro.h
++++ b/include/net/gro.h
+@@ -162,6 +162,10 @@ static inline int skb_gro_header_hard(struct sk_buff *skb, unsigned int hlen)
+ 	return NAPI_GRO_CB(skb)->frag0_len < hlen;
+ }
+ 
++/* A pull can release the page fragment frag0 points to, or reallocate
++ * skb->head, even if it fails. Call this before the pull, to make sure later
++ * skb_gro_header() and skb_gro_network_header() calls no longer use frag0.
++ */
+ static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
+ {
+ 	NAPI_GRO_CB(skb)->frag0 = NULL;
+@@ -171,10 +175,10 @@ static inline void skb_gro_frag0_invalidate(struct sk_buff *skb)
+ static inline void *skb_gro_header_slow(struct sk_buff *skb, unsigned int hlen,
+ 					unsigned int offset)
+ {
++	skb_gro_frag0_invalidate(skb);
+ 	if (!pskb_may_pull(skb, hlen))
+ 		return NULL;
+ 
+-	skb_gro_frag0_invalidate(skb);
+ 	return skb->data + offset;
+ }
+ 
 diff --git a/net/core/gro.c b/net/core/gro.c
-index 4a5822591a7de..b5017d3387657 100644
+index b5017d3387657..e3bb10468061c 100644
 --- a/net/core/gro.c
 +++ b/net/core/gro.c
-@@ -423,7 +423,9 @@ static inline void skb_gro_reset_offset(struct sk_buff *skb, u32 nhoff)
- 	NAPI_GRO_CB(skb)->frag0 = NULL;
- 	NAPI_GRO_CB(skb)->frag0_len = 0;
+@@ -456,12 +456,19 @@ static void gro_pull_from_frag0(struct sk_buff *skb, int grow)
+ 	}
+ }
  
-+	/* Shared fragments must be pulled into the linear head before parsing. */
- 	if (!skb_headlen(skb) && pinfo->nr_frags &&
-+	    !skb_has_shared_frag(skb) &&
- 	    !PageHighMem(skb_frag_page(frag0)) &&
- 	    (!NET_IP_ALIGN || !((skb_frag_off(frag0) + nhoff) & 3))) {
- 		NAPI_GRO_CB(skb)->frag0 = skb_frag_address(frag0);
+-static void gro_try_pull_from_frag0(struct sk_buff *skb)
++static bool gro_try_pull_from_frag0(struct sk_buff *skb)
+ {
+ 	int grow = skb_gro_offset(skb) - skb_headlen(skb);
+ 
+-	if (grow > 0)
++	if (grow <= 0)
++		return true;
++
++	/* frag0 can only be used if no pull happened. */
++	if (likely(NAPI_GRO_CB(skb)->frag0_len)) {
+ 		gro_pull_from_frag0(skb, grow);
++		return true;
++	}
++	return pskb_may_pull(skb, skb_gro_offset(skb));
+ }
+ 
+ static void gro_flush_oldest(struct napi_struct *napi, struct list_head *head)
+@@ -563,13 +570,17 @@ static enum gro_result dev_gro_receive(struct napi_struct *napi, struct sk_buff
+ 	if (NAPI_GRO_CB(skb)->flush)
+ 		goto normal;
+ 
++	/* Must be called before setting NAPI_GRO_CB(skb)->{age|last}.
++	 * A held packet must have its headers in the linear part.
++	 */
++	if (unlikely(!gro_try_pull_from_frag0(skb)))
++		goto normal;
++
+ 	if (unlikely(gro_list->count >= MAX_GRO_SKBS))
+ 		gro_flush_oldest(napi, &gro_list->list);
+ 	else
+ 		gro_list->count++;
+ 
+-	/* Must be called before setting NAPI_GRO_CB(skb)->{age|last} */
+-	gro_try_pull_from_frag0(skb);
+ 	NAPI_GRO_CB(skb)->age = jiffies;
+ 	NAPI_GRO_CB(skb)->last = skb;
+ 	if (!skb_is_gso(skb))
+diff --git a/net/ipv4/esp4_offload.c b/net/ipv4/esp4_offload.c
+index 0984f33036274..34319e94b49f6 100644
+--- a/net/ipv4/esp4_offload.c
++++ b/net/ipv4/esp4_offload.c
+@@ -36,6 +36,7 @@ static struct sk_buff *esp4_gro_receive(struct list_head *head,
+ 	__be32 seq;
+ 	__be32 spi;
+ 
++	skb_gro_frag0_invalidate(skb);
+ 	if (!pskb_pull(skb, offset))
+ 		return NULL;
+ 
+diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
+index 8d6c6201635ff..b2943723d137d 100644
+--- a/net/ipv4/udp_offload.c
++++ b/net/ipv4/udp_offload.c
+@@ -597,6 +597,7 @@ static struct sk_buff *udp_gro_receive_segment(struct list_head *head,
+ 			pp = p;
+ 		} else {
+ 			if (NAPI_GRO_CB(skb)->is_flist) {
++				skb_gro_frag0_invalidate(skb);
+ 				if (!pskb_may_pull(skb, skb_gro_offset(skb))) {
+ 					NAPI_GRO_CB(skb)->flush = 1;
+ 					return NULL;
+diff --git a/net/ipv6/esp6_offload.c b/net/ipv6/esp6_offload.c
+index 84affcc7f4d76..00e7d118ad348 100644
+--- a/net/ipv6/esp6_offload.c
++++ b/net/ipv6/esp6_offload.c
+@@ -58,6 +58,7 @@ static struct sk_buff *esp6_gro_receive(struct list_head *head,
+ 	__be32 spi;
+ 	int nhoff;
+ 
++	skb_gro_frag0_invalidate(skb);
+ 	if (!pskb_pull(skb, offset))
+ 		return NULL;
+ 
 -- 
 2.53.0
 
