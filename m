@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917284;
-	b=BIog9IiA4GpzHTNzCva2hNj2Ra6LogYtLiHq7vGENbPkkikBEGgf5okTUZcmmexVU88y
-	 LoAvL+XxzHniHet8WapkAHB31PGBcNnIzfnciSLHbvrXuo8rvh6cvg4fGftGkCy15Khvw
-	 iTKeWB34Cvr20g9T2NBh/uIlTLrae6xNPsJOGIg4U/hoHhMANC0KEk57qEy24Vv3yl0D4
-	 9/IfOnCqz4V6OXe6YhQ4QA0GOZw3SlAARsWrb3pHjmS9QbyM1LfwUYPDOVEl1V6QmFxWt
-	 IINtuNum9TF/ccSJEvPZPGw66TPxOhAPE5SxphDtNFN+lJWg8Vyxe2xIfCUek8Fo5QA==
+	t=1796917287;
+	b=T1f3lbcm4hW3OI+dNcnAnzSGPtp/qRTGU1l5B8d3OR2gZYuzNxfITDAsNYcfaBI1Gb4m
+	 Uu9ZxiQDRXwFuvG1+erWQOfLEThsSkktI+sjdSuwoMyHzjO06gBpy85hhD4+86+7x1lhX
+	 5qkRS2u2NLAsDQ6OSiYQMJak5guAPR8yoDjqGJdef5SUyF4twJKWmscTyEhSkK3tqrvDf
+	 hgJadefz+6WBM+NVECRceLSQ3vwWPFrWQSEfNo1gdAJSewjajvMv6fxD1Z6fBTMYk5hB5
+	 SF2Cg9x1TcGcAefHDfFZrcWn5cUGixLSrFDYGKOkHxiedoB3LeyCL4yytSq6SJjko2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917284;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917287;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Hl4MLQ5oT1RUGyyELYyaNBFckobqKvcYiFGQ1WPFbaw=;
-	b=06mR/9RHTvKCwyme3oZky0qVm/XdA8/KYpZORNoXJ/MFGliylOrmJzbWOECB5Zh6Vwcw
-	 uKMXx5yTPij3KXQYFPhRCeD+kcndJu0LomvRYgIohUCHFvNhAhlnOli2ze2dLCNTTU6In
-	 dRO383F/PMY9kw3pOy5imlfdEEXzWmICdG0YlaXYEDYvVfw0WV1tOecRNFv+nbI2Fp2AG
-	 rUQECAr6H5qBQFCUQwVAwL+5zmNZV6yPC+c/wt7Iig9bMUpkBl3AMkMlyXqHWPSitZjXU
-	 7l4pH6P0/wkccFb+emh3kvNL6Y3alff4BDnNGHYN0GqWnOrXaxEMGYA0qLPhKnBhm6A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1XV9qziEJo1ty8NN0vrUQlG8365Fqh11VTHW1Xv19oc=;
+	b=DdVRmBlXQd7gVWJepWsTPdk3iR8GUuoCYJ4AVuvm5ZxmyfTbMCchE11Q/BkhTlJHC1A2
+	 2fBVlYMH0C0lEbRLi27Md2SqUhRXvDK32J23EzHQr6cMWcyMCQhW8rnxj1j1Olrvs0KGs
+	 oxeRNUoTLg4cN8+IjeribUm2goHA0kyhDZitsgSVUmSzvzC9/UAfLofrnxK3BKT3/gWf3
+	 8PZqAuTxMlJiM57u22pEcS8RETv836Z+LobobgSz4L0/JN5VOkSuyjD7kDxNSrIoLNCIO
+	 tNWPdfhgVfJhNgX2RGfYJpq6MVniOY8pkDCptxcpAv1MUK1/lpuwsAS2MLU+dFF8JBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HC5IxEYO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1bwAwyF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CDE606A327;
-	Thu, 10 Dec 2026 15:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F3B8606A325;
+	Thu, 10 Dec 2026 15:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HC5IxEYO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B4721F0092B;
-	Thu, 10 Dec 2026 15:41:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1bwAwyF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AEDF1F00936;
+	Thu, 10 Dec 2026 15:41:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917284;
-	bh=Hl4MLQ5oT1RUGyyELYyaNBFckobqKvcYiFGQ1WPFbaw=;
+	s=korg; t=1796917287;
+	bh=1XV9qziEJo1ty8NN0vrUQlG8365Fqh11VTHW1Xv19oc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HC5IxEYOFTWD4AlHTjTHxqDiwFFHiEAV4MjziYO9ligzsZVjPaX/TSvtj3tmuxBf7
-	 ncIL4a20hHKcB9qIPE6FO+gDe7V3tvDU2aC27p2zfjNYHrSM3m53i+++5OS0M0JVuA
-	 5ndIoQ5hCAARfljhG+JyPu/8V34pQxnt26Zlp+1I=
+	b=m1bwAwyF51Yelze4nhoYVgj+MutHySiT/B/8477feh3dDHrqduHsPJwQtVGuvCyxU
+	 dN5oRyHJPX7EqLjeZ/6wRyWaKUdC6Rwz65lmxbOlQBtvqcccwoJcsbGXp197JoMshY
+	 MlPmum0f2fT0/LpOxoDusnTx2kZj632fyLPUdgSI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Jason Xing <kerneljasonxing@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 174/443] xsk: keep the charged page count when pinning a umem fails
-Date: Thu, 10 Dec 2026 14:36:17 +0100
-Message-ID: <20261210134024.702194103@linuxfoundation.org>
+Subject: [PATCH 6.1 175/443] vlan: drop the promisc/allmulti references on the real device on delete
+Date: Thu, 10 Dec 2026 14:36:18 +0100
+Message-ID: <20261210134024.730741592@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -66,7 +63,6 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
@@ -75,78 +71,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 1bff9e356e997676a19d3fe439a36b8c5d7668c7 ]
+[ Upstream commit 04ca6fe63d63bafec1e97c187c108f2ddf2328ce ]
 
-xdp_umem_reg() charges umem->npgs pages to the user's locked_vm before
-it pins the umem. When pin_user_pages() pins fewer pages than asked,
-xdp_umem_pin_pages() overwrites umem->npgs with the pinned count so that
-xdp_umem_unpin_pages() releases only those, and xdp_umem_unaccount_pages()
-then gives back only that many. The rest of the charge is never returned.
+Since commit 27b918007d96 ("net: vlan: don't propagate flags on open"),
+vlan_dev_change_rx_flags() passes IFF_PROMISC and IFF_ALLMULTI changes
+on to the real device whether or not the VLAN device is up, and
+vlan_dev_open()/vlan_dev_stop() no longer take or drop those references.
+Nothing drops them when the VLAN device is deleted, so the real device
+stays promiscuous or allmulti for good:
 
-A short pin happens when the tail of the umem area is not mapped. With
-RLIMIT_MEMLOCK at 16 pages, three registrations of an 8-page area whose
-last 4 pages are unmapped leave the user able to register only 4 pages,
-for as long as the user has a process running.
+  ip link add link veth0 name vlan10 type vlan id 10
+  ip link set vlan10 promisc on
+  ip link del vlan10
+  ip -d link show veth0    # promiscuity 1
 
-Unpin the pinned pages directly and leave umem->npgs as charged.
+Drop them in vlan_dev_uninit(). The device flags are still set there,
+and no instance lock is held, so this does not bring back the recursive
+locking that the commit above removed.
 
-Fixes: c0c77d8fb787 ("xsk: add user memory registration support sockopt")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/20260421172951.A7052C2BCB5@smtp.kernel.org/
+After that, stop passing flag changes on to the real device. When a
+VLAN and a VLAN stacked on it are deleted in one batch
+("ip link del group N"), the upper VLAN's vlan_dev_uninit() can run
+after the lower one's and clear its IFF_PROMISC or IFF_ALLMULTI, which
+would drop the real device's reference a second time.
+
+Fixes: 27b918007d96 ("net: vlan: don't propagate flags on open")
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Reviewed-by: Jason Xing <kerneljasonxing@gmail.com>
-Link: https://patch.msgid.link/179562059260.3381969.13546710565371160648@gmail.com
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/179562437889.3453587.11037378125876087336@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xdp/xdp_umem.c | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ include/linux/if_vlan.h |  2 ++
+ net/8021q/vlan_dev.c    | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/net/xdp/xdp_umem.c b/net/xdp/xdp_umem.c
-index 561290f9e68b5..2f69826bdf3a6 100644
---- a/net/xdp/xdp_umem.c
-+++ b/net/xdp/xdp_umem.c
-@@ -95,7 +95,6 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
+diff --git a/include/linux/if_vlan.h b/include/linux/if_vlan.h
+index 38a74f67ff5c0..367d08d2dfbad 100644
+--- a/include/linux/if_vlan.h
++++ b/include/linux/if_vlan.h
+@@ -171,6 +171,7 @@ struct netpoll;
+  *	@vlan_proto: VLAN encapsulation protocol
+  *	@vlan_id: VLAN identifier
+  *	@flags: device flags
++ *	@uninit: the promisc/allmulti references on @real_dev were dropped
+  *	@real_dev: underlying netdevice
+  *	@dev_tracker: refcount tracker for @real_dev reference
+  *	@real_dev_addr: address of underlying netdevice
+@@ -186,6 +187,7 @@ struct vlan_dev_priv {
+ 	__be16					vlan_proto;
+ 	u16					vlan_id;
+ 	u16					flags;
++	bool					uninit;
+ 
+ 	struct net_device			*real_dev;
+ 	netdevice_tracker			dev_tracker;
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 37ccd570419c3..f2fe3752afb1e 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -489,6 +489,8 @@ static void vlan_dev_change_rx_flags(struct net_device *dev, int change)
  {
- 	unsigned int gup_flags = FOLL_WRITE;
- 	long npgs;
--	int err;
+ 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
  
- 	umem->pgs = kvcalloc(umem->npgs, sizeof(*umem->pgs), GFP_KERNEL | __GFP_NOWARN);
- 	if (!umem->pgs)
-@@ -106,23 +105,16 @@ static int xdp_umem_pin_pages(struct xdp_umem *umem, unsigned long address)
- 			      gup_flags | FOLL_LONGTERM, &umem->pgs[0], NULL);
- 	mmap_read_unlock(current->mm);
++	if (vlan_dev_priv(dev)->uninit)
++		return;
+ 	if (change & IFF_ALLMULTI)
+ 		dev_set_allmulti(real_dev, dev->flags & IFF_ALLMULTI ? 1 : -1);
+ 	if (change & IFF_PROMISC)
+@@ -626,6 +628,14 @@ void vlan_dev_free_egress_priority(const struct net_device *dev)
  
--	if (npgs != umem->npgs) {
--		if (npgs >= 0) {
--			umem->npgs = npgs;
--			err = -ENOMEM;
--			goto out_pin;
--		}
--		err = npgs;
--		goto out_pgs;
--	}
--	return 0;
-+	if (npgs == umem->npgs)
-+		return 0;
+ static void vlan_dev_uninit(struct net_device *dev)
+ {
++	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
 +
-+	if (npgs > 0)
-+		unpin_user_pages(umem->pgs, npgs);
- 
--out_pin:
--	xdp_umem_unpin_pages(umem);
--out_pgs:
- 	kvfree(umem->pgs);
- 	umem->pgs = NULL;
--	return err;
++	if (dev->flags & IFF_ALLMULTI)
++		dev_set_allmulti(real_dev, -1);
++	if (dev->flags & IFF_PROMISC)
++		dev_set_promiscuity(real_dev, -1);
++	vlan_dev_priv(dev)->uninit = true;
 +
-+	return npgs < 0 ? npgs : -ENOMEM;
+ 	vlan_dev_free_egress_priority(dev);
  }
  
- static int xdp_umem_account_pages(struct xdp_umem *umem)
 -- 
 2.53.0
 
