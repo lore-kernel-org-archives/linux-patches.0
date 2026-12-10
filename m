@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910522;
-	b=asrXWozylI8GdiktL5qK+7XXqP2yFsWdF1mH/61N1uyJNBUARpp2eLmtsPRXHJgl2JWH
-	 iEoM3xDB6ZufsLmZefRynDDtHWTccPfNmtsJji8gerwzBHmhw3O+nzejUTpD/5N49WO8Z
-	 HtuR2BlfnATn+QvZJUV6LH9nqD2SfXD5O2mNyW7vt01AcOzHvDf9osnQITdQOdCjWtpGU
-	 KAj9TxqNgxU0baj2a5yvzZ41fp22b8bmyKcPUNuCoLfVPVWIeT2LS1i8U6BbOpxpESZ86
-	 LJkJ1OL/ndv/GCh2xf6TAVmv+NxZ4mlP0PnGg304DAa90BKj6V2qN83Dwh2E7buhSeA==
+	t=1796910524;
+	b=JrbMX6zS7F090oUYt/2hMKcVWG0z+6VeiniMG9yiL3vq+tHwsljxPh9uwvh+vZPtS/7p
+	 1G37vPiIDHFXNj/dnRxUgHJFgYanCgOv/P88B+qR2cahBex3f2h8KT9uA/MdBRK7wYEkt
+	 OF8YxVlUihm/IKGERkb6kBOq+l+bjNZdPoWTydV1S/gCrT07eC2srK3V06iUNWtRmTKut
+	 fQzTiUvtOl8XiiQiAPurKc1gvqio4oNULNTR/XCQTGxNbkYEqq3hV+k2Da1r36wrU3Fw4
+	 0zhjslR2IJuWWXhWmKEQggcvyT+T5lgWr4mMPKTmlbTSPC98WIV4Ivkhmwn+sV3qCJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910522;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910524;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cNmex52l5F1I05CSSBXjEiVx5rxAIMky1eKV2W0GOs0=;
-	b=nnJqHe2PbijfWMWdXR3uDFt0Z55UiqmFTGCUswpAT8QI+ykTKzFdUcSWyFUYTD1+vYU+
-	 eNKs45CRcNfF81gg+xitckd8udRFIU8Yl2IGFbCQkg3yJbhOVfrX34njs0eJ0Czc9Zst4
-	 RFq8e7srjjW3sVsh9D+9/6g+LAbLoDtGLAmPFuhykBPEvK+XuT086zHQzMlSrTqKANOyu
-	 OrhsDN+Ny2lY9ReU7l2BWhcCVsHBnfG9+PuVv59Y0DFvkfgGFwCSTkIuYruWIbecDMxVi
-	 T/zVL4lug7ZB2wGkKrRxP9asvuXNH4iXGLDqWzeCXjfp5vEk8Npda02JqV+ieUBtauw==
+	bh=WoVyU86jgjZOHjn62ZqvJhU1rkKXVQOW9NPLxf6350o=;
+	b=oCNM07TkPhWR7d0LppByt5/BOmiwsENILGp7rPjFSOvIe1gQQP6YyQG31hZS33Ol4jAy
+	 Wui6j65Rd2L8RKe0bRVOzI26C9yX9f8Q4eeeUzNaQPd8qwVKjix88HYtOCWc8P+NUKhMV
+	 xguQK+JXqZqLVDiSPb2PmLaHSBhUPeYuUqJibekq8em8jQhCQnKuxjEmYN9Wv3OqSsicN
+	 6D3xCTvqrTvFq4Cs8b+wOD18JKRlyMroGic8IFLWZAbvoJR7xrP6kGGKy1Q9MQc68Rqne
+	 ppdesyVooyS55WZaqU2qlpp1EonZpcNqge6gBDjmg6fnUHRMPlOY9PGoISnDqYuL9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3ZnXzLh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbLFlGfl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF3DD606A31A;
-	Thu, 10 Dec 2026 13:48:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DEF606A329;
+	Thu, 10 Dec 2026 13:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3ZnXzLh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CD41F00A10;
-	Thu, 10 Dec 2026 13:48:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rbLFlGfl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53EE1F00A11;
+	Thu, 10 Dec 2026 13:48:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910521;
-	bh=cNmex52l5F1I05CSSBXjEiVx5rxAIMky1eKV2W0GOs0=;
+	s=korg; t=1796910524;
+	bh=WoVyU86jgjZOHjn62ZqvJhU1rkKXVQOW9NPLxf6350o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N3ZnXzLhQa9L0Z0EagL1IvyOLx29ABZHYX+PlOu9NCzrRUQhi42ZB7P8zm6cldDL/
-	 YK9mG/FlsqHGlxjNIsiJuHiIDfts9sbkp/Td5YKKtIcA8IxRKX1P93ZDN3B7IGNEB4
-	 koEvx0FX578MYyoCfAQPL+tSIfvVi5dMJP9cBbEU=
+	b=rbLFlGflGa4Y6XY3xfbNrKZlTFEs/C2rlv40KfEhlyFceEVfnEPx3eVctYTi+d7lu
+	 Be/j2o2hcUe6fzJxaQjPpFAFqypsXRoO2xVZrF0/fXqq2aeuwp0/TnOwemT2rD6PXQ
+	 ngjmMvuuGFlzzbDm8/NssPMTC0J4TuPoHah0Q0ck=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@infradead.org>,
-	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 142/509] block: bounce user PI when writes may remap reference tags
-Date: Thu, 10 Dec 2026 14:34:49 +0100
-Message-ID: <20261210134027.133935501@linuxfoundation.org>
+	Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 7.3 143/509] ASoC: amd: yc: Add DMI quirk for MSI Crosshair A16 HX D8WGKG
+Date: Thu, 10 Dec 2026 14:34:50 +0100
+Message-ID: <20261210134027.159111241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,55 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+From: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
 
-commit 348d25516523c3edfec477d56abde2b2491dbf9d upstream.
+commit 6112677a4669683646ec0a73d8e4919573490e86 upstream.
 
-On an io_uring O_DIRECT write, bio_integrity_map_user() can attach the
-caller's protection information (PI) buffer directly to the bio. The
-block layer pins the pages for reading, but reference-tag remapping can
-write to those same pages.
+Add DMI quirk entry for MSI Crosshair A16 HX D8WGKG (MS-15PL) to enable
+the internal digital microphone (DMIC) on the AMD Audio Coprocessor.
 
-A caller with write access to a block device whose integrity profile
-enables reference-tag remapping can therefore modify a page it can
-only map for reading. In testing, remapping changed a tag in the page
-cache of a read-only file. With a PI buffer backed by the shared zero
-page, the kernel faulted during remapping.
-
-Use the existing bounce-buffer path for REQ_OP_WRITE when the queue's
-integrity profile has BLK_INTEGRITY_REF_TAG set. This copies the PI
-buffer into kernel memory before remapping, so the caller's buffer
-retains its original reference tags.
-
-I found this issue during a source review assisted by an LLM.
-
-Fixes: 3d8b5a22d404 ("block: add support to pass user meta buffer")
 Cc: stable@vger.kernel.org
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Reviewed-by: Martin K. Petersen <mkp@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
-Link: https://patch.msgid.link/20261120195644.19511-1-zakaria.belkadi@inria.fr
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
+Link: https://patch.msgid.link/20261128205832.18165-1-jrodriiguezgmaker@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- block/bio-integrity.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ sound/soc/amd/yc/acp6x-mach.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/block/bio-integrity.c
-+++ b/block/bio-integrity.c
-@@ -393,6 +393,11 @@ int bio_integrity_map_user(struct bio *b
- 	copy = iov_iter_alignment(iter) &
- 			blk_lim_dma_alignment_and_pad(&q->limits);
- 
-+	/* Reference-tag remapping must operate on a private copy of user PI. */
-+	if (bio_op(bio) == REQ_OP_WRITE &&
-+	    (q->limits.integrity.flags & BLK_INTEGRITY_REF_TAG))
-+		copy = true;
-+
- 	if (blk_queue_pci_p2pdma(q))
- 		extraction_flags |= ITER_ALLOW_P2PDMA;
- 
+--- a/sound/soc/amd/yc/acp6x-mach.c
++++ b/sound/soc/amd/yc/acp6x-mach.c
+@@ -559,6 +559,13 @@ static const struct dmi_system_id yc_acp
+ 	{
+ 		.driver_data = &acp6x_card,
+ 		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Micro-Star International Co., Ltd."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Crosshair A16 HX D8WGKG"),
++		}
++	},
++	{
++		.driver_data = &acp6x_card,
++		.matches = {
+ 			DMI_MATCH(DMI_BOARD_VENDOR, "Micro-Star International Co., Ltd."),
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "Raider A18 HX A7VHG"),
+ 		}
 
 
