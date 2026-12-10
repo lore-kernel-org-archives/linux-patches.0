@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917182;
-	b=1FkNBzgdQhuUsrz0yf7ObKayscaNGXI1Rh9ivPErXF2XRBcA2rSO4+e13Gwza87hC2sH
-	 /Kekj5s4xM+cqrUtb1X5L0YxDEiky27fagMszsrJ8tCfd1e7LjXq5p7Q1LnZ4rux5PbWG
-	 zRM+1bojOMmdywBLZSKb/XwIu8dAyyYXoap8VzpGomT4nCZ/Y3KwiPBlRWgKT1bGDoKtW
-	 Dm3lynzF01kzcv7QsXO1u4EvomfyYi/ILHOlWiJtg+yHZztQBZWK4KX1Ci75vbSJ9EOdb
-	 LYCcRd0SI0ivxwaRweOS86A3udc1Jgsc4WKcZLnbWKZZCnH+BPBBOtERZaH1S0gJAPA==
+	t=1796917184;
+	b=DsFq4p7JDo1w2C2umr+8u5EzJJod8nsAJpnn4wXFpESXrGpT+TsPGnexcd9ZtXZcbdx2
+	 RQr2rltfldtVl1kbGgRPLSLLvaAIC4a/sS88dkjPqxSpx55wLPX3ySpgZUkUHVdlcRCBR
+	 jF5tiWapVONELFSzjilgJjp0FKo2WJ9fjVajQvb2lT/Gi6bDgwW0UJxWzxF2InIUPjtRR
+	 UOXHwqIY3KTwaoDlugQrbPsl264XWjr56eBqZLlro6kbYxOOw5LDn8fCS8SngQJU5tngA
+	 r44vIexf8TVqxGHB69mx6OR6fG9gWDV2cFDZduvdlOGpmIqk2ddj1P6x6RFprW/ewEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917182;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917184;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sarR4tZhkGGy+aV1rAijfaceW2xifWbWstfQ8ZzBtwE=;
-	b=2d+JYk30zPiCyZ3mY/P0j2isw5BFyRl8KEgoZzodAqnUbotzqpOCh6Qz/jIdVQKIjZhl
-	 w4UuIBxvlSIeG9f0LeS3uVKe22tJJYyQUyIw1dETKFxLoTw1braxpAKnxkNPqHSsQ+R55
-	 rhQ2osyEoNh4LRjX/6VU45KlkWQJfxs4PwF60/wqrkWbQ1/PYJE3/icI4LNNF0eFejgZE
-	 YpeYw0WDbQLINg/zfWinN9M7EC6RR2Eiazhso5uAwSzFRKvW2Ts/k7VMt77cdj+AZld/p
-	 VtGMMFkJbv6u62MXUogDUxu+6c6XLJE3oBH0t0rL5Vp+SLm1JJCvM7/xMS9lARpDqLw==
+	bh=Yt/3PPq+u45Ig+GDR7NyRQVJQ9rT5qz3ocY8cZRPBDI=;
+	b=IfbzX3p0+OIsu69wOk8e46Srx5ZpWJplkId0bgX5XkjKSTqMLk+G5Jyo5W7hlJVTYDJg
+	 ZKWH+5Oyb1RJoyCcfWf5zxh/cpOWhANX9G0bR7VwXXxffNe3XP7ArKQZXt06t7wjqz5CC
+	 fy9KStQALGaGwZC1ZzYUy4PBbVH2oeIgcxS7xbcvpwxmdOOUQTGWAEs50VidLkfNm0gZn
+	 pavEY6taQ7yRmi7pjInCWvNgSEIctDQJJz3oqmm08swJcdPIq69KRVDVCWaTdHSKBJJRz
+	 pnT0eBrFLPmct7fWnMaMPKNLGK/fom2dXEwKmQc9P7MqonbV/gxNXSs1n805y6NZz2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t69z7NGX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PeQu6Jdv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE273606A6A3;
-	Thu, 10 Dec 2026 15:39:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5991606A31D;
+	Thu, 10 Dec 2026 15:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t69z7NGX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0441F00A06;
-	Thu, 10 Dec 2026 15:39:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PeQu6Jdv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 159D51F0092B;
+	Thu, 10 Dec 2026 15:39:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917181;
-	bh=sarR4tZhkGGy+aV1rAijfaceW2xifWbWstfQ8ZzBtwE=;
+	s=korg; t=1796917184;
+	bh=Yt/3PPq+u45Ig+GDR7NyRQVJQ9rT5qz3ocY8cZRPBDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t69z7NGXNJ33V6x+6P5feMsNxXviWLdN2AMdRPw3JqZKx9gwg8x77wAykkM7zcy0W
-	 cftPDKyrDGXbsESnfmD8K/S3nLY5ohogP6lZh+KFrHU9GNn8dsG7Szpk/bAdHAU5yq
-	 NY08oB2pf9KAIcusRtjDvQNGG2SDHcuhulk5IGLg=
+	b=PeQu6JdvBQhKywBN/AZoDm/LM34cF/G1gzr8SuxfvLipSSoKgy1jRSC+wNyDVQ3b7
+	 13IO4QXfIqVpvFXFKlxC03sm8Ih7Mpw+lTcvec0DV94bUV/eNdUtvLrfpw6E5uzYrj
+	 nHew7YCV5iZyI7VnKAGnfJuFEJKu0uUdezuHwkJM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Mikuda <simon.mikuda@streamunlimited.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 138/443] Bluetooth: SMP: Check the key size against le_min_key_size
-Date: Thu, 10 Dec 2026 14:35:41 +0100
-Message-ID: <20261210134023.717570149@linuxfoundation.org>
+Subject: [PATCH 6.1 139/443] pinctrl: meson: meson8: fix I2S pin group names
+Date: Thu, 10 Dec 2026 14:35:42 +0100
+Message-ID: <20261210134023.746918523@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,39 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Simon Mikuda <simon.mikuda@streamunlimited.com>
+From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 
-[ Upstream commit 770318402e35b44bd9271cdcad76529c793d7db8 ]
+[ Upstream commit 0f85a905e756d149e65a7f0de821334145321ad5 ]
 
-The minimum LE encryption key size can be raised through the
-le_min_key_size debugfs entry, but pairing still checks the peer's
-maximum key size against SMP_MIN_ENC_KEY_SIZE, so the setting has no
-effect and a shorter key is accepted.
+The I2S pin groups are registered without the _pins suffix, but the
+i2s_groups array still references them with the _pins suffix.
+Update the group names so that the I2S pin groups can be referenced.
 
-Check against le_min_key_size. PTS test GAP/SEC/SEM/BI-10-C needs the
-minimum raised this way.
-
-Fixes: b1f663c91c9d ("Bluetooth: Add debugfs support for min LE encryption key size")
-Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 64f6d07ba74c ("pinctrl: meson: meson8: add support for the I2S and SPDIF pins")
+Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/smp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/pinctrl/meson/pinctrl-meson8.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/bluetooth/smp.c b/net/bluetooth/smp.c
-index 4650be11c4e47..adef1324a9405 100644
---- a/net/bluetooth/smp.c
-+++ b/net/bluetooth/smp.c
-@@ -732,7 +732,7 @@ static u8 check_enc_key_size(struct l2cap_conn *conn, __u8 max_key_size)
- 		return SMP_ENC_KEY_SIZE;
+diff --git a/drivers/pinctrl/meson/pinctrl-meson8.c b/drivers/pinctrl/meson/pinctrl-meson8.c
+index dd17100efdcfc..022165b7a3750 100644
+--- a/drivers/pinctrl/meson/pinctrl-meson8.c
++++ b/drivers/pinctrl/meson/pinctrl-meson8.c
+@@ -923,9 +923,9 @@ static const char * const i2c_b_groups[] = {
+ };
  
- 	if (max_key_size > hdev->le_max_key_size ||
--	    max_key_size < SMP_MIN_ENC_KEY_SIZE)
-+	    max_key_size < hdev->le_min_key_size)
- 		return SMP_ENC_KEY_SIZE;
+ static const char * const i2s_groups[] = {
+-	"i2s_out_ch45", "i2s_out_ch23_pins", "i2s_out_ch01_pins",
+-	"i2s_in_ch01_pins", "i2s_lr_clk_in_pins", "i2s_ao_clk_in_pins",
+-	"i2s_am_clk_pins", "i2s_out_ch78_pins"
++	"i2s_out_ch45", "i2s_out_ch23", "i2s_out_ch01",
++	"i2s_in_ch01", "i2s_lr_clk_in", "i2s_ao_clk_in",
++	"i2s_am_clk", "i2s_out_ch78"
+ };
  
- 	smp->enc_key_size = max_key_size;
+ static const char * const sd_c_groups[] = {
 -- 
 2.53.0
 
