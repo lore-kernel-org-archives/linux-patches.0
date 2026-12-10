@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911451;
-	b=sucY1fKyH+QigK0f6tbrIogoBEEfqr61yfoQpGk3UsOwrP0eGrYyJOeaxjY/27Bhc321
-	 MR9rvu6U6IWq2oQIolgHGV0XIxZR7ptdSRZ5u2VIQiK8GAqx1kynV/1MJVTHdzw3xllD1
-	 oLic+uA78iJoQpCbHc+lLWXp6HDUPS340VcH7e4y/n9XQUZnwe0Ntofgwma2fDOP7gElp
-	 uAwGgtpQspZZWb3nH9Ts6almsuhB2Tzj+mb3Z5iL8R/Eeo4gd8gd/sOiphjdARUXc9lrq
-	 YBm4mRiLF9xFcMsAxKAaK7H0GO3ItTdff8Ru76isNUex4M9uX99kMz797ltWIG629/Q==
+	t=1796911454;
+	b=ZX4PFnUFzjbjH4v0zxHSkzslJgKk2tXoLTxrTMVkOYt6QkYcpzC/gB1G0GVYCMz512xG
+	 Fl7yuY8DzkPeOCqoIJ+JQeqB+/8coyoz/BemihdomhHi4n2CzvITcg/5Dduh2L+jfYkKI
+	 S81ebbvIJw4GO0F6zxn0zLkJfw0by4+9Hxb6PH981M42VuKJPra6L1aByqasR3oypqBEg
+	 rLAyFWd0p07C08CMKXCsiHjKcIVkFhMvnTX3ZryFlmVKX/LlFFjvZVV+q85Qf20IpjwAE
+	 lgoRjxIWorQS9T7syaoUrjuHYuLgOygv58NqXnixuENXPz56923EAoT9CRPxHaqqQdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911451;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911454;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gYr3i70c59DEkdh3Myb9uvD7e74mSRBMBP3rrK+maUw=;
-	b=EaMRJgsT16CFwa7iiCffReSm5a3c5xxV1ECuZiFu3nh2xkVn+/2Rey0vgfzhdOjA0QcC
-	 nT2vSsproRGPg65Or4UXD2ksh2fvHU3sGKE//ML5d7RrdHozzBqXsNxu+MpcZEf/WMEM3
-	 /99u6Kk7+1zzK1dcHFdfzjf9+DcFU4Yr2WGPnOY45V6tuuct+2Qjmgg90LIuYB/1NqEOk
-	 y5Sfcuh/0mpAXrBUXTqdiNcjeehp6ItmX/rzkNfvJjb4v83Mev4nUfsqjYCwto2CnjK/x
-	 0Xt42Kp5JksYsxXcIPbtafdacmUWQjSEw2OgnazBGdFiRHaPF3+YDc7dMMOmQzrrGUQ==
+	bh=N4oGUcXCvfAgTvynSc+uAsLZ6Lu4RNXVmZREhemuMHk=;
+	b=NRPp60YY2FdQirPGRPb5x3TvSgHij57aqE7uaRe0M1JOHX1AJKrmbxwO22g3AFz/jBow
+	 MW5cAKUhB0ct7UVAEaMhg5xR+DwSRJfVn+8SNC2JzZdMBFvfSSlkHRaeS35eTUzZlMWNT
+	 Jnsdn9G/XpLnMaOnEbDUKI2bOTslog/F2aJuRzZMDMft7i2g5cVTyA8MnpQsJw8euz1u9
+	 4b3IjZjf6spIs2vdtue8eJfRjG38p1WoKT7oGyFmgM16tNw/obdQTZFhUqclagMDBihqT
+	 CcG2bqQaCUeHN0XPOLg+O63V6/ncNu50X3TitqRjwtJkM95j17z8R90wNoqlZxQilCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfKuePMN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4ZUrLN3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365E6606A335;
-	Thu, 10 Dec 2026 14:04:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECAC1606A68F;
+	Thu, 10 Dec 2026 14:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tfKuePMN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50D681F00A04;
-	Thu, 10 Dec 2026 14:04:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L4ZUrLN3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EBF91F00A15;
+	Thu, 10 Dec 2026 14:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911450;
-	bh=gYr3i70c59DEkdh3Myb9uvD7e74mSRBMBP3rrK+maUw=;
+	s=korg; t=1796911453;
+	bh=N4oGUcXCvfAgTvynSc+uAsLZ6Lu4RNXVmZREhemuMHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tfKuePMNjavI98AW/B48PKnLTk+IT1AiIN/b59Y/G4MYdJU10bRNVgvv4fB7ubs3n
-	 HBhbN7fAb9U7kK/F2SFw9GxFYSaljEb/5QV4yzGDZz7xqJeKHStaLqknAZK7sHnzxm
-	 CowWEbB9K7Ftu9q7Z6ke5bMhs1AIZIihnBCI8j5Y=
+	b=L4ZUrLN3SQWeZ8PeXhxD4pW+E/gxA8MH/fNJeAaJXfKizQAM0mosNlL6T16MVoRPU
+	 9EXUmV1haKPTKt7Epi8tvsISYvNvJ3cQIucHMkYg6nYGkeoruolZvitcQNii3qSfnN
+	 oouvQgImUyxMlc8tZI6wFbNc1LlAnMTQ2ZNQH5l4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petar Sakic <petar.sakic@ink.fish>,
-	T S Rameshkumar <rameshkumar.t@phytecembedded.in>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 7.3 470/509] mptcp: push queued data on passive TFO subflows becoming established
-Date: Thu, 10 Dec 2026 14:40:17 +0100
-Message-ID: <20261210134035.816066411@linuxfoundation.org>
+	Guenter Roeck <linux@roeck-us.net>,
+	Nhat Tran <nhat.tranminhk2@gmail.com>
+Subject: [PATCH 7.3 471/509] watchdog: core: Dont report time left for a stopped watchdog
+Date: Thu, 10 Dec 2026 14:40:18 +0100
+Message-ID: <20261210134035.844641091@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,70 +67,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
 
-commit d7c650916aa1db338b39aa527594d18d557436fe upstream.
+commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 upstream.
 
-With TCP Fast Open, the data written by an MPTCP server before the 3rd
-ACK is not sent when this ACK arrives, but only when another event
-triggers a push, e.g. new data from the peer. With a request/response
-protocol, the client waits for the reply, which can then stay stuck.
+watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
+of whether the watchdog is running. It is reachable through the sysfs
+timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
+and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
+WDIOS_DISABLECARD while the device is still open.
 
-A SYN with a valid TFO cookie creates a child socket right away, which
-can be accepted while its subflow is still in the SYN_RECV state. The
-MPTCP socket is already in the ESTABLISHED state: send() puts the data
-in its write queue, but this data cannot be pushed to the subflow before
-it is established, see __mptcp_subflow_active(). When the third ACK,
-with the MP_CAPABLE option, arrives, check_fully_established() marks
-the subflow as fully established, but nothing pushes the pending data:
-this ACK has no DSS option, so ack_update_msk() is not called.
+Drivers may not be able to access the hardware while the watchdog is
+stopped. omap_wdt only holds a runtime PM reference while the watchdog
+is running, so on a BeagleBone Black (AM335x) reading the counter of a
+stopped watchdog triggers an external abort. Any unprivileged user can
+hit it through sysfs:
 
-The fix used here is to push the pending data when a passive TFO subflow
-becomes fully established. Checking subflow->is_mptfo is not enough:
-since commit e00b63056fb4 ("mptcp: fastopen: only mark MPTFO subflows
-with SYN data"), it is not set when the SYN has no data, while a child
-is also created in this case. syn_fastopen_child is then used instead.
+  $ cat /sys/class/watchdog/watchdog0/timeleft
+  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
+  Internal error: : 1028 [#1] SMP ARM
+  PC is at omap_wdt_get_timeleft+0x4/0x14
+  LR is at watchdog_get_timeleft+0x24/0x130
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from timeleft_show+0x3c/0x80
+   timeleft_show from dev_attr_show+0x18/0x4c
+   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
+   ...
 
-This issue has been reported by a user of proxies over MPTCP: the
-clients put their requests in the SYN, and the replies from the targets
-close to the server were stuck. It has been reproduced with new
-Packetdrill tests, where the server writes data before the third ACK,
-after a SYN with and without data. Without this patch, and before the
-earlier commit "mptcp: arm the rtx timer if a push leaves data behind",
-this data was not sent:
+and the same happens with WDIOS_DISABLECARD followed by
+WDIOC_GETTIMELEFT on the open device, once the module has idled:
 
-  server-tfo-write-before-3rd-ack.pkt:24: error handling packet: Timed out waiting for packet
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
+   watchdog_ioctl from sys_ioctl+0x128/0xbcc
+   sys_ioctl from ret_fast_syscall+0x0/0x54
 
-Since this earlier commit, this data is sent, but only when the MPTCP
-retransmission timer fires, here after one second, as the tests increase
-its interval:
+If the ioctl comes before the module has idled, the read succeeds but
+reports 59 seconds left for a watchdog that is stopped.
 
-  server-tfo-write-before-3rd-ack.pkt:24: error handling packet: timing error: expected outbound packet at 0.237174 sec but happened at 1.181857 sec; tolerance 0.100000 sec
+A stopped watchdog will not reboot the system, so report 0 time left
+when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
+into the driver. This matches the software fallback for drivers without
+->get_timeleft(), which already decays to 0 once the watchdog is no
+longer pinged.
 
-Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
+Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
+attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
+the watchdog started through /dev/watchdog0, timeleft counts down as
+before (59, then 56 three seconds later).
+
+Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
 Cc: stable@vger.kernel.org
-Suggested-by: Petar Sakic <petar.sakic@ink.fish>
-Suggested-by: T S Rameshkumar <rameshkumar.t@phytecembedded.in>
-Reported-by: Petar Sakic <petar.sakic@ink.fish>
-Closes: https://lore.kernel.org/mptcp/CAFPPu1gU2Y-D+d4i3F0MoNkYK+e1U+=X3qf6QycjfKBw+8snPg@mail.gmail.com/
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-4-bf7656de653e@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/options.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/watchdog/watchdog_dev.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1051,6 +1051,8 @@ set_fully_established:
+--- a/drivers/watchdog/watchdog_dev.c
++++ b/drivers/watchdog/watchdog_dev.c
+@@ -430,6 +430,9 @@ static void watchdog_get_timeleft(struct
+ {
+ 	*timeleft = 0;
  
- 	mptcp_data_lock(sk);
- 	__mptcp_subflow_fully_established(msk, subflow, mp_opt);
-+	if (tcp_sk(ssk)->syn_fastopen_child)
-+		__mptcp_check_push(sk, ssk);
- 	mptcp_data_unlock(sk);
- 
- check_notify:
++	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
++		return;
++
+ 	if (wdd->ops->get_timeleft) {
+ 		*timeleft = wdd->ops->get_timeleft(wdd);
+ 	} else {
 
 
