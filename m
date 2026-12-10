@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912600;
-	b=IDWajS+4dtDkkNIVddDrI8IxFvXWQdvYn48lKxFtMWkygokgtWoCLCtJjKcdkCFAP8lm
-	 xI+IROUl647z+Ek6jLqrr79hSRPiLMIvmZpeWULA0wumbk5MgRwq9ZRkYw+YQ/MbRB04H
-	 gx4RyvbGa/C3iLvdIvRQQ+K6CNNikdWRE6oDoKELdkoOBMJld/XXKT9rh1j/5Me2hwTmZ
-	 pHq0J9yAlfZan8mq2rtNJR0x9R1WLO5cpYxnssF1a2MIqBFXQb/0Lk/a1OV3ryeH5bH/C
-	 W+22eN0ADGCQ13tnvB5iZZFSBFVpSZyUuIaPoMVFJAmQSGN8GLpXb7OoVKFLZm6UMsw==
+	t=1796912603;
+	b=hNVLWRYNC6Fh3kOhVE+l0a8NgsqlX99udMRGXEWnEgXFS9oXbeb3dSTmuyEkdFeQgPYK
+	 EkYn3hwtggM8uNRlf1JnTUelWODZawAigvA2Heqj5LypE3dJZmSGbXumF+IZqbn4vSKD+
+	 wcSeHpl/pbDd66gche2gR1e6e2uTRvnMCeNwO9xZYJynWx1Fh5pjeLVxXI+YaYGnKvmCC
+	 EeOF9QTE2b4O0zU48AtVafWNDCIwbA9wBtgkAMkRZFp4D1yjhRRoAjufxPN+HZK36L542
+	 z2juUqUDL+DBAzsU1s/hxYoZrc2deS5tdCRXTHgtxeHT08qqnxGuhzZX5bQia2pdOGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912603;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kzd9RSE24ImdK7qIw9YslvfWSvy65mQ9AgpjiBPo5JQ=;
-	b=C/7wkLxDofR31HKJiTFPemYEJfGHm+XhsubFZ685HYNdilgyknM1Sz2nUVtS3/butsyR
-	 PVW3S+L3VJJmkM42UH9tno6gCvRFGv1dArrXF3T5v8xACmcRopZLVaoH3Z0qu1puDvFgN
-	 37+B/MZKnY73fj/cEG2VPyV8nA8vkrYQkfOFPFFQjJJyCvYkFJM8+MO90CXoMcSPp0TZV
-	 fRCRVJuGH7C9yG6o+j1MWaxRwc3RgK19ELJOVllHFc0lj1VZzOA/7u9fCCpe/ntfjXpwe
-	 6/8qpEAhgyCiMS4y++3hf234KQv1060V8a8Bs/bUyUqClIRxg77xf6wiJvI5OrIlqtQ==
+	bh=q1hxEZi8VJcHdU0uwJet1zYWrfJfuIOy1JrykpExiaE=;
+	b=rt63MptqdpfEWlYcGLX/c/lmElIb7J6XunalrJEqPNTjtZBVdRV7lZxSXmdGCzY7nqe9
+	 NNZXebk8Z8iiuvnc7ecv8e84KeCI5aaecy+jFb74nXBQ9PNWQtNNWVby3zj27ru8iB7lP
+	 TZO0luBzQu9A0TyLyM00d5Gd4MdZwttblMpUxiIWOYC0YnfnCjniA1GqS3ajp0FLSeh5F
+	 KvRO5gkpRYH5G6tJIbpp3IOxHKNYP7awuDOrb82LBrXJoYtRSMTOHbYUX04sBSE7MG0Ad
+	 HOHfxwP0Z1/QyQW0iLXf0Cm8PGvwHQhksHUCQEfC3nXtFWs4VbNmrWbv6CTBh1PBCIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nIiosXqd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1AbkAQvw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73EC0606A31A;
-	Thu, 10 Dec 2026 14:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0F8606A31D;
+	Thu, 10 Dec 2026 14:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nIiosXqd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 965D21F0092B;
-	Thu, 10 Dec 2026 14:23:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1AbkAQvw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604BF1F00936;
+	Thu, 10 Dec 2026 14:23:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912600;
-	bh=kzd9RSE24ImdK7qIw9YslvfWSvy65mQ9AgpjiBPo5JQ=;
+	s=korg; t=1796912602;
+	bh=q1hxEZi8VJcHdU0uwJet1zYWrfJfuIOy1JrykpExiaE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nIiosXqdzNCLIGyfjnf1MuhT2/3YI+NH5sRv62qZlViJJ8cPebCOzf23M5hWlLg2y
-	 gzQypBk/Y3ojiL6GHk1g8YQLy0xYynQmwU+QWthzUr0D0gDG3lBU9rVke65TblZGYN
-	 tAYIwVkj049vtzSrgr4xDQbfFymiVU5MJtwtPVZI=
+	b=1AbkAQvwxWv58L02nAl3MVGCIFMPROIvgEr8zKe7DSYi+gSoXVmbwxKrd2sP4P8/P
+	 egPNeLQoIXtJVMluVN/o5ZzkcMAngLCXFSoTPmZ+7+l0oIKVixHWIXgMtmdVE2CUK9
+	 gAhWmKwyw2br5S6vQoJkmX08om6GZmhV3x+eNXRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Beata Michalska <beata.michalska@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Tiezhu Yang <yangtiezhu@loongson.cn>,
+	Huacai Chen <chenhuacai@loongson.cn>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 372/588] arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
-Date: Thu, 10 Dec 2026 14:37:24 +0100
-Message-ID: <20261210134041.494579190@linuxfoundation.org>
+Subject: [PATCH 6.18 373/588] LoongArch: BPF: Make use of beqz and bnez for trampoline branches
+Date: Thu, 10 Dec 2026 14:37:25 +0100
+Message-ID: <20261210134041.517218113@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,115 +68,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Beata Michalska <beata.michalska@arm.com>
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
 
-[ Upstream commit 139a9b7d5a07a570d5f636db02105025ece99e16 ]
+[ Upstream commit 6dd070681326ef2fef5e008b8c3d0ae9634de222 ]
 
-The erratum causing significant inaccuracies in the AMU CNT_CYCLES
-counter due to WFI/WFE has been identified in additional
-microarchitectures.
-Extend the existing workaround to cover these implementations,
-which are affected by the following errata:
+Currently, the implementation for BPF trampoline branches does not match
+the existing technical comments. The code uses larch_insn_gen_beq, where
+the comment indicates beqz should be used.
 
- - ARM Cortex-A725 erratum 3821522 (SDEN-2832921)
- - ARM Cortex-A720 erratum 4689339 (SDEN-2439421)
- - ARM Cortex-A720AE erratum 4689340 (SDEN-3090091)
- - ARM Neoverse N3 erratum 4689341 (SDEN-3050973)
- - ARM C1-Pro erratum 4689344 (SDEN-3273080)
+While the BPF trampoline size is restricted within a single memory page
+(at most 64KB on LoongArch) and cannot cross the original 16-bit branch
+offset limit of the reg2i16 format, switching to the beqz instruction
+(which belongs to the reg1i21 format) avoids explicitly specifying the
+zero register during dynamic JIT encoding, resulting in cleaner assembly
+generation.
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Beata Michalska <beata.michalska@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[ sashal: Added only the C1-Pro erratum row to the silicon-errata table, since the neighboring C1-Ultra #3683289 row used as upstream context is absent here. ]
+While at it, also apply the same optimization to the bne instruction by
+replacing it with bnez and adding a corresponding comment.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+Signed-off-by: Huacai Chen <chenhuacai@loongson.cn>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/arch/arm64/silicon-errata.rst |  8 ++++++++
- arch/arm64/Kconfig                          | 12 +++++++++---
- arch/arm64/kernel/cpu_errata.c              |  8 ++++++++
- 3 files changed, 25 insertions(+), 3 deletions(-)
+ arch/loongarch/include/asm/inst.h | 21 +++++++++++++++++++++
+ arch/loongarch/kernel/inst.c      | 28 ++++++++++++++++++++++++++++
+ arch/loongarch/net/bpf_jit.c      |  5 +++--
+ 3 files changed, 52 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
-index 79b9e2bf4f7cf..8bcfbe3b15f79 100644
---- a/Documentation/arch/arm64/silicon-errata.rst
-+++ b/Documentation/arch/arm64/silicon-errata.rst
-@@ -170,6 +170,10 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A720     | #3456091        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Cortex-A725     | #3821522        | ARM64_ERRATUM_3821522       |
-@@ -228,6 +232,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Neoverse-N3     | #3456111        | ARM64_ERRATUM_3194386       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | Neoverse-N3     | #4689341        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Neoverse-V1     | #1619801        | N/A                         |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | Neoverse-V1     | #3324341        | ARM64_ERRATUM_3194386       |
-@@ -254,6 +260,8 @@ stable kernels.
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | C1-Pro          | #4193714        | ARM64_ERRATUM_4193714       |
- +----------------+-----------------+-----------------+-----------------------------+
-+| ARM            | C1-Pro          | #4689344        | ARM64_ERRATUM_3821522       |
-++----------------+-----------------+-----------------+-----------------------------+
- | ARM            | C1-Ultra        | #4193780        | ARM64_ERRATUM_4118414       |
- +----------------+-----------------+-----------------+-----------------------------+
- | ARM            | MMU-500         | #841119,826419  | ARM_SMMU_MMU_500_CPRE_ERRATA|
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index a57349bf9351e..a8ecb7b34a875 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -1124,14 +1124,20 @@ config ARM64_ERRATUM_2645198
- 	  If unsure, say Y.
+diff --git a/arch/loongarch/include/asm/inst.h b/arch/loongarch/include/asm/inst.h
+index 55e64a12a124a..ae2d4bc350ff5 100644
+--- a/arch/loongarch/include/asm/inst.h
++++ b/arch/loongarch/include/asm/inst.h
+@@ -518,6 +518,8 @@ u32 larch_insn_gen_lu32id(enum loongarch_gpr rd, int imm);
+ u32 larch_insn_gen_lu52id(enum loongarch_gpr rd, enum loongarch_gpr rj, int imm);
+ u32 larch_insn_gen_beq(enum loongarch_gpr rd, enum loongarch_gpr rj, int imm);
+ u32 larch_insn_gen_bne(enum loongarch_gpr rd, enum loongarch_gpr rj, int imm);
++u32 larch_insn_gen_beqz(enum loongarch_gpr rj, int imm);
++u32 larch_insn_gen_bnez(enum loongarch_gpr rj, int imm);
+ u32 larch_insn_gen_jirl(enum loongarch_gpr rd, enum loongarch_gpr rj, int imm);
  
- config ARM64_ERRATUM_3821522
--	bool "Cortex-A725: 3821522: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
-+	bool "Cortex-*/Neoverse-*/C1-*: workaround for possible CNT_CYCLES increment error due to WFE/WFI"
- 	depends on ARM64_AMU_EXTN
- 	select ARM64_WORKAROUND_BROKEN_AMU_CONSTCNT
- 	default y
- 	help
--	  This option adds the workaround for ARM Cortex-A725 erratum 3821522.
-+	  This option adds the workaround for the following errata:
+ static inline bool signed_imm_check(long val, unsigned int bit)
+@@ -574,6 +576,25 @@ DEF_EMIT_REG1I20_FORMAT(lu12iw, lu12iw_op)
+ DEF_EMIT_REG1I20_FORMAT(lu32id, lu32id_op)
+ DEF_EMIT_REG1I20_FORMAT(pcaddu18i, pcaddu18i_op)
+ 
++#define DEF_EMIT_REG1I21_FORMAT(NAME, OP)				\
++static inline void emit_##NAME(union loongarch_instruction *insn,	\
++			       enum loongarch_gpr rj, int offset)	\
++{									\
++	unsigned int immediate_l, immediate_h;				\
++									\
++	immediate_l = offset & 0xffff;					\
++	offset >>= 16;							\
++	immediate_h = offset & 0x1f;					\
++									\
++	insn->reg1i21_format.opcode = OP;				\
++	insn->reg1i21_format.immediate_l = immediate_l;			\
++	insn->reg1i21_format.rj = rj;					\
++	insn->reg1i21_format.immediate_h = immediate_h;			\
++}
 +
-+	  * ARM Cortex-A725 erratum 3821522
-+	  * ARM Cortex-A720 erratum 4689339
-+	  * ARM Cortex-A720AE erratum 4689340
-+	  * ARM Neoverse N3 erratum 4689341
-+	  * ARM C1-Pro erratum 4689344
++DEF_EMIT_REG1I21_FORMAT(beqz, beqz_op)
++DEF_EMIT_REG1I21_FORMAT(bnez, bnez_op)
++
+ #define DEF_EMIT_REG2_FORMAT(NAME, OP)					\
+ static inline void emit_##NAME(union loongarch_instruction *insn,	\
+ 			       enum loongarch_gpr rd,			\
+diff --git a/arch/loongarch/kernel/inst.c b/arch/loongarch/kernel/inst.c
+index 9a9c34ea24b60..b36420b833e32 100644
+--- a/arch/loongarch/kernel/inst.c
++++ b/arch/loongarch/kernel/inst.c
+@@ -422,6 +422,34 @@ u32 larch_insn_gen_bne(enum loongarch_gpr rd, enum loongarch_gpr rj, int imm)
+ 	return insn.word;
+ }
  
--	  On affected A725 cores, the CNT_CYCLES event may incur a significant
-+	  On affected cores, the CNT_CYCLES event may incur a significant
- 	  increment error when entering and subsequently exiting WFx.
- 	  As a result, the CNT_CYCLES may diverge from the system counter
- 	  frequency at which it is expected to increment.
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index 7af916facabab..d5ac3c698d149 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -360,8 +360,16 @@ static const struct midr_range workaround_amu_constcnt_list[] = {
- 	MIDR_RANGE(MIDR_CORTEX_A510, 0, 0, 1, 1),
- #endif
- #ifdef CONFIG_ARM64_ERRATUM_3821522
-+	/* Cortex-A720 r0p0 - r0p2 */
-+	MIDR_RANGE(MIDR_CORTEX_A720, 0, 0, 0, 2),
-+	/* Cortex-A720AE r0p0 - r0p1 */
-+	MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
- 	/* Cortex-A725 r0p0 - r0p2 */
- 	MIDR_RANGE(MIDR_CORTEX_A725, 0, 0, 0, 2),
-+	/* Neoverse N3 r0p0 - r0p1 */
-+	MIDR_RANGE(MIDR_NEOVERSE_N3, 0, 0, 0, 1),
-+	/* C1-Pro r0p0 - r1p3 */
-+	MIDR_RANGE(MIDR_C1_PRO, 0, 0, 1, 3),
- #endif
- 	{}
- };
++u32 larch_insn_gen_beqz(enum loongarch_gpr rj, int imm)
++{
++	union loongarch_instruction insn;
++
++	if ((imm & 3) || imm < -SZ_4M || imm >= SZ_4M) {
++		pr_warn("The generated beqz instruction is out of range.\n");
++		return INSN_BREAK;
++	}
++
++	emit_beqz(&insn, rj, imm >> 2);
++
++	return insn.word;
++}
++
++u32 larch_insn_gen_bnez(enum loongarch_gpr rj, int imm)
++{
++	union loongarch_instruction insn;
++
++	if ((imm & 3) || imm < -SZ_4M || imm >= SZ_4M) {
++		pr_warn("The generated bnez instruction is out of range.\n");
++		return INSN_BREAK;
++	}
++
++	emit_bnez(&insn, rj, imm >> 2);
++
++	return insn.word;
++}
++
+ u32 larch_insn_gen_jirl(enum loongarch_gpr rd, enum loongarch_gpr rj, int imm)
+ {
+ 	union loongarch_instruction insn;
+diff --git a/arch/loongarch/net/bpf_jit.c b/arch/loongarch/net/bpf_jit.c
+index 3fb764bc5e1b9..3e876b5c8bd44 100644
+--- a/arch/loongarch/net/bpf_jit.c
++++ b/arch/loongarch/net/bpf_jit.c
+@@ -1448,7 +1448,7 @@ static int invoke_bpf_prog(struct jit_ctx *ctx, struct bpf_tramp_link *l,
+ 	/* update branch with beqz */
+ 	if (ctx->image) {
+ 		int offset = (void *)(&ctx->image[ctx->idx]) - (void *)branch;
+-		*branch = larch_insn_gen_beq(LOONGARCH_GPR_A0, LOONGARCH_GPR_ZERO, offset);
++		*branch = larch_insn_gen_beqz(LOONGARCH_GPR_A0, offset);
+ 	}
+ 
+ 	/* arg1: prog */
+@@ -1702,9 +1702,10 @@ static int __arch_prepare_bpf_trampoline(struct jit_ctx *ctx, struct bpf_tramp_i
+ 			emit_insn(ctx, nop);
+ 	}
+ 
++	/* update branches with bnez */
+ 	for (i = 0; ctx->image && i < fmod_ret->nr_links; i++) {
+ 		int offset = (void *)(&ctx->image[ctx->idx]) - (void *)branches[i];
+-		*branches[i] = larch_insn_gen_bne(LOONGARCH_GPR_T1, LOONGARCH_GPR_ZERO, offset);
++		*branches[i] = larch_insn_gen_bnez(LOONGARCH_GPR_T1, offset);
+ 	}
+ 
+ 	for (i = 0; i < fexit->nr_links; i++) {
 -- 
 2.53.0
 
