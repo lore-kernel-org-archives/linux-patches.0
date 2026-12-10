@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911850;
-	b=PLHaJaKpSJF6tlxyVf6alMV9q2fo/lHVFOwzX5JFyczE3NN9jW9fMdcDI95rnyfX1Mmc
-	 my2phf/EpbQvh0CkxK6uC31VcvsjPJkyfFevOtgHaoAWFoUZeqHusBWQJ5qMenAjENO0J
-	 Q1df3sYLCGGaoU0iHxHYmzIqcI6PkS3jdBonH/2VXT6geHudu26BVjJunIo4MEM06W6Wa
-	 Lk0oQu7q4orv23rOK6GzodaLkGQdO62HwYp7gkkejXxCM0zQKmUZHPBlOPQKKfxOw5/BO
-	 Q3mUIqozpvrBbc4v+mqmTaJ62EhGZImIT+w51t3DSxXDH0kFqpDDgP07VCXezwNwKow==
+	t=1796911852;
+	b=KtQmd5NWVYUH6qEHE8GqSR6KtaD5r/EIlKJrijhkSPUwFJ8ZXw2Rcx8EC97HPMNM432i
+	 FBWL9UCP9ZkqqFkzLUq6LBcwvROVEjURUol4Cth77UkBrwmZwekj0UKrFbeYs+SKsN+W1
+	 gKI/nicH4fNb47nUZZn4i6YzECG1/EE4iHKCSQRmSCuUiQE1jPtIgSTdgN9rEziNs8Hmj
+	 OtFOh0qe36xXHWZz7Ccv0/CgtOuD6lM8hBNNZjb7xsr6Wv1RpjsstHBbkhVa31AuERWZ8
+	 LHHZ0+A5FPXFkR/4JIs+i+nJ4PwW6pVvhSORy42cPeEOZJTpuB0ZSpSY6VLQjf8yaBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911852;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kJ0EBUD6UhP4fTb/ULrZ5Q2BPKlnryCUJ5AhUfXqfnw=;
-	b=nupirqRuGVYlp//hodcKHnECXv8agnzGlnKhZ2yiJhjAatShtq3y2nGzfcNn6uXrhmBK
-	 ikRAG9lzKD3+LHg/mkbljgMxa9zPSPC/qmOlmEb4b2q6Btsi+lGjQMs+CoYB9KjvxTXlg
-	 qVAT+epnq7fdIWxHFGqzCJqyZboiEoW4GGTmc5dk9y6uHJzEtRCLgoqhjedkYC5/8EYtX
-	 JGg7iTNsDPPflNdkaaBsY9fEhPSJPUoGvS6ogQc93ocTRD6rYwflAPRc4WKTGtgd3/ico
-	 sdTpOu84/kJVZcY4gXTg/TJC7CGZj3lLpU+KCSoxLKB7Tw0UT98h09wzQi6mYJ7n23w==
+	bh=HRQMRAwBVxqaeTu0Z8p5c8m/LvxtK+tLNpiPhbkicFY=;
+	b=qFgy9iKzLbh/BZ5ElRNYhjf+kbqcIgM5KYLDVuqsSzR1Wy9VFw0ruTHzB6u3nYx6WI7V
+	 BuOEC78XgVvIQTIKAyRBE/CpwLfKYKgH6MJrhtG9JQpZ005yoAuIAGdnohB4Qq2f+S+xX
+	 bmFEm1pHrOu8w5pTTM1eBd/2ic5GI6IQO15f7zPt+DVh534CVr4c5n+JY8nVkVWnLTkCH
+	 LTr5G2wLEns+1meFoAnsz2lBI5I1dWcwUIvgNb/Bn+D+K7Q/85yMfNtiYWHA/Aqn99yyR
+	 RSeuAPmxupnXgbGymn2HJ9+G8UwMRPCzkpa5Jc7Sts40fnQa7LmMpAAU8m8Yusr2p3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eKi90g2p;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TYMBq4VI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CAE606A32D;
-	Thu, 10 Dec 2026 14:10:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1254606A32D;
+	Thu, 10 Dec 2026 14:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eKi90g2p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52BB31F00936;
-	Thu, 10 Dec 2026 14:10:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TYMBq4VI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222E61F0092B;
+	Thu, 10 Dec 2026 14:10:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911849;
-	bh=kJ0EBUD6UhP4fTb/ULrZ5Q2BPKlnryCUJ5AhUfXqfnw=;
+	s=korg; t=1796911852;
+	bh=HRQMRAwBVxqaeTu0Z8p5c8m/LvxtK+tLNpiPhbkicFY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eKi90g2pFY32xugDE5d4RxKEhQthyiQ4RsxVvozLgaSfKnkc9uTr8dUBtVlmBP+bc
-	 JYiiSK6IfOZpG4AyNDmamJS7FotQZiJGIPxpKET7Ey4/+BrCLJFVj6NV6LfuR2E4vS
-	 wb+L+ey1W9sgZHIRdx0Ymovjf2cPYca928MdS6Hs=
+	b=TYMBq4VIw9VKT4CepbMy6Ib0DseZkbksgFxteWbDLNInFviu4wyIOeB5GHkkKrL8e
+	 UqcOP7KMogGwPdzkAcu3DlIGRWwYsH+G20LSOekok64Y2TrFgMyHTO7+iauyy+Ee8S
+	 QzYD3Cz2ukCsIMB0alhjUta/84UDFm6D6VBGDPd8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	Oleksandr Havrylov <goainwo@gmail.com>,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 057/588] wifi: rtw88: Add more validation for the RX descriptor
-Date: Thu, 10 Dec 2026 14:32:09 +0100
-Message-ID: <20261210134033.499674824@linuxfoundation.org>
+	Daniel Machon <daniel.machon@microchip.com>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.18 099/588] net: zero the tail of ha->addr when allocating address list entries
+Date: Thu, 10 Dec 2026 14:32:51 +0100
+Message-ID: <20261210134034.625622073@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,218 +70,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-[ Upstream commit aa7d92e83811a0b557b75f7a0ce85315f4358bf2 ]
+commit 0c79efef16805f443e7485881a2441fa899b0f00 upstream.
 
-Some RTL8821CE cards can return frames with corrupted RX descriptor,
-causing warnings and crashes if they are passed to the upper layers.
+__hw_addr_create() allocates entries with kmalloc() and initializes only
+addr_len bytes of ha->addr, but the dump paths emit each entry using the
+current dev->addr_len, so an entry created with a smaller addr_len is
+dumped with an uninitialized tail.
 
-The PHY status size field is 4 bits wide, but in rtw88 its value should
-only be 0 or 4. Checking this catches most of the corrupt frames.
+dev->addr_len can grow at runtime and nothing flushes the lists.  While
+addr_len is 0 every addition collapses into one node, because
+__hw_addr_add_ex() compares zero bytes, so the test adds one zero-length
+multicast entry to each of 64 tun devices and switches them to
+ARPHRD_IP6GRE (addr_len 16).  RTM_GETMULTICAST then returned 64 entries
+of 16 bytes, 37 with non-zero bytes and 21 starting with a kernel heap
+pointer (e.g. 0xffff8188_04857ee0).  tun has to flush dev->uc and
+dev->mc in TUNSETLINK as well, which is a separate patch; qmi_wwan raw
+IP mode and the HDLC attach/detach paths change addr_len in the same
+way, so tun is not the only case.
 
-If a PHY status is present, the PHY status size should not be 0.
+Allocate with kzalloc() so the tail is zeroed at creation; the explicit
+ha->sync_cnt = 0 then becomes redundant.
 
-The frame size should not be less than or equal to 4 and should not
-exceed 11454.
+Found by an automated static analysis scan (Tencent CodeBuddy Security)
+and triggered at runtime on v7.4-rc3 as an unprivileged user.
 
-The rate should not exceed 4SS MCS9.
-
-Discard the frame if any of these checks fail.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221286
-Signed-off-by: Bitterblue Smith <rtl8821cerfe2@gmail.com>
-Tested-by: Oleksandr Havrylov <goainwo@gmail.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
-Signed-off-by: Ping-Ke Shih <pkshih@realtek.com>
-Link: https://patch.msgid.link/5bfecba3-8a90-4e0f-9558-af5cd8a14975@gmail.com
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: cca8ea3b05c9 ("net: tun: set tun->dev->addr_len during TUNSETLINK processing")
+Link: https://lore.kernel.org/netdev/20261116024056.1274402-1-bsdhenrymartin@gmail.com/
+Link: https://lore.kernel.org/netdev/20261118125443.1137177-1-edumazet@kernel.org/
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261123121325.3137049-1-bsdhenrymartin@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/realtek/rtw88/pci.c  | 16 +++++++-----
- drivers/net/wireless/realtek/rtw88/rx.c   | 31 +++++++++++++++--------
- drivers/net/wireless/realtek/rtw88/rx.h   |  6 ++---
- drivers/net/wireless/realtek/rtw88/sdio.c |  8 +++++-
- drivers/net/wireless/realtek/rtw88/usb.c  |  9 ++++---
- 5 files changed, 47 insertions(+), 23 deletions(-)
+ net/core/dev_addr_lists.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/net/wireless/realtek/rtw88/pci.c b/drivers/net/wireless/realtek/rtw88/pci.c
-index 8bdac965d6ffa..62aedda2b00d9 100644
---- a/drivers/net/wireless/realtek/rtw88/pci.c
-+++ b/drivers/net/wireless/realtek/rtw88/pci.c
-@@ -1041,20 +1041,21 @@ static int rtw_pci_get_hw_rx_ring_nr(struct rtw_dev *rtwdev,
- static u32 rtw_pci_rx_napi(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci,
- 			   u8 hw_queue, u32 limit)
- {
-+	struct rtw_pci_rx_ring *ring = &rtwpci->rx_rings[RTW_RX_QUEUE_MPDU];
- 	const struct rtw_chip_info *chip = rtwdev->chip;
- 	struct napi_struct *napi = &rtwpci->napi;
--	struct rtw_pci_rx_ring *ring = &rtwpci->rx_rings[RTW_RX_QUEUE_MPDU];
--	struct rtw_rx_pkt_stat pkt_stat;
-+	u32 pkt_desc_sz = chip->rx_pkt_desc_sz;
-+	u32 buf_desc_sz = chip->rx_buf_desc_sz;
- 	struct ieee80211_rx_status rx_status;
-+	struct rtw_rx_pkt_stat pkt_stat;
- 	struct sk_buff *skb, *new;
- 	u32 cur_rp = ring->r.rp;
- 	u32 count, rx_done = 0;
- 	u32 pkt_offset;
--	u32 pkt_desc_sz = chip->rx_pkt_desc_sz;
--	u32 buf_desc_sz = chip->rx_buf_desc_sz;
-+	dma_addr_t dma;
- 	u32 new_len;
- 	u8 *rx_desc;
--	dma_addr_t dma;
-+	int ret;
+--- a/net/core/dev_addr_lists.c
++++ b/net/core/dev_addr_lists.c
+@@ -66,7 +66,7 @@ __hw_addr_create(const unsigned char *ad
+ 	alloc_size = sizeof(*ha);
+ 	if (alloc_size < L1_CACHE_BYTES)
+ 		alloc_size = L1_CACHE_BYTES;
+-	ha = kmalloc(alloc_size, GFP_ATOMIC);
++	ha = kzalloc(alloc_size, GFP_ATOMIC);
+ 	if (!ha)
+ 		return NULL;
+ 	memcpy(ha->addr, addr, addr_len);
+@@ -74,7 +74,6 @@ __hw_addr_create(const unsigned char *ad
+ 	ha->refcount = 1;
+ 	ha->global_use = global;
+ 	ha->synced = sync ? 1 : 0;
+-	ha->sync_cnt = 0;
  
- 	count = rtw_pci_get_hw_rx_ring_nr(rtwdev, rtwpci);
- 	count = min(count, limit);
-@@ -1066,7 +1067,10 @@ static u32 rtw_pci_rx_napi(struct rtw_dev *rtwdev, struct rtw_pci *rtwpci,
- 		dma_sync_single_for_cpu(rtwdev->dev, dma, RTK_PCI_RX_BUF_SIZE,
- 					DMA_FROM_DEVICE);
- 		rx_desc = skb->data;
--		rtw_rx_query_rx_desc(rtwdev, rx_desc, &pkt_stat, &rx_status);
-+		ret = rtw_rx_query_rx_desc(rtwdev, rx_desc,
-+					   &pkt_stat, &rx_status);
-+		if (ret)
-+			goto next_rp;
- 
- 		/* offset from rx_desc to payload */
- 		pkt_offset = pkt_desc_sz + pkt_stat.drv_info_sz +
-diff --git a/drivers/net/wireless/realtek/rtw88/rx.c b/drivers/net/wireless/realtek/rtw88/rx.c
-index d9e11343d4988..01fd299abb7fe 100644
---- a/drivers/net/wireless/realtek/rtw88/rx.c
-+++ b/drivers/net/wireless/realtek/rtw88/rx.c
-@@ -3,6 +3,7 @@
-  */
- 
- #include "main.h"
-+#include "mac.h"
- #include "rx.h"
- #include "ps.h"
- #include "debug.h"
-@@ -261,9 +262,9 @@ static void rtw_rx_fill_rx_status(struct rtw_dev *rtwdev,
- 	}
+ 	return ha;
  }
- 
--void rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
--			  struct rtw_rx_pkt_stat *pkt_stat,
--			  struct ieee80211_rx_status *rx_status)
-+int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
-+			 struct rtw_rx_pkt_stat *pkt_stat,
-+			 struct ieee80211_rx_status *rx_status)
- {
- 	u32 desc_sz = rtwdev->chip->rx_pkt_desc_sz;
- 	struct rtw_rx_desc *rx_desc = rx_desc8;
-@@ -295,20 +296,28 @@ void rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
- 
- 	pkt_stat->tsf_low = le32_get_bits(rx_desc->w5, RTW_RX_DESC_W5_TSFL);
- 
--	if (unlikely(pkt_stat->rate >= DESC_RATE_MAX)) {
--		rtw_dbg(rtwdev, RTW_DBG_UNEXP,
--			"unexpected RX rate=0x%x\n", pkt_stat->rate);
-+	if (unlikely(pkt_stat->rate >= DESC_RATE_MAX))
-+		return -EINVAL;
- 
--		pkt_stat->rate = DESC_RATE1M;
--		pkt_stat->bw = RTW_CHANNEL_WIDTH_20;
--	}
-+	if (unlikely(pkt_stat->drv_info_sz &&
-+		     pkt_stat->drv_info_sz != PHY_STATUS_SIZE))
-+		return -EINVAL;
-+
-+	if (unlikely(pkt_stat->phy_status && !pkt_stat->drv_info_sz))
-+		return -EINVAL;
-+
-+	if (unlikely(pkt_stat->pkt_len > IEEE80211_MAX_MPDU_LEN_VHT_11454))
-+		return -EINVAL;
- 
- 	/* drv_info_sz is in unit of 8-bytes */
- 	pkt_stat->drv_info_sz *= 8;
- 
- 	/* c2h cmd pkt's rx/phy status is not interested */
- 	if (pkt_stat->is_c2h)
--		return;
-+		return 0;
-+
-+	if (unlikely(pkt_stat->pkt_len <= FCS_LEN))
-+		return -EINVAL;
- 
- 	phy_status = rx_desc8 + desc_sz + pkt_stat->shift;
- 	hdr = phy_status + pkt_stat->drv_info_sz;
-@@ -318,5 +327,7 @@ void rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
- 		rtwdev->chip->ops->query_phy_status(rtwdev, phy_status, pkt_stat);
- 
- 	rtw_rx_fill_rx_status(rtwdev, pkt_stat, hdr, rx_status);
-+
-+	return 0;
- }
- EXPORT_SYMBOL(rtw_rx_query_rx_desc);
-diff --git a/drivers/net/wireless/realtek/rtw88/rx.h b/drivers/net/wireless/realtek/rtw88/rx.h
-index 6b7dee245c0ab..74359f641c766 100644
---- a/drivers/net/wireless/realtek/rtw88/rx.h
-+++ b/drivers/net/wireless/realtek/rtw88/rx.h
-@@ -45,9 +45,9 @@ struct rtw_rx_desc {
- 
- void rtw_rx_stats(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
- 		  struct sk_buff *skb);
--void rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
--			  struct rtw_rx_pkt_stat *pkt_stat,
--			  struct ieee80211_rx_status *rx_status);
-+int rtw_rx_query_rx_desc(struct rtw_dev *rtwdev, void *rx_desc8,
-+			 struct rtw_rx_pkt_stat *pkt_stat,
-+			 struct ieee80211_rx_status *rx_status);
- void rtw_update_rx_freq_from_ie(struct rtw_dev *rtwdev, struct sk_buff *skb,
- 				struct ieee80211_rx_status *rx_status,
- 				struct rtw_rx_pkt_stat *pkt_stat);
-diff --git a/drivers/net/wireless/realtek/rtw88/sdio.c b/drivers/net/wireless/realtek/rtw88/sdio.c
-index 2fa8563940fa8..acdb144c97dc8 100644
---- a/drivers/net/wireless/realtek/rtw88/sdio.c
-+++ b/drivers/net/wireless/realtek/rtw88/sdio.c
-@@ -1007,7 +1007,13 @@ static void rtw_sdio_rxfifo_recv(struct rtw_dev *rtwdev, u32 rx_len)
- 
- 	while (true) {
- 		rx_desc = skb->data;
--		rtw_rx_query_rx_desc(rtwdev, rx_desc, &pkt_stat, &rx_status);
-+		ret = rtw_rx_query_rx_desc(rtwdev, rx_desc,
-+					   &pkt_stat, &rx_status);
-+		if (ret) {
-+			dev_kfree_skb_any(skb);
-+			return;
-+		}
-+
- 		pkt_offset = pkt_desc_sz + pkt_stat.drv_info_sz +
- 			     pkt_stat.shift;
- 
-diff --git a/drivers/net/wireless/realtek/rtw88/usb.c b/drivers/net/wireless/realtek/rtw88/usb.c
-index caba2e2cedad1..681a876cfe9e3 100644
---- a/drivers/net/wireless/realtek/rtw88/usb.c
-+++ b/drivers/net/wireless/realtek/rtw88/usb.c
-@@ -675,8 +675,8 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 	u32 max_skb_len = pkt_desc_sz + PHY_STATUS_SIZE * 8 +
- 			  IEEE80211_MAX_MPDU_LEN_VHT_11454;
- 	u32 pkt_offset, next_pkt, skb_len;
-+	int limit, ret;
- 	u8 *rx_desc;
--	int limit;
- 
- 	for (limit = 0; limit < 200; limit++) {
- 		rx_skb = skb_dequeue(&rtwusb->rx_queue);
-@@ -692,8 +692,11 @@ static void rtw_usb_rx_handler(struct work_struct *work)
- 		rx_desc = rx_skb->data;
- 
- 		do {
--			rtw_rx_query_rx_desc(rtwdev, rx_desc, &pkt_stat,
--					     &rx_status);
-+			ret = rtw_rx_query_rx_desc(rtwdev, rx_desc,
-+						   &pkt_stat, &rx_status);
-+			if (ret)
-+				break;
-+
- 			pkt_offset = pkt_desc_sz + pkt_stat.drv_info_sz +
- 				     pkt_stat.shift;
- 
--- 
-2.53.0
-
 
 
