@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913757;
-	b=ZxQtvxr13dn/20T54ruhN/xJXJyZg+e20s+GigDAHYe1pyROtjfyn+Zn74aVyjX9WLTV
-	 JYuKv5QTRXFFWjOkj98vdiIZ27J67EogppC/5DQZaq1/OlJoLZrcdvyTS7K+jBojKgnMi
-	 lv5q6BHReYCPBrT8m3XiCjc/A49DTVd7GSXwPqbytk4yd6/Fp6SrQNrGb1kSnLp70dGXT
-	 jC+48YL18pw1soinj7CPX9711+aYKMQGGZSC+SllJCo6TKrKcObF08q0DV56ZRdG/f2uc
-	 BwtMw82aflflFhcJIYcWRgAYGx0X4FS8ElQJ7SoidNSYEJJh5Kv1AIZyKtlGYFhFQig==
+	t=1796913760;
+	b=BKR+Gz8/mzsEfE2iwtA7ct7m3TICAXKMiA2HlfnbsIuyKenMu4OGBfMTcGfqpwM5mrvp
+	 uObNCxUQmFBjDQ7FBG+rDVDxEQI4RCgA6c3LTbdV/btJANUfkC/OwINFvbuyaZ0ecEkmc
+	 lihFAa4SPo1/kg+Mdil3vSU7nNLXzn6rpr6vPOXQ8EI04GileHR3ayLRRb0iQzAgEmdQk
+	 hz1xxw+dGF2oLuLz0Xnk3eQsN7Y+qKeoVI75dhsGcgT0J1Csc2eyRj7+VuFm5GE5Sygml
+	 G7X6K/3sZym5xjUwKMhJAfun5fB8AAiZ4/GeSo3vMGPNDfsc5ddAAFmM3EHUCTglpGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913760;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mQfzlcD3yZkpcDhO497ydFKD8Qt6l152p5TmAjUqU/o=;
-	b=PK2rBqB8FGSxJcwSWWQTHuj5JePbH02Ce7bQc1+tJEHAUgOVXDGSt0NgDcUDowjY74Je
-	 8QysISnBC6qrd4C9BCTufaJPyKiUAKkvP+xCwJUmbdHSor77o+vpwXqFF9r6gPqT9Zzs6
-	 exQMsyHlShMxaUnFn9dcgwiQ4EZIBufbr++aWiKSVu2ubp+5GOTpZUtcETC4pGn0Ew6qe
-	 A5aGycVc0urWIOqNcO85OuuqFHBzGZpIllfFtMrE2bcXq2tQX5Q7NWPgMmdtDu87jd352
-	 wvK5zx2chCPo8FLpbzk6fDIXkw1WM52+XNK1debEpzEdJp5xmgxDReIo1l8Klu4H7vw==
+	bh=Mlfi0xWb/UAeGHHJ0Ll8Ccqn4Ol1CkiGpObceT7o7EI=;
+	b=5duJpaJeThuDnBPwZZnpSOuJiWzuLTUvV+LrGiRI5lJncBlpE0raWX/hl1DCH6Xyg/Eb
+	 4jK+2r04VxKlNutAHo/1rojnFOEc1vmXUiqdDCd/Fvu0Jx5JysiYzK7MY0bNG31LLlJs7
+	 oxQB5L2/vqyCD4JIEmjybr52owsMCbgjsCB/yygMxvEMFxbGD5Yr8Zr3sLJ69T63JjX0o
+	 SU9RUiik60zdY2rvOUdjBIZVN+DnNhiGw/bKKiQPdRETYDvmLmk/NoG1UXv6uHHn980Lc
+	 1C95uq4d0wO7xjqzNhyyIw6F27p95Xm9Ag5C0zZZgb0OedLQ4vbtXIB8icH63n/OZ6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ncDZPVr6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vw6fGsn4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8465606A31D;
-	Thu, 10 Dec 2026 14:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC084606A31A;
+	Thu, 10 Dec 2026 14:42:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ncDZPVr6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EE721F0092B;
-	Thu, 10 Dec 2026 14:42:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vw6fGsn4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2357F1F0092B;
+	Thu, 10 Dec 2026 14:42:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913757;
-	bh=mQfzlcD3yZkpcDhO497ydFKD8Qt6l152p5TmAjUqU/o=;
+	s=korg; t=1796913760;
+	bh=Mlfi0xWb/UAeGHHJ0Ll8Ccqn4Ol1CkiGpObceT7o7EI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ncDZPVr6ELvlNWqiBtRrBXWZM/5M9PP6uBxOImCMlJ+uZy4XnO1LcueDvadreJtTz
-	 1d/jHYnbinykgmvMt97sNjIvfgh/xgUbR60+hfowqMK/Y6xZvPGNhg62ho9TfaIJSw
-	 WFYgdqfmyrQ9aklAVM4OpuC+b4TlImePUKCnSW00=
+	b=Vw6fGsn4ldJc/4jHq75Wm4lwEsyUFOlhxPbO2du9QUetlJ4yS45YLu2ylwI3ImnAM
+	 UCd7lB2ANG5Ztk6P8cW5N9w4Hc/tZijb6algtXojguc0bIASYyo0roN/PCc9ShHu3t
+	 /rr8G9dLMZh7odY+VAbV4ahkdYpQpmbYzDJ07nNg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko Bot <sashiko-bot@kernel.org>,
 	Sean Christopherson <seanjc@google.com>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 026/592] KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel
-Date: Thu, 10 Dec 2026 14:31:37 +0100
-Message-ID: <20261210134032.971770116@linuxfoundation.org>
+Subject: [PATCH 6.12 027/592] KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+Date: Thu, 10 Dec 2026 14:31:38 +0100
+Message-ID: <20261210134032.997308819@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -71,55 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit d6d94b952ac457d3c34aad172cacf00ef01eef8c ]
+[ Upstream commit c9c6a91ce0371a7f951c3d2f2bad7bcead6a4840 ]
 
-When setting a Xen event channel from a kthread, get a reference to the
-VM's mm prior to borrowing the mm, and bail with -EFAULT if the mm is dead
-or dying.  The VM's irqfds are deactivated only when the VM itself is dying,
-i.e. the worker can trigger event channel writes if the VM's process exits
-before the VM itself is destroyed.
+Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release() now that all
+all architectures use the generic mmu_notifier, i.e. all flow through
+.release() when the VM and/or process is dying.  This will allow setting
+mn_active_invalidate_count and _leaving_ it set when all SPTEs are zapped,
+without having to worry about hypothetical scenarios where future KVM could
+invoke kvm_flush_shadow_all() prior to the VM/process dying.
 
-Note, there's no need to use mmput_async(), as kvm_xen_set_evtchn() borrows
-an mm if and only if it's already running in a workqueue.
+No functional change intended.
 
-Fixes: 14243b387137 ("KVM: x86/xen: Add KVM_IRQ_ROUTING_XEN_EVTCHN and event channel delivery")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko Bot <sashiko-bot@kernel.org>
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261120195742.55768-2-seanjc@google.com
+Link: https://patch.msgid.link/20261120195742.55768-3-seanjc@google.com
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/xen.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ virt/kvm/kvm_main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-index d50db6b54be24..635ece5b184c8 100644
---- a/arch/x86/kvm/xen.c
-+++ b/arch/x86/kvm/xen.c
-@@ -1876,6 +1876,9 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
- 		if (WARN_ON_ONCE(current->mm))
- 			return -EINVAL;
- 
-+		if (!mmget_not_zero(kvm->mm))
-+			return -EFAULT;
-+
- 		kthread_use_mm(kvm->mm);
- 		mm_borrowed = true;
- 	}
-@@ -1907,8 +1910,10 @@ static int kvm_xen_set_evtchn(struct kvm_xen_evtchn *xe, struct kvm *kvm)
- 		srcu_read_unlock(&kvm->srcu, idx);
- 	} while(!rc);
- 
--	if (mm_borrowed)
-+	if (mm_borrowed) {
- 		kthread_unuse_mm(kvm->mm);
-+		mmput(kvm->mm);
-+	}
- 
- 	return rc;
+diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+index 3fac4fe389ce3..a83772ea4cf7c 100644
+--- a/virt/kvm/kvm_main.c
++++ b/virt/kvm/kvm_main.c
+@@ -377,11 +377,13 @@ void kvm_flush_remote_tlbs_memslot(struct kvm *kvm,
+ 	kvm_flush_remote_tlbs_range(kvm, memslot->base_gfn, memslot->npages);
  }
+ 
++#ifndef CONFIG_KVM_GENERIC_MMU_NOTIFIER
+ static void kvm_flush_shadow_all(struct kvm *kvm)
+ {
+ 	kvm_arch_flush_shadow_all(kvm);
+ 	kvm_arch_guest_memory_reclaimed(kvm);
+ }
++#endif
+ 
+ #ifdef KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE
+ static inline void *mmu_memory_cache_alloc_obj(struct kvm_mmu_memory_cache *mc,
+@@ -910,7 +912,8 @@ static void kvm_mmu_notifier_release(struct mmu_notifier *mn,
+ 	int idx;
+ 
+ 	idx = srcu_read_lock(&kvm->srcu);
+-	kvm_flush_shadow_all(kvm);
++	kvm_arch_flush_shadow_all(kvm);
++	kvm_arch_guest_memory_reclaimed(kvm);
+ 	srcu_read_unlock(&kvm->srcu, idx);
+ }
+ 
 -- 
 2.53.0
 
