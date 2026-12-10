@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913302;
-	b=xKsRR6S3inNhPXolOmHgr8sjAfe9IoTTuEeMOaoO3DwWtcPGStroofMevGwlwJ/2ZohM
-	 EmYVUEmOFH46IJfRmvIbbiAxvDpXUI4w58o0yWEuSZBdNM4GnpBLBII9i4DJND1ufPjfm
-	 TRN+LRmBIcOXResjL0g+APEI1VwVWJvdIclb2D1iTd06iB/CCOPU4rY5sbkfEeqtoasNj
-	 Z7x/yDtOIYQdBoGPRBy0DR2FBfmjUqBbnzXgXfmCNwKofWf1O6WoyPxuKfLijhMFZ3qgq
-	 Gc93kK7/G4dTWvG6HWomq4+/+VCYOORZpv+y0ecawGhS9tyk/oAht9ndYFJ9mWc/VGQ==
+	t=1796913305;
+	b=J7u516NvFvQLmDJ0tm5yu+ot/iZl3sV/xOWCQVPkjXJxX1ktYrBQr9q7fGm29fZtHekv
+	 FmX0ABGzVVBpqhIfQtmPD5zO26GImdX5WbNA+zNvUWiy5FOSs40Isgp6110z5wqnYboj9
+	 mV1/QsGfr0gqy3lPpA4V00J2OgB2kUnQzKg4zmFBQoUBa8viNV2IEYjQFXT4qSH4zLkGv
+	 zqtROegbBZfDYZmCSqT7L5d5CzEqpKuxLtx0KuY2k+Ki1OGUXL66zUR7zl5lRLD7F+zU3
+	 //c52OzSg86DhaPGxHsQuqr3TBshgHSQIHq16wlqdDj8pExkfdF4BML1LNp3aPz8fKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913305;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=amMST4oUfBEGopgtMi/xY4BJ5f8GGOljHRUBMwVbYpc=;
-	b=0OD6eIT7dgxr7O/VG1vYR7WPgLQ+yvDcy5nOOOXP2r0mRmGApMjpET/tP/wqmdkpueHS
-	 Ei1meKaaRz1lzfwIDgf5WWoFwJBbvK2XCCtltCdtTH5oFzGJkg7SjTqOX4QBMUz+Sxv2i
-	 0MH7f1Goluva845AnZqE4H6Ci8cRcqLrZ56C9E22dVkLuQdaYwppJVFGssUeNhEyN6vii
-	 tTxCxJlcX1HdkALRcXYhje+kmuJjb0dv4tbIvfEkNbTnhw4H2gTVzorAVz3tnZ36CyGNJ
-	 h40vSP5p4+2Y6rD/aTuhbUaUBpj8OIji/He24R7OYUhTbi2uERJqwC5FMAdEyjYYJaA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s2yDklzaQ0CH5b6twLSFpvp6JHj6PowV1GDarAmfJjQ=;
+	b=iDeIDZ9XJ5gNWvnrP2J1OmbsUayc3Y0polmon3AZbTgM9RmAvze7HApSn0/cBTBS1ogZ
+	 vRkelsGpEtlpNHQwGB3yZPBXcyKASk4oPIabNUds1kiekqWZjUGoLDcDPCSAyGw3Y8MyF
+	 zh2WW36pazaoAVy7JcEliakPNCBWDUCnXzHxuk1z9sx96BjnL4c5wkG8s9XqsIKHBJ2rG
+	 +l+JGCQqkG3B5KLZPDrnYfa8T3dvF6xWMFN7y7YHm0xZGDq01wlnNU8/c+Fu5kVQUS1VF
+	 p4KGEYx1XTwgtDrs0qz+qXIeokc0Pe63ZV9QPBqzbM2YE9jYiFIHVg0k0AMCYHs1h4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UFfFJMlf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DHP4CD0M;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AC4F606A331;
-	Thu, 10 Dec 2026 14:35:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 755FB606A32E;
+	Thu, 10 Dec 2026 14:35:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UFfFJMlf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C86601F0092B;
-	Thu, 10 Dec 2026 14:35:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DHP4CD0M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788571F0092B;
+	Thu, 10 Dec 2026 14:35:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913302;
-	bh=amMST4oUfBEGopgtMi/xY4BJ5f8GGOljHRUBMwVbYpc=;
+	s=korg; t=1796913305;
+	bh=s2yDklzaQ0CH5b6twLSFpvp6JHj6PowV1GDarAmfJjQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UFfFJMlfNAnu1wvXAxI5axHv/rCHWqLvheS8wCc3rKlM+6MyfTI84nqGMDOFWEoo/
-	 TmYEpPMHKSSrCbwDFJsboamDwffTX4Ewd0thQ5S1jZBgBcIklab5o4cv6z6jJUAFM4
-	 gMm7XQJjt/FjWpds+Pevdd48nDGG2XMpMX9grCLU=
+	b=DHP4CD0MEBNh+PnQPa2IaXaW4QifOLza+vN8HzaOrTQ4TiASxIMkhiqnYcNCTEEbo
+	 9EU9eh0zSNNSzhwfRpH7RKL+zgxaMkofwSJlO2192gwP7QNDcJT+pAxxn2UpaiOkPc
+	 QdCIlfl9D9npiGdGWuKbFaU1re5MxUrPYlyRr4GQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	Chris Mason <clm@meta.com>,
+	Tejun Heo <tj@kernel.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	Kuba Piecuch <jpiecuch@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 449/588] serial: 8250: Make uart_match_port() a 8250 specific function
-Date: Thu, 10 Dec 2026 14:38:41 +0100
-Message-ID: <20261210134043.339648505@linuxfoundation.org>
+Subject: [PATCH 6.18 450/588] sched_ext: Save and restore scx_locked_rq across SCX_CALL_OP
+Date: Thu, 10 Dec 2026 14:38:42 +0100
+Message-ID: <20261210134043.364018862@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -63,164 +64,150 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+From: Tejun Heo <tj@kernel.org>
 
-commit a0ffa28e874683cea74518936634155e89c27762 upstream.
+[ Upstream commit 7fb39e4eb4c3db52e4707a6a1cd45362f7e803f5 ]
 
-The 8250 driver conglomerate is the only user of uart_match_port() and
-in fact it already is 8250 specific as it uses hub6_match_port() which
-is defined in drivers/tty/serial/8250/8250_hub6.c unless the dummy
-implementation is in use.
+SCX_CALL_OP{,_RET}() unconditionally clears scx_locked_rq_state to NULL on
+exit. Correct at the top level, but ops can recurse via
+scx_bpf_sub_dispatch(): a parent's ops.dispatch calls the helper, which
+invokes the child's ops.dispatch under another SCX_CALL_OP. When the inner
+call returns, the NULL clobbers the outer's state. The parent's BPF then
+calls kfuncs like scx_bpf_cpuperf_set() which read scx_locked_rq()==NULL and
+re-acquire the already-held rq.
 
-Acked-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
-Link: https://patch.msgid.link/be86d77ed317b0e77249c9a2f4d68780c1f60f90.1786697789.git.u.kleine-koenig@baylibre.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[nathan: Fix conflicts]
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Snapshot scx_locked_rq_state on entry and restore on exit. Rename the rq
+parameter to locked_rq across all SCX_CALL_OP* macros so the snapshot local
+can be typed as 'struct rq *' without colliding with the parameter token in
+the expansion. SCX_CALL_OP_TASK{,_RET}() and SCX_CALL_OP_2TASKS_RET() funnel
+through the two base macros and inherit the fix.
+
+Fixes: 4f8b122848db ("sched_ext: Add basic building blocks for nested sub-scheduler dispatching")
+Reported-by: Chris Mason <clm@meta.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+[ jpiecuch: Needed on 6.18.y as a prerequisite for commit 3dd52416e44a
+  ("sched_ext: Fix this_rq() assumptions in dispatch kfuncs") because
+  ops.core_sched_before() can nest inside ops.dispatch() via
+  move_remote_task_to_local_dsq() -> activate_task() ->
+  sched_core_enqueue() -> scx_prio_less(). Adapted SCX_CALL_OP*() macros in
+  kernel/sched/ext.c while keeping the 6.18.y mask parameter and
+  scx_kf_allow()/scx_kf_disallow() checks, and updated the comment to cite
+  ops.core_sched_before() instead of scx_bpf_sub_dispatch(). ]
+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/driver-api/serial/driver.rst |  2 +-
- drivers/tty/serial/8250/8250_core.c        | 33 +++++++++++++++++++++-
- drivers/tty/serial/serial_core.c           | 33 ----------------------
- include/linux/serial_core.h                |  2 --
- 4 files changed, 33 insertions(+), 37 deletions(-)
+ kernel/sched/ext.c | 44 ++++++++++++++++++++++++++++----------------
+ 1 file changed, 28 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/driver-api/serial/driver.rst b/Documentation/driver-api/serial/driver.rst
-index c1db6a1a67c4e..975b0ba53e982 100644
---- a/Documentation/driver-api/serial/driver.rst
-+++ b/Documentation/driver-api/serial/driver.rst
-@@ -70,7 +70,7 @@ Other functions
- 
- .. kernel-doc:: drivers/tty/serial/serial_core.c
-    :identifiers: uart_update_timeout uart_get_baud_rate uart_get_divisor
--           uart_match_port uart_write_wakeup uart_register_driver
-+           uart_write_wakeup uart_register_driver
-            uart_unregister_driver uart_suspend_port uart_resume_port
-            uart_add_one_port uart_remove_one_port uart_console_write
-            uart_parse_earlycon uart_parse_options uart_set_options
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index e8363c8e0f612..71ceb3adce5f4 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -626,6 +626,37 @@ EXPORT_SYMBOL(serial8250_resume_port);
-  */
- static DEFINE_MUTEX(serial_mutex);
- 
-+/**
-+ * serial8250_match_port - are the two ports equivalent?
-+ * @port1: first port
-+ * @port2: second port
-+ *
-+ * This utility function can be used to determine whether two uart_port
-+ * structures describe the same port.
-+ */
-+static bool serial8250_match_port(const struct uart_port *port1,
-+				  const struct uart_port *port2)
-+{
-+	if (port1->iotype != port2->iotype)
-+		return false;
-+
-+	switch (port1->iotype) {
-+	case UPIO_PORT:
-+		return port1->iobase == port2->iobase;
-+	case UPIO_HUB6:
-+		return hub6_match_port(port1, port2);
-+	case UPIO_MEM:
-+	case UPIO_MEM16:
-+	case UPIO_MEM32:
-+	case UPIO_MEM32BE:
-+	case UPIO_AU:
-+	case UPIO_TSI:
-+		return port1->mapbase == port2->mapbase;
-+	default:
-+		return false;
-+	}
-+}
-+
- static struct uart_8250_port *serial8250_find_match_or_unused(const struct uart_port *port)
- {
- 	int i;
-@@ -634,7 +665,7 @@ static struct uart_8250_port *serial8250_find_match_or_unused(const struct uart_
- 	 * First, find a port entry which matches.
- 	 */
- 	for (i = 0; i < nr_uarts; i++)
--		if (uart_match_port(&serial8250_ports[i].port, port))
-+		if (serial8250_match_port(&serial8250_ports[i].port, port))
- 			return &serial8250_ports[i];
- 
- 	/* try line number first if still available */
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index 8847ebdcca2c3..ffbb13addbcd6 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -33,7 +33,6 @@
- #include <linux/uaccess.h>
- 
- #include "serial_base.h"
--#include "8250/8250.h" /* For hub6_match_port() */
- 
- /*
-  * This is used to lock changes in serial line configuration.
-@@ -3249,38 +3248,6 @@ static void serial_core_remove_one_port(struct uart_driver *drv,
- 	mutex_unlock(&port->mutex);
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 5856ae05d7322..1e4cbe9d82ad7 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -261,10 +261,19 @@ static inline void update_locked_rq(struct rq *rq)
+ 	__this_cpu_write(scx_locked_rq_state, rq);
  }
  
--/**
-- * uart_match_port - are the two ports equivalent?
-- * @port1: first port
-- * @port2: second port
-- *
-- * This utility function can be used to determine whether two uart_port
-- * structures describe the same port.
-- */
--bool uart_match_port(const struct uart_port *port1,
--		const struct uart_port *port2)
--{
--	if (port1->iotype != port2->iotype)
--		return false;
--
--	switch (port1->iotype) {
--	case UPIO_PORT:
--		return port1->iobase == port2->iobase;
--	case UPIO_HUB6:
--		return hub6_match_port(port1, port2);
--	case UPIO_MEM:
--	case UPIO_MEM16:
--	case UPIO_MEM32:
--	case UPIO_MEM32BE:
--	case UPIO_AU:
--	case UPIO_TSI:
--		return port1->mapbase == port2->mapbase;
--	default:
--		return false;
--	}
--}
--EXPORT_SYMBOL(uart_match_port);
--
- static struct serial_ctrl_device *
- serial_core_get_ctrl_dev(struct serial_port_device *port_dev)
- {
-diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-index bdc214386e4a5..f39a8a4112733 100644
---- a/include/linux/serial_core.h
-+++ b/include/linux/serial_core.h
-@@ -1136,8 +1136,6 @@ int uart_add_one_port(struct uart_driver *reg, struct uart_port *port);
- void uart_remove_one_port(struct uart_driver *reg, struct uart_port *port);
- int uart_read_port_properties(struct uart_port *port);
- int uart_read_and_validate_port_properties(struct uart_port *port);
--bool uart_match_port(const struct uart_port *port1,
--		const struct uart_port *port2);
+-#define SCX_CALL_OP(sch, mask, op, rq, args...)					\
++/*
++ * SCX ops can nest (e.g. ops.core_sched_before() via sched_core_enqueue()
++ * during ops.dispatch()) - the inner call must not clobber the outer's
++ * scx_locked_rq_state. Save it on entry, restore on exit.
++ */
++#define SCX_CALL_OP(sch, mask, op, locked_rq, args...)				\
+ do {										\
+-	if (rq)									\
+-		update_locked_rq(rq);						\
++	struct rq *__prev_locked_rq;						\
++										\
++	if (locked_rq) {							\
++		__prev_locked_rq = scx_locked_rq();				\
++		update_locked_rq(locked_rq);					\
++	}									\
+ 	if (mask) {								\
+ 		scx_kf_allow(mask);						\
+ 		(sch)->ops.op(args);						\
+@@ -272,16 +281,19 @@ do {										\
+ 	} else {								\
+ 		(sch)->ops.op(args);						\
+ 	}									\
+-	if (rq)									\
+-		update_locked_rq(NULL);						\
++	if (locked_rq)								\
++		update_locked_rq(__prev_locked_rq);				\
+ } while (0)
  
- /*
-  * Power Management
+-#define SCX_CALL_OP_RET(sch, mask, op, rq, args...)				\
++#define SCX_CALL_OP_RET(sch, mask, op, locked_rq, args...)			\
+ ({										\
++	struct rq *__prev_locked_rq;						\
+ 	__typeof__((sch)->ops.op(args)) __ret;					\
+ 										\
+-	if (rq)									\
+-		update_locked_rq(rq);						\
++	if (locked_rq) {							\
++		__prev_locked_rq = scx_locked_rq();				\
++		update_locked_rq(locked_rq);					\
++	}									\
+ 	if (mask) {								\
+ 		scx_kf_allow(mask);						\
+ 		__ret = (sch)->ops.op(args);					\
+@@ -289,8 +301,8 @@ do {										\
+ 	} else {								\
+ 		__ret = (sch)->ops.op(args);					\
+ 	}									\
+-	if (rq)									\
+-		update_locked_rq(NULL);						\
++	if (locked_rq)								\
++		update_locked_rq(__prev_locked_rq);				\
+ 	__ret;									\
+ })
+ 
+@@ -305,31 +317,31 @@ do {										\
+  * scx_kf_allowed_on_arg_tasks() to test whether the invocation is allowed on
+  * the specific task.
+  */
+-#define SCX_CALL_OP_TASK(sch, mask, op, rq, task, args...)			\
++#define SCX_CALL_OP_TASK(sch, mask, op, locked_rq, task, args...)		\
+ do {										\
+ 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
+ 	current->scx.kf_tasks[0] = task;					\
+-	SCX_CALL_OP((sch), mask, op, rq, task, ##args);				\
++	SCX_CALL_OP((sch), mask, op, locked_rq, task, ##args);			\
+ 	current->scx.kf_tasks[0] = NULL;					\
+ } while (0)
+ 
+-#define SCX_CALL_OP_TASK_RET(sch, mask, op, rq, task, args...)			\
++#define SCX_CALL_OP_TASK_RET(sch, mask, op, locked_rq, task, args...)		\
+ ({										\
+ 	__typeof__((sch)->ops.op(task, ##args)) __ret;				\
+ 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
+ 	current->scx.kf_tasks[0] = task;					\
+-	__ret = SCX_CALL_OP_RET((sch), mask, op, rq, task, ##args);		\
++	__ret = SCX_CALL_OP_RET((sch), mask, op, locked_rq, task, ##args);	\
+ 	current->scx.kf_tasks[0] = NULL;					\
+ 	__ret;									\
+ })
+ 
+-#define SCX_CALL_OP_2TASKS_RET(sch, mask, op, rq, task0, task1, args...)	\
++#define SCX_CALL_OP_2TASKS_RET(sch, mask, op, locked_rq, task0, task1, args...)	\
+ ({										\
+ 	__typeof__((sch)->ops.op(task0, task1, ##args)) __ret;			\
+ 	BUILD_BUG_ON((mask) & ~__SCX_KF_TERMINAL);				\
+ 	current->scx.kf_tasks[0] = task0;					\
+ 	current->scx.kf_tasks[1] = task1;					\
+-	__ret = SCX_CALL_OP_RET((sch), mask, op, rq, task0, task1, ##args);	\
++	__ret = SCX_CALL_OP_RET((sch), mask, op, locked_rq, task0, task1, ##args); \
+ 	current->scx.kf_tasks[0] = NULL;					\
+ 	current->scx.kf_tasks[1] = NULL;					\
+ 	__ret;									\
 -- 
 2.53.0
 
