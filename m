@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916184;
-	b=scsCQnOhmDxEnFY9iE2oCCBzBAYW4siLWTzcdYVAfFSOOzHyYfIejiDXpIg6ISlWdS+P
-	 WzfZw2tchLVXL/LnRuhXN/VfMyiK8n6sQAQKvvk77ndEI37uix9xAq+VRKUdhtSWGw/53
-	 ASexfoltxXKG8AlTPO18xCsbQQW62XxVrPFeYbivXbdBGzFrs1mU+8Z3WfcBtTY88qPpr
-	 Bbt5q0GsJc4iLOfAu86f35+zf4FP9lJkkMZpJBe8ZFY52HWJ087vcrD9f9qbS63psR+ey
-	 OSnoTltqMd6+oP5D5JUrWAgmjSyhVFiGfzkRSSmnBpsJttsD+yj5P4GU2Y6n/KFdFDQ==
+	t=1796916187;
+	b=cSOT3eavCQDZzMBqTzH5KW2WTOuIxUwKG+dDXxi79DbVGSObpgHIW/fFFp9zeysF6XhH
+	 7RuHiS/QIw8MbFr65XJAJiL2kH71KPU69LEoM290Mth1L0URdGdX2H4/0JI0LI+D8IA7r
+	 rLm9u7NiZPdwLXDnrMIZH2tOkh+Dkr/iFH5lQqtW2yVfg+y1lAz6fuPpdwd2/gceB/TlI
+	 E6Qw+pH0ke8Ma78jFaVv/+Mj6HkIvqGakHk4Zu2Ftbz7aLH3Pm0AupVSjd1EsNzUKpM/a
+	 ED/JSmgSbRsxbkeVb+mhEG6iqH8DJNACvS1m+a8ovmVu0fHu2VCloZazG+L2YvTKZ3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916187;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NP+iPb6pkJX2ie6+5Qp71geWa4G/93Y3xC4ZqJ80IpQ=;
-	b=2E5kDa0rZu0XpfJQwJAnPHuTM1vio3abN5Bbcwl/MYZQXMR4nkpXBiez/eeeSQ64D50O
-	 78kKAT6xK/XV+FLXGVKRoDt5Xz2tbq8thwIjbLfXN/dHcclNI5LZNX0aiSWoBC79WAwn0
-	 OiSgWTHR0dzRy0s5I9mane01T8H4hMi4v1kDrKlf5xYhgH9ydV8mH05nuoZ303jW990KA
-	 tq5wGZEPBb1JKGQoQMxPSbc6QNijsd+jhzby7G0ya78JcMIu/XPkpnyDwEDa1CjU1egml
-	 +2DujF1qmjC30NItfgchUK6Ih8D1zUQNYhNNu7TfouMbRnJJx7wr937GtSeVH4n708g==
+	bh=bUXK1mKMBAkJSVIPps2CQ22NSHTSCxcwH27ZZJ0GRFQ=;
+	b=Aw+CUylQZtbko3uDWuuDzBSucsNLN2Fgi5gkSeM6VsZRWq+g1kdT7IEoF8HbUhtZ2FHu
+	 wxqlz03x1sgCisOi/ZtU/VylE/2VYqY9hetC7DD1alrY7hWLmYs4U2Y2qwDat6F00EdHQ
+	 2hKekhusDyW44YtS4PsIbTMMCeZYh8xSm+6zBnoYXOCFDKkhmrduxDBZESHsntPOOZrnq
+	 tvZfA568ql0Vkf4Bilscuw3gLYLMqTYSb09p5h+E7kzEfcw0g2i3cJ5S/Gho6ney/fNhS
+	 tggfahdsQHlLOWUBokWB1ksVaknIr+ohtJ3niCtYsKSvRVROArIzBdB+Y72/9ZOB3cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w9wKyn0L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xi3K4IhD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA44606A31A;
-	Thu, 10 Dec 2026 15:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3243B606A31A;
+	Thu, 10 Dec 2026 15:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w9wKyn0L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62BF11F0092B;
-	Thu, 10 Dec 2026 15:23:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xi3K4IhD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 712BF1F00936;
+	Thu, 10 Dec 2026 15:23:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916184;
-	bh=NP+iPb6pkJX2ie6+5Qp71geWa4G/93Y3xC4ZqJ80IpQ=;
+	s=korg; t=1796916187;
+	bh=bUXK1mKMBAkJSVIPps2CQ22NSHTSCxcwH27ZZJ0GRFQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w9wKyn0Lb5OZaTLoML8Ak2PbJ6HNhLzkwSfPqsqZwtrQjAO5T1fvo4CPcgw6Y1wEp
-	 0oaneQGnQBvQcCAKaR8jWzNRixLbeJJIohAJ8b5klxxP6bDSCFI6crTcgn+YNhq583
-	 OKL96+5FkZKrf+gmuywuGqdN1ntZZGIuM9HMhAg0=
+	b=Xi3K4IhD27cpmuBsPZX2Yd6RV8+jU0E5BxZu8AJEocY2yagci0GlcZcQGbREK7NZk
+	 d2Y0UbblYdp3C4WF06Tokp/W+r66VovsF25n+w9kMEo1lqvzS2jEvC0lZGniXOX0jH
+	 dhOrskoyVNpwSnQ0WX+bLW99sc+M90sBystLFl30=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Ben Segall <bsegall@google.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 289/502] sched/deadline: Fix this_bw on class change of a dying task
-Date: Thu, 10 Dec 2026 14:37:17 +0100
-Message-ID: <20261210134030.834797257@linuxfoundation.org>
+Subject: [PATCH 6.6 290/502] perf: Fix racy update of cpc->hrtimer_interval
+Date: Thu, 10 Dec 2026 14:37:18 +0100
+Message-ID: <20261210134030.860848274@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,55 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
+From: Benjamin Segall <bsegall@google.com>
 
-[ Upstream commit 0c93e25ef11a9dee43f6076bd1f09771dc2b167e ]
+[ Upstream commit 3bbd85b2f67aff58f2cbec9a7fb705677b94473b ]
 
-Moving a SCHED_DEADLINE task out of the class with sched_setscheduler(2)
-after it stored TASK_DEAD in do_task_dead(), but before __schedule()
-dequeued it, subtracts its bandwidth from the runqueue's this_bw twice.
-this_bw then stays short until reboot: __sub_rq_bw() warns about the
-underflow or about running_bw > this_bw, and GRUB reclaim for
-SCHED_FLAG_RECLAIM tasks on that CPU is miscomputed.
+Updates to cpc->hrtimer_interval can race with reads either in the
+hrtimer itself, or other calls to perf_mux_hrtimer_restart. This is not
+exactly expected to be a common config change, but it's easy enough to
+fix.
 
-The class change dequeues the still queued task with DEQUEUE_SAVE, which
-removes its bandwidth from running_bw and this_bw. switched_from_dl()
-then calls task_non_contending(), which, if the 0-lag time has passed,
-removes it from this_bw again because the task is TASK_DEAD. That
-removal is meant for the dying task's own DEQUEUE_SLEEP dequeue, which
-has removed nothing before it.
+Since there's already an IPI to each cpu to restart the timer, and all
+reads are with irqs disabled, just move the update onto the target cpu.
 
-Do the TASK_DEAD removal only on that dequeue path.
-
-Reproduced under QEMU on x86_64 and riscv64 by moving exiting deadline
-tasks to SCHED_OTHER in a loop; with this patch there is no warning.
-
-Fixes: 8fd27231c330 ("sched/deadline: Track the "total rq utilization" too")
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Fixes: 62b856397927 ("perf: Add sysfs entry to adjust multiplexing interval per PMU")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Ben Segall <bsegall@google.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Acked-by: Juri Lelli <juri.lelli@redhat.com>
-Tested-by: Juri Lelli <juri.lelli@redhat.com>
-Link: https://patch.msgid.link/20261025124657.836229-1-nickolai@csail.mit.edu
-[ sashal: Used dl_task(p) in the TASK_DEAD check in place of the upstream dl_task boolean argument. ]
+Link: https://sashiko.dev/#/patchset/xm265wykhyrv.fsf%40google.com
+Link: https://patch.msgid.link/xm26se1ihlqb.fsf@google.com
+[ sashal: Replaced this_cpc() with this_cpu_ptr(pmu->cpu_pmu_context) because the per-CPU context is stored directly. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/deadline.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/events/core.c | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
-index 4546d15419c2b..a95d03def3502 100644
---- a/kernel/sched/deadline.c
-+++ b/kernel/sched/deadline.c
-@@ -432,7 +432,7 @@ static void task_non_contending(struct sched_dl_entity *dl_se)
- 		if (!dl_task(p) || READ_ONCE(p->__state) == TASK_DEAD) {
- 			struct dl_bw *dl_b = dl_bw_of(task_cpu(p));
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index f7eb5463f3dc9..b13ec533a4388 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -1162,9 +1162,14 @@ static int perf_mux_hrtimer_restart(struct perf_cpu_pmu_context *cpc)
+ 	return 0;
+ }
  
--			if (READ_ONCE(p->__state) == TASK_DEAD)
-+			if (dl_task(p) && READ_ONCE(p->__state) == TASK_DEAD)
- 				sub_rq_bw(dl_se, &rq->dl);
- 			raw_spin_lock(&dl_b->lock);
- 			__dl_sub(dl_b, dl_se->dl_bw, dl_bw_cpus(task_cpu(p)));
+-static int perf_mux_hrtimer_restart_ipi(void *arg)
++static int perf_mux_hrtimer_interval_ipi(void *arg)
+ {
+-	return perf_mux_hrtimer_restart(arg);
++	struct pmu *pmu = arg;
++	struct perf_cpu_pmu_context *cpc = this_cpu_ptr(pmu->cpu_pmu_context);
++	int ms = pmu->hrtimer_interval_ms;
++
++	cpc->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * ms);
++	return perf_mux_hrtimer_restart(cpc);
+ }
+ 
+ void perf_pmu_disable(struct pmu *pmu)
+@@ -11543,13 +11548,8 @@ perf_event_mux_interval_ms_store(struct device *dev,
+ 
+ 	/* update all cpuctx for this PMU */
+ 	cpus_read_lock();
+-	for_each_online_cpu(cpu) {
+-		struct perf_cpu_pmu_context *cpc;
+-		cpc = per_cpu_ptr(pmu->cpu_pmu_context, cpu);
+-		cpc->hrtimer_interval = ns_to_ktime(NSEC_PER_MSEC * timer);
+-
+-		cpu_function_call(cpu, perf_mux_hrtimer_restart_ipi, cpc);
+-	}
++	for_each_online_cpu(cpu)
++		cpu_function_call(cpu, perf_mux_hrtimer_interval_ipi, pmu);
+ 	cpus_read_unlock();
+ 	mutex_unlock(&mux_interval_mutex);
+ 
 -- 
 2.53.0
 
