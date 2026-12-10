@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917013;
-	b=VkMXOSQJX4lesi7N8PUn8DTUZBGNYzIlsekt0SeyR1kAEEiRW9gvJtjXmkSoxTjnWsDU
-	 xYpciTM4tpHMwnpd1lGclqW5It2nH+uqXr40bARrchN4wRRBGkWGRMvNaahnOnigpkS3o
-	 rTuYfgLXlNCeyDnEpomkku9tKtici8asQmAq8+pLwHj6KJUU7lt23yADA8zFjEZ3Z8IS8
-	 oyi5gDsSQRsn5mMK2HtfrgtYpVTdR7WZolz5NikMYDN+hz4sjyyzhSVHgmU9PT0+0Iodf
-	 +5QzAExR7sd4bGaqLCDyEFM2UHO0fKGnUtcC8JkSg/ty5ji9uuibgCQC324SQ05hoJA==
+	t=1796917016;
+	b=pDBwXl43H3b5Lj0JBd0sqXNYKYdVMaqAgoYJ6nbIdnZOB5jL/FRfUJLtasgctQ5A/OHu
+	 vQQDko0IB62UPOWT7qZ3GQwIKfbsd5+ViyGefOPryk33SRm89bB6fVDMO4dj261Sq86Ug
+	 rY5c36yRcCYaTfbN1ngBVRkSXbWT9oXeaNfPCndUeXEE2OW2fdKZfskiL9Jyk5bK8PQpm
+	 MmLiuRffj6mTMBtD2mJhj2kVcdalhVBygWd8qYLGLRJ0bJyS57hEF1DxsIhCsmE7bEW8U
+	 2mOK+9VQidpbfQqpA9/nmT88BpBBy3tX910mgna5mCC4Vg3EbHGC8GV3tspl6+wq/CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917016;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n4Xwtc1XOUtQN1tNB5COLxxjMmeIRL0KAld/AL16x6Y=;
-	b=qEo3AHv1PAHgwIqUfvPdyYuhs8mEnDAh2++23lThsz+x/kcb/u3mCbBCeVOKYVVCcFHs
-	 +Jdi/xZfLVbbnwZaDG0t1E1BzxzsQcwjU099jlDYeZwEZxVhbBZ5RTO/wzQkzgqaLR+Ha
-	 0MLC24grqMdbtOKvjv+/17UeLCD+dWGKexARbSKf+R2tPeuDbFDaoYtUHRpJPm5lfW7ja
-	 1F1URySHcvRtonjzTm28ylyby4LBtHHrQVhb6lkiXNzapDCh2e76bMrI0uUMbzloI5OJ6
-	 pew2bGcVBP4gIsq2U5T2VxY0V2sjnTdB88lMrQ63k3t+cgQaVMmIGZ6DjbKYniGPZ9w==
+	bh=n26Daj0r6rhFQ+WPE5VtSYuNIu7pwTF974/qrB9sgXE=;
+	b=orQDXXx40ZOkj0QrtmCYcbtrbHv3u7RU4Ttbm3NBF5wBTnQIhLZ71z+o1HlIwwkw51mT
+	 Yb0g0OBf+bqQLBTKWWHH3vFO6cfKay1MxA0YVSvFnA0vhcRKnQDtsC6pLoH1co3vS4LA0
+	 KvGzccyjVrDkWFbhlV0SxrOpCvgaC4PSqJcSLN7V1DAU8sxSB6Ts0TxPbTruZBQ4ryA4v
+	 tG3Ocy/oK0A9dwu20z8b8G0XEwGfbZ0P6sS2tEadWXgicgxTBL72+7nUtMJpDkIxPgEox
+	 0p2hPvKYeOkcCRjWlJvrNmwYhUXCO53vOskSqqZaeAsoCIH1T58H2LM1k1Qb8vUzzEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QvfmdOxJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2odLHZ0G;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EF56606A31D;
-	Thu, 10 Dec 2026 15:36:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0E2606A329;
+	Thu, 10 Dec 2026 15:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QvfmdOxJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A08381F0092B;
-	Thu, 10 Dec 2026 15:36:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2odLHZ0G
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ED451F0092B;
+	Thu, 10 Dec 2026 15:36:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917013;
-	bh=n4Xwtc1XOUtQN1tNB5COLxxjMmeIRL0KAld/AL16x6Y=;
+	s=korg; t=1796917016;
+	bh=n26Daj0r6rhFQ+WPE5VtSYuNIu7pwTF974/qrB9sgXE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QvfmdOxJX2dbogQ5d4KxyyGfKVAC+qH5LWlvV11EbCAhcEQBQLPL6hH0ENp4vJdtN
-	 rU/bEtmV1gdh4ZnflUGKYp7n8lZGsD2DWCa80fMy2JcCFOlb/H9T1SjYnOXA/8/yD7
-	 zZFtdUHBVAyqEP3u0iB8METqmvnPNPeRF3mx3DWk=
+	b=2odLHZ0GVLzJ9EA6INXV35ePPszcywhWFAHki1cchhLACfZCj6BnLE/JUDutVpDss
+	 udNzKadOqOIP8c+Bzpq4UHul9CK9mr9Kd9DtgGssn94E9fITBcL3F8PIDvFOCfBMNh
+	 crQTD3ZFXQnzWRjDfAjXhtuRow9vGPgvqEsj9kuc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 079/443] Revert "drm/vc4: Rebuild the V3D interrupt mask on every power transition"
-Date: Thu, 10 Dec 2026 14:34:42 +0100
-Message-ID: <20261210134022.075856681@linuxfoundation.org>
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.1 080/443] bootconfig: Avoid out-of-bounds pointer arithmetic in xbc_snprint_cmdline_filter()
+Date: Thu, 10 Dec 2026 14:34:43 +0100
+Message-ID: <20261210134022.101567147@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -66,90 +66,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-This reverts commit 3a34615e8f187d54041528a818578a89bb77f534.
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+commit 919165d94fb4aeb2e41b6d0a60118750b1f75f26 upstream.
+
+xbc_snprint_cmdline_filter() passes `buf ? buf + len : NULL` to
+snprintf(). While this avoids NULL pointer arithmetic when @buf is NULL,
+if @buf is non-NULL and the rendered output exceeds @size (len > size),
+evaluating `buf + len` forms a pointer past the end of the @buf
+allocation, which is undefined behavior in C even though rest(len, size)
+is 0.
+
+Pass `buf && len < size ? buf + len : NULL` so that snprintf() receives
+NULL whenever the remaining buffer capacity is 0.
+
+Link: https://lore.kernel.org/all/179530931041.109991.12049130742435464205.stgit@devnote2/
+
+Fixes: dec4d8118c17 ("bootconfig: fix NULL-pointer arithmetic in xbc_snprint_cmdline()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/vc4/vc4_irq.c | 37 +++++++++++++++--------------------
- 1 file changed, 16 insertions(+), 21 deletions(-)
+ lib/bootconfig.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_irq.c b/drivers/gpu/drm/vc4/vc4_irq.c
-index c4578b2ac6157..e1e50198d9698 100644
---- a/drivers/gpu/drm/vc4/vc4_irq.c
-+++ b/drivers/gpu/drm/vc4/vc4_irq.c
-@@ -264,7 +264,6 @@ void
- vc4_irq_enable(struct drm_device *dev)
- {
- 	struct vc4_dev *vc4 = to_vc4_dev(dev);
--	u32 mask = V3D_INT_FLDONE | V3D_INT_FRDONE;
+--- a/lib/bootconfig.c
++++ b/lib/bootconfig.c
+@@ -446,8 +446,8 @@ int __init xbc_snprint_cmdline(char *buf
  
- 	if (WARN_ON_ONCE(vc4->is_vc5))
- 		return;
-@@ -272,18 +271,10 @@ vc4_irq_enable(struct drm_device *dev)
- 	if (!vc4->v3d)
- 		return;
- 
--	/* Arming the OOM interrupt before there is a binner BO would raise an
--	 * interrupt nothing can clear.
-+	/* Enable the render done interrupts. The out-of-memory interrupt is
-+	 * enabled as soon as we have a binner BO allocated.
- 	 */
--	if (vc4->bin_bo)
--		mask |= V3D_INT_OUTOMEM;
--
--	/* Clear any pending interrupts someone might have left around for us. */
--	V3D_WRITE(V3D_INTCTL, mask);
--
--	/* Enable our set of interrupts, masking out any others. */
--	V3D_WRITE(V3D_INTDIS, ~mask);
--	V3D_WRITE(V3D_INTENA, mask);
-+	V3D_WRITE(V3D_INTENA, V3D_INT_FLDONE | V3D_INT_FRDONE);
- }
- 
- void
-@@ -298,14 +289,14 @@ vc4_irq_disable(struct drm_device *dev)
- 		return;
- 
- 	/* Disable sending interrupts for our driver's IRQs. */
--	V3D_WRITE(V3D_INTDIS, ~0);
-+	V3D_WRITE(V3D_INTDIS, V3D_DRIVER_IRQS);
-+
-+	/* Clear any pending interrupts we might have left. */
-+	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
- 
- 	/* Finish any interrupt handler still in flight. */
- 	synchronize_irq(vc4->irq);
- 
--	/* Clear any pending interrupts we might have left. */
--	V3D_WRITE(V3D_INTCTL, ~0);
--
- 	cancel_work_sync(&vc4->overflow_mem_work);
- }
- 
-@@ -351,12 +342,16 @@ void vc4_irq_reset(struct drm_device *dev)
- 	if (WARN_ON_ONCE(vc4->is_vc5))
- 		return;
- 
--	/* bin_bo_alloc() may arm OUTOMEM between the bin_bo check and the
--	 * INTDIS write in vc4_irq_enable(), which would then mask it again.
-+	/* Acknowledge any stale IRQs. */
-+	V3D_WRITE(V3D_INTCTL, V3D_DRIVER_IRQS);
-+
-+	/*
-+	 * Turn all our interrupts on.  Binner out of memory is the
-+	 * only one we expect to trigger at this point, since we've
-+	 * just come from poweron and haven't supplied any overflow
-+	 * memory yet.
- 	 */
--	scoped_guard(mutex, &vc4->bin_bo_lock) {
--		vc4_irq_enable(dev);
--	}
-+	V3D_WRITE(V3D_INTENA, V3D_DRIVER_IRQS);
- 
- 	spin_lock_irqsave(&vc4->job_lock, irqflags);
- 	vc4_cancel_bin_job(dev);
--- 
-2.53.0
-
+ 		vnode = xbc_node_get_child(knode);
+ 		if (!vnode) {
+-			ret = snprintf(buf ? buf + len : NULL, rest(len, size),
+-				       "%s ", xbc_namebuf);
++			ret = snprintf(buf && len < size ? buf + len : NULL,
++				       rest(len, size), "%s ", xbc_namebuf);
+ 			if (ret < 0)
+ 				return ret;
+ 			len += ret;
+@@ -460,7 +460,8 @@ int __init xbc_snprint_cmdline(char *buf
+ 			 * whitespace.
+ 			 */
+ 			q = strpbrk(val, " \t\r\n") ? "\"" : "";
+-			ret = snprintf(buf ? buf + len : NULL, rest(len, size),
++			ret = snprintf(buf && len < size ? buf + len : NULL,
++				       rest(len, size),
+ 				       "%s=%s%s%s ", xbc_namebuf, q, val, q);
+ 			if (ret < 0)
+ 				return ret;
 
 
