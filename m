@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916435;
-	b=Yj+UosBSHidP9nWM9lpv2SMM0w0uDzRvrAVRkXxL3zWQYRaZ+vqf8CYebdSkXDC4g20m
-	 V29aYr4gZPv6uc2Gl6mNquK+fk+KjX0+s0asfJtCgDVTtfbMZX6o6u/omkGbq7YBmvTRj
-	 q5TjK0QM5bEDZN+4toPDG1lnhrOqdRqO9YXETwFoDffeDVgXDGeL7IAMsAsbfnB/wn2Kp
-	 oJPcJS/RZHcHW8I/EjvgN8tJHDkVm5HC66EXdLMtUxHdw+xVUv80LVEwcasuP0VNZMJ3l
-	 53iV+XXQsVZfEKBV9y2Nz94Vx5SXxh4I4h8TOz3WTdkld1B46aeb1j3D1GXAg+3gZag==
+	t=1796916437;
+	b=fi036PrqkbTk6x+mlNJs6uBkVPhlZjc0dlOcvQ8Hhhf2qH4FtN076jpwA7uMm45PKLq5
+	 ICuvV4/uH8lJdmE8RpuTrcmjylR11NIp1tCTSWoudsPFdHhs49hhl6IrQl2FecXvMiN6C
+	 KXjta1WpZomNu0DdNjJp8rjSQjP5T58XFFLFXCKroKOZctIglK3MerYOAEMHqHZznM6Ke
+	 QMoNaUOVfQeOnaIiP6FkgvEDd/WEbhwgUQPfuod3dW0sKz7UWY+1+HYvXZvvCrX0Ra9EH
+	 lCCWsf9qI3f9ANdLImCLVMCZ83u97MgI5E/Vtg8TdOfFvHw8mxKUKhOItdEnDzmHkMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916437;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dOLavosQDvfLoJ8OclaDRX0HIfKnc8ylPl7qETFnWHk=;
-	b=txlaYFG7VHYn5H6Oopfps7TcBcR1H080y0D4KODUvh5tPqfYKTCjqS/4sbHkiAbM6uwX
-	 1aPBMt3YUbmAlHDkozbfBfUbp3PNbhadY2Ur6h1aMnzskwSSEJAtjXVEl/ncmeI9htzzy
-	 GjzH4sp99RImlQaDyNSAE+ZNORAtpsvfzO5pKf2cvT6tFFxFv/mdlHhcMpJUOAeH70eLO
-	 Ohq9n5fsLe/EuJdat3tKYWTbRfgyuOeobKRwye6XxWEAE8AaBEZ5i2ghBAdLmj8a5gxqW
-	 xS3EeECBmndVOqG1DMbY31hms7bY5eAr/F6Fd7Gyppv7Sq9GecZDNIQv0S+BDn9qPfg==
+	bh=IXg3PL32tw52nQADmqGi1FZTICTWPGL/yoL3jMG5TZY=;
+	b=pIfhSMFI4+aAbDxb248qQfBPi042Q/hJGFzkPI3KOYnGIIvwM6Xjd+1+3868rBIIHEXb
+	 YOZevHgXT/O7mYmzjbH4l4J5ZTzanldN9EMfmaQ4UeA4pT/cM4gbqrZJk2kpP/pOiSack
+	 Cv9LrA/PrWNcfCLJezDeFxcwMaS0mQLENHMirc8Rju+92Bd/MjojV7Yr65EmlUM70yVBE
+	 7/jIudpAFpas2GZf7hMcadT4hHHDSNr19pFojQdnfpvwgfOpbUiF7ADT2VnV8GkgFl2Yy
+	 Ygzmr9w+WzwCzPA+YAt+y4GDv7Xs8ny4VsajJPkiA4Gl9HZu3YaxzxdimMgtc8NU5Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qqoNUhwh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SLu6sCb2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9132606A31D;
-	Thu, 10 Dec 2026 15:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8570A606A31A;
+	Thu, 10 Dec 2026 15:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qqoNUhwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D4341F0092B;
-	Thu, 10 Dec 2026 15:27:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SLu6sCb2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D55ED1F0092B;
+	Thu, 10 Dec 2026 15:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916434;
-	bh=dOLavosQDvfLoJ8OclaDRX0HIfKnc8ylPl7qETFnWHk=;
+	s=korg; t=1796916437;
+	bh=IXg3PL32tw52nQADmqGi1FZTICTWPGL/yoL3jMG5TZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qqoNUhwhHi8EAYBhl+sI0c2dseglAqhn8j93HSMvlX37MqI8pqdR1Z7y6IXRc/H3A
-	 +fnRpi+gp60bLcs0SplIxNaKRGVMAqrheJdnTglJj/eGZrbb+hJCdCezNwYZ5qGwa2
-	 jgvgit32+TaYEe38S2TEija/emD/117RHoqU1AKU=
+	b=SLu6sCb2hZYqxvidqCkFvExp4gHZRIVHVIrdRgQOVBcxZePA7jOgwEv/K+AhGwgF0
+	 qndTBt0jn3RoNdhP3qVAqHxnnXOGzg7jotLEeiumhOkX3l+febh/3E1SYUhZgYEbQg
+	 SjPXZ0u+hC4p/WKF2Ih5cTHPmLP4v3iwcSw0iAVU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
-	Anton Protopopov <a.s.protopopov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 374/502] bpf: Check that an extension fits the hook of its target
-Date: Thu, 10 Dec 2026 14:38:42 +0100
-Message-ID: <20261210134033.080275404@linuxfoundation.org>
+Subject: [PATCH 6.6 375/502] bpf: Take the attach type of the target for tail calls of an extension
+Date: Thu, 10 Dec 2026 14:38:43 +0100
+Message-ID: <20261210134033.108040352@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,155 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit f44d0e6a1d684167d4fc58d313077ba21ad6f301 ]
+[ Upstream commit 3d6d222bb9794a054188e9304b5c5f0c30a83063 ]
 
-An extension runs in the hook of its target, and the checks for the hook
-do not see it.
+A prog array compares expected_attach_type. It is 0 for an extension at
+the time of the check, so the extension can call programs that were
+checked for another attach type, and cannot share an array with its
+target. Take the attach type of the target.
 
-Tracing, LSM and struct_ops programs are checked against the BTF of
-their hook. An extension takes the type of its target, but it has no
-attach_btf and no st_ops, and attach_btf_id and the prototype are those
-of the function that it replaces:
-
-- tp_btf: it can read more arguments than the tracepoint has.
-- LSM: the range of bpf_get_retval() and bpf_set_retval(), and the
-  helpers that only some hooks have, are looked up by a wrong id.
-- tp_btf and struct_ops: the load can oops.
-
-fentry, fexit, fsession and iterators cannot be extended already. Refuse
-the rest. freplace of global functions of tp_btf, fmod_ret and LSM
-programs goes away. Targets of other types load with any
-expected_attach_type. Do not take their extension for tp_btf or for an
-iterator.
-
-Some properties of a program are looked at when it is attached or run.
-Nobody looks at those of an extension:
-
-- bpf_get_local_storage() returns the storage of the attached program,
-  the extension is verified against its own map.
-- bpf_override_return() needs a function that allows error injection.
-- skb->cb is saved, cleared and restored only for programs that access
-  it.
-
-Ask for the storage map of the target, at load and at attach. Refuse the
-attach when the target does not call bpf_override_return() itself, or
-does not access skb->cb. A tail call counts as an access to skb->cb.
-
-Fixes: be8704ff07d2 ("bpf: Introduce dynamic program extensions")
+Fixes: 4540aed51b12 ("bpf: Enforce expected_attach_type for tailcall compatibility")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Acked-by: Anton Protopopov <a.s.protopopov@gmail.com>
-Link: https://patch.msgid.link/20261125032938.670542-6-alexei.starovoitov@gmail.com
-[ sashal: Kept the conversion of false to -EINVAL because bpf_iter_prog_supported() returns a boolean. ]
+Link: https://patch.msgid.link/20261125032938.670542-7-alexei.starovoitov@gmail.com
+[ sashal: Adjusted the hunk context in __bpf_prog_map_compatible() because the adjacent sleepable checks are absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/syscall.c  | 18 ++++++++++++++++++
- kernel/bpf/verifier.c | 34 +++++++++++++++++++++++++---------
- 2 files changed, 43 insertions(+), 9 deletions(-)
+ kernel/bpf/core.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 1b3cb088061f0..f315d4c044ee2 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -3332,6 +3332,24 @@ static int bpf_tracing_prog_attach(struct bpf_prog *prog,
- 		tr = prog->aux->dst_trampoline;
- 		tgt_prog = prog->aux->dst_prog;
- 	}
-+	/* Where the return can be overridden is checked for the target only */
-+	if (prog->type == BPF_PROG_TYPE_EXT &&
-+	    prog->kprobe_override && !tgt_prog->kprobe_override) {
-+		err = -EINVAL;
-+		goto out_unlock;
-+	}
-+	/* bpf_prog_run_save_cb() and bpf_prog_run_clear_cb() look at the target only */
-+	if (prog->type == BPF_PROG_TYPE_EXT &&
-+	    (tgt_prog->type == BPF_PROG_TYPE_SOCKET_FILTER ||
-+	     tgt_prog->type == BPF_PROG_TYPE_CGROUP_SKB ||
-+	     tgt_prog->type == BPF_PROG_TYPE_LWT_IN ||
-+	     tgt_prog->type == BPF_PROG_TYPE_LWT_OUT ||
-+	     tgt_prog->type == BPF_PROG_TYPE_LWT_XMIT ||
-+	     tgt_prog->type == BPF_PROG_TYPE_LWT_SEG6LOCAL) &&
-+	    prog->cb_access && !tgt_prog->cb_access) {
-+		err = -EINVAL;
-+		goto out_unlock;
-+	}
- 	/*
- 	 * The size of these contexts depends on what the program is attached
- 	 * to, or run with. That is compared with max_ctx_offset of the program,
-diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
-index 8db60a01b5415..359f50238c1a9 100644
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -20362,6 +20362,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 	}
- 	if (tgt_prog) {
- 		struct bpf_prog_aux *aux = tgt_prog->aux;
-+		enum bpf_cgroup_storage_type stype;
- 		bool tgt_changes_pkt_data;
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index 87ce54a81dceb..908e81b077771 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -2327,6 +2327,7 @@ static unsigned int __bpf_prog_ret0_warn(const void *ctx,
+ static bool __bpf_prog_map_compatible(struct bpf_map *map,
+ 				      const struct bpf_prog *fp)
+ {
++	enum bpf_attach_type attach_type = fp->expected_attach_type;
+ 	enum bpf_prog_type prog_type = resolve_prog_type(fp);
+ 	struct bpf_prog_aux *aux = fp->aux;
+ 	enum bpf_cgroup_storage_type i;
+@@ -2336,6 +2337,9 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
+ 	if (fp->kprobe_override)
+ 		return ret;
  
- 		if (bpf_prog_is_dev_bound(prog->aux) &&
-@@ -20391,6 +20392,16 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 					"Extension programs should be JITed\n");
- 				return -EINVAL;
- 			}
-+			/* bpf_get_local_storage() returns the storage of the target */
-+			for_each_cgroup_storage_type(stype) {
-+				struct bpf_map *storage = prog->aux->cgroup_storage[stype];
++	if (fp->type == BPF_PROG_TYPE_EXT)
++		attach_type = aux->saved_dst_attach_type;
 +
-+				if (storage && storage != aux->cgroup_storage[stype]) {
-+					bpf_log(log,
-+						"Extension program has another cgroup storage than original\n");
-+					return -EINVAL;
-+				}
-+			}
- 			/*
- 			 * How much of the buffer of the tracepoint is used
- 			 * is checked for the program that is attached to it.
-@@ -20421,12 +20432,14 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			bpf_log(log, "Cannot recursively attach\n");
- 			return -EINVAL;
- 		}
--		if (tgt_prog->type == BPF_PROG_TYPE_TRACING &&
--		    prog_extension &&
--		    (tgt_prog->expected_attach_type == BPF_TRACE_FENTRY ||
--		     tgt_prog->expected_attach_type == BPF_TRACE_FEXIT)) {
--			/* Program extensions can extend all program types
--			 * except fentry/fexit. The reason is the following.
-+		if (prog_extension &&
-+		    (tgt_prog->type == BPF_PROG_TYPE_TRACING ||
-+		     tgt_prog->type == BPF_PROG_TYPE_LSM ||
-+		     tgt_prog->type == BPF_PROG_TYPE_STRUCT_OPS)) {
-+			/*
-+			 * These types are checked against the BTF of their hook,
-+			 * and an extension has the BTF of its target instead.
-+			 * There is one more reason for fentry/fexit.
- 			 * The fentry/fexit programs are used for performance
- 			 * analysis, stats and can be attached to any program
- 			 * type except themselves. When extension program is
-@@ -20440,7 +20453,7 @@ int bpf_check_attach_target(struct bpf_verifier_log *log,
- 			 * reasonable stack size. Hence extending fentry is not
- 			 * allowed.
- 			 */
--			bpf_log(log, "Cannot extend fentry/fexit\n");
-+			bpf_log(log, "Cannot extend tracing, LSM and struct_ops programs\n");
- 			return -EINVAL;
- 		}
- 	} else {
-@@ -20731,10 +20744,13 @@ static int check_attach_btf_id(struct bpf_verifier_env *env)
- 		prog->aux->saved_dst_attach_type = tgt_prog->expected_attach_type;
- 	}
- 
--	if (prog->expected_attach_type == BPF_TRACE_RAW_TP) {
-+	/* An extension has expected_attach_type of its target, it can be any value */
-+	if (prog->type != BPF_PROG_TYPE_EXT &&
-+	    prog->expected_attach_type == BPF_TRACE_RAW_TP) {
- 		prog->aux->attach_btf_trace = true;
- 		return 0;
--	} else if (prog->expected_attach_type == BPF_TRACE_ITER) {
-+	} else if (prog->type != BPF_PROG_TYPE_EXT &&
-+		   prog->expected_attach_type == BPF_TRACE_ITER) {
- 		if (!bpf_iter_prog_supported(prog))
- 			return -EINVAL;
- 		return 0;
+ 	spin_lock(&map->owner_lock);
+ 	/* There's no owner yet where we could check for compatibility. */
+ 	if (!map->owner) {
+@@ -2345,7 +2349,7 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
+ 		map->owner->type  = prog_type;
+ 		map->owner->jited = fp->jited;
+ 		map->owner->xdp_has_frags = aux->xdp_has_frags;
+-		map->owner->expected_attach_type = fp->expected_attach_type;
++		map->owner->expected_attach_type = attach_type;
+ 		map->owner->attach_func_proto = aux->attach_func_proto;
+ 		for_each_cgroup_storage_type(i) {
+ 			map->owner->storage_cookie[i] =
+@@ -2359,7 +2363,7 @@ static bool __bpf_prog_map_compatible(struct bpf_map *map,
+ 		      map->owner->xdp_has_frags == aux->xdp_has_frags;
+ 		if (ret &&
+ 		    map->map_type == BPF_MAP_TYPE_PROG_ARRAY &&
+-		    map->owner->expected_attach_type != fp->expected_attach_type)
++		    map->owner->expected_attach_type != attach_type)
+ 			ret = false;
+ 		for_each_cgroup_storage_type(i) {
+ 			if (!ret)
 -- 
 2.53.0
 
