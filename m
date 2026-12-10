@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796918054;
-	b=G2F+xTTVUfPZlSHlXsZVpg2GkpSDL8E1JmzHkhcQaGb/0lhUGV615UzekuZheQBTtYzZ
-	 FPNNViYqf9/GAULdXldF/xxClo0pkHZWGV8PJzXa6Humzslt/hof1+pASL+wiNsen+S+G
-	 bRgqKOB7k7xfl+BBgakofrXQ+fH9BT3/XzLy2T2a01IQBfLTSxVitaayhJQ7g9TAqioWn
-	 dz2fmm25JibQQMatcOH2RHOld1I7Hmzl3rAJGKeU7EPFEcGsYID5yHJwWw5mpEbU2Zgru
-	 BJUsrxpXpCIz64o1iHehETWZkq+2J/SH+yabUQ0Hb1JlIQRmy39lh6J1n2wFDQNG2gw==
+	t=1796918056;
+	b=VSxOGx5FOfz1aDSwT9E54M6+ynnYTsedld5R03bNf1hAVODR2HOUv53KwYrsOwlfuQZw
+	 wOKnNoO3j0DGa5uIZgWw+OZ+Gpva4uU6yAaaMpsh0ObSwlRQjZnNkIUs4oRl77PTorq/S
+	 f7Idxl6eg9F7Q5BN4hf/eZg0DGdxejiZrOabJmiAAdVjF+HqVyIAbFyOavbmTa4Qj5fNA
+	 CVJANxLJ1Z8eU/4KK72gTF68enR086FSYggN8J7SxZWTOGJaYXAz5gqKnRvo3PyyR7txQ
+	 sCNCrISy+nk3CBvYF5OIfsQsexESLXB0f4e3sm1BJHCUJVjnt4dh+gqM292cky9Ci9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796918054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796918056;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kQNZVSF1YkLKmJbtiXpehfVy0C9H0D+QZy6ygFH8gjc=;
-	b=ISEvkxRWOWf6exCO+kCiyO9bAO9KmYZhdO1UtYHb9B+3gx2y9LeHizdB3Izy+JHhwQmZ
-	 tklvOM15d444/R5SmaLM6RsAlxLhDK5TwgBMWbhf1UWBQTsL6QTBFB5JQPhtWDbUOGVf3
-	 XCrLdHbIx9aHJ5Ly8/uYDcuBBBmVOr7ObeHmo57VIPi/oJIzi+tZne99C4Cga3pXsA9fh
-	 xJoac60ZaSdsKe/ItZJ3bKzHJLPqNUOEWKrSH6npPhey/V5Dnl2Byu5XunIF5SrY6cnqa
-	 jj/od5mdlV+BlNZSOtelKZb3b6KlCsIOB6kdePDAE+4I6Ka5DxjVr39Vox+vNC/uT4Q==
+	bh=nccftjwkGubWegeDubyD5IpRiKDglfGVtNeogTxhsPY=;
+	b=sbDfVrBX76cbXmO9lkC9DcNwrPyhwaAjRWQcG7BsiTI54+xIJ7phLIziEbIhuIpMg0bT
+	 Hu4doIxaVDe6VZrCdKJoIxnwE9AWGHnyKLhMbOziuJjCjM6UMLnVzq1fbsvIzjrFNXKPE
+	 pp1zuUmB0xjMScHD2ryCXyeNXHSRFT0BBrVjNQfdcqf8bGzyaX4bUGYC6ru+aYXaglarw
+	 9zQOaTwWEuNpSIfGhi02PNSKU/hJPlwJDC6sZfschBHgCYBV9hCGd+b3biLp5/c44uaeA
+	 HAlsJ89RcTPFR/HunbCMITmsWaabhpfTl1sa3F/huMnJJx28kXElZmjvTVg94y1G1lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNqf4fmj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krrEKWJv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EABA2606A329;
-	Thu, 10 Dec 2026 15:54:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F66B606A31A;
+	Thu, 10 Dec 2026 15:54:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNqf4fmj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 038651F00A04;
-	Thu, 10 Dec 2026 15:54:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=krrEKWJv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C74171F00A04;
+	Thu, 10 Dec 2026 15:54:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796918053;
-	bh=kQNZVSF1YkLKmJbtiXpehfVy0C9H0D+QZy6ygFH8gjc=;
+	s=korg; t=1796918056;
+	bh=nccftjwkGubWegeDubyD5IpRiKDglfGVtNeogTxhsPY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNqf4fmjskNHtfBX5VUOfslDbpKCpCuH6Jxs8o4YvcKT/UzeGduZPqOkq9cUi+iDV
-	 W59Qki9m+lqk+CJ59bK0wo1KdWrqJXofHkkTE++6queeQGQLVmIVIu4UaIKVwuZkJV
-	 Nm2/VcOWHZo69yxRfIhi8nM4bbWaEP7CNcVrT3P0=
+	b=krrEKWJv5gsBqzuv5UaQxR8I4gNED9vAxeQts1VdkwAScrcx4KMNUKt5wSIrqICS6
+	 c6OW7WeirvR7Y0i6OBlCemfp1yAEDXTBTh0T/pCja0AzWz8IGznrwjEJveE6RCLOR8
+	 6mIBRtsZJar/OLDcN7WPrTOGwLACk8Me0AEFdHT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 6.1 441/443] usb: renesas_usbhs: link URBs with interrupts disabled
-Date: Thu, 10 Dec 2026 14:40:44 +0100
-Message-ID: <20261210134031.792935229@linuxfoundation.org>
+	Johan Hovold <johan@kernel.org>,
+	"William A. Kennington III" <william@wkennington.com>,
+	Oliver Neukum <oneukum@suse.com>
+Subject: [PATCH 6.1 442/443] Revert "USB: cdc-acm: refuse writes after disconnect"
+Date: Thu, 10 Dec 2026 14:40:45 +0100
+Message-ID: <20261210134031.819693504@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -67,78 +68,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-commit 7b7f7dd39b967156dfbd49631a8ca3ff641b3653 upstream.
+commit 35b44c7f0c7ac06c53c8e7a70cb57a7ca000b88c upstream.
 
-usb_hcd_link_urb_to_ep() and usb_hcd_unlink_urb_from_ep() are to be
-called under the lock of the host controller driver, with interrupts
-disabled. They take hcd_urb_list_lock with a plain spin_lock().
+This reverts commit b92566b2648c5661a571f693336dba7a32d5dc3b.
 
-usbhsh_urb_enqueue() calls the first one without any lock, with
-interrupts enabled if the URB was submitted from process context.
-usbhsh_queue_done() calls the second one, mostly from the interrupt
-handler of the controller.
+It's not the correct fix.
 
-The host mode is used on a uniprocessor board, where the spinlock is
-nothing. There the interrupt for a finished URB can come in the middle of
-the list_add_tail() for the next URB of the same endpoint, and its
-list_del_init() leaves the list of the endpoint corrupted. On an SMP
-kernel the CPU would wait for itself instead.
-
-usbhsh_queue_done() is also called from usbhsh_urb_dequeue() with
-interrupts enabled.
-
-Take the lock of the driver around both calls.
-
-Fixes: 034d7c13a79c ("usb: gadget: renesas_usbhs: add mod_host support")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-16-b9751ddb9c7c@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Johan Hovold <johan@kernel.org>
+Link: https://lore.kernel.org/r/awAtdlEpSLc1ges1@hovoldconsulting.com
+Fixes: b92566b2648c ("USB: cdc-acm: refuse writes after disconnect")
+Cc: William A. Kennington III <william@wkennington.com>
+Cc: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/renesas_usbhs/mod_host.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/usb/class/cdc-acm.c |   18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
 
---- a/drivers/usb/renesas_usbhs/mod_host.c
-+++ b/drivers/usb/renesas_usbhs/mod_host.c
-@@ -633,6 +633,7 @@ static void usbhsh_queue_done(struct usb
- 	struct usb_hcd *hcd = usbhsh_hpriv_to_hcd(hpriv);
- 	struct urb *urb = ureq->urb;
- 	struct device *dev = usbhs_priv_to_dev(priv);
-+	unsigned long flags;
- 	int status = 0;
- 
- 	dev_dbg(dev, "%s\n", __func__);
-@@ -652,7 +653,10 @@ static void usbhsh_queue_done(struct usb
- 
- 	usbhsh_pipe_detach(hpriv, usbhsh_ep_to_uep(urb->ep));
- 
-+	usbhs_lock(priv, flags);
- 	usb_hcd_unlink_urb_from_ep(hcd, urb);
-+	usbhs_unlock(priv, flags);
-+
- 	usb_hcd_giveback_urb(hcd, urb, status);
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -745,7 +745,6 @@ static void acm_port_destruct(struct tty
+ 	if (acm->minor != ACM_MINOR_INVALID)
+ 		acm_release_minor(acm);
+ 	usb_put_intf(acm->control);
+-	usb_put_intf(acm->data);
+ 	kfree(acm->country_codes);
+ 	kfree(acm);
  }
+@@ -831,11 +830,6 @@ static int acm_tty_write(struct tty_stru
+ 	dev_vdbg(&acm->data->dev, "%d bytes from tty layer\n", count);
  
-@@ -955,6 +959,7 @@ static int usbhsh_urb_enqueue(struct usb
- 	struct usb_host_endpoint *ep = urb->ep;
- 	struct usbhsh_device *new_udev = NULL;
- 	int is_dir_in = usb_pipein(urb->pipe);
-+	unsigned long flags;
- 	int ret;
- 
- 	dev_dbg(dev, "%s (%s)\n", __func__, is_dir_in ? "in" : "out");
-@@ -965,7 +970,9 @@ static int usbhsh_urb_enqueue(struct usb
- 		goto usbhsh_urb_enqueue_error_not_linked;
+ 	spin_lock_irqsave(&acm->write_lock, flags);
+-	if (acm->disconnected) {
+-		spin_unlock_irqrestore(&acm->write_lock, flags);
+-		return -ENODEV;
+-	}
+-
+ 	wbn = acm_wb_alloc(acm);
+ 	if (wbn < 0) {
+ 		spin_unlock_irqrestore(&acm->write_lock, flags);
+@@ -843,6 +837,12 @@ static int acm_tty_write(struct tty_stru
  	}
+ 	wb = &acm->wb[wbn];
  
-+	usbhs_lock(priv, flags);
- 	ret = usb_hcd_link_urb_to_ep(hcd, urb);
-+	usbhs_unlock(priv, flags);
- 	if (ret) {
- 		dev_err(dev, "urb link failed\n");
- 		goto usbhsh_urb_enqueue_error_not_linked;
++	if (!acm->dev) {
++		wb->use = false;
++		spin_unlock_irqrestore(&acm->write_lock, flags);
++		return -ENODEV;
++	}
++
+ 	count = (count > acm->writesize) ? acm->writesize : count;
+ 	dev_vdbg(&acm->data->dev, "writing %d bytes\n", count);
+ 	memcpy(wb->buf, buf, count);
+@@ -872,9 +872,6 @@ static int acm_tty_write(struct tty_stru
+ static unsigned int acm_tty_write_room(struct tty_struct *tty)
+ {
+ 	struct acm *acm = tty->driver_data;
+-
+-	if (acm->disconnected)
+-		return 0;
+ 	/*
+ 	 * Do not let the line discipline to know that we have a reserve,
+ 	 * or it might get too enthusiastic.
+@@ -1372,7 +1369,6 @@ made_compressed_probe:
+ 	acm->data = data_interface;
+ 
+ 	usb_get_intf(acm->control); /* undone in destruct() */
+-	usb_get_intf(acm->data);
+ 
+ 	minor = acm_alloc_minor(acm);
+ 	if (minor < 0) {
+@@ -1600,9 +1596,7 @@ static void acm_disconnect(struct usb_in
+ 	if (!acm)
+ 		return;
+ 
+-	spin_lock_irq(&acm->write_lock);
+ 	acm->disconnected = true;
+-	spin_unlock_irq(&acm->write_lock);
+ 	/*
+ 	 * there is a circular dependency. acm_softint() can resubmit
+ 	 * the URBs in error handling so we need to block any
 
 
