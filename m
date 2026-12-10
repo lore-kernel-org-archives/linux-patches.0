@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912329;
-	b=4k+g+Q28+QFxJToCI/rOVVkXtezOAr9TihS2yz/GkiYyN0LbQBJE7AaGYFpgE8dWA5ur
-	 FfpRY5zndJcSfAQXE0C4/j82DMNlhaek4r7vHac4nVrTlEje+Me0cRSJsH8GMs3RPcCeq
-	 QDSMKqnD5ebwNC2nk4MJ8D+JwR9WH+xxi0INbAN0q+PFexQSPLw13tUt6QyyheyGfU40Q
-	 UnKdP7F8kICKbVZlbuj2/XJWExQCCb9/0+vKMtmd0m1FWy/sDXSPvHKVGAI9IVXxK3iK4
-	 f5IxvFj0g93S9H1ZEBnP6L5SQiMeRvPE79uyngToojfhwEVAD/Kxe5kCAOh4j+tGjbg==
+	t=1796912332;
+	b=ny7xuFqn0VWMrbEaJIYCnJ4LGNb0sRKkP323gbEJtrpagBXIgE38IFTqqSCqCbcKzWoQ
+	 R7dJstbkLIElJSRZv8t75X+HBfoaLoALnpxMEdjEIXKJaCT8oIkWHaO60+eSUx2yACfMQ
+	 cTzLz8SMET2uyOhCrUMtTbiyttKn9/NZYpAfIqJQm7FtpIs1tUewuqSunQuao7kQ4zxcP
+	 /44mgNqWtlV4//rVzCpDCHM7nNkcmfj1Oi6okXLqjteRkjLVotN9C1i70uTatqkHgYVte
+	 N/IJjBCc0LbxeQmUf3rKHp573NiWlaCQgy3hW6lqLLE4Ni2FXH64+hLi4+kcvXah7tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912332;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8TyTUx9pYsVCdbOfYZXc9qAOiGVe5Z+iKUdUfAMHD8Y=;
-	b=kt1jvLVQoP0BMVDJEoNg6nR0Kkfpf5sefBuGi0+MVY2LM7YAR5ufzRqObdSwVWOOrx87
-	 3+XirSLlB6gkrvCAimegjDBn5GRHAlafrYP5Q6M++WyQZgiqy5gpDCFsNWnzTHkLvuKN3
-	 v/HJr8Ms/9iMy2ee2nGJOSWCx/KaN+ttdREG8hOHq4aG88m15ZWlFwr8iftU33956PbBB
-	 BsVWJnSQdUNjlGCVmiZkG1tJ2HRfD9hDUq5i7XBJvElcbVTccE5B7qjw/s7+Sfn6/NZ5M
-	 OIcR1Yo/K86bQ+QxK2yJWqDGRxM/YEO2PmmRkDwSnf2UGD5R8pbD9H1pyPUc4+oGdkQ==
+	bh=ko11VgyurKlhGeaAnnV9MTRCYEQwCBqnWR98Dbz2gh0=;
+	b=sopyqSnbu7rf2OE/DjOxOK9S30N37taLFMFf3wxBsRf/pob1EO0m5PWq0GL3T7uJxrQg
+	 6M7mvyGvzj9o+Q9aGjHFraGrXeOkiJOEjnSFGEaMaCyEAwMBArM9tw7szN03gqiyM8chs
+	 z2o2tYQMDh3YTlUZsD5Yk43nYYm0Gj/fCAm0rs5KVQIZrJwaOGQ6dcI6njnShoBwOgJtW
+	 MC1K5lY2IzyhhOKVbLs7+2r9aKDzcV7qIv6c9kxznw8hGvavBuxh430aJAHkgebUxo23p
+	 B0wTHRztmNkplH/e5gPYQLjojAwBE1kwEgb187E1uB3Mx3uoD4UycFBiVL+4Ug4n/jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r21N9jUu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yqtP/7On";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85483606A31A;
-	Thu, 10 Dec 2026 14:18:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 491D7606A31A;
+	Thu, 10 Dec 2026 14:18:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r21N9jUu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D751B1F00A04;
-	Thu, 10 Dec 2026 14:18:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yqtP/7On
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38071F0092B;
+	Thu, 10 Dec 2026 14:18:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912329;
-	bh=8TyTUx9pYsVCdbOfYZXc9qAOiGVe5Z+iKUdUfAMHD8Y=;
+	s=korg; t=1796912332;
+	bh=ko11VgyurKlhGeaAnnV9MTRCYEQwCBqnWR98Dbz2gh0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r21N9jUuCZuQAPYwDh4sh2XkQh5eJBe+qTZoZ62vS4y+9I/stUhTOIU2IOmCOEF4D
-	 hlBw1/O5tuGQODtIJsXNUoG/KTfI+hHDs7ssAO/TE/vj0slr68kDJrqfeVNDqN2Q7z
-	 OXQqv4NU1jiZJTXLfW4gTNPYdwflnmCZHCD38JJI=
+	b=yqtP/7OnjpitltAeQwXPoizOZs0HvfrsT98hSUZR0zt/pj3OwKrj8h7llqjPhEt4S
+	 iX+fJw0mUvOnlsGF1IOf9SeUWtQIK/agn+78aJqMWCusyy8howNVmb4zuUQsJvIoWv
+	 lHZ986iq5w5BWbw5/lM7KDtvka0vYgwNEs2eQMH0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Shay Drory <shayd@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 277/588] xsk: parse Tx batches in packet units for all shared-UMEM pools
-Date: Thu, 10 Dec 2026 14:35:49 +0100
-Message-ID: <20261210134039.209712586@linuxfoundation.org>
+Subject: [PATCH 6.18 278/588] net/mlx5e: TC, use the owner eswitch for encap neigh updates
+Date: Thu, 10 Dec 2026 14:35:50 +0100
+Message-ID: <20261210134039.233684373@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,83 +70,124 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Magnus Karlsson <magnus.karlsson@intel.com>
+From: Shay Drory <shayd@nvidia.com>
 
-[ Upstream commit 0d546d385c3045e9b76a3b62e490cb8e0a755baf ]
+[ Upstream commit 3de4ad91efcdc0a406331adeedd316b7f0a83ace ]
 
-Zero-copy drivers that use xsk_tx_peek_release_desc_batch() are meant to
-receive only complete packets of at most xdp_zc_max_segs descriptors.
-Single-socket pools and shared-UMEM pools with XDP_UMEM_SG_FLAG get this
-from xskq_cons_read_desc_batch(), which also drains invalid and
-oversized packets. Shared-UMEM pools without XDP_UMEM_SG_FLAG still use
-xsk_tx_peek_release_fallback(), which peeks one descriptor at a time,
-on the assumption that such pools never carry multi-buffer packets.
+Encap entries are kept in the encap table of the eswitch of the flows
+that use them, while the neigh hash entry is attached to the out_dev
+uplink. The neigh update and neigh-used paths took the eswitch from
+netdev_priv(e->out_dev), assuming out_dev is always the uplink of the
+owner eswitch.
 
-That assumption does not hold. Descriptor validation accepts
-XDP_PKT_CONTD whether or not the UMEM has XDP_UMEM_SG_FLAG, so
-descriptors from such a pool can form multi-buffer packets, as they
-already do on a single-socket pool. The fallback then hands the driver
-a batch that can end in the middle of a packet, packets longer than
-xdp_zc_max_segs, and, as xsk_tx_peek_desc() moves on to another socket
-when the per-socket budget runs out, descriptors of another socket in
-the middle of a packet. On ice, a packet with more than eight data
-descriptors triggers a malicious driver detection event.
+Since MPESW peer flows were added, an encap entry of one eswitch can
+route through the uplink of another eswitch. A neigh update on that
+uplink then:
+- takes the wrong encap_tbl_lock,
+- adds the slow path rule to the other eswitch's FDB chains, where it
+  shares a match with the origin flow's rule, while the flow later
+  removes it from its own eswitch chains. This unbalances the fs_chains
+  refcount ("Couldn't find table", leaked flow tables on unload) and
+  with HWS, which emulates same-match NO_APPEND rules with a single
+  pending rule, fails the origin's slow path update with -EEXIST,
+- allocates the packet reformat on the other device, which the owner
+  eswitch FDB rejects on HWS.
 
-Use xsk_tx_peek_release_shared_desc_batch() for all shared-UMEM pools,
-so that they are parsed like a single non-SG socket, and remove the now
-unused fallback.
+Record the owner eswitch uplink priv in the encap entry and use it for
+flow updates and entry release, keeping out_dev for neigh handling.
 
-Implemented a test for this in xskxceiver that opens two sockets in
-shared_umem mode and from one socket sends a packet with too many
-fragments in between two single-fragment packets. Without this patch,
-the NIC resets, but with it the two single-fragment packets are
-received and the test passes.
-
-Fixes: d5581966040f ("xsk: support ZC Tx multi-buffer in batch API")
-Signed-off-by: Magnus Karlsson <magnus.karlsson@intel.com>
-Acked-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
-Link: https://patch.msgid.link/20261124134808.1103307-1-magnus.karlsson@intel.com
+Fixes: 8ce81fc01b52 ("net/mlx5e: TC, Add peer flow in mpesw mode")
+Signed-off-by: Shay Drory <shayd@nvidia.com>
+Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261125210629.239095-1-tariqt@nvidia.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xdp/xsk.c | 17 -----------------
- 1 file changed, 17 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en/rep/neigh.c    | 2 +-
+ drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c       | 3 ++-
+ drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c | 7 ++++---
+ drivers/net/ethernet/mellanox/mlx5/core/en_rep.h          | 1 +
+ 4 files changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index 081695428431f..d56bb195aa515 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -534,18 +534,6 @@ bool xsk_tx_peek_desc(struct xsk_buff_pool *pool, struct xdp_desc *desc)
- }
- EXPORT_SYMBOL(xsk_tx_peek_desc);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/neigh.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/neigh.c
+index 2e9bee4e5209b..76620f6fd2209 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/neigh.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/neigh.c
+@@ -159,7 +159,7 @@ static void mlx5e_rep_neigh_update(struct work_struct *work)
+ 	 * the next one.
+ 	 */
+ 	while ((e = mlx5e_get_next_init_encap(nhe, e)) != NULL)
+-		mlx5e_rep_update_flows(netdev_priv(e->out_dev), e, neigh_connected, ha);
++		mlx5e_rep_update_flows(e->priv, e, neigh_connected, ha);
  
--static u32 xsk_tx_peek_release_fallback(struct xsk_buff_pool *pool, u32 max_entries)
--{
--	struct xdp_desc *descs = pool->tx_descs;
--	u32 nb_pkts = 0;
--
--	while (nb_pkts < max_entries && xsk_tx_peek_desc(pool, &descs[nb_pkts]))
--		nb_pkts++;
--
--	xsk_tx_release(pool);
--	return nb_pkts;
--}
--
- static void xsk_tx_commit_batch(struct xsk_buff_pool *pool,
- 				struct xsk_tx_batch *batch)
- {
-@@ -693,11 +681,6 @@ u32 xsk_tx_peek_release_desc_batch(struct xsk_buff_pool *pool, u32 nb_pkts)
+ out:
+ 	rtnl_unlock();
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
+index a55452c69f06c..b4702aa170139 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/rep/tc.c
+@@ -117,7 +117,8 @@ void mlx5e_rep_update_flows(struct mlx5e_priv *priv,
+ 		/* Update the encap source mac, in case that we delete
+ 		 * the flows when encap source mac changed.
+ 		 */
+-		route_dev = __dev_get_by_index(dev_net(priv->netdev), e->route_dev_ifindex);
++		route_dev = __dev_get_by_index(dev_net(e->out_dev),
++					       e->route_dev_ifindex);
+ 		if (route_dev)
+ 			ether_addr_copy(eth->h_source, route_dev->dev_addr);
  
- 	umem_shared = !list_is_singular(&pool->xsk_tx_list);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+index 9f6eacdecffde..a45add1271ebf 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/tc_tun_encap.c
+@@ -177,7 +177,7 @@ void mlx5e_tc_encap_flows_add(struct mlx5e_priv *priv,
+ 		return;
+ 	}
+ 	e->flags |= MLX5_ENCAP_ENTRY_VALID;
+-	mlx5e_rep_queue_neigh_stats_work(priv);
++	mlx5e_rep_queue_neigh_stats_work(netdev_priv(e->out_dev));
  
--	if (umem_shared && !(pool->umem->flags & XDP_UMEM_SG_FLAG)) {
--		rcu_read_unlock();
--		return xsk_tx_peek_release_fallback(pool, nb_pkts);
--	}
--
- 	/* This is the backpressure mechanism for the Tx path. Try to
- 	 * reserve space in the completion queue for all packets, but
- 	 * if there are fewer slots available, just process that many
+ 	list_for_each_entry(flow, flow_list, tmp_list) {
+ 		if (!mlx5e_is_offloaded_flow(flow) || !flow_flag_test(flow, SLOW))
+@@ -348,7 +348,7 @@ mlx5e_get_next_matching_encap(struct mlx5e_neigh_hash_entry *nhe,
+ 
+ 	/* release starting encap */
+ 	if (e)
+-		mlx5e_encap_put(netdev_priv(e->out_dev), e);
++		mlx5e_encap_put(e->priv, e);
+ 	if (!next)
+ 		return next;
+ 
+@@ -411,7 +411,7 @@ void mlx5e_tc_update_neigh_used_value(struct mlx5e_neigh_hash_entry *nhe)
+ 	 * next one.
+ 	 */
+ 	while ((e = mlx5e_get_next_valid_encap(nhe, e)) != NULL) {
+-		struct mlx5e_priv *priv = netdev_priv(e->out_dev);
++		struct mlx5e_priv *priv = e->priv;
+ 		struct encap_flow_item *efi, *tmp;
+ 		struct mlx5_eswitch *esw;
+ 		LIST_HEAD(flow_list);
+@@ -874,6 +874,7 @@ int mlx5e_attach_encap(struct mlx5e_priv *priv,
+ 	init_completion(&e->res_ready);
+ 	entry_created = true;
+ 	INIT_LIST_HEAD(&e->route_list);
++	e->priv = netdev_priv(mlx5_eswitch_uplink_get_proto_dev(esw, REP_ETH));
+ 
+ 	tun_info = mlx5e_dup_tun_info(tun_info);
+ 	if (!tun_info) {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.h b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.h
+index bcd7b4e814d06..4be0b9fe94cd7 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rep.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rep.h
+@@ -211,6 +211,7 @@ struct mlx5e_encap_entry {
+ 	struct mlx5e_mpls_info mpls_info;
+ 	unsigned char h_dest[ETH_ALEN];	/* destination eth addr	*/
+ 
++	struct mlx5e_priv *priv;
+ 	struct net_device *out_dev;
+ 	int route_dev_ifindex;
+ 	struct mlx5e_tc_tunnel *tunnel;
 -- 
 2.53.0
 
