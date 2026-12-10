@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910411;
-	b=L7P2aKMzqYi+UAdSzLKzKnQDUJnRH/1wg2G/gSfK5B2iNRbtM94BvYiMYyojhpnCLLPU
-	 nyCiK9/mEDj9wWxBm6PaCZGwoavkfidSwG594WMbNFV18+Kzpw8e/B/qBMdr6isLVFmGO
-	 XMkZzVqyQtvw0pIVbMHpQZgi+0BZxI2377lEA32EbNLyUL0sMEm8xE4wORGO9Zl1PwJQT
-	 iqAC3564d09U2A0nvF6txCLkzgjlFsPREgwERaclWPiDMa4zILWQZ/JU2wKaJhmSIWjdG
-	 YTnG/wGBWz48oSZK0UyelziADF2hqA/SidZl78XR/h30OVGBsiBokN06sJcHJzCx8Ag==
+	t=1796910413;
+	b=THVguEINcS61/+75+8ILDz+6zjlrPA0HBB+8JMJwCMNDQSLTFhCZwr8zoq7YA1z8Jmzn
+	 WORt9jssDUjc0v0YV47q7++9AqKkB1ReoL95iTn0A5fRlKlhQJX7AMv9ed0wHACls4lSn
+	 hrBUoQkUn1XCX6oVGf4K4YPgzuki8NDHB0UNRgDXTzCAleXyYW/Dv+NZz10ytKO80XMvx
+	 mrfSJxQK9y0r7/adpD7WJluQs/tViWCQS/VL6bIOxXc/Ts1rn7SMo97WY84ZgzScphXEg
+	 VEpyIs31o/OBmbKWhsbcE0uuWU2VltigJcIaeqVT4T4ITZHWZr1WXyUDYsyMvABweow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=unvWtX4XYq0uJxZW5dYyWFf/7S7AdV/ydhDDKboeWAM=;
-	b=zTUCGcAPCYNA2NbUJfY8jua4TEd3BsdcWHEguZMxgJ+Zeq9AmjaNAPsaXQNvrbgeqvEX
-	 flGMmEhLJBctdIKdsEkbW9BeejxFQfuqEM7QSSUgRwGqf7jVZylTiuAKcKeZSDuQ8zRJC
-	 E2dqhHuXqDSpH0C/vCgxZpRDBKmOA5xKIeoL2VFEhMBNbhphmq8KtlRF8cq6/96sCJmnn
-	 +agKopSnScawACbaFlWIQjIpmBzIymmfpwAqz3x1Mz3CrqvJqGVNYEt37UvRcUeUCK97a
-	 NbGJPbMNTzIxDfulwJAT2jTnc5SS3M7/n5aREFlr+lhJi8tGY0vyYJE4vfYnCLYxqZQ==
+	bh=QhFHWzep3iVbQDqPWNioxS9vT/IPf2Qdey876awISMk=;
+	b=IMvsVHkmyn3HSK1NNDq4Fxw+j2Pt0J9rFSnJgSVkNq4xl99Q8qFut2b4JSML3seD6eyo
+	 DZLNi+9YPQaeAfy9UgPcHweDlUfqCFSXmDkmmMZFaenH5pzOHUKqvoS035g9xJNm3Dyil
+	 vhdMLzfs+bXsJh23w7fU74ju78C8KA0wIje7aUMKfcMASjNoA/o1izofrsDqKS+IfC/7O
+	 tDjo8oM1A78MfezEM94NW1NexE8wRp4hBX3+ezXsyx2leIoQm3sloqRdhWIWlBYofD2w6
+	 5LCtZUuAmhTaehT41dMSxnauGcHYHS6cAb8BoAx4ZxRvo3dYtdRZR/5KGf3pN5zXMcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GP6t3S5W;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0sXENTh5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4B2606A31A;
-	Thu, 10 Dec 2026 13:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD8D9606A31D;
+	Thu, 10 Dec 2026 13:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GP6t3S5W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE691F0092B;
-	Thu, 10 Dec 2026 13:46:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0sXENTh5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA731F0092B;
+	Thu, 10 Dec 2026 13:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910410;
-	bh=unvWtX4XYq0uJxZW5dYyWFf/7S7AdV/ydhDDKboeWAM=;
+	s=korg; t=1796910413;
+	bh=QhFHWzep3iVbQDqPWNioxS9vT/IPf2Qdey876awISMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GP6t3S5WTVNmxR5rNJm/UJJZ84qBwAzv+adWNZ4LEZZPW5ukcK00e8Pty2U77LZuj
-	 wiH8N9mNAcCeiLMKygdkzvIZoZ12fmMLgPt5vb8DY+8HtSpmg3nbTmtKGCGNH/Ey1J
-	 q5Ucf8Z787kF+Wdc02pMK2VWC/XdVia7SRBnP69k=
+	b=0sXENTh58nKI7aCQ24kjp9o8Iw9G+SuGOiKmB4yDjnSMB+wxo/TSMj1Qjt5ilcFOx
+	 8V1BHK6bj4Zpaem4mf1tEmAje+Po0vQvorhOWKQHNX7BTyHCYst/YRsPrhrMk1y7E5
+	 FnEGs8r8q1XWLDOt1A9V2SEjBOn9Dgyc4kFmL658=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hassan Sultan <hassansultan@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 076/509] net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
-Date: Thu, 10 Dec 2026 14:33:43 +0100
-Message-ID: <20261210134025.359974016@linuxfoundation.org>
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 7.3 103/509] mm/vmscan: flush deferred writable TLB entries before unlocking the folio
+Date: Thu, 10 Dec 2026 14:34:10 +0100
+Message-ID: <20261210134026.105770085@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,160 +70,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Willem de Bruijn <willemb@google.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit ab5b219a7340b0083fca4ea4d55409d126512856 upstream.
+commit ca13678be3c2a07a903210d92c1ad8f4a9bf1c66 upstream.
 
-skb_segment_list() keeps the original headers and checksum state of the
-frag_list members. It ignores the checksum features and does not set up
-the SKB_GSO_CB() checksum state. This breaks:
+try_to_unmap() with TTU_BATCH_FLUSH transfers the PTE dirty bit to the
+folio and defers the TLB flush.
 
-1. Outer tunnel checksums. __skb_udp_tunnel_segment() and
-   gre_gso_segment() compute these with gso_make_checksum(), which
-   reads stale SKB_GSO_CB() state, and needs an inner payload sum that
-   skb_segment_list() does not compute.
+Reclaim must flush the TLB before unlocking the folio, otherwise stale
+writable TLB entries might be left behind temporarily: writeback started
+by other mechanisms (e.g., fsync) will not find any mappings in
+folio_mkclean(), so it will neither write-protect nor flush anything.
 
-2. CHECKSUM_PARTIAL packets, e.g., from veth or tun, sent to a device
-   without checksum offload. Unlike skb_segment(), skb_segment_list()
-   does not resolve these.
+A write through a stale TLB entry after the folio was cleaned gets lost
+once the folio is reclaimed.
 
-Extend the existing fallback to skb_segment() for modified geometry and
-SKB_GSO_DODGY, from
-commit 17bd3bd82f9f ("net: gso: fix tcp fraglist segmentation after pull
-from frag_list"), to when:
+However, reclaim currently does not flush the TLB if the now-dirty folio
+does not get written back (e.g., gets activated or kept instead). Fix it
+by flushing right after try_to_unmap() if the folio is dirty, which makes
+the existing flush before pageout() unnecessary.
 
-- skb_tnl_header_len() is non-zero: UDP, GRE and MPLS tunnels (case 1).
-- the features cannot checksum a CHECKSUM_PARTIAL packet (case 2).
-- skb->encapsulation is set: encapsulations not seen by
-  skb_tnl_header_len(). For example, ESP with xfrm offload in transport
-  mode, as skb_segment_list() does not copy the ESP header and IV to
-  the frag_list members. IPIP and SIT are excluded too, for simplicity.
+For dirty page-cache folios that reclaim activates, we will now flush the
+TLB immediately after unmapping them instead of batching the flush, which
+is the right thing to do. Performance-wise, it shouldn't really matter
+much, because folios with dirty PTEs are usually young and reclaim won't
+even try to unmap them.
 
-Share this test between TCP and UDP in skb_gso_fraglist_ok().
-
-This moves some correctly handled tunnel traffic to the slower
-skb_segment(). Fraglist GRO is off by default.
-
-Discovered through analysis by an LLM. Reproduced on an unmodified
-kernel and verified with LLM-generated reproducers in virtme-ng.
-
-Fixes: 9fd1ff5d2ac7 ("udp: Support UDP fraglist GRO/GSO.")
-Fixes: bee88cd5bd83 ("net: add support for segmenting TCP fraglist GSO packets")
+Fixes: d950c9477d51 ("mm: defer flush of writable TLB entries")
 Cc: stable@vger.kernel.org
-Reported-by: Hassan Sultan <hassansultan@google.com>
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Link: https://patch.msgid.link/20261120044733.222627-3-willemdebruijn.kernel@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-2-e9e739ed14e0@kernel.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/net/gso.h        |   33 +++++++++++++++++++++++++++++++++
- net/ipv4/tcp_offload.c   |    5 ++---
- net/ipv4/udp_offload.c   |    5 +++--
- net/ipv6/tcpv6_offload.c |    6 +++---
- 4 files changed, 41 insertions(+), 8 deletions(-)
+ mm/vmscan.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
---- a/include/net/gso.h
-+++ b/include/net/gso.h
-@@ -3,6 +3,7 @@
- #ifndef _NET_GSO_H
- #define _NET_GSO_H
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1346,6 +1346,12 @@ retry:
+ 				flags |= TTU_SYNC;
  
-+#include <linux/netdevice.h>
- #include <linux/skbuff.h>
+ 			try_to_unmap(folio, flags);
++			/*
++			 * Flush deferred writable TLB entries before we could
++			 * drop the folio lock and others could start writeback.
++			 */
++			if (folio_test_dirty(folio))
++				try_to_unmap_flush_dirty();
+ 			if (folio_mapped(folio)) {
+ 				stat->nr_unmap_fail += nr_pages;
+ 				if (!was_swapbacked &&
+@@ -1387,12 +1393,6 @@ retry:
+ 			if (!sc->may_writepage)
+ 				goto keep_locked;
  
- /* Keeps track of mac header offset relative to skb->head.
-@@ -37,6 +38,38 @@ static inline int skb_tnl_header_len(con
- 		SKB_GSO_CB(inner_skb)->mac_offset;
- }
- 
-+/**
-+ * skb_gso_fraglist_ok - test whether skb_segment_list() can segment an skb
-+ * @skb: SKB_GSO_FRAGLIST skb to segment
-+ * @features: features for the output path
-+ * @hdrlen: transport header length
-+ * @proto: network protocol, for checksum offload
-+ *
-+ * Return: false if the skb must be passed to the more general skb_segment().
-+ */
-+static inline bool skb_gso_fraglist_ok(const struct sk_buff *skb,
-+				       netdev_features_t features,
-+				       unsigned int hdrlen, __be16 proto)
-+{
-+	/* Geometry modified, e.g., by a pull from frag_list */
-+	if (skb_pagelen(skb) - hdrlen != skb_shinfo(skb)->gso_size)
-+		return false;
-+
-+	if (skb_shinfo(skb)->gso_type & SKB_GSO_DODGY)
-+		return false;
-+
-+	/* Tunnel headers and outer checksums are not rebuilt */
-+	if (skb->encapsulation || skb_tnl_header_len(skb))
-+		return false;
-+
-+	/* Checksums are not resolved in software */
-+	if (skb->ip_summed == CHECKSUM_PARTIAL &&
-+	    !can_checksum_protocol(features, proto))
-+		return false;
-+
-+	return true;
-+}
-+
- static inline int gso_pskb_expand_head(struct sk_buff *skb, int extra)
- {
- 	int new_headroom, headroom;
---- a/net/ipv4/tcp_offload.c
-+++ b/net/ipv4/tcp_offload.c
-@@ -105,11 +105,10 @@ static struct sk_buff *tcp4_gso_segment(
- 		return ERR_PTR(-EINVAL);
- 
- 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
--		struct tcphdr *th = tcp_hdr(skb);
- 		int err;
- 
--		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
--		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
-+		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
-+					htons(ETH_P_IP)))
- 			return __tcp4_gso_segment_list(skb, features);
- 
- 		err = skb_cow_head(skb, 0);
---- a/net/ipv4/udp_offload.c
-+++ b/net/ipv4/udp_offload.c
-@@ -519,8 +519,9 @@ struct sk_buff *__udp_gso_segment(struct
- 		 * the frag_list skbs still have the IP family we segment for,
- 		 * as their network headers are not rebuilt.
- 		 */
--		if ((skb_pagelen(gso_skb) - sizeof(*uh) == skb_shinfo(gso_skb)->gso_size) &&
--		    !(skb_shinfo(gso_skb)->gso_type & SKB_GSO_DODGY) &&
-+		if (skb_gso_fraglist_ok(gso_skb, features, sizeof(*uh),
-+					is_ipv6 ? htons(ETH_P_IPV6) :
-+						  htons(ETH_P_IP)) &&
- 		    ip_hdr(skb_shinfo(gso_skb)->frag_list)->version == (is_ipv6 ? 6 : 4))
- 			return __udp_gso_segment_list(gso_skb, features, is_ipv6);
- 
---- a/net/ipv6/tcpv6_offload.c
-+++ b/net/ipv6/tcpv6_offload.c
-@@ -9,6 +9,7 @@
- #include <linux/skbuff.h>
- #include <net/inet6_hashtables.h>
- #include <net/gro.h>
-+#include <net/gso.h>
- #include <net/protocol.h>
- #include <net/tcp.h>
- #include <net/ip6_checksum.h>
-@@ -177,11 +178,10 @@ static struct sk_buff *tcp6_gso_segment(
- 		return ERR_PTR(-EINVAL);
- 
- 	if (skb_shinfo(skb)->gso_type & SKB_GSO_FRAGLIST) {
--		struct tcphdr *th = tcp_hdr(skb);
- 		int err;
- 
--		if ((skb_pagelen(skb) - th->doff * 4 == skb_shinfo(skb)->gso_size) &&
--		    !(skb_shinfo(skb)->gso_type & SKB_GSO_DODGY))
-+		if (skb_gso_fraglist_ok(skb, features, tcp_hdrlen(skb),
-+					htons(ETH_P_IPV6)))
- 			return __tcp6_gso_segment_list(skb, features);
- 
- 		err = skb_cow_head(skb, 0);
+-			/*
+-			 * Folio is dirty. Flush the TLB if a writable entry
+-			 * potentially exists to avoid CPU writes after I/O
+-			 * starts and then write it out here.
+-			 */
+-			try_to_unmap_flush_dirty();
+ 			switch (pageout(&ctx, mapping, folio, folio_list)) {
+ 			case PAGE_KEEP:
+ 				goto keep_locked;
 
 
