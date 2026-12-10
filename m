@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916027;
-	b=eMoOJMlcgjH1wk3I1n9Y0NXeQja0oFgAbVD9nywHFVAlWsGhjTxyMfHqg1Fv9FMV4OEA
-	 w9v3MbebR8ehETqQCKIVd0CdxWCcFYhbNCzK0wHBSM3klLEjAYOkt0NTcndY2jkK2vnUA
-	 eyLDwkDhNrLPQdGvenpXl+OdIgezJek/SqE7Ik2Af9ZrkIXuKgLf/35ooL8mm3UBJwhNb
-	 FUC375YTQGsou5VGA8kvMZDBBeBsA0u6OPt6mPuDa0H5r3BKY/gNRujxpnX6hmdn7CvOu
-	 lgZgdc48UbDayubSMpCrPzat1+oWduv7hvxnj/36a4DxDE5hpFipGJCBQNI1y0jScdQ==
+	t=1796916029;
+	b=Vxrb72S1HMR4LLwrLEEej+YVQhBHjwz1GRZYLGaV5oSWFcc/m+asEc32VylRybmDobz4
+	 Mt2+sU2Cp0J+G4AN2anzY8WeXl/hjsAVT00V0l3J1eKWGQbvqi2Nezy7ZIYinmyqN/JTE
+	 lLYKRIQBY2r/sUpC4ch3gacSBKYOtwCfzihwIsWBjwBiF5iyDvWHtQDy6Foflul/jZZ2r
+	 vwlF2J4aOsiC/nlaHEkST6Rd3xHwAs0t39L/+NKDwogNiU5c/2lD3mflmTq1EJtnyR5iV
+	 SByCQyNuKBqXSptu2d1EMK+DsIZkSHnqO1i7RuAHVqsi30iQtHs9kirCe4tBsTQ4T6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q8qzVhf3E9ghgDpA1zm3AiPZts4IZtUNCljipTMdepI=;
-	b=CgQHpBMGjSvhpmLjSX+kgrFlSVo9dcpFUNmT8eVyzMaVjjkpYvZkEw2oLb/lDcis7ZNJ
-	 PkuMxtFydomwoE4j59MkRGZK6lLErYQ3DWqZrVaGS39fcXWH+Uo4b8uBUdUgFURQ3mSn5
-	 AC5LocvSYzM3poM60gQcyPzCGKAtgDjIvq5enPochNCg2e/vm+jRbJP+6G/879zRFxOm8
-	 Oa/ZjQLPs8FfiknV7riVM01RQ7rwEN2CxR3CsUZxAboblUdUuffe9+6EeWll67p/SdxmX
-	 26lpRJViu71A6nTxamWzfo2NleqAijivipxL2Dhc0Ah8qmmSl4BEdE2F2+gYzxBLthQ==
+	bh=SusCd2WOK5HYdtwgQLQPYEDPIeCD5P1HRkmY6Bu67JI=;
+	b=FWIV57sbQVrJ3WLOrur/tWlFsg/k9FVqRAWZrYw+eplEo14j5xWzMgRCQC8UBs98K750
+	 v/w3NDd08JsiQ/7yqY+iyuDGG4MvLP2lp/5T+ol8rY8l1GavFr7zCmJKK9NUIAK3ePWmy
+	 0aGljsEpYUCAeLJGI9Of0kDUAe5NnAhSNDYJ5estoNhlB4qe29Fx97cuLSePPx7LEDsq4
+	 SNrQu9fGDm+4ww9zpwrHg4urV3ZGxMM2nsqOp5ua0wuibOPtKXEWnB1Ql/8DMDVdp8vjn
+	 MEbzJt+Geank8btUXYSnfUonfkeUQzUnW664cqw/kHrpWZTiwnF0ZtghJSycLAM4miw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQonSwCb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="i6fnUQx/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB8F606A31A;
-	Thu, 10 Dec 2026 15:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB9C606A31A;
+	Thu, 10 Dec 2026 15:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQonSwCb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A1A1F0092B;
-	Thu, 10 Dec 2026 15:20:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i6fnUQx/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37B6A1F0092B;
+	Thu, 10 Dec 2026 15:20:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916027;
-	bh=q8qzVhf3E9ghgDpA1zm3AiPZts4IZtUNCljipTMdepI=;
+	s=korg; t=1796916029;
+	bh=SusCd2WOK5HYdtwgQLQPYEDPIeCD5P1HRkmY6Bu67JI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rQonSwCbdg84k5jHbVMHyXUjKl0x9Dq3QW/C6O4QN0fyPkrAhR9aTayoTIB/Cq8D6
-	 f7azGKtxCh3cuP+TEfjvwkWoqZsbI7PWYH9384zDPN9puB4B0VvJLDwwDBHP9R1olP
-	 6JybYzcQVXEH2V8t11Omf7mE3DHbP3WKQJCJintc=
+	b=i6fnUQx/p7aC83Ta6ewX8XZAnmayGehJ/k3vManlqzUO8qp+wuR13kygSKKhouiyq
+	 A3wjfp0EWErzZuW07ZjGVDMjojhaL278rpx9mFNyajdDDKFox5urQwPFJATNJYH0WK
+	 fJg6yAFSLOjtmj3onZyE0FfEP06uSxTTt2Woy834=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 236/502] tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
-Date: Thu, 10 Dec 2026 14:36:24 +0100
-Message-ID: <20261210134029.471118616@linuxfoundation.org>
+Subject: [PATCH 6.6 237/502] net: stmmac: Advertise TX checksum offload only when supported
+Date: Thu, 10 Dec 2026 14:36:25 +0100
+Message-ID: <20261210134029.498934279@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,92 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
 
-[ Upstream commit fe72539089a585e6f65f9d6024096b559c0c716c ]
+[ Upstream commit 1c7d0674647435c06a72da9a331e02103063d8a4 ]
 
-tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
-when that metric is locked, i.e. the route has "cwnd lock N".
+stmmac unconditionally adds IPv4 and IPv6 TX checksum offload to
+hw_features and copies the resulting features to vlan_features. When
+tx_coe is false, for example in threshold DMA mode on hardware with a
+capability register, stmmac_fix_features() removes the flags from the
+active features at registration, but vlan_features retains them.
 
-tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
-first and only then updates TCP_METRIC_CWND from
-dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
-when an entry that had no cwnd metric (value 0) is refreshed from a
-route with a locked cwnd we can have:
+DSA user ports inherit vlan_features and can therefore advertise TX
+checksum offload even though the conduit cannot perform it.
 
-  CPU0                                 CPU1
-  tcpm_suck_dst()                      tcp_init_metrics()
-    WRITE_ONCE(tm->tcpm_lock, val)
-                                         tcp_metric_locked(tm, TCP_METRIC_CWND)
-                                           -> true
-                                         tcp_metric_get(tm, TCP_METRIC_CWND)
-                                           -> 0, not updated yet
-                                         tp->snd_cwnd_clamp = 0
-    tcp_metric_set(tm, TCP_METRIC_CWND,
-                   dst_metric_raw(dst, RTAX_CWND))
+Only add NETIF_F_IP_CSUM and NETIF_F_IPV6_CSUM to hw_features when
+tx_coe is enabled. This prevents the unsupported features from being
+propagated to DSA user ports and reports them as fixed off on the
+conduit.
 
-So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
-363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
-prevent.
+The issue was discovered while using stmmac as the DSA CPU port on
+RZ/T2H and RZ/N2H EVKs. The fix was tested with ethtool on the switch
+ports of both EVKs.
 
-With an mdelay() added after the tcpm_lock write to widen the window,
-I can hit:
-
- WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
- Call Trace:
-  <TASK>
-  tcp_finish_connect+0xec/0x2f0
-  tcp_rcv_state_process+0x8ae/0x3060
-  tcp_v4_do_rcv+0xbe/0x580
-  __release_sock+0x1a2/0x1d0
-  release_sock+0x133/0x150
-  inet_stream_connect+0x5d/0x80
-  __sys_connect_file+0xad/0xf0
-  __sys_connect+0xa8/0xe0
-  __x64_sys_connect+0x42/0x60
-  x64_sys_call+0x2554/0x27e0
-  do_syscall_64+0xe4/0x470
-  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  </TASK>
-
-Writing the value before the lock bit does not help, changing the route
-the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
-since the lock bit and the value are read separately.
-
-Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
-already rejects a locked cwnd of 0 from the route config, so a 0 here
-can only come from a half updated entry. Just ignore it and keep the
-current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
-
-Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261127045059.142247-1-jiayuan.chen@linux.dev
+Fixes: 6b2c6e4a938f ("net: stmmac: propagate feature flags to vlan")
+Signed-off-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Link: https://patch.msgid.link/20261124132802.2003605-1-prabhakar.mahadev-lad.rj@bp.renesas.com
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_metrics.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
-index 13a73b1b7a61f..3d5a7d046a782 100644
---- a/net/ipv4/tcp_metrics.c
-+++ b/net/ipv4/tcp_metrics.c
-@@ -494,9 +494,11 @@ void tcp_init_metrics(struct sock *sk)
- 		goto reset;
- 	}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index b7e1a4123d7b0..afefd898c935e 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -7529,8 +7529,9 @@ int stmmac_dvr_probe(struct device *device,
  
--	if (tcp_metric_locked(tm, TCP_METRIC_CWND))
--		tp->snd_cwnd_clamp = min(tcp_metric_get(tm, TCP_METRIC_CWND),
--					 TCP_MAX_SND_CWND);
-+	if (tcp_metric_locked(tm, TCP_METRIC_CWND)) {
-+		val = tcp_metric_get(tm, TCP_METRIC_CWND);
-+		if (val)
-+			tp->snd_cwnd_clamp = min(val, TCP_MAX_SND_CWND);
-+	}
+ 	ndev->xdp_metadata_ops = &stmmac_xdp_metadata_ops;
  
- 	val = READ_ONCE(net->ipv4.sysctl_tcp_no_ssthresh_metrics_save) ?
- 	      0 : tcp_metric_get(tm, TCP_METRIC_SSTHRESH);
+-	ndev->hw_features = NETIF_F_SG | NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM |
+-			    NETIF_F_RXCSUM;
++	ndev->hw_features = NETIF_F_SG | NETIF_F_RXCSUM;
++	if (priv->plat->tx_coe)
++		ndev->hw_features |= NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM;
+ 	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
+ 			     NETDEV_XDP_ACT_XSK_ZEROCOPY;
+ 
 -- 
 2.53.0
 
