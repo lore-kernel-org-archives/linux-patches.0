@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912061;
-	b=cy3bkbmaEiN5ZbW9gbr+UJTD1TlDiBWVZgeS/rSeu5NvRdPeo/q9AgTDt2oC9A6w8UCH
-	 /M2vHk2a2VvxvjGbB4wUkbA6Pl/gVpy+pj9L1usjKfS8qV79UfzSyKTcTg4yFL+LisiaR
-	 8QrU1SkFJRjHgQbtWHFbz62G1la4Wp1FE1RzyF6M2qhFPgGgb5fGUgvscIAolNA87HdnB
-	 qldqWJ0goYCOETDmq9nQPihVLg2zLLBiybEF//bZsEUyxs5HhIXyGcnw1tughgNn0vnai
-	 KLnG6pkf+JhGRhvAZapKk//Ovf+iRkVx6zYG2e3HTavM0J8B1gldS77KkRreGzrqJ/g==
+	t=1796912063;
+	b=dUVBa/JiuXKJu7Eu0Mcesot+EKfwaVlvLq5tr9hWozbZRuTzunQ+BCx0ShLmcJu0GPJD
+	 N/o340VoxvCbYOH8rThOU8qmOU58Kf9EiZ2JvEMH48T/JG+S2sEg7qnS42vKj0yFb1u9C
+	 MLLKNQOWXqrHy7i9dI+Tq57jBXaEJ/oGxZStUPsUDdS5lbGNt7EUx96fNIJHbvllCofVk
+	 6t0XlzpWePqlbgEwR7baWnk75cDqevTGIkvbAsIg+bUCGvhvCWcBzRREgwp7GXxQ55uYU
+	 uhYkuLVAYdycXyQSFEeGUtlMzNQrQgUfqN70rFsvX18+VgwzFXs9vHsvu/i9tX9woWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912061;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912063;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LhYnRaV59uJs2Qs6CeqnJIiZTGxT4qVPgEvOEWLhhqg=;
-	b=RxBD7BPzSrUydhcXO3aBQb1olQI4uKqTHoYa2VY0aUpBJtkhOKgIqNoxQw3TohsF7OPo
-	 w6oQBr57CszhcnEAqcmL6+EOenfofFnYanDKkFPMorp6d5VC41MZuYGa+ozSYXSbXRdpb
-	 Ac/vjShmwqk5ijsILBVgJwNKvWab0si9XgzMqeGFUmw0FWmqoIYoSLmxcJgAhC1SYKTUh
-	 AgYbTNWi32V1IepwTqVh6QKI8TYFkeiN2/6uME3kkevtqelU/z6I+P8Jy3hgqwqbBsuue
-	 7dhvbJFzwI8OTve4zB3NJDWAagI5z7xBOwI+MHLH89p2W3xeNb9fBPpzoFuXOr61jvg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aiFB8drpeMfyNLhb315kRnbeMYXc5azYRIKHSvzerjU=;
+	b=J4zawQs5Zr5YMujM2iJXWTnk1LgU+37cRitUZdWiLCBaguJdHSRDreb9VS5RFU4O0+jz
+	 51R7iZLrCCsTHPNuQfB9CoYzfu7A18Cf8cetFxifYIzoUsKR6rSGdVA2phwXw+7dWpBtj
+	 7WNFJ5Baoek7PWZ56VzqW0yDubAy6DWvtDaaiTyiRHk7RaIXzf1pI9a5KGE9PX7NOlHqx
+	 jdkIrkNfhxaMM72puo6eqOXCWa6HeYcxUnxbwke71fr3B5F0pJbPTWwPHIsKWNEEL/uT2
+	 JE5tsanputv47RmDi4xnlh2ECpzGiUB+4foLjar6fmnwPRoEsFONm3HGiBKPsTPoC5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LCTH9nma;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8Mqk560;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 105F5606A330;
-	Thu, 10 Dec 2026 14:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B69C9606A325;
+	Thu, 10 Dec 2026 14:14:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LCTH9nma
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 493741F00A07;
-	Thu, 10 Dec 2026 14:14:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m8Mqk560
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 154101F00A04;
+	Thu, 10 Dec 2026 14:14:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912060;
-	bh=LhYnRaV59uJs2Qs6CeqnJIiZTGxT4qVPgEvOEWLhhqg=;
+	s=korg; t=1796912063;
+	bh=aiFB8drpeMfyNLhb315kRnbeMYXc5azYRIKHSvzerjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LCTH9nmaWkdh2376ogR6MetfYkBeg/DYbzjD7v+OT0VotxcyXn/HZnN5DYN1JwyHH
-	 SRrJA2HKT6/iyFOyc84R8aZk3BeWvAYCrhu1NqcBjAWCU8p+gQ8tfwYxZ2KEAsDgxi
-	 a3+Ed4EZi6uX5mjFWj0/S7j6SuaEyCqs8Ydfx1EA=
+	b=m8Mqk560hBMnkbM+1VeDt/E82rXXi6VkBBUxx0YvByo9Tw8uj9tpH9igdodb2iU2X
+	 QE2EbGWWn2XNpRNev62l0L2U9iFV4WH7bHdGYVDEoZuB6GHdncHi/T06r/SH3KLC0P
+	 PZzhiR6Pvkf6lU/8Pk043clXyhH2ctr+0lnJuThY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Rogers <irogers@google.com>,
-	Eric Sandeen <sandeen@redhat.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
+	Gu Bin <gubin@cmss.chinamobile.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 179/588] xfs: initialize error in xfs_getfsmap_rtdev_rtbitmap()
-Date: Thu, 10 Dec 2026 14:34:11 +0100
-Message-ID: <20261210134036.716374335@linuxfoundation.org>
+Subject: [PATCH 6.18 144/588] tools/virtio/virtio-trace: fix swapped read/write label in path error
+Date: Thu, 10 Dec 2026 14:33:36 +0100
+Message-ID: <20261210134035.790680866@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -64,56 +63,49 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ian Rogers <irogers@google.com>
+From: Gu Bin <gubin@cmss.chinamobile.com>
 
-[ Upstream commit c43e28d4f2d2000777478a5b87946bba65c3dfdd ]
+[ Upstream commit 2d1f56e5868d5d7c9cb804fa54eef4b580024599 ]
 
-When xfs_getfsmap_rtdev_rtbitmap() was converted to iterate over realtime
-groups with xfs_rtgroup_next_range(), 'error' was left uninitialized. If a
-continuation or range-bounded FS_IOC_GETFSMAP query has start_rgno >
-end_rgno (for example when keys[0].fmr_physical + keys[0].fmr_length lies
-in a higher realtime group than keys[1].fmr_physical while both remain
-below eofs), the while loop executes zero iterations and returns the
-uninitialized stack variable 'error' directly to userspace as the ioctl()
-return value.
+make_path() builds the path whose direction is given by
+this_is_write_path, but the pr_err() labels it with the opposite
+direction: "read" when building the write path and "write" when
+building the read path, pointing the user at the wrong side when
+path generation fails. This is a cosmetic fix: only the error
+message text is wrong, the path construction logic is unaffected.
 
-Initialize 'error' to 0, matching xfs_getfsmap_rtdev_rmapbt().
+Swap the literals so the message matches the attempted path.
 
-Found via an x86_64 LLVM=1 (Clang 21.1.8) allyesconfig audit with
--Wconditional-uninitialized enabled; fix and changelog drafted with an AI
-coding assistant. Build-tested with LLVM=1 W=1 and
--Wconditional-uninitialized; not runtime-tested on a live XFS realtime
-filesystem.
-
-Fixes: e3088ae2dcae ("xfs: move RT bitmap and summary information to the rtgroup")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Reviewed-by: Eric Sandeen <sandeen@redhat.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Carlos Maiolino <cem@kernel.org>
+Fixes: 108fc82596e3 ("tools: Add guest trace agent as a user tool")
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Acked-by: Eugenio Pérez <eperezma@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Message-ID: <20261104081903.1834-1-gubin@cmss.chinamobile.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/xfs/xfs_fsmap.c | 2 +-
+ tools/virtio/virtio-trace/trace-agent.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/xfs/xfs_fsmap.c b/fs/xfs/xfs_fsmap.c
-index 0921d288b590e..24e826fed86d1 100644
---- a/fs/xfs/xfs_fsmap.c
-+++ b/fs/xfs/xfs_fsmap.c
-@@ -760,7 +760,7 @@ xfs_getfsmap_rtdev_rtbitmap(
- 	xfs_rgnumber_t			start_rgno, end_rgno;
- 	struct xfs_rtgroup		*rtg = NULL;
- 	uint64_t			eofs;
--	int				error;
-+	int				error = 0;
+diff --git a/tools/virtio/virtio-trace/trace-agent.c b/tools/virtio/virtio-trace/trace-agent.c
+index 7e2d9bbf0b843..555521fc8bfd8 100644
+--- a/tools/virtio/virtio-trace/trace-agent.c
++++ b/tools/virtio/virtio-trace/trace-agent.c
+@@ -130,7 +130,7 @@ static const char *make_path(int cpu_num, bool this_is_write_path)
  
- 	eofs = XFS_FSB_TO_BB(mp, mp->m_sb.sb_rblocks);
- 	if (keys[0].fmr_physical >= eofs)
+ 	if (ret <= 0) {
+ 		pr_err("Failed to generate %s path(CPU#%d):%d\n",
+-			this_is_write_path ? "read" : "write", cpu_num, ret);
++			this_is_write_path ? "write" : "read", cpu_num, ret);
+ 		goto error;
+ 	}
+ 
 -- 
 2.53.0
 
