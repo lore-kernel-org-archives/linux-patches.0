@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910201;
-	b=4AxNh9QjzdhyW38awcctZj3QMgA9hkAvyE3RBgUZIEEp0Kl3zOHdBc86kJVp9mfXrVsR
-	 Ktthv6mUkJ+WJY95UsaSmdxD1T/GhvYPHhDfPujArTjXP17zpFPDik2IZQvTO4QVK9C6m
-	 eLsq0z27JubYNTsS26iXoFoLmJRKrqj3leN8Qqq14AO84W6qnY9NUBcnFrzejfxVbdRpP
-	 /ytMPQJtRiDzWtdxi/nb3qZUfZYTiNbcTyXdpJMeUttx+Ayujikbi67Ew8EA5Jt37J6UR
-	 XkHW4Om76cO0EZHTAkNcj7jya9AXXrAHukackw4cYW2jsTD5b5Ds4J1UMGQ+V4BYcsg==
+	t=1796910204;
+	b=cRpJggPynjvQEDwuI1Lkp145AfXsPb6DjqbnaXJlEvMM/MAVGBFi0ZgBg2KlmbXwyXCH
+	 LnT13iPjsg4QGWTyOTOtGxBgkybMnjpUJzbwHEm9uLt/0ePDA3l2FKytJWcSQNcJeAkne
+	 jkD9XeQMdZ8dmquZEDuBWRPmY7WwwXbholreiE1ny1jAnJ89KuYMQYZK8zbA6vZxpBq8R
+	 InsvbFMR7iNdXefkrsDRfSx9vdLAn5vqxPE1axtZQ0hA2NSzzISxp39h1KQGIRkWYewkM
+	 nEz3+H+5bmLg6f/0LStzgyQF2f6jpjvBEOS+M3LofsOL/l8BjncNIb0fhxOmAQPwciA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910204;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J4ImXQuDtjngZuWV5ycVunE7vOsAtXTTRIDsiwF/Y+k=;
-	b=Hg5etC9Cx4ie/JZjOZZB4jJV3Hvc3rBdF0WXiZPP2wyd0Yzf7BWPBM+mwIxnD5Vuq1Gk
-	 Fn085e7bhV2HIjHF3ZU/Eyk+zP4aKhbh70JnQQ8G7C/w1em8X4HrjYSa971EUgUj8v+JI
-	 nzOwaVccPLwatpWq+MKYy9mLu3xJ4n00fJSzvCETuIdYW12CHx7HxZj/a+JIpFs+FKH0T
-	 7yxwRPikdwkB0BShia4Rh1Xk+Tgsqkntkm4/XaSx2/WpgigxBVK2n2lIbClYZMULkdBMi
-	 QSN4aoU3/JlCBXkRzb1f4Wd47+BnV5OkHhdwBFUqDcQabElsO8NgfDKSr7lYyi1CxPA==
+	bh=uZ3N2kmi4hQNxSya7KgPwZYBVR49kB33aD4zJ/lmxiY=;
+	b=rbfeC7E3kdY4QdWazm4SSg3y7C4uSieMTQKtWV+TdkIwdTHsJEwnzjvMrzkVRwCL2KgX
+	 cDFCsTaR3Ev9oYYnvFNZ3rnxSUfYqXscR0vTW1l08snqctXDGVOI2NUI52BDuhzY0A71/
+	 3A87jwBZqSxjUVdXu5r35uBys26isuxBWhcdVaUqBS5jp/g7nEvWgmrHvu1J9j8k7S264
+	 cw7AdITuBpq8Yh1qOx5KzVdp+IZclGAOMG1eccwkqq8QN80TXCN8UfWwutCp+oqCoF7pV
+	 +Jv8fNLRczZnUKc+h/0+kSEXS89yaTO8lk9j53NKCf0IphMEnvsK88Hio3dDfT1GnAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=etMRtk9J;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EY4BDtii;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CE0606A335;
-	Thu, 10 Dec 2026 13:43:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A90606A32D;
+	Thu, 10 Dec 2026 13:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=etMRtk9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87F361F0092B;
-	Thu, 10 Dec 2026 13:43:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EY4BDtii
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 462301F00A06;
+	Thu, 10 Dec 2026 13:43:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910201;
-	bh=J4ImXQuDtjngZuWV5ycVunE7vOsAtXTTRIDsiwF/Y+k=;
+	s=korg; t=1796910203;
+	bh=uZ3N2kmi4hQNxSya7KgPwZYBVR49kB33aD4zJ/lmxiY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=etMRtk9JBnpY2qbqDHwvqI623/2L9YcLr62W3T/uG7CbVWmxm9F5MbE03zLUl00Ub
-	 8lf9T9f1VRrMaBZovtLcqnVGHx0GSckCkF7FoWgX1lyUkrmH2wRYnaKR3vYmrmXymj
-	 gNFvdxUsuJUIF5V3ecxWju856yg+zzGdmblAIWzo=
+	b=EY4BDtiiLQyjGR2YXESwwSwrCMOnvM/QX9ruotlJPp/w6YSUaNKD1vzYoHQ3gu3c1
+	 1F4P0f5gL7Fn9fjqkdEueRYxo68BBapowUE5kw5C8JytVJQe3evXx1XhwXQX28BlcE
+	 75t09z2WDbpvTMYlcA1quRqVSBiGaS/Bo6dVUu20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 028/509] io_uring/filetable: dont install O_PATH files
-Date: Thu, 10 Dec 2026 14:32:55 +0100
-Message-ID: <20261210134024.020987277@linuxfoundation.org>
+Subject: [PATCH 7.3 029/509] io_uring/timeout: hold timeout_lock for the link splice
+Date: Thu, 10 Dec 2026 14:32:56 +0100
+Message-ID: <20261210134024.045489993@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,56 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit e49d115878796b7b7f77f821d67b7b2f7ccaf400 upstream.
+Commit 40162f8314a98948e0791b580024bbc899d2ee81 upstream.
 
-IORING_OP_FADVISE with POSIX_FADV_WILLNEED on a fixed file that was
-opened with O_PATH can dereference a NULL pointer in the readahead code
-of the filesystem.
+The exit of a single thread that races with the close of its
+IORING_SETUP_DEFER_TASKRUN ring can cause a use-after-free of a linked
+timeout that has fired.
 
-The opcode handlers are written like the system calls that they mirror,
-which get their file from fdget() and so never see an O_PATH file.
-io_uring has to keep that true for req->file. io_file_get_normal() does,
-with fget(). io_file_get_fixed() checks nothing, so a fixed file table
-must never hold an O_PATH file. The register and update paths take their
-files from fget(). But a direct open, IORING_OP_OPENAT or
-IORING_OP_OPENAT2 with sqe->file_index set, installs the file that
-do_file_open() returns, and io_install_fixed_file() refuses nothing but
-io_uring files.
+io-wq calls its match function under raw spinlocks, so there
+io_match_task_safe() walks the link chain without ->uring_lock. It holds
+->timeout_lock, which is enough only if a linked timeout leaves the
+chain under that lock. But io_req_task_link_timeout() does the splice
+under ->uring_lock alone. Once the ring is closed, the closing task runs
+that task_work, and with a drain active the flush frees the request:
 
-With O_PATH, do_dentry_open() returns before it calls ->open(), so
-file->private_data stays NULL. generic_fadvise() has no check of its own
-and starts readahead with that file, and fuse_send_readpages(), for one,
-dereferences file->private_data.
+    io_match_task_safe()          io_cancel_local_task_work()
+    ====================          ===========================
+    lock ->timeout_lock
+    io_match_linked()
+      req = head->link
+                                  lock ->uring_lock
+                                  io_req_task_link_timeout()
+                                    prev->link = req->link
+                                    io_req_task_complete()
+                                  io_submit_flush_completions()
+                                    io_free_batch_list()
+                                    io_queue_deferred()
+                                      __io_req_caches_free()
+      req = req->link
 
-The fix used here is to refuse O_PATH files in io_install_fixed_file()
-as well, so that a direct open gives what an open followed by a register
-gives.
+The fix used here is to hold ->timeout_lock as well for the splice,
+which stays in task_work and under ->uring_lock.
 
-A direct open with O_PATH now fails with -EBADF. Until now the slot
-could be turned into a descriptor with IORING_OP_FIXED_FD_INSTALL,
-passed to another ring with IORING_MSG_SEND_FD, and used with
-IORING_OP_FGETXATTR and IORING_OP_FSETXATTR. No program that does so is
-known, and a fixed file can't serve as the directory of a lookup.
-
-Fixes: b9445598d8c6 ("io_uring: openat directly into fixed fd table")
+Fixes: 49ae66eb8c27 ("io_uring: defer linked-timeout chain splice out of hrtimer context")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/filetable.c |    3 +++
- 1 file changed, 3 insertions(+)
+ io_uring/timeout.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
---- a/io_uring/filetable.c
-+++ b/io_uring/filetable.c
-@@ -67,6 +67,9 @@ static int io_install_fixed_file(struct
+--- a/io_uring/timeout.c
++++ b/io_uring/timeout.c
+@@ -392,11 +392,14 @@ static void io_req_task_link_timeout(str
+ 	if (prev) {
+ 		/*
+ 		 * splice the linked timeout out of prev's chain if the regular
+-		 * completion path didn't already do it.
++		 * completion path didn't already do it. io-wq cancellation
++		 * walks the chain with only ->timeout_lock held.
+ 		 */
++		raw_spin_lock_irq(&req->ctx->timeout_lock);
+ 		if (prev->link == req)
+ 			prev->link = req->link;
+ 		req->link = NULL;
++		raw_spin_unlock_irq(&req->ctx->timeout_lock);
  
- 	if (io_is_uring_fops(file))
- 		return -EBADF;
-+	/* Registered files come from fget(), which refuses these too */
-+	if (file->f_mode & FMODE_PATH)
-+		return -EBADF;
- 	if (!ctx->file_table.data.nr)
- 		return -ENXIO;
- 	if (slot_index >= ctx->file_table.data.nr)
+ 		if (!tw.cancel) {
+ 			struct io_cancel_data cd = {
 
 
