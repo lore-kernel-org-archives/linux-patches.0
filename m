@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917688;
-	b=abvCsw4kOapkZWNyJMdR5jv53QMg2Yn9YrkxznluBQh2GwsUZPvoGtg1PfD5kswyPWDV
-	 Q4oo3WohPCTjbFEKnWXf8deig+TzN2XxBMNoc22Dx3MWP5jEoWxlHIRvIVsSmLLX0fUkn
-	 QMcNNufy0232/p55Z0062pgisp1fUkemuaI082g7Wz6AEmi9zeGOwkeu6dyUgh08cUVUc
-	 8wKvlPnND13cJ2WCz3zZypz1zHBN8qBBmySNZ7xVPNLilNClOvzZ6lyfedLPb9+TwdlL2
-	 +LlPtcEjQIyshgw87SKKmkDuWSybpE613qWmSjUbv3h/FYa7KcwN9b20Vmyb9+MMuIA==
+	t=1796917690;
+	b=4AioHbuQEWh3g1UZ6D/vld7jNf55FuOJSZbZ8NbCrQJXToPLb+AN+LfG+NG99NxlStWc
+	 3NNaK5mYQCiYIfpAglm1C3ibTy5JVe01yiVxkXlO188ZBtHytDxR0LDbChrSaygAaAHj9
+	 8nCBnT3Jdet/8N07zL46GrJq0nYjWI/YNt+dI7uAKZQTQYrg7dPJFJxPfVL2V1ia8IEDB
+	 +VUxwgOZf0rKMjYK2Td8RSuOx608hsknnEnItzrqyDaktvZEgtmF6QiJ8OiOMBZozNZos
+	 UbuTdLG65hzku0rVUS/ZJE2QgrFxys3uYm+9EZnUpWPhajLZyMcEJfPOjD9DB4VC4lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917690;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VeDVxGIQCc7jYeQnDXKYjapM6LzUPSsayeJxDL/6Vao=;
-	b=4sr5waLKWz3TqXLrjWlxt9+VHbXhoNuxLOukWrQcIHfi13JJevMIQKG48Lb3RTgfKYai
-	 f3n+qA4Akhlig/ivwwsILb+RGidcLze5/O/s8zVcipiu23+zJl8Tg2WP7CsATEifGgX3z
-	 DHWKoWRqRd4t9kGz77/5Dg3iiRkW2gQnHRL7NtvKBXvlDgu1bNjf9lZyZIAa7xMykksHv
-	 FrJZ1M5nHc0L9peQD+NWqWdUEUi8mR0g2u4ymhgdHMgoJVwfwv8iaZhNdOuuyR/oMETgN
-	 Tyrx0Oe20/jC4Zfmom3AB06gxRYn2sM2mM7hOKWOkMEaEHW8FAbGTE+ZYyMcqePfqhg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Mt39qCOGijNIGTExtXAf3Ha0cUHFsH0QEhBj9elVoKI=;
+	b=e4UDA1h4XvIOomt29+gQsJHlGnpxubzafa9+RCaMlZQxYSyf3T7zYZLne9YOIgWPhiN7
+	 YbffEKW76j8xxRkdTNmQzkGLQ0tiYfuILGqTnVwz32Zgt8Ohrb7ZKRjnHxlWki2Ag3Ue2
+	 4zMg89ZbhpAI9+/sbEG3YeA3WBS1ksNdnklfwa3hf+SVy4P9RFcjhCSxgnRi5cMLxBaZT
+	 7JM6yqnQcx9AfI+0R/7HTt0Z1+z/wzCVHo22RdYQu5Qvtjfo7ypSw9l3YDStPlIgRCe2v
+	 wDMlx+lD1ZTg8Ygqif0kDtKoEGehppKtbTWBfqtmCnchlkirXSdcwKrOhro8+8nOsYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y6MYIeaI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WVUf/Kkh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBAAC606A329;
-	Thu, 10 Dec 2026 15:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCB1606A31D;
+	Thu, 10 Dec 2026 15:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y6MYIeaI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F88F1F0092B;
-	Thu, 10 Dec 2026 15:48:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WVUf/Kkh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D46971F0092B;
+	Thu, 10 Dec 2026 15:48:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917687;
-	bh=VeDVxGIQCc7jYeQnDXKYjapM6LzUPSsayeJxDL/6Vao=;
+	s=korg; t=1796917690;
+	bh=Mt39qCOGijNIGTExtXAf3Ha0cUHFsH0QEhBj9elVoKI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y6MYIeaI37JjTxKpT3h+LGp6AG9YRdXJiRWfQj4N3T0Ay7VYFN1NADe5vVVBbvXZA
-	 1f/3zI1IYilDNxBvYam9xIDrT9FTTNGPHKg2gxjrMa2HaKcFch2ZVbDc1wt7dLt5UJ
-	 QWbNO0hxRpApZogq9knMLrGfo/udc2I4ls9ZsiLM=
+	b=WVUf/Kkh+kvXxRZyX0xSeNZWeAalp7u5eNEXoxjqFqKA644yhdDSosoYmWT5JCYrS
+	 HxBv5nsHXaYapwZ3dFiFXR0Ln7sNdJZMnQGIoYheQjt+9kr5lWq6ruOIv+CZfGcw7Z
+	 WH9zqZu/xcZKl95yUq3NXHpPO1YxL3ogoxcnSp+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Demi Marie Obenour <demi@invisiblethingslab.com>,
-	=?UTF-8?q?Marek=20Marczykowski-G=C3=B3recki?= <marmarek@invisiblethingslab.com>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 311/443] efi: xen: Implement memory descriptor lookup based on hypercall
-Date: Thu, 10 Dec 2026 14:38:34 +0100
-Message-ID: <20261210134028.376594652@linuxfoundation.org>
+Subject: [PATCH 6.1 320/443] tun: bound the NAPI receive queue
+Date: Thu, 10 Dec 2026 14:38:43 +0100
+Message-ID: <20261210134028.615251074@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -63,129 +62,176 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Demi Marie Obenour <demi@invisiblethingslab.com>
+From: Antonio Quartulli <antonio@mandelbit.com>
 
-[ Upstream commit aca1d27ac38a61d7db4b56418386992cb96b63f0 ]
+[ Upstream commit cc7fe6e741730fef549e484379281736d32746f0 ]
 
-Xen on x86 boots dom0 in EFI mode but without providing a memory map.
-This means that some consistency checks we would like to perform on
-configuration tables or other data structures in memory are not
-currently possible.  Xen does, however, expose EFI memory descriptor
-info via a Xen hypercall, so let's wire that up instead.  It turns out
-that the returned information is not identical to what Linux's
-efi_mem_desc_lookup would return: the address returned is the address
-passed to the hypercall, and the size returned is the number of bytes
-remaining in the configuration table.  However, none of the callers of
-efi_mem_desc_lookup() currently care about this.  In the future, Xen may
-gain a hypercall that returns the actual start address, which can be
-used instead.
+With IFF_NAPI, tun_get_user() queues every written packet for NAPI on
+an unbounded list. When the poll runs asynchronously (threaded NAPI or
+ksoftirqd) and is slower than the writer, the queue grows until the
+system runs out of memory. An unprivileged user can do this from its own
+user and network namespaces, and the queued skbs are not charged to its
+memcg: in a test VM, a uid 1000 process limited to 128 MB caused a
+global OOM in ~6 seconds. The socket send buffer does not help: tun sets
+it to INT_MAX by default, the build_skb() path is only used while it is
+INT_MAX, and the XDP batch path never checks it.
 
-Co-developed-by: Ard Biesheuvel <ardb@kernel.org>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Signed-off-by: Demi Marie Obenour <demi@invisiblethingslab.com>
-Tested-by: Marek Marczykowski-Górecki <marmarek@invisiblethingslab.com>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Stable-dep-of: 6863183e8b65 ("x86/efi: Disregard the INITRD and MEMATTR config tables after kexec")
+Drop packets once more than netdev_max_backlog of them are queued, like
+enqueue_to_backlog() does, and count them as rx_dropped; the write still
+reports success, as for a full backlog. The check sits where packets are
+queued for NAPI, in tun_get_user() and in tun_xdp_one() for the batches
+vhost-net passes, so packets consumed by XDP or delivered through
+IFF_NAPI_FRAGS are not affected. A dropped zerocopy skb completes its
+buffer when freed. The check is lockless, so concurrent writers can each
+still add one packet.
+
+The NAPI poll moved the whole queue out, processed up to its budget and
+put the rest back: while it ran, the queue looked empty to writers, so
+with the poll on another CPU the backlog could still grow without limit.
+Take at most budget packets instead: the rest stays on the queue writers
+check.
+
+Dropping also schedules NAPI. vhost-net sends with MSG_MORE while it has
+more packets, and tun_get_user() schedules NAPI only for a packet
+without it or once more than NAPI_POLL_WEIGHT are queued. With a
+netdev_max_backlog below that, the queue fills first and the packet
+without MSG_MORE is dropped too: nothing would schedule NAPI, and the
+queued packets, with zerocopy also their buffers, would wait forever.
+
+Reproducer, as an unprivileged user in a new user and network
+namespace, without kernel modifications or fault injection:
+  ip tuntap add t0 mode tun; ip addr add 10.11.0.1/24 dev t0
+  ip link add d0 type dummy; ip addr add 10.20.0.1/24 dev d0
+  ip link set t0 up; ip link set d0 up; sysctl net.ipv4.ip_forward=1
+  install ~500 iptables FORWARD rules, to slow down the poll, and a
+  MASQUERADE rule on d0
+  open t0 with IFF_TUN | IFF_NO_PI | IFF_NAPI
+  echo 1 > /sys/class/net/t0/threaded
+  write() 1400-byte IPv4 packets for 10.20.0.2 in a loop
+
+Found by code inspection while analysing the performance of the tun
+write path. Tested in an x86-64 VM on net, with 1 and 2 vCPUs: the
+reproducer causes a global OOM without the patch, while with it memory
+use stays flat and the forwarding rate is unchanged; the tun kselftest
+passes; a local vhost-net test of the batch, copy and zerocopy paths
+with netdev_max_backlog set to 8 passes, and fails without the patch;
+an XDP program on the device sees every packet while the excess is
+dropped.
+
+Still open: neither the packet size nor the queued memory is bounded,
+and the skbs are not charged to the writer's memcg. A single write can
+create an skb of several hundred KB, so even one queue can hold a lot,
+and IFF_MULTI_QUEUE (allowed in a user namespace) and more devices
+multiply it. This bounds the queue as enqueue_to_backlog() bounds the
+per-CPU backlog; charging the skbs to the writer is left to a follow-up.
+
+Fixes: 943170998b20 ("tun: enable NAPI for TUN/TAP driver")
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261119153056.353156-1-antonio@mandelbit.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Replaced the missing net_hotdata.max_backlog (and its header include) with the older global netdev_max_backlog in the queue-full check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/efi/efi.c |  5 ++++-
- drivers/xen/efi.c          | 36 ++++++++++++++++++++++++++++++++++++
- include/linux/efi.h        |  1 +
- 3 files changed, 41 insertions(+), 1 deletion(-)
+ drivers/net/tun.c | 51 +++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 43 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index 83b63dd2de9be..45a5d4fbd16b4 100644
---- a/drivers/firmware/efi/efi.c
-+++ b/drivers/firmware/efi/efi.c
-@@ -490,7 +490,7 @@ void __init efi_find_mirror(void)
-  * and if so, populate the supplied memory descriptor with the appropriate
-  * data.
-  */
--int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
-+int __efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
- {
- 	efi_memory_desc_t *md;
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index f71057e24d5de..fff733443125f 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -222,6 +222,16 @@ struct veth {
+ static void tun_flow_init(struct tun_struct *tun);
+ static void tun_flow_uninit(struct tun_struct *tun);
  
-@@ -518,6 +518,9 @@ int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
- 	return -ENOENT;
- }
- 
-+extern int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
-+	__weak __alias(__efi_mem_desc_lookup);
-+
- /*
-  * Calculate the highest address of an efi memory descriptor.
-  */
-diff --git a/drivers/xen/efi.c b/drivers/xen/efi.c
-index d1ff2186ebb48..3c792353b7308 100644
---- a/drivers/xen/efi.c
-+++ b/drivers/xen/efi.c
-@@ -26,6 +26,7 @@
- 
- #include <xen/interface/xen.h>
- #include <xen/interface/platform.h>
-+#include <xen/page.h>
- #include <xen/xen.h>
- #include <xen/xen-ops.h>
- 
-@@ -292,3 +293,38 @@ void __init xen_efi_runtime_setup(void)
- 	efi.get_next_high_mono_count	= xen_efi_get_next_high_mono_count;
- 	efi.reset_system		= xen_efi_reset_system;
- }
-+
-+int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md)
++/* In IFF_NAPI mode written packets wait in the tfile's sk_write_queue for the
++ * NAPI poll, which may run later in a kthread or ksoftirqd. Bound that queue
++ * like the per-CPU backlog.
++ */
++static bool tun_napi_queue_full(const struct sk_buff_head *queue)
 +{
-+	static_assert(XEN_PAGE_SHIFT == EFI_PAGE_SHIFT,
-+	              "Mismatch between EFI_PAGE_SHIFT and XEN_PAGE_SHIFT");
-+	struct xen_platform_op op;
-+	union xenpf_efi_info *info = &op.u.firmware_info.u.efi_info;
-+	int rc;
-+
-+	if (!efi_enabled(EFI_PARAVIRT) || efi_enabled(EFI_MEMMAP))
-+		return __efi_mem_desc_lookup(phys_addr, out_md);
-+	phys_addr &= ~(u64)(EFI_PAGE_SIZE - 1);
-+	op = (struct xen_platform_op) {
-+		.cmd = XENPF_firmware_info,
-+		.u.firmware_info = {
-+			.type = XEN_FW_EFI_INFO,
-+			.index = XEN_FW_EFI_MEM_INFO,
-+			.u.efi_info.mem.addr = phys_addr,
-+			.u.efi_info.mem.size = U64_MAX - phys_addr,
-+		},
-+	};
-+
-+	rc = HYPERVISOR_platform_op(&op);
-+	if (rc) {
-+		pr_warn("Failed to lookup header 0x%llx in Xen memory map: error %d\n",
-+		        phys_addr, rc);
-+	}
-+
-+	out_md->phys_addr	= info->mem.addr;
-+	out_md->num_pages	= info->mem.size >> EFI_PAGE_SHIFT;
-+	out_md->type    	= info->mem.type;
-+	out_md->attribute	= info->mem.attr;
-+
-+	return 0;
++	return skb_queue_len_lockless(queue) >
++	       READ_ONCE(netdev_max_backlog);
 +}
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 68b2c82df2b62..effbf903ed882 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -734,6 +734,7 @@ extern u64 efi_mem_attribute (unsigned long phys_addr, unsigned long size);
- extern int __init efi_uart_console_only (void);
- extern u64 efi_mem_desc_end(efi_memory_desc_t *md);
- extern int efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
-+extern int __efi_mem_desc_lookup(u64 phys_addr, efi_memory_desc_t *out_md);
- extern void efi_mem_reserve(phys_addr_t addr, u64 size);
- extern int efi_mem_reserve_persistent(phys_addr_t addr, u64 size);
- extern void efi_initialize_iomem_resources(struct resource *code_resource,
++
+ static int tun_napi_receive(struct napi_struct *napi, int budget)
+ {
+ 	struct tun_file *tfile = container_of(napi, struct tun_file, napi);
+@@ -232,21 +242,22 @@ static int tun_napi_receive(struct napi_struct *napi, int budget)
+ 
+ 	__skb_queue_head_init(&process_queue);
+ 
++	/* At most budget skbs: the rest stays on the queue writers check */
+ 	spin_lock(&queue->lock);
+-	skb_queue_splice_tail_init(queue, &process_queue);
++	if (skb_queue_len(queue) <= budget) {
++		skb_queue_splice_tail_init(queue, &process_queue);
++	} else {
++		while (skb_queue_len(&process_queue) < budget &&
++		       (skb = __skb_dequeue(queue)))
++			__skb_queue_tail(&process_queue, skb);
++	}
+ 	spin_unlock(&queue->lock);
+ 
+-	while (received < budget && (skb = __skb_dequeue(&process_queue))) {
++	while ((skb = __skb_dequeue(&process_queue))) {
+ 		napi_gro_receive(napi, skb);
+ 		++received;
+ 	}
+ 
+-	if (!skb_queue_empty(&process_queue)) {
+-		spin_lock(&queue->lock);
+-		skb_queue_splice(&process_queue, queue);
+-		spin_unlock(&queue->lock);
+-	}
+-
+ 	return received;
+ }
+ 
+@@ -2009,6 +2020,19 @@ static ssize_t tun_get_user(struct tun_struct *tun, struct tun_file *tfile,
+ 		struct sk_buff_head *queue = &tfile->sk.sk_write_queue;
+ 		int queue_len;
+ 
++		/* Queue full: drop, and schedule NAPI, which a MSG_MORE sender
++		 * may not have done yet. Lockless: concurrent writers can each
++		 * still add one.
++		 */
++		if (unlikely(tun_napi_queue_full(queue))) {
++			local_bh_disable();
++			napi_schedule(&tfile->napi);
++			local_bh_enable();
++			rcu_read_unlock();
++			drop_reason = SKB_DROP_REASON_FULL_RING;
++			goto drop;
++		}
++
+ 		spin_lock_bh(&queue->lock);
+ 
+ 		if (unlikely(tfile->detached)) {
+@@ -2566,6 +2590,17 @@ static int tun_xdp_one(struct tun_struct *tun,
+ 
+ 	if (tfile->napi_enabled) {
+ 		queue = &tfile->sk.sk_write_queue;
++
++		/* Queue full: drop, and schedule NAPI so that it drains even if
++		 * nothing in this batch gets queued.
++		 */
++		if (unlikely(tun_napi_queue_full(queue))) {
++			napi_schedule(&tfile->napi);
++			kfree_skb_reason(skb, SKB_DROP_REASON_FULL_RING);
++			dev_core_stats_rx_dropped_inc(tun->dev);
++			return 0;
++		}
++
+ 		spin_lock(&queue->lock);
+ 
+ 		if (unlikely(tfile->detached)) {
 -- 
 2.53.0
 
