@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917058;
-	b=MYFcTMY3YYOHyf0Ab+/dpIxIHu2K5xbLiPGQDx6PKMUFBsosth0Ziv9dMzB+07uxE/Xu
-	 rotiXJs/VvWGkTVYgqXF6PeFrMGGLtnaN9HpJzHhGyylbBD++HoSljsvUwAo9ql1702yN
-	 Zm9jUlfI1Il4uQb5GXkCbn1E45qeY2rLTT2fl+boGmvFxzuqS51vVqSsOdTLj/MFXGDl2
-	 tLV4CxjGQTk2SILY8/663ZJ1OzPRwGTpLl7ab5LZBwTHyHsgCnf0pdb7sQckV53Zb3Co6
-	 OIy/FdXcdby+MnefYFD1f3AnKR2TdLyFiXmw+XA/H24jifpA5KDVJUd/xS7xGghD2Sw==
+	t=1796917061;
+	b=iVcoV01Is3LK+b0Vrqb8p4tuMkjI4vzaBl3SOOaC2tWvEFGZTFFFs3i3+I0QZHHbi76P
+	 xEFtejVfng/ts3U1oukPCXVEV0FPm0YK81wjwiPxzjX5uCLaD1Qh1EHk59WWwxDrSmAsN
+	 d47nGsXNMzQ9FQecDxvZIacMI7XwrX1OT6ycOjDAcD2FT6sDmPO1orfMLDYFhX09XSMd+
+	 Etr06UPcHPZd3ESQJ3lG7M5lN5MXIUhmoIq4PRxF8296irXBpVXYh4+6Har93znONGiag
+	 0z3uiJaUpF1xkg4wVXCQF19O7TV8SNbg5xWHQWd10pYm9J2GLJ9apOh2CWBZIvFsFQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917061;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hBGbsKXX8UgciRLQb6m3GlpLTFNnARbbpWDokTciZJY=;
-	b=D8CBebeyPuJK6k/cY7KchXyfgc6l3iD4L+Uls3YdjHeREna+hELgZWZQhq6eZwJ7A/Bm
-	 DzzMzr1+uUH+o3mOTT/eM4LZresGMiBezs4d+IntjtKilYVwD4C9bZ+3VRuQinS1YvQo4
-	 rRvFoZ3DqK20f6BEtyfBI4hQDd6Si47CcrkqUYpnBlGBrI3HG6pEDN/nQe+7wn7OmHans
-	 zVpWeCxaFzBhxKyDzZ6NghmFq+Z3Pc5SdrbgU95WaVq7TU/8GNlfStOnjgjDE+48hpbXc
-	 paWCcLxZHiy2jtjC08X5oxFhqD8PtYkXnh58CxhfMfp42l3030mZO1varWrRl1n3mbw==
+	bh=EjwwfzPIv54uTPHcOiugZJ4LHfLLm0HsVJfFW6QCgm8=;
+	b=lS0u3UteF1TB8DkMtyHa5eGA3RHnuhR33wBp2/qF83dquHUHYSyLc1lbKzilVB8JGnUI
+	 aAGMlnW1Sf8LhZn+96SdvOQlFQRNUxaF+JTq7psvz9FuFTHaO8uXKqQvsZ+g1igfKSIgZ
+	 nLd37CbnU0J9SAf2U68dg+8+cI7lO0o3P21Db/FKd+w275jvDP/5lfksIDmHthpS3QcD5
+	 7p7uF72028PhcSL1kRmgo8oSPE8OWqf1FCo6fy5I/mSLsTmM3zfQ72/r2qldq6hSXBhT+
+	 L4GLYL3u1e2qJ8LxIUldqw9TIZzuM8RAMtTmDiDiZWIE/+l1rxdKiVDO5h3pn5SwwKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ono2HnQB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAtW2cRs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28642606A32E;
-	Thu, 10 Dec 2026 15:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E0D606A325;
+	Thu, 10 Dec 2026 15:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ono2HnQB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1E31F0092B;
-	Thu, 10 Dec 2026 15:37:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iAtW2cRs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DB51F0092B;
+	Thu, 10 Dec 2026 15:37:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917058;
-	bh=hBGbsKXX8UgciRLQb6m3GlpLTFNnARbbpWDokTciZJY=;
+	s=korg; t=1796917060;
+	bh=EjwwfzPIv54uTPHcOiugZJ4LHfLLm0HsVJfFW6QCgm8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ono2HnQBBqqe4mFfKs5UfZ/LGATC+NILWQg7Fi3YnVt17lZWPElAxQNxV6UhhEpvS
-	 QMpm0CTEErAse4NVnkpAVsph4u+QMGSr40yiHCcffwDzETG9RqRFbaa8wxuDqqk7Vd
-	 GIvqkvuqTbgniqrP0dDsP8IWLHdqF+bbtX3E65kc=
+	b=iAtW2cRs7lavtAaqga951RR7Mrkb7L9gTK2Qk1LnqqMRN5vYz8/6EFPbfGZ0u7qqg
+	 NsnrPJMo8QjC351dpHtgG39QWkpmpy0uRDJbpNOievvouOJds2GB3W6EV4YYOE6Yi1
+	 I7xbViLtHGC4nkYiYCpiYCjMSEjuiLDMiBkvSXkA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Martin Schiller <ms@dev.tdt.de>,
-	Paul Moore <paul@paul-moore.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.1 094/443] net/x25: inherit the listening sockets security label on accept
-Date: Thu, 10 Dec 2026 14:34:57 +0100
-Message-ID: <20261210134022.473115725@linuxfoundation.org>
+	Daniel Wade <danjwade95@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.1 095/443] net: af_key: fix use-after-free in dump_sp() on policy migrate
+Date: Thu, 10 Dec 2026 14:34:58 +0100
+Message-ID: <20261210134022.498552576@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,45 +67,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Daniel Wade <danjwade95@gmail.com>
 
-commit c972b41fe1a548842a262f6ea2bc5efcf413c0a3 upstream.
+commit af6737b9066832a2017c281159950ba92385ce00 upstream.
 
-x25_make_new() creates the socket that accept() returns by copying
-fields from the listening socket, but it never clones the listening
-socket's LSM security state -- there is no security_sk_clone(osk, sk).
-The accepted socket therefore keeps the security state that was newly
-allocated for it in x25_alloc_socket(), instead of inheriting the
-listening socket's security state.
+pfkey_xfrm_policy2msg_size() derives an exported policy's message length
+from xfrm_vec[].encap_family. dump_sp() derives it twice: once through
+pfkey_xfrm_policy2msg_prep(), which allocates the skb, and again in
+pfkey_xfrm_policy2msg(), which fills it in.
 
-Other accept paths (bluetooth, tipc, vsock, iucv) call
-security_sk_clone() for this. Do the same for X.25.
+dump_sp() holds net->xfrm.xfrm_policy_lock rather than pol->lock, so
+xfrm_policy_migrate() can rewrite encap_family between the two
+derivations. The second length is then up to 24 bytes per template
+larger than the first, and pfkey_xfrm_policy2msg() opens with
+memset(hdr, 0, size), clearing the difference into the skb's shared
+info. Four BEET templates put 80 bytes there, which reaches dataref:
+alloc_skb() had set it to 1, the memset makes it 0, and the skb_clone()
+in pfkey_broadcast_one() leaves two skbs sharing one head with a dataref
+of 1. Freeing the original releases a head the queued clone still points
+at, so recvmsg() copies freed memory to user space and consume_skb()
+frees it a second time. The CAP_NET_ADMIN that pfkey_create() and the
+xfrm netlink receive path check is namespace-relative, so an
+unprivileged user can reach this. SLUB's double-free check fires within
+a second of starting the reproducer; the oops kills a task, or panics
+the machine when the corruption lands in softirq context.
 
-Found with a static analysis tool and checked by hand.
+Racing SADB_X_SPDDUMP against XFRM_MSG_MIGRATE as an ordinary user gave
+4585 use-after-free reports and 765 double-frees in 300s on mainline
+with KASAN and 8 CPUs. The reads reach user space (addresses trimmed):
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+  BUG: KASAN: slab-use-after-free in _copy_to_iter+0x1d8/0x1430
+  Read of size 240 at addr ffff88810f98d140 by task pfkey_dataref_o/433
+  CPU: 3 UID: 65534 PID: 433 Comm: pfkey_dataref_o Not tainted 7.4.0-rc2
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x66/0xa0
+   print_report+0xd0/0x600
+   kasan_report+0xc6/0x100
+   kasan_check_range+0x105/0x1b0
+   _copy_to_iter+0x1d8/0x1430
+   __skb_datagram_iter+0xf8/0x820
+   skb_copy_datagram_iter+0x6c/0x1a0
+   pfkey_recvmsg+0x1ff/0x500
+   sock_recvmsg+0x15e/0x1a0
+   __sys_recvfrom+0x182/0x260
+   do_syscall_64+0x10b/0x5f0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  Allocated by task 433:
+   kmalloc_reserve+0x108/0x2b0
+   __alloc_skb+0x123/0x5b0
+   dump_sp+0xdf/0x490
+   xfrm_policy_walk+0x1d9/0x6c0
+   pfkey_do_dump+0x61/0x420
+   pfkey_recvmsg+0x358/0x500
+
+Take xp->lock for reading across both calls, so both derivations see the
+same encap_family. xfrm_policy_walk() already calls dump_sp() under
+spin_lock_bh(), so the plain reader suffices, as in xfrm_policy_timer().
+The other callers of this pair are already serialized against migrate by
+net->xfrm.xfrm_cfg_mutex.
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Acked-by: Martin Schiller <ms@dev.tdt.de>
-Reviewed-by: Paul Moore <paul@paul-moore.com>
-Link: https://patch.msgid.link/20261123-x25-v1-1-4432d3892f8b@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Daniel Wade <danjwade95@gmail.com>
+Link: https://patch.msgid.link/20261114223529.1791-1-danjwade95@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/x25/af_x25.c |    1 +
- 1 file changed, 1 insertion(+)
+ net/key/af_key.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -605,6 +605,7 @@ static struct sock *x25_make_new(struct
- 	sk->sk_state       = TCP_ESTABLISHED;
- 	sk->sk_backlog_rcv = osk->sk_backlog_rcv;
- 	sock_copy_flags(sk, osk);
-+	security_sk_clone(osk, sk);
+--- a/net/key/af_key.c
++++ b/net/key/af_key.c
+@@ -2712,11 +2712,18 @@ static int dump_sp(struct xfrm_policy *x
+ 	if (!pfkey_can_dump(&pfk->sk))
+ 		return -ENOBUFS;
  
- 	ox25 = x25_sk(osk);
- 	x25->t21        = ox25->t21;
++	/* Both halves derive the size from xfrm_vec[].encap_family, so
++	 * hold xp->lock against a concurrent xfrm_policy_migrate().
++	 */
++	read_lock(&xp->lock);
+ 	out_skb = pfkey_xfrm_policy2msg_prep(xp);
+-	if (IS_ERR(out_skb))
++	if (IS_ERR(out_skb)) {
++		read_unlock(&xp->lock);
+ 		return PTR_ERR(out_skb);
++	}
+ 
+ 	err = pfkey_xfrm_policy2msg(out_skb, xp, dir);
++	read_unlock(&xp->lock);
+ 	if (err < 0) {
+ 		kfree_skb(out_skb);
+ 		return err;
 
 
