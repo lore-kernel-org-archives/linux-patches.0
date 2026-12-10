@@ -1,54 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916591;
-	b=yTjO+Nm15I93xJPNOgLNc8XzBB+D8ZjJP9jYrsemZfxWJYL8/Vni+nE2YfpUcP50bsPY
-	 h0WrA4OmpwQ1HmFD4bK5AZ9K9bXpCWnVTmshkTfrRGzfRWjcxD8HvHeZ9z9ANmcSTnci/
-	 2+qCcmFrRzvXml9FEHhXqvMqzl+rM2Y1DZqhIgXU8M3obrx73g5btfuN4HFKNyEZGAIuA
-	 M08yvAMLy/Tfb2ct9razT9X6Ks9AI39zTsH5vVtkEhmU9auOrPRh2GU/jdDeF3xnpDg4R
-	 qLK21H2UBbnVybUaZOGpk5erpI4FPed5xzJyQSyiDcAaHQgGvXdCLh2ic/8VL1znXfQ==
+	t=1796916594;
+	b=Q/q5Czn9SEDIZuXlduUqYm4vrn3Exj95OvkFeyxUdOSKG8DfTqx6aeytqkFCrWISYOoF
+	 zhpuQoJLHH9eawbEQ89pM2w4AA3fbXSfVFrgxGW9iUePUf3RBcBgidwoUScU7y6e1ejzM
+	 pCGfPtunYWxes69041ibkR3WZpUgBFW6ZJyL4gP5FGTGyQEAOrzy3aKlS0i9mwVD9osf5
+	 6eYet1gUNiaNQGCJfoddMuPaxEZFtaoknBGnMFQ6VPh28kQhxMexNhDxsEMXYuXoAyJqO
+	 4IHBjfzNqV1pbv6kAUEyCtiIXX+glCscXMRez61VztJkjOkz5UX+/Etl4I9ujqg66sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916594;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bokFl0HXWbBb3Ba+FJrriI6zZZQYa+zqHISsuEy0tFw=;
-	b=21AP1Ii/rLrw7Zrtsx5R2V9PkHPG+3k4TbAa2kCImuwFM7MrKIYo7alj4ce6Yl3EBzaO
-	 DeW7xG2Tdpaylf4pCf8yLU6HbXpgUBGD7k9tWu4PYSsiElRAWlIZhaI0jdn7p4OuvRqZj
-	 9gGR2bM3k5VDPuRPuX8XcN/3O/QnFDLWtdvK4fDxvH3ta9E2frSNVk15a9Gzemws7LFWH
-	 e7jmiCHW3+58g7uIcyOnEFfP8TQdQ/fXKrcihaetp2QPGLlA/VIF6NwudGyWpZg3qNf06
-	 GFhJj75jwCe59DbtJHzs3wwyBGMcZTr60mhKQtiWJj67qdzYguCYjL8FID7Zfryj+1g==
+	bh=50Ewobg5oKNTOIgc0byt6pfoybyS6sOOkJXzMJ1Nl9I=;
+	b=M+wjlsj5gC1ihj94L/qBLpJ9gFnTKjmSP+hdArd038kw+GXTaB+TdQkZwLlX/JoBpMCj
+	 ewnz4+pm0jTSB0fJIQOK7ItRfm0w7y+KdPv9LVFv51wZicBr11lf6cz1FBbSOR0RfrPRY
+	 Z+cfMllXIw0KW/J3jPiKCe4pG9NbMd+Rs6Kzn0SxR/r7nKxlwU4ZsYgZjz0EUWAl21ylz
+	 MtS/WMYNvBbSPZDAt5N9tLubfuYF6CseZUPbw63wBNQ37yiAd4Mx7IQfbTsGWVtvJY/bf
+	 ZTchrH0B8FKk0vyiGKdntbudctcrf55ev1J4UlIB6GXMhLAfy/yGJjNBN7TT2REOAAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F0D2L6SE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPxhIW8U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EFB1606A33B;
-	Thu, 10 Dec 2026 15:29:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758B4606A325;
+	Thu, 10 Dec 2026 15:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F0D2L6SE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3B581F00A15;
-	Thu, 10 Dec 2026 15:29:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPxhIW8U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1861F00A07;
+	Thu, 10 Dec 2026 15:29:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916591;
-	bh=bokFl0HXWbBb3Ba+FJrriI6zZZQYa+zqHISsuEy0tFw=;
+	s=korg; t=1796916594;
+	bh=50Ewobg5oKNTOIgc0byt6pfoybyS6sOOkJXzMJ1Nl9I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F0D2L6SE/M/4i2Op5gWApoYskreGLgp+dQvcVfB04o5d/goTHqZRcq/wVgpCgx2ob
-	 0hfWXXB9Ux5K6Y7mIj+S+oTjcIw5OpVnhE/WxhgWQYw3dflh2iDPsMzySmdBEK8iPD
-	 oN4LSem9smMRpvqvAX+5rcFQJx8xVh0Lo9lJM8GM=
+	b=hPxhIW8U+f1MuUen9s4mV7leUa0k19ZTwJOfQB4ja+tmCKoXdd2cuUS4asdr8Y/0c
+	 bDQLzQEjitfSveggXNRDNWwCEtExNbwqZd0EcXxHMke5k2tIiBmiGlXxhJvQSZliZx
+	 xUdMyf4zhRhJLkiQ/9QMT9rv0ahvG+l1nVspASJ0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Mikityanska <alice@isovalent.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 429/502] net/ipv6: Remove HBH helpers
-Date: Thu, 10 Dec 2026 14:39:37 +0100
-Message-ID: <20261210134034.529252705@linuxfoundation.org>
+Subject: [PATCH 6.6 430/502] Revert "ACPI: PM: Avoid initializing power management for absent devices"
+Date: Thu, 10 Dec 2026 14:39:38 +0100
+Message-ID: <20261210134034.554593205@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,118 +66,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Mikityanska <alice@isovalent.com>
+This reverts commit edb71bf09cc4e58aaa4de6240e8f0b2a6cd0bb59.
 
-[ Upstream commit 35f66ce900370ed0eab6553977adc0a2fb9cccfb ]
-
-Now that the HBH jumbo helpers are not used by any driver or GSO, remove
-them altogether.
-
-Signed-off-by: Alice Mikityanska <alice@isovalent.com>
-Acked-by: Paolo Abeni <pabeni@redhat.com>
-Reviewed-by: Eric Dumazet <edumazet@google.com>
-Link: https://patch.msgid.link/20260205133925.526371-13-alice.kernel@fastmail.im
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ipv6.h | 77 ----------------------------------------------
- 1 file changed, 77 deletions(-)
+ drivers/acpi/device_pm.c | 15 ++-------------
+ drivers/acpi/glue.c      |  8 ++++++--
+ 2 files changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/include/net/ipv6.h b/include/net/ipv6.h
-index 60d95434a203c..86b8a82071218 100644
---- a/include/net/ipv6.h
-+++ b/include/net/ipv6.h
-@@ -149,17 +149,6 @@ struct frag_hdr {
- 	__be32	identification;
- };
+diff --git a/drivers/acpi/device_pm.c b/drivers/acpi/device_pm.c
+index 7723cee100ec3..368a495e6f5dc 100644
+--- a/drivers/acpi/device_pm.c
++++ b/drivers/acpi/device_pm.c
+@@ -365,25 +365,14 @@ int acpi_bus_init_power(struct acpi_device *device)
+ 	 * fails, ACPI power management will not be used for the device going
+ 	 * forward.
+ 	 */
+-	if (!acpi_device_is_present(device)) {
+-		acpi_handle_debug(device->handle,
+-				  "Device not present, ACPI PM disabled\n");
+-		result = -ENXIO;
+-		goto fail;
+-	}
+-
+ 	result = acpi_device_init_power(device);
+ 	if (result) {
++		device->flags.power_manageable = 0;
++		device->power.state = ACPI_D_STATE_INVALID;
+ 		acpi_handle_info(device->handle,
+ 				 "Initial power state undetermined, ACPI PM disabled\n");
+-		goto fail;
+ 	}
  
--/*
-- * Jumbo payload option, as described in RFC 2675 2.
-- */
--struct hop_jumbo_hdr {
--	u8	nexthdr;
--	u8	hdrlen;
--	u8	tlv_type;	/* IPV6_TLV_JUMBO, 0xC2 */
--	u8	tlv_len;	/* 4 */
--	__be32	jumbo_payload_len;
--};
--
- #define	IP6_MF		0x0001
- #define	IP6_OFFSET	0xFFF8
- 
-@@ -466,72 +455,6 @@ bool ipv6_opt_accepted(const struct sock *sk, const struct sk_buff *skb,
- struct ipv6_txoptions *ipv6_update_options(struct sock *sk,
- 					   struct ipv6_txoptions *opt);
- 
--/* This helper is specialized for BIG TCP needs.
-- * It assumes the hop_jumbo_hdr will immediately follow the IPV6 header.
-- * It assumes headers are already in skb->head.
-- * Returns 0, or IPPROTO_TCP if a BIG TCP packet is there.
-- */
--static inline int ipv6_has_hopopt_jumbo(const struct sk_buff *skb)
--{
--	const struct hop_jumbo_hdr *jhdr;
--	const struct ipv6hdr *nhdr;
--
--	if (likely(skb->len <= GRO_LEGACY_MAX_SIZE))
--		return 0;
--
--	if (skb->protocol != htons(ETH_P_IPV6))
--		return 0;
--
--	if (skb_network_offset(skb) +
--	    sizeof(struct ipv6hdr) +
--	    sizeof(struct hop_jumbo_hdr) > skb_headlen(skb))
--		return 0;
--
--	nhdr = ipv6_hdr(skb);
--
--	if (nhdr->nexthdr != NEXTHDR_HOP)
--		return 0;
--
--	jhdr = (const struct hop_jumbo_hdr *) (nhdr + 1);
--	if (jhdr->tlv_type != IPV6_TLV_JUMBO || jhdr->hdrlen != 0 ||
--	    jhdr->nexthdr != IPPROTO_TCP)
--		return 0;
--	return jhdr->nexthdr;
--}
--
--/* Return 0 if HBH header is successfully removed
-- * Or if HBH removal is unnecessary (packet is not big TCP)
-- * Return error to indicate dropping the packet
-- */
--static inline int ipv6_hopopt_jumbo_remove(struct sk_buff *skb)
--{
--	const int hophdr_len = sizeof(struct hop_jumbo_hdr);
--	int nexthdr = ipv6_has_hopopt_jumbo(skb);
--	struct ipv6hdr *h6;
--
--	if (!nexthdr)
--		return 0;
--
--	if (skb_cow_head(skb, 0))
--		return -1;
--
--	/* Remove the HBH header.
--	 * Layout: [Ethernet header][IPv6 header][HBH][L4 Header]
--	 */
--	memmove(skb_mac_header(skb) + hophdr_len, skb_mac_header(skb),
--		skb_network_header(skb) - skb_mac_header(skb) +
--		sizeof(struct ipv6hdr));
--
--	__skb_pull(skb, hophdr_len);
--	skb->network_header += hophdr_len;
--	skb->mac_header += hophdr_len;
--
--	h6 = ipv6_hdr(skb);
--	h6->nexthdr = nexthdr;
--
 -	return 0;
--}
 -
- static inline bool ipv6_accept_ra(struct inet6_dev *idev)
+-fail:
+-	device->flags.power_manageable = 0;
+-	device->power.state = ACPI_D_STATE_INVALID;
+ 	return result;
+ }
+ 
+diff --git a/drivers/acpi/glue.c b/drivers/acpi/glue.c
+index d2c1f969cef27..f915a7c0e7cca 100644
+--- a/drivers/acpi/glue.c
++++ b/drivers/acpi/glue.c
+@@ -105,10 +105,14 @@ static bool acpi_dev_has_children(struct acpi_device *adev)
+ 
+ static int find_child_checks(struct acpi_device *adev, bool check_children)
  {
- 	/* If forwarding is enabled, RA are not accepted unless the special
++	unsigned long long sta;
++	acpi_status status;
++
+ 	if (check_children && !acpi_dev_has_children(adev))
+ 		return -ENODEV;
+ 
+-	if (!acpi_has_method(adev->handle, METHOD_NAME__STA)) {
++	status = acpi_evaluate_integer(adev->handle, "_STA", NULL, &sta);
++	if (status == AE_NOT_FOUND) {
+ 		/*
+ 		 * Special case: backlight device objects without _STA are
+ 		 * preferred to other objects with the same _ADR value, because
+@@ -120,7 +124,7 @@ static int find_child_checks(struct acpi_device *adev, bool check_children)
+ 		return FIND_CHILD_MIN_SCORE;
+ 	}
+ 
+-	if (!acpi_device_is_present(adev))
++	if (ACPI_FAILURE(status) || !(sta & ACPI_STA_DEVICE_ENABLED))
+ 		return -ENODEV;
+ 
+ 	/*
 -- 
 2.53.0
 
