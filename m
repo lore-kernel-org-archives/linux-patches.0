@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910232;
-	b=C8HuMPUlLlciJBT0PM/l5ezjg5xGvka0WFbWDPTVcdtq0A9ANT/4sj0aTN+iPMhAgN3o
-	 J9JVdbgkm2Nc3R20TByu5BYfKN/eh9ssURQXZZkVtZRHiciejMD603NkBPN0WXwV6ASwL
-	 DlyGjUIj+Z8CQJuSnkJ4h+Zq59qKAp+SSvlxnN2XOp6/xuuqBPaGhtwz0mmlVidaqgBRs
-	 ++ElUEW3/T5dG//Q/J37aHgbkhk6Uijr1YD7pXxSlyu8kfFAI9h/3l9qXYUj9AhHecymR
-	 cFtFC7wQPtdczHFiX8dZZT7prQKI0Gfi9fhh5EM1mlKq1WsTZ/RPgUd+Wq62v9Drn3g==
+	t=1796910234;
+	b=qFKiJHY4y77LlzZcBPBk2HBGG4nXBzRjjBEecSKfx9z8G4FfTEBOlHhHgrHcyNvVYQ7b
+	 zOUuoW96It5MCoGy6pUaihgV7GA11RfzFkK/OuMx79zG020SaXHkLfPSVlJFXSbRcpqy4
+	 O8exwHDvDygWfaSJV/jntJW25uFc6XqocLT3qanGczqWyjzrGFyeIl7P6UYkQqTypYG8V
+	 7FHkraHva9Wy5MFFSHnY3R7bijAHfMeBRumXY+LHMasrBXotWHkygwS4Uo81ginMsmy6u
+	 uEypumeebRodkddXTrct2SI5u1xcn0+s7/ZwofADUnc1bq2iylfXoHY/dxTiDchiWEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910232;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/5VFhjisWXvsulqIwelRdkb1ERGoqWfh7GJ1ZCwOBOc=;
-	b=ffaIRZgQx9PbHuMoURSnYmFph5Yy+5rAelz056jxn5x4SYd/XiCvgnS907NP2jiuXFp3
-	 GTPXSO9p3v6FHriONC+N/R4n7+TjnKI2p+VsSz5tC3xxIRFl8NwgdsLS8mfl+pB0IkaWg
-	 FAdNteBOXzHy0f/cuxIInhX7Kz5c410TvYG7OA2FNV23ZcqYDVikaenaP6//OHUs7dso+
-	 iym9WfJ5HKcpoE/1BVmjlCDnf7oJBNrYDSPucjFUX/Pw09JTMmrtW98BylEDOyP+VW4Kc
-	 EpmwiK22nRgpIrSFLWoWEX1qyevBRLlzTSJZ+2F+hC1yc+VspBTObKaKHB1OSUNg7uA==
+	bh=hkdFf3jlue6ZQ9Dv7WAP36bZer/lfNyDFzMRbkxtVys=;
+	b=SuZ3+bmkxLlVswJEaBV6VXoxyGhdLPODPML2fUJ2wvd5FGwIi/wtHBFm2oYtiCOGiBhu
+	 rCt/53OJoVMWWyUqKVU39JS1bh/vvo2J2R0HtOnlEHoo5o84bSpamqyJNtgM9igzlPAcv
+	 KEjioeExt3bVMOD/dMNvvRvArFPgSu3IlkaT5BWE4upwpw15YvBANnvPJrwsW21PGkLwL
+	 np5cJx6iXLs4AxAw9fTTNuN4dIFT5sDQcNljkgcuszgbsYvXnMRsMHHQvKQhQPNZMUL7c
+	 lxL49t2Hk+5LpZxJsD4i3zHDsFgd39byl9GK21lVool3Y6VFVEIn5oezfZKANM0r0Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=drJQTZvH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="c/D6qWL8";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07314606A31A;
-	Thu, 10 Dec 2026 13:43:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C504D606A31A;
+	Thu, 10 Dec 2026 13:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=drJQTZvH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584291F00A04;
-	Thu, 10 Dec 2026 13:43:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c/D6qWL8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23CA21F00936;
+	Thu, 10 Dec 2026 13:43:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910231;
-	bh=/5VFhjisWXvsulqIwelRdkb1ERGoqWfh7GJ1ZCwOBOc=;
+	s=korg; t=1796910234;
+	bh=hkdFf3jlue6ZQ9Dv7WAP36bZer/lfNyDFzMRbkxtVys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=drJQTZvHqSphR397TVYTLar0n9LzFuxUZI/Jb2H+YV1Kvrp/RvQ/K8Rv4oJNIoK0S
-	 XxEKcmQCCMjOFNtZ4J3BKgO0G33kSfrZwl4HGFgOCLzpf1+HpsHgHy0jdmPxRr9zaS
-	 PV0ljZ+zdvC4dCMRGwg7tKyENh1WNC2Ssseu6kQM=
+	b=c/D6qWL8hnBUkA6++WDb2Es+s8enhc1EBrQ91jasjTyM/MFBqSnma1v7o48Xte2EJ
+	 9H+q3HbVTKzcm86R+XhZ1qpeloElYTc5/d5Fb1xeH3C7eZTCm+vxwqaoIb4i2CnL5Q
+	 TfMTc+i36ws7OtA2nfIqsIpHC2Vm7j6CIJD14ydA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 032/509] io_uring/net: restore the cmsg buffer on recvmsg retry
-Date: Thu, 10 Dec 2026 14:32:59 +0100
-Message-ID: <20261210134024.123993729@linuxfoundation.org>
+	Stefan Teodorescu <fane@google.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Damiano Melotti <melotti@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 041/509] irqchip/gic-v4: Contain VMAPTI vINTID to the expected boundaries
+Date: Thu, 10 Dec 2026 14:33:08 +0100
+Message-ID: <20261210134024.369274052@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,87 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
 
-Commit 437e79d6a2a7aba81d56c11198576a72574e6d52 upstream.
+commit 6ddf1c750857c66c25bf1e7d13b29bcfd06634f5 upstream.
 
-A single-shot IORING_OP_RECVMSG that is retried after -EAGAIN can report
-the control messages of the failed attempt, and hide those that came
-with the data. On an AF_UNIX stream socket with SO_PASSCRED, the caller
-gets SCM_CREDENTIALS with pid, uid and gid 0, and never sees the
-descriptors that an SCM_RIGHTS message installed.
+Do not blindly trust the vINTID field coming from KVM, and reject
+anything that is out of the boundaries that the hardware ITS is
+configured to support. These LPIs can still be injected as purely
+virtual interrupt.
 
-io_recvmsg() passes the msghdr that was set up at prep to each attempt,
-so a failed ->recvmsg() has to leave msg_control and msg_controllen as
-they were. recvmsg(2) doesn't depend on that, since it copies the user's
-msghdr for each call. unix_stream_read_generic() calls scm_recv_unix()
-whatever its result is, with a zeroed scm_cookie if the queue was empty,
-and put_cmsg() advances the control buffer. ____sys_recvmsg() then
-counts the reported length from where its call started, but the caller
-reads from the head of its buffer:
-
-    msg_control = C, msg_controllen = 64
-
-    first attempt, the queue is empty
-      put_cmsg(SCM_CREDENTIALS {0, 0, 0}) at C
-      msg_control = C + 32, msg_controllen = 32
-      return -EAGAIN
-
-    second attempt
-      cmsg_ptr = C + 32
-      put_cmsg(SCM_CREDENTIALS of the sender) at C + 32
-      msg_control = C + 64, msg_controllen = 0
-      put_user(msg_control - cmsg_ptr = 32, &umsg->msg_controllen)
-
-The fix used here is to save the control buffer before each attempt, and
-to restore it if the attempt fails with -EAGAIN and will be retried.
-
-The tradeoff: with MSG_WAITALL, a retry whose control buffer the failed
-attempts had used up went on after a short receive until the data buffer
-was full. It now completes short, as every recvmsg with a control buffer
-does since commit 78d0d2063bab ("io_uring/net: disable partial retries
-for recvmsg with cmsg").
-
-Fixes: e54937963fa2 ("net: remove cmsg restriction from io_uring based send/recvmsg calls")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: d011e4e654d7f ("irqchip/gic-v3-its: Add VLPI map/unmap operations")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Damiano Melotti <melotti@google.com>
+Signed-off-by: Marc Zyngier <maz@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/net.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/irqchip/irq-gic-v3-its.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1047,6 +1047,8 @@ int io_recvmsg(struct io_kiocb *req, uns
- 	int ret, min_ret = 0;
- 	bool force_nonblock = issue_flags & IO_URING_F_NONBLOCK;
- 	bool mshot_finished = true;
-+	void __user *control;
-+	size_t controllen;
- 	int consumed = 0;
- 	size_t len;
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index 011415f59b34e..eec653f6859b8 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -1922,7 +1922,8 @@ static int its_vlpi_map(struct irq_data *d, struct its_cmd_info *info)
+ 	struct its_device *its_dev = irq_data_get_irq_chip_data(d);
+ 	u32 event = its_get_event_id(d);
  
-@@ -1084,6 +1086,8 @@ retry_multishot:
+-	if (!info->map)
++	if (!info->map || info->map->vintid < 8192 ||
++	    info->map->vintid >= BIT_ULL(LPI_NRBITS))
+ 		return -EINVAL;
  
- 	kmsg->msg.msg_get_inq = 1;
- 	kmsg->msg.msg_inq = -1;
-+	control = kmsg->msg.msg_control_user;
-+	controllen = kmsg->msg.msg_controllen;
- 	if (req->flags & REQ_F_APOLL_MULTISHOT) {
- 		ret = io_recvmsg_multishot(sock, sr, kmsg, flags,
- 					   &mshot_finished);
-@@ -1108,6 +1112,12 @@ retry_multishot:
- 
- 	if (ret < min_ret) {
- 		if (ret == -EAGAIN && force_nonblock) {
-+			/*
-+			 * Don't depend on the control buffer being untouched, a
-+			 * protocol may post a cmsg before it finds no data.
-+			 */
-+			kmsg->msg.msg_control_user = control;
-+			kmsg->msg.msg_controllen = controllen;
- 			io_kbuf_recycle(req, sel.buf_list, issue_flags);
- 			return IOU_RETRY;
- 		}
+ 	if (!its_dev->event_map.vm) {
+-- 
+2.53.0
+
 
 
