@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916720;
-	b=HXBsZBz+aTftC2nmoANY9AS9vG14AcbLPvUALDxfliX1g8X0RBTLGMnVuV9DXg4sDdFQ
-	 A53UUsVrNvGonImytDh8yW3SXy2Azzvc+C5NFhk/MlqkT3m0waJx21LMHgrO/6wxCvi1Q
-	 QMzjq1wnK1mCxEdk7ozS9L00c4pxQrB5bha89paRoWDAgfANaACyEB46Kf/ob93CLPHJJ
-	 eGl/bmbLhYMgN0sZ50sD3woJ62WnulBnX/K8IvE0jT/RgOIQw/LNudKLoGAy9/o+Y2Qa9
-	 t+w9GZy+9LsOMbyFQKvJ/FoX+EnfdJM9w93OcGYNWW1poc+V469cQB+yazp0gHvbqBQ==
+	t=1796916723;
+	b=xcjDlkzLNFVoCIDW8ZD5sZRu57/eKy7u0lQVnaUfnJewGaWB8jzCxoksQ75kpB6cdcf8
+	 rnpXFl/BuO9Tz7rzDORlqXhnDOeNtJLg62LdUqh+WU28xkXbN0L57rWNGdQutbghFX9qX
+	 9isxDp+aQGXRHpipUGw3TNblEWFqGkQdRln0xIKU9y7RFhayRQkRmvuh33ie1/4yBJcei
+	 X4TMSPSZNxdng0HatflUIZIhLwd8HMXMm+pRcBLoq3epKxNPpDt3s2pWrD3YTeB1MrHoj
+	 5bcMPrHzevzW084lAVGKzowy/ibs75pRhGpHIoNA4U/iP6h06Z7t6CmaxyrFuQ7kV6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3nsY0b60JSrMRWRIadY9IIZ3ypF1nCpDpQPedYqaEo0=;
-	b=Ux8M8sicxJqKLAsqM0qg374OCzQ4h74PC3InJLTNXZ3r/Z9QoJ3d/JQv9ZAdpww3I9h1
-	 gC4DyQoSMRHJMWrD9smTRzvuFXrktYaGCmAVvpIPOsZ1qX6fqA40mQEbwE9+xv7WVHmh+
-	 TKMdoQf+taEw/ArednhoJiiIKlvNfJKe1YkN5iJt0XciInSIukpHRsCLFLKXtTbrptPZ7
-	 58LN6nMVdzuRb2/6Hv0v/q4I7bW9jkMpuQU7JYnLFhov1ePAnzoFD5JdSdrhW5wEG1v9F
-	 I/8ZLNvwIzlLLNlXQDuqcc694ECB9rWSU6eDFibN4Fzj8d1rJEyzEhei9dyPqTO1THQ==
+	bh=FGQ+9hnCSVuexsO2Vz6+p9b6f4GkmQ3trzPfwaigf+4=;
+	b=u96nEdSLAVFy77GkeuewwBa2pbQe+7znG68f5vVTBYKfhxkBWTK8XwUUlzNOSR69rXdw
+	 NcJDlcucSR5p/vDO7O7Kj7Dq91z67dyb5EuEmvq5KDbGfwFOgJ90DHlAh5vG8yR5qKlmy
+	 KjDbV6s9wgmf9RjwQH1o9YJxQ+A//Cpsm2nVp1usr/fQfhE7OKQ4eaLXj/JFNeOUvVWQ3
+	 xDTZ7OXV2iVbVGvM3m49ucUsuf1hJ8tDopoDayxk1MV4Fm+RbmKyzigjEgmiAug4fL4BA
+	 W0ENTPl1VGuQ1HYh/uTEyzrXhnP3Zd89Pvpj5UCoeqEzQJr/yNUnPRPMqEmt8+MD2fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mqT4On8a;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6HRkGZg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58827606A325;
-	Thu, 10 Dec 2026 15:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE09606A32F;
+	Thu, 10 Dec 2026 15:32:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mqT4On8a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FFB1F0092B;
-	Thu, 10 Dec 2026 15:31:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z6HRkGZg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74F9A1F00936;
+	Thu, 10 Dec 2026 15:32:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916720;
-	bh=3nsY0b60JSrMRWRIadY9IIZ3ypF1nCpDpQPedYqaEo0=;
+	s=korg; t=1796916723;
+	bh=FGQ+9hnCSVuexsO2Vz6+p9b6f4GkmQ3trzPfwaigf+4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mqT4On8aEkn2KQYTjxe26qPMM1QOPq5cS0MPC5YxZR8E7P3c/sm4VEKHG3EqOqJ/B
-	 h7D7UrcMxfIQB2MSpRVoP2UzimaYeng0zJm1Sm3UQnr4aCpg8EfewQlrnYjhM8WFJy
-	 AOWw5GFigDZ/FU/hsVMQ7JlDwWI9JCFdqXMUkT/8=
+	b=z6HRkGZgcQxQUej1kRJGzKBoVMiOmYWYkTU9MILCoVchfXJiNPzZa7CwVCeH5ip/T
+	 SMSAiAIfPt6UOeRYeOmF+Cr+0xaBjhcnpYsSF0iltUMqqEWqk5Tba3Oigmy+/16AnS
+	 7rSEMAtylcQEVxBlTL8hd/qGqIvX3eOA0BbSbQMQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 473/502] mptcp: drain the queues of a listen() that fails
-Date: Thu, 10 Dec 2026 14:40:21 +0100
-Message-ID: <20261210134035.653805724@linuxfoundation.org>
+	Ivy Lopez <skunkolee@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 437/502] net: starfire: fix ioaddr sign-extension causing ioremap() failure
+Date: Thu, 10 Dec 2026 14:39:45 +0100
+Message-ID: <20261210134034.730437255@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -68,63 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Ivy Lopez <skunkolee@gmail.com>
 
-commit 767e6df884410553d22b576302e9b79487978645 upstream.
+[ Upstream commit f5f0fcfcb30c677c1069c131f8e00e728e0a4fc5 ]
 
-Sockets and their network namespace can leak, if a handshake completes
-while listen() fails on an MPTCP socket that has listened before.
+ioaddr is declared as a signed long, but is assigned the result of
+pci_resource_start(), which returns an unsigned resource_size_t.
+On configurations where the BAR address has its high bit set, the
+value sign-extends when passed to ioremap(), producing a bogus
+64-bit address and causing device probe to fail:
 
-mptcp_listen() passes the first subflow through __inet_listen_sk() to
-inet_csk_listen_start(), which sets TCP_LISTEN, then calls get_port()
-and hash(), and sets TCP_CLOSE again if either fails. Until then the
-subflow is in TCP_LISTEN, so a request sock of a previous listen() that
-still points to it can get a new child and be added to the subflow's
-accept queue. But neither close() nor the next listen() frees what is
-queued, and the earlier commit "tcp: drain the queues of a listen() that
-fails" only purges the RST queue of an MPTCP subflow, which needs
-mptcp_subflow_queue_clean() before a drain.
+  ioremap: invalid physical address fffffffffe480000
+  starfire 0000:08:04.0: cannot Remap 0x80000 @ 0xfe480000, aborting
 
-The fix used here is to call mptcp_subflow_queue_clean() and then
-inet_csk_listen_stop() on the subflow in mptcp_listen(), if
-__inet_listen_sk() returns an error with the subflow in TCP_CLOSE.
+Change ioaddr to resource_size_t, matching both the return type of
+pci_resource_start() and the type ioremap() expects for its physical
+address argument, rather than unsigned long, which is not guaranteed
+to be wide enough on all configurations. Switch the associated error
+print to %pa accordingly.
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer of the previous commit, modified to use MPTCP
-sockets, on both sides. Without this patch, sockets were leaked, and
-network namespaces too when each round was in its own one, without any
-message from the kernel:
-
-  result: request socks: 10000 made, 1151 left. Sockets: 64982 made, 5755 left
-  [...]
-  result: namespaces: 1000 made, 923 taken down, 77 left
-
-Fixes: 76e2a55d1625 ("mptcp: better msk-level shutdown.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Add a Fixes tag. Commit message: how the issue was
-  found, and its symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-2-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=198035
+Signed-off-by: Ivy Lopez <skunkolee@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20260909002829.224639-1-skunkolee@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/protocol.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/net/ethernet/adaptec/starfire.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -4083,6 +4083,11 @@ static int mptcp_listen(struct socket *s
+diff --git a/drivers/net/ethernet/adaptec/starfire.c b/drivers/net/ethernet/adaptec/starfire.c
+index 857361c74f5dd..623ec802c17c5 100644
+--- a/drivers/net/ethernet/adaptec/starfire.c
++++ b/drivers/net/ethernet/adaptec/starfire.c
+@@ -642,7 +642,7 @@ static int starfire_init_one(struct pci_dev *pdev,
+ 	int i, irq, chip_idx = ent->driver_data;
+ 	struct net_device *dev;
+ 	u8 addr[ETH_ALEN];
+-	long ioaddr;
++	resource_size_t ioaddr;
+ 	void __iomem *base;
+ 	int drv_flags, io_size;
+ 	int boguscnt;
+@@ -672,8 +672,8 @@ static int starfire_init_one(struct pci_dev *pdev,
  
- 	lock_sock(ssk);
- 	err = __inet_listen_sk(ssk, backlog);
-+	if (err && ssk->sk_state == TCP_CLOSE) {
-+		/* inet_csk_listen_start() leaves this drain to MPTCP */
-+		mptcp_subflow_queue_clean(sk, ssk);
-+		inet_csk_listen_stop(ssk);
-+	}
- 	release_sock(ssk);
- 	mptcp_set_state(sk, inet_sk_state_load(ssk));
+ 	base = ioremap(ioaddr, io_size);
+ 	if (!base) {
+-		dev_err(d, "cannot remap %#x @ %#lx, aborting\n",
+-			io_size, ioaddr);
++		dev_err(d, "cannot remap %#x @ %pa, aborting\n",
++			io_size, &ioaddr);
+ 		goto err_out_free_res;
+ 	}
  
+-- 
+2.53.0
+
 
 
