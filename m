@@ -1,59 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916307;
-	b=dYGR3+a0ojgLarZ1yKoBENrAF56WLkNYdLNjvRrJKARsKHa/i3DedKeHQlJMPUw68q+m
-	 qN52nmdNRPCjLSBGlTtyU7n/5/Oq+J6IpP+Jeuqw+k8snogSZ7C8Rl7NUdiqmL+Mfd56V
-	 K7LnVtl7Qz0a2eMyhdbuhu9akhJ6ri95T5loHvmTqxyPX3RSdpNAUE9lCc0akhprKqypH
-	 sxF8u3JK7f7GrysLLJuZwUoIxmUO2k3jlFlpcPiGGkjfLap3wk09wNfgy/J7NGYmbEFAq
-	 x5K9b5giDWplbZpCLqK1V0budm/uXIY0j04Ulsd3jDaGOK+IdSmgbAh0y24uOvC551Q==
+	t=1796916308;
+	b=HeqhbDG37x2wY8UEJv3o6o7Qt1gRQ8aX5gVLiaBXIWtqNKnFXJEKuJbylDye5j+bhFVw
+	 gISHIMTdCQxedHfbOJlN4F+KvQbwYlusHDb6BtzUQ44NLyeQFf5190tbp/PpX7+JkJxGc
+	 pzu7dXB7DHBf8KAEmGqJDiaY06ewG5ujxyacStB8SCh5h7xRYou6nYZciCMjd2qkvFTJg
+	 F45otK2b/kiO7vXdEfWgEGI+vyZa0LGWsbxn4AlbmHHoZEzfN0DKAACWfWuvVjzVaDEbe
+	 sAhPZVIgtg+FZ6Oxu4fvqbrShwtp3kxUKl8ycn9GWknXoUJjPSbneAu6DB2v3pHlJYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916307;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4VFDqffPxnWAPRmRPMLuAvUSYW/Kx+EIhiEfgMzLYTE=;
-	b=aaCTJPPzVXzSwPwKOnHBFfSFxChaRpccJEBzZmzVvkvLJ7SUVHRxcyOVjncRcaK7CpfJ
-	 yB1R6+ksj72QF/ec0xF7gueGdhQqJ2awTzU4INj07aos/1BGkfIfu0ibpyt34U4Aq/TA2
-	 kLc1VDPN6niSkgzQlc2qK5S9PB+IR3rlJh2RIrcojIYaGU7mOuLh5M8Occ8j5WvsgTKrc
-	 cxt8odZ/4kBC0yFD+u0Q3H14KwGFed0imQa2QxPXMG1YeHkoWrJD5iBw7xVD37qFQ9YkM
-	 Zhn1whJ3IZL5G4KvbcYW7HAA2rwmdwFS/Ff1aiflKIDRS2LyZWne1e3QXdn/EmCpLlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916308;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=dIsEgJb1O99DSeHwlPh3DKt6/q7xfnTT3ZP5mrW6yk0=;
+	b=LFYwQ85WtW29GbG+53iWGUMlQ+krn/JLmHt7YuktHUpgsE1d8dDgE6MRLA9DA7eWGFLl
+	 yeYUbTvJqcIdyTNnp2CBroeFJcC9M5/0CZQvinrjzra5hADnoh4xKXPNpl6FtmOvZ1/eh
+	 LSc2pcwt5KOVeohtgkaiOmeDDwvlJlKp9o5WYuqR4ByNYbYkDtu1Ry046ZbN1dYp5MEyv
+	 sSXRLaqFbpruhb1l6V3O5A3HGB3wYzGJF0tlZ2tgWo6304m9gf1wIr6Nb7LMc5m4v8o1A
+	 UslXqj2Isrkj64UAvYc1DHNbo/4IIBhtGCjGSSfPLpqK06QOZvtAKwiJmCC8aqZqJWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CNXYLXuo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GEILOrZ9;
+	arc=none smtp.remote-ip=185.128.211.58
+Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DBC606A329;
-	Thu, 10 Dec 2026 15:25:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EFE606A325;
+	Thu, 10 Dec 2026 15:25:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EFE606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CNXYLXuo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01101F00A10;
-	Thu, 10 Dec 2026 15:25:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916307;
-	bh=4VFDqffPxnWAPRmRPMLuAvUSYW/Kx+EIhiEfgMzLYTE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CNXYLXuop1QnGy+1YIK6mfqHtKx8nSr+df3WdzneHV9Jteb9OOURnC8knypco6ncT
-	 jhhHieppL4ADVLoVyjcFo7aNI7NffHyjU6Ked4MOTeUGsG5D5V5N7v5sbRbhU3FgYY
-	 p31N0qoX8zpjlcLNw5ad1KhXGW6Zhw+rlouwMN8Q=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GEILOrZ9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=dIsEgJb1O99DSeHwlPh3DKt6/q7xfnTT3ZP5mrW6yk0=; t=1796916308; x=1797780308; 
+	b=GEILOrZ9APEZ1kGiV9vjps6Fyj/ZldFuqd5Z12mB1fwXpu/cExKHoT8KhgIdn09gBYrN+LHClhE
+	KD/rK1HxCiuKLAucefALcuEWdakGUNfcuaqH3FYoVR2kmpb6EI6NgByEGI4RNriHUKjdlB3uyMVi+
+	G7eQoTPekSFmorAwHfY2Zq056sn406Oiu8dRUUQ2QQJ/YNC+YuFAAXICCT8YxfwYK6t8X5Oe85slU
+	y3xknURz8Pzn22qtmDME3BvHZTILLyNzzfjLnnioTqwaLDTI31J99rqCp3Hgwvm0aI3g3ckUrP2z7
+	KCDQfLrekCDiYnBtlsIjZ85QAl79sJwCzG3Q==;
+From: Brett A C Sheffield <bacs@librecast.net>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org,
 	patches@lists.linux.dev,
-	syzbot+5307e3bcacec2ce4c2f0@syzkaller.appspotmail.com,
-	Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 331/502] dm: Reject table setup after queue or disk teardown
-Date: Thu, 10 Dec 2026 14:37:59 +0100
-Message-ID: <20261210134031.954200786@linuxfoundation.org>
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com,
+	Brett A C Sheffield <bacs@librecast.net>
+Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+Date: Thu, 10 Dec 2026 15:25:00 +0000
+Message-ID: <20261210152502.50094-1-bacs@librecast.net>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+References: <20261210134023.226654407@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -65,64 +84,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+# Librecast Test Results
 
-------------------
+044/044 [ OK ] liblcrq
+010/010 [ OK ] libmld
+120/120 [ OK ] liblibrecast
 
-From: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
+CPU/kernel: Linux auntie 7.3.9-rc1-g3bb2a594139b #1 SMP PREEMPT_DYNAMIC Thu Dec 10 15:20:59 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
 
-[ Upstream commit ae310e4ad872a42f4707a596e66417f2aaa52826 ]
-
-A failed table load can leave a mapped device in a state where its
-queue has already been initialized or its disk has been removed, while
-md->type is still DM_TYPE_NONE. A later table load then calls
-blk_mq_init_allocated_queue() on the same queue. If del_gendisk() exited
-the old hardware contexts, blk_mq_exit_hctx() dereferences their cleared
-flush queue pointer.
-
-Reject setup attempts after queue initialization or disk removal. A
-failed request queue initialization still leaves md->tag_set NULL and
-can be retried. Set the request-based disk operations only after that
-initialization succeeds, so an unsuccessful attempt cannot leave a
-bio-based retry with request-based operations.
-
-Reported-by: syzbot+5307e3bcacec2ce4c2f0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5307e3bcacec2ce4c2f0
-Cc: stable@vger.kernel.org
-Signed-off-by: Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-[ sashal: Placed the guard before the existing switch to preserve I/O statistics for bio-based devices. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/md/dm.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-index ee729dafd924b..6ab55244aa818 100644
---- a/drivers/md/dm.c
-+++ b/drivers/md/dm.c
-@@ -2336,14 +2336,18 @@ int dm_setup_md_queue(struct mapped_device *md, struct dm_table *t)
- 	struct table_device *td;
- 	int r;
- 
-+	/* A failed setup may have left the queue initialized or the disk dead. */
-+	if (md->tag_set || test_bit(GD_DEAD, &md->disk->state))
-+		return -ENODEV;
-+
- 	switch (type) {
- 	case DM_TYPE_REQUEST_BASED:
--		md->disk->fops = &dm_rq_blk_dops;
- 		r = dm_mq_init_request_queue(md, t);
- 		if (r) {
- 			DMERR("Cannot initialize queue for request-based dm mapped device");
- 			return r;
- 		}
-+		md->disk->fops = &dm_rq_blk_dops;
- 		break;
- 	case DM_TYPE_BIO_BASED:
- 	case DM_TYPE_DAX_BIO_BASED:
--- 
-2.53.0
-
-
-
+Tested-by: Brett A C Sheffield <bacs@librecast.net>
