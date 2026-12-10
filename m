@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911132;
-	b=vJoVHGzIIoY0JILdo6Q+czm4JXMlwSZxPdkGo9zVv8O0NKjEjYmndGb5ILu3sxGqDm6x
-	 5FsqGB5TEHQ6RaBACq7My4dIQvJL8IJI12NEuR6TiCH3ef1XugmPB9fKAegBNmn4p/fRG
-	 0CjHmZ2N7WtrTcaD1XK3xydQGFBbGMfPUSi1dJ+fOX0cWWC/NDvWGPCJ7peXO3Aa0DENY
-	 ij9m8MkvGX9qsPtAqk/jJcOSFSdOvpAwOdNdEBA7QaqPsaq72yoyiSnLkqXh4rfgkdhrW
-	 4tR1R9GOMPlMKzXCaD241f/XH8UnjVA8TUczd6aZjICsOaoOTPRNq8sIp6MZvysoXJg==
+	t=1796911134;
+	b=h4F9SVmzhUChPqJs6hJn9pxkNRPylgzvPtt0HnumjMMH3aLZgHNSvk2rTDfGiV0xMchJ
+	 zLK4CuWvYIpVbtx9SJBkRrnxx2UgwH4mXfERm17+oZhWOp2F4hDchjYjYsDU2nooE0ahA
+	 61qjUFgmaJ5TerkF0Zoz1V53UHI/qrSASOPiq424nDsvAkDYh256New7XVlnGbGbt8Pxc
+	 w/yal3ike5MQ/GppsnRn/6x6GygjoUhLphlNXcJXrVzmmvHcPoMmI9oUz4r7xD/vckQCF
+	 eDQqkPz49HbB2fzEanoAuCF/tqT4MW1rgFVXyFO8sfQRdFZ0cFjXGKNF4yssq4XILzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911134;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HqJJZp7c26oKWrbONo6mMOfJqM9NvQVDd5DVoPQzpKI=;
-	b=fgRXdAMZSo+5+hIDHCbHz+sW/PyZbhakU6KbjcOxV9K40OlGxaCEg+R6O/oxfg7SB3Sa
-	 l8mAjiFtTSzl1DODGOw9tbK2qmpA7RcuP114kWciCHvFn5xwHXT4Aki1Poi3eF6DyRbC7
-	 HiR3hOIaeay8ryR5ds/QhusC+kakxtgXGI+e/zMFBs+IQXW8oGWrK5LHN10fWX8mJ248S
-	 bijGYuoW1zhjRAqbiu1xQp1fBsphRyTcIiqG559E8BnbtfVSRB+6awWWkh7qup+7np08d
-	 i+7WDXNAjAUmksnmv7S4F5y/R3V2RtwVhOpN8v1nm9xaZ5J2rYkEEK1R6xKfh4D8HXg==
+	bh=9VyU+/H+hfKfGT7PH42ECLJMo/OpBvXbGsFpV0Rih9Y=;
+	b=KCBGRxyZk8vivwjnRqF4zhYOwOTz91m4n7FAwU3TozY/wqdR66FnsMdiju47kSNBeUGa
+	 eOVXnJN/OoLb7JU1b0cMn34g416wlbqD0cOhIWN2LvRS6TDjvgLvTwhH8OMtLgXKCKbpL
+	 XF/yCmCgElUmRYfQ/XkPs9FJd5BG67dBvTfF8LvUqO8fLawDZh/osC95go0rsDUHo2EDU
+	 nXk4ApmZRqLz8OYBRqMKlRAmvxSMpQGCq9co8AOy3vUyz+UcdPlhRGmsBsl/9Ni2Vp34c
+	 JoYe8uyuTqx79BWNbw3z/H8N76znWZ5ss8I45LEPVGyZScbKIJFZpDj233WoD6YhjLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wuKEs3iY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaoRgmeN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046AF606A31A;
-	Thu, 10 Dec 2026 13:58:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC7CA606A325;
+	Thu, 10 Dec 2026 13:58:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wuKEs3iY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B05D1F0092B;
-	Thu, 10 Dec 2026 13:58:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qaoRgmeN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D6621F0092B;
+	Thu, 10 Dec 2026 13:58:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911131;
-	bh=HqJJZp7c26oKWrbONo6mMOfJqM9NvQVDd5DVoPQzpKI=;
+	s=korg; t=1796911134;
+	bh=9VyU+/H+hfKfGT7PH42ECLJMo/OpBvXbGsFpV0Rih9Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=wuKEs3iYlh//cx6L5vTAIRP1gzSk1vslvMl4w0bP0ONqhmj1mWvB9YbvdhAae9ZHd
-	 OUr2Ufbnl4koaVXidwta21y9HaCunMwsVZ3PdfToH0SpQ8CM5PQn448+1d5B7EXsKn
-	 Fhe+BWy1IH2/fxz5UF82bRUE3jzl6ruwI7+gnF24=
+	b=qaoRgmeNOfsm0tVIZviF2Ox52Rq82pZYcFSCDkEoceklv89hCTfDhGZPU/eUBx12M
+	 brTkwI1KPH8YFLHRNEuowzYGGwM7nJK2R7sOd5jyk5+z/UuRQ7BdpecCDzNG+R12y6
+	 cA0U7O4Hr9JHIDoAZE9rSGwYZqZmxYV1pQAvYh2g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 357/509] watchdog: rzv2h: Avoid 32-bit overflow in max_hw_heartbeat_ms calculation
-Date: Thu, 10 Dec 2026 14:38:24 +0100
-Message-ID: <20261210134032.808404692@linuxfoundation.org>
+Subject: [PATCH 7.3 358/509] bpf: Reject raw tracepoint links on coming modules
+Date: Thu, 10 Dec 2026 14:38:25 +0100
+Message-ID: <20261210134032.832824792@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,50 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit c1d35f712ec3984389b44e518576c845452bd818 ]
+[ Upstream commit fd535e97a1f3718bb744a6da9ba83ec80c6beb54 ]
 
-For RZ/T2H SoCs, MILLI * timeout_cycles * cks_div equals 33,554,432,000,
-which overflows 32-bit unsigned long on 32-bit builds.
+bpf_raw_tp_link_release() hits a use-after-free on link->btp if the
+tracepoint's module fails to load after the link was created.
 
-Perform the multiplication in 64-bit arithmetic and divide using
-div64_ul().
+link->btp points into the module's data, and the link holds a module
+reference to keep it valid. But a failed load frees the module without
+checking refcnt, and try_module_get() in bpf_get_raw_tracepoint_module()
+succeeds for a module in MODULE_STATE_COMING:
 
-Fixes: 2b2069763527 ("watchdog: rzv2h: Add support for RZ/T2H")
-Closes: https://sashiko.dev/#/bug/linux-441577c6-bf0c-46ed-bc43-676afdcc85bf
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261203173039.1142495-7-lee@kernel.org
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+    module load                       raw tracepoint link
+    ===========                       ===================
+    prepare_coming_module()
+      bpf_event_notify()
+        list_add()
+                                      bpf_raw_tp_link_attach()
+                                        bpf_get_raw_tracepoint()
+                                          try_module_get()
+                                        link->btp = btp
+    do_init_module()
+      mod->init() fails
+      free_module()
+                                      bpf_raw_tp_link_release()
+                                        bpf_probe_unregister()
+                                          btp->tp
+                                            /* use after free */
+
+The fix used here is to pin a module only once it is live, as
+btf_try_get_module() does.
+
+Fixes: a38d1107f937 ("bpf: support raw tracepoints in modules")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261203202617.31741-2-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/watchdog/rzv2h_wdt.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ kernel/trace/bpf_trace.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/watchdog/rzv2h_wdt.c b/drivers/watchdog/rzv2h_wdt.c
-index 537c62c18a935..321d7b6901b48 100644
---- a/drivers/watchdog/rzv2h_wdt.c
-+++ b/drivers/watchdog/rzv2h_wdt.c
-@@ -8,6 +8,7 @@
- #include <linux/delay.h>
- #include <linux/io.h>
- #include <linux/kernel.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-@@ -311,8 +312,9 @@ static int rzv2h_wdt_probe(struct platform_device *pdev)
- 	if (!rate)
- 		return dev_err_probe(dev, -EINVAL, "Invalid clock rate\n");
- 
--	priv->wdev.max_hw_heartbeat_ms = (MILLI * priv->of_data->timeout_cycles *
--					  priv->of_data->cks_div) / rate;
-+	priv->wdev.max_hw_heartbeat_ms =
-+		div64_ul((u64)MILLI * priv->of_data->timeout_cycles *
-+			 priv->of_data->cks_div, rate);
- 	dev_dbg(dev, "max hw timeout of %dms\n", priv->wdev.max_hw_heartbeat_ms);
- 
- 	ret = devm_pm_runtime_enable(dev);
+diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
+index a9e6d3b517212..082d504c8850b 100644
+--- a/kernel/trace/bpf_trace.c
++++ b/kernel/trace/bpf_trace.c
+@@ -65,7 +65,9 @@ static struct bpf_raw_event_map *bpf_get_raw_tracepoint_module(const char *name)
+ 		for (i = 0; i < btm->module->num_bpf_raw_events; ++i) {
+ 			btp = &btm->module->bpf_raw_events[i];
+ 			if (!strcmp(btp->tp->name, name)) {
+-				if (try_module_get(btm->module))
++				/* A failed load frees the module despite references */
++				if (btm->module->state == MODULE_STATE_LIVE &&
++				    try_module_get(btm->module))
+ 					ret = btp;
+ 				goto out;
+ 			}
 -- 
 2.53.0
 
