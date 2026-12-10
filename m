@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913893;
-	b=YjvufEZ2HurbAWq24IPZ9Aa4Rf5ardFWBuK0PMH3TkD9Z0BZEqauFu4vNyNCeI86Ds34
-	 jYFwCdQlTMM6qNO5aGN8qR+UYFtLBpYq2VWru/eqnuDilb3eDPHKPxURasr1pP48i5CyM
-	 3z2fzbl3xi46BuPi8yCJj77fAjPc3KAo15vBTgnVqSDTcocm8DuGbPk9XW8zX5b+eNeDa
-	 QEHpIEEsWCwsZJ6VmHU9IXAW/PrmOFi26f1jFZD970C3fel6oL0Cb2gG9GixHprSKlDa0
-	 57dIm1nUPlwCo9M6OzXzIplUGpob3NbPLpl/zXkMC3QJ9rZOwuJdrb7tDmpfLwvtrmg==
+	t=1796913896;
+	b=V6Q5o9BQaoouIr50nwEQOmCZfa2IARYaPh5+INBXfA+of1g4N8fIXoQud4ENeNDPFfC/
+	 tjdvYjm8BMBskudRnXeNp68w+ytYBK33a8D5HAben7l7kY+FCKgA+td9BRTTzExfts7dQ
+	 ++y5TdSdwcBN6VoaRf3dlhUTcybIJ5QXWwb51wH//V8ZJephv0OQKS56iavImfrylV0Iq
+	 lSVVfPYy6eu8TI3lH4nQjRiowfF1q0mrC0RFgKVtZcCIloWgZypkOizXuk7CH1nF+BKmM
+	 oqxuKydS5jLG6wKiaCeRL6TJmP3E4iqbQstaAIEEkPB/2iOpCdAfSlnbkAon7j3kLEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=b+Za16XYJmxZsJYl9fDoNwNbyHEZnFLcA7UGmUyto9w=;
-	b=VDkWYQQmrRYeTVUG/3cR5XrDMEQtHAQBAu7dWXVIJGfN8RaeoSqhbBF39vwyJHnTAot/
-	 euTuQUmoflloe3nAHiSxgxf/N4H5wD0cCB7sUs9+IkyshvNtY10FREHdLAfBOkcIy5WOq
-	 4hhh8ZXKAvPU4dZnnJ9S+CVHfHlrpJaEJoYlIws0QQtJfN8OqtUBKkiF95oX7AoNBtRZj
-	 CEFu2Y6ZGqckWpg6M8XPdcoNkmLrlxxpCDF31NHyLtYkU39qhprPcAapMKdt2BYa/oht/
-	 GfRzVepAopJqukNLLG95bcZvbCULCnmlG11gu/1oPn/bXLd8zYW+t5RFp3jOGFr6wuw==
+	bh=ue5XnXlFYcmtPlRkhe/52kUXbb1qmhGjR94iAzTQah0=;
+	b=Oa5+cDTsQWEbWOjehKraTB0BuV5OkM7M5jGx3sjwpBMAavr5OGUdwPcof5hQfH/DpIbd
+	 XsDYdvUamU+1/hPkmVRN2421CSmwfp2+YLuSOAF87g2G1HQObA/Lmdg8KSQKXUtZ0jrGm
+	 cFzKxDcYrotdS84Cu0HtIDU9LjlOwejrYtjLMRqZnPnTXntKGmOPIh7TmctUPHCap7Zd9
+	 l1Sl4z5j151xiQGnhZVo/2uaimV8SMkesWksLoiupSJjdUF7WKJ7FIpr02fr9iw453ZVG
+	 NTA2dD31zM0lmx1rrD+YnUcqUhOKALOE9VcH5m9sOf48cynK6AboeruxocNIPuIPviw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oDzdX7oZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F55mNGWw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66BC6606A31A;
-	Thu, 10 Dec 2026 14:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C42F606A31A;
+	Thu, 10 Dec 2026 14:44:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oDzdX7oZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBB021F0092B;
-	Thu, 10 Dec 2026 14:44:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F55mNGWw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C401F0092B;
+	Thu, 10 Dec 2026 14:44:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913893;
-	bh=b+Za16XYJmxZsJYl9fDoNwNbyHEZnFLcA7UGmUyto9w=;
+	s=korg; t=1796913896;
+	bh=ue5XnXlFYcmtPlRkhe/52kUXbb1qmhGjR94iAzTQah0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oDzdX7oZ+v2mf/Vp9k7HHL58sp8KU3zZIAfhP4oVgqZ/Ljy8TbHfY6ncYJVJEbPaY
-	 RY+3pT9QVJRrFb75GpeEItl8ixtBiEEjuLalZAVqD+yFmw5a7ybMhgRrFe5NSvEWYk
-	 m6TgRCcHnRBKJws1bHHhSPauEnvmvCA8SdH4IEgk=
+	b=F55mNGWwLxUvsYA9RgLJ/cD7RTVPACyFf5LxV2j6VygR8S7GYntpafbOYt7U5BlKS
+	 Jvgx4K5p6uqxrxLv6z8N1W2mxo5EWJQ0rHuhThFUnD4lixJl4Gy2gcwcfxhpKuwhkQ
+	 K3Xc1cf+sANp1D/ziKaNNyjLCFNKToJDLwg+kIS4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Louis Thiery <thiery.louis@gmail.com>,
-	Pavel Begunkov <asml.silence@gmail.com>,
-	Brian Martin <brayniac@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Bernard Pidoux <bernard.f6bvp@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 074/592] io_uring/net: dont charge the folio offset to truesize for managed frags
-Date: Thu, 10 Dec 2026 14:32:25 +0100
-Message-ID: <20261210134034.277113159@linuxfoundation.org>
+Subject: [PATCH 6.12 057/592] rose: count the length byte when checking the facilities length
+Date: Thu, 10 Dec 2026 14:32:08 +0100
+Message-ID: <20261210134033.804767260@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,58 +67,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Louis Thiery <thiery.louis@gmail.com>
+From: Bernard Pidoux <bernard.f6bvp@gmail.com>
 
-Commit aaa55c8ff9147b1ce1ba50267aa9f080d469a963 upstream.
+Both callers pass rose_parse_facilities() a pointer to the facilities
+length byte and packet_len = skb->len - ROSE_CALL_REQ_FACILITIES_OFF,
+which counts that length byte too. At most packet_len - 1 bytes of
+facilities can follow it, but the check only rejects
 
-Registered buffers backed by huge pages are coalesced into one bvec per
-folio, so bv_offset is relative to the folio, not to a 4K page.
-io_sg_from_iter() adds PAGE_ALIGN(bv_len + bv_offset) to the skb
-truesize, which charges the socket for the whole run-up inside the
-folio. A 64K send from 1.5MB into a 2MB THP folio adds about 1.6MB of
-truesize, and sk_wmem_queued fills long before any real memory is used.
+	facilities_len > packet_len
 
-The visible effect is a socket that looks full: with a 2MB send buffer
-only 4 of 128 queued 64K sends complete before the sender blocks,
-versus 30 of 128 with the same buffer registered as 4K pages, and most
-pipelined send_zc requests come back short.
+so a length equal to packet_len is accepted, and the parsers are
+allowed one byte past the end of the skb data. A CALL REQUEST with
+facilities "03 00 F6" and nothing after them, for instance, is
+accepted although its last byte is missing.
 
-Only the in-page part of the offset matters for how much memory a
-fragment ties up, so use offset_in_page(). This matches what
-zerocopy_fill_skb_from_iter() charges for the same data.
+Reject facilities_len >= packet_len.
 
-Fixes: 57bebf807e2a ("io_uring/rsrc: optimise registered huge pages")
-Cc: stable@vger.kernel.org
-Signed-off-by: Louis Thiery <thiery.louis@gmail.com>
-Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
-Reported-by: Brian Martin <brayniac@gmail.com>
-Closes: https://lore.kernel.org/io-uring/CAC+fX10wVVSqGnfCg+aazorsCxB34sUDV-XJiBPd6R3Kuqc-7Q@mail.gmail.com/
-Tested-by: Brian Martin <brayniac@gmail.com>
-Link: https://patch.msgid.link/20261119232935.1708458-1-thiery.louis@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Tested in user space with AddressSanitizer, by building
+rose_parse_facilities(), rose_parse_national() and rose_parse_ccitt()
+unchanged: "04 00 00 01" in a 4 byte buffer was accepted after a read
+past the buffer, and is now refused with no read. On 3 million random
+facilities fields, compared with the code before the change, the only
+different results are fields whose length byte equals packet_len.
+
+Fixes: e0bccd315db0 ("rose: Add length checks to CALL_REQUEST parsing")
+Signed-off-by: Bernard Pidoux <bernard.f6bvp@gmail.com>
+Assisted-by: Claude:claude-opus-5-5
+(cherry picked from commit b4451d3df3d2fc0194ede1656bd3246ef6c64b68)
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/net.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ net/rose/rose_subr.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/io_uring/net.c b/io_uring/net.c
-index c6512064bdda7..53773b0d52760 100644
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1414,7 +1414,12 @@ static int io_sg_from_iter(struct sk_buff *skb,
- 		struct bio_vec v = mp_bvec_iter_bvec(from->bvec, bi);
+diff --git a/net/rose/rose_subr.c b/net/rose/rose_subr.c
+index eee86b4fd15b1..3f5effe7977f0 100644
+--- a/net/rose/rose_subr.c
++++ b/net/rose/rose_subr.c
+@@ -399,7 +399,8 @@ int rose_parse_facilities(unsigned char *p, unsigned packet_len,
  
- 		copied += v.bv_len;
--		truesize += PAGE_ALIGN(v.bv_len + v.bv_offset);
-+		/*
-+		 * bv_offset is relative to the folio for coalesced huge page
-+		 * registrations, so only the in-page part of it matters for
-+		 * how much memory this fragment ties up.
-+		 */
-+		truesize += PAGE_ALIGN(v.bv_len + offset_in_page(v.bv_offset));
- 		__skb_fill_page_desc_noacc(shinfo, frag++, v.bv_page,
- 					   v.bv_offset, v.bv_len);
- 		bvec_iter_advance_single(from->bvec, &bi, v.bv_len);
+ 	facilities_len = *p++;
+ 
+-	if (facilities_len == 0 || (unsigned int)facilities_len > packet_len)
++	/* packet_len counts the length byte itself */
++	if (facilities_len == 0 || (unsigned int)facilities_len >= packet_len)
+ 		return 0;
+ 
+ 	while (facilities_len >= 3 && *p == 0x00) {
 -- 
 2.53.0
 
