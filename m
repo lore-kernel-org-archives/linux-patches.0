@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914388;
-	b=J4VwM2hcT3ZpEfPlNiK0VOvRiOaNHCLQH9geMfqXKfvk0KOzo80CKYNs7Y+Shyv7wq+g
-	 b7eH5ljI4b3aph98MAcxEgm08VtrHCchku/rsCGtSYE0lCd1fD2/Eo5ApSB8L9nVrF/bm
-	 TTdnPtjZq5AtCNiyCJHsWPqTfeNht6ERgFNg5rmTOi2KBioJb+T6MaN9mroHzX8NdOk+9
-	 X85G/fR11HulS+g+2cTLoWSTIPIo/HQzIZX2Vm2RLTOA7F22K9uF9sYMwbaG0bXA8pp79
-	 oryYoRSmvc+GcdC4H2RuUusXMqaLIvIvo1JfWsSO/ZxA97d5y+XBKprVUaFMrSlTeug==
+	t=1796914391;
+	b=fSlW/n7axODjKUrQ8j64GQjf9a564W0SV20b/QS8bs6aW/I8Jwg3wPusw4XIBq8BlbVA
+	 ZcuF8eubBGkHWZ5SxpsruB2RucQgtfOn+Xh0fS0eWIQzCf3vgNT9PXpynv/ercKkxvSGS
+	 Clw4VzvV2aAZ+7sTxDNZ989YgxxIwQF2lLify+LEojCiZ3AA5Wz5tcry/G4RC9IOe53S9
+	 NOogioJ3w3m1/sUmIt78jOHhaK7pVZ3qKaEjTcnDGd8vJjmQ70tvheqrxd92vM1DRG1QX
+	 bUHO75vhtJqFGN+dYWGKiRmJ3J/wm+YvTXEzGIx6iaq2tGnIEg3hLQVOfvWHZFZpmPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/y1TGAyVYbFQB+5rJixSVo97ETsNG7gEd4KAs0f9tqU=;
-	b=zzxEhohupm9rSrc4ksB5cUiuE1DYbovirPnFmrCsEIZUPpI/CEGeLFuN739Yrg2QEbEM
-	 ln8FJqtZVPx2cKI8KLkLEdMfQamCnkCpZFinTymSBV2fqrWNXPgORg1Xk7vZqI8xCFdOR
-	 dOl4+MSNWRGCSsolcd78GYYMby7ckz/4cnKiptDwXhL2hd6icEpzxPrYgmewlZpmLe4hN
-	 iOmb5ZkAzpbYGo8vuAHt88Tf1ofIycCOUhCPhCsfqDH+I6ySq1IO33ZRiTIIjdOVs5Mis
-	 sD2JxhHzn5lm3X+4eEbcbEJb1BvRBM2v557QyR7dz3awFWYwXP7ycuPqkM2PvNpdtxg==
+	bh=fN5rzxb3RbP6Ma+PifiafVWdiFCl1i561+ACyiRjajA=;
+	b=mxHahHuW4f9R6zCZT3GVLQ0Q6J5byuvzQoUkzXh1gQ0Io3l2j/mjWiRmqguv6GMHugyr
+	 Nv/aA22Sir2kixP7kZsxnJLPfV4TPLBynMcJ8cbZI/kaJ+MiZwfg1eDoYEv4ZojmLMW1N
+	 1gReHbIPK9KVGCy5dFGgIVah/CKgW8Ak/HiriVkqV7Ht6gNFQwe291PYxtGZj8G3rtJGl
+	 ewSt4L1iZK/HmCaFbfG/GUOa88YfCxEkiK668BIAHjNLPlBwgI/GFDWact7oEl2RxB4fC
+	 kVpnt6x+n5Zy+JxSLJJtfQRyaZ7BimwhxDT3w0sdwJH98M/p0tDoxv2u4Rk6w4WGILA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bBTeuIXD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PrDJP4y0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B29F606A31A;
-	Thu, 10 Dec 2026 14:53:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 157C3606A31D;
+	Thu, 10 Dec 2026 14:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bBTeuIXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED821F0092B;
-	Thu, 10 Dec 2026 14:53:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PrDJP4y0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25DA61F00936;
+	Thu, 10 Dec 2026 14:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914387;
-	bh=/y1TGAyVYbFQB+5rJixSVo97ETsNG7gEd4KAs0f9tqU=;
+	s=korg; t=1796914390;
+	bh=fN5rzxb3RbP6Ma+PifiafVWdiFCl1i561+ACyiRjajA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bBTeuIXDJpbA68mqZl3hneHX4lWoKh+aBfa1o8VGa7Ow7ew1LUuQ7lhA3ZzTT1Ihf
-	 CL8B6emYW43UEMTJs+CqGGUlHI+yNKT34B1KCNtHahl97Jtqqois0yR2gdvb7/9i+d
-	 Ngl4l+Xh1aToCD1J2sMwj6Opv+UzzgvcZsWtxDvU=
+	b=PrDJP4y05rjAutD7BsDMT5w7e4XoRMaPlaib5nJ9I8rpIv6MIebgda7kHOSoe+W95
+	 0U0uNmvYfJ65w1i6BLnKJEvRo2Yt06/lUi7pL7HU9AVoC3FZWEK2M6TBnG+PdPeDj0
+	 +S3ZbKNp5PXgL7Wb7crEiMb1aenDqeYhEYrhFX9c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Luo <luob87709@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 250/592] nvmet-fc: put queue ref after FCP IOD cleanup
-Date: Thu, 10 Dec 2026 14:35:21 +0100
-Message-ID: <20261210134038.839976463@linuxfoundation.org>
+Subject: [PATCH 6.12 224/592] net: lan966x: return an error for XDP frames that are not queued
+Date: Thu, 10 Dec 2026 14:34:55 +0100
+Message-ID: <20261210134038.153056076@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,78 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bin Luo <luob87709@gmail.com>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 6d92304f976ec23a7bfcefd505f0993ab5056ef8 ]
+[ Upstream commit 0651cae60e847cb947311167cf1325bb8ab64d31 ]
 
-In nvmet_fc_free_fcp_iod(), the completing IO's queue lookup reference
-is dropped before locking queue->qlock, checking queue->pending_cmd_list,
-returning or reusing the embedded fod, and queuing defer_work on
-queue->work_q.
+lan966x_xdp_xmit() counts a frame as transmitted when
+lan966x_fdma_xmit_xdpf() returns 0, and its caller only returns the
+frames that were not counted.
 
-Because nvmet_req_complete() releases the nvme_sq percpu reference as
-soon as queue_response() submits the asynchronous LLDD fcp_op() for
-READDATA or RSP, association teardown in nvmet_fc_delete_target_queue()
-can drop the queue owner reference before the LLDD completion reaches
-nvmet_fc_free_fcp_iod(). In that case, dropping the completing IO's
-reference early frees the queue (and its embedded fod array) before the
-subsequent queue->qlock and list accesses, causing a use-after-free.
+Before this patch, lan966x_fdma_xmit_xdpf() returns NETDEV_TX_OK, which
+is 0, when an xdp_frame has less headroom than the IFH or when its DMA
+mapping fails, without queueing the frame. The frame is then counted as
+transmitted and never freed. An xdp_frame can have less headroom than
+the IFH when an XDP program grows the head of a frame with
+bpf_xdp_adjust_head() before redirecting it to a lan966x port.
 
-Move nvmet_fc_tgt_q_put(queue) to the end of nvmet_fc_free_fcp_iod() so
-both the fod-return and deferred-IO reuse paths finish all queue and fod
-accesses before dropping the completing IO's queue reference. On the
-deferred-IO reuse path, the deferred request's own lookup reference
-taken in nvmet_fc_rcv_fcp_req() remains with the recycled fod.
+Return -EINVAL and -ENOMEM in these cases, so that lan966x_xdp_xmit()
+stops and the frames that were not queued are returned to the caller.
 
-Fixes: 619c62dcc62b ("nvmet-fc: correct ref counting error when deferred rcv used")
-Signed-off-by: Bin Luo <luob87709@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Found by an AI code review agent. Reproduced on a lan9668 board with an
+XDP program that grows the head of each frame and redirects it to
+another lan966x port. With the fix the frames are returned to the
+caller.
+
+Fixes: a825b611c7c1 ("net: lan966x: Add support for XDP_REDIRECT")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261123-lan966x-xdp-xmit-errors-v1-1-f25b6661167d@microchip.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/fc.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index e51cdd28ea4d0..c8ca40bf030b4 100644
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -739,16 +739,13 @@ nvmet_fc_free_fcp_iod(struct nvmet_fc_tgt_queue *queue,
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
+index bc81948f492c2..693d1f36fa599 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
+@@ -637,7 +637,7 @@ int lan966x_fdma_xmit_xdpf(struct lan966x_port *port, void *ptr, u32 len)
+ 		xdpf = ptr;
  
- 	tgtport->ops->fcp_req_release(&tgtport->fc_target_port, fcpreq);
+ 		if (xdpf->headroom < IFH_LEN_BYTES) {
+-			ret = NETDEV_TX_OK;
++			ret = -EINVAL;
+ 			goto out;
+ 		}
  
--	/* release the queue lookup reference on the completed IO */
--	nvmet_fc_tgt_q_put(queue);
--
- 	spin_lock_irqsave(&queue->qlock, flags);
- 	deferfcp = list_first_entry_or_null(&queue->pending_cmd_list,
- 				struct nvmet_fc_defer_fcp_req, req_list);
- 	if (!deferfcp) {
- 		list_add_tail(&fod->fcp_list, &fod->queue->fod_list);
- 		spin_unlock_irqrestore(&queue->qlock, flags);
--		return;
-+		goto out_put_queue;
- 	}
+@@ -651,7 +651,7 @@ int lan966x_fdma_xmit_xdpf(struct lan966x_port *port, void *ptr, u32 len)
+ 					  xdpf->len + IFH_LEN_BYTES,
+ 					  DMA_TO_DEVICE);
+ 		if (dma_mapping_error(lan966x->dma_dev, dma_addr)) {
+-			ret = NETDEV_TX_OK;
++			ret = -ENOMEM;
+ 			goto out;
+ 		}
  
- 	/* Re-use the fod for the next pending cmd that was deferred */
-@@ -775,11 +772,14 @@ nvmet_fc_free_fcp_iod(struct nvmet_fc_tgt_queue *queue,
- 	tgtport->ops->defer_rcv(&tgtport->fc_target_port, fcpreq);
- 
- 	/*
--	 * Leave the queue lookup get reference taken when
--	 * fod was originally allocated.
-+	 * Leave the queue lookup reference taken when the deferred IO was
-+	 * received for the recycled fod.
- 	 */
--
- 	queue_work(queue->work_q, &fod->defer_work);
-+
-+out_put_queue:
-+	/* release the queue lookup reference on the completed IO */
-+	nvmet_fc_tgt_q_put(queue);
- }
- 
- static struct nvmet_fc_tgt_queue *
 -- 
 2.53.0
 
