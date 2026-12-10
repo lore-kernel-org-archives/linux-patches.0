@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915832;
-	b=e9Sx5O5/qGRVLVuSRlP2OB2+g5KDYvF8EDxcgLkoppW649tapqyhLbzDXcMCNVIR7bT9
-	 EHve27V0pUjPC8qJrA776AMNLEobuHsmAWlVGdpiObFRd6+3rMtzUXi7c3k9QcOF2QCR+
-	 ZRgWdiG3DeZOma2eAas6ZJDUpx12k/r3Lzp9pAey9jXd9Cut9xsi+odjsLToAP/N4qfoM
-	 DimpD7xVtlVBhrewcw1XnWoMc+rN0j7AHU0FnrtQHx2JCkrP6clGTrKzmdo2gcDGSS5eD
-	 j7vmnCfsbk8hFs+xfwJD8yhVo8YmMSEoaMM417lgGtTzpMnE54YkH+pdZoDyO59fgLg==
+	t=1796915835;
+	b=QNC9dEMLthgbjMKNcqo8fvTjBAU8J9Ge2aeuwDTHbLy1izFLBq7RP8Ar2LKcOTl07FkE
+	 pmvMzRRRs3T7bqlMvWZb7BmgoQBDhsiSWjESRXFaBuXU8M862PJW52pXAtrx2zysYLA6Z
+	 vCJbdGePQdBRVwubzYb0VpVN5aT+1yLxoxVyoz5k23vUIiMLLSYX8/RuwU6uQ+Q3/f7yR
+	 V95cqLN7G7jSwtFdkTzJT4JW6aqZxP/sLb9kujw3MHjFFwLGYtggmX494SZa1yJ0NwXrg
+	 5cUq1zy5T3WrT1aNczI3ex4qlXqKpAu1raB7NZjosUJPqcZUcn9ZRVBg2SjpiZEdFxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915832;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915835;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=c5wQFZq+LUhvYf6MEK3RK94REDPK9NEyJGMA3PXoN5M=;
-	b=f+sSWshou5jr0rlzh6Rq3sLadx/MZWZLImlu6vgmo2OeF1tb4fX4jQY/TrLEF+TAW7qq
-	 6S9TTXARv1C9h8vnnV9wDLBwjhCJHBjmvlpm/k6c2ZqpXaebE0dgKuUAzb+kZ91/vgMf4
-	 En/o+TcyNwGzmCuvVzXn5tg+QPghCx0FUcwyi10hWFcV/VUrBLk3E8d8OsMV9I4TrI3xW
-	 jaCefZCQzkGCNjXqUEEX5TzzOVziihcMWt7y9nBQnmdAl2NhR9Vm6gKB+FHF6zthGkox2
-	 opyVzLIsEYAcUUvNGme9K9ZzMWGx/bCQiuOY+xMWyP1OKj/2XaekqifO29G7NvOBG7A==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Lklnaf4IJQHjGFS4T1O0oWX7KQCDCb1zq48PlpTR5K0=;
+	b=BvN10IFEGOJ4FwfeR+fcUSiwQA9mug8rfCRTphufIXR9a874eQ+av0Owat3RMJet6ePA
+	 QRKWIxCindP5tShrAam1nC/wlH/wsPUO3rK35jOaHYh9Rg9pYny4Scjsx8LWQj7RWt9hH
+	 ol8OwG9ZhqSfu3vn5piNGCfp+iv3U/HmqCmhL+PFxXK5ICxUAt5VYAm6+2bcJS2W6OWmf
+	 V5Tpjx7BFFdEHvAHSETY0EVQTuvOzg0XqbpYk6g0AZZqkE8ltQZyZaybzU3VbBt+XlHBp
+	 ZKdaqfKMhQIGj+h7FnsbsZ+TDjdXgO2t9foPZ69Ec2pW//gtcNyEbXKMf37Lo/pEHeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yEK9o8hm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nW/PauNK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F1E606A32D;
-	Thu, 10 Dec 2026 15:17:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5E2606A327;
+	Thu, 10 Dec 2026 15:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yEK9o8hm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E49841F0092B;
-	Thu, 10 Dec 2026 15:17:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nW/PauNK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEC51F0092B;
+	Thu, 10 Dec 2026 15:17:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915832;
-	bh=c5wQFZq+LUhvYf6MEK3RK94REDPK9NEyJGMA3PXoN5M=;
+	s=korg; t=1796915835;
+	bh=Lklnaf4IJQHjGFS4T1O0oWX7KQCDCb1zq48PlpTR5K0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yEK9o8hmRhx0OiHcHYS9TrKYNFT7XqCiZsU3nk60AOPgFlm4Hr1CefW4hS0TOYoW1
-	 6R7tx8p4dFqlGAwRqomDfc9nhjQLZPBLOktfN6jmWiWSPKcYM5kOwfP3AOlhf5lENr
-	 h2tBJpJ/ePUN9YS7VQ0mS9DvE4EXSWG4TJ0b/9UU=
+	b=nW/PauNKxueGipjj1PExcYdAQv+oZaoEO1ljeL3lfGIWh2h03SZBtlqX9hMsFl2X4
+	 Iry4+NmWGJXtSNtWtmGX5nWIlP8HgjmLfFTjImVW64e8KjGgUyv6lW4y9q1VxfGDHX
+	 0AC6LO01SDRyK+YwtOMD8rKGqI2z8pXtnj/JwPto=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com,
-	Jinning Zhang <25031212117@stu.xidian.edu.cn>,
-	Bin Yu <byu@xidian.edu.cn>,
-	Haoli Zhang <26031212468@stu.xidian.edu.cn>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 170/502] Bluetooth: RFCOMM: hold port reference during TTY registration
-Date: Thu, 10 Dec 2026 14:35:18 +0100
-Message-ID: <20261210134027.710795987@linuxfoundation.org>
+	=?UTF-8?q?Ozan=20A=C4=9Fdepe=20 ?= <agdepeozan@gmail.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>
+Subject: [PATCH 6.6 144/502] user: dont let a chrooted task join a user namespace
+Date: Thu, 10 Dec 2026 14:34:52 +0100
+Message-ID: <20261210134027.028932706@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -65,138 +62,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 3f785ac73b3abdc9c2f8353df4c5565fac7f1bc0 ]
+commit 2f5b01184af4dc16db2beb0baef57daaba74ec19 upstream.
 
-rfcomm_dev_add() registers the TTY after __rfcomm_dev_add() has made
-the device visible through rfcomm_dev_list. A concurrent TTY open can
-acquire a reference to the newly listed device while registration is
-still in progress. For RFCOMM_RELEASE_ONHUP devices,
-rfcomm_tty_install() can drop the initial tty_port reference. A
-subsequent close can then free dev while rfcomm_dev_add() is still
-using it.
+create_user_ns() refuses chrooted callers because CAP_SYS_CHROOT in the
+new user namespace would let them chroot() their way out. Joining a user
+namespace hands out the same capabilities but userns_install() never
+checks. So a chrooted task can setns() into any user namespace owned by
+its uid, e.g., one an unchrooted process of the same user created, and
+escape. It doesn't need any capabilities for that and with pidfds it
+doesn't need access to /proc either.
 
-Hold an extra tty_port reference across TTY registration and the
-remaining initialization. If registration fails, drop the initial
-reference only if the TTY has not already taken it, then drop the
-registration reference. Save the device id before dropping the
-registration reference so the return path does not access dev after it
-may have been freed.
+Refuse it unless the caller has CAP_SYS_CHROOT in its current user
+namespace. Such a caller can chroot() its way out anyway and this way we
+don't break root in a chroot that uses nsenter to join a user namespace.
 
-The DLC state callback can run before tty_dev is published. Publish
-tty_dev with WRITE_ONCE() and use READ_ONCE() in the shutdown and
-reparent paths. Skip reparenting while tty_dev is unavailable;
-rfcomm_dev_add() calls the reparent helper again after publishing it.
-
-Fixes: 5b899241874d ("Bluetooth: Release RFCOMM port when the last user closes the TTY")
-Reported-by: syzbot+11542ff1d167fdffa1fc@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=11542ff1d167fdffa1fc
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 3151527ee007 ("userns:  Don't allow creation if the user is chrooted")
+Cc: stable@vger.kernel.org
+Reported-by: Ozan Ağdepe (NullSecurityX) <agdepeozan@gmail.com>
+Closes: https://lore.kernel.org/20261121193446.105396-1-agdepeozan@gmail.com
+Link: https://patch.msgid.link/20261201-work-mount-empty_mntns_chroot-v1-1-070c96c234bc@kernel.org
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bluetooth/rfcomm/tty.c | 34 ++++++++++++++++++++--------------
- 1 file changed, 20 insertions(+), 14 deletions(-)
+ kernel/user_namespace.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/bluetooth/rfcomm/tty.c b/net/bluetooth/rfcomm/tty.c
-index 3a8d797ec9ebc..e611d66c47547 100644
---- a/net/bluetooth/rfcomm/tty.c
-+++ b/net/bluetooth/rfcomm/tty.c
-@@ -130,9 +130,10 @@ static bool rfcomm_dev_carrier_raised(struct tty_port *port)
- static void rfcomm_dev_shutdown(struct tty_port *port)
- {
- 	struct rfcomm_dev *dev = container_of(port, struct rfcomm_dev, port);
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
+--- a/kernel/user_namespace.c
++++ b/kernel/user_namespace.c
+@@ -1351,6 +1351,15 @@ static int userns_install(struct nsset *
+ 	if (current->fs->users != 1)
+ 		return -EINVAL;
  
--	if (dev->tty_dev && dev->tty_dev->parent)
--		device_move(dev->tty_dev, NULL, DPM_ORDER_DEV_LAST);
-+	if (tty_dev && tty_dev->parent)
-+		device_move(tty_dev, NULL, DPM_ORDER_DEV_LAST);
- 
- 	/* close the dlc */
- 	rfcomm_dlc_close(dev->dlc, 0);
-@@ -176,6 +177,11 @@ static void rfcomm_reparent_device(struct rfcomm_dev *dev)
- {
- 	struct hci_dev *hdev;
- 	struct hci_conn *conn;
-+	struct device *tty_dev = READ_ONCE(dev->tty_dev);
++	/*
++	 * Joining grants CAP_SYS_CHROOT in @user_ns, which lets a chrooted
++	 * caller leave its chroot. Ask for CAP_SYS_CHROOT in the caller's
++	 * user namespace then, like chroot() does.
++	 */
++	if (current_chrooted() &&
++	    !ns_capable(current_user_ns(), CAP_SYS_CHROOT))
++		return -EPERM;
 +
-+	/* The connection can become active before TTY registration completes. */
-+	if (!tty_dev)
-+		return;
+ 	if (!ns_capable(user_ns, CAP_SYS_ADMIN))
+ 		return -EPERM;
  
- 	hdev = hci_get_route(&dev->dst, &dev->src, BDADDR_BREDR);
- 	if (!hdev)
-@@ -191,7 +197,7 @@ static void rfcomm_reparent_device(struct rfcomm_dev *dev)
- 	 * guarantee the sysfs device has been added ...
- 	 */
- 	if (conn && device_is_registered(&conn->dev))
--		device_move(dev->tty_dev, &conn->dev, DPM_ORDER_DEV_AFTER_PARENT);
-+		device_move(tty_dev, &conn->dev, DPM_ORDER_DEV_AFTER_PARENT);
- 
- 	hci_dev_unlock(hdev);
- 	hci_dev_put(hdev);
-@@ -322,7 +328,7 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
- {
- 	struct rfcomm_dev *dev;
- 	struct device *tty;
--	int id;
-+	int err, id;
- 
- 	BT_DBG("id %d channel %d", req->dev_id, req->channel);
- 
-@@ -332,28 +338,28 @@ static int rfcomm_dev_add(struct rfcomm_dev_req *req, struct rfcomm_dlc *dlc)
- 		return PTR_ERR(dev);
- 	}
- 
-+	id = dev->id;
- 	tty = tty_port_register_device(&dev->port, rfcomm_tty_driver,
- 			dev->id, NULL);
- 	if (IS_ERR(tty)) {
-+		err = PTR_ERR(tty);
- 		if (!test_and_set_bit(RFCOMM_TTY_OWNED, &dev->status))
--			tty_port_put(&dev->port);
--		tty_port_put(&dev->port);
--		return PTR_ERR(tty);
-+			tty_port_put(&dev->port); /* Drop the initial reference. */
-+		tty_port_put(&dev->port); /* Drop the registration reference. */
-+		return err;
- 	}
- 
--	dev->tty_dev = tty;
-+	WRITE_ONCE(dev->tty_dev, tty);
- 	rfcomm_reparent_device(dev);
--	dev_set_drvdata(dev->tty_dev, dev);
-+	dev_set_drvdata(tty, dev);
- 
--	if (device_create_file(dev->tty_dev, &dev_attr_address) < 0)
-+	if (device_create_file(tty, &dev_attr_address) < 0)
- 		BT_ERR("Failed to create address attribute");
- 
--	if (device_create_file(dev->tty_dev, &dev_attr_channel) < 0)
-+	if (device_create_file(tty, &dev_attr_channel) < 0)
- 		BT_ERR("Failed to create channel attribute");
- 
--	id = dev->id;
--	tty_port_put(&dev->port);
--
-+	tty_port_put(&dev->port); /* Drop the registration reference. */
- 	return id;
- }
- 
--- 
-2.53.0
-
 
 
