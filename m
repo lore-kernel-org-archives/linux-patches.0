@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916038;
-	b=rkY0S8GXsijaSyrap72ymGASZppkitew0t03kPYD4nwObAOJgX6xzlXKIeo7HiqR2p/1
-	 0pV6rYftyrXn3UAK+kypq0M8cvJ6eNwSdoALS2C8kM+zmPegh02Y5imx99StdUSMhUsmG
-	 4vxRKPOjbz2iAQdZfp1+qSPJwXkuGcDelrZrL57RNAF9f1Z0PVih4H9h4q606hpON9O/p
-	 uaoDoA1nnFtM9hf6Gks64ZNyIxPMqntVgCpHPdCfFh1SVLWGIWX/YlmvlJ2oPm0jwegu2
-	 sbWofFUhjiLWgJmum7nyS6Iy41449fdjHp7iY2wANSgzdKchudO1/xhOkNYPa6Jva0A==
+	t=1796916041;
+	b=yLfTK9u5pIkHPOY2FwB2jPukn2DTgCm/gl4ISCmkwezB39RpnXjxChoiDDG/a7VGxYSz
+	 ncHwDUAkrvhWd/eeJEVKmy1IJlpxlNKI2v5IBVyq7ugHGnJz2LbyOszh8bt6EbHaFlode
+	 wQF8zqOpXKAKWKpYyLcVy/2qlH6nesW8y/Od853NoK/v49SWVBViOz3ePZTkDOQ9SRg1u
+	 40ieeBd+DvwctwgacFSm7Sn+NvMyZ58zqcRVtsY5ROddrcolom+EPATUpmV+TslYyPArz
+	 RoUwLtTG4rbWqAqfcLwpZnzGnf70Gu9I69s+fKB0FQf8on6fDIq7xg0FciDT6mRF4Yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916038;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916041;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jlWHMIH3lPxYmEz8QgOqV51j7QaC4NY6S1oQE9swJ4g=;
-	b=oufSlNthdYA/iIik/ei9+tW0Kqq0xwakpMbAtu9gJUqQfV7ZkzIOGly6/mPMfqHMixb0
-	 PnDfsugd62vRG4Cx7J7clIrTM7V8adWpCaNVyzSH+k+7SJBAPcNk+x6o1UwA02yG4uhit
-	 vvffs0/MMa9K4Ksd7IxvQ4MznUo5KGPKmiGddXlniBCNMATeo0GFd2QtN5U4xLi5235vw
-	 +nN3NnAMizUTkJkTvMC1r78D3O2b8VMmfHAfJTWoxqRpBPhp4sCR6ebRjPm9UC6vaMR1B
-	 r0ilPUBK7wAcGRi0Hoi10PkBRICF2X0P6gY1PuSFUdzSTZV+OgLJmQKvhOzZaej82uQ==
+	bh=88SKI2Oe+cBAAkmc95m74BaeE+lZh71rrYC1iFxkPis=;
+	b=GiGqw7eCJdV4nWdYs2w3IwQ+gU6vKPR36iDwuXGbOjOruEfEr85VQzuXRDRguUUIoz47
+	 BdL2RKRBoqkc4Lhr81GWw5KZ+pVF9pUcJ+oky8BtFtzxcsmfGSq8KoxbCXW9otti5uyUf
+	 gz5ACxTejVZQAZrldns94xG+jTbjVVX6TeDXq4nAhMqwSL2BqR1i2+/izoUphJ0/I6IFb
+	 T1g1neM5+GJiGdJZewtUj6orm1R/aOPfdYBpnGUMRS8Q05dzVgkY4yE4CZPURj6PyeroD
+	 pJ8zdw+GEUyKqxshBqxo+ir68XL9ICJy0etODMWR9obYojMjnYkoyLndsXu9Fe8Hi0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbT6H6o5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3MyTTSQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EE7B606A325;
-	Thu, 10 Dec 2026 15:20:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D455606A31D;
+	Thu, 10 Dec 2026 15:20:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FbT6H6o5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6C11F0092B;
-	Thu, 10 Dec 2026 15:20:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3MyTTSQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA221F00936;
+	Thu, 10 Dec 2026 15:20:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916038;
-	bh=jlWHMIH3lPxYmEz8QgOqV51j7QaC4NY6S1oQE9swJ4g=;
+	s=korg; t=1796916041;
+	bh=88SKI2Oe+cBAAkmc95m74BaeE+lZh71rrYC1iFxkPis=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FbT6H6o5Gvio8YR/5n7gr9LHh34+XFcoXr/m/8Rv3l5yD38gY0LQZAVVxPRYYvgUA
-	 kqfoKdGjTMf6gYZG9oUExhiJDB8bOl/1RD3/Xg7fazPR/Mrj9/739M6k33cY8Ytznh
-	 jQuZWdFSSnvGtyggob3VDwxB/DoKfZqhkK6452m8=
+	b=N3MyTTSQmRPkGfjaMwbxakne5KrRQpaKmKZ2XVV+NFghS/SHvLcXM5W4BLk2OO3EK
+	 rC1kR7kMKGgVj7IzJltoK1Ag5eSXD/8MpMwA4QpPNTuVuU3zGI1HbOH7qKQCv4QFco
+	 zxsoQlysBz0balJRyjfIQJJwAfUKFRcqp87rxuBM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nathan Malo <nathan.malo@ovhcloud.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>,
+	Dominique Martinet <asmadeus@codewreck.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 240/502] bpf: Fix stale skb->csum in bpf_redirect_neigh()
-Date: Thu, 10 Dec 2026 14:36:28 +0100
-Message-ID: <20261210134029.577391308@linuxfoundation.org>
+Subject: [PATCH 6.6 241/502] 9p: fix kernel-doc warning for enum p9_session_flags
+Date: Thu, 10 Dec 2026 14:36:29 +0100
+Message-ID: <20261210134029.603949817@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,95 +68,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
 
-[ Upstream commit e52523bdef238da29c42b6eff1dce00b09685fe3 ]
+[ Upstream commit d037e9c1b40c28eb57ea10947141cad3781b91a7 ]
 
-Nathan Malo reported a "hw csum failure" splat on a veth peer when a
-tc ingress program redirects packets from a NIC with
-bpf_redirect_neigh().
+kernel-doc cannot parse enum p9_session_flags, since its documentation
+comment is followed by #define lines instead of the enum declaration:
 
-A CHECKSUM_COMPLETE skb carries the checksum of the whole packet in
-skb->csum, as computed by the NIC. When such a skb is redirected with
-bpf_redirect_neigh() from tc ingress, skb->csum ends up wrong:
+  fs/9p/v9fs.h:31 : error: Cannot parse enum!
 
-- __bpf_redirect_neigh() calls bpf_push_mac_rcsum(), which adds the
-  received L2 header to skb->csum, and then drops that header with a
-  plain skb_pull(), so it is never subtracted again.
+Move the three #define lines below the enum whose values they are
+derived from, and give V9FS_ACCESS_ANY and V9FS_ACCESS_MASK their own
+kernel-doc comments with the descriptions they had in the enum comment.
 
-- neigh_output() then pushes the new L2 header without adding it to
-  skb->csum.
+Also document the four enum members that had no description, using the
+corresponding mount option wording from
+Documentation/filesystems/9p.rst.
 
-The packet itself is fine, only skb->csum no longer matches it. This
-is a transmit path and nobody validates a packet against skb->csum
-there, so nothing notices as long as the target is a real NIC.
-
-A veth target is different, the skb is received by the peer as is,
-still marked CHECKSUM_COMPLETE. The peer then validates the packet
-against the stale skb->csum:
-
-  v1: hw csum failure
-  csum(0x401e814 start=59412 offset=1025 ip_summed=2 complete_sw=0 valid=0 level=0)
-  Call Trace:
-   <IRQ>
-   dump_stack_lvl+0xc1/0xf0
-   dump_stack+0x10/0x20
-   netdev_rx_csum_fault+0x6c/0x80
-   __skb_checksum_complete+0x285/0x2f0
-   udp_rcv+0x125b/0x2e80
-   ip_protocol_deliver_rcu+0x23b/0x4a0
-   ip_local_deliver_finish+0x369/0x5c0
-   ip_local_deliver+0x165/0x1d0
-   ip_rcv+0x284/0x320
-   __netif_receive_skb_one_core+0x16b/0x1c0
-   __netif_receive_skb+0x21/0x150
-   process_backlog+0x3ec/0x14d0
-   __napi_poll.constprop.0+0xa5/0x5e0
-   net_rx_action+0x4ed/0xeb0
-   handle_softirqs+0x251/0xa70
-   __do_softirq+0x10/0x18
-   do_softirq.part.0+0xab/0x100
-   </IRQ>
-
-The NIC driver is not at fault here, the value is broken by
-bpf_redirect_neigh().
-
-Keeping skb->csum correct is not really an option, the new L2 header
-is pushed deep inside neigh_output(). This is a forwarding path, so do
-what ip_forward() does and call skb_forward_csum(). skb->csum is not
-used after that, so drop the bpf_push_mac_rcsum() call as well.
-
-Fixes: b4ab31414970 ("bpf: Add redirect_neigh helper as redirect drop-in")
-Reported-by: Nathan Malo <nathan.malo@ovhcloud.com>
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Tested-by: Nathan Malo <nathan.malo@ovhcloud.com>
-Link: https://patch.msgid.link/20261204102812.36739-1-jiayuan.chen@linux.dev
-Closes: https://lore.kernel.org/netdev/F6F168C5-A1C7-4029-90D3-CD402BC11E33@corp.ovh.com/
+Fixes: 76381a42e4a5 ("fs/9p: Add access = client option to opt in acl evaluation.")
+Assisted-by: LLM
+Signed-off-by: Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
+Message-ID: <20261002035837.39703-1-emmaonana18@gmail.com>
+[Dominique: slight reword, also fixed typo in Doc/ for access=client]
+Signed-off-by: Dominique Martinet <asmadeus@codewreck.org>
+[ sashal: Adjusted the p9_session_flags documentation context because V9FS_NDENTRY_TIMEOUT_SET is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/filesystems/9p.rst |  2 +-
+ fs/9p/v9fs.h                     | 26 ++++++++++++++++++--------
+ 2 files changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 6c1d63c0a3522..0104ae44fe95c 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -2453,13 +2453,13 @@ static int __bpf_redirect_neigh(struct sk_buff *skb, struct net_device *dev,
- 	if (unlikely(skb_network_offset(skb) < ETH_HLEN ||
- 		     !pskb_may_pull(skb, ETH_HLEN)))
- 		goto out;
--	bpf_push_mac_rcsum(skb);
- 	if (is_multicast_ether_addr(eth_hdr(skb)->h_dest))
- 		goto out;
+diff --git a/Documentation/filesystems/9p.rst b/Documentation/filesystems/9p.rst
+index 1e0e0bb6fdf91..de516f7bc1c57 100644
+--- a/Documentation/filesystems/9p.rst
++++ b/Documentation/filesystems/9p.rst
+@@ -175,7 +175,7 @@ Options
+ 			any
+ 				v9fs does single attach and performs all
+ 				operations as one user
+-			clien
++			client
+ 				 ACL based access check on the 9p client
+ 			         side for access validation
  
- 	skb_pull(skb, ETH_HLEN);
- 	skb_unset_mac_header(skb);
- 	skb_reset_network_header(skb);
-+	skb_forward_csum(skb);
+diff --git a/fs/9p/v9fs.h b/fs/9p/v9fs.h
+index 698c43dd5dc86..4806b2132d3b4 100644
+--- a/fs/9p/v9fs.h
++++ b/fs/9p/v9fs.h
+@@ -18,18 +18,14 @@
+  * @V9FS_ACCESS_SINGLE: only the mounting user can access the hierarchy
+  * @V9FS_ACCESS_USER: a new attach will be issued for every user (default)
+  * @V9FS_ACCESS_CLIENT: Just like user, but access check is performed on client.
+- * @V9FS_ACCESS_ANY: use a single attach for all users
+- * @V9FS_ACCESS_MASK: bit mask of different ACCESS options
+  * @V9FS_POSIX_ACL: POSIX ACLs are enforced
++ * @V9FS_NO_XATTR: do not offer xattr functions on this mount
++ * @V9FS_IGNORE_QV: ignore qid.version==0 as a marker to disable data cache
++ * @V9FS_DIRECT_IO: disable data read/write cache
++ * @V9FS_SYNC: disable data write cache
+  *
+  * Session flags reflect options selected by users at mount time
+  */
+-#define	V9FS_ACCESS_ANY (V9FS_ACCESS_SINGLE | \
+-			 V9FS_ACCESS_USER |   \
+-			 V9FS_ACCESS_CLIENT)
+-#define V9FS_ACCESS_MASK V9FS_ACCESS_ANY
+-#define V9FS_ACL_MASK V9FS_POSIX_ACL
+-
+ enum p9_session_flags {
+ 	V9FS_PROTO_2000U    = 0x01,
+ 	V9FS_PROTO_2000L    = 0x02,
+@@ -43,6 +39,20 @@ enum p9_session_flags {
+ 	V9FS_SYNC           = 0x200
+ };
  
- 	if (skb->protocol == htons(ETH_P_IP))
- 		return __bpf_redirect_neigh_v4(skb, dev, nh);
++/**
++ * V9FS_ACCESS_ANY - use a single attach for all users
++ */
++#define	V9FS_ACCESS_ANY (V9FS_ACCESS_SINGLE | \
++			 V9FS_ACCESS_USER |   \
++			 V9FS_ACCESS_CLIENT)
++
++/**
++ * V9FS_ACCESS_MASK - bit mask of different ACCESS options
++ */
++#define V9FS_ACCESS_MASK V9FS_ACCESS_ANY
++
++#define V9FS_ACL_MASK V9FS_POSIX_ACL
++
+ /**
+  * enum p9_cache_shortcuts - human readable cache preferences
+  * @CACHE_SC_NONE: disable all caches
 -- 
 2.53.0
 
