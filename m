@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916113;
-	b=jZQz6cKFM4MUHgv5xFXK8tsAPsc+g0zSfUr0EWF9JWU2cj0fPM1zkx7/oIgH4F6hVJnl
-	 e8qq9Usu56PLCH0vM/K3UFWxZtbHGjM/nFK+VIBI6qjxepTIkByQfr/wMc7k56/WL2j4a
-	 Dv5YvezOymGyV3ArDlLvr0ottm9bYj6OVJ06jdSNRoRjzVK1PgfTS+MTdATN8NtMnzjIK
-	 PjgUOJUL0uRm+aePgMX5WD+JQfam0/gz0GmtSENbguSZkjPPr9XRb4dbSxuUL2dTGH5zY
-	 ODVuXV1Kq7NAZ+f8Fa8a3+mV82BfLcjg+bPXmsHH2tNOXmOGU+NJ4ihwyIye0g/VTCw==
+	t=1796916116;
+	b=JLuBSXXsg4DktBTbcRgeGk0rNkjdBOXFiSPRwyU6LzzYszpd80PJMiwesXBfKeFvkWBh
+	 SHHm9JzNxPh0ZNBK8gPdAO7JgnlHxMKfWo9Uys77Ds5ZX23ajh8clm3jifnyMnFLOm4Xn
+	 sesbcJhL3/5q75Pj6PXZ0TXpB17U3wLtvxs/KsM7g9oeLUyj95+FcEzqJZQimJCyy0bVy
+	 vzHgFFtJOiK/IyqgWuR4jRZ9Ofy5aFjUA9gOivCpOgYgu1qYShTeY2PfcNP3xg9ouh96+
+	 4YVmG8UbVMStyIQD3EOsq9yzqHYK/6B8jzexDCZqptr7t+05A1VrLHLCCz2UzkC/hyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916116;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9FibnYexDMdEqH7eRCWw+nxsxyiDpKRvb5cEz0J2jI0=;
-	b=AP3mFqSIalVwgcQpZ45Xu2Snm2qTL09KXb+t7yNBC1suywEBxpkkQheNGzC496WFyDYW
-	 oMF6tn1tQSL+C6Jow81ACOPJ/wEMzGSfqmwYfqD2ljKGc9zlEr/t4JANJOygyffasqAFT
-	 0aDKUu0gkNSaavTGwul0j/x/JqN2pTZb+T1wJwYmQ4HZSbhXmzcQHej1bAj+I7V9ITjiI
-	 mrRBNlGe3wnaDZgNYK9Y3OKHqt/qb5H9DB7OPOv4dkNsiy6w/FnD4dUllVATRbyJmmHCU
-	 hODyfN1Lv+GlbER3N1DQG4Lkav1pNQZeRTp6UpHJFK4oX8eFX8dwlozOS3HaoXFAmJA==
+	bh=DOzBeUzdrhYwaIBlEvpoxGk873ZtEH+7PZtWF87OiIM=;
+	b=JzmW3FzdR8nbD4Oz842QXPbrce/LlRwnLt2ENBf4imz64t+RFSOv5eLa9Qs1CgnD1qxv
+	 toYPwDdER4G76Sd2X/i1CtdMt2ZMD+Csdj8VvRMpfGPagCPuBCe9LWcwWM7o72v/t4fua
+	 zhyJYykQaOLTQN2IaBBVN9qAdmZntrfx9a3QLxzsS8Ym7QvoIh5TX7JcWx5YTmoVfSJ3f
+	 HdsxfZfGJHDYTacGlaDdeta9UurkMDTEixbf8rlovHRHAhQJTA70kDLPT46vjThCaJXEc
+	 ZuhTmqGjsSUbx5vucOCIDTC1hky49roG+PeB1+dU0no++MoRfM3MWN7Erf6KBjXTKXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l+Tg30LT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tcJV7WaS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 420D1606A327;
-	Thu, 10 Dec 2026 15:21:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB36606A325;
+	Thu, 10 Dec 2026 15:21:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l+Tg30LT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97AE41F00936;
-	Thu, 10 Dec 2026 15:21:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tcJV7WaS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639281F00A04;
+	Thu, 10 Dec 2026 15:21:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916113;
-	bh=9FibnYexDMdEqH7eRCWw+nxsxyiDpKRvb5cEz0J2jI0=;
+	s=korg; t=1796916116;
+	bh=DOzBeUzdrhYwaIBlEvpoxGk873ZtEH+7PZtWF87OiIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l+Tg30LTdlHkQGLdJSrAttN1br64v2O0EvjtmjvUUVwwwfHomm4fckv9YkJ6vTvaG
-	 33ZqSQ5O4i2iBwLRm3TwYuczXw6/LAbfyShHnzJ2PKTK7y/FgSjZSvy6kgLoyCNQmD
-	 OJjs/vuZO2SOUAHrOrpe67otOiLdL1pzy5KKgSKA=
+	b=tcJV7WaS/jC04pnqwXigLTmKWb7jUP9y0melLv53TFIDXY3T/6BwdjLOySo2kMpYA
+	 BFwlSnKVySrfyR7oytQNmB2qs7QUdz08lsFcLxRNFZE7MBRaVgj6Nsrzs3fFiFifps
+	 BNK6xfEudOsqJzqL5pkl8secbd5bjiQHovKMIdn8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Mike Christie <michael.christie@oracle.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 228/502] tcp: fix spurious RST when SYN_RECV race is lost
-Date: Thu, 10 Dec 2026 14:36:16 +0100
-Message-ID: <20261210134029.261796290@linuxfoundation.org>
+Subject: [PATCH 6.6 264/502] vhost-scsi: Allocate T10 PI structs only when enabled
+Date: Thu, 10 Dec 2026 14:36:52 +0100
+Message-ID: <20261210134030.200049215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,65 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiayuan Chen <jiayuan.chen@linux.dev>
+From: Mike Christie <michael.christie@oracle.com>
 
-[ Upstream commit 7e11cfaed2bd4eb2784b2ac43a9d054db64e9bdb ]
+[ Upstream commit bf2d650391be508dd8b5e188b65ed32300cf3489 ]
 
-When the last ACK of 3WHS and the first data packet are processed on
-different cpus, both can find the same req. The winner creates the
-child and adds it to the accept queue. If this makes the accept queue
-full, syn_recv_sock() fails for the loser and tcp_check_req() sends a
-RST when tcp_abort_on_overflow is set. Only after that it finds the
-req was stolen, and the packet is fed to the child.
+T10 PI is not a widely used feature. This has us only allocate the
+structs for it if the feature has been enabled. For a common small setup
+where you have 1 virtqueue and 128 commands per queue, this saves:
 
-The client gets a RST for a connection the server has accepted, and
-the server application can even read the data.
+8MB = 32 bytes per sg * 2048 entries * 128 commands
 
-Drop the req first, and do not send the RST if another cpu already
-took it.
+per vhost-scsi device.
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261125124653.289409-1-jiayuan.chen@linux.dev
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Mike Christie <michael.christie@oracle.com>
+Message-Id: <20241203191705.19431-3-michael.christie@oracle.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+Acked-by: Stefan Hajnoczi <stefanha@redhat.com>
+Stable-dep-of: 1f5bc40e33d8 ("vhost-scsi: do not count PI bytes in the data length")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_minisocks.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/vhost/scsi.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/net/ipv4/tcp_minisocks.c b/net/ipv4/tcp_minisocks.c
-index d1e71a60eeb09..d850fc61e695f 100644
---- a/net/ipv4/tcp_minisocks.c
-+++ b/net/ipv4/tcp_minisocks.c
-@@ -846,6 +846,13 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
- 	}
+diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
+index 7b55a9a9248f1..92d466e7be841 100644
+--- a/drivers/vhost/scsi.c
++++ b/drivers/vhost/scsi.c
+@@ -1671,12 +1671,14 @@ static int vhost_scsi_setup_vq_cmds(struct vhost_virtqueue *vq, int max_cmds)
+ 			goto out;
+ 		}
  
- embryonic_reset:
-+	if (!fastopen) {
-+		if (!inet_csk_reqsk_queue_drop(req->rsk_listener, req)) {
-+			*req_stolen = true;
-+			return NULL;
-+		}
-+		__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
-+	}
- 	if (!(flg & TCP_FLAG_RST)) {
- 		/* Received a bad SYN pkt - for TFO We try not to reset
- 		 * the local connection unless it's really necessary to
-@@ -857,13 +864,6 @@ struct sock *tcp_check_req(struct sock *sk, struct sk_buff *skb,
- 		reqsk_fastopen_remove(sk, req, true);
- 		tcp_reset(sk, skb);
+-		tv_cmd->tvc_prot_sgl = kcalloc(VHOST_SCSI_PREALLOC_PROT_SGLS,
+-					       sizeof(struct scatterlist),
+-					       GFP_KERNEL);
+-		if (!tv_cmd->tvc_prot_sgl) {
+-			pr_err("Unable to allocate tv_cmd->tvc_prot_sgl\n");
+-			goto out;
++		if (vhost_has_feature(vq, VIRTIO_SCSI_F_T10_PI)) {
++			tv_cmd->tvc_prot_sgl = kcalloc(VHOST_SCSI_PREALLOC_PROT_SGLS,
++						sizeof(struct scatterlist),
++						GFP_KERNEL);
++			if (!tv_cmd->tvc_prot_sgl) {
++				pr_err("Unable to allocate tv_cmd->tvc_prot_sgl\n");
++				goto out;
++			}
+ 		}
  	}
--	if (!fastopen) {
--		bool unlinked = inet_csk_reqsk_queue_drop(req->rsk_listener, req);
--
--		if (unlinked)
--			__NET_INC_STATS(sock_net(sk), LINUX_MIB_EMBRYONICRSTS);
--		*req_stolen = !unlinked;
--	}
- 	return NULL;
- }
- EXPORT_SYMBOL(tcp_check_req);
+ 	return 0;
 -- 
 2.53.0
 
