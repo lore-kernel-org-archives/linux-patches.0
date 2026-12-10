@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916827;
-	b=Vq5koLByp1Opp00miHiJS7jAsQTv3adnUDofKZJcya4AxLQahZPvG74yp6A5TJ+oaj5o
-	 Bt+WjgA7aA4ECtorZgvATIV0tik01Ifjcrsbdd71ywJnUF4j3sCsy18AYolMTGfCPJC22
-	 d/Rn97wYCXJrYQiDIUX9ppmOn7PnpbOCDobel5zLa4v8mT5QeVZdULRJB9y7VvmQTjTBP
-	 /aRE4fn2SAH7NIwpOzecs5glh4I8o2Uanb3Z3aZtnrfLzfJ2szJMgDeZEU73zVJW9i0Zq
-	 dMcspSYBaqn4AGd0iyJXMK5hwGwrlwUVMLJFpZPmjNAvNPPyRkS5PQr/JpPcEa3Tt8Q==
+	t=1796916829;
+	b=uw4SzMJGf846rYOzeFvD6P4qO8vz0JrwPOBH4cbgD4A5TCWPZIzi3tPNqTBUdAMntfJy
+	 IXjC7AAhiwL5am7FZC1pHejwWic70QqTP6M7EDrkRURO0kLzqLxsfcWF9brNvfbhJHXzS
+	 F+7HzXwy8cYxgNTqR2DLN+UXo21LYRN/PSVeRkZvF3HG/aIaoYt7Wn8a+M87O9MY7SAys
+	 v5Y+IPL0hSf7OjuReteJT5C3qDCVS9ARjYwZnacv1+lbXtZicrRg639lkFGkLPlltVgLl
+	 7c6k+CmxlSlVcFduL87qFQu/Y1RYQV71v8RuQefsAYDCEEeR6jJ3qd7xMw8Q83kAECw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916829;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5tPFpv83aasjbra0bIYccUAWciIMVTilOFZNb1J6lnw=;
-	b=v3CJgAo4HNIKK6olz6US63agrGW8iFyxO+J0QJsAJZ2Ddl5Bn+ddY0HHKoUXUNvt0aU7
-	 vdSExyK9q9K1zoGmVmE/ldtggjTQHuhXu97CtSHsuUfUR7tVG8DBegld6ueuQ0lW3FRqp
-	 ThWCG8i9bvYn4xK8q93QqHmcReqa8U4EjQ/bflzuPE6lnCc4s2F9KGTBPFGGEzGWRWjM6
-	 5ExbQo4Xti627AtHCbnFYRhEh7g8jWxv3YrAXLCmXOrWepySP21QQYHFutzvrxTPNfNRk
-	 TGvihi88ziB/URPgaTd74uLi6NiCZ/qWoBgfp07RlhmVw6BZnxwhWjwGenjdhFk9z0Q==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1g0KpLLpKEp3acE/NuoHw1D5HQydDfJ85oCrvxSIS5w=;
+	b=4xrr8NJZQkTqh42bYkEjm0xjmXvhPaqTDXVVWgsnCXns+z5hs9jyhRu9/SIEovz3gpyz
+	 B6RqZk/snRXo17u/qadnU91GkJe/k914dnKbEWN3IrgZyb6/iWYpptmHBWA0+dowxnn2b
+	 KdUqmvfYOP0+zzqXAr/zQlHbeDRRgjhTASo2k9F1bR+fR8NtolGQqJFChGuILpwMa5OyA
+	 Hab25wx1qSSPb+xkKavPWG986cfz6rYiE54YXj5+Z52QUDuwZm2AAskGPnVbzFCPPMRO/
+	 udOUago72iwa0DJKFbECTwSZ5Af1UGFhvbKfPm7DX1FFj1BWmfuwITPjWKVQZx7RazQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eMgkP1f2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zgQqEjFs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263F7606A31A;
-	Thu, 10 Dec 2026 15:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC20F606A325;
+	Thu, 10 Dec 2026 15:33:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eMgkP1f2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 368B41F00A14;
-	Thu, 10 Dec 2026 15:33:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zgQqEjFs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 099BA1F00936;
+	Thu, 10 Dec 2026 15:33:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916826;
-	bh=5tPFpv83aasjbra0bIYccUAWciIMVTilOFZNb1J6lnw=;
+	s=korg; t=1796916829;
+	bh=1g0KpLLpKEp3acE/NuoHw1D5HQydDfJ85oCrvxSIS5w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eMgkP1f2Xh1asLgCT77TTER6qRPgIRj1nxj+ofIsoMOiz+MbfNuNhAc6HtRCTkyR/
-	 nRXCL9JQKIbVtq1ZDeg+ILQiK7JQgcCqUFm57KBetaRVIfrTOZh/mqzrqsiTAS6Y38
-	 UWs4EqU4sIQYc4lJt/Bgge3YvjhDoX7TnxdVW2bM=
+	b=zgQqEjFs8/BwHQCPD9b3Yn6V7aVSfKVpxyaU8j74RDNBzdLz9SpI0bg6pCS/3CxQO
+	 zlGxcCxx5X0GRjl/vWUpVPpeLyIXQpE8BPIDaM8eZq1n5rEsVsS8diCUG9cpULNtDK
+	 yXcQcuPLNaPRCuBr/hFfbrTcqxE8gpShalkpU2r4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Iago Toral Quiroga <itoral@igalia.com>,
-	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
+	Giorgi Kobakhia <gkobakhi@asu.edu>,
+	Michael Kelley <mhklinux@outlook.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 014/443] drm/vc4: Hold a runtime PM reference while allocating the binner BO
-Date: Thu, 10 Dec 2026 14:33:37 +0100
-Message-ID: <20261210134020.218530344@linuxfoundation.org>
+Subject: [PATCH 6.1 015/443] dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
+Date: Thu, 10 Dec 2026 14:33:38 +0100
+Message-ID: <20261210134020.243756199@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,66 +63,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Maíra Canal <mcanal@igalia.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit a7d7a25b566635ac1ee6af1c3ef06484cf752c3f ]
+[ Upstream commit 5b4b87935bf9c6c81b603558c2e167fc27c22a1b ]
 
-bin_bo_alloc() arms the out-of-memory interrupt once it has allocated the
-binner BO, and accessing a V3D register requires the block to be powered.
-vc4_submit_cl_ioctl() already holds a runtime PM reference by the time it
-reaches vc4_get_bcl(), but vc4_create_bo_ioctl() reaches vc4_grab_bin_bo()
-without one, so the write can land on a suspended device.
+All other paths creating a swiotlb pool ensure that nslabs is a multiple
+of IO_TLB_SEGSIZE, and the swiotlb code relies on that. Since commit
+0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization") a
+restricted pool can have an arbitrary size taken from the device tree.
 
-Take the reference in vc4_v3d_bin_bo_get(), which covers both callers, and
-take it before bin_bo_lock so that runtime PM is never waited for with the
-mutex held.
+If the pool size is not a multiple of IO_TLB_SEGSIZE, the last segment is
+partial and swiotlb_release_slots() reads mem->slots[index + nslabs],
+which is one past the end of the slots array when the freed buffer ends
+at the end of the pool:
 
-Cc: stable@vger.kernel.org
-Fixes: 35c8b4b2c0fe ("drm/vc4: Allocate binner bo when starting to use the V3D")
-Reviewed-by: Iago Toral Quiroga <itoral@igalia.com>
-Link: https://patch.msgid.link/20261111-vc4-irq-cleanup-v2-1-aa757bb742f2@igalia.com
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
+ BUG: KASAN: slab-out-of-bounds in swiotlb_release_slots
+ Read of size 2
+
+Round the pool size down to a multiple of IO_TLB_SEGSIZE, wasting a bit
+of memory, and warn about it.
+
+Reported-by: Giorgi Kobakhia <gkobakhi@asu.edu>
+Closes: https://lore.kernel.org/all/20261026032007.1957949-1-gkobakhi@asu.edu/
+Fixes: 0b84e4f8b793 ("swiotlb: Add restricted DMA pool initialization")
+CC: stable@vger.kernel.org
+Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+Link: https://lore.kernel.org/r/20261103155016.1107958-1-m.szyprowski@samsung.com
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+[ sashal: Backported by rounding the pool to whole segments in the first-init branch, adapted to the older code that has no separate pool struct and a plain set_memory_decrypted() call without a return check. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vc4/vc4_v3d.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ kernel/dma/swiotlb.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/vc4/vc4_v3d.c b/drivers/gpu/drm/vc4/vc4_v3d.c
-index 1dd41e2855d11..052389c8f895b 100644
---- a/drivers/gpu/drm/vc4/vc4_v3d.c
-+++ b/drivers/gpu/drm/vc4/vc4_v3d.c
-@@ -324,11 +324,15 @@ static int bin_bo_alloc(struct vc4_dev *vc4)
- 
- int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used)
- {
--	int ret = 0;
-+	int ret;
- 
- 	if (WARN_ON_ONCE(vc4->is_vc5))
- 		return -ENODEV;
- 
-+	ret = vc4_v3d_pm_get(vc4);
-+	if (ret)
-+		return ret;
+diff --git a/kernel/dma/swiotlb.c b/kernel/dma/swiotlb.c
+index 6df331909a3b5..28542069edf79 100644
+--- a/kernel/dma/swiotlb.c
++++ b/kernel/dma/swiotlb.c
+@@ -1069,6 +1069,20 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 	guard(mutex)(&rmem_swiotlb_mutex);
+ 	mem = rmem->priv;
+ 	if (!mem) {
++		unsigned long aligned_nslabs = ALIGN_DOWN(nslabs, IO_TLB_SEGSIZE);
 +
- 	mutex_lock(&vc4->bin_bo_lock);
++		if (aligned_nslabs != nslabs) {
++			dev_warn(dev, "Restricted DMA pool size %zu is not a multiple of %lu, rounding down to %lu bytes\n",
++				 (size_t)rmem->size,
++				 (unsigned long)IO_TLB_SEGSIZE << IO_TLB_SHIFT,
++				 aligned_nslabs << IO_TLB_SHIFT);
++			nslabs = aligned_nslabs;
++		}
++		if (!nslabs) {
++			dev_err(dev, "Restricted DMA pool is too small\n");
++			return -EINVAL;
++		}
++
+ 		mem = kzalloc(sizeof(*mem), GFP_KERNEL);
+ 		if (!mem)
+ 			return -ENOMEM;
+@@ -1088,7 +1102,7 @@ static int rmem_swiotlb_device_init(struct reserved_mem *rmem,
+ 		}
  
- 	if (used && *used)
-@@ -344,6 +348,7 @@ int vc4_v3d_bin_bo_get(struct vc4_dev *vc4, bool *used)
- 
- complete:
- 	mutex_unlock(&vc4->bin_bo_lock);
-+	vc4_v3d_pm_put(vc4);
- 
- 	return ret;
- }
+ 		set_memory_decrypted((unsigned long)phys_to_virt(rmem->base),
+-				     rmem->size >> PAGE_SHIFT);
++				     (nslabs << IO_TLB_SHIFT) >> PAGE_SHIFT);
+ 		swiotlb_init_io_tlb_mem(mem, rmem->base, nslabs, SWIOTLB_FORCE,
+ 					false, nareas);
+ 		mem->for_alloc = true;
 -- 
 2.53.0
 
