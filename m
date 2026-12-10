@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910912;
-	b=2wzUtiZ3X5D355Hzz8NDOHPn8aEZwGZckOcAsuiWlI2oX8El6DS22V6hj147u84PioP0
-	 Ma8rPa5TE6BtzZbbLYxshr3/j13dIumDQn8XwZobQJLtevQRP92CbBpeWM1GVH+GbiKCC
-	 x7TXmf3S9/Y1b9x0ECecSKXmlEj0HQQanBEjh47JmyXXz5j8qkxeKIKT5XspUBMX6g57x
-	 +fxVEjHiZ0eEZqZVfM23NlwHdKkmqxLmuSRSsfUJyxENSkjMeT95ITJcUqkK9xpvYoqSF
-	 QUKfPLfyjluxmBqDb4QUDkxzPKNVZ/La4jzHYm/F1Sg9nAz7YoYHLS74wbGTaFNmHOQ==
+	t=1796910915;
+	b=BNzgRk8n5T/pHwao1hwCmY8OZDaTAFmzo4JnoMTKAJ74p2hkL/QgtakG9neWMojXRty6
+	 gDg8ciGZ+nuuZDqJ/4MlOHXXApRNMVRSCDJ9Ns7q1m8zlveqp0WVJczIOi0vN87YOXc6G
+	 /ojl+pAyEXeRANNVX1E3hbZC9yXQwiYSPY2M5gcCfWfKqpDl33huazFG6DbntSUUrA30W
+	 LtpoKV3n6IyUXiEsJDIhWZZyLEIb8tNZxRBJN+UmlgiYwNPDvqrLKzv0uG0IThrtcpPsy
+	 Gt9AYxZHPez+JxU8qn+TbtYR5E4/joUXhtfywXLstlqQKYGDYOwl1NFrIg+1iOMFBow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1lDjMScH+hXPthAY9e5Qwcpr1H7QyZMrQcutwTzH7TE=;
-	b=ZKMqafJTEmskQ1CpJByVcwWmuMiujIHbmVDHCKju/RHLSm7r7Wz0kFxQv21IgM12ehQv
-	 nDubeS+ctvzMQ4+84P+sLCRNZ0O8SXZKrFWTpXKl7rZZj14NJXqlECfhd7PszTmTOdnve
-	 uLRupzmakCPMsYSiuaSkW9AC/OuXm4Iu3kIg8i5mJA460KNzvm/Z8gN14t0d3WZsPFhX7
-	 LZHYpItuFEQCzPs4i3xD0/wtDyO7TA7UYBN0D6/yHh66HfT66b54xMYwFHs2QN2EQN6eZ
-	 tNz7rQ2L85AGX4GABuuMJQEW/R38O9NOqpMPIN0DA3oDeMQzYcxVS8vfgk5XrDKd3JQ==
+	bh=iMh5Np0nLR/OX4B2mrlQSR+v9fDoQp3WKp3o+2zal3I=;
+	b=O7KAngo3VzNubkc507p9MRfr4lM7yl/HwZj4Kbrv7lUqcmm8dB91+juqJlg17OJyg/hn
+	 29MwSpArPqiK9RcXYIxJax49EV513STX/9+lzXf1yn2PbnLhlytz7/l/es82oxlgM1seS
+	 bs53E1w5UFo1/SiWQfSL0opVmGvB9FDFDRvb1dooYLP2vU1sTXTD+u8g7DS6OzyB6E++5
+	 SyzRBjO29Qp06HjnAgj7omyFRgo4v1KQ3K3q+sPhqDQ0g5eiNv/VpBcmEoQ65Tgy2CL/9
+	 tOdtEAkUZRbx/41ZvOtSy9lX9SFl6hHVIpthSzmTN8gFSj90lOdFNH8dYoLaFZGSdfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u6HXek6I;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=coV1Yeu8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1658606A31A;
-	Thu, 10 Dec 2026 13:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5BF606A327;
+	Thu, 10 Dec 2026 13:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u6HXek6I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F1781F0092B;
-	Thu, 10 Dec 2026 13:55:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=coV1Yeu8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05401F0092B;
+	Thu, 10 Dec 2026 13:55:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910912;
-	bh=1lDjMScH+hXPthAY9e5Qwcpr1H7QyZMrQcutwTzH7TE=;
+	s=korg; t=1796910915;
+	bh=iMh5Np0nLR/OX4B2mrlQSR+v9fDoQp3WKp3o+2zal3I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u6HXek6IqI+Rre8liru3ozKfF3bq5XFuQ98rX3hxRElKDRJRppuKCSI91o231OImL
-	 6whe1ugRvoxwkjFD0frDn8Ks8VNmiQrPKFf4EWO0uqsVVNQwDmugFOydTW1lDYMp3C
-	 t7BSwx70jWDodvSG86JWbNrqasFr96Bkk2VcbyX8=
+	b=coV1Yeu8Iae92rIctC99TQJQt5ySuV/O5T3Hat0asRzgFaaxEydLQJdc5sbCogR/q
+	 +/5yjgLyxb+xglD3NVlvnANFXGG3PnKerBf4kOGa92Yw8l9D8t3RP4Hw8/53VT5MXp
+	 5iowflp0mBMpqhSP2OQMQXDIUTt/TmExx9cdLjHQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Ziheng Wei <zihengw03@163.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 279/509] bpf: Clear invalid tail bits when populating a cpumask
-Date: Thu, 10 Dec 2026 14:37:06 +0100
-Message-ID: <20261210134030.742909333@linuxfoundation.org>
+Subject: [PATCH 7.3 280/509] ALSA: FCP: avoid leaking uninitialized heap memory in fcp_ioctl_cmd()
+Date: Thu, 10 Dec 2026 14:37:07 +0100
+Message-ID: <20261210134030.769007087@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,43 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Ziheng Wei <zihengw03@163.com>
 
-[ Upstream commit 12e84ae1e0bd1f221eb804ecfa2a1e2105270015 ]
+[ Upstream commit 6649289ce691dfee787c3e5f3467f7cfd8bcec2b ]
 
-bpf_cpumask_populate() uses bitmap_copy(), which copies the full last
-word without clearing source bits above nr_cpu_ids. Those bits do not
-represent valid CPUs, but cpumask operations that scan a whole word
-can still observe them.
+fcp_ioctl_cmd() allocates the request/response buffer with kmalloc(). If
+userspace invokes FCP_IOCTL_CMD with opcode == FCP_USB_REBOOT,
+req_size == 0, and resp_size > 0 (up to 4096 bytes), fcp_usb() returns 0
+early on -ESHUTDOWN or -EPROTO without writing resp_data, and
+fcp_ioctl_cmd() copies uninitialized heap memory back to userspace.
 
-With CONFIG_NR_CPUS=64 and four possible CPUs, populating a bitmap
-filled with 0xaa makes bpf_cpumask_weight() return 32 instead of 2.
+Allocate the buffer with kzalloc() and zero resp_data on the early-return
+path in fcp_usb().
 
-Use bitmap_copy_clear_tail() to mask off the unused bits in the last
-copied word.
+Found by LLM-assisted static analysis and compile-tested on x86_64.
 
-Fixes: 950ad93df2fc ("bpf: add kfunc for populating cpumask bits")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/cdb1367b32ba590c822461688e96660b1ce2d035.1794724099.git.thnkslprpt@gmail.com
+Fixes: 46757a3e7d50 ("ALSA: FCP: Add Focusrite Control Protocol driver")
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+Link: https://patch.msgid.link/20261130103301.1383807-1-zihengw03@163.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/cpumask.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/usb/fcp.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/bpf/cpumask.c b/kernel/bpf/cpumask.c
-index 1336a4efa7553..203f93077a0c3 100644
---- a/kernel/bpf/cpumask.c
-+++ b/kernel/bpf/cpumask.c
-@@ -467,7 +467,7 @@ __bpf_kfunc int bpf_cpumask_populate(struct bpf_cpumask *cpumask, void *src, siz
- 		!IS_ALIGNED(source, sizeof(long)))
- 		return -EINVAL;
+diff --git a/sound/usb/fcp.c b/sound/usb/fcp.c
+index 68bb7eabf1072..34a363d331038 100644
+--- a/sound/usb/fcp.c
++++ b/sound/usb/fcp.c
+@@ -248,8 +248,11 @@ static int fcp_usb(struct usb_mixer_interface *mixer, u32 opcode,
+ 		 * reboot request
+ 		 */
+ 		if (opcode == FCP_USB_REBOOT &&
+-		    (err == -ESHUTDOWN || err == -EPROTO))
++		    (err == -ESHUTDOWN || err == -EPROTO)) {
++			if (resp_data && resp_size > 0)
++				memset(resp_data, 0, resp_size);
+ 			return 0;
++		}
  
--	bitmap_copy(cpumask_bits(&cpumask->cpumask), src, nr_cpu_ids);
-+	bitmap_copy_clear_tail(cpumask_bits(&cpumask->cpumask), src, nr_cpu_ids);
+ 		usb_audio_err(mixer->chip,
+ 			      "FCP read response %08x failed: %d\n",
+@@ -585,7 +588,7 @@ static int fcp_ioctl_cmd(struct usb_mixer_interface *mixer,
+ 	buf_size = max(cmd.req_size, cmd.resp_size);
  
- 	return 0;
- }
+ 	if (buf_size > 0) {
+-		data = kmalloc(buf_size, GFP_KERNEL);
++		data = kzalloc(buf_size, GFP_KERNEL);
+ 		if (!data)
+ 			return -ENOMEM;
+ 	}
 -- 
 2.53.0
 
