@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914873;
-	b=a7kzRrhxYNHTGZYKSjKF07yECZeZgo+5yir32S2QX30gVnFxn61V5ugIYCxO+9D7XhpD
-	 ysUWrNjg70/mjG+JbQpO4wuxWj78/nit0LrfYg6Q2pMyeqM3qPKGMehmuOVv+1aRAR1F9
-	 TuPiAmcIgWRS1hTWoY4FTWSYZ8ftsPmfyMLzfiEEfXHJCZpyE7CYNYqKnipQqXqDfvE+d
-	 o2RDkx6a6gTGFvNEJZoEKvECMiCK/Y4YSTe4dIzE+nrw7acWXwMJHcRLFE8tr5z1QHhUH
-	 4My7pCkhVa6XC2+zgX5voM3a2188u8gAPzPymvkGfFjSRTDJQ0UjdL1xhEquDMmU/iA==
+	t=1796914876;
+	b=NtyoLwlwXBx4itGRyqE511X42J1OhGrUtzP3mQP42Z+ugYLJCPCadzAwWWNZXvsvAdvI
+	 Nu6QhE58OFtGYhPgbUDdbWfpOhvTPI49I/2BT5l3pswrUIZnePY9WJVSa3RAODdGW0g8W
+	 t4T97AdjLWlTml+qmyZgdqXZrxxi55UF4xoe5tr5+ZiVtZZN34hXlfA5IFS7+mMBPsX5y
+	 PUunLdJN0S/K1jA4N4mf6AmAem3UED5LerQlSlLNXn1cGfVUGuoYFEo4gXDaQ4qmiLAl7
+	 syHz44iZwOqbgCbwKWyy0jRNJtMST5U6m9ZY5vfHDg52AN4chJAc2ZF0cz6DQtxAlyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=49IhWL+LES70Zx+jAKf2jmBxJTjSAYaVRmFHt1/nMyE=;
-	b=RwsFpocUChiLz2Sah+9eJ1RFfqzPqI7vCaqIBwrykZNc0VioQL4aSGl15htL+ODDGcXk
-	 eSktWZE/K8IWfcjPJN42FZJgvL9YGGSK3MO/hhsQqOETTPEajb/hBkVg1cwoIvL43XgEQ
-	 W5Yw7ayH1V13TExENyrITFStc3ErSbV8OseIxX7AnozhHPETgtqtZshK0DgneQxlI4Svl
-	 7L6/eg+N/9htYA2JIFt8CGLZcI+6z2VgPEKOE+8bGQ4a2LgPNClaUUvhcTUkvSWiln2Ni
-	 A1NiSuRAt/vtfNRu7Th4yZCGodvMfMbGewuq2P1eFIR9gcEcDyWakUE0PUeTYcF/i3Q==
+	bh=1clcRq51BQAkBALqX5H/Xv9oMn0csBjPgY/hXeHz2Eg=;
+	b=MixGpPhMdftmrtutHUu4S65q3qU8ut39flWOpTE7f0LEVTh6HprAcKKdPqSL+FQ3lxaz
+	 do2kZ7HXZK60ZgIpMw6BkCMmxFD4QdwT4/ILs0oFU7voOkRSkUo5iYBFcNIm2icWFEOSY
+	 sRQDAaB2QIJxdbON8nfucAfm3JeDhHzJ8LfevN/pp8tClJ7tSGbfhPTQlFHMz6kJzZYQI
+	 dAo9UubM2TMTMO3UGmsCjTdCkesY22lb2Rv4M0998bFq5Rk+5lOFIPYgtqN138nrgiwpg
+	 ICgYLctlJF+i6nwiXEJQdDc1sV8Tx/5V+Cir058FH+/GPrKENxXh3GCEg8Cy9wjVqkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mMwT+jPK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="YT9F/6L6";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2204B606A31D;
-	Thu, 10 Dec 2026 15:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC541606A33F;
+	Thu, 10 Dec 2026 15:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mMwT+jPK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69D081F0092B;
-	Thu, 10 Dec 2026 15:01:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YT9F/6L6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E921F00936;
+	Thu, 10 Dec 2026 15:01:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914873;
-	bh=49IhWL+LES70Zx+jAKf2jmBxJTjSAYaVRmFHt1/nMyE=;
+	s=korg; t=1796914875;
+	bh=1clcRq51BQAkBALqX5H/Xv9oMn0csBjPgY/hXeHz2Eg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mMwT+jPKOjpULU+U2foTCKUMIWuj6CBd8wVq9x2asVHO/tJ8i5ZR8rTaAgw6b0zOi
-	 9yQ+W6dpk+TrCCEOsM9izd+gje22XBkg+lrSnun/fvsroTMAOaEBgMUgWZaaPm2qDl
-	 0Kor5mGyKMWR2t0YUVnWRyvJEp77S25Y316LURtE=
+	b=YT9F/6L6/nzlU7Ew+3ASPNwULvJzvhLHYRFtx6HvHsKO2+fGRRZT1+nTFkCE3B+1S
+	 SEWCFXMqH4Atn1fGK9V6zy/flY8YAMU66KO6xhmjFxCwh1Vp9c8gWez+TiUQgcZZK0
+	 h4Sx3o186UyLYj7agftHL2U3gd1RhDZMQ9Cy6d5A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com,
-	Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 421/592] Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS
-Date: Thu, 10 Dec 2026 14:38:12 +0100
-Message-ID: <20261210134042.948946254@linuxfoundation.org>
+Subject: [PATCH 6.12 422/592] s390/cert_store: Hold keyring->sem while reading the keyring
+Date: Thu, 10 Dec 2026 14:38:13 +0100
+Message-ID: <20261210134042.972922871@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,115 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-[ Upstream commit 06b6fbe05f5c81654815ec8d864d792a226cbdac ]
+[ Upstream commit 008b903f55eb4bdb1af77070bb93e6e1dfa9145d ]
 
-L2CAP_LE_CREDITS has no response, so an ident taken from conn->tx_ida for
-it is never released by l2cap_put_ident() and l2cap_chan_le_send_credits()
-has to free it right away after sending, otherwise the range is exhausted
-after 254 packets and credits would be sent with the invalid ident 0, which
-some remote stacks ignore, stalling the channel.
+invalidate_keyring_keys() does not hold keyring->sem while calling
+keyring_read(), which is contrary to what keyring assumes from its callers,
+and can lead to recurring bugs.
 
-tx_ida only exists to track requests awaiting a response, so a command
-without one has no business in it: every credit update allocates and
-frees an ident, and the ident is visible in tx_ida while the credits are
-in flight, so an answer to them (a L2CAP_COMMAND_REJ) is processed by
-l2cap_put_ident() like the answer to a request.
+KEY_FLAG_KEEP alone does not protect from e.g. the following call path:
 
-Using a counter that doesn't consult tx_ida is not an option either, it can
-return the ident of a request still outstanding, and a reject of the
-credits would then release that request's ident and close its channel in
-l2cap_le_command_rej().
+1. keyctl_keyring_move()
+2. key_move()
+3. __key_unlink()
 
-Reserve ident 255 for L2CAP_LE_CREDITS instead: l2cap_get_ident() never
-returns it (the BR/EDR range already ends at 128), so it can't collide with
-any request, it doesn't have to be tracked in conn->tx_ida, and a reject of
-it matches no outstanding request.
+Address the issue by guarding the critical section.
 
-Fixes: 6e1930ece855 ("Bluetooth: L2CAP: fix tx ident leak for commands without a response")
-Reported-by: syzbot+9dc8780713b11155dd74@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=9dc8780713b11155dd74
-Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-Assisted-by: OpenCode:claude-fable-5.2
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 8cf57d7217c3 ("s390: add support for user-defined certificates")
+Acked-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+[ sashal: Retained kcalloc() in place of kzalloc_objs() in invalidate_keyring_keys(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/bluetooth/l2cap.h |  5 +++++
- net/bluetooth/l2cap_core.c    | 28 +++++++++++-----------------
- 2 files changed, 16 insertions(+), 17 deletions(-)
+ arch/s390/kernel/cert_store.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index 784f28410298b..b076fceb877ea 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -48,6 +48,11 @@
- #define L2CAP_DEFAULT_ACC_LAT		0xFFFFFFFF
- #define L2CAP_BREDR_MAX_PAYLOAD		1019    /* 3-DH5 packet */
- #define L2CAP_LE_MIN_MTU		23
+diff --git a/arch/s390/kernel/cert_store.c b/arch/s390/kernel/cert_store.c
+index 8e9c0025f2dba..45de5aaca430e 100644
+--- a/arch/s390/kernel/cert_store.c
++++ b/arch/s390/kernel/cert_store.c
+@@ -18,6 +18,7 @@
+ #include <linux/keyctl.h>
+ #include <linux/kobject.h>
+ #include <linux/module.h>
++#include <linux/rwsem.h>
+ #include <linux/seq_file.h>
+ #include <linux/slab.h>
+ #include <linux/sysfs.h>
+@@ -339,13 +340,17 @@ static int invalidate_keyring_keys(struct key *keyring)
+ 	struct key *current_key;
+ 	int rc;
+ 
+-	keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
+-	num_keys = keyring_payload_len / sizeof(key_serial_t);
+-	key_array = kcalloc(num_keys, sizeof(key_serial_t), GFP_KERNEL);
+-	if (!key_array)
+-		return -ENOMEM;
++	scoped_guard(rwsem_read, &keyring->sem) {
++		keyring_payload_len = key_type_keyring.read(keyring, NULL, 0);
++		num_keys = keyring_payload_len / sizeof(key_serial_t);
 +
-+/* Identifier used by L2CAP_LE_CREDITS, it has no response so it is not
-+ * tracked in conn->tx_ida and is never allocated for any other command.
-+ */
-+#define L2CAP_IDENT_LE_CREDITS		255
- #define L2CAP_ECRED_CONN_SCID_MAX	5
++		key_array = kcalloc(num_keys, sizeof(key_serial_t), GFP_KERNEL);
++		if (!key_array)
++			return -ENOMEM;
++
++		rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
++	}
  
- #define L2CAP_DISC_TIMEOUT		msecs_to_jiffies(100)
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index d4a12a36f29f0..ca2f7095728cf 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -982,9 +982,11 @@ static int l2cap_get_ident(struct l2cap_conn *conn)
- 	u8 max;
- 	int ident;
- 
--	/* LE link does not support tools like l2ping so use the full range */
-+	/* LE link does not support tools like l2ping so use the full range,
-+	 * except for L2CAP_IDENT_LE_CREDITS which is reserved.
-+	 */
- 	if (conn->hcon->type == LE_LINK)
--		max = 255;
-+		max = L2CAP_IDENT_LE_CREDITS - 1;
- 	/* Get next available identificator.
- 	 *    1 - 128 are used by kernel.
- 	 *  129 - 199 are reserved.
-@@ -6872,7 +6874,6 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
- 	struct l2cap_conn *conn = chan->conn;
- 	struct l2cap_le_credits pkt;
- 	u16 return_credits = l2cap_le_rx_credits(chan);
--	int ident;
- 
- 	if (chan->mode != L2CAP_MODE_LE_FLOWCTL &&
- 	    chan->mode != L2CAP_MODE_EXT_FLOWCTL)
-@@ -6890,21 +6891,14 @@ static void l2cap_chan_le_send_credits(struct l2cap_chan *chan)
- 	pkt.cid     = cpu_to_le16(chan->scid);
- 	pkt.credits = cpu_to_le16(return_credits);
- 
--	/* Keeps l2cap_put_ident() from releasing ident before we do */
--	lockdep_assert_held(&conn->lock);
--
--	ident = l2cap_get_ident(conn);
--
--	l2cap_send_cmd(conn, ident, L2CAP_LE_CREDITS, sizeof(pkt), &pkt);
--
--	/* L2CAP_LE_CREDITS has no response so the ident is never released by
--	 * l2cap_put_ident() - release it right away, otherwise the tx_ida
--	 * range is exhausted after 254 packets and from then on credits are
--	 * sent with the invalid ident 0, which some remote stacks ignore,
--	 * stalling the channel.
-+	/* L2CAP_LE_CREDITS has no response so it uses the reserved ident rather
-+	 * than one from conn->tx_ida, which would have to be released right
-+	 * away or would be exhausted after 254 packets, and could otherwise
-+	 * collide with the ident of a request still outstanding. A reject of it
-+	 * can't match any request either.
- 	 */
--	if (ident > 0)
--		ida_free(&conn->tx_ida, ident);
-+	l2cap_send_cmd(conn, L2CAP_IDENT_LE_CREDITS, L2CAP_LE_CREDITS,
-+		       sizeof(pkt), &pkt);
- }
- 
- void l2cap_chan_rx_avail(struct l2cap_chan *chan, ssize_t rx_avail)
+-	rc = key_type_keyring.read(keyring, (char *)key_array, keyring_payload_len);
+ 	if (rc != keyring_payload_len) {
+ 		pr_dbf_msg("Couldn't read keyring payload");
+ 		goto out;
 -- 
 2.53.0
 
