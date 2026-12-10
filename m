@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914954;
-	b=xBDX4nGdzW6ZPnW7/WStZymnffqiM8V6mNFRyLLwPJIrfL68g81iWoXsPrv+R1T7zxBM
-	 juSWBj+kiiRfuF3ussARkKK4UHJ8PvtYpODVcCvZfJpWoX27IhJkEFc2D7wWonaQcrWuE
-	 ojGDsdpEozy+n1l4iixAZ6rwmfCtme0vdzw+4lCm7GQ6SjLhrAOfYeoTrMkooI8MamPYk
-	 gi2dmkuusZ7A19QAjgYa8mkuY0m6ICNBGrraQQO5hed67zj+I8nPoVx3rCdADBY0/3dKz
-	 LWj8k+IC28X/BQiw62Mj86bQVcyWSRhzF1s6OzzLh8FMBZ3VRUBM12uNc62Q5eEAcEA==
+	t=1796914956;
+	b=bovkI1OQlJvkn5FCBkEliHXwiLL724xYcm/9Jzg+Im0NkTXBiCou6+Wp7a9u5lQsOgva
+	 F3j8PVXKbGbjHgbhoTcmQA8WArzaOtlsNcuiXUiIyHO2b/kYBtznl+OKG1gL9j6D4qFG/
+	 ppelzIBnmPxrwWeLinu4cmO/q8Z4rvpskJdMF5Cs4erq5w2P/OfqTxbXodJ1fS4kgJG2Y
+	 wfsWnNkE4RD4urQ24Mlah7PPjjWY21dAkwsS6kTdf1HZ33t5OQYGLAPlt5YgehyLH71Jf
+	 SCyOXTCra5D+Ce6032eX/CU/+el95zpGU/brersBXaJxRerr9jgEJWnDjFZBMmpM0mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+24rgCfZXOlr+VXxEeCydc04GaDqdz6YddllnGY4A5M=;
-	b=4Iq/PFyrgDcdM02euENC/CCRdYQ3M60gJBZg4OogVem7BEwl1Xu5ThD7X9r9Mrcr5Sut
-	 4NSG8tKC2cEzPZcu2x/TsraTSOTd/gBxF4J/XA6xlFn+brl3rVZJFPkYDB0QqTa7czSV6
-	 5GVOj10A1A0Upiy5vtADTN4OT7nhbnF7kAh9YAzfnLZp1CSNc7enNwz0IsVD17O8uSu1l
-	 jTGtC8q85aPgcKGy2/2u2XEIO2mToURWiySI/l4OW7fPgUkk9xXJNUZg69vlnkGOd3upR
-	 o20l5D8SyS6SYvwgTlvtErC0NOnqUBnSn6KXXmRE3z7stGh2gu52Bt7RHfbRABONaIg==
+	bh=Fw7L3MW+NvSqFSu8ZEqzdhKTDRgSmPoXQjhCTEWVj+k=;
+	b=NuLA9MXLSANOGDXhfkRorduufVVPEyqrzEZS3bv7qN0BX++PqHCcxFAGPCYxCNKBY767
+	 pQ9l04evn7JEs992THSOHFEJ2pkTvPvPZUMTpm5kKtkhnAVUCdFUYv4sJVqGZVmlXg6iv
+	 yGsFaG2dg8b0QEZJYsTya6b7p1Dr27qawFOy8BFs/ZUzxfp42uF0/NtMKujf4XbZipwQt
+	 Q6tXjIMxjm5vmEJxhw5BwGULRNHBN21GNtpI4TDKpcP0L5aM7f7ZKWHyrukwLFaPNmk0X
+	 Miyl+pmj4XSZT4YWJg71dA4LD7uQ/z2YXf+JFp502P+x19Gzm9kifp8QVgAhWUGXNhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4mBiAUl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lv343NNI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E674C606A695;
-	Thu, 10 Dec 2026 15:02:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE49606A327;
+	Thu, 10 Dec 2026 15:02:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B4mBiAUl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4916D1F0092B;
-	Thu, 10 Dec 2026 15:02:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lv343NNI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CA881F00A12;
+	Thu, 10 Dec 2026 15:02:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914953;
-	bh=+24rgCfZXOlr+VXxEeCydc04GaDqdz6YddllnGY4A5M=;
+	s=korg; t=1796914956;
+	bh=Fw7L3MW+NvSqFSu8ZEqzdhKTDRgSmPoXQjhCTEWVj+k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B4mBiAUlB+8wUcsNwvPwBFLxt7+9RZi/scaGjJXUeEV5v/5HIi+Ypk8+f7JkKk5hb
-	 GrfpcTj2PPOVb3RUMifHwBSNebYhc5CEkcZ/UA4t5uBGnL35osBdq9ipLBcfkam3IQ
-	 EC5mtlM+lQbc/1Ob9zGjBt37fl4kXEpiGwtpN4X4=
+	b=lv343NNIjCFwjJuvtfetHsc7mL2AiumdRdZMByrcxBJUgme7T5TLl5DMRaj+9v7di
+	 Eoi6NGezOF8c/xZ0z7Xvm+W+Wd3bbrM3vDFIoDOmzzsYXS+JooWGDgoWALQzbB0eQo
+	 qfA0o9LodvagMjAOB8piv3cNgG3kI0PQ5rqrJJHY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 451/592] bpf: Leave nothing behind in the frame of bpf_throw()
-Date: Thu, 10 Dec 2026 14:38:42 +0100
-Message-ID: <20261210134043.698675819@linuxfoundation.org>
+Subject: [PATCH 6.12 452/592] bpf: Check the attach type when a cgroup link gets another program
+Date: Thu, 10 Dec 2026 14:38:43 +0100
+Message-ID: <20261210134043.723119834@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,74 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 86cedb416c4651dde27cfb8142541de8dd2801d9 ]
+[ Upstream commit a5e757f6cb34e1be0700359a02567722bcbbf6e3 ]
 
-bpf_throw() does not return. What is kept for the return stays behind.
+BPF_LINK_UPDATE compares only the type of the program. A program that is
+verified for one hook runs in another one. In setsockopt the result of
+bpf_get_retval() is an errno, in getsockopt it is any int.
 
-With fexit on bpf_throw() the trampoline is never freed. With kretprobes
-and function_graph the next traced function up the stack takes the
-return address of bpf_throw() for its own. Mark it notrace and
-NOKPROBE_SYMBOL.
+Check expected_attach_type, as the attach does.
 
-kasan_unpoison_task_stack_below() takes the stack for aligned to
-THREAD_SIZE. The stack for interrupts of x86-64 is aligned to a page.
-A program that throws in softirq can leave the redzones of bpf_throw()
-there:
-
-  BUG: KASAN: stack-out-of-bounds in stack_trace_consume_entry+0x14e/0x170
-
-It is the only frame with redzones that is skipped. Do not instrument
-it.
-
-Fixes: f18b03fabaa9 ("bpf: Implement BPF exceptions")
-Fixes: ec5290a178b7 ("bpf: Prevent KASAN false positive with bpf_throw")
+Fixes: 0c991ebc8c69 ("bpf: Implement bpf_prog replacement for an active bpf_cgroup_link")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-14-alexei.starovoitov@gmail.com
-[ sashal: Adapted the stack-unpoisoning removal to the older kasan_unpoison_task_stack_below() call. ]
+Link: https://patch.msgid.link/20261125032938.670542-18-alexei.starovoitov@gmail.com
+[ sashal: Used link->type for the comparison because link->link.attach_type is unavailable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ kernel/bpf/cgroup.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index af00019b53880..017139af61cc4 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -22,7 +22,7 @@
- #include <linux/security.h>
- #include <linux/btf_ids.h>
- #include <linux/bpf_mem_alloc.h>
--#include <linux/kasan.h>
-+#include <linux/kprobes.h>
+diff --git a/kernel/bpf/cgroup.c b/kernel/bpf/cgroup.c
+index 4439957fe8827..d445507f6682f 100644
+--- a/kernel/bpf/cgroup.c
++++ b/kernel/bpf/cgroup.c
+@@ -1015,6 +1015,23 @@ static int __cgroup_bpf_replace(struct cgroup *cgrp,
+ 	if (link->link.prog->type != new_prog->type)
+ 		return -EINVAL;
  
- #include "../../lib/kstrtox.h"
- 
-@@ -2837,7 +2837,8 @@ static bool bpf_stack_walker(void *cookie, u64 ip, u64 sp, u64 bp)
- 	return false;
- }
- 
--__bpf_kfunc void bpf_throw(u64 cookie)
-+/* It does not return. What a tracer keeps for the return would stay behind, redzones too. */
-+__bpf_kfunc notrace __no_sanitize_address void bpf_throw(u64 cookie)
- {
- 	struct bpf_throw_ctx ctx = {};
- 
-@@ -2847,14 +2848,10 @@ __bpf_kfunc void bpf_throw(u64 cookie)
- 		WARN_ON_ONCE(!ctx.aux->exception_boundary);
- 	WARN_ON_ONCE(!ctx.bp);
- 	WARN_ON_ONCE(!ctx.cnt);
--	/* Prevent KASAN false positives for CONFIG_KASAN_STACK by unpoisoning
--	 * deeper stack depths than ctx.sp as we do not return from bpf_throw,
--	 * which skips compiler generated instrumentation to do the same.
--	 */
--	kasan_unpoison_task_stack_below((void *)(long)ctx.sp);
- 	ctx.aux->bpf_exception_cb(cookie, ctx.sp, ctx.bp, 0, 0);
- 	WARN(1, "A call to BPF exception callback should never return\n");
- }
-+NOKPROBE_SYMBOL(bpf_throw);
- 
- __bpf_kfunc int bpf_wq_init(struct bpf_wq *wq, void *p__map, unsigned int flags)
- {
++	/* See bpf_prog_attach_check_attach_type() */
++	switch (new_prog->type) {
++	case BPF_PROG_TYPE_CGROUP_SKB:
++		if (!new_prog->enforce_expected_attach_type)
++			break;
++		fallthrough;
++	case BPF_PROG_TYPE_CGROUP_SOCK:
++	case BPF_PROG_TYPE_CGROUP_SOCK_ADDR:
++	case BPF_PROG_TYPE_CGROUP_SOCKOPT:
++	case BPF_PROG_TYPE_LSM:
++		if (new_prog->expected_attach_type != link->type)
++			return -EINVAL;
++		break;
++	default:
++		break;
++	}
++
+ 	hlist_for_each_entry(pl, progs, node) {
+ 		if (pl->link == link) {
+ 			found = true;
 -- 
 2.53.0
 
