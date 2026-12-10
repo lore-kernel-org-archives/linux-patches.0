@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915547;
-	b=AfOCi04rVVzT/WY1ef/20+dPIKqUNA1xmpVvtW06EEJoT6WllDQFLokazjYosmoVqcmh
-	 jyJrvr6UK3ezUSjGQqwD39ETXU78OBxeT711imiUPOz3i2p/3AjaVNF7yiLNRNfjmaYXb
-	 ATdEWQq9Q58YQcgf7PJdoyn09bAhJpuErPDAPyTUj/QK4gDB9SSOiMZsDle9rIQYPNpzx
-	 0JRFYIzpIhZSfq9R1Ps1TgQ9vFcs3I7xx6iMf0JjGsV9Z91+nFgqS2w7a9p2FPIFzns41
-	 /IQHZ5bANwQd4sAG3/xI2XrMf1RgfJLwCVS9Bzb7cXNiiDmHsbzQukbILu/3NKbHaqQ==
+	t=1796915550;
+	b=jpH0XVMU2TJYBRNL+sh/71PkA+5iiOClwDw/9sl7jOyNMseFQAoYaQHp8jy1kdU/JSBd
+	 GXmfsX1gLlkRngoTP55umtFunc3MyN9MGUOBRrNYzfoj1j/OwTrOe8xlfwk2fXeCVnHwP
+	 uOAvUsPKIekpcsiWxJWNKqNEjOfLgJa4KZyag/jxeJrrqlGdzxpM1cp50DtSTOcx03BGU
+	 jyGs4k/706pvcyHiVJBubh/JOpsDpTvyPXbH3UhbRRRjYRDzGRPNFOF79I1B817qS05qw
+	 hejW4AW/DwuQBqgYRUDdGbe47Sn8V7eUHxl6dAovxemmUId5RRWJWkYaNNGpAjcs72g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915547;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NJOJa+BsJDbi09VaaSxEZYHJCKn9PxhvlRduiBsyj0o=;
-	b=IjaEWPB07HKhMyZUwh7sAzbFw99fm5DqQR2IC1i1MbS/81E9uMOmTjcWgrIJdBbf+1+e
-	 pQ9woA4OqQLJfOxLsefqXkgLtILCaawfcLSYc6s2kTv4M/pFOH3Y6MuA7kyQaF1+DXDq/
-	 vVM4egFs2NBd1UqF/5DmRljBMaiI4ToWfJqFJTNPmyjy0VvJlL9CRvriw9IdB1IfIgjYX
-	 yDNtuh6wj+6cTBkUSpf3Y/tTsdb06apU/VQoCpvacEtjfxSP2dKxw+5b3V590tKEESypV
-	 2wpx/vcYx5ZQ4OKaavMjRFs9gvjJLi/MinXJ7A1dd88Z8ovQbYvp/S9BnWz8bG1TgXA==
+	bh=ebPlo+KBkSbZJYzJGfsduKoTNruyw0o1A1Ogpxhhqwo=;
+	b=xmN7+Bp6PKpHwx3JZK/QPZkfLvnOKF7CZe3CAgAcrTFuWjR54gBTofjkrwXFikY5C+Ep
+	 2ZRXcnw7UP00tAtIwMS8wmPBkzGycibsuq5WJ53d+6xJoSbhMjwo3Fw3FMPlKZ8+kOsBh
+	 bgFDBpVRXEWab092lLLNlmKpLxvewqFl7Ql7CgdQ3k8q8ihlZM/3mmZ9aqopjPJyLK8XP
+	 474aGXfSY6PKaQcuV0FWgkWRf+xiKt+GLzo+M5v1kfR2McGIi3CnhuGYin4QeWed7Cm55
+	 NwWvDQ7e4G2oAafRVwv49GDghPg1MrFlMrFgmcAWGjmgTbiqxIKBQGUYgOERmybk2cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RfTbE2n5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v4w36V++;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F78606A31A;
-	Thu, 10 Dec 2026 15:12:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40804606A31A;
+	Thu, 10 Dec 2026 15:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RfTbE2n5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C99031F0092B;
-	Thu, 10 Dec 2026 15:12:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v4w36V++
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968BC1F0092B;
+	Thu, 10 Dec 2026 15:12:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915547;
-	bh=NJOJa+BsJDbi09VaaSxEZYHJCKn9PxhvlRduiBsyj0o=;
+	s=korg; t=1796915550;
+	bh=ebPlo+KBkSbZJYzJGfsduKoTNruyw0o1A1Ogpxhhqwo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RfTbE2n5tXQj8moZkdGHMFRmNeZNbcjofHKjKH3qezQan65+cN7DVRF8Ai4UpVj5T
-	 lxrU8c4RDizSnB2xcUA88vX7SiUflZcHHwWZxZBqIio9J7/90s/JYLTq15TuUFHxsO
-	 Y0fDNYtz9IrE6auO1oSjeLGgqgaQBFpefD0teVWQ=
+	b=v4w36V++ze9neDQZlABsBucbkC5N+EftoNbL9AjkDdnWiZ4NNUI74MCxN423iZpQc
+	 qUzUGRfyIDJ5VBaggFHo1owJZel18n32mjfZrfRBxKWXYnuT6PBg3sgx8U13i0dHuS
+	 MWxE1H34W5Dc5/XKQjkulmSdG5Yp6hrgXLJ9/1TA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 073/502] io_uring: free the ring after a grace period
-Date: Thu, 10 Dec 2026 14:33:41 +0100
-Message-ID: <20261210134025.109695669@linuxfoundation.org>
+Subject: [PATCH 6.6 074/502] io_uring/filetable: dont install O_PATH files
+Date: Thu, 10 Dec 2026 14:33:42 +0100
+Message-ID: <20261210134025.136299284@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,94 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit 0e433c705aff3846356f402e8b054d6e4ebbdbe0 upstream.
+Commit e49d115878796b7b7f77f821d67b7b2f7ccaf400 upstream.
 
-On !PREEMPT_RT, a task that removes its tctx node on exit or exec can
-race with the exit work of a closed ring and cause a use-after-free of
-the io_ring_ctx.
+IORING_OP_FADVISE with POSIX_FADV_WILLNEED on a fixed file that was
+opened with O_PATH can dereference a NULL pointer in the readahead code
+of the filesystem.
 
-A mutex has to stay allocated until mutex_unlock() has returned. But
-io_uring_del_tctx_node() holds no reference on the ring, only its node
-on ->tctx_list keeps it, and io_ring_exit_work() frees the ring once it
-has tctx_lock and finds the list empty. If the exit work has queued as
-a waiter, it can get there while the unlock still needs the mutex:
+The opcode handlers are written like the system calls that they mirror,
+which get their file from fdget() and so never see an O_PATH file.
+io_uring has to keep that true for req->file. io_file_get_normal() does,
+with fget(). io_file_get_fixed() checks nothing, so a fixed file table
+must never hold an O_PATH file. The register and update paths take their
+files from fget(). But a direct open, IORING_OP_OPENAT or
+IORING_OP_OPENAT2 with sqe->file_index set, installs the file that
+do_file_open() returns, and io_install_fixed_file() refuses nothing but
+io_uring files.
 
-    io_uring_del_tctx_node()        io_ring_exit_work()
-    ========================        ===================
-    mutex_lock(tctx_lock)
-    list_del()
-                                    mutex_lock(tctx_lock)
-                                      lock wait_lock
-                                      set MUTEX_FLAG_WAITERS
-    mutex_unlock(tctx_lock)
-      clear the owner
-                                      __mutex_trylock() succeeds
-                                      unlock wait_lock
-                                    list_empty() is true
-                                    mutex_unlock(tctx_lock)
-                                    io_ring_ctx_free()
-                                      kfree(ctx)
-      lock wait_lock
-      waiter = lock->first_waiter
+With O_PATH, do_dentry_open() returns before it calls ->open(), so
+file->private_data stays NULL. generic_fadvise() has no check of its own
+and starts readahead with that file, and fuse_send_readpages(), for one,
+dereferences file->private_data.
 
-Each node used to hold a file reference that was dropped after the
-unlock. Commit eebd2e37e662 ("io_uring: don't take task ring-file
-notes") removed it, and relies on the exit work to wait for the nodes.
+The fix used here is to refuse O_PATH files in io_install_fixed_file()
+as well, so that a direct open gives what an open followed by a register
+gives.
 
-The fix used here is to do the unlock inside an RCU read section, and to
-free the io_ring_ctx only after a grace period.
+A direct open with O_PATH now fails with -EBADF. Until now the slot
+could be turned into a descriptor with IORING_OP_FIXED_FD_INSTALL,
+passed to another ring with IORING_MSG_SEND_FD, and used with
+IORING_OP_FGETXATTR and IORING_OP_FSETXATTR. No program that does so is
+known, and a fixed file can't serve as the directory of a lookup.
 
-Fixes: eebd2e37e662 ("io_uring: don't take task ring-file notes")
+Fixes: b9445598d8c6 ("io_uring: openat directly into fixed fd table")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/io_uring_types.h | 2 ++
- io_uring/io_uring.c            | 2 +-
- io_uring/tctx.c                | 3 +++
- 3 files changed, 6 insertions(+), 1 deletion(-)
+ io_uring/filetable.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/include/linux/io_uring_types.h b/include/linux/io_uring_types.h
-index 302552d8def15..5ba3737c47258 100644
---- a/include/linux/io_uring_types.h
-+++ b/include/linux/io_uring_types.h
-@@ -364,6 +364,8 @@ struct io_ring_ctx {
- 	struct llist_head		fallback_llist;
- 	struct delayed_work		fallback_work;
- 	struct work_struct		exit_work;
-+	/* the ctx is freed after a grace period, see io_uring_del_tctx_node() */
-+	struct rcu_head			rcu;
- 	struct completion		ref_comp;
+diff --git a/io_uring/filetable.c b/io_uring/filetable.c
+index aa9f0abcd8eea..802a45c6ee746 100644
+--- a/io_uring/filetable.c
++++ b/io_uring/filetable.c
+@@ -73,6 +73,9 @@ static int io_install_fixed_file(struct io_ring_ctx *ctx, struct file *file,
  
- 	/* io-wq management, e.g. thread count */
-diff --git a/io_uring/io_uring.c b/io_uring/io_uring.c
-index 056c8a27df147..78b336e750612 100644
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -3155,7 +3155,7 @@ static __cold void io_ring_ctx_free(struct io_ring_ctx *ctx)
- 	kfree(ctx->cancel_table_locked.hbs);
- 	xa_destroy(&ctx->io_bl_xa);
- 	xa_destroy(&ctx->personalities);
--	kfree(ctx);
-+	kfree_rcu(ctx, rcu);
- }
- 
- static __cold void io_activate_pollwq_cb(struct callback_head *cb)
-diff --git a/io_uring/tctx.c b/io_uring/tctx.c
-index 63c97eec3038d..9845bbd7551be 100644
---- a/io_uring/tctx.c
-+++ b/io_uring/tctx.c
-@@ -180,7 +180,10 @@ __cold void io_uring_del_tctx_node(unsigned long index)
- 
- 	mutex_lock(&node->ctx->tctx_lock);
- 	list_del(&node->ctx_node);
-+	/* keeps the ctx until the unlock is done, see io_ring_ctx_free() */
-+	rcu_read_lock();
- 	mutex_unlock(&node->ctx->tctx_lock);
-+	rcu_read_unlock();
- 
- 	if (tctx->last == node->ctx)
- 		tctx->last = NULL;
+ 	if (io_is_uring_fops(file))
+ 		return -EBADF;
++	/* Registered files come from fget(), which refuses these too */
++	if (file->f_mode & FMODE_PATH)
++		return -EBADF;
+ 	if (!ctx->file_data)
+ 		return -ENXIO;
+ 	if (slot_index >= ctx->nr_user_files)
 -- 
 2.53.0
 
