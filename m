@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910324;
-	b=ArhFunhU5QUgXZ+FlkN6gFXTgGcn+1eD4lmM3gVxCySuEpUTiO+Q6RszyFdREKYSlkwU
-	 XrWv3hmI1EBNtyx3DlCs3OqHcHoJsFtURXtGQ8wFtplAWIUat4mGud5X2cD0A1jidYJTA
-	 QrjYlcbAZ0A62qKgaXUEumgQC/HCqswiGuro3D5WNlhV1tbD/U1k8SwIqS1BFfGrDISlB
-	 JycOsHJFgS58dqYQOGLSbaiuAxPFUKRH9Wh3UllLP23d/NmY2xtbtHuiPBLOLmbnuP6le
-	 6YFwPd0zXXlda3KiHS1TD3smQZ8SxzZult5qsfZzAruNKqQ8l3u9aDIn8HxZ5x2yNJQ==
+	t=1796910327;
+	b=421R6MxH50+chN19zWun6GIY9nimBGAQqOfgetFOheHngvA4e+19mCzTjSNy8vJuCHYL
+	 glksbl5ZbmLDBmZiEds+Z8VQ9FwvrI3yB+jIKGKobs1o7uh0gJgCSwNsKj/1hfkpjaiOE
+	 FlCrg2niGd3Sjuyh/bPtu/vUiehnp2KOCHjaWbbjB8cTALIsb8z3J4Xuf1qLlvQrG6f4O
+	 g7L3+uHhTvXh0XYhe5oFr97OIg7FK7EKWsVPNIkUDAx9tv6KQ8FhPilAfXMrgVd9sCv4a
+	 cTHrHzahtw0zHEsWC2ojRoG8BL2UGJiKOeKWdXWa9qmiPBHc4jmreZeHApr82UdsaXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SFWtHVGKU4G75Sw/5klUorAamYqbEplDD/Ac6jyk6Ak=;
-	b=TYdVw6Q6bWGTBKGdt06yF1TSzToH8gEiEh8R2BpfA4Je2p8Trjx6K6Ada8HuF8JOO6t4
-	 8kDcTMWE0X1xJ4d1wnnrYNvLJfWKFjOp41hS3KxvQL7C/Byco0vaLQTFkhf3lBv/6gNOT
-	 6wtBTg508etDLsc3aPyYmGJTyV5n87mTuJLNkBBfpb8S1aXAIMgVZglRlZz9yzusNc4GW
-	 Z8XuGtU70myYcG0p038SBdLUSETn233KthHfFCbcEzFPDmz9ia15AbMW9IO2ovhwfBWg2
-	 G8z7yt5L+nLA1G4ldMP6jL7Y1CGuqWWcsS+Zn4O7XiR1Ip3qkph1mKocivhbgVyB5JQ==
+	bh=ioG9o15v9EsXYqU4czhNug39+cGHrk6COLsKLcXFnKY=;
+	b=kKVHT0YLKupcM0A5B6KaxosstAk53lOqWOFD6jLdtlFv4YqjXJmf58pqdOuoKaWcosSx
+	 e7Dw4MNBHPwLqnkJFh+BU+F1m564HY3jrs4nyBhMaF8p9hHfl6SC6bdLeId3MOBFW8P+p
+	 EZsbHB8s/TsRmwbYlJPsyQ9NAQvXExElSyMpioWGiKzqEoxcpl4Y0POrkPfMrJ4gSfxRX
+	 CRi+T2JSEP/l+TtghRmps4JfoHmi7s3rKVRIwkwfYGrxMjHXCpQyyO+yMsBARwJRPeaWO
+	 7UsYu0NIrPOU7b2ZdXDWhkyDnXCA3nRj48xH6p5EL+Ze9DYGlWIWSGlq+hhnh1x1qyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WqisaXg5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pG0U6kcP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0703606A329;
-	Thu, 10 Dec 2026 13:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 946A1606A325;
+	Thu, 10 Dec 2026 13:45:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WqisaXg5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 176FC1F0092B;
-	Thu, 10 Dec 2026 13:45:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pG0U6kcP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62091F0092B;
+	Thu, 10 Dec 2026 13:45:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910324;
-	bh=SFWtHVGKU4G75Sw/5klUorAamYqbEplDD/Ac6jyk6Ak=;
+	s=korg; t=1796910327;
+	bh=ioG9o15v9EsXYqU4czhNug39+cGHrk6COLsKLcXFnKY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WqisaXg58faNM4Tti/MEIR8cej6vKWxFOe3ej1STv9dcfEyV+IDFNeToaDnhLWuv8
-	 651ut1O36bjgZRLBBP5DWnDb6JyDgcGMTejHAAh8MRKPyUJoChC7CT7qu/oaDWZImq
-	 Y7VCxiuay/+lx8rfkJK+qiJ4570q3SaJ834QGnvs=
+	b=pG0U6kcPQU5TM88bhrRUD4VRazsetZcxkDX5jVPx23OcoWcmD9xV8IcFKoRivJiPw
+	 zPLsWN+v1dbY1IgtHWUL8Nw2uvUTHu2gLkHhxQIKeUN1RBAfnmD4Ji4s78blEwcYB9
+	 xbHVm8W/3b6G0J5b429DwkrWsweu/5bNiaXR3TdA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrea Parri <parri.andrea@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 035/509] io_uring: close poll activation race when enabling rings
-Date: Thu, 10 Dec 2026 14:33:02 +0100
-Message-ID: <20261210134024.205759437@linuxfoundation.org>
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Martin Schiller <ms@dev.tdt.de>,
+	Paul Moore <paul@paul-moore.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 071/509] net/x25: inherit the listening sockets security label on accept
+Date: Thu, 10 Dec 2026 14:33:38 +0100
+Message-ID: <20261210134025.225182329@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -67,67 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Parri <parri.andrea@gmail.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Commit e20a070b2a2ba35411251850c8969c1ac1838433 upstream.
+commit c972b41fe1a548842a262f6ea2bc5efcf413c0a3 upstream.
 
-An epoll waiter can hang with completions pending when polling a
-disabled SINGLE_ISSUER ring races with IORING_REGISTER_ENABLE_RINGS:
+x25_make_new() creates the socket that accept() returns by copying
+fields from the listening socket, but it never clones the listening
+socket's LSM security state -- there is no security_sk_clone(osk, sk).
+The accepted socket therefore keeps the security state that was newly
+allocated for it in x25_alloc_socket(), instead of inheriting the
+listening socket's security state.
 
-        CPU0                            CPU1
-        ----                            ----
-        io_activate_pollwq()
-          submitter_task == NULL
-                                        submitter_task = current
-                                        wq_has_sleeper() == false
-        poll_wait()
+Other accept paths (bluetooth, tipc, vsock, iucv) call
+security_sk_clone() for this. Do the same for X.25.
 
-Neither side retries the activation.  The activation flag remains
-clear, so completion and deferred task work paths skip poll_wq wakeups.
+Found with a static analysis tool and checked by hand.
 
-Cure this by registering the poll waiter before trying to activate
-poll_wq.  The full barrier in poll_wait() pairs with the barrier in
-wq_has_sleeper(), which ensures that either the poller observes
-submitter_task or the ring enable path observes the waiter.
-
-Tested in a 2-vCPU x86-64 KVM guest with a reproducer that races
-EPOLL_CTL_ADD on a disabled ring against IORING_REGISTER_ENABLE_RINGS.
-v7.4-rc5 missed the wakeup in each of three runs, at iterations 177,
-505 and 26826.  With this patch, three runs of 100000 iterations passed.
-
-The bug was found with the help of an LLM, which was also used to write
-the fix, the changelog and the tests.
-
-Fixes: bca39f390585 ("io_uring: add lazy poll_wq activation")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Andrea Parri <parri.andrea@gmail.com>
-Link: https://patch.msgid.link/20261204174710.131485-1-parri.andrea@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Acked-by: Martin Schiller <ms@dev.tdt.de>
+Reviewed-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261123-x25-v1-1-4432d3892f8b@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/io_uring.c |    9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ net/x25/af_x25.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/io_uring/io_uring.c
-+++ b/io_uring/io_uring.c
-@@ -2370,13 +2370,14 @@ static __poll_t io_uring_poll(struct fil
- 	struct io_ring_ctx *ctx = file->private_data;
- 	__poll_t mask = 0;
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -601,6 +601,7 @@ static struct sock *x25_make_new(struct
+ 	sk->sk_state       = TCP_ESTABLISHED;
+ 	sk->sk_backlog_rcv = osk->sk_backlog_rcv;
+ 	sock_copy_flags(sk, osk);
++	security_sk_clone(osk, sk);
  
--	if (unlikely(!(data_race(ctx->int_flags) & IO_RING_F_POLL_ACTIVATED)))
--		io_activate_pollwq(ctx);
- 	/*
--	 * provides mb() which pairs with barrier from wq_has_sleeper
--	 * call in io_commit_cqring
-+	 * The poll_wait() barrier pairs with wq_has_sleeper() on the CQ
-+	 * wakeup and ring enable paths.
- 	 */
- 	poll_wait(file, &ctx->poll_wq, wait);
-+	/* A stale flag only causes a redundant activation attempt. */
-+	if (unlikely(!(data_race(ctx->int_flags) & IO_RING_F_POLL_ACTIVATED)))
-+		io_activate_pollwq(ctx);
- 
- 	rcu_read_lock();
- 
+ 	ox25 = x25_sk(osk);
+ 	x25->t21        = ox25->t21;
 
 
