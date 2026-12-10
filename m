@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914789;
-	b=VXPupVS6JVV+NQLCHy4zKkA4AjR1hXudomdNprxoZdO5HtpvM2ad/BARvJo1Rc4TiMjl
-	 4ijkGzD5+w7hTO/oq1PgzglTn90wKgG3Ch5Wn8wqSOgNG0ZqGRCzR0D7u+FYaOhxrWa0s
-	 v2iYmerkVrlBKZ6GRX4iwTjgsanaebILQBOWTPkbtMKhb7vjm0YYHiPLXmQJv1byT7WNg
-	 rt8BAq3aNeFlGFivS61TMXJNpGmI6HmKTx1vwhS1c5pv5cw3bFM8m9RLsrBS8GGbQX781
-	 UPNpSHTBDtHx+JYe23m3FvdzqcpyqqGedxKU5Qe7tfc1zqHGAxmWIugJt8FB1caTsKQ==
+	t=1796914792;
+	b=JlW9wWo3f1PlpscWsHP38t/WCk6dAFU4wDqiVgbo7o+sHcpQCWuykHCkk6Qzdb4ejulo
+	 Z7D4bjC+vYwqAWDoTRFPq0RcAmt6IVZqIcDHf5a8Rc/nX7H6hKAnP9eLMXHeu9k7sDUN0
+	 AVBIh1AN4is5Ty+QhK9DNuY32tdjkm5EvbXIDA4cX2KN3Zf46cJg9ZTBCRV6F3gn/pdzs
+	 9Q2Act7h/mmvjG4NT2uO0ajNnR/Fna3ZR3Kf9y2XTay3FydvTEkMiBbiT0ChOalvPAOTJ
+	 GQEQ4nLFY0zUYn7eZYswPJt32JnO5x96YTZ9tzKm28GrDcDEw+jDROymeazniDxtfKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914792;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=66G1lQxoaYLJkt9sNx3aaTwAiIYWIhKDxv23q/W1JO0=;
-	b=2hQ1XGIH2WQdqG8QEqUEdIBbGS24F5X1DcghhyL2q9DXZYHtNRrsEY0ERmJATkpJ09E6
-	 Y1WdkSKF0CiDSek8g4mabSCqXPmROtDkodf3mVXUbTFdwrvTdt61F8PQ6MQWeFK92X+Ek
-	 7NHyB0jgl53nJEO5BXdy+AZX/V6O4frPe+PxPBlxiMEAnakI8PFeatV/zxBU7MGBpwYyF
-	 yy95AHGa94HnhBkJ3QSyIBVQSCyBXUq7GlL/Zw2Ijo/AZJ6CCJSy5e711HtI2+eyqX3uY
-	 HZ3XxVeUe8FvaaRH8yla8eUn4++PrUxWvtn2YknnJDqNoHfQgUKvNXn/syy8OH8T8tg==
+	bh=f2JJaZwlUlmQZvAfgIrsnYwVwjf3p/c7zbhzxpTYaWE=;
+	b=lWTDfbjXdsnFRcQu+c1fCzFtzwjqQZG2wDeojcw96gibYNsfUQa5fh6lI1eZp4dDn6DL
+	 xfE1JUFeDQlep+2NnFDnKnc+rDQgNe/ILG5ECtw1qFUzwnZ30+Is0az7ZCFWAxa0PXNFN
+	 HCqzNP8dGBOeqX1uBAOfh86MDMH+F5g2rai+A+rzntaUWNz19AIX+7mjiZ0lUtWX+qskp
+	 p1GJckPzbZsUI4aQq23DOa+swCicdwhL4r2P1TRs6v73pMJubRmGTTU7fff9CvvLdNX4J
+	 /HCcn6D6SmLW2ZeLJA6qcPbpz8P0eNYccUPXRgG1Dg8BI5HWbrK4/+otMvSGvBNkkJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ApfK1SmW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ijeHFz06;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8207B606A33F;
-	Thu, 10 Dec 2026 14:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9806C60A2622;
+	Thu, 10 Dec 2026 14:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ApfK1SmW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935E11F0092B;
-	Thu, 10 Dec 2026 14:59:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ijeHFz06
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EFE81F0092B;
+	Thu, 10 Dec 2026 14:59:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914789;
-	bh=66G1lQxoaYLJkt9sNx3aaTwAiIYWIhKDxv23q/W1JO0=;
+	s=korg; t=1796914792;
+	bh=f2JJaZwlUlmQZvAfgIrsnYwVwjf3p/c7zbhzxpTYaWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ApfK1SmWmI2I71U590yyAPuEN/lFZV3yIPbRA6enPZtfzDPxd93gARznR5lQfw+No
-	 gojbUWeHnHQ/DcLcC5F8fvflr6K2+TO1MDaYkw2CBI8Q+6Gpj5D5+EZPKiW6A3oYe6
-	 4tgmbD7ZJzkoBsBbPx14W53uHBFTQhKSrE/MeID4=
+	b=ijeHFz06XoaCFiQXhZurj/HfIfV684PEWOiIKoO5Jt9GULDPNFyBUNqNpr/Y88VFu
+	 AD9s8CfUsIl/6lb5F3wWH8f1Ax29sp+nkN8Y740okyuOd8qM3kFzaYXrJyHTDuVngx
+	 UeYfLY2rYk6tazzKbfYHktBzR+YIBHCohkEhK/30=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vladimir Petrzhikovskii <vladimir@dfb.sh>,
-	Baochen Qiang <baochen.qiang@oss.qualcomm.com>,
-	Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 355/592] wifi: ath12k: dont advertise EHT-MCS15 to firmware unless we support it
-Date: Thu, 10 Dec 2026 14:37:06 +0100
-Message-ID: <20261210134041.373765817@linuxfoundation.org>
+Subject: [PATCH 6.12 346/592] ASoC: rockchip: Standardize ASoC menu
+Date: Thu, 10 Dec 2026 14:36:57 +0100
+Message-ID: <20261210134041.157112752@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,95 +69,146 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+From: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 
-[ Upstream commit 83d689bbe8f90ce39961bcc3a64f2ca2ec184019 ]
+[ Upstream commit cae3cc435db56f2896be1d114952b4da0ac2eda8 ]
 
-ath12k_peer_assoc_h_eht() copies the peer's EHT PHY capabilities into
-the WMI peer assoc command as is, including the EHT-MCS15 support bits.
-Firmware rate control enables EHT-MCS15 for TX whenever those bits are
-set, without checking whether the local PHY supports MCS15.
+Current Kconfig menu at [ALSA for SoC audio support] has no rules.
+So, some venders are using menu style, some venders are listed each drivers
+on top page, etc. It is difficult to find target vender and/or drivers
+because it is very random.
 
-Currently WCN7850 firmware does not support EHT-MCS15 for TX and does
-not advertise it in its own EHT PHY capabilities. When connected to an
-AP that advertises MCS15 support, rate control may still select
-EHT-MCS15, and every PPDU at that rate is aborted by the PHY before it
-goes on the air. TX then stops for minutes while the association stays
-up, and frames sit in the queue until the firmware releases them as aged.
+Let's standardize ASoC menu
 
-Keep only the peer's MCS15 support bits that we also support ourselves
-to fix it. Chips that support MCS15 are not affected.
+Signed-off-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Link: https://patch.msgid.link/87plf9ybqp.wl-kuninori.morimoto.gx@renesas.com
+Reviewed-by: Heiko Stuebner <heiko@sntech.de>
+Signed-off-by: Mark Brown <broonie@kernel.org>
 
-Tested-on: WCN7850 hw2.0 PCI WLAN.HMT.1.1.c7-00108-QCAHMTSWPL_V1.0_V2.0_SILICONZ_UPSTREAM-3
+The SND_SOC_ROCKCHIP_SAI hunk is dropped since this tree has no SAI driver.
+The stale CONFIG_SND_SOC_ROCKCHIP=m lines are removed from the arm and
+arm64 defconfigs, since that symbol no longer exists.
 
-Fixes: 17bbb8aa74fd ("wifi: ath12k: prepare EHT peer assoc parameters")
-Reported-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222136
-Tested-by: Vladimir Petrzhikovskii <vladimir@dfb.sh>
-Signed-off-by: Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Reviewed-by: Vasanthakumar Thiagarajan <vasanthakumar.thiagarajan@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261029-ath12k-mcs15-v1-1-3bcfab101f00@oss.qualcomm.com
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-[ sashal: Added a lookup for own_eht_cap using the active band and interface type. ]
+Stable-dep-of: 1c57404bf9ba ("ASoC: rockchip_i2s: select REGMAP_MMIO")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/ath/ath12k/mac.c | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ arch/arm/configs/multi_v7_defconfig |  1 -
+ arch/arm64/configs/defconfig        |  1 -
+ sound/soc/rockchip/Kconfig          | 22 ++++++++--------------
+ 3 files changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/net/wireless/ath/ath12k/mac.c b/drivers/net/wireless/ath/ath12k/mac.c
-index 6f2df6d2b68d4..65f02f95a7ea8 100644
---- a/drivers/net/wireless/ath/ath12k/mac.c
-+++ b/drivers/net/wireless/ath/ath12k/mac.c
-@@ -2727,15 +2727,32 @@ static void ath12k_peer_assoc_h_eht(struct ath12k *ar,
- 				    struct ath12k_wmi_peer_assoc_arg *arg)
- {
- 	const struct ieee80211_sta_eht_cap *eht_cap = &sta->deflink.eht_cap;
-+	const struct ieee80211_sta_eht_cap *own_eht_cap;
- 	const struct ieee80211_sta_he_cap *he_cap = &sta->deflink.he_cap;
- 	const struct ieee80211_eht_mcs_nss_supp_20mhz_only *bw_20;
-+	const struct ieee80211_sband_iftype_data *iftd;
- 	const struct ieee80211_eht_mcs_nss_supp_bw *bw;
- 	struct ath12k_vif *arvif = ath12k_vif_to_arvif(vif);
-+	struct cfg80211_chan_def def;
- 	u32 *rx_mcs, *tx_mcs;
-+	u8 mcs15;
+diff --git a/arch/arm/configs/multi_v7_defconfig b/arch/arm/configs/multi_v7_defconfig
+index 61b652cb522e0..ecd402d53a19f 100644
+--- a/arch/arm/configs/multi_v7_defconfig
++++ b/arch/arm/configs/multi_v7_defconfig
+@@ -806,7 +806,6 @@ CONFIG_SND_MMP_SOC_SSPA=m
+ CONFIG_SND_PXA910_SOC=m
+ CONFIG_SND_SOC_QCOM=m
+ CONFIG_SND_SOC_APQ8016_SBC=m
+-CONFIG_SND_SOC_ROCKCHIP=m
+ CONFIG_SND_SOC_ROCKCHIP_SPDIF=m
+ CONFIG_SND_SOC_ROCKCHIP_MAX98090=m
+ CONFIG_SND_SOC_ROCKCHIP_RT5645=m
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 5c03cf0f8d20e..cd8701f05233c 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -980,7 +980,6 @@ CONFIG_SND_SOC_SC8280XP=m
+ CONFIG_SND_SOC_SC7180=m
+ CONFIG_SND_SOC_SC7280=m
+ CONFIG_SND_SOC_X1E80100=m
+-CONFIG_SND_SOC_ROCKCHIP=m
+ CONFIG_SND_SOC_ROCKCHIP_I2S_TDM=m
+ CONFIG_SND_SOC_ROCKCHIP_SPDIF=m
+ CONFIG_SND_SOC_ROCKCHIP_RT5645=m
+diff --git a/sound/soc/rockchip/Kconfig b/sound/soc/rockchip/Kconfig
+index f98a2fa85edd6..fb4545e68169f 100644
+--- a/sound/soc/rockchip/Kconfig
++++ b/sound/soc/rockchip/Kconfig
+@@ -1,15 +1,10 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+-config SND_SOC_ROCKCHIP
+-	tristate "ASoC support for Rockchip"
++menu "Rockchip"
+ 	depends on COMPILE_TEST || ARCH_ROCKCHIP
+-	help
+-	  Say Y or M if you want to add support for codecs attached to
+-	  the Rockchip SoCs' Audio interfaces. You will also need to
+-	  select the audio interfaces to support below.
++	depends on HAVE_CLK
  
- 	if (!sta->deflink.he_cap.has_he || !eht_cap->has_eht)
- 		return;
+ config SND_SOC_ROCKCHIP_I2S
+ 	tristate "Rockchip I2S Device Driver"
+-	depends on HAVE_CLK && SND_SOC_ROCKCHIP
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	help
+ 	  Say Y or M if you want to add support for I2S driver for
+@@ -18,7 +13,6 @@ config SND_SOC_ROCKCHIP_I2S
  
-+	if (WARN_ON(ath12k_mac_vif_chan(vif, &def)))
-+		return;
+ config SND_SOC_ROCKCHIP_I2S_TDM
+ 	tristate "Rockchip I2S/TDM Device Driver"
+-	depends on HAVE_CLK && SND_SOC_ROCKCHIP
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	help
+ 	  Say Y or M if you want to add support for the I2S/TDM driver for
+@@ -29,7 +23,6 @@ config SND_SOC_ROCKCHIP_I2S_TDM
+ 
+ config SND_SOC_ROCKCHIP_PDM
+ 	tristate "Rockchip PDM Controller Driver"
+-	depends on HAVE_CLK && SND_SOC_ROCKCHIP
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	select RATIONAL
+ 	help
+@@ -39,7 +32,6 @@ config SND_SOC_ROCKCHIP_PDM
+ 
+ config SND_SOC_ROCKCHIP_SPDIF
+ 	tristate "Rockchip SPDIF Device Driver"
+-	depends on HAVE_CLK && SND_SOC_ROCKCHIP
+ 	select SND_SOC_GENERIC_DMAENGINE_PCM
+ 	help
+ 	  Say Y or M if you want to add support for SPDIF driver for
+@@ -47,7 +39,7 @@ config SND_SOC_ROCKCHIP_SPDIF
+ 
+ config SND_SOC_ROCKCHIP_MAX98090
+ 	tristate "ASoC support for Rockchip boards using a MAX98090 codec"
+-	depends on SND_SOC_ROCKCHIP && I2C && GPIOLIB && HAVE_CLK
++	depends on I2C && GPIOLIB
+ 	select SND_SOC_ROCKCHIP_I2S
+ 	select SND_SOC_MAX98090
+ 	select SND_SOC_TS3A227E
+@@ -58,7 +50,7 @@ config SND_SOC_ROCKCHIP_MAX98090
+ 
+ config SND_SOC_ROCKCHIP_RT5645
+ 	tristate "ASoC support for Rockchip boards using a RT5645/RT5650 codec"
+-	depends on SND_SOC_ROCKCHIP && I2C && GPIOLIB && HAVE_CLK
++	depends on I2C && GPIOLIB
+ 	select SND_SOC_ROCKCHIP_I2S
+ 	select SND_SOC_RT5645
+ 	help
+@@ -67,7 +59,7 @@ config SND_SOC_ROCKCHIP_RT5645
+ 
+ config SND_SOC_RK3288_HDMI_ANALOG
+ 	tristate "ASoC support multiple codecs for Rockchip RK3288 boards"
+-	depends on SND_SOC_ROCKCHIP && I2C && GPIOLIB && HAVE_CLK
++	depends on I2C && GPIOLIB
+ 	select SND_SOC_ROCKCHIP_I2S
+ 	select SND_SOC_HDMI_CODEC
+ 	select SND_SOC_ES8328_I2C
+@@ -79,7 +71,7 @@ config SND_SOC_RK3288_HDMI_ANALOG
+ 
+ config SND_SOC_RK3399_GRU_SOUND
+ 	tristate "ASoC support multiple codecs for Rockchip RK3399 GRU boards"
+-	depends on SND_SOC_ROCKCHIP && I2C && GPIOLIB && HAVE_CLK && SPI
++	depends on I2C && GPIOLIB && SPI
+ 	select SND_SOC_ROCKCHIP_I2S
+ 	select SND_SOC_MAX98357A
+ 	select SND_SOC_RT5514
+@@ -90,3 +82,5 @@ config SND_SOC_RK3399_GRU_SOUND
+ 	help
+ 	  Say Y or M here if you want to add support multiple codecs for SoC
+ 	  audio on Rockchip RK3399 GRU boards.
 +
-+	iftd = ieee80211_get_sband_iftype_data(&ar->mac.sbands[def.chan->band],
-+					       vif->type);
-+	if (!iftd) {
-+		ath12k_warn(ar->ab,
-+			    "unable to access iftype_data in struct ieee80211_supported_band\n");
-+		return;
-+	}
-+
-+	own_eht_cap = &iftd->eht_cap;
-+
- 	arg->eht_flag = true;
- 
- 	if ((eht_cap->eht_cap_elem.phy_cap_info[5] &
-@@ -2749,6 +2766,16 @@ static void ath12k_peer_assoc_h_eht(struct ath12k *ar,
- 	memcpy(arg->peer_eht_cap_phy, eht_cap->eht_cap_elem.phy_cap_info,
- 	       sizeof(eht_cap->eht_cap_elem.phy_cap_info));
- 
-+	/*
-+	 * Firmware rate control enables EHT-MCS15 based only on the peer's
-+	 * MCS15 support bits, so keep only the ones we support ourselves.
-+	 */
-+	mcs15 = u8_get_bits(eht_cap->eht_cap_elem.phy_cap_info[6] &
-+			    own_eht_cap->eht_cap_elem.phy_cap_info[6],
-+			    IEEE80211_EHT_PHY_CAP6_MCS15_SUPP_MASK);
-+	u8p_replace_bits(&((u8 *)arg->peer_eht_cap_phy)[6], mcs15,
-+			 IEEE80211_EHT_PHY_CAP6_MCS15_SUPP_MASK);
-+
- 	rx_mcs = arg->peer_eht_rx_mcs_set;
- 	tx_mcs = arg->peer_eht_tx_mcs_set;
- 
++endmenu
 -- 
 2.53.0
 
