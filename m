@@ -1,77 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916837;
-	b=WJfAY2fLwa60J/iMjDXNq7lXX9GERh8xw/eWtzHUe33zUsfc3l11B+ecUo2eCoIuHg8M
-	 88c/SUNViEqevQfv7MweUSFW/a4x8yKHwEPKuxoJgk2Rz2HB5CkVnNfn+ICtjG5Xzla0Y
-	 omMWhRTHtK7OXeMmRKrG9lTJ0Q/Z/72Q0O9BuPN+Iz+/pZPQUZ+iD4Cca12dxm21XBTjF
-	 C1gc4MDjxjisIkKdvAJHFc7UXMr8G/O6IoHGg4VQtcMCVZPnWN2gsaaCXGqtn30dmzxj+
-	 OCKBxX5IlhtYdeOCjswuQ0mYT3M4dBi0TwRRDaYfM2QoMjCvULC8cvv21q9j9lXQcTg==
+	t=1796916838;
+	b=HI6Oh85SLC0vI8dNt5xjLuUFcjptosP8IPLaUL7ZKImcwI1d+Z1DadEmu1InQ0El2/cp
+	 GHxmcXgCiLdcGHApNjpfu0F5vF4TOeFAqfp22/tNwZmJbb1abuwxXEwT7BVfdVtzMpyxW
+	 RPymPE63vgTWzM9Rr7CjXfu1Frxl9HCwU+c/C5soGsmmsJhD5FLanMif4F2dsZDMbneQO
+	 X3ur1J/OcckG0l4YJqEossbYXt1QdtNe4b8t4Zp9mv8cs1Hn6y692mitKprMc+ai1mswx
+	 BIh4ZsgFgzmEfF7PN/MRW6h0iruUwqNUwq3Pe+sxTOtglMtwprKn66bggtdEdaJOgSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916837;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CcpU91ChXGHndTfkfMOlyKtDuhOnQQFl7iIaJScRZzI=;
-	b=V8NIu0HVcxF3kINIzwf41Wv6rUD983Is75od/mSUsALaA2/yeRDqA7XOLjHjyld0hOQD
-	 M3Eih+oOqNCyXUp2tggTDWfLro4mWVhQ0ZkODvXYWubJdI1r8joeJ7KHYFBaBsGpcjgI2
-	 eP5ttWq2jiIUprmQdeIH7MOEwoc29MFFNHRueMucui/NuwoNpze5kPFRKvLMmzVnlob4c
-	 70qIXH6fTXci/v4E0wz64FWEImtZ+mtdniPtUXQXgKk6zATDZ9SFU0qFNiEje2LMRnubv
-	 EsI7xlj+lVbHCKrGJWkJOYmU0lzVpHPVEiNu+oXWy3FgXwKs/sN0vHC5lUJ6swsN8Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916838;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FT2l5oBlsuSco2zZ4yYhxxrWYl4g1oHqfqz+8/jHU0E=;
+	b=BRRw0QuQn+ff0olwdYSCQAXcSWpRduK7OKH5iut5NafYBKIQvqGf7bF+JzZ28vPvQrXP
+	 9/M+SsFtI7up6Og8LrEZ94+SlOrazQdxVQqn6iG8kXTLxmWdHnBXe3WKrnpOzPR5dSLjh
+	 h1VCm+RUcAlYZx2cVYFkML0nV2htZCf63P69Dk4hcfKO4XZGL4q6f6MWcN0GZJDHG/CAE
+	 tWL5+5oB6g6bN2+GK9oJ0I0xfx1UPkqHJuEI1JNrVV2R6C3UG28dEnnf7ZSUDAXv/x0kq
+	 VE20wpI7PjHNyj3xFXLzXSrJ+WkIDWNjg+ckDgfv3KpQo7EXrreQOgSdW4jWY+yZuOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=dQKTkuo3;
-	arc=none smtp.remote-ip=185.128.210.58
-Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lemvjHTg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9B5606A325;
-	Thu, 10 Dec 2026 15:33:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9B5606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50F8606A690;
+	Thu, 10 Dec 2026 15:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=dQKTkuo3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=CcpU91ChXGHndTfkfMOlyKtDuhOnQQFl7iIaJScRZzI=; t=1796916835; x=1797780835; 
-	b=dQKTkuo3svAhU8a9AN31pDmQtCITonzT9tORwot3J/gQqHsZxM7txbr6aq3URFyRLd5IPxCtbf5
-	3VaW/4+nK5cY0QeI2ph6htXJXGdq2lO9iZyWkMrc1YpbmRnuFC69z2wJKhFzelTBynsgZhogzrQVM
-	hLWKG+dg8DabBECzSXCVEx86W06GT4A51lqidqNZMegZ6vb+rs8XoQI0qDPh+1sNdS0eD3mGg+SDv
-	2b2qNHXl/r7krRvww5419WzUjT+t5hxiscGyfBqZ36sWmuPgPaPtTHN8kdbBXggUzTs+kGnEDTVTL
-	TZaRDTMMkDWwGD1WTWYCJxn/jZO7PGbJ9ndg==;
-From: Brett A C Sheffield <bacs@librecast.net>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lemvjHTg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A12B1F00A15;
+	Thu, 10 Dec 2026 15:33:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796916837;
+	bh=FT2l5oBlsuSco2zZ4yYhxxrWYl4g1oHqfqz+8/jHU0E=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=lemvjHTg5e8UBpr875wks0wQlYNVl2t9nrLJmivdtxMCCPFvXQDwKv+hdmZu1zG3I
+	 FNdymgRTrH9bMzyCtPV2IrBJpbhrg1wTGRvn+SBTS5SJa/XO/uPU5wbFVhZS7h1U4Q
+	 8SX1Db+Auqoy50D+DP9cn/SWfGM986bc5yxIfT18=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.6 000/502] 6.6.165-rc1 review
-Date: Thu, 10 Dec 2026 15:24:53 +0000
-Message-ID: <20261210152459.50060-1-bacs@librecast.net>
+	Sagi Grimberg <sagi@grimberg.me>,
+	Christoph Hellwig <hch@lst.de>,
+	Hannes Reinecke <hare@suse.de>,
+	Daniel Wagner <dwagner@suse.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 006/443] nvmet: lock config semaphore when accessing DH-HMAC-CHAP key
+Date: Thu, 10 Dec 2026 14:33:29 +0100
+Message-ID: <20261210134020.015464409@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-References: <20261210134023.102649807@linuxfoundation.org>
+In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
+References: <20261210134019.829754986@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -81,39 +65,96 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=8bit
 Content-Transfer-Encoding: 8bit
 
-Build failure:
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-  CALL    scripts/checksyscalls.sh
-mkdir -p /usr/src/linux-stable-rc/tools/objtool && make O=/usr/src/linux-stable-rc subdir=tools/objtool --no-print-directory -C objtool 
-make[4]: 'install_headers' is up to date.
-  CC      fs/nfs/nfs4proc.o
-fs/nfs/nfs4proc.c: In function ‘nfs4_proc_unlck’:
-fs/nfs/nfs4proc.c:7110:24: error: variable ‘cbnl’ has initializer but incomplete type
- 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                        ^~~~~~~~~~~~~~~~~~~
-fs/nfs/nfs4proc.c:7110:54: error: ‘struct cb_notify_lock_args’ has no member named ‘cbnl_valid’
- 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                                      ^~~~~~~~~~
-fs/nfs/nfs4proc.c:7110:67: warning: excess elements in struct initializer
- 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                                                   ^~~~~
-fs/nfs/nfs4proc.c:7110:67: note: (near initialization for ‘cbnl’)
-fs/nfs/nfs4proc.c:7110:44: error: storage size of ‘cbnl’ isn’t known
- 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^~~~
-fs/nfs/nfs4proc.c:7114:33: error: ‘struct nfs_client’ has no member named ‘cl_lock_waitq’; did you mean ‘cl_rpcwaitq’?
- 7114 |                 __wake_up(&clp->cl_lock_waitq, TASK_NORMAL, 0, &cbnl);
-      |                                 ^~~~~~~~~~~~~
-      |                                 cl_rpcwaitq
-fs/nfs/nfs4proc.c:7110:44: warning: unused variable ‘cbnl’ [-Wunused-variable]
- 7110 |                 struct cb_notify_lock_args cbnl = { .cbnl_valid = false };
-      |                                            ^~~~
-make[4]: *** [scripts/Makefile.build:243: fs/nfs/nfs4proc.o] Error 1
-make[3]: *** [scripts/Makefile.build:480: fs/nfs] Error 2
-make[2]: *** [scripts/Makefile.build:480: fs] Error 2
-make[1]: *** [/usr/src/linux-stable-rc/Makefile:1948: .] Error 2
-make: *** [Makefile:234: __sub-make] Error 2
+------------------
+
+From: Hannes Reinecke <hare@kernel.org>
+
+[ Upstream commit 213cbada7b07bf66409604e0d0dcd66a6a14891a ]
+
+When the DH-HMAC-CHAP key is accessed via configfs we need to take the
+config semaphore as a reconnect might be running at the same time.
+
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Hannes Reinecke <hare@suse.de>
+Signed-off-by: Daniel Wagner <dwagner@suse.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/nvme/target/auth.c     |  2 ++
+ drivers/nvme/target/configfs.c | 22 +++++++++++++++++-----
+ 2 files changed, 19 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 43e9555f66c5e..87dbbdee7f054 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -46,6 +46,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 	dhchap_secret = kstrdup(secret, GFP_KERNEL);
+ 	if (!dhchap_secret)
+ 		return -ENOMEM;
++	down_write(&nvmet_config_sem);
+ 	if (set_ctrl) {
+ 		kfree(host->dhchap_ctrl_secret);
+ 		host->dhchap_ctrl_secret = strim(dhchap_secret);
+@@ -57,6 +58,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 		host->dhchap_key_hash = key_hash;
+ 		host->dhchap_key_offset = offset;
+ 	}
++	up_write(&nvmet_config_sem);
+ 	return 0;
+ }
+ 
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index f133c5ca3f456..ebbdde4de8918 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1837,11 +1837,17 @@ static struct config_group nvmet_ports_group;
+ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 		char *page)
+ {
+-	u8 *dhchap_secret = to_host(item)->dhchap_secret;
++	u8 *dhchap_secret;
++	ssize_t ret;
+ 
++	down_read(&nvmet_config_sem);
++	dhchap_secret = to_host(item)->dhchap_secret;
+ 	if (!dhchap_secret)
+-		return sprintf(page, "\n");
+-	return sprintf(page, "%s\n", dhchap_secret);
++		ret = sprintf(page, "\n");
++	else
++		ret = sprintf(page, "%s\n", dhchap_secret);
++	up_read(&nvmet_config_sem);
++	return ret;
+ }
+ 
+ static ssize_t nvmet_host_dhchap_key_store(struct config_item *item,
+@@ -1865,10 +1871,16 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 		char *page)
+ {
+ 	u8 *dhchap_secret = to_host(item)->dhchap_ctrl_secret;
++	ssize_t ret;
+ 
++	down_read(&nvmet_config_sem);
++	dhchap_secret = to_host(item)->dhchap_ctrl_secret;
+ 	if (!dhchap_secret)
+-		return sprintf(page, "\n");
+-	return sprintf(page, "%s\n", dhchap_secret);
++		ret = sprintf(page, "\n");
++	else
++		ret = sprintf(page, "%s\n", dhchap_secret);
++	up_read(&nvmet_config_sem);
++	return ret;
+ }
+ 
+ static ssize_t nvmet_host_dhchap_ctrl_key_store(struct config_item *item,
+-- 
+2.53.0
+
+
 
