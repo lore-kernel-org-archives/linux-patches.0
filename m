@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912239;
-	b=U42D+ZVl0CnlqGvFLlwjAZyFpXIw9h12YIjBSoKVtsd0eoQNZAjwXx8IKYJMNwFIl8uK
-	 r2FJKMzFZOi7gWTu77DuMl8cj1swksL3FgHFFaQCbGKsOi2OQ9RzD3+T323eKZhW+6hEy
-	 VAVk0E6tSedcAIUlBDDuBotZhGM/ui6Nc6zhX502VTiC1Vbdd/TXFvZKTk4e+A6LPr512
-	 WqC2RLQuQmjZCVxsd2xvwVcqPBAFj92mqsJGCJfpSCJIg18wYFRT0lCHf0NZ9NxVFPWD0
-	 mX2YUduuyVtEJbfr8E2ZHIoSdj6+Fx03DKLfqzf6y2FIqQGNz03ZD/v3MQBe7adkWMw==
+	t=1796912242;
+	b=R4iLNFUB/RPj79DASE+68RTCfwr1X5rPksGgsBTMWzKOhU90P8NABLIWDwstrst0v2ja
+	 jWlMDx6HVNNKYCR4RiU9kcti+A+FVbWGUote77rO0kugEC5tec5f3b7OYrv3RWCRQseUG
+	 lCIIiWPvmaPhRP3zoO7Pjo0DxJc9BVMWr02/UGdPMD7t3isB5ihLFmlWVBeAVNXkmjyWE
+	 MXizEa9oWsI85OMKK6EcpKqhoB/3F/YF8VNow19hFxMa3MIZwuVMQgPqhHljuHKcBzCLJ
+	 x2a/bKHPtwZyJ+FP3Y6XpfwR+b75sPoaUNBI9rsAb/WG2tmk7U8vs/SzCsX/Uv3Mljg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912239;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912242;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=34Ft3+KSiWmgh6gMAr9JekqRFEWQv6A270bI0gRzcL4=;
-	b=q+uU/ekORbUbds7rO0diSqALivOSgXCXh1NpVwIQzLsjpUVmTKrEpqEj0oMnwnYpuPhd
-	 UgE2w0FNtgMtb8sDVznvCW6rdcfqprdIGVggvTNFz5HUqnKslvDvars/GebBw6Q0Eyrby
-	 yYy6MmHKrdCPNywJlUh5L1fu2HpjwYbn1FmNGbtJPE4SlsHPj5y6m/3TiGZ0MjMIDwCXx
-	 fg7VQVph6ViavBgEhzbXp7dxaMk4lzHtmJdJoYf7EmgB78FkN+VYBh3KuhTCGjRFfnGCC
-	 tn/sNqI3v9ZzTBeMpS1X/bm4990urNrUODA41fB5ZGYw9yT1USMJaB4rdiKkpI5wzVw==
+	bh=XLL64j98bpYCi5IrlFE2YavXHfZlx4U89j3GIxG8tqY=;
+	b=0zmsiZBTSoB4bRWKWAo1nEdb6Ia2EeXokvYW4SxiKGGyexkdOxlHZzkcRwmS9Dg9V08B
+	 gcZ+7gJsiVcFoD7W8rKbFdDjG9DMPsWXbpVgO84cYa1Xkx4l4hn5SoFsrL97Q9evBHA4a
+	 nKPJ6sx45Y+IzEGadnYJtr4uRN0v3zln/jS3yFh9LJbrDr5jiM0W8FiYdhzTBLV1JJYdL
+	 8nojH1HOydYHoLEtnBj+wQv69mnnWqWuK6mXFfP373rHmEM77Yd9tKimMOf61hwH4GJ1W
+	 stDXNVyVC+Mlg96Lwa+Bo9muR1o+lf9co6uXbHpUtdLF2/NjGf9xxBcAarJHskUIIhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cZr/gTtL";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPPJ6k7y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1E7606A31A;
-	Thu, 10 Dec 2026 14:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD12B606A32D;
+	Thu, 10 Dec 2026 14:17:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cZr/gTtL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2307C1F0092B;
-	Thu, 10 Dec 2026 14:17:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dPPJ6k7y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0758B1F00936;
+	Thu, 10 Dec 2026 14:17:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912239;
-	bh=34Ft3+KSiWmgh6gMAr9JekqRFEWQv6A270bI0gRzcL4=;
+	s=korg; t=1796912242;
+	bh=XLL64j98bpYCi5IrlFE2YavXHfZlx4U89j3GIxG8tqY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cZr/gTtL7OiQZYJgloPJX08/e+hcg4I3v/p4v+kNDsrqLlBWEHPb8tQYEkQS03KuD
-	 4ACK63lEkPIs4sUx6wJZgA95R9DJIUhjTbD7Jev55x3ysRiFmARlzttedNouFhvi4J
-	 26q/P07o4Sb9tONqwqjH36v0W+Y9eduI8jtjruU4=
+	b=dPPJ6k7ybFQlYxyjgzqe1v8P9qflYMmWiTcgil+qtDQZ+GoJbHLOmM0JmHZfs7Jd3
+	 UteRKu8sy7BD48ay5QInRcdZ2Ig+RHuVFzXLM9UWb1nPRkJ4k4nPpAPv0OgRkN711e
+	 tZMHs3aQhw9x9ZS0gerokKOWQE8YryX9o4jdG9BU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tuo Li <islituo@gmail.com>,
-	Steven Price <steven.price@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
+	Andrew Stellman <astellman@stellman-greene.com>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 244/588] drm/panthor: Fix NULL pointer dereference in sync signal cleanup
-Date: Thu, 10 Dec 2026 14:35:16 +0100
-Message-ID: <20261210134038.356378835@linuxfoundation.org>
+Subject: [PATCH 6.18 245/588] nvme-fc: initialize result on transport failure
+Date: Thu, 10 Dec 2026 14:35:17 +0100
+Message-ID: <20261210134038.380717552@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,45 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tuo Li <islituo@gmail.com>
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-[ Upstream commit 9f333c38eac95cef6e1d54681b010c6531a7dcb2 ]
+[ Upstream commit d6beb0073327394bce5777bcb6c7583f9e91714c ]
 
-In panthor_submit_ctx_add_sync_signal(), drm_syncobj_find() may return
-NULL. The function then jumps to err_free_sig_sync, where
-panthor_sync_signal_free() unconditionally calls drm_syncobj_put() on
-the NULL pointer, causing a NULL pointer dereference.
+nvme_fc_fcpio_done() declares result without an initializer. When a
+command is aborted, it jumps to done without setting result and passes
+it to nvme_try_complete_req(). For a passthrough command, the ioctl
+then copies that uninitialized value to user space along with the host
+aborted status.
 
-Check sig_sync->syncobj before calling drm_syncobj_put() to avoid the
-NULL pointer dereference.
+Initialize result to zero.
 
-Fixes: 4bdca1150792 ("drm/panthor: Add the driver frontend block")
-Signed-off-by: Tuo Li <islituo@gmail.com>
-Reviewed-by: Steven Price <steven.price@arm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-Link: https://patch.msgid.link/20261113094456.5000-1-islituo@gmail.com
-Signed-off-by: Steven Price <steven.price@arm.com>
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook).
+
+Fixes: 27fa9bc54541 ("nvme: split nvme status from block req->errors")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/panthor/panthor_drv.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/nvme/host/fc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/panthor/panthor_drv.c b/drivers/gpu/drm/panthor/panthor_drv.c
-index 687fa282b093d..c22fee09e3e67 100644
---- a/drivers/gpu/drm/panthor/panthor_drv.c
-+++ b/drivers/gpu/drm/panthor/panthor_drv.c
-@@ -358,7 +358,9 @@ panthor_sync_signal_free(struct panthor_sync_signal *sig_sync)
- 	if (!sig_sync)
- 		return;
+diff --git a/drivers/nvme/host/fc.c b/drivers/nvme/host/fc.c
+index 186d1beecf32b..a01f7582b1b58 100644
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -1901,7 +1901,7 @@ nvme_fc_fcpio_done(struct nvmefc_fcp_req *req)
+ 	struct nvme_completion *cqe = &op->rsp_iu.cqe;
+ 	struct nvme_command *sqe = &op->cmd_iu.sqe;
+ 	__le16 status = cpu_to_le16(NVME_SC_SUCCESS << 1);
+-	union nvme_result result;
++	union nvme_result result = {};
+ 	bool terminate_assoc = true;
+ 	int opstate;
  
--	drm_syncobj_put(sig_sync->syncobj);
-+	if (sig_sync->syncobj)
-+		drm_syncobj_put(sig_sync->syncobj);
-+
- 	dma_fence_chain_free(sig_sync->chain);
- 	dma_fence_put(sig_sync->fence);
- 	kfree(sig_sync);
 -- 
 2.53.0
 
