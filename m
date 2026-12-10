@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910191;
-	b=pWZuXJhOvZ3yzdFXr9nZ0LTppU430HZaD/UlZctC1FJ/Q3gZL0Pd1HushDfR6EqRc4W4
-	 aPS05rhqZItTfgcMf6TrHpc0a5ShiaQoQUZMFrCwDWS+G22BLkEsl2FWAx5xxOSHfvNzf
-	 2sNGhUeuCj/uJp1v3Bl5g876nm3a0eYICuiOipjJUR/WIK1f8mMNbXIXWLf0lOr+PvBH9
-	 d5gJPamgqOY22PO26aOJaQxqdcn8eEQ6BzGZTnsp9bI4oSAj45ne7jugo+PjJuRNzogXr
-	 qIiXpIDT4keBKy95j44J07hOEH5wuJ0X9OVuhZWlU1vJL0QG9ZBwU8wXBT6NrKAWjOQ==
+	t=1796910195;
+	b=bPCAnny5Akq5NAL78ZYSZiuM8YJNW5FFIPzVKXeA6kbaxExZ1/aSf9zvncL4FIkrMS4m
+	 uR/aZxeoMRsekxfQL/N1OgXvFFuVc+y6vxGDb0cD+D9ztTTwrfEj00WU46ElLED++97L6
+	 KVVqb0extc6R/dz1j+9ljUGvAfmnHjRwUL0SCovRmActc2d7la4fjUQ8gIX+LKpP3rNcH
+	 P10czarvgyehoAR10xlaVRHR3Vc7pVGNXX3f0qK9lDdZwZxvutGHZ1Agqgqha87nOgI5n
+	 hRVr9tuB6TrtsyRdzsAeSmwGiaIqBdWUfpeCHGYEjJCFzrtd8VsNhmqaGwgnI4jYo7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910195;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B65SHIz3bHIkDfww2cf1cYWzF9YjYO4ez5tgxeO3/i4=;
-	b=ua46F0U+zSDJFRz22MCSyOm4M2Ou511Ix8pVslaK/6cdzu4Xir8a0EXU4kVh3UsPxuea
-	 ZMOCoXfZEJzamxMXTG//xlBoU4WNtdB1PFq9n2GclCODdfUUomPDfb81VuKAXv8b27MS5
-	 H+jmrhCECLasnqXfE+SgI0ph+XdbezxAkVCdj45JMn9TO9+2sF3qYOYgTIzj6pYhkkl4F
-	 6KNZaNI9f9pVkkcXUC3p3pdAeGrZ5DV6bojT2LW16SFde9R0MKLscOSzxiU1YoxGx4uNY
-	 E9O+04DobVH2L/eG4URAWp2m0OPdt/WwcWqzePMELUmrN8M2QRa9AZc4P59V8MPQ4sA==
+	bh=iZwOejsblTArKOKXgW03So9M1IFbHQE7np6kRgZaqfE=;
+	b=XdKbVqQDOf4SXSgxvDGXoRWAW1Mn4KTBgffz5VGvTkfZEMunGM1F+SWcCLfKDpRK+QcT
+	 KPvuB31hfCBnQQKfnNIM7ONEixRqRg8thSvaQDKJ7ncVJ0iKgKdjvmPGYzAPiJjQzmlLT
+	 mr6ur1HGHsrfGbEAVE2SVT23RD5Wybkti7kDWxf0FNr/AqGH/ZUJcDHrpORU3W96FVqVe
+	 0wuJFWyn6+HA8UuIySDb+lnCLNhlseOelqCLBJnma3c9uL14IxjEckxrW6/ZfXqpgKsmp
+	 rEtAkx8E6IKS9hzM7gP3Hmw+P3eS6YP8uueBSi6LJVNt0WISOydZdrK8byGDWF4HdjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OkJTAKmt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ey4mme0T;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA87606A31A;
-	Thu, 10 Dec 2026 13:43:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE2C4606A688;
+	Thu, 10 Dec 2026 13:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OkJTAKmt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C191F0092B;
-	Thu, 10 Dec 2026 13:43:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ey4mme0T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10E9C1F00A10;
+	Thu, 10 Dec 2026 13:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910191;
-	bh=B65SHIz3bHIkDfww2cf1cYWzF9YjYO4ez5tgxeO3/i4=;
+	s=korg; t=1796910194;
+	bh=iZwOejsblTArKOKXgW03So9M1IFbHQE7np6kRgZaqfE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OkJTAKmt3mduwnyxWfQyCtuKYfqGrCznQP+BDJ/nEIoA1KGy67iprz0ZeX2kDscjM
-	 /S9wnp0hpPtDzNHv6cZ8y3bVPtui342ZRT4m8Y2GztzJVTgYlSty2+4OHwBPPpnqR6
-	 B5UHXO/wPKsuaU0qMPUyA+SDUFekQ4CwJjmIM038=
+	b=ey4mme0TrneG7We0SjpvwTkPQM8smdREsN1UCOMrUTMdEeYpMm2f9ZtyeEZ38qdRu
+	 pbIKr+40/myjABZkhQ5vR65dzKD3EbDOzhJzK2tNi82A74J/VkFRSPcHQBYnkmNt1/
+	 DvqvyLogUYg9K3MIzcEAyGi4miNCm9jK9zqnTXJk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 025/509] io_uring/net: dont copy msg_name on a recvmsg retry
-Date: Thu, 10 Dec 2026 14:32:52 +0100
-Message-ID: <20261210134023.939456270@linuxfoundation.org>
+Subject: [PATCH 7.3 026/509] io_uring/kbuf: clear REQ_F_BL_NO_RECYCLE on buffer put
+Date: Thu, 10 Dec 2026 14:32:53 +0100
+Message-ID: <20261210134023.968627901@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,64 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-Commit bbdf19889585f036692a0c77a1402a37cf07c417 upstream.
+Commit 2f70f2cf62e87b908f301fd78b2d01308cbf2ea4 upstream.
 
-IORING_OP_RECVMSG with MSG_WAITALL can write past the end of the user's
-msg_name buffer, if a partial receive is retried and the source address
-is longer than the buffer.
+A bundle receive with MSG_WAITALL can hit a NULL pointer dereference in
+io_net_kbuf_can_retry(), or share ring provided buffers with another
+request of the buffer group, if another reader of the socket takes the
+data that the receive is about to append.
 
-msg_namelen is an in/out field: move_addr_to_user() reads the size of
-the buffer from it, and then stores the untruncated length of the
-address there. So the size is valid for one call to ____sys_recvmsg()
-only. But io_recvmsg() passes the same umsg and uaddr again when it
-retries a partial receive, and nothing restores msg_namelen in between:
+The buffer list is only known within the issue that selected from it, so
+io_recv() has to commit or recycle ring provided buffers before it
+returns IOU_RETRY. On -EAGAIN it calls io_kbuf_recycle(), which does
+nothing if REQ_F_BL_NO_RECYCLE is set. A partial transfer sets that flag
+for the buffer that holds the data, and nothing ever clears it. That was
+fine while only a multishot receive selected more than once, as
+multishot excludes MSG_WAITALL. But since commit 7c71a0af81ba
+("io_uring/net: improve recv bundles") any bundle receive can put its
+buffers and select new ones, and the stale flag covers these too:
 
-    msg_namelen = 16, AF_UNIX source address of 110 bytes
+    io_recv()                    partial transfer
+      io_net_kbuf_recyle()       sets the flag, commits the buffer
+      return IOU_RETRY
+    io_recv()                    fills the buffer, msg_inq > 1
+      io_recv_finish()
+        io_put_kbufs()           leaves the flag set
+      io_buffers_peek()          sets REQ_F_BUFFERS_COMMIT
+      sock_recvmsg()             -EAGAIN, the data is gone
+      io_kbuf_recycle()          does nothing
+      return IOU_RETRY           buffers mapped, but not committed
+    io_recv()                    sel.buf_list is NULL, no selection
+      sock_recvmsg()             partial transfer
+      io_net_kbuf_can_retry()    reads bl->flags
 
-                 size read    bytes copied    msg_namelen stored
-    receive 1    16           16              110
-    receive 2    110          110             110
+The fix used here is to clear the flag when the request puts the buffers
+that the flag was set for.
 
-If the copy in the retry faults, the result of the request lacks the
-data that the retry took off the socket. A retry that hits EOF has no
-address, so it stores a msg_namelen of 0 while the buffer holds the
-address. And an address that is longer than the one before it is
-truncated to the length of the one before.
-
-The fix used here is to copy the address out with the first part of the
-data only, and to leave msg_name and msg_namelen alone in the retries.
-
-The address is now that of the first part of the data and no longer that
-of the last part. The two differ only if the source address changes
-within one request: on an unconnected SOCK_SEQPACKET socket that
-receives from several peers, or if an AF_UNIX peer binds between two
-parts. A program that passes a msg_namelen smaller than its buffer got
-the whole address from the second receive on, and now gets the truncated
-address, as from recvmsg(2).
-
-The retries also no longer reach audit_sockaddr(), so with an audit rule
-for IORING_OP_RECVMSG the event of the retry that completes the request
-can lack its SOCKADDR record. The event that keeps the record is that of
-the first partial receive, which audit logs as failed with -EAGAIN.
-
-Fixes: 7ba89d2af17a ("io_uring: ensure recv and recvmsg handle MSG_WAITALL correctly")
+Fixes: 7c71a0af81ba ("io_uring/net: improve recv bundles")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/net.c |    2 ++
- 1 file changed, 2 insertions(+)
+ io_uring/kbuf.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -1116,6 +1116,8 @@ retry_multishot:
- 		if (ret > 0 && io_net_retry(sock, flags) &&
- 		    io_net_kbuf_can_retry(req, sel.buf_list, kmsg)) {
- 			sr->done_io += ret;
-+			/* msg_name and msg_namelen are filled in, leave them */
-+			kmsg->uaddr = NULL;
- 			return io_net_kbuf_recyle(req, sel.buf_list, kmsg, ret);
- 		}
- 		if (ret == -ERESTARTSYS)
+--- a/io_uring/kbuf.c
++++ b/io_uring/kbuf.c
+@@ -428,6 +428,9 @@ unsigned int __io_put_kbufs(struct io_ki
+ 
+ 	ret = IORING_CQE_F_BUFFER | (req->buf_index << IORING_CQE_BUFFER_SHIFT);
+ 
++	/* only covers the buffer(s) being put, not a later selection */
++	req->flags &= ~REQ_F_BL_NO_RECYCLE;
++
+ 	if (unlikely(!(req->flags & REQ_F_BUFFER_RING))) {
+ 		io_kbuf_drop_legacy(req);
+ 		return ret;
 
 
