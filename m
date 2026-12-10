@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917816;
-	b=cOSyoDP3A5KFczyJNJBK6qNsoLe6+OAGAQNEsr2Iy1FS/7QysU1zVQoevvQZtmawv/so
-	 DAigf7/YDMthagS6JE3n5Ez8RP/T08ttL0nUWDN02PdkGmj5DimF3kcVYcClCqduM0Eb8
-	 R1UZt+ccRBgbYI8EO4JYy5stHU+/5fV5pqCDXk0YrqObTEmIBmzmKbchHYB7imqoTVXQx
-	 cCrQdwhU2eNy8cp/TpDOsJr2ssV0q/EtkDxJHMSUbuv5tTSmc8+Fkd6ENKAEfCcZzxxBz
-	 OmZVm0hH6II/gZLTwKBAW/9NwqwetHm+rZjKHg+diXrK6UIRuiYbkE5XctqyheOSTGw==
+	t=1796917819;
+	b=W8yWifZPLD+uAYBbFjA1Ff4QvkY/ROt11/1OU5aHwYE5uMxzRlSyxSMObjlCorAwCtQF
+	 ufcdPYBDcv+IS93gCson/PPkMQNahyLCCYi+hMddd4Rt9beKAqRVezWvkGf1Z6jFPFNg6
+	 c4wr7EfQ6VzIqIgXs7QQUZ9zerD0EVWsfAB6bz8hG/QhYBO7SMQHlpaFfJT8jFlEwsWH8
+	 T5Q+MrAlzxAxOeeHmrWmZYMiwNV/gAPKSp44RwuHDCvzg1rLmXKI85YJDbyRvweN1ogVG
+	 dahSaL5c9x73fyeck89QmdLQhqn51US/mj+hfS49kA0w3acBVaqyalnBdsE4fNl9mKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917816;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=snDWYaAjAs89Yi4fsaEZcJX/77vtlucztIna0PjwaHo=;
-	b=KJRuqPicG67gS6Cz/cLTJI8DM8wi48wh0JUKNYQf+/oOgrIyazoJ4qhWcleaKf2hOnzK
-	 Ds0syQMz/FmVgmrublVuxroFu4tN758jJejQ2JiSQhdBRJjFb5mtYxiIARrmKLbTjW2/A
-	 aT30ZYs5Zi2H2316OrwHfjdTwcyTrwjRGP2puDWjUpUjrfJSkVY4y73mzUFoVljoAI+33
-	 wHFwLPt0W0pRAtii11sExntZR423DB12JaJIaKgkpDFxL3jH+fy+24bCOLcC53pst3+Qz
-	 ibOnM/ss5kZEdS/H5QDko/GVuahJE46GrSG5iWv8SZ/6vN/e1PVfrW944kSEc1DFyUA==
+	bh=Cq4IrPiJ7kHAeWqLhXucRMyqNUIgmA++w7zDnwh09Kg=;
+	b=Y7+MXqtzz+AtDN0fu8g9UulDoZDWo2+EGzz03iqBhHUxxsa+WYKE4kwz4p9i+t+JeAS1
+	 8KUnl6r4f72fmBosKmlb3b02Fd8MNALdzBKV5AQcxyjUtbAG2V4OQBkUjNmtrDeCSiPkv
+	 /W44mbWA+c4RYjEcBtXKq09tzFCHEJFfqCe9mfblihHKEcplfLmIZEJ40Rxp9ql/PSdR0
+	 N6NjHFzUZvS4aUvcXDDz42KEVSFuRd8SNMpe4YiDJYd6bIv/91LgnKLo9Lze14q97i7aJ
+	 HHJg/XLPKIZTdfwKqAT/GM/EBb5WgczAj15N1TbaqdHA3wJjEqCU0DRN7FmS4sWzbMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KM9hPR7w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lypJwGSL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1BF606A325;
-	Thu, 10 Dec 2026 15:50:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989C9606A325;
+	Thu, 10 Dec 2026 15:50:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KM9hPR7w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 252991F00936;
-	Thu, 10 Dec 2026 15:50:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lypJwGSL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC68F1F0092B;
+	Thu, 10 Dec 2026 15:50:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917816;
-	bh=snDWYaAjAs89Yi4fsaEZcJX/77vtlucztIna0PjwaHo=;
+	s=korg; t=1796917819;
+	bh=Cq4IrPiJ7kHAeWqLhXucRMyqNUIgmA++w7zDnwh09Kg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KM9hPR7wAqGx4HSjrQPwfIDNFleSOwzYKx19Qm1AlwUeswjtJN6fGYhjbQRQvLZ5Y
-	 80lhwwcpc63XQQQprUbwgirBazpLvzD3Gy6Mh8rjlbS2TfMKxNigO2ghZBKj4iDzH2
-	 UM9YslvNB0B7cHLPtBz+AEG4tEs4xBjZztlNjyNg=
+	b=lypJwGSLj2l/zDRaqCPgpyBQ0XqZvWO4pF2+Oj9Hdk76N+K+F/wp/gndmHzsiYo1d
+	 2HSpQ9cAwKIw74/0f/ukSWpAGcaIamLtWYKsiiPsHlBEINY+HNqOp+Hufz8gXz4NLv
+	 p3KZyrtCd6I9U7nb0ZaBWXEKUZDNBla71GjjGSuY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Stefano Brivio <sbrivio@redhat.com>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Peter Xu <peterx@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 365/443] udp: use skb_set_transport_header_careful() in __udp6_lib_err_encap()
-Date: Thu, 10 Dec 2026 14:39:28 +0100
-Message-ID: <20261210134029.797020637@linuxfoundation.org>
+Subject: [PATCH 6.1 366/443] userfaultfd: clear uffd state in child PTEs if uffd is released during fork
+Date: Thu, 10 Dec 2026 14:39:29 +0100
+Message-ID: <20261210134029.823245449@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -70,67 +71,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-[ Upstream commit 02f578b736f1524ed73ef879fb1cf1ba4a875aa4 ]
+[ Upstream commit 111894c595a078d8481db34f3355e8531990668e ]
 
-skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
-reserved as the "not set" value. skb_set_transport_header() silently
-truncates an offset that does not fit.
+With UFFD_FEATURE_EVENT_FORK the userfaultfd context is duplicated for the
+child process, the child VMAs are registered with the new context, and
+uffd protection state from the parent PTEs is copied into the child.
 
-__udp6_lib_err_encap() stores @offset, computed by icmpv6_notify() from
-the extension headers of the packet embedded in an ICMPv6 error. Should
-the value be truncated, the tunnel encap_err_lookup() and err_handler()
-callbacks would read the UDP header at the wrong place.
+If the parent's userfaultfd is released before the fork event is read,
+userfaultfd_release_new() resets the VMA flags but keeps uffd state in the
+child PTEs.
 
-Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
-parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
-(24576 bytes), so this needs a large skb->data - skb->head on top of it,
-for instance after several nested decapsulations, each of them possibly
-pulling its own extension header chain, since @offset is relative to
-the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
-this is hardening.
+This leaves the child's VMAs in an inconsistent state: they are not
+registered with userfaultfd but their mappings carry uffd protection
+state.
 
-Use skb_set_transport_header_careful() and return an error if the
-offset can not be stored, in which case udpv6_err() ignores the
-ICMPv6 error. Do this before changing the network header, so that
-nothing has to be restored on failure.
+If the child registers the range with userfaultfd again, the stale state
+turns into protection the child never asked for.
 
-Fixes: a36e185e8c85 ("udp: Handle ICMP errors for tunnels with same destination port on both endpoints")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Stefano Brivio <sbrivio@redhat.com>
-Link: https://patch.msgid.link/20261113124625.4010206-6-edumazet@kernel.org
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Replaced skb_set_transport_header_careful() with an explicit 64-bit bounds check before calling skb_set_transport_header(). ]
+When a write fault makes such a PTE writable without copying the page, the
+uffd bit remains set and page_table_check_pte_flags() warns about it.
+
+Split resolving of the uffd PTE state out of userfaultfd_clear_vma() and
+call it from userfaultfd_release_new() before resetting the VMA.
+
+Link: https://lore.kernel.org/20261031-uffd-prot-bits-fork-event-v2-1-c448e57df417@kernel.org
+Fixes: f369b07c8614 ("mm/uffd: reset write protection when unregister with wp-mode")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Tested-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Tal Zussman <tz2294@columbia.edu>
+Tested-by: Tal Zussman <tz2294@columbia.edu>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: <stable@vger.kernel.org>
+[ sashal: Adapted the userfaultfd_release_new() change to the existing inline fork cleanup in userfaultfd_event_wait_completion(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/udp.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ fs/userfaultfd.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/ipv6/udp.c b/net/ipv6/udp.c
-index 565a0fc8f7cc1..85f6712a71651 100644
---- a/net/ipv6/udp.c
-+++ b/net/ipv6/udp.c
-@@ -594,12 +594,14 @@ static struct sock *__udp6_lib_err_encap(struct net *net,
- 	network_offset = skb_network_offset(skb);
- 	transport_offset = skb_transport_offset(skb);
- 
--	/* Network header needs to point to the outer IPv6 header inside ICMP */
--	skb_reset_network_header(skb);
--
- 	/* Transport header needs to point to the UDP header */
-+	if (unlikely((u64)skb_headroom(skb) + offset >= U16_MAX))
-+		return ERR_PTR(-EINVAL);
- 	skb_set_transport_header(skb, offset);
- 
-+	/* Network header needs to point to the outer IPv6 header inside ICMP */
-+	skb_reset_network_header(skb);
-+
- 	if (sk) {
- 		up = udp_sk(sk);
- 
+diff --git a/fs/userfaultfd.c b/fs/userfaultfd.c
+index 3b75d42338846..c99398f68bd1b 100644
+--- a/fs/userfaultfd.c
++++ b/fs/userfaultfd.c
+@@ -649,6 +649,9 @@ static void userfaultfd_event_wait_completion(struct userfaultfd_ctx *ctx,
+ 		mmap_write_lock(mm);
+ 		for_each_vma(vmi, vma) {
+ 			if (vma->vm_userfaultfd_ctx.ctx == release_new_ctx) {
++				if (userfaultfd_wp(vma))
++					uffd_wp_range(mm, vma, vma->vm_start,
++						      vma->vm_end - vma->vm_start, false);
+ 				vma->vm_userfaultfd_ctx = NULL_VM_UFFD_CTX;
+ 				userfaultfd_set_vm_flags(vma,
+ 							 vma->vm_flags & ~__VM_UFFD_FLAGS);
 -- 
 2.53.0
 
