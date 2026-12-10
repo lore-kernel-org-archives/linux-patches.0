@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915004;
-	b=aN2VO3Z1R7BZjhqiaMNrA9c/8DSN+AkaM3O3xzQKtGYRmTaUewINU2qf+1ypeMz3/qnh
-	 QQq3NDxeu2joIMvdRq6Fy3xrTV/+FJibGlGUHDkkmfwNQJNZICly+fgy+Zmch2pOtZSia
-	 CRrj/5QKwKFxP3/uuKfQ/zUrPz8jSwrW87C8dFtewS4IeEJDdEfW7bOee/7cadYbWyYQg
-	 M3agrych0wA9hXjSxtJYWWqUtA+nUvU7l322DTM7PsEsyHaCmoh3+BcC9VJnw875SYXtq
-	 TpBvQKXPX+knfzv9f4MS/iMG4R+0GfVQZ8jlw11QEV5fQFEwzpaQCjYTmtlNCjNTvAA==
+	t=1796915007;
+	b=E0KOrwlIiiVrPeVA7jFOEpJrwkxEULx3cBavIm1dP5rc5G7kdRY6AzBypYfTy9m/Wa8E
+	 KGlAe8tZbAglF7mgiiTsaWXA1U6FsbV928AhY/Lv1GeYbUPJVw/Dq1K6YyfmeVotldqRJ
+	 uHQ45IqMOY7Vz/vDh/wzVe9SchocvuHmTJa6hp0d+p7J57fzjs6y51dw3XtW0UEgy+BVP
+	 TNMi8IaseE4HsozpfPdxP8YZmtDyng2498GD6pE4GWzoqRxDA9GVVUzMUkAXErGyIh/nA
+	 VQWnqERIsq2J8M4IAc5t+TYdBT+Q0uU+JN5YwVUEJ0uX6iUPUQgKO5LSZUEMGHOBREg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915007;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=zf1Q8IkAYYaY72m1rPzx8xPQPpxvSUWCoW7t/As3jzo=;
-	b=AYPFhNa9JbWx9b2tKJWVc19fsbTGRfvHHTiGuDuVqz2rlL61jLFa+2w+CHt4Iy3Jsl9j
-	 ifaeiq+tt3UYGO9hW3Kv1hoFNFzVRru0L3c3iCfK9j4k10Ak2Krl46lfT/ZqVHzBzQGU/
-	 jRo5JThcl+lYqHMV7bKBXTj5ClnoHK8XsoCIGriWBdLyNx67tde47H3+9nLFKV5Qa3qSe
-	 xKocg1CFeolkfWwmZdSTuyn+S8s2O9U3zY62MBSCiaAXQZrUpgkc+pL2VFRntH5sIhDMn
-	 AYWi0mDXtEpkxVJqqi+X0p8zii0hFC6RDUdn1Q0o9h1KDf93dSNdIst8ibnzJXA/H4A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/KIsVHL/GVMEkOd9jbvBwtwMOb6x3yOmq+sSfJJuMcg=;
+	b=ffGVHlx24E0kx9wTIxbSivJpWrRIx4ETIw0HDfGg3Xf+GGfQB+9KxIUuPiD5dZUxV4mV
+	 979ZBhjsunZfZfr4OWJmwShIh+7IpBdmo9D67lahcsbP5lQR4a9BTDMQr5E/oM28Oen9d
+	 CHob21+sNwUdXPHCLJofGnm6sMZRV2XyYI0iFTBMp+NNiTscD1EEU1n9TU6w8FZUe7HKF
+	 pROWLvx1CfIBKl3hk5uVElXxKpN/YOptw+2tMmZwEpaMawZZeZDNCWhnP7PHM3EIn7HKE
+	 6VVHwuDJd7hfzBmDxWOw/FeqNhmlZcu8w78K28dGrbh0xKB5Tfa66Ze353nKhHcyWNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZ8V7SuH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WMPaQbes;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41B1F606A31A;
-	Thu, 10 Dec 2026 15:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2B9606A325;
+	Thu, 10 Dec 2026 15:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZ8V7SuH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90CB21F0092B;
-	Thu, 10 Dec 2026 15:03:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WMPaQbes
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 600D71F00936;
+	Thu, 10 Dec 2026 15:03:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915004;
-	bh=zf1Q8IkAYYaY72m1rPzx8xPQPpxvSUWCoW7t/As3jzo=;
+	s=korg; t=1796915006;
+	bh=/KIsVHL/GVMEkOd9jbvBwtwMOb6x3yOmq+sSfJJuMcg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sZ8V7SuHaUiwDWr6IxlpD1CL9tQ6J4O4oLfFAos1LSsdIjWQ8eelZ4+q6hO/dNjGv
-	 aOm0zGtEuv79H59/H9jvVzmjyZf6Cn3U4wJjjbg79s/m4v+F4Azo1RgcxjbK+lRpxN
-	 arJLdHIsvwLCBV1xb2ZP8G7lApbtUcFyoQylh+HA=
+	b=WMPaQbesfcz7oOFeLaQqC5DBO9rn/TD5CajtMY9Bl9aVXUIZigC/aEAnQrfROAxLg
+	 093XQnZdoJir3BnikLNxTPZnsUJhqN6aK1LZS9796LCbrm6bi1BbEy3MNarXxIvMTF
+	 51HrVnQV/YNugzwsUidRzcugAgVm4JwE/WDMjHZs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ambica Pramod <ambica.pramod@intel.com>,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Peter Wang <peter.wang@mediatek.com>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 468/592] drm/i915/psr: Re-arm PSR after flush
-Date: Thu, 10 Dec 2026 14:38:59 +0100
-Message-ID: <20261210134044.130285430@linuxfoundation.org>
+Subject: [PATCH 6.12 433/592] scsi: ufs-mediatek: Use devm_regulator_get() for the va09 regulator
+Date: Thu, 10 Dec 2026 14:38:24 +0100
+Message-ID: <20261210134043.237432287@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -64,104 +63,86 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-[ Upstream commit 4247f4e2c10eac8c17fc23c2db0e14911b1ba5ff ]
+[ Upstream commit def1745a6a8bc44b39e8670c737c27fd38b3595c ]
 
-An ORIGIN_FLIP flush can clear the last busy frontbuffer bits without
-queuing the work that re-arms PSR.
+ufs_mtk_init_va09_pwr_ctrl() obtains the va09 regulator with
+regulator_get() but the reference is never released with regulator_put(),
+neither on driver unbind nor on probe failure. The other regulators handled
+by this driver (dvfsrc-vcore) are already obtained with
+devm_regulator_get_optional().
 
-Queue the re-arm work after each flush when PSR is inactive and no
-frontbuffers are busy.
+Use devm_regulator_get() so that the reference is released automatically
+when the UFS device is detached.
 
-Move also pipe_frontbuffer_bits ==0 check to done right after pipe
-frontbuffer bits are figured out. Anyways nothing is currently done after
-in intel_psr_flush if the bits are 0.
+This alone is not enough, though: ufs_mtk_init() powers the M-PHY on, which
+enables the va09 regulator, and nothing powers it off again on the way out.
+The variant operations have no .exit callback and ufshcd_pltfrm_remove()
+only resumes the device.  The devm release would then hit
+WARN_ON(regulator->enable_count) in _regulator_put() and leak the enable
+reference.
 
-v2: Do not re-activate PSR on other pipe frontbuffer bits.
+Balance the use count by adding an .exit callback which powers the M-PHY
+off, in the same spirit as the .exit callbacks of ufs-exynos and ufs-qcom.
+ufshcd_hba_exit() invokes it both on driver unbind and on ufshcd_init()
+failure after the variant init, so the enable count is always balanced by
+the time devm releases the regulator.  It relies on the state tracking in
+ufs_mtk_mphy_power_on() and is a no-op if the M-PHY was never powered on.
 
-Fixes: ef39826c12b4 ("drm/i915/display: Fix glitches when moving cursor with PSR2 selective fetch enabled")
-Cc: <stable@vger.kernel.org> # v5.16+
-Tested-by: Ambica Pramod <ambica.pramod@intel.com>
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-3-jouni.hogander@intel.com
-(cherry picked from commit 731ed8af13bdead02924b39a8c01d5f60d6a2e68)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-[ sashal: Moved the existing re-arm queue call from _psr_flush_handle() to a point in intel_psr_flush() shared with the DC3CO path. ]
+Fixes: cf137b3ea49a ("scsi: ufs-mediatek: Support VA09 regulator operations")
+Reviewed-by: Peter Wang <peter.wang@mediatek.com>
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261119071611.117-2-laixiangwu@cmss.chinamobile.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Adjusted the insertion context for ufs_mtk_exit() because ufs_mtk_pmc_via_fastauto() follows ufs_mtk_init(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_psr.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ drivers/ufs/host/ufs-mediatek.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_psr.c b/drivers/gpu/drm/i915/display/intel_psr.c
-index 7a9b1baaa4435..03bd79f56a943 100644
---- a/drivers/gpu/drm/i915/display/intel_psr.c
-+++ b/drivers/gpu/drm/i915/display/intel_psr.c
-@@ -3216,7 +3216,6 @@ tgl_dc3co_flush_locked(struct intel_dp *intel_dp, unsigned int frontbuffer_bits,
- static void _psr_flush_handle(struct intel_dp *intel_dp)
+diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
+index 1053166105139..250db0fbbc295 100644
+--- a/drivers/ufs/host/ufs-mediatek.c
++++ b/drivers/ufs/host/ufs-mediatek.c
+@@ -637,7 +637,7 @@ static void ufs_mtk_init_va09_pwr_ctrl(struct ufs_hba *hba)
  {
- 	struct intel_display *display = to_intel_display(intel_dp);
--	struct drm_i915_private *dev_priv = to_i915(display->drm);
- 	enum transcoder cpu_transcoder = intel_dp->psr.transcoder;
+ 	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
  
- 	if (intel_dp->psr.psr2_sel_fetch_enabled) {
-@@ -3251,9 +3250,6 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
- 		}
- 	} else {
- 		psr_force_hw_tracking_exit(intel_dp);
--
--		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
--			queue_work(dev_priv->unordered_wq, &intel_dp->psr.work);
- 	}
+-	host->reg_va09 = regulator_get(hba->dev, "va09");
++	host->reg_va09 = devm_regulator_get(hba->dev, "va09");
+ 	if (IS_ERR(host->reg_va09))
+ 		dev_info(hba->dev, "failed to get va09");
+ 	else
+@@ -1133,6 +1133,14 @@ static int ufs_mtk_init(struct ufs_hba *hba)
+ 	return err;
  }
  
-@@ -3273,6 +3269,7 @@ static void _psr_flush_handle(struct intel_dp *intel_dp)
- void intel_psr_flush(struct intel_display *display,
- 		     unsigned frontbuffer_bits, enum fb_op_origin origin)
++static void ufs_mtk_exit(struct ufs_hba *hba)
++{
++	struct ufs_mtk_host *host = ufshcd_get_variant(hba);
++
++	if (host)
++		ufs_mtk_mphy_power_on(hba, false);
++}
++
+ static bool ufs_mtk_pmc_via_fastauto(struct ufs_hba *hba,
+ 				     struct ufs_pa_layer_attr *dev_req_params)
  {
-+	struct drm_i915_private *dev_priv = to_i915(display->drm);
- 	struct intel_encoder *encoder;
- 
- 	for_each_intel_encoder_with_psr(display->drm, encoder) {
-@@ -3287,6 +3284,10 @@ void intel_psr_flush(struct intel_display *display,
- 
- 		pipe_frontbuffer_bits &=
- 			INTEL_FRONTBUFFER_ALL_MASK(intel_dp->psr.pipe);
-+
-+		if (pipe_frontbuffer_bits == 0)
-+			goto unlock;
-+
- 		intel_dp->psr.busy_frontbuffer_bits &= ~pipe_frontbuffer_bits;
- 
- 		/*
-@@ -3301,14 +3302,15 @@ void intel_psr_flush(struct intel_display *display,
- 		    (origin == ORIGIN_CURSOR_UPDATE &&
- 		     !intel_dp->psr.psr2_sel_fetch_enabled)) {
- 			tgl_dc3co_flush_locked(intel_dp, frontbuffer_bits, origin);
--			goto unlock;
-+			goto rearm;
- 		}
- 
--		if (pipe_frontbuffer_bits == 0)
--			goto unlock;
--
- 		/* By definition flush = invalidate + flush */
- 		_psr_flush_handle(intel_dp);
-+
-+rearm:
-+		if (!intel_dp->psr.active && !intel_dp->psr.busy_frontbuffer_bits)
-+			queue_work(dev_priv->unordered_wq, &intel_dp->psr.work);
- unlock:
- 		mutex_unlock(&intel_dp->psr.lock);
- 	}
+@@ -1915,6 +1923,7 @@ static const struct ufs_hba_variant_ops ufs_hba_mtk_vops = {
+ 	.name                = "mediatek.ufshci",
+ 	.max_num_rtt         = MTK_MAX_NUM_RTT,
+ 	.init                = ufs_mtk_init,
++	.exit                = ufs_mtk_exit,
+ 	.get_ufs_hci_version = ufs_mtk_get_ufs_hci_version,
+ 	.setup_clocks        = ufs_mtk_setup_clocks,
+ 	.hce_enable_notify   = ufs_mtk_hce_enable_notify,
 -- 
 2.53.0
 
