@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914246;
-	b=SnqiQB9ND8diAVp0D4wpObG9v9I6cMVgSbzW0hNwXnSAI8MFiFZrtF9/Y8cWsuennoEh
-	 IxXSQ69Nt6PMmjlnaOtSqYU0q03KYCRu4ry7xRYa0L10Pj5t0b3Jb7SMo/HturKqEwTCr
-	 AV+mNO0exLuUVH1DpQ9B129QUCS/E2GA82ouB7p/Z/RFYxhHP/ygjHbycDWSYhXcRnI3P
-	 GklHYbsmu4tjB+BZUXQIYz5f1Vu6S9gPjMBXdqPMKCVdnOFDJTcGh4GfmfLxvkVB2SaVj
-	 Urb1wYzYKRIByE02YqHXUJQ58AznS9Cp8yk98sm3ANW0mXTddhieA79F6yvcz03d/Kg==
+	t=1796914251;
+	b=VjR4ABUI/EHVY+1mNe8wmsoJdZF5jBNxbPGLnGrXdwR/CTW3wO4wIsO5AQ9XJfVfME03
+	 tM52n411vTb3wrIfTWwR0Ygv4r/FY//4x4Aqzqihyo4z/VVfn/nTMbvK8gDt9M7Fl8iYd
+	 an3oqoAGGFje0fv7jefOQLIy1a4lfNW/PiNAKJY1lo5c8xJdWXNn0ojH8vZIGvRGP8nlt
+	 +tjmV86icAlAeFO++P8JeUy3ehOpzKNK5uMJCNl8kG/4GR74Ud4kYhQ1UhnaifUzldMsk
+	 /piHfeiKJxQGeA3EHr2cSGIv3ZXwJUHC+mH/92G0dggCQbYhSKO92GUBAzh4CDScvYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914251;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MZRbMMet8YUpeLOIswVzS3jE5V8zpy+Gpnu6I2ho088=;
-	b=RyINf1SS093+lAQIA0Nq9USik6a8SgzmKJraf9aco5sgNHIk7LIe7VzINWo26ncdCt/7
-	 QUv0NB0Y+dlsf1LMDT6HeXtfCWipFNLtKqGmuFueT8Istqmbmd6FfSEUEdPaSkri3FrsX
-	 jRqAd9Xb44qUi/mndUV1ab8/97f64KZuwU5zKalsbphM1hrBtFqa8v1jV0lMz8Q1smtyK
-	 xC73nRn1FvEqPLb6UIxvWvNGQ95kVNJcY5nmmntSdjmi3c7LNqAZmdI3MkQdpE+WjeQIT
-	 bpcwqWcUehCjH/pmnFLrsh/vkn19xpllBzj3f++lbqUAXsHQROPtHGdDoK0WjfDLq2w==
+	bh=SrW/bjugD4JSxctxARGqxdefSdOl7YlyjLc7PhqYRZs=;
+	b=yJv/KUjbnix6yYQdylsuk88ouSqiyet8/Us7dW7T2XK1fcwunJVTFrvTuEWGoGIrULZp
+	 1OHjrR31T8O12NNStIlkDkAvTF8/uXmIaXftMOZE6+MjXbMhzfvWfkoECjYjZ6uVWedSU
+	 JRDRUjTU54aENG/4sjCNsP/cz3yxU+o8QkjItUgboGqrhLpOPVPalTKzaZBWd8HTxK5zL
+	 jWGlvpvcU7Wptd2E2LZ81vFuwLSI7t2Nk6BNk1oBElrBUt2mzgH30OBmjqGuJ9Jgdw64Y
+	 6ONNIsvveqoEEZHZfOxBiVjweaamWtQXq2bHZF6YyO/BF/WRrb9giApM5rz1X2kVFNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="w1/oQcW3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsnRO8DB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E17606A339;
-	Thu, 10 Dec 2026 14:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C00606A31A;
+	Thu, 10 Dec 2026 14:50:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w1/oQcW3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 757B41F00A11;
-	Thu, 10 Dec 2026 14:50:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zsnRO8DB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0601F00A06;
+	Thu, 10 Dec 2026 14:50:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914246;
-	bh=MZRbMMet8YUpeLOIswVzS3jE5V8zpy+Gpnu6I2ho088=;
+	s=korg; t=1796914251;
+	bh=SrW/bjugD4JSxctxARGqxdefSdOl7YlyjLc7PhqYRZs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=w1/oQcW3vIF0OnwfGEavhaXkKKTGOppdmeOxLuDg/2dvclJ4XCFcyDTGmtNIDIMqp
-	 cQnFYFtx0F4X45JfQXw8Y8z3ch5WfDwofobVanf/rZYHs9nTG81Sd9+hFgC0FUiUA9
-	 qST+rt45R2lJZu2i07XhT4QIEk9jDDy83mz5N/sg=
+	b=zsnRO8DBREjpQR1WfbnIcutSB2SLR4lOCgUrIKEf9LEvmnXaXPWT1/TavGQgD4Qvj
+	 PNQ2wlMVvSGspQkHHUIH7f/cytcsvg88W2t+Jcax4B0K0ykiqkXLvrroZa792ShoHF
+	 TRVDnEEL9X3vYP1yXyTtSYL+BwRI1OH8kJE/fExY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michal Dzik <michal.dzik@streamunlimited.com>,
 	Simon Mikuda <simon.mikuda@streamunlimited.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 199/592] Bluetooth: hci_sync: Dont make a periodic advertising set connectable
-Date: Thu, 10 Dec 2026 14:34:30 +0100
-Message-ID: <20261210134037.543235607@linuxfoundation.org>
+Subject: [PATCH 6.12 201/592] Bluetooth: hci_sync: Sync to an RPA broadcaster without its IRK
+Date: Thu, 10 Dec 2026 14:34:32 +0100
+Message-ID: <20261210134037.595348249@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,53 +68,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Dzik <michal.dzik@streamunlimited.com>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 592031ccf61e07ffbaae4c3d477f1ec9773b6909 ]
+[ Upstream commit 02466e0aeba6e59cb621305739cd8864f1a5b4e3 ]
 
-An advertising instance without MGMT_ADV_FLAG_CONNECTABLE follows the
-global connectable setting, and so does the instance of a broadcast
-source, which create_big_sync() starts with no flag but
-MGMT_ADV_FLAG_SEC_2M. Whenever the adapter is connectable, e.g. while it
-is discoverable, the set is configured as connectable extended
-advertising, and the controller rejects enabling periodic advertising on
-it with Command Disallowed ([Vol 4] Part E, Section 7.8.63), so the
-broadcast source fails to start:
+hci_le_pa_create_sync() waits for an extended advertising report of the
+broadcaster to learn its SID, and while HCI_PA_SYNC is set the passive
+scan filters on an accept list that holds only the broadcaster's
+address. hci_update_accept_list_sync() then enables address resolution
+as for any other accept list. A broadcaster that advertises from an RPA
+nobody has the IRK for cannot be resolved, and a Synaptics controller
+drops its reports at that point instead of matching the address as it
+is against the accept list. No report reaches the host, and the PA sync
+times out although the broadcaster is in range.
 
-  Bluetooth: hci0: Opcode 0x2040 failed: -16
-  Bluetooth: hci0: Unable to create BIG: -16
+Leave address resolution disabled while the accept list holds a PA sync
+target that is an RPA the host has no IRK for. Such a broadcaster can
+only be found by the address it advertises from anyway. A broadcaster
+known by its identity address, which a bonded one is, still needs
+resolution and keeps it. Resolution comes back with the next accept
+list update.
 
-Don't let the global connectable setting make an instance with periodic
-advertising connectable.
+This needs no quirk, because it costs nothing on a controller that
+matches such an RPA as it is. The resolving list cannot resolve the
+target, and the accept list drops the reports of every other device
+with or without resolution. Nothing else needs resolution in that
+window: hci_le_pa_create_sync() holds the cmd_sync queue until the sync
+is established or times out, so no LE connection is created, and
+le_conn_complete_evt() maps the RPA of an incoming connection to its
+identity in the host.
 
-Fixes: eca0ae4aea66 ("Bluetooth: Add initial implementation of BIS connections")
-Signed-off-by: Michal Dzik <michal.dzik@streamunlimited.com>
+Own advertising is resumed with resolution off. The stack already
+advertises that way: hci_pause_addr_resolution() keeps advertising
+paused during an active scan while the host uses an RPA, but
+hci_stop_discovery_sync() resumes it before the next accept list update
+enables resolution again. It works because with privacy the host
+programs the set's random address with an RPA from the same local IRK,
+and own address type 0x03 falls back to that address when the
+controller does not generate one from the resolving list.
+
+Steps to reproduce:
+1. On a Synaptics controller with LL privacy support, listen for a
+   broadcaster that advertises from an RPA and is not bonded.
+2. The PA sync times out with no advertising report of the broadcaster.
+
+Fixes: bba71ef13b20 ("Bluetooth: hci_sync: Use address filtering when HCI_PA_SYNC is set")
 Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ net/bluetooth/hci_sync.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
 diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index e99c2712a794d..54e1abad5b451 100644
+index 489211cc69bc9..b09caf3be428e 100644
 --- a/net/bluetooth/hci_sync.c
 +++ b/net/bluetooth/hci_sync.c
-@@ -1492,10 +1492,12 @@ int hci_setup_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance)
- 	flags = hci_adv_instance_flags(hdev, instance);
+@@ -3024,6 +3024,7 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	struct conn_params *params;
+ 	u8 num_entries = 0;
+ 	bool pend_conn, pend_report;
++	bool resolve = true;
+ 	u8 filter_policy;
+ 	size_t i, n;
+ 	int err;
+@@ -3066,6 +3067,16 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
  
- 	/* If the "connectable" instance flag was not set, then choose between
--	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting.
-+	 * ADV_IND and ADV_NONCONN_IND based on the global connectable setting,
-+	 * unless the instance carries periodic advertising, which can only be
-+	 * enabled on a non-connectable advertising set.
- 	 */
- 	connectable = (flags & MGMT_ADV_FLAG_CONNECTABLE) ||
--		      mgmt_get_connectable(hdev);
-+		      (mgmt_get_connectable(hdev) && !(adv && adv->periodic));
+ 			rcu_read_unlock();
  
- 	if (!is_advertising_allowed(hdev, connectable)) {
- 		if (instance)
++			/* With address resolution enabled, a controller may
++			 * drop the advertising reports of an RPA it has no IRK
++			 * for instead of matching the address as it is against
++			 * the accept list. The SID the PA sync waits for then
++			 * never arrives. Match a broadcaster without an IRK by
++			 * the address it advertises from.
++			 */
++			resolve = !hci_bdaddr_is_rpa(&pa.addr, pa.addr_type) ||
++				  hci_find_irk_by_rpa(hdev, &pa.addr);
++
+ 			/* Clear first since there could be addresses left
+ 			 * behind.
+ 			 */
+@@ -3191,9 +3202,12 @@ static u8 hci_update_accept_list_sync(struct hci_dev *hdev)
+ 	filter_policy = err ? 0x00 : 0x01;
+ 
+ 	/* Enable address resolution when LL Privacy is enabled. */
+-	err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
+-	if (err)
+-		bt_dev_err(hdev, "Unable to enable LL privacy: %d", err);
++	if (resolve) {
++		err = hci_le_set_addr_resolution_enable_sync(hdev, 0x01);
++		if (err)
++			bt_dev_err(hdev, "Unable to enable LL privacy: %d",
++				   err);
++	}
+ 
+ 	/* Resume advertising if it was paused */
+ 	if (use_ll_privacy(hdev))
 -- 
 2.53.0
 
