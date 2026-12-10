@@ -1,53 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911797;
-	b=fAL8xiUVdkhic5vP/rBoPesDWV/Oct2VFuK7/Tpv+jGegs0OzFqKee7U+yGcAXsF1dZw
-	 9PPshx0IGtm10lWAYkG/kFCf0KMRSMeoOHCT/8fS6+QdbZYt68bgxi0e50puajG/6SGP3
-	 /BRVzK5M/CuE0ltj8v26Xyvtpo3oa9Bff4XaMnDhO6r8aGpg9dbue0s+1F3xe18r8NzTy
-	 xwif6KJVxKheWvuc5GCXkJfx56NcMI9rzhyAPwtftw+5u5bpPiWbhvy8HlYnDtWIhpCvT
-	 HMMC60BJhYTvHirBAjgDVPdMKon5kaV4p5IiYW/yRIPAyMtYgojxl79d+7mEvSX0UDQ==
+	t=1796911800;
+	b=ptdcgXcQVs5nrsCFJOxockByI4WGLoGaV4UpFj4xfl/hh72kTmNNo/3ksWSLNsO9nIwT
+	 p5CRI5kiaFE2tE6Sd3XqdsXJWL2y2iRE2avPWzv5SBV4yE/rheo4w2dG32EyTfmj5deg4
+	 NKEZfrbydEV/kSevn09EQGzBcT4UXtHruyVY0ycyXcBbFj42u5KnQSQPlI719Xud5DehS
+	 xIIDHrDVQ1xhZXk4vH0eWnGxLO/fjUJK4Gs7DyyU5t0Lv0e2LvIY7RXTgI3XoKu0AAa0j
+	 9ZktwE20PAHm1FCUkUO5p4h9nLCMZIv3eBNE1fGcuwk9dTMO6dzDkLVRGuRQcf1JSYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911800;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1ChMnroXA6ElX91maWhdi/7rPoaduY5LPbw7jUOcbiE=;
-	b=ZMc50Gy1UleKN179B6V09kA1kBx29uwyR9ZCyfa1dkEIMJvbnp3tTCSycVz3HZab4ePG
-	 sRBJBe8Ddo5lBTdT8M15SQJ5K2nZfX6/N2VP9hm0Ig1GWp87C/uv7CyDNMuDnTNg0ZGR7
-	 fJeF5b+kZE1va05Inic3x3G0SyHCbmQfF2oP3PloiJ0bQdHLRf6XUXjjYpHfmTyguKn7l
-	 x1z2IgIZxl4WM+xeR2Hl0u7rAKMw0WFDPUOYZ8bvBDdsy9EaY691Qo5nvxas9jXLGR/Ia
-	 sHOmIBtiGfoHVvaR4gBCtE307pA4gE2EvSI8gxU4XEOtmExjw3HMMsrsflshoYBTiTQ==
+	bh=i6cekXelCw8QDd0zMSzl+ommIJMEGtU9gYA4WlzvczY=;
+	b=pl1Xk0A+WdkgTWRzl41DHn7E3f6Z2aXhQr7rLLjZjmTRssBoB7SAb87fxXqzU3B3ohep
+	 pAO2KCLqHTs52t07/rniXY44WnwrWLTJ/wKh+QDJhKC6BFBOS9bgP6dedMr6MsB94VOPi
+	 E7zpUTRSO59FplOGJtslxtDWkS4kmoPRDvqAKFYB8J5OmX0JrMdwVssRQagjfOG9JMCfT
+	 IDpMc+jCS4o+lCZwZrECEw+V88WSVnJxu+ETfXfELuLnrQ8UE5vCdD59n8MHPsZU9R8oE
+	 BwdVloVkSEE5fdh4Cv9ez4vWQ75hksSLlHn8jRkpTL6R1RUZI2JbRZZ9ziM3LHchTsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8wAO6f9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=feN38+o2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF12606A325;
-	Thu, 10 Dec 2026 14:09:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6ED606A31A;
+	Thu, 10 Dec 2026 14:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t8wAO6f9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 916711F0092B;
-	Thu, 10 Dec 2026 14:09:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=feN38+o2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 309551F0092B;
+	Thu, 10 Dec 2026 14:09:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911797;
-	bh=1ChMnroXA6ElX91maWhdi/7rPoaduY5LPbw7jUOcbiE=;
+	s=korg; t=1796911799;
+	bh=i6cekXelCw8QDd0zMSzl+ommIJMEGtU9gYA4WlzvczY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=t8wAO6f91LA3zdeQp79CiWpdqQPNfK8qqsgWJqtIxd/wq+S3Eqs5g+49UV1uQmWjx
-	 fRf9O2gdzCVn/g1MnHF8libX97HYZ3pF+TaOGQFDdu10NthBURp6MYUfFe4OFdWKN4
-	 wFxHr7PMdtzlsD7PTZJkaDQXag50Vjz18GCO4jQg=
+	b=feN38+o2vVzb4BGz2HDpEkALtxk2CZf+gwd39GQzCDtOjnNZKcyu/4CH6yV8n0D3F
+	 2fRpEe7hWsM5hKiEE8ZWq3xMH94NOZ2aUc7biBwk4f3jG2Hu4xQRyBsL9LG6muW62O
+	 UF4D0+PRlt5kPiuXatcp/K8Vobp+RV/nHAE4yjrs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hungyu Lin <dennylin0707@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Dmitry Safonov <0x7f454c46@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 086/588] net/tcp-ao: fix reset key lookup for IPv4 segments on IPv6 listeners
-Date: Thu, 10 Dec 2026 14:32:38 +0100
-Message-ID: <20261210134034.291433216@linuxfoundation.org>
+	Donggeun Yoo <donggeunyoo.kernel@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Andrea Arcangeli <aarcange@redhat.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 060/588] userfaultfd: clear the inherited uffd bit in move_swap_pte()
+Date: Thu, 10 Dec 2026 14:32:12 +0100
+Message-ID: <20261210134033.579419934@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,68 +79,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hungyu Lin <dennylin0707@gmail.com>
+From: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
 
-commit ef3e21c61baa74e39a49b75318bd4541562ec43f upstream.
+[ Upstream commit 50abb4245e1ecdd679aef504543bdbc055dc9247 ]
 
-tcp_ao_prepare_reset() looks up the key for a reset that is sent on
-behalf of a listener by the address of the peer. It takes that address
-from the IPv6 header whenever the listener is an AF_INET6 socket, also
-when the segment is an IPv4 one that arrived on a dual-stack listener.
-The address is then read from the middle of the IPv4 header, the key of
-the peer is not found and the reset is not sent.
+UFFDIO_MOVE on a swapped-out page installs the source PTE at the
+destination unchanged, so a uffd bit set on a write-protected or
+RWP-protected source lands in a destination VMA that was never
+registered for either.  Nothing clears it there, and userspace sees:
 
-The v4-mapped check that follows does not help: it looks at
-sk->sk_v6_daddr, which is the unspecified address for a listener, and
-it runs after the address has been picked.
+ - /proc/<pid>/pagemap reports the page as uffd-tracked (bit 57), both
+   while it is swapped out and after it is faulted back in.
+ - MADV_COLLAPSE fails with EINVAL on a range containing it, because the
+   collapse scan bails on a swap entry with the uffd bit set.
+ - With CONFIG_PAGE_TABLE_CHECK, faulting the page in warns.
+   do_swap_page() carries the bit into the present PTE and, since the
+   destination isn't WP-registered, also makes it writable:
 
-Take the family and the address from the protocol of the segment
-instead of the family of the socket.
+   WARNING: mm/page_table_check.c:202 at __page_table_check_ptes_set+0x185/0x1e0
+   Call Trace:
+    set_ptes+0x67/0xc0
+    do_swap_page+0x990/0xfe0
+    __handle_mm_fault+0x7d0/0xeb0
+    handle_mm_fault+0x9c/0x250
+    do_user_addr_fault+0x207/0x650
+    exc_page_fault+0x65/0x150
+    asm_exc_page_fault+0x26/0x30
 
-Fixes: 06b22ef29591 ("net/tcp: Wire TCP-AO to request sockets")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Acked-by: Dmitry Safonov <0x7f454c46@gmail.com>
-Link: https://patch.msgid.link/20261123034047.56745-1-dennylin0707@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reaching it takes UFFDIO_MOVE out of a WP- or RWP-protected area into
+one that isn't, on a page that is swapped out at the time.  It hasn't
+been seen in practice.
+
+A resident page doesn't carry the bit, because move_present_ptes() builds
+the destination PTE from dst_vma->vm_page_prot.  Clear it on the moved
+swap entry as well, then re-arm it if the destination is RWP-registered.
+
+The WP case has been there since v6.8, where UFFDIO_MOVE was added.
+
+Link: https://lore.kernel.org/20261003103030.63380-1-donggeunyoo.kernel@gmail.com
+Link: https://lore.kernel.org/20261003103030.63380-2-donggeunyoo.kernel@gmail.com
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Signed-off-by: Donggeun Yoo <donggeunyoo.kernel@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Assisted-by: LLM
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/userfaultfd.c |    1 +
+ 1 file changed, 1 insertion(+)
+
+[ sashal: Replaced pte_swp_clear_uffd() with the older pte_swp_clear_uffd_wp() and added the line after the existing CONFIG_MEM_SOFT_DIRTY block, since the RWP re-arm code and pgtable_supports_soft_dirty() are absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_ao.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ mm/userfaultfd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
---- a/net/ipv4/tcp_ao.c
-+++ b/net/ipv4/tcp_ao.c
-@@ -743,8 +743,8 @@ int tcp_ao_prepare_reset(const struct so
- 		return -ENOTCONN;
+diff --git a/mm/userfaultfd.c b/mm/userfaultfd.c
+index 3e84c6fc3ec5a..989e814c818da 100644
+--- a/mm/userfaultfd.c
++++ b/mm/userfaultfd.c
+@@ -1189,6 +1189,7 @@ static int move_swap_pte(struct mm_struct *mm, struct vm_area_struct *dst_vma,
+ #ifdef CONFIG_MEM_SOFT_DIRTY
+ 	orig_src_pte = pte_swp_mksoft_dirty(orig_src_pte);
+ #endif
++	orig_src_pte = pte_swp_clear_uffd_wp(orig_src_pte);
+ 	set_pte_at(mm, dst_addr, dst_pte, orig_src_pte);
+ 	double_pt_unlock(dst_ptl, src_ptl);
  
- 	if ((1 << sk->sk_state) & (TCPF_LISTEN | TCPF_NEW_SYN_RECV)) {
--		unsigned int family = READ_ONCE(sk->sk_family);
- 		union tcp_ao_addr *addr;
-+		unsigned int family;
- 		__be32 disn, sisn;
- 
- 		if (sk->sk_state == TCP_NEW_SYN_RECV) {
-@@ -757,14 +757,14 @@ int tcp_ao_prepare_reset(const struct so
- 			sisn = th->seq;
- 			disn = 0;
- 		}
--		if (IS_ENABLED(CONFIG_IPV6) && family == AF_INET6)
-+		if (IS_ENABLED(CONFIG_IPV6) &&
-+		    skb->protocol == htons(ETH_P_IPV6)) {
-+			family = AF_INET6;
- 			addr = (union tcp_md5_addr *)&ipv6_hdr(skb)->saddr;
--		else
--			addr = (union tcp_md5_addr *)&ip_hdr(skb)->saddr;
--#if IS_ENABLED(CONFIG_IPV6)
--		if (family == AF_INET6 && ipv6_addr_v4mapped(&sk->sk_v6_daddr))
-+		} else {
- 			family = AF_INET;
--#endif
-+			addr = (union tcp_md5_addr *)&ip_hdr(skb)->saddr;
-+		}
- 
- 		sk = sk_const_to_full_sk(sk);
- 		ao_info = rcu_dereference(tcp_sk(sk)->ao_info);
+-- 
+2.53.0
+
 
 
