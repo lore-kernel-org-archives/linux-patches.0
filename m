@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917693;
-	b=ff+f93ptPyff5UsUr7WiYdXTqxLbV00jMkrGi/ZEabT58K+bY7BUGsI67+VkQFDbliHK
-	 w4c4okrlRZB8voTeCK/cKxaiBP2bBuNQziD8fBkaBv+1JHLOsDesJDZH+db8wPF62lGW9
-	 L6RDV7iyXTapL6MfDO2fZ5nRaSB1/KwdDHVxPp5JKMZW4LtDzhuoEzkit0tLADYq8FYjV
-	 3kJXPIcUM3oN4JyDj3v8joyOw3IJ/GMLxTambVrnre7roJHu/FUXMPFeLoF4mrZxuM95Q
-	 H0elzC/Hq9HGqE93o4K2PY1QnYVbahPzXNU3UU/htIG07Vk5ym0Jyi3k2aRcPDPxang==
+	t=1796917696;
+	b=LE55TAnTf5C9wMlMNx5wopkkuagmy1onYGU1oth7sUDSQNDcyZi+vBiLK5LUSwllDpAZ
+	 biVDpiu8KN/k3a9SNkUSMj9iTxZ1ydAhuJ9YxstQGSkxe1NWKHPJKrDmNhnJQyFceGcAL
+	 AWbWsY3lDwhCATZHYyJjzuulOf4z26a4aPx7LhtZwV/VBf311iMVFD2uDmpMV/2g+96nd
+	 KyVe0NOPy2C2WAPANyqK/O27CAIuu6sSZ0FqA9UwbFzTWV4VVXnLWL5OXl1fUqG53B85G
+	 r4CxsZ9uJtT1bvYHZsvCESmTpZjRA+rsv1OvZSk3AeFe7ZeFJj2Kx32jMes1KcbZVSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0F4yEtT5BwpBS6PTt/8PPuy9E8i8tYRy9Z3+vEsmCHQ=;
-	b=jOTv//zimNhfRGRaYg5KyKQwUIrly7u1u/9FWszBJxizxj/HOOUtNxImrIEL+n0W5fMo
-	 FNNqG3L3FS9jZfNTiBM5iFuWd1Je8/uuPbG2+ktcy9uqT321n8ME8CUIaN8I/EO3nZhwJ
-	 n8rjP3wAzqYXQyVCzqGvH32Lqerg9iigvHUOW2fdiU0g7Thlxlw6v7z/RIH9fbF6r9KS3
-	 B1yjvhjXKoGvPUCCT8lcR9I7E4oT3wRBJwm503Zk1NkBos+h80b5czspdVnTFN/dU4XMx
-	 O0/Hdu7dXcD8ol+XEkCrG97c+nGl6+TUqQ5IFCced+EBIyOYOVzLMw0+vm5bZqGBwXg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c516XaVHUCmhb7kUiMNR/AJnASRbt+G4W0R9NpRh/5g=;
+	b=HnE1GJWSolin+SXaPSjJ8Dkx8qUl1qVYQm3EMvNJjrrMYVfZPyhDQKIoPUbV41L3uxTr
+	 lZdbq0dvGKKQhxpt1K+VYUvuM5G2JwPFbWhHPHCGj55tFtGr6QsByNKIzSOH+ZGQFmi9X
+	 1MZ1dP19p4kjaG92marquNMF/M3LzbkRtXXm8MR8TK4TDejg3jlc3kASq16K+qM5G8Mr1
+	 1iorMeEi7iTPK129bgky6GMfCpCAyP++7yesnsjBgh3vyrtBhU1CpHLyma6QMCi5CGi2l
+	 slj2YMM/3mPXg2qcnwnIeYx91m5y211uy3sIx6RH3v8CfrExY6SfptWfx/6mEUoNc5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PxSjKs/v";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lv2vknyd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728EC606A31A;
-	Thu, 10 Dec 2026 15:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F86C606A327;
+	Thu, 10 Dec 2026 15:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PxSjKs/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCC51F0092B;
-	Thu, 10 Dec 2026 15:48:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lv2vknyd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93AE91F00936;
+	Thu, 10 Dec 2026 15:48:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917693;
-	bh=0F4yEtT5BwpBS6PTt/8PPuy9E8i8tYRy9Z3+vEsmCHQ=;
+	s=korg; t=1796917696;
+	bh=c516XaVHUCmhb7kUiMNR/AJnASRbt+G4W0R9NpRh/5g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PxSjKs/v+7ZRjEHgUk+CZDRilkkZlPt5TdwluotiJGLEGCTawV5KwSFLUrR56S4fJ
-	 XSohrU48HzzzH8+lPUXgHEyaBM2ZN+EKSanw76NcMrqK8kEtG8khEt3rLsaPKZfnyt
-	 QqO1wU6o4NxyKMRHGzBfFHlahRACp8uQcPdoEkmY=
+	b=lv2vknyd+Uzo+/OUkRGhWUFSGatpPxsvq9eYBelMUWs6wGwouSnIZa5HO7aCn3+mI
+	 UIiiqLDxs+RS0JKoeAHyU8drTMmrcXr7Nh+KjesbRoxBqD8zGl5S5drEc2RFptuvVP
+	 NqbB6Rjw/0bm3i/X1qSvb2Tbr94ESzgdHqDqNLho=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jan=20Sch=C3=A4r?= <jan@jschaer.ch>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Aristo Chen <aristo.chen@canonical.com>,
+	Vladimir Oltean <vladimir.oltean@nxp.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 321/443] gpiolib: fix inverted trace values in gpiod_get_array_value()
-Date: Thu, 10 Dec 2026 14:38:44 +0100
-Message-ID: <20261210134028.640760923@linuxfoundation.org>
+Subject: [PATCH 6.1 322/443] net: dsa: felix: fix NULL pointer dereference in felix_port_enable()
+Date: Thu, 10 Dec 2026 14:38:45 +0100
+Message-ID: <20261210134028.666872081@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -62,51 +63,88 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jan Schär <jan@jschaer.ch>
+From: Aristo Chen <aristo.chen@canonical.com>
 
-[ Upstream commit 601acadb79b62ee52edbd29ec69d8f677dc32dcd ]
+[ Upstream commit 469b61e4be88bc671dabe802e11f706b1ea7aa15 ]
 
-Almost all trace_gpio_value() calls report the raw value.
-gpiod_get_array_value_complex() is the only exception; it reports
-the logical value in traces unless the caller requests raw values.
-This inconsistency makes GPIO traces confusing.
+DSA registers the user ports in dsa_tree_setup_ports() before it sets
+conduit->dsa_ptr in dsa_tree_setup_conduit(). On teardown, it clears
+conduit->dsa_ptr in dsa_tree_teardown_conduit() before
+dsa_tree_teardown_ports() removes the user ports. RTNL is not held
+across either pair of steps, so user space can open a user port while
+conduit->dsa_ptr is NULL.
 
-Move the trace call earlier, where the value is still raw.
-Now, all GPIO traces consistently report raw values.
+In NPI mode, felix_port_enable() calls felix_cpu_port_for_conduit().
+For a physical conduit, that function reads the CPU port index through
+conduit->dsa_ptr without checking for NULL. This caused an oops on an
+LS1028A RDB when systemd-networkd tried to open a user port while the
+switch was being probed again at runtime:
 
-Fixes: eec1d566cdf9 ("gpio: Introduce ->get_multiple callback")
-Signed-off-by: Jan Schär <jan@jschaer.ch>
-Link: https://patch.msgid.link/20261120130208.89621-1-jan@jschaer.ch
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Kept this tree's older FLAG_ACTIVE_LOW name in the context line, so the trace_gpio_value() move is otherwise identical to upstream. ]
+  [  166.722423] Unable to handle kernel access to user memory outside uaccess routines at virtual address 0000000000000028
+  [  166.816908] Internal error: Oops: 0000000096000004 [#1]  SMP
+  [  166.961766] pc : felix_cpu_port_for_conduit.isra.0+0x90/0xb8 [mscc_felix_dsa_lib]
+  [  166.969289] lr : felix_port_enable+0x120/0x1a0 [mscc_felix_dsa_lib]
+
+The oops left RTNL locked. Later operations that waited for RTNL hung,
+and the board had to be power cycled.
+
+NPI mode uses one CPU port for the whole switch. Changing the conduit
+of a user port can move the NPI port to another CPU port, and the check
+in felix_port_enable() keeps user ports that still use the old CPU port
+down.
+
+For a physical conduit, compare dp->cpu_dp->index with the NPI port
+instead. DSA sets dp->cpu_dp before it registers the user port and
+clears it only after it removes the user port, so the check keeps
+working while conduit->dsa_ptr is NULL. As long as the physical
+conduit is set up, conduit->dsa_ptr and dp->cpu_dp point to the same
+CPU port, so the check gives the same result as before. LAG conduits
+keep using felix_cpu_port_for_conduit(), which does not read dsa_ptr
+for them.
+
+Fixes: eca70102cfb1 ("net: dsa: felix: add support for changing DSA master")
+Signed-off-by: Aristo Chen <aristo.chen@canonical.com>
+Reviewed-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Tested-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+Link: https://patch.msgid.link/20261119100710.129379-1-aristo.chen@canonical.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adapted the conduit names to this tree's older master names (dsa_port_to_master, felix_cpu_port_for_master, "Multiple masters" message) so the NULL-deref fix applies unchanged. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/dsa/ocelot/felix.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index f413a8a638022..965ae20611fc9 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2772,10 +2772,10 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
- 			int hwgpio = gpio_chip_hwgpio(desc);
- 			int value = test_bit(hwgpio, bits);
+diff --git a/drivers/net/dsa/ocelot/felix.c b/drivers/net/dsa/ocelot/felix.c
+index 73da407bb0685..cd1658cc16835 100644
+--- a/drivers/net/dsa/ocelot/felix.c
++++ b/drivers/net/dsa/ocelot/felix.c
+@@ -1118,8 +1118,19 @@ static int felix_port_enable(struct dsa_switch *ds, int port,
  
-+			trace_gpio_value(desc_to_gpio(desc), 1, value);
- 			if (!raw && test_bit(FLAG_ACTIVE_LOW, &desc->flags))
- 				value = !value;
- 			__assign_bit(j, value_bitmap, value);
--			trace_gpio_value(desc_to_gpio(desc), 1, value);
- 			j++;
+ 	if (ocelot->npi >= 0) {
+ 		struct net_device *master = dsa_port_to_master(dp);
++		int cpu;
  
- 			if (array_info)
+-		if (felix_cpu_port_for_master(ds, master) != ocelot->npi) {
++		/* Do not use master->dsa_ptr for a physical master. It is
++		 * NULL before DSA sets up the master and after it tears it
++		 * down, and opening a user port can reach this check in both
++		 * cases.
++		 */
++		if (netif_is_lag_master(master))
++			cpu = felix_cpu_port_for_master(ds, master);
++		else
++			cpu = dp->cpu_dp->index;
++
++		if (cpu != ocelot->npi) {
+ 			dev_err(ds->dev, "Multiple masters are not allowed\n");
+ 			return -EINVAL;
+ 		}
 -- 
 2.53.0
 
