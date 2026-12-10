@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914616;
-	b=N2E7ESKm+MQveXSMu39mmBXO1QZPDSubcZL4ku9uGpwlPvq8yNdD4ArMrx80SecEu9aC
-	 8Vbd3Ek5KZ1lajD94iD943lnYE264G7ZIhsTi+G2gCry/9/VWavbPwfxNiIqzvLQE9NM0
-	 vQ24zk2poZNvP+JUB7mYA1FV3VCVN8O5o3VgJz8Eq2UWVo15JyDtJF0+SEHDmPtFPt9Xa
-	 LloOoD4ezfXtWl0vLipBDaWghUCxZUAfAOVfcN3aSXS+NIuJLFvAij6O6TaWGKQByG5ZY
-	 1uavxikX0BxNKedFYp1wn9KxKuVwSn93Seh5Gj128eb/8RGfE8A0Fj30VCiortetjLg==
+	t=1796914619;
+	b=QCF1mDnRXihVnLuLTuA5olTZE3PDM+8zx6j+xLZsBHgSLThE6Ojptr08hosMvQI2ghBd
+	 AD/YoT+rF9TRhFrz+4wzZY/wjsiS7I7tG2dg83eYGWg87zSAHmibeFaOhbbffFm0zDbCJ
+	 GiVatYbpZ412/AXSQtTJrWmCbzktcNSoo6fzUJsCTxynCN6Syex5W0TU33WvDeFkR1ndW
+	 X/NpSOQeIsT0J+cACmKhJXXD0EqhSt7jRh9PWuTSxoeoHyLDenD6SZethfGtiTEj1Rr8e
+	 Fx5ZuUR2ifERWYO2+J7JVG3avJrejLXMaw25UmkVqjbfFp+pHU2SzCqQ8TjSuvNLsew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914619;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QCJq9u//M/pMmmSbwduDWCQ7BOvW7uaf1JO7NiYF/rQ=;
-	b=VpFnlpc50OvwbfJXmElEzt2UhvJFkShLWV6goX5w2ViD4Zt+R9mI/SPhP/fEBOkcdxCA
-	 7lwxzdrNP9t0hvFtw3WAKWGfuWXcD04viQd2yZCbUnXY0KqLgmOVR/FF6HCBcMFo/p9Ph
-	 FhkKsGbDLDmn6QojaF7gsHnQAP6QW2EQHS+jhk17xyKkrrUT930hZNA0BsS8kplGiIN0A
-	 cXl3jZoYRfd4uG01Z0CoeRa6KY8N4eZmGv1zgD9A1xdxwUxnW74XJDJE9NebzabkOdxvS
-	 tQUz0qi9qRMpX1JCiNpi0wYNpcC3i3OO3siLhzIj+f/7SZg6ICFhsypMGm1HnMQ9rBA==
+	bh=1ki5Ql4cA461fWsSg9rqLHoaqdiRz9loejL86H2wHgQ=;
+	b=TV6Vm+59owoGyVapW3I7t1w7A2sz3N5IlkB9p848HNvtGBR94YU7SpomjJ1TpLy83/Gc
+	 sPKNo7KnbMCGwWwZVM/KYCJ43QXnt14SRmXCHG05x0jNDk3ra6+Df+XjSZODBdR5PUNDy
+	 rtnCAwO0zVZjM4aGQNz15b1mVwZmJmjh0iUZw8tfaLVB9w8E08NfC9YRoSqVSuHYtAHyH
+	 T0h0Tf5dY5m/QqsnhbUBjRKF8V0eUwSOhKXP4vEwg7fNrQqbPhZF8KM5Pf8g36JnFWOSX
+	 eKGvcBRXL1jPNJSrzq3VipJvM0oI01rqjIAFfb5x1jrXudqYDxAEq0BTF5OcRi1HyQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ChXHHmQW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MfPpPbH5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 120FA606A31A;
-	Thu, 10 Dec 2026 14:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6197606A31D;
+	Thu, 10 Dec 2026 14:56:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ChXHHmQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 685EC1F00936;
-	Thu, 10 Dec 2026 14:56:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MfPpPbH5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BC831F00936;
+	Thu, 10 Dec 2026 14:56:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914615;
-	bh=QCJq9u//M/pMmmSbwduDWCQ7BOvW7uaf1JO7NiYF/rQ=;
+	s=korg; t=1796914618;
+	bh=1ki5Ql4cA461fWsSg9rqLHoaqdiRz9loejL86H2wHgQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ChXHHmQWmrRdA6xhC3D3yKszVfFRLPGo9JwO87FTRR5Z6DYw9ebR99ZgZytZYu1OG
-	 c8GvG4t3V8TLBOtCBiNt1d5ZIOxALSe5WlpZmBTrV6tRLpBfnIuECYWch7eSvLFo2r
-	 T+UpNJojHmJc1g02RIQe/GF+HOFD7Ov9yRPgsZ2g=
+	b=MfPpPbH5EfvA1r5eDiGqD/Y3HXW9GV5EdM0zODKzuijh858WZM4YyvSo/7RgVxRSE
+	 mbiE7YclD4FgcNWyawUybk5a7ueNWWOEGwr6fcHQXOhCofiNHRERZN2G2XwQX9TRn9
+	 N+4PyWMP0MKxtvCXnaIm8SF45C9aTV6WJkwM07Bg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Daejun Park <daejun7.park@samsung.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 331/592] net: stmmac: fix XDP RX buffer DMA sync length
-Date: Thu, 10 Dec 2026 14:36:42 +0100
-Message-ID: <20261210134040.803090556@linuxfoundation.org>
+Subject: [PATCH 6.12 332/592] erofs: apply the stacked fs check to extra file-backed devices
+Date: Thu, 10 Dec 2026 14:36:43 +0100
+Message-ID: <20261210134040.826810140@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,89 +68,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+From: Daejun Park <daejun7.park@samsung.com>
 
-[ Upstream commit 363ff816277d4c7064514b160e655bed1dfb3ed8 ]
+[ Upstream commit e9aeaa63fd94b0d2bb9b303be5774b33ca9c01cf ]
 
-stmmac_rx() bounded the DMA sync length by the largest data_end seen
-before and after the XDP program and passed it to page_pool_put_page()
-on the XDP_CONSUMED path. bpf_xdp_adjust_tail() zeroes the grown area,
-which dirties the CPU cache, but a later negative adjust only moves
-data_end back. If the program grows and then shrinks the tail, both
-endpoints miss the zeroed range, so those dirty cache lines are not
-written back before the page is reused.
+erofs_fc_fill_super() rejects a file-backed mount whose image is on a
+file-backed EROFS or on a filesystem with s_stack_depth set. This
+bounds the nesting of reads. Extra devices given by device= are not
+checked. File-backed mounts can still nest through them without limit.
 
-The length was also wrong since commit 88095728511e ("net: stmmac: fix
-rx Scatter-Gather support") moved the page_pool DMA window to offset 0
-and set max_len to dma_buf_sz + page_offset: the driver still
-subtracted buf->page_offset, so it synced [base, data_end - page_offset)
-instead of [base, data_end).
+Apply the same check to extra devices.
 
-On a non-coherent platform those dirty lines can be evicted after the
-device has DMA'd the next frame into the recycled page and corrupt it.
-
-Sync the whole page_pool DMA window on the XDP_CONSUMED path with
-page_pool_recycle_direct(), as the PASS path and page_pool allocation
-already do. The device only writes [page_offset, page_offset +
-dma_buf_sz), so syncing [base, base + max_len) covers every cache line
-it can touch, regardless of how the program adjusted the packet.
-
-Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
-Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-6-10eae8a093a8@oss.qualcomm.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Dropped the fcs_stripped = false; context lines, which depend on a missing earlier change, so the hunk applies with only the pre_len/sync_len removal and the page_pool_recycle_direct() call. ]
+Fixes: fb176750266a ("erofs: add file-backed mount support")
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
+[ sashal: Kept the erofs_is_fileio_mode(sbi) guard and placed the helper after the CONFIG_EROFS_FS_ZIP stub, replacing only the inner stacked-fs condition with the helper. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/stmicro/stmmac/stmmac_main.c   | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+ fs/erofs/super.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 857db7795d60e..740d67aac0c05 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5669,8 +5669,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index 1640ebc26ac9c..e34bdaa48666d 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -156,6 +156,14 @@ static int z_erofs_parse_cfgs(struct super_block *sb,
+ }
+ #endif
+ 
++/* see the comment in erofs_fc_fill_super() */
++static bool erofs_is_stacked_file(struct file *file)
++{
++	struct super_block *sb = file_inode(file)->i_sb;
++
++	return (sb->s_op == &erofs_sops && !sb->s_bdev) || sb->s_stack_depth;
++}
++
+ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 			     struct erofs_device_info *dif, erofs_off_t *pos)
+ {
+@@ -200,6 +208,11 @@ static int erofs_init_device(struct erofs_buf *buf, struct super_block *sb,
+ 		} else if (!S_ISREG(file_inode(file)->i_mode)) {
+ 			fput(file);
+ 			return -EINVAL;
++		} else if (erofs_is_stacked_file(file)) {
++			erofs_err(sb, "%s: file-backed devices cannot be on stacked fses",
++				  dif->path);
++			fput(file);
++			return -EINVAL;
  		}
- 
- 		if (!skb) {
--			unsigned int pre_len, sync_len;
--
- 			dma_sync_single_for_cpu(priv->device, buf->addr,
- 						buf1_len, dma_dir);
- 
-@@ -5678,29 +5676,18 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
- 					 buf->page_offset, buf1_len, true);
- 
--			pre_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
--				  buf->page_offset;
--
- 			ctx.priv = priv;
- 			ctx.desc = p;
- 			ctx.ndesc = np;
- 
- 			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
--			/* Due xdp_adjust_tail: DMA sync for_device
--			 * cover max len CPU touch
--			 */
--			sync_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
--				   buf->page_offset;
--			sync_len = max(sync_len, pre_len);
--
- 			/* For Not XDP_PASS verdict */
- 			if (IS_ERR(skb)) {
- 				unsigned int xdp_res = -PTR_ERR(skb);
- 
- 				if (xdp_res & STMMAC_XDP_CONSUMED) {
--					page_pool_put_page(rx_q->page_pool,
--							   virt_to_head_page(ctx.xdp.data),
--							   sync_len, true);
-+					page_pool_recycle_direct(rx_q->page_pool,
-+								 virt_to_head_page(ctx.xdp.data));
- 					buf->page = NULL;
- 					rx_dropped++;
- 					goto next;
+ 		dif->file = file;
+ 	}
+@@ -650,10 +663,7 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+ 		 * may also require adjusting FILESYSTEM_MAX_STACK_DEPTH.
+ 		 */
+ 		if (erofs_is_fileio_mode(sbi)) {
+-			inode = file_inode(sbi->dif0.file);
+-			if ((inode->i_sb->s_op == &erofs_sops &&
+-			     !inode->i_sb->s_bdev) ||
+-			    inode->i_sb->s_stack_depth) {
++			if (erofs_is_stacked_file(sbi->dif0.file)) {
+ 				erofs_err(sb, "file-backed mounts cannot be applied to stacked fses");
+ 				return -ENOTBLK;
+ 			}
 -- 
 2.53.0
 
