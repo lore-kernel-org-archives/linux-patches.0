@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913688;
-	b=pHOiH8oH4AUDRjx0OR+AW5Q/8K8nlxS4ukSsnUqndTIBw99337JJiwXX8rNJj3IwFmSo
-	 493+ws2GYO6oY+u/85i27R28HoJ/LV4sPSQJtvKElvKG/dYJLFbyVE4Pes3VFH9VgSbeC
-	 HUKL8SC0CduEVuXWyHngOs+qpe8n2RNVC+bU9IZePfr+8rpZ/HboEvn3ASOkRhqw+8km4
-	 3VPKMFkZG7qY7Ym/n5zFfQyEKX48gtysDQ/WjaBBb1UYRcySwd7JCkp+VgYLJiwyQPay0
-	 FDo8tpzDVZ4douYCdqs6A6SqKB/TUQ6G6RFkCIfiXJuDdaRfm1l5ImXLym+zcSEDVlQ==
+	t=1796913691;
+	b=mew2VWMtRu2N8rhKlGQCXfEcUg6ONC8iMV96puT3HP7bEdTzehgYW/9rinjUIohEIqfD
+	 SMSUDkoUQoJk+QFf0mGkC84i7Y9Yx7fARxPGoAxdqbA2YuOW+4nWqJuaEySoJiPx+JFoE
+	 IVCG821Q8pAruzTOYPcryj1eJrps9ML2ACRHCusl9Aq/P7gQJUt9QNvMKiL/lZAV7rw2R
+	 FfebcfR6ovofa/2JZ/oPrYbqkV5oTfm8Edyj6u3mFcr3u5AcRZ/xozOszzoEeY6rl2hQo
+	 xIEHm6Sgz4l5g5sWWfgpaI2fut/CBwxQUpEbChLIlX4lpZBDC4UIBP2u49p+ZqFLRuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=InZZdZZOVwFfQn47Fn8M8rblRfVq6BuA1RvfapzS4zE=;
-	b=uJqB7lUzxkkD0/3qG9qRzybExMgWDQJujxa5+/axZPYJiimuIfobnw8ffHfAkU65TUh4
-	 qe9rUXmf35t/W3R0Egc449+T2EQgJo2DZg0NsXKIIG9ApxJxz2/to0EX53bKP+dX98fuc
-	 T6fHc7UspXVWo376/RIBVcTjbTtzWr2jvdp60ru5ZWGz+sixUTMwPUIGDs3IjbCLQ4RU4
-	 bBBFwHbPWoSriLaZ1yydt8zVBkab5/vqpIr+ytaklgNSIQOWloBLuA7q/0BQ68H93eKZE
-	 9ShiXsY1deEl+SKLPmRabSRgitR+z4ZkXP7EfKgh0IRXOsgw+nyv63TTZLRXme0+9ZA==
+	bh=wBoHBJ6uIVpD24gJ2gCuDuPe3uW0fAPc7oehuCoudy4=;
+	b=yQGrQtkuRfuA2SIEkRctBaJYebOeEtF9Knvi1rZ3ZtsKPEsAE96nHsvQwoG5hwBnJF83
+	 i4Iowf5KEa39ebzsmZCVnUuVnTgconRddNnITmei3ytM2nCQ8lcRMBYN0Hyfm4CK2eEHY
+	 y/7JMQMK5qfz/cmQ1dbF4skektqSwFHvXjckIS98RV0scJgMKasmW7AJB8y6A8xvAGZcW
+	 jnZ4K4k4vuoLnyyBiKxrEjkpTeR7GfA7VkmLalYcrr+XtRCAelsXG55O9O4RLPVhjt1Co
+	 XuQar5SO0ruoC/FjJ3qlio+959OblSh+veIkWp4SR+N+eZp+02x7568wg6z71O5FUOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vKOJ2gZC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ynREtVFJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CBC606A31A;
-	Thu, 10 Dec 2026 14:41:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DBA606A31A;
+	Thu, 10 Dec 2026 14:41:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vKOJ2gZC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C824A1F00936;
-	Thu, 10 Dec 2026 14:41:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ynREtVFJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABC91F0092B;
+	Thu, 10 Dec 2026 14:41:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913688;
-	bh=InZZdZZOVwFfQn47Fn8M8rblRfVq6BuA1RvfapzS4zE=;
+	s=korg; t=1796913691;
+	bh=wBoHBJ6uIVpD24gJ2gCuDuPe3uW0fAPc7oehuCoudy4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vKOJ2gZCyVY/+md8AgdQ6IDBkM3Yn/fm6+oEp7i/9V5hdFBl5Umn0qZSHXLENT1MT
-	 V2K5JNBLhW9BgYAPpb28MHma37b2dCJPzPXVKyKT8i7fT5wJAdvYYCyfnBYvShbW/S
-	 vI0mRoSjoNsILzrXApASUWXi2XMAfnMkG/wvPSl8=
+	b=ynREtVFJMJpwlZmbQJLdoV9ycKga+SZD807bPJhTjC+fsd4h+chlGYKyHsxdfMNKI
+	 zIwzXqxrOXdMCyrpIinHcAhgIFAlH1E9L7Ms+uEPMMWKUuAROqkkWQiIsAz3nqIJ0s
+	 kn3MsExOeLhKysKlYfO0rAK4g500on+E/c8lTMQQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johan Hovold <johan@kernel.org>,
-	"William A. Kennington III" <william@wkennington.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.18 586/588] Revert "USB: cdc-acm: refuse writes after disconnect"
-Date: Thu, 10 Dec 2026 14:40:58 +0100
-Message-ID: <20261210134046.710178052@linuxfoundation.org>
+	syzbot+aa48b5fe7bfda62d1682@syzkaller.appspotmail.com,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>
+Subject: [PATCH 6.18 587/588] ipvlan: unregister upper devices outside pnodes_lock
+Date: Thu, 10 Dec 2026 14:40:59 +0100
+Message-ID: <20261210134046.733983166@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,86 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 
-commit 35b44c7f0c7ac06c53c8e7a70cb57a7ca000b88c upstream.
+commit a8455260b2e9c024d1872ac1c094793d55a7e537 upstream.
 
-This reverts commit b92566b2648c5661a571f693336dba7a32d5dc3b.
+syzbot reported the following circular locking dependency:
 
-It's not the correct fix.
+  xs->mutex -> netdev lock -> pnodes_lock -> net->xdp.lock -> xs->mutex
 
-Reported-by: Johan Hovold <johan@kernel.org>
-Link: https://lore.kernel.org/r/awAtdlEpSLc1ges1@hovoldconsulting.com
-Fixes: b92566b2648c ("USB: cdc-acm: refuse writes after disconnect")
-Cc: William A. Kennington III <william@wkennington.com>
-Cc: Oliver Neukum <oneukum@suse.com>
+The pnodes_lock -> net->xdp.lock edge is recorded when
+ipvlan_device_event(NETDEV_UNREGISTER) calls unregister_netdevice_many()
+while holding pnodes_lock.  A nested NETDEV_UNREGISTER notification for
+an IPvlan device enters xsk_notifier(), which acquires net->xdp.lock.
+
+Keep pnodes_lock only while marking the upper devices as dying, removing
+them from port->ipvlans, and queueing them for unregistration.  Once the
+devices have been detached from the protected list, release pnodes_lock
+before unregister_netdevice_many() invokes notifier callbacks.
+
+The port remains alive across unregistration because
+ipvlan_device_event() holds the reference acquired by ipvlan_port_get().
+The dying flag prevents a concurrent ->dellink() callback from deleting a
+queued device again.
+
+Fixes: 35add1093e2f ("ipvlan: Protect ipvl_port.ipvlans with mutex.")
+Reported-by: syzbot+aa48b5fe7bfda62d1682@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=aa48b5fe7bfda62d1682
+Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260828164918.451364-1-maciej.fijalkowski@intel.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |   18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ drivers/net/ipvlan/ipvlan_main.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -762,7 +762,6 @@ static void acm_port_destruct(struct tty
- 	if (acm->minor != ACM_MINOR_INVALID)
- 		acm_release_minor(acm);
- 	usb_put_intf(acm->control);
--	usb_put_intf(acm->data);
- 	kfree(acm->country_codes);
- 	kfree(acm);
- }
-@@ -849,11 +848,6 @@ static ssize_t acm_tty_write(struct tty_
- 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
+--- a/drivers/net/ipvlan/ipvlan_main.c
++++ b/drivers/net/ipvlan/ipvlan_main.c
+@@ -827,7 +827,6 @@ static int ipvlan_device_event(struct no
+ 				__ipvlan_link_delete(ipvlan->dev, &lst_kill);
+ 		}
  
- 	spin_lock_irqsave(&acm->write_lock, flags);
--	if (acm->disconnected) {
--		spin_unlock_irqrestore(&acm->write_lock, flags);
--		return -ENODEV;
--	}
--
- 	wbn = acm_wb_alloc(acm);
- 	if (wbn < 0) {
- 		spin_unlock_irqrestore(&acm->write_lock, flags);
-@@ -861,6 +855,12 @@ static ssize_t acm_tty_write(struct tty_
- 	}
- 	wb = &acm->wb[wbn];
+-		unregister_netdevice_many(&lst_kill);
+ 		break;
  
-+	if (!acm->dev) {
-+		wb->use = false;
-+		spin_unlock_irqrestore(&acm->write_lock, flags);
-+		return -ENODEV;
-+	}
+ 	case NETDEV_FEAT_CHANGE:
+@@ -878,6 +877,9 @@ static int ipvlan_device_event(struct no
+ 
+ 	mutex_unlock(&port->pnodes_lock);
+ 
++	/* Avoid invoking nested netdevice notifiers under pnodes_lock. */
++	unregister_netdevice_many(&lst_kill);
 +
- 	count = (count > acm->writesize) ? acm->writesize : count;
- 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
- 	memcpy(wb->buf, buf, count);
-@@ -890,9 +890,6 @@ static ssize_t acm_tty_write(struct tty_
- static unsigned int acm_tty_write_room(struct tty_struct *tty)
- {
- 	struct acm *acm = tty->driver_data;
--
--	if (acm->disconnected)
--		return 0;
- 	/*
- 	 * Do not let the line discipline to know that we have a reserve,
- 	 * or it might get too enthusiastic.
-@@ -1403,7 +1400,6 @@ made_compressed_probe:
- 	acm->data = data_interface;
+ 	ipvlan_port_put(port);
  
- 	usb_get_intf(acm->control); /* undone in destruct() */
--	usb_get_intf(acm->data);
- 
- 	minor = acm_alloc_minor(acm);
- 	if (minor < 0) {
-@@ -1631,9 +1627,7 @@ static void acm_disconnect(struct usb_in
- 	if (!acm)
- 		return;
- 
--	spin_lock_irq(&acm->write_lock);
- 	acm->disconnected = true;
--	spin_unlock_irq(&acm->write_lock);
- 	/*
- 	 * there is a circular dependency. acm_softint() can resubmit
- 	 * the URBs in error handling so we need to block any
+ 	return ret;
 
 
