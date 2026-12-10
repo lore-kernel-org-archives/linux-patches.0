@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916278;
-	b=VWCiUs08JT2rN7DRAfN2g2t4dPQY3ztbteCNr3OE0C2FD0ONrCzrBzpy4M7gJ+DwJvGv
-	 yHX1moK0u4DIPMpKfLojuK8tMiP0o9IEv+LXY85otspCey7BhANirzyeFcgaG65A5Wgt7
-	 37Hxs+7dEXPZnh3WxMDPiY/J7l8q4/e1qOGMcWEdLE9RjVqClDBkYIAoPpGVvk7Fb3972
-	 GOQXqg+hKZ4X3TyPfgBMu1j6ZgtQwkEeNQrRD7r5r+82szhriH5fDn8UQdfcgqHxtFknj
-	 jHBTLQ99wRJvYxJcdgxo1VcCv3ie3RiCFMzkgHR23bD+l2apJXBome4jBe0BAuABlDw==
+	t=1796916281;
+	b=HBa4I5IxVCpXOM6ACOMCtoG13C9fpgMz7MhbKf+8sDKLlOfn4LqgAkBKlxF4dUzDyRxY
+	 IGqEhJw28mTGlydYpwlhs7sczqgN47F+ZwpOhe1edj8I8ZHJ7+sRR4G1Nav9wwFIGVQL2
+	 CCPtfnqAB0/v0FlCqME6+FPHlrAugkUvQYiNOOekZ4vCbumVpED9XhWhwSN+WPy+I65as
+	 Gx+1k5/H7g/Jo5NODlpEW3v0EJPwFP2o29gzAVuamiyCNaAPQrZ+PWNNFT9DN/wZ9pA6A
+	 /AjUa6a9M1LuGx9AwlrSjYb3ugTM689nfVrKGKYOLMb3f9QPo4rhFlpgzD3CGyEUkXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916281;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=At9I7Z5IDhCQJb9SgBKK29kb9L5P3xWJ6ADmBhgvn7U=;
-	b=iiV4Ue7dMX/YFbIdJ6XNdCxtwFiXhmUMyc67UOsOiXagXxUINyeQ10NItEgVWd6SvFUT
-	 zxisINuymja2efXCDTckwF+GMQ4sNfjYyivDlZ8IUk7SY/4aAbi3gdUGdhM5cZqO0LvIS
-	 LmZg/cWLzrWY/1rnIbbzvFHUDoNE2DmVjtuxGvfyj7j6uTBMuboXO4kHO1iJUT+8ft3qr
-	 PDvbt0qsxseQZ3cR1HmOqOvGBVrizqfLJj+iiz/nYy+8lQiJkwweXea907y2n9cpXDRzQ
-	 gEYlI3n5X8QvWjX/Me9gPwf4pQy0slvn+vp4TCAgnrfWqfvxDpNfrxN7MJ66r3XPqeQ==
+	bh=Rn5S2cDIAPWryXijQAu/hMew/EiFiV1Auy2xfxZ1tGo=;
+	b=VhM2FbOSKk9ki9VSUnRhEM85Tl2TxKa5bQW3EWmLoW2QVbBjbhUHP7WYEbBstAbBMywp
+	 s3xoqU+lVmaMW5zAlraV9sVazyDCwpy0YAby7jjpwuHy8fAM/jXn5RnyA1nqnvdlDHJsc
+	 YqjIEeI45WGX5YSROJGj8SDf86Msb4qIqO9A9sJT9jeRXjBA/QKU1RLu4Mih5R4W8PGdO
+	 7vBztWYDwgZTOxXFoGjsdLVazCh/+J0HsVF0QG81NCuJgmVEkn+1KonYSwb3jX1cTTmXf
+	 aEYHcSfOAYNZlYGbN/p43/Qn1HYAU71sKp+N6E1U0KBS/qlZ8p26Sn06ohLUYlhRTbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vP3dRW8w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lDDD4P/U";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 608A7606A31D;
-	Thu, 10 Dec 2026 15:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F4E1606A31A;
+	Thu, 10 Dec 2026 15:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vP3dRW8w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BFC71F0092B;
-	Thu, 10 Dec 2026 15:24:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lDDD4P/U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 926521F00A04;
+	Thu, 10 Dec 2026 15:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916278;
-	bh=At9I7Z5IDhCQJb9SgBKK29kb9L5P3xWJ6ADmBhgvn7U=;
+	s=korg; t=1796916281;
+	bh=Rn5S2cDIAPWryXijQAu/hMew/EiFiV1Auy2xfxZ1tGo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vP3dRW8wNRLhUKmbXBPeyPI3a24bfRaNufg/WCMQ0jcBFHb7+uUtBqQMjt9IbSGgB
-	 i/jOQWQdo9A7ElUQ97mo+IaEkPLQ9pKRloGui0pwMDsGhuXKMMMZznfMERu6/pq89b
-	 bNzVpXSvrK6ioZ+OqNflu5Yr7u264VHbAnlPx/Ck=
+	b=lDDD4P/UsEDEDrHyUT9DK/7s65ZMQTYbDaJMYL5ZyvcvqpW4JEpEg0pkUhDuEIiYJ
+	 RjrLBJiTRjEnR59aFLG1Ig6ZUPoTTpcErTbUsy5lcJHBzyGHfCuqSt5G23YMFPcjmk
+	 ktdoehaamT8tpTA/iZwq1ypZ4nlJN95h5TsO/c/s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jaewon Jung <jaewon8868@gmail.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 322/502] selftests/ftrace: Add missing spaces after ! in probe syntax tests
-Date: Thu, 10 Dec 2026 14:37:50 +0100
-Message-ID: <20261210134031.722099976@linuxfoundation.org>
+Subject: [PATCH 6.6 323/502] kprobes: Fix double free and NULL deref in unregister_kretprobes()
+Date: Thu, 10 Dec 2026 14:37:51 +0100
+Message-ID: <20261210134031.747456376@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,62 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jaewon Jung <jaewon8868@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-[ Upstream commit 36990c8fda77d918b1e52d5d6df3a144b552d86e ]
+[ Upstream commit 2053bac1d6e47b33fa2e570c87518395e64f7da0 ]
 
-Add the missing space between ! and grep. Otherwise, the shell tries
-to run !grep and reports "!grep: not found". This always skips the
-conditional checks without checking for kernel return probe argument
-support.
+In unregister_kretprobes(), if __unregister_kprobe_top() returns an error
+(e.g., if the kretprobe was not registered or was already unregistered),
+rethook_free(rps[i]->rh) or rcu_assign_pointer(rps[i]->rph->rp, NULL) is
+still executed. For rethook-based kretprobes, calling rethook_free() on an
+already-freed rethook causes a double-free / list corruption in RCU. For
+legacy kretprobes, rps[i]->rph is NULL after previous cleanup, resulting
+in a NULL pointer dereference.
 
-Link: https://lore.kernel.org/r/20261025075044.1750113-1-jaewon8868@gmail.com
-Fixes: 25f00e40ce79 ("tracing/probes: Support $argN in return probe (kprobe and fprobe)")
+Skip rethook_free() and rph cleanup if __unregister_kprobe_top() fails,
+and clear rps[i]->rh after synchronize_rcu() has waited for in-flight
+pre_handler_kretprobe() invocations to complete.
+
+Link: https://lore.kernel.org/all/179375031660.247640.6349602689169856649.stgit@devnote2/
+
+Fixes: 73f9b911faa7 ("kprobes: Use rethook for kretprobe if possible")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Shuah Khan <skhan@linuxfoundation.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc  | 4 ++--
- .../selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc    | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ kernel/kprobes.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
-index 61877d1664511..26349cbbd8e0e 100644
---- a/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
-+++ b/tools/testing/selftests/ftrace/test.d/dynevent/fprobe_syntax_errors.tc
-@@ -34,7 +34,7 @@ check_error 'f vfs_read ^$stack10000'	# BAD_STACK_NUM
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index d7a6aa3bc9a1a..29fd4c15d71fa 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -2369,8 +2369,10 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
+ 	for (i = 0; i < num; i++) {
+ 		guard(mutex)(&kprobe_mutex);
  
- check_error 'f vfs_read ^$arg10000'	# BAD_ARG_NUM
- 
--if !grep -q 'kernel return probes support:' README; then
-+if ! grep -q 'kernel return probes support:' README; then
- check_error 'f vfs_read $retval ^$arg1' # BAD_VAR
- fi
- check_error 'f vfs_read ^$none_var'	# BAD_VAR
-@@ -101,7 +101,7 @@ if grep -q "<argname>" README; then
- check_error 'f vfs_read args=^$arg*'		# BAD_VAR_ARGS
- check_error 'f vfs_read +0(^$arg*)'		# BAD_VAR_ARGS
- check_error 'f vfs_read $arg* ^$arg*'		# DOUBLE_ARGS
--if !grep -q 'kernel return probes support:' README; then
-+if ! grep -q 'kernel return probes support:' README; then
- check_error 'f vfs_read%return ^$arg*'		# NOFENTRY_ARGS
- fi
- check_error 'f vfs_read ^hoge'			# NO_BTFARG
-diff --git a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc
-index 8f1c58f0c2397..84cd7f15003b2 100644
---- a/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc
-+++ b/tools/testing/selftests/ftrace/test.d/kprobe/kprobe_syntax_errors.tc
-@@ -108,7 +108,7 @@ if grep -q "<argname>" README; then
- check_error 'p vfs_read args=^$arg*'		# BAD_VAR_ARGS
- check_error 'p vfs_read +0(^$arg*)'		# BAD_VAR_ARGS
- check_error 'p vfs_read $arg* ^$arg*'		# DOUBLE_ARGS
--if !grep -q 'kernel return probes support:' README; then
-+if ! grep -q 'kernel return probes support:' README; then
- check_error 'r vfs_read ^$arg*'			# NOFENTRY_ARGS
- fi
- check_error 'p vfs_read+20 ^$arg*'		# NOFENTRY_ARGS
+-		if (__unregister_kprobe_top(&rps[i]->kp) < 0)
++		if (__unregister_kprobe_top(&rps[i]->kp) < 0) {
+ 			rps[i]->kp.addr = NULL;
++			continue;
++		}
+ #ifdef CONFIG_KRETPROBE_ON_RETHOOK
+ 		rethook_free(rps[i]->rh);
+ #else
+@@ -2382,7 +2384,9 @@ void unregister_kretprobes(struct kretprobe **rps, int num)
+ 	for (i = 0; i < num; i++) {
+ 		if (rps[i]->kp.addr) {
+ 			__unregister_kprobe_bottom(&rps[i]->kp);
+-#ifndef CONFIG_KRETPROBE_ON_RETHOOK
++#ifdef CONFIG_KRETPROBE_ON_RETHOOK
++			rps[i]->rh = NULL;
++#else
+ 			free_rp_inst(rps[i]);
+ #endif
+ 		}
 -- 
 2.53.0
 
