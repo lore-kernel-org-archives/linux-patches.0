@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917540;
-	b=zJ5jHIC/Zay1rtbjfuzChcMgYMNN7+BJkoxbkIl6W+tHlRWOYzS8eVxeSvote6cSG3Bf
-	 sllefPgbni7YQ29w6Q0Y7iJ3+KSxrjJ0taE1UkK3d5t/13CkUIBQKusTSu6FAzYRTx0TY
-	 62novQWoB0KeD/Tgrj1IuOJBwtbZPA0iADZutKR5TuEHAJw9HpOhSgBtq08Ymbf56njsW
-	 sRhDbinYUlnNnflJE99EA+sM8ccaTDOLoawVjWq0senJEqO+EYrEPtG9T8E+6YILwmfVY
-	 7sqak4NOpdmOp5w0WZQVcRVKnWx5vnruwsxgey959VTAcZTAorAHKNl6cBGmNwi5EPQ==
+	t=1796917543;
+	b=hMKZ9gppHzolpnZ8PwZedsjPWIDw75DSR/WxcNP901WgQMompq07+GkhwhH7nlHn8X6p
+	 UW7I6qX6EavT0/AtULiE9wDFN01iGqyKZ7YAa/iud+WxB7q9EY4sGEj38cl4O8YCoG+mE
+	 rAuajlgpXDpiJhCuuZGfemKNlFEFpZ3Mea+BVmMa4ElhNlNjzLJMzNVEW8tG7neq/klHR
+	 6gj6rsTYI22sFZvB8P+lipSOMjdz/VTbn/CV7Tm0VP4U9V269sD1f5odg4y/xDNK421x5
+	 9JG4v0O3xfzHcghDBTRbE2wYP/rnJzFw/GYeZxgiwfO6rCpORdnBMfS3ZUgnCr6zoxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NFxzlvgDnpLb5iydzXE1OyHrn12cbzOTTIrSXdNzc6Q=;
-	b=Yp+5vbLJ1aBPj10is/muyPjC7SLj5CP7tJNeMjSCdwAPGW9GXiEz35xOvI0Rx+34utTO
-	 jEUKbFXC8aoBW+KRbQU0faWjJcwda5sFQ9XWiUAJataERR6JikW181EQm5fnQVIeD8k6b
-	 dlQTfT4LX9ettQPa9fe/Fap38WDY6RZX+/Qi1yrYSbpuzpkWxSaH7zIdY8b4id5oUPSn9
-	 MdBTaCsKJO8bsvNIzatBdv1qcLRMbL94+0w53q7earIl+S7iqIvbKuWPlyEupMlCpaV5T
-	 oyLxyPq3aBWAMHgtpgTX9wrD+rclmr/MrqmLPD7iZVzM76oTfLXvUp17kGbWeRhWq/Q==
+	bh=zbZ7nn5ICr8FZ3emaFgW5f1WP63+d+1BQotv7l/BPFo=;
+	b=SsYExhNUiaJ5Gu7ll9gITa4KnrO9Ll5c1z/GQXZOPSLwJJAfBd/gyAuFvm1EAyk1fW4O
+	 8faIUOBNnrJpRBSfXUsbrQ8HmSbPb1NrGDujFLT6GDyS/HB0fPL/uU+VNdEUW5Do+Il+N
+	 VIV88A7EYHXXzrmKEiHJkA+DmWDkjrpfo0sAmA3+EXLgozVAhG9jMS019/ord2Dx/TrIJ
+	 YXlZgY3WedhPOSoL51WyjV7a0GDcMTTSzFz2jszIUmHfSkKFJ3l4FIV4HA1B6XKU6tdvl
+	 QLTM2BU7hOmK3Zy/doT2etigaCs7GqMTaopLKy8cgTl9+D8+NuTxidhgsIXrj0QbGMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cFgNYQlN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVTM+qud;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26840606A329;
-	Thu, 10 Dec 2026 15:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E323C606A31D;
+	Thu, 10 Dec 2026 15:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cFgNYQlN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F8531F0092B;
-	Thu, 10 Dec 2026 15:45:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVTM+qud
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 421831F0092B;
+	Thu, 10 Dec 2026 15:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917540;
-	bh=NFxzlvgDnpLb5iydzXE1OyHrn12cbzOTTIrSXdNzc6Q=;
+	s=korg; t=1796917542;
+	bh=zbZ7nn5ICr8FZ3emaFgW5f1WP63+d+1BQotv7l/BPFo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cFgNYQlNQQ0liBFuyFD2SmiXSeWmQOFDFZoNOwcrzvD1AKTEFvcwVG2iD+MxTNCvt
-	 VWSPg6/CqY5JCJM99IzQ80f29fS6clbH2UCjcV7W8OcPXS/PrN9dG+8hr8JWBSNYPv
-	 ce/9TCLh3dyb23VenH2M6dgYpMuaKC6Kt3rkD2PY=
+	b=eVTM+qudpf/9Mj+JKwcdo7HLnkMDSmkGWvKmJELQ5SoQxRa3JTJ3B5Bni2sv/iF9h
+	 EPkFtIBK9w+qCPtUkyxxu0U/D3IoNfrcdsIFCXeKH7kemxf+dQ87eK1XXnZbeUTwvK
+	 vYWbMlc5QPDm3aXffBd6/OchkT1tzRd31nNiWQgI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Lazar <alazar@nvidia.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Shahar Shitrit <shshitrit@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
+	sashiko-bot <sashiko-bot@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 265/443] net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on RX init failure
-Date: Thu, 10 Dec 2026 14:37:48 +0100
-Message-ID: <20261210134027.159806839@linuxfoundation.org>
+Subject: [PATCH 6.1 266/443] tls: Break the connection after a burst of empty data records
+Date: Thu, 10 Dec 2026 14:37:49 +0100
+Message-ID: <20261210134027.185389665@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,98 +69,151 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Lazar <alazar@nvidia.com>
+From: Jakub Kicinski <kuba@kernel.org>
 
-[ Upstream commit 3962ded998c1df8a449fdf986f44f478e9c09675 ]
+[ Upstream commit 201f0531e413d6cdd9673a77bea340839e1713ae ]
 
-mlx5e_attach_netdev() sets rx_mode_active before calling init_rx(), so
-any init_rx() failure after mlx5e_create_flow_steering() has succeeded
-makes mlx5e_destroy_flow_steering() trip
-WARN_ON_ONCE(fs->rx_mode_active) in mlx5e_del_vlan_rules().
+TLS permits zero-length application_data records, and RFC 8446
+suggests them for generating cover traffic. Nothing bounds how many of
+them a reader processes back to back, though. They advance neither
+loop bound in tls_sw_recvmsg() and tls_sw_read_sock(), so a peer
+streaming them faster than the reader decrypts them keeps it in the
+kernel for as long as they arrive. recvmsg() does not check for signals
+while records are ready, and its peek and async paths queue every empty
+record on rx_list. read_sock consumers like nvme-tcp hold the socket
+lock throughout and never get control back.
 
-Hit in internal regression testing, so kthread creation failed
-with -EINTR:
+Break the connection once a reader decrypts more than 128 consecutive
+empty data records without sleeping or returning to its caller in
+between, treating the burst as a protocol violation like a malformed
+record header. A stream of empty records which the reader keeps up with
+costs no more than any other traffic, so the count starts over on every
+read and whenever the reader waits for the next record. The strparser
+is stopped before it parses the next record, so the reader gets the
+error from tls_rx_rec_wait() and no later record is delivered.
+Returning to the caller and keeping the connection alive would need a
+way to wake read_sock consumers which installed their own sk_data_ready
+after the handshake, a lot of code for a peer that is either broken or
+malicious.
 
-  WARNING: CPU: 3 PID: 170 at drivers/net/ethernet/mellanox/mlx5/core/en_fs.c:564 mlx5e_del_vlan_rules+0x295/0x2b0 [mlx5_core]
-  mlx5e_destroy_flow_steering+0x34/0xc0 [mlx5_core]
-  mlx5e_init_nic_rx+0x137/0x200 [mlx5_core]
-  mlx5e_attach_netdev+0x105/0x360 [mlx5_core]
+Consume empty records in recvmsg() rather than queuing them on rx_list,
+so that repeated MSG_PEEK cannot pile them up past the per-read count.
+Decrypt them synchronously, too. Once a recvmsg() call has decrypted a
+record asynchronously, recv_end replaces the error with the result of
+process_rx_list(), so a call that saw only empty records returns 0, a
+false EOF, instead of the error or -EAGAIN.
 
-Fix it by creating NIC flow steering with rx_mode_active cleared and
-setting it only after profile->init_rx() succeeds. This also lets the
-internal error paths of mlx5e_create_flow_steering() destroy partially
-created steering without warning. The flag is set in
-mlx5e_attach_netdev() rather than mlx5e_init_nic_rx() so that non-NIC
-profiles, such as representors, also get it set after a detach/attach
-cycle.
-
-Fixes: 8c7353b6f716 ("net/mlx5e: Fix VLAN cleanup flow")
-Signed-off-by: Alexei Lazar <alazar@nvidia.com>
-Signed-off-by: Gal Pressman <gal@nvidia.com>
-Reviewed-by: Shahar Shitrit <shshitrit@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261111082142.3131746-1-tariqt@nvidia.com
+Reported-by: sashiko-bot <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20260720-tcp-read-sock-v2-0-29545d034f3c@kernel.org?part=1
+Closes: https://sashiko.dev/#/patchset/20260630191551.875664-1-cel@kernel.org?part=1
+Link: https://lore.kernel.org/all/20261019-tls-follow-on-v6-0-ab01c4ecca0c@kernel.org/
+Fixes: c46234ebb4d1 ("tls: RX path for ktls")
+Fixes: 3be28e2c9cd0 ("net/tls: Consume empty data records in tls_sw_read_sock()")
+Reviewed-by: Chuck Lever <cel@kernel.org>
+Link: https://patch.msgid.link/20261111185522.2859004-2-kuba@kernel.org
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced the initial flag set in mlx5e_attach_netdev() with a set after init_rx(), using the older state_destroy helper and 3-arg mlx5e_fs_init(), and dropped the err_cleanup_rx hunk since enable() is void. ]
+[ sashal: Adjusted context for 6.1: no rekey support so the function ends with return 0, tls_rx_rec_wait() has a different signature, and the darg.async condition keeps !bpf_strp_enabled. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
+ include/net/tls.h |  1 +
+ net/tls/tls_sw.c  | 29 +++++++++++++++++++++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index fb126c7e40c56..6ac4194cfa3dc 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -5203,8 +5203,7 @@ static int mlx5e_nic_init(struct mlx5_core_dev *mdev,
+diff --git a/include/net/tls.h b/include/net/tls.h
+index 56604e75c8ae4..2182283d7b035 100644
+--- a/include/net/tls.h
++++ b/include/net/tls.h
+@@ -131,6 +131,7 @@ struct tls_sw_context_rx {
+ 	u8 async_capable:1;
+ 	u8 zc_capable:1;
+ 	u8 reader_contended:1;
++	u8 empty_run;
  
- 	mlx5e_timestamp_init(priv);
+ 	struct tls_strparser strp;
  
--	fs = mlx5e_fs_init(priv->profile, mdev,
--			   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
-+	fs = mlx5e_fs_init(priv->profile, mdev, false);
- 	if (!fs) {
- 		err = -ENOMEM;
- 		mlx5_core_err(mdev, "FS initialization failed, %d\n", err);
-@@ -5683,9 +5682,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
+diff --git a/net/tls/tls_sw.c b/net/tls/tls_sw.c
+index eb4e75712680a..f474a471c1f25 100644
+--- a/net/tls/tls_sw.c
++++ b/net/tls/tls_sw.c
+@@ -1513,6 +1513,7 @@ tls_rx_rec_wait(struct sock *sk, struct sk_psock *psock, bool nonblock,
+ 		if (!timeo)
+ 			return -EAGAIN;
+ 
++		ctx->empty_run = 0;
+ 		released = true;
+ 		add_wait_queue(sk_sleep(sk), &wait);
+ 		sk_set_bit(SOCKWQ_ASYNC_WAITDATA, sk);
+@@ -1901,6 +1902,7 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
+ 			     struct tls_decrypt_arg *darg)
+ {
+ 	struct tls_context *tls_ctx = tls_get_ctx(sk);
++	struct tls_sw_context_rx *ctx = tls_sw_ctx_rx(tls_ctx);
+ 	struct tls_prot_info *prot = &tls_ctx->prot_info;
+ 	struct strp_msg *rxm;
  	int err;
+@@ -1916,6 +1918,19 @@ static int tls_rx_one_record(struct sock *sk, struct msghdr *msg,
+ 	rxm->full_len -= prot->overhead_size;
+ 	tls_advance_record_sn(sk, prot, &tls_ctx->rx);
  
- 	clear_bit(MLX5E_STATE_DESTROYING, &priv->state);
--	if (priv->fs)
--		mlx5e_fs_set_state_destroy(priv->fs,
--					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
- 
- 	/* Validate the max_wqe_size_sq capability. */
- 	if (WARN_ON_ONCE(mlx5e_get_max_sq_wqebbs(priv->mdev) < MLX5E_MAX_TX_WQEBBS)) {
-@@ -5739,6 +5735,9 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
- 	if (err)
- 		goto err_cleanup_tx;
- 
-+	if (priv->fs)
-+		mlx5e_fs_set_state_destroy(priv->fs, true);
++	/* A peer may send empty data records, e.g. as cover traffic, but
++	 * a burst of them traps the reader in the kernel. Treat more than
++	 * 128 in a row, without the reader sleeping or returning to the
++	 * caller in between, as a protocol violation. Stop the strparser
++	 * before the next record gets parsed, so the reader finds the
++	 * error in tls_rx_rec_wait().
++	 */
++	if (rxm->full_len ||
++	    tls_msg(darg->skb)->control != TLS_RECORD_TYPE_DATA)
++		ctx->empty_run = 0;
++	else if (unlikely(++ctx->empty_run > 128))
++		tls_strp_abort_strp(&ctx->strp, -EBADMSG);
 +
- 	if (profile->enable)
- 		profile->enable(priv);
- 
-@@ -5752,9 +5751,6 @@ int mlx5e_attach_netdev(struct mlx5e_priv *priv)
- out:
- 	mlx5e_reset_channels(priv->netdev);
- 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
--	if (priv->fs)
--		mlx5e_fs_set_state_destroy(priv->fs,
--					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
- 	cancel_work_sync(&priv->update_stats_work);
- 	return err;
+ 	return 0;
  }
-@@ -5765,8 +5761,7 @@ void mlx5e_detach_netdev(struct mlx5e_priv *priv)
  
- 	set_bit(MLX5E_STATE_DESTROYING, &priv->state);
- 	if (priv->fs)
--		mlx5e_fs_set_state_destroy(priv->fs,
--					   !test_bit(MLX5E_STATE_DESTROYING, &priv->state));
-+		mlx5e_fs_set_state_destroy(priv->fs, false);
+@@ -2091,6 +2106,7 @@ static int tls_rx_reader_acquire(struct sock *sk, struct tls_sw_context_rx *ctx,
+ 	}
  
- 	if (profile->disable)
- 		profile->disable(priv);
+ 	WRITE_ONCE(ctx->reader_present, 1);
++	ctx->empty_run = 0;
+ 
+ 	return 0;
+ }
+@@ -2214,9 +2230,11 @@ int tls_sw_recvmsg(struct sock *sk,
+ 		    tlm->control == TLS_RECORD_TYPE_DATA)
+ 			darg.zc = true;
+ 
+-		/* Do not use async mode if record is non-data */
++		/* Do not use async mode if record is non-data or empty,
++		 * recv_end would report an error after empty records as EOF.
++		 */
+ 		if (tlm->control == TLS_RECORD_TYPE_DATA && !bpf_strp_enabled)
+-			darg.async = ctx->async_capable;
++			darg.async = ctx->async_capable && to_decrypt;
+ 		else
+ 			darg.async = false;
+ 
+@@ -2260,7 +2278,10 @@ int tls_sw_recvmsg(struct sock *sk,
+ 
+ 			DEBUG_NET_WARN_ON_ONCE(darg.skb == ctx->strp.anchor);
+ 
+-			if (async) {
++			/* Consume empty records, even when peeking, so that
++			 * they cannot pile up on rx_list.
++			 */
++			if (async && chunk) {
+ 				/* TLS 1.2-only, to_decrypt must be text len */
+ 				chunk = min_t(int, to_decrypt, len);
+ 				async_copy_bytes += chunk;
+@@ -2293,7 +2314,7 @@ int tls_sw_recvmsg(struct sock *sk,
+ 			if (err < 0)
+ 				goto put_on_rx_list_err;
+ 
+-			if (is_peek) {
++			if (is_peek && chunk) {
+ 				peeked += chunk;
+ 				goto put_on_rx_list;
+ 			}
 -- 
 2.53.0
 
