@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914032;
-	b=v1f83WfT91MWlxu9pUt18JxPmFyr7cB3+KNP07/xBVoGH24+FNG54Os9IroTHid1uE27
-	 4I2oucmdVLJ8sGgYQZVMASa33nzPvTf6FjO/1rRpiLVBjgCqRpI2dXkj2YyN7UyxR8J5i
-	 nPk+CX52FCO9c1ggOtsD9i9aI5C62LPoBb6EkDHwIPA2D70Aj1x2quQBIzM6t+8NfUtyE
-	 N7jBO/YSF5KWEGdkMCu26kuCSXTI1m8hzHl8JReKlHTeWx9Zdx157nzcIrHWW3SUrLHee
-	 mzFbw6spjK0XlNkQ1OpSJ5kBD3u4xoW2FoEWjn3c6hImGO6Uo4Ev9cIKxaj3IIt4ZbQ==
+	t=1796914035;
+	b=lQ52GA1TFrDMwM20beQy7RnQgEiLtkqQquxS+/gYQt1ElE0urYi7MHBuuj9RjBshSZzl
+	 u80wHmytnz7/c01dfC1eHilicYflxPL1nGawUpDrLjuQ7j1FXGPwFTd6/9rm1oq78bzT2
+	 SgXBmdKfLGkZZrEghB0hwUPNevZ+8fD9p+C+ST4GfRiqI4Dq8vZ14X5GDQgONboxvc2SN
+	 9vT1fBKMA2cnCwhFZgXLSJrl+0m1ubQtR4fEwXRnt3T3z2ggE66Dfpz3YUMsT/tKjxkql
+	 cHSx03GwXNRzSboOmpVxHTFGSFxAwbeqslFe1ZLaRnluHmtybxoeO5/lneIPLgsEA4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914035;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=fEVgMSwprt243mPEQKNY5aOV7U+Kf3IkjZz710f/3SM=;
-	b=QyQNxjeFu+XMiLLr7YxHAmqcfopH4psjFGwb1lGRAr0Cp/pX13bY7MBEx1EHlkwA3n75
-	 4OvIZwk8kprCKu3V72S488OB5H/HF4mpJkCcOcnScMDHlPrBaVXKEdc9K/5S4Dsa14/TW
-	 LhNN6siJrRTZC/s4GJHGoS+xKcFVyUB/BRTNBV4U+ZMSmrgZgxj8GJ+VmI2fnfKu6bhEp
-	 ejJVu75bje6KsJ/oZcIhyiLF8c6gDlX2jfDNWbpv2w1W6p/Ei1IgOgUdkrqoQg9onHZZ5
-	 67ErLbp936be+CFz37EIXOBfEyavOKaHTYdrv8MXJXRw93L6jenZwHhNf7PKx3/NuAg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=S3aSyxR6zyb/mP/WhoE2QtcqFNFOxnJA5RlIBqtXC6s=;
+	b=1meu8jP7GxvaRivV3MML5sxk7u/B+h6ZjqNkO0KUhL7HOBRN4tpP0POOxN8JXF0V0hVt
+	 DHyZ26yvXGLZBDw7HRWVDquc+Wib9BvoQLDpkfsRSYyMHBI3k2ubQrlxv+o98HLiXupfi
+	 jW3dWfG1VDBCFZysfhmPugG2rFfGcLZYQ404xDRo+Q2IzwlSvYzv3ItMQAaHP4Yp4s2Hr
+	 FkkvEjLrvcB5sgbnjCDyWcOgTN6VOKS1u5LQxj7uL6jieuArmlaoL2wlU0QJdJmax/uKK
+	 pMDJ8Z+MuXE2CYlbb0WCj4PlVx0D4F0ntuRoKx68Tr1voZvhETH2LMR4s2vwB9HIGEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UK5WwpJT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rDROwopR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E3EF606A329;
-	Thu, 10 Dec 2026 14:47:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BAC606A327;
+	Thu, 10 Dec 2026 14:47:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UK5WwpJT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963CD1F0092B;
-	Thu, 10 Dec 2026 14:47:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rDROwopR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 632891F0092B;
+	Thu, 10 Dec 2026 14:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914032;
-	bh=fEVgMSwprt243mPEQKNY5aOV7U+Kf3IkjZz710f/3SM=;
+	s=korg; t=1796914034;
+	bh=S3aSyxR6zyb/mP/WhoE2QtcqFNFOxnJA5RlIBqtXC6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UK5WwpJTBgIkl9Y+jwl9mplgQZIXT5QRIUFnj0caXmAGnxvmsUJa7Irnz44e6uSjZ
-	 CrCM3xfJhKRAY9VWE5YhbxwYV4zeyMn7fisLMJi2z17ujHpVbsuejzAYZdfFoIHZBp
-	 kp76rWeaSY4+qXsKqU1mECc3g7VeN1U4A5ZHz/JU=
+	b=rDROwopR+SltYhfodVvsh8ijRb2QtXclUDOcH+Kqp7LaCSrFgRcGKbmPccr48JOjX
+	 627+z0fl5nU6gSeDKso6DzjbKWdcRlSWQsItTImHNAGO7xJsw/aYwlfio4x+q48iwR
+	 PeangSNRf7o7s2zoP05FHQ/4vGQE1l9XHp1fDvHM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Parmjot Singh <parmjotsinghrobot@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Seohyeon Maeng <bioloidgp@gmail.com>,
+	minki@morningstarsec.dev,
+	YanXin Li <fadouse@pm.me>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 123/592] ALSA: hda/realtek: Enable mute LEDs on HP Envy x360 15-ew0xxx
-Date: Thu, 10 Dec 2026 14:33:14 +0100
-Message-ID: <20261210134035.554470281@linuxfoundation.org>
+Subject: [PATCH 6.12 124/592] vhost: reject used ring batches larger than the ring
+Date: Thu, 10 Dec 2026 14:33:15 +0100
+Message-ID: <20261210134035.581260176@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -62,53 +66,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Parmjot Singh <parmjotsinghrobot@gmail.com>
+From: Michael S. Tsirkin <mst@redhat.com>
 
-[ Upstream commit 2c2f36d275fefdea7e1dfc251b4fee246298dedc ]
+[ Upstream commit 700737df3b825a1b9d0724acfc62b177f1e723df ]
 
-The HP ENVY x360 2-in-1 Laptop 15-ew0xxx (103c:8a2a) has speaker and
-mic mute LEDs that are left unconfigured by the existing two-amplifier
-quirk. On its ALC245 codec the speaker LED uses coefficient 0x0b bits
-3:2 and the mic LED uses active-low GPIO 2.
+A compliant driver never has more than vq->num buffers in flight at
+once, so a batch accumulated before used->idx advances never exceeds
+vq->num.
 
-Select the existing combined CS35L41 I2C and x360 mute LED fixup for
-this board. On an equivalent Arch Linux 7.2.14 backport, both physical
-LEDs responded, both native ALSA LED triggers followed the onboard
-mixer switches, and both CS35L41 amps loaded their protection firmware.
+Reject used count > vq->num in
+vhost_add_used_n()/vhost_add_used_n_in_order().
 
-Codex helped trace the ALSA LED controls, prepare the change and
-write the commit message. The LEDs were verified on the laptop.
-
-Fixes: aa8e3ef4fe53 ("ALSA: hda/realtek: Add quirks for various HP ENVY models")
 Cc: stable@vger.kernel.org
-Signed-off-by: Parmjot Singh <parmjotsinghrobot@gmail.com>
-Link: https://patch.msgid.link/20261122061908.130239-1-parmjotsinghrobot@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reported-by: Seohyeon Maeng <bioloidgp@gmail.com>
+Reported-by: minki@morningstarsec.dev
+Reported-by: YanXin Li <fadouse@pm.me>
+Fixes: e2b3b35eb989 ("vhost_net: batch used ring update in rx")
+Fixes: 4afb52c2af44 ("vhost_net: batch update used ring for datacopy TX")
+Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+Cc: Jason Wang <jasowangio@gmail.com>
+Cc: Eugenio Pérez <eperezma@redhat.com>
+Message-ID: <66327153423e98bd10778bac1f29c26ba633e02a.1796163071.git.mst@redhat.com>
+Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
+[ sashal: Backport keeps only the new count > vq->num check in vhost_add_used_n() and drops the in-order hunk, since that function and its dispatch don't exist in this tree. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/pci/hda/patch_realtek.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/vhost/vhost.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/sound/pci/hda/patch_realtek.c b/sound/pci/hda/patch_realtek.c
-index b99b18b4cf82c..2e5e7e647133f 100644
---- a/sound/pci/hda/patch_realtek.c
-+++ b/sound/pci/hda/patch_realtek.c
-@@ -11129,7 +11129,8 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
- 	SND_PCI_QUIRK(0x103c, 0x8a26, "HP Victus 16-d1xxx (MB 8A26)", ALC245_FIXUP_HP_MUTE_LED_COEFBIT),
- 	SND_PCI_QUIRK(0x103c, 0x8a28, "HP Envy 13", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8a29, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
--	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
-+	SND_PCI_QUIRK(0x103c, 0x8a2a, "HP ENVY x360 2-in-1 Laptop 15-ew0xxx",
-+		      ALC287_FIXUP_CS35L41_I2C_2_HP_MUTE_LEDS),
- 	SND_PCI_QUIRK(0x103c, 0x8a2b, "HP Envy 15", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8a2c, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
- 	SND_PCI_QUIRK(0x103c, 0x8a2d, "HP Envy 16", ALC287_FIXUP_CS35L41_I2C_2),
+diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+index bacb48308b084..e6382daf4de38 100644
+--- a/drivers/vhost/vhost.c
++++ b/drivers/vhost/vhost.c
+@@ -3037,6 +3037,11 @@ int vhost_add_used_n(struct vhost_virtqueue *vq, struct vring_used_elem *heads,
+ {
+ 	int start, n, r;
+ 
++	if (unlikely(count > vq->num)) {
++		vq_err(vq, "Added %u > %u used entries\n", count, vq->num);
++		return -EINVAL;
++	}
++
+ 	start = vq->last_used_idx & (vq->num - 1);
+ 	n = vq->num - start;
+ 	if (n < count) {
 -- 
 2.53.0
 
