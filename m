@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912479;
-	b=ABB1KJxNQp2hIofyzGOeYohFCiM0qr9+oAIYerz3wpNy5MvQbDjl227csK8LL0tFX1Tn
-	 /trprTiJC/zu1vjj/TV1C55IoSwlDpLaQnDgCAxXOOMkVK/PruxqVOoSn7jeWGKfI6DgE
-	 MJqlZsu1CHVKGRaveVh9YwbfQOuXirur3wEGVWJYLeJVA5V7Neu8T6yA+iJSZVaBSPaGB
-	 R/DFfONLLWwSs07kO0uvroo831uQbGigq0+VaCmlJKcSuM+4TmsZwLHE9Gnr+qYKEs9ba
-	 PQZj5NkkaFj6PbelzsIpt/rVDO/lm0cEmhv2J/oGCxV1d/OMCcTgXXvU5P0zTTEXVeA==
+	t=1796912482;
+	b=3edB8zKlo55Gj27Cf9UytmKOgDbyNiGDmtH9PitnNHBwuj8Z1e9GVJcR0/o8xJSDskNy
+	 8T8GNujxEX+e6RJTA+Pty6u8C8dPvre8egKLqiywYI72/B9zbHByJdDNkj4JSWd+2hlLQ
+	 wt9u0gMlI8SW3CNCe+nyNvyR35q1o+kUynFgbzBHEl16+hJ+6GpoCsrk+SwnzGygn7rx0
+	 1QyPH60bcjNVtYL6UQZHS27Y2805b5sfl9oWxj2VxNQ5kqeRBMgR8QftuyiBzvX13qmpW
+	 HeV/rYf7KALralKfoCKhIHKGsSB1EEI0/5tVJufWyF2HDbnEUM3jz+TNTIl5+yp2RTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4I8iILz8FfixgHTQoRQU1WoqnNRGLdJ/oEnOQcQEbrY=;
-	b=2QmuN3zqe+xzlLrd1LqVP6kn3c8PYuGI1VQxlK1zSl4RFrqcvtm6lLe8nK4Mn7GmJ4Vi
-	 zB+5YV1bbg/Gt1XD1MFdWx+XhOwChaPLaJDYRwGn1qgtCFS8bxUs53O3SlsmdhWtXHK9H
-	 dY6LNRLgrAp3+HzMiWTkTCGnhElbkepJnti2CzgU3QgpxrxiaZjKciWvaEYU47Rds8f3t
-	 oSKLsY5enm2mVGz35kw7L9t7CV2VkStskrmTWz9OlaC2LZ8R3fJeh8G9FuOF5uu0ArIKD
-	 vslC2jFuJtJ5dYuqAAUmxJ633KK0x6U1vtEs1wGrlfccDBtwJBVdFfppYtmQLM26c4g==
+	bh=bjydYupErrkil06y3qIMhmdBVlNxmevyS7Xa4f80vfs=;
+	b=0PXy2IEKBAc4fm8MGeAzbAuktVLC3vEmCI3UVoTHoiVHZu5IHwE0ExeNXER2HQkSitUr
+	 zrLcUZ/3X6JZrPw9Twos1XnQrniwsZ00f2f8NvzeY38CyLJpei36HgVYdj9/2mvo6K3QA
+	 inR33F0CCb+WdcN7yUvmdTAwAdnzdnhPdp4JZQTNdG1nZcn3IQCuxrEXSxmRqliWBwTrs
+	 LZoLAA+VfCRbT02iFIZAhZX5sAa+PXPAIR34u+eP0BV8TuPuPH1ZJOXEsM5PpsKO+SWhd
+	 gGdb3BbNZUUdvRk68zq+OyNoz+cA+4RL6aFafV/zuiaHHwD5oEYqZ5FmjNuiHXfs0+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHDj9Ybo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CYjuXYTv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF545606A68A;
-	Thu, 10 Dec 2026 14:21:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CAA606A697;
+	Thu, 10 Dec 2026 14:21:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HHDj9Ybo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A0F1F00A1C;
-	Thu, 10 Dec 2026 14:21:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CYjuXYTv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D17F21F00A07;
+	Thu, 10 Dec 2026 14:21:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912479;
-	bh=4I8iILz8FfixgHTQoRQU1WoqnNRGLdJ/oEnOQcQEbrY=;
+	s=korg; t=1796912482;
+	bh=bjydYupErrkil06y3qIMhmdBVlNxmevyS7Xa4f80vfs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HHDj9YbojoEfcnv5eu4yWVcAgQudGDkbhvjaDxPIBbVxBDBHACFgmEvfH5WYfTuL2
-	 H0XbUhHar2DrcVv5AsolBAKqVL58Wx9E1gsCrqmD/f2GJmJB9B7hnx7SCMAGpzWXSK
-	 5mFaBADrD2TR8TZ3/5TXpZLb/vvRW7ICkA7/ObhU=
+	b=CYjuXYTv0WTDsy/awZuLRGr+3HtKYPCUbaTd0GcZZQhOKPsxXYfURCHFQ/nBGWmvp
+	 SUKOCPInyyWHc7uiwyZDhcLfxMl6pqEMNYr4d9Yiddmm1sqmrA75XQOZZGDYjeAcAs
+	 jHLt3e3G28WSYbgWfUmWRX2nMY5CK/V7vbnKeY20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
-	Tejun Heo <tj@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 329/588] sched_ext: Reject scx_bpf_destroy_dsq() in tracing programs
-Date: Thu, 10 Dec 2026 14:36:41 +0100
-Message-ID: <20261210134040.459893126@linuxfoundation.org>
+Subject: [PATCH 6.18 330/588] Bluetooth: hci_sync: Update the CIS host feature when enabling LE
+Date: Thu, 10 Dec 2026 14:36:42 +0100
+Message-ID: <20261210134040.484353021@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,77 +67,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shubhang Kaushik (Ampere) <sh@gentwo.org>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 4c2e0751d5e6d181a5b9b2a8ada869b5bee66a83 ]
+[ Upstream commit e24bfbc5e20711dafa0cdc2b3325c69de1cff068 ]
 
-scx_bpf_destroy_dsq() takes the target user DSQ's raw spinlock. However,
-it is in scx_kfunc_ids_any, which is also registered for
-BPF_PROG_TYPE_TRACING.
+The Connected Isochronous Stream (Host Support) feature bit is only set
+during init, based on LE being enabled at that time. If LE is enabled
+afterwards without the init being repeated, as happens when the
+controller is still auto powered on after registration, the bit stays
+cleared and controllers enforcing it reject LE Create CIS with Command
+Disallowed.
 
-For an active root scheduler without ops.sub_attach, the compatibility
-path in scx_prog_sched() lets an unassociated tracing program resolve to
-that scheduler. The tracing program can then call
-scx_bpf_destroy_dsq() while the target DSQ lock is already held.
+Update the bit whenever LE Host Supported is written, so it follows the
+LE state.
 
-For example, a scheduler which mixes FIFO and priority-queue insertions
-into a user DSQ triggers scx_error() from scx_dispatch_enqueue() while
-holding that DSQ's lock. scx_claim_exit() emits sched_ext_exit before
-the lock is released:
-
-  scx_dispatch_enqueue()
-    raw_spin_lock(&dsq->lock)
-    scx_error()
-      scx_claim_exit()
-        trace_sched_ext_exit()
-          tracing BPF program
-            scx_bpf_destroy_dsq(dsq_id)
-              destroy_dsq()
-                raw_spin_lock_irqsave(&dsq->lock)
-
-The tracing program recursively acquires the same raw spinlock and locks
-up the CPU. Because the tracepoint runs before scx_finish_exit(),
-disable_irq_work is not queued and the scheduler cannot enter its normal
-disable path.
-
-Reject scx_bpf_destroy_dsq() from tracing programs at verification time.
-The kfunc remains available to SCX struct_ops and syscall programs.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Signed-off-by: Shubhang Kaushik (Ampere) <sh@gentwo.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Moved scx_bpf_destroy_dsq from the any set to the no_tracing set without KF_IMPLICIT_ARGS, and dropped the sub-scheduler comment text since those kfuncs don't exist here. ]
+Fixes: 709788b154ca ("Bluetooth: hci_core: Fix using {cis,bis}_capable for current settings")
+Assisted-by: OpenCode:claude-opus-5.5
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Adapted the call to the older one-argument hci_le_set_host_feature_sync(hdev) helper, which already checks CIS capability and hardcodes bit 32 and the iso_enabled() value. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/ext.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/bluetooth/hci_sync.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index c99979e5e090b..a5785898151c5 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -7040,7 +7040,6 @@ __bpf_kfunc_end_defs();
- BTF_KFUNCS_START(scx_kfunc_ids_any)
- BTF_ID_FLAGS(func, scx_bpf_kick_cpu)
- BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued)
--BTF_ID_FLAGS(func, scx_bpf_destroy_dsq)
- BTF_ID_FLAGS(func, bpf_iter_scx_dsq_new, KF_ITER_NEW | KF_RCU_PROTECTED)
- BTF_ID_FLAGS(func, bpf_iter_scx_dsq_next, KF_ITER_NEXT | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
-@@ -7080,9 +7079,13 @@ static const struct btf_kfunc_id_set scx_kfunc_set_any = {
-  * and these kfuncs would acquire the already held rq lock again and deadlock
-  * the CPU. They cannot be made safe for tracing programs, so keep them off
-  * the tracing hook.
-+ *
-+ * scx_bpf_destroy_dsq() takes a user DSQ lock. A tracing program can run while
-+ * that lock is already held and recursively acquire it.
-  */
- BTF_KFUNCS_START(scx_kfunc_ids_no_tracing)
- BTF_ID_FLAGS(func, scx_bpf_cpuperf_set)
-+BTF_ID_FLAGS(func, scx_bpf_destroy_dsq)
- BTF_KFUNCS_END(scx_kfunc_ids_no_tracing)
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index 906b419e720b7..300cafbeb9e0f 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -3626,9 +3626,12 @@ int hci_write_ssp_mode_sync(struct hci_dev *hdev, u8 mode)
+ 	return hci_write_sc_support_sync(hdev, 0x01);
+ }
  
- static const struct btf_kfunc_id_set scx_kfunc_set_no_tracing = {
++static int hci_le_set_host_feature_sync(struct hci_dev *hdev);
++
+ int hci_write_le_host_supported_sync(struct hci_dev *hdev, u8 le, u8 simul)
+ {
+ 	struct hci_cp_write_le_host_supported cp;
++	int err;
+ 
+ 	if (!hci_dev_test_flag(hdev, HCI_LE_ENABLED) ||
+ 	    !lmp_bredr_capable(hdev))
+@@ -3646,8 +3649,16 @@ int hci_write_le_host_supported_sync(struct hci_dev *hdev, u8 le, u8 simul)
+ 	cp.le = le;
+ 	cp.simul = simul;
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_WRITE_LE_HOST_SUPPORTED,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	err = __hci_cmd_sync_status(hdev, HCI_OP_WRITE_LE_HOST_SUPPORTED,
++				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	if (err)
++		return err;
++
++	/* The CIS host feature is set during init based on LE being enabled,
++	 * which is not repeated when LE is enabled afterwards, e.g. while the
++	 * controller is still auto powered on, so update it here.
++	 */
++	return hci_le_set_host_feature_sync(hdev);
+ }
+ 
+ static int hci_powered_update_adv_sync(struct hci_dev *hdev)
 -- 
 2.53.0
 
