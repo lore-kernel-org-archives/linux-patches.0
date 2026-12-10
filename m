@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911149;
-	b=2rEwYcoUndDc/E7yRq3+9on4vFOLdX+rbTPLJvIoFSnnRF0i9KA3ywE/E94ovRYPWmOe
-	 KDUGJx3JI6g30yTF1zP/IzQ0pzQc9dDydSAoYdJkvLi9R5tt1LsRbBuGC1ppxosVwfakT
-	 ATX69BsWUwJ1sc9wzC6xlDL9xOZSns40R12hpfGRd5CP8vgbUnPA7mg4FSbjflch+AUKH
-	 PHuW7hsYawKQ5iYkHG1L7N0PbqTw1F4htEsAvzD2697RZFCXX6WO5TywGQzvM2yTEmEXr
-	 O+1NpYhrNV+Fujel2StSbbT6H3sjRxehUtK3oktwAc+ybmQ8Bf2e2Us3BM5+2xrzFmQ==
+	t=1796911151;
+	b=DCJcjYlc16o3xoA3KksN4yp9jHXu2UrO5MvgzUotULxFkfXZ/+n7eUAYcmkZFiFjJrcz
+	 DgqmNV8iuOnSdGKAtl+WTDssghUHdbnM2fHlDLW5tcV6mcHFu6PePDANNJaf8m+k+j3wA
+	 dTTlxLhQ9eP0spDCUsZTAkmqYbKRzl32f5ta0zcD/tn63ASvGGDJ4fwek6rCuYBBXggRq
+	 Y/v9f6l0+8BIiFw/xYDh5U8cu1IDx+QytT1vdaMdQQ/xbiVLmo27WJqsy7Q7JMEEKBFTw
+	 +gWz7/e+uh1dH3C3Ke2YrXaQKrfcZuSeEroOQWwjg6ytjJ6G3Jc1Ml78r4OatoyNxDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911149;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911151;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kotCXwStz2U20RqaEfPiIIcxXaQEtLDh1AhF5Q83lHk=;
-	b=eKhxW2pDDIbrNAXSG7OW4ttygMeJ6EIQb26rjMrIhtOzfaVPrI1H9hDyU0+74UqT64Al
-	 PuFUK3Rp8o/sEkgh8fSm+wNviTPQQ51bMn+AQbL/1dLlx6NzoMljI92/caNlcwO+L6Vet
-	 atnP3cew7Sz0qjYHLzTBPuRckJGuGZMxwfhGbiliRwgk/qYLYR7gJ/snj4QX/ma3CQxwp
-	 mA6u/5ows3jZ18EWxKua8HsAknLlrklbGPYflfJvPUzrmlyoPE0GzMAIZrj1WWacMtKsa
-	 s2OVs2e2sDys7dWo7J+v89qtdAz01tBib+725Gh5tTlHcGfynJMKUQFRqepAtKHswzg==
+	bh=h6w/v6K9rQvsBq9fnVFmmdF5LH57/nt2ZLgRfm8fqXQ=;
+	b=afpG/U9RTTmiqt31NauUFJdvMFTaZTeYPd6FQHpvPlZy5mf47QeECdgJkpfaumeMC5sE
+	 4UQUtwjc239jloMF//xIoITapBzyaTefx4EJv6WpcFaH3Zkx12P9PbakTu2hJok3kfd9g
+	 0Tz+7nU6xKPdG/WhDKAKx7bamyeplXn6FvcMBHotML1R4OBaaQ6H3ne6TPGbEFUnByNvB
+	 6t9l/TmO8l/y49aq/wGCLBs0p6wqNhB2z0I8/h7dkdRFRrF+NoP5a3rvzmnHpqjOLFPof
+	 25kvFjgbfn2gYv7zzlRa3DbJhcVQNSfX/rVS4XWaajr/n7j5q6bln2v2LQvhQWRycew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L26bbqP5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QdblX9Ye;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158CA606A31A;
-	Thu, 10 Dec 2026 13:59:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB65D606A31D;
+	Thu, 10 Dec 2026 13:59:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L26bbqP5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A751F0092B;
-	Thu, 10 Dec 2026 13:59:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QdblX9Ye
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3728D1F00A04;
+	Thu, 10 Dec 2026 13:59:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911148;
-	bh=kotCXwStz2U20RqaEfPiIIcxXaQEtLDh1AhF5Q83lHk=;
+	s=korg; t=1796911151;
+	bh=h6w/v6K9rQvsBq9fnVFmmdF5LH57/nt2ZLgRfm8fqXQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L26bbqP5on1SPsnBTwoTbAv5WHdyt+ckm1i/Fg2DfhbJXvc+W6ksESSsOqJrVgAV1
-	 LvQkJoWlHBATF7j5OZxKZpzLjtBRQ3T+ZBMQSvIIwFOMnyGka52+4EM/BjQ/ApcunS
-	 CQ5pTa4B0mb1dQ4BAGuTnIcOj4gaU1JDvduBB+jg=
+	b=QdblX9YepWk/uDUw8abPXC+afku97G4W9F8T4KhcExZwXrv8GOLkIx4FcHLZ43Ovv
+	 CMI0x/YV91rsTvRsZ6e2N29xix2zMLvmhZGrgvjnECTHPpgfQjduSqi/00XBnPZM4k
+	 nZAxIq5CievOzTbUAIfct3hh5rsDhY5zpbzH7AWA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Chris Mason <mason@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 327/509] drm/xe/vsec: VSEC requires soc-remapper
-Date: Thu, 10 Dec 2026 14:37:54 +0100
-Message-ID: <20261210134032.015511236@linuxfoundation.org>
+Subject: [PATCH 7.3 363/509] lib/buildid: Check the offset before __kernel_read()
+Date: Thu, 10 Dec 2026 14:38:30 +0100
+Message-ID: <20261210134032.968103073@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -69,47 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael J. Ruhl <michael.j.ruhl@intel.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 90cdfd6f1f6435aaed7fe4f629bccfbfd9bae3bb ]
+[ Upstream commit adfc32b685e82b11c7a89dd7c3f489e0a30b27a9 ]
 
-Survivability mode includes xe_vsec_init().  VSEC requires
-the soc remapper to be initialized.
+sysfs overflows the kernfs read buffer when a file dynptr reads a binary
+attribute at a negative offset.
 
-Add the correct init to allow correct VSEC behavior.
+__kernel_read() skips rw_verify_area(), so its caller has to reject a
+negative offset, and the sleepable branch of freader_fetch() doesn't. A
+file dynptr has a size of U64_MAX, so an offset of 2^63 or more can pass
+its bounds check. sysfs then grows count past the buffer that kernfs
+allocated:
 
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Fixes: 32eab46a6160 ("drm/xe/soc_remapper: Use SoC remapper helper from VSEC code")
-Signed-off-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
-Link: https://patch.msgid.link/20261124020752.30551-24-michael.j.ruhl@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-(cherry picked from commit 404abb4f2496e778be20a0225e638f2bcc8ad702)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+    kernfs_file_read_iter()
+      buf = kmalloc(8)
+      sysfs_kf_bin_read()          pos = -16, count = 8, size = 84
+        pos >= size                signed, false
+        pos + count > size         unsigned, true
+        count = size - pos         100
+        sysfs_bin_attr_simple_read()
+          memcpy(buf, attr->private + off, count)
+
+The fix used here is to check the offset in the sleepable branch, as
+rw_verify_area() does.
+
+Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Link: https://lore.kernel.org/bpf/20261203163126.48697-3-mason@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_survivability_mode.c | 2 ++
- 1 file changed, 2 insertions(+)
+ lib/buildid.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/gpu/drm/xe/xe_survivability_mode.c b/drivers/gpu/drm/xe/xe_survivability_mode.c
-index 732d784772548..1df4c5e2392f4 100644
---- a/drivers/gpu/drm/xe/xe_survivability_mode.c
-+++ b/drivers/gpu/drm/xe/xe_survivability_mode.c
-@@ -18,6 +18,7 @@
- #include "xe_nvm.h"
- #include "xe_pcode_api.h"
- #include "xe_printk.h"
-+#include "xe_soc_remapper.h"
- #include "xe_vsec.h"
+diff --git a/lib/buildid.c b/lib/buildid.c
+index 1331d29b15d16..22bbac1ee02f4 100644
+--- a/lib/buildid.c
++++ b/lib/buildid.c
+@@ -107,6 +107,12 @@ const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
+ 			return NULL;
+ 		}
  
- /**
-@@ -333,6 +334,7 @@ static int enable_boot_survivability_mode(struct pci_dev *pdev)
- 
- 	xe_heci_gsc_init(xe);
- 
-+	xe_soc_remapper_init(xe);
- 	xe_vsec_init(xe);
- 
- 	if (survivability->fdo_mode) {
++		/* __kernel_read() skips the offset checks of rw_verify_area() */
++		if (file_off < 0 || (loff_t)(file_off + sz) < 0) {
++			r->err = -EINVAL;
++			return NULL;
++		}
++
+ 		ret = __kernel_read(r->file, r->buf, sz, &file_off);
+ 		if (ret != sz) {
+ 			r->err = (ret < 0) ? ret : -EIO;
 -- 
 2.53.0
 
