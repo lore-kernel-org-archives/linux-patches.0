@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915381;
-	b=phTmTz1eiDQHcVEo8YJszikMC0VaTsVe+ciwQ3bPeTtjB2J5qy2RS20sWdQReWSrZX2B
-	 +C+Wvk5EiAiNe/Zvik0KlvWaNuijyLmknNH0kVRiWCm+N61k8bGLwt/lt6547QAB9FSLK
-	 +xQj/oO/xpEkGVp59RL4NAml4WfjQRie7zifkfcGTF54VlI5v0arDNIo4PWvoUbAuMltf
-	 XTlDKwBP3VDME6R09amDnrfE2WdLk0wFdAHE1fONvpPAUqtDM2lWfF/gaPm2E8dNpj85j
-	 EeDZHutbaiQZSkcUcj5KiWNB9zvdkKqCUiKdbd+qKar58weGMFTn9ec9qOkQ9JsMTOQ==
+	t=1796915384;
+	b=Ipzu1ocjzSshOL6Nsu7313fO3A4Qa3GiVEn/mPc8DzEijfyBmRXIuOfV+0AjP9UDlymu
+	 zynrDaxssGo362eL2b8TqilxD/SvFWIeo4K6qMXsdmb1HXGPif4c4tGnvbZuhMis6VLty
+	 +qp+aw3iu4Yv6ARdNO6epDgTjm0CtQ9OnyI6Vjoj0qMjF0+6S/3woHx8PcGNdGp7oaKng
+	 t/PlCOFHLvQtORzMoJSeTexxoSpgrgPArgKMCVLa8JoGTg315A2H0aGqab+rK9GqQALxL
+	 civnM+k9pqGt8/83w2jKkIUXU2AEoAh9efmCHLRgLis+LZKKmUODoiGv9MvvOs/zlpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915384;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FsJZAPabOoEjs7Zaj/tptO92eNo8cByd1Lao6s4DLyo=;
-	b=ZL2duW9Bk7eIIICbeO+Di/ANVFfRwhkAhwdNwQXS/drrq8lcJHHhl+zW4mm2mPbeV1dY
-	 RR571BmohgMr1U2RezGng2biz1WyAtlgmO5A4YnIAvJxmgWoGbKFLiEOPnDl9d7IQ+oSm
-	 D23ChCJiDs5cmXlPXqf5+UsJlqxedy1jh6Wx/XPoQ+3yQ78mMv6fYvETGDT97MJeeh9ov
-	 gMjoTfLGXY6MMEsUGTdHYWbryeoYhIJ1LBk4bpBoe+KDeJUls0llCx2xGJphq7c6BLfI2
-	 gKSmXrNm6R1AZO7F0enlqkqFaiRbLV3Y+t1mUDAKR5vlgwBwc2mELL51JZFI2ZKWxiA==
+	bh=ooJ4AcHIoPE12bhZ8bsOMc5VlSXUgXJI/qlfkkAy9KE=;
+	b=oERhN9HkF3yxh5tkB+3dhjQfFITqnETHZxlu6TEpFqDv3coCHpZE1Ssc2f9T9cQGFb9i
+	 A46CKcHgUCy9QoZRZjOGQqaXmklmVI+ZCcQbSPqGwd03U10gB9W5E7s+e95pwXxbchcKD
+	 d+Jrc3b87bxMIpxF8AtVu0cj4zN4Xr4YpiQhYy6S/B8k3MbSu0bDy9cbIdDhig4y5OJXz
+	 XLlnjPPcJBmS94etl07Shj4c+eAyHHWPJGOTS5nw3TjRw/zmuGW60HmfdPG6TcHiiL2w+
+	 W5SQW6jTLP0XNnxokSXpkgoOqCiBj+U2GZrN8aOKNOh8fV2CuNGCKo3OHmoU3GVgUHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X0BsNuex;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVVa3CSq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A850606A31A;
-	Thu, 10 Dec 2026 15:09:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88370606A327;
+	Thu, 10 Dec 2026 15:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X0BsNuex
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF24A1F00A04;
-	Thu, 10 Dec 2026 15:09:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVVa3CSq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941201F0092B;
+	Thu, 10 Dec 2026 15:09:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915381;
-	bh=FsJZAPabOoEjs7Zaj/tptO92eNo8cByd1Lao6s4DLyo=;
+	s=korg; t=1796915384;
+	bh=ooJ4AcHIoPE12bhZ8bsOMc5VlSXUgXJI/qlfkkAy9KE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X0BsNuexXzGg5A1aJFOx+FZP35XzdopVUonryC9SRv9CBAcP4wGAR30gXIT0+43Qp
-	 MQNVSI2YYyGWvn7ep5atsasBE/6eROL0CTuche2Fezx0668s1WoQvk1w9qvUiNJkKD
-	 kyuhfxjXk1e34MSTXNc4dfFC+WZJM6vrS/Ip+n3A=
+	b=sVVa3CSqFYI0620Zvdz1i8xXthvk3yfBoL1Ia6irWeOQXLtgWgMdkVKA5X2zYIQ11
+	 npK1FYMYixgzLUAEAQC8kWVY+NWX6tAFwQiwtV3gBUAKzn800x4ZUHW2B1GriIoOsI
+	 bLLmA/5mslBlrjf8ySqqixo2Io5gI1VdVqP3iN5E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Sudeep Holla <sudeep.holla@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 014/502] cpufreq: Add and use cpufreq policy locking guards
-Date: Thu, 10 Dec 2026 14:32:42 +0100
-Message-ID: <20261210134023.500115779@linuxfoundation.org>
+Subject: [PATCH 6.6 015/502] cpufreq: Skip inactive policies in cpufreq_driver_target()
+Date: Thu, 10 Dec 2026 14:32:43 +0100
+Message-ID: <20261210134023.526931382@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,67 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+From: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
 
-[ Upstream commit 6fec833b9d70c54ceacbf7d07665215fbd0cddef ]
+[ Upstream commit c5bdb87573726d3a10c58bb3ae09daf017be2297 ]
 
-Introduce "read" and "write" locking guards for cpufreq policies and use
-them where applicable in the cpufreq core.
+A policy obtained with cpufreq_cpu_get() may become inactive before
+cpufreq_driver_target() acquires its rwsem, which may lead to a NULL
+pointer dereference:
 
-No intentional functional impact.
+  CPU X                      CPU Y (last CPU in policy)
+  cpufreq_cpu_get()
+                             cpufreq_offline()
+                               __cpufreq_offline()
+                                 ->exit()  /* frees freq_table */
+                                 policy->freq_table = NULL
+  cpufreq_driver_target()
+    __cpufreq_driver_target()
+      __target_index()
+        policy->freq_table[index]  /* NULL dereference */
 
+Before commit 2372784542cb ("cpufreq: Drop 'freq_table' argument of
+__target_index()"), __cpufreq_driver_target() returned an error if
+policy->freq_table was NULL. Since the offline path clears it under the
+policy rwsem, which cpufreq_driver_target() also holds, that check was
+sufficient to prevent the crash.
+
+The race has been reachable in-tree since commit c210063b40ac
+("cpufreq: mediatek: Add opp notification support"), which added the
+first caller of cpufreq_driver_target() that can run concurrently with
+CPU offline.
+
+Address this by making cpufreq_driver_target() return -EBUSY if the
+policy is inactive after acquiring its rwsem, in analogy with the checks
+in cpufreq_get(), refresh_frequency_limits() and the sysfs show() and
+store() callbacks.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/20261104153042.3987338-1-zhongqiu.han%40oss.qualcomm.com
+Fixes: 2372784542cb ("cpufreq: Drop 'freq_table' argument of __target_index()")
+Fixes: c210063b40ac ("cpufreq: mediatek: Add opp notification support")
+Cc: 5.19+ <stable@vger.kernel.org> # v5.19+
+Signed-off-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261110135814.621355-1-zhongqiu.han@oss.qualcomm.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-Reviewed-by: Mario Limonciello <mario.limonciello@amd.com>
-Acked-by: Sudeep Holla <sudeep.holla@arm.com>
-Tested-by: Sudeep Holla <sudeep.holla@arm.com>
-Link: https://patch.msgid.link/8518682.T7Z3S40VBb@rjwysocki.net
-Stable-dep-of: c5bdb8757372 ("cpufreq: Skip inactive policies in cpufreq_driver_target()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cpufreq/cpufreq.c | 10 ++--------
- include/linux/cpufreq.h   |  6 ++++++
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ drivers/cpufreq/cpufreq.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-index fd30060927f32..18666cdf64d29 100644
+index 18666cdf64d29..7a8c4628b4a9c 100644
 --- a/drivers/cpufreq/cpufreq.c
 +++ b/drivers/cpufreq/cpufreq.c
-@@ -2452,15 +2452,9 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
- 			  unsigned int target_freq,
- 			  unsigned int relation)
+@@ -2454,6 +2454,14 @@ int cpufreq_driver_target(struct cpufreq_policy *policy,
  {
--	int ret;
--
--	down_write(&policy->rwsem);
--
--	ret = __cpufreq_driver_target(policy, target_freq, relation);
-+	guard(cpufreq_policy_write)(policy);
+ 	guard(cpufreq_policy_write)(policy);
  
--	up_write(&policy->rwsem);
--
--	return ret;
-+	return __cpufreq_driver_target(policy, target_freq, relation);
++	/*
++	 * The last CPU in the policy may have gone offline after the caller
++	 * obtained it, in which case the policy is inactive and must not be
++	 * used for changing the frequency.
++	 */
++	if (unlikely(policy_is_inactive(policy)))
++		return -EBUSY;
++
+ 	return __cpufreq_driver_target(policy, target_freq, relation);
  }
  EXPORT_SYMBOL_GPL(cpufreq_driver_target);
- 
-diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-index 03ea59ad0b2dc..eed53fec5f0ee 100644
---- a/include/linux/cpufreq.h
-+++ b/include/linux/cpufreq.h
-@@ -179,6 +179,12 @@ struct cpufreq_policy {
- 	struct notifier_block nb_max;
- };
- 
-+DEFINE_GUARD(cpufreq_policy_write, struct cpufreq_policy *,
-+	     down_write(&_T->rwsem), up_write(&_T->rwsem))
-+
-+DEFINE_GUARD(cpufreq_policy_read, struct cpufreq_policy *,
-+	     down_read(&_T->rwsem), up_read(&_T->rwsem))
-+
- /*
-  * Used for passing new cpufreq policy data to the cpufreq driver's ->verify()
-  * callback for sanitization.  That callback is only expected to modify the min
 -- 
 2.53.0
 
