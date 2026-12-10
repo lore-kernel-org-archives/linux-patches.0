@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915740;
-	b=ultMR4HKwaZj1VhZCUbHU9cvC8SQQSnwxLpE0lg9ozH1XGyy/2gn6Wm1YaHx93G50D2Y
-	 tMd+TLptTQz6dfa7hlXteVdlF1NsUDQRI2NY4yDeVDmZSjIQ7dJhrUDqwG+7IdG8fPZoZ
-	 5e1qw/DOBi+btl+jpBTXTH5mzQDT34gz0OsBQ3aY0LhKCFp+T8HWHO4Th4HnC8NqMdpz3
-	 2ofvchthGOGS0zq4BLbw0IgH6Gm026Dc/pFvwS1IBSPgKPNwRPuwo/DS1qCrIWCCFS55e
-	 MnU3xV/NoVUbryREIP9h/QNQCcwkXkRQ7qn0DDsPuq6u/LWoQWoKdVYwSmJIFOZjDbg==
+	t=1796915743;
+	b=kD7oP0Bggsf4ojfD3Iba7n88qXJCG8EZuGDVrTL7eH1aBQtLygS+ZcC5Awy0BzS3hMy2
+	 CalDWst0tPdOXYj1lRr/I/PpRb9q8t0UlEXizjnFlK7J1xI041XmAEHEk2VmrqQ40GPih
+	 v2IPgROVPZl1XJMs/ezaMkDLAxJ38SbEU73Ri8kOXxmQSobwHzK7BOvP6MhRliaLPUg/i
+	 9HyqAhCGmcc9O7jCql6tFOfYdXdV5aSNgjKxTAdLP3ynFZ7Zbl3Y6RIZcMSZEzT1YDk+C
+	 /nxPiZbZ3jSGcnt9Y1JIoRc/ODWoZGpD02fzfnvELVgRUxHQc7OVJm6eEmb5u1XMYmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915743;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5LRY76AgPl6fAH25Pt6kKCS71CP3wr3dogBbHdVEXi8=;
-	b=cdvCKWYtqCht//4l5RIhQb1C/nX7SOybkEvGGxJAxVxDmFbMkMKU136bJTR12F1RJr4H
-	 D2+9hFgy6HMs9ZS2N+2Zo8VmqtjploAbmR5Jqt2ryQNxsUsa2hIJdHLoywSTVuMEaHVWQ
-	 S+5yxrUhUr6AZQ5T67d2OcQxf7Hsz6yjj1iaQpS+2r9yvHl+QZ5F4wXTacEGoVQjoCS8E
-	 NgdhVmi3EDWtVm8DPawKpFzTiYi1FUupVqau2Gvc010yGUcSsMf/L6jDYES87vuILbqgE
-	 QzdOtiOF9wOxH7igUQrUoAS9fxiH+Lzd+uyLySRhsK8XmA/4xbrx+WTfs3QirLh/kMQ==
+	bh=evJYVhR5DZViEa1kz0/SEaI/DjeUKhwEA+75JdiiTjg=;
+	b=f+bkSpDQ+ssKt36XBF8n43m/ooX7rfrVw4yf9R8fvthifCaNMWC6yZTHD4A6fSW2CKuf
+	 7HIuox6e7/RCIeyReM4ZHUdpEd/uBdppAh+7Nr6lfg3/rQEn1SXrzLlUKIybsXdj96bel
+	 WvBBp8okeOxaHBsSy+I0Y728CtLZmWb7HYUH3na9QL0i9YzRRmcGkSb8aiKD/iuYWJVLq
+	 j0FlbNv/Aq0Qp8BXoxXzV+LT51Lhn7S5u30BFCA4kRGpIJFKkOzsoDIsY2gZD1Ens5ojq
+	 OO3M6lX0kyUKhf0IhpMtQ8XMAD2UXeK/yiYPKL4QhenI6KLjSs1ZOnHBwSwn5fgavjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wy3BTra6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIK7qKDw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2CFE606A31A;
-	Thu, 10 Dec 2026 15:15:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A349A606A31A;
+	Thu, 10 Dec 2026 15:15:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wy3BTra6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CD841F0092B;
-	Thu, 10 Dec 2026 15:15:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UIK7qKDw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01FF71F00A06;
+	Thu, 10 Dec 2026 15:15:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915740;
-	bh=5LRY76AgPl6fAH25Pt6kKCS71CP3wr3dogBbHdVEXi8=;
+	s=korg; t=1796915743;
+	bh=evJYVhR5DZViEa1kz0/SEaI/DjeUKhwEA+75JdiiTjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wy3BTra6nWImo9F5ehlVzQwQXPI3nUEbazn3ftRraqDMqezPzNkA0R65RE2P8ITdu
-	 N6lJ2eM6kdf6dCKcvTWoWcmE27kAUMwXoZGPbh+NPrTLC1Nw0IgyCkwBqeJa7c+19S
-	 IlqOdQ7NySNmbBJALRD2Zc51894xCML0rroPYlkw=
+	b=UIK7qKDwMcySfIhPaqFs5/CUj+O7cG4TfY5ZUScou6nKjNrlO3baHueWkpBKflx2Q
+	 60Mj6TVLthqLQPMZNiYLxJSigZYSadxvGhrLtPeD07G7nOlJaz1NNhzfIbqjbDDafo
+	 hBkFGZaPsZhmTxygoomFLgsfN7WuPjGM8GcRR9ro=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>
-Subject: [PATCH 6.6 137/502] mm/mmu_gather: delay rmap removal on UP as well
-Date: Thu, 10 Dec 2026 14:34:45 +0100
-Message-ID: <20261210134026.839594904@linuxfoundation.org>
+	Pedro Falcato <pfalcato@suse.de>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.6 138/502] net: skbuff: limit folio refcount when splicing pages into skbs
+Date: Thu, 10 Dec 2026 14:34:46 +0100
+Message-ID: <20261210134026.866190343@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -71,87 +70,69 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 7260adf3a1225a9476f65b50162f0a37fd0831ae upstream.
+commit 7cdb6670b716c39b1fdb7e033d2f0f2b5d602ba2 upstream.
 
-Commit 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB
-has been flushed") introduced delayed rmap removal of dirty pages until
-after the TLB flush, so writeback cannot clean a page that is still
-writable through a stale TLB entry.
+Various networking features use MSG_SPLICE_PAGES to add pages to skbs,
+whereby skb_append_pagefrags() takes a page reference for each fragment it
+adds. Pages spliced from pipes were already checked when entering the
+pipe, but in-kernel users like sunrpc pass pagecache pages directly. This
+allows for exceeding folio refcount limits.
 
-It skips this on UP, because on UP there are no remote TLBs (single CPU)
-and because the PTL prevents preemption.
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-The PTL prevents preemption while removing the rmap, but the local TLB
-flush is usually only performed after dropping the PTL.
+Let's use try_get_page() in skb_append_pagefrags() and fail with -EFAULT.
+Don't use -EMSGSIZE, as TCP would just retry with a new skb. The only
+caller, skb_splice_from_iter(), handles that.
 
-Consequently, after dropping the PTL we could reschedule to another
-thread of the same mm, which does not flush the TLB. A kworker could
-then run into the original race with writeback: it cleans the folio,
-but the other thread can still modify it through the stale TLB entries,
-and these writes get lost.
+For nfsd, such a failure while sending a reply tears down the
+connection. That can only happen if someone pushed the refcount of an
+exported folio close to the limit, so it's not relevant in practice;
+nfsd could handle that more gracefully in the future.
 
-Fix it by simply not special-casing UP. Now, only architectures that
-select MMU_GATHER_NO_GATHER (s390) will skip delay_rmap handling.
-
-Fixes: 5df397dec7c4 ("mm: delay page_remove_rmap() until after the TLB has been flushed")
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Reported-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Closes: https://lore.kernel.org/r/avrxOt_GyXLXNqtR@gremlin
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Acked-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Link: https://patch.msgid.link/20261116-dirty_file_pmd-v2-1-571883053174@kernel.org
+Acked-by: Pedro Falcato <pfalcato@suse.de>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-3-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- include/asm-generic/tlb.h |    6 +-----
- mm/mmu_gather.c           |    2 --
- 2 files changed, 1 insertion(+), 7 deletions(-)
+ net/core/skbuff.c |   12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
---- a/include/asm-generic/tlb.h
-+++ b/include/asm-generic/tlb.h
-@@ -265,23 +265,19 @@ extern bool __tlb_remove_page_size(struc
- 				   struct encoded_page *page,
- 				   int page_size);
- 
--#ifdef CONFIG_SMP
- /*
-  * This both sets 'delayed_rmap', and returns true. It would be an inline
-  * function, except we define it before the 'struct mmu_gather'.
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -4308,8 +4308,13 @@ int skb_append_pagefrags(struct sk_buff
+ 	if (skb_can_coalesce(skb, i, page, offset)) {
+ 		skb_frag_size_add(&skb_shinfo(skb)->frags[i - 1], size);
+ 	} else if (i < max_frags) {
++		/*
++		 * Don't use -EMSGSIZE, as callers would just retry with a new
++		 * skb.
++		 */
++		if (!try_get_page(page))
++			return -EFAULT;
+ 		skb_zcopy_downgrade_managed(skb);
+-		get_page(page);
+ 		skb_fill_page_desc_noacc(skb, i, page, offset, size);
+ 	} else {
+ 		return -EMSGSIZE;
+@@ -6982,8 +6987,9 @@ static void skb_splice_csum_page(struct
+  * possible, copying them to fragments if not possible (such as if they're slab
+  * pages).
+  *
+- * Returns the amount of data spliced/copied or -EMSGSIZE if there's
+- * insufficient space in the buffer to transfer anything.
++ * Returns the amount of data spliced/copied, -EMSGSIZE if there's
++ * insufficient space in the buffer to transfer anything, or -EFAULT if we
++ * could not take a page reference.
   */
- #define tlb_delay_rmap(tlb) (((tlb)->delayed_rmap = 1), true)
- extern void tlb_flush_rmaps(struct mmu_gather *tlb, struct vm_area_struct *vma);
--#endif
- 
- #endif
- 
- /*
-  * We have a no-op version of the rmap removal that doesn't
-  * delay anything. That is used on S390, which flushes remote
-- * TLBs synchronously, and on UP, which doesn't have any
-- * remote TLBs to flush and is not preemptible due to this
-- * all happening under the page table lock.
-+ * TLBs synchronously.
-  */
- #ifndef tlb_delay_rmap
- #define tlb_delay_rmap(tlb) (false)
---- a/mm/mmu_gather.c
-+++ b/mm/mmu_gather.c
-@@ -48,7 +48,6 @@ static bool tlb_next_batch(struct mmu_ga
- 	return true;
- }
- 
--#ifdef CONFIG_SMP
- static void tlb_flush_rmap_batch(struct mmu_gather_batch *batch, struct vm_area_struct *vma)
- {
- 	for (int i = 0; i < batch->nr; i++) {
-@@ -81,7 +80,6 @@ void tlb_flush_rmaps(struct mmu_gather *
- 		tlb_flush_rmap_batch(tlb->active, vma);
- 	tlb->delayed_rmap = 0;
- }
--#endif
- 
- static void tlb_batch_pages_flush(struct mmu_gather *tlb)
- {
+ ssize_t skb_splice_from_iter(struct sk_buff *skb, struct iov_iter *iter,
+ 			     ssize_t maxsize, gfp_t gfp)
 
 
