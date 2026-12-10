@@ -1,61 +1,91 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916910;
-	b=Snx7HopW5go2dvA6rWl/L6NhmCiDIvJH+bdLzMzbCNcVb5ku7WgIMNXbmV+2VyXdb6AA
-	 3BC3OjcraXI7EVZZW6Opse9Om53waKjVSHUMve5h5FNefXNW/psbHSGjPIPF7fDkZY+Rs
-	 tEyhbMJPogGnLPwhRPIiRFqmOgrPGOmTHdTjXF8NqQXja3ATjq3wEChhhVzwh+xybexHy
-	 IOn8FM02bFG1ZrWMiPvEx6b+ZMsKLbnhZRdjlrN7Maam9D92I3AbWQNCQNLARxMC0HnAg
-	 89cGVLf3+7a6cDbnwoXIkQFwS/Id0V4ScdzdfU9jgenKSJuRd7MDsaQTQGtZi1zd2AA==
+	t=1796916913;
+	b=Z7pEv/VP7L0ERjIF4fMk+5SGSKgGNHTtlFISy2K11d5VVtkwQKmn5q2yfBFsXt4AXgsr
+	 I2jEtjzDSew9h4yckZgWzB3371dzFeyHVeKt+2OmJEqZCfkrtQOG4R+MFesCiKb8v7TqA
+	 4TTSAdPXVb3bmgqDDaNXK7BqXDOrOc8nRd7AWcv0Ba+jqnHjJQ8tfM3epkYHALPYSuLqt
+	 uowxHsMgunVaSQnIjHKP+z0+x8R1KkrJw1QuzKy/Zm2IIK+UhiX9q9OxJn9AtoUoQfPf4
+	 EIfUzN4uIYGUm9nAiocppvXOoWpbK1XnT5tRm7yU67Wv9XnFuVOyS2nuReI93mIoVqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916913;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=j1DS5j3J+C09Ca/+WGOaMa0qUNqPNW1y9SEJRAWsqMY=;
-	b=T4oy3WI41Suwj8rj8fMo5c/C9gcEgpwxKHuB96DBjbkV5Pvo2AgpVO+OIRy/EMKvLE9z
-	 DT92wv34hQuwFzhicdjrnPJyPdByT8mq70GsjZWyzIZrOFWCVCWjNM1HM4PvAkGr1gkW3
-	 ntqW+/7LXC1EFjHneFcPUK5i9boAD/lNAbGFthGxwUlbxK9MYeMZm04b9QbBhqe5NiNlC
-	 OpGlzpN8KoazTCR+MbKcj8y9PxG1EycF2IUfQnmm0kqLjuZ85lwkBc+P9Xbb7lwsh7j6N
-	 Y/KXP+swG964rWxBG7tKHETTR6LcmLyQDjAlKp1FGYUKQ9osy8WnAG+z0bHy+lesm4w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=agra6w7AkPdXtGymggbntNNKax7kir3WQ+rATV7oQpI=;
+	b=USKUJc7hR43yxWguxAxiJdzQA83oJnzJDWIRgrbfbFdqN9AmNXgM507JDIp2bVznB/Ce
+	 fNaH7mr2TowmHfakUKseDs+3rl0fIvE8FyrCBB7wAg1ivQtnaf3619ju3DCXnz0ZS0qd/
+	 yHUD030HTnXYwBcnjZ51OmHNsxuQS5k0fQjVBODxwUTX7NRWGLoHXlfE5qqyhSXnYv2F9
+	 nH2KKDr0dQCJr8StvVbjESJhxQvOHsxOuYA2Lw0M5h31Gm9zuOwB82sGo/hVFrLsK7iZv
+	 xlEQOXu7u79d8Y0BEYWlBgBC1LID0jmRquv36ZwL2N6yWoD2h3q9yQpV9cTpcG35u0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnujkL3Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiR7daWW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC9C2606A685;
-	Thu, 10 Dec 2026 15:35:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C82BA606A69A;
+	Thu, 10 Dec 2026 15:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WnujkL3Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119E21F00ADD;
-	Thu, 10 Dec 2026 15:35:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BiR7daWW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B759D1F00A07;
+	Thu, 10 Dec 2026 15:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916910;
-	bh=j1DS5j3J+C09Ca/+WGOaMa0qUNqPNW1y9SEJRAWsqMY=;
+	s=korg; t=1796916913;
+	bh=agra6w7AkPdXtGymggbntNNKax7kir3WQ+rATV7oQpI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WnujkL3YuiK17J/QQpWy8CwdFO5Yf4S998XdHC0NwVgeNR2WsLB36UxDD7d6JNBOb
-	 qgVSL1yDmWydS6Vi88G/usvesO50rISKobaPf1iudaqWDnmkLZQIt7O+v8awEHHctn
-	 0a6UUUqYWDBdmpc0XVRFRKd8VkoMET6efS4zm7CU=
+	b=BiR7daWWUu3E+u+7eh2mu4emIDHfy0dkrbZmsZbSs/iffnyl+x39Km/F46wI1is+X
+	 mCWa5DTqZwdYVZoylqBpmPJGklhCV7U8rNn76q8ChqOG2HUGCeCWiq9RSmDMUHsx0D
+	 stbPQj3A9lE/oy0WOQqduQIOf4hh73SNhTUqBrNU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Hugh Dickins <hughd@google.com>,
-	Zi Yan <ziy@nvidia.com>,
-	Zach OKeefe <zokeefe@google.com>,
-	SJ Park <sj@kernel.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Lance Yang <lance.yang@linux.dev>,
-	"Kiryl Shutsemau (Meta)" <kas@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	James Clark <james.clark@arm.com>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Alexandre Ghiti <alexghiti@rivosinc.com>,
+	Andrew Jones <ajones@ventanamicro.com>,
+	=?UTF-8?q?Andr=C3=A9=20Almeida?= <andrealmeid@igalia.com>,
+	Athira Jajeev <atrajeev@linux.vnet.ibm.com>,
+	Atish Patra <atishp@rivosinc.com>,
+	Changbin Du <changbin.du@huawei.com>,
+	Darren Hart <dvhart@infradead.org>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	John Garry <john.g.garry@oracle.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Kajol Jain <kjain@linux.ibm.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Leo Yan <leo.yan@linaro.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Mike Leach <mike.leach@linaro.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Paran Lee <p4ranlee@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Sandipan Das <sandipan.das@amd.com>,
+	Sean Christopherson <seanjc@google.com>,
+	"Steinar H. Gunderson" <sesse@google.com>,
+	Suzuki Poulouse <suzuki.poulose@arm.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Will Deacon <will@kernel.org>,
+	Yang Jihong <yangjihong1@huawei.com>,
+	Yang Li <yang.lee@linux.alibaba.com>,
+	Yanteng Si <siyanteng@loongson.cn>,
+	bpf@vger.kernel.org,
+	coresight@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 043/443] mm/khugepaged: dont map folios that are not uptodate in MADV_COLLAPSE
-Date: Thu, 10 Dec 2026 14:34:06 +0100
-Message-ID: <20261210134020.963462048@linuxfoundation.org>
+Subject: [PATCH 6.1 044/443] libperf cpumap: Add for_each_cpu() that skips the "any CPU" case
+Date: Thu, 10 Dec 2026 14:34:07 +0100
+Message-ID: <20261210134020.989792309@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,65 +101,101 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 043a2260b96ffc13121a1dd65282e67eb2e1d8a8 ]
+[ Upstream commit 5805c82513c444333efb086017be8d666336858a ]
 
-madvise(MADV_COLLAPSE) can map PMD-sized pagecache folios that are not
-uptodate. For example, shmem fallocate() can put such folios into the
-page cache.
+When iterating CPUs in a CPU map it is often desirable to skip the "any
+CPU" (aka dummy) case. Add a helper for this and use in builtin-record.
 
-collapse_file() already refuses to proceed with folios that are not
-uptodate. Let's just do the same in try_collapse_pte_mapped_thp() and skip
-such folios, leaving handling to the page faults.
-
-Note that collapse_file() effectively clears shmem folios through
-shmem_get_folio(); let's keep this fix simple and simply let the page
-fault path deal with that.
-
-Fixes: 34488399fa08 ("mm/madvise: add file and shmem support to MADV_COLLAPSE")
-Reported-by: Chris Mason <mason@kernel.org>
-Cc: stable@vger.kernel.org
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Acked-by: Hugh Dickins <hughd@google.com>
-Acked-by: Zi Yan <ziy@nvidia.com>
-Reviewed-by: Zach O'Keefe <zokeefe@google.com>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Link: https://patch.msgid.link/20261105-set_huge_pmd_uptodate-v1-1-a78d8a1b7117@kernel.org
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: added the PageUptodate(hpage) check to the older page-based collapse_pte_mapped_thp(), jumping to drop_hpage, instead of folio_test_uptodate(folio) and drop_folio. ]
+Reviewed-by: James Clark <james.clark@arm.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Alexandre Ghiti <alexghiti@rivosinc.com>
+Cc: Andrew Jones <ajones@ventanamicro.com>
+Cc: André Almeida <andrealmeid@igalia.com>
+Cc: Athira Jajeev <atrajeev@linux.vnet.ibm.com>
+Cc: Atish Patra <atishp@rivosinc.com>
+Cc: Changbin Du <changbin.du@huawei.com>
+Cc: Darren Hart <dvhart@infradead.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Huacai Chen <chenhuacai@kernel.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: John Garry <john.g.garry@oracle.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Kajol Jain <kjain@linux.ibm.com>
+Cc: Kan Liang <kan.liang@linux.intel.com>
+Cc: Leo Yan <leo.yan@linaro.org>
+Cc: Mark Rutland <mark.rutland@arm.com>
+Cc: Mike Leach <mike.leach@linaro.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Nick Desaulniers <ndesaulniers@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>
+Cc: Paran Lee <p4ranlee@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ravi Bangoria <ravi.bangoria@amd.com>
+Cc: Sandipan Das <sandipan.das@amd.com>
+Cc: Sean Christopherson <seanjc@google.com>
+Cc: Steinar H. Gunderson <sesse@google.com>
+Cc: Suzuki Poulouse <suzuki.poulose@arm.com>
+Cc: Thomas Gleixner <tglx@linutronix.de>
+Cc: Will Deacon <will@kernel.org>
+Cc: Yang Jihong <yangjihong1@huawei.com>
+Cc: Yang Li <yang.lee@linux.alibaba.com>
+Cc: Yanteng Si <siyanteng@loongson.cn>
+Cc: bpf@vger.kernel.org
+Cc: coresight@lists.linaro.org
+Cc: linux-arm-kernel@lists.infradead.org
+Link: https://lore.kernel.org/r/20231129060211.1890454-6-irogers@google.com
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Stable-dep-of: 82b4a28e7588 ("perf record: Reject CPU indices equal to the mask size")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/khugepaged.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ tools/lib/perf/include/perf/cpumap.h | 6 ++++++
+ tools/perf/builtin-record.c          | 4 +---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-index 81a5665377ced..69421c9d72d26 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -1507,6 +1507,12 @@ int collapse_pte_mapped_thp(struct mm_struct *mm, unsigned long addr,
- 		goto drop_hpage;
- 	}
+diff --git a/tools/lib/perf/include/perf/cpumap.h b/tools/lib/perf/include/perf/cpumap.h
+index 03aceb72a783c..60c4e05470102 100644
+--- a/tools/lib/perf/include/perf/cpumap.h
++++ b/tools/lib/perf/include/perf/cpumap.h
+@@ -31,6 +31,12 @@ LIBPERF_API bool perf_cpu_map__has(const struct perf_cpu_map *map, struct perf_c
+ 	     (idx) < perf_cpu_map__nr(cpus);			\
+ 	     (idx)++, (cpu) = perf_cpu_map__cpu(cpus, idx))
  
-+	/* Leave any uninitialized folios to the page fault path. */
-+	if (!PageUptodate(hpage)) {
-+		result = SCAN_FAIL;
-+		goto drop_hpage;
-+	}
++#define perf_cpu_map__for_each_cpu_skip_any(_cpu, idx, cpus)	\
++	for ((idx) = 0, (_cpu) = perf_cpu_map__cpu(cpus, idx);	\
++	     (idx) < perf_cpu_map__nr(cpus);			\
++	     (idx)++, (_cpu) = perf_cpu_map__cpu(cpus, idx))	\
++		if ((_cpu).cpu != -1)
 +
- 	switch (result) {
- 	case SCAN_SUCCEED:
- 		break;
+ #define perf_cpu_map__for_each_idx(idx, cpus)				\
+ 	for ((idx) = 0; (idx) < perf_cpu_map__nr(cpus); (idx)++)
+ 
+diff --git a/tools/perf/builtin-record.c b/tools/perf/builtin-record.c
+index fa2a066005ad0..eac672d02e94b 100644
+--- a/tools/perf/builtin-record.c
++++ b/tools/perf/builtin-record.c
+@@ -3545,9 +3545,7 @@ static int record__mmap_cpu_mask_init(struct mmap_cpu_mask *mask, struct perf_cp
+ 	if (cpu_map__is_dummy(cpus))
+ 		return 0;
+ 
+-	perf_cpu_map__for_each_cpu(cpu, idx, cpus) {
+-		if (cpu.cpu == -1)
+-			continue;
++	perf_cpu_map__for_each_cpu_skip_any(cpu, idx, cpus) {
+ 		/* Return ENODEV is input cpu is greater than max cpu */
+ 		if ((unsigned long)cpu.cpu > mask->nbits)
+ 			return -ENODEV;
 -- 
 2.53.0
 
