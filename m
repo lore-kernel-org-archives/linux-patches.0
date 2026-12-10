@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911694;
-	b=LWA3U7OcI1TiDnaI7q4Sv/wK3E6JK5YeHce7E+mqoYdpoEoscUkC/YZdw7lSfbOKAyWp
-	 p2X+nBs/R8aGyLu8zWusAbiBOC0l+R/QrQNjNmpONLJvYdkQPW/DKAXlCPZUpiqcZnAan
-	 0mrWFtW9/o7bLcnQPhIDx590G0uojYJjceDW/vTNi+UypGSISQ6jjrCVMVc9qfQhhFzig
-	 VOtfvZ2qvijE/BjhDO5Vw3W5O5yiBJOM364Y8ZiJRiFv5vgPvLRbjBljuAVz4g+MGvivQ
-	 k3MJ1pVTL2+A3uyhOlzadu4O+WYZEmmeupfiemNKK+hCmaDhpEu8T/aaKDCGix0aQkQ==
+	t=1796911697;
+	b=ZrwU+5tcfFB4yxJRvyQokOvKRpXpaVGhi+lh8WsaF7N0X255PECdsA1M1M73sbZg1a7o
+	 o4obOZKI0bnKEbyt+evZL5qIqeP7I0xbsJCs/Vnlbuw1qN+ZHKEfgsxiivLl2mtvqjGzP
+	 /5W9ZPqg1k4dEFcHu01KKhrp6cxIIvBIvPFNxLue45df0kCvyCJUUi01d4iMCU+s6DB8H
+	 SohZ5+zfGRU50PNfFxCy3V9O8ZR2gxUp684U+GfVtxel+XparIlEL4TvqLv9X3xkrhKRl
+	 WPPR0wsn2l5y9+PMggTcG1ejhP4XaE6/GvhO5IU9iUeQdTMfVMsVsRdwD89hg2UECVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911694;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911697;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ahE9x59CmyIaUHakHChTqyNxqdkJ3Yz4/pULo4kgtz0=;
-	b=0KHguVOdiMyU6SqgJFQfiIWKakjElFLlZgWKbaX3xwSTlLd3Kv73+wcNa+oq1VZFTSO/
-	 lB1hTjkMjh96hUzcVRNqALfbJwSkVIbnzLWvMJAw8oQC2OtAdJQCBZCFVSvg1Yv5HgdY8
-	 r+EEwfs1mDqxbiQqWSgeNIcxAFYLfc3KkfTdyk1HlexrF89uPmRj10cgGlD0mt2hxQadf
-	 dd6LEGMB1Rxe8A8twGVd80sHk6F0g8QdHiijSQm7T9eD580YyjfmI+dc1kcP7ETj8y0ol
-	 QOlISjJ3imEdBszskqEW8ua/8Cd0iE11RXARnCXVJwqtaKc87WTm9Ma/wAEug0f4LZA==
+	bh=EfnOuX334tJ1eU5NK47d+NMfP86iglIxpWBA7NNoyCc=;
+	b=u29IzbRFKj2AeCXdnYhbPDwNx1i12uga94SogQLPMeBngjA/meCFr01bdXF10NI3IOIk
+	 MbIrVWxt6JmcCJZh6xDLBIM3LvEBtAgx1SszLXIddm6/DFvYcd9/+8KaUrZkXsUgQHBkn
+	 XtifJh7iulDZ8jGp0tN5/WrLNY2QX3GPIdf8aorzu7QFearavsbV9ikDRvmGsCVFfOMgN
+	 4NQJtJWEdWImKVZYBl1KKiaY+B+fg+OzyqqJ0h9FLWBse8+EPn+oT1fNsi4HCZEDJMrTQ
+	 fA4ohLJS05QNxVcAD0NUr9GpYUIdmMWijtU+lMzW8nI1kbFcMyqZGBDQgvSR518gZDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tsddw+1N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=snvv3XwN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E9C606A31D;
-	Thu, 10 Dec 2026 14:08:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547C2606A329;
+	Thu, 10 Dec 2026 14:08:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tsddw+1N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E548C1F0092B;
-	Thu, 10 Dec 2026 14:08:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=snvv3XwN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A97731F0092B;
+	Thu, 10 Dec 2026 14:08:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911694;
-	bh=ahE9x59CmyIaUHakHChTqyNxqdkJ3Yz4/pULo4kgtz0=;
+	s=korg; t=1796911697;
+	bh=EfnOuX334tJ1eU5NK47d+NMfP86iglIxpWBA7NNoyCc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tsddw+1NfhvGmP9K6VHxXZtADb2z28SQDkNqIqXibVpoFtWL1JnAqOo0EFQwZUzl1
-	 JHbNW36cQIPx/F2PfIw0f3Aw1/cxKHGCbKjkdUjcJjIg15oLwYU9NaclNgDEx9ccrL
-	 HAxG+Zh0quEwPj4oACEa/jz6oB8HbDU+B4JS4huU=
+	b=snvv3XwNwITuBxRzWxeE5Rxn/UmdwlBLrz1Ge9NRuI8/6uAQHNg1o3M/4seQ2clrl
+	 OhHsJWYMJwHIvS+oyaTaUEFGeazTeX/sI8phvoMRqMgdJoc/9meuxTS6zVtiPT6llz
+	 4ghINhGGpBe4uIfgc9xVIo8r/ve9HVVwGK3RjpAg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	0xkato <0xkkato@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Maoyi Xie <maoyi.xie@ntu.edu.sg>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 049/588] ntfs3: fix OOB write in attr_wof_frame_info()
-Date: Thu, 10 Dec 2026 14:32:01 +0100
-Message-ID: <20261210134033.290536494@linuxfoundation.org>
+Subject: [PATCH 6.18 050/588] ipv6: flowlabel: take ip6_fl_lock across mem_check and fl_intern
+Date: Thu, 10 Dec 2026 14:32:02 +0100
+Message-ID: <20261210134033.319219467@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,54 +70,154 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: 0xkato <0xkkato@gmail.com>
+From: Maoyi Xie <maoyi.xie@ntu.edu.sg>
 
-[ Upstream commit 859d777646b56dd878b136392f3d03fb8153b559 ]
+commit 7ce5556f255a680d80daa31b1cedecf7f89e2c22 upstream.
 
-In attr_wof_frame_info(), the offset-table read range for a nonresident
-WofCompressedData stream is:
+mem_check() in net/ipv6/ip6_flowlabel.c reads fl_size without
+holding ip6_fl_lock. fl_intern() takes the lock immediately
+afterwards. The two checks therefore race against concurrent
+fl_intern, ip6_fl_gc and ip6_fl_purge writers, which makes the
+mem_check budget check approximate.
 
-    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
-    u64 to   = min(from + PAGE_SIZE, wof_size);
-    ...
-    ntfs_read_run(sbi, run, addr, from, to - from);
+Move spin_lock_bh(&ip6_fl_lock) and the matching unlock from
+fl_intern() into its only caller ipv6_flowlabel_get(). The
+mem_check() call now runs under the same critical section as the
+fl_intern() insert, so the budget check is exact.
 
-A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
-file is large enough to request frame 1024 (offset 0x400000). This gives
-from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
-and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
+With all writers and the read of fl_size under ip6_fl_lock,
+convert fl_size from atomic_t to plain int. The four sites that
+update or read fl_size are fl_intern (insert path), ip6_fl_gc
+(garbage collector, the !sched check and the per-entry decrement),
+ip6_fl_purge (per-netns purge), and mem_check (budget check), and
+all four now run under ip6_fl_lock.
 
-Triggered by pread() on a mounted NTFS image. Depending on adjacent
-memory layout at the time of the overflow, KASAN reports this as
-slab-out-of-bounds, use-after-free, or slab-use-after-free all at
-ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
+This is a prerequisite for adding a per-netns budget alongside
+fl_size. The follow-up patch adds netns_ipv6::flowlabel_count and
+folds it into mem_check().
 
-Reject the read when the offset-table page is outside the stream.
-
-Signed-off-by: 0xkato <0xkkato@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Maoyi Xie <maoyi.xie@ntu.edu.sg>
+Link: https://patch.msgid.link/20260506082416.2259567-2-maoyixie.tju@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ net/ipv6/ip6_flowlabel.c | 34 +++++++++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index fc46e936bdbbb..5989138b34cfe 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1485,6 +1485,12 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
- 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
- 			u64 to = min(from + PAGE_SIZE, wof_size);
+diff --git a/net/ipv6/ip6_flowlabel.c b/net/ipv6/ip6_flowlabel.c
+index 74de0f344f543..d3c9c06e4c087 100644
+--- a/net/ipv6/ip6_flowlabel.c
++++ b/net/ipv6/ip6_flowlabel.c
+@@ -40,7 +40,7 @@
+ #define FL_HASH_MASK	255
+ #define FL_HASH(l)	(ntohl(l)&FL_HASH_MASK)
  
-+			if (from >= wof_size) {
-+				_ntfs_bad_inode(&ni->vfs_inode);
-+				err = -EINVAL;
-+				goto out1;
-+			}
+-static atomic_t fl_size = ATOMIC_INIT(0);
++static int fl_size;
+ static struct ip6_flowlabel __rcu *fl_ht[FL_HASH_MASK+1];
+ 
+ static void ip6_fl_gc(struct timer_list *unused);
+@@ -163,7 +163,7 @@ static void ip6_fl_gc(struct timer_list *unused)
+ 				if (time_after_eq(now, ttd)) {
+ 					*flp = fl->next;
+ 					fl_free(fl);
+-					atomic_dec(&fl_size);
++					fl_size--;
+ 					continue;
+ 				}
+ 				if (!sched || time_before(ttd, sched))
+@@ -172,7 +172,7 @@ static void ip6_fl_gc(struct timer_list *unused)
+ 			flp = &fl->next;
+ 		}
+ 	}
+-	if (!sched && atomic_read(&fl_size))
++	if (!sched && fl_size)
+ 		sched = now + FL_MAX_LINGER;
+ 	if (sched) {
+ 		mod_timer(&ip6_fl_gc_timer, sched);
+@@ -196,7 +196,7 @@ static void __net_exit ip6_fl_purge(struct net *net)
+ 			    atomic_read(&fl->users) == 0) {
+ 				*flp = fl->next;
+ 				fl_free(fl);
+-				atomic_dec(&fl_size);
++				fl_size--;
+ 				continue;
+ 			}
+ 			flp = &fl->next;
+@@ -210,10 +210,10 @@ static struct ip6_flowlabel *fl_intern(struct net *net,
+ {
+ 	struct ip6_flowlabel *lfl;
+ 
++	lockdep_assert_held(&ip6_fl_lock);
 +
- 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
- 						   ARRAY_SIZE(WOF_NAME), run,
- 						   from, to);
+ 	fl->label = label & IPV6_FLOWLABEL_MASK;
+ 
+-	rcu_read_lock();
+-	spin_lock_bh(&ip6_fl_lock);
+ 	if (label == 0) {
+ 		for (;;) {
+ 			fl->label = htonl(get_random_u32())&IPV6_FLOWLABEL_MASK;
+@@ -235,8 +235,6 @@ static struct ip6_flowlabel *fl_intern(struct net *net,
+ 		lfl = __fl_lookup(net, fl->label);
+ 		if (lfl) {
+ 			atomic_inc(&lfl->users);
+-			spin_unlock_bh(&ip6_fl_lock);
+-			rcu_read_unlock();
+ 			return lfl;
+ 		}
+ 	}
+@@ -244,9 +242,7 @@ static struct ip6_flowlabel *fl_intern(struct net *net,
+ 	fl->lastuse = jiffies;
+ 	fl->next = fl_ht[FL_HASH(fl->label)];
+ 	rcu_assign_pointer(fl_ht[FL_HASH(fl->label)], fl);
+-	atomic_inc(&fl_size);
+-	spin_unlock_bh(&ip6_fl_lock);
+-	rcu_read_unlock();
++	fl_size++;
+ 	return NULL;
+ }
+ 
+@@ -479,10 +475,14 @@ static bool fl_sock_at_lease_limit(const struct sock *sk)
+ 
+ static int mem_check(struct sock *sk)
+ {
+-	int room = FL_MAX_SIZE - atomic_read(&fl_size);
++	int room;
+ 	struct ipv6_fl_socklist *sfl;
+ 	int count = 0;
+ 
++	lockdep_assert_held(&ip6_fl_lock);
++
++	room = FL_MAX_SIZE - fl_size;
++
+ 	if (room > FL_MAX_SIZE - FL_MAX_PER_SOCK)
+ 		return 0;
+ 
+@@ -711,11 +711,19 @@ static int ipv6_flowlabel_get(struct sock *sk, struct in6_flowlabel_req *freq,
+ 	if (!sfl1)
+ 		goto done;
+ 
++	rcu_read_lock();
++	spin_lock_bh(&ip6_fl_lock);
+ 	err = mem_check(sk);
++	if (err == 0)
++		fl1 = fl_intern(net, fl, freq->flr_label);
++	else
++		fl1 = NULL;
++	spin_unlock_bh(&ip6_fl_lock);
++	rcu_read_unlock();
++
+ 	if (err != 0)
+ 		goto done;
+ 
+-	fl1 = fl_intern(net, fl, freq->flr_label);
+ 	if (fl1)
+ 		goto recheck;
+ 
 -- 
 2.53.0
 
