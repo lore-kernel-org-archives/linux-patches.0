@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.211.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912413;
-	b=ogt5eqTFMG9lKLFuMU7sMZkCQKgD7LPLvpzkTT1lT3RLNpAkL6coU87ogeejjWZy4ngq
-	 zCK68xsMmYuukBoQRtR8hXh08LIQR89yJL6ij0kBKOiq031tFiKQUi4B/JMYHuaPf0sFO
-	 AWaZWEBO5Hs7gXLwR12uDEx6C4IKKnYe0sGp4E2EShKM0p+ij8MNErvO6EwHarWvRLNMH
-	 LM850qFQAbRcxgfBe7dkGn8/nttjNuxmsJmxhP6dGJmYj3CbnoCGtybR4cF+FT8F5jcH3
-	 ccoPuc5mxcRGDzwobLZ6t+vKMcZ8O2kbHWbPqcoquvXCoJbA1njq5S6dPrGxTdIen0g==
+	t=1796912415;
+	b=Llmi1aPzVeWjlbfZNFeTX25BVHrLpCGcapsmG9K2hf/DbvdqXiQRDcUT8YeAvDBSGjD6
+	 6ncegFKAUh6O/LLjvJIrJSi1TQli9sSEuEnmgafaLRjS4zInhefQDc18aMtEELZbmD0SY
+	 0zY27fj33O9JAgCEQpuTbaBPUBBsawgkhfIQ1Lktxtwj3mDS7B/Hubb3r2Odz6nNqlGh9
+	 TQPJ06hwwPF3ODRAbttlB0dPLngDJHmWWjXoCvPWrGcTpChMwbrI2p5ldAVr0vwMO/86H
+	 B7Y31oVZT7B8ERaJ7ZwCQy3EkrpsjnE1NJo7tjtt3DeyeD1rjJM/jyxp4XnoQ8/pTTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912413;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jpLlHvbh/VepAOY4/+EOgTkoJnfaZAFw39HWS1+EI+I=;
-	b=lDOXZ43hf5vYKLY7bL2i9ojV8te5sHguSS6PKusAsel+QtvvheNdZErD/aMiRsmGXPs8
-	 jDOgwGIz+XteGeH+Sp3PsWTh3+TeYFIE7LRgbpgnngA5pUrZa0UY1A9pxGbPaxA/Yf1Vk
-	 4Iuc9uNJUyEmR30lF+9dJcLnaIVM4AOzuRSoZsCiWLDQEIcNrT4zTzSZ7k1yMUn2Iked1
-	 CXNgLg7AXnO5k5SGHZq2vGx6vyEqaMbQoFgSGvNpEgQfjBkFDyZhp+yb1MgaVjtfeft6k
-	 OMsKpj6qfTTspVlGOdDgd3ZjLTzAF3/R6LaMl/rJtyrrFWImJZmT2Q7YHqypRc5t8Ww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912415;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=zKO7Qiri3bx6Lwbpk+DCRnBXuZmjnZMxBXRFVYH+CZU=;
+	b=4CKYsD0a1IpxaTnb7oiUBwy/QM6v65mbjF6RC+b6j7ZxAInrNgfDmcQ2/7aRmzuqPjGO
+	 wYLITJ0kk1HyH7jLuKHm1oFe9IbRTHeMwSSrlEPZIpWNU1kkOnbid32ilyOOhWI5BpqTu
+	 7Y/Cigaug1iGIcX4FlBGlDvBOhUVi/e5t5nqbuFw/IN1BhEiwswQ1BLa22gDd9OWPdR/s
+	 tPoNmIUnOkLcmkW+Y8onCO5bcCuWwQ8u8bnWfw09mUXSfPGs3JrnIHIUiW7hdK+3Ccop7
+	 4sjl9N351MdrneZf8u/0pw79NMkyD7tcr6XTTc+zMBhgfvcM8QTP2tFt0Bs7GXBcINw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GBhlVqk5;
-	arc=none smtp.remote-ip=185.128.211.58
-Received: from bregans-1.gladserv.net (bregans-1.gladserv.net [185.128.211.58])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1IUGBKu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7723606A31A;
-	Thu, 10 Dec 2026 14:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7723606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31C5606A331;
+	Thu, 10 Dec 2026 14:20:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=GBhlVqk5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=jpLlHvbh/VepAOY4/+EOgTkoJnfaZAFw39HWS1+EI+I=; t=1796912411; x=1797776411; 
-	b=GBhlVqk5JGoee6QAUhPXjE5GzlNUERKo8bwJew7BOss+wyfdGkOX66GwjdUyZ08L/n8OsCFwwf/
-	f5o1HTqM2PZAQ/0tPfaDdJ185cYZ3U8biwIyQi6e8uF9b5V2lwrX92xeNsm1Y98FiOVm003AGYgWx
-	4ZzzlWpYx28+3NrtCHbMW//+oMCucgb7VONNWK7JDtnpvzrUzb0n4bg/d6EMYZ1v7HzAH48kQdvdg
-	7TNGoV1qujoKBgJ1zeSg2e3bsYq0O2+xN8DonJreNekOuuwXTvQBBsXNGhVFrdVjIeDOgOc3cr/qc
-	P5jh2kYcGZAV48t8ZZ0JKAE2EVQeJJM0/pAw==;
-Date: Thu, 10 Dec 2026 15:11:16 +0100
-From: Brett A C Sheffield <bacs@librecast.net>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.1 000/443] 6.1.195-rc1 review
-Message-ID: <axqzBHb25p6Tev8v@karahi.librecast.net>
-References: <20261210134019.829754986@linuxfoundation.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1IUGBKu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F8431F00936;
+	Thu, 10 Dec 2026 14:20:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796912415;
+	bh=zKO7Qiri3bx6Lwbpk+DCRnBXuZmjnZMxBXRFVYH+CZU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=I1IUGBKuVnoBOCedlohmY24PJYaLslXbsmdJyGNkPbj522V8KYkVm1H/63ZrZZwjY
+	 812xVuIAmduOm1X+YnJ5MgCx0pbaSY7qO1XICeiMbA5LXSfZGPn6KbXiYIBPvyV/OZ
+	 vAJZitOHcJI2JX/JH2beGoTwow3KNm4VcJeNNy2s=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 305/588] tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
+Date: Thu, 10 Dec 2026 14:36:17 +0100
+Message-ID: <20261210134039.873298633@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
+References: <20261210134031.977578958@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -68,66 +63,100 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 
-On 2026-12-10 14:33, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 443 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sat, 12 Dec 2026 13:39:30 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
-> and the diffstat can be found below.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-  CALL    scripts/checksyscalls.sh
-  DESCEND objtool
-  CC      init/version.o
-  CC      init/do_mounts_rd.o
-init/do_mounts_rd.c: In function ‘rd_load_image’:
-init/do_mounts_rd.c:277:9: error: implicit declaration of function ‘init_flush_fput’ [-Wimplicit-function-declaration]
-  277 |         init_flush_fput();
-      |         ^~~~~~~~~~~~~~~
-make[2]: *** [scripts/Makefile.build:250: init/do_mounts_rd.o] Error 1
-make[1]: *** [scripts/Makefile.build:503: init] Error 2
-make: *** [Makefile:2040: .] Error 2
+------------------
 
-git bisect start
-# status: waiting for both 'good' and 'bad' commits
-# bad: [d4daf846945b7d1ca7ed85939d5a0ecc163723f7] Linux 6.1.195-rc1
-git bisect bad d4daf846945b7d1ca7ed85939d5a0ecc163723f7
-# status: waiting for 'good' commit(s), 'bad' commit known
-# good: [4560fa720c48d7341a248bbd0d722db71ba6b421] Linux 6.1.194
-git bisect good 4560fa720c48d7341a248bbd0d722db71ba6b421
-# good: [c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9] Bluetooth: validate retained LE Create CIS command length
-git bisect good c9d91c9568ba5e7ea12ef9f0cf79a9a86f74b9c9
-# bad: [08fa167bb8f642524f384895c5d03add4cf677eb] Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-git bisect bad 08fa167bb8f642524f384895c5d03add4cf677eb
-# bad: [36dd0276b06501c56a36a18cdadd62c9955ac8a3] wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
-git bisect bad 36dd0276b06501c56a36a18cdadd62c9955ac8a3
-# bad: [50410f46dc28f298e56799824431a3e17bdde867] gpiolib: fix fast-path cancellation in gpiod_get_array()
-git bisect bad 50410f46dc28f298e56799824431a3e17bdde867
-# good: [cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d] ASoC: rockchip_spdif: select REGMAP_MMIO
-git bisect good cb950f67a18c7a8e59b1de0cb208bfb09aed3d5d
-# bad: [beddc986431fec8af0e9e5f12f06e6e563c4e5a4] fs: reject negative offsets for SEEK_DATA and SEEK_HOLE in default_llseek()
-git bisect bad beddc986431fec8af0e9e5f12f06e6e563c4e5a4
-# good: [be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d] bonding: fix missing down path on speed/duplex failure after FAIL->UP
-git bisect good be88fa7e23df0f2d8f26aec9dd31a26cf3321e4d
-# bad: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
-git bisect bad 467159a5151455b82ad7deeb2cafdb33a405fc8f
-# good: [71fbf1484bf0addc066bc58478099deeaf7628c2] tcp: initialize send sequence numbers before deferring TFO
-git bisect good 71fbf1484bf0addc066bc58478099deeaf7628c2
-# first 'bad' commit: [467159a5151455b82ad7deeb2cafdb33a405fc8f] initrd: flush deferred fput() before mounting root
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
+[ Upstream commit fe72539089a585e6f65f9d6024096b559c0c716c ]
 
+tcp_init_metrics() takes snd_cwnd_clamp from the cached TCP_METRIC_CWND
+when that metric is locked, i.e. the route has "cwnd lock N".
 
+tcpm_suck_dst() refreshes a cached entry in place. It writes tcpm_lock
+first and only then updates TCP_METRIC_CWND from
+dst_metric_raw(dst, RTAX_CWND). Readers only hold rcu_read_lock(), so
+when an entry that had no cwnd metric (value 0) is refreshed from a
+route with a locked cwnd we can have:
+
+  CPU0                                 CPU1
+  tcpm_suck_dst()                      tcp_init_metrics()
+    WRITE_ONCE(tm->tcpm_lock, val)
+                                         tcp_metric_locked(tm, TCP_METRIC_CWND)
+                                           -> true
+                                         tcp_metric_get(tm, TCP_METRIC_CWND)
+                                           -> 0, not updated yet
+                                         tp->snd_cwnd_clamp = 0
+    tcp_metric_set(tm, TCP_METRIC_CWND,
+                   dst_metric_raw(dst, RTAX_CWND))
+
+So tcp_init_metrics() sets snd_cwnd_clamp to 0, which is what commit
+363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp") tried to
+prevent.
+
+With an mdelay() added after the tcpm_lock write to widen the window,
+I can hit:
+
+ WARNING: ./include/net/tcp.h:1580 at tcp_init_transfer+0xc16/0xd50
+ Call Trace:
+  <TASK>
+  tcp_finish_connect+0xec/0x2f0
+  tcp_rcv_state_process+0x8ae/0x3060
+  tcp_v4_do_rcv+0xbe/0x580
+  __release_sock+0x1a2/0x1d0
+  release_sock+0x133/0x150
+  inet_stream_connect+0x5d/0x80
+  __sys_connect_file+0xad/0xf0
+  __sys_connect+0xa8/0xe0
+  __x64_sys_connect+0x42/0x60
+  x64_sys_call+0x2554/0x27e0
+  do_syscall_64+0xe4/0x470
+  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+  </TASK>
+
+Writing the value before the lock bit does not help, changing the route
+the other way (from "cwnd lock N" to no cwnd) then gives the same 0,
+since the lock bit and the value are read separately.
+
+Commit 363c8c79220d ("net: ipv4: add zero check for snd_cwnd_clamp")
+already rejects a locked cwnd of 0 from the route config, so a 0 here
+can only come from a half updated entry. Just ignore it and keep the
+current snd_cwnd_clamp, like we already do for TCP_METRIC_SSTHRESH.
+
+Fixes: 51c5d0c4b169 ("tcp: Maintain dynamic metrics in local cache.")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261127045059.142247-1-jiayuan.chen@linux.dev
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/ipv4/tcp_metrics.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/net/ipv4/tcp_metrics.c b/net/ipv4/tcp_metrics.c
+index 5a83f09cdbd7d..e6ea4fa961182 100644
+--- a/net/ipv4/tcp_metrics.c
++++ b/net/ipv4/tcp_metrics.c
+@@ -494,9 +494,11 @@ void tcp_init_metrics(struct sock *sk)
+ 		goto reset;
+ 	}
+ 
+-	if (tcp_metric_locked(tm, TCP_METRIC_CWND))
+-		tp->snd_cwnd_clamp = min(tcp_metric_get(tm, TCP_METRIC_CWND),
+-					 TCP_MAX_SND_CWND);
++	if (tcp_metric_locked(tm, TCP_METRIC_CWND)) {
++		val = tcp_metric_get(tm, TCP_METRIC_CWND);
++		if (val)
++			tp->snd_cwnd_clamp = min(val, TCP_MAX_SND_CWND);
++	}
+ 
+ 	val = READ_ONCE(net->ipv4.sysctl_tcp_no_ssthresh_metrics_save) ?
+ 	      0 : tcp_metric_get(tm, TCP_METRIC_SSTHRESH);
 -- 
-Brett Sheffield (he/him)
+2.53.0
+
+
+
