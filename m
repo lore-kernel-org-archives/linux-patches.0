@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917309;
-	b=2c6g8KX9pgU5IfW/auEZCVXcPCidoDTo4iKLzbO0HbOQGM8rgzhakXxtsatFK8lk5qGC
-	 g9Os5UOrfDJSfKDGMy2oZoP99oRVQF+y53UQzbLL1P4xujBAzmeFN7t36JPtrOGbVL8hU
-	 oA3wR11AFLF+a4rbCGGKFN8FpKldy+V3qATszlMFBOswsIZnXAo6k/KU6Nx3Jz3sFsPeu
-	 Rk/8MEexADCIGIug6crMrJb2TRm2mVjXs4kKnyddT+jw6XmtGfFv9pWqMdeohdKQg+xTz
-	 aWQ8+h+kDRKmgeNvTqzc7emswCT59skzwT5ILWh/oSCGPzVPJPXuZuyvzXepzvwDMpQ==
+	t=1796917312;
+	b=EB3hhGQRUEmc77qGf8nWMu6iOCqtHLD4dGx7zTbaruAFaQziGrYDn6kJGjwxkODjFEbD
+	 T5cIMvTAvs2XwKNJl3NzzvLJdsz5vYbmTGS/b5yKAQ8kqaiGEp4YUtDsOAW3mSEfii0A0
+	 1vgB543RqoRlauQIFVaCw/4VXH+T8+PGhz4Vu+MNj8GIBbjzu/9lYzifBR9GhVhnNM9kM
+	 ChQnd6nfKKk4bqOgf0/+oenBcIpYxADVksreLvZ0KgIhbyXCOzbUKVPrZccSeD0OAsrqm
+	 wxBPI36wC/CyZjU5ES7Cy9WcxpHxm/PHXirndSmCiotDgrclbyE444bzaHW16rufmYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917309;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917312;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QbLynBoPIehhbMRM4mqY0eJdIReL/VnvHpPMn8azhJg=;
-	b=EeHOn5s8ihXOU6LqiLU+OnxLMByl2z+CUjVTfX6qsL1uTxip0XGMnqbExsyH35V4WQKe
-	 U1VJ1pV5JYQvQYY6fsenyCWtfVH9vL1/MzqfVg5zVAzLtQ+Fg0Izv65ilBeA4x5hEjMf1
-	 3AxwTBn5K+EPRU4/YtJll/E8CP5DPZ4Z8zDybgFAweyK4G/XncGDxJGd9AqbUs7CoTkdx
-	 qcAFdMgyPLBtnxOdqp12/CScvIiFavzShmsZtjA9wmBNJypQxP00/dlHpS35UiI4ijvwX
-	 b+fvHH2dtuU3P4TAG+FbQAVRQjQwb/fy1H6qh+JcfFbqWb9fTjvQ5dZZ7okRMre0qjw==
+	bh=3DZut+0AUvs8Q7i9vf73I13ooHiZwFPN7oQxWKv9bV0=;
+	b=Y0L3UK5UfGn+9FPLki5rDZOEzQgqFVaibvGxkUdZ7gEmF5Vbt9oF62iq9ZWawDOjGew1
+	 KmwH/5303AhDNZgl1eYXG7p10uII81OAP3Eb7s0pIdd+/1K/k7j3E+OkqyBTMvtRwqO1M
+	 QHtB5HWpDur6suhbdg9smHdy6koCLkvx9uLckPROIt3J5zzsu0cFLVpEqsqjPfsUwg98a
+	 5UEPA7unibPa/Q6EnuehmuT8dK/a1ul+0MMqchuYERMFjxiODyxhCDtNP/zjZ+1evIxcn
+	 rhzjJFjvu62IV3LWYAWloJZPwa/MJuz0YsCqgzh9RIchxabczYo+6KP7olE6qyeM2Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uay8reJm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3fJd+ei;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D895E606A31D;
-	Thu, 10 Dec 2026 15:41:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B42606A31A;
+	Thu, 10 Dec 2026 15:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uay8reJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7C481F00936;
-	Thu, 10 Dec 2026 15:41:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3fJd+ei
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93181F0092B;
+	Thu, 10 Dec 2026 15:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917309;
-	bh=QbLynBoPIehhbMRM4mqY0eJdIReL/VnvHpPMn8azhJg=;
+	s=korg; t=1796917312;
+	bh=3DZut+0AUvs8Q7i9vf73I13ooHiZwFPN7oQxWKv9bV0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Uay8reJmBO4I8DG1LV7TfSKYcXjCKEeHMXnbcUnXxXJYiYR0mSHiX0n/thrJFBDvj
-	 bo6oR0FfFGo0Sd7HSbQxIvgeIfXFGCtf08jZS3pORLAa88Nkvk9LqVbLHFRazc+Ro3
-	 0kq1JAgedH29+l9QH7uTTTbYk7mmzyLLSHBiHoBY=
+	b=N3fJd+eiXbmANpVx3vDMvvD6monEnXfgFFI8All4fYLl05QWeotZ/YT+k0ogJQUSF
+	 Hbq40yldajqg9PVCRQSpAm54O+wkz2YRq/7z1gHWgtEfBKJnYTDmaKbcWHnVWAQZza
+	 fjLuH24N+urLClzaM4yc4V9mPSbPePe2uoLW7H/w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zi-Hao Huang <zi-hao.huang@mediatek.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chen-Yu Tsai <wenst@chromium.org>,
 	CK Hu <ck.hu@mediatek.com>,
+	Alexandre Mergnat <amergnat@baylibre.com>,
 	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 182/443] drm/mediatek: dsi: Dont let a signal cut the IRQ wait short
-Date: Thu, 10 Dec 2026 14:36:25 +0100
-Message-ID: <20261210134024.931286128@linuxfoundation.org>
+Subject: [PATCH 6.1 183/443] drm/mediatek: dp: Use devm variant of drm_bridge_add()
+Date: Thu, 10 Dec 2026 14:36:26 +0100
+Message-ID: <20261210134024.959709493@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -69,68 +71,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 
-[ Upstream commit fae85bb910f1c5c70d49d7d72e699ee1783902eb ]
+[ Upstream commit 214a0944e6641319dd0df9c9fe61755a908bfd4e ]
 
-mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
-wait_event_interruptible_timeout(). If it returns early, for example
-with -ERESTARTSYS when a signal is pending, both callers still treat the
-command as done, because they only handle a return value of 0 as a
-failure.
+In preparation for adding support for aux-bus, which will add a code
+path that may fail after the drm_bridge_add() call, change that to
+devm_drm_bridge_add() to simplify failure paths later.
 
-On an MT8196 board this led to a hard lockup during shutdown. The wait
-returned before the IRQ arrived, the panel disable sequence went on and
-restarted video mode, and the late CMD_DONE interrupt was then handled
-by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
-clears, but DSI_BUSY stays set while video mode is running, so the CPU
-never leaves the handler until the watchdog fires. Forcing the wait to
-return early reproduces the lockup every time, and it no longer
-happens once the wait cannot return early.
-
-The wait synchronises the driver with the hardware, and it is bounded by
-its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
-the timeout.
-
-wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
-switch mtk_dsi_irq() to wake_up(). Without it every wait would last
-until its timeout.
-
-Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
-Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Tested-by: Chen-Yu Tsai <wenst@chromium.org>
 Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com/
+Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
+Link: https://patchwork.kernel.org/project/dri-devel/patch/20230725073234.55892-5-angelogioacchino.delregno@collabora.com/
 Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Stable-dep-of: 3b6ff7b91e9a ("drm/mediatek: dp: Unregister child devices on probe failure")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dsi.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/mediatek/mtk_dp.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index 0acfda47f002f..efb57457a054c 100644
---- a/drivers/gpu/drm/mediatek/mtk_dsi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -559,9 +559,8 @@ static s32 mtk_dsi_wait_for_irq_done(struct mtk_dsi *dsi, u32 irq_flag,
- 	s32 ret = 0;
- 	unsigned long jiffies = msecs_to_jiffies(timeout);
+diff --git a/drivers/gpu/drm/mediatek/mtk_dp.c b/drivers/gpu/drm/mediatek/mtk_dp.c
+index 15dcc4a0d19ea..73006dbf16309 100644
+--- a/drivers/gpu/drm/mediatek/mtk_dp.c
++++ b/drivers/gpu/drm/mediatek/mtk_dp.c
+@@ -2617,7 +2617,9 @@ static int mtk_dp_probe(struct platform_device *pdev)
+ 		DRM_BRIDGE_OP_DETECT | DRM_BRIDGE_OP_EDID | DRM_BRIDGE_OP_HPD;
+ 	mtk_dp->bridge.type = mtk_dp->data->bridge_type;
  
--	ret = wait_event_interruptible_timeout(dsi->irq_wait_queue,
--					       dsi->irq_data & irq_flag,
--					       jiffies);
-+	ret = wait_event_timeout(dsi->irq_wait_queue,
-+				 dsi->irq_data & irq_flag, jiffies);
- 	if (ret == 0) {
- 		DRM_WARN("Wait DSI IRQ(0x%08x) Timeout\n", irq_flag);
+-	drm_bridge_add(&mtk_dp->bridge);
++	ret = devm_drm_bridge_add(dev, &mtk_dp->bridge);
++	if (ret)
++		return dev_err_probe(dev, ret, "Failed to add bridge\n");
  
-@@ -588,7 +587,7 @@ static irqreturn_t mtk_dsi_irq(int irq, void *dev_id)
- 
- 		mtk_dsi_mask(dsi, DSI_INTSTA, status, 0);
- 		mtk_dsi_irq_data_set(dsi, status);
--		wake_up_interruptible(&dsi->irq_wait_queue);
-+		wake_up(&dsi->irq_wait_queue);
- 	}
- 
- 	return IRQ_HANDLED;
+ 	mtk_dp->need_debounce = true;
+ 	timer_setup(&mtk_dp->debounce_timer, mtk_dp_debounce_timer, 0);
+@@ -2672,7 +2674,6 @@ static int mtk_dp_remove(struct platform_device *pdev)
+ 	pm_runtime_put(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
+ 	del_timer_sync(&mtk_dp->debounce_timer);
+-	drm_bridge_remove(&mtk_dp->bridge);
+ 	platform_device_unregister(mtk_dp->phy_dev);
+ 	if (mtk_dp->audio_pdev)
+ 		platform_device_unregister(mtk_dp->audio_pdev);
 -- 
 2.53.0
 
