@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913574;
-	b=bMAHDfo/0R+hgNGyfX6SBTrab+TMzs/nJI6ka2JpjcjOnrP707LtU3YMZI62dHCwttHz
-	 BzkmQAXGfFhKeG67JrFe77vANGLTBo3foNgcOWbj5UVh9pt+IhmwBLY0VPr+nccIK5Ggg
-	 CLZj+HsaF89S4dKch/Bobfz0kD1bFRpmYLX5QgfTNYKeXMgR0+kGi8LVaWExh+N5YiOSa
-	 9sCQ0aK/sm9weCWXP/eBHVp1MLScFzVML3lfJaFkiu0FSvHuPOO8S8yZd6c9LevhrZnXI
-	 nNkIljBxBlSY7o45zBiYDKgv/pC9RqkhchaBC0OlZbIGFLHElZNI7HdrX32f3Wa3Ttg==
+	t=1796913577;
+	b=UDIyhVJ0HCX7+zDbayPG1mvora/qjg73KBFJjh37gRGl5RgdXOoRPl4BP9Atp++wmysI
+	 ThZk4HVp5c3t2I2ILBOfSXMXiatVS2fhxNt1Qiv+LVoFZxdMYIwLEvMJrr2OJM5iJpQOx
+	 /bztgnyLQNtrMqNkNXldgkgyJa58QcjqcNWC7xFTfwBT5RqVKWw8HVmnJwYtmHifgoETB
+	 BOsazS1Ew9RjHJrScCPNYPijhDJQ4IlueRY7c20whtfHxmG9ZqQP2Y7Zjo27PS31wVXqT
+	 yF3myFPmnoQ0OVrlATtOXvvLbeaV+Ewz8MV12Jd1ypdq0GcpFDy1/RSRguI2crf2Ekw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VP58xGwTaQnPdhjmyf4BlNaUPPrl7IJSzc6WYhZiTnU=;
-	b=ayyNLTg4ompcZLbppxq8cKxnNEaHxUvF7LyLeEwpEHizLq1gLADe5kzDu5tXyhhgnOp7
-	 W2F+W7whbLl7TL69/Wu3eEGJKxKZg4k68JT1/m7uMLwTRDvRFRU9cSxhR/DwFiUcIHfEC
-	 4LqEsE0ISziR8DAc5rdY5me/40UHfHrE2c8P1nodU7XHhjeYEi3A2jUvqbNPJk1YQc/sL
-	 nO8p7IB5IKBpNs5M6Q3OZeeyvpALb9SQmaRNGEfsZVFrTYuMc1+V97SCLBni9K/vPK+mI
-	 Nzbl4htZWdY9hVwPkLcGPtfvgDmhFaHqwI/rz3dlZJKkOGqpKTXGVCOZuFJusvWoZxA==
+	bh=qfeb/BZZRN9OuIuLt/B5OPnpJOjymyFFaUFrsNrYKGQ=;
+	b=dT+5VES27gBIIKbZFjgB7SQ9oMzPCajRTpSUdn4QpNZtOAibRLy07vvRC+3tgYebi9FJ
+	 b2IresvjDgV+sxA7xqchPJ4tpryJeEH0sFRhQ5T5cMXLHIjvL0LT+GuhcV0NdbZCaOCWL
+	 xPnscQDi4hcMlSadzodPzpy8mgRtZS33kqCtSVH658cCwQOXK6S3Xehm7z7tQ7Ki/Kvv1
+	 rAIiTDShBMoJssR9PoFKnGYbMP7GKMc34Aedj4FQspIy1oQlr9oWUBleracaV6XqhRWAK
+	 4AdYRengKMWmmvx4ZUCzl/von4W46zpPqzFiUkoRYBK4z7YojQ+7tmRM7qeHA0+s4+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8nWGArr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JtZq5Yp8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C73A606A31A;
-	Thu, 10 Dec 2026 14:39:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D900606A31A;
+	Thu, 10 Dec 2026 14:39:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A8nWGArr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43FF1F0092B;
-	Thu, 10 Dec 2026 14:39:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JtZq5Yp8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C47D1F00936;
+	Thu, 10 Dec 2026 14:39:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913574;
-	bh=VP58xGwTaQnPdhjmyf4BlNaUPPrl7IJSzc6WYhZiTnU=;
+	s=korg; t=1796913577;
+	bh=qfeb/BZZRN9OuIuLt/B5OPnpJOjymyFFaUFrsNrYKGQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A8nWGArrDQs5Oqk4W99mvyFB3pW3UA8ttWyBYMc8WHVu9ZMC7b2NNAHCwxrTnT5Uf
-	 uSu1g9eV3TvAl7go+TBfse4NRuHLM98sq5zcQBSyparJ8INv31oLEWuU3Pv74thG/t
-	 mLZQot/GAtvk0AH8NuI50rKYBLMF9db+CxpULLN8=
+	b=JtZq5Yp8wr0cUdVFf737fBGP8Mj4R8wv2aM+pBYWuzP18D+YwtG3jwWPh1Csv1Qa1
+	 eGGWFYPmtsY3XpeWIjIGXVsl1w7Iz403N/Ev+hsDi4DUy6Q1hF4WTdxXacK2w2xKl9
+	 7jROEruGu60F3I+cf8ZGn+W7jR2XjyJ95QD6/OT0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>
-Subject: [PATCH 6.18 545/588] mptcp: do not use a raised snd_wnd for the send window
-Date: Thu, 10 Dec 2026 14:40:17 +0100
-Message-ID: <20261210134045.742478035@linuxfoundation.org>
+	Ming-Hung Tsai <mtsai@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 519/588] block: fix discard alignment for non-power-of-two granularities
+Date: Thu, 10 Dec 2026 14:39:51 +0100
+Message-ID: <20261210134045.113892505@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -67,94 +72,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-commit ec7cb74c1a7e6c81d8647f73be2b711b5fc1a7a4 upstream.
+[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
 
-ack_update_msk() sets the right edge of the MPTCP send window from the
-DATA_ACK and tcp_sk(ssk)->snd_wnd, but this is not always what the peer
-announced: mptcp_check_allowed_size() raises it to
-window_end - data_seq, so that TCP lets through what the MPTCP-level
-window allows.
+bio_discard_limit() uses round_up() and round_down(), which require a
+power-of-two alignment. However, discard_granularity need not be a power
+of two. For example, dm-thin supports data block sizes that are arbitrary
+multiples of 64 KiB and advertises the block size as its granularity.
 
-That is fine for new data. For data sent again, data_seq can be below
-snd_una, and snd_wnd ends up too large by the difference. TCP only
-overwrites it when an ACK moves things forward on this subflow, see
-tcp_may_update_window(). If a DATA_ACK moved by another subflow comes in
-on this subflow before that, wnd_end goes past what the peer offered. It
-only moves forward, so it stays there.
+With a 192 KiB granularity, discarding one complete block at offset
+384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
+thin block, so dm-thin ignores both and the mapping remains allocated.
 
-The sender then transmits data beyond the peer's window: the peer drops
-it (MPTCP_MIB_NODSSWINDOW) after TCP acked it, and only an MPTCP-level
-retransmission can recover it, which raises snd_wnd again. The
-connection can then stay stuck at a low rate for several seconds, with
-nothing in flight on any subflow.
+Use div_u64_rem() to find the starting sector's remainder without
+modifying the sector. Round the maximum bio size down with rounddown()
+and subtract the remainder so that the next bio starts on a granularity
+boundary. This handles non-power-of-two granularities and avoids a small
+initial bio when a large discard starts at an unaligned sector.
 
-This raise has been added by commit b713d0067574 ("mptcp: really share
-subflow snd_wnd"), but snd_wnd could already be too large before: when
-nothing moves at the TCP level, tcp_may_update_window() ignores a lower
-non-zero window, while the peer can announce one with a DATA_ACK that
-moved, keeping the same right edge.
+When discard is unsupported or disabled, discard_granularity can be zero.
+Return BIO_MAX_SECTORS in that case so the existing bio submission checks
+can handle unsupported discard requests without dividing by zero.
 
-Use the window announced in the packet carrying the DATA_ACK instead.
-
-In my case with BBR, a small TCP rmem, and a second path with a much
-higher latency, a lower throughput and some losses, this small change
-can double the throughput in the worst cases.
-
-The issue has been reproduced with a new Packetdrill test, on a single
-subflow: the data is acked by TCP, then by MPTCP with a lower window,
-keeping the same right edge. Without this patch, the 2000 bytes written
-next were sent, instead of the 1280 bytes up to this right edge:
-
-  dss_dack_window_server.pkt:23: error handling packet: live packet payload: expected 1280 bytes vs actual 2000 bytes
-
-Fixes: 6f8a612a33e4 ("mptcp: keep track of advertised windows right edge")
+Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
+Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
+Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
+Suggested-by: Christoph Hellwig <hch@infradead.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
 Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-1-bf7656de653e@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Tested-by: Usama Arif <usama.arif@linux.dev>
+Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/options.c |   11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ block/blk-lib.c |   28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1135,9 +1135,11 @@ static void rwin_update(struct mptcp_soc
- 
- static void ack_update_msk(struct mptcp_sock *msk,
- 			   struct sock *ssk,
-+			   const struct sk_buff *skb,
- 			   struct mptcp_options_received *mp_opt)
+--- a/block/blk-lib.c
++++ b/block/blk-lib.c
+@@ -3,6 +3,7 @@
+  * Functions related to generic helpers functions
+  */
+ #include <linux/kernel.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/bio.h>
+ #include <linux/blkdev.h>
+@@ -13,26 +14,25 @@
+ static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
  {
- 	u64 new_wnd_end, new_snd_una, old_snd_una;
-+	u32 win = ntohs(tcp_hdr(skb)->window);
- 	struct sock *sk = (struct sock *)msk;
- 	u64 snd_nxt;
+ 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
+-	sector_t granularity_aligned_sector;
++	u32 unaligned_sectors;
++
++	if (!discard_granularity)
++		return BIO_MAX_SECTORS;
  
-@@ -1158,7 +1160,12 @@ static void ack_update_msk(struct mptcp_
- 		     after64(new_snd_una, snd_nxt)))
- 		new_snd_una = old_snd_una;
+ 	if (bdev_is_partition(bdev))
+ 		sector += bdev->bd_start_sect;
  
--	new_wnd_end = new_snd_una + tcp_sk(ssk)->snd_wnd;
-+	/* What the peer announced: tcp_sk(ssk)->snd_wnd can be larger, see
-+	 * mptcp_check_allowed_size(), and is not always updated.
-+	 */
-+	if (likely(!tcp_hdr(skb)->syn))
-+		win <<= tcp_sk(ssk)->rx_opt.snd_wscale;
-+	new_wnd_end = new_snd_una + win;
- 
- 	if (after64(new_wnd_end, msk->wnd_end))
- 		WRITE_ONCE(msk->wnd_end, new_wnd_end);
-@@ -1303,7 +1310,7 @@ bool mptcp_incoming_options(struct sock
- 	 * monodirectional flows will stuck
+-	granularity_aligned_sector =
+-		round_up(sector, discard_granularity >> SECTOR_SHIFT);
+-
+-	/*
+-	 * Make sure subsequent bios start aligned to the discard granularity if
+-	 * it needs to be split.
+-	 */
+-	if (granularity_aligned_sector != sector)
+-		return granularity_aligned_sector - sector;
+-
+ 	/*
+-	 * Align the bio size to the discard granularity to make splitting the bio
+-	 * at discard granularity boundaries easier in the driver if needed.
++	 * Align the bio size to the discard granularity to make splitting the
++	 * bio at discard granularity boundaries easier in the driver if needed.
++	 *
++	 * If the current sector is not aligned, shorten the range so that the
++	 * next one is aligned.
  	 */
- 	if (mp_opt.use_ack)
--		ack_update_msk(msk, sk, &mp_opt);
-+		ack_update_msk(msk, sk, skb, &mp_opt);
- 	rwin_update(msk, sk, skb);
+-	return round_down(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT;
++	div_u64_rem(sector, discard_granularity >> SECTOR_SHIFT,
++		    &unaligned_sectors);
++	return (rounddown(BIO_MAX_SIZE, discard_granularity) >> SECTOR_SHIFT) -
++		unaligned_sectors;
+ }
  
- 	/* Zero-data-length packets are dropped by the caller and not
+ struct bio *blk_alloc_discard_bio(struct block_device *bdev,
 
 
