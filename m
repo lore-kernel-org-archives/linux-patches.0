@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914744;
-	b=2nkh9dmOtJYi9vaEEm8bLa+ZHpwlIvMaFE/dX5STDNXrtDFvo3x/OE6vMadHa98ycKJ5
-	 NXJBx+XtZbph6ynfpgjKVUgV9BEWBxHeScUVCBGRkBLX0zXh6GkEHfPar4ucwsU/kmZaA
-	 /vSX/+IXVFgq6eYQoEGxG4v/wFmbNqdBY7eOhML/s885jzb7HAILhHRR5SqE1TAtdPTjF
-	 SzcU2hV1/oYSebpLxAhFbA2IHa7fx6HBwmxcGO3r1/LsW9A+OP0sdrt5hGA4tq0tOT6R9
-	 DsCP2EuTh7/8GwhV1A0bsQ21+xXe9hDOAxvQQ/4brDmOyvuSS3Odg6SzuJTARiMEgKg==
+	t=1796914747;
+	b=3R7YSqthzPqRRfq4/VWGmppsirLQZT96JC6a48ChtQWD64cNfKbX3JLdTZ+38gK99qQy
+	 q87G1SXnoJ7EVdEGF4kaEg8v5oaqDN4lqfafTUfCPydFzBBFC+MKAAO5DAvahRHpgvBFH
+	 ClOtzDpxoUYg4GDTLiGLRQQsiwGzeA/YehZM8WH/koEj0nqUTs3OJUtnwuR0/Q5wbQ4ci
+	 F8dXQf8BTUXEOapD+PybWN3fHLwty4/nLbAHTDsRv0E8o4ocBSlbHadTXqzk+gVUTj76h
+	 iJbPFdB88bpo5wkFo4oQboOVe0NL/EziNUGZEC4hix3nvTeY7gzM7BeUtRRPiejl87Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914747;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=NbOIG4gSmqMxCzcClSB5WTjtkelDxYJNO+Ah/FuNvY4=;
-	b=gXwcaMicg3M5cWIqYZKvIKQiCYUGYjJWJIWmsBB/vjd4mXUmKYg4qsnpnMKNDaZPiPvK
-	 74z4RR09OImg+XR1MS0WA/T+3oWH6RC58Y09EwBh7Ch69bfDLwgN1eKNS7Vjx9b1Gjdk9
-	 b5QycR9GwkDK1Pxnm5ZF6lQJyioCO8uOJhJLO09sBK4EU7ipwUljwxxDXSmxFR7dgNxnM
-	 015Qrl2Ds/st4pzx+Si9tvuSl+mQnwK2G31LU1p3tz+190fFrc+xOp2v6Vrt3XOYXKgpm
-	 nK9EjlU497RfY0ZOJILl+t/h+nbGzXoRGTqzYB9H69pGnqDtONXRxYvo5+jtQkZ/1cQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=OZqYdbU2s87sLN2a1cjI2in6gPulOm+xMI++PLqCgN0=;
+	b=DgnXBrYwMq4DaelqAss+2lJwkWk5BkFfov6ICi7wTgg85ocIfOPVZBk6MNcwge7PeI8Q
+	 XOByglAGScytYZO1iI0hcJQLPSEsVVCS29PxS/rLSeoin9rJFjmdz5VrMQ4ksHjPZXkFw
+	 zU4RTnJ1mTVOqltuzGsTwsIjK6hhWJ4Hv86k86+7znyfGmFlffs33t5aVzIFR31Utq7Og
+	 AGHNOVY8HxngIrucRSld+m4JqK/QtMRyMY2zLAVTeTDftDlNay3FNZPk5CRGs5LP0GCtA
+	 1TYhXp/RQ0ocM8DJ3Lcic11RgUA8tfSsGd3Th4k65hEhKPihn5Ug9Nsd5+C23LCikCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOuGlrkz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kRMSaR3d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83577606A6A3;
-	Thu, 10 Dec 2026 14:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A1FC606A33C;
+	Thu, 10 Dec 2026 14:59:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AOuGlrkz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA4E21F00A11;
-	Thu, 10 Dec 2026 14:59:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kRMSaR3d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991511F00A18;
+	Thu, 10 Dec 2026 14:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914744;
-	bh=NbOIG4gSmqMxCzcClSB5WTjtkelDxYJNO+Ah/FuNvY4=;
+	s=korg; t=1796914747;
+	bh=OZqYdbU2s87sLN2a1cjI2in6gPulOm+xMI++PLqCgN0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AOuGlrkzkn8tdloKWUjyCu0dciEha4x7ZamUS6QzsLgbMZvF73nSk+ligipJqQ8hG
-	 nkUj30/EsO2DBeS/VNpkGyWbzlz/zV3qOoOpLAo0CDpS+c/tBlCe/b3ci6t4NGl+PB
-	 2CNHHSTYPSOC05RdHCIGDb9pYUMneBLD8cYDyTys=
+	b=kRMSaR3djDpfXQqmgYO/PlKtUsmkXDgahrm5cAr4z/oDJ6nbft169LVE8+NloiA4Y
+	 TSl4KlFuZDUdNfyIbyfuWW591sFic89IeyE4Ef9SoYhjBTMDPLR4dGkX772zUSbFyM
+	 oTUHGphIHQYRhHbJF/aLhv427QWymdogWpjZ2Vfk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Neal Cardwell <ncardwell@google.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 376/592] tcp: rate limit receive queue collapsing
-Date: Thu, 10 Dec 2026 14:37:27 +0100
-Message-ID: <20261210134041.870182461@linuxfoundation.org>
+Subject: [PATCH 6.12 377/592] i40e: xsk: fix xsk_buff_add_frag() error handling in Rx
+Date: Thu, 10 Dec 2026 14:37:28 +0100
+Message-ID: <20261210134041.894690196@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -66,242 +63,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Eric Dumazet <edumazet@kernel.org>
+From: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
 
-[ Upstream commit c2213d9b61c1d6e99645a636630ee767c7542f78 ]
+[ Upstream commit a259b7ec09efec032d5521dc2eb751a959c11d15 ]
 
-When a socket is over its receive buffer limit and its sk_rcvbuf can
-not grow, every incoming segment that needs memory goes through
-tcp_prune_queue(), which runs tcp_collapse_ofo_queue() and tcp_collapse()
-on the receive queue. Both walk their whole queue, even when there is
-nothing left to collapse.
+When xsk_buff_add_frag() fails, i40e_clean_rx_irq_zc() frees the frame
+but stays on the current descriptor, so the next poll restarts from the
+freed head. If the frags array was full, the retry passes on a frame
+missing the freed frags, with its head already on the free list. If the
+buffer is a duplicate, every poll fails the same way and the queue
+stalls.
 
-A peer can trigger this walk per packet, without refilling memory:
+Free the current buffer along with the frame and move on to the next
+descriptor, as ice does. The rest of the dropped frame is received as
+a new frame. xp_free() skips a duplicate already freed with the frame.
 
-1) The segment lands last in the out-of-order queue. Since commit
-   b0e01253a764 ("tcp: refine tcp_prune_ofo_queue() logic"),
-   tcp_prune_ofo_queue() drops nothing, the segment is dropped and
-   the queues are unchanged. The peer can send it again forever.
-
-2) The segment lands second to last: one skb is pruned, and one small
-   segment fills that space again.
-
-3) The out-of-order queue is empty and the receive queue alone is over
-   the limit (application not reading). Collapsing frees nothing,
-   the out-of-order segment is dropped, and the window is not closed.
-
-4) Collapsing frees just one skb, enough to queue the segment. The next
-   segment is over the limit again.
-
-Only allow a collapse if at least 1/8 of sk_rcvbuf of new memory was
-queued in the receive queues since the previous collapse. This restores
-the "12.5 % of the queue capacity" amortization of the 2018 SegmentSmack
-fixes (CVE-2018-5390), using the same unit as the sk_rcvbuf limit, so
-that peers sending small (bloated) segments are not penalized.
-
-The credit is the net growth of sk_rmem_alloc in tcp_queue_rcv() and
-tcp_data_queue_ofo(), so that:
-
-- Coalescing a segment into the tailroom of the previous skb charges no
-  memory, and earns no credit.
-- An out-of-order segment replacing or covering queued skbs only earns
-  the memory it adds.
-- Duplicates earn nothing.
-- Data moved from the out-of-order queue to the receive queue
-  (tcp_ofo_queue()) is not credited twice.
-
-In-order data is credited too, so that a receive queue filled by
-bloated in-order segments can still be collapsed when a hole appears.
-
-In-order segments are rate limited as well: a peer could otherwise send
-small in-order segments that each trigger a collapse freeing a single
-skb, enough to queue the segment, while the out-of-order queue holds
-many skbs that can not be collapsed.
-
-The credit is tracked in a new u32 tp->rcv_collapse_credit, placed in a
-hole of the tcp_sock_write_rx group: no other field moves, and tcp_sock
-size is unchanged. tcp_queue_rcv() now samples sk_rmem_alloc, and
-writes the credit until it saturates at sk_rcvbuf, so that the fast path
-stops writing it after a full buffer of new memory. Saturating at the
-goal would not work: sk_rcvbuf, and the goal with it, can grow later
-(for instance in tcp_clamp_window(), just before the goal is checked),
-and a socket over its limit can not earn more credit until the
-application reads.
-
-When collapsing is not allowed, tcp_prune_queue() goes directly to
-tcp_prune_ofo_queue(), which is cheap in the cases above.
-
-A regular flow can see a difference when it goes over its limit before
-1/8 of sk_rcvbuf of new memory was queued since the previous collapse:
-out-of-order skbs can be pruned (even for an in-order segment filling a
-hole), and an in-order segment that still does not fit is dropped,
-with a zero window advertised, where a collapse might have made room.
-
-Fixes: b0e01253a764 ("tcp: refine tcp_prune_ofo_queue() logic")
-Reported-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Willem de Bruijn <willemb@google.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
-Link: https://patch.msgid.link/20261105124043.1543405-1-edumazet@kernel.org
+Fixes: 1c9ba9c14658 ("i40e: xsk: add RX multi-buffer support")
+Signed-off-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261102124950.958345-3-maciej.fijalkowski@intel.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Appended rcv_collapse_credit to the receive-side cacheline group because it lacked the four-byte hole used upstream. ]
+[ sashal: Adapted the xsk_buff_add_frag() failure path to free the partial frame in the caller when i40e_add_xsk_frag() returns a negative error. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../networking/net_cachelines/tcp_sock.rst    |  1 +
- include/linux/tcp.h                           |  1 +
- net/ipv4/tcp.c                                |  4 +-
- net/ipv4/tcp_input.c                          | 49 ++++++++++++++-----
- 4 files changed, 42 insertions(+), 13 deletions(-)
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c | 24 ++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
-diff --git a/Documentation/networking/net_cachelines/tcp_sock.rst b/Documentation/networking/net_cachelines/tcp_sock.rst
-index 1c154cbd18487..aff328354b059 100644
---- a/Documentation/networking/net_cachelines/tcp_sock.rst
-+++ b/Documentation/networking/net_cachelines/tcp_sock.rst
-@@ -144,6 +144,7 @@ u32                           rcv_ooopack
- u32                           rcv_rtt_last_tsecr                                              
- struct                        rcv_rtt_est             -                   read_write          tcp_rcv_space_adjust,tcp_rcv_established
- struct                        rcvq_space              -                   read_write          tcp_rcv_space_adjust
-+u32                           rcv_collapse_credit                         read_write          tcp_queue_rcv,tcp_data_queue_ofo,tcp_prune_queue
- struct                        mtu_probe                                                       
- u32                           plb_rehash                                                      
- u32                           mtu_info                                                        
-diff --git a/include/linux/tcp.h b/include/linux/tcp.h
-index 94f2cc18886a6..89f8a73c59537 100644
---- a/include/linux/tcp.h
-+++ b/include/linux/tcp.h
-@@ -343,6 +343,7 @@ struct tcp_sock {
- 		u32	seq;
- 		u64	time;
- 	} rcvq_space;
-+	u32	rcv_collapse_credit; /* memory queued since last collapse */
- 	__cacheline_group_end(tcp_sock_write_rx);
- 	/* End of Hot Path */
- 
-diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
-index 367bca93e740e..61de22eba2a8a 100644
---- a/net/ipv4/tcp.c
-+++ b/net/ipv4/tcp.c
-@@ -3405,6 +3405,7 @@ int tcp_disconnect(struct sock *sk, int flags)
- 	tp->rx_opt.dsack = 0;
- 	tp->rx_opt.num_sacks = 0;
- 	tp->rcv_ooopack = 0;
-+	tp->rcv_collapse_credit = 0;
- 
- 
- 	/* Clean up fastopen related fields */
-@@ -5106,7 +5107,8 @@ static void __init tcp_struct_check(void)
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, bytes_acked);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, rcv_rtt_est);
- 	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, rcvq_space);
--	CACHELINE_ASSERT_GROUP_SIZE(struct tcp_sock, tcp_sock_write_rx, 96);
-+	CACHELINE_ASSERT_GROUP_MEMBER(struct tcp_sock, tcp_sock_write_rx, rcv_collapse_credit);
-+	CACHELINE_ASSERT_GROUP_SIZE(struct tcp_sock, tcp_sock_write_rx, 100);
- }
- 
- void __init tcp_init(void)
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index a053e24f52e92..a0e6563e82351 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -5068,6 +5068,7 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 	struct sk_buff *skb1;
- 	u32 seq, end_seq;
- 	bool fragstolen;
-+	int rmem, delta;
- 
- 	tcp_save_lrcv_flowlabel(sk, skb);
- 	tcp_ecn_check_ce(sk, skb);
-@@ -5078,6 +5079,8 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 		tcp_drop_reason(sk, skb, SKB_DROP_REASON_PROTO_MEM);
- 		return;
+diff --git a/drivers/net/ethernet/intel/i40e/i40e_xsk.c b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+index a1892373e9216..c10a554b3fc18 100644
+--- a/drivers/net/ethernet/intel/i40e/i40e_xsk.c
++++ b/drivers/net/ethernet/intel/i40e/i40e_xsk.c
+@@ -404,10 +404,8 @@ i40e_add_xsk_frag(struct i40e_ring *rx_ring, struct xdp_buff *first,
+ 		xdp_buff_set_frags_flag(first);
  	}
-+	/* Sampled after tcp_try_rmem_schedule(), which can prune. */
-+	rmem = atomic_read(&sk->sk_rmem_alloc);
  
- 	tcp_measure_rcv_mss(sk, skb);
- 	/* Disable header prediction. */
-@@ -5207,22 +5210,34 @@ static void tcp_data_queue_ofo(struct sock *sk, struct sk_buff *skb)
- 		skb_condense(skb);
- 		skb_set_owner_r(skb, sk);
- 	}
-+	/* Net growth: coalescing can charge nothing, and covered skbs
-+	 * were freed.
-+	 */
-+	delta = atomic_read(&sk->sk_rmem_alloc) - rmem;
-+	if (delta > 0 && tp->rcv_collapse_credit < (u32)sk->sk_rcvbuf)
-+		tp->rcv_collapse_credit += delta;
- }
+-	if (unlikely(sinfo->nr_frags == MAX_SKB_FRAGS)) {
+-		xsk_buff_free(first);
++	if (unlikely(sinfo->nr_frags == MAX_SKB_FRAGS))
+ 		return -ENOMEM;
+-	}
  
- static int __must_check tcp_queue_rcv(struct sock *sk, struct sk_buff *skb,
- 				      bool *fragstolen)
- {
--	int eaten;
-+	int rmem = atomic_read(&sk->sk_rmem_alloc);
- 	struct sk_buff *tail = skb_peek_tail(&sk->sk_receive_queue);
-+	struct tcp_sock *tp = tcp_sk(sk);
-+	int eaten, delta;
+ 	__skb_fill_page_desc_noacc(sinfo, sinfo->nr_frags++,
+ 				   virt_to_page(xdp->data_hard_start),
+@@ -481,14 +479,24 @@ int i40e_clean_rx_irq_zc(struct i40e_ring *rx_ring, int budget)
+ 		xsk_buff_set_size(bi, size);
+ 		xsk_buff_dma_sync_for_cpu(bi);
  
- 	eaten = (tail &&
- 		 tcp_try_coalesce(sk, tail,
- 				  skb, fragstolen)) ? 1 : 0;
--	tcp_rcv_nxt_update(tcp_sk(sk), TCP_SKB_CB(skb)->end_seq);
-+	tcp_rcv_nxt_update(tp, TCP_SKB_CB(skb)->end_seq);
- 	if (!eaten) {
- 		tcp_add_receive_queue(sk, skb);
- 		skb_set_owner_r(skb, sk);
- 	}
-+	/* Stop crediting at sk_rcvbuf because the collapse threshold can grow. */
-+	delta = atomic_read(&sk->sk_rmem_alloc) - rmem;
-+	if (delta > 0 && tp->rcv_collapse_credit < (u32)sk->sk_rcvbuf)
-+		tp->rcv_collapse_credit += delta;
- 	return eaten;
- }
+-		if (!first)
+-			first = bi;
+-		else if (i40e_add_xsk_frag(rx_ring, first, bi, size))
+-			break;
+-
+ 		if (++next_to_process == count)
+ 			next_to_process = 0;
  
-@@ -5706,18 +5721,28 @@ static int tcp_prune_queue(struct sock *sk, const struct sk_buff *in_skb)
- 	if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
- 		return 0;
- 
--	tcp_collapse_ofo_queue(sk);
--	if (!skb_queue_empty(&sk->sk_receive_queue))
--		tcp_collapse(sk, &sk->sk_receive_queue, NULL,
--			     skb_peek(&sk->sk_receive_queue),
--			     NULL,
--			     tp->copied_seq, tp->rcv_nxt);
-+	/* Collapsing walks both queues and is expensive, and can free
-+	 * almost nothing. Require at least 1/8 of sk_rcvbuf of new memory
-+	 * in the receive queues since the previous collapse, otherwise
-+	 * a stream of segments could trigger one collapse per packet.
-+	 */
-+	if (tp->rcv_collapse_credit >= (u32)sk->sk_rcvbuf >> 3) {
-+		tp->rcv_collapse_credit = 0;
- 
--	if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
--		return 0;
-+		tcp_collapse_ofo_queue(sk);
-+		if (!skb_queue_empty(&sk->sk_receive_queue))
-+			tcp_collapse(sk, &sk->sk_receive_queue, NULL,
-+				     skb_peek(&sk->sk_receive_queue),
-+				     NULL,
-+				     tp->copied_seq, tp->rcv_nxt);
- 
--	/* Collapsing did not help, destructive actions follow.
--	 * This must not ever occur. */
-+		if (atomic_read(&sk->sk_rmem_alloc) <= sk->sk_rcvbuf)
-+			return 0;
-+	}
++		if (!first) {
++			first = bi;
++		} else if (i40e_add_xsk_frag(rx_ring, first, bi, size)) {
++			/* Drop what has been gathered so far. xp_free() skips
++			 * @bi if it duplicates a buffer that is already on a
++			 * pool list. Remaining buffers of this packet, if any,
++			 * will be processed as a new packet.
++			 */
++			xsk_buff_free(first);
++			xsk_buff_free(bi);
++			next_to_clean = next_to_process;
++			first = NULL;
++			continue;
++		}
 +
-+	/* Collapsing did not help (or was not allowed),
-+	 * destructive actions follow.
-+	 */
- 
- 	tcp_prune_ofo_queue(sk, in_skb);
+ 		if (i40e_is_non_eop(rx_ring, rx_desc))
+ 			continue;
  
 -- 
 2.53.0
