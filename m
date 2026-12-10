@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916081;
-	b=V908FOqZ1/4/zUCp0vBJa6TjOaT8xTMWg8YHZjPYmsOevX4r/nDZEC+Rpllzx5UED9Is
-	 wvwqjgVpZuhNB7CXLmjnjsCl4NzLoaBJv8OAmrrIlQVqddIMx8kbLy56sVSStPn8cMp7F
-	 h/TqbO/cOTKn6toYpmbg/9MHkhqtPZoAeW+kbbRiOJIMgXO8+ltTEyvioM1gAUmKno7CD
-	 kHq5pDX1PA/dAA4CrEqqmyqTyPRa9c28lWpwPFkEP51lprPBx3DhgFzssIiHZL/FwLVeR
-	 0gZ2iOszy8QSHasWJy5bWLftf94WTlfUCz0ixiAKG206jXiYaY6xrLth5wmypZmMaCg==
+	t=1796916084;
+	b=JcypzVHqSmWCCNK6lqIX8oGjK2j40HfWSxot40WHYeYL718Q+X//4GHGc16c+C6tn51Y
+	 yvfOOisngPoTgcqk2icmFRuk0BiscJ3al3Gn29baqk/gALsmo52WIiwfS5OeDgEVuVrV5
+	 sFFik148xbu/ILelG7oYSatJG7w2otC5/Mpj9/vAAYQy1+aO1LCX9r4CIpXUtHoT084tz
+	 /VtwEFPW6Df/Mv0HzsbqTe+SaOJPIC9Ymv5DRx+i2RCysKyZY9+IOGwoydWSZ4KK2LT8+
+	 qmp+ypGmNfTlOrpnRU8r0HkhmhlpYltJDsRNXm0820qSsJPKWtOvRhBhsXuB4u1h8RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Li05JNk0Y5j9iPwIXY4BwHRDzpak6aDd4swcGJLGMA4=;
-	b=weiOaOO2bVvFG+azGRcNRvItMGvQNRgXZdFsH8xerVucVfcB0N67Iwmp0yUO49dPQoZG
-	 McyBdQd6EU1y2/e2Y/1SDvs8PpdxDkKJkZBochB2rm5klMND7mpcFOVehhPA9wfpR01J5
-	 /oEPfa/tNPW0r0kuLrVrB6GX/05Vx5M/qT33LoZBIX4DXcqp+mgxbueY1RRqhV24UqXzB
-	 ci3iLFAZ74UHlavAZa9rEPbxsnZ6SO++TJhUlDFqKwarzhlnsiRYCxPb0CW9tttny0cPm
-	 OQ4NOKKpwSkahBsEGi0OacV6T58MK6K5UZhB/P6JB/rmU7i/t6PuqNxKUuVL4hjVHdw==
+	bh=zJaD8TnsqDQFEQelj+0zKAe+/6bNiyvdcWPvoHlYCZ0=;
+	b=Xu2vTS9umtfrwG+zqI0LYypeQOq6uFaJhTzZuaFE5eAxQk7CvVJQ1kPZAXwVFDq4/75a
+	 tqCp7wMiB4bCfxn/Yt2IhvmzxmLm8q7E7uoCkzS6F8bv9I92l0zwDN751jv6H31A/kyPw
+	 K5D6d67SW16IRy7+4xxaptOTLsR3CG7eRRfO307H1cWTouoG/ExsRSmqm7U3fxYrquDbN
+	 NU2YIVdBow2HUQRNBvNr49vLx2omF43BpcY8XaniUenpV4UtDgoSMimOrkNUpl7TvAZkJ
+	 4lrkttVHiqerXEVzQvVAerKI8Y7asvSJDcLXBpzLVey0706FhIxqlJkWyb+4BWQTSTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pTEMD2FG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4cK7HRC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81C68606A31A;
-	Thu, 10 Dec 2026 15:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18BC2606A31A;
+	Thu, 10 Dec 2026 15:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pTEMD2FG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9544E1F00936;
-	Thu, 10 Dec 2026 15:21:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E4cK7HRC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C74B1F0092B;
+	Thu, 10 Dec 2026 15:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916081;
-	bh=Li05JNk0Y5j9iPwIXY4BwHRDzpak6aDd4swcGJLGMA4=;
+	s=korg; t=1796916084;
+	bh=zJaD8TnsqDQFEQelj+0zKAe+/6bNiyvdcWPvoHlYCZ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pTEMD2FG8JFuv9JQsYspWQzlWft/RPcWc8CTmiSbKIlwZEV5pwnj0ZfgOlk87r5le
-	 6jT0HuAlBxo+ufnkW8XPPDXEpXPfSbeyByP4r7O22QsvW6zlbE+xeXTmzdg1bH22rI
-	 anO5ZAYzlf0IB18RnBcBKfYfqHZ1vbjimZYPAyTU=
+	b=E4cK7HRCz4GQYQAEV9IosOT17Lq3Zz7lmbO62MOwl13q1Db2ITJh9y3Ae7FA+nWCo
+	 XIrRSl5dx8zxP3PkNMsjP6Vb8R+i4dmQk6x+LUWPBit68QZwBdy4KWSpPYdPmIb+h1
+	 T7Uxir2HJw27HakRUdRlhOdm2H8HwJoF113iQqjE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ilia Snezhkov <iasnezhkov@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 227/502] drm/mediatek: dsi: return tx_len for write transfers in mtk_dsi_host_transfer()
-Date: Thu, 10 Dec 2026 14:36:15 +0100
-Message-ID: <20261210134029.236010383@linuxfoundation.org>
+Subject: [PATCH 6.6 254/502] net: stmmac: fix XDP RX buffer DMA sync length
+Date: Thu, 10 Dec 2026 14:36:42 +0100
+Message-ID: <20261210134029.941010783@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,46 +68,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ilia Snezhkov <iasnezhkov@gmail.com>
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-[ Upstream commit 9f2c6b69cb73d3317f89b53a62dd0a9d7414be4f ]
+[ Upstream commit 363ff816277d4c7064514b160e655bed1dfb3ed8 ]
 
-Per struct mipi_dsi_host_ops .transfer() documentation in
-include/drm/drm_mipi_dsi.h, on success .transfer() must return the
-number of bytes transmitted for write packets or the number of bytes
-received for read packets.
+stmmac_rx() bounded the DMA sync length by the largest data_end seen
+before and after the XDP program and passed it to page_pool_put_page()
+on the XDP_CONSUMED path. bpf_xdp_adjust_tail() zeroes the grown area,
+which dirties the CPU cache, but a later negative adjust only moves
+data_end back. If the program grows and then shrinks the tail, both
+endpoints miss the zeroed range, so those dirty cache lines are not
+written back before the page is reused.
 
-mtk_dsi_host_transfer() currently sets recv_cnt = 0 for non-read
-messages, returning 0 instead of msg->tx_len. Callers checking for short
-writes against msg->tx_len observe a spurious 0-byte transfer.
+The length was also wrong since commit 88095728511e ("net: stmmac: fix
+rx Scatter-Gather support") moved the page_pool DMA window to offset 0
+and set max_len to dma_buf_sz + page_offset: the driver still
+subtracted buf->page_offset, so it synced [base, data_end - page_offset)
+instead of [base, data_end).
 
-Return msg->tx_len on successful write transfers.
+On a non-coherent platform those dirty lines can be evicted after the
+device has DMA'd the next frame into the recycled page and corrupt it.
 
-Found and drafted with an AI coding assistant.
+Sync the whole page_pool DMA window on the XDP_CONSUMED path with
+page_pool_recycle_direct(), as the PASS path and page_pool allocation
+already do. The device only writes [page_offset, page_offset +
+dma_buf_sz), so syncing [base, base + max_len) covers every cache line
+it can touch, regardless of how the program adjusted the packet.
 
-Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
-Signed-off-by: Ilia Snezhkov <iasnezhkov@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261126003311.49008-1-iasnezhkov@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Fixes: be8b38a722e6 ("net: stmmac: Add support for XDP_TX action")
+Fixes: 88095728511e ("net: stmmac: fix rx Scatter-Gather support")
+Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261027-stmmac-xdp-fixes-v2-6-10eae8a093a8@oss.qualcomm.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adjusted the patch context in stmmac_rx() because FCS handling occurs before the if (!skb) block. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_dsi.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c   | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_dsi.c b/drivers/gpu/drm/mediatek/mtk_dsi.c
-index 3d4b16191fd94..8fe06e830f996 100644
---- a/drivers/gpu/drm/mediatek/mtk_dsi.c
-+++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
-@@ -1040,7 +1040,7 @@ static ssize_t mtk_dsi_host_transfer(struct mipi_dsi_host *host,
- 		goto restore_dsi_mode;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 1e13f9556e5f1..432bbac1f9fa6 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -5489,8 +5489,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 		}
  
- 	if (!MTK_DSI_HOST_IS_READ(msg->type)) {
--		recv_cnt = 0;
-+		recv_cnt = msg->tx_len;
- 		goto restore_dsi_mode;
- 	}
+ 		if (!skb) {
+-			unsigned int pre_len, sync_len;
+-
+ 			dma_sync_single_for_cpu(priv->device, buf->addr,
+ 						buf1_len, dma_dir);
  
+@@ -5498,29 +5496,18 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+ 			xdp_prepare_buff(&ctx.xdp, page_address(buf->page),
+ 					 buf->page_offset, buf1_len, true);
+ 
+-			pre_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
+-				  buf->page_offset;
+-
+ 			ctx.priv = priv;
+ 			ctx.desc = p;
+ 			ctx.ndesc = np;
+ 
+ 			skb = stmmac_xdp_run_prog(priv, &ctx.xdp);
+-			/* Due xdp_adjust_tail: DMA sync for_device
+-			 * cover max len CPU touch
+-			 */
+-			sync_len = ctx.xdp.data_end - ctx.xdp.data_hard_start -
+-				   buf->page_offset;
+-			sync_len = max(sync_len, pre_len);
+-
+ 			/* For Not XDP_PASS verdict */
+ 			if (IS_ERR(skb)) {
+ 				unsigned int xdp_res = -PTR_ERR(skb);
+ 
+ 				if (xdp_res & STMMAC_XDP_CONSUMED) {
+-					page_pool_put_page(rx_q->page_pool,
+-							   virt_to_head_page(ctx.xdp.data),
+-							   sync_len, true);
++					page_pool_recycle_direct(rx_q->page_pool,
++								 virt_to_head_page(ctx.xdp.data));
+ 					buf->page = NULL;
+ 					rx_dropped++;
+ 					goto next;
 -- 
 2.53.0
 
