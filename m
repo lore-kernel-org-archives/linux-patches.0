@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916936;
-	b=vrnMp0K1it0dytdaQmeLlDxzSw2WzNJu1DYXM8aecATJGsaO1Mf7tNN7rnAHaOLKS3/F
-	 LnfnTrr0pMUQAbzdjKupWzIs0KJ3f7fxw8t2SquVEyB9bhHHsFAfNqYlhqhoTNeYhsqQv
-	 sjJMubDVRnvhD61Nija59rKRXLQvTKu+ozxkLXJtP6drtniUAjIFzDk5RsggW+XfUXhOB
-	 K0F+nAva3kKMGXQD1zB8qBp9q8yT3FSZ5RHvgyGAWHRBkR3EXthHWzQiXb16SM478AePf
-	 3CRTme0k7av21nXd5s9ZO9F6XzO3DprqKu7+iK+SCGM2u9BSpubFLpKU0jXJTXyY+2A==
+	t=1796916938;
+	b=30+OOGotOpfj/pGbRNoFEXsxNrgqP36PuveIdg5qxgcfMia7y6AmSgElZhfmRAg2TlH2
+	 8U5ZsD9iU6RE/ZyJjkjYNwkPGL+OAPHDRUlR7T4WnKnubtjLAbyzzNpEaRKFd0CQyRtOU
+	 kU7GWGpYa13/Oxvr61/tfXORmEpvhoSWu/x6bwkt0ERoUJz0LM8nvdUdtbr4hZQz7zWpu
+	 RCOKuh8KbKL6xYGxSaW4l6Uhg0WUjQ6e1U6Lr5F+Qy5PAcWRTq9uS7RhmvL0P8cOlMkc1
+	 8gdj+AKNx7N2grPBIIx2HztdnXqY7KqjOgBeIzZLfYdK+HQufpbIrYLzRmEF2tztzWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=honXDYMXhTo501FVcQuxcIpRKpyv4Kzx5J/aSx4We+Y=;
-	b=3RtZ2qzQQ2eAKJhHoo9FL88jF7VLUsAIz191vW3hN3NrCepLQbeIVOWqIgLfNt/Vabo0
-	 kRdy1Hp+0AzfGswh38ZPXse78v/P6yUNvHvC+7UU4HXyOUqsUtuWh8+pFLk552PBOpyGw
-	 GYsyAxghCOh/eXuJoQVpl3kjf6B3h405Zq9PptlaL4OXoB5EO8YT+L/7QA8KR53W1VDLo
-	 cc5PBhLxLLZHOaPcdPjpy8Wx7wof259jF95knaHrJOMycqykuegeTzSCsnl4IbYal5KHA
-	 Bb+IdhG4+1pw89V1PMk0CuTBfWD7Dfx2vTJj0VsV6e0gMTF9CraSw/b5aragQfCMecg==
+	bh=TpAdlZJDAVTRv4Lriy88K4eNttxUhFmIQdDpLqFRHEU=;
+	b=Gcf1+YK1MQ384VaGBagNZ7Kbv2aZCdCZmFbwV4TvgVq6qP3H9HGwJH9tSsXjOPm88vHP
+	 ATH5W6O9fXinRT3sPfB7ENBxOQIYHIO5j5Ym725/BCk0GlC0u4M4JVa1dWyjt5vQ6IGEP
+	 y8+2pzsNNZirFUidTgxlbhOmRvt5//NVznSwWnYEakc5vvaJZuMnY/WK31vuJty4xovfQ
+	 WQidcC2U45IhfLD8q0WYEg9qjDLzaqPcjWUxWpPxNWJzT4iLbtQGzwaq8Hb4Ig0jSKOnv
+	 u8V4n37Ok6MIYozkDf4mduBKlRH4EJcz+p7PcDxIAIidsuMFPvM2olYoMmI85R8ZiIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXGEvpXJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SpU0JMJi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E69AB606A327;
-	Thu, 10 Dec 2026 15:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACA32606A327;
+	Thu, 10 Dec 2026 15:35:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXGEvpXJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 481451F00936;
-	Thu, 10 Dec 2026 15:35:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SpU0JMJi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDE41F0092B;
+	Thu, 10 Dec 2026 15:35:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796916935;
-	bh=honXDYMXhTo501FVcQuxcIpRKpyv4Kzx5J/aSx4We+Y=;
+	s=korg; t=1796916938;
+	bh=TpAdlZJDAVTRv4Lriy88K4eNttxUhFmIQdDpLqFRHEU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RXGEvpXJNnNt8RJyQaMX3x/Hd4H/CCDZeVpfY56QbELR7cTZ89729aTxywWjDkkEW
-	 93/BZmvgK6X/hRamJBnrM1AA21pqm9nHUncG5mHV3n+h4n70yixdHnDNienq/EDfXB
-	 RRvEVXTHbbjiSzpZ8BnJTmrtTQY5ais9lizsoY1o=
+	b=SpU0JMJinESaPDm4pVzLd6IiOFYRmhQcE1usj+rshOMydDDrew3Rwcvqg86sEpbH7
+	 Rue0BQkQ0PjD9S0tV8dD35wdiG3Er22YhP2pUz2gjpRa9dC1pzagslfzgkTr3LZ/+W
+	 umk55Wa05fA7ZQujYnXP7ilxy0K41qiPpejV1S5c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Jan Glauber <jglauber@digitalocean.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Huang, Ying" <ying.huang@intel.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 051/443] tracing: Drop the synthetic event ref when clearing hist triggers
-Date: Thu, 10 Dec 2026 14:34:14 +0100
-Message-ID: <20261210134021.252052497@linuxfoundation.org>
+Subject: [PATCH 6.1 052/443] mm: fix shmem THP counters on migration
+Date: Thu, 10 Dec 2026 14:34:15 +0100
+Message-ID: <20261210134021.276940607@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -68,108 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Jan Glauber <jglauber@digitalocean.com>
 
-[ Upstream commit 2b3bed9617bb71c9b1893d9f54ef8df59a239224 ]
+[ Upstream commit 0b52c420350e8f9873ba62768cd8246827184408 ]
 
-clear_event_triggers() frees a hist trigger on a synthetic event without
-dropping the se->ref taken by event_hist_trigger_parse(). Removing an
-instance with such a trigger leaves the synthetic event busy forever.
+The per node numa_stat values for shmem don't change on page migration for
+THP:
 
-Cc: stable@vger.kernel.org
-Fixes: 4b147936fa50 ("tracing: Add support for 'synthetic' events")
-Link: https://patch.msgid.link/20261022205405.1228742-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: the added and removed lines are upstream's; only the context differs, where this tree calls data->ops->free and upstream data->cmd_ops->free. ]
+  grep shmem /sys/fs/cgroup/machine.slice/.../memory.numa_stat:
+
+    shmem N0=1092616192 N1=10485760
+    shmem_thp N0=1092616192 N1=10485760
+
+  migratepages 9181 0 1:
+
+    shmem N0=0 N1=1103101952
+    shmem_thp N0=1092616192 N1=10485760
+
+Fix that by updating shmem_thp counters likewise to shmem counters on page
+migration.
+
+[jglauber@digitalocean.com: use folio_test_pmd_mappable instead of folio_test_transhuge]
+  Link: https://lkml.kernel.org/r/20230622094720.510540-1-jglauber@digitalocean.com
+Link: https://lkml.kernel.org/r/20230619103351.234837-1-jglauber@digitalocean.com
+Signed-off-by: Jan Glauber <jglauber@digitalocean.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: "Huang, Ying" <ying.huang@intel.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Stable-dep-of: a2108a958143 ("mm/migrate: move NR_FILE_THPS on cross-node migration")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace.h                |  2 ++
- kernel/trace/trace_events_hist.c    | 20 +++++++++++++-------
- kernel/trace/trace_events_trigger.c |  2 ++
- 3 files changed, 17 insertions(+), 7 deletions(-)
+ mm/migrate.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index c6b3eba6899f6..b054aa569a1ac 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1542,9 +1542,11 @@ extern const struct file_operations event_inject_fops;
- #ifdef CONFIG_HIST_TRIGGERS
- extern int register_trigger_hist_cmd(void);
- extern int register_trigger_hist_enable_disable_cmds(void);
-+extern void hist_put_synth_event(struct trace_event_file *file);
- #else
- static inline int register_trigger_hist_cmd(void) { return 0; }
- static inline int register_trigger_hist_enable_disable_cmds(void) { return 0; }
-+static inline void hist_put_synth_event(struct trace_event_file *file) { }
- #endif
- 
- extern int register_trigger_cmds(void);
-diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-index edffdcffdfb71..9c5fa3c8b6e00 100644
---- a/kernel/trace/trace_events_hist.c
-+++ b/kernel/trace/trace_events_hist.c
-@@ -6413,6 +6413,17 @@ static bool hist_trigger_check_refs(struct event_trigger_data *data,
- 	return false;
- }
- 
-+void hist_put_synth_event(struct trace_event_file *file)
-+{
-+	struct synth_event *se;
+diff --git a/mm/migrate.c b/mm/migrate.c
+index 0f3af8eb6356c..2ba17adb14134 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -480,6 +480,11 @@ int folio_migrate_mapping(struct address_space *mapping,
+ 		if (folio_test_swapbacked(folio) && !folio_test_swapcache(folio)) {
+ 			__mod_lruvec_state(old_lruvec, NR_SHMEM, -nr);
+ 			__mod_lruvec_state(new_lruvec, NR_SHMEM, nr);
 +
-+	lockdep_assert_held(&event_mutex);
-+
-+	se = find_synth_event_call(file->event_call);
-+	if (se)
-+		se->ref--;
-+}
-+
- static void hist_unregister_trigger(char *glob,
- 				    struct event_trigger_data *data,
- 				    struct trace_event_file *file)
-@@ -6468,7 +6479,6 @@ static void hist_unreg_all(struct trace_event_file *file)
- {
- 	struct event_trigger_data *test, *n;
- 	struct hist_trigger_data *hist_data;
--	struct synth_event *se;
- 
- 	lockdep_assert_held(&event_mutex);
- 
-@@ -6481,9 +6491,7 @@ static void hist_unreg_all(struct trace_event_file *file)
- 			list_del_rcu(&test->list);
- 			trace_event_trigger_enable_disable(file, 0);
- 
--			se = find_synth_event_call(file->event_call);
--			if (se)
--				se->ref--;
-+			hist_put_synth_event(file);
- 
- 			update_cond_flag(file);
- 			if (hist_data->enable_timestamps)
-@@ -6598,9 +6606,7 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
++			if (folio_test_pmd_mappable(folio)) {
++				__mod_lruvec_state(old_lruvec, NR_SHMEM_THPS, -nr);
++				__mod_lruvec_state(new_lruvec, NR_SHMEM_THPS, nr);
++			}
  		}
- 
- 		event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
--		se = find_synth_event_call(file->event_call);
--		if (se)
--			se->ref--;
-+		hist_put_synth_event(file);
- 		ret = 0;
- 		goto out_free;
- 	}
-diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-index 401d88d3b2c4b..07c6633bb0564 100644
---- a/kernel/trace/trace_events_trigger.c
-+++ b/kernel/trace/trace_events_trigger.c
-@@ -514,6 +514,8 @@ clear_event_triggers(struct trace_array *tr)
- 		list_for_each_entry_safe(data, n, &file->triggers, list) {
- 			trace_event_trigger_enable_disable(file, 0);
- 			list_del_rcu(&data->list);
-+			if (data->cmd_ops->trigger_type == ETT_EVENT_HIST)
-+				hist_put_synth_event(file);
- 			if (data->ops->free)
- 				data->ops->free(data);
- 		}
+ #ifdef CONFIG_SWAP
+ 		if (folio_test_swapcache(folio)) {
 -- 
 2.53.0
 
