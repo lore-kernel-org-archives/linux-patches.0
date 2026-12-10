@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796910969;
-	b=sKEaUx5gkIue8Q2ueFnt4WPtUixlCl9SOa12XI5JJ9ROYOQS8NPmmED2HrlY0DASAbhe
-	 pieLLoNEDkx83CANGaYJMysQanuXZICYIeWtLWtt89kZ+lhXb0LIpfhw2CGx7i64fFacF
-	 QBJLmWML8IC5TbZdie99TTshgweHGZ2ZB9AUgLSxbBm3YZqzEpMyOgmK0VKT6D8aVeJr7
-	 v97aa4xwRANQfy+ZPuKOwPlbSYM3BDBRYs1itY2i3yJfCkFmSEV5uuCstnOH9zlrxyoNZ
-	 cqYVlhnYnGRXHlar9pMkTED02nmeUkzQ5EUmtOZ85YCZ6fRp14cpsXDPsJsXfji56aA==
+	t=1796910972;
+	b=ARxr2zySxi49YyjEtxncFtmXImHisMcypUyqA+jrPG+8wMP54WVH0qZ8+W4TM0J69sK9
+	 W4UzXEnc8Hj4MYMcjFvzKw06X+MsYYY7biAL7BFBDbK/LPGSZ778+j8IyicPo1322nIRn
+	 aJj7PbSO/w/UvV6WrkvhEOZkTxntp4BJ+WDXfi7XgTd1BjyTujPLSfqZc4qrj6dQUPLKN
+	 UIbvoeRdKJ/sH2fBTQ3odfu5XrzpkpyMk7PzgvDOmPo+LQ8+IQvg9qSbQrg/nUwPGlhZF
+	 XKqfwB2jis7jAKiqtQUgACoWUdaYYjq0ZyjY3+ezYpifpvTmt30V4SHQ6qk0LiWO1fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796910969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796910972;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jQfRE1j1moWKUdFOW8W11Ug0JuGPYJV6Vy5bdWNFuFE=;
-	b=yKVzBnLK2hq/pmJVqFrH8fhv7k6GSBCisYljIYNKC7By0X9lEbPPJB187TpqS4eR5FPD
-	 jPp/GWr6+SrdOKK5kZhuBHirXVKgjCmydUJFdgoK7zdAFRFJ2Qg89qB6JPv1prshEFG0m
-	 PCoqwrF1EqazMiZLLf+Y3AkGn+o6x2us/7GtlrO4zAss751ohGDV2S68rQx8llpizNy6C
-	 2KV8+q38GxEoNhtPugDuh4C4Vm65k0CIzkySHxeRq3xoxR3BzYi0j2097bFsvUWB/ohzr
-	 pTx+YIBdi9aTtw26In0Q6hl4ZX9nwO91ktnzAtNDX8TZjpzdbGQNasrZZoSJmy9t7hg==
+	bh=W2JkVqeR0GwfDWiKYQgL3AtfdrMlGSiCKUeJIcwVrQk=;
+	b=HFp+7UEMAoQ/qbv1XphBt9Md5nOUF6AQENfCiVedVXMg+Tie/LwCFdPVlv/sHNvsdCek
+	 GN8/KvXcK9HXyNy3Mhjlzr+rWSBrvmMJD7R4ntkEzGUE5K8Mu/nPLhBlmo0j3Y0nLCKdX
+	 GMNFsP8YhuZal8VjttEF0yBjQ7O9ZUVOC8eAjwe7zSyFw+nh1ObpsZyCHnJwNgg1vB/e0
+	 YzldiIsweVO+dgWAbX8JuDH12dhemkcScro8W5ZQ0v+3es0SUnIw4A8NH78lIFxylQ47p
+	 M9RoNtvNK+JWLXMT3GLltj+QtgSzx/2BYFL9rVmPSmdnBXd7CuhMoNGDC/SMwlbux+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXpWK+1g;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFayLHA4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA570606A339;
-	Thu, 10 Dec 2026 13:56:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A4FD606A31D;
+	Thu, 10 Dec 2026 13:56:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uXpWK+1g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D160F1F00A06;
-	Thu, 10 Dec 2026 13:56:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PFayLHA4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FEA1F00936;
+	Thu, 10 Dec 2026 13:56:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796910969;
-	bh=jQfRE1j1moWKUdFOW8W11Ug0JuGPYJV6Vy5bdWNFuFE=;
+	s=korg; t=1796910972;
+	bh=W2JkVqeR0GwfDWiKYQgL3AtfdrMlGSiCKUeJIcwVrQk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uXpWK+1gXxyI7k3mlzLkgBw58BL8f1yBWaGUC/DChbwMGVjmwCjhA9xje1cY9FRjq
-	 U2eXwUAV52QC5Vn61UOfsa4v73yuNa/DOP6c/4NN+XCD7OkYIpdp2rtS/kuE4uy4+6
-	 BQ5dcQQfvtrPPTwuMUVuACcRMXLqqnaTrTUFVumE=
+	b=PFayLHA4ckQHLaVguGrsKxhKhQoUIsg23c/AmFmEGQhZSut0VNV9LWf1fN3DEwkW2
+	 vxt4uDywkHyp2KwxxWSwviVPCpqwlSONRgwGl3DvJrcQZfnm4PvPxTTeu3ZOk2y3LZ
+	 KOaa9GBNUBv/GliTW4wCeJ09U1XAERrAIAoq61Lg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 301/509] sctp: keep the port of a bound socket when adding an address fails
-Date: Thu, 10 Dec 2026 14:37:28 +0100
-Message-ID: <20261210134031.330462328@linuxfoundation.org>
+Subject: [PATCH 7.3 302/509] tipc: initialize the whole connect retry delay
+Date: Thu, 10 Dec 2026 14:37:29 +0100
+Message-ID: <20261210134031.357339857@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,68 +71,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit a0c304e6db0f8e54831369725c305808e385e91e ]
+[ Upstream commit b978a3a745a650488570a957256f9c1d06621bf7 ]
 
-Since commit 29b99f54a8e6 ("sctp: destroy bucket if failed to bind
-addr"), sctp_do_bind() releases the port when sctp_add_bind_addr()
-fails. sctp_bindx_add() also calls it for each extra address of a
-socket that is already bound, and possibly listening. There
-sctp_get_port_local() takes no new reference, but the failure path
-still calls sctp_put_port(), which unhashes the port and clears
-bind_hash and inet_num while the socket keeps its other addresses and
-stays listening. listen(0) then writes through the NULL bind_hash, and
-accept() of a pending association oopses in sctp_clone_sock():
+When a connecting socket gets TIPC_ERR_OVERLOAD and still has its SYN,
+tipc_sk_filter_connect() schedules a retry after a random delay:
 
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:sctp_inet_listen (net/sctp/socket.c:8723)
-  Call Trace:
-   __sys_listen (net/socket.c:2016)
-   __x64_sys_listen (net/socket.c:2021)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61)
+	get_random_bytes(&delay, 2);
+	...
+	delay %= (tsk->conn_timeout / 4);
 
-Release the port only when this call took it, that is, when the socket
-had no bind_hash before.
+delay is an unsigned long, so only two of its bytes are random and the
+rest are whatever was on the stack:
 
-Fixes: 29b99f54a8e6 ("sctp: destroy bucket if failed to bind addr")
+  BUG: KMSAN: uninit-value in tipc_sk_filter_rcv (net/tipc/socket.c:2244)
+   tipc_sk_filter_rcv (net/tipc/socket.c:2244 net/tipc/socket.c:2379)
+   tipc_sk_backlog_rcv (net/tipc/socket.c:2422)
+   __release_sock (net/core/sock.c:3344)
+   release_sock (net/core/sock.c:3941)
+   tipc_wait_for_connect (net/tipc/socket.c:2559)
+   tipc_connect (net/tipc/socket.c:2658)
+   __sys_connect (net/socket.c:2185)
+  Local variable delay.i created at:
+   tipc_sk_filter_rcv (net/tipc/socket.c:2207 net/tipc/socket.c:2379)
+
+Use get_random_u16(), which gives the same range.
+
+Fixes: 6787927475e5 ("tipc: buffer overflow handling in listener socket")
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Acked-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/179560159232.2963157.3418291084812904092@gmail.com
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179553307367.1670514.861086873017775410@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sctp/socket.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/tipc/socket.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/sctp/socket.c b/net/sctp/socket.c
-index bc68af88e2710..519063833aac8 100644
---- a/net/sctp/socket.c
-+++ b/net/sctp/socket.c
-@@ -420,6 +420,7 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
- 	struct sctp_bind_addr *bp = &ep->base.bind_addr;
- 	struct sctp_af *af;
- 	unsigned short snum;
-+	bool bound;
- 	int ret = 0;
- 
- 	/* Common sockaddr verification. */
-@@ -467,6 +468,7 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
- 	 * The function sctp_get_port_local() does duplicate address
- 	 * detection.
- 	 */
-+	bound = sp->bind_hash;
- 	addr->v4.sin_port = htons(snum);
- 	if (sctp_get_port_local(sk, addr))
- 		return -EADDRINUSE;
-@@ -484,7 +486,8 @@ static int sctp_do_bind(struct sock *sk, union sctp_addr *addr, int len)
- 				 SCTP_ADDR_SRC, GFP_ATOMIC);
- 
- 	if (ret) {
--		sctp_put_port(sk);
-+		if (!bound)
-+			sctp_put_port(sk);
- 		return ret;
- 	}
- 	/* Copy back into socket for getsockname() use. */
+diff --git a/net/tipc/socket.c b/net/tipc/socket.c
+index 26771a98dc7a6..c607563bb35a3 100644
+--- a/net/tipc/socket.c
++++ b/net/tipc/socket.c
+@@ -2237,7 +2237,7 @@ static bool tipc_sk_filter_connect(struct tipc_sock *tsk, struct sk_buff *skb,
+ 		/* Prepare for new setup attempt if we have a SYN clone */
+ 		if (skb_queue_empty(&sk->sk_write_queue))
+ 			break;
+-		get_random_bytes(&delay, 2);
++		delay = get_random_u16();
+ 		if (tsk->conn_timeout < 4)
+ 			tsk->conn_timeout = 4;
+ 		delay %= (tsk->conn_timeout / 4);
 -- 
 2.53.0
 
