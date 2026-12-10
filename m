@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915930;
-	b=eeUiOK5f3M6ptM0BV+1WsWIxONwfI01DnljEwj64YPMmZTCY0NIO1JPEMBGu1EAwhoWW
-	 CMAZqFTLZpgZ1zh7tSve0UPinAmB5OsSklC6WaqKFI5QyZW0CrpGAm7P7lpxMhleOE1B7
-	 Tujnr3GfdQGKGcLrkLadj2jBIz5frciC/1h2Lb0NkHvnW0iqOdFIQqkC6h1qDFxjnQYe+
-	 5W8w2/X9oRPHZ7JxkRzDHk9Tz+u7o0c1G9wu2sa6jUsxbVPTHH+mNI6DVTijbvFpaGiBV
-	 CYqh4LZYKE6/IbTKhGMCH4aldXkaRpspuGOs7AiNtyy/zLlNDVAMO3Ia0y22Q2YfoXA==
+	t=1796915933;
+	b=XtqSgWm8fy3TasTUKanFo4i25vqeN8odAEw/BYrL3Aa9QJqCrNcH55tM8k/4Ih0BRCJg
+	 bu8tHpjF3zwlk8h+ahVdw51l2ucoBb1z5z02y7ILjMg6qIFRzsDr/bEZ01lDWTV+GGZ21
+	 8gX2j9F4HbrzuLDOqN2gYXIlcFmj8jDFqW6Uknq9HPvPs4WLD7OOc7j943NBAzkOSbqPE
+	 VnDlZiB3eFp8xccIiLT7bCGhAz2WZsPhKShjo1AZbzfTmNGFSCV+U+hwLwtpnVFzf5hqp
+	 NzVC2+VZBDUD6NI781rf1qYf6Kcrb6OplkL8AIW8/kWEPyC767YaAeF7P4orVhwzZDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915933;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BjKcRRzCHXdHtyvM/ZUI/nlONNq0eNJFmf33jr10jOg=;
-	b=l2NRqK9/P6fEfg6KBfkDiWBPGEPHfOlcCGe0Avi8AY1Ux5e5GFf9etssVN1Pq8PC0aa0
-	 FgwtsW3qRvw4uWcils7LJ0pEHbTmCuUB9Cma/H85fe920RoVNT0rLBl3g2fFbIt84w0Vv
-	 TzEest6QvgkKjbMNVq7n86nalPygDtkScMfH1K5F5SdzzBoPcofyn63sV5XNlX+kKj0kP
-	 Vg379MAXwgLeydL/JkRl9RePJNB5NAICrT/TATYB1jghgyvxPfQZx0oeSeT1KemJG9gcr
-	 yGYo/KbasMweoa31WWNlTOv0q8uuTueqGYM+m43+vtkldnSTkKIjjfYf2t4m6D1BumA==
+	bh=u7D3KAbprJgJUioE9+k/dz4a3Ckw1ztwXND/i6QBknI=;
+	b=3k7wnWANZsRYVNr9/V8C+AttxmUqyP4oCkuB7zBR96HjRAPkSJyFrcs/aG5nOaPOEyo5
+	 oX8suM4+r5spCJp1W2nuAoSKuo2bkXlkBee8vnlfJsKvqS21ibv+/Gzn9wM8M2MAgHtob
+	 jJc58imIHdtwjIbjncxxCvUaiVjdPmI/VK0pdNMdQ0rOjhwaWBeVI22PN5gUrzLZPR+XV
+	 IJwt3aT864dxnKuKGHa0RvIWKHThYUAMlNrnTMmUkj5LMfgbf2FAp5y4AMC9mou5TkOVv
+	 9ymHsKzd64JXKOSVEnDwNG1Z9w2LtwS8pmPFHz2PpHmiFmPcVBE5gjtc6xqYxki4IXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RgF3mNx6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6zgsu6O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8170A606A31D;
-	Thu, 10 Dec 2026 15:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73A17606A31A;
+	Thu, 10 Dec 2026 15:18:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RgF3mNx6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5D7A1F0092B;
-	Thu, 10 Dec 2026 15:18:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z6zgsu6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88411F0092B;
+	Thu, 10 Dec 2026 15:18:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915930;
-	bh=BjKcRRzCHXdHtyvM/ZUI/nlONNq0eNJFmf33jr10jOg=;
+	s=korg; t=1796915933;
+	bh=u7D3KAbprJgJUioE9+k/dz4a3Ckw1ztwXND/i6QBknI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RgF3mNx6c64CEwHaHflYmFsjXryFbKkms2wmbeHY7o61nQew4bNfp8ehMTuc4FO4x
-	 nrz0bvZpXoNT+JN5DoAL0vFqnTy3LXTAjZaHBLV13g1mAaHZyhFm0MskuxEP2Ryx3d
-	 DXNuND1k0GyM70Vs8ufEKrWmwXFvmNQhJp6M3TBo=
+	b=Z6zgsu6OZJkXl7Ue2jMs7DqDcPytXI2OSTPJ3FXQUxofVnkiB3MUBOe0zNx19ksIa
+	 Xu+uNMfrgJ8b1L3ZivahD4BVZNQS5AlaLBdBrRB24cpu/GX/EyegMYaY5Pjm1MPHsQ
+	 vdiowfOy/6MPNigPOcz1QMcen7KWcc+YNpBqB2H0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Florian Westphal <fw@strlen.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Dominik Shaim Ulrich <info@openservis.cz>
-Subject: [PATCH 6.6 203/502] netfilter: synproxy: fix double tsoff application in server ACK TSecr
-Date: Thu, 10 Dec 2026 14:35:51 +0100
-Message-ID: <20261210134028.596323237@linuxfoundation.org>
+	Ian Rogers <irogers@google.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 204/502] watchdog: arm_smc_wdt: Set .owner = THIS_MODULE in watchdog_ops
+Date: Thu, 10 Dec 2026 14:35:52 +0100
+Message-ID: <20261210134028.623126998@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,100 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Florian Westphal <fw@strlen.de>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 3b09b4aa5f5464748d1e6ff354cfe4c8296c223b ]
+[ Upstream commit 8cc8b1b3b062ad9031f1cb444763666f349c9eaf ]
 
-When SYNPROXY is active with timestamp options enabled, the handshake ACK
-sent to the backend carries a TSecr that is off by synproxy->tsoff.
+watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+watchdog driver module from being unloaded while /dev/watchdog is open,
+and watchdog_release() calls module_put(wdd->ops->owner). Because
+try_module_get(NULL) succeeds without incrementing any module reference
+count, omitting .owner = THIS_MODULE allows the module to be unloaded
+while the watchdog character device is open.
 
-The code swaps tsval and tsecr before calling synproxy_send_server_ack().
-The ACK is built with the correct TSecr (the server's TSval), but it
-re-enters ipv4_synproxy_hook() on its way out, where
-synproxy_tstamp_adjust() adds tsoff to TSecr a second time.
+Set .owner = THIS_MODULE in smcwd_ops and smcwd_timeleft_ops, found with
+Clang's require_explicit_initialization attribute.
 
-Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received while in
-SYN_RECV state") Linux TCP performs stricter validation and such backends
-will drops the ACK. This will delay connection establishment until the
-server SYN-ACK retransmit, which may take a few seconds.
-
-Replace the swap() by explicit initialisation of tsval/tsecr for both
-the server and client ACKs.  Build the server ACK with TSecr
-pre-compensated (server TSval - tsoff), so that the adjustment on
-re-entry yields the server's actual TSval.
-
-Fixes: 48b1de4c110a ("netfilter: add SYNPROXY core/target")
-Reported-and-tested-by: Dominik Shaim Ulrich <info@openservis.cz>
-Closes: https://lore.kernel.org/netfilter-devel/CAFvzkdAXBNAWcHFNo6akAo63Wd8B_jvhkt=AEmuLR9fgPBEfGg@mail.gmail.com/
-Signed-off-by: Florian Westphal <fw@strlen.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: 72a9e7fea586 ("watchdog: Add new arm_smc_wdt watchdog driver")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Link: https://patch.msgid.link/20261130225410.98349-2-irogers@google.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/nf_synproxy_core.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ drivers/watchdog/arm_smc_wdt.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
-index 4574bf40540b4..5dd97d60e2c38 100644
---- a/net/netfilter/nf_synproxy_core.c
-+++ b/net/netfilter/nf_synproxy_core.c
-@@ -650,6 +650,7 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
- 	const struct ip_ct_tcp *state;
- 	struct tcphdr *th, _th;
- 	unsigned int thoff;
-+	u32 tsval, tsecr;
+diff --git a/drivers/watchdog/arm_smc_wdt.c b/drivers/watchdog/arm_smc_wdt.c
+index 8f3d0c3a005fb..aa8f2194d1d07 100644
+--- a/drivers/watchdog/arm_smc_wdt.c
++++ b/drivers/watchdog/arm_smc_wdt.c
+@@ -94,6 +94,7 @@ static const struct watchdog_info smcwd_info = {
+ };
  
- 	ct = nf_ct_get(skb, &ctinfo);
- 	if (!ct)
-@@ -731,13 +732,18 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
- 				  NF_SYNPROXY_OPT_WSCALE |
- 				  NF_SYNPROXY_OPT_SACK_PERM);
+ static const struct watchdog_ops smcwd_ops = {
++	.owner		= THIS_MODULE,
+ 	.start		= smcwd_start,
+ 	.stop		= smcwd_stop,
+ 	.ping		= smcwd_ping,
+@@ -101,6 +102,7 @@ static const struct watchdog_ops smcwd_ops = {
+ };
  
--		swap(opts.tsval, opts.tsecr);
-+		tsval = opts.tsval;
-+		tsecr = opts.tsecr;
-+
-+		opts.tsval = tsecr;
-+		opts.tsecr = tsval - synproxy->tsoff;
- 		synproxy_send_server_ack(net, state, skb, th, &opts);
- 
- 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
- 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
- 
--		swap(opts.tsval, opts.tsecr);
-+		opts.tsecr = tsecr;
-+		opts.tsval = tsval;
- 		synproxy_send_client_ack(net, skb, th, &opts);
- 
- 		consume_skb(skb);
-@@ -1073,6 +1079,7 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
- 	struct synproxy_options opts = {};
- 	const struct ip_ct_tcp *state;
- 	struct tcphdr *th, _th;
-+	u32 tsval, tsecr;
- 	__be16 frag_off;
- 	u8 nexthdr;
- 	int thoff;
-@@ -1161,13 +1168,18 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
- 				  NF_SYNPROXY_OPT_WSCALE |
- 				  NF_SYNPROXY_OPT_SACK_PERM);
- 
--		swap(opts.tsval, opts.tsecr);
-+		tsval = opts.tsval;
-+		tsecr = opts.tsecr;
-+
-+		opts.tsval = tsecr;
-+		opts.tsecr = tsval - synproxy->tsoff;
- 		synproxy_send_server_ack_ipv6(net, state, skb, th, &opts);
- 
- 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
- 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
- 
--		swap(opts.tsval, opts.tsecr);
-+		opts.tsecr = tsecr;
-+		opts.tsval = tsval;
- 		synproxy_send_client_ack_ipv6(net, skb, th, &opts);
- 
- 		consume_skb(skb);
+ static const struct watchdog_ops smcwd_timeleft_ops = {
++	.owner		= THIS_MODULE,
+ 	.start		= smcwd_start,
+ 	.stop		= smcwd_stop,
+ 	.ping		= smcwd_ping,
 -- 
 2.53.0
 
