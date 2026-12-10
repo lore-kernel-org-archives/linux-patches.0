@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911146;
-	b=Y368VMo/IojyEqZp2P3ok+yFcQlVIxV0pDgl1Y3ysKnHSw2Vzj/83GD0aKVKuHTulkh4
-	 I30uXtLICA6pCiT6AfyD9ePVuOSQdGtz4o6n40dpTzHYRIVhxh5E2iuwjlgDk3pUKE9k4
-	 otxwWDw6fwP5WWWL1aXk6ZTE2hqABzNJchgysrOoFxT5yA2VcN/ZHS3EJ8a8OIzRvweBH
-	 RnKp/REQjsRV8Oq6EYcjgqjhhzU7VMcv/pZCdgY+YFxF4siJAlEm0Yfhv2kwKPubKI6yW
-	 P8HIH+CFWElaLuIRvZtACIlUVODEfTwMAyulLSUO4aTvOqfefxMOCnYilCGl1kFezfw==
+	t=1796911149;
+	b=2rEwYcoUndDc/E7yRq3+9on4vFOLdX+rbTPLJvIoFSnnRF0i9KA3ywE/E94ovRYPWmOe
+	 KDUGJx3JI6g30yTF1zP/IzQ0pzQc9dDydSAoYdJkvLi9R5tt1LsRbBuGC1ppxosVwfakT
+	 ATX69BsWUwJ1sc9wzC6xlDL9xOZSns40R12hpfGRd5CP8vgbUnPA7mg4FSbjflch+AUKH
+	 PHuW7hsYawKQ5iYkHG1L7N0PbqTw1F4htEsAvzD2697RZFCXX6WO5TywGQzvM2yTEmEXr
+	 O+1NpYhrNV+Fujel2StSbbT6H3sjRxehUtK3oktwAc+ybmQ8Bf2e2Us3BM5+2xrzFmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911149;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=csmRdtMzA6nVitsLujqCU+oheN2EJfUlwHdr59qdN7I=;
-	b=UU4N7ID5MOww3HZlP8bvH9BmnFvb3xINi2RU1444IesXw4RyM8dTHuDeIpEC4eqFQ/pp
-	 1YfNK94S1Czbm0Xr1wgTR8T1NRlcDI0OzlyikoMappYRyRNA6DQpcurcPFIxImFgVqi0Q
-	 UbVomc1ticKAWiYh6jTnZYlp2CVNK+APdUxp+0Ra+sk9uXY5+jGFBY1P0m8Gvyy4tigiL
-	 mnoBo/aBrJMWwIk7YXue0aTs5TWaVRh7cEQsUJp0M4FlxxEJIgFXIawmK+kGweAcr/XQL
-	 RgCx67+FY6lWVVVZCeVLCxC6eZUeepNvZfwjRHe06FssGOSsOYCDLmJpKW4opj8nQpQ==
+	bh=kotCXwStz2U20RqaEfPiIIcxXaQEtLDh1AhF5Q83lHk=;
+	b=eKhxW2pDDIbrNAXSG7OW4ttygMeJ6EIQb26rjMrIhtOzfaVPrI1H9hDyU0+74UqT64Al
+	 PuFUK3Rp8o/sEkgh8fSm+wNviTPQQ51bMn+AQbL/1dLlx6NzoMljI92/caNlcwO+L6Vet
+	 atnP3cew7Sz0qjYHLzTBPuRckJGuGZMxwfhGbiliRwgk/qYLYR7gJ/snj4QX/ma3CQxwp
+	 mA6u/5ows3jZ18EWxKua8HsAknLlrklbGPYflfJvPUzrmlyoPE0GzMAIZrj1WWacMtKsa
+	 s2OVs2e2sDys7dWo7J+v89qtdAz01tBib+725Gh5tTlHcGfynJMKUQFRqepAtKHswzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nskhDU82;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L26bbqP5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48579606A31D;
-	Thu, 10 Dec 2026 13:59:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 158CA606A31A;
+	Thu, 10 Dec 2026 13:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nskhDU82
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97E171F0092B;
-	Thu, 10 Dec 2026 13:59:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L26bbqP5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A751F0092B;
+	Thu, 10 Dec 2026 13:59:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911146;
-	bh=csmRdtMzA6nVitsLujqCU+oheN2EJfUlwHdr59qdN7I=;
+	s=korg; t=1796911148;
+	bh=kotCXwStz2U20RqaEfPiIIcxXaQEtLDh1AhF5Q83lHk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nskhDU82OhatCpQQlSzbwjRL0eGcxPtOMNhHwH8gF4x1PbfzYb2rWyUe2XDcn2Ldc
-	 M1rs1Ewft0KQ0v7fCBj6NIZDz7jbrBboIti8CbuxY6ZPhuo2pri3vIDryxiz0mjquR
-	 i6bKisFgycRTDlirNdH75E+K5BsxTC/aAE+EFNsA=
+	b=L26bbqP5on1SPsnBTwoTbAv5WHdyt+ckm1i/Fg2DfhbJXvc+W6ksESSsOqJrVgAV1
+	 LvQkJoWlHBATF7j5OZxKZpzLjtBRQ3T+ZBMQSvIIwFOMnyGka52+4EM/BjQ/ApcunS
+	 CQ5pTa4B0mb1dQ4BAGuTnIcOj4gaU1JDvduBB+jg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	"Michael J. Ruhl" <michael.j.ruhl@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 362/509] lib/buildid: Check FMODE_READ before __kernel_read()
-Date: Thu, 10 Dec 2026 14:38:29 +0100
-Message-ID: <20261210134032.942811715@linuxfoundation.org>
+Subject: [PATCH 7.3 327/509] drm/xe/vsec: VSEC requires soc-remapper
+Date: Thu, 10 Dec 2026 14:37:54 +0100
+Message-ID: <20261210134032.015511236@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -68,48 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Michael J. Ruhl <michael.j.ruhl@intel.com>
 
-[ Upstream commit cb634df2b91e1f9c9ee476458b2757ca31188cc9 ]
+[ Upstream commit 90cdfd6f1f6435aaed7fe4f629bccfbfd9bae3bb ]
 
-freader_fetch() hits the WARN_ON_ONCE() in __kernel_read() if a sleepable
-program reads a file dynptr whose file is not open for reading.
+Survivability mode includes xe_vsec_init().  VSEC requires
+the soc remapper to be initialized.
 
-__kernel_read() expects its caller to check FMODE_READ: without the flag
-it warns and returns -EINVAL. The sleepable branch of freader_fetch()
-passes r->file to it and doesn't check f_mode. Neither does
-bpf_dynptr_from_file(), which sets up a freader for any file the program
-passes in.
+Add the correct init to allow correct VSEC behavior.
 
-The fix used here is to check FMODE_READ in freader_fetch() and fail the
-fetch.
-
-Fixes: 777a8560fd29 ("lib/buildid: use __kernel_read() for sleepable context")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
-Link: https://lore.kernel.org/bpf/20261203163126.48697-2-mason@kernel.org
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Fixes: 32eab46a6160 ("drm/xe/soc_remapper: Use SoC remapper helper from VSEC code")
+Signed-off-by: Michael J. Ruhl <michael.j.ruhl@intel.com>
+Link: https://patch.msgid.link/20261124020752.30551-24-michael.j.ruhl@intel.com
+Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+(cherry picked from commit 404abb4f2496e778be20a0225e638f2bcc8ad702)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/buildid.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/gpu/drm/xe/xe_survivability_mode.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/lib/buildid.c b/lib/buildid.c
-index 995a327f46ae7..1331d29b15d16 100644
---- a/lib/buildid.c
-+++ b/lib/buildid.c
-@@ -101,6 +101,12 @@ const void *freader_fetch(struct freader *r, loff_t file_off, size_t sz)
- 	if (r->may_fault) {
- 		ssize_t ret;
+diff --git a/drivers/gpu/drm/xe/xe_survivability_mode.c b/drivers/gpu/drm/xe/xe_survivability_mode.c
+index 732d784772548..1df4c5e2392f4 100644
+--- a/drivers/gpu/drm/xe/xe_survivability_mode.c
++++ b/drivers/gpu/drm/xe/xe_survivability_mode.c
+@@ -18,6 +18,7 @@
+ #include "xe_nvm.h"
+ #include "xe_pcode_api.h"
+ #include "xe_printk.h"
++#include "xe_soc_remapper.h"
+ #include "xe_vsec.h"
  
-+		/* __kernel_read() warns if the file is not open for reading */
-+		if (!(r->file->f_mode & FMODE_READ)) {
-+			r->err = -EINVAL;
-+			return NULL;
-+		}
-+
- 		ret = __kernel_read(r->file, r->buf, sz, &file_off);
- 		if (ret != sz) {
- 			r->err = (ret < 0) ? ret : -EIO;
+ /**
+@@ -333,6 +334,7 @@ static int enable_boot_survivability_mode(struct pci_dev *pdev)
+ 
+ 	xe_heci_gsc_init(xe);
+ 
++	xe_soc_remapper_init(xe);
+ 	xe_vsec_init(xe);
+ 
+ 	if (survivability->fdo_mode) {
 -- 
 2.53.0
 
