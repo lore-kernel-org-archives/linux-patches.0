@@ -1,53 +1,92 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796914127;
-	b=k2mceViotcnSNBrUl8DUdb8N12yp0QELImsh24Wu5H579AtcAjfJcg8jR/bm22kXKKba
-	 j5oEnW5QEwSZIVrz6NMBy5dBp1alwdKnOGPPuOsSjOm19LKCSXZRzYnE54JyHEeASNU7S
-	 GX8/DVIqd1LPlGLRJw4TTWR9v5+Arys+cESX/i0LtIIp0Bfm/2fDVVqMt8bb58+tJKaqG
-	 VYPAOOvH4GwG+4wxMAqvxez8r/LpBFQq763jKjPP2IMlVML69huodrKqmFeQOBXymSNsq
-	 FTXrU6/fyVqa6qYI45WFynnP8OHdA2IXoWcnFNjGh2SVRCkLzunRVHT+8UCe0+xjDLg==
+	t=1796914130;
+	b=rd6EVc2p2loTvSrdRk9cikhtm4zAjS13ZMx7oaTEslSug0YBUCo6E+vtmvp0mSPyEMjI
+	 IDagCSUCUMi1u9rQuSxSUp8PGxJCNt1JaDkcw8J8YpRp0oYyRoNl25oJ4gav9giZSukN3
+	 bPA5X5rVmsj03aHKco0cJkQt+zqPJG/x3c0dnpxpL5nfXmBP7eYGl22W0mhJvb9VG9pjs
+	 11kioL/km51zHmJ5pA899YphKgbMqDD38sIUK+FblKA2Fu5v3qSkh4hqyH7xxMjx33XlK
+	 EtHir5e/56ZHOf/K81cC4xfz88zzcpJ6MoozIt3bt8ss9USZIdl6vSCz43LrGnL5/5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796914127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796914130;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gUe7NfWItwhqxLRfMcsxUL3dEOX6E3LPhOt5HTEL8uw=;
-	b=Y7Z7/iCIhD4Nm514GvO2jptdwCrzDHMgwvb4iBQQmacD9LwZBX0F1U+7bWw6afgvJ8Ek
-	 zrl640kUZ5m+nAVo85YDMyztmy9LPMbIifERKXFeaWeRPc1MFGE2hWcUIIHgqE3DXEXL9
-	 8xb//7QFqrlIVqCOWO7jEIwO+IFlOqgMqdoAJmYSE1OxE6D2VbaGXwm1vmZmrg6mxtumI
-	 KIdYbZ5G8RlIOtdijJMQhBSmeLuviyKkgoa45KJHzoOaKL/Dlwrwu6jhyG5StLICDecoT
-	 j5NV0XtYivSLTWOxeirNf2rq090SPb8u4vuzFGbhWpH24Apn0r3s3vbeEmDhvyttbcA==
+	bh=uQ8KcQxtqtU/y0Qyt/ygpUt45pafJtgEF4c2RQCSe2w=;
+	b=HpNUuZv8KoK4QuUcnftTRSwWODARJ6RcWHc0rGFe5WIyKu34RxC2HExGuQNhAW/KHLWn
+	 0N24ygA8vBjkUhLbIGABk59SY8/D2ATsSIJ7q/ohQjbjZdqibmS8w899778pmbtc7JjdE
+	 XgpECQIlJCoY560vNX3voPNNJ51exezoqisjzcoLDKeAN8WUMRAj/YrVZyHPTsJAgNEQX
+	 8Y6xf4uxT10Vs7EdSOCstFZ36TYvBGzsiA1SeQRlL4Nn0RhtLnan986bAkFwecIEeToJU
+	 eC107045tN20jqiL3BWI9ZjViE16Ye4EyfmzZzEffaidKpBOuRZa4aB0Maz7i8xbltg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ReJl+ru1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="f/womFBP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39487606A31D;
-	Thu, 10 Dec 2026 14:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A01AE606A31D;
+	Thu, 10 Dec 2026 14:48:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ReJl+ru1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 862E91F0092B;
-	Thu, 10 Dec 2026 14:48:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f/womFBP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4385C1F0092B;
+	Thu, 10 Dec 2026 14:48:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796914127;
-	bh=gUe7NfWItwhqxLRfMcsxUL3dEOX6E3LPhOt5HTEL8uw=;
+	s=korg; t=1796914130;
+	bh=uQ8KcQxtqtU/y0Qyt/ygpUt45pafJtgEF4c2RQCSe2w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ReJl+ru1nTdK4KIxoTBlZ/LqC/MSzrs2lqme3QgZimRCsg1sj55J2wA6cdppFmb4M
-	 05eQLtCGU0u5A5a9mzD/9AIkHwEXV0ercqRMrDdrdEXIJBTfaNfyWAAGnWB+Bbfpn1
-	 nndsS/vFZw3A2Z2dh9gl4smOA3GLrcGg9auYSleI=
+	b=f/womFBPYph8RFe/yCbCjrClLUyw8Duz66bNEDIl9Uz/EQNI45JXJc8/E8rvahND2
+	 SPQbdycBFrtHAglmpgZ6TEFj4BvkyQYD+WUfP6lDc42J/ZPbZa4iHWQLYu6dP58x9g
+	 /4OBPVWyTcLhnOk6RLnUaVhNWx1E5junEi21cfJU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+018500376d4b835e@bugs.sh,
-	Weiming Shi <bestswngs@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.12 140/592] nvmet-tcp: reserve connect header digest and align PDUs
-Date: Thu, 10 Dec 2026 14:33:31 +0100
-Message-ID: <20261210134036.010790608@linuxfoundation.org>
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	luojiajun <luojiajun3@huawei.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Muchun Song <muchun.song@linux.dev>,
+	Ackerley Tng <ackerleytng@google.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Oscar Salvador <osalvador@suse.de>,
+	Naoya Horiguchi <nao.horiguchi@gmail.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Andy Whitcroft <apw@canonical.com>,
+	Miaohe Lin <linmiaohe@huawei.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Rik van Riel <riel@surriel.com>,
+	Hugh Dickins <hughd@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dave Airlie <airlied@redhat.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Peter Xu <peterx@redhat.com>,
+	Breno Leitao <leitao@debian.org>,
+	Will Deacon <will@kernel.org>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Oscar Salvador <osalavador@suse.de>
+Subject: [PATCH 6.12 158/592] hugetlbfs: fix integer overflow in fallocate()
+Date: Thu, 10 Dec 2026 14:33:49 +0100
+Message-ID: <20261210134036.477746115@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -69,108 +108,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 04dcdfc5a636ae63f5674dc03703c2bf7b8b027d upstream.
+commit 49b51228a108b243dbe2ac41ae583ad3c7c5b848 upstream.
 
-With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening
-TCP target port configured by an administrator via configfs,
-nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect)
-on accept before any socket read. At that point queue->hdr_digest is
-false and nvmet_tcp_hdgst_len() returns 0, so the response, data, and
-R2T PDU buffers on queue->connect are allocated at 24 bytes each.
+hugetlbfs_fallocate() rounds the range end up by adding hpage_size - 1
+to offset + len. vfs_fallocate()'s existing overflow check only makes
+sure that offset + len does not overflow.
 
-When a remote peer enables NVME_TCP_HDR_DIGEST_ENABLE in ICReq,
-nvmet_tcp_handle_icreq() sets queue->hdr_digest to true without resizing
-queue->connect. Subsequent commands handled on queue->connect, including
-Connect itself, then write 4 digest bytes past the 24-byte allocation in
-nvmet_setup_response_pdu() or nvmet_setup_r2t_pdu(), and
-nvmet_try_send_response() or nvmet_try_send_r2t() sends 28 bytes.
-Because nvmet_tcp_alloc_cmd() carves PDUs from queue->pf_cache using
-page_frag_alloc(), those 4 bytes overwrite the next fragment without
-triggering KASAN. Replacing those allocations with kmalloc() exposes the
-overflow:
+Once we overflow for valid endpoints near LLONG_MAX, we can get a
+negative temporary result that is then converted to a very large
+huge page index.
 
-  BUG: KASAN: slab-out-of-bounds in nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
-  Write of size 4 at addr ffff8880230f2818 by task kworker/1:0H/26
-  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
-  Call Trace:
-   kasan_report (mm/kasan/report.c:595)
-   nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
-   nvmet_tcp_io_work (drivers/nvme/target/tcp.c:641 drivers/nvme/target/tcp.c:866 drivers/nvme/target/tcp.c:914 drivers/nvme/target/tcp.c:1519)
-   process_one_work (kernel/workqueue.c:3495)
-   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
-  Allocated by task 51:
-   __kmalloc_noprof (./include/linux/kasan.h:267 mm/slub.c:5531 mm/slub.c:5556)
-   nvmet_tcp_alloc_cmd (./include/linux/slab.h:995 drivers/nvme/target/tcp.c:1549)
-   nvmet_tcp_accept_work (drivers/nvme/target/tcp.c:2023 drivers/nvme/target/tcp.c:2105)
-  The buggy address is located 0 bytes to the right of
-   allocated 24-byte region [ffff8880230f2800, ffff8880230f2818)
+A one-byte allocation ending at LLONG_MAX can therefore consume all
+available huge pages. Pages added beyond LLONG_MAX are skipped during
+inode eviction, leaking them and triggering the BUG_ON() in clear_inode().
 
-Reserve NVME_TCP_DIGEST_LENGTH for queue->connect and keep using
-nvmet_tcp_hdgst_len(queue) for queue->cmds, which are allocated after
-ICReq. Drop the unused digest space from c->cmd_pdu, which only receives
-copied commands via memcpy() and never holds a header digest. Round
-every page_frag_alloc() size up with ALIGN(..., 8) so 28-byte PDUs do
-not misalign following rsp_pdu->cqe or cmd_pdu->cmd allocations that
-contain 64-bit fields. Using page_frag_alloc() with aligned sizes avoids
-page_frag_alloc_align(), whose fourth argument changed from align_mask
-to align in v6.9 and which did not exist before v5.12.
+To fix it, calculate the end index in a simpler way that cannot
+overflow. This also fixes the signed overflow reported by luojiajun in
+2019.
 
-Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
-Reported-by: co+018500376d4b835e@bugs.sh
-Assisted-by: LLM
-Cc: stable@vger.kernel.org
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Backporting notes: without commit a08c7193e4f18 ("mm/filemap: remove
+hugetlb special casing in filemap.c"), remove_inode_hugepages() must
+include the final huge page during truncate and eviction.
+
+Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-0-4dd9e94ea9ac@kernel.org
+Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-1-4dd9e94ea9ac@kernel.org
+Fixes: 70c3547e36f5 ("hugetlbfs: add hugetlbfs_fallocate()")
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: luojiajun <luojiajun3@huawei.com>
+Closes: https://lore.kernel.org/all/1554775226-67213-1-git-send-email-luojiajun3@huawei.com/
+Reported-by: Josef Bacik <josef@toxicpanda.com>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Ackerley Tng <ackerleytng@google.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-1-4dd9e94ea9ac@kernel.org
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Acked-by: Oscar Salvador <osalvador@suse.de>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Miaohe Lin <linmiaohe@huawei.com>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Breno Leitao <leitao@debian.org>
+Cc: Will Deacon <will@kernel.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Heiko Carstens <hca@linux.ibm.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>
+Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: Sven Schnelle <svens@linux.ibm.com>
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Daehyeon Ko <4ncienth@gmail.com>
+Cc: Oscar Salvador <osalavador@suse.de>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/nvme/target/tcp.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -1594,30 +1594,35 @@ static void nvmet_tcp_io_work(struct wor
- static int nvmet_tcp_alloc_cmd(struct nvmet_tcp_queue *queue,
- 		struct nvmet_tcp_cmd *c)
- {
--	u8 hdgst = nvmet_tcp_hdgst_len(queue);
-+	u8 hdgst = (c == &queue->connect) ?
-+		NVME_TCP_DIGEST_LENGTH : nvmet_tcp_hdgst_len(queue);
+ fs/hugetlbfs/inode.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+---
+ fs/hugetlbfs/inode.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+--- a/fs/hugetlbfs/inode.c
++++ b/fs/hugetlbfs/inode.c
+@@ -816,11 +816,13 @@ static long hugetlbfs_fallocate(struct f
  
- 	c->queue = queue;
- 	c->req.port = queue->nport;
+ 	/*
+ 	 * Default preallocate case.
+-	 * For this range, start is rounded down and end is rounded up
+-	 * as well as being converted to page offsets.
++	 * vfs_fallocate() guarantees that offset + len is positive and does
++	 * not overflow. Avoid overflows when calculating the end huge page
++	 * index: set it to one past the index of the huge page containing the
++	 * last byte.
+ 	 */
+ 	start = offset >> hpage_shift;
+-	end = (offset + len + hpage_size - 1) >> hpage_shift;
++	end = ((offset + len - 1) >> hpage_shift) + 1;
  
- 	c->cmd_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->cmd_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->cmd_pdu), 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->cmd_pdu)
- 		return -ENOMEM;
- 	c->req.cmd = &c->cmd_pdu->cmd;
- 
- 	c->rsp_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->rsp_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->rsp_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->rsp_pdu)
- 		goto out_free_cmd;
- 	c->req.cqe = &c->rsp_pdu->cqe;
- 
- 	c->data_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->data_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->data_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->data_pdu)
- 		goto out_free_rsp;
- 
- 	c->r2t_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->r2t_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->r2t_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->r2t_pdu)
- 		goto out_free_data;
+ 	inode_lock(inode);
  
 
 
