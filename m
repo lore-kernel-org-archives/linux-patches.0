@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911780;
-	b=mlZdis6kQkqBi38KudVWc6FeyWPfzq5uzV7debC6++sMAQl1FrN5ZcSMX1e1NsiPy+me
-	 LVIh3BJlw2scPJIdBLygM3csPP2VXAUuIwDmUr98BCHyegj1PEXhl19t7ysdGNeH2D/64
-	 M/N2lB5uZ5sE0ybjSejHOsYS/MdH4Una51kngoyzUI8/L3hbDjIBuN899YrMZLU6V6r2y
-	 BnIpWyk6vcSAs/Dn9m+dGLLN7e1VGOEQ8n2FP7MrTRSQ0pNACCsl3JE4YfQZIRUi5XGWe
-	 oEIpYOMULJlADh/wDrAucRCnS62MDKHatrz//t0F1w2nI5jdY2Km4rD778vbKCxXg1g==
+	t=1796911783;
+	b=B2ypMx4Dt9ax8kwAvYurbiTGn+twtnxhSYKNPc6qFJ4no180uc+SogX4X5Xcd+IqJ1Qh
+	 2MWeK88B2+99k78akVzMeAWYlvjmhhhhdJSIXPZZroZXBS9BitSk3jnt2AwF8JIFKKEzS
+	 ZVfXVsfoPpjHUJOonAN9uksdZ57W0Q5cBo8+rwooN8Q0E/NU2QpAmgLwODBmziDboHB58
+	 lNMWGxwyEMUkH+4sMPj5zh+8EjAiYb8EdAoXuR5Am+6Kde+nzSCXBP7QSfsSPoDGCCJET
+	 QI777b7NhwgXV/uPoX2CJgOfQ9v9bZDuoooePgAcZRU05e+OS18S/jE4O7kCZ2+smoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911783;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MHmDhnfoNckux3AYKMo7EZqqenPHvMw7OB2lbDRxNtc=;
-	b=jmKbh0FocIkg5LEtSC2ZT+2OXuLLFy0xdIWLVDUv3c8F6XrsSgaTvQHkMLPxBKP7XCh1
-	 GgfoN1rzb9Pd0MUJduXAx8Z7hBKLrJDEtDtKwwjgQz4k05gBJDsRDuHTGjdJayblevV99
-	 tgJGv24rjTCkqlgtiTfAqS3vdP19g9CEGarYv3X2vF8bRh9fiZI7gVuPsl7eODlJc6N+A
-	 kTZqEE+x/q5AJAUxtT2ymuufsGV2d4iZH7OVrVcntXBCbuV7iU2vEa3HZCxUNYiZxGdgn
-	 8D9ApdFe7lNyHtqMwHHjRMh4+qkxoofDYKMlOVsQ1spWOJlxG56w2H3WVI57f49wFLQ==
+	bh=FH0yaBdc4UySKyVmmBuDLHWLSy6nyiBWkLxcX4xWfhM=;
+	b=SPCTAq8Cq/Ezx97sDlhoIJvrgNINTj5fq8DVFOnG4fVPTsGdAsxElfL9oxWWUWQgE55O
+	 4+u3XjObP0mfsLcXz9mU/VFcBMjfAfhx2A7HaEKT/y880ljwiirESl9PnGgHUpdwzT+t5
+	 Sovff/1zvJ5rxCsqBltgZPD8E/VkPr1lVgJpHM2qUtNjGTqvF2PHXHaSBy2NviYgzlqOf
+	 QUVCaMAF/b3/fMATYS1MYuhGM+Z/pjXnIusFV49SUBfwnIUWX989jC3GYU2QskpCr/0D5
+	 XXeIrGPrtHdZ7HFsbLLLQMnWV+uM2XUr6o2S3oDpTUB/Xy23TqdBqxlkFav5WQcI2yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p9gqkAv4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nrOrmrk6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445F2606A31D;
-	Thu, 10 Dec 2026 14:09:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0790C606A31A;
+	Thu, 10 Dec 2026 14:09:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p9gqkAv4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A9521F0092B;
-	Thu, 10 Dec 2026 14:09:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nrOrmrk6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CD0F1F0092B;
+	Thu, 10 Dec 2026 14:09:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911780;
-	bh=MHmDhnfoNckux3AYKMo7EZqqenPHvMw7OB2lbDRxNtc=;
+	s=korg; t=1796911782;
+	bh=FH0yaBdc4UySKyVmmBuDLHWLSy6nyiBWkLxcX4xWfhM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p9gqkAv4aL8FonPev3i3HLzz6xnY0v6VxwC9EpirpjtWCs8ObeawoKFKvuW+fgVKS
-	 WNaDS0UCKaOwZzvqkzCsLIiI3uh4tyA8RcWnUGwkRJDZsIAiF8MJSNWaTwtmRhun2N
-	 LRK8rPln7/BMueebNeKB+wZZvZmfFYxYnSelcRAU=
+	b=nrOrmrk6tlPLNZBFATSvT7+IxbxsnNW11SHmoq8UZchHXuECXWmtYY5qWoNDvMi+p
+	 ogUn9K8TpkCsXXLyhaS3gvkB2LFiloUn+cHalmfmjvbAl/5A/eV5x9JwPWyDFgmkwa
+	 BCdC+rxjz7pYP15i/thwSiwhWHG4HdreoZlPY828=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+018500376d4b835e@bugs.sh,
-	Weiming Shi <bestswngs@gmail.com>,
+	Guixin Liu <kanie@linux.alibaba.com>,
 	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.18 080/588] nvmet-tcp: reserve connect header digest and align PDUs
-Date: Thu, 10 Dec 2026 14:32:32 +0100
-Message-ID: <20261210134034.138135135@linuxfoundation.org>
+Subject: [PATCH 6.18 081/588] nvmet: bound zone append to BIO_MAX_VECS segments
+Date: Thu, 10 Dec 2026 14:32:33 +0100
+Message-ID: <20261210134034.169706436@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,108 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit 04dcdfc5a636ae63f5674dc03703c2bf7b8b027d upstream.
+commit 7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225 upstream.
 
-With CONFIG_NVME_TARGET and CONFIG_NVME_TARGET_TCP enabled and a listening
-TCP target port configured by an administrator via configfs,
-nvmet_tcp_alloc_queue() calls nvmet_tcp_alloc_cmd(queue, &queue->connect)
-on accept before any socket read. At that point queue->hdr_digest is
-false and nvmet_tcp_hdgst_len() returns 0, so the response, data, and
-R2T PDU buffers on queue->connect are allocated at 24 bytes each.
+nvmet_bdev_execute_zone_append() builds a single bio with req->sg_cnt
+entries. A fabric host can submit a zone append whose data length
+exceeds BIO_MAX_VECS pages, and bio_alloc() then hits the BUG() in
+biovec_slab(), killing the target. Unlike the read/write path, zone
+append cannot be split into multiple bios.
 
-When a remote peer enables NVME_TCP_HDR_DIGEST_ENABLE in ICReq,
-nvmet_tcp_handle_icreq() sets queue->hdr_digest to true without resizing
-queue->connect. Subsequent commands handled on queue->connect, including
-Connect itself, then write 4 digest bytes past the 24-byte allocation in
-nvmet_setup_response_pdu() or nvmet_setup_r2t_pdu(), and
-nvmet_try_send_response() or nvmet_try_send_r2t() sends 28 bytes.
-Because nvmet_tcp_alloc_cmd() carves PDUs from queue->pf_cache using
-page_frag_alloc(), those 4 bytes overwrite the next fragment without
-triggering KASAN. Replacing those allocations with kmalloc() exposes the
-overflow:
+The ZASL advertised to the host is derived from the backend device
+limit without accounting for this, so even a host that respects the
+advertised limit can trigger the BUG.
 
-  BUG: KASAN: slab-out-of-bounds in nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
-  Write of size 4 at addr ffff8880230f2818 by task kworker/1:0H/26
-  Workqueue: nvmet_tcp_wq nvmet_tcp_io_work
-  Call Trace:
-   kasan_report (mm/kasan/report.c:595)
-   nvmet_setup_response_pdu (./include/linux/unaligned.h:38 drivers/nvme/target/tcp.c:341 drivers/nvme/target/tcp.c:604)
-   nvmet_tcp_io_work (drivers/nvme/target/tcp.c:641 drivers/nvme/target/tcp.c:866 drivers/nvme/target/tcp.c:914 drivers/nvme/target/tcp.c:1519)
-   process_one_work (kernel/workqueue.c:3495)
-   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
-  Allocated by task 51:
-   __kmalloc_noprof (./include/linux/kasan.h:267 mm/slub.c:5531 mm/slub.c:5556)
-   nvmet_tcp_alloc_cmd (./include/linux/slab.h:995 drivers/nvme/target/tcp.c:1549)
-   nvmet_tcp_accept_work (drivers/nvme/target/tcp.c:2023 drivers/nvme/target/tcp.c:2105)
-  The buggy address is located 0 bytes to the right of
-   allocated 24-byte region [ffff8880230f2800, ffff8880230f2818)
+Cap the advertised ZASL at BIO_MAX_VECS pages, mirroring the passthru
+mdts cap, and reject commands with more segments than a single bio
+can hold with Invalid Field.
 
-Reserve NVME_TCP_DIGEST_LENGTH for queue->connect and keep using
-nvmet_tcp_hdgst_len(queue) for queue->cmds, which are allocated after
-ICReq. Drop the unused digest space from c->cmd_pdu, which only receives
-copied commands via memcpy() and never holds a header digest. Round
-every page_frag_alloc() size up with ALIGN(..., 8) so 28-byte PDUs do
-not misalign following rsp_pdu->cqe or cmd_pdu->cmd allocations that
-contain 64-bit fields. Using page_frag_alloc() with aligned sizes avoids
-page_frag_alloc_align(), whose fourth argument changed from align_mask
-to align in v6.9 and which did not exist before v5.12.
-
-Fixes: 872d26a391da ("nvmet-tcp: add NVMe over TCP target driver")
-Reported-by: co+018500376d4b835e@bugs.sh
-Assisted-by: LLM
+Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/target/tcp.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/nvme/target/zns.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/drivers/nvme/target/tcp.c
-+++ b/drivers/nvme/target/tcp.c
-@@ -1555,30 +1555,35 @@ static void nvmet_tcp_io_work(struct wor
- static int nvmet_tcp_alloc_cmd(struct nvmet_tcp_queue *queue,
- 		struct nvmet_tcp_cmd *c)
+--- a/drivers/nvme/target/zns.c
++++ b/drivers/nvme/target/zns.c
+@@ -34,7 +34,12 @@ static int validate_conv_zones_cb(struct
+ 
+ bool nvmet_bdev_zns_enable(struct nvmet_ns *ns)
  {
--	u8 hdgst = nvmet_tcp_hdgst_len(queue);
-+	u8 hdgst = (c == &queue->connect) ?
-+		NVME_TCP_DIGEST_LENGTH : nvmet_tcp_hdgst_len(queue);
+-	u8 zasl = nvmet_zasl(bdev_max_zone_append_sectors(ns->bdev));
++	/*
++	 * Zone append is submitted as a single bio, so limit the ZASL
++	 * based on BIO_MAX_VECS as well.
++	 */
++	u8 zasl = nvmet_zasl(min_t(u32, bdev_max_zone_append_sectors(ns->bdev),
++				   BIO_MAX_VECS << PAGE_SECTORS_SHIFT));
+ 	struct gendisk *bd_disk = ns->bdev->bd_disk;
+ 	int ret;
  
- 	c->queue = queue;
- 	c->req.port = queue->nport;
+@@ -562,6 +567,12 @@ void nvmet_bdev_execute_zone_append(stru
+ 	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
+ 		return;
  
- 	c->cmd_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->cmd_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->cmd_pdu), 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->cmd_pdu)
- 		return -ENOMEM;
- 	c->req.cmd = &c->cmd_pdu->cmd;
- 
- 	c->rsp_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->rsp_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->rsp_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->rsp_pdu)
- 		goto out_free_cmd;
- 	c->req.cqe = &c->rsp_pdu->cqe;
- 
- 	c->data_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->data_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->data_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->data_pdu)
- 		goto out_free_rsp;
- 
- 	c->r2t_pdu = page_frag_alloc(&queue->pf_cache,
--			sizeof(*c->r2t_pdu) + hdgst, GFP_KERNEL | __GFP_ZERO);
-+			ALIGN(sizeof(*c->r2t_pdu) + hdgst, 8),
-+			GFP_KERNEL | __GFP_ZERO);
- 	if (!c->r2t_pdu)
- 		goto out_free_data;
- 
++	if (req->sg_cnt > BIO_MAX_VECS) {
++		req->error_loc = offsetof(struct nvme_rw_command, length);
++		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
++		goto out;
++	}
++
+ 	if (data_len >
+ 	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
+ 		req->error_loc = offsetof(struct nvme_rw_command, length);
 
 
