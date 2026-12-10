@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917489;
-	b=a+sXL1ETSutvRULy53aFcLzmZyK2iKSrZrXYNEEy4hu57SuLkxleuCEpTN25dC0iJ6AO
-	 VLvspO2HM8ZcV6EXNrWblomlQGQTN0JDXMTSxhgWO8EmEo+BkkCcDM4kJWC6RXPUhK0x2
-	 NUCqYufxWioXcR0rXuLFrUUI0KOmZTYfFPQKfq6Luz0jINcSBzKUH0WEDbfeEC13Bq0Au
-	 69B47hDcxd4cp/W22YPM0ojtLzOuRrALO//JU0PPUHAtyMCNVIS13C+oz5Rtda4c0OtXA
-	 4ZqYlpQ9NG5wJg3v23XgqDhy77fgIFuvujG+fwgmJssRFCmkERLQL8Q3flVKg2CmVHg==
+	t=1796917492;
+	b=pFULiTjzJY1Wdcph+Tcav6gpHzq+ZRj9PH9vlVnkTIhnoGocRnZ0K5xAEfxYoFZ1IAq+
+	 E/hUj4dIKvTcXmn+eM32yJ/e8msxou2I7gUrOLvg8KR7vEEgX8RpgnEiGOrpX67floLK4
+	 txQJrRoXOCJkMYQvAclEJf4po29Q1HRUEr63KRMuz2O90R31+fgw8hMpsHtXqEtHSLYtu
+	 U6mlPY/QLCInO8t2lGwJtz8XMb+iJxf1SeJpvxTYDIOUwFiRXtqXIFW0uOh8RqtoKO74T
+	 D20bKp9wsivbNfJ8nJ7p5sMeo1k8l9IQ2lTrIR5b1L/IEr0cPdUpuCE3CyKkfAwaa3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917492;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1ftX2TTEKdTUcac5iDQvNygA0REp4so7tw4s5zceF8E=;
-	b=2bd4ryKICREkyLesiYKPYBpSTmzoW8CXBrq/nZaoaYKZ/gjStjWRdFPAtPGN6s44vgI1
-	 sIaSQhpUrEEp9RikYUdtNwV8Si7NlBwuzFq65lVXggbn24cerCFFE6KILdppyUyra98YN
-	 2SQd58fnaDzTIBV/S6Sr3+5EdqkgM7+8EDFFBSS7wfG7fxRe0yws2OTM2NcFUBONElLet
-	 YlQFbXzy5CDn6rdf6XWPBJn/51aBy4N9lRIK3caxzoyLG+812gLiqACQw/pKf1MPCPg+T
-	 z4+W01Gilmjd3VMwP4JEjFqb9R53kL3kyNK9t7X9UpbQN5f9vSM0IC/BshBZ/jeipSw==
+	bh=P3QT9NTDc6BNnl1zj29hmbehaH/To/2/zeSM2cIA+l8=;
+	b=UjG9kp9dKuwR5RROUVuRaoKpZPyjn+OJHSeOAsej5LeMIDw8ahQ16sgqyFr4TvrkFHY4
+	 bel/ZCsAiMlrLeQIVO+77ec4NW++FKVZ3EPFgbSpZ/KnLXPwlP9kql94oVKW9SOCjMAgw
+	 YzxUAejY4Xs+pPcfmhp0T0Y1+fxXfCknLKCSM1a+nSdh2oeaoz7ItIwZQpzBHlQGWWBEJ
+	 RAXntpDHyZndcS1swYdajlfzZRyrv2Nw3mZE82wbHB3pm9hZ4vmZxWVp6b9/+a6CHViAu
+	 mUzbPUduKO4iLBsnPV/RUCX0sfzvRz/hnf/yblNTGWKKXcfnn+tlzDXS6Y9FiXopG5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpoDXLkO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WZ5+skAb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D35F606A31A;
-	Thu, 10 Dec 2026 15:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4907E606A31A;
+	Thu, 10 Dec 2026 15:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dpoDXLkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC9581F0092B;
-	Thu, 10 Dec 2026 15:44:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WZ5+skAb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941AE1F0092B;
+	Thu, 10 Dec 2026 15:44:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796917489;
-	bh=1ftX2TTEKdTUcac5iDQvNygA0REp4so7tw4s5zceF8E=;
+	s=korg; t=1796917492;
+	bh=P3QT9NTDc6BNnl1zj29hmbehaH/To/2/zeSM2cIA+l8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dpoDXLkO2ps8QdUvootj1UH6v+0F55SbyozXmx5rUFH6OXFzAH5hADYNkcuneJyvk
-	 mruYGGx3Vzm13fdd2AvrohROtXFjhh4UPz7vJAfJ1kYFxcaPQgSEAqRXEnvMTKyDQR
-	 RVkUyifCkxujOAtwGNGG5emR7hUMO8VxsXpT/Ku8=
+	b=WZ5+skAbpBfr0jgWwJKHF9QKetgOYC+jivQMGLg2p29ox19V5ec4GO5EoPq8sVQkY
+	 OumLnZo9M5I9Ylfql6QutT590ImHj/C/+uoaI2sc90czvFRcUWGtUHyk7notfiBqBq
+	 AMsnlC3kFZgiYhchb0PwCiIImPcREvZwdBvFTRwo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 248/443] gpiolib: fix GPIO descriptor leak in gpiod_get_array()
-Date: Thu, 10 Dec 2026 14:37:31 +0100
-Message-ID: <20261210134026.717066007@linuxfoundation.org>
+Subject: [PATCH 6.1 249/443] gpiolib: fix fast-path cancellation in gpiod_get_array()
+Date: Thu, 10 Dec 2026 14:37:32 +0100
+Message-ID: <20261210134026.743020321@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134019.829754986@linuxfoundation.org>
 References: <20261210134019.829754986@linuxfoundation.org>
@@ -71,133 +71,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit b2a161687acdc297aa91fec7fa0966b5aecf0d16 ]
+[ Upstream commit 51c85306270972f672737dc5e28332e2b41b26f1 ]
 
-In gpiod_get_array(), descs->ndescs is used as the loop induction
-variable and is only incremented at the end of each iteration. When
-krealloc() fails on the first iteration (when index is 0),
-descs->desc[0] has already been acquired via gpiod_get_index(), but
-descs->ndescs is still 0. Consequently, gpiod_put_array() frees descs
-without releasing descs->desc[0], leaking the descriptor.
+In gpiod_get_array(), when a pin on the same chip is not in hardware
+order and the preceding pins form a contiguous block, the fast path is
+cancelled by setting array_info to NULL. However, descs->info was
+already populated with the array_info pointer during the first
+iteration, leaving descs->info pointing to the aborted array_info.
+Consequently, subsequent array operations still use the fast path with
+remaining bits set in the masks and wrong hardware pin numbers.
 
-Fix this by using a dedicated loop induction variable and incrementing
-descs->ndescs immediately upon storing the retrieved descriptor.
-Additionally, since the fast-path array_info setup only executes for the
-first element (index 0), simplify the bitmap_set() calls to start at bit
-0 for count bits instead of calculating offsets from the loop index.
+Clear descs->info alongside array_info when cancelling the fast path so
+callers do not erroneously use the aborted array_info.
 
-Fixes: bf9346f5d47b ("gpiolib: Identify arrays matching GPIO hardware")
+Fixes: c4c958aa64f3 ("gpiolib: Fix array members of same chip processed separately")
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-1-bb47ad58642d@gmail.com
+Link: https://patch.msgid.link/20261105-b4-gpiolib-free-v3-2-bb47ad58642d@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adapted the fix to the older gpiod_get_array() (gc/gpio_chip_hwgpio, kzalloc+memcpy) and reduced the memcpy size by one entry since ndescs is now incremented early. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 42 +++++++++++++++++-------------------------
- 1 file changed, 17 insertions(+), 25 deletions(-)
+ drivers/gpio/gpiolib.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 8e7cc12c55471..6fcce2c52d994 100644
+index 6fcce2c52d994..f413a8a638022 100644
 --- a/drivers/gpio/gpiolib.c
 +++ b/drivers/gpio/gpiolib.c
-@@ -4263,21 +4263,21 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 	if (!descs)
- 		return ERR_PTR(-ENOMEM);
- 
--	for (descs->ndescs = 0; descs->ndescs < count; ) {
--		desc = gpiod_get_index(dev, con_id, descs->ndescs, flags);
-+	for (int i = 0; i < count; i++) {
-+		desc = gpiod_get_index(dev, con_id, i, flags);
- 		if (IS_ERR(desc)) {
- 			gpiod_put_array(descs);
- 			return ERR_CAST(desc);
- 		}
- 
--		descs->desc[descs->ndescs] = desc;
-+		descs->desc[descs->ndescs++] = desc;
- 
- 		gc = gpiod_to_chip(desc);
- 		/*
- 		 * If pin hardware number of array member 0 is also 0, select
- 		 * its chip as a candidate for fast bitmap processing path.
- 		 */
--		if (descs->ndescs == 0 && gpio_chip_hwgpio(desc) == 0) {
-+		if (i == 0 && gpio_chip_hwgpio(desc) == 0) {
- 			struct gpio_descs *array;
- 
- 			bitmap_size = BITS_TO_LONGS(gc->ngpio > count ?
-@@ -4292,7 +4292,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 			}
- 
- 			memcpy(array, descs,
--			       struct_size(descs, desc, descs->ndescs + 1));
-+			       struct_size(descs, desc, descs->ndescs));
- 			kfree(descs);
- 
- 			descs = array;
-@@ -4305,49 +4305,41 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
- 			array_info->desc = descs->desc;
- 			array_info->size = count;
- 			array_info->chip = gc;
--			bitmap_set(array_info->get_mask, descs->ndescs,
--				   count - descs->ndescs);
--			bitmap_set(array_info->set_mask, descs->ndescs,
--				   count - descs->ndescs);
-+			bitmap_set(array_info->get_mask, 0, count);
-+			bitmap_set(array_info->set_mask, 0, count);
- 			descs->info = array_info;
- 		}
- 		/* Unmark array members which don't belong to the 'fast' chip */
- 		if (array_info && array_info->chip != gc) {
--			__clear_bit(descs->ndescs, array_info->get_mask);
--			__clear_bit(descs->ndescs, array_info->set_mask);
-+			__clear_bit(i, array_info->get_mask);
-+			__clear_bit(i, array_info->set_mask);
- 		}
- 		/*
- 		 * Detect array members which belong to the 'fast' chip
- 		 * but their pins are not in hardware order.
- 		 */
- 		else if (array_info &&
--			   gpio_chip_hwgpio(desc) != descs->ndescs) {
-+			   gpio_chip_hwgpio(desc) != i) {
- 			/*
- 			 * Don't use fast path if all array members processed so
- 			 * far belong to the same chip as this one but its pin
+@@ -4326,6 +4326,7 @@ struct gpio_descs *__must_check gpiod_get_array(struct device *dev,
  			 * hardware number is different from its array index.
  			 */
--			if (bitmap_full(array_info->get_mask, descs->ndescs)) {
-+			if (bitmap_full(array_info->get_mask, i)) {
+ 			if (bitmap_full(array_info->get_mask, i)) {
++				descs->info = NULL;
  				array_info = NULL;
  			} else {
--				__clear_bit(descs->ndescs,
--					    array_info->get_mask);
--				__clear_bit(descs->ndescs,
--					    array_info->set_mask);
-+				__clear_bit(i, array_info->get_mask);
-+				__clear_bit(i, array_info->set_mask);
- 			}
- 		} else if (array_info) {
- 			/* Exclude open drain or open source from fast output */
--			if (gpiochip_line_is_open_drain(gc, descs->ndescs) ||
--			    gpiochip_line_is_open_source(gc, descs->ndescs))
--				__clear_bit(descs->ndescs,
--					    array_info->set_mask);
-+			if (gpiochip_line_is_open_drain(gc, i) ||
-+			    gpiochip_line_is_open_source(gc, i))
-+				__clear_bit(i, array_info->set_mask);
- 			/* Identify 'fast' pins which require invertion */
- 			if (gpiod_is_active_low(desc))
--				__set_bit(descs->ndescs,
--					  array_info->invert_mask);
-+				__set_bit(i, array_info->invert_mask);
- 		}
--
--		descs->ndescs++;
- 	}
- 	if (array_info)
- 		dev_dbg(dev,
+ 				__clear_bit(i, array_info->get_mask);
 -- 
 2.53.0
 
