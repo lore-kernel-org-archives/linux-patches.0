@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911543;
-	b=1j96CRO09Fj1K5cGzrW3lv1Jek+OBej6kbhAlm6bkB/1khAbJ9npz98xQ+kfAYJKqK3J
-	 b4TsB9+BzDUxxi8uxXh+V/H+wj7ypjUe5j3ijw390xtRPLV31hs3qFU+jEVpLUeXa1P9O
-	 Abz69dagR5evFhWBjzT06eJ9t4imqNoA14OHslj1WUjpdA4oY5VDNDTAXA+HjqHJrwXOp
-	 mKvXJNzUI1XHWye5pfTwsojNKI8U6A+wqD+lYWOdID11MJ1bQdIr7E6mbnfAI2qRsCowf
-	 WkUPMTR6ngpJ0Mjh1x3+CM9Sro7UhNq1lAvUv5dsfVsBXv2oGamwF3KAWj8hVGlXi0A==
+	t=1796911546;
+	b=Pi+idCsBuSM5wlWyprKgg7w2GLmaKRbjq3jzOVIv0H/y8vQqvbeM2/jLt4+sVOMNx3Aq
+	 HcLzuscnfYq+9P5HXfRJbGS8pcmGC4NO9U3rETxRV1UUX8bOh+FvNRaC1jPAhw6w9g6wA
+	 jP7Fwkd0pB2bkoEPCqJjTTLP1tAAm51y59CNfl7nssGvykQs3ABnwLPoOtS5O0f7sMT74
+	 aiS7CcalZMWeOABpwPzJXzJWiiC5cnIYvI+x0yZu1qHLH0MCuL214sXWZwWetDW4YEiES
+	 uxo/gZTjwM9jR0YrXhiraVKO5DfXBy8yZc28Q41hTNW0I3BSoJuwesRYz6o6LHOLRSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wPhdnlpBCgXTMXlWsnEqVuGMYg3sdGM2cxtHg2rid/k=;
-	b=3R8pxN3YYv2qFc/eqIf+XoSUaJqVDOdEZ4/8FtbXq7K33wUCl/tov2kIN0nDmK0gErBG
-	 i59jjwHxVWGCrf8REKLoHw5JnYSPBO64YzD/2+KM/Xggh5eyUF5xfNYu11f0OxJWgkGuS
-	 QH0We6x+wrGKbH5l+7R00RpEPlCyP5nagQspc+Fw+Fs7MNWUYBqvQNy7miTsAfv+XU5u0
-	 ciQIFRWcoBGk2seb7t4Y9x9grBHm4Y1jfs8sKUjyZrIUCE4+gWi3nxZSkOhVP8UTVljM0
-	 0Vdl43/HDKiUJBOolK+Sap9KkHYN5yaNfUBHxPmGcni+ZO1lbdxTtDHhypJ6YPGGvmg==
+	bh=xzQeR51vXhoB7Uj5XSpA2Ekco3T3zw/JFXgxsa9smPM=;
+	b=QtUySGupC4RxHLGqUJA5kt62ZOtq3QZLNbmQB/sDI/WVs01YGCtw+sfJ71viLawS4TTY
+	 OXub9jIs4dI2CeUIXyx2a7+7p8xrJ1YTMs/oyVU7cjstiHw9wIH2pPnL+lwm4HEdXjnM5
+	 c1Z+9dgCctIGBLFNU3Nze4LpqNGctS1oned2dEm38rpM1LOnK5JQVj3ge+YcK+bodeSLA
+	 0bevBiFvWAG5CSpEeSelDcTjO+WfYXkjLhOLym2nvapvQ2oVSeUhx1eXYyilKfQU4D3yg
+	 RtO/9OC9NNx5u56yyVyTOLu94pWstQSE0cLtApdFBCxFFFB6147lQfJOj+nJmPRikyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Ks2/BSNq";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0SElHmt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D69C606A338;
-	Thu, 10 Dec 2026 14:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50396606A338;
+	Thu, 10 Dec 2026 14:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ks2/BSNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22231F00AC7;
-	Thu, 10 Dec 2026 14:05:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0SElHmt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A78E71F00AC7;
+	Thu, 10 Dec 2026 14:05:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911543;
-	bh=wPhdnlpBCgXTMXlWsnEqVuGMYg3sdGM2cxtHg2rid/k=;
+	s=korg; t=1796911546;
+	bh=xzQeR51vXhoB7Uj5XSpA2Ekco3T3zw/JFXgxsa9smPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ks2/BSNqT8rQ0lEij8Qc6LGcVNg6Ow7jRvtvz99SDw6lzIcQah1V0Tnkq7mX9yUcs
-	 DUKKovUrbfmIXSeFy60mHdtXjKUlpRInGJiQPsApoD3JNFVZb+tP04rGecYt1SAe5d
-	 zGZQmRNYEjzOcs++MUSILmOp+RyFbKccDOCTlgTg=
+	b=o0SElHmt5QTH0Dqcg4sTj1LL1sxGuk6tmG/ZQERMgSUJWuQyEa22eF3xfCTYHiR6b
+	 as1G1HqpVYHGHrKmufvm8+8VjHhyOCZ306A3jyRCQ+mIoJUS6HARyTGQ3e54go0hAs
+	 BQw95PsPw6NqWu/xg9Xefu4Vu8F5XopBChltWYvY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Romain Gantois <romain.gantois@bootlin.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Josef Bacik <josef@toxicpanda.com>
-Subject: [PATCH 7.3 504/509] usb: typec: mux: tusb1046: fix oops on accessory modes
-Date: Thu, 10 Dec 2026 14:40:51 +0100
-Message-ID: <20261210134036.717224413@linuxfoundation.org>
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Subject: [PATCH 7.3 505/509] usb: typec: tcpm: dont wait for the VDM discovery work
+Date: Thu, 10 Dec 2026 14:40:52 +0100
+Message-ID: <20261210134036.743134714@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -71,62 +71,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Josef Bacik <josef@toxicpanda.com>
 
-commit 0baf734efbcc833225e087a4b71bce5c9f402beb upstream.
+commit b1c46affc9961efabd8548013cd4197688ee489e upstream.
 
-typec_set_mode() passes a state without an alternate mode, and the USB
-and accessory modes (TYPEC_MODE_USB2 ... TYPEC_MODE_DEBUG) start at
-TYPEC_STATE_MODAL like the states of the alternate modes. TCPM and UCSI
-set TYPEC_MODE_AUDIO or TYPEC_MODE_DEBUG when such an accessory is
-attached. tusb1046_mux_set() then reads state->alt->svid: plugging in an
-analog audio adapter is a NULL pointer dereference.
+mod_vdm_discovery_cancel_delayed_work() calls kthread_cancel_work_sync()
+with port->lock held, and tcpm_vdm_discovery_work() starts by taking
+that lock.  This is fine as long as the caller runs on the kthread
+worker of the port, like the work.  But tcpm_reset_port() is also
+reached from tcpm_tcpc_reset(), which tcpci_irq() calls from its
+interrupt thread.  If the work is running, it waits for the lock while
+the holder of the lock waits for the work.
 
-The numbers must not reach the switch either: TYPEC_MODE_AUDIO has the
-value of TYPEC_DP_STATE_D. Without an alternate mode connect the
-SuperSpeed lanes for TYPEC_MODE_USB3 and disconnect them for the rest.
+Use a flag instead, protected by port->lock, which is set when the work
+is scheduled and cleared when it is cancelled.  The work returns at once
+if the flag is not set.
 
-Fixes: 7c561b8c3e83 ("usb: typec: mux: Add support for the TUSB1046 crosspoint switch")
+tcpm_unregister_port() calls tcpm_reset_port() after it has destroyed
+the worker.  Commit 98d00deb6ae4 ("usb: typec: tcpm: fix use-after-free
+of the kthread worker on port unregister") put a test of port->wq in
+front of the cancel for that case.  Nothing is cancelled any more, so
+the test goes.
+
+Fixes: 205dc9cb39f5 ("usb: typec: tcpm: implement retry mechanism for Discover Identity VDMs")
 Cc: stable <stable@kernel.org>
-Cc: Romain Gantois <romain.gantois@bootlin.com>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: Badhri Jagan Sridharan <badhri@google.com>
 Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-15-b9751ddb9c7c@linuxfoundation.org
+Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Link: https://patch.msgid.link/20261027-llm-usb-v1-11-b9751ddb9c7c@linuxfoundation.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/typec/mux/tusb1046.c |   14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ drivers/usb/typec/tcpm/tcpm.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/typec/mux/tusb1046.c
-+++ b/drivers/usb/typec/mux/tusb1046.c
-@@ -43,11 +43,17 @@ static int tusb1046_mux_set(struct typec
- 	struct tusb1046_priv *priv = typec_mux_get_drvdata(mux);
- 	struct i2c_client *client = priv->client;
- 	struct device *dev = &client->dev;
-+	unsigned long req = state->mode;
- 	int mode, val, ret = 0;
- 
--	if (state->mode >= TYPEC_STATE_MODAL &&
--	    state->alt->svid != USB_TYPEC_DP_SID)
--		return -EINVAL;
-+	if (req >= TYPEC_STATE_MODAL) {
-+		/* USB and accessory modes: not the DP pin assignments */
-+		if (!state->alt)
-+			req = req == TYPEC_MODE_USB3 ? TYPEC_STATE_USB :
-+						       TYPEC_STATE_SAFE;
-+		else if (state->alt->svid != USB_TYPEC_DP_SID)
-+			return -EINVAL;
-+	}
- 
- 	dev_dbg(dev, "mux mode requested: %lu\n", state->mode);
- 
-@@ -60,7 +66,7 @@ static int tusb1046_mux_set(struct typec
- 		goto out_unlock;
+--- a/drivers/usb/typec/tcpm/tcpm.c
++++ b/drivers/usb/typec/tcpm/tcpm.c
+@@ -539,6 +539,7 @@ struct tcpm_port {
+ 	struct kthread_work enable_frs;
+ 	struct hrtimer vdm_discovery_timer;
+ 	struct kthread_work vdm_discovery_work;
++	bool vdm_discovery_armed;
+ 	bool state_machine_running;
+ 	/* Set to true when VDM State Machine has following actions. */
+ 	bool vdm_sm_running;
+@@ -1753,15 +1754,20 @@ static void mod_enable_frs_delayed_work(
  	}
+ }
  
--	switch (state->mode) {
-+	switch (req) {
- 	case TYPEC_STATE_USB:
- 		mode = TUSB1046_CTLSEL_USB3;
- 		break;
++/*
++ * Called with port->lock held, which the work takes, and not only from the
++ * worker: the work cannot be waited for.  It does nothing unless it is armed.
++ */
+ static void mod_vdm_discovery_cancel_delayed_work(struct tcpm_port *port)
+ {
+ 	hrtimer_cancel(&port->vdm_discovery_timer);
+-	if (port->wq)
+-		kthread_cancel_work_sync(&port->vdm_discovery_work);
++	port->vdm_discovery_armed = false;
+ }
+ 
+ static void mod_vdm_discovery_delayed_work(struct tcpm_port *port, unsigned int delay_ms)
+ {
++	port->vdm_discovery_armed = true;
++
+ 	if (delay_ms) {
+ 		hrtimer_start(&port->vdm_discovery_timer, ms_to_ktime(delay_ms), HRTIMER_MODE_REL);
+ 	} else {
+@@ -7280,6 +7286,10 @@ static void tcpm_vdm_discovery_work(stru
+ 
+ 	mutex_lock(&port->lock);
+ 
++	if (!port->vdm_discovery_armed)
++		goto unlock;
++	port->vdm_discovery_armed = false;
++
+ 	tcpm_log_force(port, "%s state [%s]", __func__,
+ 		       vdm_discovery_state_strings[port->vdm_discovery_state]);
+ 
 
 
