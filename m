@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915634;
-	b=x4M1b0Q+YRqmZumDwxrj9fJw5bD7VpBTz/wxbSojbB8fudGC6dSX9b0la2w9jZbhQTnP
-	 gDsR5jjuk0tzxW/CFHFK1NZA3xJfJi/DIrZodGvbpcAQ3gr6bqfr6EqFm/E/f4056nr77
-	 /Agvr1bsR0Iuy01QGfyO/40mOQAKA0U+qjTCL18i33v6DqRZ1e39glwedwUlVH16wqM5l
-	 XjufYWNZR9asEQTCqJ1S2P/dFrjlcjI3c4DXDIFP5lOmHlXskVCBFo+SQfQ/XCGAF0u46
-	 ptrEsl2J3FJAGeZy3dI0pmeKokyRmbVd0a+vyLubjdt8vPny6TjrwNQ4SxS9kL0ypbQ==
+	t=1796915637;
+	b=DNmzR96yjFsp2ykCBD0NrepfzRLzH52PoGV98WaB59ioe95zQmWmlE60JmL361FHmgYG
+	 baM0t4B3ZM9gzB+lOGG1gPOtl5CfuCJsmMU1BtWeuzRV1l/wBM/7A/ickxcD+nNJSM/BN
+	 LvMaSr5rGXCdcS2hVbzrMzWZXsWQ1XR6hTW6sqhaMsP9DCtmZhk9OPkt0CKTQhWzZNydd
+	 SDhx4y2ykR3cTkTl5qn1vyN9d2dLsX8QqWFKZSv2Zm7/Uv0xGund3Zj+doUfI/NDbpxyW
+	 fHGTs1Jb/gYGO7EZXGBc2dvVDzpuV56RNV8gUXFXVbEvu7at6WTBzVfT2CGO4FtGEiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915637;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UAFrtW0JVIIAd1/w+PSi8pmeda4kfvwMyQ/peiN01hk=;
-	b=Czh008hCZtF014IfhMhSkbyvHCIAvpxgpTGVhO6Y59Dsu9GqHnqYqGPQnE7Nau8knnHM
-	 YeK8XCHgSfYwi1Tv1Dns2iP42mWWtVvwmdjVcwXfhrr5t4gx5OpMFs1QpO8fqHOaHy/Cn
-	 kq3U/OSmaWYIgVFZmrKBhpyC2Rz5UPe7PUHFZyaw+3XZyukk0a0vjvjt3A8EAp7bpc//x
-	 zNQRN+YMveGj/TDTlYXdkU47PlxHSChQdkTEfYv+7O9QpNLjdjvtQYl6nXoDRCIlE9Zaz
-	 gPuVPn4cj9tx5dtiNAaSfKq1wi2ZPsXNx/eShadLGlmEiYIFaDhXxR91uhJErK5Nd3A==
+	bh=iONZc2Hu/l1CCgiYfFkBpmP7pL+KChrjEWm+rMM+zyA=;
+	b=U8ulbF3pRDUszhkXhLPQLWvbKE6AP3ku/tVoMM6KQYT+nwMbZ8IyDwx5TGWsG+6qEZev
+	 UHxJv03FuGYqk5vnjM8G5wVmzkUplFmhJ9yO+ygNe5IpIWMqm2tPH4DmrLOOHYV+hm5Gj
+	 hOPzBgEh0C6yc5L9U6zfL0yRlcLMnQO4TMkTq+sgx619N0hqfkx0++vP7bSBQs+Snw7V7
+	 sYifiej0KYhR9cSanQMfOVaBuveJUKrJCRZf37ea1W0uAVtctw4DmF8ihynGjBdz8WQ7w
+	 oD/jMDdRozwU9UqLmEMoRWYnnPP0TwYvjwmhCpaU6qg8XlB+AtEkrpZawNcmoi+siFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aQeR7qHY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Po0tCxD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7AA606A31A;
-	Thu, 10 Dec 2026 15:13:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06245606A31A;
+	Thu, 10 Dec 2026 15:13:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aQeR7qHY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1F51F0092B;
-	Thu, 10 Dec 2026 15:13:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Po0tCxD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3C81F00936;
+	Thu, 10 Dec 2026 15:13:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915634;
-	bh=UAFrtW0JVIIAd1/w+PSi8pmeda4kfvwMyQ/peiN01hk=;
+	s=korg; t=1796915636;
+	bh=iONZc2Hu/l1CCgiYfFkBpmP7pL+KChrjEWm+rMM+zyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aQeR7qHYutgYv4C8jG1QEqYEDpcpDshmdoBhwyD6J8gUt66/bV7Z5djrtB83iQDXW
-	 ahDxOZ2L9hsq24cACwjfEyqz1GeJzFTPU9FtrmW+u41yngWnOiXKonlSbM2mof0xcA
-	 CKHyFvun5yT5itYZxqyzqkqKLJfNehLet6vbRExU=
+	b=0Po0tCxDRZRAiuFSHDCzjgGifVPkz6TOQ7dDkNUq3U3tEQmhs3srzr75qC3dvXnAC
+	 MMb5wOk0owEiUNc27PGdjPI4L51USDI6YMySscsZI++YL07j0hN8TLRRRgW1IeRGlV
+	 VwE25u3CN+xb8Q9qiO2YbZbDcyp/cz5PD8gfkqvU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	David Lee <david.lee@trailofbits.com>,
-	Sven Eckelmann <sven@narfation.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 065/502] batman-adv: reject unrepresentable multicast TVLV offsets
-Date: Thu, 10 Dec 2026 14:33:33 +0100
-Message-ID: <20261210134024.899342065@linuxfoundation.org>
+Subject: [PATCH 6.6 066/502] sctp: use skb_set_transport_header_careful() in sctp_v6_err()
+Date: Thu, 10 Dec 2026 14:33:34 +0100
+Message-ID: <20261210134024.926898361@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,94 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Eric Dumazet <edumazet@kernel.org>
 
-[ Upstream commit f12c2de4f542e3220e17e0606f492110064f04cb ]
+[ Upstream commit 13391f1a8c584e7c1addaea3fd47105d92cc724c ]
 
-The network and transport header fields in struct sk_buff are 16-bit
-offsets from skb->head, and U16_MAX is reserved as the unset transport
-header value. batadv_tvlv_call_handler() sets both fields from a received
-multicast TVLV without checking whether the TVLV end is representable.
+skb->transport_header is a 16-bit offset from skb->head, and U16_MAX is
+reserved as the "not set" value. skb_set_transport_header() silently
+truncates an offset that does not fit.
 
-If the end offset exceeds the field's range, skb_set_transport_header()
-truncates it so that the transport header precedes the network header.
-The negative difference is then returned by skb_network_header_len() as
-a large u32. batadv_mcast_forw_packet() consequently accepts an oversized
-multicast tracker and accesses memory beyond the skb data.
+sctp_v6_err() stores @offset, computed by icmpv6_notify() from the
+extension headers of the packet embedded in an ICMPv6 error. Should
+the value be truncated, sctp_err_lookup() would read the SCTP header
+at the wrong place.
 
-Add skb_set_transport_header_careful(), an offset-aware counterpart to
-skb_reset_transport_header_careful(), which validates the final
-head-relative offset before assigning it. Use the new helper in
-batadv_tvlv_call_handler() and reject unrepresentable TVLVs before
-setting the network header.
+Since commit 3744b0964d52 ("ipv6: Implement limits on extension header
+parsing") a single chain is bounded to IP6_MAX_EXT_HDRS_CNT headers
+(24576 bytes), so this needs a large skb->data - skb->head on top of it,
+for instance after several nested decapsulations, each of them possibly
+pulling its own extension header chain, since @offset is relative to
+the IPv6 header embedded in the ICMPv6 error. No reproducer was written,
+this is hardening.
 
-Fixes: 07afe1ba288c ("batman-adv: mcast: implement multicast packet reception and forwarding")
+Use skb_set_transport_header_careful() and ignore the ICMPv6 error if
+the offset can not be stored. Do this before changing the network
+header, so that nothing has to be restored on failure.
+
+Fixes: 1a37e412a022 ("net: Use 16bits for *_headers fields of struct skbuff")
 Cc: stable@vger.kernel.org
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Co-developed-by: David Lee <david.lee@trailofbits.com>
-Signed-off-by: David Lee <david.lee@trailofbits.com>
-Acked-by: Sven Eckelmann <sven@narfation.org>
-Link: https://patch.msgid.link/20260817084955.944189-1-david.lee@trailofbits.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 13391f1a8c58 ("sctp: use skb_set_transport_header_careful() in sctp_v6_err()")
+Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261113124625.4010206-5-edumazet@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/skbuff.h | 24 ++++++++++++++++++++++++
- net/batman-adv/tvlv.c  |  5 ++++-
- 2 files changed, 28 insertions(+), 1 deletion(-)
+ net/sctp/ipv6.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index 8e61f86133c0c..dc8d0ab5fd1e4 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -2931,6 +2931,30 @@ static inline void skb_set_transport_header(struct sk_buff *skb,
- 	skb->transport_header += offset;
- }
- 
-+/**
-+ * skb_set_transport_header_careful - conditionally set transport header
-+ * @skb: buffer to alter
-+ * @offset: offset to add to skb->data
-+ *
-+ * Hardened version of skb_set_transport_header().
-+ *
-+ * Returns: true if the operation was a success.
-+ */
-+static inline bool __must_check
-+skb_set_transport_header_careful(struct sk_buff *skb, const int offset)
-+{
-+	long thoff = skb->data - skb->head + offset;
-+
-+	if (unlikely(thoff != (typeof(skb->transport_header))thoff))
-+		return false;
-+
-+	if (unlikely(thoff == (typeof(skb->transport_header))~0U))
-+		return false;
-+
-+	skb->transport_header = thoff;
-+	return true;
-+}
-+
- static inline unsigned char *skb_network_header(const struct sk_buff *skb)
- {
- 	return skb->head + skb->network_header;
-diff --git a/net/batman-adv/tvlv.c b/net/batman-adv/tvlv.c
-index cc66e231ccb8a..0af30c7653773 100644
---- a/net/batman-adv/tvlv.c
-+++ b/net/batman-adv/tvlv.c
-@@ -420,8 +420,11 @@ static int batadv_tvlv_call_handler(struct batadv_priv *bat_priv,
- 			return NET_RX_SUCCESS;
- 
- 		tvlv_offset = (unsigned char *)tvlv_value - skb->data;
-+		if (!skb_set_transport_header_careful(skb,
-+						      tvlv_offset + tvlv_value_len))
-+			return -EINVAL;
-+
- 		skb_set_network_header(skb, tvlv_offset);
--		skb_set_transport_header(skb, tvlv_offset + tvlv_value_len);
- 
- 		return tvlv_handler->mcast_handler(bat_priv, skb);
- 	}
+diff --git a/net/sctp/ipv6.c b/net/sctp/ipv6.c
+index 819930cc4207c..7f0081ec62f66 100644
+--- a/net/sctp/ipv6.c
++++ b/net/sctp/ipv6.c
+@@ -172,8 +172,11 @@ static int sctp_v6_err(struct sk_buff *skb, struct inet6_skb_parm *opt,
+ 	/* Fix up skb to look at the embedded net header. */
+ 	saveip	 = skb->network_header;
+ 	savesctp = skb->transport_header;
++	if (unlikely(!skb_set_transport_header_careful(skb, offset))) {
++		__ICMP6_INC_STATS(net, __in6_dev_get(skb->dev), ICMP6_MIB_INERRORS);
++		return -EINVAL;
++	}
+ 	skb_reset_network_header(skb);
+-	skb_set_transport_header(skb, offset);
+ 	sk = sctp_err_lookup(net, AF_INET6, skb, sctp_hdr(skb), &asoc, &transport);
+ 	/* Put back, the original pointers. */
+ 	skb->network_header   = saveip;
 -- 
 2.53.0
 
