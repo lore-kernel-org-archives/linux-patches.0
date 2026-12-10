@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913718;
-	b=fPKTHPry3Hdet2Indw4QBVTs7BHwa/6TlQkqEViyALmQ2+kwzrCsOGaXGP7NoMocVk19
-	 is8RADVk2mHTcjwkbl0lrawzbuQO5MGRzLj79Ny2iowMnjPqBhYQ4Tpx5aDvVwZjhs5mM
-	 EKCFpibE2ryNdrz5Zrq1+ZVa3dj4iUWKpfzeLt1H8VdVoGbJFbH8olbMusBHw1eZslNMh
-	 FaQvDu/eaKnI7pJ8dbxKVPm5WaAI8sj1k63Rd579BJbPZm6bIhroHWmAcFgUe/WDoxwqe
-	 qyNi6H9tq5AnVchSDcF91OougQu1fbjKO2bbDl4HMNKQfawaH+Wuz5TCFxEHXwBBrDQ==
+	t=1796913721;
+	b=dH+CKqt0DL2fheGlVDPFNSqpBZpRY+qejRIfj5s3XUGoFGqJLNf3fmuMysqWGSk7loui
+	 rb7d0mfDwk98yRM1FsX+6jTJvW5CeUQoUeyY5HLBdL3RMP3aeKHK7n02Z1dfx1SWlDB1L
+	 8nFnO/qGuRTJ4BiBLhLqow2wecPv5IRYoG675WKY257f868l9nxQiZch6UQJFb7EMJopg
+	 k/WyNcHoS+n6mTdXqzrOifoUe/FmA3QbMwvc09qC/V7zvkvlmYVOD6iw4aUuZgstfTih+
+	 IZ+6I0+itd5TePL4Hmi7nArqkDS3xCWKwhmGUqt833vxy1TdZ2OvZPaGW9TwUyKEJZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913721;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JRBXU/DEIx15kLO4pON12qWdNv1lpramJDoxy6T70r8=;
-	b=rpb2N+4yksWzdb4tVlx/5bL8x62Yv0aXk8PL4ZpbmU0/5jdx8KkWClIg+MFI0XOFN0dG
-	 C3tFDQxvU1kwD3jTmBbGTya0ZqG2fU+UOMpP69hE/3dEx+i0w5+NaCjhBjiCma6QJJTiM
-	 zJvpdLxqoSvX7n+YHZxYPHR97kKcychkZ94oN2yQkUKRZKxEJTRZY8DBc/cthB3iCJRym
-	 S6zvxPzUxV0N5cX918FrB/86EJbzbFBZyOgOjZ12kU/YcqUI0cv+EINDmMc4Qippxc3iM
-	 TinF5weSsosTGWYQaaMDNk2ozo0TsPrfYN3IEyQJdrYVHSJG/bWKKWVmjri8ckhxHTg==
+	bh=TziuMy47DoYd9CSKF6wABchfQEzsv6JLpfxp3xm4HrQ=;
+	b=wM6XLj9gBvnQ4m74HDo5p1CzegGbD4GqJzX1voMshgh6mQhTorZ0eMFeR+tcQFz1M9aB
+	 Qjww56S22WmfoSZgyHftBszmTovPmJdURVZxbMzTTYGT8JZ0VudqCQ1C+eP+WsCugUwYN
+	 JinORBp54RNApHkYCrHi5E+OTnb5qmitZ5S96UN/q/u7F9/ON2Us2ikGBDr/FAO06vapL
+	 +zY2Q/FcBC05noE9npOGSo8ViXhPNDh3ircTT+/tk3qHDkkL5Mo/GVH5WAVbsEKmtmSla
+	 zVb/GXJbA+sR2tmFnSOEEYUukQRGekRsIPuEltEdjabTfVT27zd9LBuYPjcDKH5qH8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ts8DkQPB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z1cK2BWY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC42A606A31A;
-	Thu, 10 Dec 2026 14:41:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9875606A32D;
+	Thu, 10 Dec 2026 14:42:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ts8DkQPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E0151F0092B;
-	Thu, 10 Dec 2026 14:41:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z1cK2BWY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 053981F00936;
+	Thu, 10 Dec 2026 14:42:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913718;
-	bh=JRBXU/DEIx15kLO4pON12qWdNv1lpramJDoxy6T70r8=;
+	s=korg; t=1796913721;
+	bh=TziuMy47DoYd9CSKF6wABchfQEzsv6JLpfxp3xm4HrQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ts8DkQPBsb0ubKa2iAapdhaC3gjdS3E45fVb9CMdpeDP8WFFJwR/lolFRum6Obkpm
-	 vC3qy5Kdfb2iNPvLSE/HlXAYfyH9BGOkyeJIyaAqUJtWyBwyaLVtby4R5RtLbIeYKP
-	 TBwS1CdMVXhHJMpbQ3Ny//b028Bo5CHQ+0JvboxE=
+	b=z1cK2BWY4oU/MhEcG9y1OGOTuZImM8jG8sNbkDt0feIkyRmUx419qJkZCqK2inKM2
+	 tjeH/vxMY/jVmg8ro4Emwc0qlKz4kvY5661d5pBPC3S7aXlpSBuOupUKv2czCei/ee
+	 iAPyOD6TmkFjiaR1/Fxff+fvl0TEePiNIf91tUWc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Benjamin Coddington <bcodding@redhat.com>,
 	Jeff Layton <jlayton@kernel.org>,
-	Christian Brauner <brauner@kernel.org>,
+	Chuck Lever <cel@kernel.org>,
 	Salvatore Bonaccorso <carnil@debian.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 004/592] NLM/NFSD: Fix lock notifications for async-capable filesystems
-Date: Thu, 10 Dec 2026 14:31:15 +0100
-Message-ID: <20261210134032.395643288@linuxfoundation.org>
+Subject: [PATCH 6.12 005/592] nfsd: fix FL_SLEEP being set unconditionally for all LOCK types
+Date: Thu, 10 Dec 2026 14:31:16 +0100
+Message-ID: <20261210134032.422206998@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -70,105 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Benjamin Coddington <bcodding@redhat.com>
+From: Jeff Layton <jlayton@kernel.org>
 
-commit 7e64c5bc497cf17872b38003307f320e8f077880 upstream.
+commit 246a90a5109bb2857db41f491277882ee2743b26 upstream.
 
-Instead of checking just the exportfs flag, use the new
-locks_can_async_lock() helper which allows NLM and NFSD to once again
-support lock notifications for all filesystems which use posix_lock_file().
+The FL_SLEEP guard uses lk_type & (NFS4_READW_LT | NFS4_WRITEW_LT) which
+computes lk_type & 7, non-zero for all valid lock types including
+non-blocking ones. This was introduced by commit 7e64c5bc497c
+("NLM/NFSD: Fix lock notifications for async-capable filesystems") when
+refactoring from per-case switch arms.
 
-Signed-off-by: Benjamin Coddington <bcodding@redhat.com>
-Link: https://lore.kernel.org/r/865c40da44af67939e8eb560d17a26c9c50f23e0.1726083391.git.bcodding@redhat.com
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: Christian Brauner <brauner@kernel.org>
+Replace the bitmask test with explicit equality checks.
+
+Fixes: 7e64c5bc497c ("NLM/NFSD: Fix lock notifications for async-capable filesystems")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Link: https://patch.msgid.link/20260611-nfsd-testing-v2-10-5b90e276f2d9@kernel.org
+Signed-off-by: Chuck Lever <cel@kernel.org>
 Signed-off-by: Salvatore Bonaccorso <carnil@debian.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/lockd/svclock.c  |  7 +++----
- fs/nfsd/nfs4state.c | 19 ++++---------------
- 2 files changed, 7 insertions(+), 19 deletions(-)
+ fs/nfsd/nfs4state.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/fs/lockd/svclock.c b/fs/lockd/svclock.c
-index ab5e9ba9015bf..73204014d2c76 100644
---- a/fs/lockd/svclock.c
-+++ b/fs/lockd/svclock.c
-@@ -30,7 +30,6 @@
- #include <linux/sunrpc/svc_xprt.h>
- #include <linux/lockd/nlm.h>
- #include <linux/lockd/lockd.h>
--#include <linux/exportfs.h>
- 
- #define NLMDBG_FACILITY		NLMDBG_SVCLOCK
- 
-@@ -481,7 +480,7 @@ nlmsvc_lock(struct svc_rqst *rqstp, struct nlm_file *file,
- 	    struct nlm_host *host, struct nlm_lock *lock, int wait,
- 	    struct nlm_cookie *cookie, int reclaim)
- {
--	struct inode		*inode = nlmsvc_file_inode(file);
-+	struct inode		*inode __maybe_unused = nlmsvc_file_inode(file);
- 	struct nlm_block	*block = NULL;
- 	int			error;
- 	int			mode;
-@@ -496,7 +495,7 @@ nlmsvc_lock(struct svc_rqst *rqstp, struct nlm_file *file,
- 				(long long)lock->fl.fl_end,
- 				wait);
- 
--	if (!exportfs_lock_op_is_async(inode->i_sb->s_export_op)) {
-+	if (!locks_can_async_lock(nlmsvc_file_file(file)->f_op)) {
- 		async_block = wait;
- 		wait = 0;
- 	}
-@@ -550,7 +549,7 @@ nlmsvc_lock(struct svc_rqst *rqstp, struct nlm_file *file,
- 	 * requests on the underlaying ->lock() implementation but
- 	 * only one nlm_block to being granted by lm_grant().
- 	 */
--	if (exportfs_lock_op_is_async(inode->i_sb->s_export_op) &&
-+	if (locks_can_async_lock(nlmsvc_file_file(file)->f_op) &&
- 	    !list_empty(&block->b_list)) {
- 		spin_unlock(&nlm_blocked_lock);
- 		ret = nlm_lck_blocked;
 diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-index 061ce98eb414f..6487d9706de0a 100644
+index 6487d9706de0a..b911c08546dca 100644
 --- a/fs/nfsd/nfs4state.c
 +++ b/fs/nfsd/nfs4state.c
-@@ -8369,9 +8369,6 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 	fp = lock_stp->st_stid.sc_file;
- 	switch (lock->lk_type) {
- 		case NFS4_READW_LT:
--			if (nfsd4_has_session(cstate) ||
--			    exportfs_lock_op_is_async(sb->s_export_op))
--				flags |= FL_SLEEP;
- 			fallthrough;
- 		case NFS4_READ_LT:
- 			spin_lock(&fp->fi_lock);
-@@ -8382,9 +8379,6 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
- 			type = F_RDLCK;
- 			break;
- 		case NFS4_WRITEW_LT:
--			if (nfsd4_has_session(cstate) ||
--			    exportfs_lock_op_is_async(sb->s_export_op))
--				flags |= FL_SLEEP;
- 			fallthrough;
- 		case NFS4_WRITE_LT:
- 			spin_lock(&fp->fi_lock);
-@@ -8404,15 +8398,10 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+@@ -8398,10 +8398,11 @@ nfsd4_lock(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
  		goto out;
  	}
  
--	/*
--	 * Most filesystems with their own ->lock operations will block
--	 * the nfsd thread waiting to acquire the lock.  That leads to
--	 * deadlocks (we don't want every nfsd thread tied up waiting
--	 * for file locks), so don't attempt blocking lock notifications
--	 * on those filesystems:
--	 */
--	if (!exportfs_lock_op_is_async(sb->s_export_op))
--		flags &= ~FL_SLEEP;
-+	if (lock->lk_type & (NFS4_READW_LT | NFS4_WRITEW_LT) &&
-+		nfsd4_has_session(cstate) &&
-+		locks_can_async_lock(nf->nf_file->f_op))
-+			flags |= FL_SLEEP;
+-	if (lock->lk_type & (NFS4_READW_LT | NFS4_WRITEW_LT) &&
+-		nfsd4_has_session(cstate) &&
+-		locks_can_async_lock(nf->nf_file->f_op))
+-			flags |= FL_SLEEP;
++	if ((lock->lk_type == NFS4_READW_LT ||
++	     lock->lk_type == NFS4_WRITEW_LT) &&
++	    nfsd4_has_session(cstate) &&
++	    locks_can_async_lock(nf->nf_file->f_op))
++		flags |= FL_SLEEP;
  
  	nbl = find_or_allocate_block(lock_sop, &fp->fi_fhandle, nn);
  	if (!nbl) {
