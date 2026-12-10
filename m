@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913814;
-	b=VTRcw4jliYfMHT3AKJEwPYtPQ86b/sS5+UK64BERKz1JDCOYQKkZZ3Ig+paf/QWsIccG
-	 Ztt9GtdG0BhWjeoy1JYjrlonF6Jn2cJOoJvisYSsZeFiHCaHGOZ7vGEboRI+/wH3NgMU5
-	 AwtPLz9RDKp3rJgAWzasS6ygYaEj7e4BTRXxBJJ+qJHrKvnBDD5a1y6T+qr2YemaYU/wZ
-	 Emb1Gx89iQ5DT6AYRE4mjBeOTdJzF2OUDu/cTdFyIcjnj1dLgB/gZ1UvFiDqcDKlVIqbd
-	 YSl3e/NHLkoX1yX1HiEFgqO9IM557qpgrqo3MZ8lc0qnGejPx9X/wU/tSPv7h3KGHHg==
+	t=1796913817;
+	b=Vj1YCQ7mPwQtLkl9V8nsx6k0imSfDQbzUFMbiUH6R7T46Yz1rilwdNS/MtJcgQxgfByR
+	 hknafAHRY+K1VJimKF1zj1RCIZmiZXXk0kyWQnbHDFZEo6SoPN+mD95Cv0el0aeVGCUct
+	 JD+AhEhxTEf6YMhiMJ0aqpcXf9/ApXJIV7Q20tCSzzsRT4NZMhhx6t98J9DUvl482AuVA
+	 HR86KfK3KPmHb5BUtktUD9laWa8h2zoqo/1MuollLccJMKkfrT0X/AdiFBpQWIuCOlcd8
+	 eepgAPRFRC1yHCan8w+02RK/KG2U8waGc1MwJM1zNxl9SCy+W2QvHwE+mCyVj2/kZbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913814;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913817;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lK9bp41EbgHjQRLQRWOvT32yKo1w4mbb/crUQFK7Ze0=;
-	b=iCrstzjWzYTk4+3lRtizRJ5tNL6KK2d5TvaBVOuaaxERzveiFdatOgx4eT1vJEolcJlA
-	 ibb9jI7Gv+ja3DohVUYOqvEokhf77ahCj11EdODNakoG/H8cYwhPh690OSq9L7NWj2bgk
-	 woGUa2hSYh1QAEYLMSnXDynvhkSh05u8+NLn9p1Vh5vou0skesM8vd9P+FgezpS1XehWE
-	 HZKxZOeBZZtiBfTWiEjrhS2H7489ipn8SCb32+k4g9naf6/QoMLnHRa2Jl14P0r2mFbXC
-	 u4jcTUTUMCT/KBYvk8Ocyoqtwr367/6a/dyyKhJV6+BeoiUQdVdjfky/SIXI5hVR/zg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RNtXNohRPcoQ91Zy9NqKuHWiweMladqlrpi6EuIqTGM=;
+	b=z1Z419+JErRGUOS7xHpuy4gT8/KnDgrTFdFJPaLic+kOqCM80aAX2ls44lZ15CXPhmJk
+	 4f5NJ85kES+jq9hX9PyslmhSlo0rLbDnNXEhRnKHt2mhXNVBUY0p25/flkcWkdAeCmwPd
+	 qGervJkjiA/ELtgVpXIWLrUYxZfYd9+LhrxODerQBt50c7pP4uY9KzOF8rMN8hb2Irdnp
+	 7YbzPf4fRBEDS+/bqNLqlRy54i5+syrC6HkZDDBRYFZakb2jN/tQfe4ERDTOwrhE636Hs
+	 2glgPMu1jOS4tEzMFRKd323YufRal6oDyqt788uK7gggFJiDQP1XxNGuMl8X53zcrQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQ+u3ErV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VqviXhBT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20399606A33A;
-	Thu, 10 Dec 2026 14:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A83606A31D;
+	Thu, 10 Dec 2026 14:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQ+u3ErV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A581F0092B;
-	Thu, 10 Dec 2026 14:43:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VqviXhBT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F5B31F00A11;
+	Thu, 10 Dec 2026 14:43:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913814;
-	bh=lK9bp41EbgHjQRLQRWOvT32yKo1w4mbb/crUQFK7Ze0=;
+	s=korg; t=1796913816;
+	bh=RNtXNohRPcoQ91Zy9NqKuHWiweMladqlrpi6EuIqTGM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mQ+u3ErVw947l+MetzLTy6FpRt6cVzylKeTNRdw10frOkQsNhNq70LaR9vKIkCJpF
-	 xuKq5LZ45G85ys6dvca0Wu8xgnHf//y/Mx/SidyZYZmhXnzitzzka+cffbKZURHM3L
-	 mhTik+cVCKPmQHodNH+cCRGkiTJfbk67fGweiZa4=
+	b=VqviXhBTpYaEC7AcnPHtuuzdF1KMhnWu6/6eWPUUTg+yGdEAv+65ekyN7NE+lCSpv
+	 q9guRMUGKYyLKt95Z4BJV9uAf94qM7sg7OscQHAOGQFEB2fa/y5UZiCFEMC/f1X6O5
+	 Eh0qphu8xqRqxaFr+UOBRUEzoc48I6XNwY0pjvOI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Joe Finzel <joe@sudmix.de>,
+	Dave Airlie <airlied@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 044/592] drm/i915/display: Flush the fbdev frontbuffer
-Date: Thu, 10 Dec 2026 14:31:55 +0100
-Message-ID: <20261210134033.454125729@linuxfoundation.org>
+Subject: [PATCH 6.12 045/592] drm/nouveau/gsp: only handle GSP interrupts routed to the host
+Date: Thu, 10 Dec 2026 14:31:56 +0100
+Message-ID: <20261210134033.485430089@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -64,89 +62,112 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Joe Finzel <joe@sudmix.de>
 
-[ Upstream commit f1f5942c3fdac3bb553d0019f60d11ca35f9b836 ]
+[ Upstream commit 54d3ff1b5ac08d0e28029b93a1719ddd9ff670a4 ]
 
-fbdev invalidates on set_par, blank, pan_display and restore, but never
-flushes. On i915, unrelated rendering may clear the bits; Xe has no
-ORIGIN_CS invalidation, so PSR and FBC can remain disabled indefinitely.
+The GSP's interrupt handler takes every pending interrupt the RISC-V
+IRQMASK enables as its own, without looking at IRQDEST, which says
+whether an interrupt goes to the host or to the GSP itself. One that
+belongs to GSP-RM, pending when the host's handler runs for the message
+queue, is reported as unknown, cleared and masked off with IRQMCLR,
+taking it away from the firmware:
 
-Flush after these operations; they are already complete.
+  nouveau 0000:01:00.0: gsp: intr 00040000
 
-Fixes: 44e694958b95 ("drm/xe/display: Implement display support")
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261102100051.272137-5-jouni.hogander@intel.com
-(cherry picked from commit ab965cbc781e4f4f8f81e48d01e0a0d78c94d369)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+NVIDIA's driver reads the interrupts routed to the host as
+IRQSTAT & IRQMASK & IRQDEST (kflcnRiscvReadIntrStatus_TU102() and
+_GA102()). Do the same, with IRQDEST from NVIDIA's register headers
+next to IRQMASK on each falcon.
+
+Seen once in a few boots on an RTX 3070 Ti (GA104, GSP-RM 570.144),
+before the login prompt. There IRQMASK reads 0x01049042 and IRQDEST
+0x01000040: 0x00040000 is enabled but routed to the GSP.
+
+Fixes: 830531e94712 ("drm/nouveau/gsp/r535: add interrupt handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joe Finzel <joe@sudmix.de>
+Reviewed-by: Dave Airlie <airlied@redhat.com>
+Signed-off-by: Dave Airlie <airlied@redhat.com>
+Link: https://patch.msgid.link/20261023-nouveau-gsp-irqdest-v1-1-5dd6131faa14@sudmix.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_fbdev.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h | 1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c      | 1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c      | 1 +
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c       | 4 +++-
+ drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c      | 1 +
+ 5 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_fbdev.c b/drivers/gpu/drm/i915/display/intel_fbdev.c
-index 780d44a8228c0..1572c64da7e5d 100644
---- a/drivers/gpu/drm/i915/display/intel_fbdev.c
-+++ b/drivers/gpu/drm/i915/display/intel_fbdev.c
-@@ -80,9 +80,10 @@ static struct intel_frontbuffer *to_frontbuffer(struct intel_fbdev *ifbdev)
- 	return ifbdev->fb->frontbuffer;
- }
+diff --git a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
+index 341f133dc38c2..eb8adaf07fe5b 100644
+--- a/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
++++ b/drivers/gpu/drm/nouveau/include/nvkm/engine/falcon.h
+@@ -63,6 +63,7 @@ struct nvkm_falcon_func {
+ 	int (*select)(struct nvkm_falcon *);
+ 	u32 addr2;
+ 	u32 riscv_irqmask;
++	u32 riscv_irqdest;
+ 	bool reset_pmc;
+ 	int (*reset_eng)(struct nvkm_falcon *);
+ 	int (*reset_prep)(struct nvkm_falcon *);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
+index 223f68b532ef5..ff8167dcee844 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga100.c
+@@ -27,6 +27,7 @@ ga100_gsp_flcn = {
+ 	.enable = gm200_flcn_enable,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x2b4,
++	.riscv_irqdest = 0x2b8,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
+ 	.bind_inst = gm200_flcn_bind_inst,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
+index 4c4b4168a266b..490aa9c179c34 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/ga102.c
+@@ -140,6 +140,7 @@ ga102_gsp_flcn = {
+ 	.select = ga102_flcn_select,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x528,
++	.riscv_irqdest = 0x52c,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_prep = ga102_flcn_reset_prep,
+ 	.reset_wait_mem_scrubbing = ga102_flcn_reset_wait_mem_scrubbing,
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c
+index 5952f0abc070c..d400e4aede17a 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/r535.c
+@@ -838,7 +838,9 @@ r535_gsp_intr(struct nvkm_inth *inth)
+ 	u32 intr = nvkm_falcon_rd32(&gsp->falcon, 0x0008);
+ 	u32 inte = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
+ 						  gsp->falcon.func->riscv_irqmask);
+-	u32 stat = intr & inte;
++	u32 dest = nvkm_falcon_rd32(&gsp->falcon, gsp->falcon.func->addr2 +
++						  gsp->falcon.func->riscv_irqdest);
++	u32 stat = intr & inte & dest;
  
--static void intel_fbdev_invalidate(struct intel_fbdev *ifbdev)
-+/* The console operation has already completed, hence flush not invalidate. */
-+static void intel_fbdev_flush(struct intel_fbdev *ifbdev)
- {
--	intel_frontbuffer_invalidate(to_frontbuffer(ifbdev), ORIGIN_CPU);
-+	intel_frontbuffer_flush(to_frontbuffer(ifbdev), ORIGIN_CPU);
- }
- 
- FB_GEN_DEFAULT_DEFERRED_IOMEM_OPS(intel_fbdev,
-@@ -96,7 +97,7 @@ static int intel_fbdev_set_par(struct fb_info *info)
- 
- 	ret = drm_fb_helper_set_par(info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -108,7 +109,7 @@ static int intel_fbdev_blank(int blank, struct fb_info *info)
- 
- 	ret = drm_fb_helper_blank(blank, info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -121,7 +122,7 @@ static int intel_fbdev_pan_display(struct fb_var_screeninfo *var,
- 
- 	ret = drm_fb_helper_pan_display(var, info);
- 	if (ret == 0)
--		intel_fbdev_invalidate(ifbdev);
-+		intel_fbdev_flush(ifbdev);
- 
- 	return ret;
- }
-@@ -290,7 +291,7 @@ static void intelfb_restore(struct drm_fb_helper *fb_helper)
- {
- 	struct intel_fbdev *ifbdev = to_intel_fbdev(fb_helper);
- 
--	intel_fbdev_invalidate(ifbdev);
-+	intel_fbdev_flush(ifbdev);
- }
- 
- static const struct drm_fb_helper_funcs intel_fb_helper_funcs = {
+ 	if (!stat) {
+ 		nvkm_debug(subdev, "inte %08x %08x\n", intr, inte);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
+index 59c5f2b9172ad..c4d522674e0b3 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/tu102.c
+@@ -152,6 +152,7 @@ tu102_gsp_flcn = {
+ 	.enable = gm200_flcn_enable,
+ 	.addr2 = 0x1000,
+ 	.riscv_irqmask = 0x2b4,
++	.riscv_irqdest = 0x2b8,
+ 	.reset_eng = gp102_flcn_reset_eng,
+ 	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
+ 	.bind_inst = gm200_flcn_bind_inst,
 -- 
 2.53.0
 
