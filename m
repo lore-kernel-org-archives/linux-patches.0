@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913147;
-	b=HetJ16aZyWdTgLLvsj+jF8pG228dxWghdlViBiYB0rzKU/c8dkYasBf/+nqlQ3ZOuW+n
-	 b5LCuNl0sghdZ7TM9IEqCWnyHzI9e2m5KItlDWukONk0OV/L/JtxToQpp/pPVfk10lktL
-	 1dGmu546mn9KRlgtBiQedIJd+FbA2W5/1jGVDYmuuYr+stMIAez+HgM0veOPfn5XCppCP
-	 66jdzjZR3qteshf/F5C7dqeACC7mCUphp7RMEvfgsEKdvrHnN6uzc0Iov+/+iFgU69mEj
-	 q0BBoCdLXYAmhU19+Urh59+IsIMmFS3FbfvHyHX5VZ/Rio1t9CBgUzILZeLZSfEUgaA==
+	t=1796913150;
+	b=OMXMkC6VVkg0uTCqTN7Q8/fckiv0vbdvwAGSeEyVsF5OILXNXQqUtfR9On5tbgv4wMDz
+	 fs4nRE00578RnAOv+5ws6rGxCgNsl/b/1Axd94wCSl+Hjt551MEhaRwdCf9tZ8UDBHSQL
+	 LJcbuTC31YnNBZlIJvYh0I9Ekwi54y8gJF8Bw3v8ra4vIOOtlF7lXHwibKIDhJVwFyQ1A
+	 jMJKCaLAkorRP53DM//Ji90OqD5TCxqyQVs0Hy/HfAUm9HxY2uJyDEPviMDt/OZnSRlfU
+	 faDFT4I3/S+9rs+Ov0ZQffTD+5lqP0BcL/Sk0ClD07WQdI+zsPq+ryTHQ1ObW6vxFGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913147;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913150;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EEfVeweDsFbSc7D37Y7bohUxHYA2ahRl+xTaiA2l4Mk=;
-	b=Tg8zppEDMObrR4Bq22+PmYPp5DcVg7LwORwf3efK77m2v6dyDke1AuRNrWbQE8fMAy6m
-	 n9vxaB6Lxt/Fx2XRgmTLXrdxxxLGIr5ofWgcuSYiZJxkwVy/HDXjxtX8C2SwJv7vWvBz/
-	 Taj87bSq7SoJyFHNHfsGg9xsBXtKlbfRmOrS2A9WUKII9H60zFm/Ujx0hYLiG8QOxGby4
-	 XDlNjV9rN1Xy0AgJD+PMuLKyGcOfUtWdSCrw9Yvmt0f2waRq9Hw6Ws+bRLU8+dlerkzdH
-	 bzH/cS/NzVvx5FRHk4nOmsAViZKgSTdZ9ItS5xj5pIiCXBAhjUfXYJU4I8+HTdtkKlA==
+	bh=ISgzpcYgkpiowoS0lHfMKxAeOzeXBNY1ir+yEHBkaSY=;
+	b=jRhQXAdINPDRdEoJDzEJ8p684PQUQMTs+ghXCPMWngkb8x6513piYyftQmTaTc1ZZhTz
+	 ia+lgkkUxSFP7WAGZfPDMcWv//NOEf4hExqsgpyiZvB+fxSPWp6fKjJrTqZ1PEfmO9B1m
+	 RGknhuduzbWlH2zKmHryNFPkG1DECFk2llXaW7NtQpfb9w+AthT73bnSkuSq+JioweKc/
+	 6lldtwkAvAkH4FDv42Kb8mDHemXLec/ESay1c7X+k3Clw7+P0zHaAU72O+83P54V7OG/2
+	 JYUqgbzsUiIDYEbljSVYkoG5GSD2iYD58++k50oL7ymxQJLrfYUS7lJI3pZEQNgwYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DwrYma2F;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TMGnaAvk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74F0E606A327;
-	Thu, 10 Dec 2026 14:32:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0AC606A31D;
+	Thu, 10 Dec 2026 14:32:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DwrYma2F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7872A1F00A04;
-	Thu, 10 Dec 2026 14:32:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TMGnaAvk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 486BB1F00936;
+	Thu, 10 Dec 2026 14:32:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913147;
-	bh=EEfVeweDsFbSc7D37Y7bohUxHYA2ahRl+xTaiA2l4Mk=;
+	s=korg; t=1796913149;
+	bh=ISgzpcYgkpiowoS0lHfMKxAeOzeXBNY1ir+yEHBkaSY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DwrYma2FbFN7v+ppL8Kd7AN56eGTV/XwF0eFHX7WAmLeJELhAxsn7HWpo1gCeqmG8
-	 +QiS4UKpcaEZF5NPsplxQg5NTl+5m8ilVY43BKBtrq2K9gUCiI/7vG2rHmQ4WBLkrn
-	 Ycr7vAfc5pbpuMU3X4RonoeNQCNCnteVID9lnysE=
+	b=TMGnaAvkz8V1m3FwEv3JV5rxHq9z6FWUnwu1R8lZBKqSlWj0sobxwHHGVBRcwd7Oy
+	 NsZ2U0LY0tuMSMhfyb1M8NG9iLo1MdzCQxwsCb22pzb3yn0MGtoGSXK/xcwzrWNRdd
+	 s6vNw14NcR+0+6k8yIr4cDw/KBpgnlKHGlT4Xy8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 410/588] bpf: Leave nothing behind in the frame of bpf_throw()
-Date: Thu, 10 Dec 2026 14:38:02 +0100
-Message-ID: <20261210134042.397639057@linuxfoundation.org>
+Subject: [PATCH 6.18 411/588] bpf: Require CAP_PERFMON for the dump of all storages of sockets
+Date: Thu, 10 Dec 2026 14:38:03 +0100
+Message-ID: <20261210134042.422228275@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -69,74 +69,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 86cedb416c4651dde27cfb8142541de8dd2801d9 ]
+[ Upstream commit f9e4fda5eb350f4a310eb266cad83d55c14b3e1c ]
 
-bpf_throw() does not return. What is kept for the return stays behind.
+inet_diag dumps values of all sk_storage maps when the request names no
+map. It takes CAP_BPF and no fd. These are data of other programs, and
+tracing programs keep addresses and memory of the kernel there.
 
-With fexit on bpf_throw() the trampoline is never freed. With kretprobes
-and function_graph the next traced function up the stack takes the
-return address of bpf_throw() for its own. Mark it notrace and
-NOKPROBE_SYMBOL.
+Ask for CAP_PERFMON. "ss --bpf-maps" needs it then. A request with fds of
+maps works as before.
 
-kasan_unpoison_task_stack_below() takes the stack for aligned to
-THREAD_SIZE. The stack for interrupts of x86-64 is aligned to a page.
-A program that throws in softirq can leave the redzones of bpf_throw()
-there:
-
-  BUG: KASAN: stack-out-of-bounds in stack_trace_consume_entry+0x14e/0x170
-
-It is the only frame with redzones that is skipped. Do not instrument
-it.
-
-Fixes: f18b03fabaa9 ("bpf: Implement BPF exceptions")
-Fixes: ec5290a178b7 ("bpf: Prevent KASAN false positive with bpf_throw")
+Fixes: 2c78ee898d8f ("bpf: Implement CAP_BPF")
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261125032938.670542-14-alexei.starovoitov@gmail.com
-[ sashal: Dropped the KASAN unpoison call and comment as upstream does, but kept this tree's bpf_exception_cb(cookie, ctx.sp, ctx.bp, 0, 0) line since stack_arg_sp_adjust doesn't exist here. ]
+Link: https://patch.msgid.link/20261125032938.670542-34-alexei.starovoitov@gmail.com
+[ sashal: Adjusted context because this tree allocates with kzalloc(struct_size(...), GFP_KERNEL) instead of kzalloc_flex(), so the CAP_PERFMON check was inserted before that call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/helpers.c | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ net/core/bpf_sk_storage.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/bpf/helpers.c b/kernel/bpf/helpers.c
-index 1e658d874491b..67139aa831723 100644
---- a/kernel/bpf/helpers.c
-+++ b/kernel/bpf/helpers.c
-@@ -22,7 +22,7 @@
- #include <linux/security.h>
- #include <linux/btf_ids.h>
- #include <linux/bpf_mem_alloc.h>
--#include <linux/kasan.h>
-+#include <linux/kprobes.h>
- #include <linux/bpf_verifier.h>
- #include <linux/uaccess.h>
- #include <linux/verification.h>
-@@ -3070,7 +3070,8 @@ static bool bpf_stack_walker(void *cookie, u64 ip, u64 sp, u64 bp)
- 	return false;
- }
+diff --git a/net/core/bpf_sk_storage.c b/net/core/bpf_sk_storage.c
+index 2696699608299..1cd35e973d27f 100644
+--- a/net/core/bpf_sk_storage.c
++++ b/net/core/bpf_sk_storage.c
+@@ -496,6 +496,10 @@ bpf_sk_storage_diag_alloc(const struct nlattr *nla_stgs)
+ 		nr_maps++;
+ 	}
  
--__bpf_kfunc void bpf_throw(u64 cookie)
-+/* It does not return. What a tracer keeps for the return would stay behind, redzones too. */
-+__bpf_kfunc notrace __no_sanitize_address void bpf_throw(u64 cookie)
- {
- 	struct bpf_throw_ctx ctx = {};
- 
-@@ -3080,14 +3081,10 @@ __bpf_kfunc void bpf_throw(u64 cookie)
- 		WARN_ON_ONCE(!ctx.aux->exception_boundary);
- 	WARN_ON_ONCE(!ctx.bp);
- 	WARN_ON_ONCE(!ctx.cnt);
--	/* Prevent KASAN false positives for CONFIG_KASAN_STACK by unpoisoning
--	 * deeper stack depths than ctx.sp as we do not return from bpf_throw,
--	 * which skips compiler generated instrumentation to do the same.
--	 */
--	kasan_unpoison_task_stack_below((void *)(long)ctx.sp);
- 	ctx.aux->bpf_exception_cb(cookie, ctx.sp, ctx.bp, 0, 0);
- 	WARN(1, "A call to BPF exception callback should never return\n");
- }
-+NOKPROBE_SYMBOL(bpf_throw);
- 
- __bpf_kfunc int bpf_wq_init(struct bpf_wq *wq, void *p__map, unsigned int flags)
- {
++	/* It's a dump of all maps, see bpf_sk_storage_diag_put() */
++	if (!nr_maps && !perfmon_capable())
++		return ERR_PTR(-EPERM);
++
+ 	diag = kzalloc(struct_size(diag, maps, nr_maps), GFP_KERNEL);
+ 	if (!diag)
+ 		return ERR_PTR(-ENOMEM);
 -- 
 2.53.0
 
