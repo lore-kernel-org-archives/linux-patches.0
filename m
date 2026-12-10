@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912570;
-	b=qnUWRGYs9mKHTq4VOrs72ebQrOvu93DOhMi1cNpAs+kgNcqHHzhVMuWWBr/syEBpGKm2
-	 /C0Gs9E0oPUyun+74as599WtF4K33ABV1qacR2Kzd6CsZ0ABloryNeKruPUpU0c/Q+uwC
-	 2LlmoXD4pwjPpiSfakj7i8Q66+pOB5+Nn53/YbBf69ADvTnu9voFs7gMOPfHGrfiumbqe
-	 o+i/4sTJ/FJVCWgfsa92atq4cln/zHdm6sBplfKZrpC4wGTgDfVaJsrusUyVl6qUf54Ti
-	 DcfKTz8jidz0xrDcquEdD9r6o+e6OFG7MTFQRPNaIimafBq6XBPRkWteLpijalCHfxg==
+	t=1796912572;
+	b=XCpkYyRA1APT17EH/2sO2oMAtRyrpVl9xhGHim0gdj9ZAs+NgW5GRZogyEpbmbL//kMR
+	 g6WZawLhjXkW1VrsbGXnDt7dlt4jYezabZKlkZSdaWyCcQ4792HXwDriiFkBavhmdDobi
+	 c/uXeJd8UUXvsmjtULPlz+hsLEkOc5m2e7oH3OUmaMiCNgWHY/JsXqkvJpXFBSEMRPwlQ
+	 LJtQPzcOH6Pe6vbt56SXhvbZvuM0az5b1BlOOYhiHlTUG14PfqbT+KDbuW2LUBqBpswLr
+	 gNUCXTzF0StsKqIMtwz014qBMafrEsL4RkjxK/cRmFcxZL3RLbL6Y+IAbDIipbtoM/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912572;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jXuNJXarZoAOraWQlIrH2VWtgAVpLj7OECUVZnyqMl4=;
-	b=TCc4srDSBDZI34cd535hl9ZF5NUzg5HZOOLuPWPLUBGcp41Am9zhREu1mbEI9lbgrizx
-	 vzr7qaGi/06eD1F6bqTdCXkk4eSaa9HdwCTLwSho9Fh4NIUnjTlHm4rQSLk+1mIa4I+kn
-	 pJ7wCIeZD6JzZOokDJChPivsU9JRVflcoK0fypfE7eh/cnTTxX5OYXCB/GDTW/mgQuEg/
-	 HneAzVpwZ1w/57Q7HyYHRjDBhbbkLzbtH1OnDvR3tFQzyTAQKYbi11O8NK2agjL0KOxIG
-	 tSkbY2mDAS9Nl0IpBcnxjKiVTrWyIeULCENXtGozHhqiAFOJTvUxB5T/4384rVofnEQ==
+	bh=idxOKyGaRJHVoX9Ox7pdJHbX7PVKMwGjUqAiT7NLNuU=;
+	b=l+UrLWXgi4G4cT4MIyJ6525/xfGpqEgjFXpoxTmSUKVvhhikq/tZDCwanjeyI8DCH5ct
+	 pRQR6ymLLdg2fBM4FqS77mdZkAwrcXtWllTEyuiqz0VpsaafRGVJDZX1YBFoj5xzTfhhq
+	 c2GRIhNdAZ3gpbTsGcc2D/gadk45MCStG+Id7XB5QjN7uINGlb4/6I6LQsYEGXBRLXfnf
+	 eeiFLmmqv5IXGXSojYyvd23jfniqA2QUoacz7Nl/ZD6Fm9TiIRvdoGmTQMfBgqypREV72
+	 sLk/dHyTAstaBSapKyInIUkS6P59q1B4sgKByIJmEc1vZqgAU1MIW60rJCLkYboNCnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ve//TbGt";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CT2UOghV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45EE606A31A;
-	Thu, 10 Dec 2026 14:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A50C5606A327;
+	Thu, 10 Dec 2026 14:22:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ve//TbGt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C5EA1F00936;
-	Thu, 10 Dec 2026 14:22:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CT2UOghV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068F71F0092B;
+	Thu, 10 Dec 2026 14:22:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912569;
-	bh=jXuNJXarZoAOraWQlIrH2VWtgAVpLj7OECUVZnyqMl4=;
+	s=korg; t=1796912572;
+	bh=idxOKyGaRJHVoX9Ox7pdJHbX7PVKMwGjUqAiT7NLNuU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ve//TbGtKCi9qtzTc8oV0v0gdhFfb+8OhOOE2yadcd8MMvcj5h4X/iDKoCFFfvIVK
-	 Q69E/4cz2I/NBe4GkVfdppfwOfCIJOMZB3Od6Pk8u9Q/oh8nCoE2WYkX40ZELg7Rx/
-	 O7ux+WmXwjSsVfybFOk3w6V8+h1xGvjLREAvA+iY=
+	b=CT2UOghVUEF5JCJNo4+1ubLlNBcyrxatF9wovPfkTfUfzLiZFRChV28yjsXSgz82w
+	 Qb9e3FlZ4gt6OYEkK/zMRc6jg6UERkCqJ2aCVgLq42EATNCRl17EV/Asi64T1RndxN
+	 GquBqH6N12iudIrh7gyIdUXsi+w15WWUYffD0KDw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 362/588] net/mlx5e: Block E-Switch mode changes during IPsec state creation
-Date: Thu, 10 Dec 2026 14:37:14 +0100
-Message-ID: <20261210134041.250715249@linuxfoundation.org>
+Subject: [PATCH 6.18 363/588] erofs: reset buf->off in erofs_init_metabuf()
+Date: Thu, 10 Dec 2026 14:37:15 +0100
+Message-ID: <20261210134041.273440814@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,139 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-[ Upstream commit 0d09de8e4f11391e8468219dbbc7af027e39e9b8 ]
+[ Upstream commit 8b4ddd28ec5bdec14cefc57f8bf792cb4764d724 ]
 
-mlx5e_xfrm_add_state() reads priv->ipsec before blocking eswitch mode
-changes. A concurrent profile change can free the saved IPsec context
-and cause use-after-free.
+erofs_init_metabuf() sets buf->off only for the block device and keeps
+the old value when it switches to the metabox or the managed cache.
+erofs_bread() adds buf->off to every offset, so the result depends on
+how the buffer was last initialized.
 
-The temporary mode reservation was added in commit 22239eb258bc
-("net/mlx5e: Prevent tunnel reformat when tunnel mode not allowed")
-after saving priv->ipsec but the race was actually enabled by the
-"Fixes" commit.
-Extend the reservation to cover obtaining the context as well.
+getxattr and listxattr init the same buffer twice, for the inline and
+the shared xattrs, with in_metabox taken from different places.  On a
+block device mount with fsoffset=, if the inode is outside the metabox
+and COMPAT_SHARED_EA_IN_METABOX is set, the shared xattrs are read at
+their metabox offset plus fsoffset.  The same image mounted file-backed
+returns the right values.
 
-Use mlx5_eswitch_block_mode(mdev, false) for the temporary reservation,
-as policy creation does, to check operation ownership under mode_lock
-without rejecting existing eswitch users. This allows reusing existing
-IPsec tables while TC rules exist on VF representors.
+Reset buf->off on every init.
 
-Check the context only after taking the mode reservation, so a
-concurrent mode change consistently returns -EBUSY and a missing context
-returns -EOPNOTSUPP, preserving software fallback for crypto offload.
-Keep the atomic acquire-placeholder path exempt, since it creates no
-hardware state and cannot take sleeping locks.
-
-This was found by Sashiko, during review of the last patch in the
-series. No reproduction attempted, as it seems quite a tricky race to
-successfully trigger.
-
-Fixes: 7a9fb35e8c3a ("net/mlx5e: Do not reload ethernet ports when changing eswitch mode")
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261105211637.1083978-8-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Replaced kzalloc_obj(*sa_entry, gfp) with kzalloc(sizeof(*sa_entry), gfp) because the tree lacks the kzalloc_obj helper. ]
+Fixes: 414091322c63 ("erofs: implement metadata compression")
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
+[ sashal: Added buf->off = 0; after buf->file = NULL; in erofs_init_metabuf(), since this tree's function has no buf->mc = false; line to anchor the context. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../mellanox/mlx5/core/en_accel/ipsec.c       | 37 ++++++++++++-------
- 1 file changed, 23 insertions(+), 14 deletions(-)
+ fs/erofs/data.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index 5f123f0daa096..2ff05a62c3ad9 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -773,6 +773,7 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
- 				struct xfrm_state *x,
- 				struct netlink_ext_ack *extack)
- {
-+	bool is_acq = x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ;
- 	struct mlx5e_ipsec_sa_entry *sa_entry = NULL;
- 	bool allow_tunnel_mode = false;
- 	struct mlx5_core_dev *mdev;
-@@ -789,20 +790,31 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
- 		NL_SET_ERR_MSG_MOD(extack, "Eswitch busy, can't add state");
- 		return -EBUSY;
- 	}
--	if (!priv->ipsec)
--		return -EOPNOTSUPP;
-+
-+	if (!is_acq) {
-+		err = mlx5_eswitch_block_mode(mdev, false);
-+		if (err)
-+			return err;
-+	}
+diff --git a/fs/erofs/data.c b/fs/erofs/data.c
+index 244437a39232d..8c220e91a51c9 100644
+--- a/fs/erofs/data.c
++++ b/fs/erofs/data.c
+@@ -58,6 +58,7 @@ int erofs_init_metabuf(struct erofs_buf *buf, struct super_block *sb,
+ 	struct erofs_sb_info *sbi = EROFS_SB(sb);
  
- 	ipsec = priv->ipsec;
--	gfp = (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ) ? GFP_ATOMIC : GFP_KERNEL;
-+	if (!ipsec) {
-+		err = -EOPNOTSUPP;
-+		goto unblock_mode;
-+	}
-+
-+	gfp = is_acq ? GFP_ATOMIC : GFP_KERNEL;
- 	sa_entry = kzalloc(sizeof(*sa_entry), gfp);
--	if (!sa_entry)
--		return -ENOMEM;
-+	if (!sa_entry) {
-+		err = -ENOMEM;
-+		goto unblock_mode;
-+	}
- 
- 	sa_entry->x = x;
- 	sa_entry->dev = dev;
- 	sa_entry->ipsec = ipsec;
- 	/* Check if this SA is originated from acquire flow temporary SA */
--	if (x->xso.flags & XFRM_DEV_OFFLOAD_FLAG_ACQ) {
-+	if (is_acq) {
- 		x->xso.offload_handle = (unsigned long)sa_entry;
- 		return 0;
- 	}
-@@ -816,21 +828,17 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
- 		goto err_xfrm;
- 	}
- 
--	err = mlx5_eswitch_block_mode(mdev, true);
--	if (err)
--		goto unblock_ipsec;
--
- 	if (x->props.mode == XFRM_MODE_TUNNEL &&
- 	    x->xso.type == XFRM_DEV_OFFLOAD_PACKET) {
- 		err = mlx5e_ipsec_fs_tunnel_allowed(sa_entry);
- 		if (err < 0)
--			goto unblock_mode;
-+			goto unblock_ipsec;
- 		allow_tunnel_mode = err;
- 		if (!allow_tunnel_mode) {
- 			NL_SET_ERR_MSG_MOD(extack,
- 					   "Packet offload tunnel mode is disabled due to encap settings");
- 			err = -EINVAL;
--			goto unblock_mode;
-+			goto unblock_ipsec;
- 		}
- 	}
- 
-@@ -906,13 +914,14 @@ static int mlx5e_xfrm_add_state(struct net_device *dev,
- unblock_encap:
- 	if (allow_tunnel_mode)
- 		mlx5_eswitch_unblock_encap(mdev);
--unblock_mode:
--	mlx5_eswitch_unblock_mode(mdev);
- unblock_ipsec:
- 	mlx5_eswitch_unblock_ipsec(mdev);
- err_xfrm:
- 	kfree(sa_entry);
- 	NL_SET_ERR_MSG_WEAK_MOD(extack, "Device failed to offload this state");
-+unblock_mode:
-+	if (!is_acq)
-+		mlx5_eswitch_unblock_mode(mdev);
- 	return err;
- }
- 
+ 	buf->file = NULL;
++	buf->off = 0;
+ 	if (in_metabox) {
+ 		if (unlikely(!sbi->metabox_inode))
+ 			return -EFSCORRUPTED;
 -- 
 2.53.0
 
