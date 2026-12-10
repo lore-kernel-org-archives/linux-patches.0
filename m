@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913940;
-	b=DY0sGM6v80+xCPeJhu0jMzssw+u0rs9bDymIgiiFrOFpm6znsYEi1WbGvBnlkoKHnAgg
-	 swyQyh2S5GQXkm+ZSQMKgGT4iH5rY6Ct4SJOTd6QBHAz8xuG5R9+9VvKbA1zPpqbDYgtQ
-	 MVygYv6k/2dyC26TB7Oh4nmTdjPOo9T0WhohA160s9eFAgPNrGEbzVQdo+NC8KSZi5xox
-	 n8KEHSXnOOQE2oUR/JFvp9I2Y52VdOhFgAk7WZVrsYV7luJW0y5dF5FxTL/cBPQajfl8l
-	 9gAjHHFIZcMfkMOkqbLML0pnsTPmCT8M3uXl89gD6BVEohOnMCBSb3KSGreZBLeB8Qw==
+	t=1796913943;
+	b=AS6cP1z7y5zRMid0+ofnvBJIZL5U7yFeix+3RUjGlHNFPamtP4yAEF+B8eFCux4hHjrF
+	 Hmoa+f11qx/UhnGf/b5W1F7lmlxpfjNrPjmcUAORXhWixQiFTF2oo2WjAjReGkBbU1MON
+	 SZUmk1klW/n7Ut+7rqccuHMxGjyFA4druPWk8XLlHweHC9x8Rc5sEm6KhmanAu3Gs1QEU
+	 7DGXnrt/bn8LsdMGd4pDTwf6EqZpS1TCdgDpEevDMtdDOBNlklSoFVEyx/60ifCPLUTQl
+	 4ztVPg+bMOi2Pd4fqgNZlBik64UD+PX9q2B165Suji20t18kCHNeFYIKjuYrbQwR8dQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913940;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0/Vuug+1SbxZ4qSbkKr+WUnh7q93QoIk5AcD/KpWexo=;
-	b=NLRpVeXZ1Qd+TTY8tgHL8/LKLAsYhSpuvqc3vV/4GEKWS6Zbnf5/QmL7aGa6t4cl23Ig
-	 ay08ylxexT6+a/+KBwMGMaUxcbW3i7kH1DTWFhQndk0fDg8AGfWtaomA5v3mK4MwWxE35
-	 d+eMjAeZWLGNc6Id/7VLnwMfau92smbsw2Ypq7AjAJZ00P9vnrzTu5JSACCeJ4NFyocSN
-	 Tp0IXxLL9brkrm0S4q0ZUjkxHFg2suCtYLzHhMntiDqptbRTXtIe6UsjOX2Ri+YyC7fMl
-	 WIbntrr/zHNf8hT2zmgowfmi9tG7V7N2SMfNoz+mmNhLS0NCzkBNM8KzuNAtGYvDkzg==
+	bh=gnF/RU4GS2k2kanR0hw/K82XhQy4mAvwBEiitQ85Sus=;
+	b=LlGMkWCn7R2usnom5MMR1JS8gaP86lTM/llvSeczD7Oe70EuBmED99/MaLcvr6dZz5Q6
+	 wiTjSg8d9OQ/VeUkXEqJsrNhnziDOwPw+EBEHKqNmRJIqlkE02tcaU+c7k1HcPENY3IY/
+	 pGmOWSG0L2Rw/mVfoJ/BexNAXYlS+LhRAROfaWL80nEj8l4NOlS5myWA8YSo/S+y0yEiN
+	 HcbEkItAJ1+cc0HwEE7dHwGWttCdVjrcadSYBPJ90XBaRiEcbguVQvZTvFMSrubELO4vj
+	 IpxHHtNVh+52EHc1TM5Ixnct0fTmhGWB6ksUn+QGeDKdbiopDNfA6W2iKmlwjdWv4Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=akkuhbk2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oy00WIUP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C75606A31A;
-	Thu, 10 Dec 2026 14:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACE1606A336;
+	Thu, 10 Dec 2026 14:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=akkuhbk2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38C31F00936;
-	Thu, 10 Dec 2026 14:45:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oy00WIUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3281F0092B;
+	Thu, 10 Dec 2026 14:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913940;
-	bh=0/Vuug+1SbxZ4qSbkKr+WUnh7q93QoIk5AcD/KpWexo=;
+	s=korg; t=1796913943;
+	bh=gnF/RU4GS2k2kanR0hw/K82XhQy4mAvwBEiitQ85Sus=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=akkuhbk2iE2BfXNzLM+PXvlE3LrziIb9iSbBDMP5HARDT8Jsq3MpMkin9pZdyDTwW
-	 mcndMV9quojpzIrVa11zramyQkDKl3XoeohIx/TpW7Az0x/56ERZJkTnPTM03on4sW
-	 ck4uF5Y8z1BzbUEHqekQDmL2yF9azmh8L+ur8k1E=
+	b=oy00WIUPiF1Ho7Q7PbS+TEcbxbDD3yHKvySsGbGvGpu8cdWnnMtQb6mr+APDyywjn
+	 d3LUE1TSJnPzfOeaOoRa5xajx4DsW7AWV1TVoq+ap0eFPpseTe8u2DAWxa3kg25Hv3
+	 qoOyDfd880LhOGqmAcXMiMGSckU/zt859WdvPzOA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	0xkato <0xkkato@gmail.com>,
-	Konstantin Komarov <almaz.alexandrovich@paragon-software.com>,
+	Boris Burkov <boris@bur.io>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 089/592] ntfs3: fix OOB write in attr_wof_frame_info()
-Date: Thu, 10 Dec 2026 14:32:40 +0100
-Message-ID: <20261210134034.661884502@linuxfoundation.org>
+Subject: [PATCH 6.12 090/592] btrfs: fix barrier usage in btrfs_record_root_in_trans()
+Date: Thu, 10 Dec 2026 14:32:41 +0100
+Message-ID: <20261210134034.686411052@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134032.263532301@linuxfoundation.org>
 References: <20261210134032.263532301@linuxfoundation.org>
@@ -68,54 +69,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: 0xkato <0xkkato@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 859d777646b56dd878b136392f3d03fb8153b559 ]
+[ Upstream commit 1b934cad5c0e025e85f76aafec6edf55795b5252 ]
 
-In attr_wof_frame_info(), the offset-table read range for a nonresident
-WofCompressedData stream is:
+The barrier usage in btrfs_record_root_in_trans() is wrong, as the writer
+side, in record_root_in_trans(), sets BTRFS_ROOT_IN_TRANS_SETUP, does a
+write barrier and then sets the root's last transaction. This means the
+reader side must check the root's last transaction, issue a read barrier
+and then check for BTRFS_ROOT_IN_TRANS_SETUP. However, currently we issue
+a read barrier and then check the root's last transaction and the bit
+BTRFS_ROOT_IN_TRANS_SETUP, which can be problematic because the CPU is
+free to reorder the checks and the following can happen:
 
-    u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
-    u64 to   = min(from + PAGE_SIZE, wof_size);
-    ...
-    ntfs_read_run(sbi, run, addr, from, to - from);
+1) Before reading the root's last_trans, it checks that
+   BTRFS_ROOT_IN_TRANS_SETUP is not set.
 
-A crafted image sets WofCompressedData.nres.data_size to 0xfff while the
-file is large enough to request frame 1024 (offset 0x400000). This gives
-from=0x1000, to=0xfff. The unsigned (to - from) wraps to 0xffffffffffffffff
-and ntfs_read_write_run() overflows the single-page offs_folio via memcpy.
+2) A writer sets BTRFS_ROOT_IN_TRANS_SETUP, does smp_wmb() and updates
+   the root's last_trans.
 
-Triggered by pread() on a mounted NTFS image. Depending on adjacent
-memory layout at the time of the overflow, KASAN reports this as
-slab-out-of-bounds, use-after-free, or slab-use-after-free all at
-ntfs_read_write_run(). Secondary corruption/panic paths were also observed.
+3) The reader then sees the root's last_trans matches the current
+   transaction and falsely concludes the root setup is completes and
+   returns without waiting for the writer task to complete the setup
+   (calling btrfs_init_reloc_root()).
 
-Reject the read when the offset-table page is outside the stream.
+So fix the reading ordered as previously described: check the root's
+last_trans, issue read barrier and then check BTRFS_ROOT_IN_TRANS_SETUP
+(the reverse of what the writer side does).
 
-Signed-off-by: 0xkato <0xkkato@gmail.com>
-Signed-off-by: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Assisted-by: LLM
+Reviewed-by: Boris Burkov <boris@bur.io>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ntfs3/attrib.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/btrfs/transaction.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/fs/ntfs3/attrib.c b/fs/ntfs3/attrib.c
-index 5821f43ec040e..471887fb9a862 100644
---- a/fs/ntfs3/attrib.c
-+++ b/fs/ntfs3/attrib.c
-@@ -1485,6 +1485,12 @@ int attr_wof_frame_info(struct ntfs_inode *ni, struct ATTRIB *attr,
- 			u64 from = vbo[i] & ~(u64)(PAGE_SIZE - 1);
- 			u64 to = min(from + PAGE_SIZE, wof_size);
+diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+index 4cf852f531847..ea0382b1a8b31 100644
+--- a/fs/btrfs/transaction.c
++++ b/fs/btrfs/transaction.c
+@@ -508,10 +508,11 @@ int btrfs_record_root_in_trans(struct btrfs_trans_handle *trans,
+ 	 * see record_root_in_trans for comments about IN_TRANS_SETUP usage
+ 	 * and barriers
+ 	 */
+-	smp_rmb();
+-	if (btrfs_get_root_last_trans(root) == trans->transid &&
+-	    !test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
+-		return 0;
++	if (btrfs_get_root_last_trans(root) == trans->transid) {
++		smp_rmb();
++		if (!test_bit(BTRFS_ROOT_IN_TRANS_SETUP, &root->state))
++			return 0;
++	}
  
-+			if (from >= wof_size) {
-+				_ntfs_bad_inode(&ni->vfs_inode);
-+				err = -EINVAL;
-+				goto out1;
-+			}
-+
- 			err = attr_load_runs_range(ni, ATTR_DATA, WOF_NAME,
- 						   ARRAY_SIZE(WOF_NAME), run,
- 						   from, to);
+ 	mutex_lock(&fs_info->reloc_mutex);
+ 	ret = record_root_in_trans(trans, root, 0);
 -- 
 2.53.0
 
