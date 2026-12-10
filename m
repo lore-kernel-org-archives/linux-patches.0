@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912424;
-	b=aCcq76wVYOVk7/7pcZVi0JyPjPFMuiAs5rXWlrWdb3jTneSb1DmGBn1JRxf72Y7LNVFe
-	 RGla3FO7Obe+sAsLrKg6aAM4UopnKXkU2IuMIcQCnEjeeTjnjeEFovtVtXlSFKupnr495
-	 mHjVG8o4xjfDqVCzvOuHF4u4b0TrkP2zdOdEj7xRYo8HG5QfrTWsvuVhviqHTpPmdpuI0
-	 06xKc9KqRA1JAn2qwm0qDA+5aYZQfAtcdsusYVVrrmQroqISw1r959iXjPadA8rt6TnW5
-	 Eg88xXtj/f2Gq14At0WWgY/nCRVZ3Gov/zR5P0KxIVB9VVGWe+tpUzlx7j1scmJRj3g==
+	t=1796912427;
+	b=i5DnSh3fzRDW10hJm+WEvwL76C4Ucw5f6FbbglqueVrTWY9E4UjrOtcRHQIvobiXQJVX
+	 SgT4yPgC9GJZ0ox4Pz4OUVaPPfhqiRE40/kstcg4yLnhi0RdODSot5kF65wHy1aOE7AMg
+	 dsEuGxPgc03T34tQF1MV+inwfX4gYm9dZGbM2y3m70g/XFcWjjaDmpFUAX3a7MgQczwOD
+	 IKWcw1YqD9wQgJlCLDyU+p9gV3hF7nYIuGcLogooEEbBg6XcgPMFkUXJVL0Ow933hVFm5
+	 4Wp0uYwwlZvI/awm72IBL6irwq14g9ngjLGRMJBhw5SerfuZQeapTk0gBTt/0qKdsLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912427;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zVmfOrbVCSODPwMTOxbmyWnihwUY9rbHzoljV9yzOlY=;
-	b=DDYbHlBpYku251tMs+IWSZdTuR/CdDYiS/gNY9ZzAn3aU/HqfLXs0GxmNrWdhYhLTW/o
-	 agcMhGd6S2cLf4GeITwBUdB5bFOC5ergtzOSASL5i+V2z6s+L2J58vcr4cCR+N51WDGi0
-	 OqbFMK5gPMWm2qIsYiYD7rXxI6Ve3g97b+VAW6np+M8chgbcq2hDbszhfZTheETkvUOJR
-	 qdr+eNOHjQQ95z4sb/L5czsbaFexNFCJ/v6c6wiMqWU0AaYeD0Sd0LVIzZHeV+sC2I7sd
-	 Tpka4uUkYU6LMRBOZZ9J7s47RqpaEWVsOL6eSmgISEgLviFdJv2UPew796p2+TCCtgg==
+	bh=Sn/R+peX8HfemdFhnuUpvk2oQCG97hhANxxJZ05SLbA=;
+	b=FZGtWOyQzp1T4ZbOwaSNGn+EGkKnu8CLv2oW0vTR91skD0S8xqS7wywqba80KpI4J5Pr
+	 QQZYgew/z6ET70y9KV+dX8ZORm6uLxv2HSzls+S/Z80AXCCBnDBl4++kjWZU9Nlg1W1X4
+	 jnulhh6SJyWNgdA4aFpqYl4DUboVYxxx15P7c0CBR1ImAlFEDODL8A4BlrT33hmHMam0h
+	 jLIsmI0saAmQ2oPrtouTxhRgWJ0FjCrtqk5W61aSbSej6Yiz4ms6jOoDjAi31pQTNN9Ue
+	 BfyYdbHg9lzVnZSGYIXe8xMZcVKZkiwS+OTjPNS7wvesVuzeT+wAX7Mgzy1AUq7yIHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XnSUkvqi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ws7TmmOA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6B1606A33F;
-	Thu, 10 Dec 2026 14:20:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DA01606A329;
+	Thu, 10 Dec 2026 14:20:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XnSUkvqi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EBCB1F00A14;
-	Thu, 10 Dec 2026 14:20:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ws7TmmOA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52DD41F00A20;
+	Thu, 10 Dec 2026 14:20:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912424;
-	bh=zVmfOrbVCSODPwMTOxbmyWnihwUY9rbHzoljV9yzOlY=;
+	s=korg; t=1796912426;
+	bh=Sn/R+peX8HfemdFhnuUpvk2oQCG97hhANxxJZ05SLbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XnSUkvqiyWfHxnfje17J1eAlsl/9oxBYqTwoyO1uRDqs+klREkah4LF6+W5tRqkIF
-	 TjBFtQS4Q17cnbqpJMlsBULwvd+/O3dh/+TudAfIqsHNUKoRI6YiNdXcbvUeIekGJJ
-	 zLQBsTfdCa/xLtIhOxZKxChZBHd40dSYfzZf7s6o=
+	b=ws7TmmOAMHplh+4nb/xaqtGBWrv2EKBbQvJzeU72wxwHWpVJVTRUvcfFxYipTOdjd
+	 FKRVJ0GUeUz20xDXYM1+WWYchLohaVMUoCF1/6EM+dogbHxFZmGP4LTiZrv51W33sg
+	 3PIJKz8WBnk2y0Y3UJB0AENaPN9Ys9aWACY7XHe4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 271/588] ipv6: skip walkers of other tables when a route leaves the tree
-Date: Thu, 10 Dec 2026 14:35:43 +0100
-Message-ID: <20261210134039.067762794@linuxfoundation.org>
+Subject: [PATCH 6.18 272/588] vlan: drop the promisc/allmulti references on the real device on delete
+Date: Thu, 10 Dec 2026 14:35:44 +0100
+Message-ID: <20261210134039.091933907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -71,53 +71,89 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 5e16fbd6c96b58d0684cf4f08c309cd114b66283 ]
+[ Upstream commit 04ca6fe63d63bafec1e97c187c108f2ddf2328ce ]
 
-fib6_walkers_replace_leaf() runs under the tb6_lock of the route's
-table but checks every walker of the netns, including walkers of other
-tables, which run under their own table's lock. Such a walker can be
-anywhere in its walk: fib6_walk_continue() sets w->state to FWS_C
-before it sets w->leaf, and the walker of fib6_clean_tree() starts with
-an uninitialized w->leaf on the stack. A route delete in one table
-while a link change cleans another one compares that value:
+Since commit 27b918007d96 ("net: vlan: don't propagate flags on open"),
+vlan_dev_change_rx_flags() passes IFF_PROMISC and IFF_ALLMULTI changes
+on to the real device whether or not the VLAN device is up, and
+vlan_dev_open()/vlan_dev_stop() no longer take or drop those references.
+Nothing drops them when the VLAN device is deleted, so the real device
+stays promiscuous or allmulti for good:
 
-  BUG: KMSAN: uninit-value in fib6_del (net/ipv6/ip6_fib.c:103)
-   fib6_del (net/ipv6/ip6_fib.c:103 ip6_fib.c:123 ip6_fib.c:2056)
-   __ip6_del_rt_siblings (net/ipv6/route.c:4086)
-   ip6_route_del (net/ipv6/route.c:4235)
-   inet6_rtm_delroute (net/ipv6/route.c:5686)
-   rtnetlink_rcv_msg (net/core/rtnetlink.c:7169)
-  Local variable c.i created at:
-   __fib6_clean_all (net/ipv6/ip6_fib.c:2315 net/ipv6/ip6_fib.c:2344)
-   fib6_clean_all (net/ipv6/ip6_fib.c:2355)
+  ip link add link veth0 name vlan10 type vlan id 10
+  ip link set vlan10 promisc on
+  ip link del vlan10
+  ip -d link show veth0    # promiscuity 1
 
-A walker of another table never rests on a route of this table, so
-skip it.
+Drop them in vlan_dev_uninit(). The device flags are still set there,
+and no instance lock is held, so this does not bring back the recursive
+locking that the commit above removed.
 
-Fixes: c71099acce93 ("[IPV6]: Multiple Routing Tables")
+After that, stop passing flag changes on to the real device. When a
+VLAN and a VLAN stacked on it are deleted in one batch
+("ip link del group N"), the upper VLAN's vlan_dev_uninit() can run
+after the lower one's and clear its IFF_PROMISC or IFF_ALLMULTI, which
+would drop the real device's reference a second time.
+
+Fixes: 27b918007d96 ("net: vlan: don't propagate flags on open")
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/179561512100.3216623.16734853197511150282@gmail.com
+Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/179562437889.3453587.11037378125876087336@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_fib.c | 3 +++
- 1 file changed, 3 insertions(+)
+ include/linux/if_vlan.h |  2 ++
+ net/8021q/vlan_dev.c    | 10 ++++++++++
+ 2 files changed, 12 insertions(+)
 
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 5914d050252ba..094de7212b42f 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -100,6 +100,9 @@ static void fib6_walkers_replace_leaf(struct net *net, struct fib6_info *old,
+diff --git a/include/linux/if_vlan.h b/include/linux/if_vlan.h
+index 2c30c5b62fb59..7b8ea5db26163 100644
+--- a/include/linux/if_vlan.h
++++ b/include/linux/if_vlan.h
+@@ -168,6 +168,7 @@ struct netpoll;
+  *	@vlan_proto: VLAN encapsulation protocol
+  *	@vlan_id: VLAN identifier
+  *	@flags: device flags
++ *	@uninit: the promisc/allmulti references on @real_dev were dropped
+  *	@real_dev: underlying netdevice
+  *	@dev_tracker: refcount tracker for @real_dev reference
+  *	@real_dev_addr: address of underlying netdevice
+@@ -184,6 +185,7 @@ struct vlan_dev_priv {
+ 	__be16					vlan_proto;
+ 	u16					vlan_id;
+ 	u16					flags;
++	bool					uninit;
  
- 	read_lock(&net->ipv6.fib6_walker_lock);
- 	FOR_WALKERS(net, w) {
-+		/* Only walkers of this table are serialized by its tb6_lock */
-+		if (w->root != &old->fib6_table->tb6_root)
-+			continue;
- 		if (w->state == FWS_C && w->leaf == old) {
- 			pr_debug("walker %p adjusted by unlink of %p\n", w, old);
- 			w->leaf = new;
+ 	struct net_device			*real_dev;
+ 	netdevice_tracker			dev_tracker;
+diff --git a/net/8021q/vlan_dev.c b/net/8021q/vlan_dev.c
+index 5b4ac6c127f08..6f9d196593c9b 100644
+--- a/net/8021q/vlan_dev.c
++++ b/net/8021q/vlan_dev.c
+@@ -507,6 +507,8 @@ static void vlan_dev_change_rx_flags(struct net_device *dev, int change)
+ {
+ 	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
+ 
++	if (vlan_dev_priv(dev)->uninit)
++		return;
+ 	if (change & IFF_ALLMULTI)
+ 		dev_set_allmulti(real_dev, dev->flags & IFF_ALLMULTI ? 1 : -1);
+ 	if (change & IFF_PROMISC)
+@@ -634,6 +636,14 @@ void vlan_dev_free_egress_priority(const struct net_device *dev)
+ 
+ static void vlan_dev_uninit(struct net_device *dev)
+ {
++	struct net_device *real_dev = vlan_dev_priv(dev)->real_dev;
++
++	if (dev->flags & IFF_ALLMULTI)
++		dev_set_allmulti(real_dev, -1);
++	if (dev->flags & IFF_PROMISC)
++		dev_set_promiscuity(real_dev, -1);
++	vlan_dev_priv(dev)->uninit = true;
++
+ 	vlan_dev_free_egress_priority(dev);
+ }
+ 
 -- 
 2.53.0
 
