@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912435;
-	b=Z29MMVQ+uAW0+StnLKcKtdowD32PxqBgEzNiPX6YUwY4XK7bdBvxdd21Be2XHgvQSlml
-	 MHERzRk7yIBWj+VZ58vgBOW6EXeguXhnSw17TdjYiHbb4RzVxBYe0zuFuGqgJMV54kuom
-	 mXe/SWzmpPyA8prqbGMGvJ7+Q2Xmb0KlygSkkdsmCI023ehxODwqGW+QlK9JEcMjqyGbF
-	 tTC0+UX5ucwe72lWfY2GgbADSJthKWKlWACaMJirtTbSXvS8AKqO70kob7760l06RwBwQ
-	 0fm2YzILLMl/frN9sQufumpdyzgi+/YuZBHqXxIAzRdDdM4kUDTQg4QoKdH5N7a9Dqw==
+	t=1796912438;
+	b=OTpfxX2PKO7QlOwMWs88aE5lmlJFg4Og+JzDj8PCr81C7U1XOS0U7X8HsyjGL0UcQwQO
+	 GInJLcc1WN3iJPI+PvEZEJ7MbpO34eoZx3m7MS6Bat3fS9m0xtosyZ3dSu4s8qK7HWApT
+	 ITMI0NG9/Moi53HGVjePwzHEcpI7nJb57JGZqE1EuM81I5cabHzWdEWAryjJ1Dnd2T5oO
+	 Ctqztn1k5bUShQjzu328xv5y1YOpGuOWH64HYVpwDRlxKL+SENJQVY8Lcxc9Oemwnq8zB
+	 7TTAID+aVONegMrxOudIt1qR/sJlEmubfIxRqcBo8VLPkCqoP1SGQG2U2jjOqafkJsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VWeJ15S2fakzWxaffpMpAEpGQ1q0/YlBwPMaHawQYSc=;
-	b=GVNoKmhSlhtPRJ2GrZLCi9/KwHBvDa/IGCk0EpLzSRUVIYnCry2nCgq+lv61hWPj9XZ2
-	 jO833rv+TerCbwGLzb20KPYQ/YDiBMXt//VrMQ3qW+jV2M8V5OUTA/xnx2lQ67RV5Suao
-	 +ziGJu9/LiwV1a4q5dFoVPtUfntdn15vivhN06qfX3CBcCWpr1dKZcoxRe5Ba605+yQ6k
-	 cnrk2i6rvJIxuCCe69mj8lsARLft7aLVM4QkxQtCymFF6PWcvzPRlutSsgTE/SgXXB04G
-	 O+f7BjPpp7JReJ2h5Q+mv5sD82TtuU0HhZHyXJN4lCXv8OC+6HhQ328vmij4QuLpaNg==
+	bh=g5nY3YrVBOjdM4m3x1H4CbZog0kHmXIq96pbhRgx8Vw=;
+	b=KuTQtwQTSVI3vGLgECAGlew5i76M55cePt4YcoFI/soRY8qN3GMzjgsqD8xCMOTKxjKh
+	 U5B32c9iYAUXTGhC4WyWTt74Tjn2FBy0yjQZGfkRu/q/uHPvmo6XmkN+nEVryhP88uCxp
+	 yiTKHppGKO8YUQMsAT1RG7RoN4PPI78tuPpUxUdVbEtubtjaDjCNX8Ng/LXLt13qB21z4
+	 0fLcx9GlmqJ3YRUkHBkOKyWc4R0hAAYpZRqcxft6mrRm71X71iFlEDtK6mzy2EM5SD00w
+	 1N1prd77R3jgUcemN0+isIHUMDQip8XBEvm6EpPCIUDj3Mh/v9fKq5FB7JP+IWPtTcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="G/VFMTq2";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kVvIMyiy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD93606A331;
-	Thu, 10 Dec 2026 14:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873C9606A31A;
+	Thu, 10 Dec 2026 14:20:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G/VFMTq2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEE2A1F0092B;
-	Thu, 10 Dec 2026 14:20:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kVvIMyiy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0EDD1F00A11;
+	Thu, 10 Dec 2026 14:20:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796912435;
-	bh=VWeJ15S2fakzWxaffpMpAEpGQ1q0/YlBwPMaHawQYSc=;
+	s=korg; t=1796912438;
+	bh=g5nY3YrVBOjdM4m3x1H4CbZog0kHmXIq96pbhRgx8Vw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/VFMTq2sE8UIU1hpQLVtJ/br/pO/cfAGaco1QCdadWXCihk1n9pEy/4ZkEs3mgvg
-	 aNWoUz9jw5X/F4MC7ZjjsFnTFWGZEn+Urf7Rej9CfO7lP0+5LLzwUEK1xadRds8vJ+
-	 nUI+fDOAPWp0UAcsWucNi+pVqFRorgj/lvN1PHS4=
+	b=kVvIMyiy5kwu0efOK7W4BOF/oTRFHJWPpKnK4l/qoEBn4/YA1BuPYOifggfkAn0oc
+	 zT0DdrNsvgqUWDEKlN1lycUpM+LFWq7nUZ8jq3cSA2aIqV3ClL8T49XfgAeP1vYDIF
+	 I1e3UAFkTcrqBv8AWUMNiKg7VUpgw8uSYTCiWRLs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amir Tzin <amirtz@nvidia.com>,
-	Shay Drori <shayd@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 275/588] net/mlx5: Fix left shift overflow calculating sf_bar_length
-Date: Thu, 10 Dec 2026 14:35:47 +0100
-Message-ID: <20261210134039.163015803@linuxfoundation.org>
+Subject: [PATCH 6.18 266/588] net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
+Date: Thu, 10 Dec 2026 14:35:38 +0100
+Message-ID: <20261210134038.939537660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -70,63 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Tzin <amirtz@nvidia.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit 0f8829325889c7d2a600f2fcc8b4b89085139eec ]
+[ Upstream commit ce0791c3406eebf7e969c635da3b2feb30c302b5 ]
 
-If the log_min_sf_size firmware capability is >= 20, the calculation of
-sf_bar_length overflows [1]. Use BIT_ULL which cast the calculation to
-unsigned long long.
+alloc_branch_attr() gets the branch attribute from
+mlx5e_clone_flow_attr_for_post_act(), which also allocates its
+parse_attr. When the branch action cannot be offloaded, the error path
+frees the attribute but not its parse_attr, leaking it.
 
-[1]
-[] ------------[ cut here ]------------
-[] UBSAN: shift-out-of-bounds in
-   drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c:346:27
-[] shift exponent 34 is too large for 32-bit type 'int'
-[] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
-[] Hardware name: Nvidia BlueField-4/BlueField-4, BIOS 26.07.3 20260708
-[] Workqueue: events work_for_cpu_fn
-[] Call trace:
-[] show_stack+0x24/0x50 (C)
-[]  dump_stack_lvl+0x80/0x140
-[]  dump_stack+0x1c/0x38
-[]  __ubsan_handle_shift_out_of_bounds+0x154/0x260
-[]  mlx5_sf_dev_table_create+0x4e0/0x4f0 [mlx5_core]
-[]  mlx5_load+0x108/0x3e0 [mlx5_core]
-[]  mlx5_init_one_devl_locked+0x3d0/0x820 [mlx5_core]
-[]  probe_one+0x444/0x618 [mlx5_core]
-[]  local_pci_probe+0x4c/0xe0
-[]  work_for_cpu_fn+0x28/0x58
-[]  process_one_work+0x178/0x430
-[]  worker_thread+0x310/0x430
-[]  kthread+0x114/0x130
-[]  ret_from_fork+0x10/0x20
-[] ---[ end trace ]---
+This happens, for example, when a police action's conform and exceed
+actions are both jumps: the exceed action fails with "Cannot offload
+flows with nested jumps".
 
-Fixes: 90d010b8634b ("net/mlx5: SF, Add auxiliary device support")
-Signed-off-by: Amir Tzin <amirtz@nvidia.com>
-Reviewed-by: Shay Drori <shayd@nvidia.com>
+Free the parse_attr too.
+
+Found by LLM-assisted code inspection, while reviewing a fix for a
+double free on the same error path.
+
+Reproduced on ConnectX-6 Dx in switchdev mode, with kmemleak, by
+failing 50 times to offload such a filter on the uplink representor:
+
+  tc filter add dev $UPLINK ingress protocol ip flower skip_sw \
+          dst_ip 192.0.2.2 action police rate 1mbit burst 20k \
+          conform-exceed jump 1 / jump 1 action pass action drop
+
+Without this patch, kmemleak reported 29 unreferenced 4096-byte
+objects, all allocated by mlx5e_clone_flow_attr_for_post_act() from
+alloc_branch_attr(). With it, kmemleak reported none.
+
+Fixes: f86488cb4685 ("net/mlx5e: TC, initialize branch flow attributes")
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261126210849.766754-1-tariqt@nvidia.com
+Reviewed-by: Jianbo Liu <jianbol@nvidia.com>
+Link: https://patch.msgid.link/20261126122316.599831-1-tariqt@nvidia.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-index 99219ea52c4b4..212a3b96a10e2 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/sf/dev/dev.c
-@@ -331,7 +331,7 @@ void mlx5_sf_dev_table_create(struct mlx5_core_dev *dev)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index 9308fb8da7d71..948b1bc6b33a8 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -3923,7 +3923,8 @@ alloc_branch_attr(struct mlx5e_tc_flow *flow,
  
- 	table->nb.notifier_call = mlx5_sf_dev_state_change_handler;
- 	table->dev = dev;
--	table->sf_bar_length = 1 << (MLX5_CAP_GEN(dev, log_min_sf_size) + 12);
-+	table->sf_bar_length = BIT_ULL(MLX5_CAP_GEN(dev, log_min_sf_size) + 12);
- 	table->base_address = pci_resource_start(dev->pdev, 2);
- 	xa_init(&table->devices);
- 	dev->priv.sf_dev_table = table;
+ 	return err;
+ out_err:
+-	kfree(*cond_attr);
++	kvfree(attr->parse_attr);
++	kfree(attr);
+ 	*cond_attr = NULL;
+ 	return err;
+ }
 -- 
 2.53.0
 
