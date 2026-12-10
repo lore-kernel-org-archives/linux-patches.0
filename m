@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796913550;
-	b=G3YIywE4J/GBkGDc3RkhaluL2602m3cZuDh/fKih90k/1ywR3v8eX9ZRBIPe1Ar4jAsd
-	 /oqjGvCciFo/MS18Cx0wMlXp7lToxD5yCJxiFzZD4mx1l056fhwhu9ALDqeAbNhrLGUIL
-	 aXwIyKqf02gT8ew2SN2c4xiPYXIpkZjsdnT5WRj+w99A+N64v+C7bvoWYQwMMki0QJBmm
-	 ieBY2I2rpTSSj3NQ4J4lc02k6ZIAruuOHlR8a7gI8dpEvQ4XKTEv1PIsuCDpHR//xz0oW
-	 HYg98Um5gwDD+dBZi7w8o9bmUMD60YGdRGFrAqMU6405BRN0cY2XeuMOH41ECUDKHLw==
+	t=1796913553;
+	b=JrVKmwcnN27nZYb6PSlpyLWtTfehtypDwM4GR1oNuk7aOg3faTiXUqLfhqL7o/jweT+h
+	 75EEDXHHLtu3LWLxV8mzXngs+zIJFeUOLAgbKdBWMzAIu1oCDQBTl41QLCbZkBFlHXc+0
+	 cKCBzYS9n8v9IiS26T7PGu+PgNpukxbnVdLZ7ZWJiU5CWO/Ozq0raqh1rsSGGLtMRndak
+	 5tIKrYgTJVhOS1QMtC8oa3U8Pe9JiqrAdZHyResrXlbywaofN++jVcrzyzOQye30hVYR6
+	 nnFo+siql4vkBQPJsbUHPs8Tlu1RnmYkawcz6tlV4+oaKSIiocGNPCKMFg+sxpBQZVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796913550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913553;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5oLzmuZJ2vvM8zIxm1b4Te2Ara9ASj95gSS6Tqx7Vn4=;
-	b=XG2e4hICnfccNhbryslc2sDvLsfknPV2kEuNLaZ1MO0ihajSA/DNroH0RTwyqlSuwySH
-	 mx6uEWjLi7Qt8DjW1Mlu3SeeBbJ/e+Nsl+X118kZIBpvuH/r+s7WzS6KUZjW8ykNlxTR6
-	 FO7q9TrYOQvp0u0V2HX9mNvhQOr59CSxeGnhllGPk+OEip81o7aY1YactSKwSwCacCL5z
-	 PT3/k0XBV2ijl69Q/tt3McJ0mfW5zxHuBuMf02JDGgCG4s8Qjaj2k8Ynl42Jala79vF+c
-	 KyVWB4kTXhe0OZ5uHxMauxpmdUbt293Gea/AWowbP+TnAyi010nYpTHmURIpYtYXqaQ==
+	bh=t9d6/zsbGOb7B2kijOtsZUZoPhuz0pnqnSXpUCG2jKE=;
+	b=WrAjXmUX+nJF7/GNOm1RcYJLkFKTz6EbIRNd5vCkp/NGQqbal3PYUQGxU6RA+DcmmKah
+	 a4FZcroItjKt2zJ4Y+ecvwieX8zz83kRla398ei8vvh6IHP76kSPt+kA1vAOc2CBVCc1H
+	 95oFkoUusw26IveB1BtX6XLD9MIdHRTBEfGYF1+kQSw8NkXupGwvYNqj8/ku1oAnb81n3
+	 FcMGRSuuQ75ow0Ud8xvBjFDIy5zRHBiU0IpsS7RX+p13g1TMyDepd6mcHIzQWN6raDq1E
+	 LpZ6PqSx/7LfvGGnweCP5ndypLzvY9KB7Yt2saK2RsNGdxI05Lri7Dxszn6uHC5bV4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qkKRkmGu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOGNJ7Ir;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC60606A31A;
-	Thu, 10 Dec 2026 14:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C9B606A32E;
+	Thu, 10 Dec 2026 14:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qkKRkmGu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34A8A1F00A04;
-	Thu, 10 Dec 2026 14:39:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOGNJ7Ir
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EFBF1F0092B;
+	Thu, 10 Dec 2026 14:39:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796913549;
-	bh=5oLzmuZJ2vvM8zIxm1b4Te2Ara9ASj95gSS6Tqx7Vn4=;
+	s=korg; t=1796913552;
+	bh=t9d6/zsbGOb7B2kijOtsZUZoPhuz0pnqnSXpUCG2jKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qkKRkmGuID8XyZJPvdDkQxpUWDMCVBM4f5f9nq10gW6w6SchPWNPFQhwK340dzbqi
-	 +JGPwFLi5idWeURkdyI4BuyNEq55WqNsAHd0dwbkoltBSgtWn4WMJkZElsHWTSw7j0
-	 AOn1sx9WBL5asuuwQygVOabeaIkoUj0qkxhZYR10=
+	b=rOGNJ7IrJf7MI0CvZW7cOrIbZPX7cfMus339iEZwkDmkr+bzn5G4KSxwOfFhve6QU
+	 bZuMdmbeHPbVOsqtxOKhJrS6IN9rEsMz5JbfuzMt9byC014N5VJ3pLxCoG99IajloF
+	 rNzatWhz1xWtqjvRVu0og75dP8U/M8/Ov0Enn+PE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolas Brainez <nicolas@brainez.net>,
-	Ard Biesheuvel <ardb@kernel.org>
-Subject: [PATCH 6.18 537/588] efistub/x86: Fix the size type of the Apple properties protocol
-Date: Thu, 10 Dec 2026 14:40:09 +0100
-Message-ID: <20261210134045.550400984@linuxfoundation.org>
+	Shance Luo <luoshance@hygon.cn>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	stable@kernel.org
+Subject: [PATCH 6.18 538/588] x86/CPU: Fix FPDSS on Hygon
+Date: Thu, 10 Dec 2026 14:40:10 +0100
+Message-ID: <20261210134045.574202552@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134031.977578958@linuxfoundation.org>
 References: <20261210134031.977578958@linuxfoundation.org>
@@ -68,96 +68,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Brainez <nicolas@brainez.net>
+From: Shance Luo <luoshance@hygon.cn>
 
-commit b2210d8ad09eaad479a91835493cfbc54e5384f3 upstream.
+commit 4c2abd86d10720ce4a2330c2ca01cca39bd727ab upstream.
 
-The size argument of the get(), set() and get_all() methods of the
-Apple device properties protocol is a UINTN, not a u32. The reverse
-engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
-and assign Apple device properties") uses u32, and
-retrieve_apple_device_properties() passes the address of a u32 on the
-stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
-pointer, so the upper half of the store lands on whatever the compiler
-placed next to the variable. OpenCore's
-Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
-methods with UINTN, and a u32 canary placed right after the u32 size
-is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
+Hygon family 0x18 CPUs are affected by the same floating-point divider issue
+as AMD Zen1: the divider can leave partial results of previous operations
+behind, which another attacker thread can sample.
 
-With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
-pointer p: the first get_all() call zeroes its low half, the second
-call jumps through the corrupted pointer, and the machine powers off
-before printing anything. A GCC build leaves padding in that slot, and
-a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
-there; neither crashes, so the bug went unnoticed since 2016. Talos
-Linux, which builds its kernel with clang, reported it on several Mac
-generations.
+Enable the mitigation.
 
-Declare the size as unsigned long, as the stub does for every other
-UINTN. No mixed mode argument mapping is needed: 32-bit firmware
-writes the low 32 bits of the zero-initialised value, and the upper
-half stays zero across both calls.
-
-Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
-CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
-off without the patch and boots with it. Builds with clang and GCC,
-with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
-32-bit EFI Mac at hand).
-
-Claude Code assisted with reading the disassembly, writing the debug
-patches and drafting this changelog; the tests ran on the hardware
-above.
-
-Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
-Cc: stable@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>
-Link: https://github.com/siderolabs/talos/issues/13231
-Link: https://github.com/siderolabs/talos/issues/13579
-Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Shance Luo <luoshance@hygon.cn>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Cc: <stable@kernel.org>
+Link: https://patch.msgid.link/20261119075330.961-1-luoshance@hygon.cn
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/firmware/efi/libstub/efistub.h  |    8 +++++---
- drivers/firmware/efi/libstub/x86-stub.c |    4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ arch/x86/kernel/cpu/hygon.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -808,15 +808,17 @@ union apple_properties_protocol {
- 		unsigned long version;
- 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32 *);
-+					     efi_char16_t *, void *,
-+					     unsigned long *);
- 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32);
-+					     efi_char16_t *, void *,
-+					     unsigned long);
- 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
- 					     efi_char16_t *);
- 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
--						 void *buffer, u32 *);
-+						 void *buffer, unsigned long *);
- 	};
- 	struct {
- 		u32 version;
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -156,10 +156,10 @@ static void setup_efi_pci(struct boot_pa
- static void retrieve_apple_device_properties(struct boot_params *boot_params)
- {
- 	static efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
-+	apple_properties_protocol_t *p;
- 	struct setup_data *data, *new;
-+	unsigned long size = 0;
- 	efi_status_t status;
--	u32 size = 0;
--	apple_properties_protocol_t *p;
+--- a/arch/x86/kernel/cpu/hygon.c
++++ b/arch/x86/kernel/cpu/hygon.c
+@@ -232,6 +232,9 @@ static void init_hygon(struct cpuinfo_x8
  
- 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
- 	if (status != EFI_SUCCESS)
+ 	/* Hygon CPUs don't need fencing after x2APIC/TSC_DEADLINE MSR writes. */
+ 	clear_cpu_cap(c, X86_FEATURE_APIC_MSRS_FENCE);
++
++	pr_notice_once("Hygon FPDSS bug detected, enabling mitigation.\n");
++	msr_set_bit(MSR_AMD64_FP_CFG, MSR_AMD64_FP_CFG_ZEN1_DENORM_FIX_BIT);
+ }
+ 
+ static void cpu_detect_tlb_hygon(struct cpuinfo_x86 *c)
 
 
