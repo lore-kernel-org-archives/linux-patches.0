@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915489;
-	b=V7IkzuJAT1yyzSL+TTqgLZb+IqGSmfus6xKu5Ywhi5aEsl6bZfOrTtgG9owbq0vhQQoR
-	 oUavku58IcuhOCFyu4NwJKXd35Q0cy40FgSfHRPDguSdlBVmRsev4vLB690WiqjogAq0P
-	 rxcPZ8JkNgOJ4yukDjlOIRy15ifewHULt1UXV3aG8nPe/RiqzYe01bLUS/x/xENVou/D4
-	 UnTeA/rSlVRw7IYRKfSKBCpg9nkiGSdwnlaffTd0bZMGFFFwrPQB1MuTqsZBkXK9SRP/u
-	 1+KjNe4LziZhmhGf5tz8CLuC5S9+EC3FChIVSOBUahPC30uqOCUsT8R6OROhOXyPRjA==
+	t=1796915491;
+	b=dFdHqJx+KOvZtBHjqxS6RTgJBxhBCBynjsD5R57GgiNi07ixu4nVszZtg6tCyzgJTZPq
+	 NaSknkPlvlNHurgzTFZbletVhXnbcjQdMY4zfFNhXf2SfMEhp57U994kZ4RrUfihQdYpa
+	 sn4qVt3J502nnhI6xkUdqmCttL5w9szwJbQBtNOcA4hHFgumA929DGS94LkpnMHg2Atj0
+	 mk0mgdiPyzK1nGKjZXQI5FhbTkeIZAuB5rgh5Y0+tL4daJnGnUSSVYmnmGRMLTWzfQFt+
+	 GM8pV4gxAStr+V5PTsqodvZ3Cx3BNRFa2Lmr1RGDsLTHg24+CxanNEhV0pTu7FuZPCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915491;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SmmQ+bpIaqlCUneHb3U58WNrz+GWPXJZj5P392DXX5s=;
-	b=Q+/V55yXmc4oCecwE7+Hxq6SHmgqo4N7iZaSzVth6CK3Nb08pY94LvWUw0ozpfcFvJgR
-	 +cE9imB9U4S6gKRlAF9DWDPVdyZQ67z4lMNa/z2FAvZ5ZU7PU2Lhi8jvOfIBRaWby698g
-	 Kgv2Gi95ylMpN9j//jNuOaQgMQIkYDJu499AOIkN+EWti6f/mKjc3usKZOw4qyqY4X0xw
-	 R8y4aCuZL7A1KxjQs3PmWgDdFP3/YNbll6iV+cP6/MTlvpyp+om4uwWPL8CYSHnNg9p2t
-	 8SlC3HT7VEZFkBJlm35U2uluQkQQlatbIzadOhe7X/Um+JWAAMfNmiKMGd+WIASB/9w==
+	bh=oVNjYLco4L5XiMkMrbWy1JLAbd0pJoas8p317Gb9evY=;
+	b=aJp6pMDZAVyIOCA4LP8rafla7utL6EhM6NFZacdR5LXRWLGBJWp7CluQOihSbof+9hrq
+	 h5HNCakqnQF+ALQRcPUBvDgGNktLvPeyCgNy68IddJ/VaJ58OhkYxvIPp/96vofAzhJIV
+	 hjT1FN+Ki05CNYZf8GnG7sEqvN/N/3Tim+6kiuXL5BZbIKy3MZft4uJTe3P8w5BeToIVK
+	 LbIahymbzm0luHF8ZoVFtQkkME5MxRJMdmjOoXzeP0/1Q7uXVe/0P5zAsQzsTJkLSeeSF
+	 cUjs0R6Vy5BpSh0iWnIZ9xNYw00pPkqDA2RbW6dwzFG0X9BjvFGtdRh6Wg4GFGuRXuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QCRoahuS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IwQqqfjO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9001606A31D;
-	Thu, 10 Dec 2026 15:11:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8071606A32F;
+	Thu, 10 Dec 2026 15:11:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QCRoahuS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 491841F00936;
-	Thu, 10 Dec 2026 15:11:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IwQqqfjO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 233E01F00A11;
+	Thu, 10 Dec 2026 15:11:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915488;
-	bh=SmmQ+bpIaqlCUneHb3U58WNrz+GWPXJZj5P392DXX5s=;
+	s=korg; t=1796915491;
+	bh=oVNjYLco4L5XiMkMrbWy1JLAbd0pJoas8p317Gb9evY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QCRoahuStbaFp3H4t+jvkQg+2eipgai8/mPep3WW+cklaa7Za21rDg8+aVqffk+oP
-	 pHU0ua03N5IL6VRfEMMNdiUfDMOUruToTunvX0WSJOZlmDnbMXL1tVm587m8C2SQ4g
-	 7B6P5rUaJTMZyQHBpTLVBJ7vk5x1H/SPSQLrYO84=
+	b=IwQqqfjOAs5chUDmXRw9BXZ+FadnMvJuwJOfhOHmcY1ChNnV24TZV3TVhtx+G5xnU
+	 E9s9qmJhdkaJWLXEr/Q3ZAl3UgywvaL6nd5TN7P2U6UI3NS8gOpbHlm8uMYPUfvAgC
+	 lbKxZvvylrYtiax43FMJF5Zv2RBj94ZQHrXMFOSo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fuad Tabba <fuad.tabba@linux.dev>,
+	Stefan Teodorescu <fane@google.com>,
+	Raghavendra Rao Ananta <rananta@google.com>,
+	Damiano Melotti <melotti@google.com>,
 	Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 050/502] KVM: arm64: vgic-its: Stop the VM when handling MOVALL
-Date: Thu, 10 Dec 2026 14:33:18 +0100
-Message-ID: <20261210134024.482171235@linuxfoundation.org>
+Subject: [PATCH 6.6 051/502] KVM: arm64: vgic-its: Bound PINTID during ITE table restore
+Date: Thu, 10 Dec 2026 14:33:19 +0100
+Message-ID: <20261210134024.509687365@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -69,62 +70,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Zyngier <maz@kernel.org>
+From: Raghavendra Rao Ananta <rananta@google.com>
 
-commit b31bce255a009b17c26bcada1f23c15ebc3fbff1 upstream.
+commit 1e9b13ae786d3846a3722e88907e4f3b371c343f upstream.
 
-MOVALL is a royal pain, as it requires us to iterate over all the LPIs
-and move them around if they are on the correct source vcpu, and
-requiring locking for each of them.
+During ITS table restore (KVM_DEV_ARM_ITS_RESTORE_TABLES), vgic_its_restore_ite()
+validates only that the restored interrupt ID satisfies `lpi_id >= VGIC_MIN_LPI`
+(8192) and fails to validate the upper bound against max_lpis_propbaser(propbaser).
 
-This locking can result in contention for vcpus that enter and exit
-the guest, and hinders forward progress. In order to make sure such
-process is not contended, just stop the VM altogether.
+Since the ITE PINTID field is 32-bit (bits 47:16), a guest can plant an
+out-of-range LPI INTID in its own in-memory ITS tables prior to restore.
+When direct MSI forwarding attaches (via kvm_vgic_v4_set_forwarding()), this
+unchecked intid causes two severe consequences:
 
-Nobody in their right mind uses MOVALL anyway, as this is a rather
-braindead aspect of the GICv3 architecture.
+1. Out-of-Bounds Memory Write:
+   In its_vlpi_map(), lpi_write_config() calculates the configuration byte
+   target address as `page_address(map->vm->vprop_page) + hwirq - 8192`.
+   Since vprop_page is a 64KB page-granular host allocation and hwirq is
+   unbounded, this causes a 1-byte read-modify-write up to 4GB past the
+   allocation into neighboring memory, with both the offset and written value
+   controlled by the guest.
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
-Tested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Link: https://patch.msgid.link/20261015100539.1011760-8-maz@kernel.org
-Signed-off-by: Marc Zyngier <maz@kernel.org>
-[catalin.marinas@arm.com: adjust to the vgic_copy_lpi_list() based loop]
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+2. Hardware Command Queue Wedge (Host MSI/IRQ DoS):
+   Immediately following the write, its_vlpi_map() issues a physical VMAPTI
+   command with `virt_id = map->vintid`. Because virt_id exceeds the hardware's
+   architected ID limits, the physical GICv4.1 ITS command queue halts on the
+   malformed descriptor. The hardware read pointer becomes stuck, causing all
+   subsequent ITS commands to time out and permanently breaking host-wide MSI
+   handling until reboot:
+
+     ITS cmd its_build_discard_cmd failed
+     ITS queue timeout (24768 24481)
+     ITS cmd its_build_mapd_cmd failed
+     ITS queue timeout (24800 24481)
+     ITS cmd its_build_vmapp_cmd failed
+
+Fix this by validating the upper bound of lpi_id against max_lpis_propbaser()
+in vgic_its_restore_ite(), mirroring the check in vgic_its_cmd_handle_mapi().
+
+Fixes: eff484e0298d ("KVM: arm64: vgic-its: ITT save and restore")
+Reported-by: Stefan Teodorescu <fane@google.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Raghavendra Rao Ananta <rananta@google.com>
+Signed-off-by: Damiano Melotti <melotti@google.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/kvm/vgic/vgic-its.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ arch/arm64/kvm/vgic/vgic-its.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index 2b393e2082c84..6334c41dbadaa 100644
+index 6334c41dbadaa..122e0da104a1c 100644
 --- a/arch/arm64/kvm/vgic/vgic-its.c
 +++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -1494,6 +1494,15 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
- 	if (irq_count < 0)
- 		return irq_count;
+@@ -2338,7 +2338,8 @@ static int vgic_its_restore_ite(struct vgic_its *its, u32 event_id,
+ 	if (!lpi_id)
+ 		return 1; /* invalid entry, no choice but to scan next entry */
  
-+	/*
-+	 * Bulk operations such as MOVALL are a pain, as they can clash
-+	 * badly locking-wise with other vcpus entering and exiting the
-+	 * guest, should they be affected by it. Stopping the guest is a
-+	 * safer bet to ensure uncontended access and ultimately forward
-+	 * progress. Yeah...
-+	 */
-+	kvm_arm_halt_guest(kvm);
-+
- 	for (i = 0; i < irq_count; i++) {
- 		irq = vgic_get_irq(kvm, NULL, intids[i]);
- 		if (!irq)
-@@ -1506,6 +1515,8 @@ static int vgic_its_cmd_handle_movall(struct kvm *kvm, struct vgic_its *its,
+-	if (lpi_id < VGIC_MIN_LPI)
++	if (lpi_id < VGIC_MIN_LPI ||
++	    lpi_id >= max_lpis_propbaser(kvm->arch.vgic.propbaser))
+ 		return -EINVAL;
  
- 	vgic_its_invalidate_cache(kvm);
- 
-+	kvm_arm_resume_guest(kvm);
-+
- 	kfree(intids);
- 	return 0;
- }
+ 	offset = val >> KVM_ITS_ITE_NEXT_SHIFT;
 -- 
 2.53.0
 
