@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911396;
-	b=A2UArLGuHdUHZexlskdrJYg6SnFGl62as/NoPSD9SBks7V4NnO/9GbaBbR+JwfOodtZM
-	 hMaoJ4n6rbNMqMNQh3+0nz5xwPB6a+aJiARFMqmewYTwVhA91I+FDtHgRYLeI38hxF8WV
-	 vFe7xlbsVeY+bH1CH3MGbyn5AikAuA68Vld/QMfH0GUrA1CWoj5Qrga5eTiRHjwviZVcv
-	 +g/wv0Gl7BZl1rRc/1YJtEtcuMzsxPc2oCxezMp8K9JQ10v5H31f6lIc+GG3gbeRD0CoQ
-	 1+OUEdzDZ+UWZJhCFoRi78eujO2YuuPZh3/g89BfZDYMdkR4hwn1xtPzcFGwhVB3+dA==
+	t=1796911399;
+	b=eg1WqfVU9ZUAXQYSqorcwniTCpCqx07Yl+Edn474rND0Fw7tY7fSDmZFojiCs7XaXtU/
+	 B0jNX7kgqRmCxzgZ02e9qmzLHUjqw4AeIKiGJK5GvzuGp2AtdQgELJzO6sJVKarWA0an+
+	 UUwv9z/T6EDNhuEHDC1sr8fiHt02RQ8k6e+H0IkQSf8XHiyhU2vQqNIGf1xvVKzXdcO3M
+	 V4hIOoiYiA/G47IIC1hMxfUr06oQdoEotLBX5tkkDRXYl8dWKrkPupNFtRy8w41dYjQGA
+	 v7QQKGQZeQSSRbs2IqgSDQI7xmJmMIbYrh+ogmxhSQFunaxBBGnmv+m2iLFexlJL4Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r2NUeF4dRHUsDSGKcPdr59Y7nf1yEcHSOy1Ve/sOMTM=;
-	b=RlVYxGaRrpVihXRS0n4JsZcort15ZF1pdsZBMLmtwRdv6VaMDocDDK9iVGoOwkfjouyW
-	 i5LVg3Oh+/GjfwgbOsORRPJRL7l11WpmANKu0TDYF7EJgtRtWcKIpIYV8GjT/A9JrUFgS
-	 2wfoAtaOISRuYyynfaPqinA/PEejlPVb68ydfaAV6JOpCCxBGgekyS71bS56dzGbERHOc
-	 jbbFV3C/+DkedXrvEdakRpumBcxcO0V7lNb+Ep4BLKzywzz0ywS4BdTcLlsEjG2RqJe69
-	 FVnvJBNEbEis41LWNPam9dYVtNoIfUrcVzUsL0MKAkEFAXJSlohtAIo2tuKu1YxOJtg==
+	bh=A9TMgBlzWEhvTC6dVJVnmBHCabD/vFRfocxtxAGq0E4=;
+	b=dZT5fXZIni5PjQfYlyiYt+ybwUT0oL/ZGOezz7UaHd43ZlMy37h4sV7V8xEMdO3miKF9
+	 nP55cyyooscBQQS/HomN6uohXainxx9kHfbiElDAc5/6xeuXuI18lYcEPqs/JE6zIXAhM
+	 2LPKpi5s76wbO5+OOzsm9k/vLgXQBrjLByvK6I7R3FBNVAmzMQsHk6d9bg2QZZXngcAY0
+	 0dxzRNYFIyt0aFBS9t1tV65A2Sg4t02eS+e0GzD2UXNHbKSe1RukhYkejcBYfMlqQbXlB
+	 7RMQznuJFMjc/JpZrfum+Jvs+71GbqmLc2Img4CviKNYFY/pqfVaYMb25AK51K4Gj4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jIBf7lcz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZLNj9aoS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 126EA606A338;
-	Thu, 10 Dec 2026 14:03:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01438606A68E;
+	Thu, 10 Dec 2026 14:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jIBf7lcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674621F00A17;
-	Thu, 10 Dec 2026 14:03:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZLNj9aoS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FAF91F00A12;
+	Thu, 10 Dec 2026 14:03:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911395;
-	bh=r2NUeF4dRHUsDSGKcPdr59Y7nf1yEcHSOy1Ve/sOMTM=;
+	s=korg; t=1796911398;
+	bh=A9TMgBlzWEhvTC6dVJVnmBHCabD/vFRfocxtxAGq0E4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jIBf7lcz817hFVNxE8tuXv13mMQc8lpBtFsdDTwisTPwQz8sIQ9higtf4nTudAKHr
-	 Bi2DXGwsch7ZETdBqU+M+ragjbn8B/QqqAqPGp3dnp3hp7Sr9TFRVS/BOraMzY8r+v
-	 zbuH5JMvShxXoOiCgeMJKjHekL8uc48F6uI0ibms=
+	b=ZLNj9aoSD9QNCxSJWIocDHnHgim0+0pPPa1Lr+U+S/odAA0XkCBgnJoZXi0Y5mmKI
+	 o+dqh++CsNDnpBVHJ2emHIBzI5GE99JRWuOVOKogaxg1FykpvjdDhFFh/SHBlo0xyS
+	 BVMu/RJlD+zHGx0g3LP0Qc7x9IwraFBtB3qfpoqg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Lin Tzu Yang <rongh7426@gmail.com>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 413/509] tcp: drain the queues of a listen() that fails
-Date: Thu, 10 Dec 2026 14:39:20 +0100
-Message-ID: <20261210134034.336097848@linuxfoundation.org>
+Subject: [PATCH 7.3 414/509] nvmet: fix one-byte overflow in configfs string show callbacks
+Date: Thu, 10 Dec 2026 14:39:21 +0100
+Message-ID: <20261210134034.363004282@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,86 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-[ Upstream commit 90fecf4749729166fc823ffe101d27e595cb5fde ]
+[ Upstream commit da4d3b7a809a62d230d05aea80272f7682e890e2 ]
 
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
+The show callbacks for the namespace attribute device_path and the
+host attributes dhchap_key and dhchap_ctrl_key print the stored string
+with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+store, and the store side keeps them all, so with a 4095-byte value the
+show writes the string, the newline and the terminating NUL, one byte
+past the PAGE_SIZE buffer.
 
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
+KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+namespaces/1/device_path and reading it back:
 
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff0000127cf000 by task cat/4329
+   vsnprintf+0xdd8/0xdfc
+   sprintf+0xb0/0xec
+   nvmet_ns_device_path_show+0x44/0x68
+   configfs_read_iter+0x284/0x46c
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
+dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+bytes give the same report.
 
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
+Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+already does. A value that does not fit loses its trailing newline
+instead of overflowing the buffer.
 
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/inet_connection_sock.c |   12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/nvme/target/configfs.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1384,8 +1384,8 @@ int inet_csk_listen_start(struct sock *s
- 
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
-@@ -1409,9 +1409,13 @@ int inet_csk_listen_start(struct sock *s
- 
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -532,7 +532,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
+  */
+ static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
+ {
+-	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
++	return scnprintf(page, PAGE_SIZE, "%s\n",
++			 to_nvmet_ns(item)->device_path);
  }
  
+ static ssize_t nvmet_ns_device_path_store(struct config_item *item,
+@@ -2212,7 +2213,7 @@ static ssize_t nvmet_host_dhchap_key_sho
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+@@ -2245,7 +2246,7 @@ static ssize_t nvmet_host_dhchap_ctrl_ke
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
 
 
