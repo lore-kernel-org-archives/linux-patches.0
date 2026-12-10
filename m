@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911314;
-	b=Vur1Vrod4ZWeJnCR1q2CzBD4uzGSid+zDYcLGzRbWzS3divjbHCLZc05VGuVeCpWOdDw
-	 n3iM8ZB6uN45ZnMQC0TLKW9IOk3naEz22htvGb30M9lk8dS/sEVhXtDenica5yAbaqLQy
-	 cByKdTWrfosRZQ7jFZAS61HXTdsa4zXASw18KZ+r7xLWNZbWeCYpLLY+fu+McjUn/1gfU
-	 jXNRJ0FB8vFEpNNPf385vB3B++AFp9bjQZ2UPR72aKHW1xasTIQmsHiGRC9tPoPm5RH8C
-	 Q+ElX0wZMINcV9nBFf+IsvIpGl+8qZOxuEqW0sQYcT6tsA+EWkiTlnwNMPHlYKh2ocQ==
+	t=1796911317;
+	b=vts1OoWCBewu0Dw4BGCD1OQtNsWMNYEQPwk4LoUA4odRblPaEbgbEIGApiJcVLDOxzmU
+	 lodezjVmHaEKOJb/dVWeq8zu0pERAFxejkgtogHz1uE32kItZ7uqgzYZLhnpyUiTNFcVN
+	 YHzKag7wAVmzrFBhOmyQWgeI5S19FpJraLiwbPVg8jdff7kgG2Kd9JigiHduz4NdCDa7S
+	 LcH5KsFNR2tZ/kFf8RaXQ6ZAecz+zndT2lOAt1cKnCXroBL2UC0bCItjxuGiOeZNjYY27
+	 H8i89OtBTEVvamwkw4VKPAc0ZAhvmXOHZgROZBRiLmA1C4RZ1pRGGd6HXOJ32keWEAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911317;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/XRM5OUvlkjQySFOGIf2XaCkL/+MYdZzT24honwo+pw=;
-	b=1UKcg5vesOucdP8sf8Ghv8OGqs3IdDbAdmdmMzcvwNod0Nk/TORsLx/IBMdgeifewbbK
-	 B7pMKLSPPbV32UXVPEpV3fhs5IPmFsew4bTTVVoAsnKWHd6Dqu8LFbETBcXfwwggPrt5L
-	 Ewk9qNu+xaOiSFhpMsuT8UhfZTrxC9jKc2NO3DXjzFYy5L0kzawdkVk5G8Cmwk7UhaE2G
-	 0A9cN//P3zxP7jeoZpLwshMRulek6b++NtOED/3qnWkUUf8JR+GwQ4sVUC6PFvpEa9U1d
-	 7JqqPpsupOJ1BKObJZnKUxjXqLV26BDdMRNbyILoXKD6u3jKOQn3fvSJpfd5eLZpzew==
+	bh=t/WbBZD709nmI5eikqKMamoBgDSPk8bj2WfjWQ+H7jY=;
+	b=TRr1ew7kNrQoDoKrpSSWRBX3DYdCkFVvUvlkHg35vm8+MS8nDh9mTK0rKwokIuWHVe8J
+	 K4x7gnhhB5rpLvTRQZRUusKpc12sX/bUM6+X0hVAXPo2WhhRVYSqD0/LpRNZWOo9gCFyp
+	 JG2x2SUvlYQ0lsadoC+TBcwnGv2HRmdErcgJP6wiwxQhGiSJ8mQ2JfMvGymV+DV/lR6l6
+	 F1GtpaOeEowuJfY9KPzb7+muzBwFqcDGnj0Fyd/9gDqlijvO+79J09xykLjw85eYGbHEh
+	 P02uHraCJ+WrjAY+H36bNbny4Ky+/39hFRcPWtNUGuKsTbLTaUxqsthXGQ34bBUasgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Z/CDZ56b";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=is+plEL2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887E4606A330;
-	Thu, 10 Dec 2026 14:01:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50611606A31A;
+	Thu, 10 Dec 2026 14:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z/CDZ56b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEFC01F00A04;
-	Thu, 10 Dec 2026 14:01:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=is+plEL2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00E81F0092B;
+	Thu, 10 Dec 2026 14:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796911314;
-	bh=/XRM5OUvlkjQySFOGIf2XaCkL/+MYdZzT24honwo+pw=;
+	s=korg; t=1796911317;
+	bh=t/WbBZD709nmI5eikqKMamoBgDSPk8bj2WfjWQ+H7jY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z/CDZ56bsbVvbXc3zJUu6u9mK+Cscpt1kMq4PFme0E+st7qcEaWhnQveMfK0j+cTf
-	 6edFiG5QOGabUcTOzguKWxW5/mWI/yBBUtoht+7nKZQ9+zKWpF9G+49UyGr7IvoeLr
-	 28gV8aXawf+/zXqhhsCvMWD2VLImPIpnmJ3l9YCo=
+	b=is+plEL26BeJuM6Lwfer7VRQ/a0AvZRjY/wqEhTDFJudJ2ZTSO9i8j+nDweFOrPr8
+	 e3qNrWjYvwr7rMVq1qj0TMvR5/LgDtW4aLA1nAucAMW3mjc3+nxZNty5lA7uieCxFb
+	 uuulPI3hQONW3ybT19qELeZLaWO1Ra5gH6OS31wo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Borislav Petkov <bp@alien8.de>,
-	Vineet Gupta <vineet.gupta@linux.dev>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	Kamalesh Babulal <kamalesh.babulal@oracle.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 423/509] kbuild: move gccs -Wconstant-logical-operand to W=2
-Date: Thu, 10 Dec 2026 14:39:30 +0100
-Message-ID: <20261210134034.592036995@linuxfoundation.org>
+Subject: [PATCH 7.3 424/509] kho: docs: fix scratch_phys debugfs cross-reference
+Date: Thu, 10 Dec 2026 14:39:31 +0100
+Message-ID: <20261210134034.618161950@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
 References: <20261210134023.226654407@linuxfoundation.org>
@@ -70,54 +68,34 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vineet Gupta <vineet.gupta@linux.dev>
+From: Kamalesh Babulal <kamalesh.babulal@oracle.com>
 
-[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
+[ Upstream commit dc645f2db7539352404525dd1b80236520fb39eb ]
 
-GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
-of && or || folds to a constant other than 0 or 1. Unlike clang's version,
-it also checks constant left operands and operators that come from a
-macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
-prepare0:
+The scratch_phys documentation incorrectly tells users to use it
+together with scratch_phys. It should refer to scratch_len, which
+provides the length of each scratch region.
 
-  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
-
-The warning is meant to catch && written for &. Kernel history has no
-such catch. Of the 13 earlier kernel fixes for clang's version, only
-commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
-max31335_volatile_reg()") fixed a bug that the warning found. Commit
-394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
-& written for &&, which the warning cannot see. The other fixes rewrote
-correct code. In GCC's own tree, the warning found two sites since it
-was added, and both were false positives.
-
-Disable the warning for GCC unless W=2 is given. Keep clang's version,
-which skips macros and constant left operands.
-
-Suggested-by: Borislav Petkov <bp@alien8.de>
-Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
-Cc: stable@vger.kernel.org
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-[ sashal: Replaced the Kconfig check for -Wconstant-logical-operand with a cc-option probe in the existing GCC-only Makefile block. ]
+Signed-off-by: Kamalesh Babulal <kamalesh.babulal@oracle.com>
+Link: https://patch.msgid.link/20260909103001.2423403-1-kamalesh.babulal@oracle.com
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Stable-dep-of: 0e88c65680e2 ("kho: don't release incoming bootmem areas when kho_init() fails")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- scripts/Makefile.warn |    1 +
- 1 file changed, 1 insertion(+)
+ Documentation/admin-guide/mm/kho.rst |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/scripts/Makefile.warn
-+++ b/scripts/Makefile.warn
-@@ -167,6 +167,7 @@ endif
+--- a/Documentation/admin-guide/mm/kho.rst
++++ b/Documentation/admin-guide/mm/kho.rst
+@@ -104,7 +104,7 @@ stabilized.
  
- ifdef CONFIG_CC_IS_GCC
- KBUILD_CFLAGS += -Wno-maybe-uninitialized
-+KBUILD_CFLAGS += $(call cc-option, -Wno-constant-logical-operand)
- endif
+ ``/sys/kernel/debug/kho/out/scratch_phys``
+     Physical locations of KHO scratch regions. Kexec user space tools
+-    can use this file in conjunction to scratch_phys to determine where
++    can use this file in conjunction to scratch_len to determine where
+     it should place its payload images.
  
- endif
+ ``/sys/kernel/debug/kho/out/sub_fdts/``
 
 
