@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915389;
-	b=oGt5mRiSA8jSlq42UQIETPN3JaCbEmeecoxlMKzCdo6iO/HTNWuBvM4h8wOYcvPLdwFO
-	 DfrfrZAglMd2x49iH9509HwdOczSH5Wq7+NzQFgM/+rhnrdHZOaWF0gFw87Lv8BoILrLD
-	 Z2T6Mcnk4HwBvzJne7Q8kQ4B/AoygLwWyL33FbOojWIc8cW/tVZV0pjY/6gjMJwRQ0guE
-	 deHm/byhiJPuHa6US9Zg/dL4fmMtHSV6QLkBUKm/Lp7rshU5bf5PKxVRenHm/RpqACcpd
-	 unC0X3qWGH7+VPv4QD2hfOBEM8gs1rLwwvKLgtBddO9026KfpA/chQVyWdeE+XaJozw==
+	t=1796915392;
+	b=ln8wM4raEocHeN9FYlWHjbY2vap0n1NgNzW9uyEPNXMX1Xs+MBT0c4hzeg1mLwPFGmbq
+	 pwjbGH2fZZ7GqP5oQSnjNMhxwEt0ti/WXmA/8cpOo6Z/xCwohtV6A8i7RaBvrYM+2UMcO
+	 s/wFixWtIexRiitOpprGFvaheiSvi/tRvzPv5428H60ZPe+sNohrd5BlnQH+kuiVE0+1N
+	 62JIXcs8XO4YD2SIljmZFGMuB8BdYrAGx4M5FiEq5rObhsPEPBD7TvoCMZI2t/24OQMvO
+	 u3RTAvsvwMbzzbynTtQNN4ATUyNgztFlHImphMChHumIyKz1ZrczHDeBP0yqs8jBuxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915392;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ri/w+5JwUeXFFyq75Mrtmhd2EJUmYOzuvhGrKnDx8rQ=;
-	b=G6XaDmVadgiDGgoiyOb8p1FnsB51eN9N+TTESuakrrYX7/UE6Lrnmc0LKGBmg4YQv3YZ
-	 c9GkJ8CVNCdBl+f8ySbRJHxbenWm+2V6JS3P2qUIsbda5UDOPDDALt13B58OlUWLVKnxj
-	 F+cG8rAlF7YyLPJAe7jyih90NKkZnEzQcu5xhuTaU3bVj2eehoj8w5S7WEnlrVtp5oQsf
-	 OXOWH2BIveK9fVs/dtYJo8WmVJQrBCYGYM2qnjC+cdNu06zM78JbSFX/POTZCnRPk1idn
-	 GYlAcK81EwoRPc2AUwVAZ/wEPrO5yDXKVziCS6i88tAq9C3Tp45N5q1JTU2RfI+dFCw==
+	bh=enMKNPRxEKQtayW/QHY3DanUJ/+NCANO/NeaMfbVyow=;
+	b=izB6BjVfzVQc7PU+1Vw7swKHETEeJsxy8ycvqqX+NBfFxpThv4n1uY6XYGhJC/WRuLdG
+	 4/nIIreIkMDaW4tRPyqciph36c787zXdPtsfVjM/6Jr/sqZXt10ugpSjQwWt2gewFRWv4
+	 T0KAzdbFy2B6HX+EzUf0KUYSj8eRypatojYsX1ryxtqIY9jSU24gH3qSjn8kQK35QtEkL
+	 RNYjY6/3LKPJnAW8xOcsBynYlt/XR1op6eIFmOUWC7sVV+xkYgB/+1MQJxcm0Gbx2KTaQ
+	 jd1rW/Pm9IZjG3D0qStN3dD6MU7T10Ln//HukJRyxFwnLhUsSLzWFm1OSfcBMxbVaEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k0No7NU/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qOHpgX+a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC053606A31A;
-	Thu, 10 Dec 2026 15:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89994606A31D;
+	Thu, 10 Dec 2026 15:09:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k0No7NU/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED571F0092B;
-	Thu, 10 Dec 2026 15:09:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qOHpgX+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95FA1F0092B;
+	Thu, 10 Dec 2026 15:09:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796915389;
-	bh=ri/w+5JwUeXFFyq75Mrtmhd2EJUmYOzuvhGrKnDx8rQ=;
+	s=korg; t=1796915392;
+	bh=enMKNPRxEKQtayW/QHY3DanUJ/+NCANO/NeaMfbVyow=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k0No7NU/aofd8GBG/MQoET1Ip8wSUH0/04axRN2wAjbHbiXf55DwpfMZC1TL7rbXn
-	 RZlauK8712h2+a8BQSTxOILMEIw1fsv83nQFXJxxz8rj0fAebf021BB8JNsKKpvPWM
-	 reZzOLrB9CvybIxG8p+0C+bbI7nUpA+iQaU/xW2A=
+	b=qOHpgX+a9oFuAfHUJDZmSyyQPWi1bTlHZi/WjAyd2+I2VLVzlaqdtxOEJTFBCXAyV
+	 p3VnZrjEQeEv+j6Cdd4DhxhIlyXlB69NMn9KKomw5MDTu/31B6dU6l5RyRX8YHPITf
+	 6f+K9bcb5xuS5pPiF3WqQ1SMl6o1V/GfFfCBy3fE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ivan Lipski <ivan.lipski@amd.com>,
-	Hugo Sales <hugo@hsal.es>,
-	Wayne Lin <Wayne.Lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Christoph Hellwig <hch@lst.de>,
+	Hannes Reinecke <hare@suse.de>,
+	Daniel Wagner <dwagner@suse.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 006/502] drm/amd/display: Hold the VRR vblank reference only on active CRTCs
-Date: Thu, 10 Dec 2026 14:32:34 +0100
-Message-ID: <20261210134023.278731131@linuxfoundation.org>
+Subject: [PATCH 6.6 007/502] nvmet: lock config semaphore when accessing DH-HMAC-CHAP key
+Date: Thu, 10 Dec 2026 14:32:35 +0100
+Message-ID: <20261210134023.307936947@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
 References: <20261210134023.102649807@linuxfoundation.org>
@@ -70,71 +71,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hugo Sales <hugo@hsal.es>
+From: Hannes Reinecke <hare@kernel.org>
 
-commit ad40065dc8bd5a5e16b13523d9fef6ac94cf2b66 upstream.
+[ Upstream commit 213cbada7b07bf66409604e0d0dcd66a6a14891a ]
 
-amdgpu_dm_handle_vrr_transition() takes a vblank reference when a CRTC
-state turns VRR on and drops it when a later state turns it off. It only
-looks at freesync_config.state, and disabling a CRTC keeps that state,
-so a suspend or DPMS off with VRR active keeps the reference
+When the DH-HMAC-CHAP key is accessed via configfs we need to take the
+config semaphore as a reconnect might be running at the same time.
 
-On resume, drm_atomic_helper_resume() first calls drm_mode_config_reset(),
-which swaps the CRTC state for a zeroed one. The restored state then goes
-from VRR_STATE_UNSUPPORTED to active and takes a second reference, and
-the first is never dropped. The vblank irq stays on for good, so the CRTC
-never idles and PSR is never entered
-
-A VRR change on a disabled CRTC can't take the reference at all, since
-vblank is off there and drm_crtc_vblank_get() fails with a WARN
-
-On a Cezanne laptop with VRR always on, each suspend added one to the
-eDP CRTC's vblank refcount, and it stayed at 1 rather than 0 after VRR
-was turned off again
-
-Treat VRR as active for the reference only while the CRTC is active too.
-Disabling the CRTC then drops it and enabling it takes it again, which
-balances suspend, resume and DPMS, and the get only happens once
-manage_dm_interrupts() has turned vblank on
-
-Fixes: 66b0c973d7f7 ("drm/amd/display: Prevent vblank irq disable while VRR is active. (v3)")
-Reviewed-by: Ivan Lipski <ivan.lipski@amd.com>
-Signed-off-by: Hugo Sales <hugo@hsal.es>
-Signed-off-by: Wayne Lin <Wayne.Lin@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 4232ec2333ab3ef16520b399b30d50f17ceb9c63)
-Cc: stable@vger.kernel.org
-[ Hugo: the function is in amdgpu_dm.c in this tree, and the KUnit tests
-  are dropped since this tree has no amdgpu_dm tests ]
-Signed-off-by: Hugo Sales <hugo@hsal.es>
+Reviewed-by: Sagi Grimberg <sagi@grimberg.me>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Hannes Reinecke <hare@suse.de>
+Signed-off-by: Daniel Wagner <dwagner@suse.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/nvme/target/auth.c     |  2 ++
+ drivers/nvme/target/configfs.c | 22 +++++++++++++++++-----
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index de16398e0ca07..d24b06e8c1313 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -8060,8 +8060,16 @@ static void update_stream_irq_parameters(
- static void amdgpu_dm_handle_vrr_transition(struct dm_crtc_state *old_state,
- 					    struct dm_crtc_state *new_state)
- {
--	bool old_vrr_active = amdgpu_dm_crtc_vrr_active(old_state);
--	bool new_vrr_active = amdgpu_dm_crtc_vrr_active(new_state);
-+	/*
-+	 * A disabled CRTC keeps its freesync state, but drm_crtc_vblank_get()
-+	 * fails there because vblank is off. Hold the reference only while
-+	 * the CRTC is active as well, which also covers resume, where the
-+	 * reset state lost track of the reference taken before suspend
-+	 */
-+	bool old_vrr_active = old_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(old_state);
-+	bool new_vrr_active = new_state->base.active &&
-+			      amdgpu_dm_crtc_vrr_active(new_state);
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 43e9555f66c5e..87dbbdee7f054 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -46,6 +46,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 	dhchap_secret = kstrdup(secret, GFP_KERNEL);
+ 	if (!dhchap_secret)
+ 		return -ENOMEM;
++	down_write(&nvmet_config_sem);
+ 	if (set_ctrl) {
+ 		kfree(host->dhchap_ctrl_secret);
+ 		host->dhchap_ctrl_secret = strim(dhchap_secret);
+@@ -57,6 +58,7 @@ int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
+ 		host->dhchap_key_hash = key_hash;
+ 		host->dhchap_key_offset = offset;
+ 	}
++	up_write(&nvmet_config_sem);
+ 	return 0;
+ }
  
- 	if (!old_vrr_active && new_vrr_active) {
- 		/* Transition VRR inactive -> active:
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index 1ca96f5a387e8..314877fe2f4da 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -1950,11 +1950,17 @@ static struct config_group nvmet_ports_group;
+ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 		char *page)
+ {
+-	u8 *dhchap_secret = to_host(item)->dhchap_secret;
++	u8 *dhchap_secret;
++	ssize_t ret;
+ 
++	down_read(&nvmet_config_sem);
++	dhchap_secret = to_host(item)->dhchap_secret;
+ 	if (!dhchap_secret)
+-		return sprintf(page, "\n");
+-	return sprintf(page, "%s\n", dhchap_secret);
++		ret = sprintf(page, "\n");
++	else
++		ret = sprintf(page, "%s\n", dhchap_secret);
++	up_read(&nvmet_config_sem);
++	return ret;
+ }
+ 
+ static ssize_t nvmet_host_dhchap_key_store(struct config_item *item,
+@@ -1978,10 +1984,16 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 		char *page)
+ {
+ 	u8 *dhchap_secret = to_host(item)->dhchap_ctrl_secret;
++	ssize_t ret;
+ 
++	down_read(&nvmet_config_sem);
++	dhchap_secret = to_host(item)->dhchap_ctrl_secret;
+ 	if (!dhchap_secret)
+-		return sprintf(page, "\n");
+-	return sprintf(page, "%s\n", dhchap_secret);
++		ret = sprintf(page, "\n");
++	else
++		ret = sprintf(page, "%s\n", dhchap_secret);
++	up_read(&nvmet_config_sem);
++	return ret;
+ }
+ 
+ static ssize_t nvmet_host_dhchap_ctrl_key_store(struct config_item *item,
 -- 
 2.53.0
 
