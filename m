@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951757;
-	b=EXKfg2KHV5xlJnZBd7BKwk4l9oEeu1uB7UCk4mRvZK3/pmUaBXQ/13AhP1td2jN1cAhh
-	 A2oogubU/dngRQJnnsm2udM2Q+hyaeDOE7WOtnoRgI5VG8L4ECmFBpVikKRilzzpdf4hU
-	 qhlGaQK3ihLAmyZfIUcq2luYJB75QepQr1CLGWFNpxMEpi0IXdYvc/We6i4OZ+20F3Udf
-	 bH11Bp/UP7ew5w6zmj1NYktpH4Uj+MTZY/hOyWyNPVfBbJPL9ebM+KI6cVCAASgJ9rYep
-	 yhNURIgguFTu/LpNPBdX8TYB5L02haRIdr98dqyhAP9LOk8qMBII5jE73GJ7zoXSB4Q==
+	t=1796955721;
+	b=JFi17ktRw2Jgla1TxgEOhGgBo9W8wQW1NL2nz0ufTVolGSzB6pJ16MNZQBkpYhKaUyZK
+	 +MMCnDOXtqj68MCGmOT4vT4iXK78x3ESkyOCuy0RjIQkdFz0GU1VNs6D5c6ZWXBjlQaX3
+	 jn9zqEqWRXDgF1Pzcq4WdfX8WsPpbDJlvXkRp8h3EbtIi2J34Zl5cg3D63sHCaA6/L0JD
+	 7skzn7hzewMZHEo1D1xAhDu+094ULWolAo/8/E2j50OZeB0Y8N/RXA1Dz1aRccayl5bx5
+	 dTIf7VQxbzDpRn/R7DfubAJ7DdgKnnOtO9xt9m+IKdxNIKHm8KG1ut7JEoWbWe8EgBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951757;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=G8noSyPEKNhD4xGVZvUK0D6PRgj2NB6O2v+6bL0F8Bw=;
-	b=MoG0rVXK6yKEpbIOIhB2sTpHjpN9pM7cXKEAuo5DdylsF2aVrEyFQUf+SY3P2cHM8qPr
-	 HoD5XIneoVnJ+G5oWrmQ1GdILhIXuiks2gECVGcHS7/kjQd6rse5Mh76mmWheq7isuJVW
-	 fO4NB4ZOLuXUIUaqDhn299cQEwySnQNRnzk5CHS3uGv8NYXHeJ7mwcKYCGhO/j/ZUCneq
-	 LC9Fhn3FYZIw+V6SZxMs33xeedhDcbs3nQTqempRyKmiBJj7Ika3QHOd2B9vG83Besc21
-	 4M+sadvhRazW9A0TxGJFBltmgJAKZr2umo7pVIiAQ0sCDkyqYdu72e6ZSlD3961c+QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955721;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LvrS8ukPYKpHNX6MlNbNK+v8DaCjiZ9swpyb9JOfQ8Y=;
+	b=UbP6gXEFf+v8ibAfK63jVVV7ZKxBp3oWrbDYOGBrg8eKWdduyzlZTuWpDoeAXu4gVRCV
+	 xABLGwbazYj09xbgEs/I9vLxXtNCaa8PPTVnaORxMlhRWYKVhuRqwrJK3Iao0qFptsYmu
+	 KjB3xtzvKJUMxXuchZR2vZvXG6MP99xahoyEVHJfGUzKZQbvJ8oxoNISTSN+eDVrYDBgx
+	 BlMm1CcbXiFnMwYEQD/5ZPeXaq/dlk+C0UfW2dLjQ61qGFvZr/NDJ7p6mQUthXEZ/X9jC
+	 kWzKabgLIN1X5iz9prQC5p62SEkjzPXDhYU3qWmPJB1xMdMfIMdvTU6pXsCPVO0KTMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=l+LwNbF8;
-	arc=none smtp.remote-ip=113.46.200.227
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=UsuSwo8J;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9375606A31A
-	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 01:15:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9375606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC7C5606A31D
+	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 02:22:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC7C5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=l+LwNbF8
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=G8noSyPEKNhD4xGVZvUK0D6PRgj2NB6O2v+6bL0F8Bw=;
-	b=l+LwNbF8NR5qvcUVknUXsUHXGCDWBBKKYGiNhO5uiqosZBvRZ8hpukTmgbKZLm5ciIaKdK4HA
-	xmhRRT2YhKV3V6PesjUxRLh3cgdD/9AoKS/v80vzO9kNxhVIYnLklp+nNeTPsjxj0SuygkuiQ9Q
-	eUKsWVvL9cMlimjYT9mYUv8=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jls7X1tFbznTy3;
-	Fri, 11 Dec 2026 09:15:04 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 337074057C;
-	Fri, 11 Dec 2026 09:15:44 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 09:15:43 +0800
-Message-ID: <317f39c3-05e4-4daa-9747-c778b6390f6b@huawei.com>
-Date: Fri, 11 Dec 2026 09:15:42 +0800
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=UsuSwo8J
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id A159140E00B8;
+	Fri, 11 Dec 2026 02:21:52 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id qdHhvqsW2FY3; Fri, 11 Dec 2026 02:21:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796955706; bh=LvrS8ukPYKpHNX6MlNbNK+v8DaCjiZ9swpyb9JOfQ8Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=UsuSwo8JcMtsVAyieCJDEhfUB0yzfgtBIDWei+RVqoGAPvL0eygUTfaAbDyvOs8yT
+	 o+J9/ULnOSZmVPEyQiGbsKvWTdjkcSRa9eZWp5tAk+MSSXrubxG5bhW3AYuMX1IVV+
+	 PeRCXfMLX/vu4y7b4B8uTsCbpcWopZ1SPSVfxGRl5WkJsbrL44vQ7SWh/08KNUcq0x
+	 v+6AILjz47J7hr28l0i8/pPHCi652lWvATWXFA1a97UkFgP4TBWPiPX570WUWJZ9lo
+	 uHukKYlxk15dZ259eaQBd1w+Nw/PhDmNngxzbKWdk/AOfAYdTA2UoHfa3WBuJTLCKF
+	 MN7wUwv3ER2zbByznCFotRpYRY/52AsCyulQFah5ET++0MuYDGmxWpYRKbtOSeh+e4
+	 U5egw64ElEnceOceLg4qsNzwp+u22BbcqFnJx/msIQ39c5erM/Ux01iX1Iwrx8wf1I
+	 GX51+dmaB8B5/lqFgRmOvxAcS2i0PUHQlJ54t77JTSucv2PRlr3Uti5JjXCtYVlSK3
+	 lDXWhIW1ywhrUSWkjNwe3WLiNUS014tA+ahB9HCjnEE+uuPUOtSVtwEGvOVZTH84EN
+	 0u65BjLoawHYlllZpm0TYHzECTjk9NyG7iVNwTvLrVvX8ifYBDh+kFIQ30JtaNQiMP
+	 GwKx5Ek7xzuXgDWcBJjOhIDY=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id DDF4B40E0219;
+	Fri, 11 Dec 2026 02:21:30 +0000 (UTC)
+Date: Thu, 10 Dec 2026 18:21:27 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Peter Newman <peternewman@google.com>,
+	James Morse <james.morse@arm.com>, Babu Moger <babu.moger@amd.com>,
+	Drew Fustini <dfustini@baylibre.com>,
+	Dave Martin <Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>,
+	David E Box <david.e.box@intel.com>, x86@kernel.org,
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v14 00/24] Allow AET to use PMT as loadable module
+Message-ID: <20261211022127.GHaxteJ3_4F0yF6jeW@fat_crate.local>
+References: <20261019205031.16977-1-tony.luck@intel.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -62,136 +86,76 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 1/8] arm_mpam: resctrl: Add a helper to find the
- component counting an event
-To: Reinette Chatre <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
-	<james.morse@arm.com>, <Dave.Martin@arm.com>, <fenghuay@nvidia.com>
-CC: <tony.luck@intel.com>, <yu.c.chen@intel.com>, <babu.moger@amd.com>,
-	<fustini@kernel.org>, <tan.shaopeng@jp.fujitsu.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<patches@lists.linux.dev>
-References: <cover.1796932700.git.reinette.chatre@intel.com>
- <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <434ef098b8127c21fe0efebca0bf1821a7a75b06.1796932700.git.reinette.chatre@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261019205031.16977-1-tony.luck@intel.com>
 
-
-
-在 2026/12/11 4:11, Reinette Chatre 写道:
-> resctrl_arch_rmid_read(), resctrl_arch_cntr_read() and
-> resctrl_arch_reset_cntr() each find the component counting an event by
-> converting the resctrl monitoring domain, or its header, to the MPAM
-> domain that contains it and indexing that domain's per-event components.
+On Mon, Oct 19, 2026 at 01:50:07PM -0700, Tony Luck wrote:
+> Requiring INTEL_PMT_TELEMETRY=y to enable AET is a functional workaround
+> to enable enumeration of Application Energy Telemetry (AET) events, but
+> unacceptable to many users. It results in increased configuration complexity,
+> increased kernel memory footprint and inability to patch problems by unloading
+> a module and loading an updated version.
 > 
-> Each copy depends on how the MPAM domain embeds the resctrl monitoring
-> domain, so all three have to be kept in sync by hand when that structure
-> changes.
+> Add a registration function to the AET code that can be used by
+> INTEL_PMT_TELEMETRY to provide the enumeration functions.
 > 
-> Add find_mon_comp() to do this lookup in one place and use it in all
-> three. Leave the checks of which events each function accepts in the
-> callers since they differ: resctrl_arch_rmid_read() only reads cache
-> occupancy, while resctrl_arch_cntr_read() and resctrl_arch_reset_cntr()
-> only handle bandwidth.
+> INTEL_PMT_TELEMETRY can be loaded/unloaded independently of
+> resctrl file system mount/unmount. Perform enumeration on
+> every mount and cleanup on every unmount.
 > 
-> No functional change intended.
+> Patch series based on TIP tree x86/cache branch current HEAD is:
+>   2c10b3fa5bdf ("fs/resctrl: Ensure default group reports tasks on monitor-only systems")
 > 
-> Suggested-by: Jinjie Ruan <ruanjinjie@huawei.com>
-> Suggested-by: Ben Horgan <ben.horgan@arm.com>
-> Signed-off-by: Reinette Chatre <reinette.chatre@intel.com>
-> ---
-> Changes since v3:
-> - Add Ben's Suggested-by tag.
-> - Replace find_mbwu_mon_comp() with find_mon_comp(), which only does the
->   lookup and so can also be used by resctrl_arch_rmid_read(). (Ben)
-> - Rework changelog.
+> Signed-off-by: Tony Luck <tony.luck@intel.com>
 > 
-> Changes since RFC v2:
-> - New patch.
-> ---
->  drivers/resctrl/mpam_resctrl.c | 22 +++++++++++++---------
->  1 file changed, 13 insertions(+), 9 deletions(-)
+> Previous version (v13) here:
+> Link: https://lore.kernel.org/all/20260928221509.68002-1-tony.luck@intel.com/
 > 
-> diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-> index 5468367776e2..242dc1552b89 100644
-> --- a/drivers/resctrl/mpam_resctrl.c
-> +++ b/drivers/resctrl/mpam_resctrl.c
-> @@ -510,12 +510,21 @@ static int read_mon_cdp_safe(struct mpam_resctrl_mon *mon, struct mpam_component
->  			  CDP_NONE, closid, rmid, val);
->  }
->  
-> +static struct mpam_component *find_mon_comp(struct rdt_domain_hdr *hdr,
-> +					    enum resctrl_event_id eventid)
-> +{
-> +	struct mpam_resctrl_dom *l3_dom;
-> +
-> +	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
-> +
-> +	return l3_dom->mon_comp[eventid];
-> +}
+> Changes since v13:
+> 
+> [PATCH v14 01/24] x86/cpufeatures: Add missing CQM feature dependency
+> 	Add AMD64 manual
+> 	s/Linux X86_FEATURE_CQM/X86_FEATURE_CQM/
+> 	Complete the trio of context, problem, solution paragraphs
+> 	by adding the problem statement.
+> 
+> [PATCH v14 02/24] x86/resctrl: Check if monitoring features are supported
+> 
+> 	Move maintainer note after the "---"
+> 	Put the X86_FEATURE_* parenthetical comments back (without "Linux")
+> 	s/monitoring features/resource monitoring features/g
+> 	Add Reinette RB tag
+> 	Add problem paragraph between context and solution.
+> 	Add Chen Yu Tested-by tag
+> 
+> [PATCH v14 03/24] x86/resctrl: Centralize monitoring feature enumeration
+> 	Structure commit in context, problem, solution.
+> 	Add note that there is still one user of boot_cpu_data.
+> 
+> [PATCH v14 04/24] x86/resctrl: Apply Intel MBM quirk from rdt_get_l3_mon_config()
+> 	Replaced commit message with Reinette suggestion from v12 review.
+> 	Two tweaks suggested by AI commit review:
+> 		Be more specific that "early" enumeration is simply
+> 		before resctrl.
+> 		s/consumer/reader/g
+> 
+> [PATCH v14 05/24] x86/resctrl: Delete resctrl_cpu_detect()
+> 	Split first paragraph into two: context and problem.
+> 	Don't list all the fields as a regex.
 
-This is more clear.
+Reinette,
 
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+anything against me taking the first 5 now?
 
-> +
->  /* MBWU when not in ABMC mode (not supported), and CSU counters. */
->  int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
->  			   u32 closid, u32 rmid, enum resctrl_event_id eventid,
->  			   void *arch_priv, u64 *val, void *arch_mon_ctx)
->  {
-> -	struct mpam_resctrl_dom *l3_dom;
->  	struct mpam_component *mon_comp;
->  	u32 mon_idx = *(u32 *)arch_mon_ctx;
->  	enum mpam_device_features mon_type;
-> @@ -529,8 +538,7 @@ int resctrl_arch_rmid_read(struct rdt_resource *r, struct rdt_domain_hdr *hdr,
->  	if (eventid >= QOS_NUM_EVENTS || !mon->class)
->  		return -EINVAL;
->  
-> -	l3_dom = container_of(hdr, struct mpam_resctrl_dom, resctrl_mon_dom.hdr);
-> -	mon_comp = l3_dom->mon_comp[eventid];
-> +	mon_comp = find_mon_comp(hdr, eventid);
->  
->  	if (eventid != QOS_L3_OCCUP_EVENT_ID)
->  		return -EINVAL;
-> @@ -547,7 +555,6 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
->  			   enum resctrl_event_id eventid, u64 *val)
->  {
->  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
-> -	struct mpam_resctrl_dom *l3_dom;
->  	struct mpam_component *mon_comp;
->  
->  	if (!mpam_is_enabled())
-> @@ -556,8 +563,7 @@ int resctrl_arch_cntr_read(struct rdt_resource *r, struct rdt_l3_mon_domain *d,
->  	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
->  		return -EINVAL;
->  
-> -	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
-> -	mon_comp = l3_dom->mon_comp[eventid];
-> +	mon_comp = find_mon_comp(&d->hdr, eventid);
->  
->  	return read_mon_cdp_safe(mon, mon_comp, mpam_feat_msmon_mbwu,
->  				 USE_PRE_ALLOCATED, closid, rmid, val);
-> @@ -604,7 +610,6 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
->  			     enum resctrl_event_id eventid)
->  {
->  	struct mpam_resctrl_mon *mon = &mpam_resctrl_counters[eventid];
-> -	struct mpam_resctrl_dom *l3_dom;
->  	struct mpam_component *mon_comp;
->  
->  	if (!mpam_is_enabled())
-> @@ -613,8 +618,7 @@ void resctrl_arch_reset_cntr(struct rdt_resource *r, struct rdt_l3_mon_domain *d
->  	if (eventid == QOS_L3_OCCUP_EVENT_ID || !mon->class)
->  		return;
->  
-> -	l3_dom = container_of(d, struct mpam_resctrl_dom, resctrl_mon_dom);
-> -	mon_comp = l3_dom->mon_comp[eventid];
-> +	mon_comp = find_mon_comp(&d->hdr, eventid);
->  
->  	reset_mon_cdp_safe(mon, mon_comp, USE_PRE_ALLOCATED, closid, rmid);
->  }
+We are cleaning and restructuring the whole X86_FEATURE_ handling in tip and
+those 5 do help with the cleanup so if you think they're ready, I'd like to
+pick them up now for 7.5 so that I can cross off that area off my list.
 
+Thx.
+
+-- 
+Regards/Gruss,
+    Boris.
+
+https://people.kernel.org/tglx/notes-about-netiquette
