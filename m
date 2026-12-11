@@ -1,71 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023787;
-	b=gsxA1NOT/kNFBU3JKPE0u8gaG5f0V00AGJou/txxJFyIAh04/VlWnFYKrTpehcW3E/xg
-	 4vA81yVfDxG5mSeS9qU4GUBsV6zL/pWBHpnfyL1VpPvB9JInBmOGbWnP6fzLhMENI8poZ
-	 YnjG1pj/K0QOSWZ791PGWgq6dbFWFaxOrYYBFNki9COL45VLgFPPPPj7gvfZmvIeQJxHj
-	 TGs8ZJzmJ877u0PZCaGJ06wQgr4a+ii36iFXPcAWz/h3aRkMBHOnmcp07y1L71LTg4xyu
-	 FHCYzFYoWaMiGxjVZtX8SiV0/HuJqon56rw75/y87wCk/D4yNWg8Gm/5QQV8019Q1LA==
+	t=1797024596;
+	b=5DhRYBnbRHDgrzHvOeyS0IGahI4pOX4+1MM2QLR8MoHVvm455cfC/XO3BpBJMvIYhTWf
+	 m+ArJ42MppOdBgHju0w92JKriRapKzNm2IvcmgbbCYbztrWzzdiWDvCSo5rfnv1S6rClg
+	 oN8ZfOmRDi02EoAFNUtVlUcBBzXB87AgfUoz7QU1aAocv7sBFLTHtVKYOrldZZnk8U8Tk
+	 SHIXFbOvNN0rJMjnM2KeVh9aupNE5zO7Pk8STekUmAwRGUgWAeqDhibACEY+tTVq3nenY
+	 IZLwRxZhLUCGRjD4WttVqzdQEJssgBB/lQcxZ5ZVL99S8pgrdRxgHpyNvl3K55VTbOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023787;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PxYvuBBpN+GLVGxbRN/8VjCPJcRpy8kLXO1t1OkYiAY=;
-	b=5Z+4pdc2vChg+3UCFtAUuGrpw42docpXLSvYCDKh0E7svDjb+eabQ3FczNPRyttUggT3
-	 oo+5GwiptOEfuE9lP4Ffh1cH2h/C6OLneTFIJbqW100eY18AYMJkYLaCOFjZPG73ucrtW
-	 gk7QBq7AuaedS4qJLbe1SHB3//V58DiDmuEpwKu1MzPRFzNB/Ra4qFJOw76ibq9bc7r3p
-	 UDFBnM9s/wL9fkGsc/dRwMEep4mihUr2kQCKr05Q/t2nZ8mStvPOKShocW4CRBnzK6Qgs
-	 U829ffGWfghwGIXZZEB/1rYibGbgzMsTUkdGDznSGS1lZkZNrzVnxcgw4mr4537imTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024596;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=G6tRcjAjsCD0iYAGqCZv9wXyRlQOdHRhYt1uZ1IsFuw=;
+	b=MFKr2f5o40TvcLwNSjxWF6PBKabwQCk/l3t6vORzP1fZP0yhmJYEwd2YLkcvOdH/cOaj
+	 56U0tf7roGr98VgAXaofGnKxSq2fhfHz8582Z+LM6+k6lWUgNAOPhPKiTlKAgAt6iruk/
+	 8YtTkedd4DrOsTMwMEeGTnE4pq49ZeaFg0axh7eI84NCw9InqaAj6Nex95aJawwHw6YRk
+	 tWJMhcUJSAevwMgPTG46k7UmZYljWDj6qdXThKhTlciivTVNWP7XQ10vqu7gDn61fPsWO
+	 fcbv/KyS6TdkYpXNu21pLcpu0Qm87DE6/GvmomygEC1lBdeC1LrAAkLPVcjuIcQ18fw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niJXyf71;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=cBnu1Wxa;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87864606A327;
-	Fri, 11 Dec 2026 21:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0B8606A31D
+	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 21:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D0B8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niJXyf71
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40DD21F01563;
-	Fri, 11 Dec 2026 21:16:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023787;
-	bh=PxYvuBBpN+GLVGxbRN/8VjCPJcRpy8kLXO1t1OkYiAY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=niJXyf71A4wZFQRYKapAVxCdU3SkEiz3wi5TK3KI8ylnV3H0hc7u/kwL/QQEot3QV
-	 NrfXd9iYcE2nT4PLyEpAORzAtvJwNJInzl3FOU3CY9OhsscXtnwlkZPMRw/gQ3z/44
-	 tnY4f8NomcjK7yl56v5EY05Lpqmsax8BH9h9aBaR1m3JCSe586HWsz05kd36z2z7gS
-	 PrcDw4L9nDNJP2HXEWHwD42wdfcbpZYXAIjn/3BbdM3B8jrhZ+/MQrorX71O+q415c
-	 CAR2cYR6AHJuu9iP8ti8kI1mA2lKqXdgU0DwmD1jEn0gVxb7sLfHOAMKWENLGTdKL7
-	 N+bLK3iEORgPA==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Date: Fri, 11 Dec 2026 22:16:15 +0100
-Message-ID: <20261211211615.84871-1-ojeda@kernel.org>
-In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
-References: <20261211105211.123655142@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=cBnu1Wxa
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 14611102794;
+	Fri, 11 Dec 2026 22:29:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797024588;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=G6tRcjAjsCD0iYAGqCZv9wXyRlQOdHRhYt1uZ1IsFuw=;
+	b=cBnu1WxalIeYT8DaV83l7aN6dWmC6zIlNfKHfEU0ytcww24FfZgJCK2xywCJCPunVBjkM3
+	Q2DryeQsmfI1wTpndDoHAcJi9rS2B7ZWprqDh8GgK/EWnsUeiFgY6Z7lFxx0g+bRye+RBy
+	BI2cUlJmtWeYW3QDpRel3B1AIJfTnlrmFnfBW04GwSszM+MS3gee9UNylhI5+1r/lw3AKD
+	bVkgfDthcr5z4ZF/aIKi96k+0klLH6Ik0VMfheXifF/KzGDEo/JZz3ryN83g8E6O+PIye7
+	md0cmUNYsLvdH0DP/v3g6jRxCZ7zslaS9djzdaVz4COgvdypsT/5ZkuHFHDJhA==
+Date: Fri, 11 Dec 2026 22:29:43 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
+Message-ID: <axxrR96qjypQtr3U@duo.ucw.cz>
+References: <20261211105158.476393655@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -75,26 +67,41 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="ZeXn+S6yiJyWC7xx"
+Content-Disposition: inline
+In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, 11 Dec 2026 12:06:14 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.18.68 release.
-> There are 583 patches in this series, all will be posted as a response
+
+--ZeXn+S6yiJyWC7xx
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+Hi!
+
+> This is the start of the stable review cycle for the 6.6.165 release.
+> There are 497 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
->
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
 
-Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
-for loongarch64 and arm32:
+CIP testing did not find any problems here:
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.6.y
 
-The `nfs4proc` x86_64 errors are gone now -- like for the others.
+Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
 
-Thanks!
+Best regards,
+                                                                Pavel
 
-Cheers,
-Miguel
+--ZeXn+S6yiJyWC7xx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCaxxrRwAKCRAw5/Bqldv6
+8mNtAKChnfBBrEHJ5FJrLSS1dRR1RQmOmACeI9Qk5zvWwdtCK/quDhtRaVTtsec=
+=vURO
+-----END PGP SIGNATURE-----
+
+--ZeXn+S6yiJyWC7xx--
