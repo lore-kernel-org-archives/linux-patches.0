@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797023204;
-	b=HUq+N6WRKECWghfmOvBK2kB0vZBoM+VtTHX3U52s+lV7UmiNVam9vAonJeyLPDR32wYD
-	 GpjRqDvxAbR9UtGas6P+CBY2gcQwG2YCS66Gon+WRVDq0pgkZ45VKG6hvg+2t5aqlyDh6
-	 FLyXG6wxNtxBS6ISbn9i4tLxheStE+o4lTZ0ve6mO31Tn7kdlZI4CxuLvBVkn8SkcKvRG
-	 xhgM3wZIWsjl5ILxzB/e0p0iF33hu4yKs+XA6LVKk9O2w13nRpoqbQFG+70B4ZvCuAJBx
-	 yS7T/NB6m5jjlZk1DBGwN+c/SNwDxsmfEAcnI5Zjorn9x1CYLmqpeM2bxyLJiNwVxyw==
+	t=1797023565;
+	b=YjaBW4+j+Zr5AOxDhzYrnZp2VeTCNyAF9+sys2Nc3HkUKeC4H2AgjYROysz+BbqwLtpc
+	 qACAjJChcDiDSc6jGNJpvu/ofYG0zAUa5CBTowejmQO6LnU1Xb9Q16pr7bjX5j0/a1NT0
+	 PWxpVDMOScy3FQMsBKs85jsA8G78xU1MxTy/KfYx+TIqLRjtTL4natTVe3OOHgNwLy+Bi
+	 UVHeOk6sILTsAPOgdwPCYcTR8w7Vad0YjUCZ6HFrLCiDW43x8jAVRjveMU27txBp9Von8
+	 9rSlPxJUCaktjRbk2kRST/deXPnYXJjbTWu64YONfseS61pxEzKqzH1p+ZdZCi02PdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797023565;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4tCv5Jn8y9z2TVECaS1kUTRhSl60Ja6RH67M+GaNNWY=;
-	b=NTNoganhkzkCsOtzqMMB6UkQDCozPp+XXxpBvzapFJjvlm/xhy3B0Wd2der7O4+v2ZwH
-	 EJDidtXONHxQBJ32/Wr2O3oGmnL3QS4CmKORUa/tgaY6A8hGsYXn27kgcBIJscJBljA+J
-	 lLMUoGHfWnKXjpbJsKGN6RS8u032bkovIcrAHwQA49eAToj3CE3tLSdXSw1P/jPTQa0Jg
-	 NIzA/4DsvkR0nRa1bPJxS1GCb7Ncj9q2aRMLTRj08F/232NljB8JIb3g6/dKJMTkxmnM8
-	 Jb50tNIClo7ca7TtkIVh/2UMa4DeNE0smUFvCKOeObqgRMMFxFNjWJzEtMEauJfg5bA==
+	bh=soHj0tqr8qdp1EQY3FztH3IJhV6xU1wspUiztohr1us=;
+	b=StWK5kRCFkDrQxR14p3FXaO+opD4Qc7EbxoP0+lm1zo69R1s9ZqZeKDyHajpa6dSOGqV
+	 8OQ7zFsyQSD5eAslNjm3TQ5gW6anE59L196Lb9RRBbyPccpN+tfFNMoA4Opi/BIc3nckv
+	 t3TbpxmCJPfXu81HKIni219LSPK59oIN2BPNdF3UWcQAQzUeav1snbYgpBEUEStBzG7GG
+	 4paOPAV8+MOIwDAH2b/oH/hqXRj7DuoD3/kk1+6IKkXzRUgtow8U8Zn0S7J/8nJYsvyGH
+	 jAo1luXKir22P3SdLLtKHdvuOGuvjIX8oVFU/pgkPkfHEeh9OWy2I7sQfgwzn5OJ+tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5DnTOA9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWn9BHAM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D891606A31A;
-	Fri, 11 Dec 2026 21:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84EED606A325;
+	Fri, 11 Dec 2026 21:12:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z5DnTOA9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5151F01563;
-	Fri, 11 Dec 2026 21:06:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KWn9BHAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AA71F01563;
+	Fri, 11 Dec 2026 21:12:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797023204;
-	bh=4tCv5Jn8y9z2TVECaS1kUTRhSl60Ja6RH67M+GaNNWY=;
+	s=k20260515; t=1797023565;
+	bh=soHj0tqr8qdp1EQY3FztH3IJhV6xU1wspUiztohr1us=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z5DnTOA95WujwVTH9e0CwjC5OyPHP7tecHMImH+hRKwVxrFl7Bj+r1wH9A0G/hPlJ
-	 qXEcdcImWc+k+cKMG2gihT0eOm+PTQTi7L5DdS6mhNtpn4vRNv6YmFrxvPTMrqS+QK
-	 40tYVmV5s6J6fm+j9QnEN4qbB0LyoJxzNUPwZsXhalpnYVQ3gUHsHwHlFTZo6K8mc4
-	 zKr4KjRxk9Q8cQFYY8s7GamyrcUvcbkxgbg8GtcnvCqqFhYDMKhJoPBG6kZUZFT2Dz
-	 Tw9wR0qzEdz4wLlw97c6UgnVdBOGhVk2xma0S8WxsMSFioG3ny1ivUrMl+h8b2gbf2
-	 BggL//I+xvDbQ==
+	b=KWn9BHAMDA6lFseyb6cfzxUtbNzGHgQhlpf1zgYX8K4bfQG+ki11wsYBayFu3cNP7
+	 rp5VhheXVcmZlFk/Gw/L2yk+pygGzwMXwpTJwBLBcCM1fWa0Y7ZGpFN70wnaHC3+Fb
+	 2lhapOvw6w3Xf9iFglXyOrFkrgZvMpKfHEgkeN19fwoJoYOK0mameWMQtDj5liBEon
+	 E5HJvdipCEwNSAv1GTGBJ3SWzyKYgGlIqyc1zDdnhOwREehZnukZe8oMVc++QU0Rwe
+	 ZT5rFhfCPeiDrEgQm3Bc2RF6GuleCoH3klqlYZ2Jk5dt/8j+8v20ZYreaqSy1SjrZk
+	 qrBCzmWsHHQOQ==
 From: Miguel Ojeda <ojeda@kernel.org>
 To: gregkh@linuxfoundation.org
 Cc: achill@achill.org,
@@ -61,11 +61,11 @@ Cc: achill@achill.org,
 	sudipm.mukherjee@gmail.com,
 	torvalds@linux-foundation.org,
 	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
-Date: Fri, 11 Dec 2026 22:06:32 +0100
-Message-ID: <20261211210632.83791-1-ojeda@kernel.org>
-In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
-References: <20261211105158.476393655@linuxfoundation.org>
+Subject: Re: [PATCH 6.12 000/588] 6.12.122-rc2 review
+Date: Fri, 11 Dec 2026 22:12:33 +0100
+Message-ID: <20261211211234.84315-1-ojeda@kernel.org>
+In-Reply-To: <20261211105209.181041834@linuxfoundation.org>
+References: <20261211105209.181041834@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -77,21 +77,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 12:05:56 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+On Fri, 11 Dec 2026 12:06:06 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 >
-> This is the start of the stable review cycle for the 6.6.165 release.
-> There are 497 patches in this series, all will be posted as a response
+> This is the start of the stable review cycle for the 6.12.122 release.
+> There are 588 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 >
 > Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
 > Anything received after that time might be too late.
 
-Boot-tested under QEMU for Rust x86_64:
+Boot-tested under QEMU for Rust x86_64, arm64 and riscv64; built-tested
+for loongarch64:
 
 Tested-by: Miguel Ojeda <ojeda@kernel.org>
 
-The `nfs4proc` x86_64 errors are gone now -- ditto for 6.1.y.
+The `nfs4proc` x86_64 errors are gone now -- like for the others.
 
 Thanks!
 
