@@ -1,86 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960343;
-	b=rNxwhpbM01qYdot7gkEMcyrQRijDqMQvLBqfl+r+iWQjdKy7JWYDxnc1vQ/h++IWuAoO
-	 VsuCfIm8yxHEmiLseJkayNxhMKtZY5tWjC9E6tSkTtzQR5vYq/tgFAgCDTSy1VT97oKs/
-	 joIrEmEISj2e3s+cpTyHK8Oq/9J0bafZk1wogybqFJoPYjAdd7I4qqVlqz9pk+lLVzQkG
-	 KiebeS8yDM3isYmAJb1TbPGiAMzDGsMgj+13SZJN7GsyCgmgp0dov1HflHLDBzIAYNCgD
-	 W5xo4wkY4Tc0bGNdscEn3PhqkQ1sb/PeMDSV6giFd4wRAxFTMeEs2+nJsXbDxmkVdWA==
+	t=1796961120;
+	b=f8gBcs038ng+T/kgFiXrX4pf7cEmHjn9zjndmJahbOt+YlrDrlqQQYxzvd234rXuGLtt
+	 4PYW2CgWht6P2YuYOUXgW03sFRZRdINHo0pHrhW6xPZy0DX7Xsclc8LT8F1M3SgygpuGR
+	 tzFh1B3DbkjH6HbRRQuGyDBJAlgpVyilV/LicXUxWqpl5YRHUO9nhi+0fo3YPPG8yGj5D
+	 sHZOjax1Nk1sM2KikBhoWasNkYSVK50DXArjc5x2Neh6i7aC3OtAan87eMAeRgd1VfWJp
+	 43HZJmuZY0romITF+qjuMdIlXe5FQd5Lz8rtBz/N7A7wMDHYyHgzOW1pdfQGC4sz0Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960343;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=7ODEoPkxINmYEh2DDWSVTP3Dj8zwj6oGLopQP+mXyXU=;
-	b=dSIFRQ2zgegYU16Rj/MkvKDA0j1q20jhbCwVLbI8wzvRBDUUPKboKrPxDT3TKYbGjQ/c
-	 1vI4Nu9hnV6tp6r8eauFv9iWimk8WwWgpIB1Gy50BtJyWQ0O2GBBOsPAYpbv8GlbdlMYi
-	 dyeQEfFNmpCmsSyxrJi67w2PX7tt2Pj+zqCG2889onvDfNhaWUGhIoK8gJqvm8oqTyZay
-	 ExR9FssAp3nbxBK5PI4ERQkBpF6Pzk6Nbp8hspBo8k5PFrmn+DtJp+d+pr+TeI/LN+Tou
-	 CHs4adJgUL7NyNqussS1Qraj0myiLwl0vCDkeIjsQ/PhjpDE+e5K4/V8MFgtvbbEZqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796961120;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RPZ/xlibXij/XiRnFkXm5+z17w4AJFAJcd3QAEiFNXA=;
+	b=EvolDfrIrCSk1qvdElmugX8QFh4AzsPH5hhBnYOMuDIWLaQWKOw0bxKDU8hMrEyZwEaL
+	 8VdFE0ceK5yQqRnaBMW/NPw6ANVys7b+9LXirm0rAz4Zy0rXf8grkrlABZMrNkgVi0TLW
+	 RWrEk3gPXriZqXh/jdxw9areZN/9oNnSG8QYS9f6g3q4oF50eT6e739BtU0kYZ93OFSpK
+	 vqEl6gLKq4EERUSq2ChQ1JEMTUXqzzSTmr96PuawFNtQYCgS2jYpcg1vtAVCh2lMsfOxx
+	 96uIaQHHvRYd48SsEaR9TKV4oHKv2z3n5r5Amt0OnZ6Y3YCr3ltXeQ8L1Y1vNIOlqVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=dibhym18;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BGWOpRg8;
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EF26606A31D
-	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 03:39:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EF26606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A730606A32F;
+	Fri, 11 Dec 2026 03:51:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A730606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=dibhym18
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so100819f8f.1
-        for <patches@lists.linux.dev>; Thu, 10 Dec 2026 19:39:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1796960342; x=1797565142; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7ODEoPkxINmYEh2DDWSVTP3Dj8zwj6oGLopQP+mXyXU=;
-        b=dibhym186PdoOztNVcG3TXf0tq94bVD4pl8Xfha1IinS0Xoig0EkHP3uLWzqvjO3AR
-         amqkJu3XqFxSt+kpR0GsmXRDX+LHViN/ce4W3Rfg/1vhqmyZAGVaEQCEQqQvLWZkuBzR
-         9dCtgPbBPIi4xE3Q15d/sNg4IMNg3lrmiv5FB6B6gGJ72/cLMZcKxmbe5YzjbJ06Ue3A
-         WutXoyuqTDXD4bhk+rD8TOCV5Fh1n5HFOoD71FuZUAfF1j/ayBTgmWSEohJaK0lERbGa
-         I3/Pc3vKkHPwR0agtAkTbAuQ6RN7OkZp1uCSXtqo/21kiLaVD9QCCt/arOa4bNNp66Fe
-         bbJA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960342; x=1797565142;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7ODEoPkxINmYEh2DDWSVTP3Dj8zwj6oGLopQP+mXyXU=;
-        b=FWgN/A8OEvpgh1xmhhkD2Md/lpmJm6QuZh9BpR9Vp1XfuR4qzz2CCT17srwLyfj8tq
-         TSeqKxdOV2moC68eYylOYfy6Mlt4NIyC2G3Luz/XJd9+mQ7AFEkiO5v+QBdGlXDOxX1e
-         pF7W9b9neUKdLhr7+DXJ/aQ6ff9fchYC1DYynI1Dy2JWmMQxVl1eqVrfzvphiz6btCJj
-         c5U7sv8zEjkgWkmSdvUWGdS/1loSfC538cEqE7Ir1zn35Z7SG/k18onRaThZtPYTkpp3
-         5SOGfFk0fpLcfDolCtdgi7Y+VPT39J3ulb36bpjMG0Ii0y7VqcSZqA+uAfaOGl66+8em
-         SVAg==
-X-Gm-Message-State: AB4q+uG27N10zWDJycuXXafMpIarhL1tfCk/5xUT+ly8uMym6xJyQ32F
-	hIGo7urXw7xV+uYZomzYdI1X5wdghfiCoLJpkjmrJDGdn0yaO5g4aqM=
-X-Gm-Gg: AZFdTZeOJ6GeKWXUiyL0uMFeB5j3xrBtiiryTgiCgBROTzjyfkkC9tzQABYvHJrJdZU
-	wQYM9FqqhCaUtyIglwBsUszaTvziSnpENtffYmop6gjOyBtZF0mdWRXVhtnA6/Bpvi3dvQJAb0V
-	W801cmWXpuMxp25tOaJdRGe+Fi8E/vv9/9V4Vts5ydMWYPNtTleIdJNxnVLKbNXlyeC/UEu79xa
-	FATPw7C0PPtY6dzKXgm3jIulqw4zeNoORqAjctAYulfs5EUNjXLZCoNglPddcXC86jiInTUvG1f
-	CUumMj7LQg6RQ6CwRoCVcolE8gh4zvQjW35vUC6oF1d0MixxqcTjWrFKDb9xwVHhLaEq7HcwZ7N
-	9WBfzjJKefyaPXoeoBaNdseTyQNsOc2b5ahFTkRhte7p1DkPT4Jn4oOlrMctfOn+Ls32Ia+vDM0
-	vIu28yic6A0NhI4pza+RqjrfukaxV9n4F7HTnrTfZNCAR8PTmUrzoJzhyo6tUfLnU/jtYpqtBts
-	d7+RYiBM/UdWpAVz8otLtBksoDoirljRimhlNEBwHFB959FIfBcOA6V1rSB0/ljiVfe0qoCZ3R6
-	PsXzJX0i6MvvV2AyHbk4zGhq5jkZTbdHIrfqhZ4le0ROHjK4FIBg8FcsvGqakkSsQSW5POaNojr
-	5A0h7kQ==
-X-Received: by 2002:a05:6000:40c8:b0:48f:bba5:732e with SMTP id ffacd0b85a97d-4e33e59fec6mr1628462f8f.57.1796960341751;
-        Thu, 10 Dec 2026 19:39:01 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e79946sm2374558f8f.24.2026.12.10.19.39.00
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 19:39:01 -0800 (PST)
-Message-ID: <c9155bc7-6cc1-4ee3-8074-b4c89ef94896@googlemail.com>
-Date: Fri, 11 Dec 2026 04:39:00 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BGWOpRg8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Sender:Reply-To:Content-ID:Content-Description;
+	bh=RPZ/xlibXij/XiRnFkXm5+z17w4AJFAJcd3QAEiFNXA=; b=BGWOpRg8705lBpf4a/UZMIwQIF
+	iwvPrYjv497WzQyz0m3DIyHA4RkycJ4/2BrlXKOnxj/hYY/q19U3t5u3IkFD6rwx/jr2S+BqqFQhO
+	QyIr+E4Qz3Wvh8Mtdp6PSh6COWiQbHgjJWog2QmCIVVqPYQr3p9Xff6I9ohC/Oea80DZBUAEqQTcG
+	8rLnCihVF9ryb5ekAmLaP3Hg+W+rUpGIjkqqgyAetM5MejQ+d5IorC9q6d/FEi1vpexJvtbHyzhFw
+	bgrReSTNNfBbq+apdKTceW8nQNcRtM+c0bymo7AXf/CFatOVOreYRfVcPO08JA8I7ZMrkNNfhnOwp
+	6ss6bSGQ==;
+Received: from [50.53.43.113] (helo=[192.168.254.34])
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbrfl-0000000HDWS-0SRq;
+	Fri, 11 Dec 2026 03:51:53 +0000
+Message-ID: <99fa8698-dd8a-4f3d-818d-829f54936aa6@infradead.org>
+Date: Thu, 10 Dec 2026 19:51:51 -0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -90,57 +58,85 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.6 000/502] 6.6.165-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134023.102649807@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261210134023.102649807@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] Docs/ABI: drm/xe/i2c: repair amc_alert_reason list
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: patches@lists.linux.dev, Anshuman Gupta <anshuman.gupta@intel.com>,
+ Badal Nilawar <badal.nilawar@intel.com>, Uma Shankar
+ <uma.shankar@intel.com>, Matthew Brost <matthew.brost@intel.com>,
+ =?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+ intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ linux-doc@vger.kernel.org
+References: <20261204200709.1834690-1-rdunlap@infradead.org>
+ <axtuYoGfWc8pETr_@intel.com>
+Content-Language: en-US
+From: Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <axtuYoGfWc8pETr_@intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Am 10.12.2026 um 14:32 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.6.165 release.
-> There are 502 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
-
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
 
-I don't see the build error in `fs/nfs/nfs4proc.c` that Brett and Miguel reported, but in my .config I have:
+On 12/10/26 7:30 PM, Rodrigo Vivi wrote:
+> On Fri, Dec 04, 2026 at 12:07:08PM -0800, Randy Dunlap wrote:
+>> Make a proper list of the alert reasons so that they are presented
+>> correctly instead of being merged into one line (for "Firmware
+>> Download" thru the end of the list).
+>>
+>> Fixes: a7203f33910e ("drm/xe/i2c: Expose AMC alert reason through sysfs")
+>> Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+> 
+> Reported-by: kernel test robot <lkp@intel.com>
+> Closes: https://lore.kernel.org/oe-kbuild-all/20261203160326.de2YUA8C-lkp@intel.com/
 
-CONFIG_NFS_FS=m
-CONFIG_NFS_V2=m
-CONFIG_NFS_V3=m
-CONFIG_NFS_V3_ACL=y
-CONFIG_NFS_V4=m
-CONFIG_NFS_SWAP=y
-CONFIG_NFS_V4_1=y
-CONFIG_NFS_V4_2=y
+Yeah, that report came after I found the warning on my own.
+Anyway.
 
-which might explain why I'm not seeing this.
-
-
-Beste Grüße,
-Peter Schneider
+> and pushed to drm-xe-next.
+> 
+> Thank you
+> 
+>> ---
+>> Cc: Anshuman Gupta <anshuman.gupta@intel.com>
+>> Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+>> Cc: Badal Nilawar <badal.nilawar@intel.com>
+>> Cc: Uma Shankar <uma.shankar@intel.com>
+>> Cc: Matthew Brost <matthew.brost@intel.com>
+>> Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>> Cc: intel-gfx@lists.freedesktop.org
+>> Cc: intel-xe@lists.freedesktop.org
+>> Cc: Jonathan Corbet <corbet@lwn.net>
+>> Cc: Shuah Khan <skhan@linuxfoundation.org>
+>> Cc: linux-doc@vger.kernel.org
+>>
+>>  Documentation/ABI/testing/sysfs-driver-intel-xe-amc |   14 +++++-----
+>>  1 file changed, 7 insertions(+), 7 deletions(-)
+>>
+>> --- linux-next-20261204.orig/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
+>> +++ linux-next-20261204/Documentation/ABI/testing/sysfs-driver-intel-xe-amc
+>> @@ -13,12 +13,12 @@ Description:
+>>  		Read returns a single line containing one of the following
+>>  		alert reasons:
+>>  
+>> -			"none"
+>> +			- "none"
+>>  				No AMC alert has been received
+>> -			"unknown"
+>> +			- "unknown"
+>>  				AMC alert received but with unknown reason
+>> -			"Firmware Download"
+>> -			"Thermal Trip"
+>> -			"OOB Request"
+>> -			"OOB Reset"
+>> -			"Catastrophic"
+>> +			- "Firmware Download"
+>> +			- "Thermal Trip"
+>> +			- "OOB Request"
+>> +			- "OOB Reset"
+>> +			- "Catastrophic"
+> 
 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+~Randy
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
