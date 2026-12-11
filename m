@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985700;
-	b=dJ8c8Lv46DIwF3W7laR4KcY16PyCWdBI7HzT23tFRqQLeYbphL8s0D5LqT7Ev8XgDixD
-	 65r5PwjqYfQNy0gaqvAVpom6wNTUaHuJQuD6qaRsB7aZ4Rshru2OHCYn9aKRgl9UZVkw5
-	 kU0PsLXmurgwwqqw7PsGGrvueWvtWp+RNRZT+s4XV+qjVH2FKc1SfZKtySUan91PLENm5
-	 ozrrWI65bHECRubsvfRmycUId7dGKq21zWy3a0Uh6bhoGDSFyWi0vyCot9vkLi8d6FazQ
-	 jrlhiKCc968z0/gw8UBy5Gz48aAXxM1gI54xXoWXbB1fblI2idROxUDrZd/qnPuq0pg==
+	t=1796985808;
+	b=k6r2Rh2MubJU6GjUaxhjLBWSe2v6cG1Q7i+UROB8MLiNmz3jet931rmfZsu0I3ogIcik
+	 RAN2rlougjjYUb7rYptEE5yJmo5WCfbUZirftJOUqXO7NUYyt5mcGxzbS5iEXfeWj5FEn
+	 HKLCOVDd4JVHErnvABRGAuytysPb86Yb3zVk9z0bwGqVII+DVcjeAKlyLLVotDg9tNYRs
+	 qzbgz8Y59igNBW41qLpXSRgLraCfp7KV7nAvAU8HObrgckrbuOta+HOD9giRpKHm1Me8R
+	 IuloEuy0Qeso080Ykg7bFIbMTdEd2rNDeNj123A2Ex62gvPOZYHnCJeHo5i580jTtwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985700;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985808;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gKNOS2SU49ggsfb/+SLY8KoXcairyk22BDQIvplEW4E=;
-	b=mHVgPED7IRM6dHZfVahylRHey5h0AxhklPiwSS4YKkFV0iyaHzDMIp3NWxZHcHmz0HIR
-	 CLIDG38VdQy8w+i37s+1IEuGoApHu0kJdfaEt7ZBUZ9IioPtIwNineM5aXi9JrKI8V/rC
-	 ba9fTM4j5cdUlNftCe9lbme0/6UXaAs8k29ueSWZeO7TiM/TnjtpUjqDNY81loanNK1Jy
-	 +eYi40cFQrwY4TCmyWaX25TSuLYZ5Af1C/whpUBZvr2OPhawVbaA9Fh5cSv9/c+tbUiNS
-	 /OWg9gWGu0Xm7CocyTK1nj/nfcMkil1nR5NQUZD2acLOxPqE6Mu+ZYC8eSkYW6Aj9vg==
+	bh=5UjtIrRgjOc0p8ugmDtHY8/ig88v9982Z05w5PjvqiU=;
+	b=Rkh6GXOLI8znDBRYFVTDAKqRjEqZamMpoMQdW3Zs2Boo7jCEwhh44N1b0DPdNsQf4jLj
+	 dYrQdZnUPnU9gU2NjD6snxEYQSjPpOoXgw8XwRFQ2RKiXr4dHjMciIlRwwpl2BYl2Ona9
+	 jCIKbzkUS++aDnHIO8AwVWz4GIGKJVXhl92Efr6XvPAFB4RJtCFE1BzMylaYCNHe0uGHA
+	 7NMMZq4yEbJlWzFhh/DNulsHO35+mj3fh7jQw8EZvoBIG9ew5tgxn5g7Acx2I0p52UhcN
+	 PuxX7a96cYxLFOngJ34ym/1e4nbozVtlV+YvQiBXw7JR5rQh6XyWpEhGcJ2TRsAwTiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCv6lMt9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h4zraXBb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7382606A31A;
-	Fri, 11 Dec 2026 10:41:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7BB1606A329;
+	Fri, 11 Dec 2026 10:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cCv6lMt9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E082D1F0093B;
-	Fri, 11 Dec 2026 10:41:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h4zraXBb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09AC71F0092B;
+	Fri, 11 Dec 2026 10:43:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796985700;
-	bh=gKNOS2SU49ggsfb/+SLY8KoXcairyk22BDQIvplEW4E=;
+	s=korg; t=1796985808;
+	bh=5UjtIrRgjOc0p8ugmDtHY8/ig88v9982Z05w5PjvqiU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cCv6lMt9iKZe+Zq0yedOySinDCoxYIpgCKYqWAeJ/0lqdF8o0/+NGoSONTMaUusLy
-	 EzVEV8qfnF3VCtc2l3dowVxHP0CvbiD4SMHuBpGe0zk5ffD7VmuZXvIXMui8wMagFE
-	 7HZUbd7V0QYTablfxZtt8yNRIJnaAwtyCal7+xgI=
-Date: Fri, 11 Dec 2026 11:41:37 +0100
+	b=h4zraXBbyb2okHsFtlMEywtUL3F8W+YRL2n4zyU/I18tnKEqpOTlM4FIPwZ3dZqjS
+	 afwEppaFnnEg90FjgqWQ3lm/XVRxl5BpyBvAso1p9Qc+AQ/LKDvHogk+8cple6XRBp
+	 Tjh9N5VXMN7eWAxzaQ/JR5l8aYU8ud1zCKw4wsGI=
+Date: Fri, 11 Dec 2026 11:43:25 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Antony Antony <antony.antony@secunet.com>
+To: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
 Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Filippo Falezza <effeffe99@gmail.com>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: Re: [PATCH 6.18 318/588] xfrm: state: exact mark/mask match for
- SPI-keyed control-plane SA lookups
-Message-ID: <2026121124-luridness-unnamable-b518@gregkh>
+Subject: Re: [PATCH 6.18 319/588] wifi: ath10k: Stop unanswered temperature
+ reads
+Message-ID: <2026121111-getaway-pregnant-213c@gregkh>
 References: <20261210134031.977578958@linuxfoundation.org>
- <20261210134040.184262837@linuxfoundation.org>
- <axu74EnbSCdsUZY3@moon.secunet.de>
+ <20261210134040.210902359@linuxfoundation.org>
+ <5d02177a-7636-44e3-981c-262fc03fd8d5@oss.qualcomm.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -59,20 +60,15 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axu74EnbSCdsUZY3@moon.secunet.de>
+In-Reply-To: <5d02177a-7636-44e3-981c-262fc03fd8d5@oss.qualcomm.com>
 
-On Fri, Dec 11, 2026 at 10:01:20AM +0100, Antony Antony wrote:
-> On Thu, Dec 10, 2026 at 14:36:30 +0100, Greg Kroah-Hartman wrote:
+On Thu, Dec 10, 2026 at 06:59:41AM -0800, Jeff Johnson wrote:
+> On 12/10/2026 5:36 AM, Greg Kroah-Hartman wrote:
 > > 6.18-stable review patch.  If anyone has any objections, please let me know.
 > 
-> It is better not to backport it to anything older than 7.2, becasue the
-> users may see it as behaviour change without and related patches
-> 
-> a9d155ea9b44 ("xfrm: add XFRM_MSG_MIGRATE_STATE for single SA migration")
-> 
-> Please drop it.
+> This was reverted by commit b1ed5a45b994a6473ca1cf34f35a1bf87f1d8e2a upstream.
 
-Will drop it from everywhere, thanks!
+Thanks, will drop this as it's already been applied in the past along
+with the revert :)
 
 greg k-h
-
