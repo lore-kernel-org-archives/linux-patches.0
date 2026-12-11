@@ -1,115 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996929;
-	b=eHUd1hh2YgfAA1zRBFN/QmcTV6Krh9kEMA914xfwFXKgrFRQJwxBSs3Nu2pZLhjcHPBy
-	 cDpozZInWPsxixNKzH7gGnoz2Fc8MKNrV67hxUodqsxUdtsRFDAlTx6oJWK+c+7bcXGYp
-	 g/HnNu8eTnybMNq4R9YiRtCqSjSpDXCHfJqNPy8CEKMzTZZhLDV924GwTAZc/INzqKBIP
-	 Zl9ZW+sEClI9k8qjAfkwSsSQZhVBLEgDLnEtqzfBN1WmseHIgombyv8RjGPgGOxx5ZfhC
-	 LYcQOg7OmwTrjSo8VNaGJjlJbBTlwTlOw0WZeYNciItg1ALenUHoTtNiaGnxPdGSpNQ==
+	t=1796998221;
+	b=4UbPmUbmJGFXGYL215o7viHDqF89vIA7KS+SOuxS70U0rKyPzRY5uF4WbHS3M4i+pndC
+	 BYydth0oTe3dHzw+FQMwsXhc2cTrCY5n0L1Z+aULMzViZzeveSkgG2fg3qAGv+LvgxRHF
+	 /Q7Fjt8/YPUue6FEESz4zmxiL34eIXfPUOzxZwCFlDTgwuxu4pKPfMy6osgymKoUfXs7+
+	 e/T07UWVdKzdMzO/89yVkjD4Iloqsr0vQ5b3Ihj8yq4jyDoXeBZrvT+XXtLB5TZ+C9jdL
+	 1Fg87+11kQ0a5wY2BOPRwsehCQnDOJBJdLXDuOdE3NJHe+zjtLpfIwqCBk2+k4d9oZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996929;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8/6uECHe7nPC6oMP5kT+sIB9VfbFqyG7CpCWIPvk09E=;
-	b=ejatRPmTk9+zFOxk5zKNGvtZw7EHYQLzsbn1/oMsjSBhgixulsA78RvGFsmn8TYTi+Cm
-	 SIZwOxoFaDxirXvNUnWJ7PaYoUqZSQFF5dBX5wKp+b2dv0S4OcW/ejUw8StTKo+B27SpW
-	 qUT8yYyRDFTTQAPlq35U+Do8Cc8zrdRFWRnPt8GdNkITSvzyjQB/PcYmStlAn520DfAtB
-	 0LaVyV9XrGR7cKbsQzTMUzmaeJMdKrtykuGEzDZmAKfbqD6PBEGRQtvql+199CSIN4AXJ
-	 /Pk29zv4tX0GnnU9IMiwYxrNaB8r7KP+x8qW2FFM7DAHd+uiWcfd7vQLUjS7j/7m8pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796998221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+	b=MkhPv8IooAm6L8g1bV4K5aCMVna+Qowk7JMPmpH9CvU1LOt3sLFuv0fj0CG4Sb5FXaAK
+	 AJvVmu7KDimKQOhUNhClfPO/ZsRf+DJvAC7nwu7VdUVpS4AYLAa3QALHMAHeoF8EY7WdI
+	 0VjqUDK0h8Gk/XhhVVy9QGAJskTFAk39MqHJS4speFUnkdBrciQDShCTKcFZ48pwNYdRg
+	 GgRp9l5odp8uE6Rc7U/ml2a2/cHabh9UwC5C3bI8eKI5dbgLnA0btXXtO2mvmVQ0l8zr4
+	 +JBSh5pQOyvTskkHEI1iAigU/etq1RV/MHq6upafTgp8hImAJ7c7LHH5gMEEm7F20rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ouxtyGZt;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gbmUe94t;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Tka+RKIR;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76FD3606A31D
-	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 13:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76FD3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70290606A31A
+	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 14:10:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70290606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=ouxtyGZt;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=gbmUe94t
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfout.stl.internal (Postfix) with ESMTP id DB3351D0034A
-	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 08:48:47 -0500 (EST)
-Received: from phl-frontend-02 ([10.202.2.161])
-  by phl-compute-10.internal (MEProxy); Fri, 11 Dec 2026 08:48:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796996927;
-	 x=1797083327; bh=8/6uECHe7nPC6oMP5kT+sIB9VfbFqyG7CpCWIPvk09E=; b=
-	ouxtyGZtUzAeA3P8T/GJksvW5qD5joGJGpFT80FVKay+3539JxDB2r36wmBOOPGb
-	XhXCkbvXktcW8VapKEnCOVSurGgQRwJbWCxWwcNmuSR1oefiwwDW+7vZIZXsvqn2
-	Pg9Gvcm+xfmJ6MVDKEtE5+1464KJEhIA5RxPh/dJzZuwDK15T3LV1sr6nob0Uime
-	jI3Y9I99wmWeiqftAMgZQqv4e3g6BZmww3Uknpn7whCkB9oX+XFW3A0HpAjLzoFm
-	sAHJ+O6SMTXD+yiLtKCs4r2VKDh2FlnROJEJfWbErtH0Jg9z91jSHWb6of6dBwbA
-	Dje6G7G9E85vbgSv9lLlzQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1796996927; x=
-	1797083327; bh=8/6uECHe7nPC6oMP5kT+sIB9VfbFqyG7CpCWIPvk09E=; b=g
-	bmUe94tb8LKqPKC6naJVYnlZwYFET9sJT3Xwtx8igrCXVgwd/GpLhryBliIul8c1
-	ShFbjcWIWFJ6pbUEj0AnnkP0JSseBo6H5YcgrZ3c6ofXbsYr9xLskUQnWkE/wDNl
-	JvMOMCMzWJKq5jVISrhXD8FbbFPU/cVQs9BSRv4lMOXgJRcJcxc3/QBHdN49x5Sv
-	TM4zSSm7oeqte+QWmhPexOil/OWcsFxDRgZCSkMHkkZkBApFZMANlwMEbbaKtBor
-	ifiSiUlEr5cMFQLEOWui/KY2ZsdWgnXp49Pu+bu8sv0jooiMeyTdKy666ePrBTea
-	Bm4YY4ocuO4MHpbzklaCg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796996927; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:je8fyeX++bTuoADKKMMCyX7iikgjtls3GSWqXf1cvYR48Wf
-	3HXp+qnrIVLrDZ3mePq+mFQxcXjl5dJD3QN7NfkLnCnQXGbynx/5nNGajLBtU3XU
-	9xQk9fljOTKWK9v7M27KI3MElH/jdqkUiyjFHAj/fmhpwZhEHYTRj4Y/IRkDVc9N
-	r+Dx9XRxWsNP5ykHDvU6h0WyUCy3JBKduCbOsIyONTbzBlkdIftpfJXY14P34DwE
-	7qMg7EyyV8TqSc2TtbY3gb32eM607hL4TsPXlxRaZ3DuS5QiFyKJnEh15/NEKHmk
-	wsCmYYBArEkQzVaGcYz6I90nw94rj0gPCcFqK+g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:/g+WRw8GcO4u3uIMC2ZuBKr9/vGdtVKgl9rR0S0lgOA=:VlZhCOgwsgzuLLEqz7bfxdOhuJP9RJ3T7M2HaxRhROw=;
-X-ME-Sender: <xms:Pv8ba6flBXvzbwLh6mhgtVUk5bipnyMOxCaCaQ83oVLMfCaRnA0pdw>
-    <xme:Pv8bawEhzhFVpOpYG5eQC1PSFxTEVFZMUhC-9YcYotHVdxP5XKfujVJtwjHnX3CA8
-    Cb7eFb7U2PYeNVLCgYJ28w1v1DZul961Ir9g6Xdm_xBeeGb8Az46WRh>
-X-ME-Received: <xmr:Pv8ba3Daaho5qXMoMWgaq03t07aMB4AzGOXoYkujhSdQOjnIsby6ynWIhxWh-n9fbjVjB17aHeb0J4X8-wvItD7Fpvv79urz>
-X-ME-Proxy-Cause: dmFkZTG4kn3rJiMAg/sc3Y+yyBwCVx90C0QFKLJgovacmq56g+kc4maPGjhKWUCZ3nLVXU
-    BlvSikXhDkZNP3hcYw1+P2LDZLJrQaSpaE6+IFKGtk3wvQSf1uIZmjeTrOxxVMJeYoVP70
-    +O4FAqSvPlFT6SsTSP61ZAmWo5n/Yh3jK1G6mrnvvaaHAfNunXvrJfSMBY2ElN+m1ySc3R
-    oUJSiXyGKe3S05ImhXYpd5LOOyAf/UcBZnD8aeTqOuLtnUENJszPDMnCITcMsH/xGjQw/a
-    gEJxFa8GUp4pxEF1gszLzU7d7S05zg6vBXh22AMjDdCZCPaGjEM6Rb0PN3NPCuNQUh42OE
-    PVOcPJ7WslnInDUr9aswJB8J1YO9Oo2KZfRzGZyyk5HPXQg9iOatUG+ZX2PI/Oe8yLgQdo
-    /iil373b+2jzicodIRHsm/9SORXL2GG+3ruw0slr794Y3vFnd493omPPeUI5k4ZRz57cAh
-    7VPrsC65RpjqEzGlisl7VyxTIWrmxK/U6Ic9rAEzRslqFmK8Bxt3CVZFaGjaf2ktc7dNvg
-    /2jkbGsyTewH8iyEhVE06HLKb3v8QQ3pWqnbQAC9o8BsaAOVhP2BsCVR8UoQ6ZImZf611M
-    oRC/lyyz2ISQI3aN1YFuHo7AMZSipxhht+J/7AtLCL7BiQeFD8dZeeDB77UQ
-X-ME-Proxy: <xmx:Pv8ba76LchLIrQd_fnlbb58AL5mUEYHNp2bUd1vP0P3Iq0_Nm1madg>
-    <xmx:Pv8ba-ns5dZz6j4N48tQi1HJ_-igQRJn_cOqshpjyAxvUc-_q9YAUA>
-    <xmx:Pv8ba87L5kd5FEn51O1hXrzAaPxRWDyJ0mDX-5AZHM7PGwBd2uAayA>
-    <xmx:Pv8ba0X8EYiP3H0vStMNVfbjwU7NfpQU0VB9IkiriPnJ8UQzOfzLoA>
-    <xmx:P_8bawgw1xesUOoaVPQePxGQfjBka8RByeBJQU6W7YOW-O1XESMZyX2Y>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 11 Dec 2026 08:48:44 -0500 (EST)
-Message-ID: <11e7218d-94fd-415f-b943-51a2f82599b1@pobox.com>
-Date: Fri, 11 Dec 2026 05:48:43 -0800
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=Tka+RKIR
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-9497a167a6aso73637185a.1
+        for <patches@lists.linux.dev>; Fri, 11 Dec 2026 06:10:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ziepe.ca; s=google; t=1796998220; x=1797603020; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+        b=Tka+RKIR+yxcKlqyobCvQolGmTMcjWboQFIAQ8vuw+3rZG8v++jRdjCCHBZdC5KBQO
+         jQHR6uxfvorU20Q1qTlbT8N8/WGCBseUwy4VMCiw+JS+wiuGKRmr7fxZ9fFs3fb8viJi
+         tIX9bgaSzH5QsLFZJTWHvy98ZrX6cWuxH3HKoo+CWANQk/KNVsXcBlwbGZAK9K8mXkiV
+         vuprglSIBmxtBJfO3WY2tO9pP6L4bGgirb2u+K8aV9NHmLrjZ9XoydvNptbNckA07+Tg
+         LZy/h8Yuc66P6g4eDNBeP2M5842+Lu2gfkwOH2AVT/tmRlbEpqqBb8RuiUfDrVd0sAme
+         Lbow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796998220; x=1797603020;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CUxVG4KzVRpKuSA3Z0528LLxYUKuGih/257Foh8SZwQ=;
+        b=T6sjJn/LouAgAe0x3jKtFEm+gKJIDoi//bcPwdZzvGxXs7TavHbr56/OghDVUeezuG
+         AMVbm1koWbishD+Uihzzhxy77Toyg18i97dyLlJ90aXeZ4AVJhfpBhnjeFOzPPgZ9zh+
+         1z80k6uPBSI1YDW2ZP9T8iTMzwdhlUR1H6qqfGc2RGxn2ryBDjFiP/026xYD//SfmmjN
+         MX07e6yidY34i89cMSFJILA6Pp9bhZD4dihEC03jHukSbzMRv8lbBGnGxLSY8C+2pPh8
+         jIyRlNk9HJvZ5rsOO7h6nBMPn9gMEL6/W7k7AAd+xyha9TgUzLUGwkybDp2Jep9zDzY8
+         yVRQ==
+X-Forwarded-Encrypted: i=1; AL+hErHBUrgrM35bZawb6gguO2soXM9UyYpi5UOqyjkRoVey8xTFT04VlRXJYNeP/i4PbuXNKl0DWqCT@lists.linux.dev
+X-Gm-Message-State: APuU4Z+ZuvyOzl0d6DqtJV6m28NlOlWQkUsZ0QMDVNs+4C5xv2Gc331s
+	q+WQ+tJ6JQ6xFFRHmZfle+Yh0Q332phJW7do76ZSSlJDqIjSoToNkttDx62GpCur94Q=
+X-Gm-Gg: AZFdTZerPGoaS78t9HbICj6bwGIteEwRXUNvHqqiCzVzGjUz/t3PKmJyizBUxQvy9e5
+	1VPGE1OrcLLuomfOcmck8dPIyZfsfMvtniZ7bUyZcQh7RoHCuv9k0GPG6eRIIN5BTHXB/11DFBF
+	znWA6Vvl0n9CD5qlizZ0QXK4CcAMpWOqK74OWXOv1QgbX+KBdkJflNb3AwkIgwHArKxXUrPVzh8
+	LMI2CFBzhZmnc5snBK0m9RDHbLLx8WkKFOuu5lU51U3Phw6tr/XBV+uqsrDO3P3IP3uYbJqBGd0
+	yIryLSjjJO3pBeK7Q12+aUR+CJNupoDdS2Izu1xrV1DehoFzoBIKX/Cvk0t8yxHfxeYaOIFN7uj
+	sDfwUyzogkPy2S4rNdVzOUxiU891n3DVUtw7zp/AzLQHHa+AfeM9RN4DNtzSQeJKvwZlUa7kpFB
+	JldPv2okX/P/9/duQNqbT2E5d7Xh8Gsu8+ac6AJBUaysZLG4DBDkDRSptW5zzAC5SseHDK5/6A6
+	E0YALMKUVvO7TGBc1Rgelk+Q4aMTdR0hoTIVQoCg2sSOJZzQRc39mIwtS32nU1Eh6oDfpOjv34y
+	K9PrkdVnHbghWrC5nJb1zlg4eR+YxiNaORBLlfu7CTJRtLLHljA1gFdAc0zuUUwI1xKSwJGogQy
+	9tmbPokhMZbS+81tqWIozGDSErq9fOyE=
+X-Received: by 2002:a05:620a:4045:b0:949:698f:8beb with SMTP id af79cd13be357-94aece17608mr247268385a.5.1796998220094;
+        Fri, 11 Dec 2026 06:10:20 -0800 (PST)
+Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ae4c15f4asm246262885a.25.2026.12.11.06.10.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 06:10:18 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xc1KD-0000000Cpjr-3DvZ;
+	Fri, 11 Dec 2026 10:10:17 -0400
+Date: Fri, 11 Dec 2026 10:10:17 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: "Reshetova, Elena" <elena.reshetova@intel.com>,
+	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Dan Williams <djbw@kernel.org>, Leon Romanovsky <leon@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Steven Price <steven.price@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lukas Wunner <lukas@wunner.de>, Ashish Kalra <ashish.kalra@amd.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"driver-core@lists.linux.dev" <driver-core@lists.linux.dev>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v1 08/10] PCI/TSM: Add sysfs lock and unlock for
+ guest-assigned devices
+Message-ID: <20261211141017.GC2497031@ziepe.ca>
+References: <yq5ao6bd9tb5.fsf@kernel.org>
+ <DS4PPFA84FA90FCA130DC05201B99F39CE9E74E2@DS4PPFA84FA90FC.namprd11.prod.outlook.com>
+ <20261201133245.GE1856591@ziepe.ca>
+ <0a5cd563-bcc3-49df-aca5-9f0765990a45@amd.com>
+ <20261207135024.GN1074888@ziepe.ca>
+ <fb363146-6261-4c1c-86cc-37cc41e209df@amd.com>
+ <20261208133412.GV1074888@ziepe.ca>
+ <8ee00526-4c45-40aa-9b36-c3282d4bcc6d@amd.com>
+ <20261209130025.GB1074888@ziepe.ca>
+ <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -119,50 +127,84 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261210134023.226654407@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f3377462-7e89-4d7b-ae1f-b09e43746726@amd.com>
 
-On 12/10/26 5:32 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Fri, Dec 11, 2026 at 11:24:24AM +1100, Alexey Kardashevskiy wrote:
+> On 10/12/26 00:00, Jason Gunthorpe wrote:
+> > On Wed, Dec 09, 2026 at 11:35:18AM +1100, Alexey Kardashevskiy wrote:
+> > > > It is not multiple devices, nor is it locking "in flight" it is you
+> > > > cannot disturb the VM's context from the host.
+> > > > 
+> > > > The host cannot fetch measurements while a VM is running if that fetch
+> > > > will cause the VM state to be mutated. Very simple statement.
+> > > 
+> > > I get the statement. And the state is "digests". What I miss is how
+> > > the host can mutate the state to corrupt the guest. I am missing
+> > > some assumptions here or I badly misunderstand the specs.
+> > 
+> > Guest triggers a collection
+> > Host triggers a collection
 > 
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+> Here Host should stop and wait until it sends the digest to the
+> guest.
 
-Tested on my Lenovo ThinkPad T14 Gen 1, my amd64 DIY NAS, and an arm64
-virtual machine. No regressions observed on the DIY NAS or the arm64 VM.
-No new regressions observed on the ThinkPad. (The i915 regression from
-7.3.8 is still there, but the decision to not revert the patch that
-caused the regression is reasonable enough, and a fix needs to land in
-mainline first.)
+It can't, the guest is not required to issue only one digests call, it
+could do more than one and the digests are not allowed to change
+between calls. Right?
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+> Because it is lot more likely that it is not Host but Guest#2 which
+> triggers the second collection.
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+WTF is guest #2? See my email to Elena, it is fully broken if guests
+can cause digests of each other to change.
+
+Each and every function gets its own digests storage. That is
+essential!!
+
+> > No way, the device is free to change its measurements on every fetch,
+> > you can't guarentee the digests will match like this.
+> > 
+> > You must block host measurements once the guest can view the digests,
+> > or provide an API for the host to do a collection without updating the
+> > digests.
+> 
+> I see digests as 1) a trusted component of the measurements 2) an
+> optimization to know if measurements are still valid. Correct me if
+> there is more.
+
+It is not #2 at all.
+
+The only purpose of the digests are to provide an authenticated
+channel for the TSM data that flows through the host because of how
+DOE was designed.
+
+> When the measurements change on every fetch, why is the guest happy
+> with an old digest vs fetching the new measurements every time? I
+> struggle imagining such device and if we want to ... reattest it on
+> the go?...
+
+Measurements are really only a point in time thing, you capture them
+and use them. If you capture them again they can be different, but the
+first capture is supposed to constrain what could be in a later
+capture.
+
+> I remember your colleagues asking me if we can read new measurements
+> every time from the device, then the 2) goes away.
+
+You must always read fresh measurements, the guest supplies the nonce,
+the nonce is random every time.
+ 
+> Anyway, the PSP fix I am thinking of now is modifying the PSP's
+> DEV_MEASUREMENTS to take a TDI context (in addition to the DEV_CTX)
+> and store the digest in there (+special case of TDI_CTX=0 to say "it
+> is the host's digest"), this should do, right?
+
+That broadly makes sense and matches the API that ARM has so I'm
+confident it will get things much further along.
+
+But there is this 'tsm provided nonce' flow we haven't worked out yet
+as well. Hopefully next year I will learn more about this.
+
+Jason
