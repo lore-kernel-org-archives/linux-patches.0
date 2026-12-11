@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987150;
-	b=p5fhJYMAVTO0sLN2Hu4M5k07qUgIf1kZoyEblLMxrKgiqoPeEV97nJ+HcFVyyy0J3Dbf
-	 6ZS5OXV6HCO+VjWudTsSpzyAPqEYH7sPYWZTIK2NNAibAq53KbvEz/NoaATvMhMecj3U7
-	 Bs944nqbM+FT1KcuDbhTFRWfiTMNzQ2jglmw4/0Hqv/vQqwbdELl/9miO4QDnB0BMwFvc
-	 UkudnnC+FGp8H6cJyt8hPM4NYQ/pv1pv0YVc48a1lyXUQA+tOCPZfZToFukYAxhPZ+t/b
-	 Ji0hiV70yfWHFt8O3AIWIfR6qD+5D+QJXgOuZqMnSv6918oWYHoABguzRE0+w9fUIPQ==
+	t=1796987160;
+	b=dg6pGo5m9FCn41PF/Ak3RXIYCTqJp2+g1s+C33HmGeSAQZM8f70RGjtzQu0VVHYLROWH
+	 FRHDTs7kdP+bVtXUtGCYUlj/ZBJIQK+m6/As+8U1U4e7zLC3BgSAgGFuWEtuByP3M3Ves
+	 JAo/p0yanWW4WJ/YQRddpGBwFbQM+MjaKF6aN8ZZ+DXACmuZ9NWAUBIXu3YAJIAyjHkxt
+	 +1wlFrIIgznNV4cFtvregUjlQtLuC1IWEFOKujXyIwwMcnKktM0lHhSW3c0FThkUHIgAh
+	 V2po2jr5jJyzEhHR2Ce6t026bCn7axkBwfmELI0u8tASnUp8VVr7ENRAUT5er/bjuZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987160;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:User-Agent:X-stable:X-Patchwork-Hint:X-KernelTest-Patch:
 	 X-KernelTest-Tree:X-KernelTest-Branch:X-KernelTest-Patches:
 	 X-KernelTest-Version:X-KernelTest-Deadline:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=AnlTiZ7B1BVkLAWqMmqm3+eCk7N9weNwJKnn+IuwCcA=;
-	b=I6m8NKfWQd1eKL46Xy44zx4++mWOcbmogMKywll5hmNBd2UqxH2Y4SQWo5zonbiXylYm
-	 HiMo2XC8hZJJRIh9Am0rZJzjM205TY2aZwQZZe6hvdGZRC88v5/qxsC8nLfjMnPmZs2uL
-	 27knjPRvQEt/RQtJImcKLnn+0p0oYTb+YXVg1mcn8UR3pG88dkpuyabaH/gAx8WBskkR1
-	 OejBxf4oZYw0ZcMsNmUKuWNGM4awrgi5dZ66eycllxEJPoGDEUDvwjr+ZRXC58qTqpksJ
-	 HqMQRYMg4zZPCKP7BkYQsLRyR3/JK5wa5QmsZgl9NUKXR1TO7yTUFQjU+EVmZ5WdvbA==
+	bh=Ksw+LUVUJRPrKW0G6bMuT3xfYMdqHs6A6OpLPC/afT8=;
+	b=3nwUEeALkYUcUcpME53n/lUo+nOKcwPE8Hc/a45IsYGIyq0sCv2e/NxdylPv5t5b1EPf
+	 J5hi/JRh41QWr+4yugps2qufdjVKZjTzlD0YI6acyKhzIZe5vkAC4bGrps3fgT/9gcXDp
+	 Pi/DMm8VM0ogybKD4xB74f97S7kDcT67AD4y9+1wUpYfSmjkDDEh9IJeJFrCTHM+V/7uL
+	 iwemHBqs7KWngW6ZiBYi9HY2285DYPRhxE8gEjc2Vw/Cu4bSwE8sJ5TuQcrCVPk09OcfE
+	 t8jZ3RuHay4IZn9qwmEoeggcPkJV9L5mfd2jaG+d7uM3UXZuwHNP5RN6el/xB9ZFYRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JLV8gXrm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LowSZLDy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEF07606A31A;
-	Fri, 11 Dec 2026 11:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35258606A31D;
+	Fri, 11 Dec 2026 11:06:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JLV8gXrm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585371F0093B;
-	Fri, 11 Dec 2026 11:05:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LowSZLDy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E996D1F0093B;
+	Fri, 11 Dec 2026 11:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796987150;
-	bh=AnlTiZ7B1BVkLAWqMmqm3+eCk7N9weNwJKnn+IuwCcA=;
+	s=korg; t=1796987160;
+	bh=Ksw+LUVUJRPrKW0G6bMuT3xfYMdqHs6A6OpLPC/afT8=;
 	h=From:To:Cc:Subject:Date;
-	b=JLV8gXrm6Tw/TWMwIzMj9xcY1nozGhK364sumNe2+ghgV8TiDRYLXYDh9zz4JvwTg
-	 svI/hjIhY4y90csF8INDKbEizYYG5YoMYnBb9tYBL7ZYclYYjjUB4pWXlF+RUgxOnJ
-	 Pw1UY8PZlgOO/4hFhMQ06odHG2v2+vJp7BXm4kpA=
+	b=LowSZLDyHl5KtCK4kfwQxawkTs5qgBCh4Hr0KwWGOSBJPjIiFxUxWrCO/Y2yEaiSr
+	 8IWge1P/mje2HzEeVFIUoD4aIpfv/vBgFIitUiVxrABJdY72Rj+llLyxBhUDUrFATO
+	 XYwD2KtGjJSUmr48Uc9GstX72Iaf5ZI9EDX95Tf8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -60,9 +60,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	broonie@kernel.org,
 	achill@achill.org,
 	sr@sladewatkins.com
-Subject: [PATCH 6.1 000/436] 6.1.195-rc2 review
-Date: Fri, 11 Dec 2026 12:05:46 +0100
-Message-ID: <20261211105151.464985274@linuxfoundation.org>
+Subject: [PATCH 6.6 000/497] 6.6.165-rc2 review
+Date: Fri, 11 Dec 2026 12:05:56 +0100
+Message-ID: <20261211105158.476393655@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
@@ -76,17 +76,17 @@ MIME-Version: 1.0
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
-X-KernelTest-Patch: http://kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc2.gz
+X-KernelTest-Patch: http://kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
 X-KernelTest-Tree: git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-X-KernelTest-Branch: linux-6.1.y
+X-KernelTest-Branch: linux-6.6.y
 X-KernelTest-Patches: git://git.kernel.org/pub/scm/linux/kernel/git/stable/stable-queue.git
-X-KernelTest-Version: 6.1.195-rc2
+X-KernelTest-Version: 6.6.165-rc2
 X-KernelTest-Deadline: 2026-12-13T10:52+00:00
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the start of the stable review cycle for the 6.1.195 release.
-There are 436 patches in this series, all will be posted as a response
+This is the start of the stable review cycle for the 6.6.165 release.
+There are 497 patches in this series, all will be posted as a response
 to this one.  If anyone has any issues with these being applied, please
 let me know.
 
@@ -94,9 +94,9 @@ Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
 Anything received after that time might be too late.
 
 The whole patch series can be found in one patch at:
-	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.195-rc2.gz
+	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
 or in the git tree and branch at:
-	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
 and the diffstat can be found below.
 
 thanks,
@@ -107,13 +107,13 @@ greg k-h
 Pseudo-Shortlog of commits:
 
 Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-    Linux 6.1.195-rc2
-
-Douglas Anderson <dianders@chromium.org>
-    drm/mediatek: dp: drm_err => dev_err in HPD path to avoid NULL ptr
+    Linux 6.6.165-rc2
 
 Greg Kroah-Hartman <gregkh@linuxfoundation.org>
     Revert "USB: cdc-acm: refuse writes after disconnect"
+
+Josef Bacik <josef@toxicpanda.com>
+    usb: typec: anx7411: zero on-stack alt mode descriptors
 
 Josef Bacik <josef@toxicpanda.com>
     usb: renesas_usbhs: link URBs with interrupts disabled
@@ -148,6 +148,9 @@ Hongyu Xie <xiehongyu1@kylinos.cn>
 Hongyu Xie <xiehongyu1@kylinos.cn>
     usb-storage: add usb_stor_bulk_transfer_buf_timeout()
 
+Xu Yang <xu.yang_2@nxp.com>
+    usb: cdns3: imx: fix kernel panic on remove due to kfree of static platform_data
+
 Rafael Alejandro Diaz Cruz <rafad900@gmail.com>
     USB: gadget: Fix UAF in gadgetfs_fill_super()
 
@@ -159,6 +162,12 @@ Kuen-Han Tsai <khtsai@google.com>
 
 Fang Xieyan <fangxy@xiaopeng.com>
     usb: dwc2: gadget: fix off-by-one in ep_from_windex bounds check
+
+Kuen-Han Tsai <khtsai@google.com>
+    usb: gadget: u_ether: Fix NULL pointer deref in debug logging
+
+Yao Zi <me@ziyao.cc>
+    pmdomain: rockchip: Only put clocks that have been successfully obtained
 
 David Yang <mmyangfl@gmail.com>
     dt-bindings: watchdog: arm,sp805: reference the PrimeCell binding
@@ -175,11 +184,20 @@ Lee Jones <lee@kernel.org>
 Lee Jones <lee@kernel.org>
     watchdog: npcm: Enable clock before checking running state in probe
 
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+    mptcp: use sk instead of casting msk in check_fully_established()
+
 Quanye Yang <quanyeyang@proton.me>
     mptcp: push pending data after a sendmsg copy fault
 
 Chris Mason <mason@kernel.org>
     mptcp: initialize drop_req in subflow_init_req()
+
+Geliang Tang <tanggeliang@kylinos.cn>
+    mptcp: fix dummy mapping of overlapping segments
+
+Chris Mason <mason@kernel.org>
+    mptcp: drain the queues of a listen() that fails
 
 Matthieu Baerts (NGI0) <matttbe@kernel.org>
     mptcp: don't send a FIN before the pending data on fallback
@@ -190,11 +208,26 @@ Matthieu Baerts (NGI0) <matttbe@kernel.org>
 Chris Mason <mason@kernel.org>
     mptcp: clear inet_opt in the child of an IPv6 listener
 
+Jerome Mohm <jrmmhm.kernel@eldare.de>
+    vsock/bpf: release sock lock while waiting for data in recvmsg
+
+Jerome Mohm <jrmmhm.kernel@eldare.de>
+    vsock/bpf: fix zero-length, MSG_OOB and MSG_ERRQUEUE reads
+
 Shance Luo <luoshance@hygon.cn>
     x86/CPU: Fix FPDSS on Hygon
 
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+    selinux: reject a 65535-byte xfrm context that ctx_len cannot hold
+
 Andrii Tereshchenko <opensource@andrii.net>
     xfrm/compat: pass on the translated length of a socket policy
+
+Sewook Seo <sewookseo@google.com>
+    xfrm: check inner family via skb_dst for small_ipv6 DF clearing
+
+Luxiao Xu <rakukuip@gmail.com>
+    netfilter: bridge: detach conntrack template on invalid IP frames
 
 Jaeyeong Lee <iostreampy@proton.me>
     netfilter: conntrack: prevent helper extension relocation
@@ -295,6 +328,33 @@ Sasha Levin <sashal@kernel.org>
 Sasha Levin <sashal@kernel.org>
     Revert "ACPI: PM: Avoid initializing power management for absent devices"
 
+Alice Mikityanska <alice@isovalent.com>
+    net/ipv6: Remove HBH helpers
+
+Alice Mikityanska <alice@isovalent.com>
+    gve: Remove jumbo_remove step from TX path
+
+Alice Mikityanska <alice@isovalent.com>
+    bnxt_en: Remove jumbo_remove step from TX path
+
+Alice Mikityanska <alice@isovalent.com>
+    ice: Remove jumbo_remove step from TX path
+
+Alice Mikityanska <alice@isovalent.com>
+    net/mlx4: Remove jumbo_remove step from TX path
+
+Alice Mikityanska <alice@isovalent.com>
+    net/mlx5e: Remove jumbo_remove step from TX path
+
+Alice Mikityanska <alice@isovalent.com>
+    net/ipv6: Remove jumbo_remove step from TX path
+
+Alice Mikityanska <alice@isovalent.com>
+    net/ipv6: Drop HBH for BIG TCP on RX side
+
+Alice Mikityanska <alice@isovalent.com>
+    net/ipv6: Drop HBH for BIG TCP on TX side
+
 Günther Noack <gnoack@google.com>
     HID: logitech-hidpp: Check bounds when deleting force-feedback effects
 
@@ -304,8 +364,8 @@ Cen Zhang (Microsoft Security FORGE Labs) <blbllhy@gmail.com>
 Thinh Nguyen <Thinh.Nguyen@synopsys.com>
     usb: gadget: f_tcm: Track BOT command kref
 
-Zhao Li <enderaoelyther@gmail.com>
-    wifi: mac80211: fix use-after-free when MLO link setup is rolled back
+Bartosz Golaszewski <brgl@kernel.org>
+    pinctrl: provide new GPIO-to-pinctrl glue helpers
 
 Andrey Misiurov <andrey.misyrov@gmail.com>
     Input: elan_i2c - release firmware on the too-small error path
@@ -337,17 +397,8 @@ Stanley Jhu <stanleyjhu@google.com>
 Shao Mingyin <shao.mingyin@zte.com.cn>
     nvmet: zero the entire Get Log Page transfer buffer
 
-Eric Dumazet <edumazet@kernel.org>
-    net: openvswitch: use skb_set_transport_header_careful() in parse_ipv6hdr()
-
 Mike Rapoport (Microsoft) <rppt@kernel.org>
     userfaultfd: clear uffd state in child PTEs if uffd is released during fork
-
-Eric Dumazet <edumazet@kernel.org>
-    udp: use skb_set_transport_header_careful() in __udp6_lib_err_encap()
-
-Eric Dumazet <edumazet@kernel.org>
-    sctp: use skb_set_transport_header_careful() in sctp_v6_err()
 
 Zhiyuan Zhang <zhiyuanzhang912@gmail.com>
     ocfs2: fix kernel BUG in ocfs2_page_mkwrite() when write_end fails
@@ -358,8 +409,17 @@ David Hildenbrand (Arm) <david@kernel.org>
 David Hildenbrand (Arm) <david@kernel.org>
     mm/memfd: handle GUP pins more reliably when write-sealing
 
-Eric Dumazet <edumazet@kernel.org>
-    ipv6: mcast: use skb_set_transport_header_careful() in ipv6_mc_check_exthdrs()
+Liam R. Howlett (Google) <liam@infradead.org>
+    maple_tree: update internal warning and bug_on code
+
+Liam R. Howlett (Google) <liam@infradead.org>
+    maple_tree: fix rcu reader NULL dereference after the tree is emptied
+
+Juan Parrado <jparrado.1817@gmail.com>
+    Input: xpad.c - add support for Hyperkin Xenon, Hori Taiko Controller DX, and 8BitDo M30
+
+Sergei Kuznetsov <kernel@phnx47.net>
+    Input: xpad - add GameSir G7 Pro support
 
 Rosen Penev <rosenp@gmail.com>
     hwmon: (dell-smm) Reject a fan_max that the BIOS cannot take
@@ -378,6 +438,9 @@ Jesse Zhang <Jesse.Zhang@amd.com>
 
 Apurv Mishra <Apurv.Mishra@amd.com>
     drm/amdkfd: Don't reuse a VRAM page that is still referenced
+
+Emily Deng <Emily.Deng@amd.com>
+    drm/amdkfd: Fix partial migrate issue
 
 Jiaming Fan <fan.jiaming@hotmail.com>
     drm/amdgpu: unwind module init on failure
@@ -407,46 +470,13 @@ Alexei Starovoitov <ast@kernel.org>
     bpf: Take a neighbour of the L3 master in bpf_redirect_neigh()
 
 Alexei Starovoitov <ast@kernel.org>
+    bpf: Fix slices behind the end of an XDP packet
+
+Alexei Starovoitov <ast@kernel.org>
     bpf: Require CAP_PERFMON for the dump of all storages of sockets
 
 Alexei Starovoitov <ast@kernel.org>
     bpf: Require CAP_PERFMON to read pinned maps with special fields
-
-Paulo Alcantara <pc@manguebit.org>
-    smb: client: don't write back through O_DIRECT handles
-
-Fredric Cover <fredric.cover.lkernel@gmail.com>
-    smb: client: fix double conversion of DFS path in setup_dfs_ref()
-
-Beata Michalska <beata.michalska@arm.com>
-    arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
-
-Eric Dumazet <edumazet@kernel.org>
-    net: gro: invalidate frag0 after a pull
-
-Mehmet Fide <mehmet.fide@screeningeagle.com>
-    wifi: mac80211: abort chanswitch when leaving an IBSS
-
-Shivam Madlani <shivammadlani5@gmail.com>
-    ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
-
-Josef Bacik <josef@toxicpanda.com>
-    nvme-loop: delete the controller if a reset fails
-
-Kevin Dewald <kevin@simpleble.org>
-    Bluetooth: MGMT: Fix discovery stuck after a failed Stop Discovery
-
-Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-    Bluetooth: L2CAP: Hold incoming data until encryption key size is known
-
-Linfeng Sun <linfeng.sun.dev@gmail.com>
-    vdpa_sim: serialize IOTLB updates with dataplane access
-
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-    9p: do not store the create fid on special files
-
-Mikhail Malyshev <mike.malyshev@gmail.com>
-    io_uring/io-wq: apply the current cpuset to new workers
 
 Alexei Starovoitov <ast@kernel.org>
     bpf: Limit reads of variables of the kernel
@@ -472,11 +502,14 @@ Aristo Chen <aristo.chen@canonical.com>
 Jan Schär <jan@jschaer.ch>
     gpiolib: fix inverted trace values in gpiod_get_array_value()
 
+Alexei Starovoitov <ast@kernel.org>
+    bpf: Save irq flags on the stack when freeing a list head or rb root
+
 Antonio Quartulli <antonio@mandelbit.com>
     tun: bound the NAPI receive queue
 
-Jiayuan Chen <jiayuan.chen@linux.dev>
-    ipv4: fix conntrack defrag forwarding after ip_frag_reinit()
+Wang Haoran <wanghr2026@mail.zgclab.edu.cn>
+    net: bcmasp: avoid refcount drain on probe
 
 Florian Fainelli <florian.fainelli@broadcom.com>
     net: dsa: b53: fix mirror destination and source state tracking
@@ -485,7 +518,10 @@ Florian Fainelli <florian.fainelli@broadcom.com>
     net: dsa: b53: clear stale state when creating an ARL entry
 
 Jonas Gorski <jonas.gorski@gmail.com>
-    net: dsa: b53: move writing ARL entries into their own functions
+    net: dsa: b53: b53_arl_read{,25}(): use the entry for comparision
+
+Saurabh Sengar <ssengar@linux.microsoft.com>
+    workqueue: Skip redundant unbound updates during CPU bringup
 
 Ard Biesheuvel <ardb@kernel.org>
     efi/tpm: Allocate the event log from EFI loader data again
@@ -495,15 +531,6 @@ Ard Biesheuvel <ardb@kernel.org>
 
 Dave Young <dyoung@redhat.com>
     x86/efi: skip memattr table on kexec boot
-
-Demi Marie Obenour <demi@invisiblethingslab.com>
-    efi: Apply allowlist to EFI configuration tables when running under Xen
-
-Demi Marie Obenour <demi@invisiblethingslab.com>
-    efi: xen: Implement memory descriptor lookup based on hypercall
-
-Filipe Manana <fdmanana@suse.com>
-    btrfs: abort transaction on failure to update inode after hole punching
 
 Filipe Manana <fdmanana@suse.com>
     btrfs: fix double release of space when cloning compressed inline extent
@@ -551,16 +578,22 @@ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
     Bluetooth: hci_debugfs: Fix racy toggling of debugfs controlled flags
 
 Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-    Bluetooth: hci_event: Validate sent command length in LE Set Ext Adv Enable
+    Bluetooth: MGMT: Fix use-after-free in mgmt_powering_down()
+
+Heiko Carstens <hca@linux.ibm.com>
+    s390/cert_store: Unlink before invalidate in invalidate_keyring_keys()
+
+Heiko Carstens <hca@linux.ibm.com>
+    s390/cert_store: Fix potential use-after-free in invalidate_keyring_keys()
+
+Heiko Carstens <hca@linux.ibm.com>
+    s390/cert_store: Fix return code handling in invalidate_keyring_keys()
+
+Jarkko Sakkinen <jarkko@kernel.org>
+    s390/cert_store: Hold keyring->sem while reading the keyring
 
 Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-    Bluetooth: SMP: Serialize link key updates from smp_notify_keys()
-
-Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
-    Bluetooth: L2CAP: Use a reserved ident for L2CAP_LE_CREDITS
-
-Changyul Lee <lcy8047@gmail.com>
-    scsi: ch: Remove the minor from ch_index_idr after device_destroy()
+    Bluetooth: hci_sync: Lock the lookup in hci_disable_ext_adv_instance_sync()
 
 Kyle Mahlkuch <kmahlkuc@linux.ibm.com>
     scsi: lpfc: Fix race conditions in ELS retry handling
@@ -571,17 +604,14 @@ Julian Braha <julianbraha@gmail.com>
 Geert Uytterhoeven <geert+renesas@glider.be>
     firmware: arm_scmi: Update ARM_SCMI_HAVE_TRANSPORT rationale
 
+Qu Wenruo <wqu@suse.com>
+    btrfs: fix the fsverity callback where unexpected range is verified
+
 Qiqi Liu <liuqiqi@kylinos.cn>
     mm/page_alloc: apply per-task GFP context in bulk allocator
 
 Brendan Jackman <jackmanb@google.com>
     mm/page_alloc: cleanup flag vars in alloc_pages_bulk_noprof()
-
-Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>
-    iio: inv_sensors: prevent timestamps going back in time in transitions
-
-Xu Rao <raoxu@uniontech.com>
-    usb: xhci: disable the correct slot on alloc_dev failure
 
 Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
     mei: me: add ice lake point LP iTouch DID
@@ -589,41 +619,35 @@ Antonio Vázquez Blanco <antoniovazquezblanco@gmail.com>
 Kirtikumar Anandrao Ramchandani <kirtiar15502@gmail.com>
     dm: Reject table setup after queue or disk teardown
 
-Fredric Cover <fredric.cover.lkernel@gmail.com>
-    smb: client: fix out-of-bounds read in dfs_parse_target_referral()
-
 Paulo Alcantara <pc@manguebit.org>
-    smb: client: don't block dying tasks waiting for writeback on fsync
-
-Zhao Li <enderaoelyther@gmail.com>
-    wifi: cfg80211: preserve mesh A-MSDU lengths when adding mesh headers
-
-Felix Radensky <fradensky@nvidia.com>
-    hwmon: (pmbus/mp2975) Get vout fault limits dynamically
+    smb: client: don't write back through O_DIRECT handles
 
 Vishwaroop A <va@nvidia.com>
     spi: tegra210-quad: Unmap DMA buffers on transfer timeout
 
+Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+    cpufreq: Force passing target frequency to driver during resume
+
 Beata Michalska <beata.michalska@arm.com>
-    arm64: errata: Add Cortex-A715/A720 AMU core counter workaround
+    arm64: errata: Extend the workaround for broken AMEVCNTR01 counter
 
-Mahanta Jambigi <mjambigi@linux.ibm.com>
-    net/smc: fix link group ownership in handshake abort
+Eric Dumazet <edumazet@kernel.org>
+    net: gro: invalidate frag0 after a pull
 
-Mahanta Jambigi <mjambigi@linux.ibm.com>
-    net/smc: fix lgr/lnk lifetime vs diag reader race
+Kyle Zeng <kylebot@openai.com>
+    net: gro: avoid parsing headers from shared fragments
 
-Gregory Price (Meta) <gourry@gourry.net>
-    mm/mmzone: read each zoneref slot once when filtering by nodemask
+Mani Tofigh <mt4022@columbia.edu>
+    btrfs: fix bio counter and bioc leak when async checksumming fails
 
 Masami Hiramatsu (Google) <mhiramat@kernel.org>
     kprobes: Fix double free and NULL deref in unregister_kretprobes()
 
+Jaewon Jung <jaewon8868@gmail.com>
+    selftests/ftrace: Add missing spaces after ! in probe syntax tests
+
 Angel J <iamanaws@httpd.dev>
     ALSA: hda/realtek: Fix the Dell XPS 8940 headset microphone
-
-Jarkko Sakkinen <jarkko@kernel.org>
-    KEYS: Expand key->{datalen,quotalen} to unsigned int
 
 Chuck Lever <cel@kernel.org>
     tls: Consume empty data records in tls_sw_splice_read()
@@ -634,14 +658,26 @@ Jakub Kicinski <kuba@kernel.org>
 Alexei Lazar <alazar@nvidia.com>
     net/mlx5e: Fix false WARN_ON_ONCE in flow steering cleanup on RX init failure
 
-Chris Mason <mason@kernel.org>
-    tcp: Drop any segments if DEFER_CONNECT is set.
-
 Kuniyuki Iwashima <kuniyu@google.com>
     tcp: Clear DEFER_CONNECT before tcp_connect() and in tcp_abort().
 
 Eric Dumazet <edumazet@kernel.org>
     tcp: do not resurrect a former listener with SO_ATTACH_REUSEPORT_[CE]BPF
+
+Cosmin Ratiu <cratiu@nvidia.com>
+    net/mlx5e: Block E-Switch mode changes during IPsec state creation
+
+Cosmin Ratiu <cratiu@nvidia.com>
+    net/mlx5e: Block E-Switch mode changes during IPsec policy creation
+
+Cosmin Ratiu <cratiu@nvidia.com>
+    net/mlx5e: Fix ipsec core device access during profile changes
+
+Cosmin Ratiu <cratiu@nvidia.com>
+    net/mlx5e: Serialize ipsec encap reservations with eswitch operations
+
+Cosmin Ratiu <cratiu@nvidia.com>
+    net/mlx5e: Release IPsec root table reference on RX setup failure
 
 Chris Mason <mason@kernel.org>
     net: skbuff: uncharge trimmed zerocopy frags on error
@@ -652,17 +688,35 @@ Alexander Duyck <alexanderduyck@fb.com>
 Waiman Long <longman@redhat.com>
     cgroup/cpuset: Protect current->mems_allowed read in cpuset_fork()
 
-Denis V. Lunev <den@openvz.org>
-    ovl: release the upperdir/workdir in-use locks before the umount sync
+Orgad Shaneh <orgads@gmail.com>
+    net: mana: fix XDP_REDIRECT of pre-allocated RX buffers
+
+Mehmet Fide <mehmet.fide@screeningeagle.com>
+    wifi: mac80211: abort chanswitch when leaving an IBSS
+
+Gal Pressman <gal@nvidia.com>
+    net/mlx5: Bridge, fix bogus MDB offload errors
 
 Kuniyuki Iwashima <kuniyu@google.com>
     af_unix: Convert unsigned long to u64 for GC.
 
+Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+    ice: xsk: free stashed Rx frame when cleaning the ring
+
+Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+    ice: xsk: do not free in-flight frags on XDP_TX completion
+
+Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+    ice: xsk: fix leaking Rx buffers in multi-buffer path
+
+Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+    i40e: xsk: fix xsk_buff_add_frag() error handling in Rx
+
 Kyle Zeng <kylebot@openai.com>
     net: skbuff: preserve fclone lifetime when freeing stolen heads
 
-Mark Korenberg <socketpair@gmail.com>
-    ublk: publish a new device by its id only once it is set up
+Eric Dumazet <edumazet@kernel.org>
+    tcp: rate limit receive queue collapsing
 
 Filipe Manana <fdmanana@suse.com>
     btrfs: zstd: prevent leak of workspace below maximum level
@@ -673,23 +727,14 @@ Johannes Thumshirn <johannes.thumshirn@wdc.com>
 Johannes Thumshirn <johannes.thumshirn@wdc.com>
     btrfs: zoned: fix possible UAF in wait_eb_writebacks()
 
-Tyler Baker <tyler.baker@oss.qualcomm.com>
-    ASoC: soc-core: copy the DAI link names into the card
+Johannes Thumshirn <johannes.thumshirn@wdc.com>
+    btrfs: zoned: only change active zone counter on successful (de)activation
 
 Dmitry Torokhov <dmitry.torokhov@gmail.com>
     gpiolib: fix fast-path cancellation in gpiod_get_array()
 
 Dmitry Torokhov <dmitry.torokhov@gmail.com>
     gpiolib: fix GPIO descriptor leak in gpiod_get_array()
-
-Niklas Cassel <cassel@kernel.org>
-    ata: libata-scsi: pass the whole mode page to the MODE SELECT handlers
-
-Niklas Cassel <cassel@kernel.org>
-    ata: libata-scsi: fix MODE SELECT field pointer for unsupported subpages
-
-Niklas Cassel <cassel@kernel.org>
-    ata: libata-scsi: do not accept subpage code FFh in MODE SELECT
 
 Benjamin Segall <bsegall@google.com>
     perf: Fix racy update of cpc->hrtimer_interval
@@ -703,11 +748,23 @@ Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 Andrea Parri <parri.andrea@gmail.com>
     iov_iter: take an unsigned long segment count in import_iovec()
 
-Qingfang Deng <qingfang.deng@linux.dev>
-    tcp: initialize send sequence numbers before deferring TFO
+Christian Brauner <brauner@kernel.org>
+    libfs: end offset readdir at positions past DIR_OFFSET_EOD
+
+Long Zhao <longzhao@ambarella.com>
+    gpio: regmap: free the irqchip if adding the irq domain fails
+
+Xingyuan Mo <hdthky0@gmail.com>
+    netfilter: nft_set_rbtree: check catchall_sync return before queue_done
+
+Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+    net: stmmac: set XDP metadata length on the page_pool RX path
 
 Timur Stukan <timur.stukan.linux@gmail.com>
     bonding: fix missing down path on speed/duplex failure after FAIL->UP
+
+Shivam Madlani <shivammadlani5@gmail.com>
+    ALSA: hda/realtek: Fix mute and mic-mute LEDs for HP OmniBook 7
 
 Eric Dumazet <edumazet@kernel.org>
     tcp: ipv6: do not read ireq->pktopts from tcp_v6_send_synack()
@@ -730,6 +787,9 @@ Jude Gyimah <jude.gyimah87@gmail.com>
 Josef Bacik <josef@toxicpanda.com>
     nvmet-auth: keep the old keys if the new ones fail
 
+Josef Bacik <josef@toxicpanda.com>
+    nvme-loop: delete the controller if a reset fails
+
 Eric Dumazet <edumazet@kernel.org>
     ipmr, ip6mr: queue netlink route queries out of band
 
@@ -745,17 +805,17 @@ Avi Weiss <thnkslprpt@gmail.com>
 Jianan Huang <jnhuang95@gmail.com>
     blk-mq: reset queue state on scheduler teardown
 
-Linfeng Sun <linfeng.sun.dev@gmail.com>
-    vhost-vdpa: initialize state before publishing cdev
-
 Jia Jia <physicalmtea@gmail.com>
     vhost-scsi: do not count PI bytes in the data length
 
-Yifan Zhang <yfzhang23@stu.pku.edu.cn>
-    Bluetooth: validate retained LE Set CIG Parameters command length
+Mike Christie <michael.christie@oracle.com>
+    vhost-scsi: Stop duplicating se_cmd fields
 
-Yifan Zhang <yfzhang23@stu.pku.edu.cn>
-    Bluetooth: validate retained LE Create CIS command length
+Mike Christie <michael.christie@oracle.com>
+    vhost-scsi: Allocate T10 PI structs only when enabled
+
+Kevin Dewald <kevin@simpleble.org>
+    Bluetooth: MGMT: Fix discovery stuck after a failed Stop Discovery
 
 Cen Zhang <zzzccc427@gmail.com>
     Bluetooth: SMP: Protect LTK encryption with RCU
@@ -766,14 +826,17 @@ Cen Zhang <zzzccc427@gmail.com>
 Cen Zhang <zzzccc427@gmail.com>
     Bluetooth: hci_sync: Copy the LE accept list under hdev->lock
 
-Akhil Arul <akhilarul324@gmail.com>
-    Bluetooth: hci_core: Fix queuing rx_work while workqueue is drained
+Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+    Bluetooth: L2CAP: Hold incoming data until encryption key size is known
+
+Baochen Qiang <baochen.qiang@oss.qualcomm.com>
+    wifi: ath12k: don't advertise EHT-MCS15 to firmware unless we support it
+
+Jia Jia <physicalmtea@gmail.com>
+    vduse: avoid infinite loop when no affinity CPU is online
 
 Sergii Ushakov <sergiiushakov@google.com>
     virtio-blk: clamp max_segments to virtqueue ring size
-
-Yu Zhang <yuz08559@gmail.com>
-    vhost-vdpa: drop the parent's vq callback before the call fd is released
 
 Linfeng Sun <linfeng.sun.dev@gmail.com>
     vdpa: invalidate DMA mappings before releasing memory
@@ -790,9 +853,6 @@ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 James Hilliard <james.hilliard1@gmail.com>
     net: stmmac: take ownership of saved RX state at poll entry
 
-Niklas Cassel <cassel@kernel.org>
-    ata: libata-eh: Retry non-NCQ commands when their sense data asks for it
-
 Cen Zhang (Microsoft) <cenzhang@linux.microsoft.com>
     ipv6: fix fib6 walker UAF on NLM_F_REPLACE
 
@@ -805,23 +865,17 @@ Alexei Starovoitov <ast@kernel.org>
 Alexei Starovoitov <ast@kernel.org>
     bpf: Set a dst for test runs of lwt_in progs
 
-Chris Mason <mason@kernel.org>
-    bpf, cgroup: Keep the skb network offset signed
-
-Chris Mason <mason@kernel.org>
-    bpf: Require prog fd or capability for cgroup detach
-
 Alexei Starovoitov <ast@kernel.org>
     bpf: Clamp the trace length before the skip test in stackid_init()
 
 James Hilliard <james.hilliard1@gmail.com>
     ptp: vclock: preserve missing hardware timestamps
 
+Puranjay Mohan <puranjay@kernel.org>
+    bpf: Drop percpu_counter from the htab element count
+
 Filipe Manana <fdmanana@suse.com>
     btrfs: fix fiemap merging compressed extents
-
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-    9p: fall back to the normal open path for non-regular files
 
 Omokefe Emmanuel Onanaroghene <emmaonana18@gmail.com>
     9p: fix kernel-doc warning for enum p9_session_flags
@@ -835,8 +889,20 @@ Chris Mason <mason@kernel.org>
 Andrew Stellman <astellman@stellman-greene.com>
     nvme-hwmon: clamp threshold input before Kelvin conversion
 
+Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+    net: stmmac: Advertise TX checksum offload only when supported
+
 Jiayuan Chen <jiayuan.chen@linux.dev>
     tcp_metrics: fix zero snd_cwnd_clamp from a half updated entry
+
+Tian Xuechen <202300460064@mail.sdu.edu.cn>
+    gpio: pxa: Publish the legacy IRQ domain after GPIO setup succeeds
+
+Jiri Slaby (SUSE) <jirislaby@kernel.org>
+    gpio: Use dev_fwnode() where applicable across drivers
+
+Jiri Slaby (SUSE) <jirislaby@kernel.org>
+    gpio: Switch to irq_domain_create_*()
 
 Björn Töpel <bjorn@kernel.org>
     bpf: Use the checked TCP header length in the syncookie helpers
@@ -846,12 +912,6 @@ Eric Dumazet <edumazet@google.com>
 
 Geliang Tang <tanggeliang@kylinos.cn>
     tcp: add tcp_sock_set_maxseg
-
-Eric Dumazet <edumazet@google.com>
-    tcp: set TCP_USER_TIMEOUT locklessly
-
-Eric Dumazet <edumazet@google.com>
-    tcp: set TCP_SYNCNT locklessly
 
 Ralf Lici <ralf@mandelbit.com>
     ipv6: advance the serial after rebalancing in fib6_ifup and fib6_ifdown
@@ -865,12 +925,6 @@ Ilia Snezhkov <iasnezhkov@gmail.com>
 Haoxiang Li <haoxiang_li2024@163.com>
     drm/mediatek: dp: Unregister child devices on probe failure
 
-AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-    drm/mediatek: dp: Add .wait_hpd_asserted() for AUX bus
-
-AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-    drm/mediatek: dp: Use devm variant of drm_bridge_add()
-
 Zi-Hao Huang <zi-hao.huang@mediatek.com>
     drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
 
@@ -880,10 +934,13 @@ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
     drm/bridge: lt9611uxc: read the flash back in read mode
 
+Shay Drory <shayd@nvidia.com>
+    net/mlx5e: TC, use the owner eswitch for encap neigh updates
+
 Amir Tzin <amirtz@nvidia.com>
     net/mlx5: Fix left shift overflow calculating sf_bar_length
 
-Jiri Pirko <jiri@nvidia.com>
+Jiri Pirko <jiri@resnulli.us>
     net/mlx5: Remove redundant max_sfs check and field from struct mlx5_sf_dev_table
 
 Jiayi Zhang <zhangjiayi1014@gmail.com>
@@ -904,6 +961,9 @@ Kyuwon Cho <kyuwoncho18@gmail.com>
 Kyuwon Cho <kyuwoncho18@gmail.com>
     sctp: keep the port of a bound socket when adding an address fails
 
+Tariq Toukan <tariqt@nvidia.com>
+    net/mlx5e: TC, Fix parse_attr leak on branch attr alloc failure
+
 Kyuwon Cho <kyuwoncho18@gmail.com>
     tipc: require a NUL-terminated media name
 
@@ -915,6 +975,9 @@ Ian Rogers <irogers@google.com>
 
 Ian Rogers <irogers@google.com>
     watchdog: ebc-c384_wdt: Set .owner = THIS_MODULE in watchdog_ops
+
+Fengnan Chang <changfengnan@bytedance.com>
+    iomap: disable I/O polling when direct I/O must wait
 
 Hui Peng <benquike@gmail.com>
     can: j1939: return 0 instead of user value in j1939_sk_setsockopt_flag()
@@ -985,14 +1048,23 @@ Ryan Prinz <rc4d5a@protonmail.com>
 Tariq Toukan <tariqt@nvidia.com>
     net/mlx5: E-Switch, Fix offloaded nf flowtable rules never being hit
 
+Kyuwon Cho <kyuwoncho18@gmail.com>
+    ipv6: fix MSG_SPLICE_PAGES with a dst trailer in __ip6_append_data()
+
 Ian Rogers <irogers@google.com>
     net: marvell: prestera: Fix skb leak on error in prestera_rxtx_xmit()
 
 Christian Brauner <brauner@kernel.org>
     ext4: don't use the kiocb after a direct read was queued
 
+Johannes Thumshirn <johannes.thumshirn@wdc.com>
+    btrfs: zoned: don't release active zone reservations for conventional zones
+
 Filipe Manana <fdmanana@suse.com>
     btrfs: tracepoints: fix wrong order when printing extent map type
+
+Mark Korenberg <socketpair@gmail.com>
+    btrfs: zoned: don't treat a negative zone reservation as free zones
 
 Qu Wenruo <wqu@suse.com>
     btrfs: fix double free of anon_dev in btrfs_get_root_ref() on -EEXIST
@@ -1002,6 +1074,12 @@ Qu Wenruo <wqu@suse.com>
 
 Martin Blumenstingl <martin.blumenstingl@googlemail.com>
     pinctrl: meson: meson8: fix I2S pin group names
+
+Aryan Arora <aryanarora.w1@gmail.com>
+    mac802154: Cancel scan work synchronously during hardware teardown
+
+Simon Mikuda <simon.mikuda@streamunlimited.com>
+    Bluetooth: hci_event: Terminate a PA sync nobody accepts
 
 Simon Mikuda <simon.mikuda@streamunlimited.com>
     Bluetooth: SMP: Check the key size against le_min_key_size
@@ -1075,6 +1153,12 @@ Juan Raul Rodriguez Gil <jrodriiguezgmaker@gmail.com>
 Qican Ma <goonsomeway@gmail.com>
     Bluetooth: RFCOMM: serialize RFCOMM_CONNINFO dlc->session dereference
 
+Eduard Orehov <e.orehov@ideco.ru>
+    selinux: initialize sport/dport in __ad_net_init()
+
+Josef Bacik <josef@toxicpanda.com>
+    mptcp: pm: don't let listeners pin their netns
+
 Hyunjung Ko <hj351016@gmail.com>
     l2tp: reject short IPv6 address attributes
 
@@ -1103,6 +1187,18 @@ Daniele Palmas <dnlplm@gmail.com>
     USB: cdc-acm: add control line state quirk for Telit QCX216 modems
 
 David Hildenbrand (Arm) <david@kernel.org>
+    net: skbuff: limit folio refcount when splicing pages into skbs
+
+David Hildenbrand (Arm) <david@kernel.org>
+    mm/mmu_gather: delay rmap removal on UP as well
+
+David Hildenbrand (Arm) <david@kernel.org>
+    mm/hugetlb: fix mremap() racing with page migration
+
+Josef Bacik <josef@toxicpanda.com>
+    hugetlbfs: fix unmapping folios from private VMAs
+
+David Hildenbrand (Arm) <david@kernel.org>
     hugetlbfs: fix integer overflow in fallocate()
 
 Chris Mason <mason@kernel.org>
@@ -1117,6 +1213,9 @@ Jamal Hadi Salim <jhs@mojatatu.com>
 Henry Martin <bsdhenrymartin@gmail.com>
     net: zero the tail of ha->addr when allocating address list entries
 
+Jamal Hadi Salim <jhs@mojatatu.com>
+    net: xfrm: interface: restore dst_orig on every xfrm interface
+
 Suyuan Wang <stevewong@hust.edu.cn>
     net: reuseport: honour SO_LOCK_FILTER in SO_DETACH_REUSEPORT_BPF
 
@@ -1127,6 +1226,9 @@ Kyle Zeng <kylebot@openai.com>
     net: openvswitch: make transport checksums writable
 
 Willem de Bruijn <willemb@google.com>
+    net: gso: fall back to skb_segment when fraglist cannot satisfy checksum
+
+Willem de Bruijn <willemb@google.com>
     net: gso: cow head on tcp fraglist fallback to skb_segment
 
 Blake Alexander <blake.alexander@airbus.com>
@@ -1134,6 +1236,9 @@ Blake Alexander <blake.alexander@airbus.com>
 
 Daniel Wade <danjwade95@gmail.com>
     net: af_key: fix use-after-free in dump_sp() on policy migrate
+
+Matthieu Baerts (NGI0) <matttbe@kernel.org>
+    net: add __sk_net_refcnt_upgrade() with a GFP mask
 
 Suyuan Wang <stevewong@hust.edu.cn>
     net/x25: inherit the listening socket's security label on accept
@@ -1183,11 +1288,11 @@ Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Sasha Levin <sashal@kernel.org>
     Revert "drm/vc4: Rebuild the V3D interrupt mask on every power transition"
 
-Ruoyu Wang <ruoyuw560@gmail.com>
-    ntfs3: initialize err in attr_wof_frame_info
-
 Michael S. Tsirkin <mst@redhat.com>
     vhost: reject used ring batches larger than the ring
+
+Ruoyu Wang <ruoyuw560@gmail.com>
+    ntfs3: initialize err in attr_wof_frame_info
 
 Jarkko Sakkinen <jarkko@kernel.org>
     KEYS: trusted: TEE: Synchronize session lifetime
@@ -1195,8 +1300,20 @@ Jarkko Sakkinen <jarkko@kernel.org>
 Arun Iyengar <aiyengar1990@gmail.com>
     net: stmmac: drop the rest of the frame when napi_build_skb() fails
 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
-    tracing/filters: Fix MATCH_END_ONLY regex matching for fixed-size strings
+Fredric Cover <fredric.cover.lkernel@gmail.com>
+    smb: client: convert path_consumed to mount charset units
+
+Fredric Cover <fredric.cover.lkernel@gmail.com>
+    smb: client: fix double conversion of DFS path in setup_dfs_ref()
+
+Paulo Alcantara <pc@manguebit.com>
+    smb: client: don't trust DFSREF_STORAGE_SERVER bit
+
+Paulo Alcantara <pc@manguebit.com>
+    smb: client: optimize referral walk on failed link targets
+
+Eric Dumazet <edumazet@kernel.org>
+    udp: use skb_set_transport_header_careful() in __udp6_lib_err_encap()
 
 Masami Hiramatsu (Google) <mhiramat@kernel.org>
     tracing/filters: Fix false success return in process_system_preds()
@@ -1204,8 +1321,17 @@ Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Siddharth Chintamaneni <sidchintamaneni@gmail.com>
     smb: client: fix busy dentry on unmount from persistent handle reopen
 
+Christian Schmidbauer <opensource@grische.xyz>
+    net: stmmac: dwmac1000: stop hardware from dropping checksum-error packets
+
 Yingjie Wang <1075151112@qq.com>
     nvme: avoid wrapping admin_timeout and io_timeout
+
+Easwar Hariharan <eahariha@linux.microsoft.com>
+    nvme: convert timeouts to secs_to_jiffies()
+
+Umang Pokhriyal <umangpokhriyall@gmail.com>
+    userfaultfd: validate the whole range before changing write protection
 
 Marek Szyprowski <m.szyprowski@samsung.com>
     riscv: mm: reserve the DTB before scanning reserved memory
@@ -1230,6 +1356,15 @@ Filipe Manana <fdmanana@suse.com>
 
 0xkato <0xkkato@gmail.com>
     ntfs3: fix OOB write in attr_wof_frame_info()
+
+Andrea Parri <parri.andrea@gmail.com>
+    io_uring/cancel: arm local work wakeups only for submitter
+
+Andrea Parri <parri.andrea@gmail.com>
+    io_uring: close poll activation race when enabling rings
+
+Oleg Nesterov <oleg@redhat.com>
+    io_uring_poll: kill the no longer necessary barrier after poll_wait()
 
 Chris Mason <mason@kernel.org>
     io_uring/net: restore the cmsg buffer on recvmsg retry
@@ -1258,26 +1393,26 @@ Jens Axboe <axboe@kernel.dk>
 Chris Mason <mason@kernel.org>
     io_uring/net: don't copy msg_name on a recvmsg retry
 
-Ridong Chen <chenridong@xiaomi.com>
-    mm/migrate: move NR_FILE_THPS on cross-node migration
+Louis Thiery <thiery.louis@gmail.com>
+    io_uring/net: don't charge the folio offset to truesize for managed frags
 
-Jan Glauber <jglauber@digitalocean.com>
-    mm: fix shmem THP counters on migration
+Eric Dumazet <edumazet@kernel.org>
+    net: openvswitch: use skb_set_transport_header_careful() in parse_ipv6hdr()
+
+Eric Dumazet <edumazet@kernel.org>
+    ipv6: mcast: use skb_set_transport_header_careful() in ipv6_mc_check_exthdrs()
+
+Eric Dumazet <edumazet@kernel.org>
+    sctp: use skb_set_transport_header_careful() in sctp_v6_err()
+
+Kyle Zeng <kylebot@openai.com>
+    batman-adv: reject unrepresentable multicast TVLV offsets
 
 David Carlier <devnexen@gmail.com>
     tracing: Drop the synthetic event ref when clearing hist triggers
 
-Steven Rostedt <rostedt@goodmis.org>
-    tracing: Do not allow user events to add a system name
-
-David Carlier <devnexen@gmail.com>
-    tracing/user_events: Don't free an event that a dynamic event still references
-
 Stanley Jhu <stanleyjhu@google.com>
     scsi: ufs: core: Introduce ufshcd_rpm_resume_and_get() helper
-
-Stephen Smalley <stephen.smalley.work@gmail.com>
-    selinux: check MAP_SHARED_VALIDATE mappings as shared
 
 Moshe Shemesh <moshe@nvidia.com>
     RDMA/mlx5: Skip vport context query on FW without ib_virt support
@@ -1291,11 +1426,17 @@ Ian Rogers <irogers@google.com>
 David Hildenbrand (Arm) <david@kernel.org>
     mm/khugepaged: don't map folios that are not uptodate in MADV_COLLAPSE
 
+Vishal Moola (Oracle) <vishal.moola@gmail.com>
+    mm/khugepaged: convert collapse_pte_mapped_thp() to use folios
+
 Siddharth Chintamaneni <sidchintamaneni@gmail.com>
     smb: client: fix busy dentry and inode on unmount from late oplock break
 
 Suyuan Wang <stevewong@hust.edu.cn>
     smb: client: fail SMB2 responses with a bad signature
+
+Mike Rapoport (Microsoft) <rppt@kernel.org>
+    mm/vma: undo userfaultfd unmap preparation when unmapping fails
 
 Marc Zyngier <maz@kernel.org>
     KVM: arm64: vgic: Linearise AP list pruning process
@@ -1315,17 +1456,11 @@ Marc Zyngier <maz@kernel.org>
 Zack Rusin <zack.rusin@broadcom.com>
     drm/vmwgfx: log MOB limits outside the manager spinlock
 
-Kyle Zeng <kylebot@openai.com>
-    tracing/filters: Treat zero-length dynamic strings as empty
-
-Valentin Schneider <vschneid@redhat.com>
-    tracing/filters: Dynamically allocate filter_pred.regex
+Ian Forbes <ian.forbes@broadcom.com>
+    drm/vmwgfx: Standardize use of kibibytes when logging
 
 Miklos Szeredi <mszeredi@redhat.com>
     virtiofs: fix use-after-free of fs->tag on device removal
-
-Yunhui Cui <cuiyunhui@bytedance.com>
-    riscv: Fix SR_SUM leakage across context switches
 
 Aleksandr Loktionov <aleksandr.loktionov@intel.com>
     i40e: avoid resetting BQL state when freeing temporary Tx rings in set_ringparam
@@ -1333,20 +1468,17 @@ Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 Filip Balluch <fballuch@redhat.com>
     i40e: fix freeing of TX rings on RX allocation failure
 
-Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-    drm/vmwgfx: close TOCTOU on guest_memory_bo in surface reference ioctl
-
 Zack Rusin <zack.rusin@broadcom.com>
     drm/vmwgfx: validate backup buffer size in command buffer processing
 
-Zack Rusin <zack.rusin@broadcom.com>
-    drm/vmwgfx: bound MKSSTAT lengths before rounding to pages
-
-Martin Krastev <krastevm@vmware.com>
-    drm/vmwgfx: Fix frame-size warning in vmw_mksstat_add_ioctl
+Yunhui Cui <cuiyunhui@bytedance.com>
+    riscv: Fix SR_SUM leakage across context switches
 
 Maíra Canal <mcanal@igalia.com>
     drm/vc4: Drop BO usecnt before releasing the old FB
+
+Wentao Liang <vulab@iscas.ac.cn>
+    drm/vc4: Fix firmware reference leak in vc4_hvs_bind()
 
 Davey Hughes <davidralphhughes@gmail.com>
     drm/amd/display: Keep FreeSync flip timing across plane resets
@@ -1369,14 +1501,59 @@ Marek Szyprowski <m.szyprowski@samsung.com>
 Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
     dma-pool: fix page leak in atomic_pool_expand() cleanup
 
-Christoph Hellwig <hch@lst.de>
-    dma-pool: remove a __maybe_unused label in atomic_pool_expand
-
 Marek Szyprowski <m.szyprowski@samsung.com>
     dma: swiotlb: Round restricted DMA pool size down to IO_TLB_SEGSIZE
 
-Maíra Canal <mcanal@igalia.com>
-    drm/vc4: Hold a runtime PM reference while allocating the binner BO
+Sean Christopherson <seanjc@google.com>
+    KVM: VMX: Ensure pCPU is valid before sending IPI to deliver posted IRQ
+
+Sean Christopherson <seanjc@google.com>
+    x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR
+
+Sean Christopherson <seanjc@google.com>
+    x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state if guest FPU isn't in-use
+
+Sean Christopherson <seanjc@google.com>
+    x86/fpu: Bail early from guest XFD update if XFD isn't supported
+
+Sean Christopherson <seanjc@google.com>
+    KVM: Invalidate all GFN=>PFN caches when VM and/or its process is dying
+
+Sean Christopherson <seanjc@google.com>
+    KVM: Set mn_active_invalidate_count when the VM's mm is released
+
+Sean Christopherson <seanjc@google.com>
+    KVM: WARN if there are in-flight memslot updates when a VM's process exits
+
+Sean Christopherson <seanjc@google.com>
+    KVM: WARN if there are dangling MMU invalidations at VM destruction
+
+Sean Christopherson <seanjc@google.com>
+    KVM: Fold kvm_flush_shadow_all() into kvm_mmu_notifier_release()
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86/xen: Pin kvm->mm prior to borrowing mm when setting event channel
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86/mmu: Flush TLBs in kvm_unmap_gfn_range() if the unmap may block/yield
+
+Kyle Zeng <kylebot@openai.com>
+    KVM: x86/mmu: Flush all TLB entries, not a precise range, when yielding
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86: Reset local APIC timer metadata on RESET, INIT, and KVM_SET_LAPIC
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86/mmu: Propagate the return from kvm_zap_all_rmap_sptes() out of __rmap_add()
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE
+
+Sean Christopherson <seanjc@google.com>
+    KVM: x86: Grab lapic_timer in a local variable to cleanup periodic code
 
 Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
     cpufreq: Skip inactive policies in cpufreq_driver_target()
@@ -1390,14 +1567,17 @@ Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Rafael J. Wysocki <rafael.j.wysocki@intel.com>
     cpufreq: Consolidate some code in cpufreq_online()
 
+Maíra Canal <mcanal@igalia.com>
+    drm/vc4: Hold a runtime PM reference while allocating the binner BO
+
 Marc Herrero <marcht@proton.me>
     ASoC: qcom: audioreach: use a 32-bit container for S24_LE PCM
 
-Ben Cressey <ben@cressey.dev>
-    arm64: kexec: use a typed entry to fix kCFI oops
+Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+    drm/sched: Ensure stopped entity cannot be re-added to the run-queue
 
-Mark Rutland <mark.rutland@arm.com>
-    arm64: avoid executing padding bytes during kexec / hibernation
+Shardul Bankar <shardul.b@mpiricsoftware.com>
+    wireguard: device: use exit_rtnl callback instead of manual rtnl_lock in pre_exit
 
 Hannes Reinecke <hare@kernel.org>
     nvmet: lock config semaphore when accessing DH-HMAC-CHAP key
@@ -1414,87 +1594,100 @@ Shao Mingyin <shao.mingyin@zte.com.cn>
 Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
     drm/amdgpu: clear the entire mapping when partially unmapping
 
-Shao Mingyin <shao.mingyin@zte.com.cn>
-    nvme: reject invalid reconnect_delay sysfs values
+Tyrone Wu <wudevelops@gmail.com>
+    bpf: Fix unpopulated path_size when uprobe_multi fields unset
+
+Jiri Olsa <jolsa@kernel.org>
+    bpf: Add link_info support for uprobe multi link
 
 
 -------------
 
 Diffstat:
 
- Documentation/arm64/silicon-errata.rst             |  12 +
+ Documentation/arch/arm64/silicon-errata.rst        |   8 +
  .../devicetree/bindings/watchdog/arm,sp805.yaml    |   1 +
  Documentation/filesystems/9p.rst                   |   2 +-
  Documentation/networking/kcm.rst                   |   3 +
  Makefile                                           |   4 +-
- arch/arm64/Kconfig                                 |  44 ++-
+ arch/arm64/Kconfig                                 |  12 +-
  arch/arm64/include/asm/cputype.h                   |   4 +
- arch/arm64/include/asm/kexec.h                     |   2 +
- arch/arm64/kernel/cpu_errata.c                     |  28 ++
- arch/arm64/kernel/cpufeature.c                     |   3 +-
- arch/arm64/kernel/machine_kexec.c                  |   7 +-
- arch/arm64/kernel/relocate_kernel.S                |  11 +-
- arch/arm64/kernel/topology.c                       |   3 +-
- arch/arm64/kernel/vmlinux.lds.S                    |   7 +
+ arch/arm64/kernel/cpu_errata.c                     |   8 +
  arch/arm64/kvm/vgic/vgic-its.c                     |  19 +-
- arch/arm64/kvm/vgic/vgic.c                         | 170 +++++-----
- arch/arm64/tools/cpucaps                           |   1 +
+ arch/arm64/kvm/vgic/vgic.c                         | 170 ++++++-----
  arch/parisc/kernel/irq.c                           |   4 +-
- arch/riscv/kernel/entry.S                          |   6 +-
+ arch/riscv/kernel/entry.S                          |   4 +-
  arch/riscv/mm/init.c                               |  14 +-
+ arch/s390/kernel/cert_store.c                      |  31 +-
  arch/x86/kernel/cpu/hygon.c                        |   3 +
- arch/x86/platform/efi/efi.c                        |  34 ++
+ arch/x86/kernel/fpu/core.c                         |  37 ++-
+ arch/x86/kvm/lapic.c                               |  79 +++--
+ arch/x86/kvm/mmu/mmu.c                             |  49 ++-
+ arch/x86/kvm/vmx/vmx.c                             |   5 +-
+ arch/x86/kvm/x86.c                                 |   2 +-
+ arch/x86/kvm/xen.c                                 |   7 +-
+ arch/x86/platform/efi/efi.c                        |  34 +++
  arch/x86/platform/efi/quirks.c                     |   1 +
  block/blk-mq-sched.c                               |   9 +-
  block/genhd.c                                      |   2 +-
- block/ioctl.c                                      |   2 +-
+ block/ioctl.c                                      |   4 +-
  drivers/acpi/device_pm.c                           |  73 +----
  drivers/acpi/glue.c                                |   8 +-
  drivers/acpi/scan.c                                |  40 +--
- drivers/ata/libata-eh.c                            |  14 +-
- drivers/ata/libata-scsi.c                          |  79 +++--
- drivers/block/ublk_drv.c                           |  23 +-
- drivers/block/virtio_blk.c                         |  81 ++++-
+ drivers/block/virtio_blk.c                         | 105 +++++--
  drivers/block/xen-blkback/xenbus.c                 |   9 +
  drivers/char/virtio_console.c                      |   9 +-
- drivers/cpufreq/cpufreq.c                          | 206 ++++++------
+ drivers/cpufreq/cpufreq.c                          | 150 +++++----
  drivers/firmware/arm_scmi/Kconfig                  |   2 +-
- drivers/firmware/efi/efi.c                         |  18 +-
  drivers/firmware/efi/libstub/tpm.c                 |   2 +-
+ drivers/gpio/gpio-brcmstb.c                        |   6 +-
+ drivers/gpio/gpio-davinci.c                        |   5 +-
+ drivers/gpio/gpio-em.c                             |   4 +-
+ drivers/gpio/gpio-grgpio.c                         |   5 +-
  drivers/gpio/gpio-loongson.c                       |   2 +-
+ drivers/gpio/gpio-lpc18xx.c                        |   8 +-
  drivers/gpio/gpio-mlxbf2.c                         |  29 +-
+ drivers/gpio/gpio-mvebu.c                          |   4 +-
+ drivers/gpio/gpio-mxc.c                            |   4 +-
+ drivers/gpio/gpio-mxs.c                            |   4 +-
+ drivers/gpio/gpio-pxa.c                            |  26 +-
+ drivers/gpio/gpio-regmap.c                         |   5 +
+ drivers/gpio/gpio-rockchip.c                       |   4 +-
+ drivers/gpio/gpio-sa1100.c                         |   2 +-
+ drivers/gpio/gpio-sodaville.c                      |   4 +-
+ drivers/gpio/gpio-tb10x.c                          |   5 +-
+ drivers/gpio/gpio-twl4030.c                        |   5 +-
  drivers/gpio/gpio-xlp.c                            |   2 +-
- drivers/gpio/gpiolib.c                             |  45 ++-
- drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c            |  10 +-
+ drivers/gpio/gpiolib.c                             |  41 ++-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c            |  11 +-
  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c             |   6 -
  drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c             |   1 +
- drivers/gpu/drm/amd/amdgpu/imu_v11_0.c             |   2 +-
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c           |  45 +--
+ drivers/gpu/drm/amd/amdkfd/kfd_migrate.c           |  36 ++-
  drivers/gpu/drm/amd/amdkfd/kfd_priv.h              |   2 +
- drivers/gpu/drm/amd/amdkfd/kfd_svm.c               |  62 +++-
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  |  34 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c               |  58 +++-
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c  |  34 ++-
  drivers/gpu/drm/bridge/lontium-lt9611uxc.c         |   3 +-
  drivers/gpu/drm/drm_syncobj.c                      |  45 ++-
- drivers/gpu/drm/i915/display/intel_psr.c           |  36 ++-
- drivers/gpu/drm/mediatek/mtk_dp.c                  |  64 +++-
+ drivers/gpu/drm/i915/display/intel_psr.c           |  42 +--
+ drivers/gpu/drm/mediatek/mtk_dp.c                  |  20 +-
  drivers/gpu/drm/mediatek/mtk_dsi.c                 |   9 +-
  drivers/gpu/drm/mediatek/mtk_hdmi.c                |   2 +-
  drivers/gpu/drm/mediatek/mtk_hdmi_regs.h           |   1 +
- drivers/gpu/drm/vc4/vc4_crtc.c                     |  87 +++---
+ drivers/gpu/drm/scheduler/sched_main.c             |  10 +
+ drivers/gpu/drm/vc4/vc4_crtc.c                     |  98 +++---
+ drivers/gpu/drm/vc4/vc4_hvs.c                      |  12 +-
  drivers/gpu/drm/vc4/vc4_v3d.c                      |   7 +-
+ drivers/gpu/drm/vmwgfx/vmwgfx_drv.c                |  12 +-
  drivers/gpu/drm/vmwgfx/vmwgfx_execbuf.c            |   8 +
  drivers/gpu/drm/vmwgfx/vmwgfx_gmrid_manager.c      |  55 ++--
- drivers/gpu/drm/vmwgfx/vmwgfx_kms.c                |   7 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_msg.c                |  62 ++--
+ drivers/gpu/drm/vmwgfx/vmwgfx_kms.c                |   7 +
  drivers/gpu/drm/vmwgfx/vmwgfx_shader.c             |   2 +-
  drivers/gpu/drm/vmwgfx/vmwgfx_streamoutput.c       |   2 +-
- drivers/gpu/drm/vmwgfx/vmwgfx_surface.c            |  18 +-
  drivers/hid/hid-logitech-hidpp.c                   |  15 +-
  drivers/hwmon/dell-smm-hwmon.c                     |   6 +
  drivers/hwmon/nct6775-core.c                       |   6 +
- drivers/hwmon/pmbus/mp2975.c                       | 201 ++++++------
- .../iio/common/inv_sensors/inv_sensors_timestamp.c |  15 +-
  drivers/infiniband/hw/mlx5/main.c                  |   3 +-
+ drivers/input/joystick/xpad.c                      |   4 +
  drivers/input/mouse/elan_i2c_core.c                |   3 +-
  drivers/irqchip/Kconfig                            |   2 +-
  drivers/irqchip/irq-gic-v3-its.c                   |   3 +-
@@ -1502,35 +1695,58 @@ Diffstat:
  drivers/misc/mei/hw-me-regs.h                      |   1 +
  drivers/misc/mei/pci-me.c                          |   1 +
  drivers/mtd/nand/raw/nand_samsung.c                |   6 +-
- drivers/net/bonding/bond_main.c                    |  63 ++--
+ drivers/net/bonding/bond_main.c                    |  22 +-
  drivers/net/can/dev/netlink.c                      |   4 +-
- drivers/net/dsa/b53/b53_common.c                   | 173 ++++++++---
+ drivers/net/dsa/b53/b53_common.c                   | 184 ++++++++---
  drivers/net/dsa/b53/b53_priv.h                     |   4 +
  drivers/net/dsa/bcm_sf2.c                          |   4 +
  drivers/net/dsa/mv88e6xxx/chip.c                   |   2 +-
  drivers/net/dsa/ocelot/felix.c                     |  13 +-
  drivers/net/ethernet/adaptec/starfire.c            |   6 +-
+ drivers/net/ethernet/broadcom/asp2/bcmasp.c        |   2 +-
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c          |  21 --
  .../chelsio/inline_crypto/chtls/chtls_cm.c         |   6 +-
  .../chelsio/inline_crypto/chtls/chtls_cm.h         |   2 +-
  drivers/net/ethernet/google/gve/gve.h              |   8 +-
- drivers/net/ethernet/google/gve/gve_main.c         | 139 +++++++--
- drivers/net/ethernet/google/gve/gve_rx.c           |   4 +-
+ drivers/net/ethernet/google/gve/gve_main.c         | 143 +++++++--
+ drivers/net/ethernet/google/gve/gve_rx.c           |   8 +-
  drivers/net/ethernet/google/gve/gve_rx_dqo.c       |   4 +-
+ drivers/net/ethernet/google/gve/gve_tx_dqo.c       |   7 -
  drivers/net/ethernet/google/gve/gve_utils.c        |  12 +-
  drivers/net/ethernet/google/gve/gve_utils.h        |   2 +-
  drivers/net/ethernet/intel/i40e/i40e_ethtool.c     |   9 +-
+ drivers/net/ethernet/intel/i40e/i40e_xsk.c         |  19 +-
+ drivers/net/ethernet/intel/ice/ice_txrx.c          |   3 -
+ drivers/net/ethernet/intel/ice/ice_xsk.c           |  32 +-
  .../net/ethernet/marvell/prestera/prestera_rxtx.c  |   9 +-
  drivers/net/ethernet/mellanox/mlx4/en_ethtool.c    |  16 +-
+ drivers/net/ethernet/mellanox/mlx4/en_tx.c         |  42 +--
  drivers/net/ethernet/mellanox/mlx5/core/debugfs.c  |   7 +-
- .../mellanox/mlx5/core/en_accel/ktls_txrx.h        |  21 ++
+ .../net/ethernet/mellanox/mlx5/core/en/rep/neigh.c |   2 +-
+ .../net/ethernet/mellanox/mlx5/core/en/rep/tc.c    |   3 +-
+ .../ethernet/mellanox/mlx5/core/en/tc_tun_encap.c  |   7 +-
+ .../ethernet/mellanox/mlx5/core/en_accel/ipsec.c   |  86 ++++--
+ .../mellanox/mlx5/core/en_accel/ipsec_fs.c         |  42 +--
  drivers/net/ethernet/mellanox/mlx5/core/en_arfs.c  |   9 +-
- drivers/net/ethernet/mellanox/mlx5/core/en_main.c  |  15 +-
- drivers/net/ethernet/mellanox/mlx5/core/en_rx.c    |   3 +-
- .../ethernet/mellanox/mlx5/core/eswitch_offloads.c |   7 +-
+ drivers/net/ethernet/mellanox/mlx5/core/en_main.c  |  20 +-
+ drivers/net/ethernet/mellanox/mlx5/core/en_rep.h   |   1 +
+ drivers/net/ethernet/mellanox/mlx5/core/en_rx.c    |  12 +
+ drivers/net/ethernet/mellanox/mlx5/core/en_tc.c    |   3 +-
+ drivers/net/ethernet/mellanox/mlx5/core/en_tx.c    |  75 +----
+ .../net/ethernet/mellanox/mlx5/core/esw/bridge.c   |  21 +-
+ .../net/ethernet/mellanox/mlx5/core/esw/ipsec_fs.c |  10 +-
+ drivers/net/ethernet/mellanox/mlx5/core/eswitch.h  |  14 +-
+ .../ethernet/mellanox/mlx5/core/eswitch_offloads.c |  42 ++-
  .../net/ethernet/mellanox/mlx5/core/sf/dev/dev.c   |  17 +-
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 166 ++++++----
+ drivers/net/ethernet/microsoft/mana/mana_bpf.c     |   9 +-
+ drivers/net/ethernet/microsoft/mana/mana_en.c      |  11 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac1000.h    |   3 +-
+ .../net/ethernet/stmicro/stmmac/dwmac1000_dma.c    |   8 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 183 ++++++-----
  drivers/net/tap.c                                  |   6 +-
- drivers/net/tun.c                                  |  60 +++-
+ drivers/net/tun.c                                  |  52 +++-
+ drivers/net/wireguard/device.c                     |  17 +-
+ drivers/net/wireless/ath/ath12k/mac.c              |  21 ++
  drivers/net/xen-netback/common.h                   |   1 +
  drivers/net/xen-netback/hash.c                     |  10 +
  drivers/net/xen-netback/interface.c                |   3 +-
@@ -1547,19 +1763,20 @@ Diffstat:
  drivers/nvme/target/auth.c                         |  79 +++--
  drivers/nvme/target/configfs.c                     |  22 +-
  drivers/nvme/target/fc.c                           |  15 +-
- drivers/nvme/target/loop.c                         |   6 +-
+ drivers/nvme/target/loop.c                         |   5 +-
  drivers/nvme/target/nvmet.h                        |   2 +
  drivers/nvme/target/passthru.c                     |   5 +
  drivers/nvme/target/tcp.c                          |  15 +-
+ drivers/pinctrl/core.c                             |   2 +
  drivers/pinctrl/meson/pinctrl-meson8.c             |   6 +-
+ drivers/pmdomain/rockchip/pm-domains.c             |   2 +-
  drivers/ptp/ptp_vclock.c                           |   2 +
- drivers/scsi/ch.c                                  |   6 +-
  drivers/scsi/lpfc/lpfc_els.c                       |  29 +-
  drivers/scsi/lpfc/lpfc_hbadisc.c                   |  11 +-
  drivers/scsi/pm8001/pm8001_defs.h                  |   1 +
  drivers/scsi/pm8001/pm8001_init.c                  |  15 +-
- drivers/scsi/pm8001/pm80xx_hwi.c                   |  15 +-
- drivers/spi/spi-tegra210-quad.c                    |   3 +
+ drivers/scsi/pm8001/pm80xx_hwi.c                   |  13 +-
+ drivers/spi/spi-tegra210-quad.c                    |  13 +
  drivers/target/target_core_sbc.c                   |   6 +
  drivers/ufs/core/ufs-debugfs.c                     |   8 +-
  drivers/ufs/core/ufs-hwmon.c                       |  12 +-
@@ -1568,19 +1785,19 @@ Diffstat:
  drivers/ufs/core/ufshcd-priv.h                     |   5 +
  drivers/ufs/core/ufshcd.c                          |   7 +-
  drivers/ufs/host/ufs-mediatek.c                    |  11 +-
+ drivers/usb/cdns3/cdns3-imx.c                      |   8 +
  drivers/usb/class/cdc-acm.c                        |  12 +
  drivers/usb/dwc2/core.h                            |   1 +
  drivers/usb/dwc2/gadget.c                          |  17 +-
  drivers/usb/dwc2/hcd.c                             |  15 +
  drivers/usb/dwc3/dwc3-am62.c                       |   4 +-
  drivers/usb/gadget/function/f_tcm.c                |   3 +-
- drivers/usb/gadget/function/u_ether.c              |  23 +-
+ drivers/usb/gadget/function/u_ether.c              |  84 +++---
  drivers/usb/gadget/legacy/inode.c                  |   1 +
  drivers/usb/gadget/udc/bdc/bdc_udc.c               |   3 +-
  drivers/usb/gadget/udc/pch_udc.c                   |  26 +-
  drivers/usb/gadget/udc/snps_udc_plat.c             |   8 +-
  drivers/usb/host/oxu210hp-hcd.c                    |  23 +-
- drivers/usb/host/xhci.c                            |   4 +-
  drivers/usb/isp1760/isp1760-hcd.c                  |  11 +
  drivers/usb/renesas_usbhs/mod_host.c               |   7 +
  drivers/usb/storage/ene_ub6250.c                   | 110 ++++---
@@ -1589,11 +1806,15 @@ Diffstat:
  drivers/usb/storage/transport.c                    |  31 +-
  drivers/usb/storage/transport.h                    |   5 +
  drivers/usb/storage/unusual_ene_ub6250.h           |   2 +-
+ drivers/usb/typec/anx7411.c                        |   2 +-
+ drivers/usb/typec/class.c                          |   2 +-
  drivers/usb/usbip/vhci_rx.c                        |   1 +
  drivers/usb/usbip/vudc_tx.c                        |   2 +-
- drivers/vdpa/vdpa_sim/vdpa_sim.c                   |   4 +
- drivers/vhost/scsi.c                               |   3 +-
- drivers/vhost/vdpa.c                               |  87 +++++-
+ drivers/vdpa/mlx5/net/mlx5_vnet.c                  |   3 +-
+ drivers/vdpa/vdpa_sim/vdpa_sim.c                   |   3 +
+ drivers/vdpa/vdpa_user/vduse_dev.c                 |  16 +-
+ drivers/vhost/scsi.c                               | 112 +++----
+ drivers/vhost/vdpa.c                               |  40 ++-
  drivers/vhost/vhost.c                              |   5 +
  drivers/video/fbdev/core/fbcon.c                   |  41 ++-
  drivers/video/fbdev/core/fbcon.h                   |   1 +
@@ -1606,28 +1827,29 @@ Diffstat:
  drivers/watchdog/npcm_wdt.c                        |  17 +-
  drivers/watchdog/sbsa_gwdt.c                       |  30 +-
  drivers/watchdog/sp805_wdt.c                       |  17 +-
- drivers/xen/efi.c                                  |  61 ++++
  drivers/xen/events/events_base.c                   |  11 +-
  drivers/xen/xen-pciback/conf_space.c               |  15 +-
- fs/9p/v9fs.h                                       |  22 +-
- fs/9p/vfs_inode.c                                  |  11 +
- fs/9p/vfs_inode_dotl.c                             |  31 +-
+ fs/9p/v9fs.h                                       |  26 +-
+ fs/btrfs/bio.c                                     |   3 +
  fs/btrfs/disk-io.c                                 |  13 +
- fs/btrfs/extent_io.c                               |   5 +-
- fs/btrfs/file.c                                    |  22 +-
+ fs/btrfs/extent_io.c                               |  13 +-
+ fs/btrfs/file.c                                    |  15 +-
  fs/btrfs/ioctl.c                                   |   8 +-
  fs/btrfs/reflink.c                                 |  15 +-
- fs/btrfs/send.c                                    |  78 ++++-
+ fs/btrfs/send.c                                    |  75 ++++-
  fs/btrfs/transaction.c                             |   9 +-
  fs/btrfs/volumes.c                                 |   8 +-
- fs/btrfs/zoned.c                                   |  16 +-
+ fs/btrfs/zoned.c                                   |  70 +++--
+ fs/btrfs/zoned.h                                   |   6 +-
  fs/btrfs/zstd.c                                    |  11 +-
  fs/ext4/file.c                                     |   6 +-
  fs/fuse/file.c                                     |   4 +
  fs/fuse/virtio_fs.c                                |  10 +-
- fs/hugetlbfs/inode.c                               |   8 +-
+ fs/hugetlbfs/inode.c                               |  18 +-
+ fs/iomap/direct-io.c                               |   3 +
  fs/kernfs/file.c                                   |  10 +-
- fs/nfsd/nfs4callback.c                             | 159 +++++++---
+ fs/libfs.c                                         |   2 +-
+ fs/nfsd/nfs4callback.c                             | 159 ++++++----
  fs/nfsd/nfs4layouts.c                              |   7 +-
  fs/nfsd/nfs4proc.c                                 |   3 +-
  fs/nfsd/nfs4state.c                                |  20 +-
@@ -1635,116 +1857,122 @@ Diffstat:
  fs/ntfs3/attrib.c                                  |   8 +-
  fs/ocfs2/mmap.c                                    |  12 +-
  fs/ocfs2/quota_local.c                             |  13 +-
- fs/overlayfs/overlayfs.h                           |   1 +
- fs/overlayfs/super.c                               |  18 +-
- fs/overlayfs/util.c                                |  12 +
  fs/read_write.c                                    |  10 +-
- fs/smb/client/cifs_dfs_ref.c                       |   2 +-
- fs/smb/client/cifsacl.c                            |   6 +-
  fs/smb/client/cifsfs.c                             |   8 +-
  fs/smb/client/cifsglob.h                           |   1 +
- fs/smb/client/connect.c                            |   5 +-
- fs/smb/client/dfs_cache.c                          |  22 +-
- fs/smb/client/dfs_cache.h                          |   3 +-
- fs/smb/client/file.c                               |  96 ++++--
+ fs/smb/client/dfs.c                                | 168 +++++++----
+ fs/smb/client/dfs.h                                |  44 ++-
+ fs/smb/client/file.c                               |  29 +-
  fs/smb/client/misc.c                               |   6 +-
  fs/smb/client/smb2transport.c                      |   7 +-
  fs/smb/client/transport.c                          |   8 +
- fs/userfaultfd.c                                   |   3 +
- include/asm-generic/tlb.h                          |   6 +-
- include/linux/cpufreq.h                            |   6 +
- include/linux/efi.h                                |  14 +
+ fs/userfaultfd.c                                   |  23 ++
+ include/asm-generic/tlb.h                          |  12 +-
+ include/linux/bpf.h                                |   2 +
+ include/linux/cpufreq.h                            |  10 +-
+ include/linux/efi.h                                |   3 +
+ include/linux/gpio/driver.h                        |   5 +-
  include/linux/if_vlan.h                            |   2 +
- include/linux/iio/common/inv_sensors_timestamp.h   |   3 +-
  include/linux/initrd.h                             |   2 +
  include/linux/io_uring_types.h                     |  15 +-
+ include/linux/ipv6.h                               |   1 -
  include/linux/kernfs.h                             |   2 +-
- include/linux/key.h                                |   4 +-
+ include/linux/maple_tree.h                         |  48 +--
  include/linux/mm.h                                 |   2 +
  include/linux/mroute_base.h                        |   2 +
  include/linux/ptp_clock_kernel.h                   |   2 +-
- include/linux/skbuff.h                             |   1 +
- include/linux/tcp.h                                |   9 +-
+ include/linux/skbuff.h                             |  25 ++
+ include/linux/tcp.h                                |   8 +
  include/linux/uio.h                                |   8 +-
+ include/linux/userfaultfd_k.h                      |   5 +
  include/net/af_unix.h                              |   6 +-
- include/net/bluetooth/hci_core.h                   |   9 +
+ include/net/bluetooth/hci.h                        |   2 +
+ include/net/bluetooth/hci_core.h                   |   1 +
  include/net/bluetooth/hci_sync.h                   |   1 +
- include/net/bluetooth/l2cap.h                      |   5 +
  include/net/bluetooth/rfcomm.h                     |   2 +
- include/net/esp.h                                  |  51 +++
+ include/net/esp.h                                  |  51 ++++
  include/net/gro.h                                  |   6 +-
+ include/net/gso.h                                  |  33 ++
  include/net/inet_common.h                          |   2 +-
  include/net/inet_connection_sock.h                 |   5 +-
  include/net/ip_vs.h                                |   1 -
+ include/net/ipv6.h                                 |  77 -----
+ include/net/mana/mana.h                            |   5 +-
+ include/net/sock.h                                 |   1 +
  include/net/tcp.h                                  |  17 +-
  include/net/tls.h                                  |   1 +
- include/net/xfrm.h                                 |   2 +-
+ include/net/xfrm.h                                 |   4 +-
  include/trace/events/btrfs.h                       |   2 +-
+ include/uapi/linux/bpf.h                           |  10 +
  init/initramfs.c                                   |  10 +
  init/main.c                                        |   8 +-
  io_uring/cancel.c                                  |   3 +
  io_uring/filetable.c                               |   3 +
- io_uring/io-wq.c                                   |  36 ++-
- io_uring/io_uring.c                                |  37 ++-
- io_uring/net.c                                     |  12 +
+ io_uring/io_uring.c                                |  52 ++--
+ io_uring/net.c                                     |  19 +-
  io_uring/tctx.c                                    |  13 +-
- io_uring/timeout.c                                 |  83 +++--
- kernel/bpf/cgroup.c                                |  48 ++-
+ io_uring/timeout.c                                 |  87 +++---
+ kernel/bpf/cgroup.c                                |  17 ++
  kernel/bpf/core.c                                  |   8 +-
- kernel/bpf/helpers.c                               |   8 +-
+ kernel/bpf/hashtab.c                               |  64 ++--
+ kernel/bpf/helpers.c                               |  26 +-
  kernel/bpf/inode.c                                 |   5 +
  kernel/bpf/stackmap.c                              |  12 +-
- kernel/bpf/syscall.c                               |  35 ++-
+ kernel/bpf/syscall.c                               |  23 +-
  kernel/bpf/verifier.c                              |  47 ++-
  kernel/cgroup/cgroup.c                             |  29 +-
  kernel/cgroup/cpuset.c                             |  11 +-
- kernel/dma/pool.c                                  |  13 +-
- kernel/dma/swiotlb.c                               |  16 +-
- kernel/events/core.c                               |  31 +-
+ kernel/dma/pool.c                                  |  11 +-
+ kernel/dma/swiotlb.c                               |  15 +-
+ kernel/events/core.c                               |  24 +-
  kernel/fork.c                                      |  15 +-
  kernel/futex/requeue.c                             |  11 +-
  kernel/kprobes.c                                   |   8 +-
  kernel/sched/deadline.c                            |   2 +-
- kernel/trace/bpf_trace.c                           |   4 +-
+ kernel/trace/bpf_trace.c                           |  74 ++++-
  kernel/trace/fgraph.c                              |  39 ++-
  kernel/trace/ring_buffer.c                         |  11 +-
  kernel/trace/trace.h                               |   2 +
- kernel/trace/trace_events_filter.c                 | 152 ++++++---
+ kernel/trace/trace_events_filter.c                 |  24 +-
  kernel/trace/trace_events_hist.c                   |  31 +-
  kernel/trace/trace_events_trigger.c                |   2 +
- kernel/trace/trace_events_user.c                   |   7 +
  kernel/trace/trace_recursion_record.c              |   2 +-
  kernel/user_namespace.c                            |   9 +
+ kernel/workqueue.c                                 |  10 +
  lib/bootconfig.c                                   |  17 +-
  lib/iov_iter.c                                     |   6 +-
- mm/khugepaged.c                                    |   6 +
+ lib/maple_tree.c                                   |  86 ++++--
+ mm/hugetlb.c                                       |  21 +-
+ mm/khugepaged.c                                    |  49 +--
  mm/memfd.c                                         |  12 +-
  mm/memory.c                                        |   4 +-
- mm/migrate.c                                       |   9 +
- mm/mmu_gather.c                                    |  10 +-
- mm/mmzone.c                                        |   9 +-
- mm/page_alloc.c                                    |   8 +-
+ mm/mmap.c                                          |  17 +-
+ mm/mmu_gather.c                                    |  12 +-
+ mm/page_alloc.c                                    |   9 +-
+ mm/userfaultfd.c                                   |  21 +-
  net/8021q/vlan_dev.c                               |  10 +
- net/bluetooth/hci_core.c                           |  82 ++++-
+ net/batman-adv/tvlv.c                              |   5 +-
  net/bluetooth/hci_debugfs.c                        |  32 +-
- net/bluetooth/hci_event.c                          |  42 ++-
- net/bluetooth/hci_sync.c                           | 346 ++++++++++++++++-----
- net/bluetooth/l2cap_core.c                         |  41 ++-
- net/bluetooth/mgmt.c                               |  57 +++-
+ net/bluetooth/hci_event.c                          |  33 +-
+ net/bluetooth/hci_sync.c                           | 336 ++++++++++++++++-----
+ net/bluetooth/l2cap_core.c                         |  16 +-
+ net/bluetooth/mgmt.c                               |  74 +++--
  net/bluetooth/mgmt_config.c                        |   8 +
  net/bluetooth/rfcomm/core.c                        |  23 ++
- net/bluetooth/rfcomm/sock.c                        |  41 ++-
+ net/bluetooth/rfcomm/sock.c                        |  41 +--
  net/bluetooth/rfcomm/tty.c                         |  55 ++--
- net/bluetooth/smp.c                                |  67 +++-
+ net/bluetooth/smp.c                                |  56 +++-
  net/bpf/test_run.c                                 |   3 +-
+ net/bridge/netfilter/nf_conntrack_bridge.c         |  16 +-
  net/can/j1939/socket.c                             |   2 +-
  net/core/bpf_sk_storage.c                          |   4 +
- net/core/dev.c                                     |  16 +-
+ net/core/dev.c                                     |  22 +-
  net/core/dev_addr_lists.c                          |   3 +-
- net/core/filter.c                                  |  20 +-
- net/core/gro.c                                     |  24 +-
- net/core/skbuff.c                                  |  15 +-
+ net/core/filter.c                                  |  30 +-
+ net/core/gro.c                                     |  23 +-
+ net/core/skbuff.c                                  |  27 +-
  net/core/skmsg.c                                   |  12 +-
+ net/core/sock.c                                    |   9 +-
  net/core/sock_map.c                                |   4 +-
  net/core/sock_reuseport.c                          |  12 +
  net/ieee802154/6lowpan/reassembly.c                |   3 +
@@ -1752,62 +1980,56 @@ Diffstat:
  net/ipv4/esp4.c                                    |   9 +
  net/ipv4/esp4_offload.c                            |   1 +
  net/ipv4/inet_connection_sock.c                    |   7 +
- net/ipv4/ip_fragment.c                             |   2 +
- net/ipv4/ipmr.c                                    | 102 +++---
- net/ipv4/tcp.c                                     |  80 ++---
+ net/ipv4/ipmr.c                                    | 102 ++++---
+ net/ipv4/tcp.c                                     |  43 ++-
  net/ipv4/tcp_cong.c                                |   6 +-
- net/ipv4/tcp_fastopen.c                            |   2 +
- net/ipv4/tcp_input.c                               |  20 +-
- net/ipv4/tcp_ipv4.c                                |  11 +-
+ net/ipv4/tcp_input.c                               |  65 ++--
+ net/ipv4/tcp_ipv4.c                                |   9 +-
  net/ipv4/tcp_metrics.c                             |   8 +-
  net/ipv4/tcp_minisocks.c                           |  14 +-
- net/ipv4/tcp_offload.c                             |   5 +
+ net/ipv4/tcp_offload.c                             |  10 +-
  net/ipv4/tcp_output.c                              |   6 +-
- net/ipv4/tcp_timer.c                               |  46 +--
- net/ipv4/udp_offload.c                             |   1 +
+ net/ipv4/udp_offload.c                             |   6 +-
  net/ipv6/esp6.c                                    |   9 +
  net/ipv6/esp6_offload.c                            |   1 +
  net/ipv6/ip6_fib.c                                 |  50 ++-
+ net/ipv6/ip6_offload.c                             |  33 +-
+ net/ipv6/ip6_output.c                              |  20 +-
  net/ipv6/ip6mr.c                                   |  74 ++---
- net/ipv6/mcast_snoop.c                             |   2 +
- net/ipv6/route.c                                   |  23 +-
- net/ipv6/tcp_ipv6.c                                |  11 +-
- net/ipv6/tcpv6_offload.c                           |   5 +
- net/ipv6/udp.c                                     |   8 +-
+ net/ipv6/mcast_snoop.c                             |   3 +-
+ net/ipv6/route.c                                   |  21 +-
+ net/ipv6/tcp_ipv6.c                                |   9 +-
+ net/ipv6/tcpv6_offload.c                           |  11 +-
+ net/ipv6/udp.c                                     |   7 +-
  net/kcm/kcmsock.c                                  |  16 +-
  net/key/af_key.c                                   |   9 +-
  net/l2tp/l2tp_netlink.c                            |  10 +-
  net/mac80211/ibss.c                                |  10 +
- net/mac80211/link.c                                |   2 +
- net/mptcp/options.c                                |  11 +-
- net/mptcp/protocol.c                               |  11 +-
+ net/mac802154/main.c                               |   2 +
+ net/mptcp/options.c                                |  17 +-
+ net/mptcp/protocol.c                               |  17 +-
  net/mptcp/protocol.h                               |   6 +-
- net/mptcp/subflow.c                                |   3 +
+ net/mptcp/subflow.c                                |  30 +-
  net/ncsi/ncsi-manage.c                             |   4 +-
  net/ncsi/ncsi-rsp.c                                |  12 +-
- net/netfilter/ipvs/ip_vs_conn.c                    | 111 ++++---
+ net/netfilter/ipvs/ip_vs_conn.c                    | 120 ++++----
  net/netfilter/ipvs/ip_vs_sync.c                    |   2 +-
  net/netfilter/nf_conntrack_core.c                  |   1 +
  net/netfilter/nf_conntrack_extend.c                |  31 +-
  net/netfilter/nf_conntrack_standalone.c            |   3 +
  net/netfilter/nf_synproxy_core.c                   |  20 +-
+ net/netfilter/nft_set_rbtree.c                     |   3 +-
  net/netfilter/nft_synproxy.c                       |   8 +-
  net/netfilter/xt_IDLETIMER.c                       |   7 +
  net/openvswitch/actions.c                          |  80 +++--
- net/openvswitch/flow.c                             |   4 +-
- net/packet/af_packet.c                             |  39 ++-
+ net/openvswitch/flow.c                             |   3 +-
+ net/packet/af_packet.c                             |  26 +-
  net/phonet/af_phonet.c                             |   4 +-
  net/sched/act_csum.c                               |  10 +-
  net/sched/sch_fq_pie.c                             |   2 +
  net/sched/sch_teql.c                               |  30 +-
- net/sctp/ipv6.c                                    |   6 +-
+ net/sctp/ipv6.c                                    |   5 +-
  net/sctp/socket.c                                  |   5 +-
- net/smc/af_smc.c                                   |  21 +-
- net/smc/smc.h                                      |   1 +
- net/smc/smc_close.c                                |  14 +
- net/smc/smc_core.c                                 |  82 +++--
- net/smc/smc_core.h                                 |   6 +-
- net/smc/smc_diag.c                                 |  12 +-
  net/tipc/crypto.c                                  |   5 +-
  net/tipc/link.c                                    |  13 +-
  net/tipc/netlink.c                                 |   3 +-
@@ -1815,36 +2037,46 @@ Diffstat:
  net/tls/tls_main.c                                 |   3 +
  net/tls/tls_sw.c                                   |  90 ++++--
  net/unix/garbage.c                                 |  10 +-
- net/wireless/util.c                                |   2 +-
+ net/vmw_vsock/vsock_bpf.c                          |  45 ++-
  net/x25/af_x25.c                                   |   1 +
  net/xdp/xdp_umem.c                                 |  22 +-
  net/xfrm/xfrm_compat.c                             |  18 +-
+ net/xfrm/xfrm_interface_bpf.c                      |  19 +-
+ net/xfrm/xfrm_interface_core.c                     |  22 +-
+ net/xfrm/xfrm_output.c                             |   5 +-
  net/xfrm/xfrm_policy.c                             |  22 +-
  net/xfrm/xfrm_replay.c                             |  14 +-
  net/xfrm/xfrm_state.c                              |   2 +-
  net/xfrm/xfrm_user.c                               |   5 +-
  scripts/Makefile.compiler                          |   8 +-
- security/keys/trusted-keys/trusted_tee.c           |  86 +++--
- security/selinux/hooks.c                           |   4 +-
- sound/core/timer.c                                 |  28 +-
+ security/keys/trusted-keys/trusted_tee.c           |  86 ++++--
+ security/selinux/hooks.c                           |   2 +
+ security/selinux/xfrm.c                            |   3 +-
+ sound/core/timer.c                                 |  20 +-
  sound/pci/hda/patch_realtek.c                      |  24 +-
  sound/soc/amd/yc/acp6x-mach.c                      |   7 +
  sound/soc/codecs/nau8822.c                         |   2 +
  sound/soc/codecs/tas2770.c                         |   9 +
- sound/soc/codecs/tas2770.h                         |  10 +
- sound/soc/fsl/fsl_asrc_dma.c                       |  27 +-
+ sound/soc/codecs/tas2770.h                         |   5 +
+ sound/soc/fsl/fsl_asrc_dma.c                       |   7 +
  sound/soc/qcom/qdsp6/audioreach.c                  |  10 +-
  sound/soc/rockchip/Kconfig                         |   4 +
- sound/soc/soc-core.c                               |  16 +
  sound/usb/endpoint.c                               |   4 +-
  tools/bootconfig/main.c                            |  24 +-
+ tools/include/uapi/linux/bpf.h                     |  10 +
  tools/lib/perf/include/perf/cpumap.h               |   6 +
  tools/perf/builtin-record.c                        |   8 +-
+ tools/testing/radix-tree/maple.c                   |  47 ++-
  tools/testing/selftests/bpf/config                 |   1 -
  tools/testing/selftests/bpf/prog_tests/bpf_nf.c    |   7 -
  tools/testing/selftests/bpf/progs/test_bpf_nf.c    | 108 -------
+ .../ftrace/test.d/dynevent/fprobe_syntax_errors.tc |   4 +-
+ .../ftrace/test.d/kprobe/kprobe_syntax_errors.tc   |   2 +-
  tools/virtio/virtio-trace/trace-agent.c            |   2 +-
  tools/virtio/virtio_test.c                         |   2 +-
- 423 files changed, 5719 insertions(+), 2480 deletions(-)
+ virt/kvm/kvm_main.c                                |  48 ++-
+ virt/kvm/kvm_mm.h                                  |   2 +
+ virt/kvm/pfncache.c                                |  12 +
+ 472 files changed, 6026 insertions(+), 2970 deletions(-)
 
 
