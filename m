@@ -1,86 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011143;
-	b=ElNqia9ezNHRZZyrvFadnubRcOxd8JJ+R68xxwf7vJNiDQomMQ6h9vBLOOZgNCzsARvE
-	 CfDqqCZr5Pr824QZzw127chffh501o2zuLLPk6RtlerQivqgUeKhefMQFQJcrth8EsLmf
-	 /uQGtYD+JOI5MDi7f8pEYisGul+A547VEi7sVXF1sNy2+rhDLEbmrxCjljrCOvtf/u7IL
-	 8pk2FHrMsRYys8oCL/LotNQ/34ax/4mnL4YS5ORKj0vW4vByj2KwowubfUUD9OB+xCbGT
-	 uIgBXToEzWJCYEkfNXdTj9fuy7/YlAm8CLLLxP0mBeO4ZuaczbwQMRwd6R+oxA4vyhA==
+	t=1797011523;
+	b=k1ApdWJyD/p9SGVx4XiBhtdy6qAB2sC+qTyFMhEbbybrq/QYoRg7cNd7Ca8/UxMohaqg
+	 MwLzBgz8p62bJJnT102Xl6D9p9C+YJqu6/fBsRTat60HFshcGtU9oLLpzdjUs5fVFnl4i
+	 IexKMdF3rsCIpT5XyWDADHkB4n1m9+LVGPRy6R5OoWeuV9Zp2Fuxdo3vzu1/A/cfkBCd7
+	 OjZvvj2Z9x7hSI2a570CGma9KU8D5Qb0TfMCnPgBdOn2tdt6T9m/w6pLAmwq+XGeoaz3l
+	 tj6bzkozYXF227c8EPkNuF7zat8XRyCWykJczOot1jOsrXCTI2GHrBb5/oVzpfR2Jtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011143;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=1phkJDGbr7rgyWmIRgmluPnLa6st5FvA9Li6ExjJx7E=;
-	b=jbAlIrM5QfbuIkuN/LTYafxfu/wHtdej23cjY/IlJvklauqdTvJZXRk8YtVCNZH+BrPJ
-	 6X0BIDuFA4Od7ETyLbOjZ1VOi9E+7zE36BlgGb/sVNAph/nYxB4jwrk2TNwoWF7oHKdlP
-	 lJKnlWNQw/ZCnWTHntWJQ+5gB0zJDpqmey76D7KPnN6TQa5BQ7598oGhe0lv3cezrafLQ
-	 GdNmhU902lJCXOaqHsqEoIU299k+6CZ6qaooiUCeuozTo9MtqHYYxbEBwC3vsl2cEerhk
-	 jgYyGQAs36rEyHL3t2y9CbvTC6XwFZLTRCucnbdvTfdLljlFJkAqMvr/OgyPSsajD5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797011523;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=NkMLWcmSilRN+DSJ2ykaynOWubhKPMwhxiE2ajgPH3E=;
+	b=Aal0at6dagGwCqM4Z9lv3oi+/XYe6Rx/9t8T4vKz+wA9eBtEETex5I3Udy0tkTPGRRHs
+	 Kx9i/3IXn32V2ZlmgFtActaQrTjoXhfO0Syv0FGeBkuSGQYpSSkJq+hjLgQn1/WOi2k7d
+	 U+5n0AyrO/ilo3IDfzx9RdAEw7/meye/Car+U00UXn7R/dewCBaTphF3XQs8XArMFjzBu
+	 +RhZqdZFQA0w0v1VNLlfkU0zRkYTbE0fQiS6A4oQw7zEM8N2S7+G9zQMh0+kOze9q381+
+	 HMRy4T/aZiERTklwN1LM9iqb187umBXBys3USWdjBFgKTjigGcFbUqR4869idCHl71A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=UZ7ioU6k;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=X81r+AGb;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A7A606A327
-	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 17:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A7A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FBF606A695
+	for <patches@lists.linux.dev>; Fri, 11 Dec 2026 17:52:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FBF606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=UZ7ioU6k
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490c3ae81d3so626901f8f.2
-        for <patches@lists.linux.dev>; Fri, 11 Dec 2026 09:45:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797011141; x=1797615941; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1phkJDGbr7rgyWmIRgmluPnLa6st5FvA9Li6ExjJx7E=;
-        b=UZ7ioU6ku+q5tP2O4ZAYfSc+RP4S0ylTK9dKS2di/u4yZnE8sK+Zfuf3m950wrq8G6
-         t4Swm0xX7ns+a4ymkltkC+dl+jMX8VyfY+KFnF2miB9jjRpzQclzvGDzrkk4AfH3QxKJ
-         OaelfP25OVBdIEyZ5fO6t3rPQW3nfcV6FCkpuvUu7dsVPmKlY9D0rsZp0gjw3E5+IWn5
-         0WoIBjWlt+DNXd4b7iHVvpPo2zu1CJ/cy6PeH56GbnqB1jaZNSjz6905vJ9v6GJG9IMW
-         ojdfAk3X4b7daq4ttz6J68ym57aTVv9c4mbbwdDdP6ga9c7afE1MbnydiT0jBIPJTmM5
-         lX5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797011141; x=1797615941;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1phkJDGbr7rgyWmIRgmluPnLa6st5FvA9Li6ExjJx7E=;
-        b=OWbGvF8AgmfaSjTp4+LcqzHzW8OSPMBdJ84mv0QtYCPRy1CjrVuEhbMYQbYfM2/8aF
-         GSRxEsJse9XgVLNemFiJBjOkjTS3k7gXnzcM3ljz62heUcXg69KlbMMmNqyu4vZFxUh7
-         j1CNaai4QcSx5HUKLGZUkxVs3g9S4ybjulsVnXLPW5VgxAtV3+BTICNtfy+ZZhSRowHo
-         buJNrwGIA6Sb9PkQsHHkTZXEfFtzbSE5FvmMaJ0fer79o9eeBiOu4DacF53NYW1znp/9
-         qIiTxAD7I+pjaPEvW7i2wHcXxkh7mAA+7JHJbWtj/qd/RHenZt7zhMabkfYJJvt/dKes
-         yRKA==
-X-Gm-Message-State: APuU4Z8/zvofhogZP5g9tdahBLujkB/28Pqb6nQUwh7SGlr0NtX2vKbu
-	Z8QMqvh1uQu4FJBbXivfD5BLfypPcO9ZaX9PPeEdjmMXQzH8Q9qglPfdG28h9Mk=
-X-Gm-Gg: AZFdTZe3+DLbAQpRPgIQLrmxM49o0FNrya14h5iTyCQlZ4BxrGPrcHWsNMbn2vVwlbq
-	x+n7GRlEa3+3YtLJB5GV7qpT3c/a/0fv68tE9AT03NnhQkFxoa39E2unzSqwWksjg4ul9HyX3Y1
-	/DuMQisdN3u/LTgeknQyZDxIKmkzl0AsjqZ644lM58c0pYxGQiGWag7xNVflGOLH3oHXddCVp3q
-	pzYO9B83jZKzPzkQzcX6+ChrcoeYznwOZ4M9t1nOPzp9oHXIJx7tkb8X/PWX8UheEOIB0KYfPD7
-	JC/LsZw76OmPoC/JRPyjMVkXec3TSDyAWj0NI4Y+UH9rOZFpsN6SKgRg+OZotBZTiQemzMSKMlF
-	iF3wJ/+SsZ//dt4Rd0dg8YcyqfwTH+FUHP/gfnGPoLMuS3vO+FXjyZgFCQCnywLoZCFWQmtbkjW
-	uDvqPWVHOZe5sUx4KlLDDrhULIxQQQ9yPtd8hgt/sKDsUsakZyF4ED0v/Nz+PZOO/ClyrmQ2noM
-	WXdL7Ql7OglH0fUSIJ+H0evbXz7Berw9O544lJgTRblo0SS6GH3V0A+gJ/EEmyrYPfiAT3bkJup
-	qlunYPH2/FqfvnBARRfXwxaugH3CRSC3FO592IhZmGlU/YVGrNnM1sPk1eCsmPqKhY2vKg6ZbGm
-	jQF/1
-X-Received: by 2002:a05:600c:3b1f:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bc27a3f11emr70352365e9.28.1797011141327;
-        Fri, 11 Dec 2026 09:45:41 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b42d7.dip0.t-ipconnect.de. [91.43.66.215])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27a0e290sm49055845e9.0.2026.12.11.09.45.40
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 09:45:41 -0800 (PST)
-Message-ID: <77824114-bc0e-4116-9eb3-87e97ab45c4e@googlemail.com>
-Date: Fri, 11 Dec 2026 18:45:40 +0100
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=X81r+AGb
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 2B02740E0244;
+	Fri, 11 Dec 2026 17:52:01 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id yWlfiM-lhz52; Fri, 11 Dec 2026 17:51:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797011517; bh=NkMLWcmSilRN+DSJ2ykaynOWubhKPMwhxiE2ajgPH3E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=X81r+AGbCLjkJDkhZnPqxWJpWimotREmu+9TBbuBh650wDPBTUkLGFu8GAKBEBxCZ
+	 iCT4Mlbg60aeJfnjo2bJBmtxYPceQN100FFhvH8eM53eihgLjbWXnDGSanhrqNrvqu
+	 fZteuRSevpfrgFZ8t5np4WZRY2o0TcVH6uFQQ22BlXjKNNZWG2rDT3hxrbGDQOcBOH
+	 bzVOpEIiz9b9qV88sbzmMxehV8zUv++OdagOBsz4MWQIxE8bUPuEKKvBm2LBKaBVS7
+	 wVRPDuhjEg9WS4usm31TEFCeQ9DD0UZ/Yfycju/f6zT9S/8azvC5hgX/flq15w9bGU
+	 w9RpvtZu7iVWJz/Q0CEY4qgcL14LICToirKaHclnLMvUJ+vYA2P3JRt322VfrwBL6y
+	 f9z0zwHYeORiLn1pH58H9ratxFku52cGwilsfdInc5glCa3taIwWX6eh8QLlpJiDOL
+	 NcHNyr5nJy246o5dlAy/PX/u/93KsQ0zHp6f8mST4DUPoOere136Bh1n9dS8GnEHNG
+	 kKnEmzI4v9Mtijajsjg9TIxZv4e1dx9S1tB0X5FKuxs/g9g9mQeZi5hpaJiW67GXvo
+	 TBWozZTk0YRFf/lG06u3e/5SpeCRQmT6x8myECCaaHR6sOihEjWmF+uIrXUedkjQ5j
+	 MyjbjfyOFljhOdSarqO9dhzw=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 220AF40E00B8;
+	Fri, 11 Dec 2026 17:51:42 +0000 (UTC)
+Date: Fri, 11 Dec 2026 09:51:39 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Tony Luck <tony.luck@intel.com>, Fenghua Yu <fenghuay@nvidia.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Peter Newman <peternewman@google.com>,
+	James Morse <james.morse@arm.com>, Babu Moger <babu.moger@amd.com>,
+	Drew Fustini <dfustini@baylibre.com>,
+	Dave Martin <Dave.Martin@arm.com>, Chen Yu <yu.c.chen@intel.com>,
+	David E Box <david.e.box@intel.com>, x86@kernel.org,
+	Christoph Hellwig <hch@infradead.org>, linux-kernel@vger.kernel.org,
+	patches@lists.linux.dev
+Subject: Re: [PATCH v14 00/24] Allow AET to use PMT as loadable module
+Message-ID: <20261211175139.GDaxw4Kyc8bf5z0sac@fat_crate.local>
+References: <20261019205031.16977-1-tony.luck@intel.com>
+ <20261211022127.GHaxteJ3_4F0yF6jeW@fat_crate.local>
+ <e04d4108-7d97-47b5-ad27-ca3758c6f178@intel.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -90,43 +88,25 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.1 000/436] 6.1.195-rc2 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105151.464985274@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261211105151.464985274@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <e04d4108-7d97-47b5-ad27-ca3758c6f178@intel.com>
 
-Am 11.12.2026 um 12:05 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.1.195 release.
-> There are 436 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Fri, Dec 11, 2026 at 09:20:07AM -0800, Reinette Chatre wrote:
+> No. The functional changes look fine to me. I added some feedback on the
+> non-functional parts with conditional tags.  
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+Lemme work those in while applying.
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+> > We are cleaning and restructuring the whole X86_FEATURE_ handling in tip and
+> > those 5 do help with the cleanup so if you think they're ready, I'd like to
+> > pick them up now for 7.5 so that I can cross off that area off my list.
+> Thank you very much. Taking the first 5 for 7.5 is fine with me.
 
-
-Beste Grüße,
-Peter Schneider
+Thanks!
 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+Regards/Gruss,
+    Boris.
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+https://people.kernel.org/tglx/notes-about-netiquette
