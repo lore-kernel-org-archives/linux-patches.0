@@ -1,72 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797091575;
-	b=pQqtyapWQ8uob4ITpOcUtrrlvK2qOgMD8SWR1doMBm8mUdP3YkbH7FdpebEQYjuMCgFw
-	 1hs0+lIUIyPZ3GOFVASbcps/6AyERLGShR6Dp3xhNass/fUqmmxBhoz6mleVR3mEUlua6
-	 9sgAb2XdyXaeh+Av27YWV9nUJCMVOFVEGluJa5pM0uNl38YLlowSPjp043XSaGi8tw7FM
-	 eMhxZN8oWw0D++n+q3lrmTx9m4fgQtbPrOd/WQ6djk039sC7sWcPnXzRDQRfDS/40L8xC
-	 wt7Yay15O6lMiARPZt4MdiNx9GsMKkw4ED8HhVh2WtPPGnUpPWohMid4S8AYrRQStSg==
+	t=1797091787;
+	b=KtELoKDW5qysFCJ2FOIVo8XVnlrpZuJA/ak7uMDV3CLJFL1yLGJrCpSN35kDmiDF7+G/
+	 MrdpSqYPl3iCEqJdwgFR/5Y2/drJl4LuMZja8vbpuB7/1h+QF4quxYE4Qj+KOTlPfcU0X
+	 xonRa2aKNbp/frsnXJOiCWQ2AjZ5OoDqtvruOgE6hLx/9+2/T9jzEiCOknijAYppRgDVe
+	 Pd3iCBxcoobb3+J+hpEbIDWcmqC8mtACuDu347ppMKPKxGd6KSi+IjAV53gI6+ZJY0F6O
+	 BO08YkJOpM4HUG4MXvFErYc1DaQqzWzCKgkHMnJetT0Qf9BfQs8RAhD2slnJUa49i1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797091575;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mmBNxRnIfFrKCiV/uJB+JBYF7WRH1tkSuHsZ3IT8L/Q=;
-	b=tk6l7KO55NLJmpR799pcZonC0T4eG1FeAlZOPvzVXQV10XOTNbo2q+KCfvJHjzVXNRPJ
-	 DVjqLa3NLukl4t60dpvV6linErET0NYF0BGRVeTQ/+9hgQLFNLnars16crkIdTxH0bkKg
-	 GTdHuZueK/Z1/I7tf3KsAn+keIoFhUZlrQ1w0H6sLQk4q+2V3qpw770wJLQH24mofog6C
-	 UAJBFX2N0P5Z+Et0oevbbVbxQV9WrO+lVgucIeOowq80RRGNHaFKU6PR68WiJckS5CdVQ
-	 75QFBTMbuSJNQPhsEzyeO2jizj7HAvOjgOTANjx1s6+adsFqFN0ctbt73N9qyGnW9BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797091787;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=G81v7sGPyHLrQq2j7ctNEESd6Ol1KVtPEFN+TI+wqzM=;
+	b=38iKsa/IG1FVz/6lqeWNhGErjxPH4AgpwIQPQfNR7bzUsdpeciDpJaSXCF/WN9x8VeRx
+	 c22d1to3AkrESujo5KlXg2OegPs7B8Z3sugaJWbdCyWW9XXRL+hhvyRidflfjUH5f4QC9
+	 SV1Sgo4UlQ+VxOnEUYk8EFjC+MPLEyLF71BQvCt085ccatQY0AopVTv3EQ6E7hRrFEeAL
+	 JGw3ZvxXKiZy6mVpQBKA2o4dux+bCNPd3d7QCPz3v1jr24QMzhn7KtHjBZBoAWZBS2I5w
+	 gmSf2QgRs+Tj6tUnlUmtQ5gSZ4QzmiKroZzOoHeN52rrvf1v4qFLBd0t9gGT2jp+wdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKPp36Ti;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cA8PwuDt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6250606A31A;
-	Sat, 12 Dec 2026 16:06:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AEBE606A327;
+	Sat, 12 Dec 2026 16:09:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKPp36Ti
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C982D1F00936;
-	Sat, 12 Dec 2026 16:06:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797091574;
-	bh=mmBNxRnIfFrKCiV/uJB+JBYF7WRH1tkSuHsZ3IT8L/Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YKPp36Tiysz39x5EyQRiOQa0qT943fejaV5mLjPrmnuaSocZg6rHYxUSmKOQCiZ5y
-	 Yh7hoq1miUmYrksl5/nbLY95TgmcMLUPoF69Uz4WhzGTKEEsMBqk5o0XnDOHhISjO6
-	 MWjTMgRal025ryc2xg/URDFVLw+csPyv33R8Bc2N6c21/WsGyoStnWET3uhMEQjexC
-	 FkPMcgku+dVmZVdA4yeDZyTvmMdvrb8Jwg59w9wcU6jsBBg9u9/FDOLvxbKt/Gcm98
-	 60SbevO9M4mDCLqtL9P/A7Xlr5e4Y6qzn1m2dMfgTLo9iRDCAI9WbN1Hpc1yRZW4RW
-	 oagOXKY3eZQiw==
-From: SJ Park <sj@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
-Date: Sat, 12 Dec 2026 08:06:01 -0800
-Message-ID: <20261212160601.159923-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121213-treadmill-veto-9357@gregkh>
-References: 
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cA8PwuDt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BEEC1F01562;
+	Sat, 12 Dec 2026 16:09:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797091786;
+	bh=G81v7sGPyHLrQq2j7ctNEESd6Ol1KVtPEFN+TI+wqzM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cA8PwuDtlW36LmxKRtPrmf84Uq/LYU1M2evtRls0lHaVh0LJIe9dOYe1SOOpOLucq
+	 xDqdborFIT99jpeNaI0rWJydE6D06hmsjGiyUAKynlrnWasn6h2XoTMK6Ypmth+VMZ
+	 poCXc9n7V0Ef7NdpxPsZsm0pyiPLHI0nG82N5PvA=
+Date: Sat, 12 Dec 2026 17:09:42 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Saad Ahmed <saadahmedcronos@gmail.com>
+Cc: dennis@dsine.de, mathias.nyman@linux.intel.com, patches@lists.linux.dev,
+	sashal@kernel.org, stable@kernel.org, stable@vger.kernel.org,
+	yiyu@yiyuzhou.io, linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev, michal.pecio@gmail.com
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway,
+ 2.4G dongle fails with -19, falls back to HID mode
+Message-ID: <2026121226-rifling-princess-ba0b@gregkh>
+References: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+ <8d14d0dc-f45c-4c0d-9677-71eb3ff6512a@gmail.com>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -76,22 +57,15 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8d14d0dc-f45c-4c0d-9677-71eb3ff6512a@gmail.com>
 
-On Sat, 12 Dec 2026 10:01:45 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
-
-> On Fri, Dec 11, 2026 at 06:49:28PM -0800, SJ Park wrote:
-[...]
-> > Maybe we need to add another dependency commit, or add a quick fix like above?
+On Sat, Dec 12, 2026 at 07:19:24PM +0500, Saad Ahmed wrote:
+> Adding linux-usb, the regressions list, and Michal Pecio, who I
+> missed on the original report. The full report is here:
 > 
-> Can you turn that into a patch I can merge with the original?
+> https://lore.kernel.org/stable/394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com/
 
-Sure, just sent [1] it.
-
-https://lore.kernel.org/20261212160448.159894-1-sj@kernel.org
-
-
-Thanks,
-SJ
-
-[...]
+Always properly quote emails, otherwise we know this is just a
+LLM-generated report :(
