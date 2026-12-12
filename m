@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797060529;
-	b=5oerjJWV8wEoHnlSnjRyaQmuJlr57gq8YIx0XI9aTv+2wheqb90R7WResyixQV1awDjQ
-	 /vo+3xMZl5HbnFssjYezUTy4L4YH+uwfdJT2ffy7g9ARG+IeT4mT7GtNB54pzK4Zdu6iP
-	 aUtGugeflsDV2N/0d5h3xxVUWCpdYjTZJ22INwlOkt/7TwhVsUaE2b1SL4DpFVnUzvYMi
-	 Wowyu3NvuQPpeNDN0hI7dIBbYwkAqmr4BKlP/KEeVI2Bn/AJa1+rNU0ngSZ5AdLEmB5QZ
-	 kH0rnI4Zhvihyl9aBPkU5Zl+3GTZbya6zf64i9EegQISDvlN3Qu/Ff19fmHocDNPoPw==
+	t=1797060940;
+	b=pcQee3NIjgOGiKsk344kYPOBd0rxvY8adSudZSqEE50Vg6fUhf8DSOt4QGYbvpdEnNeM
+	 fuHugqFYmmu6OTvdx4nUpcORTCBOUx9gzmQTwYVYI8Nj+F8cvBO2X5WoHc3Iz4ufKuUZV
+	 SKgxUAkCT7REcNgsLBIIduSr+C3rpwYdn5qn8f829aq3K05w/370KQEaC5d+Dzs/nLzFI
+	 2STpSUF/M+y1aGSxvmTFkZbB31xOA65mH+mEOtfaF2Xkb4yFMXCWwlVsBZ025SiEs1Jw2
+	 0P8lrhoSGYk0R006qjsJ9DrsXHi8uO6yXELd2DyimQKkz7dpYxLF/5fYdFiUxLNFGRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797060529;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797060940;
 	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
 	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
 	 References:Content-Language:From:In-Reply-To:Content-Type:
@@ -15,37 +15,37 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
 	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
 	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=O50YZ5QRB4Etbls17JNIiVFMCFWhTjVde/d4VCxjKTA=;
-	b=ny2cjifwZJc+M6Zn9vOoL6RsFB/p+1b0x36ERBUcnF7M+iDqvXlBGyAbG4l2C5x2LCd/
-	 7Nlow2WzWwMvg3wk6Z7xlbKJvwnEmY8xY/hqEHAFhZ4NdmkbN3DKZyBuQaIuFhgdCGefq
-	 pmGFkF8/Pvquwjg49/wiyMSn/L41Gf8nLWZ004jrY+YUlWmhda3UzjkYFO0jTra5v08pO
-	 hnFYodudek1X0a646FcopGU5Jc9L2oQOPJrm4iPKr0OQi0ZsXqoQk48z9E6Ar3a03wnB5
-	 /KfAhNgXz1ol6ND1s5thxnw5cx1QCUibncbqYYDLGQP8Pvh+AQ9Q3hZvumzgmV2lwRw==
+	bh=MXhqxF7WJumQ64q8WanyXaolSdx/iUO/pUG9cO5zfjI=;
+	b=JHrCrpnhKZ5nEEksSguwsGYBbMb+wA/epvDvxR+2300bszv99LRxTQuk/dI+IGMCfntB
+	 DzIzFPSSZC82AYJICY0fcPIdXfl7STLpAvj+6dJOPKDjQjgwmJe9VvWBkc+/OuhkmouDv
+	 83KmJRZB+qoJ8vhMdRK07jStIY+J5qPozrEbXKDONfbhfRW7vcRnWO+fwzM5c4bbHIqqT
+	 B+LUNiwiLBYLxEfVvxkhdJrBlm9vOYAeZUi4kp09+Ne9k8+COk+5IC+uQ6IFzarw4B07Y
+	 XXW5h1MLbkzbqzu9GL/nYOfF41vyvCE84/4l2IyoX2Ht/kHUSITWV8Kb1MdmrMB+tMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=w6rz.net;
 	spf=pass smtp.mailfrom=w6rz.net;
-	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=APFfZc1j;
-	arc=none smtp.remote-ip=35.89.44.37
-Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=swQ+1vzG;
+	arc=none smtp.remote-ip=44.202.169.37
+Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E7B606A31A
-	for <patches@lists.linux.dev>; Sat, 12 Dec 2026 07:28:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5E7B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B5A606A329
+	for <patches@lists.linux.dev>; Sat, 12 Dec 2026 07:35:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21B5A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=APFfZc1j
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=swQ+1vzG
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
 	by cmsmtp with ESMTPS
-	id c32TxY3BsVK9UcHXExZUMW; Sat, 12 Dec 2026 07:28:48 +0000
+	id cAZcxaMcWV16IcHdrxSLEd; Sat, 12 Dec 2026 07:35:39 +0000
 Received: from box5620.bluehost.com ([162.241.219.59])
 	by cmsmtp with ESMTPS
-	id cHXDx8CPQ4QrncHXDxmpgw; Sat, 12 Dec 2026 07:28:47 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b1cf7af
+	id cHdqxgU6dkya2cHdqx47fn; Sat, 12 Dec 2026 07:35:38 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b1cf94a
  a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
- a=HaFmDPmJAAAA:8 a=dAlHCcq-1QFIFSaXt7MA:9 a=QEXdDO2ut3YA:10
+ a=HaFmDPmJAAAA:8 a=yGsB9uhfIywJpVGAxqkA:9 a=QEXdDO2ut3YA:10
  a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
 	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
@@ -53,20 +53,20 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=O50YZ5QRB4Etbls17JNIiVFMCFWhTjVde/d4VCxjKTA=; b=APFfZc1j7Ra+CEodRG4Gf6ip26
-	OMme63Mf8AlTIjp0vOOlVWQSceX6YTl/2YCBi6zQKzfObXPzHpFDLPJ/QXgidSAO/67tmOaZRqPZs
-	M3EaZcZINqPhBfnEUXaSQYMJKpDtrgi5Q+EIHDkPvG0LfZIuIx04PNTnechTJyKzz7EOEThodITLZ
-	M7T0o4BTDfnrPGq3JBiwDleFpyg1+2emFnB0tGKj9jzB84VYwBfBv2gPFnyA+rEEGYVQqiDofEpPS
-	90sOU6f+TlVRhi9d6YNzbkow/qfzrEq7GWpjjoyrY3q6iSWFJ7o9MBPqR4Ea50Yf/O684qaic4JxM
-	ccWQfuRg==;
-Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:43884 helo=[10.0.1.180])
+	bh=MXhqxF7WJumQ64q8WanyXaolSdx/iUO/pUG9cO5zfjI=; b=swQ+1vzGtfxTUjO4U70/rE8fXv
+	ysTRJpFY0RgnrWHz1Tfgjwd+oryVpPQGJI88NhW+IOwubNOUDO6Nc3Q56PdaovEIbPwVMJyFRiFMH
+	9gMbNDps4aeFo0UgOE7lCd8T7Vuv+UdxjBgR2W0Siu1D9wfZwWhAXaiQFFVAtSWjXPbWlP90byVIW
+	c5y8RqyQNGK2PZxgcPg4trIYVUAd8ZNUP7ctPdeeFiBBMM7E83Vs1NHFuDZCXKgHEyDywX5vrWHiy
+	fwCl6Wc/1fI7VZSlgDbzEmhwaPdzRw0y+brlEw9W10bA0GMVFpqEjmR7LhQ2S053n6AAULrdYGwxE
+	Rcq/0vAQ==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:34758 helo=[10.0.1.180])
 	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
 	(Exim 4.100.3)
 	(envelope-from <re@w6rz.net>)
-	id 1xcHXC-00000003VTg-1D2b;
-	Sat, 12 Dec 2026 00:28:46 -0700
-Message-ID: <405686b3-a688-4539-826e-bbf483a39feb@w6rz.net>
-Date: Fri, 11 Dec 2026 23:28:44 -0800
+	id 1xcHdp-00000003c1N-2aiR;
+	Sat, 12 Dec 2026 00:35:37 -0700
+Message-ID: <b1114e9a-09b5-4512-85ae-133498d87b5e@w6rz.net>
+Date: Fri, 11 Dec 2026 23:35:36 -0800
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -77,7 +77,7 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
+Subject: Re: [PATCH 6.18 000/583] 6.18.68-rc2 review
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
 Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
  torvalds@linux-foundation.org, akpm@linux-foundation.org,
@@ -86,10 +86,10 @@ Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
  f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
  conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
  achill@achill.org, sr@sladewatkins.com
-References: <20261210134023.226654407@linuxfoundation.org>
+References: <20261211105211.123655142@linuxfoundation.org>
 Content-Language: en-US
 From: Ron Economos <re@w6rz.net>
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
+In-Reply-To: <20261211105211.123655142@linuxfoundation.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -100,32 +100,32 @@ X-AntiAbuse: Sender Address Domain - w6rz.net
 X-BWhitelist: no
 X-Source-IP: 73.162.206.103
 X-Source-L: No
-X-Exim-ID: 1xcHXC-00000003VTg-1D2b
+X-Exim-ID: 1xcHdp-00000003c1N-2aiR
 X-Source: 
 X-Source-Args: 
 X-Source-Dir: 
-X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:43884
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:34758
 X-Source-Auth: re@w6rz.net
-X-Email-Count: 18
+X-Email-Count: 38
 X-Org: HG=bhshared;ORG=bluehost;
 X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
 X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfOfQ7tbWCU+w+gGw5KzV7E/NGcrAlc1R24EriabJyJOWP0tbl80LtVZ86ASf4VxALyHM4pwp2nntGmFKn9Ov23JbNBNhqb95UqH4Ao1UUyee1hdqbovO
- fxQa9TIP4qlbD8ArRwNelOQRWmPA+IYSfoHxj9PUptdliocRqSiMBx2uDq33z13dS/mP0GSM65T7NQ==
+X-CMAE-Envelope: MS4xfPEJq3q5pgLkJgkahe8ZrCTLlWdPw++mj6mwsK3t6tyR/j5QA52ezKovUI3TRuUN8gzpK7YPqv01yb3SxPoCGS8HoXBRctkb6XnP6HELLclBn19Ye8xV
+ zMFhXEaw4wwqH/OSNJNdv50OJrPe0zc4rqRpUdd3+KRHto6qxgly5sQvjWKB/hzGWFFgri+m2NT3bg==
 
-On 12/10/26 05:32, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
+On 12/11/26 03:06, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.18.68 release.
+> There are 583 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 >
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
+> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
 > Anything received after that time might be too late.
 >
 > The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.68-rc2.gz
 > or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
 > and the diffstat can be found below.
 >
 > thanks,
