@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797137562;
-	b=DcZEIh9yPNj6zR4LUFId4pZDGmss3HjsGCoX4+1zUaUvOsG7U0J7PGm0xg6zGdFfJKJQ
-	 LvQc+YcmA0GgZtwkCDiahCFCuKGfB5aCR7lFJZoL6GjcgeRdrMyTCgcV/aP+jmzLskYLG
-	 pFwfAZ+kd93ODnJdMkqErS24gYb1knoqj+Rl+OTDY/VOA2cOStc6KFoNQnG8doAjCS2Ne
-	 uWDIYv3VcWDOAmETDHedAFeOJ0MbiIIeZxsYOm8sw+E+/HumIoj01CzXr3/osVVoYZ6Ft
-	 EgfcbsulFAnHdwJ1Zof7PS6MRFktVLeFurKU/TKLQaaYfrkBMt2gwITDkg9QXQV8Vbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797137562;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=;
-	b=sBE9mC9+jWwKauqj48zULIkGLjVEGKerNuWg7CwRV3D8MnIe1AsuOLEM7f/qy5watgu5
-	 FFMeQkQEW5PmvjDJH38EpWzF9lMw/uP5N3LN51GZHMYqw/YwYk0asT1FZCSCIrOuNUCWv
-	 SXrYRd4TnFh4zRKXi04JVxMdIwAJPryBiI0byYihjAQnvTaLibDZUolVvA6k8y4i0AACT
-	 gFiW0N1QZ3qSeuDGIYEmZfwNqWi1q3Jrso6fSQGq1vWrhhqCOnzbqcBes9rxxFQYClVe4
-	 i8B2lktCtF/1J8gEqAIajQ6hztscIlp9YlrhnUnAR+FuR5f7b2KXw1p8hdhlBGGRjvA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=yiyuzhou.io;
-	spf=pass smtp.mailfrom=yiyuzhou.io;
-	dkim=pass header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.15
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com [165.173.182.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797141825;
+	b=PVkOXWLknbzQJ3JeZK87hEVeIczljfuCYTGJI1mg+BMI96DYeRe5i1+KRZdaJKwQd1yb
+	 ZkQcgCu+9oWgEc53gYt6d9f5Akv+QvL+h2WKBQw/GKN1/IbafIuPM5RkzgKkYzMGdtH/9
+	 ELcZP/pA0qz+bRZU60MBcr3pMWBBR0t1n0vWf1pDeaR8BkyGfdwdYDNccP1nSP+wtu+Qk
+	 Bj16U3JG6NV/1kVCCPFL+3HjDRVR+a9H9aN5qtPOMGBFL1zdFRdT4SAzlgdZ2mTzIOvYI
+	 aXW5xwxi5vfCdzr/lmuLguSE32wCygEJ+PCE7B49XAZCr/8zyRl7hbInRLHM8QrmkHQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797141825;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	b=x8//kjQQt/yi6riFaxeJLSd6JFT51y00HaVGUdc8nzDpzfLqNfk3eYiKpifp1kCAjuxq
+	 cOC6XT8uq3LPdVVU+EuE94jWQ8K1NW/KSeQYmuJUncKsgkQHMW9BoRHfGtbNXPjnxc3aV
+	 t1ox1x2KezzDlgG3vpn7YqwpTPxNf13UUf/FzYemudT3Ab37ve4D88kmuPFqcq8/+U4kL
+	 Bc7mKQgts1FY6fsPhRRxyqvdmXnTgybUko1ZdBYvde3AcXIVGlr+hPX4OwBVXYMB8IfeL
+	 zVR+Dpwhtvm71dmobIZKyBC5Qdo1+R05F3HPfdsRAGa2HmW36cgixNe45ufRNhG3GHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BEB606A31D;
-	Sun, 13 Dec 2026 04:52:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BEB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=yiyuzhou.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yiyuzhou.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D450606A31D;
+	Sun, 13 Dec 2026 06:03:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yiyuzhou.io header.i=@yiyuzhou.io header.a=rsa-sha256 header.s=zmail header.b=Hx9EobnE
-ARC-Seal: i=1; a=rsa-sha256; t=1797137548; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LdYqzymA6nrOiS5E+Nxqe6Lb9p+CRIgdt2jPCXLgjyZ3YXm6AfkkS7tjavw8t/wsXCvrVYF4/GrAI8iH8YY5U7eAfWS2EgVxyJTUus+gM5y/Tjh6tT5WetWWZovXFqVAGRfh8evJBDnnbf79eUsb4v9UniEu+VCYbwCcH/xP2bY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797137548; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; 
-	b=QlbfW2OaslyT1wmNnRB4WtpISriqoPsEVXTifNehD0q6fVpEhRatukRZX9Wue4N1akph+a733nTPDEBUZMPli87gg6vpt96bwx0QFoMZ+eF1YTwwxdBGHsG5SQuvzwEEMG5eD886w/trFiQ3qZ5bscbO9kgLr7y+ZvkpJqbyGtQ=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=yiyuzhou.io;
-	spf=pass  smtp.mailfrom=yiyu@yiyuzhou.io;
-	dmarc=pass header.from=<yiyu@yiyuzhou.io>
-DKIM-Signature: a=rsa-sha256; b=Hx9EobnEWlvieEs7b8C/8lHXa8jLyaGQjihRM9D+EO+l9ZPTmQhsVlduLbXLE4JDCGL63HoQBQS9US58BphDhwalPn4E+OkA0kB2p/fthc1XM4kqgPd5AshHh6xjmHAokhB2bIXkCB80G9TE4KD5YsGLU1uvkSh1ymlJoEMmOzA=; c=relaxed/relaxed; s=zmail; d=yiyuzhou.io; v=1; bh=6YkHdpxR7wdpSWAWtwjnOWV0YuFuxvrLrucpmjy6RHA=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797137544789704.3078817551079;
-	Sat, 12 Dec 2026 20:52:24 -0800 (PST)
-From: Yiyu Zhou <yiyu@yiyuzhou.io>
-To: Saad Ahmed <saadahmedcronos@gmail.com>
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Dennis Wissel <dennis@dsine.de>,
-	stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway, 2.4G dongle fails with -19, falls back to HID mode
-Date: Sat, 12 Dec 2026 20:52:23 -0800
-Message-ID: <20261213045223.2750860-1-yiyu@yiyuzhou.io>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
-References: <20261204100636.290515864@linuxfoundation.org> <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYKxaAGB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB341F00936;
+	Sun, 13 Dec 2026 06:03:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797141824;
+	bh=rAvwSMfU59v0UskX4PSwUfvMdZIGlYHIYT+9Gfhogsk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=JYKxaAGBWn9q5hVesmAtG+P9mydKdfpkE1HU0XPmp6tWwi1m+HQHhSlB5FGShMdXj
+	 mMEimcnmsURFHnYKYkmSWPRaEnHA8e1AHxR8IOvKYxszvuVNsNPq6GaYdIkS4pT1+F
+	 ybw9NuyE1YBvSi0hWMG8nozZpb2aBrSRuOinCREFv5MiBHF09W+4QcUBpFMPkTS1nG
+	 9rV5jd9uEiCbKfEvaVFtR9mJyhCnxAtTVOA+AML5La3HiWqR1clqKmhF/AViW6+TY7
+	 wuqFYXLA9/43T7qkT+QiTdpqneuX830qym4tKzFG8D6NxvcQKFJVKWYMfGoFg7KjEn
+	 VbPhI8BkYdATQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+Date: Sun, 13 Dec 2026 11:33:28 +0530
+Message-ID: <yq5acxr5ra33.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -73,86 +98,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
+Content-Type: text/plain
 
-On Sat, 12 Dec 2026 19:11:24 +0500, Saad Ahmed wrote:
-> With dynamic debug enabled for drivers/usb/host/xhci.c, the new check
-> in xhci_urb_enqueue() fires on the 045e:028e device immediately before
-> the -19 (7.3.8, AMD 600 series chipset controller):
+Borislav Petkov <bp@alien8.de> writes:
+
+> On Wed, Dec 09, 2026 at 12:58:32PM +0530, Aneesh Kumar K.V wrote:
+>> For x86, clearing after __set_memory_enc_dec() succeeds ensures that the
+>> final shared mapping contains zeros.
 >
->    18:38:39.513957 xhci-pci-prom21 0000:0e:00.0: Resetting device with slot ID 6
->    18:38:39.514226 xhci-pci-prom21 0000:0e:00.0: Can't reset device (slot ID 6) in default state
->    18:38:39.514328 xhci-pci-prom21 0000:0e:00.0: Not freeing device rings.
->    18:38:39.610742 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611045 usb 6-4: New USB device found, idVendor=045e, idProduct=028e, bcdDevice= 1.10
->    18:38:39.611089 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611204 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611311 xhci-pci-prom21 0000:0e:00.0: Can't queue urb, port disconnect or link inactive
->    18:38:39.611415 usb 6-4: unable to read config index 0 descriptor/start: -19
+> Sounds to me like something you decided. And you're changing the behavior of
+> an interface which might not need to zero the memory. Instead of adding the
+> *choice* for callers of that interface to make and not touch existing users.
+>
+> Or better yet do explicit clearing calls where it is absolutely needed.
+>
+> So no, not what you're doing now.
+>
 
-Hi Saad,
+We discussed this previously. The zeroing is an intentional API contract
+change based on that discussion.
 
-Thanks for the report.  6895dbdc19d9 is my patch, so I'd like to track
-this down.
+I initially tried making zeroing caller-selectable with CC_SHARED_ZERO,
+passing the flag through cc_make_shared() to set_memory_decrypted() [1]:
 
-That message comes from the check 6895dbdc19d9 added to
-xhci_urb_enqueue().  ep0 gets EP_DROP_PENDING when it halts while xhci
-thinks the port is disconnected, and new URBs are refused until the
-device is reset.  7.3.7 set the same flag in the same case, but left
-the URB waiting instead of failing it, which would match the 5 s -110
-you see there.
+set_memory_decrypted((unsigned long)addr, size >> PAGE_SHIFT, flags);
 
-The first refused URB is logged before "New USB device found", so ep0
-was already blocked before usb_new_device().  For this device that
-request is most likely the device qualifier read from
-check_highspeed(), which a full-speed device normally STALLs.  What I
-can't tell yet is whether the dongle really dropped off the bus at
-that point, or whether ep0 got a normal STALL while xhci still had the
-port marked as disconnected.  The lines that would show this (port
-change events with PORTSC, the transfer completion code, and "Reset
-and clean up ep0 slot 6 after disconnect") come from xhci-ring.c, so
-they are not logged when dynamic debug is only enabled for xhci.c.
+The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
 
-Could you send the following?
+You would also notice that, by the end of the series, we have very few
+code paths calling set_memory_decrypted() directly, as we move
+allocation callers to the higher-level alloc_cc_shared() API, which
+zeroes memory by default.
 
-1. The revert test Michal asked for.  In 7.3.y both commits need to
-   go, the follow-up first:
+Having an agreed contract at the API level lets us remove redundant
+clears. Otherwise, callers needing zeroed shared memory can end up
+doing:
 
-     git revert 66d22556db97 9101e54f1b5c
+alloc_pages(... | __GFP_ZERO, ...);
+set_memory_decrypted(...);
+memset(...);
 
-   With both reverted, the xhci code matches 7.3.7 except for comment
-   fixes.
+[1] https://lore.kernel.org/all/yq5aa4p82sqt.fsf@kernel.org/
+[2] https://lore.kernel.org/all/arOspFxWZ1DjgcAr@arm.com/
+[3] https://lore.kernel.org/all/20261116140259.GL2532299@ziepe.ca/
+[4] https://lore.kernel.org/all/CA+EHjTywWTaKLtM6OPF_0ETv29-m8JsHdvF3BeW9Xa=h713eEg@mail.gmail.com/
 
-2. Complete, unedited logs from 7.3.8 and 7.3.7, using the same USB
-   port on both.  Unplug the dongle, then as root:
 
-     echo 'module xhci_hcd +p' > /proc/dynamic_debug/control
-     echo 'module usbcore +p' > /proc/dynamic_debug/control
-     echo 16384 > /sys/kernel/tracing/buffer_size_kb
-     echo > /sys/kernel/tracing/trace
-     echo 1 > /sys/kernel/tracing/events/xhci-hcd/enable
+-aneesh
 
-   Plug the dongle in, wait about 15 seconds, then:
 
-     echo 0 > /sys/kernel/tracing/events/xhci-hcd/enable
-     dmesg > dmesg-$(uname -r).txt
-     cat /sys/kernel/tracing/trace > trace-$(uname -r).txt
-
-   Please send the whole files rather than excerpts, compressed if they
-   are too big for the list.  On 7.3.7, the output of
-   "lsusb -v -d 045e:028e" while the dongle is in XInput mode would
-   also help.
-
-3. A boot of 7.3.8 with usbcore.quirks=045e:028e:i instead of the :g
-   quirk.  This skips the device qualifier request.  If the dongle then
-   stays in XInput mode and xpad binds, that request is what sets this
-   off, and you have a workaround until it is fixed.
-
-4. If it is easy for you, a kernel older than 7.3, for example 6.18.y
-   LTS.  That would show whether the first XInput enumeration also
-   fails without the v7.3 commits listed in the Fixes: tags of
-   6895dbdc19d9.
-
-Thanks,
-Yiyu
