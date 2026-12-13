@@ -1,115 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797169098;
-	b=buhbjYXbE0Ppg8PttfQ/mYEHvNMuXH2AwObBRS/UyBu2ycP4CazBVumTFyrrRsk+WTNl
-	 Wqzo09jPmll+Ta6PQwO1WNa6wFODzMiWPC4JUJUv8hzbQooDXvG10R73HPd4s39C2nUXQ
-	 vMiX4LhW52F45aeObw/YIL+bsnXeAyL8v7qWkcGA5cfAyCEXhLSR9A1yS+OnnGX4a2xgB
-	 qcLqEb7LPPfqSCzbD1LfnIR3ImiKZnHfYTAWiGZtVUW3TpJBDV5AYY/ja/2FpEeeQbeLT
-	 KSE/YiYONqncoo1qdPD+/XGI1/6uMqYU19S6QRwVWiVPyrr7ckdwPIPw20hol4qVKYA==
+	t=1797186664;
+	b=C/E57zaoM+MIi9xyV4o5Gp0hqK9eXja7GZnzsNneXlyQ5gJJgYVMnVuA/ao9QqjyGhai
+	 AVDsnDyx4+Xnm0bLXCKNXwIjR+8QeGxrQcA+eDOkKUhi3KMk4F/IWeWRt8lHRG1bEZfo8
+	 Zd6iUk0tTtRSbUNnEUXHjjGbCWVdAtWRcpgI+bR4ic1AiVk84NNPi6c5iZamHvkFO+Byg
+	 f3rBvM6s5k7hwtcpXL1f3g8+CH5Ke7l5qOwIGEUQ4szEP/GZ2ozq+ouNXJdx9yQMr2oUu
+	 DlTSG3l34+g9EDCyaDKm5iyz/ZCZU6GDX+kOAUPsJbbzAhA27LfHrunrFn9URx4g/Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797169098;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=;
-	b=Vh7dLHkhylyNHwgnHi4nUKDvpUy69KrI1BHI7zIIfB2zI7HgYaupCvGhpm6sRKuOprL5
-	 FDgcuzYwkjjKptBMLCBVjAjrPLFv7poSNzRbNnESOZviLnJ01cSWjBAedrEFsQ4nDx/vv
-	 Yxf5ChGWY+hRwRbapCmrZrynU9QNoq4/tea9EcJoVAgCs+zGBN8tCqtrZs8SNrog+WxsY
-	 zhMuhxRzSzBoQGVqhpLIbcLPM77uOT3n3IKCOtbMOTejze9GhLZJPPsG9r+M3ENwTtilS
-	 DuBvcooMdB5UnNETkAijKAe3oGyi1KGAVTxhFA5guhIVSpjTySUXO9ei+zekXzSxKRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797186664;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=8HycYvpLtrLW3Om0pWghaIBpGwhihmBpG2j4aoNIuiI=;
+	b=OiyQbODY4LVs5lQOLcioPtV8wPpvXko5H+WSrcgFpdmqFMRls3EPt1kdp9zO+7k6tf+c
+	 F4Z+JkTweK/7usKOG4KaWznQSGFZlPwt6NyHUJn+e7ekb9TqSwNIJDJeh3jyxRUx3ZFKC
+	 lHTZYbt+XiueeKCI35zwVwhPNmp7KYyOkgXayG0+OuN8DVTqTHDtW6uf4PzFF07tzkPAP
+	 L8HGaVYxQQyIprB8sbrKrSmHOvoHRrcDNHgQE424XT5txSD8s6heR6aFy30YD+uS/vuOP
+	 jSvuoAFps0+y2NGSbaL59Lr3IeiTaEry4agFXxALNjAK2auhEygW1SHNPBVZxkX/LEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L33BGTfI;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dQn5zNa4;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA2D6606A329
-	for <patches@lists.linux.dev>; Sun, 13 Dec 2026 13:38:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA2D6606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92868606A31D;
+	Sun, 13 Dec 2026 18:31:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92868606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=L33BGTfI;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=dQn5zNa4
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfout.stl.internal (Postfix) with ESMTP id 3CF421D001E8
-	for <patches@lists.linux.dev>; Sun, 13 Dec 2026 08:38:16 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Sun, 13 Dec 2026 08:38:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797169095;
-	 x=1797255495; bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=; b=
-	L33BGTfI0Sbk3AIaLpiiwNUApQp2Fyg2N277Gyce9qdWygL1uOds+I+pu/fo8Ypr
-	vCX5obEohtCLgYnBn0wH7r546fcweDFVaoLxKb3cMf+nvemtHue/lTagmpp7D+RD
-	a+h1B79qKsQonDE7gWcT4wmwyC7eNmXVptj15gYAbRE9/kETPZ07YUTAZbXvge9H
-	p6qNWmN2yhcv75SUqWRPqmJotX8FuC9p1/KSd20wMiXNKsN8cJ5ZPJ/+hlDoXO+z
-	FrpdMUd5T5mRW8zxRyl8mjC2coRJNO5eiOi2qHeNobe4HHe/ScLGCvNz4/hP9bUx
-	v2phZVLOcUbo+z6eWnTYIw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797169095; x=
-	1797255495; bh=8INCZkqwuAiEHtqMXm+dwAn9eFlEL1VKNOEAgLBILzA=; b=d
-	Qn5zNa4/OAZMogq1Hu0YIq60RYLRalBfdXzCoSueGf3X1GUrib2U5s403zPZj46d
-	uGLrbr+BUOjGxLp1MydlRRrZe8c40LXdRYld9wAsTqnYups0NfZuJCQORo2d5Fik
-	AZANRiju6kMNjyjpOhKBf9RGY+tphm3M7hIDd/HLR4BT06N7gQ/gimhKgdonrXBr
-	SnMFg5Djx4IslQDU+HiW+Zt7upTNE4A7gprv9vCUzcWa/xEdry3UJ7IMhoJ2MHS4
-	Q5xl1ITP86gqhvipuYJHwXS9FIWKyrpwA2Drd17GHBXvR9KX5AogCtEinp0UC1WA
-	u89Ah6jUvlPgiE/CBdwiw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797169095; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHBhdGNoZXNAbGlzdHMubGludXguZGV2Pg==;
-	s=fm3:rsa-sha256:QA6yoJ4Fs+F0VIpMNX7M6NtYHFd+S2ZKK+SzJCkEX2WhzG+
-	+ZVV4LiOCfxpgsMDmrS1GHMGNbvFGD02kyy1qgbWGkjwZaQQ6tX287z1yIfUkBQm
-	I8C8MH6037JxRtCaVxI7AJ0RW+lgG8DLgZrtpPiwx6lQhrq4sOEY1DDh79EC/Ity
-	4/sOegeNGbeIKHkblYXnINdaUjl811qD1l3ZMQ4P2lj+Uy94kZ73FBGh+3MXCbNP
-	te0VNvIFGZjtlglfqoLM14FpAuSXa7O5vx2JgpfLzTyA4/8RJrWm/64msDDBdhvu
-	SYONjgjsSA+MzbYtjoIdzJcu+GEwCQhpgy3rxlw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:xBLpLnyq2Okp05SzkX4KpSle4K5YaZTG0hDOFxdgsWo=:f1Nr9yQtHXhCK/n+R2CGzsOjF6zNOBkVm7qabiCML70=;
-X-ME-Sender: <xms:x58ea4fHRC1us9JxlTKIRuuG2_oQFO6jl2FAlpqx3W3sTFHVMCrqPg>
-    <xme:x58ea2GNA_CSkA8yt26DX3Hmo1GGz0OqQ4q7F9n9lyB-WggE7uu-2pB4RZKF8GL1X
-    lQ5QjyehKj2SHqIrlAyaoR3s133Aw5MLs8mOaO9Gs1iC7zdzqyuMEcL>
-X-ME-Received: <xmr:x58ea1A_CN8-NcSEoxkeVqcI4Bl6Zq4YThnkvp7S9-RXnm3zwPRIXPGqAyE5pyohEEeJc7igiRyVdvaZNwj7IDqsrJ9GXZ4G>
-X-ME-Proxy-Cause: dmFkZTEHMiFGB3OuTdLNvBYa2J8ZtzVYOHU41JTJM/vEMuS4kfKxUhFbCcSLaAYQhUNKK+
-    DOUNzMzWkjVC/RrSm6iBAMWH/vUyCYJj+lHHaMUiuhcJfogILnKVUsOieFmrZkl3FYogS8
-    S+dpeTGMFLrwZZ5lvpzIrGHpH018HUTTM4sMQMAqDOkmA2Umhyu/u1+FBf9q5k92g8lHIu
-    36X7J6vDdPjuMlTRntVAw263sBxW+fjXIbFuC80C7Aecv0eNlA/9V7nzW3EC5Spxkp6SLj
-    iGA9C6mUXZI3EsMMxbQbQsTQnZxostyClnEwHKYd1rVy2WaPm/rgmvkQo4KEgwsHeci2Jd
-    bkjDBfTDeCOYxARjkkAhCqw5RFt+RmuKHez5CnCSb7Ov1j1UIMiu8ygmh0iWOaxe8QT3aD
-    SWOJ3enLgmfAnql1cEpIk0mYalKL8mmiuAL2DLDc+znm85uIrZBybZCq9wHFYmBAVc9M7+
-    tWv7zFQ/UEUqmsJ4h/NrbJcTOKJWA+OMsqx9aZj/yQePsDnVV4qE8uWCkwwo5eVl1rUvc/
-    EwG+WBhv85WJxmyylmCvGkVb/jJbSrDdUdvzxJinwz7yZRfVyt+Hhq3NL5ua5YRZ6y2jgU
-    VD4Ku1cjcO//u4lN3eZH1iYzWfCbdOSGlKC7gpL0vmizfWBo8V9cJyhq10KQ
-X-ME-Proxy: <xmx:x58eax6_l3BWp7OkIOpN8jxSjwl-hfbTgCJg1In8qNLrVVU4GvZDOQ>
-    <xmx:x58ea8kMZfXGKiLBAJMkC2rx-_mOYkXtUCiIN2yANUVsqjOPSFxTFw>
-    <xmx:x58eay6eKh0JQ3lWNwx7MG9bFtHSXMeafJ0Pcumr35aQaSFo-aEvwA>
-    <xmx:x58eayXPdHVomeBd5f5bLDrLyts4ntaWvsL2ANCG1QtujSC71dYM4A>
-    <xmx:x58ea-zZVrSn0OdPLQNPbm_P1L-2DqHlhCH4i7aO1z5RFr-OIfZ3xule>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Sun,
- 13 Dec 2026 08:38:13 -0500 (EST)
-Message-ID: <896b9590-0887-40c2-ad01-36fab40137ab@pobox.com>
-Date: Sun, 13 Dec 2026 05:38:12 -0800
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XBqT4J41
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CAEFB143D;
+	Sun, 13 Dec 2026 10:30:59 -0800 (PST)
+Received: from [192.168.1.148] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2C9FE3F628;
+	Sun, 13 Dec 2026 10:30:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797186662; bh=FgvK1MARFJHuwAhrAwGIbEh4kUui7t48Su+xQYFfX+4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=XBqT4J41o3A9N9s9w+eUk5T1UEWr68MrFHv7e7AvcZQwn3y8hojX1sJm8xyGJA551
+	 Y+ANcJnbGgSwQ2iDGckVrBuIeJv2uwaaalDIcNupQeN53B10Drfpyduf1Kq6L7b/cz
+	 3Xu2epSJ/xYHm8u22WVr9A5xbwBjD3UIKSHElEm0=
+Message-ID: <80a46aba-0883-4115-8feb-d31280416653@arm.com>
+Date: Sun, 13 Dec 2026 18:30:53 +0000
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -120,50 +54,86 @@ List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.6 000/497] 6.6.165-rc2 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261211105158.476393655@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261211105158.476393655@linuxfoundation.org>
+Subject: Re: [PATCH v11 07/23] x86/mm: Clear memory after successful
+ decryption transitions
+Content-Language: en-GB
+To: Borislav Petkov <bp@alien8.de>, "Aneesh Kumar K.V"
+ <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+ Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+ Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Will Deacon <will@kernel.org>,
+ "T.J. Mercier" <tjmercier@google.com>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
+ <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>,
+ Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
+ Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+ Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+ dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+ linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+ linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
+ patches@lists.linux.dev
+References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
+ <20261202095446.2029567-8-aneesh.kumar@kernel.org>
+ <20261209064954.GHaxj6ErRX06c_GdtI@fat_crate.local>
+ <yq5a1p7qud3z.fsf@kernel.org>
+ <20261209160359.GAaxl774VMtTFOAMH-@fat_crate.local>
+ <yq5acxr5ra33.fsf@kernel.org>
+ <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261213064059.GDax49-y9e7DeVAymZ@fat_crate.local>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
-On 12/11/26 3:05 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.6.165 release.
-> There are 497 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Sun, 13 Dec 2026 10:51:03 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.165-rc2.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+Hi Borislav,
 
-I tested 6.6.164 + stable-queue as of commit
-9b23eebc5a2dcc7b14acaec93002e5f32512064f ("Fixes for all trees"),
-the latest as of this writing. This includes the changes that
-have been made (so far) post-rc2.
+On 13/12/2026 06:40, Borislav Petkov wrote:
+> On Sun, Dec 13, 2026 at 11:33:28AM +0530, Aneesh Kumar K.V wrote:
+>> The followup discussion suggsted always zeroing in the backend as the
+>> simpler approach, with a separate API for content-preserving sharing if
+>> needed.
+> 
+> What about those who do not have to or do not need to or want to pay the perf
+> cost of zeroing memory?
+> 
+> We don't shove mandatory and unnecessary perf overhead down the throat of
+> callers no matter how much you talk procedurals here.
 
-Tested on my Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
-Working well, no regressions observed.
+Agreed, unnecessarily penalising valid users is not good.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+> 
+> Yes, it should be a very simple explanation why you absolutely must clear
+> decrypted memory unconditionally. However, all I have received are some
+> handwavy pointers to some threads...
 
--- 
--Barry K. Nathan  <barryn@pobox.com>
+But doesn't he summarise the discussions in those threads as
+
+"The followup discussion suggsted always zeroing in the backend as the
+simpler approach, with a separate API for content-preserving sharing if
+needed. No in-tree caller requiring preservation was identified in that
+discussion [2][3]. We can add a separate API to cover that requirement
+when a caller needs it [4].
+"
+
+And the threads are for your reference, right ? Do you have a user of
+the API that requires it to be preserved ? If so, please could you point 
+? For reference, pKVM may have a similar requirement, but was decided 
+that it may be added later. So, it is not that it will not be added,
+but it will be added as the user comes along.
+
+Suzuki
+
+> So NAK.
+
+> 
+
