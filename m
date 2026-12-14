@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229160;
-	b=yavfM4Zp7RQdWfs5fRWgpxCeUA8SytQbMa8adR+1cZADuSQOv84skhb2/0yACWzXrzZF
-	 PKLhLoVJ54r1+/oSzWNCvx4wmKIkN6uct2QiUwlGu1ghTLdwVZubMMoVRaMaDOkYV77pc
-	 e9bhpY66MXhalWCiNuJ3OwVOFQI5BpsIqmsPuqD8ECkpeLEoEc2G7yoYB/kCbVsJn4TNr
-	 nmGL5dcw9rMWWgyZO02DCuCJca9M5FjNku82IYnbAl3PL6tbpdyP9adKkBMJx134MKaJz
-	 5INyjeye1zG7vgufU7UTZxABzGaaa4Ke3Z5EzsklwKcGWok7dsVXjYO1tbjTfg8o8qg==
+	t=1797229682;
+	b=nI4D6c+YpUmvOqk3CTSEaV15Mg/W4at0zKw9RO+pzxsdTmeiG2cIlVdBy3oFXRwMxR7z
+	 f3EvQeOtsna2QDr7wS1VBpw1iSXZZAqBc38T2Z8O42PcNWkk4nR+rlVISxCYypmx7lz3R
+	 5RdLLiFX7c21L3upE0NfuDYYRvAWzNW2PnWh/NrYIx6gh5xWcjQzMMzoTmoj1FdTuTYrp
+	 tzVP+TRZ2EVWyD0dOq/slz1wb10z02caYoy799VSCeTcmDU3c7HhIBrgO1gwOA7UE4Lfn
+	 wka7xTwdobHHyNrm5VXH1uEEW8cnAi+F1/W9D43KTokxVOb+f4Lzk/1shTNNJslSTHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229160;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229682;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=SjfAfSbii90j18EW+KknD+qoIrhPvrWq4PjiWjjLfRU=;
-	b=qEj28bMxZ/GBNNxaq3um2cfbImXSE7HmrJGwiHz0aT+oSxwrKL/U8J9F9iP/k5Yg0m9Y
-	 fsoPYd/P9NReumhEPh1agHplBnI5Aru1muqxpVR+NyENAJb+2xVUg0xrPTFp8KDzhdlbQ
-	 VElKKkJpKuTVCwfArm96zDo9rwAlkVR3FsX+U6PpEp2zcUFHJDkOkpsYmIVces3KX/wCb
-	 MTexL4QUQENw1KnMk9ZWCkvZEq3gARXV3gQkqcEnXKr8dZCTVYH+PAT1FW0yitfkI64PM
-	 myfMNR1ZXNj4sTAc8Oy+3SMWATUcEuSt6WexuSddsFSZYNHbxQcUlENxGgACQdU4SqA==
+	bh=msuuqmLzU5CSMRSOKWrT5GK+e7zQeLrmNupKgH6rDmE=;
+	b=b75ERx4wd7eKfudYLKGHr5fGqQswVrnfuKhK/vvuOIp6bt0iyPI9IY65IR07OkP0o/oj
+	 5JNvFIt32FHpTUqL4rnIX588O2vubZMcaKmHhtWSD9tYcDZRiFAW2pUdfAtp1FZUmRktV
+	 3jUQ+9iauziKJiHWIN8WrtGaXaHYpR9b6hHKnC7EgBoAPC1ExIHOpmnZujhi0+2b5FP0N
+	 EZL9lQwOGzrCSoCbs3C3HlUqj8K6qBbbLGUvTRpoWMXntKLEQaOHZmPTD2De0ZxLHreeZ
+	 wfe7qKNKPK8n3DGiQHfR0LlkeYTxJ0L9OzDBcyYFcj6vkfJByxUYkoxps0xvqFvAoBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="PpF/CSo1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNdyNKl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E5CB606A31D;
-	Mon, 14 Dec 2026 06:19:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C25606A329;
+	Mon, 14 Dec 2026 06:28:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PpF/CSo1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93331F01564;
-	Mon, 14 Dec 2026 06:19:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TzNdyNKl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E94C1F01563;
+	Mon, 14 Dec 2026 06:27:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797229160;
-	bh=SjfAfSbii90j18EW+KknD+qoIrhPvrWq4PjiWjjLfRU=;
+	s=k20260515; t=1797229682;
+	bh=msuuqmLzU5CSMRSOKWrT5GK+e7zQeLrmNupKgH6rDmE=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PpF/CSo1yHeplSWDjkPJdMgqUnUv8lhx1qN9xKAPP5el5VehAHnOswXaTnlXkuWGe
-	 V+qb0IVoQjB/uMVcYnp+eEU39KtOQz45rRD2rKPzi/oIGn30QgkjXuwYEXv/81zKJp
-	 3bTARvAhu4Eftu1j1SkbaIjmd2IkGHCuUgi52aybGjkFVcObe5O0KOVBOFOR18dz2Z
-	 vsMef95HVH4MEbRQzKdRclH4Gz26k27HKV8ByG/cs9XQ8RDPz/5652ht6PRlvpwyhJ
-	 uTfoB79JtnkzcudphzYKHMtHhTMSgFghVuamqFUPb+Pfx+siRnrr0C+AcZPswtvgpL
-	 05BUcOBAk707g==
+	b=TzNdyNKluGJlgg228N8iy3BlQLBSl5WLqw0BMuSctaO8eXqDn0nAFQOFcROqdht1v
+	 SL6gJHvDYJLOiIuSPEh7/6MlK2MeZO6P+sgGAEyH//FvsiASA0+cqa1P02Jcj/n0TW
+	 OCkHqVwjKIoV2YeqDZW39BPX2QA49xu83Qn9Hvrfq7Tw0RmdEy1+T+UpiArGa70BxE
+	 XW5/HCn3j6ra+XfPXTWdU4Y4ZkJK4Gw6XE+R7qA8owBESuivyyCIgrulnZbSciNB45
+	 qJc5eIaETgunJ4LFQ13oNnT1jyzdQ/C2rX10HMspP4g4y9tDElQDYYvuLk38K+gq3J
+	 oNJOYr1pPRYKg==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 To: Borislav Petkov <bp@alien8.de>
@@ -93,8 +93,8 @@ References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
  <20261213221307.GKax8YczYovPlxZEIw@fat_crate.local>
  <yq5ase00344m.fsf@kernel.org>
  <20261214061158.GAax-IripWzjPJIycu@fat_crate.local>
-Date: Mon, 14 Dec 2026 11:49:03 +0530
-Message-ID: <yq5ao6ao2xm0.fsf@kernel.org>
+Date: Mon, 14 Dec 2026 11:57:45 +0530
+Message-ID: <yq5ald5s2x7i.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -109,17 +109,34 @@ Content-Type: text/plain
 Borislav Petkov <bp@alien8.de> writes:
 
 > On Mon, Dec 14, 2026 at 09:28:17AM +0530, Aneesh Kumar K.V wrote:
-
- [ ... 25 lines skipped ... ] 
-
+>> I took another look at the arch/x86 callers and identified additional
+>> users that do not need zeroing. I am updating the series to preserve
+>> their existing behavior by switching them to the x86-only
+>> set_memory_decrypted_nozero() helper.
 >
-> But I'll take a look at the whole set applied to get a better idea of what
-> you're trying to do.
+> I think your whole API design is backwards.
+>
+> The function is called set_memory_decrypted() and not
+> set_memory_decrypted_and_clear_memory().
+>
+> If you want to have a function which does both, then you should call it
+> something like:
+>
+> cc_decrypt_memory()
+>
+> or so, which does
+>
+> 	set_memory_decrypted()
+> 	memset()
+>
+> and not redefine existing interfaces, like I've been trying to explain for
+> a while now.
 >
 
-I have v12 ready to post. It splits the changes more finely and includes
-some of the x86-specific changes I discussed in my previous email. Would
-you prefer to review that version, or should I wait for your feedback on
-this series before posting it?
+The reason I avoided that approach is that we would need to add the new
+helper to all supported architectures, and there would be no users of
+set_memory_decrypted() outside x86 afterward. If you feel strongly about
+this, I can use arch_make_cc_shared() as the architecture helper and
+update the series accordingly.
 
 -aneesh
