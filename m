@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441804;
-	b=SkxsHMHd+LEqfh7WEtQa3OFoFnRN2LHiJ+gVS8yayHWqhxF2vvW1qSKy7S2GoJbe1A/t
-	 ezl/MkeQ1ZR9rM7E57dHsSuEZHSuwqPzX6urjLxWLBmfVgn/1o5ds5lMPdhvSciFAOvPT
-	 qGI3I/kXCUiv+iZxJJ2GX6ke+td+dsyVeAZHoYSUsrmW08bPQLr5jxUS1HdUNY5ROOGrk
-	 GOUj3FywsCGhodknBB8APGo3cD4uxn4L+34RyUG7DNl0l3234mzIYDjRtVPxPPsEHJVz2
-	 qxrqXCHqF5KX7xmLlQtGT/ewhBxxwLibPZhn50e7/W+OSHYSVxtxTE4NlVqwIpO1Mxw==
+	t=1797441807;
+	b=GHPGLeegrMmnVFGe70Zvr7w96d8ciDcYVIXTr+r/HZu52qe43nsjt/hRRkpZCVYboGnM
+	 PRr7JRzww9DEmQbh5Eh68FCaRtK+pjCMW3TmSke4n9dmoH1bn6xqTApKnYdF6OdTCfWAe
+	 NhyIhH+lCjzpNULiEseUBj0FNSY4RQdtE/dBz9CvxijXnlnklT/PM26gRAOityQ5IPKaF
+	 DDz62cesqOWdLrBCHrwID1gfKeQmQ+pRWtvJzyr143KYjjpwURofGevUCrwSkgvv2W4G6
+	 f7SYoqb18Q33UABxKbSxFbAi6m4RXkzD8K324FvyUyzcw1xtlRWGqHgHXzM+CU/Qc8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bM4W19ihWp7dcvMQFTcreQXxutwO+dA9zLqHXKCZKdo=;
-	b=T9+XqwS/Q5sBxlKlPSGZGOZEOFK8nm+U29nH3sTqC9t3rbfF+mCWt5E7bKe96dlRnFGW
-	 0y76T4FGDLH7AZ+0OlNhWvXuskISBT6GVMrvUk8sXgItJoUtfuWF5ij3ja7/3pAgZQOxG
-	 IxwIB6WEfboa1v7+ybV7rUSrDhbe3A3RJnlwYWfHOEUqeFTDIr86xyfDmcPbQDnmGtpr2
-	 8wutjl+Qcl8X34d4WGqnl6a8IDd8cZUPy3yqjQyck9yYvgdwuPG2/td7Q0l6dJ7nhC5Lb
-	 huiS4yRIgvLZW48iNGpXW8I1A1RS2htb1l1n/roADU88O+tSwZp95pgiAZzw0Nwd/6A==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bnfA4/bnyVteqdXj/pEzGJtoElPYppIlBCA7TnG8OW0=;
+	b=gwsRFiXqTwByO9wUxYks0kLohUIFW4Z+wWyDmETvKkuxPLcWax5A1xXUwPzlDTZo2f9E
+	 +rFclnqfepdK3S3O5oBRs/NGhHWZnaiNzWl/hARiBVpZByw0rvv15lbYiiLdsn7H848gt
+	 xwtIb/kB38GRguyTcYpLkIXlwvcdbOGzV1FwBbb7OlPescTvtxu1Sw3nXGS/26TTrPyZl
+	 JlelGK0HPu0KLjTaBT61j6JEDTeGr3RMG16tjXITB3FnzNRJAjTLuzuCnJsToKK1x+WwL
+	 fPoLwPVhHgKW5FgSgCY6UNbUcTU8r94VbxAwDVVwdNnFUq4RyBoVoayKKJpix8Odd3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xy7RZVgW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n+xNQ6HH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2AF606A31D;
-	Wed, 16 Dec 2026 17:23:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAF2606A31D;
+	Wed, 16 Dec 2026 17:23:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xy7RZVgW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0C201F01562;
-	Wed, 16 Dec 2026 17:23:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n+xNQ6HH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E0211F01562;
+	Wed, 16 Dec 2026 17:23:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441804;
-	bh=bM4W19ihWp7dcvMQFTcreQXxutwO+dA9zLqHXKCZKdo=;
+	s=korg; t=1797441807;
+	bh=bnfA4/bnyVteqdXj/pEzGJtoElPYppIlBCA7TnG8OW0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xy7RZVgWa6gdjKZsOzK4zYnKUrjdjg951WckzgQlZVz93wJ411QI/BUMfdpOPqyDn
-	 DITUg6lvAQHrOSSYhJU6Iq0nxbo2OOWCAmATeUuHyC8C2xeOZ0Oh4PctJgSJX9BYf+
-	 pirLhEpZ2xj+DgN+2UQza7BhUswvFr8/bTpg6vF4=
+	b=n+xNQ6HHSfsjcmrTqS35RPsqjZ10AohKvV3mrm5PLkh/4mhaKd/Kjf4mfRUzhwxpJ
+	 N7OBrQoB+LBPQsRNdaG3a97syu+kcJakaQytEA8VOfBhlj/fq4HvOeniLLQGfYiOtE
+	 Yp4JDhNZk5UqKzbLSv4FlPn9Zu+wBBaFtW1i0PXw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	=?UTF-8?q?Petr=20Krac=C3=ADk?= <petrkr@petrkr.net>
-Subject: [PATCH 6.12 548/747] usb: cdc-acm: Restore CAP_BRK functionality to CH9102
-Date: Wed, 16 Dec 2026 15:50:18 +0100
-Message-ID: <20261216145320.569365385@linuxfoundation.org>
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Ivy Lopez <skunkolee@gmail.com>,
+	stable@kernel.org
+Subject: [PATCH 6.12 557/747] usb: gadget: pch_udc: Disable VBUS work before removing the gadget
+Date: Wed, 16 Dec 2026 15:50:27 +0100
+Message-ID: <20261216145320.778303285@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -61,45 +63,81 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Petr Kracík <petrkr@petrkr.net>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-commit 9479d2eba502d4fe3d895a155bde5cec2ee783fb upstream.
+commit b5ffda46ae0d8713963dffdb1caac82275edc3d8 upstream.
 
-Like the CH343, the CH9102 (1a86:55d4) does not advertise
-CAP_BRK. Apply the existing MISSING_CAP_BRK quirk to restore
-communication with DS2480B 1-Wire adapters.
+The GPIO IRQ can queue irq_work_fall and irq_work_rise, and the PCI IRQ
+can also queue irq_work_fall. Neither work is drained during removal, so
+its callback can access the gadget driver or controller state after
+teardown has started, or the device structure after it has been freed.
 
-Tested successfully with DigiTemp and OWServer on Linux 6.12.117.
+Disable and drain both works before unregistering the gadget. Disabling
+also prevents the IRQ handlers from requeuing them while their IRQs are
+still registered. Initialize both works unconditionally before requesting
+the GPIO IRQ so removal can disable them even without a GPIO IRQ.
 
-Fixes: 66aad7d8d3ec5 ("usb: cdc-acm: return correct error code on unsupported break")
-Cc: stable@kernel.org
-Signed-off-by: Petr Kracík <petrkr@petrkr.net>
-Link: https://patch.msgid.link/20261202-fix-ch9102-break-v1-1-ff254915e57d@petrkr.net
+This issue was identified during our ongoing static-analysis research
+while reviewing kernel code.
+
+Fixes: dd63180b758d ("usb: gadget: pch_udc: Detecting VBUS through GPIO")
+Fixes: 637b78eb31e0 ("usb: gadget: pch_udc: Detecting VBUS through GPIO with interrupt")
+Cc: stable@kernel.org # 6.10+
+Assisted-by: LLM
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Reviewed-by: Ivy Lopez <skunkolee@gmail.com>
+Link: https://patch.msgid.link/CAGEsz8GQR2vJ8ddedaLg=Yq_RoeTxgoXTQ4-QS8mJpDXNn36qA@mail.gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/class/cdc-acm.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/udc/pch_udc.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -2078,8 +2078,9 @@ static const struct usb_device_id acm_id
- 	.driver_info = IGNORE_DEVICE,
- 	},
+--- a/drivers/usb/gadget/udc/pch_udc.c
++++ b/drivers/usb/gadget/udc/pch_udc.c
+@@ -1373,6 +1373,8 @@ static int pch_vbus_gpio_init(struct pch
  
--	/* CH343 supports CAP_BRK, but doesn't advertise it */
-+	/* CH343 and CH9102 support CAP_BRK, but don't advertise it */
- 	{ USB_DEVICE(0x1a86, 0x55d3), .driver_info = MISSING_CAP_BRK, },
-+	{ USB_DEVICE(0x1a86, 0x55d4), .driver_info = MISSING_CAP_BRK, },
- 	/* CH347F likewise; not its vendor interface */
- 	{ USB_DEVICE_INTERFACE_CLASS(0x1a86, 0x55de, USB_CLASS_COMM),
- 	  .driver_info = MISSING_CAP_BRK, },
+ 	dev->vbus_gpio.port = NULL;
+ 	dev->vbus_gpio.intr = 0;
++	INIT_WORK(&dev->vbus_gpio.irq_work_fall, pch_vbus_gpio_work_fall);
++	INIT_WORK(&dev->vbus_gpio.irq_work_rise, pch_vbus_gpio_work_rise);
+ 
+ 	/* Retrieve the GPIO line from the USB gadget device */
+ 	gpiod = devm_gpiod_get_optional(d, NULL, GPIOD_IN);
+@@ -1381,7 +1383,6 @@ static int pch_vbus_gpio_init(struct pch
+ 	gpiod_set_consumer_name(gpiod, "pch_vbus");
+ 
+ 	dev->vbus_gpio.port = gpiod;
+-	INIT_WORK(&dev->vbus_gpio.irq_work_fall, pch_vbus_gpio_work_fall);
+ 
+ 	irq_num = gpiod_to_irq(gpiod);
+ 	if (irq_num > 0) {
+@@ -1390,8 +1391,6 @@ static int pch_vbus_gpio_init(struct pch
+ 			"vbus_detect", dev);
+ 		if (!err) {
+ 			dev->vbus_gpio.intr = irq_num;
+-			INIT_WORK(&dev->vbus_gpio.irq_work_rise,
+-				pch_vbus_gpio_work_rise);
+ 		} else {
+ 			pr_err("%s: can't request irq %d, err: %d\n",
+ 				__func__, irq_num, err);
+@@ -3012,6 +3011,9 @@ static void pch_udc_remove(struct pci_de
+ {
+ 	struct pch_udc_dev	*dev = pci_get_drvdata(pdev);
+ 
++	disable_work_sync(&dev->vbus_gpio.irq_work_fall);
++	disable_work_sync(&dev->vbus_gpio.irq_work_rise);
++
+ 	usb_del_gadget_udc(&dev->gadget);
+ 
+ 	/* gadget driver must not be registered */
 
 
