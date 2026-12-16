@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439626;
-	b=pQoM2SBLL2BWsn0upfrBEnFUvCSFaPwbk+1RUCmNZC5bR9niiBlqpHvjG2qGaClaoc+G
-	 uj/2iTNz1hI3wuzpr4RCe1kAhq+gNM2zl33onFRxJIs1eVLNsZgtOoOhDcMq33ZXvzxsy
-	 9SvUVg8MP5MRyEaFrxOacl68eQ7rhaeR8Cm/xC4MOPbFyOROlQr48RpSj9N1TcoHNWp7N
-	 hc9KC+MvgqDLbC3ri+Cm7frQOuoXHEfGMd/lHfOQ++wpP6Z4/z/mLSJa618uq3n4QP08v
-	 GPqrijawQSZ5+g1m1zBNKholbJ7Tys6BDTpqbl5ui6WIH5wTCR4eQaSAUip3y7u09qA==
+	t=1797439629;
+	b=HD2t9KArmO41BnLHA9jat3avssJsXNG9iNUwBbnt/Xt01HKV9XbU+jVkzbTwTATN0D6U
+	 m8sammdlZkqZ5/XDceQa2uWJrRTiHMUf6EL0sMHedGs9Oj3RHuo3aeRoaYGYCuOUeIzRb
+	 rcqaeN1RbF9Bv4toKdT0HANO0uHg0LnkQ/zkPcUqdUpmL2D6GvFVFlMQQUnsB+OwQNaaP
+	 6EA1DQOWcXgaDq8e/yfpbpg3i6P9B5TmiQ0i0ikZ9OV/535ISWlCaBWztZ9z4TjYAogSJ
+	 FqmZNOu8mcFDaHOnOVCBtpFcoWS+f8bQmqzw+02cdefU9sdMxk5n8tpbnbdrXDMb8GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HOQyQoAqcJrVdfRdOWbputykjGgQ6UivJwQcskvYWs4=;
-	b=IYPIuBNpJywiJ8cypJUoahakhrD/aZ/j+TIRqNrd5rsSadHR3eDnuY44BjWTD7ciEGXt
-	 aP82cgG+MyWsY/gTPBvq5Mq75SeTVOZIIh1f+TINSeupnBSHkqfLGjW+sQ7ezuaL1v+nN
-	 a5OJtiMg3ntbt8zG21aHrDpsFZPxt/pb+ohaagrPZTCzciwSQjFwkcXKJOakfJSW4e1KY
-	 4I6aMwFnIyCe2iaE+6bs+D4gtjoJUgPYHu9H/BgHBVdm8lipAGae4dnCIzs8WQCvq2vIx
-	 9yItvYOtgXoPUrmGoIP1ob/8uiSAJ4zudxyuRa2ppx5kovGVtM3Y/lt21mUaRivswGA==
+	bh=AQQoN5cFsaAZVmt/LT2ksPS7TV4g1tmbl+QSLnseBjU=;
+	b=MownIXi92/vIgO3FsGpWFJWj56sfPVcNtIvPs4p6fEJ/E/5BuhOqS3D9QISjP+M0MMGn
+	 GdALTgYAldZtv9UHhvFSiRUU2ODaYsghYhP41bR1qOGldvhf79TrMxDfc8cDav77Yps4S
+	 /BDCF2P8N9VbIR7pwkOgJdOCG1CAQBiSx1MosjDgdS7ZCyy1UqNuq8xM2ZX4hzici11Zv
+	 VgHpPRq49NaVL+h3v1POv8TfWNHYSWKubM5ZjNe0wHC/ijGxNyT0WZrJKyKyL4gHjYLsg
+	 VHzLkZ1DuBPPjg3/4hL3y8Jc7zAOZoyhchYI2F7aaangI6w4gdi4+GKMK9IU4VO3ngQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j+bD1wnk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRWqvndV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E2B606A31D;
-	Wed, 16 Dec 2026 16:47:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE11E606A31D;
+	Wed, 16 Dec 2026 16:47:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j+bD1wnk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240241F00936;
-	Wed, 16 Dec 2026 16:47:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gRWqvndV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D74E01F00936;
+	Wed, 16 Dec 2026 16:47:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439626;
-	bh=HOQyQoAqcJrVdfRdOWbputykjGgQ6UivJwQcskvYWs4=;
+	s=korg; t=1797439629;
+	bh=AQQoN5cFsaAZVmt/LT2ksPS7TV4g1tmbl+QSLnseBjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j+bD1wnk2q9ZB46/T+fiNWguPiAh0DVh2HT5molhfztWo4C9cKuBIkullyn08ny5E
-	 fkNfGxV1my7x8vloOfqklJ5Wb4fn4zJSgVySP5nXa1Fa00pENRLWb0xKdD9HAQy3qM
-	 H8IXkzlLjkxrSmRlyxLeZYP0ejUN6Wd/KjtLJw38=
+	b=gRWqvndV6rcYX4rba5anWcAwXAPnOrV0niM20yBm5MqFVDtaaZDymGEhB2UjjG280
+	 u/2e8o+D5QDZlLu8ysFcVE0Xp5q4U0LpHcnotgCc/tZ/N/YLM08YM6Ukyu6DU/ztfI
+	 JBFUoVEJvjdYzU7T5jKT/du7wQ7B0fipGDs3s900=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Valerii Sokolov <valerii.sokolov@pm.me>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.18 757/986] media: intel/ipu6: move busy check to ipu6_isys_vidioc_s_fmt_vid_cap()
-Date: Wed, 16 Dec 2026 15:50:16 +0100
-Message-ID: <20261216145347.065826440@linuxfoundation.org>
+	Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.18 766/986] memstick: ms_block: Fix potential block buffer leak
+Date: Wed, 16 Dec 2026 15:50:25 +0100
+Message-ID: <20261216145347.279492547@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,65 +67,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Valerii Sokolov <valerii.sokolov@pm.me>
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-commit 06ace3d487f622b41f80026414c71c1a3d837afc upstream.
+commit 5f68338613a7f1ec92abbc2f87df1b8bac46d564 upstream.
 
-ipu6_isys_vidioc_try_fmt_vid_cap() rejected calls with -EBUSY when
-buffers were allocated on the queue (vb2_is_busy()), although the V4L2
-specification states that VIDIOC_TRY_FMT can be called at any time and
-never returns EBUSY.
+msb_init_card() allocates a block buffer, but msb_data_clear() does
+not free it. The buffer is leaked on probe failure, removal and
+when discarding the temporary card state used during resume.
 
-Conversely, ipu6_isys_vidioc_s_fmt_vid_cap() lacked the vb2_is_busy()
-check (unlike ipu6_isys_vidioc_s_fmt_meta_cap()) and ignored the return
-value of ipu6_isys_vidioc_try_fmt_vid_cap(). As a result, when a client
-issued VIDIOC_S_FMT while the queue was busy, try_fmt returned -EBUSY
-before clamping fields or computing bytesperline and sizeimage, and
-s_fmt copied the unvalidated user format into av->pix_fmt.
+Free it with the other allocations in msb_data_clear().
 
-Corrupting av->pix_fmt while buffers are allocated breaks subsequent
-buffer preparation in ipu6_isys_buf_prepare(): if user-space left
-sizeimage as 0, the size > vb2_plane_size(vb, 0) check is bypassed and a
-mismatched bytesperline * height passed to vb2_set_plane_payload() can
-trigger WARN_ON_ONCE(size > vb->planes[plane_no].length), or if
-VIDIOC_STREAMON follows, program the firmware to DMA a larger frame into
-smaller buffers.
+This issue was found by our static analysis tool under development.
 
-Move the vb2_is_busy() check from ipu6_isys_vidioc_try_fmt_vid_cap() to
-ipu6_isys_vidioc_s_fmt_vid_cap(), matching the meta capture callbacks.
-
-Fixes: 3c1dfb5a69cf ("media: intel/ipu6: input system video nodes and buffer queues")
+Fixes: 0ab30494bc4f ("memstick: add support for legacy memorysticks")
 Cc: stable@vger.kernel.org
-Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
-Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/pci/intel/ipu6/ipu6-isys-video.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/memstick/core/ms_block.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-isys-video.c
-@@ -276,9 +276,6 @@ static int ipu6_isys_vidioc_try_fmt_vid_
- {
- 	struct ipu6_isys_video *av = video_drvdata(file);
- 
--	if (vb2_is_busy(&av->aq.vbq))
--		return -EBUSY;
--
- 	__ipu6_isys_vidioc_try_fmt_vid_cap(av, f);
- 
- 	return 0;
-@@ -310,6 +307,9 @@ static int ipu6_isys_vidioc_s_fmt_vid_ca
- {
- 	struct ipu6_isys_video *av = video_drvdata(file);
- 
-+	if (vb2_is_busy(&av->aq.vbq))
-+		return -EBUSY;
-+
- 	ipu6_isys_vidioc_try_fmt_vid_cap(file, fh, f);
- 	av->pix_fmt = f->fmt.pix;
+--- a/drivers/memstick/core/ms_block.c
++++ b/drivers/memstick/core/ms_block.c
+@@ -1950,6 +1950,7 @@ static void msb_data_clear(struct msb_da
+ 	bitmap_free(msb->erased_blocks_bitmap);
+ 	kfree(msb->lba_to_pba_table);
+ 	kfree(msb->cache);
++	kfree(msb->block_buffer);
+ 	msb->card = NULL;
+ }
  
 
 
