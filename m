@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442127;
-	b=AKC3qC0fVaHzUXqKyJF+7PHb32gguGpAjHBQaSnHhlZzKJg6kh67qwZEiJ5YXtqNVn/R
-	 eaUcYaCGrmUDVED+WlQ26hpe53kTAEtConj7Ta6zet27sNuBbp2RnsRAmGvuIvQW5HA82
-	 sOtclt0kr5IzgHB1QW/4I5fcswwK/jWoAHyglPzqc8JDDvvfFIKjY1hz8vI1xd+BLDYDA
-	 sAj9g5srhUvxL/9ju1AUs1GKDSkqzlZ/fhuuhqUXY6V0XkFaIcULS0ZF8+z/D60xyeJ/v
-	 02t6BF5eyxq0cGiNGDfArX9y28EVAdSyrCEOZxqVzu/F2lHFySLAzDrCUexFUyvmPmQ==
+	t=1797442129;
+	b=lF97CwuAJmxhO7Fse/2ycZbtloIWm4eynrmZipkHJ/uiXThnSV/2C56IYi7Lv4kbxEF+
+	 FHxwoXBitFxUVwHACOqq6V0Wy7PIyXhpDm0nY47IZBjWk5O4qa0gtkac2+YoRS6fqnk5+
+	 w93O//69Qv8aP1LW7e2ov2O3DtwQ0AtMUR6FuuruPZKWBnLXKyiKQVeY5ZhJaWIDw6+HS
+	 zI5x7phvTxETxA4rgqoMIrzTWoEi2sRAGi+oZrmNvj/h8gkq1pndfzFlcZmKix2OBaFZP
+	 0DQUyyMUVMbRpOEMSCeQnptBNBuxuDVYQYv5wFff0vrAVxn/vA59OZcWR56N776eBHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442127;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DngXhTZC75a9PKidFsfc6xq3xyuAsHNEwAkht6lJk54=;
-	b=mP7U6e3LCnOy3DfyuP0QfWtC52M38uEpns3fVm801OsoLRmEXnk6bM4shTJScr27Fwi6
-	 BUj+rj3B4NpWadU43yBrrOclMb8SgMM4t9x6cDxCUjgi85HM7WrHW3xBTGS1IBaoFgiQb
-	 dq8gXvan20g7hT0Y0dQ1BABh1BW1Ntzl4LVheVibNJ/M2PRbGNAF5Dcn0LmrOXsNXVkpW
-	 vWtjg8Pb7v4OSRiOsG8SOBC7uXhvWHuToQPjXXo4vFSEtEa+b94la556WMBSFeC3rxsTv
-	 bu6DJKb8QBGpoWPJrVy0Zf/Rl9W0HOTrE6Xu8pWQfSE5+daZinWLJrWiiHsSVCvM5pg==
+	bh=3W7JxXpzwZOHZ8J+99qPJCU+M/6wBJdYvJQui63PP60=;
+	b=4pIt4S03JNuL0j1SiX/KzasgAja59oWSf6Xwse6fHwt1D9FLGYJhdLJfzvJ8kUd2NwGY
+	 H9zNN0RqLLugqCOpSbF3L79R6rKNCIcnEVuq6G4mSnKuGIYG2Az/oB5D3fRHM6MrzXW71
+	 epeiGQaZSUHMDw5S9P4u0OyiQiraFxsbHnqRJeB+P9OINUaJR8pk7ZhOuBGe96W+kyE7d
+	 MgjGhMokPojzskxonfAPFG4lEjG0XtaAp3sAKOcu4icsOhyhYCMG3GQm8SAhHcgx5ay2W
+	 8mFzmfWlVT7+K5jxx5veYUQINwcyTpPVSzcA8Tx3Ku32/uEX4BUGftVCVcf+XvObapg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G9vG6pM2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q8Jqr5bu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F13606A31D;
-	Wed, 16 Dec 2026 17:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD168606A31D;
+	Wed, 16 Dec 2026 17:28:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G9vG6pM2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77AF91F00936;
-	Wed, 16 Dec 2026 17:28:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q8Jqr5bu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C2BC1F01562;
+	Wed, 16 Dec 2026 17:28:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442127;
-	bh=DngXhTZC75a9PKidFsfc6xq3xyuAsHNEwAkht6lJk54=;
+	s=korg; t=1797442129;
+	bh=3W7JxXpzwZOHZ8J+99qPJCU+M/6wBJdYvJQui63PP60=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G9vG6pM2gwDe7Uk61XpjWOonBWQNk6u2kmUAM1K6iXzHknW92MRbePbnp9jz2K8wE
-	 CsH9M/opDD0og/F0wlZTVdsraxuRlt5cokpnQC0JIQ0N6y4XCB+ScLaWhhw05lTxi9
-	 bejr9JYC6YQNPSDE0BsqBLphvbiydDLn4HfPu0SA=
+	b=Q8Jqr5bu/wugylv24KhCJI+OlltjnYsJe7GggAF8dUgn6rZ5tcQ4sVaTlfKXFqp5S
+	 Jhhe1Qrmjda8FGVHd4QkkWM1s6uYMBIZ9N8J8Q3I8jwYVwysg2xQ875+/Mh04s9jOv
+	 2nHzGD449LDyciOcD9eLfy9EQmC2Oi96+dNRLmFM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	BeaCox <0xbeac@gmail.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
+	Zhu Ling <zhuling2709@phytium.com.cn>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 668/747] mmc: dw_mmc: drain bh_work on host removal
-Date: Wed, 16 Dec 2026 15:52:18 +0100
-Message-ID: <20261216145323.406361073@linuxfoundation.org>
+Subject: [PATCH 6.12 669/747] mmc: core: Mark the end of a truncated scatterlist
+Date: Wed, 16 Dec 2026 15:52:19 +0100
+Message-ID: <20261216145323.429623159@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,51 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: BeaCox <0xbeac@gmail.com>
+From: Zhu Ling <zhuling2709@phytium.com.cn>
 
-commit 5c9c3f4797759316396958b3b040334fe17766e7 upstream.
+commit c4951075e3e0e94ec928f8bd71587840c8c5f806 upstream.
 
-dw_mci_remove() does not drain bh_work before the driver core releases
-the devm-managed host.  The interrupt handler, the fault-injection timer
-and the DMA completion path can queue that work, and its callback
-accesses the host and MMC request state.  A work item that is still
-pending or running after remove returns dereferences freed memory.
+mmc_blk_data_prep() maps the remaining block request before trimming the
+scatterlist to the size of the current transfer, for example during
+single-block error recovery.
 
-This is not a regression from the tasklet-to-BH-workqueue conversion.
-The tasklet that bh_work replaced was never killed in dw_mci_remove()
-either, going back to the original driver.  Commit 921c87ba3893
-("mmc: Convert from tasklet to BH workqueue") only replaced
-tasklet_schedule() with queue_work().
+When the transfer needs fewer SG entries, the trimming updates sg_len and
+the length of the final retained entry but leaves SG_END on the original
+last entry. A host calling sg_last(data->sg, data->sg_len) on this list
+will hit its end-marker assertion.
 
-After removing the MMC host and masking controller interrupts, drain
-the interrupt handler and disable the work synchronously.  Disabling
-the work also rejects later queue attempts, unlike cancellation alone.
-Stop the fault-injection timer after the work callback has finished so
-that it cannot rearm the timer after teardown has cancelled it.
+This assertion was reported during read recovery with a Phytium host
+driver in a vendor Linux 6.6 kernel. The same trimming logic is present in
+mainline.
 
-Fixes: f95f3850f7a9 ("mmc: dw_mmc: Add Synopsys DesignWare mmc host driver")
-Cc: stable@vger.kernel.org # 6.11+
-Signed-off-by: BeaCox <0xbeac@gmail.com>
-Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+Mark the final retained entry as the end of the scatterlist. Subsequent
+blk_rq_map_sg() calls can still extend the list: blk_next_sg() clears
+premature end markers before advancing to the next entry.
+
+Fixes: 6a79e391df29 ("mmc_block: ensure all sectors that do not have errors are read")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhu Ling <zhuling2709@phytium.com.cn>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/dw_mmc.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/mmc/core/block.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/mmc/host/dw_mmc.c
-+++ b/drivers/mmc/host/dw_mmc.c
-@@ -3597,6 +3597,11 @@ void dw_mci_remove(struct dw_mci *host)
- 	mci_writel(host, RINTSTS, 0xFFFFFFFF);
- 	mci_writel(host, INTMASK, 0); /* disable all mmc interrupt first */
- 
-+	synchronize_irq(host->irq);
-+	/* Stop the work before the timer that it can rearm. */
-+	disable_work_sync(&host->bh_work);
-+	dw_mci_stop_fault_timer(host);
-+
- 	/* disable clock to CIU */
- 	mci_writel(host, CLKENA, 0);
- 	mci_writel(host, CLKSRC, 0);
+--- a/drivers/mmc/core/block.c
++++ b/drivers/mmc/core/block.c
+@@ -1545,6 +1545,7 @@ static void mmc_blk_data_prep(struct mmc
+ 			data_size -= sg->length;
+ 			if (data_size <= 0) {
+ 				sg->length += data_size;
++				sg_mark_end(sg);
+ 				i++;
+ 				break;
+ 			}
 
 
