@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435390;
-	b=0LehoMshkawuSSdRcCuTedw0nk/N10IhCmYjZARBs/6a2ay3R5d4NAu9txgx8LaBzAxc
-	 2ahpT/QN0B3dRMbQs58wBAZ16hOH8Ew3fTESXGap0VKR+zMvbAS1cgsCiXXojxdxVqlJh
-	 dk4O1BxUPXk/y+cP3HYNCezAr01hF+IzUiFh3wYLAAy+jcmlf9epZ4+oC45VyYdo+xPEB
-	 htOBPH/JJs/ZVOt50kT3pFsPp6h6Rsv8BJ7KLpLzkNxSm3QLntzXZrXEyOx8kPjFAOpp7
-	 Ql1eEULv+5wylGbZ9RWQvgyu0degq+3GjAy0ivTlB1a/y92DECEdrf2ykKd9buHewkw==
+	t=1797435393;
+	b=F8M1dnVwUMF5pgx+Vc0PtRu9QnMxmPhgKgoKTXodWd289+h2HZNG4U8/VMu/feqdNRsz
+	 SoMCyRkiT4g6VAo/GBum4ooFCjaeE14Vp1f/zsbBSkbtW7SHO99f38VkPHOmmNQRw0GVe
+	 lrQG3JDgCNRGc2mBum0CL6PEopfrl3qRaZ3wIdYNPIUowT9O8QdYK9jEkfuZgECkROCGS
+	 eJE4xTgbf6Ggyd3T5IRINoxCZebrcP4sdBY98iVgIB9YJfVPtzrigEONKXNlNliRMHsgx
+	 lUEngW4MNsdlQ7HBNnONpCYDQSvCkyPGQo15o8RI7cAUR7//C+8agUbgVOvbc+SEZYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GHCCi/4tBqkPXwEbj1lIrh1eC/uqceP0/dJyYpP5EQQ=;
-	b=dkgbZ23oG+fBwUqSpMztgpfQ4NYt80HKfuxHFv2a/+IZ8OIQDMvyNNc6EC60msrHDFhU
-	 TT3ouxszBgNY1g7hTVVagWfuFGVuj6Y+0cxrGRFcvEaieOGMKexS3LuLwC7jrO9OgmfKX
-	 +u9zYCeOOP4uTO+zNBXQk+KqcKUgOWwNpXX1yYlIrf3UsD+m5gt4bv1Iwwp1BgCPqA54o
-	 ALGJaWvwolUxv1BzcNXx8NXou3PmiAgzZb2Y9HoTI1LcCBas4FvBmUA7o4XHn7ShH9g9p
-	 6dVNkrLkxqOu8EDLKnu0m3vBM2/vOEySdDu81CKlVe019G/7ZbIQJBNQCHf0iuyXuFQ==
+	bh=WEExGMqNUpBIaQ3T/mvDdQbfjrgKC+R5EhhcOrS4KJs=;
+	b=q6g41mQwBEHInmHoy6h6dBiVxYNpAt3CyB8Tqi7mJ/zCwDjTebJHqfv2DFalR8noRYbJ
+	 dBse13cmGb91h+Zl5MwRVRcbVWwUD9k9zKQ5e2OGBGpu4WMYT0fYNB2eqGnFoBISvmwTl
+	 z/+GgXdXh9TWwz5ceS0sp1hGtR4oWmvOtqaQVqIYkedojhROaek4hMDd0vxtAL3j9OoY7
+	 Nh5JBEjqduELmaElMHW2KlpNBNV3StybRAKWaMcN7S041Nbh3kY09u83YPhNarA6Dyb6q
+	 CjvR54+HS6/gn5/deBtQlslPzK0Vz7LKUIBA/tPFJkVAe43uV1FGysMOt84UCfsa82A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AAWrJBlp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qYgNC/SH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E297606A31D;
-	Wed, 16 Dec 2026 15:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F9B1606A334;
+	Wed, 16 Dec 2026 15:36:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AAWrJBlp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A09D11F01569;
-	Wed, 16 Dec 2026 15:36:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qYgNC/SH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 658321F0156C;
+	Wed, 16 Dec 2026 15:36:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435390;
-	bh=GHCCi/4tBqkPXwEbj1lIrh1eC/uqceP0/dJyYpP5EQQ=;
+	s=korg; t=1797435392;
+	bh=WEExGMqNUpBIaQ3T/mvDdQbfjrgKC+R5EhhcOrS4KJs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AAWrJBlpai2kxhVsFnYXiiynQAIa7rCeAn3GrKaxFLW0XsTDX48nLVCcE/MqcWLFi
-	 ba7T95WnhBZ5MDuax/DxyQxg6eOlKizwqqdnXAFPAcLf0rkP2z1gu8Hu/l4kxlw4OU
-	 jgsS6hj0RRqkUJWbyJVdZCymbzXUnYgMmmzV5I2Y=
+	b=qYgNC/SHba9lwBuvWs5wPddGQ2mNVinvB8HYA1UBzsjoUDGsKh4L1c34ByEEb/A0C
+	 Ha3Cz/e4xBqOlGEWuIO8b3DwDn/aiFVpmK6q1EeUSFj8J2HN9oYQHljGTe3vk++kRD
+	 RJkD3Qv/wyBWeXn7N+sNrEhxmZ/w1ISyEbBiNd2U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jie Zhang <jie.zhang@oss.qualcomm.com>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH 7.3 0683/1124] drm/msm: Fix sched_prio inversion within a ring
-Date: Wed, 16 Dec 2026 15:47:04 +0100
-Message-ID: <20261216145359.842960726@linuxfoundation.org>
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Yaohan Li <shunsheng1218@gmail.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 0657/1124] drm/amdkfd: invalidate destroyed events and track all active waiters
+Date: Wed, 16 Dec 2026 15:46:38 +0100
+Message-ID: <20261216145359.123992015@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,90 +68,334 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jie Zhang <jie.zhang@oss.qualcomm.com>
+From: Yaohan Li <shunsheng1218@gmail.com>
 
-commit 3c3050df314ad790baa5aa719f2c266434bd4dce upstream.
+commit 5935007cb10431d878b45a9406c2aae23ae1f199 upstream.
 
-Commit 38f922a563aa ("drm/sched: Reverse run-queue priority enumeration")
-reversed the values of each sched priority. But it didn't update
-msm_gpu_convert_priority() to match the new order. This results in
-incorrect sched priorities within a ring.
+Fix two event-destruction lifetime issues:
 
-To fix this, remove the inversion logic and add an offset of
-DRM_SCHED_PRIORITY_HIGH to keep the range within [HIGH..LOW], reserving
-KERNEL for internal submissions.
+1. RCU readers can access kfd_events after they have been destroyed.
+   Remove the event from p->event_idr first, mark ev->type with an
+   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
+   event type under ev->lock across the RCU signaling paths via a
+   spin_lock_event_type() helper (and in set_event_from_interrupt(),
+   returning false so partial-ID interrupts fall back to the full scan).
 
-Fixes: 38f922a563aa ("drm/sched: Reverse run-queue priority enumeration")
+2. ev->wq.head does not track all waiters referencing an event, because
+   waiters with satisfied conditions are never queued on ev->wq and
+   others are auto-removed when woken.  Track all active waiters on a
+   separate ev->waiters list so destroy_event() clears every stale
+   waiter->event pointer and wakes any wait_for_all task still sleeping
+   on another event.
+
+Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
+Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
+Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit bc35bd39374d4bc88486f91993ea571605f5d196)
 Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762800/
-Message-ID: <20261024-assorted-fixes-oct-v1-5-2977f974ddb7@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/msm_gpu.h         |   24 ++++++++++--------------
- drivers/gpu/drm/msm/msm_submitqueue.c |    2 +-
- 2 files changed, 11 insertions(+), 15 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_events.c |  122 ++++++++++++++++++++------------
+ drivers/gpu/drm/amd/amdkfd/kfd_events.h |    6 +
+ 2 files changed, 84 insertions(+), 44 deletions(-)
 
---- a/drivers/gpu/drm/msm/msm_gpu.h
-+++ b/drivers/gpu/drm/msm/msm_gpu.h
-@@ -522,17 +522,18 @@ msm_context_is_vmbind(struct msm_context
-  * @sched_prio: [out] the gpu scheduler priority level which the userspace
-  *              priority maps to
-  *
-- * With drm/scheduler providing it's own level of prioritization, our total
-+ * With drm/scheduler providing its own level of prioritization, our total
-  * number of available priority levels is (nr_rings * NR_SCHED_PRIORITIES).
-- * Each ring is associated with it's own scheduler instance.  However, our
-- * UABI is that lower numerical values are higher priority.  So mapping the
-- * single userspace priority level into ring_nr and sched_prio takes some
-- * care.  The userspace provided priority (when a submitqueue is created)
-- * is mapped to ring nr and scheduler priority as such:
-+ * Each ring is associated with its own scheduler instance.  Both the MSM
-+ * UABI and drm/scheduler use lower-numeric = higher-priority, so the mapping
-+ * from a single userspace priority level into ring_nr and sched_prio is:
-  *
-  *   ring_nr    = userspace_prio / NR_SCHED_PRIORITIES
-- *   sched_prio = NR_SCHED_PRIORITIES -
-- *                (userspace_prio % NR_SCHED_PRIORITIES) - 1
-+ *   sched_prio = (userspace_prio % NR_SCHED_PRIORITIES) + DRM_SCHED_PRIORITY_HIGH
-+ *
-+ * The offset by DRM_SCHED_PRIORITY_HIGH keeps the range within [HIGH..LOW],
-+ * intentionally excluding DRM_SCHED_PRIORITY_KERNEL which is reserved for
-+ * kernel-internal submissions.
-  *
-  * This allows generations without preemption (nr_rings==1) to have some
-  * amount of prioritization, and provides more priority levels for gens
-@@ -547,16 +548,11 @@ static inline int msm_gpu_convert_priori
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+@@ -41,6 +41,7 @@
+  */
+ struct kfd_event_waiter {
+ 	wait_queue_entry_t wait;
++	struct list_head event_list; /* Link on ev->waiters */
+ 	struct kfd_event *event; /* Event to wait for */
+ 	bool activated;		 /* Becomes true when event is signaled */
+ 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
+@@ -219,20 +220,31 @@ int kfd_event_init_process(struct kfd_pr
  
- 	rn = div_u64_rem(prio, NR_SCHED_PRIORITIES, &sp);
- 
--	/* invert sched priority to map to higher-numeric-is-higher-
--	 * priority convention
--	 */
--	sp = NR_SCHED_PRIORITIES - sp - 1;
--
- 	if (rn >= gpu->nr_rings)
- 		return -EINVAL;
- 
- 	*ring_nr = rn;
--	*sched_prio = sp;
-+	*sched_prio = sp + DRM_SCHED_PRIORITY_HIGH;
- 
- 	return 0;
- }
---- a/drivers/gpu/drm/msm/msm_submitqueue.c
-+++ b/drivers/gpu/drm/msm/msm_submitqueue.c
-@@ -136,7 +136,7 @@ get_sched_entity(struct msm_context *ctx
- 		 unsigned ring_nr, enum drm_sched_priority sched_prio)
+ static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
  {
- 	static DEFINE_MUTEX(entity_lock);
--	unsigned idx = (ring_nr * NR_SCHED_PRIORITIES) + sched_prio;
-+	unsigned idx = (ring_nr * NR_SCHED_PRIORITIES) + (sched_prio - DRM_SCHED_PRIORITY_HIGH);
+-	struct kfd_event_waiter *waiter;
++	struct kfd_event_waiter *waiter, *tmp;
++	int type = ev->type;
++
++	/* Remove from IDR first so new RCU lookups skip the dying event. */
++	idr_remove(&p->event_idr, ev->event_id);
  
- 	/* We should have already validated that the requested priority is
- 	 * valid by the time we get here.
+ 	/* Wake up pending waiters. They will return failure */
+ 	spin_lock(&ev->lock);
+-	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
++	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
++	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
++		list_del_init(&waiter->event_list);
+ 		WRITE_ONCE(waiter->event, NULL);
++		/* A wait_for_all task may still be sleeping on another event. */
++		if (list_empty(&waiter->wait.entry))
++			wake_up_process(waiter->wait.private);
++	}
+ 	wake_up_all(&ev->wq);
++	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
++		remove_wait_queue(&ev->wq, &waiter->wait);
+ 	spin_unlock(&ev->lock);
+ 
+-	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
+-	    ev->type == KFD_EVENT_TYPE_DEBUG)
++	if (type == KFD_EVENT_TYPE_SIGNAL ||
++	    type == KFD_EVENT_TYPE_DEBUG)
+ 		p->signal_event_count--;
+ 
+-	idr_remove(&p->event_idr, ev->event_id);
+ 	kfree_rcu(ev, rcu);
+ }
+ 
+@@ -264,6 +276,18 @@ static bool event_can_be_cpu_signaled(co
+ 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
+ }
+ 
++static int spin_lock_event_type(struct kfd_event *ev, int type)
++{
++	if (READ_ONCE(ev->type) != type)
++		return -EINVAL;
++	spin_lock(&ev->lock);
++	if (ev->type != type) {
++		spin_unlock(&ev->lock);
++		return -EINVAL;
++	}
++	return 0;
++}
++
+ static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
+ 		       uint64_t size, uint64_t user_handle)
+ {
+@@ -339,8 +363,12 @@ int kfd_event_create(struct file *devkfd
+ 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
+ {
+ 	int ret = 0;
+-	struct kfd_event *ev = kzalloc_obj(*ev);
++	struct kfd_event *ev;
++
++	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
++		return -EINVAL;
+ 
++	ev = kzalloc_obj(*ev);
+ 	if (!ev)
+ 		return -ENOMEM;
+ 
+@@ -350,6 +378,7 @@ int kfd_event_create(struct file *devkfd
+ 
+ 	spin_lock_init(&ev->lock);
+ 	init_waitqueue_head(&ev->wq);
++	INIT_LIST_HEAD(&ev->waiters);
+ 
+ 	*event_page_offset = 0;
+ 
+@@ -414,7 +443,8 @@ int kfd_criu_restore_event(struct file *
+ 	}
+ 	*priv_data_offset += sizeof(*ev_priv);
+ 
+-	if (ev_priv->event_id > INT_MAX) {
++	if (ev_priv->event_id > INT_MAX ||
++	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
+ 		ret = -EINVAL;
+ 		goto exit;
+ 	}
+@@ -431,6 +461,7 @@ int kfd_criu_restore_event(struct file *
+ 
+ 	spin_lock_init(&ev->lock);
+ 	init_waitqueue_head(&ev->wq);
++	INIT_LIST_HEAD(&ev->waiters);
+ 
+ 	mutex_lock(&p->event_mutex);
+ 	switch (ev->type) {
+@@ -668,15 +699,23 @@ static void acknowledge_signal(struct kf
+ 	WRITE_ONCE(p->signal_page[ev->event_id], UNSIGNALED_EVENT_SLOT);
+ }
+ 
+-static void set_event_from_interrupt(struct kfd_process *p,
+-					struct kfd_event *ev)
++static bool set_event_from_interrupt(struct kfd_process *p,
++				     struct kfd_event *ev)
+ {
+-	if (ev && event_can_be_gpu_signaled(ev)) {
++	bool signaled = false;
++
++	if (!ev)
++		return false;
++
++	spin_lock(&ev->lock);
++	if (event_can_be_gpu_signaled(ev)) {
+ 		acknowledge_signal(p, ev);
+-		spin_lock(&ev->lock);
+ 		set_event(ev);
+-		spin_unlock(&ev->lock);
++		signaled = true;
+ 	}
++	spin_unlock(&ev->lock);
++
++	return signaled;
+ }
+ 
+ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+@@ -700,9 +739,7 @@ void kfd_signal_event_interrupt(u32 pasi
+ 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
+ 							 valid_id_bits,
+ 							 signal_mailbox_updated);
+-	if (ev) {
+-		set_event_from_interrupt(p, ev);
+-	} else if (p->signal_page) {
++	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
+ 		/*
+ 		 * Partial ID lookup failed. Assume that the event ID
+ 		 * in the interrupt payload was invalid and do an
+@@ -754,8 +791,10 @@ static struct kfd_event_waiter *alloc_ev
+ 	if (!event_waiters)
+ 		return NULL;
+ 
+-	for (i = 0; i < num_events; i++)
++	for (i = 0; i < num_events; i++) {
+ 		init_wait(&event_waiters[i].wait);
++		INIT_LIST_HEAD(&event_waiters[i].event_list);
++	}
+ 
+ 	return event_waiters;
+ }
+@@ -771,6 +810,7 @@ static int init_event_waiter(struct kfd_
+ 
+ 	spin_lock(&ev->lock);
+ 	waiter->event = ev;
++	list_add_tail(&waiter->event_list, &ev->waiters);
+ 	waiter->activated = ev->signaled;
+ 	ev->signaled = ev->signaled && !ev->auto_reset;
+ 
+@@ -886,16 +926,20 @@ static void free_waiters(uint32_t num_ev
+ {
+ 	uint32_t i;
+ 
+-	for (i = 0; i < num_events; i++)
+-		if (waiters[i].event) {
+-			spin_lock(&waiters[i].event->lock);
+-			remove_wait_queue(&waiters[i].event->wq,
+-					  &waiters[i].wait);
++	for (i = 0; i < num_events; i++) {
++		struct kfd_event *ev = waiters[i].event;
++
++		if (ev) {
++			spin_lock(&ev->lock);
++			list_del_init(&waiters[i].event_list);
++			remove_wait_queue(&ev->wq, &waiters[i].wait);
+ 			if (undo_auto_reset && waiters[i].activated &&
+-			    waiters[i].event && waiters[i].event->auto_reset)
+-				set_event(waiters[i].event);
+-			spin_unlock(&waiters[i].event->lock);
++			    ev->type != KFD_EVENT_TYPE_INVALID &&
++			    ev->auto_reset)
++				set_event(ev);
++			spin_unlock(&ev->lock);
+ 		}
++	}
+ 
+ 	kfree(waiters);
+ }
+@@ -1033,12 +1077,10 @@ static void lookup_events_by_type_and_si
+ 
+ 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == type) {
++		if (!spin_lock_event_type(ev, type)) {
+ 			send_signal = false;
+-			dev_dbg(kfd_device,
+-					"Event found: id %X type %d",
+-					ev->event_id, ev->type);
+-			spin_lock(&ev->lock);
++			dev_dbg(kfd_device, "Event found: id %X type %d",
++				ev->event_id, ev->type);
+ 			set_event(ev);
+ 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
+ 				ev->memory_exception_data = *ev_data;
+@@ -1145,10 +1187,9 @@ void kfd_signal_vm_fault_event(struct kf
+ 
+ 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 			ev->memory_exception_data = data ? *data :
+-							memory_exception_data;
++						memory_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+@@ -1218,16 +1259,14 @@ void kfd_signal_reset_event(struct kfd_n
+ 
+ 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
+-			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
+-				spin_lock(&ev->lock);
++			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
+ 				ev->hw_exception_data = hw_exception_data;
+ 				ev->hw_exception_data.gpu_id = user_gpu_id;
+ 				set_event(ev);
+ 				spin_unlock(&ev->lock);
+ 			}
+-			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
+-			    reset_cause == KFD_HW_EXCEPTION_ECC) {
+-				spin_lock(&ev->lock);
++			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
++			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 				ev->memory_exception_data = memory_exception_data;
+ 				ev->memory_exception_data.gpu_id = user_gpu_id;
+ 				set_event(ev);
+@@ -1339,15 +1378,13 @@ void kfd_signal_poison_consumed_event(st
+ 	rcu_read_lock();
+ 
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
+-		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
+ 			ev->hw_exception_data = hw_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+ 
+-		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 			ev->memory_exception_data = memory_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+@@ -1377,8 +1414,7 @@ void kfd_signal_process_terminate_event(
+ 	/* iterate from id 1 for KFD_EVENT_TYPE_SIGNAL events */
+ 	id = 1;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == KFD_EVENT_TYPE_SIGNAL) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_SIGNAL)) {
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
+@@ -60,7 +60,8 @@ struct kfd_event {
+ 	int type;
+ 
+ 	spinlock_t lock;
+-	wait_queue_head_t wq; /* List of event waiters. */
++	wait_queue_head_t wq; /* List of sleeping event waiters. */
++	struct list_head waiters; /* All active waiters referencing ev. */
+ 
+ 	/* type specific data */
+ 	union {
+@@ -80,6 +81,9 @@ struct kfd_event {
+ #define KFD_EVENT_TYPE_DEBUG 5
+ #define KFD_EVENT_TYPE_MEMORY 8
+ 
++/* Internal state for events being torn down */
++#define KFD_EVENT_TYPE_INVALID (-1)
++
+ extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+ 				       uint32_t valid_id_bits,
+ 				       bool signal_mailbox_updated);
 
 
