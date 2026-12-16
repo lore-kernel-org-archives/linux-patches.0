@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440688;
-	b=erydXUtvC7Z7Cd/LnjKefXqrJG4LcgLh1KsmVhEPp9esbjqAuhcj0VrT8HzgFK9SQppp
-	 RiPz9sXAGwpwAE8E0DkYuEdXXWTho4rNPkcmRNKpbqmGJRStlKPsU1SdDxyawB2GisNlX
-	 1AbMT/gzqoL5hWP9HEC0wZumXK3G0kbfkTrRHegGquVGlQiVYsAnskD0rQC4RVdpG+ndk
-	 St7UzMlK2aeP3FWaA3kXwz9kuQrzPvbrtU1t9/cKg6lJwZ1f5i4lls6Q4QMnILM7UDzww
-	 YH2bjGr3lWyFb8t/TFtaRKUgZyPM7bwdLN7DEWRm7lTJRNe3aDFEYHDdTq8xuh0wjAA==
+	t=1797440691;
+	b=fNWBpvLz3wGpT/1Zv2VLsn26GVOrLzQFzv6b60K/VJqddMKe3exlJHaZanjXEFuYSVyN
+	 PmJ6JRmLlzC5UWmC08yhJLMgl4p9MdZleS9b40KOSJgePoEuB3Xuku8t5TCZrTnanTdNA
+	 3ZNbspBf5BXSjXzo/ngpyWLQXfTquis9oZiPs+FsdELp0aJvHmszKVasrIOll08sOtM9u
+	 bZJxGjzhGcLSrkTGd1XEb/sEuGKFz0sy0fV6QAC97Cr+Sz0g0BtkUkb0EXPeuXFNoWfq8
+	 UrKel3eFqjYpluMUkaDGJnjiJWsOT9rPUEb00fsJpQ5FIplshFquEvs9ByJG9yEzRPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ozssVYHP5P2njoSUoD/2aCtdZwDeKpgohrS1NDTVn3k=;
-	b=Tdniql4k+AWF53px76KqIA39NuO/NoiRYSh7DL2WsKr+QmyEAX6kOQmxSGc8NEtAdf18
-	 u17W4UdcDfZ0yr0lpVSPF+dXMuF9AKsTL/QE7uOFUbh4rflttzaAOgG3U1dIFpS3jnXpg
-	 gakymNr3oidMHLmBSRLVt5cqkD59PMyzHGcPQx2E0kr8v20A/oPJYhJifDwrYti0N+GKz
-	 Jhf/kLQEfg1SqsCyMcipikXTqv+r042lkKgvMpPem+Cd4NJFd1syEI/Cwr9fANGApYN6r
-	 cKXeqiYChIqdAYMQarva1SZ5phJO3T8sksUYsUPjLZif9Ev+5qIERhUvZoTv73FlCeA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9WKBQ3ETfawERzAKMCZvVj8qoyJwLB6oTJyQFq+tPRo=;
+	b=y2ZHbpd0F3cAQVT0voB89DDGtBrYburFmJKDnGH9DsnD4LpGb4AqCSLvf6sXfrtp4us1
+	 pv8AQ2G0NOgtXuw/e0OqNDqhlMzoWMvxtRpCZZ4GVtfLCy1HacmEBHeQ+nEQ8ErxkXC4a
+	 YXVA+1F8Qq3SnSdGy7cchhixv16eiUBUHvw71VzJSNK6zUac7jV/3vS0IviLIXfNucSw8
+	 uBJbgIgKasyHiWEne7gDmOUflTytIjztpNDk9+n0hbK+/T/xUo6wLHlakwQSGKmYbflbN
+	 VNwCJ93fS/KRX2+CQ7rQCPhJ0OmoxZTuUOpvqiIY0/RkGou3yf9l45juxKaOMthR6gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uIuTE3nQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yD2OsTiz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043E7606A31D;
-	Wed, 16 Dec 2026 17:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A511606A31D;
+	Wed, 16 Dec 2026 17:04:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uIuTE3nQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40D0C1F01567;
-	Wed, 16 Dec 2026 17:04:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yD2OsTiz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 329921F01565;
+	Wed, 16 Dec 2026 17:04:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440687;
-	bh=ozssVYHP5P2njoSUoD/2aCtdZwDeKpgohrS1NDTVn3k=;
+	s=korg; t=1797440690;
+	bh=9WKBQ3ETfawERzAKMCZvVj8qoyJwLB6oTJyQFq+tPRo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uIuTE3nQGKqch4ReefLZY0j0Z8RDpqFsb1htJT+na6QZbs2L0+qZ48a0nifMMQwvt
-	 DtNEP2Opbq06wyM6XeEs2v8B2iOqhd+EeuWXR11GuO6ZeK9hbWpDI5P50+7+XuPlYY
-	 4TLwa27Df7QwIdfZBxHmHl7hzffWA7CIqQUYNink=
+	b=yD2OsTizIWZKYmRK5JwT4BbE83vWursaPuVcZUvqmolkMtfMOj14sRODiXxPpJqUr
+	 vrwGWN+MMeN5sx2jpobrD4G21HCWMSBkexbqV9ls4qpmP1TkfP+Dh+L0AnbBbUEdeI
+	 4niFAt7Tp7MgFsvnWZACCUYwy29x+EKJa5dD/528=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	William Tu <witu@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	James Sawyer <james@jamessawyer.co.uk>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 140/747] net/mlx5e: Use regular ICOSQ for triggering NAPI
-Date: Wed, 16 Dec 2026 15:43:30 +0100
-Message-ID: <20261216145309.442790122@linuxfoundation.org>
+Subject: [PATCH 6.12 158/747] ipv4: do not trust ICMP-locked PMTU while forwarding
+Date: Wed, 16 Dec 2026 15:43:48 +0100
+Message-ID: <20261216145309.945863732@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -63,210 +63,113 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: William Tu <witu@nvidia.com>
+From: James Sawyer <james@jamessawyer.co.uk>
 
-[ Upstream commit 56aca3e0f7308821b6404730a0a6bfd9f26fa04c ]
+[ Upstream commit f3d14cc756d52b777940c60773c776e47d023154 ]
 
-Before the cited commit, ICOSQ is used to post NOP WQE to trigger
-hardware interrupt and start NAPI, but this mechanism suffers from
-a race condition: mlx5e_alloc_rx_mpwqe may post UMR WQEs to ICOSQ
-_before_ NOP WQE is posted. The cited commit fixes the issue by
-replacing ICOSQ with async ICOSQ, as a new way to post the NOP WQE
-to trigger the hardware interrupt and NAPI.
+Commit f87c10a8aa1e ("ipv4: introduce ip_dst_mtu_maybe_forward and
+protect forwarding path against pmtu spoofing") made the forwarding
+path ignore path MTUs learned from ICMP, because they can be forged,
+and only honour an MTU the administrator locked on the route.
 
-The patch changes it back by replacing async ICOSQ with regular
-ICOSQ, for the purpose of saving memory in later patches, and solves
-the issue by adding a new SQ state, MLX5E_SQ_STATE_LOCK_NEEDED
-for syncing the start of NAPI.
+Commit d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU <
+net.ipv4.route.min_pmtu") made ICMP-learned values below min_pmtu
+"locked" as well, so the host stops setting DF on its own packets, and
+switched ip_dst_mtu_maybe_forward() to ip_mtu_locked(). As a result the
+only learned PMTU that forwarding still trusts is a value below
+min_pmtu, which is the value an off-path attacker would pick.
 
-What it does:
-- Switch trigger path from async ICOSQ to regular ICOSQ to reduce
-  need for async SQ.
-- Introduce MLX5E_SQ_STATE_LOCK_NEEDED and mlx5e_icosq_sync_lock(),
-  unlock() to prevent the race where UMR WQEs could be posted before
-  the NOP WQE used to trigger NAPI.
-- Use synchronize_net() once per trigger cycle to quiesce in-flight
-  softirqs before serializing the NOP WQE and any UMR postings via
-  the ICOSQ lock.
-- Wrap ICOSQ UMR posting in en_rx.c and xsk/rx.c with the new
-  conditional lock.
+One ICMP fragmentation-needed message sent to a router, quoting a UDP
+packet from the router to a destination D with an MTU below 552, makes
+the router clamp to 552 every DF packet it forwards to D, for 600 s,
+renewable. Hosts behind the router get frag-needed (mtu = 552) from
+their gateway, and DF traffic larger than that (for example QUIC, which
+needs 1200 bytes) to D fails; their TCP MSS to D drops to 500. No socket
+has to match the quoted packet: a quoted ICMP echo reply reaches
+ipv4_update_pmtu() through icmp_err(), and a quoted UDP packet does so
+through udp_err_update_exception().
 
-The conditional locking approach is critical for performance: always
-locking would impose unnecessary overhead. Synchronization is not needed
-between regular NAPI cycles once the channel is activated and running.
-The lock is only required to protect against the race during channel
-activation—specifically, when the very first NOP WQE is posted to trigger
-NAPI. After that initial trigger, normal NAPI polling handles subsequent
-work without contention. The MLX5E_SQ_STATE_LOCK_NEEDED flag ensures we
-pay the synchronization cost only when necessary.
+While forwarding, trust only the administrative lock again, in both
+places the helper tests it; the 576-byte clamp for gateway routes
+further down must not apply to an ICMP-induced lock either. Local
+traffic keeps the 2018 behaviour (no DF on its own packets).
 
-Signed-off-by: William Tu <witu@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/1768376800-1607672-3-git-send-email-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: 8e1a31aac17e ("net/mlx5e: RX, Drop ICOSQ padding NOPs on UMR allocation failure")
+Reproduced on 7.0.0-43-generic (Ubuntu 26.04) with network namespaces:
+a NAT gateway with two inside hosts, an attacker that can reach only
+the gateway's public address and D, and UDP 1200-byte payloads with
+IP_PMTUDISC_DO and IP_PMTUDISC_PROBE from both inside hosts: 0 of 3
+delivered after one forged message with MTU 551 (3 runs); delivered
+after a forged MTU of 1000 (unlocked) and with net.ipv4.route.min_pmtu=68
+(the same value stored unlocked). Quoting an echo reply instead of UDP
+gave the same result. The same worked from an inside host against a
+gateway whose input policy trusts its LAN. An independent reproduction
+on a second VM with separately written scripts matched every case.
+
+Tested on v7.4-rc1 in QEMU with the same setup: unpatched, one forged
+MTU 551 left 0 of 3 DF datagrams delivered from each inside host; with
+this patch the exception is still stored ("mtu lock 552") but forwarded
+traffic is unaffected (3 of 3, ping -M do 1400 passes), and the
+router's own output still honours the stored PMTU. Built with W=1
+(ip_forward.o, ip_output.o) without warnings.
+
+The netfilter flowtable uses the same helper and is covered by this
+change. IPVS (dst_mtu() in ip_vs_xmit.c) and ipmr have their own MTU
+logic and are not changed here. A reproducer is available on request.
+
+This issue was found and the fix written with AI assistance.
+
+Fixes: d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU < net.ipv4.route.min_pmtu")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f48573bbf0@jamessawyer.co.uk
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en.h  | 21 ++++++++++++++++++-
- .../mellanox/mlx5/core/en/reporter_tx.c       |  1 +
- .../ethernet/mellanox/mlx5/core/en/xsk/rx.c   |  3 +++
- .../net/ethernet/mellanox/mlx5/core/en_main.c | 13 ++++++++----
- .../net/ethernet/mellanox/mlx5/core/en_rx.c   |  4 ++++
- 5 files changed, 37 insertions(+), 5 deletions(-)
+ include/net/ip.h | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index d3456207c8f24..2eee34cc518bd 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -385,6 +385,7 @@ enum {
- 	MLX5E_SQ_STATE_VLAN_NEED_L2_INLINE,
- 	MLX5E_SQ_STATE_PENDING_XSK_TX,
- 	MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC,
-+	MLX5E_SQ_STATE_LOCK_NEEDED,
- 	MLX5E_NUM_SQ_STATES, /* Must be kept last */
- };
- 
-@@ -541,7 +542,10 @@ struct mlx5e_icosq {
- 	u32                        sqn;
- 	u16                        reserved_room;
- 	unsigned long              state;
--	/* icosq can be accessed from any CPU - the spinlock protects it. */
-+	/* icosq can be accessed from any CPU and from different contexts
-+	 * (NAPI softirq or process/workqueue). Always use spin_lock_bh for
-+	 * simplicity and correctness across all contexts.
-+	 */
- 	spinlock_t                 lock;
- 	struct mlx5e_ktls_resync_resp *ktls_resync;
- 
-@@ -793,6 +797,21 @@ struct mlx5e_channel {
- 	struct dim_cq_moder        tx_cq_moder;
- };
- 
-+static inline bool mlx5e_icosq_sync_lock(struct mlx5e_icosq *sq)
-+{
-+	if (likely(!test_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state)))
-+		return false;
-+
-+	spin_lock_bh(&sq->lock);
-+	return true;
-+}
-+
-+static inline void mlx5e_icosq_sync_unlock(struct mlx5e_icosq *sq, bool locked)
-+{
-+	if (unlikely(locked))
-+		spin_unlock_bh(&sq->lock);
-+}
-+
- struct mlx5e_ptp;
- 
- struct mlx5e_channels {
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c
-index 74f9703013b43..5d3e34c347861 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/reporter_tx.c
-@@ -16,6 +16,7 @@ static const char * const sq_sw_state_type_name[] = {
- 	[MLX5E_SQ_STATE_VLAN_NEED_L2_INLINE] = "vlan_need_l2_inline",
- 	[MLX5E_SQ_STATE_PENDING_XSK_TX] = "pending_xsk_tx",
- 	[MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC] = "pending_tls_rx_resync",
-+	[MLX5E_SQ_STATE_LOCK_NEEDED] = "lock_needed",
- };
- 
- static int mlx5e_wait_for_sq_flush(struct mlx5e_txqsq *sq)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c
-index 8dd3deb050f83..13d0784ca78bb 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/rx.c
-@@ -24,6 +24,7 @@ int mlx5e_xsk_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
- 	struct mlx5_wq_cyc *wq = &icosq->wq;
- 	struct mlx5e_umr_wqe *umr_wqe;
- 	struct xdp_buff **xsk_buffs;
-+	bool sync_locked;
- 	int batch, i;
- 	u32 offset; /* 17-bit value with MTT. */
- 	u16 pi;
-@@ -48,6 +49,7 @@ int mlx5e_xsk_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
- 			goto err_reuse_batch;
- 	}
- 
-+	sync_locked = mlx5e_icosq_sync_lock(icosq);
- 	pi = mlx5e_icosq_get_next_pi(icosq, rq->mpwqe.umr_wqebbs);
- 	umr_wqe = mlx5_wq_cyc_get_wqe(wq, pi);
- 	memcpy(umr_wqe, &rq->mpwqe.umr_wqe, sizeof(struct mlx5e_umr_wqe));
-@@ -144,6 +146,7 @@ int mlx5e_xsk_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
- 	};
- 
- 	icosq->pc += rq->mpwqe.umr_wqebbs;
-+	mlx5e_icosq_sync_unlock(icosq, sync_locked);
- 
- 	icosq->doorbell_cseg = &umr_wqe->ctrl;
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 56f36dd2766ba..5cea5a65c072f 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -2612,11 +2612,16 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
- 
- void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c)
- {
--	struct mlx5e_icosq *async_icosq = &c->async_icosq;
+diff --git a/include/net/ip.h b/include/net/ip.h
+index 8a81a177862a3..d05dfb8f0c8a4 100644
+--- a/include/net/ip.h
++++ b/include/net/ip.h
+@@ -480,13 +480,21 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
+ 	const struct net_device *dev;
+ 	unsigned int mtu, res;
+ 	struct net *net;
 +	bool locked;
- 
--	spin_lock_bh(&async_icosq->lock);
--	mlx5e_trigger_irq(async_icosq);
--	spin_unlock_bh(&async_icosq->lock);
-+	if (!test_and_set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state))
-+		synchronize_net();
 +
-+	locked = mlx5e_icosq_sync_lock(&c->icosq);
-+	mlx5e_trigger_irq(&c->icosq);
-+	mlx5e_icosq_sync_unlock(&c->icosq, locked);
-+
-+	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state);
- }
++	/* While forwarding, trust only an administratively locked route
++	 * MTU. rt_mtu_locked is also set when an ICMP-learned PMTU is below
++	 * min_pmtu, and such ICMP messages can be forged off-path.
++	 */
++	locked = forwarding ? dst_metric_locked(dst, RTAX_MTU) :
++			      ip_mtu_locked(dst);
  
- void mlx5e_trigger_napi_sched(struct napi_struct *napi)
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-index 14a2de70b31cf..6cbdab6018438 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
-@@ -775,6 +775,7 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
- 	struct mlx5_wq_cyc *wq = &sq->wq;
- 	struct mlx5e_umr_wqe *umr_wqe;
- 	u32 offset; /* 17-bit value with MTT. */
-+	bool sync_locked;
- 	u16 pi;
- 	int err;
- 	int i;
-@@ -785,6 +786,7 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
- 			goto err;
+ 	rcu_read_lock();
+ 
+ 	dev = dst_dev_rcu(dst);
+ 	net = dev_net_rcu(dev);
+ 	if (READ_ONCE(net->ipv4.sysctl_ip_fwd_use_pmtu) ||
+-	    ip_mtu_locked(dst) ||
++	    locked ||
+ 	    !forwarding) {
+ 		mtu = rt->rt_pmtu;
+ 		if (mtu && time_before(jiffies, rt->dst.expires))
+@@ -500,7 +508,7 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
+ 
+ 	mtu = READ_ONCE(dev->mtu);
+ 
+-	if (unlikely(ip_mtu_locked(dst))) {
++	if (unlikely(locked)) {
+ 		if (rt->rt_uses_gateway && mtu > 576)
+ 			mtu = 576;
  	}
- 
-+	sync_locked = mlx5e_icosq_sync_lock(sq);
- 	pi = mlx5e_icosq_get_next_pi(sq, rq->mpwqe.umr_wqebbs);
- 	umr_wqe = mlx5_wq_cyc_get_wqe(wq, pi);
- 	memcpy(umr_wqe, &rq->mpwqe.umr_wqe, sizeof(struct mlx5e_umr_wqe));
-@@ -831,12 +833,14 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
- 	};
- 
- 	sq->pc += rq->mpwqe.umr_wqebbs;
-+	mlx5e_icosq_sync_unlock(sq, sync_locked);
- 
- 	sq->doorbell_cseg = &umr_wqe->ctrl;
- 
- 	return 0;
- 
- err_unmap:
-+	mlx5e_icosq_sync_unlock(sq, sync_locked);
- 	while (--i >= 0) {
- 		frag_page--;
- 		mlx5e_page_release_fragmented(rq, frag_page);
 -- 
 2.53.0
 
