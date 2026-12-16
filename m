@@ -1,52 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435313;
-	b=rNvFgoVsL7ysZ72Knrlgx0dXMvs8dtqE2Blz2p92C/yN7Cyv1m8UrHgIWTsyGzDqIiYS
-	 GQv4OBgNjsA69N7Vqcfs5Z6wO5zSjqdG1CRlA9T+6efqxW9GMXtwX/QdOubhvG3JfZBA+
-	 hMfcWNTBM+EoRGBc6J36CjPuEjXGKbZR1St3BHwneOFu9XI7G1GRuxaEQRLCB66FTyw7K
-	 9Qn3nuuQ24D5V+TorWVJYFYJzglZo/uNza5m8ZHOVbHTy/ItNd+c5XbPaozYyG0AJyrOn
-	 TxMQ/ps8HOPHvYXNVV1YcYxCSb4Ezfyi0kiYs0rVarPJeM1lk0SdHYanznHRQCOTFVg==
+	t=1797435315;
+	b=X3mQcoAZ8BmCHEu5vG/5I5wfIXqtxwc3Hj1H+r4IYPyim/llZo4u3ys8OvXx40lUUnbe
+	 C+c3/lXRDu9XCqhzqkIeC6qYnMfjK+JzuVcQyJOU7YLSawbfIdnq0tYbG40enVicJU9IU
+	 WZpo8VET279Uw5LcNWBnmYIJs9QpxYq7T0OkVpcnagNiDnyxKt0DBoX7voLmIdT7uxPkG
+	 qr0M9mmZaCVGZ82WTZ11yXRTSq2bIJwG2iMf/VSJS+s6A4bXtswZTAg+lHlT91lAZGElv
+	 TLb2X21WYjZL3D69PeohoG56KUSdlxV9KcjFYGhvJc+rPLaNQKFHIeYll7NluPG7XrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435315;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=I0Eb27xmP4fb7aXsTQ2pnXNFh8oGqZXzeKaLKxcXa1Q=;
-	b=euJMyj9zcfqYM2bHhDcpt46iGlog4B56icqysI6Yt8UjNcs2C7qFgRsZwnf31Aymur81
-	 0N+RkGCrtH01+i78neJroLqO9oF79Jcagk/XK0PitthrkiSvsbnbe0MrPdMGccibl81GE
-	 fRouLHKHE7XS62PbgXOoU4cNxWDiKE6Q1IVG6FPsONp6aqNw9gZrZP3q5BUjB2D6YXLx8
-	 twS2VN1iQvQgMhS7+qF5BacySTMV0G9PYyWrutW+li7xIthtmLNr3n3cuV/8IVD+uyxkn
-	 mUrTk3d+y3AFEwKuow/5+izNHvV7/xZMrUGgXK/aZjhXCv8D1cMvpvzcRHq+7+95zqA==
+	bh=PBtXfqysPNB/jvX+i6Jryp+6wheWEsi2NlgnYKa7Ngs=;
+	b=MqNy3q3W6Ls8QrJNSHtSyBc1XXmQgp3eKj1Xr880ipsXrwUgvcHCs07pmmYKnsfqKCj0
+	 U4CnWdc0zHdxSMtxYCAxxnXH/ooPUko5Qgr/JA8XuY+JIxP/Q1IZBElI5bk8F4YRqWM1N
+	 w5NOM0+9gvu8TvrVpARFZEz8BlVQPR+Cn9K/h0rwRr0sjg19bnPDlcX3P/eKezv9a6v4G
+	 +vK5wqg5lTCn2y0Rw7HtzeCRC4s7W8KAllrF87J4fIaJJNmoB7wlEYhToDuIUOQXK738j
+	 grzDLHydoaCA4qtFyTzBVoEbt/Uv8BDSg2Qi21d28uQoxnc8BzvQvAtXAa0zSgn7dKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Idtgv/6w";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqujwzrt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F077A606A31D;
-	Wed, 16 Dec 2026 15:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7CF606A32E;
+	Wed, 16 Dec 2026 15:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Idtgv/6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50EF41F01562;
-	Wed, 16 Dec 2026 15:35:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqujwzrt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B7A1F01569;
+	Wed, 16 Dec 2026 15:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435312;
-	bh=I0Eb27xmP4fb7aXsTQ2pnXNFh8oGqZXzeKaLKxcXa1Q=;
+	s=korg; t=1797435315;
+	bh=PBtXfqysPNB/jvX+i6Jryp+6wheWEsi2NlgnYKa7Ngs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Idtgv/6wv0bYSJBz4/xHW2RkQVftMXXQ9Tk3f14Xjk0zXWX0tjsY2f5dk/menS8Wd
-	 JMrFwpQtvJGhIwsxeESRJ5TnhFlcW3jixHv3CdsDFl3B5QKbsnulVbPP90HYrvcn8j
-	 BBK1KRC7VkUikI9YNscDNkP+m7yUH3MCzQgmxflw=
+	b=gqujwzrtFeCNOVVhj8SZaMB7LXOeT9v9eKhq+wS0QOhEEm4Vb6GJR6M15cKhZhppt
+	 w2G7kGdpu6T6Ve0hjkMAOUIOH75OukBGsL8t1uxJ0yt/IS6uSDdjasy/IQl91tQYhk
+	 sCyh82Wy1HtyaD3rxZhTlnEExH8gKiLoZig1m4IQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Francis <David.Francis@amd.com>,
-	David Yat Sin <david.yatsin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0653/1124] drm/amdkfd: Correctly handle multi-xcc mqd size in CRIU restore
-Date: Wed, 16 Dec 2026 15:46:34 +0100
-Message-ID: <20261216145359.016995879@linuxfoundation.org>
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Aric Cyr <aric.cyr@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Michael Strauss <michael.strauss@amd.com>,
+	James Lin <pinglei.lin@amd.com>
+Subject: [PATCH 7.3 0618/1124] drm/amd/display: Clear OTG_AUTO_FORCE_VSYNC_MODE on OTG disable
+Date: Wed, 16 Dec 2026 15:45:59 +0100
+Message-ID: <20261216145358.106456434@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,38 +72,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Francis <David.Francis@amd.com>
+From: Michael Strauss <michael.strauss@amd.com>
 
-commit 8a37614bcd382da36337a271b8945d0dc0cdb111 upstream.
+commit e821744927c984a9dba75c1d78e959ff8374295c upstream.
 
-kfd_criu_restore_queue validates that a CRIU restore has the
-correct mqd size, but doesn't correctly handle that the mqd
-will be scaled but the number of xccs.
+[WHY]
+A frame-lock reset trigger sets OTG_AUTO_FORCE_VSYNC_MODE. If the bit is
+not cleared when the OTG is released, the OTG keeps forcing vsync on
+every trigger event.
 
-Change the check to handle multiple xccs correctly.
+When a display stream later reuses that OTG with DRR enabled, each DRR
+manual trigger forces an early vsync and cuts the frame short. The
+display then runs above its programmed refresh rate and underflows,
+leaving the external monitor with no signal.
 
-Fixes: f19d8086f664 ("drm/amdkfd: Check bounds on CRIU restore queue type and mqd size")
-Signed-off-by: David Francis <David.Francis@amd.com>
-Reviewed-by: David Yat Sin <david.yatsin@amd.com>
+[HOW]
+Clear OTG_AUTO_FORCE_VSYNC_MODE in the DCN31/314/35 disable_crtc so a
+released OTG is left clean.
+
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Cc: Aric Cyr <aric.cyr@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Michael Strauss <michael.strauss@amd.com>
+Signed-off-by: James Lin <pinglei.lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit a69db917063c539fa09325ea22f3ff7b0626b478)
+(cherry picked from commit 87bd02dc5b98e57fa305081680382c8c3a8ecaf7)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c   |    4 ++++
+ drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c |    4 ++++
+ drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c   |    4 ++++
+ 3 files changed, 12 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process_queue_manager.c
-@@ -1039,7 +1039,8 @@ int kfd_criu_restore_queue(struct kfd_pr
- 		goto exit;
- 	}
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
+@@ -143,6 +143,10 @@ static bool optc31_disable_crtc(struct t
+ 			1, 100000);
+ 	optc1_clear_optc_underflow(optc);
  
--	if (q_data->mqd_size != mqd_size_from_queue_type(pdd->dev->dqm, q_data->type)) {
-+	if (q_data->mqd_size != mqd_size_from_queue_type(pdd->dev->dqm, q_data->type) *
-+			NUM_XCC(pdd->dev->xcc_mask)) {
- 		ret = -EINVAL;
- 		goto exit;
- 	}
++	/* a stale frame-lock force-vsync would cut every DRR-triggered frame short on reuse */
++	REG_UPDATE(OTG_VERT_SYNC_CONTROL,
++			OTG_AUTO_FORCE_VSYNC_MODE, 0);
++
+ 	return true;
+ }
+ /*
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
+@@ -142,6 +142,10 @@ static bool optc314_disable_crtc(struct
+ 			OTG_BUSY, 0,
+ 			1, 100000);
+ 
++	/* a stale frame-lock force-vsync would cut every DRR-triggered frame short on reuse */
++	REG_UPDATE(OTG_VERT_SYNC_CONTROL,
++			OTG_AUTO_FORCE_VSYNC_MODE, 0);
++
+ 	return true;
+ }
+ 
+--- a/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
++++ b/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
+@@ -162,6 +162,10 @@ static bool optc35_disable_crtc(struct t
+ 
+ 	optc1_clear_optc_underflow(optc);
+ 
++	/* a stale frame-lock force-vsync would cut every DRR-triggered frame short on reuse */
++	REG_UPDATE(OTG_VERT_SYNC_CONTROL,
++			OTG_AUTO_FORCE_VSYNC_MODE, 0);
++
+ 	return true;
+ }
+ 
 
 
