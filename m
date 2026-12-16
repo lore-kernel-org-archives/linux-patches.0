@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439657;
-	b=I3gYYlz2kCCDcmGEFt58/WTj0z2M6BPrVUPOKe945VoYg6wIesOZV1uN7LQaydrojjp6
-	 ZnoXkGKCJCO1nJ9kji2ozj39z+KkpwVrzZha3ChxpTsXNazIAzIFsCgS/ajgGUL6T5WWe
-	 quzoaimBAMQmgPsiWPP//vVq9jNA21LTSj7hlD7ZC/5blOjRv0TAUoMgefjXz/nfzQvok
-	 +u2aYxFiuGxU0C7OZUbrno42ebnchGpiavrbwbUO8EmAFUkNZnUuZoPXX9bP1n9dp2OyA
-	 rtTWKCP6cmT7NxPPHbyapV3nO5RGnVjfunpwq4FpROBf+dOKFN2vZ9JUszjOijciMpQ==
+	t=1797439660;
+	b=sMimvJ9hyXwpebhwugVUutljA5Vh4/CumhQrn0xwVR24LNbtxid7wMV3xMS+2UHKRTMv
+	 vPCkksMH7ed+Rno54ICJ9FOUZ2R9SZu6E9X6O4l+rMUGGjWazeiSvtsKXFykF7nX8T2xi
+	 oKAU7GSXvfa+MhE8ODByFkV6E878NspKnKQLcS9bfrDKoC4u/I7lcu/1gSnvw4c0luHkt
+	 HYhPrkQNF4mWlxAJ3f83jP+el2clHFLW4A5skA0UKA3RyZ/V5hGtxFY0HjQfHRe/BBuKf
+	 17FoGZr7+PHDwT1a0XNFNTvacPzJSgoxuSCqsaGyoXmCuU3HvDjIwev0+Tnk4e4+1Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439660;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bmdigEenaHggVF5QPnF70OXhi6OR+hJzaB9KUFFQW2U=;
-	b=Vae2bXN37goPIz6fM03G7PHLnu16XsaKSR6vhSiVCUUao6O38ba16GeGIAqKeiFPB8xH
-	 jPKsDDLfYoQnh1Gmt9wtR8ndpvlM2ud+6bYxVTZ5STEBMLeKCWm1sIsc5l4iv0uwt7kLc
-	 iJHSIJIrCXuZkZyB2hIzHJkI4xbBexSrHdIsDldK8Q8SzNWYz2ND+ztYXIKVRfTeRm/Jl
-	 h2PClwA5Hn9G92onv8aNXdswi0lQVf/aMqwvSRWNxOZCwGUGvcBrWqRfjk13bNIWlJ8US
-	 pm8NVpCLLizRrTYQcl1jb8Ibjp0hPLcRVavuVkdDXdK/VAya596n1XJrvpjU+VAxozA==
+	bh=obhNnwik5n5/ybfUQQS6ujFz8Y8AMOxIt7hLuX3QqmQ=;
+	b=O6ez/BzLQNpGjzmSAUqizjYFOiT+B1t4gTKPti2k8IgVWANJOAomn3OTnwkyvoljfHqP
+	 Rlf4P8gopqP4BRoaSwnmeO9NfAws5MINqvrb/jeCqu75qWk71BjssmNLI/tvOPrGbFXRe
+	 d9+ORVOafGLleXSUoeEo5+wmjkquqBsZSRZZhlXOcztCxGsa2sxf9pxmo6HzfRT89q63k
+	 JNshKRkF4uzcm/Kd4GziMgQu3Y1dsknmFBP1YSCYfmn6+7xPIFNSoOZ/EtStF3eczXKfx
+	 v/jW1kYJPjXE1r0AI5TzchDSmncPDaFfJFG1wFuobMwXE7QtiPqfhjdRHFLsvc9aLlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cr085TPq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VrJo1Q/3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10707606A31D;
-	Wed, 16 Dec 2026 16:47:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F106E606A320;
+	Wed, 16 Dec 2026 16:47:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Cr085TPq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63F9A1F00936;
-	Wed, 16 Dec 2026 16:47:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VrJo1Q/3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47E931F00936;
+	Wed, 16 Dec 2026 16:47:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439656;
-	bh=bmdigEenaHggVF5QPnF70OXhi6OR+hJzaB9KUFFQW2U=;
+	s=korg; t=1797439659;
+	bh=obhNnwik5n5/ybfUQQS6ujFz8Y8AMOxIt7hLuX3QqmQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cr085TPq0lF6ieJnxn0GLXD/uagbNFybhJTqGIUSP/8/iBhQoHXiMgUTfABUsfONw
-	 Ofe+Z8EcjxcfBsCyTG2YtX4NQoxN+Sq+umbtpMiO0oSS/PLTKiMtMrz1Ids/qJ3G8i
-	 +77BWWCnDfUfIr7vqSbhOCmBGV77CB0D0+BjcmnI=
+	b=VrJo1Q/3BMd2wFl+Ldi2QN4EMVI5eDRzaVgYsfnllRhxh2yVdn2Habd1AcujqdIGY
+	 dNTbgjBDs29gJ2hdTNwR2Lxda3ttCgLqjE2zS7mVnNmyPsxT1ucj+yWRQH8b9sKpS2
+	 JFwr/GtCP1+bYXNSC4HyLIutAe6e5s0NmkUxHo+g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antti Laakso <antti.laakso@linux.intel.com>,
-	Valerii Sokolov <valerii.sokolov@pm.me>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.18 758/986] media: intel/ipu6: clamp crop top offset in ipu6_isys_csi2_set_sel()
-Date: Wed, 16 Dec 2026 15:50:17 +0100
-Message-ID: <20261216145347.090814640@linuxfoundation.org>
+	Christophe Kerello <christophe.kerello@foss.st.com>,
+	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.18 776/986] mmc: mmci: stm32: use the delay block above 100 MHz on stm32mp25 SoC
+Date: Wed, 16 Dec 2026 15:50:35 +0100
+Message-ID: <20261216145347.515748858@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,48 +68,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Valerii Sokolov <valerii.sokolov@pm.me>
+From: Christophe Kerello <christophe.kerello@foss.st.com>
 
-commit b4fdacb0244b87fbadb230819a0a42a5b1ecb324 upstream.
+commit c2edaf1c2c273f863c254531e858f14026f8a1df upstream.
 
-In ipu6_isys_csi2_set_sel(), sel->r.height is clamped with:
+On stm32mp25 SoC, the delay block has to be used only for an external
+data frequency above 100 MHz. Skip the tuning up to that frequency, keep
+50 MHz for stm32mp15 as before.
 
-    clamp(sel->r.height & ~1, IPU6_ISYS_MIN_HEIGHT,
-          sink_ffmt->height - sel->r.top);
+[Mateusz: reworded the commit message, check dlyb before reading
+min_freq, added Fixes and Cc stable]
 
-However, user space supplies sel->r.top (__s32) without bounds checking,
-while sink_ffmt->height is __u32. If sel->r.top is negative or greater
-than sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT, the unsigned upper bound
-sink_ffmt->height - sel->r.top either becomes 0 (smaller than the lower
-bound IPU6_ISYS_MIN_HEIGHT, violating clamp()'s lo <= hi invariant) or
-wraps around in u32 to a value larger than sink_ffmt->height (allowing
-sel->r.height to exceed sink_ffmt->height and storing an out-of-bounds
-crop->top offset).
-
-Clamp sel->r.top to [0, sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT] before
-aligning it and calculating the allowed crop height range.
-
-Fixes: a11a5570a09d ("media: intel/ipu6: add IPU6 CSI2 receiver v4l2 sub-device")
+Fixes: b5c3eb385797 ("mmc: mmci: stm32: add delay block support for STM32MP25")
 Cc: stable@vger.kernel.org
-Reviewed-by: Antti Laakso <antti.laakso@linux.intel.com>
-Signed-off-by: Valerii Sokolov <valerii.sokolov@pm.me>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
+Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
+Reviewed-by: Christophe Kerello <christophe.kerello@foss.st.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/mmc/host/mmci_stm32_sdmmc.c |   16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
---- a/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-isys-csi2.c
-@@ -428,6 +428,8 @@ static int ipu6_isys_csi2_set_sel(struct
- 	/* Only vertical cropping is supported */
- 	sel->r.left = 0;
- 	sel->r.width = sink_ffmt->width;
-+	sel->r.top = clamp_t(s32, sel->r.top, 0,
-+			     sink_ffmt->height - IPU6_ISYS_MIN_HEIGHT);
- 	/* Non-bayer formats can't be single line cropped */
- 	if (!ipu6_isys_is_bayer_format(sink_ffmt->code))
- 		sel->r.top &= ~1;
+--- a/drivers/mmc/host/mmci_stm32_sdmmc.c
++++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
+@@ -75,6 +75,7 @@ struct sdmmc_dlyb {
+ 	void __iomem *base;
+ 	u32 unit;
+ 	u32 max;
++	unsigned int min_freq;
+ 	struct sdmmc_tuning_ops *ops;
+ };
+ 
+@@ -636,14 +637,16 @@ static int sdmmc_execute_tuning(struct m
+ 	u32 clk;
+ 	int ret;
+ 
+-	if ((host->mmc->ios.timing != MMC_TIMING_UHS_SDR104 &&
+-	     host->mmc->ios.timing != MMC_TIMING_MMC_HS200) ||
+-	    host->mmc->actual_clock <= 50000000)
++	if (host->mmc->ios.timing != MMC_TIMING_UHS_SDR104 &&
++	    host->mmc->ios.timing != MMC_TIMING_MMC_HS200)
+ 		return 0;
+ 
+ 	if (!dlyb || !dlyb->base)
+ 		return -EINVAL;
+ 
++	if (host->mmc->actual_clock <= dlyb->min_freq)
++		return 0;
++
+ 	ret = dlyb->ops->dlyb_enable(dlyb);
+ 	if (ret)
+ 		return ret;
+@@ -749,10 +752,13 @@ void sdmmc_variant_init(struct mmci_host
+ 		return;
+ 
+ 	dlyb->base = base_dlyb;
+-	if (of_device_is_compatible(np, "st,stm32mp25-sdmmc2"))
++	if (of_device_is_compatible(np, "st,stm32mp25-sdmmc2")) {
+ 		dlyb->ops = &dlyb_tuning_mp25_ops;
+-	else
++		dlyb->min_freq = 100000000;
++	} else {
+ 		dlyb->ops = &dlyb_tuning_mp15_ops;
++		dlyb->min_freq = 50000000;
++	}
+ 
+ 	host->variant_priv = dlyb;
+ 	host->mmc_ops->execute_tuning = sdmmc_execute_tuning;
 
 
