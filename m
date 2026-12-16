@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436246;
-	b=Q4qbgEttoeSZzDvctZLWNnKuFn1i8YG31bY1/Jb+uWvhywNVWEROjM6KgopDahUkOSsT
-	 Xhg4afrkQJ82xzlL9XWS9RCBYCo9VNs89y6DNDT1ebima0ObvKel7eKa7YevojNT/IASz
-	 Ik4b6hIKIENN1qzTRE9a78/hMx3LM16o9yF6Kgy+twYkOqCmQHr69IqjwkyF6+ktX5s30
-	 JeYAoFmsL5BSoKnA0Yn6iRiAIY/gonJGKtBid8hILGRQ+6vx41S19QgJJ+05G4BNMi54U
-	 6cdfJo4/yWhfaDP/9V6z9+bhNMniKDU7uIxnAjdFq1oJ30EFExRlLXmhVwUUX/I9nyQ==
+	t=1797436249;
+	b=iOA1Sj2X3KL1DJgCrfM6UJWR91xrrFd42axCwMux4USkWXb0j8qRiWRjj/3610+g4deZ
+	 gTyaMfhwSJdyP7uv/xKxpTR+ARsWZf2gZ2zU6YUZYaKtcbadNQUeSasEOtNey6gw2AlFx
+	 lBTgF8SU++vzfXAhjN1FNlFefFnjSUFdhVlMd0vbnjMRKJcTa7cTxLhTgur4FRlAxGp97
+	 htfirwK0Q6H/+itSlEWAgbA/AtLdab6x/uKz+jrDo1kIYn0L12PLy5TgxYiWwR49OJYqu
+	 FpaPdnnPDns1H2bynluBhA8wXp6k/CMhdUhEE3Yraso2hlyhztXA64FeC6G5SeSyU1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436249;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/UFXgJU8567rMORaO6mBIkWTIHbVQVzx5NUoArHfilQ=;
-	b=S/8fCv4nFcFRTgaJAu63AwQvknietPX9l7uO+XTt43JLWQMZjhD0/1tUjBBoIeBAFvqk
-	 TO3YGKFx6a3QoeRH2yLJN4tmOPQVsC6wM2Ey71vd806ftVPRYMcnRb4A1D1Gw852GJOLq
-	 n5LuTS7GwpaKxHb4Enib/kDVxXQaDg0r8rqB4IxQWwUuXf2XD2j29D0EQ7qVbrPUohuDW
-	 oSbmTBQ6fxrWyJJ76WXrQqmWSjkC5DMJn1utB0wH5Vn9R9jfc2ZnLvXMumwhAXDEc2V8Z
-	 I85oO8G9N6jPCh7tPaNfy1St6yzssEEDrASXA+0GYkbmpNvy6bgJQtsAxQRFO65zUDQ==
+	bh=77lJt6Z0BHw9bCAFollbuKF9OLAjcgsd4cs89Pit5MY=;
+	b=tTdct+GxViD76SXesG7zSqIQHmDZ6iQExe7BPB4e3V3CS48nRjzxfzwCsw2rZJn2TRva
+	 HZcIi7RDEL9YyO633dqhnh/ixVwMTDCSJUNcxM8FZbx7q1nULD9sOixeomZ1v7YClGUln
+	 5zcHg4xeICKMnQKpAnF0repeVBa/10iy0c/w7MQFuxrJN3H7l31ADdyszsV1ZFyfdWA8k
+	 VoH8BYZddZ5t56ryN7NDbXjEuE4uU7MKhWtD67/vj/3jRY97LcKWDe2kiq2ae3gM2f5+n
+	 1nwCwUfp2WYO/TF6/ZkddMgV2QNhQsOI/9GCCvDTAToT27C1GbRi8ud5g2qRqiS70Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jxxxa6JY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RUJeIWyU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957D160A380E;
-	Wed, 16 Dec 2026 15:50:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B498606A6BA;
+	Wed, 16 Dec 2026 15:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jxxxa6JY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B50031F0156B;
-	Wed, 16 Dec 2026 15:50:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RUJeIWyU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 773281F0157D;
+	Wed, 16 Dec 2026 15:50:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436246;
-	bh=/UFXgJU8567rMORaO6mBIkWTIHbVQVzx5NUoArHfilQ=;
+	s=korg; t=1797436249;
+	bh=77lJt6Z0BHw9bCAFollbuKF9OLAjcgsd4cs89Pit5MY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Jxxxa6JYkTBgrueuWiarI3qeQcKUTE3fkViPLj1hXTaw1iSq0+YUKnWcH2jX2VFAa
-	 r4xDYP00etTfhSTdJRS8VE85dfuenQFH71ZtWXMJ4loV5yMPZ3wJrhYU+KA3wD4raC
-	 XVL0UvUMcwyNQ36hWnP2DlCbuSqHFpoovCMOQG+A=
+	b=RUJeIWyU39LPXcngXEQdaW2J9VGyaIeqP0b8f2GHQJlQ5OBP+Yh5gRjQE9817f78B
+	 35s7VNC1Rf4AgnIzRHNfEot1YQYrdfuPwImxG1DCE5DMhb+IYqFdV7vIKAxp639g5I
+	 IYtyJ/kVPOWmFUD+O9xj0lIwnuRieA547sbl+HL0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhang Jiao <zhangjiao2@cmss.chinamobile.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 7.3 0949/1124] parisc: fix incorrect resource flags assignment in eisa_probe()
-Date: Wed, 16 Dec 2026 15:51:30 +0100
-Message-ID: <20261216145406.579800205@linuxfoundation.org>
+	Guixin Liu <kanie@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Nilay Shroff <nilay@linux.ibm.com>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 7.3 0940/1124] nvme: trace the Set Features Save bit from the right position
+Date: Wed, 16 Dec 2026 15:51:21 +0100
+Message-ID: <20261216145406.354073873@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,40 +69,38 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit 53648eb53ec5b2f0de93119a3204b0449d9abcfe upstream.
+commit 14524b11b49ff2e9154491a415f78b9f313a94de upstream.
 
-The eisa_probe() function has a copy-paste error on line 318 where
-lmmio_space.flags is incorrectly set to IORESOURCE_IO instead of
-io_space.flags. This results in:
+The Save (SV) bit of Set Features is CDW10 bit 31. The trace parser
+masks byte 3 of CDW10 with 0x8, which selects the reserved bit 27
+instead, so the trace shows sv=0 for commands that save the feature
+and a nonzero sv when a reserved bit is set.
 
-1. lmmio_space.flags being overwritten from the correct
-   IORESOURCE_MEM to IORESOURCE_IO.
-2. io_space.flags remaining uninitialized (0), causing the
-   request_resource(&ioport_resource, ...) call to operate on an
-   io_space resource with incorrect flags.
+Mask with 0x80 instead.
 
-Fix by assigning IORESOURCE_IO to the correct io_space.flags field.
-
-Signed-off-by: Zhang Jiao <zhangjiao2@cmss.chinamobile.com>
+Fixes: a7b5e8d864b3 ("nvme: add set feature tracing support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/parisc/eisa.c |    2 +-
+ drivers/nvme/host/trace.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/parisc/eisa.c
-+++ b/drivers/parisc/eisa.c
-@@ -315,7 +315,7 @@ static int __init eisa_probe(struct pari
- 	eisa_dev.hba.io_space.name = "EISA";
- 	eisa_dev.hba.io_space.start = 0;
- 	eisa_dev.hba.io_space.end = 0xffff;
--	eisa_dev.hba.lmmio_space.flags = IORESOURCE_IO;
-+	eisa_dev.hba.io_space.flags = IORESOURCE_IO;
- 	result = request_resource(&ioport_resource, &eisa_dev.hba.io_space);
- 	if (result < 0) {
- 		printk(KERN_ERR "EISA: failed to claim EISA Bus port space!\n");
+--- a/drivers/nvme/host/trace.c
++++ b/drivers/nvme/host/trace.c
+@@ -77,7 +77,7 @@ static const char *nvme_trace_admin_set_
+ {
+ 	const char *ret = trace_seq_buffer_ptr(p);
+ 	u8 fid = cdw10[0];
+-	u8 sv = cdw10[3] & 0x8;
++	u8 sv = cdw10[3] & 0x80;
+ 	u32 cdw11 = get_unaligned_le32(cdw10 + 4);
+ 
+ 	trace_seq_printf(p, "fid=0x%x, sv=0x%x, cdw11=0x%x", fid, sv, cdw11);
 
 
