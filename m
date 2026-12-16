@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434727;
-	b=g6hT/8C+GnXFbvW5M7BaPd2EaHVs4psS3TVPhLkv3GgHJBbw635oajePW/itswoYlCr6
-	 IARA63Q5+9AwaOsyRy8X/bM06OP7iCxg6IAMicc1Atl7zD9eZPn/VEln9WQrSaEqGdtfS
-	 4FMET/HxRVZsF7lStr45Ls97MuOvLAimMVo8eE5VNR7vEZdaByuPEJ0yOYCx5Y9RGDzvX
-	 XON5c0DOuBU9cONRYf+YfMpogtuHqi5LfT0YYFUBKxtbD5pUabFcAi1X230GA77yhcZHp
-	 agE5Vuvlzmi7Bp9gY7VmmAsuxd5JmEJixU8X9fVUm3WSZ16nO1xIngIm6wOj8s1WrDA==
+	t=1797434730;
+	b=HqYWcZvaVtsJ657pmigaeufHtMZ48OXfZ/62cdX8seVSr5XsG3qW2lO1ql6muQ629XX3
+	 Xchv0BoGsXAbIUsSwIvIIBTWhzKZGxNvIEW8DZm+gpavHmBnLtZ6gA6+7pi45A9Kj73Rh
+	 jK8CPzSSSXLQtUn1+Q9D4UK6JmJK054nU4TA9BhxMMyDBA3IUpfViCUyDYJI5fkuhObV4
+	 JwxfLb9eNAx93966jJA1QDFhCeRyFzg6GB1cBmos32xSJ7WUPx85PZTMptQpQtJi6nzBF
+	 sB4malKPLqDtWgacPiT73cswGJgflsMegZBMKEYqAydtP48oxUcttCccAtxAMJwiQ6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434730;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dt5Zp79/xqFP5WBvSSSe882WtpOBf/z1uOE8CeYLV88=;
-	b=1dQslx/xAOnQeOoNjeXTl+hSaqwin9RpB4tNfj92Euk6Ha+8kXpCUXA9/cbPFPj4SEEg
-	 HgeHYy0wm1Cr2CnxErdeeACf0jp2iFmiFwB4LOL8fuXLBSc5hs8JE751hNTiq5j8jImzE
-	 t+XjNNjMIQ5Qfw1mBXFMx1mlsJ6RV/GhYgd13vWOLcITBBm3y8PGfuvoSc2fs1bbHnJy7
-	 E7Qdwxw6YNX4u0SYPJKyfbMJ1uUneXJCeq4Gdat+1cyEPqZMXdTeyn8fbKpDFh2mcebWL
-	 kyGgrnX0AmEVyEkHNbPmTB2/liobH+rrQHWj/rmZD9nr81TiUwJ2IHXOvv5JwjfpGVA==
+	bh=CMInuEbypVes3PvdwiaS84u3V2e+Z5Kd+dlYFNJkDg8=;
+	b=lMgw8Jp4EIXjsKQIsYAcQhvMhcFC06l3I7WNkGI2toMsftgFvxLqr3WSkKSflQr1KaBf
+	 MTN1IFWuursheMZbdf5CDpXfG2dKQOs77ali20GIJ/dg+qxqG8Ahdc80nuOu1ebavHWJ4
+	 KUVDS2hEhVzB1ZzMH0T0W9ZKNKIGrdfxXD+kCGJDLZm5MWeo012H+GE+qA1azc6949NXT
+	 NavOgJnKBItjIBL3TcM6QTS7VOsoXGR/hgpKwYbXSsEXkqOYJIIFCALik6Hzi+rbsFw7o
+	 SeK6f7GYPaBr0TQFmddpNEW/uqeUH5gxMplDxPyzVuyUGj/wUeinos8JbG/uMNGrcaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qKL5q5/C";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQicHa1A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5614E606A31D;
-	Wed, 16 Dec 2026 15:25:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F250606A31D;
+	Wed, 16 Dec 2026 15:25:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKL5q5/C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5ECB1F00936;
-	Wed, 16 Dec 2026 15:25:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQicHa1A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B361F00936;
+	Wed, 16 Dec 2026 15:25:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434727;
-	bh=dt5Zp79/xqFP5WBvSSSe882WtpOBf/z1uOE8CeYLV88=;
+	s=korg; t=1797434730;
+	bh=CMInuEbypVes3PvdwiaS84u3V2e+Z5Kd+dlYFNJkDg8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qKL5q5/CEHD8Fy1nKcyD0+ILbvPTQKGRR+/HBJ3GZcKr2COvKFG9bzlkBPCdcTNeG
-	 RawCnvA6O1PV/ZG/LjO0S28IBTHcgGWBrZBv6unADJ8qyWhMoue7EqLnUxHms5R0iq
-	 ok0gSSnwRQWmFDOQVqpQ4vtfI7KuGOhOShQT4U/8=
+	b=XQicHa1ARJ81LsxrwgvpOgWA/Z24RJxArAOOowm8TuhPBfvADnvhuawVp0GY4G0eh
+	 ggbxv7U2TlSRaKnLb4neqMI53kdTbyiasrsA+PTtJkSrSsUS037klxGrM3zbD6DDi9
+	 metTzEYNNBE+16MZvf70S4eBQJ+zR2NMnGMJi5Vw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Roman Kagan <rkagan@amazon.de>,
-	Ibrahim Elshahed <lshahed@amazon.de>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 7.3 0446/1124] sched/core: Dont take the idle fast path while the core is forced idle
-Date: Wed, 16 Dec 2026 15:43:07 +0100
-Message-ID: <20261216145353.614860705@linuxfoundation.org>
+	Tal Zussman <tz2294@columbia.edu>,
+	Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0411/1124] ext4: complete dropbehind writeback in task context
+Date: Wed, 16 Dec 2026 15:42:32 +0100
+Message-ID: <20261216145352.683840402@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,105 +71,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ibrahim Elshahed <lshahed@amazon.de>
+From: Tal Zussman <tz2294@columbia.edu>
 
-commit 029c90c449bfe0e200cdeb24c5b1a775764c0006 upstream.
+commit 7d7c9c83c8227c113aa4f1bae9a8d43b8ea6c839 upstream.
 
-Since v6.12, with commit 3dcac251b066 ("sched/core: Introduce SM_IDLE
-and an idle re-entry fast-path in __schedule()"), an idle CPU with an
-empty runqueue skips pick_next_task() when it is rescheduled. Under
-core scheduling that pick also ends or re-examines the core's forced
-idle.
+ext4_end_bio() ends writeback directly from bio completion, which
+usually runs in interrupt context, unless the io_end has unwritten
+extents to convert and is completed from ext4's workqueue.
+folio_end_dropbehind() only invalidates the folios of an RWF_DONTCACHE
+write when it runs in task context, and silently skips them otherwise.
+So on ext4, dontcache writes that overwrite blocks that are already
+written, or that allocate blocks without unwritten extents, leave their
+folios in the page cache. Dropping them was best effort so far, as there
+was no way to get task context from bio completion.
 
-A core-wide selection chooses a task for an idle sibling and reschedules
-it. If the chosen task is migrated away before the sibling schedules
-and it was the sibling's only task, the sibling goes back to idle
-through the fast path. When that selection also forced the other
-sibling idle, because its runnable tasks did not match the chosen
-task's cookie, the core stays forced idle with nothing running on it,
-and two things go wrong:
+Use the task-context bio completion infrastructure instead: set
+BIO_COMPLETE_IN_TASK on bios that carry dropbehind folios in
+io_submit_add_bh(), so that bio_endio() runs their completion from a
+worker. ext4's iomap buffered I/O path already gets this from iomap, so
+only the buffer_head based writeback is affected. Skip the flag when the
+io_end already has unwritten extents, as ext4 then defers the completion
+itself. A later extent can still make the io_end unwritten after an
+earlier bio was built. That bio's completion is then deferred twice,
+which is not optimal, but harmless.
 
-- Without the previous patch, the idle sibling's rq->core_pick keeps
-  pointing at the migrated task, and with schedstats enabled the forced
-  idle accounting keeps writing through it, even after the task and its
-  cgroup are freed:
+This changes behavior only for bios that carry dropbehind folios: their
+completion now runs from a worker instead of in interrupt context.
 
-  BUG: unable to handle page fault for address: ffff8d6b205f7018
-  #PF: supervisor write access in kernel mode
-  #PF: error_code(0x0002) - not-present page
-  RIP: 0010:__cgroup_account_cputime_field+0x3c/0x70
-  Call Trace:
-   __sched_core_account_forceidle+0xd8/0x140
-   __schedule+0x1390/0x18d0
-   schedule_idle+0x1a/0x30
-   cpu_startup_entry+0x29/0x30
-   start_secondary+0x11e/0x140
+On the unpatched kernel a dontcache overwrite of already-written blocks,
+or a dontcache write into a new file on a dioread_lock mount, leaves
+every folio in the page cache (16384/16384 for a 64M file). With the
+patch, none remain in the page cache. A dontcache write into a new file
+with unwritten extents already drops its folios on both kernels, as
+expected, and a plain write keeps them.
 
-- The forced-idle sibling keeps waiting with runnable tasks until some
-  unrelated event reschedules the core. Likewise, when the forced-idle
-  CPU itself loses its last task, the reschedule that
-  sched_core_dequeue() sends to end the forced idle also ends in the
-  fast path.
-
-Take the SM_IDLE fast path only when the core is not forced idle. A
-pending rq->core_pick needs no check of its own: the previous patch
-clears it when the picked task is dequeued, so a CPU with an empty
-runqueue has none.
-
-Fixes: 3dcac251b066 ("sched/core: Introduce SM_IDLE and an idle re-entry fast-path in __schedule()")
-Co-developed-by: Roman Kagan <rkagan@amazon.de>
-Signed-off-by: Roman Kagan <rkagan@amazon.de>
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261120105822.7770-3-lshahed@amazon.de
+Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261012-ext4-dontcache-complete-in-task-v1-1-6ac801557041@columbia.edu
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/core.c |   19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ fs/ext4/page-io.c |   10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -347,6 +347,15 @@ void sched_core_dequeue(struct rq *rq, s
- 		resched_curr(rq);
- }
- 
-+/*
-+ * An idle CPU with an empty runqueue must still call pick_next_task() while
-+ * the core is forced idle. Only that pick ends or re-examines the forced idle.
-+ */
-+static inline bool sched_core_idle_needs_pick(struct rq *rq)
-+{
-+	return sched_core_enabled(rq) && rq->core->core_forceidle_count;
-+}
+--- a/fs/ext4/page-io.c
++++ b/fs/ext4/page-io.c
+@@ -457,6 +457,16 @@ submit_and_retry:
+ 		io_submit_init_bio(io, inode, folio, bh);
+ 	if (!bio_add_folio(io->io_bio, folio, bh->b_size, bh_offset(bh)))
+ 		goto submit_and_retry;
 +
- static int sched_task_is_throttled(struct task_struct *p, int cpu)
- {
- 	if (p->sched_class->task_is_throttled)
-@@ -550,6 +559,7 @@ void sched_core_put(void)
- static inline void sched_core_enqueue(struct rq *rq, struct task_struct *p) { }
- static inline void
- sched_core_dequeue(struct rq *rq, struct task_struct *p, int flags) { }
-+static inline bool sched_core_idle_needs_pick(struct rq *rq) { return false; }
- 
- #endif /* !CONFIG_SCHED_CORE */
- 
-@@ -7214,8 +7224,13 @@ static void __sched notrace __schedule(i
- 	 */
- 	prev_state = READ_ONCE(prev->__state);
- 	if (sched_mode == SM_IDLE) {
--		/* SCX must consult the BPF scheduler to tell if rq is empty */
--		if (!rq->nr_running && !scx_enabled()) {
-+		/*
-+		 * SCX must consult the BPF scheduler to tell if rq is empty,
-+		 * and core scheduling may need pick_next_task() to end forced
-+		 * idle.
-+		 */
-+		if (!rq->nr_running && !scx_enabled() &&
-+		    !sched_core_idle_needs_pick(rq)) {
- 			next = prev;
- 			rq->next_class = &idle_sched_class;
- 			goto picked;
++	/*
++	 * Dropbehind folios can only be invalidated in task context. An
++	 * io_end with unwritten extents is completed from ext4's workqueue
++	 * anyway, so only ask the block layer to defer the others.
++	 */
++	if (folio_test_dropbehind(folio) &&
++	    !(io->io_end->flag & EXT4_IO_END_UNWRITTEN))
++		bio_set_flag(io->io_bio, BIO_COMPLETE_IN_TASK);
++
+ 	wbc_account_cgroup_owner(io->io_wbc, folio, bh->b_size);
+ 	io->io_next_block++;
+ }
 
 
