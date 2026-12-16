@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436482;
-	b=hP24gt7AvCsY1bdMhzt4mNMJKsnh9XCVJu4BpAvx5z5xr5cE7pH9mUsb20jL+aPQSbYe
-	 uvQYI2KLU1HWS03edXv9rCXbSp8jWEedYANMngcXbO8qUDoKviDtdkXkse3Mze79vu7gX
-	 EyIAqgR/gKYqd0e0znoWggsANsTNDmdY9uBdkjiQxcyr1KXGPc/I9tqQOYJlAdJ9uf7Yo
-	 hOOIhwa8B+MDqZ82eXFsiW4lyt/z6+1FJhPBzMNjHQD4P0MKX+CyzTbu0KIt8jzuLE7u5
-	 QVHWaFUIAECINmLDNunJBpHjL5QuVEbUal5JX/9F5smeJnQYV1sTjwyq7FN392O1xgw==
+	t=1797436484;
+	b=BEN6OKNmT0LSLuKEBYM66+Di5dyERScrGoHInyapyK3+llC3bFUVQLJJgGqefTEnjhQc
+	 Hk4vlLCzb6UC4nRRgCfh/eZkXZ3/V8vutaeajZF+2JoqNUWCnXPyYRTp7JCGPF0kzUnRl
+	 QypyZSyVlTX2Lmm1zLIwpU7xXg4lkWnU5U554rGGPwAny4mqkP6C97P4Zr7U42L6LVmqp
+	 UBP4uvHWrJU3OK4vp4jeBbpGlyqhhAyPHzpy+rYa9ZSX9vKTdnF3LNIfXdkM6uuXkItf/
+	 ecd0tn0QT3Uiuc/mC8DkxT8F6+f6PdNFAhKWVj0sk5f9KtvdsWmEs+oay1DZ+MZs+lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
-	b=cyusYMQSEEAKv6UDUO7ItaOzcYswEyiXDSovniyz5NhDRE8gSHjlXY2dm3GHsD+K1qI7
-	 4R/622w661t2jRdVTcpNdoMrOW7gjMcKci8EpLr1MBx2c5U33qWIjZlNDeGDh9dRkOPF+
-	 2EMagIRRLIeze3I16YamMAGdgZde4cIClgjUjgoytuma7KlDAVhb0t25bQemaxlkFfNQW
-	 zLPzPn8vbiZcLB+aB2ksJblm25VNdAJQ86qc9Jb/XXBjueMOpbnhgnbks1+6JCZ+H1+Tz
-	 xdLsc6cCDReRFR7ba9mAIXboHdPx1qneqPgzrh1X8YB4DEISEwq1UuBTV2v+BF17X6Q==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Yx3kmPZBVQE1EKfO15isN+kgSc9Yzra/Huk0zVOcyzY=;
+	b=wAzF17cuEzn0KQt4IQHw/L2IZ9siTOzaIyULrBnxfFQDNJweHOtjj222hGPFgzvevyL+
+	 jFx1gppy7Ahhbjj42n2lD52OJYIw4NT1D9uEyJhJ7owSab867jW0ZltxwdDwNsl9h2lN9
+	 ouAmykLvwVsWeNUcRYgzoM3TFjg1rQkww0ur238ByAse7/4Gk0ImMa61qAG6nmXdux6kI
+	 9S5l4KUR9D552T3WG8Z1d5nsgJcR52yH4o8RHJHqDdwJcCKgNDkxzWxbZSYOyLXizku40
+	 mieDU14xCJceYmwOf4mTPdFyYtrQll3QRYOBNLReUFLw4EiwTVqabmHzWeLo7KJ8A5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qb9/iP+D";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0184A606A324;
-	Wed, 16 Dec 2026 15:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF1C606A322;
+	Wed, 16 Dec 2026 15:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D6E1F00936;
-	Wed, 16 Dec 2026 15:54:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qb9/iP+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B7F1F00936;
+	Wed, 16 Dec 2026 15:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436481;
-	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
+	s=korg; t=1797436484;
+	bh=Yx3kmPZBVQE1EKfO15isN+kgSc9Yzra/Huk0zVOcyzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=suq4lg1w8+93Kp/wEFZAgty6iH4s1Dj2B0vetbSHCeNIhDKdQP5LB7RDC15Pnm1Hj
-	 KzzXCtbTjYhWaF41Mk4dTrYB/f0pVlCc2V2jpGapBBvKx6xrAUkAG359uA8mcyzDl4
-	 BeGH2Vwjm4JELTnLsod62UJjIUGyUu0B/4LPawxA=
+	b=qb9/iP+D//hgDctfoyrRk+xshCT4XwNYZK3O3uxp7+jvMdnevDzf9KTCR9zxABIny
+	 4Sx7rMHneq8vR3eonJBQLgINdz33rb2N3zsduvECVlaz/4rbyeIPwMtZx5R9Wgfvzm
+	 ksWXWYRDit1z9Ww938HFiHdE8j6nBVLB/I7XCGtM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1064/1124] smb: smbdirect: dont warn about a status changed by a concurrent teardown
-Date: Wed, 16 Dec 2026 15:53:25 +0100
-Message-ID: <20261216145409.442613188@linuxfoundation.org>
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 1073/1124] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
+Date: Wed, 16 Dec 2026 15:53:34 +0100
+Message-ID: <20261216145409.676780023@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,148 +62,73 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Stefan Metzmacher <metze@samba.org>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-commit c6173c363f6cf1d61a2182593d7d02aeac5968bf upstream.
+[ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
 
-syzbot reported this warning:
+Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
+There is no initial (re)set of the value.
 
-  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
-  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
-  Workqueue: rdma_cm cma_work_handler
-  Call Trace:
-   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
-   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
+When kbuild is invoked recursively, for example through a top-level
+`make pacman-pkg` invocation, then the inner instance of kbuild will
+inherit the value from the outer one and append the same values again.
 
-The waiter in smbdirect_connection_wait_for_connected() was interrupted
-by a signal, so it called smbdirect_socket_schedule_cleanup(), which
-sets first_error and changes the status, without the handler lock of
-the rdma cm id, while smbdirect_connect_rdma_event_handler() was
-running.
+Switching between recursive and non-recursive invocations of kbuild in
+the same build tree changes the Rust compilation command line and Rust
+code is rebuilt. While this is harmless, it is slow and unnecessary.
 
-SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
-the status, but there was nothing that made sure the first_error
-written before the status is also seen before it, the compiler could
-even reuse the value of the first_error check at the start of the
-event handler. So the handler saw first_error == 0 and the status
-changed by the teardown, which is not unexpected.
+[ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
+  for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0,
+  the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+  builds with `CONFIG_RUST_INLINE_HELPERS=y`.
 
-Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
-itself, smbdirect_socket_cleanup_work() write first_error with
-WRITE_ONCE() and order it before the status changes with smp_wmb() and
-__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
-checks first_error again, after smp_rmb(), if the status is not the
-expected one, so such a status change is handled like an error
-without a warning.
+  For reference, the error looks like:
 
-Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
+    module flag identifiers must be unique (or of 'require' type)
+    !"indirect_branch_cs_prefix"
+    llvm-link: error: linked module is broken!
+    make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
+
+      - Miguel ]
+
+Replace the initial append operation with a regular assignment. This
+avoids the duplicated values in a recursive kbuild invocation and
+therefore also the spurious rebuilds.
+
+RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+further up in the Makefile.
+
+Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net
+[ Reworded for typos. - Miguel ]
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+[ sashal: Adjusted context to preserve the existing cc-option probe for -mindirect-branch-cs-prefix. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/socket.c |   21 ++++++++++++++++++---
- fs/smb/smbdirect/socket.h |   18 +++++++++++++++---
- 2 files changed, 33 insertions(+), 6 deletions(-)
+ arch/x86/Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -280,9 +280,9 @@ void __smbdirect_socket_schedule_cleanup
- 	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
- 		if (error)
--			sc->first_error = error;
-+			WRITE_ONCE(sc->first_error, error);
- 		else
--			sc->first_error = -ECONNABORTED;
-+			WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 		was_first = true;
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -21,7 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external
+ RETPOLINE_VDSO_CFLAGS	:= -mretpoline
+ endif
+ RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
+-RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
++RETPOLINE_RUSTFLAGS	:= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
  
- 		/*
-@@ -298,6 +298,14 @@ void __smbdirect_socket_schedule_cleanup
- 	}
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
-+	/*
-+	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
-+	 * may run concurrently without our locks, they need
-+	 * to see first_error before the status changes below,
-+	 * see __SMBDIRECT_CHECK_STATUS_FAILED().
-+	 */
-+	smp_wmb();
-+
- 	if (was_first)
- 		___smbdirect_log_generic(sc, func, line,
- 			lvl,
-@@ -471,7 +479,7 @@ static void smbdirect_socket_cleanup_wor
- 	 */
- 	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
--		sc->first_error = -ECONNABORTED;
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 		was_first = true;
- 
- 		disable_work(&sc->connect.work);
-@@ -482,6 +490,13 @@ static void smbdirect_socket_cleanup_wor
- 	}
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
-+	/*
-+	 * Like in __smbdirect_socket_schedule_cleanup(),
-+	 * first_error needs to be seen before the status
-+	 * changes below.
-+	 */
-+	smp_wmb();
-+
- 	if (was_first)
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
- 			"%s called with first_error==0\n",
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -692,14 +692,26 @@ static __always_inline void smbdirect_so
- 	sc->logging.vaprintf = __smbdirect_log_vaprintf;
- }
- 
-+/*
-+ * A concurrent __smbdirect_socket_schedule_cleanup() or
-+ * smbdirect_socket_cleanup_work() sets first_error before it changes
-+ * the status, so if the status is not the expected one, it may only
-+ * have changed because of that, which is not unexpected. That's why
-+ * first_error is checked again after smp_rmb().
-+ */
- #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
- 	bool __failed = false; \
--	if (unlikely((__sc)->first_error)) { \
-+	if (unlikely(READ_ONCE((__sc)->first_error))) { \
- 		__failed = true; \
- 		__error_cmd \
--	} else if (unlikely((__sc)->status != (__expected_status))) { \
-+	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
- 		__failed = true; \
--		__unexpected_cmd \
-+		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
-+		if (READ_ONCE((__sc)->first_error)) { \
-+			__error_cmd \
-+		} else { \
-+			__unexpected_cmd \
-+		} \
- 	} \
- 	__failed; \
- })
+ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
 
 
