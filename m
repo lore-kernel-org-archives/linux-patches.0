@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433904;
-	b=qj9S71Cj8+8BNeEh1bHBj2fS2dqb60ouIGHUx3IWv0XmCIggkhCjS75YtorUjXV1VvGs
-	 fgYxV6mCN+6oB0I0DWS+XcfxS7uiFPYqxcdSt6swBMyxB+ZiqPYJoTGi0hWY7lBICtgHv
-	 VX7gC/sQ7vtK+2W3tTyoubr07yLH56rUmxpBac1WNs+wMZ3Mb3eKMDcceKG3l0yYOmTrv
-	 mNfxmAq7d2t0wectTNReHMms4u1GhhCsDCa/vAxhXw9k1CGDvjEeCzga/VH1AfloFKOqF
-	 gFbb6BEbuHMuEfMzSVXk/Ty4RIX4qsHq2PMKOyxQkaXfuNXv1evObdz7tP9C0wGZUIQ==
+	t=1797433906;
+	b=fPd3JBoG0Zq2XKljr8AF88O2+ZRcmLlUfYM9qVHCa484LrKxkLZXQFBcE3HGLFhLSAI/
+	 j7uBC6+7EQEIppbjEhjuktWn69nkTE8h03gxPvyF6pHNCoUXTTSgFzCQwGBUxcUy0YheP
+	 +ML7FuxsNwTGkOT+5Yv2nIamrik7LxYW10fpMeEN6KacMBV6KU3zYz1CHfftHtgU0gIK+
+	 7JVe52on/iLdsf7co3Tl/WW6Ax9Ilh2O/+3WyoLaIzMjRf/Sb3ALTG4z5ubqvvedI7QYy
+	 afo5ZWl8+1F20FqbNKZ0bZNyLAsVU8mjRSZPXmofkj8i9h/cQPs2RfjWafJ3qDwWuwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433906;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f65aQDmzo76xAqNp3nVevlfNPe4ba+Lgxk1PVF0L5fc=;
-	b=obEI2qyzk8kT+Li5QGpVeOIFRctU2KGxIWlwyq3mOoRuRghepqlme2+2VU7dqDn2P/BT
-	 X5yDu+YGIFSgN/CQ7j46km7ziy0YpTKkJ2eGAxamvqMa3WovtqLv+CJf3vue+lAtF5kZ3
-	 fGJwwbJJUhM2sTmqHsSfCXVYr9kyX4Apyh8r031IeE0JszbZVYhCUTGflUw8oUy4Rv+Tc
-	 m5KtLr1gydNl+PkdcUmIU+VpDQUxNlemd+6GEzS0XvBIa8g9N9nNTJHQtMwIcUHUs5BOU
-	 I8AFQWNpBO51UCCvM5ppm4YzdglLqkJqKhgIhwwaJEWPLrxhC5qzqR0xaigDne2z17g==
+	bh=VWHdULf2kypkm5njTljm9shZBAf9emLzXAbCTXrXuAs=;
+	b=fG+NQM497S0IJCwiWwyoKKoJ19NjuBP+BNOFFxc90cvWj+rX+ZmwbpUpEtHPSpDJqgDJ
+	 6JlvSqK4fQrPY0YougGhLYbl7qxmxrMTNfUaWEqNJ/ybfWDkIozNClYFwXjsGOuvWreU/
+	 d4WqOt+/ZPPLzAF351UypCcA8avAOuVRBbosm4iaxRo8XKsx2g5zh0cBoLEPjpqN5quMX
+	 HPlwRiLst/TVxij5JUf530+3uCRk1p9iy1UEBsJLz3c6eZfjUg7YATpFwHnuReisczNfg
+	 TvpDMadxtLo6KAS+yxNVvjngOL0TXq+yv+9aadPQDnBK6g/tT/Gqwmcj8TFtfVXv8Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0JOk3X2i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eidBFe/5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04111606A338;
-	Wed, 16 Dec 2026 15:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C24606A321;
+	Wed, 16 Dec 2026 15:11:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0JOk3X2i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B27B1F01565;
-	Wed, 16 Dec 2026 15:11:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eidBFe/5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C25B1F01562;
+	Wed, 16 Dec 2026 15:11:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433903;
-	bh=f65aQDmzo76xAqNp3nVevlfNPe4ba+Lgxk1PVF0L5fc=;
+	s=korg; t=1797433906;
+	bh=VWHdULf2kypkm5njTljm9shZBAf9emLzXAbCTXrXuAs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0JOk3X2iCyyzyiNzbVKt8VyOTm00X0dggrkdukye4QD2MqrQiNc46gwSnIqRI6Uw8
-	 IeHWvys0gWjFzEOtxf7l+391zDMSy118ze9kkmfBEinu//L4Es+2iVlsyr22zbOYyn
-	 aQXbngvylzKlPnR2WTqYU+xEsTsjdY0rqbtLAgM4=
+	b=eidBFe/5fNxMeuQbdtZxx+y9Ib0NJFIw5K/zBjugJrS+tH4TI1NrRjjmU2mxVv9us
+	 u9RjI3bkE5obPnvai4owtYXK8ouwc4uHUaYv6KPmaH1O2lx3D75sJKSuBM4LZ6fSVu
+	 Q4z5ZI5WzVltvzgTFLTWJNx54D6//HV4l7YiFyJQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Carlos Song <carlos.song@nxp.com>,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Takashi Iwai <tiwai@suse.de>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0362/1124] spi: fsl-lpspi: expand FCR TWATER and RXWATER bit fields to 4 bits
-Date: Wed, 16 Dec 2026 15:41:43 +0100
-Message-ID: <20261216145351.487314461@linuxfoundation.org>
+Subject: [PATCH 7.3 0363/1124] ASoC: tas2781: Avoid possible zero-division
+Date: Wed, 16 Dec 2026 15:41:44 +0100
+Message-ID: <20261216145351.513309954@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,45 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Carlos Song <carlos.song@nxp.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-[ Upstream commit 6008a6e34ca0446739abfff189902af2214cfff1 ]
+[ Upstream commit f66297be665c067d2e96da9ce1c5767b587e17b7 ]
 
-The original FCR[TWATER|RXWATER] fields were defined as 3-bit values,
-limiting the FIFO watermark to values 0-7. This is sufficient for LPSPI
-instances with 8-word FIFOs (like i.MX93) where watermark = FIFO_SIZE/2.
+The calibration preprocessing code in TAS2781 codec driver has a
+division with the value calculated from the firmware data, and when a
+malformed firmware is given, this could lead to a zero-division error.
+We already hit and addressed such a case (commit 8dbab764f1e0 "ALSA:
+hda/tas2781: Only accept CRC-less V1 data if all entries are valid")
+which was fixed in the caller side (HD-audio TAS2781 driver).
 
-However, platforms like i.MX95 feature 16-word FIFOs requiring watermark
-values up to 8, which exceeds the 3-bit field capacity. Expands both
-TXWATER and RXWATER fields from 3 bits to 4 bits to support larger FIFO
-configurations across various IMX platforms while maintaining backward
-compatibility with existing 8-word FIFO implementations.
+For avoiding such a breakage in future, let's add a safety check for
+zero division in the callee side, too.
 
-Fixes: 732b903ea3e2 ("spi: spi-fsl-lpspi: fsl_lpspi_set_watermark(): use FIELD_PREP() to encode FIFO Control register")
-Signed-off-by: Carlos Song <carlos.song@nxp.com>
-Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Link: https://patch.msgid.link/20261119101539.2536367-1-carlos.song@oss.nxp.com
+Fixes: 05ac3846ffe5 ("ALSA: hda/tas2781: A workaround solution to lower-vol issue among lower calibrated-impedance micro-speaker on TAS2781")
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261119131045.2152868-1-tiwai@suse.de
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/spi/spi-fsl-lpspi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/codecs/tas2781-fmwlib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/spi/spi-fsl-lpspi.c b/drivers/spi/spi-fsl-lpspi.c
-index b25f94b2ef738..cea72d0340357 100644
---- a/drivers/spi/spi-fsl-lpspi.c
-+++ b/drivers/spi/spi-fsl-lpspi.c
-@@ -75,8 +75,8 @@
- #define CFGR1_PCSPOL_MASK	GENMASK(11, 8)
- #define CFGR1_NOSTALL	BIT(3)
- #define CFGR1_HOST	BIT(0)
--#define FCR_RXWATER	GENMASK(18, 16)
--#define FCR_TXWATER	GENMASK(2, 0)
-+#define FCR_RXWATER	GENMASK(19, 16)
-+#define FCR_TXWATER	GENMASK(3, 0)
- #define FSR_TXCOUNT	(0xFF)
- #define RSR_RXEMPTY	BIT(1)
- #define TCR_CPOL	BIT(31)
+diff --git a/sound/soc/codecs/tas2781-fmwlib.c b/sound/soc/codecs/tas2781-fmwlib.c
+index 209de6d7dc042..9d193d743ccb2 100644
+--- a/sound/soc/codecs/tas2781-fmwlib.c
++++ b/sound/soc/codecs/tas2781-fmwlib.c
+@@ -2547,7 +2547,7 @@ static int tas2781_cali_preproc(struct tasdevice_priv *priv, int i)
+ 		 */
+ 		re_org = r0_deflt[0] << 8 | r0_deflt[1];
+ 		re_cal = data[k + 1] << 8 | data[k + 2];
+-		if (re_org > re_cal) {
++		if (re_cal && re_org > re_cal) {
+ 			rc = tasdevice_dev_read(priv, i, TAS2781_PG_REG,
+ 						 &pg_id);
+ 			if (rc < 0) {
 -- 
 2.53.0
 
