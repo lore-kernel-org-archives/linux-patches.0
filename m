@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445299;
-	b=L8rIgnPpJL7n5GBy4wPK3s3+5bmkejZwU0ULu0pjVXGU1SBFj9Tb8wNbj+7/m1qVWmRW
-	 BvDhxaLT6x5YUjSAxKRz2bbRqQAv+5HV+CB/IxTEIL/mmfTVfTyAPt1KJ3tYSM++c8Drs
-	 YDd2try9TawAdHYUlifgP3+4S7qyoSUbcxZf90tGeMefydIg8ZknxqxrQ1XYp3snD9enC
-	 J+l26XdVQSpwFLUUo5q62oJmoygdiDClEXy2tInMm6LW0VHkFross1ssG3LPr6ZpKcIBT
-	 wuDxacI2OKDgLiBphP6VQhhZhnsctwTNjOGl5rRrmVO/iwSNVmC4HwfAYKAtDfoRK0Q==
+	t=1797445302;
+	b=Ar4xCJNH9TTpYXi2bHl2iRyyh1PZhBZ3GEoQbyU3YTJR9tJU5Wwa5LRMAOMgjMNzaLe2
+	 ajBmUdoABCuDScmlGuflhSywVk57xMTdFuXyq5+nn2c5016DdtM4a9A1r9GllYB9L8wr0
+	 EXgBxhK2l6DXQpyY3gX2X4DKbBm9RCAji9AnDyvuHRyfypurcsSOkmFimlQr/CIQQr5a9
+	 y3zGNkZGBberMJAIRHUS2mKMQpcBh6d8/4NV9wSttjXUqgzYAXQLBeL5rQRtV9XSIDcut
+	 AUnWOfcmjeR1zlZAzv10QaxdgjSSwv2ACl48VxDkb/3e0mxadRKjc66+Dk/RMe75Y1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445302;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xIEaK2LgSgRGjxC+ylW0bkM2eVf4JOIQnJRfRwLEhLc=;
-	b=jGdudSrhgxzQkv6Bl+TYDOQeFVtOD+cqjM8qdbGFAA9+vCuJCt5ryDa9YUJFnW2XKjS2
-	 efcULHqV2YF03lckcsmn9dm3j3ZK7UoSYLe9r/FhxH0HZLeNdUyKwjsbuMWRE2AWsmVnN
-	 pkgS/7AVa7S00y3jPYZw5K+D6ZsudPUnbHq9LBeGcmxn01zX0BqLXvdmAaeGFZVqNDPJ7
-	 +JNGqA4V49iTeiRAKOlWCjQsUBHKjyhPjF30uH9xdlmP4VhfdGohpYGToe46iMSCpmitx
-	 7qHxxcTh0tpsMsPvjEEUHUyuu0ZJkaHJm4pyVgxfG37JpFmbO8BA2kihqZ4of0o996g==
+	bh=kMcRLZABC8WYFCD9LSW0hSt5trBEPbxg4LEAHr2GMn8=;
+	b=UkHUv6ExGVsNOkHomIjetqN1pWw71XUpoZjvgQEsxPcYAJC+Kfj13q4WpjuvTEe4gCTY
+	 LT8BH3Pyxuzq3jvsAyRuivtFcdCpjC6ICAI6LDv9FQMsE4fB8bgUN/Ji+jOiZCzHhmO6A
+	 5KMdorcpIWUlii7YN+EOuT5yuu0IGs4sF5MsyUPKjDc9TDrx2cmcGONdpMIY4c7AXdsXL
+	 vW3A+5Ezce9X9H3Cuk/DGLz3ePVBkw1sUZVDNeMTD76w/4w3jsf/13Jp2FM6qgUBw4W8z
+	 BZjpUU6Akd9UxBNWSwkutkxHzj9P9TCTcAyr1y6q/rMgx+3byQZS4BH2+XAeD+OGFGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SRb8IJTs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BevwiOsG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23E9606A31D;
-	Wed, 16 Dec 2026 18:21:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84299606A320;
+	Wed, 16 Dec 2026 18:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SRb8IJTs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 241921F01562;
-	Wed, 16 Dec 2026 18:21:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BevwiOsG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95971F00936;
+	Wed, 16 Dec 2026 18:21:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445299;
-	bh=xIEaK2LgSgRGjxC+ylW0bkM2eVf4JOIQnJRfRwLEhLc=;
+	s=korg; t=1797445302;
+	bh=kMcRLZABC8WYFCD9LSW0hSt5trBEPbxg4LEAHr2GMn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SRb8IJTsFX6fTvdPsjn9cQtEhetrG2UWUiK3QqYDTsOh1qtlW5tjisKftmRofFKHj
-	 DNBS48E953DCHZtcq9IxndMJsZjTvyHNjXn9qPvy2hPLvk5svJG5tq1M1JUlOygBXb
-	 xrttFu9JO6zZ0SdtHqUEg/xk9miAfPRoqgTNmCyc=
+	b=BevwiOsGXyTlh0QMXRLmKy6aiLsmMLi453sJpUsyu6JRUV6bmQQYvk2cjyI1QofFC
+	 FMDXD6ln2jP3a4XLqgWMcZBphVAUn+4HEYVx9EqMk7oc3iNZMY5K/av3cUAESAd6VU
+	 BGlyCmN5vw0If6kEa0HynwN1BtxXPGrdf4TXBT0o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <amisiurov@cloudlinux.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 353/540] ieee802154: keep the original error after a netns rollback
-Date: Wed, 16 Dec 2026 15:50:10 +0100
-Message-ID: <20261216145256.071400738@linuxfoundation.org>
+	stable@kernel.org,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Alexey Charkov <alchark@flipper.net>
+Subject: [PATCH 6.1 405/540] usb: gadget: udc: Clear a pending connection when starting the UDC
+Date: Wed, 16 Dec 2026 15:51:02 +0100
+Message-ID: <20261216145257.526328241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,48 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
+From: Alexey Charkov <alchark@flipper.net>
 
-[ Upstream commit 006dfe9c1d686698e76c72872dac22d3962a9ece ]
+commit 39fbb9ba8831ca5af2792af50d9d9a02dbe710a3 upstream.
 
-cfg802154_switch_netns() moves all of a phy's netdevs into a new netns. If
-one move fails, it jumps to the errout label and moves the already-moved
-netdevs back to the old netns.
+Since commit 62911bc82b03 ("usb: gadget: udc: skip pullup() if already
+connected"), usb_gadget_connect_locked() returns early when
+gadget->connected is set. A connection requested while the UDC is
+stopped sets that flag too, without enabling the pullup. A later
+gadget_bind_driver() or soft_connect "connect" then finds it set and
+never enables the pullup, so the host doesn't see the gadget until it is
+unbound and bound again.
 
-That rollback loop overwrites the same 'err' variable with the result of
-each move-back. The move-backs succeed, so 'err' ends up 0 and the function
-returns 0 -- success -- even though nothing moved and the phy stayed in the
-old netns. nl802154_wpan_phy_netns() then tells userspace the move worked.
+This happens whenever a UDC driver reports VBUS through
+usb_udc_vbus_handler() while no gadget driver is bound, e.g. when a
+Type-C port controller switches the controller to the device role at
+boot, seconds before userspace binds a configfs gadget.
 
-Give the rollback loop its own 'err' so the original error survives and is
-returned.
+The pullup is never enabled while the UDC is stopped, so clear
+gadget->connected once it starts. The bind connects according to the
+VBUS state that the core tracks anyway, and a function that deactivates
+the gadget during bind still has the connection recorded for
+usb_gadget_activate().
 
-Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261120065750.3274661-1-amisiurov@cloudlinux.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
-[ sashal: Indented the err declaration one level deeper to match the rollback loop inside if (err). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 62911bc82b03 ("usb: gadget: udc: skip pullup() if already connected")
+Cc: stable@kernel.org
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+Link: https://patch.msgid.link/20261117-udc-connect-v3-1-9413b491d213@flipper.net
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ieee802154/core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/usb/gadget/udc/core.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/net/ieee802154/core.c b/net/ieee802154/core.c
-index a5b1795408831..23b6bd003c4de 100644
---- a/net/ieee802154/core.c
-+++ b/net/ieee802154/core.c
-@@ -220,6 +220,8 @@ int cfg802154_switch_netns(struct cfg802154_registered_device *rdev,
- 		list_for_each_entry_continue_reverse(wpan_dev,
- 						     &rdev->wpan_dev_list,
- 						     list) {
-+			int err;
-+
- 			if (!wpan_dev->netdev)
- 				continue;
- 			wpan_dev->netdev->features &= ~NETIF_F_NETNS_LOCAL;
--- 
-2.53.0
-
+--- a/drivers/usb/gadget/udc/core.c
++++ b/drivers/usb/gadget/udc/core.c
+@@ -1235,8 +1235,16 @@ static inline int usb_gadget_udc_start_l
+ 	}
+ 
+ 	ret = udc->gadget->ops->udc_start(udc->gadget, udc->driver);
+-	if (!ret)
++	if (!ret) {
+ 		udc->started = true;
++		/*
++		 * The pullup is never enabled while the UDC is stopped, so any
++		 * connection recorded meanwhile was only a request. Forget it,
++		 * so that the next usb_gadget_connect_locked() enables the
++		 * pullup rather than returning early.
++		 */
++		udc->gadget->connected = false;
++	}
+ 
+ 	return ret;
+ }
 
 
