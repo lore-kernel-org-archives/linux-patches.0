@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445158;
-	b=vJU73hyXZVFiFJdHpLr1TQeHck5o0QAtk1+LC/x5O5VexkGM9kJ/6YAgzDcF3k1Bo15g
-	 aclW1dJ8BJ0neSpKIIymbA+SSOsoTSnHtlCHck9UD02BwRtx/Dcn/UGq/dxeCT7oBKfjm
-	 3AjefYfo2ZbxxjBp7mF4JWEX26dkZ9EXwPnF4/YlrO2fi/2vYdv7d9C8Rx7iazC1A/TGM
-	 UQKTmtDzrY62BpNrzoHvxbSMaUyAh2ZPg9f8UBL9cR+MAYMFcrVB93mixltwpKPEOo6Nm
-	 G5h8si1ArzhHNgrJEhraew6nMEiUA3FBwJwZHcKOAidaoRauL5VvMUcp4wOlXzfDL+g==
+	t=1797445161;
+	b=p4C1fSgxPcFWupDGE1eowXP18nMuM4tEeVdEmrc2rVk4ER1B42On7yd48KJLrTg8IQdX
+	 LMgwkuQhGYvdNJ+pBJXSc4w/yhVLZvkOnUL/ixIxhsl2B7lb8KKC8jwuYgoauDOfqWFLH
+	 i+Mera5hWjBXpkNWam4Txrm7COm61Va87ECMeWy+yXzBZ5VW7C5N8Wjx8uxNX5qMHWQ5y
+	 aBDKhzQ0uLtlgDcW0PE0w/v8e0QB3oohddDm4FDLQNY5bWT5Q0/2iVBloqjyU6FYQdoJ7
+	 9nN8UX5YhspWS8qMTnUDp+k2T1mFed4jCeq4n2Q9LDD++zAsWilxJr7n3jIdXaaolMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445161;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zALe9kJeuZXAb5fzzS++JC0NS90CwwYX8+MIqF2fY8U=;
-	b=H5/pY31B6FBXSxuzn5AvP7mVsjZoKOgIkK1t/H1IbUyAD/gUghVhDtsOqR2nSJUSvwKU
-	 MVz8vV7O0hKLBNN5MrZuYmUFJhneEMWTS7i92PoA6L1UHqk6GdS0zBCDBolRkR2OAfJgg
-	 v3hT+tLzSoIVXIzOCm1y8cO6nBwMAN8+j0vLk/bg/566VfDGoa1tm3V59MvwiDE6pj5kn
-	 6DOp3AX0UuV4BW97zR88eSHLgTendzKKoYkvvzdf7bW5SK21W4F2aO7wX8h1ZRsWXE0e4
-	 KE/YW5Ipchdbb0f2tksiZc1D2sn/k8IGQAwqnPx9o0TPRd5aW8g+gdnPz+sdCYWLuBQ==
+	bh=h1hxPbkSPiRi5n1WO6He+Op51WCrfcJwIqJrmbiiYq4=;
+	b=Bxe3Jlokztw4S5PKI+Ud7dJfKL1xzqOkmoS4WfjmsznXIIbgUOkltxfg+pZzgEmHO08c
+	 k4HrBApzllpPiXUs+iwbhecqnr9h4ZE7IruQawopYTpXBwNNA+EDAlvKPKqZWBVI/ZJz1
+	 UayEHYhzNxuEem/+2TcsLil2wJUW0n6m5LHJPbm5pmRKNTbcYAFsrkGroMMR3Gat5bkaX
+	 NsqG7TmIplIz/avVziIS15MB1bWrM2GVPXU2paYkMRU0dTDonBM4WlNUgYtb4nO6MjPOr
+	 NXOxxnaYtNU0QUUH77Y1EwuRIsSuD1IM/Yw8KrcjnaUB+nXosHT/K1ktFnvrGwSCqmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="M/LIQZAX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wjuMvhq5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 383E1606A31D;
-	Wed, 16 Dec 2026 18:19:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAFB606A321;
+	Wed, 16 Dec 2026 18:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M/LIQZAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86AB61F00936;
-	Wed, 16 Dec 2026 18:19:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wjuMvhq5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61AE51F00936;
+	Wed, 16 Dec 2026 18:19:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445158;
-	bh=zALe9kJeuZXAb5fzzS++JC0NS90CwwYX8+MIqF2fY8U=;
+	s=korg; t=1797445160;
+	bh=h1hxPbkSPiRi5n1WO6He+Op51WCrfcJwIqJrmbiiYq4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M/LIQZAXXSSkvFF29UgFkVG19DA1Pi3ahwm5FRH/tp890WujdURXkZgXl5/GK6dWi
-	 spEvCFuClbH9q6KLBTKe+BN4DbD10GTP7ulPinxgquUWrysbZbI/ENUSXce6ciNOZj
-	 3cvs5gv9VT7eFBy6aex1KwOG6ZYmeOcKeZlADf9U=
+	b=wjuMvhq5JX3HqIGkxgwed3ADoUGw5qdsTz5wzrZ6n0unmqXUze8C58DyKhwx9RioC
+	 DQ/NKHw/AYI8kHCBrz0g6MR7efNvEkMS50K0QDWfFRT0q2f5WfX6DM6oD0figYzM62
+	 Y4uJD9IAYUs6dm4/QxlM88317NDw6s6O9erTKpMY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Mark Korenberg <socketpair@gmail.com>,
-	David Sterba <dsterba@suse.com>,
+	Daehyeon Ko <4ncienth@gmail.com>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 354/540] btrfs: zoned: finish the zones of a relocated block group
-Date: Wed, 16 Dec 2026 15:50:11 +0100
-Message-ID: <20261216145256.099431385@linuxfoundation.org>
+Subject: [PATCH 6.1 363/540] netfilter: conntrack: limit master chain depth
+Date: Wed, 16 Dec 2026 15:50:20 +0100
+Message-ID: <20261216145256.346358517@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,117 +69,182 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Korenberg <socketpair@gmail.com>
+From: Florian Westphal <fw@strlen.de>
 
-[ Upstream commit 8c3d1c20617ed449290075db7ad09bde0059b80c ]
+[ Upstream commit fe32ee624fcc48f85bd798e37929ad110216ca71 ]
 
-btrfs_relocate_block_group() ignores -EAGAIN from btrfs_zone_finish().
-A metadata or system block group with tree blocks not written yet, or
-the data relocation block group, is then relocated and removed with its
-zone still active: it stays on zone_active_bgs and its share of
-reserved_active_zones is never given back. Repeated balances drive the
-reservation negative, which ends in -ENOSPC and lost data in writeback
-(see the next patch).
+A conntrack can point to a master conntrack, which itself may point to
+another master, and so on.  There is currently no bound on how deep this
+chain can grow.
 
-Finish the zone in btrfs_relocate_chunk_finish() before removing the
-block group. Nothing is left to write in it by then: it is read-only
-and empty, and relocate_block_group() has committed the transaction.
-So only wait for extent buffer writeback and finish it as fully
-written. Taking it read-only again, as btrfs_zone_finish() does, can
-allocate a system chunk under ro_block_group_mutex for a system block
-group and take the mutex again to finish another block group. If
-finishing fails, warn and remove the block group as before.
+Force a max depth in nf_ct_expect_alloc(): walk the master chain and
+reject expectation allocation if it would exceed 8 levels of nesting.
 
-Fixes: 7ae9bd18032e ("btrfs: zoned: finish relocating block group")
-Reviewed-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: Mark Korenberg <socketpair@gmail.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Moved the btrfs_zone_finish_relocated() call from btrfs_relocate_chunk_finish() to btrfs_relocate_chunk(). ]
+For too long chains, ctnetlink returns -ENOMEM when creating long master
+chains through expectations, this is misleading but adding ERR_PTR()
+would make this fix larger at this stage, this can be revisited later on
+if there is a use-case, but such scenario is unlikely in production.
+
+Add ctnetlink_find_get_master which validates the new maximum levels of
+nesting as well, ctnetlink create now returns -EMLINK in this case.
+
+This prevents unbounded ct->master->master->... chains.
+
+This also restricts the number of call forward/redirects that h323 and sip
+helpers will follow.
+
+Fixes: c1d10adb4a52 ("[NETFILTER]: Add ctnetlink port for nf_conntrack")
+Reported-by: Daehyeon Ko <4ncienth@gmail.com>
+Signed-off-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+[ sashal: Adjusted context because NF_CT_MAX_EXPECT_CLASSES is defined below the helper structure instead of above it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/volumes.c |  1 +
- fs/btrfs/zoned.c   | 34 ++++++++++++++++++++++++++++++++++
- fs/btrfs/zoned.h   |  3 +++
- 3 files changed, 38 insertions(+)
+ include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++
+ net/netfilter/nf_conntrack_expect.c         | 15 +++++++--
+ net/netfilter/nf_conntrack_netlink.c        | 36 +++++++++++++++------
+ 3 files changed, 53 insertions(+), 13 deletions(-)
 
-diff --git a/fs/btrfs/volumes.c b/fs/btrfs/volumes.c
-index ec03d020206af..be8d8996ec6f6 100644
---- a/fs/btrfs/volumes.c
-+++ b/fs/btrfs/volumes.c
-@@ -3528,6 +3528,7 @@ int btrfs_relocate_chunk(struct btrfs_fs_info *fs_info, u64 chunk_offset)
- 		return -ENOENT;
- 	btrfs_discard_cancel_work(&fs_info->discard_ctl, block_group);
- 	length = block_group->length;
-+	btrfs_zone_finish_relocated(block_group);
- 	btrfs_put_block_group(block_group);
+diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
+index 9340029739476..42ea14cd2e6d5 100644
+--- a/include/net/netfilter/nf_conntrack_helper.h
++++ b/include/net/netfilter/nf_conntrack_helper.h
+@@ -29,6 +29,8 @@ enum nf_ct_helper_flags {
  
- 	/*
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index bf101bcd172e9..b95ed78b601c8 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2115,6 +2115,40 @@ int btrfs_zone_finish(struct btrfs_block_group *block_group)
- 	return do_zone_finish(block_group, false);
- }
+ #define NF_CT_HELPER_NAME_LEN	16
  
-+/*
-+ * Finish the zones of a block group emptied by relocation, before removing it.
-+ *
-+ * btrfs_relocate_block_group() tries this before relocating, but gets -EAGAIN
-+ * while tree blocks allocated in the block group are not written yet, and for
-+ * the data relocation block group. If the block group is then removed with its
-+ * zones still active, it stays on fs_info->zone_active_bgs.
-+ *
-+ * Here nothing is left to write: the block group is read-only and empty,
-+ * relocation waited for its reservations and ordered extents, and
-+ * relocate_block_group() committed the transaction. So only wait for extent
-+ * buffer writeback and finish it as fully written. do_zone_finish(bg, false)
-+ * would take it read-only again, which for a system block group can allocate
-+ * a system chunk under ro_block_group_mutex and finish another block group to
-+ * activate it, taking the mutex again.
-+ */
-+void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group)
++#define NF_CT_MAX_EXPECT_CHAIN_LEN	8
++
+ struct nf_conntrack_helper {
+ 	struct hlist_node hnode;	/* Internal use. */
+ 
+@@ -134,6 +136,19 @@ static inline void *nfct_help_data(const struct nf_conn *ct)
+ 
+ void nf_conntrack_helper_pernet_init(struct net *net);
+ 
++static inline bool nf_ct_master_acceptable(const struct nf_conn *m)
 +{
-+	struct btrfs_fs_info *fs_info = block_group->fs_info;
-+	int ret;
++	unsigned int depth = 0;
 +
-+	if (!btrfs_is_zoned(fs_info))
-+		return;
++	while (m->master) {
++		if (++depth >= NF_CT_MAX_EXPECT_CHAIN_LEN)
++			return false;
++		m = m->master;
++	}
 +
-+	if (block_group->flags & (BTRFS_BLOCK_GROUP_METADATA | BTRFS_BLOCK_GROUP_SYSTEM))
-+		wait_eb_writebacks(block_group);
-+
-+	ret = do_zone_finish(block_group, true);
-+	if (ret)
-+		btrfs_warn(fs_info,
-+			   "failed to finish zones of relocated block group %llu: %d",
-+			   block_group->start, ret);
++	return true;
 +}
 +
- bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags)
+ int nf_conntrack_helper_init(void);
+ void nf_conntrack_helper_fini(void);
+ 
+diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
+index c48ba311ebab0..fce31b006b82f 100644
+--- a/net/netfilter/nf_conntrack_expect.c
++++ b/net/netfilter/nf_conntrack_expect.c
+@@ -299,13 +299,22 @@ void nf_ct_unexpect_related(struct nf_conntrack_expect *exp)
+ }
+ EXPORT_SYMBOL_GPL(nf_ct_unexpect_related);
+ 
+-/* We don't increase the master conntrack refcount for non-fulfilled
+- * conntracks. During the conntrack destruction, the expectations are
+- * always killed before the conntrack itself */
++/**
++ * nf_ct_expect_alloc - allocate a new conntrack expectation
++ * @me: The conntrack to be used as master.
++ *
++ * The master conntrack refcount is not incremented; expectations
++ * are always killed before the master conntrack is destroyed.
++ *
++ * Return: a new expectation on success or NULL on failure.
++ */
+ struct nf_conntrack_expect *nf_ct_expect_alloc(struct nf_conn *me)
  {
- 	struct btrfs_fs_info *fs_info = fs_devices->fs_info;
-diff --git a/fs/btrfs/zoned.h b/fs/btrfs/zoned.h
-index 8bd16d40b7c65..b6e9eb58a500b 100644
---- a/fs/btrfs/zoned.h
-+++ b/fs/btrfs/zoned.h
-@@ -71,6 +71,7 @@ struct btrfs_device *btrfs_zoned_get_device(struct btrfs_fs_info *fs_info,
- 					    u64 logical, u64 length);
- bool btrfs_zone_activate(struct btrfs_block_group *block_group);
- int btrfs_zone_finish(struct btrfs_block_group *block_group);
-+void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group);
- bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices, u64 flags);
- void btrfs_zone_finish_endio(struct btrfs_fs_info *fs_info, u64 logical,
- 			     u64 length);
-@@ -240,6 +241,8 @@ static inline int btrfs_zone_finish(struct btrfs_block_group *block_group)
+ 	struct nf_conntrack_expect *new;
+ 
++	if (!nf_ct_master_acceptable(me))
++		return NULL;
++
+ 	new = kmem_cache_zalloc(nf_ct_expect_cachep, GFP_ATOMIC);
+ 	if (!new)
+ 		return NULL;
+diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
+index 06986086cc9bf..98c4e37ebd03a 100644
+--- a/net/netfilter/nf_conntrack_netlink.c
++++ b/net/netfilter/nf_conntrack_netlink.c
+@@ -2224,6 +2224,26 @@ ctnetlink_change_conntrack(struct nf_conn *ct,
  	return 0;
  }
  
-+static inline void btrfs_zone_finish_relocated(struct btrfs_block_group *block_group) { }
++static struct nf_conn *
++ctnetlink_find_get_master(struct net *net, const struct nf_conntrack_zone *zone,
++			  const struct nf_conntrack_tuple *tuple)
++{
++	struct nf_conntrack_tuple_hash *master_h;
++	struct nf_conn *master_ct;
 +
- static inline bool btrfs_can_activate_zone(struct btrfs_fs_devices *fs_devices,
- 					   u64 flags)
++	master_h = nf_conntrack_find_get(net, zone, tuple);
++	if (!master_h)
++		return ERR_PTR(-ENOENT);
++
++	master_ct = nf_ct_tuplehash_to_ctrack(master_h);
++	if (!nf_ct_master_acceptable(master_ct)) {
++		nf_ct_put(master_ct);
++		return ERR_PTR(-EMLINK);
++	}
++
++	return master_ct;
++}
++
+ static struct nf_conn *
+ ctnetlink_create_conntrack(struct net *net,
+ 			   const struct nf_conntrack_zone *zone,
+@@ -2344,7 +2364,6 @@ ctnetlink_create_conntrack(struct net *net,
+ 	/* setup master conntrack: this is a confirmed expectation */
+ 	if (cda[CTA_TUPLE_MASTER]) {
+ 		struct nf_conntrack_tuple master;
+-		struct nf_conntrack_tuple_hash *master_h;
+ 		struct nf_conn *master_ct;
+ 
+ 		err = ctnetlink_parse_tuple(cda, &master, CTA_TUPLE_MASTER,
+@@ -2352,12 +2371,11 @@ ctnetlink_create_conntrack(struct net *net,
+ 		if (err < 0)
+ 			goto err2;
+ 
+-		master_h = nf_conntrack_find_get(net, zone, &master);
+-		if (master_h == NULL) {
+-			err = -ENOENT;
++		master_ct = ctnetlink_find_get_master(net, zone, &master);
++		if (IS_ERR(master_ct)) {
++			err = PTR_ERR(master_ct);
+ 			goto err2;
+ 		}
+-		master_ct = nf_ct_tuplehash_to_ctrack(master_h);
+ 		__set_bit(IPS_EXPECTED_BIT, &ct->status);
+ 		ct->master = master_ct;
+ 	}
+@@ -3595,7 +3613,6 @@ ctnetlink_create_expect(struct net *net,
+ 			u_int8_t u3, u32 portid, int report)
  {
+ 	struct nf_conntrack_tuple tuple, mask, master_tuple;
+-	struct nf_conntrack_tuple_hash *h = NULL;
+ 	struct nf_conntrack_expect *exp;
+ 	struct nf_conn *ct;
+ 	int err;
+@@ -3615,10 +3632,9 @@ ctnetlink_create_expect(struct net *net,
+ 		return err;
+ 
+ 	/* Look for master conntrack of this expectation */
+-	h = nf_conntrack_find_get(net, zone, &master_tuple);
+-	if (!h)
+-		return -ENOENT;
+-	ct = nf_ct_tuplehash_to_ctrack(h);
++	ct = ctnetlink_find_get_master(net, zone, &master_tuple);
++	if (IS_ERR(ct))
++		return PTR_ERR(ct);
+ 
+ 	rcu_read_lock();
+ 	exp = ctnetlink_alloc_expect(cda, ct, NULL, &tuple, &mask);
 -- 
 2.53.0
 
