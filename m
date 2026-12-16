@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438042;
-	b=yFALjtFht1NU1mkORpPN2T4hs/xjyd1NgSgEATMvxtAHpAy0IRX9EreU+1gPox0zr+Cw
-	 PjaVjgGZJBivHXoP3yZYrhFBETnBud2J/Zxmp9XtCSC9GnLmlCQeIzlfw7Ojyv+4vu0uR
-	 plKRivml6/vu0fpvPo4TCgUhqsSB0KwPMeSUVp4Vb+z4B1fIE6KnceFsIvWVd5XQKv2ug
-	 vbRac2jA2/YZhwBBF7z0yLAnYQ+HtVqpkpyw2qTJR3aaBfIT4wt30RKrXd53D9K1ydEW5
-	 MkMKPgb+5bzNjRKmB0lpKSO0rFtDKfLmjdiiPlcBi6xprADgAyZ9E8n5sQyxgtmw8yA==
+	t=1797438046;
+	b=FLLDnfhz5n6ipLwQU0ZpVy8SYJSzbMw6oTilwm3CX5u0YhfMiAK4jWK6Oy29/ZSeXZru
+	 7LpEdV7DM/oQRnNLfGHL7U+jGomcz6Z84xMj2HzdyJcHc5+Nwm8X/LSjT6Nv7k1Xc87+G
+	 PmNvFYs1NETq4pV5xzbG7sZxEWqxw/taHE70KRSLSdJGwn1TJDtI7CItjCQrLrnT8QXdW
+	 6dKV5592R0OXnPOAwTCGDxF3q+/rZThSnGG9Iex6OKzDAF/xGzWg/JQMyh7Gv8XTp6Wak
+	 Qygx4PIRWQ3/T4aJC5RuQfLok4fF0lUHKyaM5IVaVpVgoqiccGJb/fbnxh90mP8n0OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438046;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h7aiiUXWkPTikZszxpanCLVQK7iDNKupDzROFPrRKGE=;
-	b=XTJ2ubDjOn00SV8zMSYx8YEVi63u/KRs9yrxv+sMMiR8Tw2yys8caLSJX9SFUriZiIny
-	 I1nK2cWvjwsStxLKLg0cILonzpOFrgBK+eHsAXh1k8/ERNoKR7DlM0+BlpLVIC57Pxk1d
-	 mFZnzuRU75rujP8Hc6MYsEQfbpz/hpowyW6PL2+qyG1X97Wh7bPlDfG/yVv93p8F3C9pb
-	 Fper52vA1l58A2LzQU9/weQnNRqTOPHy/u1YF4sxSa2Q4nQPYVjTTky7cfWUksShgX3+Z
-	 0Tvc6JcAgAfYVdLdvOUiWDHY0UJYDei+Aa6YaNh6eI7cPe/0r8Vt6ACLSXDPY0BXAFw==
+	bh=j+KZF0yphXCb4eTBf+Fh4mAkqhDKFP46eKbhtuOt/88=;
+	b=TXra4QtwVRtZh42Ls3gI15R1GimNB6RqTnpxuOZ07R7Im3/hH/iH3JdbBd8FQphlbDxD
+	 tzT8QgHq1VIWuffcGiex0+4x9BJJGC4Xi0s5nEDXA8FvCS+QrOVsDqd6dOPUZxFNQ5JNo
+	 WiLD6o8XQtTO3IEWBVMw+ltI1ZNay2faRGl2AQpLLYGAHZYnTp1PXXYH2TPWJBt4QDUwE
+	 la0BTDenyrlBuFTMIYktgN9wjHhbqFRJHat8Aff4MzDNNyEBYPxF8ObqPFXTMYKpbzyIX
+	 6andjspTOJT+7zKheLhAEvMzly88Bv9T9NSfKGC8gcAiDxlXCISCHzxAYYRms5adKVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0e/4ZyM6";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bfUYH77u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14B0606A31D;
-	Wed, 16 Dec 2026 16:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E52606A31D;
+	Wed, 16 Dec 2026 16:20:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0e/4ZyM6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BFC31F00936;
-	Wed, 16 Dec 2026 16:20:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bfUYH77u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 095B51F00936;
+	Wed, 16 Dec 2026 16:20:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438042;
-	bh=h7aiiUXWkPTikZszxpanCLVQK7iDNKupDzROFPrRKGE=;
+	s=korg; t=1797438045;
+	bh=j+KZF0yphXCb4eTBf+Fh4mAkqhDKFP46eKbhtuOt/88=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0e/4ZyM6feOP1h4SiwbxSla+Kb8DgwszHk0pWaZOmmgx5inpiGTmghR/xunaVvRHj
-	 nl7yCfGuUXlWEtY0f8iwiootCLTycxw+Fu0V/89QTKe7HePyjUf6qXIcfqcJj1pCLs
-	 lSNh57FHESHv9wexjYYqBiDeetQLx3fwv5H4+cQ4=
+	b=bfUYH77u9cE5BfD/coLLdPUoP4DcKtg9st3KJ6YC4zcjARNAPseQdUsZT6NW1GFdj
+	 dUoKhGV3H88x2pkVQ2DWqjoTEtCWobS3ubQqeF1W28t7AEzOACICKTwAeByheOoLSM
+	 FkIBPl8GA7H1DYMZi4RBOQ/tkh9Se0KemTmLvP/Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
+	Wang Haoran <haoranwangsec@gmail.com>,
+	Li Ximo <lixicaicai@gmail.com>,
+	Leon Romanovsky <leon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 202/986] bpf, sockmap: Clear the resume state of a stopped psock
-Date: Wed, 16 Dec 2026 15:41:01 +0100
-Message-ID: <20261216145334.321142861@linuxfoundation.org>
+Subject: [PATCH 6.18 185/986] IB/usnic: fix wild pointer dereference in usnic_ib_qp_grp_dump_rows()
+Date: Wed, 16 Dec 2026 15:40:44 +0100
+Message-ID: <20261216145333.943949863@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,50 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Wang Haoran <haoranwangsec@gmail.com>
 
-[ Upstream commit 51e0f3d60be57379329b4933a1d63bbdbeb8b99e ]
+[ Upstream commit 289ea23b7bdeea303d3ac16a0f24a684cb48bdca ]
 
-sk_psock_backlog() passes the skbs of psock->ingress_skb to the socket of
-the psock. When the socket has no room, the function saves the length and
-offset of the remaining data in psock->work_state. A later run continues at
-this offset and clears the state when the skb is complete.
+While auditing list_first_entry() users we found that
+usnic_ib_qp_grp_dump_rows() calls list_first_entry() on
+qp_grp->flows_lst without checking whether the list is empty.
+list_first_entry() never returns NULL: on an empty list head->next ==
+head, so container_of() yields a bogus non-NULL pointer derived from
+the list head address. The function then dereferences it twice through
+"default_flow->flow->flow_id", which reads a garbage pointer out of
+the enclosing structure and dereferences that in turn, almost
+certainly causing a kernel oops.
 
-sk_psock_skb_state() saves and clears the state, but only while
-SK_PSOCK_TX_ENABLED is set. sk_psock_backlog() does not test this flag for
-each skb. If the socket closes during the loop, sk_psock_stop() clears the
-flag. The loop continues, but the state of the completed skb stays. The
-loop uses this state for all subsequent skbs and sends only part of their
-data. A closing socket may lose the end of a stream, but not the middle.
+The empty-list state is reachable on a normal path: transitioning a QP
+group to IB_QPS_RESET via usnic_ib_qp_grp_modify() calls
+release_and_remove_all_flows(), which empties flows_lst, while
+disable_qp_grp() only disables the hardware queues and does not
+release the VNIC resources, so res->owner still points at the qp_grp.
+A later usnic_ib_create_qp() on the same VF unconditionally dumps the
+whole VF via usnic_ib_log_vf() -> usnic_vnic_dump(), which invokes
+this callback for every res->owner != NULL - including the reset
+qp_grp with an empty flows_lst. The existing "if (obj)" guard does not
+help because obj (the qp_grp itself) is non-NULL; nothing checks the
+flow list.
 
-The state belongs to the skb at the head of ingress_skb. Always clear the
-state when this skb is complete. A stopped psock still saves no new state.
+Fix it by switching to list_first_entry_or_null() and printing "N/A"
+for the flow ID column when the qp_grp has no flow, mirroring the
+existing all-"N/A" formatting used for a NULL obj. This was found by
+code audit; we do not have Cisco usNIC hardware to reproduce it, but
+the triggering sequence (create QP, modify to RESET, create another QP
+on the same VF) is a plain libibverbs flow.
 
-Fixes: 3b4f14b79428 ("bpf, sockmap: fix duplicated data transmission")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-6-alexei.starovoitov@gmail.com
+Fixes: 256d6a6ac52e ("IB/usnic: Port over usnic_ib_qp_grp.[hc] to new usnic_fwd.h")
+Reported-by: Wang Haoran <haoranwangsec@gmail.com>
+Reported-by: Li Ximo <lixicaicai@gmail.com>
+Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
+Link: https://patch.msgid.link/20261023073349.1287022-1-lixicaicai@gmail.com
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index f2fecfbf68ec5..a40b1eb430f72 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -665,7 +665,8 @@ static void sk_psock_skb_state(struct sk_psock *psock,
- 			       int len, int off)
- {
- 	spin_lock_bh(&psock->ingress_lock);
--	if (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {
-+	/* No new state once the psock is stopped, but never keep an old one */
-+	if (!len || sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {
- 		state->len = len;
- 		state->off = off;
- 	}
+diff --git a/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c b/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
+index 59bfbfaee3255..a9cab1893d93f 100644
+--- a/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
++++ b/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
+@@ -78,8 +78,17 @@ int usnic_ib_qp_grp_dump_rows(void *obj, char *buf, int buf_sz)
+ 	struct usnic_ib_qp_grp *qp_grp = obj;
+ 	struct usnic_ib_qp_grp_flow *default_flow;
+ 	if (obj) {
+-		default_flow = list_first_entry(&qp_grp->flows_lst,
+-					struct usnic_ib_qp_grp_flow, link);
++		default_flow = list_first_entry_or_null(&qp_grp->flows_lst,
++							struct usnic_ib_qp_grp_flow,
++							link);
++		if (!default_flow)
++			return scnprintf(buf, buf_sz,
++					"|%d\t|%s\t|%d\t|%hu\t|N/A",
++					qp_grp->ibqp.qp_num,
++					usnic_ib_qp_grp_state_to_string(
++							qp_grp->state),
++					qp_grp->owner_pid,
++					usnic_vnic_get_index(qp_grp->vf->vnic));
+ 		return scnprintf(buf, buf_sz, "|%d\t|%s\t|%d\t|%hu\t|%d",
+ 					qp_grp->ibqp.qp_num,
+ 					usnic_ib_qp_grp_state_to_string(
 -- 
 2.53.0
 
