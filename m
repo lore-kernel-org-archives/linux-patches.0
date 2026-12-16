@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443063;
-	b=YMKXEgMtr5fv/MKZmwxLo87qcckg63HdE5Lm8wX2Cz14OsbKGaBoH7n1+kjTYoWM9ydJ
-	 pNUGP89RsRUAZwwd98VqD6wumATorIP6NYjts0G9srQ7lonhrjuYO6aa7oOM9SawgIBbK
-	 7HLKjNlEEZl4NyaFzvHPl7wT9/9tYjPNUjbUVqNDobSJ7vdibEL0kq45OfU9M2yk4DBtL
-	 9q8keZKvGp+l6AVjFTgpGVJpHASVkOQdTwdXD01oy41yeEDDN5EvyZ9f6YNZXVEECKXEp
-	 hZ8Z74O/tLB4JkoL04CSduJmz8J0EJaIvVvnAc2ZWBLLi1HHcIg3DlUTaGkcHcyQfFQ==
+	t=1797443066;
+	b=SHJVnzylRRizb0aTpqI3aeILWLPZTZBI2F0gP4lZlq8s0Fp3zvAP0WdGkf7KemwxdeHm
+	 r17ATSaHuCiEcVv1dEb+bLlJ1MQ9+Kp5nREBIYAW7QMZFzOwGLF56zXWgcfCaSWU8DLKi
+	 n1f3mfgmGdh4IX4D4cT49imBj1KYU6wQr0+W7MYeLjGyBQrOwkt513tZHvnWyEW1m4J6D
+	 yDtDfViBF262uWwsAfUW1kSgYr5DbnzZa2l0HQ8NVjbLCCECaEql1RAe6c+VGiG1w71XH
+	 8GBGHWHgVb4wcepsX6YyrL75KIVWscGc7tjnRKWwxD8iHtf7JlfceqKKJDWZq8O+NHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443066;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yuakvZwQehZj/10EUnu2bv8s/KqlaS+iPibUqqqWJ4Y=;
-	b=ubmYabeMM3Dfo3gI8grgKu7H5v3/a5xA+GnWHo3HLC1hYa2D9shPkx4eLvCVZ8l7hNqJ
-	 PdlFFPNUveCdP1gGOQwbhcgCmQm5zXRIqqw1V3unm49QVW89W9mJT79c452JmuRZV+mua
-	 E32YzlUnLExmKvHkVJ6VayBz+Da01oPCI3xZokc5VswRg6DTKg1k9qq8oMJNviUuZp1Df
-	 C5emodAgYlTEGpbIpLZX7YttHNYitZ3CdDMhQO6Dae8mypn7TErzrhPUGB4cNH1ZZjMJh
-	 p5aQmiN/BwrEF/556tvwFYTG+1LsCLUyDgKugE3pVEcHj8CVknnuF4BBuir8kHEYrbQ==
+	bh=W/gOXVENB0aeyPSNOJJJWdGiGxim32+1GaVGA8ypqSo=;
+	b=x/lzFoUnC/CTCa1UUT9DKR4hMS/aV/WVmuRZkYTuIt+fayj5Ei/tyeeujcLiBC1TqsIe
+	 8nDvJk+N9x/9AT4IQXafA+BIevlv8qciNXk4eaHNfW2I6gNIkGuebghSm01swYfh7zpFQ
+	 TADFCMfCamQGH9OCpHkjTc14D0BiWPAwtBjvOkJl4l6O/wyxPRQzsPxVL6AAkRirNYcNf
+	 DKFoMJd72CtIQYmOyDqM0tDCcT0u46VYftllB28q2l+b0cOV+dlc2vIkKEMznT1kpR6u/
+	 glYrPpSexURqQjl8lN/ZOL8eAGlAvhy0RCdnwWx1Co/fou+GI73hs3E4l1iTmuV57RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKLS7CjQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L8JWe+Oe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E0E606A31D;
-	Wed, 16 Dec 2026 17:44:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6008606A31D;
+	Wed, 16 Dec 2026 17:44:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pKLS7CjQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595A71F00936;
-	Wed, 16 Dec 2026 17:44:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L8JWe+Oe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3BA7F1F00936;
+	Wed, 16 Dec 2026 17:44:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443062;
-	bh=yuakvZwQehZj/10EUnu2bv8s/KqlaS+iPibUqqqWJ4Y=;
+	s=korg; t=1797443065;
+	bh=W/gOXVENB0aeyPSNOJJJWdGiGxim32+1GaVGA8ypqSo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pKLS7CjQhKE6JWQsibI7BuC3mP45qftWBL2O5XPI6hBk/rHL7cft819zB5lESvvqE
-	 eoBtIxqUirwrel7/e0d3qAzoB5zv027Ssm+gUxKAUWCuGGWwki4F4ouI4xA5zAx0Av
-	 4u5v87dN7SDecvqeLBX74o9EJmKDqLVkNxSx7/Jg=
+	b=L8JWe+OeR6Mm1CglSbR/b+YqM2hGvvV4bUl47KNv59nkFqrf1Bym5TaR95fsxXFXD
+	 uDi31eesLbHgVxL+5j6EyuugunB+LSqt9aG1Y/HidVw9GTQW4AoiKOR7umbSCEko24
+	 aQ5qqI9uTlunAefdMSf/Ykc+IrvAR1ShmhV/iFsk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Q8 <cipher.gnep@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>
-Subject: [PATCH 6.6 259/631] perf: Fix perf_remove_from_context() event scheduling
-Date: Wed, 16 Dec 2026 15:47:15 +0100
-Message-ID: <20261216145300.997686320@linuxfoundation.org>
+	guolingxing <guolingxing@tju.edu.cn>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.6 260/631] ext4: report unwritten extent conversion failures as writeback errors
+Date: Wed, 16 Dec 2026 15:47:16 +0100
+Message-ID: <20261216145301.024881677@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,56 +70,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Peter Zijlstra <peterz@infradead.org>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit d095321349222961813333277881b3c74f10b17b upstream.
+commit 7b42853f32d97febf8e71e6a07b805b61f7a108c upstream.
 
-Q8 noted that it is possible to get into an inconsistent state when
-using perf_remove_from_context() on a group leader event.
+When a data writeback bio completes successfully but the subsequent
+unwritten extent conversion fails, ext4_end_io_end() does not record
+the error in the inode's mapping writeback error state.
 
-Specifically, when the leader gets scheduled out, we should (when not
-destroying the grouping) schedule out the complete group, similar to
-__perf_event_disable().
+Bio failures are already recorded by ext4_end_bio(), but conversion
+failures are not. When the conversion is processed asynchronously,
+its return value is not propagated to userspace, so fsync() may
+return success despite the failed conversion.
 
-Reported-by: Q8 <cipher.gnep@gmail.com>
-Tested-by: Q8 <cipher.gnep@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Record conversion errors with mapping_set_error() before
+ext4_release_io_end() ends folio writeback and wakes waiters. This
+allows fsync() to observe the failure.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Link: https://patch.msgid.link/20261101102145.647496-1-guolingxing@tju.edu.cn
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ fs/ext4/page-io.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -2402,6 +2402,7 @@ __perf_remove_from_context(struct perf_e
- 	enum perf_event_state state = PERF_EVENT_STATE_OFF;
- 	unsigned long flags = (unsigned long)info;
- 
-+	perf_pmu_disable(pmu_ctx->pmu);
- 	ctx_time_update(cpuctx, ctx);
- 
- 	/*
-@@ -2413,6 +2414,13 @@ __perf_remove_from_context(struct perf_e
- 	if (flags & DETACH_DEAD)
- 		state = PERF_EVENT_STATE_DEAD;
- 
-+	/*
-+	 * When disabling a group leader, the whole group becomes ineligible
-+	 * to run, so schedule out the full group.
-+	 */
-+	if (!(flags & DETACH_GROUP) && event == event->group_leader)
-+		group_sched_out(event, ctx);
-+
- 	__event_disable(event, ctx, state);
- 
- 	if (flags & DETACH_GROUP)
-@@ -2443,6 +2451,7 @@ __perf_remove_from_context(struct perf_e
- 			cpuctx->task_ctx = NULL;
- 		}
+--- a/fs/ext4/page-io.c
++++ b/fs/ext4/page-io.c
+@@ -192,6 +192,8 @@ static int ext4_end_io_end(ext4_io_end_t
+ 			jbd2_journal_free_reserved(handle);
+ 	} else {
+ 		ret = ext4_convert_unwritten_io_end_vec(handle, io_end);
++		if (ret < 0)
++			mapping_set_error(inode->i_mapping, ret);
  	}
-+	perf_pmu_enable(pmu_ctx->pmu);
- }
- 
- /*
+ 	if (ret < 0 && !ext4_forced_shutdown(inode->i_sb)) {
+ 		ext4_msg(inode->i_sb, KERN_EMERG,
 
 
