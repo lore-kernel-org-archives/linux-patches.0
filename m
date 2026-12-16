@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441502;
-	b=Fb5HXQrk4da3nR5Uf6Fp+uoBnQTkdLlnxGAWHX22wiRpgyfEBghfo9RZ/wcv/nM0ap1Y
-	 /h+8nunN0hJig/tI14VL+F5bmJtWlaOwItU647Gho0t6JdbUAZsC3IJucDlEDDYuhg/Ae
-	 ZufEnc3FulC6R7b79AVGTSG27p1tv/5J8G+bRFd6c30nEAaU1xMx/wxBk5wcY/B+mRxq0
-	 OKnWEhunZYgCofICNK7ymD9pvNNiZkDt8biodvAkoiv0+EmJ1paGHN8LaY6vK6E3ULlNt
-	 cN6/wwj0xYlm07+JH1g2a6tT6vFacpGnatMmlqnDFGn8H5iBRgzTKsTXDFHIrC2mqlQ==
+	t=1797441505;
+	b=G1iZr4jFvKudLgBsW831EU/H7x5TgvQn5jxdm3sLXpkH43zAB5RGBQ0oM4FCuFlt0nCK
+	 ypgCZtcTWDMhEUW/8EBnHgy5QA79TCs8NmSWmePsF5P60dNS/y0TgUvcDf6I7ZCHb9k50
+	 SQpmnBl6kNOUPFf6g1RYH/5m2sQXUkCnczCW06Dujv16Xv+xi889CBPjP42jZOsltP0fJ
+	 GU7AVcTouSyeVTnDc078cioqjcObVZxBjj6Xx4E0Ql6j1xVtTfQQegL+qP8rb84sn/SXt
+	 KapRFu93ZwV4opjt2bdmGUpb6BhMbRRkBWxi3oZYj8XfRyf+wu0LCpBcv/bd/S+8GqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X3VT2JtmBRwLVPwAdUZMl91YKGV3CJFRXr/vznAhdTA=;
-	b=19hbiVzpifRqxkIf7kn3I4nh6OWn2uHU/9ZaIu7oS5buyBnns0PF0Q/pNhpqB/vjSHVE
-	 +de0ZBlGJHxXE5fH+HvBwT8qpLsVRJDTKymPh4SKNZzkPwj5OzahCgvdqm8EJapkLpYgC
-	 9/rpV2BSQp1277gFBXTaNZmKKX/vNIHZOM/w4ynvHB5DXGDmkZrkiHPm+Oi0mIfMvQSwo
-	 qqm7ILA/+8QEKmxy83jY31i3ZuguH2be1XFnm56EQVIUZZtT/3djM3jAx67pf/pl9W547
-	 d3xEdXKOq7x1NoM+yveS4tY8VcbECzi9uOMPQXlawoDx1R07kh1iDBvEBuWzchOSBnA==
+	bh=kGiz3tbmbloxiL2X167lZG5iferXeIS2cLZZ4oXB13U=;
+	b=AqQ88rlEFoosucLOW4EOlmmvU1c+QINg1B+0IqJ5rs0ofMS5wBxkMCc5aSEWjJ8/Tqe0
+	 b10JsU9jZHSxEgqRkjcbDdYUTsbOkz3SkKfQ0nq0pv+mD86ndPy8A0rgGUl2T25RPBZMw
+	 GkG/rMwnShVfUWTsH3ugxUP/e5i6DbZMi9TYeZrCMsCVPcIzyPObf0AgAXbo4P0KJGp2g
+	 CM57wBHdzBUXWqCBdO1NA1/lmMwWX4pW2qp7uAGIVMk9jJKVpKGhd9CeXi/5LXIQS4+BV
+	 zp9BeaOoSMCX4wLfi/afdXwA7oxSN+TSR7kIlEuyq5H8Sm+ZMX8P0SiX06NNSYM0mvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kZWAn8/+";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZZ6+Qx+u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D43606A31D;
-	Wed, 16 Dec 2026 17:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179AD606A31D;
+	Wed, 16 Dec 2026 17:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kZWAn8/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB3CF1F00936;
-	Wed, 16 Dec 2026 17:18:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZZ6+Qx+u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D0841F01562;
+	Wed, 16 Dec 2026 17:18:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441502;
-	bh=X3VT2JtmBRwLVPwAdUZMl91YKGV3CJFRXr/vznAhdTA=;
+	s=korg; t=1797441504;
+	bh=kGiz3tbmbloxiL2X167lZG5iferXeIS2cLZZ4oXB13U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kZWAn8/+xs5DUfSXcmM65SG8OjlnZH2BpHz2wgm0p3i5LTZ2lxoinshpEvw19t1gi
-	 2RVYgDLPnNmkqPKfb6R22U9cs0qljPjb6TOP/psjN3JAgqdAXEcqvtce0SbJwHJLqS
-	 PttRtE7Ypokt5DWEH3fdZouMKtICzsDKtaL4+Qxk=
+	b=ZZ6+Qx+ucRkjik5Wvlm2Bx8LCoMFyGi/5T0QFGR5JFowsYp3IYSfE8qoJRBvT7NfT
+	 8oBjj/aDiz8PeItoS1WBJu2wYkuYDOf2dLJtbW2PHer8IvF/kS/q3v6xa0/bFzNYIr
+	 TU86HDx5AoNb7IASE+T3RCtO7ccIVn/Ns7A/0+Zo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.12 447/747] pinctrl: qcom: spmi-gpio: dont cache new config until we know its applied
-Date: Wed, 16 Dec 2026 15:48:37 +0100
-Message-ID: <20261216145318.176436549@linuxfoundation.org>
+Subject: [PATCH 6.12 448/747] pinctrl: qcom: fix incorrect pull-up reporting
+Date: Wed, 16 Dec 2026 15:48:38 +0100
+Message-ID: <20261216145318.204452619@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,57 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-commit 21d7ff7d6531b3420727539f04470ddae499592b upstream.
+commit 590058e6f640a79ea0ad114cd4213a4e4df27d07 upstream.
 
-pmic_gpio_config_set() modifies the in-memory settings cache before
-performing any register writes. If any of the calls to pmic_gpio_write()
-fails, the modifications are never reverted and the real state diverges
-from what linux stores in memory.
+In msm_config_group_get(), querying the PIN_CONFIG_BIAS_PULL_UP parameter
+on non-I2C pins incorrectly reports a strong I2C pull-up bias when the
+hardware is configured as PULL_UP or PULL_DOWN. For non-i2c pins,
+g->i2c_pull_bit is 0 and the condition is always true because BIT(0) is
+1.
 
-Work on a local copy of the relevant pad and only modify the cache after
-all writes succeeded.
+Check if the pull bit is non-zero before comparing it against arg and
+match exactly what's written in msm_config_group_set().
 
 Cc: stable@vger.kernel.org
-Fixes: eadff3024472 ("pinctrl: Qualcomm SPMI PMIC GPIO pin controller driver")
-Closes: https://sashiko.dev/#/bug/linux-49f0403d-732b-497d-980c-109c36c92597
-Link: https://patch.msgid.link/20261110-qcom-spmi-gpio-cache-sync-v1-1-190440d0ef3e@oss.qualcomm.com
+Fixes: 099f37a539e6 ("pinctrl: qcom: Add support for i2c specific pull feature")
+Closes: https://sashiko.dev/#/bug/linux-42fe82f8-2ab3-4bdf-9d87-6f46c976e49a
+Link: https://patch.msgid.link/20261113-qcom-pinctrl-msm-i2c-pull-up-v1-1-0eaf5c154441@oss.qualcomm.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pinctrl/qcom/pinctrl-spmi-gpio.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ drivers/pinctrl/qcom/pinctrl-msm.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-+++ b/drivers/pinctrl/qcom/pinctrl-spmi-gpio.c
-@@ -477,12 +477,14 @@ static int pmic_gpio_config_set(struct p
- 				unsigned long *configs, unsigned nconfs)
- {
- 	struct pmic_gpio_state *state = pinctrl_dev_get_drvdata(pctldev);
--	struct pmic_gpio_pad *pad;
-+	struct pmic_gpio_pad *old, *pad, cpy;
- 	unsigned param, arg;
- 	unsigned int val;
- 	int i, ret;
- 
--	pad = pctldev->desc->pins[pin].drv_data;
-+	old = pctldev->desc->pins[pin].drv_data;
-+	cpy = *old;
-+	pad = &cpy;
- 
- 	pad->is_enabled = true;
- 	for (i = 0; i < nconfs; i++) {
-@@ -648,8 +650,11 @@ static int pmic_gpio_config_set(struct p
- 	val = pad->is_enabled << PMIC_GPIO_REG_MASTER_EN_SHIFT;
- 
- 	ret = pmic_gpio_write(state, pad, PMIC_GPIO_REG_EN_CTL, val);
-+	if (ret < 0)
-+		return ret;
- 
--	return ret;
-+	*old = cpy;
-+	return 0;
- }
- 
- static void pmic_gpio_config_dbg_show(struct pinctrl_dev *pctldev,
+--- a/drivers/pinctrl/qcom/pinctrl-msm.c
++++ b/drivers/pinctrl/qcom/pinctrl-msm.c
+@@ -392,7 +392,7 @@ static int msm_config_group_get(struct p
+ 	case PIN_CONFIG_BIAS_PULL_UP:
+ 		if (pctrl->soc->pull_no_keeper)
+ 			arg = arg == MSM_PULL_UP_NO_KEEPER;
+-		else if (arg & BIT(g->i2c_pull_bit))
++		else if (g->i2c_pull_bit && arg == ((BIT(g->i2c_pull_bit) >> bit) | MSM_PULL_UP))
+ 			arg = MSM_I2C_STRONG_PULL_UP;
+ 		else
+ 			arg = arg == MSM_PULL_UP;
 
 
