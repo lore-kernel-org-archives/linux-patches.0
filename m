@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435655;
-	b=Mk+XoVe8+kMy/TuGLtJiAaUKWwfjGcGqO1lTfkqTaTTm3sGyVvGy2OTyeL98PYENO3fv
-	 LOeBcFcDg96dAtSeMZxDveFqeZlj/jLjV0yhSX142RWzpJDQBa+dUda0jB1HmzpnwqWCS
-	 A73OKLMUhWaPk/hHT5HdSr2UMBhMQhYi/jMnIXcyd4HL9+joyRl3EjLVGz9kAosIyHjmF
-	 t/KgQqi5XXo8v3B1z4nAVqm+68iM6YP8kqgYbqFo00LnShc2s1pf5ClqdwoEN5I97Bm6N
-	 3kuZ/EJCvRNc+4H7clmrdsAnKqbgFZXyCOnwuuN9DhBOCrOOgE92mQB23JLqtjoW6+w==
+	t=1797435658;
+	b=Dkj+14RZH+Ers62npZ+qQN4QkNVnAQy5U0Ln5/l4os7V0pNjFI7rltM/+v/1oLOr+Amj
+	 dl8DEMYeSjmYj6ZvMGRZLWoiwvO1/KigXYZvTfuuL8ZPY182zD2WfeGPzuZaozGSPU5zr
+	 0XaK+0tyv1zo/Nwz7XvrU1oyqFxz5XyRValMR30CMf3rBIUCuzX804He6T0QVfDRbseFH
+	 Pz5Lrlp9hDw3qkha2mDlCeqnZ1OvsnzmGLqCxul+Sz4puxRsZjurnzGRo6Q1wiHAqojFk
+	 8DTv9C8hSSQRs7buPcOsJb9LK145oRTPRlbkS2zmHZjFCRBIBD91PlDHdfu9UWMmr2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435658;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BvVuHlUCnJcQfkRR0/y7GXBzUFgUhhHgKPTn/3+0cwM=;
-	b=DcfufLqGPs4kKUSMrhr8t0QWi858qLhdqlvPRuCtSinTuAWK0f8Bt0Sh8f2HOqeI4smZ
-	 j83iFP9G4/b/whJamHAosNSd/Ru6vgOftApRshgJJssaRJHyijbmedxgfJ2sttnYk5ZIH
-	 6MUDEmDGfN7AKa1uMvI5Z7jvCWwMctO2zMZJ0oMT2QEow+KD21MO3mCb7RARIs2qLloJl
-	 bRbuptW3mAQtEbLW4IATSg88An70iBonA8y34X7RB33gCz3pgUdPWR4zms0mk3Fzu3FpN
-	 BiOECWzmiiEcnu53LiyB6t+d1onhMnOoprvDfaAuWZVsJBSzaG3Lm3U0evYHM2TKC3g==
+	bh=iLUHlTNHQ/TfcXxfGzbMlqCqnTLliIgy1bk9RkIVbNQ=;
+	b=OBFtXu0He8aXBIVdZeshnfc55CSKgwladcOG+Osv7QQGjD5nortvnz5fXz6+Uip0PbDZ
+	 FtnzMSLMBVoCBVATppm1nJYMJkpv4cTfjtIIQiohADaSuk1buH+BuX44OZy7LosbS3ReE
+	 Uz6hzVGoCjsnMhWevqeGmbtzNf37LpDTs5WSVuHx4Mm4P726OzoU8N1gO8296pL735Ol4
+	 9o1F7HqVBBZ/i9jivgsrdrVRoTGtlhvsrKn4fQrEj6x/3mQ2BXtZqltiQQB+IRRH1Qabv
+	 ooLzDwQyFFaMs4BgOLCuZJAqH+qwLb21kR4oDnqpJK3MiF0hE1hh+QZcrN/EVE9AqGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="VXPt/dKn";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HtuIijvQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCC4606A31D;
-	Wed, 16 Dec 2026 15:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A358606A31D;
+	Wed, 16 Dec 2026 15:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VXPt/dKn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBE0E1F00936;
-	Wed, 16 Dec 2026 15:40:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HtuIijvQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0E81F00936;
+	Wed, 16 Dec 2026 15:40:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435655;
-	bh=BvVuHlUCnJcQfkRR0/y7GXBzUFgUhhHgKPTn/3+0cwM=;
+	s=korg; t=1797435658;
+	bh=iLUHlTNHQ/TfcXxfGzbMlqCqnTLliIgy1bk9RkIVbNQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VXPt/dKnZtEjr5muLpLxxEcCDWBvEmgDNREZEcCd8u06lxdbxAvxL/HhhaMCd3Znf
-	 4CEs+ALSVWBskwUBAUI4EqaIbw2D9N1uWt0H5+3aatYin2Tzb5aNEWVwR5yG3VfC4s
-	 q7OLfsl4+1oBZYMB/rHHn/Q5S0zvmTyUwKDwW2j0=
+	b=HtuIijvQViy5Lp43YORD+1jTh9LutcT3dxGs6dgz/Eev6Aysfto4ninQZpA6iVHwe
+	 Mi3fOhqm5CigZY+Kx0qzWfwbYhtWZV8iui+nHxH+zPc479HfDdEwXcW9+V0hZCTYhG
+	 fX8Om2nqor+uyNNyrlhL9MaxEdcGNIQc9kVlvRzQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 7.3 0740/1124] usb: gadget: m66592-udc: Free the IRQ before unmapping registers
-Date: Wed, 16 Dec 2026 15:48:01 +0100
-Message-ID: <20261216145401.322380866@linuxfoundation.org>
+	Sung Byeongchan <tjdqudcks0424@naver.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	Guicai Ma <maguicai@kylinos.cn>,
+	Micah Morton <mortonm@chromium.org>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 7.3 0776/1124] safesetid: use real GID for GID policy lookup
+Date: Wed, 16 Dec 2026 15:48:37 +0100
+Message-ID: <20261216145402.243962723@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,61 +70,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Sung Byeongchan <tjdqudcks0424@naver.com>
 
-commit 81fbc49e54cd8a8d10677878cc98a76d44797ea8 upstream.
+commit 6fcbf4d870209160f85553f3c8dacef771cec0c0 upstream.
 
-m66592_remove() unmaps the controller registers before removing its shared
-IRQ handler. Another device on the same IRQ can invoke m66592_irq() in
-that interval, and the handler reads and writes registers even when the
-controller has no enabled interrupt pending. CONFIG_DEBUG_SHIRQ can also
-invoke the handler from free_irq() after the mapping has gone away.
+SafeSetID policies constrain the ID transitions available to a task for
+each source ID.  id_permitted_for_cred() always builds that source key
+from the old real UID, even when it is checking a GID transition.  If the
+real UID and real GID differ, the policy attached to the real GID is
+therefore missed and the lookup can return the unconstrained default.
 
-Shut down the sampling timer and mask the controller interrupt sources
-before unregistering the gadget. The timer can enable interrupts and
-invoke the gadget driver's disconnect callback, while gadget teardown
-clears the driver pointer and disables the controller's internal clocks.
-Then free the IRQ before unmapping the registers so the handler finishes
-while its MMIO mapping and private data are still valid.
+On current mainline, a test task with real UID 1000, real GID 2000 and
+only CAP_SETGID obtained non-allowlisted GID 2002 despite a 2000:2001 GID
+policy.  The bypass reproduced for setgid(), setegid(), setregid(),
+setresgid(), setfsgid() and setgroups() across three clean QEMU boots,
+and enabled access to a synthetic group-protected resource.  This shows
+a SafeSetID GID policy bypass and group privilege expansion; it does not
+show direct UID 0 elevation or a universal local privilege escalation.
 
-This issue was identified during our ongoing static-analysis research
-while reviewing kernel code.
+Build the source key from the old real UID for UID policy checks and the
+old real GID for GID policy checks.  In three fixed-kernel boots, all
+tested non-allowlisted transitions were blocked while the allowed target,
+existing-ID, no-policy and UID-policy controls, and the existing SafeSetID
+selftest continued to pass.
 
-Fixes: 4cf2503c6801 ("USB: m66592-udc: peripheral controller driver for M66592")
-Cc: stable@kernel.org
-Assisted-by: LLM
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20261003034908.619696-1-mhun512@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org
+Fixes: 5294bac97e12 ("LSM: SafeSetID: Add GID security policy handling")
+Assisted-by: OpenAI Codex
+Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Acked-by: Micah Morton <mortonm@chromium.org>
+[PM: corrected the subject line]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/m66592-udc.c |   10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ security/safesetid/lsm.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/udc/m66592-udc.c
-+++ b/drivers/usb/gadget/udc/m66592-udc.c
-@@ -1515,12 +1515,16 @@ static const struct usb_gadget_ops m6659
- static void m66592_remove(struct platform_device *pdev)
+--- a/security/safesetid/lsm.c
++++ b/security/safesetid/lsm.c
+@@ -148,13 +148,16 @@ static int safesetid_security_capable(co
+ static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum setid_type new_type)
  {
- 	struct m66592		*m66592 = platform_get_drvdata(pdev);
--
--	usb_del_gadget_udc(&m66592->gadget);
-+	unsigned long flags;
+ 	bool permitted;
++	kid_t source_id;
  
- 	timer_shutdown_sync(&m66592->timer);
--	iounmap(m66592->reg);
-+	spin_lock_irqsave(&m66592->lock, flags);
-+	m66592_write(m66592, 0, M66592_INTENB0);
-+	spin_unlock_irqrestore(&m66592->lock, flags);
-+
-+	usb_del_gadget_udc(&m66592->gadget);
- 	free_irq(platform_get_irq(pdev, 0), m66592);
-+	iounmap(m66592->reg);
- 	m66592_free_request(&m66592->ep[0].ep, m66592->ep0_req);
- 	if (m66592->pdata->on_chip) {
- 		clk_disable(m66592->clk);
+ 	/* If our old creds already had this ID in it, it's fine. */
+ 	if (new_type == UID) {
++		source_id.uid = old->uid;
+ 		if (uid_eq(new_id.uid, old->uid) || uid_eq(new_id.uid, old->euid) ||
+ 			uid_eq(new_id.uid, old->suid))
+ 			return true;
+ 	} else if (new_type == GID){
++		source_id.gid = old->gid;
+ 		if (gid_eq(new_id.gid, old->gid) || gid_eq(new_id.gid, old->egid) ||
+ 			gid_eq(new_id.gid, old->sgid))
+ 			return true;
+@@ -162,11 +165,10 @@ static bool id_permitted_for_cred(const
+ 		return false;
+ 
+ 	/*
+-	 * Transitions to new UIDs require a check against the policy of the old
+-	 * RUID.
++	 * Transitions require a check against the policy of the old real ID.
+ 	 */
+ 	permitted =
+-	    setid_policy_lookup((kid_t){.uid = old->uid}, new_id, new_type) != SIDPOL_CONSTRAINED;
++	    setid_policy_lookup(source_id, new_id, new_type) != SIDPOL_CONSTRAINED;
+ 
+ 	if (!permitted) {
+ 		if (new_type == UID) {
 
 
