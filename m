@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441693;
-	b=bWgZP7IuK2NxK7l+9uPDxZffATfZIUWc8Oik/NaNdt6D6vzZmIZyDJmFzLySr9VfRm2n
-	 e8eyaohAP3NtpFDTpQhJ0dOL7Z3s2sy5S7qmfOERFSgzisLH9G9A7Yspw3vFoW1SAzFEK
-	 1Y/q3pqooHFX8imatg61YoFesh2K4l3GJievsCQ3OnaDxp1lQBE+TrYV+FuZuPQg5um4l
-	 +Y4TJQNTVjc2LIc3jbbl7+26cbWQdI2mOYg00F1j+oZPiPF3TZ9SV231ndOsfsg9qFyT5
-	 ihIFcr0Nclh6rxXj04ZYL15BpeIzKaB5etXqYq7W50zDiIYw0YdLDaBaMHfVNv4Fexg==
+	t=1797441696;
+	b=ZR92HZavAjpvVhoLOJAI56Ozcgigam+1qLQ6VwAVYqVdduS9SVp6MW+DeqffCFD3GNp/
+	 xkM7pSR/cuXnuAQNyMRClAF1o19P+F3+RZBmqXizvnzeXf62/m6Q5zR4EC28CbaSGMecN
+	 7zz2w/OWmUmfQMoAE+lPrF8eV4E8IZ6zIUR1c1pQcHFEnB71/RCIaerXzOLfzArCVep6R
+	 jQFy85/JbRNmwW0bp7i3TzLBedS9/zwU9SmLoFzfVz8uLINejqelv13/Zlmr18pFtr2jM
+	 1p1RLpmsjKs+hdh4zWDdQtztk9OtpiPv8FxsmRAb0wsv+Nke1vsHrB6haNJZAz1a6hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sTCCfSW80xgPZx999qAa1JGVk4UU37fFKFvuQfGk1EI=;
-	b=1WCYEN3lKBXA5tjCvX+wT3SVsvtjgoBfRI2/d8agwlPU0yFnXDTiEEJkZEn1aYSnz9u/
-	 l4yNAzk6W7H2tmitLl9pgD+UEp2NsqlkvdrSjonaotwcK27M1U8fKb68nrlJeohccsXbt
-	 WP1RNOpE8sAS8V/SgI4CN82ULZbKiYZbgjq1PG31HCdcNd46bRlVCGfYD3CtoW5UIfMJu
-	 QHsfqcaBZlBsHaJ7Eufcv8kQyYughOZqPyH+yg/hd8onEpTgC0K2bzGUdmTVGZGVT0SIy
-	 tf1O+6IcZtuK58JEWIi4xNh2z1TYHuUT7gLEuqWak4WHsBWRy8p03x1GmhhRHas8izA==
+	bh=Xmw0lWyPiLAKJyorO7VIwycc12dledIFYTyUFZ6lI00=;
+	b=1Hsani/+AB8TViHHbkA23OJ6vW9Tv0psZlpFUBY2rVyHKdgE0ez+MYoA0WFK74Qehwmn
+	 qgOvxODl1SZy6dFjcLpCI+2sZ8JyiOEKhyZjMEezqkC9ZFSSYncH+cuL3rymfVNR4wPa1
+	 UXel4dJL2ucZXHy10gUvboOq3Y23bZe5htusVVPc1tmqkDvLmh9+GUbWQdbJOyEMMyiDc
+	 ikVZZm+oq1QrTI18Y2oHt4YiaiKsMMNSDcmajsMTJw4PIRgFQD0a4mjCtbYtLyinISbJ6
+	 yMYC+JBU4NeSAyCInGfBdpGedYikkAcUI3xdj8rWJHZpXeATlBFF+bcIwrposv2W4bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LQ/azSzR";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNqqJ2rY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CB19606A324;
-	Wed, 16 Dec 2026 17:21:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114BF606A321;
+	Wed, 16 Dec 2026 17:21:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LQ/azSzR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2A031F00936;
-	Wed, 16 Dec 2026 17:21:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNqqJ2rY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707851F00936;
+	Wed, 16 Dec 2026 17:21:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441693;
-	bh=sTCCfSW80xgPZx999qAa1JGVk4UU37fFKFvuQfGk1EI=;
+	s=korg; t=1797441695;
+	bh=Xmw0lWyPiLAKJyorO7VIwycc12dledIFYTyUFZ6lI00=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LQ/azSzRVRY/TAuN7BLDimWarXabjwzMhHjbwBTzfMIq8gPoeLv8yjIQw0oEM10pd
-	 cNx2pSpJLRPwI7xN80+OpK6WyknIcZqRZjE0TUfg9D8sm7AuCWw1p3tkNfKEhtTpYd
-	 U63ITXj9irLfanBH/VC26Unua1/tbb57dp0Xowbc=
+	b=KNqqJ2rYIZTgdwdafqvNYR3eqLguf+8Hv3UnaioPqqbC4Ui0bwg2ZJfuHC07oIUVu
+	 OCdWvKhffjLY2CJtbPwVwePrOe5HeQ8RZ2yE6Lp3Lvq7PY1SmoTt77ObsucFUZ6fwk
+	 lh/fX/tU06AhcIkqybaH/wxcjomo8viyXtxh3mz4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Lud=C4=9Bk=20Habarta?= <habarta.ludek@gmail.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH 6.12 516/747] drm/nouveau: fix 64-bit divisor truncation in DP SST calculation
-Date: Wed, 16 Dec 2026 15:49:46 +0100
-Message-ID: <20261216145319.813565614@linuxfoundation.org>
+	Natalie Vock <nat@pixelcluster.dev>,
+	Arun Pravin <arunpravin.paneerselvam@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	dri-devel@lists.freedesktop.org,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH 6.12 517/747] drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when its no longer needed
+Date: Wed, 16 Dec 2026 15:49:47 +0100
+Message-ID: <20261216145319.838003620@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,51 +72,93 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luděk Habarta <habarta.ludek@gmail.com>
+From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 
-commit 55a36ac33a2cf0f64477c5d51d10a70b7a7e39df upstream.
+commit e950f467b8adbfb2f460d9b9454280cdbf597885 upstream.
 
-The DP SST watermark calculation uses div_u64() to divide ratioF
-by the total link bandwidth. However, div_u64() takes a 32-bit
-divisor, while the calculated bandwidth can exceed U32_MAX.
+The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
+VRAM. In that case the bo may still carry a ttm_tt that was created
+for its deferred placement, and it is left dangling on a bo whose new
+resource doesn't use a ttm_tt.
 
-For a four-lane HBR3 link, the divisor is 25920000000, which
-is truncated to 150196224. This results in ratioF exceeding
-PrecisionFactor and causes nv50_sor_dp_watermark_sst() to
-return prematurely without configuring the DP SST stream.
+Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
+or its memory type manager doesn't use a ttm_tt.
 
-This was observed on an NVIDIA GA102 (GeForce RTX 3080) with
-GSP firmware 570.144 and a Dell AW5520QF connected via
-DisplayPort. Video output worked, but audio remained silent
-despite valid ELD data and successful ALSA playback.
+ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
+exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
+export that instead.
 
-Use div64_u64() to preserve the full 64-bit divisor, restoring
-the original arithmetic semantics before the conversion to
-kernel division helpers.
+Patch and commit message was drafted using an LLM.
 
-Tested on GA102 with Linux 7.3.6. DisplayPort audio works
-after the fix at 3840x2160 and 120 Hz.
-
-Fixes: 7e6bd6409b66 ("nouveau/disp: fix post-gsp build on 32-bit arm.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Luděk Habarta <habarta.ludek@gmail.com>
-Link: https://patch.msgid.link/20261127234126.4539-1-habarta.ludek@gmail.com
-Signed-off-by: Danilo Krummrich <dakr@kernel.org>
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: Natalie Vock <nat@pixelcluster.dev>
+Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: dri-devel@lists.freedesktop.org
+Cc: <stable@vger.kernel.org> # v6.8+
+Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261124190954.47690-1-thomas.hellstrom@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/nouveau/dispnv50/disp.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/ttm/ttm_bo_util.c |   20 ++++++++++++++++++++
+ include/drm/ttm/ttm_bo.h          |   15 ++-------------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
 
---- a/drivers/gpu/drm/nouveau/dispnv50/disp.c
-+++ b/drivers/gpu/drm/nouveau/dispnv50/disp.c
-@@ -1655,7 +1655,7 @@ nv50_sor_dp_watermark_sst(struct nouveau
- 	//
- 	ratioF = div_u64((u64)pixelClockHz * depth * PrecisionFactor, DSC_FACTOR);
+--- a/drivers/gpu/drm/ttm/ttm_bo_util.c
++++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
+@@ -198,6 +198,26 @@ out_src_iter:
+ }
+ EXPORT_SYMBOL(ttm_bo_move_memcpy);
  
--	ratioF = div_u64(ratioF, 8 * (u64) minRate * outp->dp.link_nr);
-+	ratioF = div64_u64(ratioF, 8 * minRate * outp->dp.link_nr);
++/**
++ * ttm_bo_move_null() - assign memory for a buffer object.
++ * @bo: The bo to assign the memory to.
++ * @new_mem: The memory to be assigned, or NULL.
++ *
++ * Free the current resource of @bo and assign @new_mem to it. If @new_mem is
++ * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
++ * &struct ttm_tt, if any, is unpopulated and destroyed.
++ */
++void ttm_bo_move_null(struct ttm_buffer_object *bo,
++		      struct ttm_resource *new_mem)
++{
++	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
++		ttm_bo_tt_destroy(bo);
++
++	ttm_resource_free(bo, &bo->resource);
++	ttm_bo_assign_mem(bo, new_mem);
++}
++EXPORT_SYMBOL(ttm_bo_move_null);
++
+ static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
+ {
+ 	struct ttm_transfer_obj *fbo;
+--- a/include/drm/ttm/ttm_bo.h
++++ b/include/drm/ttm/ttm_bo.h
+@@ -342,19 +342,8 @@ static inline void ttm_bo_assign_mem(str
+ 	bo->resource = new_mem;
+ }
  
- 	if (PrecisionFactor < ratioF) // Assert if we will end up with a negative number in below
- 		return false;
+-/**
+- * ttm_bo_move_null - assign memory for a buffer object.
+- * @bo: The bo to assign the memory to
+- * @new_mem: The memory to be assigned.
+- *
+- * Assign the memory from new_mem to the memory of the buffer object bo.
+- */
+-static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
+-				    struct ttm_resource *new_mem)
+-{
+-	ttm_resource_free(bo, &bo->resource);
+-	ttm_bo_assign_mem(bo, new_mem);
+-}
++void ttm_bo_move_null(struct ttm_buffer_object *bo,
++		      struct ttm_resource *new_mem);
+ 
+ /**
+  * ttm_bo_unreserve
 
 
