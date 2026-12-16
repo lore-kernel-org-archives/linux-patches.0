@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443991;
-	b=sDwNYKdpqM+/dzIjQc75twKSIU+0+xVoA4VHyWl63bTQlY+ITedwKFNOrWPAPHWFfVHD
-	 gPAKlyC0C6VKdPt39CiFIN6kQnsebPU429x0AnymE0xIHkEYDnIC4TSUGc4xmh21ERlXO
-	 h5dk+yq1B8cIEIiDRe1PQ2qNyqnS2UF2aWBGX0JHO4xPsNr/EKYI6n6bkoI33dB49pxB7
-	 +Azr+cRCb61zBZrxGhC38SFgvbhaEkz569K1NUpuGthuBme6qBdWRZETMJEk54pSPRc3I
-	 Lin8f/YJh7jFqJvutwVDJDX7+lT9sAgN+Q3Pj2u39nwWthOzmaT1uANfKEq24MRcbbw==
+	t=1797443994;
+	b=SwEoGjO9677ACj3RLxHE95uP1FHAKq4lu4VWzMlODVMls33CgcWY4NzwKtXrH465AK/9
+	 rC7TT2kc0++21BvYWNunSs/6egzglKKhaH3boR9a1JY9f9uhFAvcQECgtzMC++pnIma05
+	 FAEPYD8QIPcbY0m/ud0dY7dyGOw2m5mVQIoEv1WQdHGSr5AFl80nkz24Ams4/js9rAehq
+	 GUDgAhL37nOmOdIZMyd3FW1LGEZHwGeA0uS2pjU5ShbGSvoqdaFsoLJuj58QX9m25HYXZ
+	 iHb9gwkNBcm5JdcfxY1N2ubGftK36C6EgfdRNh0zwH4vSDTMh5250AfQStRSp9WIg7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443994;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sgQlcIgjsQM0dPhGUfmlPh6s3117LrsdfmiXy6l2Mlo=;
-	b=ImBytfgH4HSKNm1j6FL06GfgglAyNgAK+mKa6ErBPOtReAy0wrkE41Cit2fXyw2oOS7G
-	 4S/r89S/2TaUl5fV/APeLfYM6KZe88Xx7nYIbsLYWZ77rf+gu2+sDE6bMSNiZ8U7SHCKZ
-	 2v8QK0Yzn8WEDZJOjZqZGX7nSpxWkiVtofwkr5dyBpzdca/HaYdJhlUKz+ph2ZSkOaydP
-	 /AfNanpZCCJL85pIJNA+OfIqJeS+QsSuteQ5ixMKEXShvSBTF3JIkyRd4kr0Obd/xaQZN
-	 cDS8Fpdfg79ZKcA7eecvitgsOxYsoa9LbQeoUY/Y8tSgYQTwk17xoNIpQLvGEQla6DQ==
+	bh=030bDP1N16o4GYwKyv/S3SIf2s32gR1bpw0wliy15nU=;
+	b=ovxW2EZF+Jexgvmv77fPpU185Rq1nnTMUXovcsYJoHksbleh4OgDpDLgM86XuUONO60A
+	 fU2I8DtD8KKlyWye/sigTfHokuVqDW3dQ1hGaFi6cXKQDn0PZzR6gYkTf1eEHa1Cf2wcK
+	 gI0qESa5wkeOEyHrsEd9JkSkuMIXuFqw3VxNOBrtRhFNg54r0S6CUqE+VW9ker5MGa4J0
+	 mXuJwjCNYj2FX/JuENV43kugpyJDc99EMvXsi89FFSqvkwpzmzLujE4QmaujTM1LB2KDr
+	 E9wi0ROEZaVTl7o+I+T78f06xvwlvE75Yfdn3fIgKjCD9PH88cZ76Q71PH0dgTDu/TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="yE/nIsAX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbwzlfQF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48D4606A32E;
-	Wed, 16 Dec 2026 17:59:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9042E606A322;
+	Wed, 16 Dec 2026 17:59:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yE/nIsAX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10EC21F00936;
-	Wed, 16 Dec 2026 17:59:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hbwzlfQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFD921F00936;
+	Wed, 16 Dec 2026 17:59:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443991;
-	bh=sgQlcIgjsQM0dPhGUfmlPh6s3117LrsdfmiXy6l2Mlo=;
+	s=korg; t=1797443994;
+	bh=030bDP1N16o4GYwKyv/S3SIf2s32gR1bpw0wliy15nU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yE/nIsAXG2524NinhQnCW4VWdk16HyNCkNy/xU7Ho8cD9AQ4l0kZJfnvLLt1RX6J/
-	 WUOdGwXqas3hRnmo64kYKkx0pA01mvZlKhmKHAkRqhvVd7i7J5TW7JkYjmOxuPq84J
-	 3Za/itbwy7+cYEOZG0zZaaPVTJAgd9K2cRS+lP78=
+	b=hbwzlfQFzuzogpt1BhR017a08zo2HW3iRXxF734rttWYWiYOVqCfAHSbnCql2zJZq
+	 sz8wvBFVrCO24VMiz9a/2WAZBUjQCcYvZJHaIzsaH65HdHGGansKC8qBhtFSfps3bK
+	 egBNYabCe+euv13i/st7vusihRLLOE/+54K6JwC4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Hilliard <james.hilliard1@gmail.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.6 584/631] nvmem: layouts: onie-tlv: check both field header and value bounds
-Date: Wed, 16 Dec 2026 15:52:40 +0100
-Message-ID: <20261216145309.751293382@linuxfoundation.org>
+Subject: [PATCH 6.6 585/631] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
+Date: Wed, 16 Dec 2026 15:52:41 +0100
+Message-ID: <20261216145309.776974324@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,49 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-commit 9ebb9064ed8d9532e0f47d2799e6b89c7f2874d7 upstream.
+commit b7fda3af3d58f99f17b1d4503945f6174b6ae93d upstream.
 
-The table CRC does not validate individual field lengths. The field
-iterator can read a two-byte header when only one byte remains. Its
-value length check also counts the header as available space and can
-publish a cell extending beyond the table.
+Avoid getting error messages at startup like the following on i.MX8QXP,
+i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
 
-Check the remaining space before reading the header and exclude the
-header from the space available for the value. Stop at the first
-truncated field, keeping any complete cells already registered.
+nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
 
-Fixes: d3c0d12f6474 ("nvmem: layouts: onie-tlv: Add new layout driver")
+The same was already done for imx-ocotp and imx-ocotp-ele by commit
+48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
+SCU based driver was not covered.
+
+This shouldn't cause any functional change as this alignment would
+otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
+
+Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-219531@kernel.org/
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-2-srini@kernel.org
+Link: https://patch.msgid.link/20261201232657.537736-9-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/layouts/onie-tlv.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/nvmem/imx-ocotp-scu.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/nvmem/layouts/onie-tlv.c
-+++ b/drivers/nvmem/layouts/onie-tlv.c
-@@ -110,8 +110,15 @@ static int onie_tlv_add_cells(struct dev
- 		return -ENOENT;
+--- a/drivers/nvmem/imx-ocotp-scu.c
++++ b/drivers/nvmem/imx-ocotp-scu.c
+@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *con
+ 	return res.a0;
+ }
  
- 	while (offset < data_len) {
-+		size_t remaining = data_len - offset;
++static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
++					     struct nvmem_cell_info *cell)
++{
++	cell->raw_len = round_up(cell->bytes, 4);
++}
 +
-+		if (remaining < sizeof(tlv)) {
-+			dev_err(dev, "Truncated field header at 0x%x\n", hdr_len + offset);
-+			break;
-+		}
-+
- 		memcpy(&tlv, data + offset, sizeof(tlv));
--		if (offset + tlv.len >= data_len) {
-+		if (tlv.len > remaining - sizeof(tlv)) {
- 			dev_err(dev, "Out of bounds field (0x%x bytes at 0x%x)\n",
- 				tlv.len, hdr_len + offset);
- 			break;
+ static struct nvmem_config imx_scu_ocotp_nvmem_config = {
+ 	.name = "imx-scu-ocotp",
+ 	.add_legacy_fixed_of_cells = true,
+@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp
+ 	.owner = THIS_MODULE,
+ 	.reg_read = imx_scu_ocotp_read,
+ 	.reg_write = imx_scu_ocotp_write,
++	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
+ };
+ 
+ static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
 
 
