@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437997;
-	b=exvC6tZkLAuJehWx59ERxL5Dj+OUEoSdJmIooFZ2+mmS/1MlZRh1DULwX05IIcyekZsw
-	 yWF9Lm8VobIeTpPym2msb1GlhE54AAIDPphN6ZLOzbfcYiJvMbfO3JWmXDgxt/fColVnb
-	 /+JpSvBujYRclGq9Y9tS5F7nRUxdrDpeOH7JRjhH65Pixj/FDELCbPKpU3EX9iJX8YeFj
-	 VBOk43CyaDiOmsCiLTpfik0ijyaTuGJHZ+RHeF5ZErTWn7s+OLlQDpcfPE/OjuA9bUMr+
-	 kS6OeOvevwNx2YJagQhgEJjfgibdtu+ZSFJfI7FCAYdPq3ehaQbMLOHVWbX/wgkIeFQ==
+	t=1797438000;
+	b=RPyyORa0mQsjfSrdGoGJPK1f3CI56IrkGBMQxvs24uRs1TEmAomIUc0d8RfWlEI8ZTw3
+	 ZBa7+bHXaBCe4XZ2WLR8b33F9K1cTB/CwsB0Mj7SXRs4p4i19DPcwx72BqiDIFraSVUx0
+	 NaONPT/F6wXSUgR8LkAbrkCHZ9Km0Er14vj3Yn+yTJRJhcMwH9c1WI/mzspp3WPJ07btm
+	 hUSsnehOFzUmPhLsi2T0yte2mkRYEq8iE5RdEnqVxR+bN5VLN8qxbTcwhCxeXxP2dJWK9
+	 Cmgj1uSSbGgslHbBkD7mHgHGxxbK5Y2Xixewg3rD33nYrqJahYX+3z1nzXuujO3OuGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438000;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F93pnsAO8/rGb7w0/rUgwJO/EOxibzBq/cMGNv0vQDI=;
-	b=KpMJO40mh37GoCEmFYxXo7IANTymMejJU2BerTzeUaGfh0wQMJ9PKylqVm32eojDti7o
-	 SyZ5HJgWP5VOAIo1l7oOKs1P8zmnmKfbp0smJGPKIZLC7ZzXsD8MemJ1I3ZiAmIB8dngr
-	 ZtMr6FtnZSra/LZQafXWBz1Wh9DVIHl4L0Gdn2Wdj1gi1yiMRXgP9AgYIlMV6s8kybStH
-	 LzXX/nxFHb1Y6B0f+3U0pg3wbDQ0CE9gxcIYdImUGBXYVMd1AxYjq/soDhrev+3oyrrQY
-	 2nJQG8g7ufyU+PW/5yZ82NVGD+lRvtlWc/2DNJpTFn+9RtGnIZRNzQZ+30tM51ZDqig==
+	bh=XA5doQse9XVqh6JFlnkUFD7PJ/xH5/BBraSVR5YhwmI=;
+	b=yfC9Gs3QMjxcUXsiwf/hMF2xjmqDt5vDpUPtZswc57aR1TXCOKaMW3lr4c3WbL+ANhAs
+	 T+Wl0fJZ/FD4jA4ELHnj0DoCAd8mmhhcQagdulZlSIPnAwH8ExyHc8pBqrF+/8KyxW+5D
+	 z3T7GtsqxzQSEPwVKpiC/U4gVBzyCO9CekMjn+GK3doATgv50m3EXt0WXZoqMa0AFsKYT
+	 kSmQxZr1IS3k1jRokuv89ODBF/gk96/KfGBc6py2sZrMqQy5RcxbeuaDp6mj9DFhoYlMQ
+	 sDUG4ZyiNmS6lkzda3dHDiFEPvuS+oMmGiqJVvkeP8RbkRm+YOzbPiaR2z47q3uT9PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pYnTOMg8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mmEwGj6Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8314606A31D;
-	Wed, 16 Dec 2026 16:19:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C76F5606A31D;
+	Wed, 16 Dec 2026 16:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pYnTOMg8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 386DC1F00936;
-	Wed, 16 Dec 2026 16:19:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mmEwGj6Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1D1B1F00936;
+	Wed, 16 Dec 2026 16:19:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437997;
-	bh=F93pnsAO8/rGb7w0/rUgwJO/EOxibzBq/cMGNv0vQDI=;
+	s=korg; t=1797438000;
+	bh=XA5doQse9XVqh6JFlnkUFD7PJ/xH5/BBraSVR5YhwmI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pYnTOMg8JtXjmLsZx4C7J9wVgRJLJJ60guq9Vfg+yhQj+RxFuJY4OOD/mCTdgMroT
-	 pnnQizmFMfAqM8vrpNTfrgKtvqF4+/6thYzHprC9G0cbeXXDcLJ+ov3/N3SQ09KyOi
-	 4F8t83lErX+OqiCojwsOUvUAr5OgA9Oj87/tP86A=
+	b=mmEwGj6Q2OhOmz1xGN+P+efYQm6aO7k1lVWuaHIGS7OznyEgXwkPxhlKnEE/Isc/U
+	 Zq3Ma/HOsJmXQD1YBB6kkveGNhsu0tFHG82mBGPRixYkb8b0vE43BygcWzZw0vkpkw
+	 ut10anWkoLtw6zCxk2ffjOJjvWSvKSw8XU+ZaKeI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joe Damato <joe@dama.to>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 146/986] bnxt_en: refuse to open a device with stopped DMA
-Date: Wed, 16 Dec 2026 15:40:05 +0100
-Message-ID: <20261216145333.073309213@linuxfoundation.org>
+Subject: [PATCH 6.18 147/986] gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+Date: Wed, 16 Dec 2026 15:40:06 +0100
+Message-ID: <20261216145333.095102057@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,110 +69,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joe Damato <joe@dama.to>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 1bea2c32f2367a3701f9ad9f54454e3682aa239c ]
+[ Upstream commit 8b666b6a7c6e70e22665ab082c5f7b1a15680def ]
 
-Add BNXT_STATE_DMA_STOPPED and set it in bnxt_stop_dma() to signal that
-the device had DMA disabled. When opening the device later, check this
-bit and exit with an error. Also add the bit to BNXT_NO_FW_ACCESS() so
-most HWRM commands sent after DMA is stopped fail right away instead of
-waiting for the timeout. HWRM_VER_GET and HWRM_FUNC_RESET are still
-sent.
+Commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in
+mvebu_gpio_level_irq_mask()") made the driver's MMIO regmaps use raw
+spinlocks, because the irq_chip mask/unmask callbacks write the mask
+registers while holding the generic chip's raw gc->lock.  That only
+covers the regmaps the driver creates itself.  On Armada 7K/8K
+("marvell,armada-8k-gpio") the GPIO block sits inside a system
+controller and the driver uses the parent's syscon regmap, which syscon
+creates with an ordinary spinlock.  On PREEMPT_RT that lock sleeps, so
+masking or unmasking a GPIO interrupt there still sleeps in atomic
+context.
 
-This is a very rare case, but when it happens the driver must be rebound
-to make the device usable again. A firmware reset, resume or AER
-recovery does not clear the bit.
+The syscon regmap's lock cannot be changed from here, and nothing else
+accesses the GPIO bank's registers at its offset, so the shared lock is
+not protecting anything this driver needs.  Map the parent's register
+range again and create a regmap of our own with the raw-locked
+mvebu_gpio_regmap_config, as the non-syscon path already does.  The
+mapping is not requested, as syscon does not request it either.
 
-Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
-Signed-off-by: Joe Damato <joe@dama.to>
-Link: https://patch.msgid.link/20261202185628.847699-5-joe@dama.to
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: b6730b20837e ("gpio: mvebu: Add support for the Armada 7K/8K SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261206092341.951083-2-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 26 ++++++++++++++++++++---
- drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 ++
- 2 files changed, 25 insertions(+), 3 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index 97fbaadcfcb94..047483a771a82 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -7719,9 +7719,20 @@ static void bnxt_stop_dma(struct bnxt *bp)
- 
- 	netdev_err(bp->dev,
- 		   "Disabling DMA before releasing ring memory, the driver must be rebound to recover\n");
-+	set_bit(BNXT_STATE_DMA_STOPPED, &bp->state);
- 	pci_clear_master(bp->pdev);
- }
- 
-+static int bnxt_check_dma_stopped(struct bnxt *bp)
-+{
-+	if (!test_bit(BNXT_STATE_DMA_STOPPED, &bp->state))
-+		return 0;
-+
-+	netdev_err(bp->dev,
-+		   "DMA was disabled after the firmware failed to free rings, rebind the driver to recover\n");
-+	return -ENODEV;
-+}
-+
- static int __bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
- 			     bool shared);
- static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
-@@ -13252,9 +13263,10 @@ static int __bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
- 
- int bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 689eb0f7d397a..c345552a2d942 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -41,8 +41,8 @@
+ #include <linux/irq.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/irqdomain.h>
+-#include <linux/mfd/syscon.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -1135,7 +1135,29 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
+ static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
+ 				   struct mvebu_gpio_chip *mvchip)
  {
--	int rc = 0;
-+	int rc;
- 
--	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (!rc && test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
- 		rc = -EIO;
- 	if (!rc)
- 		rc = __bnxt_open_nic(bp, irq_re_init, link_re_init);
-@@ -13271,7 +13283,11 @@ int bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
-  */
- int bnxt_half_open_nic(struct bnxt *bp)
- {
--	int rc = 0;
-+	int rc;
+-	mvchip->regs = syscon_node_to_regmap(pdev->dev.parent->of_node);
++	struct device_node *np = pdev->dev.parent->of_node;
++	void __iomem *base;
++	struct resource res;
++	int ret;
 +
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (rc)
-+		goto half_open_err;
- 
- 	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
- 		netdev_err(bp->dev, "A previous firmware reset has not completed, aborting half open\n");
-@@ -13331,6 +13347,10 @@ static int bnxt_open(struct net_device *dev)
- 	struct bnxt *bp = netdev_priv(dev);
- 	int rc;
- 
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (rc)
-+		return rc;
++	/*
++	 * The GPIO registers live inside the parent system controller, but
++	 * don't use its syscon regmap: that one is created with a normal
++	 * spinlock, which sleeps on PREEMPT_RT, and the irq_chip callbacks
++	 * write the mask registers under the raw gc->lock. This driver is
++	 * the only user of the registers at its offset, so map the parent's
++	 * range again and access it through a raw-locked regmap of our own.
++	 */
++	ret = of_address_to_resource(np, 0, &res);
++	if (ret)
++		return ret;
 +
- 	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
- 		rc = bnxt_reinit_after_abort(bp);
- 		if (rc) {
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-index 668d929ddb7de..9a52214296a00 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -2456,9 +2456,11 @@ struct bnxt {
- #define BNXT_STATE_FW_NON_FATAL_COND	13
- #define BNXT_STATE_FW_ACTIVATE_RESET	14
- #define BNXT_STATE_HALF_OPEN		15	/* For offline ethtool tests */
-+#define BNXT_STATE_DMA_STOPPED		16
++	base = devm_ioremap(&pdev->dev, res.start, resource_size(&res));
++	if (!base)
++		return -ENOMEM;
++
++	mvchip->regs = devm_regmap_init_mmio(&pdev->dev, base,
++					     &mvebu_gpio_regmap_config);
+ 	if (IS_ERR(mvchip->regs))
+ 		return PTR_ERR(mvchip->regs);
  
- #define BNXT_NO_FW_ACCESS(bp)					\
- 	(test_bit(BNXT_STATE_FW_FATAL_COND, &(bp)->state) ||	\
-+	 test_bit(BNXT_STATE_DMA_STOPPED, &(bp)->state) ||	\
- 	 pci_channel_offline((bp)->pdev))
- 
- 	struct bnxt_irq	*irq_tbl;
 -- 
 2.53.0
 
