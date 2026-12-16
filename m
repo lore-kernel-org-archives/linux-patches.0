@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435140;
-	b=Z4Dag+BajVCFnDcnSWTsAH532W2jH6U8h/3l69Kuc/Ni1EyyTRNmvy3wIiaSsc3ICoPt
-	 3kombWI/AsaKAjNbPpKM1dQz7jYYhoft/zYWekO4qP5y4qaGUgq1XL1Gsq4jmhepPZfnQ
-	 D4AMH7IhrjeDCY+nZeSPXOBqWj0YmD4GOVkxSS9l5g78fKFOXzvXB5jqe/jYo0umGcjTv
-	 gPEtkij8UMWxFFHwEvXhr1PiRw7S+FHIQOi91yzPUtFKBB0TsbiWyrfCZ2kvCJrUoEfXp
-	 dEmeUhgSuxmOtgnEmWbzmiwWI0Dmn6ObwoNhujdEV7YHUSdkJc9KrKQBVLnOnmUl5QQ==
+	t=1797435143;
+	b=IS14LDIVVFi+6+d73s/TOgTSVEYX6bD7JCiAyopyyC8+xFzDJQ3ohw1seIWp2yzoPF9q
+	 Ymjg1x3OOOrs5aoiu58/3jIz/z8M2gZac/7YNdhS6mwUs7fOz1FAZLUqirPM0l/aHt9sg
+	 9iBkVNued71P9XhARY1OOXepaWaOhlSksebc6DT2MwFHxVW2FqzAHbSskuKAeDualnjfp
+	 u7HkeJ7lgAtVms0xEHdUrxl/OZZriAtifL3N66qh/mjVRcP3w1zGsi/FpSBre2CIDRGY8
+	 3YFGBqiwKy5FohJFX0N2902ipljCAMem1cxySqBOmS/AWq1j3P+XhNZVdFJS79AZOYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435143;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RPsCiICR1xvQZ3fwh/qTxp9AMrKlvr6YPDDK9LJn8DA=;
-	b=mNgBBY5/o0QTzqtKOOq9aGmyiUm2MNqFiMJKRmzYuhoaAbbyRPah9WjqIbp0hAZFmcus
-	 apoBrgTNZKqFA149UYZcUBASoClP0PUEXAXxypA88l/t5s0usoEsJEfc0x7QqUZ6WuV8m
-	 j7Rw++I0bCWE5MifOlCbbD28uugfCD/PeqL1CInGEDl4LxrPVoG2ZeY7BSkLENMcMT8kS
-	 cqHTWq/q/RM3o3wktKUDa/kV/yCt/gpEwPXl5uAYTUeDiUi/LmNKwWrWL3lO8pK6rtO3P
-	 AfHeX/srnr2R5kP+KtDHukCMBUzpwNdwmGlYAXj4M0+YpwFeU6IRMczr11xyE9YgDOQ==
+	bh=8dFyIzbiO7CmNatX9hTYXZTHrfpW7qcaNGPRNds+0Oc=;
+	b=i8bws4Ik33A9DvlPEnwyLU4Ne9lIPW3hpmCRT8gW2xRzKVFnFfnMkrYCldMxH0/9by8U
+	 ivX5HfQFmWcOcfl87tlZCezOB/9CQDOrqs7IIZJVy/D0KfwKP932119nBhCF12boxjAOx
+	 rbRcesKo6kz0TBqtnAYE5SKXBN5/N+SmordJHk2O4KbQRHiqRuBKz4AtvA8tvJ2+Ljasu
+	 1IOh4JMw6aFWtiRgaoTvNw72gqm+4wftzVPapB00BAcF0/+p4m4Ct2OttADrd9dvQ6AQg
+	 bHohsbBf034ylmAHM01j7aVXK8gDjEVqjVKA8M7zFD0yeL3nZUOpj8Uk2THONJLm2bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XfQwCUXJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j2A6wllG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E8C606A31D;
-	Wed, 16 Dec 2026 15:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B91606A31D;
+	Wed, 16 Dec 2026 15:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XfQwCUXJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93251F01562;
-	Wed, 16 Dec 2026 15:32:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j2A6wllG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 996AF1F00936;
+	Wed, 16 Dec 2026 15:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435140;
-	bh=RPsCiICR1xvQZ3fwh/qTxp9AMrKlvr6YPDDK9LJn8DA=;
+	s=korg; t=1797435143;
+	bh=8dFyIzbiO7CmNatX9hTYXZTHrfpW7qcaNGPRNds+0Oc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XfQwCUXJWmkBRH6mls1XioVBVgGnLgH6NbQvNP+S8q19Sbgjm9ZqGfMH745QuUPGh
-	 Bsi97VaLEOygxIavKLtsx5t7DHd2i7fUUmTEPV6uWV9UMqdIbWo7ajN0p/O5GUmHNZ
-	 SZNN9dSo6Tqv9aeL7zEEW7v/bXrvzkQ3qLKI/ZWM=
+	b=j2A6wllGzvM6g0Ys5lLrcqScyD6LJ7+Xds2G4y8UFOeq44Tm9QIA3TJQlLJWgkRPd
+	 KAdauNmtjl/2G+kLqLfq87+8AkXOMIh2tzlE0/xGHTuoq5PijtyRm7XGEVcuOUuyeG
+	 /KgktyU5KwitiIOJCm89UipYJEEYwoYrM8JTMaIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bin Yu <byu@xidian.edu.cn>,
-	Cheng Wen <wencheng@xidian.edu.cn>,
-	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Benson Leung <bleung@chromium.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 0594/1124] gpio: mpsse: return -ENODEV when the USB interface is gone
-Date: Wed, 16 Dec 2026 15:45:35 +0100
-Message-ID: <20261216145357.489404693@linuxfoundation.org>
+Subject: [PATCH 7.3 0595/1124] gpio: cros-ec: Fix firmware node reference count underflow
+Date: Wed, 16 Dec 2026 15:45:36 +0100
+Message-ID: <20261216145357.517395726@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,100 +71,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-commit ad0efeeaea17057249a7fd126df141115fbcba2d upstream.
+commit f4ee27857a15981315d22368eada361cc21a988e upstream.
 
-gpio_mpsse_disconnect() clears priv->intf and the interface drvdata,
-but the GPIO callbacks keep dereferencing priv->intf.  A line request
-issued while the device is being unplugged reaches
-gpio_mpsse_set_bank() after priv->intf has been cleared, and
-mpsse_bulk_xfer() calls usb_get_intfdata(NULL), which faults on
-&intf->dev.driver_data.
+cros_ec_gpio_probe() attaches the underlying EC protocol device's
+firmware node to the child platform device using device_set_node()
+without taking a reference. On teardown, platform_device_release() drops
+a firmware node reference and removes any attached software node,
+underflowing the protocol device's reference count and prematurely
+tearing down an attached software node.
 
-Return -ENODEV when the interface or its drvdata is gone, and check
-the same before mpsse_read() dereferences the private data.  This
-covers both the direction input and direction output paths.
+Take a reference with fwnode_handle_get() when attaching the protocol
+device's firmware node if the platform device does not already have one,
+and register cros_ec_gpio_put_fwnode() via devm_add_action_or_reset()
+before devm_gpiochip_add_data() to clear the platform device's node and
+drop the reference. Because devres runs in LIFO order, the GPIO chip and
+acpi_gpiochip_remove() on the parent device finish before the node is
+cleared, and device_del() unbinds the driver before
+device_platform_notify_remove() and platform_device_release().
 
-The checks on their own are not enough: a callback that has just read
-a non-NULL priv->intf can still submit a transfer after disconnect()
-returns.  Take io_mutex, which the callbacks already hold around all
-bulk I/O, while clearing priv->intf and the interface drvdata, so an
-in-flight transfer completes first and later callbacks observe the
-cleared state.
+This preserves ACPI companion attachment for acpi_gpiochip_add(), which
+inspects the parent device while cros-ec-dev does not propagate it,
+while gpio_chip.fwnode is also assigned explicitly.
 
-Fixes: c46a74ff05c0 ("gpio: add support for FTDI's MPSSE as GPIO")
+Fixes: f837fe1bffe6 ("gpio: Add ChromeOS EC GPIO driver")
 Cc: stable@vger.kernel.org
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
-Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
-Link: https://patch.msgid.link/20261206163150.3310-1-25031212351@stu.xidian.edu.cn
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Benson Leung <bleung@chromium.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-6-3899179bf9d1@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-mpsse.c |   33 ++++++++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ drivers/gpio/gpio-cros-ec.c |   26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
---- a/drivers/gpio/gpio-mpsse.c
-+++ b/drivers/gpio/gpio-mpsse.c
-@@ -105,11 +105,20 @@ static DEFINE_IDA(gpio_mpsse_ida);
- 
- static int mpsse_bulk_xfer(struct usb_interface *intf, struct bulk_desc *desc)
- {
--	struct mpsse_priv *priv = usb_get_intfdata(intf);
--	struct usb_device *udev = priv->udev;
-+	struct mpsse_priv *priv;
-+	struct usb_device *udev;
- 	unsigned int pipe;
- 	int ret;
- 
-+	if (!intf)
-+		return -ENODEV;
-+
-+	priv = usb_get_intfdata(intf);
-+	if (!priv)
-+		return -ENODEV;
-+
-+	udev = priv->udev;
-+
- 	if (desc->tx)
- 		pipe = usb_sndbulkpipe(udev, priv->bulk_out->bEndpointAddress);
- 	else
-@@ -144,7 +153,14 @@ static int mpsse_read(struct usb_interfa
- {
- 	int ret;
- 	struct bulk_desc desc;
--	struct mpsse_priv *priv = usb_get_intfdata(intf);
-+	struct mpsse_priv *priv;
-+
-+	if (!intf)
-+		return -ENODEV;
-+
-+	priv = usb_get_intfdata(intf);
-+	if (!priv)
-+		return -ENODEV;
- 
- 	desc.len_actual = 0;
- 	desc.tx = false;
-@@ -735,8 +751,15 @@ static void gpio_mpsse_disconnect(struct
- 	scoped_guard(mutex, &priv->irq_race)
- 		gpio_mpsse_stop_all_except(priv, NULL);
- 
--	priv->intf = NULL;
--	usb_set_intfdata(intf, NULL);
-+	/*
-+	 * The GPIO callbacks hold io_mutex around all bulk I/O, so taking
-+	 * it here waits for a transfer that already passed the NULL check
-+	 * and keeps new ones from submitting once the device is going away.
-+	 */
-+	scoped_guard(mutex, &priv->io_mutex) {
-+		priv->intf = NULL;
-+		usb_set_intfdata(intf, NULL);
-+	}
+--- a/drivers/gpio/gpio-cros-ec.c
++++ b/drivers/gpio/gpio-cros-ec.c
+@@ -155,18 +155,39 @@ static int cros_ec_gpio_ngpios(struct cr
+ 	return response.get_count.val;
  }
  
- static struct usb_driver gpio_mpsse_driver = {
++static void cros_ec_gpio_put_fwnode(void *data)
++{
++	struct device *dev = data;
++	struct fwnode_handle *fwnode = dev_fwnode(dev);
++
++	device_set_node(dev, NULL);
++	fwnode_handle_put(fwnode);
++}
++
+ static int cros_ec_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct device *parent = dev->parent;
+ 	struct cros_ec_dev *ec_dev = dev_get_drvdata(parent);
+ 	struct cros_ec_device *cros_ec = ec_dev->ec_dev;
++	struct fwnode_handle *fwnode = dev_fwnode(cros_ec->dev);
+ 	struct gpio_chip *gc;
+ 	int ngpios;
+ 	int ret;
+ 
+-	/* Use the fwnode from the protocol device, e.g. cros-ec-spi */
+-	device_set_node(dev, dev_fwnode(cros_ec->dev));
++	if (!dev_fwnode(dev) && fwnode) {
++		/*
++		 * Use the fwnode from the protocol device, e.g. cros-ec-spi,
++		 * so acpi_gpiochip_add() sees its ACPI companion. Clear it on
++		 * unbind so platform_device_release() does not drop a parent
++		 * reference or tear down a shared software node.
++		 */
++		device_set_node(dev, fwnode_handle_get(fwnode));
++		ret = devm_add_action_or_reset(dev, cros_ec_gpio_put_fwnode,
++					       dev);
++		if (ret)
++			return ret;
++	}
+ 
+ 	ngpios = cros_ec_gpio_ngpios(cros_ec);
+ 	if (ngpios < 0) {
+@@ -180,6 +201,7 @@ static int cros_ec_gpio_probe(struct pla
+ 
+ 	gc->ngpio = ngpios;
+ 	gc->parent = dev;
++	gc->fwnode = fwnode;
+ 	ret = cros_ec_gpio_init_names(cros_ec, gc);
+ 	if (ret)
+ 		return ret;
 
 
