@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438764;
-	b=UR+IS3vNq9/LOaJQuKtOVqjwDEp97wVj0pW9ChkvEO3qay6C3HHh9zzZZZXWjwj1GhHe
-	 H/GLL2Nh1mLbBMv/tyhsTLRDZiT3MApJ0JGxiE1Q9H1nNj2GSDaMEnXDGfakRBxlzDKNk
-	 bIoc5efIMybQFgSQxLuuiwgn74/u4QHWYpccjzIP1vnm4HsF3uj83gn21u2ZAdqTfEOoe
-	 WhsNbhP2a31tfqsZCje57APwkkSvuZWLiyevstY90VEGIVb6JFgZ0QiIZLsnHSbhu7ZAQ
-	 fSNOSYU9inV6JTjYJTHIEKCL9w41psfKpY7fZK6zW174JkrE9RlJbUwVlmMP2sJaLWA==
+	t=1797438767;
+	b=FTCvb8AP0Bo0eb5sdxYPEgehbuN4ygtp6/CYMMdw8BtHHA814VYE17OPPHLNn+GeQsPB
+	 Dx+OqE7JIGEiyfEh3JjfWtXABHIgkyL+zqkwAyNm3p1JRNoQ1kOLzoFEP/Md8Rhdq+xbI
+	 +a8EzbfILguw6UdIHJNNUQrXH0kaptVFHifOznjHRreFHUV3EDjviW/8SQafe0LbauKmB
+	 Wu32C8TAXAggKWRkw6u1K942/NC5U7awkgsbZlxcl8SjSNBS8O4Av/9gWQ5rhcXusoFks
+	 HXoLOCT8NgY4Gea6mHfYT3Bi49ecaCSN8F4+QPKjC201S/Y1hMcJgQEGexPYrN4mjeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438767;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=q41+j5QSZef1dXWAms2ZseRWedlGbjn+igaCjK13YMU=;
-	b=o8uj5676N5n5awfg5HLZmWR1jx9o/qdttsV4LTUaYAi9/6+E1/IGmjicMkg8CvmOiuEu
-	 TJEm2SnM55ugp2fv8kGIAxkScFk9Ddv1uqZwcX+wUxw1wKx8OA7h466zj7d+px5v3Egng
-	 cpNE9haLTEZ+MOE/LKN0+LxBQJWXwUjzKsAerYu22LK7cWm7754LAsvXyCDP3lSbeSm1S
-	 m7tELMRy7ya55/nDxVWxPekeZb2H0zO3KsNocFmuCr8McZy6rYYAKJzXHLycQ7ymgG39u
-	 irPRWVO2oIfEnrkORVQ6K/3tBCnMd34oI9v41HF9bZmxQdqdGGuJDiM44EmYODQMnkg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=J6c2KmIHQWORETJzcYq/u2LIJGeWfhXtkjWapDT7qYo=;
+	b=J9H4nSJQ9KHmzeqZEHOhg0kwXOtMT1JqYtahBQ/Jiz70mhXsq9wTz2ZLoNqOAWU5seof
+	 nrE8YfWvXQIJLlrAC8epXaqyO33rhBhsUxn933sVA9YtFIokUvWelgJsUnNs1rGOvCepG
+	 EJ6B/9b0u0HCA7P6IUbpQsLX/THNRx00/qfWZIqR9akdbEMPc2IFgKsQN6nqL8mvwfZxF
+	 DgmkDwmKiOtj2xUjSbZSgThsFl/7SCyLbRQKDzaBMqsGDO42S1F6RhaU9gVa51U/G8a4w
+	 KNZu7BRvLNYvwe+yZPg7J2GWYg+h4yv8c2dDXWRwqp5Dtj/M5nbw4E24rkw8ZXVIBog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FhugUl5+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjYDsPiF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D57AC606A320;
-	Wed, 16 Dec 2026 16:32:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0EA4606A31D;
+	Wed, 16 Dec 2026 16:32:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FhugUl5+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339071F00936;
-	Wed, 16 Dec 2026 16:32:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cjYDsPiF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8951F00936;
+	Wed, 16 Dec 2026 16:32:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438764;
-	bh=q41+j5QSZef1dXWAms2ZseRWedlGbjn+igaCjK13YMU=;
+	s=korg; t=1797438767;
+	bh=J6c2KmIHQWORETJzcYq/u2LIJGeWfhXtkjWapDT7qYo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FhugUl5+FfXRZGQiGFdrpGFqOQ9YW54du5YtjfU1UaHxcxnDgVY0CRov/fcwPVToD
-	 9H+gNRzddbAYhU1DaLKGU4mBSALuq8IopJkYKZoSh1VqjdhXOm7aWxYUTHEBY9rocU
-	 jSSbbbJ49zJFeby5qOTgTyJYAKsKc8NQTjI3v4Kg=
+	b=cjYDsPiFiMSgA318DBcTPVU2MgdOqrarFoUVQ51s/F+g8BBGWXM64QHuCco7SKQki
+	 ncWcm90oa4BSZ+ZTbZYXjhWQmB5vk098WCtMJZZlVQyI0707A495bqtMqOfhyFx1u1
+	 hzDJx8yqWXUxXdFLZF160e8r0KsMp5AawETHHHvg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.18 459/986] hwmon: (lan966x) Select the MMIO regmap backend
-Date: Wed, 16 Dec 2026 15:45:18 +0100
-Message-ID: <20261216145340.078610320@linuxfoundation.org>
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
+	Vincent Mailhol <mailhol@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	linux-can@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Subject: [PATCH 6.18 433/986] can: flexcan: Fix probing for m68k/coldfire
+Date: Wed, 16 Dec 2026 15:44:52 +0100
+Message-ID: <20261216145339.495103712@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,47 +66,75 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
 
-commit 432dccc439e82c8cde4ba5e52f820ae356564229 upstream.
+commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
 
-lan966x-hwmon.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
-REGMAP_MMIO. The driver can therefore be enabled without the
-required register-transport implementation and fail to build.
+When determining the device details was reworked in commit 5e6c3454b405
+("net: can: Use device_get_match_data()") there was no replacement for
+the previous handling of non-of instantiated devices via the device's
+id_entry which then results in a NULL pointer exception. The only
+in-tree provider of such a device is arch/m68k/coldfire/device.c.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+Given the id_table only contains a single entry just hardcode the result
+of `platform_get_device_id(pdev)->driver_data` and drop the unused
+assignment to .driver_data from the table.
 
-The issue was found by our static-analysis tool and manually reviewed.
+While touching the id table, drop the unusual comma after the terminator
+entry.
 
-Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
+Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Link: https://patch.msgid.link/20261130132053.82864-1-hppiscas@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
+Cc: Vincent Mailhol <mailhol@kernel.org>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Marc Kleine-Budde <mkl@pengutronix.de>
+Cc: linux-can@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/Kconfig |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -981,7 +981,7 @@ config SENSORS_POWR1220
- config SENSORS_LAN966X
- 	tristate "Microchip LAN966x Hardware Monitoring"
- 	depends on SOC_LAN966 || COMPILE_TEST
--	select REGMAP
-+	select REGMAP_MMIO
- 	select POLYNOMIAL
- 	help
- 	  If you say yes here you get support for temperature monitoring
+--- a/drivers/net/can/flexcan/flexcan-core.c
++++ b/drivers/net/can/flexcan/flexcan-core.c
+@@ -2078,10 +2078,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
+ static const struct platform_device_id flexcan_id_table[] = {
+ 	{
+ 		.name = "flexcan-mcf5441x",
+-		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
+ 	}, {
+ 		/* sentinel */
+-	},
++	}
+ };
+ MODULE_DEVICE_TABLE(platform, flexcan_id_table);
+ 
+@@ -2149,6 +2148,15 @@ static int flexcan_probe(struct platform
+ 		return PTR_ERR(regs);
+ 
+ 	devtype_data = device_get_match_data(&pdev->dev);
++	if (!devtype_data)
++		/*
++		 * If the device was instantiated via the traditional platform
++		 * mechanisms (i.e. not by device tree), device_get_match_data()
++		 * returns NULL. The only remaining such device is mcf_flexcan0
++		 * (defined in arch/m68k/coldfire/device.c). Pick the right
++		 * device type for that.
++		 */
++		devtype_data = &fsl_mcf5441x_devtype_data;
+ 
+ 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
+ 	    !((devtype_data->quirks &
 
 
