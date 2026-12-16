@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442427;
-	b=fOxE0cTZZA635z6fvMYnufNeSF77hHC4vY94r+EbXoJtKX7mRGHyTn234h+ILkyvwmHK
-	 qXGfT0tOwtuGRekb0LOE9E5o8cjJbzQaILoK3jDjQ7MGcCjtPNomzXQKAvKuMXKpS/xzp
-	 yINgFeWUTc0Zt50i98d0bvsGz8iNVBYytObCEb41xsWIPc8f6/9uDuj+SghF5QMluTL16
-	 9OKJ0t1x+CZpeJ6bGsa7YpgLSR1WJfp56YIdQNRxYMGr1Sy4ETlQz4OLT5oR51RrCZ7tg
-	 Isse4Pqe7B5n5w/U6vRhAirK9FIOy1SO/6kWyXM3A5uVaHUllHDlS4yFMDn3jbcyn3Q==
+	t=1797442430;
+	b=4wy+I2Z+rW5gox1cJb/+g81HpEq5AQ1GDeX/OpurkPmhfUunZxrALOOy+HrPJ4s5yPUv
+	 1msQYuEBLUeuh5A2IUfdSek5ir4JP4dAVq4zdMdd/yQtNOz5MaaoYkZJXcg4gnKZObYIk
+	 Q3d/VK/iDW7ne1NAtA62CsES28owYa0zt18OTmXV5OQMTzMBcZZ+BCVZ/E7NSicSW9HAa
+	 uYUbYATp6LM0XngnHF+VplZtb45X1VnoVfDAVugRKuHycVAYd/dKW5NqEiyCyp7X3zTw+
+	 f+1NLNDwK8IBBOfAo9kBkf6avLPwOOJM9DDZM3n5vyuy0JaKoHNZJJpkRxAAASlWqVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eh18hCArE1AIZc5/HrPIY4+76p+WZspKc1PI0uIEoPw=;
-	b=AiTOLw+Txi/57uz1iSWghaOkYbqE83eBcfNQEOnYL7kZI5r/K0bSrloQ5ZwYHsEQqXS7
-	 s3pRqP1IfibiZdav1U6+tlOM2PrvDB84o235MUkpuVyLp5YMzahD49q4RWRJc094/UV32
-	 kjiAxy9bXBz2PWq5ZwEMhdYJx+eayEE9Xn5VkEfuG1EsjvwI90qDRtjuJYW7N0CW+QMMk
-	 oisjxXxVdFVMmbOo3nSgMaGiYZD0ArhuSMoAtzeL10pVx70YhgpzzRbSFfwoiqlY+9RwZ
-	 oXBu0LE5kKEdy82k4LxFn3U33icBPz4hPsG1Rx4VetEKueQ0bNcndb6NbTrD/DZsZtw==
+	bh=Vd93cLb4/o5T3Pj9H3aD3+J8DxHtu/oL4A6935b+TwE=;
+	b=Cuc2jwcEOiewp6J0/p5PRLDR/ARkcO8N1kq0XXeHyNsAXR26GKqoPeifoy9bEWtaepyV
+	 TO/DMSGzsMH8iFHhkWTSYaloUu492tkG6LafIkyiXzCJBnilqRbdDwy/3UiJNLuqu7m0/
+	 Ncs6Dt5sqgl0qp0xc7t6NJw7K/3cwhSr/d/WOl4r6+3p1xcL2QZ3eyeQ9DR3QTEv9OQ5s
+	 +uFIZxBxoiRP+Ec94hBCOz0gtPmwlw4DTqVJ3qh/QtoYMsW0tRqeLXtPmo+Bnrpo3O3jQ
+	 nt41lYbHfSbCQr2/PwsaEyPPbBlamasYTK6BHrCOUAo9GZsu6JrDRFh3XNndbuNlN4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIzymnT5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tu4LIXJL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C2A606A321;
-	Wed, 16 Dec 2026 17:33:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2780F606A321;
+	Wed, 16 Dec 2026 17:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cIzymnT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDAB11F00936;
-	Wed, 16 Dec 2026 17:33:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tu4LIXJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82C3B1F00936;
+	Wed, 16 Dec 2026 17:33:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442427;
-	bh=eh18hCArE1AIZc5/HrPIY4+76p+WZspKc1PI0uIEoPw=;
+	s=korg; t=1797442430;
+	bh=Vd93cLb4/o5T3Pj9H3aD3+J8DxHtu/oL4A6935b+TwE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cIzymnT5kyVD37O/O/XcwRxVQiG9aWeGQoclG+mVPorrRlc6mwx9ezJPO2hqf5LFE
-	 cDQdexqkE1xL6YLijGB0bJO0Ybe7+gDGLUdvreHwez0Z2prR2uvPI4S4xKVgqZmdmY
-	 nmDkYVDU/Ya42anzvpHG+1Q64PfJPYXNmpZnxV28=
+	b=Tu4LIXJLPTK9seAe2sYS+X0pL8EsmKSp78jYgLP/KM3FytZGi1l/6mq//aBFkDJ2Z
+	 TUYsQrO6Sim6ehEMlp+fH5Na45kS/eU8VIbhZbHuG7GiF+qpimzXnP/+Lc+EiGPlMO
+	 q6C8oCWcS12fKLKMj7GHrrsFd9j8gdbE88GycTgs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Alexander Mikhalitsyn <alex@amutable.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 032/631] net: dont leak pidfds through a short SO_PEERPIDFD optlen
-Date: Wed, 16 Dec 2026 15:43:28 +0100
-Message-ID: <20261216145254.785658150@linuxfoundation.org>
+Subject: [PATCH 6.6 006/631] mm/vmscan: flush deferred writable TLB entries before unlocking the folio
+Date: Wed, 16 Dec 2026 15:43:02 +0100
+Message-ID: <20261216145254.011088599@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -71,65 +71,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit fa827805a62967723f5a962da1849c627f8ad509 ]
+[ Upstream commit ca13678be3c2a07a903210d92c1ad8f4a9bf1c66 ]
 
-sk_getsockopt_peerpidfd() caps the caller's optlen at sizeof(int) but
-never checks that it is at least that large. sk_getsockopt() only
-rejects a negative optlen. So with an optlen of 0 to 3 we still
-allocate a pidfd via pidfd_prepare(), copy zero to three bytes of the
-fd number to userspace, write the short optlen back and then
-fd_install() the pidfd anyway.
+try_to_unmap() with TTU_BATCH_FLUSH transfers the PTE dirty bit to the
+folio and defers the TLB flush.
 
-getsockopt() reports success but the caller only got part of the fd
-number or none of it at all. It has no sane way to find out which fd it
-has to close and the pidfd stays in its file descriptor table until the
-process exits. Calling it in a loop fills up the table.
+Reclaim must flush the TLB before unlocking the folio, otherwise stale
+writable TLB entries might be left behind temporarily: writeback started
+by other mechanisms (e.g., fsync) will not find any mappings in
+folio_mkclean(), so it will neither write-protect nor flush anything.
 
-scm_pidfd_recv() deals with the same problem for SCM_PIDFD. Since
-put_cmsg() doesn't fail on truncation it checks the size of the control
-buffer itself and sets MSG_CTRUNC before it allocates a pidfd.
+A write through a stale TLB entry after the folio was cleaned gets lost
+once the folio is reclaimed.
 
-There's no point in handing out part of a file descriptor number. So
-fail with EINVAL if optlen is smaller than sizeof(int) before we
-prepare a pidfd. Since commit e10899b2a098 ("net: add
-SO_PEERPIDFD_THREAD to get a thread-specific pidfd") SO_PEERPIDFD and
-SO_PEERPIDFD_THREAD share the helper and the latter inherited the bug,
-so this fixes both.
+However, reclaim currently does not flush the TLB if the now-dirty folio
+does not get written back (e.g., gets activated or kept instead). Fix it
+by flushing right after try_to_unmap() if the folio is dirty, which makes
+the existing flush before pageout() unnecessary.
 
-Fixes: 7b26952a91cf ("net: core: add getsockopt SO_PEERPIDFD")
+For dirty page-cache folios that reclaim activates, we will now flush the
+TLB immediately after unmapping them instead of batching the flush, which
+is the right thing to do. Performance-wise, it shouldn't really matter
+much, because folios with dirty PTEs are usually young and reclaim won't
+even try to unmap them.
+
+Fixes: d950c9477d51 ("mm: defer flush of writable TLB entries")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-205984@kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261117-work-net-peerpidfd_short_optlen-v1-1-a93f56288501@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Moved the length check from sk_getsockopt_peerpidfd() into the inline SO_PEERPIDFD case in sk_getsockopt(). ]
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-2-e9e739ed14e0@kernel.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adjusted the deletion context to match the existing pageout(folio, mapping, &plug) call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/sock.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ mm/vmscan.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/net/core/sock.c b/net/core/sock.c
-index 698f51d86a9df..01539769fa2ba 100644
---- a/net/core/sock.c
-+++ b/net/core/sock.c
-@@ -1789,8 +1789,10 @@ int sk_getsockopt(struct sock *sk, int level, int optname,
- 		struct file *pidfd_file = NULL;
- 		int pidfd;
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index d099623bd3ceb..8c22e8d0b0ebb 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1958,6 +1958,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				flags |= TTU_SPLIT_HUGE_PMD;
  
--		if (len > sizeof(pidfd))
--			len = sizeof(pidfd);
-+		/* Userspace can't close a pidfd whose number it didn't get. */
-+		if (len < sizeof(pidfd))
-+			return -EINVAL;
-+		len = sizeof(pidfd);
+ 			try_to_unmap(folio, flags);
++			/*
++			 * Flush deferred writable TLB entries before we could
++			 * drop the folio lock and others could start writeback.
++			 */
++			if (folio_test_dirty(folio))
++				try_to_unmap_flush_dirty();
+ 			if (folio_mapped(folio)) {
+ 				stat->nr_unmap_fail += nr_pages;
+ 				if (!was_swapbacked &&
+@@ -2014,12 +2020,6 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			if (!sc->may_writepage)
+ 				goto keep_locked;
  
- 		spin_lock(&sk->sk_peer_lock);
- 		peer_pid = get_pid(sk->sk_peer_pid);
+-			/*
+-			 * Folio is dirty. Flush the TLB if a writable entry
+-			 * potentially exists to avoid CPU writes after I/O
+-			 * starts and then write it out here.
+-			 */
+-			try_to_unmap_flush_dirty();
+ 			switch (pageout(folio, mapping, &plug)) {
+ 			case PAGE_KEEP:
+ 				goto keep_locked;
 -- 
 2.53.0
 
