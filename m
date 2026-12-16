@@ -1,58 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445084;
-	b=rwLYcniw4ixONX+Ruob2puIEfMk8XVeo8GZDe3SXV4XDyv02cjgprgVVb3s5NNHTtj9w
-	 0LWQmrt/EAX0zH3BeUMe2ZJrwY+6fCYKQtVxTpSg3bQglNaXXiTwnYXJf44V9Z0Auh7gV
-	 SPdoq6bDhHFDHvXr5iilAmmLwLQwWhOC+4gI0XKS0x75XMudpRUN36BOPZDOlgsNSZS5L
-	 bYmk4rmifyR1MCE/D+e1a20+/b9N88KGzbJhai8Cr/YmtBWhkPQEIt201F3CepcF0yk2N
-	 2sy08uhBJGMobRxqyaZlAlIg2HCovk+CqMrvPC6d4tSNylN5kWzLPxSD2E1BL32Aikw==
+	t=1797445087;
+	b=kKgCj5/gLxRcYs174QUIwVDS0VaDfJFibB7IGmaPHrk0CnBNeqZj9cgypEGrAS0mxnRm
+	 TDYLjCQg7+TMuvZbXN0LYx53BNtLzmSVemJi69M7+CD8HN7fibaQ0bQDdEuJ4vFOYwTQd
+	 fgkGIyRK/JEcWb3Ju4okbj8hBk+l9bSx/r2AJXN24wtDxfcXY70xDjnALbY+NaHdQMK0P
+	 5RkU9RRhR60yiM7Sse1c62ZvKbjz1+4mK7S+kUOxpax46QM/Dzk6ivTAlpv3tdB8dH9uM
+	 DIZq7ROV13tTc/kplnVdHTF2AeTyRrevia8e7thvrOXsS8epskYhewx85Zw/Du8xyIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445087;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KsM3e9q3yh01g0b3vBxRynJ2sBfzq29ppAEx1CfBLYE=;
-	b=4Fah1+ubyiXD6qDPXBYbx+BMpYEvo740zwC1L7JyDBxqlvKAkzEaI4MsjLVtKyGUsjoo
-	 h2K3vLH9oxpfE9Gs8QgY6SS0adzVk3QhatwXmpd58nYaQam1e8EeDBJ4Se9AMB+2JMcZI
-	 423m0YychSQZIvprP93iWRCLRNqZIrzo9/BLKoBs00ukb3hxLxxizpWk9b9ZLRdHgs26T
-	 /GN/9uJTPbYCipFHsyx+JWi7fleFbhSewxzxTyCWQggeasevjDLegUyakUnEaS7WoNgLs
-	 lBQUTNZEJUVyB3QvmV4BAMkRbtlvXlGU4+Cjqa8aC9ZoCcSqqt6PBFpUWbibc1pbW4w==
+	bh=SW9oH7IDpYqMSxwPaq7hL1lZErlKgxZ2f4eyst/UksA=;
+	b=FPgf7v4i0QJrY1Q9f6lfw+QMhTlf4JNAMHupdAV+XjBkOGMnVh8C+Ru60bm/LQyCg+Mz
+	 +2uzvng74fcxDw85h6iqEno9phn+juA3/xlo3zZaRNRygiJlOLFemFL2SAZxAAgibpfbL
+	 4v3BzdXXFLjL63fJlh+LAc/W2hgvKSIq5YTnZnnVZOR+XKANVluthPukIEySlcui7nOKu
+	 MHfMDP3lJ4D2PsOBx6YS0mMA5asGt15UoarjBppx+eQM1EaEJxMeF+hcVIFhR+RtVd+zE
+	 OqZPAmmP40euVdHa9Wx911RnIa6ij+9BCcvi1f6So74JAGBgemEdZwZ72xwMo7ysDng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddCNViR6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOAUz8jf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37918606A322;
-	Wed, 16 Dec 2026 18:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 104F4606A31D;
+	Wed, 16 Dec 2026 18:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ddCNViR6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CAF31F00936;
-	Wed, 16 Dec 2026 18:18:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOAUz8jf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D1871F00936;
+	Wed, 16 Dec 2026 18:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445084;
-	bh=KsM3e9q3yh01g0b3vBxRynJ2sBfzq29ppAEx1CfBLYE=;
+	s=korg; t=1797445086;
+	bh=SW9oH7IDpYqMSxwPaq7hL1lZErlKgxZ2f4eyst/UksA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ddCNViR6oeWSurFg7+TdYJkkZMHFRq3QUhkhB0s375CiRHKe9oO3iguoRSCV+BVP5
-	 Ots0FLRGtntwe5D+6fzU5pJwOI4dvzdAb9OWWSEmtmcWV5tFGyHnUGjJT3m5fO4Llq
-	 tL2dx/5ex5KRgN95f6wnbkbQWdK50tfoRdmOV9iI=
+	b=rOAUz8jfCIuZHwzNsKA1bc1e2b1ZhAwQpYx4zLwU6qgxv/hrykKeiIPBqQKr5Kks3
+	 jw9CNF0sN5KMqdW+fCfx7FsE9d0SkGaTlwVebuXhU7kEC7Um1DO8SMx4DtX/IeVDgm
+	 84rY8oNbPE9iYHMzJEs/oQCy2z2hKDsq1YaUlHY0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Teodorescu <fane@google.com>,
-	Chris Mason <mason@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Jim Mattson <jmattson@google.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Sean Christopherson <seanjc@google.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 334/540] x86/fpu: Ensure guest FPU is resident in hardware when updating actual XFD MSR
-Date: Wed, 16 Dec 2026 15:49:51 +0100
-Message-ID: <20261216145255.536010278@linuxfoundation.org>
+Subject: [PATCH 6.1 335/540] PCI: Move pci_read_bridge_windows() below individual window accessors
+Date: Wed, 16 Dec 2026 15:49:52 +0100
+Message-ID: <20261216145255.564545183@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -74,116 +67,141 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sean Christopherson <seanjc@google.com>
+From: Bjorn Helgaas <bhelgaas@google.com>
 
-[ Upstream commit 98d7c3da6a83babc4b209656411adde144ba9ece ]
+[ Upstream commit 6f32099a91720b6d91da961858d48173f01a729d ]
 
-When updating a guest FPU's XFD, ensure the guest FPU state is resident in
-hardware.  Failure to do so means updating XFD may effectively clobber XFD,
-and in the worst case scenario can lead to an #NM due to failing to update
-XFD.  Specifically, if the guest FPU is in-use (associated with the current
-task) and the current task has TIF_NEED_FPU_LOAD, then lock and load the
-task's FPU regs.
+Move pci_read_bridge_windows() below the functions that read the I/O,
+memory, and prefetchable memory windows, so pci_read_bridge_windows() can
+use them in the future.  No functional change intended.
 
-The underlying issue is that TIF_NEED_FPU_LOAD doesn't actually mean the
-FPU isn't resident in hardware, it only says the FPU *might* not be resident
-in hardware and *may* need a reload.  E.g. if the current task was tagged
-with TIF_NEED_FPU_LOAD by switch_fpu(), but never evicted from hardware,
-then KVM's call to switch_fpu_return() will elide the xfd_update_state()
-call (and the XRSTOR) due to the FPU being valid, and run the vCPU with a
-stale XFD.
-
-E.g. on a single pCPU 'A', timeshared by two vCPUs:
-
-  vcpu0 / fpu0                          vcpu1 / fpu1
-                                        TIF_NEED_FPU_LOAD = 1
-                                        <schedules out>
-  dirty TMM0 (XINUSE[18] == 1)
-  wrmsr(MSR_IA32_XFD, 0x40000)
-  fpu_sync_guest_vmexit_xfd_state()
-  <schedules out>
-  TIF_NEED_FPU_LOAD = 1 (switch_fpu())
-  fpu_fpregs_owner_ctx = fpu0
-  fpu0->last_cpu = A
-                                        <schedules in>
-                                        fpu_update_guest_xfd(fpu1, 0)
-                                        wrmsrq(MSR_IA32_XFD, 0)
-  fpregs_state_valid() == true
-  |
-  -> switch_fpu_return() skips
-     restore_fpregs_from_fpstate() and
-     xfd_update_state()
-
-  fpu_swap_kvm_fpstate() (exit to user)
-  |
-  -> fpu0->regs.xsave.header.xfeatures
-     is saved with XSTATE_BV[18] = 1
-
-  fpu_swap_kvm_fpstate() (entry from user)
-  |
-  -> restore_fpregs_from_fpstate() => #NM
-
-Alternatively, fpu_update_guest_xfd() could skip xfd_update_state() *and*
-force an invalidation of the current FPU (set last_cpu = -1) to ensure the
-correct XFD is loaded when doing switch_fpu_return().  However, that gets
-all kinds of convoluted, and emulating an XFD write with TIF_NEED_FPU_LOAD=1
-is very uncommon, and in all likelihood the guest FPU is going to be loaded
-into hardware in the near future anyways, i.e. avoiding (maybe) loading the
-guest FPU buys nothing but complexity.
-
-Fixes: b45f72177594 ("x86/fpu: Clear XSTATE_BV[i] in guest XSAVE state whenever XFD[i]=1")
-Cc: stable@vger.kernel.org
-Reported-by: Stefan Teodorescu <fane@google.com>
-Suggested-by: Stefan Teodorescu <fane@google.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Suggested-by: Chris Mason <mason@kernel.org>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>
-Cc: David Woodhouse <dwmw2@infradead.org>
-Cc: Jim Mattson <jmattson@google.com>
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261119001506.64568-4-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Stable-dep-of: c5f687cb477c ("PCI: Cache bridge firmware secondary bus number")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/fpu/core.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ drivers/pci/probe.c | 102 ++++++++++++++++++++++----------------------
+ 1 file changed, 51 insertions(+), 51 deletions(-)
 
-diff --git a/arch/x86/kernel/fpu/core.c b/arch/x86/kernel/fpu/core.c
-index f1cc4ef2731ed..2780e2d7ce210 100644
---- a/arch/x86/kernel/fpu/core.c
-+++ b/arch/x86/kernel/fpu/core.c
-@@ -319,19 +319,18 @@ void fpu_update_guest_xfd(struct fpu_guest *guest_fpu, u64 xfd)
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index f8ed6763dbc25..d576c9933a922 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -343,57 +343,6 @@ static void pci_read_bases(struct pci_dev *dev, unsigned int howmany, int rom)
  	}
- 
- 	/*
--	 * If the guest's FPU state is in hardware, just update XFD: the XSAVE
--	 * in fpu_swap_kvm_fpstate will clear XSTATE_BV[i] whenever XFD[i]=1.
--	 *
--	 * If however the guest's FPU state is NOT resident in hardware, clear
--	 * disabled components in XSTATE_BV now, or a subsequent XRSTOR will
--	 * attempt to load disabled components and generate #NM _in the host_.
-+	 * If the guest's FPU state is in-use, then ensure the state is resident
-+	 * in hardware and simply update XFD.  The guest is responsible for
-+	 * clearing disabled components when doing its own XRSTOR operations,
-+	 * and the XSAVE in fpu_swap_kvm_fpstate() when putting the guest FPU
-+	 * will clear XSTATE_BV[i] whenever XFD[i]=1.
-+	 */
-+	fpregs_lock_and_load();
-+	/*
-+	 * Update XFD *after* loading FPU state, otherwise XRSTOR would try to
-+	 * load XSTATE saved with the old XFD, but using the new XFD.
- 	 */
--	fpregs_lock();
- 	fpstate->xfd = xfd;
--
--	if (xfd && test_thread_flag(TIF_NEED_FPU_LOAD))
--		fpstate->regs.xsave.header.xfeatures &= ~xfd;
--
- 	xfd_update_state(fpstate);
- 	fpregs_unlock();
  }
+ 
+-static void pci_read_bridge_windows(struct pci_dev *bridge)
+-{
+-	u16 io;
+-	u32 pmem, tmp;
+-
+-	pci_read_config_word(bridge, PCI_IO_BASE, &io);
+-	if (!io) {
+-		pci_write_config_word(bridge, PCI_IO_BASE, 0xe0f0);
+-		pci_read_config_word(bridge, PCI_IO_BASE, &io);
+-		pci_write_config_word(bridge, PCI_IO_BASE, 0x0);
+-	}
+-	if (io)
+-		bridge->io_window = 1;
+-
+-	/*
+-	 * DECchip 21050 pass 2 errata: the bridge may miss an address
+-	 * disconnect boundary by one PCI data phase.  Workaround: do not
+-	 * use prefetching on this device.
+-	 */
+-	if (bridge->vendor == PCI_VENDOR_ID_DEC && bridge->device == 0x0001)
+-		return;
+-
+-	pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
+-	if (!pmem) {
+-		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE,
+-					       0xffe0fff0);
+-		pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
+-		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE, 0x0);
+-	}
+-	if (!pmem)
+-		return;
+-
+-	bridge->pref_window = 1;
+-
+-	if ((pmem & PCI_PREF_RANGE_TYPE_MASK) == PCI_PREF_RANGE_TYPE_64) {
+-
+-		/*
+-		 * Bridge claims to have a 64-bit prefetchable memory
+-		 * window; verify that the upper bits are actually
+-		 * writable.
+-		 */
+-		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &pmem);
+-		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32,
+-				       0xffffffff);
+-		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &tmp);
+-		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32, pmem);
+-		if (tmp)
+-			bridge->pref_64_window = 1;
+-	}
+-}
+-
+ static void pci_read_bridge_io(struct pci_bus *child)
+ {
+ 	struct pci_dev *dev = child->self;
+@@ -509,6 +458,57 @@ static void pci_read_bridge_mmio_pref(struct pci_bus *child)
+ 	}
+ }
+ 
++static void pci_read_bridge_windows(struct pci_dev *bridge)
++{
++	u16 io;
++	u32 pmem, tmp;
++
++	pci_read_config_word(bridge, PCI_IO_BASE, &io);
++	if (!io) {
++		pci_write_config_word(bridge, PCI_IO_BASE, 0xe0f0);
++		pci_read_config_word(bridge, PCI_IO_BASE, &io);
++		pci_write_config_word(bridge, PCI_IO_BASE, 0x0);
++	}
++	if (io)
++		bridge->io_window = 1;
++
++	/*
++	 * DECchip 21050 pass 2 errata: the bridge may miss an address
++	 * disconnect boundary by one PCI data phase.  Workaround: do not
++	 * use prefetching on this device.
++	 */
++	if (bridge->vendor == PCI_VENDOR_ID_DEC && bridge->device == 0x0001)
++		return;
++
++	pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
++	if (!pmem) {
++		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE,
++					       0xffe0fff0);
++		pci_read_config_dword(bridge, PCI_PREF_MEMORY_BASE, &pmem);
++		pci_write_config_dword(bridge, PCI_PREF_MEMORY_BASE, 0x0);
++	}
++	if (!pmem)
++		return;
++
++	bridge->pref_window = 1;
++
++	if ((pmem & PCI_PREF_RANGE_TYPE_MASK) == PCI_PREF_RANGE_TYPE_64) {
++
++		/*
++		 * Bridge claims to have a 64-bit prefetchable memory
++		 * window; verify that the upper bits are actually
++		 * writable.
++		 */
++		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &pmem);
++		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32,
++				       0xffffffff);
++		pci_read_config_dword(bridge, PCI_PREF_BASE_UPPER32, &tmp);
++		pci_write_config_dword(bridge, PCI_PREF_BASE_UPPER32, pmem);
++		if (tmp)
++			bridge->pref_64_window = 1;
++	}
++}
++
+ void pci_read_bridge_bases(struct pci_bus *child)
+ {
+ 	struct pci_dev *dev = child->self;
 -- 
 2.53.0
 
