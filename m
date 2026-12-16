@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435354;
-	b=U0Bd5s0me739kYbWfkiGeiefgW91eZzhc3a/V5Gw4/MC8voSXeNjx32lRlGzWgNN5+mW
-	 /DR2d7ffde418whfKluH4uZFZwHkQwM+2QwHnReP0XY/yIBc5qfUWD2rrXXBNX92vyJvp
-	 +FK/fDooIH6RBawB0vdv9O310mX7dze8FFerjrwQID6r+hrjJ3ICHvwCb0lkGLrLi2DVR
-	 nNA6ONKwtv1vwXapXzrjeVcoftbJo3oUiJIKze/ASp+tHl5pvVFl4YN4UNB23Aii44T2c
-	 7R4CW6xVzfSEshEkrMSoDi9H92JD6phen130+NP19AW+EfUd36wFVftZAtTiYO+raUg==
+	t=1797435357;
+	b=ZPuy9SKY52H83yUSau8daWyL9545TICe4pRIGznravaCw8uacQh2cEWJ9S2D/ch4m8f9
+	 Kk1LMxn1YBr4gaaD5G0hisIUJop5nz93b4XW+3c3CKN+M5wisiysG4q755mok4Z3ttF7F
+	 7ilnaObtOjxSje3vczQSPPYXPMjmbO/sirpHf7Cy+nC9bHH5koPfF2LwfLqc0KcUgNGSq
+	 A4rvlJSQw+zQGJkbDy6BG+282lLnRqtvrWRVQNsLpJmv9wVFoZdbbMHY0BdwHWXp2Y2NK
+	 j71Ax7XvFdgnPXWpu2WbIcYynF44LPVkAh3X0wtdF1mwFKe/d7hTUto5w81SSESWMIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435357;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LPo0cu2QIZNUKuhUTcag/9o94ODUq7kEluLeg77vf3c=;
-	b=HVOI1SYGF92tzU4jSZa6ekVJbfiD0HNN3km6iGQat8TGXfjn7N9ayWPxcqDCNIDZi91w
-	 vZrUbvH8PYItsS08KyldwE6d5dU1PgyvTKf7Y13hMCdy7CHS3zMkrM3lkDH8fzGq04OdT
-	 nXf9UEFYvZPfM/HDmLGKoMks/cGdGXL6SiMzu72VW0EOQ87ElgecwLKkDSRtiw+3Oniq3
-	 MkWiImjd1z1dBVC8z8F6T/zGplPEpM1VrbPVxXtd3Y859miqr5V/B8u2wl7XmOtZVAQGU
-	 kPygmJkKsX/WxPzrUqdSi7rk39tya6hXvffaZJehnuQb4aGC/MZhN9/Kdasiv4LdyRw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BBn2w3oVeKySko75PTw9lBmPNsXWkBMzwpdKFz+vaio=;
+	b=ax3IhTN3wWXe62O5APUo94NAcdu4M7eHbc9aAFbiTim81snQGKoHlHGoMRIiMvQT84HR
+	 IO6auwKECz/lEtbtzNLoLHo5LzHUdTc67a+Qqz6tDk7bp9AilvLlZacx7PTS+OtfYB34W
+	 j1WOfPFjzIpGpuD39Um6OjK8wDKdz7942KE2akXmGj4vIjxNrfZdHIR0H8NprEwrFvDWX
+	 PRoU82eRDXOXoG+GuP2psqF7pMBfccWZtr9kL72Sk8gWw6450Z4L9HOLAxUpUo8cQXKmR
+	 y9Y4Uxrp9SNVGkYkAmf9mapAai67n1aYjBMKfuJ0jzQm4Czm49y4yAkczdoztG6pO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y41PPbmU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xg3ErOpg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4169606A31D;
-	Wed, 16 Dec 2026 15:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCAA606A31D;
+	Wed, 16 Dec 2026 15:35:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y41PPbmU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 056D11F00936;
-	Wed, 16 Dec 2026 15:35:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xg3ErOpg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BACBD1F00936;
+	Wed, 16 Dec 2026 15:35:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435354;
-	bh=LPo0cu2QIZNUKuhUTcag/9o94ODUq7kEluLeg77vf3c=;
+	s=korg; t=1797435357;
+	bh=BBn2w3oVeKySko75PTw9lBmPNsXWkBMzwpdKFz+vaio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y41PPbmUUMEQcqdOEK4F23k2ZHeFkEAiloHJZYD0oE82gonFw92FqM/Hgs7CjzZSE
-	 5QzuTROaoXz5fI/Infz6C+axswxudtRJGF74rjlwqd7REy1vHY1aOXmFAbY42mYQ4H
-	 BskbOtNIZRkUZB6Yzc0mxnU23qgIJNKmxaiMb3zo=
+	b=Xg3ErOpgwS0RZ2H7NiMm8h5vPbSUu8nQF+Q9WXlmL+777lfnD87xD4CFTI10UTGse
+	 Cijswrg1ejGoCcjKr5L0fqIRr7ACmc71ZshiqBsKySKrtJ3lhJXNWMJn3YDmWh1A9X
+	 9WnXeaA63rnkvl8yBEEeeBbdRBz9jRus0MzmVWuc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jani Nikula <jani.nikula@intel.com>,
-	Mika Kahola <mika.kahola@intel.com>,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 7.3 0671/1124] drm/i915/psr: Adjust Xiaomi Book Pro 14 2026 psr2 disable quirk
-Date: Wed, 16 Dec 2026 15:46:52 +0100
-Message-ID: <20261216145359.510824830@linuxfoundation.org>
+	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
+	Matthew Auld <matthew.william.auld@gmail.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Subject: [PATCH 7.3 0672/1124] drm/i915: Reject relocation writes to RO userptr
+Date: Wed, 16 Dec 2026 15:46:53 +0100
+Message-ID: <20261216145359.539473880@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,44 +66,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jouni Högander <jouni.hogander@intel.com>
+From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 
-commit b03f2f48069e9a62176e82f732c5645b5e0ced9c upstream.
+commit 236c9d89ca546c554ba19ee5b2caa66ec236b0b1 upstream.
 
-We want to apply psr2 disable quirk on  Xiaomi Book Pro 14 2026 with
-differing device ID.
+Read-only userptr BOs shouldn't be allowed to have relocation
+addresses written back to them. Enforce that.
 
-Fixes: 5e79af5db00b ("drm/i915/psr: Disable PSR2 on Xiaomi Book Pro 14 2026 as a quirk")
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9575
-Cc: Jani Nikula <jani.nikula@intel.com>
-Cc: Mika Kahola <mika.kahola@intel.com>
-Cc: <stable@vger.kernel.org> # v7.2+
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Reviewed-by: Mika Kahola <mika.kahola@intel.com>
-Link: https://patch.msgid.link/20261118110220.77370-1-jouni.hogander@intel.com
-(cherry picked from commit 5bb277d94021fc6d19934a11d79333b996213fb1)
+The relocation slow path where this could have happened has been
+in place, reverted and then re-introduced. GPU relocations path
+protected against this via ppGTT flags was also reverted at point.
+
+There's no legimate use-case for this, so instead of trying to track
+which kernel versions were impacted and which not, just outright
+reject with EFAULT on all kernels with RO userptr support.
+
+Reported-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+Fixes: 0b100760e3e8 ("drm/i915/userptr: Enable read-only support on gen8+")
+Cc: <stable@vger.kernel.org> # v4.19+
+Cc: Matthew Auld <matthew.william.auld@gmail.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Tvrtko Ursulin <tursulin@ursulin.net>
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Tested-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+Link: https://patch.msgid.link/20261126094444.52858-1-joonas.lahtinen@linux.intel.com
+(cherry picked from commit 52d8717d2afd46db583674b1743797f9ddfc5e95)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_quirks.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/gpu/drm/i915/display/intel_quirks.c
-+++ b/drivers/gpu/drm/i915/display/intel_quirks.c
-@@ -270,6 +270,7 @@ static struct intel_quirk intel_quirks[]
+--- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
+@@ -511,6 +511,10 @@ eb_validate_vma(struct i915_execbuffer *
+ 	if (unlikely(entry->flags & eb->invalid_flags))
+ 		return -EINVAL;
  
- 	/* Xiaomi Book Pro 14 2026 */
- 	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
-+	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
- };
- 
- static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
++	if (unlikely(i915_gem_object_is_readonly(vma->obj) &&
++		     entry->relocation_count))
++		return -EFAULT;
++
+ 	if (unlikely(entry->alignment &&
+ 		     !is_power_of_2_u64(entry->alignment)))
+ 		return -EINVAL;
 
 
