@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437975;
-	b=RPeepV/w/E41/GcMssuer9Z4h7ELN2fWL5MSm0tEVdhL8vuD1Q54h8itcfn6x1F7f6rU
-	 PffmhBM7USwz9+MJH8CHqy4nydIFdV+FFbpjS1Klnu8sVhF87BNIQg0M2QcPy/MQDiSu6
-	 DbYs0HdFKQ4mUzsj1w8tcjeVan3ubBojWOqnTCkbVgOfK/jiueW7TcgZmJ8Fc0IWsd92A
-	 32dJTen0MhuFQiKTz979aHqlVjfhva/clBYgMJR/vsN1+yPL1f+OTdjEZo0hZLOh4sO/M
-	 EEdRKABsHG0hFSGNgF2sjt3qIs0L1a15O7b6kUf/ChwN+emEVnhNLh90ts/c2q0RE5A==
+	t=1797437978;
+	b=qCB5pwk63gtlCOghlbDHxfAtWE8T2mp8udNEk4wU3bu+bi7SmrUqjClYpd58iOTQfn0c
+	 2VnQAuqPRvef4GEMYJUG8lpkXag13FCJuWJQuLW5hegs92WS9QJhk2xZ3FEXoux2EyWs8
+	 0swyv35Pv0bzaUCt0s980IABDufA398raOdpLyH8fY39EkSVZciCPUU1umq7n8g5NIDKT
+	 SvgzdKvf6wUE0BYDHLfWom0zMaCyU6uTAwuPAH2SYLrfKnVzuE1o0hE2litmUoPhVxfuq
+	 5NcW1WezpbZFxaL5EnTqZSv9ODe4ConlD7ec62RWg2jhT/PyE4+RgsQIhnFBAY1Nt+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TG8eFrouIMz4mbbcvd5STQwKHw1RbQRYTFSyndD3w8g=;
-	b=drvoymgIp3GcEN2SLf6tFED6QN0mcOjGsAgIwnBXrp3vJ+XhGDdFA3mAyXwwmijnnJqe
-	 0kgZIbXQg8eK9mN8MhX2GkoNELRLfQGiD97mSrp8Kf9RvItCI/RfUiWsABZERYZwYCS8r
-	 SG61luT7B3hlUEeRSRuxcK1C6lMkoNHJMbLOZyaavn3vux+ScGWpBUJje3zmjwo2QKsK8
-	 IY/Exjtg/G5EmPG79tutrwYvmUyAAIrxIOA4F+9RAfXprQPch0NBCu16+5CfhZX50cBuI
-	 FzX8H/rG9BT+a0kL5jrd5LVO/Yl7yUhVOtdBOAeRagjKdQD95hWNvyjmKajkmJ+GnLw==
+	bh=QK9QXcdpTSQKaKzH2GIGLyvuyQYbXCSdcuiW4OubuW4=;
+	b=HB30JqlDN6RIKdgNjagroYzXn7RO7Qkx71+M4IqIJbl+u+ZeKBPYf+9jP9/RyisMCSQn
+	 ZszA8F2bPMvLvxObH7pXMfxaNK8ue8oa18eve70u190DnPLo11GEidHLGnKaLXKvSMrbt
+	 f1VTJfEfAB1o+A2sNQH+D2y2cbbsaxn/6TxAyuH3nUQkL1k3LqDrZaGlXUWf/uyrqRIGn
+	 A8PTu9/7U3mzmVMmOX5lWXkLXuD5uCKMgEbyEyFEM7jSH2gfcC6kRTEJLsw74D6KAWKwy
+	 ywMIAkEIOtK/Ya0mIaG2ksUWAls9tSZMJydbjZL/p5W3r6vbfXDNa3/nf0akbNtc2MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dyRqWy5z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05SoM3a3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCD2606A31D;
-	Wed, 16 Dec 2026 16:19:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E0B606A31D;
+	Wed, 16 Dec 2026 16:19:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dyRqWy5z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 308B91F01565;
-	Wed, 16 Dec 2026 16:19:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05SoM3a3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4121F01562;
+	Wed, 16 Dec 2026 16:19:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437975;
-	bh=TG8eFrouIMz4mbbcvd5STQwKHw1RbQRYTFSyndD3w8g=;
+	s=korg; t=1797437978;
+	bh=QK9QXcdpTSQKaKzH2GIGLyvuyQYbXCSdcuiW4OubuW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dyRqWy5zWOyX8ibcyLboNcKbYknADME3aEfErOzoYgladVc0lFpdfit9R7a4Ji/u5
-	 RN+JtVu9JVORiyDrHioJq3pUwAsHebc0I9gFQgp1xVcF2EJSOJTcOu4WJiLrTbYFyS
-	 PWnH5RebFY/tY02UVkjE+cMhVSJa390B49F2LARw=
+	b=05SoM3a3zlaKN3pazenGTm6LUZ7QuLqwm2bLS7hhROHr4T9kOYNAOgzPxHYlwQXST
+	 hxhMTFnrXLrCQ8qPq9bYdqGkHogvwvxsSROKZ9jfIPFPErrUjcMkFE5w0Mad0q5d4Q
+	 PavMhirDZvIM/8r2SJR1e2Z13lxRZRHkpBJN7wOk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tomasz Figa <tfiga@chromium.org>,
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	kernel test robot <lkp@intel.com>,
+	Vincent Donnefort <vdonnefort@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 176/986] media: videobuf2: Fix dma_buf reference leak on __prepare_dmabuf() error path
-Date: Wed, 16 Dec 2026 15:40:35 +0100
-Message-ID: <20261216145333.743088760@linuxfoundation.org>
+Subject: [PATCH 6.18 177/986] tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
+Date: Wed, 16 Dec 2026 15:40:36 +0100
+Message-ID: <20261216145333.763809951@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,73 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tomasz Figa <tfiga@chromium.org>
+From: Vincent Donnefort <vdonnefort@google.com>
 
-[ Upstream commit 53cd6d2839785e258b207927de350c82f28a8a51 ]
+[ Upstream commit a7d4471f85bf2a01dc6f1c21c6eef79014b7c75d ]
 
-In __prepare_dmabuf(), the initial validation loop calls dma_buf_get()
-for every plane and stores the references in the local planes[] array.
-When reacquired is true, ownership of each plane's dma_buf reference is
-transferred to vb->planes[] only after either deduplicating an existing
-attachment or succeeding in attach_dmabuf().
+TRACE_MAKE_SYSTEM_STR() defines TRACE_SYSTEM_STRING[] whenever
+<trace/define_trace.h> includes <trace/trace_events.h>, but only
+DECLARE_EVENT_CLASS(), TRACE_DEFINE_ENUM(), and TRACE_DEFINE_SIZEOF()
+reference it. Headers with only DECLARE_TRACE() leave it unreferenced
+and trigger "defined but not used". Mark TRACE_SYSTEM_STRING[]
+__maybe_unused.
 
-However, if attach_dmabuf() or map_dmabuf() fails, execution jumps to
-err_put_vb2_buf, bypassing err_put_planes. Because
-__vb2_plane_dmabuf_put() skips any plane with a NULL mem_priv, the
-dma_buf references held in planes[] for the failing plane (when
-attach_dmabuf() fails) and all subsequent unacquired planes are never
-released.
-
-Clear planes[plane].dbuf once ownership transfers to vb->planes[plane]
-and jump to err_put_planes on attach_dmabuf() and map_dmabuf() failures
-so all remaining unacquired dma_buf references are released.
-
-Fixes: 95af7c00f35b ("media: videobuf2-core: release all planes first in __prepare_dmabuf()")
-Signed-off-by: Tomasz Figa <tfiga@chromium.org>
-Message-ID: <20261111083102.1288423-3-tfiga@chromium.org>
-Signed-off-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Link: https://patch.msgid.link/20261210180542.276431-3-vdonnefort@google.com
+Fixes: acd388fd3af3 ("tracing: Give system name a pointer")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/20261209140231.8CZpEHiw-lkp@intel.com/
+Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/common/videobuf2/videobuf2-core.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ include/trace/stages/init.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
-index 635e727017d18..b8b87a8fdee6a 100644
---- a/drivers/media/common/videobuf2/videobuf2-core.c
-+++ b/drivers/media/common/videobuf2/videobuf2-core.c
-@@ -1449,6 +1449,8 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
- 					vb->planes[plane].dbuf_duplicated = true;
- 					vb->planes[plane].dbuf = vb->planes[i].dbuf;
- 					vb->planes[plane].mem_priv = vb->planes[i].mem_priv;
-+					/* Reference transferred to vb->planes[plane] */
-+					planes[plane].dbuf = NULL;
- 					break;
- 				}
- 			}
-@@ -1476,11 +1478,13 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
- 			if (IS_ERR(mem_priv)) {
- 				dprintk(q, 1, "failed to attach dmabuf\n");
- 				ret = PTR_ERR(mem_priv);
--				goto err_put_vb2_buf;
-+				goto err_put_planes;
- 			}
+diff --git a/include/trace/stages/init.h b/include/trace/stages/init.h
+index 000bcfc8dd2e7..13176d7c19544 100644
+--- a/include/trace/stages/init.h
++++ b/include/trace/stages/init.h
+@@ -4,8 +4,8 @@
  
- 			vb->planes[plane].dbuf = planes[plane].dbuf;
- 			vb->planes[plane].mem_priv = mem_priv;
-+			/* Reference transferred to vb->planes[plane] */
-+			planes[plane].dbuf = NULL;
+ #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
  
- 			/*
- 			 * This pins the buffer(s) with dma_buf_map_attachment()). It's done
-@@ -1491,7 +1495,7 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
- 			if (ret) {
- 				dprintk(q, 1, "failed to map dmabuf for plane %d\n",
- 					plane);
--				goto err_put_vb2_buf;
-+				goto err_put_planes;
- 			}
- 			vb->planes[plane].dbuf_mapped = 1;
- 		}
+-#define TRACE_MAKE_SYSTEM_STR()				\
+-	static const char TRACE_SYSTEM_STRING[] =	\
++#define TRACE_MAKE_SYSTEM_STR()					\
++	static const char __maybe_unused TRACE_SYSTEM_STRING[] = \
+ 		__stringify(TRACE_SYSTEM)
+ 
+ TRACE_MAKE_SYSTEM_STR();
 -- 
 2.53.0
 
