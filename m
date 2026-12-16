@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441491;
-	b=RUf7Hskblg9vxhNCBSDqV4Olw0bUZawD5F1WndUJkFt+/V33cxz5ojOtoUzRFQfUogeH
-	 WlZhH/3h61KWxtAkVfkTe+1BpkX30yMI65GqZmKC5NigGPfbpd7qJdi5fWvAmloEY6PKA
-	 PSAF9lXJV4D/IKu3DpTztYl7iq1HpsP2VOant6taaXRPvThghbgYbdyfv/a6ZkMIN7k4X
-	 Sc2rlcL9zq4pNcCeynnuqjvBtVuICQpOi/s7dhUSdJksHmN5ingX3ypWezF6otzv1UiPT
-	 SLGBucu/VaGbJJEzFIQQRMwtowpxgkki5hkgR/Wo0vqCtmM/m/QArEF1QMzo1rtSQpA==
+	t=1797441494;
+	b=oa5l54WiwP6/U0+NmQL9kLWe3UgoqTDKOJYsXlOWKE0eJAUrMfd0B70mZL1khuK9zyXo
+	 waY1CzJIA1I4jd4EUyw7Dwa9tXW8OGsgR3+Xt7IakuWfFUmQpPw38Wwfr8TD6FtcOKp9N
+	 Q3i9BAqFmpipq/m2+yX3Sv5pZ/SKh+qRoJZH86B5uq8Yil+aEvslOP9A6T5GwidvAXbF3
+	 6g2i2+knREzsePo2xDBrUnwMT4IjrIojcl2fBn1/MBWtsuy2vCsKdc5HgiDiaWtauxUrc
+	 EY68gK0VceAocZhNeN5tgpqnIOut7khCkOFnMru976Zo5nNHFQ9sWvMIc0+l8c6hrMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441494;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QM6G5qDcLmcEhj12ymZedI0UiAJ/OnyvSXVc3bYwxEI=;
-	b=zucjgTSuCsvpqi3ue8qoCcOkXkQeb3OGOOuhNXsLsIuo6OTt2RE39ojlMTUcfYwsx9IN
-	 w9FkKH3ihUUIGvo/thTmB+Gw5bVTPftEDimEsjGAF5ds7AM2oK5kl+HzhexpEbTbnPCpp
-	 edmQmKzZsDyzEkjeN01RiGqcA9cN2RIzEVoFODByhkrG4/7hZYB6RG5RvtpxhCSS1wLqk
-	 DggqTGK+RK24phC+izE4c7quETWKipAdkgS0uZ/Hyi8hYWWev2avAGiZ2AntrxllQlDci
-	 C7sPhrh2jJiqkq0O91E7+1qthdbhP/K+eptK8lqyafqVwiNnjsYcbiclntSZy5PrTrw==
+	bh=ndzsDb8FZwBQ5MabNPgwMjyNuLkGUABd+2HXpZxlF1A=;
+	b=aitP7W5jXK+RPxIzCcJ+0VOjMIANBUjPRbk7q8YvbHMoHpA9FfuYqDRCKeYv+zi5h1E+
+	 MzZFdSuwPrGfAsHditPKMQ8Q9WdCaTGh1oifqRLIOCdmNaoDv/qIbsoN7jW0zGJGOuwG1
+	 EcyzSSgO++U4lgT4Tv3qt4+5tV2SBDwZSy6XBp6ddNXEDfWPG/R7cmLw3bX5AnXOzbbQp
+	 2uGwRRm/fdWJJf8VEQSKtK3VhOkM5lRC1qpfadIlFFfFPDfWBcCYpYgmyaUX0Ord7iQ2u
+	 0rLBplmg0Z+s25g1W2uisaHTvRF3h1J4R8zRNYdMN9UwdvXCQpRpqrxVq2/f8r8Xi5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P47Y0haS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f6QeaSBT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7E2606A321;
-	Wed, 16 Dec 2026 17:18:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CA94606A31D;
+	Wed, 16 Dec 2026 17:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P47Y0haS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E1B41F00936;
-	Wed, 16 Dec 2026 17:18:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f6QeaSBT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 575191F01562;
+	Wed, 16 Dec 2026 17:18:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441491;
-	bh=QM6G5qDcLmcEhj12ymZedI0UiAJ/OnyvSXVc3bYwxEI=;
+	s=korg; t=1797441493;
+	bh=ndzsDb8FZwBQ5MabNPgwMjyNuLkGUABd+2HXpZxlF1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P47Y0haSkCXOO7lMyXyBh0okLkVi9aj1QxeOe3VdmLSXwVksfASTbBWpzPMIlPXmN
-	 uhf2NE2O1sdmGRSMs+xc1Yl7Svsq7jXUyYv3RS3F6INSy4QrTqrLIiRle8Uo3IiZW+
-	 Qe2IGq4fqhNbknlcRBAM9BQniQkgwulxwcCI/UwA=
+	b=f6QeaSBTGzarfbq0Y2w4Qr6CSWyPrsugqLPcLaBBJ7lyDpPNB40sywSX3fQlRIvwV
+	 QG/LhART2i0grh6IpzgsqrQgaY08kQ5n5bP7qxjcEmKvokwlLbth8r12BPMyBNgMUc
+	 6Byp1Cx2smOAnzVf5GM5vewvdXVzc0JDQv0sZKJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.12 444/747] gpio: tps6586x: Fix firmware node reference count underflow
-Date: Wed, 16 Dec 2026 15:48:34 +0100
-Message-ID: <20261216145318.090971457@linuxfoundation.org>
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: [PATCH 6.12 427/747] efi: efivars: Dont dereference NULL __efivars in efivar_lock()
+Date: Wed, 16 Dec 2026 15:48:17 +0100
+Message-ID: <20261216145317.572206248@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,54 +66,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-commit 50bba14282a4310dee292d6d915454bac4a94825 upstream.
+commit 8f8dc0d419fba286722611dae31119c48280c319 upstream.
 
-tps6586x_gpio_probe() attaches the parent MFD device's firmware node to
-the child platform device using device_set_node() without taking a
-reference. On teardown, platform_device_release() drops a firmware node
-reference and removes any attached software node, underflowing the
-parent's reference count and prematurely tearing down a parent software
-node.
+efivar_lock() and efivar_trylock() check __efivars->ops after taking
+efivars_lock, but __efivars itself is NULL whenever no efivars
+implementation is registered.
 
-Pass the parent device's firmware node directly via gpio_chip.fwnode
-while keeping the platform device as the GPIO chip parent. This avoids
-mutating the registered platform device during probe, preventing
-re-probe reference leaks and platform_device_set_fwnode() warnings on
-software or secondary nodes while remaining backportable to older stable
-kernels.
+That happens at runtime, not only before efivars is set up. For example,
+tee_stmm_efi_probe() unregisters the generic efivars ops before
+registering its own, and qcom_uefisecapp_remove() and gsmi_exit()
+unregister efivars outright. A concurrent or subsequent efivarfs
+access, or a write from a pstore backend that is still registered, then
+dereferences a NULL pointer instead of failing with -ENODEV.
 
-Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+Check __efivars itself as well as __efivars->ops.
+
+Fixes: 472831d4c4b2 ("efi: vars: Add thin wrapper around EFI get/set variable interface")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-2-3899179bf9d1@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-tps6586x.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/firmware/efi/vars.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/gpio/gpio-tps6586x.c
-+++ b/drivers/gpio/gpio-tps6586x.c
-@@ -77,8 +77,6 @@ static int tps6586x_gpio_probe(struct pl
- 	struct tps6586x_platform_data *pdata;
- 	struct tps6586x_gpio *tps6586x_gpio;
- 
--	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
--
- 	pdata = dev_get_platdata(pdev->dev.parent);
- 	tps6586x_gpio = devm_kzalloc(&pdev->dev,
- 				sizeof(*tps6586x_gpio), GFP_KERNEL);
-@@ -90,6 +88,7 @@ static int tps6586x_gpio_probe(struct pl
- 	tps6586x_gpio->gpio_chip.owner = THIS_MODULE;
- 	tps6586x_gpio->gpio_chip.label = pdev->name;
- 	tps6586x_gpio->gpio_chip.parent = &pdev->dev;
-+	tps6586x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
- 	tps6586x_gpio->gpio_chip.ngpio = 4;
- 	tps6586x_gpio->gpio_chip.can_sleep = true;
- 
+--- a/drivers/firmware/efi/vars.c
++++ b/drivers/firmware/efi/vars.c
+@@ -143,7 +143,7 @@ int efivar_lock(void)
+ {
+ 	if (down_interruptible(&efivars_lock))
+ 		return -EINTR;
+-	if (!__efivars->ops) {
++	if (!__efivars || !__efivars->ops) {
+ 		up(&efivars_lock);
+ 		return -ENODEV;
+ 	}
+@@ -159,7 +159,7 @@ int efivar_trylock(void)
+ {
+ 	if (down_trylock(&efivars_lock))
+ 		 return -EBUSY;
+-	if (!__efivars->ops) {
++	if (!__efivars || !__efivars->ops) {
+ 		up(&efivars_lock);
+ 		return -ENODEV;
+ 	}
 
 
