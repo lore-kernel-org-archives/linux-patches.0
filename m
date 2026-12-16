@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440979;
-	b=mRkucO3pQFmvPMejdSvqgHQr7SGMc+gTdzgk6NVGAZLKL1wtqgtZ3uG7Arhwx9omejVt
-	 V182A7HTmNt9edDJyOkWSmzn35dD3KGHkYmOqLzYuFbrKJQ3+FnXiQZqgclnyaAE36HT3
-	 8oZm3rJl0p1pCL4Pe0mMbPcWE23FLtHdNuKeMG63YFg5knX8JP8qym8qMBvlojsK1OmMq
-	 JSO1iMLMt/fMK7gStM/X2Nqw2i2N9bm8Z0mh+CxLwRTKNr/tfri2t9nRJX6utnhGzfQ/u
-	 R3xh/TAC4SjPn5I17KaTrQ19lW/Py6fOs/mR4JlEvP7/WE/7GjH681pe9pwCR6HjNaQ==
+	t=1797440982;
+	b=R8M6GJaFO/oXu5jHI1QMxkda+bhVWc/dNVTtmluBBVdCOwCAFaPH/us5IVJhbxotfFzl
+	 wvi/JoRI4LZcSELhPDUlMy6q6SjPG1/4oGLwB6YgT/neT+9wHvQgz+VRuGf7fdOZEzOaI
+	 ldZ5HkHpASc54owG5Cs5pFPawV90HNo3PNtrRPstH7N0QM8j2D2zbw9iO70I1/XSBxFf8
+	 QipNR642jnrB/fQVe1hhs2vWm4jsBLDgGCScBvRvlK81cGUks8PHux0yFZ/+tYLumf94D
+	 Xg4s+7nAdLOJ/HgNy8VjpcAo2fZkpnQ3u6cGXIps14xrwpGwsMzhfsgGxh4yJrSEZgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440979;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6jOl/bOkMO4owgaLgrWDqehu2V/bRdAKPq5ECU1quoQ=;
-	b=mSqXjnZ7wUgTXQmdFD4cSYe3qfDi/bvsWQT6xrHRx8Y0iz5d+s+V8rgtyOLXG6eQnk6b
-	 ykcmTk/unL+np/vOznAh0tGqq80PANMMQBZ+iAh/XmTUv6OYKn4G0zAoX0HA9cmuCKgk/
-	 Ga1ReSs2A4pcEkhfN5KGaHu94Bfw3EEJZvKWqNrPD7JCwqWdYJAjIwLZ2H/ChuOQYas7Q
-	 qMPM7LAJvxx1x/mA9zBwtbB69QxYTRpII9LUbefmlU3M0HPfh06eIHxhMREq2YHN813DA
-	 AmedvlUWkVCfMAxu8NMTF5B2CqMOctA+7DLsHju34HxDwgJLFIO4uPQLOOZg2YpAmwg==
+	bh=PrrRbciy6VA9VcmQt9gBD1QcOpi3P3eLbIXvAY7fZtA=;
+	b=M4u1zphuRyw0NCZ2UeEAP9XnwqyvrOBlBc1DohlvxRGtUIFhdZjEfEiGG9b5ZEOvOfVf
+	 2WC4qp933TiTxSSi2q3nNRq4AhnO4L/z4WZnsp8B2aRTOpBsOz3481J9aGnw+Wpf8g91X
+	 KFqGbZgYG+KN9GN6bvSD5Go156hAb8Q9uwD/p88YhkLlPSzle0Uvn6yNXt15Cy7wr1/MD
+	 EZrSpDm8GYYXZNeigoThH4UDO4n/4x/IgW2kc6KPmKzFOixrlmwmBVGpd9Zz9BFksgLFU
+	 PxC+XEvMno/MNjT3tYFN/r2W/QpG97GfXZNBn0Xt4X+tO7mIBYJGtNknEpmnxnwb1Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UV4xhYbh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Kx4w/2EZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D5E606A31D;
-	Wed, 16 Dec 2026 17:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77DC8606A31D;
+	Wed, 16 Dec 2026 17:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UV4xhYbh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCFCF1F00936;
-	Wed, 16 Dec 2026 17:09:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kx4w/2EZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A101F01562;
+	Wed, 16 Dec 2026 17:09:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440979;
-	bh=6jOl/bOkMO4owgaLgrWDqehu2V/bRdAKPq5ECU1quoQ=;
+	s=korg; t=1797440982;
+	bh=PrrRbciy6VA9VcmQt9gBD1QcOpi3P3eLbIXvAY7fZtA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UV4xhYbh7LhOyXOBjRTiLCTU1bKQbpb/0THJeIu6dXBEdbP26runHUqAc75lEo3sR
-	 uUxgQ4sCQZlcEBnnatt/nmuJCnYGGAsNvXTT4TKg3cUeNUH/tbOCUVL5J0bNkLzEh8
-	 wKtW/QneuMvbNLQbH3iWngj2F8/2qx0Tv3QKaF0k=
+	b=Kx4w/2EZ3WL/wWkjEsLrd6tS4VIXB+jZ1z49MFc5ewSSAk+XjvbAz0GWQITc0hkPS
+	 D3Ox+znj2m9W9nLH+mQmktaDqT2mLHGZ1xETi4aVuD3KLRr7xOiV6msD7wPg2Uyw4S
+	 6baqGn0StN4hku9kMhnouhBPKLEEzeAZIFK/vP6Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 224/747] bpf, sockmap: Dont copy 0 bytes into a full cork
-Date: Wed, 16 Dec 2026 15:44:54 +0100
-Message-ID: <20261216145311.873128226@linuxfoundation.org>
+Subject: [PATCH 6.12 260/747] ALSA: compress: Set metadata_set only after successful callback
+Date: Wed, 16 Dec 2026 15:45:30 +0100
+Message-ID: <20261216145312.887638411@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,62 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit a912358996f8f9ac16690c358b05bbcfc59f7666 ]
+[ Upstream commit 8794e2454799701bfe658de5bf16936275d68468 ]
 
-psock->cork is a ring. sk_msg_memcopy_from_iter() writes at sg.curr.
-sk_msg_alloc() adds room at sg.end, where a full ring has a spare element.
+Set the metadata_set flag only when the driver's set_metadata()
+callback completes successfully.
 
-When only a part of the data fits, tcp_bpf_sendmsg() copies this part and
-flushes the cork. If nothing fits, it copies 0 bytes. This copy writes
-nothing, but it moves sg.curr to sg.end and returns -ENOSPC. Thus sendmsg()
-fails without a flush. sg.curr stays at sg.end, and from there a copy moves
-it past the spare element. Then a copy can skip the first new element, and
-the peer gets memory that nobody wrote.
+Previously, the flag was set even when the callback returned an
+error. This incorrectly indicated that metadata had been applied
+successfully, potentially causing later operations to skip metadata
+setup.
 
-Skip the copy when sk_msg_alloc() adds nothing, as tls_sw_sendmsg_locked()
-does. This pass of the loop flushes the cork. The flush empties the element
-at sg.curr, thus the copy in the next pass starts at the first new element.
-Now sendmsg() on a full cork does not fail with ENOSPC. The prog runs on
-less data than it wants to cork, as it does when a part fits.
+Update the flag only when the callback returns zero so that its
+state accurately reflects successful metadata submission.
 
-The first Fixes tag is for the -ENOSPC without a flush. The commit in the
-second tag added the spare element. Since then sg.curr can move past it.
-
-Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
-Fixes: 031097d9e079 ("net: skmsg: fix TLS 1.3 crash with full sk_msg")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Link: https://patch.msgid.link/20261102072112.4160195-12-alexei.starovoitov@gmail.com
+Fixes: 9727b490e543 ("ALSA: compress: add support for gapless playback")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Link: https://patch.msgid.link/20261113092559.3283-1-sreekuttan2156239@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_bpf.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ sound/core/compress_offload.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index ad6ff1d559d17..c55035a711ab9 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -618,8 +618,15 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
- 			copy = msg_tx->sg.size - osize;
- 		}
+diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
+index ec0d4f34404c8..90d73c36c2091 100644
+--- a/sound/core/compress_offload.c
++++ b/sound/core/compress_offload.c
+@@ -679,8 +679,8 @@ snd_compr_set_metadata(struct snd_compr_stream *stream, unsigned long arg)
+ 		return -EFAULT;
  
--		ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter, msg_tx,
--					       copy);
-+		/*
-+		 * copy is 0 if the ring of the cork was full already and its
-+		 * last element could not be extended. Flush the cork below,
-+		 * and let the next pass take the data.
-+		 */
-+		ret = 0;
-+		if (copy)
-+			ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter,
-+						       msg_tx, copy);
- 		if (ret < 0) {
- 			sk_msg_trim(sk, msg_tx, osize);
- 			goto out_err;
+ 	retval = stream->ops->set_metadata(stream, &metadata);
+-	stream->metadata_set = true;
+-
++	if (!retval)
++		stream->metadata_set = true;
+ 	return retval;
+ }
+ 
 -- 
 2.53.0
 
