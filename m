@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441899;
-	b=CeFyLb9h0Tu6vSKvK3hETAcRkO0bGRSdSyPULSdweB0a/4P8XyzjuJAFdwJxJzB7k5UN
-	 1ETDBeQqo4P4Rmwgt46s5HLkN9hV5J5dyQbfu+D6JqPz/0j8Bjncy8L1lhMIirDdgh1RC
-	 iePqG5icMfB5oRbsjVEV3D9LlS3Xr21Y10XEbeuNiAJ0eyvcXz9CI1/dVvjAgS1+7tMaV
-	 lsc6rRvolunGVqcP8t97g3pCjPLt6l2BJUqND9DaGYM8c1f/zLhvwdmmIfbHNUuHPTm9y
-	 b6fVknOnpk2OKmTosCKqxJEpd9vmedMO4Bo3M9ds9K+qjZMMpo2rgk9zRQ4T7FZy5AQ==
+	t=1797441902;
+	b=xB61FGNZzxA9QKb6Jm5cBorf6oOOh3vhn4QCklvi2f5zBhc4Z9vBZbXreUvcGuGJFE/E
+	 qVTrKN4TFD2NlOWEGMLB0q2u9bj1m+yHvlTP87fT+kb27SCJO7fgEHxVuWR8Q7WVods6b
+	 mEUKLHQl9YTz3ifaOkFtTU0w10tBklTvoCN5aH1aDocP/Ceo6miDz8Xz4Fn8LzzMPhz5U
+	 tfF+XTfwbjq83vxylkdz5m++2CKBJhIiSexDfFSfCjJj9pLgCpdB/B7te0RrGYjJJ/sb1
+	 +xaPFlj7uuPd68iTPeOVSe/Yq0NuC85eKk36riipP97w7Shl3FP+4nArAce1AFaEW2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441902;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=38CuqveJ1P4LgkxbqcB6IZH17E6H9+sBG6kJ2kCCVFc=;
-	b=T2BcokM0SVERLywW+icTjPNVCQPak5W7AbleWV2KJ8G+t2Mc2OlsB/Z7mMXd4fTxGVa5
-	 CmRQ2S25/yYjjgiDfMxNPJA96v6UJFWrs49eUvTEdS+kC+a6ul/97WayGVR/UDH5u5Ey9
-	 05xm8bGDCj+hGhmt2rN9GAyFaPt/deIFWXI+O3pDhQN4UABNoKwJk5+5GV5Y3Zbs/grOh
-	 hUaIbQNC3ME+nnbnWp+5Luu+k8++SDhh6yfa66qm/5toOhS/n6hJtFhT7hjseUoi4CL9K
-	 8/8bNti7/QIE4vOHtpGUZ7K4SF+vomku7UL0aQWp8aTsJfWEpMB28D7tsEZm3EbXIYQ==
+	bh=+4lIy1PYyj8Ni+hPXkLP6xB8iTuwyqhMasNN0BOMjwQ=;
+	b=mZouJAO0aPnPiRayBcecQrP0EjyZI+s2rqf32ys7MsoimIJNiB5YaBWo6ebizwsYIGX4
+	 5Ft3pBKukv7ShkPauPjRvFdkcvFUHtlWfulQT6wv1tf6auncmOVTMZdBRHRMGgZbggTwq
+	 5arIZlw78GI/WXjTNax7ZGvrKvEpmbbel+WeLuORpCnz1B9dVfAtehuosoanJBsBv098/
+	 8Tke5X55CX6q5zO8VnN+qGDUuxNvkRBVc9u2YX7vivPYmJUWkFj1YPxBnClRDB3X2W5Hx
+	 RII5UMetaNwGjbasm8JmEvHN7BA3iU/gxPhu/7CYsYWqw0CSeKEVi4eFm6g4zspYkQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uZOT2SoV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AA5zz13O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55F7606A321;
-	Wed, 16 Dec 2026 17:24:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F462606A321;
+	Wed, 16 Dec 2026 17:25:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uZOT2SoV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F351F01565;
-	Wed, 16 Dec 2026 17:24:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AA5zz13O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0EDE1F01562;
+	Wed, 16 Dec 2026 17:25:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441899;
-	bh=38CuqveJ1P4LgkxbqcB6IZH17E6H9+sBG6kJ2kCCVFc=;
+	s=korg; t=1797441902;
+	bh=+4lIy1PYyj8Ni+hPXkLP6xB8iTuwyqhMasNN0BOMjwQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uZOT2SoV+SduVaoV6WlySSbYWL8WxHgg+inrN7e+DMIBV/rLAdtdRVSDw4YDSp/3H
-	 bdIvPhFQ260ZDzfnQd5Pe7cRVBNFPf7Q/+F7j4JkIJFCA491hXcYbXvnGvDk2dtXwY
-	 +XkBPzAsu49n+74A5mIMhz1/VuMQec8nP0O3xKMg=
+	b=AA5zz13OP9PjlkKiNK0AU7j3vy4lTfRDd+0FqinZ7fAdLaw1PVItmeEHA7G6Xo+wf
+	 l2RlMtKJ/+qoXyN/sqgtcY4293lYAbrVQWXeMn5FqzbGvEUe9NPInx+Fm3KCCxQkKW
+	 adYcnC7PaxbLi43DVcJDjricvgkirGFW+3kF56jQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Kyle Farrell <kaf@nwlink.com>,
 	stable <stable@kernel.org>,
-	syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com,
-	Alexander Bendezu <alexanderbendezu10@gmail.com>
-Subject: [PATCH 6.12 552/747] usb: gadget: f_phonet: dont call gether_get_ifname() on a non-u_ether netdev
-Date: Wed, 16 Dec 2026 15:50:22 +0100
-Message-ID: <20261216145320.659035680@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>
+Subject: [PATCH 6.12 553/747] usb: gadget: f_uac2: prevent invalid bInterval auto-selection
+Date: Wed, 16 Dec 2026 15:50:23 +0100
+Message-ID: <20261216145320.681865934@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,94 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Bendezu <alexanderbendezu10@gmail.com>
+From: Kyle Farrell <kaf@nwlink.com>
 
-commit ee7b2cade62ff4565049b0abdd6359645fb7999b upstream.
+commit d44e9ddadf4ef9a8ee72da8350d3f3cdef1830b0 upstream.
 
-The f_phonet_ifname_show() function incorrectly used gether_get_ifname(),
-which casts the net_device private data to 'struct eth_dev'. Since the
-Phonet gadget only allocates a small 'struct phonet_port' for its private
-data, this resulted in a KASAN slab-out-of-bounds read when accessing
-dev->ifname_set.
+When p_hs_bint or c_hs_bint is 0, the driver selects the largest
+bInterval from 4 down to 1 for which the required bandwidth fits the
+maximum packet size. The original implementation intends to keep
+bInterval at 1 when required bandwidth exceeds the single-packet maximum,
+but the search loop instead decrements bInterval to 0 in that case.
 
-  BUG: KASAN: slab-out-of-bounds in gether_get_ifname+0xda/0x100
-  Read of size 1 at addr ffff8880091feaea by task cat/190
+A bInterval of 0 is invalid for an isochronous endpoint. A Linux host
+reports it and substitutes a default:
 
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x4d/0x70
-   print_report+0x153/0x4c6
-   kasan_report+0xda/0x110
-   gether_get_ifname+0xda/0x100
-   f_phonet_ifname_show+0x3a/0x60
-   configfs_read_iter+0x2ea/0x600
-   vfs_read+0x6da/0xa40
-   ksys_read+0xfd/0x200
-   do_syscall_64+0xe0/0x5a0
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-   </TASK>
+  usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7
 
-  Allocated by task 189:
-   kasan_save_stack+0x30/0x50
-   kasan_save_track+0x14/0x30
-   __kasan_kmalloc+0x7f/0x90
-   __kvmalloc_node_noprof+0x1c2/0x5b0
-   alloc_netdev_mqs+0x78/0x12d0
-   phonet_alloc_inst+0x9e/0x1d0
-   try_get_usb_function_instance+0xf9/0x1a0
-   usb_get_function_instance+0xd/0x50
-   function_make+0x163/0x340
-   configfs_mkdir+0x47d/0xfc0
+Stop the search at bInterval=1. Maintain existing clamping of
+wMaxPacketSize and warning about possible data loss when the required
+bandwidth cannot be accommodated.
 
-  The buggy address is located 154 bytes to the right of
-   allocated 2640-byte region [ffff8880091fe000, ffff8880091fea50)
-
-Fix this by reading the network device name directly with sysfs_emit(),
-avoiding the invalid struct cast. The u_ether.h include is no longer
-needed and is dropped.
-
-No locking is needed: opts->net is established before the config group is
-initialised, so the attribute cannot exist without a valid netdev, and
-holding rtnl_lock() across the read would not prevent a rename from taking
-effect before userspace sees the buffer.
-
-It went unnoticed because the helper function is reached only through
-USB_ETHERNET_CONFIGFS_ITEM_ATTR_IFNAME(), which is used exclusively by
-u_ether functions, so phonet was the only caller passing a netdev u_ether
-did not create.
-
-Fixes: 83408745b202 ("usb: gadget: f_phonet: add configfs support")
+Fixes: 355a05dc8367 ("usb: gadget: f_uac2: Optionally determine bInterval for HS and SS")
+Signed-off-by: Kyle Farrell <kaf@nwlink.com>
 Cc: stable <stable@kernel.org>
-Reported-by: syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3a0d6aa450317f25e501
-Signed-off-by: Alexander Bendezu <alexanderbendezu10@gmail.com>
-Link: https://patch.msgid.link/20260913000546.99778-1-alexanderbendezu10@gmail.com
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261028222800.782988-1-kaf@nwlink.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_phonet.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/function/f_uac2.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/function/f_phonet.c
-+++ b/drivers/usb/gadget/function/f_phonet.c
-@@ -23,7 +23,6 @@
- #include <linux/usb/composite.h>
- 
- #include "u_phonet.h"
--#include "u_ether.h"
- 
- #define PN_MEDIA_USB	0x1B
- #define MAXPACKET	512
-@@ -600,7 +599,9 @@ static struct configfs_item_operations p
- 
- static ssize_t f_phonet_ifname_show(struct config_item *item, char *page)
- {
--	return gether_get_ifname(to_f_phonet_opts(item)->net, page, PAGE_SIZE);
-+	struct net_device *net = to_f_phonet_opts(item)->net;
-+
-+	return sysfs_emit(page, "%s\n", netdev_name(net));
- }
- 
- CONFIGFS_ATTR_RO(f_phonet_, ifname);
+--- a/drivers/usb/gadget/function/f_uac2.c
++++ b/drivers/usb/gadget/function/f_uac2.c
+@@ -728,11 +728,11 @@ static int set_ep_max_packet_size_bint(s
+ 			bint = opts_bint;
+ 			max_size_bw = get_max_bw_for_bint(uac2_opts, bint, 8000, is_playback);
+ 		} else {
+-			/* checking bInterval from 4 to 1 whether the required bandwidth fits */
+-			for (bint = 4; bint > 0; --bint) {
++			/* select the largest bInterval that fits, or 1 if none fit */
++			for (bint = 4; ; --bint) {
+ 				max_size_bw = get_max_bw_for_bint(
+ 					uac2_opts, bint, 8000, is_playback);
+-				if (max_size_bw <= max_size_ep)
++				if (max_size_bw <= max_size_ep || bint == 1)
+ 					break;
+ 			}
+ 		}
 
 
