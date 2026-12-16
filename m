@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444353;
-	b=yAkLJRaUFYej9CCrYfV9OFa1OMJzcQAhkjgOX9uNSEVvDHnB7GFMazlYlVXPntSaj4ho
-	 FsNVSdcV6CFaMBqXFizkqimmQDv8+H46pR9CxLudc0F1iNBMpvMV9935zkMcCLG2q9Iu7
-	 ZovpO4x8zquv+OqETGpFNxPFgbxKaRyGCjXLq8Kic07MeWj/w8qwTdDKrTI9pBe3bJl1i
-	 4rWbET/bKfV19qI+AOTUllusxbu1zP6aOLb48yHwtkt+dpLi8XRJf6hhE93kR9clgiODs
-	 +kH4iqGV2q2vO5MUnJCq+3B9/+pN6b48mFDN1nWh7TCYtyfe9WIR2WI27vIT4JkQRDQ==
+	t=1797444356;
+	b=jlyPuY6QQ2mFL1MtesAyhRnLsey8N3nE/V5T3VEpY/2Dxmyr+c9u2DK4e3N8d7CDdcPN
+	 vRPP7NYf4aEDwyFN0Fw1XcMN5ZyCOkd+zc3L0QUEqkIhHuZkAZf8B7GMlZhKl81VBubRI
+	 Oln/fJRgtUQyvEBUjKuiA7Pi76xTS/eZtnlDsPUOH6Kct9VtA1qb6pykKX/EzfA4ineRO
+	 ZgcB+pDte62ux0KzzF2Q0HOnt8VePpITbOFOu6M6WjxeJfjzgveJP+zTeCk2jXSFtYA86
+	 jZ+oKy5dt3t8OJK57GwowiaTLROnYJToI1Tf4uBE0re2Uc2r/HT133lAZ+6YoIkLKgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444356;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hZzsVX6oceGn0t++NtcKfCB507gb0BVdKJT1Ic1EAtY=;
-	b=O3cFGbZZNSzBFFSGXFL/WecWh9UAZK+AqXN7UqfUgxWnm4Fk5PZGapnorM5B8iKzBXRs
-	 QjAzE1XKH3ucOxZW4VND3SXI+ejIHzG0GqSn3oIYzeaKncKxIQJCtnAWb/Cl7g/4k/5k1
-	 cY8aBwk9bIbzRPSS46tLFeVsgs8p+EXAF5wBTN0Pr9PsgU2rre/msesQatJq+Qv2henzW
-	 Vj9bQ+GVWupU3bHU/epPh6bg9oM2gMGi8d2HuSwa7KEr8dcneS6+TxvD8KQmunVPBRS3O
-	 DRttBkAQLVqcJPQCbwkewacj2DxF/8kecLeTdUpovob42Axt6cJoFje1rYQUAJ6Wbkg==
+	bh=bmgnYKQNs4GCizDk+h5FAPguYGZdVcD6WblqJIBV1kM=;
+	b=hrVjcvUxBQZH85qPVGvhTfWjX0+wdalwRAhQWZnTj0D8Dn0ff/FL7UVmoM1CNcy6JrCa
+	 PcKosdgO/QR2/ByAiR8D3TJw40dV3MgGdctdQIRiCiRtG2ZCaRbJV8fbXPa7sn3QQegYT
+	 ZoNoKKMOdohoLeyUbIcAA6WeoPbqZXrf+sbNmdQzD4twll7Epm9gTDejA8ZzYADGLPQh2
+	 1s0TgMCuvkBKSjmx/fJjMPFLv1NiiK9HahkBkSQBeCPfnN4PBiLQHVq/VPghMhNVxPyI6
+	 KofQsgb39VxiZ/j2LzAU91JRz6XNUNO7gMVbKDDfd0JWN/4Os3o8tsTO/wyK0isQv0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tJX0kJ2S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="am/vQXVd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF74606A33E;
-	Wed, 16 Dec 2026 18:05:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E41606A33D;
+	Wed, 16 Dec 2026 18:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tJX0kJ2S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BAA51F00936;
-	Wed, 16 Dec 2026 18:05:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=am/vQXVd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B431F00936;
+	Wed, 16 Dec 2026 18:05:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444352;
-	bh=hZzsVX6oceGn0t++NtcKfCB507gb0BVdKJT1Ic1EAtY=;
+	s=korg; t=1797444356;
+	bh=bmgnYKQNs4GCizDk+h5FAPguYGZdVcD6WblqJIBV1kM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tJX0kJ2SnFqq4vfINLgMnZESI67hDEtY7AGyQUe5riwcisn4cmVD2ALfO24I35tdV
-	 lvQaweQNLEQwY1omygxTigBPp2sv90HWlnzMLSBFYW+VG6MnKIaqy6Sl8W9Ssv1tJb
-	 +Lc9541r9M9mJdzJ0bPb3mg+VE/CDc1J2tD1KFPQ=
+	b=am/vQXVdbDRLT7ell0rWjnu22b8T+a90CRkdkf4AN9MPjyo28kbYt8mSWSVEkSPBF
+	 M6OzkiP6PLBd06atDdwu6CVEHqdrT5chEaB0tADhqA5SLDJzzSVecjumxhHlS/92G4
+	 z0N6MEaZ8A4DAG3vOUdI34kaUKYr9h3mu1gyNb+4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+a25ee9d20d31e483ba7b@syzkaller.appspotmail.com,
-	Sabrina Dubroca <sd@queasysnail.net>,
-	Simon Horman <horms@kernel.org>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Kyle Zeng <kylebot@openai.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 043/540] xfrm: xfrm_alloc_spi shouldnt use 0 as SPI
-Date: Wed, 16 Dec 2026 15:45:00 +0100
-Message-ID: <20261216145247.376743705@linuxfoundation.org>
+Subject: [PATCH 6.1 044/540] netlink: reset skb headers before unicast and multicast filtering
+Date: Wed, 16 Dec 2026 15:45:01 +0100
+Message-ID: <20261216145247.401657194@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,52 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sabrina Dubroca <sd@queasysnail.net>
+From: Kyle Zeng <kylebot@openai.com>
 
-commit cd8ae32e4e4652db55bce6b9c79267d8946765a9 upstream.
+commit 8bf659bd54e1f00e34cf5244b1d289c506fa47c0 upstream.
 
-x->id.spi == 0 means "no SPI assigned", but since commit
-94f39804d891 ("xfrm: Duplicate SPI Handling"), we now create states
-and add them to the byspi list with this value.
+Socket filters can use SKF_NET_OFF and SKF_LL_OFF to read relative to
+an skb's network and MAC headers. Netlink producers may reserve
+headroom without resetting those headers, allowing a receiving socket's
+filter to read data before the initialized message.
 
-__xfrm_state_delete doesn't remove those states from the byspi list,
-since they shouldn't be there, and this shows up as a UAF the next
-time we go through the byspi list.
+For example, IWPM HELLO replies are allocated with dev_alloc_skb(),
+which reserves NET_SKB_PAD bytes. An unprivileged NETLINK_RDMA user can
+attach a classic socket filter and disclose this headroom through the
+length of the delivered reply. The resets in netlink_dump() do not help
+because IWPM sends a separately allocated skb through netlink_unicast().
 
-Reported-by: syzbot+a25ee9d20d31e483ba7b@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a25ee9d20d31e483ba7b
-Fixes: 94f39804d891 ("xfrm: Duplicate SPI Handling")
-Signed-off-by: Sabrina Dubroca <sd@queasysnail.net>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ adapted to 6.1.y: retain the existing SPI random selection ]
+Reset both headers before running the receiver's filter in unicast and
+broadcast delivery, as is already done for dump skbs. This also covers
+other netlink producers that reserve headroom without changing their
+allocation or message-building code.
+
+Fixes: b1153f29ee07 ("netlink: make socket filters work on netlink")
+Assisted-by: LLM
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
+Link: https://patch.msgid.link/20261006224232.50724-1-kylebot@openai.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ adapted to 6.1.y: retain the older filter context ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_state.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/netlink/af_netlink.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index 6653823c30da2..7e0dfd0214bb5 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -2126,6 +2126,8 @@ int xfrm_alloc_spi(struct xfrm_state *x, u32 low, u32 high)
+diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
+index 578997a3bc3f1..1afa58e06f2cc 100644
+--- a/net/netlink/af_netlink.c
++++ b/net/netlink/af_netlink.c
+@@ -1343,6 +1343,8 @@ int netlink_unicast(struct sock *ssk, struct sk_buff *skb,
+ 	if (netlink_is_kernel(sk))
+ 		return netlink_unicast_kernel(sk, skb, ssk);
  
- 	for (h = 0; h < range; h++) {
- 		u32 spi = (low == high) ? low : low + prandom_u32_max(high - low + 1);
-+		if (spi == 0)
-+			goto next;
- 		newspi = htonl(spi);
- 
- 		spin_lock_bh(&net->xfrm.xfrm_state_lock);
-@@ -2141,6 +2143,7 @@ int xfrm_alloc_spi(struct xfrm_state *x, u32 low, u32 high)
- 		xfrm_state_put(x0);
- 		spin_unlock_bh(&net->xfrm.xfrm_state_lock);
- 
-+next:
- 		if (signal_pending(current)) {
- 			err = -ERESTARTSYS;
- 			goto unlock;
++	skb_reset_network_header(skb);
++	skb_reset_mac_header(skb);
+ 	if (sk_filter(sk, skb)) {
+ 		err = skb->len;
+ 		kfree_skb(skb);
+@@ -1468,6 +1470,8 @@ static void do_one_broadcast(struct sock *sk,
+ 			p->delivery_failure = 1;
+ 		goto out;
+ 	}
++	skb_reset_network_header(p->skb2);
++	skb_reset_mac_header(p->skb2);
+ 	if (sk_filter(sk, p->skb2)) {
+ 		kfree_skb(p->skb2);
+ 		p->skb2 = NULL;
 -- 
 2.53.0
 
