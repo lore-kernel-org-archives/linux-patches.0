@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444853;
-	b=WAO92ItRFrJg+5iM6Ybn6U1GsC9TChtRK2zaFHYDDXwYcBdKehWFccCtTWYK46VYYNWG
-	 3vJYT7Tx/ouLpn6AclNwUxLCNvqDCNe5p6HB780AG1C92pDh61SK8EJMRYBpWpQ0jxy3S
-	 vS5bEas6AHVMw5uN8WV6YVex67gxpyzvKFpPSGj9GqhkfZuEYeFOOGoXLvYijXkEra66d
-	 q5gyj/gjvCNAFqpaCXH2sxXKItidp2II/G1zDsM7BZQJTx3oGrJef0Lih+FOTMb6aic9j
-	 +E/pjsg8k5UFFahOs31LUvvZgmGYXI4EZTk+Ob5KunexBbdEpYk1X5JfJ0WjEuX9lxw==
+	t=1797444856;
+	b=VcetL2jKArGLn/1eD9bRRVQJbwSuGLkfCKP21SWCfNy+tXkbeEsLSTFhDpqn+kP7tvd/
+	 ImTI0d1dQvXPuWta+SKeMe5D6YpmFJ3Nt4dII+R+OhOyZCrige5FDrVot0QHaT8l2Gb8c
+	 fOkzQDlrkgOcpC8B9XLixGIshmvODfpR0Otbh0h+F8BmlFwB82qC1hs06sV4F3O955zWK
+	 3O22NAMtVNRV9roGQHezsC34hMMUfjuF00iFZNbhDysFNL7dgkruPIH5pR9idLJICg37f
+	 xPGor+GS+IGZcSiaE47E2S0PF2NmxQ9KXSt9qkcdH4n+SkMmTG8VYeBHfBaB1JN3LlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AJd0e8f/PEm4oSiQZtydZjLUvaEZy0AoKGExvnrzp00=;
-	b=dL/Wq0tFrSwRjT+xr0E7IY8rKZUz4EA2tME7MBC/XpQOvNNNNvdoSVbMTLGmVJDUTcGq
-	 aLgKIvkjuIa5G8haozvs0SwdsEjTttG1KkskGEMg/+a2xo5liTGEEr3Mx29eVHrsvcmN/
-	 xlyc500wFlS+C7/1IKZp+F1PD4sSI8IVkxwiRElFDTT+2fp3gVkMWfvtQ3u+3GtoqoAnq
-	 2kNF2iUzxexmWqmUW+WsZpMr0S7jRpzWr+z57kaIXddrMPc4OBhwB8b5GFzfz8qf+GiwC
-	 85OzTGcDeAg2lEUWMC8BZVOxFZv65+iBYVgDdZi/NOiD346TyKHbenmi/xmuzjNwc8A==
+	bh=ld4F2fzsH2XoZeuIX0xMHtpExd6OmBw38uRUsqkHIcI=;
+	b=NVHLbm02cYIlYLgyzA8liU0WJv4i9rKipZa8iPbeSNniIvYsmb3+IIEmxH0F2UL2VeFr
+	 SkIHpM4qzGWmsCuW4biYeCmGedhwg7fs2/uhnRtZ4zyC4I1hs8CYb3gLjo9S61yD9DEeG
+	 sB/3/+u6L9FmJHBAAa0qhJTxwzQuIgpAIReFK+TOnHAQeptiTOjd24FzfjzYcUXz3Z7JB
+	 1v5o9n8jYIzFwV0L/w790dxPtHjrwXf864AU7Ch7JjxpAQVrVJpu8rZYKZKd1hhh3IhCp
+	 83yxkzyHiCsj3gtqZr7HaLCtkSlAzCiazqnbKStGw6mL1ICMcs4orxsYwZ95TBySaTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4YBaYWj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dtCwCsVv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF26D606A33B;
-	Wed, 16 Dec 2026 18:14:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEA9606A33A;
+	Wed, 16 Dec 2026 18:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4YBaYWj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17D5B1F00936;
-	Wed, 16 Dec 2026 18:14:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dtCwCsVv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05FA1F00936;
+	Wed, 16 Dec 2026 18:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444853;
-	bh=AJd0e8f/PEm4oSiQZtydZjLUvaEZy0AoKGExvnrzp00=;
+	s=korg; t=1797444856;
+	bh=ld4F2fzsH2XoZeuIX0xMHtpExd6OmBw38uRUsqkHIcI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y4YBaYWj7HovDjgjVRDU42B1xHlj/E++gRHdzhQrRq6EMwK7sdZLz+Pvek+LTAgRR
-	 y31hwC502OMKdOiKundQmvnkQRkuYgUMw+WrNvdxywHX+nsaPOoABKWo5lfgy0LxDN
-	 9TA3XWIYJAa0hCyLizHh3X/rzlIM5rPCkspi8PQs=
+	b=dtCwCsVvP1q7hVTabLvg6pvm++A+A+nVfW1LJtrgpBneDUq9jz0ux1Nuyr/fTnNx+
+	 1QpWnEYJV7Sw1YKO1ReCGj+GC6p2PZ0K49r9jYi8ywDc872jOL5FC+E8CDqcOlQBnY
+	 vXJ97t1IatZJL/Yr557CNRmTJV1GtgaOSMRjdM1U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	on Sim <tlatkdgus1@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 201/540] sctp: validate SACK pull length against chunk length, not skb length
-Date: Wed, 16 Dec 2026 15:47:38 +0100
-Message-ID: <20261216145251.733992617@linuxfoundation.org>
+	Lukas Czerner <lukas@czerner.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.1 248/540] ext4: fix failed migrate freeing extent tree blocks
+Date: Wed, 16 Dec 2026 15:48:25 +0100
+Message-ID: <20261216145253.090782643@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,52 +68,111 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xin Long <lucien.xin@gmail.com>
+From: Lukas Czerner <lukas@czerner.cz>
 
-[ Upstream commit 533ec433efdc11196f438da90d683053a57257ff ]
+commit 6bda1a98b7ce2f88a0e206756999f608f8437722 upstream.
 
-sctp_sm_pull_sack() derives its pull length from the num_gap_ack_blocks
-and num_dup_tsns fields in the SACK body, but validates it against
-chunk->skb->len (the remaining packet data) rather than the SACK chunk's
-declared length. A malformed SACK with an inflated num_dup_tsns can pass
-this check when subsequent chunks pad the skb, advancing skb->data past
-the SACK boundary into later chunks.
+In case ext4_ext_swap_inode_data() fails it will clean up a failed
+migration by freeing the extent tree in the tmp_inode. However, in
+case we already copied the temporary inode's extent tree root into
+the original inode, the process has been functionally finished.
+The error case clean up calls free_ext_block() which will free those
+extent tree blocks while the original inode already points at them and
+the filesystem ends up with multiply claimed blocks.
 
-This misaligns the skb cursor for subsequent chunk processing. When an
-AUTH chunk follows, sctp_sf_authenticate() reads and compares the HMAC
-digest from the wrong skb offset while sctp_auth_calculate_hmac() writes
-the computed HMAC through the correct chunk_hdr pointer, bypassing the
-authentication check.
+Fix it by resetting the temporary inode's root to an empty tree right
+after copying i_data to the original inode, so free_ext_block() won't
+free the original inode extent tree blocks. Move temporary inode's
+i_blocks as well so eviction won't try to truncate metadata blocks the
+tmp_inode no longer owns.
 
-Fix by validating the computed pull length against the chunk's declared
-body length instead of the total remaining skb data.
-
-Fixes: 730fc3d05cd4 ("[SCTP]: Implete SCTP-AUTH parameter processing")
-Reported-by: on Sim <tlatkdgus1@gmail.com>
-Signed-off-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/3fbf59d17a91c46098e3d4115e06987918b68c45.1794495702.git.lucien.xin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lukas Czerner <lukas@czerner.cz>
+Link: https://patch.msgid.link/20261025201803.3043712-2-lukas@czerner.cz
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/sctp/sm_statefuns.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ fs/ext4/ext4.h    |    1 +
+ fs/ext4/extents.c |   11 ++++++++++-
+ fs/ext4/migrate.c |   13 ++++++++++++-
+ 3 files changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-index 628745685affb..b9aab9ab053af 100644
---- a/net/sctp/sm_statefuns.c
-+++ b/net/sctp/sm_statefuns.c
-@@ -6368,7 +6368,8 @@ static struct sctp_sackhdr *sctp_sm_pull_sack(struct sctp_chunk *chunk)
- 	num_dup_tsns = ntohs(sack->num_dup_tsns);
- 	len = sizeof(struct sctp_sackhdr);
- 	len += (num_blocks + num_dup_tsns) * sizeof(__u32);
--	if (len > chunk->skb->len)
-+	if (len > ntohs(chunk->chunk_hdr->length) -
-+		  sizeof(struct sctp_chunkhdr))
- 		return NULL;
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -3736,6 +3736,7 @@ struct ext4_extent;
+  */
+ #define EXT_MAX_BLOCKS	0xffffffff
  
- 	skb_pull(chunk->skb, len);
--- 
-2.53.0
-
++extern void ext4_ext_init_root(struct inode *inode);
+ extern void ext4_ext_tree_init(handle_t *handle, struct inode *inode);
+ extern int ext4_ext_index_trans_blocks(struct inode *inode, int extents);
+ extern int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -866,7 +866,11 @@ ext4_ext_binsearch(struct inode *inode,
+ 
+ }
+ 
+-void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
++/*
++ * Initialize the extent tree of inode. This only changes the in-memory
++ * inode, the caller has to mark the inode dirty.
++ */
++void ext4_ext_init_root(struct inode *inode)
+ {
+ 	struct ext4_extent_header *eh;
+ 
+@@ -876,6 +880,11 @@ void ext4_ext_tree_init(handle_t *handle
+ 	eh->eh_magic = EXT4_EXT_MAGIC;
+ 	eh->eh_max = cpu_to_le16(ext4_ext_space_root(inode, 0));
+ 	eh->eh_generation = 0;
++}
++
++void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
++{
++	ext4_ext_init_root(inode);
+ 	ext4_mark_inode_dirty(handle, inode);
+ }
+ 
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -321,6 +321,12 @@ static int ext4_ext_swap_inode_data(hand
+ 	 */
+ 	ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
+ 	memcpy(ei->i_data, tmp_ei->i_data, sizeof(ei->i_data));
++	/*
++	 * The extent tree belongs to the inode now. Make tmp_inode's extent
++	 * tree empty, so that cleaning up tmp_inode can't free the tree
++	 * blocks, if we fail to finish the migration.
++	 */
++	ext4_ext_init_root(tmp_inode);
+ 
+ 	/*
+ 	 * Update i_blocks with the new blocks that got
+@@ -330,10 +336,13 @@ static int ext4_ext_swap_inode_data(hand
+ 	 * While converting to extents we need not
+ 	 * update the original inode i_blocks for extent blocks
+ 	 * via quota APIs. The quota update happened via tmp_inode already.
++	 * Clear tmp_inode i_blocks to avoid truncating original data blocks
++	 * in case we fail to finish the migration.
+ 	 */
+ 	spin_lock(&inode->i_lock);
+ 	inode->i_blocks += tmp_inode->i_blocks;
+ 	spin_unlock(&inode->i_lock);
++	tmp_inode->i_blocks = 0;
+ 	up_write(&EXT4_I(inode)->i_data_sem);
+ 
+ 	/*
+@@ -554,7 +563,9 @@ err_out:
+ 		if (retval)
+ 			/*
+ 			 * if we fail to swap inode data free the extent
+-			 * details of the tmp inode
++			 * details of the tmp inode.  If the tree was already
++			 * moved to the original inode, the tmp_inode has an
++			 * empty tree and there is nothing to free.
+ 			 */
+ 			free_ext_block(handle, tmp_inode);
+ 	}
 
 
