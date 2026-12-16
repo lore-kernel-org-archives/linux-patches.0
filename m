@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443479;
-	b=BPK5Ypv4NGSisnG1LH2f9a8+MXaQiz/MvQ7sJaLDy1v0aQ8WBkLBnscXLdgZMIbsM9hy
-	 nhi93XaRRmWDe7f8erhTSwN592KOjhBHvKvwSHOFsBew4adLK8jHAj+qq59HGdYrEPhrp
-	 UD3rXM72rEjz/cLvsKYKUCoETQoGMz1tBC5/Ffnbo3eCCYtie+iB55FAZNYbpvOWNhPBY
-	 GzIYw9luPPbxQA2wZX8r4M+YENABLFYHNzRVlLBpVOKXH6MgdI4tVU2Va4Enm+G59OvNp
-	 SznNeMo+4XJU1cHsKI6U+pQaTmrmlnFv5LZXZw9yFhJYaxAD7nVBPqU9APuSLrG6Bbw==
+	t=1797443482;
+	b=e5XNDHoC2JHFFEnCbanTZ1qSfsNqzQgV39KQhUJ38AP2+R6tWZA9TV7rrbS2crwZKDS/
+	 ackm8LNwLd5sWngWVyMvs+ZOPwtUFZmL0XCKFylgJmZdtf3yipTDlekhvjQXn8uwaCd5U
+	 opgUaJLGZEsMiWfh0Jl+jGo1jcULKpqSSCNb2BViev1lVQIO5agyHkFN8fkBmzzlsOPCg
+	 wmnIrMpiy/ZlJKmSON6WYU+whme5CFaKEbPLpTqYbpBq0Xe1UTZSyru2dwmt7Bd/AB7bk
+	 yH1IbmZr2XxF+8F9Lz+8TiX4JR3yBjQnY/NHkN+Hcg3Rt6w1gnW2IjrL/H9ZJpzrTvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443482;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Wn91Yt3pXFb8gYdE5xTmXQZO+ZcEgwWo4jTRJ+ro1nA=;
-	b=bfCZHAAzNXbB/yP3Ngze1FRB33Ht/abw6+RgSSt7vx0wNQVC1p6RnIO5YAtvhSKdTXVP
-	 eqtwcgtDgYqNIeuqY8fPzcQrTWOiBRpIRzEL2iO3YdkrFkF4CNEDVf4CkJYlsXYCUqA1o
-	 ITTfI5IsxLUYEdjG+XLnoRG63/ej9w4PmK4OoA6A3zoBWcuM5BbJJfk+j3rdlQHy/AR4r
-	 UjfEiXmqKx4AwdHakq8I3qW4xmbEOwFows5GYaJuExpY3nUSP8Mv+bSvLVS3xO9OMMfyg
-	 2QoJGeKwNzxsqtouoSMD/s0fFYAWx3By69ihiHYJSO+GNoE+pbbsMjMR05N5lY1Yd5Q==
+	bh=ud3q1rvaKjqYwwiTvVwZhCjGHnHOIKJpIIKFnvkizxA=;
+	b=1S7w1HEbSQE9MKeC/XDAf84+Q/qwNL75BmrX6HTDjZzQGSuvYZucrnAPny7YZEECEQdH
+	 TP3fs4jJ5qurVzzvPrSQghRd8kcGHFw/dx0midkKb2m3x9/WSIk53SuhXTxNO5piKoj65
+	 oKNXbrBmp2jfYhJoGQD++qYMI+OTqiz1DPO1x+X3kYlWMU0emEbvUSgIBETNNcYqRcH5v
+	 ZAMXVXU0+izNJoMTzyOcUdCFhOMTntuWQdR1QrJZkslI0+26xvuc9g2tmOrTIZTfrg/JU
+	 wx6mHnP+245Re/GDOOGl5AtgxTOUwqGNb5jBxSMOnm97GAiS8TtuI0f0G5kZdlrkIJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZg2NPLC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fhGqp/wd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE113606A326;
-	Wed, 16 Dec 2026 17:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6790F606A31D;
+	Wed, 16 Dec 2026 17:51:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZg2NPLC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA2F1F00936;
-	Wed, 16 Dec 2026 17:51:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fhGqp/wd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC08B1F01562;
+	Wed, 16 Dec 2026 17:51:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443479;
-	bh=Wn91Yt3pXFb8gYdE5xTmXQZO+ZcEgwWo4jTRJ+ro1nA=;
+	s=korg; t=1797443482;
+	bh=ud3q1rvaKjqYwwiTvVwZhCjGHnHOIKJpIIKFnvkizxA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oZg2NPLCBTX+e5vUrWlBuHEIzlEbjCyi1jtzVIenIBknAPTWoxqgkE+jQBBjixuj6
-	 bd9iHtVzzwrr3GeDhMLHb94veTEaTbxovIfpzuQV4dThPYjB4q1JmBfRfK1g3EwIuj
-	 UEKAmbLwGabSIIYLFOPVrFuOzPX/YDMvzqAuUPeY=
+	b=fhGqp/wdOy8pR9TJ/AMhsK35wUn/L5Dh9wz7L+hZ3dgO4/QOm81WP7aWAJsrklDex
+	 MLdXYEkEGjW4AFMTM5Hx+mUkMpJNtZB3uXA203lGP2/ao+fbF6HMRAuZO1C54u8b6L
+	 iZ7cUFbQDq0so8c6PoNBGudEr1c6Y97KuunWQpO4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lin Tzu Yang <rongh7426@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Mani Tofigh <mt4022@columbia.edu>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 399/631] nvmet: use scnprintf() in the passthru device_path show
-Date: Wed, 16 Dec 2026 15:49:35 +0100
-Message-ID: <20261216145304.628968532@linuxfoundation.org>
+Subject: [PATCH 6.6 400/631] net: dont leave napi->timer queued when deleting a napi
+Date: Wed, 16 Dec 2026 15:49:36 +0100
+Message-ID: <20261216145304.657264016@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,43 +69,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lin Tzu Yang <rongh7426@gmail.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-[ Upstream commit 24ceb59772a29ae70b5f0f23c4835f00310d1b41 ]
+[ Upstream commit c1c39137dcc3134010566ff29a81c93124efa539 ]
 
-nvmet_passthru_device_path_show() returns the value of snprintf(),
-which is the length the output would have had. device_path keeps up
-to 4095 bytes, and for such a path the string plus newline does not
-fit: snprintf() stores 4095 characters and the NUL, and returns 4096.
-configfs then hands all 4096 bytes to userspace, so the read ends
-with a NUL byte instead of the last character of the path.
+A napi can be freed with its timer still queued.  napi_disable()
+cancels napi->timer, but napi_complete_done(), busy_poll_stop() and
+napi_suspend_irqs() start it without owning the napi and can do so
+right after the cancel.  netif_napi_del() only waits for that start to
+finish:
 
-Use scnprintf(), which returns the number of characters actually
-stored. A path that does not fit now loses only its trailing newline.
+  Task A (epoll_wait)                  Task B (queue reset)
+  napi_suspend_irqs()
+    rcu_read_lock()
+    napi = napi_by_id(id)
+                                       napi_disable_locked(napi)
+                                         hrtimer_cancel(&napi->timer)
+                                         napi_hash_del(napi)
+                                       netif_napi_del_locked(napi)
+                                         synchronize_net()
+                                         /* waits for Task A */
+    hrtimer_start(&napi->timer)
+    rcu_read_unlock()
+                                       kfree(rq)
+                                         /* timer still queued */
 
-Fixes: cae5b01a2afc ("nvmet: introduce the passthru configfs interface")
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Used subsys->passthru_ctrl_path directly because struct nvmet_passthru is absent. ]
+With netdevsim and debug objects:
+
+  [    3.073483] ODEBUG: free active (active state 0) object: 000000001504358f object type: hrtimer hint: napi_watchdog+0x0/0xa0
+  [    3.073515] WARNING: lib/debugobjects.c:629 at debug_print_object+0x1a4/0x3b0, CPU#0: napitimer/66
+  [    3.079603] CPU: 0 UID: 0 PID: 66 Comm: napitimer Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
+  [    3.084822] RIP: 0010:debug_print_object+0x1ae/0x3b0
+  ...
+  [    3.103822] Call Trace:
+  [    3.104408]  <TASK>
+  [    3.105933]  debug_check_no_obj_freed+0x496/0x5f0
+  [    3.109988]  kfree+0x33a/0x510
+  [    3.110715]  netdev_rx_queue_reconfig+0x357/0x580
+  [    3.111780]  netdev_rx_queue_restart+0x8f/0xc0
+  [    3.113924]  nsim_qreset_write+0x24d/0x350
+  [    3.117832]  full_proxy_write+0x109/0x1d0
+  [    3.118741]  vfs_write+0x1e3/0x1250
+  [    3.124758]  __x64_sys_pwrite64+0x18c/0x250
+  [    3.129645]  do_syscall_64+0xfb/0x590
+  [    3.131385]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Without debug objects, napi_watchdog() later runs on freed memory.
+
+Cancel the timer in __netif_napi_del_locked() right after clearing
+NAPI_STATE_LISTED, and start it in the three callers through a helper
+that cancels it again if LISTED is already clear.  Either the delete
+sees the queued timer or the start sees LISTED cleared.  The helper
+uses hrtimer_cancel() since hrtimer_try_to_cancel() doesn't dequeue a
+timer that is queued again while napi_watchdog() runs.  This also covers
+__netif_napi_del() callers that run their own grace period, and
+free_netdev().  With the fix, debug objects don't report a freed active
+timer anymore.
+
+Fixes: 6f8b12d661d0 ("net: napi: add hard irqs deferral feature")
+Fixes: 3fcbecbdeb04 ("net: Add control functions for irq suspension")
+Fixes: 58e2330bd455 ("net: napi: Avoid gro timer misfiring at end of busypoll")
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Link: https://patch.msgid.link/20261123-napi-timer-cancel-v2-1-00e6fc1be30f@columbia.edu
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Inlined the upstream timer helper in napi_complete_done() because it was the only affected call site. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/configfs.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/core/dev.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-index ddf28f260b801..98e56ad53cd8a 100644
---- a/drivers/nvme/target/configfs.c
-+++ b/drivers/nvme/target/configfs.c
-@@ -784,7 +784,7 @@ static ssize_t nvmet_passthru_device_path_show(struct config_item *item,
- {
- 	struct nvmet_subsys *subsys = to_subsys(item->ci_parent);
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 5fce3c474fd41..e25fa40847149 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -6345,9 +6345,16 @@ bool napi_complete_done(struct napi_struct *n, int work_done)
+ 		return false;
+ 	}
  
--	return snprintf(page, PAGE_SIZE, "%s\n", subsys->passthru_ctrl_path);
-+	return scnprintf(page, PAGE_SIZE, "%s\n", subsys->passthru_ctrl_path);
+-	if (timeout)
++	if (timeout) {
+ 		hrtimer_start(&n->timer, ns_to_ktime(timeout),
+ 			      HRTIMER_MODE_REL_PINNED);
++		/* Pairs with test_and_clear_bit(NAPI_STATE_LISTED)
++		 * in __netif_napi_del().
++		 */
++		smp_mb();
++		if (unlikely(!test_bit(NAPI_STATE_LISTED, &n->state)))
++			hrtimer_cancel(&n->timer);
++	}
+ 	return ret;
  }
+ EXPORT_SYMBOL(napi_complete_done);
+@@ -6716,6 +6723,11 @@ void __netif_napi_del(struct napi_struct *napi)
+ 	if (!test_and_clear_bit(NAPI_STATE_LISTED, &napi->state))
+ 		return;
  
- static ssize_t nvmet_passthru_device_path_store(struct config_item *item,
++	/* Full barrier implied by test_and_clear_bit()
++	 * pairs with napi_complete_done().
++	 */
++	hrtimer_cancel(&napi->timer);
++
+ 	napi_hash_del(napi);
+ 	list_del_rcu(&napi->dev_list);
+ 	napi_free_frags(napi);
 -- 
 2.53.0
 
