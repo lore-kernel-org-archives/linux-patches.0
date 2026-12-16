@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443335;
-	b=neTD2t9D53PEGaSo9lpDZckDAX5tODzSCuFFvyuv9oMyCggJbEFS5qX2JolDa3XtDh5u
-	 AaCAbQ6hWhF7KizvxvSSeQq7ToLuvX+0AbsLSu4Aroq+odDE9n+WVl2GMXDvvwfw+zvhs
-	 EYiGdCohfobSt8aVh/bI6bvVKSFBEYlkmoQO2gYoDnoxKgVoA1hNhVMWUG0xgK210L2fT
-	 ertMDJ4kOvpOgkOuuJ8CJ2hyq60Lr2XNhMeuUn3ciOddeOQyo+XV4YbeVlZgq29vOV27X
-	 Nj0Mq21a9vjd6KE2DeYlS7dUz5sRZLPj3QZ9MN14XRSVXnqj3XXU+3zwY6R5vHun2VA==
+	t=1797443338;
+	b=D+FLaAWifctm0Emf1SCeb0M/tbUK+JpmE5PQuZAiWL2s6MJksF7F2p9yPRpeYVKopoTz
+	 DnQCzJiJaxG+bnaXR3J6TYauMh68etgLJNA9UAYRU+I3/rUuPXuihjjGcOTHJrPX32OG4
+	 N0+ByaLD/TTRgw9tBXXqiZ1AarJ253oY9u7iocwSBLOfJsTS+czz+XNwWbqViIMM78AOC
+	 mtCeS5CKQtOb6WS9g05eJLod1DRvGKQcqg6tJIWBzxjhLoXWLwyJeOV+lsznk9ycvL/IT
+	 hxEvbAy0LAy1hgciDu7RwdBnlmOUKQArhSTtt4Y8SEVsLYJeJtg6Rya+ThL8gSpymxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443335;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443338;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UZYooXIWdNTNV1y35xeq5iFgDLpiOv1KSzP9tfAdv+0=;
-	b=G4RQpmUVtIUS/TFg3DlI9cwcjdNgEgQDKTBr/JpADaG3QT3DDaTGrlZLM+yMLtVwkW9t
-	 UTIRo4puNSQmLFd8sPiN3p2mAy7tdL+lAg96vhjmWtX4a7oGC4fVc6ES1WIjt/b5drZI6
-	 OwMhy5LebnvMDELBUrHn5DHK/r09LkRjc7d0+2Frntz/9JvekuLxvt8rM6lmVIvAsnZbt
-	 ePigMf3CqRNQ9sht2xtnD9h/117EYswM6ValVk1DQNm1v4uO7B8RT79oM/9v5bKd5v5Ii
-	 P8G3iCJrAdusrliVXZ8Q8OuDgj1yO01UPeccQ0sHB/QTFuCvb4QK/hIJS+02BbWEiHQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ElkMvBhdKOGe9T8wJSbIo1wMD0MSOzTG7PrQWAyjTE0=;
+	b=iIGiBuKjfcMteg9OUeZ2mzZIXA2hYd/81O/v3r2b4qC/kiFr0Ds5Gl+IYHj5Pf9CtzLH
+	 7ZO7203mHEjM1ahKlC9n2TMeNoXYSHjHVSFHI1jDzvca5KFI/Cd5KODDZxnPzCmQqWAr9
+	 eSIJDfnimLBn3A7g+Fe8e5Ce5POyzRtumuX7tUkYl/qOEfpKqg4jS87IyT/7dQ3E4aFKR
+	 NXQ1ZifaKZ0FdB/5aKjNx9QNd5HKo5AJCqZInJaXE+mhtauW63Epc+PybfgV5DoBGqSx7
+	 ENkTanNTIcXCyzszKDglN+4JEx4nSIVv974PvCvY/SCxcBci4za0MlWoXdsyfkLJuag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DmejuNlU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NDxPqFje;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D71606A31D;
-	Wed, 16 Dec 2026 17:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A701606A31D;
+	Wed, 16 Dec 2026 17:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DmejuNlU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27621F00936;
-	Wed, 16 Dec 2026 17:48:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NDxPqFje
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDEC21F00936;
+	Wed, 16 Dec 2026 17:48:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443335;
-	bh=UZYooXIWdNTNV1y35xeq5iFgDLpiOv1KSzP9tfAdv+0=;
+	s=korg; t=1797443338;
+	bh=ElkMvBhdKOGe9T8wJSbIo1wMD0MSOzTG7PrQWAyjTE0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DmejuNlUGNc9X4RIcsE0hTEW60xPwttClBWGIwUBkqFOxGb5MgO4g2AOvIM+/WK1N
-	 UhVRWFXWX6+snyf1v3FodbBphm1nx7/KCCl0yGprviwH5PCec11GJzw2UgjSKsDHVe
-	 CZh2kcUSgaEn2GXSI11ZmeMFcCIZN2+JPRQ8HLFs=
+	b=NDxPqFjeHnEy5ns2wmuyhpVrE64ym8IwkHJREAU77lSM9qTPgIpq5rRCRz3PDwhVH
+	 ytXINySAlhTNB8S74kPgzve8KsIuEbnl7QAuLWnkMe6JUJtPs9G/8S0tZCfdeoP78h
+	 FMY1b+r6OTzPv+wIVkaYrXnj66aW/ZX4xQyEs0W8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Felix K." <fk@mutemail.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 322/631] wifi: ath9k_htc: fix beacon slot selection once TSF exceeds 2^42 us
-Date: Wed, 16 Dec 2026 15:48:18 +0100
-Message-ID: <20261216145302.672170890@linuxfoundation.org>
+	Dean Sellers <dean@sellers.id.au>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.6 349/631] gpio: pca953x: restore output registers before direction on resume
+Date: Wed, 16 Dec 2026 15:48:45 +0100
+Message-ID: <20261216145303.375616370@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -63,90 +61,71 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Felix K. <fk@mutemail.de>
+From: Dean Sellers <dean@sellers.id.au>
 
-commit 05497f91c322d00c9cf8f27255090a544223c5fd upstream.
+commit 354e4d6f907ad7a60377bf817c700a674f063044 upstream.
 
-ath9k_htc_choose_bslot() derives the beacon slot from the TSF reported
-in the SWBA event as
+pca953x_regcache_sync() restores the direction registers before the
+output registers. If the chip lost power across suspend, it comes back
+with every line an input and its output registers at their power-on
+value, which is all-high on most of these parts. Restoring direction
+first turns the configured lines back into outputs while the output
+registers still hold that value. Every line programmed low is then
+driven high for the duration of the direction write and the output write
+that follows. Where those lines drive a load, there is potential for a
+spurious output.
 
-	tsftu = TSF_TO_TU(tsf >> 32, tsf);
-	slot = ((tsftu % intval) * ATH9K_HTC_MAX_BCN_VIF) / intval;
+Restore output first, while the lines are still inputs, and direction
+second. This matches device_pca95xx_init(), which already writes
+output before direction when bringing the chip up at probe.
 
-TSF_TO_TU() truncates its result to 32 bits, so tsftu is
-(tsf / 1024) mod 2^32 and wraps every 2^42 us (~50.9 days). 2^32 is not
-a multiple of the beacon interval (2^32 mod 100 = 96 for the default
-of 100 TU), so every wrap shifts the computed position within the
-beacon interval by 4 TU. Depending on where in the interval the SWBA
-event arrives, the wrong slot is chosen after one or more wraps. The
-state only recovers when the TSF is reset.
-
-Compute the offset within the beacon interval from the 64-bit TSF
-instead. For TSF values below 2^42 us and an even beacon interval the
-result is identical to the old calculation. TSF_TO_TU() in htc.h has no
-other user and is removed.
-
-This is the same issue as in ath9k_beacon_choose_slot(), which is fixed
-separately. Compile tested only, I do not have ath9k_htc hardware.
-
-Fixes: 832f6a18fc2a ("ath9k_htc: Add beacon slots")
+Fixes: b76574300504 ("gpio: pca953x: Restore registers after suspend/resume cycle")
 Cc: stable@vger.kernel.org
-Signed-off-by: Felix K. <fk@mutemail.de>
-Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261022105656.4175421-1-fk@mutemail.de
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Dean Sellers <dean@sellers.id.au>
+Link: https://patch.msgid.link/20261118070321.2557621-1-dean@sellers.id.au
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath9k/htc.h            |    2 --
- drivers/net/wireless/ath/ath9k/htc_drv_beacon.c |   10 +++++-----
- 2 files changed, 5 insertions(+), 7 deletions(-)
+ drivers/gpio/gpio-pca953x.c |   15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
---- a/drivers/net/wireless/ath/ath9k/htc.h
-+++ b/drivers/net/wireless/ath/ath9k/htc.h
-@@ -39,8 +39,6 @@
- #define ATH_RESTART_CALINTERVAL   1200000 /* 20 minutes */
+--- a/drivers/gpio/gpio-pca953x.c
++++ b/drivers/gpio/gpio-pca953x.c
+@@ -1224,20 +1224,23 @@ static int pca953x_regcache_sync(struct
+ 	u8 regaddr;
  
- #define ATH_DEFAULT_BMISS_LIMIT 10
--#define TSF_TO_TU(_h, _l) \
--	((((u32)(_h)) << 22) | (((u32)(_l)) >> 10))
+ 	/*
+-	 * The ordering between direction and output is important,
+-	 * sync these registers first and only then sync the rest.
++	 * The ordering between output and direction is important: restore
++	 * the output levels while the lines are still inputs, and only then
++	 * turn them into outputs. Restoring direction first would drive
++	 * every output at the power-on output value until the output
++	 * registers are written. Sync these first, then the rest.
+ 	 */
+-	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
++	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
+ 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
+ 	if (ret) {
+-		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
++		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
+ 		return ret;
+ 	}
  
- extern struct ieee80211_ops ath9k_htc_ops;
- extern int htc_modparam_nohwcrypt;
---- a/drivers/net/wireless/ath/ath9k/htc_drv_beacon.c
-+++ b/drivers/net/wireless/ath/ath9k/htc_drv_beacon.c
-@@ -266,20 +266,20 @@ static int ath9k_htc_choose_bslot(struct
- {
- 	struct ath_common *common = ath9k_hw_common(priv->ah);
- 	u64 tsf;
--	u32 tsftu;
-+	u32 offset;
- 	u16 intval;
- 	int slot;
+-	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
++	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
+ 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
+ 	if (ret) {
+-		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
++		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
+ 		return ret;
+ 	}
  
- 	intval = priv->cur_beacon_conf.beacon_interval;
- 
- 	tsf = be64_to_cpu(swba->tsf);
--	tsftu = TSF_TO_TU(tsf >> 32, tsf);
--	slot = ((tsftu % intval) * ATH9K_HTC_MAX_BCN_VIF) / intval;
-+	div_u64_rem(tsf, TU_TO_USEC(intval), &offset);
-+	slot = (offset * ATH9K_HTC_MAX_BCN_VIF) / TU_TO_USEC(intval);
- 	slot = ATH9K_HTC_MAX_BCN_VIF - slot - 1;
- 
- 	ath_dbg(common, BEACON,
--		"Choose slot: %d, tsf: %llu, tsftu: %u, intval: %u\n",
--		slot, tsf, tsftu, intval);
-+		"Choose slot: %d, tsf: %llu, offset: %u, intval: %u\n",
-+		slot, tsf, offset, intval);
- 
- 	return slot;
- }
 
 
