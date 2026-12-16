@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435876;
-	b=ISBfXEUrxHKFzk6n/QVjEMNpsRB+hyx5pRvRFFkcL21R8dS+09X5UxZ9BLfmlh56uOpJ
-	 Tmdci65+aGMUhf/2i9JdqMjghXVmtuBG8d81M74+tI5c5uyirtP+g6NprDtxQ5eb8qnrO
-	 dsHsoE8gzDd5DtDhfycGl1yBsAUiKYzCZYczaaHuIiZkjze6LgBRfhmjtyriLv2grghGq
-	 Yq/5LbBkkXNhyqLo0JRamK53PHVKFtyanrzqRL6xdU5XSYBxRytLzu4aNQak2aAcFrWT5
-	 iMFqxbH8/V06Kt/pcfhjai7/MwbUZZsRzvzkPwUzo0uSWBIFo1Ie8LOImtnatDPShvA==
+	t=1797435878;
+	b=UThubgBUm5bWru6JoENFN9bCgfenIkc1U3vPJLUvbvJB97HwgL+ZqlzKp89/OmzW0GtI
+	 3zTrm/T0iBdU5FoxbsQfQadRD7Ejn1DgPPso64sjySnsp2F4J10/HvEo6FUVVgg2VRkaB
+	 lY3ytQ2NEp7TEa5YBQhtKrXU31OOu0wHI05bt5sYi0FghP2maKi+bT2smT7WT9dElcwuY
+	 NcgEwv716/WvypeW0WhOieIMqKCXDP62E5/5p+yD8pwkSPOJ7M1uKMYbh7xppkCtLTMMC
+	 wjAeoRm2yKExzDQuUQIQnt6rvXfbWDtmuUxWiTyjsTeRxRKLDHWw0ER6l1UeQQ+p6vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435878;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e46sF/zusX4rzWt8l8eualaP2cqU2gp/1qpnrklYFxg=;
-	b=33o3HKDtVF8ol6ewCi4+WoE4U1FNzj0534a6fq5yOLl83+oiNilLjKAqWbJncgxWxXm5
-	 jD376zYXIlInPr+O87LZ5Bg5t+QJNfM0QQOmb3dPlqClgqkWoHb2agdETKNxWaMINkE4K
-	 FGcuLruTLdwBiEXhQe5OgCaZP4hlwovLSAxk91HMMzfAXAqqY5Ij7S4KDxpz4ge09a45A
-	 vku9ZwGesPngIi2C8MBrGJ/MrtixL7R5UYwPSe+/pRttBqxOg33mxSJTMKIC+m/7k4E6Q
-	 yfsRnUksQjC22m+XSYvotXk0EfvTmhpoAfIBAoOx1qQW1+8oaJhbDW3327Ws0mphb2A==
+	bh=vUCsbNFuZjqiWR06GsiHtmaKhLkgjhy9/Tsu2ElPFlc=;
+	b=KDpPQrkzesFSyT69qJTroAqQLFMAEWYzXO1nVMPRcHVebZqmCP05heg4Q0BCxMbfXvS4
+	 dIBTeMh/Kc4PjgLfcgHQoFYdDyOcWduMAsbFZHZWoHJ06aQNsU4gvqu6xguoB/guIlSxZ
+	 V68n2zyMOtg4LGJAZvuy5EdHm0FOnoVtk3n+04cIfMLRg0hP0ONmG2SMg1H4zuykWYa+o
+	 1KmxyX8UokVS4mW2fBJ1919Gp94UBykwWj4TMCySeCbSqlQyeW8EY4ueO1Vpryt4rzPWD
+	 upGkXNsmLgWRCL8cLkhRnzAMzG7IXkgG1Y7FCIQMP4jBOzuwNWhmUaj3+qFs9HpU7QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z57sQnvQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZnlM0uDl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26AE9606A31D;
-	Wed, 16 Dec 2026 15:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE03D606A31D;
+	Wed, 16 Dec 2026 15:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z57sQnvQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0F91F01562;
-	Wed, 16 Dec 2026 15:44:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZnlM0uDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EB8C1F00936;
+	Wed, 16 Dec 2026 15:44:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435876;
-	bh=e46sF/zusX4rzWt8l8eualaP2cqU2gp/1qpnrklYFxg=;
+	s=korg; t=1797435878;
+	bh=vUCsbNFuZjqiWR06GsiHtmaKhLkgjhy9/Tsu2ElPFlc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z57sQnvQnY6oUTHOysEoEDGFR0SmjEmiqfacE4+aqSeKxhIhKyU5wFZihJOPE4AtI
-	 boYP419YumyIVnTQ2GxU2J2Jm5xgVC6PuWN60eOPE5M1TH9YrJTGZXTSvfllk3kGxm
-	 Soh9fwrHYjFaXxgECP9D08AYP2xNxW5VVEIGpD74=
+	b=ZnlM0uDlOVt5Ap2hlbsCGwRvSmjyeQIKkj14iV+w3MHkFul+3Q1Z/bJpjA8xaiRv+
+	 RwGxgftvBRxF3rT1HaM5tm0Eha4QtFwP51G4cK2GAS7wh0RuZyZyOmj1PEQdtzN0Qw
+	 48MFCstbzc3J4TwUlpdbcHSVtCxc/5AAicYmTvZk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arthur Husband <artmoty@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Niklas Cassel <cassel@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0854/1124] Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"
-Date: Wed, 16 Dec 2026 15:49:55 +0100
-Message-ID: <20261216145404.233313315@linuxfoundation.org>
+	Markus Haberlander <markus.haberlander@rosenberger.com>,
+	"Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 7.3 0855/1124] i2c: cgbc: Fetch the status of a write transfer
+Date: Wed, 16 Dec 2026 15:49:56 +0100
+Message-ID: <20261216145404.259930546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,77 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: Markus Haberlander <markus.haberlander@rosenberger.com>
 
-[ Upstream commit 6b28e0e7a07353544de517c2c06357260637a6df ]
+commit f67ca96ad26f2302c45a0b47c03418d1e778ec30 upstream.
 
-This reverts commit 105c42566a550e2d05fc14f763216a8765ee5d0e.
+A write transfer sends the I2C command to the board controller and
+returns without reading the controller's I2C status, while a read polls
+the status until the controller is no longer busy. The status of a write
+is therefore never fetched:
 
-The 32-bit quirk was incorrectly applied to JMicron JMicron JMB582/JMB585,
-but it turns out that the root cause was actually a problem with BIOS
-configuration of PCIe root ports, enabling a features that causes problems
-with 64-bit DMA.
+- the write reports success before the bus transfer has finished, and
+  an error such as a NAK is only reported by the next transfer;
+- the controller keeps the status of the last write pending. On a
+  conga-PA7 (BIOS PA70R026, board controller CGBCP032), a board reset
+  with a write status pending does not power the board up again: after
+  a reboot that follows a write on the general purpose bus, the board
+  stays off until it is power cycled.
 
-This problem has now been fixed in commit 4fde44822512 ("x86/PCI: Disable
-enhanced atomics on AMD NBIO 7.7 and 7.11").
+Read the status after a write as well, as the read path does: poll until
+the controller is no longer busy, return the error it reports, and treat
+any state other than idle as an error.
 
-Since the real root cause has now been fixed, we can revert this incorrect
-quirk.
+Tested on a conga-PA7 with v6.18.64 and "i2c: cgbc: Propagate hardware
+errors when polling read status": without this patch, a write to an
+absent address returns success, the next read fails, and a reboot after
+a write does not come back. With it, the write itself fails, the next
+transfer succeeds, and 14 reboots, each right after an acknowledged or a
+NAKed write, all came back.
 
-Cc: Arthur Husband <artmoty@gmail.com>
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Link: https://lore.kernel.org/r/20260908190600.226485-3-mario.limonciello@amd.com
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+The patch and this changelog were drafted with the help of Claude
+Opus 5.5 and reviewed and tested by me.
+
+Fixes: 6894f640b8f3 ("i2c: Congatec Board Controller i2c bus driver")
+Cc: <stable@vger.kernel.org> # v6.13+
+Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
+Reviewed-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+Tested-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+[Thomas: Use USEC_PER_SEC]
+Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+Signed-off-by: Thomas Richard (congatec GmbH) <thomas.richard@bootlin.com>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261207-cgbc-i2c-storage-devices-support-v9-11-4fa27a0815d3@bootlin.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ata/ahci.c | 18 ------------------
- 1 file changed, 18 deletions(-)
+ drivers/i2c/busses/i2c-cgbc.c |   16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/ata/ahci.c b/drivers/ata/ahci.c
-index fdce365969b4f..f54953c258423 100644
---- a/drivers/ata/ahci.c
-+++ b/drivers/ata/ahci.c
-@@ -68,7 +68,6 @@ enum board_ids {
- 	/* board IDs for specific chipsets in alphabetical order */
- 	board_ahci_al,
- 	board_ahci_avn,
--	board_ahci_jmb585,
- 	board_ahci_mcp65,
- 	board_ahci_mcp77,
- 	board_ahci_mcp89,
-@@ -213,15 +212,6 @@ static const struct ata_port_info ahci_port_info[] = {
- 		.udma_mask	= ATA_UDMA6,
- 		.port_ops	= &ahci_avn_ops,
- 	},
--	/* JMicron JMB582/585: 64-bit DMA is broken, force 32-bit */
--	[board_ahci_jmb585] = {
--		AHCI_HFLAGS	(AHCI_HFLAG_IGN_IRQ_IF_ERR |
--				 AHCI_HFLAG_32BIT_ONLY),
--		.flags		= AHCI_FLAG_COMMON,
--		.pio_mask	= ATA_PIO4,
--		.udma_mask	= ATA_UDMA6,
--		.port_ops	= &ahci_ops,
--	},
- 	[board_ahci_mcp65] = {
- 		AHCI_HFLAGS	(AHCI_HFLAG_NO_FPDMA_AA | AHCI_HFLAG_NO_PMP |
- 				 AHCI_HFLAG_YES_NCQ),
-@@ -954,14 +944,6 @@ static const struct pci_device_id ahci_pci_tbl[] = {
- 		/* Elkhart Lake AHCI */
- 		PCI_VDEVICE(INTEL, 0x4b63),
- 		.driver_data = board_ahci_pcs_quirk,
--	}, {
--		/* JMicron JMB582/585: force 32-bit DMA (broken 64-bit implementation) */
--		PCI_VDEVICE(JMICRON, 0x0582),
--		.driver_data = board_ahci_jmb585,
--
--	}, {
--		PCI_VDEVICE(JMICRON, 0x0585),
--		.driver_data = board_ahci_jmb585,
- 	}, {
- 		/* JMicron 360/1/3/5/6, match class to avoid IDE function */
- 		PCI_DEVICE(PCI_VENDOR_ID_JMICRON, PCI_ANY_ID),
--- 
-2.53.0
-
+--- a/drivers/i2c/busses/i2c-cgbc.c
++++ b/drivers/i2c/busses/i2c-cgbc.c
+@@ -254,6 +254,22 @@ static int cgbc_i2c_xfer_msg(struct i2c_
+ 		ret = cgbc_command(cgbc, &cmd, cmd_len, NULL, 0, NULL);
+ 		if (ret)
+ 			goto err;
++
++		ret = read_poll_timeout(cgbc_i2c_get_status, status,
++					status != CGBC_I2C_STAT_BUSY, 0,
++					USEC_PER_SEC, false, adap);
++		if (ret)
++			goto err;
++
++		if (status < 0) {
++			ret = status;
++			goto err;
++		}
++
++		if (status != CGBC_I2C_STAT_IDL) {
++			ret = -EIO;
++			goto err;
++		}
+ 	} else if (i2c->state == CGBC_I2C_STATE_READ) {
+ 		xfer.write = 0;
+ 		xfer.read = len;
 
 
