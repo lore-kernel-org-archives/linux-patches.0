@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439200;
-	b=C+wLBQ6/sjMK2iMU1Pjo/uKBxfp7nG6iG86Lah+kNVMjYqVGOpR2r2LCxwIlPGWG07/M
-	 6A0lV+ByjjPJDKlYe+1k8PwfwCiHPhWrTvMHIno4UfWQSa7Qw42Z06/wleYzWta6i3lbf
-	 SyoFhmx0yfrCODzbZjj2wFynCBmF6RufGETTOZaQZmXJnZeWR82RNW+tkYpn2Vie6iAoc
-	 mJxLKKMZ2I3vhoQWjtr3zjRqsZKP7777WGO/BZ6dRpvZUAFszF/WXuZ+ns4yx2o1/2cu0
-	 8Ap6cVPBdTMbABkYGx4Bpe50/DA3lUOkQyiB3K3FhqyX9MD9BBCIJsErpWtHfhXn4cA==
+	t=1797439202;
+	b=kaZ9Y3qgjXKJX5HRaKMDwTRDQ5Ju/Rkzwhi8rKbJAEP/556GjBzExUFjKUbIr2MgZcYN
+	 aWazpnJLxd1I9Ek2l3lt4vbdEu3B+H1KKQqCMkUP6BjxwW2xy8ooE1bJqi+yEY4AP6NOG
+	 kYZJpVJIE94OFWjJaXIA48BkRlDKKFkR+PQdbLNbbTq8WGtAwq/akZfBpnwkp4KO7W66g
+	 px7EY3GpQq+KSFw7xLvJuzKItH5Tw0tM0A9WONVebVY4MS7BYMFhxvw4kr3myhbR97Vzo
+	 JGYC21QHc9Hiux1E+Q/kPdBpmJknsTWvKzpPy7cxkQWrDggC5MWdL+gvqtpfJVHkvlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439200;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JM1Bhrop3T0ulK/I4e6ShUB7+b0Ys4Cy4f8Uel1CfU8=;
-	b=WhcruUFIFO//4ePg6Ks/zLZgKi845d9boDGIPEFSRXzKFTLVrDmpVdfbD3qpORQosH6j
-	 Z8v4+xiX0wmlqA7oWMi6QiRCvKXO3ecYE+cuEDuFs8kzdEdQFr7gxlYmUS96XH6rWrUhp
-	 9Vfs1boJK/vqfoEvlP7fZ3xEMaZLjw5DD111ylU9Tb4g3WAfHvLeNzjPUN91YyUOTbPjY
-	 xMOGHXr9p4jXYYJWzlThzkcvV9tjEmyKuk64rtWSj8Nun+EFSwK89vT4aSaLHzmic4JTW
-	 vu6jef8151vqHQtCyrA/DZXCysVnb31nzvPVsRL5ABKB7cBiwFGXolu1EOg7odLqo7A==
+	bh=2UoYmyMZ+dCk6RUsTXKqXSPkDN5K4fYR9U6HvZYsCic=;
+	b=FCi41LaIuqJjd9YmRi2jKtx71OiZFDJJ50idp6u1o4VRaTelPWf6awgsSeGfToCNwaen
+	 QN+qwQSZv6IzKf2bplTQ/4KaPvTCy0Z13upBuEMOXjVmlk1giXk51Ms2ADaaO/o78CtdN
+	 DNKofJ6FQY1HZgZy3yU4Olrsuq9i86mc6T/P+a3SU3s1YA0he2HNqUhRWCRi34RTfNV0c
+	 eMJPjd4aDhaFEU7wJwGG9oOdjHNRhdbIxCgk0xG7gu86ivHK2FUWjGiQGJT+sSMKS0JTd
+	 3XHIIh8vvYYVPaTPoqPVfWY9MBJdFUfwb8H5yKPZGiouu1C2ltj34skN3mC5BQXgS+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCI7+Hqk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGUhHKTn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E505A606A31D;
-	Wed, 16 Dec 2026 16:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6855F606A31D;
+	Wed, 16 Dec 2026 16:40:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YCI7+Hqk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9231F00936;
-	Wed, 16 Dec 2026 16:39:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGUhHKTn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B95961F00936;
+	Wed, 16 Dec 2026 16:40:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439199;
-	bh=JM1Bhrop3T0ulK/I4e6ShUB7+b0Ys4Cy4f8Uel1CfU8=;
+	s=korg; t=1797439202;
+	bh=2UoYmyMZ+dCk6RUsTXKqXSPkDN5K4fYR9U6HvZYsCic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YCI7+HqkQHCi6LFYDOIVoW/nciMUy7+wXuPef/I4ScgukDGiyTznkIfL79z/NZ+Tt
-	 2yAUV5zAvhxhDANzmXIZdVQjLM7G34J9iEDye6WOeEgoW0E3iuN1YVPDqIMdZPwiso
-	 qAnkn6WvKpUp9DiIDtkBJaccLLXf+UwelbYbB54U=
+	b=aGUhHKTnlg+Gx8AK83aO4GWwx1OnbkeYrikjaJFWjAO0SWV5H2dMtEMtgffV2marH
+	 5TJNEtF4LDU22WpY/bBM8SjsZu73mEYALVUr1ROfc8c4NTwiBaxuQ+bO1a/FBHp6dY
+	 DCOqROyFIBBMXukcjYOODQfxYm4dSuCQwjSIh/nk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+cade843a1e4af0651f5e@syzkaller.appspotmail.com,
-	syzbot+a5b220cacb0618384d5a@syzkaller.appspotmail.com,
-	stable@kernel.org,
-	Michal Pecio <michal.pecio@gmail.com>,
-	Alan Stern <stern@rowland.harvard.edu>
-Subject: [PATCH 6.18 612/986] usb: hcd: Cancel BH giveback works on removal
-Date: Wed, 16 Dec 2026 15:47:51 +0100
-Message-ID: <20261216145343.574081856@linuxfoundation.org>
+	Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.18 613/986] usb: core: quirks: add quirks for Kinesis Advantage keyboard and hub
+Date: Wed, 16 Dec 2026 15:47:52 +0100
+Message-ID: <20261216145343.600837367@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,64 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
 
-commit 9c50cfb39a4b73ba5eba4ec822d46bb1f2f84d88 upstream.
+commit 07d35b715db577f9e75cfef337686f2757b7d185 upstream.
 
-Turns out, we do actually need to flush them, because workers use the
-'high_prio_bh' and 'low_prio_bh' members of 'usb_hcd' for a brief time
-after all URBs are completed, to track pending completions and possibly
-reschedule themselves - see usb_giveback_urb_bh() implementation.
+The Kinesis Advantage keyboard (05f3:0007) and its integrated USB hub
+(05f3:0081) fail to re-enumerate after suspend/resume or warm reboot
+when VBUS remains supplied, reporting "hub_ext_port_status failed
+(err = 0)" until physically replugged.
 
-Flushing would suffice if the works don't reschedule themselves, but
-cancel_work_sync() is more robust against stray completions.
+Add USB_QUIRK_DISCONNECT_SUSPEND so the devices disconnect on suspend
+and re-enumerate cleanly on resume, along with USB_QUIRK_DELAY_CTRL_MSG
+to avoid control transfer failures during re-initialization.
 
-Syzbot hit this issues twice, but not reproducibly yet. I needed a 3ms
-delay in usb_giveback_urb_bh() to get reliable UAF after unbinding an
-HCD. The works run in soft IRQ, so they can be preempted by hard IRQs,
-on PREEMPT_RT, or in a VM. The latter in particular seems to offer an
-opportunity for "unlimited" delays and may have affected syzbot.
-
-HCD unbinding can occur on hot removal of Thunderbolt peripherals like
-docks and monitors which contain xHCI controllers.
-
-Reported-by: syzbot+cade843a1e4af0651f5e@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/linux-usb/6a8a5047.dbb3a75c.13dd47.003e.GAE@google.com/
-Reported-by: syzbot+a5b220cacb0618384d5a@syzkaller.appspotmail.com
-Link: https://lore.kernel.org/linux-usb/6abb3515.c6a7fab7.e5ea7.0459.GAE@google.com/
-Fixes: 8fea0c8fda30129b ("usb: core: hcd: Convert from tasklet to BH workqueue")
-Cc: stable@kernel.org
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Link: https://patch.msgid.link/20261030072129.40d0d89c.michal.pecio@gmail.com
+Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+Cc: stable <stable@kernel.org>
+Link: https://patch.msgid.link/20261123102950.934878-1-shivakumarmar@chromium.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/hcd.c |   13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/usb/core/quirks.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/drivers/usb/core/hcd.c
-+++ b/drivers/usb/core/hcd.c
-@@ -3066,14 +3066,13 @@ void usb_remove_hcd(struct usb_hcd *hcd)
- 	mutex_unlock(&usb_bus_idr_lock);
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -355,6 +355,15 @@ static const struct usb_device_id usb_qu
+ 	/* Genesys Logic hub, internally used by Moshi USB to Ethernet Adapter */
+ 	{ USB_DEVICE(0x05e3, 0x0616), .driver_info = USB_QUIRK_NO_LPM },
  
- 	/*
--	 * flush_work() isn't needed here because:
--	 * - driver's disconnect() called from usb_disconnect() should
--	 *   make sure its URBs are completed during the disconnect()
--	 *   callback
--	 *
--	 * - it is too late to run complete() here since driver may have
--	 *   been removed already now
-+	 * Hopefully no complete() callbacks are running anymore; disconnect()
-+	 * routines should have waited for them to prevent UAF of driver data.
-+	 * But we must wait for workers to finish accessing the hcd which is
-+	 * about to be freed (and shamelessly drop any remaining completions).
- 	 */
-+	cancel_work_sync(&hcd->high_prio_bh.bh);
-+	cancel_work_sync(&hcd->low_prio_bh.bh);
- 
- 	/* Prevent any more root-hub status calls from the timer.
- 	 * The HCD might still restart the timer (if a port status change
++	/* Kinesis Advantage keyboard */
++	{ USB_DEVICE(0x05f3, 0x0007), .driver_info =
++			USB_QUIRK_DISCONNECT_SUSPEND |
++			USB_QUIRK_DELAY_CTRL_MSG },
++	/* Kinesis Advantage keyboard integrated hub */
++	{ USB_DEVICE(0x05f3, 0x0081), .driver_info =
++			USB_QUIRK_DISCONNECT_SUSPEND |
++			USB_QUIRK_DELAY_CTRL_MSG },
++
+ 	/* Avision AV600U */
+ 	{ USB_DEVICE(0x0638, 0x0a13), .driver_info =
+ 	  USB_QUIRK_STRING_FETCH_255 },
 
 
