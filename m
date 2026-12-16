@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442943;
-	b=TlVmjn8qkKqN9QrBiu2MDQdT0og0KnB2d0BUm9HZEBSAu/CzFeR3sm9Ipe0o1rcLLD5v
-	 KeaBQV3k72J/yz/0Raatfs+MGYh0EuFZpkeRpf2cvpYA9UlS+zFX210LmvzF6rq71LX63
-	 wk3p0dA5HmjxtyeyDegxh8p4nClfvJ/w9yU/f8mX9cxyGz6zhZnI2BdbQjolmarmR/8ac
-	 fwF9K0Tgcpi+SsG6NoJetGpsK1qUsfglX4VcBgC9Rn0Q8qJsCrBCbSAy6Ny6IE4O1Sbhq
-	 JnSdWMsgwEHPWpjPRG8jYR5aYyOYzZFdMiogCHvXVDLmJVCIjp5kZ3yavn4mrJlncyQ==
+	t=1797442946;
+	b=HJshR/D7hPrvtrgeWxtMpXBzoElKrVwC7PKxZmbVrqB8GmLgF2Rpb2AZ4Cc5iVa74vS4
+	 A+7P0Id//ooMqCSeySnI54dlnzCNHC2QWeWlr3l/dvnKV3eLPJgDioAut14htkswjx2Um
+	 Ci7vEseJE1vYz6dDMlttBGnuvYH4ANuHnRLjFh/Wp57cIzEAa4tOHoVfcXMI2J0lxSLiO
+	 ZC0jo8MkpvRZsoH7qHikRMFdmF3UuqB43/UH8fz7A0q/NWgU88lSdGKGV3a43qkfEOmMT
+	 GvZZEHhCAbmb7GjmR3jUn8yeS3LFFAF3Y82oE62eIrjuMi75PvSFArTSw2u40UZ1URg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442946;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=15gfCsLX61lBhrKnq40pa5wY6mMm4qQFHPjBvv7Zro0=;
-	b=FBY1RsCXSHT9IRqnAzt/Nb38gzCciZm6k8ZyUBG7/d7L0uk75TXU1zBruqqy2uxLx5Q/
-	 TvMm6ViFiQeJLnDcl4g5XmfSqG0+C1gPiiHBpFgMDAEkVskI+1KvNlf9OnSJTKr+2GkUV
-	 9ZNTbh7A0vJSquXQ0qLCxEX4tCo+g4yvWrKBr4Ri+ts/Xi8kd6z/wGCM3XlTPwuBySACd
-	 xc37w2LcoZ3quf6R++vj4HW1500RvscPKCyHZmPclVuQWr20yaSPuPsokLExKGcbCtTnq
-	 cD94ivS0EKawDCeyef3kibwxn513QvrHbIIW9077qJ0tArI/K3M3jFmUCWxyFt8soGQ==
+	bh=7LZOhSl4LkuRVw/uWYuJsN8N1PhWNvadxO1nwh2OUM4=;
+	b=yjEwNx//Ey2IWC+wO0nY/rUJjJHVhMldRlGPfy3ZJWEOCSYqZ1x51gnyD/IH4zQjpuw7
+	 CagiUNCbKoXaj0QtT8ddQRjiRMD51uIiQR1dr/PNtq0HoBSYTGl8uVkNXTbNOz5G8rLKV
+	 FprccRxgK1V+OAqLnsf/rRB+w7dWaiS+O26VLIlVTy9lRY/3/lvpeZHPMoMDvN+h2GttW
+	 /s2tGUPMjuLEN5sbn9OTXniXzSBS79VREbHRdQxiRAnb5suxbRwkqnKWhg8m9vHOD6bg8
+	 tPgHIKOtAlSTvAlgMySNUCH2IawrN2UhXZSbeH/vxsP6feFr3LjO2dL6nnowMXkf4Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fEWqYV2n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wJKTd+Oo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B41606A31D;
-	Wed, 16 Dec 2026 17:42:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDF606A31D;
+	Wed, 16 Dec 2026 17:42:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fEWqYV2n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41A51F00936;
-	Wed, 16 Dec 2026 17:42:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wJKTd+Oo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C54A1F00936;
+	Wed, 16 Dec 2026 17:42:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442943;
-	bh=15gfCsLX61lBhrKnq40pa5wY6mMm4qQFHPjBvv7Zro0=;
+	s=korg; t=1797442945;
+	bh=7LZOhSl4LkuRVw/uWYuJsN8N1PhWNvadxO1nwh2OUM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fEWqYV2nNoKsVz6IcPHxnC8ajbO4NVHNx3NYvY2/YlFajVyV7VOTpkcZ3intq2oho
-	 JRxjGcEXfu7Hox1PIfZRE4HAmY+qIZYQWnC7umMYjGqAbRdY5jqz9vV69deXxUXaU1
-	 nNkJjxbVYuZMV2y0ODaV31zYqcFIK3Pi84BtWB5w=
+	b=wJKTd+OoPQwvfR+MMp0SbpRvBMgpAQSFAkh73FJw1S01qZTutZK2roRK67MExrgLl
+	 1K0SUyug0DbdD1TFGZnQJiue0Lh4sf7tfRGgffFx9P1IepyXcqUpSblNUqVvMN0oyp
+	 vjJxsePNWHiy9TzW/XVM5fxVBWVktZxMAvdk11/A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zeroday zhao <zerodayzhao@tencent.com>,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	on Sim <tlatkdgus1@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 199/631] bpf: Fix verifier model mismatch on __sk_buff.remote_port narrow read
-Date: Wed, 16 Dec 2026 15:46:15 +0100
-Message-ID: <20261216145259.432099077@linuxfoundation.org>
+Subject: [PATCH 6.6 217/631] sctp: validate SACK pull length against chunk length, not skb length
+Date: Wed, 16 Dec 2026 15:46:33 +0100
+Message-ID: <20261216145259.891539428@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,64 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Xin Long <lucien.xin@gmail.com>
 
-[ Upstream commit 4722bac72de6f220e3e89fad04588ce606d49e6e ]
+[ Upstream commit 533ec433efdc11196f438da90d683053a57257ff ]
 
-On little endian, the ctx access conversion for __sk_buff.remote_port
-loads the 16-bit skc_dport and shifts it left by 16, producing a
-4-byte value of up to 0xffff0000.  It reports its width through
-bpf_target_off() as 2, the member size.
+sctp_sm_pull_sack() derives its pull length from the num_gap_ack_blocks
+and num_dup_tsns fields in the SACK body, but validates it against
+chunk->skb->len (the remaining packet data) rather than the SACK chunk's
+declared length. A malformed SACK with an inflated num_dup_tsns can pass
+this check when subsequent chunks pad the skb, advancing skb->data past
+the SACK boundary into later chunks.
 
-A 2-byte read is a narrower load of this 4-byte ctx field, but the
-fixup pass only masks the result when the access size is smaller
-than the reported width, so the masking is skipped.  The verifier
-models the register as [0, 0xffff] while the runtime value is
-[0, 0xffff0000].  Arithmetic the verifier folds to a constant can
-therefore take any 16-bit port value at runtime, enabling
-out-of-bounds reads and writes relative to map values.
+This misaligns the skb cursor for subsequent chunk processing. When an
+AUTH chunk follows, sctp_sf_authenticate() reads and compares the HMAC
+digest from the wrong skb offset while sctp_auth_calculate_hmac() writes
+the computed HMAC through the correct chunk_hdr pointer, bypassing the
+authentication check.
 
-Report the real produced width (4) so the fixup pass applies the
-usual RSH/AND masking to narrow reads.  Full 4-byte reads are
-unaffected.
+Fix by validating the computed pull length against the chunk's declared
+body length instead of the total remaining skb data.
 
-Fixes: 8a31db5615667 ("bpf: add access to sock fields and pkt data from sk_skb programs")
-Reported-by: zeroday zhao <zerodayzhao@tencent.com>
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261105060331.1912252-1-bsdhenrymartin@gmail.com
+Fixes: 730fc3d05cd4 ("[SCTP]: Implete SCTP-AUTH parameter processing")
+Reported-by: on Sim <tlatkdgus1@gmail.com>
+Signed-off-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/3fbf59d17a91c46098e3d4115e06987918b68c45.1794495702.git.lucien.xin@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/sctp/sm_statefuns.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 2052cb58dd2d0..ff75aace30218 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -9979,13 +9979,19 @@ static u32 bpf_convert_ctx_access(enum bpf_access_type type,
- 	case offsetof(struct __sk_buff, remote_port):
- 		BUILD_BUG_ON(sizeof_field(struct sock_common, skc_dport) != 2);
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 111c164cbdc9b..6213c7117768d 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -6368,7 +6368,8 @@ static struct sctp_sackhdr *sctp_sm_pull_sack(struct sctp_chunk *chunk)
+ 	num_dup_tsns = ntohs(sack->num_dup_tsns);
+ 	len = sizeof(struct sctp_sackhdr);
+ 	len += (num_blocks + num_dup_tsns) * sizeof(__u32);
+-	if (len > chunk->skb->len)
++	if (len > ntohs(chunk->chunk_hdr->length) -
++		  sizeof(struct sctp_chunkhdr))
+ 		return NULL;
  
-+		/*
-+		 * The converted value is 4 bytes wide, not 2: on little
-+		 * endian the 16-bit port is shifted into the high half.
-+		 * Don't use bpf_target_off() here, it would report the
-+		 * member size and the narrow-load masking in the fixup
-+		 * pass would be skipped.
-+		 */
-+		*target_size = 4;
- 		*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct sk_buff, sk),
- 				      si->dst_reg, si->src_reg,
- 				      offsetof(struct sk_buff, sk));
- 		*insn++ = BPF_LDX_MEM(BPF_H, si->dst_reg, si->dst_reg,
--				      bpf_target_off(struct sock_common,
--						     skc_dport,
--						     2, target_size));
-+				      offsetof(struct sock_common, skc_dport));
- #ifndef __BIG_ENDIAN_BITFIELD
- 		*insn++ = BPF_ALU32_IMM(BPF_LSH, si->dst_reg, 16);
- #endif
+ 	skb_pull(chunk->skb, len);
 -- 
 2.53.0
 
