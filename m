@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439741;
-	b=iZPe8GSPIi/wFsr6CatFMZQRKI3vM07wI6cUsQts11JBcN91L3WJ32M810vb8UQ6M480
-	 hwv+uuMDAhh1KG5qvTKdRMwPttzOXQYia5riMR7gaO1kiEvPr6acx9ms/K0EqxWIR3Avr
-	 skJblL2ryDv6OJAW4kQnZ4NFfVZhfQp4TfJC5puV25D7mHnNwQvQdCm8yGbJyzcPmKnKg
-	 e87PlLjgkucMnK64jbGg7kjcs6eOXGYdggupKFvghGpNqRdmGZClSAyLQxzNASg7ofvYD
-	 w3C5F9up83cCHsWqWSx7sMDX6Trf4zQLLSOl3IQzur4fqxPDrRrhflzwE1zkFb+/qYg==
+	t=1797439744;
+	b=32DAe6Iw46fthq5aSGDoVG7sgkRBVqSgQIPnw29oMqTj6semvXFGIpJ928SBB10zB6OZ
+	 oufdY8GOGYXOCgPsCJlbw8gc1YBryWB4RWNIGgF/cwmTOoV6CGgKr18vOYbNlSNrtWUnc
+	 vw7rQSaVFPqWI0I14qNRplZd+7y5m9CjXCDCp1tO1eda8OCq/TsPfByHUA0n09vvYyK2q
+	 x1/AN8U5Unhi4/BrpUrlz3NFt5p7XnKX363VRJif8AAD/qbAkFNbo4nCHAhQtxkgFcxVy
+	 3IizW9XZz9p4njNdnte38hwmtkcFXqzxHEZfOR2AbeeoqR3BQ7NA1pw1l/OIsA8M2dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439741;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439744;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+hWnNQ1G5c9PhfLvsHT2bIJ0NIKv3fYsovsGJa2NICU=;
-	b=az05ewWUVa1USFkrkLBw/HZPhUMEaB7O7FucyfmbIUtfUS5fjF2c/dkKfhxxzCWAG3ux
-	 fcRtFVcK8Zul1/CDHs3t01CD9sCwWLArIxWh5xOdr5iY3EkTFNKumwEVWoa6OB1NmSt8p
-	 Rc57d5TEwrvFe5ZdGqoWfQ8G3ZEBjE7S6DKAGYZGiOuzhmaX6IiqLemdsFS14+FYeWibz
-	 pue3P277v9RISRzut3S1XKPgDHqbM5DGODFu2k17SAUr/3MTMVkHRmDkRY3VB0hM8eIEK
-	 ry7BbxqyipPGh58bZoylSxRM6QrbL+B68rUBxJo9u2ev/I5QJ/aM6tHRrJY0/3YLMeg==
+	bh=7SD+7wRPQQGOKMg5a7R/z+kHds3O2QkbotQs5cDVk1Y=;
+	b=IUQHgyX3zqQ5MN+idM6iuQ1bLdH/tuExpSOiULV0BpicJ6JVBYw0QnpX4T5XRB+UxOAU
+	 9rkd4go2p0vZNiFv5w3aVqXQriVLJO/nKuApbBylSkXFqJWfPsGjZlwPwN6BgtocLBHTZ
+	 amt6qY1cgyS30Nb9rJeZXe2Eh2lEKVxsBAMI7C3gDcwShb+9WfpqwgV3xr/dBpGN5rrOM
+	 KO2DT6gIwKw+QDJQuazmIZd83SFRcvmSCe0M3Q4AnSRPVIxVSBFtFq11yOCp0sttczaJk
+	 zc6rpndKXWN5stTs5tarmRY+YpLYSOIq9vMlTLhsFzrUXrswtIoPcq0WsXiqc2UavbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zp1C2zPy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLooXZ72;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C99B7606A31D;
-	Wed, 16 Dec 2026 16:49:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91043606A31D;
+	Wed, 16 Dec 2026 16:49:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zp1C2zPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230D31F01562;
-	Wed, 16 Dec 2026 16:49:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oLooXZ72
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4BD31F00936;
+	Wed, 16 Dec 2026 16:49:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439741;
-	bh=+hWnNQ1G5c9PhfLvsHT2bIJ0NIKv3fYsovsGJa2NICU=;
+	s=korg; t=1797439744;
+	bh=7SD+7wRPQQGOKMg5a7R/z+kHds3O2QkbotQs5cDVk1Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zp1C2zPyD62S5hyNFP6/dukbq9K/CCf4ls3NBZmau7xkuiVFyBZovdHI9GQHPSDn9
-	 uXEszmKWroYD07I3wKIVsUISS1SKUm2Dd1o7FH5Dy0iVDNwVgd/JkpJjfsXZPU6tfs
-	 PKZkvv8t/5lD5lgzt/6EXAw7QrwVFAEpsq4NtpJY=
+	b=oLooXZ72JqVpWpDqyy8xjMEyyhtflfbbqRC+VvDmdyH0rL2WbgiWHliKM8baJ83s+
+	 3oMwzBUSBmTv5siGEOkPcxJvjXZRzqwYYwxVwIQsvntvVgrywAJ13o2Tp9w1AMxtYL
+	 ilnitXoo+1PIFKI0JKDUAobDEu3wNk7nbSWsNHJc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sanman Pradhan <psanman@juniper.net>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.18 798/986] nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
-Date: Wed, 16 Dec 2026 15:50:57 +0100
-Message-ID: <20261216145348.044214951@linuxfoundation.org>
+	Matt Turner <mattst88@gmail.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 6.18 807/986] parisc: Use inc_irq_stat() for the FP assist and unaligned counters
+Date: Wed, 16 Dec 2026 15:51:06 +0100
+Message-ID: <20261216145348.265780753@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,78 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sanman Pradhan <psanman@juniper.net>
+From: Matt Turner <mattst88@gmail.com>
 
-commit 7d30099b8b784aa9c4b6505317ebd0c45c0bf57a upstream.
+commit 6a923ca66ddd55f09b8005cd6968a715f0501015 upstream.
 
-sprd_efuse_read() reads a single four-byte block into the stack variable
-"data" and then copies the caller's full "bytes" length from it. The
-provider advertises word_size and stride of 1, so a whole-device sysfs
-read reaches the callback as a single 96-byte request, and
-__nvmem_cell_read() likewise submits cell->raw_len in one call.
+handle_interruption() enables interrupts when the trapping context had
+them enabled, so the FP assist trap (code 14) and the unaligned access
+handler can run preemptible. Both bump a per-CPU counter with
+__inc_irq_stat(), which is only safe with preemption disabled. A task
+can migrate in the middle of the read-modify-write and lose an update
+to another CPU's count, and with CONFIG_DEBUG_PREEMPT it warns:
 
-Reading the whole device (96 bytes for ums312_data) therefore copies 92
-bytes past the end of the four-byte stack variable into the caller's
-buffer. The read is reachable from the nvmem sysfs file when
-CONFIG_NVMEM_SYSFS is enabled, and from any DT cell wider than four
-bytes. Only the first block is read, so the returned data is also
-incorrect: later blocks are never fetched.
+  BUG: using __this_cpu_add() in preemptible [00000000] code: systemd-timesyn/1338
+  caller is __this_cpu_preempt_check+0x38/0x4c
+  ...
+  Backtrace:
+   show_stack+0x68/0x80
+   dump_stack_lvl+0x1a8/0x260
+   dump_stack+0x34/0x48
+   check_preemption_disabled+0x18c/0x194
+   __this_cpu_preempt_check+0x38/0x4c
+   handle_interruption+0x674/0x106c
 
-Read and copy one block at a time, capping each copy to the bytes left
-in the block so it cannot exceed sizeof(data), and account for an
-unaligned starting offset.
+(The rest of the trace is garbage from the unwinder bug fixed by
+"parisc: unwind: Stop at interruptions from user space".)
 
-Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
+Use inc_irq_stat() instead.
+
+Fixes: d0c3be806a3f ("parisc: show number of FPE and unaligned access handler calls in /proc/interrupts")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-11-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/sprd-efuse.c |   17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ arch/parisc/kernel/traps.c     |    2 +-
+ arch/parisc/kernel/unaligned.c |    2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/nvmem/sprd-efuse.c
-+++ b/drivers/nvmem/sprd-efuse.c
-@@ -5,6 +5,7 @@
- #include <linux/delay.h>
- #include <linux/hwspinlock.h>
- #include <linux/io.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/nvmem-provider.h>
- #include <linux/of.h>
-@@ -297,6 +298,7 @@ static int sprd_efuse_read(void *context
- 	bool blk_double = efuse->data->blk_double;
- 	u32 index = offset / SPRD_EFUSE_BLOCK_WIDTH + efuse->data->blk_offset;
- 	u32 blk_offset = (offset % SPRD_EFUSE_BLOCK_WIDTH) * BITS_PER_BYTE;
-+	u8 *buf = val;
- 	u32 data;
- 	int ret;
+--- a/arch/parisc/kernel/traps.c
++++ b/arch/parisc/kernel/traps.c
+@@ -633,7 +633,7 @@ void notrace handle_interruption(int cod
+ 	case 14:
+ 		/* Assist Exception Trap, i.e. floating point exception. */
+ 		die_if_kernel("Floating point exception", regs, 0); /* quiet */
+-		__inc_irq_stat(irq_fpassist_count);
++		inc_irq_stat(irq_fpassist_count);
+ 		perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, regs, 0);
+ 		handle_fpe(regs);
+ 		return;
+--- a/arch/parisc/kernel/unaligned.c
++++ b/arch/parisc/kernel/unaligned.c
+@@ -378,7 +378,7 @@ void handle_unaligned(struct pt_regs *re
+ 	int modify = 0;
+ 	int ret = ERR_NOTHANDLED;
  
-@@ -308,10 +310,19 @@ static int sprd_efuse_read(void *context
- 	if (ret)
- 		goto unlock;
+-	__inc_irq_stat(irq_unaligned_count);
++	inc_irq_stat(irq_unaligned_count);
+ 	perf_sw_event(PERF_COUNT_SW_ALIGNMENT_FAULTS, 1, regs, regs->ior);
  
--	ret = sprd_efuse_raw_read(efuse, index, &data, blk_double);
--	if (!ret) {
-+	while (bytes) {
-+		size_t avail = SPRD_EFUSE_BLOCK_WIDTH - blk_offset / BITS_PER_BYTE;
-+		size_t count = min(bytes, avail);
-+
-+		ret = sprd_efuse_raw_read(efuse, index++, &data, blk_double);
-+		if (ret)
-+			break;
-+
- 		data >>= blk_offset;
--		memcpy(val, &data, bytes);
-+		memcpy(buf, &data, count);
-+		buf += count;
-+		bytes -= count;
-+		blk_offset = 0;
- 	}
- 
- 	clk_disable_unprepare(efuse->clk);
+ 	/* log a message with pacing */
 
 
