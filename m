@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442640;
-	b=zHkG+i6KO97J5rsjBdloQjPmin7l3jihFeMFqeF09bdayL00T86SqYycmMeCQiI7JFiZ
-	 rJQXKN2nZ6qtzhRbhrnxrz0tOo7yB2V+hYRwuDBIugEfF2DgCRdS5bFapWMOx/l8Ebia/
-	 y+7/Riucuhmi35VEoErkQPF5NSXEh2HKj0BkFMh7nZBlW2brcICPy0fGm2rVTHhD/UZNF
-	 Q9JwIegO5SfgVlT/698HAtY2CXJ2uJXG4q4PsZzgnAxiS7JWYW03qD4jC6TCsjRo1kQ2b
-	 D2koeEfxfTy9bOvsmo0CCmRP1qpS5V4x8k6W+FuTQrdarP6v2Qo01WEYutRFAdMXifg==
+	t=1797442643;
+	b=4DyAiB49YevmQyBIJ/WrABahAFbM29r3Fxln+g/kPj6nRWsgilDPdqtxtJLcgDeKJfDw
+	 DGmxb5Kotqa+P6KkrpZqUhbhs2kx8IcJ+KlN1wY2jhLGe4Lwgl29liKT4+xn62uksyBoU
+	 fIwzjObrnNTyZaqCKV3w2bmroo7FghWbjCZUY+ZQ22BVVNveGUMXi1LBwPflNIZO3OUAq
+	 tzD+2kT14I2y8nNg4IXbkxRE5iG/t/yuqcgbHaU6Ns02KfO+NDQeUfdOCVS5LhW5KHt6d
+	 GauzmQlapfn1/XjbZxPatEHb4AFAbi48MnIxYZ5Yw9M4OiR6BaODfiXC7WsWJxJnrmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442643;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p+iFHhzDTciITqGrKehCofThGrugE5pesLyZrXXshGM=;
-	b=1XtnOkBLoZ2lzuWZ0l/YFB+QqgE0co949TBm6ohH9Dw196gqHlm640QOyRq4seX5PqZo
-	 7lov7js4tGPzGUiaTOgA6PQbQWf5QTOCeL712/G+eE2YjyW/S6vCp4bJJASb1z7wBuC7v
-	 aMEb15hYRj3dwY1V33qDrV5BsHukcAiFwGVbSrtvNeneA7EwXqUa+n7MaoPiExKqhjgOr
-	 VRd1PxNBg9WhJ3JnC4zkSwGw4BNJKGKzwmYs8cWBE69+ltBIMgBaAUll1Mz/owSWsLJU7
-	 wJn3Cuz/5xrCLTvKv8vRwPLSGlmb0d8Nv6CP/jymWApsMmSDRRhQ2gdTrdLJ+MrfFdQ==
+	bh=uA1+bmiFQwGgZmJomPJGlO0i4krM4tmUXlHKhMaSIbU=;
+	b=kOWCU7WQbGTdhOX5Cp0QfCNSc2KNZAu2FdxYKC5mwULYyQfLMdc/x7p3qaPHw/DPqVe+
+	 lTHHQnFoF2ejSbaKofeTHnWtc8/AXyAfoU6CZSqCtEXxeZNl4fMyk18Fsz/0eqjvJNckK
+	 cQtMk81phL1HoYUrebwMZRsVxD8SThJ922QBAqKC1n8jzxXKPlIiCNYH+EsFBJIwewnNG
+	 5m/zXomJujoNCNcl7x4cT/olPXVGDcttpaVc5tFai/Y7LLQqoXEOK4Xal6YpnsKrZi1wn
+	 mSlRw7ka4GDeBICchdK1PmDIMqLxXLupciu1+l7/l0gsBZLvBV1z6Wm1y/d7ghcMx7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKb5LgDL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=whL1SL9N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38DE606A321;
-	Wed, 16 Dec 2026 17:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7132E606A31D;
+	Wed, 16 Dec 2026 17:37:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qKb5LgDL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0299A1F01566;
-	Wed, 16 Dec 2026 17:37:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=whL1SL9N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C118F1F0156C;
+	Wed, 16 Dec 2026 17:37:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442640;
-	bh=p+iFHhzDTciITqGrKehCofThGrugE5pesLyZrXXshGM=;
+	s=korg; t=1797442643;
+	bh=uA1+bmiFQwGgZmJomPJGlO0i4krM4tmUXlHKhMaSIbU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qKb5LgDL28kA79xr2UpgIsJS3oPtc+dy81aVBBilNsAh45OM5WwvsGTU8TQu0gMzF
-	 TAUVcHxOoV2RfIfuEh/7Si2fSy5m1HuRVGB8OdnPNadCSZu6oWaCQc0XpqSVepk7BA
-	 mJXTzAK8DdogWz4pxsZoNFYYWDDqObCWd7bywrvs=
+	b=whL1SL9NLeu2EHE+xjDRTgrkVLPEBOWQbuj6vtJbIZyy4ripDd1RHw5A0z8DS+6gV
+	 A0t1mW/SqtxPZdxDeSU3o1vLDYBepCeXjZTE1DdGahBw2oDH5abBhaZEiLPTecSIIj
+	 4A/3u2RSdcmd8aJoAfzJfDd7oJ/jeAXwpUMRqP/M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lorenzo Golluscio <gollusciolorenzo@gmail.com>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	Mark Brown <broonie@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Yuchung Cheng <ycheng@google.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 107/631] ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
-Date: Wed, 16 Dec 2026 15:44:43 +0100
-Message-ID: <20261216145256.925360855@linuxfoundation.org>
+Subject: [PATCH 6.6 108/631] tcp: Skip active TFO blackhole detection for passive sockets.
+Date: Wed, 16 Dec 2026 15:44:44 +0100
+Message-ID: <20261216145256.949296857@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,52 +70,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 394e1d6c5edeb9c48c7e550202c732763c061ccd ]
+[ Upstream commit a315bda185d4b0b50a387162370ee0b7cca86faf ]
 
-In audioreach_shmem_set_media_format(), payload_size includes
-APM_MODULE_PARAM_DATA_SIZE and 8-byte alignment padding from
-APM_SHMEM_FMT_CFG_PSIZE(num_channels). While param_data->param_size
-subtracts APM_MODULE_PARAM_DATA_SIZE, header->payload_size sets
-payload_size - sizeof(*header), leaving APM_MODULE_PARAM_DATA_SIZE and
-alignment padding in the inner media format length so it exceeds
-param_data->param_size.
+tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
+tp->syn_data, and tp->syn_data_acked to pause active Fast Open
+globally when an outbound TFO connection hits consecutive timeouts.
 
-Compute header->payload_size with struct_size(cfg, channel_mapping,
-num_channels) so it matches the exact PCM media format payload size.
+However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
+to 1 on passive child sockets when accepting data in SYN.
 
-Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+When such a passive socket later hits consecutive RTOs,
+tcp_fastopen_active_detect_blackhole() misidentifies it as an
+active client socket and calls tcp_fastopen_active_disable(),
+disabling active TFO for the entire netns.
+
+This can be reproduced with the script below:
+
+    0 `sysctl -q net.ipv4.tcp_fastopen=0x203 \
+       net.ipv4.tcp_fastopen_blackhole_timeout_sec=3600 \
+       net.ipv4.tcp_early_retrans=0`
+   +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
+   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+   +0 bind(3, ..., ...) = 0
+   +0 listen(3, 1) = 0
+   +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) = 0
+   +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
+   +0 > S. 0:0(0) ack 1001 <...>
+   +0 accept(3, ..., ...) = 4
+   +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) != 0, tcpi_options }%
+   +0 read(4, ..., 1024) = 1000
+   +0 < . 1001:1001(0) ack 1 win 5840
+   +0 write(4, ..., 1000) = 1000
+   +0 > P. 1:1001(1000) ack 1001
+  +.2 > P. 1:1001(1000) ack 1001
+  +.4 > P. 1:1001(1000) ack 1001
+  +.8 > P. 1:1001(1000) ack 1001
+   +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActiveFail \
+       | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
+
+Without the fix, the last nstat shows these incremented by
+a passive TFO sk:
+
+  TcpExtTCPFastOpenActiveFail     1                  0.0
+  TcpExtTCPFastOpenBlackhole      1                  0.0
+
+Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
+
+Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
+tp->syn_data so there is no path where only tp->syn_data_acked
+is set to 1 on the active side.
+
+We could check tp->syn_fastopen_child and return early but removing
+tp->syn_data_acked check is stable-friendly.
+
+Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third consecutive timeout")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: Yuchung Cheng <ycheng@google.com>
+Link: https://patch.msgid.link/20261201104011.2286047-1-kuniyu@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ net/ipv4/tcp_fastopen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
-index 3a61961191f2c..e85ad958eb2f5 100644
---- a/sound/soc/qcom/qdsp6/audioreach.c
-+++ b/sound/soc/qcom/qdsp6/audioreach.c
-@@ -1145,12 +1145,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
- 
- 	header = p;
- 	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
--		header->data_format = DATA_FORMAT_FIXED_POINT;
--		header->fmt_id =  MEDIA_FMT_ID_PCM;
--		header->payload_size = payload_size - sizeof(*header);
--
- 		p = p + sizeof(*header);
- 		cfg = p;
-+
-+		header->data_format = DATA_FORMAT_FIXED_POINT;
-+		header->fmt_id = MEDIA_FMT_ID_PCM;
-+		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
- 		cfg->sample_rate = mcfg->sample_rate;
- 		cfg->bit_width = mcfg->bit_width;
- 		cfg->alignment = PCM_LSB_ALIGNED;
+diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
+index 9ba9e5d2aba14..5a5087c016f63 100644
+--- a/net/ipv4/tcp_fastopen.c
++++ b/net/ipv4/tcp_fastopen.c
+@@ -596,7 +596,7 @@ void tcp_fastopen_active_detect_blackhole(struct sock *sk, bool expired)
+ 	 * Fast Open globally after hitting the third consecutive timeout or
+ 	 * exceeding the configured timeout limit.
+ 	 */
+-	if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
++	if ((tp->syn_fastopen || tp->syn_data) &&
+ 	    (timeouts == 2 || (timeouts < 2 && expired))) {
+ 		tcp_fastopen_active_disable(sk);
+ 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFAIL);
 -- 
 2.53.0
 
