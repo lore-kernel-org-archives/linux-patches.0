@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433482;
-	b=l6RguLJ7PAvah3GnQJghZMz1E4lGbI6+15AqfwWlvKgzH2/6kOt9Lj6XclCA0UhMngNd
-	 MuqnT56bpIGJOf6d2kN5NYwS583dXQ+0ACaHuj9jNxuwH29rPUJ8RXDNaDAPXjEBCeTcH
-	 EJsgF25+6GQ21W4snsbWW49sATojhzADdG6fs2hfe40jWA613vFK0tLQBhWh/L8Y4iKT9
-	 TD22/fqH2aR5P5Wosu82hao/0ALJxZlTPpKIaEe9vNf3Ewoh2XlMu+kZPLducp7HuW08r
-	 DLL8O+sczxv7/x8BOEl0iViGGHXtivbuYtGgd/JEbonOCTwhTvxadtABukxcVFlj86w==
+	t=1797433485;
+	b=iZ0eqEcEBnw9La5R50QveuWkqm6FHj9vRZtCblFM8J4qkN5e5plNbgYtrHSFILajDNyo
+	 kfAM7SmjWRfyC5dWwxlGIT8EQdyOqv1wrgXwzQIRpwfeA/KrBi6n4h9h3k6SRQOOG32QT
+	 UbufIwfER0FqL1I4J9g9YpdHCzQcz1g4QCo5MAVNOW8WMmcvXcx18L32CQKLcbsBwnyxo
+	 xx2teGZJxbwwFEIJ4INxQBfY5F2Uqbs5A/o0RfNZteN9QhZz8mI+TFULL1s1iUjxDOFe/
+	 WLLIzqKhUL4g19BJI5URjTZDn70qnd/YH3WPXp8hZ0KQpgR+VEdDjXT90kRHQpjbKAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EvhgH3nOr4SyVQKd4qsF24o+7qU4yjBMAF1SdPs4bbU=;
-	b=QRV/jeXHvX8+xEZolgg2UZmvpZ7L2LRQeuX4Wz9DuQ/5sYk+e2Gowz/Cyg609TFnjsVK
-	 c9QyLuJCBZVE4gSWtP+sZNHObFtpYgCBqTBkl6UkRCMCO8ldn/GOfPX3Zquk8Kwj+8Zqh
-	 HkE45aZgEBaHpSGaLGjGMWyZSP1q6l/hO59lPmnBnwQtWvDKCrpybLxQzn8DaYBFlbWfR
-	 zMAbn1nPnKr73dToovtef2j0EOQYqm0PLi7LKiVRBPQTl018+A8MMmxNFDnI29ZrGB5gg
-	 oP3OxROQFtr4OSLF/P902G5OcGPFN6C2Ql4uzfACzIyk5zlWWHuxcVwQzam395mBmsw==
+	bh=7jxpEqw49k2fW2N3MBAX5jVAnUxNhCIQ9cht6dNPjpo=;
+	b=SFmw8O7GYqHU8mEedr31tto2fJbhkkIdNrHvkbnjO9D+XgdUz+5yD3IULhUhBPaOvaow
+	 u4eeh7PTTDxxFDyyEkzRMvAAZkv/I8meJrnRfiGs/dlf2ofTydS3lxTOkIHYxLdT2PMjs
+	 bTKweM5MwfYmQU7G4Jz1HLGvCDLEDlBtu4rPuoGbAVANszss28I9yBakalGkZiQvpFvrF
+	 PdIUEqM/ZeI3aPcdLz/lVWlvrypyw24pcd0x2beyVZnXUL7ebTdUFu5TlKQmxL98iPsNa
+	 LUVYXndKpPzL9g1ut6cLBPxuw42sPOOETuf9HRaF0sSdwG/cazrh7810Vx442z6VHaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oduElsxf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKAxlO2Y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF38606A31D;
-	Wed, 16 Dec 2026 15:04:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 550EE606A31D;
+	Wed, 16 Dec 2026 15:04:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oduElsxf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC43A1F00936;
-	Wed, 16 Dec 2026 15:04:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IKAxlO2Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69B41F00936;
+	Wed, 16 Dec 2026 15:04:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433482;
-	bh=EvhgH3nOr4SyVQKd4qsF24o+7qU4yjBMAF1SdPs4bbU=;
+	s=korg; t=1797433485;
+	bh=7jxpEqw49k2fW2N3MBAX5jVAnUxNhCIQ9cht6dNPjpo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oduElsxfxaZgWoChGsb+ClEXgIWkl87YS4k7n1nziHEOJLa2fuYJje+fiOdaJQfw6
-	 eRwI6CCogx4bf3IeN6cSJEmNuSD/dMxd74v7ANU/m55CvolvOf7EjzW2+38ncJC7jQ
-	 KrBxnWyeWNscNKZnmCSp8t+JZX5S3hJicg/GxGEk=
+	b=IKAxlO2YSjvMbPck1JtQXtWxJRp4aTIv6zXe0+2EUlkvgUSFme0lCMBlV4XA7f11j
+	 bSDJiL+fFSjjUOiydqSH7lvrpA0Na7J4VoSXy4j6MQfxVs8ENJPQaJfY2uWPJ7w8S+
+	 wBA9ef+uG/5sGb1emq+SbFEKjfYFXoPF5rj8hZ8k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Nickolai Zeldovich <nickolai@csail.mit.edu>,
+	Muchun Song <muchun.song@linux.dev>,
+	Jisheng Zhang <jszhang@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0220/1124] RDMA/uverbs: Zero the QP attrs in ib_uverbs_query_qp
-Date: Wed, 16 Dec 2026 15:39:21 +0100
-Message-ID: <20261216145348.021098509@linuxfoundation.org>
+Subject: [PATCH 7.3 0221/1124] riscv: mm: Define PAGE_KERNEL_RO
+Date: Wed, 16 Dec 2026 15:39:22 +0100
+Message-ID: <20261216145348.045252530@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,41 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Selvin Xavier <selvin.xavier@broadcom.com>
+From: Nickolai Zeldovich <nickolai@csail.mit.edu>
 
-[ Upstream commit 997ca6555b9fc38a4048fcc477e5f3a26cbe4415 ]
+[ Upstream commit 551bdd6fcaba4ffc98fd95c4d969d4470eae580f ]
 
-ib_uverbs_query_qp() allocates qp_attr and qp_init_attr without zeroing
-and copies fields such as alt_ah_attr, path_mig_state and sq_draining
-to userspace. Drivers are not required to set every field in their
-query_qp() callback, so uninitialized kernel heap memory can leak.
+Kernel mappings that generic code creates read-only are writable on
+riscv. With HugeTLB vmemmap optimization (selected by riscv and on by
+default with CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON), the tail
+vmemmap pages of every optimized huge page are remapped to one shared
+page with PAGE_KERNEL_RO so that a stray write to a tail struct page
+faults. On riscv that remap keeps _PAGE_WRITE, so such a write silently
+changes the struct pages of every optimized huge page instead.
+early_memremap_ro() (EFI system and configuration tables), the
+firmware loader's vmap() of the loaded image, and acpi_os_ioremap() for
+EFI runtime code and NOMAP regions, which asks for a read-only mapping
+precisely to avoid a writable mapping of executable code, are affected
+the same way.
 
-Allocate both structures zeroed.
+riscv defines PAGE_KERNEL_READ but not PAGE_KERNEL_RO, so
+include/linux/pgtable.h falls back to "#define PAGE_KERNEL_RO
+PAGE_KERNEL". Define PAGE_KERNEL_RO as PAGE_KERNEL_READ. FIXMAP_PAGE_RO
+then follows from asm-generic/fixmap.h: early_memremap_ro() now passes
+0xe3 instead of 0xe7 to __early_ioremap().
 
-Fixes: 7ccc9a24e012 ("IB/uverbs: Support for query QP from userspace")
-Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261104200244.52979-1-selvin.xavier@broadcom.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Tested on QEMU virt (riscv64, defconfig with
+CONFIG_HUGETLB_PAGE_OPTIMIZE_VMEMMAP_DEFAULT_ON and CONFIG_PTDUMP_DEBUGFS,
+booted with hugepages=8): before, every vmemmap entry in
+/sys/kernel/debug/kernel_page_tables has W set; after, the 28K of tail
+vmemmap of each huge page is mapped R without W.
+
+Fixes: a3c7d6b642e4 ("riscv: mm: hugetlb: Enable ARCH_WANT_HUGETLB_PAGE_OPTIMIZE_VMEMMAP")
+Assisted-by: LLM
+Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Acked-by: Muchun Song <muchun.song@linux.dev>
+Reviewed-by: Jisheng Zhang <jszhang@kernel.org>
+Link: https://patch.msgid.link/20261018023649.798595-1-nickolai@csail.mit.edu
+Signed-off-by: Paul Walmsley <pjw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/core/uverbs_cmd.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/riscv/include/asm/pgtable.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/infiniband/core/uverbs_cmd.c b/drivers/infiniband/core/uverbs_cmd.c
-index aca7c6ab55cd8..54da98431f40c 100644
---- a/drivers/infiniband/core/uverbs_cmd.c
-+++ b/drivers/infiniband/core/uverbs_cmd.c
-@@ -1668,8 +1668,8 @@ static int ib_uverbs_query_qp(struct uverbs_attr_bundle *attrs)
- 	if (ret)
- 		return ret;
+diff --git a/arch/riscv/include/asm/pgtable.h b/arch/riscv/include/asm/pgtable.h
+index 8b03b6106b59c..cce90c56b30f5 100644
+--- a/arch/riscv/include/asm/pgtable.h
++++ b/arch/riscv/include/asm/pgtable.h
+@@ -189,6 +189,7 @@ extern struct pt_alloc_ops pt_ops __meminitdata;
  
--	attr = kmalloc_obj(*attr);
--	init_attr = kmalloc_obj(*init_attr);
-+	attr = kzalloc_obj(*attr);
-+	init_attr = kzalloc_obj(*init_attr);
- 	if (!attr || !init_attr) {
- 		ret = -ENOMEM;
- 		goto out;
+ #define PAGE_KERNEL		__pgprot(_PAGE_KERNEL)
+ #define PAGE_KERNEL_READ	__pgprot(_PAGE_KERNEL & ~_PAGE_WRITE)
++#define PAGE_KERNEL_RO		PAGE_KERNEL_READ
+ #define PAGE_KERNEL_EXEC	__pgprot(_PAGE_KERNEL | _PAGE_EXEC)
+ #define PAGE_KERNEL_READ_EXEC	__pgprot((_PAGE_KERNEL & ~_PAGE_WRITE) \
+ 					 | _PAGE_EXEC)
 -- 
 2.53.0
 
