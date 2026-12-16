@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435212;
-	b=Ou/Tq35IWiRaoP+DhrdF9awc3GlWznKdkcadbhQa1SYOhVc63tW2OSGCW6Ny6ntlRo/w
-	 E0zVDooofkDn/lu3d2ZvivQcPsgHJ1KddtQ8yTxw7B/CuGO4AplQF1y3pmjsJQKoA8Rc6
-	 NuO00BViA7PRNz8SfibZrcmqaQN84qtgs0ocpIFhxGdIKG6Rlrxk+17q0fJ2IcvGdFoX3
-	 YqSLvicuun78ZiJt7QrROcJ2DmdR8HIjVx1k3lHie8f3CF8R4mb6Iv4jKhhKeV4NZ8Hud
-	 mv0rdAOBmU0txmTHIwqiawWVZsCz+ynbBDlyPv9NKlGMbqgwDwSwjl0M6OF6L/Vz5zw==
+	t=1797435215;
+	b=n56qi7L//GjiWxNm5HAYvAhpl+IvY4uuxwaHdcqYtRvUiijRvNmtTpdhDIEl5vHTKKV9
+	 fkruaawIAPCVQqCWaqHtvUqLXwWyjetohuSqVfLqI2rU4sXXK+RntJJLy59+bLoNJ8kBZ
+	 lsz2B2aM2CDCIhEphW7jqGa0EvwhtrEMRTUIixTgN3h0KMNMPegxuDDiUVex4/3lEQoIk
+	 MEmC6UAt8YpS57sPHRmwn3UWS9KR7yf97n5P+UfIw0KlpnCvBxQ2LhnDNXlxpILTKjyUo
+	 j9m8RKnctvOwhnArTjISdr0gBXWV5qv4kFPUYFLc2ta61YAonRWbQJjZw8T99wh3bNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435215;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=O9twXL5sCW0oH5jZI7+qEbkIiPhbwhz9gOWe3Ji8v5c=;
-	b=25P6THF30uEtz4vxA6LOcENwGr0R1mwZCKvz86U6LVHyqTq2VBItwVQwffvmToJxhcp7
-	 tHIfWdgBlGHQsxPiAeJK3lMFWal4rW+FW8t5/5+Q3mKws54uO0gD5bM5vYmcFmOdRQX45
-	 C9m6dMfs6MceZrxoTQv1j2uHNrEs4JeQ+JD1h4kPWtmlRs79SEb77qIoej+eKzOiHuCB2
-	 YnASRut31AhH32JF/gdUSQ3KBeQ9BmRrkeZDA8TBcI4oAQ2jnpX5DctBQZFDJmV3qFdGQ
-	 ZkebI/YqGAgxlwcGSYosd+smOoTDVuIkzBD5qJ+LjTJOl+z5PqS62JF+6/pYm9YTt/w==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=L9AqP2rSOWaBQRdDB2BM3KzeOb4PSwzwWny8h1jfVrw=;
+	b=tPOOdmHuE5XxRcuACasyPklcdJEgglf5Gv8H6sGHr3+o+w5tNbe0A5aiEOLUA5po4+mh
+	 I8NIV0jG2UMzZyfX+oF0alsr3dbSWtc0hueuXXqzIIQbXqQ0IjFuaKt+WmMQgZQndsvVA
+	 yexAJH04Q5ZytnPZNUNkkT24JIZKLriw+o7p0qv/zVsAoto+De7P02sI+hJbiZZG3HEvK
+	 t269aG6DpXCKacmers6PXf+bpjqThTkD747H1tKkTOeeP/vG8adD8lcngmTOrfsvJqVdg
+	 J1or8XQHSyv6YrJJXHb8qkoSyo57Tf3xOcQFTm5baHOHnyfoG9nxAF4ow6PEu4oETzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ix/eN1px";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LH/ud44X";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EAF2606A321;
-	Wed, 16 Dec 2026 15:33:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE94606A31D;
+	Wed, 16 Dec 2026 15:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ix/eN1px
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF4121F00936;
-	Wed, 16 Dec 2026 15:33:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LH/ud44X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746201F00936;
+	Wed, 16 Dec 2026 15:33:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435212;
-	bh=O9twXL5sCW0oH5jZI7+qEbkIiPhbwhz9gOWe3Ji8v5c=;
+	s=korg; t=1797435215;
+	bh=L9AqP2rSOWaBQRdDB2BM3KzeOb4PSwzwWny8h1jfVrw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ix/eN1pxAqHx37xUr00A7CReMiS8LSje+3VKYfFqzNYCoIsL+2Ily/x7jWesw7Uwp
-	 l3ebOoR63maKMiaC2V2hJt/oMG4yzYDspfXmr22M9TzaiAljxS4ntWzBAULI8J1aFM
-	 1eimfaYZPIslCq/Rs23qifbR8jrKbZn3JtY/xXGk=
+	b=LH/ud44Xt8otxnUOtpI8TW/JrCt6MJZaVPgIr/uCRfYyPu4A0bjfy4QzkUNGNL1Ie
+	 Mcq16oqqcZ+Eelk8GtXfg/K+cRfHSXbJwWAOodFSoVGGkiGHREiXNMtnfn68PgMnyw
+	 CqWJIt+MV6OmbhKc3TEoAVo2ZMLRGF7UXwTCgqMk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kent Gibson <warthog618@gmail.com>,
-	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 0581/1124] gpiolib: cdev: dont sleep in the SRCU read section in read()
-Date: Wed, 16 Dec 2026 15:45:22 +0100
-Message-ID: <20261216145357.124690554@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
+	Philipp Stanner <phasta@kernel.org>
+Subject: [PATCH 7.3 0572/1124] dma-buf: dma-fence: Fix timestamp misordering
+Date: Wed, 16 Dec 2026 15:45:13 +0100
+Message-ID: <20261216145356.877015084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -62,156 +62,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+From: Philipp Stanner <phasta@kernel.org>
 
-commit a3a1dbaf7460ad69d3c8d01d42832411531bc4d8 upstream.
+commit 22b496b8716a7083d63357014918bd60b2af9121 upstream.
 
-linereq_read(), lineevent_read() and lineinfo_watch_read() stay in the
-gdev->srcu read section while they sleep waiting for an event, so
-gpiochip_remove() blocks in synchronize_srcu() until an event arrives
-or the reader is signalled. The device lock is held meanwhile, which
-also blocks device_shutdown():
+fence timestamps can be written and read without any memory ordering
+since, presumably, forever. This can cause real bugs for parties whose
+algorithms depend on valid timestamp values.
 
-  task:init state:D stack:0 pid:1 tgid:1 ppid:0
-  Call Trace:
-   __synchronize_srcu
-   gpiochip_remove
-   devres_release_all
-   device_release_driver_internal
-   platform_device_unregister
-   gpio_sim_device_deactivate
+The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
+to be read as true before the union containing the timestamp actually
+gets the timestamp set. Thus, a reader could interpret the list-head in
+the union as a timestamp value by accident.
 
-Check the chip in a scoped SRCU section only; nothing after the check
-dereferences it. End the wait once the chip is gone, and return -ENODEV
-if there is no event to report.
+So currently, both direct users of dma_fence_timestamp() and parties
+that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
+which is especially likely to produce bugs on weakly ordered
+architectures.
 
-Reproduced with gpio-sim: setting "live" to 0 hangs while a reader is
-blocked in read() on a line request; with this change, the write
-returns at once and read() fails with -ENODEV.
+Fix the problem for now by adding appropriate memory barriers to ensure
+ordering.
 
-Fixes: bdbbae241a04 ("gpiolib: protect the GPIO device against being dropped while in use by user-space")
 Cc: stable@vger.kernel.org
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-4-aambrozewicz@nvidia.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Signed-off-by: Philipp Stanner <phasta@kernel.org>
+Link: https://patch.msgid.link/20261201091712.716354-3-phasta@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib-cdev.c |   50 ++++++++++++++++++++++++++++++--------------
- 1 file changed, 35 insertions(+), 15 deletions(-)
+ drivers/dma-buf/dma-fence.c |    9 +++++++++
+ include/linux/dma-fence.h   |    6 +++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -1485,6 +1485,20 @@ static __poll_t linereq_poll(struct file
- 	return events;
- }
+--- a/drivers/dma-buf/dma-fence.c
++++ b/drivers/dma-buf/dma-fence.c
+@@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(s
+ 	list_replace(&fence->cb_list, &cb_list);
  
-+/*
-+ * For the read() paths, which must not stay in the SRCU read section while
-+ * sleeping: that would stall gpiochip_remove() until an event arrives.
-+ */
-+static int gpiodev_check_chip(struct gpio_device *gdev)
-+{
-+	guard(srcu)(&gdev->srcu);
-+
-+	if (!rcu_access_pointer(gdev->chip))
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
- static ssize_t linereq_read(struct file *file, char __user *buf,
- 			    size_t count, loff_t *f_ps)
- {
-@@ -1493,10 +1507,9 @@ static ssize_t linereq_read(struct file
- 	ssize_t bytes_read = 0;
- 	int ret;
+ 	fence->timestamp = timestamp;
++	/*
++	 * TODO:
++	 * This is a (temporary?) fix to prevent misordering until we can
++	 * completely remove the TIMESTAMP bit.
++	 *
++	 * The counterpart of this barrier is the test_bit_acquire() in
++	 * dma_fence_timestamp().
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
  
--	guard(srcu)(&lr->gdev->srcu);
--
--	if (!rcu_access_pointer(lr->gdev->chip))
--		return -ENODEV;
-+	ret = gpiodev_check_chip(lr->gdev);
-+	if (ret)
-+		return ret;
+ 	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
+--- a/include/linux/dma-fence.h
++++ b/include/linux/dma-fence.h
+@@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestam
+ 	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
+ 		return ktime_get();
  
- 	if (count < sizeof(le))
- 		return -EINVAL;
-@@ -1511,9 +1524,12 @@ static ssize_t linereq_read(struct file
- 					return -EAGAIN;
+-	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
++	/*
++	 * The test_bit_acquire() calls order against the
++	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
++	 */
++	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
+ 		cpu_relax();
  
- 				ret = wait_event_interruptible_locked(lr->wait,
--						!kfifo_is_empty(&lr->events));
-+						!kfifo_is_empty(&lr->events) ||
-+						!rcu_access_pointer(lr->gdev->chip));
- 				if (ret)
- 					return ret;
-+				if (kfifo_is_empty(&lr->events))
-+					return -ENODEV;
- 			}
- 
- 			if (kfifo_out(&lr->events, &le, 1) != 1) {
-@@ -1805,10 +1821,9 @@ static ssize_t lineevent_read(struct fil
- 	ssize_t ge_size;
- 	int ret;
- 
--	guard(srcu)(&le->gdev->srcu);
--
--	if (!rcu_access_pointer(le->gdev->chip))
--		return -ENODEV;
-+	ret = gpiodev_check_chip(le->gdev);
-+	if (ret)
-+		return ret;
- 
- 	/*
- 	 * When compatible system call is being used the struct gpioevent_data,
-@@ -1836,9 +1851,12 @@ static ssize_t lineevent_read(struct fil
- 					return -EAGAIN;
- 
- 				ret = wait_event_interruptible_locked(le->wait,
--						!kfifo_is_empty(&le->events));
-+						!kfifo_is_empty(&le->events) ||
-+						!rcu_access_pointer(le->gdev->chip));
- 				if (ret)
- 					return ret;
-+				if (kfifo_is_empty(&le->events))
-+					return -ENODEV;
- 			}
- 
- 			if (kfifo_out(&le->events, &ge, 1) != 1) {
-@@ -2583,10 +2601,9 @@ static ssize_t lineinfo_watch_read(struc
- 	int ret;
- 	size_t event_size;
- 
--	guard(srcu)(&cdev->gdev->srcu);
--
--	if (!rcu_access_pointer(cdev->gdev->chip))
--		return -ENODEV;
-+	ret = gpiodev_check_chip(cdev->gdev);
-+	if (ret)
-+		return ret;
- 
- #ifndef CONFIG_GPIO_CDEV_V1
- 	event_size = sizeof(struct gpio_v2_line_info_changed);
-@@ -2604,9 +2621,12 @@ static ssize_t lineinfo_watch_read(struc
- 					return -EAGAIN;
- 
- 				ret = wait_event_interruptible_locked(cdev->wait,
--						!kfifo_is_empty(&cdev->events));
-+						!kfifo_is_empty(&cdev->events) ||
-+						!rcu_access_pointer(cdev->gdev->chip));
- 				if (ret)
- 					return ret;
-+				if (kfifo_is_empty(&cdev->events))
-+					return -ENODEV;
- 			}
- #ifdef CONFIG_GPIO_CDEV_V1
- 			/* must be after kfifo check so watch_abi_version is set */
+ 	return fence->timestamp;
 
 
