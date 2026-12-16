@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433923;
-	b=XiyJQBgVFZFXlvwOiSBdsswYWkGl1OkSsk1fBQy7ZJ4f3JGdFbAhUqjXfITc9HZTa/hn
-	 jUfYAMA0nx9gvs/48weJe/Z/bjIwncYcsfZU6bf3ABKZUtRCkdv0ErAXQhUWIDwdQsjSY
-	 gXNfLpyWDzKinjKy1lR7xAaklKTBZuu/T21S/JtLHks4fGpwTrrH1G02l+Bhe3aePpOJF
-	 6Ff1y81qJCxct33ae4OqHRvXI8/YZ4rIiivbaQlvCfhxdP+KLd7kT6rpDYQgSNUkJdWM1
-	 /lWTGu51G0r7+MBSG4YlXZVTqAM9s5sIGqhnJnLhinAdb1Ya1jnbTbrZ+1tpU/YtHmw==
+	t=1797433926;
+	b=tZ6wLdjqHK1pGic3dKKnX8T0nnlcTTcGLSg54wA/o1AMay0AQMRJkjCwL+/Pw9h7nEEA
+	 iynAL6bHNIR9DpJwqPnL9chwkyH5/gLEoXdMQNrgY+ISoSaO1Htqu8MBy8c8fSm6BviZS
+	 aALTuqDHUcZADMxVZJpjwYgr+GWUpa2p8cWG5GKrmjLBsGtl0egOetcLKJKpp4eEqGSYb
+	 RBkJ4oolezkxsXPim8mxs/flyezMySeM+55eP4Qs4QytJIgg6YwbL9Sj9XQa++lAKh+8D
+	 +Yu7jCNh739RSU8IJurJZnrWxm7q6t0zvlgtvyjdlZw4suqwQmNlJj1B/L/AeR6uThw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433926;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CDqZz6QYgqvF1DqIEopYLPt0FsFMrwraX4oaysxOQUM=;
-	b=V5PKGij9KWSucv0d/WNd5XJFCrGS+X+bP04BCwMdJvRH9Xc06m6ZfH0Q19G7TNgJysLx
-	 viXsDZwBPXZnS9HPrIQwFF0VYhimrSEmJ2qCrUzsCkfFI+yZW2eQMO9Sjpo/vFI+P4KCc
-	 KWZtcg8gMB+tx76rDLgO4WQkVkm2vdXuXH62EAqxPp8jNxSeiQRZ8XDHvYMW7ocyfmVjH
-	 AExwlSfB7uOFyikRUXOcVog8FivSpDHAgalJK3TGxDdqiX56v1ShKgTF1xJ2dRC4TwANF
-	 fnPX6uu1fZaSn5UI4g9PJPeHkX82yhrxRjp4Z25FMO2Gujk9wxCcZ2XCLcJQ2VlUsbQ==
+	bh=5hiWef8s7Fd4ncvLC8LhqiNq7cCEZd/CY7MlwjwoAX8=;
+	b=LArFV2MdjwlkFU1lLCtwpn0SKWDX26OTzHJES9mwTBFKcpmBWqZ6+c0MessCt8Jq9g65
+	 vFG085mCiej/o0syydNh0t3H1J5+22e8C7pU8jmqRfcHk44dyGwNRnN5RQLihKjJ+Ktv+
+	 CgfKb1Qyabnx4frRu9H911S7Tc/sgAwlmD4t8dEvumFJ5FrHZdXzh7YNcu5GHOdzUg40t
+	 4HgL/bzmtT9Yh+yNoJkEtB8A1p1Rd2GhctW+sCwCa+GoRYQMhMA+QF7XUsbsXz17s+Lf7
+	 Ndf6xWAD8Ma2hT+KqZeFtgETOXQI7qloyrgZXoyE2bbs0cuiqn2NAtNqW4FEAzycrvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXN09S6t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lhC1sRrE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C500F606A31D;
-	Wed, 16 Dec 2026 15:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F21606A31D;
+	Wed, 16 Dec 2026 15:12:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TXN09S6t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E221F00936;
-	Wed, 16 Dec 2026 15:12:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lhC1sRrE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A93151F00936;
+	Wed, 16 Dec 2026 15:12:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433923;
-	bh=CDqZz6QYgqvF1DqIEopYLPt0FsFMrwraX4oaysxOQUM=;
+	s=korg; t=1797433926;
+	bh=5hiWef8s7Fd4ncvLC8LhqiNq7cCEZd/CY7MlwjwoAX8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TXN09S6tvp2w8B+FQWbLvd+qOr3ZDBZO/l25LPAo7u6kbGvi7rm5XXFb7S/v85SOs
-	 LMgR3sMVTwLIBmUHjBL5M52zl6rlEVrBezgN07LbheijQV4ArK8RhFWAgZG1BF780U
-	 rnhtId8ZKwzIHqBl9UwWJ3KQLUypWLmLf3ZPIOrE=
+	b=lhC1sRrEgjVu4M5cDcuHCKatrVkRZsf+Z00I9pXeVsYnYlTsNCNPPYqETkpZTCN0U
+	 McZ3j8N5opVcGdX/yYgALElZUKxB0U1EJBZOHNmisGD//0y8E1H4g5jrP9QE3sa19h
+	 Cb7Uee5GjLiVwalUdfp1++EeEEa5jtCCZltX9Hbs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dimitris Charisis <dchar@cslab.ece.ntua.gr>,
-	Andrew Morton <akpm@linux-foundation.org>,
 	"Liam R. Howlett (Google)" <liam@infradead.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Chris Mason <mason@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
 	Andrew Ballance <andrewjballance@gmail.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
-	Florian Schmaus <florian.schmaus@codasip.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0378/1124] test_maple_tree: test maple_range_64 node in RCU mode
-Date: Wed, 16 Dec 2026 15:41:59 +0100
-Message-ID: <20261216145351.879891431@linuxfoundation.org>
+Subject: [PATCH 7.3 0379/1124] maple_tree: test emptying tree while RCU reading
+Date: Wed, 16 Dec 2026 15:42:00 +0100
+Message-ID: <20261216145351.904193190@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -74,81 +72,205 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dimitris Charisis <dchar@cslab.ece.ntua.gr>
+From: Liam R. Howlett (Google) <liam@infradead.org>
 
-[ Upstream commit 0fd271230891ad741b8a2f9ea814d584032afac9 ]
+[ Upstream commit d46ba9f99dbafe936a2810bfac505f7dc339d7b8 ]
 
-This commit adds a test that builds two maple_range_64 trees in RCU
-mode.  The first tree has a root that is a full maple_range_64 node and
-ensures that the destruction under RCU does not misinterpret the last
-slot as metadata. 226 insertions produce such a root on a 64-bit build.
+Add a test case for the rcu reader being restarted by emptying the tree.
+A reverse walk from index 0 must not return the new root entry.
 
-The second tree is a height 3 tree whose root holds 15 child pointers
-and metadata in its last slot, so every slot is non-zero and ensures
-that the destruction under RCU does not descend into the metadata slot.
-3166 insertions produce such a tree on a 64-bit build.
-
-Link: https://lore.kernel.org/20261005-fix-maple-tree-range64-rcu-v3-2-ebe7fb278e20@cslab.ece.ntua.gr
-Signed-off-by: Dimitris Charisis <dchar@cslab.ece.ntua.gr>
+Link: https://lore.kernel.org/20261103020724.2614498-3-liam@infradead.org
+Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Chris Mason <mason@kernel.org>
 Cc: Alice Ryhl <aliceryhl@google.com>
 Cc: Andrew Ballance <andrewjballance@gmail.com>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Florian Schmaus <florian.schmaus@codasip.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/test_maple_tree.c | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ lib/test_maple_tree.c | 165 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 165 insertions(+)
 
 diff --git a/lib/test_maple_tree.c b/lib/test_maple_tree.c
-index b9367c61e8b50..fb40e193a3cb7 100644
+index fb40e193a3cb7..10e5577ea0f19 100644
 --- a/lib/test_maple_tree.c
 +++ b/lib/test_maple_tree.c
-@@ -3710,6 +3710,36 @@ static noinline void __init alloc_cyclic_testing(struct maple_tree *mt)
- 	MT_BUG_ON(mt, ret != 1);
+@@ -3740,6 +3740,170 @@ static noinline void __init check_range64_in_rcu(struct maple_tree *mt)
+ 	rcu_barrier();
  }
  
-+static noinline void __init check_range64_in_rcu(struct maple_tree *mt)
++/*
++ * A reader that restarts after its leaf died may find a tree without nodes:
++ * emptied, or emptied and then given a single entry at 0.  Each case starts
++ * from a tree with nodes, built by check_seq().  The stores run while the
++ * reader holds rcu_read_lock, so they use GFP_ATOMIC.
++ */
++static noinline void __init check_restart_no_node(struct maple_tree *mt)
 +{
-+	unsigned long i;
-+	unsigned long nr_entries = 226; /* Build a full maple_range_64 root node */
++	void *ptr = xa_mk_value(1234);
++	void *entry;
++	MA_STATE(mas, mt, 0, 0);
 +
 +	MT_BUG_ON(mt, !mtree_empty(mt));
++	mt_set_non_kernel(99999);
++
++	/* find: the tree is emptied */
 +	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+
-+	for (i = 0; i < nr_entries; i++) {
-+		MT_BUG_ON(mt, mtree_test_insert_range(mt, i*10, i*10 + 9,
-+						      xa_mk_value(i)));
-+	}
-+
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, 0);
++	entry = mas_find(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != xa_mk_value(0));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	entry = mas_find(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_none);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != ULONG_MAX);
++	entry = mas_find(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_none);
++	rcu_read_unlock();
 +	mtree_destroy(mt);
 +	rcu_barrier();
 +
-+	nr_entries = 3166; /* Height 3. Root has 15 children + metadata */
-+
-+	MT_BUG_ON(mt, !mtree_empty(mt));
++	/* next: the tree is emptied */
 +	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+
-+	for (i = 0; i < nr_entries; i++) {
-+		MT_BUG_ON(mt, mtree_test_insert_range(mt, i*10, i*10 + 9,
-+						      xa_mk_value(i)));
-+	}
-+
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, 0);
++	entry = mas_find(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != xa_mk_value(0));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	entry = mas_next(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_none);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != ULONG_MAX);
++	rcu_read_unlock();
 +	mtree_destroy(mt);
 +	rcu_barrier();
++
++	/* find: the tree is emptied, then holds one entry at 0 */
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, 0);
++	entry = mas_find(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != xa_mk_value(0));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
++	entry = mas_find(&mas, ULONG_MAX);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_none);
++	MT_BUG_ON(mt, mas.index != 1);
++	MT_BUG_ON(mt, mas.last != ULONG_MAX);
++	rcu_read_unlock();
++	mtree_destroy(mt);
++	rcu_barrier();
++
++	/* find_rev: the tree is emptied */
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, ULONG_MAX);
++	entry = mas_find_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != xa_mk_value(100));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	entry = mas_find_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_none);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != ULONG_MAX);
++	entry = mas_find_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_none);
++	rcu_read_unlock();
++	mtree_destroy(mt);
++	rcu_barrier();
++
++	/* prev: the tree is emptied, then holds one entry at 0 */
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, ULONG_MAX);
++	entry = mas_find_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != xa_mk_value(100));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
++	entry = mas_prev(&mas, 0);
++	MT_BUG_ON(mt, entry != ptr);
++	MT_BUG_ON(mt, mas.status != ma_root);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != 0);
++	rcu_read_unlock();
++	mtree_destroy(mt);
++	rcu_barrier();
++
++	/* find_rev: the entry at 0 is below the minimum */
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, ULONG_MAX);
++	entry = mas_find_rev(&mas, 1);
++	MT_BUG_ON(mt, entry != xa_mk_value(100));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
++	entry = mas_find_rev(&mas, 1);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_root);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != 0);
++	rcu_read_unlock();
++	mtree_destroy(mt);
++	rcu_barrier();
++
++	/* find_rev: the reader is at 0 when the tree gets one entry at 0 */
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, 0);
++	entry = mas_find_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != xa_mk_value(0));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
++	entry = mas_find_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_root);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != 0);
++	rcu_read_unlock();
++	mtree_destroy(mt);
++	rcu_barrier();
++
++	/* find_range_rev: the reader is at 0 when the tree gets one entry at 0 */
++	mt_init_flags(mt, MT_FLAGS_USE_RCU);
++	check_seq(mt, 100, false);
++	rcu_read_lock();
++	mas_set(&mas, 0);
++	entry = mas_find_range_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != xa_mk_value(0));
++	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
++	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
++	entry = mas_find_range_rev(&mas, 0);
++	MT_BUG_ON(mt, entry != NULL);
++	MT_BUG_ON(mt, mas.status != ma_root);
++	MT_BUG_ON(mt, mas.index != 0);
++	MT_BUG_ON(mt, mas.last != 0);
++	rcu_read_unlock();
++	mtree_destroy(mt);
++	rcu_barrier();
++	mt_set_non_kernel(0);
 +}
 +
  static DEFINE_MTREE(tree);
  static int __init maple_tree_seed(void)
  {
-@@ -3999,6 +4029,8 @@ static int __init maple_tree_seed(void)
- 	alloc_cyclic_testing(&tree);
- 	mtree_destroy(&tree);
+@@ -4031,6 +4195,7 @@ static int __init maple_tree_seed(void)
  
-+	check_range64_in_rcu(&tree);
-+
+ 	check_range64_in_rcu(&tree);
+ 
++	check_restart_no_node(&tree);
  
  #if defined(BENCH)
  skip:
