@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436805;
-	b=CxpYgDhCx6EqhQyg8rZtvJWDin1WcdT7xin78DxflE1VsZZnskUdcdcqFLk10dmvJtvN
-	 yw71IqDqBauXi2kzDTmu35X5oFBeHrcRTpbd5L663uTxAeHKEhL0CXNZPfjW0jHEBXVTz
-	 5RrQNtktnXBAzSZQPcQMKKWYURh5RhE/TVi96ckkNildLG2e8gxifilXPSu2lgvDp+bTG
-	 LyG/OyDfFP8ACRbu3RNCJPx5gbmUuNGtse/Nn2XSg/euodl+tSj0wUT4tq8AuzXw76Rjh
-	 gVm73Jxfaw9+dYl5+EbPANDIkBunq16bmcRb5tjXu9PsBdzUVsXHFP0VoOce+sEfDow==
+	t=1797436808;
+	b=xSQyKUj8VLJBpInYZh3mwI1zw5GLVB156EQnyl9pSRc1aP+OQri4oTczyJt6WbI/2ZXn
+	 gu7UnwX4udLBr5FT16wpRSGYrOgW7h9MrF/oyqc7R6ZYunytlaGz+HswJXI/BIrclQ6Fl
+	 L8v/y91zZE+hZp1LdciDjaw6xmomgQRTh3TZ3IGtnp40Jsz4glF7DBbs0EGgYr6aHq/mu
+	 Waunyu4R5F2EfYsx0Rq1CYPBAJ+5GyoXvGlc3/r2klLS4nuo8DKc0F04vrRqSn6s8wDs0
+	 uA+2mRJ3QXbgjEezXvciengsRck+B4iTuPyKKA7CW454/q7MeMA/iUezreFAI3uSL0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436808;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YjgUKh+xl7SgtNpElKqB4Ez7tPP/+x1VoSjXZ6Rm9ZQ=;
-	b=xnC/bYHjLecjU1XxWd1uqCAyq3QQfECHJkaQBjRa2WE9pSTDYL6piagbLXDxaEoaETyI
-	 Arpm+8V7nyMFH5K+qdy68eZCgJPcsHD8i+0K9q0bK5PbNctCp/XD4pQ1P42qLPooallxR
-	 bg+eOLCKezlyI4OIQ1J/6tLXNGdGNxcfFyv56Fb4f00qt/NNsAsasuwGA3Kl3g5WELBae
-	 8ObhKMR5bPtFXNxunmV7lZ52mezedi+poth8ATNqTLiRPPK+xPitWSrJe7XpoDBb59fB+
-	 QMlxymcEUj17kO5oHRSAInzo00qBrMLPGDvgWklLnw1Fb/ivUtmwIK3/aoPjU5fU1OA==
+	bh=aDikSnMTiSldavNxDR6/CKW5IUqam0jDGwGfodHUNwc=;
+	b=B00SRDjRbbXwes2xN7+tLj2zYI6/4vnRKUjfQXE74G/1xYJZY++vvNtVEISs8etORXpP
+	 0JFFeUjUY2+jtYtTqm4PjBq29L2YfoDNAwQfEleRyV1zk6D6NwE5dkirX3rlAaiUXmv49
+	 AjaxZ5+4t2A/g9tNQL/MXPSk5yL4b2Qgqh2yBjFI2TDgk4Exr1NLKubEv78jJbB/+3sjk
+	 E6NZ1ttfpjAyvaA880WtZi4B66CRidgq876Pt5/ZKpndAc2FZmqJoB8jjrp2RKtTve3O6
+	 po4WN9Sx3xxaFP2D0SwvLvbYRX+tp3tMJMGEl55GJe8nx2ZwKAbalTS5DceuewfMnsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mq36m6WX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yGhtxgyI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2B92606A327;
-	Wed, 16 Dec 2026 16:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3166606A321;
+	Wed, 16 Dec 2026 16:00:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mq36m6WX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 103621F00936;
-	Wed, 16 Dec 2026 16:00:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yGhtxgyI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7551F01562;
+	Wed, 16 Dec 2026 16:00:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436805;
-	bh=YjgUKh+xl7SgtNpElKqB4Ez7tPP/+x1VoSjXZ6Rm9ZQ=;
+	s=korg; t=1797436808;
+	bh=aDikSnMTiSldavNxDR6/CKW5IUqam0jDGwGfodHUNwc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mq36m6WXM07TEVyOfov3E/AleqUrR0I4RPkYHr/Vkgn+N57QdAOgt4iwHmrttvCfG
-	 8XyWGgl6CiTfkpcgobB6B87NKu4Cv23rKMpP8+YSVQ50cYgOJdkw9esfVVz4BUUkUj
-	 AwEprb0MvSBbcYI26XC9u0HWOCjjsMSDIyb7c4K0=
+	b=yGhtxgyIfCii3+eZMIkiXdPhhQg/2XmM5jE8S9eykTwJSp73zVFyqrPQFOQFVsEe9
+	 eeVNmW98u6uZc88N0R16mSo8vNF+rTQ9kuv9ovIsHMl0F/slFs5bDcXZawrxwF5bIG
+	 nI4h8kpcHe9d5xswH3KQE4ih5d/fCmdvnKPpE5Qk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Jason Xing <kernelxing@tencent.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Nhat Tran <nhat.tranminhk2@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 026/986] xsk: fix xsk_addrs slab leak on multi-buffer error path
-Date: Wed, 16 Dec 2026 15:38:05 +0100
-Message-ID: <20261216145330.085956427@linuxfoundation.org>
+Subject: [PATCH 6.18 017/986] watchdog: core: Dont report time left for a stopped watchdog
+Date: Wed, 16 Dec 2026 15:37:56 +0100
+Message-ID: <20261216145329.819592627@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,72 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jason Xing <kernelxing@tencent.com>
+From: Nhat Tran <nhat.tranminhk2@gmail.com>
 
-[ Upstream commit e0f229025a8e774a695017a376c4a01279c0e66e ]
+[ Upstream commit 7ad760b1be330ae39e67fa0f405bb6518f82c861 ]
 
-When xsk_build_skb() / xsk_build_skb_zerocopy() sees the first
-continuation descriptor, it promotes destructor_arg from an inlined
-address to a freshly allocated xsk_addrs (num_descs = 1). The counter
-is bumped to >= 2 only at the very end of a successful build (by calling
-xsk_inc_num_desc()).
+watchdog_get_timeleft() calls the driver's ->get_timeleft() regardless
+of whether the watchdog is running. It is reachable through the sysfs
+timeleft attribute, which is world readable with CONFIG_WATCHDOG_SYSFS=y,
+and through WDIOC_GETTIMELEFT, also after the watchdog was stopped with
+WDIOS_DISABLECARD while the device is still open.
 
-If the build fails in between (e.g. alloc_page() returns NULL with
--EAGAIN, or the MAX_SKB_FRAGS overflow hits), we jump to free_err, skip
-calling xsk_inc_num_desc() to increment num_descs and leave the half-built
-skb attached to xs->skb for the app to retry. The skb now has
-1) destructor_arg = a real xsk_addrs pointer,
-2) num_descs = 1
+Drivers may not be able to access the hardware while the watchdog is
+stopped. omap_wdt only holds a runtime PM reference while the watchdog
+is running, so on a BeagleBone Black (AM335x) reading the counter of a
+stopped watchdog triggers an external abort. Any unprivileged user can
+hit it through sysfs:
 
-If the app never retries and just close()s the socket, xsk_release()
-calls xsk_drop_skb() -> xsk_consume_skb(), which decides whether to
-free xsk_addrs by testing num_descs > 1:
+  $ cat /sys/class/watchdog/watchdog0/timeleft
+  Unhandled fault: external abort on non-linefetch (0x1028) at 0xf9e35028
+  Internal error: : 1028 [#1] SMP ARM
+  PC is at omap_wdt_get_timeleft+0x4/0x14
+  LR is at watchdog_get_timeleft+0x24/0x130
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from timeleft_show+0x3c/0x80
+   timeleft_show from dev_attr_show+0x18/0x4c
+   dev_attr_show from sysfs_kf_seq_show+0xa0/0x138
+   ...
 
-    if (unlikely(num_descs > 1))
-        kmem_cache_free(xsk_tx_generic_cache, destructor_arg);
+and the same happens with WDIOS_DISABLECARD followed by
+WDIOC_GETTIMELEFT on the open device, once the module has idled:
 
-Because num_descs is exactly 1 the branch is skipped and the
-xsk_addrs object is leaked to the xsk_tx_generic_cache slab.
+  Call trace:
+   omap_wdt_get_timeleft from watchdog_get_timeleft+0x24/0x130
+   watchdog_get_timeleft from watchdog_ioctl+0x494/0x668
+   watchdog_ioctl from sys_ioctl+0x128/0xbcc
+   sys_ioctl from ret_fast_syscall+0x0/0x54
 
-Fix it by directly testing if destructor_arg is still addr. Or else it
-is modified and used to store the newly allocated memory from
-xsk_tx_generic_cache regardless of increment of num_desc, which we
-need to handle.
+If the ioctl comes before the module has idled, the read succeeds but
+reports 59 seconds left for a watchdog that is stopped.
 
-Closes: https://lore.kernel.org/all/20260419045824.D9E5EC2BCAF@smtp.kernel.org/
-Fixes: 0ebc27a4c67d ("xsk: avoid data corruption on cq descriptor number")
-Acked-by: Stanislav Fomichev <sdf@fomichev.me>
-Signed-off-by: Jason Xing <kernelxing@tencent.com>
-Reviewed-by: Alexander Lobakin <aleksander.lobakin@intel.com>
-Link: https://patch.msgid.link/20260502200722.53960-8-kerneljasonxing@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+A stopped watchdog will not reboot the system, so report 0 time left
+when neither WDOG_ACTIVE nor WDOG_HW_RUNNING is set, without calling
+into the driver. This matches the software fallback for drivers without
+->get_timeleft(), which already decays to 0 once the watchdog is no
+longer pinged.
+
+Tested on a BeagleBone Black: with the watchdog stopped, both the sysfs
+attribute and WDIOC_GETTIMELEFT after WDIOS_DISABLECARD return 0; with
+the watchdog started through /dev/watchdog0, timeleft counts down as
+before (59, then 56 three seconds later).
+
+Fixes: 452fafed839e ("watchdog: omap_wdt: implement get_timeleft")
+Cc: stable@vger.kernel.org
+Suggested-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Nhat Tran <nhat.tranminhk2@gmail.com>
+Link: https://patch.msgid.link/20261121052950.287506-1-nhat.tranminhk2@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Changed the bare return in watchdog_get_timeleft() to return 0 because the helper still returns an integer status. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xdp/xsk.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/watchdog/watchdog_dev.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
-index a131a43f6cb68..bcb291e9f89d2 100644
---- a/net/xdp/xsk.c
-+++ b/net/xdp/xsk.c
-@@ -771,7 +771,7 @@ static void xsk_cq_submit_addr_locked(struct xsk_buff_pool *pool,
- 	spin_lock_irqsave(&pool->cq_prod_lock, flags);
- 	idx = xskq_get_prod(pool->cq);
+diff --git a/drivers/watchdog/watchdog_dev.c b/drivers/watchdog/watchdog_dev.c
+index 8369fd94fc1a6..91103cedda6b5 100644
+--- a/drivers/watchdog/watchdog_dev.c
++++ b/drivers/watchdog/watchdog_dev.c
+@@ -432,6 +432,9 @@ static int watchdog_get_timeleft(struct watchdog_device *wdd,
+ {
+ 	*timeleft = 0;
  
--	if (unlikely(num_descs > 1)) {
-+	if (unlikely(!xsk_skb_destructor_is_addr(skb))) {
- 		xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
++	if (!watchdog_active(wdd) && !watchdog_hw_running(wdd))
++		return 0;
++
+ 	if (!wdd->ops->get_timeleft)
+ 		return -EOPNOTSUPP;
  
- 		for (i = 0; i < num_descs; i++) {
-@@ -838,7 +838,7 @@ static void xsk_consume_skb(struct sk_buff *skb)
- 	u32 num_descs = xsk_get_num_desc(skb);
- 	struct xsk_addrs *xsk_addr;
- 
--	if (unlikely(num_descs > 1)) {
-+	if (unlikely(!xsk_skb_destructor_is_addr(skb))) {
- 		xsk_addr = (struct xsk_addrs *)skb_shinfo(skb)->destructor_arg;
- 		kmem_cache_free(xsk_tx_generic_cache, xsk_addr);
- 	}
 -- 
 2.53.0
 
