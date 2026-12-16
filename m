@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442982;
-	b=gGIxbJ1HChkSmQqo9kXwkXI7fR+3sgmZ+DAGQvR/evNuo2nCsPm7jMT5y4jtjettpoJm
-	 QaPUq0u07Mn5IPPrCrHfbwKKoN/B+5mJSbpVoSE+HYq4Ud4yLvG62R6ir+LjwXrEseNn3
-	 fqxU4LLTcgWkkn4eH0eZV7NX1dVPxvxpjN9kcbyWGsFHZcZAYA30GpWNxnBTcuiRxhdB6
-	 JoT2JWSLTQrRPfGdgzmLWGhnRYHhKPghzUvj83K6TgVRHR5WDnlS6+RbgxEUO1sdz86ay
-	 2O5yx0iEwn7Y5xKgWvzJkSvoHhUQTKmW0Mg0Sk3ZUpIhHE/K1OVTwiF8CgkLPE11r3Q==
+	t=1797442985;
+	b=CEl1wyjz2ZvnvMCGbzL5JGNdCQ8M9g+Wf4FZYxOh+xBtS+QZmkSm/DbZrYC3dXmAT7qo
+	 omeDuYFGe5CUj1jo1BzG8P/2bYnNB4qhG/aCKykAwC4/p5n3PYcLZyV5Isk6k6LO8P9VK
+	 HfJyLcRlhsf5UvCMpfdHc+i4fL5LE9WlI/ct/bW0CAyjWPapqyItMwOqsZvapItKh/PwQ
+	 wjC/W8lV4pdHkmwUpraGbhKrS4sdU6GxeOCx0WvYF5CxJC1KBVICI27RHharoGXUMR5zk
+	 c+5pCgg1XR12eOuJ7T0lCerS4CIvXCkBU83vd60iFAkUGG3xdUcJoISWERe+q9BnL8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442985;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fucjhbovQAmOmijP/2PRGw7WkVjfedmrUL9ZMGnG+ac=;
-	b=1IC3fTOpFQ2VVNrYTV4l/LYQTvsKYJPk7M5Ul1r1ZayNRe66BI0vhlTl0EYBmm7+4MZT
-	 ueV2TL8ev70pofP9CY4Gl4bOwJrWKAsEDcfXeDq/8sqCxhD4NdQfyMYgE9Eta+IhfcCUU
-	 tTf+g0XhE2wgLTlTqTuQKJ+15YEAm+ISJlOtpClToj7S+iBFCba6eGCHEcH6Fu+GRtVmf
-	 t3jxNc6eK7lxgCt1rgOtjvGtWs802XsuDrU64DTkLlCl+fjOBvT1lAXpOb0FjvWC9cUiW
-	 3ByNmRryQbwS1Pt74gWN1G+YXaHIvAHZ6ZO0yt51stZLmu78FPwpkh1b9aPDg/jJ+gw==
+	bh=btmmzUZD3h0I73H2SX56tttciepshBfnGHTDK6T+RxQ=;
+	b=egawVouE7djRID7Q+mUoj7fSRAgdP0vqb2xh/luQR5Gk02Rwr0xMsQF1EmntTnMx+5UR
+	 AicfdKETn5PVAAqYKdGr96hMiNqE2BacO8B3QO4KgXjKXbLqBHGpoxevUNocq0ERJqgmG
+	 AtQXm9erLybJ4Y6MXFDBL29vLVivU6lxIKShpwgypOP7W5439Hpnx0zRtlV3QPvb2FAcL
+	 NGDWJS0gXUqGelo4K/uIn3PfgRdofm/cjZTJ3DpAqAXcwesFtC8jtsJ3P1rD0DbEgFe8F
+	 ikdWCGSdmASkHLZy/eGCqbp+Y0gAwWC/ss9lFjkAxMi9cAbV7mAWL2jtSigUys3tBNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="M/cSRrMf";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pVR01vLB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 588B2606A31D;
-	Wed, 16 Dec 2026 17:43:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80345606A31D;
+	Wed, 16 Dec 2026 17:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M/cSRrMf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8091F00936;
-	Wed, 16 Dec 2026 17:43:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pVR01vLB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A4E1F00936;
+	Wed, 16 Dec 2026 17:43:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442982;
-	bh=fucjhbovQAmOmijP/2PRGw7WkVjfedmrUL9ZMGnG+ac=;
+	s=korg; t=1797442985;
+	bh=btmmzUZD3h0I73H2SX56tttciepshBfnGHTDK6T+RxQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M/cSRrMffexrheBqCeiw1JR2ZZ8IwNgmnZNyK1b37MSs60ghzFn5V5f5uWfkuybh8
-	 Lbj2Sf6oGXym1o+1CrLD0VOFZ4uGMml9SfgeaU3GMfQGeK4zAIwsbLvf4BOJZ63wOW
-	 RNBMZ8x2beyfu0W1DU7+g46fUvOWYE69FEEmQ5c4=
+	b=pVR01vLBKO4okzANSciL7lX6PEeCzTChCtofH/7m37BnQi5YLmAYqtl8SN6pjONtO
+	 srgj2Ti1xUOhOw7f2qqI9n8rYFtV1BqIzGl1z7RqvebdzcPeECVTPjYsVjNF56pLAx
+	 v7ftx2Uu5Dv7QokCdKrppPXqpcBOqCQqyitJ3O18=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kalpesh Solanki <skalpesh942@gmail.com>,
+	Zhang Hewei <memoriaru@foxmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 229/631] tun: disallow setting ARPHRD_MCTP link type via TUNSETLINK
-Date: Wed, 16 Dec 2026 15:46:45 +0100
-Message-ID: <20261216145300.219262005@linuxfoundation.org>
+Subject: [PATCH 6.6 230/631] net: sparx5: fix RX ring stall on frames from inactive ports
+Date: Wed, 16 Dec 2026 15:46:46 +0100
+Message-ID: <20261216145300.247176894@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,54 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kalpesh Solanki <skalpesh942@gmail.com>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 0a3778b93be43f80ac529a1305a521ac55207a95 ]
+[ Upstream commit 81d2cf1c6d567260e3195d2ef049f44446a462a7 ]
 
-When an IFF_TUN device is registered as ARPHRD_NONE, mctp_register()
-attaches an mctp_dev context to it. For ARPHRD_NONE and ARPHRD_LOOPBACK
-devices, incoming packets in mctp_pkttype_receive() invoke __mctp_cb(skb),
-which initializes cb->magic = 0x4d435450 and zeros cb->halen.
+If the source port of a received frame does not map to a port with a
+netdev, sparx5_fdma_rx_get_frame() returns false without consuming the
+DB. The DB keeps its DONE bit, so every following poll picks the same
+DB and grows its skb with skb_put() again. This ends in
+skb_over_panic(), or in an RX stall if no more frames arrive.
 
-If a userspace process sets the link type of the TUN device to ARPHRD_MCTP
-via ioctl(fd, TUNSETLINK, ARPHRD_MCTP) and transmits a frame carrying
-protocol ETH_P_MCTP, mctp_pkttype_receive() evaluates dev->type ==
-ARPHRD_MCTP and calls mctp_cb(skb). Because frames allocated in
-tun_get_user() have a cleared skb->cb and were not constructed by an MCTP
-hardware driver, mctp_cb() trips:
+Drop the frame and return true, so that the DB is consumed like any
+other. Remove the extraction queue flush, as the FDMA has already
+extracted the frame, and ratelimit the error, as the source port comes
+from the hardware.
 
-    WARN_ON(cb->magic != 0x4d435450);
+Confirmed on Sparx5 (PCB135) with a kernel modified to give received
+frames an out-of-range source port, which made the board reset. The fix
+was tested the same way: only the bad frames are dropped.
 
-On systems configured with panic_on_warn=1, an unprivileged user in a
-user+net namespace can trigger a denial-of-service kernel panic.
-
-MCTP communication over TUN interfaces is designed to use ARPHRD_NONE.
-Setting ARPHRD_MCTP on TUN is invalid and has never functioned. Disallow
-ARPHRD_MCTP in TUNSETLINK by returning -EINVAL.
-
-Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
-Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
-Link: https://patch.msgid.link/20261112131056.234801-1-skalpesh942@gmail.com
+Fixes: 10615907e9b5 ("net: sparx5: switchdev: adding frame DMA functionality")
+Reported-by: Zhang Hewei <memoriaru@foxmail.com>
+Closes: https://lore.kernel.org/netdev/tencent_ACC296C1F221C304053BD0F1F4B0D2C2BA06@qq.com/
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261116-sparx5-rx-inactive-port-v1-1-343d8bab58bb@microchip.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/tun.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/tun.c b/drivers/net/tun.c
-index d876b4a365204..0c42c9c0392ed 100644
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3303,7 +3303,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
- 			ret = -EBUSY;
- 		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
- 			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
--			   (unsigned short)arg == ARPHRD_6LOWPAN) {
-+			   (unsigned short)arg == ARPHRD_6LOWPAN ||
-+			   (unsigned short)arg == ARPHRD_MCTP) {
- 			ret = -EINVAL;
- 		} else {
- 			unsigned char addr_len = tun_get_addr_len(arg);
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
+index 141897dfe3881..776b97bd812da 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
+@@ -232,9 +232,15 @@ static bool sparx5_fdma_rx_get_frame(struct sparx5 *sparx5, struct sparx5_rx *rx
+ 	/* Map to port netdev */
+ 	port = fi.src_port < SPX5_PORTS ?  sparx5->ports[fi.src_port] : NULL;
+ 	if (!port || !port->ndev) {
+-		dev_err(sparx5->dev, "Data on inactive port %d\n", fi.src_port);
+-		sparx5_xtr_flush(sparx5, XTR_QUEUE);
+-		return false;
++		dev_err_ratelimited(sparx5->dev, "Data on inactive port %d\n",
++				    fi.src_port);
++
++		/* Drop the frame, but report the DB as consumed so the
++		 * caller advances past it and recycles the DCB.
++		 */
++		kfree_skb(skb);
++
++		return true;
+ 	}
+ 	skb->dev = port->ndev;
+ 	skb_pull(skb, IFH_LEN * sizeof(u32));
 -- 
 2.53.0
 
