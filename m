@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443403;
-	b=GpJdYtYsFVd0r0h2dSBYFJBddfyZWEX704GXEx1o/ZABqMmB/UycL9SadPdra/Wfpg/M
-	 JBDIv87pAwW6fqo9Ab4qUMb/FL6RnP80dyQqGRRR1YqW4hMFaoZgV9Mq7HTdGIlvp/IMe
-	 U9drV5kHN/iUhs9dH/2Zi6gHHEdfqxOy5kmB5zJHQH+Ooo98OireSb5T6/k1kFI3qL9cn
-	 ESUYBCyTSVSfsykr5sfV0dhIsSNMrQkABh52ZwYFYIct6spF5rBvBYU5ffQ5YbWwHhv5/
-	 2gB3+CiZXrftUDH5YfioHcoshZvRnLTj3JGS8V/TG9m3FbH0aYi1Wv1OUjfEHNDvK7w==
+	t=1797443406;
+	b=A6KDYDQBgqdt+388pT9ONAeVBy1uqYvFPKtu+bPKy79Rd+YcwpWXtsHnX/kwe9KefXtP
+	 goSSJCKXJhB/U+jI571+jPuRL8MWuFey95kW4JDDc7Z0VKroRkfK12QUnhuXPBDj5shYg
+	 8e6UlMAyckT/CVRe7zB9iFAovyaTpo/UdbYGgiCZ2Lk3o5ggkR29EjtU/wuIRpLmCwBvM
+	 /u/b0CqMweIIe2ToNXfgrMFv8JWh3k8N+y83WM3lGAXpPAeJFWsj3PXViI419PXKQBLOt
+	 a3medGteYZE33eb95NeVKbmxszmxR4pnb/ShAVOrJVcBOwMr1nri8aBfaSsVeUWu5Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443406;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+OC0LwibSNOETnWhQ7FnfkTvQqv8yQxN3ah3Fpfnxg8=;
-	b=EfaNmJKLL9cfmebdFGur2SWEsL+oKTAIYeu+oxNtrB2K6DvIvDoZITTUw8Ew+AfS/Dr4
-	 bK5EDIBZr9UJ0OR63fMmRsBendRwl71TW4dX9qfY+nJ2jA5n5e0Qyg2CzvbMhFgO4+nve
-	 /Z07z1nKnUtb2Zx7Er1hbOupFq7MmqKJ2A5LzO3bgL678aitBppHtezNwvETP/iGptw3W
-	 dkrrrtGTM4c2f6ZekEBVK+D8MlX9HiD0lr+6FF9MJqPxqSvi13h8WfsJ97pNFWLKbO5EZ
-	 JQRDza2lYHqz7/A+vRHr1rpxGp5NT6g6IiKwm45iyjt3m90LBWWxlwyZGZe6X8faM5Q==
+	bh=QfvEoskyFyg0zU4cRzPhEcsFPyxzthI1WZM5mBIxEvo=;
+	b=AqHEJP+weZb4Ytx/NM2pg0tPPUkIoNd+blAKgat4ceSTZxmsjAqqcdHs3W+E+N47qecP
+	 X1HmqDfW44ZOFYfke/FMMEbgrvZUKW0hSH63JIDRmhDdKSqzbMqJQFkROBmrO3tPxVOY2
+	 h+JMfKI3Qj3f3jYAhI0TeNNGnbn++5k/n3yTRZ0HHTNKTMjb0Ltn7KwmAinZJaAatB2fz
+	 2XOV1qHNKc9FLUnW66mwOlhnnSxTtaH/4Q3QbQiM0tG7sc++n5H/ZBi+p2xSpbuQo6cG8
+	 VfZ1ULY5VUnCnykNRqQN/UG7E8fWMVOOTzi2J84upGTs2o+EJ2bxpOdjYFAgreNTM8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCyLOK4Y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="HN5FK+/w";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06814606A320;
-	Wed, 16 Dec 2026 17:50:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E51AE606A31D;
+	Wed, 16 Dec 2026 17:50:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uCyLOK4Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 855E51F00936;
-	Wed, 16 Dec 2026 17:50:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HN5FK+/w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7A31F00936;
+	Wed, 16 Dec 2026 17:50:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443402;
-	bh=+OC0LwibSNOETnWhQ7FnfkTvQqv8yQxN3ah3Fpfnxg8=;
+	s=korg; t=1797443405;
+	bh=QfvEoskyFyg0zU4cRzPhEcsFPyxzthI1WZM5mBIxEvo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uCyLOK4Y0lSIylmf+p5twcBLGL6GywUcuddot+TNSgmjmpIQsTrEEb4V74z4/Txfd
-	 wYJ/7So0XOy/zWY0XDRDz7CkNCmpaLuPVZapqgQ5CciHNT9Tk47zoPeXlixMPBUy8e
-	 H5tmv6SopMSkA0HSfxjrExOgvTxS7E+OY3x33x+o=
+	b=HN5FK+/wBlIF33baSI++FmzmOJwlOK7ge0B8o/wzcSK5BYKZuSsSAjh7SmYuYPghS
+	 U5eAR9dOv76JgDqGXdZyDs9Knr7r6WjZ3iZaD3pqBNt3He0Yo37nmHJmt/IolsmXm3
+	 CQnZoG89jZersnL/1xj8qRji0N2TysIHXZA9LCQE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Luca Leonardo Scorcia <l.scorcia@gmail.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 374/631] xfrm: espintcp: read the socket error queue for MSG_ERRQUEUE
-Date: Wed, 16 Dec 2026 15:49:10 +0100
-Message-ID: <20261216145303.996258842@linuxfoundation.org>
+Subject: [PATCH 6.6 375/631] drm/mediatek: mtk_hdmi: Set tz_disabled for mt8167
+Date: Wed, 16 Dec 2026 15:49:11 +0100
+Message-ID: <20261216145304.020463900@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,42 +69,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
 
-[ Upstream commit d60bd31718cd22e24c1deb9666adaef3343bdb9f ]
+[ Upstream commit 1685620b70ec7a25b16602ae75faa2f1cd6c1760 ]
 
-An ESP-in-TCP socket can have a TX timestamp queued and report POLLERR,
-but recvmsg(MSG_ERRQUEUE) returns EAGAIN because espintcp_recvmsg()
-reads the IKE queue instead. If an IKE message is pending, the same call
-consumes that message as though it were an error-queue result.
+Just like mt2701, MediaTek mt8167 does not require an ARM supervisor mode
+call to toggle HDMI output.
 
-Handle MSG_ERRQUEUE through inet_recv_error() before reading the IKE
-queue. This exposes queued error metadata and leaves IKE messages for
-normal receive calls.
-
-Fixes: e27cca96cd68 ("xfrm: add espintcp (RFC 8229)")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: added the addr_len argument to the inet_recv_error() call ]
+Fixes: 511cf7d12331 ("drm/mediatek: hdmi: Add MT8167 configuration")
+Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261010115539.9237-6-l.scorcia@gmail.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+[ sashal: Adjusted the context to match the existing MT8167 field order without .ver_conf. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/espintcp.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/mediatek/mtk_hdmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
-index d6fc455465552..0369145f8151a 100644
---- a/net/xfrm/espintcp.c
-+++ b/net/xfrm/espintcp.c
-@@ -150,6 +150,9 @@ static int espintcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
- 	int copied;
- 	int off = 0;
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+index e55ffa418e933..fefa96cc34a9e 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+@@ -1799,6 +1799,7 @@ static const struct mtk_hdmi_conf mtk_hdmi_conf_mt2701 = {
+ };
  
-+	if (unlikely(flags & MSG_ERRQUEUE))
-+		return inet_recv_error(sk, msg, len, addr_len);
-+
- 	skb = __skb_recv_datagram(sk, &ctx->ike_queue, flags, &off, &err);
- 	if (!skb) {
- 		if (err == -EAGAIN && sk->sk_shutdown & RCV_SHUTDOWN)
+ static const struct mtk_hdmi_conf mtk_hdmi_conf_mt8167 = {
++	.tz_disabled = true,
+ 	.max_mode_clock = 148500,
+ 	.cea_modes_only = true,
+ };
 -- 
 2.53.0
 
