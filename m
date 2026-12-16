@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433958;
-	b=oMBbCOV5rsCn7PFWM+8xi25aHXQcdgBbVeHwjaFP3W0B+uM2fd+59SV1yexGpS5RfQ7g
-	 zkg0ZX6dccyYLzB1d+EWSmqzINrsgRU43eCn0CtvZ1xF+YuzRkm7HgMqjmyoOqMll22c3
-	 BI2pfNT3FCCsZ1C4oJydL8ARysMW2d0LVpyxv5kT8V5n25+arCVfRmEiyW4Al0WkqlRDT
-	 hO5lXquxYWmcxzzPse7ku/5Ou87nMUw9vF0DDXwngdvKome5kZjGnOZvfsegwLp5Du4hN
-	 ssLmJQO6qpFq3E2UuvKIDo9+g2DRcVdIsnnhJyLTvcb18IVgZRP054hvuZMgbsPYzYw==
+	t=1797433961;
+	b=BkvKbJkokssQkJvGouW5ohoRGNSXIU4lPKZAcJ8Yvv2f3uuLq6cUQihH7CyFUyx5aDlj
+	 h9Pi/nqKbR9k3pahO1vueu+49dGJLQb7+unSP6bFqsCVmL4Xn1GlxQw9xWmcV8sFeUvQ/
+	 MrjUePQORlwpVxe+UFkGNY4wsLgFKoxNXKnfwdotKEsIC6lBL2IzX3qD0xOMx4Y+j85Mr
+	 l6x8DLcVxEipXygDXMWy6oTzMfk4J5I4Tr99Z61MaqGKzCFUpHov+E6Tc5Ove4NOONnCn
+	 9BsKigdb6/qV6OSv+s7pH4vUYjnmAhteyI/5V/1+ow3Or5g/Iy0Jpw06NHv+E7BvUJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=51T34tHWtFs1KkMA6S6JZ18mcZyNLbgCvgki22le7GY=;
-	b=nvdC98D1qyJFp1aYIDOlrUpsL2WYr6d8wy+Zg8iwMgxJ+hve/P5//Jgw3iARDlu37ulJ
-	 hzdM5p9RqwMFh7EzMoTgRZzLsIaoxzZ6nXswgXZj3N/3OPdnKqEt/sDe6ATmWdmCeeKJ9
-	 /6dNWQXhPt48t7ZzIjZCxXe8wYvNwWZ8mQ33iQrW7quGOEVG0bCNBHL8KtVdOdbNxPyaL
-	 e/C/gWmR02lLveB7mEbvh0xiPhefIAlVg4hLNZU5eBg/fquhQrMB3wkAwUpzhK9dCg5sT
-	 yksdMlPi/isyqt7NbLvjCYwt9Dz6DQvgBLOCGLuuuZ0hxMs4jDPT7RsXOykvm2246fA==
+	bh=RHhNohu36Drgs2X1Cgh7bBiHgpIYmxyKpmQiy2LnnZs=;
+	b=rCiWg7QEb5dNi16ZB4rhH+ws7sIgLUIZKFdVVMwhIcVgvYs42+GGCYOKKAMtPOA+npFL
+	 rqXdTH+3PYe+/bQWjEuRNZZ9tRk8N3TGCMeMthD+CdE+KgBVOet7szDFkfVqWimC+cmiS
+	 tWs0/bJEGlG8ybdlLFpTE2i9pV15bkl7CfhKYu3gouQgLsL30ZcarHbZ7mT5nY0msT1iy
+	 fGCo/zB2/slL6c1o3LMaxC4ZN0Uf78ALIACU+9PWinpMTgbdWgozBYiYDXojxivKIe4/t
+	 as60R9LtAHKYDKzlCcXDsTNNCuV1hx1sqMMS7yaCC3RLkMEBvxwgn6BwgJBgKPC4/7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oBmA4Zni;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUYB7Xhf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68DF3606A320;
-	Wed, 16 Dec 2026 15:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309B2606A322;
+	Wed, 16 Dec 2026 15:12:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oBmA4Zni
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD1A91F01562;
-	Wed, 16 Dec 2026 15:12:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUYB7Xhf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C501F00936;
+	Wed, 16 Dec 2026 15:12:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433958;
-	bh=51T34tHWtFs1KkMA6S6JZ18mcZyNLbgCvgki22le7GY=;
+	s=korg; t=1797433961;
+	bh=RHhNohu36Drgs2X1Cgh7bBiHgpIYmxyKpmQiy2LnnZs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oBmA4Zni0/Jv4KQ9ZoN5h5Vun7RwQSrro4xFDoKXPzMlrRoms40MDdVw3P3IW/Sim
-	 50tUCrximWo8F8AuGymZkifDp5jr/4m2z9XzzzjOL4nrzd+B1ecJbo+YOnOq1x4IV6
-	 CW4Ez+oWK8MMZMP5sxUiEow+5subd2qti5WI7Oqg=
+	b=SUYB7XhflZ4TOEW6jWWaGc4oRRqSNfhB2HHbmuB98PNnNG1CdvZM1d25kXW9m3CYL
+	 8T0oDKsFoV7M7YsJDRD96jXAq9Ej21sRutJoud1elAZAzO/RIDwPgv/BhwcVBYj5Aw
+	 lQAQMa7h/iaRWu+e3lmUcwHu0n7AuzRArpytMWLE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	JaeJoon Jung <rgbi3307@gmail.com>,
-	Cheng-Yang Chou <yphbchou0911@gmail.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 7.3 0389/1124] sched_ext: Dont request private stacks the JIT cant provide
-Date: Wed, 16 Dec 2026 15:42:10 +0100
-Message-ID: <20261216145352.146242498@linuxfoundation.org>
+	Jan Kara <jack@suse.cz>,
+	guolingxing <guolingxing@tju.edu.cn>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 0390/1124] jbd2: check return value of blkdev_issue_flush() when checkpointing
+Date: Wed, 16 Dec 2026 15:42:11 +0100
+Message-ID: <20261216145352.170870240@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,81 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cheng-Yang Chou <yphbchou0911@gmail.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit e667a652dd0a6f6d0d89e2d0f80881ddabea1ead upstream.
+commit 40b2a37f9a7e2264e7f62949ea5b27020a0eacb3 upstream.
 
-Since commit 4f8b122848db ("sched_ext: Add basic building blocks for
-nested sub-scheduler dispatching"), bpf_scx_check_member() requests a
-private stack for ops.dispatch(), and later also for ops.sub_caps_updated(),
-whenever CONFIG_EXT_SUB_SCHED is set, which is the default.
+jbd2_cleanup_journal_tail() calls blkdev_issue_flush() on the file
+system device to make sure all checkpointed data are on permanent
+storage before it updates the log tail in the superblock.  However
+the return value of blkdev_issue_flush() is ignored so if the flush
+fails, we still advance the log tail.  After a crash the journal
+recovery will consider the checkpointed transactions as committed
+and skip the replay while their data may have never reached the
+disk, which may lead to a filesystem corruption.
 
-The verifier fails the load with -EACCES if the JIT doesn't support
-private stacks, so on architectures whose JIT doesn't, like riscv64,
-no BPF scheduler that implements ops.dispatch() can be loaded.
+Abort the journal when the flush fails, similar to how we abort
+when detecting writeback errors of the file system device.
 
-The private stack is only needed when these operations nest, which only
-happens with sub-schedulers. Don't request it if the JIT can't provide
-it, and refuse to attach sub-schedulers in that case. Root schedulers
-then load as they did before sub-scheduler support was added.
-
-Fixes: 4f8b122848db ("sched_ext: Add basic building blocks for nested sub-scheduler dispatching")
-Cc: stable@vger.kernel.org # v7.1+
-Reported-by: JaeJoon Jung <rgbi3307@gmail.com>
-Link: https://lore.kernel.org/all/20260810031418.95364-1-rgbi3307@gmail.com/
-Signed-off-by: Cheng-Yang Chou <yphbchou0911@gmail.com>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-[tj: Wrapped the switch in an if block instead of returning early.]
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Fixes: 79feb521a447 ("jbd2: issue cache flush after checkpointing even with internal journal")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Link: https://patch.msgid.link/20261013014028.1152277-2-guolingxing@tju.edu.cn
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/ext/ext.c |   20 +++++++++++---------
- kernel/sched/ext/sub.c |    6 ++++++
- 2 files changed, 17 insertions(+), 9 deletions(-)
+ fs/jbd2/checkpoint.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -8623,15 +8623,17 @@ static int bpf_scx_check_member(const st
- 	 * sub-scheds and sub-scheds themselves but I don't know how to access
- 	 * struct_ops from here.
+--- a/fs/jbd2/checkpoint.c
++++ b/fs/jbd2/checkpoint.c
+@@ -346,8 +346,14 @@ int jbd2_cleanup_journal_tail(journal_t
+ 	 * need this to guarantee correctness.  Fortunately
+ 	 * jbd2_cleanup_journal_tail() doesn't get called all that often.
  	 */
--	switch (moff) {
--	case offsetof(struct sched_ext_ops, dispatch):
--		prog->aux->priv_stack_requested = true;
--		prog->aux->recursion_detected = scx_pstack_recursion_on_dispatch;
--		break;
--	case offsetof(struct sched_ext_ops, sub_caps_updated):
--		prog->aux->priv_stack_requested = true;
--		prog->aux->recursion_detected = scx_pstack_recursion_on_caps_updated;
--		break;
-+	if (bpf_jit_supports_private_stack()) {
-+		switch (moff) {
-+		case offsetof(struct sched_ext_ops, dispatch):
-+			prog->aux->priv_stack_requested = true;
-+			prog->aux->recursion_detected = scx_pstack_recursion_on_dispatch;
-+			break;
-+		case offsetof(struct sched_ext_ops, sub_caps_updated):
-+			prog->aux->priv_stack_requested = true;
-+			prog->aux->recursion_detected = scx_pstack_recursion_on_caps_updated;
-+			break;
-+		}
- 	}
- #endif	/* CONFIG_EXT_SUB_SCHED */
- 
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -1961,6 +1961,12 @@ void scx_sub_enable_workfn(struct kthrea
- 		goto out_unlock;
- 	}
- 
-+	/* nesting ops need private stacks, see bpf_scx_check_member() */
-+	if (!bpf_jit_supports_private_stack()) {
-+		ret = -EOPNOTSUPP;
-+		goto out_unlock;
-+	}
+-	if (journal->j_flags & JBD2_BARRIER)
+-		blkdev_issue_flush(journal->j_fs_dev);
++	if (journal->j_flags & JBD2_BARRIER) {
++		int err = blkdev_issue_flush(journal->j_fs_dev);
 +
- 	cgrp = cgroup_get_from_id(ops->sub_cgroup_id);
- 	if (IS_ERR(cgrp)) {
- 		ret = PTR_ERR(cgrp);
++		if (err) {
++			jbd2_journal_abort(journal, err);
++			return err;
++		}
++	}
+ 
+ 	return __jbd2_update_log_tail(journal, first_tid, blocknr);
+ }
 
 
