@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441105;
-	b=UxgCGfhvJes3s4DDMa2MVDeI8XRssTtv6ixf7XuxGcAwYnAsinfH+zThBUxu4rFbSmXx
-	 LWKZJgeLx4f0owJFxnzY3WH7GLBoIBtWjLFBwZNMNrp8Rw9ThPAFa2COb4Ff7St/YYq+F
-	 8rv4ika5fxYRcWHCiqBki36RoY38glZm88q7D2HwSs5S1Gra8uY7VgyrHsMwkJ8kjN49M
-	 Bg/wmRRAeCbjKLtT5+QuVXWC/IeypAHEZ3nsmWA+yT2uJD0hVGbXPnQdcyy/uEQa/rsvR
-	 mCCSZrVKm4KQa52TXep7eVTbLtUsNrIbqKBHQ4+jUTixQWfinmLJ2OufQEsFfA5nIHA==
+	t=1797441107;
+	b=GTJ9HC8QliCVKm3Kv2i5YQzIdeoXSZcvPhJCSXZ67cnSa+x2KmcaZxQWDkSisIUfd8+H
+	 hsSWQh1Lr4B+8dJaYRCpocBYzsQ6RbIdKvN1F1K6fEhs3nJtKU+3LcX50jdBaA1gnBtrl
+	 mHAT0UtLwtl3hQlMKPDTRQ2BNUODApP0ogmQv/IFDeTWlbo+JewAV+zbT96iCA94oljLA
+	 Qke59r7y6oDOFE8Q+YiuGlXjvsRBcr1hX+wNQtZpkIdN+vW7jJoNjaDTMq6Wt2qghGLVH
+	 mbbqEOUTl1m0rU0kx5sHUW35wg36g2ilxs7VMBuLD0NVYMwHMtfhkZ5vQrx4mg8ItTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441107;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6U6T7CDiyo9qFbYelwaIfcvLFAZB4wYpO33vdrn2yMA=;
-	b=HrzmH3WjD2oEzXFUNIyWT6w6ePQCP09SLUGDzX3ild8dBIWUZqfuwZFloT3tavuQlOCg
-	 M15hsfliF2c8Uav3hrYq9p7L7//c23l7DM6evouEaepNew8q8Lu2MwkY9BkONLCqLeSly
-	 aPUNepvPGJ8Q3h+HMNoG4fwVqRehiLrcsIH7xE7eFJk+vkQU+4Bfl5f7nDXMJzAGdg/r9
-	 qil46l8YrR997Y3b30midzFoUveYTGn6XxUlfTP8oyOU6OazTYJlH3HTmoBUEan82D6Wb
-	 iyXGoTDCC8/wa/2OysyvdFlH7mOqJ6kA/9J3aUdJ341dOIT8TzQXES2MbCtgF+eeKeg==
+	bh=V5g5vxCFcKIeSG/2+yPM57X2838rSoVRv8k3VV/qKDI=;
+	b=d3vkDfNjyOhnash0C1RVdbLvDH1hH5ya7al2At2kUn6rLA+uhgN/bx/4UkrrjoT6sHXy
+	 CbvBvzudL2pMEpID6S83rRxoD31+rQnEEYvhHz6o2hFAlUoonVBAwWOnIK45as7iMbZzv
+	 tJRg5O0QpG0P+3aa1/lq54YvJ5nXVVs5ov4dgCp5TRtoKMjwQwtkModDxrQYsyAy74ARS
+	 fKTXHZk+ZuqBL7Nlxtd9IxFD/1xv6PD/mTo05IEj+8l/vDJNyasFSvls8g0SdPZEABUq4
+	 xf+377JEHkX8Mz66UiE3V8IHQGK1EQ1Qu5r/bkOh4jiON7A/YVQRwoTDzBNfeOY0BEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0JANLcCJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXmOfIDX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53668606A31D;
-	Wed, 16 Dec 2026 17:11:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E881606A31D;
+	Wed, 16 Dec 2026 17:11:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0JANLcCJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EDF1F00936;
-	Wed, 16 Dec 2026 17:11:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXmOfIDX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F871F00936;
+	Wed, 16 Dec 2026 17:11:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441104;
-	bh=6U6T7CDiyo9qFbYelwaIfcvLFAZB4wYpO33vdrn2yMA=;
+	s=korg; t=1797441107;
+	bh=V5g5vxCFcKIeSG/2+yPM57X2838rSoVRv8k3VV/qKDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0JANLcCJxfkf2Z5Onuxm0ddl+EFSdhalCA5lDH6f/R5SdNljuEvyAlyGAYz6NGZXJ
-	 lEekwBef5oGT7/KgkwCWp2ml44J4TCLDHdMVJe+flnz4zW0ULpiTMz9oyuVMfYbRQg
-	 lQacyBN+PC9rZNXeYQP8uOqaA9VJYjwTfdeyRviY=
+	b=mXmOfIDXVBFr+MzDUN6qZsI7yUQ/cUegUTpZIIM0YXMF+36kmoPkBaccibgyH56TQ
+	 an64MhcZs0BWqPLcuSHllqV6Mhp2HnFEJh+1s5N/1Jt2xSJFKUd3b673pUd4DLVvuC
+	 4xh/ZTyc5S2wTW5fjg1UCO1+NX5zwBf+EwXECJAw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Ian Forbes <ian.forbes@broadcom.com>,
 	Zack Rusin <zack.rusin@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 267/747] drm/vmwgfx: Never destroy STDU zeros Screen Target
-Date: Wed, 16 Dec 2026 15:45:37 +0100
-Message-ID: <20261216145313.087007449@linuxfoundation.org>
+Subject: [PATCH 6.12 268/747] drm/vmwgfx: Check whether CRTC is active when updating planes
+Date: Wed, 16 Dec 2026 15:45:38 +0100
+Message-ID: <20261216145313.112704731@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,48 +70,58 @@ Content-Transfer-Encoding: 8bit
 
 From: Ian Forbes <ian.forbes@broadcom.com>
 
-[ Upstream commit d3cbc7400e075eb8b50845fe0bb9fa2ad560df60 ]
+[ Upstream commit 0771ae93718bb016f80eb8e7d4b43135ad168999 ]
 
-When some VMware clients connect to a VM they query the existing screen
-target information to create a window of the same size. If the VM
-display is asleep and the CRTC is disabled we don't have a screen target
-and the client will not create a window which may lead it to have no
-way of accepting user input.
+The IGT test kms_universal_plane triggers the error condition in this
+branch because the screen target is not defined.
 
-Without input the VM cannot be awoken and the user is left with a blank
-screen. This can be overcome by using the 'Send Key' command from the
-client's application menu but this is not an ideal experience for users.
+Also access the STDU via the plane since it's guaranteed to be non-null.
 
-This can be fixed by always leaving display unit zero with a screen target.
-
-Fixes: 7ef91dcba172 ("drm/vmwgfx: Don't destroy Screen Target when CRTC is enabled but inactive")
+Fixes: e05162c017e2 ("drm: Store new plane state in a variable for atomic_update and disable")
 Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
 Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
 Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260514153103.1465013-1-ian.forbes@broadcom.com
+Link: https://patch.msgid.link/20260522195303.797091-1-ian.forbes@broadcom.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-index 82d18b88f4a7e..3ce67d51566f8 100644
+index 3ce67d51566f8..187ee69e56e76 100644
 --- a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
 +++ b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-@@ -448,6 +448,13 @@ static void vmw_stdu_crtc_atomic_disable(struct drm_crtc *crtc,
- 		    !new_crtc_state->mode_changed)
- 			return;
+@@ -44,6 +44,8 @@
+ 	container_of(x, struct vmw_screen_target_display_unit, base.encoder)
+ #define vmw_connector_to_stdu(x) \
+ 	container_of(x, struct vmw_screen_target_display_unit, base.connector)
++#define vmw_primary_to_stdu(x) \
++	container_of(x, struct vmw_screen_target_display_unit, base.primary)
  
-+		/* Never destroy DU 0's ST so that the VM client always has a
-+		 * window to accept input from. Otherwise we may never receive
-+		 * input to wake the VM when the CRTC is disabled during idle.
-+		 */
-+		if (stdu->base.unit == 0)
-+			return;
-+
- 		ret = vmw_stdu_destroy_st(dev_priv, stdu);
+ /*
+  * Some renderers such as llvmpipe will align the width and height of their
+@@ -1418,7 +1420,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
+ 	int ret;
+ 
+ 	/* If case of device error, maintain consistent atomic state */
+-	if (crtc && new_state->fb) {
++	if (crtc && new_state->fb &&
++	    drm_atomic_get_new_crtc_state(state, crtc)->active) {
+ 		struct vmw_framebuffer *vfb =
+ 			vmw_framebuffer_to_vfb(new_state->fb);
+ 		stdu = vmw_crtc_to_stdu(crtc);
+@@ -1442,9 +1445,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
  		if (ret)
- 			DRM_ERROR("Failed to destroy Screen Target\n");
+ 			DRM_ERROR("Failed to update STDU.\n");
+ 	} else {
+-		crtc = old_state->crtc;
+-		stdu = vmw_crtc_to_stdu(crtc);
+-		dev_priv = vmw_priv(crtc->dev);
++		stdu = vmw_primary_to_stdu(plane);
++		dev_priv = vmw_priv(plane->dev);
+ 
+ 		/* Blank STDU when fb and crtc are NULL */
+ 		if (!stdu->defined)
 -- 
 2.53.0
 
