@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434648;
-	b=IFvhXM/YYP6NYycAWQu/ombj3HFJuwoQP9XpY5iTk7gk6UCCWuEKBytpmZCuMPl8mw9K
-	 Tqkd1G0wvUUbCcMWhq4pj40c4QkfrGRiMFauey6U4iH/eBiwiHAeSrWdVgURSU2vRpEcA
-	 8tb7F6Xztmqww1BYUOryItdLj7nY25tp++1BAB/IJuCcZ2MoliqAlNVBOphkJBHB1/FKD
-	 wPXBWd8uWseZiO8PC/2j6Iffsm0AyyRuKbEc0kw0OGj3EoR+F5XugdvLi0sddT7sS2Gr3
-	 h6I7pUpYN0DRvYZjDxo3DUgNtrLNGzI4K52+wTOFu3QuhOfj+M6uP75NbffIFKjyqSw==
+	t=1797434650;
+	b=MrOZBRcZu149OpZP+Yo/zw/KdwnNBF+hMrp4dDDRr8M+YNXUr7kXys0jEnCAXywn0WHp
+	 mLlk0ha0kq+IafPK/qzZpteFbKPPPewR0IMl+r/obEHl0a/GXfXoPmvr6WUv/VX07RDro
+	 jYqP8mt6XOwKcR8vK64lGMLjD7hAtWnRfC2iQD2BcqnKtQwJiP+XKObFI+yNnYxWFXR3N
+	 b4mI6ltdX6CVrUVQ5jZ/oKjVwHm5Cpj069u6osB75L3QwktQhxt4V47YoorTPPfNlMSW1
+	 8YBOEPsHDUNkpJaQg8ybVqF/s736W4qrOgKSEg4j0Ulqm5uM1tJ6+AX45ciM1C/srCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434648;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434650;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E+koFEEj1shmnROjs1i11D4bQi8R7DBBbhqKEg0IHKk=;
-	b=oRi+clRPjRLIG/L2FdS7hW12dDWhawwyqHc/t1Jt+fa/YOL3wRJ3V7gSFxEPmFOJdAFj
-	 FuK92a2Jj/uwhe0JVhplbNu3uF73V0h4FKB7jTbcE83T9+hweDpBUbtoVmgDKMovWpVDt
-	 Y1liid7pYqe9qHOwsr5AEwEMt7FKvo6VmegcVSWXQEX0NBbA6aWxfjNcs91AAEMs4z+O6
-	 WaEtlVK2PIyjYczSeRvGX+B2Cn4KJ9hayxLpS4LfZvxKE7kLO1a8F6Xv2UG7LaAQ5AGTj
-	 0xfAZg2SK1d4ojoDuft+QFWaMvSLCMWAUl+zX5sD3KAlaRgbIPbbhPWmmdIJ5H+Uj9A==
+	bh=GKJ7AkxrAelWTQwMRw6nVHO8YYUEaIAn8WVY4OKL4sk=;
+	b=qElgFzcWBViUSYs/CK5cD87y/wuJFfxeTKJOoJ5zI/9kgFHNwbVok/SWF/iaP2GZPBR0
+	 FQn0uvHDJ8R8Hcj+uOaqrElRoAPRTfddubnjjRYnsxJ8lRuETNU2E2Ntabf/QtF9e4Fq0
+	 jyTrCL+vp2I5QKlZdv+lgc8YizkgQAVyMrN8QXBntxRL7TBETyqt+o1+HZS4PBn6PHnFN
+	 GJyFCpZz9b6Mg9NNkteVsrcmCSY4K0ETSP9QGz7HbYOYYdntTdiTOHWxE57T1IhdA8PKb
+	 RS7qQhfGPb0t/5R3nflC6m6ynjphdIKVIg879KJxkl5FMHxxMmf1EijhrsSYopfCAUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1z+xbEPl;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQkMx9Ma;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3037A606A321;
-	Wed, 16 Dec 2026 15:24:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9221F606A31D;
+	Wed, 16 Dec 2026 15:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1z+xbEPl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2E51F01562;
-	Wed, 16 Dec 2026 15:24:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rQkMx9Ma
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6C8B1F00936;
+	Wed, 16 Dec 2026 15:24:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434647;
-	bh=E+koFEEj1shmnROjs1i11D4bQi8R7DBBbhqKEg0IHKk=;
+	s=korg; t=1797434650;
+	bh=GKJ7AkxrAelWTQwMRw6nVHO8YYUEaIAn8WVY4OKL4sk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1z+xbEPlUI+Lsc0enNpRscQs3norZ1B+qKfBfdc3L1+Od+Z9nhXX513lniQeg1fV4
-	 5Je5DgUzI4yUC4rOjYR5J6d3ONu24tz/KOqoRGULb2DOL+pXnkh73XauVVXMM2WK/R
-	 7EW3d4RFWwKv5+xHxYjzSf17O04b2YqZY1rJTzXc=
+	b=rQkMx9MaghQ/2gWuD/vcYQfNzVFg+97t/YBLVJBoxCka9bRk0IqXd5qt+WosjeuFE
+	 Y6G0YyrgXNAC7JanG1lfLnIY/F93yKA0A6/eQiSQrW2pV+MCOlVMErIGMRRZvAUgxN
+	 uKxSv8tFkLMgEoWf+oV7F67MIAvMXNXaFT9lOh4Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Czerner <lukas@czerner.cz>,
+	Yichong Chen <chenyichong@uniontech.com>,
+	Jan Kara <jack@suse.cz>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 7.3 0420/1124] ext4: free fast commit replay state on failed mounts
-Date: Wed, 16 Dec 2026 15:42:41 +0100
-Message-ID: <20261216145352.917947574@linuxfoundation.org>
+Subject: [PATCH 7.3 0421/1124] ext4: dont free the tmp_inode tree after a partial migration swap
+Date: Wed, 16 Dec 2026 15:42:42 +0100
+Message-ID: <20261216145352.945278647@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,57 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lukas Czerner <lukas@czerner.cz>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-commit f62b22b69aefa031ab65b46794a64e448edaa9ae upstream.
+commit 337c173f966c1fbb1aad6dfdf4243323e3b7e304 upstream.
 
-ext4_fc_replay_cleanup() is only ever called on the success path of
-__ext4_fill_super(). Fast commit replay runs from jbd2_journal_load(),
-so a mount that fails after that point leaks the fc_regions and
-fc_modified_inodes allocated during replay.
+ext4_ext_migrate() cleans up the temporary inode when
+ext4_ext_swap_inode_data() fails:
 
-Call ext4_fc_replay_cleanup() from the failed_mount3a error path, which
-every failure after jbd2_journal_load() goes through. Do it after
-draining deferred EA inode iputs, so evictions still run with
-EXT4_FC_REPLAY set. On paths where no replay happened both are NULL so
-this would be a no-op.
+	retval = ext4_ext_swap_inode_data(handle, inode, tmp_inode);
+	if (retval)
+		free_ext_block(handle, tmp_inode);
 
-Failures after the success path ext4_fc_replay_cleanup() call fall
-through failed_mount3a as well, so set both pointers to NULL after
-freeing them to avoid a double free.
+ext4_ext_swap_inode_data() switches the inode to extents and copies the
+tree root into it before it frees the old indirect block map, so it can
+return an error after the swap has already happened.  The copied root
+points at index blocks that tmp_inode allocated, and free_ext_block()
+walks that same tree and frees them, leaving the migrated inode with a
+tree node that the block bitmap considers free.
 
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Signed-off-by: Lukas Czerner <lukas@czerner.cz>
-Link: https://patch.msgid.link/20261024104407.1037354-1-lukas@czerner.cz
+Only free the tmp_inode tree when the inode has not been switched to
+extents, which is exactly the case where the swap did not happen.
+
+Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260918101240.3721805-1-chenyichong@uniontech.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/fast_commit.c |    2 ++
- fs/ext4/super.c       |    1 +
- 2 files changed, 3 insertions(+)
+ fs/ext4/migrate.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2397,7 +2397,9 @@ void ext4_fc_replay_cleanup(struct super
- 
- 	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
- 	kfree(sbi->s_fc_replay_state.fc_regions);
-+	sbi->s_fc_replay_state.fc_regions = NULL;
- 	kfree(sbi->s_fc_replay_state.fc_modified_inodes);
-+	sbi->s_fc_replay_state.fc_modified_inodes = NULL;
- }
- 
- static bool ext4_fc_value_len_isvalid(struct ext4_sb_info *sbi,
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5827,6 +5827,7 @@ failed_mount_wq:
- failed_mount3a:
- 	/* Drain deferred EA inode iputs from journal replay */
- 	flush_delayed_work(&sbi->s_ea_inode_work);
-+	ext4_fc_replay_cleanup(sb);
- 	ext4_es_unregister_shrinker(sbi);
- 	ext4_es_destroy_stats(sbi);
- failed_mount3:
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -567,7 +567,7 @@ err_out:
+ 		free_ext_block(handle, tmp_inode);
+ 	else {
+ 		retval = ext4_ext_swap_inode_data(handle, inode, tmp_inode);
+-		if (retval)
++		if (retval && !ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+ 			/*
+ 			 * if we fail to swap inode data free the extent
+ 			 * details of the tmp inode.  If the tree was already
 
 
