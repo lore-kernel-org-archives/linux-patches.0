@@ -1,58 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434640;
-	b=YC42ygrgdOERQDtN0xHIUSLTrXjQAnlRmNjD6VhpIOOZF/qJMml+kEL6gfo0OauSAip0
-	 kfFdxJBmwuOwrGJ6DFyOByt7QxW29uFX5UoK2+/qXXEDO1U6H9pvoo1t2kN+iG9J05FWY
-	 /SnP//ms7kEqeUvzQkoAI24fV+9t0Xpb+JHUc4btoIW6cMhoISxXZgsSw9sc/sJZSn55o
-	 pqh0Uy3FP3W9S9NV+vIR+mDRKxA4VyhP+CRaMK3EV2mC71ADz5hSI2HNhDSaMWApdZTYx
-	 4/+ETOTQ6bwamQbd8+gDZ1hMwvdq2x6V0+zDAv04DngNSI9n4a/hOlV0YO2qi3TNp6g==
+	t=1797434641;
+	b=5Q9FhI6nNCtMzcJgW1Pwfz8sY27kHMIaUSvCCJa61h2/t4Ti9iWQ7kn27adASNG5E+dV
+	 Hc7g+Anv+HNdaD+r3wPHvpTScv4Bvbdl54vkY0V+tzJdS1RWaZKZv62Rh3DMnjr4OL8EI
+	 KKmeqf1WILszIUZTe1/vNkc0OIWHXrNkl9nLemavS+zEexDnXjwXq/u82U/yH6E4QZR3z
+	 5N+aFHNFWbIYnaRSEr2Ow0m+H9qWIC5TxhZnJqgeZzcFBxPtDHjqSBQy2WuEPCDvddDHv
+	 V+Fheo04XsvJsfOP0U8c108gUSH9RHUlXqPQcOn1ifnQBAv+TsLnA90n8AoWhTf88hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nEtBu4ufNIqHz7H5OyivzNQOk4mdskRJZ6za8eJlYLI=;
-	b=ndCaqcfhdslbdmjPmUlbc/4xJBiSpuFY4Vtqc+VcJO8Jl3qvdSUyIlJvFScu4DuQpKxg
-	 nkz7gDiBKPC2x3dypdnTIpaGpdTEw2TeaQYjXKpFL0KYy9SSFFwxCYlL/3ZHLdEq75kSy
-	 C779TFMtjCQ6ebzygohbKvkgYJtEfLAJSZIAClE75APLFeAhi5dJkW5GzOZNVbxog4KXC
-	 YP7OkafYlz/eK79dizG7NOUK1zFkdDGWcQ5kw7N1R5ecnc3AreX8Q36cPMVwrj8v227s1
-	 PJEndqUp/vOroP4UtnrEx6M020zCL2Vk2/izeYfgfIpafe6Cj//w+l833BB3PySsusw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=kUo2IZ/Z0lMm1q1Z9QAps4ESYfPG6NCPvZDU84fUUXM=;
+	b=JazOXC62PxlSWcmpKETl2pUABpSjsywaQljNGvUPG842BiJy1fYtIASzp1gxHZK2LB3G
+	 aftzwiujSZHFD/TiO6J/mlcGlyoGOLzBDLa35uHDvFXTOavtpcq+gjjM/aJtTrjAuYKbl
+	 vE4iMkFzJ8ai0+7tlbxqJpGSFpv4Xyv2IE9WFtx4Fizqsrfvu6hJZ0imTVZO8bHkhCDuT
+	 r6d1/3xg05AU7Ju9hJWs04b8s8T5flvOojqOFJcGZldQGeQ3INChfFq6FWJU4b6YyvTJZ
+	 gWKBL/OpjEaA9RAw4tvRJ6Vq2+iwg3skdeuEvHzty2X6xTgHITvy8ZQdyv7XpEq0Nrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WKDhWV0J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcpFnve;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60693606A331;
-	Wed, 16 Dec 2026 15:23:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FD4606A33A;
+	Wed, 16 Dec 2026 15:24:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WKDhWV0J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BD11F01565;
-	Wed, 16 Dec 2026 15:23:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434639;
-	bh=nEtBu4ufNIqHz7H5OyivzNQOk4mdskRJZ6za8eJlYLI=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWcpFnve
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C64341F01565;
+	Wed, 16 Dec 2026 15:24:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797434641;
+	bh=kUo2IZ/Z0lMm1q1Z9QAps4ESYfPG6NCPvZDU84fUUXM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WKDhWV0JeciA8lONKsqj6J3JRAgJoBABEZy7J3J0yoxv5W9FxeAF/w00oPW0M8U8Z
-	 AJc7Cqd1Ax85UpWTNEbIHSQ7xL9rea71hJZ58LNn4oxzXOxmiDuxJABmr7UtPJ35jh
-	 DbtHlRkWZEQ0xE6Vbvth36l7XxkDA2W1vlWEhld0=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	b=iWcpFnve1ep+S9NeUn26RU1v/oFshyewY4qP4U3/U9S4XYW2crc1CznM0iZnFuJkj
+	 CgfgnVQMyyP2O7/BvIP5Z9Xze0cIGiLy0q6SNdn3HmBO6UMfriWeWabwKHj+haezPF
+	 4dbVClOxDkudziN6kVnb8aeDYevs/z8oWtO6uPH32p6pwkrPsCuihXc/LMrmKP/HwA
+	 BfW7bTvid+Im6a8QFC7sJze0iK8zel5H3iT0Zysd6adYeZLOeB6IGPX24m3vdcnidF
+	 7IuGk3Q8J4HCvnkGd+ecRNaJZxgx0wb8Kc/m9zXf352DkkJ15lSrDofyycd0qT+sAh
+	 UmgnAK2R3ibuA==
+From: SJ Park <sj@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	stable@vger.kernel.org,
 	patches@lists.linux.dev,
-	lty <781735889@qq.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0417/1124] ext4: propagate errors from fast commit create replay
-Date: Wed, 16 Dec 2026 15:42:38 +0100
-Message-ID: <20261216145352.835661917@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org,
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Date: Wed, 16 Dec 2026 07:23:48 -0800
+Message-ID: <20261216152348.119967-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+References: 
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -64,69 +78,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On Wed, 16 Dec 2026 15:35:41 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
 
-------------------
+> This is the start of the stable review cycle for the 7.3.10 release.
+> There are 1124 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-From: lty <781735889@qq.com>
+This rc kernel passes DAMON functionality test [1] on my test machine.
 
-commit 489b444770b16cfdde86e10c05766da976a57928 upstream.
+Tested-by: SJ Park <sj@kernel.org>
 
-During fast-commit replay, ext4_fc_replay_create() can fail while
-looking up the parent directory, initializing a new directory, or
-dirtying the replayed inode.  The parent lookup error jumps to the
-cleanup path while ret is still zero.  Errors from ext4_init_new_dir()
-are explicitly converted to zero, and the return value from
-ext4_mark_inode_dirty() is ignored.
-
-Consequently, replay can report success and mount the filesystem even
-though the directory creation was not completely replayed.  A failed
-parent lookup, for example, leaves an unconnected directory inode.
-
-Propagate these errors so journal recovery aborts rather than completing
-with inconsistent metadata.
-
-Tested with QEMU fast-commit directory replay and injected failures in
-the parent lookup, directory initialization, and inode dirtying paths.
-Before the change, recovery completed and e2fsck reported an unconnected
-directory inode or inconsistent inode metadata.  With the change, JBD2
-reports recovery failure and the mount fails in all three cases.
-
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
-Signed-off-by: lty <781735889@qq.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_46A95D4281B70962D6EC1D523A85C448DC09@qq.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- fs/ext4/fast_commit.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -2062,12 +2062,12 @@ static int ext4_fc_replay_create(struct
- 		dir = ext4_iget(sb, darg.parent_ino, EXT4_IGET_NORMAL);
- 		if (IS_ERR(dir)) {
- 			ext4_debug("Dir %d not found.", darg.ino);
-+			ret = PTR_ERR(dir);
- 			goto out;
- 		}
- 		ret = ext4_init_new_dir(NULL, dir, inode);
- 		iput(dir);
- 		if (ret) {
--			ret = 0;
- 			goto out;
- 		}
- 	}
-@@ -2075,7 +2075,7 @@ static int ext4_fc_replay_create(struct
- 	if (ret)
- 		goto out;
- 	set_nlink(inode, 1);
--	ext4_mark_inode_dirty(NULL, inode);
-+	ret = ext4_mark_inode_dirty(NULL, inode);
- out:
- 	iput(inode);
- 	return ret;
+[1] https://github.com/damonitor/damon-tests/tree/next/corr
 
 
+Thanks,
+SJ
+
+[...]
