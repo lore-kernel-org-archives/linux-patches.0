@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440117;
-	b=c2m9m8vMA/OdWnZJJZkHvzUAR4OhzaksI71ed3FRCqE46qVVG1bPhQeJqAqezErItH6e
-	 hmRjZwbAo+/padMUyu/UlODtAVx/Yci7sejfTtgvkveejp8j5KmCo/5S1E7Eo5ma1Gool
-	 HnP2shy22W+p7eN/lHVm9+e42pmGwYV9a/HmcC48aa+heib4Zc+hiVq/TI2nAhhbAq5v6
-	 iqVCtH1SLZx02PxgPQfAQI41MQXSam+erR4NgWHJe/Tdn909uGqm5RPQsq+LUHXw0k+Zr
-	 X6/xAoFISbOWlj5q46SG+pQEwH4MKUu9MRcNjQD8JReLtNbojOLVkiWH8OOwPn6O8Tw==
+	t=1797440120;
+	b=CFQVBGDV10+knI71tle913b6tJm5OuJhidUkdEcc4VpGS6jRnvRQltZA4ACGj0tGcM3j
+	 gw/IkgEtsoP/ARGQUzhnjVH4QDNjOGO4DVefUyfTrB8iMOaHbiKQw2swHtHxXO7dlWoSf
+	 CwfD1ss3il2XS3xN1kQJ3wPY+DSkqyWxygpBPyCE2JK6NV/sNbm+uBlCLRghIgFvNB3s3
+	 651cozo5LG8OAaOvjz0u9/9uKtNdQB+XvkmyAG3YW78FMFADN8aDGRop8t+LlmY3Qavqd
+	 1HBuLxGUXLrS0Ye/EKxKnEnNeqm6zpwBPhjEPJpgY6tyxVJK5gAUc5K+R4f1V52Ewow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440120;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zrslClZpZjPSj5wJQhmVabc1/jqc9kCGdBCRCsbFUn4=;
-	b=vEaYZ0AItvm1BzIbU+An77KzubfjipqBQXjlUhMlDkHeKwKnIT8fbz7pjKVlIjXy52vX
-	 mGYgpBkZQMnZOPzvbDhw9d2wUPZUaBTdU4TAX0XZRF+u4yuWOSeiI38akCldNzBsAbtY6
-	 eFlXSJOSlbV3uObDWv/4kUpMDGCfSum0J7Trbt5V41YbKUHHRPJ5KIXlqONSVAACR7qo/
-	 RyyIHiEeNS047+4ZZHgoIorkGinzMu+xHaqGWBMaSALM6KwJOQWrOBPdOWpoV+6Hcrz/3
-	 usjGPaOYDQGap8e51riwWBuy6q5eaOZ45AEIx1fymUbmMdHAc2t4b4G3tCpNJ8p7kGQ==
+	bh=2bujNlmNe8XCuV7Wyn0KGu54tSdUL6RO9c2PV9+JdMA=;
+	b=P7ofcint5YSmAwn5B78k7CYAUYZ+Pj5pxBkNcmg0kmlTcZzXrbI5H95ak4qSaBgl4Y6R
+	 BZY+ihQSbL+Lm04meUPdM+BfPLc2t0yalYmF1j+0JFK3tIcYha73NSiV/0PZf9IMoqBSv
+	 +ODTLtJMA582pBHS7rMc606Ofx7PHPYtdqo6rxK4vrVe5mG1euveehH9AnumWpqPBYWeH
+	 8C7h/l/6Z/0bPk32b9ZJbDtH2V21fkH0qGaGyz8Wt389JshQo+LVgw/z/4tfGA7amlfbD
+	 66oTaCrJoRCAq09Jp6LiEhv/2CU13gDLkB871IrH+gAEavn1V8eTAFdysRDhx3caeBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DE4zRdns;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jqd2l6Ao;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D61606A31D;
-	Wed, 16 Dec 2026 16:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 883A7606A31D;
+	Wed, 16 Dec 2026 16:55:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DE4zRdns
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1DF11F01562;
-	Wed, 16 Dec 2026 16:55:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jqd2l6Ao
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED901F00936;
+	Wed, 16 Dec 2026 16:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440117;
-	bh=zrslClZpZjPSj5wJQhmVabc1/jqc9kCGdBCRCsbFUn4=;
+	s=korg; t=1797440120;
+	bh=2bujNlmNe8XCuV7Wyn0KGu54tSdUL6RO9c2PV9+JdMA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DE4zRdnsfBuuDF0BOaO0CvuRCIlxSabJFaW+snRmjs4KZhxzHKtgXTkPLTcpLt1OD
-	 rFdEZP6t11IOUBcNqWUHLjfsvLgwf9g5ywB2bGTRuA/CaSaS3NrusEMucZZspN9dp6
-	 yyhpAK+jFLk+lxoTy+WpYuZO4wWfK+V6kXaeA/OI=
+	b=Jqd2l6AoCd0rdsmjCb0uM/8YTvCeUGZVnFZq5j+FdqdmJ4ZWsN6yra96LaRLrYnCv
+	 zNxBxzoQUQOu0Z+bZI3c9nr7tWmQp6nSpuQMCOqkNJDBUgQQp4ovZXp1x9aiWgyqbh
+	 iRr3kuWIBQ16wOC5rOAFGnobTK0F2F5ew6NGrEXU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Yaohan Li <shunsheng1218@gmail.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Somesh Dey <somesh.dey@oss.qualcomm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 921/986] drm/amdkfd: invalidate destroyed events and track all active waiters
-Date: Wed, 16 Dec 2026 15:53:00 +0100
-Message-ID: <20261216145351.053091777@linuxfoundation.org>
+Subject: [PATCH 6.18 939/986] spi: geni-qcom: Fix sub-byte transfer packing and length calculation
+Date: Wed, 16 Dec 2026 15:53:18 +0100
+Message-ID: <20261216145351.489889370@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,326 +68,213 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yaohan Li <shunsheng1218@gmail.com>
+From: Somesh Dey <somesh.dey@oss.qualcomm.com>
 
-[ Upstream commit 5935007cb10431d878b45a9406c2aae23ae1f199 ]
+[ Upstream commit 5bb070e3f968b58901b5899b6a8970042ecf2882 ]
 
-Fix two event-destruction lifetime issues:
+On iq-9075-evk, short four-bit SPI loopback transfers can time out
+immediately after boot. The failure is reproduced with spidev_test:
 
-1. RCU readers can access kfd_events after they have been destroyed.
-   Remove the event from p->event_idr first, mark ev->type with an
-   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
-   event type under ev->lock across the RCU signaling paths via a
-   spin_lock_event_type() helper (and in set_event_from_interrupt(),
-   returning false so partial-ID interrupts fall back to the full scan).
+  ./spidev_test -D /dev/spidev0.0 -s 2500000 -b 4 -l -I 10 -v
 
-2. ev->wq.head does not track all waiters referencing an event, because
-   waiters with satisfied conditions are never queued on ev->wq and
-   others are auto-removed when woken.  Track all active waiters on a
-   separate ev->waiters list so destroy_event() clears every stale
-   waiter->event pointer and wakes any wait_for_all task still sleeping
-   on another event.
+The test reports "can't send spi message: Connection timed out", with
+the following kernel messages:
 
-Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
-Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
-Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit bc35bd39374d4bc88486f91993ea571605f5d196)
+  [  732.730335] spidev spi0.0: SPI transfer timed out
+  [  732.735216] geni_spi 880000.spi: Can't set CS when prev xfer running
+  [  732.742882] spi_master spi0: failed to transfer one message from queue
+  [  732.749619] spi_master spi0: noqueue transfer failed
+
+At BPW 4, the driver requests eight protocol words per 32-bit FIFO
+entry. The GENI helper needs one packing vector per sub-byte word
+but only supports four vectors, so it returns without programming
+the packing registers. This leaves the transfer dependent on the
+previous packing configuration.
+
+The driver also assumes that a buffer byte contains two four-bit
+words. Linux SPI buffers store each sub-byte word in a separate byte,
+so the programmed transfer length can exceed the available data.
+
+Use byte-sized packing slots for sub-byte transfers and derive word
+counts from spi_bpw_to_bytes(). Share the packing count across hardware
+configuration, FIFO accounting and DMA selection. Account for storage
+padding in the last received word, and drain leftover FIFO entries
+without relying on a cached word width.
+
+Fixes: 561de45f72bd ("spi: spi-geni-qcom: Add SPI driver support for GENI based QUP")
 Cc: stable@vger.kernel.org
-[ sashal: Omitted the change to kfd_signal_process_terminate_event() because that function is absent. ]
+Signed-off-by: Somesh Dey <somesh.dey@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261118-spi-bpw-fix-v1-1-e475586ca8e8@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: Adjusted the placement of geni_spi_words_per_fifo() to preserve the existing spi_geni_set_cs() function. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_events.c |  119 ++++++++++++++++++++------------
- drivers/gpu/drm/amd/amdkfd/kfd_events.h |    6 +
- 2 files changed, 83 insertions(+), 42 deletions(-)
+ drivers/spi/spi-geni-qcom.c |   81 ++++++++++++++++++--------------------------
+ 1 file changed, 34 insertions(+), 47 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-@@ -39,6 +39,7 @@
-  */
- struct kfd_event_waiter {
- 	wait_queue_entry_t wait;
-+	struct list_head event_list; /* Link on ev->waiters */
- 	struct kfd_event *event; /* Event to wait for */
- 	bool activated;		 /* Becomes true when event is signaled */
- 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
-@@ -264,20 +265,31 @@ int kfd_event_init_process(struct kfd_pr
- 
- static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
- {
--	struct kfd_event_waiter *waiter;
-+	struct kfd_event_waiter *waiter, *tmp;
-+	int type = ev->type;
-+
-+	/* Remove from IDR first so new RCU lookups skip the dying event. */
-+	idr_remove(&p->event_idr, ev->event_id);
- 
- 	/* Wake up pending waiters. They will return failure */
- 	spin_lock(&ev->lock);
--	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
-+	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
-+	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
-+		list_del_init(&waiter->event_list);
- 		WRITE_ONCE(waiter->event, NULL);
-+		/* A wait_for_all task may still be sleeping on another event. */
-+		if (list_empty(&waiter->wait.entry))
-+			wake_up_process(waiter->wait.private);
-+	}
- 	wake_up_all(&ev->wq);
-+	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
-+		remove_wait_queue(&ev->wq, &waiter->wait);
- 	spin_unlock(&ev->lock);
- 
--	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
--	    ev->type == KFD_EVENT_TYPE_DEBUG)
-+	if (type == KFD_EVENT_TYPE_SIGNAL ||
-+	    type == KFD_EVENT_TYPE_DEBUG)
- 		p->signal_event_count--;
- 
--	idr_remove(&p->event_idr, ev->event_id);
- 	kfree_rcu(ev, rcu);
+--- a/drivers/spi/spi-geni-qcom.c
++++ b/drivers/spi/spi-geni-qcom.c
+@@ -7,7 +7,6 @@
+ #include <linux/dma/qcom-gpi-dma.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+-#include <linux/log2.h>
+ #include <linux/module.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_opp.h>
+@@ -329,22 +328,26 @@ exit:
+ 	pm_runtime_put(mas->dev);
  }
  
-@@ -326,6 +338,18 @@ static bool event_can_be_cpu_signaled(co
- 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
- }
- 
-+static int spin_lock_event_type(struct kfd_event *ev, int type)
++static unsigned int geni_spi_words_per_fifo(struct spi_geni_master *mas,
++					    unsigned int bits_per_word)
 +{
-+	if (READ_ONCE(ev->type) != type)
-+		return -EINVAL;
-+	spin_lock(&ev->lock);
-+	if (ev->type != type) {
-+		spin_unlock(&ev->lock);
-+		return -EINVAL;
-+	}
-+	return 0;
++	/* Each sub-byte SPI word occupies a separate byte in memory. */
++	unsigned int packing_bits = max_t(unsigned int, bits_per_word, BITS_PER_BYTE);
++
++	if (mas->fifo_width_bits % packing_bits)
++		return 1;
++
++	return mas->fifo_width_bits / packing_bits;
 +}
 +
- static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
- 		       uint64_t size, uint64_t user_handle)
+ static void spi_setup_word_len(struct spi_geni_master *mas, u16 mode,
+ 					unsigned int bits_per_word)
  {
-@@ -408,8 +432,12 @@ int kfd_event_create(struct file *devkfd
- 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
+-	unsigned int pack_words;
++	unsigned int pack_words = geni_spi_words_per_fifo(mas, bits_per_word);
+ 	bool msb_first = (mode & SPI_LSB_FIRST) ? false : true;
+ 	struct geni_se *se = &mas->se;
+ 	u32 word_len;
+ 
+-	/*
+-	 * If bits_per_word isn't a byte aligned value, set the packing to be
+-	 * 1 SPI word per FIFO word.
+-	 */
+-	if (!(mas->fifo_width_bits % bits_per_word))
+-		pack_words = mas->fifo_width_bits / bits_per_word;
+-	else
+-		pack_words = 1;
+ 	geni_se_config_packing(&mas->se, bits_per_word, pack_words, msb_first,
+ 								true, true);
+ 	word_len = (bits_per_word - MIN_WORD_LEN) & WORD_LEN_MSK;
+@@ -475,13 +478,7 @@ static int setup_gsi_xfer(struct spi_tra
+ 		peripheral.rx_len = 0;
+ 	} else if (xfer->rx_buf) {
+ 		peripheral.cmd = SPI_RX;
+-		if (!(mas->cur_bits_per_word % MIN_WORD_LEN)) {
+-			peripheral.rx_len = ((xfer->len << 3) / mas->cur_bits_per_word);
+-		} else {
+-			int bytes_per_word = (mas->cur_bits_per_word / BITS_PER_BYTE) + 1;
+-
+-			peripheral.rx_len = (xfer->len / bytes_per_word);
+-		}
++		peripheral.rx_len = xfer->len / spi_bpw_to_bytes(xfer->bits_per_word);
+ 	}
+ 
+ 	peripheral.loopback_en = !!(spi_slv->mode & SPI_LOOP);
+@@ -542,15 +539,7 @@ static int setup_gsi_xfer(struct spi_tra
+ static u32 get_xfer_len_in_words(struct spi_transfer *xfer,
+ 				struct spi_geni_master *mas)
  {
- 	int ret = 0;
--	struct kfd_event *ev = kzalloc(sizeof(*ev), GFP_KERNEL);
-+	struct kfd_event *ev;
-+
-+	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
-+		return -EINVAL;
- 
-+	ev = kzalloc_obj(*ev);
- 	if (!ev)
- 		return -ENOMEM;
- 
-@@ -419,6 +447,7 @@ int kfd_event_create(struct file *devkfd
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	*event_page_offset = 0;
- 
-@@ -483,7 +512,8 @@ int kfd_criu_restore_event(struct file *
- 	}
- 	*priv_data_offset += sizeof(*ev_priv);
- 
--	if (ev_priv->event_id > INT_MAX) {
-+	if (ev_priv->event_id > INT_MAX ||
-+	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
- 		ret = -EINVAL;
- 		goto exit;
- 	}
-@@ -500,6 +530,7 @@ int kfd_criu_restore_event(struct file *
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	mutex_lock(&p->event_mutex);
- 	switch (ev->type) {
-@@ -737,15 +768,23 @@ static void acknowledge_signal(struct kf
- 	WRITE_ONCE(page_slots(p->signal_page)[ev->event_id], UNSIGNALED_EVENT_SLOT);
+-	u32 len;
+-
+-	if (!(xfer->bits_per_word % MIN_WORD_LEN))
+-		len = xfer->len * BITS_PER_BYTE / xfer->bits_per_word;
+-	else
+-		len = xfer->len / (xfer->bits_per_word / BITS_PER_BYTE + 1);
+-	len &= TRANS_LEN_MSK;
+-
+-	return len;
++	return (xfer->len / spi_bpw_to_bytes(xfer->bits_per_word)) & TRANS_LEN_MSK;
  }
  
--static void set_event_from_interrupt(struct kfd_process *p,
--					struct kfd_event *ev)
-+static bool set_event_from_interrupt(struct kfd_process *p,
-+				     struct kfd_event *ev)
+ static bool geni_can_dma(struct spi_controller *ctlr,
+@@ -567,7 +556,7 @@ static bool geni_can_dma(struct spi_cont
+ 		return true;
+ 
+ 	len = get_xfer_len_in_words(xfer, mas);
+-	fifo_size = mas->tx_fifo_depth * mas->fifo_width_bits / xfer->bits_per_word;
++	fifo_size = mas->tx_fifo_depth * geni_spi_words_per_fifo(mas, xfer->bits_per_word);
+ 
+ 	if (len > fifo_size)
+ 		return true;
+@@ -747,16 +736,8 @@ static int spi_geni_init(struct spi_geni
+ 
+ static unsigned int geni_byte_per_fifo_word(struct spi_geni_master *mas)
  {
--	if (ev && event_can_be_gpu_signaled(ev)) {
-+	bool signaled = false;
-+
-+	if (!ev)
-+		return false;
-+
-+	spin_lock(&ev->lock);
-+	if (event_can_be_gpu_signaled(ev)) {
- 		acknowledge_signal(p, ev);
--		spin_lock(&ev->lock);
- 		set_event(ev);
--		spin_unlock(&ev->lock);
-+		signaled = true;
- 	}
-+	spin_unlock(&ev->lock);
-+
-+	return signaled;
+-	/*
+-	 * Calculate how many bytes we'll put in each FIFO word.  If the
+-	 * transfer words don't pack cleanly into a FIFO word we'll just put
+-	 * one transfer word in each FIFO word.  If they do pack we'll pack 'em.
+-	 */
+-	if (mas->fifo_width_bits % mas->cur_bits_per_word)
+-		return roundup_pow_of_two(DIV_ROUND_UP(mas->cur_bits_per_word,
+-						       BITS_PER_BYTE));
+-
+-	return mas->fifo_width_bits / BITS_PER_BYTE;
++	return geni_spi_words_per_fifo(mas, mas->cur_bits_per_word) *
++		spi_bpw_to_bytes(mas->cur_bits_per_word);
  }
  
- void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
-@@ -768,9 +807,7 @@ void kfd_signal_event_interrupt(u32 pasi
- 	if (valid_id_bits)
- 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
- 							 valid_id_bits);
--	if (ev) {
--		set_event_from_interrupt(p, ev);
--	} else if (p->signal_page) {
-+	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
- 		/*
- 		 * Partial ID lookup failed. Assume that the event ID
- 		 * in the interrupt payload was invalid and do an
-@@ -832,8 +869,10 @@ static struct kfd_event_waiter *alloc_ev
- 	if (!event_waiters)
- 		return NULL;
+ static bool geni_spi_handle_tx(struct spi_geni_master *mas)
+@@ -764,7 +745,7 @@ static bool geni_spi_handle_tx(struct sp
+ 	struct geni_se *se = &mas->se;
+ 	unsigned int max_bytes;
+ 	const u8 *tx_buf;
+-	unsigned int bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
++	unsigned int bytes_per_fifo_word;
+ 	unsigned int i = 0;
  
--	for (i = 0; i < num_events; i++)
-+	for (i = 0; i < num_events; i++) {
- 		init_wait(&event_waiters[i].wait);
-+		INIT_LIST_HEAD(&event_waiters[i].event_list);
+ 	/* Stop the watermark IRQ if nothing to send */
+@@ -773,6 +754,7 @@ static bool geni_spi_handle_tx(struct sp
+ 		return false;
+ 	}
+ 
++	bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
+ 	max_bytes = (mas->tx_fifo_depth - mas->tx_wm) * bytes_per_fifo_word;
+ 	if (mas->tx_rem_bytes < max_bytes)
+ 		max_bytes = mas->tx_rem_bytes;
+@@ -804,25 +786,30 @@ static void geni_spi_handle_rx(struct sp
+ 	unsigned int rx_bytes;
+ 	unsigned int rx_last_byte_valid;
+ 	u8 *rx_buf;
+-	unsigned int bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
++	unsigned int bytes_per_fifo_word;
+ 	unsigned int i = 0;
+ 
+ 	rx_fifo_status = readl(se->base + SE_GENI_RX_FIFO_STATUS);
++
++	/* Clear out the FIFO and bail if nowhere to put it. */
++	if (!mas->cur_xfer || !mas->cur_xfer->rx_buf) {
++		for (i = 0; i < (rx_fifo_status & RX_FIFO_WC_MSK); i++)
++			readl(se->base + SE_GENI_RX_FIFOn);
++		return;
 +	}
- 
- 	return event_waiters;
- }
-@@ -849,6 +888,7 @@ static int init_event_waiter(struct kfd_
- 
- 	spin_lock(&ev->lock);
- 	waiter->event = ev;
-+	list_add_tail(&waiter->event_list, &ev->waiters);
- 	waiter->activated = ev->signaled;
- 	ev->signaled = ev->signaled && !ev->auto_reset;
- 
-@@ -964,16 +1004,20 @@ static void free_waiters(uint32_t num_ev
- {
- 	uint32_t i;
- 
--	for (i = 0; i < num_events; i++)
--		if (waiters[i].event) {
--			spin_lock(&waiters[i].event->lock);
--			remove_wait_queue(&waiters[i].event->wq,
--					  &waiters[i].wait);
-+	for (i = 0; i < num_events; i++) {
-+		struct kfd_event *ev = waiters[i].event;
 +
-+		if (ev) {
-+			spin_lock(&ev->lock);
-+			list_del_init(&waiters[i].event_list);
-+			remove_wait_queue(&ev->wq, &waiters[i].wait);
- 			if (undo_auto_reset && waiters[i].activated &&
--			    waiters[i].event && waiters[i].event->auto_reset)
--				set_event(waiters[i].event);
--			spin_unlock(&waiters[i].event->lock);
-+			    ev->type != KFD_EVENT_TYPE_INVALID &&
-+			    ev->auto_reset)
-+				set_event(ev);
-+			spin_unlock(&ev->lock);
- 		}
-+	}
++	bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
+ 	rx_bytes = (rx_fifo_status & RX_FIFO_WC_MSK) * bytes_per_fifo_word;
+ 	if (rx_fifo_status & RX_LAST) {
+ 		rx_last_byte_valid = rx_fifo_status & RX_LAST_BYTE_VALID_MSK;
+ 		rx_last_byte_valid >>= RX_LAST_BYTE_VALID_SHFT;
+-		if (rx_last_byte_valid && rx_last_byte_valid < 4)
++		/* Include the padding in the last in-memory SPI word. */
++		rx_last_byte_valid = round_up(rx_last_byte_valid,
++					      spi_bpw_to_bytes(mas->cur_bits_per_word));
++		if (rx_last_byte_valid && rx_last_byte_valid < bytes_per_fifo_word)
+ 			rx_bytes -= bytes_per_fifo_word - rx_last_byte_valid;
+ 	}
  
- 	kfree(waiters);
- }
-@@ -1156,12 +1200,10 @@ static void lookup_events_by_type_and_si
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == type) {
-+		if (!spin_lock_event_type(ev, type)) {
- 			send_signal = false;
--			dev_dbg(kfd_device,
--					"Event found: id %X type %d",
--					ev->event_id, ev->type);
--			spin_lock(&ev->lock);
-+			dev_dbg(kfd_device, "Event found: id %X type %d",
-+				ev->event_id, ev->type);
- 			set_event(ev);
- 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
- 				ev->memory_exception_data = *ev_data;
-@@ -1268,10 +1310,9 @@ void kfd_signal_vm_fault_event(struct kf
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = data ? *data :
--							memory_exception_data;
-+						memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
-@@ -1341,16 +1382,14 @@ void kfd_signal_reset_event(struct kfd_n
- 
- 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
--			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--				spin_lock(&ev->lock);
-+			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 				ev->hw_exception_data = hw_exception_data;
- 				ev->hw_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
- 				spin_unlock(&ev->lock);
- 			}
--			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
--			    reset_cause == KFD_HW_EXCEPTION_ECC) {
--				spin_lock(&ev->lock);
-+			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
-+			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 				ev->memory_exception_data = memory_exception_data;
- 				ev->memory_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
-@@ -1397,15 +1436,13 @@ void kfd_signal_poison_consumed_event(st
- 	rcu_read_lock();
- 
- 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
--		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 			ev->hw_exception_data = hw_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
- 
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-@@ -61,7 +61,8 @@ struct kfd_event {
- 	int type;
- 
- 	spinlock_t lock;
--	wait_queue_head_t wq; /* List of event waiters. */
-+	wait_queue_head_t wq; /* List of sleeping event waiters. */
-+	struct list_head waiters; /* All active waiters referencing ev. */
- 
- 	/* Only for signal events. */
- 	uint64_t __user *user_signal_address;
-@@ -84,6 +85,9 @@ struct kfd_event {
- #define KFD_EVENT_TYPE_DEBUG 5
- #define KFD_EVENT_TYPE_MEMORY 8
- 
-+/* Internal state for events being torn down */
-+#define KFD_EVENT_TYPE_INVALID (-1)
-+
- extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 				       uint32_t valid_id_bits);
+-	/* Clear out the FIFO and bail if nowhere to put it */
+-	if (!mas->cur_xfer) {
+-		for (i = 0; i < DIV_ROUND_UP(rx_bytes, bytes_per_fifo_word); i++)
+-			readl(se->base + SE_GENI_RX_FIFOn);
+-		return;
+-	}
+-
+ 	if (mas->rx_rem_bytes < rx_bytes)
+ 		rx_bytes = mas->rx_rem_bytes;
  
 
 
