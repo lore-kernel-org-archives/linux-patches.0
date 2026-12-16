@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438599;
-	b=SXAtLQdbYNkps7rQPa0S6bt0QKW7TsrJx0IxEXBvAYJ1BXi/vtm5x2hBuwo9j5yUFHuO
-	 ct4h3AXkGEeKxjENUIKpJZNlBe18oXes611tGFRlSPCPHnfjdT4M6SXrpjvXtLCq62Bt+
-	 QyWqMsbp7UHbG6vZ0sCDKS9c6uFiJnj6WBtP5QZQh48Evh0ILWKkafZZlJOpTV17KXKKL
-	 ksmxNmaCzNQCM6N/zw7nv0OmPSE5bY/XddtJXyVNV24bz9zRmxsYeOALhEDTJdO5NZ2XM
-	 jvTe9y9DcRuDrF7MVd6Eyo8LQLZKRD2kygrHIzRsg7HmEjfL82wVxFdFUOeH+CAqt7g==
+	t=1797438603;
+	b=PJcTHeyQlNqlLBu5JOzeT702mGQnmM6Zf4w4ry+Hcj72oDCKGw0ou9nxPUqLzUrL8wGV
+	 /pDG16Xn35PEUel/ffTV3PNdo4TJTmKifvcz+1U3Yi4RTL7j7bAdVtK01813bXczmCzap
+	 si0WrAWEMFKIJsYY0Fj41ZcPXbzuGIZKrdal/wnMkjMIK/h6aUAFTvifSTmVQlIPYTLwL
+	 C3reO0PZbpZ3XsZk0RQZCcxhOnipccT1+p1cq9nTC7v/HbF5sxMStPn2ZJlOpkSm36d9x
+	 8L9E2XPiPVd+Aj1YUVF93xGfEsDGZ5PeEGTpbMEzOByxIKmS1ZNrgaNb6GFHabgs3RQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438603;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qBKswxD6GVY90mFjDjmooREAn+W4xFHDuDPMbbiAFhw=;
-	b=ZNnT2wNyw9FNj2dxcCWCZPEt40GnvUuuMk5rrSPgahrezIFYKSFfdKYI3xYQouFDjemy
-	 yOm0t1MHJavXK7y1x/F1R41tguuiN8GUheQYGviciESL9nNzbpDwhhbR7YQAxZ2U1rCdb
-	 8okgSueT1nR8T++5nl6SSSTmjnXtjlMHddvc7vL1hfRYz/MlLAyHrbzN+E3ORXpOjRQp6
-	 jcfDQAi/Af1+Lw/L8fBSActonqj87kWDM/A98XoVTH8ib2bYEtRN8Bb6ES6NRJLs9NLUU
-	 wBfHNoJnijwL84ZGJkHUneDcYVg3nH5II01MmDneXL090eBcEOlBbJj3rrniXFKWWlg==
+	bh=nvMPF5QMtkyMRi6a+UmClQ7JIDz5HVH5XfCVbjsmxEA=;
+	b=KMkdi+58xiKCWSbkGT4MYURQmgzvcjuw4lfN1y+Bsu4yZGnv/T0ZAK3jyakw7er2g/zA
+	 QcPsUAl8sgyuOIJiA74Myjh3/jRFPGd+jwMg9xNMtaOFGML/5TSHYHUNCjrZ6Iu8LDQxG
+	 g5ra72crjdyL1czl97WVbMmUq36Hgam2d3Ti8UbWNEKilDBGq15VQHqeL6HYehYMzpbnd
+	 SzIM/JgFuK2L3EBBGgjgwcj7IUueZVkOzFYsx82ePcWIL6+ENbCk4pPI0BZ7wkHp8FsJX
+	 9t11tpsFCWiZQFqsCmlgNRtE62se4ZAUTsYhu/fuqwCkyiSur5B2aJH/Bm5OVIqmcbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nM2j4oSR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TbJVCIFV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64AF606A321;
-	Wed, 16 Dec 2026 16:29:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166AC606A321;
+	Wed, 16 Dec 2026 16:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nM2j4oSR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F215B1F01568;
-	Wed, 16 Dec 2026 16:29:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TbJVCIFV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BF151F01562;
+	Wed, 16 Dec 2026 16:30:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438599;
-	bh=qBKswxD6GVY90mFjDjmooREAn+W4xFHDuDPMbbiAFhw=;
+	s=korg; t=1797438602;
+	bh=nvMPF5QMtkyMRi6a+UmClQ7JIDz5HVH5XfCVbjsmxEA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nM2j4oSRznzySr/x7mObY/fOR2cHdBpAPYKY8YZmpLuTkOMu7K2wa1A7C4Kt9Aolp
-	 0owBuQZZf0b9MozhL5goVkrYTuw0cLtSmE9fFbTAaQem0ut8LcRmrXH982nStnZuGx
-	 0ed3WS+qq507XVOAxcJMasLieLDFXHTjGO+o7vb4=
+	b=TbJVCIFVj43h+mknocZuy62yoOf18OMqroIOh3lI0L6BS0y1AOm+c7GQuH1zObISl
+	 9nDzOahP4+zs7upoRHmRqYuECtwUHNFmoapToqjrCm4lTeT6uOy8fVkhnQMXnEDabD
+	 eVss3tcMTp3wU6fVVijk8v1coQhalkgyyZp+8xFQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alice Ryhl <aliceryhl@google.com>
-Subject: [PATCH 6.18 401/986] rust_binder: read u64 pointer in BC_FREE_BUFFER
-Date: Wed, 16 Dec 2026 15:44:20 +0100
-Message-ID: <20261216145338.782843832@linuxfoundation.org>
+Subject: [PATCH 6.18 402/986] rust_binder: reject transaction sizes exceeding usize::MAX
+Date: Wed, 16 Dec 2026 15:44:21 +0100
+Message-ID: <20261216145338.807829035@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,37 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Ryhl <aliceryhl@google.com>
 
-commit b8c17faca445929c3c5218ffc371c11ef89faf3e upstream.
+commit c66120d823fc0d39e54e4191704fb18236422730 upstream.
 
-On 32-bit kernels, BC_FREE_BUFFER reads a usize instead of a 64-bit
-binder_uintptr_t from userspace. This desynchronizes the command stream
-and misinterprets the remaining bytes, causing subsequent commands to
-fail or leaking the buffer. Thus, read a u64 pointer on all platforms.
+On 32-bit kernels, casting `data_size`, `offsets_size`, and
+`buffers_size` from u64 to usize when reading transaction metadata
+silently truncates values exceeding `usize::MAX` instead of failing as
+on 64-bit kernels. Note that C Binder also silently truncated these
+u64 sizes to size_t on 32-bit kernels.
 
-To match legacy C Binder behavior, out of range pointer values are
-ignored, rather than reported as an error.
+Thus, saturate values exceeding `usize::MAX` to `usize::MAX`, which
+`copy_transaction_data()` rejects with `EINVAL`.
 
 Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Fixes: 5326a18e3e64 ("rust_binder: introduce TransactionInfo")
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-1-22fc21baf6f8@google.com
+Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-3-22fc21baf6f8@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/android/binder/process.rs |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/android/binder/thread.rs |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -1039,7 +1039,8 @@ impl Process {
-         Ok(NewAllocation(res))
-     }
+--- a/drivers/android/binder/thread.rs
++++ b/drivers/android/binder/thread.rs
+@@ -1235,10 +1235,12 @@ impl Thread {
+         info.code = td.transaction_data.code;
+         info.flags = td.transaction_data.flags;
+         info.data_ptr = UserPtr::from_addr(trd_data_ptr.buffer as usize);
+-        info.data_size = td.transaction_data.data_size as usize;
++        // Saturate sizes exceeding `usize::MAX` to `usize::MAX`, which is
++        // guaranteed to be rejected as `EINVAL` in `copy_transaction_data`.
++        info.data_size = usize::try_from(td.transaction_data.data_size).unwrap_or(usize::MAX);
+         info.offsets_ptr = UserPtr::from_addr(trd_data_ptr.offsets as usize);
+-        info.offsets_size = td.transaction_data.offsets_size as usize;
+-        info.buffers_size = td.buffers_size as usize;
++        info.offsets_size = usize::try_from(td.transaction_data.offsets_size).unwrap_or(usize::MAX);
++        info.buffers_size = usize::try_from(td.buffers_size).unwrap_or(usize::MAX);
+         // SAFETY: Above `read` call initializes all bytes, so this union read is ok.
+         info.target_handle = unsafe { td.transaction_data.target.handle };
  
--    pub(crate) fn buffer_get(self: &Arc<Self>, ptr: usize) -> Option<Allocation> {
-+    pub(crate) fn buffer_get(self: &Arc<Self>, ptr: u64) -> Option<Allocation> {
-+        let ptr = usize::try_from(ptr).ok()?;
-         let mut inner = self.inner.lock();
-         let mapping = inner.mapping.as_mut()?;
-         let offset = ptr.checked_sub(mapping.address)?;
 
 
