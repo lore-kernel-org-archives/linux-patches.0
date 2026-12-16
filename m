@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434698;
-	b=yMoaqiZa37Yo9UPVV5JChy/N10HmtzsiCbBv0lCpna9D0dVosHuIxg8idETvjfnWLzEk
-	 7tyB13NxEqptLRU8pXv537Zg9HzH9MP4WnzkccXbvR3c5yF5BGMpA5+yOYj6Uy0RFkQjR
-	 NoXuXxPBGOgmAD/v4va19UkujAEOgMj+49pspj8Chj9+g35sbF96anCcneC3MtH7FKVd0
-	 ZSfb7it17nF0S9M7WvLdxzZUNpCf7/1XKouvT+wghrwnFBM1inSYsHDmlzllH+oHkRe3H
-	 nvQdjHJnVvtBjm4fY7QugGw7d92Uz2IVYG4wjhw0VjkSTOU8v8YangsRBgNy95zxgOw==
+	t=1797434701;
+	b=Kx8y1wjm7ju8bMbeF7UJf8+Jy535m5Je1saDTygjxEmFraTs3H1FQWAWdWG+QMHijo5a
+	 di9eEpsjrmTAnDZLtqz18TXg/XyXE+J+HrTshTKElY36JtV+m9q2gQnhKWRwnfgQMRakq
+	 QHa0888fv28Z9nR4qYaw6KLxE6YStWE5WYlPDmldLugtkuaMivXDSWH68eHrBZdCcpFMa
+	 yKXo3dc/reEET1g12kHrBg3HbvbSCJ8WhHxDiWdjZEpz64w8+IYccqSLiSfa89Sar6VsN
+	 7oHBeEvG+I3P2m5LbRyP5xPNwj6TJlIzCPJxg4wwXWsWNotPOFj8trdMSFNHgxz2Mhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fuEiHFrHa9bfzHLyEUm/g2jJ30XSszWPLlzNWuPePsg=;
-	b=GqUzbpIomOP+rq7kZlWK+EoOFBt0EsvEhHRblMlsGClXnFd4lbCo8okhGdeWuJBPCM6Q
-	 0bBMmXrMTVuZ2g1MkbJsuNv2gTbGfTJQluCLZ8xbkzWjNxylVyoeGaiCnSZc57bShd6DL
-	 QMSM0+WksCVMIYdwOaEXIvnce48MAr3OXKzEad1K00esf9YeuBRGOMSpr09IX4QYhHOTb
-	 Ew0fw0MrgMuGH3x5FYB1xyVYb1i5JMl6N4ZiMqRizWmv3DTLmWwVlTIOqLWVU56VGYM+E
-	 LKNaF32nye2u7e93jvi4ilHhy3aAJ9sm+sAUwLRwq6sPp1pN8SUZnx19Hnqyesk5GsQ==
+	bh=LKsGc2oi4TnrIo0AQoD9fLYR9InX7C/xwcXQ7+q6f34=;
+	b=2QnobdMUyGN9iye2dkLOuFjhIL7POxfl27qLT7pUQTmKdclsVw5hi3ihtgFUjqmaO0Gx
+	 3SyaEYOleJaIdC9gAyIJxsPxzLwUrbo58q2mHce4GIynBY7LM9/LML1K+hLLpAsa7XuG/
+	 hZChAQFKjob6R/5oydHhImgxWJiBdriiDaSomFlNeVfFRLY57HK4f36kLEhdL2nDTTX+g
+	 Nw9PeUC6kINblBAMqnhPwQaTCVkqUQYlgwXluK78ySqjXtSxYYyNOWcfI+nyXKn3uxHvt
+	 Cf8RPbpvYsV0z7n1kVifVlhda75VvT49xe7RHZF8zZZgCExCuaLqernNFdgVGLLn3Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysahK7zt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nNjWRzVm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1399606A31D;
-	Wed, 16 Dec 2026 15:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4248606A31D;
+	Wed, 16 Dec 2026 15:25:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysahK7zt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 113781F00936;
-	Wed, 16 Dec 2026 15:24:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nNjWRzVm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE9E01F00936;
+	Wed, 16 Dec 2026 15:25:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434698;
-	bh=fuEiHFrHa9bfzHLyEUm/g2jJ30XSszWPLlzNWuPePsg=;
+	s=korg; t=1797434701;
+	bh=LKsGc2oi4TnrIo0AQoD9fLYR9InX7C/xwcXQ7+q6f34=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ysahK7zt1MkF+Nn8AbjEFElnDQKWF7jdvTMNXbTKwEfjyvZvRzxYXJDBmIA2hDX66
-	 4k26INgvXOZDZ0cy6AVqCN4DFQbAwgZEW8HXtrP5qQcdLdmoFVr4Hs6SInMaDtumvY
-	 vLwkV6Ahg4QfVU3RC4AuEzUwXbs5QKDeo/a8WGyc=
+	b=nNjWRzVmL1LiCyKiXtMurD1pqu4JOkIimgLx8S6EOaixuSw/xkOyyF6zrLx18EYgv
+	 fXgVIwxWhZwO2FKm/2v1Je1zN/Qp8XAo+FvobymqwTGXeNG8X1h2BLdwtuznl8c5L/
+	 5g+9zJ7lyNM9OKgORT7oqWwkAkWtBh46br1liw8Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Kara <jack@suse.cz>,
-	Song Li <songl@zju.edu.cn>,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0410/1124] ext4: fix discard work use-after-free on failed mount
-Date: Wed, 16 Dec 2026 15:42:31 +0100
-Message-ID: <20261216145352.655945921@linuxfoundation.org>
+	Filipe Manana <fdmanana@suse.com>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	David Sterba <dsterba@suse.com>
+Subject: [PATCH 7.3 0437/1124] btrfs: dont wait for ordered extents in nowait buffered writes
+Date: Wed, 16 Dec 2026 15:42:58 +0100
+Message-ID: <20261216145353.383155688@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,86 +68,116 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+From: Joseph Qi <joseph.qi@linux.alibaba.com>
 
-commit 7d7c94601664d19cea230601f377e5fb8a2ec4fe upstream.
+commit 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e upstream.
 
-ext4_put_super() shuts the journal down before it releases the mballoc
-structures, but the failure unwind of __ext4_fill_super() runs the two
-steps in the opposite order: failed_mount6 calls ext4_mb_release(),
-which flushes sbi->s_discard_work, and the journal is destroyed only
-later, just above failed_mount3a.
+lock_and_cleanup_extent() honours @nowait when taking the extent lock,
+but then waits for an overlapping ordered extent regardless of it:
 
-With -o discard, that journal destroy re-arms the work after the flush:
-ext4_journal_destroy() calls ext4_force_commit(), and the commit
-callback, registered once mballoc is initialized, queues s_discard_work
-whenever the discard option is set, even with an empty freed-data list.
-A running transaction can be live at that point: replaying the orphan
-list is the easiest way to get one, and the quota paths on
-failed_mount8/failed_mount9 can leave one too. The final force commit
-is not necessarily a no-op.
+  btrfs_start_ordered_extent()
+    wait_event(entry->wait, BTRFS_ORDERED_COMPLETE)
 
-Nothing drains s_discard_work after that point: failed_mount3 flushes
-only s_sb_upd_work and the s_err_report timer, and ext4_fill_super()
-then frees sbi with a plain kfree() through ext4_free_sbi(). If the
-system_dfl_wq worker is delayed across the rest of the unwind,
-ext4_discard_work() then accesses the freed sbi, first through
-sbi->s_sb and then while taking sbi->s_md_lock.
+BTRFS_ORDERED_COMPLETE is only set by btrfs_remove_ordered_extent(),
+which runs from the ordered extent completion work, so this sleeps
+uninterruptibly until that work gets to run, and it starts a
+transaction.  A pwritev2(RWF_NOWAIT) buffered write must not block like
+that.
 
-This is the pattern fixed for the s_err_report timer in commit
-0ce160c5bdb6 ("ext4: fix timer use-after-free on failed mount"):
-async state armed after the unwind's last drain point.
+This used to be limited to writes starting below i_size, because the
+ordered extent lookup was guarded by a start_pos < i_size test.  Commit
+ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
+dropped that guard so that appends also wait for the ordered extent left
+behind by a short direct write whose i_size was reverted, which made the
+wait, and the blocking with it, unconditional.
 
-Force the commit at failed_mount6, before ext4_mb_release(), so that
-the discard work its commit callback queues is normally already
-pending when the flush_work() in ext4_mb_release() runs.
-disable_work_sync() there then makes this airtight: it also drains an
-instance the flush missed, and no later commit, including the force
-commit inside the journal destroy further down the unwind, can
-requeue the work. The journal destroy stays at its existing position.
+btrfs_write_check() rejects a NOWAIT write with -EAGAIN unless the inode
+has BTRFS_INODE_NODATACOW or BTRFS_INODE_PREALLOC, so the inode has to
+have one of those: a chattr +C file, a preallocated file, or a nodatacow
+mount.  Those are the usual setups for database files and VM images,
+which is also where NOWAIT writes get used.
 
-This issue was found by an in-house static analysis tool.
+Given such an inode, an append write does reach the wait.  With i_size S
+and a direct write of L bytes of which only W get submitted:
 
-Fixes: 55cdd0af2bc5 ("ext4: get discard out of jbd2 commit kthread contex")
-Cc: stable@vger.kernel.org # v6.10+
-Reviewed-by: Jan Kara <jack@suse.cz>
-Assisted-by: Codex:gpt-5.6
-Co-developed-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260909113703.698544-1-fanwu01@zju.edu.cn
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+  task A: O_DIRECT append, short write  task B: pwritev2(RWF_NOWAIT) append
+  ------------------------------------  -----------------------------------
+  btrfs_split_ordered_extent() gives
+  the submitted part [S, S+W) its own
+  OE, so dio_data->ordered is left
+  covering [S+W, S+L)
+  btrfs_dio_iomap_end():
+    i_size_write(max(S, S+W))
+      <- i_size reverted
+    btrfs_mark_ordered_extent_truncated()
+    btrfs_finish_ordered_extent()
+      btrfs_queue_ordered_fn()
+        -> endio_write_workers
+      <- the OE is still in the tree
+  iomap_dio_complete()
+  btrfs_inode_unlock()
+                                        btrfs_buffered_write() at S+W
+                                          btrfs_inode_lock(BTRFS_ILOCK_TRY)
+                                            <- succeeds, A dropped it
+                                          btrfs_write_check()
+                                            <- passes
+                                          copy_one_range()
+                                            lock_and_cleanup_extent()
+                                              btrfs_try_lock_extent()
+                                                <- succeeds
+                                              btrfs_lookup_ordered_range()
+                                                <- finds A's [S+W, S+L)
+                                              btrfs_start_ordered_extent()
+                                                wait_event()
+                                                  <- blocks here
+  endio_write_workers eventually runs
+  finish_ordered_fn()
+    btrfs_finish_ordered_io()
+      btrfs_remove_ordered_extent()
+        <- sets BTRFS_ORDERED_COMPLETE,
+           B finally wakes up
+                                        -EAGAIN propagates back through
+                                        copy_one_range() to userspace
+
+Because i_size was reverted to S+W, start_pos equals i_size, which is
+exactly the case the dropped start_pos < i_size guard used to skip.
+
+Return -EAGAIN without starting the ordered extent instead.
+copy_one_range() passes that straight back and btrfs_buffered_write()
+returns it to userspace when nothing was written yet, so a nowait caller
+retries from a blocking context without IOCB_NOWAIT and takes the
+waiting branch then.  btrfs_try_lock_ordered_range(), which
+btrfs_check_nocow_lock() uses for the same purpose, already behaves this
+way.
+
+Fixes: ec78575dde99 ("btrfs: always wait for ordered extents to avoid OE races")
+CC: stable@vger.kernel.org
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/mballoc.c |    2 ++
- fs/ext4/super.c   |    6 ++++++
- 2 files changed, 8 insertions(+)
+ fs/btrfs/file.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/mballoc.c
-+++ b/fs/ext4/mballoc.c
-@@ -3898,6 +3898,8 @@ void ext4_mb_release(struct super_block
- 	 * wait the discard work to drain all of ext4_free_data
- 	 */
- 	flush_work(&sbi->s_discard_work);
-+	/* Prevent the later journal teardown from requeueing discard work. */
-+	disable_work_sync(&sbi->s_discard_work);
- 	WARN_ON_ONCE(!list_empty(&sbi->s_discard_list));
- 
- 	group_info = rcu_access_pointer(sbi->s_group_info);
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -5793,6 +5793,12 @@ failed_mount8: __maybe_unused
- failed_mount7:
- 	ext4_unregister_li_request(sb);
- failed_mount6:
-+	/*
-+	 * We can have a running transaction from orphan replay or quota
-+	 * setup. Commit it so that discard work after commit runs before
-+	 * we shutdown mballoc.
-+	 */
-+	ext4_force_commit(sb);
- 	ext4_mb_release(sb);
- 	ext4_flex_groups_free(sbi);
- failed_mount5:
+--- a/fs/btrfs/file.c
++++ b/fs/btrfs/file.c
+@@ -916,7 +916,14 @@ lock_and_cleanup_extent(struct btrfs_ino
+ 				    cached_state);
+ 		folio_unlock(folio);
+ 		folio_put(folio);
+-		btrfs_start_ordered_extent(ordered);
++		/*
++		 * Waiting for the ordered extent blocks uninterruptibly, which
++		 * a nowait caller must not do.  Leave it alone and let the
++		 * caller retry where blocking is acceptable, like
++		 * btrfs_try_lock_ordered_range() does.
++		 */
++		if (!nowait)
++			btrfs_start_ordered_extent(ordered);
+ 		btrfs_put_ordered_extent(ordered);
+ 		return -EAGAIN;
+ 	}
 
 
