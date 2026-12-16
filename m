@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445233;
-	b=cWfIYKntb0aQwnQtVX/FG98QWYDqiMTrVNTItLG9eVbx4byg3GaQdwkldcx8EMOWrzy4
-	 9WRH7bLynVi2fYL01533xR9MGa9YvhMxGEgRcCYpfx0ooY1Sjb/abn9L7a3GhcWFY/bU6
-	 7iJ9Q/XXumam0ZII2mQBw4ZkwrfNUKFAbnipyLHuPTY9MZ24dRvjWZJkyKCIp5EJ9Em1o
-	 VGMnMQRrEyR8URAfgWqd8NpXatXnQJiFGEmKdc1OuOXWTzXGYitg9qmAIxcVwMBekq6Me
-	 p1UVR4ahubKPKR0qPCnye+AsaIz5qmCYXAxxa3IBgMeH3kujiV1lqBTcudTkMSB9Uhw==
+	t=1797445236;
+	b=ehVJ52qxVN9QMOVE/k8/wWriqAtTCNCFGOhYiFie7H8GOoroC+QuB8yXX83Bl3dZswrn
+	 2PmBb8riN4t1/3YloXheKrVZ2JSRBlS4kA3lJThG9H4M2vdJIPqkNlrm8XyMbk9Oir7cO
+	 Taumc28zzBNmadwIy6jIIauT4v7w7ACKY7NVc6QY9R4koq9lyL93vr20f7MS17hZhQdRL
+	 NEQ/PTvrkaaLYbz+KPrFji0MknjQbbl4zcTCLZovJlbZhRQMC8xulKnuBWO+LJIHh+C+9
+	 n0FxkqjgdVuN35zXOyzSxoxiIdWx9A9/iV3fdJ9aP5cPnDHXecTJwDRDkacQFNYjNQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445233;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445236;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fr87h4RhquVyqtb6IslW+9wk/oZ6PgJg+a28f5pAoYg=;
-	b=cc+c87j2BuUsk6XPzl+isKQq+WkpeGFIV/2FGpaEBgVW9+fXZr/5MWzpbyzq0/fdOAP4
-	 lQ8TGdFU1DrqWfws0bipHtKfwt6TW74AXtFdIe/UWJYrI5utyu9KBC24fL1dw4WJIpsSx
-	 xtcgUG381Fnz5ziZusqwShGAJzSPziYcZ4N7M1GCETfbA7K1S55wXFs/TVPYzoMcCxeZX
-	 i/ZSeMxC+vIK/05P6suApLpVXalP/v4Oc+OurMh67tpC3bhr9hCao4FYXzxun37b2/4ot
-	 R6+EyShFnS6sh/PXoxxKR2f8uZHhGxGClG7FpNNSMwGaz0oESxa35fsHlFtL5fiEp3g==
+	bh=a92HQyu3e3pNV4rDuwfA+fiO+yFCzKX+8WzLNe3GIrs=;
+	b=nF9e1P5OOxaitvTDG2zb4K5d817IwsVAsvbqOJugxvOSAOL2d/+Z5crz5TBrDHK/n0hY
+	 HTY11cdCz2YZjMKDY8orHzSxtxM3ck24ovNGTJd1HW7nnfpxI1FX/EV7/uxJ2MprKbeJz
+	 knnqGrkTUDBPrlB0DdG8n+CgNmjtk3nDORUPt3tUYy9cf2xECxhyc2uh4MGQgu/lASsDh
+	 FXbjtN7U9MdX1nuRI37Pq/NIAMAU/GcB6Ttc1ViRYhLVgNRsxnqEieLDjuggC1gGCtLpj
+	 fVSlzFQ8MvkJaB7NtdjONVxzKJ5t8VtVxq5cQR3UKNP+aDUZOLUXzrjBSOayP9/8nsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TE2OvDXx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eiy2zXvc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8B6606A31D;
-	Wed, 16 Dec 2026 18:20:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3201C606A31D;
+	Wed, 16 Dec 2026 18:20:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TE2OvDXx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD91C1F00936;
-	Wed, 16 Dec 2026 18:20:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eiy2zXvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B2511F00936;
+	Wed, 16 Dec 2026 18:20:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445233;
-	bh=fr87h4RhquVyqtb6IslW+9wk/oZ6PgJg+a28f5pAoYg=;
+	s=korg; t=1797445236;
+	bh=a92HQyu3e3pNV4rDuwfA+fiO+yFCzKX+8WzLNe3GIrs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TE2OvDXxMaGIkAii98uI6WzAW7R/eUa8CR1TlMpFBp00VJUSbm7fNfs/1bi0ZFDv5
-	 yC1xm1RmtCZZJtUdyipO9X2O9LsGT+vtB7o08bcNu2YKQzs4jbQxzAzN+r6hiPZIN+
-	 RIbB2MZDi+GsE2MaUjx9BmLj0HjQHbgltB3hKqdg=
+	b=eiy2zXvcuf352fpp09ykX8I2Ya/xn2+CfRLEXAVc4a8ytYdP5zqvaqUbDRoIwobX5
+	 TeGTf8qFhJOoFvg4+NIllBasEi4Bf2yLrw4TSd4skUHCT0SDGrJo6wOhWX4ZQJR0K1
+	 BBs1rStnjrEwn6fXIq7fnQJflfE6k+RBO8wnlB6Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Krzysztof Karas <krzysztof.karas@intel.com>,
-	Andi Shyti <andi.shyti@linux.intel.com>,
-	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 6.1 387/540] drm/i915/gem: Free sg table on failure to acquire second folio
-Date: Wed, 16 Dec 2026 15:50:44 +0100
-Message-ID: <20261216145256.991972786@linuxfoundation.org>
+	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
+	Matthew Auld <matthew.william.auld@gmail.com>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Subject: [PATCH 6.1 388/540] drm/i915: Reject relocation writes to RO userptr
+Date: Wed, 16 Dec 2026 15:50:45 +0100
+Message-ID: <20261216145257.018401382@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,37 +72,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Krzysztof Karas <krzysztof.karas@intel.com>
+From: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 
-commit 4d6c459103197d6a7fe77919b11cf2c682fdc0ed upstream.
+commit 236c9d89ca546c554ba19ee5b2caa66ec236b0b1 upstream.
 
-We should release folios if the first entry was populated, but
-loop failed before sg advanced (st->nents == 1 && sg == st->sgl).
+Read-only userptr BOs shouldn't be allowed to have relocation
+addresses written back to them. Enforce that.
 
-Fixes: 957ad9a02be6 ("drm/i915/gem: Avoid iterating an empty list")
-Cc: stable@vger.kernel.org
-Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261109113758.1491891-4-krzysztof.karas@intel.com
-(cherry picked from commit fafc6928a0626d637a2ff8f055c88534236838c5)
+The relocation slow path where this could have happened has been
+in place, reverted and then re-introduced. GPU relocations path
+protected against this via ppGTT flags was also reverted at point.
+
+There's no legimate use-case for this, so instead of trying to track
+which kernel versions were impacted and which not, just outright
+reject with EFAULT on all kernels with RO userptr support.
+
+Reported-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+Fixes: 0b100760e3e8 ("drm/i915/userptr: Enable read-only support on gen8+")
+Cc: <stable@vger.kernel.org> # v4.19+
+Cc: Matthew Auld <matthew.william.auld@gmail.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Tvrtko Ursulin <tursulin@ursulin.net>
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+Tested-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+Link: https://patch.msgid.link/20261126094444.52858-1-joonas.lahtinen@linux.intel.com
+(cherry picked from commit 52d8717d2afd46db583674b1743797f9ddfc5e95)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_shmem.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-@@ -166,7 +166,7 @@ int shmem_sg_alloc_table(struct drm_i915
- 	return 0;
- err_sg:
- 	sg_mark_end(sg);
--	if (sg != st->sgl) {
-+	if (st->nents) {
- 		shmem_sg_free_table(st, mapping, false, false);
- 	} else {
- 		mapping_clear_unevictable(mapping);
+--- a/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_execbuffer.c
+@@ -506,6 +506,10 @@ eb_validate_vma(struct i915_execbuffer *
+ 	if (unlikely(entry->flags & eb->invalid_flags))
+ 		return -EINVAL;
+ 
++	if (unlikely(i915_gem_object_is_readonly(vma->obj) &&
++		     entry->relocation_count))
++		return -EFAULT;
++
+ 	if (unlikely(entry->alignment &&
+ 		     !is_power_of_2_u64(entry->alignment)))
+ 		return -EINVAL;
 
 
