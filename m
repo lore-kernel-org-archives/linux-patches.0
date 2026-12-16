@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438214;
-	b=xbQCzoYMGFFk6axUiKOTAniebY4HQSV9wCXKWaGk/cTs0u077J3Lw44W5RomJI3E6xCr
-	 NemkvRlxtJBARMLSWeXZuuLsEfe2KTy3lo+NbEkLWjNY9KGmXAgfmBGw1h3U3Q5AETUxV
-	 k22/lKxUAx97D4DnZPYcu4Wap0p+GTTglEjjaVJJTGJzzPBQY2D5AgLAkM9LVKj3mlJbD
-	 vv2s1O/LuxX4+BXoTsRWYPRbBz3+RnVcPTR21o9Tnx9zdDXDLU23bv1YyaNtgg60iIRQk
-	 6h9aqTiC9H2wHIFrymCLFQ7Y5QhLcyUmFaEQTULJDeVnwcV2LtBdGHizNUmDCKEdKhA==
+	t=1797438217;
+	b=36jODHAP1kAHz3lxQMnO3Rdvp4mPB5SyMn5LH+yA8UvbXJ5x8sV+xpjxqz5SeS+NAiQZ
+	 u872a8c49W3z/GSv0PFx2UYu0TB80k+SnKyXYAor7bpn+qm8Ibz0XxYRS99zTZJetvBtD
+	 LUO4N2WaiO7lqwOBZVfd3N9MGe6WZ89epAPn2f44B6ENA+Kjlq/60TUHUZD8SHupD7Yb3
+	 qx/1k3nxSpgLIZXtJ8VVZbmIhlyMfUBjIl/jeB/vOSgMbBOZkH3QleW3UPyoWsMp4GdJ8
+	 4I11UFnp1mbpeIaK0MFGZ+cmaMg+haipaxh4RW5156hh2IByMrCR+TUGogZ4pwnWuog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438217;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EL9RRC+isZ3yxkBNxqzYr8ZNXkS2dzmmaxWxk4hICzI=;
-	b=EKm6EqXGS41m/R/ScPRoce6sNakdPFWKMHN4JhiOfWY5WrhZfdwbkxQHSv8peKjQXLWj
-	 4HyXRrAiTtgoxbIZ5qjrG9sY1uVHUas93dRq+ZKuCWL1Xe49l0jzL2PMjRexoe/m3gHcY
-	 r9ukpuAu26b7oMHl8YcT+KShyDLi11lWK7Dy5WyFCKK4SWSjVuYWy8sTObAYLeuDavQWV
-	 /VpqlOAI1PoQ7EYqbPa/DQR96iE8HrV5nhZ+IB2i9YB3j3DGpZSZQuvmeizwoFskNjoM0
-	 Y7MaIBZ1EAbYDXXMX8tbKbTa+hcJKsR0seYON/GKPMDOolnT8+g/9hMzspIXT1VNiRw==
+	bh=XcEUdKihfnRvAzJPZUEIrOXXOU46Bay+SklIpqKoWiU=;
+	b=qFF+sdMODhlgYTGlJL5iZpg0wK9SijE5jegy/CJCV6kH5Ie5y8LlgterskelCra7oKVg
+	 vNLwyRJkOSnIqIkI3VAT2wKY4y94+PTax0K87Na99tBBUOrvfxKXHMFpuHUT1r0WVwRxg
+	 q+CKmpQKS8QiL4M7HtEnHyTZeyGjdzDL3wbT5yk7cSnG+9aSAb1DBO8mQSt+Bk6SynRli
+	 6L2uUvWApAIpiOymuuPDqQ15cXL3/dyJ3lFBO/rNvef7oamEGZK/IGoclmOne9wkIcWrb
+	 trZ52zJnUuDMkOvAPqbckG2tbkkhemIuTpyEWVb6ci6TYYtwcN7nqVBvG4M/jXr4njg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WQbV3q7M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zG0CR8Ae;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9085F606A324;
-	Wed, 16 Dec 2026 16:23:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A096F606A31D;
+	Wed, 16 Dec 2026 16:23:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WQbV3q7M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E541B1F00936;
-	Wed, 16 Dec 2026 16:23:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zG0CR8Ae
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF67C1F00936;
+	Wed, 16 Dec 2026 16:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438214;
-	bh=EL9RRC+isZ3yxkBNxqzYr8ZNXkS2dzmmaxWxk4hICzI=;
+	s=korg; t=1797438217;
+	bh=XcEUdKihfnRvAzJPZUEIrOXXOU46Bay+SklIpqKoWiU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQbV3q7MBW/l2fk+5Gkg+njfJBNOpywwIz1vfJh7SLSxoCu/n68s0dyErK1nCVIXb
-	 L2QEytzhUj56eL6VvUsQH5CzvjQOJkqX/p3Jl0yd6FkqMgWC935AFLCXUWFh3EgQ+r
-	 zLGnxbl9qE7PC9zoBs0RoCXaMau3TnoUhYEBqj7U=
+	b=zG0CR8AelK+RKehDfcNTaHXi5/HFD8WLT0/wgw3ZQexGUp5AUcY6IOsV1k9iAgNr1
+	 PMUAR3stqhDJTwFVA2mtH36dWeDCrAfyHvyovbyD1kZnhjzz8sgUOOx6MlrBvfKHNr
+	 BzraVq6l2oFl+cpKugTzn3J1QCjeIO4UH2G2H4Zk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Igor Paunovic <royalnet026@gmail.com>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Heiko Stuebner <heiko@sntech.de>,
 	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Sasha Levin <sashal@kernel.org>,
 	Sidong Yang <sidong.yang@furiosa.ai>
-Subject: [PATCH 6.18 262/986] accel/rocket: wait for a running IRQ handler before resetting a core
-Date: Wed, 16 Dec 2026 15:42:01 +0100
-Message-ID: <20261216145335.663493342@linuxfoundation.org>
+Subject: [PATCH 6.18 263/986] accel/rocket: let the core suspend after a reset
+Date: Wed, 16 Dec 2026 15:42:02 +0100
+Message-ID: <20261216145335.685111990@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -73,58 +72,69 @@ Content-Transfer-Encoding: 8bit
 
 From: Jiaxing Hu <gahing@gahingwoo.com>
 
-[ Upstream commit dce0eba182f2e18c5b5312d6ca18eb23dce73531 ]
+[ Upstream commit 36161ff0c00fd52f725c14748ca54c83d86d1626 ]
 
-drm_sched_stop() does not wait for a threaded IRQ handler that is already
-running, so call synchronize_irq() after it to make sure the handler has
-finished before the reset.
+The reset path drops the runtime PM reference with
+pm_runtime_put_noidle(), which does not let the device suspend, so the
+power domain is never switched off and on again.
 
-Before synchronize_irq(), mask the interrupt and clear the raw status, so
-that the NPU core cannot report a completion afterwards.
+Use pm_runtime_put_autosuspend() instead, so the reset path handles
+runtime PM the same way as a normal job completion.
 
-Do this under job_lock, because the submit path sets the interrupt mask
-under the same lock.
+Also drop the runtime PM reference after rocket_core_reset(), so the NPU
+core stays powered during the reset.
 
-Only touch these registers when the device is powered: check with
-pm_runtime_get_if_active(), so that a register access with the power
-domain off cannot raise an SError.
-
+Link: https://lore.kernel.org/all/20260819073530.6087-1-royalnet026@gmail.com/
 Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
-Suggested-by: Igor Paunovic <royalnet026@gmail.com>
 Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588, three cores, induced reset, JOB_TIMEOUT_MS=2
 Reviewed-by: Heiko Stuebner <heiko@sntech.de>
 Tested-by: Sidong Yang <sidong.yang@furiosa.ai> # RK3588, ROCK 5B+
 Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-[tomeu: added Fixes]
+[tomeu: dropped the outdated RK3576 rationale from above]
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Link: https://patch.msgid.link/18667b2afdcaae217fa1038f5348ab23ed756bdc.1794615323.git.gahing@gahingwoo.com
+Link: https://patch.msgid.link/2afd051e37b8dd4f10e347a3537b0086973d554c.1794615323.git.gahing@gahingwoo.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/accel/rocket/rocket_job.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/accel/rocket/rocket_job.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index 249429f4d5e27..32c88b58e8e8a 100644
+index 32c88b58e8e8a..f0ea29586ea7f 100644
 --- a/drivers/accel/rocket/rocket_job.c
 +++ b/drivers/accel/rocket/rocket_job.c
-@@ -380,6 +380,16 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
- 
- 	drm_sched_stop(&core->sched, bad);
- 
-+	scoped_guard(mutex, &core->job_lock) {
-+		if (pm_runtime_get_if_active(core->dev) > 0) {
-+			rocket_pc_writel(core, INTERRUPT_MASK, 0x0);
-+			rocket_pc_writel(core, INTERRUPT_CLEAR, 0x1ffff);
-+			pm_runtime_put_autosuspend(core->dev);
-+		}
-+	}
+@@ -375,6 +375,8 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+ static void
+ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+ {
++	bool put_job_ref;
 +
-+	synchronize_irq(core->irq);
-+
+ 	if (!atomic_read(&core->reset.pending))
+ 		return;
+ 
+@@ -393,11 +395,10 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
  	/*
  	 * Remaining interrupts have been handled, but we might still have
  	 * stuck jobs. Let's make sure the PM counters stay balanced by
+-	 * manually calling pm_runtime_put_noidle().
++	 * dropping the job's reference once the core has been reset.
+ 	 */
+ 	scoped_guard(mutex, &core->job_lock) {
+-		if (core->in_flight_job)
+-			pm_runtime_put_noidle(core->dev);
++		put_job_ref = core->in_flight_job;
+ 
+ 		iommu_detach_group(NULL, core->iommu_group);
+ 
+@@ -407,6 +408,9 @@ rocket_reset(struct rocket_core *core, struct drm_sched_job *bad)
+ 	/* Proceed with reset now. */
+ 	rocket_core_reset(core);
+ 
++	if (put_job_ref)
++		pm_runtime_put_autosuspend(core->dev);
++
+ 	/* NPU has been reset, we can clear the reset pending bit. */
+ 	atomic_set(&core->reset.pending, 0);
+ 
 -- 
 2.53.0
 
