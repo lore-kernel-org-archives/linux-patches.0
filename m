@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440304;
-	b=YmVqEQVCCOQE7KKYwWc+108X6HS8TT9s4SaKZUdluMqLNtyzgyOVMSLSXSSwf9ARIuCs
-	 wnC0Hjy5vDGiw3o7zX3qbeB4bIOJB3l8ljG55pRL4f1a61LPwjLvSHwwqXdurcI2eQJ9V
-	 POAgBaQuNIA2ouKI1HurxFCwk3bQCGl8RMqAGSyQq8zl3Kfr4HgBcbrBtAm+aO9XbRfqg
-	 JTh+Kr3ltDaE+7PSHV/J3YfHjHQv2EZu/QK/qRYuzskMloXxLrP8f0tOg71DXdvmSR7uW
-	 zVe59/PIjlyHmLcqNzpuG7zZ+1sFmhAy4P0opC2ssqZmyrwe/iPy0lM0s74lyUcHLVw==
+	t=1797440307;
+	b=YvY3aeS0Eyq9G+o8CZBzCNWe+U/LZksEAEmpfxjEb36RcYZEcDuaEBe745vKP2B/7XUG
+	 yxHHBsdyAFMtj8dOyQeydVY/SDdLHkFXzRoa1ExN9Gx21vUb6lyKdloDegFgDGFIvr2pK
+	 HUb0M87tq9zfHiEtshZzfl5H5IRcFq+ObogD+MGSxvT6NXq+8kKc59ofQY04dLOsPRXAf
+	 FLt+wysSN1GC7LyPSpz9cxThX1i8sITC0i7xetHtCMIf5QRhD/mF76bmkhm02mo/KQK+j
+	 xkexPFVk7hphZn2U+V5nJ+9Hkpm6UNES9AV3xVaWG+KrWlY1Vtc0kIu4e/6kW0uysPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x1jaARRKZZvIH1Htbo31vMbV/rm5XInsY9mlS48iIfg=;
-	b=tFAFk3+lxfW8wAxz1TqxC5jJgNf2DfeFZgYdVZquoGpshPVdEjQLj1SlfgMCALFJJEdf
-	 PF3/VV9ERDicNJWtV6yTLywbdali7Wc1mzhgMNp9lQlWR8A2NlVILekeneZQI6tb9nsZm
-	 AhZZwkAWsovSaxtfHqWI7VkBUi/CUnK55z4fAWS6E0ZCjesaNtZu6Jw/fDjJo1PUYsQCq
-	 4l5m2KsZHUrGBhmpQ0n1WzLP+s8B9KSV+VdCzsYcDbZOHxqmD4vGTkOaCikwV81q+pDCt
-	 NGhQ6BQelcEnWZE9LQMbQftV8OIn3vFtxRpPT5QZcURkpmWKtErHdhoDdn6Jpbjs26g==
+	bh=odZTp//1qi1g2Yz6Q1UCR3EpCPaVFeBJbiLhGF/4Q/k=;
+	b=QhzFcLhpGPvaNOLWoTP8MbDiVQ0Asd45C/JttLbPHsj4XZjgtpDbHg5olcRI07RWsT+A
+	 WoxrrncfKSzgApFDLqx3UNY6sYF+lN2WtwU+HFNkGMm3M/GgUbbvcCTvRplvV8T1d0Rjt
+	 ca5SkQvntFpIYAQ5SYOMX0ZHIU56xLsD1Dsrx6sImTnXzWsUhY3kXKRCu/RtlB35K/Jak
+	 SxeJNLS6uNAjfH1JpuSahjaam82vq1TDtW3aA16TDWK7HgGAw+ENSdAphYSri16B+G/CC
+	 k7+0PhQb6hggUcf7XejE6wbs0eo2jl+66jgLfYxsuSZCgbs6nLqlb+RWRqZgf42jYGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D/CTSyJm";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6kvfhhP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A81606A320;
-	Wed, 16 Dec 2026 16:58:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9592B606A321;
+	Wed, 16 Dec 2026 16:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D/CTSyJm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F2BC1F00936;
-	Wed, 16 Dec 2026 16:58:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G6kvfhhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB1981F00936;
+	Wed, 16 Dec 2026 16:58:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440304;
-	bh=x1jaARRKZZvIH1Htbo31vMbV/rm5XInsY9mlS48iIfg=;
+	s=korg; t=1797440307;
+	bh=odZTp//1qi1g2Yz6Q1UCR3EpCPaVFeBJbiLhGF/4Q/k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D/CTSyJmwGF88hgDWIgcPW968a2jGL80u6DKSMvmJlzAXviYMa4Z8ECsaT7n3ZoDs
-	 ldcg3TFV2h6O267fLP+WqVZkAEpfzTKxpf83EaiJS2BJ7fdyjYo0NXryIJ+J8REecC
-	 mOfDic6DW69SnqF8HpriSA/I9TirCJpDYuddCuOU=
+	b=G6kvfhhP3GfaG1FTAwsCZ4g01c6t7JkjZyCkuR2yQSogTBO1vISG0yQPw8XS9wiUY
+	 6f+dtP2XZ3obPCaRqJl9n7alviEdtF4QfhnoyJK9U3KOuNX/eC3KHCtLq3FtxuTIlS
+	 XD7SyeUlMYErYDj82fvDhTfyg4HRdhuTBckhvLXM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Daniel Wagner <wagi@kernel.org>,
+	Hannes Reinecke <hare@suse.de>,
+	Christoph Hellwig <hch@lst.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 022/747] tcp: drain the queues of a listen() that fails
-Date: Wed, 16 Dec 2026 15:41:32 +0100
-Message-ID: <20261216145306.152395195@linuxfoundation.org>
+Subject: [PATCH 6.12 023/747] nvmet-fc: inline nvmet_fc_free_hostport
+Date: Wed, 16 Dec 2026 15:41:33 +0100
+Message-ID: <20261216145306.183443222@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,90 +69,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Daniel Wagner <wagi@kernel.org>
 
-[ Upstream commit 90fecf4749729166fc823ffe101d27e595cb5fde ]
+[ Upstream commit 88517565b5929436741012938702385ef885a9c2 ]
 
-If listen() fails on a TCP socket that has listened before, the sockets
-of connections from the earlier listen() can leak, together with their
-network namespace.
+No need for this tiny helper with only one user, let's inline it.
 
-inet_csk_listen_start() sets TCP_LISTEN before it calls get_port() and
-hash(), and its error path sets TCP_CLOSE again, then purges the Fast
-Open RST queue since commit 342e62fd34c2 ("tcp: purge Fast Open RST
-queue when listen() fails"), but not the accept queue. Pending request
-socks outlive an earlier listen() and still point to the socket, so in
-TCP_LISTEN, inet_csk_reqsk_queue_add() adds them to the accept queue,
-with their new child. These entries, and the sockets that they hold,
-are never freed, since close() drains this queue only in TCP_LISTEN and
-the next listen() stores NULL in rskq_accept_head.
+And since the hostport ref counter needs to stay in sync, it's not
+optional anymore to give back the reference.
 
-The fix used here is to call inet_csk_listen_stop() after the error path
-sets TCP_CLOSE, which also purges the RST queue, except for an MPTCP
-subflow, which needs mptcp_subflow_queue_clean() first: only its RST
-queue is purged here, and mptcp_listen() has to drain its accept queue,
-which is done in the next patch, "mptcp: drain the queues of a listen()
-that fails".
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-run as an unprivileged user: listen() failing with EADDRINUSE in a loop,
-while the connections of an earlier listen() complete. Without this
-patch, sockets were leaked, and network namespaces too when each round
-was in its own one, without any message from the kernel:
-
-  result: request socks: 10000 made, 2535 left. Sockets: 33373 made, 5070 left
-  [...]
-  result: namespaces: 1000 made, 694 taken down, 306 left
-
-Fixes: 079096f103fa ("tcp/dccp: install syn_recv requests into ehash table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comments. Commit message: how the issue was found, and its
-  symptoms. On top of commit 342e62fd34c2, with a Fixes tag for the
-  accept queue. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-1-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: test sk_is_tcp() before sk_is_mptcp(): DCCP listeners also get
-  here on this tree, and sk_is_mptcp() reads a field of struct tcp_sock ]
+Signed-off-by: Daniel Wagner <wagi@kernel.org>
+Reviewed-by: Hannes Reinecke <hare@suse.de>
+Signed-off-by: Christoph Hellwig <hch@lst.de>
+Stable-dep-of: e1aad0f1130a ("nvmet-fc: skip hostport handling when the LLDD provides no hosthandle")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/inet_connection_sock.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/nvme/target/fc.c | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
 
-diff --git a/net/ipv4/inet_connection_sock.c b/net/ipv4/inet_connection_sock.c
-index d9fe60a4a27bb..1d7e429b3fab4 100644
---- a/net/ipv4/inet_connection_sock.c
-+++ b/net/ipv4/inet_connection_sock.c
-@@ -1442,8 +1442,8 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* There is race window here: we announce ourselves listening,
- 	 * but this transition is still not validated by get_port().
--	 * It is OK, because this socket enters to hash table only
--	 * after validation is complete.
-+	 * This socket enters to hash table only after validation is
-+	 * complete, but reqs of an earlier listen() may queue children.
- 	 */
- 	bound = !!icsk->icsk_bind_hash;
- 	inet_sk_state_store(sk, TCP_LISTEN);
-@@ -1467,9 +1467,13 @@ int inet_csk_listen_start(struct sock *sk)
- 
- 	/* A Fast Open child accepted before a previous shutdown() of this
- 	 * listener might have queued its request in rskq_rst_head while
--	 * we were transiently in TCP_LISTEN state.
-+	 * we were transiently in TCP_LISTEN state. The accept queue of an
-+	 * MPTCP subflow is drained by mptcp_listen().
- 	 */
--	reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	if (sk_is_tcp(sk) && sk_is_mptcp(sk))
-+		reqsk_fastopen_purge_rst(&icsk->icsk_accept_queue);
-+	else
-+		inet_csk_listen_stop(sk);
- 	return err;
+diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
+index c8ca40bf030b4..02d11097decce 100644
+--- a/drivers/nvme/target/fc.c
++++ b/drivers/nvme/target/fc.c
+@@ -1005,16 +1005,6 @@ nvmet_fc_hostport_get(struct nvmet_fc_hostport *hostport)
+ 	return kref_get_unless_zero(&hostport->ref);
  }
- EXPORT_SYMBOL_GPL(inet_csk_listen_start);
+ 
+-static void
+-nvmet_fc_free_hostport(struct nvmet_fc_hostport *hostport)
+-{
+-	/* if LLDD not implemented, leave as NULL */
+-	if (!hostport || !hostport->hosthandle)
+-		return;
+-
+-	nvmet_fc_hostport_put(hostport);
+-}
+-
+ static struct nvmet_fc_hostport *
+ nvmet_fc_match_hostport(struct nvmet_fc_tgtport *tgtport, void *hosthandle)
+ {
+@@ -1201,7 +1191,7 @@ nvmet_fc_target_assoc_free(struct kref *ref)
+ 	/* Send Disconnect now that all i/o has completed */
+ 	nvmet_fc_xmt_disconnect_assoc(assoc);
+ 
+-	nvmet_fc_free_hostport(assoc->hostport);
++	nvmet_fc_hostport_put(assoc->hostport);
+ 	spin_lock_irqsave(&tgtport->lock, flags);
+ 	oldls = assoc->rcv_disconn;
+ 	spin_unlock_irqrestore(&tgtport->lock, flags);
+@@ -1459,11 +1449,6 @@ nvmet_fc_free_tgtport(struct kref *ref)
+ 	struct nvmet_fc_tgtport *tgtport =
+ 		container_of(ref, struct nvmet_fc_tgtport, ref);
+ 	struct device *dev = tgtport->dev;
+-	unsigned long flags;
+-
+-	spin_lock_irqsave(&nvmet_fc_tgtlock, flags);
+-	list_del(&tgtport->tgt_list);
+-	spin_unlock_irqrestore(&nvmet_fc_tgtlock, flags);
+ 
+ 	nvmet_fc_free_ls_iodlist(tgtport);
+ 
+@@ -1627,6 +1612,11 @@ int
+ nvmet_fc_unregister_targetport(struct nvmet_fc_target_port *target_port)
+ {
+ 	struct nvmet_fc_tgtport *tgtport = targetport_to_tgtport(target_port);
++	unsigned long flags;
++
++	spin_lock_irqsave(&nvmet_fc_tgtlock, flags);
++	list_del(&tgtport->tgt_list);
++	spin_unlock_irqrestore(&nvmet_fc_tgtlock, flags);
+ 
+ 	nvmet_fc_portentry_unbind_tgt(tgtport);
+ 
 -- 
 2.53.0
 
