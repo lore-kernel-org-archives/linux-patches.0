@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433690;
-	b=OuFeDBpDAa4wltI06/tJ+ub6m+nD1muCNqNWws/8i/UF/v0ydWqAja6k/y1i2wskRuU9
-	 PLSO+kcXsZB3FYWFXJJJsu4vPHJW2Wcz2Spga+JbyQuoUXRspgtF0QsoYXkqHDbdoNAYh
-	 iPxkpLna6BGbZ1+oK0ydmGC13OJvradUPd9PEiplO2r6+piyv2IUt9DQ+97EceauPnDMS
-	 O74fzkGMUyznAogjOxc1PuWhJIO/9CaIggkRigA5vR8GZ6DvHoETpGZKbQmAWknl7OGvv
-	 +sgVwsBTY05PKExc7/QNw8KHLWWW0gTB+CCPRv34t4+TET+IeoSWW2MQ276QpW2OqUw==
+	t=1797433692;
+	b=eX678g7BcQqHI5GszozuVcel8POliS5QPcNq+X3gVCxuwcStyC8JRRbuDDjdGlUk5qa7
+	 TGjbsT12KCxAftEKR4y1sBJ6xeXRsursYZo1Kqazln2uU3xK7A7rK8VcpHWC2ihiakhfE
+	 3UPk/PJZ6NSEKOHPMmnsugQPW/Q/goeW/tE+rw59F7qCkbOxoMouuAILxl4csE4IPKvfZ
+	 0RAaGPZWfIJiuMSqyEJy2cadAfO/8LcYaB0z3vsRHS13cwsL9Fh46/06qZqaZuivqAcXN
+	 fmb17WeZzdvEBMJvRhWkBPn2eKBf/LhpjmymzYuNlsGFFlTUNoyhnoxqXmb02o/VRRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433690;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433692;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+lW8X7T6OXopBVi4RUzBwEViM1BzSKoWO6bwX7SadJM=;
-	b=stj4kfiNcoOsJU89UDbjSRMB6+KCXT6nEh+A/SO4PyAMajocC2kd+/fVAD2BMDB2HeXm
-	 jvQ7q1GKtbmCbypCLZJSmRdF9fwIHPiub7NJLOZpRachgzlhi/eFUtSxaGDsrwB8IedMZ
-	 WBaEf15Sk2iHE8GP75A/YWGABaLfMAONvKkAibm3HDW6Vm7ddZY45jMVGY2gsFF8wo+0P
-	 xtGlnondfAz93Lhf725OHh2dyyGzziCceMg+RUBR0vjJKvTpuuvlbyqVrhcnUZfhwhlIu
-	 rvzS7Wl2WPJWzarDfy6wcDw3BdkjpwoetfnpHC482ZRWAYGkC6Gn8ZRI+ux+KqGWBoQ==
+	bh=gM+rpQf2fr2M6xx6/zaZRn1gJ4GYbTTTpMIpzoampko=;
+	b=Fcds2QjJR4hZlyJmoOu0q3J5QOumDt/ipvis0cdRNqxEGh0D5Ib34MSCSeAkpXieqkGu
+	 b0CEt7PJJQdGW1zrPHpENrzxD4cZv4MVkXFl2qeQ8LUJ49vLoRWdCbx62iIKS6a38UIfu
+	 2AmFGCsWyrclLcPKM8UB71SSys6uFMPu3zSUsVuhCI9qAWqqQdThWJb4VXbVE6jLAIsaH
+	 8ZgYd72sYv0J0RsRknOruUW+mJVFpAtJ2ugBMwCp2LoNO8k5PajdTP+3FS1pFmgXjQYUr
+	 os5x024Zo3yqSrPJA/CTY6SY6YFSrx9v1vdSRt+FWCZ3z3qSy21o907+0Huy4kziJwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D/me6E7K";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbjWqUIv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623CC606A321;
-	Wed, 16 Dec 2026 15:08:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEBC7606A321;
+	Wed, 16 Dec 2026 15:08:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D/me6E7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690AF1F00936;
-	Wed, 16 Dec 2026 15:08:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MbjWqUIv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 309A91F00936;
+	Wed, 16 Dec 2026 15:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433690;
-	bh=+lW8X7T6OXopBVi4RUzBwEViM1BzSKoWO6bwX7SadJM=;
+	s=korg; t=1797433692;
+	bh=gM+rpQf2fr2M6xx6/zaZRn1gJ4GYbTTTpMIpzoampko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D/me6E7KCZezOL6K8xOUUFhBKoJSgcm5cGOsQ07YrZjx9BcKOPXo6X1k+GULPoE5M
-	 1C/Pmc4EOcWTVdOXkGGy+8plBdabVEQ5/x4+592YbBZxtP9eGXIFUbRmOt9/UaJmlT
-	 pg9W3M3s7h40M6XVUxabRBKcgu0j+s+myCZ5eMNU=
+	b=MbjWqUIvkBfAUG9DaR4xEbr8dYXbYRUXBuGkn3FdOFWneTWZUgTB3xvhHN3Oi1nfX
+	 AjecUFY+db6CKRx56WcbIS6f823Sl44Zt4MUYD5QR/N3eeRlaxWMphiYOgJNIF6CpY
+	 mL0enThAu1sz3Q2lmrHR2cpPVtLLyGNXUp3oOHkw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-	Nicolai Buchwitz <nb@tipi-net.de>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Sashiko <netdev-bot+sashiko@kernel.org>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0295/1124] net: stmmac: re-base EST after PTP settime64
-Date: Wed, 16 Dec 2026 15:40:36 +0100
-Message-ID: <20261216145349.831208041@linuxfoundation.org>
+Subject: [PATCH 7.3 0296/1124] ipv6: ioam6: do not modify shared tuninfo eh.nexthdr
+Date: Wed, 16 Dec 2026 15:40:37 +0100
+Message-ID: <20261216145349.859605819@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,68 +70,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-[ Upstream commit 4cad287cb13c1fc32e4afa590e4148fa288d5741 ]
+[ Upstream commit 5aac571d919087d766d85729e0b53f41d275eb7b ]
 
-stmmac_set_time() initializes the PTP clock through
-stmmac_init_systime() (TSINIT) while holding only ptp_lock.  It neither
-takes est_lock nor disables and re-bases EST around the step, unlike
-stmmac_adjust_time(), which performs TSUPDT through
-stmmac_adjust_systime() under est_lock.
+ioam6_do_inline() and ioam6_do_encap() stored the next header into
+the shared ilwt->tuninfo template and then memcpy()ed it into the
+skb. The lwtstate is used from multiple CPUs without locking, so
+another packet can overwrite eh.nexthdr between the store and the
+memcpy.
 
-Both operations change the PHC system time, so both invalidate the
-absolute EST base time.  With settime64, a concurrent
-tc_taprio_configure() can read the pre-step clock through gettimex64()
-and program EST with a base time that is already stale once TSINIT
-lands.  Separately, a taprio offload installed before the clock_settime()
-is never re-based and keeps running with its old base time until taprio
-is reconfigured.
+The packet can then leave with an HBH nexthdr that does not match its
+payload (e.g. TCP labelled as UDP, or a local packet labelled
+IPPROTO_IPV6). Set nexthdr on the per-packet Hop-by-Hop copy after
+memcpy instead, leave the shared template read-only.
 
-Take est_lock for the whole disable/step/reprogram sequence, as
-stmmac_adjust_time() does: disable EST before initializing the clock and
-call __stmmac_setup_est() afterwards so the base time is recomputed from
-the reserved taprio base time and the new clock.
+Mark the tuninfo argument const now that the shared template is no
+longer modified, and drop the unnecessary (u8 *) cast in memcpy.
 
-This keeps the established est_lock -> ptp_lock ordering:
-stmmac_init_systime() only uses readl_poll_timeout_atomic() under
-ptp_lock, and __stmmac_setup_est() takes ptp_lock through gettimex64().
-
-Fixes: b60189e0392f ("net: stmmac: Integrate EST with TAPRIO scheduler API")
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Link: https://patch.msgid.link/20261111-stmmac_set_time-est_lock-v1-1-da1554f233e6@oss.qualcomm.com
+Fixes: 3edede08ff37 ("ipv6: ioam: Support for IOAM injection with lwtunnels")
+Fixes: 8cb3bf8bff3c ("ipv6: ioam: Add support for the ip6ip6 encapsulation")
+Reported-by: Sashiko <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179336082844.3134.1265197633714491521@kernel.org
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+Link: https://patch.msgid.link/20261112-ipv6_ioam_lock-v4-1-89e3381be525@kylinos.cn
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ net/ipv6/ioam6_iptunnel.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-index 31a66e855d6b1..6370bdc6c58b5 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c
-@@ -129,10 +129,19 @@ static int stmmac_set_time(struct ptp_clock_info *ptp,
- 	    container_of(ptp, struct stmmac_priv, ptp_clock_ops);
- 	unsigned long flags;
- 
-+	mutex_lock(&priv->est_lock);
-+	if (priv->est && priv->est->enable)
-+		stmmac_est_configure(priv, priv, priv->est,
-+				     priv->plat->clk_ptp_rate, false);
-+
- 	write_lock_irqsave(&priv->ptp_lock, flags);
- 	stmmac_init_systime(priv, priv->ptpaddr, ts->tv_sec, ts->tv_nsec);
- 	write_unlock_irqrestore(&priv->ptp_lock, flags);
- 
-+	if (priv->est && priv->est->enable)
-+		__stmmac_setup_est(priv);
-+	mutex_unlock(&priv->est_lock);
-+
- 	return 0;
+diff --git a/net/ipv6/ioam6_iptunnel.c b/net/ipv6/ioam6_iptunnel.c
+index cfb2c41634a0b..e8be0d922f746 100644
+--- a/net/ipv6/ioam6_iptunnel.c
++++ b/net/ipv6/ioam6_iptunnel.c
+@@ -254,10 +254,11 @@ static int ioam6_do_fill(struct net *net, struct sk_buff *skb)
  }
  
+ static int ioam6_do_inline(struct net *net, struct sk_buff *skb,
+-			   struct ioam6_lwt_encap *tuninfo,
++			   const struct ioam6_lwt_encap *tuninfo,
+ 			   struct dst_entry *cache_dst)
+ {
+ 	struct ipv6hdr *oldhdr, *hdr;
++	struct ipv6_opt_hdr *opt_hdr;
+ 	int hdrlen, err;
+ 
+ 	hdrlen = (tuninfo->eh.hdrlen + 1) << 3;
+@@ -276,12 +277,13 @@ static int ioam6_do_inline(struct net *net, struct sk_buff *skb,
+ 
+ 	hdr = ipv6_hdr(skb);
+ 	memmove(hdr, oldhdr, sizeof(*oldhdr));
+-	tuninfo->eh.nexthdr = hdr->nexthdr;
+ 
+ 	skb_set_transport_header(skb, sizeof(*hdr));
+ 	skb_postpush_rcsum(skb, hdr, sizeof(*hdr) + hdrlen);
+ 
+-	memcpy(skb_transport_header(skb), (u8 *)tuninfo, hdrlen);
++	opt_hdr = (struct ipv6_opt_hdr *)skb_transport_header(skb);
++	memcpy(opt_hdr, tuninfo, hdrlen);
++	opt_hdr->nexthdr = hdr->nexthdr;
+ 
+ 	hdr->nexthdr = NEXTHDR_HOP;
+ 	hdr->payload_len = cpu_to_be16(skb->len - sizeof(*hdr));
+@@ -290,7 +292,7 @@ static int ioam6_do_inline(struct net *net, struct sk_buff *skb,
+ }
+ 
+ static int ioam6_do_encap(struct net *net, struct sk_buff *skb,
+-			  struct ioam6_lwt_encap *tuninfo,
++			  const struct ioam6_lwt_encap *tuninfo,
+ 			  bool has_tunsrc,
+ 			  struct in6_addr *tunsrc,
+ 			  struct in6_addr *tundst,
+@@ -298,6 +300,7 @@ static int ioam6_do_encap(struct net *net, struct sk_buff *skb,
+ {
+ 	struct dst_entry *dst = skb_dst(skb);
+ 	struct ipv6hdr *hdr, *inner_hdr;
++	struct ipv6_opt_hdr *opt_hdr;
+ 	int hdrlen, len, err;
+ 
+ 	hdrlen = (tuninfo->eh.hdrlen + 1) << 3;
+@@ -314,8 +317,9 @@ static int ioam6_do_encap(struct net *net, struct sk_buff *skb,
+ 	skb_mac_header_rebuild(skb);
+ 	skb_set_transport_header(skb, sizeof(*hdr));
+ 
+-	tuninfo->eh.nexthdr = NEXTHDR_IPV6;
+-	memcpy(skb_transport_header(skb), (u8 *)tuninfo, hdrlen);
++	opt_hdr = (struct ipv6_opt_hdr *)skb_transport_header(skb);
++	memcpy(opt_hdr, tuninfo, hdrlen);
++	opt_hdr->nexthdr = NEXTHDR_IPV6;
+ 
+ 	hdr = ipv6_hdr(skb);
+ 	memcpy(hdr, inner_hdr, sizeof(*hdr));
 -- 
 2.53.0
 
