@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444453;
-	b=gi7b0LrJw77TrkvGWLV3DdMdH5D1GMXu0qpMQv2SS9CYXY6scyH864tdWs9TWoOLnnO1
-	 voFRqE1AF4kgUJQ9kx7CUNr+McpvXs8IsxPljhCTfS9+HtmIgUbsJjqYAjaPnsgzbEwv2
-	 V1h9LXtIalaGT3UI+W1d+P++zE+Jfzh/DSmjzdpCUvDDmA/K4fu9iHYrHInS7h0LN8Csa
-	 u5NMthUb4HVnL14KsAXUMmLREkTBUrdl7wOjlLsoHXwxIfaWDJCWTRTmUf4TQSuBdk7KS
-	 p3NbIUMC49xbtWtWjjNbXsLPXv+X/TVNmRL4F5JVpcWi9bTh2QymrB+AWrVCKhWwyzg==
+	t=1797444456;
+	b=3uXImbi+mKUy26A2auMi8t25ZNn5jOcdhZCf/L+ozj59rLfQzi+JZOk8E5ZL9jrYY8l1
+	 bU13puXzQ6HBb3KJkEoQKWIzcXfR94vbpqk4mH0Mqfr7e6sub9yRKLvN/igixA2gx7kr1
+	 ac5W3je8Ugm5l6tS8NgGSvZKD163gZB/OHIPg/De7mAtCY/7R+649k5hE2IoiG2FyNevG
+	 3RhQ2mBy+PpeNNpiz/P3a7wbgFdYYoKP6hF1o53atdSdYGNC2cikle0pAk6l/t+1NffvV
+	 YvW2SBnXEtWRq6zmvDoi3C6UvzlrvgRU2kwDvcOi2P0bmI9x1PZ/GTS5oulPbsxCfpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444456;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0N66xmMk+ImnvRQt2IPNhj/S3DeJwAANazGN0D6u0/g=;
-	b=4xG+VFfBTcPcJ0Vg7XUKaP0kuHkAiQWdEQs8+p/5j1LKDZxiiG35x0OvxgNOUIJvmH4m
-	 FsaOvBvOAU1WoJeQu0SjlkHxCV5CqrGbkGbBBo3oJU4WRemvjyDXHhLqlEAJzaFvl0a2w
-	 yAGdHoH0KKEKgJ1Uyfdo9FDV/D7l62mOT0zg70wop8/HsNlydZg+bRVl6thoXzSmgmoSt
-	 YCbqQELjFdGV411hjtqFVg5qFeg9eZGd2atpZJJWS06fMyniA0yWIFPL6DbSdtYPeTF3g
-	 /oisR/U+MAhjJBq9ijgPj3ny6o0cE/6lV571PNEQ85Gm1LyJcS2EvqtdqJIL2OewVig==
+	bh=uCBrb6q3ZbHf8c/mKnZOyKw2sknMgcduVb+Vmljtz+A=;
+	b=rivAOQxLxE33uLNsxv9WF9tim83vp/ZowIrMyGK3W3vETLaB2ZpfmFjFVV6ZMMQXT/5s
+	 JnFzEnSDZ9lNTpDdQ7tVjsuYMOFdT9zzRlotL4z6cJfds6NYq/1A/BSeIuGqPVGLW0DI1
+	 f9hB+I2S+Aqa7lEprmpel4cDTklQ1lGW5e+vrSW9TiRanWm8KwB7ZftmdxgHil77Kiq1h
+	 4gKqyIG/bAGxziZ+D5mxZpYW9HoUeeMSqd6ws1tVMKxcb2bDgSjckwFmwNZOt7VYgKjHA
+	 lemfCHFZiKjgONEVuR5crTEi17pdchH+VmsWda+svYNoW1zWSWWkV67B1lLv44MNsbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jNTbXkP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Xk/Gj1JD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954FC606A697;
-	Wed, 16 Dec 2026 18:07:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A56606A68B;
+	Wed, 16 Dec 2026 18:07:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jNTbXkP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E282E1F00936;
-	Wed, 16 Dec 2026 18:07:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xk/Gj1JD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3891F00936;
+	Wed, 16 Dec 2026 18:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444453;
-	bh=0N66xmMk+ImnvRQt2IPNhj/S3DeJwAANazGN0D6u0/g=;
+	s=korg; t=1797444456;
+	bh=uCBrb6q3ZbHf8c/mKnZOyKw2sknMgcduVb+Vmljtz+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0jNTbXkPKwADnKVzpQ+stM6XRgvhQ95bGOOsQtUjhjMDYmQNswbP4cYyrQR1cGkV1
-	 5aa7+8l8jFC1Adh58NuJ/1tK8PFE10zuX1fTufxB4rpNFMgJ4eQDtdH6lk5X3QpQFp
-	 2NP2xQFFoUB8M2WBa/tA6r3YIAfDTnGSCFuQiW3U=
+	b=Xk/Gj1JDU2lyT8+dcNlsWiF4SWP6c4UtuWH/wXiWy9mY3OT3iN4Qeupar7ctvuP6M
+	 VRiYK2e+jXB8OWjvfu0pnJapzq8eEmJd5JKokAm9sMFBpdyu8SVdmHHO/aNrjqXEJA
+	 w0n+YF1c+P8GKGS/4n2IOI+Gb7EkuggSy5MnK/Rg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 113/540] cgroup/freezer: test the freeze trap bit under siglock
-Date: Wed, 16 Dec 2026 15:46:10 +0100
-Message-ID: <20261216145249.160026640@linuxfoundation.org>
+Subject: [PATCH 6.1 114/540] i2c: sh_mobile: Disable runtime PM on probe failure
+Date: Wed, 16 Dec 2026 15:46:11 +0100
+Message-ID: <20261216145249.184451751@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,54 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-[ Upstream commit 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe ]
+[ Upstream commit e8cd356c55387d0713f613c906e535fe7fcdda5e ]
 
-When a task leaves the frozen state while its cgroup is still freezing,
-for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
-and TIF_SIGPENDING so that the task traps again. It tests
-JOBCTL_TRAP_FREEZE without siglock.
+sh_mobile_i2c_probe() calls pm_runtime_enable() before the hardware
+setup and before i2c_add_numbered_adapter(). Both can fail, for example
+the setup returns -EINVAL when the timing can't be met. These error paths
+return without pm_runtime_disable(). This leaves runtime PM enabled
+after the failed probe. If the device is probed again,
+pm_runtime_enable() warns that it is unbalanced.
 
-cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
-siglock. If the task sees only the first store, it can return to user
-space while it is counted as frozen, until the wakeup kick arrives. Take
-siglock before the test. The window is a few instructions wide, and this
-was not reproduced.
+Call pm_runtime_disable() on both error paths, as remove() does.
 
-Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Found with a static analysis tool and checked by hand.
+
+Fixes: f1a3b994f9df ("i2c: Runtime PM for SuperH Mobile I2C")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Signed-off-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/freezer.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/i2c/busses/i2c-sh_mobile.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 617861a547935..22e193cd1e7c0 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -139,10 +139,17 @@ void cgroup_leave_frozen(bool always_leave)
- 		cgroup_update_frozen(cgrp);
- 		WARN_ON_ONCE(!current->frozen);
- 		current->frozen = false;
--	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+	} else {
-+		/*
-+		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
-+		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
-+		 * parent returns to user space right after this.
-+		 */
- 		spin_lock(&current->sighand->siglock);
--		current->jobctl |= JOBCTL_TRAP_FREEZE;
--		set_thread_flag(TIF_SIGPENDING);
-+		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+			current->jobctl |= JOBCTL_TRAP_FREEZE;
-+			set_thread_flag(TIF_SIGPENDING);
-+		}
- 		spin_unlock(&current->sighand->siglock);
+diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
+index 29330ee64c9c0..54e59a58fc761 100644
+--- a/drivers/i2c/busses/i2c-sh_mobile.c
++++ b/drivers/i2c/busses/i2c-sh_mobile.c
+@@ -920,8 +920,10 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
  	}
- 	spin_unlock_irq(&css_set_lock);
+ 
+ 	pm_runtime_put_sync(&dev->dev);
+-	if (ret)
++	if (ret) {
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
++	}
+ 
+ 	/* Init DMA */
+ 	sg_init_table(&pd->sg, 1);
+@@ -948,6 +950,7 @@ static int sh_mobile_i2c_probe(struct platform_device *dev)
+ 	ret = i2c_add_numbered_adapter(adap);
+ 	if (ret < 0) {
+ 		sh_mobile_i2c_release_dma(pd);
++		pm_runtime_disable(&dev->dev);
+ 		return ret;
+ 	}
+ 
 -- 
 2.53.0
 
