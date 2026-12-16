@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442665;
-	b=IQq0MBoskaU905JTBv5LhK2yL9B6u9uaR7wYvCTSAh0NWbnoOKTzmYpqMdNNXI5d5BIO
-	 d7CZZEhuXJdJB6Nd4w3ch+8GPGcZ0y+188ijoiiwN8VQf/0khl/NdgHRAmG+O77LxThCJ
-	 27dFvgJXPq9PpSiDsj7dJL5GQwLoTjj/MqFM/GOGtW/ci1DYNLA64hT+sFMMjxZnfDa5M
-	 C6eEQySv3Iei9qmMpuRv/xhZqHj4Aq/hDhwBdbec24cPtGoenl1PQIAjjOChPNuC0+oHL
-	 m/8UR2o4uIms3DCKBedPN4JUzIyammOHQfVQg42yOf82vUd876J9EsuNMIwS2yebmJA==
+	t=1797442668;
+	b=0cn37mDtR10fEMS30WzGdUgNoHLk6iCLNIxKx3hkqo6txaWTeXgLqGiMQ02brPLpKY74
+	 TYhtM/UleYIkBiG/tP/amAd2YJ96QCeabFaW7gCH7jT42nOQYyYb4Q4Ba1fVgd51KybSp
+	 VCh8CyHxfP2Ei1hHA5b2QV4w5r6+IRlnQ0nI5ePN3E1IIBnN3qCjf7D80BFGcnPvE3FsB
+	 ZXWSiaIcP7TbzNi4SQ39xObDXKT2eviuTibc77CBxXHXD9nmXRK6+VBcxjvhTr7G8i0Us
+	 lfOGHxbgoPtvth9EuzXyFr7Na/N8nXDMPJBey/7WBUW5/EimlsuEEGpWt+EIO2xaZFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442668;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=abnF7wTJjRZNnxI5viLl6HAizM5s1eJvCnpfeNTrVOI=;
-	b=N7Q6+LQ5lWS8Xbnc+9KX5Zs2+8NR3ctQy2P6AggP/9s0mD84+WEO4HPyOWDi6bGrGGbB
-	 kKsYLwR2HNOyidvdZD+JZ55YIKj+LzJc1LhQ/F7u1utww58enT7XAvizbnwFBKOoldEkX
-	 idk/rQkrBjhuIW2RDQ5+rn3Ho/9rKZwav+uP8tvUPGUQzRq91hniDLadsqxcHWA6j2cGh
-	 FUGlswZMrmqZTMK82devHnn9OOTRgk2r2+de+kR1vCpxx1pA/VJEY9K4tLxqGQPVLcw+X
-	 GwAOn2e/gyx6rNQNSUf2Tno6sca1977UeaqjLPoqa7tnXGzYrc/UwYw1rtNOiGTWy9g==
+	bh=pKqVVeLMFHT0eDJKuYb73jArJszn2oAn7Z3CDPzNKSo=;
+	b=dsRlQwLQ6wMRaf5zxUtUIrNqbthb6FJyS+olaVaL6SyWyZs1U9AeEiVz3IVSQ/iPviMN
+	 7GDs7lvYfc0qO4yfUB2LD/FQK47zlKZZhnr4gOZvaqcOvOaDpCixfhhQ6B2PkLsG6b+HG
+	 D7HGLCPVIIM1S/fjdBkpRkvPLFRdaR6UJLPO8fXR4j2ajw5jo9LrUB5wb7kTb+sWHdzn5
+	 QafSrYaJ6oOD0YvKFdDPZPKR/+NFoVAIBV/xVrtD/WEzcRRFvmifklO0EQkYxFTt/HWcH
+	 tqkQ0JFZUh1jDhmQKKzI5yKQX4HrtrDObsrwxwS1I6fPxtKT1cGwz2Dh3IY1Q4xNQlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="G/UDpyQU";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DCExV37o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8558606A322;
-	Wed, 16 Dec 2026 17:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75A7606A334;
+	Wed, 16 Dec 2026 17:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G/UDpyQU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E74141F00936;
-	Wed, 16 Dec 2026 17:37:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DCExV37o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60D31F01562;
+	Wed, 16 Dec 2026 17:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442665;
-	bh=abnF7wTJjRZNnxI5viLl6HAizM5s1eJvCnpfeNTrVOI=;
+	s=korg; t=1797442668;
+	bh=pKqVVeLMFHT0eDJKuYb73jArJszn2oAn7Z3CDPzNKSo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G/UDpyQUSeaameVftzHdwbq8+Fqsh4iYh9nvlxhSrypqedNdWkfJRL98mSWegFKEg
-	 NJ04g+gR4d83pc1fF65J/OL+bcU0Rr+WHIvU0oN1GXOAT5NMu4t21eT7XvY899z7ci
-	 97z6RlTfDGk0xff26gdhfGkzVFTKofVSbK5Y2254=
+	b=DCExV37odF7bXDnFDW7eUd2uzd+bnI8I28LIMW9DvsYbNFose+LxsDmyjiUz7tCU/
+	 Co6dJSeGtCuuDL3Ai+YS0IHhif+T1QfevRoHgJ6YCiYQrLkl7zsEK4hhRzNAqqXMnD
+	 KH3xg6aAVa56hAirMudRsUViT+3LBBgEmOKRetlE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	syzbot+c38f93f387ac25eabf68@syzkaller.appspotmail.com,
+	Eduard Zateev <hackerowskiy@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 079/631] tee: optee: allocate a bitmap for all valid notification keys
-Date: Wed, 16 Dec 2026 15:44:15 +0100
-Message-ID: <20261216145256.157412326@linuxfoundation.org>
+Subject: [PATCH 6.6 080/631] wifi: mac80211: use owner vif for AP VLAN station TXQs
+Date: Wed, 16 Dec 2026 15:44:16 +0100
+Message-ID: <20261216145256.183929790@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,40 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+From: Eduard Zateev <hackerowskiy@gmail.com>
 
-[ Upstream commit a06ba9d002b09160f99b19996ea244726765811a ]
+[ Upstream commit 6acf038efc458eb1e70c5e9c00b71326b4ca52aa ]
 
-Notification keys are checked against an inclusive maximum, but
-optee_notif_init() passes that maximum to bitmap_zalloc() as the number of
-bits. The bitmap is therefore one bit short. When the maximum key is a
-multiple of BITS_PER_LONG, accessing that key reads or writes beyond the
-allocated bitmap. Word rounding masks the problem.
+AP VLAN interfaces are not added to the driver, so their station TXQs
+must wake the queue through the owning AP interface.  Keep the AP VLAN
+interface in skb control data for key selection, but associate its
+station TXQ with the driver-facing AP vif.
 
-Allocate max_key + 1 bits so that the highest valid key has storage.
+This avoids calling drv_wake_tx_queue() with an AP VLAN vif that has no
+IEEE80211_SDATA_IN_DRIVER flag.
 
-Fixes: 787c80cc7b22 ("optee: separate notification functions")
-Signed-off-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Fixes: e937b8da5a59 ("mac80211: Add TXQ scheduling API")
+Reported-by: syzbot+c38f93f387ac25eabf68@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=c38f93f387ac25eabf68
+Signed-off-by: Eduard Zateev <hackerowskiy@gmail.com>
+Link: https://patch.msgid.link/20261026095414.149334-1-hackerowskiy@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tee/optee/notif.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/mac80211/tx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/tee/optee/notif.c b/drivers/tee/optee/notif.c
-index 05212842b0a50..31c84b4790bef 100644
---- a/drivers/tee/optee/notif.c
-+++ b/drivers/tee/optee/notif.c
-@@ -110,7 +110,7 @@ int optee_notif_init(struct optee *optee, u_int max_key)
- {
- 	spin_lock_init(&optee->notif.lock);
- 	INIT_LIST_HEAD(&optee->notif.db);
--	optee->notif.bitmap = bitmap_zalloc(max_key, GFP_KERNEL);
-+	optee->notif.bitmap = bitmap_zalloc(max_key + 1, GFP_KERNEL);
- 	if (!optee->notif.bitmap)
- 		return -ENOMEM;
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index ac53dd047ee9d..0147cdc7a2eec 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -1570,6 +1570,13 @@ void ieee80211_txq_init(struct ieee80211_sub_if_data *sdata,
+ 	INIT_LIST_HEAD(&txqi->schedule_order);
  
+ 	txqi->txq.vif = &sdata->vif;
++	if (sta && sdata->vif.type == NL80211_IFTYPE_AP_VLAN) {
++		struct ieee80211_sub_if_data *ap;
++
++		ap = container_of(sdata->bss,
++				  struct ieee80211_sub_if_data, u.ap);
++		txqi->txq.vif = &ap->vif;
++	}
+ 
+ 	if (!sta) {
+ 		sdata->vif.txq = &txqi->txq;
 -- 
 2.53.0
 
