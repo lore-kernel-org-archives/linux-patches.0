@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442549;
-	b=yoYnwWTg81/iiwYhu146IPmYkxfU27VTy1GbS12VdZOMb9YffmSGLzD04qIE85kXSw/N
-	 Z/qu1mlZdCbQ2lCGzCgydCyGRSuwekztU9EJi06gmWXfCXM0SZHpYgoMRizxpY7giG4gb
-	 x2kJ5zuRqow3rbZYVfsANGBViGxGPKyDl7J9rIeCL05NVDuwIrGc/qmOtHG10Zt/nLTY8
-	 /QfNKGwoA6ipsLwYq/f/5kfh+yMr8j28XfN1NinCaFKmVH+isTxfJCr88ZWmD1aCczp29
-	 E7BD3ACJ5x6/7YpOOHr14H7gFouEBewRYL/y/1TZnA8vKs0n77uWS54qGm7L+gC9jwg==
+	t=1797442551;
+	b=Kja9/SqMxZgG3bSJ/AZCE+j9v9vvt4o8pvfUNpUDFi0+78/Z/v7wZYPIuAfNQib73gzl
+	 T1zDkFXWzlKhc2gG3waf1m5WM8GdF400JRtwOoBJjL6ZvWaf7OBkgTW5dOTBZGRr8U9lW
+	 cT25XkTk5pJ8FVJlQ/VMNIRVJnT04/e9TiTRV5YUY5C+0z5scm3PhcOl/DpVNDXxFcJYb
+	 EmqRGeieF1+f3aeNQ7jP7UHJXoaRPtntxp2ihEEKT65i1NmJ1yekWZ9QMTNqvxpKAhipy
+	 jPwLkNLArk9NduwBN4D8rDMs2mfuH5MhoLp7H5Nn0A6knex/FR2r6QqeDgfwi+yhATQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442551;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/i3R3eUHzwe6HxMPXHBT+8V12sptJWgvOtgiY+5L5f0=;
-	b=jVj4y2Ah/iS4cXWE6rQ7ZJCP7PoZodnBF2TuynJ+CWnizK/rh2v8XqoIwgYiVVXue4BJ
-	 DZXu/qZrRFVRCizMGcW3alErtoJrJ5v/eekE1PXVnrgghnPBPyMilISkX/sbCkshgPckA
-	 0UgJtVsa2pS48/Va7hbkl67FZwqMc47OcqCvUVcwCKWJMqKPd7j4Jgo0lU1wJeGByjnmS
-	 QYCEOn9UL2LZ8Lfs0cagfNbd9ETT5aDtAxxWtbFDdJlgg83whKFqxpfJkWazpU1zggjxu
-	 aKljk5cQGC1N22AqHKBKm/69lcQwaYuIK+hrSrGltG5fJXR4X60bd7VisYZOKhMh0Eg==
+	bh=TTx3HF2t+p8qKIwFCkt+VfZVPgPx0MxZJjbCSlr3zII=;
+	b=oxHwtVs7bh3B+NPU0mJ1QofBH537FyeUdZqXzGoZ7QR1Gxv//eY2wfdBxGlGQOjb9vsu
+	 oY4FyrjAtTLDF2p9kkw9u0k/VFTPsq+gY+MI9vqY7ghU20H18hvuKRwIcBSt5VO21AQMH
+	 3dhwoWo4V5tveuOpnB/QpG4euURBw/uUFGJLBPQNl68muCSoVffndYg1B+yoY5jmDH9Sn
+	 5Uh13TBFDpkp35rxhhP8mQlN5Pp8i6jZY12Dj+qnZsuPV3Hd8ZTiR9PtAcZLX42vPwkuW
+	 zyjKtnbmXBdqhePTyEuEt5+g8lSXhrQd3Pig1caP2L0m/yiLUMKcZSrRC2nUFdZdNEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uRsOqqIQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OBWI5h8l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC3F7606A31D;
-	Wed, 16 Dec 2026 17:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F68606A320;
+	Wed, 16 Dec 2026 17:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uRsOqqIQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 480F31F01567;
-	Wed, 16 Dec 2026 17:35:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OBWI5h8l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 242021F00936;
+	Wed, 16 Dec 2026 17:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442548;
-	bh=/i3R3eUHzwe6HxMPXHBT+8V12sptJWgvOtgiY+5L5f0=;
+	s=korg; t=1797442551;
+	bh=TTx3HF2t+p8qKIwFCkt+VfZVPgPx0MxZJjbCSlr3zII=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uRsOqqIQONy00aEtOWco55f016g7Gv1HRsew/BC5W3B55x4gv5kchqb11ztZb8LTn
-	 IwWoxVQxXxBA5HaBox/yBSE8ieEjrxUJM+Yu3TkFpkkjlY7U37c34Eqo/Rkif+g51k
-	 TQCil2fM0XQQFPsK9V1vZkqBc6BTf67ezHqJqiQc=
+	b=OBWI5h8lrpJxic++SHoj1rK9xo8Eso+QHR06bcdnoPQuNlvMEoOyj6gS6XQEdjkIb
+	 NxmVIJ2ggpruAKKfCEaa5rFBqyEwp3Nh8uSW4r0CQACjFPTYsssfteGEKAyJcZFC6Y
+	 P+Onxa9FnQkiv3kpxjvuAPCudAfw0LM6zPxymrGg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damiano Melotti <melotti@google.com>,
-	Eric Dumazet <edumazet@google.com>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Lee Seong Hyeon <ihopenre@gmail.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 073/631] ipv6: fix potential UAF caused by ip6_forward_proxy_check()
-Date: Wed, 16 Dec 2026 15:44:09 +0100
-Message-ID: <20261216145255.993151888@linuxfoundation.org>
+Subject: [PATCH 6.6 038/631] arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
+Date: Wed, 16 Dec 2026 15:43:34 +0100
+Message-ID: <20261216145254.949748709@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -72,51 +70,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Ard Biesheuvel <ardb@kernel.org>
 
-commit 7aaa8f5e45a92678256c1e17f1fa2c2f45c61dd1 upstream.
+commit a041bdbe1f3a8efa8a527a89c84d3771232b4942 upstream.
 
-ip6_forward_proxy_check() calls pskb_may_pull() which might re-allocate
-skb->head.
+None of the users of NEON intrinsics include <linux/types.h> anymore,
+and so there is no longer a need to override __INT64_TYPE__ and
+__UINT64_TYPE__ in order to make the definitions of int64_t and uint64_t
+provided by the compiler's freestanding <stdint.h> compatible with the
+kernel's. So drop the overrides.
 
-Reload ipv6_hdr() after the pskb_may_pull() call to avoid using
-the freed memory.
+This also means that uint64_t now matches the type that Clang uses for
+64-bit quantities in the prototypes of its NEON builtins, and so the
+-Wincompatible-pointer-types warnings that are currently being disabled
+for all NEON intrinsics code will no longer occur. So drop the pragma
+that disables them as well.
 
-Fixes: e21e0b5f19ac ("[IPV6] NDISC: Handle NDP messages to proxied addresses.")
-Reported-by: Damiano Melotti <melotti@google.com>
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260505130056.2927197-1-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Tested-by: Nathan Chancellor <nathan@kernel.org>
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Nathan Chancellor <nathan@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_output.c | 3 +++
- 1 file changed, 3 insertions(+)
+ arch/arm64/include/asm/neon-intrinsics.h | 24 +++++-------------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
 
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index ec1ca26677de5..de1829a00ed84 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -443,6 +443,7 @@ static int ip6_forward_proxy_check(struct sk_buff *skb)
- 		default:
- 			break;
- 		}
-+		hdr = ipv6_hdr(skb);
- 	}
+diff --git a/arch/arm64/include/asm/neon-intrinsics.h b/arch/arm64/include/asm/neon-intrinsics.h
+index 5f13505d39fc7..43cdf4d161709 100644
+--- a/arch/arm64/include/asm/neon-intrinsics.h
++++ b/arch/arm64/include/asm/neon-intrinsics.h
+@@ -6,23 +6,13 @@
+ #ifndef __ASM_NEON_INTRINSICS_H
+ #define __ASM_NEON_INTRINSICS_H
  
- 	/*
-@@ -559,6 +560,8 @@ int ip6_forward(struct sk_buff *skb)
- 	if (net->ipv6.devconf_all->proxy_ndp &&
- 	    pneigh_lookup(&nd_tbl, net, &hdr->daddr, skb->dev, 0)) {
- 		int proxied = ip6_forward_proxy_check(skb);
-+
-+		hdr = ipv6_hdr(skb);
- 		if (proxied > 0) {
- 			/* It's tempting to decrease the hop limit
- 			 * here by 1, as we do at the end of the
+-#include <asm-generic/int-ll64.h>
+-
+ /*
+- * In the kernel, u64/s64 are [un]signed long long, not [un]signed long.
+- * So by redefining these macros to the former, we can force gcc-stdint.h
+- * to define uint64_t / in64_t in a compatible manner.
++ * <arm_neon.h> includes <stdint.h>, which defines some C99 types differently
++ * from <linux/types.h>, so the latter must not be included into code that uses
++ * NEON intrinsics. The kernel's u8/u16/u32/u64 types can be used alongside the
++ * C99 ones, so provide those instead.
+  */
+-
+-#ifdef __INT64_TYPE__
+-#undef __INT64_TYPE__
+-#define __INT64_TYPE__		long long
+-#endif
+-
+-#ifdef __UINT64_TYPE__
+-#undef __UINT64_TYPE__
+-#define __UINT64_TYPE__		unsigned long long
+-#endif
++#include <asm-generic/int-ll64.h>
+ 
+ /*
+  * genksyms chokes on the ARM NEON instrinsics system header, but we
+@@ -33,8 +23,4 @@
+ #include <arm_neon.h>
+ #endif
+ 
+-#ifdef CONFIG_CC_IS_CLANG
+-#pragma clang diagnostic ignored "-Wincompatible-pointer-types"
+-#endif
+-
+ #endif /* __ASM_NEON_INTRINSICS_H */
 -- 
 2.53.0
 
