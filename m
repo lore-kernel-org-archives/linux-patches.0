@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438675;
-	b=MJj7iFEwM9BSmgFAE7WlGLZ6FnuZgzVSzD19sjnaz8GMS0xwFHQMOuiMUP9PJIdGZpbm
-	 1Tl06ry9u6Hfeqaq/3lWGgYBC9DSDi266vDTsqHGMNU8sT4RvbJmdjBo+n/J/PCW79J7v
-	 ocn2+69m1cFvnZ8VLhnGUgOWAAZnur4Sv0Nh6hkPbq7FUK4Bz3MKQNWISZzAIlgFJm1uD
-	 CRgJGyEZ3xlHYECbmpF0/ad5vzw/YKJr2hOirAqF0Bu3UBS3SXlXRNnU2ydPCRx9L1fd1
-	 cS9Ae/KvFU7hAZIcmt8KWLJ/G3iOj/Lg1VvhIUmzxIWponseJCKKsIml3EhQxLRUogg==
+	t=1797438678;
+	b=b9FkVBCSZwUS4zeCT2ZXykP3J3PMF0X0yaaJiO6fCHvdDL+xBJVdg9rraHpJyt6tuT6J
+	 2et/++894d28fRpwSkBPoqLmecIzzrUbAT6FOC0PAARneSDiGD20yV3XYy4Nr3f2NTMLb
+	 /cbXQnm5NYUu/e9ZUwzQ3SLqWBmSQoCL69irgTU6LQ3UulgEEDEx79rGsvwM4GLIMQNSL
+	 BKk+tHRVRlFNueGvfNTLa8tBvNTC9r0Efmx8h0QfF+xwfee/2Z5dJlOKsrR3uq0EtvEgF
+	 mnvIFpmoxS+Twm5IEw/lv9dw4nsMhL8jV1zkcg4IShE+WVc3QTqC3m3OOpm2VBgrxLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438678;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8KGN0gRSx2hI2qTzqeTVeTUiO+b2Jx7kYrwOGfKqjAk=;
-	b=E34eoS+8e5Qtl2ujtpJWYlbMvCI/A/cm+t7ZopZWW0TFLxpI7erwUZCXW7bbkfQnkOSG
-	 n6n7gEa3kaEvlsQgaK+koJ2DkmGTg57PcntDh5NwG39MAz2HE6lLwgdwOr/yGSSIjfmb8
-	 xVDeZlogSAdIK2FhP+U55yUPXfWZU0yjjaKhruE7hwXcPAIWtJ95Ux4kKmTBTQsC5YSmt
-	 Ox2Rwd30hiTYofVUFprO7+HFYtpuNe7SpYKgHVPnl2h9kx3YiwKPzEQtAbySz40ogEUyB
-	 XlrygMLNAZse8yP1Fzv7njSByvfJ6Co1v2HZSssa1gM9JRz/7f1q+1KR/ThEizrRFyQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=agK0TM+zUZwjWLtun3R+OqosVh9FLhcCSLc+WcRD6j4=;
+	b=SCM1NcCKyWIgBvx3RWr8sONOylBZk7IUhN/rHq7NKEsm8i2vwEMQA0m6SAc0NGHZtM/A
+	 O2GfRMeh/vgaQdlFUr99ABc51qwIMytTVM1NmU87vTlXpO536AJPnEcni/RV5FWJpcdOz
+	 r3Nbi0r3BIRADxGrhQA2DZol55ZtDBT1tE1iGgTz4leD0esE1HxLYl2NkDaTTZqIMjgHP
+	 V6jyha+7tK7tAPHTxrC47Qj9pH5a9XQt2nVMEnCItK4CNkL8CBjUKk4+m/tOsmR3qxh9q
+	 FzBATNiVJh5y/vmyvMXQbKkeJRJAzkB4H0QV5fQgH/EEmS94WAEPUJbxR70zHjFssyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUDns3wM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUqDhSlg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC12606A320;
-	Wed, 16 Dec 2026 16:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D35B606A31D;
+	Wed, 16 Dec 2026 16:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YUDns3wM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFB21F00936;
-	Wed, 16 Dec 2026 16:31:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUqDhSlg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58F7A1F0156B;
+	Wed, 16 Dec 2026 16:31:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438675;
-	bh=8KGN0gRSx2hI2qTzqeTVeTUiO+b2Jx7kYrwOGfKqjAk=;
+	s=korg; t=1797438677;
+	bh=agK0TM+zUZwjWLtun3R+OqosVh9FLhcCSLc+WcRD6j4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YUDns3wMiFqpFjfLi0HJGLHeEZpUd8zkVv0CboPNP2tlMFyPBKMHR47nlnsl6rSPN
-	 c9gh6mGT8+Ma3iTDykMpyDTdCjUL3puAUzCG4X7BW2x3QUfnoenG3+AgOxKbH6YY9W
-	 /fWFL/COVIjqapgJgs2UXwNwPUNvR9Uhz5FuGebI=
+	b=sUqDhSlg1q83E1IdO9K1UhGRv9OZ/ebfEvqVaqMzANqcjTSmfZ0A3Oce23m1Tcby8
+	 YFd5qMxFn4zUV4NbJZclxf8AbF6/x/sx5nwUlxXBvqOJEoAHnyi+rDiUgzQkbHodp3
+	 p3DXS3J3SRevCAw8Oo+VGl9q0Ap36G/KruKkmt4Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Walter Weber <walter.weber@rwth-aachen.de>,
+	=?UTF-8?q?Isma=C3=AFl=20Bahloul?= <ismail@ismailbahloul.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.18 426/986] ALSA: usb-audio: Fix Scarlett 8i6 Gen 1 router source numbering
-Date: Wed, 16 Dec 2026 15:44:45 +0100
-Message-ID: <20261216145339.337947312@linuxfoundation.org>
+Subject: [PATCH 6.18 427/986] ALSA: usb-audio: Babyface Pro: keep the mixer value out of the index bits
+Date: Wed, 16 Dec 2026 15:44:46 +0100
+Message-ID: <20261216145339.360219177@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,100 +61,64 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Walter Weber <walter.weber@rwth-aachen.de>
+From: Ismaïl Bahloul <ismail@ismailbahloul.com>
 
-commit 88b81036cdd3f0920fcc9e4317b854abfe2fc6a2 upstream.
+commit d6d13c617d694beea9f5b00b1395bb466533b0ed upstream.
 
-The router source numbering in s8i6_info is identical to the 6i6 entry
-and was never verified on hardware (it is marked "untested..."). On a
-Scarlett 8i6 1st Gen everything after the analog inputs is off by two:
+The Babyface Pro mixer controls keep their register index and their
+value in private_value as idx | (val << SND_BBFPRO_MIXER_VAL_SHIFT).
+Commit e9606148a671 added the main outs at index 992 and widened
+SND_BBFPRO_MIXER_IDX_MASK from 0x1ff to 0x3ff, but left the value
+shifted by 9, so bit 0 of the value now lands on bit 9 of the index.
 
-  - "SPDIF 1/2" select values 16/17, which carry no signal;
-  - "Mix A/B" select values 18/19, which are the actual S/PDIF inputs;
-  - "Mix C-F" select the actual Mix A-D, and Mix E/F cannot be
-    selected at all;
-  - the matrix inputs cannot be fed from S/PDIF.
+Writing an odd value to a crosspoint (index below 512) therefore sets
+bit 9 of its index: every later write to that control goes to register
+idx + 512 instead, and the control reads back as value | 1, until the
+module is reloaded. alsactl restore of a saved odd value does this at
+every boot. The main outs already have bit 9 set, so they always read
+back odd (an unwritten one reads 1) but keep their register.
 
-The real numbering was measured on the device by routing known signals
-(PCM test tones, mixes with distinct gains, an S/PDIF out-to-in
-loopback) and checking which source value arrives in the capture
-stream:
+Shift the value by 10 bits. The 18-bit value still fits.
 
-  PCM 1-12      0-11
-  Analog 1-4   12-15
-  (no signal)  16-17
-  S/PDIF 1-2   18-19
-  Mix A-F      20-25
+Seen on a Babyface Pro FS in class-compliant mode, on 7.3.6, writing 1
+then 32768 to "PCM-AN1-ADAT3 Playback Volume" (index 168). Without
+this patch the second write goes out with wIndex 0x02a8 (index 680)
+and reads back 32769. With it, every write goes to index 168 and
+reads back exactly.
 
-Correct the offsets and enum lengths accordingly, and update the
-(currently unused) matrix_mux_init table to match. Values 16/17
-remain as placeholders (shown as "Analog 5/6") since the enum maps
-items to source values linearly.
+Note for users: a state saved by alsactl on an affected kernel holds
+1 for any main out that was never written. The old kernel skipped
+restoring it, since the control already read 1. With this fix the
+write goes through and sets that main out to 1/65536 (about -96 dB),
+so those outputs come up nearly silent until the level is set again.
 
-The 6i6 entry uses the same layout and is also marked untested. It is
-left unchanged since I have no 6i6 to verify it.
-
-Tested on a Scarlett 8i6 1st Gen (bcdDevice 2.60) with v7.2.11.
-
-Fixes: 76b188c4b370 ("ALSA: usb-audio: Scarlett mixer interface for 6i6, 18i6, 18i8 and 18i20")
+Fixes: e9606148a671 ("ALSA: usb-audio: Add input gain and master output mixer elements for RME Babyface Pro")
 Cc: stable@vger.kernel.org
-Signed-off-by: Walter Weber <walter.weber@rwth-aachen.de>
+Signed-off-by: Ismaïl Bahloul <ismail@ismailbahloul.com>
+Link: https://patch.msgid.link/20261209160813.28623-1-ismail@ismailbahloul.com
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261018112012.41807-1-walter.weber@rwth-aachen.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/usb/mixer_scarlett.c |   16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ sound/usb/mixer_quirks.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/sound/usb/mixer_scarlett.c
-+++ b/sound/usb/mixer_scarlett.c
-@@ -677,7 +677,11 @@ static const struct scarlett_device_info
- 	}
- };
+--- a/sound/usb/mixer_quirks.c
++++ b/sound/usb/mixer_quirks.c
+@@ -2770,7 +2770,7 @@ enum {
+ #define SND_BBFPRO_MIXER_MAIN_OUT_CH_OFFSET 992
+ #define SND_BBFPRO_MIXER_IDX_MASK 0x3ff
+ #define SND_BBFPRO_MIXER_VAL_MASK 0x3ffff
+-#define SND_BBFPRO_MIXER_VAL_SHIFT 9
++#define SND_BBFPRO_MIXER_VAL_SHIFT 10
+ #define SND_BBFPRO_MIXER_VAL_MIN 0 // -inf
+ #define SND_BBFPRO_MIXER_VAL_MAX 65536 // +6dB
  
--/*  untested...  */
-+/*
-+ * Router source numbering, measured on hardware: PCM 1-12 = 0-11,
-+ * Analog 1-4 = 12-15, 16-17 carry no signal (shown as "Analog 5/6"),
-+ * S/PDIF 1-2 = 18-19, Mix A-F = 20-25.
-+ */
- static const struct scarlett_device_info s8i6_info = {
- 	.matrix_in = 18,
- 	.matrix_out = 6,
-@@ -686,15 +690,15 @@ static const struct scarlett_device_info
- 
- 	.opt_master = {
- 		.start = -1,
--		.len = 25,
--		.offsets = {0, 12, 16, 18, 18},
-+		.len = 27,
-+		.offsets = {0, 12, 18, 20, 20},
- 		.names = NULL
- 	},
- 
- 	.opt_matrix = {
- 		.start = -1,
--		.len = 19,
--		.offsets = {0, 12, 16, 18, 18},
-+		.len = 21,
-+		.offsets = {0, 12, 18, 20, 20},
- 		.names = NULL
- 	},
- 
-@@ -711,7 +715,7 @@ static const struct scarlett_device_info
- 
- 	.matrix_mux_init = {
- 		12, 13, 14, 15,                 /* Analog -> 1..4 */
--		16, 17,                          /* SPDIF -> 5,6 */
-+		18, 19,                          /* SPDIF -> 5,6 */
- 		0, 1, 2, 3, 4, 5, 6, 7,     /* PCM[1..12] -> 7..18 */
- 		8, 9, 10, 11
- 	}
 
 
