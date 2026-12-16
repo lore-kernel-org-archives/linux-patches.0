@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433681;
-	b=mRHKislVrCtDSTcfk39pSj0PR1GxJjCGhntDwrZjX9Ihx4Gm6cnZ4/gCMCnF0cA/gMhR
-	 oeXq6hKNpqcuSZN/7Ws9iccHNNmNrzlJNfnXLgbJw84/tfRffR4yI+xdSSd9gaabjyO2u
-	 ejM8tUEa1kAuB2HRhDHzdsLbOTZJ2vD7V5YTW2D5zCPAOY8UH9W9h9fMJDQSdwjf7WtuN
-	 bFSDLHdDqvTTcMovnqGbHJDt65LdhgNvPV0DhfD2Tlo/As4UXcj44kDLLe5yL7Tw1CdUj
-	 MGLrlWreMmI/zz8O4UNoIHNj2BQoEqNHvFdfZ/Xjk9VBuwu5bTIjx1tecYmKRgVkGWA==
+	t=1797433684;
+	b=YMsHRZ80ZziPYHUFVbQpI9jfz3pAHlK2dzFPvCLDYJhYUJOZ97QsLbj/SUkJwuqozjz0
+	 pjMW41OhTZHpY9wIaDGcYLp05GtrVKolcaWNSZC8uv3rG9GYI/LRo1JmzIDqxzf5u91fB
+	 5MUSmRDItVHdaC87jYy62APAh6WDZGN2mJMESGx4bLLdh/CDTrWAKkt2oG/GvEXSAJO4z
+	 hvRcD6gnIU4UkyNTSP7ziq23m2I5iAUxKGCbNksNOf5oKMWd+kZr80O5HjfHCn8K0L+HD
+	 bpjqI+vNqDVPk0mj53IE9A7KfTvfxRlXjEC716DNSyWKYs7lsrmdDwSNVo9Fq5Oq5hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433684;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Phri42h8fV/sCipXF48HIDnyqXMmKZri2f39L22JP8M=;
-	b=3+ZEbS1EB4obtARwTbe0bUkG7tBPyoSYdBThaOVB7HNnJ6N3CkVmMLYy0tB6SrrON7YF
-	 sPNw3TiTiWcxAVRd25tsx5rHKPQ9XPtm8/4i3J4Mmolw8XJ9SRbLrMs0w1Xln6cGAhgYt
-	 VOU29F7N+lguDDZBAJ2DUpSVQvPLN3v5fkm1xLyI0gstqiHtkiUU9iZbrXz+/pwDLpcn3
-	 hYaFTYy0ZdLjotyi/0j+SaxzIpP18akTdKD9571bV/lXfbfVX4tB9UF2HzF2KjxhXzzQH
-	 gmvlzyzxBYkuvErk3H1inzU2LUUX5tVz4SlSjRtPyQ+oMl1q41a4jRwnjw5W3HwZWSg==
+	bh=zcciOhrEXlI1jjvZyvBsWCJBc3hum57ep3WnL7BMvcw=;
+	b=O9aXeb+1wbQcmLV6yXZdr6BjXJ5Lf5GO3ghR87A7znk6H7xQvJvK7qVX1iZ0v6cL6ltp
+	 Qq2+7Iq9bwmfsrltj2hY3aGXa5ZLWUe6mPcRRFI3nKV8yT/QXwE70TYj84FBUfTvFHDD1
+	 2wtCvwaJl4ccGEAyQnl8uYaFwBHwq5O17gQ5d787PkjMFQeaAikwwyLkKbSpO++mDxVlP
+	 WCTirQ4hsIjaCHwbx91O/MO0DZN32x3VAb5EXm8En/uGiuzDtiCsA6af5beXuC3ectQP3
+	 JN+pf1vM19GtQVHPBCx5bl34ZQtnMbLUEi3ZVfGDx5XU1pyiLf8na2g1091+LRC4Vpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SK/RMExr";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrLtehQq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC75660A262B;
-	Wed, 16 Dec 2026 15:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB61606A324;
+	Wed, 16 Dec 2026 15:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SK/RMExr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08E3F1F01565;
-	Wed, 16 Dec 2026 15:08:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrLtehQq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39411F01562;
+	Wed, 16 Dec 2026 15:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433681;
-	bh=Phri42h8fV/sCipXF48HIDnyqXMmKZri2f39L22JP8M=;
+	s=korg; t=1797433684;
+	bh=zcciOhrEXlI1jjvZyvBsWCJBc3hum57ep3WnL7BMvcw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SK/RMExrdZaOEccjmSbf44jOizRn/Z3Jgv5q0mBWUN1GkOzeOKGv0nLezpX8feHIY
-	 UJfSxSUtfNQjVOYQxdoww13Q2Cay3kHHsPhH7OVrCMMdmUNoomZTlAxdpu3EibAQjR
-	 c00moKCbvDn5LYoRBPmFNHJed5n2Zx+hwMyCnjB4=
+	b=RrLtehQquKRhIWatFnhurnwZwaKk0zHYUOWSABuSMJsY+IH9lTEPGuoCMNHxfNGus
+	 uurYCr541OAxvrh/5sGFmKLy3rodNkYdRV1mcO8pHZXmoB/bPYBSyLJ8fP+LX6bwB3
+	 VUR75iSEKE1ZNMZZQCRQ6r1O04qann/bje+Z+KYs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Turunc <enscrpt@pm.me>,
-	Takashi Iwai <tiwai@suse.de>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Ben Cheatham <benjamin.cheatham@amd.com>,
+	Li Ming <ming.li@zohomail.com>,
+	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0284/1124] ALSA: usx2y: Account for every period a URB completes
-Date: Wed, 16 Dec 2026 15:40:25 +0100
-Message-ID: <20261216145349.561128448@linuxfoundation.org>
+Subject: [PATCH 7.3 0293/1124] cxl/region: Restore a targets position from its slot after sorting
+Date: Wed, 16 Dec 2026 15:40:34 +0100
+Message-ID: <20261216145349.780971613@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,58 +71,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Turunc <enscrpt@pm.me>
+From: Davidlohr Bueso <dave@stgolabs.net>
 
-[ Upstream commit ae78fd83cc14f2a3cefd56bd6553e0c6d81031e4 ]
+[ Upstream commit 1731c729762b54e41965a822415dd35b91570b81 ]
 
-usx2y_urb_capt_retire() and usx2y_urb_play_retire() add the frames of a
-whole URB to transfer_done and subtract one period_size when it is
-reached. With a period of 1 ms, which snd_usx2y_pcm_open() allows, a
-URB of nr_of_packs() packets covers several periods, so transfer_done
-grows by the difference on every URB. snd_pcm_period_elapsed() is
-called once per URB instead of once per period, and transfer_done
-overflows after about 16 hours, after which period wake-ups stop.
+Region auto-discovery records each arriving endpoint decoder in the
+first free @targets slot and sets cxled->pos to that slot. Once every
+member has arrived, cxl_region_sort_targets() calculates each one's
+interleave position and sorts the array by it. The original version of
+that function then restored cxled->pos from the member's slot in the
+sorted array, so that follow-on code could rely on
+p->targets[cxled->pos] naming the member, failed sort or not.
 
-Keep only the remainder modulo period_size. ALSA's position comes from
-the pointer callback, so one call per URB that crosses a period is
-enough.
+Commit 0cf36a85c140 ("cxl/region: Use cxl_calc_interleave_pos() for
+auto-discovery") dropped that restore. cxled->pos now keeps whatever
+cxl_calc_interleave_pos() returned, which on failure is a negative
+errno. A member that could not be placed is left in a region it cannot
+be detached from by position: deleting that region runs
+__cxl_decoder_detach(), which finds pos < 0 and triggers:
 
-Measured on 7.3-rc7 with an emulated US-122 over USB/IP and a debug
-print of transfer_done every 1024 capture URBs, 45-frame periods and
-48-frame packets: before, transfer_done is 150573 after 1024 URBs and
-8580141 after 58368; after, it never exceeds a period plus one URB and
-the stream runs for 30 s as before.
+  cxl region0: expected mem0:decoder3.0 at position -6
+  WARNING: drivers/cxl/core/region.c:2314 at __cxl_decoder_detach+0x483/0x910
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Sinan Turunc <enscrpt@pm.me>
-Link: https://patch.msgid.link/20261115121638.168-1-enscrpt@pm.me
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+A decoder committed by firmware behind a switch whose own decoders
+were not committed for the range is enough to get there
+
+The same stale position is what commit cbda6a2c2bec ("cxl/region: Fix
+out-of-bounds access in cxl_cancel_auto_attach()") had to work around
+by walking the array instead of indexing it.
+
+Restore cxled->pos from the member's slot after the sort.
+
+Fixes: 0cf36a85c140 ("cxl/region: Use cxl_calc_interleave_pos() for auto-discovery")
+Reviewed-by: Alison Schofield <alison.schofield@intel.com>
+Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+Reviewed-by: Ben Cheatham <benjamin.cheatham@amd.com>
+Reviewed-by: Li Ming <ming.li@zohomail.com>
+Link: https://patch.msgid.link/20261106233711.2654827-1-dave@stgolabs.net
+Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/usx2y/usbusx2yaudio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/cxl/core/region.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
-index 31e2313cb5026..ef24c3ec690f5 100644
---- a/sound/usb/usx2y/usbusx2yaudio.c
-+++ b/sound/usb/usx2y/usbusx2yaudio.c
-@@ -84,7 +84,7 @@ static int usx2y_urb_capt_retire(struct snd_usx2y_substream *subs)
- 	subs->transfer_done += lens;
- 	/* update the pointer, call callback if necessary */
- 	if (subs->transfer_done >= runtime->period_size) {
--		subs->transfer_done -= runtime->period_size;
-+		subs->transfer_done %= runtime->period_size;
- 		snd_pcm_period_elapsed(subs->pcm_substream);
- 	}
- 	return 0;
-@@ -184,7 +184,7 @@ static void usx2y_urb_play_retire(struct snd_usx2y_substream *subs, struct urb *
- 	if (subs->hwptr_done >= runtime->buffer_size)
- 		subs->hwptr_done -= runtime->buffer_size;
- 	if (subs->transfer_done >= runtime->period_size) {
--		subs->transfer_done -= runtime->period_size;
-+		subs->transfer_done %= runtime->period_size;
- 		snd_pcm_period_elapsed(subs->pcm_substream);
- 	}
+diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
+index 9a5fd3da539d9..81436150e1f43 100644
+--- a/drivers/cxl/core/region.c
++++ b/drivers/cxl/core/region.c
+@@ -2044,6 +2044,14 @@ static int cxl_region_sort_targets(struct cxl_region *cxlr)
+ 	sort(p->targets, p->nr_targets, sizeof(p->targets[0]),
+ 	     cmp_interleave_pos, NULL);
+ 
++	/*
++	 * Restore cxled->pos from its ->targets[] slot so that follow-on
++	 * code paths can reliably do p->targets[cxled->pos] to
++	 * self-reference their entry, whether or not the sort succeeded.
++	 */
++	for (i = 0; i < p->nr_targets; i++)
++		p->targets[i]->pos = i;
++
+ 	dev_dbg(&cxlr->dev, "region sort %s\n", rc ? "failed" : "successful");
+ 	return rc;
  }
 -- 
 2.53.0
