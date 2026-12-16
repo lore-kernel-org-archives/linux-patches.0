@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440876;
-	b=TI/4Vpgei0xAZBf8FhHqgniwvKsd7qEXkhrfRdYMK6a6R1GY6wV8jVYfCPLPMgHYJ//k
-	 VRejSpv1dGofJg+h8b2iQ6VE35822N/uzPbxQFb1tW7CPQZTmDI292FsJSpY60wIuIGLJ
-	 6d8dADdVZ/cIE7eI+g7Xd53h+F0R5SiPFyO9qUfpq3ewgqlYwBm4qRrc+j27eTyYRN3PQ
-	 B2xY9CInC25ljhlt0mlokiG9OfCcKT95oo+W1QorGziUM3gF5b8dmW6TV/n6OXEcuUiOC
-	 fwX39YzHOTmPjLGohV0KoeresNwFo4WppFofR1EhQbRg09J/RQ8Na3V+to9CU9tDtfg==
+	t=1797440878;
+	b=OdAiQGyJ+t9u4qJzw8/Px86/jh6GJZeh1Z3y2dRw7kItZVFAM3/ZAZ4EjNNjx8t4AU0D
+	 yAQYk3dGPyAbggggohej9qb70z/JVrE5oL4iMgjSysltYfM1qxe+U5g6/ZKhgI7yg53Xl
+	 h3imam+3/Nfd3LcfY0hhRnefZ+oc7mLJnxcknff43HhjXHZ0LDhJoKx9Z25x7er93e2VV
+	 505Lp8oRJ/+mDPLL7siH07AGuOL7R72jXix5HhdjuBAIGuJJoTAqmKh5ErOvpFTi8nBkf
+	 oV9sxkYMFqWp4bx9SnSoOUqH50bEe6LU4YwOmLxhq/lbLu4fA0ISPmSUWdbSwr5B8cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440876;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440878;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ELjjOXhjlH6vW0hWUAVTULqUM3/NUk25dD4vFW9yxaI=;
-	b=Qlm8qp+O0fHVfKzmTi6gSlQImbu7qjaaN3pJvDzLqdDch/830B6l7mKeE0Gvm9BTq4wl
-	 hvMohwlD1zP7LQFKRuCdhVL78ZyZgpwbWm9E6FDut9xzilnvnL2i9Rm8PNstVapJAflNH
-	 O+2GdiMN7hFewjA9GABfK+3knnozh1FJC63VHLiBau3he56uLiFJBkb0cv4zB98/8M4PX
-	 RFAu+LWwp0Ibelywfg110QX8qF079iyw+2pba/+FKYXysneuKG++eBkMden49mvcDTfaU
-	 8tH+AK55gTbIWYz4M7/Yq2pV/1jJf79fS0u6r6HRkkNh+TWCXC0m6/Iq6ciGftpbIiQ==
+	bh=lkZ9MEhY8Bfx2kMzlznJMIqbW4pCvKn1/K25txXpDTQ=;
+	b=ZJXR+uxOHmhlLMoRfYlmurS9ji9q1iPwRzabtvMZnZvF3dMo8oJbGsbKMOwod8QZXj8q
+	 8AP1aAhRhbOaUzpoGvt8Hdvpykb5hBEbLH+lu2IUUMhnyvZ744KLkGurxqKDQ3YJgLLy4
+	 GAQhLd/DqjHSg14QBpkilDI5rbjhkeSKA8SGr00qmPsUnEK0oYNpilFKxZS9lzOKyf57A
+	 /HTHuM28Yfzk9wRKcWltER/pkntZea8G4GoMaEDpszdKej7HD7NdCoUaP95qGfvlc/Kso
+	 ARaq1fPK3op/0ZTzevn4jOWuBJO8BLjO9LFPOZb9662uoFHjvPnW5LptQd3Ib2sD3NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NxRJHiNn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CW9gyjLh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7691606A320;
-	Wed, 16 Dec 2026 17:07:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71E0606A31D;
+	Wed, 16 Dec 2026 17:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NxRJHiNn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47ADD1F00936;
-	Wed, 16 Dec 2026 17:07:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CW9gyjLh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149941F00936;
+	Wed, 16 Dec 2026 17:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440875;
-	bh=ELjjOXhjlH6vW0hWUAVTULqUM3/NUk25dD4vFW9yxaI=;
+	s=korg; t=1797440878;
+	bh=lkZ9MEhY8Bfx2kMzlznJMIqbW4pCvKn1/K25txXpDTQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NxRJHiNnUebXzgVq8mdwGai7qqReeK2LkikEesXEJpfbTowMsWqwh5lE4E3eruqLk
-	 4OQ09o34cNi4YiqykpBUFLcxiQrIsGYIeH0W1EcbFsM0nsUO7PFCSJOJuRdgUdzPSd
-	 Qi2Z34kFbfvRTy1SKN16IyZcUoZtjxGbcfrPsLWE=
+	b=CW9gyjLhE6gyy5GAKwBN3RD1NkFXSRG/pXxDietUROjPTC+ZPP9GMpQ2oUyQrd4gX
+	 5MA4ZZeo0lJpr8o+XoKMBZ1uW6TvRbNmADMIJPfHzE3H4V8TMka8B4zNelkRtt4v8j
+	 mzTtHhkUSalgv+HdGFwOjqZZUTF5Ndlh8N3Ioa1U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrew Stellman <astellman@stellman-greene.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
+	Xin Long <lucien.xin@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 186/747] tipc: reject SYN sent from a connection-oriented socket to a datagram server
-Date: Wed, 16 Dec 2026 15:44:16 +0100
-Message-ID: <20261216145310.730443567@linuxfoundation.org>
+Subject: [PATCH 6.12 187/747] sctp: use GFP_ATOMIC for ASCONF primitives
+Date: Wed, 16 Dec 2026 15:44:17 +0100
+Message-ID: <20261216145310.755151389@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,55 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit 9cb17d13b7c6afbfa9e8e3d023b76decde88dcee ]
+[ Upstream commit c6200c8035ef341800264128530210056f498f15 ]
 
-For connection-oriented messaging, the address types that can be used are
-service addresses or socket addresses on the client side, and service addresses
-or service ranges on the server side.
+The auto-ASCONF address work queue invokes sctp_primitive_ASCONF() from its
+timer while holding the address work queue and socket spinlocks.  The
+generated primitive wrapper passes GFP_KERNEL to sctp_do_sm(), so transmit
+allocation can enter reclaim from softirq context:
 
-However, the current implementation allows a server socket that is neither
-SOCK_STREAM nor SOCK_SEQPACKET to receive a SYN or an implicit connection
-message. This violates the TIPC protocol specification.
+  BUG: sleeping function called from invalid context at
+    include/linux/sched/mm.h:322
+  Call Trace:
+   <IRQ>
+   __alloc_skb (net/core/skbuff.c:705)
+   sctp_packet_transmit (net/sctp/output.c:604)
+   sctp_outq_flush (net/sctp/outqueue.c:1177 net/sctp/outqueue.c:1225)
+   sctp_do_sm (net/sctp/sm_sideeffect.c:1826 net/sctp/sm_sideeffect.c:1211)
+   sctp_primitive_ASCONF (net/sctp/primitive.c:198)
+   sctp_send_asconf_add_ip (net/sctp/socket.c:695)
+   sctp_addr_wq_timeout_handler (net/sctp/protocol.c:648)
 
-The issue can be reproduced as follows:
-1. Run a datagram (connectionless) server that binds to a service range.
-2. Run a connection-oriented client that sends (via sendto()) an implicit
-   connection message to the server.
-3. Read from the server socket. The server still receives the connection
-   message, which is unexpected behavior.
+Use GFP_ATOMIC for the ASCONF primitive.  Keep GFP_KERNEL for the other
+primitive wrappers, which are not called by this timer path.
 
-Fix this by sending a reject message (TIPC_ERR_NO_PORT) when the server socket
-is neither SOCK_STREAM nor SOCK_SEQPACKET.
-
-Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
-Reported-by: Andrew Stellman <astellman@stellman-greene.com>
-Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261207051503.97059-3-tung.quang.nguyen@est.tech
+Fixes: 9f7d653b67ae ("sctp: Add Auto-ASCONF support (core).")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179634185399.673697.10672277502364413487@skku.edu
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/socket.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/sctp/primitive.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/tipc/socket.c b/net/tipc/socket.c
-index 5430e4a62536a..678b8fc652b05 100644
---- a/net/tipc/socket.c
-+++ b/net/tipc/socket.c
-@@ -2376,8 +2376,11 @@ static void tipc_sk_filter_rcv(struct sock *sk, struct sk_buff *skb,
- 	/* Validate and add to receive buffer if there is space */
- 	while ((skb = __skb_dequeue(&inputq))) {
- 		hdr = buf_msg(skb);
-+		mtyp = msg_type(hdr);
- 		limit = rcvbuf_limit(sk, skb);
- 		if ((sk_conn && !tipc_sk_filter_connect(tsk, skb, xmitq)) ||
-+		    (!sk_conn && msg_is_syn(hdr) &&
-+		    (mtyp == TIPC_NAMED_MSG || mtyp == TIPC_DIRECT_MSG)) ||
- 		    (!sk_conn && msg_connected(hdr)) ||
- 		    (!grp && msg_in_group(hdr)))
- 			err = TIPC_ERR_NO_PORT;
+diff --git a/net/sctp/primitive.c b/net/sctp/primitive.c
+index 782d673c3fba5..fb35db7122024 100644
+--- a/net/sctp/primitive.c
++++ b/net/sctp/primitive.c
+@@ -48,7 +48,8 @@ int sctp_primitive_ ## name(struct net *net, struct sctp_association *asoc, \
+ 	ep = asoc ? asoc->ep : NULL; \
+ 	\
+ 	error = sctp_do_sm(net, event_type, subtype, state, ep, asoc,	\
+-			   arg, GFP_KERNEL); \
++			   arg, SCTP_PRIMITIVE_ ## name == SCTP_PRIMITIVE_ASCONF ? \
++			   GFP_ATOMIC : GFP_KERNEL); \
+ 	return error; \
+ }
+ 
 -- 
 2.53.0
 
