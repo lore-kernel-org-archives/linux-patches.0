@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433805;
-	b=Vk5ct6Abpza5sFHYEnEnNTrzPY8PMFo5XHJTaI05Rax84Vwckto5sZvgJ3vn5iHx5weZ
-	 169k78+JSZs1vIhOJYQ1xrvHzFzY70MG7JR4qvYCv17oUKB+VkHEY9poNaDPcEYhRx2zs
-	 SF4JnDPh32Uh17+nUxtsUwDdpLHORpkEyKsmK4fgmHu4K82doChLJzcAi+G/bjQVni9ZR
-	 WV393dPPwOfXIXLWSLPUuiT5DYIQKYwE5rPb/yRMXZa7CP51f17PpojLDJl5JwTmjv5Av
-	 gFJncAOAH9HFl6MLq6NoL8sGkPr37OT8hMs5pX0G+1Ajj17zd0l0s7Bs4TjdE3RGx3Q==
+	t=1797433808;
+	b=l01oINOTH5tSUO2Yi9XIyz5qg5UVFxMwZ/JoY97fMNJouRq1D9aFNF15dqB2bBr4la0U
+	 uXb+WG/5W8w7l1rJZ2AwnqSQXmSYNB/dPew2mxfq+v8aY6UkvZbHop9r5ZYDe3gfu4YPV
+	 hT93BtwTZzuRjAwYxA3FnSMeu4B3+jDPIpBFQhmscBdUn9uO/uGkYZgkr/iUJbOVkGN0A
+	 eXk2KnlxGniOlv9Fjc1hysaG9asDybYdU9ZVZG4FM2yGrYVQvQceEa5gl826VbgbRCdMo
+	 0stbUJo0KIvNx5WKvZ8SzKoxFg9QXIsznB7Vt3MAwdbWIQ+btjo+71PPq6GTUzogBFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433805;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433808;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xxF1WauZ9TfzXNlmSRTetVDTiwB4mbZRXQMIVKIcNxo=;
-	b=Kms1DQx2P9mPHfFHdeKWVX5gC5Aj/004MkBuX9dhLR6ulwtOOrj8fn2RicX4ss02zT8/
-	 jV5BpweN+yFX6sf8dBWEeIX5fkHGVNI703UEqP8pdfLedLmL8mdg50sAaGGDPbBUY+AlS
-	 e20lFDeMq6G/Gxt92Gi7qvE0cUqNRCQno7G27WE1zlcuxCrLkMs2H+wzv3ajyGbRAs4xm
-	 SjzySxGzhcex3eUlE8tNT2LHc+Lria0SCvXZBD8nIKjxDCOE1CMoz8uxrBw+4z9iDjK1j
-	 mRaXxyqAgodusB5woBpCqbeIDoW+fjgCn9VokGzlO4xdKmzWOALvVZsUH9DdD91aD5Q==
+	bh=bs6iINHtJwfrl7hc2lQa/pXRsPyigLR4oOE18hHdRe8=;
+	b=2N2EKjc6l13OLJRyn/P9N3Ey7ehLGHcPrja20YTEI5fvwvOTHWeabRaNk1zVLnFcR6tn
+	 VAacyhiQ0Z9Gm2jF2nykWOWaDYpYTFSGrPPEdaajBVRg353HanCNNk2FqQfe6f0A9g4k0
+	 VR5SMP7KTJRsqsf3ncrOQYAl53GE6ZADarjwqDilBweaCpUFgzA35S7+sDf60sq3Et+QB
+	 MLNRB33en0DyfcuTvQkIjiVGvGipvVcc8wH3N882adM+bTIbtpC9ANF9wQhi+OvsqodyF
+	 hNIJTIpNYveAkpjocO7SX1vm0igDVRoEGX8W39k455K2kNTdSyEuJ+bd8cH3tjzE2GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1XLdy5eY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GQ6hUhDj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49590606A31D;
-	Wed, 16 Dec 2026 15:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C02B606A31D;
+	Wed, 16 Dec 2026 15:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1XLdy5eY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 950E81F00936;
-	Wed, 16 Dec 2026 15:10:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GQ6hUhDj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 863071F00936;
+	Wed, 16 Dec 2026 15:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433805;
-	bh=xxF1WauZ9TfzXNlmSRTetVDTiwB4mbZRXQMIVKIcNxo=;
+	s=korg; t=1797433808;
+	bh=bs6iINHtJwfrl7hc2lQa/pXRsPyigLR4oOE18hHdRe8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1XLdy5eYa9jQp3EHSxfDBfdoUf87HYi1wHulYnMa/fq5wi4Dl77aI6K30c7GWz6EC
-	 wAkoNgo3cbZFsQghQmXcsys2xwmFRsItS2/ijbNSe60Ni2Il03xjYDX0kgEgj+xX9z
-	 Vxu0bQZ6fKYbkZYw+AOXUOGgZMFguQVXgzobef1c=
+	b=GQ6hUhDj7rd4X66MHuakvWMM0b4GNDOVYeA2/+KDP7m+op3H4VzkhC2b591xRMPiT
+	 fAqHl0NPEWlnGs2McPVCMx2K6jcPdMh3lzrcaFBX/PzQo9KLx+mweKXiE9euOhdARb
+	 xbetK19oK9iK6skqOqLnl6oIeu97/1TemfhAl/Xo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhang Hewei <memoriaru@foxmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0328/1124] net: lan969x: fix RX ring stall on frames from inactive ports
-Date: Wed, 16 Dec 2026 15:41:09 +0100
-Message-ID: <20261216145350.661185918@linuxfoundation.org>
+Subject: [PATCH 7.3 0329/1124] af_unix: Fix scm_stat.nr_fds leak in unix_dgram_disconnected().
+Date: Wed, 16 Dec 2026 15:41:10 +0100
+Message-ID: <20261216145350.685775879@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,66 +69,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
 
-[ Upstream commit 1a47bc214d00fbfaeb9a963a8aac2e4e58d36e71 ]
+[ Upstream commit 2c0d5e36aaf3cee1bc53c761704202b845be54d6 ]
 
-If the source port of a received frame does not map to an active port,
-or build_skb() fails, lan969x_fdma_rx_get_frame() returns the page to
-the page_pool and returns NULL, and the NAPI poll loop breaks without
-advancing past the DB. The DB keeps its DONE bit, so every following
-poll returns the same page to the page_pool again, and RX stops on all
-ports.
+When a connected SOCK_DGRAM socket disconnects (e.g. via connect() with
+AF_UNSPEC), reconnects to a different peer, or observes a dead peer in
+unix_dgram_sendmsg(), unix_dgram_disconnected() purges all unread
+datagrams from sk->sk_receive_queue via skb_queue_purge_reason().
 
-Drop the frame and advance past the DB like for any other frame, and
-replace the WARN_ON() with a ratelimited error, as the source port comes
-from the hardware.
+Because skb_queue_purge_reason() frees each skb without calling
+scm_stat_del(sk, skb), any SCM_RIGHTS file descriptors attached to the
+purged skbs remain permanently accounted in u->scm_stat.nr_fds (reported
+as scm_fds in /proc/<pid>/fdinfo/<fd>) for the remaining lifetime of the
+socket.
 
-Confirmed on lan969x (EV23X71A) with a kernel modified to give received
-frames an out-of-range source port, which stopped RX on all ports. The
-fix was tested the same way: only the bad frames are dropped.
+Move scm_stat_add() and scm_stat_del() above unix_dgram_disconnected(),
+splice sk->sk_receive_queue onto a local list under the queue lock, and
+call scm_stat_del() before kfree_skb_reason() on each purged skb.
 
-Fixes: d84ad2c0d80c ("net: lan969x: add FDMA implementation")
-Reported-by: Zhang Hewei <memoriaru@foxmail.com>
-Closes: https://lore.kernel.org/netdev/tencent_ACC296C1F221C304053BD0F1F4B0D2C2BA06@qq.com/
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261116-sparx5-rx-inactive-port-v1-2-343d8bab58bb@microchip.com
+Fixes: 3c32da19a858 ("unix: Show number of pending scm files of receive queue in fdinfo")
+Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261114162632.16346-2-sidchintamaneni@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/microchip/sparx5/lan969x/lan969x_fdma.c  | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ net/unix/af_unix.c | 59 +++++++++++++++++++++++++++-------------------
+ 1 file changed, 35 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_fdma.c b/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_fdma.c
-index 053d125eda658..fd532c89f9110 100644
---- a/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_fdma.c
-+++ b/drivers/net/ethernet/microchip/sparx5/lan969x/lan969x_fdma.c
-@@ -113,8 +113,11 @@ static struct sk_buff *lan969x_fdma_rx_get_frame(struct sparx5 *sparx5,
- 	sparx5_ifh_parse(sparx5, page_address(page), &fi);
- 	port = fi.src_port < consts->n_ports ? sparx5->ports[fi.src_port] :
- 					       NULL;
--	if (WARN_ON(!port))
-+	if (!port) {
-+		dev_err_ratelimited(sparx5->dev, "Data on inactive port %d\n",
-+				    fi.src_port);
- 		goto free_page;
+diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+index 6be50ef557d69..b34c733a3c5b1 100644
+--- a/net/unix/af_unix.c
++++ b/net/unix/af_unix.c
+@@ -609,6 +609,28 @@ static void unix_write_space(struct sock *sk)
+ 	rcu_read_unlock();
+ }
+ 
++static void scm_stat_add(struct sock *sk, struct sk_buff *skb)
++{
++	struct scm_fp_list *fp = UNIXCB(skb).fp;
++	struct unix_sock *u = unix_sk(sk);
++
++	if (unlikely(fp && fp->count)) {
++		atomic_add(fp->count, &u->scm_stat.nr_fds);
++		unix_add_edges(fp, u);
 +	}
++}
++
++static void scm_stat_del(struct sock *sk, struct sk_buff *skb)
++{
++	struct scm_fp_list *fp = UNIXCB(skb).fp;
++	struct unix_sock *u = unix_sk(sk);
++
++	if (unlikely(fp && fp->count)) {
++		atomic_sub(fp->count, &u->scm_stat.nr_fds);
++		unix_del_edges(fp);
++	}
++}
++
+ /* When dgram socket disconnects (or changes its peer), we clear its receive
+  * queue of packets arrived from previous peer. First, it allows to do
+  * flow control based only on wmem_alloc; second, sk connected to peer
+@@ -616,8 +638,19 @@ static void unix_write_space(struct sock *sk)
+ static void unix_dgram_disconnected(struct sock *sk, struct sock *other)
+ {
+ 	if (!skb_queue_empty(&sk->sk_receive_queue)) {
+-		skb_queue_purge_reason(&sk->sk_receive_queue,
+-				       SKB_DROP_REASON_UNIX_DISCONNECT);
++		struct sk_buff_head tmp;
++		struct sk_buff *skb;
++
++		__skb_queue_head_init(&tmp);
++
++		spin_lock(&sk->sk_receive_queue.lock);
++		skb_queue_splice_init(&sk->sk_receive_queue, &tmp);
++		spin_unlock(&sk->sk_receive_queue.lock);
++
++		while ((skb = __skb_dequeue(&tmp)) != NULL) {
++			scm_stat_del(sk, skb);
++			kfree_skb_reason(skb, SKB_DROP_REASON_UNIX_DISCONNECT);
++		}
  
- 	skb = build_skb(page_address(page), fdma->db_size);
- 	if (unlikely(!skb))
-@@ -258,10 +261,8 @@ int lan969x_fdma_napi_poll(struct napi_struct *napi, int weight)
- 			break;
+ 		wake_up_interruptible_all(&unix_sk(sk)->peer_wait);
  
- 		skb = lan969x_fdma_rx_get_frame(sparx5, rx);
--		if (!skb)
--			break;
+@@ -2055,28 +2088,6 @@ static bool unix_skb_scm_eq(struct sk_buff *skb,
+ 	       unix_secdata_eq(scm, skb);
+ }
+ 
+-static void scm_stat_add(struct sock *sk, struct sk_buff *skb)
+-{
+-	struct scm_fp_list *fp = UNIXCB(skb).fp;
+-	struct unix_sock *u = unix_sk(sk);
 -
--		napi_gro_receive(&rx->napi, skb);
-+		if (skb)
-+			napi_gro_receive(&rx->napi, skb);
- 
- 		fdma_db_advance(fdma);
- 		counter++;
+-	if (unlikely(fp && fp->count)) {
+-		atomic_add(fp->count, &u->scm_stat.nr_fds);
+-		unix_add_edges(fp, u);
+-	}
+-}
+-
+-static void scm_stat_del(struct sock *sk, struct sk_buff *skb)
+-{
+-	struct scm_fp_list *fp = UNIXCB(skb).fp;
+-	struct unix_sock *u = unix_sk(sk);
+-
+-	if (unlikely(fp && fp->count)) {
+-		atomic_sub(fp->count, &u->scm_stat.nr_fds);
+-		unix_del_edges(fp);
+-	}
+-}
+-
+ static void unix_orphan_scm(struct sock *sk, struct sk_buff *skb)
+ {
+ 	scm_stat_del(sk, skb);
 -- 
 2.53.0
 
