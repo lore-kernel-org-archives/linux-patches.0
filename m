@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445030;
-	b=AOtjL9di8aL1lavyh8Xho3wFHQHi3TPkRLgskvDVp7fahjNLVPfxBgK5o8yohDNuFViX
-	 zfeRRtjhZqKAuWiLvzFnB973kUN4smG9JNF3gCXwgX8EgTpUSjrlvJqs5r8dHAWKtvr3B
-	 LMEdI1GBpmqxC+Y5OVi+MmsoWnOXyqmU0tCzFl4oZKoxIOSdsoEzp8hkee5o6D8EXVVf8
-	 3e+3fdOathfPUlFlT1RaKNp4r6LfCr8N9pLeNNxmtjmzofhIZC9ax7CVeEbwYnBXEyDxj
-	 vEJTVR4NMmADflhvGFztMLs44z5O+Lsd/0RLdmgP2D1/NroQwnxf7up6r6mmAwXHSeQ==
+	t=1797445033;
+	b=Zev8pEc34MDdddcqCH5LVG3CrYoeSawEV4XMVUZ3ZBobwYJXmQljhi/EbYwgDy/0FC5S
+	 tYmYHi2aGx7on36BrmwjGjO05nQocvwuuL8hhUk2spSm05tCHRgQWwNRJJXXsSZqIs6mK
+	 MB7F6adGriyMJKtp4c9eN2ldY++VPmcgvuQySXJgJB4Hnx0CPdR0QE1xLKTT+A6Z8kPm6
+	 urZZfYQnGpcippu+yBzTFJUN4eHUVIhLSO9bvY0FqXC3h8N9uwsjL7BWruAP7C08KZteN
+	 hHS5YmGTBK3IVC+oYFTiPu0po2RKXetjpngUagIrtgqHkpHV7XdBFq6Zd+cIZcLlLOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445030;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445033;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jIzW3ooqSpPtpsnmaLiobhHcqGVE31B3gwHQMNCPzy4=;
-	b=dY6XJZNar6kwI5f68y0m/l99oWRcyMA45YHvr7fFvJlB2VSj7VKCWAjt8QwLorxa4oXs
-	 ROaFIzQlKLJwmlY/0d38/+RBgC6RJ++WWfuWX02DjyADrFQKe2LhJxzqKla6EBGDtsUkA
-	 h/t5h0hWo8n4quPUnn3Y19QD/49bcJPGawbmYTuP0PopWR+TzFSOMQZ8a3tr2A9C56hZj
-	 vxiFNQwSfCMBgKs7rjvdboffCTa5ByLiklIFhGzlfqkSRe1tPqpwVbkHdX49qiWFmemfi
-	 UN2m3ReyVpHmgI5QSQNvWcrh7/Db3zgLNnmxDyB6vMuPm0CtIJfR5+B3TmbnJ99/fRQ==
+	bh=fpuaZilc8vkA55a7EVAXmi2OnWiZX57rVoLUAUpwtT4=;
+	b=g1gyluflnL4zHPV7AoFQamfwfnnYnVLJc/mkHCk44XVmWlR0++dhMKz7PrpjOv3Rtczw
+	 URDGM+8U9UvDWpwlikJk+al+tZiPEl6hwacEhVdB5F/iYn4ZW6BQp3cGeLTne41wBpjq9
+	 s8b9y8a7F45vSrd/SAIechN/blK1hPwQBVsNMMykWn0NQzsF+nUvyXlQbNr3A0MS44RQ6
+	 pvlHkRLRvD7OJKEYV8YTtrDcoK2HCYj17CtWSuSiTM9+cTPkpP+53VVwoGuUI3tWso8Mk
+	 t1Ce1CJP/T4zapd/hiupJrk5OUNu+1/lyisszXFpQWoSZaALjtJYHQktsNQlqE+KAVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BeQaXoYq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OsI8qtaP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58459606A32C;
-	Wed, 16 Dec 2026 18:17:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17375606A327;
+	Wed, 16 Dec 2026 18:17:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BeQaXoYq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA39F1F01566;
-	Wed, 16 Dec 2026 18:17:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OsI8qtaP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C4A81F01562;
+	Wed, 16 Dec 2026 18:17:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445030;
-	bh=jIzW3ooqSpPtpsnmaLiobhHcqGVE31B3gwHQMNCPzy4=;
+	s=korg; t=1797445032;
+	bh=fpuaZilc8vkA55a7EVAXmi2OnWiZX57rVoLUAUpwtT4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BeQaXoYqZRsUvaxxt3/hz7kgajQz9E2Di6i9qw95JuShMQeSiTaZGg1H/cIamV+XP
-	 5HpyOt/qUVjXargmDeU2Qx/5d14y0otBx+PWFPAq4S1N95CiWjOY4HWWjUuNuNPcp/
-	 QjYjgcdRr48ysoF2huiBU05HJO+SQUujQJFJdU6g=
+	b=OsI8qtaPP6oph3RXGRZfAdlCfWfDFrTZP6KlbjvgPTaNH8GVOb6dRQRPbDjWzft8Z
+	 Se5gkS/US8ej5b2NixFudzzeAOM3j6vPDyYGhHw1qt2oG9zcfw+gh3TKfDCoZwWW//
+	 AuVp75ckZc/QZLTMy5LhtlJ4go81alBDTeiUHy/M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Stefan Teodorescu <fane@google.com>,
 	Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 317/540] KVM: x86/mmu: Flush TLBs if child SPTE is zapped when splitting a huge SPTE
-Date: Wed, 16 Dec 2026 15:49:34 +0100
-Message-ID: <20261216145255.016557690@linuxfoundation.org>
+Subject: [PATCH 6.1 318/540] KVM: x86: Grab lapic_timer in a local variable to cleanup periodic code
+Date: Wed, 16 Dec 2026 15:49:35 +0100
+Message-ID: <20261216145255.047992314@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -72,98 +69,69 @@ Content-Transfer-Encoding: 8bit
 
 From: Sean Christopherson <seanjc@google.com>
 
-[ Upstream commit d31322f7c0003c4b3cba9d44c85fd73aa877c9f9 ]
+[ Upstream commit a091fe60c2d3943b058132a64682a509d55bd325 ]
 
-Queue a TLB flush when eagerly splitting a huge SPTE and adding a child
-SPTE to the rmap fails due to hitting the recycle threshold.  If adding to
-the rmap fails, __rmap_add() zaps the entire list of rmaps, including the
-recently-added child SPTE.  Eliding the flush in that case is unsafe as the
-huge SPTE is still PRESENT, after the TLB flush  performed by __rmap_add(),
-i.e. can be (re)cached by running vCPUs.
+Stash apic->lapic_timer in a local "ktimer" variable in
+advance_periodic_target_expiration() to eliminate a few unaligned wraps,
+and to make the code easier to read overall.
 
-Push the TLB flush out from __rmap_add() to its two callers by returning a
-bool to indicate that a TLB flush is needed.  Return "TLB flush needed"
-instead of success/failuire so that a feature cleanup can simply return the
-result of kvm_zap_all_rmap_sptes() (which *should* always be true; if there
-isn't at least one rmap entry, then things have really gone sideways).
+No functional change intended.
 
-Fixes: 0378739401cf ("KVM: x86/mmu: Avoid unnecessary flush on eager page split")
-Cc: stable@vger.kernel.org
-Reported-by: Chris Mason <mason@kernel.org>
-Reported-by: Stefan Teodorescu <fane@google.com>
+Link: https://patch.msgid.link/20251113205114.1647493-5-seanjc@google.com
 Signed-off-by: Sean Christopherson <seanjc@google.com>
-Link: https://patch.msgid.link/20261113155010.442816-2-seanjc@google.com
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
-[ sashal: Replaced kvm_flush_remote_tlbs_gfn() with kvm_flush_remote_tlbs_with_address(). ]
+Stable-dep-of: 0b135caf3230 ("KVM: x86: Disable hypervisor (VMX Preemption) timer if TSC deadline wraps")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kvm/mmu/mmu.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+ arch/x86/kvm/lapic.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
-index 0a1318eee1ef8..9a85d762226e5 100644
---- a/arch/x86/kvm/mmu/mmu.c
-+++ b/arch/x86/kvm/mmu/mmu.c
-@@ -1586,7 +1586,7 @@ static bool kvm_test_age_rmap(struct kvm *kvm, struct kvm_rmap_head *rmap_head,
+diff --git a/arch/x86/kvm/lapic.c b/arch/x86/kvm/lapic.c
+index bfac2a1ea0667..ad98e4f725e68 100644
+--- a/arch/x86/kvm/lapic.c
++++ b/arch/x86/kvm/lapic.c
+@@ -1886,6 +1886,7 @@ static bool set_target_expiration(struct kvm_lapic *apic, u32 count_reg)
  
- #define RMAP_RECYCLE_THRESHOLD 1000
- 
--static void __rmap_add(struct kvm *kvm,
-+static bool __rmap_add(struct kvm *kvm,
- 		       struct kvm_mmu_memory_cache *cache,
- 		       const struct kvm_memory_slot *slot,
- 		       u64 *spte, gfn_t gfn, unsigned int access)
-@@ -1606,9 +1606,9 @@ static void __rmap_add(struct kvm *kvm,
- 		kvm->stat.max_mmu_rmap_size = rmap_count;
- 	if (rmap_count > RMAP_RECYCLE_THRESHOLD) {
- 		kvm_zap_all_rmap_sptes(kvm, rmap_head);
--		kvm_flush_remote_tlbs_with_address(
--				kvm, sp->gfn, KVM_PAGES_PER_HPAGE(sp->role.level));
-+		return true;
- 	}
-+	return false;
- }
- 
- static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
-@@ -1616,7 +1616,11 @@ static void rmap_add(struct kvm_vcpu *vcpu, const struct kvm_memory_slot *slot,
+ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
  {
- 	struct kvm_mmu_memory_cache *cache = &vcpu->arch.mmu_pte_list_desc_cache;
++	struct kvm_timer *ktimer = &apic->lapic_timer;
+ 	ktime_t now = ktime_get();
+ 	u64 tscl = rdtsc();
+ 	ktime_t delta;
+@@ -1897,9 +1898,8 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
+ 	 * over time as differences in the periods accumulate, e.g. due to
+ 	 * differences in the underlying clocks or numerical approximation errors.
+ 	 */
+-	apic->lapic_timer.target_expiration =
+-		ktime_add_ns(apic->lapic_timer.target_expiration,
+-				apic->lapic_timer.period);
++	ktimer->target_expiration = ktime_add_ns(ktimer->target_expiration,
++						 ktimer->period);
  
--	__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access);
-+	if (__rmap_add(vcpu->kvm, cache, slot, spte, gfn, access)) {
-+		u64 pages = KVM_PAGES_PER_HPAGE(sptep_to_sp(spte)->role.level);
-+
-+		kvm_flush_remote_tlbs_with_address(vcpu->kvm, gfn & -pages, pages);
-+	}
+ 	/*
+ 	 * If the new expiration is in the past, e.g. because userspace stopped
+@@ -1910,17 +1910,17 @@ static void advance_periodic_target_expiration(struct kvm_lapic *apic)
+ 	 * past will do nothing more than waste host cycles, and can even lead
+ 	 * to a hard lockup in extreme cases.
+ 	 */
+-	if (ktime_before(apic->lapic_timer.target_expiration, now))
+-		apic->lapic_timer.target_expiration = now;
++	if (ktime_before(ktimer->target_expiration, now))
++		ktimer->target_expiration = now;
+ 
+ 	/*
+ 	 * Note, ensuring the expiration isn't in the past also prevents delta
+ 	 * from going negative, which could cause the TSC deadline to become
+ 	 * excessively large due to it an unsigned value.
+ 	 */
+-	delta = ktime_sub(apic->lapic_timer.target_expiration, now);
+-	apic->lapic_timer.tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
+-		nsec_to_cycles(apic->vcpu, delta);
++	delta = ktime_sub(ktimer->target_expiration, now);
++	ktimer->tscdeadline = kvm_read_l1_tsc(apic->vcpu, tscl) +
++			      nsec_to_cycles(apic->vcpu, delta);
  }
  
- bool kvm_age_gfn(struct kvm *kvm, struct kvm_gfn_range *range)
-@@ -6248,7 +6252,7 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
- 		 *
- 		 * However, if a given SPTE points to a lower level page table,
- 		 * that lower level page table may only be partially populated.
--		 * Installing such SPTEs would effectively unmap a potion of the
-+		 * Installing such SPTEs would effectively unmap a portion of the
- 		 * huge page. Unmapping guest memory always requires a TLB flush
- 		 * since a subsequent operation on the unmapped regions would
- 		 * fail to detect the need to flush.
-@@ -6260,7 +6264,15 @@ static void shadow_mmu_split_huge_page(struct kvm *kvm,
- 
- 		spte = make_huge_page_split_spte(kvm, huge_spte, sp->role, index);
- 		mmu_spte_set(sptep, spte);
--		__rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
-+
-+		/*
-+		 * Queue a TLB flush if adding the SPTE to the rmap zapped the
-+		 * child SPTE that was just added.  In that case, replacing the
-+		 * huge SPTE with a shadow page will effectively unmap guest
-+		 * memory (see above), as the huge SPTE is still PRESENT and
-+		 * can be (re)cached in the TLB before it is replaced.
-+		 */
-+		flush |= __rmap_add(kvm, cache, slot, sptep, gfn, sp->role.access);
- 	}
- 
- 	__link_shadow_page(kvm, cache, huge_sptep, sp, flush);
+ static void start_sw_period(struct kvm_lapic *apic)
 -- 
 2.53.0
 
