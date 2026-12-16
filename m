@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443408;
-	b=5DaV59slgOIsot2RMAm7XnNcuDT9UbIfeX+5ATvhiLrN6KnhOkaPi7iZmfcRQCicW0++
-	 lk+QZyoh9mj4g2PHyprg+4QqspY29ODV/YN7PHJzWMW9C7V2h2toQg8GZIu9OUutdDUN/
-	 ZrIY/hUgia6t/go+3cK7Syw8aV5mbCQwTpCDKd2knv+IflCBnQadsDSyS3IL/Lu1ZRopS
-	 QtDD97P+A1NlA75bZFTUFyjfHgJL0qDvpCwMK81UxiAJwe6N0rqsgvCGEoiP5ve0EtJaU
-	 3SC0YeWMKqMJtLRT9n2AHVoISHLadnkGkdsm5IxfCLu6A0TmuKP8pKbWL357N92oG9A==
+	t=1797443411;
+	b=Hs2lbgVRPGeF/OQHiubyVU/m+PuwvkErVBDCgzYhkVfyAxvS9ZMNeElFTvv81Rseya8b
+	 ddoejXNb3/TWtRxp8jw4q63cKt7k+u/SjIBnNWhqxqSJHsfQc11nPAuDRwXs30J2v2qqk
+	 sR1bY7AgWVS50IQZtp+8NJP2YUEqQIXA376wp9/1sKic1VycUIu2Z6lWTn6m5xKBmIa1X
+	 F6pI0Rgq4EOqR1nFuc2HU6HTaQJPTgzM2M+sU9s3JqsweY6pPPM2qR+ayD8aRnObZ3jaX
+	 34af/dpZh0HZgIANgmaHhrFIbXQ7pu+8rCGyhRgZ2hmYZtePrzeIDdPkulTskg2PAig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443411;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=93YV+/3WgpxIHPCM/Mc3r+0laaRi+UkV8YAiK5D/WFk=;
-	b=MaqdFwokgE0E1PTi2HrPC0IRf27cdcGoWRJYbfLZktbGNklXLzlWarr11ksrFdkVH5A/
-	 OBv2jxod0fUwBlLrQUUwUsAMasvKgICnEGLBTyWRmJFM15Wi6PhNC5aI+kPahXMH2VsYh
-	 l9KkuymDI1GKMij/JGOCK6MJ7OOMxYL/lhpqoMwD1bu/0SB5qj2Y0whcn4ap+hR/KoNSx
-	 HV0iFl6GK2YGMkyUXmegiCuvnxKy7YP/x0jNyVV5nDsiPhV3rLrrQHl5+rUd6fGnl4lkG
-	 vQ2Iqu7r9+XNkbXTVZkJzF42fmkdcCUHTdtO9504TVLeqXfAu7GO4yivW0KUU0fo7Ag==
+	bh=T4cu+EcL2/Jt6Gu9qI3wP2jXz5XiMc777f+7kyZQRRk=;
+	b=f/CmlG4UKzENySUr2zfADRJR7iDOJcfpr5vMuyjDclq8GtfqTzgnn929raLMYmNZmfpB
+	 nNNGUoqQe833HL01OrPGeir6p0Vw/DDs4TUrq0Hkx00PD8pTkEk/fYlWVdrVoDEIwI6cO
+	 tTu4B5NV0fERQ6YkXdVj4uFmvMXWSl62HLcZYK2Yd+pBbDIAluYEhE8Kzd0LV2XcsNNxa
+	 9OaS2/3L1osnHFcOaIQSH25UrLCI0ti78zI8oE66zfo4jzWl/CzVtaJMZSm4wf/rEC2R+
+	 wF4UXmMNAaSPCRMI2vrxTqKyRrrBiKb8erzxNyC7Sc+3ODkvvgWi6ZrCOPat0EMvSTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zFg0XGdi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I2uK3OD+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DBA606A31D;
-	Wed, 16 Dec 2026 17:50:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D0AB606A31D;
+	Wed, 16 Dec 2026 17:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zFg0XGdi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB571F00936;
-	Wed, 16 Dec 2026 17:50:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I2uK3OD+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFEF11F00936;
+	Wed, 16 Dec 2026 17:50:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443408;
-	bh=93YV+/3WgpxIHPCM/Mc3r+0laaRi+UkV8YAiK5D/WFk=;
+	s=korg; t=1797443411;
+	bh=T4cu+EcL2/Jt6Gu9qI3wP2jXz5XiMc777f+7kyZQRRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zFg0XGdixlhKBw0ckWAlBTvvVAJhI2jrrecCHWQEldRYiMcoszmDyGhDapRX6ZCqw
-	 Xxe38K7Q0sJEsBgFsB7WIpzUWkzIZWEHJkHXgl9YboxXw3RBilj84V5PRydfuTMVuK
-	 CGj9AbvN5v+JitHWGN9Nz2E/fAphZr9DrKVc/nXw=
+	b=I2uK3OD+8Gzl6INZJBE3TmBFFxC9Pz7D5llvu6Qf6aFId/Fq5onoAHF3DPzWlvYWf
+	 wK9UsGL83PxOF+y1MG+z++48Gh67lZ7zi1xvHWdZUXbMqQVuIkm9Qo9LeYAdVaWwYb
+	 db7jQJjOFA80QGjHn+vmeH9AGrMInuZ2TJOj2C4A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fei Shao <fshao@chromium.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
+	Simon Mikuda <simon.mikuda@streamunlimited.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 376/631] drm/mediatek: Validate gamma_lut size
-Date: Wed, 16 Dec 2026 15:49:12 +0100
-Message-ID: <20261216145304.043826294@linuxfoundation.org>
+Subject: [PATCH 6.6 377/631] Bluetooth: hci_h4: Ignore the RFU bits of the ISO data load length
+Date: Wed, 16 Dec 2026 15:49:13 +0100
+Message-ID: <20261216145304.069740012@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,61 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fei Shao <fshao@chromium.org>
+From: Simon Mikuda <simon.mikuda@streamunlimited.com>
 
-[ Upstream commit 55852b30d5f76746cca7a183d237f2219d91e1a3 ]
+[ Upstream commit 59d19fc7ecedc1156af8f27e428c16076b20977b ]
 
-The DRM core checks that a gamma_lut blob is aligned to
-sizeof(struct drm_color_lut) and at most GAMMA_LUT_SIZE entries, so
-shorter blobs still reach the driver. mtk_aal_gamma_set() and
-mtk_gamma_set() read up to the fixed hardware LUT size, which is an OOB
-read when the blob is shorter.
+The length in an ISO data packet header has 14 bits and 2 RFU bits, but
+h4_recv_skb() reads all 16. Some controllers, for example an NXP one,
+set the RFU bits in the first ISO packets after a BIG sync, so the
+packet is rejected and the rest of the receive buffer is lost. If that
+holds the Command Complete of the second LE Setup ISO Data Path, the
+second BIS never gets ready and its channel stays silent.
 
-Add mtk_crtc_atomic_check() and reject gamma_lut if its entry count does
-not match crtc->gamma_size.
+First bytes of such packets, handle 148 and 149 with length 108:
 
-Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
-Signed-off-by: Fei Shao <fshao@chromium.org>
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261106103932.1219696-1-fshao@chromium.org/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-[ sashal: Changed the callback parameter type from struct drm_atomic_commit * to struct drm_atomic_state *. ]
+    94 60 6c c0  (handle 148, PB 10 and TS 1, length 108, RFU bits 11)
+    95 e0 6c 80  (handle 149, PB 10, TS 1 and RFU 1, length 108,
+                  RFU bits 10)
+
+Kernel log of a failing join:
+
+    Bluetooth: hci0: Frame reassembly failed (-90)
+    Bluetooth: hci0: Frame reassembly failed (-90)
+    Bluetooth: hci0: command tx timeout
+
+Steps to reproduce:
+1. Start a broadcast with two BISes on another device.
+2. Join it with such a controller on H:4. Often there is no sound or
+   only the left channel.
+
+Fixes: ef564119ba83 ("Bluetooth: hci_h4: Add support for ISO packets")
+Signed-off-by: Simon Mikuda <simon.mikuda@streamunlimited.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ sashal: Applied the unchanged patch to h4_recv_buf() in the Bluetooth driver instead of the core. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/mediatek/mtk_drm_crtc.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/bluetooth/hci_h4.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpu/drm/mediatek/mtk_drm_crtc.c b/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
-index 1e8052a0425ee..de0ce229b2abe 100644
---- a/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
-+++ b/drivers/gpu/drm/mediatek/mtk_drm_crtc.c
-@@ -768,6 +768,17 @@ static void mtk_drm_crtc_atomic_disable(struct drm_crtc *crtc,
- 	mtk_crtc->enabled = false;
- }
+diff --git a/drivers/bluetooth/hci_h4.c b/drivers/bluetooth/hci_h4.c
+index 1d0cdf0232437..c11db649b3acc 100644
+--- a/drivers/bluetooth/hci_h4.c
++++ b/drivers/bluetooth/hci_h4.c
+@@ -238,6 +238,11 @@ struct sk_buff *h4_recv_buf(struct hci_dev *hdev, struct sk_buff *skb,
+ 				/* Double octet variable length */
+ 				dlen = get_unaligned_le16(skb->data +
+ 							  (&pkts[i])->loff);
++
++				/* The top two bits of the ISO length are RFU */
++				if (hci_skb_pkt_type(skb) == HCI_ISODATA_PKT)
++					dlen &= 0x3fff;
++
+ 				hci_skb_expect(skb) += dlen;
  
-+static int mtk_crtc_atomic_check(struct drm_crtc *crtc, struct drm_atomic_state *state)
-+{
-+	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
-+	struct drm_property_blob *gamma_lut = crtc_state->gamma_lut;
-+
-+	if (gamma_lut && drm_color_lut_size(gamma_lut) != crtc->gamma_size)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
- static void mtk_drm_crtc_atomic_begin(struct drm_crtc *crtc,
- 				      struct drm_atomic_state *state)
- {
-@@ -820,6 +831,7 @@ static const struct drm_crtc_funcs mtk_crtc_funcs = {
- static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
- 	.mode_fixup	= mtk_drm_crtc_mode_fixup,
- 	.mode_set_nofb	= mtk_drm_crtc_mode_set_nofb,
-+	.atomic_check	= mtk_crtc_atomic_check,
- 	.atomic_begin	= mtk_drm_crtc_atomic_begin,
- 	.atomic_flush	= mtk_drm_crtc_atomic_flush,
- 	.atomic_enable	= mtk_drm_crtc_atomic_enable,
+ 				if (skb_tailroom(skb) < dlen) {
 -- 
 2.53.0
 
