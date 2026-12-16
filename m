@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444825;
-	b=l6ti6iJ10RG0nIB159SnbxBnLOpCcAkiEAwd3a8QSgFpYQN+vcxlBcJLF7QSKpRcirS0
-	 ff05hhMrE5Dd4x0FAwchmitqxtODA1IcehfemMWhyL4y7SA+LmEugGmgSyv7VXhymPYxr
-	 0k8PVBBmvW5KqI/Z4YT34qmRbBLvqJJe89KmZD+HH22+fe0XIBtaxU4Cf7ZdjOki2nKRf
-	 D+zMPGNEEz6Ga0kRtU61ayVAupO/+bBB5CthrNRaPykqQqndDNAN3H4ZrxF3OZE2MD5QW
-	 ewmI+/a8hQnmt+XFMoeMlYWNW6OTfU67Nn87LBqJdjDP5AGGiS7amhvlHZAcMuq+mvQ==
+	t=1797444828;
+	b=mgb7/TO0c8TIOk5pbeUfB2ShG0L77a9BM352vJQAYhxYb1eKC3VNOvjIHssUuafNPHBj
+	 7YRIXLnRix2BJ4ynvBF2EigOudGt0G9clHDh2S0g4A9v2vYMMg2JxjAhyqXt5JwspOe++
+	 oMaAwH6JcYQUoZerp/FkAdnR3fMdmkxhHTrtkuEYFtjSMH2Ea2bh2gREXAdJ3Y427Is22
+	 xEP/evxUvUsWoVcT0jOfhWA3SXFHRZ4z/rBtMBlaXYfuPwfbkwJjpqFyJaZPJfXaZX93J
+	 YG5vnH7RgSl3+0p1Nd3fzp9myxZl0AcYLO0LaZWsFaFA6OoHIiWpvchjXmenP5DvIsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444828;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SnmcH22UP4a8gwK075ketyw41c2MLAUnaVry0tQaDYc=;
-	b=rQHIyQS1h1an2jKXq6QrtP841Quel38LgVIHgSrZVXRi8gx8421rsQeSy7BW0G/d/pX1
-	 mSYNbXu32rnFU0WoVsm+1mKuKL2oHO+UDk1ukXCHy99vIAXyzmUVaGfvI/4oWsGV8zpjf
-	 OfFMygZYVdN+szQESMeTgUcg4JXsA7XSZ6KuocnNf8gK5c7p00V1GH0Mm8i0lDQ6fDxua
-	 CdkVMKzs/HfVfX1XgIC9cDgbfTD6PtAqZAxe3nkA4Kf7t5vJ9R67v8Dl8X2dZDD/SnhEi
-	 tQ0pfONS6WMDSw2EdInIvNNeZ2wAWgHMPXRjmSyQHTamvibDVURmIlApyrZb3waT53g==
+	bh=TD19vh8ATKDXkdLF5fs5VUkn44ytV+zRrVq8DYyZc1A=;
+	b=WcYAT1hShiHtF0Vw5Q1o1nMPafFFXnCFiniV/evBWwu9aq2YJKo3I/vG+Y3pCi6eGU7Y
+	 TMLdWdkdzoSSSJHrJQGTm9bK6DzZ4VOUocJiHBimLG2OmAfj7GoEwmK9iyRsVCGL3kdPf
+	 AefSE5wqRr0DNx1MU9YVNPtCs0VzidsFGLZRyytf2/2f0si/WokTmdD77wqb2RhVv7k5D
+	 b9tx5jJjv2zUzmaDss+Dpv4C3p/V2fBeu618eI2pNxHzm2qq4TfTOPiiqvUfEWifA7TbU
+	 jsmvUQYl5q3kzEJ86kpfCkYk4NG8GFNQzHhmIAsfpkGAt8Ih7a8kVB7y8ddalOhg/6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lINQGZGh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jMsEeTRo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4445B606A33A;
-	Wed, 16 Dec 2026 18:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F00F606A333;
+	Wed, 16 Dec 2026 18:13:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lINQGZGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964921F00936;
-	Wed, 16 Dec 2026 18:13:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jMsEeTRo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C1BB1F00936;
+	Wed, 16 Dec 2026 18:13:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444825;
-	bh=SnmcH22UP4a8gwK075ketyw41c2MLAUnaVry0tQaDYc=;
+	s=korg; t=1797444828;
+	bh=TD19vh8ATKDXkdLF5fs5VUkn44ytV+zRrVq8DYyZc1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lINQGZGhNcp5BUafty2VzB7J7rWMCZUoenY3S1B67V+L+kM3pfdhNn4QRdMSW/JQY
-	 tdWaib1T9wUYwOyAZm9P+JIuufz1hMefT1eon+I1w8DmgHKIOzeBkr3kZ38tgbIm36
-	 skQkbxIvLyULLWlljz4Qqsw0oYS1lfClz+bABzEs=
+	b=jMsEeTRo4lv6Ma/Kf7S7UTX/v4vpIrx2de4GW6J2MDFpx729ibBfk+OKLlhq0yX/D
+	 QJQTAN/m2IfAsFzudnw0sAQZhH16mbQZmBE0EOogXjKmokOjlvs0Q0PPaeK/cZUT30
+	 qdbT3xgezDBC7ZPiIprs3JxMilFZIf+6bGbXuT+0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hengyu Liang <hengyul@cs.unc.edu>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.1 242/540] ext4: do not report inline conversion allocation failures as fs errors
-Date: Wed, 16 Dec 2026 15:48:19 +0100
-Message-ID: <20261216145252.942058371@linuxfoundation.org>
+	Daejun Park <daejun7.park@samsung.com>,
+	Jan Kara <jack@suse.cz>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.1 243/540] jbd2: dont start a fast commit while the journal is marked empty
+Date: Wed, 16 Dec 2026 15:48:20 +0100
+Message-ID: <20261216145252.965771574@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,50 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hengyu Liang <hengyul@cs.unc.edu>
+From: Daejun Park <daejun7.park@samsung.com>
 
-commit bbae5e26222e901ca412927ef8b4662e6586171a upstream.
+commit 543341eba8f4f2c6de0aa7b74b3c50dd2c5825b4 upstream.
 
-When truncate grows an inline-data file beyond its inline capacity,
-ext4_setattr() first calls ext4_convert_inline_data(). If the conversion
-fails, it jumps to err_out and passes the error to ext4_std_error().
+jbd2_journal_flush() checkpoints everything, and
+jbd2_mark_journal_empty() then writes the journal superblock with
+s_start == 0 and the fast commit feature cleared. It sets JBD2_FLUSHED
+so that the next commit writes the log tail and the feature back, but
+only jbd2_journal_commit_transaction() looks at that flag. A fast commit
+started before the next full commit writes its blocks while the
+superblock on disk still says the log is empty: jbd2_journal_recover()
+returns at once and the fast commit is never replayed.
 
-Allocating the first block can fail with -ENOSPC or -EDQUOT on a healthy
-filesystem. Reporting these as filesystem errors records an error in the
-superblock and, with errors=remount-ro, aborts the journal and rejects
-subsequent writes with -EROFS.
+On ext4 with -O fast_commit this happens after ext4_freeze(), and after
+a remount to read-only, which flushes the journal in
+ext4_mark_recovery_complete(), once the file system is read-write again.
+EXT4_IOC_CHECKPOINT and online resize flush it as well. An fsync that a
+fast commit handles after one of them is lost if the system crashes
+before the next full commit, which can be up to the commit interval
+later:
 
-For example, create a filesystem with inline_data,quota and mount it with
-usrquota,errors=remount-ro. Create a small inline file owned by a user with
-a 1 MiB block quota, then let that user fill the quota in a second file.
-Growing the inline file with ftruncate() returns EDQUOT, after which even
-root can no longer create a file.
+  mount -o commit=60 (-O fast_commit file system)
+  echo first > a; sync
+  fsfreeze -f; fsfreeze -u      # or: remount ro, then rw
+  write b; fsync b              # one fast commit, s_start still 0
+  crash (kill the VM), mount
+  b is missing
 
-Return conversion errors directly, as other callers of
-ext4_convert_inline_data() do. The conversion helper handles its own
-cleanup, and lower layers report metadata and journal errors.
+Refuse to start a fast commit while JBD2_FLUSHED is set, as is already
+done before the first full commit. ext4 then falls back to a full
+commit, which writes the log tail, and the fast commits after it are
+recovered again. fc_info counts the refused fast commit as ineligible,
+as it does for the existing check.
 
-Fixes: ed9356a30e59 ("ext4: convert inline data to extents when truncate exceeds inline size")
+Fixes: ff780b91efe9 ("jbd2: add fast commit machinery")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
-Link: https://patch.msgid.link/20261030025730.3965245-1-hengyul@cs.unc.edu
+Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261007-jbd2-fc-after-flush-v1-1-548bd91cd959@samsung.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/jbd2/journal.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -5606,7 +5606,7 @@ int ext4_setattr(struct user_namespace *
- 		    attr->ia_size > EXT4_I(inode)->i_inline_size) {
- 			error = ext4_convert_inline_data(inode);
- 			if (error)
--				goto err_out;
-+				return error;
- 		}
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -723,7 +723,8 @@ int jbd2_log_wait_commit(journal_t *jour
+  * it to complete. Returns 0 if a new fast commit was started. Returns -EALREADY
+  * if a fast commit is not needed, either because there's an already a commit
+  * going on or this tid has already been committed. Returns -EINVAL if no jbd2
+- * commit has yet been performed.
++ * commit has yet been performed, or none since the journal was last marked
++ * empty.
+  */
+ int jbd2_fc_begin_commit(journal_t *journal, tid_t tid)
+ {
+@@ -742,6 +743,16 @@ int jbd2_fc_begin_commit(journal_t *jour
+ 		return -EALREADY;
+ 	}
  
- 		if (shrink) {
++	/*
++	 * The log was emptied and the superblock on disk says so, which makes
++	 * recovery skip the fast commit area as well. Only a full commit
++	 * records the log tail again.
++	 */
++	if (journal->j_flags & JBD2_FLUSHED) {
++		write_unlock(&journal->j_state_lock);
++		return -EINVAL;
++	}
++
+ 	if (journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
+ 	    (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)) {
+ 		DEFINE_WAIT(wait);
 
 
