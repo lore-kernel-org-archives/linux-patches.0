@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444856;
-	b=VcetL2jKArGLn/1eD9bRRVQJbwSuGLkfCKP21SWCfNy+tXkbeEsLSTFhDpqn+kP7tvd/
-	 ImTI0d1dQvXPuWta+SKeMe5D6YpmFJ3Nt4dII+R+OhOyZCrige5FDrVot0QHaT8l2Gb8c
-	 fOkzQDlrkgOcpC8B9XLixGIshmvODfpR0Otbh0h+F8BmlFwB82qC1hs06sV4F3O955zWK
-	 3O22NAMtVNRV9roGQHezsC34hMMUfjuF00iFZNbhDysFNL7dgkruPIH5pR9idLJICg37f
-	 xPGor+GS+IGZcSiaE47E2S0PF2NmxQ9KXSt9qkcdH4n+SkMmTG8VYeBHfBaB1JN3LlQ==
+	t=1797444859;
+	b=O9GFx67TyBF3xFEAizkXhgBSkyzGuZ4AXpC0dzoBgIopRla49OTYJwcjxsFtIiFy10Sc
+	 4KbHup5+ro0Bjoq65/JERee+mXzb/UQCeeduu0rmzjlPIuj9MBmy62y4XTg71okvELtcg
+	 TKniy6xykKEK4Cam0n5gbHnZxYd9UMOVht2hmcO3OgVpzn86hKfdaAXKbMnszrGmWERZa
+	 V7bMoyjSEiSnsSH9dAv3WoRSug0peWjeHsACLFqdguFOL9xZWDpMujnaVx6qLZzbQw/ul
+	 n5UbBcKx1Fa9epnjW31SxcIQypDVcA2Mek1M0csE4mc4Gfc4RCDsK7W0wB1xEP67g3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444859;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ld4F2fzsH2XoZeuIX0xMHtpExd6OmBw38uRUsqkHIcI=;
-	b=NVHLbm02cYIlYLgyzA8liU0WJv4i9rKipZa8iPbeSNniIvYsmb3+IIEmxH0F2UL2VeFr
-	 SkIHpM4qzGWmsCuW4biYeCmGedhwg7fs2/uhnRtZ4zyC4I1hs8CYb3gLjo9S61yD9DEeG
-	 sB/3/+u6L9FmJHBAAa0qhJTxwzQuIgpAIReFK+TOnHAQeptiTOjd24FzfjzYcUXz3Z7JB
-	 1v5o9n8jYIzFwV0L/w790dxPtHjrwXf864AU7Ch7JjxpAQVrVJpu8rZYKZKd1hhh3IhCp
-	 83yxkzyHiCsj3gtqZr7HaLCtkSlAzCiazqnbKStGw6mL1ICMcs4orxsYwZ95TBySaTw==
+	bh=UldXios0yYqHnQFXYn+9enC5ugdSe9K3S3nZkmEiHB0=;
+	b=nKnuPjKJ1YU5ZDYYvKtodPGNqbG0GAaPXSzn8u95EmopMQpPrMGjtsdMCyZckmv1R7xj
+	 2PK123AxYHuxHcP9x56US+QLLhLlKfm+LpehK5NMPZvSeXESlFfUjQzkQXQiRmWzSgxNS
+	 YEfaaVvHJDPBAMziONg2mczoyiVwNbPpXqHpg0B8oHkaK5TBru/CqipwnpGBG1ebEa6+r
+	 JTtxDIJDcW4yp3B5338bpVxHAv2//MjKK4j/eTUpwN12GGUqjxkYq5F+A726jnfPueiKr
+	 q6zJztVPyoCrvezPbWH1MBs/j6t/fmHTKXaBuB/ZnFvyTnNBTCBy4sndsHaCdmI1HRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dtCwCsVv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEG5m3Pz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BEA9606A33A;
-	Wed, 16 Dec 2026 18:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E308606A327;
+	Wed, 16 Dec 2026 18:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dtCwCsVv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E05FA1F00936;
-	Wed, 16 Dec 2026 18:14:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEG5m3Pz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A41731F00936;
+	Wed, 16 Dec 2026 18:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444856;
-	bh=ld4F2fzsH2XoZeuIX0xMHtpExd6OmBw38uRUsqkHIcI=;
+	s=korg; t=1797444859;
+	bh=UldXios0yYqHnQFXYn+9enC5ugdSe9K3S3nZkmEiHB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dtCwCsVvP1q7hVTabLvg6pvm++A+A+nVfW1LJtrgpBneDUq9jz0ux1Nuyr/fTnNx+
-	 1QpWnEYJV7Sw1YKO1ReCGj+GC6p2PZ0K49r9jYi8ywDc872jOL5FC+E8CDqcOlQBnY
-	 vXJ97t1IatZJL/Yr557CNRmTJV1GtgaOSMRjdM1U=
+	b=vEG5m3PzW/x5Kb3MBw8mKPMMXffAce01RVPU01d3Ncwbx0cC38ixG/t7wtZL28b67
+	 E4ExXvzZnnFlvJHEnNw6iJtFoyhee1gbUGwH5l+lXXcBO+xUpnNURMr88amdUZg9Ml
+	 Q8+htuczSzmYbZw71CiOSfD0x0EgWuL9XhSEsA1k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Czerner <lukas@czerner.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.1 248/540] ext4: fix failed migrate freeing extent tree blocks
-Date: Wed, 16 Dec 2026 15:48:25 +0100
-Message-ID: <20261216145253.090782643@linuxfoundation.org>
+	lty <781735889@qq.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.1 257/540] ext4: propagate errors from fast commit create replay
+Date: Wed, 16 Dec 2026 15:48:34 +0100
+Message-ID: <20261216145253.320111331@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,111 +68,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lukas Czerner <lukas@czerner.cz>
+From: lty <781735889@qq.com>
 
-commit 6bda1a98b7ce2f88a0e206756999f608f8437722 upstream.
+commit 489b444770b16cfdde86e10c05766da976a57928 upstream.
 
-In case ext4_ext_swap_inode_data() fails it will clean up a failed
-migration by freeing the extent tree in the tmp_inode. However, in
-case we already copied the temporary inode's extent tree root into
-the original inode, the process has been functionally finished.
-The error case clean up calls free_ext_block() which will free those
-extent tree blocks while the original inode already points at them and
-the filesystem ends up with multiply claimed blocks.
+During fast-commit replay, ext4_fc_replay_create() can fail while
+looking up the parent directory, initializing a new directory, or
+dirtying the replayed inode.  The parent lookup error jumps to the
+cleanup path while ret is still zero.  Errors from ext4_init_new_dir()
+are explicitly converted to zero, and the return value from
+ext4_mark_inode_dirty() is ignored.
 
-Fix it by resetting the temporary inode's root to an empty tree right
-after copying i_data to the original inode, so free_ext_block() won't
-free the original inode extent tree blocks. Move temporary inode's
-i_blocks as well so eviction won't try to truncate metadata blocks the
-tmp_inode no longer owns.
+Consequently, replay can report success and mount the filesystem even
+though the directory creation was not completely replayed.  A failed
+parent lookup, for example, leaves an unconnected directory inode.
 
-Signed-off-by: Lukas Czerner <lukas@czerner.cz>
-Link: https://patch.msgid.link/20261025201803.3043712-2-lukas@czerner.cz
+Propagate these errors so journal recovery aborts rather than completing
+with inconsistent metadata.
+
+Tested with QEMU fast-commit directory replay and injected failures in
+the parent lookup, directory initialization, and inode dirtying paths.
+Before the change, recovery completed and e2fsck reported an unconnected
+directory inode or inconsistent inode metadata.  With the change, JBD2
+reports recovery failure and the mount fails in all three cases.
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Cc: stable@vger.kernel.org
+Signed-off-by: lty <781735889@qq.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/tencent_46A95D4281B70962D6EC1D523A85C448DC09@qq.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/ext4.h    |    1 +
- fs/ext4/extents.c |   11 ++++++++++-
- fs/ext4/migrate.c |   13 ++++++++++++-
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ fs/ext4/fast_commit.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -3736,6 +3736,7 @@ struct ext4_extent;
-  */
- #define EXT_MAX_BLOCKS	0xffffffff
- 
-+extern void ext4_ext_init_root(struct inode *inode);
- extern void ext4_ext_tree_init(handle_t *handle, struct inode *inode);
- extern int ext4_ext_index_trans_blocks(struct inode *inode, int extents);
- extern int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -866,7 +866,11 @@ ext4_ext_binsearch(struct inode *inode,
- 
- }
- 
--void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
-+/*
-+ * Initialize the extent tree of inode. This only changes the in-memory
-+ * inode, the caller has to mark the inode dirty.
-+ */
-+void ext4_ext_init_root(struct inode *inode)
- {
- 	struct ext4_extent_header *eh;
- 
-@@ -876,6 +880,11 @@ void ext4_ext_tree_init(handle_t *handle
- 	eh->eh_magic = EXT4_EXT_MAGIC;
- 	eh->eh_max = cpu_to_le16(ext4_ext_space_root(inode, 0));
- 	eh->eh_generation = 0;
-+}
-+
-+void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
-+{
-+	ext4_ext_init_root(inode);
- 	ext4_mark_inode_dirty(handle, inode);
- }
- 
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -321,6 +321,12 @@ static int ext4_ext_swap_inode_data(hand
- 	 */
- 	ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
- 	memcpy(ei->i_data, tmp_ei->i_data, sizeof(ei->i_data));
-+	/*
-+	 * The extent tree belongs to the inode now. Make tmp_inode's extent
-+	 * tree empty, so that cleaning up tmp_inode can't free the tree
-+	 * blocks, if we fail to finish the migration.
-+	 */
-+	ext4_ext_init_root(tmp_inode);
- 
- 	/*
- 	 * Update i_blocks with the new blocks that got
-@@ -330,10 +336,13 @@ static int ext4_ext_swap_inode_data(hand
- 	 * While converting to extents we need not
- 	 * update the original inode i_blocks for extent blocks
- 	 * via quota APIs. The quota update happened via tmp_inode already.
-+	 * Clear tmp_inode i_blocks to avoid truncating original data blocks
-+	 * in case we fail to finish the migration.
- 	 */
- 	spin_lock(&inode->i_lock);
- 	inode->i_blocks += tmp_inode->i_blocks;
- 	spin_unlock(&inode->i_lock);
-+	tmp_inode->i_blocks = 0;
- 	up_write(&EXT4_I(inode)->i_data_sem);
- 
- 	/*
-@@ -554,7 +563,9 @@ err_out:
- 		if (retval)
- 			/*
- 			 * if we fail to swap inode data free the extent
--			 * details of the tmp inode
-+			 * details of the tmp inode.  If the tree was already
-+			 * moved to the original inode, the tmp_inode has an
-+			 * empty tree and there is nothing to free.
- 			 */
- 			free_ext_block(handle, tmp_inode);
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -1705,12 +1705,12 @@ static int ext4_fc_replay_create(struct
+ 		dir = ext4_iget(sb, darg.parent_ino, EXT4_IGET_NORMAL);
+ 		if (IS_ERR(dir)) {
+ 			ext4_debug("Dir %d not found.", darg.ino);
++			ret = PTR_ERR(dir);
+ 			goto out;
+ 		}
+ 		ret = ext4_init_new_dir(NULL, dir, inode);
+ 		iput(dir);
+ 		if (ret) {
+-			ret = 0;
+ 			goto out;
+ 		}
  	}
+@@ -1718,7 +1718,7 @@ static int ext4_fc_replay_create(struct
+ 	if (ret)
+ 		goto out;
+ 	set_nlink(inode, 1);
+-	ext4_mark_inode_dirty(NULL, inode);
++	ret = ext4_mark_inode_dirty(NULL, inode);
+ out:
+ 	iput(inode);
+ 	return ret;
 
 
