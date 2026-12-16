@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441874;
-	b=T+t7KVYkhqijOE56d+Zk2PeeJtpPolS8hU1p5CRolFXt9Qhh1bHIzqY/Hkp3+sWb/jTu
-	 Y030McABNgJ+eJUT5jwp50yUY9eLTByHwzvvT00NUW1S92SkQQzr+SMeyNKUaABfqvYtK
-	 Gpl39UkEdZ0yQQT0XdH7LTUpcCnz2xgffpPaijCjuTggGG4IjGxA015npFobjcbYCmMlY
-	 +gBjdYRTpdI+2aUKQlV2VCSP01Y7tYCTp1wVe0jzwMUwM84JsoOMqSyqJJMHdm3Q+eYQm
-	 Bdaur9xIrJXOKbrEm08FTje/AY6usvGdS068yNclObTdZ+Ch72x6HTojou3onXxdxew==
+	t=1797441877;
+	b=1l5wN+6yc+GcqvrSAulxLz3QbdpxBXfwxe4fOxTiCc6ynGbCj9unXvDRTqTpNqfiy3oq
+	 S/u9G8zu7t1BHDrNYbjCXX1sZ9Kbw2+TUjhLPYcCIYsVrXqICv+t27prf59Dgo+yQv9Ot
+	 KiznOg9z80A/wOAh1zl73T6cZpenbEFcIAaq17Ff5JmKJfJIzZ3bvEr3sGFzenXmpyFq2
+	 3gfnYubk6q1e3c2kgFA8EOucycoXikv87ZaQ50qclT3lpIJvT6eVBCZqwB34qlNMFEGpQ
+	 OuMdkytBCrOby+WRtfyr541Xj/DtgVFD5na70k/4vPDmQmjzovjh4xtHteAff2TnCcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441874;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441877;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vXoo0oEOzf/VpO+jUF3PoDls/qpqS3WNH1LyYHtDJ2k=;
-	b=g6QbkdWjE+8WWUuLR2p62mMZZ0M6s8cKSN4LnA9q6UBcsJItW7u+WMZlkAiBPZAEJFZ6
-	 Hrdtpqec+LrA3nxxDJFIbww9jHKOG5KVzatilMv7TkJ3/IikFGkqnh8MURjQeS/sYHisg
-	 ln08ZWt4l1kD0ToopyNOBaDNDOS7TNHDVwMCnrbIqqHlUf0B7R4W9dZoxLW8vw+Gm8fJN
-	 Oy5O4/qSyI5qHpIZg+tdUYnE85PM/RTy55OwHPYdjmnTXmrI9TwsOa4IIRGmpbbkhF0tv
-	 k4IQdbMqA/o2c0oRs/vfhX5F3Hlx/TjotKIZkY0tBv5FWd2SA9jo8x5SaPYOSloXyMg==
+	bh=LlVUrEhPKhhNgKNEF3wL2RMXwzp2dtLA0X1PSC0UrfU=;
+	b=FO71hkivRxGagEzq/hnvcSzin8Wxezy0vf1RILLvJvKUgefY+mY5QQzKdVAd9gBspd9R
+	 zCxKouXs4q0IYNWp/XzAOkDj0v7ZaRtE3tcGFvUHG7hC6qChoOtc5zwfE/pTRAMZhpi63
+	 OzjXhqIURv3KUUbf+DkdQ0PIVCMKyAlNOBTM+J52Q/UJHMrcLQwjbZLlmVL0f+xmFovVO
+	 BmfTH500O7mbWS3kmUXe1a41SFMsG5LnO5Ne9KqHkFVD7K7goUzIkO+4gLKcJu1gWWd5f
+	 Xt102clc5oeZTxPENSaysLrg2C216eLeX+jTOiiU6hCcC1hmGv6UpvW676W3kKx0Vng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZR9MIGe2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wt87cU1H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A062B606A31D;
-	Wed, 16 Dec 2026 17:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 955EC606A31D;
+	Wed, 16 Dec 2026 17:24:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZR9MIGe2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E901D1F01562;
-	Wed, 16 Dec 2026 17:24:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wt87cU1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E00081F01568;
+	Wed, 16 Dec 2026 17:24:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441874;
-	bh=vXoo0oEOzf/VpO+jUF3PoDls/qpqS3WNH1LyYHtDJ2k=;
+	s=korg; t=1797441877;
+	bh=LlVUrEhPKhhNgKNEF3wL2RMXwzp2dtLA0X1PSC0UrfU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZR9MIGe2dY+/XYaBCQKdSCMpiuzuv/YoGaPz1e4jnqanBZaYvAh+smzA++bZ9KDLP
-	 5UbfkVKeQx5BgBvdASPi8leXpHfOCK+E/cngpvLy12EJk63ceRsSQ7W11zsjYo2aCA
-	 aAJo3isd15aVorqSm5g+bii2w8Xo2/NQVo/aR0pE=
+	b=wt87cU1H+r55pNf+X53FVdU6Hq2KROjDoEPzgOhNngHbcbZ2emX/3ySeQm3CKr8ZL
+	 hOLTnnleIkAkxsGLg5XKKZuzCZlvQazXZUYm8T+Kj/M6ffis52knBRckLmUqgF8EDi
+	 v+qAAQMsWIPBlzRpEB58ReRkofdp+3LkxTB7w6io=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Markus Klotzbuecher <mk@mkio.de>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH 6.12 579/747] spi: omap2-mcspi: lock the DMA request bit updates
-Date: Wed, 16 Dec 2026 15:50:49 +0100
-Message-ID: <20261216145321.296963958@linuxfoundation.org>
+	Orgad Shaneh <orgads@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>
+Subject: [PATCH 6.12 580/747] mtd: cfi_cmdset_0002: also clamp the write buffer of an x16 part strapped to x8
+Date: Wed, 16 Dec 2026 15:50:50 +0100
+Message-ID: <20261216145321.319880274@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,80 +67,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Markus Klotzbuecher <mk@mkio.de>
+From: Orgad Shaneh <orgads@gmail.com>
 
-commit a8e3a6453f2a83790fa29b462cd8079667912a18 upstream.
+commit e21e7d66b4ef880df7919d19269057cab08efb9c upstream.
 
-omap2_mcspi_set_dma_req() does an unlocked read-modify-write of the
-cached CHCONF value to set or clear DMAR/DMAW. On full-duplex DMA
-transfers the RX and TX completion callbacks both call it to clear
-their own bit. The callbacks are invoked from the per-channel dmaengine
-tasklets, which can run concurrently on different CPUs. One of them
-can then write back a stale copy that still has the other's bit set.
+Commit cfc5ebc9540e ("mtd: cfi_cmdset_0002: cap the write-buffer chunk
+at 256 bytes on an x8 device") limits a Write to Buffer to 256 bytes
+when cfi->device_type is CFI_DEVICETYPE_X8, because do_write_buffer()
+sends the word count as a single bus word and an 8-bit data lane
+truncates it.
 
-DMAR or DMAW then stays set in the cached value and is written back by
-every later CHCONF update. With a stale DMAR, the next PIO transfer
-times out waiting for RXS and the next RX DMA completes early.
+The M29EW that commit was written for is an x16 part strapped to x8.
+The probe reports it as
 
-Protect the read-modify-write in omap2_mcspi_set_dma_req() with a
-spinlock. All other CHCONF updates run in the transfer thread while no
-DMA callback is pending, so only this helper needs the lock.
+  phys_mapped_flash: Found 1 x16 devices at 0x0 in 8-bit bank.
+  Manufacturer ID 0x000089 Chip ID 0x00007e
 
-Tested on a TI AM625 with linux-stable 6.18 PREEMPT_RT, a device on
-McSPI2 CS1 at 50 MHz and four spidev transfers per cycle, the larger
-ones via DMA. An instrumented kernel that flags stale DMAR/DMAW on PIO
-entry reported more than 720 stale bit events and DMA transfer errors
-in 15 minutes without this change, and none over an 11.5 hour soak
-with it.
+so its device_type is CFI_DEVICETYPE_X16, the clamp does not apply, and
+every full 512-byte chunk still times out:
 
-Fixes: 53741ed8f0a3 ("spi: omap2-mcspi: add DMA engine support")
+  MTD do_write_buffer_wait(): software timeout, address:0x002203ff.
+
+What limits the count is the width of each device's data lane, not the
+part's type. Test that instead: map_bankwidth(map) / cfi_interleave(cfi)
+is 1 for an x8 part, for x8 parts interleaved on a wider bus, and for an
+x16 part in an 8-bit bank.
+
+On the board (Octeon CN6335, the same M29EW) writes of 1, 2, 32, 64 and
+256 bytes to an erased partition read back correctly and 512, 1024,
+2048 and 4096 failed with the timeout above; with this patch every size
+up to 64 KiB reads back correctly and the u-boot environment can be
+saved from Linux again.
+
+Fixes: cfc5ebc9540e ("mtd: cfi_cmdset_0002: cap the write-buffer chunk at 256 bytes on an x8 device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
-Link: https://patch.msgid.link/20261125161340.1218564-1-mk@mkio.de
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/spi/spi-omap2-mcspi.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/mtd/chips/cfi_cmdset_0002.c |   13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
---- a/drivers/spi/spi-omap2-mcspi.c
-+++ b/drivers/spi/spi-omap2-mcspi.c
-@@ -119,6 +119,8 @@ struct omap2_mcspi_regs {
+--- a/drivers/mtd/chips/cfi_cmdset_0002.c
++++ b/drivers/mtd/chips/cfi_cmdset_0002.c
+@@ -286,13 +286,14 @@ static void fixup_use_write_buffers(stru
  
- struct omap2_mcspi {
- 	struct completion	txdone;
-+	/* serializes the DMAR/DMAW read-modify-write of the cached chconf */
-+	spinlock_t		chconf_lock;
- 	struct spi_controller	*ctlr;
- 	/* Virtual base address of the controller */
- 	void __iomem		*base;
-@@ -206,8 +208,11 @@ static inline int mcspi_bytes_per_word(i
- static void omap2_mcspi_set_dma_req(const struct spi_device *spi,
- 		int is_read, int enable)
- {
-+	struct omap2_mcspi *mcspi = spi_controller_get_devdata(spi->controller);
-+	unsigned long flags;
- 	u32 l, rw;
- 
-+	spin_lock_irqsave(&mcspi->chconf_lock, flags);
- 	l = mcspi_cached_chconf0(spi);
- 
- 	if (is_read) /* 1 is read, 0 write */
-@@ -221,6 +226,7 @@ static void omap2_mcspi_set_dma_req(cons
- 		l &= ~rw;
- 
- 	mcspi_write_chconf0(spi, l);
-+	spin_unlock_irqrestore(&mcspi->chconf_lock, flags);
- }
- 
- static void omap2_mcspi_set_enable(const struct spi_device *spi, int enable)
-@@ -1631,6 +1637,7 @@ static int omap2_mcspi_probe(struct plat
- 	mcspi->base += regs_offset;
- 
- 	mcspi->dev = &pdev->dev;
-+	spin_lock_init(&mcspi->chconf_lock);
- 
- 	INIT_LIST_HEAD(&mcspi->ctx.cs);
- 
+ 	/*
+ 	 * The word count of the Write to Buffer command is a single bus
+-	 * word per device, so an x8 device can be told to program at most
+-	 * 256 bytes however large a buffer it advertises - including when
+-	 * several of them are interleaved on a wider bus, where CMD()
+-	 * replicates the count into each device's lane and it is truncated
+-	 * there.
++	 * word per device, so a device on an 8-bit data lane can be told
++	 * to program at most 256 bytes however large a buffer it
++	 * advertises: an x8 part, x8 parts interleaved on a wider bus
++	 * (CMD() replicates the count into each device's lane and it is
++	 * truncated there), and an x16 part strapped to x8, which the
++	 * probe reports as an x16 device in an 8-bit bank.
+ 	 */
+-	if (cfi->device_type == CFI_DEVICETYPE_X8 &&
++	if (map_bankwidth(map) / cfi_interleave(cfi) == 1 &&
+ 	    cfi->cfiq->MaxBufWriteSize > 8) {
+ 		cfi->cfiq->MaxBufWriteSize = 8;
+ 		mtd->writebufsize = cfi_interleave(cfi) <<
 
 
