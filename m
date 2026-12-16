@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436728;
-	b=XWskQ+vcN1pvkY+Iw2mSn5lhVvZU6SaSgMAuz6DIndLMfxFB7X709BLO0EnrO1eJQS5i
-	 Sj1Sgso28ZySFsiJsZtMP/RvvWYWY4RIcBwVieKP4VILejfk7u+9qe7lVnK3p0L3LGfYZ
-	 LWf6yYv6B9yPAyfoJ6qWbilIWRMBlqJR6llgJt41d6k10GwUIYOjpKePmNtbj7sFKYJUu
-	 efDWpn8t2rW0mFaLSQntYJ4oODn9z3TrcowNOQf0WfsoDFI20oggkwrjO4D2zUiiSQ6H+
-	 rltL/7eRNlAH9dowDfKCjGj5YOD6c3dLpmlWJuV+s47nywIuzHXyES+a/0rOZMeqbCw==
+	t=1797436731;
+	b=ON3tyksocLyZAGnmsehf9fm6ePpi12/1Prfx7mzfJC2t8nx9hW4a8P7FWHqLyNg6QvWX
+	 0gn0DKMJlIUm4zC4QgWVstBA1jGnmVR7oduaJq3BDSq2U+UifnIgmpHIxkpu5Mzrs0h6g
+	 d4WbeE5tO0sUu3U5pRXcxZS8YoTPkEX9NuterI828nEDq3eiYORmXeLpVAIfculJjPtEN
+	 E5FOWyT/Mv4tdzde0Zgq/89SerJhypcUbCKteIZu3BFCz9qaz3R1btP041Gnujv9WZJ/N
+	 2zNsDt61FNdcJM3uJE+1ItIh80CboM0lWMaV5rMJQhgjkUmlD+LXUr3qxk4R62q6YoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436731;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wlYucRdnbn2qNxHi2wO7hc9Hph6oFk2+4aUkW6UcBgs=;
-	b=Ubw33vkLA8UPEPjM+9RKmj6UYCm0W+uDKiFmg2WhohOWMoUmZHfnIl6zKPiCekkXI1nI
-	 o3p/q6IXsSXK9q5o/+VIbz4DQscjrblG5BYTxz6UUluZyiA3ktEImpogecoPfOfCAm0NM
-	 r8zgMQBclvgKz25fQwAmqpzj5i+hWlwetvy9GIoDRpM2Td9+ttDVCO06okP1RsekNn9Jp
-	 MZ4XQ7zGGhi1FuZ58rE15dBLQjIXO9fv+F0dbYAuKWTFc7ie8ItA5/Tn96IBbqD+uAuAj
-	 vKVjlUYvwOFa83LurUzoJm7cml4WPQc+p/WCRnxyyzWpLozlFi71VEotR0z6oki9Jrw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Avmm4UmJ7Y4F6KcMiVifHNaag5bPkm+yWrzeVYUFMws=;
+	b=dm+OG3As6qiri0FSozRyirIBOFtfNeEGFy9uSUwUXABcfM3s6jNAh8bzzfS5f8gptznD
+	 pyp8LJcX6plugQ3i7rS81yTo7u+lWPUATRaJlSo/hM/Dk7jk1uhWrXyFRfQ5R9hqEtNE/
+	 IcJ191vHnGVaw0eIbWN+7Z7qsGZEpJidsGehgNFEdUhfOvYPoqj7nGcollZo78kjxvdbp
+	 wIYhkjbasl54M/2I9UHZXLVKwSNYAMx+n/wvY5r8KghMjPBI8EyrsQ5aU7/TRsnp7C6v8
+	 2zslndHa3cOw9Wxkvj8H3i4xz1ECN2NvshqOG3gVM18jokcA9HlQC4yLuYmU3oXWhXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LhZ19LB6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IVyJxmXs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC70606A320;
-	Wed, 16 Dec 2026 15:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE58606A321;
+	Wed, 16 Dec 2026 15:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LhZ19LB6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30C8D1F01562;
-	Wed, 16 Dec 2026 15:58:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IVyJxmXs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1202E1F00936;
+	Wed, 16 Dec 2026 15:58:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436728;
-	bh=wlYucRdnbn2qNxHi2wO7hc9Hph6oFk2+4aUkW6UcBgs=;
+	s=korg; t=1797436731;
+	bh=Avmm4UmJ7Y4F6KcMiVifHNaag5bPkm+yWrzeVYUFMws=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LhZ19LB6ORfG45KhXsviaaZu/Dwi2cYSue808NaKCPGiewiF9H3RJi35PSVshOEjc
-	 UFvzNr+v6VIoaF7RtgPdCL8EY4sZ79kM9s5xxy+OHrLjTiU6gVHA3GUnkllthVusMy
-	 5tFrtX9fiI4p+WRCZiJW/i4Y3nk5/w7zY8v8RJgc=
+	b=IVyJxmXsJ349YPs6mEsjoEwbAiDb+N+21HzTTLBJUBhEco2xFgvj07rspcFcwTgdg
+	 VeNlnGu/4iSHb5qnpqMHXAQ+J2CrGBVTD9glvBszvIHMSfiHzzyehvoADPdM2eeDLU
+	 AeOj3cRy7hFL4ZnFzc4bWu7677zrEsqymMzNaC4M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Lee Seong Hyeon <ihopenre@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 037/986] ipv6: do not wait for a running gc in ip6_dst_gc()
-Date: Wed, 16 Dec 2026 15:38:16 +0100
-Message-ID: <20261216145330.428711487@linuxfoundation.org>
+Subject: [PATCH 6.18 038/986] smb: client: validate absolute native symlink targets before NT fixups
+Date: Wed, 16 Dec 2026 15:38:17 +0100
+Message-ID: <20261216145330.456841360@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,166 +64,88 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-[ Upstream commit 5584a17feee004afa77ffb0df938011d7239de87 ]
+commit 23c240d9509e15f72e4112fc95f0160ab32ec430 upstream.
 
-With more than net.ipv6.route.gc_thresh cached routes, CPUs that
-allocate an IPv6 route while the route garbage collector runs can stall
-for as many gc runs as there are CPUs waiting, with bottom halves
-disabled.
+With symlinkroot unset, an absolute target is copied without conversion
+to an NT drive path. Later code still assumes an NT prefix is present
+when modifying the target and calculating the print name length.
 
-While more than net.ipv6.route.gc_thresh cached routes exist,
-dst_alloc() calls ip6_dst_gc(), which starts a gc run, fib6_run_gc(),
-unless the last one ended less than gc_min_interval ago. A gc run holds
-fib6_gc_lock with bottom halves disabled, and sets ip6_rt_last_gc, the
-time at which the last gc run ended, only at its end. But ip6_dst_gc()
-tests ip6_rt_last_gc before it takes the lock, so each CPU that passes
-the test during a gc run spins for the lock and then starts a gc run of
-its own.
+For "/ab", this causes two failures: sym[5] and path[5] are written
+past their allocations, and plen -= 2 * poff subtracts an assumed
+8-byte prefix from a 6-byte UTF-16 target, wrapping u16 plen to 65534.
+That underflow causes another overflow: memcpy() copies 65534 bytes
+into a 24-byte buffer. A user with write access to a mounted share
+can trigger these bugs with default settings.
 
-Commit 2ac3ac8f86f2 ("ipv6: prevent fib6_run_gc() contention") in v3.11
-fixed this contention, which it reported as soft lockups on a
-high-traffic router with many processors, by having ip6_dst_gc() only
-try the lock unless the number of entries exceeded max_size. Commit
-14956643550f ("ipv6: slight optimization in ip6_dst_gc") in v3.16 made
-ip6_dst_gc() wait for the lock again in all cases, on the premise that
-the number of entries always exceeds max_size at that point. That does
-not hold once gc_min_interval has passed since the last gc run.
+Validate the NT drive prefix, including an ASCII drive letter, before
+accessing fixed offsets or subtracting the prefix length.
 
-The fix used here is to give ip6_dst_gc() a variant of fib6_run_gc(),
-fib6_try_run_gc(), which returns at once if another CPU holds
-fib6_gc_lock, and repeats the test of ip6_rt_last_gc under the lock.
-
-Found and fixed with an LLM; reproduced on an unmodified kernel with an
-LLM-generated reproducer in a 16-CPU KVM guest. Verified with the
-reproducer and IPv6 route selftests (fib_tests.sh, fib_nexthops.sh).
-
-Fixes: 14956643550f ("ipv6: slight optimization in ip6_dst_gc")
-Cc: <stable@vger.kernel.org> # 6.18.x: 12eddc685744: ipv6: annotate data-races around sysctl.ip6_rt_gc_interval
-Cc: <stable@vger.kernel.org> # 6.18.x
-Signed-off-by: Chris Mason <mason@kernel.org>
-[willemb: add lockdep_assert_held() and WRITE_ONCE() on ip6_rt_last_gc,
- expand commit message]
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261201015652.38202-1-willemb@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 3363da82e02f ("smb: client: fix native SMB symlink traversal")
+Assisted-by: Codex:gpt-5
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+[ Backport: sbflags local does not exist in 6.18, use cifs_sb_flags(cifs_sb). ]
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ip6_fib.h |  1 +
- net/ipv6/ip6_fib.c    | 44 +++++++++++++++++++++++++++++++++++--------
- net/ipv6/route.c      |  4 +++-
- 3 files changed, 40 insertions(+), 9 deletions(-)
+ fs/smb/client/reparse.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/ip6_fib.h b/include/net/ip6_fib.h
-index 9f8b6814a96a0..b3b77f46770c4 100644
---- a/include/net/ip6_fib.h
-+++ b/include/net/ip6_fib.h
-@@ -510,6 +510,7 @@ void inet6_rt_notify(int event, struct fib6_info *rt, struct nl_info *info,
- void fib6_age_exceptions(struct fib6_info *rt, struct fib6_gc_args *gc_args,
- 			 unsigned long now);
- void fib6_run_gc(unsigned long expires, struct net *net, bool force);
-+bool fib6_try_run_gc(struct net *net, int min_interval);
- void fib6_gc_cleanup(void);
+diff --git a/fs/smb/client/reparse.c b/fs/smb/client/reparse.c
+index 47c8413d9ed9d..05b9e84b47230 100644
+--- a/fs/smb/client/reparse.c
++++ b/fs/smb/client/reparse.c
+@@ -3,6 +3,7 @@
+  * Copyright (c) 2024 Paulo Alcantara <pc@manguebit.com>
+  */
  
- int fib6_init(void);
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 90e48c846b595..2acf01c49b313 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -2444,34 +2444,62 @@ static void fib6_gc_all(struct net *net, struct fib6_gc_args *gc_args)
- 	rcu_read_unlock();
- }
++#include <linux/ctype.h>
+ #include <linux/fs.h>
+ #include <linux/stat.h>
+ #include <linux/slab.h>
+@@ -157,15 +158,24 @@ static int create_native_symlink(const unsigned int xid, struct inode *inode,
+ 		convert_delimiter(sym, sep);
  
--void fib6_run_gc(unsigned long expires, struct net *net, bool force)
-+static void __fib6_run_gc(unsigned long expires, struct net *net)
- {
- 	struct fib6_gc_args gc_args;
- 	int ip6_rt_gc_interval;
- 	unsigned long now;
- 
--	if (force) {
--		spin_lock_bh(&net->ipv6.fib6_gc_lock);
--	} else if (!spin_trylock_bh(&net->ipv6.fib6_gc_lock)) {
--		mod_timer(&net->ipv6.ip6_fib_timer, jiffies + HZ);
--		return;
--	}
-+	lockdep_assert_held(&net->ipv6.fib6_gc_lock);
-+
- 	ip6_rt_gc_interval = READ_ONCE(net->ipv6.sysctl.ip6_rt_gc_interval);
- 	gc_args.timeout = expires ? (int)expires : ip6_rt_gc_interval;
- 	gc_args.more = 0;
- 
- 	fib6_gc_all(net, &gc_args);
- 	now = jiffies;
--	net->ipv6.ip6_rt_last_gc = now;
-+	WRITE_ONCE(net->ipv6.ip6_rt_last_gc, now);
- 
- 	if (gc_args.more)
- 		mod_timer(&net->ipv6.ip6_fib_timer,
- 			  round_jiffies(now + ip6_rt_gc_interval));
- 	else
- 		timer_delete(&net->ipv6.ip6_fib_timer);
-+}
-+
-+void fib6_run_gc(unsigned long expires, struct net *net, bool force)
-+{
-+	if (force) {
-+		spin_lock_bh(&net->ipv6.fib6_gc_lock);
-+	} else if (!spin_trylock_bh(&net->ipv6.fib6_gc_lock)) {
-+		mod_timer(&net->ipv6.ip6_fib_timer, jiffies + HZ);
-+		return;
+ 	/*
+-	 * For absolute NT symlinks it is required to pass also leading
+-	 * backslash and to not mangle NT object prefix "\\??\\" and not to
+-	 * mangle colon in drive letter. But cifs_convert_path_to_utf16()
+-	 * removes leading backslash and replaces '?' and ':'. So temporary
+-	 * mask these characters in NT object prefix by '_' and then change
+-	 * them back.
++	 * Absolute NT symlinks must retain the leading backslash, "\\??\\"
++	 * prefix and drive-letter colon. cifs_convert_path_to_utf16() strips
++	 * the leading backslash and maps '?' and ':', so temporarily mask
++	 * these characters with '_' and restore them after conversion.
++	 *
++	 * When symlinkroot is unset, sym comes directly from the caller.
++	 * Validate the complete "\\??\\X:" prefix before using fixed offsets
++	 * or subtracting the NT prefix length below. Require an ASCII drive
++	 * letter so the prefix occupies six characters in UTF-16 too.
+ 	 */
+-	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/')
++	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/') {
++		if (!strstarts(sym, "\\??\\") || !isascii(sym[4]) ||
++		    !isalpha(sym[4]) || sym[5] != ':') {
++			rc = -EINVAL;
++			goto out;
++		}
+ 		sym[0] = sym[1] = sym[2] = sym[5] = '_';
 +	}
-+
-+	__fib6_run_gc(expires, net);
- 	spin_unlock_bh(&net->ipv6.fib6_gc_lock);
- }
  
-+/* For ip6_dst_gc(): neither wait for a run on another CPU, nor make a run
-+ * before min_interval has passed since the last one. Only a run raises
-+ * ip6_rt_gc_expire. Returns true after a run.
-+ */
-+bool fib6_try_run_gc(struct net *net, int min_interval)
-+{
-+	bool run;
-+
-+	if (!spin_trylock_bh(&net->ipv6.fib6_gc_lock))
-+		return false;
-+
-+	run = !time_after(net->ipv6.ip6_rt_last_gc + min_interval, jiffies);
-+	if (run)
-+		__fib6_run_gc(atomic_inc_return(&net->ipv6.ip6_rt_gc_expire),
-+			      net);
-+	spin_unlock_bh(&net->ipv6.fib6_gc_lock);
-+
-+	return run;
-+}
-+
- static void fib6_gc_timer_cb(struct timer_list *t)
- {
- 	struct net *arg = timer_container_of(arg, t, ipv6.ip6_fib_timer);
-diff --git a/net/ipv6/route.c b/net/ipv6/route.c
-index 89aca902f9760..c3ddfc8569127 100644
---- a/net/ipv6/route.c
-+++ b/net/ipv6/route.c
-@@ -3370,7 +3370,9 @@ static void ip6_dst_gc(struct dst_ops *ops)
- 	if (time_after(rt_last_gc + rt_min_interval, jiffies))
- 		goto out;
- 
--	fib6_run_gc(atomic_inc_return(&net->ipv6.ip6_rt_gc_expire), net, true);
-+	if (!fib6_try_run_gc(net, rt_min_interval))
-+		goto out;
-+
- 	entries = dst_entries_get_slow(ops);
- 	if (entries < ops->gc_thresh)
- 		atomic_set(&net->ipv6.ip6_rt_gc_expire, rt_gc_timeout >> 1);
+ 	path = cifs_convert_path_to_utf16(sym, cifs_sb);
+ 	if (!path) {
 -- 
 2.53.0
 
