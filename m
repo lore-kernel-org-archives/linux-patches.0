@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433590;
-	b=CmvYutuVy1MzYhJHl0Bv/tZz2Nr8aku5WwATkPg/zzNxT4l/SBK+E82rfeqphMD/JSDf
-	 oxWzgBQFjnpXt2Bf7zP4VB6nC/ImTQT0jvpGi10Eg/1nlVuN05LWwwAQ9Raziz417aVz0
-	 dbye7YWV/cJRBA3v0o6c1AoSOix14wKoVqxYG30P/ZK2BY5nH6KufhXvBgNUd8QaBrmRY
-	 9iT97nJPWz4k5e+8wJonys/aI9vJIOUe1MzPdir5UOKLWR4usF0pzpvlbLFfmwYJ70bH8
-	 Hy9KJTiRvoU8Q63UKakKnLUNWhh6h9gYMhHZWK44P4FFBfOCBvzk8cYKLKcCXCSTkkg==
+	t=1797433593;
+	b=gGRcjiE3a0EpX9Q2t8RUJzAXEsYuOpxYWWtDiavpm4qY341pHaan33GR4sCJhOGEDBvy
+	 7IXbkKZgE3ojSlM3/Xe2MjO2hGX7XHDchmjBQksk8VuiFlmx0hqvvRqeiBm8UoDWKqqZz
+	 M4i63N0PAFgUEUM9ZCpxGhfkSBWqltyXGVIiAZjj7Gus4M4KpGKH3A/Z03Ut5Y3F/yEAO
+	 KzqzWnX0Hikvs3N6Yr9nYzhtGh5ZXxq+2wcRNsz3xFsUA+N4ayAeebAse0Pmgv3fB6C4i
+	 C0sHxr4vtvMvREFl6+8sVPFymYAVGJuD/Q60CSBGqLILyKqjE8T2YOE083oqqztbsjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433593;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zM0NpRXeyS/N/ab5kQl8gKl5b9JvekWxhMaYwlDqONA=;
-	b=C79ykbnmDR3VME3c68tOaA4gHXOqapY6/UXU1PKoqI0GqY7JsoVBbhL9wfJ1h8BBAhHN
-	 TVWb7kpc3GsiWIaW6jL1hGyBhmvXgamVbmrS5TdptQlhVDJvQiyyuJdvNVSTupoVWtG3i
-	 k4g2RiV1qTTp58eme3c4BcxtqgGdDJPOIqLzaUzwyhioIiTT6aGCU2fiWdiVSxz14vpcY
-	 D+KJ9Q4yP+P/g4fOYgUY+Dt9nlzO84LhnHfnTZRAkI3XjwONJxxlP2bftpaTm2C4K2Z7E
-	 T2fhmrHG+qJnL5B/SLF4jIXtyKE1YDwKsnBmnIQu9lI/G9iuEP7h/7iWy9Kmd4Abd9g==
+	bh=3oaPhW/49qRZ551Tl46sKPYEd+hNOYJxiSwG+/RW2Jk=;
+	b=XWCQ/f1Kpd3XA2PFCp2nRtZHKi6MMcJNZzKiWVzNdrpMvGrgEOJ7jtgTlyFFmXcffEbm
+	 1ZFWMMfB8pByvgRxoMtShL+G/zCQ8u5TAPfVkgmOnl6BjDh4y0xDX7YuCCijAlo+fKZu+
+	 wm0MdnU/3nVtL5FHW63cu/7HRDfZW6b0CyTBgkx3F2Z28p0/ne8ILMFvMVJeH78tFeUmY
+	 Ze7LtKMHuVj1Lpm/OWF9coWEfV0AGKd0nMVyk+TSn3N9E7+BDIH1cMJ3PrjWeOxL71oLf
+	 k6h++bO5+VtJ9VmwGylCsquHxzKeiWhOJgo5iaavciFT438XShW0ExGqwpWmgXZU1pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F8hUtbZM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KRbyxLR1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6765606A31D;
-	Wed, 16 Dec 2026 15:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA80A606A321;
+	Wed, 16 Dec 2026 15:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F8hUtbZM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EE041F00936;
-	Wed, 16 Dec 2026 15:06:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KRbyxLR1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 054E81F01562;
+	Wed, 16 Dec 2026 15:06:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433590;
-	bh=zM0NpRXeyS/N/ab5kQl8gKl5b9JvekWxhMaYwlDqONA=;
+	s=korg; t=1797433593;
+	bh=3oaPhW/49qRZ551Tl46sKPYEd+hNOYJxiSwG+/RW2Jk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F8hUtbZMtMGgJyz7cVWZrFOYdUqf/J1w8xVztwDZ04w9zD/8Np3isgjbGvP2HtRfE
-	 ParkHqvRRBSufj7Wf+uhgwuU2ykrwcCmf/oBAw4xmrj2m0Mf0RMQFRpJRl+5kT8lK4
-	 U1ifZFMI/iR7cDcLNp1896jYEGkPdfjThizUctbM=
+	b=KRbyxLR1422p/eCUSOrbbYzk6RiCM3LqelEE8LsYUZBA5jJuqTrfAzaS6wDBojA6H
+	 jfTOPyD+eEIMEsakip3TSiSkvtefNFYrzOeILRO62yTxv/NIy+c9GSUQEG1kLgBihL
+	 H4Sppr9pOwPvYm8LoMl0kS4n189jg80Ex+HVTgR0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Keegan Freyhof <keegan.freyhof@broadcom.com>,
-	Michael Chan <michael.chan@broadcom.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0260/1124] bnxt_en: Wait for the PF in bnxt_resume()
-Date: Wed, 16 Dec 2026 15:40:01 +0100
-Message-ID: <20261216145348.986801429@linuxfoundation.org>
+Subject: [PATCH 7.3 0243/1124] Bluetooth: hci_conn: Initialize the device before hash insertion
+Date: Wed, 16 Dec 2026 15:39:44 +0100
+Message-ID: <20261216145348.576508566@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,104 +68,204 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Keegan Freyhof <keegan.freyhof@broadcom.com>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit 5ab726ff726b76b12f0594657ca5f49ba74d3241 ]
+[ Upstream commit d9a1bd14caf5d235499319f7aee9e641c12d90a9 ]
 
-When bnxt_resume() is called on a VF with the PF running in the
-same kernel, the initial FW message may timeout if the PF has not
-been initialized.  Use the more appropriate bnxt_hwrm_poll() with
-the silent flag to suppress warning messages and loop up to 10 times
-if the error code warrants additional polling.  This initial polling
-is done without the rtnl_lock() to allow the PF running in the same
-kernel (which will also require the rtnl_lock) to finish its
-initialization.
+An hci_conn must have an initialized embedded device before an RCU
+reader can acquire a reference to it. __hci_conn_add() instead adds
+the connection to conn_hash before hci_conn_init_sysfs() calls
+device_initialize(). Holding hdev->lock during creation does not
+exclude hci_disconnect_all_sync(), which looks up the connection and
+calls hci_conn_get() under RCU without that lock.
 
-This fixes a failure found in the lab when running system hibernate
-on a BCM57608 NIC with 64 VFs created.  The FW version is 238.1.59.0.
+When a new incoming ACL request overlaps controller poweroff before
+the connection is registered in sysfs, the separate event and request
+workqueues can execute this sequence:
 
-bnxt_en 0000:23:08.5 eno4v5: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.5: PM: dpm_run_callback(): pci_pm_restore returns -19
-bnxt_en 0000:23:08.5: PM: failed to restore async: error -19
-bnxt_en 0000:23:08.3 eno4v3: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.4 eno4v4: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.7 eno4v7: hwrm req_type 0x0 seq id 0xb0 error 0xa
-bnxt_en 0000:23:08.3: PM: dpm_run_callback(): pci_pm_restore returns -19
-bnxt_en 0000:23:08.4: PM: dpm_run_callback(): pci_pm_restore returns -19
+1. The event worker holds hdev->lock and publishes a new connection
+   in __hci_conn_add(), before device_initialize().
+2. The request worker finds that connection under RCU, calls
+   hci_conn_get() and leaves its RCU read-side critical section.
+3. The event worker runs hci_conn_init_sysfs(), sets BT_CONNECT in
+   hci_conn_request_evt() and releases hdev->lock.
+4. The request worker calls hci_abort_conn_sync(), which acquires
+   hdev->lock and reaches hci_conn_failed(), hci_conn_del() and
+   hci_conn_del_sysfs() to delete the pending connection.
+5. After abort returns, the request worker calls hci_conn_put().
 
-Tested on dual-port BCM57608 with 64 VFs on each port.  The polling
-loop provides adequate margins.
+device_initialize() resets the kobject reference count to one,
+discarding the walker's premature get. If no other device references
+exist, deletion of the unregistered device drops that one reference
+and bt_link_release() frees the hci_conn. The walker's trailing put
+then accesses the freed kobject, as shown by the KASAN report below.
+The RCU grace period in hci_conn_hash_del() cannot preserve the walker
+after it has left its read-side critical section.
 
-Fixes: f65a2044a8c9 ("bnxt_en: Add suspend/resume callbacks.")
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Keegan Freyhof <keegan.freyhof@broadcom.com>
-Signed-off-by: Michael Chan <michael.chan@broadcom.com>
-Link: https://patch.msgid.link/20261110174943.2106347-3-michael.chan@broadcom.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Initialize the device before hci_conn_hash_add() publishes the
+connection. The existing RCU publication then makes the initialized
+device visible to readers, so the walker takes a valid reference that
+survives deletion until its matching put.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in kobject_put+0x4f3/0x610
+    Read of size 1 at addr ffff88811e6fcd2c by task kworker/u17:0/559
+
+    Workqueue: hci0 hci_cmd_sync_work
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     ? kobject_put+0x4f3/0x610
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __virt_addr_valid+0x20d/0x410
+     ? kobject_put+0x4f3/0x610
+     kasan_report+0xe0/0x110
+     ? kobject_put+0x4f3/0x610
+     ? hci_disconnect_all_sync.constprop.0+0xd8/0x520
+     kobject_put+0x4f3/0x610
+     ? hci_disconnect_all_sync.constprop.0+0xd8/0x520
+     put_device+0x24/0x30
+     hci_disconnect_all_sync.constprop.0+0x176/0x520
+     ? hci_disconnect_all_sync.constprop.0+0xcd/0x520
+     ? __pfx_hci_disconnect_all_sync.constprop.0+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     hci_set_powered_sync+0x48f/0x680
+     ? __pfx_hci_set_powered_sync+0x10/0x10
+     ? __pfx___mutex_unlock_slowpath+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     set_powered_sync+0xaa/0x150
+     hci_cmd_sync_work+0x1b3/0x450
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     process_one_work+0x908/0x19c0
+     ? __pfx_process_one_work+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? lock_is_held_type+0x8f/0x100
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     worker_thread+0x65c/0xe40
+     ? __pfx_worker_thread+0x10/0x10
+     kthread+0x34f/0x460
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork+0x659/0x940
+     ? __pfx_ret_from_fork+0x10/0x10
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __switch_to+0x74f/0xf80
+     ? __pfx_kthread+0x10/0x10
+     ret_from_fork_asm+0x1a/0x30
+     </TASK>
+
+    Allocated by task 561:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_kmalloc+0xaa/0xb0
+     __kmalloc_cache_noprof+0x251/0x610
+     __hci_conn_add+0x10c/0x1f70
+     hci_conn_add_unset+0x72/0x120
+     hci_conn_request_evt+0xb2b/0xd40
+     hci_event_packet+0x894/0xc70
+     hci_rx_work+0x367/0xf00
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    Freed by task 559:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kfree+0x307/0x580
+     bt_link_release+0x4a/0xb0
+     device_release+0xd7/0x280
+     kobject_put+0x1ad/0x610
+     put_device+0x24/0x30
+     hci_conn_del_sysfs+0x15d/0x190
+     hci_conn_del+0x684/0x1100
+     hci_abort_conn_sync+0x7d6/0xae0
+     hci_disconnect_all_sync.constprop.0+0x164/0x520
+     hci_set_powered_sync+0x48f/0x680
+     set_powered_sync+0xaa/0x150
+     hci_cmd_sync_work+0x1b3/0x450
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff88811e6fc000
+                                                                which
+                                belongs to the cache kmalloc-8k of size
+                                8192
+    The buggy address is located 3372 bytes inside of
+                                                                freed
+                                8192-byte region [ffff88811e6fc000,
+                                ffff88811e6fe000)
+
+    The buggy address belongs to the physical page:
+        page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
+    pfn:0x11e6f8
+    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
+    flags: 0x200000000000040(head|node=0|zone=2)
+    page_type: f5(slab)
+        raw: 0200000000000040 ffff888100043180 dead000000000122
+    0000000000000000
+        raw: 0000000000000000 0000000000020002 00000000f5000000
+    0000000000000000
+        head: 0200000000000040 ffff888100043180 dead000000000122
+    0000000000000000
+        head: 0000000000000000 0000000000020002 00000000f5000000
+    0000000000000000
+        head: 0200000000000003 fffffffffffffe01 00000000ffffffff
+    00000000ffffffff
+        head: 0000000000000000 0000000000000000 00000000ffffffff
+    0000000000000000
+    page dumped because: kasan: bad access detected
+
+    Memory state around the buggy address:
+     ffff88811e6fcc00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+     ffff88811e6fcc80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+    >ffff88811e6fcd00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+                                      ^
+     ffff88811e6fcd80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+     ffff88811e6fce00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+    ==================================================================
+
+Fixes: 94d9ba9f9888 ("Bluetooth: hci_sync: Fix UAF in hci_disconnect_all_sync")
+Assisted-by: LLM
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 37 ++++++++++++++++++++---
- 1 file changed, 33 insertions(+), 4 deletions(-)
+ net/bluetooth/hci_conn.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index d292d7273bc3c..9426cb5df9d33 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -17680,21 +17680,50 @@ static int bnxt_suspend(struct device *device)
- 	return rc;
+diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
+index d0729dcc703ce..449a5b5800297 100644
+--- a/net/bluetooth/hci_conn.c
++++ b/net/bluetooth/hci_conn.c
+@@ -1190,6 +1190,9 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type,
+ 
+ 	hci_dev_hold(hdev);
+ 
++	/* Initialize the device before publishing it to RCU readers. */
++	hci_conn_init_sysfs(conn);
++
+ 	hci_conn_hash_add(hdev, conn);
+ 
+ 	/* The SCO and eSCO connections will only be notified when their
+@@ -1201,7 +1204,6 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type,
+ 			hdev->notify(hdev, HCI_NOTIFY_CONN_ADD);
+ 	}
+ 
+-	hci_conn_init_sysfs(conn);
+ 	return conn;
  }
  
-+#define BNXT_RESUME_MAX_RETRY	10
-+
- static int bnxt_resume(struct device *device)
- {
- 	struct net_device *dev = dev_get_drvdata(device);
- 	struct bnxt *bp = netdev_priv(dev);
--	int rc = 0;
-+	int i, rc;
- 
--	rtnl_lock();
--	netdev_lock(dev);
- 	rc = pci_enable_device(bp->pdev);
- 	if (rc) {
- 		netdev_err(dev, "Cannot re-enable PCI device during resume, err = %d\n",
- 			   rc);
--		goto resume_exit;
-+		return rc;
- 	}
- 	pci_set_master(bp->pdev);
-+	if (BNXT_VF(bp)) {
-+		for (i = 0; i < BNXT_RESUME_MAX_RETRY; i++) {
-+			rc = bnxt_hwrm_poll(bp);
-+			if (rc != -EAGAIN && rc != -EBUSY && rc != -ECOMM)
-+				break;
-+
-+			/* Wait briefly for -EAGAIN (FW busy), a bit longer for
-+			 * -ECOMM (PF down) to allow the PF to fully initialize.
-+			 * For -EBUSY, the message typically has timed out, so
-+			 * try again immediately.
-+			 */
-+			if (i < BNXT_RESUME_MAX_RETRY - 1) {
-+				if (rc == -EAGAIN)
-+					msleep(250);
-+				else if (rc == -ECOMM)
-+					msleep(750);
-+			}
-+		}
-+		if (rc) {
-+			netdev_err(dev,
-+				   "Firmware not responding during resume, rc = %d\n",
-+				   rc);
-+			return -ENODEV;
-+		}
-+	}
-+
-+	rtnl_lock();
-+	netdev_lock(dev);
-+
- 	if (bnxt_hwrm_ver_get(bp)) {
- 		rc = -ENODEV;
- 		goto resume_exit;
 -- 
 2.53.0
 
