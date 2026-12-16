@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443524;
-	b=BepJLKKExOGZWew4a/OBPB3NvpBbTCFclaCQ+DHCjBimeXOIpaWU1brWLqfk5dgJzbSe
-	 G47SdEIdIopNscYNbEye4xvy9/2Vt6ZLSF1U/fL70fKvafwXspzZR2oBfJ8rO54Jzgys/
-	 /pkUjpWuzmIPXGEeNGfXJkyJcw8t2Uu0zClnGlRo9HL428KUU06nL44M5pVd6fMey92mb
-	 wbbeKw0MhOaKDlCEuXCl1kNIytvqhUhHBr+K2BAyx632Fimhah9/OFRcqLNLahg9akfha
-	 WlaRsWF9OKZJGbInyokDtIPWMROzG4F6z36Ukp4c2cCEg1io6ugbbD9SfnlMxtWAhSg==
+	t=1797443527;
+	b=BJXpnnNor9b8W+BwzoPqDtyrviQlDiIJZNYYyHHcRhekX3UlBmRc2G67RrqNhMEENL4M
+	 nyWhav5yhE2p4Eh/0tVUdS/ozaPPEIHrsQA6WQ4lCAubNzt4O6vA0CPCAhlfPLdC484ZY
+	 iCIxoX+Q2NDF2v7J5Bs1O2+UaAW/MrjFLr+0iCVEYcpYz+Xm58wqUEwmjJBHbmI2b6/CD
+	 wv5nQh5pSYXZ6EaZfjBJa3J3QA2jR+HnjI+7hr1zvqDTRUAS0pB9xjqbnQ7U2rH43Y8kQ
+	 SpCAOmTyRJwJZ9varT+PYeOwr+2y4g0kI8haIPM7eBCqM6Lj3yQOvsjlYpnTTCEDiBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z1kaw9wqAuYYxqFBtDqPhI7GGmOC1irIh3AgHL5ZsKg=;
-	b=fbb502TbqzGVPyt/qU2pWnbOALWIA7Ubf9wMwLF0glk8UpvTCPd/cv12O+0SaniMmqz4
-	 1Zzuw+BnjuBJv3oQ9DAK+z/5mhMB56Nf7PsocqVTCpn3I/vn2ADR8LOkRdbD3F8UKU8Wd
-	 cvtUJyeepb0Zm0ZGkAzGTqfZeSXHo3oTajDR9V5wZkkUFQLc0cn+OlpWUe1VHF/0OykVa
-	 HKR5/Pk+GuxDEKoJKK6wWqGMRTLO51imzE6Sm4x1hOJM2bstkgwC3K1Vm24+LbVHpsN8w
-	 awvE13QW3LMYhVwv834UAas0uJsedHSB0AYjYcai0ImMuCJuFmjMCfpLcpEedPhh+tA==
+	bh=0w02heMN5ABw7m/oyVvZug8pIBIMLeU/otBMuJ8rnIQ=;
+	b=UOmYQ9MZsp+cOarwdXrj4eVMoYh4c37AsTwL2Yzi1QGlbRS1z7n6nKckU5uUmfzbu5FV
+	 qzJWDETz143CXsBBYdvQXytthVuoHxIdb7wFcOYtH7Mqo8Z1uKu/MPiQzT7D5KVGPQehw
+	 qz2yg+RxeDrl7E5Mmk4NMeA1RAR+OjGOSOc68Tb7Z3SiEgJbXj/vz5Qr6zXMuUhxKYeR6
+	 Nd/Jp4EBEmvank0cdfxJf2DvuANiwBGW6/SgBoYGPZqtPkc9Q3tO866HFKVm4PUgaPxDg
+	 jKG1fCV12jhal89D6F5z7RnH1/S/45nQMlW34iJ3Y62BA0VZ0aNWaU3P3TXs4fVJVbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1z4lUhR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjFNeOur;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35603606B8F0;
-	Wed, 16 Dec 2026 17:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320AE606A698;
+	Wed, 16 Dec 2026 17:52:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m1z4lUhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 877331F00936;
-	Wed, 16 Dec 2026 17:52:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jjFNeOur
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A2991F01565;
+	Wed, 16 Dec 2026 17:52:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443524;
-	bh=Z1kaw9wqAuYYxqFBtDqPhI7GGmOC1irIh3AgHL5ZsKg=;
+	s=korg; t=1797443526;
+	bh=0w02heMN5ABw7m/oyVvZug8pIBIMLeU/otBMuJ8rnIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m1z4lUhRX1tUt1nl+DanECs8nnEs8CFQAt9K6Z0qazxhBj9448uUq2OUzdWuLqN+3
-	 wVr+garc9VqcpPoiTVu+lIEFACe/+bkV7u4x3/PqblWw6ZzKBV/Y3oN/R2lznG+ACX
-	 px9EaApx3OUjFuxsOjkhIl3U1lkIIwzNUd4iCFmg=
+	b=jjFNeOurhSqeTbkVOrrr1co7lqwVQchK8LDxT6MBCq7Za1EsMg6/vCQ+73QXc0YBL
+	 5AfoyYMbOWMl+DY7TZ3R2svzEBL1ZRSuaMh3FjOTj61Uj2DqzRT+sBHZd5EJ+FuyRk
+	 bcA077iX3Jsdn6rrC6ej+T6v7y8ckE6J8zMjhFgk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Justin Iurman <justin.iurman@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 417/631] net: remove __ from __skb_flow_get_ports()
-Date: Wed, 16 Dec 2026 15:49:53 +0100
-Message-ID: <20261216145305.096940124@linuxfoundation.org>
+Subject: [PATCH 6.6 418/631] ipv6: Implement limits on extension header parsing
+Date: Wed, 16 Dec 2026 15:49:54 +0100
+Message-ID: <20261216145305.121073637@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,95 +71,199 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+From: Daniel Borkmann <daniel@iogearbox.net>
 
-[ Upstream commit c52fd4f083cc634c57fc98fce36860e63f6bce2b ]
+[ Upstream commit 3744b0964d5267c0b651bcd8f8c25db6bf4ccbac ]
 
-Only one version of skb_flow_get_ports() exists after the previous commit,
-so let's remove the useless '__'.
+ipv6_{skip_exthdr,find_hdr}() and ip6_{tnl_parse_tlv_enc_lim,
+protocol_deliver_rcu}() iterate over IPv6 extension headers until they
+find a non-extension-header protocol or run out of packet data. The
+loops have no iteration counter, relying solely on the packet length
+to bound them. For a crafted packet with 8-byte extension headers
+filling a 64KB jumbogram, this means a worst case of up to ~8k
+iterations with a skb_header_pointer call each. ipv6_skip_exthdr(),
+for example, is used where it parses the inner quoted packet inside
+an incoming ICMPv6 error:
 
-Suggested-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Link: https://patch.msgid.link/20250221110941.2041629-3-nicolas.dichtel@6wind.com
+  - icmpv6_rcv
+    - checksum validation
+    - case ICMPV6_DEST_UNREACH
+      - icmpv6_notify
+        - pskb_may_pull()       <- pull inner IPv6 header
+        - ipv6_skip_exthdr()    <- iterates here
+        - pskb_may_pull()
+        - ipprot->err_handler() <- sk lookup
+
+The per-iteration cost of ipv6_skip_exthdr itself is generally
+light, but skb_header_pointer becomes more costly on reassembled
+packets: the first ~1232 bytes of the inner packet are in the skb's
+linear area, but the remaining ~63KB are in the frag_list where
+skb_copy_bits is needed to read data.
+
+Initially, the idea was to add a configurable limit via a new
+sysctl knob with default 8, in line with knobs from commit
+47d3d7ac656a ("ipv6: Implement limits on Hop-by-Hop and Destination
+options"), but two reasons eventually argued against it:
+
+- It adds to UAPI that needs to be maintained forever, and
+  upcoming work is restricting extension header ordering anyway,
+  leaving little reason for another sysctl knob
+- exthdrs_core.c is always built-in even when CONFIG_IPV6=n,
+  where struct net has no .ipv6 member, so the read site would
+  need an ifdef'd fallback to a constant anyway
+
+Therefore, just use a constant (IP6_MAX_EXT_HDRS_CNT). All four
+extension header walking functions are now bound by this limit.
+
+Note that the check in ip6_protocol_deliver_rcu() happens right
+before the goto resubmit, such that we don't have to have a test
+for ipv6_ext_hdr() in the fast-path.
+
+There's an ongoing IETF draft-iurman-6man-eh-occurrences to enforce
+IPv6 extension headers ordering and occurrence. The latter also
+discusses security implications. As per RFC8200 section 4.1, the
+occurrence rules for extension headers provide a practical upper
+bound which is 8. In order to be conservative, let's define
+IP6_MAX_EXT_HDRS_CNT as 12 to leave enough room for quirky setups.
+In the unlikely event that this is still not enough, then we might
+need to reconsider a sysctl.
+
+Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
+Link: https://patch.msgid.link/20260429154648.809751-1-daniel@iogearbox.net
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: f0c21f107b22 ("xfrm: fix selector matching for IPv6 atomic fragments")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c |  2 +-
- include/linux/skbuff.h          |  4 ++--
- net/core/flow_dissector.c       | 10 +++++-----
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ include/net/dropreason-core.h | 6 ++++++
+ include/net/ipv6.h            | 3 +++
+ net/ipv6/exthdrs_core.c       | 7 +++++++
+ net/ipv6/ip6_input.c          | 5 +++++
+ net/ipv6/ip6_tunnel.c         | 4 ++++
+ 5 files changed, 25 insertions(+)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 4334b56609344..3e2fc7b4fa76f 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -4141,7 +4141,7 @@ static bool bond_flow_ip(struct sk_buff *skb, struct flow_keys *fk, const void *
- 	}
+diff --git a/include/net/dropreason-core.h b/include/net/dropreason-core.h
+index 814227a08ee38..86b2d8bee1715 100644
+--- a/include/net/dropreason-core.h
++++ b/include/net/dropreason-core.h
+@@ -75,6 +75,7 @@
+ 	FN(FRAG_TOO_FAR)		\
+ 	FN(TCP_MINTTL)			\
+ 	FN(IPV6_BAD_EXTHDR)		\
++	FN(IPV6_TOO_MANY_EXTHDRS)	\
+ 	FN(IPV6_NDISC_FRAG)		\
+ 	FN(IPV6_NDISC_HOP_LIMIT)	\
+ 	FN(IPV6_NDISC_BAD_CODE)		\
+@@ -338,6 +339,11 @@ enum skb_drop_reason {
+ 	SKB_DROP_REASON_TCP_MINTTL,
+ 	/** @SKB_DROP_REASON_IPV6_BAD_EXTHDR: Bad IPv6 extension header. */
+ 	SKB_DROP_REASON_IPV6_BAD_EXTHDR,
++	/**
++	 * @SKB_DROP_REASON_IPV6_TOO_MANY_EXTHDRS: Number of IPv6 extension
++	 * headers in the packet exceeds IP6_MAX_EXT_HDRS_CNT.
++	 */
++	SKB_DROP_REASON_IPV6_TOO_MANY_EXTHDRS,
+ 	/** @SKB_DROP_REASON_IPV6_NDISC_FRAG: invalid frag (suppress_frag_ndisc). */
+ 	SKB_DROP_REASON_IPV6_NDISC_FRAG,
+ 	/** @SKB_DROP_REASON_IPV6_NDISC_HOP_LIMIT: invalid hop limit. */
+diff --git a/include/net/ipv6.h b/include/net/ipv6.h
+index 86b8a82071218..d622e05980c93 100644
+--- a/include/net/ipv6.h
++++ b/include/net/ipv6.h
+@@ -90,6 +90,9 @@ struct ip_tunnel_info;
+ #define IP6_DEFAULT_MAX_DST_OPTS_LEN	 INT_MAX /* No limit */
+ #define IP6_DEFAULT_MAX_HBH_OPTS_LEN	 INT_MAX /* No limit */
  
- 	if (l34 && *ip_proto >= 0)
--		fk->ports.ports = __skb_flow_get_ports(skb, *nhoff, *ip_proto, data, hlen);
-+		fk->ports.ports = skb_flow_get_ports(skb, *nhoff, *ip_proto, data, hlen);
- 
- 	return true;
- }
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index b998d392a2c2c..f06848ad79551 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -1506,8 +1506,8 @@ u32 __skb_get_hash_symmetric(const struct sk_buff *skb);
- u32 skb_get_poff(const struct sk_buff *skb);
- u32 __skb_get_poff(const struct sk_buff *skb, const void *data,
- 		   const struct flow_keys_basic *keys, int hlen);
--__be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
--			    const void *data, int hlen_proto);
-+__be32 skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
-+			  const void *data, int hlen_proto);
- 
- void skb_flow_dissector_init(struct flow_dissector *flow_dissector,
- 			     const struct flow_dissector_key *key,
-diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
-index 57fb95186238a..701d819013d76 100644
---- a/net/core/flow_dissector.c
-+++ b/net/core/flow_dissector.c
-@@ -106,7 +106,7 @@ int flow_dissector_bpf_prog_attach_check(struct net *net,
- #endif /* CONFIG_BPF_SYSCALL */
- 
- /**
-- * __skb_flow_get_ports - extract the upper layer ports and return them
-+ * skb_flow_get_ports - extract the upper layer ports and return them
-  * @skb: sk_buff to extract the ports from
-  * @thoff: transport header offset
-  * @ip_proto: protocol for which to get port offset
-@@ -116,8 +116,8 @@ int flow_dissector_bpf_prog_attach_check(struct net *net,
-  * The function will try to retrieve the ports at offset thoff + poff where poff
-  * is the protocol port offset returned from proto_ports_offset
-  */
--__be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
--			    const void *data, int hlen)
-+__be32 skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
-+			  const void *data, int hlen)
++/* Hard limit on traversed IPv6 extension headers */
++#define IP6_MAX_EXT_HDRS_CNT		 12
++
+ /*
+  *	Addr type
+  *	
+diff --git a/net/ipv6/exthdrs_core.c b/net/ipv6/exthdrs_core.c
+index f5b6e25580e83..764c694fb417a 100644
+--- a/net/ipv6/exthdrs_core.c
++++ b/net/ipv6/exthdrs_core.c
+@@ -73,6 +73,7 @@ int ipv6_skip_exthdr(const struct sk_buff *skb, int start, u8 *nexthdrp,
+ 		     __be16 *frag_offp)
  {
- 	int poff = proto_ports_offset(ip_proto);
+ 	u8 nexthdr = *nexthdrp;
++	int exthdr_cnt = 0;
  
-@@ -137,7 +137,7 @@ __be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
+ 	*frag_offp = 0;
  
- 	return 0;
- }
--EXPORT_SYMBOL(__skb_flow_get_ports);
-+EXPORT_SYMBOL(skb_flow_get_ports);
+@@ -82,6 +83,8 @@ int ipv6_skip_exthdr(const struct sk_buff *skb, int start, u8 *nexthdrp,
  
- static bool icmp_has_id(u8 type)
+ 		if (nexthdr == NEXTHDR_NONE)
+ 			return -1;
++		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
++			return -1;
+ 		hp = skb_header_pointer(skb, start, sizeof(_hdr), &_hdr);
+ 		if (!hp)
+ 			return -1;
+@@ -191,6 +194,7 @@ int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
  {
-@@ -846,7 +846,7 @@ __skb_flow_dissect_ports(const struct sk_buff *skb,
- 	if (!key_ports && !key_ports_range)
- 		return;
+ 	unsigned int start = skb_network_offset(skb) + sizeof(struct ipv6hdr);
+ 	u8 nexthdr = ipv6_hdr(skb)->nexthdr;
++	int exthdr_cnt = 0;
+ 	bool found;
  
--	ports = __skb_flow_get_ports(skb, nhoff, ip_proto, data, hlen);
-+	ports = skb_flow_get_ports(skb, nhoff, ip_proto, data, hlen);
+ 	if (fragoff)
+@@ -217,6 +221,9 @@ int ipv6_find_hdr(const struct sk_buff *skb, unsigned int *offset,
+ 			return -ENOENT;
+ 		}
  
- 	if (key_ports)
- 		key_ports->ports = ports;
++		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
++			return -EBADMSG;
++
+ 		hp = skb_header_pointer(skb, start, sizeof(_hdr), &_hdr);
+ 		if (!hp)
+ 			return -EBADMSG;
+diff --git a/net/ipv6/ip6_input.c b/net/ipv6/ip6_input.c
+index 70a7597152205..37888c161d3ea 100644
+--- a/net/ipv6/ip6_input.c
++++ b/net/ipv6/ip6_input.c
+@@ -363,6 +363,7 @@ INDIRECT_CALLABLE_DECLARE(int tcp_v6_rcv(struct sk_buff *));
+ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
+ 			      bool have_final)
+ {
++	int exthdr_cnt = IP6CB(skb)->flags & IP6SKB_HOPBYHOP ? 1 : 0;
+ 	const struct inet6_protocol *ipprot;
+ 	struct inet6_dev *idev;
+ 	unsigned int nhoff;
+@@ -451,6 +452,10 @@ void ip6_protocol_deliver_rcu(struct net *net, struct sk_buff *skb, int nexthdr,
+ 				nexthdr = ret;
+ 				goto resubmit_final;
+ 			} else {
++				if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT)) {
++					SKB_DR_SET(reason, IPV6_TOO_MANY_EXTHDRS);
++					goto discard;
++				}
+ 				goto resubmit;
+ 			}
+ 		} else if (ret == 0) {
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+index 0deea48700574..5e46c68070c76 100644
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -400,11 +400,15 @@ __u16 ip6_tnl_parse_tlv_enc_lim(struct sk_buff *skb, __u8 *raw)
+ 	unsigned int nhoff = raw - skb->data;
+ 	unsigned int off = nhoff + sizeof(*ipv6h);
+ 	u8 nexthdr = ipv6h->nexthdr;
++	int exthdr_cnt = 0;
+ 
+ 	while (ipv6_ext_hdr(nexthdr) && nexthdr != NEXTHDR_NONE) {
+ 		struct ipv6_opt_hdr *hdr;
+ 		u16 optlen;
+ 
++		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
++			break;
++
+ 		if (!pskb_may_pull(skb, off + sizeof(*hdr)))
+ 			break;
+ 
 -- 
 2.53.0
 
