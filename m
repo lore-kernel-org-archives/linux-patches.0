@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436731;
-	b=ON3tyksocLyZAGnmsehf9fm6ePpi12/1Prfx7mzfJC2t8nx9hW4a8P7FWHqLyNg6QvWX
-	 0gn0DKMJlIUm4zC4QgWVstBA1jGnmVR7oduaJq3BDSq2U+UifnIgmpHIxkpu5Mzrs0h6g
-	 d4WbeE5tO0sUu3U5pRXcxZS8YoTPkEX9NuterI828nEDq3eiYORmXeLpVAIfculJjPtEN
-	 E5FOWyT/Mv4tdzde0Zgq/89SerJhypcUbCKteIZu3BFCz9qaz3R1btP041Gnujv9WZJ/N
-	 2zNsDt61FNdcJM3uJE+1ItIh80CboM0lWMaV5rMJQhgjkUmlD+LXUr3qxk4R62q6YoQ==
+	t=1797436734;
+	b=Pmzvf3A64TvxUeZ025I+9692PO/zIPh9D72RbjudWS3OphCimdV3AWIpsKzq7tR840PO
+	 7Kbv5mwtqURS4e7kmUFWMXmACC7V2C86AB1PefYe2mhAMMajhw8eJL5IEuIRzK+IzmgzY
+	 zpAkLhMqP2IW2lmKcr//lU41PbCy6fw7ad+2HoRtYXW1J5sqPTUmDb+6128Y0cHQv8IoV
+	 AMcNIpgA1f4Wto5NLbfXZEg0v7/A0D5ZbHtRoJB/b2j+hooso3tukDtSfm27FsDQSYIE7
+	 UE/47u63RcLXGpY7QpNOZo0ENX7iJxrfRsS0m+3PFikmVGy3JgmcWI6NMgjaT0qMXCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436734;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Avmm4UmJ7Y4F6KcMiVifHNaag5bPkm+yWrzeVYUFMws=;
-	b=dm+OG3As6qiri0FSozRyirIBOFtfNeEGFy9uSUwUXABcfM3s6jNAh8bzzfS5f8gptznD
-	 pyp8LJcX6plugQ3i7rS81yTo7u+lWPUATRaJlSo/hM/Dk7jk1uhWrXyFRfQ5R9hqEtNE/
-	 IcJ191vHnGVaw0eIbWN+7Z7qsGZEpJidsGehgNFEdUhfOvYPoqj7nGcollZo78kjxvdbp
-	 wIYhkjbasl54M/2I9UHZXLVKwSNYAMx+n/wvY5r8KghMjPBI8EyrsQ5aU7/TRsnp7C6v8
-	 2zslndHa3cOw9Wxkvj8H3i4xz1ECN2NvshqOG3gVM18jokcA9HlQC4yLuYmU3oXWhXQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ThmkNCOKVdqGVXXkt8ekD113/11b+eeT+hVewCOKLlo=;
+	b=mPqnBiis30heeX9xu9Lh87Ew7QQOi7dYjUj0tMg1U3BkVcHRZaPAqlSDZYVb8XcO8L1q
+	 NKmpkUemhFEHorPp+FbdgIeKcUlFmlwbLAzUOXD0FWtscGPTaJfxOZkWV4C/05SKZscBk
+	 Ir6QpT4ihp3LHVIdXWRvhGqMKrV2si7YovcZaEdGvQsoetN4fBb2Dr4Vwl3jkM3+TJP9g
+	 SwEOewHUD3Alsl43fBZ7voXOFVZO/QqQ7UBt84yDa251Wlve3vvCAzpE6JvKJmKNIQ5pF
+	 JMea39yeY+kdXGIYKAOqCM39u5/leWAMn7n1uo9oH2/Zs2zcrEiP7htUzPMkkJ9802w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IVyJxmXs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C28zkDAY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE58606A321;
-	Wed, 16 Dec 2026 15:58:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF2F606A31D;
+	Wed, 16 Dec 2026 15:58:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IVyJxmXs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1202E1F00936;
-	Wed, 16 Dec 2026 15:58:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C28zkDAY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E9D1F00936;
+	Wed, 16 Dec 2026 15:58:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436731;
-	bh=Avmm4UmJ7Y4F6KcMiVifHNaag5bPkm+yWrzeVYUFMws=;
+	s=korg; t=1797436734;
+	bh=ThmkNCOKVdqGVXXkt8ekD113/11b+eeT+hVewCOKLlo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IVyJxmXsJ349YPs6mEsjoEwbAiDb+N+21HzTTLBJUBhEco2xFgvj07rspcFcwTgdg
-	 VeNlnGu/4iSHb5qnpqMHXAQ+J2CrGBVTD9glvBszvIHMSfiHzzyehvoADPdM2eeDLU
-	 AeOj3cRy7hFL4ZnFzc4bWu7677zrEsqymMzNaC4M=
+	b=C28zkDAYg0ayqwGzAAbkEUiKMyHwYZkaSl/AxG2vyrUgWg9J02fIoAVc79wBLQOEI
+	 SjsGZHZWBfsT4wzGbMAUFDmTIAPnlp/RYC9MBVu5Fd8BqsUQ++xngVFjoRGVCCrctE
+	 ur4FvgxdnvklwD3OtyrW11BTrVQTzteIXKF2cgKI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Nicholas Carlini <nicholas@carlini.com>,
 	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
+	Steve French <stfrench@microsoft.com>,
 	Lee Seong Hyeon <ihopenre@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 038/986] smb: client: validate absolute native symlink targets before NT fixups
-Date: Wed, 16 Dec 2026 15:38:17 +0100
-Message-ID: <20261216145330.456841360@linuxfoundation.org>
+Subject: [PATCH 6.18 039/986] ksmbd: fix share_conf UAF in tree_conn disconnect
+Date: Wed, 16 Dec 2026 15:38:18 +0100
+Message-ID: <20261216145330.482774035@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,88 +64,69 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+From: Nicholas Carlini <nicholas@carlini.com>
 
-commit 23c240d9509e15f72e4112fc95f0160ab32ec430 upstream.
+commit 5258572aa5fd5a7ed01b123b28241e0281b6fb9b upstream.
 
-With symlinkroot unset, an absolute target is copied without conversion
-to an NT drive path. Later code still assumes an NT prefix is present
-when modifying the target and calculating the print name length.
+__ksmbd_tree_conn_disconnect() drops the share_conf reference before
+checking tree_conn->refcount. When someone uses SMB3 multichannel and
+binds two connections to one session, a SESSION_LOGOFF on connection A
+calls ksmbd_conn_wait_idle(conn) which only drains connection A's
+request counter, not connection B's. This means there's a race condition:
+requests already dispatched on connection B hold tree_conn references via
+work->tcon. The disconnect path frees share_conf while those requests
+are still walking work->tcon->share_conf, causing a use-after-free.
 
-For "/ab", this causes two failures: sym[5] and path[5] are written
-past their allocations, and plen -= 2 * poff subtracts an assumed
-8-byte prefix from a 6-byte UTF-16 target, wrapping u16 plen to 65534.
-That underflow causes another overflow: memcpy() copies 65534 bytes
-into a 24-byte buffer. A user with write access to a mounted share
-can trigger these bugs with default settings.
+This fix combines the share_conf put with the tree_conn free so it
+only happens when the last reference is dropped.
 
-Validate the NT drive prefix, including an ASCII drive letter, before
-accessing fixed offsets or subtracting the prefix length.
-
-Fixes: 3363da82e02f ("smb: client: fix native SMB symlink traversal")
-Assisted-by: Codex:gpt-5
-Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ Backport: sbflags local does not exist in 6.18, use cifs_sb_flags(cifs_sb). ]
+Fixes: b39a1833cc4a ("ksmbd: fix use-after-free in ksmbd_tree_connect_put under concurrency")
+Signed-off-by: Nicholas Carlini <nicholas@carlini.com>
+Acked-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+[ Backport: drop the ksmbd_counter_dec() context that does not exist in 6.18.y. ]
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Lee Seong Hyeon <ihopenre@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/reparse.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ fs/smb/server/mgmt/tree_connect.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/fs/smb/client/reparse.c b/fs/smb/client/reparse.c
-index 47c8413d9ed9d..05b9e84b47230 100644
---- a/fs/smb/client/reparse.c
-+++ b/fs/smb/client/reparse.c
-@@ -3,6 +3,7 @@
-  * Copyright (c) 2024 Paulo Alcantara <pc@manguebit.com>
-  */
+diff --git a/fs/smb/server/mgmt/tree_connect.c b/fs/smb/server/mgmt/tree_connect.c
+index 6d8f3ebcbc53d..c769902ec5547 100644
+--- a/fs/smb/server/mgmt/tree_connect.c
++++ b/fs/smb/server/mgmt/tree_connect.c
+@@ -103,8 +103,10 @@ ksmbd_tree_conn_connect(struct ksmbd_work *work, const char *share_name)
  
-+#include <linux/ctype.h>
- #include <linux/fs.h>
- #include <linux/stat.h>
- #include <linux/slab.h>
-@@ -157,15 +158,24 @@ static int create_native_symlink(const unsigned int xid, struct inode *inode,
- 		convert_delimiter(sym, sep);
- 
- 	/*
--	 * For absolute NT symlinks it is required to pass also leading
--	 * backslash and to not mangle NT object prefix "\\??\\" and not to
--	 * mangle colon in drive letter. But cifs_convert_path_to_utf16()
--	 * removes leading backslash and replaces '?' and ':'. So temporary
--	 * mask these characters in NT object prefix by '_' and then change
--	 * them back.
-+	 * Absolute NT symlinks must retain the leading backslash, "\\??\\"
-+	 * prefix and drive-letter colon. cifs_convert_path_to_utf16() strips
-+	 * the leading backslash and maps '?' and ':', so temporarily mask
-+	 * these characters with '_' and restore them after conversion.
-+	 *
-+	 * When symlinkroot is unset, sym comes directly from the caller.
-+	 * Validate the complete "\\??\\X:" prefix before using fixed offsets
-+	 * or subtracting the NT prefix length below. Require an ASCII drive
-+	 * letter so the prefix occupies six characters in UTF-16 too.
- 	 */
--	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/')
-+	if (!(cifs_sb_flags(cifs_sb) & CIFS_MOUNT_POSIX_PATHS) && symname[0] == '/') {
-+		if (!strstarts(sym, "\\??\\") || !isascii(sym[4]) ||
-+		    !isalpha(sym[4]) || sym[5] != ':') {
-+			rc = -EINVAL;
-+			goto out;
-+		}
- 		sym[0] = sym[1] = sym[2] = sym[5] = '_';
+ void ksmbd_tree_connect_put(struct ksmbd_tree_connect *tcon)
+ {
+-	if (atomic_dec_and_test(&tcon->refcount))
++	if (atomic_dec_and_test(&tcon->refcount)) {
++		ksmbd_share_config_put(tcon->share_conf);
+ 		kfree(tcon);
 +	}
+ }
  
- 	path = cifs_convert_path_to_utf16(sym, cifs_sb);
- 	if (!path) {
+ static int __ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+@@ -114,9 +116,10 @@ static int __ksmbd_tree_conn_disconnect(struct ksmbd_session *sess,
+ 
+ 	ret = ksmbd_ipc_tree_disconnect_request(sess->id, tree_conn->id);
+ 	ksmbd_release_tree_conn_id(sess, tree_conn->id);
+-	ksmbd_share_config_put(tree_conn->share_conf);
+-	if (atomic_dec_and_test(&tree_conn->refcount))
++	if (atomic_dec_and_test(&tree_conn->refcount)) {
++		ksmbd_share_config_put(tree_conn->share_conf);
+ 		kfree(tree_conn);
++	}
+ 	return ret;
+ }
+ 
 -- 
 2.53.0
 
