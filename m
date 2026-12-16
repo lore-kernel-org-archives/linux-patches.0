@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439470;
-	b=OBC7s0OeC6uqfENBKm/1ttMOXY52q5ygt0t3R9EmFBM+KcVm6x0LJi8JEwjAonZsrY30
-	 aQDS4JVOe/p2cOs7e7Bj2Qd01IeU2SvY92PK04KiYeNsSN3+Vd2gg/iMP/bhfRCJzI21a
-	 9Gh8PulJfWp3Klqi2UUZpoY0lvtfoJzLxoF02BLLk8JO4+Xs8M0cbxJRijl+6K5IiDc3y
-	 jl0pleUbnSlu4djP5sxH3nY8nKkpYlWtX5Nvo3Mgvw4HpU+SYzxRrLSy2h5tOg7uFpfV5
-	 DBYgJFuQFBPYpewgvuA9CfwzMKCXPhPA4lGSw1qt4g0L0z5mPwCcbBz9uXaLTtX+Sxw==
+	t=1797439473;
+	b=oICKD7+p/Adiy0JnUnLUzNo/FCS/jzwB82yOqBcnqLaO6fOt3SQQ0NyLJzCp6gBufQiD
+	 cwK549GI8tw+Dw4A/Oot6nXEx852bbzQ+YXoCHByUMOWgICKXKw2zJIWkl2lYJE3RV8lX
+	 9W4ZDxDsLHkrReQa99/IDTf4FdomiijCmLsnmolwRR+VtJVljuC25hXnTTpAMKZXhmwNt
+	 n729Rdwl5Mwk/wtLiiHmvC4FPWfp1T2xKddBpgRDNvnaQiW/adEJDUZURP3yK1x1YN05I
+	 f4nFOC760FNSRiqJVHUshKbfao48gIGKA7if9nO0D6uyLWSOVYaYp5LUXK409tCh6IA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439470;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439473;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EHRUv6PokzZMfeAe7ybPFqZ3DjYZ+jcqmLwoI2ul+Mo=;
-	b=mgc1OKo0bHlXm5sjGVIJKGyJ3gfkExU0hLHiZZgT8Dm25aiSz6iu+KSVOW3vHLXt0Sgb
-	 pvmDA4wD9wSBvwfbIB0sFUEyaM+MMB0t6SNncrq/z7IT9LUqh2gVCoexwCs0nV7cRX55B
-	 SMyUy/5SuTubAxFLc5ZQJbKc90tAACak6i6FoLsyRH0Ys+LnRVKM0nDwEYtJw6U6l8Plk
-	 YJyiYIqrHxT4uAmVu3rRhQaofEpxjOTT7XuuNc6OgxxNy7jn5D4UR4can2BmscD5bj2CA
-	 cGbYIgxTnGM/6KV/tlzU3TYJC0WiJlUZWOVUWn4o539YjWPpvCJBHbvEzuWHb0yS5Zg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gnKh1FYTQXT9ByrUKJ9fJZKSkBlwTAa0ENO1Q3xnvvk=;
+	b=A+6vllO4d/gjGoR9QnV4CubW9bUpdEXCV9Uh4xxe8Ay6VG3AdJyJ88BpxCRBnGxgUu+y
+	 6FycimLE1hPAchUJDqINgN9sJ68r+BeNsRnzUFXz0KbpYg77y7T3HF8qQKhXUZWqm7uBM
+	 wL8uS5LVoo6n8KiIHGIq88EHkkXNKhIEdhhOkovxe8N3AdF3HrEDECNkdkYOAkiVQn+if
+	 Rm/igjqyqc92jO0NQ+aeiofxlcS5+wI0KUc0Nxj/Yzk2PllkMd106pxPbIIBlvfAJaDjA
+	 1Sl8XKvrMxy2YpPJQP6J3lVNlzHURH3Oh0o5s5PLJPpZpNWXJGM1+NXya2XrnseWXjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0soFSOQb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BxxaQ/Tm";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962C7606A31D;
-	Wed, 16 Dec 2026 16:44:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 566B4606A31D;
+	Wed, 16 Dec 2026 16:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0soFSOQb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A541F00936;
-	Wed, 16 Dec 2026 16:44:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BxxaQ/Tm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF74E1F00936;
+	Wed, 16 Dec 2026 16:44:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439470;
-	bh=EHRUv6PokzZMfeAe7ybPFqZ3DjYZ+jcqmLwoI2ul+Mo=;
+	s=korg; t=1797439473;
+	bh=gnKh1FYTQXT9ByrUKJ9fJZKSkBlwTAa0ENO1Q3xnvvk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0soFSOQbpiVMiaZ/UAYGG+IeUznkkTMyYaMirpjIBzNtkaRm5Y5qZtdX0K4H182aW
-	 Z7ulBTYdFEy7vvOJ/AzRV2fap/XexSoX0Z076oA9tkOGQbY2Dhl/+y/G5N/Ju7v3kH
-	 ukr+FyFBrFf9nv9kSBpIRbVZW2/XzwqI8WhHhV28=
+	b=BxxaQ/TmWVcVEs3kOf4btsHHAYYngINW6jE4ABkFHen4ko+ogXtSjGJ7lseFz/hdk
+	 Dl9NA1UlPmTBUJdXZImRPvb2T3IoSFl/Y+jRdqIMkrbVXZ+VT9TuJhX64iQHDwS0K7
+	 JDaL7V5lqwqVZtBI26hBF8Y/dqdG5hIoYTl1hzGo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Oros <poros@redhat.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 707/986] net: reset the mac header in __dev_direct_xmit()
-Date: Wed, 16 Dec 2026 15:49:26 +0100
-Message-ID: <20261216145345.855373918@linuxfoundation.org>
+	Kirk Swidowski <swidowski@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	"Harry Yoo (Meta)" <harry@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Subject: [PATCH 6.18 708/986] mm/rmap: avoid reusing batched TLB flush generations
+Date: Wed, 16 Dec 2026 15:49:27 +0100
+Message-ID: <20261216145345.880151211@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,62 +65,237 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jason Xing <kerneljasonxing@gmail.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
 
-commit 748d6366ed6bd93dd4e5d0023b285ecf056e9d04 upstream.
+commit 40e0fcedf9c39c3a4a0100323c101506b4206394 upstream.
 
-Compared to __dev_queue_xmit(), __dev_direct_xmit() is the only open
-gate for skbs whose mac_header might not be initialized. A few months
-ago commit c2707480cfbf ("net/packet: reset the MAC header on the
-packet-socket transmit path") solves the case where AF_PACKET skb can
-miss resetting mac header if a few conditions in packet_parse_headers()
-are not satisified and it will cause out-of-bounds access.
+mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
+counter into one atomic_t, and resets both once pending gets large.
+flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
+value it read before flushing.
 
-Similarly, Petr reported an issue about AF_XDP path where copy mode
-can also trigger the uninitialized mac header problem.
+If the counters get reset and reach that same value again while
+flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
+happened in the meantime are considered flushed. A later zap can then
+skip the flush and leave stale writable TLB entries behind.
 
-In reply to Petr's patch, Eric suggested to add the reset logic in a
-general layer to stop future issues like this happening instead of
-dealing with scattered cases one by one[1]. So anchor the mac header in
-__dev_direct_xmit() exactly as __dev_queue_xmit() does, before
-validate_xmit_skb_list() so that ndo_features_check() and the vlan helpers
-see it too.
+Use two separate counters, never reset pending, and let the flusher
+simply store the pending value it read before flushing. To keep pending
+from wrapping around to flushed, pull flushed to pending - 1 once
+pending is more than INT_MAX ahead.
 
-For callers that already reset the header the operation is idempotent.
+Preventing the wrapping is primarily required because
+try_to_unmap_flush() as called from migration and reclaim code does
+*not* go through flush_tlb_batched_pending(), as it does not iterate
+MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
+would be a problem.
 
-[1]: https://lore.kernel.org/all/CANn89i+aacS2PfaMXnimzGgbCLz-JSnqo6QyoS122Gf+kxya3w@mail.gmail.com/
+As the separate counters are no longer read atomically together, we must
+read "flushed" before "pending" (acquire/release), so a reader can never
+pair a just moved-forward "flushed" value with an older "pending" value.
 
-Fixes: 35fcde7f8deb ("xsk: support for Tx")
+We'll leave the barrier() between clearing the PTE and incrementing
+"pending" alone for now: it should be a smp_mb__before_atomic(), but
+existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
+TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
+barrier. This should be cleaned up or documented separately.
+
+As dup_mm() copies the counters using memcpy() while they can get
+updated concurrently, a newly forked child could end up with "flushed"
+being "pending + 1" and we could skip a later flush in the child. In
+theory, this might have been possible before (load tearing), but two
+separate counters make that easier to trigger. So let's just reset them to
+0 during fork(). Put it into the existing init_tlb_flush_pending() and
+rename the function to make the name better match the wider scope.
+
+Note: if a flusher stalls between reading "pending" and storing it,
+while "pending" advances by an exact multiple of 2^32, the counters
+could compare equal and we could miss a flush. The same applies to a
+writer that stalls while moving "flushed" forward.
+
+That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
+they cannot get preempted, and wrapping within the ~20s soft lockup and
+RCU stall timeouts would require more than 200 million batched unmaps
+per second on a single mm, which is impossible in practice. Even with
+PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
+refault churn while the stalled task stays off the CPU, which is highly
+unlikely and not a realistic attack vector.
+
+This effectively adds 4 bytes to mm_struct. However, on common 64-bit
+configs it fits into the existing padding, leaving the size unchanged.
+
+[ david: use atomic_t instead of atomic64_t, reset counters during fork(),
+         adjust description ]
+
+Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
 Cc: stable@vger.kernel.org
-Reported-by: Petr Oros <poros@redhat.com>
-Closes: https://lore.kernel.org/all/20260817153957.3177627-1-poros@redhat.com/
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: Björn Töpel <bjorn@kernel.org>
-Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
-Link: https://patch.msgid.link/20261201075731.36746-2-kerneljasonxing@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Reported-by: Kirk Swidowski <swidowski@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Link: https://patch.msgid.link/20261125-rmap-v2-1-0ba817662eac@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/dev.c |    2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/mm_inline.h |    6 +++
+ include/linux/mm_types.h  |    3 +
+ kernel/fork.c             |    2 -
+ mm/rmap.c                 |   72 ++++++++++++++++++++--------------------------
+ 4 files changed, 40 insertions(+), 43 deletions(-)
 
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -4939,6 +4939,8 @@ int __dev_direct_xmit(struct sk_buff *sk
- 		     !netif_carrier_ok(dev)))
- 		goto drop;
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -450,9 +450,13 @@ static inline bool anon_vma_name_eq(stru
  
-+	skb_reset_mac_header(skb);
+ void pfnmap_track_ctx_release(struct kref *ref);
+ 
+-static inline void init_tlb_flush_pending(struct mm_struct *mm)
++static inline void mm_init_tlb_flush(struct mm_struct *mm)
+ {
+ 	atomic_set(&mm->tlb_flush_pending, 0);
++#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
++	atomic_set(&mm->tlb_flush_batch_pending, 0);
++	atomic_set(&mm->tlb_flush_batch_flushed, 0);
++#endif
+ }
+ 
+ static inline void inc_tlb_flush_pending(struct mm_struct *mm)
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1189,7 +1189,8 @@ struct mm_struct {
+ 		atomic_t tlb_flush_pending;
+ #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+ 		/* See flush_tlb_batched_pending() */
+-		atomic_t tlb_flush_batched;
++		atomic_t tlb_flush_batch_pending;
++		atomic_t tlb_flush_batch_flushed;
+ #endif
+ 		struct uprobes_state uprobes_state;
+ #ifdef CONFIG_PREEMPT_RT
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1041,7 +1041,7 @@ static struct mm_struct *mm_init(struct
+ 	mm_pasid_init(mm);
+ 	RCU_INIT_POINTER(mm->exe_file, NULL);
+ 	mmu_notifier_subscriptions_init(mm);
+-	init_tlb_flush_pending(mm);
++	mm_init_tlb_flush(mm);
+ #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
+ 	mm->pmd_huge_pte = NULL;
+ #endif
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -667,22 +667,12 @@ void try_to_unmap_flush_dirty(void)
+ 		try_to_unmap_flush();
+ }
+ 
+-/*
+- * Bits 0-14 of mm->tlb_flush_batched record pending generations.
+- * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
+- */
+-#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
+-#define TLB_FLUSH_BATCH_PENDING_MASK			\
+-	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
+-#define TLB_FLUSH_BATCH_PENDING_LARGE			\
+-	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
+-
+ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+ 		unsigned long start, unsigned long end)
+ {
+ 	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
+-	int batch;
+ 	bool writable = pte_dirty(pteval);
++	unsigned int pending, flushed;
+ 
+ 	if (!pte_accessible(mm, pteval))
+ 		return;
+@@ -691,23 +681,21 @@ static void set_tlb_ubc_flush_pending(st
+ 	tlb_ubc->flush_required = true;
+ 
+ 	/*
+-	 * Ensure compiler does not re-order the setting of tlb_flush_batched
++	 * Ensure compiler does not re-order the pending count update
+ 	 * before the PTE is cleared.
+ 	 */
+ 	barrier();
+-	batch = atomic_read(&mm->tlb_flush_batched);
+-retry:
+-	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
+-		/*
+-		 * Prevent `pending' from catching up with `flushed' because of
+-		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
+-		 * `pending' becomes large.
+-		 */
+-		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
+-			goto retry;
+-	} else {
+-		atomic_inc(&mm->tlb_flush_batched);
+-	}
++	atomic_inc(&mm->tlb_flush_batch_pending);
 +
- 	skb = validate_xmit_skb_list(skb, dev, &again);
- 	if (skb != orig_skb)
- 		goto drop;
++	/*
++	 * If no flusher ran for a long time, "pending" could wrap around and
++	 * catch up with "flushed". Move "flushed" forward to prevent that.
++	 */
++	pending = atomic_read(&mm->tlb_flush_batch_pending);
++	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
++	if (unlikely(pending - flushed > INT_MAX))
++		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
++		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
+ 
+ 	/*
+ 	 * If the PTE was dirty then it's best to assume it's writable. The
+@@ -741,25 +729,29 @@ static bool should_defer_flush(struct mm
+  * if required. This will cost one additional flush per reclaim cycle paid
+  * by the first operation at risk such as mprotect and mumap.
+  *
+- * This must be called under the PTL so that an access to tlb_flush_batched
+- * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
++ * This must be called under the PTL so that an access to the batch counters
++ * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
+  * via the PTL.
+  */
+ void flush_tlb_batched_pending(struct mm_struct *mm)
+ {
+-	int batch = atomic_read(&mm->tlb_flush_batched);
+-	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
+-	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
+-
+-	if (pending != flushed) {
+-		flush_tlb_mm(mm);
+-		/*
+-		 * If the new TLB flushing is pending during flushing, leave
+-		 * mm->tlb_flush_batched as is, to avoid losing flushing.
+-		 */
+-		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
+-			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
+-	}
++	/*
++	 * Read flushed before pending. Pairs with atomic_set_release() in
++	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
++	 */
++	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
++	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
++
++	if (pending == flushed)
++		return;
++
++	flush_tlb_mm(mm);
++	/*
++	 * Only set "flushed" equal to "pending" after flushing the TLB.
++	 * Racing flushers that store an older value can only cause an extra
++	 * flush.
++	 */
++	atomic_set(&mm->tlb_flush_batch_flushed, pending);
+ }
+ #else
+ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
 
 
