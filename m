@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437884;
-	b=I6cvbPMFZgoxaUINMl9oGBVaen5vXIY3iPqis4vjPOGaisw+V70GpGD9YCZ/C3lLXpXK
-	 TQ7PiSoKFah0KVBAPEsNID0u14qXhfq/7Z5NLZ7NIWI5O73wdAIYwtWBiV7nMEQBlmCJD
-	 vMpC0So+ploiT6BwD65OtAM8oiva538QqhlgQJERLusGdq8P5buXFB7XcfZdD0ywXIi/2
-	 Y7ipCJ2BKg5lmO72c2QkEe5wMnPGt2BRecCRAV+RGF3KvK/q9QOcxY8/If0U/zzRIUjRn
-	 pnCj4DahEb0gn77733OeICXzMFUgcBVSJQ3UgraDo3+/DHiNh30n9NCr2/ugtke51CQ==
+	t=1797437887;
+	b=x2G8cm+a+s2ZczN42cy4mfQGsy4gA7hMTjrP2wCS+TVyCBmZvH29y+H7i9h0FssgbPIA
+	 F6E9wgvCu52I/2zK6komHhnZxXnMI8PLr0fBlzAp1Z7P+As3YaHBr2MhhKB3U6Gm7MYGv
+	 km4ji/9DAjhx5bCPJUkMV7VCCz+xZeALrsrvnoi5L6kplw24YaVmxSxyw2pkYltIYYCBZ
+	 s6CwUiUeZZFpHQiIs2uovMfooDIZXibRdqh5mEsKX0MGwKB1oXQ8yFt8CWdDwWHCnKpPY
+	 VO7jidbEHn2niHixtDOa5Aw0uVvDsIJklWYIddsDgddTSjXknnwUfcB/WsVm3evsIwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bcBqb6PnBhCIVzFv1hanPw8o4A9GEwsiwtz4hceOwlg=;
-	b=gZM9g8Sw8o3eNE/2lCpxq7WpziY+GVBlCbJ3islsqO7F5/4p9bB+OFER+r8rK7/WYolT
-	 JKxBoxHkJTaDuVFR47VftdzaUkDMOek7m4KJh4GulZFUYlDB1gFz0sDdoXXSeDCd/Yz0l
-	 sGuu5P8lZM1O9WBzshmPDkyafZtARZ/jh65F5fKGkLfGp/eanwFilwmLB3WFzFwDjXshz
-	 ckC14tag7T37lT5k9ukdnG9sXts+XJpdOT5QAEYHQ4BFHHdSDUA02vSDj0SXIP3R/JsrJ
-	 Lhbp0n2IXvUCY1SP2a2ItqEGaDyAkYB8seQZZwlJr3dyN/NdUSor3+gvrVNTC4/0qrw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ibj6fPMDDwWNKk6loeXcdicmrCIzkVB3sH2ienXBSMY=;
+	b=4cEJznNEQWvsjmdhb+mPyk2glfwoCfxwcyaJWbGRz1sgfEL5ZYIrbl/5bgbajfoIX/MT
+	 RJBmweHHK+y8H6wMN/zcBwcOWSGjdZlljBR6SjNrRuZq3DwMOnNXtGKZWsUPzY6SbW4IX
+	 KsVwYN8hba4gjffveXSOc1heIf4orqsN+879xuR8U0pfW1myfEz+4gTBZhl9X3Y3XOtb/
+	 VmoGjljy79ysiIGjRgZ+Lq0O+7AlY50EF2fVyra8F8J9ZWtCn5FlpiJBFFIPbyREw1o5N
+	 J1ODAZqrN+eEcUfvG8YdMrCdmwHIhHTEO4KmPA4K6oU4Dw/Vkc6fPCASoL5oqhpNYkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QEjWls5X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wEIUGW+0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C8B606A321;
-	Wed, 16 Dec 2026 16:18:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA72606A321;
+	Wed, 16 Dec 2026 16:18:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QEjWls5X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A6011F00936;
-	Wed, 16 Dec 2026 16:18:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wEIUGW+0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47DA61F00936;
+	Wed, 16 Dec 2026 16:18:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437884;
-	bh=bcBqb6PnBhCIVzFv1hanPw8o4A9GEwsiwtz4hceOwlg=;
+	s=korg; t=1797437886;
+	bh=Ibj6fPMDDwWNKk6loeXcdicmrCIzkVB3sH2ienXBSMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QEjWls5XgXGsM7ru1MSij/5wTfXUd4WdfnGuJTxfzDxYQsv7h+MKKZjS8uppGqKq0
-	 2+03JVnWsmJgQEFs8uuQ4hvUfMM9U6ye7EetbVNCZHjIrILcUqtd8wQKxWmKmkkaCi
-	 vJm4bt/eJD/c33vh8+o1Q59fxWxPn/Ax6xsCM98k=
+	b=wEIUGW+0m5VC6HbZahGUewznhbk4MlMTW8WTrKstDH0oWOJwNjCcczhlhm2cAmIuD
+	 tON3gfwdDsOs9JdBiU3iBoRJeF1N//zedSj5awK+ca1w762Q1qLQZXQMVmYb5sheMD
+	 QuRLu+JvKRzaeHJcLxB0cRlw9fFi0vzHesr9hkZs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Lee Shawn C <shawn.c.lee@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Lorenzo Golluscio <gollusciolorenzo@gmail.com>,
+	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 106/986] drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
-Date: Wed, 16 Dec 2026 15:39:25 +0100
-Message-ID: <20261216145332.166436803@linuxfoundation.org>
+Subject: [PATCH 6.18 107/986] ASoC: qcom: audioreach: Fix payload_size in audioreach_shmem_set_media_format()
+Date: Wed, 16 Dec 2026 15:39:26 +0100
+Message-ID: <20261216145332.189016688@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,63 +63,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Lee Shawn C <shawn.c.lee@intel.com>
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-[ Upstream commit 9090dc915f4ce7fb531a305c823749d86f1dd329 ]
+[ Upstream commit 394e1d6c5edeb9c48c7e550202c732763c061ccd ]
 
-eDP 1.5 Figure 5-8 shows the CDS period as 2 x t2, which is also
-the default of DPCD 0x116 bit 3. Use it in the wake time
-calculation instead of 1 x t2.
+In audioreach_shmem_set_media_format(), payload_size includes
+APM_MODULE_PARAM_DATA_SIZE and 8-byte alignment padding from
+APM_SHMEM_FMT_CFG_PSIZE(num_channels). While param_data->param_size
+subtracts APM_MODULE_PARAM_DATA_SIZE, header->payload_size sets
+payload_size - sizeof(*header), leaving APM_MODULE_PARAM_DATA_SIZE and
+alignment padding in the inner media format length so it exceeds
+param_data->param_size.
 
-This fixes panel flickering seen on some panels when Panel Replay
-is enabled.
+Compute header->payload_size with struct_size(cfg, channel_mapping,
+num_channels) so it matches the exact PCM media format payload size.
 
-v2: Add Fixes tag
-v3: Update commit message
-
-Fixes: da6a9836ac09 ("drm/i915/psr: Calculate aux less wake time")
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Link: https://patch.msgid.link/20261203103822.585716-1-shawn.c.lee@intel.com
-(cherry picked from commit 0f1447018365f7ef05feebcf2b7163113dae5193)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Fixes: 25ab80db6b13 ("ASoC: qdsp6: audioreach: add module configuration command helpers")
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reviewed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261206-audioreach-shmem-payload-size-v1-1-9a61f46e9bb2@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/qcom/qdsp6/audioreach.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index 2aed3861d8edd..232a19cec34b8 100644
---- a/drivers/gpu/drm/i915/display/intel_alpm.c
-+++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -106,7 +106,7 @@ static int get_lfps_half_cycle_clocks(const struct intel_crtc_state *crtc_state)
-  * The tLFPS_Period, Max term is 800ns
-  * The tSilence, Max term is 180ns
-  * The tPHY Establishment (a.k.a. t1) term is 50us
-- * The tCDS term is 1 or 2 times t2
-+ * The tCDS term is 2 times t2, it can be configurable
-  * t2 = Number ML_PHY_LOCK * tML_PHY_LOCK
-  * Number ML_PHY_LOCK = ( 7 + CEILING( 6.5us / tML_PHY_LOCK ) + 1)
-  * Rounding up the 6.5us padding to the next ML_PHY_LOCK boundary and
-@@ -125,7 +125,7 @@ static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state *crtc_s
- 	int tml_phy_lock = 1000 * 1000 * tps4 / crtc_state->port_clock;
- 	int num_ml_phy_lock = 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
- 	int t2 = num_ml_phy_lock * tml_phy_lock;
--	int tcds = 1 * t2;
-+	int tcds = 2 * t2;
+diff --git a/sound/soc/qcom/qdsp6/audioreach.c b/sound/soc/qcom/qdsp6/audioreach.c
+index 8c15856543ad0..c5cf20783a023 100644
+--- a/sound/soc/qcom/qdsp6/audioreach.c
++++ b/sound/soc/qcom/qdsp6/audioreach.c
+@@ -1193,12 +1193,12 @@ static int audioreach_shmem_set_media_format(struct q6apm_graph *graph,
  
- 	return DIV_ROUND_UP(tphy2_p2_to_p0 + get_lfps_cycle_time(crtc_state) +
- 			    SILENCE_PERIOD_TIME + t1 + tcds, 1000);
+ 	header = p;
+ 	if (mcfg->fmt == SND_AUDIOCODEC_PCM) {
+-		header->data_format = DATA_FORMAT_FIXED_POINT;
+-		header->fmt_id =  MEDIA_FMT_ID_PCM;
+-		header->payload_size = payload_size - sizeof(*header);
+-
+ 		p = p + sizeof(*header);
+ 		cfg = p;
++
++		header->data_format = DATA_FORMAT_FIXED_POINT;
++		header->fmt_id = MEDIA_FMT_ID_PCM;
++		header->payload_size = struct_size(cfg, channel_mapping, num_channels);
+ 		cfg->sample_rate = mcfg->sample_rate;
+ 		cfg->bit_width = mcfg->bit_width;
+ 		cfg->alignment = PCM_LSB_ALIGNED;
 -- 
 2.53.0
 
