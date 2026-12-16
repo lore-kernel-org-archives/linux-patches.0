@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442411;
-	b=MxD00MhRbs0dlzloBliO3wCEmACpadGgXhYJwH8DT2A8Slf59dBe+/p7K9gfaKxhu9No
-	 kW3FlqDcS106yhuohRYUkKL3tbTtfMu85xA9IH47AyzyxJ32KSzBre91CLeGUIF09f+rP
-	 FNf2Xm0ZCO8Yvia5g0bUx91YSPQuSZlTA5xdHfTfMKctUrwu9G2i0SuyGE+LpxhxQh/xw
-	 Zi7VlWdoRBfQ01EyfVfFSM33+iIXCvhUgSd3C/1J0FRZapg30y8r/rcCU1xvne4WG89+F
-	 VqhCV3yzgaGgukccYfkjL3xOMQdOm5TSpJR/vEA8ECFrPUSmENNl7HLNvQqHrGI71kw==
+	t=1797442413;
+	b=BCbPZ/nrmpMz2mjh+Akjsgpfo8/EkB00b10fBpxznRsE5OFZE7fLq3Im7K6wPStJKamd
+	 /3X3R0Pk6fVjPWj1SOvHw1o7W3VDXhU2JF2rbw01wb4VSVKSVV+W5ip0QOkb9SJqKvoTY
+	 j+xXRQeplvxeWTA+XXkcXWLarLzb5qcvCuq0qO6+0LaG45Cs7G6XsqozCLSQhgawT8K/z
+	 2HwhY5bh0Ww+Lu3z8u3kJYtR0TFD+r1yuT6VARyGSZuzyNvNwekL3G7NZXDBmIEwM6Q6d
+	 4L60hHXUIerLHIUeGz5aBIcQ7M+bv8ra9sVXqIySTk1FLM6rBOr+by2yYTF316QqChQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442413;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VmoFcYJdq1kG7evq2+qO8g8j4n16RzRvNzfc8CQ0iK0=;
-	b=Hx5PzEMa5TAyDM34exegeB6QnxRPwUZn0BVsLF720u897dD/13t5NXL2Hmm3+s0u9AGL
-	 O04geaj2bUhvV8b6OqXJ0oe3XiTXlWKBnDuVkBB38wMfR0j+0oLSnP8Ln3Z2yx5++o4R3
-	 VbcVvyBALh0BDsocVyHE5cqlEQJTsEOWdb8Im5E6QVgpL27tZpgp24+oWTv6UTYpmiKdg
-	 e/pBcBoYu4Xnt1ILDzps7cfEhIvv1Ujv5u+nN9yKBwXO+iXwJMD6P8AvIuHh33KqeAuzF
-	 2eWCvh8i1Bq8x7dExLSlhsvTcHwyAFaZ78Rl0/Qd2V2jQrClPMvqL9S4B3kDtITsAiA==
+	bh=OMTRgQQ4nUJ4sQs6z7y35FFPFhLrVwQwjOtgPGJuByU=;
+	b=XFH5VRYETeE5GmtNDmLp1KwIyiK79Kh7H2j4NQxQCU+c5Ba8n70g6YI3djSt0o7jC7MT
+	 76+aDJ3fcJVEGU70evNQcLxbpNFWyURFkccOGYrIjcptkGddg7fiBbu8UfiGqJzUJkrSZ
+	 YLJH5Rz0KXI1MWvfvBrlah8MTpLubvYhGbEbQ2qumjMaiqtlfWPOOuqkK3VEsamj8fvb/
+	 qfKf/6GmJO5hUAshz9NPPI9xXGfrv6gT/uLog5AKTnozpVl7AvPc5vMllZHeDR4KwuZIN
+	 immWvAFXBC0pBr11//WHQGUZo6XstKX3x/UwwegoO75sWxAogyztF+ZoncpGcpvYpTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HdAZNTYK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HsbIzzrp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF8A606A31D;
-	Wed, 16 Dec 2026 17:33:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF99D606A31D;
+	Wed, 16 Dec 2026 17:33:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HdAZNTYK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FA5F1F00936;
-	Wed, 16 Dec 2026 17:33:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HsbIzzrp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C68C1F00936;
+	Wed, 16 Dec 2026 17:33:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442410;
-	bh=VmoFcYJdq1kG7evq2+qO8g8j4n16RzRvNzfc8CQ0iK0=;
+	s=korg; t=1797442413;
+	bh=OMTRgQQ4nUJ4sQs6z7y35FFPFhLrVwQwjOtgPGJuByU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HdAZNTYKKuWAPRaykPr0wn3fz/X0gAXBzOPUsLcNU/UjnXEIbgnOhIFtUoEZs3NQG
-	 K3hgd3iXqR8D4eOxcV7FK/9HXzEbp0UsbGgn12NCdVJUy+6kzVuLrKORseSJVJe5qS
-	 +U/B0YY0E+SYSz2jPxceWFxtplTbvFmM8wWSDQJk=
+	b=HsbIzzrptkxR+9HeB7vu2loJ4874mzDl3Cq1/BKcwbpBRKVjdYYAzaFa3wNxg6Q9N
+	 do21gzxfSfMBu+AZefp16QSWd2Vb7oAnBUVX64mOkiTZ/a0UVD6hvaX9hslZEPJIin
+	 GzkFS6pq+XVxvztj9KdzPjHa0k1OtFeyoXkMHIFA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Usama Arif <usama.arif@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	"Gregory Price (Meta)" <gourry@gourry.net>,
+	Zi Yan <ziy@nvidia.com>,
+	Chris Down <chris@chrisdown.name>,
 	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 026/631] mm/madvise: fix MADV_FREE handling for PMD-mapped THPs
-Date: Wed, 16 Dec 2026 15:43:22 +0100
-Message-ID: <20261216145254.628377618@linuxfoundation.org>
+Subject: [PATCH 6.6 027/631] mm/migrate: allocate destination folios before locking a batch
+Date: Wed, 16 Dec 2026 15:43:23 +0100
+Message-ID: <20261216145254.656016699@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -74,219 +73,316 @@ Content-Transfer-Encoding: 8bit
 
 From: David Hildenbrand (Arm) <david@kernel.org>
 
-[ Upstream commit 18d1998802d770b29ec112175e0608f6c4bb0bdb ]
+[ Upstream commit 51fdc28d34659c9a956ecdcc3554213d0ca34f99 ]
 
-After MADV_FREE cleared the dirty flag of an anonymous folio, reclaim will
-later free the folio without writing it back if no mappings are dirty.
+Allocating memory while holding folio locks is problematic, as we
+would require a NOFS scope to avoid deadlocks.
 
-If our folio is still in the swap cache, the swap entries then point at
-swap slots that were never written, exposing stale content of the swap
-device. Bad.
+Migration locks folios and can end up triggering direct reclaim or
+compaction with __GFP_FS. For example, reclaim can evict an inode
+through the dcache shrinker, and wait in truncate_inode_pages_final()
+for a folio that we hold locked:
 
-madvise_free_pte_range() therefore frees the swap slots first, and skips
-the folio if that is impossible. madvise_free_huge_pmd() does not, and a
-PMD-mapped THP can be in the swap cache if try_to_unmap() failed during
-reclaim, for example due to a racing mlock().
+    migrate_pages_batch()
+      migrate_folio_unmap(A)
+        folio_trylock(A)
+      migrate_folio_unmap(B)
+        get_new_folio()
+          try_to_free_pages()
+            super_cache_scan()
+              prune_dcache_sb()
+                iput_final()
+                  evict()
+                    truncate_inode_pages_final()
+                      folio_lock(A)
 
-Further, madvise_free_huge_pmd() checks whether the THP is mapped by
-other processes before taking the folio lock. Another process that still
-has swap entries for the THP can concurrently map it from the swap cache,
-and we might end up clearing the dirty flag of a shared folio.
+This example requires that nothing else holds a reference on the inode,
+and can be triggered most easily with FUSE, which evicts inodes on the
+last reference.
 
-Fix it by factoring out the folio handling of madvise_free_pte_range()
-into madvise_free_try_prepare_folio(), and using it for PMD-mapped THPs
-as well. Hopefully this prevents further bugs.
+Allocating in a NOFS scope would be one option, but it would have rather
+bad side effects, such as direct compaction not migrating file folios
+and the OOM killer not being invoked.
 
-For PMD-mapped THPs, this change implies:
+So let's fix it by allocating all destination folios of a batch before
+locking any source folio. Now, we no longer allocate destination folios
+while holding folio locks, which also avoids holding these locks during
+direct reclaim or compaction for these allocations: an improvement on
+its own.
 
-1. We free the swap slots of a THP in the swap cache, and skip the THP if
-   that is impossible.
-2. We check the mapcount under the folio lock.
-3. We no longer lock and check THPs that are neither dirty nor in the
-   swap cache, just like for PTE-mapped folios.
+We keep the destination folio of a folio that we have to retry, instead
+of freeing it and allocating a new one. If we would have to allocate
+while already holding folio locks, which can happen when retrying a
+failed split for longterm pinning, we leave the folio to the synchronous
+fallback in migrate_pages_sync() instead, which migrates folios one by
+one.
 
-For PTE-mapped folios, this means:
-
-4. We check the mapcount once before taking the folio lock, to not lock
-   folios that are mapped by other processes.
-
-Only compile madvise_free_huge_pmd() with CONFIG_ADVISE_SYSCALLS to keep
-!CONFIG_ADVISE_SYSCALLS builds working.
-
-Chris and Sashiko reported the missing swap cache handling for PMD-mapped
-THPs, the other issue was found by code inspection.
+Note that nfs_migrate_folio() still writes back the folio while holding
+its lock in MIGRATE_SYNC mode, which allocates memory. This must be
+sorted out in NFS code independently.
 
 This has medium urgency.
 
-Fixes: bd4c82c22c36 ("mm, THP, swap: delay splitting THP after swapped out")
+Fixes: 5dfab109d519 ("migrate_pages: batch _unmap and _move")
 Cc: stable@vger.kernel.org
 Reported-by: Chris Mason <mason@kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/sashiko-outbox-202086@kernel.org/
-Acked-by: Michal Hocko <mhocko@suse.com>
-Acked-by: Usama Arif <usama.arif@linux.dev>
-Link: https://patch.msgid.link/20261119-madv_free_thp-v1-1-a312919e1ee5@kernel.org
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Zi Yan <ziy@nvidia.com>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Link: https://patch.msgid.link/20261124-migrate_reclaim_deadlock-v2-2-03cc147e1e36@kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Passed 1 to the helper because the PTE walker splits large folios and retries with a single PTE mapping. ]
+[ sashal: Moved the last-reference check and its success accounting from migrate_folio_unmap() into migrate_pages_batch() before destination allocation. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/huge_memory.c | 19 +++++---------
- mm/internal.h    |  2 ++
- mm/madvise.c     | 64 +++++++++++++++++++++++++-----------------------
- 3 files changed, 42 insertions(+), 43 deletions(-)
+ mm/migrate.c | 149 +++++++++++++++++++++++++++++++++------------------
+ 1 file changed, 97 insertions(+), 52 deletions(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 0b5f90561151c..95862ef79a409 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1600,6 +1600,7 @@ vm_fault_t do_huge_pmd_numa_page(struct vm_fault *vmf)
- 	return 0;
+diff --git a/mm/migrate.c b/mm/migrate.c
+index ec2960712170c..78c996fe899d4 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -1108,12 +1108,9 @@ static void migrate_folio_done(struct folio *src,
  }
  
-+#ifdef CONFIG_ADVISE_SYSCALLS
- /*
-  * Return true if we do MADV_FREE successfully on entire pmd page.
-  * Otherwise, return false.
-@@ -1630,21 +1631,13 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 	}
- 
- 	folio = pfn_folio(pmd_pfn(orig_pmd));
--	/*
--	 * If other processes are mapping this folio, we couldn't discard
--	 * the folio unless they all do MADV_FREE so let's skip the folio.
--	 */
--	if (folio_estimated_sharers(folio) != 1)
--		goto out;
--
--	if (!folio_trylock(folio))
--		goto out;
--
- 	/*
- 	 * If user want to discard part-pages of THP, split it so MADV_FREE
- 	 * will deactivate only them.
- 	 */
- 	if (next - addr != HPAGE_PMD_SIZE) {
-+		if (folio_estimated_sharers(folio) != 1 || !folio_trylock(folio))
-+			goto out;
- 		folio_get(folio);
- 		spin_unlock(ptl);
- 		split_folio(folio);
-@@ -1653,9 +1646,8 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- 		goto out_unlocked;
- 	}
- 
--	if (folio_test_dirty(folio))
--		folio_clear_dirty(folio);
--	folio_unlock(folio);
-+	if (!madvise_free_try_prepare_folio(folio, 1))
-+		goto out;
- 
- 	if (pmd_young(orig_pmd) || pmd_dirty(orig_pmd)) {
- 		pmdp_invalidate(vma, addr, pmd);
-@@ -1673,6 +1665,7 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
- out_unlocked:
- 	return ret;
- }
-+#endif /* CONFIG_ADVISE_SYSCALLS */
- 
- static inline void zap_deposited_table(struct mm_struct *mm, pmd_t *pmd)
+ /* Obtain the lock on page, remove all ptes. */
+-static int migrate_folio_unmap(new_folio_t get_new_folio,
+-		free_folio_t put_new_folio, unsigned long private,
+-		struct folio *src, struct folio **dstp, enum migrate_mode mode,
+-		enum migrate_reason reason, struct list_head *ret)
++static int migrate_folio_unmap(struct folio *src, struct folio *dst,
++		enum migrate_mode mode, struct list_head *ret)
  {
-diff --git a/mm/internal.h b/mm/internal.h
-index e2ec067fc3369..13705e9cfc6c0 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -17,6 +17,8 @@
+-	struct folio *dst;
+ 	int rc = -EAGAIN;
+ 	int old_page_state = 0;
+ 	struct anon_vma *anon_vma = NULL;
+@@ -1121,23 +1118,6 @@ static int migrate_folio_unmap(new_folio_t get_new_folio,
+ 	bool locked = false;
+ 	bool dst_locked = false;
  
- struct folio_batch;
+-	if (folio_ref_count(src) == 1) {
+-		/* Folio was freed from under us. So we are done. */
+-		folio_clear_active(src);
+-		folio_clear_unevictable(src);
+-		/* free_pages_prepare() will clear PG_isolated. */
+-		list_del(&src->lru);
+-		migrate_folio_done(src, reason);
+-		return MIGRATEPAGE_SUCCESS;
+-	}
+-
+-	dst = get_new_folio(src, private);
+-	if (!dst)
+-		return -ENOMEM;
+-	*dstp = dst;
+-
+-	dst->private = NULL;
+-
+ 	if (!folio_trylock(src)) {
+ 		if (mode == MIGRATE_ASYNC)
+ 			goto out;
+@@ -1264,7 +1244,8 @@ static int migrate_folio_unmap(new_folio_t get_new_folio,
  
-+bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
-+
- /*
-  * The set of flags that only affect watermark checking and reclaim
-  * behaviour. This is used by the MM to obey the caller constraints
-diff --git a/mm/madvise.c b/mm/madvise.c
-index b7f5bbfb5c91d..eb8c76fe16592 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -620,6 +620,38 @@ static long madvise_pageout(struct vm_area_struct *vma,
- 	return 0;
+ 	migrate_folio_undo_src(src, old_page_state & PAGE_WAS_MAPPED,
+ 			       anon_vma, locked, ret);
+-	migrate_folio_undo_dst(dst, dst_locked, put_new_folio, private);
++	if (dst_locked)
++		folio_unlock(dst);
+ 
+ 	return rc;
  }
+@@ -1632,8 +1613,10 @@ static int migrate_pages_batch(struct list_head *from,
+ 	int pass = 0;
+ 	bool is_thp = false;
+ 	bool is_large = false;
+-	struct folio *folio, *folio2, *dst = NULL, *dst2;
++	struct folio *folio, *folio2, *dst, *dst2;
+ 	int rc, rc_saved = 0, nr_pages;
++	LIST_HEAD(pending_folios);
++	LIST_HEAD(new_folios);
+ 	LIST_HEAD(unmap_folios);
+ 	LIST_HEAD(dst_folios);
+ 	bool nosplit = (reason == MR_NUMA_MISPLACED);
+@@ -1646,6 +1629,12 @@ static int migrate_pages_batch(struct list_head *from,
+ 		thp_retry = 0;
+ 		nr_retry_pages = 0;
  
-+bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings)
-+{
-+	if (!folio_test_swapcache(folio) && !folio_test_dirty(folio))
-+		return true;
-+
-+	if (folio_mapcount(folio) != nr_mappings || !folio_trylock(folio))
-+		return false;
-+
-+	/*
-+	 * KSM folios can gain new mappings at any time, so we must
-+	 * not clear their dirty flag.
-+	 */
-+	if (folio_test_ksm(folio))
-+		goto unlock;
-+
-+	/*
-+	 * Check under the folio lock that the folio is exclusive: we own all
-+	 * mappings, and there are no references from swap entries.
-+	 */
-+	if (folio_mapcount(folio) != nr_mappings)
-+		goto unlock;
-+	if (folio_test_swapcache(folio) && !folio_free_swap(folio))
-+		goto unlock;
-+
-+	folio_clear_dirty(folio);
-+	folio_unlock(folio);
-+	return true;
-+unlock:
-+	folio_unlock(folio);
-+	return false;
-+}
-+
- static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
- 				unsigned long end, struct mm_walk *walk)
++		/*
++		 * Prepare the source folios, and allocate the destination
++		 * folios before locking any source folio. We must be careful
++		 * when allocating memory while holding folio locks, so just
++		 * avoid it.
++		 */
+ 		list_for_each_entry_safe(folio, folio2, from, lru) {
+ 			is_large = folio_test_large(folio);
+ 			is_thp = is_large && folio_test_pmd_mappable(folio);
+@@ -1676,23 +1665,39 @@ static int migrate_pages_batch(struct list_head *from,
+ 				continue;
+ 			}
  
-@@ -704,36 +736,8 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
- 			continue;
- 		}
- 
--		if (folio_test_swapcache(folio) || folio_test_dirty(folio)) {
--			if (!folio_trylock(folio))
--				continue;
--			/*
--			 * KSM folios can gain new mappings at any time, so we must
--			 * not clear their dirty flag.
--			 */
--			if (folio_test_ksm(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			/*
--			 * If folio is shared with others, we mustn't clear
--			 * the folio's dirty flag.
--			 */
--			if (folio_mapcount(folio) != 1) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			if (folio_test_swapcache(folio) &&
--			    !folio_free_swap(folio)) {
--				folio_unlock(folio);
--				continue;
--			}
--
--			folio_clear_dirty(folio);
--			folio_unlock(folio);
--		}
-+		if (!madvise_free_try_prepare_folio(folio, 1))
-+			continue;
- 
- 		if (pte_young(ptent) || pte_dirty(ptent)) {
+-			rc = migrate_folio_unmap(get_new_folio, put_new_folio,
+-					private, folio, &dst, mode, reason,
+-					ret_folios);
  			/*
+-			 * The rules are:
+-			 *	Success: folio will be freed
+-			 *	Unmap: folio will be put on unmap_folios list,
+-			 *	       dst folio put on dst_folios list
+-			 *	-EAGAIN: stay on the from list
+-			 *	-ENOMEM: stay on the from list
+-			 *	Other errno: put on ret_folios list
++			 * If we are holding the last folio reference, the folio
++			 * was freed from under us, so just drop our reference.
+ 			 */
+-			switch(rc) {
+-			case -ENOMEM:
++			if (folio_ref_count(folio) == 1) {
++				folio_clear_active(folio);
++				folio_clear_unevictable(folio);
++				/* free_pages_prepare() will clear PG_isolated. */
++				list_del(&folio->lru);
++				migrate_folio_done(folio, reason);
++				stats->nr_succeeded += nr_pages;
++				stats->nr_thp_succeeded += is_thp;
++				continue;
++			}
++
++			/*
++			 * Don't allocate while holding folio locks, but leave
++			 * the folio to the one-by-one fallback in
++			 * migrate_pages_sync().
++			 */
++			if (!list_empty(&unmap_folios)) {
++				retry++;
++				thp_retry += is_thp;
++				nr_retry_pages += nr_pages;
++				continue;
++			}
++
++			dst = get_new_folio(folio, private);
++			if (!dst) {
+ 				/*
+ 				 * When memory is low, don't bother to try to migrate
+-				 * other folios, move unmapped folios, then exit.
++				 * other folios, migrate the folios that we have
++				 * destination folios for, then exit.
+ 				 */
+ 				nr_failed++;
+ 				stats->nr_thp_failed += is_thp;
+@@ -1703,7 +1708,7 @@ static int migrate_pages_batch(struct list_head *from,
+ 					if (!ret) {
+ 						stats->nr_thp_split += is_thp;
+ 						stats->nr_split += is_large;
+-						break;
++						continue;
+ 					} else if (reason == MR_LONGTERM_PIN &&
+ 						   ret == -EAGAIN) {
+ 						/*
+@@ -1716,30 +1721,50 @@ static int migrate_pages_batch(struct list_head *from,
+ 						/* Undo duplicated failure counting. */
+ 						nr_failed--;
+ 						stats->nr_thp_failed -= is_thp;
+-						break;
++						continue;
+ 					}
+ 				}
+ 
+-				stats->nr_failed_pages += nr_pages + nr_retry_pages;
+-				/* nr_failed isn't updated for not used */
+-				stats->nr_thp_failed += thp_retry;
+-				rc_saved = rc;
+-				if (list_empty(&unmap_folios))
+-					goto out;
+-				else
+-					goto move;
++				stats->nr_failed_pages += nr_pages;
++				rc_saved = -ENOMEM;
++				break;
++			}
++			/* Remember the source folio until we unmap it. */
++			dst->private = folio;
++			list_move_tail(&folio->lru, &pending_folios);
++			list_add_tail(&dst->lru, &new_folios);
++		}
++
++		/*
++		 * Lock and unmap the source folios. Each destination folio
++		 * remembers its source folio in ->private, so walk the
++		 * destination folios.
++		 */
++		list_for_each_entry_safe(dst, dst2, &new_folios, lru) {
++			folio = dst->private;
++			is_thp = folio_test_large(folio) && folio_test_pmd_mappable(folio);
++			nr_pages = folio_nr_pages(folio);
++
++			cond_resched_tasks_rcu_qs();
++
++			rc = migrate_folio_unmap(folio, dst, mode, ret_folios);
++			/*
++			 * The rules are:
++			 *	Unmap: folio will be put on unmap_folios list,
++			 *	       dst folio put on dst_folios list
++			 *	-EAGAIN: stay on the pending_folios list,
++			 *		 keep dst
++			 *	Other errno: put on ret_folios list, free dst
++			 */
++			switch (rc) {
+ 			case -EAGAIN:
+ 				retry++;
+ 				thp_retry += is_thp;
+ 				nr_retry_pages += nr_pages;
+ 				break;
+-			case MIGRATEPAGE_SUCCESS:
+-				stats->nr_succeeded += nr_pages;
+-				stats->nr_thp_succeeded += is_thp;
+-				break;
+ 			case MIGRATEPAGE_UNMAP:
+ 				list_move_tail(&folio->lru, &unmap_folios);
+-				list_add_tail(&dst->lru, &dst_folios);
++				list_move_tail(&dst->lru, &dst_folios);
+ 				break;
+ 			default:
+ 				/*
+@@ -1748,12 +1773,26 @@ static int migrate_pages_batch(struct list_head *from,
+ 				 * removed from migration folio list and not
+ 				 * retried in the next outer loop.
+ 				 */
++				list_del(&dst->lru);
++				dst->private = NULL;
++				migrate_folio_undo_dst(dst, false,
++						       put_new_folio, private);
+ 				nr_failed++;
+ 				stats->nr_thp_failed += is_thp;
+ 				stats->nr_failed_pages += nr_pages;
+ 				break;
+ 			}
+ 		}
++
++		if (rc_saved) {
++			stats->nr_failed_pages += nr_retry_pages;
++			/* We return rc_saved, so don't update nr_failed. */
++			stats->nr_thp_failed += thp_retry;
++			rc = rc_saved;
++			if (list_empty(&unmap_folios))
++				goto out;
++			goto move;
++		}
+ 	}
+ 	nr_failed += retry;
+ 	stats->nr_thp_failed += thp_retry;
+@@ -1826,6 +1865,12 @@ static int migrate_pages_batch(struct list_head *from,
+ 		dst = dst2;
+ 		dst2 = list_next_entry(dst, lru);
+ 	}
++	list_for_each_entry_safe(dst, dst2, &new_folios, lru) {
++		list_del(&dst->lru);
++		dst->private = NULL;
++		migrate_folio_undo_dst(dst, false, put_new_folio, private);
++	}
++	list_splice(&pending_folios, from);
+ 
+ 	return rc;
+ }
 -- 
 2.53.0
 
