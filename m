@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436517;
-	b=0RXBo2jve24MYBKMWQO5uOlEc+NQ2GZW0EP+mL6XxoFLRDDkRy8tY0xEegJxGlLM7aS+
-	 yQN87z8leLznrHIEGidc9yUCVMq9cgOfTk4qHl9gUZ7g7Hl8NDMmgqpY3Uhs0Ve8U+K1+
-	 tejnVusVa32my9LuCtXoAAgvTyeVU9lp7VkqqwUhR27Kp7uhV5gZ0WiygHRqYQfi7cE4b
-	 +F3ob9vRJYQIujjPgI/qmO72KBKi+LYCEF2PvBk2J8wFSoUZqXVx5VNpf+hq8JYZG4PA5
-	 +2KrYghHnGf3UrV3ZH7/LSaduE/79iqLZl9U9o+IIRbeUNKaTRQzQZdPSZiAKBtrt4w==
+	t=1797436521;
+	b=ZrMvK95AKY+F4I1W0Y2UKbPHqpYfww1cSwhO1v1YHRJkc8wpjAXwU9KRxBmvDcobAN56
+	 xrpA14IGgTaOAyRNogp2RvLwQX6WbfEvztPqOemjlRGgEVJL84YFBqi2sQ2Y+r+Nro3cN
+	 28inzGiHYXurgOZzUeilcWVgq980fiz8z65Yl/YkUM3kuZnL49EzeB+0UklLZqzuypqNp
+	 XsxCyG6/7xmsDjwLdGD/aQxTRQRNuCkF2E1a6OcsMQdiU+ANSI9FQ79oQyHJPn7OzlG/B
+	 sw9SHCG5WPwzoBdDUj6IN11g0F9JkyTeIk5XRqseaUz43eE8L2+jN2H9khyxa71IrwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436517;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RPtxXSAvBtFIhPEfFpRV4I1IgQeVnf2iB/DSHyukpGY=;
-	b=GuyLgoH5qqhqImY7RfxPY92KRH+07sQDWonJr8eoANtlxUQFOoYt6Tk2H9xPUwiXliOd
-	 xdyqF5h2gHKQhcOTzbdiV1FivM7C5CzjumA8lOM/t8zBuuzbmSMMMWeLZ2dHrssPKwTxC
-	 jJY3TPB+kGq0GU5KBEmnglkvEXIKtM23lW95GgVRdHY0Wb0OzMijUWc8YBM7zWP3ZTiif
-	 04XtUmvmTogkvVFTi1pfSpFZEiGf9ejsxk0LD81DMNNQnrkbf3vG2tV5+GpgFb/hOrap6
-	 0ZAywUhM7gTauk+RHCik3+liYWQsI4HlQ451RiM68Pukp+GGBcaEDXYUPVecDk8OVsA==
+	bh=KwyoJRJKW0irF9U4Y1yVw4XbsdqDJ4I9v1fyK+dq8e8=;
+	b=nqTrYokLnWpmNsxadm949PvBogkkiS/hGAatJU1skoQNhVOJwcWyXI5BL7tA4K/rPCMF
+	 XfNXNe2B0QpOmNVj9ZDet6XPdGQHWNcZZvzouD+9HjhAG3GpF/5PJ+8fgl0ncJAR6KmWQ
+	 v6CIpOGjFt/LRJJO1MSIGGJ4b2xUq+Mv5QlmJWTaj5KQ99QnRt6EPSIW8B/2JvYDjq1HT
+	 r/fixwE1eGTahqC444YQ2R/uxRttAMMDeY2qkZDbhKlrToYPBLhNCZmgixFYZn1uAji5l
+	 J5X2kpvsDmS59eQOkXTM3nh88EjtHUYSyL/vRRgGn1Kgaw6V1zImqu5PspRDZjKGcHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UYzzEdYO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g8leT/cJ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBDC8606A326;
-	Wed, 16 Dec 2026 15:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 142CF606A333;
+	Wed, 16 Dec 2026 15:55:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UYzzEdYO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C2BC1F00936;
-	Wed, 16 Dec 2026 15:55:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g8leT/cJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0241F00936;
+	Wed, 16 Dec 2026 15:55:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436517;
-	bh=RPtxXSAvBtFIhPEfFpRV4I1IgQeVnf2iB/DSHyukpGY=;
+	s=korg; t=1797436520;
+	bh=KwyoJRJKW0irF9U4Y1yVw4XbsdqDJ4I9v1fyK+dq8e8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UYzzEdYOtow0FnFvOA6Shsh9abcGqLeWInFUXaa74PIBXZW91aUEX9fU6qzgJmaRS
-	 T3rbTllnJGCtKtv3mZTjn77LlUvwAqMNZ/tNNf6lbSLThWy8gRFD6GmGF8edIbo8bK
-	 zKPIlkuh5rTRRwZ/4bSzX2bRfGaroaRsxi03xAHA=
+	b=g8leT/cJjIoUYzVx2GpWN5JSckHGn3cOG32zmmYFYmY4YQ4BahbYkLfD0GZA3DtoM
+	 QA2sYSSU39T856Y1+inzqHEiN0ovbfZDysjNfi9LWUgk9rVRqFZboLXTb3IddqPslq
+	 nkiHKrlVoxW3E4cJV+5GD3l+v5xfB7deJCrnGQ4s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Caden Chien <chih-wei.chien@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1084/1124] gpio: arizona: Fix firmware node reference count underflow
-Date: Wed, 16 Dec 2026 15:53:45 +0100
-Message-ID: <20261216145409.971143524@linuxfoundation.org>
+Subject: [PATCH 7.3 1085/1124] drm/amdgpu/vpe: align with reg read permission
+Date: Wed, 16 Dec 2026 15:53:46 +0100
+Message-ID: <20261216145409.997996658@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,57 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Caden Chien <chih-wei.chien@amd.com>
 
-[ Upstream commit 8edce2e7f1d290d35a51655346ac688586626085 ]
+[ Upstream commit d305cb6d999161fd0f8058a48a7b727f9d8b5a58 ]
 
-arizona_gpio_probe() attaches the parent MFD device's firmware node to
-the child platform device using device_set_node() without taking a
-reference. On teardown, platform_device_release() drops a firmware node
-reference and removes any attached software node, underflowing the
-parent's reference count and prematurely tearing down a parent software
-node.
+As register VPEC_F32_CNTL could be unreadable, we hardcode the default
+value instead of reading it.
 
-Pass the parent device's firmware node directly via gpio_chip.fwnode
-while keeping the platform device as the GPIO chip parent for runtime
-PM. This avoids mutating the registered platform device during probe,
-preventing re-probe reference leaks and platform_device_set_fwnode()
-warnings on software or secondary nodes while remaining backportable to
-older stable kernels.
-
-Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+Signed-off-by: Caden Chien <chih-wei.chien@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 456b0ec278ff81333cbc5e7b207573df21843b01)
 Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-1-3899179bf9d1@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adjusted context because arizona_gpio_probe() still uses devm_kzalloc() instead of devm_kzalloc_obj(). ]
+[ sashal: Omitted the VPE 3.0 changes because the driver is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-arizona.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c |    3 ++-
+ drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c |    4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
---- a/drivers/gpio/gpio-arizona.c
-+++ b/drivers/gpio/gpio-arizona.c
-@@ -153,8 +153,6 @@ static int arizona_gpio_probe(struct pla
- 	struct arizona_gpio *arizona_gpio;
- 	int ret;
+--- a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
+@@ -36,6 +36,7 @@ MODULE_FIRMWARE("amdgpu/vpe_2_0_0_p.bin"
+ MODULE_FIRMWARE("amdgpu/vpe_2_2_0.bin");
  
--	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
--
- 	arizona_gpio = devm_kzalloc(&pdev->dev, sizeof(*arizona_gpio),
- 				    GFP_KERNEL);
- 	if (!arizona_gpio)
-@@ -163,6 +161,7 @@ static int arizona_gpio_probe(struct pla
- 	arizona_gpio->arizona = arizona;
- 	arizona_gpio->gpio_chip = template_chip;
- 	arizona_gpio->gpio_chip.parent = &pdev->dev;
-+	arizona_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ #define VPE_THREAD1_UCODE_OFFSET	0x8000
++#define regVPEC_F32_CNTL_DEFAULT	0x08084001
  
- 	switch (arizona->type) {
- 	case WM5102:
+ static uint32_t vpe_v2_0_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
+ {
+@@ -82,7 +83,7 @@ static int vpe_v2_0_load_microcode(struc
+ 	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP) {
+ 
+ 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
+-		f32_cntl = RREG32(f32_offset);
++		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
+ 
+--- a/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
+@@ -61,6 +61,8 @@ MODULE_FIRMWARE("amdgpu/vpe_6_1_3.bin");
+ #define regVPEC_PUB_DUMMY2_6_1_1                                                0x004c
+ #define regVPEC_PUB_DUMMY2_6_1_1_BASE_IDX                                       0
+ 
++#define regVPEC_F32_CNTL_DEFAULT                                                0x08084001
++
+ static uint32_t vpe_v6_1_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
+ {
+ 	uint32_t base;
+@@ -159,7 +161,7 @@ static int vpe_v6_1_load_microcode(struc
+ 		uint32_t f32_offset, f32_cntl;
+ 
+ 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
+-		f32_cntl = RREG32(f32_offset);
++		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
+ 
 
 
