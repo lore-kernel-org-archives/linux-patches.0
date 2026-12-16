@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443389;
-	b=QJsguW7n9I5qm0DpbNeAx0YfkmdUubYyG71qQ4Rm2rPYlD9/xb/H6IUt4gTzUFuCceoV
-	 wYx8vsnCmlR2vO/IEqug0rdoTn4MOrIvlnLts92UKIgJLQmYurXOEGmp4v4Yv3gwoR04/
-	 4THucm/9dtD/OQ8C2xZ7sexmnKKXDtPEcBW8rtQjAImwdqZCsSWwJfb46mwct/UILd9H2
-	 dNvxXzatKdmLDZXZ1ge0DY7Ihiyuagm4s5KEyYdc3fFMi3Oj782Us+ZkKWXB3u5EmjsOG
-	 M7HAZAHr6Vf6rTnPAH76BRvAFZmQCBhaxChe8SNoEf+/ESHxtJHSmthqi1Yjmks6NkA==
+	t=1797443391;
+	b=f01ihKjIJyitSPXs1HeBCkIaxkDl1Pn99CQaCiedd4NxL240SIIdkFcjSsLzKp7Vwuoe
+	 JRlSFpUttiKtLWMq/TPbuAWsH4bFk9fwASqJkAKq27zI+GN1tJ92mfp9k9pl7cqtV9GfO
+	 iBJP+ZH8j5S1i5Ug6YA9YUGed/ugBnkpV8uCTxw1zhQ0AogwoglXJa8N5H/izlGoAq2gT
+	 ec+5AuduEccWuNGWjoP2ArqjU63tOo7meYhZUltbXs4KAU8hukIWIHaH4X+YEV1UKnOVn
+	 +OaDQuOmnKThsYvcIZM1BvMTQKTtLr/YRPsesUV9SnBPDXmgt6hB1viBhDDJ9E2sbTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443389;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443391;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IpFAomPfGlFoRdOaSekv81PGxBUfhzhW+qmKwwEuJTY=;
-	b=BQUz6olqE9LsR5/bsPzDmgtdc0FpHzsieFrkD1aPPIB2Lx5UTrYmjgoXUpaHUHdii0Vn
-	 98lhlRkYNoCgWBijV0Q+VRajTfEtXY0LuLBiZ6qIymnW0hJtNkw4aXv+2mbgp4wG13Zu7
-	 pVKz6C4j7XngAYu08x6+pWWjL8oXOyZDViqbUgz8jsML5Y2PFWvl/YAReFjiOaLJqDZkZ
-	 bX7IOLVN89TlwSRdNMKmValygqqnr1nOBHJ8L3uArdmgKsy+N09zfx5pvGKBs8KVQzeyA
-	 w9/enSsGwnBoAqbJL3ds0Y54iaLTXzmtQAPGWLMw0+K+tjSS9Q84JuXGgqMj6dAXCXA==
+	bh=AWMQMUh0mGzxyuZPP6pw/uDy+S1TIMNBQpRYw/O7uDw=;
+	b=nrQChAZDwOkB0kbLiRGJxoPBI3v7y+lJEa0JeYIKstkaCeMy1V9C5A9Yh9sLG5Z81OQL
+	 nE9x2UNpYGvlbO6oL+2UP2ttzP5zmFos1cW7cC62Eg6SbC1j7IohX+rVlCNGiOhkQFt5R
+	 BBu8ayRtbHs8whO3MzUkCQxJKjx4gR71XCqAOtvwZpnFhL2HWrBYnU1JE+N9BYwNHg6ts
+	 DtWjms9e4CUQdZxf3zf+PW7gVFyBwaFnWqTUXpDN0/i7/ozlimpxY86SCNfpzl5HVEsxg
+	 bAyRkGjrJK02S4b/SvDwcx+N/JQbJPOj42RA9QcmvyilqZ1UMZd/SmAhncy4EQWu/+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWP0vnZ7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="KtDl/4X1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B40606A31D;
-	Wed, 16 Dec 2026 17:49:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD9E606A31D;
+	Wed, 16 Dec 2026 17:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWP0vnZ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CA831F00936;
-	Wed, 16 Dec 2026 17:49:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KtDl/4X1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0461F00936;
+	Wed, 16 Dec 2026 17:49:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443388;
-	bh=IpFAomPfGlFoRdOaSekv81PGxBUfhzhW+qmKwwEuJTY=;
+	s=korg; t=1797443391;
+	bh=AWMQMUh0mGzxyuZPP6pw/uDy+S1TIMNBQpRYw/O7uDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TWP0vnZ7vUyIan6RAoRotz7fM2VLziXckq67QPT4ncN43eUs3lBBVEA+61VSo4U9c
-	 UjdR+JIkV6yYDesAjOL3tRjesRSaTmyb5qWx0XJbkDAYB3uXC6hVZd6dge+VbyeyG6
-	 4N1GQ6mtbYwAUKN+8PowAf2HreLFlZhvozoHLuzI=
+	b=KtDl/4X1q1c2B9MR2AS4ucia2WpIW/7ECBvvs7jUbRpp593jI3ZB4GsVuYVWv3WRi
+	 n6fkulr/hssZBBp5VtmE6a9gHtaNQIwWLFIxEnMJI16Hn24uiUsrk4gQzAW2fE2Aih
+	 Mq9GVD1L/tjtiO3HxmtYgSAI4lpP4wR+bQSDTysk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oleksij Rempel <o.rempel@pengutronix.de>,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.6 319/631] can: j1939: do not pass a NULL skb to the socket layer
-Date: Wed, 16 Dec 2026 15:48:15 +0100
-Message-ID: <20261216145302.580212726@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	"William A. Kennington III" <william@wkennington.com>,
+	Oliver Neukum <oneukum@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 362/631] USB: cdc-acm: refuse writes after disconnect
+Date: Wed, 16 Dec 2026 15:48:58 +0100
+Message-ID: <20261216145303.699847597@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,85 +69,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Piyus Kedia <piyus@iiitd.ac.in>
+From: William A. Kennington III <william@wkennington.com>
 
-commit 0495e9b28d47d73bc8db82f646eb1b4c4ce1f890 upstream.
+[ Upstream commit b92566b2648c5661a571f693336dba7a32d5dc3b ]
 
-Check for a NULL skb in j1939_session_completed() and end the session
-with EPROTO, so that sockets reading the error queue get an RX abort.
-Print a rate-limited warning, because a peer can cause the missing skb.
+Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
+warning)") stopped clearing acm->dev in acm_disconnect() and replaced
+ACM_READY() with acm->disconnected, but left the write path checking
+!acm->dev and dropped the disconnect check from acm_tty_write_room().
+Because acm_disconnect() frees the write buffers with
+usb_free_coherent() and acm_probe() only pins acm->control, a late
+acm_tty_write() call dereferences freed memory.
 
-A peer can send an ETP DPO at or beyond the end of the message.  When
-the session completes after that, j1939_session_completed() finds no
-skb and passes NULL to j1939_sk_recv(), which dereferences it.  The
-dereference happens in the receive softirq, so it is fatal:
+This can happen when a CDC-ACM device disconnects while a file
+descriptor remains open with a line discipline such as mctp-serial
+attached. Hangup closes the line discipline, but a subsequent reopen of
+the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
+c_line before acm_tty_open() fails with -ENODEV. Because the original
+descriptor keeps tty->count non-zero, the reinitialized mctp-serial
+instance stays attached and faults in memcpy() inside acm_tty_write() on
+the freed wb->buf when transmitting.
 
-  BUG: KASAN: null-ptr-deref in j1939_sk_recv+0xd4/0x3c0
-  Read of size 8 at addr 0000000000000018 by task repro/9528
-   <IRQ>
-   j1939_sk_recv+0xd4/0x3c0
-   j1939_xtp_rx_eoma+0x207/0x300
-   j1939_tp_recv+0x64c/0xa10
-   j1939_can_recv+0x51a/0x640
-   can_receive+0x19e/0x2a0
-   __netif_receive_skb+0x120/0x270
-   process_backlog+0x427/0xd50
-   net_rx_action+0x3f7/0x870
-   handle_softirqs+0x1e5/0x6a0
-   </IRQ>
-   netif_rx+0x89/0xa0
-   can_send+0x71f/0x7e0
-   raw_sendmsg+0x9ed/0xab0
-  Kernel panic - not syncing: Fatal exception in interrupt
+Pin acm->data alongside acm->control until acm_port_destruct() so the
+unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
+check acm->disconnected at the start of the write_lock critical section,
+report zero room in acm_tty_write_room() once disconnected, and set
+acm->disconnected under write_lock in acm_disconnect() so any concurrent
+writer finishes before the URBs are poisoned and the buffers are freed.
 
-This is only a mitigation, and it leaves the transport protocol alone
-on purpose.  The DPO is still not checked when it arrives, and no abort
-frame is sent to the peer.  Those checks need further changes in the
-session code, so they follow as their own patch once this one is in.
-
-Found by AI-driven fuzzing built on top of syzkaller; the analysis was
-then checked by hand against the code.  Measured on current net.git main
-with KASAN and kasan_multi_shot=1, over one vcan pair, with the same
-reproducer each time: without this patch the report above and the panic;
-with it no report and no panic, and the new warning fires once per round
-of the reproducer, so the path is still being reached and is now handled.
-
-Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
-Suggested-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: stable@vger.kernel.org
-Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
-Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20261201-ore-j1939-fixes-2026-11-30-v1-1-a40cb7bf9569@pengutronix.de
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
+Cc: stable <stable@kernel.org>
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+Acked-by: Oliver Neukum <oneukum@suse.com>
+Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/can/j1939/transport.c |   14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/usb/class/cdc-acm.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
---- a/net/can/j1939/transport.c
-+++ b/net/can/j1939/transport.c
-@@ -1227,9 +1227,17 @@ static void j1939_session_completed(stru
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 5cd718803eb2b..334abf1377fab 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -762,6 +762,7 @@ static void acm_port_destruct(struct tty_port *port)
+ 	if (acm->minor != ACM_MINOR_INVALID)
+ 		acm_release_minor(acm);
+ 	usb_put_intf(acm->control);
++	usb_put_intf(acm->data);
+ 	kfree(acm->country_codes);
+ 	kfree(acm);
+ }
+@@ -848,6 +849,11 @@ static ssize_t acm_tty_write(struct tty_struct *tty, const u8 *buf,
+ 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
  
- 	if (!session->transmission) {
- 		se_skb = j1939_session_skb_get(session);
--		/* distribute among j1939 receivers */
--		j1939_sk_recv(session->priv, se_skb);
--		consume_skb(se_skb);
-+		if (!se_skb) {
-+			if (net_ratelimit())
-+				netdev_warn(session->priv->ndev,
-+					    "%s: 0x%p: no skb found for completed session\n",
-+					    __func__, session);
-+			session->err = EPROTO;
-+		} else {
-+			/* distribute among j1939 receivers */
-+			j1939_sk_recv(session->priv, se_skb);
-+			consume_skb(se_skb);
-+		}
+ 	spin_lock_irqsave(&acm->write_lock, flags);
++	if (acm->disconnected) {
++		spin_unlock_irqrestore(&acm->write_lock, flags);
++		return -ENODEV;
++	}
++
+ 	wbn = acm_wb_alloc(acm);
+ 	if (wbn < 0) {
+ 		spin_unlock_irqrestore(&acm->write_lock, flags);
+@@ -855,12 +861,6 @@ static ssize_t acm_tty_write(struct tty_struct *tty, const u8 *buf,
  	}
+ 	wb = &acm->wb[wbn];
  
- 	j1939_session_deactivate_activate_next(session);
+-	if (!acm->dev) {
+-		wb->use = false;
+-		spin_unlock_irqrestore(&acm->write_lock, flags);
+-		return -ENODEV;
+-	}
+-
+ 	count = (count > acm->writesize) ? acm->writesize : count;
+ 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
+ 	memcpy(wb->buf, buf, count);
+@@ -890,6 +890,9 @@ static ssize_t acm_tty_write(struct tty_struct *tty, const u8 *buf,
+ static unsigned int acm_tty_write_room(struct tty_struct *tty)
+ {
+ 	struct acm *acm = tty->driver_data;
++
++	if (acm->disconnected)
++		return 0;
+ 	/*
+ 	 * Do not let the line discipline to know that we have a reserve,
+ 	 * or it might get too enthusiastic.
+@@ -1400,6 +1403,7 @@ static int acm_probe(struct usb_interface *intf,
+ 	acm->data = data_interface;
+ 
+ 	usb_get_intf(acm->control); /* undone in destruct() */
++	usb_get_intf(acm->data);
+ 
+ 	minor = acm_alloc_minor(acm);
+ 	if (minor < 0) {
+@@ -1627,7 +1631,9 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	if (!acm)
+ 		return;
+ 
++	spin_lock_irq(&acm->write_lock);
+ 	acm->disconnected = true;
++	spin_unlock_irq(&acm->write_lock);
+ 	/*
+ 	 * there is a circular dependency. acm_softint() can resubmit
+ 	 * the URBs in error handling so we need to block any
+-- 
+2.53.0
+
 
 
