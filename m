@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439367;
-	b=CMLXQIca/LG2hZ/DIVkJ6YWXyqxVJ3hSo6QFYuMHBvgbDeDTVAzvzMRSQSsP9r+++ncy
-	 QijKrcDQRwZhgc6z3sYc5TTto1EbPqmLK9D3B1l1Rf91Esw6+IC9CGn3Z/cVtuwOVcY0D
-	 zitoxKfgB5d42o0qyy9quMqssfHMPNgYdV6Ucby97N9oJ48XMgcvJygyZsqqsLf1gkOU0
-	 zGSuLW6M7CwAUonbiUtV1+I8kh1dPNJ+EZzxXv9mU7ZqrxkNqYkb0LN8ctmk9mJj9fSB7
-	 /d3HhWXThdNpy2nl6gcrgz+PVh27kdSqJkE75dR12oquakCOkA2+dnceujpsWw12G4Q==
+	t=1797439370;
+	b=qGudQQcIUh765nxQyJmfdmTElua7ZM2PyyrS24sNJbNPt1weLq+5nOyhWzT6mFHpZwbJ
+	 e9HAkGG6AoMw2VKw6dPH6rtS8FWno67u7lkuDqdyCxLq532+krQ7U8dvorCUQTRwEd0XR
+	 1R/HTdRI8GGwVWR/0u257hgEWyUXVpYeBrpdvTHK8K8fahimlXwrvFaENN0PW1yDeZH0C
+	 jQlBv0OOWGFG9Ie+KD0zy6YZZQ7IESBJsJ1wAF6ub82T8KUbcOIdwmn/b7r52rNENFtYB
+	 ypPCZV1cC4a3reKbjza1onTToiHTzC/WaJcH8fANp4JrhmCK4XXWmrY3BSNf+79LuoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439370;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=E6cIMnYq9uOeX/7CtTjSKrOCM0pk22R1I3QptxYM19w=;
-	b=Vbk0nPGKAX4XBkBHbYzKEIkS7LFK4WTJC6yp5L4SbnBy1aNHgnQOg14cdqhWqC7hTmoU
-	 ML5U/YNNPCPO7AL2iUWGXMPQijwGKY7T0KeOvH4eNboHcF4DS0DNw7XC3wI0th+TW3WJd
-	 b9MAz/DIP+v6H5XCnPeh0a6uIA0K+H1CZH6LYhiKHJdlm7r6Lxa+Q5ZKNNTGGMdTs3xve
-	 KX6pCwcEHVCt6CAOxmJjI9SP/DgtlrY5f70R/rnw/aK2zh2FAh2YbfVMSAhEduIEcoIym
-	 8u3b+VcErj+iMKnCfAY9I9aCg7T+pnwZiZ3ugNG9WCgoZFMnei/Z+wYtXyucNhgN9Iw==
+	bh=Bj9I9r8VuZHUpekEkMlmNkhs2dwxJuyfHKvif4ASj3U=;
+	b=J9O1aqnSB9ZHFmfbHhmPSmyk/EWh7EB2nz3U7KmT4pXCzHYPcSjk1ax36jU92PR7SSG3
+	 P23YlgXZUcKG+PhEUUxOY2wN6KNDMf8NbsBWrxc0YgJxhQrDunJ7xUJ0h57wky7NdZ8J1
+	 XO/lMVZPOgy8A7yfAzf3t8Faty4A3tWOvoDPkwzGriIUDsDohogLAZ/XoSfJSnDhGJXGx
+	 C4aqhXQQ9oTCaPNnuG7eLxFYCZIieI2pb7KsQoeGYF4cVdvApuAJDWy03AQnpdxyd51dM
+	 pFutgSnS8cQnlx8PpAyK1jKq8NZRyD+LBS+0WdLclukOIqIcZtAaBohQ8ekunQk/vQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gizNLCQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y7+Uq2Rd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3239606A320;
-	Wed, 16 Dec 2026 16:42:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E5D8606A31D;
+	Wed, 16 Dec 2026 16:42:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2gizNLCQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343641F00936;
-	Wed, 16 Dec 2026 16:42:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y7+Uq2Rd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA8D51F00936;
+	Wed, 16 Dec 2026 16:42:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439367;
-	bh=E6cIMnYq9uOeX/7CtTjSKrOCM0pk22R1I3QptxYM19w=;
+	s=korg; t=1797439370;
+	bh=Bj9I9r8VuZHUpekEkMlmNkhs2dwxJuyfHKvif4ASj3U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2gizNLCQRYBU9fssE4Kv6kRdmCvXBJSJTWV/Lih1D5nS+L7kR+axFjEEZ9IzgqrTd
-	 MzT/aenrWrXyhmv6KcaqXfkxyyjS/9YaAs8q37xjrsgAebTssgGyldC7jShtC95K+C
-	 Vvt+3JqZ9UcGiTDEI1VWLNXd5aS4TLgBOvIh/Ud8=
+	b=y7+Uq2RdPjRrRVgO6qnylJUZKdm3+dwrrq/AJLtJFdPzipOpg/qsePlVojo/LXk7i
+	 46OVv0/Ryz3QRFAPUAQzMWw79PzlO0/fYq16OY4ov1zsapah+dwASKoOITCHrM4dGo
+	 NsT9kZlmr6pNPjgY/uUkCWCF6yFc05zUf1v16O6Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.18 671/986] fuse: dont truncate under a shared inode lock in fuse_direct_IO()
-Date: Wed, 16 Dec 2026 15:48:50 +0100
-Message-ID: <20261216145344.988600473@linuxfoundation.org>
+	Frederick Lawler <fred@cloudflare.com>,
+	Jacob Keller <Jacob.e.keller@intel.com>,
+	Francisco Javier Felix Belmonte <ffelix@inode64.com>,
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 672/986] ice: Fix page fault on XDP_PASS skb allocation failure
+Date: Wed, 16 Dec 2026 15:48:51 +0100
+Message-ID: <20261216145345.012296565@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,130 +72,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Frederick Lawler <fred@cloudflare.com>
 
-commit 19a98978259e6b447d1eb2eaba35d897762b4ab5 upstream.
+commit 8edd5216eb40e8d41035933dd1be3d5aab5ef8ba upstream.
 
-On a failed write fuse_direct_IO() rolls back the i_size extension done
-by a partially completed extending write.
+In the XDP_PASS receive path, xdp_build_skb_from_buff() can return
+NULL when it cannot allocate an skb head. ICE currently clears
+xdp->data before checking for that failure, then passes the buffer to
+libeth_xdp_return_buff_slow(). The return helper needs xdp->data to
+find and recycle the page-pool buffer, so the NULL pointer can cause
+a page fault instead.
 
-	/* For extending writes we already hold exclusive lock */
-	if (ret < 0 && offset + count > i_size)
-		fuse_do_truncate(file);
+Leave xdp->data intact on the failure path so the helper can recycle
+the buffer; it clears the pointer afterward. On success, clear the
+pointer only after the skb has taken ownership of the buffer.
 
-The comment states the safety argument: if the write extends past EOF,
-then fuse_dio_lock() must have taken the inode lock exclusively, so
-fuse_do_truncate() -> fuse_do_setattr() -> fuse_set_nowrite() is
-serialized against other truncates.
+Observed on a real machine. Patch not yet tested on a real machine.
 
-That argument does not hold, because the two sides test different
-snapshots of i_size.  fuse_dio_wr_exclusive_lock() decides on the lock
-mode using fuse_io_past_eof(), and fuse_direct_IO() re-reads
-i_size_read() afterwards.  i_size is not protected by the inode lock in
-fuse, only by fi->lock, so it can shrink in between.
+BUG: unable to handle page fault for address: ffc0e085fa000010
+PGD 0
+Oops: Oops: 0000 [#1] SMP NOPTI
+RIP: 0010:libeth_xdp_return_buff_slow+0x33/0x50 [libeth_xdp]
+Code: 53 48 89 fb f6 47 34 01 74 16 8b 47 30 48 8b 57 18 31 f6 48 8d bc 02 c0 fe ff ff e8 d7 fd ff ff 48 8b 3b e8 bf ed ff ff 31 d2 <48> 8b 78 10 48 89 c6 e8 61 fd ff ff 31 c0 48 89 03 5b e9 a1 3e 5b
+RSP: 0018:ff80ef514ccb7ba0 EFLAGS: 00010246
+RAX: ffc0e085fa000000 RBX: ff80ef514ccb7c20 RCX: 0000000000000000
+RDX: 0000000000000000 RSI: 0000000000000000 RDI: 0000000080000000
+RBP: ff80ef514ccb7ca0 R08: 0000000000000246 R09: 0000000000000000
+R10: ffbe1c5fb6497e01 R11: 0000000000000003 R12: ff4ef6240d34a6a0
+R13: 0000000000000000 R14: ff4ef62bd9abe400 R15: 0000000000000536
+FS:  0000000000000000(0000) GS:ff4ef629f203f000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: ffc0e085fa000010 CR3: 00000034082dd004 CR4: 0000000000771ef0
+PKRU: 55555554
+Call Trace:
+ <TASK>
+ ice_napi_poll+0xd6f/0xf10 [ice]
+ __napi_poll+0xbf/0x200
+ bpf_trampoline_6442499332+0x79/0x123
+ __napi_poll+0x5/0x200
+ net_rx_action+0x325/0x7c0
+ handle_softirqs+0xd3/0x270
+ run_ksoftirqd+0x25/0x30
+ smpboot_thread_fn+0xf3/0x220
+ kthread+0xfd/0x240
+ ret_from_fork+0x12e/0x190
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
 
-Fix this by only rolling back when the inode lock is held exclusively,
-which is what fuse_do_truncate() requires.  Pass that down from
-fuse_direct_write_iter(), which already knows; the ->direct_IO instance
-is only reached for writes through generic_file_direct_write() from
-fuse_cache_write_iter(), which always holds the lock exclusively.  It is
-also reached for reads from generic_file_read_iter() with no inode lock
-held at all, but the rollback is write-only, so the flag is ignored
-there.
-
-Skipping the rollback in the shared case is correct: the write was
-non-extending when the lock mode was decided, so there is nothing to roll
-back.  Should a concurrent shrink have left i_size larger than the
-server's size, fuse_invalidate_attr_mask(FUSE_STATX_MODSIZE) has already
-been called and the next getattr resyncs it.
-
-Fixes: 153524053bbb ("fuse: allow non-extending parallel direct writes on the same file")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-dd214614-11a0-4836-a4f8-d013da3d86b7
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Fixes: 93f53db9f9dc ("ice: switch to Page Pool")
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: Frederick Lawler <fred@cloudflare.com>
+Reviewed-by: Jacob Keller <Jacob.e.keller@intel.com>
+Tested-by: Francisco Javier Felix Belmonte <ffelix@inode64.com>
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Reviewed-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Acked-by: Jesper Dangaard Brouer <hawk@kernel.org>
+Link: https://patch.msgid.link/20261202-ice-xdp-fix-upstream-v1-1-31a1d5d26e87@cloudflare.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/file.c |   35 +++++++++++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 6 deletions(-)
+ drivers/net/ethernet/intel/ice/ice_txrx.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -1742,14 +1742,15 @@ static ssize_t __fuse_direct_read(struct
- 	return res;
- }
+--- a/drivers/net/ethernet/intel/ice/ice_txrx.c
++++ b/drivers/net/ethernet/intel/ice/ice_txrx.c
+@@ -990,7 +990,6 @@ static int ice_clean_rx_irq(struct ice_r
  
--static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter);
-+static ssize_t __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter,
-+				bool exclusive);
+ construct_skb:
+ 		skb = xdp_build_skb_from_buff(&xdp->base);
+-		xdp->data = NULL;
  
- static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
- {
- 	ssize_t res;
+ 		/* exit if we failed to retrieve a buffer */
+ 		if (!skb) {
+@@ -999,6 +998,8 @@ construct_skb:
+ 			continue;
+ 		}
  
- 	if (!is_sync_kiocb(iocb)) {
--		res = fuse_direct_IO(iocb, to);
-+		res = __fuse_direct_IO(iocb, to, true);
- 	} else {
- 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
- 
-@@ -1770,7 +1771,7 @@ static ssize_t fuse_direct_write_iter(st
- 	if (res > 0) {
- 		task_io_account_write(res);
- 		if (!is_sync_kiocb(iocb)) {
--			res = fuse_direct_IO(iocb, from);
-+			res = __fuse_direct_IO(iocb, from, exclusive);
- 		} else {
- 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
- 
-@@ -2790,8 +2791,13 @@ static inline loff_t fuse_round_up(struc
- 	return round_up(off, fc->max_pages << PAGE_SHIFT);
- }
- 
-+/*
-+ * @exclusive tells whether the inode lock is held exclusively.  Only then is
-+ * it allowed to truncate the file in the error path below.  It is only looked
-+ * at for writes, so read callers may pass anything.
-+ */
- static ssize_t
--fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
-+__fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
- {
- 	DECLARE_COMPLETION_ONSTACK(wait);
- 	ssize_t ret = 0;
-@@ -2878,14 +2884,31 @@ fuse_direct_IO(struct kiocb *iocb, struc
- 
- 	if (iov_iter_rw(iter) == WRITE) {
- 		fuse_write_update_attr(inode, pos, ret);
--		/* For extending writes we already hold exclusive lock */
--		if (ret < 0 && offset + count > i_size)
-+		/*
-+		 * Rolling back a failed extending write needs the exclusive
-+		 * inode lock.  The i_size read above may have raced with a
-+		 * concurrent shrink by the server, in which case this is not
-+		 * an extending write after all and there's nothing to roll
-+		 * back; the attributes were invalidated above anyway.
-+		 */
-+		if (exclusive && ret < 0 && offset + count > i_size)
- 			fuse_do_truncate(file);
- 	}
- 
- 	return ret;
- }
- 
-+/*
-+ * Writes only get here through generic_file_direct_write(), which is always
-+ * invoked with the inode lock held exclusively.  Reads also get here from
-+ * generic_file_read_iter() without any inode lock, but @exclusive is not
-+ * looked at in that case.
-+ */
-+static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
-+{
-+	return __fuse_direct_IO(iocb, iter, true);
-+}
++		xdp->data = NULL;
 +
- static int fuse_writeback_range(struct inode *inode, loff_t start, loff_t end)
- {
- 	int err = filemap_write_and_wait_range(inode->i_mapping, start, LLONG_MAX);
+ 		vlan_tci = ice_get_vlan_tci(rx_desc);
+ 
+ 		/* probably a little skewed due to removing CRC */
 
 
