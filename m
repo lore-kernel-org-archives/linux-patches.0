@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433105;
-	b=mUhdjgpQc2ons90NzDJO3y3PlcCnYZJtPHEPJ4PGw7cNFv/rSRCKfVCqMfZGd8GY0kYK
-	 Vr5xDIrMyQ1JNenVP6JV9M47ERL+lSLogU1nKtZAuTeNpuP6YmXFCe2ne2Efy1MFTw6G4
-	 BCxgqj+7royESzuJ0ah9ktuVGR77dD0HfX7SbX6qRnimnD3RhtTmNAVzrPDi6S/I4x2qX
-	 jzQ1KNJ217MXsOs+SB9gBPQKkVsVqr7VYV9TFKlCpSPVjlcSPYIQvA3078JOYiDNzaGVl
-	 r/ZnD/gVza7ZUmtf/myKjmE0QLfLePjTrBmALGVH4OjSpU6Ic3nIZ0sg1R+/L0Rv0AQ==
+	t=1797433108;
+	b=nFEKCGLZ5bk9mfIBGdYHh/WrdWt9H4iWCv+UvaM5yeseXzYlry856SqN2sHeoYKzi5UJ
+	 1lI5kr7x6Q1uKuvjezxPSiVpic/iAzD/18J1t24KkpdLZLGs8oJH0yL6UexgyoHb8wohm
+	 Cex6H/V5ejmY16Cf3t90eq3/wgP6B5jcptzjwBnr8gvw5mvTsFVdDpHem+kuclz6yaeFE
+	 0GVmA09YCfCsSW7eMUluFAbqSOzjsbkcPRqP3EHTy2jW48JUIy7UlcvBE1awnH8ZeVIC0
+	 hglH6G+2lqfwO8CziHG5/1btlLi/JqrWgRDMlUf0IYObIl1fQkGxeO7GlbX26HTSfnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DC8S/pj3BHS7O50LflUy1+dUNbJQpxj5w9RvexELbsc=;
-	b=Lvvbg87tdk86f5Wv29tAs+gZIjUzy4LkxD3I5+1bTMmZqmffTCJfXrUS329MSVyli4wS
-	 EQ4j+NBB79LeqUpIew1FCU24gPKu99cljDMpKAmqC0ZbdaNIu74G1C3L3qjj2041rA2pl
-	 G09cFvgy+IWGtqYGwDr81uZejEUfda6MqIZggKi5YFtmrl55/rekn6/q/Q+Eq43dw5Fmt
-	 Ehjv+WsWBGbnWAqt+gvdlm44yNfEXghjUDj0soaeT4P3zdb672N1HLOwYax+GeDiUBldY
-	 /GDWdAJdNwzp0frLIECtX3U9CTOjz0W7z5kiM3iDBxt3fY7+cXC4YwHNfI8O8fHfNBA==
+	bh=HcY8sOGQAywKOzqPrNf4nrYAvy+SyXqGDLMNS9pOnBw=;
+	b=UTgoKJoGkmFxhCHfUpYFS9so1vmolpec71qxwGO/heRBy+cfg7+/ifZvXlVGa4TWisg3
+	 xlmtX/uPZ6XUFi3iVjc0i+NPKhgNJLlXvxaWvb5spMcB396dGrRSAAM7TO7fy8pvtKtYZ
+	 SmN/YF1Vx+MnxqVjUg2Ae/7fPy81hxyK6P6A/KBjqhgXZY3vpwWeq9+SkXv5c85vfP8V9
+	 t/iuETpfjtWAXuyZfyHJFCZHwKAg0/SFJR/nM2ervEWri9Ko07z2KFqJ6FIP4UXW6/gYl
+	 lb76eiXDR3pNcyiegPwUTcACxddySqg+sxQ5AEerz2Lpv7dR/MdsGEBGtgkuYitK34w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mg1Idf7d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VTJ3ylad;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B18606A326;
-	Wed, 16 Dec 2026 14:58:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF279606A324;
+	Wed, 16 Dec 2026 14:58:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mg1Idf7d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4A01F01566;
-	Wed, 16 Dec 2026 14:58:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VTJ3ylad
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5301F00936;
+	Wed, 16 Dec 2026 14:58:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433105;
-	bh=DC8S/pj3BHS7O50LflUy1+dUNbJQpxj5w9RvexELbsc=;
+	s=korg; t=1797433107;
+	bh=HcY8sOGQAywKOzqPrNf4nrYAvy+SyXqGDLMNS9pOnBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mg1Idf7d9G2RmfUDUnGN6VXmrmWa7N6yYstzvIbJ/YLCZmhDAOG6fOEu09Ej72ozl
-	 ncs3EhYyI4VV9Ta6drztNKxd8np/XbnBciR97tveZrHglCkXZfOSvdYgEL98/50g02
-	 hQ3Ud7YCSxbCRgkUsRSLIo8BQjUUNe5Ef3qZNDUI=
+	b=VTJ3yladqJl76DlXomNuG8+RQ51aL/XoUiRfCGfQsDr7fPRQFHku0MSUwumScWKlY
+	 P8a5VBXoBprhDELibmymEQrjS16LzK7aLXbQtwiW5aN48AjIBV8NmHOJ+3bxFFxpeV
+	 V3stX6x4gJlSMygc+JpIn902rfTWCpS8mOJ+SDHI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
-	=?UTF-8?q?Jouni=20H=C3=B6gander?= <jouni.hogander@intel.com>,
-	Lee Shawn C <shawn.c.lee@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	=?UTF-8?q?Rapha=C3=ABl=20Gallais-Pou?= <raphael.gallais-pou@foss.st.com>,
+	Yannick Fertre <yannick.fertre@foss.st.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0087/1124] drm/i915/alpm: Fix tCDS multiplier in AUX-less wake time
-Date: Wed, 16 Dec 2026 15:37:08 +0100
-Message-ID: <20261216145344.816214563@linuxfoundation.org>
+Subject: [PATCH 7.3 0088/1124] drm/stm: ltdc: create blend mode property
+Date: Wed, 16 Dec 2026 15:37:09 +0100
+Message-ID: <20261216145344.842936801@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,56 +70,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Shawn C <shawn.c.lee@intel.com>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-[ Upstream commit 9090dc915f4ce7fb531a305c823749d86f1dd329 ]
+[ Upstream commit 683dab0ca8a4487def33a7689da77f5eed51fca8 ]
 
-eDP 1.5 Figure 5-8 shows the CDS period as 2 x t2, which is also
-the default of DPCD 0x116 bit 3. Use it in the wake time
-calculation instead of 1 x t2.
+After commit 860e748bddcc ("drm: ensure blend mode supported if pixel
+format with alpha exposed") we get warnings at boot:
 
-This fixes panel flickering seen on some panels when Panel Replay
-is enabled.
+stm32-display 48010000.display-controller: [drm] [PLANE:37:plane-0] pixel format with alpha exposed but blend mode not setup. Please fix.
 
-v2: Add Fixes tag
-v3: Update commit message
+The LTDC blends the pixel formats with alpha by straight alpha, the
+only mode implemented in the driver. Create the blend mode property
+with DRM_MODE_BLEND_COVERAGE only.
 
-Fixes: da6a9836ac09 ("drm/i915/psr: Calculate aux less wake time")
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Lee Shawn C <shawn.c.lee@intel.com>
-Reviewed-by: Jouni Högander <jouni.hogander@intel.com>
-Signed-off-by: Jouni Högander <jouni.hogander@intel.com>
-Link: https://patch.msgid.link/20261203103822.585716-1-shawn.c.lee@intel.com
-(cherry picked from commit 0f1447018365f7ef05feebcf2b7163113dae5193)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Fixes: 860e748bddcc ("drm: ensure blend mode supported if pixel format with alpha exposed")
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Reviewed-by: Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
+Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Link: https://patch.msgid.link/20261028131823.2649142-1-dario.binacchi@amarulasolutions.com
+Signed-off-by: Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_alpm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/stm/ltdc.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_alpm.c b/drivers/gpu/drm/i915/display/intel_alpm.c
-index f1383764b7028..40d365a414c56 100644
---- a/drivers/gpu/drm/i915/display/intel_alpm.c
-+++ b/drivers/gpu/drm/i915/display/intel_alpm.c
-@@ -91,7 +91,7 @@ static int get_lfps_half_cycle_clocks(const struct intel_crtc_state *crtc_state)
-  * The tLFPS_Period, Max term is 800ns
-  * The tSilence, Max term is 180ns
-  * The tPHY Establishment (a.k.a. t1) term is 50us
-- * The tCDS term is 1 or 2 times t2
-+ * The tCDS term is 2 times t2, it can be configurable
-  * t2 = Number ML_PHY_LOCK * tML_PHY_LOCK
-  * Number ML_PHY_LOCK = ( 7 + CEILING( 6.5us / tML_PHY_LOCK ) + 1)
-  * Rounding up the 6.5us padding to the next ML_PHY_LOCK boundary and
-@@ -110,7 +110,7 @@ static int _lnl_compute_aux_less_wake_time(const struct intel_crtc_state *crtc_s
- 	int tml_phy_lock = 1000 * 1000 * tps4 / crtc_state->port_clock;
- 	int num_ml_phy_lock = 7 + DIV_ROUND_UP(6500, tml_phy_lock) + 1;
- 	int t2 = num_ml_phy_lock * tml_phy_lock;
--	int tcds = 1 * t2;
-+	int tcds = 2 * t2;
+diff --git a/drivers/gpu/drm/stm/ltdc.c b/drivers/gpu/drm/stm/ltdc.c
+index 8818dcf98da79..bf331b7edae29 100644
+--- a/drivers/gpu/drm/stm/ltdc.c
++++ b/drivers/gpu/drm/stm/ltdc.c
+@@ -1642,6 +1642,7 @@ static struct drm_plane *ltdc_plane_create(struct drm_device *ddev,
+ 	drm_plane_helper_add(plane, &ltdc_plane_helper_funcs);
  
- 	return DIV_ROUND_UP(tphy2_p2_to_p0 + get_lfps_cycle_time(crtc_state) +
- 			    SILENCE_PERIOD_TIME + t1 + tcds, 1000);
+ 	drm_plane_create_alpha_property(plane);
++	drm_plane_create_blend_mode_property(plane, BIT(DRM_MODE_BLEND_COVERAGE));
+ 
+ 	drm_dbg_driver(plane->dev, "plane:%d created\n", plane->base.id);
+ 
 -- 
 2.53.0
 
