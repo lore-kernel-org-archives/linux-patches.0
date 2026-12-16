@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440563;
-	b=uttBQjhwXxIgA3Ji0tF7LiB2m/jI2bKUm86InYx6wazbRWTLf+hqYapCilgnsOJVts7k
-	 c6aSinjnrx6275KviHLL+TWGYlkMuJrgJaYOSnyjMSKmTz7Jkk9vmRDf1XR3LeLhJyl0r
-	 aLPg3UEKYNkhQcI5Mqa2s2HfXCWbJ47f3AHWGZNk84PpWciiSmUgNP8ZiKhOhAB+2+Igx
-	 K863IrBteRMcEo+ubvB2JIO4qdjQBrOmraUBf7xmRVv7JtQZ23iMIZgrL84l2y79E931u
-	 ZQFj0Agxxe34jqpj27egO9UxLZquDj8b4xw6/PcH3v3SqJs5rc6kE2P+ttSKogLQLwA==
+	t=1797440566;
+	b=yCSbwFEe4VFtT9YLmZ4672XgF0yPBxR9nygLT0dfx9TeLiSA8ja+YoFo28MmixJ4M5zd
+	 Phe7bNv32FkVDwWajCapWmGhqGLLVE6x6yGTyfQEA8YX9rv0NzHfiGuUTj199fGYt/0hd
+	 W5u/GrDZBB0QqjHg5wme/ViqjRYv/PpjlSCyc9gRvExcDhvADqYCCSrugTLhWu6IsF0qy
+	 +6vf3cGuYbOXjIec8G3yKTi8AEIrPVB+ytmxT2B7SRUP3WHH9e6+PN5chfgHrGl2uqMUw
+	 aEQMKPiN/1I1yln9LQh7g7GnRHBYhxK7lTt/KIPh3TFwB/xXEmTaQyTAA6/jM6UqjVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ttYOqxv5KVtnNy1JBMqLTeZcZPVLquLI1xDHoxbTR/E=;
-	b=vUwcvuZmK5ZG4OW04+z/Mn48+MQDGY5VQKOipFlMNXbFZ3vXltotNgYBYjEchVLtcD9I
-	 ae7a2aNCvTqOPjX+Fjl5qBRVmXF058cjJMV2JEue5zJt5JtdTQn1lH5Jj4TKCQQ81kN1+
-	 +6sQFrpyXiyhF6ZMK1L2WiK7bMl34MzMMdeaEpmNgW3A4sVxmBsRj9Oc4qSjPO431pxPm
-	 4+c/HzuvzgOtAsB2seooaD9iT4EExgLOdNf5HBGIfumD9xkweM7fsqtXN4oXu7tGRjH/G
-	 N477WPCFuTM8QKW5MC9KFmN5iggqQkEdrBe4JiMwuu5AHXxtQFQ/8gmGw1zTosUvMmg==
+	bh=4Z/HP17V7aSqY5Ma1vGiLW4wQwmpNfqnx0jg9kAoROc=;
+	b=OwBMZvd5EZ4G+6rL9DDVvJCxa2Gcuh6llI7VsMKItsarY/RD9/NF4JjGJh+3cEnMs9mb
+	 +eByt5HB0WiX+DtDk0o20Z2zvCox4MagexpcXobEZcoljAcIdVgbvok/q0wQBZ6nk5N6S
+	 +drCQBIqAyO6ZRVRqbFTebvtXIpXRvIrf2R3Sm/jGDLbZDTr32yWcI05DAYwLWgpj1WAX
+	 I1PGp6Utq4lkMVS1UR0YY+05XE8CL5WUzImD9SCHprmyg3F4qBiu3MwOqQs9AEyucYwbh
+	 kPFJWwzJdn70jxoPaVaCdUd04DCMynWi4iRZEVI9mA7z0X+gOsN4QP1OjQBUvHgNLjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T4ZhEcRI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y4Km+zL3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 616C2606A320;
-	Wed, 16 Dec 2026 17:02:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225F0606A320;
+	Wed, 16 Dec 2026 17:02:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T4ZhEcRI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B45AC1F01562;
-	Wed, 16 Dec 2026 17:02:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y4Km+zL3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 777A21F00936;
+	Wed, 16 Dec 2026 17:02:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440563;
-	bh=ttYOqxv5KVtnNy1JBMqLTeZcZPVLquLI1xDHoxbTR/E=;
+	s=korg; t=1797440566;
+	bh=4Z/HP17V7aSqY5Ma1vGiLW4wQwmpNfqnx0jg9kAoROc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T4ZhEcRIp+lq0HvsMDk3AmMpkw42oK4sF5Wp3TO9USOVecWdYNVcnhM7u8DG5D9zP
-	 BJxxJnk2xmSM5O7WN4y3B3hbNfTcUJPpngEqMBeXmWGXa2UXxGMEJpZhKhkJ2STm3G
-	 tD3dp9OdCqBUQ2bvbYRaMzQsU9g537af7Jxf0Tes=
+	b=Y4Km+zL3Ne+yds7V61rUHNux5zUfLC9oRb+838i3LmhTDQatuS+wRxECINidIzDVm
+	 RpaXYW16dOTXhb4G8RZNgA6VVB2yGc+VsXBoCb1HNUO/+eICj6Lj0khBy+rp3iF4/t
+	 PCpYR4oVFeJaG6d5esSFu6FNvbbK6ZOfyKWvrWgg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jianbo Liu <jianbol@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 114/747] net/mlx5e: Serialize IPsec netevent MAC snapshots
-Date: Wed, 16 Dec 2026 15:43:04 +0100
-Message-ID: <20261216145308.739565997@linuxfoundation.org>
+Subject: [PATCH 6.12 097/747] scsi: ufs: ufs-sprd: Fix vdd-mphy regulator leak on probe failure and remove
+Date: Wed, 16 Dec 2026 15:42:47 +0100
+Message-ID: <20261216145308.293615257@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,102 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jianbo Liu <jianbol@nvidia.com>
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
 
-[ Upstream commit 1a36bca2c8268a81edfe1b0b3b3d0b2fc480984e ]
+[ Upstream commit 4be084ac36f95f95e21a1e39207e87326967a73d ]
 
-mlx5e_ipsec_netevent_event() runs in atomic context on the global
-netevent chain and snapshots the neighbour MAC into the per-SA work
-data, which mlx5e_ipsec_handle_netdev_event() then reads from a
-workqueue. The two are unsynchronized and can tear the address.
+ufs_sprd_n6_init() enables the vdd-mphy regulator, but nothing ever
+disables it again: the driver has no .exit callback and no other path calls
+regulator_disable(), so the power rail stays enabled after a failed probe
+as well as after driver removal.
 
-Protect the shared address with a dedicated spinlock in struct
-mlx5e_ipsec_netevent_data. x->lock can't be taken here, it may
-deadlock with the ASO event path.
+The UFS core calls the vops .exit callback from ufshcd_hba_exit(), which
+runs on probe failure and on remove, so an .exit hook is the natural place
+to release the supply.  All other vendor drivers in drivers/ufs/host/
+already provide one.
 
-Discovered by Sashiko. Not reproduced, the window is a few
-instructions wide. Tested on ConnectX-7 (fw 28.48.1000) under KASAN
-and lockdep with 10k neighbour updates during traffic, no splat.
-
-Fixes: 4c24272b4e2b ("net/mlx5e: Listen to ARP events to update IPsec L2 headers in tunnel mode")
-Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
-Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261126215614.792598-10-tariqt@nvidia.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: df7320bac37e ("scsi: ufs: ufs-unisoc: Add support for Unisoc UFS host controller")
+Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261110065457.1280-1-laixiangwu@cmss.chinamobile.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/en_accel/ipsec.c   | 14 ++++++++++++--
- .../ethernet/mellanox/mlx5/core/en_accel/ipsec.h   |  2 ++
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ drivers/ufs/host/ufs-sprd.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-index 7bf56a58a86c1..3761c4e352f3c 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.c
-@@ -671,15 +671,20 @@ static void mlx5e_ipsec_handle_netdev_event(struct work_struct *_work)
- 	struct mlx5e_ipsec_sa_entry *sa_entry = work->sa_entry;
- 	struct mlx5e_ipsec_netevent_data *data = work->data;
- 	struct mlx5_accel_esp_xfrm_attrs *attrs;
-+	u8 addr[ETH_ALEN] __aligned(2);
+diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
+index d220978c2d8c8..f3a65ac7d4306 100644
+--- a/drivers/ufs/host/ufs-sprd.c
++++ b/drivers/ufs/host/ufs-sprd.c
+@@ -269,6 +269,13 @@ static int ufs_sprd_n6_init(struct ufs_hba *hba)
+ 	return 0;
+ }
  
- 	attrs = &sa_entry->attrs;
- 
-+	spin_lock_bh(&data->lock);
-+	ether_addr_copy(addr, data->addr);
-+	spin_unlock_bh(&data->lock);
++static void ufs_sprd_n6_exit(struct ufs_hba *hba)
++{
++	struct ufs_sprd_priv *priv = ufs_sprd_get_priv_data(hba);
 +
- 	switch (attrs->dir) {
- 	case XFRM_DEV_OFFLOAD_IN:
--		ether_addr_copy(attrs->smac, data->addr);
-+		ether_addr_copy(attrs->smac, addr);
- 		break;
- 	case XFRM_DEV_OFFLOAD_OUT:
--		ether_addr_copy(attrs->dmac, data->addr);
-+		ether_addr_copy(attrs->dmac, addr);
- 		break;
- 	default:
- 		WARN_ON_ONCE(true);
-@@ -690,6 +695,7 @@ static void mlx5e_ipsec_handle_netdev_event(struct work_struct *_work)
- 
- static int mlx5_ipsec_create_work(struct mlx5e_ipsec_sa_entry *sa_entry)
++	regulator_disable(priv->vregi[SPRD_UFS_VDD_MPHY].vreg);
++}
++
+ static int ufs_sprd_n6_phy_init(struct ufs_hba *hba)
  {
-+	struct mlx5e_ipsec_netevent_data *ndata;
- 	struct xfrm_state *x = sa_entry->x;
- 	struct mlx5e_ipsec_work *work;
- 	void *data = NULL;
-@@ -725,6 +731,8 @@ static int mlx5_ipsec_create_work(struct mlx5e_ipsec_sa_entry *sa_entry)
- 		if (!data)
- 			goto free_work;
- 
-+		ndata = data;
-+		spin_lock_init(&ndata->lock);
- 		INIT_WORK(&work->work, mlx5e_ipsec_handle_netdev_event);
- 		break;
- 	default:
-@@ -978,7 +986,9 @@ static int mlx5e_ipsec_netevent_event(struct notifier_block *nb,
- 
- 		data = sa_entry->work->data;
- 
-+		spin_lock_bh(&data->lock);
- 		neigh_ha_snapshot(data->addr, n, sa_entry->dev);
-+		spin_unlock_bh(&data->lock);
- 		queue_work(ipsec->wq, &sa_entry->work->work);
- 	}
- 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-index 99dace3bbb701..b22aef58e76d8 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec.h
-@@ -155,6 +155,8 @@ struct mlx5e_ipsec_work {
- };
- 
- struct mlx5e_ipsec_netevent_data {
-+	/* Protects addr shared by the notifier and workqueue. */
-+	spinlock_t lock;
- 	u8 addr[ETH_ALEN];
- };
- 
+ 	int ret = 0;
+@@ -397,6 +404,7 @@ static struct ufs_sprd_priv n6_ufs = {
+ 	.ufs_hba_sprd_vops = {
+ 		.name = "sprd,ums9620-ufs",
+ 		.init = ufs_sprd_n6_init,
++		.exit = ufs_sprd_n6_exit,
+ 		.hce_enable_notify = sprd_ufs_n6_hce_enable_notify,
+ 		.pwr_change_notify = sprd_ufs_pwr_change_notify,
+ 		.hibern8_notify = sprd_ufs_n6_h8_notify,
 -- 
 2.53.0
 
