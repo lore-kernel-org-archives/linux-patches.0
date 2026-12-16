@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436526;
-	b=NirrMBim2RMottYqjZ83UZqeQu8dGRIsnnxlmd2KDrgb4dfntIDcN8Rmw4h9E8/mWano
-	 w87HP6+KyTNnKfKijOMCTyjqYwVUp3BOTNPfuLC0eUcvz7Qu8CejyE+rRH17VUdGAlAa2
-	 3ULpM4/GoHd1hgGYW/SKYJQ2O9YpsA5ObcQfCSWogAh9qQk/7s/GPBk6kXjp7Nwnn9mUc
-	 6U7difGmrTfPQdwIt/WM08BcVvomBQXBZpUy/B7p/3Xu9d2rDd82n45NIYJV37BeyqZ4j
-	 lr5wkzZkM0NQ+zRW4HwZfTqTsqK2dCXyo4QroFd1vweiY0aOtTvWy0XSLqhDtY5a0bA==
+	t=1797436529;
+	b=z5+jpI2nfWXbeR/YhFikE/iKoXDiUlDSA2TFphafzSmrjCWjiSzfDH5rVCGSVmp/oFUX
+	 6jcxl/wkTi1JQXVTjfvfUJEq3mbHzBdHQsoKyM7S5hfWUE4e7Zi+UT+lSLL9E300VBRhD
+	 bEs9hVs9nZmCsHk7dApYzOAGWvzXso1iwcP9wbsN9xq8GUYD23wRDcIVblvk3t2sCGfjF
+	 4K0CCZdNcsisj8/M3VSEpc6y3Qtxf0YRggLFZrraCKICetl2id152rIqPypMaxb5wMONq
+	 jOElr1uzVuso5N32THCHeY9ZQ/g7DIiPlrG65UIGICl+U4ho68MG/LkYBIASSVcHPSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436529;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cWret6iwudS130979uXCUNi+nd2sc47gqOQ6XnX3yNQ=;
-	b=vuqCige6Q9s03a6KPXY8nV5bbr9LldKyjbE/tzXBoJhwOyf1zKo7ni8hJNsAqEU/4g0c
-	 23LaGEDvphsI/3NSuHx0gLNMHCtOYR7o5iCohIdl47Cjt7tTF0ZaZ1sSQ9MLHCGdiybx8
-	 NEQB439HixX9kqaCysBPp5bX31NgSULdD1GxxkhByCHPfvvqM7lx26z45TAZVDL80BJCe
-	 MYcgiTjrvLFdBlL0zbpFugNV5+41YO8YoaHnHYV1/XWRYOSvpVutly7N1OdClAtxFVNx6
-	 6h7BpL1RF8EuR0rIGK81f0bPQpMQ6pCfVR4X4pb3dP127qxaly8OeoCnsCwDEKbAV5A==
+	bh=s891MQS3s1BDfYFWZD+wd9UOU+T4UJkerCUloHjiWz8=;
+	b=bpg0sQtWqwZyZ3l3RZNVVCkMCzJ0xpJ4LyepnGedsEwIbN6aRqCNo4Oh56ya63NGWBiu
+	 seSJJU5oq73d/y4NIerjZTnU+Onc4OTSP96K/wQgOCGSHkU8M/VX5Gnvnj3aejgihwQgu
+	 MwXGU3MX87EweuUYxV9HHqOuVJFJZvpESwpBcgr9RuNqV5PDRSIOBktElVGeXz9mOB5lz
+	 YUYehJY/I6bguQqVozagsE4AFKcCXvOzKcG9KYsghvf/veyJ6mBtECuGEpNcPH/sRU/5T
+	 kryqlW+zQR2z318v0j3j+vkBih7sJ44dxSde3JizQjAuMPSIETBA+ufnpm5O/yzE0LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HbekRNva;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jz5jdmjH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63AC8606A324;
-	Wed, 16 Dec 2026 15:55:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D46A606A336;
+	Wed, 16 Dec 2026 15:55:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HbekRNva
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B97ED1F00936;
-	Wed, 16 Dec 2026 15:55:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jz5jdmjH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78AA91F00936;
+	Wed, 16 Dec 2026 15:55:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436526;
-	bh=cWret6iwudS130979uXCUNi+nd2sc47gqOQ6XnX3yNQ=;
+	s=korg; t=1797436529;
+	bh=s891MQS3s1BDfYFWZD+wd9UOU+T4UJkerCUloHjiWz8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HbekRNva7N/VwPTh1+QKWaKqGLGBVmbsQ4oFtCB8vd0DpFQLiHSo0dD/HnvKQTD89
-	 nNV0Q2mQG3BBlizeXLdbcLYRdTCNSL6I9Wwqtj420tC69gCPsfdlpOBvemvu7lkLNw
-	 bAwEUvL7VXlaYemCII7W6uo5HwOrhbH+Yzm7jHt0=
+	b=Jz5jdmjHK2RiWd5H6R5QWOFBpXCZ56BPgpW8Ur4AK9/DHalE4NmF+5Iiv5wLT1Va7
+	 CSgLaQUUsWCrrB6MCaev2Z6aGGgFuKP4vuTDrLoWX/ASmS+BKaM/ut10isD8nyNeYY
+	 lmfbsqfFZbLY2qFzAlV4BWO0GdVQOQpGBXfIrBy0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Claudio Forain <claudioforain@gmail.com>,
-	Leo Li <sunpeng.li@amd.com>,
+	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+	Mukul Joshi <mukul.joshi@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1087/1124] drm/amd/display: Disallow idle on cursor update during ISM hysteresis
-Date: Wed, 16 Dec 2026 15:53:48 +0100
-Message-ID: <20261216145410.051297055@linuxfoundation.org>
+Subject: [PATCH 7.3 1088/1124] drm/amd: set CP_HQD_PQ_CONTROL.SCOPE for PM4 and KCQs on GFX 12.1
+Date: Wed, 16 Dec 2026 15:53:49 +0100
+Message-ID: <20261216145410.078684614@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,87 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Claudio Forain <claudioforain@gmail.com>
+From: Mukul Joshi <mukul.joshi@amd.com>
 
-[ Upstream commit 7b7139e470ec9e4d9901ba252c2e2bee22f5dbcb ]
+[ Upstream commit 977b7437170ee6903db83a0c32decd028f98076b ]
 
-[Why]
-Idle optimizations are HW-wide, but the Idle State Manager (ISM) runs per
-CRTC. With two displays, a static CRTC's ISM reaches OPTIMIZED_IDLE and
-allows idle optimizations while another CRTC is receiving legacy cursor
-updates, which hold no vblank reference. The cursor CRTC's ISM then sits in
-HYSTERESIS_WAITING, and BEGIN_CURSOR_UPDATE only moves it to
-HYSTERESIS_BUSY without touching idle.
+The previous change set CP_HQD_PQ_CONTROL.SCOPE=3 (SYSTEM) only for KFD
+AQL queues, but PM4 queues and the kernel-managed compute (KCQ) queues
+can also use non-coherently cached ring buffers and hit the same
+stale-packet problem.
 
-Every cursor update then calls dc_stream_program_cursor_attributes(),
-which exits and re-enters idle through synchronous DMUB commands. On DCNs
-that set debug.exit_idle_opt_for_cursor_updates,
-dc_stream_program_cursor_position() does the same, for up to four DMUB
-commands per cursor update under dc_lock. On Xorg with an RX 9070 XT
-(DCN401) the cursor visibly speeds up and slows down.
+Set the scope for both PM4 queues and KCQs as well.
 
-ISM tracing on v7.3.3 while moving the cursor: of 12675 cursor updates that
-started in HYSTERESIS_WAITING, 9172 ran with idle allowed; none of the 866
-that started in FULL_POWER_RUNNING did, as vblank was enabled there.
-
-[How]
-When BEGIN_CURSOR_UPDATE moves a CRTC from HYSTERESIS_WAITING to
-HYSTERESIS_BUSY, disallow idle. The CRTC's hysteresis timer, re-armed on
-END_CURSOR_UPDATE, allows idle again once the cursor stops. Only idle is
-touched; static screen optimizations are left alone. FULL_POWER states
-are not changed: no timer is pending there that would allow idle again.
-The change is not DCN specific, as the cursor attributes path exits idle
-on every DCN.
-
-With this change, the same trace shows none of 22732 cursor updates
-running with idle allowed, and idle is allowed again once the cursor
-stops. Static desktop GPU power is unchanged (25.9 W average over 40 s,
-with and without the change).
-
-Add KUnit tests for the veto and for FULL_POWER_RUNNING leaving idle
-untouched.
-
-Fixes: 754003486c3c ("drm/amd/display: Add Idle state manager(ISM)")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6115
-Link: https://gitlab.freedesktop.org/drm/amd/-/issues/4906
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Claudio Forain <claudioforain@gmail.com>
-Reviewed-by: Leo Li <sunpeng.li@amd.com>
+Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Signed-off-by: Mukul Joshi <mukul.joshi@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 712a9f853a44510de019e784e8ef272fabe9a46a)
-Cc: stable@vger.kernel.org
-[ sashal: Omitted KUnit tests because the required test infrastructure is missing. ]
+Stable-dep-of: ac1e6e469447 ("drm/amdgpu: allow dispatch tunneling on GFX12.1")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c |   17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c             |    1 +
+ drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c |    1 +
+ 2 files changed, 2 insertions(+)
 
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
-@@ -401,6 +401,23 @@ static enum amdgpu_dm_ism_event dm_ism_d
- 			mod_delayed_work(system_dfl_wq, &ism->delayed_work,
- 					 nsecs_to_jiffies(delay_ns));
- 		break;
-+	case DM_ISM_STATE_HYSTERESIS_BUSY:
-+		/*
-+		 * Idle optimizations are HW-wide, so another CRTC's ISM may have
-+		 * allowed them while this CRTC was still in hysteresis. Every
-+		 * cursor update would then exit and re-enter idle through DMUB.
-+		 * Disallow idle when a cursor update starts here; this CRTC's
-+		 * hysteresis timer, re-armed on END_CURSOR_UPDATE, allows it
-+		 * again once the cursor stops. Only idle is touched, not static
-+		 * screen optimizations.
-+		 */
-+		if (ism->previous_state == DM_ISM_STATE_HYSTERESIS_WAITING) {
-+			struct amdgpu_crtc *acrtc = ism_to_amdgpu_crtc(ism);
-+			struct dc *dc = drm_to_adev(acrtc->base.dev)->dm.dc;
-+
-+			dc_allow_idle_optimizations(dc, false);
-+		}
-+		break;
- 	case DM_ISM_STATE_OPTIMIZED_IDLE:
- 		sso_delay_ns = dm_ism_get_sso_delay(ism, acrtc_state->stream);
- 		if (sso_delay_ns > 0) {
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
+@@ -2510,6 +2510,7 @@ static int gfx_v12_1_compute_mqd_init(st
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, RPTR_BLOCK_SIZE,
+ 			    (order_base_2(AMDGPU_GPU_PAGE_SIZE / 4) - 1));
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, UNORD_DISPATCH, 0);
++	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, SCOPE, 3);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, TUNNEL_DISPATCH, 0);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, PRIV_STATE, 1);
+ 	tmp = REG_SET_FIELD(tmp, CP_HQD_PQ_CONTROL, KMD_QUEUE, 1);
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_mqd_manager_v12_1.c
+@@ -248,6 +248,7 @@ static void update_mqd(struct mqd_manage
+ 	m->cp_hqd_pq_control |=
+ 			ffs(q->queue_size / sizeof(unsigned int)) - 1 - 1;
+ 	m->cp_hqd_pq_control |= CP_HQD_PQ_CONTROL__UNORD_DISPATCH_MASK;
++	m->cp_hqd_pq_control |= 3 << CP_HQD_PQ_CONTROL__SCOPE__SHIFT;
+ 	pr_debug("cp_hqd_pq_control 0x%x\n", m->cp_hqd_pq_control);
+ 
+ 	m->cp_hqd_pq_base_lo = lower_32_bits((uint64_t)q->queue_address >> 8);
 
 
