@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444975;
-	b=IimoE76ywfxrPKjfBcCK9rCIEggNDEt9jDh5J4YrcZxrQQxK8tcExQRNkdGkypkAxtFB
-	 Qlaj0dGp6eYh1OVuMtKQqUeUrEkpuPp7BxjCuIZ2oHty8Xr5JgSB2H/Tf0Mj5UcFANWqp
-	 tnHYufKlSJhLGtsgRCR2b7yLysK2VtDkVrCpuruvvMyT+e+RuAISfJo9iSihCKt64Qn9c
-	 er6ESK29VGlexdmVGeWRdPM4b7iRvXxuEPyU0Wxg8CRqlYc2mubR0fJpQ7c8lYN+aUXkn
-	 RhFHGAeHUSSO4936ZIDlHBMqkFYs39SbqZ+rU450XVqZg8f2ux0DCVPwaTni+++TJTQ==
+	t=1797444978;
+	b=mSlWyhEW8J0U/zh55wD1qinBaSWYRuXElv1wPxybkxEmkADJN/ZDRrTBRQIp7sxmByY7
+	 tm+LpxIJ0US2VzuqWGxNfH9Dp3CjGRxA+QxQKtnbtiQkVN3yvDHeATOUJ26a3nMqgL/Aj
+	 g6jfoJqb/dmEoArOqfKdlCUtpVGqFTfMxLY0XczhQg4YEEd0Se+ed6HwRkbqp/KMqHG3d
+	 hZ4Ey8cbrStZme082jOpdSD1Aw6UaDYibXrLhBCIYE9JpCN8VhmRZt1+j+iHmDxYgBpef
+	 8ZAUX19jaaGmG64Z/OztZzfTsOJ2R4soF0rvfeG+382qPEzjqbnKAtydwXivWbBLojg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444975;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444978;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6LGmbZGZvkASurqNTTkXd2xBkZ1PIJdSuT9jMl2RoGc=;
-	b=LitDZcxebHK2ukZa1+GyEkHl5++112YeuG+Qn6uVkCOtXMhCVlG8xjgiyEoL9ZkR1x9t
-	 GK4T5EKX2OuYNOCPAV79KzqwwCQ5ixio9bh0pV5/gXQCSx8bsW3wIKQRsVKaGn/3M4CuH
-	 +6iKLuZTm8Jzg1rK7dR/kklYxO8C8L80cSAHNzlzq0bZA+3GOJvboDhd9uHYEqEq+45AB
-	 7pmOG9hZpFw+equj2eZj/JqrUEnyV7sIGU7Q6nyBUB7UOsGoeFVbD4PG3wB/lkPL9F2JT
-	 lsbIuTJo0yA/b1vM/NJPPLefH1FecD/tEBRGaW9THNNC+flQT0uydEuPAPgR3nVxJLw==
+	bh=OEo73rZFIDr5uJ+iWB2fyoXZYLfPB79n8gE4Y+owDro=;
+	b=bKf021Okxe6HulV/tTcko5XuPv57WbxGbMkQ7IAPG2Lp+wju7QXSKt4qa67ua0qw3z6s
+	 0VFBWw1VP52lPDtaR5Vj31NwMtVVTaUWYqYXfgd0ovlMGBULcMg5kPa+v4VHLQgq0P8mK
+	 OMnhFOy0bE5I6cSg+2d86mhuv/0qWDeD7gbCdXEHJkXBHzuuaeEKGeFExH+KZraS/VBLa
+	 FBokm4q+byrcbTRoMaOtSA5djVaq6EmlX9a3tHHD6gb9UlJX7IQ6kGlaHhgTagBrLUxvp
+	 elDb31r4MsAPOYkjX5kBkgGe5wrz5q92SBlaAEipokRVUNpQpKtZvPn+rmufh78aEmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zo5TFjAM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zQREN1RX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1AB606A327;
-	Wed, 16 Dec 2026 18:16:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90AF8606A33F;
+	Wed, 16 Dec 2026 18:16:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Zo5TFjAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFB311F00936;
-	Wed, 16 Dec 2026 18:16:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zQREN1RX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85D91F00936;
+	Wed, 16 Dec 2026 18:16:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444975;
-	bh=6LGmbZGZvkASurqNTTkXd2xBkZ1PIJdSuT9jMl2RoGc=;
+	s=korg; t=1797444978;
+	bh=OEo73rZFIDr5uJ+iWB2fyoXZYLfPB79n8gE4Y+owDro=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Zo5TFjAMJfDD0LD65KykpnjMSYGik7kpcWM0ay4j+/qErse9l9kzukBLbplhW6skg
-	 4IZka5bUAiVHsrfWuQSRbLY1Kh0QSFjE0ZAAJBkK1SxPmLATyyprlnnNqrb+pbeXBF
-	 B9YahmycsUem2othCNMFJpIEeNaVxotaLwGvw0lA=
+	b=zQREN1RXFR6ZblwMFeWQGazYR57RrnOtOTGXaDkCSLNBHgdB9B05bxxPiYO+YfFsi
+	 Rl5w07qcrClBNXsUh5qAV5Dyi7Jpe1R6Ht+lwbUkmNyt30SkfemasYKNTRkmCSdWcn
+	 NPiSzIui4oJHgG6oNZ9FI/juIZPwPOf3EspUNMVI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
+	Rosen Penev <rosenp@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.1 295/540] hwmon: (ltq-cputemp) depend on HWMON=y
-Date: Wed, 16 Dec 2026 15:49:12 +0100
-Message-ID: <20261216145254.352095752@linuxfoundation.org>
+Subject: [PATCH 6.1 296/540] hwmon: (it87) Clamp limit values before converting them
+Date: Wed, 16 Dec 2026 15:49:13 +0100
+Message-ID: <20261216145254.377714456@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,39 +67,77 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-commit 76a954d9a215edc64a394bfdf3aa5091f4438c6a upstream.
+commit 6170b55d7d6010b276580f0529335f827669a803 upstream.
 
-The XWAY temperature driver is selected by a boolean option under HWMON.
-With HWMON=m the selected built-in object is not included by that
-directory descent.
+Writing a very large value to a voltage, temperature or 16-bit fan limit
+attribute overflows the conversion to the register value, so the limit
+ends up at the opposite end of its range:
 
-Require HWMON=y for this platform driver. This avoids advertising an
-unbuilt sensor; it does not implement a loadable XWAY sensor.
+  in0_max   <- 1000000000000000000    reads back 0
+  temp1_max <- 9223372036854775807    reads back -128000
+  temp1_min <- -9223372036854775808   reads back 127000
+  fan1_min  <- 9223372036854775807    reads back 10
 
-The issue was found by our static-analysis tool and manually reviewed.
+in_to_reg() multiplies the value by 10 before clamping it, and values
+above LONG_MAX parsed by kstrtoul() turn negative when passed in as a
+long. TEMP_TO_REG() adds or subtracts 500 before clamping, and
+FAN16_TO_REG() multiplies the speed by 2 without clamping it at all,
+unlike FAN_TO_REG().
 
-Fixes: 7074d0a92758 ("hwmon: (ltq-cputemp) add cpu temp sensor driver")
+Clamp the values to the range the registers can hold before doing the
+arithmetic. Rounding of in-range values is unchanged.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Link: https://patch.msgid.link/179634928168.74470.5781132422211450535@163.com
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261211042431.787217-2-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/Kconfig |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwmon/it87.c |   16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
---- a/drivers/hwmon/Kconfig
-+++ b/drivers/hwmon/Kconfig
-@@ -983,7 +983,7 @@ config SENSORS_LTC4261
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -580,10 +580,12 @@ static int adc_lsb(const struct it87_dat
+ 	return lsb;
+ }
  
- config SENSORS_LTQ_CPUTEMP
- 	bool "Lantiq cpu temperature sensor driver"
--	depends on SOC_XWAY
-+	depends on SOC_XWAY && HWMON=y
- 	help
- 	  If you say yes here you get support for the temperature
- 	  sensor inside your CPU.
+-static u8 in_to_reg(const struct it87_data *data, int nr, long val)
++static u8 in_to_reg(const struct it87_data *data, int nr, unsigned long val)
+ {
+-	val = DIV_ROUND_CLOSEST(val * 10, adc_lsb(data, nr));
+-	return clamp_val(val, 0, 255);
++	int lsb = adc_lsb(data, nr);
++
++	val = min(val, 255UL * lsb / 10);
++	return DIV_ROUND_CLOSEST(val * 10, lsb);
+ }
+ 
+ static int in_from_reg(const struct it87_data *data, int nr, int val)
+@@ -603,6 +605,7 @@ static inline u16 FAN16_TO_REG(long rpm)
+ {
+ 	if (rpm == 0)
+ 		return 0xffff;
++	rpm = clamp_val(rpm, 1, 1000000);
+ 	return clamp_val((1350000 + rpm) / (rpm * 2), 1, 0xfffe);
+ }
+ 
+@@ -612,8 +615,11 @@ static inline u16 FAN16_TO_REG(long rpm)
+ #define FAN16_FROM_REG(val) ((val) == 0 ? -1 : (val) == 0xffff ? 0 : \
+ 			     1350000 / ((val) * 2))
+ 
+-#define TEMP_TO_REG(val) (clamp_val(((val) < 0 ? (((val) - 500) / 1000) : \
+-				    ((val) + 500) / 1000), -128, 127))
++static inline int TEMP_TO_REG(long val)
++{
++	return DIV_ROUND_CLOSEST(clamp_val(val, -128000, 127000), 1000);
++}
++
+ #define TEMP_FROM_REG(val) ((val) * 1000)
+ 
+ static u8 pwm_to_reg(const struct it87_data *data, long val)
 
 
