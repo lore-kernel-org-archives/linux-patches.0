@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439122;
-	b=tVW6Hv1IPgMjJfmnwVsW+VWYbHTE5NCk0XhGBJlAKuK0lhl+gacHbe/TogC2CqyjcmAO
-	 dFhCLBDFlN96ILnzOVg+xL/bVcaoXko6EBjCK9vAnNYYNFIhSSLpwaZU8bRK2xD5JMhGF
-	 zvrQ1JTClPkcQO8vpYIM0I9GJ18LVZAxfXmmevjb9mJU8YuoHPVw2tFmzMQwC75Bf6wAX
-	 4MF/B3N/cmT6LMPgayNlrdGCk+uOdSoHbT1nDPA6hk0OApGGVh4tuvnkG8PExwIV5Qyf2
-	 aA1Ztdn31Cu/wWCKp+ZC0m65AYVJddQDbk1QGrTkJiOZFNtIoyROpL2ZRXcnp3Fg/lQ==
+	t=1797439124;
+	b=K52gdPl+lIOUdmeYa49E/jxXFC02IWqk2Hkw/WstsIvd8dDzjjpAAXzquFK2n2geN4xV
+	 3kULOP4sWT+ZB97k8560Gl6cem8iKnGEI/xyxGb90kXP1BvI57wyCD132Ydj+upVyAd8u
+	 PogGPkYg+ihlSyS5rKSFgYDzfT2wlUYVaHqGa5zT/tDqtRLhwn6jyhFNrLBWQd3MRoHiQ
+	 ZPJp6uiQFry1RaEhqvRARJucHL6cqo8yKVKo5zam9WdcJL5DI+9KCqNfCPdftALRdSpRe
+	 5n04J33fZHOBNyfcf27D+SyNACoLr8l7BnAGKWW3QC3wPWQzftqhHqpgJ7iC4UB+ZLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439124;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Str0oXmarS1DQQ66y61qwssRnsk+gCQlKva2+fFAL/c=;
-	b=jimrXKFECXBKxef70bn/21YG8p45Z9QBpIlkHSqyMb5ge65mp5gGED57i3PyS385hkC8
-	 psBJ18Zq/iKcyBYhImh7NgJ9s5QBFQeWBndzZ4DpVyfzJ9leVQNMhHUQRVXAu1Pxs30+S
-	 Oo29Ydnpvq68BVy100UuWOcl4GG0yT0p6dA8jxpI7Mxd9mbMi7pzmK+yF5NGOF1tCIsxp
-	 rsclyf05j9tr2/hvowSw9ztHsr+GBIUIIEqjJEtXOVsTHuu56Wl2yTNVZZDdO5HYNilC7
-	 vG3fhNIDLJi/snPyq1o8X9XA45kdsPTsvslvNMs3LobNbceyHno2479JyFBmN1e7bzw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=3AWa4xsMYG10I190/NgntYk0jZvqLusmwmN2dRAg5XA=;
+	b=JV5b1GHNssjhSiHXT5A078C5LdwhPQrREsmPz7lN6sBdtSN30/5ln9G6RSchcsegDHdb
+	 wisXZYOcVdgVXotjRDxSDIxLZTrESrpXEVfsp6nsC1JmnEmgm0jlaYx7CXQRrQBFIiTab
+	 Yg4SAPXhwmi6Vk7sw5I8FKldfzk9MbZO1wODwgm+XIt4Kpd6jocustlTZ1z1/NXUwhWXr
+	 g5Z06qsP8XRM8JcG0mnh1W0MLABSE3g11MJECKj3JHetVSHY6a4rQMgC/OgpKYLyFVBBC
+	 mZkHk2RiC2dPOYJ69L25XRagCc1/v1nvfScICDDyZp0THHtdwJrwDMZt7HTV+Abf8Kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nZ3tZKda;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPIUEKyk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BEE606A326;
-	Wed, 16 Dec 2026 16:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F5B0606A33E;
+	Wed, 16 Dec 2026 16:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nZ3tZKda
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6CA71F0156F;
-	Wed, 16 Dec 2026 16:38:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hPIUEKyk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2E1F01570;
+	Wed, 16 Dec 2026 16:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439121;
-	bh=Str0oXmarS1DQQ66y61qwssRnsk+gCQlKva2+fFAL/c=;
+	s=korg; t=1797439124;
+	bh=3AWa4xsMYG10I190/NgntYk0jZvqLusmwmN2dRAg5XA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nZ3tZKdablIAtde+zTJprzu2jj80bRCPLuUfbaoqjTgHwjpnneg1FRYHqw9nK9r+e
-	 zimvTHJpAgTeXUOuIz7dMHothyawxkGcdSVNgKfMaUU3hFtMRsJE3EiJgv669jm8y7
-	 YfwonvV6iEnNim7fPTvwtzLDVpu7mQ0oO/wB2cfQ=
+	b=hPIUEKykNobnSfCw07i8+BuRLEU4pb0oiokyfMxDeaepovgnLgjuG02drybvw0Myq
+	 k38+6sGbiF3uj6SzOum/W4r5ZK5+Q4YLepp17J2WzxSNH3xVB1gufPtQ1XvlKTBzBu
+	 Vac33tYXIKV6wtHYvgZVtJJ6qbgGMgHqwkcxSY9U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengfei Zhang <zhangfeionline@gmail.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 6.18 584/986] workqueue: Fix stall on pending pwq with no inactive work items
-Date: Wed, 16 Dec 2026 15:47:23 +0100
-Message-ID: <20261216145342.900775839@linuxfoundation.org>
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Jason Xing <kerneljasonxing@gmail.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.18 585/986] xsk: fill in header offsets for TX checksum offload
+Date: Wed, 16 Dec 2026 15:47:24 +0100
+Message-ID: <20261216145342.926091785@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,65 +63,173 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Pengfei Zhang <zhangfeionline@gmail.com>
+From: Jason Xing <kerneljasonxing@gmail.com>
 
-commit 587aacc3f2b9c29cd9ded3f20b223f4357f50789 upstream.
+commit 67d7d9d30d976a1f72cdb993e1a19fedbcfc585e upstream.
 
-pwq_tryinc_nr_active() doesn't try to obtain nr_active for a pwq on
-nna->pending_pwqs. It leaves the activation to pwq_dec_nr_active().
+An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
+CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
+ip_summed are set.
 
-A pwq can be on the list with no inactive work items. Thawing activates
-the inactive work items but leaves the pwq there. Cancelling the last
-inactive work item leaves it there too. pwq_dec_nr_active() drops such a
-pwq when a work item finishes. It doesn't while the workqueue is frozen,
-as nna->max is 0.
+However skb->protocol stays 0, the offload never actually reaches
+the hardware and checksum ends up being computed in software:
+1. harmonize_features() strips the checksum features on devices.
+2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
 
-If the pwq is still on the list after the thaw, the next work item
-queued on it becomes inactive. It stalls until a work item queued on
-another pwq finishes. That may never happen.
+The frame layout comes from user space, and request.csum_start is
+already the offset of the L4 header from the start of the frame. It is
+checked against the L3 header length found in the frame, and the L4
+protocol has to be TCP or UDP with a matching csum_offset, so the
+transport header is known exactly.
 
-Skip the pending test if the pwq has no inactive work items, and try to
-obtain nr_active.
+Only the L2 length has to be found, by parsing the Ethernet header and,
+when present, the VLAN tag stack. skb_header_pointer() is used for that,
+so it works for frames whose data is not in the linear part of the skb.
 
-Hit on a physical arm64 machine while cycling suspend/resume. Reproduced
-and verified under QEMU with a freezable unbound workqueue and
-pm_test=freezer: a work item activated by a thaw and finishing after the
-next freeze, and one queued and cancelled while frozen.
+skb->protocol is set to the outer ethertype, as the rest of the stack does
+for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+type through vlan_get_protocol(). The mac header is anchored by the
+previous commit ("net: reset the mac header in __dev_direct_xmit()").
 
-Fixes: 5797b1c18919 ("workqueue: Implement system-wide nr_active enforcement for unbound workqueues")
-Cc: stable@vger.kernel.org # v6.9+
-Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
+IPv6, whose csum_start does not match the L3 header length, or whose L4
+protocol and csum_offset disagree is left untouched, so
+validate_xmit_skb() keeps deciding between hardware offload and software
+checksum as before.
+
+The patch is based on Maciej suggestion: 1) do not rely on mac header that
+probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
+inspect the accurate location of each field that existing drivers
+possibly use.
+
+[1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
+
+Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
+Cc: stable@vger.kernel.org # depends on "net: reset the mac header in __dev_direct_xmit()"
+Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261201075731.36746-3-kerneljasonxing@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/workqueue.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ net/xdp/xsk.c |   79 +++++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 75 insertions(+), 4 deletions(-)
 
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -1757,11 +1757,16 @@ static bool pwq_tryinc_nr_active(struct
- 	 * already waiting on $nna, pwq_dec_nr_active() will maintain the
- 	 * concurrency level. Don't jump the line.
- 	 *
-+	 * @pwq can be pending with no inactive work items, e.g. after @fill or
-+	 * cancel. pwq_dec_nr_active() doesn't drop it while frozen, so it can
-+	 * stay pending with nothing active. Skip the pending test then.
-+	 *
- 	 * We need to ignore the pending test after max_active has increased as
- 	 * pwq_dec_nr_active() can only maintain the concurrency level but not
- 	 * increase it. This is indicated by @fill.
- 	 */
--	if (!list_empty(&pwq->pending_node) && likely(!fill))
-+	if (!list_empty(&pwq->pending_node) &&
-+	    !list_empty(&pwq->inactive_works) && likely(!fill))
- 		goto out;
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -11,8 +11,14 @@
  
- 	obtained = tryinc_node_nr_active(nna);
+ #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
+ 
++#include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/if_xdp.h>
+ #include <linux/init.h>
++#include <linux/ip.h>
++#include <linux/ipv6.h>
++#include <linux/tcp.h>
++#include <linux/udp.h>
+ #include <linux/sched/mm.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/task.h>
+@@ -938,12 +944,77 @@ static int xsk_skb_metadata(struct sk_bu
+ 	return 0;
+ }
+ 
+-static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
++static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
+ {
+-	if (unlikely(pool->tx_sw_csum &&
+-		     skb->ip_summed == CHECKSUM_PARTIAL))
++	struct ethhdr eth_buf, *eth;
++	int csum_start, l4_proto;
++	int nhoff = ETH_HLEN;
++	__be16 proto;
++
++	if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
++		return 0;
++
++	if (unlikely(pool->tx_sw_csum))
+ 		return skb_checksum_help(skb);
+ 
++	if (unlikely(skb->dev->type != ARPHRD_ETHER))
++		return 0;
++
++	eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
++	if (unlikely(!eth))
++		return 0;
++
++	proto = eth->h_proto;
++	if (eth_type_vlan(proto)) {
++		proto = __vlan_get_protocol(skb, proto, &nhoff);
++		if (unlikely(!proto))
++			return 0;
++	}
++
++	csum_start = skb_checksum_start_offset(skb);
++
++	switch (proto) {
++	case htons(ETH_P_IP): {
++		struct iphdr ip_buf, *iph;
++
++		iph = skb_header_pointer(skb, nhoff, sizeof(*iph), &ip_buf);
++		if (!iph || iph->version != 4 || iph->ihl < 5 ||
++		    csum_start != nhoff + iph->ihl * 4)
++			return 0;
++		l4_proto = iph->protocol;
++		break;
++	}
++	case htons(ETH_P_IPV6): {
++		struct ipv6hdr ip6_buf, *ip6h;
++
++		ip6h = skb_header_pointer(skb, nhoff, sizeof(*ip6h), &ip6_buf);
++		if (!ip6h || ip6h->version != 6 ||
++		    csum_start != nhoff + (int)sizeof(*ip6h))
++			return 0;
++		l4_proto = ip6h->nexthdr;
++		break;
++	}
++	default:
++		return 0;
++	}
++
++	switch (l4_proto) {
++	case IPPROTO_TCP:
++		if (skb->csum_offset != offsetof(struct tcphdr, check))
++			return 0;
++		break;
++	case IPPROTO_UDP:
++		if (skb->csum_offset != offsetof(struct udphdr, check))
++			return 0;
++		break;
++	default:
++		return 0;
++	}
++
++	skb->protocol = eth->h_proto;
++	skb_set_network_header(skb, nhoff);
++	skb_set_transport_header(skb, csum_start);
++
+ 	return 0;
+ }
+ 
+@@ -1184,7 +1255,7 @@ static int __xsk_generic_xmit(struct soc
+ 			continue;
+ 		}
+ 
+-		err = xsk_skb_sw_csum(skb, xs->pool);
++		err = xsk_skb_csum(skb, xs->pool);
+ 		if (unlikely(err)) {
+ 			xsk_drop_skb(skb);
+ 			goto out;
 
 
