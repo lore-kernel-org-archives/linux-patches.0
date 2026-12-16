@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436337;
-	b=4OEYcfyOcPQpXftZTQ7/xDI8MqyNgKojxq87zJo4GFgwq3T0AVLkj2AzyQpmQFtUS8bd
-	 qw8JOZ+6glpUmewLsUB4aVC+nBlep25tx9+yHNyRw0dhcz2Ou1VTr8q6xUTS9P+JaHG62
-	 Q8bcn5vEi6M0tBKub8taEPTg5+8jC4wHcmB+EIdVAFWtfQV+2YGWlXnVri2Akn3suzyi8
-	 0zdpVgG4dUBHDJpClWAGkPaRdn39xBal/9Z+b+x0dWE0Q3Ex3nfU5Yd4H65W6CQef0vzt
-	 BMegFWuCla1N0tFYfQtlHu7FGHX/n9HcskeLCxEuzCobcu14u98+oepc3at6anroQVA==
+	t=1797436340;
+	b=oW8y5p2tqIipSs+IfcFCRGlub9KkwVL778cxlhJwomHPgYZ40OSM91pUQlhOgtwdF9ll
+	 UJrqJ/qERWWW45FCORQxkSWE7DBf5VgUJNkO/8ePXVR5AGcwQqwKayFLeOcWzB/8cAOQ+
+	 kNAI8hChnuPvU5VXBMyak15/S+J02Ct4pt5typu/+ghCtjC2kwDF9uuyPRzswteHvvNmm
+	 eQDB1J1fQgWtmnTIUPnz7YZsVsCnbBirSvxWILhTgrjDYDXzGFg0uUN6OG1MiugnYKexw
+	 6Ws2Ze9/kB2n7AwqCgDV/gK+k6tfdgw6cFwtLpnxG/Zapd+6qkGiJdVs36hCPYEPUUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436337;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436340;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FGBO4mcIXsKa8QxDdHvGnSqhrCM/pQuTpe5JRgm3r9g=;
-	b=JI4x8nraRDqfh7pheEv0OLO3kH/6NO411iZOKo0R4iY4KqEaUfgJg+k95WO2raHwf27Q
-	 jDwe7wX9S0W0h0kr0RIdvkhgL5VRwm6/4elPNiRT17IGxvIDjatTCjCzjEV/wzFbN4SR4
-	 Pww+lBL/2HhliZtPjFPiOfx20XA8PzrjClvr6IFRC193p24SIs4qgr/+zHtH7uA2cUpYi
-	 cyynUI/hRfEhVKSxm1/NPMvivBnhKqIzFuqvW3m/9iJwxjjnY/souMsUx6jJakxxrPpDS
-	 N70YYh1XehWxscYqpc0aVsA0G7tMMbx0SNzwlskLunGPJDecVJ53P9fufNgBSE1AMfw==
+	bh=KA3MnKyBpssFlIEWHv3ItQwW9jU1Rkrboe4UPVwH2WU=;
+	b=UBpUvVCdNHVY1lKaigAFv8gfceLFfbosXoF1G+d1IjPDakccmZMEhUb4BuhKr4T1pMCF
+	 7WnshP3AqtTsFqJh6GSu4/dXNmvO/qNUMZv0h4QE2ACZq/KU8yM5z5dQMqy2WRBwCPT/c
+	 RClKxEJe22wNN17h1zsGLbjGFLL0pHfFhebyv6GtJ+Uz/uoX09jsXHP6mM3jklaX4dVX4
+	 ArlytPOHFQB67oENkoAGQ2X+a4f1yZYZiioIyFkuqaf70EkiHPKaVikqfp31Rclv2pHyf
+	 ZOeLzMKRYwsIxIPLVRW6PI61WCRRb/YLlRqZevUjl+HZ2DYJM6bAy/ByOOiz0II0nbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="eQ6/pyI3";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v+Tnm5Ia;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F202606A31D;
-	Wed, 16 Dec 2026 15:52:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860CB606A31D;
+	Wed, 16 Dec 2026 15:52:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eQ6/pyI3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D28B61F00936;
-	Wed, 16 Dec 2026 15:52:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v+Tnm5Ia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992D31F00936;
+	Wed, 16 Dec 2026 15:52:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436337;
-	bh=FGBO4mcIXsKa8QxDdHvGnSqhrCM/pQuTpe5JRgm3r9g=;
+	s=korg; t=1797436340;
+	bh=KA3MnKyBpssFlIEWHv3ItQwW9jU1Rkrboe4UPVwH2WU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eQ6/pyI3OSrwRk2igezeKYTV7Ywua7UJNrSoVbI/E8CzDChtFrD0o4/2oO5dcVojV
-	 DnK5QE2CWfNE7t0MZFxnr8LyQd7MUxszc8jKKYjqGkbmYb742BeH87UHEIv6u1hxXs
-	 f3/uPlH6t/uIV1vm1HYDCI9Pdgi8/Dn3TzJvjq7M=
+	b=v+Tnm5IaZ1VYVQPjbOdXTm+vSd2dSjO1m8VUVm5cJQmUwRCBwZdKdQ+Lr8UuZCMEe
+	 Pc6LWEZ2v3o/QgOc4LQWvQJ0X1vtfYT3HLLQ5kNbf60tTpdrkwsumRUZOzC09mnwIB
+	 ydgMcUy+CgpEArSHfOT3zTwdi0pmisSoJLr+w5j4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
 	Stephen Smalley <stephen.smalley.work@gmail.com>,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 1019/1124] selinux: restore the context string on -ESTALE retry
-Date: Wed, 16 Dec 2026 15:52:40 +0100
-Message-ID: <20261216145408.285638871@linuxfoundation.org>
+Subject: [PATCH 7.3 1020/1124] selinux: zero-initialize permission name array in masked av dump
+Date: Wed, 16 Dec 2026 15:52:41 +0100
+Message-ID: <20261216145408.310912417@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,48 +71,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Christian Göttsche <cgzones@googlemail.com>
 
-commit ba99bb497c067d195a385f8d42e2db981776ca23 upstream.
+commit 6a471ad2f7da23c42dce84b44bf104ff9d1d2ecf upstream.
 
-security_context_to_sid_core() retries the conversion when
-sidtab_context_to_sid() returns -ESTALE because a policy reload froze
-the sidtab in the meantime.  The retry passes scontext2 to
-string_to_context_struct() again, but that function mutates its input:
-it replaces the ':' separators with NUL bytes while parsing.  On the
-second pass the user field is followed by a NUL instead of a ':', so the
-parse fails with -EINVAL for any context, including a perfectly valid
-one.
+security_dump_masked_av() declares an on-stack array
 
-Without force this makes the caller see -EINVAL for a valid context.
-With force the (pristine) saved copy gets stored as an uninterpreted,
-unmapped context, so a valid context is treated as unlabeled until the
-next policy reload.
+	char *permission_names[SEL_VEC_MAX];
 
-Restore scontext2 from the caller's buffer before retrying, as
-services_convert_context() already does for the same reason.  The
-buffer was allocated by kmemdup_nul() with scontext_len + 1 bytes and
-the parser never writes past the terminating NUL, so copying
-scontext_len bytes restores it exactly.
+and only fills the entries that correspond to permissions actually
+defined for the target class (and its common) via hashtab_map() and
+dump_masked_av_helper().  It then walks the set bits of the masked
+access vector and logs, for each bit, permission_names[index] or the
+"????" fallback when the slot is NULL.
+
+The array is never initialized, so any set bit whose index has no
+defined permission for the class reads an uninitialized stack pointer,
+which is then passed to audit_log_format("%s").
+
+Zero-initialize the array so undefined slots are NULL and are reported
+as "????", exactly as the existing fallback intends.  Rejecting such AV
+rules at load time is deliberately not done here: it would break
+policies that older toolchains legitimately produced.
 
 Cc: stable@vger.kernel.org
-Fixes: 9ad6e9cb39c6 ("selinux: fix race between old and new sidtab")
+Fixes: 44c2d9bdd702 ("Add audit messages on type boundary violations")
 Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
 Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/ss/services.c |    2 ++
- 1 file changed, 2 insertions(+)
+ security/selinux/ss/services.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -1614,6 +1614,8 @@ retry:
- 			context.str = NULL;
- 		}
- 		context_destroy(&context);
-+		/* string_to_context_struct() mutated scontext2, restore it */
-+		memcpy(scontext2, scontext, scontext_len);
- 		goto retry;
- 	}
- 	context_destroy(&context);
+@@ -464,7 +464,7 @@ static void security_dump_masked_av(stru
+ 	const char *tclass_name;
+ 	char *scontext_name = NULL;
+ 	char *tcontext_name = NULL;
+-	char *permission_names[SEL_VEC_MAX];
++	char *permission_names[SEL_VEC_MAX] = {};
+ 	int index;
+ 	u32 length;
+ 	bool need_comma = false;
 
 
