@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443721;
-	b=cL/xje8SmZlFk+iEOkl4KIaOInL2A8xhQuAjPf+ivhMk+UuoT/yQW87h802NGfo5hvWd
-	 IsjmrGJpjy8jDI0bpfwIusHyIhQFgzbh4mjwz2U/AKAcFynFwn07gta4ipIT6WmP4jiGX
-	 qlSRpI8zAaB9pLUzgr4TCqcSc7nHKfkp6oWU/F6OJDWWy4aDgHotNi+lD8aBHh0EwHdN6
-	 LpgZwZwTOwBVORZuRt11kI1pNZ8/d7aenwBXznUNMrJFh7zrAhMKr8hBxZ7uGbaPlnTXf
-	 mlhHmJLXCwaWn3rgZFOWBe6ZMGRp1FeA4AuIr5BUW4Vr5Ic6qzcaQ/bGhSXYY49gV+w==
+	t=1797443724;
+	b=KQVgVdhMon4OqHWasePs7fANqd/M9oITERgWevEivbQtO1ILPeTQoWBg+ngyx/wyEMeR
+	 b1YxhfRNsBvKftikAFC3pNE87DbJ9YSbmuzH1/FRV7NPXrHasP+V2qc2Bex6eoP2f7Heg
+	 BShjyf9RXheff4iYcb0B2tZB5GUpDrDyuPGqMPgvgc0aRdupsRqn+Pxhzcta3dKEjbPkv
+	 IreWvFHcCKG+aEemNvG4g4+777uKVaroF2JopwYbUoLibwk3cYgegHexBMnetfMC46RxD
+	 y17pqaYZhhCrhAdjCPZkyUjMmrWaBR/ofPHV5W/aVvOEXU2IAw5MRjETVXcWZcoarUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443724;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cbC+QrkwZz5HQV0ME1uJ+duklzHGjI+/TXaSEDhk1Uk=;
-	b=wP6fo0UQA+pJdggtgZf8+9XediwKmc02L/LNu/NGxBge/Ih089I3cLJX4IUnM0QaBH8m
-	 ExXqlhJDBIVW681NwNyA26wy1sEiz49AailevHV7uwH2GPO9wUGT2aU7PT3zkOH0JTTpY
-	 9Nkk+sOStSUfgWUX+iJO4d7QoP/q6PaqqgVis2GA4HexfwbdCAgvF8ACMGdzshwoj+Mau
-	 fMOFvzAiY5VLS4k2auH/2XkFmkxKfhZp4eJkeCpfOt8rInWIh8QE+hQfUgfm/T/G8zQQH
-	 wb+s6/CytVfkNS1XURNYLreUjLp2UfBIdvgUEr74+jfpkSo/VAVq4R7ITZBvRSoDOaw==
+	bh=8cBE/gh4rhBOppHxgNxReb+ThL6by8c8/kdUXuCuEPc=;
+	b=4IVRTUpSydvv6zb+C5Txfm5fL+YNeKB9YqurQ0q+JINLQSz0CUsbRgjj3h/A4KCLO7VE
+	 Wxy/Dgwl2tjIWv4ikFswKivfB01zzpoVpMSp12CDvOumttbV2NZE3X/sJ5Lm33QyXpnsQ
+	 RWd7XeYkBBybevRmmYhUqoltLZP9l9PDNdMhTFiSNPaKnj+D1bJVjflK/OIgIFJnoD5gt
+	 Me55JFN1pdvgnqqP44EYYMFZicNDoyVQezEAtxn0srQI05tpTa3d2okRpPY34YOJggy7h
+	 T0Xuy70kJjrlISLQALUNFwcqQBrmZrz+zEKgINS1lhwvO+ukbpmlvKEv+XtFoWcbAhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMO1SDGI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3RmkVUp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938BD606A332;
-	Wed, 16 Dec 2026 17:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FD0606A332;
+	Wed, 16 Dec 2026 17:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMO1SDGI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E919D1F01565;
-	Wed, 16 Dec 2026 17:55:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A3RmkVUp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF8291F00936;
+	Wed, 16 Dec 2026 17:55:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443721;
-	bh=cbC+QrkwZz5HQV0ME1uJ+duklzHGjI+/TXaSEDhk1Uk=;
+	s=korg; t=1797443724;
+	bh=8cBE/gh4rhBOppHxgNxReb+ThL6by8c8/kdUXuCuEPc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sMO1SDGIVk5gW0+N/Auo/gkqVemD+vQ7U5nDtW356IBzJPEhENmZN10xM85rF4Xlv
-	 ND64By1yoQhi1KKD4MjJzoXd3wLWty/ZITxOzCJ6zde6vqGNV98KsrNdeHNRZ3NP5t
-	 A0TEKAZX4K9uXBfI7XEP/XWD+Aq+Gozr81DHdgTQ=
+	b=A3RmkVUpEaOFLJzFNtLMmsLgxWbY7/mIWXD0+cIfDs1A+zt4121ZAdQeUljsYoyVp
+	 lmUGFgkET6PYTQn7ysP624nzjD83uGvw0LzntLD/Vg4JE/Vc48WM4dE+K/FUExCnaJ
+	 Gq34CI0bsj+ntBEzd6SQEp7d0kOa5hoNr6v94P18=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Miao Li <limiao@kylinos.cn>,
+	Danny Zimmer <dzimmer50@googlemail.com>,
 	stable <stable@kernel.org>
-Subject: [PATCH 6.6 449/631] usb: quirks: Add DELAY_INIT quirk for Kingston DataTraveler 3.0
-Date: Wed, 16 Dec 2026 15:50:25 +0100
-Message-ID: <20261216145305.980344426@linuxfoundation.org>
+Subject: [PATCH 6.6 450/631] USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
+Date: Wed, 16 Dec 2026 15:50:26 +0100
+Message-ID: <20261216145306.006547749@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,35 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miao Li <limiao@kylinos.cn>
+From: Danny Zimmer <dzimmer50@googlemail.com>
 
-commit 5bb5661e5317decdefc728431c2d46d1924a8ef8 upstream.
+commit 1b37aebf5f22ee350fc9ae94c8e3f0394dc0972f upstream.
 
-The Kingston DataTraveler 3.0 flash drive fails to initialize randomly
-during reboot stress tests on the Huawei HiSilicon platform.
-Adding the USB_QUIRK_DELAY_INIT quirk resolves the initialization failure,
-this has been verified to survive over 1000 reboot cycles without error.
+The Mobapad C2 Lite gamepad in its "Xbox 360 Controller for Windows" mode
+(USB ID 2345:e06e) fails to enumerate on Linux and enters an endless
+connect/reset loop. A USB trace shows the device returns its device
+descriptor, but then stalls the Device_Qualifier request and stops
+answering any further control transfers, so the host resets it and the
+cycle repeats indefinitely.
 
-Signed-off-by: Miao Li <limiao@kylinos.cn>
+The device works on Windows, which does not issue a Device_Qualifier
+request. Setting USB_QUIRK_DEVICE_QUALIFIER so the host skips that request
+lets the device enumerate normally; the configuration descriptor is then
+read at its usual size without problems and the controller binds as an
+xpad gamepad.
+
+Tested on two hosts (x86_64/xhci and Raspberry Pi 3B/dwc_otg).
+
+Signed-off-by: Danny Zimmer <dzimmer50@googlemail.com>
 Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20260728020500.94492-1-limiao870622@163.com
+Link: https://patch.msgid.link/20261022061214.3497578-1-dzimmer50@googlemail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/core/quirks.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -424,7 +424,8 @@ static const struct usb_device_id usb_qu
- 			USB_QUIRK_CONFIG_INTF_STRINGS },
+@@ -585,6 +585,9 @@ static const struct usb_device_id usb_qu
+ 	/* VIA Labs, Inc. USB2.0 Hub */
+ 	{ USB_DEVICE(0x2109, 0x2817), .driver_info = USB_QUIRK_NO_LPM },
  
- 	/* Kingston DataTraveler 3.0 */
--	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM },
-+	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM |
-+			USB_QUIRK_DELAY_INIT },
++	/* Mobapad C2 Lite gamepad - stalls on Device_Qualifier request */
++	{ USB_DEVICE(0x2345, 0xe06e), .driver_info = USB_QUIRK_DEVICE_QUALIFIER },
++
+ 	/* Raydium Touchscreen */
+ 	{ USB_DEVICE(0x2386, 0x3114), .driver_info = USB_QUIRK_NO_LPM },
  
- 	/* NVIDIA Jetson devices in Force Recovery mode */
- 	{ USB_DEVICE(0x0955, 0x7018), .driver_info = USB_QUIRK_RESET_RESUME },
 
 
