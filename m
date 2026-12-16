@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436785;
-	b=EPKDxr8KtRI8GTYZmrZNg+drJA3KTjF9tnvsMACsnf0f5cmaNAvGuO/J6vpbfezZQtme
-	 6c/7Aq+wb/wwjN13lPTceUMmzDC+jhk+TCAg1RBUqQoqN7oAdTiG6VawT6EGzLKl+53qA
-	 JkdbFgt3lSoneOCbfe5Es1Ol9t2GT5gtU0yYxOgBaDetCOx61ymtChfSJ+RuuOly11TJq
-	 k6oaKRoHy+dR6225kTmLD5mHm/gellhRvLp8S8MynK5uOe3VIiM1dYODyN6K1qBrP0/22
-	 M6XmXwH5krCWa980SHUUIl7BqhAyGv7Xcrn0Egv6LY/8WowNatEQaTG9+Cu9lXg+zfQ==
+	t=1797436788;
+	b=thf68uP5qQU6sYubpLHhYyeCEFSzwiH3DWB+yB7yFjXgdfOb6a6LY4BzzDIFU13iHsiU
+	 S0Y/ioNM70fjD31p8F8KA2VVMJf3MXyHCq1tbP0tFdd8jbnGQR+4rvKph7NFWQ4bhUMNt
+	 oFAY0PX8pnmhroArDePmTGDsMb5cMH+Qlv03ta8/1cE871+93TItb5dPOdZA60omLKM9r
+	 9hZjnsIEVoyyG+1TGxp94JLARGYUCpOfAiExmVyrrL7tmVlLbI0sV/okeLVpp4lolGDMA
+	 XEzhBKz3hKrWmim0Ffqf3jFaj3lCV8bOwJtNreZzGlkSIQlw7TkcrETaR9xbsL2HnQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wgH9fZYuZxi72wm53XFGCmZAFZeSdVoXrtx/epMcX5g=;
-	b=273kOu0ljSw5YqgCZac561s9MfOdW/4BnDHRtfkuDpBQXzEbqBL179kmuhk1BrsnpfDG
-	 8+6xbYyUnEuFiGgKaZvAZio6wqCpLO3GvOUh7oWMrV2Rexkmqbs59RYHb4cw64faBkNXH
-	 cLTs/WIgsPLIT039sEuc+QEQzmQ0IZ5cEd2qXjMXEcAtg9EC/mIH1CRHdxjQhRuFl8vpS
-	 7iUXErc+wtwbvssAlltwsWOal58EF6y0pHAD2uPcoO9lWyDIbHdSrFoo6rZ2jiP84WWDL
-	 zsjvJlNXK3PUIwT0e86HzwWIWskArUptq0s4oSRknt0VMVPeMufEdOwcRL49NJJfp9Q==
+	bh=UBz8Awk1NDADj+MRqU794NzI81sgSyu+0LdJOI2ClOE=;
+	b=Y9Yi693hm2ciW0CGIuYpgNvLXE+agijcuxcYBz0wfvI5f4VA3uoz4qlR4L2ite0HB/wS
+	 sFp0SfFfWwofCGHq6cDsUlpN8TzycFeqwKuoiV0evCtuwmNTUGeiGni/ea6napnaoWGLm
+	 Rf7EvOarjtte2Ui6ta84IWkfmJlcs7pGozpxHHBcnGI+Fxcc50sYG1kU7s1y+6xVYAJg9
+	 fz4w3MJFziznglcjvB2u8mB0sY5P9lAYdp/0aZ864oo5XBTOYrnp3m84Fy5XSXaJrcb/W
+	 IWNnfE9Qb9k6LjVFm5U+uK+ekl9ttqrI0Y29wro7qcseryVeCYMAMR5i609s4fRkeow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PryxCvxh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l7nRKiSo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C65D606A31D;
-	Wed, 16 Dec 2026 15:59:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E64606A31D;
+	Wed, 16 Dec 2026 15:59:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PryxCvxh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84D721F00936;
-	Wed, 16 Dec 2026 15:59:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l7nRKiSo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75D531F01562;
+	Wed, 16 Dec 2026 15:59:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436785;
-	bh=wgH9fZYuZxi72wm53XFGCmZAFZeSdVoXrtx/epMcX5g=;
+	s=korg; t=1797436788;
+	bh=UBz8Awk1NDADj+MRqU794NzI81sgSyu+0LdJOI2ClOE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PryxCvxhWYHRiBgEQceCkjO5UBCzoSQ5C8kq5fdjcEMEW7J9nl3YukT7gGA/apGHV
-	 OCVF7U0B1YbgIceZlmJ96dLGroBnAKM0XtH2yFuljEIhY8np1LEsa8+Wn1I4HnAbWc
-	 /Llh7n5tCQJdnFCte2u2luf9kmVXvEBwpBhcJKb0=
+	b=l7nRKiSoT61Qr+uo96qkO/Ww6JG06ulChvc+F6CeuZaezF66GLDe87Zhbu+Kiu8u0
+	 7v6AEGwkjE/zsbJa0iJHKOeeh4onddRVll+hq87F3fvk2OYMMTI4g7Fha9xAY1yvxx
+	 u3eox2P2XfDHgBRedj9TYyxfrrB/H/afmW5agiCU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Fietkau <nbd@nbd.name>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	Johannes Berg <johannes.berg@intel.com>,
+	Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Andrea Righi <arighi@nvidia.com>,
+	Tejun Heo <tj@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 056/986] wifi: mac80211: remove real monitors from the driver on suspend
-Date: Wed, 16 Dec 2026 15:38:35 +0100
-Message-ID: <20261216145330.935886907@linuxfoundation.org>
+Subject: [PATCH 6.18 021/986] cgroup/cpuset: Dont access cpuset_cgrp_subsys.root in is_in_v2_mode()
+Date: Wed, 16 Dec 2026 15:38:00 +0100
+Message-ID: <20261216145329.948722086@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,43 +71,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Felix Fietkau <nbd@nbd.name>
+From: Waiman Long <longman@redhat.com>
 
-[ Upstream commit cdfd08165b88dc633303c575c088034d5a959381 ]
+commit e06b678e3b4e12fdaa0b51a7a5a54abc5dbd6469 upstream.
 
-With NO_VIRTUAL_MONITOR, ieee80211_reconfig() adds running monitors to
-the driver on resume, but __ieee80211_suspend() does not remove them.
-Each resume without WoWLAN thus adds an interface that the driver
-already has.
+After seeing the patch [1] to guard is_in_v2_mode() with RCU, it makes
+me realize that is_in_v2_mode() may be called in a context where a new
+cgroup filesystem is being rebound with stale cpuset_cgrp_subsys.root
+pointer. Avoid this potential UaF situation by adding a new cpuset_v2_mode
+flag which is set when the cpuset_v2_mode mount option is used. This
+flag is written into only when cpuset_bind() is being called with a
+stable cpuset_cgrp_subsys.root value. The is_in_v2_mode() helper is
+modified to read the new cpuset_v2_mode flag instead of accessing
+cpuset_cgrp_subsys.root directly.
 
-Remove these monitors on suspend, like all other interfaces that
-ieee80211_reconfig() adds.
+[1] https://lore.kernel.org/lkml/20260929084124.626693-2-arighi@nvidia.com
 
-Fixes: 9d40f7e32774 ("wifi: mac80211: add flag to opt out of virtual monitor support")
-Signed-off-by: Felix Fietkau <nbd@nbd.name>
-Tested-by: Devin Wittmayer <lucid_duck@justthetip.ca>
-Link: https://patch.msgid.link/20261110185436.2015505-3-nbd@nbd.name
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Fixes: b8d1b8ee93df ("cpuset: Allow v2 behavior in v1 cgroup")
+Signed-off-by: Waiman Long <longman@redhat.com>
+Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/pm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ kernel/cgroup/cpuset.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/net/mac80211/pm.c b/net/mac80211/pm.c
-index de0d7b093520f..24989ded28308 100644
---- a/net/mac80211/pm.c
-+++ b/net/mac80211/pm.c
-@@ -154,7 +154,9 @@ int __ieee80211_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wowlan,
- 			continue;
- 		case NL80211_IFTYPE_MONITOR:
- 			ieee80211_link_release_channel(&sdata->deflink);
--			continue;
-+			if (!ieee80211_hw_check(hw, NO_VIRTUAL_MONITOR))
-+				continue;
-+			break;
- 		case NL80211_IFTYPE_STATION:
- 			ieee80211_mgd_quiesce(sdata);
- 			break;
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index fcbcd5b449edc..e0aff0b48fe33 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -88,6 +88,12 @@ static cpumask_var_t	isolated_cpus;
+ static cpumask_var_t	boot_hk_cpus;
+ static bool		have_boot_isolcpus;
+ 
++/*
++ * Set if "cpuset_v2_mode" mount option is used
++ * Cached at bind time and not lock protected; accessed via {READ,WRITE}_ONCE
++ */
++static bool		cpuset_v2_mode;
++
+ /* List of remote partition root children */
+ static struct list_head remote_children;
+ 
+@@ -340,8 +346,7 @@ static inline bool cpuset_v2(void)
+  */
+ static inline bool is_in_v2_mode(void)
+ {
+-	return cpuset_v2() ||
+-	      (cpuset_cgrp_subsys.root->flags & CGRP_ROOT_CPUSET_V2_MODE);
++	return cpuset_v2() || READ_ONCE(cpuset_v2_mode);
+ }
+ 
+ static inline bool cpuset_is_populated(struct cpuset *cs)
+@@ -3957,6 +3962,8 @@ static void cpuset_bind(struct cgroup_subsys_state *root_css)
+ 	mutex_lock(&cpuset_mutex);
+ 	spin_lock_irq(&callback_lock);
+ 
++	WRITE_ONCE(cpuset_v2_mode,
++		   !!(cpuset_cgrp_subsys.root->flags & CGRP_ROOT_CPUSET_V2_MODE));
+ 	if (is_in_v2_mode()) {
+ 		cpumask_copy(top_cpuset.cpus_allowed, cpu_possible_mask);
+ 		cpumask_copy(top_cpuset.effective_xcpus, cpu_possible_mask);
 -- 
 2.53.0
 
