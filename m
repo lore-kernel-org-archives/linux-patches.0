@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444638;
-	b=XyPmSdY/jtm0mwNUEEb8+xFny9ZP9cMcFQT++ER+fMKbfeP1EWJavchvGsYw4i0jmFo9
-	 UPRpuzlVEDeZXmB7bkPJyv7I2405wBitfiNHEjx3o4lPiAK2mOajcdYtonPvBesx6pQbi
-	 UZJgi+VtaiUcWXCaYXJX4N7N3mXJDX+Iyo0RawwhABnl1pdO+e/nW73feHP3bv7m4F5ym
-	 x38heuWaVUFV62XIsHcamLPEISS80CI7PIGC8FDEP0zVQB3eceEc3LNyYZTNrD0YV7IKj
-	 HCIPQju7MKN2F/HXkwJR9sV46LZE5lV+Xjz9FfgMF0kXDbdjI4hhPfZ4nooEYNYrOiw==
+	t=1797444641;
+	b=HCPD5JI0gL3Tke8uEkwooysMdyRdnO1MqlWPMj+LJgWnNJRq679YPkgA5RXlsmleQYah
+	 uSQUy5mmdFuS4Ymrc4NwX9ZMkR21VizNCyzdvD1jjvT/tASdvX9Q7dAYY3rpBcLJYD4qI
+	 rAnYpeWrucKRhmby8GT3IGl5+RfK7Jo3fZTbC48j/6/pa1AvPFATETB1pkvYXCVJyh3Gi
+	 aYAMklOXQgqs21p4AAmYEP16CN/x6foaMqwvGD5ARBjWqY495W4pJUc1JNoQATs6D8ASg
+	 CZhjjw3oYqibCn8GcAeq4yUiRVh1EvpVZXb2cY8dP67bgbD8d5BrmXeiUXDx3foycrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444638;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444641;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uHC1tyrheh/Fo7AM0vSsOSxXWbEwvl0mUIaSDy036go=;
-	b=BjVRe80QW/ZP4oE8iz1OPWG4P9TOH7nIX2eAqPkIxkjxJG2GqqsPeNJU0Om0XkYGAows
-	 LYZAl8TZdW1CmPJf9DKCxXu66ewhl1m1Qv/d9a81BP4KttGREKUyQ6QMMobZz/+fYHRj9
-	 TuVOpBPvOg4SoaqeZZAV29/l816nd2yYVqJQ/fV9VGljYfzuDjTejWzeZI2HOfR+B3PSw
-	 7pz4oZ0FiEBV8woCm7XBs3yvgEFQFGerSn9SblvMbCCskuk+mrcnZrLnNKcg7rcqHueGv
-	 WWcU7ZGX2kTmnl6hEDSxEtYTRbWWzPpfT95bSLsGwZQJr3AaW7yNvsAhOvoVBOftNdQ==
+	bh=jJQLTm4i7l51Htb1YRi1I7H75B+hUbNfpkNvPRrWlIQ=;
+	b=Ty1rd1eHDALSzKJf4FAM9NnSNSrhX0s3VFmgyYg5sC2qp+LKdGeV3JCX8I6djUL/YS3I
+	 BrdyXzbos0bA3HqlhzJcijan+oYTDy6ko3bgkHXkx0sWvTYssdEliELM1Rx4rIOV20H8H
+	 pCpSNazmrusIBeJ7MRHfR0PEcPIFp8a1nPkTjHXIsTagoRuO/SY9NNisyi2v9iHH3EX28
+	 qbtyQ405r96B78XDhdXdCjaZfvvtbhYuCD1iNpH/9EZlivtBmJB+UvAm5JndA36otHhnh
+	 uMO1j2cdwI/fs+C7H8v0T5Wvyjgd/l3RRGqbbUmnW+cYjPRWyKWDT+KDkxnwhqK/QlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N51x+wYa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dLfM2LT+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AB2606A695;
-	Wed, 16 Dec 2026 18:10:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7D9606A69C;
+	Wed, 16 Dec 2026 18:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N51x+wYa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A4781F00936;
-	Wed, 16 Dec 2026 18:10:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dLfM2LT+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6892B1F00936;
+	Wed, 16 Dec 2026 18:10:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444638;
-	bh=uHC1tyrheh/Fo7AM0vSsOSxXWbEwvl0mUIaSDy036go=;
+	s=korg; t=1797444641;
+	bh=jJQLTm4i7l51Htb1YRi1I7H75B+hUbNfpkNvPRrWlIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N51x+wYaUjxzIRd7J4I6/bvn7H3NP0gkCiyg9SBuR2ssmw7EjjKfFacNlXV1FHlZT
-	 cSOtc8vJAmIaOjtHW6jtJvM5EsyjpNjX2+qXBhWAsuyOp9rgmrlQjZdp4o+27gv7AL
-	 +HbpE3va8CgnE8kvC0dE3RAZcnIRjVwAOZymWHBQ=
+	b=dLfM2LT+cw+FoN6lInL7PGX4Ll+cxXsU6iDE/0MQM06TJFAKRJQtQu49HeUXCZJVJ
+	 nEBJ1x5YFkzu27Y5LRCQd7qOmG4hjQeIS3vVxQW0W/Din/DUCoRO46uGEfsXIuZCiC
+	 5SntfFoa4XZ/HkfqIpElz9N2xWjZ5uUd3a+6CV8U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Michael Ellerman <mpe@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>
-Subject: [PATCH 6.1 179/540] selftests/powerpc: override EMIT_TESTS instead of the emit_tests rule
-Date: Wed, 16 Dec 2026 15:47:16 +0100
-Message-ID: <20261216145251.100070221@linuxfoundation.org>
+	Weihong Guan <weihong.guan@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 180/540] Bluetooth: hci_sync: Set random address on the sets handle
+Date: Wed, 16 Dec 2026 15:47:17 +0100
+Message-ID: <20261216145251.126703281@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,99 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-[ Upstream commit 6648db997a0b8223fefbee3b4d5391c0d90d0422 ]
+From: Weihong Guan <weihong.guan@gmail.com>
 
-The powerpc Makefiles include lib.mk and then define their own
-emit_tests rule, so every selftests build that includes powerpc warns,
-on any architecture:
+[ Upstream commit daf949c968d485badd6c1fc5b6965ea8175e7dda ]
 
-  Makefile:60: warning: overriding recipe for target 'emit_tests'
-  ../lib.mk:183: warning: ignoring old recipe for target 'emit_tests'
+When the controller supports a single advertising set,
+hci_add_adv_instance() gives instance 1 handle 0x00, and the parameters,
+data and enable commands for an instance use adv->handle. LE Set
+Advertising Set Random Address, from hci_set_adv_set_random_addr_sync(),
+still sends the instance number, 0x01, a set the controller doesn't
+have, so an instance using a random address, such as a non-connectable
+one, never starts:
 
-lib.mk used to keep the recipe in an EMIT_TESTS variable that Makefiles
-could override, as they still do with RUN_TESTS, INSTALL_RULE and
-CLEAN. Commit d4e59a536f50 ("selftests: Use runner.sh for emit
-targets") dropped the variable, and commit 58b33e78a317
-("selftests/powerpc: Fix emit_tests to work with run_kselftest.sh")
-then replaced the powerpc EMIT_TESTS definitions with rules.
+  $ btmgmt add-adv -d 0A09434841445654455354 1
+  Add Advertising failed with status 0x0d (Invalid Parameters)
 
-Bring EMIT_TESTS back in lib.mk and override it in the powerpc Makefiles
-again. Mark the lib.mk recipe with '+', so that the powerpc sub-makes
-still get the jobserver, as they did when $(MAKE) was in the rule
-itself. The emitted test lists don't change.
+  < HCI Command: LE Set Extended Advertising Parameters  Handle: 0x00
+  < HCI Command: LE Set Extended Advertising Data        Handle: 0x00
+  < HCI Command: LE Set Advertising Set Random Address
+        Advertising handle: 0x01
 
-Fixes: 58b33e78a317 ("selftests/powerpc: Fix emit_tests to work with run_kselftest.sh")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Acked-by: Michael Ellerman <mpe@kernel.org>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261103232307.1924618-3-sashal@kernel.org
+Send the instance's handle, looked up with hdev->lock held.
+
+hci_cc_le_set_adv_set_random_addr() records the address in the instance
+numbered as the handle and leaves handle 0x00 alone, as that handle's
+address is hdev->random_addr for instance 0. Instance 1's address on
+handle 0x00 would then go unrecorded, and its RPA timer never start, so
+record it in hci_set_adv_set_random_addr_sync() once the command
+succeeds, as the completion does for the other handles.
+
+Fixes: e77f43d531af ("Bluetooth: hci_core: Fix not handling hdev->le_num_of_adv_sets=1")
+Assisted-by: Claude:claude-opus-5.5
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/lib.mk               | 6 +++++-
- tools/testing/selftests/powerpc/Makefile     | 3 ++-
- tools/testing/selftests/powerpc/pmu/Makefile | 3 ++-
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ net/bluetooth/hci_sync.c | 39 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
-index a8f0442a36bca..0a2376ae4b31b 100644
---- a/tools/testing/selftests/lib.mk
-+++ b/tools/testing/selftests/lib.mk
-@@ -115,11 +115,15 @@ else
- 	$(error Error: set INSTALL_PATH to use install)
- endif
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index f83169d17536d..36e4c4bfb6b58 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -1321,6 +1321,8 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
+ 					    bdaddr_t *random_addr)
+ {
+ 	struct hci_cp_le_set_adv_set_rand_addr cp;
++	struct adv_info *adv;
++	u8 handle = instance;
+ 	int err;
  
--emit_tests:
-+define EMIT_TESTS
- 	for TEST in $(TEST_GEN_PROGS) $(TEST_CUSTOM_PROGS) $(TEST_PROGS); do \
- 		BASENAME_TEST=`basename $$TEST`;	\
- 		echo "$(COLLECTION):$$BASENAME_TEST";	\
- 	done
-+endef
+ 	if (!instance) {
+@@ -1332,15 +1334,46 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
+ 		err = hci_set_random_addr_sync(hdev, random_addr);
+ 		if (err)
+ 			return err;
++	} else {
++		hci_dev_lock(hdev);
++		adv = hci_find_adv_instance(hdev, instance);
++		if (adv)
++			handle = adv->handle;
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
+-	cp.handle = instance;
++	cp.handle = handle;
+ 	bacpy(&cp.bdaddr, random_addr);
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
++				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	if (err || handle == instance)
++		return err;
 +
-+emit_tests:
-+	+$(EMIT_TESTS)
++	/* hci_cc_le_set_adv_set_random_addr() records the address of the
++	 * instance numbered as the handle, and leaves handle 0x00 to
++	 * hdev->random_addr, so record it here for an instance using another
++	 * handle: instance 1 on handle 0x00, on a controller supporting a
++	 * single advertising set.
++	 */
++	hci_dev_lock(hdev);
++
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv) {
++		bacpy(&adv->random_addr, random_addr);
++		if (!bacmp(&hdev->rpa, random_addr)) {
++			adv->rpa_expired = false;
++			queue_delayed_work(hdev->workqueue,
++					   &adv->rpa_expired_cb,
++					   secs_to_jiffies(hdev->rpa_timeout));
++		}
++	}
++
++	hci_dev_unlock(hdev);
++
++	return 0;
+ }
  
- # define if isn't already. It is undefined in make O= case.
- ifeq ($(RM),)
-diff --git a/tools/testing/selftests/powerpc/Makefile b/tools/testing/selftests/powerpc/Makefile
-index c8c085fa05b05..86dff8c128d6c 100644
---- a/tools/testing/selftests/powerpc/Makefile
-+++ b/tools/testing/selftests/powerpc/Makefile
-@@ -58,11 +58,12 @@ override define INSTALL_RULE
- 	done;
- endef
- 
--emit_tests:
-+override define EMIT_TESTS
- 	+@for TARGET in $(SUB_DIRS); do \
- 		BUILD_TARGET=$(OUTPUT)/$$TARGET;	\
- 		$(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET $@;\
- 	done;
-+endef
- 
- override define CLEAN
- 	+@for TARGET in $(SUB_DIRS); do \
-diff --git a/tools/testing/selftests/powerpc/pmu/Makefile b/tools/testing/selftests/powerpc/pmu/Makefile
-index 48edd0af66f1e..28266a5c6ab55 100644
---- a/tools/testing/selftests/powerpc/pmu/Makefile
-+++ b/tools/testing/selftests/powerpc/pmu/Makefile
-@@ -36,7 +36,7 @@ override define RUN_TESTS
- 	done;
- endef
- 
--emit_tests:
-+override define EMIT_TESTS
- 	for TEST in $(TEST_GEN_PROGS); do \
- 		BASENAME_TEST=`basename $$TEST`;	\
- 		echo "$(COLLECTION):$$BASENAME_TEST";	\
-@@ -45,6 +45,7 @@ emit_tests:
- 		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
- 		$(MAKE) OUTPUT=$$BUILD_TARGET -s -C $$TARGET emit_tests; \
- 	done;
-+endef
- 
- DEFAULT_INSTALL_RULE := $(INSTALL_RULE)
- override define INSTALL_RULE
+ static int
 -- 
 2.53.0
 
