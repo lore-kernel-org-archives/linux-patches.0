@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436820;
-	b=lOwtRFtwdLibWhDn0qwjGR+e9ao9ZmDJuTw/007LmCzWx3ToXiHncQhrSXcfAw/oywCG
-	 f4a4Yd/+v5Wa0xP0A/OMUxAHwTT0v3ze91GnTFkFCMQ3zLjD92Lufdo92LVvnANnWWL7h
-	 7l+ZrOSNikInU5JUz2206x6tL5X1tyBIw/l0abxtXiv8Oxck3Kn3z05DexKcOTQZ/mw2g
-	 RebVWEsRz3TbWAdX9h07V+IhRS4EbMMTTidoANbNvzOBH9LmikvYnVG4Qq37NXe82d1lL
-	 wLzYNAFeB5PK8kWdAoLrVTm1Oon6dI8tWLuJlsOj02N6rMqKTGOv3s3QsNag+2LA/nw==
+	t=1797436823;
+	b=j+xS1onCW+AdwOGORHlDMnu9VcAU2IAsTTnLeVhadJR1j+bFf68V0raN73+zGhtdIrnM
+	 VZXCDftQ0ur9GPocd4pin66TD0nTwb6lLiT/aorekfUYYhYyS/byz3AS+z2+5jbhwtTDn
+	 YVz66VQvNT70tSOpm+6xQIjHoX0Xthm/PbNVaI683AW41/zSFG8I8jHhxMhcSpuUoe+WM
+	 xzxGsWFY+R/bu4LnipCPlBb7uXTzUzawMmfwi+homN5yA2qlHQXLpFyrd/h3m2qf0RF/S
+	 1mt23KRLTXMksSKI2GRwMxMpzmxTxwesiXRxFONM4ONazI0WObFuIpQ0RR1KDER3rRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436820;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436823;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f10uRwU6lIn84hBgXxaHw5G25bF+EGTC84gqANl6jPY=;
-	b=uJ8I5/pRvZUv9tD19zR4UOlbJo88F8QTfhBMzFPeEF3qwMH00oCoffnNro4qfBuU90vu
-	 pf+77+yygo5JCjhwcvqPpGbvq2gT9rgWqgVnIpqNlyJty4y/0qeR5HTD5COOylVWG8pvv
-	 iTZJJjcpE7X7UyI5W7CNhMYfu57zje1bAhvPN9xcAMB0aLQoG/ng8BnNQUWQRTeidAis1
-	 7KsH17Kpr9H7Knb86gy9RRbYPoPPS4GihHEnpW57KehZ9Mi3pUu5B0aC7TsIhUIy9KL+o
-	 +Ibum5Jy5G19KGwwjA3YOyt/oeUUuJP+XRjBZxVMxuvUvHCtI5QjBHPKfH/dZKB1HSw==
+	bh=LKAKltGNSyJG02FToPVW1Tqqa7CAsq3lH5Y7AfY98f8=;
+	b=lXie84b2wfb0/xeiPlyMp2vtnmIfeSJVwJSM27ZB5X/s+GjCHjnbKlQFmtIZ/3H8Fyw/
+	 SDgFmg8f/sz0h1a5mPypH3HPaZGV9ivvZhNYbWU9qgTnE+lzFVixoxiABQtUGRQX4XxmV
+	 OgO4d3H1y4UDjeGRdFKTBpKMSRHywxdz0ZRw7BnuM/V7lFT2OsMCSQFlTZZXAAKWE89VZ
+	 fnrWoi3haer+BzfwVHilarSDVEhqcpY+S/E/kXPo3qjV1az4YpkRvF4ZpSl2TsjFrt1eu
+	 uREWukWQQAAwuoYXJcTDi3X+xVbKGxUNpDLKL6qfeL/GURvIlC8HEb7Wgea39K/fw6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRBymzpj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qXIikXk/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 075BB606A32D;
-	Wed, 16 Dec 2026 16:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA2D606A32E;
+	Wed, 16 Dec 2026 16:00:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRBymzpj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 585D81F01567;
-	Wed, 16 Dec 2026 16:00:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qXIikXk/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253E91F01562;
+	Wed, 16 Dec 2026 16:00:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436819;
-	bh=f10uRwU6lIn84hBgXxaHw5G25bF+EGTC84gqANl6jPY=;
+	s=korg; t=1797436822;
+	bh=LKAKltGNSyJG02FToPVW1Tqqa7CAsq3lH5Y7AfY98f8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DRBymzpj3k3ixOk8FvsKZ/ddaMOV7ZnYMV2iF43jVe2oZU0SzeX3Efu3ZJZ6BPtaW
-	 RvVvVDfL93Hak0Ocnax3kMnES7rgfkAIXxp/zmaSwd/TfZaxWhgD57A8o3Mo1ap2sg
-	 ZAK5NkVYnKwrg+gunTEaT/XTBTJasz0TUC6ChWk4=
+	b=qXIikXk/S8ubWrl8//pu4cgFSPNOsU3MIkGGOv5e3dlSNZ4kyWJQHHrBpe6dd3YxJ
+	 Xyc3ubGghC9pFQfqMM09yXRQ/ccBuEkzwm3w2biKq5eZwd+I4wm7d/u2zfR10bdxtx
+	 gX8OzeofIXS1/XbZBDZ4LVZaMomMuC+kBMY2AUYY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
+	Yifei Sun <yifei.sun@inria.fr>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 070/986] slimbus: messaging: hold lock until transaction is completed
-Date: Wed, 16 Dec 2026 15:38:49 +0100
-Message-ID: <20261216145331.318510340@linuxfoundation.org>
+Subject: [PATCH 6.18 071/986] ipv4: keep scanning the leaf when a nexthop object is unusable
+Date: Wed, 16 Dec 2026 15:38:50 +0100
+Message-ID: <20261216145331.344939708@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,67 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Yifei Sun <yifei.sun@inria.fr>
 
-[ Upstream commit f71224d54dde7448e81932b0b1d1a054367787b0 ]
+[ Upstream commit 6f2096d28b9c14cadeafe4c30c6c841369a888ba ]
 
-slim_msg_response() releases ctrl->txn_lock right after idr_find()
-and then uses txn. If the request times out in the meantime, it
-returns, and txn is no longer valid.
+With veth1 on 172.16.1.0/24 and veth3 on 172.16.2.0/24:
 
-Keep ctrl->txn_lock held until complete() returns, so the timeout
-path in slim_free_txn_tid() waits until slim_msg_response() is done
-with txn. Call idr_remove() directly, since slim_free_txn_tid() takes
-the same lock.
+  # ip nexthop add id 12 via 172.16.1.2 dev veth1
+  # ip route add 10.0.0.0/24 nhid 12
+  # ip route add 10.0.0.0/16 via 172.16.2.2 dev veth3
+  # ip route get fibmatch 10.0.0.1 oif veth3
+  RTNETLINK answers: No route to host
 
-Tested on v7.3 with a delay after idr_find(), in QEMU with KASAN
-and on a DragonBoard 845c. Without this patch, both reproduced the
-use-after-free in slim_msg_response(). With this patch, neither did.
+When the /24's nexthop object has no path on veth3, fib_table_lookup()
+backtracks past the /16 in the same leaf. A socket bound to veth3 then
+ARPs for the destination instead of the gateway. Fix this by trying the
+next alias in the same leaf. The lookup already does this when no
+inline nexthop is usable.
 
-Fixes: afbdcc7c384b ("slimbus: Add messaging APIs to slimbus framework")
-Assisted-by: LLM
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232815.537957-2-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: af7888ad9edb ("ipv4: Refactor nhc evaluation in fib_table_lookup")
+Signed-off-by: Yifei Sun <yifei.sun@inria.fr>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261126162538.2509994-1-yifei.sun@inria.fr
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/slimbus/messaging.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ net/ipv4/fib_trie.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/slimbus/messaging.c b/drivers/slimbus/messaging.c
-index ee127ef42046b..28a029623059c 100644
---- a/drivers/slimbus/messaging.c
-+++ b/drivers/slimbus/messaging.c
-@@ -29,22 +29,24 @@ void slim_msg_response(struct slim_controller *ctrl, u8 *reply, u8 tid, u8 len)
+diff --git a/net/ipv4/fib_trie.c b/net/ipv4/fib_trie.c
+index ebf26aae32d50..d7fae33182bcc 100644
+--- a/net/ipv4/fib_trie.c
++++ b/net/ipv4/fib_trie.c
+@@ -1588,7 +1588,7 @@ int fib_table_lookup(struct fib_table *tb, const struct flowi4 *flp,
+ 						     &nhsel);
+ 			if (nhc)
+ 				goto set_result;
+-			goto miss;
++			continue;
+ 		}
  
- 	spin_lock_irqsave(&ctrl->txn_lock, flags);
- 	txn = idr_find(&ctrl->tid_idr, tid);
--	spin_unlock_irqrestore(&ctrl->txn_lock, flags);
--
--	if (txn == NULL)
-+	if (txn == NULL) {
-+		spin_unlock_irqrestore(&ctrl->txn_lock, flags);
- 		return;
-+	}
- 
- 	msg = txn->msg;
- 	if (msg == NULL || msg->rbuf == NULL) {
-+		spin_unlock_irqrestore(&ctrl->txn_lock, flags);
- 		dev_err(ctrl->dev, "Got response to invalid TID:%d, len:%d\n",
- 				tid, len);
- 		return;
+ 		for (nhsel = 0; nhsel < fib_info_num_path(fi); nhsel++) {
+@@ -1618,7 +1618,6 @@ int fib_table_lookup(struct fib_table *tb, const struct flowi4 *flp,
+ 			return err;
+ 		}
  	}
- 
--	slim_free_txn_tid(ctrl, txn);
-+	idr_remove(&ctrl->tid_idr, txn->tid);
- 	memcpy(msg->rbuf, reply, len);
- 	if (txn->comp)
- 		complete(txn->comp);
-+	spin_unlock_irqrestore(&ctrl->txn_lock, flags);
- 
- 	/* Remove runtime-pm vote now that response was received for TID txn */
- 	pm_runtime_mark_last_busy(ctrl->dev);
+-miss:
+ #ifdef CONFIG_IP_FIB_TRIE_STATS
+ 	this_cpu_inc(stats->semantic_match_miss);
+ #endif
 -- 
 2.53.0
 
