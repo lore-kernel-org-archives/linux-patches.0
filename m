@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433077;
-	b=WiVi/j6y06DZH1rOLO31oDa7Uf32I+lD9KoV7Ttl7GImeUFXPO/ssjKDHvdXQC9NWzWC
-	 nihlqaCy1B4Cko8r04UXcDGWP49Bjq0JesQUKPSFEv6ILWEu0D9lQn4Ri/Sod1Ipk/cMU
-	 RKuZCop3tLiy7S4jEWv+D7OD4IHF/keDpyUbbf9R5qDNRht6syo/qQPeJjjqr1wYxsOvc
-	 rd5a4h92eLifPthLdf8Unw6nRD5ItQNhdRrohYp6EzajTM5bZC60HktES7uQZEVaBg61h
-	 Ry2ZwloDw0FoSYx6pgTqxLn+Ej0GRG6kIT5/6v1TpHaklyX/2KFnbweXOYJfjteEWvg==
+	t=1797433080;
+	b=Osvj61BfHpNs3P9sU0MEd8JXQrmnGj2HvXadzrTCUJHDRmZ1kdtUrqI453mSyZy2YZpq
+	 dz4Xw3/3C9RccJuFj/reIUOzQeRIhP8XhQ1gxloSuQzGnINq9A5nt6+aGQPUYfDPvI5Qs
+	 eIXOwCIL/XNu1mQu0k0ZMrreydV+eiKr32iEPJgKGgBpr1GAbvk80Yz/69E5ScHGDrRDB
+	 99zoYZj93/lZ8wlfgSWpGyT1US2WKXMf2FP85HfsSHJd7GGvkOmcFnxWIFNsgzGToS6q5
+	 w1tKFChV+9xUIyI+wo7gfvMCvbcGq3P2afV3XOIssa8Tkyk+lSkT3gLhx6rQTWys99g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433080;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WpTz0d5sz3BKn52kgbVXAUCwnOX2Q/HVl3nXPq9OlIM=;
-	b=bmtyHkBIUVssEZi2HysbYyzjlqlnl1WUCHHGuK5iUQJ35jDgoJ/bs7Gr9eY00SjJingp
-	 j3yLefFw/JSfzwNR64JD7Nlzoz1sutuClABCEtI4cYtYHLw2fJ/TKNj2d9hqZ7jMwV7F+
-	 Ohi/YB7s3Qo6+BmnwY6y9Z9N/ojNlcReAt7nzR8KLyJYSnMiUMLyL0xEXQWAhcdgHnAuu
-	 diO1+trHKPyQFvcbQ718uo7LXa4znXrlNrWzKu+UnjBSUEdGyxxif7A7DGrlRi+8dSBhD
-	 jmY+Pz26SxEjqe1K6QLmzKPOxMqUtKoONNneGs8vVK0NsiQTWw0g4b0rInixcTLpRLA==
+	bh=/nGOj33f6qtbdf98p5J7W/fOF5bxkPMsAEISLbNpYtE=;
+	b=eee0iSipt03+1Sr2MAj9qj6xNAhZe+M50y2kBOvxN7WCsVt6LyG4akd90vgXLTQ4AVW2
+	 cORywBppI3617XNGtR++X9APnPcIFK8fsTTAcgjVgZ+whYgzl7YIEtDoyoLKroR7Z4GTb
+	 r7KIKYRQ3yFWqiMTD42p8rze1VuhtSIql0jtAnkkqC3QRODp7fpA72DJOr3jhMMmuGzLy
+	 fvOXGTla2zYDH4fyBjSopqtmun+zrJKb7q94PVJBRiwNXWzOGkvobJMfbkzjRHT8KxbQf
+	 HSM+Xr7SRBlgx7OINy1QyE3k9tzXXDyv97zRqaUR1383Ca3RudCBsSarIyEX+GuQFVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W3vqNXmq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zl3U/2BT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9A2606A326;
-	Wed, 16 Dec 2026 14:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01731606A32F;
+	Wed, 16 Dec 2026 14:57:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W3vqNXmq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46FCD1F01567;
-	Wed, 16 Dec 2026 14:57:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zl3U/2BT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101CA1F01565;
+	Wed, 16 Dec 2026 14:57:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433076;
-	bh=WpTz0d5sz3BKn52kgbVXAUCwnOX2Q/HVl3nXPq9OlIM=;
+	s=korg; t=1797433079;
+	bh=/nGOj33f6qtbdf98p5J7W/fOF5bxkPMsAEISLbNpYtE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W3vqNXmq7uSeDojLzBN6hv8X7mOx95017reajxF7i1t2tXYetrhRWwgzkt6ZN3pXv
-	 RRqsydAtPOuIu4xUOxiFrG/Jw5dsT1XGlbeZmIFmE4hBo4U4kS+JPfiax+EQhHnLvy
-	 auweAGmV+YrRUtzMzokWh0+u7NQGmkjpvSxt4qRg=
+	b=zl3U/2BTtYIP7ilYtCiKXE20/aDSma2hXKeca23GO+PmP76zrh3X5nB0ppH084wC2
+	 6sFrKEHcRLIdi4dHmuvYtSzIngBdEU8L6Ny8MMt2N/1v9zZ8LyQhEiYDolCDkjr6l9
+	 Y0oBZvTe+ZwK3lKs4zDpt8BlzcPB1asiK3Ys0nN4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Kyuwon Cho <kyuwoncho18@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0037/1124] wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
-Date: Wed, 16 Dec 2026 15:36:18 +0100
-Message-ID: <20261216145343.624345916@linuxfoundation.org>
+Subject: [PATCH 7.3 0038/1124] wifi: mac80211: clear the MBSSID options when starting an AP fails
+Date: Wed, 16 Dec 2026 15:36:19 +0100
+Message-ID: <20261216145343.647808979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,66 +70,66 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit a0f515842cdc5fd690b6251ac3a7adf5f79f335a ]
+[ Upstream commit 35c42b20ac87165c054c582380aa0ff0de8aeb4a ]
 
-When the associated BSS moves to a new channel,
-cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on
-that channel (new) to the associated BSS and unlinks new. If new is the
-beacon entry of a hidden SSID group, __cfg80211_unlink_bss() refuses
-while the group has probe response entries, so the WARN_ON() fires and
-new stays on the list. The probe response entries keep sharing the
-beacon IEs that now belong to the associated BSS, and read them after
-that BSS is freed:
+ieee80211_start_ap() applies the MBSSID configuration with
+ieee80211_set_ap_mbssid_options() before it takes the channel. If
+ieee80211_link_use_channel() or a later step fails, the error paths
+restore the beacon interval and the SSID length but leave
+link_conf->tx_bss_conf and the other MBSSID fields set. cfg80211 does
+not consider the AP started, so STOP_AP does not clear them either.
 
-  BUG: KASAN: slab-use-after-free in nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
-  Read of size 1 at addr ff1100001428e61c by task test/115
-  Call Trace:
-   nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
-   nl80211_dump_scan (net/wireless/nl80211.c:13105)
-   genl_dumpit (net/netlink/genetlink.c:1026)
-   netlink_dump (net/netlink/af_netlink.c:2360)
+A retry with the same MBSSID configuration then fails with -EALREADY
+until the interface goes down, and a start without MBSSID succeeds but
+keeps the stale transmitting BSS.
 
-Unlink the probe response entries of new before new itself, and clear
-their beacon IEs, which they no longer share with any entry.
+Clear the MBSSID options on both error paths.
 
-Fixes: 0afd425b1b64 ("cfg80211: fix duplicated scan entries after channel switch")
+Fixes: 171964252189 ("mac80211: MBSSID support in interface handling")
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/179538424838.2896923.3237950934209281172@gmail.com
+Link: https://patch.msgid.link/179552107132.1345245.6487482796651760102@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/wireless/scan.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ net/mac80211/cfg.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/net/wireless/scan.c b/net/wireless/scan.c
-index 5f3dbf191fd1a..71119020ba4fc 100644
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -3485,7 +3485,7 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
- 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
- 	struct cfg80211_internal_bss *cbss = wdev->links[link_id].client.current_bss;
- 	struct cfg80211_internal_bss *new = NULL;
--	struct cfg80211_internal_bss *bss;
-+	struct cfg80211_internal_bss *bss, *next;
- 	struct cfg80211_bss *nontrans_bss;
- 	struct cfg80211_bss *tmp;
+diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
+index afad1d0217b16..50b1ab7cf3842 100644
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -162,6 +162,15 @@ static int ieee80211_set_mon_options(struct ieee80211_sub_if_data *sdata,
+ 	return 0;
+ }
  
-@@ -3528,6 +3528,15 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
- 				rdev->bss_generation++;
- 		}
- 
-+		if (!new->pub.hidden_beacon_bss) {
-+			list_for_each_entry_safe(bss, next, &new->hidden_list,
-+						 hidden_list) {
-+				RCU_INIT_POINTER(bss->pub.beacon_ies, NULL);
-+				if (__cfg80211_unlink_bss(rdev, bss))
-+					rdev->bss_generation++;
-+			}
-+		}
++static void ieee80211_clear_ap_mbssid_options(struct ieee80211_bss_conf *link_conf)
++{
++	RCU_INIT_POINTER(link_conf->tx_bss_conf, NULL);
++	link_conf->bssid_index = 0;
++	link_conf->nontransmitted = false;
++	link_conf->ema_ap = false;
++	link_conf->bssid_indicator = 0;
++}
 +
- 		WARN_ON(atomic_read(&new->hold));
- 		if (!WARN_ON(!__cfg80211_unlink_bss(rdev, new)))
- 			rdev->bss_generation++;
+ static int ieee80211_set_ap_mbssid_options(struct ieee80211_sub_if_data *sdata,
+ 					   struct cfg80211_mbssid_config *params,
+ 					   struct ieee80211_bss_conf *link_conf)
+@@ -1841,6 +1850,7 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
+ 		ieee80211_link_copy_chanctx_to_vlans(link, false);
+ 	if (err) {
+ 		link_conf->beacon_int = prev_beacon_int;
++		ieee80211_clear_ap_mbssid_options(link_conf);
+ 		return err;
+ 	}
+ 
+@@ -1963,6 +1973,7 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
+ 	link_conf->beacon_int = prev_beacon_int;
+ 	sdata->vif.cfg.ssid_len = 0;
+ 	ieee80211_link_release_channel(link);
++	ieee80211_clear_ap_mbssid_options(link_conf);
+ 
+ 	return err;
+ }
 -- 
 2.53.0
 
