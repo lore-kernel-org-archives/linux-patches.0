@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443702;
-	b=ogPM5jJxqd4XjYFwbnmjbESg/qn/JqZIhi9FIAuu1X1j0KLuvCAOY5z3xikp1PA81YYU
-	 j8Ll7/Dn/XoWXBA4EjFk/iyPIp28Pwy5FmXRJKiXw1S2ButoCYiiu3Qp7h8ywrENSvbBr
-	 ogtOVtRB0NnTqgNFRD7d/gQwnIlXKNgUsSLoATDvAM/XJ2UqFn1ZMPmdy4Dn+t1GLMxEZ
-	 +VUI8VQeHfj5E5MAhJtRhl22RZyyJmtqCb+PEix/ZNmGN4+iCcoMI8XCCUlJ+k1HmwbTi
-	 trCZsTgHJffr0u/vh34+qYN2LV4k7aqrb0FFeiaW93thqYQpp4Vnjkk4TiVB9r7SUDw==
+	t=1797443705;
+	b=Fu1QttDCQn1YOIrl+FGmK1Xy1kstWmHmTYjZmk6BzmzLTnz4R3V0OLiqvXBl3Fmij9cy
+	 0+J+JtVSAJUquyAmDWQOClLKy2qmWOFfriSOhN6OxgtM58HwAjRDr4leulD9x7UOCrksk
+	 tkuflzG8PGJtHuZ2p9iAzGdhLDkEWr4zmVdM7hV91X2tjkhnkjsHB7pQZSj4wZMn+IwRV
+	 w/ifTH+zA51fCSGmoFxrBHB80p1QQh3N7bsHtFh8E4nZahfgeysChsLsPSGtN9VW/sJG4
+	 G0vYS+rR2pnDD8Vxw3OzMUAPxlQSoEgl7F0A+Zdps8eca21eZygDbVoPYfic6bMg7kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443705;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wW8tI/nc+RVdMUBVqXZu+g5IEkmkHWNLtKasIOXMxOo=;
-	b=DbhSNkR8rFPCMy8tPVKyowXncUGidYu25eh1ic/UaneEy6pGhSLAZtOUAz8PAE90/HEO
-	 zmU4AY4TXSD7+E+gUPSxfmBTg70A5lsMNhij+KWXs74f4+ftnYZB/dGtFFUqQfDRkTTC6
-	 htmg6VG5QGJ5zcdIPzCQHlNiTcixW7NLvHKVnoBT+BuqbrCrhRMPlsvkwuDiIeu3fhRNy
-	 aR1hGD8WOSgzcSum0w/bNna3FVnBRP+bsY2jXhstNMcEIpKdWhLTQo0wjRMRzlrHCEb7z
-	 I3fbDLZ+r2q2XdMTpewrRWQ9QJSFUvXlb8gczxzqih3ngIbvimAKcfukAVM2zXUL89g==
+	bh=0QhPtvLoyhOJTgIY0+AeUjnbPqZnTqpJCiR0AkMYaDE=;
+	b=HuA1jT9H+WfoDsttD6AUuhVpJqE2djtuoEWlu1OnnKLJQ2nVqcY6glYOfYd0UWV3eBQ3
+	 4YZPKbbYr+2onSBDSo5lVkYQdO17oIp7uC1G1QGn4ynmaHzixjaNyxu+C8JKrPJya6LQ5
+	 QEgqI7jnynCDPoRLKRjyHf1fFIDx9fQEYphOILPI+2YZyhf2xa3ZumCr9TfOjHwwrvTWK
+	 VUOkOyQemd8Mh8WxSAb06qRwolGc1H3+zhj65v3suQUxHIYEjqmlp2/z15ZiOCB8hj0Oe
+	 nI47o1wmZe6ijq8t708qmDLYVT6rpNnnf9A+DVRtKsn37ncPUGe04ieuh3uI8BZFSCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xz6rtoiG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOGWPR2Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B49606A326;
-	Wed, 16 Dec 2026 17:55:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223B2606A31D;
+	Wed, 16 Dec 2026 17:55:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xz6rtoiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674041F01568;
-	Wed, 16 Dec 2026 17:55:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mOGWPR2Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 495391F01562;
+	Wed, 16 Dec 2026 17:55:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443701;
-	bh=wW8tI/nc+RVdMUBVqXZu+g5IEkmkHWNLtKasIOXMxOo=;
+	s=korg; t=1797443704;
+	bh=0QhPtvLoyhOJTgIY0+AeUjnbPqZnTqpJCiR0AkMYaDE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xz6rtoiGsr+oFohTix7j1P2ZiAJ3L8Hi+ua+EgHzJfNY2q6bopx8akRRl/FciR7nt
-	 VrBxlw8/0OGzHkX3fAz5gCEpHnBjPgllaU/QuzAY4nKKV9n5AUhvNNEs7/h6GL2In5
-	 pWUvgQSkjx7nkDDap9FMuBW4zt/mOAiqTBd936cM=
+	b=mOGWPR2QtKnRYntmcNDdHiYgOZPK+5+xyY5zTIvbuhufY8V9nXl0frW+qZebqd9Gk
+	 r2M7tDIUKNEfP6pddx0dW2IoQxVVUrNi/CmzkSvg2hHSpHs+HK8WIz3ebwfEm+IGAg
+	 wMFc+24DkMKLZB4c+X+ZTUhplru7LoVl3ZqnusYw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Aleksei Berezin <8967858b87@gmail.com>,
-	stable <stable@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Subject: [PATCH 6.6 479/631] usb: typec: ucsi: acpi: Add quirk for ASUS ROG Zephyrus Duo 16 GX650PI
-Date: Wed, 16 Dec 2026 15:50:55 +0100
-Message-ID: <20261216145306.809185258@linuxfoundation.org>
+	stable@kernel.org,
+	co+02480a85e1a0d4f5@bugs.sh,
+	Boyan Liu <yymhvert@gmail.com>
+Subject: [PATCH 6.6 480/631] usb: gadget: f_ncm: Fix use-after-free in ncm_wrap_ntb()
+Date: Wed, 16 Dec 2026 15:50:56 +0100
+Message-ID: <20261216145306.835039915@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,52 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aleksei Berezin <8967858b87@gmail.com>
+From: Boyan Liu <yymhvert@gmail.com>
 
-commit 4edb1f316c7a1eb56e0ede5bf01360ee7e670231 upstream.
+commit 3146702513069d070a8374e20ee0da3a256da2d0 upstream.
 
-On the ASUS ROG Zephyrus Duo 16 (GX650PI, BIOS GX650PI.314) the firmware
-loads the EC-based variant of the AMD CPM UCSI SSDT ("CPMUCSI"). Its _DSM
-read function only copies MESSAGE_IN and CCI from the EC into the shared
-mailbox and never fills in the VERSION field. The only code that sets the
-version (M31F) lives in the "UCSIPLT" SSDT of the I2C-based variant, which
-is present in the firmware image but not loaded on this machine.
+The err: path of ncm_wrap_ntb() frees ncm->skb_tx_data and
+ncm->skb_tx_ndp but never clears the pointers. The rest of the
+file treats NULL as "no aggregation in progress", and the other
+release site, package_for_tx(), clears them after freeing.
 
-As a result ucsi_register() reads a zero version and the probe fails
-silently with -ENODEV, so neither Type-C port is registered and no
-typec, usb_power_delivery or ucsi-source-psy devices are created.
+When the NTH skb allocation succeeds but the NDP skb allocation
+fails -- both GFP_ATOMIC, so this happens under memory pressure
+-- the err: path frees both skbs and leaves stale pointers.
+The next transmit passes the guard on the freed skb_tx_data,
+reads ->len from the freed skb, and package_for_tx() may then
+write the NTB header through the freed skb's ->data:
 
-Reuse the existing zero-version workaround from the Acer Nitro ANV15-41
-quirk and assume UCSI 1.2 on this machine. With this change both ports,
-the PD partner and the UCSI power supplies are registered and report the
-connected USB PD charger correctly.
+    BUG: KASAN: slab-use-after-free in ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
+    Read of size 4 at addr ffff888108582930 by task kworker/1:2/1623
+    Call Trace:
+     ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
+     eth_start_xmit (drivers/usb/gadget/function/u_ether.c:543)
+     __dev_queue_xmit (net/core/dev.c:4884)
+    Freed by task 4999:
+     napi_skb_cache_put (net/core/skbuff.c:1471)	/* deferred dev_kfree_skb_any() from err: */
+     net_tx_action (net/core/dev.c:5854)
+    The buggy address belongs to the object at ffff8881085828c0
+     which belongs to the cache skbuff_head_cache of size 240
 
-Assisted-by: Claude Opus 5.5 iasl
-Signed-off-by: Aleksei Berezin <8967858b87@gmail.com>
-Cc: stable <stable@kernel.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Link: https://patch.msgid.link/20261009-usb-next-v1-1-95a2288ad9b2@gmail.com
+Clear both pointers after freeing so the next transmit
+re-enters the allocation branch on a clean state instead of
+dereferencing freed skbs.
+
+Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
+Cc: stable@kernel.org
+Reported-by: co+02480a85e1a0d4f5@bugs.sh
+Signed-off-by: Boyan Liu <yymhvert@gmail.com>
+Link: https://patch.msgid.link/20261015024508.3179-1-yymhvert@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/typec/ucsi/ucsi_acpi.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/usb/gadget/function/f_ncm.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -258,6 +258,13 @@ static const struct dmi_system_id ucsi_a
- 	},
- 	{
- 		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_BOARD_NAME, "GX650PI"),
-+		},
-+		.driver_data = (void *)&ucsi_acer_ops,
-+	},
-+	{
-+		.matches = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
- 			DMI_MATCH(DMI_BOARD_NAME, "8ED9"),
- 		},
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -1122,10 +1122,14 @@ err:
+ 
+ 	if (skb)
+ 		dev_kfree_skb_any(skb);
+-	if (ncm->skb_tx_data)
++	if (ncm->skb_tx_data) {
+ 		dev_kfree_skb_any(ncm->skb_tx_data);
+-	if (ncm->skb_tx_ndp)
++		ncm->skb_tx_data = NULL;
++	}
++	if (ncm->skb_tx_ndp) {
+ 		dev_kfree_skb_any(ncm->skb_tx_ndp);
++		ncm->skb_tx_ndp = NULL;
++	}
+ 
+ 	return NULL;
+ }
 
 
