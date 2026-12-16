@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436948;
-	b=nxEtEzhfs6+4WODGDFHDpaQjOFeNabA8apIONGQBm9T9IJPlmRAJsf//X5JdwdJMk76l
-	 p9HznLn7ItbCqYiHTe24LO754viWouIMcQjtDiHMheOYL6Ljt/ub2CJ0XiV+TSR11+bEc
-	 3Mlg+m7FHrrND+6lEpcxlcpaPYXs/A6FqcpRx0zOJnoCrt7aKtYIn5W3AogLx5rvfTUJn
-	 FYT21+UI8/jXVv0XqucDykvjrHclNqbZ79nhfEDQsh9GrAKT4iaGurdtMNTCyxGYs3W9l
-	 fAHS/xtOqZQRPoOI75fdwjOYXWTWpLTmE2K9jL/KuuqOlXgIeqjoxc3svHvF59oRijw==
+	t=1797436950;
+	b=A5mxL38kWry3mS3zwXEaMkqVn8TkaVlouj/ELwQEbkgUFfWngfX1UmCTxEWz2bVfZiOc
+	 gUpR7DM4hxemozyd/t+VHZUTNtSGPSn+M5Xq5xh/JIGz8/hNSMTD+yNzl8TvQy8Abx4t6
+	 PAavcgf4PpMnYdGMzyxziVzkgZLBwmrUtw8BLHkBmR6QpvNYKgXWjbsr77BiWO6Ax6PYb
+	 CqLSXXznewMC81yXSTsN1yvwhQkN/c45awG2yGTxfaeEllZYHonhCBSiE+6oELXPs3oMt
+	 //Powotm9EbOORw019ls8R3ED6tnL3h28BUrweZnErmwh/bern6G2uwlZ4eyad79cNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436950;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=082sVDcfGM+nBmCJI3+xASADxIYwzSpjAjKwBToUjsw=;
-	b=NntBhQw79YKvvzTREgC1m7jg1FhgCBcuPZBKzS+5X9Kay0S33WM9MzMQTLYdETZE+y4d
-	 NpgCYB7fXgghfOGDoFUFfc/ewNNKndTJCgrkbwKNptWkIydREbnqX3vj0ah7j9cUrrXZV
-	 enyRjp0QLWGBfXBexjnal2JVTbZXVFgC9IsX0uOydNEjf7y0AbsPMyq9Y41kjLO6U+1bt
-	 mMq5CzSOb9Vf/vGH58/kMkYca36ZvvPZGK/jeHUD2RxSX8hW9o+yz6ZyjGXXPzy/Uk+Zh
-	 LeU9I8om0SYehS/kxa1Owwo2vp1ArHVSiRwQzFoxRoxXr0gQLBiq3klNFMYmmcpfCdA==
+	bh=B80pwNZx2j2Ak93/6ZXgJDNMRyfmE4iz3IFzXetcdf8=;
+	b=llbV9gfiYeH4C1XQH7szCmMe1Y3hqeuCQcizmwoqsPFiTr0w51B8kAax9ottI0XZ7Gcw
+	 x7L3tKeXP3ZYLwaBHYl+dRBOqLkf+93N86+rP7RAIOa+aMe3qUNDKejgKBHG7BMrye368
+	 Aj3On8XVRaFImc2Jt9n5gSjXn1DWmmL90zSckjWbkE08/SoI6qF8XnC+8110wDvhYeYit
+	 baZavoccnexqm6Q6TMQ4klnl1dK52fvXJWLwT9cDYTpkXn7YihVTFuxCIWdNwfl8/OWfe
+	 Xay94TYPKcmxO1YG8hjCd1DE+ZT280rac7bSZ0s4blEfcx27I+uDcGGJuyNZaoLFJ3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D7F3NTfQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryGYGTk3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064DA606A31D;
-	Wed, 16 Dec 2026 16:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB7F1606A320;
+	Wed, 16 Dec 2026 16:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D7F3NTfQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F7E1F01562;
-	Wed, 16 Dec 2026 16:02:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ryGYGTk3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CB941F00936;
+	Wed, 16 Dec 2026 16:02:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436947;
-	bh=082sVDcfGM+nBmCJI3+xASADxIYwzSpjAjKwBToUjsw=;
+	s=korg; t=1797436950;
+	bh=B80pwNZx2j2Ak93/6ZXgJDNMRyfmE4iz3IFzXetcdf8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D7F3NTfQgHN2kdM2wh7YVE3X7rFzwIwRzgUXGGKLX+z3ChvBiSZDRMfNXSpjWBizJ
-	 jnTyhT7cAbqyHkqGTrc9Zwo0ap5B/Gp0MsupowIas2yh8+L6nS83Jg77be4nvfI8n0
-	 8SbFb2BXCl7qN7apYHWt7+PNJYqMmA3loaK9Cyqw=
+	b=ryGYGTk3FgDIHJs3OYKUbxsXbqWY45rah+RReY3T8ykQl5eZwc4aTudCfly8a2lDY
+	 z2aU5Q6WtiXcU/PQbXl62zZ7OHShIMq+ndmGJ1LSb6bz6GoIADPmZ/+Ng0qpUcny7Y
+	 VSeG1U4a3iGDlR/b7Vs4Jvwx6GGJt67h30hE9cuM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexander Egorenkov <egorenar@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
 	Peter Oberparleiter <oberpar@linux.ibm.com>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 116/986] s390/sclp: Bail out on invalid GDS entry
-Date: Wed, 16 Dec 2026 15:39:35 +0100
-Message-ID: <20261216145332.391224591@linuxfoundation.org>
+Subject: [PATCH 6.18 117/986] s390/sclp_tty: Bail out on invalid GDS entry
+Date: Wed, 16 Dec 2026 15:39:36 +0100
+Message-ID: <20261216145332.414523245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,77 +72,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexander Egorenkov <egorenar@linux.ibm.com>
 
-[ Upstream commit a5ca5e4ba952ffc73da6901399609074465b5cb1 ]
+[ Upstream commit a121ef2df95e0bfaa36d95dacdb994fc07af216c ]
 
-sclp_find_gds_{sub}vector() does not deal well with malformed event
-buffers consisting of GDS {sub}vectors. This can result in an infinite
-loop or an out-of-bounds memory read. Therefore, abort with NULL if
-* the next GDS header would exceed the given end boundary
-* the length in a GDS header contains an invalid value.
-  A valid length value in a GDS header should be at least as large
-  as the size of the corresponding GDS header (2 or 4 bytes)
-  but also not lead to exceeding the given end boundary.
-
-Use the new macro in sclp_find_gds_{sub}vector() to iterate over
-entries of a GDS {sub}vector in a safe manner bailing out on the
-first invalid entry.
+Replace manual and error-prone iteration over entries of a GDS
+{sub}vector with sclp_gds_for_each() which deals with erroneous
+entries in GDS {sub}vectors more safely.
 
 Signed-off-by: Alexander Egorenkov <egorenar@linux.ibm.com>
-Suggested-by: Peter Oberparleiter <oberpar@linux.ibm.com>
+Suggested-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 Fixes: 30c2df51173e ("[S390] sclp: event buffer dissection")
 Reviewed-by: Peter Oberparleiter <oberpar@linux.ibm.com>
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/char/sclp.h | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ drivers/s390/char/sclp_tty.c | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/s390/char/sclp.h b/drivers/s390/char/sclp.h
-index b31a680e08714..cc26d8557c181 100644
---- a/drivers/s390/char/sclp.h
-+++ b/drivers/s390/char/sclp.h
-@@ -360,25 +360,35 @@ sclp_ascebc_str(char *str, int nr)
- 	(machine_is_vm()) ? ASCEBC(str, nr) : ASCEBC_500(str, nr);
- }
+diff --git a/drivers/s390/char/sclp_tty.c b/drivers/s390/char/sclp_tty.c
+index 0a92d08830e7c..2c9a227e5258e 100644
+--- a/drivers/s390/char/sclp_tty.c
++++ b/drivers/s390/char/sclp_tty.c
+@@ -418,38 +418,35 @@ static void sclp_get_input(struct gds_subvector *sv)
  
--static inline struct gds_vector *
--sclp_find_gds_vector(void *start, void *end, u16 id)
-+/* Loop over all GDS {sub}vectors in a safe manner. */
-+#define sclp_gds_for_each(v, n, start, end)						\
-+	for ((n) = (void *)(end) - (void *)(start), (v) = (typeof(v))(start);		\
-+	     (n) >= sizeof(*(v)) && (v)->length >= sizeof(*(v)) && (v)->length <= (n);	\
-+	     (n) -= (v)->length, (v) = (void *)(v) + (v)->length)
-+
-+static inline struct gds_vector *sclp_find_gds_vector(void *start,
-+						      void *end, u16 id)
+ static inline void sclp_eval_selfdeftextmsg(struct gds_subvector *sv)
  {
- 	struct gds_vector *v;
+-	void *end;
 +	int n;
  
--	for (v = start; (void *) v < end; v = (void *) v + v->length)
-+	sclp_gds_for_each(v, n, start, end) {
- 		if (v->gds_id == id)
- 			return v;
+-	end = (void *) sv + sv->length;
+-	for (sv = sv + 1; (void *) sv < end; sv = (void *) sv + sv->length)
++	sclp_gds_for_each(sv, n, sv + 1, (void *)sv + sv->length) {
+ 		if (sv->key == 0x30)
+ 			sclp_get_input(sv);
 +	}
- 	return NULL;
  }
  
--static inline struct gds_subvector *
--sclp_find_gds_subvector(void *start, void *end, u8 key)
-+static inline struct gds_subvector *sclp_find_gds_subvector(void *start,
-+							    void *end, u8 key)
+ static inline void sclp_eval_textcmd(struct gds_vector *v)
  {
  	struct gds_subvector *sv;
+-	void *end;
 +	int n;
  
--	for (sv = start; (void *) sv < end; sv = (void *) sv + sv->length)
-+	sclp_gds_for_each(sv, n, start, end) {
- 		if (sv->key == key)
- 			return sv;
+-	end = (void *) v + v->length;
+-	for (sv = (struct gds_subvector *) (v + 1);
+-	     (void *) sv < end; sv = (void *) sv + sv->length)
++	sclp_gds_for_each(sv, n, v + 1, (void *)v + v->length) {
+ 		if (sv->key == GDS_KEY_SELFDEFTEXTMSG)
+ 			sclp_eval_selfdeftextmsg(sv);
+-
 +	}
- 	return NULL;
  }
  
+ static inline void sclp_eval_cpmsu(struct gds_vector *v)
+ {
+-	void *end;
++	int n;
+ 
+-	end = (void *) v + v->length;
+-	for (v = v + 1; (void *) v < end; v = (void *) v + v->length)
++	sclp_gds_for_each(v, n, v + 1, (void *)v + v->length) {
+ 		if (v->gds_id == GDS_ID_TEXTCMD)
+ 			sclp_eval_textcmd(v);
++	}
+ }
+ 
+-
+ static inline void sclp_eval_mdsmu(struct gds_vector *v)
+ {
+ 	v = sclp_find_gds_vector(v + 1, (void *) v + v->length, GDS_ID_CPMSU);
 -- 
 2.53.0
 
