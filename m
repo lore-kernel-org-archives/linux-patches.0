@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435627;
-	b=FChnYnYtad/H4kzHEnxLwVPD55YIUcJ29F8vKWxQN9XvqjYV2MODxvj5p1PXV/bxZPQn
-	 BKuMukfsOkk50XNgdM1neBogVjW4wVB5sZaRCiKi3vLKHEB4Wj3OljMi+XEFHvVw9Fya8
-	 SwE4ALzdaf5jrWUkojcAk49NFySKS8WevcC+fwSZGrQ1hzNjbKi5jBNx7bqHjPeOm0Tt6
-	 qCU+3FPbAjpJqBIbpSS392arXgavKu/TAwcy4wZu/WLQDlpAE4i04QB5cAAqVehPQw233
-	 zvE/hPPtJgw3VbTCVGqe9DQcxDmjybtU+a5yclDuzkgwaj3iUFD9s5Idzi4CGFyW3fQ==
+	t=1797435630;
+	b=I4yADloNsNhWjk3g00RE4shmbicQMv5dTzp971q62wvsHrkqa3yMtgOmQqB/S3itk0Qu
+	 TQ0PWMQfszMrgF6XPvq/BF/WJvgvmCuxY7b/oF1RcAI61J3EG6ykV2XtsejTO8oxFOPdN
+	 V2fM7corfyNlfUHXWmpBZzmqH18+xoGIBOQdeaXmp4NOR3vh8SCXZxuEI13ErcB59OY/s
+	 YcFR8vjncufmV7qT/Im9gUvOHesJfCNSs9NruF8+Sf5dQuklD+vs8wjw2+POzp/NY2JMv
+	 gWi13KiiRcARFwV0GJQ8rJ8dg/P1L78Svd9BEkc4awfksxGqtrc4kco0hYgLGl6Ea9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435630;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nsvTRIrtH4NVWcyNkMUZ15K8dAugWCwn0Y00FaBkP68=;
-	b=OxunTFihEYrQSZ90NR0YPzjHxxzBIMzbQuuhhWLgS0PiHIHknfiYLdhnxVhx0caCdoNc
-	 FzAPn/aJpFC3qXCnIshVShTbLwlYNbbi9TUX02LOz/15IG10sF2nMD41Ur6AfP5tnPJ8J
-	 W3ZyNH4x5ZpKAhlJfa8mMpVy/npjwFwizrW4hHbO6q36MryJtUT+kidF7XGEROT6nba6n
-	 5KD4iODA8iVfEir7ntZg0iuZYNKlHBYX5pJ77KGGcJtk9ZoA/hZsXJenk1uJOcn7/+rne
-	 mHgxoeMVXuJ4nGD+cfYF681H9oATMh024r+voQFl43EgUfttAdxzqPTqZPljBRr43cw==
+	bh=LfmWUHZMJHd32HTHLnMdPtPOpzC1+F4SwPXUj9/7qDI=;
+	b=IYwACzv7MNLHzxZE2NtujaBH072KOckSFAdLMX/TiK35+p/7j+syQjRQp4LIgJ8QEfQT
+	 wz0H5F28LDn4gQgtg61tJmp91Pudp0uLVcURThV+mdTjl2qD69nPUzuguw8CmiUOvPLEn
+	 +AbjRv1qIQOOFSIg2XR5SFlrlkD1oXiiJnc3vXHdq888s3NonGEo0xCxCzpkoJBLFAiWr
+	 152dbV1Gh45YntkGAlN7CFYfzVmWTVT8FibI+OUhiXskX0kZiN/cGctxpMIU1IE4DVi/j
+	 EGkjLSmA1nocLsyvi2KFYzuKpy33jJXKI9w+KcOjYV6NG5JW4k04Tl21ofB4nZcT6Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m6BYd9DS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TaleLo0k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E4B606A31D;
-	Wed, 16 Dec 2026 15:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF8E9606A31D;
+	Wed, 16 Dec 2026 15:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m6BYd9DS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BBC1F00936;
-	Wed, 16 Dec 2026 15:40:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TaleLo0k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FC871F00936;
+	Wed, 16 Dec 2026 15:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435627;
-	bh=nsvTRIrtH4NVWcyNkMUZ15K8dAugWCwn0Y00FaBkP68=;
+	s=korg; t=1797435629;
+	bh=LfmWUHZMJHd32HTHLnMdPtPOpzC1+F4SwPXUj9/7qDI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m6BYd9DSE0/MyqxcuHSc5dsrwnNh29THkpE72d7rio0LxgYLwr54rDMgkqi2mfsPI
-	 DtRLnu7FjFCX003dQbbEpiPqLc8JWUwqjA1A74xVnz286I+bTv9uQ1Y6hJBA4vI7ra
-	 KZi27qGBPA1Qos0uad9eqyk4jA6wfmStsEaeJLN8=
+	b=TaleLo0k0AKxznXTicLKDRRTZc9To8NUpxK+T/VzXaUB03T85VUecImH3OdU35s92
+	 VueqvrZOGC/Sw4WQmSWQ6iOvNBEr0FLcYOJwe6sFIEvRQMjv98d3gzMFXWXKvOcMnw
+	 tMGuO0RZD3CvV1MiRl54smU6PXkeGaXDhG9M/ouo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lee Jones <lee@kernel.org>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Subject: [PATCH 7.3 0766/1124] thermal: int3400: Clean up ODVP attributes after unregistering thermal zone
-Date: Wed, 16 Dec 2026 15:48:27 +0100
-Message-ID: <20261216145401.990384990@linuxfoundation.org>
+Subject: [PATCH 7.3 0767/1124] thermal: intel: hfi: Pass byte size to alloc_pages_exact() and free_pages_exact()
+Date: Wed, 16 Dec 2026 15:48:28 +0100
+Message-ID: <20261216145402.015818427@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,46 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit 38c09e6e349a059cace68d65ff83f840e7951a95 upstream.
+commit e1b6fcb8ddf14115ead153671dc02e1e7027a64d upstream.
 
-int3400_thermal_remove() calls cleanup_odvp() before
-thermal_zone_device_unregister().  A concurrent sysfs mode write can
-still invoke int3400_thermal_change_mode() -> evaluate_odvp(),
-recreating the odvpN sysfs attributes before priv is freed and leaving
-dangling attributes that trigger a use-after-free in odvp_show().
+intel_hfi_online() passes hfi_features.nr_table_pages (a page count) to
+alloc_pages_exact() and free_pages_exact() instead of the table size in
+bytes.  When CPUID leaf 6 enumerates more than one HFI table page, only
+a single page is allocated, allowing hardware writes via
+MSR_IA32_HW_FEEDBACK_PTR to corrupt adjacent physical memory and
+intel_hfi_process_event() to read out of bounds.
 
-Move cleanup_odvp() after thermal_zone_device_unregister(), matching
-the probe error path.
+Convert the page count to bytes using hfi_features.nr_table_pages <<
+PAGE_SHIFT, matching the local_table allocation.
 
-Fixes: 006f006f1e5c ("thermal/int340x_thermal: Export OEM vendor variables")
-Closes: https://sashiko.dev/#/bug/linux-fb387528-ad8f-418c-b2af-878f7ad81af1
+Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
+Closes: https://sashiko.dev/#/bug/linux-213cb649-d604-43fc-b43b-8cb453a252d6
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261203195529.3063246-4-lee@kernel.org
+Link: https://patch.msgid.link/20261203195529.3063246-2-lee@kernel.org
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/thermal/intel/int340x_thermal/int3400_thermal.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/thermal/intel/intel_hfi.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-+++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
-@@ -668,8 +668,6 @@ static void int3400_thermal_remove(struc
- 			priv->adev->handle, ACPI_DEVICE_NOTIFY,
- 			int3400_notify);
+--- a/drivers/thermal/intel/intel_hfi.c
++++ b/drivers/thermal/intel/intel_hfi.c
+@@ -456,7 +456,7 @@ void intel_hfi_online(unsigned int cpu)
+ 	 * even after having been reprogrammed. Keep using the same pages. Do
+ 	 * not free them.
+ 	 */
+-	hfi_instance->hw_table = alloc_pages_exact(hfi_features.nr_table_pages,
++	hfi_instance->hw_table = alloc_pages_exact(hfi_features.nr_table_pages << PAGE_SHIFT,
+ 						   GFP_KERNEL | __GFP_ZERO);
+ 	if (!hfi_instance->hw_table)
+ 		goto unlock;
+@@ -493,7 +493,8 @@ unlock:
+ 	return;
  
--	cleanup_odvp(priv);
--
- 	if (!priv->rel_misc_dev_res)
- 		acpi_thermal_rel_misc_device_remove(priv->adev->handle);
+ free_hw_table:
+-	free_pages_exact(hfi_instance->hw_table, hfi_features.nr_table_pages);
++	free_pages_exact(hfi_instance->hw_table,
++			 hfi_features.nr_table_pages << PAGE_SHIFT);
+ 	goto unlock;
+ }
  
-@@ -678,6 +676,7 @@ static void int3400_thermal_remove(struc
- 	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
- 	sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
- 	thermal_zone_device_unregister(priv->thermal);
-+	cleanup_odvp(priv);
- 	kfree(priv->data_vault);
- 	kfree(priv->trts);
- 	kfree(priv->arts);
 
 
