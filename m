@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444307;
-	b=0+oyoGxGUpXaSfyMcbzVwuy1i1ykSjqTwQ74/SjE4raiCbJyzR/cfkPhf/tEg6lb2l0t
-	 nLZD7vrh/04xHq38g4Gx1vr9aQNyyuoGh6E6qWorsZDUKOtstw1B3/S0u6Qkuq5bUXY8o
-	 9kGz2z8O7QBEASW4OucZuaHEqKwmoebjIvDeIt+di9Mm2M/sXTSuosGjRyZVDXdRW60gs
-	 VlVB9P5OhmPX8itcOWY8LBtOOqXKG+BXZS5sztqV+UhrI654RrLjfzf83UhV7m6mzjeLJ
-	 8QMZArgV3DXSA2wt05KFa0sv6T/cRbEGhn8pYqR6G47DY6gyeYxFxhOC1OMQ3X+r+wg==
+	t=1797444310;
+	b=GusxOlOVmDNJvljbotTsSbDxByuVcyhoHbsF/Nc/rSDKRe71NuV9bMYC3lSirPdplhWc
+	 X1jSzjCV6z0ySHuQT2hacosoR3S1WUo+JxVqkcsbzYnI7ANafrJ02pbkak1mOEAn4tePp
+	 hHcOJ5P0v4RpbRAfpSSxo3FNmNRyOdhHMfeMm3BDCNliuQIRobBkg3GTKhRgjczogsJpT
+	 t6wP63/rAdG8OfphIbvWQ3J9HceEaZ6dWqexENMYwkknYAwKrqD+E4Ku1VnyN0CimrEb6
+	 fh1IbdtI5+kN53IYQ9jbsomdxKKPFy4bx55N7F9lUlYRyo9VvEk92qY3/NkE5Kky+6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=PtMrb3z84E/2WrHSaFtPD9+pgk6lN7xbAVd4AWFRIFU=;
-	b=pDYDD7UC2Y7HkZAjGZuZNag4lfKbMtmYaEJTi2rtS+1VSJ3wmZIHxLeAW0zXxo072XQ5
-	 vSeb0eLJ5wYhJ35vX1C9Mot5Wn4jnHdz6I3fpwEQQPhx7m/qMAvPsAa8u5dxYtpvmeQyW
-	 Cnp1AFTAcLek7HbDU096weLqf+/ylHucR0MJMTUYer5oCPxTSjwfrQqqh0UGS2VldwC9R
-	 RT0fum7IvErK4IF/lMDqa/7IDOdAo/XxX8lXJ0eRL7qHTogeY9PJTUyjy7LK/dS/bTOkI
-	 wl4ofJac3rz3ghhHkskI7pEgvVUbspYOkuNBhvp2NrSvBmFbdxfsnbI8agmHnkhAdNw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6NdshRmMCp4jvvKjMJMir3JAcbsFhdgDWGrLZ5OhFRQ=;
+	b=mCXADhaD4XDflZK6v9OAzAec0GBW0uu/f7pDrCQiJpaphQOaq7VFcMpC1uweKKx1mFn7
+	 9R67yW4XoJd2U4dhlYg7Syw/wsFe7SGBs0agLUkJe7SOGAKLCOnfJIBE4j3DTvaIjEeSW
+	 hVYZFprugX0gN1tWbL53G6ssbhnSxr+0emjEWQI80BSPH1AqMPogeLNuFe89wsDs3VlFB
+	 Wk19JH8AlzGJp3VS/Pt1Vgg8XmSWV0wK8JqHaf2YxJnmFpQ3CG/yOndiBz1VJ4lGxyWO7
+	 iGCqnEpyLbFjI24ghPVyzUkeOgWI+dG40xeC87u65koj+erXWLZ896ixGs0xktmhBWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v1M2QQT7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RwCOSm1o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4827E606A680;
-	Wed, 16 Dec 2026 18:05:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B52E606A6B2;
+	Wed, 16 Dec 2026 18:05:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v1M2QQT7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992241F00936;
-	Wed, 16 Dec 2026 18:05:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RwCOSm1o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 615B41F00936;
+	Wed, 16 Dec 2026 18:05:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444307;
-	bh=PtMrb3z84E/2WrHSaFtPD9+pgk6lN7xbAVd4AWFRIFU=;
+	s=korg; t=1797444309;
+	bh=6NdshRmMCp4jvvKjMJMir3JAcbsFhdgDWGrLZ5OhFRQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v1M2QQT7S6pPaw1hVR1IME2DPJ2HuZBgP6Qfs3YRZy2HOCk/ZhQT5HXiyoWBGw91v
-	 OBw7wEYpo1T8UikuQE6RMmNY604UfEOUkd0w4j8As69h2Eaiz4qQC9HDNju0uejM8t
-	 xddNpyrs4daJ7ZwGOH0gnZ+VVhNFLoT3gQNsfVw8=
+	b=RwCOSm1oVBICj6GOngCaVNRHaiwBi75s7BuM3+rQte6rBMZ1CHt9YMp4NAbA6k98F
+	 XaPZobHVVjJrh/UFe10EJH8YgiPocXjZSyeYAc7e0dxDnMznvEQHqFKiEQnfXAlnO1
+	 sxZulB6WbHRGXaM8ymTe8QhoSOTyfLOl6B43PZbE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+8e498074a794999eb41c@syzkaller.appspotmail.com,
-	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Kees Cook <keescook@chromium.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 039/540] ALSA: pcm: oss: Fix setup list UAF on proc write error
-Date: Wed, 16 Dec 2026 15:44:56 +0100
-Message-ID: <20261216145247.277986544@linuxfoundation.org>
+Subject: [PATCH 6.1 066/540] overflow: Allow non-type arg to type_max() and type_min()
+Date: Wed, 16 Dec 2026 15:45:23 +0100
+Message-ID: <20261216145247.955982456@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,91 +61,66 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Cássio Gabriel <cassiogabrielcontato@gmail.com>
+From: Kees Cook <keescook@chromium.org>
 
-commit 4cc54bdd54b337e77115be5b55577d1c58608eae upstream.
+[ Upstream commit bd1ebf2467f9c5d157bec7b025e83f8ffdae1318 ]
 
-snd_pcm_oss_proc_write() links a newly allocated setup entry into the
-OSS setup list before duplicating the task name. If the task-name
-allocation fails, the error path frees the already linked entry and
-leaves setup_list pointing at freed memory.
+A common use of type_max() is to find the max for the type of a
+variable. Using the pattern type_max(typeof(var)) is needlessly
+verbose. Instead, since typeof(type) == type we can just explicitly
+call typeof() on the argument to type_max() and type_min(). Add
+wrappers for readability.
 
-A later OSS device open can then walk the stale list entry in
-snd_pcm_oss_look_for_setup() and dereference freed memory.
+We can do some replacements right away:
 
-Allocate the task name and initialize the setup entry before publishing
-the entry on setup_list. Also fetch the initial proc read iterator only
-after taking setup_mutex, so all setup_list traversal follows the same
-list lifetime rules.
+$ git grep '\btype_\(min\|max\)(typeof' | wc -l
+11
 
-Reported-by: syzbot+8e498074a794999eb41c@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6a1062b7.170a0220.35b2b7.0003.GAE@google.com
-Closes: https://syzkaller.appspot.com/bug?extid=8e498074a794999eb41c
-Fixes: 060d77b9c04a ("[ALSA] Fix / clean up PCM-OSS setup hooks")
-Signed-off-by: Cássio Gabriel <cassiogabrielcontato@gmail.com>
-Link: https://patch.msgid.link/20260522-alsa-pcm-oss-setup-uaf-v1-1-40bdcc4d17e8@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-[ adapted to 6.1.y: retain explicit setup_mutex lock and unlock ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Link: https://lore.kernel.org/r/20240301062221.work.840-kees@kernel.org
+Signed-off-by: Kees Cook <keescook@chromium.org>
+Stable-dep-of: ccdf17db1bca ("selinux: reject a 65535-byte xfrm context that ctx_len cannot hold")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/oss/pcm_oss.c | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ include/linux/overflow.h | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
-index 0d948e99b3354..159b111a11f13 100644
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -2983,8 +2983,10 @@ static void snd_pcm_oss_proc_read(struct snd_info_entry *entry,
- 				  struct snd_info_buffer *buffer)
- {
- 	struct snd_pcm_str *pstr = entry->private_data;
--	struct snd_pcm_oss_setup *setup = pstr->oss.setup_list;
-+	struct snd_pcm_oss_setup *setup;
-+
- 	mutex_lock(&pstr->oss.setup_mutex);
-+	setup = pstr->oss.setup_list;
- 	while (setup) {
- 		snd_iprintf(buffer, "%s %u %u%s%s%s%s%s%s\n",
- 			    setup->task_name,
-@@ -3072,6 +3074,14 @@ static void snd_pcm_oss_proc_write(struct snd_info_entry *entry,
- 				mutex_unlock(&pstr->oss.setup_mutex);
- 				return;
- 			}
-+			template.task_name = kstrdup(task_name, GFP_KERNEL);
-+			if (!template.task_name) {
-+				kfree(setup);
-+				buffer->error = -ENOMEM;
-+				mutex_unlock(&pstr->oss.setup_mutex);
-+				return;
-+			}
-+			*setup = template;
- 			if (pstr->oss.setup_list == NULL)
- 				pstr->oss.setup_list = setup;
- 			else {
-@@ -3079,13 +3089,8 @@ static void snd_pcm_oss_proc_write(struct snd_info_entry *entry,
- 				     setup1->next; setup1 = setup1->next);
- 				setup1->next = setup;
- 			}
--			template.task_name = kstrdup(task_name, GFP_KERNEL);
--			if (! template.task_name) {
--				kfree(setup);
--				buffer->error = -ENOMEM;
--				mutex_unlock(&pstr->oss.setup_mutex);
--				return;
--			}
-+			mutex_unlock(&pstr->oss.setup_mutex);
-+			continue;
- 		}
- 		*setup = template;
- 		mutex_unlock(&pstr->oss.setup_mutex);
+diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+index e1e1c29abb561..4d8036015b7e9 100644
+--- a/include/linux/overflow.h
++++ b/include/linux/overflow.h
+@@ -31,8 +31,10 @@
+  * credit to Christian Biere.
+  */
+ #define __type_half_max(type) ((type)1 << (8*sizeof(type) - 1 - is_signed_type(type)))
+-#define type_max(T) ((T)((__type_half_max(T) - 1) + __type_half_max(T)))
+-#define type_min(T) ((T)((T)-type_max(T)-(T)1))
++#define __type_max(T) ((T)((__type_half_max(T) - 1) + __type_half_max(T)))
++#define type_max(t)	__type_max(typeof(t))
++#define __type_min(T) ((T)((T)-type_max(T)-(T)1))
++#define type_min(t)	__type_min(typeof(t))
+ 
+ /*
+  * Avoids triggering -Wtype-limits compilation warning,
+@@ -130,10 +132,10 @@ static inline bool __must_check __must_check_overflow(bool overflow)
+ 
+ #define __overflows_type_constexpr(x, T) (			\
+ 	is_unsigned_type(typeof(x)) ?				\
+-		(x) > type_max(typeof(T)) :			\
++		(x) > type_max(T) :				\
+ 	is_unsigned_type(typeof(T)) ?				\
+-		(x) < 0 || (x) > type_max(typeof(T)) :		\
+-	(x) < type_min(typeof(T)) || (x) > type_max(typeof(T)))
++		(x) < 0 || (x) > type_max(T) :			\
++	(x) < type_min(T) || (x) > type_max(T))
+ 
+ #define __overflows_type(x, T)		({	\
+ 	typeof(T) v = 0;			\
 -- 
 2.53.0
 
