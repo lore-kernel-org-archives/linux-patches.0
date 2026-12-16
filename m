@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440031;
-	b=eULPPruQawj5pxgsxg2Y7cBKBWjw9Umo+Gyct392t4nuYOkJnSzviO6yj9R6zMZOJRlj
-	 MqRakwdxxTmh42gG1D5400kx0nDchuVAmjprZK3Gndv9nFv8IM9PPBeKHh42BKslEoRCE
-	 Sgej1jZULQYqPM+POIsgQerua35qVqWlus2hF+kA5sA6m3sFtMfmRNtDIRfN81oZ+nFCe
-	 ojVKrEPE5StZfUMqn0GTJmf2nWr1/t0hwFbn6mg+dI8mDJK5wL97VqFXAWjdx6OID5URz
-	 oU0aVlasfNwms5EIUAj+ghTQcIzWJQeN5DLc+WtpiSJspHKoS/oSOWnrhYwg8MjvKSQ==
+	t=1797440034;
+	b=s1Huo9WOvgapbMVV4u+MRC79BUeA9Xtm6y/MObAIWibtXhEgyZYgkacg1PfZvpWwAiw/
+	 dUEk9O9HLLEbwKmfEAF+mfWUHXUxnr5/DQi9oNpjZzBNsdqQVxM8ndJrZMTn39xzW38eH
+	 JlU2n4ufmLVj9QWwvt+sZDoIorKrIUXcNMQjMTqYMXV86hcBQKiuxjbsbCRfhcUBs+1zu
+	 77bx8uI6OEZFshLECr7RPObPiJR+TnovXLV0DYuu9rnUcFpYdYY/yIItGRbcju4z92QDQ
+	 aqZE72r7VcMidgYVzFGzCmPZOHliQHmOkXq03ydZJM0bKKk2wxcIEefE2pwesdPtiLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440034;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=got0gZVynpQhyOeunduLzPNKp+SYrZbpxqow8DzHCiM=;
-	b=hQ1GxVMlHa0CvpOFeXjqbJaUoJUDIOmbsv2VyYglf/CQHLRZdSzHbVTjx9GzE0nYBUv1
-	 efkz7mZba7SHZpGrZ3ZsVvKdz7hkgiWd1tJjjRYu/+WWWf9pX1/99nfjUVKakuAm7gG7E
-	 T3A6wnWxIYjWD0XgVvudQ2ZEuMBznpy8CsTpmWzFAqOh/hqTlFXwvs1SQIUIQyThY/o1W
-	 1gP2aJAnHuyvWvnFexA5WFB/tnV0lJPKwRsmB+Dz+gUwnWBxJ5ikKEh7n9fTQHXQjUxNk
-	 gpKyC/uZw4C8lWJyA6m7tKQzrB2nTHuqqglVa5p05eHpH6y/N4QSADIKE+UK7dkBdGQ==
+	bh=F6aqKWwHYT4iHEg3Dv9OnRjd1yzCJj/coAX9Gkl6Prw=;
+	b=whriJbHXOisoqxPpKIA2GuMUwFFrRQIOyH+FGGc6S/bwVPLxyY9m71/wtZ8JIClZT0TK
+	 N7U6+ezgJftvoBaob43D2avVjDPVhzR624JQG98+MaU/p+TUI0jFy40FBaA95KoQaup2D
+	 f6QwksWis8UVX0BXwWbPk2dLWqPWSAGU4jd6RuGzjcReEXMhZt7tldA1qYt2khiH2HG9n
+	 zs33G4wseeFDBdvAkmhG9qH8dq1mrVmkPM9OM+10xZY5Xgpxy9Js12NIph/aCDf62elDM
+	 HSSxWRpq0oiIIYyYMsy+sQoS3st2bO/UKIEyI3srGMxInax2NvrfwqJBu8qe0vi8A9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m2+JreS4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YF0Bfx9J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC41606A31D;
-	Wed, 16 Dec 2026 16:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 239AE606A31D;
+	Wed, 16 Dec 2026 16:53:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m2+JreS4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD3DC1F00936;
-	Wed, 16 Dec 2026 16:53:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YF0Bfx9J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7691A1F00936;
+	Wed, 16 Dec 2026 16:53:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440031;
-	bh=got0gZVynpQhyOeunduLzPNKp+SYrZbpxqow8DzHCiM=;
+	s=korg; t=1797440034;
+	bh=F6aqKWwHYT4iHEg3Dv9OnRjd1yzCJj/coAX9Gkl6Prw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m2+JreS435tN+4256auPHdTEqKNRgSuO/jqg6DocDLX16B1+DYusMfPdN1APBYYek
-	 6Opfxex2v+GZ1R8PSGfrEoCEQxqqcqcNC1C5USFOjImll5IjPYKrgPkTsNAg1aVTSY
-	 +2PZADAchMygfVR6gSA8becZVQz/210Zua8lDZ94=
+	b=YF0Bfx9Jt2/hpzXmF4gTJWg5fWV4eSPScYvpKpEqeue2nTeiKEyyH4341O12CG1Z9
+	 RjxsTLXVxFZ7Gc9ZTLlXqSBf1nBOkuCm2QXvwGgy9GtoNu7SeFzykpsE8W9UBVyzGZ
+	 VrRUxk05A2o0ysoF9hygbW+nS7sZPvq47WLpYJJs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	lvc-project@linuxtesting.org,
-	Georgiy Osokin <g.osokin@auroraos.dev>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 908/986] tee: shm: dont warn on an oversized page array in register_shm_helper()
-Date: Wed, 16 Dec 2026 15:52:47 +0100
-Message-ID: <20261216145350.734439161@linuxfoundation.org>
+Subject: [PATCH 6.18 882/986] ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs
+Date: Wed, 16 Dec 2026 15:52:21 +0100
+Message-ID: <20261216145350.098678692@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,44 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Georgiy Osokin <g.osokin@auroraos.dev>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit e4284bb8eb05d78cd1d79f618bd4c931d9ad33d5 ]
+[ Upstream commit 78d082e4eb600de4a28e36db89cc528712b2e928 ]
 
-register_shm_helper() sizes shm->pages from the length passed to
-TEE_IOC_SHM_REGISTER and allocates it with kzalloc_objs(). A length above
-2 GiB makes the array larger than the page allocator can serve in one
-block (MAX_PAGE_ORDER), so it trips its order warning; on a panic_on_warn
-kernel that is a panic.
+BT_REG_ON (BT_EN) line of the BCM4330 WLAN/BT combo chip is connected to
+the XMMC1CMD pad (GPK1[1]), while the XMDMADDR_4 pad (GPE1[4]) is
+connected to BT_RST (BT_nRST). The Bluetooth node however used GPE1[4]
+as shutdown-gpios and left the real BT_REG_ON line undriven, so it was
+kept low by the default SoC pull-down.
 
-The size comes from userspace and the request fails with -ENOMEM anyway,
-so pass __GFP_NOWARN. kvzalloc_objs() would not help since kvmalloc
-warns above INT_MAX as well.
+This worked only by accident: the internal regulators of the BCM4330 are
+enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
+was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
+toggling GPE1[4] only released it from reset. Once 'cap-power-off-card'
+was added to the SDIO node, the MMC core started to power off the WLAN
+part (asserting WL_REG_ON low) whenever it was idle, what cut off the
+Bluetooth power as well and resulted in HCI command timeouts.
 
-Fixes: 033ddf12bcf5 ("tee: add register user memory")
+Fix this by using GPK1[1] as shutdown-gpios and describing GPE1[4] as
+active-low reset-gpios. While touching this, move the GPE1[4] pin
+configuration to the pinctrl_0 node, as GPE1 bank belongs to that pin
+controller, what fixes the following error:
+
+  samsung-pinctrl 11000000.pinctrl: does not have pin group gpe1-4
+
+Fixes: 4e7787929854 ("ARM: dts: exynos: Enable Bluetooth support for Universal C210 board")
 Cc: stable@vger.kernel.org
-Cc: lvc-project@linuxtesting.org
-Signed-off-by: Georgiy Osokin <g.osokin@auroraos.dev>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
-[ sashal: Replaced kcalloc() with kzalloc_objs() in register_shm_helper() to match upstream. ]
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261102125826.3111447-1-m.szyprowski@samsung.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tee/tee_shm.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/tee/tee_shm.c
-+++ b/drivers/tee/tee_shm.c
-@@ -445,7 +445,8 @@ register_shm_helper(struct tee_context *
- 		goto err_free_shm;
- 	}
+--- a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
++++ b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
+@@ -537,7 +537,7 @@
  
--	shm->pages = kcalloc(num_pages, sizeof(*shm->pages), GFP_KERNEL);
-+	shm->pages = kzalloc_objs(*shm->pages, num_pages,
-+				  GFP_KERNEL | __GFP_NOWARN);
- 	if (!shm->pages) {
- 		ret = ERR_PTR(-ENOMEM);
- 		goto err_free_shm;
+ &pinctrl_1 {
+ 	bt_shutdown: bt-shutdown-pins {
+-		samsung,pins = "gpe1-4";
++		samsung,pins = "gpk1-1";
+ 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
+ 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+ 	};
+@@ -572,6 +572,12 @@
+ 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
+ 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
+ 	};
++
++	bt_reset: bt-reset-pins {
++		samsung,pins = "gpe1-4";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++	};
+ };
+ 
+ &pwm {
+@@ -641,9 +647,10 @@
+ 
+ 		max-speed = <3000000>;
+ 
+-		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
++		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
+ 		pinctrl-names = "default";
+-		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
++		shutdown-gpios = <&gpk1 1 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&gpe1 4 GPIO_ACTIVE_LOW>;
+ 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
+ 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
+ 	};
 
 
