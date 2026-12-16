@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438850;
-	b=S7c82XVlhus+fj5/uBPERyq6ML42E3MP1V0paGz7qKRugnAH545ydLoNXsM72nM2uUrf
-	 7hOHRyfoTkmje6mmBIs3FHdWsdmSiTHHWjH5ZSqQ7O+9BOvkZ2vKM2XaMh2i8SsOJiV+c
-	 WSwOoL9YRloV4AD+uy5S7LLGSeyA/XyqZJnJHqT8t08HAAkW0yDEQoaASmJcwe4hPQnSl
-	 mB6Bb/xi7Yh0L3HEMfR738il7cC0oEzy4r2BLHXSxKximXThuigA3BrdKrjNz2lhoOTx9
-	 NiNeZeQWJQ/2M8S7s6h+qncTZrgyO0QxWfe9QfWQciNRkCDVfYS9kJQWafYOvoKX1qQ==
+	t=1797438853;
+	b=Hj5wTf2nXoe+PJrOsP29FZPv2JtdaSRc7XFZLVX2ornn18v4fj4ZeAHqC63Ycvf29TA/
+	 G5fGugwzkOiRl8dT6Pv/wjP46x6mTEiI2L+LCrnO7bARTnHHUlnTvxwb5cC657yAyk4JP
+	 oi1i6SrENN3i0VXGmT1nB14/nPM5NFRC1R+j7j8UbowhAFW7BeadMljeWRvpZUouAZbRL
+	 hM8lMy48KgiebY/zyFrum0D2H/+4se7DqkUhbKNCGZTzh2JVoE4DqFwtNBdF3S4tWiZdV
+	 bNUx85YvUGQ4vhkCndMtXjYuIDw962ZkCbYqTklH5hEq1na4+kgrYxq7O7iHg6eZExA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=57BeQyt/jPzt3r2OHMWrezdDxZBi9s3xwhftvwnT69A=;
-	b=kpnasf+9DVnWVAXTtb2n4BZEt9TA1pWROkooC4tiNL+Yo+V44oPEZHx8/wiTxdKz3U92
-	 AVGy5/8q1ktIPDMsn6yedGHM2G3Im+17E/ciaU7RVXeajBvuAfaIoKAQQXu7L2QfE0XR7
-	 GGpfeLwtGUiQgMyBMj/e5XLO+8QCGCo1NQMxPzGNbOqqGCmLfTaKf0HBeS0YkbOeDTJGE
-	 WewBeViwQF5AlWxW04gCR8DpwySf9OUfcLPjFFxI7VEokRXq4yAHsvikc3ssvnXAfuWtw
-	 MWmTJelNBpUDpKaKnAPUoiaG1D3hywwW4p0eCeZz93Wjzn1Y21AtLv0+lAg7W+64JLA==
+	bh=/rKYslEfonC+B611sBSn8LIzVi0TE4zcvEKMhZdoOZI=;
+	b=qOwDYIBNcxzHQQDyr5phavbFwtKqVVFSMu4BcECnFlnb3gW4hg4Dox4yFcaco8P9ejEU
+	 59TAtd21lwgQnJ758g5UmGT/mji8K2YSGc766vzpZoDHY8wNYSyvZD+BE43o+QATrgByt
+	 VcmF/fN2S7UU0KeyYGjf2NPmHM7gEkXi/7B0Cxwuq5DTKelSAIQo25wjf9lBTX89rVjg4
+	 WOHHJT7AsXxPvNC8G9vlvh4LLvGf2Tg2v3z96QglmbJ/pian/Y0DyJz8ghngonG8MtBGb
+	 ZmjZ6WlhAcBGkwLis4iK3eSbvpnCp3seoQmEmeBJT67BojPVo5s8rvF0ZqD/xG4WTPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NnlCRTwB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QJMUKPTc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5AB606A320;
-	Wed, 16 Dec 2026 16:34:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A94606A31D;
+	Wed, 16 Dec 2026 16:34:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NnlCRTwB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C05B1F00936;
-	Wed, 16 Dec 2026 16:34:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QJMUKPTc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FDB1F01565;
+	Wed, 16 Dec 2026 16:34:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438850;
-	bh=57BeQyt/jPzt3r2OHMWrezdDxZBi9s3xwhftvwnT69A=;
+	s=korg; t=1797438853;
+	bh=/rKYslEfonC+B611sBSn8LIzVi0TE4zcvEKMhZdoOZI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NnlCRTwBwgicaHDGymEHPNl7u/74M5n35wWZGWpvUqn7GhhGu9GsewdsKhFn2dDFL
-	 +HamUzqQAmyQbOjj8JEVBuZl65y3zi7MFts9Ad/qXuwz9q1mi8OMtjqMZVIGHNy3Sw
-	 0xmJ6p2B7Ap4aenSTtArtNPU8tOSWuj7eUBYFp4o=
+	b=QJMUKPTc6ZwX1Gg7dZciroa77Gk5ufNUobH2mJ+hBgRaAvNI9E/LcpyX6hT7CV9zJ
+	 6gQLOgAFDHCcjnhey/pDR4c6PVgIAtsdDLxOshkzHDSrtTv8VUAh7NKACrC56h3IaD
+	 hcwRBFB/Qr4RbPBMUcjMY5gofVwixCHpxjgOhcJU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>
-Subject: [PATCH 6.18 490/986] usb: phy: gpio-vbus: free the interrupt before cancelling the work
-Date: Wed, 16 Dec 2026 15:45:49 +0100
-Message-ID: <20261216145340.778372594@linuxfoundation.org>
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	Yadong Qi <yadong.qi@linux.alibaba.com>,
+	Catalin Marinas <catalin.marinas@arm.com>
+Subject: [PATCH 6.18 473/986] arm64: fixmap: fix missing break-before-make in __set_fixmap()
+Date: Wed, 16 Dec 2026 15:45:32 +0100
+Message-ID: <20261216145340.394797542@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,52 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Yadong Qi <yadong.qi@linux.alibaba.com>
 
-commit cee5aea1d1e98c1e29d74a72058013eb1cfec4f4 upstream.
+commit 18817028301de963a3a25f6d7d652d1d3b79f570 upstream.
 
-gpio_vbus_remove() cancels gpio_vbus->work while the VBUS sensing GPIO
-interrupt is still live: it is devm-managed and freed only at detach,
-and gpio_vbus_irq() schedules the work with a 100 ms debounce delay.
-A plug event landing after the cancel re-arms the work, and its timer
-then fires on the freed gpio_vbus_data.
+__set_fixmap() installs a new PTE with __set_pte() but never invalidates
+the TLB; only the clear path calls flush_tlb_kernel_range(). The
+dsb(ishst)/isb that __set_pte() emits makes the new PTE visible to the
+table walker but does not invalidate stale TLB entries. Overwriting a
+still-valid slot therefore leaves the old translation cached and
+violates break-before-make: accesses may keep hitting the old output
+address, and changing the attributes of a cached entry can trigger TLB
+conflict aborts or CONSTRAINED UNPREDICTABLE behaviour.
 
-Free the interrupt first, which also waits for any running handler,
-so nothing can re-arm the work past the cancel.
+Two in-tree callers overwrite a valid FIX_EARLYCON_MEM_BASE slot:
 
-Found by static analysis and confirmed with a KASAN reproducer:
-slab-use-after-free write in __run_timer_base() within one debounce
-interval of unregistering the device while its VBUS GPIO is toggled
-(object allocated by gpio_vbus_probe() via devm_kmalloc(), freed by
-devres_release_all() at unbind).
+ - earlycon: earlycon_map() maps the UART before match->setup() runs.
+   If setup fails, con->write is unset, or the DT reg-io-width is
+   unsupported, the slot stays valid but no console is registered. The
+   console_is_registered() guard only blocks successful registrations,
+   so a later attempt (e.g. a failed DT earlycon followed by earlycon=
+   on the command line) remaps the slot to a different UART.
 
-Fixes: c2344f13b59e ("USB: gpio_vbus: add delayed vbus_session calls")
+ - samsung_tty: apple_s5l_early_console_setup() overrides the
+   just-installed entry from PROT_DEVICE_nGnRE (FIXMAP_PAGE_IO) to
+   PROT_DEVICE_nGnRnE on the normal successful boot path.
+
+Both are valid-to-valid changes (different output address or memory
+type), which arm64 requires to be break-before-make.
+
+Fix this in __set_fixmap() by invalidating any existing valid mapping
+up front: clear the old PTE and flush the TLB, then install the new PTE
+only when setting. The old translation is gone before the new one is
+created, so the two can never coexist in the TLB. A first-time mapping
+(old entry invalid) skips the invalidation and pays no extra cost, and
+clearing a slot is handled by the same step.
+
+A clear (!flags) always clears and flushes, even when the PTE is already
+invalid. An invalid PTE does not imply an invalid TLB: another CPU may
+have cleared the PTE but not yet completed its TLB flush, leaving a stale
+entry cached locally. Take KVM arm64 VNCR unmap path as example: in
+this_cpu_reset_vncr_fixmap(), a CPU that loses the atomic_xchg_relaxed()
+ownership race in unmap_l1_vncr() still calls clear_fixmap() on its own
+slot. Gating that flush on pte_valid() would let vcpu_put() return while
+the winner's TLB flush is still in flight, so a vCPU from another VM
+could remap the slot with the old translation still cached. The
+unconditional flush preserves clear_fixmap()'s TLB shootdown guarantee.
+
+This belongs in the callee, as on x86: __set_fixmap() there calls
+set_pte_vaddr(), which flushes the TLB unconditionally after writing the
+PTE. x86 can flush after the write because it has no break-before-make
+requirement; arm64 must invalidate and flush before installing the new
+valid entry to avoid TLB conflict aborts.
+
+Fixes: bf4b558eba92 ("arm64: add early_ioremap support")
 Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-5-lui2012qwq@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Huang Ying <ying.huang@linux.alibaba.com>
+Signed-off-by: Yadong Qi <yadong.qi@linux.alibaba.com>
+Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/phy/phy-gpio-vbus-usb.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ arch/arm64/mm/fixmap.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/phy/phy-gpio-vbus-usb.c
-+++ b/drivers/usb/phy/phy-gpio-vbus-usb.c
-@@ -330,6 +330,14 @@ static void gpio_vbus_remove(struct plat
- 	struct gpio_vbus_data *gpio_vbus = platform_get_drvdata(pdev);
+--- a/arch/arm64/mm/fixmap.c
++++ b/arch/arm64/mm/fixmap.c
+@@ -126,13 +126,20 @@ void __set_fixmap(enum fixed_addresses i
  
- 	device_init_wakeup(&pdev->dev, 0);
-+
+ 	ptep = fixmap_pte(addr);
+ 
 +	/*
-+	 * The VBUS sensing GPIO interrupt is devm-managed and freed only
-+	 * at detach, and its handler schedules the work with a 100ms
-+	 * delay; free the interrupt before cancelling the work so a
-+	 * late plug event cannot re-arm it past the cancel.
++	 * Break-before-make if the slot holds a valid mapping. Always
++	 * flush on clear since another CPU may have cleared the pte
++	 * without completing its TLBI yet.
 +	 */
-+	devm_free_irq(&pdev->dev, gpio_vbus->irq, pdev);
- 	cancel_delayed_work_sync(&gpio_vbus->work);
++	if (pte_valid(__ptep_get(ptep)) || !pgprot_val(flags)) {
++		__pte_clear(&init_mm, addr, ptep);
++		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
++	}
++
+ 	if (pgprot_val(flags)) {
+ 		/* The slot must be usable on return, even in lazy MMU mode. */
+ 		__set_pte_nosync(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
+ 		emit_pte_barriers();
+-	} else {
+-		__pte_clear(&init_mm, addr, ptep);
+-		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
+ 	}
+ }
  
- 	usb_remove_phy(&gpio_vbus->phy);
 
 
