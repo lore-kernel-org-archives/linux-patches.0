@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435664;
-	b=ieOr+9K30u0h2W0woqqAzz8he1LlZn50eaQR64myYKIPLjSwWAOdJeHcK2eoe8WVT6H9
-	 S4ObKXtJh4jEx8SfE4ff2C+5trwpldOkB/9ajLiyo/q2ReOnb5CWDezBetwZaQF1i3eNS
-	 PocO9sD64698WiNwh8HeM47IC77z7+7HvuToF/fRGDyA3KjG8lnW1aoqtk3F2okudUwa9
-	 wSzCHf6IeaLSIE0nLUmrgB49z6n616td7RGj3SrLoY1BMXBhYJFfQ0w1wb/nfIPPxbvHP
-	 arD3MDCetmPu+dIZ2aRNhK7ldLnfTIc/frDrbEdfgmb3oQo2gtgCVJJakNg3a9RzZ0Q==
+	t=1797435667;
+	b=hC5BGSchxJAfTfsCltaGPYS2I8WD+SxHs8Ce1t67QTC2PsWFfunO5SkMJy2xcSAMct3X
+	 kuT1cVGiBqiLdqwatuP9qwETLp/RjjXghycOR3FHOzgPWwU2XcUL4IhzkYk6Akv2oeCQA
+	 SmW0+P8TWeciLVyGhWnxlHQw7Xp6Xzx8zZhTCFh+b2P9K1zT/e3FNZCnfOov7+ltGKgPS
+	 Z7TY1KGFmYMMUbPCkXR36nZmxIyOIvFbPIXTy+W9kcrGi5UsLdCR5uj8w60X96xuSG7mH
+	 KkN8k3IMHKVRZRXfuBPq1s2SiXUM213vPwy4f1jd20Xka0nizTuJI48ky2bHOm2qaYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TllkDHK2nJ3ZcfaugRN7N7UStrYVcyODgwp4noLAQdE=;
-	b=KpFbKThLFfOl+k8k+b34TkFckE/SBWMwKmkR0z2cwdSYzgNnScp5RtzCfK3XbWdnjWqx
-	 o4Yz144E+qLu5oM9tlpPPncEVD+JEQAlSOyTtVjM7lOd0xMb89XNwNk+x2KcLFcxxelDT
-	 Q4o2D1s5LpflpYagKSJmwpDco6WX9/C2FDvJwPZLCLEA7lD/2AM52zDl0Ed2TG7Hx5E+q
-	 nBLPVa0NqBTBaErE9/PZI8SNOkJRYsO5B/AoE19CisnvxyKP066Uiil75RPA0+DT1owni
-	 Skoau+SYSwOo8nPoabsvKbbfYsYqYJle/nRl+XN+aHggEUfGIcRFksNqZ/FaryljNAQ==
+	bh=a349iHNziqx59Cql6FdvInd3uZRqSMtNG6LrFk3gikg=;
+	b=0PjbMPlPP034VCdkm6Jb6qD/7Xu77Q9wpDg3nFkb7MiFyyfNs+Sg0pOJ3RzE75ZxGlh7
+	 2ZMePiKs1FMIoqGsLbSeIS0vr5Kyh37GiyTHCpWoz0uVoJ+fZsSgkw7ISOkc1Zi7vQdSw
+	 I4aCd4zmVGajy8uLcQUeP+4980FVz1rCD7kGMvU8gQykzpkkf1On/axfJnyrf+EoGZymP
+	 I+8cbL3vQBy3atfpe1tYpjOfNCOyr9urqTqVXh7BKDu4KWf5BMB6GxEx9ZWcTxM26vPPC
+	 usgQ4c99w2nzn9Awx/IPiZjYg/89ZOmLpr8UeDI1qfYK1Utg085/9Ljo7Z/Q/fxNrLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZGKESlQV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OpuKe8sJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829A2606A31D;
-	Wed, 16 Dec 2026 15:41:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69CBF606A320;
+	Wed, 16 Dec 2026 15:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZGKESlQV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5C711F00936;
-	Wed, 16 Dec 2026 15:41:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OpuKe8sJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4EE41F00936;
+	Wed, 16 Dec 2026 15:41:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435664;
-	bh=TllkDHK2nJ3ZcfaugRN7N7UStrYVcyODgwp4noLAQdE=;
+	s=korg; t=1797435667;
+	bh=a349iHNziqx59Cql6FdvInd3uZRqSMtNG6LrFk3gikg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZGKESlQVrcdqOz2eJNYOaUTEZ+kTVQHY/Mql1poKRedLFk/gCZ+T8HFadLe6liTTQ
-	 BJseYLaLZ8F+rVX1gnBSbHsevK7dB9DJEkomQzZbYCBqzLGxmJGSEGPGTOnOQy4k7f
-	 UhgAKMaO4B7ghumBVQSIYtCInE/7wWAJXOrp+KTI=
+	b=OpuKe8sJzQFF035yvLim8hFWKKZsWpWITIsL481oAPxdeehOucZMP6N6z7dmLfBlL
+	 n24uVPs1mPvxmbnqk5iC/TeZz4AUjlUWbExsUt9Cjle2mxZ+63qmWSkgg4bi6Oz40v
+	 kXtjqOlCnARmFWT8KWAvTbI1EHnA7kR+z7jK9YgQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 7.3 0742/1124] usb: gadget: ncm: validate the NDP chain before parsing
-Date: Wed, 16 Dec 2026 15:48:03 +0100
-Message-ID: <20261216145401.371235176@linuxfoundation.org>
+	Ijae Kim <ae878000@gmail.com>,
+	Myeonghun Pak <mhun512@gmail.com>,
+	Ivy Lopez <skunkolee@gmail.com>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0743/1124] usb: gadget: pch_udc: Disable VBUS work before removing the gadget
+Date: Wed, 16 Dec 2026 15:48:04 +0100
+Message-ID: <20261216145401.396567102@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,98 +69,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Myeonghun Pak <mhun512@gmail.com>
 
-commit 46c53aa3b831135fdcb5893d0885b1bc43394c00 upstream.
+commit b5ffda46ae0d8713963dffdb1caac82275edc3d8 upstream.
 
-The (d)wNextNdpIndex fields form a linked chain supplied entirely by
-the USB host.  ncm_unwrap_ntb() follows this chain in a do-while loop
-without cycle detection, so a malicious host can force the gadget to
-repeatedly parse the same NDP and allocate datagram skbs until a
-GFP_ATOMIC allocation fails.  This causes avoidable memory pressure
-and allows a malicious host to deny service to the gadget receive path.
+The GPIO IRQ can queue irq_work_fall and irq_work_rise, and the PCI IRQ
+can also queue irq_work_fall. Neither work is drained during removal, so
+its callback can access the gadget driver or controller state after
+teardown has started, or the device structure after it has been freed.
 
-Example: a 64-byte NTB16 from the host with a single NDP whose
-wNextNdpIndex points back to its own offset:
+Disable and drain both works before unregistering the gadget. Disabling
+also prevents the IRQ handlers from requeuing them while their IRQs are
+still registered. Initialize both works unconditionally before requesting
+the GPIO IRQ so removal can disable them even without a GPIO IRQ.
 
-  Offset  0: NTH16  dwSignature     = "NCMH"
-                     wHeaderLength   = 12
-                     wBlockLength    = 64
-                     wNdpIndex       = 12        <- first NDP at byte 12
+This issue was identified during our ongoing static-analysis research
+while reviewing kernel code.
 
-  Offset 12: NDP16  dwSignature     = "NCM0"
-                     wLength         = 16
-                     wNextNdpIndex   = 12        <- points to itself
-
-  Offset 20: DPE16[0]  wDatagramIndex  = 32
-                        wDatagramLength = 14
-
-  Offset 24: DPE16[1]  wDatagramIndex  = 0       <- terminator
-                        wDatagramLength = 0
-
-  Offset 32: 14-byte Ethernet frame (payload)
-
-The existing do-while loop reads this NDP, processes the datagram
-entry, reads wNextNdpIndex (12), and jumps back to the same NDP
-indefinitely.
-
-Fix this by prewalking the NDP chain using only bounded header reads
-before parsing any NDP.  NDP offsets must be four-byte aligned, so
-following more than block_len / 4 valid offsets proves that the chain
-contains a cycle.  This terminates cyclic chains without imposing an
-arbitrary limit on valid NTBs or allocating skbs before the chain is
-known to terminate.  The prewalk is safe for both NDP16 and NDP32.
-
-Fixes: 370af734dfaf ("usb: gadget: NCM: RX function support multiple NDPs")
-Cc: stable@kernel.org
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20260915110833.2721086-1-qwe.aldo@gmail.com
+Fixes: dd63180b758d ("usb: gadget: pch_udc: Detecting VBUS through GPIO")
+Fixes: 637b78eb31e0 ("usb: gadget: pch_udc: Detecting VBUS through GPIO with interrupt")
+Cc: stable@kernel.org # 6.10+
+Assisted-by: LLM
+Co-developed-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Ijae Kim <ae878000@gmail.com>
+Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
+Reviewed-by: Ivy Lopez <skunkolee@gmail.com>
+Link: https://patch.msgid.link/CAGEsz8GQR2vJ8ddedaLg=Yq_RoeTxgoXTQ4-QS8mJpDXNn36qA@mail.gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_ncm.c |   25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+ drivers/usb/gadget/udc/pch_udc.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1180,6 +1180,7 @@ static int ncm_unwrap_ntb(struct gether
- 	unsigned	dg_len, dg_len2;
- 	unsigned	ndp_len;
- 	unsigned	block_len;
-+	unsigned int	ndp_count, next_ndp_index;
- 	struct sk_buff	*skb2;
- 	int		ret = -EINVAL;
- 	unsigned	ntb_max = le32_to_cpu(ntb_parameters.dwNtbOutMaxSize);
-@@ -1229,6 +1230,30 @@ parse_ntb:
- 	}
+--- a/drivers/usb/gadget/udc/pch_udc.c
++++ b/drivers/usb/gadget/udc/pch_udc.c
+@@ -1372,6 +1372,8 @@ static int pch_vbus_gpio_init(struct pch
  
- 	ndp_index = get_ncm(&tmp, opts->ndp_index);
-+	next_ndp_index = ndp_index;
-+	ndp_count = 0;
-+
-+	/* Validate the NDP chain before allocating datagram skbs. */
-+	while (next_ndp_index) {
-+		if (next_ndp_index % 4 ||
-+		    next_ndp_index < opts->nth_size ||
-+		    next_ndp_index > block_len - opts->ndp_size) {
-+			INFO(port->func.config->cdev, "Bad index: %#X\n",
-+			     next_ndp_index);
-+			goto err;
-+		}
-+
-+		/* More aligned offsets than fit in the NTB imply a cycle. */
-+		if (++ndp_count > block_len / 4) {
-+			INFO(port->func.config->cdev, "NDP chain cycle\n");
-+			goto err;
-+		}
-+
-+		tmp = (__le16 *)(ntb_ptr + next_ndp_index);
-+		tmp += 3; /* skip the signature and length */
-+		tmp += opts->reserved1;
-+		next_ndp_index = get_ncm(&tmp, opts->next_ndp_index);
-+	}
+ 	dev->vbus_gpio.port = NULL;
+ 	dev->vbus_gpio.intr = 0;
++	INIT_WORK(&dev->vbus_gpio.irq_work_fall, pch_vbus_gpio_work_fall);
++	INIT_WORK(&dev->vbus_gpio.irq_work_rise, pch_vbus_gpio_work_rise);
  
- 	/* Run through all the NDP's in the NTB */
- 	do {
+ 	/* Retrieve the GPIO line from the USB gadget device */
+ 	gpiod = devm_gpiod_get_optional(d, NULL, GPIOD_IN);
+@@ -1380,7 +1382,6 @@ static int pch_vbus_gpio_init(struct pch
+ 	gpiod_set_consumer_name(gpiod, "pch_vbus");
+ 
+ 	dev->vbus_gpio.port = gpiod;
+-	INIT_WORK(&dev->vbus_gpio.irq_work_fall, pch_vbus_gpio_work_fall);
+ 
+ 	irq_num = gpiod_to_irq(gpiod);
+ 	if (irq_num > 0) {
+@@ -1389,8 +1390,6 @@ static int pch_vbus_gpio_init(struct pch
+ 			"vbus_detect", dev);
+ 		if (!err) {
+ 			dev->vbus_gpio.intr = irq_num;
+-			INIT_WORK(&dev->vbus_gpio.irq_work_rise,
+-				pch_vbus_gpio_work_rise);
+ 		} else {
+ 			pr_err("%s: can't request irq %d, err: %d\n",
+ 				__func__, irq_num, err);
+@@ -3011,6 +3010,9 @@ static void pch_udc_remove(struct pci_de
+ {
+ 	struct pch_udc_dev	*dev = pci_get_drvdata(pdev);
+ 
++	disable_work_sync(&dev->vbus_gpio.irq_work_fall);
++	disable_work_sync(&dev->vbus_gpio.irq_work_rise);
++
+ 	usb_del_gadget_udc(&dev->gadget);
+ 
+ 	/* gadget driver must not be registered */
 
 
