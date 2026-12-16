@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435599;
-	b=Sgfg4q0sSbc3XT3U7bw0s8UCtqsuukludl41B+/wBYmmZkTM9HoFTXP1Logdo8reTVDw
-	 CfOx1Lvl2LeUFr0sA+P4yNxJ0ugOQUtUH/N4zIaV/Qu2w/zfuNmZ8BTRA5HF1d4Fq8GE1
-	 twPh4otGy3ePRRyhrff/g9WsHLo+YeDdSBjDrh+qKue45s22r22VGFUJPBY6g7OFXviP3
-	 IwBShX9XgR25GD76vuA+AZpjNJIcfz3Riz3/k3Wd1pyHmOSXC95t4018zTz4Xtx6qKUxs
-	 KMdmgK8LRlEIeIRYKFfTB3gBGlk9h6bABDYuQUw6h/xGeB9Bvhz1rL88B3rsCK9R+gg==
+	t=1797435602;
+	b=dPR8OBsF84wuYcvAiYFaT7VNMOWl9sKguzIHfdjUCeemzJri2DN4nPuhPAtHshMT74oy
+	 4dE1C+Wi24fXd0qjnOW2Vw1XoXaDqzWXsk+MAGoe1IfeNMgcTSJ1aMYp1jbLEFrTIZOUK
+	 DSVmWFQV0Tnaas9ku3AiEERocdP+cGHxZtS3uoBg1lx/+j3+b+P9MlvqBZNckgdDWzbO0
+	 4b2gvTsT6DxklHki+B2S6YpuTFRd8CDsOLmgP2RKFK22SMhzRogBzav2RTGMaO4VPnpBx
+	 kiQHkCnbhR8ZKfpOQibzI4Se/amZ0rKQ+ZWGazJ3c52gOG1m71MLqR8G2X6L4zCXHcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435602;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Z17GJ2deYx7PQYtyCecTJz6+ROTXde8e8ZSoX8H/eao=;
-	b=iW4fw2fVJf28gIREBlolM97R/bLMNpki7giUkFdppMOK/t6xGCEEBJigPEPa0K/U4lpp
-	 wDcGDo3W2Y+J7avb+cjWh4FShxmg7A42IPhjWuIKetneTR8SkNdlwI4EPg/R01inaXToW
-	 WKVwPFVoiwBN8tJRtque7H7sB6bQJj9jW5GKlklMB62vBTFRp85664wFs67Z9iC/GjHmE
-	 OG3FvZfybIyWtC/Vk5UCOnG8CcML+rdG2VxfjtsIs/jJ2GmakQlF988WKMiebsrOLqetH
-	 gjdRy0ezFG0y3YTv23vemZXzKgXbZ0l5Mh6BRuyi/qXM07ASoVyQlvCfHyMCa94oOSA==
+	bh=+T6+mcRkzxoreWovnxGOO7zcSgfEiC3vFt8sq1HvhjI=;
+	b=DhSLsTU3VFovUIiQhGCf2if0drnHhaUivliDrqhpqUux9tdo+upDQU40evtyS3tqMSTG
+	 ucfUGWaFYebA1IDxcz4NvXMtNo/ZYffowsU6aZ6mzlX7ofnlO6XzWmAwelW1/ohkx0FoU
+	 E/siS4i04gZn7EcK1Wed7TQneB6Tv0wFrClpnRUeBeELvzKgFApDYFWC+Y7urJSIMUeMO
+	 sS1T5OKGkKju81d+WFTZTM4PnxRtbV9woJeEWpQGWBCamlbOiOYlHifAXFqyRb+TxVYuz
+	 lPm6NkytDVul+Vx2jwf4H8ossjK3q2rwqBFGm8xjJPsFDzz86sV/tiKsYyJC08iSFkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7KCmtGb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="XvNOcT/k";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 318FC606A320;
-	Wed, 16 Dec 2026 15:39:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA5FA606A324;
+	Wed, 16 Dec 2026 15:40:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g7KCmtGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 862651F00936;
-	Wed, 16 Dec 2026 15:39:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XvNOcT/k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB321F01569;
+	Wed, 16 Dec 2026 15:40:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435599;
-	bh=Z17GJ2deYx7PQYtyCecTJz6+ROTXde8e8ZSoX8H/eao=;
+	s=korg; t=1797435601;
+	bh=+T6+mcRkzxoreWovnxGOO7zcSgfEiC3vFt8sq1HvhjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g7KCmtGbkUD8QNi4sEqV9MXoXjxooCIUV/5W+2k23K3JSo4hBrmx9WiaOnlqu6Vpv
-	 fAQxVAlWtN43rpoWuLyiDlS8eqEMPmaix7HiznjtGqeaIyer5ufhzAqJsyeBm55PqY
-	 0XsS7AgpEYCA06MX/lkHC54aGP9CPn/I13H42jfc=
+	b=XvNOcT/kEltelD0bSjXGkN/xQdjonOtmzWbiTH3yDRQULOVNWtVwtYoiDonUgPMrN
+	 jn2qSIYcup8axI+kBxOFxV0NRj8dnmlhpAqABRYS61amGTCDJjF7A6Gk7cRSXdFGjz
+	 g3uqwSH8qOoktiqJDH+A2/NgUcBTronfOcXdMKzg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Yu Zhang <yuz08559@gmail.com>
-Subject: [PATCH 7.3 0757/1124] usb: gadget: f_printer: fix pnp_string use-after-free on reconfigure
-Date: Wed, 16 Dec 2026 15:48:18 +0100
-Message-ID: <20261216145401.754245579@linuxfoundation.org>
+	Weibin Liu <liuwb@xiaopeng.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>
+Subject: [PATCH 7.3 0758/1124] usb: gadget: f_printer: clamp GET_DEVICE_ID pnp_string to ep0 buffer
+Date: Wed, 16 Dec 2026 15:48:19 +0100
+Message-ID: <20261216145401.780359324@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,77 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yu Zhang <yuz08559@gmail.com>
+From: Fang Xieyan <fangxy@xiaopeng.com>
 
-commit 3cd2ba6950de2c3fa8eea06b394c511b19144dc4 upstream.
+commit 2e46e41432edc540bb5e47a3e0b76a5892cd7ec9 upstream.
 
-f_printer_opts_pnp_string_store() replaces opts->pnp_string with
-kfree(old) + kstrndup(new) under opts->lock only, with no opts->refcnt
-guard, so the IEEE-1284 ID string can be changed while the function is
-bound and the gadget is enumerated.
+The GET_DEVICE_ID request handler in printer_func_setup() copies
+the configfs-provided pnp_string into the EP0 request buffer.
 
-printer_func_setup() answers the host GET_DEVICE_ID class request from
-(soft)irq context and reads the string with no lock:
+The pnp_string length is bounded by the configfs page size, but
+is not limited by the size of the EP0 buffer. Since the first
+two bytes of the buffer are used for the length field, a
+pnp_string longer than USB_COMP_EP0_BUFSIZ - 2 causes memcpy()
+to write beyond the end of the EP0 buffer.
 
-	value = strlen(*dev->pnp_string);
-	...
-	memcpy(buf + 2, *dev->pnp_string, value);
-
-dev->pnp_string points at &opts->pnp_string, so a concurrent configfs
-write that frees the old string races the setup read -> use-after-free.
-
-KASAN, a configfs writer racing a host GET_DEVICE_ID (reproduced over
-dummy_hcd):
-
-  BUG: KASAN: slab-use-after-free in strlen+0xe/0x40
-  Read of size 1 at addr ffff888005036000 by task swapper/1/0
-  Call Trace:
-   <IRQ>
-   strlen+0xe/0x40
-   printer_func_setup+0x410/0x890
-   composite_setup+0x67e/0x4690
-   configfs_composite_setup+0xbb/0xd0
-   dummy_timer+0x1934/0x1e40
-   __hrtimer_run_queues+0x1b6/0x410
-   hrtimer_run_softirq+0x13a/0x260
-  Allocated by task 3486:
-   kstrndup+0xb2/0x130
-   f_printer_opts_pnp_string_store+0x3f/0xf0
-   configfs_write_iter+0x1a7/0x250
-   vfs_write+0x5df/0x940
-   ksys_write+0xfd/0x1e0
-
-The setup path runs in atomic context and cannot take opts->lock, so
-serialize by refusing to change pnp_string while the function is
-instantiated, exactly as the sibling f_printer_opts_q_len_store() already
-does for q_len.  While the function is bound the string is then stable
-for the lifetime of the live reader; it can still be changed when the
-function is not linked into a gadget.
+Limit the copied string length to USB_COMP_EP0_BUFSIZ - 2,
+ensuring that both the length field and the string fit within
+the EP0 buffer.
 
 Fixes: 24b7ba2f88e0 ("usb: gadget: function: fix dangling pnp_string in f_printer.c")
 Cc: stable <stable@kernel.org>
-Signed-off-by: Yu Zhang <yuz08559@gmail.com>
-Tested-by: Yu Zhang <yuz08559@gmail.com>
-Link: https://patch.msgid.link/20261015084658.70918-1-yuz08559@gmail.com
+Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+Link: https://patch.msgid.link/20261105092712.27838-1-fangxy@xiaopeng.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_printer.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/gadget/function/f_printer.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/drivers/usb/gadget/function/f_printer.c
 +++ b/drivers/usb/gadget/function/f_printer.c
-@@ -1269,6 +1269,11 @@ static ssize_t f_printer_opts_pnp_string
- 
- 	mutex_lock(&opts->lock);
- 
-+	if (opts->refcnt) {
-+		result = -EBUSY;
-+		goto unlock;
-+	}
-+
- 	new_pnp = kstrndup(page, len, GFP_KERNEL);
- 	if (!new_pnp) {
- 		result = -ENOMEM;
+@@ -1034,7 +1034,8 @@ static int printer_func_setup(struct usb
+ 				value = 0;
+ 				break;
+ 			}
+-			value = strlen(*dev->pnp_string);
++			value = min_t(int, strlen(*dev->pnp_string),
++				      USB_COMP_EP0_BUFSIZ - 2);
+ 			buf[0] = (value >> 8) & 0xFF;
+ 			buf[1] = value & 0xFF;
+ 			memcpy(buf + 2, *dev->pnp_string, value);
 
 
