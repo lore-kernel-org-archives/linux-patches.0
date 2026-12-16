@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444664;
-	b=inqQeNPgWowFo4wVLSAFCFC0S+V8qBzG849+5hQOC0Cju2aIzVogrE7J0vwtnbY++1GL
-	 7kA+pMQN8t9v4TingFchOHUSrYFNIOUMZxMjON7gR7TkZ4PXb9V2tcKjJwBHNZceg6+Cl
-	 Q9gD9mJpCg5KHru/wGFZG55fX/BxNw2+ZxRLsf3McKNC+taVqzkDl3e5H7wFeRTR2uQZh
-	 snvV/Suo/mN24XCMI4vYYXaGWtP7mIE8AVJoLyhKcArzZSnBN7NlMq4bTckMb3gu/UR3Y
-	 W4xUu4vZsgDpob8sjgWmadUgmYhGPHFXqZdnXkIjoe6TmLU89vhBrAlIQb9k/4CVeNw==
+	t=1797444667;
+	b=OB2eArwk+1C/DBwMzXFrTzStZs6sdI5sE/3YGGFHRkeqXabFXM5VfYRM6kjAVIHsKVDg
+	 QqVmvB4HeTr3qKM02NlUb3VBw2wQCUGoH88H0spm9+Ravxi49tfb16IAc+RAmZS21Wwi9
+	 M76nCxcjFih6VKF18CZ0YwZ0eDdnhFpzvPwPitJzaI5KFe8qddQUg68PObiBKCQYDrKkh
+	 dzSz+j2YXbBoLfo9FcPAi05CO5o0jjYramKvBNZJtjyYDeDSvop9Nmr2ucmjzDN0wudiA
+	 bnZhrSv2nwnD5G1QNWTGRqQmdvAJMtiBsYP4XTYNXkwKNwm8TonUHPpcBlAAHC1lD1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444667;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZIcFSJ0LVcpFPQxcbp3disAD0nd+SZolZxHYj4PJA7E=;
-	b=dXPjgAd/ZMWOVQJ7kjSD1B+3yKUJrVY6c/0vN35/3dXwC/ItxNYOj7zfmh1vOr9+sf83
-	 oyjGKLfodVokn41LvanPR6sA/FRp+NPobnwpEP8QK+6zR9M1eaNBlyEzeuEDl9+e9Mfor
-	 2oOLFUF5qpiPnWPPY3YgzfFzYzRnrarCgUOq/Ek2hr/dQgHG03aZYXnZetliR6nYHmDC/
-	 m4lwISm0MWalYfUBSvy35JR0SeLB9vkABtMHQObfDoQZn8G8ldGLJqjM6YTIut1GtztGm
-	 t43Yrm9/RDJwGYBE3GpG0fveRvS+QjwyB2hHuTlXgj6arg9drtAoUkMNjQMLQbNUNnQ==
+	bh=CKHnlfd/0NAAaGW/UmHTL2VPx5rRIdQ/6xDHDQtCrr4=;
+	b=N3bY8VKI7XKiC8Eyf2VA/BAt+jYFDxLbUfxb++8QI2Wek9GwzQfv7OLPejXNviN3t0Rq
+	 ynOrww24MBNdozZUsW97Bs07YfiNfSZYS7Vw8Yb/udKgB/iuvMfiE4xFGPmO/UVVKZOgy
+	 LKZTlNYLPiHKHqqxP6PfrBI6zLh1KAEyutZqe0nDUwIWHMYjRL+GpuvJpkTb9jUqjsWS7
+	 6y+s1+zyHyeq86pt3JmUQbRGDvuq3vHVjqdnE15M5xX0K7oGz5pRqEYT0fj1PssPCPJcx
+	 XK35n9x770jiAVaaATw+DkNSvtZhWlcAuqNmLPped0757JIPZpNtXpsbilGPZtLO06Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0XFgQZ3U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fc0ChyPB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E7E606A321;
-	Wed, 16 Dec 2026 18:11:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382EB606A682;
+	Wed, 16 Dec 2026 18:11:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0XFgQZ3U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7F861F00936;
-	Wed, 16 Dec 2026 18:11:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fc0ChyPB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3181F00936;
+	Wed, 16 Dec 2026 18:11:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444664;
-	bh=ZIcFSJ0LVcpFPQxcbp3disAD0nd+SZolZxHYj4PJA7E=;
+	s=korg; t=1797444667;
+	bh=CKHnlfd/0NAAaGW/UmHTL2VPx5rRIdQ/6xDHDQtCrr4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0XFgQZ3UhT7AMasQH2pq0ZK7T5kO4U/Whmd63BPhUjwvROrE+Ec+17pNwim577Yct
-	 vw2xenngfvNiP4gFxGcLzPe5hYCIwfanjRt266J5WyO6/3QeIFCCK1V3QyDR+KWReG
-	 GHff4Cyt/62AeVoaohA0IO7sSvFK4AokPNZiCMKo=
+	b=fc0ChyPBRe/BDb5IZxqQ7UnUr6PqnbyzUltpFz08V81jSzG5oJW1thj8T5qnlPzyQ
+	 aOZ+slPtuA/c1giZTwNV79xZridHKW6nPj2v9DZFfAFDJjvd2/NCHyj8VNlMOCkRBa
+	 C1THv7Zzca7Pt69Gd7pX0tH6PVSfClMz2SKp/QzM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 188/540] ALSA: compress: Set metadata_set only after successful callback
-Date: Wed, 16 Dec 2026 15:47:25 +0100
-Message-ID: <20261216145251.329537510@linuxfoundation.org>
+Subject: [PATCH 6.1 162/540] bpf, sockmap: Check the TCP state in recvmsg()
+Date: Wed, 16 Dec 2026 15:46:59 +0100
+Message-ID: <20261216145250.628442920@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,45 +70,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 8794e2454799701bfe658de5bf16936275d68468 ]
+[ Upstream commit 9f5763e6287a7a35a807c527874e7033ba3038cc ]
 
-Set the metadata_set flag only when the driver's set_metadata()
-callback completes successfully.
+With an sk_skb verdict prog, tcp_bpf_recvmsg_parser() copies data from the
+psock. Then it calls __tcp_cleanup_rbuf() to calculate the receive window
+and to send an ACK. The window and the ACK need a connection on the socket.
+But tcp_disconnect() keeps the socket in the sockmap and the data on the
+psock. For a TCP socket sock_map_redirect_allowed() rejects only
+TCP_LISTEN. Thus the psock can also get data after tcp_disconnect().
 
-Previously, the flag was set even when the callback returned an
-error. This incorrectly indicated that metadata had been applied
-successfully, potentially causing later operations to skip metadata
-setup.
+__tcp_select_window() divides by icsk_ack.rcv_mss, which can be 0 in
+TCP_CLOSE. In TCP_SYN_SENT the new peer can get an ACK with the sequence
+numbers of the old connection.
 
-Update the flag only when the callback returns zero so that its
-state accurately reflects successful metadata submission.
+Call __tcp_cleanup_rbuf() only when tcp_can_send_ack() returns true.
+recvmsg() returns the data as before. Move tcp_can_send_ack() from MPTCP to
+tcp.h. It also returns false for a fastopen child in TCP_SYN_RECV. From its
+peer the child has only the SYN data, and the SYN-ACK acknowledges it.
 
-Fixes: 9727b490e543 ("ALSA: compress: add support for gapless playback")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Link: https://patch.msgid.link/20261113092559.3283-1-sreekuttan2156239@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261102072112.4160195-10-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/compress_offload.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ include/net/tcp.h    | 6 ++++++
+ net/ipv4/tcp_bpf.c   | 3 ++-
+ net/mptcp/protocol.c | 6 ------
+ 3 files changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
-index 08289fe8d5519..8e107f395c04f 100644
---- a/sound/core/compress_offload.c
-+++ b/sound/core/compress_offload.c
-@@ -688,8 +688,8 @@ snd_compr_set_metadata(struct snd_compr_stream *stream, unsigned long arg)
- 		return -EFAULT;
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index 4cb90a020a69f..19782eac94b65 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -1516,6 +1516,12 @@ static inline void tcp_adjust_rcv_ssthresh(struct sock *sk)
+ void tcp_cleanup_rbuf(struct sock *sk, int copied);
+ void __tcp_cleanup_rbuf(struct sock *sk, int copied);
  
- 	retval = stream->ops->set_metadata(stream, &metadata);
--	stream->metadata_set = true;
--
-+	if (!retval)
-+		stream->metadata_set = true;
- 	return retval;
++/* Is the socket in a state in which TCP may send an ACK? */
++static inline bool tcp_can_send_ack(const struct sock *sk)
++{
++	return !((1 << inet_sk_state_load(sk)) &
++	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
++}
+ 
+ /* We provision sk_rcvbuf around 200% of sk_rcvlowat.
+  * If 87.5 % (7/8) of the space has been consumed, we want to override
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index eaa3e22878fb0..bad979314486f 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -323,7 +323,8 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
+ 	if (!peek)
+ 		WRITE_ONCE(tcp->copied_seq, seq);
+ 	tcp_rcv_space_adjust(sk);
+-	if (copied > 0)
++	/* Data on the psock outlives the connection that it came in on */
++	if (copied > 0 && tcp_can_send_ack(sk))
+ 		__tcp_cleanup_rbuf(sk, copied);
+ 
+ unlock:
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index ea69285d7f185..a4e87521eea31 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -542,12 +542,6 @@ static void mptcp_set_timeout(struct sock *sk)
+ 	__mptcp_set_timeout(sk, tout);
  }
  
+-static inline bool tcp_can_send_ack(const struct sock *ssk)
+-{
+-	return !((1 << inet_sk_state_load(ssk)) &
+-	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
+-}
+-
+ void __mptcp_subflow_send_ack(struct sock *ssk)
+ {
+ 	if (tcp_can_send_ack(ssk))
 -- 
 2.53.0
 
