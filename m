@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441776;
-	b=BxJouzpfYCXfv5N6xGbOOrInqbG/EwNilIycPd+PIYSeB1y6BSTR5vh/bIjlwsdh4LFF
-	 6Bn9GPPjOLsXaEzJH1eliIgVJfeT7C6wnVm+t1Ni0U6l8GVo44rWVeIxfAoF5fidfNvrr
-	 bMYW6aK+sIfgzn73cdPZGalFn4yuwcX51cpp9v0t+oF2DlH25Yg97p9RPLWYZNcXiYXYV
-	 YR/lbcwVkxo+N9sNkNQUe6/m5oWhJnPk7WLcfnlkYY/xzV6qunkx/afaLCq7OY9R+L/5j
-	 FoRAV6UICVwmqqclJZUf+uZPJ9ksAgZjwROXrXUvLoenKO+2dyzOi7NDljMoV2JCU5Q==
+	t=1797441779;
+	b=QisH5Eh2GZr40DR9Gi3B3nXDf0wmY9sMPIsNcB5HKkgRmWvrg4AlbBmEEqBf3K1goMZS
+	 pjuWJ8ObdrR33o7P5XQM6oiNBhki+42Mt6imliXjZteOVdH5KNul5KXhG6YHLvnRmHG5R
+	 HY4asyb1SLl0O7HBgU8kTkrd8/tn6Mo9eLZt+pT/78WsrVSNnIXYhIyhluO8sBM7maG60
+	 4vVy7O0P1topjVRc+lAb1RBb7dp2O6H7bT7OoNx+Zow6gBg3dDiZOiGuvIevV27irpp4x
+	 ugYhzTvVJxTRLz0dQY/aiK3vfUpMBAcz85aqoP7q4gwvyabOU3N0hpfamwFw+CYJrRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AygYGypbSKWeD8nmdchJgBOu4GLZI4BpCVS86YH2YcA=;
-	b=VvSxFerkfW2hpB49NlYEqIZ7OO1KxqBa6amEXCnGKHDxqLECM0t4xdF1o52O+xQ2G0fH
-	 XZHZCa5BYf4uNWbeCbu1Je9jdaPBfHSCxe2OZ1laeAPl2FmvBYJoFqJ17XMFhXJA0a6YG
-	 dh7ED2QFCgzAuZjMkbQ9N5hbyQFD3z1sbOMJW8zZmKXOXSK3M4aOOFF9OTT4WvJ3qE17i
-	 wMca2HjP8oWnYMefaMTw/gLbhfajPpJFw1RTRULVytBGXLU4A86maHzxtdMwXEHFsWbuv
-	 zmUWU0m2/eTS6JORo3amJrvQkcVjneuXt+zkYIrOMKbDNkeV5q3VFElBt4rsroLfK6Q==
+	bh=sDZM6hwo+dsv6CnqGAaz+5JBHMxGSR3C1u7ZU9kGJd4=;
+	b=SLGb+8GoXCfgPXlR+sU08GkA3wUrFkjqMAGb9XQWxa6a/7RogbnGxbFlyRKpash1Lh23
+	 kaoSjodnAt8h+yg19l9G8DPuFDt06PC9Ekg92oA0J1g0Ea0tawoHbaedQrQ3DEJapbBzL
+	 +rFhm2wT99IY2zTBzYcY3tbM6sNNtY+RPQSyRLBhyVxuybUyhH/P5Yw3x+3x1MKV/aCOB
+	 FY7xQpSPJaBnd19HsJ8KSlSBfuO/T6SqrEb2TpLKIK6K2WhdjtWhvJ1qSeRHXBY+zeBx/
+	 WmWWrz4iiMnQmWJmIY/JqHDrcVysNlxgduwt4xPDRXmRFqOMQGfSirC6pKLmHbVI48Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hLFaXtGr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yj5FoJw8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91978606A31D;
-	Wed, 16 Dec 2026 17:22:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B48A606A31D;
+	Wed, 16 Dec 2026 17:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hLFaXtGr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30991F00936;
-	Wed, 16 Dec 2026 17:22:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yj5FoJw8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A078D1F00936;
+	Wed, 16 Dec 2026 17:22:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441776;
-	bh=AygYGypbSKWeD8nmdchJgBOu4GLZI4BpCVS86YH2YcA=;
+	s=korg; t=1797441779;
+	bh=sDZM6hwo+dsv6CnqGAaz+5JBHMxGSR3C1u7ZU9kGJd4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hLFaXtGr8v2W0u8fo6q6a0cHzbeH4MIgJxY1+H5YUMfX9FZElWu2GxatF9f/2T6d8
-	 SylKSUqSe7I+xDhvjFW8TuO3wrQ5H+puERhhnMCt8Lqp/QqJSW+84OlnH6Tt7Drfub
-	 WzWcvqi0yGtGI9tVjuusEIOe2AY6sej3/RkzOmWE=
+	b=yj5FoJw8FGlaAYEmTM8+eCOQge0IEqDXZmPU6mv8lyKEVfwVW7wtoz4l9eCKNxgu0
+	 i7jzKXpV4Xj7C1FBQWLKYR00Knb4tmMpXJJwq2Hp5HanZ6anU2NKsLiieB6ayRu0AB
+	 ieCGGwDbCh/l2qUcCYT5yyP42iq7UoeQL5fSq8/g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable@kernel.org,
-	Lennard Kittner <lennard@kittner.dev>
-Subject: [PATCH 6.12 544/747] usb: core: Add quirk for HyperX Cloud III S Wireless dongle
-Date: Wed, 16 Dec 2026 15:50:14 +0100
-Message-ID: <20261216145320.474041466@linuxfoundation.org>
+	Daniel Quolke <daniel.quolke@mailbox.org>
+Subject: [PATCH 6.12 545/747] USB: core: Add RESET_RESUME quirk for Keychron Ultra-Link 8K receiver
+Date: Wed, 16 Dec 2026 15:50:15 +0100
+Message-ID: <20261216145320.499318858@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,63 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lennard Kittner <lennard@kittner.dev>
+From: Daniel Quolke <daniel.quolke@mailbox.org>
 
-commit bccbcbf4de77fc35b4aed0ff2740d1be24b5d79a upstream.
+commit ef03f7df332f785baa98714b0565688693ca2ab2 upstream.
 
-Add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for the HyperX Cloud III S
-Wireless dongle (03f0:02cc, 03f0:06be). The quirk was introduced in
-commit 152f174a1361 ("usb: core: Add quirk for 255-bytes initial
-config read"). It makes the dongle see the same initial request as
-on Windows.
+The Keychron Ultra-Link 8K wireless receiver (3434:d028, firmware 1.06)
+disconnects from the bus on its own a few minutes after every system
+resume. No error is logged before the disconnect; the mouse freezes
+briefly while the receiver re-enumerates.
 
-The dongle changes its firmware mode depending on the wLength of
-the first GET_DESCRIPTOR(CONFIGURATION) request after power-up.
-Windows requests 255 bytes, while Linux requests 9 bytes.
-
-With 9 bytes, everything coming from the headset (replies to state
-queries and state change notifications) is dropped until the next
-power cycle. Audio and commands to the headset still work, but
-userspace tools are unable to query information such as the battery
-level.
-
-A Windows ETW/xHCI trace shows the 255-byte request. USBPcap starts
-recording too late to see it.
-
-Tested with 03f0:02cc on 7.2.9, using a kernel built with this
-patch: after power-cycling the dongle (unplug, wait 5 s, replug),
-and when the dongle is already plugged in at boot, the headset
-reports battery state and link notifications.
-
-Tested with 03f0:06be by a user on 7.3 using the equivalent
-usbcore.quirks=03f0:06be:r parameter: without it the headset did
-not respond to queries, with it the headset responds. A second user
-with 03f0:06be confirmed that it works with the quirk on 7.3.
+Resetting the device on resume instead of resuming it normally avoids
+this. Booting with usbcore.quirks=3434:d028:b has kept it stable across
+suspend/resume cycles.
 
 Cc: stable@kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Lennard Kittner <lennard@kittner.dev>
-Link: https://patch.msgid.link/20261129132659.1193398-1-lennard@kittner.dev
+Signed-off-by: Daniel Quolke <daniel.quolke@mailbox.org>
+Link: https://patch.msgid.link/20261104164020.69235-1-daniel.quolke@mailbox.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/usb/core/quirks.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -207,6 +207,12 @@ static const struct usb_device_id usb_qu
- 	{ USB_DEVICE(0x0218, 0x0401), .driver_info =
- 			USB_QUIRK_CONFIG_INTF_STRINGS },
+@@ -638,6 +638,9 @@ static const struct usb_device_id usb_qu
+ 	/* ezcap401 - BOS descriptor fetch hangs at SuperSpeed Plus */
+ 	{ USB_DEVICE(0x32ed, 0x0401), .driver_info = USB_QUIRK_NO_BOS },
  
-+	/* HyperX Cloud III S Wireless dongle */
-+	{ USB_DEVICE(0x03f0, 0x02cc), .driver_info =
-+			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x03f0, 0x06be), .driver_info =
-+			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
++	/* Keychron Ultra-Link 8K receiver - disconnects after resume */
++	{ USB_DEVICE(0x3434, 0xd028), .driver_info = USB_QUIRK_RESET_RESUME },
 +
- 	/* HP 5300/5370C scanner */
- 	{ USB_DEVICE(0x03f0, 0x0701), .driver_info =
- 			USB_QUIRK_STRING_FETCH_255 },
+ 	/* GameSir G7 SE */
+ 	{ USB_DEVICE(0x3537, 0x10a0), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
+ 
 
 
