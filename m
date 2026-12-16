@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440867;
-	b=cpOBMqDD0ha3tOtbg7RCPMXOSXQTTTJe7DrZdYgNEbgR3GfcR3WxkobTg/xHv8nkysQg
-	 NtFa5mh3C/5Zy1hJruoDe9SA1raGSCdq0viZ4ZRBvMXVzHqtFQFqrtM+0aO8yKa/f/7ZC
-	 4PUY0LXwVbPMYqKeuNoDTLvS3rt8nMbmOaUg3GwYwqWo4Lm/X9V4IkehX5XHHZ8tNV4pM
-	 Q5l0kJBtuk7ILRVttzSYOmznjmzAMjPB9AOjsmNCIY8lDE8UPmQlDycSgeTItO6LBdi5e
-	 mveBLhPO6NMhrvgLVG2w2rzIX15rUM9qar9qECoIUDl+9T6HifvSrY3p5tSB/r3WfBg==
+	t=1797440870;
+	b=0s8b7yXbqyk4P6XH+xHC+/+HrqnKYIYjkiwHDVigEcsqViJd/MWXWAtTHccVLIS4VvNP
+	 F5J4lel/coV345+J16zPv2+VoqT9fpwESuuQIw66+kB0uUvTezHE48NPxMVCNJgg27Euu
+	 HYo2jAvI3n2sKNCOzB4MLvRPXSIpv8ndUu8cT3+EqqUuNcYyRYtXkFqN1dtume2aiFv2x
+	 fhTRE9QcXCGRQpVFU82vgAhqwnuLaIVQhgEB+/+wn/hFKbMUe7H81e/oIc9Gtg4nAByaS
+	 flkv1E6XxEZ9pyjR2FX6k9IZ4sAB0nqIW/C/Hp6Wwe9TSI9vEu7d4WedxMJS//E040A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440870;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o9homq4dfm27fJqu4QwKHji42pM59psZXc+MkAb+tM0=;
-	b=QVwx4hpERsiNp/VAFBJhATynvo4QGiV3qPQGtsrp5HCFdgEbE/Ty5g0cvUM9PFRajf1v
-	 GirRIoIl3XTdZNIv8mVYLUbnQZtttFUiCs5raQQ+MGLPNCWm2bdGzkgbBWiZEliJS3Hio
-	 4veCo0TO3l/3Ca/hAOgrOaFhAMgk3enKgdr/56bMjHXL7VyhsuXiRiTTR6+qJcQt+3PQ2
-	 j3UoUvbNUDrxVX5Xe+lGpjXeJ4ni/Egxo3HbafIwNPVYO+2SluIBxh8lrlx6yW+yssM3r
-	 QEpbItgyX8rl+xmOhdsyRfV6iPYfkgJjAAujMT+2aYis9Snqk/SC8JMWmQLa235zg9g==
+	bh=B0uz0NXiBSLLgEmtJl5lI55E4UUQjMnwxA9k2y1OdZQ=;
+	b=cznrnYqbpd2HxmDwSWBf3nol6hBSm5i0DLoQ9/a83dcyfOGSpF4V0sjd1ivIpTOA4Oiu
+	 kuAjv1bqg18x4ax0sgs9pT1xvAKqouzZN+Gu6aqA+DisIyDwhIbZJ2ymuGGYsi5vh/9n7
+	 YF35is7H2nQuBHnSjVRrbbfgtWBZAIUy8PWxhYWB91vzAMh2sMVaAjzzv0lkVftL+mOS+
+	 KmrS/6eFZnHbqu1L8NOvdg7QIAChqA6XgtoNs5V+yeNAn+NXBKHeW0aRmJGnywWh3m/Hm
+	 Xv0MYVUj3Wme8rxxVqMDaiVBJLx8J+NIK6/OZmWQXbcLEoN2uST7qsRI113dy1zF4IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8kMQf0A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4DVg7Sh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A6F606A31D;
-	Wed, 16 Dec 2026 17:07:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 046E8606A31D;
+	Wed, 16 Dec 2026 17:07:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8kMQf0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B851F00936;
-	Wed, 16 Dec 2026 17:07:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I4DVg7Sh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 596791F00936;
+	Wed, 16 Dec 2026 17:07:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440867;
-	bh=o9homq4dfm27fJqu4QwKHji42pM59psZXc+MkAb+tM0=;
+	s=korg; t=1797440869;
+	bh=B0uz0NXiBSLLgEmtJl5lI55E4UUQjMnwxA9k2y1OdZQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J8kMQf0ACp1/4ggIF+Zm4eGnIxSoxUQO2fRwkU+stDmFAjTr++uBg4W6LhsJGTTC/
-	 //MjyvbTpAtZd26y4TCByRlynuw3haKmM60k4YqaOySMEua/FaFZik4sm4eURA0cSN
-	 jQoH7ybgQtbiDKywkeUzoa0bIw9Jz/q1xAvm0H2Y=
+	b=I4DVg7ShByLnTz0D60I9J/z9RfzuwuPhvsLcD8bXJuhcHSf7BJRYmvBtWlmJ1y6oP
+	 pinNtGZKWvrNFjS7of2GJjNi00NAQJDDQ4Nqqdjha7tP8yB9tRVRcRTBPRS5fcCg5h
+	 y2C7WNKHzrkYT4cxSwOOAP737YMmXMbEA42eQtso=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Antoine Tenart <atenart@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 219/747] bpf, sockmap: Give no progs to a TCP listener
-Date: Wed, 16 Dec 2026 15:44:49 +0100
-Message-ID: <20261216145311.734098161@linuxfoundation.org>
+Subject: [PATCH 6.12 184/747] tracing/probes: Fix race between probe execution and event file removal
+Date: Wed, 16 Dec 2026 15:44:14 +0100
+Message-ID: <20261216145310.672652311@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,112 +70,138 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Antoine Tenart <atenart@kernel.org>
 
-[ Upstream commit 7c036a39ba293186832436f2e6d2798f397f6fa7 ]
+[ Upstream commit 3d72601e0d97ef248b589ca9cd01ca6571526b01 ]
 
-A psock with a verdict prog replaces sk_data_ready and sk_write_space of
-its socket. It saves the old callbacks, and the new callbacks call them.
-sock_map_link() does this to a TCP listener too. Its new sk_data_ready
-cannot read and does not call the old one. Thus it does not wake accept().
+A probe being executed can race with its unregistration happening on a
+different CPU and lead to a UaF, which can trigger KASAN or crash the
+kernel.
 
-sk_clone() copies the new callbacks to each child, but not the psock.
-tcp_bpf_clone() restores only sk_prot. Without a psock the child loses data
-or does not wake its reader. If it gets a psock, the psock saves the copies
-as the old callbacks. Then sk_psock_verdict_data_ready() calls itself until
-the stack overflows. sk_psock_write_space() calls itself too, without end.
+  BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
+  Read of size 8 at addr ffff888173328390 by task hammer/1619
+  CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
+  Call Trace:
+   kretprobe_trace_func+0x68d/0x7e0
+   kretprobe_dispatcher+0x128/0x220
+   kretprobe_rethook_handler+0x10f/0x1d0
+   rethook_trampoline_handler+0x181/0x510
+   arch_rethook_trampoline_callback+0xcd/0x160
+   arch_rethook_trampoline+0x2c/0x60
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-Give no progs to a TCP listener, as before the first commit below. A
-listener receives and sends no data. It stays in the map and keeps its own
-callbacks. Add this exception to map_sockmap.rst. A listener no longer gets
--EBUSY from a second map with progs of the same kind.
+The race is the following:
 
-Since the second commit below, a socket keeps its psock when TCP unhashes
-it. sock_map_link() does not see the state that the socket gets later. Do
-not depend on TCP to keep such a socket out of TCP_LISTEN. Set both
-callbacks in tcp_bpf_clone() to the TCP defaults.
+          CPU 0                             CPU 1
 
-Fixes: 0c48eefae712 ("sock_map: Lift socket state restriction for datagram sockets")
-Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-7-alexei.starovoitov@gmail.com
+  kretprobe_dispatcher
+    kretprobe_trace_func
+      file = link->file
+                              disable_trace_kprobe
+                               trace_probe_remove_file
+                                 // Frees link after an RCU grace period.
+                                 kvfree_rcu_mightsleep(link)
+                              unregister_trace_kprobe
+                                unregister_kprobe_event
+                                  probe_remove_event_call
+                                    event_remove
+                                      remove_event_from_tracers
+                                        // Frees link->file.
+                                        event_file_put
+      // UaF.
+      file->...
+
+Looking back at history, disable_trace_kprobe used to have the following
+snippet:
+
+  /* Synchronize with kprobe_trace_func/kretprobe_trace_func
+   * to ensure disabled (all running handlers are finished).
+   * This is not only for kfree(), but also the caller,
+   * trace_remove_event_call() supposes it for releasing
+   * event_call related objects, which will be accessed in
+   * the kprobe_trace_func/kretprobe_trace_func.
+   */
+   synchronize_rcu();
+   kfree(link);
+
+It made clear synchronize_rcu was not only there for link users, but
+also related objects. The comment was lost during refactoring in
+b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
+trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
+
+Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
+synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
+freeing the link but the side effect of protecting related objects was
+lost, leading to the UaF described here.
+
+We do not want to put back the synchronize_rcu call as it has a
+noticeable impact when removing probes. Instead, defer the freeing of
+the link after an RCU grace period.
+
+The other snippet of the commit mentioned in the Fixes tag was fixed in commit
+fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
+
+Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
+Link: https://patch.msgid.link/20261202162333.168965-1-atenart@kernel.org
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Antoine Tenart <atenart@kernel.org>
+Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/bpf/map_sockmap.rst |  4 +++-
- net/core/sock_map.c               |  9 +++++++++
- net/ipv4/tcp_bpf.c                | 15 +++++++++++++--
- 3 files changed, 25 insertions(+), 3 deletions(-)
+ kernel/trace/trace_probe.c | 11 ++++++++++-
+ kernel/trace/trace_probe.h |  1 +
+ 2 files changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/bpf/map_sockmap.rst b/Documentation/bpf/map_sockmap.rst
-index 2d630686a00ba..eb466b86df170 100644
---- a/Documentation/bpf/map_sockmap.rst
-+++ b/Documentation/bpf/map_sockmap.rst
-@@ -33,7 +33,9 @@ of ``__SK_DROP``, ``__SK_PASS``, or ``__SK_REDIRECT``.
+diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+index 72ee17e0a5f7c..f361f19c37725 100644
+--- a/kernel/trace/trace_probe.c
++++ b/kernel/trace/trace_probe.c
+@@ -2244,6 +2244,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
+ 		return -ENOMEM;
  
- When a socket is inserted into one of these maps, its socket callbacks are
- replaced and a ``struct sk_psock`` is attached to it. Additionally, this
--``sk_psock`` inherits the programs that are attached to the map.
-+``sk_psock`` inherits the programs that are attached to the map. A TCP listener
-+is an exception. It gets a ``struct sk_psock``, but it keeps its callbacks and
-+inherits no programs.
- 
- A sock object may be in multiple maps, but can only inherit a single
- parse or verdict program. If adding a sock object to a map would result
-diff --git a/net/core/sock_map.c b/net/core/sock_map.c
-index c95decca306fd..97bc74ed29cd3 100644
---- a/net/core/sock_map.c
-+++ b/net/core/sock_map.c
-@@ -227,6 +227,14 @@ static int sock_map_link(struct bpf_map *map, struct sock *sk)
- 	struct sk_psock *psock;
- 	int ret;
- 
-+	/*
-+	 * A listener receives no data. With the callbacks of a verdict program
-+	 * or a parser it would no longer wake accept(), and its children would
-+	 * copy them.
-+	 */
-+	if (sk_is_tcp(sk) && sk->sk_state == TCP_LISTEN)
-+		goto no_progs;
-+
- 	stream_verdict = READ_ONCE(progs->stream_verdict);
- 	if (stream_verdict) {
- 		stream_verdict = bpf_prog_inc_not_zero(stream_verdict);
-@@ -261,6 +269,7 @@ static int sock_map_link(struct bpf_map *map, struct sock *sk)
- 		}
- 	}
- 
-+no_progs:
- 	psock = sock_map_psock_get_checked(sk);
- 	if (IS_ERR(psock)) {
- 		ret = PTR_ERR(psock);
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index c771e8da485e8..0ca9589533d84 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -788,7 +788,18 @@ void tcp_bpf_clone(const struct sock *sk, struct sock *newsk)
- {
- 	struct proto *prot = newsk->sk_prot;
- 
--	if (is_insidevar(prot, tcp_bpf_prots))
--		newsk->sk_prot = sk->sk_prot_creator;
-+	if (!is_insidevar(prot, tcp_bpf_prots))
-+		return;
-+
-+	newsk->sk_prot = sk->sk_prot_creator;
-+	/*
-+	 * sock_map_link() gives a listener no programs, but a socket which got
-+	 * them in another state and listens now has the psock's sk_data_ready
-+	 * and sk_write_space, and sock_copy() has copied them.
-+	 * sk_psock_init() refuses a socket that has sk_user_data or a ULP, so
-+	 * what the psock replaced were the defaults of a TCP socket.
-+	 */
-+	newsk->sk_data_ready = sock_def_readable;
-+	newsk->sk_write_space = sk_stream_write_space;
+ 	link->file = file;
++	event_file_get(file);
+ 	INIT_LIST_HEAD(&link->list);
+ 	list_add_tail_rcu(&link->list, &tp->event->files);
+ 	trace_probe_set_flag(tp, TP_FLAG_TRACE);
+@@ -2263,6 +2264,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
+ 	return NULL;
  }
- #endif /* CONFIG_BPF_SYSCALL */
+ 
++static void free_link_rcu(struct rcu_head *rcu)
++{
++	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
++
++	event_file_put(link->file);
++	kvfree(link);
++}
++
+ int trace_probe_remove_file(struct trace_probe *tp,
+ 			    struct trace_event_file *file)
+ {
+@@ -2273,7 +2282,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
+ 		return -ENOENT;
+ 
+ 	list_del_rcu(&link->list);
+-	kvfree_rcu_mightsleep(link);
++	call_rcu(&link->rcu, free_link_rcu);
+ 
+ 	if (list_empty(&tp->event->files))
+ 		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
+diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
+index 6e98ae49e7fae..23c1394476e04 100644
+--- a/kernel/trace/trace_probe.h
++++ b/kernel/trace/trace_probe.h
+@@ -270,6 +270,7 @@ struct trace_probe {
+ struct event_file_link {
+ 	struct trace_event_file		*file;
+ 	struct list_head		list;
++	struct rcu_head			rcu;
+ };
+ 
+ static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
 -- 
 2.53.0
 
