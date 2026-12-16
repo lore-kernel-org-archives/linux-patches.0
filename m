@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437895;
-	b=taEtwTTwaY/1OY6PddQLuR6G25MiSGA9Ze0eKRyGDo4hzqQit3ZIBNYjNiNzAg/v30QH
-	 KATKBkYrne5iwh8eJsYz2qYVwiu9R+PAU3mPoyV7kE54G7umKTKmL2XLhjvoJMLKJhxJr
-	 FnCqVXcAec23KCDqln09IS7n7uOQ9Ha4RvE6p5adnS8/TaZTjf7geDNM6/ZGYckdwikJt
-	 H+IJUtvwZbdkoklxcLImkKcCz8YxMllaBYnXBCF6lCqA1bnxr3MN/+AVka0PciRfkl/vO
-	 WWIA13KpgqZnVrb90sqnd2oDROQlEC2Vf3bFETSyJCjGIb7EgVUC9dOQfMguazNRxrg==
+	t=1797437898;
+	b=RQKRSKc0MqMQHtOJR+DpBVj8tf8L5GC1stnlA3b8N46vSBRl9Aw8VElB1by2HYPu27wV
+	 dgIvTxhoLqh/mxBYZcqoTT/NxmT21JDSM2s/teTLNXOYYhxGJA54UStx7TymoJiTWyDQm
+	 GZgs6mLyPP6jQyIAEdzGq7zifcZ+J8zniE/pJapiVO6Rh2FdN94O8+hpPJ+xzYQxmSiTV
+	 spTySGxmk0WZtAXW9vMOVmLwpupv9CfJDYOg/v5GD6So6VoWzEhptqoxvSL89qiQLY0Wa
+	 5KcQbWdhRJRzI3HQb+OCVdk65fuEReAGvqUv++X7QW8I2JQ+qR39aiNALO1R57fblog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437898;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZQVK+TcoccE0XeIDPTCZLG7l8m2Ip1d8jlZLANBCqqo=;
-	b=zhFh5DRAVJVvs0zq2pXXlYRsVXbc1u3PgirqQpctlP/aqlcXLgMBy1yoIjHKY3srfxAF
-	 jm54WhGn86NgtMWmqpFA8OCSxD3hi3fxbpawLol0kmB552+5DncfvvlZTVhRcUwsk00/2
-	 q5Bxwiu63wMyZgNmBTrEhFipWbkXRqkmJdmF+zS7BSUG9OCK2b1KkkFd7CpleELegMo51
-	 QjUjIyCUkTmn/kHZyxIG9XyLEYpun99m3mdCFKNVXFygjz+hOYGJVr8fS+d7jzKW5ltVa
-	 5VK0sv3WZIugJb6IHpRbGnn58+asYOK5WWmS0RQN2Fgzw3mw11TlZrKYDto/P3tmsCg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LQz0DYNs3/tOuvRa/sf+Lisx8vsjuV61t52eOLqRkTY=;
+	b=hI6XbrJMzb1vad4k1xPMPapucDExRNSmKJf5g6R88rQe+JGbPALvTzs4TdzhlGiQGJ4A
+	 TNamoWtijk2UsY+nLpv7+s24aUqAydWU4eaQ0FJdtICLce+qjCxZ3ttg8agLdKIQalBox
+	 yjWEXLurrH+hE2gpSOVfgrobLw9tQ7JebPOs50X9d42kIYgE1Oz1sitUsFbCy8c07RAbS
+	 KVan3wMiyv+zuJOdKqGrGGH5MkNKz0sMj1drq7tLjp+olD5u7b5Gr8NGmUHoGrP5dwh6e
+	 M6TNej6Xc9UNGMaYTUnwsdIsVmz5NYX+JReBgyx2t2wOx32C8bAWOSyba7UcaRpXwxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o8HYN5pA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=udgpqMfg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE20C606A327;
-	Wed, 16 Dec 2026 16:18:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6A62606A685;
+	Wed, 16 Dec 2026 16:18:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o8HYN5pA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCA531F01570;
-	Wed, 16 Dec 2026 16:18:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=udgpqMfg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC4BA1F01567;
+	Wed, 16 Dec 2026 16:18:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437895;
-	bh=ZQVK+TcoccE0XeIDPTCZLG7l8m2Ip1d8jlZLANBCqqo=;
+	s=korg; t=1797437898;
+	bh=LQz0DYNs3/tOuvRa/sf+Lisx8vsjuV61t52eOLqRkTY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o8HYN5pAWlBusIKPLZcBGoZ+/WRq4I9kLwZBh4PyHPJlODRZy29vj3AvQQQe88jR3
-	 cOCAlC8HKsCWpBau7ovHpTCKBdqazDlyAF384iTUqSCv0j13ap93vL22yNXIRS+3S3
-	 jz3EybMMNLcXOhO0rsZgHr/PzZwsISMK1y8csJes=
+	b=udgpqMfgwpzUsC2gKxrZ8F++yawmHDVrYW4+JQf9dXlr8I1A4zXgY1kZZnlUxvhvz
+	 xHkArLIvRl09547QLTjGOz2KlRW5lQUBS8oq0KY7JK6vXffA83mJrXYZ5/6M9uc1Qf
+	 yh6ywi6WWYcoBUqYQZprpXgTxkvGT3ncPP6FKjZA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
-	Yannick Fertre <yannick.fertre@foss.st.com>,
-	=?UTF-8?q?Rapha=C3=ABl=20Gallais-Pou?= <raphael.gallais-pou@foss.st.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 142/986] drm/stm: select REGMAP_MMIO
-Date: Wed, 16 Dec 2026 15:40:01 +0100
-Message-ID: <20261216145332.982937219@linuxfoundation.org>
+Subject: [PATCH 6.18 151/986] gpio: mvebu: dont request the PWM GPIO under a spinlock
+Date: Wed, 16 Dec 2026 15:40:10 +0100
+Message-ID: <20261216145333.187209322@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,51 +63,93 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 35501a67cc2390291ecff8f0e5cfbbd9010720a8 ]
+[ Upstream commit 5576f17a4cca87864ec975492e442e1636b7d743 ]
 
-ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
-DRM_STM does not select REGMAP_MMIO. The driver can therefore be
-enabled without the required register-transport implementation and
-fail to build.
+mvebu_pwm_request() calls gpiochip_request_own_desc() with mvpwm->lock
+held and interrupts disabled, and mvebu_pwm_free() does the same with
+gpiochip_free_own_desc().  Both can sleep: requesting the line goes
+through gpiochip_generic_request() and sets the direction through
+pinctrl, which takes the pinctrl mutex.
 
-Select REGMAP_MMIO so the backend is enabled at the linkage level
-required by this consumer, rather than relying on another driver to
-pull it in.
+The PWM core already calls .request and .free with pwm_lock held, so
+the spinlock adds nothing there.  Drop it from both callbacks.
 
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
-Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
-Link: https://patch.msgid.link/20261130130601.79220-1-hppiscas@163.com
-Signed-off-by: Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
+Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261206092341.951083-5-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/stm/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpio/gpio-mvebu.c | 36 ++++++++++++++----------------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
-index 635be0ac00afa..25afa6a96046d 100644
---- a/drivers/gpu/drm/stm/Kconfig
-+++ b/drivers/gpu/drm/stm/Kconfig
-@@ -9,6 +9,7 @@ config DRM_STM
- 	select DRM_PANEL_BRIDGE
- 	select VIDEOMODE_HELPERS
- 	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
-+	select REGMAP_MMIO
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index fbe0ebd9e3864..bffe00193a18c 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -634,39 +634,31 @@ static int mvebu_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
+ 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
+ 	struct mvebu_gpio_chip *mvchip = mvpwm->mvchip;
+ 	struct gpio_desc *desc;
+-	unsigned long flags;
+-	int ret = 0;
  
- 	help
- 	  Enable support for the on-chip display controller on
+-	spin_lock_irqsave(&mvpwm->lock, flags);
++	/*
++	 * The PWM core calls .request and .free with pwm_lock held, which
++	 * serialises them; gpiochip_request_own_desc() may sleep, so it must
++	 * not run under mvpwm->lock.
++	 */
++	if (mvpwm->gpiod)
++		return -EBUSY;
+ 
+-	if (mvpwm->gpiod) {
+-		ret = -EBUSY;
+-	} else {
+-		desc = gpiochip_request_own_desc(&mvchip->chip,
+-						 pwm->hwpwm, "mvebu-pwm",
+-						 GPIO_ACTIVE_HIGH,
+-						 GPIOD_OUT_LOW);
+-		if (IS_ERR(desc)) {
+-			ret = PTR_ERR(desc);
+-			goto out;
+-		}
++	desc = gpiochip_request_own_desc(&mvchip->chip, pwm->hwpwm, "mvebu-pwm",
++					 GPIO_ACTIVE_HIGH, GPIOD_OUT_LOW);
++	if (IS_ERR(desc))
++		return PTR_ERR(desc);
+ 
+-		mvpwm->gpiod = desc;
+-	}
+-out:
+-	spin_unlock_irqrestore(&mvpwm->lock, flags);
+-	return ret;
++	mvpwm->gpiod = desc;
++
++	return 0;
+ }
+ 
+ static void mvebu_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
+ {
+ 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&mvpwm->lock, flags);
+ 	gpiochip_free_own_desc(mvpwm->gpiod);
+ 	mvpwm->gpiod = NULL;
+-	spin_unlock_irqrestore(&mvpwm->lock, flags);
+ }
+ 
+ static int mvebu_pwm_get_state(struct pwm_chip *chip,
 -- 
 2.53.0
 
