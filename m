@@ -1,63 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441563;
-	b=kwZk7rUEB4gmhm8Lg1SurEf/nrk9jWTq9esGEBWJolLhbvCU7IF4W4aH2yl5V2u+nOQi
-	 Yi7vZVyPz+stDygsCBVMLO0NwTqblgjFg+FQT+MavEzVpT1Tkt6KJoo/u8vR/d7M8d8wp
-	 f/ju6IWyc4q8iHZxe26kZt0JV6GnUJwqnVuiA8gluxKEWta8+bWysdN/K1Fh0GxhbU9lw
-	 2aDCBxPptZ6ATYeQxIVcYI2YS5advZdPBv2ISpTpfroRrKDbcHvzdSBXy7g72TNsW4Gb3
-	 MRzeLqIw7ysWtLJvQN+kw6LRpA+K3tKkKAK5AsKw9oegvmcxbHKBFXjwl6UqqLdPEjA==
+	t=1797441566;
+	b=VU0d858h2d9JKwvwcUA4ISJthxZa7GbaIMSDNHJldnzRDqHXgueef7ehN7Vwcl+n1eC5
+	 uJRp91WqPV21+O1j0DBT2XOQp9maG0tKrB3KDEBbQZIQ8uy1ZwtUnT4+nN3ObQ+sp5yi7
+	 HpOFCsjXEIIgjSM8pe+uLaJtEU54MGomZAZ7e799+3hkaIAu8bX9GmotXkRxZVmrs85Om
+	 NZ2mWaGNAq6RIkV2q/sRasItzrjmYBq2wxdFllBkyUSxv5WONOEdIoGSXNmmyXYN7mTKp
+	 qKOVwptvyDChQzQmvWdLcqIV2qCCKinAu0RGqx8uSf97w5nUoa7kYyqI+/tq/6vusTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441563;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441566;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SAACRf9XSGeOQ1iLhZXnyCQz9LK0zrZNqQx+LSaz074=;
-	b=coE27R8p5p5JMq6J7s7wMTGi45owM5RZGUbh+mIT+CY6OVJefLROHWWCld1ddmjCO4qo
-	 odhtAgoiJDXtsl6m+A5yY390U7MiQFakjZlSgCWlU5CBAG1YIc7FDvFRlkWRY0M6rz/hN
-	 ReRVhAJyTRFtx24UBwHjfDTtXNlC6YPB40IhxZv1k8T34J8cd5alrtwbC3O9q9M/+RjxL
-	 Rbx3N7ugnky6qB4Av+ufY0S+mAy61bVZ4USxrRWoZILTXXUNyPSkae8xiNGIUy50MqRV3
-	 us7hOyyoxygdleWPXAZ7uiNDYyxsMhkEeqDOXf11jCVcByYNAoJARnqF533WLJ6RQSA==
+	bh=XRaSOak2EsJTD48z7g+O9K3VQkCyqOs1yJZhmGGQYDg=;
+	b=lT6dbCoJS2viy/ujYCiGcAw39drRa/SRHUSgSHoBl/udQJwy2sFIhWKIXvZbOPXiT43z
+	 paNshKpPN25pR629T7L2n16H41BTlI7irWmLSz/WviQIzLHQiOoTR6NXkoX2UxcNgrcUY
+	 5SR5ViS26zGNWyAqYj+BSi9Rp/sul08/adlaGNXp13aQObnlTosyYQLzpd+zFljVnCepJ
+	 oqqDRprK5uv4h6S/Xs1FvZUtI6HXDTFSgv2KyNmvpafb3oIETmcQ6azEYXSC7kWRTeVia
+	 cbab7dpnFESCgvhawnxJF99vKQCyBHmr1vlVtguztGXMvxDgmkw7EFmmL2QCLxEtZOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VZgMDVp1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WmEYDsTj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3977606A31D;
-	Wed, 16 Dec 2026 17:19:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92648606A31D;
+	Wed, 16 Dec 2026 17:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VZgMDVp1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9C031F00936;
-	Wed, 16 Dec 2026 17:19:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WmEYDsTj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E10631F00936;
+	Wed, 16 Dec 2026 17:19:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441563;
-	bh=SAACRf9XSGeOQ1iLhZXnyCQz9LK0zrZNqQx+LSaz074=;
+	s=korg; t=1797441566;
+	bh=XRaSOak2EsJTD48z7g+O9K3VQkCyqOs1yJZhmGGQYDg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VZgMDVp1YRM7zKtd4hU/lCt3yrCFS6LSkwjnl0lpeDH1wFe8FG0XEeVhrSBR6CYB4
-	 BFul72pB94n3ZfGBMXSpA094Hq5GxMEshkEBSiNLre0Chst1yIi8qtUowoY3NfmC8f
-	 KSQ9ZRpyFMkxAanyoW7rxAwvinpWk6xbhFwgPKaQ=
+	b=WmEYDsTjKTvbgidr+BdOnNDLzsZ7tkBNrXOHtd0ANTFv8NljcAh8KRS8YslAmc3/b
+	 udpOjaTMxNq1WuPfsABs4UD4y/+qewFbXPjydBzUM4o9U/B1GJrigJgIZLfDjNQSzd
+	 rSokdUtPi2/dv++WMy4syYdA2EcZ9CgHDPPIvuJ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kalesh Singh <kaleshsingh@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	SJ Park <sj@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Christopher Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	android-mm@google.com,
-	"Gustavo A. R. Silva" <gustavo@embeddedor.com>
-Subject: [PATCH 6.12 432/747] mm: swap: make swap_header badpages a flexible array
-Date: Wed, 16 Dec 2026 15:48:22 +0100
-Message-ID: <20261216145317.726910018@linuxfoundation.org>
+	Steven Rostedt <rostedt@goodmis.org>,
+	Yifan Feng <evanfengff@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 6.12 433/747] ftrace: Reject "!!" in front of a set_ftrace_filter command
+Date: Wed, 16 Dec 2026 15:48:23 +0100
+Message-ID: <20261216145317.765359284@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -79,60 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kalesh Singh <kaleshsingh@google.com>
+From: Yifan Feng <evanfengff@gmail.com>
 
-commit ef6d4a0d79c2841c397f4b60c8a49916a3356044 upstream.
+commit 041d89bf5b0135e17fcadf8048c8b7c965c587c0 upstream.
 
-The swap header declares its list of bad pages as a one-element array,
-even though the list can fill the rest of the header page.  Since the
-kernel is built with -fstrict-flex-arrays=3, the compiler takes that size
-literally, so with UBSAN bounds checking, swapon() of a swap area with two
-or more bad pages reports an out-of-bounds access:
+A command written to set_ftrace_filter with two '!' in front of the
+function glob triggers the WARN_ON() in
+unregister_ftrace_function_probe_func():
 
-  UBSAN: array-index-out-of-bounds in mm/swapfile.c:3674:26
-  index 1 is out of range for type '__u32[1]' (aka 'unsigned int[1]')
+  # echo '!!vfs_read:traceoff' >> set_ftrace_filter
+  WARNING: kernel/trace/ftrace.c:5675 at unregister_ftrace_function_probe_func+0x662/0x870
 
-Kernels that trap on UBSAN reports and panic on oops, such as Android GKI
-kernels, crash instead.
+The command callbacks strip the first '!' and pass the rest as the glob
+of the probe to remove. filter_parse_regex() then reports the second
+'!' as a negated glob, which function probes do not support.
 
-Declare the list as a flexible array. The layout of the swap header
-does not change.
+Return -EINVAL for such input in ftrace_process_regex(), before a
+command callback is called.
 
-Link: https://patch.msgid.link/20261120061750.2973004-1-kaleshsingh@google.com
-Fixes: df8fc4e934c1 ("kbuild: Enable -fstrict-flex-arrays=3")
-Signed-off-by: Kalesh Singh <kaleshsingh@google.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: Youngjun Park <youngjun.park@lge.com>
-Cc: <android-mm@google.com>
-Cc: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
-Cc: <stable@vger.kernel.org> # 6.6.y, 6.12.y, 6.18.y
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261119191205.32892-1-evanfengff@gmail.com
+Fixes: 23b4ff3aa479 ("ftrace: add traceon traceoff commands to enable/disable the buffers")
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- include/linux/swap.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 ---
- include/linux/swap.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/ftrace.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/include/linux/swap.h
-+++ b/include/linux/swap.h
-@@ -144,7 +144,7 @@ union swap_header {
- 		unsigned char	sws_uuid[16];
- 		unsigned char	sws_volume[16];
- 		__u32		padding[117];
--		__u32		badpages[1];
-+		__u32		badpages[];
- 	} info;
- };
+--- a/kernel/trace/ftrace.c
++++ b/kernel/trace/ftrace.c
+@@ -5721,6 +5721,13 @@ static int ftrace_process_regex(struct f
  
+ 	/* command found */
+ 
++	/*
++	 * A double "!!" confuses the parser. This isn't a boolean operation,
++	 * simply reject it.
++	 */
++	if (func[0] == '!' && func[1] == '!')
++		return -EINVAL;
++
+ 	command = strsep(&next, ":");
+ 
+ 	mutex_lock(&ftrace_cmd_mutex);
 
 
