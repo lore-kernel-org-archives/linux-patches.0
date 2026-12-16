@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444535;
-	b=a5GxUT4dUTHC6wKn5hETsxBkKpGQ4RkHTvRWHi6uwJTY+uY6Ln4C67XXd0vKu+ebHa0Q
-	 EPgidrmV28zsFRMdiVJeNit0VQpmNd4StpK8eo/bYOYqzQMvEdHfmhZB2/LBXk4hEZwGs
-	 y1qijtI/3s6kOd7H4sb/iep7vpfmZw/sYtJlTxmZVt8lkKOEPg8VSYrqFvy0IlmOMvmyu
-	 sknfjYNIgYVsnO6jkxmzBSj7VMZFGokMjrWgVrXBWulv5ugjvNz4kzGL07UEywD1p2A1t
-	 P1JyudSyge2iiapPktLDwyjgeIhmBF2UEuQidhGr544+wqESCQSW/IVqIWBPTtiiBhw==
+	t=1797444538;
+	b=U/ajSDbYdWhURBjpbvLIyKoSymYuip0DqKTsAaw4yRjrQQ+4Rsjn7GwygWBh9zPRe5NC
+	 lYPH6c1rF9e1PMEYGADQTQlbmI+BQ+sJws07KTVAKo00x7wUKK6A32Nuf+cNfA0EcXyWJ
+	 B49VIqHgKcFuzPcM3eQ2u+WqFWBV5aPXJQcA05C3bGiFYeejJhyCOyglZgL68wxHYRVfp
+	 SZcH6kLUzoc+nhfBh3v6H4LqCh4gCIH5oynVlX3jAa9cdRg9bEcTCs0YHXqB4yNQo07xh
+	 V+/PESBh/2y+YW8TAxDrSZUmoo3iDwwdex/SXXYaYlR9I0FJ3MRPKkfhia8y8HlqGEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3m8rZhUJwmQNzcouRNf4ARZU4ibq7QFBeTP6ZvrSWVw=;
-	b=cy+NYbM4nGXULAdXxBzx/pjXqM9l3vhhhAWhN7e4b2/lhhHkpoOqoVks6akyqC0gleBw
-	 doYua2aW39ICYiEjG65DbLM91oYN8XEfr4G1arvW2ytgoBIMNV9iISbrk8zofy/0KiD6P
-	 ebuzaIzG0qltZDuTnp8uzGe6fFyiJ48CX1ouS5eVwirFZixq5biwE+MtGtSVbAEt1um3F
-	 4YpVYBwGpIeljPV4U4qJyYil9Z2CDKFQbYMbSeIaYKdbE5LWWb6M0Cx57uIbk+3hDTovx
-	 z6brfHWecZVU8deoKpOjTK1QVXdvmg+/Lzxzbv7tiF3mMNRIiZt/2omVG+Hs+BBH7eQ==
+	bh=k7zhain1Nwxj2nE5bJan8kKCsetsJUua+gtuVSWBcBc=;
+	b=Rf608bsSwuEZlNbQiBAtBrELST5ZnndvK9nxmXcWH5uC8JxZVxdXmjlmiGRMFl9/749b
+	 OGSSdmOQx7OuBgpWH0NSpiiWwBWoLiSMsHG/BfuiDDrLS5dn2oH5o7YrgWY7aU93XKQXb
+	 kjMf6fj8qH47z/vAJcp+EZBh+NhKLYT9cQmCuI9GFrJrf5kDRtnCXY0037AZhUkwTbxI6
+	 8fzNAM+RVUVHNLHzNmQCvlozruGZrzxvAWzwnLLsWA8qQTHWaZPgJ99enlXZT/FDDQBug
+	 IlXy1SelW2lmpgytJoKYpSJKkNxR7aRU8m78RpgKuZmFDjPkN64T7qzqIn52IQEyYiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YFoJWP4E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgP4jYJw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95351606A339;
-	Wed, 16 Dec 2026 18:08:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548C3606A6AB;
+	Wed, 16 Dec 2026 18:08:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YFoJWP4E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8DA41F00936;
-	Wed, 16 Dec 2026 18:08:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kgP4jYJw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A12F81F01566;
+	Wed, 16 Dec 2026 18:08:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444535;
-	bh=3m8rZhUJwmQNzcouRNf4ARZU4ibq7QFBeTP6ZvrSWVw=;
+	s=korg; t=1797444538;
+	bh=k7zhain1Nwxj2nE5bJan8kKCsetsJUua+gtuVSWBcBc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YFoJWP4EuCqbz26UGEDqtA3VbgLiS9XQyheSlvyI8BQ1S1EyTHNpLIhDB1FHsKdSR
-	 MnZS9f+mIXFbaMBZhBljw5ZYjcJ9U/KVDepHPXH/ymZvNPt9CDW95kuCNVYhshL0Gf
-	 CqNBHg7oKzZds47l/eCF/F9na0f0IbMImQ0Ce47M=
+	b=kgP4jYJwyuWPcwceg65ArimLSwEidXlIZ/yI2NHGueFhXHxlLJ0sHOAdGO5ns2I1S
+	 4tm4PoavVDjCl2i3WryU8iZPovaXORRT1KmCHmzRfpPJAnsXQlOqD0iGo7imTKHo84
+	 Y1bUAl55yH2rJB+uKcGS9rXebMs1kUEneGGqV/3c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adriana Kobylak <anoo@us.ibm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 143/540] tools/bootconfig: Makefile: Create destination directory
-Date: Wed, 16 Dec 2026 15:46:40 +0100
-Message-ID: <20261216145250.148550296@linuxfoundation.org>
+Subject: [PATCH 6.1 144/540] iio: common: cros_ec_sensors: use sensor_scale union member for CALIBSCALE
+Date: Wed, 16 Dec 2026 15:46:41 +0100
+Message-ID: <20261216145250.174882541@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,42 +70,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Adriana Kobylak <anoo@us.ibm.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 8a0224da5f808694b1fd0d00e26f0c8dcad179b5 ]
+[ Upstream commit 0f8945d5da179594ed7ba058eeb363964438d2d7 ]
 
-The DESTDIR path may not be available to the caller, such as
-when compiling the bootconfig tool from a Yocto native recipe. If
-the parent directory exists but bindir does not, install instead
-creates an executable file named after the directory.
+The IIO_CHAN_INFO_CALIBSCALE read and write paths send
+MOTIONSENSE_CMD_SENSOR_SCALE, but set the flags through the
+sensor_offset member of the request union, while the scale values in
+the write path are filled through sensor_scale.
 
-Create the destination directory before installing bootconfig.
+This only works because the sensor_offset and sensor_scale structs of
+struct ec_params_motion_sense happen to place flags at the same offset.
+Use the sensor_scale member that matches the command, so all fields of
+the request are set through the same struct.
 
-Link: https://lore.kernel.org/all/59a5d7371b55a65e09b53273c283c51327d4cd5c.1796744114.git.edumucelli@gmail.com/
+No functional change.
 
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Link: https://lore.kernel.org/lkml/1584373766-3509-1-git-send-email-anoo@linux.ibm.com/
-Signed-off-by: Adriana Kobylak <anoo@us.ibm.com>
-Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: ed1f2e85da79 ("iio: cros_ec: Add calibscale for 3d MEMS")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/Makefile | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
-index 566c3e0ee561f..86c14e6fdcf11 100644
---- a/tools/bootconfig/Makefile
-+++ b/tools/bootconfig/Makefile
-@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
- 	./test-bootconfig.sh $(OUTPUT)
+diff --git a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
+index 66153b1850f10..b91dfc21bfaa6 100644
+--- a/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
++++ b/drivers/iio/common/cros_ec_sensors/cros_ec_sensors.c
+@@ -71,7 +71,7 @@ static int cros_ec_sensors_read(struct iio_dev *indio_dev,
+ 		break;
+ 	case IIO_CHAN_INFO_CALIBSCALE:
+ 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
+-		st->core.param.sensor_offset.flags = 0;
++		st->core.param.sensor_scale.flags = 0;
  
- install: $(ALL_PROGRAMS)
-+	install -d $(DESTDIR)$(bindir)
- 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
+ 		ret = cros_ec_motion_send_host_cmd(&st->core, 0);
+ 		if (ret == -EPROTO || ret == -EOPNOTSUPP) {
+@@ -179,8 +179,7 @@ static int cros_ec_sensors_write(struct iio_dev *indio_dev,
+ 		/* Send to EC for each axis, even if not complete */
  
- clean:
+ 		st->core.param.cmd = MOTIONSENSE_CMD_SENSOR_SCALE;
+-		st->core.param.sensor_offset.flags =
+-			MOTION_SENSE_SET_OFFSET;
++		st->core.param.sensor_scale.flags = MOTION_SENSE_SET_OFFSET;
+ 		for (i = CROS_EC_SENSOR_X; i < CROS_EC_SENSOR_MAX_AXIS; i++)
+ 			st->core.param.sensor_scale.scale[i] =
+ 				st->core.calib[i].scale;
 -- 
 2.53.0
 
