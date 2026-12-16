@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440011;
-	b=KsG/d6yKej1kvrF14RouP5+FYVexWYoiF1rSTt7QLpv0vNi5UgN78nzClpPJxQnzwR8y
-	 955KL/Kk68pz60tVAmdWISDgBe1wWVulgHg+v7vFX3KySG8K0nnfL/Zm9f25kLkCjxEyR
-	 xzBuQnEJrJTTp7HjID+xZfSrR3DGjNGaFzAzpCwc4uC5cG0I/XfZUoGsD14j2rYErokiU
-	 reGzmmYo/dJy9QwF1fdaP5ueywFM3K+NfXY6nOY/ybHVbxLfHZ5REMuftlPM6liwxYnOT
-	 mYySSt/QnYiEG3XYtGKvZtYvtB5bAfvOHNykmDsPwY2essoBq/VpNW2M97BqTv2MNlQ==
+	t=1797440014;
+	b=yhAKhRuboosJOXGPVzoWjNBSHGY2qVRTc9SkdXH2IJytjIDM8grPQy/PaIqfp7SI3W6e
+	 WdY62UVkrmbBk+fDLs9u7/1bQske2stDJ6UntqOpz/H39ZvUckC3TwUZ/DGNTeBzqQCue
+	 dwUn1mrkBmbkMlR4tBXi6jF1YDJ4d9EZUYlbum1Kf53xi1zFpCc6JRtwX0o9YdWHMZb17
+	 +S8SjeeQO4RxGMv23a9TPKpUdTnPXUi2VePsrToIKJ2m0MzRFLjDLmfupOSBsTfQFOFld
+	 gX6q7J4t2iwMrnpbEt4sXINaGqKKO/7iDB+aKMgYmG344Qqsj+qtSrGmV3fw/Y8UtUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440014;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=R9KvQFttCnQOuLKE5sIfB1r1DBla3DE6AE61eDKBHvg=;
-	b=HuAOXUvUxpmgwwWe1RMnt91PmJrIFFp3lFoLK8EIrtujxeh/BrX4I5Tf70vbVbzgU0YT
-	 Kzw8hhHA6N5td3/GCLbaaWqtp3cAvYz7uT1rIyyPuD+S4O6UNptXJXeFutBFokuP8b4oB
-	 48Z+9DtFS9SJ+qCYvN+c4N7BrQxReMilXfj8WsmDLdK06AkrM326u/K+S0HoM4c98SVLz
-	 So5E6ATYhPnd8J3DTR5vIUuO64gRUdrfHUQ1F9wgu56M57rXIfrYiWK4nC9fs5XCHu6IJ
-	 flUdvXEhT5Xp6lOd+rUK50jHCdzmZTqAwhhSNSVcqvxXYdv6zgFAoA6LqioVtoiDQIQ==
+	bh=zp5IWDGt0YHBYw1UY85ZBvLZhmpIZuI/j+OXXGQmpuc=;
+	b=SWuVpd7lKGkRjnMSLJKoQT3Rh0pmDuo6LaYWmQXMM2ifZT5suemfpCVI2ii5pwNNZReG
+	 cBYdPaXidXOooe8dGHRKfNjh3tTXOvbaXBjz5tKxtyOQfb01YEyWNFE81VcXnzJiJmBFq
+	 dOKaAPVmNV7dYv+JcJ3xSh/hgXCi0/FleVlAnwm4yRTbEeIbAgAxFxIDanN6NLg9DeZFs
+	 cHw5usM2RoIu2LchPQH2/qtGKhqdXijFQRUEKaQCShnNQN3pavMmHI8ZM3rf5SOtLcJ61
+	 rGmXX8FJWUK7d4kKovAy4rZeyDFlPUbUwCBXx+F6Nzc1QVQ4owWUao32KHvGCz+KRxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sq0mEfSW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q2NXoSBM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901E0606A31D;
-	Wed, 16 Dec 2026 16:53:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A22606A31D;
+	Wed, 16 Dec 2026 16:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sq0mEfSW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E470F1F00936;
-	Wed, 16 Dec 2026 16:53:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q2NXoSBM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B53A91F00936;
+	Wed, 16 Dec 2026 16:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440011;
-	bh=R9KvQFttCnQOuLKE5sIfB1r1DBla3DE6AE61eDKBHvg=;
+	s=korg; t=1797440014;
+	bh=zp5IWDGt0YHBYw1UY85ZBvLZhmpIZuI/j+OXXGQmpuc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sq0mEfSWoai+LNG+T5El3v0xsXUskZVE+0obMWfDTXMz7R5kP8HtHSDxE5KmxTXA4
-	 2BRlv213/YkJlBdy/WR4dCKbS4RygTdxeSX5H8r9dNjx03MldcVbnn8YyCzXjx4WTC
-	 UcTqFjEsPnltXbHnGCByuZK86pA8skwMuZhtg40M=
+	b=Q2NXoSBMmea5yCc2aKLu9Pl1E5e4Q6xNn/ZWSpJFjrKfLpx5JkNeEzX/bDon9Im/+
+	 bp3eGepU1L0Eaib9sZdtwuw+tuXm6G5Of7n6kMZJZSn+Ler0fVmUaL+MGBSNcAmKns
+	 ga6u97uuIvBOHcsNf3ESozVQOJewAbMTMWUcU7lo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
 	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 901/986] wifi: iwlwifi: move lari helper functions to the op_mode
-Date: Wed, 16 Dec 2026 15:52:40 +0100
-Message-ID: <20261216145350.563731054@linuxfoundation.org>
+Subject: [PATCH 6.18 902/986] wifi: iwlwifi: acpi: cache the DSM functions
+Date: Wed, 16 Dec 2026 15:52:41 +0100
+Message-ID: <20261216145350.589039845@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,360 +70,197 @@ Content-Transfer-Encoding: 8bit
 
 From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit 839d9176176da9f5fe4ba7b988c570d3b6174e70 ]
+[ Upstream commit af60fe4b1236d7f355afc52a57b9b0b7a42792ac ]
 
-iwlmvm is the only op_mode that uses the lari helper functions. iwlmld
-has its own version to avoid introducing regressions.
-Move all those functions to iwlmvm, as they are more related to the
-op_mode.
-iwl_get_lari_config_bitmap will move in the next patch.
+Instead of reading the DSM functions on demand, just read them all
+when the first DSM function is called and cache the values for all
+the other DSM functions. This simplifies the flow.
+Since the same will be done for UEFI in the next patch, remove the
+ifdef CONFIG_ACPI around the relevant variables.
+
+Once UEFI's cache will be implemented, we'll be able to change
+iwl_bios_get_dsm to access the cache directly.
 
 Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260111193638.4bb241e436cb.I3d80796d4722376ce24a847419d34723083baaa8@changeid
+Link: https://patch.msgid.link/20260111193638.732ff6856796.Iff844bfbb0fea3c3d9654a53254a5b14dbaec8c1@changeid
 Stable-dep-of: b1d515352b88 ("wifi: iwlwifi: mvm: don't send LARI_CONFIG_CHANGE to old FW")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/intel/iwlwifi/fw/regulatory.c |  151 ---------------------
- drivers/net/wireless/intel/iwlwifi/fw/regulatory.h |    3 
- drivers/net/wireless/intel/iwlwifi/mvm/fw.c        |  148 ++++++++++++++++++++
- 3 files changed, 147 insertions(+), 155 deletions(-)
+ drivers/net/wireless/intel/iwlwifi/fw/acpi.c    |  114 ++++++++++++++++--------
+ drivers/net/wireless/intel/iwlwifi/fw/runtime.h |   11 +-
+ 2 files changed, 85 insertions(+), 40 deletions(-)
 
---- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
-@@ -537,157 +537,6 @@ __le32 iwl_get_lari_config_bitmap(struct
+--- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
+@@ -156,61 +156,101 @@ out:
  }
- IWL_EXPORT_SYMBOL(iwl_get_lari_config_bitmap);
  
--static size_t iwl_get_lari_config_cmd_size(u8 cmd_ver)
--{
--	size_t cmd_size;
--
--	switch (cmd_ver) {
--	case 12:
--		cmd_size = sizeof(struct iwl_lari_config_change_cmd);
--		break;
--	case 8:
--		cmd_size = sizeof(struct iwl_lari_config_change_cmd_v8);
--		break;
--	case 6:
--		cmd_size = sizeof(struct iwl_lari_config_change_cmd_v6);
--		break;
--	default:
--		cmd_size = sizeof(struct iwl_lari_config_change_cmd_v1);
--		break;
--	}
--	return cmd_size;
--}
--
--int iwl_fill_lari_config(struct iwl_fw_runtime *fwrt,
--			 struct iwl_lari_config_change_cmd *cmd,
--			 size_t *cmd_size)
--{
--	int ret;
--	u32 value;
--	bool has_raw_dsm_capa = fw_has_capa(&fwrt->fw->ucode_capa,
--					    IWL_UCODE_TLV_CAPA_FW_ACCEPTS_RAW_DSM_TABLE);
--	u8 cmd_ver = iwl_fw_lookup_cmd_ver(fwrt->fw,
--					   WIDE_ID(REGULATORY_AND_NVM_GROUP,
--						   LARI_CONFIG_CHANGE), 1);
--
--	if (WARN_ONCE(cmd_ver > 12,
--		      "Don't add newer versions to this function\n"))
--		return -EINVAL;
--
--	memset(cmd, 0, sizeof(*cmd));
--	*cmd_size = iwl_get_lari_config_cmd_size(cmd_ver);
--
--	cmd->config_bitmap = iwl_get_lari_config_bitmap(fwrt);
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_11AX_ENABLEMENT, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_11AX_ALLOW_BITMAP;
--		cmd->oem_11ax_allow_bitmap = cpu_to_le32(value);
--	}
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_UNII4_CHAN, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_UNII4_ALLOW_BITMAP;
--
--		/* Since version 12, bits 4 and 5 are supported
--		 * regardless of this capability, By pass this masking
--		 * if firmware has capability of accepting raw DSM table.
--		 */
--		if (!has_raw_dsm_capa && cmd_ver < 12 &&
--		    !fw_has_capa(&fwrt->fw->ucode_capa,
--				 IWL_UCODE_TLV_CAPA_BIOS_OVERRIDE_5G9_FOR_CA))
--			value &= ~(DSM_VALUE_UNII4_CANADA_OVERRIDE_MSK |
--				   DSM_VALUE_UNII4_CANADA_EN_MSK);
--
--		cmd->oem_unii4_allow_bitmap = cpu_to_le32(value);
--	}
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ACTIVATE_CHANNEL, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= CHAN_STATE_ACTIVE_BITMAP_CMD_V12;
--
--		if (!has_raw_dsm_capa && cmd_ver < 8)
--			value &= ~ACTIVATE_5G2_IN_WW_MASK;
--
--		/* Since version 12, bits 5 and 6 are supported
--		 * regardless of this capability, By pass this masking
--		 * if firmware has capability of accepting raw DSM table.
--		 */
--		if (!has_raw_dsm_capa && cmd_ver < 12 &&
--		    !fw_has_capa(&fwrt->fw->ucode_capa,
--				 IWL_UCODE_TLV_CAPA_BIOS_OVERRIDE_UNII4_US_CA))
--			value &= CHAN_STATE_ACTIVE_BITMAP_CMD_V8;
--
--		cmd->chan_state_active_bitmap = cpu_to_le32(value);
--	}
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_6E, &value);
--	if (!ret)
--		cmd->oem_uhb_allow_bitmap = cpu_to_le32(value);
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_FORCE_DISABLE_CHANNELS, &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_FORCE_DISABLE_CHANNELS_ALLOWED_BITMAP;
--		cmd->force_disable_channels_bitmap = cpu_to_le32(value);
--	}
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENERGY_DETECTION_THRESHOLD,
--			       &value);
--	if (!ret) {
--		if (!has_raw_dsm_capa)
--			value &= DSM_EDT_ALLOWED_BITMAP;
--		cmd->edt_bitmap = cpu_to_le32(value);
--	}
--
--	ret = iwl_bios_get_wbem(fwrt, &value);
--	if (!ret)
--		cmd->oem_320mhz_allow_bitmap = cpu_to_le32(value);
--
--	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_11BE, &value);
--	if (!ret)
--		cmd->oem_11be_allow_bitmap = cpu_to_le32(value);
--
--	if (cmd->config_bitmap ||
--	    cmd->oem_uhb_allow_bitmap ||
--	    cmd->oem_11ax_allow_bitmap ||
--	    cmd->oem_unii4_allow_bitmap ||
--	    cmd->chan_state_active_bitmap ||
--	    cmd->force_disable_channels_bitmap ||
--	    cmd->edt_bitmap ||
--	    cmd->oem_320mhz_allow_bitmap ||
--	    cmd->oem_11be_allow_bitmap) {
--		IWL_DEBUG_RADIO(fwrt,
--				"sending LARI_CONFIG_CHANGE, config_bitmap=0x%x, oem_11ax_allow_bitmap=0x%x\n",
--				le32_to_cpu(cmd->config_bitmap),
--				le32_to_cpu(cmd->oem_11ax_allow_bitmap));
--		IWL_DEBUG_RADIO(fwrt,
--				"sending LARI_CONFIG_CHANGE, oem_unii4_allow_bitmap=0x%x, chan_state_active_bitmap=0x%x, cmd_ver=%d\n",
--				le32_to_cpu(cmd->oem_unii4_allow_bitmap),
--				le32_to_cpu(cmd->chan_state_active_bitmap),
--				cmd_ver);
--		IWL_DEBUG_RADIO(fwrt,
--				"sending LARI_CONFIG_CHANGE, oem_uhb_allow_bitmap=0x%x, force_disable_channels_bitmap=0x%x\n",
--				le32_to_cpu(cmd->oem_uhb_allow_bitmap),
--				le32_to_cpu(cmd->force_disable_channels_bitmap));
--		IWL_DEBUG_RADIO(fwrt,
--				"sending LARI_CONFIG_CHANGE, edt_bitmap=0x%x, oem_320mhz_allow_bitmap=0x%x\n",
--				le32_to_cpu(cmd->edt_bitmap),
--				le32_to_cpu(cmd->oem_320mhz_allow_bitmap));
--		IWL_DEBUG_RADIO(fwrt,
--				"sending LARI_CONFIG_CHANGE, oem_11be_allow_bitmap=0x%x\n",
--				le32_to_cpu(cmd->oem_11be_allow_bitmap));
--	} else {
--		return 1;
--	}
--
--	return 0;
--}
--IWL_EXPORT_SYMBOL(iwl_fill_lari_config);
--
- int iwl_bios_get_dsm(struct iwl_fw_runtime *fwrt, enum iwl_dsm_funcs func,
- 		     u32 *value)
+ /*
+- * This function receives a DSM function number, calculates its expected size
+- * according to Intel BIOS spec, and fills in the value in a 32-bit field.
++ * This function loads all the DSM functions, it checks the size and populates
++ * the cache with the values in a 32-bit field.
+  * In case the expected size is smaller than 32-bit, padding will be added.
+  */
+-int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
+-		     enum iwl_dsm_funcs func, u32 *value)
++static int iwl_acpi_load_dsm_values(struct iwl_fw_runtime *fwrt)
  {
---- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.h
-@@ -219,9 +219,6 @@ int iwl_bios_get_eckv(struct iwl_fw_runt
- int iwl_bios_get_wbem(struct iwl_fw_runtime *fwrt, u32 *value);
+-	size_t expected_size;
+-	u64 tmp;
++	u64 query_func_val;
+ 	int ret;
  
- __le32 iwl_get_lari_config_bitmap(struct iwl_fw_runtime *fwrt);
--int iwl_fill_lari_config(struct iwl_fw_runtime *fwrt,
--			 struct iwl_lari_config_change_cmd *cmd,
--			 size_t *cmd_size);
+ 	BUILD_BUG_ON(ARRAY_SIZE(acpi_dsm_size) != DSM_FUNC_NUM_FUNCS);
  
- int iwl_bios_get_dsm(struct iwl_fw_runtime *fwrt, enum iwl_dsm_funcs func,
- 		     u32 *value);
---- a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-@@ -1185,13 +1185,159 @@ static void iwl_mvm_tas_init(struct iwl_
- 		IWL_DEBUG_RADIO(mvm, "failed to send TAS_CONFIG (%d)\n", ret);
- }
+-	if (WARN_ON(func >= ARRAY_SIZE(acpi_dsm_size) || !func))
+-		return -EINVAL;
++	ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV,
++				       DSM_FUNC_QUERY,
++				       &iwl_guid, &query_func_val,
++				       acpi_dsm_size[DSM_FUNC_QUERY]);
  
-+static size_t iwl_mvm_get_lari_config_cmd_size(u8 cmd_ver)
-+{
-+	size_t cmd_size;
-+
-+	switch (cmd_ver) {
-+	case 12:
-+		cmd_size = sizeof(struct iwl_lari_config_change_cmd);
-+		break;
-+	case 8:
-+		cmd_size = sizeof(struct iwl_lari_config_change_cmd_v8);
-+		break;
-+	case 6:
-+		cmd_size = sizeof(struct iwl_lari_config_change_cmd_v6);
-+		break;
-+	default:
-+		cmd_size = sizeof(struct iwl_lari_config_change_cmd_v1);
-+		break;
+-	expected_size = acpi_dsm_size[func];
++	if (ret) {
++		IWL_DEBUG_RADIO(fwrt, "ACPI QUERY FUNC not valid: %d\n", ret);
++		return ret;
 +	}
-+	return cmd_size;
-+}
+ 
+-	/* Currently all ACPI DSMs are either 8-bit or 32-bit */
+-	if (expected_size != sizeof(u8) && expected_size != sizeof(u32))
+-		return -EOPNOTSUPP;
+-
+-	if (!fwrt->acpi_dsm_funcs_valid) {
+-		ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV,
+-					       DSM_FUNC_QUERY,
+-					       &iwl_guid, &tmp,
+-					       acpi_dsm_size[DSM_FUNC_QUERY]);
+-		if (ret) {
+-			/* always indicate BIT(0) to avoid re-reading */
+-			fwrt->acpi_dsm_funcs_valid = BIT(0);
+-			return ret;
++	IWL_DEBUG_RADIO(fwrt, "ACPI DSM validity bitmap 0x%x\n",
++			(u32)query_func_val);
 +
-+static int iwl_mvm_fill_lari_config(struct iwl_fw_runtime *fwrt,
-+				    struct iwl_lari_config_change_cmd *cmd,
-+				    size_t *cmd_size)
-+{
-+	int ret;
-+	u32 value;
-+	bool has_raw_dsm_capa = fw_has_capa(&fwrt->fw->ucode_capa,
-+					    IWL_UCODE_TLV_CAPA_FW_ACCEPTS_RAW_DSM_TABLE);
-+	u8 cmd_ver = iwl_fw_lookup_cmd_ver(fwrt->fw,
-+					   WIDE_ID(REGULATORY_AND_NVM_GROUP,
-+						   LARI_CONFIG_CHANGE), 1);
++	/* DSM_FUNC_QUERY is 0, start from 1 */
++	for (int func = 1; func < ARRAY_SIZE(fwrt->dsm_values); func++) {
++		size_t expected_size = acpi_dsm_size[func];
++		u64 tmp;
 +
-+	memset(cmd, 0, sizeof(*cmd));
-+	*cmd_size = iwl_mvm_get_lari_config_cmd_size(cmd_ver);
++		if (!(query_func_val & BIT(func))) {
++			IWL_DEBUG_RADIO(fwrt,
++					"ACPI DSM %d not indicated as valid\n",
++					func);
++			continue;
+ 		}
+ 
+-		IWL_DEBUG_RADIO(fwrt, "ACPI DSM validity bitmap 0x%x\n",
+-				(u32)tmp);
+-		/* always indicate BIT(0) to avoid re-reading */
+-		fwrt->acpi_dsm_funcs_valid = tmp | BIT(0);
++		/* This is an invalid function (5 for example) */
++		if (!expected_size)
++			continue;
 +
-+	cmd->config_bitmap = iwl_get_lari_config_bitmap(fwrt);
++		/* Currently all ACPI DSMs are either 8-bit or 32-bit */
++		if (expected_size != sizeof(u8) && expected_size != sizeof(u32))
++			continue;
 +
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_11AX_ENABLEMENT, &value);
-+	if (!ret) {
-+		if (!has_raw_dsm_capa)
-+			value &= DSM_11AX_ALLOW_BITMAP;
-+		cmd->oem_11ax_allow_bitmap = cpu_to_le32(value);
-+	}
++		ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV, func,
++					       &iwl_guid, &tmp, expected_size);
++		if (ret)
++			continue;
 +
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_UNII4_CHAN, &value);
-+	if (!ret) {
-+		if (!has_raw_dsm_capa)
-+			value &= DSM_UNII4_ALLOW_BITMAP;
-+
-+		/* Since version 12, bits 4 and 5 are supported
-+		 * regardless of this capability, By pass this masking
-+		 * if firmware has capability of accepting raw DSM table.
-+		 */
-+		if (!has_raw_dsm_capa && cmd_ver < 12 &&
-+		    !fw_has_capa(&fwrt->fw->ucode_capa,
-+				 IWL_UCODE_TLV_CAPA_BIOS_OVERRIDE_5G9_FOR_CA))
-+			value &= ~(DSM_VALUE_UNII4_CANADA_OVERRIDE_MSK |
-+				   DSM_VALUE_UNII4_CANADA_EN_MSK);
-+
-+		cmd->oem_unii4_allow_bitmap = cpu_to_le32(value);
-+	}
-+
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ACTIVATE_CHANNEL, &value);
-+	if (!ret) {
-+		if (!has_raw_dsm_capa)
-+			value &= CHAN_STATE_ACTIVE_BITMAP_CMD_V12;
-+
-+		if (!has_raw_dsm_capa && cmd_ver < 8)
-+			value &= ~ACTIVATE_5G2_IN_WW_MASK;
-+
-+		/* Since version 12, bits 5 and 6 are supported
-+		 * regardless of this capability, By pass this masking
-+		 * if firmware has capability of accepting raw DSM table.
-+		 */
-+		if (!has_raw_dsm_capa && cmd_ver < 12 &&
-+		    !fw_has_capa(&fwrt->fw->ucode_capa,
-+				 IWL_UCODE_TLV_CAPA_BIOS_OVERRIDE_UNII4_US_CA))
-+			value &= CHAN_STATE_ACTIVE_BITMAP_CMD_V8;
-+
-+		cmd->chan_state_active_bitmap = cpu_to_le32(value);
-+	}
-+
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_6E, &value);
-+	if (!ret)
-+		cmd->oem_uhb_allow_bitmap = cpu_to_le32(value);
-+
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_FORCE_DISABLE_CHANNELS, &value);
-+	if (!ret) {
-+		if (!has_raw_dsm_capa)
-+			value &= DSM_FORCE_DISABLE_CHANNELS_ALLOWED_BITMAP;
-+		cmd->force_disable_channels_bitmap = cpu_to_le32(value);
-+	}
-+
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENERGY_DETECTION_THRESHOLD,
-+			       &value);
-+	if (!ret) {
-+		if (!has_raw_dsm_capa)
-+			value &= DSM_EDT_ALLOWED_BITMAP;
-+		cmd->edt_bitmap = cpu_to_le32(value);
-+	}
-+
-+	ret = iwl_bios_get_wbem(fwrt, &value);
-+	if (!ret)
-+		cmd->oem_320mhz_allow_bitmap = cpu_to_le32(value);
-+
-+	ret = iwl_bios_get_dsm(fwrt, DSM_FUNC_ENABLE_11BE, &value);
-+	if (!ret)
-+		cmd->oem_11be_allow_bitmap = cpu_to_le32(value);
-+
-+	if (cmd->config_bitmap ||
-+	    cmd->oem_uhb_allow_bitmap ||
-+	    cmd->oem_11ax_allow_bitmap ||
-+	    cmd->oem_unii4_allow_bitmap ||
-+	    cmd->chan_state_active_bitmap ||
-+	    cmd->force_disable_channels_bitmap ||
-+	    cmd->edt_bitmap ||
-+	    cmd->oem_320mhz_allow_bitmap ||
-+	    cmd->oem_11be_allow_bitmap) {
-+		IWL_DEBUG_RADIO(fwrt,
-+				"sending LARI_CONFIG_CHANGE, config_bitmap=0x%x, oem_11ax_allow_bitmap=0x%x\n",
-+				le32_to_cpu(cmd->config_bitmap),
-+				le32_to_cpu(cmd->oem_11ax_allow_bitmap));
-+		IWL_DEBUG_RADIO(fwrt,
-+				"sending LARI_CONFIG_CHANGE, oem_unii4_allow_bitmap=0x%x, chan_state_active_bitmap=0x%x, cmd_ver=%d\n",
-+				le32_to_cpu(cmd->oem_unii4_allow_bitmap),
-+				le32_to_cpu(cmd->chan_state_active_bitmap),
-+				cmd_ver);
-+		IWL_DEBUG_RADIO(fwrt,
-+				"sending LARI_CONFIG_CHANGE, oem_uhb_allow_bitmap=0x%x, force_disable_channels_bitmap=0x%x\n",
-+				le32_to_cpu(cmd->oem_uhb_allow_bitmap),
-+				le32_to_cpu(cmd->force_disable_channels_bitmap));
-+		IWL_DEBUG_RADIO(fwrt,
-+				"sending LARI_CONFIG_CHANGE, edt_bitmap=0x%x, oem_320mhz_allow_bitmap=0x%x\n",
-+				le32_to_cpu(cmd->edt_bitmap),
-+				le32_to_cpu(cmd->oem_320mhz_allow_bitmap));
-+		IWL_DEBUG_RADIO(fwrt,
-+				"sending LARI_CONFIG_CHANGE, oem_11be_allow_bitmap=0x%x\n",
-+				le32_to_cpu(cmd->oem_11be_allow_bitmap));
-+	} else {
-+		return 1;
++		if ((expected_size == sizeof(u8) && tmp != (u8)tmp) ||
++		    (expected_size == sizeof(u32) && tmp != (u32)tmp))
++			IWL_DEBUG_RADIO(fwrt,
++					"DSM value overflows the expected size, truncating\n");
++		fwrt->dsm_values[func] = (u32)tmp;
++		fwrt->dsm_funcs_valid |= BIT(func);
 +	}
 +
 +	return 0;
 +}
 +
- static void iwl_mvm_lari_cfg(struct iwl_mvm *mvm)
- {
- 	struct iwl_lari_config_change_cmd cmd;
- 	size_t cmd_size;
- 	int ret;
++/*
++ * This function receives a DSM function number, calculates its expected size
++ * according to Intel BIOS spec, and fills in the value in a 32-bit field.
++ * In case the expected size is smaller than 32-bit, padding will be added.
++ */
++int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
++		     enum iwl_dsm_funcs func, u32 *value)
++{
++	if (!fwrt->dsm_funcs_valid) {
++		int ret = iwl_acpi_load_dsm_values(fwrt);
++
++		/*
++		 * Always set the valid bit for DSM_FUNC_QUERY so that even if
++		 * DSM_FUNC_QUERY returns 0 (no DSM function is valid), we will
++		 * still consider the cache as valid.
++		 */
++		fwrt->dsm_funcs_valid |= BIT(DSM_FUNC_QUERY);
++
++		if (ret)
++			return ret;
+ 	}
  
--	ret = iwl_fill_lari_config(&mvm->fwrt, &cmd, &cmd_size);
-+	ret = iwl_mvm_fill_lari_config(&mvm->fwrt, &cmd, &cmd_size);
- 	if (!ret) {
- 		ret = iwl_mvm_send_cmd_pdu(mvm,
- 					   WIDE_ID(REGULATORY_AND_NVM_GROUP,
+-	if (!(fwrt->acpi_dsm_funcs_valid & BIT(func))) {
++	BUILD_BUG_ON(ARRAY_SIZE(fwrt->dsm_values) != DSM_FUNC_NUM_FUNCS);
++	BUILD_BUG_ON(BITS_PER_TYPE(fwrt->dsm_funcs_valid) < DSM_FUNC_NUM_FUNCS);
++
++	if (WARN_ON(func >= ARRAY_SIZE(fwrt->dsm_values) || !func))
++		return -EINVAL;
++
++	if (!(fwrt->dsm_funcs_valid & BIT(func))) {
+ 		IWL_DEBUG_RADIO(fwrt, "ACPI DSM %d not indicated as valid\n",
+ 				func);
+ 		return -ENODATA;
+ 	}
+ 
+-	ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV, func,
+-				       &iwl_guid, &tmp, expected_size);
+-	if (ret)
+-		return ret;
+-
+-	if ((expected_size == sizeof(u8) && tmp != (u8)tmp) ||
+-	    (expected_size == sizeof(u32) && tmp != (u32)tmp))
+-		IWL_DEBUG_RADIO(fwrt,
+-				"DSM value overflows the expected size, truncating\n");
+-	*value = (u32)tmp;
++	*value = fwrt->dsm_values[func];
+ 
+ 	return 0;
+ }
+--- a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
+@@ -116,10 +116,14 @@ struct iwl_txf_iter_data {
+  * @phy_filters: specific phy filters as read from WPFC BIOS table
+  * @ppag_bios_rev: PPAG BIOS revision
+  * @ppag_bios_source: see &enum bios_source
+- * @acpi_dsm_funcs_valid: bitmap indicating which DSM values are valid,
++ * @dsm_funcs_valid: bitmap indicating which DSM values are valid,
+  *	zero (default initialization) means it hasn't been read yet,
+  *	and BIT(0) is set when it has since function 0 also has this
+- *	bitmap and is always supported
++ *	bitmap and is always supported.
++ *	If the bit is set for a specific function, then the corresponding
++ *	entry in &dsm_values is valid.
++ * @dsm_values: cache of the DSM values. The validity of each entry is
++ *	determined by &dsm_funcs_valid.
+  * @geo_enabled: WGDS table is present
+  * @geo_num_profiles: number of geo profiles
+  * @geo_rev: geo profiles table revision
+@@ -213,7 +217,8 @@ struct iwl_fw_runtime {
+ 	struct iwl_phy_specific_cfg phy_filters;
+ 
+ #ifdef CONFIG_ACPI
+-	u32 acpi_dsm_funcs_valid;
++	u32 dsm_funcs_valid;
++	u32 dsm_values[DSM_FUNC_NUM_FUNCS];
+ #endif
+ };
+ 
 
 
