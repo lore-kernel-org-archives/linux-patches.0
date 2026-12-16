@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433560;
-	b=clX+aJP6KnGVGvi8P0k/I6FZHVX3Hp1k47p044B4j622653C2MiZS8LU+kUel/W9J2+I
-	 MsYtJyDrgfxjdSdv6kM4q1DxmnUihlOjb6jsTcRQFQzk24QQFMIP8dv8nPN+Q+m1cibnB
-	 AN0azVDCfG5kgqdeDHb7IUCJu5BZmkEkUbvf2Tpv85I1Pxu7/EjvnJFKFF6Q9Y7/Hm7Qv
-	 bt1dL19OQl0IxiBr/mg1Y6mK/p64M/+BNwrWZn4Kd7W9tuEE+NpmSNf8S944wr0I/nn5d
-	 EO37k87xeI0vRrjHMO7ml33SiFwf3z2es3srXskEL1rW49Wu+gsCw3VgbWjitxdqV2Q==
+	t=1797433562;
+	b=zkj2AXMYg82JWEGwk/cmrQkQl0RYFnCRdqX+osGc4DggZc66N+Mv/Yw+HGjsCC6h0iyQ
+	 yJR/y8uRKU+GE8TU+63WEZF45/rfWZ/wenafakFF4UIedXuhNE0po2fMubC4Xj3ZRzDOP
+	 XXvfyonGGd+CCbKxw2J3YWTGM9OvNBCKeMhLA8ZXGTxXKil2I4FZIDqxfVFOAnQo6PJsh
+	 XEptjk8fIksPwQMMO6VWvtIRUWnAeL8993qHHBwMyR/QYdhm8nKG3+kM73uds2jUm5Y2g
+	 N+FEX6zlPp9tsGVefsjXAllhalFOAUknG5jtxZBrC2s6g71Qn+YHv0Om13yblTlNUCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433562;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IlRgDw70HPGPNJNEJdrHDY/Uqd9AI/Ok+Lo3RxqR//4=;
-	b=EZABbOFkt0sQ7CBWtL6IG25oR666MIXgeuCEZ6qcTg0HrhQ3a2Fb0cEt5nNeeIibcGdX
-	 YUptqt4BiqMLMt9l8lzVJX74XmyPGecitbuurNEJUggQSpT3gnGKRneo5dJoSq8oA9Xlw
-	 8Ul7HAcWdq7vfUBh8LMKBiPo6AHS5cYGzO8BSGrIzNUUyw1t7FZDuuxIyAdjOCYkRgjGO
-	 Mw16Jf9y1lF05MxQ/dl+nuBZq502KVqL/mZqfmRR95kDR6O5wR+566ei7vSTJhmPytShy
-	 X/oE2UhQp/k/kwgbzw3tfs7g45AohvTEYoybECSoV4pRlgAsSq8PjEr1vJQlA+du2lA==
+	bh=nH+5+YImNYczJl1ZAt3r46DjIyz5pTmwDdp23uSXjVk=;
+	b=zHwodN+C5X4LOiDDlQhyGfCK73C8IzRVnJY/UgZhQrDE2OKC2igvfhLtv0oBUshSwK5H
+	 qeRymDIBDu0v+GXllNtVn0cZa/Q+pLbSugNOT0s1w29uDc2Hf3jx9hemqXIaNxxT5smP1
+	 X7s4hKFW8rjjPZpo/JLOzdA8mwggrl/NM7R4HHxKUab/OO79nNxx6DYOCsvLXpZgfHUBm
+	 W2C/rpa8YwyYNDlg1FKQuCY3UZFvohXvNHCQPlpWcCSRkwxaIoRb8yzHxz1J2ErKn4Hz3
+	 jINCWzj7OyZZU6HUB5MZtEtAEzGOkkaGbMprNCfhr1aZWcQ4Cya6sn5t2x9FbShYapA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bm+NEPrN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wb3daVv+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CBE8606A31D;
-	Wed, 16 Dec 2026 15:06:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA15B606A31D;
+	Wed, 16 Dec 2026 15:06:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bm+NEPrN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607F21F00936;
-	Wed, 16 Dec 2026 15:05:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wb3daVv+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2959A1F00936;
+	Wed, 16 Dec 2026 15:06:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433559;
-	bh=IlRgDw70HPGPNJNEJdrHDY/Uqd9AI/Ok+Lo3RxqR//4=;
+	s=korg; t=1797433562;
+	bh=nH+5+YImNYczJl1ZAt3r46DjIyz5pTmwDdp23uSXjVk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bm+NEPrNX51TOR1dt8C0D1WfIL1ewzJny5+74/zAcugM9j6slY70DPWrKyaatXaLG
-	 Q+4MM1GflMJZ3bIOns5s4Az2iY3mg8nLMMzCHV5aZ+p186r3m0b+sZqIj+nja4CVCi
-	 LEDH1hXw4xh6ov0ljYSB/JPu3or1BXz1/wQRn50U=
+	b=Wb3daVv+5TotzhyTBYZuy8vKNSNwYxdSzhR4iiUfLf8e0+NzO33lI0dHw2VhTmaWj
+	 760CShqWImG4nsoN2RUcCR179KspoBbo/PWeOP6chlYqCGlX8ushf9DQ7eWmqYfGpS
+	 Pk/przcnFIh4QwXyoig44Mqen/WTfvSwi5Z1Wf+I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jacob Moroni <jmoroni@google.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Joas Antonio dos Santos <joasantonio108@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0197/1124] RDMA/irdma: Do not change mr->pd in driver during rereg_mr
-Date: Wed, 16 Dec 2026 15:38:58 +0100
-Message-ID: <20261216145347.470505283@linuxfoundation.org>
+Subject: [PATCH 7.3 0242/1124] Bluetooth: L2CAP: validate MPS and MTU in ECRED connection response
+Date: Wed, 16 Dec 2026 15:39:43 +0100
+Message-ID: <20261216145348.552081381@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,165 +68,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jacob Moroni <jmoroni@google.com>
+From: Joas Antonio dos Santos <joasantonio108@gmail.com>
 
-[ Upstream commit ab5389ccf8bcd312a620f974ef94c174067ac1c8 ]
+[ Upstream commit 1645edfa8c29e43239cca615cefcb19959d3aa36 ]
 
-Previously, IB_MR_REREG_PD would cause the driver to set
-iwmr->ibmr.pd to the new PD before reregistering with HW because
-irdma_hwreg_mr() retrieves the PD from there.
+l2cap_ecred_conn_rsp() stores the MTU and MPS from the peer without
+checking them against the minimums required for enhanced credit based
+channels.  The other LE and ECRED handlers (l2cap_le_connect_req(),
+l2cap_le_connect_rsp(), l2cap_ecred_conn_req(), l2cap_ecred_reconf_req())
+all reject values below the minimum.
 
-ib_uverbs_rereg_mr() only moves the PD usecnt from the old PD to
-the new one and updates mr->pd itself after the driver's
-rereg_user_mr() call succeeds.
+With an MPS below L2CAP_SDULEN_SIZE, the pdu_len computation in
+l2cap_segment_le_sdu() wraps:
 
-So, if the rereg_user_mr() call fails, the MR is left pointing at
-a PD that does not account for it while the old PD keeps the reference,
-which means the old PD can never be deallocated, while the new PD can
-be deallocated even though the MR still points at it.
+	pdu_len = chan->remote_mps - L2CAP_SDULEN_SIZE;
 
-Fix this by removing the PD update from the driver and just letting
-the core handle it. This required plumbing the PD as an argument
-through a few functions. This works because the core passes the
-PD unconditionally and provides the current PD if IB_MR_REREG_PD is
-not set.
+pdu_len is then clamped to the SDU length, which l2cap_chan_send() has
+already limited to chan->omtu, so nothing is over-allocated and there is
+no memory safety issue.  The result is that the whole SDU is sent as a
+single PDU, larger than the MPS the peer announced, and a channel is
+established with parameters the specification does not allow.
 
-Fixes: 5ac388db27c4 ("RDMA/irdma: Add support to re-register a memory region")
-Signed-off-by: Jacob Moroni <jmoroni@google.com>
-Link: https://patch.msgid.link/20261029135306.1372393-1-jmoroni@google.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Apply the same L2CAP_ECRED_MIN_MTU / L2CAP_ECRED_MIN_MPS checks that
+l2cap_ecred_conn_req() uses and drop the channel when the response
+carries smaller values.
+
+Found by LLM-assisted manual code review.
+
+Fixes: 15f02b910562 ("Bluetooth: L2CAP: Add initial code for Enhanced Credit Based Mode")
+Signed-off-by: Joas Antonio dos Santos <joasantonio108@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/irdma/verbs.c | 34 ++++++++++++-----------------
- 1 file changed, 14 insertions(+), 20 deletions(-)
+ net/bluetooth/l2cap_core.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/infiniband/hw/irdma/verbs.c b/drivers/infiniband/hw/irdma/verbs.c
-index cea890930206c..a99d89cc72e31 100644
---- a/drivers/infiniband/hw/irdma/verbs.c
-+++ b/drivers/infiniband/hw/irdma/verbs.c
-@@ -3340,14 +3340,14 @@ static int irdma_map_mr_sg(struct ib_mr *ibmr, struct scatterlist *sg,
-  * irdma_hwreg_mr - send cqp command for memory registration
-  * @iwdev: irdma device
-  * @iwmr: irdma mr pointer
-+ * @pd: protection domain to register the MR with
-  * @access: access for MR
-  */
- static int irdma_hwreg_mr(struct irdma_device *iwdev, struct irdma_mr *iwmr,
--			  u16 access)
-+			  struct ib_pd *pd, u16 access)
- {
- 	struct irdma_pbl *iwpbl = &iwmr->iwpbl;
- 	struct irdma_reg_ns_stag_info *stag_info;
--	struct ib_pd *pd = iwmr->ibmr.pd;
- 	struct irdma_pd *iwpd = to_iwpd(pd);
- 	struct irdma_pble_alloc *palloc = &iwpbl->pble_alloc;
- 	struct irdma_cqp_request *cqp_request;
-@@ -3401,8 +3401,8 @@ static int irdma_hwreg_mr(struct irdma_device *iwdev, struct irdma_mr *iwmr,
- 	return ret;
- }
+diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
+index 6eb919f943b49..77f10bc005f21 100644
+--- a/net/bluetooth/l2cap_core.c
++++ b/net/bluetooth/l2cap_core.c
+@@ -5584,6 +5584,16 @@ static inline int l2cap_ecred_conn_rsp(struct l2cap_conn *conn,
+ 				break;
+ 			}
  
--static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, int access,
--				      bool create_stag)
-+static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, struct ib_pd *pd,
-+				      int access, bool create_stag)
- {
- 	struct irdma_device *iwdev = to_iwdev(iwmr->ibmr.device);
- 	struct irdma_pbl *iwpbl = &iwmr->iwpbl;
-@@ -3447,7 +3447,7 @@ static int irdma_reg_user_mr_type_mem(struct irdma_mr *iwmr, int access,
- 		iwmr->ibmr.lkey = stag;
- 	}
- 
--	err = irdma_hwreg_mr(iwdev, iwmr, access);
-+	err = irdma_hwreg_mr(iwdev, iwmr, pd, access);
- 	if (err)
- 		goto err_hwreg;
- 
-@@ -3678,7 +3678,7 @@ static struct ib_mr *irdma_reg_user_mr(struct ib_pd *pd, u64 start, u64 len,
- 			goto error;
- 		break;
- 	case IRDMA_MEMREG_TYPE_MEM:
--		err = irdma_reg_user_mr_type_mem(iwmr, access, true);
-+		err = irdma_reg_user_mr_type_mem(iwmr, pd, access, true);
- 		if (err)
- 			goto error;
- 
-@@ -3758,7 +3758,7 @@ static struct ib_mr *irdma_reg_user_mr_dmabuf(struct ib_pd *pd, u64 start,
- 		goto err_release;
- 	}
- 
--	err = irdma_reg_user_mr_type_mem(iwmr, access, true);
-+	err = irdma_reg_user_mr_type_mem(iwmr, pd, access, true);
- 	if (err)
- 		goto err_iwmr;
- 
-@@ -3826,6 +3826,7 @@ static int irdma_hwdereg_mr(struct ib_mr *ib_mr)
- /*
-  * irdma_rereg_mr_trans - Re-register a user MR for a change translation.
-  * @iwmr: ptr of iwmr
-+ * @pd: protection domain to register the MR with
-  * @start: virtual start address
-  * @len: length of mr
-  * @virt: virtual address
-@@ -3833,11 +3834,10 @@ static int irdma_hwdereg_mr(struct ib_mr *ib_mr)
-  * Re-register a user memory region when a change translation is requested.
-  * Re-register a new region while reusing the stag from the original registration.
-  */
--static int irdma_rereg_mr_trans(struct irdma_mr *iwmr, u64 start, u64 len,
--				u64 virt)
-+static int irdma_rereg_mr_trans(struct irdma_mr *iwmr, struct ib_pd *pd,
-+				u64 start, u64 len, u64 virt)
- {
- 	struct irdma_pbl *iwpbl = &iwmr->iwpbl;
--	struct ib_pd *pd = iwmr->ibmr.pd;
- 	struct ib_umem *region;
- 	int err;
- 
-@@ -3847,11 +3847,10 @@ static int irdma_rereg_mr_trans(struct irdma_mr *iwmr, u64 start, u64 len,
- 
- 	iwmr->region = region;
- 	iwmr->ibmr.iova = virt;
--	iwmr->ibmr.pd = pd;
- 	iwmr->len = region->length;
- 	iwpbl->user_base = virt;
- 
--	err = irdma_reg_user_mr_type_mem(iwmr, iwmr->access, false);
-+	err = irdma_reg_user_mr_type_mem(iwmr, pd, iwmr->access, false);
- 	if (err)
- 		goto err;
- 
-@@ -3915,11 +3914,6 @@ static struct ib_mr *irdma_rereg_user_mr(struct ib_mr *ib_mr, int flags,
- 	if (flags & IB_MR_REREG_ACCESS)
- 		iwmr->access = new_access;
- 
--	if (flags & IB_MR_REREG_PD) {
--		iwmr->ibmr.pd = new_pd;
--		iwmr->ibmr.device = new_pd->device;
--	}
--
- 	if (flags & IB_MR_REREG_TRANS) {
- 		if (iwpbl->pbl_allocated) {
- 			irdma_free_pble(iwdev->rf->pble_rsrc,
-@@ -3932,9 +3926,9 @@ static struct ib_mr *irdma_rereg_user_mr(struct ib_mr *ib_mr, int flags,
- 			iwmr->region = NULL;
- 		}
- 
--		ret = irdma_rereg_mr_trans(iwmr, start, len, virt);
-+		ret = irdma_rereg_mr_trans(iwmr, new_pd, start, len, virt);
- 	} else {
--		ret = irdma_hwreg_mr(iwdev, iwmr, iwmr->access);
-+		ret = irdma_hwreg_mr(iwdev, iwmr, new_pd, iwmr->access);
- 	}
- 
- 	return ret ? ERR_PTR(ret) : NULL;
-@@ -3983,7 +3977,7 @@ struct ib_mr *irdma_reg_phys_mr(struct ib_pd *pd, u64 addr, u64 size, int access
- 	iwmr->pgaddrmem[0] = addr;
- 	iwmr->len = size;
- 	iwmr->page_size = SZ_4K;
--	ret = irdma_hwreg_mr(iwdev, iwmr, access);
-+	ret = irdma_hwreg_mr(iwdev, iwmr, pd, access);
- 	if (ret) {
- 		irdma_free_stag(iwdev, stag);
- 		goto err;
++			/*
++			 * Validate MPS and MTU per BT Core Spec
++			 * Vol 3 Part A Sec 10.2
++			 */
++			if (mtu < L2CAP_ECRED_MIN_MTU ||
++			    mps < L2CAP_ECRED_MIN_MPS) {
++				l2cap_chan_del(chan, ECONNREFUSED);
++				break;
++			}
++
+ 			chan->ident = 0;
+ 			chan->dcid = dcid;
+ 			chan->omtu = mtu;
 -- 
 2.53.0
 
