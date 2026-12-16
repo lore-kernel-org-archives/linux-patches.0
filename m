@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435498;
-	b=UwMmSYNoHruomYA20waJF6rRfHMVqS2EKMtUzHOYeNubSIVglHf69Q4qMgYmNxw5E6cq
-	 dz4CR3lWzFzsx9EWTzg3o4M6R2iKHZ/F72469OSNgrz5idS9EwpBrlq/X6zmbFs1ZXx+j
-	 5kXE0PG3WfQzhgEOPuAw0bLds3Tv6a2eYC7pUeMI4mUYJVrGr5m4Fq+y8sksrZWoa0O1n
-	 kn6ZM0IkgEC9ODIuNfuSRs1uh1tuLJIP/4c2IXHjzmXERGGnFbJS21/bbaplczsnbxl6W
-	 zMkuBgpNvR9zXsgWqiy8FXfhqOUvPV3d7AzHUEUDOkQViUa/hw8KK2jUpn2RDCofqZg==
+	t=1797435501;
+	b=drMFlX8R69hnXh5XB+J3jhbLfqSPwVZs4abO0sRiky1GxRn1YNx28xMi/Fh/pEcCoM5k
+	 rRjcWpsyfmUW5d2Cwf8rdZNNLasufASTVlHLG7NDpNlgzFTV0L4EFma4tXw5xE4/w4Sru
+	 Z0WvFaezXf2fPNS9MvJwclF1zydcERB/wPk0SFsW0THfEgHYsBUrnDvkiDgm+il70470Z
+	 U/mQxBl4T0Oo/TNJQCWBjz2APLKs5vgKNI1cNm0LhnvdoXTnpNDrXxs5WGEunwi5H5gpZ
+	 CJA8XEnDr8rWOTqNTKSKO8eE8Vb/5aE/bvVhR049VfmwLcpPawlmzWAGQlYVZOs0zIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435498;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435501;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x8ymVhLMb0iQ8ZvhCy7S6S/B1fIUP/F7xFdYp+SzIas=;
-	b=vD/nSu/fs5pYR2wHiX1yGpOnUZIOTnnAehqpUfDIgQ7Yayusqz+rRiu6J7qS64zieACL
-	 c4yA182GWVvAox1ccVYgc4jVm0aspthZCd1Fu8/Gzhh2SyBW5Yps6Jr4QyKGwB5CENQaU
-	 WEJpKlqQPbSSxZ61F8RNkE2ppajVGJz3S1zYW6i7A0fYUsyauCWuShbOjwJNexNEYHXua
-	 ZkqvcbbOasVJcv6SMnE0X212Y7lRGk7HvWAR0b/V58E8K7r2GG5dPKh8ZIvdIHqqPi7K/
-	 /L0iw7ZBoq2HpIYGe+CET7DDV/MiD9GvU39DGEGr6YOTe5ApWWeF8IC4lAAwjdiE7+g==
+	bh=MCQL/5Tv2RU20vtvDtt5uGDvRF7TskccJK5loCXw6ZA=;
+	b=N/CVxS8zq4/GSEWbTCvTpNUmmsfZPlkzPVIfZQaGQS+MqmiIgqDeKA/ycJBBkNef2A24
+	 yHtD2iV4fIU3Ar3oHbslFLk3Mm1YpIi2+LZpcCg3/14fN5h6hU9TE3+qRol3ppXuQuzCR
+	 ISVxeBkr+shKv6OOv/vZG27Ceh9MPpm2Wfz5E0tS8FnFQUmu4xifXyfwwPqJwoRjVMyAk
+	 P8GdI1tMFPQU33THF968MrECgOnSWv7KxtcPymp92bOTeqZFa7wa+4WatDQfys0iSgQ7N
+	 OTMRtTLFQPimgF3ViM96gbV9kdFjbB4wE+A3PBmwDu7SUVWEIhJvguM0qkWmzLzaTeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RADDM5ux;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cTLxt7HN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC271606A31D;
-	Wed, 16 Dec 2026 15:38:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55655606A31D;
+	Wed, 16 Dec 2026 15:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RADDM5ux
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC3C1F00936;
-	Wed, 16 Dec 2026 15:38:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cTLxt7HN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79691F00936;
+	Wed, 16 Dec 2026 15:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435498;
-	bh=x8ymVhLMb0iQ8ZvhCy7S6S/B1fIUP/F7xFdYp+SzIas=;
+	s=korg; t=1797435501;
+	bh=MCQL/5Tv2RU20vtvDtt5uGDvRF7TskccJK5loCXw6ZA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RADDM5uxLpWl37K3hkO2E7zLJG8u0pgp+WpKWFAjHQ3qcliO1Yn7E/pzpjbZiX2s2
-	 RN4HtekIjSmQiky5httxvzyATOX6aLWpHiwP9ZL0Z+414YNAp2MdvUeZrQC1f8maig
-	 8f9IiL5Un0Eov+qWfTEx7gs8stJUi2+yQp8l6BIU=
+	b=cTLxt7HN+Ox+MM8TxInUeKuDHTt530GZphS8bEy22FHFZs94684QRQuJzeWKXTAXJ
+	 ETXWKJdZalMN28duYEksZinTMATfEMvqZ5CmykxOK5UZJxoieymTz7D0NX5acQJTRP
+	 vzObbriNAS7Gt8xXBqQtqRy2q6X+mwvDbsejd85U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Kyle Farrell <kaf@nwlink.com>,
-	Neill Kapron <nkapron@google.com>
-Subject: [PATCH 7.3 0721/1124] usb: gadget: u_audio: dont exceed maxpacket when adding a residue frame
-Date: Wed, 16 Dec 2026 15:47:42 +0100
-Message-ID: <20261216145400.843495888@linuxfoundation.org>
+	Yaohan Li <shunsheng1218@gmail.com>
+Subject: [PATCH 7.3 0722/1124] usb: gadget: u_audio: call period elapsed under the stream lock
+Date: Wed, 16 Dec 2026 15:47:43 +0100
+Message-ID: <20261216145400.868167974@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,56 +67,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Farrell <kaf@nwlink.com>
+From: Yaohan Li <shunsheng1218@gmail.com>
 
-commit d14ac98f16a6bcb9d0b8ec49bfd39e4eef793c7d upstream.
+commit d16f1dbf64a44271f6d247148fd602299edb09c2 upstream.
 
-u_audio_iso_complete() clamps the base packet size to ep->maxpacket
-and accumulates fractional-frame residue in p_residue_mil. Once a
-whole frame has accumulated, it is appended to the packet without
-checking whether it fits within ep->maxpacket.
+u_audio_iso_complete() drops the substream stream lock before
+calling snd_pcm_period_elapsed(), which re-acquires it internally.
+Between the unlock and the re-acquire, a concurrent close can run
+through snd_pcm_drop(), finish the PCM release and free the runtime,
+leaving the period notification to dereference a freed runtime
+(runtime->fasync in snd_pcm_period_elapsed()).
 
-Only append the extra frame if it fits. Consume the accumulated
-residue whether or not the frame is sent, preventing it from growing
-when the additional frame cannot fit. When the frame fits, behavior
-is unchanged. Otherwise, the stream cannot sustain the requested
-sample rate.
+Keep the stream lock across the period notification and use
+snd_pcm_period_elapsed_under_stream_lock(), the API for exactly this
+caller-held-lock case, so the callback's runtime access happens
+inside a single locked section.
 
-For example, with 27 channels of 32-bit samples at 19200 Hz on a
-high-speed link with p_hs_bint=3, the required packet size of 1080
-bytes is capped at 1024. The base packet is 972 bytes, but appending
-a residue frame increases it to 1080 bytes, exceeding the allocated
-request buffer by 56 bytes.
+On final PCM release, snd_pcm_drop() takes the stream lock before
+runtime detachment: an in-flight completion holding that lock
+finishes before STOP can proceed.  The STOP trigger clears prm->ss,
+so subsequent callbacks do not enter the running PCM path.  Runtime
+detachment happens later and is not itself protected by the stream
+lock.  On the gadget side, u_audio_stop_*() dequeues the requests
+before the endpoint is freed.
 
-Fixes: 9bb87f168931 ("usb: gadget: f_uac2: send reasonably sized packets")
+KASAN reported the use-after-free in u_audio_iso_complete() on the
+unmodified kernel.  With the callback stalled inside the locked
+section while a concurrent close ran, no use-after-free was reported
+after this change.
+
+This issue was investigated and the fix was developed with AI
+assistance (ZCode/GLM-4).
+
+Fixes: 773e53d50e227 ("usb: gadget: u_audio: remove cached period bytes value")
 Cc: stable <stable@kernel.org>
-Link: https://lore.kernel.org/linux-usb/sashiko-outbox-174688@kernel.org/
-Signed-off-by: Kyle Farrell <kaf@nwlink.com>
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Link: https://patch.msgid.link/20261026231026.721536-1-kaf@nwlink.com
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Link: https://patch.msgid.link/20261105114309.970899-1-shunsheng1218@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/u_audio.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/usb/gadget/function/u_audio.c |    9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 --- a/drivers/usb/gadget/function/u_audio.c
 +++ b/drivers/usb/gadget/function/u_audio.c
-@@ -230,9 +230,13 @@ static void u_audio_iso_complete(struct
- 		do_div(div_result, uac->p_interval);
- 		do_div(div_result, 1000000);
- 		if ((unsigned int) div_result >= uac->p_framesize) {
--			req->length += uac->p_framesize;
-+			/* req->length is bounded by ep->maxpacket above. */
-+			if (uac->p_framesize <= ep->maxpacket - req->length) {
-+				req->length += uac->p_framesize;
-+				pr_debug("increased req length to %d\n", req->length);
-+			}
-+
- 			uac->p_residue_mil -= uac->p_framesize * p_interval_mil;
--			pr_debug("increased req length to %d\n", req->length);
- 		}
- 		pr_debug("remains uac->p_residue_mil %llu\n", uac->p_residue_mil);
+@@ -156,6 +156,7 @@ static void u_audio_iso_complete(struct
+ 	struct uac_rtd_params *prm = req->context;
+ 	struct snd_uac_chip *uac = prm->uac;
+ 	unsigned int frames, p_pktsize;
++	unsigned int period_bytes;
+ 	unsigned long long pitched_rate_mil, p_pktsize_residue_mil,
+ 			residue_frames_mil, div_result;
  
+@@ -271,10 +272,12 @@ static void u_audio_iso_complete(struct
+ 	/* update hw_ptr after data is copied to memory */
+ 	prm->hw_ptr = (hw_ptr + req->actual) % runtime->dma_bytes;
+ 	hw_ptr = prm->hw_ptr;
+-	snd_pcm_stream_unlock(substream);
++	period_bytes = snd_pcm_lib_period_bytes(substream);
++
++	if ((hw_ptr % period_bytes) < req->actual)
++		snd_pcm_period_elapsed_under_stream_lock(substream);
+ 
+-	if ((hw_ptr % snd_pcm_lib_period_bytes(substream)) < req->actual)
+-		snd_pcm_period_elapsed(substream);
++	snd_pcm_stream_unlock(substream);
+ 
+ exit:
+ 	if (usb_ep_queue(ep, req, GFP_ATOMIC))
 
 
