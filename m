@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433607;
-	b=zc3dQ+uxrTjg8ee58I1wnqFyoDg2uuoA28sA0wAq7sSvIBrNDfvpg8KAdbwNNOSRulno
-	 SBgEN027RyYeVQRw1ml0zUfMUFsCeLutQzvKrFGvnWhFPWS11TZYIQJtstO0BrzbZdHKp
-	 uDwo1VJmWZzbR700hYMRBeMyz9bWNij6AzrLq2MK2V6Pt4MU68LrvEPfLC/ClolgSaO1O
-	 6EazFmJB2vHeK+xm+5hvtFHjsSX9TrSqxi2F3Bbc+rrdo6LyEhZT8JI0QNBkI8HT+kROO
-	 /h+exzMEeAdpeUlEn8SbW7fGV8hBhhGcmdAyvPd1UB1iUCWZkFPgerBG5H9//mVSIVQ==
+	t=1797433610;
+	b=eUTUJ4LV3uV+podpJMLBYKH1KYrnXS9ULE9Ru3o+lqHrl8rOknSKy4oNnW3J68nc3L7j
+	 G3fU3o9spFi7cr0qTmWiDxh4jsHdcW9QXO+clsDmQ32zYpciWxCS3GhEO4bnui+561wvU
+	 i4Azv4PSUhQRSb0/OXC7Wcsjx8DuHEbv+5bw+HUryaJB1A3UK08blYX4v24tiWJYKGIsy
+	 MyeFskqQAAuueHFTpdIX0xN2lb8vT+1kqUg7qWL95E0y6RcG9BQe3qEgeIuX2N5UymDSn
+	 UPPWIRcfPnQosuR/OJ63iHtt0bVn+ADvQOA9dkDYSL6lRtKKiJ88STyFNzf/4P9Mgew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hLElWcEHrQ2YVSJSUaRK0K21M/xGfOrpj8L55HlJxpk=;
-	b=UPfHAECKncI/qReHoOFAdoofc/spA8+yhyWRkaxJootbQG+F7FJtO56tuk1R967VyHoU
-	 zEY1LGAoMIfMdBUCjvBZgqqxzwsRa4QSFeENEqRhBz4eY+AvNabjjIYeTJepU1wsHiLLX
-	 L5rGyvJ6QbgEJIAmfTt/3hfdbrwXrmGEjERfORkNu1N6KFGUk/9k2k20nk2jMjtoNec03
-	 svCB6FF2jjAsTuWbnZgd7iYTipwSfbIh8fdVKfTZ4Lw2vjyjwXOgqoRjdNJIPttstTlx7
-	 EoLWgJNG/8BOJWU2wS0gTqtt4/fya4aiYR1zqy9ytJdrPhW/x4fzDfH2cEBOjwuAdOQ==
+	bh=7YXeIyIKytheA+bUiz5Dkj32i+SLHF/3Zx1IgzJBGwY=;
+	b=xeUTw4GqfejtW8i9rmhyGnFD2lj8b0ms0b6O0TbW6FM1ztPJrxtbSndjwTMILWmXWsBp
+	 2gTEjYGVK/0NisYGYHTnOR8IWQvxujp4KfB4XTeTvfOZfzu8yKBzWFOIr0zqlvyXpCWUw
+	 OhDFaQsESmFMmtLhRyxCCaRfnOJRZxl6uQJLBLG9VulyiugKGQ1pQib3NqI4UhbrxQ5PT
+	 n1d8Nh8z6a8CpJEgMzAcp4vQfCwxA5Qas49NmM6nmfuwBaq8YjNvRNK1UdEVZadv/CWql
+	 TVOBmMU6+lUuk2Z7usMePF9dFj+cbVBdRgHI7PCEwtW9bbOlgCM577JwmKDbujcVmLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kHKWDues;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qdkgMaIq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ABD606A31D;
-	Wed, 16 Dec 2026 15:06:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FE45606A31D;
+	Wed, 16 Dec 2026 15:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kHKWDues
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C92901F01562;
-	Wed, 16 Dec 2026 15:06:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qdkgMaIq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927DF1F01562;
+	Wed, 16 Dec 2026 15:06:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433607;
-	bh=hLElWcEHrQ2YVSJSUaRK0K21M/xGfOrpj8L55HlJxpk=;
+	s=korg; t=1797433610;
+	bh=7YXeIyIKytheA+bUiz5Dkj32i+SLHF/3Zx1IgzJBGwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kHKWDuesqQ+LS+eLcCo+9kD+oPYM5A2PteSTGBjPMkaHEkXSQjcPVFlULaGZvPSwm
-	 yXo7rYL1Nagyj9MAriPgEPnJnvwGExKjBiAaNPYRcO9fNSw908t3z1TlopdR+kwmOY
-	 0iW5kovAYZK+tUFQ3iUml+dDs7tm6kGGH4ZvH52o=
+	b=qdkgMaIq44RQA/VK9lNWD69JN1kJY2+nMwTOaK//+RD+AVRqMAqS8PW0++aAL7SMm
+	 8b/7wksVrRMeMrcB3I4c11QZXgz0y8vKJI6jKA4l0rAzFr4eVgiIFVhtQq7HTsI+6u
+	 IcjsLUMAH9zOyUmd6y2xtLidmrMiPVj1lTU7/7pg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Ming Lei <tom.leiming@gmail.com>,
-	Caleb Sander Mateos <csander@purestorage.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0265/1124] ublk: validate all parameters for zoned devices
-Date: Wed, 16 Dec 2026 15:40:06 +0100
-Message-ID: <20261216145349.107455101@linuxfoundation.org>
+Subject: [PATCH 7.3 0266/1124] ipvs: update flags and seqs in backup server under lock
+Date: Wed, 16 Dec 2026 15:40:07 +0100
+Message-ID: <20261216145349.131196457@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,54 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 78c4f290e2637f8039e2124a174a24a341b38b1e ]
+[ Upstream commit f3aff3d80b5793dbec1ad4081e2f3bb40aff5fd3 ]
 
-ublk_validate_params() returns as soon as zoned parameters are valid,
-skipping the subsequent DMA alignment, segment and integrity checks.
-SET_PARAMS therefore accepts combinations that it rejects for a
-non-zoned device, including integrity parameters without UBLK_F_INTEGRITY.
-Invalid parameters may reach disk creation or advertise an integrity
-format that the server cannot access.
+Sashiko reports that we modify the conn flags and seq values in
+the backup server without holding cp->lock. The same is true for
+other fields such as state, old_state and timeout which are
+modified by protocols under lock.
 
-Continue checking the remaining parameter types after successful zoned
-validation. Preserve the zoned validator's errors and the requirement
-for zoned devices to supply zoned parameters.
+Extend the locked region in ip_vs_proc_conn() to update the
+fields atomically.
 
-Fixes: e84025d2a9cb ("ublk: add DMA alignment limit")
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Ming Lei <tom.leiming@gmail.com>
-Reviewed-by: Caleb Sander Mateos <csander@purestorage.com>
-Link: https://patch.msgid.link/20261115003349683IFDCSTYhPzQtBozUiO8qN@zte.com.cn
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/block/ublk_drv.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ net/netfilter/ipvs/ip_vs_sync.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
-index 1124e54d9cb0f..9a9b701e32ccb 100644
---- a/drivers/block/ublk_drv.c
-+++ b/drivers/block/ublk_drv.c
-@@ -1015,10 +1015,14 @@ static int ublk_validate_params(const struct ublk_device *ub)
- 	if (ub->params.types & UBLK_PARAM_TYPE_DEVT)
- 		return -EINVAL;
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index 9500fb2d6fbf0..4488ece311c13 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -867,6 +867,7 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 			    unsigned long timeout, __u32 fwmark,
+ 			    struct ip_vs_sync_conn_options *opt)
+ {
++	struct ip_vs_conn *cp_new = NULL;
+ 	struct ip_vs_dest *dest;
+ 	struct ip_vs_conn *cp;
  
--	if (ub->params.types & UBLK_PARAM_TYPE_ZONED)
--		return ublk_dev_param_zoned_validate(ub);
--	else if (ublk_dev_is_zoned(ub))
-+	if (ub->params.types & UBLK_PARAM_TYPE_ZONED) {
-+		int ret = ublk_dev_param_zoned_validate(ub);
-+
-+		if (ret)
-+			return ret;
-+	} else if (ublk_dev_is_zoned(ub)) {
- 		return -EINVAL;
-+	}
+@@ -927,9 +928,6 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		flags &= IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		flags |= cp->flags & ~IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		cp->flags = flags;
+-		spin_unlock_bh(&cp->lock);
+-		if (!dest)
+-			ip_vs_try_bind_dest(cp);
+ 	} else {
+ 		/*
+ 		 * Find the appropriate destination for the connection.
+@@ -956,6 +954,8 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		}
+ 		if (!(flags & IP_VS_CONN_F_TEMPLATE))
+ 			kfree(param->pe_data);
++		cp_new = cp;
++		spin_lock_bh(&cp->lock);
+ 	}
  
- 	if (ub->params.types & UBLK_PARAM_TYPE_DMA_ALIGN) {
- 		const struct ublk_param_dma_align *p = &ub->params.dma;
+ 	if (opt) {
+@@ -987,6 +987,9 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		else
+ 			cp->timeout = (3*60*HZ);
+ 	}
++	spin_unlock_bh(&cp->lock);
++	if (!dest && !cp_new)
++		ip_vs_try_bind_dest(cp);
+ 	ip_vs_conn_put(cp);
+ }
+ 
 -- 
 2.53.0
 
