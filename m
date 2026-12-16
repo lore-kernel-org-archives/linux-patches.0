@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441552;
-	b=4RjrU2HAL51BPFoU//ga4XilFg+2awA7NfYT+Eb1gE8+OatxQfLDR6V9ZmrGYXA9ltzh
-	 +BQgjz4NtA+mU8bdSRayAXzntlojCWFVcW2EXf+ak6eN2KG+hiCCSxkhC2b39kxlwGBaD
-	 dQrPX65kaoRCICWgMTgsgbzEUkHqbTMysBXziKgBbrMWtf2gW8ysGxQ+AZkleHgrLtHZc
-	 cU013a8yBohE6vkbMWMCfSHY/M5n7daA/yNW/o7G2WL9v+LeCG/hUKuoQU2kgU7zhDdKl
-	 5PYk5r/QaaP0p7GP7IUS/fm5uw1qZbgjtgCYwKKnpuU+fWUj9WQuGtsg0K5hjGcj6oQ==
+	t=1797441555;
+	b=Xd6EvLOxdo6qflMzYAO3PRGnL7PnOzXusr3g+daQv5GdVhAm/VFvyDUV2FBFnL/iaaRZ
+	 R3X+96thVe+vgJgBJrI/3jzRUHlxL9R7IKAlPeDi91KhPjBC+fsa/2iWVh5pHASugfVhP
+	 kenMALrkUva63VUpRXDygslqLuqIF03A3V+m7OJuVuTDvKvgwiePaBto3b6nNRlE8YU9h
+	 CNu35S80s3qmVw+SFReaWIcIl5QcQsR9yZnYBwNavHBJYrwbo1XIYfKUQRFBDowjdD5hF
+	 llOWTIDo5HTEeqQFukFFv7E3hs4tcL8zUztt1qSPPatuZetr84EfEgTPJ4+hv/LtnCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441552;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sNt7YPerdrVnfeRvOlLqDf3EuRxbI6US9ppXttb97eM=;
-	b=NlBZIgvgzAI+w97nbipKen127ulBWVpxZYm/Xa9wqPcwKowOiV/gjCloFNfsxZAs2/Jl
-	 zcm4msXCCvjI1d83QQSFFuT5aDUdbUbaBjST4vn+GnGBMAgbE6yddyEi5hqldAlpdJ+EI
-	 wfV9awD+8ZWMfGoxOzpn4LUdZcQjy2N/4yWvyo75IFcmIe3MuX/aO1IYMzLCOCy9PRh3t
-	 haeklCqdWKQ51+ZkUtv9GbTw7YTNz7Smo+FcPPXx9geF6wxYymVWppdJC0blB9k39aM/C
-	 W99gCleBOUYTmD+0pjv35xaDmi+/sPf6zJ+78/rCBZyI0LCNs3BQODe0lvA/OBunuaA==
+	bh=U3JeSyLFYY4M8EE5UQDCfnspynUImblNNmJwXQcvHY0=;
+	b=M88gDZJyaCrJSA/FPrJAJwz0ADi6b88QltCPEc3Zbvjw4H8T5MN0YCYpxGt0iI6l1NO5
+	 qFi3oiP5+GCiKLaVcJCbwd68cdX/sOIDBc8BJEGMlHWWDLTvacVXvS4xuF4NXhnoUT8vk
+	 /2vWb7gaz+67iK/3c64ZHoAMxbL6i5v0/bkuoipNhZqH1gO+2WRILM/3QIbpImNxfYW77
+	 nU3fXMgSlNiEfzdPVH7VnkvNvCOZdId4pxdBQY+6dPfXHKwuGZtXNsjdF+ZUtkTP3Gd+8
+	 xmKUWBLwQgpQHr8wNNy5jQisLxYRfcSObc7bDzrpLjgW7xYV3JxHqfYPMftX5chFMUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ+XV9J3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="rpcRIr/m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D462606A31D;
-	Wed, 16 Dec 2026 17:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8FB606A320;
+	Wed, 16 Dec 2026 17:19:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bQ+XV9J3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C28F41F01562;
-	Wed, 16 Dec 2026 17:19:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rpcRIr/m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B85A1F00936;
+	Wed, 16 Dec 2026 17:19:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441552;
-	bh=sNt7YPerdrVnfeRvOlLqDf3EuRxbI6US9ppXttb97eM=;
+	s=korg; t=1797441555;
+	bh=U3JeSyLFYY4M8EE5UQDCfnspynUImblNNmJwXQcvHY0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bQ+XV9J3ssjEACrP4UKvesDAL3tsK6eNRbZG8qStVU7kVLuv4cDdPeZ9eguYkCo3C
-	 KedofyWTtENVmFRMjEyHt4AzrXz8KlSZBNOdGlC/E8WdIJkTT0RbdruIW0/gtkr4EB
-	 l65CLzYD9R3KjO/3QFau70kMgdVqwoiSk6an8ck8=
+	b=rpcRIr/mBmUZmAMcqw7lMwPb+mFyLQ1ODnCtlXPYGwR1YxjC/cTGZfpyL/7sd3J+N
+	 Gi2/CGcNCstNty0Ar/DHbHcNdtY2pxldoqsdAlytTD9yPP1mc7MTswR1y0mfNMQkKL
+	 z68cnypAhDlV1OgUOcPqIvnLUbx/GYmQECZbFjwA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andrey Misiurov <amisiurov@cloudlinux.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 464/747] ieee802154: keep the original error after a netns rollback
-Date: Wed, 16 Dec 2026 15:48:54 +0100
-Message-ID: <20261216145318.605765333@linuxfoundation.org>
+	zhangchujun <zhangchujun@cmss.chinamobile.com>,
+	Ard Biesheuvel <ardb@kernel.org>
+Subject: [PATCH 6.12 429/747] efivarfs: fix off-by-one in efivar_validate() variable name matching
+Date: Wed, 16 Dec 2026 15:48:19 +0100
+Message-ID: <20261216145317.630721504@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,48 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrey Misiurov <amisiurov@cloudlinux.com>
+From: zhangchujun <zhangchujun@cmss.chinamobile.com>
 
-[ Upstream commit 006dfe9c1d686698e76c72872dac22d3962a9ece ]
+commit 044f27a852ba0658da793f9a45feb9474974674a upstream.
 
-cfg802154_switch_netns() moves all of a phy's netdevs into a new netns. If
-one move fails, it jumps to the errout label and moves the already-moved
-netdevs back to the old netns.
+efivar_validate() passes utf8_size + 1 to variable_matches(),
+including the terminating NUL in the name length. However,
+variable_matches() expects the number of non-NUL characters.
 
-That rollback loop overwrites the same 'err' variable with the result of
-each move-back. The move-backs succeed, so 'err' ends up 0 and the function
-returns 0 -- success -- even though nothing moved and the phy stayed in the
-old netns. nl802154_wpan_phy_netns() then tells userspace the move worked.
+As a result, exact-name entries in variable_validate[] fail to
+match, causing some variables to use the wrong validator or
+bypass their intended validation.
 
-Give the rollback loop its own 'err' so the original error survives and is
-returned.
-
-Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
-Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261120065750.3274661-1-amisiurov@cloudlinux.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
-[ sashal: Adjusted indentation and context for the rollback loop inside if (err) instead of under the errout label. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 630ba0cc7a6d ("efi: Fix out-of-bounds read in variable_matches()")
+Cc: stable@vger.kernel.org
+Signed-off-by: zhangchujun <zhangchujun@cmss.chinamobile.com>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ieee802154/core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/efivarfs/vars.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ieee802154/core.c b/net/ieee802154/core.c
-index edfbd57aebc2c..bda2ccca73f08 100644
---- a/net/ieee802154/core.c
-+++ b/net/ieee802154/core.c
-@@ -240,6 +240,8 @@ int cfg802154_switch_netns(struct cfg802154_registered_device *rdev,
- 		list_for_each_entry_continue_reverse(wpan_dev,
- 						     &rdev->wpan_dev_list,
- 						     list) {
-+			int err;
-+
- 			if (!wpan_dev->netdev)
- 				continue;
- 			wpan_dev->netdev->netns_immutable = false;
--- 
-2.53.0
-
+--- a/fs/efivarfs/vars.c
++++ b/fs/efivarfs/vars.c
+@@ -248,7 +248,7 @@ efivar_validate(efi_guid_t vendor, efi_c
+ 		if (efi_guidcmp(vendor, variable_validate[i].vendor))
+ 			continue;
+ 
+-		if (variable_matches(utf8_name, utf8_size+1, name, &match)) {
++		if (variable_matches(utf8_name, utf8_size, name, &match)) {
+ 			if (variable_validate[i].validate == NULL)
+ 				break;
+ 			kfree(utf8_name);
 
 
