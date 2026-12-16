@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434852;
-	b=OGzBgUhZraW6ZLKS8aFfPjqZQIU8yqPCteElacnUFXUapB/KLelv0TDdHRLBz2iJsCNP
-	 jy0PH5vkq4NvE0zkQRHSC8qa8sh15xDDz+THGJhYpvEocg/UBYvDoUAMXGRBOHy9RirFW
-	 z8zAwmgWH5j/BXQzzuc9pJOPvNGOWx3iLkqy7/K131x1JqO0nyUbYqMzkjBzBD+mSOoiV
-	 L/kQPUfjzYvyLsPdF5YRSLX/deEiyytRGBnyGe+MHZIQ6ady6eH7fo7Oh7dx21pqEY4gC
-	 iKlph3mOc57b06TIjDZZjy+ZydyhkKWOJofVTd/d2H43FL/JiCZ2z6j1xwH7E6oqVgQ==
+	t=1797434855;
+	b=2Q8qjvX8K5HzoVV93jGdltx4SlGU+NsdnPLK9WytfUr4CkcnuGUQ91oHy0FI00K+xoSY
+	 qO+vY1h36sZO89nazcxYVxL3UxLEhGEurS6eL0naR9B9QNBn9AXmjpDf3sBlBLpeMO9mC
+	 J67+6FS3ZtPbtN2Y+6vbWRr8B9W8OP2KiBvjagVUBjV0KzbUgBkfBL8sjSiPUugwrXOrY
+	 oPqoxLYvtoIzd0w6Jd0TS7K9P78nmzFq18yw+f+nHPC2Nd0QdVmx92m+jmYsNQ1F8Wu5i
+	 A8Phj00pMJ4DP9EBLbLHzQyCSFGMyj6lx13szdiKyTwg3TiLwE/eCdUTHy2qqF9CQJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434855;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c4NSCfGUHz008alJAffbthj/nACj9LVTBCKd62p6sRs=;
-	b=zhdBysh64TFbIJtQk8NRxtdU9ECg+9Vn1qCFIOnBPBHBCmis2C7JfJPtT9be6D4DuFkO
-	 qDo7ciu/QByo/1yzIQ9pubIftW1h+beXLR2M53HVse+1e5dJlX/BNro8ZJNUl/BiYPifH
-	 FHDljcSx08ewb7oyAt8tokJoZKMROtMml2GXMLpOfQvinKig58ai6Sv0v9sG3/y9sIBA3
-	 biIX6ZSArRa4v2Krhpf5Mzvdws+FPoIRWA029xjQyfHT6DYQ+MLQoEL/YWZBzpXZwN+rm
-	 8AU9vDQqEDTY4o6BZwt6ckSAAzBUE1gUP+DLmRl0tTA0eMHI53cRPKCFQExCQWdWnTA==
+	bh=NUmP7pknoXchYGXDAFJKBStEk2OCKEzncZ8zJdw0JIA=;
+	b=My9WGMDbnXxb4SeNrKdfRUbInXXtdcNN7VncNGd+K64yZkVvT9u+Ttw9NrovPLoyLjCl
+	 YDqzhLtaKzJIf4F2d24G3+MlNy6Wzk2814SW5H1Et21nOHykYsXf3yrT1i3aP8cC0V1EG
+	 af/TNDE4GUwHcVnywCbwkqqq9navBVHQ8iO0KK5gIZ+jKfOiC5qVsv2T2EZYWX3PUNqf1
+	 kXsFpx/owtBIgfwc3iSwY4Si4QHb4GziZG8IkB61I5l/8NL/ZNYCMwO7gFwV2AcPy6CAi
+	 biZV3MTiLExLtAf1cWkjypyWfrITeDai1VC8uDeihVmSQ0FWxLS1rlzo1xphaW8E3Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YETJi1zD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrO+dPL0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C8AF606A31D;
-	Wed, 16 Dec 2026 15:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E660606A31D;
+	Wed, 16 Dec 2026 15:27:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YETJi1zD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF4101F00936;
-	Wed, 16 Dec 2026 15:27:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrO+dPL0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935291F00936;
+	Wed, 16 Dec 2026 15:27:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434852;
-	bh=c4NSCfGUHz008alJAffbthj/nACj9LVTBCKd62p6sRs=;
+	s=korg; t=1797434855;
+	bh=NUmP7pknoXchYGXDAFJKBStEk2OCKEzncZ8zJdw0JIA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YETJi1zDLJty887C6ieSHpcuyrR38PBTufrE7Ya/djCU7Jb2iSROztNRXt1VTt9i6
-	 Rcplvi4enK6kRo7R2K2ygjl0gesiBAdFJkZF/wAaxxaw3y6GR7eGK4AfLrd1l+XEuF
-	 lauBxERxG27nI48eHu4FKxbu3a+2BGNs72p8SFAU=
+	b=RrO+dPL0l/HqbjVsiJ0i37Dt8uqqAHO8AAdgQF8e7E7pCJZ+MuLiuV6Uu2GvUPDHH
+	 R0WFYbtuCT1D2vJeQV+DlprtaM/QbnsEDlRwYTSAgI6+bLw1AT71X5rOvwUcGVEMc5
+	 XDztwwemrvsz0niZGBhJx60CS7688cwzDnCzh5J4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jingyi Sun <1045704958@qq.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>
-Subject: [PATCH 7.3 0454/1124] sched/pelt: Avoid 32-bit overflow in accumulate_sum()
-Date: Wed, 16 Dec 2026 15:43:15 +0100
-Message-ID: <20261216145353.821799321@linuxfoundation.org>
+	Jules Mercier <jules@les-mercier.fr>,
+	Peder Bergan <peder.bergan@gmail.com>,
+	Miguel Ojeda <ojeda@kernel.org>
+Subject: [PATCH 7.3 0455/1124] rust: bindgen: Preserve sched_statistics alignment
+Date: Wed, 16 Dec 2026 15:43:16 +0100
+Message-ID: <20261216145353.845857021@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,59 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jingyi Sun <1045704958@qq.com>
+From: Peder Bergan <peder.bergan@gmail.com>
 
-commit da4a6f99fd04a91f5e27b829668a726df8bbf376 upstream.
+commit db75368a8696a63ba83b56ad8420f1e2fe3b32a3 upstream.
 
-In accumulate_sum(), sa->load_sum and sa->runnable_sum are u64 fields,
-but both `load` and `runnable` are unsigned long and `contrib` is u32:
+With CONFIG_SCHEDSTATS disabled, struct sched_statistics is empty but
+still cache-line aligned. Bindgen omits the alignment of the empty
+type. Bindgen 0.73.2 also stopped forcing padding before over-aligned
+fields, so fields following stats can be misplaced in the generated
+task_struct. On the reported arm64 build, Rust Binder reads the wrong
+pointer via CurrentTask::mm() and rejects mmap() with -EINVAL.
 
-    sa->load_sum += load * contrib;
-    sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
+Make sched_statistics opaque so bindgen uses the C size and alignment.
+Rust has no callers that access the fields of this type.
 
-On 32-bit architectures, both right-hand expressions are evaluated in
-32-bit unsigned long before widening to u64:
-
-- For `runnable_sum`, `contrib` can reach LOAD_AVG_MAX (47742) and
-  SCHED_CAPACITY_SHIFT is 10. In update_hw_load_avg(), passing
-  capacity = 1024 overflows 32 bits as soon as contrib >= 4096 (~4 ms).
-  In __update_load_avg_cfs_rq(), h_nr_runnable >= 88 with saturated
-  contrib also overflows 32 bits.
-- For `load_sum`, on 32-bit kernels scale_load_down(w) is a no-op
-  (NICE_0_LOAD = 1024), so `load * contrib` overflows 32 bits with
-  >= 90 nice-0 tasks (or even two nice -20 tasks).
-
-Observed on QEMU ARM32 (multi_v7): calling accumulate_sum() with
-delta = 5 * 1024 (contrib = 4795), load = 1024, runnable = 1024
-produced sa->runnable_sum = 732954624 instead of 5027921920 (wrapped
-modulo 2^32). With the u64 cast, ARM32 matches ARM64 (5027921920).
-
-Cast `load` and `runnable` to u64 before multiplying and shifting so
-the intermediate arithmetic does not truncate on 32-bit kernels.
-
-Fixes: 9f68395333ad ("sched/pelt: Add a new runnable average signal")
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/tencent_27B5849FC2B8DFEA5E57F80B2DC14BA3410A@qq.com
+Reported-by: Jules Mercier <jules@les-mercier.fr>
+Closes: https://github.com/Rust-for-Linux/linux/issues/1269
+Link: https://github.com/rust-lang/rust-bindgen/issues/3549
+Tested-by: Jules Mercier <jules@les-mercier.fr>
+Cc: stable@vger.kernel.org # 6.12.x (Rust is pinned in older LTSs)
+Signed-off-by: Peder Bergan <peder.bergan@gmail.com>
+Link: https://patch.msgid.link/20261123-fix-schedstats-bindgen-layout-v3-1-ef7e83c32b42@gmail.com
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/pelt.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ rust/bindgen_parameters |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/kernel/sched/pelt.c
-+++ b/kernel/sched/pelt.c
-@@ -140,9 +140,9 @@ accumulate_sum(u64 delta, struct sched_a
- 	sa->period_contrib = delta;
+--- a/rust/bindgen_parameters
++++ b/rust/bindgen_parameters
+@@ -26,6 +26,12 @@
+ # warning. We don't need to peek into it anyway.
+ --opaque-type spinlock
  
- 	if (load)
--		sa->load_sum += load * contrib;
-+		sa->load_sum += (u64)load * contrib;
- 	if (runnable)
--		sa->runnable_sum += runnable * contrib << SCHED_CAPACITY_SHIFT;
-+		sa->runnable_sum += (u64)runnable * contrib << SCHED_CAPACITY_SHIFT;
- 	if (running)
- 		sa->util_sum += contrib << SCHED_CAPACITY_SHIFT;
- 
++# Bindgen omits the alignment of empty structs. Bindgen 0.73.2 also stopped
++# forcing padding before over-aligned fields, so following fields can be
++# misplaced. Making the types below opaque preserves their C alignment.
++# https://github.com/rust-lang/rust-bindgen/issues/3549
++--opaque-type sched_statistics
++
+ # enums that appear in indirect function calls should specify a cfi type
+ --newtype-enum fwctl_rpc_scope
+ --with-attribute-custom-enum=fwctl_rpc_scope='#[cfi_encoding="15fwctl_rpc_scope"]'
 
 
