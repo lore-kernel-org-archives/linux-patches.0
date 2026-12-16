@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444485;
-	b=Wmjfr4zrFrwjIs5XXATWtcSV87r+La/Tvw2Cpqm1B/rCbZGQSCHHi3A/Fnr2b4oyyoRc
-	 GLfwEKKF3eQpgcJ9emsye4f7rcOdDXbQgR7SRUsjd0J0awXl3ElDNVZy6zxm0vCH7vZI9
-	 XaqNt+UZ88zSlozQYo3cwzGuBV7273TQHM0UsMhcf+EqdDm+t85uWiDwbtq/eEKU6Jp3I
-	 YXq1ZMiymK9WXExyDYdOcYpF5+rMfttMXTpcAH+qxk8NkbOL8VixE45DGyRwddXNlqr2u
-	 3UdGdQQvrZwnPiT+xkDwVyI/AQ7sRf+2RlXo/zjdxgSB3ThbXM/UtvKFNlUKZF2nUNg==
+	t=1797444487;
+	b=NuEkVkw5i8OUiHoT2JykBFH3VXHahGbwlnRpgasBX1umrR1x9SKPGx2caVDB279e+ngJ
+	 IsCDTEJPOSdD7HWEXzMLJWBt2Cm9zsOwE3YnxINcpR5jOkB0U7JodquzE4YwzfIjFHKZ8
+	 bpGU/oGYreNkWytCzxEdVKiDtBP2MOMLWdywrdAGWQxeQ4F0NY5GuTD5FQzPFGoDhTggd
+	 baAgdHKfyyKN4RKP5rfZpdRiIkAvn4wl6js4x/ugHbjv+OgnIV4bpChiZ3wq3kl1pCFO0
+	 4Q65VBz6hgg6HhAjaikZqDDUXCwpuODzZYZ3XScAFSKSAM3UDMxpLzeicxZ6XWJCHnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CaK8Mfy/s9Q563x/BDMJ7mg2e3BTWv+Hhjx3MP5Fgc8=;
-	b=F1EIVoyHr1LHR9FxtRcgxNio3gVDp81XYCLwPZuX0NZKwfHDpGbIPTIkFDtev6K/KyMk
-	 ynNzGkcRkZCqfUyf+1esVuV6UT+BvA31jtchzd53aNPMk2/ELGrPudRCog23xSRyShxAF
-	 NO1wOdg3PU4fcV40kcVpk08pYBh2ca8Vn04Fr8T88Y7PtWcuUPPCiyv+Jck65qeWUG/rh
-	 GgneATV4hgr3aFe58nMwq8/X/HjAifvkNiis668+zC0sKa14FBNX4Zu8xKmcZsvEyeGmj
-	 YN5M7pEdb3XUJzArIRKWhHUSl+gQXHNkUjdPH1DBm1OY9gUD/OtjR8PF6NYCdqkt9Xw==
+	bh=FHNqku51NoKQdHOjlqIBetP/COR3MpT+Xj15NwbZSQU=;
+	b=nDExQrq4kLpsLvk7S+WRVUqDllT8Ttd4TazBZF6aSer3Bnl+g5N4yjTA4z7tFGiTjqdm
+	 CUn4AHP7+0Ftig+Nz6jLAA4d/Ci4XKXkKixYrHvCFV4N/FIrtHClMlfjS6Ae7AXyKohxE
+	 8Rv0JbrrQSkmU7Xmu65HJ7Sspfo/R0fnSYiL0zsma2tWn6o6jhAPQpFZmnaIoIx9WviTO
+	 m6KwTYpuvwh006vbEePpBSKXUJOga4kwuLPvjwnIUmieXl039bQOvjtBcuwpoYkrFAI6J
+	 vM3SyADF+7AtOqCXICcXgo+JEnwcjpztHZR2prqsfuwwNBC2sO9mv1Hb+0Q30W9uhgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x72kSfvq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7rMqVoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361E9606A68C;
-	Wed, 16 Dec 2026 18:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FF5606A332;
+	Wed, 16 Dec 2026 18:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x72kSfvq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 436D11F00936;
-	Wed, 16 Dec 2026 18:08:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7rMqVoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EF71F00936;
+	Wed, 16 Dec 2026 18:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444484;
-	bh=CaK8Mfy/s9Q563x/BDMJ7mg2e3BTWv+Hhjx3MP5Fgc8=;
+	s=korg; t=1797444487;
+	bh=FHNqku51NoKQdHOjlqIBetP/COR3MpT+Xj15NwbZSQU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x72kSfvqkSHbiJfzq+Okfm/j47rZGrsdUJ/aKy5LnHrP2Sj9ubhl58xGf1YMCbj/r
-	 iGfZUxxKrAtKJoa6q43JzUm0903PowwZy3cZZEZw0scWMxq3hcHxWX9X3z1oiI9ki3
-	 wlbAgBT4EzEUx/LGN4TycBm12TMr/u4D32DO09+s=
+	b=A7rMqVozj8GL+M1SaYMyWZdIPjsfSYPz9BtVhQX1j73C0fS4eu5A70cEvJ4O+aevD
+	 tSlHAN9/Ln42Ngc1GIirJJlmZLaUqxDMTV/M8qLScaQAa65EmlR9Cp7mMUzsiFmes2
+	 FkIZKvlykDNC13rBlyZHcNmBrG2gccpjxChR83gE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	James Sawyer <james@jamessawyer.co.uk>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 077/540] Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
-Date: Wed, 16 Dec 2026 15:45:34 +0100
-Message-ID: <20261216145248.232654134@linuxfoundation.org>
+Subject: [PATCH 6.1 119/540] ipv4: do not trust ICMP-locked PMTU while forwarding
+Date: Wed, 16 Dec 2026 15:46:16 +0100
+Message-ID: <20261216145249.310781218@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,108 +69,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: James Sawyer <james@jamessawyer.co.uk>
 
-[ Upstream commit 21139b3ac62ab1599d22e5b33cf571f9ea4193cf ]
+[ Upstream commit f3d14cc756d52b777940c60773c776e47d023154 ]
 
-hci_uart_unregister_device() frees the HCI device (hci_free_dev)
-before cancelling write_work via cancel_work_sync(). If write_work
-is executing concurrently on another CPU, it can access hu->hdev
-and write to hdev->stat after the memory has been freed.
+Commit f87c10a8aa1e ("ipv4: introduce ip_dst_mtu_maybe_forward and
+protect forwarding path against pmtu spoofing") made the forwarding
+path ignore path MTUs learned from ICMP, because they can be forged,
+and only honour an MTU the administrator locked on the route.
 
-Additionally, HCI_UART_PROTO_READY is not cleared until after
-cancel_work_sync, so the write_wakeup serdev callback can still
-schedule write_work via hci_uart_tx_wakeup() even after
-hci_free_dev has freed the device.
+Commit d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU <
+net.ipv4.route.min_pmtu") made ICMP-learned values below min_pmtu
+"locked" as well, so the host stops setting DF on its own packets, and
+switched ip_dst_mtu_maybe_forward() to ip_mtu_locked(). As a result the
+only learned PMTU that forwarding still trusts is a value below
+min_pmtu, which is the value an off-path attacker would pick.
 
-Fix this by mirroring the same ordering used in the tty/ldisc path
-(hci_uart_tty_close, hci_ldisc.c:565-593):
-1. Save the PROTO_READY state and clear it under the write lock so
-   a concurrent hci_uart_tx_wakeup() cannot re-schedule write_work
-2. Cancel write_work (no new work can be scheduled and no work is
-   in flight)
-3. Unregister the HCI device
-4. Close the protocol (may access hu->hdev and the serdev device)
-5. Close the serdev port (safe now that write_work is quiesced and
-   protocol is done)
-6. Free the HCI device
+One ICMP fragmentation-needed message sent to a router, quoting a UDP
+packet from the router to a destination D with an MTU below 552, makes
+the router clamp to 552 every DF packet it forwards to D, for 600 s,
+renewable. Hosts behind the router get frag-needed (mtu = 552) from
+their gateway, and DF traffic larger than that (for example QUIC, which
+needs 1200 bytes) to D fails; their TCP MSS to D drops to 500. No socket
+has to match the quoted packet: a quoted ICMP echo reply reaches
+ipv4_update_pmtu() through icmp_err(), and a quoted UDP packet does so
+through udp_err_update_exception().
 
-Also free any partially transmitted frame (hu->tx_skb) left over by
-write_work once the transmit path is quiesced, since hci_uart_close()
-would skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
+While forwarding, trust only the administrative lock again, in both
+places the helper tests it; the 576-byte clamp for gateway routes
+further down must not apply to an ICMP-induced lock either. Local
+traffic keeps the 2018 behaviour (no DF on its own packets).
 
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Reproduced on 7.0.0-43-generic (Ubuntu 26.04) with network namespaces:
+a NAT gateway with two inside hosts, an attacker that can reach only
+the gateway's public address and D, and UDP 1200-byte payloads with
+IP_PMTUDISC_DO and IP_PMTUDISC_PROBE from both inside hosts: 0 of 3
+delivered after one forged message with MTU 551 (3 runs); delivered
+after a forged MTU of 1000 (unlocked) and with net.ipv4.route.min_pmtu=68
+(the same value stored unlocked). Quoting an echo reply instead of UDP
+gave the same result. The same worked from an inside host against a
+gateway whose input policy trusts its LAN. An independent reproduction
+on a second VM with separately written scripts matched every case.
+
+Tested on v7.4-rc1 in QEMU with the same setup: unpatched, one forged
+MTU 551 left 0 of 3 DF datagrams delivered from each inside host; with
+this patch the exception is still stored ("mtu lock 552") but forwarded
+traffic is unaffected (3 of 3, ping -M do 1400 passes), and the
+router's own output still honours the stored PMTU. Built with W=1
+(ip_forward.o, ip_output.o) without warnings.
+
+The netfilter flowtable uses the same helper and is covered by this
+change. IPVS (dst_mtu() in ip_vs_xmit.c) and ipmr have their own MTU
+logic and are not changed here. A reproducer is available on request.
+
+This issue was found and the fix written with AI assistance.
+
+Fixes: d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU < net.ipv4.route.min_pmtu")
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f48573bbf0@jamessawyer.co.uk
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/hci_serdev.c | 46 +++++++++++++++++++++++++++++-----
- 1 file changed, 40 insertions(+), 6 deletions(-)
+ include/net/ip.h | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
-index 753343ca84895..33ccf87623ea9 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -395,20 +395,54 @@ EXPORT_SYMBOL_GPL(hci_uart_register_device_priv);
- void hci_uart_unregister_device(struct hci_uart *hu)
- {
- 	struct hci_dev *hdev = hu->hdev;
-+	bool proto_ready;
- 
-+	/* Wait for init_ready to finish to prevent registration races */
- 	cancel_work_sync(&hu->init_ready);
--	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--		hci_unregister_dev(hdev);
--	hci_free_dev(hdev);
- 
-+	proto_ready = test_bit(HCI_UART_PROTO_READY, &hu->flags);
-+	if (proto_ready) {
-+		/* Clear HCI_UART_PROTO_READY under the write lock so a
-+		 * concurrent hci_uart_tx_wakeup() cannot re-schedule
-+		 * write_work via the write_wakeup callback once the device
-+		 * is torn down.
-+		 */
-+		percpu_down_write(&hu->proto_lock);
-+		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-+		percpu_up_write(&hu->proto_lock);
-+	}
+diff --git a/include/net/ip.h b/include/net/ip.h
+index 11a8a0a331fc9..3ecfb91c59d26 100644
+--- a/include/net/ip.h
++++ b/include/net/ip.h
+@@ -462,13 +462,21 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
+ 	const struct net_device *dev;
+ 	unsigned int mtu, res;
+ 	struct net *net;
++	bool locked;
 +
-+	/* Unconditionally cancel write_work AFTER clearing PROTO_READY.
-+	 * This ensures that concurrent protocol timers cannot requeue
-+	 * write_work, permanently preventing double-free races and UAFs,
-+	 * and guarantees no write_work is in flight before the serdev
-+	 * device is closed.
++	/* While forwarding, trust only an administratively locked route
++	 * MTU. rt_mtu_locked is also set when an ICMP-learned PMTU is below
++	 * min_pmtu, and such ICMP messages can be forged off-path.
 +	 */
- 	cancel_work_sync(&hu->write_work);
++	locked = forwarding ? dst_metric_locked(dst, RTAX_MTU) :
++			      ip_mtu_locked(dst);
  
-+	/* Free any partially transmitted frame left over by write_work now
-+	 * that the transmit path is fully quiesced. hci_uart_close() would
-+	 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+	 */
-+	if (hu->tx_skb) {
-+		kfree_skb(hu->tx_skb);
-+		hu->tx_skb = NULL;
-+	}
-+
-+	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+		hci_unregister_dev(hdev);
-+
-+	/* Close the protocol before freeing hdev (intrinsically purges queues).
-+	 * Some protocol close handlers (e.g. qca_close) may still access the
-+	 * serdev device, so keep the serdev port open until this completes.
-+	 */
- 	hu->proto->close(hu);
+ 	rcu_read_lock();
  
--	if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
--		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-+	if (proto_ready)
- 		serdev_device_close(hu->serdev);
--	}
-+
-+	hci_free_dev(hdev);
-+
- 	percpu_free_rwsem(&hu->proto_lock);
- }
- EXPORT_SYMBOL_GPL(hci_uart_unregister_device);
+ 	dev = dst_dev_rcu(dst);
+ 	net = dev_net_rcu(dev);
+ 	if (READ_ONCE(net->ipv4.sysctl_ip_fwd_use_pmtu) ||
+-	    ip_mtu_locked(dst) ||
++	    locked ||
+ 	    !forwarding) {
+ 		mtu = rt->rt_pmtu;
+ 		if (mtu && time_before(jiffies, rt->dst.expires))
+@@ -482,7 +490,7 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
+ 
+ 	mtu = READ_ONCE(dev->mtu);
+ 
+-	if (unlikely(ip_mtu_locked(dst))) {
++	if (unlikely(locked)) {
+ 		if (rt->rt_uses_gateway && mtu > 576)
+ 			mtu = 576;
+ 	}
 -- 
 2.53.0
 
