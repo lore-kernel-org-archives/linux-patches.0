@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442023;
-	b=AvriwGNXv8XpmkDft1szJtr9osB3SpapAgZwxGqPA/O0LaHgJroqFx6uEsutEys3WUX8
-	 XbJGB/VaXAV7xYnNcLu9jw9dCIHKiy/EGcU0m44KsER5t5bazv5I0JG489xsXBPDdL7lr
-	 vnS5uX2rCriRqZXlnZD9E2tYCqmXmvIc2iCHGYzp78hGGDpzIu5m0TkB8Nz8dOmS4EE/w
-	 EHbt4W2epZ2oEO3d7SdzCAE3OykB3+BNp75MmJfeEQf1CpmUHdVwcMpXvw9SerqXUzCtr
-	 OHYPeN7fGPOz5+rG9DLYX331ejrkJ7jwIK7Z144sxYeYTFF/V10PrlVlLbDN+AxgWWQ==
+	t=1797442026;
+	b=zLttPW4H3pT+h1/ty49jBzg9n8umALA258s5yhnsW2+9cWyjQqnp6Y8Z6lHCzDwO9u+X
+	 NPpSp3LX952fBb0VQlITMva2cMnRpLH8iUs+E/Ts4gvoaG+tbbubyrROPl6Axo9PP4QJZ
+	 3KLxUJKibDii8jkhtPcvIkFG/2yt7NeHyYop1XHwqB3e5DWl4hLBbvTfaBT8PxYHoXH6M
+	 UpmEm3nTIwT+Idu1PXQuwwuQ+WgWOKT2mBSGhShOUP0QXnZkesbBp3HEIxbf3ipqK8eO8
+	 AnAEF2ZFcQjBjZ/O097jL8LWtBDAVPXJ70dYBwNoRQzSyhx17N3Kih8NMHC5dDhJeXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442026;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vt7uoyp/eAI1fToK6U0HYRS0p+qbZYAeR/IJDZwgRp0=;
-	b=qWTq2VTi0PSaOQLnbYiP+qDUaonWAcDdNamSQN7F0V2v12v4oEv/VWWg058LET2huBO2
-	 oIsvFYw0IVW4FSBTY4bUtKBIH3/eYvINORCkd7axO8zWaZcsERYSjBaTG1Mt75OUnXmdj
-	 UR+MMUerHsDWMiAHwBPCKCGjA7RCZiw9zilCwHSblj/DJmdQecybt0sXJbl/3bvVZ0/bh
-	 +gw7cQbf4v+oGiEzWNZYWTGDFK0e11eXheLPm7t4Yf0c3FZiHKT1ekutbCdy+KPkpEJyY
-	 Mxuajp/Y+kgcdHH+EzYhBvRh8FS07W0dwOLthpcavJFGQoN0hXQNItH0YAgJA9TzydA==
+	bh=CNMNBK2ngyWCGmrdoYsR8y4FDRF51+tntQUq9nFXznk=;
+	b=udc7T2D1hZT4VMcpRZyJ1+N3Igx6IeKrDiZD12gjPQUEttjrywIaoY1iS9lDNoiYz6n+
+	 9f4GYVGRfRFgjElr04hS0fhHH+D0ibE4b1bGlE8omTc0TCx4BgK+Ll+0xBuwavyvE3Ljh
+	 vJCZ6cLNF8d0YNq5jEgTQX0ffah+ZEGSgRHUF77F59Is3EEb37IATY3I8Dhg6kSaqT28l
+	 0RCphLTkpwNtup5IBPelPfUl7Zyzb7tuedSffaKDrcBONNyAQsehy6L994d2KBmriqsPE
+	 ANbxm4kB5//pIW1lqUYXj7on1zb/E2Z9Ne1TWL+COx3bKpZSqe8PEAkEDpYT04XL6LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KrFSVFtw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XXrP3SPN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B616F606A31D;
-	Wed, 16 Dec 2026 17:27:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80606606A31D;
+	Wed, 16 Dec 2026 17:27:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KrFSVFtw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15BE11F00936;
-	Wed, 16 Dec 2026 17:27:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XXrP3SPN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D41FD1F00936;
+	Wed, 16 Dec 2026 17:27:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442023;
-	bh=vt7uoyp/eAI1fToK6U0HYRS0p+qbZYAeR/IJDZwgRp0=;
+	s=korg; t=1797442026;
+	bh=CNMNBK2ngyWCGmrdoYsR8y4FDRF51+tntQUq9nFXznk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KrFSVFtwmdy75f8aBnUNfuunRvjZP3AY7onR1xDoJcMsAcI+IFbT7xyMD1PUw0Tnr
-	 JY6gSCNiJVsCAExGgZDX8P5iDg26OVOfVjZ6MCFz2MhqXA5sqCCWhM9ibpU+PtvuDj
-	 lxb2xzay+2u25qVvNVzxE14//mpkOhr21eqvnwI0=
+	b=XXrP3SPNz0iq94tEA8PbZHEvw1X3rWNHMoFufYnMxnKDnPKUhmlxjJBFuvRLUBEdq
+	 7ZnDrmKJn+GecxOCAAcPbHAzrzenL5tDqpwXy9cm9Oscoa+TdByYMgBewEJZAp21rW
+	 O2HswY+lZYxfBTL/GY0mT9ecV2DdmfL04+Sv2J7k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.12 595/747] mac802154: validate pinned interface before beacon transmission
-Date: Wed, 16 Dec 2026 15:51:05 +0100
-Message-ID: <20261216145321.677911632@linuxfoundation.org>
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.12 596/747] tap: clear the socket file pointer on release to fix a struct file UAF
+Date: Wed, 16 Dec 2026 15:51:06 +0100
+Message-ID: <20261216145321.701934377@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,104 +67,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-commit 95f8663344549635ca33a5c7448139378f912ee8 upstream.
+commit 602cf8a57e5b474e23240e5c86c800691cff07cd upstream.
 
-mac802154_beacon_worker() selects a beacon request under RCU and pins
-the corresponding netdev before dropping the read lock.  The transmit
-helper used to read the request again, so a concurrent interface switch
-could make it dereference an unpinned netdev.
+tap_open() stores the file in the socket embedded in the tap_queue,
+and nothing has ever cleared it when the file is released. As in tun,
+a frame written to the fd keeps the socket alive after close(), and
+sk->sk_socket->file then points to a freed struct file.
 
-Use the pinned wpan_dev throughout transmission.  Under RTNL, verify that
-the request still belongs to that interface and that the interface is
-running.  Build the beacon from the protected template while still
-holding RTNL, then hand it to the locked MLME transmit helper.  Free the
-skb only on errors before that handoff.
+A frame written to a macvtap device on top of a bridge reaches
+nfnetlink_queue with the tap socket attached, and NFQA_CFG_F_UID_GID
+makes it read file->f_cred through that pointer, a use-after-free:
 
-This closes the interface-switch use-after-free without transmitting
-through a stopped interface or leaking the skb on the stopped-device
-path.
+  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
+  Read of size 8 at addr ff1100000ff59a30 by task tap_nfqueue_uaf/272
 
-Fixes: 5f26a690e8ef ("mac802154: fix netdev use-after-free in beacon worker")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/179378621331.55520.8126896786309171541@stu.pku.edu.cn
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so
+once the freed memory has been reused for data the user controls, f_cred
+is an address of the user's choosing and the eight bytes stored there
+are returned: an arbitrary kernel memory read. This takes CAP_NET_ADMIN
+in the network namespace of the device and access to its /dev/tapN
+node, which is not world-accessible the way /dev/net/tun usually is.
+
+Fix this by clearing the pointer in tap_release(), as __sock_release()
+does for other sockets. vhost-net also uses the pointer, but only
+while it holds a reference to the file.
+
+Trees before v7.1 need the clear to be done under sk_callback_lock,
+which the netfilter readers still take there.
+
+Fixes: 501c774cb13c ("net/macvtap: add vhost support")
+Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261128174844.53113-3-juanagusnicco@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac802154/scan.c |   41 +++++++++++++++++++++++------------------
- 1 file changed, 23 insertions(+), 18 deletions(-)
+ drivers/net/tap.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/net/mac802154/scan.c
-+++ b/net/mac802154/scan.c
-@@ -354,35 +354,31 @@ static int mac802154_transmit_beacon(str
- 				     struct wpan_dev *wpan_dev)
+--- a/drivers/net/tap.c
++++ b/drivers/net/tap.c
+@@ -582,6 +582,8 @@ err:
+ static int tap_release(struct inode *inode, struct file *file)
  {
- 	struct cfg802154_beacon_request *beacon_req;
--	struct ieee802154_sub_if_data *sdata;
-+	struct ieee802154_sub_if_data *sdata =
-+		IEEE802154_WPAN_DEV_TO_SUB_IF(wpan_dev);
- 	struct sk_buff *skb;
- 	int ret;
- 
--	/* Update the sequence number */
--	local->beacon.mhr.seq = atomic_inc_return(&wpan_dev->bsn) & 0xFF;
--
- 	skb = alloc_skb(IEEE802154_BEACON_SKB_SZ, GFP_KERNEL);
- 	if (!skb)
- 		return -ENOBUFS;
- 
--	rcu_read_lock();
--	beacon_req = rcu_dereference(local->beacon_req);
--	if (unlikely(!beacon_req)) {
--		rcu_read_unlock();
--		kfree_skb(skb);
--		return -EINVAL;
-+	rtnl_lock();
-+	beacon_req = rtnl_dereference(local->beacon_req);
-+	if (unlikely(!beacon_req || beacon_req->wpan_dev != wpan_dev ||
-+		     !ieee802154_sdata_running(sdata) ||
-+		     !netif_running(sdata->dev))) {
-+		ret = -ECANCELED;
-+		goto out_free;
- 	}
- 
--	sdata = IEEE802154_WPAN_DEV_TO_SUB_IF(beacon_req->wpan_dev);
-+	/* Update the sequence number */
-+	local->beacon.mhr.seq = atomic_inc_return(&wpan_dev->bsn) & 0xFF;
- 	skb->dev = sdata->dev;
- 
--	rcu_read_unlock();
--
- 	ret = ieee802154_beacon_push(skb, &local->beacon);
--	if (ret) {
--		kfree_skb(skb);
--		return ret;
--	}
-+	if (ret)
-+		goto out_free;
- 
- 	/* Using the MLME transmission helper for sending beacons is a bit
- 	 * overkill because we do not really care about the final outcome.
-@@ -402,7 +398,16 @@ static int mac802154_transmit_beacon(str
- 	 * transmissions, wich anyway does not have a huge impact on the
- 	 * performances given the current design of the stack.
- 	 */
--	return ieee802154_mlme_tx(local, sdata, skb);
-+	ret = ieee802154_mlme_tx_locked(local, sdata, skb);
-+	rtnl_unlock();
+ 	struct tap_queue *q = file->private_data;
 +
-+	return ret;
-+
-+out_free:
-+	rtnl_unlock();
-+	kfree_skb(skb);
-+
-+	return ret;
++	WRITE_ONCE(q->sock.file, NULL);
+ 	tap_put_queue(q);
+ 	return 0;
  }
- 
- void mac802154_beacon_worker(struct work_struct *work)
 
 
