@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444922;
-	b=ZUIOKqfPiHq+BGM+MpcScJq/i1xfslDT8s/ONTCU2A7gKGBjTO1PtCa8Sx8HjdGkojX5
-	 ojZT7iE06aOZCJBYfSOWIIpnHNcf2vzUj6KDox2Va7SIsbFj3WzWHGQPz0z1hPXhjY4VG
-	 IGf+pflMmeChfbgJ1QfYDUytD94zmJdp0wgWuCxr7rLxCyYOVh5s/6QIIgXXULgLpDfg6
-	 xuFFGvC6YZPumnqtiXqt7smECYNxYJWivGclUlXn2gAxPLbEmjuFiCIQrpoAtRgelqOwj
-	 R+s740WV5AeTfO64VerxV6ELKkSpPblWKcJPaa45vU7EDQRk4MpdwYTcPCaw+wHsypw==
+	t=1797444925;
+	b=nDvF77jxsZXN2L45W8mrY5MSs8ijN7IFdQit/Brh9fv/lkyIf5YSXf6LU8oJWvR6Qo+F
+	 efB3g+uyHePuV+cHkxh8SmmVn04vgEkdSCqcVnqI30oEscX0ZkDL7glmtFveB1IfIjEzA
+	 a+3l+bfDgPLSaNDgKaJGSdDaHGkX80AfvXaDW1sF5kHLJaU1QygonRau0eYIoPqGUPIcN
+	 ztAAzls6K8Xg9ZksDed00H+XCMTJcSUJUt1Mn5SuldE/CRmNvAIf/u0GiKC/ugMuXmPZa
+	 10dzMLoWLaFIAUZFI6KXCPH7IzKrEDjALimPVZLMv8a8qZCTfAaFvqn75n14waAjh4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444925;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=okYk6nnjW8jABzQrR1lrVOHncahgFwhXR7KqPg3haCI=;
-	b=y9uIaaiDuOyDHkGRw3NYfhHX1tiZLNjTGzDSm+1cKjwPqpHPfLZGEN3QQkg3LMUcGnv+
-	 HbSSqZllSMpwC5YilWpGG+eyb0pZ5DHBrL2qlQcWLUk+NodqqIBQ0IA/cwve+LF2I6OYD
-	 /pTAQu/l3sqnwi9VjORlkstvDxyT2Dtc+SGClFWFoJD833gwfO9MlHpRt+fOw9sIC//iR
-	 MpSraP8wDlqc0ZtYA+6403o9FkRjb7PO50F/LsLBbtfcrKyNUhKoe5gZmQLfxXBh+BmfY
-	 hcYIKClk5aizoXsl9QV9tmPGlZAKzVkSOYztHJWMo9zYGx0CYZmITsMhVf4QCSHAXXw==
+	bh=TPobb7vZTBmSN4KAR0dg+LT/Gq542kGPX7oI7B0epYc=;
+	b=wmNoLIxgFQbS215D+fnIx6A73Ut+2VP1k46O/qHScXkPexLpo2gXEaAA2kRRJUOTrrpZ
+	 iDEcQ+072q9CjXH5/BD4ODlfIceIFpy2zRs0mN+SGeX3DCBe7WNjWEa3x8JQxnF/EqUHV
+	 et8hmJmqlDeZ0AdjXo6cpxQ/JrOl08WTXEc/Nur1mMvCFXcnJ7BD53u4Np7LR8f8Z78Dt
+	 QC6GSrf7oITyXUxkXwIJeZRMxJktwae6TsrKYPQ8WE5rXgYHWu2V/9nicgFYbOJfeWcwn
+	 AGQ3+3Ivix5Fw1+oM3jJF0pSK+0QHy//9b4jJXFsYsHyzZXfOPupYEhEBRsDZ3enRXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8LUfzfn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NhwYRGGk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 119C0606A32D;
-	Wed, 16 Dec 2026 18:15:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D68606A329;
+	Wed, 16 Dec 2026 18:15:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e8LUfzfn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659761F00936;
-	Wed, 16 Dec 2026 18:15:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NhwYRGGk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4667F1F00936;
+	Wed, 16 Dec 2026 18:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444921;
-	bh=okYk6nnjW8jABzQrR1lrVOHncahgFwhXR7KqPg3haCI=;
+	s=korg; t=1797444924;
+	bh=TPobb7vZTBmSN4KAR0dg+LT/Gq542kGPX7oI7B0epYc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e8LUfzfnmWe6tM9OgU3uhJt+p2YOPaeSjHBpd1/oF/74qSV/FQNbORPJCDFdxejvG
-	 2ltaGRTH8yh681KEGm0atuYLEukO8onYdKn6SyjprZyz3kZqoBfUyP+eOT8tJGg2+b
-	 Q9yJ3JomKChjJjTvwKAV292fKs53c4Ae0f5dPJks=
+	b=NhwYRGGkXly22bLV8h7K24JVwUOLI+7AMPM7p7XeyLC6q07Fz2Kknf4C9ly65fy+6
+	 nwExmaUXAPaILcriPQXVj1v6P/Ct15R3EkohOhbyZhQKNuWHALf2sLIyZLTT7DQWzd
+	 v51PH6j2i/F3oUn3UU5D0PksdeQJh7OQwinznF54=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 277/540] ALSA: pcm: Prohibit linking from/to OSS substream
-Date: Wed, 16 Dec 2026 15:48:54 +0100
-Message-ID: <20261216145253.847734344@linuxfoundation.org>
+Subject: [PATCH 6.1 278/540] ALSA: pcm: Prohibit buffer (re-)allocation/free during mmap
+Date: Wed, 16 Dec 2026 15:48:55 +0100
+Message-ID: <20261216145253.871433641@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,31 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Takashi Iwai <tiwai@suse.de>
 
-commit 38d4c914df0b5511274ce68271d4bb736052012b upstream.
+commit d568a121a63aa81b0f1aeecde1c0c09a97261278 upstream.
 
-The linked PCM is provided only for ALSA-native substreams.  Since OSS
-emulation layer has exceptions and complications, we should avoid
-mixing with OSS substream.  For more safety, add a sanity check to
-snd_pcm_link() and prune the OSS substreams.
+It's not right to (re-)allocate or free the PCM buffer while it's
+still being mapped.  Add sanity checks in snd_pcm_lib_malloc_pages()
+and *_free_pages() helpers for more safety.
 
-Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261203113501.1222374-1-tiwai@suse.de
+Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
+Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Cc: stable@vger.kernel.org
+Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261203113424.1222171-4-tiwai@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/pcm_native.c |    2 ++
- 1 file changed, 2 insertions(+)
+ sound/core/pcm_memory.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -2327,6 +2327,8 @@ static int snd_pcm_link(struct snd_pcm_s
- 	    substream->runtime->state != substream1->runtime->state ||
- 	    substream->pcm->nonatomic != substream1->pcm->nonatomic)
- 		return -EBADFD;
-+	if (is_oss_stream(substream) || is_oss_stream(substream1))
+--- a/sound/core/pcm_memory.c
++++ b/sound/core/pcm_memory.c
+@@ -429,6 +429,9 @@ int snd_pcm_lib_malloc_pages(struct snd_
+ 	runtime = substream->runtime;
+ 	card = substream->pcm->card;
+ 
++	if (atomic_read(&substream->mmap_count))
 +		return -EBADFD;
- 	if (snd_pcm_stream_linked(substream1))
- 		return -EALREADY;
++
+ 	if (runtime->dma_buffer_p) {
+ 		/* perphaps, we might free the large DMA memory region
+ 		   to save some space here, but the actual solution
+@@ -486,6 +489,8 @@ int snd_pcm_lib_free_pages(struct snd_pc
+ 	runtime = substream->runtime;
+ 	if (runtime->dma_area == NULL)
+ 		return 0;
++	if (atomic_read(&substream->mmap_count))
++		return -EBADFD;
+ 	if (runtime->dma_buffer_p != &substream->dma_buffer) {
+ 		struct snd_card *card = substream->pcm->card;
  
 
 
