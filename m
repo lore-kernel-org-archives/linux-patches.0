@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444592;
-	b=ALIJe+NFnW0fjJIu+0ng8A+nQS0P4QStr8FVuwN6tt90IdG30jCmLq3hK8IbmlZJq44p
-	 62sbYq2PSEvWpzN7+0d1qBhAONV/DWWLpVgsAkV1YYtP4VNQxSQwGughzQN4W63EbuPmK
-	 LmXDMzkpQ6p+K56yN2lxmaZmdvKWiAzcXrD33Ksm5mBcUErYkVz8pYJy80cul52EKk/Ff
-	 MoeS5s7Mhbjcalh0w4Fm5vY8fUWntbloCga25AKFgQTzJAcpMN5/IBJlf0wDe8iWeOrV/
-	 5rEOxXk/IjtprAbns/ot5SBTfbCdtCwWlrVjX9nAqVONxQ46UOqKX2hb5Jyhh3Qe3fA==
+	t=1797444595;
+	b=X+Q/e7k6Ya3vPVwVRiMv7JCiKiMy0/3cldXVQVoO0BoKhaByRCKO3X6y8uxfwjPC9Yn3
+	 nQkA/3+UIAeF7j30FI2jW+xPbGWHusVd3wWRx50BIdj+RRVRkjigITuONHq+i4T4P6YBX
+	 sRwo/fhiHCYg8k5BbomQR2hT/68LDDvS7wDuOvjlWIOCq5l+SCtjOsL7OfFwRktE428vl
+	 tzla1lgi3FWYMBrOG9SN3KfyR+gIRUpuXKWLFmDdrzWMSSinYbfDalVHzPb8cjnxwr3xH
+	 KmeQN7XmB/VFgzMH/AKPmazuNn9kYRV99HYtusIDpmAqwgEIe9eUmVYZxvN2EqPzCig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444595;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sWRHixCpGt9RYpKBxlGXEsvtAfUmtC/leZF6UkTrSoQ=;
-	b=mSlumfq8ye5kc6cyd0326rd52/lXVKEN7jGXhCwQX6L0QX5iDah0nReJL52D3HmLeJer
-	 p8wXVZzRlL0/+0PQrDzvIuhJSZpVLnUb1vn89Y1T+lBKUon8+Myo/G7v31J3GH/IKTb5r
-	 j/hBz6xVGUAZ94WRmVUNqI3YcjNjGL8wVxOcC63xdQgfFwjqlM88kFH4E+1E13juqc2xj
-	 37wF+IAw3h/tS1FCzbCOcGQAirVuV1mUwUYsgmSTpooYKqE6+iWLKNFcsImTiIrj7DKh7
-	 HjzhxsBbIxlJ+bcBCWHaizLGdF9Og4OZUpbOL3rprLZzD/fGVaEFjBW7J1PoisqVOwA==
+	bh=YTN3iYlvLSQuuFgHxFJnWhM9wpxunKtApIzskrRJyjE=;
+	b=XToA+Ovnbg3MNfLHD5c3daC8urrFEYx412UsKiEbJvsM6L+drVgF5DrbyuiPRHZTSUC4
+	 fS1FGobgAwV6u6d42IRIDnr472LZFP9sHBzilOLS3Gf0WU/FFHp9oe8fJV274AaK+momw
+	 34+YIY7wq1eYkjpO9R2qQSINMSc/tsBrSSp3z3RNO7afE2UrU46MM1nxLzpWdCY6RHGVJ
+	 QNH0qdPUF05H4fiVLXymrCWYL3xRewz9ui7u0TKXhKocBpYRCGwLpD5rqG19L/jTnVq1A
+	 VkffSR7oKpxtA0SwI0eyQ/gP/ow6+aGq0/PfqDGzBgkun3UKBckdXYgt4nY61/QGsDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="I/bXhYjA";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hc7Uppyp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95ACF606A332;
-	Wed, 16 Dec 2026 18:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79F10606A32E;
+	Wed, 16 Dec 2026 18:09:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I/bXhYjA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E46931F00936;
-	Wed, 16 Dec 2026 18:09:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hc7Uppyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C62AC1F00936;
+	Wed, 16 Dec 2026 18:09:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444592;
-	bh=sWRHixCpGt9RYpKBxlGXEsvtAfUmtC/leZF6UkTrSoQ=;
+	s=korg; t=1797444595;
+	bh=YTN3iYlvLSQuuFgHxFJnWhM9wpxunKtApIzskrRJyjE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I/bXhYjAt0xdaK5uMbEXlxkI0cOOmvxfbhfOuKN4wq12Zpf1dhdmncDejXflYehh/
-	 mRB+yyeu88xqzNxlSLUKINOWytU2b+q88kmj6dkNlxRiDQHDbj8K17Ij/YiF39it3/
-	 odY0MVdKYs/QrOl7H+qJV3nWLKH2b9IY9MSAJ9Xc=
+	b=hc7Uppyp3ZrzaPLGvc1e5aRErJK6d9abkhE6ZYQ2vQWsR5QEvWyBsWL3CPICxCd+l
+	 oxDeBuUw3jlXAlAaIp+IBl9PFrJgEkdDLxAWObGU4RgcXivrOy0nYT+LjzBw7yGBiu
+	 7KIJavi9fux82JYNxJhYWLmOtdMRNQyZhpP5Zokg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Joe Damato <joe@dama.to>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 125/540] bnxt_en: check HWRM response if completion never arrives
-Date: Wed, 16 Dec 2026 15:46:22 +0100
-Message-ID: <20261216145249.492596476@linuxfoundation.org>
+Subject: [PATCH 6.1 126/540] gpio: Use device_get_match_data()
+Date: Wed, 16 Dec 2026 15:46:23 +0100
+Message-ID: <20261216145249.537648882@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,98 +68,122 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Joe Damato <joe@dama.to>
+From: Rob Herring <robh@kernel.org>
 
-[ Upstream commit bb47ec7f8e18b0d505cdf9d10ef3aeefa73a5537 ]
+[ Upstream commit 03a975cbcfcd0b3da32a0d55da7d20e7bfdd1827 ]
 
-When HWRM_RING_FREE is sent over a completion ring, __hwrm_send() waits
-for NAPI to consume the completion and gives up if it never arrives,
-without looking at the response.
+Use preferred device_get_match_data() instead of of_match_device() to
+get the driver match data. With this, adjust the includes to explicitly
+include the correct headers.
 
-If a completion is not posted within the timeout, check the response
-before giving up. If resp_len is set, the sequence id matches, and the
-valid byte is set then the firmware completed the command and only the
-notification was lost. The firmware stops DMA for the ring before it
-writes the response. Fall through to the normal error_code handling in
-that case.
-
-This check runs only after the full command timeout. A response that is
-still being written reads a zero valid byte, so the command is still
-treated as failed. The rest of the response is read only after the valid
-byte has been seen.
-
-Log the response state on both paths so there is more data when this rare
-event occurs.
-
-Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
-Signed-off-by: Joe Damato <joe@dama.to>
-Link: https://patch.msgid.link/20261202185628.847699-3-joe@dama.to
-Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Rob Herring <robh@kernel.org>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
+Stable-dep-of: 8b666b6a7c6e ("gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../net/ethernet/broadcom/bnxt/bnxt_hwrm.c    | 47 +++++++++++++++++--
- 1 file changed, 43 insertions(+), 4 deletions(-)
+ drivers/gpio/gpio-davinci.c |  9 +++------
+ drivers/gpio/gpio-mmio.c    |  4 ++--
+ drivers/gpio/gpio-mvebu.c   | 10 +++-------
+ 3 files changed, 8 insertions(+), 15 deletions(-)
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-index 7a4e08b5a8c1b..784edb3f9d4cb 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt_hwrm.c
-@@ -580,11 +580,50 @@ static int __hwrm_send(struct bnxt *bp, struct bnxt_hwrm_ctx *ctx)
- 		}
+diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
+index 8154371d67ef4..3464f94b4219f 100644
+--- a/drivers/gpio/gpio-davinci.c
++++ b/drivers/gpio/gpio-davinci.c
+@@ -16,10 +16,10 @@
+ #include <linux/irqdomain.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+-#include <linux/of_device.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/platform_data/gpio-davinci.h>
++#include <linux/property.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/spinlock.h>
+ #include <linux/pm_runtime.h>
+@@ -497,7 +497,6 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 	struct davinci_gpio_platform_data *pdata = dev->platform_data;
+ 	struct davinci_gpio_regs __iomem *g;
+ 	struct irq_domain	*irq_domain = NULL;
+-	const struct of_device_id *match;
+ 	struct irq_chip *irq_chip;
+ 	struct davinci_gpio_irq_data *irqdata;
+ 	gpio_get_irq_chip_cb_t gpio_get_irq_chip;
+@@ -506,10 +505,8 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
+ 	 * Use davinci_gpio_get_irq_chip by default to handle non DT cases
+ 	 */
+ 	gpio_get_irq_chip = davinci_gpio_get_irq_chip;
+-	match = of_match_device(of_match_ptr(davinci_gpio_ids),
+-				dev);
+-	if (match)
+-		gpio_get_irq_chip = (gpio_get_irq_chip_cb_t)match->data;
++	if (dev->of_node)
++		gpio_get_irq_chip = (gpio_get_irq_chip_cb_t)device_get_match_data(dev);
  
- 		if (READ_ONCE(token->state) != BNXT_HWRM_COMPLETE) {
--			hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
--				 req_type);
--			goto exit;
-+			__le16 resp_seq_id;
-+			u8 valid_byte = 0;
-+
-+			/* Only HWRM_RING_FREE checks the response here. The
-+			 * other users of a completion ring depend on the
-+			 * completion itself: the IRQ self test, and
-+			 * HWRM_RING_RESET, which reuses the ring. A cancelled
-+			 * wait means the device is being torn down.
-+			 */
-+			if (req_type != HWRM_RING_FREE ||
-+			    READ_ONCE(token->state) == BNXT_HWRM_CANCELLED) {
-+				hwrm_err(bp, ctx, "Resp cmpl intr err msg: 0x%x\n",
-+					 req_type);
-+				goto exit;
-+			}
-+
-+			/* The completion was not delivered, but the firmware
-+			 * may still have freed the ring. Check the response
-+			 * before giving up and log the state.
-+			 */
-+			resp_seq_id = READ_ONCE(ctx->resp->seq_id);
-+			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
-+			if (len && resp_seq_id == ctx->req->seq_id)
-+				valid_byte = READ_ONCE(*((u8 *)ctx->resp + len - 1));
-+
-+			if (!valid_byte) {
-+				hwrm_err(bp, ctx,
-+					 "Resp cmpl intr err msg: 0x%x len:%d seq:0x%x/0x%x\n",
-+					 req_type, len,
-+					 le16_to_cpu(resp_seq_id),
-+					 le16_to_cpu(ctx->req->seq_id));
-+				goto exit;
-+			}
-+
-+			/* Read the rest of the response after the valid byte */
-+			dma_rmb();
-+			if (!(ctx->flags & BNXT_HWRM_CTX_SILENT))
-+				netdev_warn(bp->dev,
-+					    "Resp cmpl intr not delivered, msg: 0x%x completed anyway (len:%d valid:0x%x err:0x%x)\n",
-+					    req_type, len, valid_byte,
-+					    le16_to_cpu(ctx->resp->error_code));
-+		} else {
-+			len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
- 		}
--		len = le16_to_cpu(READ_ONCE(ctx->resp->resp_len));
- 		valid = ((u8 *)ctx->resp) + len - 1;
- 	} else {
- 		__le16 seen_out_of_seq = ctx->req->seq_id; /* will never see */
+ 	ngpio = pdata->ngpio;
+ 
+diff --git a/drivers/gpio/gpio-mmio.c b/drivers/gpio/gpio-mmio.c
+index d9dff3dc92ae5..209d4d18be7c1 100644
+--- a/drivers/gpio/gpio-mmio.c
++++ b/drivers/gpio/gpio-mmio.c
+@@ -56,9 +56,9 @@ o        `                     ~~~~\___/~~~~    ` controller in FPGA is ,.`
+ #include <linux/slab.h>
+ #include <linux/bitops.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/mod_devicetable.h>
+ #include <linux/of.h>
+-#include <linux/of_device.h>
+ 
+ static void bgpio_write8(void __iomem *reg, unsigned long data)
+ {
+@@ -695,7 +695,7 @@ static struct bgpio_pdata *bgpio_parse_dt(struct platform_device *pdev,
+ {
+ 	struct bgpio_pdata *pdata;
+ 
+-	if (!of_match_device(bgpio_of_match, &pdev->dev))
++	if (!pdev->dev.of_node)
+ 		return NULL;
+ 
+ 	pdata = devm_kzalloc(&pdev->dev, sizeof(struct bgpio_pdata),
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index f691702affffc..67dc9044fcaef 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -42,9 +42,10 @@
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/irqdomain.h>
+ #include <linux/mfd/syscon.h>
+-#include <linux/of_device.h>
++#include <linux/of.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
++#include <linux/property.h>
+ #include <linux/pwm.h>
+ #include <linux/regmap.h>
+ #include <linux/slab.h>
+@@ -1160,7 +1161,6 @@ static void mvebu_gpio_remove_irq_domain(void *data)
+ static int mvebu_gpio_probe(struct platform_device *pdev)
+ {
+ 	struct mvebu_gpio_chip *mvchip;
+-	const struct of_device_id *match;
+ 	struct device_node *np = pdev->dev.of_node;
+ 	struct irq_chip_generic *gc;
+ 	struct irq_chip_type *ct;
+@@ -1170,11 +1170,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
+ 	int i, cpu, id;
+ 	int err;
+ 
+-	match = of_match_device(mvebu_gpio_of_match, &pdev->dev);
+-	if (match)
+-		soc_variant = (unsigned long) match->data;
+-	else
+-		soc_variant = MVEBU_GPIO_SOC_VARIANT_ORION;
++	soc_variant = (unsigned long)device_get_match_data(&pdev->dev);
+ 
+ 	/* Some gpio controllers do not provide irq support */
+ 	err = platform_irq_count(pdev);
 -- 
 2.53.0
 
