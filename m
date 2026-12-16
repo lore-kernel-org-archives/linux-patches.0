@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433085;
-	b=r9GhIJFeDb0iOfMim1+k2h/H6CwmLxq01XWgd+P6uGasQarK3/7zye8E7FOybCh+OVCJ
-	 tfAX8XIsyVQD2znEVjGHzATiVbjfkRhvvUmYPVl/3oA6n8OrgaABwlKBYZbtNQDdOCUPs
-	 iwLRycrQVpz/gS1cRl8GPPO+GiLh8zgHfY6ptmC2oHHQvdPSmTpj9v3qfRF4R/SkoB9qV
-	 rs9zT8bi6RnPJ7fWapmLbRenDWpxvBYfNlQqqP2DplDZReKNAmtpUPWpArklL63yHc8uE
-	 sH3PZ0ecM0gVOlpjUB7qciGdVK/XkEjx3E40uAW0f2R+CjC09Dtg6ydUNkfBXIBZp4Q==
+	t=1797433088;
+	b=Ku+p3lxdaUUorsCmaXynF9n80yWUBF7h1HDvB7D4wq19DJlgd8B0VM9q9HXCyqfi0Fk0
+	 I0x4aoTqJKbbPb2flvgev/vKpL7/J8CQ/O6lte50H6gaocvB5YMwBfmKFTCfAYg+3+vRT
+	 LM035QY418g+w8lNeBMUJ/WnXbj1popA44n/HTytiAojKFjkBigYX+ZLObPC4tR3gwt21
+	 WuuhhOdvKhyyddr/jyPVxYtPvtgVUBHiCg2sS3cxoteiNdiYerN2+NRw180U7Mq+Owt/9
+	 EmfblU/jyD7IbHwC/BEuWzESpzj2iGf4mnSZsncoRbK62lYORJsiTt4yjCE7ut1mumg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c7V2IG/SYRl7gi3cpiYycHI+BJ0NNMih107pWR8Je8A=;
-	b=vZnD/lAz0AGKl0B0qe5+HiOHOPwYSY3gFE/rWK7AEvt42Pjac1PC5t4WTOPikfrqJ9CZ
-	 RNQID7OYkTVprnIAg9GQhMSIo3ke+JPTXZ0S36n3yhACRwe4AecAEDhGbzGdfvRq+w5kg
-	 9PPIHch31J6kGlMw31VWT42s0XhKvsezKZDmtBGLYvCHYIJSIE/kejL3jA54nHuas3jd2
-	 wr3h7dBaH0mzHebXFzEQ6gSdsw6vi6p7HDGiCV3+r3mLYPn+ePAnkcI23B/hgzann7Tn/
-	 94jiy9P3wRI/r5nt02c0zck7Ye+3V1LWz8T3UbXuwcThNfnYU87WzWgFFTNCQ2R562w==
+	bh=QGviYLZTdWzdhzURN+pj5iC1jTGvbYETNX++e0NFYHU=;
+	b=XTHmzclsBUB5JiEcVkqgaFRozEzDars1nX9RDBBDyKoG/qonhlhPUmjNr/01gvCURtc3
+	 iQ3Y5e/b5M6m8k7Z8B7Xw5IT4Wm7oFt7PiPW0mNPI87mKQ0Bb8bxhbpDWv7YHPNJiNZax
+	 hoLp/E6eCbrTdynClpZ7gOoQNRBnPPuF6U1QXktqS6FhOeZ7FbK4/Sb/hMHzk+z+LlNCG
+	 UCNpnJmUCJ04jUue0gxxS+KjLcxxpnanqpdiU47GukeV3W3OtMZzdk1bTU2d+sCZL64jY
+	 UE/spWSFrs04ff5DUYPOnpJo0LbGiz+1A74wS7FrwTHfGTnbRRw3o9zVrTyI+KUC4Rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gkf2QR1L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFAibn2J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944B5606A333;
-	Wed, 16 Dec 2026 14:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40846606A322;
+	Wed, 16 Dec 2026 14:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gkf2QR1L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46041F01565;
-	Wed, 16 Dec 2026 14:58:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFAibn2J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BE6E1F00936;
+	Wed, 16 Dec 2026 14:58:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433085;
-	bh=c7V2IG/SYRl7gi3cpiYycHI+BJ0NNMih107pWR8Je8A=;
+	s=korg; t=1797433088;
+	bh=QGviYLZTdWzdhzURN+pj5iC1jTGvbYETNX++e0NFYHU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gkf2QR1L/dsVuoIeen7l7mlf8DXLeDmNVlnrd41xcP5htYblhOb5h9+tGwTClOwN+
-	 6B4tcC9pVc2abibQZCzdTFxcmOt3KuVDXwykx58k7TAZv0JhIxd+UkRJEfxD+ciWKJ
-	 MOwezsUld05JMQnL5ayQKwQ6csV9pzMS5o57MH0A=
+	b=eFAibn2Jh9XZz38QWGlxDmq+NkaVPlr7r2DCMXGPXJuzkWWuqd+aAvnXgTy9KVaAi
+	 3eEAWEZnx1vz1YuiBcw1up45MrzvpwBvJCa3xzNmW9Auiy3lmgjW5a2E6VusHPRC+M
+	 A5edYzsWP0U+fdzmjahf7rEV7ZmzdWWGNHSB4D9M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Felix Fietkau <nbd@nbd.name>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0040/1124] s390/kdump: Write protect the crash kernel memory by its virtual address
-Date: Wed, 16 Dec 2026 15:36:21 +0100
-Message-ID: <20261216145343.695552663@linuxfoundation.org>
+Subject: [PATCH 7.3 0031/1124] wifi: mac80211: release monitor channels on suspend
+Date: Wed, 16 Dec 2026 15:36:12 +0100
+Message-ID: <20261216145343.478346202@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,54 +69,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+From: Felix Fietkau <nbd@nbd.name>
 
-[ Upstream commit a07bc01bec2337151166442b15047b8861c4b23e ]
+[ Upstream commit 884b6cb3464827b411b59362e026a63c72274ab5 ]
 
-crash_protect_pages() passes crashk_res.start to set_memory_ro() and
-set_memory_rw(). That is a physical address. Since the identity mapping
-may start above zero, it is not the address of the crash kernel memory
-in the kernel page tables.
+A monitor with its own channel keeps its channel context across
+suspend, which triggers the warning in __ieee80211_suspend() about
+remaining channel contexts.
 
-With CONFIG_RANDOMIZE_IDENTITY_BASE the page table walk finds no mapping
-at that address and fails. The error is ignored, and the crash kernel
-memory stays writable after "kexec -p" loads it.
+Release the channel on suspend and acquire it again on resume, like for
+the virtual monitor.
 
-Use the identity mapping address of the crash kernel memory.
-
-Fixes: c98d2ecae08f ("s390/mm: Uncouple physical vs virtual address spaces")
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Fixes: 9d40f7e32774 ("wifi: mac80211: add flag to opt out of virtual monitor support")
+Signed-off-by: Felix Fietkau <nbd@nbd.name>
+Tested-by: Devin Wittmayer <lucid_duck@justthetip.ca>
+Link: https://patch.msgid.link/20261110185436.2015505-2-nbd@nbd.name
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/s390/kernel/machine_kexec.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ net/mac80211/pm.c   |  2 ++
+ net/mac80211/util.c | 26 ++++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+)
 
-diff --git a/arch/s390/kernel/machine_kexec.c b/arch/s390/kernel/machine_kexec.c
-index baeb3dcfc1c8b..20ea3018462fa 100644
---- a/arch/s390/kernel/machine_kexec.c
-+++ b/arch/s390/kernel/machine_kexec.c
-@@ -151,15 +151,16 @@ void crash_free_reserved_phys_range(unsigned long begin, unsigned long end)
- 
- static void crash_protect_pages(int protect)
- {
--	unsigned long size;
-+	unsigned long addr, size;
- 
- 	if (!crashk_res.end)
- 		return;
-+	addr = (unsigned long)__va(crashk_res.start);
- 	size = resource_size(&crashk_res);
- 	if (protect)
--		set_memory_ro(crashk_res.start, size >> PAGE_SHIFT);
-+		set_memory_ro(addr, size >> PAGE_SHIFT);
- 	else
--		set_memory_rw(crashk_res.start, size >> PAGE_SHIFT);
-+		set_memory_rw(addr, size >> PAGE_SHIFT);
+diff --git a/net/mac80211/pm.c b/net/mac80211/pm.c
+index f63676c448536..de0d7b093520f 100644
+--- a/net/mac80211/pm.c
++++ b/net/mac80211/pm.c
+@@ -151,7 +151,9 @@ int __ieee80211_suspend(struct ieee80211_hw *hw, struct cfg80211_wowlan *wowlan,
+ 			continue;
+ 		switch (sdata->vif.type) {
+ 		case NL80211_IFTYPE_AP_VLAN:
++			continue;
+ 		case NL80211_IFTYPE_MONITOR:
++			ieee80211_link_release_channel(&sdata->deflink);
+ 			continue;
+ 		case NL80211_IFTYPE_STATION:
+ 			ieee80211_mgd_quiesce(sdata);
+diff --git a/net/mac80211/util.c b/net/mac80211/util.c
+index a96078a6bfa29..c46a11d100af4 100644
+--- a/net/mac80211/util.c
++++ b/net/mac80211/util.c
+@@ -1726,6 +1726,30 @@ static void ieee80211_assign_chanctx(struct ieee80211_local *local,
+ 	}
  }
  
- void arch_kexec_protect_crashkres(void)
++static void ieee80211_reconfig_monitors(struct ieee80211_local *local)
++{
++	struct ieee80211_sub_if_data *sdata;
++
++	lockdep_assert_wiphy(local->hw.wiphy);
++
++	list_for_each_entry(sdata, &local->interfaces, list) {
++		struct ieee80211_chan_req chanreq = sdata->vif.bss_conf.chanreq;
++
++		if (sdata->vif.type != NL80211_IFTYPE_MONITOR ||
++		    !chanreq.oper.chan ||
++		    rcu_access_pointer(sdata->deflink.conf->chanctx_conf))
++			continue;
++
++		if (!ieee80211_link_use_channel(&sdata->deflink, &chanreq,
++						IEEE80211_CHANCTX_SHARED))
++			continue;
++
++		sdata_info(sdata, "failed to restore monitor channel\n");
++		memset(&sdata->vif.bss_conf.chanreq, 0,
++		       sizeof(sdata->vif.bss_conf.chanreq));
++	}
++}
++
+ static void ieee80211_reconfig_stations(struct ieee80211_sub_if_data *sdata)
+ {
+ 	struct ieee80211_local *local = sdata->local;
+@@ -2360,6 +2384,8 @@ int ieee80211_reconfig(struct ieee80211_local *local)
+ 	    local->virt_monitors == local->open_count)
+ 		ieee80211_add_virtual_monitor(local, NULL);
+ 
++	ieee80211_reconfig_monitors(local);
++
+ 	if (!suspended)
+ 		return 0;
+ 
 -- 
 2.53.0
 
