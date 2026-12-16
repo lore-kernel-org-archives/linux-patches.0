@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433684;
-	b=YMsHRZ80ZziPYHUFVbQpI9jfz3pAHlK2dzFPvCLDYJhYUJOZ97QsLbj/SUkJwuqozjz0
-	 pjMW41OhTZHpY9wIaDGcYLp05GtrVKolcaWNSZC8uv3rG9GYI/LRo1JmzIDqxzf5u91fB
-	 5MUSmRDItVHdaC87jYy62APAh6WDZGN2mJMESGx4bLLdh/CDTrWAKkt2oG/GvEXSAJO4z
-	 hvRcD6gnIU4UkyNTSP7ziq23m2I5iAUxKGCbNksNOf5oKMWd+kZr80O5HjfHCn8K0L+HD
-	 bpjqI+vNqDVPk0mj53IE9A7KfTvfxRlXjEC716DNSyWKYs7lsrmdDwSNVo9Fq5Oq5hQ==
+	t=1797433687;
+	b=LVcgaf256DWrnSkKPVOtd1ktXZuTiBFFuXKNGCo9CiNgOFVRBbckQE6/aIXznWdrxgqW
+	 p3lFQBGKe0TfYN2+ASbRZXSeLuzczB5tXNNduc5LoKrQR6xQH3s4Jw8NUKezSSHPNJhjz
+	 dK2yEHfj7W+VvtYSbcfpaBQM/HNSoVWYZdr/9rQGnzt36tGneURH8MnPpMZYDtbt4cJCW
+	 WYsEW0AyMyCbVkEOtZGfX/XLmrviY+OW9Fy/dNOtfEkJf36/zUbQ1sb8Us7IRSL9c71dN
+	 Ncql3Gpy3oINSmRVtN2IcFj0aTuaZ9tCdfmp+npY9rJOBVoGjy6IFq4AcO6Cfsxi52w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zcciOhrEXlI1jjvZyvBsWCJBc3hum57ep3WnL7BMvcw=;
-	b=O9aXeb+1wbQcmLV6yXZdr6BjXJ5Lf5GO3ghR87A7znk6H7xQvJvK7qVX1iZ0v6cL6ltp
-	 Qq2+7Iq9bwmfsrltj2hY3aGXa5ZLWUe6mPcRRFI3nKV8yT/QXwE70TYj84FBUfTvFHDD1
-	 2wtCvwaJl4ccGEAyQnl8uYaFwBHwq5O17gQ5d787PkjMFQeaAikwwyLkKbSpO++mDxVlP
-	 WCTirQ4hsIjaCHwbx91O/MO0DZN32x3VAb5EXm8En/uGiuzDtiCsA6af5beXuC3ectQP3
-	 JN+pf1vM19GtQVHPBCx5bl34ZQtnMbLUEi3ZVfGDx5XU1pyiLf8na2g1091+LRC4Vpg==
+	bh=NPfinScjN/MpWuj4fnj3U64263nay3W2k0ffyS29GjQ=;
+	b=uqPjoKj2AnCXZBekZ4epbKT++R1lhhv/Alp1zCD5fNkfCP3maqp7yC9t45qGLlpsf55p
+	 v1fWNCmyJoA6QIDVkD+tymRiYJB1RaIUzKqnZJAVINnamCGulozw6nnFg5TB5hbZKQcS6
+	 gP6ACKsNWLKDw+INz0j1Y/sFrnD7f3qSl3e8gUeoegvZUwSVQzdxf85paiyTnaZvhaSjn
+	 ZrJ2sHrsG8vr7WtUCrJpxNLZvCkIpnY69o7nei18lSTfkYApFZl9kFXl5Dd8NGlWJdyMz
+	 dMvyTRqdoP7iW9A5aMmCfDIogiI7Y1sCA28bLy/1zYcMKfFpt7gruNmQOEPJrYi5ZRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrLtehQq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v8VSR9eJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AB61606A324;
-	Wed, 16 Dec 2026 15:08:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D73A606A321;
+	Wed, 16 Dec 2026 15:08:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RrLtehQq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39411F01562;
-	Wed, 16 Dec 2026 15:08:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v8VSR9eJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A211F01562;
+	Wed, 16 Dec 2026 15:08:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433684;
-	bh=zcciOhrEXlI1jjvZyvBsWCJBc3hum57ep3WnL7BMvcw=;
+	s=korg; t=1797433687;
+	bh=NPfinScjN/MpWuj4fnj3U64263nay3W2k0ffyS29GjQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RrLtehQquKRhIWatFnhurnwZwaKk0zHYUOWSABuSMJsY+IH9lTEPGuoCMNHxfNGus
-	 uurYCr541OAxvrh/5sGFmKLy3rodNkYdRV1mcO8pHZXmoB/bPYBSyLJ8fP+LX6bwB3
-	 VUR75iSEKE1ZNMZZQCRQ6r1O04qann/bje+Z+KYs=
+	b=v8VSR9eJCQ5luOvxuVHZSraHb2sjF+8MyslyZrriXh28qqtEQksym35Z0k0giGtpp
+	 b33qt1ZFAaIXqjpEdKQ3qxJrM++T2R76NRrUAXh7dUl0LhqWUAKvw+V3ZQ9UHUn7Rk
+	 w1Tc+tQoiIDm8Wt4IrhPFlL8UYExlXLsfQUTuIUQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alison Schofield <alison.schofield@intel.com>,
-	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Ben Cheatham <benjamin.cheatham@amd.com>,
-	Li Ming <ming.li@zohomail.com>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0293/1124] cxl/region: Restore a targets position from its slot after sorting
-Date: Wed, 16 Dec 2026 15:40:34 +0100
-Message-ID: <20261216145349.780971613@linuxfoundation.org>
+Subject: [PATCH 7.3 0294/1124] cxl/region: Reject a repeat write of an endpoint decoder to targetN
+Date: Wed, 16 Dec 2026 15:40:35 +0100
+Message-ID: <20261216145349.806493156@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,68 +70,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Davidlohr Bueso <dave@stgolabs.net>
+From: Alison Schofield <alison.schofield@intel.com>
 
-[ Upstream commit 1731c729762b54e41965a822415dd35b91570b81 ]
+[ Upstream commit b8183f9259b55fd79ecd0f2039bb4e9393eac936 ]
 
-Region auto-discovery records each arriving endpoint decoder in the
-first free @targets slot and sets cxled->pos to that slot. Once every
-member has arrived, cxl_region_sort_targets() calculates each one's
-interleave position and sorts the array by it. The original version of
-that function then restored cxled->pos from the member's slot in the
-sorted array, so that follow-on code could rely on
-p->targets[cxled->pos] naming the member, failed sort or not.
+Writing an endpoint decoder to a region targetN attribute that already
+holds it returns -EBUSY, but leaves the partially populated region in an
+inconsistent state. The targetN attribute still names the decoder, so the
+failed write gives no indication that the region was damaged.
 
-Commit 0cf36a85c140 ("cxl/region: Use cxl_calc_interleave_pos() for
-auto-discovery") dropped that restore. cxled->pos now keeps whatever
-cxl_calc_interleave_pos() returned, which on failure is a negative
-errno. A member that could not be placed is left in a region it cannot
-be detached from by position: deleting that region runs
-__cxl_decoder_detach(), which finds pos < 0 and triggers:
+Filling the remaining target positions can then trigger a NULL pointer
+dereference in cxl_region_setup_targets(). This can be reproduced through
+sysfs:
 
-  cxl region0: expected mem0:decoder3.0 at position -6
-  WARNING: drivers/cxl/core/region.c:2314 at __cxl_decoder_detach+0x483/0x910
+    echo $decoder > /sys/bus/cxl/devices/region0/target0
+    echo $decoder > /sys/bus/cxl/devices/region0/target0
+    echo $other_decoder > /sys/bus/cxl/devices/region0/target1
 
-A decoder committed by firmware behind a switch whose own decoders
-were not committed for the range is enough to get there
+An existing check recognizes the repeated assignment but incorrectly allows
+the attachment to proceed, damaging region state. Remove that check so the
+repeated write is rejected without disturbing the existing attachment,
+consistent with the documented targetN ABI.
 
-The same stale position is what commit cbda6a2c2bec ("cxl/region: Fix
-out-of-bounds access in cxl_cancel_auto_attach()") had to work around
-by walking the array instead of indexing it.
-
-Restore cxled->pos from the member's slot after the sort.
-
-Fixes: 0cf36a85c140 ("cxl/region: Use cxl_calc_interleave_pos() for auto-discovery")
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-Signed-off-by: Davidlohr Bueso <dave@stgolabs.net>
+Fixes: 9995576cef48 ("cxl/region: Move region-position validation to a helper")
+Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Reviewed-by: Ben Cheatham <benjamin.cheatham@amd.com>
-Reviewed-by: Li Ming <ming.li@zohomail.com>
-Link: https://patch.msgid.link/20261106233711.2654827-1-dave@stgolabs.net
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+Link: https://patch.msgid.link/e8235faea3d75dbfd45f197fe657c467b6259705.1793724885.git.alison.schofield@intel.com
 Signed-off-by: Dave Jiang <dave.jiang@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/cxl/core/region.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/cxl/core/region.c | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/drivers/cxl/core/region.c b/drivers/cxl/core/region.c
-index 9a5fd3da539d9..81436150e1f43 100644
+index 81436150e1f43..66d240c4265d3 100644
 --- a/drivers/cxl/core/region.c
 +++ b/drivers/cxl/core/region.c
-@@ -2044,6 +2044,14 @@ static int cxl_region_sort_targets(struct cxl_region *cxlr)
- 	sort(p->targets, p->nr_targets, sizeof(p->targets[0]),
- 	     cmp_interleave_pos, NULL);
+@@ -1763,9 +1763,6 @@ static int cxl_region_validate_position(struct cxl_region *cxlr,
+ 		return -ENXIO;
+ 	}
  
-+	/*
-+	 * Restore cxled->pos from its ->targets[] slot so that follow-on
-+	 * code paths can reliably do p->targets[cxled->pos] to
-+	 * self-reference their entry, whether or not the sort succeeded.
-+	 */
-+	for (i = 0; i < p->nr_targets; i++)
-+		p->targets[i]->pos = i;
-+
- 	dev_dbg(&cxlr->dev, "region sort %s\n", rc ? "failed" : "successful");
- 	return rc;
- }
+-	if (p->targets[pos] == cxled)
+-		return 0;
+-
+ 	if (p->targets[pos]) {
+ 		struct cxl_endpoint_decoder *cxled_target = p->targets[pos];
+ 		struct cxl_memdev *cxlmd_target = cxled_to_memdev(cxled_target);
 -- 
 2.53.0
 
