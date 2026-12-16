@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442449;
-	b=UmsgMwVtRhkGGxN3N9RgsQTq+Jzvtzwe+EWFq0o4V0LWUp/KpTRCPyfi6SMNq8GAsU2U
-	 tsnmtRNnPCwXLZmLdQDk08sC+E1LNAOlD5xJ6MQlucCAEBn76ljTAnyAjS3YnBE/D7Ebx
-	 G29BaTVPQS1yvBwq/mNP5G/HZZA6nEDfYH7m4asE0DzwbzXA2OUSzDhYewcGjWJ2KVI8h
-	 VKiCl6bMAmy/vmn7luFfw2qcAj0vtqbQVPgkC0lSKUuFDRvcMYl5ir9SWqAB/7jKyl+px
-	 GC0L/G5aBKNxnVgnwZkluyOlNHMIu6JmupI8puNfxy4RrA8E4Bm0KjzOqHutgMkMS4Q==
+	t=1797442452;
+	b=DVdzUmEPUZ6aAlxuDn6rjiiyoGKypIPMQzi9l8iv6N8PH3zZGbvdSUSkUyu2BAcc+Hq3
+	 CcyGtvhyNgunxjaiEcL6h3Ei/OhbPlZLZfsw7oK5SOM1ELKcOvUAn0Sh96Mo4bnXd1DAV
+	 Oj4lVfByoa2K9wnWTvkyz6wMjIYFUdO4XD0bxwtj0IJUYmPvh9Q2gcfadDB594wAdEEg2
+	 9BdBKBTl6UB8FVRfeao4W089k9qka2SDkCX54+Zdg/eojcrp5RdmMKlO8vW8NtVOErPaH
+	 OeFlvgPtmZxIBUV3Tq/errYUrnrLL2i0l1jbVmDYJHelHoi/11JzrSVrC5GTZSDg7jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442449;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OoWZ7OsMzypR2SNaCs+sgKGl+MytEuxf8VOjSTAUSk0=;
-	b=X3x7Ai0monaEVuySJNh8LOHfFtfoBowsq2S2GFko2aXZgsmr0BYFp5gkdHSCid80Pgpa
-	 8Q2uSSHULdia/F5o9HA/GnIqt/AzvZKugGUZsI6aRVTHtGpOi3o3ZSkLicsXnBY3XKUw/
-	 WwX6UbMewy2+HgJWRmJvUDpsEiVDmOfsNqFz/vhq5lbZwtglbj+eDSaa7/YSk7Bv6jlYm
-	 +JLNMffhgm73h6Jipjj9FQ+vfK0Z1uHyZKh+QF3DEczA3sNXbvEMbvAH/PqAS/amNXmNP
-	 Os20gC0U1AhHb/K6r9r/VGZsT7zqzHkYHEV4JM6EufJWkuerzjjlx4CZ/EuMDjPRT3w==
+	bh=NhPRAdyUvmhgkM8ADSDQaDjYVutpoK7LiDTC+dmF9vg=;
+	b=E63InfdiFEvcOTxDYhhnIE47Aau6sIgAmb6wZvpKf+f/0tNup5VUtoYx9jBDBrd6SR85
+	 Aud56SccLi/cZXILHVXWXuIJ8b0sSnVXd+QRbJWdtG3/qZpY9Kc07dNnX8Sap8dsnQ8A+
+	 +ojg5KwpZXyAX3Wc2Nb+QdaP/d/TAZjsbS4NHjvc5UHvGufmRsXLQ6ccETJrAAvAVQMgI
+	 xS0jsR/DkwundUVF3QPRGQ/7wLEgYIF2v9HMnJngOLt818iiCT3EVP8LpbPyhOJq/yR/6
+	 hmGV19rO+GS7gi+vPfZVfafGgknzMngjd+KFphlAj99XNc9bI+InWHygPh2W1KGVOzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aQ+PC22n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Na5f8AFG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C742A606A33E;
-	Wed, 16 Dec 2026 17:34:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C2D606A320;
+	Wed, 16 Dec 2026 17:34:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aQ+PC22n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E7A1F0156A;
-	Wed, 16 Dec 2026 17:34:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Na5f8AFG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E78271F01562;
+	Wed, 16 Dec 2026 17:34:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442449;
-	bh=OoWZ7OsMzypR2SNaCs+sgKGl+MytEuxf8VOjSTAUSk0=;
+	s=korg; t=1797442452;
+	bh=NhPRAdyUvmhgkM8ADSDQaDjYVutpoK7LiDTC+dmF9vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aQ+PC22n+9JHld7QAYYqSsOxq7y6rYvsNaFFMBrhCvC459D/rUvjUfqFupf3a+YBS
-	 WDsdtgBFDdnDnMXyQ8iSmfoRLrgkiYWIbV3oVxrv4Atp67kRdY17lrE1F6rTJb0dn8
-	 S0kTtmy7qn74979iaDsJNje2mzAEVX7i9aCog2OA=
+	b=Na5f8AFGUM46gs1VgjW/+5lhqJhH3P1w44J9ZmOUGjHoo4RH4gvEVbUuCfI477s8D
+	 Cpn/vAXiAPw0KDBmEAU+N4mLWYZuD9sS3vnlgnsUmjzVRl5WmGwptaEz3O120EKxqa
+	 cK1+JeGeDU18S1gg1jzjEoYr8kuAZZJAtwZfIQEQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
+	Ming-Hung Tsai <mtsai@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
 	Christoph Hellwig <hch@lst.de>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Keith Busch <kbusch@kernel.org>,
+	Hungyu Lin <dennylin0707@gmail.com>,
+	Usama Arif <usama.arif@linux.dev>,
+	Jens Axboe <axboe@kernel.dk>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 003/631] nvmet: bound zone append to BIO_MAX_VECS segments
-Date: Wed, 16 Dec 2026 15:42:59 +0100
-Message-ID: <20261216145253.931890355@linuxfoundation.org>
+Subject: [PATCH 6.6 034/631] block: fix discard alignment for non-power-of-two granularities
+Date: Wed, 16 Dec 2026 15:43:30 +0100
+Message-ID: <20261216145254.840968191@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,66 +72,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+From: Hungyu Lin <dennylin0707@gmail.com>
 
-[ Upstream commit 7c1b4ba4988fb8c2f28a8d3ddc92686f25c24225 ]
+[ Upstream commit f6ce3d09d6480b56e357336ac080952f9525eab0 ]
 
-nvmet_bdev_execute_zone_append() builds a single bio with req->sg_cnt
-entries. A fabric host can submit a zone append whose data length
-exceeds BIO_MAX_VECS pages, and bio_alloc() then hits the BUG() in
-biovec_slab(), killing the target. Unlike the read/write path, zone
-append cannot be split into multiple bios.
+bio_discard_limit() uses round_up() and round_down(), which require a
+power-of-two alignment. However, discard_granularity need not be a power
+of two. For example, dm-thin supports data block sizes that are arbitrary
+multiples of 64 KiB and advertises the block size as its granularity.
 
-The ZASL advertised to the host is derived from the backend device
-limit without accounting for this, so even a host that respects the
-advertised limit can trigger the BUG.
+With a 192 KiB granularity, discarding one complete block at offset
+384 KiB is split into 128 KiB and 64 KiB bios. Neither covers a complete
+thin block, so dm-thin ignores both and the mapping remains allocated.
 
-Cap the advertised ZASL at BIO_MAX_VECS pages, mirroring the passthru
-mdts cap, and reject commands with more segments than a single bio
-can hold with Invalid Field.
+Use div_u64_rem() to find the starting sector's remainder without
+modifying the sector. Round the maximum bio size down with rounddown()
+and subtract the remainder so that the next bio starts on a granularity
+boundary. This handles non-power-of-two granularities and avoids a small
+initial bio when a large discard starts at an unaligned sector.
 
-Fixes: aaf2e048af27 ("nvmet: add ZBD over ZNS backend support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+When discard is unsupported or disabled, discard_granularity can be zero.
+Return BIO_MAX_SECTORS in that case so the existing bio submission checks
+can handle unsupported discard requests without dividing by zero.
+
+Fixes: 9b15d109a6b2 ("block: improve discard bio alignment in __blkdev_issue_discard()")
+Reported-by: Ming-Hung Tsai <mtsai@redhat.com>
+Link: https://lore.kernel.org/r/CALjSBEvjbiGDVewuapWKhGDtaxZwcn4=22raUiBEOyj22rY7-g@mail.gmail.com
+Suggested-by: Christoph Hellwig <hch@infradead.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
+Tested-by: Usama Arif <usama.arif@linux.dev>
+Link: https://patch.msgid.link/20261120101758.45513-1-dennylin0707@gmail.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ sashal: Retained UINT_MAX in bio_discard_limit() in place of the equivalent BIO_MAX_SIZE. ]
+[ sashal: Divide by max(discard_granularity >> SECTOR_SHIFT, 1U): this tree
+  does not floor the discard granularity at the physical block size, so a
+  granularity below 512 bytes would divide by zero. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/zns.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ block/blk-lib.c | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index f25f53c5e6de9..3fe475b5e8f76 100644
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -34,7 +34,12 @@ static int validate_conv_zones_cb(struct blk_zone *z,
- 
- bool nvmet_bdev_zns_enable(struct nvmet_ns *ns)
+diff --git a/block/blk-lib.c b/block/blk-lib.c
+index e59c3069e8351..49f3069ea761c 100644
+--- a/block/blk-lib.c
++++ b/block/blk-lib.c
+@@ -3,6 +3,7 @@
+  * Functions related to generic helpers functions
+  */
+ #include <linux/kernel.h>
++#include <linux/math64.h>
+ #include <linux/module.h>
+ #include <linux/bio.h>
+ #include <linux/blkdev.h>
+@@ -13,26 +14,25 @@
+ static sector_t bio_discard_limit(struct block_device *bdev, sector_t sector)
  {
--	u8 zasl = nvmet_zasl(bdev_max_zone_append_sectors(ns->bdev));
-+	/*
-+	 * Zone append is submitted as a single bio, so limit the ZASL
-+	 * based on BIO_MAX_VECS as well.
-+	 */
-+	u8 zasl = nvmet_zasl(min_t(u32, bdev_max_zone_append_sectors(ns->bdev),
-+				   BIO_MAX_VECS << PAGE_SECTORS_SHIFT));
- 	struct gendisk *bd_disk = ns->bdev->bd_disk;
- 	int ret;
- 
-@@ -567,6 +572,12 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
- 		return;
- 
-+	if (req->sg_cnt > BIO_MAX_VECS) {
-+		req->error_loc = offsetof(struct nvme_rw_command, length);
-+		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
-+		goto out;
-+	}
+ 	unsigned int discard_granularity = bdev_discard_granularity(bdev);
+-	sector_t granularity_aligned_sector;
++	u32 unaligned_sectors;
 +
- 	if (data_len >
- 	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
- 		req->error_loc = offsetof(struct nvme_rw_command, length);
++	if (!discard_granularity)
++		return BIO_MAX_SECTORS;
+ 
+ 	if (bdev_is_partition(bdev))
+ 		sector += bdev->bd_start_sect;
+ 
+-	granularity_aligned_sector =
+-		round_up(sector, discard_granularity >> SECTOR_SHIFT);
+-
+-	/*
+-	 * Make sure subsequent bios start aligned to the discard granularity if
+-	 * it needs to be split.
+-	 */
+-	if (granularity_aligned_sector != sector)
+-		return granularity_aligned_sector - sector;
+-
+ 	/*
+-	 * Align the bio size to the discard granularity to make splitting the bio
+-	 * at discard granularity boundaries easier in the driver if needed.
++	 * Align the bio size to the discard granularity to make splitting the
++	 * bio at discard granularity boundaries easier in the driver if needed.
++	 *
++	 * If the current sector is not aligned, shorten the range so that the
++	 * next one is aligned.
+ 	 */
+-	return round_down(UINT_MAX, discard_granularity) >> SECTOR_SHIFT;
++	div_u64_rem(sector, max(discard_granularity >> SECTOR_SHIFT, 1U),
++		    &unaligned_sectors);
++	return (rounddown(UINT_MAX, discard_granularity) >> SECTOR_SHIFT) -
++		unaligned_sectors;
+ }
+ 
+ int __blkdev_issue_discard(struct block_device *bdev, sector_t sector,
 -- 
 2.53.0
 
