@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441346;
-	b=3W74s/DPTTwwJuDi+JriuPEjdRba/5RahOdouhN3idbcnxo/mOa/PlO0q+B5g2Z6cTtB
-	 07+Gb6k5G8xu8FSisuDaNpVNAHV9hlPdUviaDrKhjuTIC0CKhOkMnfJMXeCJe4dtWfLrd
-	 za0jspjpaXiNF9SBB6nz4UziblqGDssf54iT+s3YJg3gH4HWhHb7EDi9IzamHzFKbQrHf
-	 HgcTth3HjbVhsHUCBOkO2V2jH4ezfNjjmgCZsEj68SmI17iGVBfZQ4C2e1aRqeukreNtO
-	 nJsLE2CZ4r/bAyhHsd8YxJkJ7Vh1w3vjgr/LuQQu5cU1aDw32OVzg3kSsGdBSnw9KFw==
+	t=1797441349;
+	b=3wacd2Nm4suhze2+oOFtFxlngiJOn2i22r+k8xQDWZGveaFuK6dg0zzpXSGzI80r3DVQ
+	 g9VQv1W195Fsnxgu/Vo26Z07789qWikKirUv02DEimUowf4H/rVkNhXk4WFSBEXVjNyn0
+	 xJKE9h4aUc6GjYooLA63fXy2+80+jx+j8wv2af/MmSGtGXyCKzz95fnqqXYscN2bw1Kre
+	 zYO/A3Pp3Ai0cA0VjRW/V8d9xjazfeShFb1Rgf2E5zwyipsMcrt4XqVyiWXUK8WX1P4X8
+	 DHQ4lq3ByTPhgl4kyhs5o2DG9W1QRC3incSLQU5M8hI3xP2h6MC0EMCGnHWbmF5yl2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441346;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sgNT4fyd81bfofijbLb9rsLFPsqxEhAhB8Ce5bQVHJ4=;
-	b=21ybIfeqLh/omMNk3dJbpPqBXqgEQb7s93eMSpA1vAagXhKToSCJChz3ME97M8BLbqUi
-	 Qlcu3EJnlalGblpv2fL+1Rn0vnBvOJ33Gj/UCvXa9X3JkwFtlk7uRx4uYvfLsoww8uZpo
-	 umJcMgwBP1RqfYaxI6FV/5Irj+I14Ift9boL6qH1uQBIT8hqYphC9vA2SFVRcuzm5XOLP
-	 VgBQdg/MDQAiiWnhWIzXrqsl+EPjGW9yWBFmQ/mNFYU7di6dJ/mcuxkvTynRbFG+eJsPX
-	 5UMhdoiNKTOXLjUGaqMuFlkWAZQdRNJ8bi//BJD2Zfh0EPTUnUJ3m34IhcTw+K/RbKw==
+	bh=1shxWEx0oJqwjoyU4/10JqxdPXKpcPrXZh1knZJrd/0=;
+	b=p3LABg3FOKrKzIQ0diaOX22VujR59wXO1EFodxCr//O4vSj4M+8yeQAYUQKPMhEBBEni
+	 qvXaa/lqM2FunSfgZ2JmMZ0yeP8kULcPgytlIxQrjnHfLVYrkPkkOO7H3FhIBaNn3zMke
+	 hVqtxlHSiTrfMT2Ft0bLS5wZHxLTphIzhOhzoSEl3/tr39pSvDRMJRGrILBKpdX0BCmPz
+	 GDbHywSnw3QMlA+YDGqezOR/UoQg4HZdYD65EVL0tMbz6VeoDBMyrcawozNZmS0fswG30
+	 VJH7Nj/VSrxl84QHpnBtxnBuEK2dXt5ReBKKGA782Umt2crjG3K60m7iLiEWQC2Qs/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SZpctNob;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yw14FBNp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32794606A31D;
-	Wed, 16 Dec 2026 17:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2532606A31D;
+	Wed, 16 Dec 2026 17:15:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SZpctNob
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 856141F00936;
-	Wed, 16 Dec 2026 17:15:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yw14FBNp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 517CA1F01567;
+	Wed, 16 Dec 2026 17:15:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441346;
-	bh=sgNT4fyd81bfofijbLb9rsLFPsqxEhAhB8Ce5bQVHJ4=;
+	s=korg; t=1797441348;
+	bh=1shxWEx0oJqwjoyU4/10JqxdPXKpcPrXZh1knZJrd/0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SZpctNobvQ49wdcIaEwJKLaQ92Eq13HyI45ZWBeL6C4eE1eY0pb1NOf2zk79pr6l5
-	 YzfO+RohC85VGjtb/78ASxFdP5686OWdqkr+b94TM9G37tKHcSUtv2Hthl76SH1RHh
-	 GlXGD7Hb9YcLW/dQ/pTOMYxpkF+hMuKxCkT1LL7I=
+	b=Yw14FBNp2OGWcqkoRTZ/xQl+Mkmmnguu9M245le5BryckKsokwnfPtkMSS9Vd/XoR
+	 N+X3bdaxDL4Inyf/q49Gm7vS9Wo5C+GkCkqqTF476IOJ+fdIPOfoiiTNlM50PMKABC
+	 E3UVmm+4iXYHYNJQoZYoCEXeKnnaSeZS4kkoBwDs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com,
-	Jan Kara <jack@suse.cz>,
-	ThangNN99 <ngocthang2710.1999@gmail.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.12 343/747] ext4: avoid buffer/folio lock inversion in __ext4_get_inode_loc()
-Date: Wed, 16 Dec 2026 15:46:53 +0100
-Message-ID: <20261216145315.247087507@linuxfoundation.org>
+	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.12 385/747] ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
+Date: Wed, 16 Dec 2026 15:47:35 +0100
+Message-ID: <20261216145316.418501538@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,76 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ThangNN99 <ngocthang2710.1999@gmail.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit bb94c7a5d31b9a5ea2237ef53d050ddd29e2cf74 upstream.
+commit 66adf342798fd3048eb89fabb141032c6fca2e66 upstream.
 
-__ext4_get_inode_loc() looks up the inode bitmap bh while holding the
-lock on the inode table bh:
+When an error happens at snd_pcm_hw_params() call, it tried to degrade
+to SNDRV_PCM_STATE_OPEN, forcibly call hw_free and release memories.
+This, however, shouldn't be done when the buffer is mmapped (happening
+only in OSS); otherwise it may point to stray pages.
 
-  __ext4_get_inode_loc()
-    lock_buffer(itable block)
-    sb_getblk(inode bitmap block)
-      __find_get_block_nonatomic()
-        folio_lock(bdev folio for bitmap block)
+Add a check of the mmap at the error path and skips the state change
+and the buffer release when mmap is used.  It'll be released at a
+later point (at latest at releasing the file) in anyway.
 
-whereas block_read_full_folio() (e.g. userspace reading the bdev inode
-directly) takes the same two locks in the opposite order:
+Since there is a small window in snd_pcm_make_ready() between
+snd_pcm_oss_change_param() and snd_pcm_oss_prepare(), an additional
+check is put in snd_pcm_oss_prepare() to catch the failing hw_params
+in the case above, too.
 
-  block_read_full_folio()
-    folio_lock(some folio)
-      lock_buffer(bh in folio)
-
-With blocksize == foliosize this can't overlap, but once foliosize >
-blocksize the inode table block can land in the same folio as the
-inode bitmap block, and the two orders deadlock on each other's lock.
-Use the non-blocking cache lookup for the bitmap probe instead; a miss
-already falls back to make_io exactly as before.
-
-Only ext4_reserve_inode_write() reaches this probe with a real inode
-(ext4_iget() passes NULL, which skips it), and it normally runs right
-after the read that loaded that same inode, so the itable buffer is
-still warm and the early "already uptodate" return skips the probe.
-The window needs the folio reclaimed between load and writeback, which
-is why this is rare and why syzbot's bisection could not pin it down.
-
-Reproduction status: root-caused from source and confirmed against
-both syzbot stacks (inode.c:__ext4_get_inode_loc vs.
-buffer.c:block_read_full_folio); the lock_buffer()/reserve_inode_write
-path was exercised live (orphan cleanup on mount) to confirm reachability
-and to confirm this patch introduces no regression there. The deadlock
-itself was not reproduced locally -- doing so needs the itable buffer
-genuinely reclaimed between inode load and writeback, which a small
-single-shot QEMU test doesn't naturally produce.
-
-Reported-by: syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=03afbb29537f0336b7ad
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: ThangNN99 <ngocthang2710.1999@gmail.com>
-Link: https://patch.msgid.link/20260907155017.75543-1-ngocthang2710.1999@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
+Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Cc: stable@vger.kernel.org
+Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261203113424.1222171-2-tiwai@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ sound/core/oss/pcm_oss.c |    4 ++++
+ sound/core/pcm_native.c  |    2 +-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4507,8 +4507,12 @@ static int __ext4_get_inode_loc(struct s
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -1144,6 +1144,10 @@ static int snd_pcm_oss_prepare(struct sn
+ 	int err;
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
  
- 		start = inode_offset & ~(inodes_per_block - 1);
++	/* previous hw_params failed? */
++	if (runtime->oss.params)
++		return -EBADFD;
++
+ 	err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_PREPARE, NULL);
+ 	if (err < 0) {
+ 		pcm_dbg(substream->pcm,
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -897,7 +897,7 @@ static int snd_pcm_hw_params(struct snd_
  
--		/* Is the inode bitmap in cache? */
--		bitmap_bh = sb_getblk(sb, ext4_inode_bitmap(sb, gdp));
-+		/*
-+		 * Is the inode bitmap in cache? Non-blocking lookup: bh above
-+		 * is locked, and blocking here would folio_lock() against a
-+		 * block_read_full_folio() that locks bh the other way round.
-+		 */
-+		bitmap_bh = sb_find_get_block(sb, ext4_inode_bitmap(sb, gdp));
- 		if (unlikely(!bitmap_bh))
- 			goto make_io;
- 
+ 	err = 0;
+  _error:
+-	if (err) {
++	if (err && !atomic_read(&substream->mmap_count)) {
+ 		/* hardware might be unusable from this time,
+ 		 * so we force application to retry to set
+ 		 * the correct hardware parameter settings
 
 
