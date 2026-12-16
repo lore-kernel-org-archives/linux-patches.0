@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444487;
-	b=NuEkVkw5i8OUiHoT2JykBFH3VXHahGbwlnRpgasBX1umrR1x9SKPGx2caVDB279e+ngJ
-	 IsCDTEJPOSdD7HWEXzMLJWBt2Cm9zsOwE3YnxINcpR5jOkB0U7JodquzE4YwzfIjFHKZ8
-	 bpGU/oGYreNkWytCzxEdVKiDtBP2MOMLWdywrdAGWQxeQ4F0NY5GuTD5FQzPFGoDhTggd
-	 baAgdHKfyyKN4RKP5rfZpdRiIkAvn4wl6js4x/ugHbjv+OgnIV4bpChiZ3wq3kl1pCFO0
-	 4Q65VBz6hgg6HhAjaikZqDDUXCwpuODzZYZ3XScAFSKSAM3UDMxpLzeicxZ6XWJCHnA==
+	t=1797444490;
+	b=Xb2JDjEZSFQsBbCLHft7fIYMRV2vFGSpTDM03etA+waP4hylZ2OH5EJ5J7fzudQYYfhg
+	 OHF+ILs9i8QT+VJAj2uTmLRMe1eesrGGFqX4X4oC/meGzbKz/xhUJUUGz0Ti4zv8nHJrL
+	 Wl07P0afk55vvCWfwzOy0rqGTqccO7UuXCG8RMJhWHpYMj54CiaYl3Yv8xB13xNhwCgTJ
+	 NMQvgVebkYulI8WapwpZ50YcfDLvJffFz9A8TukDQTSs550i0s1Ix0uqwnsR3I3NiTxgi
+	 GyrD3/fzNE6wQ4JVvYvwzisOjUupigpgrCGy6PGTy8Sn4sxGP8OTJ+3afjT54uSKTnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444487;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FHNqku51NoKQdHOjlqIBetP/COR3MpT+Xj15NwbZSQU=;
-	b=nDExQrq4kLpsLvk7S+WRVUqDllT8Ttd4TazBZF6aSer3Bnl+g5N4yjTA4z7tFGiTjqdm
-	 CUn4AHP7+0Ftig+Nz6jLAA4d/Ci4XKXkKixYrHvCFV4N/FIrtHClMlfjS6Ae7AXyKohxE
-	 8Rv0JbrrQSkmU7Xmu65HJ7Sspfo/R0fnSYiL0zsma2tWn6o6jhAPQpFZmnaIoIx9WviTO
-	 m6KwTYpuvwh006vbEePpBSKXUJOga4kwuLPvjwnIUmieXl039bQOvjtBcuwpoYkrFAI6J
-	 vM3SyADF+7AtOqCXICcXgo+JEnwcjpztHZR2prqsfuwwNBC2sO9mv1Hb+0Q30W9uhgA==
+	bh=0yWpGat5Uv7T2YZF3Q3STd6mLl4Fbzc0pWtTO/M6VyU=;
+	b=IJVgDjlnk+b7jLH+Pqh2Z2G+i0PYlBH/UEKSlYWsHtKSAbuhX5WnKRfaQfZprEZs0tlW
+	 7A3N/evyzPjOKeay3ZNInRqwoLp5CcBmOvoj07y5NA2K1G9bqd56EwpIp7QNMc7IsC1El
+	 dMruLXzGAI+ApnUBvgd9tGEDQgGV06nnXD/Q08Ceap1RZXh21SL3JXiaKPbljDNifngDm
+	 SKhpwQaiV1sYE6hyutM/yzJfF5sAKtDa8RsMi4rUf2ABOLlMcZNb+liRvMH7eA8hho82+
+	 2wWfrOxkEw1Qo2t1hjj1xhyjT2wkVdRjO6YkFjzTwwG9N4BS/ToLIZofPupmXagKTJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7rMqVoz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L52f9tB3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FF5606A332;
-	Wed, 16 Dec 2026 18:08:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AAED606A336;
+	Wed, 16 Dec 2026 18:08:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A7rMqVoz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06EF71F00936;
-	Wed, 16 Dec 2026 18:08:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L52f9tB3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE9361F00936;
+	Wed, 16 Dec 2026 18:08:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444487;
-	bh=FHNqku51NoKQdHOjlqIBetP/COR3MpT+Xj15NwbZSQU=;
+	s=korg; t=1797444490;
+	bh=0yWpGat5Uv7T2YZF3Q3STd6mLl4Fbzc0pWtTO/M6VyU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A7rMqVozj8GL+M1SaYMyWZdIPjsfSYPz9BtVhQX1j73C0fS4eu5A70cEvJ4O+aevD
-	 tSlHAN9/Ln42Ngc1GIirJJlmZLaUqxDMTV/M8qLScaQAa65EmlR9Cp7mMUzsiFmes2
-	 FkIZKvlykDNC13rBlyZHcNmBrG2gccpjxChR83gE=
+	b=L52f9tB39j8vG4ljBjwuZDcdFUYXLqPrQyx0CsBMWWKnzBGtyzB3EUP+mVY/NodKy
+	 edbWJQUa2t+xBKGSi3tZgxpyPFHKn//QdiGdDMQvOGJ0eeyxVmzHJmL8P8U2RnCcVG
+	 GeUtlnD7MeuF+Ez7BtT1za3/RsCdHUT5C4UZm0Mc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Sawyer <james@jamessawyer.co.uk>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 119/540] ipv4: do not trust ICMP-locked PMTU while forwarding
-Date: Wed, 16 Dec 2026 15:46:16 +0100
-Message-ID: <20261216145249.310781218@linuxfoundation.org>
+Subject: [PATCH 6.1 128/540] gpio: mvebu: fix Armada XP per-CPU mask register save/restore
+Date: Wed, 16 Dec 2026 15:46:25 +0100
+Message-ID: <20261216145249.651099154@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,107 +69,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Sawyer <james@jamessawyer.co.uk>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit f3d14cc756d52b777940c60773c776e47d023154 ]
+[ Upstream commit d8e27d04274746093f8d5a4e909efd9885262166 ]
 
-Commit f87c10a8aa1e ("ipv4: introduce ip_dst_mtu_maybe_forward and
-protect forwarding path against pmtu spoofing") made the forwarding
-path ignore path MTUs learned from ICMP, because they can be forged,
-and only honour an MTU the administrator locked on the route.
+The Armada XP variant keeps the per-CPU edge/level mask registers in a
+second I/O window (percpu_regs) rather than in the main GPIO window.
+The suspend and resume paths however read and wrote them through
+mvchip->regs with the per-CPU offsets, which hits unrelated registers
+in the main window (including the global GPIO_EDGE_MASK /
+GPIO_LEVEL_MASK registers) instead. The per-CPU mask state was
+therefore never saved or restored, so interrupts the kernel had
+unmasked could stay masked after resume, while the main window was
+written with per-CPU mask values.
 
-Commit d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU <
-net.ipv4.route.min_pmtu") made ICMP-learned values below min_pmtu
-"locked" as well, so the host stops setting DF on its own packets, and
-switched ip_dst_mtu_maybe_forward() to ip_mtu_locked(). As a result the
-only learned PMTU that forwarding still trusts is a value below
-min_pmtu, which is the value an off-path attacker would pick.
+Use mvchip->percpu_regs for the Armada XP per-CPU mask registers in
+both the suspend save and the resume restore paths, matching the
+mask/unmask handlers and the probe-time masking.
 
-One ICMP fragmentation-needed message sent to a router, quoting a UDP
-packet from the router to a destination D with an MTU below 552, makes
-the router clamp to 552 every DF packet it forwards to D, for 600 s,
-renewable. Hosts behind the router get frag-needed (mtu = 552) from
-their gateway, and DF traffic larger than that (for example QUIC, which
-needs 1200 bytes) to D fails; their TCP MSS to D drops to 500. No socket
-has to match the quoted packet: a quoted ICMP echo reply reaches
-ipv4_update_pmtu() through icmp_err(), and a quoted UDP packet does so
-through udp_err_update_exception().
-
-While forwarding, trust only the administrative lock again, in both
-places the helper tests it; the 576-byte clamp for gateway routes
-further down must not apply to an ICMP-induced lock either. Local
-traffic keeps the 2018 behaviour (no DF on its own packets).
-
-Reproduced on 7.0.0-43-generic (Ubuntu 26.04) with network namespaces:
-a NAT gateway with two inside hosts, an attacker that can reach only
-the gateway's public address and D, and UDP 1200-byte payloads with
-IP_PMTUDISC_DO and IP_PMTUDISC_PROBE from both inside hosts: 0 of 3
-delivered after one forged message with MTU 551 (3 runs); delivered
-after a forged MTU of 1000 (unlocked) and with net.ipv4.route.min_pmtu=68
-(the same value stored unlocked). Quoting an echo reply instead of UDP
-gave the same result. The same worked from an inside host against a
-gateway whose input policy trusts its LAN. An independent reproduction
-on a second VM with separately written scripts matched every case.
-
-Tested on v7.4-rc1 in QEMU with the same setup: unpatched, one forged
-MTU 551 left 0 of 3 DF datagrams delivered from each inside host; with
-this patch the exception is still stored ("mtu lock 552") but forwarded
-traffic is unaffected (3 of 3, ping -M do 1400 passes), and the
-router's own output still honours the stored PMTU. Built with W=1
-(ip_forward.o, ip_output.o) without warnings.
-
-The netfilter flowtable uses the same helper and is covered by this
-change. IPVS (dst_mtu() in ip_vs_xmit.c) and ipmr have their own MTU
-logic and are not changed here. A reproducer is available on request.
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU < net.ipv4.route.min_pmtu")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f48573bbf0@jamessawyer.co.uk
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: b5b7b487431b ("gpio: mvebu: add suspend/resume support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261126001323.583722-1-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Stable-dep-of: 9615e6b160d0 ("gpio: mvebu: restore suspend-time irq masks under gc->lock")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ip.h | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/include/net/ip.h b/include/net/ip.h
-index 11a8a0a331fc9..3ecfb91c59d26 100644
---- a/include/net/ip.h
-+++ b/include/net/ip.h
-@@ -462,13 +462,21 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
- 	const struct net_device *dev;
- 	unsigned int mtu, res;
- 	struct net *net;
-+	bool locked;
-+
-+	/* While forwarding, trust only an administratively locked route
-+	 * MTU. rt_mtu_locked is also set when an ICMP-learned PMTU is below
-+	 * min_pmtu, and such ICMP messages can be forged off-path.
-+	 */
-+	locked = forwarding ? dst_metric_locked(dst, RTAX_MTU) :
-+			      ip_mtu_locked(dst);
- 
- 	rcu_read_lock();
- 
- 	dev = dst_dev_rcu(dst);
- 	net = dev_net_rcu(dev);
- 	if (READ_ONCE(net->ipv4.sysctl_ip_fwd_use_pmtu) ||
--	    ip_mtu_locked(dst) ||
-+	    locked ||
- 	    !forwarding) {
- 		mtu = rt->rt_pmtu;
- 		if (mtu && time_before(jiffies, rt->dst.expires))
-@@ -482,7 +490,7 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
- 
- 	mtu = READ_ONCE(dev->mtu);
- 
--	if (unlikely(ip_mtu_locked(dst))) {
-+	if (unlikely(locked)) {
- 		if (rt->rt_uses_gateway && mtu > 576)
- 			mtu = 576;
- 	}
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 72cdc657393b5..3dd73e950ac57 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -1008,10 +1008,10 @@ static int mvebu_gpio_suspend(struct platform_device *pdev, pm_message_t state)
+ 		break;
+ 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
+ 		for (i = 0; i < 4; i++) {
+-			regmap_read(mvchip->regs,
++			regmap_read(mvchip->percpu_regs,
+ 				    GPIO_EDGE_MASK_ARMADAXP_OFF(i),
+ 				    &mvchip->edge_mask_regs[i]);
+-			regmap_read(mvchip->regs,
++			regmap_read(mvchip->percpu_regs,
+ 				    GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
+ 				    &mvchip->level_mask_regs[i]);
+ 		}
+@@ -1081,10 +1081,10 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
+ 		break;
+ 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
+ 		for (i = 0; i < 4; i++) {
+-			regmap_write(mvchip->regs,
++			regmap_write(mvchip->percpu_regs,
+ 				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
+ 				     mvchip->edge_mask_regs[i] & edge_cache);
+-			regmap_write(mvchip->regs,
++			regmap_write(mvchip->percpu_regs,
+ 				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
+ 				     mvchip->level_mask_regs[i] & level_cache);
+ 		}
 -- 
 2.53.0
 
