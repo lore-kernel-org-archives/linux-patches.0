@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444444;
-	b=OsDCMPpyVF3rAdsDE93V1gelgYyQI26zeOVDPr3cBLn6EQivQLq5RYfHeycYf75s1S3n
-	 5ZiolmkSlVhofkiQNWimzuwkknAwpvaWylAnhuo3jjLZPVLilLFu+EZVHzOlfZCUX0/7G
-	 UGRSr1QmSzGon9z1nbNvoH9j3yA5M2cTKSlC41dCTu4OBWt+go2FTLtG/R7oymJ5nAviS
-	 W6iTxZIJyTgsVGzdNIsAnWASFJWJ8Q4U80EEcmI5Qu2mo9Tkx2FE+aD4GghprZnP4ACbl
-	 nxfbafkjnVHitY1kExEaM+BW5qXpPLyFHaZc8lKoEhUlX8zNBM9aUds5NaapRnrX64Q==
+	t=1797444448;
+	b=1SOUZRkieFZlEgDOZjiOF7pRGceNhXWaro2qOvP0kSYnPk6Yv1/UFG7QfOKNdAY+Cy6X
+	 c3j1i2faOsJundL0cST5wz9+7iNIgkpE01uyM26SIF/sqnf69cI8IMkANnzacphe8SskC
+	 U5kp3OejAkEyTL8bRfBdRj/kg2J9HrbP2WQYGHvk0PnZPWMMvzUf4kPJd2dNu2W0RjSj0
+	 piEvOiZnNs35P8TJAUOv3j4QWXXdxP8T99VCWF2ddMjUwR6en+irKNDI51rC+pPgUJmvT
+	 A7YM9AEe+xRyiNTelT0v+YSQzBCQ1nXEMEM0yq38fHwI+kAPeifvYgHb1xPedKOZM2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444448;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q0ingquLO0XqxidGiINHbAIZCPbyfQK1IIHxmfsDbg4=;
-	b=cnLFcKoA3IbHRzK/+cRGOsOtr8ZCrvmukonhQ0YzLjDY70IF9MX6QgIzJmIHeniQ8/Xf
-	 OwMdZhRwtpscdgcZQqkOdXG1fPyebxSfkl7SX03Nk1KO6iIrn0Ok4UFxf5WqGu0s4QI1B
-	 Vurc8eQXDv+NJLIc3+e5DB4hAixO12/5JIi5fDB/ojjRClDDlNnxPpP32wwvSU8qnHffz
-	 1uQ0gCxjsPUfTO7uXQxiK7dKQ9/qDQMIEG6WJrTr7GJ3LpoCC1Td5OxW4SZRUdHSYzSyI
-	 sUWvWhsDOISti8+xrPxaVold4jiIq4i5HQqh+hdENBh6iNn39fZxHAid5q+aVzKQdyg==
+	bh=FbcDAiitCPy2FMKBBo0fD4sdYLQNskf0S2BACkZXZ4I=;
+	b=T5XwclmAIG5/VFTMtugiRl8BLj61+VNxopS0sWo6p3XS46dOocl2QfnCPYqfMoOH6sMV
+	 jLj6yaPRPnFAbsFMR2mv1jxuLNWREejH93zz45y10ph+JLM50pJsF3/RT8kvm4ZqTr2xF
+	 a/eN1LT4r6qmERiRs9FoAFy7UlBGkpIwbbip67Q4RSbazYJzAyrffiRK90uRZ+kJnG0mc
+	 axyMf/nuU7VG3a0xCnl5YOZ5pJIXO9iOGwddjrQ+i8+9PIPBMSX/miAAhWzfScNgG1NsL
+	 2vE9c6yOTf5eTcy5hcYLUuv+rfxxMV7VeutVlNJ9hzqdbaRUatHaexDVLjA3Rkx1shQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjHGtfuJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hHdD+ZuN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC15B606A697;
-	Wed, 16 Dec 2026 18:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA55606A33C;
+	Wed, 16 Dec 2026 18:07:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjHGtfuJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C55D1F00936;
-	Wed, 16 Dec 2026 18:07:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hHdD+ZuN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E570C1F00936;
+	Wed, 16 Dec 2026 18:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444444;
-	bh=q0ingquLO0XqxidGiINHbAIZCPbyfQK1IIHxmfsDbg4=;
+	s=korg; t=1797444447;
+	bh=FbcDAiitCPy2FMKBBo0fD4sdYLQNskf0S2BACkZXZ4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QjHGtfuJPEX+HNaf5kexN+b6APGTIvk94JeBx04f4mUeOFPGRtVC/dLpFll4nRB7X
-	 I7tXwlrCXiv3pOE4PQaQ2Ff4jPeuIjWPPVYx/wBfL11EkELV7qaciCbBUe21w3VyhQ
-	 XdvcTgSZ8xLd3X4E7reGjlnp54Alu5+/9kVBhbEk=
+	b=hHdD+ZuNsVUI24jSbuCb7g70jAS/XeixbZnV7jZI5jf24nN3aZC6VXwIm8ZuRiWmG
+	 tCoIprNAY54T21j+qdmAl24B+1GgZzWiyDSGSATzpn0esFyCeCTAbVgwROJ+nx/eu9
+	 fvfYoNnh7LMrbb/QlWaGsOl+Wm7XNvNofwjjgg04=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 110/540] tools/bootconfig: Preserve arrays starting with an empty value
-Date: Wed, 16 Dec 2026 15:46:07 +0100
-Message-ID: <20261216145249.083522579@linuxfoundation.org>
+Subject: [PATCH 6.1 111/540] tools/bootconfig: Reject extra positional operands
+Date: Wed, 16 Dec 2026 15:46:08 +0100
+Message-ID: <20261216145249.108709792@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,93 +70,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 
-[ Upstream commit 1eaf3cfb74c6b4efd1cc76835cd77316ee2b497f ]
+[ Upstream commit 2e0832921f48605fc64fc526fb7173cbde7bae9e ]
 
-bootconfig -l treats an empty first value as a key without a value.
-When the value is an array, this drops every subsequent entry from the
-output. For example, 'key = "", "value"' is printed as 'key = ""'.
-Reading the list output back loses the second entry.
+The bootconfig CLI accepts one input path but only checks whether a path
+is missing. Commands with several operands act on the first one and can
+report successful completion. For example, bootconfig -d first.img
+second.img removes bootconfig from only the first image and exits zero.
 
-Check for a child value node instead of checking the contents of the
-first string. This lets xbc_show_value() print all the array entries
-and keeps the existing output for keys without a value.
+Reject surplus operands before calling the command handler. Add tests
+for list, apply and delete with an extra path.
 
-Add tests for direct arrays, appended values, nested keys, empty
-scalars and keys without values. Exercise list output from both a
-configuration file and a test initrd.
+Link: https://lore.kernel.org/all/6e1358cefd6ed85c1c264cfbe195b913a8a0aca1.1795650002.git.edumucelli@gmail.com/
 
-Link: https://lore.kernel.org/all/e716b73c17e214705729996a0aa3bc45035a1a01.1795356673.git.edumucelli@gmail.com/
-
-Fixes: e4f70b7badb4 ("tools/bootconfig: Add list option")
+Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
 Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c             |  2 +-
- tools/bootconfig/test-bootconfig.sh | 27 ++++++++++++++++++++++++++-
- 2 files changed, 27 insertions(+), 2 deletions(-)
+ tools/bootconfig/main.c             | 5 +++++
+ tools/bootconfig/test-bootconfig.sh | 5 +++++
+ 2 files changed, 10 insertions(+)
 
 diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index b2f0b7e98f7ab..8385e93fa9955 100644
+index 8385e93fa9955..27b47f48a76cb 100644
 --- a/tools/bootconfig/main.c
 +++ b/tools/bootconfig/main.c
-@@ -140,7 +140,7 @@ static void xbc_show_list(void)
- 			break;
- 		}
- 		printf("%s = ", key);
--		if (!val || val[0] == '\0') {
-+		if (!val || !xbc_node_get_child(leaf)) {
- 			printf("\"\"\n");
- 			continue;
- 		}
+@@ -563,6 +563,11 @@ int main(int argc, char **argv)
+ 		return usage();
+ 	}
+ 
++	if (argc - optind > 1) {
++		pr_err("Error: Specify only one input path.\n");
++		return usage();
++	}
++
+ 	path = argv[optind];
+ 
+ 	if (apply)
 diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index d2e9ddc40769a..3d1e5c38ed70f 100755
+index 3d1e5c38ed70f..2bb5286575432 100755
 --- a/tools/bootconfig/test-bootconfig.sh
 +++ b/tools/bootconfig/test-bootconfig.sh
-@@ -14,10 +14,11 @@ ALIGN=4
- INITRD=`mktemp ${TESTDIR}/initrd-XXXX`
- TEMPCONF=`mktemp ${TESTDIR}/temp-XXXX.bconf`
- OUTFILE=`mktemp ${TESTDIR}/tempout-XXXX`
-+EXPECTED=`mktemp ${TESTDIR}/expected-XXXX`
- NG=0
+@@ -72,6 +72,11 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
+ echo "File size check"
+ xpass test $new_size -eq $(stat -c %s $INITRD)
  
- cleanup() {
--  rm -f $INITRD $TEMPCONF $OUTFILE
-+  rm -f $INITRD $TEMPCONF $OUTFILE $EXPECTED
-   exit $NG
- }
- 
-@@ -157,6 +158,30 @@ $BOOTCONF $INITRD > $TEMPCONF
- cat $TEMPCONF
- xpass grep \'\"string\"\' $TEMPCONF
- 
-+echo "List output preserves arrays starting with an empty value"
-+cat > $TEMPCONF << EOF
-+flag
-+empty = ""
-+array = "", "value", ""
-+append = ""
-+append += "value"
-+nested.array = "", "value"
-+EOF
-+$BOOTCONF -l $TEMPCONF > $OUTFILE
-+cat > $EXPECTED << EOF
-+flag = ""
-+empty = ""
-+array = "", "value", ""
-+append = "", "value"
-+nested.array = "", "value"
-+EOF
-+xpass diff -u $EXPECTED $OUTFILE
++echo "Reject an extra positional path"
++xfail $BOOTCONF -l $INITRD $OUTFILE
++xfail $BOOTCONF -a $TEMPCONF $INITRD $OUTFILE
++xfail $BOOTCONF -d $INITRD $OUTFILE
 +
-+echo "List output preserves empty array values in an initrd"
-+xpass $BOOTCONF -a $TEMPCONF $INITRD
-+$BOOTCONF -l $INITRD > $OUTFILE
-+xpass diff -u $EXPECTED $OUTFILE
-+
- echo "Repeat same-key tree"
- cat > $TEMPCONF << EOF
- foo
+ echo "Delete command check"
+ xpass $BOOTCONF -d $INITRD
+ 
 -- 
 2.53.0
 
