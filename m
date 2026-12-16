@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435884;
-	b=wQHuDOCVvRHNjVcURq/Ged0juf5c052r3btVGs8VD+uZsiIRkPHMy1xHfm58hoFDpUbs
-	 wBsJA+WPsndShujWyTkZ3BGsDfkbYtzrKuo6Cb2iDaXpxuWwDS12vlfJTIp3sKmpDxeEw
-	 oQnaeD1MBB20fDtVVyZrrW178Xea7t3+dYwD7d45CxOrZHj/r9dSm0TowQeZORJUEhmSV
-	 2Oda4bFnT2IXpr0escfWT6s0htZ6qBXuzd8/zGNcxjjVGCQCorXwE8A7DPZQcvVdNe+gA
-	 VvnMVggffzmGgtydxxrjowpKONcQe+QYPBdRg1BQN9zdMQ6Y9abE0+XBBu5epa4Kkqg==
+	t=1797435887;
+	b=hGjHhmiz67zJG/v97AT5LE+VObuW0cjWyy+2TLxerEkiQL/iId4xALJWEvwQB7ukkWA1
+	 TITutfh2m6O4oaVAmm/NWrgHbAPtYq4xc6GJiTLtNKZhGb4bJ7RO/Ru84OcVm/hpbn8zm
+	 JYbLQROwL3KS/JPYoQezGEyDXUu1wnwLj7lhKJyrNPrBkvqTb+2WTr61hUnMcUBcQ9aD8
+	 hWEcuNrjOHXmKhtsTV3zIZ0CezX5xHYCzJr7B+wGMrmgSap8y50OlqhbQLX+QrxIg+V8e
+	 cB3lk3MEZaPAbL57zU6PoCIe0o71SAV4yjwjJ+VgLciVh5RPIPHeAYUnp3I1eAi7flQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=f1ru2r3GRo6Oqa07TElxGL1WAole5EdtKlGTrQ4gJ0I=;
-	b=Y5g3LS2HkIPZfL0NDm4j9NMbz9+SciaqjWmud3V7gJwA9CdqjRnNQu+R4TYTBk+4IVoF
-	 dnwTqI1vykqVaCpr3azRr0IElGCPuAgHKvKnrRWMYmquIbUxY9ttYl/CcEj6yyM91EdVM
-	 mP4Xx3JurNZkos0CzvBAx2SLwfzjx7F2xzTxy43kssGBujPTukxJf7ljiqzIxjnHmXZAa
-	 LkzL72ZwqQHrpIRV9ZZrt6JYqX8PFQJLakDle+LOClOnkkjBBrr+Z6OkTz8KO1dO9gWMy
-	 6dAwrARNIS/iSRNrujjESCCm6oe+Yupax86SWY1H3VIhaZyHH00Ccydn95e2fA6XEdA==
+	bh=uEe1qoxEqWv8OIV0HytLWXeSSS2gzc+oXzT7FGSQbWc=;
+	b=4HfiQb2H3Lg8wvhergRIZGsl/OGUIqIYbRxBTys5F45rq9RQ4vnsGA6yxatwDBUN6ghK
+	 NbG7uJbj602GIhIJQtHvN/SPm8Ag4SGSS6jKUmtB4sKvD3vyuSb1mBmU7iAu3AQK+FzSZ
+	 hScUqKuGpruuyHpC9FOq0XGL7elGxxNJY8UAqQFANr6o+5nPLRVeWQD71+20bzdNNhOvs
+	 FhnElozWe0/Irw0jhfEpCiPPcOAKIRyyiqHwRuR5GnNWqqQsHxSivNvrEdK3SCvKTYBq2
+	 jK5INfQZR8AEHIEIBK/uT6g6wV5+oD+PRoEqfK86ioLq8/g9sSLW4B1+rrphdjYhovA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kYJA6TtR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ygf/JdrI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4B8606A31D;
-	Wed, 16 Dec 2026 15:44:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C48606A31D;
+	Wed, 16 Dec 2026 15:44:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kYJA6TtR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C079A1F00936;
-	Wed, 16 Dec 2026 15:44:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ygf/JdrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8645A1F00936;
+	Wed, 16 Dec 2026 15:44:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435884;
-	bh=f1ru2r3GRo6Oqa07TElxGL1WAole5EdtKlGTrQ4gJ0I=;
+	s=korg; t=1797435887;
+	bh=uEe1qoxEqWv8OIV0HytLWXeSSS2gzc+oXzT7FGSQbWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kYJA6TtR67tTNOQ2NY/4cpfBf/CTSmn4OhQDHJ+M4iUl3A0ZcTSrUG9z3NUM1At2s
-	 nT5BQ+StcvY0oRAA+EkkFEBJw0vglSMFAi7mXGMBZPB7ZMWCQn/X13P8gaSmP+2zPn
-	 E4zg4ZQXhN65EoALNFT7t/4faWw2KbNPEmwmLGoQ=
+	b=ygf/JdrI9BnDMWkKPE9e6YK3Em37aA69zurQ/p1XdhoWw+g59v1ouIbFt8aWpg++/
+	 QDd9oJwHhg8PVfCv6oGSMcT+/llj08IY3CNllLXelqL4GsUCRAbqgK42uTnWs2VDUv
+	 MqmJcA+YRwrTsesaQmjP/gzGDCCITbaRjCBWN/FU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Oliver F. Brown" <oliver.brown@oss.nxp.com>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
 	Frank Li <Frank.Li@nxp.com>,
-	Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
-	Vinod Koul <vkoul@kernel.org>
-Subject: [PATCH 7.3 0821/1124] phy: freescale: phy-fsl-imx8-mipi-dphy: Fix hs_zero underflow
-Date: Wed, 16 Dec 2026 15:49:22 +0100
-Message-ID: <20261216145403.394542832@linuxfoundation.org>
+	Peng Fan <peng.fan@nxp.com>,
+	Lee Jones <lee@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: [PATCH 7.3 0857/1124] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
+Date: Wed, 16 Dec 2026 15:49:58 +0100
+Message-ID: <20261216145404.312804030@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,60 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oliver F. Brown <oliver.brown@oss.nxp.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3 upstream.
+commit d8c3597234f6feb88aa8c56de2f1d5988d08c5ee upstream.
 
-The hs_zero timing is computed as
+lpi2c_imx->dma persists across transfers.  On a DMA read, the
+disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
+If a subsequent DMA read fails in lpi2c_dma_config() or
+lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
+cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
+pointer.
 
-	n = (144 * (hs_clk_rate / 1000000) - 47500) / 10000;
-	cfg->m_prg_hs_zero = n < 1 ? 1 : n;
+Reset dma->rx_cmd_buf to NULL immediately after freeing it.
 
-hs_clk_rate is an unsigned long, so the subtraction is done unsigned and
-wraps for any rate below about 330 MHz, where 144 * MHz < 47500. Because
-n is a u32, the wrapped value is never seen as negative and the "n < 1"
-clamp does not take effect. The garbage value is then truncated into the
-8-bit m_prg_hs_zero register field. At the minimum supported rate of
-80 MHz this programs 199 on 64-bit and 181 on 32-bit, instead of the
-intended minimum of 1.
-
-Make n signed and do the arithmetic in int so the clamp works on both
-32-bit and 64-bit. The divided rate is at most 1500, so 144 * 1500 fits
-easily in an int.
-
-Fixes: f4c8116e294b ("phy: Add driver for mixel mipi dphy found on NXP's i.MX8 SoCs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Oliver F. Brown <oliver.brown@oss.nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
+Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
+Cc: <stable@vger.kernel.org> # v6.14+
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-Link: https://patch.msgid.link/20261110120546.6247-1-stefan.ghetu@nxp.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261208163248.1658285-2-lee@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/i2c/busses/i2c-imx-lpi2c.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c
-+++ b/drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c
-@@ -191,8 +191,7 @@ static int mixel_dphy_config_from_opts(s
- 	unsigned long ref_clk = clk_get_rate(priv->phy_ref_clk);
- 	u32 lp_t, numerator, denominator;
- 	unsigned long long tmp;
--	u32 n;
--	int i;
-+	int n, i;
+--- a/drivers/i2c/busses/i2c-imx-lpi2c.c
++++ b/drivers/i2c/busses/i2c-imx-lpi2c.c
+@@ -1100,8 +1100,10 @@ disable_dma:
+ 	/* Disable I2C DMA function */
+ 	writel(0, lpi2c_imx->base + LPI2C_MDER);
  
- 	if (dphy_opts->hs_clk_rate > DATA_RATE_MAX_SPEED ||
- 	    dphy_opts->hs_clk_rate < DATA_RATE_MIN_SPEED)
-@@ -276,7 +275,7 @@ static int mixel_dphy_config_from_opts(s
- 	cfg->mc_prg_hs_prepare = dphy_opts->clk_prepare > lp_t ? 1 : 0;
+-	if (dma->dma_msg_flag & I2C_M_RD)
++	if (dma->dma_msg_flag & I2C_M_RD) {
+ 		kfree(dma->rx_cmd_buf);
++		dma->rx_cmd_buf = NULL;
++	}
  
- 	/* hs_zero: formula from NXP BSP */
--	n = (144 * (dphy_opts->hs_clk_rate / 1000000) - 47500) / 10000;
-+	n = (144 * (int)(dphy_opts->hs_clk_rate / 1000000) - 47500) / 10000;
- 	cfg->m_prg_hs_zero = n < 1 ? 1 : n;
- 
- 	/* clk_zero: formula from NXP BSP */
+ 	if (ret)
+ 		i2c_put_dma_safe_msg_buf(dma->dma_buf, msg, false);
 
 
