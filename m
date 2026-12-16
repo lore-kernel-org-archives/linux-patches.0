@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436235;
-	b=Eax8fMjilcuXO5oqgPjkxWBfSmrYWLInl56w29WXif/pKxZ+Dc/Va/eq7PV4X73ODZ19
-	 bhFc4P2CtEUV6+s9CKr2p7c7djoQqNMGewh6RezLQhc2S1XY2ZfFmyFLQ0eVOXFc7Kw2y
-	 h6W4DECbrzZrAYGAUbpW3u7mnHjsgWnCapXmVj1FAV165p7WC/nyZZ+HHaIFehMCfoPa8
-	 wC81U0uvXrTNB+yJRyvo2+WhX44RIvM91swoAJjikD2rdkEfmw1Dp4zCu78amoJmI/KJG
-	 2uZDIuaayVzQ1JwKGjc6pvp3rvi5HujvgZDFIr54A3SyNkIIaCdgP4pnpwC4FZJ5/uw==
+	t=1797436238;
+	b=ITpfq8oAkGlqjODJrCsGKFA8Jrlu+1nhEMQLOWq7uOdEmWxl4fw9nBmrvm5NYrjzzyOm
+	 ZxUTjtvvg9Yz1KAhhG5wQm/ptRCaOJAAy+zPvLbZumGeENC6iQjRp68ioqisvbxApfoM5
+	 K2wia28+haFJwn4J5eqZpMpIMtMQFyFRlhAOoQ24GXsQ4a9A6Xg01PdhK8uOdNh8pwT0v
+	 nX/+7zRCtceWR7RAVIO5/RkWF/RnxslsufXlph9g0JnhNfFQxUqZ6H0Hym8RPoM2eBoos
+	 OwdEbjA+Mc+yhFhTYU/oUEYqrWK77VioRPM7CsXv0M26DBbDXrGzKxg7kRwqiPiKKwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436235;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436238;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fBSyXsvisMSmwMVzeEEN98LMG0+pXh4FtjpAKNboTKk=;
-	b=4cYOYKpbR+pRQOUBqY/D4BWCzkb6SSWhumG0puV0uuZwfa9+xBpooQYlsIi5UB04g1gD
-	 LTDy2VB7gLubCbXeuM8C4Ho8M3/zTkHrfajYJmHDmCaCXKqbU8Aa1TdguAMZEWWT4NgAi
-	 ZJL1I6g0KAbDHqDl9sIH7J25VIJStTIW0y3BYYwu/mIvv47+MU+7ZTGcEuytUZZQOGW1h
-	 AARJU0HLgmumRDjUBnxj24Ue5dmMtnYpanepdXuYdTX2bqzJ288FRe9RLKEqLrEs6erug
-	 u3+WgeeOOzsldwz5b6LrD8Fo3YeH3zTAQkLsf1z/lTeCOkWiMp59vqqgbKUTGb1cOmA==
+	bh=s7f6FbQbgYZx9JnMFGkd1vU/vAB4DR5ae7lyCjUSMqI=;
+	b=YSkvbY18R+UbNjWHq14KRBDzoxmboKy+4SNXTM7zvb0oIcmw8oPM5MbPUvT9pRYm5yZm
+	 ypcUPzERN4d4n91lDh9/OXHr0s0cJ+/RXxn2MAmMGyNghL3qjYtPVFfKCvXStB+aJ3qvC
+	 F4/LrST+9Y4LLQYwBI20XXuYNZuMKNzbPkDdXooESd7WgRJCzx3kt0UpCO6aJNXU9Ip0x
+	 Iol3YCkqR8U9gnv0XL/onuf+YGQwQqngQzf9LM3aljDwMeIlsba+bzo7JpqoJfqvaz0rn
+	 Exr26wkd0K+Ij3o5hBUZF8teUXWO6R+NWg3xZCc7MWetEuojq2D9h1ECEqUfRoljr/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jclsscsO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZNQI/3xQ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025E6606A338;
-	Wed, 16 Dec 2026 15:50:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 312B1606A6A8;
+	Wed, 16 Dec 2026 15:50:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jclsscsO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57E281F0156B;
-	Wed, 16 Dec 2026 15:50:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNQI/3xQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA781F01569;
+	Wed, 16 Dec 2026 15:50:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436234;
-	bh=fBSyXsvisMSmwMVzeEEN98LMG0+pXh4FtjpAKNboTKk=;
+	s=korg; t=1797436237;
+	bh=s7f6FbQbgYZx9JnMFGkd1vU/vAB4DR5ae7lyCjUSMqI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jclsscsOG9CyMpn0y5HyUfveGIEaR/qA9j3HR3aCdK7RWPquslcQOdIn9Cega42wG
-	 TzeRJfJizMgr6DgPH29oxBoayjlCK1Hk1RGgFp3/zpMhD8FxmenzQvZszCuxbQBX3K
-	 Oa1/3bQ2bH8kjhxCm15A4h2kIeD+h6xtsDH+dtFc=
+	b=ZNQI/3xQ0iGhUFNTqWUCAXDy//lV5HMuLbs7s+hFde80iY6gAWYN5tzu2WCcsUQSK
+	 7KvjfpY1nw73cT6cCyhyB5oURFNJrDlr/nxUfXNEeAWIPr18wLgG37CFdRQ2Yh1LEB
+	 wbcF7OCu5GkbYom+S3rDfi+b6KiyAAXdJON3WSGE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Daniel Baluta <daniel.baluta@nxp.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 7.3 0945/1124] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
-Date: Wed, 16 Dec 2026 15:51:26 +0100
-Message-ID: <20261216145406.482162498@linuxfoundation.org>
+	Matt Turner <mattst88@gmail.com>,
+	Helge Deller <deller@gmx.de>
+Subject: [PATCH 7.3 0946/1124] parisc: align the boot wrappers page-aligned BSS
+Date: Wed, 16 Dec 2026 15:51:27 +0100
+Message-ID: <20261216145406.505153874@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,56 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Ghetu <stefan.ghetu@nxp.com>
+From: Matt Turner <mattst88@gmail.com>
 
-commit b7fda3af3d58f99f17b1d4503945f6174b6ae93d upstream.
+commit 9241cebd55f90cf3a8de1b91f3dcf8d62c6c4e1b upstream.
 
-Avoid getting error messages at startup like the following on i.MX8QXP,
-i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
+real2.S puts real_stack, the stack the boot wrapper uses for firmware
+calls, in __PAGE_ALIGNED_BSS. In assembly that is only a .section
+directive, and aligning the section is the linker script's job, which
+the main kernel's BSS_SECTION() does. The boot wrapper's linker script
+has no rule for .bss..page_aligned, so the catch-all *(.bss.*) sweeps
+it up wherever the preceding input section happened to end.
 
-nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
+In a gcc build of the boot wrapper for a C8000, real_stack lands at
+0x1506168, which is aligned to 8 bytes rather than to a page. Where
+it lands depends on the sizes of everything placed before it. An
+experimental clang build put it at an address that was not even
+doubleword aligned, and real64_call()'s first store to it took an
+unaligned data reference trap before the kernel had been decompressed.
 
-The same was already done for imx-ocotp and imx-ocotp-ele by commit
-48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
-SCU based driver was not covered.
+Align the section and name it explicitly, ahead of the catch-all.
 
-This shouldn't cause any functional change as this alignment would
-otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
-
-Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
+Signed-off-by: Matt Turner <mattst88@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-9-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Helge Deller <deller@gmx.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/imx-ocotp-scu.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ arch/parisc/boot/compressed/vmlinux.lds.S |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/nvmem/imx-ocotp-scu.c
-+++ b/drivers/nvmem/imx-ocotp-scu.c
-@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *con
- 	return res.a0;
- }
- 
-+static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
-+					     struct nvmem_cell_info *cell)
-+{
-+	cell->raw_len = round_up(cell->bytes, 4);
-+}
-+
- static struct nvmem_config imx_scu_ocotp_nvmem_config = {
- 	.name = "imx-scu-ocotp",
- 	.add_legacy_fixed_of_cells = true,
-@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp
- 	.owner = THIS_MODULE,
- 	.reg_read = imx_scu_ocotp_read,
- 	.reg_write = imx_scu_ocotp_write,
-+	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
- };
- 
- static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
+--- a/arch/parisc/boot/compressed/vmlinux.lds.S
++++ b/arch/parisc/boot/compressed/vmlinux.lds.S
+@@ -76,6 +76,9 @@ SECTIONS
+ 	. = ALIGN(8);
+ 	.bss : {
+ 		_bss = . ;
++		/* __PAGE_ALIGNED_BSS is only a .section directive in assembly. */
++		. = ALIGN(PAGE_SIZE);
++		*(.bss..page_aligned)
+ 		*(.bss)
+ 		*(.bss.*)
+ 		*(COMMON)
 
 
