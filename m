@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442174;
-	b=2O9zd73RkzZp71BSvcxCM+xIHzn9c46Xl3r1YxSlceqvBpfmJnhUgfCuGGQxGOI0Gdyg
-	 CKIs0WlDy65UQpeJcpHYY9ikPBR/WDQatZYUuuxHGqq3nX9f2qcpVH/tCHLhBSsQkHjRC
-	 amB98lzRT3bmHxWpjs4fbSJ0lbNNHDtGQapKzOI6jzOkXLl5uvA7vmsPU0nzeXcEN8Miq
-	 W2RDad4iqAeAHuZc/wEPW/dThTr229J3bnXTw/dLy4kigVf2BW88nN5e+m7t+k7501vyE
-	 U7RoFBro+22/J7nXJ5owhoTPUm2RyBYQxogPFpz+Rl7UmY2cqablBnkErl32sccZI3Q==
+	t=1797442177;
+	b=uL4ck9QuVVWaJXldn9sYp/ibBIjoyZs7iS9TLl3P5kkaEgUZwQchNn08Bi/mLkrRppQ5
+	 4u4z4KeT2wUz7NsRu+oasZa4HQ4GfTxKNn/EtBVzsFf1mN4IMJrtPfABuAXgylA+2pPkD
+	 GmsX78Dmwq/v8ywhmF6/Bqfxn/7gRND1jB01Uq9Fo5Vip/oxWCX4ikbVevSQ83dJf+UFS
+	 Uy8bcBBCiLfr8AcEkAi3yh0XCnyR8T3gfpG26Cx+Ct0dsdgxYxo53ifMpLa7v2EF3uqP3
+	 hfC5aujGwuzzfb9xaSH4cY1YQRP8SuV1QZvrGfLyr8kXG4fSwLsloBjADIp3dGvtY2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442177;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cT5UGIi+9vb1f6VHbc38gel/KqvtbFmZPxZHhaAmpk0=;
-	b=GOVsJJO0zNtYsgHEqx4a2eAzKS02qrmoe/S+CGanFbTc8m+WwRomtyrdBnOdVS/gVUKG
-	 fUtoVP73df+onEB9uwJDBgUdrUjbQd/18EyLRfCSoiZ4TqF/2jhAKyZaZVSUpRMrdMPk5
-	 pCX2HVHHK4sIRvr2jYZoKbjBtBrODi1jrfxNBg6tmn9zqAnZ7K2jgAhaXWIs03OVFVBkf
-	 63LsT1SiDHDY033/GVLy1Kb+ED9as1QwsQyzTRaSAqAkz9zQ3N/YbTQ0n2bQVournSFP5
-	 t5CBemI8SKQJvcG4Z25FEwLReFwjZwg+ef7RE7MZKc5JQaUipyA1P/mjT/CHkTUUmbg==
+	bh=mOgBy0YZbkgWOXLSb5w0H2KHa1PG2reMHkqDrrhK6Eo=;
+	b=yzoCe0tX0T6848SbcL4QDQ3/asjx1eRqvo9P4aU1WqPY5FqM/9u1qwTo8MRiE5oFtjsW
+	 7rlhY2owv6AUvLgG69Re1JvQVtEB+hipVBRSUAu7EYFPddhLlVzBxUUjpXO9qpeST/1Im
+	 rtSvYQtGFag/M1jTztLgBHrGn8Non9ZjSiw9lqebAQWA2FjnWhGxENEv27yEJ/HY7bBZc
+	 oku3sb15a6aw5dxQTqKIaB3Yc9LtNL9fX3sLib/VSWgz5a1h9ivghVXT4bY1/dbh/Wqz1
+	 dYpuBXNq/MATEk+mcULeFGNmB+N7ahPHuOKlH1AlF3JicuaORHTUpLDGVbIU4Q+EJdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RzK3Le8X;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A0Nb3ntW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A09D8606A32D;
-	Wed, 16 Dec 2026 17:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64829606A320;
+	Wed, 16 Dec 2026 17:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RzK3Le8X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1CE1F01569;
-	Wed, 16 Dec 2026 17:29:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A0Nb3ntW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8A781F01562;
+	Wed, 16 Dec 2026 17:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442174;
-	bh=cT5UGIi+9vb1f6VHbc38gel/KqvtbFmZPxZHhaAmpk0=;
+	s=korg; t=1797442177;
+	bh=mOgBy0YZbkgWOXLSb5w0H2KHa1PG2reMHkqDrrhK6Eo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RzK3Le8XbSTvyunQhDMT/T1ql7rOUKNpsrU9g8DQ/N8QPc9M2vmijyqe0EiaioTmB
-	 92TqdO2St8QJe3i9lJkltNpi0CxsFhweJTEMyuLccb9mpE1wN8ehIjK3FDUpNQAZAV
-	 P8wccsa+P4fCC1lZIWSQs1J5Q9THw1gqcyYwzStM=
+	b=A0Nb3ntWuuw/pPRz7Qex8v8d7O+Ig9t/2Eq9W4zqBmfsdvBycVuVdK/CJzRrs8ixz
+	 Ldcg3X/X7xP9cYOOQFSWySuVkyKHek8DgxTxIJ9Lv3C8Q7SrT0HR4hfM+puZcy2S0b
+	 m2VqcQiUfAa6FSC9a9GkkUvHBmaA/ZvED6rzGAkw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sanman Pradhan <psanman@juniper.net>,
+	James Hilliard <james.hilliard1@gmail.com>,
 	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.12 688/747] nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
-Date: Wed, 16 Dec 2026 15:52:38 +0100
-Message-ID: <20261216145323.867998455@linuxfoundation.org>
+Subject: [PATCH 6.12 689/747] nvmem: layouts: onie-tlv: check both field header and value bounds
+Date: Wed, 16 Dec 2026 15:52:39 +0100
+Message-ID: <20261216145323.892670941@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,78 +67,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sanman Pradhan <psanman@juniper.net>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-commit 7d30099b8b784aa9c4b6505317ebd0c45c0bf57a upstream.
+commit 9ebb9064ed8d9532e0f47d2799e6b89c7f2874d7 upstream.
 
-sprd_efuse_read() reads a single four-byte block into the stack variable
-"data" and then copies the caller's full "bytes" length from it. The
-provider advertises word_size and stride of 1, so a whole-device sysfs
-read reaches the callback as a single 96-byte request, and
-__nvmem_cell_read() likewise submits cell->raw_len in one call.
+The table CRC does not validate individual field lengths. The field
+iterator can read a two-byte header when only one byte remains. Its
+value length check also counts the header as available space and can
+publish a cell extending beyond the table.
 
-Reading the whole device (96 bytes for ums312_data) therefore copies 92
-bytes past the end of the four-byte stack variable into the caller's
-buffer. The read is reachable from the nvmem sysfs file when
-CONFIG_NVMEM_SYSFS is enabled, and from any DT cell wider than four
-bytes. Only the first block is read, so the returned data is also
-incorrect: later blocks are never fetched.
+Check the remaining space before reading the header and exclude the
+header from the space available for the value. Stop at the first
+truncated field, keeping any complete cells already registered.
 
-Read and copy one block at a time, capping each copy to the bytes left
-in the block so it cannot exceed sizeof(data), and account for an
-unaligned starting offset.
-
-Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
+Fixes: d3c0d12f6474 ("nvmem: layouts: onie-tlv: Add new layout driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+Link: https://lore.kernel.org/r/sashiko-outbox-219531@kernel.org/
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-11-srini@kernel.org
+Link: https://patch.msgid.link/20261201232657.537736-2-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvmem/sprd-efuse.c |   17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/nvmem/layouts/onie-tlv.c |    9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
---- a/drivers/nvmem/sprd-efuse.c
-+++ b/drivers/nvmem/sprd-efuse.c
-@@ -5,6 +5,7 @@
- #include <linux/delay.h>
- #include <linux/hwspinlock.h>
- #include <linux/io.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/nvmem-provider.h>
- #include <linux/of.h>
-@@ -297,6 +298,7 @@ static int sprd_efuse_read(void *context
- 	bool blk_double = efuse->data->blk_double;
- 	u32 index = offset / SPRD_EFUSE_BLOCK_WIDTH + efuse->data->blk_offset;
- 	u32 blk_offset = (offset % SPRD_EFUSE_BLOCK_WIDTH) * BITS_PER_BYTE;
-+	u8 *buf = val;
- 	u32 data;
- 	int ret;
+--- a/drivers/nvmem/layouts/onie-tlv.c
++++ b/drivers/nvmem/layouts/onie-tlv.c
+@@ -110,8 +110,15 @@ static int onie_tlv_add_cells(struct dev
+ 		return -ENOENT;
  
-@@ -308,10 +310,19 @@ static int sprd_efuse_read(void *context
- 	if (ret)
- 		goto unlock;
- 
--	ret = sprd_efuse_raw_read(efuse, index, &data, blk_double);
--	if (!ret) {
-+	while (bytes) {
-+		size_t avail = SPRD_EFUSE_BLOCK_WIDTH - blk_offset / BITS_PER_BYTE;
-+		size_t count = min(bytes, avail);
+ 	while (offset < data_len) {
++		size_t remaining = data_len - offset;
 +
-+		ret = sprd_efuse_raw_read(efuse, index++, &data, blk_double);
-+		if (ret)
++		if (remaining < sizeof(tlv)) {
++			dev_err(dev, "Truncated field header at 0x%x\n", hdr_len + offset);
 +			break;
++		}
 +
- 		data >>= blk_offset;
--		memcpy(val, &data, bytes);
-+		memcpy(buf, &data, count);
-+		buf += count;
-+		bytes -= count;
-+		blk_offset = 0;
- 	}
- 
- 	clk_disable_unprepare(efuse->clk);
+ 		memcpy(&tlv, data + offset, sizeof(tlv));
+-		if (offset + tlv.len >= data_len) {
++		if (tlv.len > remaining - sizeof(tlv)) {
+ 			dev_err(dev, "Out of bounds field (0x%x bytes at 0x%x)\n",
+ 				tlv.len, hdr_len + offset);
+ 			break;
 
 
