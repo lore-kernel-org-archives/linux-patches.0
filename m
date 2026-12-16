@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441099;
-	b=kFcVHM7qslkAb5n3GVEBOabDYiTEluSgxRXgs8c+Fsb35Tw0vnNIPzNv6mXWhuWEM2en
-	 YSZSqoX45mlIxeJLo7J3VPq5GxRpUfGCUcFT1upJSWQz8OAIortUneKX8m7wlHxNQudyQ
-	 n7dR9Wib3lfSrAqmJYCX1tFvyblPQaPA4fvc1L/wbKFr8j4O0b43gQSWKegqJGQbdegj3
-	 v8gvMVHHV0uTt/Jtc90RhY8yqnUIqydHHjOx6FZAXLbErfpkFObY36kAODfLw2WzJaHwV
-	 azhORdY2f/ku47Z3w/c+1J7DVbEBGkAqWv38s66O+Al9o6KbfFp56vDpgoM3y9FLn6w==
+	t=1797441101;
+	b=ODpgYJ45v4iduZibLo7DEsw8UyoEM1pq0VRMKl+aHoqlt83r6VyuRCcIQ/UMUipfPoNk
+	 atPguP798xr0v5twy6Mu7iWScTqGNM4etggmfl9v4DumOwofZ9e13viAyeEqPvPkeKtxb
+	 F4etS5Y/QRSCsS48XGhpqjPBvMcTfb56x3M0zQJB+R0ZIUqkpxtRY/vfQ6wDUwxiYHbUh
+	 h5X0eTXDHG7oJfU1g6SwHNuRPQmo29cfFtem3CKKA7R6MnoCroqvkip+loxoV+vD94yUt
+	 HV68b/kZZiMJAADckh2s2XU3Q2mjQNtR9DSMYmoCx6go65fWgRFPK8RXm0+iJLEIhIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441101;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jIdorG3MEE9kGzvJnS6V+3JBqJOap4kqeCNXhShkv0A=;
-	b=VJ4pSWGIgec88BDpJYevw+Ov7JS+Zmi4Yq1COlUDiw4B8+M5dIm0yPIUinEaMiOpDSaP
-	 rd1jMTJcs/dYI1bLY3f6JkQ11mHeNSjZOzbV10IXBRTQzMD1cEAMSNQbDzVUo1greCK61
-	 yFSfdaRbp+xie3Be3RBmY57+45xf1cskyyBp2gfiwbBTCIe/bJoOr2+7qobWJgxl3xdTK
-	 Ql2ZNYffHe+eIFcu3yIHRvHJxftyfEKbeM+ppsuwnOiWoj8r9v50+Ha3Ljn64FWSqpjjL
-	 iknYVigCjjJP/DieSW3LoBeIUdM4FrxQtFNxr1fstNx9+wsXFz9jPjbVVc5pcmcyY8A==
+	bh=lsO6/J0OcWEy2XOVDWB9UlfGB4j1dOSOvpJ/0ogOSJM=;
+	b=Wbvpryim+izrYNojN0EOo6Di/rFz+Ge1ZwJ4fgOgZ00bVgois8SlJwaC5fdaBtVOJuE1
+	 ND6ggKQNR+f33mKuZ7UUfDixCDezw31KMO6VPcBy/r3H6KlaYjFj+VzfIOCzHgQ5WpTKe
+	 o4vID/r9fHSIgL6//G7NQEOh+7WhA0THzoweYr/eSugrotNwuC9jKzpNZDYL9zDVt0skZ
+	 oquokFpL9J6KIcOjkU5wXwpFe4f9mf2bpXtWIyM/CGgy+gigyVOfG3Yg2lDb7EetUeMFD
+	 nlbN0V6q36/amMVD/v9k2jzDQMOtnmaM+DG3DRjD8tp6EXUToN0zB5wHHBq2DIJ/kwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nsp+6rE7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="AresLP/T";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB6D606A31D;
-	Wed, 16 Dec 2026 17:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEBB6606A31D;
+	Wed, 16 Dec 2026 17:11:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nsp+6rE7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4391F00936;
-	Wed, 16 Dec 2026 17:11:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AresLP/T
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E61F1F00936;
+	Wed, 16 Dec 2026 17:11:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441098;
-	bh=jIdorG3MEE9kGzvJnS6V+3JBqJOap4kqeCNXhShkv0A=;
+	s=korg; t=1797441101;
+	bh=lsO6/J0OcWEy2XOVDWB9UlfGB4j1dOSOvpJ/0ogOSJM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nsp+6rE7rpcHiIJbAPHB8+fgDGCQRVVQXgW1/UDIFcfmBKTo+ticNE6enORGuPgHq
-	 iRSi8UcC3C5Ccjppk32yQ9sTGxEbaFlm2060Q5MDZRpJp+Zt992Hu2Cre02QmlZb/S
-	 Jw4M6CYqWyQYabiYtCRdzluy9zlvGh8hZvgMQ874=
+	b=AresLP/T7NNiaqzox1/rNKCc2Af8v9Rh+xuZGoWGe/9/VEoM1TN72PsPMTdWipLFU
+	 LLQAyP9RleOlsr8VuCpmmhhswKS4ZbI7rrNBhg8SaqGz+Q0C6fgeWLi0X2Nz/GlSZq
+	 qzqgUhdejtB+0mer+vurCl+FZcNfZM+RArBLpS6o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 301/747] net/mlx5e: Hold sync_lock while resetting VXLAN ports
-Date: Wed, 16 Dec 2026 15:46:11 +0100
-Message-ID: <20261216145314.060526802@linuxfoundation.org>
+Subject: [PATCH 6.12 266/747] Bluetooth: 6lowpan: Always consume the skb in chan_recv_cb
+Date: Wed, 16 Dec 2026 15:45:36 +0100
+Message-ID: <20261216145313.055642596@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,88 +67,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit d61480a622be17e5aa981f7ef4e6a0230b1d9049 ]
+[ Upstream commit 0d8f6981f55e28d8fac703bbd0e29bd9496c8b5b ]
 
-mlx5_vxlan_reset_to_default() walks vxlan->htable without sync_lock
-and calls mlx5_vxlan_del_port() for each user port. mlx5e_nic_disable()
-and mlx5e_uplink_rep_disable() call it after rtnl_unlock(), so the
-udp_tunnel_nic work can run mlx5e_vxlan_unset_port() at the same time.
-If that removes and frees the entry saved as the next one in
-hash_for_each_safe(), the walk then reads freed memory.
+The l2cap_chan_ops recv callback takes ownership of the skb on success and
+leaves it to the caller on failure.  chan_recv_cb() violates this: when
+recv_pkt() fails it returns -EAGAIN even though skb_share_check() may
+already have dropped the caller's reference to a shared skb and replaced
+it with a clone.  The L2CAP caller then calls kfree_skb() on the original
+skb, over-releasing it, while the clone is leaked.
 
-Hold sync_lock over the whole walk, and add __mlx5_vxlan_del_port() for
-callers that already hold it.
+Make recv_pkt() free the skb on its drop path and have chan_recv_cb()
+always consume the skb and return 0, including the lookup failures, so the
+caller never frees it again.  A dropped packet is accounted in rx_dropped
+and no longer reported as a receive error to L2CAP.
 
-Fixes: c5eb51adf06b ("net/mlx5e: Fix VXLAN synchronization after function reload")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261113040323.2090829-1-lcy8047@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 11e3ff707278 ("6lowpan: Use skb_cow in IPHC decompression.")
+Assisted-by: OpenCode:claude-sonnet-5.5
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/lib/vxlan.c   | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ net/bluetooth/6lowpan.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-index d55e15c1f3801..41b9fdb9ac863 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-@@ -121,25 +121,29 @@ int mlx5_vxlan_add_port(struct mlx5_vxlan *vxlan, u16 port)
- 	return 0;
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index ab8efe35761e5..12f7bc0399a19 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -344,6 +344,7 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
+ 	return NET_RX_SUCCESS;
+ 
+ drop:
++	kfree_skb(skb);
+ 	dev->stats.rx_dropped++;
+ 	return NET_RX_DROP;
  }
+@@ -355,21 +356,26 @@ static int chan_recv_cb(struct l2cap_chan *chan, struct sk_buff *skb)
+ 	struct lowpan_peer *peer;
+ 	int err;
  
--int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
-+static int __mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
- {
- 	struct mlx5_vxlan_port *vxlanp;
--	int ret = 0;
++	/* The skb is always consumed, so never return an error that would
++	 * make the caller free it again.
++	 */
+ 	peer = lookup_peer(chan->conn);
+ 	if (!peer)
+-		return -ENOENT;
++		goto drop;
  
--	mutex_lock(&vxlan->sync_lock);
-+	lockdep_assert_held(&vxlan->sync_lock);
+ 	dev = lookup_dev(chan->conn);
+ 	if (!dev || !dev->netdev)
+-		return -ENOENT;
++		goto drop;
  
- 	vxlanp = vxlan_lookup_port(vxlan, port);
--	if (WARN_ON(!vxlanp)) {
--		ret = -ENOENT;
--		goto out_unlock;
+ 	err = recv_pkt(skb, dev->netdev, peer);
+-	if (err) {
++	if (err)
+ 		BT_DBG("recv pkt %d", err);
+-		err = -EAGAIN;
 -	}
-+	if (WARN_ON(!vxlanp))
-+		return -ENOENT;
  
- 	hash_del_rcu(&vxlanp->hlist);
- 	synchronize_rcu();
- 	mlx5_vxlan_core_del_port_cmd(vxlan->mdev, port);
- 	kfree(vxlanp);
+-	return err;
 +	return 0;
-+}
 +
-+int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
-+{
-+	int ret;
- 
--out_unlock:
-+	mutex_lock(&vxlan->sync_lock);
-+	ret = __mlx5_vxlan_del_port(vxlan, port);
- 	mutex_unlock(&vxlan->sync_lock);
- 	return ret;
++drop:
++	kfree_skb(skb);
++	return 0;
  }
-@@ -185,12 +189,14 @@ void mlx5_vxlan_reset_to_default(struct mlx5_vxlan *vxlan)
- 	if (!mlx5_vxlan_allowed(vxlan))
- 		return;
  
-+	mutex_lock(&vxlan->sync_lock);
- 	hash_for_each_safe(vxlan->htable, bkt, tmp, vxlanp, hlist) {
- 		/* Don't delete default UDP port added by the HW.
- 		 * Remove only user configured ports
- 		 */
- 		if (vxlanp->udp_port == IANA_VXLAN_UDP_PORT)
- 			continue;
--		mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
-+		__mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
- 	}
-+	mutex_unlock(&vxlan->sync_lock);
- }
+ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
 -- 
 2.53.0
 
