@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433961;
-	b=BkvKbJkokssQkJvGouW5ohoRGNSXIU4lPKZAcJ8Yvv2f3uuLq6cUQihH7CyFUyx5aDlj
-	 h9Pi/nqKbR9k3pahO1vueu+49dGJLQb7+unSP6bFqsCVmL4Xn1GlxQw9xWmcV8sFeUvQ/
-	 MrjUePQORlwpVxe+UFkGNY4wsLgFKoxNXKnfwdotKEsIC6lBL2IzX3qD0xOMx4Y+j85Mr
-	 l6x8DLcVxEipXygDXMWy6oTzMfk4J5I4Tr99Z61MaqGKzCFUpHov+E6Tc5Ove4NOONnCn
-	 9BsKigdb6/qV6OSv+s7pH4vUYjnmAhteyI/5V/1+ow3Or5g/Iy0Jpw06NHv+E7BvUJg==
+	t=1797433964;
+	b=w55WMTlbicymWSzL+6nNNP4MOpNt9KKgWv/l8+JgQ4RawOq7w5w6krA8s463ZYv/0WOc
+	 miMuiSF68a2g7oWsyXragaNZMhBxGza81SzQA5HnEDpEbuGA118HCL7V5YvnkwS2GidLz
+	 3exb915CVO7T4228Jx7754gT4IrVwwxAkfbzllLHlLcOiW/1rs9MnWowME8/QXWftTN7g
+	 /HgOh1U3+mp1wCVr9vzowglyTowDCUCkZ/eOreRKCk+V1DeQVEEyRjhtzZcJvpqssYWkG
+	 1PUVb0E9IBK0UbEcDBY27cq4S92+4Oyt3FRwSVRQH77Fdveq/K3nzQW+ezZuku5iQ9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433961;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433964;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RHhNohu36Drgs2X1Cgh7bBiHgpIYmxyKpmQiy2LnnZs=;
-	b=rCiWg7QEb5dNi16ZB4rhH+ws7sIgLUIZKFdVVMwhIcVgvYs42+GGCYOKKAMtPOA+npFL
-	 rqXdTH+3PYe+/bQWjEuRNZZ9tRk8N3TGCMeMthD+CdE+KgBVOet7szDFkfVqWimC+cmiS
-	 tWs0/bJEGlG8ybdlLFpTE2i9pV15bkl7CfhKYu3gouQgLsL30ZcarHbZ7mT5nY0msT1iy
-	 fGCo/zB2/slL6c1o3LMaxC4ZN0Uf78ALIACU+9PWinpMTgbdWgozBYiYDXojxivKIe4/t
-	 as60R9LtAHKYDKzlCcXDsTNNCuV1hx1sqMMS7yaCC3RLkMEBvxwgn6BwgJBgKPC4/7w==
+	bh=IP+pl5sF75awRjIZVdb3Aec3o4PaXgNDv8PzQu+F8wQ=;
+	b=jfrylDwE52wnZ0PfmxaKGhnCuHKGUW/otb+9rS+mRQJYtwsQEIfcyw6ecnJQQgEOBV/E
+	 F8QwoFkXngpmQEdkDRskAz4b8e+uSZr3lG3mAxntXc8459DSPejR/caQfuPNPw5QA7ouT
+	 ACBk7Il+48zR0CbTGJ3BljCu7UyHjcJy/3tNsUZywJinDQ9djZKARZ7HZJdsmjGrGKl3o
+	 GcoS5uJJL9U59K8wqV92zrE0rNENFGxhN2osQr5IDdkmo3pHIowt3RGtsEm1C0jWYqynx
+	 21VDPBgfB2J6C8ra5SS92LOtlMi8ny0cXiv3YuX+6wfJYZ+e2Wgx242w3mLWwgPl8+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUYB7Xhf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LKZdRcmP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 309B2606A322;
-	Wed, 16 Dec 2026 15:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B14606A321;
+	Wed, 16 Dec 2026 15:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUYB7Xhf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84C501F00936;
-	Wed, 16 Dec 2026 15:12:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LKZdRcmP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DE991F00936;
+	Wed, 16 Dec 2026 15:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433961;
-	bh=RHhNohu36Drgs2X1Cgh7bBiHgpIYmxyKpmQiy2LnnZs=;
+	s=korg; t=1797433964;
+	bh=IP+pl5sF75awRjIZVdb3Aec3o4PaXgNDv8PzQu+F8wQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SUYB7XhflZ4TOEW6jWWaGc4oRRqSNfhB2HHbmuB98PNnNG1CdvZM1d25kXW9m3CYL
-	 8T0oDKsFoV7M7YsJDRD96jXAq9Ej21sRutJoud1elAZAzO/RIDwPgv/BhwcVBYj5Aw
-	 lQAQMa7h/iaRWu+e3lmUcwHu0n7AuzRArpytMWLE=
+	b=LKZdRcmPY5Rcsy081HA8jM1YIDygzwl5KluQGEEsTcZVGNDTKOPbV+uahS8v6Fl2R
+	 eRmY1bClI87sUWgdauoWpBGvGPgpsdrFw07QfYIPEJ3w/KE7oc3igVRLQcATzs+gvq
+	 o4LjlE2fmJl3wZEdsjJfMNgl2w/K9cScq4+VNM34=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Kara <jack@suse.cz>,
-	guolingxing <guolingxing@tju.edu.cn>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0390/1124] jbd2: check return value of blkdev_issue_flush() when checkpointing
-Date: Wed, 16 Dec 2026 15:42:11 +0100
-Message-ID: <20261216145352.170870240@linuxfoundation.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 7.3 0391/1124] sched_ext: Dont allow unlocked kfuncs from ops.dump() and ops.init_cids()
+Date: Wed, 16 Dec 2026 15:42:12 +0100
+Message-ID: <20261216145352.194845426@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,51 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: Kuba Piecuch <jpiecuch@google.com>
 
-commit 40b2a37f9a7e2264e7f62949ea5b27020a0eacb3 upstream.
+commit 4fec59cdc2f3cdcdbb71d665b53daf384b36d60d upstream.
 
-jbd2_cleanup_journal_tail() calls blkdev_issue_flush() on the file
-system device to make sure all checkpointed data are on permanent
-storage before it updates the log tail in the superblock.  However
-the return value of blkdev_issue_flush() is ignored so if the flush
-fails, we still advance the log tail.  After a crash the journal
-recovery will consider the checkpointed transactions as committed
-and skip the replay while their data may have never reached the
-disk, which may lead to a filesystem corruption.
+scx_kf_allow_flags[] grants SCX_KF_ALLOW_UNLOCKED to ops.dump(). This
+allows ops.dump() to call scx_bpf_dsq_move*(), scx_bpf_dsq_reenq_task(),
+and scx_bpf_select_cpu_*(). When no rq is locked, these kfuncs acquire
+rq, DSQ, and pi locks and may invoke nested SCX ops such as
+ops.dequeue().
 
-Abort the journal when the flush fails, similar to how we abort
-when detecting writeback errors of the file system device.
+scx_dump_state() runs ops.dump() with IRQs disabled under scx_dump_lock.
+Callers include the hardirq disable irq_work and SysRq-D. With
+SCX_KF_ALLOW_UNLOCKED, a debug dump can migrate tasks and run nested
+scheduler callbacks instead of only inspecting state. ops.dump_cpu() and
+ops.dump_task() already deny these kfuncs. Remove SCX_KF_ALLOW_UNLOCKED
+from ops.dump().
 
-Fixes: 79feb521a447 ("jbd2: issue cache flush after checkpointing even with internal journal")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
-Link: https://patch.msgid.link/20261013014028.1152277-2-guolingxing@tju.edu.cn
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+ops.init_cids() runs before the cid tables are published and before the
+arena pool and pshards are set up. Its only job is to finalize the cid
+layout. SCX_KF_ALLOW_UNLOCKED also gave it scx_bpf_create_dsq(),
+scx_bpf_dsq_move*(), and scx_bpf_dsq_reenq_task(). Restrict
+ops.init_cids() to SCX_KF_ALLOW_INIT_CIDS.
+
+No in-tree scheduler calls these kfuncs from either op.
+
+Fixes: 4c30f5ce4f7a ("sched_ext: Implement scx_bpf_dispatch[_vtime]_from_dsq()")
+Fixes: 874fdc0e86e4 ("sched_ext: Add ops.init_cids() to finalize the cid layout before init")
+Cc: stable@vger.kernel.org # v7.3+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/jbd2/checkpoint.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ kernel/sched/ext/ext.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/fs/jbd2/checkpoint.c
-+++ b/fs/jbd2/checkpoint.c
-@@ -346,8 +346,14 @@ int jbd2_cleanup_journal_tail(journal_t
- 	 * need this to guarantee correctness.  Fortunately
- 	 * jbd2_cleanup_journal_tail() doesn't get called all that often.
- 	 */
--	if (journal->j_flags & JBD2_BARRIER)
--		blkdev_issue_flush(journal->j_fs_dev);
-+	if (journal->j_flags & JBD2_BARRIER) {
-+		int err = blkdev_issue_flush(journal->j_fs_dev);
-+
-+		if (err) {
-+			jbd2_journal_abort(journal, err);
-+			return err;
-+		}
-+	}
- 
- 	return __jbd2_update_log_tail(journal, first_tid, blocknr);
- }
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -11395,7 +11395,6 @@ static const u32 scx_kf_allow_flags[] =
+ 	[SCX_OP_IDX(dispatch)]		= SCX_KF_ALLOW_ENQUEUE | SCX_KF_ALLOW_DISPATCH,
+ 	[SCX_OP_IDX(cpu_release)]	= SCX_KF_ALLOW_CPU_RELEASE,
+ 	[SCX_OP_IDX(init_task)]		= SCX_KF_ALLOW_UNLOCKED,
+-	[SCX_OP_IDX(dump)]		= SCX_KF_ALLOW_UNLOCKED,
+ #ifdef CONFIG_EXT_GROUP_SCHED
+ 	[SCX_OP_IDX(cgroup_init)]	= SCX_KF_ALLOW_UNLOCKED,
+ 	[SCX_OP_IDX(cgroup_exit)]	= SCX_KF_ALLOW_UNLOCKED,
+@@ -11411,7 +11410,12 @@ static const u32 scx_kf_allow_flags[] =
+ 	[SCX_OP_IDX(sub_child_ecaps_updated)] = SCX_KF_ALLOW_ENQUEUE | SCX_KF_ALLOW_DISPATCH,
+ 	[SCX_OP_IDX(cpu_online)]	= SCX_KF_ALLOW_UNLOCKED,
+ 	[SCX_OP_IDX(cpu_offline)]	= SCX_KF_ALLOW_UNLOCKED,
+-	[SCX_OP_IDX(init_cids)]		= SCX_KF_ALLOW_UNLOCKED | SCX_KF_ALLOW_INIT_CIDS,
++	/*
++	 * ops.init_cids() runs before the cid tables are published and before
++	 * the arena pool and pshards are allocated. Limit it to finalizing the
++	 * cid layout; everything else belongs in ops.init().
++	 */
++	[SCX_OP_IDX(init_cids)]		= SCX_KF_ALLOW_INIT_CIDS,
+ 	[SCX_OP_IDX(init)]		= SCX_KF_ALLOW_UNLOCKED,
+ 	[SCX_OP_IDX(exit)]		= SCX_KF_ALLOW_UNLOCKED,
+ };
 
 
