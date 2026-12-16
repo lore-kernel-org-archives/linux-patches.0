@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435809;
-	b=CDciaWeYsmSJFnq4T0sn+s7kg8w0J9gi3ucdQSInjqn2TVzWKw0fYW66zeIugTeABFPZ
-	 5fHoJciFFhs4BCX1wFVh7sct0AtIVOndqBwlNdnCeAMlwIn04Vmq+NkjtfyLSHSG6DYcw
-	 wxj+tInAWgl3SgTcwa3RC1x3kHQ7UirZqbMOBF0tdawR1vg6DYn+qp/Xm2QODvVuP0pXZ
-	 VD3Y5SxFEjaYnaVI3DzokBjDKY47HFm21rq2I9C19PqKvLFlpodFoBguZ6k6SK1GEmOmD
-	 S5N6+CdOLH8FJ4JwxWTtUhu9MJgie0POC/eXmrdyOutRfz/VAek9ZhcPmV1H24YaT+Q==
+	t=1797435812;
+	b=YqW8aqOdyQPRuEg3q0B6JI7JDYkyV6xw/9Xo7sPjcKxVky5Fj8QUvPbzifGWx9WJirwq
+	 OoBK03AxRCMWb5mulaYoNxmJUz2TgvLEmrpVQx3m8HtRJahCHwOoqHvdN2TeWt/kaJNb0
+	 A8vHSL2TTZoNg7yRPkodbKGtqkgYUNKqFM/s80KuJUyKmCP7zScll5czbrtT26jecH2hX
+	 Drp4ghH/I+fTHwC9uwTyn675owJD9zyCqu0sg2ZKuw2dvgCfFYnsIE7gfizDOzoZvrT8r
+	 Cu8+b6ccJYPY9uGMCuONk79eeHXkZ7QBlsMedtKIFuttxlFfttSrclXFEeCi9CY+hBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435812;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8ar2bv1PHKQrWtNv8JU38FQIyKv6ZeVeETy9BTqcFw4=;
-	b=VNplthELd+akcqFpwRw6MjEb5by74+Y10k9WC1Z0mW/43ujiJGnARknoIOgtJoyI5Iwr
-	 XaW5ydWHyymJcmK0I5lPdW6FqH8dMRKrNR2vrQ8Fs74op7f/RO3MghvRXlleUmsoRwAU2
-	 tXDOVUfL4xq4qyzYqbTOeFPh1tKoWa+OofqBXPiKepDI72Yf9CH7S1utclepYpfMCM1NV
-	 fMvjrE6Coo3QZk3+ynSSWzuRWSeRIUVtIV5kINDHijhh0EvfuFfoE6YYEb3U+v4SzhD3M
-	 DNBmwmUsqHajwbpFu7jrF/hDhRhQXSBbu7/HNjMeFWXZft0DBpnxla3E2/Koxicw3Ow==
+	bh=KSDfHNBGjuISkF01izF/NA8zY2O4iMF9+ljheZA9o8I=;
+	b=HTG+nKKZ/nf1OrStVufRPw8lej7hyfNo2LJcd29/PtFZuoLW2NhXGZxOWRVUjvIxUdfF
+	 vLfMhTgPHl8v/bnPJyg1XbKxHJDaxYSgtrZtvkFuzZlF0wYG9tMM1lXoY/DrZ9LXCzoAO
+	 IZ9TbO46Qo2fP8QxuTrhnuf0gmpw09YvnQHSIc5IE13MqyCaC2HV0ssGr4imErnRp+8LU
+	 xIvl09sYVTyuPOyrLE+om8cOlOQLEqDOjv2F78kR3PLfVnI0mGwPaNCaJxN2HwRT/y17Z
+	 3fKmyL/QwCMIeHKaBAjSaRBNx3LgD6yiGx/mqQvvPAcELr2/vA41hg0U+KbU7DnoP7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMU+fPE3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XitFZL2c;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D16F606A31D;
-	Wed, 16 Dec 2026 15:43:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3446A606A320;
+	Wed, 16 Dec 2026 15:43:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMU+fPE3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B88EA1F00936;
-	Wed, 16 Dec 2026 15:43:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XitFZL2c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 893ED1F01565;
+	Wed, 16 Dec 2026 15:43:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435809;
-	bh=8ar2bv1PHKQrWtNv8JU38FQIyKv6ZeVeETy9BTqcFw4=;
+	s=korg; t=1797435812;
+	bh=KSDfHNBGjuISkF01izF/NA8zY2O4iMF9+ljheZA9o8I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PMU+fPE3OK8+eB/ZESC9Xckk1bSY1cpkvk582QYfXBjqmW89RUgX77fgxsWsP0h9Z
-	 dctQPx4wTVUY9TC/ZMIz6aBJWhjSdvjTnWRega+sdPPvyqnDrlyh0c7O2Dk4s3w/dU
-	 iVQhFh8LCqfjCwk8gXvnOFrjkjv643Ahh39Zj48I=
+	b=XitFZL2cy1WhK08Y744qJmqKsF7vNPuXOVXieh9D6Rqu3U0JHtNyaIJ5muoHYQSpm
+	 vf8DZ6wM4H+jXvKmT28TONDlvcbgci/L8T5tQaZR7kzYFpcT3klF8XLn1x0A+XhLLh
+	 gELV+HkY7WkQXaeuX2WL3FMexsRBEp0wQCXl+GvA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Todd Freed <toddfreed@meta.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0832/1124] net: dont fragment decrypted skbs
-Date: Wed, 16 Dec 2026 15:49:33 +0100
-Message-ID: <20261216145403.673623102@linuxfoundation.org>
+	Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 7.3 0833/1124] net: dpaa2-eth: recycle the UMEM frame on XDP_PASS in zero-copy
+Date: Wed, 16 Dec 2026 15:49:34 +0100
+Message-ID: <20261216145403.698163079@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,90 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Todd Freed <toddfreed@meta.com>
+From: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
 
-commit 7a4b2f431908edcaad6a2f21afd1c8d4b1dc70d1 upstream.
+commit 5a3d7fad06b5ea74280f6b14ad837f45d1f19d0f upstream.
 
-On transmit, skb->decrypted means the device must encrypt the skb.
-If it can't do that, then the packet should be dropped, not transmitted
-in the clear.
+dpaa2_xsk_rx() copies the frame into an skb and hands it to the networking
+stack, but never returns the UMEM frame to the hardware buffer pool. The
+frame is neither redirected nor recycled, and ch->buf_count is left
+untouched, so dpaa2_eth_refill_pool() never runs: after
+DPAA2_ETH_NUM_BUFS (1280) XDP_PASS packets per channel the pool is empty
+and the queue stops receiving.
 
-ip_do_fragment() and ip6_fragment() on a decrypted skb produce
-fragments which have skb->decrypted unset, and can be sent out
-unencrypted.
+The non-zero-copy path does the same copy through dpaa2_eth_copybreak()
+and calls dpaa2_eth_recycle_buf() after dpaa2_eth_receive_skb(); the
+error path of dpaa2_xsk_rx() recycles the buffer as well. Do the same on
+the XDP_PASS success path.
 
-Tx of individually encrypted fragments would not work anyway, because
-encrypting needs the L4 header, which non-initial fragments do not have.
+Not tested on DPAA2 hardware: the defect was found by reading the code
+and reproduced with a userspace harness that extracts the real function
+from the tree, compiles it against mocks and simulates the pool
+accounting.
 
-kTLS could encrypt in software before fragmenting. That would not work
-for PSP offload, which does not have a software fallback path.
-
-TCP sizes segments to the MTU, so PSP and kTLS socket packets normally
-won't reach this path. An IPv4 TCP socket can be made to send fragments
-by setting a route MTU above the device MTU and disabling PMTUD on the
-socket (IP_PMTUDISC_OMIT). The selftest later in the series does this.
-
-Emitting fragments from an IPv6 TCP socket requires more steps, but is
-also possible. The test setup here uses IPVS, which sets ignore_df on
-forwarded packets. In ip6_fragment(), check skb->decrypted after the
-ignore_df and frag_max_size too-big checks, so that a local socket still
-gets PKT_TOOBIG for path MTU discovery.
-
-Tested with TLS Tx offload on mlx5 (ConnectX-7), over IPv4. Without
-this patch some fragments after the first go out in cleartext; with it
-they're dropped (IpFragFails) and the connection stalls.
-
-Tested over IPv6, with TLS Tx offload and PSP on mlx5 (ConnectX-7),
-through an IPVS DR service with a local client. Without this patch,
-fragments after the first go out in cleartext, and the peer reassembles
-them; with it they're dropped (Ip6FragFails).
-
-Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
-Fixes: 659a2899a57d ("tcp: add datapath logic for PSP with inline key exchange")
+Fixes: beb1930f966d ("dpaa2-eth: recycle the RX buffer only after all processing done")
 Cc: stable@vger.kernel.org
-Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-4-toddfreed@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+Link: https://patch.msgid.link/20261126151816.173729-1-pierpaoloiannelli18@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/ip_output.c  |    8 ++++++++
- net/ipv6/ip6_output.c |    9 +++++++++
- 2 files changed, 17 insertions(+)
+ drivers/net/ethernet/freescale/dpaa2/dpaa2-xsk.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/ipv4/ip_output.c
-+++ b/net/ipv4/ip_output.c
-@@ -770,6 +770,14 @@ int ip_do_fragment(struct net *net, stru
- 	struct ip_frag_state state;
- 	int err = 0;
+--- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-xsk.c
++++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-xsk.c
+@@ -142,6 +142,9 @@ static void dpaa2_xsk_rx(struct dpaa2_et
+ 	/* Send the skb to the Linux networking stack */
+ 	dpaa2_eth_receive_skb(priv, ch, fd, vaddr, fq, percpu_stats, skb);
  
-+	/* PSP and TLS offload need the packet's L4 header, which non-initial
-+	 * fragments do not have.
-+	 */
-+	if (unlikely(skb_is_decrypted(skb))) {
-+		err = -EMSGSIZE;
-+		goto fail;
-+	}
++	/* The packet was copied into the skb, return the frame to the pool. */
++	dpaa2_eth_recycle_buf(priv, ch, addr);
 +
- 	/* for offloaded checksums cleanup checksum before fragmentation */
- 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
- 		err = ip_check_csum_start(skb);
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -932,6 +932,15 @@ int ip6_fragment(struct net *net, struct
- 			mtu = IPV6_MIN_MTU;
- 	}
+ 	return;
  
-+	/* PSP and TLS offload need the packet's L4 header, which non-initial
-+	 * fragments do not have. Checked after the too-big checks above,
-+	 * so that PMTUD for a local socket works.
-+	 */
-+	if (unlikely(skb_is_decrypted(skb))) {
-+		err = -EMSGSIZE;
-+		goto fail;
-+	}
-+
- 	if (np) {
- 		u32 frag_size = READ_ONCE(np->frag_size);
- 
+ err_alloc_skb:
 
 
