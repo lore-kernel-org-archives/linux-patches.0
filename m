@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434678;
-	b=MlyZbvDTK1RCNS4b9SbQAaJTSYT8KFBRYTW+Ib78rW+Fhd+xNU7gho0ZlmTy3GvWyL5y
-	 flHDVOzQIribRNq6B7IdD4DGpURnYD//OzFD+sOzQ6eXQUAWe7sgBK5Qe6lXVL2Glnxdy
-	 Lnm1r7sgD+W9SFiR18FrDPCfAOChlqYKzpik9hfMx+cZb1+WyPfldWbxU4XvbwHH45/JU
-	 CsjJtTgiU7Qia8BZWRO8M3kUvMAOPhWyB4kwIglHE4FlI+7n7B7Q0X/txulvgp7929kO/
-	 0n1/OU8M3wSqD4IBkEC/XeB+gOtlnSci0kO8RsxS0tQCrViQWrMHgXacu1yVoBgIqtg==
+	t=1797434681;
+	b=gQf89N/xqAO4+89ziv2mGgeaIM8xZlwynU8yRPANdAEHcqwuh3D5aUuPaxhEXbctrgzg
+	 nwxXVj3RmwQgGWA+Og0Ao5D57d/C92CUWoGV6q5N892sw3ZgZJZCylb87L8Cvr/M+OK+7
+	 FK414/n+bsvfmEKOJFFo3mJQ1yXYH6fbPKUeDbDWwvVco+32X4z1BVb0egf+CBasYe97+
+	 smkw0Uw2VHA0N6ypm57i9gVwEKH3U3lfzvcWyuNPUjrm1EjLFax6sTU9MnSO6YjFwtlVs
+	 xTtugsabLryjvNcQjn93sf84zyk0oUIob+Nm8EUnA/l5YojbXt1kB5QZyt4eg8C3Rwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434678;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=guflw9FFC3VsF2YL409S8ZHTd+rSG+h/HZpWZfRnDV4=;
-	b=mEEfJiLStbna5CAm18ijT1OKKRO5dUU9pS1r0wbIt9TLAkDJVD+BZBmrfrdjQqfjklkB
-	 /5/yzPQAIPzmpd8zXEJ1LuwF+kKTo2K3UVNYxmqiaiOu29FTYXBdzxGKQ9tYrkmbpBe1Z
-	 yMN3e3ceTePTe3x+cxrGL7iYqDvG1QqIMzBHtsg56z63bcXoJvZ55xcNke8FL4nYXpb4f
-	 qAP1crBUwfRKQFLcz+wJDSZMrrTKiMky54ax8iePo2cVixcf6JIeS305jFv3+dwAvKKBv
-	 Xnrf9ZaioWtI5OM7/u7i19IgYWsQOkRU0ct8OfsnCaO5aT+I/xjgk2pStoqVqX/n+uw==
+	bh=JxvnHHXBs6WTaKbYVj+mzEUuX9Hh6+k2sDuE3RjhYmo=;
+	b=odtwU+YFNKE7h/CpjpQ6KGNiug3TEgjtjf/3PigAsDTG+Dei+kawg0WzVbobZprKTEyH
+	 M/Vx/GOh05Vlg1DK5dBaDGQ99A4W8O3TR5zb2HOOuKfVHdNy0IZEcgJ+PXJKeKKxQfAWQ
+	 q5jh8ErbfneVnWbHwMqt67QZv+zptEGtD+wFjxeuW0bJleVaXYR0P11rAxQq8a4M5PHRm
+	 vq5ODN9gcoCK0EvlHpdFw+qqPOQ4F3ylNh06z+gUD2dHUg5tJgLSHKzdgjHpZrqUeROR7
+	 pvyxUQRaWYy8Ovb2PtkJaA1HWrgO0/4BgLRvkmX8mdgXEoVONVZGxNBo7G4c54hAMLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=teo5amB6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=De7Fmbjo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7A09606A339;
-	Wed, 16 Dec 2026 15:24:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B8E606A339;
+	Wed, 16 Dec 2026 15:24:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=teo5amB6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224301F00936;
-	Wed, 16 Dec 2026 15:24:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=De7Fmbjo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF561F00936;
+	Wed, 16 Dec 2026 15:24:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434678;
-	bh=guflw9FFC3VsF2YL409S8ZHTd+rSG+h/HZpWZfRnDV4=;
+	s=korg; t=1797434681;
+	bh=JxvnHHXBs6WTaKbYVj+mzEUuX9Hh6+k2sDuE3RjhYmo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=teo5amB6wAg+Q9LGA9YZ78efk2AbHHcK1v4gFKFluaq039BtWq60gSompdSpL2qrs
-	 btgnNHlM5dLpEMb+7qq24zYIoKqu95cTIqR2pdoiaH7gkQMyTKXjkwlrrDuLoVyx2i
-	 nJqLvymuoSYNEWykeX0NTO9k+4ilNqjvJEFwQUkY=
+	b=De7Fmbjo8M4BH0O8GitbPBnKcLh+s7KwNCdi5bBwvIippWKyDCtfIlm7arae9f9fB
+	 tMs+fxPC7e84hlzgFckQuaPUtV0sBCkdZIgr0Ad1SvX7/VwVxiifeKQjzckmGatOyd
+	 T1p0KNoi858xkCkfY5mxPkZyJLYQ0rFpeWxYOR8E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yichong Chen <chenyichong@uniontech.com>,
+	Tal Zussman <tz2294@columbia.edu>,
 	Jan Kara <jack@suse.cz>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 7.3 0430/1124] ext4: drop tmp inode ownership before migration cleanup
-Date: Wed, 16 Dec 2026 15:42:51 +0100
-Message-ID: <20261216145353.188384860@linuxfoundation.org>
+Subject: [PATCH 7.3 0431/1124] ext4: dont advertise atomic writes for DAX inodes
+Date: Wed, 16 Dec 2026 15:42:52 +0100
+Message-ID: <20261216145353.214562805@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,59 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yichong Chen <chenyichong@uniontech.com>
+From: Tal Zussman <tz2294@columbia.edu>
 
-commit bfb8f5ce8815bb99770e355a916348df98181f18 upstream.
+commit d4e9b9bb1e3848b139174c4fb268c3f19e707982 upstream.
 
-After the extent tree is transferred to the original inode,
-ext4_journal_ensure_credits() can fail before tmp_inode is cleared. The
-subsequent iput(tmp_inode) may then free the transferred tree.
+ext4_file_write_iter() hands DAX inodes to ext4_dax_write_iter() before
+any of the atomic write handling, and the DAX path neither checks
+IOCB_ATOMIC nor provides torn-write protection.
+ext4_inode_can_atomic_write() doesn't exclude DAX inodes, so on a device
+that supported both DAX and atomic writes, statx() would advertise
+atomic writes for such an inode and the VFS would let an RWF_ATOMIC
+write through to a plain DAX write.
 
-Move the existing resets of tmp_inode's size, block count and checksum
-seed before ext4_journal_ensure_credits(). This leaves the temporary inode
-ready for eviction even if obtaining journal credits fails. Keep
-ext4_ext_tree_init(), which marks the inode dirty, after the credits check.
+No DAX-capable block device advertises atomic write limits today, so
+this isn't reachable. When XFS gained its corresponding check, Ritesh
+Harjani suggested excluding DAX inodes in ext4 anyway [1], so that what
+is advertised matches what the write path can do. XFS does the same in
+xfs_inode_can_hw_atomic_write() and xfs_inode_can_sw_atomic_write().
 
-Fixes: a413036791d0 ("ext4: Provide function to handle transaction restarts")
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Link: https://lore.kernel.org/linux-ext4/87a54e4cdn.fsf@gmail.com/ [1]
+Signed-off-by: Tal Zussman <tz2294@columbia.edu>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261022070235.17849-1-chenyichong@uniontech.com
+Link: https://patch.msgid.link/20261012-ext4-atomic-no-fallback-v2-3-c4b30c60e500@columbia.edu
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/migrate.c |   14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ fs/ext4/ext4.h |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -577,13 +577,6 @@ err_out:
- 			free_ext_block(handle, tmp_inode);
- 	}
+--- a/fs/ext4/ext4.h
++++ b/fs/ext4/ext4.h
+@@ -4074,12 +4074,13 @@ static inline int ext4_buffer_uptodate(s
+ /*
+  * Atomic writes are only supported through direct I/O, so an inode that
+  * can't do direct I/O at all (journaled data, inline data, verity) can't do
+- * atomic writes either.
++ * atomic writes either. DAX inodes bypass the direct I/O path entirely.
+  */
+ static inline bool ext4_inode_can_atomic_write(struct inode *inode)
+ {
  
--	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
--	err = ext4_journal_ensure_credits(handle, 1, 0);
--	if (err < 0) {
--		if (!retval)
--			retval = err;
--		goto out_stop;
--	}
- 	/*
- 	 * Mark the tmp_inode as of size zero
- 	 */
-@@ -600,6 +593,13 @@ err_out:
- 	tmp_inode->i_blocks = 0;
- 	EXT4_I(tmp_inode)->i_csum_seed = tmp_csum_seed;
- 
-+	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
-+	err = ext4_journal_ensure_credits(handle, 1, 0);
-+	if (err < 0) {
-+		if (!retval)
-+			retval = err;
-+		goto out_stop;
-+	}
- 	/* Reset the extent details */
- 	ext4_ext_tree_init(handle, tmp_inode);
- out_stop:
+ 	return S_ISREG(inode->i_mode) &&
++		!IS_DAX(inode) &&
+ 		ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS) &&
+ 		EXT4_SB(inode->i_sb)->s_awu_min > 0 &&
+ 		ext4_dio_alignment(inode) != 0;
 
 
