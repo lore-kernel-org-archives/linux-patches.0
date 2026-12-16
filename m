@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436179;
-	b=R3n47tm2Smd3exdEo8BUAgHXH6UAHElKxpbW732Tzcm3quSLZ5xkntxqby3GOKisz01y
-	 VPHedE2CSym7nUp04TzgPET4CtqGlvUqkEv9wxElqKCLQ50d/ApeJpHDjg4NAm2L2oZDO
-	 ijf211BNw05na8cdABaBR3vvPnTwx7fCeCguI6EF31/JRLFPr7d66WWsShO5PcM7xjYDc
-	 2VIURO9QM0uUvoV7MFAiWdd4TimGHYnUYvVuU/CiwzOPxZWA2U+QqUPnv8RWFw/h/RE/m
-	 KurNgKZzNafcWJtw6aSbhu2scC4P/dltYwqqxJtcv53EwiShMcpDTrqYCk/WoXCyZxA==
+	t=1797436182;
+	b=DN0kSQbpu+ht6saG1fx+jAWTRCuWcQY+kqWVXpgRm+VWYrPDRLF+6B+U1kVEFAuxwDy9
+	 DwWLKTfGXtv7Q93J6wh814441jbhuWV4odKPWlGbOX9qJw7njrOLhmImTr8EK91j9D/lx
+	 /5dzc+UcV6c7/bepPaeC6pJhJNGTmoUUnSy9WyKcYe1KURCRf+bZ4FW/IOFAWW7KgwaJO
+	 YyuqyHza91uKvWT/59NizScSxf83Ecl1BaJ5DMACwkmInCDC1bgZDq2SwgCeXJVd+uizk
+	 mbXnTbZSDDEMI6dPwnSDoA3VZQsPja7FmTLPv/qjZqCLJLXjlLdLLHk8Q7RCNg45SAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436179;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436182;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=19wNM6qML7dYAYmPqPA1qli8uu9hiVMxmpSrdGOUTlI=;
-	b=c4WstTkrzerfg/0yJGQU5rHZjn4CXMqygOpqPn6PLDIe+vMlDAMTjxIV6dF2hz2cGwiC
-	 WveJ73ZQsjNb8WzGmxv48A536wyoylKbQXVWtnPatCOAeta/GbsqgynL5oGCsxos5lW1H
-	 ydIsYiDF+zBMfK3EI6PHqBay6oyWjLbuY3pIfQncQxlaPnr+lgCDFehM9PRxEHtzmPY4F
-	 zyqDOc8klkduYpws6ogcYy1X7RALIH29sZn/NBuRCJxXuUV1xPOH+SktOM6uct2YnCQkE
-	 na6AZF97T0T8ZU+FbH1Mftw9TkelWWTPn39WgJH9O5QhGaxp9+wvu5U1PsSMXo0cbDA==
+	bh=OhvGIOSw4BaTVBMycDuAMhmscNKd/VCmx8Zwo4X/Cv4=;
+	b=clK3J06XDaxJ43ecrVu78RhAlCRH15wkwiLp/xVN6GreFDOgQmGLDwgqmeqzNZePAdQa
+	 7bv+lzT1+Shsz610t6tkBuDF09NbLW+exSmfd69AhYKpNWgD/2mhXTmYDbAIcrspPGjbc
+	 E5e0kw59DFrpHTPUkYGxdBCeY0hJOb6wEn4rq/fTvcD6RkzQnhBLz3frAIyhYoOQCKFJv
+	 9gtiO/RDdzERVodbtjnTwTJ9T4QYqh08NIXchucRsZs3/ejUYRdtjL0rxsAVU7jLeveNv
+	 nLWrlMjPcJvR7/Jj3uy4Y1t02a1Lz4rPut3Rjz8XMy7tGggBZZdkB8nY53qtEALZWOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0fpl8Jqd;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0k4s1zS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F76F606A31D;
-	Wed, 16 Dec 2026 15:49:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC9E606A31D;
+	Wed, 16 Dec 2026 15:49:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0fpl8Jqd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0E801F00936;
-	Wed, 16 Dec 2026 15:49:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z0k4s1zS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97EA91F00936;
+	Wed, 16 Dec 2026 15:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436179;
-	bh=19wNM6qML7dYAYmPqPA1qli8uu9hiVMxmpSrdGOUTlI=;
+	s=korg; t=1797436182;
+	bh=OhvGIOSw4BaTVBMycDuAMhmscNKd/VCmx8Zwo4X/Cv4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0fpl8Jqdd6ZUcjxgKz8oQ51csKuve5Z9i0s9XW9kURHEr4xhHWzP4XkoeK0ZD4RW7
-	 /3UQW0bmaC5mC9220otvS2UqMmkw+pyJOTkuhnkIOKbQfMRKMHe340P4ECeUNyqRlM
-	 YaCSZ/cxYG7YDb+hqhk7y5X1hYe9MA3cGKV1ziCI=
+	b=Z0k4s1zSD6cF5ICthaInTls5sVM2dIRY2buxwr3ZJzSYQD0k4a9XsJKiLOaPL0Gqa
+	 a0o7MUoK1ITET9eICTMyNcDDLEcHOi26SWgV0x8u6BPunx5IBmK3xYX5WI9aP1Omlc
+	 IqljRYIvazx+DgG+adIkAPSMGBR6DqHKXoudv29E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tristan Madani <tristan@talencesecurity.com>,
-	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Jaeyeong Lee <lee@jaeyeong.cc>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 7.3 0963/1124] wifi: brcmfmac: zero-pad SDIO write to 4-byte boundary
-Date: Wed, 16 Dec 2026 15:51:44 +0100
-Message-ID: <20261216145406.936960429@linuxfoundation.org>
+Subject: [PATCH 7.3 0964/1124] wifi: cfg80211: initialize BSS nodes after failed rehash
+Date: Wed, 16 Dec 2026 15:51:45 +0100
+Message-ID: <20261216145406.959109754@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,39 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tristan Madani <tristan@talencesecurity.com>
+From: Jaeyeong Lee <lee@jaeyeong.cc>
 
-commit f935e48bd9a6006dca4d755459dc428e14d5ee86 upstream.
+commit d27d35947de7e2fd5e05f2d6ff69f95f3b333115 upstream.
 
-brcmf_sdiod_skbuff_write() rounds skb->len up to the next 4-byte
-boundary and passes the larger size to sdio_memcpy_toio().  The 1-3
-extra bytes come from heap memory past skb->data, leaking stale kernel
-data to the wireless device.
+cfg80211_rehash_bss() removes the BSS from the rbtree before trying to
+insert it under its new key. If insertion fails because another BSS has
+the same key, the function removes the BSS from bss_list with
+list_del().
 
-Zero-fill the padding before the SDIO write.
+The list node is then poisoned rather than initialized. As a result,
+cfg80211_unlink_bss() does not recognize the BSS as already unpublished
+and calls __cfg80211_unlink_bss(), which deletes the poisoned list node
+and the already removed rbtree node again. This can corrupt both
+containers and crash the kernel.
 
-Fixes: 8f13c87ccc49 ("brcmfmac: Split brcmf_sdiod_buffrw function up.")
+Clear the rbtree node immediately after erasing it, and use
+list_del_init() on the failure path, so later unlink attempts recognize
+that the BSS is no longer published.
+
+Fixes: 7f12e26a194d ("wifi: cfg80211: make hash table duplicates more survivable")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
-Link: https://patch.msgid.link/20261102122311.181075-2-tristmd@gmail.com
+Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
+Link: https://patch.msgid.link/20261118135524.301519-1-lee@jaeyeong.cc
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c |    3 +++
- 1 file changed, 3 insertions(+)
+ net/wireless/scan.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-+++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/bcmsdh.c
-@@ -323,6 +323,9 @@ static int brcmf_sdiod_skbuff_write(stru
- 	req_sz = skb->len + 3;
- 	req_sz &= (uint)~3;
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -1784,8 +1784,9 @@ static void cfg80211_rehash_bss(struct c
+ 	lockdep_assert_held(&rdev->bss_lock);
  
-+	if (req_sz > skb->len)
-+		memset(skb->data + skb->len, 0, req_sz - skb->len);
-+
- 	err = sdio_memcpy_toio(func, addr, ((u8 *)(skb->data)), req_sz);
- 
- 	if (err == -ENOMEDIUM)
+ 	rb_erase(&bss->rbn, &rdev->bss_tree);
++	RB_CLEAR_NODE(&bss->rbn);
+ 	if (!rb_insert_bss(rdev, bss)) {
+-		list_del(&bss->list);
++		list_del_init(&bss->list);
+ 		if (!list_empty(&bss->hidden_list))
+ 			list_del_init(&bss->hidden_list);
+ 		if (!list_empty(&bss->pub.nontrans_list))
 
 
