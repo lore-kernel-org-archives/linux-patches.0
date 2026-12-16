@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440923;
-	b=FZa5C4K7U4E2UFlU3IjwIYHjNmBDH1Wc0+O5pDoX1aXq0NJhuXmKhD+7pTKgXeyAVNH+
-	 zSkMMlJJ2oHZyTSb0FB+LehyRL6c0ydnU5/FtElBckwjmVlO5vQJyU9bYCah5mp5yYPs0
-	 VQ29rR6qP3pHO6FcFFwUoM0U4k4mmM+4KzmhrNz7eDXW3zOEv/rEeobvDMdbxYuB596eo
-	 uTh8YkthavpFRQcnIDVaAHy8qVNBCOakxgSr37Rb9Jfm1XQy1zuYdpOOugm8QAeMagCgX
-	 K6hvUBcnkmv0dxmevOIjwgS5g75VvBlSQuVkcrfX0G6Wv/6f+B0Opjy2V3yvyu3L4yg==
+	t=1797440926;
+	b=5szoQDB4tblPn1vMUxOboVA+qfbGmEyJdKxPRoLsNUk5N5UO+YQDzGrXUrlsSYrAo81W
+	 vesyhIuT4IodAcAoNHNobKlPEzpF1cT7B5z2UAatphJnZ1aCHSQ9xwPaoI7Xpj8uOicxr
+	 L7Inrc+ZxgYwG++3RxRDitvhZw9AG5lnYaDRwHlO8w1v+vFgg1zuzvQXt+mIkg+iJaB1n
+	 ALCLIK1gSvdBvmDytO6dprdWg7StZTFpCexlVgCveHCwWat899y8n9Oo3tDsq9yvH9g+L
+	 laZM7ttKcASFdeI/+XJMBUufJ+xPjdeB66ZQh7m4D1jq//xOYNiespsPt1TNf2FdgXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440926;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EZpCsO7xAW5GzV0FkYmuolxOqJ07O8UqEEuFNwB3mBI=;
-	b=KmsQKgFT2wPzzf9CR7JQg6mWOy7UOTfezzZhd8BBD8Dde/AQB+aJbsRJlZeFRMHJtN9d
-	 lPYQl5Cb8JULCRmeE4166hZShbG8nnwmQL7i1cLgmZZRIWMImRYot2IiGn3PN7FRjEDfK
-	 pijzoAiTDsDPPK/Gl088OyzjDTBZ7EvprMRufkvzCN3gvf9pZkzL57VndBzYMNGC/pt/3
-	 DYG2fGYMi7bhmKddCj8GhA/Va3WDJNwCZHPdX5jg1ApU6JVzS550BuzIqrzdliuwdXwFE
-	 BxVaJ+nxdQpEW8uDHbGnRFtTWE+1+N/vyyhsx6MstUwwM0CFQbjhLhoHr40/cfltylA==
+	bh=LcM3ibxaCXFvoOH1xkiLlz5JzvIRA0LYy0lLV/bobJo=;
+	b=L8zvwMA2OMC50EHBaVQhiNdDkC+YWt0t6FI7b42DhHG564vNpSvkmMaeHCTi5RdDd57j
+	 er4s1Spgsd6vVvhcvQOpxCdFc2+2pgO4oSpN676EbavtfBT3Y4S81ll5/35rhryzPJOY6
+	 L9OydqLU6WI1WzfAVnPf0OzCdIxJ+GusgNQ72xHYbqd4hRnUqeaCDrTdB3EB2Cw+fTwyw
+	 OY9vX1l2oR0mgf3vDu4jrS3SWnEKifh+Ylv68Ysz5FZTWMr4MlSetNPJOnp/FeKok04ae
+	 AjAQrTcDm5uPNaMA69+4ju0ipBZOXNCjPrxjcBGGZwsJKT3IT61Lpr7wSBpxo7tFdmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jHt7dmZB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NtjZ6PFE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D1F8606A320;
-	Wed, 16 Dec 2026 17:08:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E8C4606A31D;
+	Wed, 16 Dec 2026 17:08:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jHt7dmZB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08841F01562;
-	Wed, 16 Dec 2026 17:08:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NtjZ6PFE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF31B1F01562;
+	Wed, 16 Dec 2026 17:08:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440923;
-	bh=EZpCsO7xAW5GzV0FkYmuolxOqJ07O8UqEEuFNwB3mBI=;
+	s=korg; t=1797440926;
+	bh=LcM3ibxaCXFvoOH1xkiLlz5JzvIRA0LYy0lLV/bobJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jHt7dmZB+gx4KaWKlVs2hsa0koz6spPE91Bd02y/K570Oa6E1y7xko+OZyW0V1ig0
-	 S4EasJrwCQqDPaRyepMjePw3bMpQDA/YyN3OysuN17j1II3yBazXCWsOUzPhpjm/II
-	 +a3s3Nulh0RMu6z/W36Dnckt+0WUE0wStTFVR9RM=
+	b=NtjZ6PFE4ljaJkvTx5KAg1CT9KalTWQUb6yRKE8C819r2MJbDZkNWlDankl+HAH98
+	 tBGQkL5dkXRmV9jbX4NLabpGjqZFLVcvZD4oXSjNj0HM9xEMyUx87vAQhEIlSZ1+R9
+	 66i4LPEiPbdoam+QM4Lfjw1atQyEbiBdFvjT6FZo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Cen Zhang <zzzccc427@gmail.com>,
+	Chad Aldreda <ca@modelmiser.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 241/747] Bluetooth: hci_conn: Initialize the device before hash insertion
-Date: Wed, 16 Dec 2026 15:45:11 +0100
-Message-ID: <20261216145312.345920689@linuxfoundation.org>
+Subject: [PATCH 6.12 242/747] Bluetooth: vhci: Flush suspend work after removing debugfs
+Date: Wed, 16 Dec 2026 15:45:12 +0100
+Message-ID: <20261216145312.372117660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,76 +71,81 @@ Content-Transfer-Encoding: 8bit
 
 From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit d9a1bd14caf5d235499319f7aee9e641c12d90a9 ]
+[ Upstream commit 58d8a0955065fb00824865dca5b573a1becbb1ca ]
 
-An hci_conn must have an initialized embedded device before an RCU
-reader can acquire a reference to it. __hci_conn_add() instead adds
-the connection to conn_hash before hci_conn_init_sysfs() calls
-device_initialize(). Holding hdev->lock during creation does not
-exclude hci_disconnect_all_sync(), which looks up the connection and
-calls hci_conn_get() under RCU without that lock.
+The VHCI controller must remain alive until suspend_work finishes.
+vhci_release() flushes the work before removing the force_suspend
+debugfs entry, so an active writer can queue work after that flush.
 
-When a new incoming ACL request overlaps controller poweroff before
-the connection is registered in sysfs, the separate event and request
-workqueues can execute this sequence:
+A force_suspend write changing the suspend state can overlap the last
+close of /dev/vhci as follows:
 
-1. The event worker holds hdev->lock and publishes a new connection
-   in __hci_conn_add(), before device_initialize().
-2. The request worker finds that connection under RCU, calls
-   hci_conn_get() and leaves its RCU read-side critical section.
-3. The event worker runs hci_conn_init_sysfs(), sets BT_CONNECT in
-   hci_conn_request_evt() and releases hdev->lock.
-4. The request worker calls hci_abort_conn_sync(), which acquires
-   hdev->lock and reaches hci_conn_failed(), hci_conn_del() and
-   hci_conn_del_sysfs() to delete the pending connection.
-5. After abort returns, the request worker calls hci_conn_put().
+    /dev/vhci close          Debugfs writer        Suspend worker
+    ---------------          --------------        --------------
+    vhci_release()           force_suspend_write()
+      flush_work() returns     [not queued yet]
+                               schedule_work() -->
+                                                   hci_suspend_dev()
+                                                     check powered
+                                                     check !HCI_UNREGISTER
+                                                     hci_suspend_sync()
+                                                     unlock(req_lock)
+      vhci_debugfs_remove()
+        wait for writer
+      hci_unregister_dev()
+      hci_free_dev()
+        drop last reference
+        free hdev
+                                                   hci_clear_wake_reason()
+                                                     lock freed mutex
+                                                     use-after-free
 
-device_initialize() resets the kobject reference count to one,
-discarding the walker's premature get. If no other device references
-exist, deletion of the unregistered device drops that one reference
-and bt_link_release() frees the hci_conn. The walker's trailing put
-then accesses the freed kobject, as shown by the KASAN report below.
-The RCU grace period in hci_conn_hash_del() cannot preserve the walker
-after it has left its read-side critical section.
+The controller locks serialize state access but do not retain the
+allocation. Unregister drains HCI-owned work, but does not cover VHCI's
+suspend_work on the system workqueue.
 
-Initialize the device before hci_conn_hash_add() publishes the
-connection. The existing RCU publication then makes the initialized
-device visible to readers, so the walker takes a valid reference that
-survives deletion until its matching put.
+Flush suspend_work again after removing the debugfs entries and before
+unregistering the controller. Removal waits for active writers and
+prevents new callbacks, so the second flush drains all remaining work
+while the controller and driver data are still alive. Retain the initial
+flush to preserve the existing teardown order.
+
+Runtime testing of this change was not performed.
 
 KASAN report as below:
 
     ==================================================================
-    BUG: KASAN: slab-use-after-free in kobject_put+0x4f3/0x610
-    Read of size 1 at addr ffff88811e6fcd2c by task kworker/u17:0/559
+    BUG: KASAN: use-after-free in __mutex_lock+0x1e68/0x2590
+    Read of size 8 at addr ffff8881011b80b0 by task kworker/0:0/9
 
-    Workqueue: hci0 hci_cmd_sync_work
+    Workqueue: events vhci_suspend_work
     Call Trace:
      <TASK>
      dump_stack_lvl+0x93/0xd0
      print_report+0xce/0x630
-     ? kobject_put+0x4f3/0x610
+     ? __mutex_lock+0x1e68/0x2590
      ? srso_alias_return_thunk+0x5/0xfbef5
      ? __virt_addr_valid+0x20d/0x410
-     ? kobject_put+0x4f3/0x610
+     ? __mutex_lock+0x1e68/0x2590
      kasan_report+0xe0/0x110
-     ? kobject_put+0x4f3/0x610
-     ? hci_disconnect_all_sync.constprop.0+0xd8/0x520
-     kobject_put+0x4f3/0x610
-     ? hci_disconnect_all_sync.constprop.0+0xd8/0x520
-     put_device+0x24/0x30
-     hci_disconnect_all_sync.constprop.0+0x176/0x520
-     ? hci_disconnect_all_sync.constprop.0+0xcd/0x520
-     ? __pfx_hci_disconnect_all_sync.constprop.0+0x10/0x10
+     ? __mutex_lock+0x1e68/0x2590
+     __mutex_lock+0x1e68/0x2590
+     ? hci_suspend_dev+0x1ff/0x650
      ? srso_alias_return_thunk+0x5/0xfbef5
-     hci_set_powered_sync+0x48f/0x680
-     ? __pfx_hci_set_powered_sync+0x10/0x10
-     ? __pfx___mutex_unlock_slowpath+0x10/0x10
+     ? mark_held_locks+0x40/0x70
+     ? _raw_spin_unlock_irqrestore+0x44/0x60
      ? srso_alias_return_thunk+0x5/0xfbef5
-     ? lock_is_held_type+0x8f/0x100
-     set_powered_sync+0xaa/0x150
-     hci_cmd_sync_work+0x1b3/0x450
+     ? lockdep_hardirqs_on_prepare+0xea/0x1a0
      ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx___mutex_lock+0x10/0x10
+     ? _raw_spin_unlock_irqrestore+0x44/0x60
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? pmbd_gate_site_armed+0x31/0x1c0
+     ? srso_alias_return_thunk+0x5/0xfbef5
+     ? __pfx_pmbd_probe_hit_cookie+0x10/0x10
+     ? hci_suspend_dev+0x1ff/0x650
+     hci_suspend_dev+0x1ff/0x650
+     vhci_suspend_work+0xa5/0x190
      process_one_work+0x908/0x19c0
      ? __pfx_process_one_work+0x10/0x10
      ? srso_alias_return_thunk+0x5/0xfbef5
@@ -158,114 +164,48 @@ KASAN report as below:
      ret_from_fork_asm+0x1a/0x30
      </TASK>
 
-    Allocated by task 561:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_kmalloc+0xaa/0xb0
-     __kmalloc_cache_noprof+0x251/0x610
-     __hci_conn_add+0x10c/0x1f70
-     hci_conn_add_unset+0x72/0x120
-     hci_conn_request_evt+0xb2b/0xd40
-     hci_event_packet+0x894/0xc70
-     hci_rx_work+0x367/0xf00
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    Freed by task 559:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kfree+0x307/0x580
-     bt_link_release+0x4a/0xb0
-     device_release+0xd7/0x280
-     kobject_put+0x1ad/0x610
-     put_device+0x24/0x30
-     hci_conn_del_sysfs+0x15d/0x190
-     hci_conn_del+0x684/0x1100
-     hci_abort_conn_sync+0x7d6/0xae0
-     hci_disconnect_all_sync.constprop.0+0x164/0x520
-     hci_set_powered_sync+0x48f/0x680
-     set_powered_sync+0xaa/0x150
-     hci_cmd_sync_work+0x1b3/0x450
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff88811e6fc000
-                                                                which
-                                belongs to the cache kmalloc-8k of size
-                                8192
-    The buggy address is located 3372 bytes inside of
-                                                                freed
-                                8192-byte region [ffff88811e6fc000,
-                                ffff88811e6fe000)
-
     The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-    pfn:0x11e6f8
-    head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-    flags: 0x200000000000040(head|node=0|zone=2)
-    page_type: f5(slab)
-        raw: 0200000000000040 ffff888100043180 dead000000000122
+        page: refcount:0 mapcount:0 mapping:0000000000000000
+    index:0xffff8881011b9040 pfn:0x1011b8
+    flags: 0x200000000000000(node=0|zone=2)
+        raw: 0200000000000000 ffffea0004073308 ffff88818863f180
     0000000000000000
-        raw: 0000000000000000 0000000000020002 00000000f5000000
-    0000000000000000
-        head: 0200000000000040 ffff888100043180 dead000000000122
-    0000000000000000
-        head: 0000000000000000 0000000000020002 00000000f5000000
-    0000000000000000
-        head: 0200000000000003 fffffffffffffe01 00000000ffffffff
-    00000000ffffffff
-        head: 0000000000000000 0000000000000000 00000000ffffffff
+        raw: ffff8881011b9040 0000000000000000 00000000ffffffff
     0000000000000000
     page dumped because: kasan: bad access detected
 
     Memory state around the buggy address:
-     ffff88811e6fcc00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88811e6fcc80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-    >ffff88811e6fcd00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                      ^
-     ffff88811e6fcd80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-     ffff88811e6fce00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+     ffff8881011b7f80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+     ffff8881011b8000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+    >ffff8881011b8080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+                                         ^
+     ffff8881011b8100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
+     ffff8881011b8180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
     ==================================================================
 
-Fixes: 94d9ba9f9888 ("Bluetooth: hci_sync: Fix UAF in hci_disconnect_all_sync")
+Fixes: d16e6d19ccc6 ("Bluetooth: hci_vhci: Fix calling hci_{suspend,resume}_dev")
 Assisted-by: LLM
 Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Tested-by: Chad Aldreda <ca@modelmiser.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_conn.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/bluetooth/hci_vhci.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/net/bluetooth/hci_conn.c b/net/bluetooth/hci_conn.c
-index 12c7ad5cbbdde..cd740a35202c7 100644
---- a/net/bluetooth/hci_conn.c
-+++ b/net/bluetooth/hci_conn.c
-@@ -1136,6 +1136,9 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type, bdaddr_t
- 
- 	hci_dev_hold(hdev);
- 
-+	/* Initialize the device before publishing it to RCU readers. */
-+	hci_conn_init_sysfs(conn);
-+
- 	hci_conn_hash_add(hdev, conn);
- 
- 	/* The SCO and eSCO connections will only be notified when their
-@@ -1147,7 +1150,6 @@ static struct hci_conn *__hci_conn_add(struct hci_dev *hdev, int type, bdaddr_t
- 			hdev->notify(hdev, HCI_NOTIFY_CONN_ADD);
+diff --git a/drivers/bluetooth/hci_vhci.c b/drivers/bluetooth/hci_vhci.c
+index 7dbff19bd5b42..1d35cd5193c3e 100644
+--- a/drivers/bluetooth/hci_vhci.c
++++ b/drivers/bluetooth/hci_vhci.c
+@@ -700,6 +700,8 @@ static int vhci_release(struct inode *inode, struct file *file)
+ 	if (hdev) {
+ 		if (!IS_ERR_OR_NULL(hdev->debugfs))
+ 			vhci_debugfs_remove(hdev);
++		/* Drain work queued by the last force_suspend writers. */
++		flush_work(&data->suspend_work);
+ 		hci_unregister_dev(hdev);
+ 		hci_free_dev(hdev);
  	}
- 
--	hci_conn_init_sysfs(conn);
- 	return conn;
- }
- 
 -- 
 2.53.0
 
