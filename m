@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436674;
-	b=p+7/Wlk2l1rjt1/ZEdIfcfaL+qnDBNRyxgeBSTIhkPv1LxICIjIw9gkTmUeV7r6dJEXR
-	 NMMSAOOdgEnbqulOeZ1fUuBwKU8sGT4VQBBWy9eaxiCI+la/vzJoDPlYStWW0WRbEljVn
-	 nV89202wLaj3Tmg13rFyQMHlUVhXIrrqEJYOXiqiEF7uCQXK8PrG8tzqgLNEANAqwbr9e
-	 NU7QaF1FV5GzCBUVeBZwUtGxxtKuMzs4hv8W8rviZtTypmiAioOR8f1ZxFux2ZbzOE/a+
-	 XzxkFrU99J712MoumwpWVVjqLnr9wXmq1f7+Bs89Q1pNneKiOtqfxqeeeR453DCAStA==
+	t=1797436677;
+	b=3+Y3R2QJT1ICc6xd2zYGqzTQGvuiVa+DJIag0q94GVc4aE460o+XQqA7b9IkeXhBkIRc
+	 bbJ/oI6unZTRBnKev8Vwb/2IOalxcYq8BQWmaA0o69B1TTJFVkJvBwAfJ2ck68bQ62yJL
+	 8R1U4bRA9S6N5QW+mP3xNwzahAywBtptMwanpI4fi0PXIwnYhLpuaNxfFGaWNsvig0JL8
+	 KwP4hDkCB1vBuVHXMpthX1L2s5yb/dQebogaVMUqoszAGMKQ5mDYW9BWRYomPzhafGUWc
+	 DdGQFQA85tkotUFCTvgX9cq2Vmv2qUOw2q3PO/KlazvZLXtLO8mbgEqoSJ2BV2BnRfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436677;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OwFTyah9PebhCdmOvO3TGGO7HcucJgta4/DlVNMHvWA=;
-	b=kpQeBz9qnvwow9bR/HEhyZ4htiirzGjI5/YHehCejCCAY8FhW1W3c6N3RYsW5FEJzVHO
-	 iJQhm9nyHFHyvaK5d+jTk4+htmi95DhEcit6wu8YE24aEawSSZjNsr4T4/0cA/2H9hze+
-	 vVBZB+waCz5/Fu3bdY2gMwAHS5Gf94vRvBXFSlA40glepPPBQ5rujJp21w0eJqm0gUq1Z
-	 KgPNjREevwc+IqzQnHc3X++wdy1raJOWyqFoe+R6XYX0DplnFzxExEjhkdqgbxzDXtjYh
-	 TG+mEIOPire+04hHb/WcTeENb9yISVRdiuWFAIkGV6FzqjDGRp0QYxxrW4Wi5qWXcVw==
+	bh=c2+hCVkhHhAzinBxZfGkWzA2SRkeC2MVCxcSRiX5kfg=;
+	b=W8PrQiTsNwRhaXTHHWO8Tdva3sSfsrZDKkOvfIVcoa+7UxDQgCwPs45wNWz3PHeHDSxt
+	 i06XNFX6mAZbuoiuO/Dt1x4LIHFAMkFYsoa0Gqpm3u5YsoUhGCTKfCCwH2uO7Ihnwa83O
+	 7brNRFT64Ufw321saBoXSCijOAHmhIgdTnrORzOsSOtLkMD2NEW1vxz4pCSnuK+UOowZE
+	 jphN8QEA4yFOCh+ujf9Ax5OqvzAJIldRn+by4lb8Ox9AQC8SaAh8o34CGhanCKw18fOCy
+	 epjXejimPO101PR1DbhEPymQhuVZw2E0+NbqxVdjG1de3Z0ConhuTORwdeyyRxtD8gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dsyrmC3K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pUM5QRQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BEA606A31D;
-	Wed, 16 Dec 2026 15:57:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C606606A321;
+	Wed, 16 Dec 2026 15:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dsyrmC3K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A71C31F00936;
-	Wed, 16 Dec 2026 15:57:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1pUM5QRQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F7EF1F01562;
+	Wed, 16 Dec 2026 15:57:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436674;
-	bh=OwFTyah9PebhCdmOvO3TGGO7HcucJgta4/DlVNMHvWA=;
+	s=korg; t=1797436677;
+	bh=c2+hCVkhHhAzinBxZfGkWzA2SRkeC2MVCxcSRiX5kfg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dsyrmC3KyT906wSpe4IFwqGs/a3a0NKHKljxy1qlU83OVu3h+/M0KjdqE3Z63wOxD
-	 X9yjgFPx7u+UM1xwcUc7TPfCWfWfeJ0hEUAFrbkIvzsfHFNZM/0+AnFjZHmEaBEq7Q
-	 QGrb0O9O2P3JYOZC1s8df/lvkVTl+K07/6Lv1/wc=
+	b=1pUM5QRQwVQPd0+U464Eo9fHnGA69mL4GhrPPt/E6NZ4eGKGKUJrLE9VrwfGSDPoW
+	 hUki8qprCQm+zzJJXpyXKS/BFq59rj1XJpnF6W1JyxGITVRiV4XiGyK6U6UmQKu1Zz
+	 7SK2wcAp+lEWozqoI1sWhvxiWg+yjdsBa4g6OP1U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+	Xu Yunxiang <xyx2021@mail.ustc.edu.cn>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Sun Jian <sun.jian.kdev@gmail.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 007/986] arm64: Drop stdint.h type overrides from asm/neon-intrinsics.h
-Date: Wed, 16 Dec 2026 15:37:46 +0100
-Message-ID: <20261216145329.547068691@linuxfoundation.org>
+Subject: [PATCH 6.18 008/986] bpf: Reject non-negative offsets in stack_slot_obj_get_spi()
+Date: Wed, 16 Dec 2026 15:37:47 +0100
+Message-ID: <20261216145329.571991819@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,75 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 
-commit a041bdbe1f3a8efa8a527a89c84d3771232b4942 upstream.
+commit 79a9172f3ab4ad8392c5e5c8944b9b7710ade620 upstream.
 
-None of the users of NEON intrinsics include <linux/types.h> anymore,
-and so there is no longer a need to override __INT64_TYPE__ and
-__UINT64_TYPE__ in order to make the definitions of int64_t and uint64_t
-provided by the compiler's freestanding <stdint.h> compatible with the
-kernel's. So drop the overrides.
+bpf_get_spi() computes (-off - 1) / BPF_REG_SIZE using C division,
+which truncates toward zero. For off == 0, this produces spi 0, the
+same index used by the valid stack slot at fp-8.
 
-This also means that uint64_t now matches the type that Clang uses for
-64-bit quantities in the prototypes of its NEON builtins, and so the
--Wincompatible-pointer-types warnings that are currently being disabled
-for all NEON intrinsics code will no longer occur. So drop the pragma
-that disables them as well.
+stack_slot_obj_get_spi() currently checks alignment and the resulting
+spi bounds, but does not reject the non-negative offset itself. It can
+therefore validate a PTR_TO_STACK register holding fp+0 against an
+iterator stored at fp-8 even though the runtime receives the actual fp+0
+pointer. An effectful iterator kfunc can then interpret memory outside
+the BPF stack as iterator state.
 
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Tested-by: Nathan Chancellor <nathan@kernel.org>
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
+Reject non-negative offsets before converting the offset to an spi. All
+valid stack objects begin at a negative offset from the frame pointer.
+
+Fixes: 06accc8779c1 ("bpf: add support for open-coded iterator loops")
+Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+Reviewed-by: Sun Jian <sun.jian.kdev@gmail.com>
+Link: https://lore.kernel.org/bpf/20260920210423.345636-2-xyx2021@mail.ustc.edu.cn
+[ adapted to 6.18.y: context only, off already includes reg->off here ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/include/asm/neon-intrinsics.h | 24 +++++-------------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+ kernel/bpf/verifier.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/include/asm/neon-intrinsics.h b/arch/arm64/include/asm/neon-intrinsics.h
-index 5f13505d39fc7..43cdf4d161709 100644
---- a/arch/arm64/include/asm/neon-intrinsics.h
-+++ b/arch/arm64/include/asm/neon-intrinsics.h
-@@ -6,23 +6,13 @@
- #ifndef __ASM_NEON_INTRINSICS_H
- #define __ASM_NEON_INTRINSICS_H
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+index 77ea753482b36..7fccaf8bbcdfc 100644
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -683,7 +683,7 @@ static int stack_slot_obj_get_spi(struct bpf_verifier_env *env, struct bpf_reg_s
+ 	}
  
--#include <asm-generic/int-ll64.h>
--
- /*
-- * In the kernel, u64/s64 are [un]signed long long, not [un]signed long.
-- * So by redefining these macros to the former, we can force gcc-stdint.h
-- * to define uint64_t / in64_t in a compatible manner.
-+ * <arm_neon.h> includes <stdint.h>, which defines some C99 types differently
-+ * from <linux/types.h>, so the latter must not be included into code that uses
-+ * NEON intrinsics. The kernel's u8/u16/u32/u64 types can be used alongside the
-+ * C99 ones, so provide those instead.
-  */
--
--#ifdef __INT64_TYPE__
--#undef __INT64_TYPE__
--#define __INT64_TYPE__		long long
--#endif
--
--#ifdef __UINT64_TYPE__
--#undef __UINT64_TYPE__
--#define __UINT64_TYPE__		unsigned long long
--#endif
-+#include <asm-generic/int-ll64.h>
- 
- /*
-  * genksyms chokes on the ARM NEON instrinsics system header, but we
-@@ -33,8 +23,4 @@
- #include <arm_neon.h>
- #endif
- 
--#ifdef CONFIG_CC_IS_CLANG
--#pragma clang diagnostic ignored "-Wincompatible-pointer-types"
--#endif
--
- #endif /* __ASM_NEON_INTRINSICS_H */
+ 	off = reg->off + reg->var_off.value;
+-	if (off % BPF_REG_SIZE) {
++	if (off >= 0 || off % BPF_REG_SIZE) {
+ 		verbose(env, "cannot pass in %s at an offset=%d\n", obj_kind, off);
+ 		return -EINVAL;
+ 	}
 -- 
 2.53.0
 
