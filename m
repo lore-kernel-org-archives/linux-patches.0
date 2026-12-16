@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433187;
-	b=HdtHpMb90u1fY+xIMMq78IEHOSCn7eJJZ57j9NVtYHhqhwQUgZ2GdmZQWFpoYER5p/fp
-	 0jgzLhoSaD9Wa50Asou4Hv7PBwIeH05IS7EPAqMziSaDlQMAw3i0J6FB2fpz2eluuHUAw
-	 6AlOxXBfC8dq3VsZcgmuEux7xaavvYYr9kK63PQXmJkwyQo6DPr6yiZePKnhfhzIBGwcb
-	 5FrG1Lp7QXC6k02ywtnIsjWQdGIXeBQzmXz23KXh4u0hPVhWHuPCtWLn975B6xl0lbIXZ
-	 xTSlBuXebB27wlmfNQ1kLLcpwykljjWw8Z13aPKNI7nyOAwTF/EECTNW1EsJ9qtENig==
+	t=1797433189;
+	b=AgNDo2jPIRaCu7SMHgfFYE6V8mttOfCgJNhg3EEr4kdNS7niGpXhvWMHDIS+phrHbBsc
+	 m53dLyJSIq35Ruy6ILpYi6onsWaJMBN49O+PuXiKW/Wt4UcczIJU8hos4zaR6+y2qp+bY
+	 BhrGGJf2IhuxZSOfLaEA9K9XPuaXvCwISsgEx/49rkpbPwrIZcpERG3jzS+MqLz0/M9FD
+	 rwVRwDrbCFSvO98m1wXmRVsT1jq+7IxwudkkqDPjvH1GhaPbZAgapgH6UtMN6GykZiDmq
+	 xJB7MuiyqwbVjSvpMSRRYO2PAw3gHKUeB9yGKvXUAwrQGTVPp7UUvB6i4Ya6fAiU0KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ldyU6YBFMG2WB/Vpn7p2qLhr9/9gxoLLePYzxUc3z3s=;
-	b=h4FJGerqaa7EiMtC5OZUr0q+yG4Hwr1Vy/WBY5lIFR3kpkv25pQ8vjVY0slM8AmcUBdi
-	 jfPWGfhzr9Z78ymthhtVQozCk+TV/sMFpX6XH2NSbeITSAr//xn2vLP7i8my9PaRrX7C3
-	 u3L1Y4JrXLOqCfN6ZggefH9aaLFMw5VK40yY5qvkktpJnXLKDlYt5KwG2Efe32ei2dmJs
-	 4OinbArqU6ZPsJIIRYyBvodXvaeJ8pObuN8yCVMTPMVtfK/S2zDjeQ+SOiDpe7kWgPfQL
-	 C0ylgsJNS2zgzJZuYvtlh1btGWsl4rjsaqpvhxTijFMLKiFJW65MO/OriQPKugwee3g==
+	bh=OcujyDbHFliV2iPcZMsp8eePv60n6tmE1FFhkgBeYqs=;
+	b=YWM9I78QFhrNWbWuLe29os+COB/wzeMtATr7aTrqqqeVZuMcHnF79FyCDvvLeOQWH/L/
+	 UKF7YampPPH7gqZmVHSnu64UmPJTZeD/XElWcw6Y0rX6ghX39VbudouEfV+oBM0eL9BfU
+	 GykE47q5nBjZmyI1FxLlg3Rq7YIx3AZRHvGVn0EPnba0beeimJ47LBODfV8UGglfdGn4n
+	 GEq44ZO9EygYQgOJ5oXVV2cXpLzyPKSfrHZvIPPLA/DaHzldlnzwamXxcJg289ZCaNKRq
+	 QXlLmqTB0FEtPu1SHm2smCI57p6t8+j+2GKZ9wYTkDjckdzYo9mni+T4V/28trbzqKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEdkwmby;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XOU+98x1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F5C606A31D;
-	Wed, 16 Dec 2026 14:59:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC22606A31D;
+	Wed, 16 Dec 2026 14:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEdkwmby
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009321F00936;
-	Wed, 16 Dec 2026 14:59:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XOU+98x1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B4E1F00936;
+	Wed, 16 Dec 2026 14:59:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433186;
-	bh=ldyU6YBFMG2WB/Vpn7p2qLhr9/9gxoLLePYzxUc3z3s=;
+	s=korg; t=1797433189;
+	bh=OcujyDbHFliV2iPcZMsp8eePv60n6tmE1FFhkgBeYqs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YEdkwmbyJzdhqq5yVosPWSKjHAh38yoOfYiyvF0Uyk3MH0mlG1GGWWMI1QpihVRba
-	 UARaPHTXST4L9FsnhTTaxuhrmn75nufHlRflBSdHFDntC5GrDAPxoWL1HEJ1LmeLO2
-	 JfhLqiHvtZx4l+ZNKn7l68IdX8zstcaZhT1kjRrE=
+	b=XOU+98x1gMgp6CSvMHkj3e4u+1DJ0PoWzh5Z72wblhiLE4sEiO+5LIxw2diapWXZY
+	 E6dChXXxoPEgpx/P7imVG5op7rDHEUQP26GhYlAXPtH1/+a5MqBSpqFPHxE5qKl8Nc
+	 XMNL1s4Fp5uiByDLq4aKTt/869lQO8RictcZxm/c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Artur Kowalski <arturkow2000@gmail.com>,
+	Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0113/1124] tools/bootconfig: Reject extra positional operands
-Date: Wed, 16 Dec 2026 15:37:34 +0100
-Message-ID: <20261216145345.448655523@linuxfoundation.org>
+Subject: [PATCH 7.3 0078/1124] soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs file
+Date: Wed, 16 Dec 2026 15:36:59 +0100
+Message-ID: <20261216145344.596285707@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,60 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+From: Artur Kowalski <arturkow2000@gmail.com>
 
-[ Upstream commit 2e0832921f48605fc64fc526fb7173cbde7bae9e ]
+[ Upstream commit c810a7d641c5daea788fd1e6e88cd9ca6d393006 ]
 
-The bootconfig CLI accepts one input path but only checks whether a path
-is missing. Commands with several operands act on the first one and can
-report successful completion. For example, bootconfig -d first.img
-second.img removes bootconfig from only the first image and exits zero.
+Commit b2a3e8200056 ("soc/tegra: pmc: Pass PMC context as debugfs data")
+passes the PMC context as the debugfs file data, but powergate_show()
+takes it from its second argument rather than from s->private.
+Reading /sys/kernel/debug/powergate therefore crashes:
 
-Reject surplus operands before calling the command handler. Add tests
-for list, apply and delete with an extra path.
+  Unable to handle kernel NULL pointer dereference at virtual address
+  00000019 when read
+  ...
+  PC is at powergate_show+0x38/0xd4
 
-Link: https://lore.kernel.org/all/6e1358cefd6ed85c1c264cfbe195b913a8a0aca1.1795650002.git.edumucelli@gmail.com/
+Take the PMC context from s->private.
 
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: b2a3e8200056 ("soc/tegra: pmc: Pass PMC context as debugfs data")
+Signed-off-by: Artur Kowalski <arturkow2000@gmail.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/main.c             | 5 +++++
- tools/bootconfig/test-bootconfig.sh | 5 +++++
- 2 files changed, 10 insertions(+)
+ drivers/soc/tegra/pmc.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
-index 91d893e45aaea..d6bc41c587d73 100644
---- a/tools/bootconfig/main.c
-+++ b/tools/bootconfig/main.c
-@@ -596,6 +596,11 @@ int main(int argc, char **argv)
- 		return usage();
- 	}
+diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
+index ea4dfe1994bd5..56d47f0847ab7 100644
+--- a/drivers/soc/tegra/pmc.c
++++ b/drivers/soc/tegra/pmc.c
+@@ -1227,7 +1227,7 @@ static int tegra_pmc_grouper_power_off_handler(struct sys_off_data *data)
  
-+	if (argc - optind > 1) {
-+		pr_err("Error: Specify only one input path.\n");
-+		return usage();
-+	}
-+
- 	path = argv[optind];
- 
- 	if (apply)
-diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
-index 8524c2bc4e5d6..2b6d3a36087f1 100755
---- a/tools/bootconfig/test-bootconfig.sh
-+++ b/tools/bootconfig/test-bootconfig.sh
-@@ -72,6 +72,11 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
- echo "File size check"
- xpass test $new_size -eq $(wc -c < $INITRD)
- 
-+echo "Reject an extra positional path"
-+xfail $BOOTCONF -l $INITRD $OUTFILE
-+xfail $BOOTCONF -a $TEMPCONF $INITRD $OUTFILE
-+xfail $BOOTCONF -d $INITRD $OUTFILE
-+
- echo "Delete command check"
- xpass $BOOTCONF -d $INITRD
+ static int powergate_show(struct seq_file *s, void *data)
+ {
+-	struct tegra_pmc *pmc = data;
++	struct tegra_pmc *pmc = s->private;
+ 	unsigned int i;
+ 	int status;
  
 -- 
 2.53.0
