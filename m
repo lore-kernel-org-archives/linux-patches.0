@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435093;
-	b=KP/CMEynEb7U79Zf/tUii1d9rwY4Vz9zYmFPXwtnA3rIpg9wlXbd6q++mTdA/g9mkC+Q
-	 I6+fxDAtVeSXUQ8N7wNPc7W1dM4cQXew2aNVN3SXTAgO0JeDDxjygd0QXfxRO4w4LRq5U
-	 W1La7y4EGf8WKQjI9JAH+2au82KFZcp1ezXkbrFWy2lTIhTlWkok2/EdZDhdknKdLNjTQ
-	 uj5zVtmLquCZ16C5DVeaUJn3VcGcUlwyJpw3bDN98+aEJowv3eRnuB4jkDDuX+/KBOnjT
-	 BH0OrfD65iUQNPVVxeO3BEu+61M9j60NAjMKgc0o4srxrzKiy1KHWOBiyF1DIO6iWmw==
+	t=1797435096;
+	b=kmwMZs/29p6KEjhdhX0LqpR/7sK52JDUJKuV1lmdWhMjdxmJx8ohiu6w4+KSk1VwLEaP
+	 l/3/lWtqYTS70Iv3uSKdMhfZzBQ5zy4E7YE0dieZmRXUgq1ZVec6ZOVXSJNwwS/DcDgxh
+	 tAYpEvODPqOosFKQjWabzTrsbJ1vG2qeB/g86yn3f/5+mBe7bW+Vi+W4cj2D669FzIen+
+	 HRungNzwPEztFm3liGyUeg9CaX51D809aSgGEP4pTAx5dc7mUR8rHLdX1fGeqyK50dOLo
+	 W8jWGegonHBwu1fzvDw9S5CfchKoWUqjeBBG6+pTNRSRwE1fgtJOe9ibZyjYzNOOc/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435096;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hv+9qTrQyM/ql4a4ELJkot8wjCWNbWNhvr2snK6ewEk=;
-	b=SIPaTK+xsukg4c5U3PqF7a1j/55uIb7hy8Co9CZd3ezlGXJEM0FBL9H5bGLQT3qRyMUz
-	 9JP7uFwPlCOz+9RD2fkN3TtLoRAwkb8l+RJy91vvS3c6n/RCSx8qJjkhjMeIrFh/gSS8Q
-	 BVBBigTMekBF/+XXYbc69e15L/PDwlv+jW61wwGiDtr1r2U069TfJDpY6WdEk3/l1ukkz
-	 hAh53GOCuTDf/vRUWPY9IeHZhvqwEETXxxEXkVfwnSXhRfPKHebTq/rF4tN4XJRObrT1b
-	 QZAngmlJcXuA3oSyJ07Fq9b3RE2qkgmrcfUdX2wPv1/9uEdIFlc8BfYVIJFalrAzZng==
+	bh=/B0ZioMhSpTDD9WFmh/JtX0KDMEHDbQjwE/SykLd8E4=;
+	b=BF+Lo2MzEr4Fdqm+S+MGlJTdGg6DnAAGF0mTq4J8t2xuXvBmxMfI4hKa1RjWDdawVHZT
+	 Yo9Hiz7HHera9Yn1VEAauOWwL9T1u3uTuZdsSRrnOujkmdxu5xbFG2WotDFtQyotvC+yJ
+	 iXQKoQdTuX8XRsJw4Tessa2iRNfpI/E7uAqTLBJ37kSb/9THmiAIGsdeL4/vTaAVQQAPv
+	 jnbN7uymlxnlXSwWDeEMgoBaSpTs5YIGhVIwAO6vx4vyIcCX1DoPDi3gUp8sbpObtks2V
+	 xbtqXgJdn2PJlB9elmrt0MgBLljtxbNVkw+bAXn74PSpFLixOXYjaq71WqZ25HUc8Ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F8kjBT+D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o0G95H/l";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1009A606A31D;
-	Wed, 16 Dec 2026 15:31:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B8D606A32E;
+	Wed, 16 Dec 2026 15:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F8kjBT+D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652C31F00936;
-	Wed, 16 Dec 2026 15:31:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o0G95H/l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44CB81F01566;
+	Wed, 16 Dec 2026 15:31:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435092;
-	bh=hv+9qTrQyM/ql4a4ELJkot8wjCWNbWNhvr2snK6ewEk=;
+	s=korg; t=1797435095;
+	bh=/B0ZioMhSpTDD9WFmh/JtX0KDMEHDbQjwE/SykLd8E4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F8kjBT+DJ4PQ9uVnlpdyGRjdLxBc5frHgRteoWAnoN1jC2/Y6MZqAW1zms6L8m91v
-	 kicN2FNOhQPvGcWnE8DaKDLWlTYfZl6Aa9JNjgpg/KBVA+oUdHB0Mx9IV74hjfCAwa
-	 xd04MB8WYeZkNXRc/Wu9+ONOffJ2HPFbLzEOrU20=
+	b=o0G95H/l6t85oDqlIaM6nyBQBggL2+NtbSMnFFD2Bzi1FEK7lNCDlALsGvAS0qzkZ
+	 VaNnHmoGkqZNWRRipP6uLsTERg8WE5RxMIMX1SB5zEDbLjUIkbXD6ZutmC4Y3TCLss
+	 j6PgKuG1yJ1oG1ChaXiEx4/xKjttddEEpLaRzAeI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Rosen Penev <rosenp@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 0539/1124] hwmon: (it87) Clamp limit values before converting them
-Date: Wed, 16 Dec 2026 15:44:40 +0100
-Message-ID: <20261216145356.008584062@linuxfoundation.org>
+Subject: [PATCH 7.3 0540/1124] hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
+Date: Wed, 16 Dec 2026 15:44:41 +0100
+Message-ID: <20261216145356.036657480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,75 +69,99 @@ Content-Transfer-Encoding: 8bit
 
 From: Rosen Penev <rosenp@gmail.com>
 
-commit 6170b55d7d6010b276580f0529335f827669a803 upstream.
+commit 36b9745b10b71dd94ca5fc856f4ab49e5ce0439f upstream.
 
-Writing a very large value to a voltage, temperature or 16-bit fan limit
-attribute overflows the conversion to the register value, so the limit
-ends up at the opposite end of its range:
+The automatic fan control attributes of pwm4 to pwm6 have two bugs:
 
-  in0_max   <- 1000000000000000000    reads back 0
-  temp1_max <- 9223372036854775807    reads back -128000
-  temp1_min <- -9223372036854775808   reads back 127000
-  fan1_min  <- 9223372036854775807    reads back 10
+- The auto_point1_temp_hyst and auto_point{1,2,3}_temp attributes all
+  pass channel index 2, so they read and write the trip points of pwm3
+  instead of their own. Writing pwm4_auto_point2_temp changes the fan
+  curve of pwm3, and the pwm4 to pwm6 curves can't be read or changed.
 
-in_to_reg() multiplies the value by 10 before clamping it, and values
-above LONG_MAX parsed by kstrtoul() turn negative when passed in as a
-long. TEMP_TO_REG() adds or subtracts 500 before clamping, and
-FAN16_TO_REG() multiplies the speed by 2 without clamping it at all,
-unlike FAN_TO_REG().
+- pwm4 to pwm6 have no auto_point4_temp attribute, but
+  it87_auto_pwm_is_visible() maps their attributes as if they had one.
+  pwmN_auto_start ends up on the auto_point4_temp slot, which is hidden
+  on chips with the newer automatic fan control, so pwm4_auto_start to
+  pwm6_auto_start never show up there.
 
-Clamp the values to the range the registers can hold before doing the
-arithmetic. Rounding of in-range values is unchanged.
+Use the right channel index, and skip the missing auto_point4_temp
+slot when mapping the pwm4 to pwm6 attributes.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
 Cc: stable@vger.kernel.org
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Link: https://patch.msgid.link/20261211042431.787217-2-rosenp@gmail.com
+Link: https://patch.msgid.link/20261211042431.787217-3-rosenp@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/it87.c |   16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ drivers/hwmon/it87.c |   27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
 --- a/drivers/hwmon/it87.c
 +++ b/drivers/hwmon/it87.c
-@@ -665,10 +665,12 @@ static int adc_lsb(const struct it87_dat
- 	return lsb;
- }
+@@ -2030,13 +2030,13 @@ static SENSOR_DEVICE_ATTR(pwm4_freq, S_I
+ static SENSOR_DEVICE_ATTR(pwm4_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 3, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 3, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 3, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 3, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 3, 0);
+ static SENSOR_DEVICE_ATTR(pwm4_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2049,13 +2049,13 @@ static SENSOR_DEVICE_ATTR(pwm5_freq, S_I
+ static SENSOR_DEVICE_ATTR(pwm5_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 4);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 4, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 4, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 4, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 4, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 4, 0);
+ static SENSOR_DEVICE_ATTR(pwm5_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2068,13 +2068,13 @@ static SENSOR_DEVICE_ATTR(pwm6_freq, S_I
+ static SENSOR_DEVICE_ATTR(pwm6_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 5);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 5, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 5, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 5, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 5, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 5, 0);
+ static SENSOR_DEVICE_ATTR(pwm6_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2606,6 +2606,9 @@ static umode_t it87_auto_pwm_is_visible(
+ 	if (index >= 33) {	/* pwm 4..6 */
+ 		i = (index - 33) / 6 + 3;
+ 		a = (index - 33) % 6 + 4;
++		/* No auto_point4_temp, so auto_start and auto_slope move up */
++		if (a >= 8)
++			a++;
+ 	}
  
--static u8 in_to_reg(const struct it87_data *data, int nr, long val)
-+static u8 in_to_reg(const struct it87_data *data, int nr, unsigned long val)
- {
--	val = DIV_ROUND_CLOSEST(val * 10, adc_lsb(data, nr));
--	return clamp_val(val, 0, 255);
-+	int lsb = adc_lsb(data, nr);
-+
-+	val = min(val, 255UL * lsb / 10);
-+	return DIV_ROUND_CLOSEST(val * 10, lsb);
- }
- 
- static int in_from_reg(const struct it87_data *data, int nr, int val)
-@@ -688,6 +690,7 @@ static inline u16 FAN16_TO_REG(long rpm)
- {
- 	if (rpm == 0)
- 		return 0xffff;
-+	rpm = clamp_val(rpm, 1, 1000000);
- 	return clamp_val((1350000 + rpm) / (rpm * 2), 1, 0xfffe);
- }
- 
-@@ -697,8 +700,11 @@ static inline u16 FAN16_TO_REG(long rpm)
- #define FAN16_FROM_REG(val) ((val) == 0 ? -1 : (val) == 0xffff ? 0 : \
- 			     1350000 / ((val) * 2))
- 
--#define TEMP_TO_REG(val) (clamp_val(((val) < 0 ? (((val) - 500) / 1000) : \
--				    ((val) + 500) / 1000), -128, 127))
-+static inline int TEMP_TO_REG(long val)
-+{
-+	return DIV_ROUND_CLOSEST(clamp_val(val, -128000, 127000), 1000);
-+}
-+
- #define TEMP_FROM_REG(val) ((val) * 1000)
- 
- static u8 pwm_to_reg(const struct it87_data *data, long val)
+ 	if (!(data->has_pwm & BIT(i)))
 
 
