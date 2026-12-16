@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441926;
-	b=KH5+MmBnXc6W4V2tJz/7tTof5RVmJRTPsnl0npn31i9+aUNQj+zbm36u5VrUzQ+rIGP/
-	 NcT37ol47NsrHRlTr0VLhI0STUGIH5tfFqRjDgMtss+778p4ud74FmXJ03QPi3bKJPkZ2
-	 f2J1CIrk4+/3XNXEx6xu1J9yJVAAYmLTAm7KJY62uOyqSzF2m5Bfd7puj3r+IQt0ftl0t
-	 9Mr+3dOkDzDRq68Bt5Su8hfVT75FbqIzk8+rSREPDw07WPNEAZdZHzAr7fB8yLaXbVUS7
-	 eByr91T9h7sL0DoYc8O47sZQdCb6aUjMxVZ4h3zAhUI4Vi4wTGVeA1ZA1hyIeiXqVIQ==
+	t=1797441929;
+	b=unBhkIlV9EAadV7JKOKfp0eowUmHGDzwZsBhbmz2cZobCOtrY0yF/2ZknoF33ak9vKBJ
+	 GaUrtmoYXMBhocgoODqxZoVZyfRTZGQ2tIE7uxAVhVbTiJc099Qy8TdCEK1Sq5E5yNa/k
+	 0ZAvg++TGhoHq297OgXAIQdiT9OuQ3vacfeYNh9K1Shlj0L0dOVKUEuWGqIa/GvZ3Zt6b
+	 tKYwMTfWY6VwnhMRzbteWpcmLZSVHXJcDnPSsGRtVwIHSktcfNBGoAvHSmgUZGjjBzABI
+	 znwy6TpqUtldd9LgFpVB5mbe/3q0CYZhCSSJ6sEyLi7/8NgBXunzZ4osVuzzI1SfYqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441929;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EGCj848lECktta1t3pcE//0+EHpyDF/M0Yb7F1yZmwI=;
-	b=VYotsT0K/T9hxgL9gAWKe5tVxuIHaOKq4Aiu5MAG7AeN1GVeTrFx1wk0y3yEMOOliAMi
-	 QnLaTAjl0fU8D+3FR8+jUf9YqRyfwNvOD0bfw9s8foHK/NPUehsQAgCvAEf+cvLiyT1A1
-	 nFoYiLERrVLpgNSuJsSAWLDFwMrtyf6ghRF5awfXyCjcpFszWMsvQP6TG1omHvT0KAEOe
-	 8DGWCVwFphE8iYFtWWSgDr7HPg57ohSRKdSLf9xXMUaS1sA2swd8NopysYkWmXlo8wvbt
-	 hXJCisMTpzUaeYldqZlt2YgD9VHimglcPhY3dcyy9rvRSLKb/NSmM5h2mtayVcgwWtw==
+	bh=ndK1R9jQpxhi6RkUuKHmY4VpTHwskhj11lCk3ni3oQU=;
+	b=tAQAO44ul/LFUKzgF1NzDmAqDOady7C6CvgqIeKzrhAyae/qrLKU/Ti/be7RVV+n0vzN
+	 56pb0JL+TD+VEP1PuCGO00MtKJ1+L70axV8mSaUT8QHTlMQVxeZ/S9TbasKrVkg57Op5M
+	 ReL9NJPplC1oDu90yaP3Fo5mYyxkA7+OI8ys09WG5rrmWyrzcSzcXS0X5abqNfFiaBKNH
+	 A7rxHVlCdEXKp78ve7i5gzOm7dGCr3Y+3HIqrHjDvg5FKoyI7zh25ZrRHnUF1cavltGkM
+	 ScdL0x3ahj+fVAOG51V4GZm0JQJq5w2Z2sgGo+LWO151PX7ctF75OWtLL8/zu6Vvdgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxwNxjhT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Smt0EII/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BC3606A31D;
-	Wed, 16 Dec 2026 17:25:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F1B606A320;
+	Wed, 16 Dec 2026 17:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxwNxjhT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108611F01562;
-	Wed, 16 Dec 2026 17:25:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Smt0EII/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F861F00936;
+	Wed, 16 Dec 2026 17:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441926;
-	bh=EGCj848lECktta1t3pcE//0+EHpyDF/M0Yb7F1yZmwI=;
+	s=korg; t=1797441929;
+	bh=ndK1R9jQpxhi6RkUuKHmY4VpTHwskhj11lCk3ni3oQU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SxwNxjhTdGB1qBq7oE6L735gSY/Lxv8fh+t9YpIru71WlTvTT1dqxOmu/LF2xnUwA
-	 vZdjmuRG7OQCs0J6Rc0MMtSllL78vTYVtGdMroahKkDHwO7LHbTJxI+IN2qfuLPXv0
-	 SSjP5wEsjOFx6e1w8/Dajmh53L0JlQb0LpNb2LZg=
+	b=Smt0EII/ocsz9C+zqec37hFg+vef7TqBEPDtVG5xTzk1I41VsPus6o432GEIO5V8G
+	 KQAy38JsxpjWIkpcMTFvdcpqxk96ZuR2gsFraQ1dAUUnNFR5p5w9VES70PTMZ3AHqu
+	 4f4jcUdT/bIOEqSRvlqLm6r72f/Fi42ryo6AEtZ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 599/747] tun: clear the socket file pointer on release to fix a struct file UAF
-Date: Wed, 16 Dec 2026 15:51:09 +0100
-Message-ID: <20261216145321.772945365@linuxfoundation.org>
+	David Carlier <devnexen@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.12 600/747] tracing: Do not cache the event across trace_pipe splice calls
+Date: Wed, 16 Dec 2026 15:51:10 +0100
+Message-ID: <20261216145321.796371850@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,61 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: David Carlier <devnexen@gmail.com>
 
-commit 14eed1b19c6680dd9c8f6d8db5092a5fdeacb123 upstream.
+commit fcf0f6e4347a7e4e9f794bba6cc8c3440a2af49e upstream.
 
-tun_chr_open() stores the file in the socket embedded in the tun_file,
-and nothing clears it when the file is released. A packet written to
-the fd is charged to that socket and keeps it alive, so the socket can
-outlive the file. For a packet that is still in the stack after
-close(), sk->sk_socket->file points to a freed struct file.
+tracing_fill_pipe_page() leaves iter->ent set when an event does not
+fit, and the next splice prints it without looking it up again. The
+reader page it points into can be freed in between, for instance by a
+write to buffer_subbuf_size_kb.
 
-xt_owner, nft_meta, nfnetlink_log, nfnetlink_queue, nf_log_syslog and
-cls_flow follow that pointer to read file->f_cred, a use-after-free:
+Look the event up on every call under the reader locks and clear
+iter->ent before dropping them.
 
-  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
-  Read of size 8 at addr ff11000010d09930 by task tun_nfqueue_uaf/270
-
-An unprivileged user can trigger this from a user and network
-namespace, by queueing the frames of a bridged tun device (IFF_TAP) to
-nfnetlink_queue with NFQA_CFG_F_UID_GID, closing the fd and requeueing
-a frame with NF_REPEAT. nfnetlink_queue reports the fsuid and fsgid it
-finds through f_cred, so once the freed memory has been reused for data
-the user controls, f_cred is an address of the user's choosing and the
-eight bytes stored there are returned: an arbitrary kernel memory read.
-
-__tun_detach() used to clear the pointer. Commit 66d1b9263a37 ("tun:
-don't zeroize sock->file on detach") removed that in favour of
-sock_release(), which already skipped the tun socket by then and which
-tun no longer calls.
-
-Fix this by clearing the pointer in tun_chr_close(), as
-__sock_release() does for other sockets. vhost-net also uses the
-pointer, but only while it holds a reference to the file.
-
-Trees before v7.1 need the clear to be done under sk_callback_lock,
-which the netfilter readers still take there.
-
-Fixes: 66d1b9263a37 ("tun: don't zeroize sock->file on detach")
-Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261128174844.53113-2-juanagusnicco@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Cc: stable@vger.kernel.org
+Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
+Link: https://patch.msgid.link/20261204185056.207092-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/tun.c |    1 +
- 1 file changed, 1 insertion(+)
+ kernel/trace/trace.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
---- a/drivers/net/tun.c
-+++ b/drivers/net/tun.c
-@@ -3606,6 +3606,7 @@ static int tun_chr_close(struct inode *i
- {
- 	struct tun_file *tfile = file->private_data;
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -6664,14 +6664,20 @@ static ssize_t tracing_splice_read_pipe(
+ 	if (ret <= 0)
+ 		goto out_err;
  
-+	WRITE_ONCE(tfile->socket.file, NULL);
- 	tun_detach(tfile, true);
+-	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
++	trace_event_read_lock();
++	trace_access_lock(iter->cpu_file);
++
++	/*
++	 * An event that did not fit in the previous call was not consumed
++	 * so we look it up again in case the buffer changed in the meantime.
++	 */
++	if (!trace_find_next_entry_inc(iter)) {
++		trace_access_unlock(iter->cpu_file);
++		trace_event_read_unlock();
+ 		ret = -EFAULT;
+ 		goto out_err;
+ 	}
  
- 	return 0;
+-	trace_event_read_lock();
+-	trace_access_lock(iter->cpu_file);
+-
+ 	/* Fill as many pages as possible. */
+ 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
+ 		spd.pages[i] = alloc_page(GFP_KERNEL);
+@@ -6695,6 +6701,8 @@ static ssize_t tracing_splice_read_pipe(
+ 		trace_seq_init(&iter->seq);
+ 	}
+ 
++	/* Do not keep a pointer into the ring buffer */
++	iter->ent = NULL;
+ 	trace_access_unlock(iter->cpu_file);
+ 	trace_event_read_unlock();
+ 	mutex_unlock(&iter->mutex);
 
 
