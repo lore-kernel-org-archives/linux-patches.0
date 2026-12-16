@@ -1,56 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443848;
-	b=nIZkBl7HbURwUQb9EVFkaEjTNRKSlAJXGUYr6g/FhmoKOxyBFhRg5aJVN71uFmcr+QtC
-	 ZdDY/wil3Ov8KHmyf4YT2JUn5oaqXCr/0YVZgMKhwro0EYhcIVzj65nc0JT0jbrA4M8zi
-	 kwRCVQwj9jyR12yF8U8DieqyekFPT0e3rl0RDFSLj1b+MN2Xldw7ajw0knrzvPfWnYIcd
-	 kuMksKy63aG07R5cMG3CrJJHamd7xOnoZco4YN5HmQqv0nNLTorZcR9GkIjIrBcFOpgnn
-	 giuNFYlbk/65qJrKie3W4/eLu6ZyGYU2uYnJK0JhSmke2w3X9lG2titkxzHYTzMwEKw==
+	t=1797443850;
+	b=mu6n9NUYv7FO32LG6j2IkRmVxmV4yFF1gOWRt9oVzjn0CPxVaLRe4JYwKjrcjSI/a3EU
+	 +LC1wruiadAmlZEZ+ERmJk1STTbYMTzuYHWtjqV9shhmSnOoIBQ7+CYhzBa9N50LbZsq0
+	 5CrxeInY4vmQshg94WoywPUHLzjp2sVaEETirwAxs7zRyROqVDzeVKvpULY/KfWufJsaV
+	 vY2xGASZEum4UOFp4hDX3OCrvXp/bGbLjlARRgI2SHANEhh5gZAcUgMQXYIPBXEqFUdNJ
+	 Q562/HVBh+mJcTsnaQMD78zuiXka3Emovhmk1cJe97tIu7LO4Xh7LJBetRl56Hb3JJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443848;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443850;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=w5AYGXHptYw3OqtJwyNMs/WDts5ix2GwUwRo82kqGZ8=;
-	b=d+0kg7x/tSmNhKdV6jaRDr1DHVFwBVJPpJX0rV+DA3pBvrenwYnaVlxuvdlbdpSgVAkc
-	 AozLhBxR9aOZpUR90enBzSViMekugiOWBzfV5dIV1mheXiSvDD47Kx2pr0+pCifJPxvDx
-	 2sg3nYHIF1Aowg903XrIJ+GXW+RZXR3jIB/qkr00qv3k1nG3Si+fXIUR2nLqsd/l0FKLt
-	 210/XlgqAWul8SF7O1NbbqiWujQ0hBOzUeu38ETTGxsnBWKNvzh6qFpR8pkWhrAwUCFDp
-	 DX/wq2ugzYgUllBrKS5zacawqKm6h2PgilblZfAxEMXltPSFYtr3bfCwjBfxB0uD8KQ==
+	bh=OJNq6CjjnbbKUaE4Q+8CAcKEfQtkqc6TM5KDPtAPyoQ=;
+	b=3JbIcKBgVGvs/UFhPcXQpQg8O0mPGzc1g2Ft+hR93Gn5K9MNAlwSZWlATkHNLzQ3N+Da
+	 +z0k1LOaiXCr1O8D7p5BMsWyIVOeyW++olcSxEbjXDY2tbSd2cESoWWvl8R5R2qhG20F+
+	 xlRhBeQFZIPpyHDNfscQE8bZmwO2NgYDeIHO3f8jf4vtcwS1P+7CQPB8x2SWm3Z2ebkpM
+	 gwwb3/Iz7i5Lemm+dME9RKDkgNrB9m4DIS1ysfeQSUWXelMyFaJF56Fg/15b9O8OXdewp
+	 pFD0XEVCCeP1vH0eySRFiJhVRyXJYwsUiDDlhQBv9M7DqIygE3+BqR0YnUgNHh8cUqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ARPopxkR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="J+ouL/4p";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6301E606A31D;
-	Wed, 16 Dec 2026 17:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3028606A338;
+	Wed, 16 Dec 2026 17:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ARPopxkR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22D11F01562;
-	Wed, 16 Dec 2026 17:57:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443848;
-	bh=w5AYGXHptYw3OqtJwyNMs/WDts5ix2GwUwRo82kqGZ8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ARPopxkR2VaqxdGXhvPJCxVuaXRcvXBhMXJjuMaxeUDumMZwgCUc4sKZZeyuc5AiG
-	 anMTw9rkB55dIP28mNQjI01BxUZkupyQTsD/QMdgVHpeAln5szUiR0jW2VLTN5RBuF
-	 Dn8hY2T7bvDwzX/RibKP72cj/cEUAGe+sjQkaH9w=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+ouL/4p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1497C1F01567;
+	Wed, 16 Dec 2026 17:57:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797443849;
+	bh=OJNq6CjjnbbKUaE4Q+8CAcKEfQtkqc6TM5KDPtAPyoQ=;
+	h=From:To:Cc:Subject:Date;
+	b=J+ouL/4pT19KBW+DWgd3yWdhj7GCtYlAdC67b+zMNMyp9waLlxuB6f243EY9TOUzd
+	 2o5BEjRtKGykyBBwYrqF8+6zmS7JyjPPbr44ZbU1C26TsK6Pa1TQwKSWcAVezi2+gJ
+	 yaZaOoaDL5xlqfwI2Ie0MCdymJg9Q8B8Nll/44f4DwflJV1DjCYXBo7pKCOjAwYbB8
+	 c9ZZ6GEI/rhQ4+13yR8XcrE9Vi+BcCovWgHnAOmYjCFVBOuDmS6VrUzknswKwLB9cO
+	 O8CcVrkQSav1xcIah6soNc3rhmgXg78Fk46ZILuy3Ro2F1wLHmq54B0x3vC1a4e06f
+	 uNNuMLEXCRAZQ==
+From: Miguel Ojeda <ojeda@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>
+Cc: driver-core@lists.linux.dev,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Zhi Wang <zhiw@nvidia.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	patches@lists.linux.dev,
-	Ingo Rohloff <ingo.rohloff@lauterbach.com>
-Subject: [PATCH 6.6 484/631] usb: gadget: f_fs: register cancellation handler only after request queueing
-Date: Wed, 16 Dec 2026 15:51:00 +0100
-Message-ID: <20261216145306.949005688@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-References: <20261216145253.832805489@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	stable@vger.kernel.org
+Subject: [PATCH] rust: device: fix `dead_code` expectation for `parent()`
+Date: Wed, 16 Dec 2026 18:57:14 +0100
+Message-ID: <20261216175714.22857-1-ojeda@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -62,133 +79,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+When the PWM or the fwctl abstractions are enabled, `parent()` is not
+dead code:
 
-------------------
+    error: this lint expectation is unfulfilled
+       --> rust/kernel/device.rs:270:50
+        |
+    270 |     #[cfg_attr(not(CONFIG_AUXILIARY_BUS), expect(dead_code))]
+        |                                                  ^^^^^^^^^
+        |
+        = note: `-D unfulfilled-lint-expectations` implied by `-D warnings`
+        = help: to override `-D warnings` add `#[allow(unfulfilled_lint_expectations)]`
 
-From: Ingo Rohloff <ingo.rohloff@lauterbach.com>
+Thus add them to the condition.
 
-commit 7d242cc34b6f96e5f726754d746721ffc40318bb upstream.
-
-Call kiocb_set_cancel_fn() only after usb_ep_queue() completes
-successfully.
-
-This also undoes commit e78dcb1f7ec2 ("usb: gadget: f_fs: Fix
-Use-After-Free in AIO error path"): The described error is avoided by
-making sure the cancellation handler is only registered, if there is
-something to cancel.
-
-Registering the cancellation handler adds the kiocb to the context's
-active request list (active_reqs in aio.c).  If usb_ep_queue() fails, the
-request was never actually submitted to the hardware, which means the
-request is not active.  The aio framework already deals with calling the
-completion function ki_complete() automatically if you do not return
--EIOCBQUEUED.
-
-Fixes: e78dcb1f7ec2 ("usb: gadget: f_fs: Fix Use-After-Free in AIO error path")
-Link: https://lore.kernel.org/linux-usb/20261110171222.22633-3-ingo.rohloff@lauterbach.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: Ingo Rohloff <ingo.rohloff@lauterbach.com>
-Link: https://patch.msgid.link/20261119151942.44304-2-ingo.rohloff@lauterbach.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: d8046cd50879 ("rust: pwm: Add complete abstraction layer")
+Fixes: e052daab94ee ("rust: introduce abstractions for fwctl")
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
 ---
- drivers/usb/gadget/function/f_fs.c |   30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+The alternative is a plain `allow`, but I think Danilo wanted to catch
+new users of this.
 
---- a/drivers/usb/gadget/function/f_fs.c
-+++ b/drivers/usb/gadget/function/f_fs.c
-@@ -210,6 +210,7 @@ struct ffs_buffer {
- struct ffs_io_data {
- 	bool aio;
- 	bool read;
-+	bool aio_active;
- 
- 	struct kiocb *kiocb;
- 	struct iov_iter data;
-@@ -864,6 +865,8 @@ static void ffs_user_copy_worker(struct
- 	}
- 	mmdrop(io_data->mm);
- 
-+	/* Make sure kiocb_set_cancel_fn() was already called. */
-+	smp_cond_load_acquire(&io_data->aio_active, VAL == true);
- 	io_data->kiocb->ki_complete(io_data->kiocb, ret);
- 
- 	if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
-@@ -995,8 +998,11 @@ static struct ffs_ep *ffs_epfile_wait_ep
- 	return ep;
- }
- 
-+static int ffs_aio_cancel(struct kiocb *kiocb);
-+
- static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
- {
-+	struct kiocb *kiocb = io_data->kiocb;
- 	struct ffs_epfile *epfile = file->private_data;
- 	struct usb_request *req;
- 	struct ffs_ep *ep;
-@@ -1177,6 +1183,14 @@ static ssize_t ffs_epfile_io(struct file
- 			usb_ep_free_request(ep->ep, req);
- 			goto error_lock;
- 		}
-+		kiocb->private = io_data;
-+		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
-+		/*
-+		 * prevent ffs_user_copy_worker() from calling
-+		 *    io_data->kiocb->ki_complete()
-+		 * before kiocb_set_cancel_fn() was called.
-+		 */
-+		smp_store_release(&io_data->aio_active, true);
- 
- 		ret = -EIOCBQUEUED;
- 		/*
-@@ -1269,21 +1283,15 @@ static ssize_t ffs_epfile_write_iter(str
- 	p->data = *from;
- 	p->mm = current->mm;
- 
--	kiocb->private = p;
--
--	if (p->aio) {
-+	if (p->aio)
- 		mmgrab(p->mm);
--		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
--	}
- 
- 	res = ffs_epfile_io(kiocb->ki_filp, p);
- 	if (res == -EIOCBQUEUED)
- 		return res;
- 	if (p->aio) {
--		kiocb->ki_complete(kiocb, res);
- 		mmdrop(p->mm);
- 		kfree(p);
--		return -EIOCBQUEUED;
- 	} else {
- 		*from = p->data;
- 	}
-@@ -1319,23 +1327,17 @@ static ssize_t ffs_epfile_read_iter(stru
- 	}
- 	p->mm = current->mm;
- 
--	kiocb->private = p;
--
--	if (p->aio) {
-+	if (p->aio)
- 		mmgrab(p->mm);
--		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
--	}
- 
- 	res = ffs_epfile_io(kiocb->ki_filp, p);
- 	if (res == -EIOCBQUEUED)
- 		return res;
- 
- 	if (p->aio) {
--		kiocb->ki_complete(kiocb, res);
- 		mmdrop(p->mm);
- 		kfree(p->to_free);
- 		kfree(p);
--		return -EIOCBQUEUED;
- 	} else {
- 		*to = p->data;
- 	}
+ rust/kernel/device.rs | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
+diff --git a/rust/kernel/device.rs b/rust/kernel/device.rs
+index 2291d85b6849..caf57a9ab63c 100644
+--- a/rust/kernel/device.rs
++++ b/rust/kernel/device.rs
+@@ -267,7 +267,14 @@ pub(crate) fn as_raw(&self) -> *mut bindings::device {
+     }
 
+     /// Returns a reference to the parent device, if any.
+-    #[cfg_attr(not(CONFIG_AUXILIARY_BUS), expect(dead_code))]
++    #[cfg_attr(
++        not(any(
++            CONFIG_AUXILIARY_BUS,
++            CONFIG_RUST_FWCTL_ABSTRACTIONS,
++            CONFIG_RUST_PWM_ABSTRACTIONS
++        )),
++        expect(dead_code)
++    )]
+     pub(crate) fn parent(&self) -> Option<&Device> {
+         // SAFETY:
+         // - By the type invariant `self.as_raw()` is always valid.
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+--
+2.56.1
