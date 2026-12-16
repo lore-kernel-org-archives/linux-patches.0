@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445118;
-	b=jGL6eslt5HyAHtUDe/Mw8UB6UNkB6MJXbRj5w6rh5VfocLskzE7xltmN3xQo/bibR0cF
-	 dBgksEdwB9rhYRfHi2x/ByKa3Y2kquMO+n940I/PghZZlecVSGM+NnogrzvfLwEqeLzx6
-	 iXuZNd2qAgAOnVfw8peNZlw9FD3ib1ipfAE9a43cgTKcC1JJJpoefwQH/+M02TYby6IXZ
-	 ANg+mlCDJNlzPv1kSvsR8K5outG85NGg2bN/tKoLjoUQirfjc/LYDuWrO/e4hYstRTrOG
-	 rdXWScV8oEow8fsm4R3XKIKyyfZpPtGPLWzhq+6tBq6tc7X/JYLl+98DJu1FD63iZLw==
+	t=1797445121;
+	b=VPEekI5ieURnKdn3qn+raIHZmOxBXLVjZXfS9dVgU4ePMDa+amXIxLLa/r7REzBjZym0
+	 UwohCufNQLZMfLqyQKcMQeRzQLAq2liQ9D8KIx49caucjIF34bZQorbaJ8M7OFqhpsyP8
+	 VSany8v+y2nROgb5Ix90kYJrLA/xbQ9MOYfCoHYCnY1qUG79dIsBA7wm6sJo8wGxuMfZK
+	 tSEksRzgMXxI1Cepzh6XixgHSg+IRRAaqlHI3XgfIl1rCI7gCFs8WOrMllBWG/GrFYnfs
+	 O6y+5rxbqU60a4TqZdtUguj5uGVy/YbPhidx7XRdVHEr0zZweikauUCxbSkKblZXguw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445118;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445121;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6Uigmcof83Rp59SISa5ZIfr0ffH+AFU/x4uGFwMMq/Q=;
-	b=pa40WFXZ77DG46u6p9lpbSN+BMGf3/otZycXTcnUt2Jos7dlO1KuiBi0oXTvXe1h4DWL
-	 Go8j0aQ2wiwPVD9TLO47gTbBu3Zq+zn0wX9vNqS8lhv6RjMYhN34O5vFYHPjwaTS1ApOo
-	 QSiSywHx+rfJ3wFNICunJXG9i9PachfqgElqvVNV8tbUB/h+EdDSLQc/C7ZCYUsg3xlxH
-	 sYE/s8/HQzQkbQi1Eo8ETx2SYvQCpxcT0XlyTP+7jlPE0Ub5PJtJkFlb+ZdcXp3/OfWzt
-	 n5L5T4YFClTwIMbVqwb7Q27emeufvmfwsJNkkh4rUR6dh+PuTiuudROuBC2k16IxPsw==
+	bh=lZHAHA1evjf0kl1eZ8F5Kr3L1C/8lYqdsRkAEEPbIao=;
+	b=j4WS4ige9nL2YmcP6qnJV2yxe89R3bxqCyAk43cDLOL50ddYLdBiQUGha3ZAbDcAqNCj
+	 gZYDUFKCPvhFovwA4NHLXeLDwy5YEztRq+y48iuDiTt1vuKSzPwSGvTLvSCnqgWJ8pAPw
+	 7ck5oUKVFXJXRTG8slOJbI1OqmOSmCA/Rtw/qogNYEAXzYCj4oNnFT8mkmtP2v+xtCuEP
+	 m2gRVHD/EC/Bjy3kw9l4LvZeTHmoUfwEfL6BpKpf/ryar5T462Si/ltLKa+ZP7Q4zaBOH
+	 LhQs58458L9D4Nxg8Zj9JuQ82VP3GJXKvvyQ7b4YYPWylX/NwZC939nGtPgzQUb27Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IMFiVeN5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UmIZbuK0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F98D606A31D;
-	Wed, 16 Dec 2026 18:18:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BCA7606A31D;
+	Wed, 16 Dec 2026 18:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IMFiVeN5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AADDC1F00936;
-	Wed, 16 Dec 2026 18:18:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UmIZbuK0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 845391F00936;
+	Wed, 16 Dec 2026 18:18:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445118;
-	bh=6Uigmcof83Rp59SISa5ZIfr0ffH+AFU/x4uGFwMMq/Q=;
+	s=korg; t=1797445121;
+	bh=lZHAHA1evjf0kl1eZ8F5Kr3L1C/8lYqdsRkAEEPbIao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IMFiVeN5lcfrzyXny8wgu1z6UWsDoLR4T3VSXFj9RM1M2u93kmjts+xdA8KZu4nu3
-	 rSNld6/095+CEgxlK5rpLcx5/cdo9K+SUC2DRhgdzKaOZr1m0tcV9u8VeMo//dLn2v
-	 b8p+44FMsUK6sHnpF5AJgiwEpg7TwqrbYJpZXWXY=
+	b=UmIZbuK0VwljWbD12R+Qv2efvh2Fa7d+5g2svuBPKTSQFqgtfulz5XODPrR8z/FSH
+	 GUstVtd1kd7qiLujYgZc7OoFOSbb3y7m9Wstn96ZjsJSheYseKpd9WMJkOj+453wm+
+	 14hWt8844HBic0wgutSgjukKJptDq6UG4IB7fBy0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mohammad Harsij Sani <mohammadsaniac@gmail.com>,
-	Niklas Cassel <cassel@kernel.org>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 345/540] ata: libata-core: Disable LPM on ADATA SU650 with firmware XD0R3C0F
-Date: Wed, 16 Dec 2026 15:50:02 +0100
-Message-ID: <20261216145255.862212498@linuxfoundation.org>
+Subject: [PATCH 6.1 346/540] xfrm: hold migrated states through rollback
+Date: Wed, 16 Dec 2026 15:50:03 +0100
+Message-ID: <20261216145255.888901364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,39 +68,178 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Niklas Cassel <cassel@kernel.org>
+From: Cen Zhang <zzzccc427@gmail.com>
 
-[ Upstream commit eca06bf5923526338291ef62501b359596d2ac9d ]
+[ Upstream commit f0e68014f4ac1653b2980ab76744f4dfdffdbac5 ]
 
-ADATA SU650 SSDs with firmware XD0R3C0F drop off the bus with NCQ command
-timeouts when LPM is enabled. Disable LPM for this firmware only, as the
-SU650 has shipped with several different controllers.
+xfrm_migrate() needs to keep each new state alive until it either commits
+or rolls back the migration. xfrm_state_migrate() publishes the successor
+using its initial reference as SAD ownership, then returns it without a
+caller reference. The pointer saved in x_new[] can therefore outlive the
+state.
 
-Reported-by: Mohammad Harsij Sani <mohammadsaniac@gmail.com>
-Closes: https://lore.kernel.org/linux-ide/CACeOiPg=3_wY40upkFVkWQvJouomoTF6Ro+eL_DimkunYVSUFQ@mail.gmail.com/
-Cc: stable@vger.kernel.org
-Tested-by: Mohammad Harsij Sani <mohammadsaniac@gmail.com>
-Link: https://lore.kernel.org/r/20261126142406.2753290-2-cassel@kernel.org
-Signed-off-by: Niklas Cassel <cassel@kernel.org>
-[ sashal: Used ATA_HORKAGE_NOLPM instead of ATA_QUIRK_NOLPM. ]
+A legacy migration can find an existing policy with no matching templates,
+install a successor and then fail xfrm_policy_migrate() with -ENODATA. If
+the successor inherits a finite hard lifetime and the migration task is
+delayed before rollback, expiry and GC can finish first:
+
+  Migration task                  Timer / GC
+  xfrm_state_migrate()
+    publish xc, arm mtimer
+  save xc in x_new[]
+  xfrm_policy_migrate()
+    return -ENODATA
+  <task delayed>                  xfrm_timer_handler(xc)
+                                    __xfrm_state_delete(xc)
+                                    drop SAD reference
+                                  xfrm_state_gc_task()
+                                    synchronize_rcu()
+                                    free xc
+  xfrm_states_delete(x_new)
+    xfrm_state_delete(xc)
+      spin_lock_bh(&xc->lock)
+
+The control mutex does not serialize the timer or GC, and migration holds
+no RCU read lock across this interval. Rollback consequently accesses the
+freed state's lock. This also affects the PF_KEY migration entry, which
+uses the same helpers.
+
+Take a caller reference before installing the successor, and release it
+on installation failure or after the transaction succeeds. On rollback,
+delete the successors before dropping their caller references. This keeps
+each allocation alive even if its timer has already removed it from the
+SAD.
+
+The reported execution used trace probes and paused the netlink migration
+before the rollback lock access while the normal timer and GC ran. The
+userspace setup installed an SA with a five-second hard lifetime and a
+policy without templates using ordinary XFRM requests.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
+    Read of size 1 at addr ffff8881076d6248 by task python3/417
+
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     kasan_report+0xe0/0x110
+     __kasan_check_byte+0x36/0x50
+     lock_acquire+0x113/0x2f0
+     _raw_spin_lock_bh+0x38/0x50
+     xfrm_state_delete+0x26/0x60
+     xfrm_migrate+0x11af/0x18a0
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
+
+    Allocated by task 417:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_slab_alloc+0x89/0x90
+     kmem_cache_alloc_noprof+0x20b/0x5f0
+     xfrm_state_alloc+0x28/0x5d0
+     xfrm_state_migrate_create+0x55/0x2470
+     xfrm_state_migrate+0x37/0x450
+     xfrm_migrate+0x80b/0x18a0
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 11:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kmem_cache_free+0x242/0x580
+     xfrm_state_gc_task+0x533/0x730
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff8881076d61c0
+     which belongs to the cache xfrm_state of size 936
+    The buggy address is located 136 bytes inside of
+     freed 936-byte region [ffff8881076d61c0, ffff8881076d6568)
+    ==================================================================
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adapted reference handling to the unsplit xfrm_state_migrate() function. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ata/libata-core.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/xfrm/xfrm_policy.c | 5 ++++-
+ net/xfrm/xfrm_state.c  | 7 +++++--
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index e9dc65fad1c2c..4f6be94cc80fa 100644
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -4112,6 +4112,8 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
- 	{ "ST3320[68]13AS",	"SD1[5-9]",	ATA_HORKAGE_NONCQ |
- 						ATA_HORKAGE_FIRMWARE_WARN },
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index 714a702e1284f..9f28584d11952 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -4526,6 +4526,7 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 	/* Stage 5 - announce */
+ 	km_migrate(sel, dir, type, m, num_migrate, k, net, encap);
  
-+	{ "ADATA SU650",	"XD0R3C0F",	ATA_HORKAGE_NOLPM },
-+
- 	/* drives which fail FPDMA_AA activation (some may freeze afterwards)
- 	   the ST disks also have LPM issues */
- 	{ "ST1000LM024 HN-M101MBB", NULL,	ATA_HORKAGE_BROKEN_FPDMA_AA |
++	xfrm_states_put(x_new, nx_new);
+ 	xfrm_pol_put(pol);
+ 
+ 	return 0;
+@@ -4537,8 +4538,10 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 		xfrm_pol_put(pol);
+ 	if (nx_cur)
+ 		xfrm_states_put(x_cur, nx_cur);
+-	if (nx_new)
++	if (nx_new) {
+ 		xfrm_states_delete(x_new, nx_new);
++		xfrm_states_put(x_new, nx_new);
++	}
+ 
+ 	return err;
+ }
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index 7e0dfd0214bb5..92440bda0fa68 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -1730,14 +1730,17 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
+ 	memcpy(&xc->id.daddr, &m->new_daddr, sizeof(xc->id.daddr));
+ 	memcpy(&xc->props.saddr, &m->new_saddr, sizeof(xc->props.saddr));
+ 
+-	/* add state */
++	/* Hold a reference for the caller before publishing the state. */
++	xfrm_state_hold(xc);
+ 	if (xfrm_addr_equal(&x->id.daddr, &m->new_daddr, m->new_family)) {
+ 		/* a care is needed when the destination address of the
+ 		   state is to be updated as it is a part of triplet */
+ 		xfrm_state_insert(xc);
+ 	} else {
+-		if (xfrm_state_add(xc) < 0)
++		if (xfrm_state_add(xc) < 0) {
++			xfrm_state_put(xc);
+ 			goto error;
++		}
+ 	}
+ 
+ 	return xc;
 -- 
 2.53.0
 
