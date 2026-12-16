@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443099;
-	b=oQI+/mz0PEleq/fn8dkhra364EVHO9V4ItDglMQvlo3ARZmRQzLBQGyMVnIIQ+ljQ87p
-	 dWIXBrflh2BXS8Hlp93nKNV/IX5aOw5cmkMW6K6Dc8cN9GbtDCqv/7ZYGCphmo2ILg7ME
-	 s4LILXSZzEJExFGltwSK5Sb4nQWZVcO/L6wmew4lBoRoZAhWdbGZzy3GQMjBDwfEf3pSO
-	 Lr6xkNAiMrdXcTd7waXo2Zd2dYDW2g0/cAO/P5Qn2Hgeb/6kpU5A+4jYQkGnvtVXWttnS
-	 OzMwOJkuSR6ET6YXSTFQGjdeVGghiYhYGHYuPWtRpbh2j2ikNy1pG5XTfSUFXtu6Ktg==
+	t=1797443102;
+	b=YaAcHOViiez7UUHjNR/f13PYPRHRZ94WuACNk9q0sa6bnYeJJ7uB1Sqw/54nZd5BE2pO
+	 MN/maQHVeilJ+kNleBp6dF0Uobm8D7SWTpMEkf9Sko5vD/tA8uofavCbC3tzHqX3VGCis
+	 uG8gbUgRyayR03z42FMwJQSy0Wi+5Y7zYRFxRy34tnu15Qmj/1hMEWekorA2px9fHXt/K
+	 0bZH5pSWMocY7hdS5UVrPjzmCZ/XEcg1+jgG/h+gTT1o6w+ev7TV9pc52edAyNe2Uuyts
+	 6gPXNos40vEl+kDfvoJp6o3t9Pm2snweHoyygfV04zIXRIza+uyPbuQ4gqeAop6bVkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443099;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443102;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S62GvQGKu+GqijvdHCTEu1+rRxbwd5pk/82Xj9r+fn8=;
-	b=kYhqRUhOLYB6pI3yKZL4xAVc82KnEGOM0Z0cO8e3tut5k52S/sK5FZ3ZvjWfUiUuUx8b
-	 W82hzkCutiUymdLfZ3v18sN/XYlEbQqy14hvaTj2uL+K0WLCZr4Q25LlOqG9JP40D7Kba
-	 O1L8m1kXR1NQjFwDi3lad6DSV2pwiBgoREnJDtIZli6C2SfV6XSKQrqjuH+yVnRQWO4TX
-	 L9Tr5m5ie41jp2WciAzzgxLuNEKlq+JwfAtk3znE2VPhk8YeSYE6yQxpCRFWrTI8Ohr87
-	 xj573mmMrGJELW/dahlXa8lNnpPTzGt8oszBqQlxFlajhfBEbt+dwDWCtQslE175vJQ==
+	bh=Oor5YmYDkHVIo4EEhqh0BcoZowOBpPp12N0DLdfZcJE=;
+	b=5aavNbUjQaSQNvG+r1Vk/rD9JsipK79fUeZ9m5cFEe/Ii2te8/tKwfCUDs3jRxGf/mjj
+	 of2VKpxCFJ4LGdWEuqwP73kbdd93YUMkXnRpzAIEgOTIB8P56fsEGMryptFhD/Kf6SEab
+	 x5RNsEHK00/hWBuohSUUg8Xx46K/x84Dn+jpaU4CUYI58KAB60duSFio7hBs+yxR80YcA
+	 A6TPypHSbaqfALLreHpMJJIJbYnCmunUpI5jchUd64fZp0dYj5QHRAdBEXLJ04RNLp4aB
+	 VW7RZ6nZROaPdZA0OQfR/eX5iZj3chFA02QZ7X2YqvdqoGboQvgVUP7kVhe7nTt/apQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUe17sD7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JLuDhzYp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3828606A31D;
-	Wed, 16 Dec 2026 17:44:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F8B606A32E;
+	Wed, 16 Dec 2026 17:45:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUe17sD7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01B81F00936;
-	Wed, 16 Dec 2026 17:44:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JLuDhzYp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E38891F00936;
+	Wed, 16 Dec 2026 17:45:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443099;
-	bh=S62GvQGKu+GqijvdHCTEu1+rRxbwd5pk/82Xj9r+fn8=;
+	s=korg; t=1797443102;
+	bh=Oor5YmYDkHVIo4EEhqh0BcoZowOBpPp12N0DLdfZcJE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WUe17sD7iTIah5paWV/f36fJlBHhAFwMUT5MaeYWYDw2vKVto734r/C/21Do6uQVV
-	 Q6UCJLlT8DChfBiS+9WlIK0t10qCb7e8MCN4TkWhySRltooQUT8VNHiZO9/zGoskqM
-	 YM2KvlfRV8OAmC+gZWjhz/SWqA+2oaWG/8iWRCgM=
+	b=JLuDhzYpI69X10DtCy/ZHWyeCUVJNntFlIdtmT4yUS0525GcJd1neLlJN86Y8qCvK
+	 prEBbXdXslHNXthAH8krbbso9OYZcMhiVlKlbb4slPO+Xo3n+IIswBoEsb9ERZLhwZ
+	 GSFdbybWkJcRXbKCAABYPFSMQABHyQAXKrliBnuI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuanli0131@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	guolingxing <guolingxing@tju.edu.cn>,
+	Zhang Yi <yi.zhang@huawei.com>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 6.6 271/631] ext4: dont read past the UAPI struct in GROUP_ADD
-Date: Wed, 16 Dec 2026 15:47:27 +0100
-Message-ID: <20261216145301.310109255@linuxfoundation.org>
+Subject: [PATCH 6.6 272/631] ext4: fix buffer_head leak in ext4_ind_map_blocks() error path
+Date: Wed, 16 Dec 2026 15:47:28 +0100
+Message-ID: <20261216145301.335656104@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,61 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kaixuan Li <kaixuanli0131@gmail.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit 46b2ccfab37b4040fa27da9d0b0cf068e5875db5 upstream.
+commit 79c818505d4a7bee51fb9a5c935e2fc9889c01c5 upstream.
 
-EXT4_IOC_GROUP_ADD casts the user pointer to struct ext4_new_group_input,
-its UAPI type, but sizes the copy by struct ext4_new_group_data, the
-internal type:
+When ext4_ind_map_blocks() is called with EXT4_GET_BLOCKS_CREATE on
+a non-extent mapped inode of a filesystem with the bigalloc feature
+enabled, it fails with -EFSCORRUPTED via 'goto out'.  However, at
+this point ext4_get_branch() has already acquired buffer_head
+references for the chain of indirect blocks, which are stored in
+the stack variable 'chain'.  Since 'goto out' skips the cleanup
+loop that releases these references, they are leaked permanently
+(each failed allocation can leak up to 3 buffer_heads, and repeated
+allocation attempts keep pinning the corresponding pages in memory).
 
-	struct ext4_new_group_data input;
+Jump to 'cleanup' instead, so that the chain of buffer_heads is
+properly released before the error is returned.
 
-	if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
-			sizeof(input)))
-
-The UAPI struct is 40 bytes, the internal one 48.  A caller that follows
-the UAPI and allocates 40 bytes gets 8 bytes read past its object, and the
-ioctl returns EFAULT when those bytes are unmapped.  The two structs have
-differed in size for as long as I can see back -- v6.12.9, v7.2.4 and
-current master all have 40 against 48 -- so the copy has been over-reading
-the UAPI object throughout.
-
-The first 40 bytes of the two structs have the same layout, with the UAPI
-'unused' in the slot of mdata_blocks, so copying that much fills every
-field the UAPI defines.  free_clusters_count, the one field past it, is
-overwritten by verify_group_input(), and mdata_blocks is read only on the
-ext4_resize_fs() path, which builds its own group_data array.  Copy the
-UAPI size into a zero-initialised struct.
-
-Reproducible on v6.12.9 and v7.2.4 by placing a 40-byte struct at the end
-of a mapped page whose successor is unmapped: the ioctl returns EFAULT.
-
-Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261019131655.2583227-1-kaixuanli0131@gmail.com
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261009062846.327298-1-guolingxing@tju.edu.cn
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/ioctl.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ fs/ext4/indirect.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1395,10 +1395,10 @@ mext_out:
+--- a/fs/ext4/indirect.c
++++ b/fs/ext4/indirect.c
+@@ -620,7 +620,7 @@ int ext4_ind_map_blocks(handle_t *handle
+ 		EXT4_ERROR_INODE(inode, "Can't allocate blocks for "
+ 				 "non-extent mapped inodes with bigalloc");
+ 		err = -EFSCORRUPTED;
+-		goto out;
++		goto cleanup;
  	}
  
- 	case EXT4_IOC_GROUP_ADD: {
--		struct ext4_new_group_data input;
-+		struct ext4_new_group_input __user *uinput = (void __user *)arg;
-+		struct ext4_new_group_data input = {};
- 
--		if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
--				sizeof(input)))
-+		if (copy_from_user(&input, uinput, sizeof(*uinput)))
- 			return -EFAULT;
- 
- 		return ext4_ioctl_group_add(filp, &input);
+ 	/* Set up for the direct block allocation */
 
 
