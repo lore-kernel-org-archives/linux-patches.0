@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435701;
-	b=Bi71AypP0B93KTn2HGQx6D8zcD5dnK7Oo5Z8m55JbOOHYB9LQvfv3GgN+nDf7ioWwsUe
-	 98T2aBvYD11ILAhe2nydulpRQrglN4PS+iMAFJ89Mc7462gYmvlc2WrgmjFj2SAGhuRmY
-	 5edHQZ1fb0TnZRP8d0qBDbabpbq2xynYcP/HYmIQGkXYVjQnbY49tG8iGu4X0cBMKRKDq
-	 unRMU7aij4MegwVg+hNm5en5sGfOru7ajRVPePE1VXdk+2Ye4dNk8Hd0yfNUqeuVfAzK2
-	 nlO24XxSXwmNaTz/gWhm39nF/lv46GhXPisKbAkFMhc8HX0+hEgj9Y4+1dbN2ZCe3hQ==
+	t=1797435704;
+	b=vw9vp2HceNFVuRzXOupAiUu55w01POKVwOpsdXw3671DGjBOl1oSrZlSvAT09vvriAL8
+	 Y/ApnyTdK0B6Ab/XSNSQVNy7RfpOKW2C6HNFZNpb9n8ODHlO3Ae+f5KWa04aWI3HiXWOf
+	 R3L6uQ9UzCeWPwDaj48j/XzRlQIin3ZtiJxOZSypw7gaBaFa9D7tyP9mCXPzjqAw8BPAK
+	 eO4fOqQpbS4tjkmPHINWHNYVFe7EVpx39vAakAfPArYg1KUd+p8CryGUgQcPmAkCcfPrP
+	 9iqS4H6ADLOTO7Qg4cezLHvWXYYY8/hL970tH0dFy5kjvba4e4dCsSY6VHZRJVLexrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435701;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435704;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wIxN51fW3/OAItWFEde3l3Orfjpyjv0o+KY1YXKtcMo=;
-	b=KhfEAiZCCxuESYMBa4pkIhsD4Y1sYCCj2RO8eXAdZu/382hYnoezcReZbfmCpGCqWz7Q
-	 SVzV2J7KgD2nbLHu/tfTgDwAz1hKDC5QXMQ0jFQ4D8Q+R7f37HN47+sZG1GlukR2LfRET
-	 kdDcjoPZyMbQf7UlMxKv5BIEAAZenuikdMHZjCJzW7QDyiFYGWyWX3RXNc234SfKgLDuI
-	 1yQbSo+Z8fYSzwt4nbnY8SEzzE8tFdQombZqsm/9MkciVDTJ3xiW/ai06B2vM2A3eHRh+
-	 PZ5HUHz244nRBGhR7lZWBGA3dNkWRRvNEXjU70mzIYATdBrV+pJWtJ7LkZ/zJEDijeg==
+	bh=HjgbnkJfLacQEqwT+/lZ4w8cnyPvW9TvbqwFpJDw7nI=;
+	b=Gz9DynZsMRWq0+DgSIsAxVEehpl2izz8n5UzM9nJPbFY/G/qasThzCZprs4y7j7e0cvu
+	 8RvygCR06hdHRv/oSF676O86L0NGdGGRVhGCKGhUaQ4aP7WIuyP0FuRTs+coD7SV3oo3x
+	 IsCFpCr2jmpBi1aalGVEgmCpFe15IeyZnjGFFVeFqYDeuJvVNSK4ipWJ5EMm6QALaeiXR
+	 zM1Bkd2Zmbq1ZdPGiZ70u+BfkJ1vqcikYUIhsDujSnG/P0LP+WX4wYPcPGjN51hM9PDK4
+	 pDBpjJx9Tqu0d+60H+BBVnLqoMpK2ItYrVsm3D1dJYzHzGqATD1lKoi8UTchdoGu1KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ArhuP/2V";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iZ2DJ9K1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE66606A31D;
-	Wed, 16 Dec 2026 15:41:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5450606A320;
+	Wed, 16 Dec 2026 15:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArhuP/2V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F00936;
-	Wed, 16 Dec 2026 15:41:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iZ2DJ9K1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4553A1F00936;
+	Wed, 16 Dec 2026 15:41:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435701;
-	bh=wIxN51fW3/OAItWFEde3l3Orfjpyjv0o+KY1YXKtcMo=;
+	s=korg; t=1797435703;
+	bh=HjgbnkJfLacQEqwT+/lZ4w8cnyPvW9TvbqwFpJDw7nI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ArhuP/2VTXOi0vz8fG+HiFk44DyBZ6S25D52x0OijoH9MR3iy4ltEUcYC4Y4XV8ai
-	 3DWWocpfj3i6RIWqDWwwusYUE44tPx8UAVPvV3Dkp9I3DLDtoRvLhZea2UEa3tVSgS
-	 4/y7DgC/pOaS1T1k5EDEVBjTCQjKMtJ48UKehKaI=
+	b=iZ2DJ9K1xAGvzaNxZsNWXHhV5VWjwJj7ekCENp9vpN+hUAkyEirMQA01Ca0o4fmJd
+	 k7pje3pPvbwjA2xqY2gGbjBt0dWZFk7L6gZVfHOYVfHvTsiUnF4+H8rdhnTXNmSzaU
+	 tyla2aKL9YRpsXJXU0L1pLf14lzaZYW64HGf324Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Bernd Schubert <bernd@bsbernd.com>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 7.3 0794/1124] fuse: make readdir requests big enough for the largest dirent
-Date: Wed, 16 Dec 2026 15:48:55 +0100
-Message-ID: <20261216145402.709415969@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Dinh Nguyen <dinguyen@kernel.org>
+Subject: [PATCH 7.3 0795/1124] firmware: stratix10-svc: Use proper atomic to fix possible double free
+Date: Wed, 16 Dec 2026 15:48:56 +0100
+Message-ID: <20261216145402.735287439@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,84 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Brauner <brauner@kernel.org>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-commit 3c8dc614fb628cdc5e1ed142f4ef21d0897981f8 upstream.
+commit 4b00d3b2f84324af9732d663cf0d228a074a37b1 upstream.
 
-Since commit 27992ef80770 ("fuse: Increase FUSE_NAME_MAX to PATH_MAX")
-a dirent can be larger than a page. But the readdir request can still be
-a single page, for a small getdents() buffer or when alloc_pages_bulk()
-didn't give us more. The server can't fit the dirent and sends an empty
-reply which we take as end of directory. So the long name and all
-entries after it silently disappear.
+Doing atomic_dec() and then separate atomic_read() leaves small race
+window leading to double free in stratix10_svc_remove_async_client():
 
-Make the request big enough for the largest dirent the server may send.
+CPU 0                               CPU 1
+=====                               =====
+refcount == 2
 
-Fixes: 27992ef80770 ("fuse: Increase FUSE_NAME_MAX to PATH_MAX")
-Fixes: 4dd6f6d3085a ("fuse: back uncached readdir buffers with pages")
-Cc: stable@vger.kernel.org # v6.15+
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-Reviewed-by: Bernd Schubert <bernd@bsbernd.com>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+stratix10_svc_remove_async_client() stratix10_svc_remove_async_client()
+atomic_dec(&refcount);
+                                    atomic_dec(&refcount);
+if (atomic_read(&refcount) == 0)
+  kfree(achan);
+                                    if (atomic_read(&refcount) == 0)
+                                      kfree(achan); // double free
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-506b1474-e503-4085-b62a-929cde036317
+Fixes: bcb9f4f07061 ("firmware: stratix10-svc: Add support for async communication")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/readdir.c |   22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ drivers/firmware/stratix10-svc.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -342,17 +342,23 @@ static int parse_dirplusfile(char *buf,
- 	return 0;
- }
+--- a/drivers/firmware/stratix10-svc.c
++++ b/drivers/firmware/stratix10-svc.c
+@@ -1302,8 +1302,7 @@ int stratix10_svc_remove_async_client(st
+ 	}
  
--static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize)
-+static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize,
-+					    size_t minsize)
- {
- 	unsigned int i, nr_alloc, nr_pages = DIV_ROUND_UP(*bufsize, PAGE_SIZE);
-+	unsigned int nr_min = DIV_ROUND_UP(minsize, PAGE_SIZE);
- 	struct page **pages = kzalloc_objs(*pages, nr_pages);
- 
- 	if (!pages)
- 		return NULL;
- 
- 	nr_alloc = alloc_pages_bulk(GFP_KERNEL, nr_pages, pages);
--	if (!nr_alloc)
--		goto free_array;
-+	/* The bulk allocator may stop early, but the largest entry must fit. */
-+	for (; nr_alloc < nr_min; nr_alloc++) {
-+		pages[nr_alloc] = alloc_page(GFP_KERNEL);
-+		if (!pages[nr_alloc])
-+			goto release_pages;
-+	}
- 
- 	if (nr_alloc < nr_pages) {
- 		nr_pages = nr_alloc;
-@@ -373,8 +379,7 @@ static struct page **fuse_readdir_alloc_
- 	return pages;
- 
- release_pages:
--	release_pages(pages, nr_pages);
--free_array:
-+	release_pages(pages, nr_alloc);
- 	kfree(pages);
- 	return NULL;
- }
-@@ -389,10 +394,13 @@ static int fuse_readdir_uncached(struct
- 	struct fuse_io_args ia = {};
- 	struct fuse_args_pages *ap = &ia.ap;
- 	void *buf;
--	size_t bufsize = clamp((unsigned int) ctx->count, PAGE_SIZE, fc->max_pages << PAGE_SHIFT);
-+	/* Room for the largest entry the server may send, a direntplus. */
-+	size_t minsize = max(PAGE_SIZE,
-+			     FUSE_DIRENT_ALIGN(FUSE_NAME_OFFSET_DIRENTPLUS + fc->name_max));
-+	size_t bufsize = clamp((unsigned int) ctx->count, minsize, fc->max_pages << PAGE_SHIFT);
- 	u64 attr_version = 0, evict_ctr = 0;
- 	bool locked;
--	struct page **pages = fuse_readdir_alloc_buf(ap, &bufsize);
-+	struct page **pages = fuse_readdir_alloc_buf(ap, &bufsize, minsize);
- 
- 	if (!pages)
- 		return -ENOMEM;
+ 	if (achan == actrl->common_async_chan) {
+-		atomic_dec(&actrl->common_achan_refcount);
+-		if (atomic_read(&actrl->common_achan_refcount) == 0) {
++		if (atomic_dec_and_test(&actrl->common_achan_refcount)) {
+ 			ida_destroy(&achan->job_id_pool);
+ 			ida_free(&actrl->async_id_pool,
+ 				 achan->async_client_id);
 
 
