@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435698;
-	b=fRxmS7/t024I313f95Juc/S0PCbnGyksyOpf1Werh3IDijDEC0Q8zfA8zL0XxKsTYitp
-	 yzYjfCVcnAAUOcqeNn1Yl6sJYTqHTOdy9u1kicYZiKh2iwVIU/lKcJaftvUHHJVxLa23z
-	 KPikufyX8r5WB17Tceh1Z90QeUQrlVn1zi7nl++fR1VMx4k7JvENhuxjDI+6ZbfyxfwFJ
-	 2TuBj8TTVmw6M1jkmoUJPTWT1pOuaGJIitWMAzPZ/qQyiXb2/ixDs+9VN+dbMkNaEFqvb
-	 3mDvN1Wqi+DQf+bhNpTVP6ai5KJOFBBB8+ZGxU5hwOTaTYWnYYH+RV11RXlYJuohxHA==
+	t=1797435701;
+	b=Bi71AypP0B93KTn2HGQx6D8zcD5dnK7Oo5Z8m55JbOOHYB9LQvfv3GgN+nDf7ioWwsUe
+	 98T2aBvYD11ILAhe2nydulpRQrglN4PS+iMAFJ89Mc7462gYmvlc2WrgmjFj2SAGhuRmY
+	 5edHQZ1fb0TnZRP8d0qBDbabpbq2xynYcP/HYmIQGkXYVjQnbY49tG8iGu4X0cBMKRKDq
+	 unRMU7aij4MegwVg+hNm5en5sGfOru7ajRVPePE1VXdk+2Ye4dNk8Hd0yfNUqeuVfAzK2
+	 nlO24XxSXwmNaTz/gWhm39nF/lv46GhXPisKbAkFMhc8HX0+hEgj9Y4+1dbN2ZCe3hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mxp3Qkze8WKE2zJ1+DIIhlpVa7KmZr8jcNLebnwJo18=;
-	b=BHPg/820Ipmczy6MDjuwjtTVK3sS2Iqlz0hTsNp2Tx6JPpPsN3PXmlePkgNcpXqxunff
-	 itVyA1Pc1or0Hp6Z6eJbQlS6kCA7tWRzC8uG3wZW+T1gvFV6EWvtCfECzae2jgVf18rbl
-	 DEGG2NY6WB7rXmaxXuYZl8sD96VQmYBxxSmgJMwRtnv4yIRGD0qIHi4cBO30l3uyG6SMX
-	 ydnNS8NrHL2fMCtjGAIkRzxKryINRqmuT3vZNWFK75u2ZQ+pGMb41NqZbtQD4I1wwIFzf
-	 XHae9g337oilTXCAAu5i/i3/BkIrQAUIpW8SOJiDlSk14AsHVlnj7YJhcWX1A70WmOA==
+	bh=wIxN51fW3/OAItWFEde3l3Orfjpyjv0o+KY1YXKtcMo=;
+	b=KhfEAiZCCxuESYMBa4pkIhsD4Y1sYCCj2RO8eXAdZu/382hYnoezcReZbfmCpGCqWz7Q
+	 SVzV2J7KgD2nbLHu/tfTgDwAz1hKDC5QXMQ0jFQ4D8Q+R7f37HN47+sZG1GlukR2LfRET
+	 kdDcjoPZyMbQf7UlMxKv5BIEAAZenuikdMHZjCJzW7QDyiFYGWyWX3RXNc234SfKgLDuI
+	 1yQbSo+Z8fYSzwt4nbnY8SEzzE8tFdQombZqsm/9MkciVDTJ3xiW/ai06B2vM2A3eHRh+
+	 PZ5HUHz244nRBGhR7lZWBGA3dNkWRRvNEXjU70mzIYATdBrV+pJWtJ7LkZ/zJEDijeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUgZ9WXM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ArhuP/2V";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF143606A31D;
-	Wed, 16 Dec 2026 15:41:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE66606A31D;
+	Wed, 16 Dec 2026 15:41:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUgZ9WXM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC46D1F00936;
-	Wed, 16 Dec 2026 15:41:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ArhuP/2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FCBF1F00936;
+	Wed, 16 Dec 2026 15:41:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435698;
-	bh=mxp3Qkze8WKE2zJ1+DIIhlpVa7KmZr8jcNLebnwJo18=;
+	s=korg; t=1797435701;
+	bh=wIxN51fW3/OAItWFEde3l3Orfjpyjv0o+KY1YXKtcMo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fUgZ9WXMVdekzcOTgxPr6lthzG+ZyeQVEERyyfFk5gZ2Haa8sZWCg2FlarJ5Xfv/4
-	 +rUe/Qo70p8Xt/1AWGnbBlgmNmW5ZaJnPDct1LdKBzDxYJj5IjHZI5Z6ZbkImN2WTu
-	 b8SDIRk2Ry+vNliAvz8Ibei0V1V8P5WuOYF7SMQA=
+	b=ArhuP/2VTXOi0vz8fG+HiFk44DyBZ6S25D52x0OijoH9MR3iy4ltEUcYC4Y4XV8ai
+	 3DWWocpfj3i6RIWqDWwwusYUE44tPx8UAVPvV3Dkp9I3DLDtoRvLhZea2UEa3tVSgS
+	 4/y7DgC/pOaS1T1k5EDEVBjTCQjKMtJ48UKehKaI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Bernd Schubert <bernd@bsbernd.com>,
 	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 7.3 0793/1124] fuse: dont truncate under a shared inode lock in fuse_direct_IO()
-Date: Wed, 16 Dec 2026 15:48:54 +0100
-Message-ID: <20261216145402.682905528@linuxfoundation.org>
+Subject: [PATCH 7.3 0794/1124] fuse: make readdir requests big enough for the largest dirent
+Date: Wed, 16 Dec 2026 15:48:55 +0100
+Message-ID: <20261216145402.709415969@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,130 +68,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Christian Brauner <brauner@kernel.org>
 
-commit 19a98978259e6b447d1eb2eaba35d897762b4ab5 upstream.
+commit 3c8dc614fb628cdc5e1ed142f4ef21d0897981f8 upstream.
 
-On a failed write fuse_direct_IO() rolls back the i_size extension done
-by a partially completed extending write.
+Since commit 27992ef80770 ("fuse: Increase FUSE_NAME_MAX to PATH_MAX")
+a dirent can be larger than a page. But the readdir request can still be
+a single page, for a small getdents() buffer or when alloc_pages_bulk()
+didn't give us more. The server can't fit the dirent and sends an empty
+reply which we take as end of directory. So the long name and all
+entries after it silently disappear.
 
-	/* For extending writes we already hold exclusive lock */
-	if (ret < 0 && offset + count > i_size)
-		fuse_do_truncate(file);
+Make the request big enough for the largest dirent the server may send.
 
-The comment states the safety argument: if the write extends past EOF,
-then fuse_dio_lock() must have taken the inode lock exclusively, so
-fuse_do_truncate() -> fuse_do_setattr() -> fuse_set_nowrite() is
-serialized against other truncates.
-
-That argument does not hold, because the two sides test different
-snapshots of i_size.  fuse_dio_wr_exclusive_lock() decides on the lock
-mode using fuse_io_past_eof(), and fuse_direct_IO() re-reads
-i_size_read() afterwards.  i_size is not protected by the inode lock in
-fuse, only by fi->lock, so it can shrink in between.
-
-Fix this by only rolling back when the inode lock is held exclusively,
-which is what fuse_do_truncate() requires.  Pass that down from
-fuse_direct_write_iter(), which already knows; the ->direct_IO instance
-is only reached for writes through generic_file_direct_write() from
-fuse_cache_write_iter(), which always holds the lock exclusively.  It is
-also reached for reads from generic_file_read_iter() with no inode lock
-held at all, but the rollback is write-only, so the flag is ignored
-there.
-
-Skipping the rollback in the shared case is correct: the write was
-non-extending when the lock mode was decided, so there is nothing to roll
-back.  Should a concurrent shrink have left i_size larger than the
-server's size, fuse_invalidate_attr_mask(FUSE_STATX_MODSIZE) has already
-been called and the next getattr resyncs it.
-
-Fixes: 153524053bbb ("fuse: allow non-extending parallel direct writes on the same file")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-dd214614-11a0-4836-a4f8-d013da3d86b7
+Fixes: 27992ef80770 ("fuse: Increase FUSE_NAME_MAX to PATH_MAX")
+Fixes: 4dd6f6d3085a ("fuse: back uncached readdir buffers with pages")
+Cc: stable@vger.kernel.org # v6.15+
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Reviewed-by: Bernd Schubert <bernd@bsbernd.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/file.c |   35 +++++++++++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 6 deletions(-)
+ fs/fuse/readdir.c |   22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
---- a/fs/fuse/file.c
-+++ b/fs/fuse/file.c
-@@ -1796,14 +1796,15 @@ static ssize_t __fuse_direct_read(struct
- 	return res;
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -342,17 +342,23 @@ static int parse_dirplusfile(char *buf,
+ 	return 0;
  }
  
--static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter);
-+static ssize_t __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter,
-+				bool exclusive);
- 
- static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
+-static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize)
++static struct page **fuse_readdir_alloc_buf(struct fuse_args_pages *ap, size_t *bufsize,
++					    size_t minsize)
  {
- 	ssize_t res;
+ 	unsigned int i, nr_alloc, nr_pages = DIV_ROUND_UP(*bufsize, PAGE_SIZE);
++	unsigned int nr_min = DIV_ROUND_UP(minsize, PAGE_SIZE);
+ 	struct page **pages = kzalloc_objs(*pages, nr_pages);
  
- 	if (!is_sync_kiocb(iocb)) {
--		res = fuse_direct_IO(iocb, to);
-+		res = __fuse_direct_IO(iocb, to, true);
- 	} else {
- 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 	if (!pages)
+ 		return NULL;
  
-@@ -1827,7 +1828,7 @@ static ssize_t fuse_direct_write_iter(st
+ 	nr_alloc = alloc_pages_bulk(GFP_KERNEL, nr_pages, pages);
+-	if (!nr_alloc)
+-		goto free_array;
++	/* The bulk allocator may stop early, but the largest entry must fit. */
++	for (; nr_alloc < nr_min; nr_alloc++) {
++		pages[nr_alloc] = alloc_page(GFP_KERNEL);
++		if (!pages[nr_alloc])
++			goto release_pages;
++	}
  
- 		task_io_account_write(res);
- 		if (!is_sync_kiocb(iocb)) {
--			res = fuse_direct_IO(iocb, from);
-+			res = __fuse_direct_IO(iocb, from, exclusive);
- 		} else {
- 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 	if (nr_alloc < nr_pages) {
+ 		nr_pages = nr_alloc;
+@@ -373,8 +379,7 @@ static struct page **fuse_readdir_alloc_
+ 	return pages;
  
-@@ -2747,8 +2748,13 @@ static inline loff_t fuse_round_up(struc
- 	return round_up(off, fc->max_pages << PAGE_SHIFT);
+ release_pages:
+-	release_pages(pages, nr_pages);
+-free_array:
++	release_pages(pages, nr_alloc);
+ 	kfree(pages);
+ 	return NULL;
  }
+@@ -389,10 +394,13 @@ static int fuse_readdir_uncached(struct
+ 	struct fuse_io_args ia = {};
+ 	struct fuse_args_pages *ap = &ia.ap;
+ 	void *buf;
+-	size_t bufsize = clamp((unsigned int) ctx->count, PAGE_SIZE, fc->max_pages << PAGE_SHIFT);
++	/* Room for the largest entry the server may send, a direntplus. */
++	size_t minsize = max(PAGE_SIZE,
++			     FUSE_DIRENT_ALIGN(FUSE_NAME_OFFSET_DIRENTPLUS + fc->name_max));
++	size_t bufsize = clamp((unsigned int) ctx->count, minsize, fc->max_pages << PAGE_SHIFT);
+ 	u64 attr_version = 0, evict_ctr = 0;
+ 	bool locked;
+-	struct page **pages = fuse_readdir_alloc_buf(ap, &bufsize);
++	struct page **pages = fuse_readdir_alloc_buf(ap, &bufsize, minsize);
  
-+/*
-+ * @exclusive tells whether the inode lock is held exclusively.  Only then is
-+ * it allowed to truncate the file in the error path below.  It is only looked
-+ * at for writes, so read callers may pass anything.
-+ */
- static ssize_t
--fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
-+__fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
- {
- 	DECLARE_COMPLETION_ONSTACK(wait);
- 	ssize_t ret = 0;
-@@ -2842,14 +2848,31 @@ fuse_direct_IO(struct kiocb *iocb, struc
- 
- 	if (iov_iter_rw(iter) == WRITE) {
- 		fuse_write_update_attr(inode, pos, ret);
--		/* For extending writes we already hold exclusive lock */
--		if (ret < 0 && offset + count > i_size)
-+		/*
-+		 * Rolling back a failed extending write needs the exclusive
-+		 * inode lock.  The i_size read above may have raced with a
-+		 * concurrent shrink by the server, in which case this is not
-+		 * an extending write after all and there's nothing to roll
-+		 * back; the attributes were invalidated above anyway.
-+		 */
-+		if (exclusive && ret < 0 && offset + count > i_size)
- 			fuse_do_truncate(file);
- 	}
- 
- 	return ret;
- }
- 
-+/*
-+ * Writes only get here through generic_file_direct_write(), which is always
-+ * invoked with the inode lock held exclusively.  Reads also get here from
-+ * generic_file_read_iter() without any inode lock, but @exclusive is not
-+ * looked at in that case.
-+ */
-+static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
-+{
-+	return __fuse_direct_IO(iocb, iter, true);
-+}
-+
- static int fuse_writeback_range(struct inode *inode, loff_t start, loff_t end)
- {
- 	int err = filemap_write_and_wait_range(inode->i_mapping, start, LLONG_MAX);
+ 	if (!pages)
+ 		return -ENOMEM;
 
 
