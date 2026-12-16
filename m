@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440421;
-	b=0vjzMeKrOUKl/P6JjTdwHtN+q5/k7XG0QL3lZRqzJqF7o6Wh9KJ8+oF23e75yVbVP8sD
-	 j8MIfrB/S3mKooxiAP6wPDCkbK2nl3KlTr0IEaTqu4wQQ1NQi6TYBT4qViLgG/U6a4SSM
-	 nY62Ep+ygtDym2JNx/keuGhNcdHYsgcBfzXgV3Pna1anXj6NpB+Nf1jTiPrJTudtopG5z
-	 vv885nx622zfBMDmXcE9LZ00SlXR/imW/JzSY7N7cCFZ/cFlBXGKmgYNvwl9T4gSL0YLe
-	 ygwpDUd2XGa7WF/mEr/6Kc8QyeTmxMgKnTXhuY5QZAowMExbOuwVosl1tW6wqSTIEDA==
+	t=1797440424;
+	b=HeYTyH5Y/KkJd0Ec3HFOIrvWo8oXbc2fumn768yW1u5ExbBzjP59sRIATDIxbbJ2c5p7
+	 XlpOH4UmSS5V56PoKd3g9vMxKtSW+GYsPHP429kUwUdz7cNlmSvYujV1jMjskypBXWzZB
+	 imgA1yU9fBN3sFW47uHeoRKLMmaJ3Lqx95uadn7by9QDSdwkUZDb1amOf0wDF9rOr1Sfm
+	 m4j1r5o9hkKnMpMtxezFgq0XgyxZ0jSV9/jhq1C7i4AhdVh4dCvfXRc/GF2u25EW7IsrU
+	 jM5mYVjoWd+d8UKV6x3c2Mb215CAOAgweG+vU8+BgDZbg60UHXIQ+rAcpXnnUIRq0Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X62RZcglhmniWVYlA4zapU1xX5NiSOe8gfaBGGirGKM=;
-	b=rAo3NNDnnMPwC/gO9f12n6o/JjWjZkqlR7VG1UpnAdnFgNcUD7eGTbgGFdE+tiyJAVbR
-	 nqGX3Ov9T24yCluDmovR8aqvCi8gM2HjzW8gmudG0iBzRQ/JWNXsW4QRoWnTLyhvnPOGv
-	 mIy5Sj8ZKWxwJ2vFcIcm7DqNGeRm70kD0CRa0LhK4ErwXeRBQdPCgSdLNii39N9x+iM9L
-	 ySFr05RzoHDSHVw6odjAkA3bH7DjNQaM/W5Vst05oEKpw736GYqJzvl8YMirxTwCQD4nB
-	 H2CksHk9ds2dyb161sdIubdtDIEZT02iwMRk8Qw52det5LBSNxiPLn7XhqmmyGxBQ/w==
+	bh=fkgYIMnoKIbbZOBCYlyZH58tM22zgEozH6KQYFYQ+k4=;
+	b=EZOzl8L3JOwEtBKJ6LhuogQbSyRdL1aLKN8kveTayH9oNRj5wPIXZno9bOwJ4tqQAqcq
+	 xfP/nVhPVt2+/hIoEkVXvXHRcN8GeW0eGEVIER8tnUs6hBqcFgWYri6tvLuuQA5YYLjsj
+	 D6FdFy+AN92J7Ien3EzDORSLQT6P6azN432nUaiXScBqQRH6lZCPjgb7Y/dIIA4gw/lm5
+	 3o0Se677SV6iJblAGsF16xI+/deGlH2bQg7iKERyi08DvvEm1N6UP23pe7jSU9WkxPiMw
+	 zKNs4+Jr770tj7Iy8D7k+JFkzCKrDpiLPjZnLpRvFCMvvyfWxGweKspl3pDexJbbYGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bb0LHcIw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSHl5D9r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D2B606A32C;
-	Wed, 16 Dec 2026 17:00:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29C82606A337;
+	Wed, 16 Dec 2026 17:00:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bb0LHcIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD83F1F01565;
-	Wed, 16 Dec 2026 17:00:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSHl5D9r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C2F91F01562;
+	Wed, 16 Dec 2026 17:00:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440421;
-	bh=X62RZcglhmniWVYlA4zapU1xX5NiSOe8gfaBGGirGKM=;
+	s=korg; t=1797440424;
+	bh=fkgYIMnoKIbbZOBCYlyZH58tM22zgEozH6KQYFYQ+k4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bb0LHcIwT82Hw65Y8mW4nBKpHvnRUC9kQY0w40D8c23e6E3X2CsMGhFlthdLAOpn6
-	 4lOTRxBba0bV3rDZEMWaEKrklYA0K0zxd7Ex2D1YTsLPVD6P1pLpJxQfAE0oKFtvUY
-	 4DkifyDFUJvnf7wW4GPEr1uqG9hp1A+v5C0HI6wI=
+	b=iSHl5D9rRToXDIn/Bda7VK8fsj+8BoI4Em49BqeNPoXfC0mQBgD8w+kjWKS+7tNji
+	 nLfehGPpqGkc7N59lBqV9FP+xZQh9b/b1AgHySSd1UpOfaxmQAK7odeOvEeftNQXnD
+	 NgMjv+wZjvH8V4AQPYhG4UcCFrzqKkGEvmzD/KI0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Hannes Reinecke <hare@suse.de>,
-	Ming Lei <ming.lei@redhat.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 055/747] block: move blk_mq_add_queue_tag_set() after blk_mq_map_swqueue()
-Date: Wed, 16 Dec 2026 15:42:05 +0100
-Message-ID: <20261216145307.053377260@linuxfoundation.org>
+Subject: [PATCH 6.12 064/747] neighbour: Enforce min/max to NDTPA_INTERVAL_PROBE_TIME_MS.
+Date: Wed, 16 Dec 2026 15:42:14 +0100
+Message-ID: <20261216145307.388127264@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -72,48 +70,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ming Lei <ming.lei@redhat.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-commit f24d47edd1119b162a986bf1e88f30ec88c28029 upstream.
+commit 6d79b223ec44ada58ad37db42f539b60985a7722 upstream.
 
-Move blk_mq_add_queue_tag_set() after blk_mq_map_swqueue(), and publish
-this request queue to tagset after everything is setup.
+NDTPA_INTERVAL_PROBE_TIME_MS sets .type and .min but misses
+.validation_type, so no validation is applied:
 
-This way is safe because BLK_MQ_F_TAG_QUEUE_SHARED isn't used by
-blk_mq_map_swqueue(), and this flag is mainly checked in fast IO code
-path.
+  # ynl --family rt-neigh --do setneightbl \
+  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 0}}'
 
-Prepare for removing ->elevator_lock from blk_mq_map_swqueue() which
-is supposed to be called when elevator switch can't be done.
+  # ynl --family rt-neigh --dump getneightbl --output-json | \
+  jq '.[] | select(.name == "arp_cache" and has("config"))
+          | .parms["interval-probe-time-ms"]'
+  0
 
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Hannes Reinecke <hare@suse.de>
-Reported-by: Nilay Shroff <nilay@linux.ibm.com>
-Closes: https://lore.kernel.org/linux-block/567cb7ab-23d6-4cee-a915-c8cdac903ddd@linux.ibm.com/
-Signed-off-by: Ming Lei <ming.lei@redhat.com>
-Link: https://lore.kernel.org/r/20250505141805.2751237-2-ming.lei@redhat.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
+Moreover, nla_get_msecs() uses msecs_to_jiffies(), and u64 is
+silently cast to u32, so a larger value can bypass the min check:
+
+  e.g. 4294967296 == 0x100000000
+
+  # ynl --family rt-neigh --do setneightbl \
+  --json '{"name": "arp_cache", "parms": {"interval-probe-time-ms": 4294967296}}'
+
+  # ynl --family rt-neigh --dump getneightbl --output-json | \
+  jq '.[] | select(.name == "arp_cache" and has("config"))
+          | .parms["interval-probe-time-ms"]'
+  0
+
+msecs_to_jiffies() returns MAX_JIFFY_OFFSET if the value is
+larger than INT_MAX.  Also, INT_MAX ms overflows int NEIGH_VAR()
+when HZ > 1000 (Alpha, MIPS), and passing a negative integer to
+queue_delayed_work(unsigned long delay) causes sign extension,
+which wraps around the expiry time to the past, resulting in it
+being handled as 0 delay in the timer wheel.
+
+Let's use NLA_POLICY_FULL_RANGE() and limit the max to 1 day.
+
+The same max check is applied to sysctl as well.
+
+Note that this controls the probe interval for NTF_MANAGED
+entries, so the max of 1 day is unlikely to break any
+deployments.
+
+Fixes: 211da42eaa45 ("net, neigh: introduce interval_probe_time_ms for periodic probe")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Link: https://patch.msgid.link/20260909233143.2401847-3-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ adapted to 6.12.y: omit absent rt-neigh YAML schema ]
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/blk-mq.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ Documentation/networking/ip-sysctl.rst |  2 +-
+ net/core/neighbour.c                   | 17 +++++++++++++----
+ 2 files changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index ff05eb1050992..e4c14b08ceb7e 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -4593,8 +4593,8 @@ int blk_mq_init_allocated_queue(struct blk_mq_tag_set *set,
- 	q->nr_requests = set->queue_depth;
+diff --git a/Documentation/networking/ip-sysctl.rst b/Documentation/networking/ip-sysctl.rst
+index a247467642f58..7b652ec6bf543 100644
+--- a/Documentation/networking/ip-sysctl.rst
++++ b/Documentation/networking/ip-sysctl.rst
+@@ -221,7 +221,7 @@ neigh/default/unres_qlen - INTEGER
  
- 	blk_mq_init_cpu_queues(q, set->nr_hw_queues);
--	blk_mq_add_queue_tag_set(set, q);
- 	blk_mq_map_swqueue(q);
-+	blk_mq_add_queue_tag_set(set, q);
- 	return 0;
+ neigh/default/interval_probe_time_ms - INTEGER
+ 	The probe interval for neighbor entries with NTF_MANAGED flag,
+-	the min value is 1.
++	the min value is 1, and the max value is 86400000 (1 day).
  
- err_hctxs:
+ 	Default: 5000
+ 
+diff --git a/net/core/neighbour.c b/net/core/neighbour.c
+index 172974574f18f..d04266d30c378 100644
+--- a/net/core/neighbour.c
++++ b/net/core/neighbour.c
+@@ -2304,6 +2304,13 @@ static const struct nla_policy nl_neightbl_policy[NDTA_MAX+1] = {
+ 	[NDTA_PARMS]		= { .type = NLA_NESTED },
+ };
+ 
++#define NTBL_PARM_MS_MAX	(24 * 60 * 60 * MSEC_PER_SEC)
++
++static const struct netlink_range_validation nl_ntbl_parm_ms_range = {
++	.min = 1,
++	.max = NTBL_PARM_MS_MAX,
++};
++
+ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
+ 	[NDTPA_IFINDEX]			= { .type = NLA_U32 },
+ 	[NDTPA_QUEUE_LEN]		= { .type = NLA_U32 },
+@@ -2320,7 +2327,8 @@ static const struct nla_policy nl_ntbl_parm_policy[NDTPA_MAX+1] = {
+ 	[NDTPA_ANYCAST_DELAY]		= { .type = NLA_U64 },
+ 	[NDTPA_PROXY_DELAY]		= { .type = NLA_U64 },
+ 	[NDTPA_LOCKTIME]		= { .type = NLA_U64 },
+-	[NDTPA_INTERVAL_PROBE_TIME_MS]	= { .type = NLA_U64, .min = 1 },
++	[NDTPA_INTERVAL_PROBE_TIME_MS]	= NLA_POLICY_FULL_RANGE(NLA_U64,
++								&nl_ntbl_parm_ms_range),
+ };
+ 
+ static int neightbl_set(struct sk_buff *skb, struct nlmsghdr *nlh,
+@@ -3631,12 +3639,13 @@ static int neigh_proc_dointvec_ms_jiffies_positive(const struct ctl_table *ctl,
+ 						   void *buffer, size_t *lenp, loff_t *ppos)
+ {
+ 	struct ctl_table tmp = *ctl;
+-	int ret;
++	int ret, min, max;
+ 
+-	int min = msecs_to_jiffies(1);
++	min = msecs_to_jiffies(1);
++	max = msecs_to_jiffies(NTBL_PARM_MS_MAX);
+ 
+ 	tmp.extra1 = &min;
+-	tmp.extra2 = NULL;
++	tmp.extra2 = &max;
+ 
+ 	ret = proc_dointvec_ms_jiffies_minmax(&tmp, write, buffer, lenp, ppos);
+ 	neigh_proc_update(ctl, write);
 -- 
 2.53.0
 
