@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442259;
-	b=bVzNpVeLIPKjkUvcJBDfdD7HQk6GxFk3+SbnyxIaO/CB8pFbKXHUAaO0OiCyiZUqQ6wc
-	 9cHj2FB+nwFNEZC94EUjT1qg1HL7+dC9v+q+Z9p18RCQmQaOe6GJCiFVOnUg4veF+EaUL
-	 L5xJMt4E8zqMFhpE57/jXMuSXe8Z+bfxZQDmDlKezSfZuiFTO3nGF3kIcBlT6XfLD6z9w
-	 xGEIXSxm4a1cd7UEAFhN+HBrs5itsmKBjKnwbzDHWhlJC/FXeo0+oRKFmSWpXBvBB3pnX
-	 SUz3gMg9g6KxxSR8Mfmn0A/lqPKvCFtxjKltSDv6ztdb7H8YSVIHKPO5T6GwrEhbMgQ==
+	t=1797442262;
+	b=tgs9feV/ISST/8WQDboDEfb/pzHX2WAYt36Qm+O3pSE2ZC+L17bA3hi1p3aPqkUOfSn9
+	 rvTyKvqFzyJNvIld8Gb41bWWgUfrtdBBlC4UHlxIoePFMzWq1I4EoJ/sTTLKjuxaBaC1I
+	 xtE5gz+ggpYu/DAMxdnY6+AdphUD9Y+kaV1qJM9mLQDUOg3pTxtl4NHN0LJ4Qi17jbLAX
+	 +UdLYO3z49Ev8E/Oof5qJ4khEfOI9/UULfNdvXJTkzVMJvq/ybM24RXm0GaXJDeEcloo8
+	 c+Qx4/G3Oh+/1vdty35Nf4KnUf9PQEzHm5QYgUci3U9p+bcCJC+ul6s5gw3X4OnkIgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442259;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442262;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=emI5cU7g17749NPgPKuHyzbkU7hUmXgGbC6Ei6vs2GY=;
-	b=4EQVpSUDTEu0tUcGZv8QXgG9flAWr99SyYQZ9lddEJrwqV7kGTjYmsaodag2dCiPNUCc
-	 f4Ts+NH6+OS6ECAuyLMftCwWorLZmALiPJgwOLvtXNn+mWTeMJdHiIuqVUPgkXrIVJSf8
-	 km3DRluxygEeydXWCH2Uma0GOmP4Qqvi6LRZ2N1VnKJdvYN71lx5p9YrOAP06zKAhJyM+
-	 Ya/wayUDFmnUtwVTaxFmZwCRw1TzQ+4XFhsS26eZQbOAr0god19VzSbw03c6tdDSZn4Yu
-	 OhIUQ3McKox0WStcxwYunJEJsssGnGa4XvnWBqWhx+RQaBk3h5p5H1qD/zwsSYZ93cA==
+	bh=id8t8dM5RswNKp9mQPziAhXBLjhXv9/uv6jUwD71lfw=;
+	b=i03wsTvDjwiX3HEQUmwH5n3HsNwwc4ELuCFyJ1qbFx0p2cmBrfDmOD1q4Dpmj9/Ug5p5
+	 Cg3XAeK0X7RDfVc/6Gr4cJdG9OvAmjFKdx5cL912/8eDnpdBsuGvdR0Tp4c6eQxJAbHc5
+	 jTRrBgTn/DfpgSInW4NZB8i4WFRqGBDbFUbQryJEMnCHaLYGS/XPrFHaGQ+aY5cpa5rU4
+	 J1fh/1/y3DwmTvo36p/n+Yg4o844PldSuw1EMPEAUcK+NfN3UjSetscFWmnisUaGH9u6E
+	 5N6YiLPKEvipeNtCh4KczHDO0aM54muCxjLEq7yVg6GDPA1h1wGNm1tX9YsPG629dFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+YbIAlF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGcImgBy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D093A606A31D;
-	Wed, 16 Dec 2026 17:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5E6606A321;
+	Wed, 16 Dec 2026 17:31:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f+YbIAlF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3255E1F00936;
-	Wed, 16 Dec 2026 17:30:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGcImgBy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048C31F00936;
+	Wed, 16 Dec 2026 17:31:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442259;
-	bh=emI5cU7g17749NPgPKuHyzbkU7hUmXgGbC6Ei6vs2GY=;
+	s=korg; t=1797442262;
+	bh=id8t8dM5RswNKp9mQPziAhXBLjhXv9/uv6jUwD71lfw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f+YbIAlFk3Z4VzctLRTRWAUdhEn42+oN6QKEjPBfOwcjH1rge6diUUR3HN11CwXgi
-	 6709QKckayECgaQdq0L3rMlyCQwY/NDP2KsbX8xK/wzDIOaqkNe2pPgywCNyTEiXvG
-	 tGcSJVRHB4qNhVAKXS/++HyGks90Tz3oTBPlYEHo=
+	b=bGcImgBye8kY1RjUaI0ATpUXgoyieavA3qePP/DimXTem3cuuHk7fcVkZEHLYeOti
+	 gxguxG4tCyj89a7R2KeTR1Bzmz5jUSLDPL/FsLaumr9fDI5YcSij55Gn98oTXOSTSy
+	 QiCgJJGq6XGnfV88oUPWUnwTMfJzHSxHggBKeJ7U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lin Ruifeng <linruifeng4@huawei.com>
-Subject: [PATCH 6.12 679/747] mm/damon/core: make kdamond freezable
-Date: Wed, 16 Dec 2026 15:52:29 +0100
-Message-ID: <20261216145323.658601771@linuxfoundation.org>
+	Michael Haener <michael.haener@siemens.com>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.12 670/747] mmc: core: saturate erase timeout instead of overflowing
+Date: Wed, 16 Dec 2026 15:52:20 +0100
+Message-ID: <20261216145323.452295827@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,66 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SJ Park <sj@kernel.org>
+From: Michael Haener <michael.haener@siemens.com>
 
-commit fe366e221e0f1e3f81bcf4fef0a6a4dcf3a01357 upstream.
+commit 4f34c36696bbafb7d3c94e1f6a562665dc791408 upstream.
 
-DAMON's worker threads, kdamonds, are not freezable.  If DAMOS is set, it
-could migrate or reclaim pages while the hibernation image is being
-copied.  It could corrupt the resulting image.  As a result the system
-could run with the corrupted memory after resuming from hibernation.
+With MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME, secure erase/trim requests
+are no longer limited by max_discard, so mmc_mmc_erase_timeout() can be
+called with a qty of several thousand erase groups. The timeout is then
+computed as erase_timeout * sec_erase_mult * qty in 32-bit arithmetic.
 
-Users could work around by stopping or pausing the kdamond before the
-hibernation imaging is started.  But it is easy to forget.  Just make it
-freezable.
+With 512KiB erase groups the block layer limits a request to about 4096
+groups, so the product overflows once ERASE_TIMEOUT_MULT * SEC_ERASE_MULT
+exceeds about 3496. The wrapped value can be much shorter than the real
+erase time, making the busy polling give up early with -ETIMEDOUT. No
+card in the quirk list is known to reach that limit today.
 
-The user impact is quite bad.  Nonetheless, the problem is only found by
-the theory.  No real issue from such memory corruption is found and
-reported so far.
+Use check_mul_overflow() and saturate at UINT_MAX.
 
-This change was originally suggested [1] by Lin Ruifeng.
-
-Link: https://patch.msgid.link/20261128184311.161492-1-sj@kernel.org
-Fixes: af122dd8f3c0 ("mm/damon/dbgfs: support DAMON-based Operation Schemes")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Suggested-by: Lin Ruifeng <linruifeng4@huawei.com>
-Link: https://lore.kernel.org/20260408080652.1745410-1-linruifeng4@huawei.com [1]
-Cc: <stable@vger.kernel.org> # 5.16.x
+Cc: stable@vger.kernel.org
+Signed-off-by: Michael Haener <michael.haener@siemens.com>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/damon/core.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 ---
- mm/damon/core.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/mmc/core/core.c |   19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -9,6 +9,7 @@
+--- a/drivers/mmc/core/core.c
++++ b/drivers/mmc/core/core.c
+@@ -25,6 +25,7 @@
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
++#include <linux/overflow.h>
  
- #include <linux/damon.h>
- #include <linux/delay.h>
-+#include <linux/freezer.h>
- #include <linux/kthread.h>
- #include <linux/mm.h>
- #include <linux/psi.h>
-@@ -2005,7 +2006,7 @@ static bool kdamond_need_stop(struct dam
- {
- 	struct damon_target *t;
+ #include <linux/mmc/card.h>
+ #include <linux/mmc/host.h>
+@@ -1539,13 +1540,21 @@ static unsigned int mmc_mmc_erase_timeou
  
--	if (kthread_should_stop())
-+	if (kthread_freezable_should_stop(NULL))
- 		return true;
+ 	/* Multiplier for secure operations */
+ 	if (arg & MMC_SECURE_ARGS) {
+-		if (arg == MMC_SECURE_ERASE_ARG)
+-			erase_timeout *= card->ext_csd.sec_erase_mult;
+-		else
+-			erase_timeout *= card->ext_csd.sec_trim_mult;
++		unsigned int mult = arg == MMC_SECURE_ERASE_ARG ?
++				    card->ext_csd.sec_erase_mult :
++				    card->ext_csd.sec_trim_mult;
++
++		if (check_mul_overflow(erase_timeout, mult, &erase_timeout))
++			erase_timeout = UINT_MAX;
+ 	}
  
- 	if (!ctx->ops.target_valid)
-@@ -2150,6 +2151,7 @@ static int kdamond_fn(void *data)
+-	erase_timeout *= qty;
++	/*
++	 * With MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME, qty is no longer bound
++	 * by max_busy_timeout, so the product can exceed 32 bits. Saturate
++	 * instead of wrapping to a too short timeout.
++	 */
++	if (check_mul_overflow(erase_timeout, qty, &erase_timeout))
++		erase_timeout = UINT_MAX;
  
- 	sz_limit = damon_region_sz_limit(ctx);
- 
-+	set_freezable();
- 	while (!kdamond_need_stop(ctx)) {
- 		/*
- 		 * ctx->attrs and ctx->next_{aggregation,ops_update}_sis could
+ 	/*
+ 	 * Ensure at least a 1 second timeout for SPI as per
 
 
