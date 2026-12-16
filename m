@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441602;
-	b=eCAn3VMtlgyKyn1G7/EN80MYvMMDQB1Yn9naBdpgNfQkfFPkHiuGBClBVpPoObk5qxc9
-	 dpg9N9a6qdOBj9joyYHGHoLlpuJsQ/HhyVdYfl3MYiAuEL2ogZhr19ppUplGmndPBq0R8
-	 fgAfBUwEWhib+DG6aHLYPTTHCSQtRinP+967kuXcVAt3wZEtzovwj56opSmAeVxPBfM6w
-	 6lfdba7K6Lh4dhuGyHTf0WTdpcoMuUejQkkHIAmmryKtuWKzEMX9q/EI/kvjyuWcG9cZA
-	 zqxMsB53aXl/7G7YOA2flK7e+8a0We9aEdoChTy0DnlZlcMxvcqgsffzNPRDgMnLDGQ==
+	t=1797441606;
+	b=kWdZIYEGhVE0GuEaReR1UlP9sXqTxanCN8IPI8g5dCN/n2nqjyo78fIDJ481qSwX+xXM
+	 AloXYjJ/U4CVWirPHJMyt6sCDE04p2oNyvz9VF035fEDN7s06jkn90IbWRDV3KefAvdMg
+	 ny1Xazzu1boJ5v+D/oNQTxU3vpqNW2EVkjYtLl+enaz1Y1ohe9pFqVqtP1KsAy9nGh5BH
+	 kuBETw4Uy/bTEB5fXRjMmdq9FokhciXoUkLC13YF6ePHkh0Zx2qTVhXMSupKjSTkTS2Yp
+	 DPFIC8Pq/ApItO/tl1GcuCj8D3vzQAzZun/dkubFxTId026ICw3rahzQ8iKbKv1SNhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441602;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441606;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s8BCq0Mj0Th17N+8DuUBZkQNHuYaXEeQRqySPQ+3of4=;
-	b=seY8X6YxbSUWo7nedFHRaOBLmp6sYlY0yqGrIAlMbW14oPwU5DH4O2Y0Dyrp8YIca29y
-	 QRSqTl3isRY9D4N+WK3uyOtTrKF+ZySfF23mXSuYoFFznxKF/opHJ/GNbyUg3JohPMWdf
-	 wFQEHvP1llg31kd9YKLlRxQJ6rnSFZJpRg0zbhYkUPh+HmIm7H4j/3ZXl3KXxK5f0cuKF
-	 Jj9vxqnpkqGN+vB5mEl4RrLRZX5C1M2IAMa69QzvMPhGpmjQFFhXoAK5cm2MYnyNyAd48
-	 w8HAuBaEl3KkPtD+zpBV2+gJj8AUByd4ibVukulWYIwTbQKcZVe+PAapFraK549efcQ==
+	bh=Dm23Jg2MJrVeUQ1uTQW8ONjRyvf81RO9Dq3Y2hiPapg=;
+	b=iNfZmGXVdO7QMm6mTHu5+fNLKRMApS9QbzjhEdD08UFaX3ym/QUWJaNofGX5E5czFWnB
+	 wy0ncs8O9PIvqV3DLVqsBxg4+CCh9Q8lEErWt2zGAxgHEx+/WhV5oHQxIsEPdHbCUnNZ8
+	 QIOPh+Prt1GRfIDm35lRr+UWflGIEdt6M372DETD1IkB+EEnkSbeWckltU39MNGSw9CBm
+	 dKD7ddtb7V9gBHZZ05WiR7lP5NmhMtnn2XtyF0FXlqLhxefGTgBhru+KAi3RODYfdWbWa
+	 nXOeuEfyTITfnyeL0Fo+6PjJIgPhA1cjakewJ/8iAm3LDFlxiofM+ypGZx0V11utZEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sTZ5BS7h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pr7xfqgF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2917606A31D;
-	Wed, 16 Dec 2026 17:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026AF606A31D;
+	Wed, 16 Dec 2026 17:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sTZ5BS7h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EC211F00936;
-	Wed, 16 Dec 2026 17:20:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pr7xfqgF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D15A1F00936;
+	Wed, 16 Dec 2026 17:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441602;
-	bh=s8BCq0Mj0Th17N+8DuUBZkQNHuYaXEeQRqySPQ+3of4=;
+	s=korg; t=1797441605;
+	bh=Dm23Jg2MJrVeUQ1uTQW8ONjRyvf81RO9Dq3Y2hiPapg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sTZ5BS7hYwIrWm26Bf85vj/24cjHbmtcXJCSSroXHRyE01MdNYvnjR55gMUFBkK00
-	 4Dpn1HUVbBe3Nsr1r1l1PRptDXelNA+tbwGP6CpIj/MilJCxP1OsIn6KdNC7fr5Prk
-	 R+LfTlCAkDTALkm6kuc/LuP7u2WWy5uudJRcTqME=
+	b=pr7xfqgFFj8ddPl2Zl96m1U/QQJ6B5h5HvW8A1ttxm6P1MkKssEZ11Ms1A5br4iyN
+	 GhvBi2D3FmiYNqxMOou4zmJ6eqB4bvB2Sck/gPhy//W9wwgmrA/B5oCiSbRN3QoLAU
+	 99XpT+8Est3gTmzWRQ9K2ckdueoni73LyS1zEIvk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Simon Horman <horms@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Sashiko AI review <netdev-bot+sashiko@kernel.org>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 484/747] net: remove __ from __skb_flow_get_ports()
-Date: Wed, 16 Dec 2026 15:49:14 +0100
-Message-ID: <20261216145319.068147513@linuxfoundation.org>
+Subject: [PATCH 6.12 467/747] sctp: pick the AUTH key by the data chunk type that is sent
+Date: Wed, 16 Dec 2026 15:48:57 +0100
+Message-ID: <20261216145318.674056009@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,95 +70,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit c52fd4f083cc634c57fc98fce36860e63f6bce2b ]
+[ Upstream commit 1ca5a3b4c2350c7b5850d8c12cdb9bfad6f2c8ac ]
 
-Only one version of skb_flow_get_ports() exists after the previous commit,
-so let's remove the useless '__'.
+sctp_datamsg_from_user() takes the chunk key only when the peer asked
+to authenticate DATA, but with stream interleaving the message is sent
+as I-DATA chunks, and _sctp_make_chunk() marks those for AUTH when the
+peer asked for I-DATA. If the peer lists I-DATA but not DATA, the chunk
+has auth set and no key, and bundling the AUTH chunk dereferences it:
 
-Suggested-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
-Link: https://patch.msgid.link/20250221110941.2041629-3-nicolas.dichtel@6wind.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Stable-dep-of: f0c21f107b22 ("xfrm: fix selector matching for IPv6 atomic fragments")
+  KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+  RIP: 0010:sctp_packet_append_chunk (net/sctp/output.c:264)
+  Call Trace:
+   <TASK>
+   sctp_packet_transmit_chunk (net/sctp/output.c:189)
+   sctp_outq_flush (net/sctp/outqueue.c:1112 net/sctp/outqueue.c:1218)
+   sctp_do_sm (net/sctp/sm_sideeffect.c:1826)
+   sctp_primitive_SEND (net/sctp/primitive.c:163)
+   sctp_sendmsg_to_asoc (net/sctp/socket.c:1919)
+   sctp_sendmsg (net/sctp/socket.c:2086)
+   __sys_sendto (net/socket.c:2283)
+
+In the opposite case, DATA listed and I-DATA not, the chunks carry a
+key but no AUTH, and room for an AUTH chunk is reserved for nothing.
+
+Ask about the chunk type that will actually be built.
+
+Fixes: 0c3f6f655487 ("sctp: implement make_datafrag for sctp_stream_interleave")
+Reported-by: Sashiko AI review <netdev-bot+sashiko@kernel.org>
+Closes: https://lore.kernel.org/netdev/179540440300.3135.8565987128928534228@kernel.org/
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179542222978.3276016.1235014191109840927@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Adjusted context for the existing single-line non-const hmac_desc declaration. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c |  2 +-
- include/linux/skbuff.h          |  4 ++--
- net/core/flow_dissector.c       | 10 +++++-----
- 3 files changed, 8 insertions(+), 8 deletions(-)
+ net/sctp/chunk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 66397cbe0e803..4dae31895997f 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -4226,7 +4226,7 @@ static bool bond_flow_ip(struct sk_buff *skb, struct flow_keys *fk, const void *
- 	}
+diff --git a/net/sctp/chunk.c b/net/sctp/chunk.c
+index fd4f8243cc35f..546651049e0c7 100644
+--- a/net/sctp/chunk.c
++++ b/net/sctp/chunk.c
+@@ -183,7 +183,8 @@ struct sctp_datamsg *sctp_datamsg_from_user(struct sctp_association *asoc,
+ 	 * we need to account for bundling of the AUTH chunks along with
+ 	 * DATA.
+ 	 */
+-	if (sctp_auth_send_cid(SCTP_CID_DATA, asoc)) {
++	if (sctp_auth_send_cid(asoc->peer.intl_capable ? SCTP_CID_I_DATA :
++							 SCTP_CID_DATA, asoc)) {
+ 		struct sctp_hmac *hmac_desc = sctp_auth_asoc_get_hmac(asoc);
  
- 	if (l34 && *ip_proto >= 0)
--		fk->ports.ports = __skb_flow_get_ports(skb, *nhoff, *ip_proto, data, hlen);
-+		fk->ports.ports = skb_flow_get_ports(skb, *nhoff, *ip_proto, data, hlen);
- 
- 	return true;
- }
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index b1351b3a6cef4..7a7583e4e9ca7 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -1550,8 +1550,8 @@ void __skb_get_hash_net(const struct net *net, struct sk_buff *skb);
- u32 skb_get_poff(const struct sk_buff *skb);
- u32 __skb_get_poff(const struct sk_buff *skb, const void *data,
- 		   const struct flow_keys_basic *keys, int hlen);
--__be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
--			    const void *data, int hlen_proto);
-+__be32 skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
-+			  const void *data, int hlen_proto);
- 
- void skb_flow_dissector_init(struct flow_dissector *flow_dissector,
- 			     const struct flow_dissector_key *key,
-diff --git a/net/core/flow_dissector.c b/net/core/flow_dissector.c
-index dc43742d881b3..1be6c739e3c71 100644
---- a/net/core/flow_dissector.c
-+++ b/net/core/flow_dissector.c
-@@ -106,7 +106,7 @@ int flow_dissector_bpf_prog_attach_check(struct net *net,
- #endif /* CONFIG_BPF_SYSCALL */
- 
- /**
-- * __skb_flow_get_ports - extract the upper layer ports and return them
-+ * skb_flow_get_ports - extract the upper layer ports and return them
-  * @skb: sk_buff to extract the ports from
-  * @thoff: transport header offset
-  * @ip_proto: protocol for which to get port offset
-@@ -116,8 +116,8 @@ int flow_dissector_bpf_prog_attach_check(struct net *net,
-  * The function will try to retrieve the ports at offset thoff + poff where poff
-  * is the protocol port offset returned from proto_ports_offset
-  */
--__be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
--			    const void *data, int hlen)
-+__be32 skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
-+			  const void *data, int hlen)
- {
- 	int poff = proto_ports_offset(ip_proto);
- 
-@@ -137,7 +137,7 @@ __be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
- 
- 	return 0;
- }
--EXPORT_SYMBOL(__skb_flow_get_ports);
-+EXPORT_SYMBOL(skb_flow_get_ports);
- 
- static bool icmp_has_id(u8 type)
- {
-@@ -870,7 +870,7 @@ __skb_flow_dissect_ports(const struct sk_buff *skb,
- 	if (!key_ports && !key_ports_range)
- 		return;
- 
--	ports = __skb_flow_get_ports(skb, nhoff, ip_proto, data, hlen);
-+	ports = skb_flow_get_ports(skb, nhoff, ip_proto, data, hlen);
- 
- 	if (key_ports)
- 		key_ports->ports = ports;
+ 		if (hmac_desc)
 -- 
 2.53.0
 
