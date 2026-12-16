@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442029;
-	b=cLYo00AUKyMZBNLdnseOsvlwWKjFmxQMc1Df57Ygs+2nD+yvBXOcBXosi55sdZHYuH4E
-	 W59PBQOtigOpjqkIgHcRYMN0HPR/iZSq1/mqR8Bd9R7t3fvQw1MVXJVliRlXttR42w2ku
-	 /ac30JRodD20BOfM26Rc+KdKeG8MkEen6z2OHwqGTiJ9h4FvdTwyWaVzkR/hrpW5bhaf8
-	 48PDhahEmZ0cJQqdiBTgbHIT1Bif/Wy4c28kHJwEnMZeUCaPgBk4qeFmdUen6KR7W6Sh5
-	 axSo/GodnoSqMqDtTLWdtZReGjx3bzaCBsZRaxsWOBQBJv9MSp/ex4hLm9HQE6UpwEQ==
+	t=1797442032;
+	b=hbWzubTBLhNy6FuGMGtu0I37QnEInLq6p56rxmtpLSpl9YqKitZNndlf8OIbOAlnPpYk
+	 N1hbogjbdciOemgrI4pn9+WJbXldf6zKfXywXr7o1a4RvEOJbgVCxE72uPzMLNJYAlaX6
+	 nRLcGya+zHNpYwtTjJkTC8F1h/HS/U7ioZXNOcPWFT4YqT8/b9M75lTMGS9JvOZsGiYQ5
+	 4yjaoBvqZVahoHfpycaWcdMuXoK0RXsqG1ENgKurtl9uw1ltRXLkiYUGyVkOZA18jEd3D
+	 LxqLPMPuM2KsO0v35L7OLvq0oSGFCFAMf6PxjT5wWGFb2nAP366tubO5FQIk0gT5HMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442032;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OVHfjTpS9zujw1ymvbdF6dQ36Xx8k7Yeg1UbtZDEq6Q=;
-	b=TWgcGDevNTzhURwaMmZvICLXNEUQ9HU+madZVN5Q35wLncPqgoDccZJkW9Fh2Ddw69Wz
-	 0AEDfJMdSBpcz71+XldyU9fQmai0tr/Acpe5+z4ECgltlnDzyL6YrtY/2vCH6iBg+EHZ6
-	 Qqy3lMsxpDSCCosV9yh4koJTK8BNA7ei1swE/zhrTJtkGytak9JJZBECTcLFDhT9Lu84U
-	 LvmxEGc8ARgnSG+FU57IoAY4SOtDQVNTslmzFuf5diIce9gWAaxUEwnXyroqIo/jKWtyI
-	 BzWYGpNTlPfnuKrwW569RxXEvypGeWO9/MLlwewGmpNgC/C1//Pyp4W3ULSDQQn1Xlg==
+	bh=aZP/sLD9UQamgx62TaIfp+tgpGtXKzJug2bXLuV5DlQ=;
+	b=1IrEV59QyQZdc9PRxvSuKTwBnyIc33lnha2YinThEvMECABRlhVb/cLiReAzuTRArLga
+	 +WLnGV5A2sDHMQLUxOlLTu/Vp0Gs3ICg8QOb9FHEgbsRdvcwhqPRpQKIsFC92j7pb9nk5
+	 hvnmu5Z5lT7TKmcXnrEdxlkUoII5/5yEFbN0cCkDXPDJrK7wsTpN9ZrOhGFTVTpEZ0dsd
+	 6kUO+65uP71h/fcuUh8hulcNaWQjX8cUxrXF4vD3hJhQKiKftIJTUNlc6H2TZRnJNXMXf
+	 CGWl/Qwxnu0AfnMGjeXImEODK/dWYdmCtKwcsHRYO2Luqr7xQRsmFedWGxWA8WeJJWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jWVw5YmH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AGXn+ZlV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E325606A31D;
-	Wed, 16 Dec 2026 17:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AA19606A31D;
+	Wed, 16 Dec 2026 17:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jWVw5YmH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EE821F00936;
-	Wed, 16 Dec 2026 17:27:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AGXn+ZlV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6047C1F00936;
+	Wed, 16 Dec 2026 17:27:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442029;
-	bh=OVHfjTpS9zujw1ymvbdF6dQ36Xx8k7Yeg1UbtZDEq6Q=;
+	s=korg; t=1797442031;
+	bh=aZP/sLD9UQamgx62TaIfp+tgpGtXKzJug2bXLuV5DlQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jWVw5YmH2h23qxTkjIGw7ahNt0zo1oxkasJYYcPl4CK0kmiXyXIuj/c5hExjk46uV
-	 std/sOIMYsNFvM8nS6yXBryUN7l3q3faAjlntEdEI064Ks9hxsMhZTlCPanNT3y/23
-	 L38aaqhypqw6wMFEGyVHWBrSoTU9JwoNztR+ya50=
+	b=AGXn+ZlVTzDtRvPPwaRJsrVdD8bDS6+2bE/6ZGT27Ta5DJe0CBcE9De+VQC7J1tNc
+	 QiVt5+8Lk6NcMScrP6dVn8eX4PkGX1Q+7qplzUd+iKIV7l9eY0UWhGWwiuIU6S/np7
+	 HecRCXW/ogdEdkuMCeGoRBn2rYaa4QR0X/E6KDDY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Qingye Zhao <zhaoqingye@honor.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>
-Subject: [PATCH 6.12 587/747] cgroup: dont lose a task in css_task_iter when a migration fails
-Date: Wed, 16 Dec 2026 15:50:57 +0100
-Message-ID: <20261216145321.481058461@linuxfoundation.org>
+	Laurence Oberman <loberman@redhat.com>,
+	Sashiko <sashiko-dev@google.com>,
+	Nilesh Javali <njavali@marvell.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 629/747] scsi: qla2xxx: Take the port from ISP control/status
+Date: Wed, 16 Dec 2026 15:51:39 +0100
+Message-ID: <20261216145322.489473935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,96 +70,185 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Nilesh Javali <njavali@marvell.com>
 
-commit 32c7f8ae3bba90b86d2b93bc8bbcf97879be5bfb upstream.
+[ Upstream commit 71aad41ffe4e439baa2be47244f8f1be77e8a048 ]
 
-A cgroup.procs reader can miss a process that never left the cgroup.
-With processes 148, 150 and 151 in src:
+Hyper-V DDA forces PCI_INTERRUPT_PIN to 0 and every function to 0, so every
+port picked port 0 NVRAM; pci-hyperv clears the pin at any width.
 
-  read one byte of src/cgroup.procs
-  echo 151 > empty/cgroup.procs        fails with ENOSPC
-  read the rest                        "148 150", 151 is missing
+Read physical port from passed-through ctrl_status after iospace_config:
+27/28/29 use bits 15:12; 25xx and other FWI2 use bit 15. Skip the read when
+ctrl_status is ISP_REG_DISCONNECT (0xffffffff). Override port_no from csr
+when INTx pin is 0; vfio multi-function and ISP8031 FCoE use csr for NVRAM
+while bare metal keeps the valid pin path from
+set_isp_flags(). port_no_from_csrx updates port_no only; portnum stays
+PCI_FUNC() from probe for QLA83xx IDC. Port csr probe logs use
+0x019a/0x019b.
 
-Since commit 5ee01f1a7343 ("cgroup: fix race between task migration and
-iteration"), cgroup_migrate_add_task() skips an iterator past a task
-before it moves the task to mg_tasks. If the task was the last one on
-->tasks, the iterator stops at the head of ->tasks and goes to mg_tasks
-next. If the migration then fails, out_release_tset splices mg_tasks
-back onto the tail of ->tasks. The iterator finds mg_tasks empty and
-moves on to the next css_set, so it never returns the task.
-
-Any task walk that doesn't hold cgroup_mutex can miss a task this way.
-cgroup.procs reads are the easiest case, because they keep the iterator
-between reads. A ->can_attach() callback can fail the migration, for
-example cpuset's for a cgroup without CPUs.
-
-Point such an iterator at the first task that is moved back. The
-iterator can then return a task twice, which a migration to a css_set
-it hasn't walked yet can already cause.
-
-The selftest added later in this series fails without this patch.
-
-Fixes: 5ee01f1a7343 ("cgroup: fix race between task migration and iteration")
-Reported-by: Tejun Heo <tj@kernel.org>
-Closes: https://lore.kernel.org/r/a6553d7921f3f47b7b890bfd232de644@kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-241838@kernel.org
-Cc: Qingye Zhao <zhaoqingye@honor.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 7268e509b43a ("scsi: qla2xxx: Handle INTx not connected while passing through")
+Reported-by: Laurence Oberman <loberman@redhat.com>
+Reported-by: Sashiko <sashiko-dev@google.com>
+Signed-off-by: Nilesh Javali <njavali@marvell.com>
+Tested-by: Laurence Oberman <loberman@redhat.com>
+Reviewed-by: Laurence Oberman <loberman@redhat.com>
+Link: https://patch.msgid.link/20261204050540.738413-1-njavali@marvell.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ loberman: 6.12.y has no ISP29xx support; dropped the IS_QLA29XX() check
+  and the 29xx portnum hunk. ]
+Signed-off-by: Laurence Oberman <loberman@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/cgroup.c |   31 ++++++++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ drivers/scsi/qla2xxx/qla_dbg.c |  2 +-
+ drivers/scsi/qla2xxx/qla_fw.h  |  5 ++-
+ drivers/scsi/qla2xxx/qla_os.c  | 74 ++++++++++++++++++++++++++++++++--
+ 3 files changed, 76 insertions(+), 5 deletions(-)
 
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -877,6 +877,35 @@ static void css_set_skip_task_iters(stru
- }
+diff --git a/drivers/scsi/qla2xxx/qla_dbg.c b/drivers/scsi/qla2xxx/qla_dbg.c
+index 37a308c020f9c..a7f415d28b745 100644
+--- a/drivers/scsi/qla2xxx/qla_dbg.c
++++ b/drivers/scsi/qla2xxx/qla_dbg.c
+@@ -10,7 +10,7 @@
+  * ----------------------------------------------------------------------
+  * |             Level            |   Last Value Used  |     Holes	|
+  * ----------------------------------------------------------------------
+- * | Module Init and Probe        |       0x0199       |                |
++ * | Module Init and Probe        |       0x019b       |                |
+  * | Mailbox commands             |       0x1206       | 0x11a5-0x11ff	|
+  * | Device Discovery             |       0x2134       | 0x2112-0x2115  |
+  * |                              |                    | 0x2127-0x2128  |
+diff --git a/drivers/scsi/qla2xxx/qla_fw.h b/drivers/scsi/qla2xxx/qla_fw.h
+index e7ded95afb9a8..cb342da9166af 100644
+--- a/drivers/scsi/qla2xxx/qla_fw.h
++++ b/drivers/scsi/qla2xxx/qla_fw.h
+@@ -1173,7 +1173,10 @@ struct device_reg_24xx {
+ #define CSRX_FLASH_ACCESS_ERROR	BIT_18	/* Flash/NVRAM Access Error. */
+ #define CSRX_DMA_ACTIVE		BIT_17	/* DMA Active status. */
+ #define CSRX_DMA_SHUTDOWN	BIT_16	/* DMA Shutdown control status. */
+-#define CSRX_FUNCTION		BIT_15	/* Function number. */
++#define CSRX_FUNCTION		BIT_15	/* 24xx function 0 or 1. */
++/* Physical port 0-3 on 27xx/28xx/29xx. */
++#define CSRX_PORT_MASK		(BIT_15 | BIT_14 | BIT_13 | BIT_12)
++#define CSRX_PORT_SHIFT		12
+ 					/* PCI-X Bus Mode. */
+ #define CSRX_PCIX_BUS_MODE_MASK	(BIT_11|BIT_10|BIT_9|BIT_8)
+ #define PBM_PCI_33MHZ		(0 << 8)
+diff --git a/drivers/scsi/qla2xxx/qla_os.c b/drivers/scsi/qla2xxx/qla_os.c
+index e5729663f869a..215d4cab31985 100644
+--- a/drivers/scsi/qla2xxx/qla_os.c
++++ b/drivers/scsi/qla2xxx/qla_os.c
+@@ -2645,6 +2645,68 @@ static struct isp_operations qla27xx_isp_ops = {
+ 	.initialize_adapter	= qla2x00_initialize_adapter,
+ };
  
- /**
-+ * css_set_splice_mg_tasks - move the tasks on a css_set's mg_tasks to its tasks
-+ * @cset: css_set of interest
++/*
++ * Physical port from the ISP control/status register.
 + *
-+ * The tasks go to the tail of @cset->tasks.  An iterator that is done with
-+ * @cset->tasks and is about to move on to @cset->mg_tasks would miss them.
-+ * This happens when cgroup_migrate_add_task() skipped the iterator past the
-+ * last task on @cset->tasks and the migration then failed.  Point such an
-+ * iterator at the first task that is moved.  It may return tasks that it
-+ * returned before, as it may when a task migrates to a css_set it hasn't
-+ * walked yet.
++ * The register is in the MMIO block mapped by iospace_config (BAR0 on
++ * 27xx/28xx/29xx, BAR1 on 25xx). Hyper-V does not emulate it, so it
++ * still names the port when DDA presents every function as function 0
++ * and forces PCI_INTERRUPT_PIN to 0.
++ *
++ * When PCI_INTERRUPT_PIN reads 0 (vfio, Hyper-V DDA), read the physical
++ * port: 27xx/28xx/29xx use ctrl_status[15:12] for port 0-3; the bit-15
++ * path sets port_no for 25xx and other FWI2; bits 14:12 are not a port
++ * number on 25xx. When the pin is valid, keep port_no from set_isp_flags().
++ * portnum stays PCI_FUNC() from probe for IS_QLA83XX IDC.
++ * Read this after
++ * iospace_config() and before qla24xx_reset_risc() writes
++ * ctrl_status. Do not decrement.
 + */
-+static void css_set_splice_mg_tasks(struct css_set *cset)
++static void
++qla2x00_port_no_from_csrx(struct qla_hw_data *ha)
 +{
-+	struct css_task_iter *it;
++	struct device_reg_24xx __iomem *reg;
++	u32 csr, port;
++	u8 pin = 0;
 +
-+	lockdep_assert_held(&css_set_lock);
-+
-+	if (list_empty(&cset->mg_tasks))
++	if (!IS_FWI2_CAPABLE(ha) || IS_P3P_TYPE(ha) || !ha->iobase)
 +		return;
 +
-+	/* only a skipped iterator stops at the head, see css_task_iter_skip() */
-+	list_for_each_entry(it, &cset->task_iters, iters_node)
-+		if (it->task_pos == &cset->tasks)
-+			it->task_pos = cset->mg_tasks.next;
++	pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &pin);
++	if (pin)
++		return;
 +
-+	list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
++	reg = &ha->iobase->isp24;
++	csr = rd_reg_dword(&reg->ctrl_status);
++	if (csr == ISP_REG_DISCONNECT)
++		return;
++
++	if (IS_QLA27XX(ha) || IS_QLA28XX(ha)) {
++		port = (csr & CSRX_PORT_MASK) >> CSRX_PORT_SHIFT;
++		if (port > 3) {
++			ql_log_pci(ql_log_warn, ha->pdev, 0x019a,
++			    "port %u from ctrl_status=0x%x is out of range.\n",
++			    port, csr);
++			return;
++		}
++		ha->port_no = port;
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    port, csr);
++		return;
++	}
++
++	ha->port_no = (csr & CSRX_FUNCTION) ? 1 : 0;
++	if (IS_QLA25XX(ha))
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "25xx port %u ctrl_status=0x%x replaces the INTx pin.\n",
++		    ha->port_no, csr);
++	else
++		ql_log_pci(ql_log_info, ha->pdev, 0x019b,
++		    "INTx pin is 0; ctrl_status=0x%x port=%u.\n",
++		    csr, ha->port_no);
 +}
 +
-+/**
-  * css_set_move_task - move a task from one css_set to another
-  * @task: task being moved
-  * @from_cset: css_set @task currently belongs to (may be NULL)
-@@ -2700,7 +2729,7 @@ out_release_tset:
- 	spin_lock_irq(&css_set_lock);
- 	list_splice_init(&tset->dst_csets, &tset->src_csets);
- 	list_for_each_entry_safe(cset, tmp_cset, &tset->src_csets, mg_node) {
--		list_splice_tail_init(&cset->mg_tasks, &cset->tasks);
-+		css_set_splice_mg_tasks(cset);
- 		list_del_init(&cset->mg_node);
- 	}
- 	spin_unlock_irq(&css_set_lock);
+ static inline void
+ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ {
+@@ -2816,7 +2878,13 @@ qla2x00_set_isp_flags(struct qla_hw_data *ha)
+ 		/* Get adapter physical port no from interrupt pin register. */
+ 		pci_read_config_byte(ha->pdev, PCI_INTERRUPT_PIN, &ha->port_no);
+ 		if (ha->port_no == 0) {
+-			/* None of INT[A|B|C|D] may be virtualized by vfio */
++			/*
++			 * vfio and Hyper-V DDA clear or force the pin to 0;
++			 * PCI_FUNC() is not the physical port on quad adapters.
++			 * 25xx/27xx/28xx/29xx replace port_no from
++			 * ctrl_status in qla2x00_port_no_from_csrx() when
++			 * the INTx pin reads 0.
++			 */
+ 			ha->port_no = PCI_FUNC(ha->pdev->devfn);
+ 		} else {
+ 			if (IS_QLA25XX(ha) || IS_QLA2031(ha) ||
+@@ -3179,7 +3247,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->mr.host_info_resend = false;
+ 		ha->mr.hinfo_resend_timer_tick = QLAFX00_HINFO_RESEND_INTERVAL;
+ 	} else if (IS_QLA27XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3196,7 +3263,6 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 		ha->nvram_conf_off = ~0;
+ 		ha->nvram_data_off = ~0;
+ 	} else if (IS_QLA28XX(ha)) {
+-		ha->portnum = PCI_FUNC(ha->pdev->devfn);
+ 		ha->max_fibre_devices = MAX_FIBRE_DEVICES_2400;
+ 		ha->mbx_count = MAILBOX_REGISTER_COUNT;
+ 		req_length = REQUEST_ENTRY_CNT_83XX;
+@@ -3233,6 +3299,8 @@ qla2x00_probe_one(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	if (ret)
+ 		goto iospace_config_failed;
+ 
++	qla2x00_port_no_from_csrx(ha);
++
+ 	ql_log_pci(ql_log_info, pdev, 0x001d,
+ 	    "Found an ISP%04X irq %d iobase 0x%p.\n",
+ 	    pdev->device, pdev->irq, ha->iobase);
+-- 
+2.53.0
+
 
 
