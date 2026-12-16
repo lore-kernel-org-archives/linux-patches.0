@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442180;
-	b=WvsS8LIR0MKfeMS20c4YDZkwD5C8CERo6nhPhIyvsVNmTYtIPLurwVkwkHzt1MS4Ae+z
-	 hxwFUwWm0tCaj8+v4W9kj7OzE+THXPZ9KzjC0CD/KMZYM4F18dkEuMRkZelbmpAH4qsSm
-	 Am2AUdiJkpzhcvyacmasRLs41zxSkULamAKSJFqDRHw/Fds9oGxX2cHjUAwHleFT2cKmD
-	 EFqutUWrMWjNCJbnaJWg99It+BgPxU+7jDlepBbsAejmTSacVAjk5mXgUpzJy3GGAg4ST
-	 IsXfh2aSCG5PCHYCYHH03+aVcnxudetBBook5M+qty2ISh+hNKqERyzcHuDxDot8OXA==
+	t=1797442182;
+	b=jSX89KsCBSyytT5jnhyTFk9uKl1SKDKvIOKdy3O0TbCs4UMZSvI/+0LjxRmKBaZTPvkz
+	 +3/20CHq2IOaMJQydrNUKANvInrcsqGJgk/AtVgBRCVB2vrvXWhztwErk7BnPL3wMFXXu
+	 r7TA3pZVEdefykyuaQT4iFuFIIwzF7ikVjLCOfcO/6J4mlKABPEesKHpxnSU7CdB/9ugc
+	 ggUeQDOntV3hfC36/VaQxsJBxNZ4kQwf4HR0CbSWObN8sjjYuCqU3LxtR83L3IZqiOFjC
+	 F9ySMj1N26bDNHbgHlG6rVKd6RLyxj8WjmTig3nyfMGoDvE4QCotFmYHgrETmFywDgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442182;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9zZg9OrHpGD2lp2m+Ww13GT9/a1x9kJ1jCZIFwUPIa0=;
-	b=3gGX2qTS+cLvFIFP90oGi6/uQQSz3wov+/ytrS1dUbMZFqSiROTPoSdXNqrUz5QwX64A
-	 D6Rwwhs2VDpGCuIcWOz71SsXe2/JJ1u8lwQKa6B9TBhYC5sS7YESbVtA5K8SXnqSdQQOc
-	 hs8GJ3+1I578Eiqbn989xztEbIuZq5T7knWehzlQRNPPnabJVTEEVZaFfYT4pqNlSW4nR
-	 w32BBfIq0QULLMossQVKaRvF5e4mqBH6VS8d8kFVXxzk2EPO4fTGPNxJb0ChyqZ6x05Jx
-	 TxD2SwX1BZaqabUlE8mx2r9eVccIKJCWO5JBPnoXoG0iReC8207T58TIHqnL/t2BSfA==
+	bh=ZGVyqe8FrqGR+afRS9hDCL/F4vAU60dp+ogxn2yhNQ0=;
+	b=amsWUPZgrzAboVXiCs5tKkpwX6TYWShNhWCwUUFe04X5mduQE3uqqWcJQnYiv6AJN1Pp
+	 MuEUsVXID0pc2YLWyWFcgM9Y/6A4zhUMTVj2KBOifg+DurEm5fCBuWAsfn8CvuAwI9v0c
+	 1rLVYl8X2FupqBi5wTruXEoMT8LLFPbSmtYuw5qdPPLML8bxzcVP4cZW9lLouKmWOMwzw
+	 8BhNxkjX3GebiwYEH156vwFmqrtw4inmwfVx+g3kz9vJSHMgvPU/Y7gZSSlauBVJJSX6C
+	 O/ttQGHCHmaLuXGRfPnF9jHW2fwb6E2wJbtFxWELhtdWVUKcJyOFLSh/W1Iqw/qPB+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O8KkwuMS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EsBIfUcw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2621D606A321;
-	Wed, 16 Dec 2026 17:29:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF7E606A321;
+	Wed, 16 Dec 2026 17:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O8KkwuMS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791071F01566;
-	Wed, 16 Dec 2026 17:29:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EsBIfUcw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D2B71F01565;
+	Wed, 16 Dec 2026 17:29:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442180;
-	bh=9zZg9OrHpGD2lp2m+Ww13GT9/a1x9kJ1jCZIFwUPIa0=;
+	s=korg; t=1797442182;
+	bh=ZGVyqe8FrqGR+afRS9hDCL/F4vAU60dp+ogxn2yhNQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=O8KkwuMSx0mAfha1YaSnPiMxWjcjH+NTw3hP01b7r+HwJgb5dczsfBVb+tVcJkmrm
-	 vDSghKYQM5Fm8x8s4knUIIie27wUwbdFiG3yUR+A7KMC7dH7+vaaZ4q/yI9RqUptWi
-	 9q5c/Ay26z4gC2Zkk9HAT1rnyGF6CFV4M/n8aVWY=
+	b=EsBIfUcwv3IxmIn/o4fsugt4bHmpSDZ3L2x7KupzlImR1V0F3bmgv2Z8vtSt3f0QF
+	 h05xtuuT7vevDo2UFG9YpGBMgppVU6jL9mSFQpq1BrzaTS+1gVSMaJRwcuR/+B2Yd8
+	 TRZJZbaW6tL7qnp0TsAd4WCREB25r8XjDydfZCXY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
-	Linus Walleij <linusw@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 672/747] mmc: mmci: do not count a data CRC error as a complete transfer
-Date: Wed, 16 Dec 2026 15:52:22 +0100
-Message-ID: <20261216145323.498475702@linuxfoundation.org>
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 6.12 690/747] nvmem: imx-ocotp-scu: assign nvmem_cell_info::raw_len
+Date: Wed, 16 Dec 2026 15:52:40 +0100
+Message-ID: <20261216145323.914813212@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,43 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mateusz Nowicki <mateusz.nowicki@posteo.net>
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
 
-commit f904000c6cd503a7c81c6424dd6bbcccc4043bee upstream.
+commit b7fda3af3d58f99f17b1d4503945f6174b6ae93d upstream.
 
-With datacnt_useless (STM32 variants) success is 0 on a data error and
-a CRC error subtracts one from it. bytes_xfered becomes 0xfffffe00 and
-mmc_blk completes the whole request as successful, although the
-controller stopped at the failing block. Reads return stale data and
-writes are lost without any error.
+Avoid getting error messages at startup like the following on i.MX8QXP,
+i.MX8QM and i.MX8DXL, printed once for each MAC address cell:
 
-Tested on the STM32MP257F-DK eMMC in HS200 with a forced bad tuning:
-without this change 5 of 14 reads returned zeros, with it all 10 reads
-were correct.
+nvmem imx-scu-ocotp0: cell mac raw len 6 unaligned to nvmem word size 4
 
-Fixes: b79220b3e0af ("mmc: mmci: add variant property to not read datacnt")
+The same was already done for imx-ocotp and imx-ocotp-ele by commit
+48b5163c9575 ("nvmem: imx: assign nvmem_cell_info::raw_len"), but the
+SCU based driver was not covered.
+
+This shouldn't cause any functional change as this alignment would
+otherwise be done in nvmem_cell_info_to_nvmem_cell_entry_nodup().
+
+Fixes: 13bcd440f2ff ("nvmem: core: verify cell's raw_len")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-9-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/mmci.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/nvmem/imx-ocotp-scu.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -1422,8 +1422,9 @@ mmci_data_irq(struct mmci_host *host, st
- 		dev_dbg(mmc_dev(host->mmc), "MCI ERROR IRQ, status 0x%08x at 0x%08x\n",
- 			status_err, success);
- 		if (status_err & MCI_DATACRCFAIL) {
--			/* Last block was not successful */
--			success -= 1;
-+			/* Last block was not successful, nothing counted when DATACNT is useless */
-+			if (success)
-+				success -= 1;
- 			data->error = -EILSEQ;
- 		} else if (status_err & MCI_DATATIMEOUT) {
- 			data->error = -ETIMEDOUT;
+--- a/drivers/nvmem/imx-ocotp-scu.c
++++ b/drivers/nvmem/imx-ocotp-scu.c
+@@ -218,6 +218,12 @@ static int imx_scu_ocotp_write(void *con
+ 	return res.a0;
+ }
+ 
++static void imx_scu_ocotp_fixup_dt_cell_info(struct nvmem_device *nvmem,
++					     struct nvmem_cell_info *cell)
++{
++	cell->raw_len = round_up(cell->bytes, 4);
++}
++
+ static struct nvmem_config imx_scu_ocotp_nvmem_config = {
+ 	.name = "imx-scu-ocotp",
+ 	.add_legacy_fixed_of_cells = true,
+@@ -227,6 +233,7 @@ static struct nvmem_config imx_scu_ocotp
+ 	.owner = THIS_MODULE,
+ 	.reg_read = imx_scu_ocotp_read,
+ 	.reg_write = imx_scu_ocotp_write,
++	.fixup_dt_cell_info = imx_scu_ocotp_fixup_dt_cell_info,
+ };
+ 
+ static const struct of_device_id imx_scu_ocotp_dt_ids[] = {
 
 
