@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440204;
-	b=TaJGQEernNJxJ+qCJAROnr/dkJw9dvDfyEtZFZXm5jZrbuox6J77EokwM08LVPdxAYBN
-	 KdFE7KxXOh6kxt9+rocD/9xGRqunAxVnrSepoq52OY/0pxLN0X68ydZTt64pk7nZITCKu
-	 18zplt+0sRmru2IHyISDVEG01NPEF5Cms2gT89NaNc0fOeztyAVZZIXOvgX62dZ01u5/2
-	 8pfD6kIa7yN0HyfazpOTvYvW4bH7Zes6iUWt+VOWg3P3ZPOC4206XspZ3uoBJ3qAbrEXy
-	 eM3GBo3OWVmBwQxfLKkvRvApvADhJiXz/oDEQAfgA6XPmU4diTn+AKUz5g81rfJdyCw==
+	t=1797440206;
+	b=Ji6yoaKwCDHFLQ2ozTbDQYiQ4E9+tvMOAPp+qBkjzu8H5E/5Doti1EIZTb4iQG43iVLO
+	 Fyefot5AlQunkMZnx0sRqMXpWd3w4kC1v5A8sE2aN8+dBbMSEw6bssD/vaDKP+8f9hknK
+	 2EhIqnmnVWkQvIyFE64oDVTnRW6jdN93AkO54Lq0tPtT61IsyU2YaOm48HQLXMmmhQps0
+	 JeAsVBNHjLwQUbZPoUO+G517/NBG0pMIiC3F8jD+xS5lAeVUtedM8sWPXMXy9/EPQkz5G
+	 5udIKiVQ9x3Om6rip0Nu6aqsg10R02DHgCRtVkC0B6eHeOrYUr0TxnMsmfvLhjOvZqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440206;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8517mxT+wuHiHBMnBymC1Xb15Wr9ANnjoWATryisBBM=;
-	b=4egvh4wXXYdK0elIG/HVXFVx1jx7+EDH81Fi0prUrMSZymeiwfvhAl2n6Tsn3itQgtwD
-	 vWqPj7hpR5AU2dIVQPJMBltH5GNFNIlF1wuUa7etUJ8ZPkdcBJJPLIb21HnbJtqSKLnz9
-	 PBzgVb9NtHQA1OOj4JqkI25+nqC2kbtqSHI1I/mta1Ew55NqKliBgjB+GxL+dl/DKhfKU
-	 L4lMOoaIciMlouMm94nl8ampScqyRk2ak0ccEzuME2v22oygzIFBl7D97+sB2fsEA+Ul+
-	 SmvtoXGzi+NwGgsM8R0DmSrB8yeBPW8XCE0X6FkJUmcYZMA8ungnPB4+ZUVFzmfEkSA==
+	bh=c70+klnHW0edbyNkQg7BLT213kNkGZY0afz0e9O60vE=;
+	b=v72iJ9jdRz+/pnL7ZoC/GhacbqtMCEAPEFYeF8ZCf0mr2l6G1FFDo1bn9tRA95rMfMyM
+	 nsaUgzZgB2f1Ngxq9IfvhBYEPAdetvhjl1TzMA6yX6VZilZELAChlxR3g9/lizCHdgS0g
+	 tOJjqBlicZIZNG4n9WO1l0NerAagHnLCAPJTpCUL5KXsZa5Inkxc11DBYoyzolbKsLvK9
+	 Qc4GF6F4ZHSDMfn5sbjzvzXLg7vbPZbvw4FsXIgIcPG0VHsV2ibPSbqzbIPuRBY2FfY5u
+	 O1Uk0tRX6ZO17ibyBul0lXrlhCo4AnNs8kSM1TmAe6P1DnzKJt2b4L5sGuctqw0BgYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1QSaJkH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0Pdk6C/z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBA8606A322;
-	Wed, 16 Dec 2026 16:56:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0773606A69B;
+	Wed, 16 Dec 2026 16:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1QSaJkH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 627111F01566;
-	Wed, 16 Dec 2026 16:56:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Pdk6C/z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CF3F1F01568;
+	Wed, 16 Dec 2026 16:56:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440203;
-	bh=8517mxT+wuHiHBMnBymC1Xb15Wr9ANnjoWATryisBBM=;
+	s=korg; t=1797440206;
+	bh=c70+klnHW0edbyNkQg7BLT213kNkGZY0afz0e9O60vE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=F1QSaJkHoGjd6uUNUbL5Zb4TPUWFpQPCg8YFKyDuuSTpntU1pnlFjBF5GSM+km4vr
-	 0OhbzCuZpY6FOkft1yJS7hyKG4O9wd1XMxVEuWM2TQDwNn2LdWsu2Dl5T10/Jg8wil
-	 /pDHZb6LLb5buyOGdsbCG/zud8MPvCO7cyFYPAYM=
+	b=0Pdk6C/zgcdhVXM+JjKFOg33RtFzJTMK4umfbGqTiV9YhlhakxbR6MVDVEWAm7q8M
+	 FjJe5BARuZpN6dUEnlm81R3DK/7iPRg25ezDM5jU0NOIpC8H/0igIfbB6y5QXrhABJ
+	 BomiQE+01SO2JyrIpWD1rBCLWQgYAc5ihd75jIS0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
-	Amir Goldstein <amir73il@gmail.com>,
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	hongao <hongao@uniontech.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 970/986] fuse: refuse kernel-internal files as passthrough backing files
-Date: Wed, 16 Dec 2026 15:53:49 +0100
-Message-ID: <20261216145352.244493799@linuxfoundation.org>
+Subject: [PATCH 6.18 971/986] kprobes: retry blocked optprobe in do_free_cleaned_kprobes
+Date: Wed, 16 Dec 2026 15:53:50 +0100
+Message-ID: <20261216145352.268654023@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,56 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Goldstein <amir73il@gmail.com>
+From: hongao <hongao@uniontech.com>
 
-[ Upstream commit 22767ac8b0a55a17e2fa50ea463c2b14e78872d1 ]
+[ Upstream commit f76d1c41b609b3e8f727fe681b7dd36bab71e3c3 ]
 
-The fuse server can register a regular file on a filesystem that only the
-kernel mounts, such as a memfd, as a backing file. Such files were never
-meant to be passthrough backing files, and some come with semantics of
-their own, such as memfd seals, which passthrough does not respect.
+Once the aggrprobe is fully reverted in do_free_cleaned_kprobes(), retry
+optimize_kprobe() on that sibling so it can return to OPTIMIZED.
 
-Refuse files on filesystems mounted with SB_KERNMOUNT, as is done for
-files on pseudo filesystems.
+Also remove the stale comment in __disarm_kprobe().
 
-A fuse server that wants to keep the data of its backing files in memory
-can create them with O_TMPFILE on a tmpfs that it mounts. Such files
-cannot be sealed.
+Link: https://lore.kernel.org/all/349359900266B25F+20260115023804.3951960-2-hongao@uniontech.com/
 
-Reported-by: Dominik Maier <dmnk@google.com>
-Closes: https://lore.kernel.org/linux-fsdevel/20261203020416.3569911-1-dmnk@google.com/
-Fixes: 44350256ab94 ("fuse: implement ioctls to manage backing files")
-Cc: stable@vger.kernel.org
-Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-Tested-by: Dominik Maier <dmnk@google.com>
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: moved the check from fuse_backing_open_file() to fuse_backing_open() using backing_sb and the out_fput error path ]
+Signed-off-by: hongao <hongao@uniontech.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: 49bb2f84fec0 ("kprobes: Cool optprobe when dequeuing from optimizing_list")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/backing.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ kernel/kprobes.c |   18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
---- a/fs/fuse/backing.c
-+++ b/fs/fuse/backing.c
-@@ -102,12 +102,16 @@ int fuse_backing_open(struct fuse_conn *
- 	if (!file)
- 		goto out;
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -518,6 +518,7 @@ static LIST_HEAD(freeing_list);
  
-+	backing_sb = file_inode(file)->i_sb;
-+	res = -EINVAL;
-+	if (backing_sb->s_flags & SB_KERNMOUNT)
-+		goto out_fput;
+ static void kprobe_optimizer(struct work_struct *work);
+ static DECLARE_DELAYED_WORK(optimizing_work, kprobe_optimizer);
++static void optimize_kprobe(struct kprobe *p);
+ #define OPTIMIZE_DELAY 5
+ 
+ /*
+@@ -595,6 +596,17 @@ static void do_free_cleaned_kprobes(void
+ 			 */
+ 			continue;
+ 		}
 +
- 	/* read/write/splice/mmap passthrough only relevant for regular files */
- 	res = d_is_dir(file->f_path.dentry) ? -EISDIR : -EINVAL;
- 	if (!d_is_reg(file->f_path.dentry))
- 		goto out_fput;
++		/*
++		 * The aggregator was holding back another probe while it sat on the
++		 * unoptimizing/freeing lists.  Now that the aggregator has been fully
++		 * reverted we can safely retry the optimization of that sibling.
++		 */
++
++		struct kprobe *_p = get_optimized_kprobe(op->kp.addr);
++		if (unlikely(_p))
++			optimize_kprobe(_p);
++
+ 		free_aggr_kprobe(&op->kp);
+ 	}
+ }
+@@ -1004,12 +1016,6 @@ static void __disarm_kprobe(struct kprob
+ 		if (unlikely(_p) && reopt)
+ 			optimize_kprobe(_p);
+ 	}
+-	/*
+-	 * TODO: Since unoptimization and real disarming will be done by
+-	 * the worker thread, we can not check whether another probe are
+-	 * unoptimized because of this probe here. It should be re-optimized
+-	 * by the worker thread.
+-	 */
+ }
  
--	backing_sb = file_inode(file)->i_sb;
- 	res = -ELOOP;
- 	if (backing_sb->s_stack_depth >= fc->max_stack_depth)
- 		goto out_fput;
+ #else /* !CONFIG_OPTPROBES */
 
 
