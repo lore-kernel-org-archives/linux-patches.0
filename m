@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442977;
-	b=XHv6icon4QgRAGBYnI8PhrOzFKFBANeftL+cbHEJ1oWNREWLLFpodExV2In1agIIsxYv
-	 Hx7SBMiYynHn42rkwI94D7Lu/0bLCRaarxfahj3t9hHg/RzNlIeZZlxDmgoy6eyRib+Rc
-	 lc6jcDoiQ5lkmeFlR8Bf1Ijwn4/+jEy/4VBM7yPffgFsT42g/y0g6+VYDlVm8jroXXmIG
-	 uASLF6m0sGmF/I6F/lWQ/SbfCBoYcJ29KEPkd+4mxRqZSKVcATs+Y9ph9QXrgwiQIzdFj
-	 eO32vQn2Xc7Q8BMYlb1JC2s0vPRsbv8TpncB6I9kEn944vkTog/2kV3yuBYa/etUgWQ==
+	t=1797442979;
+	b=htDQRjjIuyBveA4QQAco0UOZj3KGGmPns22F/xYgl7HVTpnUnLn4mTOZyM9hMvdk2+tO
+	 Ubu8CRhFjzuUKEyo+PyjhVbofTXS8WA9QwBfLCHI7Ybf4DDB10ccJj5o+AcM/aqPEfLn0
+	 W/Otm3xG7iwL7A8arRWEeGI42hbvAUSM+X40ZmbP+K/+9GqBvQkTdjF/wIBSNHkjMr+U3
+	 hTwFA28KLftFEVsFzxsYJYzcU9mh6izlQXUkFOUmcYZOfMxJ5yMA+9DHg4egGTOh6tTKu
+	 6qtfi42CzZTuB8QGXEgXwN6tIyID9aeblIf+amJAD2Kq1Uot8mregr1uUZSgkyQZv2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442979;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vW6jdqXf1plHwsl2odZd3h5udmkDuEE9dg429VAKYOY=;
-	b=10r2eX2Jqp7g4T02ZCmtPH9s0FlJOX4l7/+jxfeJx87wcHISRsU5QaiKayKrmcgoWQLp
-	 0VNt2JVK1yn01XnzwnPDF+4r6PgUoB8yCmT+iGKXByZ3r3nZpmBfljr+eYV971Yc9EZks
-	 HH+WRD49mh+9UAX9QWVMyAlViXVWFU9Pj6RJDwt/+PNtBpa81DYzV4rXmrEpcqUaZWFMK
-	 i5/hcKhEvs73DaZPYqYf8YpYCSRGo2pdOsvbc5K7dHwMWWaYkg9ZuxaM1qtggZ5ZhY+qv
-	 qh24Uv4BhYHGFnsoWN9S9G+04/ITbhwh4xBkRnJB/+3PEt05WMe5qRG20Uaks9V85yA==
+	bh=1oPb6KYhinz0ObUyrhn7bTX1gq7fw25lxdwZQMS0VAQ=;
+	b=gTbhGajE/uH/sBHea96eKASC5LSQcimKj8XWPSJ63yW6T8q7RSNlGNcGivQ4Pewv5eU8
+	 6efQ+90FuvIkeOxz6eSTf2XD2wSFKXbtFDl494UQEvHJQLZFdPd87JwFDly6swmrt/obq
+	 ItAhOsrwZaOmffycu9L4mrvTwRz9nFmWGhnZUrhg3YfsB1tOj7FaFq6c1F2lvV6k2vOUP
+	 3HcWPfCGcvF+9+mA4Uo2wCt3AJe/u47YgHujYBINe2HQppzlncpOZosG0653xyQcjVkAv
+	 MM+e1lAxlozO+KjL1koC7k4I+d7oN1rPyqVyVjIIFx+72pUwDV4LTMCP8AWFvzDj/uA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljbF7PXy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qOgcVPOZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0AE4606A33B;
-	Wed, 16 Dec 2026 17:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7387606A32C;
+	Wed, 16 Dec 2026 17:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ljbF7PXy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 117C81F00936;
-	Wed, 16 Dec 2026 17:42:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qOgcVPOZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E32A01F00936;
+	Wed, 16 Dec 2026 17:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442976;
-	bh=vW6jdqXf1plHwsl2odZd3h5udmkDuEE9dg429VAKYOY=;
+	s=korg; t=1797442979;
+	bh=1oPb6KYhinz0ObUyrhn7bTX1gq7fw25lxdwZQMS0VAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ljbF7PXy4d4LylWxphkKAQipeHDeuK+aeJBxllbshVO7c7Wk+0SQfmXwQhSSIQDFl
-	 C+07gPswp9bNyipIWpzLlnB7rGHJswQrwBqX0A5xr41nWSGNPLGtz8A5jrag3AGeVb
-	 5zsx9cMm6RT/pnuTiJxIeANMopbtTwL2SzC+b6gw=
+	b=qOgcVPOZBrTbOGfXRJ2FVTsbQa19sgtKkC+YG2LBHo4N7lze9NAGyLvxFGrN9f5VD
+	 9bI/itArsYnPngdkEmj4SKQRLi7fP/lZpit1trqoyQw3lCPuTGHDtqhyE9yg2LN6Nr
+	 h+/3ycc8LjRHomr4LHC+EPoN7w84uFgyQk9RZVLM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Evgeny Ostrovsky <evostrov@amazon.com>,
+	Wajeeh Atrash <atrwajee@amazon.com>,
 	Avi Weiss <thnkslprpt@gmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 227/631] net: ena: avoid double-counting TX DMA mappings on failure
-Date: Wed, 16 Dec 2026 15:46:43 +0100
-Message-ID: <20261216145300.169432813@linuxfoundation.org>
+Subject: [PATCH 6.6 228/631] net: ena: set admin device pointer before queue allocations
+Date: Wed, 16 Dec 2026 15:46:44 +0100
+Message-ID: <20261216145300.194813229@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,46 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Wajeeh Atrash <atrwajee@amazon.com>
 
-[ Upstream commit 6e9764591bcc34705d1c7bb13b31b7e161db4110 ]
+[ Upstream commit c5e5ac57b559962498886435394b9cbcef20d553 ]
 
-ena_tx_map_skb() increments tx_info->num_of_bufs after each successful
-DMA mapping. If a later fragment mapping fails, the error path adds the
-fragment index to this count before calling ena_unmap_tx_buff(). This
-can cause DMA unmapping of buffers that were never mapped and
-out-of-bounds access to the buffer array.
+On the first probe, ena_com_admin_init() allocates the completion
+contexts and admin SQ/CQ buffers before setting admin_queue->ena_dev.
+Their allocation failure paths log through this pointer, which is
+still NULL. A failed allocation therefore dereferences NULL instead
+of returning -ENOMEM.
 
-Remove the extra increment so that cleanup uses only the number of
-successfully mapped buffers.
+Set admin_queue->ena_dev before the first allocation so the helpers
+can log errors and return -ENOMEM normally.
 
-Discovered by comparing the in-tree ENA driver with Amazon's standalone
-ENA driver.
+This issue has already been fixed in Amazon's standalone ENA driver
+(commit 7d1dc4341d4f).
 
-Fixes: 38005ca816a7 ("net: ena: add functions for handling Low Latency Queues in ena_netdev")
-Co-developed-by: Evgeny Ostrovsky <evostrov@amazon.com>
-Signed-off-by: Evgeny Ostrovsky <evostrov@amazon.com>
+Fixes: da580ca8de2c ("net: ena: add device distinct log prefix to files")
+Signed-off-by: Wajeeh Atrash <atrwajee@amazon.com>
 Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261115114233.2307630-2-thnkslprpt@gmail.com
+Link: https://patch.msgid.link/20261115114239.2308017-2-thnkslprpt@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/amazon/ena/ena_netdev.c | 1 -
- 1 file changed, 1 deletion(-)
+ drivers/net/ethernet/amazon/ena/ena_com.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/amazon/ena/ena_netdev.c b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-index 94937bf5d4f48..19b1c47468a84 100644
---- a/drivers/net/ethernet/amazon/ena/ena_netdev.c
-+++ b/drivers/net/ethernet/amazon/ena/ena_netdev.c
-@@ -2568,7 +2568,6 @@ static int ena_tx_map_skb(struct ena_ring *tx_ring,
+diff --git a/drivers/net/ethernet/amazon/ena/ena_com.c b/drivers/net/ethernet/amazon/ena/ena_com.c
+index a7b98c0b5f285..3db38775c1ba4 100644
+--- a/drivers/net/ethernet/amazon/ena/ena_com.c
++++ b/drivers/net/ethernet/amazon/ena/ena_com.c
+@@ -1725,6 +1725,7 @@ int ena_com_admin_init(struct ena_com_dev *ena_dev,
  
- 	tx_info->skb = NULL;
+ 	admin_queue->q_depth = ENA_ADMIN_QUEUE_DEPTH;
  
--	tx_info->num_of_bufs += i;
- 	ena_unmap_tx_buff(tx_ring, tx_info);
++	admin_queue->ena_dev = ena_dev;
+ 	admin_queue->q_dmadev = ena_dev->dmadev;
+ 	admin_queue->polling = false;
+ 	admin_queue->curr_cmd_id = 0;
+@@ -1778,7 +1779,6 @@ int ena_com_admin_init(struct ena_com_dev *ena_dev,
+ 	if (ret)
+ 		goto error;
  
- 	return -EINVAL;
+-	admin_queue->ena_dev = ena_dev;
+ 	admin_queue->running_state = true;
+ 
+ 	return 0;
 -- 
 2.53.0
 
