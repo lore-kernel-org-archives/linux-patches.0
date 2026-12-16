@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444774;
-	b=k+ktljqzhVBl4LGDGJEfCfud5m0nh54O51or+x3vCOO3OWdgUVNlx9csOqS7RskdooEr
-	 LqUy58txklPPATOcItXyZrOixHhfCfcGXPTyFZHVOLz29ik6oxvTATVuXcwFL5vZ0+NRi
-	 xge83obKM9wMbYVB7FJoDnfcMzQhRT/e9uTm3VYPU5rZZQQjsUpfIHHNNWGKhY9G6e/Mo
-	 Ha0Pny014+1Szy4Hbffi/VrZSWRJBz8l1VMgPqTifFTtNvxu196/b5aELpfiS5Y6+ripV
-	 LRDkbljol82y0qzeDsm+9p/YQODWVPW8RUgdmjth+8Uryj+hE3Drv+mLXqBUPa2kXqw==
+	t=1797444777;
+	b=fwg9TtvHlWzVI/y2Sk81W18QfEs4WDCtYeQLjnOjEfjeyOcs6360Y04nuT6hR9Fsise9
+	 Xs8BSsH5yvF5T6D2WtIoCpqJBtNX82cuFZvgoela8sKNxDbjfus1c3eYQ1HmlldhbFBQi
+	 A2gRj/86WICEFzdsharMbv8NbpjOnfmFFRqGJTsh/alHUmaGmqY4oRzJkQnrkbVf1508K
+	 P6F8SO/ZRk7avZNx8mrhRYadKgiMt2D8xdPPTvyT8HNq406WBMVZaK8mX+qS4+GpIUVaS
+	 PQpnWKudJ74d6eab3ps1mpPhfy07MnMCvruV2bNjtAcNKj5bdJgkgFIQ9Rd8sFngDfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444777;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LqMah/PRdXxyeUEOPMPqCXb/yKKNzRW//f5D/F4Fx+I=;
-	b=jI9PcNxBMl/pJuV88v88V4TebS6kPeq1htLpzJ09Hd895BwJ0fmiXk0faUdQLOo0hH/0
-	 Z0z66TFY4BmQiP6hI957nVkVmGcEr9jbFU8P1ulyyeT4Tyb7SgdXLLaMGETJTRY9Rq5pP
-	 jVT7JzeH/sNFN/ZC3eC4ZAZApMU2o+ssP7gue71eXlRttqXCoweksEaLG9riohXOudrhc
-	 bP4IwfKB5hq6/+RMORREpCCLaIC8SwqAVt0b8S4CrQEdRougC/KVWn3CBU3edGokLTrlY
-	 x/kHxGevrmheJDzHSF47UwJ5mbpJoEvvirbjhqhwj6mocTnRLryHOz+DZvXEswnRypg==
+	bh=w6I2jQ7JAw3t1bSKH3WizrBIOl0As3okNqkMGB/aWjk=;
+	b=hdx2v/OeUJ/V8pyLYKo+yD2uZmKMA44Uya/FklarYMMVE1dWo1l+CqDKlFC6st8630DC
+	 XSD6geIXkeH5JHRFWwAweZCHq2wKLzM4QxeB6+gBk5xhMjnltXBk8tf00Z08qY+hgm5WX
+	 4THvI6pXOv1a+9N115aVIwTfsMkBzXqAGEKDA4c7bRQ4BHBB6lXrnMLIWhPcT8t7dRZxa
+	 KhhKpPr6MNQ1Ccq6D/ZQ+G23iIA6LvjTJQKeW9JZiLFJINoCPSGNGLGu/BLEN4XWjYVU8
+	 4sL2h8EsdOh3I7iieFGVXUisTl/2a6utkwt5bm7zcqLYBBSfAne7h/oWGTXC7LgVCcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AiPmjXqG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMhdv3dI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10E76606A33F;
-	Wed, 16 Dec 2026 18:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3F61606A337;
+	Wed, 16 Dec 2026 18:12:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AiPmjXqG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65DE31F00936;
-	Wed, 16 Dec 2026 18:12:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LMhdv3dI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A1AF1F00936;
+	Wed, 16 Dec 2026 18:12:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444773;
-	bh=LqMah/PRdXxyeUEOPMPqCXb/yKKNzRW//f5D/F4Fx+I=;
+	s=korg; t=1797444776;
+	bh=w6I2jQ7JAw3t1bSKH3WizrBIOl0As3okNqkMGB/aWjk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AiPmjXqG/jn6B/LssM2lSBlUTpy4o+UYs14257ceCMu3x8VceW8Q9FcfyD7ux/8iv
-	 LehZ0d0HmRfKuqM2E3Zm2euneiqkGDBDtqeHi+hJ2fN8GFw6yenXftSl5le0QvoAL7
-	 VcTCjW+yk/qpo0XBSZKRKw45/C8unb0znptwLMZM=
+	b=LMhdv3dIagqO7eg+PsVT6ov5Tt/PfmfNhstB8aQuCsRu8PCuEIYEiA5vAHN8Pyf6D
+	 UaPLjUIrh4L68lQ2FNAwhWnxHjqbufERdMYrEfJcyjkgRTPTUWgGOrWMmX8ZXf1t0q
+	 sDd361kxceHZi+Ur7UrtnHxhNmCk7D59xGt3ECFc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 226/540] ALSA: memalloc: Fix DMA allocation retry cleanup
-Date: Wed, 16 Dec 2026 15:48:03 +0100
-Message-ID: <20261216145252.523984630@linuxfoundation.org>
+Subject: [PATCH 6.1 227/540] tcp: dont let __tcp_set_rto() return 0
+Date: Wed, 16 Dec 2026 15:48:04 +0100
+Message-ID: <20261216145252.558719536@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,62 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 9a4a81718b057eb8768ea87aceacafdfaf3a8b38 ]
+[ Upstream commit 5d2a5ad0367725f2833bbfcec25aae1e69d71ba1 ]
 
-do_alloc_pages() retries allocation with lower DMA zones when the
-allocated address exceeds the device's coherent DMA mask.
+tcp_retransmit_timer() backs off by doubling icsk_rto, so the backoff
+only works if icsk_rto is nonzero.
 
-However, the previous allocation is not freed before retrying,
-leaking the allocated pages.
+__tcp_set_rto() adds srtt_us >> 3 and rttvar_us with no lower bound, and
+relies on tcp_rtt_estimator() to keep rttvar_us at tcp_rto_min() or
+above. But tcp_rto_min() returns 0 for a route with a locked
+RTAX_RTO_MIN of 0. A first RTT sample of 0 usec, which usec TS allows,
+then gives:
 
-Also, if no suitable DMA zone is available, the function can return
-an allocation outside the device's DMA mask.
+    srtt_us   = max(1U, 0 << 3)                      = 1
+    rttvar_us = max(mdev_us, tcp_rto_min_us(sk))     = 0
+    __tcp_set_rto() = usecs_to_jiffies((1 >> 3) + 0) = 0
 
-Avoid retrying GFP_DMA32 after GFP_DMA has been selected, and skip
-the DMA mask check when the coherent DMA mask is unset.
+Keep the result from 0, so that the backoff recovers from any state of
+the RTT estimator.
 
-Free the allocated pages before retrying and return NULL when no
-suitable allocation can be obtained.
+Do it in __tcp_set_rto() and not in tcp_set_rto(), since
+tcp_ld_RTO_revert() uses the same sum. The third caller, the linear
+timeouts of thin streams in tcp_retransmit_timer(), already clamps the
+result to tcp_rto_min().
 
-Fixes: dd164fbfdc20 ("ALSA: memalloc: Drop special handling of GFP for CONTINUOUS allocation")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Link: https://patch.msgid.link/20261119104859.2807-1-sreekuttan2156239@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Found by code inspection (Eric Dumazet), not reproduced. Fixed by LLM,
+and tested with existing kernel selftests.
+
+Fixes: 05bb1fad1cde ("[TCP]: Allow minimum RTO to be configurable via routing metrics.")
+Suggested-by: Eric Dumazet <edumazet@kernel.org>
+Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261118155144.18393-2-mason@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/memalloc.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ include/net/tcp.h    | 4 +++-
+ net/ipv4/tcp_input.c | 5 +++--
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/sound/core/memalloc.c b/sound/core/memalloc.c
-index 11ff1ee51345c..aa543d2a99ad2 100644
---- a/sound/core/memalloc.c
-+++ b/sound/core/memalloc.c
-@@ -289,17 +289,21 @@ static void *do_alloc_pages(struct device *dev, size_t size, dma_addr_t *addr,
- 	if (!p)
- 		return NULL;
- 	*addr = page_to_phys(virt_to_page(p));
--	if (!dev)
-+	if (!dev || !dev->coherent_dma_mask)
- 		return p;
- 	if ((*addr + size - 1) & ~dev->coherent_dma_mask) {
--		if (IS_ENABLED(CONFIG_ZONE_DMA32) && !(gfp & GFP_DMA32)) {
-+		if (IS_ENABLED(CONFIG_ZONE_DMA32) && !(gfp & (GFP_DMA32 | GFP_DMA))) {
-+			free_pages_exact(p, size);
- 			gfp |= GFP_DMA32;
- 			goto again;
- 		}
- 		if (IS_ENABLED(CONFIG_ZONE_DMA) && !(gfp & GFP_DMA)) {
-+			free_pages_exact(p, size);
- 			gfp = (gfp & ~GFP_DMA32) | GFP_DMA;
- 			goto again;
- 		}
-+		free_pages_exact(p, size);
-+		return NULL;
- 	}
- #ifdef CONFIG_X86
- 	if (wc)
+diff --git a/include/net/tcp.h b/include/net/tcp.h
+index 19782eac94b65..a68f68a0f6fbf 100644
+--- a/include/net/tcp.h
++++ b/include/net/tcp.h
+@@ -724,7 +724,9 @@ static inline void tcp_bound_rto(const struct sock *sk)
+ 
+ static inline u32 __tcp_set_rto(const struct tcp_sock *tp)
+ {
+-	return usecs_to_jiffies((tp->srtt_us >> 3) + tp->rttvar_us);
++	u32 rto = usecs_to_jiffies((tp->srtt_us >> 3) + tp->rttvar_us);
++
++	return max(rto, 1U);
+ }
+ 
+ static inline void __tcp_fast_path_on(struct tcp_sock *tp, u32 snd_wnd)
+diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+index 45eeaf082ca84..a12b9d9373088 100644
+--- a/net/ipv4/tcp_input.c
++++ b/net/ipv4/tcp_input.c
+@@ -972,8 +972,9 @@ static void tcp_set_rto(struct sock *sk)
+ 	 *    with correct one. It is exactly, which we pretend to do.
+ 	 */
+ 
+-	/* NOTE: clamping at TCP_RTO_MIN is not required, current algo
+-	 * guarantees that rto is higher.
++	/* NOTE: clamping at tcp_rto_min() is not required, tcp_rtt_estimator()
++	 * applies it to rttvar_us. But rto must never be 0, which exponential
++	 * backoff could not leave: __tcp_set_rto() takes care of that.
+ 	 */
+ 	tcp_bound_rto(sk);
+ }
 -- 
 2.53.0
 
