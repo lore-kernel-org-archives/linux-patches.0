@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440644;
-	b=kRFTJ58e1L/8uvCvDE0QP0fzTXGyQKo3wJiIXIoSzPtiz0VggGCPifXxWgBSkNwFNm6G
-	 swn8sIGwLCennYsrWa/2YqaVlrC+rypsVFINp6eIRtYUFgwOvhO/WvPUvEVxCNNkZgi6k
-	 avYXEV8ru46xKYBuFISZebxgoG4FedQZbCWbAsJ50n+gKu2yr31W8lCoQQT2r1q2f0NCO
-	 t8cWQrl/rSVqz5v+ETdROaARVrc1Im7I6xCdHVVyDT4tS/SQGQaJRhmvbVG+CBk99Pc9M
-	 zGLtR2k6oMkZ2+nbbQXqBoBi1FiqfLS38+WLNrZkWdNhzrlbH2lGfLHHk6qSD4cyvkw==
+	t=1797440646;
+	b=3nAolFcP5F0f72xnNdUcjkt9R5ag3aXVckyTeNKg2rGKlQoQJTiwqRgtHGWTESmd0opa
+	 9Va+i9NgGYVrOlMlNSlMmuu17/lsd+Rw1r+1sGY342eLazZvl1Ud2+1we/LElIWfeXxsu
+	 ciL8Fen37fFlsEkBl0YlRA91UtntI+H8ejl+XcU30wFDpdYsbLXcoSrn6Bq3CAIUEi5q6
+	 A4484B43+9RTu9LxPR9lsN+KREIaYTfupC96rKOg2nue3vMCeRXL6/b2xUfYHbS713C4o
+	 kHKHg0xUQpEmTLZ3NS4ZXao+mJ30Zq8Y7skSlsek1ytwGB36yhMprO27/9DQDYtNEJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440646;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ubpu+jjYCOGWHsy8DjIhxRQclnyIom9Knev8sZYd6YU=;
-	b=KGGapDcDvIXEy27y3XCHBi8JHPomI5+ossuX1X/1FPjvyzzP996BVAj5GNw2Go8Xzh+R
-	 +8O8atTN5imLrDCfBtX5zpU/gCEi84689QYgLoeNHu1uv6aoi1bfItaOMwqs0LNfN1smK
-	 xhcSYwuFE0medPaaLfUdZY4uOt5L+xB4BL9BZjjtuTSjbXLRc+BPmDuq0lPZ7IDlq09c/
-	 NWoqjRUHFQ+RBtCS4UdZQbBUIvSRvaqZmbPQhwXGts2JG0+b5kjGeR6UyaeQSkOQpQsyg
-	 Vg1eLZsQRy/6fJPnN0R5z+0gozbogRxJkx9MvZ8LeoHo0uWZaqpzLtqL8/eBuakP2hA==
+	bh=//27iA3eFLoPhbcFuk4qeYbkVWNu5+BU6nS9PqdYhAI=;
+	b=pxXuJsZXGiQCjK4+RVlByQohA+fR9oQzA5NPvXHnh55+8KPaEP1eg5absPXEasHgYBJJ
+	 Rm8JDmTwM7SNsDZX1oydHIeN85AYXoqpkZfCv3bcYXxLlf0/PiY2zIUEvxaSX9DcT5ekY
+	 up/aFsxiMqj6PbmUd4wDq2KWTDhfcjDsg/nQi5W/Slft7DIZPlXXqfK4lKCzJzI8RNpA+
+	 LlG/hO6GWjq8P2UrpXDw23ANF6H2aOCh21tErtm2qeSlWiHV8P5bRXTcGQicQ40LtFUbo
+	 zJU+KnEFHtRN4/CsoZ3k9PMO1Jawwed25DkYcylOy7LygcRKdP6lrGpyWqX+MRGF2tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qclTPuE2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LYivCdU1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C98606A321;
-	Wed, 16 Dec 2026 17:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACC2D606A33E;
+	Wed, 16 Dec 2026 17:04:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qclTPuE2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4244B1F01562;
-	Wed, 16 Dec 2026 17:04:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LYivCdU1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C52E1F01562;
+	Wed, 16 Dec 2026 17:04:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440643;
-	bh=ubpu+jjYCOGWHsy8DjIhxRQclnyIom9Knev8sZYd6YU=;
+	s=korg; t=1797440646;
+	bh=//27iA3eFLoPhbcFuk4qeYbkVWNu5+BU6nS9PqdYhAI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qclTPuE2G2f3EUIXo5yH7I02zX5aCfYoZWl+Z9fGoblclsqrhFaVtipx4EkL86fVW
-	 ZXsEMIgBFRu+V+xo/3f53R+z4PXeZoL3ARMQ8K+FWQVdrKt6TgHMhnmRA5h3lnutiP
-	 15UklubWO9fzdKe8i4Tg4UKjNsRK0Hba2fTMRJl4=
+	b=LYivCdU1fyQYHOz1gk2HlHBrCqGdIeHDKZzmKksHUO0IlrEcyrCOHNseLj9fsT+Ye
+	 NvMpsbiOgBkSBpdjOeLEnU4xhDyjtCGJsWcuR2J4jYSbXmZGW6a386P4xHir87i5/Y
+	 uezek9uYuxDhaSMaOIiOgOqmQpvd+G28TmFlp0aQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tao Zou <zoutao@linux.alibaba.com>,
-	Bodo Stroesser <bostroesser@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Changyul Lee <lcy8047@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 102/747] scsi: target: tcmu: Fix inode use-after-free in global data block pool
-Date: Wed, 16 Dec 2026 15:42:52 +0100
-Message-ID: <20261216145308.422949300@linuxfoundation.org>
+Subject: [PATCH 6.12 103/747] slimbus: messaging: hold lock until transaction is completed
+Date: Wed, 16 Dec 2026 15:42:53 +0100
+Message-ID: <20261216145308.447757190@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,64 +68,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tao Zou <zoutao@linux.alibaba.com>
+From: Changyul Lee <lcy8047@gmail.com>
 
-[ Upstream commit bcb67621a580ad3850ed47d953bdd93576e67c11 ]
+[ Upstream commit f71224d54dde7448e81932b0b1d1a054367787b0 ]
 
-tcmu_open() stores the character device inode in udev->inode, but
-tcmu_release() does not clear it.  If tcmu-runner exits while the LIO
-configuration remains, delayed global data-block reclaim can later
-dereference the stale inode in unmap_mapping_range() after the VFS has
-freed it.
+slim_msg_response() releases ctrl->txn_lock right after idr_find()
+and then uses txn. If the request times out in the meantime, it
+returns, and txn is no longer valid.
 
-The open file and its VMAs already keep the inode alive while mappings
-exist, so no additional inode reference is needed.  Protect the pointer
-with cmdr_lock, clear it in tcmu_release(), and skip only the mapping
-invalidation after the final close.  Block reclamation still runs.
+Keep ctrl->txn_lock held until complete() returns, so the timeout
+path in slim_free_txn_tid() waits until slim_msg_response() is done
+with txn. Call idr_remove() directly, since slim_free_txn_tid() takes
+the same lock.
 
-Fixes: b6df4b79a551 ("tcmu: Add global data block pool support")
-Signed-off-by: Tao Zou <zoutao@linux.alibaba.com>
-Reviewed-by: Bodo Stroesser <bostroesser@gmail.com>
-Link: https://patch.msgid.link/20261128132934.11219-2-zoutao@linux.alibaba.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Tested on v7.3 with a delay after idr_find(), in QEMU with KASAN
+and on a DragonBoard 845c. Without this patch, both reproduced the
+use-after-free in slim_msg_response(). With this patch, neither did.
+
+Fixes: afbdcc7c384b ("slimbus: Add messaging APIs to slimbus framework")
+Assisted-by: LLM
+Signed-off-by: Changyul Lee <lcy8047@gmail.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232815.537957-2-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/target/target_core_user.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/slimbus/messaging.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/target/target_core_user.c b/drivers/target/target_core_user.c
-index 6b9adab3d11ee..7c83dec6f3e4a 100644
---- a/drivers/target/target_core_user.c
-+++ b/drivers/target/target_core_user.c
-@@ -1950,7 +1950,9 @@ static int tcmu_open(struct uio_info *info, struct inode *inode)
- 	if (test_and_set_bit(TCMU_DEV_BIT_OPEN, &udev->flags))
- 		return -EBUSY;
+diff --git a/drivers/slimbus/messaging.c b/drivers/slimbus/messaging.c
+index f06c42f4a96b2..6638893ba42b5 100644
+--- a/drivers/slimbus/messaging.c
++++ b/drivers/slimbus/messaging.c
+@@ -29,22 +29,24 @@ void slim_msg_response(struct slim_controller *ctrl, u8 *reply, u8 tid, u8 len)
  
-+	mutex_lock(&udev->cmdr_lock);
- 	udev->inode = inode;
-+	mutex_unlock(&udev->cmdr_lock);
+ 	spin_lock_irqsave(&ctrl->txn_lock, flags);
+ 	txn = idr_find(&ctrl->tid_idr, tid);
+-	spin_unlock_irqrestore(&ctrl->txn_lock, flags);
+-
+-	if (txn == NULL)
++	if (txn == NULL) {
++		spin_unlock_irqrestore(&ctrl->txn_lock, flags);
+ 		return;
++	}
  
- 	pr_debug("open\n");
+ 	msg = txn->msg;
+ 	if (msg == NULL || msg->rbuf == NULL) {
++		spin_unlock_irqrestore(&ctrl->txn_lock, flags);
+ 		dev_err(ctrl->dev, "Got response to invalid TID:%d, len:%d\n",
+ 				tid, len);
+ 		return;
+ 	}
  
-@@ -1991,6 +1993,7 @@ static int tcmu_release(struct uio_info *info, struct inode *inode)
- 	if (freed && list_empty(&udev->tmr_queue))
- 		run_qfull_queue(udev, false);
+-	slim_free_txn_tid(ctrl, txn);
++	idr_remove(&ctrl->tid_idr, txn->tid);
+ 	memcpy(msg->rbuf, reply, len);
+ 	if (txn->comp)
+ 		complete(txn->comp);
++	spin_unlock_irqrestore(&ctrl->txn_lock, flags);
  
-+	udev->inode = NULL;
- 	mutex_unlock(&udev->cmdr_lock);
- 
- 	clear_bit(TCMU_DEV_BIT_OPEN, &udev->flags);
-@@ -3249,7 +3252,9 @@ static void find_free_blocks(void)
- 
- 		/* Here will truncate the data area from off */
- 		off = udev->data_off + (loff_t)start * udev->data_blk_size;
--		unmap_mapping_range(udev->inode->i_mapping, off, 0, 1);
-+		/* All VMAs are closed before the last fput calls tcmu_release(). */
-+		if (udev->inode)
-+			unmap_mapping_range(udev->inode->i_mapping, off, 0, 1);
- 
- 		mutex_unlock(&udev->cmdr_lock);
- 
+ 	/* Remove runtime-pm vote now that response was received for TID txn */
+ 	pm_runtime_mark_last_busy(ctrl->dev);
 -- 
 2.53.0
 
