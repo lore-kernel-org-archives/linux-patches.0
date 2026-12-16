@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438921;
-	b=mE0hOEl+kH4mQYQtLoJCBvqgXRDKnjX3bAGdhWb7PIjAzNqUEMRgQKaROIONkKasdyzE
-	 UbdpVSbZ5RNOouQR3HzxTBY9Z4q0czCpKaIEBbbagHhSHIXQr5W4utaVbZhuKv9dOqIrp
-	 vvItiz32QdF4HAMzU7V4mrefiIu+2Nv4pAvn2rTe31SG4GiNXrbwFuhEdhBBzMonNZ9Uu
-	 upUAFlpuSYD5oDZGdPwn2NnCdLNg3+ejzRok8YZSTC8hVSNAoIYyqrx1LMjlVBbjBP3QU
-	 GY/cuGLStz8xcxrvhwhwEzdQpH8LYnvEGMaJgypbgTVgwOB26gayUGnp7TyQJnTjlzw==
+	t=1797438924;
+	b=rhAvcePrLNeIBOor/JkoMoSPYkSYFn5nkx/kCOyY4WRH8GbXNxEaTtY8J03jYOTYcjOM
+	 5ZFmGV+FkGwxH9ufDWO82pGxxt46W2f4lqlqzBjgq+T5GscTHIZ2K0WJVDv4iiUCvetup
+	 VHltM7QsNri3gdv46fUjOtXpLd9BiBfcK6ViREiqWcOutuFMdyBVTOvAK0kD2n+GYOK00
+	 18ZQ260I95blNZDANkMGjJuflil705oXBbSQCjzFxw4CGQqqxW2rQ8xpTErghne5GxDXM
+	 9jm2ZVvFTES4SBWkrbOOU5kfI6g0ZC/Rrwh4pTkJMyMMCwUyLlkNMfnzl8bR1LC43Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438921;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438924;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c2+y93RK9JSuiWF/WETPWBeVUx4X64BZ5xLzeal9qdU=;
-	b=OVNI3CYCZ3ZTMHzd7RkBzftd4LIj1+D+ns9aZ8N4FRLiBF1eAivMJAeUOHrsfcn8AhtH
-	 Nn4Z/Vtcm3Vve4W/2xL+OyNzYnyvtYgkoEURDYhm9alLrgKGtRBbeMQzUpnBuO4Mz6eOY
-	 IRn5vMBUVsCj+mfjAbhSO88EXEJoqslvmLend0GcbWXbK34cFpwJKboHvdiy4zB/72rMw
-	 Cu5K5KuPWR3II+glPbjsLmUeJA47QAT56SRxuIIErYAZhj2phazdoYDbRk8YXAigLouFK
-	 h4kq6/f2ZcxAaysI1JUHfdTBEDYdlQX9pWa0KRjv8yZOx04BuweWMOxsdFpXuVT4C4g==
+	bh=AFo3v3XUe/qKEEPvOoa/vCnfQlsGSyqNaeKyLYAXz/o=;
+	b=rcJ8edN1QaHFBGCEpJpeyOW92OPF7eOLKXhnJPiZszeWWKB66JFsVgY3ddeO3tjg4oYC
+	 xE98tPh74iiFwt32J/aEaprYy46E32oAE1V4u0d0z78MNgo68VYcyWA+sPdXf/GgQ/9P/
+	 k2xm3MrS/ZT32IQzoIa0sLf+QIRniew3sZFNEcNhoam5MEN8VPkkGAR+VGAS9mtXe1DGy
+	 HeliwSxdMHFupPbXymmIOptwJ9BTO/nxSkUw1cx7zVtHfeqflsTiSi8IaSBqU0VuQVUz0
+	 xkf7p7Xkjf8SfC4Y8W81U/2R4pmkA/yYRg1U4xgtz6a7Ev6+GctkgsCh0ric1DGxEjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0vvqGcA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vDVjad+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 527DC606A32F;
-	Wed, 16 Dec 2026 16:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2353C606A33C;
+	Wed, 16 Dec 2026 16:35:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u0vvqGcA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F6D61F00936;
-	Wed, 16 Dec 2026 16:35:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vDVjad+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 752D41F0156A;
+	Wed, 16 Dec 2026 16:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438921;
-	bh=c2+y93RK9JSuiWF/WETPWBeVUx4X64BZ5xLzeal9qdU=;
+	s=korg; t=1797438924;
+	bh=AFo3v3XUe/qKEEPvOoa/vCnfQlsGSyqNaeKyLYAXz/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u0vvqGcApOjkXLqU6Nljn38WWRdHxt8NrA42tjzlqRJZ+Po21caIpmLVKi/r1uAat
-	 7SweS5CsMrIWky4qZWkLFM7x9rPXW0Z8El7rYgzQWoJbO9sWusDn4t6rnDbloPigS4
-	 8MQnJZZSqvZZXj69fKSKacijaeBkEHpnsi7ixeTM=
+	b=0vDVjad+g7UfiefVy4pefy5TMprSIFABn2j9YafmSC3aAoMj+KBUkNgYVmhjMPY+H
+	 yOLg0HVeFGmstzb7cC4eY6uJEPkR9B/J+syPcCFeCTXANtnVxTuMXzy/3uMRBmZFyO
+	 3Btonc6fRwJTWPY5Aro8VWWSYh0SajyzcrF7ZFGU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Catalin Marinas <catalin.marinas@arm.com>
-Subject: [PATCH 6.18 477/986] arm64: Fix transient negative image size observed by the linker
-Date: Wed, 16 Dec 2026 15:45:36 +0100
-Message-ID: <20261216145340.482841060@linuxfoundation.org>
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH 6.18 478/986] arm64: tegra: Override ethernet FIFO sizes on Tegra194
+Date: Wed, 16 Dec 2026 15:45:37 +0100
+Message-ID: <20261216145340.505473312@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,89 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: Mikko Perttunen <mperttunen@nvidia.com>
 
-commit caf9636865a8d7ca367d119d68459fc20d627077 upstream.
+commit 8ba5d858f3477d70ac5da09b7b887e79f5fa6cea upstream.
 
-LLD occasionally errors out with a mysterious 'assignment to symbol foo
-does not converge', usually with a 16k page size kernel config.
+The eqos ethernet device on Tegra194 has 36KiB of each of RX and TX FIFO
+memory. The hardware registers that report the sizes to the driver only
+work in powers of two, and are rounding up to 64KiB, causing
+intermittent network hangs.
 
-This turns out to be caused by the evaluation of the SPAN_NR_ENTRIES()
-macro using a preliminary value for _end that is below KIMAGE_VADDR,
-resulting in the difference to become negative. Subsequent passes
-usually recover from this, but not always, hence the config-dependent
-error.
+Fix this by overriding the FIFO sizes to 36KiB here in the device tree.
 
-So ensure that SPAN_NR_ENTRIES() returns 1 for spans where the end
-address is smaller than or equal to the start address. This never
-occurs on the linker passes that matter, but prevents the iterative
-algorithm that LLD implements from diverging.
-
-This reverts commit dc0a08394804 ("arm64: Work around convergence
-issue with LLD linker"), which is superseded by this change.
-
-Fixes: dc0a08394804 ("arm64: Work around convergence issue with LLD linker")
-Cc: <stable@vger.kernel.org>
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261129124345.eiR8unSx-lkp@intel.com/
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-Tested-by: Arnd Bergmann <arnd@arndb.de>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Fixes: f89b58ce71a9 ("arm64: tegra: Add ethernet controller on Tegra194")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm64/include/asm/kernel-pgtable.h |   13 +++++++++++--
- arch/arm64/kernel/image-vars.h          |   11 -----------
- 2 files changed, 11 insertions(+), 13 deletions(-)
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/arch/arm64/include/asm/kernel-pgtable.h
-+++ b/arch/arm64/include/asm/kernel-pgtable.h
-@@ -42,8 +42,17 @@
-  */
- #define EXTRA_PAGE	__is_defined(CONFIG_RELOCATABLE)
+--- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+@@ -159,6 +159,9 @@
+ 			iommus = <&smmu TEGRA194_SID_EQOS>;
+ 			status = "disabled";
  
-+/*
-+ * LLD may evaluate SPAN_NR_ENTRIES() before _end has assumed its final value,
-+ * and if the chosen preliminary value happens to be below KIMAGE_VADDR, the
-+ * linker may go off into the weeds due to the negative result, ultimately
-+ * leading to a 'assignment to symbol foo does not converge' error.
-+ *
-+ * Work around this by ensuring that SPAN_NR_ENTRIES() returns '1' in such
-+ * transient cases. The final pass will observe the correct result.
-+ */
- #define SPAN_NR_ENTRIES(vstart, vend, shift) \
--	((((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
-+	((vend) <= (vstart) ? 1 : (((vend) - 1) >> (shift)) - ((vstart) >> (shift)) + 1)
- 
- #define EARLY_ENTRIES(lvl, vstart, vend) \
- 	SPAN_NR_ENTRIES(vstart, vend, SWAPPER_BLOCK_SHIFT + lvl * PTDESC_TABLE_SHIFT)
-@@ -58,7 +67,7 @@
- #define INIT_DIR_SIZE (PAGE_SIZE * (EARLY_PAGES(SWAPPER_PGTABLE_LEVELS, KIMAGE_VADDR, _end, EXTRA_PAGE) \
- 				    + EARLY_SEGMENT_EXTRA_PAGES))
- 
--#define INIT_IDMAP_DIR_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, KIMAGE_VADDR, kimage_limit, 1))
-+#define INIT_IDMAP_DIR_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, KIMAGE_VADDR, _end, 1))
- #define INIT_IDMAP_DIR_SIZE	((INIT_IDMAP_DIR_PAGES + EARLY_IDMAP_EXTRA_PAGES) * PAGE_SIZE)
- 
- #define INIT_IDMAP_FDT_PAGES	(EARLY_PAGES(INIT_IDMAP_PGTABLE_LEVELS, 0UL, UL(MAX_FDT_SIZE), 1) - 1)
---- a/arch/arm64/kernel/image-vars.h
-+++ b/arch/arm64/kernel/image-vars.h
-@@ -147,17 +147,6 @@ KVM_NVHE_ALIAS(kvm_protected_mode_initia
- _kernel_codesize = ABSOLUTE(__inittext_end - _text);
- #endif
- 
--/*
-- * LLD will occasionally error out with a '__init_end does not converge' error
-- * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in a
-- * circular dependency. Counter this by dimensioning the initial IDMAP page
-- * tables based on kimage_limit, which is defined such that its value should
-- * not change as a result of the initdata segment being pushed over a 64k
-- * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that its
-- * value doesn't change by more than 2M between linker passes.
-- */
--kimage_limit = ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
--
- #undef ASSERT
- 
- #endif /* __ARM64_KERNEL_IMAGE_VARS_H */
++			rx-fifo-depth = <36864>;
++			tx-fifo-depth = <36864>;
++
+ 			snps,write-requests = <1>;
+ 			snps,read-requests = <3>;
+ 			snps,burst-map = <0x7>;
 
 
