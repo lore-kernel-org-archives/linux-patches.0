@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437962;
-	b=jXZZQuDSLgFxv54TODgKfl52YaaikpLJZLl9qCD+gaHCgfPFqXVNKKav1VH4SAEFMAmi
-	 2jxoRivW72d17onF2jbc6PlN9YPTm5s6tnQz/PmX0O8nPcpYdtVCaPhdCg2iwJWBCV7pb
-	 SwNufYHisgqNbJ2F7EmEOqETxhcwZCYMj0ynyF8I01goZHARdDyJ1pDMYZKk4HmF8QGrI
-	 jDwwvkoSZ85nbhXpz/cYCulRrlW0Yqqp3rLroqv7lv0RgY864++oHGkBsNYVXZ+G4z9Ng
-	 /zknelHv+e5X9vD8qFL3SnBIguKHpJJEnYmB0+/EJzPddHcoTise4kDXgTXVcHsSAAQ==
+	t=1797437965;
+	b=zIE/BpQngNTHCDKuuwNaSrYTKYDa894TeuF2eP1ZX+XfSZqjGRcuFi/1XMBz9+qguj9v
+	 HyMK4AhvCYWxuRQIYY/bZBgSg3CADZRfx7ivjvQ3wKKDALzUwUKObaHldm6h2Q/YS82kX
+	 NOAqnTRaITsazZ6pggT45HQQXX1n2SU6O2JLCXgRfIbIrvSu7ipemCOPba/pOBLAEZl5r
+	 YEm2xerSvabyEjl0tySaYVjQ75C/8dyCxNY4mDVSG0+90tVooMYqeHcSQpjNSLqTLYVbU
+	 rDH3dReMdLnjanZAtSnZHM2Yj2XbPso6EAnW2VyYklL0lsE2l1slWFvwRrEBH7vIqeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437965;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BSrckW1Bwp7UlosrEuShiaC6DyUHchKZ6GqtoOkCYDA=;
-	b=h8mYRHatwZC6+T2VPJlrM9Hl1lhD+K6+S09ShG6Y5l/WOElMfPZAOYnRWon0O+Kmn7Ee
-	 FXIui3wQQ8JRHCx3R9BjprmS4uxyx8mqwdQ/8VqM8Cz33cxaPvL8pjb+t57VWsVJjpzC6
-	 HSfUsIvKN+2CYuEVYPOLryN5YLCU3hVGBNUUNRTxmeVkh8Xqcjok2MBNS1tLB4eQUDojS
-	 h+XiNm+JXyR7DAFDiYKi73Bspvc0+d1nayXIFUfbqgyXbxT0/Emxwnv9Xvpor0YeyUWB1
-	 QP8So0tHEe2VmWC4cbjsnKW1BjPaJ7C6JYfax2eFqyJXo4t8knENDLxsose7FxTgnfQ==
+	bh=r+D5nb6XjFMOPdnuCzcmvLxFe1fi2mb0DLCRzXi47lU=;
+	b=yT88w6u2MFyAs5TP8ppeBlg+TVSx4SH9kS1emdDxqmERV4YEROF3OZhv+WaQK9AXNONA
+	 aesMf7WPKNYbcTVup+y+y/Cb0v1k7QtcKapk48dGd8PIBx5uLQQF6N7+Z1rbr5WqDIkOu
+	 R6Mtf74Adi1e4TPe6RHL22wk1bVhiMoxFOHQkx58i0M/5O64VWaJsdlzJ/Rc3DpY4WgME
+	 afUEQ2qHu8xRtOj5Z7YOAEHv4tKRpe7pVpF6RIabIs2QDMTwZf9erwb9mdrYAVceOOyEd
+	 pfmxiZnnIJEoWhC+XBnY9t5sR8hYXL6q3Kv0hWkOnfcNH1uKavrU11aW1zA52rPiwOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K3dOZ3fC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FszZdCIP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10FAF606A320;
-	Wed, 16 Dec 2026 16:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E62C6606A338;
+	Wed, 16 Dec 2026 16:19:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K3dOZ3fC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32FA81F01567;
-	Wed, 16 Dec 2026 16:19:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FszZdCIP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C6D01F01562;
+	Wed, 16 Dec 2026 16:19:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437961;
-	bh=BSrckW1Bwp7UlosrEuShiaC6DyUHchKZ6GqtoOkCYDA=;
+	s=korg; t=1797437964;
+	bh=r+D5nb6XjFMOPdnuCzcmvLxFe1fi2mb0DLCRzXi47lU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K3dOZ3fCfclX2Qz11zZzqaYdYRGszDoKoDXw4C8DzNr1qzc8tfgqVaJC5qk2gRRAX
-	 pGW4fi4dxegTi8PsEZ2OX5q4ZG2TC02kawEl+T62xmTLeq9LVwFHoWnboV+6omVrbW
-	 1IMWV/nH5qQnf1gsvey56ZXJrYxNDN7Nir2gyLYw=
+	b=FszZdCIPmzrFR1Qz4qs83N9fanX/YzBlw1AISxk9p2GVEQKOu21QH0ThCr2hyYWCs
+	 BuKvjGfK9NyLDkxAoI8AV+h/VD1V88Gb2hQaC3CUIekzGqdMeiDtfIwBRLJWG2kou3
+	 BArEoGg7MwvAyWEhpRF3tSHXJUgZtpvg5O8E5GJg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+6bf73c6ff8ad908c@bugs.sh,
-	Weiming Shi <bestswngs@gmail.com>,
+	"Kwonyong Lee (Null2Root)" <larips950@gmail.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 171/986] perf: Robustify perf_ctx_{dis,en}able() vs EVENT_FLAGS
-Date: Wed, 16 Dec 2026 15:40:30 +0100
-Message-ID: <20261216145333.631589974@linuxfoundation.org>
+Subject: [PATCH 6.18 172/986] perf: Fix use-after-free read of ctx->task in event_function_call()
+Date: Wed, 16 Dec 2026 15:40:31 +0100
+Message-ID: <20261216145333.653400933@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,116 +68,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiming Shi <bestswngs@gmail.com>
+From: Kwonyong Lee (Null2Root) <larips950@gmail.com>
 
-[ Upstream commit d4cfe088dab780abde3a00e0ae9c34a143aedfda ]
+[ Upstream commit 6f85bca6e8f038ddcd82e79e2b139e35a239446c ]
 
-It is possible for the perf_skip_pmu_ctx() filter conditions to change between
-perf_ctx_{dis,en}able()), causing an imbalance in perf_pmu_{dis,en}able()
-calls.
+event_function_call() loads ctx->task without taking a reference and
+passes the pointer to task_function_call(), which reads task_cpu() of
+it on every round of its retry loop. remote_function() reads it once
+more from the IPI.
 
-Therefore mark the state on disable and keep iterating the same set until enable.
+ctx::mutex, which the callers hold, does not keep that task around.
+perf_event_context_sched_out() hands a context to the next task without
+taking ctx::mutex when the two contexts are clones of each other. The
+task that was loaded then owns the other context, so it can exit, be
+reaped and have its task_struct freed while event_function_call() is
+still using the pointer. The reload of ctx->task under ctx::lock has
+the same problem once the lock is dropped for the "goto again".
 
-[peterz: rewrote everything]
-Fixes: f06cc667f799 ("perf: Optimize perf_cgroup_switch()")
-Reported-by: <co+6bf73c6ff8ad908c@bugs.sh>
-Tested-by: Weiming Shi <bestswngs@gmail.com>
-Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+event_function_call() has used ctx->task this way since it was added,
+and the open-coded loops it replaced did the same.
+
+KASAN reports the stale read:
+
+  BUG: KASAN: slab-use-after-free in event_function_call+0x32f/0x3a0
+  Read of size 4 at addr ffff888103340014 by task poc/62
+
+A second report for the same object comes from remote_function().
+
+The context holds a reference on ctx->task and the pointer only changes
+under ctx::lock. Take a reference under that lock, for the initial load
+as well as for the reload, and drop it after task_function_call().
+
+The problem was found by LLM-based code review and confirmed with a
+KASAN reproducer. Tested with that reproducer on KASAN and on KASAN +
+PROVE_LOCKING kernels: the reports are gone and lockdep stays quiet.
+
+[peterz: cleanup patch]
+Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
+Signed-off-by: Kwonyong Lee (Null2Root) <larips950@gmail.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261208112650.GU2668564@noisy.programming.kicks-ass.net
+Link: https://patch.msgid.link/20261208152038.GT2883950@noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/perf_event.h |  2 ++
- kernel/events/core.c       | 29 ++++++++++++++++++++++++-----
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ kernel/events/core.c | 44 ++++++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index 5fcefc430d61e..6e3db2f37908f 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -973,6 +973,7 @@ struct perf_event_pmu_context {
- 
- 	/* Used to identify the per-cpu perf_event_pmu_context */
- 	unsigned int			embedded : 1;
-+	unsigned int			disabled : 1;
- 
- 	unsigned int			nr_events;
- 	unsigned int			nr_cgroups;
-@@ -1017,6 +1018,7 @@ struct perf_event_context {
- 	 * nr_active, and the list:
- 	 */
- 	raw_spinlock_t			lock;
-+	int				disabled;
- 	/*
- 	 * Protect the list of events.  Locking either mutex or lock
- 	 * is sufficient to ensure the list doesn't change; to change
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 77a72239d9913..3a3d399810147 100644
+index 3a3d399810147..1223a175272a5 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -795,20 +795,28 @@ do {									\
- 	___p;								\
- })
+@@ -331,6 +331,7 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		.func = func,
+ 		.data = data,
+ 	};
++	int ret;
  
--static bool perf_skip_pmu_ctx(struct perf_event_pmu_context *pmu_ctx,
--			      enum event_type_t event_type)
-+static inline bool perf_skip_pmu_ctx(struct perf_event_context *ctx,
-+				     struct perf_event_pmu_context *pmu_ctx,
-+				     enum event_type_t event_type)
- {
-+	if (ctx->disabled) {
-+		WARN_ON_ONCE((ctx->disabled & EVENT_FLAGS) != (event_type & EVENT_FLAGS));
-+		return !pmu_ctx->disabled;
+ 	if (!event->parent) {
+ 		/*
+@@ -350,28 +351,31 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		return;
+ 
+ again:
+-	if (!task_function_call(task, event_function, &efs))
+-		return;
++	scoped_guard (irq) {
++		cpuctx = this_cpu_ptr(&perf_cpu_context);
++		guard(perf_ctx_lock)(cpuctx, ctx);
++		/*
++		 * Reload the task pointer, it might have been changed by
++		 * a concurrent perf_event_context_sched_out().
++		 */
++		task = ctx->task;
++		if (task == TASK_TOMBSTONE)
++			return;
++		if (ctx->is_active) {
++			/*
++			 * event_function() will double-check/validate
++			 * the task <-> ctx relation.
++			 */
++			get_task_struct(task);
++			break;
++		}
++		return func(event, NULL, ctx, data);
 +	}
-+
- 	if ((event_type & EVENT_CGROUP) && !pmu_ctx->nr_cgroups)
- 		return true;
-+
- 	if ((event_type & EVENT_GUEST) &&
- 	    !(pmu_ctx->pmu->capabilities & PERF_PMU_CAP_MEDIATED_VPMU))
- 		return true;
-+
- 	return false;
+ 
+-	local_irq_disable();
+-	cpuctx = this_cpu_ptr(&perf_cpu_context);
+-	perf_ctx_lock(cpuctx, ctx);
+-	/*
+-	 * Reload the task pointer, it might have been changed by
+-	 * a concurrent perf_event_context_sched_out().
+-	 */
+-	task = ctx->task;
+-	if (task == TASK_TOMBSTONE)
+-		goto unlock;
+-	if (ctx->is_active) {
+-		perf_ctx_unlock(cpuctx, ctx);
+-		local_irq_enable();
++	ret = task_function_call(task, event_function, &efs);
++	put_task_struct(task);
++	if (ret)
+ 		goto again;
+-	}
+-	func(event, NULL, ctx, data);
+-unlock:
+-	perf_ctx_unlock(cpuctx, ctx);
+-	local_irq_enable();
  }
  
- #define for_each_epc(_epc, _ctx, _pmu, _event_type)			\
- 	list_for_each_entry(_epc, &((_ctx)->pmu_ctx_list), pmu_ctx_entry) \
--		if (perf_skip_pmu_ctx(_epc, _event_type))		\
-+		if (perf_skip_pmu_ctx(_ctx, _epc, _event_type))		\
- 			continue;					\
- 		else if (_pmu && _epc->pmu != _pmu)			\
- 			continue;					\
-@@ -819,8 +827,15 @@ static void perf_ctx_disable(struct perf_event_context *ctx,
- {
- 	struct perf_event_pmu_context *pmu_ctx;
- 
--	for_each_epc(pmu_ctx, ctx, NULL, event_type)
-+	WARN_ON_ONCE(ctx->disabled);
-+
-+	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
-+		WARN_ON_ONCE(pmu_ctx->disabled);
-+		pmu_ctx->disabled = 1;
- 		perf_pmu_disable(pmu_ctx->pmu);
-+	}
-+
-+	ctx->disabled = EVENT_ALL | (event_type & EVENT_FLAGS);
- }
- 
- static void perf_ctx_enable(struct perf_event_context *ctx,
-@@ -828,8 +843,12 @@ static void perf_ctx_enable(struct perf_event_context *ctx,
- {
- 	struct perf_event_pmu_context *pmu_ctx;
- 
--	for_each_epc(pmu_ctx, ctx, NULL, event_type)
-+	for_each_epc(pmu_ctx, ctx, NULL, event_type) {
-+		pmu_ctx->disabled = 0;
- 		perf_pmu_enable(pmu_ctx->pmu);
-+	}
-+
-+	ctx->disabled = 0;
- }
- 
- static void ctx_sched_out(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type);
+ /*
 -- 
 2.53.0
 
