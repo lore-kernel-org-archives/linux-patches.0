@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445202;
-	b=tpJMMIHQYu+Jf1Rz1EkEDXajgfAF8xgR+w0N3acXoA/cvKWBfKnHI8NvQbtqj/4qkdGx
-	 Ijj5yA95fc/jYbIc94LU6DSSMCD373Lhiy6mBKRhAvJyvG379lOAmEAR//uSPXJYVb2PM
-	 m+XjkPACQUCu0ehU2QH9jbB7GbdmEqvZhhfKBYP69eQylSHeMg2AKXLr8kfEPUQcrJ/1M
-	 WI+ZRplNEk9YTRN79swit8oJJZAYiywp+RhGHzmLsOCV2zvi4RGvQqlYzzLs2g2Dlc3dw
-	 A4LEh+Armbm2lbNFzNiFnbu6fYemEY41NJeX6f5mmMW3fq8FFutGQlGlmXs5DVGO0pw==
+	t=1797445205;
+	b=5eKmcNZolEF0Pj5dvWPSYmi7uelWImJAHotLPTIl++jBdNWu4GUCD62qBdv4kHBQ7oev
+	 WSj7fSr7iIDGg6+v/K+qvVWgj3gmAEtRJCZSFw0oNa/0y5o8i6EBi/XrWLmeyMac+e857
+	 HmL9IKCQGNNhz76W9asEA5ZTIEXTHPNK1mLvWdamWpCUR8b46oH3AKBhZVPk0WB4hM7VF
+	 95+fhaO5bSRHAS+trp5+xS2Ajp+5NddDHOvHrxtAUhD5HRMbYSeZupS+XaR+TrThjuxgt
+	 Jvs9xCaH+qjetgsMg5jFFKSOevyCW5VqcuQboEp1my1JjGdylaaL2PrYG0H2pvVO3CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445205;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c2U52eZ0URl1V706ULSSVTHv+6I8aVHikPzh9P1WQZY=;
-	b=g0yWwlasy1Yx2fZhioMgmOd8eTj2FrV5cbICtiIfoDl1JB8C2e1NR2YaFCKflIjnOFqd
-	 LrWlcefiPkYaDK531KTZdE8jHCLrZDqDaDu4Qj9LGrWD7n9FcZqp8LxPmqhDa0zuLbJmN
-	 29Q9SzlVVEpjTOx8PAjTkln5WCI5Hv4yBxoJNa8I1zWw1JIuCjIII0zkqOR1AXa9HH7W/
-	 s368118PiDbU9H7bMn71GP6Um38542qphiXR5qlyXWqIzzSu9L7rZ/KGoP4TP/9BDXrGC
-	 P0vgA3yFnDFlQgCNL2x/Gb2PR1ZIdhZQgYsbGj6MUd2wQYSwFXduIs9/AQTJ3Pg6m6Q==
+	bh=gc60D+4cmKFaAtyCwjIcyAp64EkQINVsdMxtMMF7xfY=;
+	b=oADkXrfFCbEr7D1bss9B1Wa2VQSmVSog4hZg3Eu0ZL9nNtL3SW8nmPIVsAAujHVp8K4x
+	 7n3+/FR4K53Qazxi6KP1L/CxGisTdb9d3j6ZqJMisgjFFFQ+vp+KP8wpj/KDKKAKwhcE9
+	 +RZ6ll/qjSYTiY5BV2IwLfjcBbDDVOyCxfipu5sh38wcoqGUGiUdzLowRDceVF/CV//tC
+	 uuGBn0K4ZXEAA3IaLySjBJfwF/355Ar12MOEpRtiNA3iPCxL2upSaTTpUSC3GjAKksaQR
+	 e0pVABLRrHDfbN8KoLpKtHlUXljZUh492NvVWzoAPGgcYcYeOeASZ8wE0ZNSGC8SUCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1wMTBjao;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RF8a1des;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC47D606A321;
-	Wed, 16 Dec 2026 18:20:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F79F606A31D;
+	Wed, 16 Dec 2026 18:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1wMTBjao
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CAFA1F00936;
-	Wed, 16 Dec 2026 18:20:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RF8a1des
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2F071F01562;
+	Wed, 16 Dec 2026 18:20:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445202;
-	bh=c2U52eZ0URl1V706ULSSVTHv+6I8aVHikPzh9P1WQZY=;
+	s=korg; t=1797445205;
+	bh=gc60D+4cmKFaAtyCwjIcyAp64EkQINVsdMxtMMF7xfY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1wMTBjaoFq57JQHsv/KvfNNn71oaUSFXMT8AsAyNqRnUCjgxXXpm16Sh3SykeOC9W
-	 L7fU5fIMgnB6ua01mXxtqIQAVInAgSzKkxMtw/b0S7kBtX1i2IOTxEt95qIYvQRQrB
-	 zE7ufnVeZwhqzPvNoLIASkLCX+mafBYRDmSYUbuc=
+	b=RF8a1desjIngA/nD4mHEQ/5GhgP/bzhHvt3BdX1OuJLemlG7biyoMhdYs2MdVwjLB
+	 N7iIbFXQKIk4DBMZjqMywTebevwmvbzdFRIC7NJFYfT4ScnAXoANSzj24F5xBGcjL9
+	 ja1HrgpVtKxD2a3Bsu2/EyQwzlmFBUyomwNwgFuE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Manuel Knitza <manuel.knitza@googlemail.com>,
+	stable <stable@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 377/540] mptcp: push queued data on subflows falling back at the handshake
-Date: Wed, 16 Dec 2026 15:50:34 +0100
-Message-ID: <20261216145256.735811180@linuxfoundation.org>
+Subject: [PATCH 6.1 378/540] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
+Date: Wed, 16 Dec 2026 15:50:35 +0100
+Message-ID: <20261216145256.760549350@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,87 +69,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-[ Upstream commit 595b7d49d4f1295a2be554d1048d6b5cff8d81a4 ]
+[ Upstream commit b0baaf6cbb16bc773d0c76916aac17c44a6cd557 ]
 
-With TCP Fast Open, the data written by an MPTCP server before the 3rd
-ACK is not sent when this ACK arrives without MPTCP options, but only
-when another event triggers a push, e.g. new data from the peer.
+On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
+or extra DisplayPort and Thunderbolt alternate mode entries with
+conflicting and malformed VDOs when querying alternate mode details.
+This causes the kernel to retain an invalid VDO descriptor, breaking
+DisplayPort Alternate Mode functionality during hotplug events.
 
-The previous commit pushes this data when the third ACK, with the
-MP_CAPABLE option, makes a passive TFO subflow fully established. If
-this ACK has no MPTCP options, e.g. because a middlebox removed them,
-check_fully_established() falls back to TCP, and returns before this
-push. The fallback case of mptcp_incoming_options(), which pushes the
-pending data, is only reached with the next packets.
+Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
+feature flag in a DMI quirk matching Dell XPS platforms so that the
+driver does not attempt to register alternate modes on these systems.
 
-The fix used here is to push the pending data after this fallback too.
-Not only for the passive TFO subflows: data can also be pending on the
-client side, when the first ACK from the server has no MPTCP options,
-e.g. if the window announced by the SYN+ACK was too small for it. Same
-here, this data was then only sent when another event triggered a push.
-
-This issue has been found by an AI code review agent (Clashiko), while
-reviewing an earlier version of the previous commit. It has been
-reproduced with a new Packetdrill test, where the MPTCP options are
-removed from the third ACK. Without this patch, and before the earlier
-commit "mptcp: arm the rtx timer if a push leaves data behind", this
-data was not sent:
-
-  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: Timed out waiting for packet
-
-Since this earlier commit, this data is sent, but only when the MPTCP
-retransmission timer fires, here after one second, as the test increases
-its interval:
-
-  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: timing error: expected outbound packet at 0.235869 sec but happened at 1.144189 sec; tolerance 0.100000 sec
-
-The client side case has been reported by Sashiko, while reviewing an
-earlier version of this commit, and confirmed with another new
-Packetdrill test, where the client writes more data than the window of
-the SYN+ACK, before an ACK without MPTCP options. Without this patch:
-
-  v1_connect_fallback_pending_data.pkt:30: error handling packet: timing error: expected outbound packet at 0.251394 sec but happened at 1.195904 sec; tolerance 0.100000 sec
-
-Two Fixes tags: the passive TFO case comes from the first commit, and
-the client side one from the second one.
-
-Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
-Fixes: 6f8a612a33e4 ("mptcp: keep track of advertised windows right edge")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-5-bf7656de653e@kernel.org
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ sashal: Added the missing local sk pointer by casting msk to struct sock * in check_fully_established(). ]
+Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
+Cc: stable <stable@kernel.org>
+Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
+Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
+Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Moved capability response handling into ucsi_acpi_read() because the sync_control callback is unavailable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/options.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/usb/typec/ucsi/ucsi_acpi.c | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/net/mptcp/options.c b/net/mptcp/options.c
-index 42201b35cbf60..bf74309cbef3e 100644
---- a/net/mptcp/options.c
-+++ b/net/mptcp/options.c
-@@ -1015,6 +1015,8 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
- 				    struct sk_buff *skb,
- 				    struct mptcp_options_received *mp_opt)
- {
-+	struct sock *sk = (struct sock *)msk;
+diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
+index 47630be780ebb..9014b02bf0ebe 100644
+--- a/drivers/usb/typec/ucsi/ucsi_acpi.c
++++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
+@@ -46,6 +46,17 @@ static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
+ 	return 0;
+ }
+ 
++static const struct dmi_system_id ucsi_dell_xps[] = {
++	{
++		.ident = "Dell XPS",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
++			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
++		},
++	},
++	{ }
++};
 +
- 	/* here we can process OoO, in-window pkts, only in-sequence 4th ack
- 	 * will make the subflow fully established
- 	 */
-@@ -1064,6 +1066,10 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
- 		if (!mptcp_try_fallback(ssk))
- 			goto reset;
- 		pr_fallback(msk);
-+		/* this ACK will not reach the fallback path: push from here */
-+		mptcp_data_lock(sk);
-+		__mptcp_check_push(sk, ssk);
-+		mptcp_data_unlock(sk);
- 		return false;
- 	}
+ static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
+ 			  void *val, size_t val_len)
+ {
+@@ -58,6 +69,19 @@ static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
+ 
+ 	memcpy(val, ua->base + offset, val_len);
+ 
++	if (offset == UCSI_MESSAGE_IN &&
++	    UCSI_COMMAND(ua->cmd) == UCSI_GET_CAPABILITY &&
++	    val_len >= sizeof(struct ucsi_capability) &&
++	    dmi_first_match(ucsi_dell_xps)) {
++		struct ucsi_capability *cap = val;
++
++		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
++			dev_warn(ucsi->dev,
++				 "Firmware bug: broken altmode details reporting, disabling\n");
++			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
++		}
++	}
++
+ 	return 0;
+ }
  
 -- 
 2.53.0
