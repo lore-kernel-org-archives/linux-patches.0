@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438189;
-	b=A6NheJ9HlPj3efEuwQY39uD5an3u9TjZCw+NrdP8I9alSfTxGb6qaIlWmCIaYda2F0lk
-	 YwbMfx5yzGWLzB77JTdJ4SFh017jadW6jUc7U6FgA4+6s1XIHN8rpAYPVUi0fOdb18tbs
-	 nCY3YKCMpuPPkEM42FoEIMwPhj1NbgV1W2AsteoqSi4MvhblhLqiXYOLsHYoQQgdzK0/v
-	 n3S9xBulBtR/ojDLs2ucF3H5ZuAfuaaYZFgpduZjLxUUhTJOiCjj4I17UlYfm27X5HGaF
-	 PCUHSCrC02LhyeLQR3cOXugARyRkZIuXh5N8j9qPCgz+9WKcIqo7WU3xqUK2GXdl1JQ==
+	t=1797438192;
+	b=lgA/mdfb7tbzLE+fXhstncdlJiEQ9tVXYDCqSrq2dl/Q4Pu5W0BuzFKfFxPlYwnAIt5Y
+	 hoIW0X1Lq3gbdQpe6QR57xCLu1noS8P4QP/Z4/nX5T1B0pSZiTlwEvbW/QKmaDdImqAUl
+	 BJJy3JFOwVLvhSP+2TvDwg0JwVUcvcJMJLM7tvGN5Z7ybCG8e4r8dAPWbezUBgpmaPZfa
+	 VYhlbGj1yzC8EbMKvimdB4IGe3cKSBYcDHHDmONyMmDNDtfqfOJgCIytYr3AgNq9BDFIh
+	 /VmPcmsazpnk0WuKNbgowqGn/56BkQpT44boQJoFKHMasic6gvTw8FfyodILW+Eu4xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438192;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GWOV8SGUXes0r3EZipsbuQctVMdY5HNNGVBHtFbj4co=;
-	b=Q87JUkEQxDsuzsxnlH6U+Ltf8ae8FTDHx8d6iqEvZX2fZJLAFp5UHkRA2+of6z/HpinR
-	 7v/7whaEAZaSbGkZ3N+rK8QHnO88Py+JHCMR2PSFZHhQfq/oeL9mYDNkKkh4tms1Rkb/i
-	 XTBVVCTxHZSJW8z3CLAOfCHcxKPzkf/3WQn9canmEkfp1WWxaluXS6aseMlYr/y/cOuII
-	 URx7FF+QFPDdH/geGMCeT24JVT18Q7z3yCtDdHd9Jjdr6LumSh+EJggNHZQJLVPnWpdeA
-	 pGpPd+7PNo6IWQsK0Mnhshul87q80O6HfyEDmmr+hIvOPwGWnGrgHZT1ZVZC2o/2LGw==
+	bh=0SHR2UAH14ltJfAqonUj2RfzPT1Enoee/ZlBXT207Gs=;
+	b=UqC7aoeKxf9xc+uW4fc4Koc5sMaNMRDvzn+aVbuMRLHZh5Pc1l7wRyi7tP6uZRqc+DRv
+	 NUmpshLwdP8xCkJ0m8IHpoVeLNgo3bknOUTZMgbm1NnceEFeT++7AJoixZR1eKTo2IGyd
+	 jYabPj2YljaWPAOGdsJ3V992Yv7jKIOew3bHnvRG7QfnamKZyD4DWj93LKVkmlE22Raj6
+	 p4OZVv4fRLNi5qckOTyCjRRgRRF0S3PfN2sc9De/jQKxLBvTL2E7wuQRjwWOeRz92KBzJ
+	 JPieXkaAZNhBf8P0jmRiDnSKRGedcVQDEBleSo5aJOxEZrwzT7QF8UMTWnirsi9bmEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M6bbAbaS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LdwTDbIF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D2A9606A31D;
-	Wed, 16 Dec 2026 16:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33273606A31D;
+	Wed, 16 Dec 2026 16:23:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M6bbAbaS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE8B41F00936;
-	Wed, 16 Dec 2026 16:23:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LdwTDbIF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 841911F00936;
+	Wed, 16 Dec 2026 16:23:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438189;
-	bh=GWOV8SGUXes0r3EZipsbuQctVMdY5HNNGVBHtFbj4co=;
+	s=korg; t=1797438192;
+	bh=0SHR2UAH14ltJfAqonUj2RfzPT1Enoee/ZlBXT207Gs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M6bbAbaShqphCCn54C3oS1MpF7ckHu80qRkEO2Ma6xjT50Qjy0zrREBhAQTOKibq1
-	 QlDHJQU+hjrsHkbIl3T5H8Um7Tjatj9eDBtFoJGAATDBorDfbTqfHqEjXi2TvTLiCy
-	 BKDGRTQytes2o9kT4ZOblrSoO7rIueJqZ8VimI20=
+	b=LdwTDbIFwuM8YUi2Xw8VXLIw2Sxacxnn4lMWhn6MZxxLEXM7fAz+a7Zvvv0pI9OCn
+	 0qttVstUSXOWXfmPmiArSQWjYIIr3zhHmeB5ofx8yxhmrJzAgqKu/WR8oZokKwB/az
+	 xHZs5GFn+8Vn/pNX8vZTK+xxp9oBpRC9xG8KJXWQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Clark <james.clark@linaro.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jakub Brnak <jbrnak@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Leo Yan <leo.yan@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 227/986] perf test probe_vfs_getname: Fix missing debuginfo detection
-Date: Wed, 16 Dec 2026 15:41:26 +0100
-Message-ID: <20261216145334.884633513@linuxfoundation.org>
+Subject: [PATCH 6.18 254/986] ipvs: update flags and seqs in backup server under lock
+Date: Wed, 16 Dec 2026 15:41:53 +0100
+Message-ID: <20261216145335.486950300@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -78,83 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Clark <james.clark@linaro.org>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 8e2287c5df7417a93457548087f45aa11dc2a140 ]
+[ Upstream commit f3aff3d80b5793dbec1ad4081e2f3bb40aff5fd3 ]
 
-skip_if_no_debuginfo() looks for the errors that 'perf probe' prints when
-there is no debuginfo in the output of add_probe_vfs_getname(). But since
-commit 92b664dcefab ("perf test probe_vfs_getname: Skip if no suitable
-line detected"), add_probe_vfs_getname() returns early without adding a
-probe if 'perf probe -L' doesn't find the line, which is also what
-happens when there is no debuginfo. The error from 'perf probe -L' is
-discarded, so the debuginfo errors are never found.
+Sashiko reports that we modify the conn flags and seq values in
+the backup server without holding cp->lock. The same is true for
+other fields such as state, old_state and timeout which are
+modified by protocols under lock.
 
-This causes the debuginfo dependent subtests of the
-"perftool-testsuite_probe" test to fail instead of being skipped on
-kernels without debuginfo, because test_adding_kernel.sh calls
-skip_if_no_debuginfo() unconditionally. The other users only call it
-when add_probe_vfs_getname() returns 1, so they aren't affected.
+Extend the locked region in ip_vs_proc_conn() to update the
+fields atomically.
 
-Fix it by doing a dry run of a probe that needs debuginfo instead. This
-works without libdw too, where 'perf probe -L' isn't available, and also
-avoids adding a real probe just to check for debuginfo. This fixes the
-"perftool-testsuite_probe" test:
-
-  $ sudo perf test -vvv "perftool-testsuite_probe"
-  ...
-  -- [ FAIL ] -- perf_probe :: test_adding_kernel :: listing added probe :: perf probe -l (output regexp parsing)
-  ...
-  -- [ FAIL ] -- perf_probe :: test_adding_kernel :: wildcard adding support (command exitcode + output regexp parsing)
-  ...
-  -- [ FAIL ] -- perf_probe :: test_adding_kernel :: non-existing variable (output regexp parsing)
-  ...
-  ## [ FAIL ] ## perf_probe :: test_adding_kernel SUMMARY :: 3 failures found
-  ...
-  189: perftool-testsuite_probe : FAILED!
-
-Fixes: 92b664dcefab71f4 ("perf test probe_vfs_getname: Skip if no suitable line detected")
-Signed-off-by: James Clark <james.clark@linaro.org>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jakub Brnak <jbrnak@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Leo Yan <leo.yan@arm.com>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-[ Added a shellcheck disable for add_probe_vfs_getname()'s now unused -v argument ]
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/shell/lib/probe_vfs_getname.sh | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ net/netfilter/ipvs/ip_vs_sync.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/tools/perf/tests/shell/lib/probe_vfs_getname.sh b/tools/perf/tests/shell/lib/probe_vfs_getname.sh
-index 57a59ae7d4ae3..c7fee1f74bee1 100644
---- a/tools/perf/tests/shell/lib/probe_vfs_getname.sh
-+++ b/tools/perf/tests/shell/lib/probe_vfs_getname.sh
-@@ -27,6 +27,7 @@ cleanup_probe_vfs_getname() {
- trap cleanup_probe_vfs_getname exit
- trap 'exit 1' term int
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index 4fa74d4fa0461..3110f3e2e2c08 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -868,6 +868,7 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 			    unsigned long timeout, __u32 fwmark,
+ 			    struct ip_vs_sync_conn_options *opt)
+ {
++	struct ip_vs_conn *cp_new = NULL;
+ 	struct ip_vs_dest *dest;
+ 	struct ip_vs_conn *cp;
  
-+# shellcheck disable=SC2120 # -v is for manual runs
- add_probe_vfs_getname() {
- 	add_probe_verbose=$1
- 	if [ $had_vfs_getname -eq 1 ] ; then
-@@ -64,7 +65,11 @@ add_probe_vfs_getname() {
- }
+@@ -928,9 +929,6 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		flags &= IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		flags |= cp->flags & ~IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		cp->flags = flags;
+-		spin_unlock_bh(&cp->lock);
+-		if (!dest)
+-			ip_vs_try_bind_dest(cp);
+ 	} else {
+ 		/*
+ 		 * Find the appropriate destination for the connection.
+@@ -957,6 +955,8 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		}
+ 		if (!(flags & IP_VS_CONN_F_TEMPLATE))
+ 			kfree(param->pe_data);
++		cp_new = cp;
++		spin_lock_bh(&cp->lock);
+ 	}
  
- skip_if_no_debuginfo() {
--	add_probe_vfs_getname -v 2>&1 | grep -E -q "^(Failed to find the path for the kernel|Debuginfo-analysis is not supported)|(file has no debug information)" && return 2
-+	# Dry run a probe that needs debuginfo.
-+	perf probe -n -v 'getname_flags $params' 2>&1 | grep -q \
-+		-e "^Failed to find the path for the kernel" \
-+		-e "^Debuginfo-analysis is not supported" \
-+		-e "file has no debug information" && return 2
- 	return 1
+ 	if (opt) {
+@@ -988,6 +988,9 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		else
+ 			cp->timeout = (3*60*HZ);
+ 	}
++	spin_unlock_bh(&cp->lock);
++	if (!dest && !cp_new)
++		ip_vs_try_bind_dest(cp);
+ 	ip_vs_conn_put(cp);
  }
  
 -- 
