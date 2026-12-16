@@ -1,93 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444243;
-	b=dLs9SdG0GOhIVhJh/22sZsTp+BITl+0+znLctJxli1SnWPjGb+mgY8cOk4RIJffUFiEH
-	 BCb9tU2cvzwrMQ3/YaegIEYyVzBywnFJuLc/7zFjWfZxKEdGqxz1urED5aNOhdvlczFe0
-	 OsafVTx2vgdtZJFhbJNhf09HUbXWfi3rTts3bZNCuRBsXTmiaPY+azbXOmWPnTxy4LzlP
-	 OxoWHTaK01PSvORJ+EBpiH8BHiLgTvs/04g/trQBOHOfRhSdpVND9Y+zz7PYWimV8bAYC
-	 V3JqGQfZ2QgLJkjKb4M6W+asCPZ2MjOTJBPjsYiX15te2Lzgy2Q3aW6DJzltj1jQoTg==
+	t=1797444245;
+	b=RCKHIWes9gPPicdKmQ9Kz1NjYCJl8BthRKu/YigV0h7xdTEpltMTHTsK3NawWZKkQ4M0
+	 ZXlpu2D7TISQV2sDL1NVMtxHg9Hu3Kh6YGDQkPxkRGD479UlXVdy+tGU72cVjDvnHQ9pl
+	 K94TbuJBM2dCmZsW3d+iV/fQ0sLVcqG2JVT31ez8U8kN27DVGIVwae5oOG4XeItUZqnf0
+	 ZDCrfJVG9zcKG/k18cUtGtfO87jcfh3Xni+fNL6y0ttQHwd4fZvVaNTssRrd7hMROpaxH
+	 zhmudOMbzxHVhUnoNa6i/KiKCW0oGuF3Moehlu801JtbblvYI+XYrfhWqW5K7RBW++A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444245;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mfQHwFhXNbLElWLhO7W7w00Lg9EATA3SYCArBhWgKgc=;
-	b=hsM6KT6nGBanfcxwo3G4XHCM8KP6m74q7uR2dqP5GUNaqaFxCFwztYGMz8S+ou18ov1s
-	 idGRRNeOucrMofccGTm/ywa3x8GggmswEmBYsSJ6p2IDWNA/KtUL8ERwYpHSgZp/SyZF+
-	 /0iDhX05zIh8mQRpKIKgNcm1VRXSJT1xSBBZrsY95M3q69VNStWBq1epN8oeVJyXD6I4x
-	 Mc6IHtd7iaMUhjiUtsvzkPU/DZyMpMrxpRWloIBdir0n+uqZPQXsubU1sxnISZUwKvIe5
-	 8b4l/mw3bfvMnMZDeWFLA78ELo+95JqdqZqcfTOD047UU4LgJTIzNSLI2DbskqBgNeQ==
+	bh=5bimV9w0U6tYBWWdRJPWwhglqkeAeKrKQYmp8+IcZo0=;
+	b=gq5cppTRMXoY+RwyIdpr7oxT7/nWVK3ok5ZK+2oOfAlKUhY0pEfiEYw83uwCA5t2Sr5E
+	 hwN+VcRqYSmZZyvzR6wwTnNCKjhe4oI/6tB0DrGmPYO9U9Mm+NlA/E9YoFKsRtLaSsItB
+	 kYGfJbDzRhPCLy872fjr7y0vxgLLr8oMiDVpX5kWINSC5I7HBR3vtTACGHi2YnpZY+9Mi
+	 4cUJi9U5+S4TnGTsrJ22QHfxdCpq/Xp9MimxOxaG7Far0/gnO/DtXRcbHcZGdtrvDt/N8
+	 VxYGH4/qDtEFAwBX12dSfOginD9ct4ksp4RbjANrTJx2nbEZ3wG+dKviwk8790gfG4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cW/7Rnp7";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u1DeCHFp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2751F60A2639;
-	Wed, 16 Dec 2026 18:04:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B84F606A695;
+	Wed, 16 Dec 2026 18:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cW/7Rnp7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1618A1F01565;
-	Wed, 16 Dec 2026 18:04:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u1DeCHFp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0BA91F00936;
+	Wed, 16 Dec 2026 18:04:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444242;
-	bh=mfQHwFhXNbLElWLhO7W7w00Lg9EATA3SYCArBhWgKgc=;
+	s=korg; t=1797444245;
+	bh=5bimV9w0U6tYBWWdRJPWwhglqkeAeKrKQYmp8+IcZo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cW/7Rnp7zeBhrCLd+Gqt4rVhnRE5TcHg6jbuPAiYo6UbcgBrhADsiXkee9tauNYqB
-	 I6/1N9dKnxYx3amsrVaILFmLIMVLiGzUIrku7ssDNNDD+JQlhyrXm7+XTbD1bll6nn
-	 3zlRTPyRNzh3irLogfbUx+9O+oZyYoecqeHJqjX4=
+	b=u1DeCHFp/0LH695KQWpRNol/tvjEYG2XEiKk8Esq5VEy0gNBpkzveyr4862y9HlRM
+	 jE5dsP0neWB1zAexZRbdWv4jY49ZNBscb2ehMAl3br1lMcE4KaxP5wFSbxcYqMZly6
+	 sQuyniuKXBYPGuYxMGyjwQ9JptahZ5UMWzba36rs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Andy Whitcroft <apw@canonical.com>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Rik van Riel <riel@surriel.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Peter Xu <peterx@redhat.com>,
-	Breno Leitao <leitao@debian.org>,
-	Will Deacon <will@kernel.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Chris Mason <mason@kernel.org>,
-	luojiajun <luojiajun3@huawei.com>,
-	Ackerley Tng <ackerleytng@google.com>,
+	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 003/540] hugetlbfs: fix unmapping folios from private VMAs
-Date: Wed, 16 Dec 2026 15:44:20 +0100
-Message-ID: <20261216145246.190892160@linuxfoundation.org>
+Subject: [PATCH 6.1 037/540] wifi: iwlwifi: mvm: validate sta_id in BA window status notif
+Date: Wed, 16 Dec 2026 15:44:54 +0100
+Message-ID: <20261216145247.229691185@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -109,129 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit da48afefa78d358da74e7cef435e18c28451277a ]
+commit 6aa77efaea9efea92e3090c35ad348fd759a3cf3 upstream.
+BA_WINDOW_STATUS_NOTIFICATION_ID extracts a 5-bit sta_id from the
+firmware notification and uses it to index fw_id_to_mac_id[] without
+bounds checking. Validate sta_id before array access to prevent
+out-of-bounds indexing.
 
-hugetlb_unmap_file_folio() assumes vm_private_data points to a struct
-hugetlb_vma_lock when hugetlb_vma_trylock_write() fails. Since hugetlb VMA
-locking was extended to private VMAs, this can also happen when
-vm_private_data contains a resv_map pointer; treating it as a
-hugetlb_vma_lock corrupts memory and can cause crashes or hangs.
-
-Only take the VMA lock when a shareable lock exists, as additional locking
-is only needed for PMD table sharing. The fault mutex and i_mmap_rwsem
-already provide the required protection for private VMAs.
-
-Fix generated by an LLM and sent by Josef Bacik in private.
-
-[david@kernel.org: simplify description and comment]
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
-Fixes: bf4916922c60 ("hugetlbfs: extend hugetlb_vma_lock to private VMAs")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Daehyeon Ko <4ncienth@gmail.com>
-  Link: https://lore.kernel.org/20261116-fixes_hugetlb-v2-7-4dd9e94ea9ac@kernel.org
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490430300.482102.17633361840450824485.b4-reply@b4
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Chris Mason <mason@kernel.org>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
-Cc: <stable@vger.kernel.org>
-
- fs/hugetlbfs/inode.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-[ sashal: Used vma->vm_start + v_start as the unmap address because v_start is a VMA-relative offset. ]
+Assisted-by: GitHubCopilot:gpt-5.3-codex
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Link: https://patch.msgid.link/20260714141909.2e97f337f3cb.Ic3f0f404082ccdea13809a3c0b70e0f5417e1037@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+[ adapted to 6.1.y: use IWL_ERR_LIMIT without IWL_FW_CHECK ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/hugetlbfs/inode.c    | 10 ++++++++++
- include/linux/hugetlb.h |  1 +
- mm/hugetlb.c            |  2 +-
- 3 files changed, 12 insertions(+), 1 deletion(-)
+ drivers/net/wireless/intel/iwlwifi/mvm/rx.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/fs/hugetlbfs/inode.c b/fs/hugetlbfs/inode.c
-index a8b19ee582b70..22fcd31c361b2 100644
---- a/fs/hugetlbfs/inode.c
-+++ b/fs/hugetlbfs/inode.c
-@@ -471,6 +471,16 @@ static void hugetlb_unmap_file_folio(struct hstate *h,
- 		if (!hugetlb_vma_maps_page(vma, vma->vm_start + v_start, page))
- 			continue;
- 
-+		/*
-+		 * We only need additional VMA locking here for PMD table
-+		 * sharing, which synchronizes on the shareable lock.
-+		 */
-+		if (!__vma_shareable_lock(vma)) {
-+			unmap_hugepage_range(vma, vma->vm_start + v_start,
-+					     v_end, NULL, ZAP_FLAG_DROP_MARKER);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
+index eee98cebbb46a..cccbb63962181 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
+@@ -1057,6 +1057,12 @@ void iwl_mvm_window_status_notif(struct iwl_mvm *mvm,
+ 		/* get the station */
+ 		sta_id = (ratid & BA_WINDOW_STATUS_STA_ID_MSK)
+ 			 >> BA_WINDOW_STATUS_STA_ID_POS;
++		if (unlikely(sta_id >= mvm->fw->ucode_capa.num_stations)) {
++			IWL_ERR_LIMIT(mvm,
++				      "Invalid sta id (%d) in BA window status notification\n",
++				      sta_id);
 +			continue;
 +		}
-+
- 		if (!hugetlb_vma_trylock_write(vma)) {
- 			vma_lock = vma->vm_private_data;
- 			/*
-diff --git a/include/linux/hugetlb.h b/include/linux/hugetlb.h
-index 86262b82ef8ad..4b451e43f578e 100644
---- a/include/linux/hugetlb.h
-+++ b/include/linux/hugetlb.h
-@@ -912,6 +912,7 @@ static inline bool hugepage_migration_supported(struct hstate *h)
- 	return arch_hugetlb_migration_supported(h);
- }
- 
-+bool __vma_shareable_lock(struct vm_area_struct *vma);
- bool __vma_private_lock(struct vm_area_struct *vma);
- 
- /*
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index be08d19bb632b..82184f16f2931 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -268,7 +268,7 @@ static inline struct hugepage_subpool *subpool_vma(struct vm_area_struct *vma)
- /*
-  * hugetlb vma_lock helper routines
-  */
--static bool __vma_shareable_lock(struct vm_area_struct *vma)
-+bool __vma_shareable_lock(struct vm_area_struct *vma)
- {
- 	return vma->vm_flags & (VM_MAYSHARE | VM_SHARED) &&
- 		vma->vm_private_data;
+ 		sta = rcu_dereference(mvm->fw_id_to_mac_id[sta_id]);
+ 		if (IS_ERR_OR_NULL(sta))
+ 			continue;
 -- 
 2.53.0
 
