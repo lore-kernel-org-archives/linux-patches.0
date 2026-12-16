@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435765;
-	b=p9sKMbYndINWhKEHvL6F3NCV49U3yNVH4EHnzDg8Gz81V7kEl9L3T3yYhfnoEXVzqjnU
-	 chkPnXP/6ZnRz4h81Gz9WkistOXq3WZ97el+q6/mkQShh/amLFGX6UA4MwHofiiLGhXt7
-	 USwvt6J71jn75INJxgMCzS40jNyALg1Qw1AyYTSWYpZav8TMUo7tHbfCGdWE8y8k5T+SP
-	 DP3IA7VZLCXpOEwXrPAHcQ+DYbnBCTz9IIhe06HE5145+R9ne2bIqLQlMnFfpcsENgwOV
-	 F6QjuH3YoTTnf1CWCaeRZn6wTCmtvoL6vkMm1iQ2j2ZfNCCdv0J7jLxSUaqIY3JzMmg==
+	t=1797435768;
+	b=H76cJIQ1+FsUVg9szHhpFhChFc2eFCvzfaJS4JrEAomaqx3hNBJ2N7EU1kqR7y+6TZiL
+	 vrRddmmiV2XLjwN7+ox3b429HBNW5baGYc5+fGDC7eF2FnC3woqTLehxfXLlLfvOQQEjX
+	 wC1jP2dnbmkMHPZAbhx2383+dXdZ249p6l4wTIFxJ7KO5WNf1l/V944iTOJMJpG8+apFU
+	 1DhqpYcY/JS84VbGEYVV+fTKiF8u4b9KZ7BqNFJqnYj0nsWY6zem7JAPw2qOFYAZSta3m
+	 2TgrOwNtP3Hua9Pck6QWyr/QlFiz75YzmQeHkZPCxym74dhavmYmQnyHlqizez6yDXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435768;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CRFXwUKV8RGmdHmSTbJh5Kp43quVMBCMeQJhTQO6vX4=;
-	b=puTRHzZexdli6L864F3pOVy0OeVv67520joMbiwHy5RNseoAF5hQru6XeouP+UBAQQhe
-	 J9rD1cnQI1+J+Upu+7xMcTDLd+bdnMzDUQJLBgBiRNkeSO4yrae7kEEHPzsmA5fn5dfum
-	 TcLo/cVVbP/wVNDpf1IRh46WBLALA/IXZcC2yyWVIdtGvrWJSbaYAYdDVYs+JC/gnICyB
-	 kyAP9zem4BCqrMHLTSDqlhGNW5yGgLCeNB4bmXYMma3hsXAtHitYnQwPlyUP5Vm5ytFUC
-	 XwBb3JQGEcKAElsgiDaEYBw6u6x/rrP001J5ikcosW4lrEFIeuuAHt76ClJd/Ecs9bg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dVkzPAlKr20BZcGAYrHJHv+NBx2gk59/Lrl1d/uEm3U=;
+	b=TnDGT7M+lgF8Tg+Bsmcd8W+Pmf2xr2vuQ+w0VV+dP8ggIkCZ55ASnenyGShx/9fyUdDX
+	 lB1aIkh9kQGEH3dHHpGevrYSggxHUZ/4oOZyiw50O0pIjsflN5g75PdkZkxZ7bwXhx420
+	 0XgwpKh5tL84Qm6WL1Ck9prs6Gmmkqp4h6KgaDFJSBf333+8b8ki4gI8TblHYRY9HMnzY
+	 bEWMOCTDvPR1F2tBeuczSw3cJMpW8fh2INhieaMCx8rKua3g/o6Q7MtuOgnSd7074DpTg
+	 x+CNWwCRRhkgIFYSwIn9ukBQgD5J0gSat5bVel2QI30+5thDKWJ2oODSJDc/VhrN07g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqw2ux0A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N6Far+h3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB9B606A324;
-	Wed, 16 Dec 2026 15:42:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9CC606A320;
+	Wed, 16 Dec 2026 15:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tqw2ux0A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D107D1F00936;
-	Wed, 16 Dec 2026 15:42:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N6Far+h3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9331D1F01565;
+	Wed, 16 Dec 2026 15:42:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435765;
-	bh=CRFXwUKV8RGmdHmSTbJh5Kp43quVMBCMeQJhTQO6vX4=;
+	s=korg; t=1797435768;
+	bh=dVkzPAlKr20BZcGAYrHJHv+NBx2gk59/Lrl1d/uEm3U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tqw2ux0AgJ+QtIWeZu3c1H6cTI+4fQfO3Fcoo2al/AeLrLBc/9hbi2pVs5wE6JwBp
-	 YGVsP/ZNFiIgaQ2gR5KwhsbmGsyuTFxxFC7QnDMJAPRUoWoPIQ7Za6NCfg4W82iC5L
-	 4FgGMFQDha8Jex5HFWtACF+JO7BsOUEsTxkN6D6A=
+	b=N6Far+h34kLIYZtS2DvcWba8v4P4mzMBQL39a44/+YbB3sd8Np6ZwV9G5VDj5f+YT
+	 t5kJkNpPi2WGs+JdD3M0c2um24l/OKWhAS7Qta5vp3ditt/E8P5/2ErVpspYisQdDH
+	 kWRp6VZsGbeQKTQEXBDKP6yIVHeEJGePGw59tIFs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Amit Sunil Dhamne <amitsd@google.com>,
 	Sebastian Reichel <sebastian.reichel@collabora.com>
-Subject: [PATCH 7.3 0815/1124] power: supply: core: fix use-after-free of supplier names
-Date: Wed, 16 Dec 2026 15:49:16 +0100
-Message-ID: <20261216145403.241629947@linuxfoundation.org>
+Subject: [PATCH 7.3 0816/1124] power: supply: max77759: initialize registration, configurations
+Date: Wed, 16 Dec 2026 15:49:17 +0100
+Message-ID: <20261216145403.268926354@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -61,129 +62,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: André Draszik <andre.draszik@linaro.org>
+From: Christian Loehle <christian.loehle@arm.com>
 
-commit ae66bd41b86fd8f69950054d5de8c721550161da upstream.
+commit f49a9afecd6d55842dab3f9b0ccb702d49db6654 upstream.
 
-A consumer's psy->supplied_from[] array keeps pointing at the supplier's
-desc->name after the supplier is unregistered. That pointer dangles once
-the name is freed or when the name lives in the supplier's module
-.rodata and the module is unloaded.
+Booting a Pixel 6 with CONFIG_INIT_STACK_NONE can oops in
+internal_create_group() while probing the MAX77759 charger. The probe
+only initializes fwnode and drv_data in its automatic power_supply_config.
+The power-supply core copies the uninitialized attr_grp into dev->groups,
+allowing sysfs to follow an invalid attribute-group pointer.
+The local regulator_config is also only partly initialized. Its unused
+init_data, regmap and ena_gpiod fields can be consumed by regulator core.
+Parsing the device tree does not initialize all of these fields.
 
-Every subsequent power_supply_changed() passes that freed pointer to
-strcmp() in __power_supply_is_supplied_by(), triggering a
-use-after-free. If the freed memory is poisoned or reused, consumers
-also fail to match the supplier when it is bound again:
+Zero-initialize them both configurations before used fields are
+assigned.
 
-    BUG: KASAN: slab-use-after-free in strcmp+0x40/0x80
-    Read of size 1 at addr ffff0008039e8840 by task kworker/4:2/173
-    Workqueue: events power_supply_changed_work
-    Call trace:
-     kasan_report+0xb0/0x108
-     __asan_load1+0x98/0xa0
-     strcmp+0x40/0x80
-     __power_supply_is_supplied_by+0x98/0x160
-     __power_supply_changed_work+0x2c/0x68
-     psy_for_each_psy_cb+0x44/0x60
-     class_for_each_device+0x178/0x1c0
-     power_supply_changed_work+0x100/0x238
-     process_one_work+0x4a0/0x960
-
-    Allocated by task 60:
-     devm_kmalloc+0x6c/0x180
-     tcpm_register_port+0x840/0xd30 [tcpm]
-     tcpci_register_port+0x2a8/0x400 [tcpci]
-     max_tcpci_probe+0x224/0x430 [tcpci_maxim]
-     i2c_device_probe+0x254/0x4c0
-
-    Freed by task 238:
-     kfree+0x228/0x5f0
-     dr_node_free+0x18/0x38
-     release_nodes+0xb4/0xe8
-     devres_release_group+0x1ec/0x248
-     i2c_device_remove+0x70/0x138
-     device_remove+0x74/0xc0
-     device_release_driver_internal+0x2b0/0x330
-     driver_detach+0x78/0x100
-     bus_remove_driver+0xa4/0x160
-     driver_unregister+0x4c/0x88
-     i2c_del_driver+0x5c/0xb0
-     max_tcpci_i2c_driver_exit+0x18/0x5a8 [tcpci_maxim]
-
-__power_supply_populate_supplied_from() stores epsy->desc->name directly
-in psy->supplied_from[] without duplicating the string, so the consumer
-borrows memory tied to the supplier's device or module lifetime.
-
-Make psy->supplied_from const char ** (removing the now-redundant cast
-in power_supply_check_supplies_by_name()), duplicate the supplier name
-with devm_kstrdup_const() on the consumer device, and return -ENOMEM
-(releasing the fwnode reference) on allocation failure.
-
-Fixes: f6e0b081fb30 ("power_supply: Populate supplied_from hierarchy from the device tree")
-Cc: stable@vger.kernel.org # 6.18+
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
-Link: https://patch.msgid.link/20261126-psy-core-supplier-fixes-v1-1-33de6aa53cd8@linaro.org
+Fixes: 70d7dd27f6dc ("power: supply: max77759: add charger driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Christian Loehle <christian.loehle@arm.com>
+Reviewed-by: Amit Sunil Dhamne <amitsd@google.com>
+Link: https://patch.msgid.link/e93f0875-7350-4208-b91a-4aeda1fa7cd7@arm.com
 Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/power/supply/power_supply_core.c |   12 +++++++++---
- include/linux/power_supply.h             |    2 +-
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ drivers/power/supply/max77759_charger.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/power/supply/power_supply_core.c
-+++ b/drivers/power/supply/power_supply_core.c
-@@ -209,8 +209,7 @@ static int power_supply_check_supplies_b
- 		return -ENOMEM;
+diff --git a/drivers/power/supply/max77759_charger.c b/drivers/power/supply/max77759_charger.c
+index 689fc733fa3f..f308db3f70bb 100644
+--- a/drivers/power/supply/max77759_charger.c
++++ b/drivers/power/supply/max77759_charger.c
+@@ -683,8 +683,8 @@ static void max_tcpci_unregister_psy_notifier(void *nb)
  
- 	ret = device_property_read_string_array(parent, "supplied-from",
--						(const char **)psy->supplied_from,
--						nval);
-+						psy->supplied_from, nval);
- 	if (ret < 0)
- 		return ret;
- 
-@@ -224,6 +223,7 @@ static int __power_supply_populate_suppl
+ static int max77759_charger_probe(struct platform_device *pdev)
  {
- 	struct power_supply *psy = data;
- 	struct fwnode_handle *np;
-+	const char *name;
- 	int i = 0;
- 
- 	do {
-@@ -232,9 +232,15 @@ static int __power_supply_populate_suppl
- 			break;
- 
- 		if (np == epsy->dev.fwnode) {
-+			name = devm_kstrdup_const(&psy->dev, epsy->desc->name,
-+						  GFP_KERNEL);
-+			if (!name) {
-+				fwnode_handle_put(np);
-+				return -ENOMEM;
-+			}
- 			dev_dbg(&psy->dev, "%s: Found supply : %s\n",
- 				psy->desc->name, epsy->desc->name);
--			psy->supplied_from[i-1] = (char *)epsy->desc->name;
-+			psy->supplied_from[i - 1] = name;
- 			psy->num_supplies++;
- 			fwnode_handle_put(np);
- 			break;
---- a/include/linux/power_supply.h
-+++ b/include/linux/power_supply.h
-@@ -334,7 +334,7 @@ struct power_supply {
- 	char **supplied_to;
- 	size_t num_supplicants;
- 
--	char **supplied_from;
-+	const char **supplied_from;
- 	size_t num_supplies;
- 
- 	/* Driver private data */
+-	struct regulator_config chgin_otg_reg_cfg;
+-	struct power_supply_config psy_cfg;
++	struct regulator_config chgin_otg_reg_cfg = {};
++	struct power_supply_config psy_cfg = {};
+ 	struct device *dev = &pdev->dev;
+ 	struct max77759_charger *chg;
+ 	int ret;
+-- 
+2.56.1
+
 
 
