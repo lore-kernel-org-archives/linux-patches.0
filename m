@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433780;
-	b=19DBa+Z1D26Mzz+Wy5x+9ZTssGraQdmgqqH8JfeluR3b2htyPFE+r2SMYSbzaudjO3tJ
-	 pQoGg8WdXow+gzbmx54PXoRWqr/f60JAx5UKjBGPRrSvGQaLjMwNmU9xYIYGFWrNLsSVg
-	 4Zt8EkfX3VlQSLBUE+IIohLWzEtZKWkWPQMa246loA80AULWgxdkqbpb/1F5pbCpByRjj
-	 JSpMKPG/3vEhdvzZ3/YXwFduk53+4Ha3nF9fhvVOodTFGNGww/Re8eUTDUtjp+mObjjWA
-	 xFMCRkwwdmYgRuDm2mlhm8l3ZCxXOBGL2H2GKnUCiTPNOgta2b5Po9ZFd8VnBNWZhaA==
+	t=1797433782;
+	b=hPnn0ENbd+zs8tvaX3I62CcO1fC/G9KZ4v4l75ivIqfmcJqfy2YhbRwrgO19g57I7qzH
+	 gIoREvVQ0kYCx98dIFtZldjgYvUZCyGVVBibrkH+nFsLEKli08XRkMAsb4Nv7W8A7xmt2
+	 ZQxQGSfFli6u/0+hSMbv30OyUXbLrVf6gl8jHabqMGVBHhWeYIs0vxwUO8xvGdaVItkmR
+	 pFPuOgZdAsTZV6YoXkt2wH7+8rARQ/hMOe/PvoTumGQiUDV3POsr5IL9jf/q7QtpgnFBS
+	 yLWMDUv7wxi/O8mWw6lC1yK/Rd6DCPf8+yDBhEz6rX+/rKj4lFOIDJEgz9Fvc/E1F0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433782;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2HFtsJ1igex1PaSUR+k0goVst9i3sNrZNIcI+dxoRzM=;
-	b=zcGIAf+sVdkpEZ90OeslHp3TKfDpABzuDNEIEJwsqsZtST4IvvMx0fUU+nP5hm0yMFE3
-	 w5qMdf2VLq0FTA83nc5UZwfc1/PJ6uOU1DXRC1VCTzWQ+LlGChvprcRATo5rM2F0u+B2+
-	 YQIAc6wIyYhK6cqyVoeay+3MvQEq45IrM1rhMkAhuzZzHxDAcsMVpisntooaymdDGEsc4
-	 ud1EorG9tYsHHCIZGAAsVI/qflOXrLYsk5mIt67MpECoXB0eV89ps1guR9Xh+rNb2J3Hd
-	 /FY3pFTHH8FdeoK+KtkiKSYPUn4/rANsLdLqNfpKWYAyK2jSc04byUGrLbSmtBO/jIQ==
+	bh=tzMhoOoMov59lRkZr/OB11w4nP1afHpsztpYJE5/Mf4=;
+	b=Mg9iZ/aWBHRHYeCp6j6DwUBAxKlNW4zHnd2x+OlzH03/WU81FFZzZ3eq1jExCb6G1c56
+	 gTIpCYkvjC3oPtil8+5Vf86WnfhjlDFjNpBHnQ0sW1pNBzYCOZnJeylvfCDnuqKoXKstv
+	 x3WpejYrniR68AKdnAQWeKXugF68Or9eM0onjh1i7RTMCMFAmzXa/DBfWo0ljqLwgv8PJ
+	 Sf8b0lKv4HVrQ7LBEI93TrpPBW2/zuYWx+7o/HITsegoZJOfwFTUacDFbnOxmllYxqJKf
+	 cHXoR4yf1FbDK4slQDpCl9wmULkXA7RKyRkqF0nyx4P4vKJ3+oevHycJG5wyON7PhxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JIMbNHGf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D5lynIA7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8EC606A331;
-	Wed, 16 Dec 2026 15:09:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB57606A31D;
+	Wed, 16 Dec 2026 15:09:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JIMbNHGf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E8571F01562;
-	Wed, 16 Dec 2026 15:09:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D5lynIA7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9381F0156C;
+	Wed, 16 Dec 2026 15:09:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433779;
-	bh=2HFtsJ1igex1PaSUR+k0goVst9i3sNrZNIcI+dxoRzM=;
+	s=korg; t=1797433782;
+	bh=tzMhoOoMov59lRkZr/OB11w4nP1afHpsztpYJE5/Mf4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JIMbNHGfH0tzQaaVTCEx9PFPtt6SR9pFuKMQ73Y4utbvsfQbmsPA6rIxrcLsAbks6
-	 EIDUqSLCnPehTye8iTp+u7Orx34arZuiR/6h5V8FBrRlOFoHP5PtlSj7KImc4G8deP
-	 9Ta+psxIv47yGVpeK6tTEv0njwHootpUbfbSMYh0=
+	b=D5lynIA7nf/5na+ajZNhjoCpgC73975LX8HLLTOj1ZL6e7xZFUSlk2P3Po59nS4ZD
+	 RT6rp//IjrkSGkqubCZQyEk7shK8Ctv+w+5rYcOXYBelGq2Iw2ixm9YEhZvDfdw6Ed
+	 lN6y1wg0NHEemeTiW2wZbDo/Trmkgyf3nRdx882w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ian Forbes <ian.forbes@broadcom.com>,
-	Zack Rusin <zack.rusin@broadcom.com>,
+	Valerio Setti <vsetti@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0288/1124] drm/vmwgfx: Check whether CRTC is active when updating planes
-Date: Wed, 16 Dec 2026 15:40:29 +0100
-Message-ID: <20261216145349.656416450@linuxfoundation.org>
+Subject: [PATCH 7.3 0289/1124] ASoC: meson: aiu-fifo: prevent sleeping when spinlock is held
+Date: Wed, 16 Dec 2026 15:40:30 +0100
+Message-ID: <20261216145349.681525938@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,60 +69,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ian Forbes <ian.forbes@broadcom.com>
+From: Valerio Setti <vsetti@baylibre.com>
 
-[ Upstream commit 0771ae93718bb016f80eb8e7d4b43135ad168999 ]
+[ Upstream commit 0d40a91ca56e727851fddf3567982e14bcdbde5b ]
 
-The IGT test kms_universal_plane triggers the error condition in this
-branch because the screen target is not defined.
+dai_links in the gx-card are atomic which means that the DAI trigger
+callback is called with the spinlock held. This means that usage of
+potentially sleeping functions (e.g. mutexes) is not allowed here.
 
-Also access the STDU via the plane since it's guaranteed to be non-null.
+'snd_soc_component_write'/'snd_soc_component_read' take the component's
+io_mutex on entry.
 
-Fixes: e05162c017e2 ("drm: Store new plane state in a variable for atomic_update and disable")
-Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
-Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
-Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
-Link: https://patch.msgid.link/20260522195303.797091-1-ian.forbes@broadcom.com
+Replace usage of these functions in:
+- 'aiu_fifo_i2s_trigger'
+- 'fifo_spdif_trigger'
+- 'aiu_fifo_pointer'
+
+This is meant to resolve the following runtime bug found while starting I2S
+playback on an OdroidC2 device where the kernel was built enabling
+CONFIG_DEBUG_ATOMIC_SLEEP and CONFIG_PROVE_LOCKING:
+
+  Playback device is hw:0,0
+  Stream parameters are 44100Hz, S16_LE, 2 channels
+  Sine wave rate is 1000.0000Hz
+  Rate set to 44100Hz (requested 44100Hz)
+  Buffer size range from 128 to 262144
+  Period size range from 64 [   21.012074] BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+  [   21.018009] in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 267, name: speaker-test
+  [   21.026184] preempt_count: 1, expected: 0
+  [   21.030151] RCU nest depth: 0, expected: 0
+  [   21.034205] locks held by speaker-test/267: 1, last CPU#3:
+  [   21.039638]  #0: ffff000003dbd910 (&group->lock#2){....}-{3:3}, at: snd_pcm_stream_lock_irq+0x40/0x60
+  [   21.048782] irq event stamp: 5274
+  [   21.052059] hardirqs last  enabled at (5273): [<ffff800081494240>] _raw_spin_unlock_irq+0x38/0x80
+  [   21.060856] hardirqs last disabled at (5274): [<ffff8000814935c8>] _raw_spin_lock_irq+0x80/0x90
+  [   21.069481] softirqs last  enabled at (5238): [<ffff8000800f9aec>] handle_softirqs+0x584/0x5e0
+  [   21.078020] softirqs last disabled at (5231): [<ffff800080010324>] __do_softirq+0x1c/0x28
+  [   21.086133] CPU: 3 UID: 0 PID: 267 Comm: speaker-test Not tainted 7.3.0 #2 PREEMPT
+  [   21.086141] Hardware name: Hardkernel ODROID-C2 (DT)
+  [   21.086145] Call trace:
+  [   21.086149]  show_stack+0x20/0x40 (C)
+  [   21.086160]  dump_stack_lvl+0x6c/0x98
+  [   21.086171]  dump_stack+0x18/0x24
+  [   21.086179]  __might_resched+0x160/0x230
+  [   21.086189]  __might_sleep+0x50/0x90
+  [   21.086197]  __mutex_lock+0x64/0x8a0
+  [   21.086206]  mutex_lock_nested+0x2c/0x40
+  [   21.086215]  snd_soc_component_write+0x38/0x80
+  [   21.086227]  aiu_fifo_i2s_trigger+0x74/0x90
+  [   21.086237]  soc_dai_trigger.part.0+0x44/0x90
+  [   21.086246]  snd_soc_pcm_dai_trigger+0x174/0x280
+  [   21.086255]  soc_pcm_trigger+0xe4/0x1f0
+  [   21.086265]  dpcm_dai_trigger_fe_be+0x30/0xb0
+  [   21.086276]  dpcm_fe_dai_do_trigger+0x11c/0x1a0
+  [   21.086287]  dpcm_fe_dai_trigger+0x40/0x60
+  [   21.086296]  snd_pcm_do_start+0x4c/0x80
+  [   21.086307]  snd_pcm_action_single+0x50/0xc0
+  [   21.086316]  snd_pcm_action+0x88/0xb0
+  [   21.086325]  snd_pcm_start+0x2c/0x40
+  [   21.086335]  __snd_pcm_lib_xfer+0x660/0x810
+  [   21.086345]  snd_pcm_common_ioctl+0xa20/0x17e0
+  [   21.086356]  snd_pcm_ioctl+0x3c/0x60
+  [   21.086366]  __arm64_sys_ioctl+0xac/0x110
+  [   21.086376]  invoke_syscall+0x5c/0x120
+  [   21.086386]  el0_svc_common.constprop.0+0x48/0xf0
+  [   21.086395]  do_el0_svc+0x24/0x40
+  [   21.086404]  el0_svc+0x54/0x3b0
+  [   21.086414]  el0t_64_sync_handler+0xa0/0xf0
+  [   21.086424]  el0t_64_sync+0x198/0x1a0
+
+Note: the return value of 'regmap_read' in 'aiu_fifo_pointer' is
+intentionally ignored. Regmap is MMIO here and read failures shouldn't
+happen. Also 'axg-fifo.c' is doing the same in its 'axg_fifo_pcm_pointer'.
+
+Fixes: e8712315c44d ("ASoC: soc-component: use io_mutex correctly")
+Fixes: 6b59c53c8adc ("ASoC: meson: aiu: fifo-spdif: soft reset the S/PDIF datapath on start/stop")
+Signed-off-by: Valerio Setti <vsetti@baylibre.com>
+Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+Link: https://patch.msgid.link/20261113-aiu-fifo-fix-sleep-on-spinlock-v2-1-f72015c933bf@baylibre.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ sound/soc/meson/aiu-fifo-i2s.c   | 15 ++++++++++++---
+ sound/soc/meson/aiu-fifo-spdif.c | 14 ++++++++++----
+ sound/soc/meson/aiu-fifo.c       |  3 ++-
+ 3 files changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-index 5ad7e942ceb85..9deeee9b92da3 100644
---- a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-+++ b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
-@@ -44,6 +44,8 @@
- 	container_of(x, struct vmw_screen_target_display_unit, base.encoder)
- #define vmw_connector_to_stdu(x) \
- 	container_of(x, struct vmw_screen_target_display_unit, base.connector)
-+#define vmw_primary_to_stdu(x) \
-+	container_of(x, struct vmw_screen_target_display_unit, base.primary)
+diff --git a/sound/soc/meson/aiu-fifo-i2s.c b/sound/soc/meson/aiu-fifo-i2s.c
+index eccbc16b293ad..8f785241585df 100644
+--- a/sound/soc/meson/aiu-fifo-i2s.c
++++ b/sound/soc/meson/aiu-fifo-i2s.c
+@@ -5,6 +5,7 @@
  
- /*
-  * Some renderers such as llvmpipe will align the width and height of their
-@@ -1418,7 +1420,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
- 	int ret;
+ #include <linux/bitfield.h>
+ #include <linux/clk.h>
++#include <linux/regmap.h>
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+ #include <sound/soc-dai.h>
+@@ -48,14 +49,22 @@ static int aiu_fifo_i2s_trigger(struct snd_pcm_substream *substream, int cmd,
+ 				struct snd_soc_dai *dai)
+ {
+ 	struct snd_soc_component *component = dai->component;
++	unsigned int val;
++	int ret;
  
- 	/* If case of device error, maintain consistent atomic state */
--	if (crtc && new_state->fb) {
-+	if (crtc && new_state->fb &&
-+	    drm_atomic_get_new_crtc_state(state, crtc)->active) {
- 		struct vmw_framebuffer *vfb =
- 			vmw_framebuffer_to_vfb(new_state->fb);
- 		stdu = vmw_crtc_to_stdu(crtc);
-@@ -1442,9 +1445,8 @@ vmw_stdu_primary_plane_atomic_update(struct drm_plane *plane,
- 		if (ret)
- 			DRM_ERROR("Failed to update STDU.\n");
- 	} else {
--		crtc = old_state->crtc;
--		stdu = vmw_crtc_to_stdu(crtc);
--		dev_priv = vmw_priv(crtc->dev);
-+		stdu = vmw_primary_to_stdu(plane);
-+		dev_priv = vmw_priv(plane->dev);
+ 	switch (cmd) {
+ 	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_RESUME:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+-		snd_soc_component_write(component, AIU_RST_SOFT,
+-					AIU_RST_SOFT_I2S_FAST);
+-		snd_soc_component_read(component, AIU_I2S_SYNC);
++		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_I2S_FAST);
++		if (ret < 0)
++			return snd_soc_ret(component->dev, ret,
++					   "Failed to write register on trigger");
++
++		ret = regmap_read(component->regmap, AIU_I2S_SYNC, &val);
++		if (ret < 0)
++			return snd_soc_ret(component->dev, ret,
++					   "Failed to read register on trigger");
+ 		break;
+ 	}
  
- 		/* Blank STDU when fb and crtc are NULL */
- 		if (!stdu->defined)
+diff --git a/sound/soc/meson/aiu-fifo-spdif.c b/sound/soc/meson/aiu-fifo-spdif.c
+index a9861c5d66374..297834bce1c7a 100644
+--- a/sound/soc/meson/aiu-fifo-spdif.c
++++ b/sound/soc/meson/aiu-fifo-spdif.c
+@@ -69,15 +69,21 @@ static int fifo_spdif_trigger(struct snd_pcm_substream *substream, int cmd,
+ 	case SNDRV_PCM_TRIGGER_START:
+ 	case SNDRV_PCM_TRIGGER_RESUME:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
+-		snd_soc_component_write(component, AIU_RST_SOFT,
+-					AIU_RST_SOFT_958_FAST);
++		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_958_FAST);
++		if (ret < 0)
++			return snd_soc_ret(component->dev, ret,
++					   "Failed to write register on trigger");
++
+ 		fifo_spdif_dcu_enable(component, true);
+ 		break;
+ 	case SNDRV_PCM_TRIGGER_SUSPEND:
+ 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
+ 	case SNDRV_PCM_TRIGGER_STOP:
+-		snd_soc_component_write(component, AIU_RST_SOFT,
+-					AIU_RST_SOFT_958_FAST);
++		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_958_FAST);
++		if (ret < 0)
++			return snd_soc_ret(component->dev, ret,
++					   "Failed to write register on trigger");
++
+ 		fifo_spdif_dcu_enable(component, false);
+ 		break;
+ 	default:
+diff --git a/sound/soc/meson/aiu-fifo.c b/sound/soc/meson/aiu-fifo.c
+index 8b54f9681d00c..edb47095c059d 100644
+--- a/sound/soc/meson/aiu-fifo.c
++++ b/sound/soc/meson/aiu-fifo.c
+@@ -5,6 +5,7 @@
+ 
+ #include <linux/bitfield.h>
+ #include <linux/clk.h>
++#include <linux/regmap.h>
+ #include <linux/dma-mapping.h>
+ #include <sound/pcm_params.h>
+ #include <sound/soc.h>
+@@ -38,7 +39,7 @@ snd_pcm_uframes_t aiu_fifo_pointer(struct snd_soc_component *component,
+ 	struct snd_pcm_runtime *runtime = substream->runtime;
+ 	unsigned int addr;
+ 
+-	addr = snd_soc_component_read(component, fifo->mem_offset + AIU_MEM_RD);
++	regmap_read(component->regmap, fifo->mem_offset + AIU_MEM_RD, &addr);
+ 
+ 	return bytes_to_frames(runtime, addr - (unsigned int)runtime->dma_addr);
+ }
 -- 
 2.53.0
 
