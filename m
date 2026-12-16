@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443767;
-	b=XTjWz6OjUACQrNXGJidynlOzg/8hknGL0bZBIejuGcjUK2M0ta2RSaLcvxvUAeHs9jA8
-	 X0SWMNcla5Uq9/CuIN5DSOnQ2ZYrpXx1+5bBTquRzc2p//AxEoP50uuZJlqTrMMomroLB
-	 blopITWsC05UFtq3ZAcYt6ipUDwbmdhUmm1Ghj5smFmXNWOhDq6A48bQTmYICvI+Q85V1
-	 UESGli1ICXJmiykx/+DBokZQD3eEw/WtGaNvwUlYMv3vo791yDzRNNs6/4TZevYiA15ob
-	 Q5C1g9OrXr66sEAS8NSMcswFhXKkunmsylOCUMltrPsWidwAMJuo+2/8e3UyW2o6F1Q==
+	t=1797443770;
+	b=sFBvWXCR6tnsw50m/vCdkK6EEA9pkXuAevU/FT+HwU2T9CkQXT2UAR2Q3K90+xVVb+lp
+	 lQE+rFxKQv9zS/2Wy34dkoeqzSJxii5rwWhHHHwtC7EfXH4VyqBDy8Nm0yMMdYwXk5P89
+	 AD61+ZK8TWVn6rOtVRp2yCgPfOnYvh3G0t+RKx1+7CID28cpTZuvB8QmxtC/hcqRvROMb
+	 p292h2bK1ED2VxywvKMuqTBEttipzg0A4pSnRx2Q1NLuPEmUMZDEFu21qWlYDiEXyUwgg
+	 mn7hshtkeu5naZryMLLDP3aB5uZqIzUQiVrBLvL+IbMd256Dc3jFtoPuOJ7jKqWS5oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443767;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443770;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Qb+boiohUed3LlBlZSsO3WhD7jiVUVUaAwIKz9r+UVk=;
-	b=Adzx2w0DXim6x0q6SPBRQtO/mHK3/ahg/P4XwG5/JYyHpquaejqff6gHWu9OZX66016b
-	 PdTRWsmPES7mnigBEu2uPtviBDYZHVG6vml7h1mhQElBwDW21lpcGpTQE5sJRc6qI+EgV
-	 crH1rNr6ZDKyncpC778NUiGHwNL2dcAZRGEhf0//zHwCI4RvFmLGh+DjC/Vo3oLxl/6Sx
-	 VAQj5/hWTmpUbeVrPr14yTORu/2ePb9kf944NLMfTh13lq+lm8FMkRib2OwTcQJ/vy8pB
-	 gDjf5j/CE3RXKFMA37qyvpPO2aAwCZWYt8i9cAx7nw2nwKdwlGsUHPkmy7kkOTlAO+A==
+	bh=wv9RO2Fha++scEjPD2Itz+5/qhjeE1WwITVxw8VWbCQ=;
+	b=vPy2xiF545sa2azugqJfGeb616A/extx0DuwOxVfh11eammGyEL9q89SYrdh7BwAtVVG
+	 3dvEOWf9/nSmqXhpyB/LEi5vc/dssswXLIfqhKSIS83SOZA7AzhWCkodyXH7H5p1F9lVW
+	 sD2H3OqtVl7HjUeNzu/nQEibI8Vifw3KLTAWR4CGA7UYevyLn2vl8+Fts9dCha7Qiry4Y
+	 5Ms+3U1As72OBk79nQEq97M2/5pyxz1Jqo6hABGFKdvhJNcyf+tGjQduRQSYoAjAUCUn1
+	 VpZkIxFpeFfW+G3sJ5RIUPf/tZXpKDRCgg6H//fbT/0tp6sDXGmhb091HUGov7m/EwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="K+nfn//1";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egpPLiAw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA285606A33A;
-	Wed, 16 Dec 2026 17:56:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 619FA606A331;
+	Wed, 16 Dec 2026 17:56:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+nfn//1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F24961F00936;
-	Wed, 16 Dec 2026 17:56:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=egpPLiAw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7BEB1F00936;
+	Wed, 16 Dec 2026 17:56:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443767;
-	bh=Qb+boiohUed3LlBlZSsO3WhD7jiVUVUaAwIKz9r+UVk=;
+	s=korg; t=1797443770;
+	bh=wv9RO2Fha++scEjPD2Itz+5/qhjeE1WwITVxw8VWbCQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K+nfn//1cySWzpeO47m10DGO/EEC14EbLBlOMT2et0Y6ikpV/MRPmGvWstrQztlwn
-	 XOdKmzlo+Yd3gCxcyCthz0ovNxCudG4G76jiniXsM00GUJHQV/3F4Dy4epNFrgq/jn
-	 etBuj/7pJBBoH575w0pJqvQnT95o44MgQitw7AcM=
+	b=egpPLiAwe2l/isTVDZsEsJSpKOa2aWnvBppq/zb5evpg4OietdxLlRBl7OsxrPtpN
+	 ZrQMxvVu2cPcS0eBvfY6IVaY+gE7grkbtYQ0kTy8l0E/75EzKKcwQpAYh1SzanigDl
+	 hUXrU/5xKM2Hvh25//uFnZRnH+ENOOeXZwN7/NCg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xu Rao <raoxu@uniontech.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.6 486/631] usb: gadget: f_printer: Fix fsync waiting for active transfers
-Date: Wed, 16 Dec 2026 15:51:02 +0100
-Message-ID: <20261216145307.001498245@linuxfoundation.org>
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.6 504/631] cpuidle: psci: Skip SET_SUSPEND_MODE when OSI is unsupported
+Date: Wed, 16 Dec 2026 15:51:20 +0100
+Message-ID: <20261216145307.592929672@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,38 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xu Rao <raoxu@uniontech.com>
+From: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-commit da946f52ce0f548db158e9863cdd2c1cca8fc218 upstream.
+commit 6cb66a7c4897f5011b954c7ed15ffa43c9a49bf9 upstream.
 
-printer_fsync() checks the list of free TX requests before deciding
-whether to wait for all data to be sent. Once a write queues a request,
-it is removed from the free list and placed on tx_reqs_active, so the
-free list can be empty while a USB transfer is still in progress.
+The PSCI cpuidle domain probe calls psci_set_osi_mode(use_osi) after
+creating the power domains. When OSI is unsupported, this still calls
+SET_SUSPEND_MODE to select platform-coordinated mode. Firmware that
+does not implement this optional function may return NOT_SUPPORTED,
+causing the probe to fail with -EOPNOTSUPP.
 
-This allows fsync() to return before the queued data has completed.
-Check tx_reqs_active instead, matching the wait condition and the
-completion callback that wakes tx_flush_wait.
+When OSI is unsupported, the PSCI specification allows the OS to assume
+platform-coordinated mode. Skip the call in that case, and request OSI
+mode only when psci_has_osi_support() is true.
 
-Signed-off-by: Xu Rao <raoxu@uniontech.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/09D38BF2C904A309+20261110031832.219431-1-raoxu@uniontech.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 12acb348fa45 ("cpuidle: psci: Move enabling OSI mode after power domains creation")
+Cc: stable@vger.kernel.org
+Signed-off-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_printer.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/cpuidle/cpuidle-psci-domain.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
---- a/drivers/usb/gadget/function/f_printer.c
-+++ b/drivers/usb/gadget/function/f_printer.c
-@@ -736,7 +736,7 @@ printer_fsync(struct file *fd, loff_t st
- 		return -ENODEV;
- 	}
+--- a/drivers/cpuidle/cpuidle-psci-domain.c
++++ b/drivers/cpuidle/cpuidle-psci-domain.c
+@@ -170,10 +170,12 @@ static int psci_cpuidle_domain_probe(str
+ 	if (ret)
+ 		goto remove_pd;
  
--	tx_list_empty = (likely(list_empty(&dev->tx_reqs)));
-+	tx_list_empty = (likely(list_empty(&dev->tx_reqs_active)));
- 	spin_unlock_irqrestore(&dev->lock, flags);
+-	/* let's try to enable OSI. */
+-	ret = psci_set_osi_mode(use_osi);
+-	if (ret)
+-		goto remove_pd;
++	if (use_osi) {
++		/* let's try to enable OSI. */
++		ret = psci_set_osi_mode(true);
++		if (ret)
++			goto remove_pd;
++	}
  
- 	if (!tx_list_empty) {
+ 	pr_info("Initialized CPU PM domain topology using %s mode\n",
+ 		use_osi ? "OSI" : "PC");
 
 
