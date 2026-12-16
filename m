@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439191;
-	b=2P3ImUTb2Rk2o+T9BkpNNLAIoryIYhATHv6WNdXDjGWugbSfPYlrjtD1Sgv9aehfV3N6
-	 EyhAxjcRpEYYMjNk3pn1gggvud/NJhQkUH1+8pcv+w+z6y8fFAAPOMHy9xg57iDBTfPdM
-	 ONd2B9QeGHBdpgskrW4iNCu2B7BuxYu2NcTrYbWXSoVJ43ykAInYiIjG6YnWd53lPG6I9
-	 IoXkdTrNMwzq/U/HGIFzDG/hA06PzUmWPZKuOKR9eYY0x0X8mWHi5x5ZsVnoMYsC8bOsY
-	 J5TMjNmwQpWp2sTQ/Ds7Yi9KQciP6W4CZrKsxD3V1w0lWaMVFPjjvoOKseFvJg2KNlQ==
+	t=1797439194;
+	b=JuDAs1uVH4eOd8OiLBbpUaoPDMZJ3FkNHMC0GcoFbwRdY4O1bAooeZkr24hfV54w8pzH
+	 q3VuE3FeUwXQFGemWY1ZQxeeIy5PdQbG/QkhSMW+sWwO9ELMFn2i2vNTjqb26JDTlsLcF
+	 43nv25ppWWgNP4GWvgxJN7DGUy4lEXF5J9wF6/tEA8OQDiOakhCy3Ov2pc+1po3XIZuJl
+	 wO1mxbf6cSEzIt381ds+MERxyrHs+kKbfLEnHOJp+S5ax1rNPmvfcJnVuoSpNK2ZVlDw4
+	 yNcOEgN0BsSvurCO9FHj9JCsX1I/INiK2IrcYeWAgqHnJ1NnNWn86Y6S6sr/RVF5XqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439191;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439194;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S0xL7LcZKlln1kAqO1xL+b0MLuzlOjaBw9F+MFYPYmw=;
-	b=tyhA0t14yUhzpERrFicNlrhoK/LvqpSQLNU2OtZ7KL+00J8eH39ZCjQyHzAqvWYh9AkI
-	 X1BPCe9xzBK7rdJPtwzIJqV63XeqFu9fPNqQsOhYwl+tUxXe6Du6CAq41IJkpJzrGwBpn
-	 jxgBE7A2Lv7ZRoycMsyk5eXiuTF+AmHvXc7X/cUYI6rZBHPcBMMhfqGffY8d8RG2oJdM5
-	 4+aX8iMf6StHlbWX3GQcYFQJ7Xu1nMFQDdiZGvicIQVWLbgl+p/DbRPfTJiur4zOMja4v
-	 AnZIYY8SunEixVT/42QExsYadVWBmY9M6aqNPI4saYzvbYDNpRendgRvSy/eCEbqnbg==
+	bh=em7JTvjWOwMd4NlwA0G7LwWnXyXiUG4qfmJQoruoLl0=;
+	b=YaOw/lLDSjHydOogI64N0fZr/pq/ub0XTO6hdS56OaUVbNuEnqitUk9gsAV3bgHzX4CF
+	 G/lEsvYw5f4ODED4nfWwf9BweE/TtAilFf5wG+pQ/twTRlu2x785qX0Nu2zZPH1qlnOVO
+	 6axFX/NlMbdxc44en8Nf/nSOFMNJCi2lKPu56X5LvY5u3wC1C5JvL1hA0QudpJfB2il2c
+	 QCEEvaupzDYQ8fG4goZ9ujqrTPipaOuGk79ZsgTNFa86+KGGO80++cbtV2oj2m+BCQJhf
+	 CYo6aEniGuu2tdAjWboujYQOIywcs9fkwtjux4wgU4XE+mMu9vgPSDcL+aKJKhOrrdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h9ASwrW3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CkU/T3rd";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746DD606A31D;
-	Wed, 16 Dec 2026 16:39:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C29606A31D;
+	Wed, 16 Dec 2026 16:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h9ASwrW3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81CD51F00936;
-	Wed, 16 Dec 2026 16:39:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CkU/T3rd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D7E1F00936;
+	Wed, 16 Dec 2026 16:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439191;
-	bh=S0xL7LcZKlln1kAqO1xL+b0MLuzlOjaBw9F+MFYPYmw=;
+	s=korg; t=1797439193;
+	bh=em7JTvjWOwMd4NlwA0G7LwWnXyXiUG4qfmJQoruoLl0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h9ASwrW3SHsLWgy2ryloDntvTR+GxqLSs7jm2bUzZI3vELXSMpR7h9bTOtPQ1hLuI
-	 AnqLaBjbUTEZbyOMTzENpgkEHjcLPaPajYMsPzKCaFJ0o0Hq/K3m4qrqFvPvTHy/rX
-	 hoP8sGvEiYhtIxW/uOG1rEDvW+OfFPpYcyhFB9JA=
+	b=CkU/T3rdz94cTKIuEV8MkZxtl/CVX+sUQTMXw15BwaC5c+x1hIlT79DjjWk1fN+PO
+	 vFOGpLyryCELfaOdApN2BdM5pni8W616bLvpJHILmjWSX3cS22XoNwlX6vEI3OZ+te
+	 d2IZGH3NTUdSa+AgCKrGT8Um6jYACM9LEfPd73/c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
 	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>
-Subject: [PATCH 6.18 610/986] usb: gadget: tegra-xudc: Unregister VBUS notifier
-Date: Wed, 16 Dec 2026 15:47:49 +0100
-Message-ID: <20261216145343.524424797@linuxfoundation.org>
+	Myeonghun Pak <mhun512@gmail.com>,
+	stable@kernel.org
+Subject: [PATCH 6.18 611/986] usb: gadget: tegra-xudc: Disable reset delayed works
+Date: Wed, 16 Dec 2026 15:47:50 +0100
+Message-ID: <20261216145343.547886337@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,46 +70,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Myeonghun Pak <mhun512@gmail.com>
 
-commit 21fcab32394fed89c89e2a2a80e81b6af315b7c1 upstream.
+commit e2fe662f2f10f1f46a1b00611b73411760609ed4 upstream.
 
-tegra_xudc_vbus_notify() queues usb_role_sw_work.  The notifier is
-registered with usb_register_notifier(), while devm_usb_get_phy_by_node()
-is passed NULL, so devres never unregisters it.  vbus_nb lives in the
-devm allocation, so a later PHY event calls it after xudc is freed.
+The devm port-status IRQ stays registered through remove() and can
+queue port_reset_war_work and plc_reset_work after
+cancel_delayed_work_sync() returns.  remove() never stops the first.
 
-Unregister the notifier before cancel_work_sync().  That waits for
-in-flight callbacks, and the existing cancel drains the last work.
+disable_delayed_work_sync() drains both and rejects a later queue.
+usb_role_sw_work stays on cancel_work_sync().  The PHY notifier is its
+producer and is unregistered before this cancel.
 
 This issue was identified during our ongoing static-analysis research
 while reviewing kernel code.
 
-Fixes: 2582d629c9e0 ("usb: gadget: xudc: Refactor update data role work")
-Cc: stable@kernel.org
+Fixes: 49db427232fe ("usb: gadget: Add UDC driver for tegra XUSB device mode controller")
+Cc: stable@kernel.org # 6.10+
 Assisted-by: LLM
 Co-developed-by: Ijae Kim <ae878000@gmail.com>
 Signed-off-by: Ijae Kim <ae878000@gmail.com>
 Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Link: https://patch.msgid.link/20260921230849.502492-2-mhun512@gmail.com
+Link: https://patch.msgid.link/20260921230849.502492-3-mhun512@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/usb/gadget/udc/tegra-xudc.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/drivers/usb/gadget/udc/tegra-xudc.c
 +++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -3926,6 +3926,12 @@ static void tegra_xudc_remove(struct pla
+@@ -3932,7 +3932,8 @@ static void tegra_xudc_remove(struct pla
+ 						&xudc->vbus_nb);
+ 	}
  
- 	pm_runtime_get_sync(xudc->dev);
- 
-+	for (i = 0; i < xudc->soc->num_phys; i++) {
-+		if (xudc->usbphy[i])
-+			usb_unregister_notifier(xudc->usbphy[i],
-+						&xudc->vbus_nb);
-+	}
-+
- 	cancel_delayed_work_sync(&xudc->plc_reset_work);
+-	cancel_delayed_work_sync(&xudc->plc_reset_work);
++	disable_delayed_work_sync(&xudc->port_reset_war_work);
++	disable_delayed_work_sync(&xudc->plc_reset_work);
  	cancel_work_sync(&xudc->usb_role_sw_work);
  
+ 	usb_del_gadget_udc(&xudc->gadget);
 
 
