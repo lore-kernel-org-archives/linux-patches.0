@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438834;
-	b=yTpeIFnctaSzQZPMJ3AW3FLGWj4Lk+PnGcdS5HRSuJOL244VhoOfkNLN4Phn3SKvdayH
-	 okZoOdNQ5A/X68B6dbLBzlAYiW1lffaXc79n7Y5Pbg1g6bWasJ1SutgQNJZflUaiUaom+
-	 qK1O2yn0nhhrlfgiw/f/SQPcuc6rZ39eVIAech/BybGh21MQCo6SeK7lDkYrpT8T59A2F
-	 qMTxAMHvxqKcT/ilOpwymKGDVpVhpEo8tOfsQD4CPeTyy2KvWRtfJTLayKuYayPLK2ByR
-	 5CAcf33h3YwHkwbJGzHnxVfvxFjwvWoJVL/XX7glF3G/IUpC1YEe1F7IU0J/F/nvZGQ==
+	t=1797438837;
+	b=HPQV81viD8uPkoiZkv5OTXwmCUM3qY9GomqI7Qi+hBQNaHEYnnBLXeikQ2SG/k57OeY2
+	 7zYNg3c2xi1AL7BJS6BlczBFAhbjEeaOTlwUdJ++9grbSmUejmKmRqNnvxNC7pbFoWLY0
+	 crQaYq0Y8ALHfNQ1jUc22lzxGnF2iI0AzOQFZ8UXHRq4zQDg7J0CwLcUepKk+P7s5ZP/i
+	 O416bzs5BhaVeH7db2XU52lEsIi1o3MDsbJIdjL3gECeFaJeeC/MSi3/o2s3gnwqE/jO3
+	 455p/Wgye/sRrxQuJSgo0BTw4gQHEGaUubSz50WNTzxjvj4kcXHGKHf7c4JgeNGxCdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438834;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438837;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7lqRek3lOyMFRb11idCmfNTc8RRJb3T3RokT3Jwrxds=;
-	b=f8jPRKEX6rPbnT0NtCSWe1uK4OFVRtf5uAIqaMtamO8jFiji55WoTS+EnYwPRtIqt5Sh
-	 6ARORX70MItIF8pUffvTa5gcu/bj2UKRGO7COzd2XTwacu29BGCnNUd8Df/2Oi9i+fJNP
-	 Vsfka1J8sM0tU048xbBF+YhLO3mJNzkdcMuIkZAcvQ+m4gXBNMPeFOzVJr+fjqy3AnvdI
-	 B1i5UNI6mUBLlTZl0y3iawUN2+EOPwUpyIQpAwR2iF5dbodXazciVfOJDcEjChbe+rOYz
-	 kt0kI2s2tr2EYzWikxChgw2DLAsrepItWRVvOPgil92nqdyldHPi4djJDoe4yTmE9Dg==
+	bh=ROpu1k7i07+H+V+OMkooGOKT+h5Ff2/KcyfOOhemfcM=;
+	b=chMgvAgkS8q3hMZyV3NQPJOiaNgl5WgNnL7Nqa+6+qjfe9A8IbyVn9MQZOeAqHO7Kojn
+	 LoT5Hjvc57m/DwSkf0Qfko4kpQ4oop30fLFlyqOUA3Qzrj5zhD7RVdqSa06XYukNOTS+o
+	 EcizW7JMbHLQ4t84VuOcgCjFsk1JFh8JUT47r95KgypKHkPt3eVQOKjUGgcl/H+7xLkWu
+	 Tp0ti/Z1NVyOxeSt71AubFn6AIAH1fZCHx+wvkjmRn2azUyMrzM7xaS4Mphok5LgGYrcm
+	 21nXGMW3TFlfl3WlE2qsfFQE4TTlzkk+3OXpXN8Fi27bEz1xGFF2utLusMTj1SUrElw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVz7RcVw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U6VIf4n1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5C0606A31D;
-	Wed, 16 Dec 2026 16:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0506606A31D;
+	Wed, 16 Dec 2026 16:33:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVz7RcVw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CDE01F01568;
-	Wed, 16 Dec 2026 16:33:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U6VIf4n1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E99B61F0156B;
+	Wed, 16 Dec 2026 16:33:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438834;
-	bh=7lqRek3lOyMFRb11idCmfNTc8RRJb3T3RokT3Jwrxds=;
+	s=korg; t=1797438837;
+	bh=ROpu1k7i07+H+V+OMkooGOKT+h5Ff2/KcyfOOhemfcM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bVz7RcVwvD4qNdNF0B/U+fMhGiMxHPNDANl3TicIohQjUqwtqB/tkrgNgSdap7yEv
-	 yThMJPxEOIQR9S/fAbY+OJiJJCdWw+zXnx0oFgkcH5a1AU79IAl0iIZ6FDFtuHa2ek
-	 FTLWuMEfbVb1jutXXoueDBWRqzaaVIiB6fQZpOhY=
+	b=U6VIf4n1ziKOFx9zev69P+oSwmkaKWYlD1ARfONKrhLh7fJ+W3Mts6ixJrCezpY/Y
+	 UUtcsqf+WEK9+PNIBU4K/QmUTX6wPeSQOW41WRPVfI/boM6jeel63Cyfl5iN21Z4aE
+	 i8j7/uYxJGHfMTeP93l/sbJtCi4UiE103l43m5Ho=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hongyan Xu <getshell@seu.edu.cn>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>
-Subject: [PATCH 6.18 485/986] tee: avoid accessing dma-buf shared memory after put
-Date: Wed, 16 Dec 2026 15:45:44 +0100
-Message-ID: <20261216145340.663036997@linuxfoundation.org>
+	Jo Van Bulck <jo.vanbulck@cs.kuleuven.be>,
+	Shukai Ni <shukai.ni@kuleuven.be>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Subject: [PATCH 6.18 486/986] tee: fix page count in register_shm_helper() error path
+Date: Wed, 16 Dec 2026 15:45:45 +0100
+Message-ID: <20261216145340.684518417@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,54 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hongyan Xu <getshell@seu.edu.cn>
+From: Shukai Ni <shukai.ni@kuleuven.be>
 
-commit 76313284b6a34ae7fde7ce18f815d25bdb1f5e62 upstream.
+commit 12f2ff98369b3b1072e8ceb98f3bdc13154304bd upstream.
 
-param_from_user_memref() obtains a temporary reference to the dma-buf
-tee_shm wrapper by ID. If closing the shared-memory file descriptor races
-with the ioctl, this temporary reference can be the wrapper's last one.
-tee_shm_put() then frees the enclosing tee_shm_dmabuf_ref, but the function
-still reads ref->parent_shm and ref->offset afterwards.
+iov_iter_extract_pages() returns the number of bytes extracted and sets off
+to the offset into the first page. For the iterator, the number of pages
+pinned is therefore DIV_ROUND_UP(len + off, PAGE_SIZE).
 
-Save the parent pointer and offset before dropping the wrapper reference.
-The additional parent reference keeps the parent shared memory alive for
-the parameter list as before.
+The partial-extraction error path instead records len / PAGE_SIZE. For an
+unaligned buffer this can undercount by one, causing unpin_user_pages() to
+leave a page pinned.
 
-Fixes: 146bf4e75eca ("tee: new ioctl to a register tee_shm from a dmabuf file descriptor")
+Fixes: d5cf5b37064b ("tee: fix register_shm_helper()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Co-developed-by: Jo Van Bulck <jo.vanbulck@cs.kuleuven.be>
+Signed-off-by: Jo Van Bulck <jo.vanbulck@cs.kuleuven.be>
+Signed-off-by: Shukai Ni <shukai.ni@kuleuven.be>
 Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tee/tee_core.c |    8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/tee/tee_shm.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/tee/tee_core.c
-+++ b/drivers/tee/tee_core.c
-@@ -397,6 +397,7 @@ static int param_from_user_memref(struct
- 		}
- 
- 		if (shm->flags & TEE_SHM_DMA_BUF) {
-+			struct tee_shm *parent_shm;
- 			struct tee_shm_dmabuf_ref *ref;
- 
- 			ref = container_of(shm, struct tee_shm_dmabuf_ref, shm);
-@@ -409,10 +410,11 @@ static int param_from_user_memref(struct
- 				 * list instead of the shm we got with
- 				 * tee_shm_get_from_id() above.
- 				 */
--				refcount_inc(&ref->parent_shm->refcount);
--				tee_shm_put(shm);
--				shm = ref->parent_shm;
-+				parent_shm = ref->parent_shm;
- 				offs = ref->offset;
-+				refcount_inc(&parent_shm->refcount);
-+				tee_shm_put(shm);
-+				shm = parent_shm;
- 			}
- 		}
- 	} else if (ctx->cap_memref_null) {
+--- a/drivers/tee/tee_shm.c
++++ b/drivers/tee/tee_shm.c
+@@ -458,7 +458,7 @@ register_shm_helper(struct tee_context *
+ 		 * If we only got a few pages, update to release the
+ 		 * correct amount below.
+ 		 */
+-		shm->num_pages = len / PAGE_SIZE;
++		shm->num_pages = DIV_ROUND_UP(len + off, PAGE_SIZE);
+ 		ret = ERR_PTR(-ENOMEM);
+ 		goto err_put_shm_pages;
+ 	}
 
 
