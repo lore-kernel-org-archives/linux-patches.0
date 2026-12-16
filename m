@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443482;
-	b=e5XNDHoC2JHFFEnCbanTZ1qSfsNqzQgV39KQhUJ38AP2+R6tWZA9TV7rrbS2crwZKDS/
-	 ackm8LNwLd5sWngWVyMvs+ZOPwtUFZmL0XCKFylgJmZdtf3yipTDlekhvjQXn8uwaCd5U
-	 opgUaJLGZEsMiWfh0Jl+jGo1jcULKpqSSCNb2BViev1lVQIO5agyHkFN8fkBmzzlsOPCg
-	 wmnIrMpiy/ZlJKmSON6WYU+whme5CFaKEbPLpTqYbpBq0Xe1UTZSyru2dwmt7Bd/AB7bk
-	 yH1IbmZr2XxF+8F9Lz+8TiX4JR3yBjQnY/NHkN+Hcg3Rt6w1gnW2IjrL/H9ZJpzrTvg==
+	t=1797443485;
+	b=r4qpQ11WA5sPHGeF12JCaH18I6x2ETCewFbJVpBjLUp4mrZUULcCwInlP7IE721ngnCt
+	 Vxu/32muJ57uP9fbdJs5dPyDSA3zLGZDTyv/d2L2Mnc15Bw424JNQgsZU+fr8MDuXRK3g
+	 7D9Y5h3r/+V0wu+Yzpw5bZDH8fuAyAhhZe7zpepuKf2BNdASZMZHcPKlinqaL4k40FDxy
+	 /pV7yHhURdnF4kRL/Vpkh5LnLesZ7ONNCy8B9flTpXMPXED9sm687px6iCIcQqT8zLpYJ
+	 SVyA7bTdsFP1FY7/YUYLS+i1qdTe44QMZGQ40gmwDoH/YKUdYq6H66xLENh6zTIQQCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ud3q1rvaKjqYwwiTvVwZhCjGHnHOIKJpIIKFnvkizxA=;
-	b=1S7w1HEbSQE9MKeC/XDAf84+Q/qwNL75BmrX6HTDjZzQGSuvYZucrnAPny7YZEECEQdH
-	 TP3fs4jJ5qurVzzvPrSQghRd8kcGHFw/dx0midkKb2m3x9/WSIk53SuhXTxNO5piKoj65
-	 oKNXbrBmp2jfYhJoGQD++qYMI+OTqiz1DPO1x+X3kYlWMU0emEbvUSgIBETNNcYqRcH5v
-	 ZAMXVXU0+izNJoMTzyOcUdCFhOMTntuWQdR1QrJZkslI0+26xvuc9g2tmOrTIZTfrg/JU
-	 wx6mHnP+245Re/GDOOGl5AtgxTOUwqGNb5jBxSMOnm97GAiS8TtuI0f0G5kZdlrkIJw==
+	bh=R0ASG9SDV4K3cPAYieXIQI/zsCWfh/M+RrrnkRmvph0=;
+	b=N3u2zuq49eDS0nZb28vOjthiqZKHxWgB7rU4DQrFhjzrppi9m8Ko2OWaufL1H8Jtdo55
+	 Yr5F+Ki6tykf9o65c2zhnnF9fUHnCp7eFc00oWqfNv4yefZJHTCPMuZbgXjJM05tk1Gy3
+	 TLkHQd5vpK8FOoCOSFlXercL0CgRp49EDmz1siVdx1FqzvkUQxCnAVMICOAG9+aR3i0Lr
+	 XDgFxinOOtHhzszclk/nxvaaT6SJwewxDHuIqtY1sXw6iIxoiNUilfnDeY9qVQZQqLtEM
+	 fLPVf0C+esgpJpcSTr4B39b0yuR9cLrnnwSbnffkPH/xToD5h41OP8SayN8NqISyVJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fhGqp/wd";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=12G3jLwX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6790F606A31D;
-	Wed, 16 Dec 2026 17:51:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F40E606A31D;
+	Wed, 16 Dec 2026 17:51:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fhGqp/wd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC08B1F01562;
-	Wed, 16 Dec 2026 17:51:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=12G3jLwX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835E31F01562;
+	Wed, 16 Dec 2026 17:51:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443482;
-	bh=ud3q1rvaKjqYwwiTvVwZhCjGHnHOIKJpIIKFnvkizxA=;
+	s=korg; t=1797443485;
+	bh=R0ASG9SDV4K3cPAYieXIQI/zsCWfh/M+RrrnkRmvph0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fhGqp/wdOy8pR9TJ/AMhsK35wUn/L5Dh9wz7L+hZ3dgO4/QOm81WP7aWAJsrklDex
-	 MLdXYEkEGjW4AFMTM5Hx+mUkMpJNtZB3uXA203lGP2/ao+fbF6HMRAuZO1C54u8b6L
-	 iZ7cUFbQDq0so8c6PoNBGudEr1c6Y97KuunWQpO4=
+	b=12G3jLwXgTApbQs9dR0gUu9N1X+N1/o3U3q15RFFgzYYXdQT7Q2B8YYaw/5D5VdJQ
+	 Un81SxRbjCQv8O6RQ7Sj7EXIm8ZKZf9WnfRYGgY++EpeOKrCPGeVovMkx46lGFEfHH
+	 uLXWH+DudPnkKS+6vFKA6+RBB5b2+5sC+H1lSzN8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@kernel.org>,
-	Mani Tofigh <mt4022@columbia.edu>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Tim Teichmann <teichmanntim@outlook.de>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 400/631] net: dont leave napi->timer queued when deleting a napi
-Date: Wed, 16 Dec 2026 15:49:36 +0100
-Message-ID: <20261216145304.657264016@linuxfoundation.org>
+Subject: [PATCH 6.6 365/631] ata: libata-core: Add ATA_HORKAGE_NOLPM for Apacer AS340
+Date: Wed, 16 Dec 2026 15:49:01 +0100
+Message-ID: <20261216145303.772693013@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,110 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: Niklas Cassel <cassel@kernel.org>
 
-[ Upstream commit c1c39137dcc3134010566ff29a81c93124efa539 ]
+[ Upstream commit 3cb648c4dd3e8dde800fb3659250ed11f2d9efa5 ]
 
-A napi can be freed with its timer still queued.  napi_disable()
-cancels napi->timer, but napi_complete_done(), busy_poll_stop() and
-napi_suspend_irqs() start it without owning the napi and can do so
-right after the cancel.  netif_napi_del() only waits for that start to
-finish:
+Commit 7627a0edef54 ("ata: ahci: Drop low power policy board type")
+dropped the board_ahci_low_power board type, and instead enables LPM if:
+-The AHCI controller reports that it supports LPM (Partial/Slumber), and
+-CONFIG_SATA_MOBILE_LPM_POLICY != 0, and
+-The port is not defined as external in the per port PxCMD register, and
+-The port is not defined as hotplug capable in the per port PxCMD
+ register.
 
-  Task A (epoll_wait)                  Task B (queue reset)
-  napi_suspend_irqs()
-    rcu_read_lock()
-    napi = napi_by_id(id)
-                                       napi_disable_locked(napi)
-                                         hrtimer_cancel(&napi->timer)
-                                         napi_hash_del(napi)
-                                       netif_napi_del_locked(napi)
-                                         synchronize_net()
-                                         /* waits for Task A */
-    hrtimer_start(&napi->timer)
-    rcu_read_unlock()
-                                       kfree(rq)
-                                         /* timer still queued */
+Partial and Slumber LPM states can either be initiated by HIPM or DIPM.
 
-With netdevsim and debug objects:
+For HIPM (host initiated power management) to get enabled, both the AHCI
+controller and the drive have to report that they support HIPM.
 
-  [    3.073483] ODEBUG: free active (active state 0) object: 000000001504358f object type: hrtimer hint: napi_watchdog+0x0/0xa0
-  [    3.073515] WARNING: lib/debugobjects.c:629 at debug_print_object+0x1a4/0x3b0, CPU#0: napitimer/66
-  [    3.079603] CPU: 0 UID: 0 PID: 66 Comm: napitimer Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
-  [    3.084822] RIP: 0010:debug_print_object+0x1ae/0x3b0
-  ...
-  [    3.103822] Call Trace:
-  [    3.104408]  <TASK>
-  [    3.105933]  debug_check_no_obj_freed+0x496/0x5f0
-  [    3.109988]  kfree+0x33a/0x510
-  [    3.110715]  netdev_rx_queue_reconfig+0x357/0x580
-  [    3.111780]  netdev_rx_queue_restart+0x8f/0xc0
-  [    3.113924]  nsim_qreset_write+0x24d/0x350
-  [    3.117832]  full_proxy_write+0x109/0x1d0
-  [    3.118741]  vfs_write+0x1e3/0x1250
-  [    3.124758]  __x64_sys_pwrite64+0x18c/0x250
-  [    3.129645]  do_syscall_64+0xfb/0x590
-  [    3.131385]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+For DIPM (device initiated power management) to get enabled, only the
+drive has to report that it supports DIPM. However, the HBA will reject
+device requests to enter LPM states which the HBA does not support.
 
-Without debug objects, napi_watchdog() later runs on freed memory.
+The problem is that Apacer AS340 drives do not handle low power modes
+correctly. The problem was most likely not seen before because no one
+had used this drive with a AHCI controller with LPM enabled.
 
-Cancel the timer in __netif_napi_del_locked() right after clearing
-NAPI_STATE_LISTED, and start it in the three callers through a helper
-that cancels it again if LISTED is already clear.  Either the delete
-sees the queued timer or the start sees LISTED cleared.  The helper
-uses hrtimer_cancel() since hrtimer_try_to_cancel() doesn't dequeue a
-timer that is queued again while napi_watchdog() runs.  This also covers
-__netif_napi_del() callers that run their own grace period, and
-free_netdev().  With the fix, debug objects don't report a freed active
-timer anymore.
+Add a quirk so that we do not enable LPM for this drive, since we see
+command timeouts if we do (even though the drive claims to support DIPM).
 
-Fixes: 6f8b12d661d0 ("net: napi: add hard irqs deferral feature")
-Fixes: 3fcbecbdeb04 ("net: Add control functions for irq suspension")
-Fixes: 58e2330bd455 ("net: napi: Avoid gro timer misfiring at end of busypoll")
-Suggested-by: Eric Dumazet <edumazet@kernel.org>
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
-Link: https://patch.msgid.link/20261123-napi-timer-cancel-v2-1-00e6fc1be30f@columbia.edu
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Inlined the upstream timer helper in napi_complete_done() because it was the only affected call site. ]
+Fixes: 7627a0edef54 ("ata: ahci: Drop low power policy board type")
+Cc: stable@vger.kernel.org
+Reported-by: Tim Teichmann <teichmanntim@outlook.de>
+Closes: https://lore.kernel.org/linux-ide/87bk4pbve8.ffs@tglx/
+Reviewed-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Stable-dep-of: eca06bf59235 ("ata: libata-core: Disable LPM on ADATA SU650 with firmware XD0R3C0F")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/dev.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ drivers/ata/libata-core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/core/dev.c b/net/core/dev.c
-index 5fce3c474fd41..e25fa40847149 100644
---- a/net/core/dev.c
-+++ b/net/core/dev.c
-@@ -6345,9 +6345,16 @@ bool napi_complete_done(struct napi_struct *n, int work_done)
- 		return false;
- 	}
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index 96655ef79f7bf..267d5179806ba 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -4250,6 +4250,9 @@ static const struct ata_blacklist_entry ata_device_blacklist [] = {
+ 	/* AMD Radeon devices with broken LPM support */
+ 	{ "R3SL240G",			NULL,	ATA_HORKAGE_NOLPM },
  
--	if (timeout)
-+	if (timeout) {
- 		hrtimer_start(&n->timer, ns_to_ktime(timeout),
- 			      HRTIMER_MODE_REL_PINNED);
-+		/* Pairs with test_and_clear_bit(NAPI_STATE_LISTED)
-+		 * in __netif_napi_del().
-+		 */
-+		smp_mb();
-+		if (unlikely(!test_bit(NAPI_STATE_LISTED, &n->state)))
-+			hrtimer_cancel(&n->timer);
-+	}
- 	return ret;
- }
- EXPORT_SYMBOL(napi_complete_done);
-@@ -6716,6 +6723,11 @@ void __netif_napi_del(struct napi_struct *napi)
- 	if (!test_and_clear_bit(NAPI_STATE_LISTED, &napi->state))
- 		return;
- 
-+	/* Full barrier implied by test_and_clear_bit()
-+	 * pairs with napi_complete_done().
-+	 */
-+	hrtimer_cancel(&napi->timer);
++	/* Apacer models with LPM issues */
++	{ "Apacer AS340*",		NULL,	ATA_HORKAGE_NOLPM },
 +
- 	napi_hash_del(napi);
- 	list_del_rcu(&napi->dev_list);
- 	napi_free_frags(napi);
+ 	/* These specific Samsung models/firmware-revs do not handle LPM well */
+ 	{ "SAMSUNG MZMPC128HBFU-000MV", "CXM14M1Q", ATA_HORKAGE_NOLPM },
+ 	{ "SAMSUNG SSD PM830 mSATA *",  "CXM13D1Q", ATA_HORKAGE_NOLPM },
 -- 
 2.53.0
 
