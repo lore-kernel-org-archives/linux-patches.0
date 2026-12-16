@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444991;
-	b=DVzUoPtHJYHhSjzGKhN+SuouwRyl3/ouM6K2B1RuRTOtQTiwCak+vfTKf/xnaJRVnp6b
-	 H3thrJPPQep9V5OwfIfVJqsY2ChH3qIcdl8WBl7WbNoYDty47LYAejHhkvAjsopTW5Bna
-	 u2LXlw8hVHbInFQUxo8P6NorW5oPu9gVMVBfBrdF33Wv0wvEk+O7MD05n3f0XOFxUHH9h
-	 K7hzC6oftpF8t9XZ68qgaziBlDpBAOkLVYRxcD8VHSFcLDiiN2hSe7MchBQWJGVCqC+FX
-	 S6pHDouD6z7h51hwqovWzLm8QXMBl2ZDkAiR0c4V3XokIKsobtdSneYAVCJ1nXb5IFQ==
+	t=1797444994;
+	b=netxhq8f1P5+ycirJRtoaY1rEj5vm4WaeFGuOhTUYOpTX5cGhBcyVWicsi9uqnpKhQh2
+	 Wid/mM1mgIj4H5UiytX/QWBfVfrmaeepO0FP+8QcaYjahy2yI5pcCdz8W0lN5rUYNADML
+	 AkHbkI/12rw2hk4gecb1gDyaxjahj8v/od+JVmoNOs/5CUaryNallaWd2tqRloEUNQKvQ
+	 BkIwQV4XhHtA7ddpUepN8lnMGi4dvKUaRX5sBZ2w0JIjCamIjUUcXQjlab5a9n74mgM9i
+	 B135uXXnCAxOgOl67NQ5UhmXk5I3cNEhhS3AEX9W3xXW68pAYK9WMWaiJKj4sC6rIMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444991;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444994;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bab3P6s04KpDAIG60kUkLPjHo2STVtKfBwv4ABhqtdc=;
-	b=krJ5DU5hmqC/G/DwglEIrtcD925+Ncp6Q6pse8MaXm5NqKNLT2ZwrrsSe5DLP1wiv68x
-	 NgLpjMpIlfSwxu5ME0I/7k786LF4IQIOuv23MbpeUBBq21c47JMQT3ohq6Yk2WPi2VGDY
-	 2MphN2A2dbcpuQQln1z/dI0NzGU3KhEY+4NysY2rHk+VNN9kgjw/XKTQyZgZi0uIJ48dx
-	 DC6I45ITrcOAdhOtO8ExGO1vL1wakDbcsaTpdmdP6QjYYYVm8OxZhkNB3rdFItCnoiVoj
-	 8o/158+XmU7SrRPy9lCZ2ZEdE+Y/f9eE+PYf4MnHgQoNFo5xBd/4jdas+5ls3cqJtoA==
+	bh=sSOCziP6xI9YCT6FiK4WcbRbwNwuH7UW7v632nOEqhY=;
+	b=Fu6kGiYHMDvxNHQZ4y86qXu7wWDB+rTND/CWxjQPHCv23ECEnraqckvI9MT9+qKTYm/o
+	 tibWmaw3pMWX7QprlJTlBZi6tV4XsBx3E5vaoFF49zmuiGGaUnDlE+YT4fFEUOvFjdCtt
+	 2aBC9YDAvdQzKwkPzZS1bUoz+Wio/zb5AbP2ZcxoOnS4uX6x2I16lkULBwG9rEF3OTn6n
+	 4JqQNL0oBc4ewLVPB4rueE6h4PPllELI4j8Lhz7ASgcAwtZWGQcGsSiHlnWS+Kk2IKOBI
+	 fXDnybdYVbliOBrV/Cl0ns3gIjPOXs1mUJhXxG38azbRGKUzRt9ru/uHqeBOnoNhOdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+SnUwUO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="tKp+Ov/o";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40DDF606A31D;
-	Wed, 16 Dec 2026 18:16:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07044606A336;
+	Wed, 16 Dec 2026 18:16:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+SnUwUO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9579A1F00936;
-	Wed, 16 Dec 2026 18:16:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKp+Ov/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C9821F00936;
+	Wed, 16 Dec 2026 18:16:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444991;
-	bh=Bab3P6s04KpDAIG60kUkLPjHo2STVtKfBwv4ABhqtdc=;
+	s=korg; t=1797444993;
+	bh=sSOCziP6xI9YCT6FiK4WcbRbwNwuH7UW7v632nOEqhY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N+SnUwUOAS852yqG/RgCuLZcJvfyglYR7of0yRnVGx2cRIN5gkDCueBY62P5rFiPM
-	 dnuOMto9uWAX1Aj63HUreQFGMIcJmG2+X33hm7x+dHvlLmd3BoHxJr9q6DHj3on0eT
-	 y/MQtNPtbacUJPEiXnOLJShOpXjPdm8BExFviRbA=
+	b=tKp+Ov/o06BKXW/atPbwp2+YVHvIQQMMGKm6bZCs9o+xgPYjzeF31uy/EL2J9lzM4
+	 0N2uWHOje5soUcK7WMGtosXWs1LJ8GkIm2VMtD9opQOYWn/0LAQgSZjqeV/HcowbP2
+	 PavmxEzhf0bHVqdrDxKmvIWzH5l4KEK+FJwKfv04=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stanley Jhu <stanleyjhu@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.1 299/540] scsi: ufs: ufs-pci: Check hba->vops in system PM callbacks
-Date: Wed, 16 Dec 2026 15:49:16 +0100
-Message-ID: <20261216145254.460845972@linuxfoundation.org>
+	Yichong Chen <chenyichong@uniontech.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.1 253/540] ext4: cap migration extent length at EXT_INIT_MAX_LEN
+Date: Wed, 16 Dec 2026 15:48:30 +0100
+Message-ID: <20261216145253.217339806@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,56 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stanley Jhu <stanleyjhu@google.com>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-commit 947d8e9a4d1ea6cc71427e7f701e5c2cf35391c9 upstream.
+commit b0a3f2c102e8c718e03be45f831e279ba9f6b112 upstream.
 
-ufshcd_pci_tbl[] defines the Samsung 0xC00C and AMD 0x1B29 PCI IDs with
-.driver_data set to 0, so ufshcd_pci_probe() leaves hba->vops NULL. Both
-ufshcd_pci_suspend_prepare() and ufshcd_pci_resume_complete() dereference
-hba->vops->name without checking hba->vops:
+update_extent_range() keeps merging physically and logically contiguous
+blocks without limiting the accumulated range.  The maximum length of an
+initialized extent is EXT_INIT_MAX_LEN, because the MSB of the 16-bit
+ee_len field is used to mark unwritten extents.
 
- 1. System suspend on an AMD 0x1B29 or Samsung 0xC00C host enters the PM
-    prepare phase and calls ufshcd_pci_suspend_prepare().
+finish_range() can therefore store a range longer than EXT_INIT_MAX_LEN
+in ee_len.  A range of 32769 blocks is stored as 0x8001, which
+ext4_ext_is_unwritten() treats as an unwritten extent and
+ext4_ext_get_actual_len() reports as 1 block, so the migrated file
+silently loses its data.
 
- 2. ufshcd_pci_suspend_prepare() evaluates strcmp(hba->vops->name,
-    "intel-pci"), dereferences NULL, and triggers a kernel oops in the
-    suspending task.
+Stop merging once the accumulated range reaches EXT_INIT_MAX_LEN, so
+migration creates several valid extents instead.
 
-Check that hba->vops is non-NULL before reading hba->vops->name in both
-callbacks so hosts without variant operations use the generic
-ufshcd_suspend_prepare() and ufshcd_resume_complete() paths.
-
-Fixes: bb44826c3bdb ("scsi: ufs: ufs-pci: Fix S0ix/S3 for Intel controllers")
-Cc: stable@vger.kernel.org
-Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
-Reviewed-by: Adrian Hunter <adrian.hunter@intel.com>
-Link: https://patch.msgid.link/20261111084853.3530107-1-stanleyjhu@google.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260910034000.3155420-1-chenyichong@uniontech.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/ufs/host/ufshcd-pci.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/ext4/migrate.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/ufs/host/ufshcd-pci.c
-+++ b/drivers/ufs/host/ufshcd-pci.c
-@@ -589,7 +589,7 @@ static int ufshcd_pci_suspend_prepare(st
- {
- 	struct ufs_hba *hba = dev_get_drvdata(dev);
- 
--	if (!strcmp(hba->vops->name, "intel-pci"))
-+	if (hba->vops && !strcmp(hba->vops->name, "intel-pci"))
- 		return ufs_intel_suspend_prepare(dev);
- 
- 	return ufshcd_suspend_prepare(dev);
-@@ -599,7 +599,7 @@ static void ufshcd_pci_resume_complete(s
- {
- 	struct ufs_hba *hba = dev_get_drvdata(dev);
- 
--	if (!strcmp(hba->vops->name, "intel-pci")) {
-+	if (hba->vops && !strcmp(hba->vops->name, "intel-pci")) {
- 		ufs_intel_resume_complete(dev);
- 		return;
- 	}
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -70,7 +70,8 @@ static int update_extent_range(handle_t
+ 	 */
+ 	if (lb->first_pblock &&
+ 		(lb->last_pblock+1 == pblock) &&
+-		(lb->last_block+1 == lb->curr_block)) {
++		(lb->last_block+1 == lb->curr_block) &&
++		(lb->last_block - lb->first_block + 1 < EXT_INIT_MAX_LEN)) {
+ 		lb->last_pblock = pblock;
+ 		lb->last_block = lb->curr_block;
+ 		lb->curr_block++;
 
 
