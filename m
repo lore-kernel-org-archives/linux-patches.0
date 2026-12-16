@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435776;
-	b=uopfFRn7XSfejSMcjEdtm293kP0RNTj2YxGmLewBG6rNxC+onZ4BLcR4TXI6RYoXRB0T
-	 JjSVGpPnEzst5EuZgvdrZ5RKP4YrK7MDzmRAoZoIfTRwHV8Gsmg4t4BstB3/GhaKHbVLH
-	 sapzBAfLcx/FD9D3KkLwWf3HRfKKHpAVjtISEA+1NANRoo0PC1XXH+hPvoeaFhnNjA2r7
-	 vzWD2aN92/Gd2j6bVGsA7uBeEIi3YCnUmbaAPX7vQw0oYyKkXtKI92vMACN0sGcmsaPNJ
-	 dJnjbBo7bpK6o3nU2izsGZSWn5/+dP/3IJJt9VP94ZtjuLrMpI7NZsYGQ/7gtGRQRmQ==
+	t=1797435779;
+	b=nstEGnf6Oa3VW5D0s8NnEa3T9uq+z3+OIH9cu4dVD9gCZj62DmKdHSZwFErsvnpfT+Lu
+	 +AGm+CnPOKIT267JlRBT61HaR/eUZtYC6pHdZ6LzYHwg7fvxT+xh1X+Hr61ZhghWAyZgm
+	 lStphnvEi+/ySNOTI0OJzxeq2ViYLb5msPe8UlfuUAXbpPRUIm9iKSjOuXhd2KnFyimOA
+	 fG92PoHhGVIDDtCQLl+/HL9BVADI0JhTWSBmCyqkETMqtuqZCaD8aJzLZOdbHP/laCRDE
+	 Q0rziT9xcj+ceQZMPszZUTxWZt1b4kUVYziSmQVdzBkN29tdw0LFKDuFiodC9uMQgBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435776;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3PB8A+yx1FBeFvuhTs6uf62TexHdyhvPLK/EFiPmbQw=;
-	b=T6uzopmjpgrTcBI7oufTbdP/CuFfOdKBkLRBDP65fzpcX7d8jE7rxulQmzjIrWeddmCF
-	 EIIJeQy+nD7nzWLn1sLcqVKLT9OiM3OMnZF612+BCzwDLHGmUDdnPg0Mquumtob/pakim
-	 JtoJBKM/goeFlpSfmXHKeVo10Kx9TucEhvIcLrOQJAZk3SqD0V1P8zaVHE4QcxoClQAyA
-	 usHWX92YRtBQIPl5DjuVoLi42c7ViUPEjmOB+bMk+ufQeT4XE04q3WXKZcmlNdp95ki85
-	 rYy6bTKHEZO39G0lQfPlW0zk0sbOEg3Y10wecU1QGYscuFHJi3Rpl7pCBGdClJCry3A==
+	bh=cV+ZUaCp7946g4STjf6cti8Z1eHFiWsgYlil4dZwpuM=;
+	b=wYN4sQRjwY+7RWGLVh1rJ6damNFoZq5EF27zLYB1sx4sK++eH9ckPGNIG8sxAWNaDipr
+	 R/jg4nEO7Us50VD3wjTLu8iY5a0pAQyGifAfs2urIfvQ5sOvGojVqQMGnbh4LKKSNrXsK
+	 Dgj5dQ3AMMB13vdNUAUBFT45cGZunIs8d3TK7HfHJcxWIyuCZrH52dADfsV7MPIbvQkFx
+	 dylYs8y2tx9COlSdm5khS+jfmYh3dua8pKC+UeFf1naj2sqxXvyfnbN4bqI3T3hQw84vB
+	 Rvp8P2PlfvSv7+toBajvLUGTmoko50bkKMoRCg1+mUigUE10il43exWXOnUk77RMZiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0XNb3lWt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X7Jj2SAL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A95BF606A31D;
-	Wed, 16 Dec 2026 15:42:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D907606A320;
+	Wed, 16 Dec 2026 15:42:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0XNb3lWt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 079A61F00936;
-	Wed, 16 Dec 2026 15:42:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X7Jj2SAL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C15FA1F00936;
+	Wed, 16 Dec 2026 15:42:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435776;
-	bh=3PB8A+yx1FBeFvuhTs6uf62TexHdyhvPLK/EFiPmbQw=;
+	s=korg; t=1797435779;
+	bh=cV+ZUaCp7946g4STjf6cti8Z1eHFiWsgYlil4dZwpuM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0XNb3lWtDmgwpCvet3pcpRxKChugWg2DQWUr/BNVHc8h3Bfl6E+dgcm96MmlFupOr
-	 +9BvyMeSBD0/8PZznuEmJ7Y+VnBr1uKF4JUmvbm7sn3FKwqoemRkUhR0Rrvk6+iwsi
-	 rbWS3zu5ijP0/LS6zszwxjKF6hy6WesK9UZxNCYI=
+	b=X7Jj2SALSfFWEaxMzWTJ84V83eh2onSSPXvPJI8SKX7GD2RUPniKeSPBsNygY8Zxo
+	 PLv1oLYH7m39EasE1ql1x+XN74na0OQkm7d86Zmi4FLCUFME4vOe+t/P9bTD7pws/J
+	 Iwe2ZB8bS3Dk1eisfd/gSaz23YQ+Tjc6U/6NssG8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
-	Diogo Ivo <diogo.ivo.sx@renesas.com>
-Subject: [PATCH 7.3 0783/1124] tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on G3L
-Date: Wed, 16 Dec 2026 15:48:44 +0100
-Message-ID: <20261216145402.428492115@linuxfoundation.org>
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 7.3 0784/1124] 6lowpan: fix netdev_priv() type confusion in lowpan_event()
+Date: Wed, 16 Dec 2026 15:48:45 +0100
+Message-ID: <20261216145402.454937293@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,48 +69,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-commit 9af3fc0f7ea64aeb53e17959d3249c6ff5ce6cfc upstream.
+commit 092207b6f1b6da952d9fd71aa92a5215e20bc6c9 upstream.
 
-The RSCI port types ask for a RX FIFO trigger equal to their FIFO size,
-which rsci_scif_set_rtrg() clamps to fifosize - 1. RDRF is raised once
-the FIFO holds at least RTRG bytes, so the receive interrupt arrives
-with a single byte of space left, causing overruns at 115200 baud on
-RZ/G3L.
+lowpan_event() assumes any netdevice with dev->type == ARPHRD_6LOWPAN
+has a struct lowpan_dev in netdev_priv(dev). However, non-6LoWPAN
+devices can also have ARPHRD_6LOWPAN, e.g. a TUN device via TUNSETLINK
+or a bonding device inheriting dev->type from its lower device.
 
-Every other port with a FIFO triggers at half of it, SCIF at 8 of 16 and
-HSCIF at 64 of 128. The only exceptions are SCIFA and SCIFB which set it
-to 1 because they have no hardware FIFO timeout and a higher trigger
-would leave bytes in the FIFO.
+Bringing such a device up or down causes lowpan_event() to read and
+overwrite unrelated netdev_priv() memory. Since unprivileged users can
+create TUN and bonding devices in a user and network namespace, they
+can corrupt struct bonding and trigger a slab use-after-free.
 
-Trigger at half the FIFO (16 of 32) for RSCI_PORT_SCIF32_SINGLE_TCLK.
+Also check dev->ndisc_ops == &lowpan_ndisc_ops, which is set only by
+lowpan_register_netdevice() on genuine 6LoWPAN devices.
 
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Fixes: 5609c185f24d ("6lowpan: iphc: add support for stateful compression")
+Fixes: 2ad3ed59198c ("6lowpan: add 802.15.4 short addr slaac")
 Cc: stable@vger.kernel.org
-Fixes: 8f18d3cbd920 ("serial: sh-sci: Add support for RZ/G3L RSCI")
-Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
-Co-developed-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
-Link: https://patch.msgid.link/20261127-divo-ssgrlpcsrc-2996-rsci-rx-fixes-v1-3-cad6ce9f83bc@renesas.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-97b284e0-576e-4373-b62f-eb132f482b91
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://lore.kernel.org/20261106225930.1379968-1-roman.gushchin@linux.dev
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/serial/sh-sci.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/6lowpan/6lowpan_i.h |   13 ++++++++++---
+ net/6lowpan/core.c      |    2 +-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
---- a/drivers/tty/serial/sh-sci.c
-+++ b/drivers/tty/serial/sh-sci.c
-@@ -3330,10 +3330,10 @@ static int sci_init_single(struct platfo
- 		sci_port->rx_trigger = 64;
- 		break;
- 	case PORT_SCIFA:
--	case RSCI_PORT_SCIF32_SINGLE_TCLK:
- 		sci_port->rx_trigger = 32;
- 		break;
- 	case RSCI_PORT_SCIF32:
-+	case RSCI_PORT_SCIF32_SINGLE_TCLK:
- 		sci_port->rx_trigger = 16;
- 		break;
- 	case PORT_SCIF:
+--- a/net/6lowpan/6lowpan_i.h
++++ b/net/6lowpan/6lowpan_i.h
+@@ -2,19 +2,26 @@
+ #ifndef __6LOWPAN_I_H
+ #define __6LOWPAN_I_H
+ 
++#include <linux/if_arp.h>
+ #include <linux/netdevice.h>
+ 
+ #include <net/6lowpan.h>
+ 
+-/* caller need to be sure it's dev->type is ARPHRD_6LOWPAN */
++extern const struct ndisc_ops lowpan_ndisc_ops;
++
++static inline bool lowpan_is_dev(const struct net_device *dev)
++{
++	return dev->type == ARPHRD_6LOWPAN &&
++	       dev->ndisc_ops == &lowpan_ndisc_ops;
++}
++
++/* caller must ensure lowpan_is_dev(dev) is true */
+ static inline bool lowpan_is_ll(const struct net_device *dev,
+ 				enum lowpan_lltypes lltype)
+ {
+ 	return lowpan_dev(dev)->lltype == lltype;
+ }
+ 
+-extern const struct ndisc_ops lowpan_ndisc_ops;
+-
+ int addrconf_ifid_802154_6lowpan(u8 *eui, struct net_device *dev);
+ 
+ #ifdef CONFIG_6LOWPAN_DEBUGFS
+--- a/net/6lowpan/core.c
++++ b/net/6lowpan/core.c
+@@ -113,7 +113,7 @@ static int lowpan_event(struct notifier_
+ 	struct in6_addr addr;
+ 	int i;
+ 
+-	if (dev->type != ARPHRD_6LOWPAN)
++	if (!lowpan_is_dev(dev))
+ 		return NOTIFY_DONE;
+ 
+ 	idev = __in6_dev_get(dev);
 
 
