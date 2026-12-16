@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433704;
-	b=E/jJ1OW+KHOy8hp8yY/kURDtFuMSLqKc5ipMjGvbjtWhYQ54tHqNzDMeGNqeO5aA/OCp
-	 3kk9VZdMr8unmLH6YFM+JVEcIXruxD6Lw0hEfLCPOziImzem1or68eNtgsVrR8yFivlaU
-	 QDe7sQbQ0L6ufWYZrzauJi4EpjzYKqMUKu5QR3kk3XP+h2Or8rl18fr1w+jxdeIuf9ykT
-	 08oTyxxFEOJ8/izL1z124qCcSojmF095XrtkxCkKR3RBbwYEkiDyy+PFviObUAeAbfL4p
-	 ig/TJV6YKl2la+8v6ebYKFiIge11STA3sBf0xmX5QdmT3FZEZ6ntwLCo23zlC8j9+mw==
+	t=1797433707;
+	b=NeKlay01bfsILMm9MPN9Yr3IdRUnQ0Aj41kRoY2gMFxjb9x2agc8mu0WWznHT4pW28/y
+	 ZfBzC+vQXZHS9lXdmb2RWNvT9mu5hIOyWM6W7xbQdEcHu+UDI6C9r+VvsvaiUYuDSdLrH
+	 5SmIhUDL+LBbYYe9/3NZjfel8N+Wpba3yaDY3FnWjQHlFDyI20zB0mgq+RaiKR08aFCWS
+	 nu+MT5M+C983+dmjKtjKisMEHJC4gxmkGlqOeHdYQjWBx3+HGVOq52uBd5jqM0fkGuce5
+	 R9OO7sY0CTnRWKTDG26WjGF7wt8rLwZnHFgEr/IKtuESB2A9P/7qooxDTzX8LlrnJ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433704;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433707;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GyXLPNrldBUuVWG7OKbpjROCEOd9ku+EwNJsTJjwd6s=;
-	b=p2ry6/9F3ORUpPfAW6C2emg9ascSbQUBZJKomMnb+EUgvMPHL6l7W9yrDN2BlhLkyy/Y
-	 HCD62t7EBNFUJo1Ydwi0uXrtrce/yYygvn21vLEUgLsxDJy4YHNVbNh/DavxOhWXr6Hca
-	 KEKIaNSZDUrOHMBt3XaouupD1pacdpWANGwHWXo73KbwGYXlnXdoNyD92sB1175Ygz48Y
-	 LoFGTiWiUjjLD8oLbfGu7LrsIq0FArKtxCpoVILdrARuXGLZ0XJMXmLuXV12KrasykQVL
-	 I0l6GqfA4oPk/WzSDv9g3XCPNDuO4j2hL4ZZ+DyhXYH7FEswzlV+W5mRC9J5PhfSxsQ==
+	bh=9T0Iii2HaK3ArOo7vsajnt2rDQzVemRr6Z1QMe1IH/o=;
+	b=kHwx0SD37eNCed1sRHHfNaClx6k+AUgXJGZCPMt2eJMoyAfUrSidSI1+yUIxabhTOyI0
+	 iIDLk9/D1cML73CclkVTAITQ8o0A84FWunqjVSd0HmB0BpWnaDhk0x2aUr/JX+QRPaQrD
+	 Vf/5X+zbMw5nQVM420WwHP8hdfVF1djm0SPtMq5pVKiuUWegY0IOqGPyG5IUIwUPMmMwn
+	 Qn7mLN+arhJ4G9qnqjYAvYQP/mqiw8ZkifC9dtduRRrAr2copym279tO+bJ3BbjedAsl1
+	 Q76EJGm1vqKX+bkWP3wjc74MFQ57CVBRt+WXb35cGpMp/iumlzi81xhaU3MEcbKk6+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sinFEWrb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c849jMCp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E7B606A31D;
-	Wed, 16 Dec 2026 15:08:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049AE606A320;
+	Wed, 16 Dec 2026 15:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sinFEWrb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3502E1F00936;
-	Wed, 16 Dec 2026 15:08:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c849jMCp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14D7A1F00936;
+	Wed, 16 Dec 2026 15:08:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433703;
-	bh=GyXLPNrldBUuVWG7OKbpjROCEOd9ku+EwNJsTJjwd6s=;
+	s=korg; t=1797433706;
+	bh=9T0Iii2HaK3ArOo7vsajnt2rDQzVemRr6Z1QMe1IH/o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sinFEWrb1LoxkiWMNk6sKNk7hxJyVT0lk7Lrjdgd6Q5iSeubpfnIS4JNHJvBWGgn7
-	 AHk6PALZt8ONCjGrnGBZFlrU/yDbUrdHJcK4292jg2F8YOyGrXGAD98RPeFUMfs/O1
-	 z8BIiioxJ4UoERRqMXbkr3Se3YVVEUe7CFS9elsk=
+	b=c849jMCpBvBHpB/p7H3ZvF1Ec0RwUyK3sqYMECrXkTXbHBwLEC2lh1igjOejEEMuE
+	 h2uNCtqJ4uTKqD91f+U0sMUa31ZndPWg/fZ2UnV5EnTIFS5k4MDd1NT3J4ns++kF6x
+	 ShZBBVfKPRw/jVSZArLfkkSeCIQwQu/rrklh5VXQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	on Sim <tlatkdgus1@gmail.com>,
-	Xin Long <lucien.xin@gmail.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Dan Carpenter <error27@gmail.com>,
+	Zack Rusin <zack.rusin@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0300/1124] sctp: validate SACK pull length against chunk length, not skb length
-Date: Wed, 16 Dec 2026 15:40:41 +0100
-Message-ID: <20261216145349.961094514@linuxfoundation.org>
+Subject: [PATCH 7.3 0301/1124] drm/vmwgfx: Fix NULL vs error pointer bug in vmw_prime_import_sg_table()
+Date: Wed, 16 Dec 2026 15:40:42 +0100
+Message-ID: <20261216145349.989312744@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,50 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xin Long <lucien.xin@gmail.com>
+From: Dan Carpenter <error27@gmail.com>
 
-[ Upstream commit 533ec433efdc11196f438da90d683053a57257ff ]
+[ Upstream commit 1914e9ac680d04613d25e545a2733d2e4d870fe3 ]
 
-sctp_sm_pull_sack() derives its pull length from the num_gap_ack_blocks
-and num_dup_tsns fields in the SACK body, but validates it against
-chunk->skb->len (the remaining packet data) rather than the SACK chunk's
-declared length. A malformed SACK with an inflated num_dup_tsns can pass
-this check when subsequent chunks pad the skb, advancing skb->data past
-the SACK boundary into later chunks.
+The vmw_prime_import_sg_table() function is expected to return error
+pointers on error and not NULL.  Otherwise it leads to a NULL dereference
+in the caller drm_gem_prime_import_dev().
 
-This misaligns the skb cursor for subsequent chunk processing. When an
-AUTH chunk follows, sctp_sf_authenticate() reads and compares the HMAC
-digest from the wrong skb offset while sctp_auth_calculate_hmac() writes
-the computed HMAC through the correct chunk_hdr pointer, bypassing the
-authentication check.
+Propagate the error code from vmw_bo_create().
 
-Fix by validating the computed pull length against the chunk's declared
-body length instead of the total remaining skb data.
-
-Fixes: 730fc3d05cd4 ("[SCTP]: Implete SCTP-AUTH parameter processing")
-Reported-by: on Sim <tlatkdgus1@gmail.com>
-Signed-off-by: Xin Long <lucien.xin@gmail.com>
-Link: https://patch.msgid.link/3fbf59d17a91c46098e3d4115e06987918b68c45.1794495702.git.lucien.xin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: b32233acceff ("drm/vmwgfx: Fix prime import/export")
+Signed-off-by: Dan Carpenter <error27@gmail.com>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Link: https://patch.msgid.link/akPFZ-e9usvsYgf_@stanley.mountain
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/sctp/sm_statefuns.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_gem.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-index 64519fd8f9433..6a4205de0aa69 100644
---- a/net/sctp/sm_statefuns.c
-+++ b/net/sctp/sm_statefuns.c
-@@ -6372,7 +6372,8 @@ static struct sctp_sackhdr *sctp_sm_pull_sack(struct sctp_chunk *chunk)
- 	num_dup_tsns = ntohs(sack->num_dup_tsns);
- 	len = sizeof(struct sctp_sackhdr);
- 	len += (num_blocks + num_dup_tsns) * sizeof(__u32);
--	if (len > chunk->skb->len)
-+	if (len > ntohs(chunk->chunk_hdr->length) -
-+		  sizeof(struct sctp_chunkhdr))
- 		return NULL;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
+index a0233729b31a1..2969b74fff17a 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_gem.c
+@@ -187,7 +187,7 @@ struct drm_gem_object *vmw_prime_import_sg_table(struct drm_device *dev,
+ {
+ 	int ret;
+ 	struct vmw_private *dev_priv = vmw_priv(dev);
+-	struct drm_gem_object *gem = NULL;
++	struct drm_gem_object *gem;
+ 	struct vmw_bo *vbo;
+ 	struct vmw_bo_params params = {
+ 		.domain = (dev_priv->has_mob) ? VMW_BO_DOMAIN_SYS : VMW_BO_DOMAIN_VRAM,
+@@ -204,8 +204,10 @@ struct drm_gem_object *vmw_prime_import_sg_table(struct drm_device *dev,
+ 	dma_resv_lock(params.resv, NULL);
  
- 	skb_pull(chunk->skb, len);
+ 	ret = vmw_bo_create(dev_priv, &params, &vbo);
+-	if (ret != 0)
++	if (ret != 0) {
++		gem = ERR_PTR(ret);
+ 		goto out_no_bo;
++	}
+ 
+ 	vbo->tbo.base.funcs = &vmw_gem_object_funcs;
+ 
 -- 
 2.53.0
 
