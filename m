@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440604;
-	b=kQUCtvidyq3qUJlXfR3hO7IKlUzn17m5HRczRffLzNaHu/ff8c37TfXQQUXrb4A2nz6p
-	 d1wOjuK6dzvNsqx+hxPJe8gxAXUy/WmKmG2L789YFLY0v38t5eJz8kOv4dB/quTvZOKwt
-	 oLK4QJHxUieEVGli2G6DrUHsHuxOsQOzfZztaJNjg1RBbAaLyV+/L0jSqDWHEkDPCcUtd
-	 LIG2sT0X7WiVH75Ls6AvAFQHFmFlQ6Gl6f/2PeSvBrFV0v0XzlKeh2t8obMqC4XwSC2Q/
-	 2weuBsFgmPuC5zC8QJsoqzXd5NFOpJDwgyC3mL11qKLdzWYC/b0uWdoYeE8HMn+HNMg==
+	t=1797440607;
+	b=Q6ZCDQ/mL8VBn18uY1FHaCNWWVCl0W6t0TxfU19U9BAu6IvV3fIykEYLU46RpYifgMnD
+	 bN3kLNNlisKMKrNTdDmaawvP41W7C4ICzoG8EeJ2zeVrGLfUKJAPMA8XLX1KCeMXCbeYP
+	 hr8Ji88c6sR7qf8ygQiHkiOBWeFQiUh4t1LHWsDGm3HChT+/9/hgE7uqrbEhhiP+julPx
+	 Sgzv6P614BHA+VuOp+uT2oxCkTTXxsszAGVnzSHQiO24Mc7gr9cQa98EBfikEFCIqjciX
+	 CPF35NoXPNw8Pd7vXauwU4miC/ffixl21J0v50l4Yfh9BkY2A6X/7lmL6Psf2qdz7NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MDHdeH0KzxXbeSqNHLU6xjaedQAL/o37NTRcP3dlTB8=;
-	b=0l/XqbFKCNRyILMU0CIRWwzZZo9hGjxyNT4rnirL2eFGWBfkF6pUtCTwdUSoEQ8tl+ne
-	 O1dpRRrmYTeHjNVgiYzs9wRWo9j5Hhc+FOd9f1r1PTk45h2g6+a13CyohYwoRAFPqH64E
-	 R5pgffQIQtkZk24ybbc5JAB1K5kOTVcrjUHmOZB+w99AKntsplSkIwdmFp8HC054oD1Bh
-	 q98EF7+wNvDHJA3jygYSoRoOkM/CY3OVDpMEU8/cIxJksxIMjqi8Q4Fhtv780NWmZoJyP
-	 8rsuXzNfR+VqFB+9vVPUQrCnydaO2OuMjDdv0akZJF6oSNdsTCLuatS2hk4V+l9QFaw==
+	bh=mBsqv4otyrShK/9HssQuAzr5Pi18HlBhQugZgs+d3Vg=;
+	b=urQC1jRTd8h7mLsSx2B8qrzY47FTsrrT4qlelt4wK/TPulkIYeDw4oOmb9WsV/Er5Ynt
+	 3KTXRiJ/sI+KXA37NwCWBbjXvzvcFFIUcHoaF3+0KSF9H9yZNyc5v4wwmHiPag9aLYqT+
+	 j2i5AGAFnjItSXxfEzdoXM46fyD8exkk9nZgcNCYVcrMUn8afKkv+dtXjfVh8yxb4BVGh
+	 afCqaxKeTIf7Lm+CSgHHUmfi2IB7xd5KQbMpQF/sESdQ8V2o9oEzauwDB8zpk6ZnFKV4P
+	 OIiAUSVp4E7t5nCbGJ/eW8FAMqQKhLQc7wS9pDHgyu14N4kdh8S2JEvM//wNPAxT81Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=biY63w7Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p4qiyVlJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB45606A31D;
-	Wed, 16 Dec 2026 17:03:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF00606A31D;
+	Wed, 16 Dec 2026 17:03:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=biY63w7Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411791F00936;
-	Wed, 16 Dec 2026 17:03:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p4qiyVlJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F392B1F00936;
+	Wed, 16 Dec 2026 17:03:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440604;
-	bh=MDHdeH0KzxXbeSqNHLU6xjaedQAL/o37NTRcP3dlTB8=;
+	s=korg; t=1797440607;
+	bh=mBsqv4otyrShK/9HssQuAzr5Pi18HlBhQugZgs+d3Vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=biY63w7ZocDbK+PMGncWxsmuHDSuONrEfTdosjKYVLF++sgFveYHx+S83YfQ6rIo1
-	 IepxT2efYLHjI9gTn5pN/THS9X+VX+5md8kFks3My7XzadlXQQ0PB7NhqN6BEC/MbC
-	 2EBBwVmcn/c4ZUE0IXrNEUbIc/1tATjSo0OhnNgE=
+	b=p4qiyVlJIHYFyON1/Tt9z+/uyml4VuP2O16WBCzEmnXSrjqPea0qM6CCuEyb9wfso
+	 0MU0llTxQRlmb48fNF7ph8Erz0Y4rZ0X6ee3+eni9fKrqLd8K2++HUrodCMlFGp2hQ
+	 zxHfh4T07vmJj0kadrZkZHSveRtzSUDpflD4kpNQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dragos Tatulea <dtatulea@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 127/747] net/mlx5: Fix RoCE steering use-after-free on eswitch mode change
-Date: Wed, 16 Dec 2026 15:43:17 +0100
-Message-ID: <20261216145309.096077587@linuxfoundation.org>
+Subject: [PATCH 6.12 128/747] ip_gre: clear the optional GRE fields in ipgre_header()
+Date: Wed, 16 Dec 2026 15:43:18 +0100
+Message-ID: <20261216145309.126501221@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,80 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dragos Tatulea <dtatulea@nvidia.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2 ]
+[ Upstream commit 480e4c7108fbb9f6487ccaf7d3ca1b7cbfbb3224 ]
 
-mlx5_rdma_disable_roce() uses roce->ft to tell whether RoCE steering was
-set up, but mlx5_rdma_disable_roce_steering() frees the table, group and
-rule without clearing the pointers. The pointers in dev->priv.roce
-survive a devlink reload.
+ipgre_header() pushes the outer IPv4 header and t->hlen bytes of GRE
+header, but fills in only the IPv4 header and the base GRE header. When
+the tunnel sends a checksum, a key or a sequence number, those fields
+keep whatever was in the skb's headroom, and a packet socket bound to
+the device copies them to user space.
 
-If the next mlx5_rdma_enable_roce() returns early because the roce cap
-is now off, the next mlx5_rdma_disable_roce() passes the !roce->ft check
-and frees the stale objects a second time.
+Clear the whole header before filling it in.
 
-Caught on a CX-7 with KASAN when running the following sequence:
-
-  devlink dev eswitch set pci/$PF mode switchdev
-  devlink dev eswitch set pci/$PF mode legacy
-  devlink dev param set pci/$PF name enable_roce value false cmode driverinit
-  devlink dev reload pci/$PF
-  devlink dev eswitch set pci/$PF mode switchdev
-  devlink dev eswitch set pci/$PF mode legacy
-
-The first legacy transition frees the RoCE steering objects. After the
-reload, the roce cap is 0, so the switchdev transition creates nothing.
-The second legacy transition then hits:
-
-  BUG: KASAN: slab-use-after-free in mlx5_del_flow_rules+0x634/0x7c0 [mlx5_core]
-  Read of size 4 at addr ff11000109bd4200 by task devlink/7695
-  Call Trace:
-   mlx5_del_flow_rules+0x634/0x7c0 [mlx5_core]
-   mlx5_rdma_disable_roce+0x68/0x110 [mlx5_core]
-   esw_offloads_disable+0xe4/0x180 [mlx5_core]
-   mlx5_eswitch_disable_locked.cold+0x104/0x1dd [mlx5_core]
-   mlx5_devlink_eswitch_mode_set+0x418/0xfb0 [mlx5_core]
-   devlink_nl_eswitch_set_doit+0x1e5/0x4f0
-  ...
-  Freed by task 7581:
-   kfree+0x16c/0x5c0
-   mlx5_rdma_disable_roce+0x68/0x110 [mlx5_core]
-   esw_offloads_disable+0xe4/0x180 [mlx5_core]
-   mlx5_eswitch_disable_locked.cold+0x104/0x1dd [mlx5_core]
-   mlx5_devlink_eswitch_mode_set+0x418/0xfb0 [mlx5_core]
-
-The fix is simple: clear the pointers after freeing the objects so
-that mlx5_rdma_disable_roce() can return early.
-
-Fixes: 80f09dfc237f ("net/mlx5: Eswitch, enable RoCE loopback traffic")
-Signed-off-by: Dragos Tatulea <dtatulea@nvidia.com>
-Reviewed-by: Mark Bloch <mbloch@nvidia.com>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261202122656.3434304-1-tariqt@nvidia.com
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Suggested-by: Ido Schimmel <idosch@nvidia.com>
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Link: https://patch.msgid.link/f47cbe20b0581760174e281f0b457d2cd8f57337.1795755931.git.kyuwoncho18@gmail.com
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/rdma.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/ipv4/ip_gre.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/rdma.c b/drivers/net/ethernet/mellanox/mlx5/core/rdma.c
-index 5c552b71e371c..ed194724a8e54 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/rdma.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/rdma.c
-@@ -15,8 +15,11 @@ static void mlx5_rdma_disable_roce_steering(struct mlx5_core_dev *dev)
- 	struct mlx5_core_roce *roce = &dev->priv.roce;
+diff --git a/net/ipv4/ip_gre.c b/net/ipv4/ip_gre.c
+index f4a269938340a..640e30c9292e1 100644
+--- a/net/ipv4/ip_gre.c
++++ b/net/ipv4/ip_gre.c
+@@ -904,6 +904,7 @@ static int ipgre_header(struct sk_buff *skb, struct net_device *dev,
+ 		return -needed;
  
- 	mlx5_del_flow_rules(roce->allow_rule);
-+	roce->allow_rule = NULL;
- 	mlx5_destroy_flow_group(roce->fg);
-+	roce->fg = NULL;
- 	mlx5_destroy_flow_table(roce->ft);
-+	roce->ft = NULL;
- }
- 
- static int mlx5_rdma_enable_roce_steering(struct mlx5_core_dev *dev)
+ 	iph = skb_push(skb, needed);
++	memset(iph, 0, needed);
+ 	greh = (struct gre_base_hdr *)(iph+1);
+ 	greh->flags = gre_tnl_flags_to_gre_flags(t->parms.o_flags);
+ 	greh->protocol = htons(type);
 -- 
 2.53.0
 
