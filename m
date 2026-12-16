@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438941;
-	b=CyGF6fH1qiaQshSCF2UCfcjRmamWKMFXfSYeTziXnvna2PK0+DFGsnsH4nnUo2Wah5s2
-	 z74Pzz9r0v6Imn+rVQlWlvIYVlf+mX55SIu8AUEgU4deSjWFRqu+f1ej8fx9S9GGoeQuG
-	 TEntbRkmPvBtfyK6F0FwPGT/xbXaa0gbnKm49oobWlhH+HVyREKcY3SSfm4N5vKsIBBt/
-	 YkqnrL8q9KV7I5Ym26LLB8FkByT1QBdDtcSAPTuHWuhi3e6/YZ44aA1oesLIvnYldUSvV
-	 RseSH8a/X4EKNguD3ObazzmoqMGgzJr1JTJG7kEBKj0R8IP7XetfYqbaS65MGtSK/BA==
+	t=1797438944;
+	b=gvG4TpYlnHDuWolULTeiQ8orYyQUg5PrLdj00ws/zT61+JIlsn2iaH/3XbCSi44dpS6r
+	 ionvn3asZPKrLVF/ZckEDi/AmBDsQ/zH6AXhYdJCNRzrTBLl8EuJiCzIGM2Ps0O4Uu8x6
+	 Jy8ReryJ35puA3VvDckBc4EPdcE2lhmvjGtm2NpSlLhUXxrhrLG1+Z7L2KfHXAsU6ouaI
+	 iS4qODkwWRQwPHJchT3F8ceyGDcQ5BS/0QllRfi+5QJxVKr+gA0J6Im2UjTXOAm+SBP8y
+	 xBEndT7prIYraETpO/yfxRN+mgR7sdXGq58MScZmujD7OWjveMr7/Hikabars8BYIOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438944;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5gaBXB4CycDFvgEvWlwsbv0FRcxGTso9f+qH9U3XBxg=;
-	b=oN7+KShYZ02Zlr8Et+YzqlxGsrwKe+FS/tzoVMt8qKY364InyUzCiqme3X5fzr93hv/B
-	 OT73la+P2ZIntZfnPcGxR8GATM99SNwkhBLpLWfxKfmDFnRmLxZGOJv5nbbhah+mNTn01
-	 PTVoiww+X3x0MsOKx4FJgpWAJEv0KJdMqO3fdCp/iMIPxX4ne47wuFzOfxDuRCdKV+SJG
-	 miSuAnZEsmP/kL00T9luGeBY8ZEFEBtPC8REIUFDIVUDEcsK0K3/FRIinD2lujj7Tg35Y
-	 fWnUt07Q47xIa9364as7X6z0ur74s6bd41vK476oPRKtbjVdXH8lFWKcUAbNKQE6dOg==
+	bh=ax5NcxhJpPKx9/z8vJ+gWbfvMoZ1j7aF03sUUADkx5A=;
+	b=Muc/NGQmU7+tUXf+NZW1J6s4DzESCZseC6vY5IeJDCqLB2bV27jSJiyKOPzXLpdeag0e
+	 zlg08xPtmRKXJTkHngFDPJAi2qKMGzuc5Gha3AmGLclZSTIGk1pDvXsL36XwewpdXwmGD
+	 qElRdsP/g0+WTH3hwNe6KWaxPceFXdRcGhhzN6kjpd1VUqN8fQVagqmAxiEYmcZZUlZVT
+	 i26rLbbD5MXSoqKq2xrKA4cAB+d4vk+VDpVRnUi28/x90OP8OxEU9Qgr+1ZMhnx7MdP+j
+	 cUMJ15NO3rxB5CBMLTy/pslBVz01nbwpsG8ksjv6H2Nvdr8apFLr564rdQbBBZUDFzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dOvadOWy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1d8+9VXk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECF2606A33F;
-	Wed, 16 Dec 2026 16:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24925606A339;
+	Wed, 16 Dec 2026 16:35:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dOvadOWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BCCC1F01565;
-	Wed, 16 Dec 2026 16:35:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1d8+9VXk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3752B1F01569;
+	Wed, 16 Dec 2026 16:35:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438941;
-	bh=5gaBXB4CycDFvgEvWlwsbv0FRcxGTso9f+qH9U3XBxg=;
+	s=korg; t=1797438943;
+	bh=ax5NcxhJpPKx9/z8vJ+gWbfvMoZ1j7aF03sUUADkx5A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dOvadOWyZ9CQI9H/UtFZHp9jWrL6W5UdnO5F+tx6VEdi85UlRDEYpu8eC1HBsoqho
-	 9zBlNv6vngo8iS/mKaJUBDoUr776cAronM3ih7Rw6ssGODdfFu1USSBZRxmBQYhi2P
-	 hmhKNt1rNocY0PxTAm+WyhfaXy20kDEtuDNRVZTo=
+	b=1d8+9VXk4QR2HyUncELRnIZS9j5YSvB8lv7qg9A7eR8hO5+K+1fT0pyIM8ObaAFkh
+	 1I/2bAVYMfET7f53b3ljwQ/w74ETreYLQoSpIo+HRUCUj87BPMM78De4MM5/bKG+mR
+	 evH3rwmMZsbK5ywbyy3qdm2kIzpJyn+dTmd9Xiyg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Down <chris@chrisdown.name>,
-	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 522/986] kho: dont fail kho_init() when debugfs is disabled
-Date: Wed, 16 Dec 2026 15:46:21 +0100
-Message-ID: <20261216145341.493236338@linuxfoundation.org>
+Subject: [PATCH 6.18 523/986] xfrm: Serialize offload stats updates with x->lock
+Date: Wed, 16 Dec 2026 15:46:22 +0100
+Message-ID: <20261216145341.515221425@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,169 +69,304 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Down <chris@chrisdown.name>
+From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit 5b8a3f8fc1e81bf5ae4c77e8b644a5e6883466a0 ]
+[ Upstream commit bb65a0da99bf4861dce01149ba64e875e47ae5a3 ]
 
-kho_init() fails if kho_debugfs_init() or kho_out_debugfs_init() can't
-create their debugfs entries, and a failed kho_init() turns KHO off.
-That made sense while KHO could only be finalised through debugfs, but
-commit 03d3963464a4 ("kho: make debugfs interface optional") made the
-debugfs interface optional, and these days KHO doesn't need any of its
-files to work.
+xfrm_dev_state_update_stats() calls into the driver, which adds to
+x->curlft and x->stats what the device counted since the last call.
+Callers use different locks, so two of them can refresh the same
+state at once and count the same packets twice, and a dump can copy
+the counters while another caller updates them.
 
-This is a problem because debugfs can be disabled at boot with
-debugfs=off, or by default with CONFIG_DEBUG_FS_ALLOW_NONE, in which
-case every attempt to create a debugfs entry returns -EPERM. Given that
-CONFIG_KEXEC_HANDOVER_DEBUGFS defaults to y when KHO is built in, KHO
-and LUO can't be used at all on such a kernel. With kho=on liveupdate=on
-debugfs=off, /dev/liveupdate never appears and a kexec hands nothing
-over. kho_init() doesn't log why, so the only sign of it is the
-WARN_ON_ONCE() that LUO then trips in kho_radix_add_key().
+Serialize all device stats refreshes with x->lock and assert it in
+xfrm_dev_state_update_stats(). Build the SA message of a netlink
+dump, get or notification under the same lock.
 
-So, let's carry on without the debugfs entries when they can't be
-created, as kho_in_debugfs_init() already does for the incoming FDT.
+The SA dump and xfrm_state_update_stats() walk the states under
+xfrm_state_lock, where x->lock cannot be taken: the lock order is
+x->lock, then xfrm_state_lock. Add xfrm_state_walk_batch(), which
+takes references on at most 32 states per xfrm_state_lock hold, and
+handle each state under x->lock after the list lock is dropped.
+States rejected by the dump filter count against the 32, so a filter
+that matches few states cannot keep the list lock held over the whole
+list. xfrm_state_walk() cannot give this bound: it calls back only
+for states that pass the filter. Walk markers and states being
+deleted do not count, so a call always covers 32 states or reaches
+the end of the list.
 
-Two things then run without KHO's debugfs directories for the first
-time. kho_debugfs_blob_add() would fail and trip the WARN_ON_ONCE() in
-its callers, so let's make it do nothing when it has no directory to add
-the blob to. kho_in_debugfs_init() would log an error on every KHO boot,
-so let's make it return early when the kho directory doesn't exist.
+Keep the refresh right before each state is copied, so every part of
+a multi-part dump still has current counters. When a state does not
+fit into the skb, put the walk marker back in front of it and drop
+the references, so no state stays referenced between two dump calls.
+If the state was unlinked meanwhile, skip it and go on.
 
-With this applied, test_kho and luo_kexec_simple both get their state
-back across a KHO kexec between two kernels booted with debugfs=off.
+copy_to_user_state() cannot take x->lock itself: build_expire() calls
+it with the lock held. Move the refresh out of it and let each caller
+refresh under x->lock. PF_KEY never refreshed and does not change.
 
-Fixes: 03d3963464a4 ("kho: make debugfs interface optional")
-Signed-off-by: Chris Down <chris@chrisdown.name>
-Link: https://patch.msgid.link/ea408fb02711a52bdd9aef4650c7079945a2bb71.1795835884.git.chris@chrisdown.name
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-[ sashal: Removed the now-unreachable err_free_fdt cleanup block. ]
+Fixes: c9fa320b00cf ("xfrm: copy_to_user_state fetch offloaded SA packets/bytes statistics")
+Fixes: f9f221c98fd8 ("xfrm: get global statistics from the offloaded device")
+Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
+Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adjusted the deletion to match direct net->xfrm.state_bydst access instead of xfrm_state_deref_prot(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/liveupdate/kexec_handover.c          | 12 ++----------
- kernel/liveupdate/kexec_handover_debugfs.c  | 19 +++++++++++--------
- kernel/liveupdate/kexec_handover_internal.h |  8 ++++----
- 3 files changed, 17 insertions(+), 22 deletions(-)
+ include/net/xfrm.h    | 12 ++++++
+ net/xfrm/xfrm_state.c | 87 +++++++++++++++++++++++++++++++++++++++----
+ net/xfrm/xfrm_user.c  | 45 ++++++++++++++++++++--
+ 3 files changed, 133 insertions(+), 11 deletions(-)
 
-diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index e10150a4c92c0..55b9c8dd74ddb 100644
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -1258,13 +1258,8 @@ static __init int kho_init(void)
- 		goto err_free_scratch;
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index bfbf1286202fc..fb1ee145877b0 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -130,6 +130,13 @@ struct xfrm_state_walk {
+ 	struct xfrm_address_filter *filter;
+ };
+ 
++#define XFRM_STATE_WALK_BATCH_SIZE	32
++
++struct xfrm_state_walk_batch {
++	struct xfrm_state	*states[XFRM_STATE_WALK_BATCH_SIZE];
++	unsigned int		count;
++};
++
+ enum {
+ 	XFRM_DEV_OFFLOAD_IN = 1,
+ 	XFRM_DEV_OFFLOAD_OUT,
+@@ -1704,6 +1711,9 @@ void xfrm_state_walk_init(struct xfrm_state_walk *walk, u8 proto,
+ 			  struct xfrm_address_filter *filter);
+ int xfrm_state_walk(struct net *net, struct xfrm_state_walk *walk,
+ 		    int (*func)(struct xfrm_state *, int, void*), void *);
++bool xfrm_state_walk_batch(struct net *net, struct xfrm_state_walk *walk,
++			   struct xfrm_state_walk_batch *batch);
++bool xfrm_state_walk_rewind(struct xfrm_state_walk *walk, struct xfrm_state *x);
+ void xfrm_state_walk_done(struct xfrm_state_walk *walk, struct net *net);
+ struct xfrm_state *xfrm_state_alloc(struct net *net);
+ void xfrm_state_free(struct xfrm_state *x);
+@@ -1728,6 +1738,8 @@ static inline void xfrm_dev_state_update_stats(struct xfrm_state *x)
+ 	struct xfrm_dev_offload *xdo = &x->xso;
+ 	struct net_device *dev = READ_ONCE(xdo->dev);
+ 
++	lockdep_assert_held(&x->lock);
++
+ 	if (dev && dev->xfrmdev_ops &&
+ 	    dev->xfrmdev_ops->xdo_dev_state_update_stats)
+ 		dev->xfrmdev_ops->xdo_dev_state_update_stats(x);
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index be62bd6345cd4..6445dade39f41 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2354,15 +2354,28 @@ EXPORT_SYMBOL(xfrm_state_check_expire);
+ 
+ void xfrm_state_update_stats(struct net *net)
+ {
++	struct xfrm_state_walk_batch batch;
++	struct xfrm_state_walk walk;
+ 	struct xfrm_state *x;
+-	int i;
++	unsigned int i;
++	bool done;
+ 
+-	spin_lock_bh(&net->xfrm.xfrm_state_lock);
+-	for (i = 0; i <= net->xfrm.state_hmask; i++) {
+-		hlist_for_each_entry(x, net->xfrm.state_bydst + i, bydst)
+-			xfrm_dev_state_update_stats(x);
+-	}
+-	spin_unlock_bh(&net->xfrm.xfrm_state_lock);
++	xfrm_state_walk_init(&walk, 0, NULL);
++	do {
++		done = xfrm_state_walk_batch(net, &walk, &batch);
++		for (i = 0; i < batch.count; i++) {
++			x = batch.states[i];
++			if (READ_ONCE(x->xso.dev)) {
++				spin_lock_bh(&x->lock);
++				if (x->km.state != XFRM_STATE_DEAD)
++					xfrm_dev_state_update_stats(x);
++				spin_unlock_bh(&x->lock);
++			}
++			xfrm_state_put(x);
++		}
++		cond_resched();
++	} while (!done);
++	xfrm_state_walk_done(&walk, net);
+ }
+ 
+ struct xfrm_state *
+@@ -2736,6 +2749,66 @@ int xfrm_state_walk(struct net *net, struct xfrm_state_walk *walk,
+ }
+ EXPORT_SYMBOL(xfrm_state_walk);
+ 
++bool xfrm_state_walk_batch(struct net *net, struct xfrm_state_walk *walk,
++			   struct xfrm_state_walk_batch *batch)
++{
++	struct xfrm_state_walk *x;
++	struct xfrm_state *state;
++	unsigned int visited = 0;
++	bool done = true;
++
++	batch->count = 0;
++	if (walk->seq != 0 && list_empty(&walk->all))
++		return true;
++
++	spin_lock_bh(&net->xfrm.xfrm_state_lock);
++	if (list_empty(&walk->all))
++		x = list_first_entry(&net->xfrm.state_all,
++				     struct xfrm_state_walk, all);
++	else
++		x = list_first_entry(&walk->all, struct xfrm_state_walk, all);
++	list_for_each_entry_from(x, &net->xfrm.state_all, all) {
++		/* Callers recheck state under x->lock before processing. */
++		if (data_race(READ_ONCE(x->state)) == XFRM_STATE_DEAD)
++			continue;
++		if (visited++ == ARRAY_SIZE(batch->states)) {
++			list_move_tail(&walk->all, &x->all);
++			done = false;
++			goto out;
++		}
++		state = container_of(x, struct xfrm_state, km);
++		if (!xfrm_id_proto_match(state->id.proto, walk->proto))
++			continue;
++		if (!__xfrm_state_filter_match(state, walk->filter))
++			continue;
++		xfrm_state_hold(state);
++		batch->states[batch->count++] = state;
++	}
++	list_del_init(&walk->all);
++out:
++	walk->seq = 1;
++	spin_unlock_bh(&net->xfrm.xfrm_state_lock);
++	return done;
++}
++EXPORT_SYMBOL(xfrm_state_walk_batch);
++
++bool xfrm_state_walk_rewind(struct xfrm_state_walk *walk, struct xfrm_state *x)
++{
++	struct net *net = xs_net(x);
++	bool linked;
++
++	lockdep_assert_held(&x->lock);
++
++	spin_lock(&net->xfrm.xfrm_state_lock);
++	linked = !hlist_unhashed(&x->bydst);
++	if (linked)
++		list_move_tail(&walk->all, &x->km.all);
++	spin_unlock(&net->xfrm.xfrm_state_lock);
++
++	return linked;
++}
++EXPORT_SYMBOL(xfrm_state_walk_rewind);
++
+ void xfrm_state_walk_init(struct xfrm_state_walk *walk, u8 proto,
+ 			  struct xfrm_address_filter *filter)
+ {
+diff --git a/net/xfrm/xfrm_user.c b/net/xfrm/xfrm_user.c
+index 2646ac6e7a1db..930ab7531182f 100644
+--- a/net/xfrm/xfrm_user.c
++++ b/net/xfrm/xfrm_user.c
+@@ -1139,8 +1139,6 @@ static void copy_to_user_state(struct xfrm_state *x, struct xfrm_usersa_info *p)
+ 	memcpy(&p->id, &x->id, sizeof(p->id));
+ 	memcpy(&p->sel, &x->sel, sizeof(p->sel));
+ 	memcpy(&p->lft, &x->lft, sizeof(p->lft));
+-	if (x->xso.dev)
+-		xfrm_dev_state_update_stats(x);
+ 	memcpy(&p->curlft, &x->curlft, sizeof(p->curlft));
+ 	put_unaligned(x->stats.replay_window, &p->stats.replay_window);
+ 	put_unaligned(x->stats.replay, &p->stats.replay);
+@@ -1498,11 +1496,34 @@ static int xfrm_dump_sa_done(struct netlink_callback *cb)
+ 	return 0;
+ }
+ 
++static int refresh_and_dump_state(struct xfrm_state_walk *walk,
++				  struct xfrm_state *x,
++				  struct xfrm_dump_info *info)
++{
++	int err = 0;
++
++	spin_lock_bh(&x->lock);
++	if (x->km.state != XFRM_STATE_DEAD) {
++		xfrm_dev_state_update_stats(x);
++		err = dump_one_state(x, 0, info);
++		if (err && !xfrm_state_walk_rewind(walk, x))
++			err = 0;
++	}
++	spin_unlock_bh(&x->lock);
++
++	return err;
++}
++
+ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ {
+ 	struct net *net = sock_net(skb->sk);
+ 	struct xfrm_state_walk *walk = (struct xfrm_state_walk *) &cb->args[1];
++	struct xfrm_state_walk_batch batch;
+ 	struct xfrm_dump_info info;
++	struct xfrm_state *x;
++	unsigned int i;
++	int err = 0;
++	bool done;
+ 
+ 	BUILD_BUG_ON(sizeof(struct xfrm_state_walk) >
+ 		     sizeof(cb->args) - sizeof(cb->args[0]));
+@@ -1516,7 +1537,6 @@ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ 		struct nlattr *attrs[XFRMA_MAX+1];
+ 		struct xfrm_address_filter *filter = NULL;
+ 		u8 proto = 0;
+-		int err;
+ 
+ 		err = nlmsg_parse_deprecated(cb->nlh, 0, attrs, XFRMA_MAX,
+ 					     xfrma_policy, cb->extack);
+@@ -1546,7 +1566,16 @@ static int xfrm_dump_sa(struct sk_buff *skb, struct netlink_callback *cb)
+ 		cb->args[0] = 1;
  	}
  
--	err = kho_debugfs_init();
--	if (err)
--		goto err_free_fdt;
--
--	err = kho_out_debugfs_init(&kho_out.dbg);
--	if (err)
--		goto err_free_fdt;
-+	kho_debugfs_init();
-+	kho_out_debugfs_init(&kho_out.dbg);
+-	(void) xfrm_state_walk(net, walk, dump_one_state, &info);
++	do {
++		done = xfrm_state_walk_batch(net, walk, &batch);
++		for (i = 0; i < batch.count; i++) {
++			x = batch.states[i];
++			if (!err)
++				err = refresh_and_dump_state(walk, x, &info);
++			xfrm_state_put(x);
++		}
++		cond_resched();
++	} while (!done && !err);
  
- 	if (fdt) {
- 		kho_in_debugfs_init(&kho_in.dbg, fdt);
-@@ -1283,9 +1278,6 @@ static __init int kho_init(void)
+ 	return skb->len;
+ }
+@@ -1567,7 +1596,10 @@ static struct sk_buff *xfrm_state_netlink(struct sk_buff *in_skb,
+ 	info.nlmsg_seq = seq;
+ 	info.nlmsg_flags = 0;
  
- 	return 0;
++	spin_lock_bh(&x->lock);
++	xfrm_dev_state_update_stats(x);
+ 	err = dump_one_state(x, 0, &info);
++	spin_unlock_bh(&x->lock);
+ 	if (err) {
+ 		kfree_skb(skb);
+ 		return ERR_PTR(err);
+@@ -3551,6 +3583,8 @@ static int build_expire(struct sk_buff *skb, struct xfrm_state *x, const struct
+ 	struct nlmsghdr *nlh;
+ 	int err;
  
--err_free_fdt:
--	put_page(kho_out.ser.fdt);
--	kho_out.ser.fdt = NULL;
- err_free_scratch:
- 	if (!is_kho_boot()) {
- 		for (int i = 0; i < kho_scratch_cnt; i++) {
-diff --git a/kernel/liveupdate/kexec_handover_debugfs.c b/kernel/liveupdate/kexec_handover_debugfs.c
-index a91b279f1b232..3cb2cc7c275a7 100644
---- a/kernel/liveupdate/kexec_handover_debugfs.c
-+++ b/kernel/liveupdate/kexec_handover_debugfs.c
-@@ -58,6 +58,10 @@ int kho_debugfs_fdt_add(struct kho_debugfs *dbg, const char *name,
- 	else
- 		dir = dbg->sub_fdt_dir;
- 
-+	/* The directories are NULL if they could not be created. */
-+	if (!dir)
-+		return 0;
++	xfrm_dev_state_update_stats(x);
 +
- 	return __kho_debugfs_fdt_add(&dbg->fdt_list, dir, name, fdt);
- }
+ 	nlh = nlmsg_put(skb, c->portid, 0, XFRM_MSG_EXPIRE, sizeof(*ue), 0);
+ 	if (nlh == NULL)
+ 		return -EMSGSIZE;
+@@ -3748,7 +3782,10 @@ static int xfrm_notify_sa(struct xfrm_state *x, const struct km_event *c)
  
-@@ -115,6 +119,9 @@ __init void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt)
+ 		p = nla_data(attr);
+ 	}
++	spin_lock_bh(&x->lock);
++	xfrm_dev_state_update_stats(x);
+ 	err = copy_to_user_state_extra(x, p, skb);
++	spin_unlock_bh(&x->lock);
+ 	if (err)
+ 		goto out_free_skb;
  
- 	INIT_LIST_HEAD(&dbg->fdt_list);
- 
-+	if (IS_ERR(debugfs_root))
-+		return;
-+
- 	dir = debugfs_create_dir("in", debugfs_root);
- 	if (IS_ERR(dir)) {
- 		err = PTR_ERR(dir);
-@@ -169,7 +176,7 @@ __init void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt)
- 		pr_err("failed exposing handover FDT in debugfs: %d\n", err);
- }
- 
--__init int kho_out_debugfs_init(struct kho_debugfs *dbg)
-+__init void kho_out_debugfs_init(struct kho_debugfs *dbg)
- {
- 	struct dentry *dir, *f, *sub_fdt_dir;
- 
-@@ -177,7 +184,7 @@ __init int kho_out_debugfs_init(struct kho_debugfs *dbg)
- 
- 	dir = debugfs_create_dir("out", debugfs_root);
- 	if (IS_ERR(dir))
--		return -ENOMEM;
-+		return;
- 
- 	sub_fdt_dir = debugfs_create_dir("sub_fdts", dir);
- 	if (IS_ERR(sub_fdt_dir))
-@@ -200,17 +207,13 @@ __init int kho_out_debugfs_init(struct kho_debugfs *dbg)
- 
- 	dbg->dir = dir;
- 	dbg->sub_fdt_dir = sub_fdt_dir;
--	return 0;
-+	return;
- 
- err_rmdir:
- 	debugfs_remove_recursive(dir);
--	return -ENOENT;
- }
- 
--__init int kho_debugfs_init(void)
-+__init void kho_debugfs_init(void)
- {
- 	debugfs_root = debugfs_create_dir("kho", NULL);
--	if (IS_ERR(debugfs_root))
--		return -ENOENT;
--	return 0;
- }
-diff --git a/kernel/liveupdate/kexec_handover_internal.h b/kernel/liveupdate/kexec_handover_internal.h
-index 217b8b25a5422..8a5a48344b5c3 100644
---- a/kernel/liveupdate/kexec_handover_internal.h
-+++ b/kernel/liveupdate/kexec_handover_internal.h
-@@ -27,17 +27,17 @@ int kho_finalize(void);
- int kho_abort(void);
- 
- #ifdef CONFIG_KEXEC_HANDOVER_DEBUGFS
--int kho_debugfs_init(void);
-+void kho_debugfs_init(void);
- void kho_in_debugfs_init(struct kho_debugfs *dbg, const void *fdt);
--int kho_out_debugfs_init(struct kho_debugfs *dbg);
-+void kho_out_debugfs_init(struct kho_debugfs *dbg);
- int kho_debugfs_fdt_add(struct kho_debugfs *dbg, const char *name,
- 			const void *fdt, bool root);
- void kho_debugfs_cleanup(struct kho_debugfs *dbg);
- #else
--static inline int kho_debugfs_init(void) { return 0; }
-+static inline void kho_debugfs_init(void) { }
- static inline void kho_in_debugfs_init(struct kho_debugfs *dbg,
- 				       const void *fdt) { }
--static inline int kho_out_debugfs_init(struct kho_debugfs *dbg) { return 0; }
-+static inline void kho_out_debugfs_init(struct kho_debugfs *dbg) { }
- static inline int kho_debugfs_fdt_add(struct kho_debugfs *dbg, const char *name,
- 				      const void *fdt, bool root) { return 0; }
- static inline void kho_debugfs_cleanup(struct kho_debugfs *dbg) {}
 -- 
 2.53.0
 
