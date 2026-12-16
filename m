@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435215;
-	b=n56qi7L//GjiWxNm5HAYvAhpl+IvY4uuxwaHdcqYtRvUiijRvNmtTpdhDIEl5vHTKKV9
-	 fkruaawIAPCVQqCWaqHtvUqLXwWyjetohuSqVfLqI2rU4sXXK+RntJJLy59+bLoNJ8kBZ
-	 lsz2B2aM2CDCIhEphW7jqGa0EvwhtrEMRTUIixTgN3h0KMNMPegxuDDiUVex4/3lEQoIk
-	 MEmC6UAt8YpS57sPHRmwn3UWS9KR7yf97n5P+UfIw0KlpnCvBxQ2LhnDNXlxpILTKjyUo
-	 j9m8RKnctvOwhnArTjISdr0gBXWV5qv4kFPUYFLc2ta61YAonRWbQJjZw8T99wh3bNg==
+	t=1797435217;
+	b=HZDBBIIbs4Ez8VRQ5cwfLPkFf3fGWYJ4JjuXiW3nf+a52wCWOGzWF7zGmMok/kdXtNpT
+	 Up2APug9x0PuvbonEjmGiGQ7fVUCrN+fypp5eJQHg+1my4JAcWqb4zHyqi1AQO3mZ+8ri
+	 dPOjA6fO2/0A8JNq3b3modv4kjCb3em8R+nKt9dwYlWWG9TKafMKOON60Fo+UAHE8rEIL
+	 wj6uJ9UJMhcA6Tg+quAk25MzZCwYvtYzhggzYU6R74Ze1PPjdQxiSbfDzzF6SCIq4niDM
+	 Wc6BTjCdL4eIVN37MjdHSe10GC/7MAjux2e69SY6wYoXpNDPo05k6UdOSZFSPu+7UVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435215;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435217;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=L9AqP2rSOWaBQRdDB2BM3KzeOb4PSwzwWny8h1jfVrw=;
-	b=tPOOdmHuE5XxRcuACasyPklcdJEgglf5Gv8H6sGHr3+o+w5tNbe0A5aiEOLUA5po4+mh
-	 I8NIV0jG2UMzZyfX+oF0alsr3dbSWtc0hueuXXqzIIQbXqQ0IjFuaKt+WmMQgZQndsvVA
-	 yexAJH04Q5ZytnPZNUNkkT24JIZKLriw+o7p0qv/zVsAoto+De7P02sI+hJbiZZG3HEvK
-	 t269aG6DpXCKacmers6PXf+bpjqThTkD747H1tKkTOeeP/vG8adD8lcngmTOrfsvJqVdg
-	 J1or8XQHSyv6YrJJXHb8qkoSyo57Tf3xOcQFTm5baHOHnyfoG9nxAF4ow6PEu4oETzA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Z/TdV4LyptJfJPcNZY2yjbh1xrVaVcAx6QjG4/KCRgk=;
+	b=pOTlkhcwTp3CNOhkpi03OkAQ4TGKri2tlS6MD50WK+JjtFdvzF/Le6Oo+JuWXuUzjocY
+	 9DdvGH8a32OuqwIstXM9Ok66wlgRF2n736SCjcLEdyKGuoDZZYTwv6hCNhA6eVKXJiPlm
+	 NHztAG3CmYhTu8majX8l2DOXC9DbiHfD3iqhspiGywRjWLQtfr1SuxuA9xdmClVM09+PZ
+	 pX6NiQ5oqV1zNuugv11WaOuRBOcn3EiDmi29YKJo1GoR9BawUwiFxbSXGHFQ9LEJXkv0s
+	 Gb2/YgkmnnnmCP3UdQeYB5WRbD3XzFSiVk6v24cTiLOG4q0JXvCiHFU5TzOY40m7vDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LH/ud44X";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Tn9/stbM";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE94606A31D;
-	Wed, 16 Dec 2026 15:33:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D632B606A31D;
+	Wed, 16 Dec 2026 15:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LH/ud44X
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 746201F00936;
-	Wed, 16 Dec 2026 15:33:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tn9/stbM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3573C1F00936;
+	Wed, 16 Dec 2026 15:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435215;
-	bh=L9AqP2rSOWaBQRdDB2BM3KzeOb4PSwzwWny8h1jfVrw=;
+	s=korg; t=1797435217;
+	bh=Z/TdV4LyptJfJPcNZY2yjbh1xrVaVcAx6QjG4/KCRgk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LH/ud44Xt8otxnUOtpI8TW/JrCt6MJZaVPgIr/uCRfYyPu4A0bjfy4QzkUNGNL1Ie
-	 Mcq16oqqcZ+Eelk8GtXfg/K+cRfHSXbJwWAOodFSoVGGkiGHREiXNMtnfn68PgMnyw
-	 CqWJIt+MV6OmbhKc3TEoAVo2ZMLRGF7UXwTCgqMk=
+	b=Tn9/stbMmgG9hcP8A8qFjnFpvAUw+QXbvWEiRIws+BFyseYZHNu2kbkoY3xrrhYDK
+	 cbnT61FSJJWk6Gne8aSTpbeVMDIbOqKCwvZNr2/Z2e2gB/R2n59bxi5k4fQAZZx8tm
+	 YvC6XZCO6GsHldG0WLn2cj2kuYsRV6MUxQOrPUys=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Philipp Stanner <phasta@kernel.org>
-Subject: [PATCH 7.3 0572/1124] dma-buf: dma-fence: Fix timestamp misordering
-Date: Wed, 16 Dec 2026 15:45:13 +0100
-Message-ID: <20261216145356.877015084@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christoph Berliner <caberliner@gmail.com>
+Subject: [PATCH 7.3 0614/1124] drm/amdgpu/gfx9: deactivate the KIQ before MODE2 on APUs
+Date: Wed, 16 Dec 2026 15:45:55 +0100
+Message-ID: <20261216145357.995509975@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -62,78 +61,97 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Christoph Berliner <caberliner@gmail.com>
 
-commit 22b496b8716a7083d63357014918bd60b2af9121 upstream.
+commit 6aa8bc0cd6f3d51df869ddb5201c062f6471f4c2 upstream.
 
-fence timestamps can be written and read without any memory ordering
-since, presumably, forever. This can cause real bugs for parties whose
-algorithms depend on valid timestamp values.
+MODE2 does not reset the CP HQD registers on gfx9 APUs. "drm/amdgpu/gfx9:
+deactivate all compute HQDs before MODE2 on APUs" deactivates all compute
+HQDs before MODE2 except the KIQ, on the assumption that
+gfx_v9_0_kiq_init_register() reprograms it on resume. It does, but the
+KIQ HQD is then still active, so kiq_init_register() takes its "disable
+the queue if it's active" branch and issues CP_HQD_DEQUEUE_REQUEST right
+after gfx_v9_0_cp_resume() has halted the MEC and put its pipes into
+reset. Recovery itself succeeds, but the CP fetcher never becomes idle
+again. Right after the KIQ setup CP_CPF_BUSY_STAT shows a pending HQD
+message (HQD_MESSAGE_BUSY, HQD_ROQ_ALIGN_BUSY, HQD_ROQ_PQ_BUSY,
+HQD_FETCHER_ARB_BUSY). From then on CP_CPF_STATUS keeps HQD_BUSY,
+CP_CPF_BUSY_STAT keeps HQD_ROQ_PQ_BUSY/HQD_FETCHER_ARB_BUSY and GRBM
+reports CP_BUSY, while CP_STAT and CP_CPC_BUSY_STAT are 0 and no HQD has
+pending work. The RLC therefore never sees the GFX block idle: clock
+gating and light sleep stay off (RLC_GPM_STAT), gpu_busy_percent reads 99
+and the sclk stays at the top DPM level until the next reboot.
 
-The current misordering allows for the bit DMA_FENCE_FLAG_TIMESTAMP_BIT
-to be read as true before the union containing the timestamp actually
-gets the timestamp set. Thus, a reader could interpret the list-head in
-the union as a timestamp value by accident.
+On a fresh boot the KIQ HQD starts inactive and the CPF stays idle after
+the KIQ setup. Run the CAIL deinitialize sequence that is already used
+when unbinding the driver (gfx_v9_0_kiq_fini_register()) before MODE2 on
+APUs as well. The dequeue is then handled while the MEC is still running,
+exactly like on unbind, and the KIQ is set up after the reset the same
+way as on boot. Nothing uses the KIQ after this point of gfx hw_fini
+during a reset: KCQ unmapping and the GMC TLB flushes are skipped while
+the reset domain is locked, and KFD only uses the KIQ again in post-reset,
+after it has been set up again.
 
-So currently, both direct users of dma_fence_timestamp() and parties
-that check the flag DMA_FENCE_FLAG_TIMESTAMP_BIT manually rely on UB,
-which is especially likely to produce bugs on weakly ordered
-architectures.
+Tested on Ryzen 5 5600G (Cezanne, gfx90c, GC 9.3.0), MEC firmware 0x1e3,
+HWS enabled, amdgpu.noretry=1, with forced MODE2 resets on an idle GPU via
+amdgpu_gpu_recover. Without this change the GPU stayed at 99 % / max sclk
+after every reset (5 forced resets, each from a fresh boot; one run
+instrumented: CPF idle at the start of gfx_v9_0_hw_init() and busy right
+after gfx_v9_0_kiq_resume()). With it (3 forced resets, two of them in the
+same boot without a reboot in between): the KIQ HQD is inactive at
+hw_init, the CPF is idle after the KIQ setup, and after the resets the GPU
+idles at 0 % / 400 MHz as after boot, with RLC_GPM_STAT back to its
+pre-reset value. HIP/rocBLAS and Vulkan work afterwards. Not tested on
+other gfx9 APUs, and not tested with a reset after a real hang.
 
-Fix the problem for now by adding appropriate memory barriers to ensure
-ordering.
-
+Fixes: c3988a7ad479 ("drm/amdgpu/gfx9: Fix Ring and IB test fail after mode2")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6206
+Assisted-by: Claude:Opus 5.5
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Christoph Berliner <caberliner@gmail.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 20f26c255b8269e346e9258954f721936f454a13)
 Cc: stable@vger.kernel.org
-Fixes: 76250f2b743b ("dma-buf/fence: Avoid use of uninitialised timestamp")
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261201091712.716354-3-phasta@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/dma-buf/dma-fence.c |    9 +++++++++
- include/linux/dma-fence.h   |    6 +++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c |   13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
---- a/drivers/dma-buf/dma-fence.c
-+++ b/drivers/dma-buf/dma-fence.c
-@@ -378,6 +378,15 @@ void dma_fence_signal_timestamp_locked(s
- 	list_replace(&fence->cb_list, &cb_list);
+--- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+@@ -4111,7 +4111,8 @@ static bool gfx_v9_0_deactivate_hqd(stru
+  * active, because KFD cannot unmap/destroy them while the reset domain is
+  * locked. After MODE2 the MEC then resumes with stale HQDs and the HWS no
+  * longer answers (qcm fence timeout on the next KFD queue). Deactivate every
+- * active HQD of all MECs except the KIQ, which is reprogrammed on resume.
++ * active HQD of all MECs except the KIQ, which gfx_v9_0_hw_fini() deactivates
++ * separately with the CAIL deinitialize sequence.
+  */
+ static void gfx_v9_0_deactivate_all_hqd(struct amdgpu_device *adev)
+ {
+@@ -4181,9 +4182,15 @@ static int gfx_v9_0_hw_fini(struct amdgp
+ 		gfx_v9_0_deactivate_all_hqd(adev);
  
- 	fence->timestamp = timestamp;
-+	/*
-+	 * TODO:
-+	 * This is a (temporary?) fix to prevent misordering until we can
-+	 * completely remove the TIMESTAMP bit.
-+	 *
-+	 * The counterpart of this barrier is the test_bit_acquire() in
-+	 * dma_fence_timestamp().
-+	 */
-+	smp_mb__before_atomic();
- 	set_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags);
- 
- 	list_for_each_entry_safe(cur, tmp, &cb_list, node) {
---- a/include/linux/dma-fence.h
-+++ b/include/linux/dma-fence.h
-@@ -718,7 +718,11 @@ static inline ktime_t dma_fence_timestam
- 	if (WARN_ON(!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)))
- 		return ktime_get();
- 
--	while (!test_bit(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
-+	/*
-+	 * The test_bit_acquire() calls order against the
-+	 * smp_mb__before_atomic() in dma_fence_signal_timestamp_locked().
-+	 */
-+	while (!test_bit_acquire(DMA_FENCE_FLAG_TIMESTAMP_BIT, &fence->flags))
- 		cpu_relax();
- 
- 	return fence->timestamp;
+ 	/* Use deinitialize sequence from CAIL when unbinding device from driver,
+-	 * otherwise KIQ is hanging when binding back
++	 * otherwise KIQ is hanging when binding back. MODE2 does not reset the
++	 * HQD registers on APUs either, so do the same before MODE2: otherwise
++	 * the KIQ HQD is still active after the reset, kiq_init_register()
++	 * dequeues it while the MEC is halted, and the CPF stays busy, so GFX
++	 * never goes idle again until reboot.
+ 	 */
+-	if (!amdgpu_in_reset(adev) && !adev->in_suspend) {
++	if ((!amdgpu_in_reset(adev) && !adev->in_suspend) ||
++	    ((adev->flags & AMD_IS_APU) && amdgpu_in_reset(adev) &&
++	     amdgpu_asic_reset_method(adev) == AMD_RESET_METHOD_MODE2)) {
+ 		mutex_lock(&adev->srbm_mutex);
+ 		soc15_grbm_select(adev, adev->gfx.kiq[0].ring.me,
+ 				adev->gfx.kiq[0].ring.pipe,
 
 
