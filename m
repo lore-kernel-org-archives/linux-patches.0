@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443773;
-	b=gZP+hsV5sLV+Wn7bqtacoLZN0QFyoCdvV3Ud6BmY8KEumc8N4S9R1uH3ZyMOOkIger7p
-	 cUPRPl3fluRPx1IrLci8mUKvgP3fz7GdDF4j8X1HUfq0hEG0PqjfAzA6476OBUH931dv1
-	 t5vjykxLMCweWg2tzHkkunUg4rHncYUiEuttTsvTH9q3UdY7bz39zJfdwG8yfWybFMnx0
-	 TDPdN4oXyaKM8ovCUUd331VrgmTcjqlo2FDHrCx2fBcf/k9hQF0ExXUl1H4Dbo8QI9w/G
-	 VBXvZ4OAey+qEzyWUihdRHa9UFZ7B+zG61mU9dB5UpkDU2Zxd0GhwQsnC7rCL9CAAKA==
+	t=1797443775;
+	b=NABNAu98Q+p9WjjpFssm6XOTToAnRc622rv0VmlrthPsjH3b9hq7GlgM0bWxS0wKR0aG
+	 wssaGuze6StrFpL/J58I9ZFzg4YgkcNVg2tqNU8D8lRQQeDexlW/SvKdzOcxCTldWb6ts
+	 xQUF+TVvRqhbfuJ6eb3ZSKn6Ws9mukXA/8Ui18sPeFC2ss/9UV0EJ3K7csIm6XbgrlgkQ
+	 H3zMTHf2eMPNdASfK9/K9pAgVbwCCg7dFja4P7d4fFEFhpmc+gt2FY/OhRQLtIKbYWgKS
+	 GoKdxqg8Gr3vytbJ/ykH80o6TBS66luuYIc28+6+oEMXtjXRqoCkp+VNhMMpl1jXzVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443773;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443775;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q7geE45ut3iVVn+wISjubwzgBzcumG/C8DqJ/JGeJcA=;
-	b=0yjPwod0teH/eEBMe0UWxkKVRwqn5UakLpvfzKyioy/wmAxwu8WXZY4Sv8lNTMfdIBlw
-	 Y85FLJ/oRSTmhfps4axPDwATurxQUrVZOEQQUs47Mian/C+QBDpHEi+1v4Lvkk2TDUY0h
-	 y2rgr5V212HCi/B7avdc5Q+hRO9mw97rCwk6/xu+vN7IGQMXLb0qNQCpxb+dxEL23VFQr
-	 P0TI41M9lLb56KPiZAqsnTS9419/TPeN5IccdCXmzaJht76+N1g6T8M5Q+VEad2seYV8g
-	 Ml5T/+NwS5yb/HCKuEr/TMgyQjggOGbO4fPypTxAnRR3aNM/CTKVZkiMAxwMmSewJPA==
+	bh=ctMSn+PIbT0VXLHfI1oip/vQ1WJRLTIw0tJX4CSM70g=;
+	b=rt4+G3+0ROOTPnSOKKxpsBS1E7qlzBISQmECyYT9KWa+qCEi/5xPlQC4M/zuXqEu6Lbj
+	 r8l2IOGB9Ch1hQD+FC9p5YLw+H4utbAfHJNJWzBOuLhKzO8u74HARX0gMfbPyq9R8CmN7
+	 CjSWYIz1AFAt4oHuLteBx40pIHNRG1hntxpwzLlvKSLyWTRODqRdLPG3yfd+u36dK11o8
+	 plfQqo0NXWhO09NKlGUItFLCqkzMTK1Ydf6xVRliE8YfwqNioaEAPrxPh1dMJYyg/jgV1
+	 joY8HJG86JtSYywpUKnijeKS3hYEaXsxDovcMwbfgxrjeE5YTRJWs3JVrMEt6WBINhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IoQaQ1CP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxuCA5o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA32606A320;
-	Wed, 16 Dec 2026 17:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF5BB606A31D;
+	Wed, 16 Dec 2026 17:56:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IoQaQ1CP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7188C1F00936;
-	Wed, 16 Dec 2026 17:56:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxuCA5o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C501F00936;
+	Wed, 16 Dec 2026 17:56:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443773;
-	bh=q7geE45ut3iVVn+wISjubwzgBzcumG/C8DqJ/JGeJcA=;
+	s=korg; t=1797443775;
+	bh=ctMSn+PIbT0VXLHfI1oip/vQ1WJRLTIw0tJX4CSM70g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IoQaQ1CPxItNVKQYJ1Jz1eM44y4BMnc7cRoibjnIK4y0efez7kKJrEelaDWSohh3U
-	 wyFaavO6eZ2B0nsxPTP9KDTGeB0WeQSYXhYze6VrHGkJOiOj0BavRAkbzJyNUFzf3z
-	 OEz0zXiAWT6jv/tQs9+9dR05+TBiOdS3JLkPy7BI=
+	b=JBxuCA5o1t63oNCw2gr7DMFQsMQv67oQeocGRuWitZchkBBezL76Jibai5sRHVLUo
+	 xOc81c8/A2BrykiEH7VQUYX1XEBQo3G8CV3U8aVgChI7HY2xleL7TbLC8n/e/au8/V
+	 smUOwz2GosribxeXa1Xd3b5lI+dQFzjqMmWRxpFI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Maoyi Xie <maoyixie.tju@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Chandru Gopi <chandru.gopi.dev@gmail.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.6 505/631] ieee802154: look up the wpan_phy dump ifindex in the callers netns
-Date: Wed, 16 Dec 2026 15:51:21 +0100
-Message-ID: <20261216145307.618270484@linuxfoundation.org>
+	Hyunho Song <songhh06101@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>
+Subject: [PATCH 6.6 506/631] ipc/msg: keep expelled receivers from taking new messages
+Date: Wed, 16 Dec 2026 15:51:22 +0100
+Message-ID: <20261216145307.644398065@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,50 +69,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Maoyi Xie <maoyixie.tju@gmail.com>
+From: Hyunho Song <songhh06101@gmail.com>
 
-commit 680451326592b1c6e37197f6deaac34bd65f5d8a upstream.
+commit c24a7b1e6914a04910b2a3a88a37f723b6cd78dd upstream.
 
-nl802154_dump_wpan_phy_parse() looks up NL802154_ATTR_IFINDEX in
-init_net, while the dump only returns phys in the caller's netns. For a
-caller outside init_net, the result depends on what the ifindex is in
-init_net. If no device there has it, the dump returns -ENODEV, even
-when the ifindex is one of the caller's own 802.15.4 interfaces. If an
-802.15.4 interface there has it, the dump is empty. If any other device
-there has it, the filter is ignored and the dump returns every phy in
-the caller's netns.
+Patch series "ipc/msg: prevent reads after queue permission revocation".
 
-GET_WPAN_PHY needs no privilege, so an unprivileged process outside
-init_net can use this to tell which ifindexes exist in init_net.
+A process whose read access to a SysV message queue was revoked by IPC_SET
+can receive a message sent afterward.  A blocked receiver needs no
+capability and can have a different UID from the queue owner.  Patch 1
+prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
+window between the read permission check and waiter insertion.
 
-Look the ifindex up in sock_net(skb->sk), as nl80211_dump_wiphy_parse()
-does. Commit 66e5c2672cd1 ("ieee802154: add netns support") added the
-netns check to the dump loop. It also removed the "TODO netns" comment
-above this lookup but kept init_net.
+IPC_SET wakes all blocked receivers, including those whose read access is
+unchanged.  Each leaves q_receivers when it runs; a receiver that must
+wait again rejoins at the tail, so IPC_SET can change their FIFO order.
+Until they run, a sender queues a message instead of handing it to one of
+them.  An authorized receiver may then take it from the queue.
 
-Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
-Cc: stable@vger.kernel.org # v4.8+
-Assisted-by: LLM codeql
-Signed-off-by: Maoyi Xie <maoyixie.tju@gmail.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Tested-by: Chandru Gopi <chandru.gopi.dev@gmail.com>
-Link: https://lore.kernel.org/20261020065125.896530-1-maoyixie.tju@gmail.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Waking only receivers whose access was revoked is not a small change.
+IPC_SET runs in the setter's context, but ipcperms() checks current's
+credentials and invokes the security hook.  Deciding which waiters lost
+access would need a way to check each receiver's credentials and security
+policy, with appropriate audit behavior.  Leave that separate from this
+fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
+
+This patch (of 2):
+
+IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
+permission check.  expunge_all() leaves the receiver on q_receivers; a
+sender can hand it a new message before it wakes.  If IPC_SET revoked its
+read access, it receives data that was sent after the revocation.
+
+Mark every receiver that expunge_all() touched and skip it in
+pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
+find it and change its result to -EIDRM.  The sender queues the message
+instead.  On retry, a receiver with read access can take it from the
+queue; a receiver whose read access was revoked gets -EACCES.
+
+Signed-off-by: Hyunho Song <songhh06101@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Hyunho Song <songhh06101@gmail.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/ieee802154/nl802154.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/net/ieee802154/nl802154.c
-+++ b/net/ieee802154/nl802154.c
-@@ -581,7 +581,7 @@ static int nl802154_dump_wpan_phy_parse(
- 		struct cfg802154_registered_device *rdev;
- 		int ifidx = nla_get_u32(tb[NL802154_ATTR_IFINDEX]);
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+---
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
+
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -82,6 +82,7 @@ struct msg_receiver {
+ 	long			r_maxsize;
  
--		netdev = __dev_get_by_index(&init_net, ifidx);
-+		netdev = __dev_get_by_index(sock_net(skb->sk), ifidx);
- 		if (!netdev)
- 			return -ENODEV;
- 		if (netdev->ieee802154_ptr) {
+ 	struct msg_msg		*r_msg;
++	bool			r_expunge;
+ };
+ 
+ /* one msg_sender for each sleeping sender */
+@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
+ 		struct task_struct *r_tsk;
+ 
+ 		r_tsk = get_task_struct(msr->r_tsk);
++		/* IPC_RMID must still find this waiter and set -EIDRM. */
++		msr->r_expunge = true;
+ 
+ 		/* see MSG_BARRIER for purpose/pairing */
+ 		smp_store_release(&msr->r_msg, ERR_PTR(res));
+@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
+ 	struct msg_receiver *msr, *t;
+ 
+ 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
++		/* IPC_SET needs the receiver to recheck its access. */
++		if (msr->r_expunge)
++			continue;
+ 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
+ 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
+ 					       msr->r_msgtype, msr->r_mode)) {
+@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
+ 			goto out_unlock0;
+ 		}
+ 
++		msr_d.r_expunge = false;
+ 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
+ 		msr_d.r_tsk = current;
+ 		msr_d.r_msgtype = msgtyp;
 
 
