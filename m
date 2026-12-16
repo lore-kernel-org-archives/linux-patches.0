@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435537;
-	b=bzQyYjvivdjFjOSR1Hj0LHP5o2SOMF9abt4g8fWhL6WfvFVRJkTmCqVCIsgxcRHI3ydr
-	 KPvZNr7MHDnexNmzKoVW/+EvaIHYvTpvJuf9UM4xGFTWF6SMTC39exHiqKGcwISA9lY+T
-	 5qkDwlmuo4cLYmxpW2WACcu8VuYKecBQgr5j7UyDjNTDzPB1yOqDQvI+AbyLsOmctouKL
-	 CoJfm3oLHQVgbKfR5ahw9kxMme9n0er84EOEsCIordEL7B9j2LIgrkC1GTR4gnRV7QEgV
-	 lzAhOTef7npqOaQatvbG1Rwd5igbpuPf45ikLfraa08CbJtXIoEBp+w32UnkPz2fIkg==
+	t=1797435540;
+	b=2+GGi9z4UtYk2SMfDP8tJ0/Y3KH4UY7Brejc7qJNq/M3euP9i7HEePAnLXCteuNCdTEo
+	 MhZ/+JbHqQSXBU2ncLlDUxEqX9oMMjpBazHFCmz6/+25KE8vBnwpZk8LhBXK37mRD9f5g
+	 ECY62w7bMbj89Ho8nJ7+LNtXSlnlmO7m0LzJQzoHJOU36/xF+mZDyad4VhlM6lj9hTJ2z
+	 1E0aNypyHPDZRXyud+gxCF6tYhJ8IbPBFIQmInLDQYR7B88bYJU7DXNifvcm72Ee1lLtE
+	 buHirBMhcfReciUgrplVoCG/ueb54GktoizhT6YZ9gHYB1B02WPfIUS7RcBET9vawsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435537;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435540;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1MpjA1qcFF1L0kgSTYPGCO6TqsGSoD10aRUUKyocEgA=;
-	b=VwnVjXgl34Rg2wYVLeMEStDTWt3dc7l2TdDE8oI5xp0Uwkd6K7c21iiHbimsJ4pt9671
-	 116kC3OTmAd9Tp9v8Sqw3JglsgD30gWHSjwPlRZHN/Vs41hBNgdSLEp1IbNYPmzhXR7gu
-	 tt0rD9gtJL/l19KlS51Y9vhjYG1qVWQVR1Q5q4/jOuca8p8SnLl55WkJxwBjT7DDFXNAq
-	 mdA0OXMrKo8XZLQwE7HJ7GrqnpcgxntP5kZV64gwYvvSmKGDPTyuYXzfsa1NR5VXO6UZS
-	 XFNvrK7wkSlTpi2QuS8j/nY0Fas0TKHvMor73zBYLzdPsVoLmjJKTVB4aifwLX3teEA==
+	bh=yYLLBzMsdyls2BFDD8Q950q0/s6KK2pm9d1HoP2iCnw=;
+	b=ZuxU0QTbjp3hS3hwGlgf/gTT8BYnPnEoTnCXvEbEl8ZeONoqF4wZpUZuYqIIZHDuxpYC
+	 q0x5wUAcnzui+jhA5EP5vb5QI2RIHtXBXa1TtQCSWJN1CLw+PPqvWZ6CE0BLtO7upuTv7
+	 kAHJZzG7gDDzXUE6YuKhmHeANOoar2qOqFnhTluHOEIkLFT0pA+kcNFSwdhJdtKvoixWF
+	 1iiZh6nHx6G4NTfb0TA5pRWqcfuo97CHwvJ7jacPys3mwnpz9A3j9mZlQcUIlgZNus3kW
+	 Vug5EJFx/x2trdLbQga7hHkifYLlee2bwsufaCv5hH1DMEx8YbSilmxL6JnSo+G578w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tC6nq37A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Br/+PU0Z";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5765606A32C;
-	Wed, 16 Dec 2026 15:38:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB1A606A32D;
+	Wed, 16 Dec 2026 15:39:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tC6nq37A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2471F00936;
-	Wed, 16 Dec 2026 15:38:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Br/+PU0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3D561F01562;
+	Wed, 16 Dec 2026 15:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435537;
-	bh=1MpjA1qcFF1L0kgSTYPGCO6TqsGSoD10aRUUKyocEgA=;
+	s=korg; t=1797435540;
+	bh=yYLLBzMsdyls2BFDD8Q950q0/s6KK2pm9d1HoP2iCnw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tC6nq37AYksDBKKVOMhB84P8pgp8fnkTQXV21G7oO4dl9vR+n1S/pMvoMT4SHUrWj
-	 e0uwvnBlTgPd5jb8X+ZSqAv6t9re4EqWlVZXSP3BqkLsYL0Y1ANxyr47QXaxi+zBkv
-	 /7+AKxyG33GiNA+Z4Lj66S9pEij/Y6oKDlPDLth0=
+	b=Br/+PU0ZKb0UIyXwkC1YrSDo11WoHVxjjzyjU0jtQ1hgSw/1+Pw9SOBXPa2yp/6V2
+	 HWqUTPm730gu2Qh6nkBJAs4zpehRqFYBNUgLNpoI6Rq24G/gnWIBDS2bXFoa1PpAXc
+	 GFOwiVRaT07HWsSRPbuPGATMifsRMGAjBD9T6E9s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bingquan Chen <patzilla007@gmail.com>,
-	stable <stable@kernel.org>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 7.3 0734/1124] usb: gadget: configfs: zero-terminate Unicode property data
-Date: Wed, 16 Dec 2026 15:47:55 +0100
-Message-ID: <20261216145401.165056219@linuxfoundation.org>
+	Mahdi Yari <m.yary16@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 7.3 0699/1124] usbnet: dont lose rx mode updates that arrive during set_rx_mode()
+Date: Wed, 16 Dec 2026 15:47:20 +0100
+Message-ID: <20261216145400.269305305@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,44 +67,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: Mahdi Yari <m.yary16@gmail.com>
 
-commit 7a7d9a926501ff2c7a11d5cbd86d20b305b71bea upstream.
+commit 90184cf628a974db485023fa033338c56cfb51c7 upstream.
 
-Unicode extended properties account for a trailing UTF-16 NUL in
-data_len.  The show and descriptor paths consequently consume one more
-source byte than ext_prop_data_store() allocates, exposing the byte
-immediately after the allocation.
+usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
+minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
+may sleep in a control transfer. If the rx mode changes meanwhile,
+usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
+trailing clear_bit() wipes that request, so the rerun finds the bit
+clear and the new filter is never sent.
 
-Allocate an additional zeroed byte for the source string.  This preserves
-the descriptor length, supplies the terminator expected by both consumers,
-and prevents the one-byte out-of-bounds read.
+This was observed on a machine in real use: an OpenWrt router whose LAN
+port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
+AP. After boot or a USB replug, WiFi clients could not reach hosts
+behind the USB port. The bridge enables allmulti and promisc while the
+first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
+request as the only one, without promisc:
 
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Reported-by: Bingquan Chen <patzilla007@gmail.com>
-Link: https://lore.kernel.org/all/20260421141010.5607-1-patzilla007@gmail.com/
-Cc: stable <stable@kernel.org>
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20260915040725.2421387-1-qwe.aldo@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+  S Co:1:009:0 s 21 43 000e 0000 0000 0
+
+so the adapter keeps dropping unicast for other MACs. Setting promisc
+by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
+it. The cause was found by reading usbmon traces and the code, with
+the help of an AI coding assistant (Claude), which also helped write
+and test this patch.
+
+Reproducing it needs no kernel changes: add the cdc_ncm port to a
+bridge, replug the adapter (or reload the usbnet modules) and watch
+usbmon for "s 21 43" requests. The race does not hit every time.
+
+Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
+so a request made while it runs is handled by the requeued kevent.
+No retry is lost: the bit was already cleared whether or not
+set_rx_mode() succeeded.
+
+test_and_clear_bit() is fully ordered, but the set_bit() in
+usbnet_defer_kevent() is not. On weakly ordered CPUs a kevent that is
+already running could see the bit before the rx mode change behind it,
+such as a new multicast address, clear the bit and send the old
+filter, and the requeued kevent would then skip the update. Add
+smp_mb__before_atomic() in usbnet_set_rx_mode() to pair with
+test_and_clear_bit(). It goes there rather than in
+usbnet_defer_kevent() so the other events are unchanged.
+usbnet_defer_kevent() starts with the set_bit(), so no access sits
+between the barrier and the atomic.
+
+Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
+AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
+this change backported. In runs where the race hit, the unpatched
+kernel never sent promisc (4 of 4 module reloads) and bridged traffic
+failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
+2 replugs) and bridged traffic worked. Those runs were without the
+barrier, which compiles to nothing on x86. Not tested on a
+weakly ordered CPU, not run-tested on net and not tested with kernel
+selftests. On net, usbnet.o builds with W=1 for allmodconfig and
+allyesconfig without new warnings.
+
+Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
+Link: https://patch.msgid.link/20261203111359.36444-1-m.yary16@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/configfs.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/usb/usbnet.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1351,9 +1351,10 @@ static ssize_t ext_prop_data_store(struc
+--- a/drivers/net/usb/usbnet.c
++++ b/drivers/net/usb/usbnet.c
+@@ -1176,6 +1176,10 @@ void usbnet_set_rx_mode(struct net_devic
+ {
+ 	struct usbnet		*dev = netdev_priv(net);
  
- 	if (page[len - 1] == '\n' || page[len - 1] == '\0')
- 		--len;
--	new_data = kmemdup(page, len, GFP_KERNEL);
-+	new_data = kzalloc(len + 1, GFP_KERNEL);
- 	if (!new_data)
- 		return -ENOMEM;
-+	memcpy(new_data, page, len);
++	/* order the rx mode change before the bit, pairs with
++	 * test_and_clear_bit() in usbnet_deferred_kevent()
++	 */
++	smp_mb__before_atomic();
+ 	usbnet_defer_kevent(dev, EVENT_SET_RX_MODE);
+ }
+ EXPORT_SYMBOL_GPL(usbnet_set_rx_mode);
+@@ -1184,8 +1188,6 @@ static void __handle_set_rx_mode(struct
+ {
+ 	if (dev->driver_info->set_rx_mode)
+ 		(dev->driver_info->set_rx_mode)(dev);
+-
+-	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
+ }
  
- 	if (desc->opts_mutex)
- 		mutex_lock(desc->opts_mutex);
+ /* work that cannot be done in interrupt context uses keventd.
+@@ -1295,7 +1297,7 @@ skip_reset:
+ 	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
+ 		__handle_link_change(dev);
+ 
+-	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
++	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
+ 		__handle_set_rx_mode(dev);
+ 
+ 
 
 
