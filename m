@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445643;
-	b=wh9+iMy99WBOUsh3/knX4JFkrmrO4cUiK0V+zfY74jM/oqyHLP5MjU27VnOaXD7c0epr
-	 4Y4zCcXL2Uo+9qL3R9UbnBBYbRyUHD8H30jkNjAss0uHy4HUWytcFkwIqKyncrYOi3Y4P
-	 XRebeWe1PMRK5Ul1sy8Lw6NpdV5FbH9LRU2KC0f/BLQjwIfBHLUWhDAm1oB72wZS2Dpsy
-	 JKeklMkJA+yQbhMQQfzfM1Ue81pwHUUtIlEWvSt3fc3X+/z9XAYgdftTkIDdTT5gIY82C
-	 W0m2UZIcscFXtN+p+M9ioQ7Y5lL+3WzpHs5khouTJUZmqyNvrYlUymeDGmCPvU/4/Ww==
+	t=1797445646;
+	b=DwevWHaEKjmpq2Nf8unOOIACX4Vw7OVmVx7o7UElEOcObgALSCnibOQV3v6MRhKbEGmN
+	 W7T5A2wHFWmL80fR+C0QPWjx5ii3hEa9XRxhFkZjPehGkyxODPRGJ53cgnVmONQwUUTkL
+	 W0XTvIgPAJWklJl8QNAWBoJBLftcyqI8LuaZjU6eDnbBpdNQpoEX4wd8fJy3OjTGpFSph
+	 9yb5TcvuQmfQIzBNpq//I+f506AZoSgGUUY1J+oPlkTsw6TO3DCzoMbubEfg3GPO4uS3k
+	 eR2dc24gSN3sFfLSxK/beDQCw86+Q7AXeoA1ycuoTJFklRvLpR+pNb3U4khd7cXxsIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445643;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445646;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i32WH/WO3O+oyZnMeWJwDVeAoALMciXB9cPmzugFK4M=;
-	b=dt/wvNg/WvTCqv/oMVci9Wia+nVtqji0MmWby0YMA+Qat7cQGAQjyqp2EgUV+aGIe9Fx
-	 WpmzrrGfNb6hbhgGcucc2zVE0I5SNfUugq9I2jXgjWI4CBFY2d6slVIBGVvQ7tDf8a45/
-	 Ck3FyEoBOfL+jgRJtiMQnkVsGOTZuzbyqJD9SVWK7xLxDx3OjgMIsCftYCa7G/t0pNNX2
-	 30fhhVDI84nXGZY8JLhCmuLEd3n48xzZZntFCo8yisiNk2fMYV/3d2E+ciB39cJ6r2E9/
-	 VLhGTyro+C5C+bRZrw4JxMUm4mWqlSDbI1OHvMK2zc3wv6YumZXrFwME3ed4STUUdAg==
+	bh=t3qW4dSAK/e9dvKSEMMuBAhBpxYNhlIN6h9tICXeYLM=;
+	b=NoBpyp+ztvnAh32+a2GaEpZqIULxO7wCvJI2L/OVudqdclgmi5neaCrCl4uru6RKGu4t
+	 ZHoRoJ++/pjvxzaqI3ZjJBEfSFB9DqFPgGlPVL2JG0JZzYyEuNw+KGTkwgJWALUJ0FzxL
+	 xI1UNUSG1l5ZITBKa02CG5ukbusfp8ZI9kWx54F9vNO+F95owpKoIcPgD/JoDSHrR/LEL
+	 ybTS0jAH5vQECDdHEb9L26cHa+FE1Rqt/6enuIFxpiL7tCTQQDp7xQHtPS5a0xluHaM7p
+	 sw+P1je9v6zCU7+4HrLCX4Ks/6td30cmFoRZfGihIkqSdRylwPcJRMMsD0/Ta9MoHVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9evvLRz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YzJgD2LU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D2D606A337;
-	Wed, 16 Dec 2026 18:27:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 299F1606A320;
+	Wed, 16 Dec 2026 18:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9evvLRz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 919141F01566;
-	Wed, 16 Dec 2026 18:27:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YzJgD2LU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 745361F01562;
+	Wed, 16 Dec 2026 18:27:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445643;
-	bh=i32WH/WO3O+oyZnMeWJwDVeAoALMciXB9cPmzugFK4M=;
+	s=korg; t=1797445646;
+	bh=t3qW4dSAK/e9dvKSEMMuBAhBpxYNhlIN6h9tICXeYLM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d9evvLRzXkyUBB17QuuSALqOXrhAO0QG2tl4Ap7jAeVXtzh2jX/Q+uEeO94y7xV2s
-	 FCxNLXeOurT+5MaKKxkheATwt1X8WClyVvtebpHv3/UcubN1OvyuVBWsx9Iz6xQUOS
-	 0cm1odECTyvCT94rFm9KHnRAS/cO/yVNwO3pgRrA=
+	b=YzJgD2LU4ujJEC/ReyJZle3Kkj9fRyGMUiFBiluv4In21dBnYZ0qGOQCdTovingYQ
+	 MMNwPJOcFaWfSudz8kZxhWXbeFPW0c8U/BG6X8z8JlxZ2f04b8lMdiHGliUV4Md9OO
+	 HlhdYnTNvj/7O3mwIVBFhIUw7tbAglQqG8iwbVlg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jay Hilton <jahilton@janestreet.com>,
-	Gregg Leventhal <gleventhal@janestreet.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	James Clark <james.clark@linaro.org>,
-	Leo Yan <leo.yan@arm.com>
-Subject: [PATCH 6.1 531/540] perf/core: Use the elapsed period for frequency-mode period adjustment
-Date: Wed, 16 Dec 2026 15:53:08 +0100
-Message-ID: <20261216145300.841771705@linuxfoundation.org>
+	Mat Martineau <martineau@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 532/540] mptcp: keep an orphan while it can send its data
+Date: Wed, 16 Dec 2026 15:53:09 +0100
+Message-ID: <20261216145300.867539078@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,156 +68,98 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jay Hilton <jahilton@janestreet.com>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit 67b34211a9eb103aba474bc179fab3dd2912f07e upstream.
+commit f5b764f45072bf2e8d5b65204f756c48148b8416 upstream.
 
-In frequency mode, __perf_event_account_interrupt() estimates the event
-rate from hwc->last_period and the time since the previous overflow,
-and passes it to perf_adjust_period().
+The close timeout of an orphaned MPTCP socket started at close(), and
+its expiry reset the connection, while some data could still be waiting
+for the peer to open its window: a peer reading slowly or pausing got a
+reset 60 seconds after close(), and lost the end of the data, while TCP
+delivers it.
 
-The PMU drivers re-arm the counter before they call
-perf_event_overflow(), and re-arming sets hwc->last_period to the
-period of the next interval. The estimator therefore divides the next
-period by the time the previous one took. While the period ramps up
-from its initial value, each period is much larger than the previous
-one, so the rate is overestimated by that ratio and the period
-overshoots its target.
+This timeout is there for the DATA_FIN exchange, see commit d866ae9aaa43
+("mptcp: add a new sysctl for make after break timeout"), and for an
+orphan that can no longer send anything. So restart it when the DATA_FIN
+is sent, and when it expires before, as long as a subflow can still send
+the data, which is then pushed again: an established subflow, on which
+the peer acked something recently, at least the window probes. Until
+then, as for a TCP socket that is not orphaned, nothing limits how long
+the peer can keep its window closed, while it acks the window probes.
+The timeout still starts at close(): the subflows are not TCP orphans,
+so its expiry is the only check that the orphan can still send.
 
-On an AMD EPYC 9655P running v7.3, sampling user-mode cycles at 11 Hz,
-the period jumped from 21.9M to 2.3G cycles, 5.6x the target, and the
-next sample arrived after 544 ms instead of 91 ms. When the overshoot
-exceeds 8x, the next tick's perf_adjust_period() resets period_left,
-and the cycles counted before the reset are not attributed to any
-sample (145M in that run). Intel and AMD IBS show the same overshoot.
-On Intel, intel_pmu_freq_start_period() hides it for the default
-hardware events, but not for raw events.
+This was reported on GitHub, with a reproducer: a server writes 2 MB,
+then calls close(), while the client pauses before reading the rest.
+After a pause of 90 seconds, the client got ECONNRESET, while TCP
+delivered everything, as MPTCP now does. If the client vanishes instead,
+the orphan is now reset as TCP does.
 
-Since commit 1734d98fbcce ("perf/arch: Record sample last_period before
-updating on the x86 and PowerPC platforms"), the PMU drivers record the
-elapsed period in data->period before re-arming. Pass that to the
-estimator instead of hwc->last_period. perf_event_account_interrupt(),
-which has no sample data, keeps using hwc->last_period.
-
-This fixes the overshoot reported in the Closes: thread.
-
-Tested on v7.3 with and without this patch, using the reproducer from
-the report and repeated runs (user mode, 11 Hz unless noted). Runs
-with the bug, i.e. a period over 2x the target or a sample whose period
-doesn't match the cycles counted:
-
-  AMD EPYC 9655P (Zen5), bare metal   v7.3         v7.3 + patch
-    cycles                            50/50        0/50
-    instructions                      50/50        0/50
-    raw cycles                        50/50        0/50
-    cycles, 4000 Hz                   10/10        0/10
-    IBS (ibs_op, incl. kernel)        20/20        0/20
-    max period / target               up to 7.0x   1.00x
-
-  Intel Xeon Platinum 8468, bare metal v7.3         v7.3 + patch
-    raw cycles (0x3c)                 49/50        0/50
-    cycles                            0/50         0/50
-    instructions                      0/50         0/50
-    max period / target               up to 6.8x   1.02x
-
-(On Intel, intel_pmu_freq_start_period() already keeps the default
-events close to the target, so only the raw event shows the bug.)
-
-With the patch, the period approaches the target from below, as the
-low-pass filter intends (9655P, target ~411M cycles):
-
-        period      counted    dt(ms)
-          2371         1791     0.001
-         11854        11880     0.004
-      28341794     28341765     6.284
-     251213029    251213027    55.579
-     411087485    411087548    90.895
-
-All perf_event_overflow() callers under arch/ and drivers/ in v7.3
-initialize the sample data with the period recorded before re-arming,
-so data->period is the elapsed period on every path we checked.
-
-perf_event_account_interrupt() still passes hwc->last_period, and this
-patch doesn't change its callers. Two of them run after the counter
-has been re-armed, so they still feed the estimator the next period:
-perf_ibs_handle_irq() when it discards a sample (user/kernel mode
-filtering, the load-latency and fetch-latency filters, and the
-zero-RIP erratum workaround), and powerpc's record_and_restart() for
-an invalid SIAR. The Intel PEBS error path runs before re-arming and
-is fine. We haven't measured the IBS discard case; if it's worth
-fixing, those callers could pass the elapsed period too, in a
-follow-up.
-
-On kernels without 1734d98fbcce, x86_pmu_handle_irq() and
-handle_pmi_common() still put the next period in data->period, so a
-backport there also needs 1734d98fbcce.
-
-The original change was written by an AI coding assistant in Jay's
-session. This version, the changelog and these notes were prepared
-with an AI coding assistant; Jay and I reviewed them, and I ran the
-tests above.
-
-Fixes: abd50713944c ("perf: Reimplement frequency driven sampling")
-Signed-off-by: Jay Hilton <jahilton@janestreet.com>
-Signed-off-by: Gregg Leventhal <gleventhal@janestreet.com>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Acked-by: Peter Zijlstra <peterz@infradead.org>
-Cc: <stable@vger.kernel.org>
-Cc: James Clark <james.clark@linaro.org>
-Cc: Leo Yan <leo.yan@arm.com>
-Link: https://patch.msgid.link/20261117152351.1294050-1-gleventhal@janestreet.com
-Closes: https://lore.kernel.org/all/CAFN_u7G94CC_RGL1La66jX+jRKHSJdAB5PKkTRSWrUvqhM48oQ@mail.gmail.com/
-Assisted-by: LLM
+Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
+Cc: stable@vger.kernel.org
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/647
+Reviewed-by: Mat Martineau <martineau@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-2-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |   15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ net/mptcp/protocol.c |   31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9334,8 +9334,15 @@ void perf_report_aux_output_id(struct pe
- 	perf_output_end(&handle);
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2646,6 +2646,28 @@ static bool mptcp_close_tout_expired(con
+ 		  inet_csk(sk)->icsk_mtup.probe_timestamp + TCP_TIMEWAIT_LEN);
  }
  
-+/*
-+ * @period is the period of the interval that just ended. PMU drivers
-+ * re-arm the counter before calling perf_event_overflow(), which sets
-+ * hwc->last_period to the period of the next interval, so the overflow
-+ * path passes the sample's period instead.
-+ */
- static int
--__perf_event_account_interrupt(struct perf_event *event, int throttle)
-+__perf_event_account_interrupt(struct perf_event *event, int throttle,
-+			       u64 period)
++/* Before its DATA_FIN, keep an orphan while a subflow can send its data */
++static bool mptcp_orphan_keep(struct sock *sk)
++{
++	struct mptcp_sock *msk = mptcp_sk(sk);
++	struct mptcp_subflow_context *subflow;
++
++	if (!sock_flag(sk, SOCK_DEAD) || msk->snd_nxt == msk->write_seq)
++		return false;
++
++	mptcp_for_each_subflow(msk, subflow) {
++		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
++
++		/* a live peer acks at least the probes, every TCP_RTO_MAX */
++		if (__mptcp_subflow_active(subflow) &&
++		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
++		    2 * TCP_RTO_MAX)
++			return true;
++	}
++
++	return false;
++}
++
+ static void mptcp_check_fastclose(struct mptcp_sock *msk)
  {
- 	struct hw_perf_event *hwc = &event->hw;
- 	int ret = 0;
-@@ -9364,7 +9371,7 @@ __perf_event_account_interrupt(struct pe
- 		hwc->freq_time_stamp = now;
+ 	struct mptcp_subflow_context *subflow, *tmp;
+@@ -2877,6 +2899,11 @@ static void mptcp_worker(struct work_str
+ 	if (test_and_clear_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
+ 		__mptcp_close_subflow(sk);
  
- 		if (delta > 0 && delta < 2*TICK_NSEC)
--			perf_adjust_period(event, delta, hwc->last_period, true);
-+			perf_adjust_period(event, delta, period, true);
- 	}
++	if (mptcp_close_tout_expired(sk) && mptcp_orphan_keep(sk)) {
++		mptcp_start_tout_timer(sk);
++		__mptcp_push_pending(sk, 0);
++	}
++
+ 	if (mptcp_close_tout_expired(sk)) {
+ 		struct mptcp_subflow_context *subflow, *tmp;
  
- 	return ret;
-@@ -9372,7 +9379,7 @@ __perf_event_account_interrupt(struct pe
+@@ -3078,6 +3105,10 @@ static void mptcp_check_send_data_fin(st
  
- int perf_event_account_interrupt(struct perf_event *event)
- {
--	return __perf_event_account_interrupt(event, 1);
-+	return __perf_event_account_interrupt(event, 1, event->hw.last_period);
- }
+ 	WRITE_ONCE(msk->snd_nxt, msk->write_seq);
  
- static inline bool sample_is_allowed(struct perf_event *event, struct pt_regs *regs)
-@@ -9406,7 +9413,7 @@ static int __perf_event_overflow(struct
- 	if (unlikely(!is_sampling_event(event)))
- 		return 0;
++	/* an orphan's close timeout is for the DATA_FIN exchange */
++	if (sock_flag(sk, SOCK_DEAD))
++		mptcp_start_tout_timer(sk);
++
+ 	mptcp_for_each_subflow(msk, subflow) {
+ 		struct sock *tcp_sk = mptcp_subflow_tcp_sock(subflow);
  
--	ret = __perf_event_account_interrupt(event, throttle);
-+	ret = __perf_event_account_interrupt(event, throttle, data->period);
- 
- 	/*
- 	 * XXX event_limit might not quite work as expected on inherited
 
 
