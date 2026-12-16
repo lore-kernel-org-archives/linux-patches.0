@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435376;
-	b=XCulpm7TZeF8EwUz3m7kdnV36FlJ3fFMpOBo78qMAoY8lk9fq4+vgn4uKhdSCeA58otH
-	 H1uNxEUeiLhQF01nS/m56E4ifspjjmAxNyAzUCr+wksZrV97SJGNsFcRGJJfuRKQFAwfw
-	 C1YSgHeU4TpPVyuK6QKZ58ygB9WVhGLnZUNx+DGcZ0QTIhBTXj0XpRTs8IdSCkRh2SbRa
-	 pMIiT4iX/N5fp5qk8IjGRwhIBY0Zuvt1bXGeBzqvfGyByiH82TIt7oaRhb8vkab1domqw
-	 AjMVq4xyjotTHDQhJaEbEI/aALuHEzqI5zpwmTKhOPc9Lw3g+7IVQ7gpkFA+O/sFzJQ==
+	t=1797435379;
+	b=oufZ0r8ku5eY+Nww73+kOzznr/1r40Rm6eFgY+TsEV3o10dnQOX/ByE+xIxd5zFCzKZ3
+	 gsDoyeyyfZcf6/oG/75h1vvz15aLNbDLWKnd+KmlWX9BAOrYN3VkYcwvrsqEt4LigdrUx
+	 51dAWTk8BENZOK5L/X5FDYqXkQzwaLXuUzr0mMpJqJtTOISBnf6sy7YQHknq10Uwl86cX
+	 mEAVvnZ+6uwK2DHoZgIG0uAF0UMvVidM783rc/Pguolks3Xv7PhvMIIPFPFh4kmecN4mb
+	 A+DXqKaRgNaVCVzYryTYaTDJfW4QsC4kgBZ+gdbyHPhiTm8ol/e22OJdX46O70glROA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7rUDKfa9beIjUPqgu8zovXbOM3qFmy2B4M7toFp7QK4=;
-	b=wWfGjqkdMej5o3KNsD6lZ4DQ0f+NL0cZzYUppyJ/0gz0z+GOcY0n4mK7GGsClkNHs4TU
-	 kxebYdP5P8o4vUNF96MUlYVu7RsyXyvuXabTyf6lltX/XxwU6nOTybviZXTqFZ+BitSId
-	 WUG5Bzs6AnSE6qcmDVp2mck8+lh+Q2ZwnVt2lbYlpXcoFenW8TPQmGxVS8dFtODE0sbVI
-	 gv1QfB/Py24S8SM6Fi0QFOVZHKw5zTgHEKLUtNpDPivkzadme8S5VQ0Z5u6+tXh7reh9n
-	 4vBqI1McA2ioFHL3ClhxSO2EdV8ct4ZLYobWTb+uJ2OP12iEs5/OD2HMS+Kot8rJE6A==
+	bh=jZy1j5iugPguF5GRh0Pi9hmp6rV2xoxNvvGwR20sMmA=;
+	b=haMZRUALnczPYyUuQhQNN3azplX6zjZdosJEyhUPqiphqN36AdPJz6UAwaws4K58AMn0
+	 RFuQreaeCttYUyhs67Dq7GnbYrgABLIlJw0H4uwFBLTX4oH3a/02Hi4Vs+SWfz2g4RA1n
+	 ezDVwRO9cWrtABtZZdCJHrCQz2iF6zflkspDHBkjqgHtO6RClRPUfJ8inlY0Kjjug5TYO
+	 D1tsM2lIkn2NbWQ3XOFPl8jMyjX7Z4uUffPzP/KX6A6IeJgGhaBcNId6Kf0GnfhAv1mcr
+	 vYkm4VxYQb1BGjSqChjbyc1EU0T5UWbZTsUptVe88veSQdH73kH/CpXkbb1SCdmCeMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Y4UoQqw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kf3iOM3F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB525606A320;
-	Wed, 16 Dec 2026 15:36:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C652606A324;
+	Wed, 16 Dec 2026 15:36:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Y4UoQqw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B27B1F00936;
-	Wed, 16 Dec 2026 15:36:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kf3iOM3F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5C61F01565;
+	Wed, 16 Dec 2026 15:36:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435376;
-	bh=7rUDKfa9beIjUPqgu8zovXbOM3qFmy2B4M7toFp7QK4=;
+	s=korg; t=1797435379;
+	bh=jZy1j5iugPguF5GRh0Pi9hmp6rV2xoxNvvGwR20sMmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0Y4UoQqw7cDjT4O2K/Lgazw8jnYaPqVf96GfRXAuo5DEeUPU94uvlFRAE/Ou6flSW
-	 IIxwxgJZ8aqF9Ht5ryyFWxnpSaRTC55i6edp6gqxxXfVLv3koWElfLRMYJpX9mOkLN
-	 5+CCxd+gZVwmRlg5UPVNZWLZl2aCjJ0dAe2RCwt4=
+	b=Kf3iOM3FBsoElItZ9UtXEsk4GI7cldO5IdjxEsR78zHJ+5t7Bah3a/BjOeq/M537a
+	 t9c1Zn6HHhhQs6LzR8Ikukio6ASKwPaIuU+GdMvw6scLjnXP1NgkqeBQ6s2LS0ALb+
+	 O0qtK+jH81PBs4epMNFzLs38sR7s8eGd5xTVyhC0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
 	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH 7.3 0678/1124] drm/msm/devfreq: Record idle_time at GPU idle onset
-Date: Wed, 16 Dec 2026 15:46:59 +0100
-Message-ID: <20261216145359.707924365@linuxfoundation.org>
+Subject: [PATCH 7.3 0679/1124] drm/msm/a6xx: Fix GMU shutdown idle check
+Date: Wed, 16 Dec 2026 15:47:00 +0100
+Message-ID: <20261216145359.736081440@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,46 +71,50 @@ Content-Transfer-Encoding: 8bit
 
 From: Jie Zhang <jie.zhang@oss.qualcomm.com>
 
-commit 393dc23e41040a0ceba474135dc3f1fe23c2de59 upstream.
+commit 575c09d24b6b3759c4a15e6130788ac3dd7ca509 upstream.
 
-Setting df->idle_time in msm_devfreq_idle_work() means a cancelled
-idle_work leaves a stale timestamp, causing idle_time to accumulate
-across idle cycles and potentially trigger a spurious devfreq boost.
+GPUBUSYIGNAHB only indicates GPU hardware busy status and does not cover
+the whole GPU subsystem. Use CXGXCPUBUSYIGNAHB instead so GMU shutdown
+waits until CX/GX/CPU busy activity is cleared.
 
-Move the assignment to msm_devfreq_idle() so the timestamp always
-reflects the actual GPU idle onset.
+Also, increase the timeout to 100ms to match the downstream driver.
 
-Fixes: 658f4c829688 ("drm/msm/devfreq: Add 1ms delay before clamping freq")
+Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762797/
-Message-ID: <20261024-assorted-fixes-oct-v1-4-2977f974ddb7@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/762793/
+Message-ID: <20261024-assorted-fixes-oct-v1-2-2977f974ddb7@oss.qualcomm.com>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/msm_gpu_devfreq.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/msm/adreno/a6xx_gmu.c             |    4 ++--
+ drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml |    1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/gpu/drm/msm/msm_gpu_devfreq.c
-+++ b/drivers/gpu/drm/msm/msm_gpu_devfreq.c
-@@ -357,7 +357,6 @@ static void msm_devfreq_idle_work(struct
- 	if (priv->gpu_clamp_to_idle)
- 		msm_devfreq_target(&gpu->pdev->dev, &target_freq, 0);
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
+@@ -1448,8 +1448,8 @@ static void a6xx_gmu_shutdown(struct a6x
  
--	df->idle_time = ktime_get();
- 	df->idle_freq = idle_freq;
+ 	ret = gmu_poll_timeout(gmu,
+ 		REG_A6XX_GPU_GMU_AO_GPU_CX_BUSY_STATUS, val,
+-		!(val & A6XX_GPU_GMU_AO_GPU_CX_BUSY_STATUS_GPUBUSYIGNAHB),
+-		100, 10000);
++		!(val & A6XX_GPU_GMU_AO_GPU_CX_BUSY_STATUS_CXGXCPUBUSYIGNAHB),
++		100, 100000);
  
- 	mutex_unlock(&df->devfreq->lock);
-@@ -370,6 +369,8 @@ void msm_devfreq_idle(struct msm_gpu *gp
- 	if (!has_devfreq(gpu))
- 		return;
- 
-+	df->idle_time = ktime_get();
-+
- 	msm_hrtimer_queue_work(&df->idle_work, ms_to_ktime(1),
- 			       HRTIMER_MODE_REL);
- }
+ 	/*
+ 	 * Let the user know we failed to slumber but don't worry too
+--- a/drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml
++++ b/drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml
+@@ -224,6 +224,7 @@ xsi:schemaLocation="https://gitlab.freed
+ 	<reg32 offset="0x23b0b" name="GPU_GMU_AO_GMU_CGC_HYST_CNTL"/>
+ 	<reg32 offset="0x23b0c" name="GPU_GMU_AO_GPU_CX_BUSY_STATUS">
+ 		<bitfield name = "GPUBUSYIGNAHB" pos="23" type="boolean"/>
++		<bitfield name = "CXGXCPUBUSYIGNAHB" pos="30" type="boolean"/>
+ 	</reg32>
+ 	<reg32 offset="0x23b0d" name="GPU_GMU_AO_GPU_CX_BUSY_STATUS2"/>
+ 	<reg32 offset="0x23b0e" name="GPU_GMU_AO_GPU_CX_BUSY_MASK"/>
 
 
