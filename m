@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439688;
-	b=KotlBzR+m+obOoEQrp9YCpuJfkzZS/kKVDJNQzyPywwFXkUMNyFPdz2pp7nXyXgYK3hU
-	 n/rk6+gs5AlMLwW35QTdh6PvQEMJwjNumk22Fno2B32suvGOldPr3r/ru7JScYYg2nmBA
-	 +R/UkxxUCo5sEEwUPZofprv5qpdqHWVRr83OOv3gwIkuxz/yHcs/dsu1OsY2iB2S/V6BV
-	 taeQTB9UxoqxAyNOFF5u/du91HGZjSDdxKHyVLtt8eJlg9o24HcpcXZGr9QfK/wQdlUmd
-	 cJNaWhVYdol6YiELta2lS4APYzNfLDajq+hOvBzfh1nbwGu+rSIsctrRJyUGmZZCFwA==
+	t=1797439691;
+	b=0JKqxk1c1wlVVTOje9YWpfuC14BVQTZZ+lsWLQjR8NrklGCxlvAikWxquxjUodcx29H+
+	 2Zst42DYMG5YwyHA10DWZ2KE3CyAIDuPjPwLkTQAdmAHe1vjitPOC5RWNzldWJXEbSYoA
+	 4slB1WYM6f6lpKq6moCqAOJ0kmtYFjIVq3lEuNoIse/IWR3g8IGyLsHcfRT1bXi90zvuv
+	 Hk37lnEGBIrwgovvx9pEj76axyMCP9KHIk5ND47U7F5b6Xwd18Dhmqcuk89E0N4aL2f2t
+	 U0RgtUOGvV4bh3RUi0kDqxTPn6iCXfCKjmtxCnK/vaKdp+Oucee9Y0wQItxKCBr+Zqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439688;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439691;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ObyxuH6NhbA6MgVqLtCLXhU0YbWtvCg1Z0VD03GC6XI=;
-	b=Eztg+Lm78fHi/x95QoGkVS4Y97e+IDN4xWKqGcFo2NUgnskHmblR11VkYNfaEi8MUzI8
-	 ixvZrZt+gEQUEueTmEAUHlRt8Mtg5oxn8r8mWIKxNpO27YktuaQUhPcEC2oqS+mrjXvQc
-	 Pdkz0QQ+9tnMUnPng95Txob9u8+Kkmri4X52LdJA7q7/9CF1dnzgqP+yTcS1lUdTBTOji
-	 Q8gWdHeyIENsYvpj2j8XOv5MwycOEoJEZiervxAQ9xTvQCA2+6z0GrnGVIb5RqgM3Ffxm
-	 5upuwQfDQevCA5Oxg0Pb2XlsbbjIFAf007dG8uTRE9KHnV9Zwkh+g/PrkL0BtvfC4zw==
+	bh=jNDcwHJJeonSG4Zx5eSdFmO4KQleJ4Qdnj2beumu5MY=;
+	b=vFGNdYGNEDl306RhKzuNelUr3zJn9n7uzgIeLhktA4kZ5NUGApRoN5dzbK1qe2S8v346
+	 jIUnWKDNxkbuiQY4wW6pgfKbrzJb6lBG49RQlUdpMRxlao2PoJ5rk0sVs+C6xUCX3DHLA
+	 EpVG2g5aZz8Lo0wLTPKMTR7+Uwt8MlcyzSKG2ef1RVwOud34Plh/ix9k5Ph3Ywhecp3oK
+	 8HHWI3iOMu/sHdhQGDTpmMkn5KCl/bzJhQ8DHATDcJfuwWQKmUfBTx/G9q7REtn1JfghL
+	 1mIbWuuTMvwU4YkYjsfM5tNj9TgOf9T0wdQ1Ybkq8JHaaqkFHiLn770oRYxAmf7My1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNYub0oj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pcg7Znvc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0082606A31D;
-	Wed, 16 Dec 2026 16:48:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D1B606A31D;
+	Wed, 16 Dec 2026 16:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNYub0oj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F8E21F01568;
-	Wed, 16 Dec 2026 16:48:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pcg7Znvc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36EB71F00936;
+	Wed, 16 Dec 2026 16:48:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439687;
-	bh=ObyxuH6NhbA6MgVqLtCLXhU0YbWtvCg1Z0VD03GC6XI=;
+	s=korg; t=1797439690;
+	bh=jNDcwHJJeonSG4Zx5eSdFmO4KQleJ4Qdnj2beumu5MY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNYub0ojDk8+qsVJF7+mimK0Q275JzemrfMoCg+maQaWu3N2smc8H5CYHXcD1UKJK
-	 OttAMIOin+YZEq9QikehFaLNSLWstGmpXDcmWDcYivxq2PMSr50TlYtCw0LaVXmVlS
-	 VU9JHv6kmZ8oe7hlLmzY3HJned5ZfDJf0VMkPh9g=
+	b=pcg7ZnvcdwTLeERWDFiJQ4iH7nVtIC5PDbOxwB4v4f6xQ9Rs09R3+P0jOeztGNUVf
+	 gG84StLzaEK3EGgtkV9hVpuC+I94d+r9lbXrFZ81NlmUhyj5QdqHQdP1oPQRPVxy5S
+	 KeLWZtYdVVTpKtSi2tJ6T7eWo+o91YTZ66h9VhPk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manik Bajpai <manik.bajpai@intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.18 759/986] media: intel/ipu6: serialize vma_list accesses in the DMA ops
-Date: Wed, 16 Dec 2026 15:50:18 +0100
-Message-ID: <20261216145347.113040819@linuxfoundation.org>
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lin Ruifeng <linruifeng4@huawei.com>
+Subject: [PATCH 6.18 786/986] mm/damon/core: make kdamond freezable
+Date: Wed, 16 Dec 2026 15:50:45 +0100
+Message-ID: <20261216145347.761676854@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,148 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Manik Bajpai <manik.bajpai@intel.com>
+From: SJ Park <sj@kernel.org>
 
-commit 870d766e75582759e2cb3d214a4c39aad4b031ea upstream.
+commit fe366e221e0f1e3f81bcf4fef0a6a4dcf3a01357 upstream.
 
-The ipu6 driver's vma_list data structure may be accessed from several
-processes simultaneously but there was no attempt made to serialise access
-to it. Do that now to avoid possible corruption.
+DAMON's worker threads, kdamonds, are not freezable.  If DAMOS is set, it
+could migrate or reclaim pages while the hibernation image is being
+copied.  It could corrupt the resulting image.  As a result the system
+could run with the corrupted memory after resuming from hibernation.
 
-Fixes: 9163d83573e4 ("media: intel/ipu6: add IPU6 DMA mapping API and MMU table")
-Cc: stable@vger.kernel.org
-Signed-off-by: Manik Bajpai <manik.bajpai@intel.com>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
+Users could work around by stopping or pausing the kdamond before the
+hibernation imaging is started.  But it is easy to forget.  Just make it
+freezable.
+
+The user impact is quite bad.  Nonetheless, the problem is only found by
+the theory.  No real issue from such memory corruption is found and
+reported so far.
+
+This change was originally suggested [1] by Lin Ruifeng.
+
+Link: https://patch.msgid.link/20261128184311.161492-1-sj@kernel.org
+Fixes: af122dd8f3c0 ("mm/damon/dbgfs: support DAMON-based Operation Schemes")
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Suggested-by: Lin Ruifeng <linruifeng4@huawei.com>
+Link: https://lore.kernel.org/20260408080652.1745410-1-linruifeng4@huawei.com [1]
+Cc: <stable@vger.kernel.org> # 5.16.x
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/media/pci/intel/ipu6/ipu6-dma.c |   44 ++++++++++++++++++--------------
- drivers/media/pci/intel/ipu6/ipu6-mmu.c |    2 +
- drivers/media/pci/intel/ipu6/ipu6-mmu.h |    2 +
- 3 files changed, 30 insertions(+), 18 deletions(-)
 
---- a/drivers/media/pci/intel/ipu6/ipu6-dma.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-dma.c
-@@ -4,6 +4,7 @@
-  */
+ mm/damon/core.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+---
+ mm/damon/core.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -9,6 +9,7 @@
  
- #include <linux/cacheflush.h>
-+#include <linux/cleanup.h>
- #include <linux/dma-mapping.h>
- #include <linux/iova.h>
- #include <linux/list.h>
-@@ -119,15 +120,18 @@ void ipu6_dma_sync_single(struct ipu6_bu
- 	struct vm_info *info;
- 	struct ipu6_mmu *mmu = sys->mmu;
+ #include <linux/damon.h>
+ #include <linux/delay.h>
++#include <linux/freezer.h>
+ #include <linux/kthread.h>
+ #include <linux/mm.h>
+ #include <linux/psi.h>
+@@ -2614,7 +2615,7 @@ static bool kdamond_need_stop(struct dam
+ {
+ 	struct damon_target *t;
  
--	info = get_vm_info(mmu, dma_handle);
--	if (WARN_ON(!info))
--		return;
-+	scoped_guard(mutex, &mmu->vma_lock) {
-+		info = get_vm_info(mmu, dma_handle);
-+		if (WARN_ON(!info))
-+			return;
-+
-+		offset = dma_handle - info->ipu6_iova;
-+		if (WARN_ON(size > (info->size - offset)))
-+			return;
+-	if (kthread_should_stop())
++	if (kthread_freezable_should_stop(NULL))
+ 		return true;
  
--	offset = dma_handle - info->ipu6_iova;
--	if (WARN_ON(size > (info->size - offset)))
--		return;
-+		vaddr = info->vaddr + offset;
-+	}
+ 	if (!ctx->ops.target_valid)
+@@ -2817,6 +2818,7 @@ static int kdamond_fn(void *data)
  
--	vaddr = info->vaddr + offset;
- 	clflush_cache_range(vaddr, size);
- }
- EXPORT_SYMBOL_NS_GPL(ipu6_dma_sync_single, "INTEL_IPU6");
-@@ -215,7 +219,8 @@ void *ipu6_dma_alloc(struct ipu6_bus_dev
- 	info->pages = pages;
- 	info->ipu6_iova = *dma_handle;
- 	info->size = size;
--	list_add(&info->list, &mmu->vma_list);
-+	scoped_guard(mutex, &mmu->vma_lock)
-+		list_add(&info->list, &mmu->vma_list);
+ 	sz_limit = damon_region_sz_limit(ctx);
  
- 	return info->vaddr;
- 
-@@ -255,22 +260,23 @@ void ipu6_dma_free(struct ipu6_bus_devic
- 	if (WARN_ON(!iova))
- 		return;
- 
--	info = get_vm_info(mmu, dma_handle);
--	if (WARN_ON(!info))
--		return;
-+	scoped_guard(mutex, &mmu->vma_lock) {
-+		info = get_vm_info(mmu, dma_handle);
-+		if (WARN_ON(!info))
-+			return;
- 
--	if (WARN_ON(!info->vaddr))
--		return;
-+		if (WARN_ON(!info->vaddr))
-+			return;
- 
--	if (WARN_ON(!info->pages))
--		return;
-+		if (WARN_ON(!info->pages))
-+			return;
- 
--	list_del(&info->list);
-+		list_del(&info->list);
-+		pages = info->pages;
-+	}
- 
- 	size = PAGE_ALIGN(size);
- 
--	pages = info->pages;
--
- 	vunmap(vaddr);
- 
- 	for (i = 0; i < PHYS_PFN(size); i++) {
-@@ -304,6 +310,8 @@ int ipu6_dma_mmap(struct ipu6_bus_device
- 	size_t i;
- 	int ret;
- 
-+	guard(mutex)(&mmu->vma_lock);
-+
- 	info = get_vm_info(mmu, iova);
- 	if (!info)
- 		return -EFAULT;
---- a/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-+++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.c
-@@ -783,6 +783,7 @@ struct ipu6_mmu *ipu6_mmu_init(struct de
- 	mmu->tlb_invalidate = tlb_invalidate;
- 	mmu->ready = false;
- 	INIT_LIST_HEAD(&mmu->vma_list);
-+	mutex_init(&mmu->vma_lock);
- 	spin_lock_init(&mmu->ready_lock);
- 
- 	mmu->dmap = alloc_dma_mapping(isp);
-@@ -803,4 +804,5 @@ void ipu6_mmu_cleanup(struct ipu6_mmu *m
- 	iova_cache_put();
- 	put_iova_domain(&dmap->iovad);
- 	kfree(dmap);
-+	mutex_destroy(&mmu->vma_lock);
- }
---- a/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-+++ b/drivers/media/pci/intel/ipu6/ipu6-mmu.h
-@@ -8,6 +8,7 @@
- #define PSYS_MMID 0
- 
- #include <linux/list.h>
-+#include <linux/mutex.h>
- #include <linux/spinlock_types.h>
- #include <linux/types.h>
- 
-@@ -47,6 +48,7 @@ struct ipu6_mmu {
- 
- 	struct ipu6_dma_mapping *dmap;
- 	struct list_head vma_list;
-+	struct mutex vma_lock; /* Serialize vma_list add/del/lookup */
- 
- 	struct page *trash_page;
- 	dma_addr_t pci_trash_page; /* IOVA from PCI DMA services (parent) */
++	set_freezable();
+ 	while (!kdamond_need_stop(ctx)) {
+ 		/*
+ 		 * ctx->attrs and ctx->next_{aggregation,ops_update}_sis could
 
 
