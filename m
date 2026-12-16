@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440240;
-	b=KlUD3GfpiL2xn3BfeP8sZywffMjxGPpl9Zfv3gKPDFM0wwx5qBwK3kQgDK9OUghIMVqw
-	 +AO0i/Eaf/BzIIudk+6M33BCuqWqGmg2Hhl9kJrC9h3hO0S5UFP7ws4Ylibw0189DJoLP
-	 KlCJ9EwkTvlXFRFLqj2PFBpq1fi23dqs26tcc7pft0npkQ5sxYS3D64a4/QTvox28IcrD
-	 A8WVCcDwgmAkCJ+E6gH4+CWa7DE8HyahPTv5FCsoPR/LaQ6BjnstZCB6BPsy602cVeunp
-	 xpoeN5JhvsAAqESRMe39i/SMnvrI2iGO17YclaOBEl2s9TAdjVx/ThNkHEqzVFrgXfQ==
+	t=1797440243;
+	b=LPwKbsozWEJD589Pnx+myuZ+Ci5n0kUY4nCzeLIKUEjJKzAYKdLSNn5vmV1pCkCRjhJa
+	 JG+mJ+hBfuDneOUaYiEHmjSAsiBTJmL9qDBQzadputvc+IG534buweV/EstbjxZFk41ZD
+	 iuFwddzdRj9RZ9oyaMDpwnwp3bgM1pE4hUcHSxy2edEyyv96XSyy6D9Cvi+Q1Sik5VUSF
+	 J61+fOAA94aqiLqdzetGH9or28W94XakeIVXRw+7HjspLdQe50clhCOrgvLeHn9l5nEIO
+	 VjrS4dldzucwO5kbjjMXKrU55zRcBu+d4PEH9HiVleeTzVr37cpGF0G73sdJ+FfD/wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440243;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=eSO0bdpvfZi1jU86MarroRjuVCr/aeYCcZRhcI1iw7w=;
-	b=mZjUEQs8XTCa1xbMfGEHFRWDMBBPVR808Gbq9ikaeM5NKqO3vr87ARjOGPMNR7RREGiH
-	 b6jGimpWj7ir8Hyn7042Z5Rzb5lqmOVH4G9/XTPwke+D86gHE523fsJ95W4PCr8AszQA2
-	 wsBfMY/oSdsjNi1c1y3rdeH2dqAfy/eNqhnIhr9jZ1mdKDtMsEpR9nMo//uCSNxnjzmmG
-	 FWrpX3sOUOytOd0flXKW9FvuXG/BNGbBQoDwalcpySXOIQ7K3WaGMH191JwHonx0kZCFy
-	 NiThHz/Viae7zalwxOTy8ubNd0QSNspsvBfH0gYrYMRhvi6aSYREMs4OilRhwjrc9fw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aT4i2KjiEBNkEo5k5E9OzX1pXcwctPgr4T3CgrcPoWU=;
+	b=Mr5Q/557dSi61Z3bIqkPuJzyAhR3xxTjj2RbvfzlyJL0Pw0GUDDcarFCDPf6Eu27Mhkd
+	 4Q/1nwNKPQod/zXpCiOLxSw+xxs61QpXigoDtzCQfk0so3lKceQmft+o3q7ZF5aFZWhDs
+	 f1Yv7UaZ5C677baPgIqFEDH6h+oWn526tfN9fhhFhgl/8/B9w9bKFHJFRaAc16gG5il/o
+	 fRiT1yN1E8DvJDwucFvVZvokVN93+GYAZwG1ZrlcYa4EyLIW9g09tpdqNw5MIy1xkgijP
+	 Oujq49oUdi6+FqEhZVB15TTbeRFHdTkV4Ypm2LjwOG/iJ9M9Mv9+Y3FnsAWEJq2v5XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EE8L9ibU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jH2Tzynz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF8EB606A687;
-	Wed, 16 Dec 2026 16:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87767606A33D;
+	Wed, 16 Dec 2026 16:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EE8L9ibU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 148BA1F01562;
-	Wed, 16 Dec 2026 16:57:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jH2Tzynz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4691F01562;
+	Wed, 16 Dec 2026 16:57:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440240;
-	bh=eSO0bdpvfZi1jU86MarroRjuVCr/aeYCcZRhcI1iw7w=;
+	s=korg; t=1797440243;
+	bh=aT4i2KjiEBNkEo5k5E9OzX1pXcwctPgr4T3CgrcPoWU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EE8L9ibUnz0xAR9fTI842qF5pG52KhoDPBxpLGHKFnLnAv+35TxoaCGvtQfn4rxbT
-	 SADHx5xwE7IdJXxZb55Zhfy9B9ltDVv2Z9IsGw8+oSpWe9R/orBSagqCAsc08opc8G
-	 LMoAd2hkeKysTTKRiXxQeJ9ir0/YfER962gG6xwQ=
+	b=jH2TzynzPnDWiwo8npfmQBSMfNyOJY8cIxP+bNLxHH8lPAwjuHchsdRuupccmbx4o
+	 PxpK1HrkDEalMp2EILPEEw/SFUdY1KrbHPghnrtZKUcTW0+FdbCb5yDFKO3TSVs84H
+	 gzvAEXuzzf9nQ5H65zdgjKxB/K3sOqVlzPcPtuSA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Selvarasu Ganesan <selvarasu.g@samsung.com>,
+	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 982/986] kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
-Date: Wed, 16 Dec 2026 15:54:01 +0100
-Message-ID: <20261216145352.538200845@linuxfoundation.org>
+Subject: [PATCH 6.18 983/986] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB access
+Date: Wed, 16 Dec 2026 15:54:02 +0100
+Message-ID: <20261216145352.562176262@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,258 +67,151 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+From: Selvarasu Ganesan <selvarasu.g@samsung.com>
 
-[ Upstream commit 60d7b31ffca306d1f6b43daf09d83728a1553cff ]
+[ Upstream commit ba6618a1e7c02f384069f7817133ff8cb5c793b8 ]
 
-When an unused optprobe aggregator is queued on unoptimizing_list and a
-new kprobe is registered at the same address, reuse_unused_kprobe()
-unconditionally clears KPROBE_FLAG_DISABLED and calls optimize_kprobe().
-This causes several corner-case bugs:
+The probe loop currently iterates using EXYNOS5_DRDPHYS_NUM (2),
+creating both UTMI and PIPE3 PHY instances regardless of the SoC
+capability. Several SoCs (Exynos2200, Exynos7870, Exynos850, Exynos990,
+and ExynosAutoV920) provide phy_cfg arrays containing only a single
+element.
 
-1. If kprobes_all_disarmed is true, optimize_kprobe() returns early while
-   leaving the aggregator on unoptimizing_list with KPROBE_FLAG_DISABLED
-   cleared. do_unoptimize_kprobes() then checks only kprobe_disabled()
-   and leaves an armed breakpoint in kernel text that is never disarmed
-   on subsequent unregistration.
-2. If the new probe has KPROBE_FLAG_DISABLED set, the aggregator is
-   still enabled with a live jump.
-3. If kprobe_optready() is false, KPROBE_FLAG_DISABLED is cleared before
-   returning -EINVAL.
-4. If the new probe has a post_handler or optimize_kprobe() cannot
-   resume optimization, the aggregator remains on unoptimizing_list with
-   a live jump.
+On these SoCs, when the loop reaches index 1, the driver reads past the
+end of the rodata array, populating the second PHY instance with garbage
+data. Since the configuration structure contains critical function
+pointers (phy_isol, phy_init, set_refclk), any subsequent access to this
+PHY instance via exynos5_usbdrd_phy_xlate could result in a kernel oops.
 
-Pass the new probe to reuse_unused_kprobe() so it respects
-kprobes_all_disarmed, KPROBE_FLAG_DISABLED, post_handler, and
-kprobe_optready(), falling back to a disarmed or normal breakpoint with
-cooling when optimization cannot be resumed. Also check
-kprobes_all_disarmed (excluding trampoline kprobes) when disarming in
-do_unoptimize_kprobes() and unoptimize_kprobe(), and avoid disarming the
-breakpoint twice in __disarm_kprobe().
+Fix this by adding 'n_phy_cfg' to struct exynos5_usbdrd_phy_drvdata to
+store the actual size of the phy_cfg array for each SoC. Update the
+probe loop and the xlate function to bound their access against this
+value instead of the hardcoded EXYNOS5_DRDPHYS_NUM.
 
-Link: https://lore.kernel.org/all/20261212110432.59937-3-mhiramat@kernel.org/
-
-Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
-Fixes: 0490cd1f9d99 ("kprobes: Reuse unused kprobe")
+Fixes: 59025887fb08 ("phy: Add new Exynos5 USB 3.0 PHY driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Assisted-by: LLM
+Signed-off-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
+Tested-by: Łukasz Lebiedziński <kernel@lvkasz.us>
+Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
+Reviewed-by: André Draszik <andre.draszik@linaro.org>
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261020063559.3530901-1-selvarasu.g@samsung.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+[ sashal: Omitted the three n_phy_cfg initializers for the missing ExynosAutoV920 PHY configurations. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/kprobes.c |  102 ++++++++++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 82 insertions(+), 20 deletions(-)
+ drivers/phy/samsung/phy-exynos5-usbdrd.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -633,11 +633,13 @@ static void do_unoptimize_kprobes(struct
- 		/* Switching from detour code to origin */
- 		op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- 		/*
--		 * Disarm probes if marked disabled and not gone. Unhashed probes
-+		 * Disarm probes if marked disabled (or globally disarmed,
-+		 * excluding trampoline kprobes) and not gone. Unhashed probes
- 		 * were disarmed before they were unhashed.
- 		 */
--		if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp) &&
--		    !hlist_unhashed(&op->kp.hlist))
-+		if ((kprobe_disabled(&op->kp) ||
-+		     (kprobes_all_disarmed && !arch_trampoline_kprobe(&op->kp))) &&
-+		    !kprobe_gone(&op->kp) && !hlist_unhashed(&op->kp.hlist))
- 			arch_disarm_kprobe(&op->kp);
- 		if (kprobe_unused(&op->kp)) {
- 			/*
-@@ -999,14 +1001,18 @@ static void force_unoptimize_kprobe(stru
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- }
+--- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
++++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+@@ -424,6 +424,7 @@ struct exynos5_usbdrd_phy_config {
  
--/* Unoptimize a kprobe if p is optimized */
--static void unoptimize_kprobe(struct kprobe *p, bool force)
-+/*
-+ * Unoptimize a kprobe if p is optimized.
-+ * Returns true if this function already disarmed the breakpoint.
-+ */
-+static bool unoptimize_kprobe(struct kprobe *p, bool force)
+ struct exynos5_usbdrd_phy_drvdata {
+ 	const struct exynos5_usbdrd_phy_config *phy_cfg;
++	int n_phy_cfg;
+ 	const struct exynos5_usbdrd_phy_tuning **phy_tunes;
+ 	const struct phy_ops *phy_ops;
+ 	const char * const *clk_names;
+@@ -1120,7 +1121,7 @@ static struct phy *exynos5_usbdrd_phy_xl
  {
- 	struct optprobe_generation *cur;
- 	struct optimized_kprobe *op;
-+	bool disarmed = false;
+ 	struct exynos5_usbdrd_phy *phy_drd = dev_get_drvdata(dev);
  
- 	if (!kprobe_aggrprobe(p) || kprobe_disarmed(p))
--		return; /* This is not an optprobe nor optimized */
-+		return false; /* This is not an optprobe nor optimized */
+-	if (WARN_ON(args->args[0] >= EXYNOS5_DRDPHYS_NUM))
++	if (WARN_ON(args->args[0] >= phy_drd->drv_data->n_phy_cfg))
+ 		return ERR_PTR(-ENODEV);
  
- 	op = container_of(p, struct optimized_kprobe, kp);
- 	cur = &optprobe_gens[optprobe_cur_gen];
-@@ -1020,9 +1026,18 @@ static void unoptimize_kprobe(struct kpr
- 				 * for cooling down (or freeing if unused).
- 				 */
- 				force_unoptimize_kprobe(op);
--				/* Disarm probes if marked disabled and not gone */
--				if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp))
-+				/*
-+				 * Disarm probes if marked disabled (or globally
-+				 * disarmed, excluding trampoline kprobes) and
-+				 * not gone.
-+				 */
-+				if ((kprobe_disabled(&op->kp) ||
-+				     (kprobes_all_disarmed &&
-+				      !arch_trampoline_kprobe(&op->kp))) &&
-+				    !kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
- 					list_move(&op->list, &cur->freeing_list);
-@@ -1037,8 +1052,10 @@ static void unoptimize_kprobe(struct kpr
- 				 * Already unoptimized, move to freeing list for
- 				 * release afterwards.
- 				 */
--				if (!kprobe_gone(&op->kp))
-+				if (!kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				hlist_del_init_rcu(&op->kp.hlist);
- 				list_move(&op->list, &cur->freeing_list);
- 				kick_kprobe_optimizer();
-@@ -1056,11 +1073,11 @@ static void unoptimize_kprobe(struct kpr
- 			list_move(&op->list, &cur->cooling_list);
- 			kick_kprobe_optimizer();
- 		}
--		return;
-+		return disarmed;
- 	}
+ 	return phy_drd->phys[args->args[0]].phy;
+@@ -1968,6 +1969,7 @@ static const char * const exynos5_regula
  
- 	if (!kprobe_optimized(p))
--		return;
-+		return false;
+ static const struct exynos5_usbdrd_phy_drvdata exynos2200_usb32drd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos2200,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos2200),
+ 	.phy_ops		= &exynos2200_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS2200_PHY_CTRL_USB20,
+ 	.clk_names		= exynos5_clk_names,
+@@ -1981,6 +1983,7 @@ static const struct exynos5_usbdrd_phy_d
  
- 	/* Optimized kprobe case */
- 	if (force) {
-@@ -1071,16 +1088,17 @@ static void unoptimize_kprobe(struct kpr
- 		list_add(&op->list, &cur->unoptimizing_list);
- 	}
- 	kick_kprobe_optimizer();
-+	return false;
- }
+ static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.phy_ops		= &exynos5_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.pmu_offset_usbdrd1_phy	= EXYNOS5420_USBDRD1_PHY_CONTROL,
+@@ -1994,6 +1997,7 @@ static const struct exynos5_usbdrd_phy_d
  
- /* Cancel unoptimizing for reusing */
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	struct optimized_kprobe *op;
+ static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.phy_ops		= &exynos5_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.clk_names		= exynos5_clk_names,
+@@ -2006,6 +2010,7 @@ static const struct exynos5_usbdrd_phy_d
  
- 	/*
- 	 * Unused kprobe MUST be on the way of delayed unoptimizing (means
--	 * there is still a relative jump) and disabled.
-+	 * there is still a relative jump) or cooling down, and disabled.
- 	 */
- 	op = container_of(ap, struct optimized_kprobe, kp);
- 	WARN_ON_ONCE(list_empty(&op->list));
-@@ -1088,13 +1106,52 @@ static int reuse_unused_kprobe(struct kp
- 	if (optprobe_queued_cooling(op))
- 		return 0;
+ static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.phy_ops		= &exynos5_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.pmu_offset_usbdrd1_phy	= EXYNOS5433_USBHOST30_PHY_CONTROL,
+@@ -2019,6 +2024,7 @@ static const struct exynos5_usbdrd_phy_d
  
--	/* Enable the probe again */
--	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	/*
-+	 * If all kprobes are disarmed, or the new disabled probe has a
-+	 * post_handler (which cannot reuse the jump on enable_kprobe()),
-+	 * forcibly unoptimize and disarm it now so it does not stay on
-+	 * unoptimizing_list with a live jump or leave a dangling breakpoint.
-+	 */
-+	if (kprobes_all_disarmed || (kprobe_disabled(p) && p->post_handler)) {
-+		force_unoptimize_kprobe(op);
-+		if (!kprobe_gone(ap))
-+			arch_disarm_kprobe(ap);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+		return 0;
-+	}
-+
-+	/*
-+	 * If only the new probe is disabled (and has no post_handler), leave
-+	 * ap disabled on unoptimizing_list so a subsequent enable_kprobe() can
-+	 * reuse the jump without synchronous IPIs, while
-+	 * do_unoptimize_kprobes() will disarm it if it remains disabled.
-+	 */
-+	if (kprobe_disabled(p))
-+		return 0;
-+
- 	/* Optimize it again. (remove from 'op->list') */
- 	if (!kprobe_optready(ap))
- 		return -EINVAL;
+ static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.phy_ops		= &exynos5_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.clk_names		= exynos5_clk_names,
+@@ -2031,6 +2037,7 @@ static const struct exynos5_usbdrd_phy_d
  
--	optimize_kprobe(ap);
-+	/* Enable the probe again */
-+	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	if (!p->post_handler)
-+		optimize_kprobe(ap);
-+
-+	/*
-+	 * If optimization could not be resumed (e.g. post_handler is set,
-+	 * kprobes_allow_optimization is false, or arch_check_optimized_kprobe()
-+	 * rejected it), forcibly fall back to an armed normal breakpoint and
-+	 * cool down the detour buffer.
-+	 */
-+	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+		force_unoptimize_kprobe(op);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+	}
- 	return 0;
- }
+ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos7870,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos7870),
+ 	.phy_tunes		= exynos7870_tunes,
+ 	.phy_ops		= &exynos7870_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+@@ -2044,6 +2051,7 @@ static const struct exynos5_usbdrd_phy_d
  
-@@ -1323,7 +1380,8 @@ static void __disarm_kprobe(struct kprob
- 	lockdep_assert_held(&text_mutex);
+ static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos850,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
+ 	.phy_ops		= &exynos850_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.clk_names		= exynos5_clk_names,
+@@ -2072,6 +2080,7 @@ static const struct exynos5_usbdrd_phy_t
  
- 	/* Try to unoptimize */
--	unoptimize_kprobe(p, kprobes_all_disarmed);
-+	if (unoptimize_kprobe(p, kprobes_all_disarmed))
-+		return;
+ static const struct exynos5_usbdrd_phy_drvdata exynos990_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos850,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
+ 	.phy_ops		= &exynos850_usbdrd_phy_ops,
+ 	.phy_tunes		= exynos990_tunes,
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS990_PHY_CTRL_USB20,
+@@ -2249,6 +2258,7 @@ static const char * const gs101_regulato
  
- 	if (!kprobe_queued_unopt(p)) {
- 		arch_disarm_kprobe(p);
-@@ -1362,7 +1420,6 @@ static void __init init_optprobe(void)
+ static const struct exynos5_usbdrd_phy_drvdata gs101_usbd31rd_phy = {
+ 	.phy_cfg			= phy_cfg_gs101,
++	.n_phy_cfg			= ARRAY_SIZE(phy_cfg_gs101),
+ 	.phy_tunes			= gs101_tunes,
+ 	.phy_ops			= &gs101_usbdrd_phy_ops,
+ 	.pmu_offset_usbdrd0_phy		= GS101_PHY_CTRL_USB20,
+@@ -2397,7 +2407,7 @@ static int exynos5_usbdrd_phy_probe(stru
  
- #define init_optprobe()				do {} while (0)
- #define optimize_kprobe(p)			do {} while (0)
--#define unoptimize_kprobe(p, f)			do {} while (0)
- #define kill_optimized_kprobe(p)		do {} while (0)
- #define prepare_optimized_kprobe(p)		do {} while (0)
- #define try_to_optimize_kprobe(p)		do {} while (0)
-@@ -1372,7 +1429,12 @@ static void __init init_optprobe(void)
- #define wait_for_kprobe_optimizer_locked()			\
- 	lockdep_assert_held(&kprobe_mutex)
+ 	dev_vdbg(dev, "Creating usbdrd_phy phy\n");
  
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
-+{
-+	return false;
-+}
-+
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	/*
- 	 * If the optimized kprobe is NOT supported, the aggr kprobe is
-@@ -1658,7 +1720,7 @@ static int register_aggr_kprobe(struct k
- 			init_aggr_kprobe(ap, orig_p);
- 		} else if (kprobe_unused(ap)) {
- 			/* This probe is going to die. Rescue it */
--			ret = reuse_unused_kprobe(ap);
-+			ret = reuse_unused_kprobe(ap, p);
- 			if (ret)
- 				return ret;
- 		}
+-	for (i = 0; i < EXYNOS5_DRDPHYS_NUM; i++) {
++	for (i = 0; i < drv_data->n_phy_cfg; i++) {
+ 		struct phy *phy = devm_phy_create(dev, NULL, drv_data->phy_ops);
+ 
+ 		if (IS_ERR(phy))
 
 
