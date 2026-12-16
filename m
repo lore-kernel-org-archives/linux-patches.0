@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440549;
-	b=BmmM9BGSZ/mC2fOFLOQBrvVfMR4BTLc/YVR8uALIr+xn3R2c2E5D+UxUj5Yd9vaLZBDC
-	 vOC8884B2txiY+d4VI4EFSLjB9VC3zwTU73lkmUCV359pjwi0qtLRnTVw2rWbVQMJop/M
-	 Id2RzK5zr/aNWyAr3fwpnDn4jaBXxX9Dtggx/JMc1Q4Up+JxGJs5JCPTt9ndJttRo0PhN
-	 yqlkBcIS9fCsXNuqJ6NnPm7kwCBsrHlixkUav2Cx2V2g2buYWAKihhuX/Fl4EC9+re0Ya
-	 n/XgX5Qnl+yZ9wLJtUJ39d4djyfzkPNcMQ9tZwbidzyOJ4+u2JmgEp0UfUCFOEKpzww==
+	t=1797440552;
+	b=K+3A4puxXzFfytmbJfx+vTDFiVwgcy44YGpA4f0qrYN2NF+hjjxKDHdNnqzCySX1J3UE
+	 24HenNOJ7p/ZdXAqdtwantrkz/uaKU6OyleLLqg+MHe+4fVb0dLlcKKBbuwAoUcZcWGfJ
+	 qihHLiBioFfFJX+BSxbp0I9lCRwwPUrPvwxw+IqBz6KtV8t3J6iq/pple/fbMlRorqM16
+	 RUVCe3ppziLAAae/6aADH65aJWSqxFH6V3aC2gIdgSdq+tKaPtG1LmvmuvUuaV49E5SYy
+	 zbodBttw3ZHCCyRU82DApe7ZmJxNe0Rorfozng/cIP+HY0fqh930F5MQFltHhKZL72A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ueL37BdrPY/3Fsn+tj6WtwYI+kasIadrwrxTNpu2Ups=;
-	b=3U2dyRKaUubxTofBy665UTkn9k0kElYACBn8BsaZPMt1LO4hzqTG2dds9bFPaBLgHsgI
-	 yHQT/u6ywXjI3eQ+bsAu3Az5bI2qEAQOOzAEEzPa7kElJGkbqc/yY1wJHgfN5oS7C//Sk
-	 MdbaldKwHShj6NEAX15dppcR60mhoEoUcHE27LWcOmXMA0J/n9wyFJN2WD5mdFW2QpR3c
-	 paqR+050LjJ4bB3NwfnYBKOS7SRkTFjC+EPHAMWYLxVsQwzkC4FiP5n6F9QdDUBG3PKY7
-	 6wkuq/xzILUzjir9eKd2q15Ie/8lWqpupJSeys35CK29uSYbHuOECQIMSzikxFZipuA==
+	bh=m2XhdMxBHCW73y1rmIWnPEX0uCQwKIa80aKb+R+ORys=;
+	b=kImnhS9aSHVRfiDoLQfhqywxC14wRP4m0QNVvG1yCt3VE31CXlLZRYkz/D8l7RtFYKnI
+	 NQv3ttyHzxwRJROa+FvupDRi9QyFz5vTcbL8hNmTSaWmShKpNG3IXpgZTB9M9OhTRQfKl
+	 bQUliQy9f4iD24lZWLoC//hcZv03VkZFTmu0EJqaJEsR9rhqrsisWnRpGDn7CEWvDx11O
+	 AG6a4eHjwUmA9NJo5OAwDGX9FSv49XpoZgiJLx6QVupeha6Re2Kde43olNiiMr9344WOe
+	 xBBfRtyR14WhTLqh/R+jjLhJz6VmzYBCXSfDet4iQsMb5sheCY0QqbTKW0uGn7GE9eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P+F5TGjO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=otjGTddu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F18606A329;
-	Wed, 16 Dec 2026 17:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 730A1606A322;
+	Wed, 16 Dec 2026 17:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P+F5TGjO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54E51F01566;
-	Wed, 16 Dec 2026 17:02:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=otjGTddu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73AE1F01562;
+	Wed, 16 Dec 2026 17:02:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440549;
-	bh=ueL37BdrPY/3Fsn+tj6WtwYI+kasIadrwrxTNpu2Ups=;
+	s=korg; t=1797440552;
+	bh=m2XhdMxBHCW73y1rmIWnPEX0uCQwKIa80aKb+R+ORys=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P+F5TGjOIen6UuzWD6qqNBOP63S3c5wZRkOP3Zz1U5cFuMjhLQxsBIqKU8jrL+x8O
-	 IYEeJ2QSeuIKD+CoL8+FOe4CeaFA8spP4vQO4ng3CM2+bw22EY1vcph6ttEaoa/vVA
-	 viALQuWrAorjw0MQ7j5Nvb3uK4WAmmHIlPpAyI+I=
+	b=otjGTdduEkCjcupCJxtb9EVEpk/4tvWN2sq4MZ/gq1t0X2kjDZz6VwemXRw14OAgs
+	 bEBl5joOR1PAB+1Hif1JjMpnGQOytcmp+PUgr6V6PIR+6kvsfVVzDPJQbpDqyOlchZ
+	 lx1+6WOUHl4JYWyILNsrOB+WUevEtPu58u49HwBk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cosmin Ratiu <cratiu@nvidia.com>,
+	Moshe Shemesh <moshe@nvidia.com>,
+	Yevgeny Kliteynik <kliteyn@nvidia.com>,
+	Mark Bloch <mbloch@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 109/747] net/mlx5: hw counters: Replace IDR+lists with xarray
-Date: Wed, 16 Dec 2026 15:42:59 +0100
-Message-ID: <20261216145308.605247757@linuxfoundation.org>
+Subject: [PATCH 6.12 110/747] net/mlx5: fs, add counter object to flow destination
+Date: Wed, 16 Dec 2026 15:43:00 +0100
+Message-ID: <20261216145308.634131317@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,471 +71,612 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cosmin Ratiu <cratiu@nvidia.com>
+From: Moshe Shemesh <moshe@nvidia.com>
 
-[ Upstream commit 918af0219a4d6a89cf02839005ede24e91f13bf6 ]
+[ Upstream commit 95f68e06b41b9e88291796efa3969409d13fdd4c ]
 
-Previously, managing counters was a complicated affair involving an IDR,
-a sorted double linked list, two single linked lists and a complex dance
-between a non-periodic wq task and users adding/deleting counters.
+Currently mlx5_flow_destination includes counter_id which is assigned in
+case we use flow counter on the flow steering rule. However, counter_id
+is not enough data in case of using HW Steering. Thus, have mlx5_fc
+object as part of mlx5_flow_destination instead of counter_id and assign
+it where needed.
 
-Adding was done by inserting new counters into the IDR and into a single
-linked list, leaving the wq to process the list and actually add the
-counters into the double linked list, maintained sorted with the IDR.
+In case counter_id is received from user space, create a local counter
+object to represent it.
 
-Deleting involved adding the counter into another single linked list,
-leaving the wq to actually unlink the counter from the other structures
-and release it.
-
-Dumping the counters is done with the bulk query API, which relies on
-the counter list being sorted and unmutable during querying to
-efficiently retrieve cached counter values.
-
-Finally, the IDR data struct is deprecated.
-
-This commit replaces all of that with an xarray.
-
-Adding is now done directly, by using xa_lock.
-Deleting is also done directly, under the xa_lock.
-
-Querying is done from a periodic task running every sampling_interval
-(default 1s) and uses the bulk query API for efficiency.
-It works by iterating over the xarray:
-- when a new bulk needs to be started, the bulk information is computed
-  under the xa_lock.
-- the xa iteration state is saved and the xa_lock dropped.
-- the HW is queried for bulk counter values.
-- the xa_lock is reacquired.
-- counter caches with ids covered by the bulk response are updated.
-
-Querying always requests the max bulk length, for simplicity.
-
-Counters could be added/deleted while the HW is queried. This is safe,
-as the HW API simply returns unknown values for counters not in HW, but
-those values won't be accessed. Only counters present in xarray before
-bulk query will actually read queried cache values.
-
-This cuts down the size of mlx5_fc by 4 pointers (88->56 bytes), which
-amounts to ~3MB / 100K counters.
-But more importantly, this solves the wq spinlock congestion issue seen
-happening on high-rate counter insertion+deletion.
-
-Signed-off-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: Moshe Shemesh <moshe@nvidia.com>
+Reviewed-by: Yevgeny Kliteynik <kliteyn@nvidia.com>
+Reviewed-by: Mark Bloch <mbloch@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20241001103709.58127-4-tariqt@nvidia.com
+Link: https://patch.msgid.link/20241219175841.1094544-4-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: e0fc6ed75003 ("net/mlx5e: Stop counting packets dropped by IPsec RX SA rules")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/fs_counters.c | 276 ++++++------------
- 1 file changed, 82 insertions(+), 194 deletions(-)
+ drivers/infiniband/hw/mlx5/fs.c               | 37 +++++++++----
+ .../mellanox/mlx5/core/diag/fs_tracepoint.h   |  2 +-
+ .../mellanox/mlx5/core/en_accel/ipsec_fs.c    | 20 +++----
+ .../net/ethernet/mellanox/mlx5/core/en_tc.c   |  2 +-
+ .../mellanox/mlx5/core/esw/acl/egress_lgcy.c  |  2 +-
+ .../mellanox/mlx5/core/esw/acl/ingress_lgcy.c |  2 +-
+ .../ethernet/mellanox/mlx5/core/esw/bridge.c  | 20 +++----
+ .../mellanox/mlx5/core/eswitch_offloads.c     |  2 +-
+ .../net/ethernet/mellanox/mlx5/core/fs_cmd.c  |  2 +-
+ .../net/ethernet/mellanox/mlx5/core/fs_core.c |  1 +
+ .../ethernet/mellanox/mlx5/core/fs_counters.c | 53 +++++++++++++++++++
+ .../mellanox/mlx5/core/lib/macsec_fs.c        |  8 +--
+ .../mellanox/mlx5/core/steering/fs_dr.c       |  2 +-
+ drivers/vdpa/mlx5/net/mlx5_vnet.c             |  4 +-
+ include/linux/mlx5/fs.h                       |  4 +-
+ 15 files changed, 117 insertions(+), 44 deletions(-)
 
+diff --git a/drivers/infiniband/hw/mlx5/fs.c b/drivers/infiniband/hw/mlx5/fs.c
+index 369cea6b31857..31d331502e689 100644
+--- a/drivers/infiniband/hw/mlx5/fs.c
++++ b/drivers/infiniband/hw/mlx5/fs.c
+@@ -943,7 +943,7 @@ int mlx5_ib_fs_add_op_fc(struct mlx5_ib_dev *dev, u32 port_num,
+ 	}
+ 
+ 	dst.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dst.counter_id = mlx5_fc_id(opfc->fc);
++	dst.counter = opfc->fc;
+ 
+ 	flow_act.action =
+ 		MLX5_FLOW_CONTEXT_ACTION_COUNT | MLX5_FLOW_CONTEXT_ACTION_ALLOW;
+@@ -1113,8 +1113,8 @@ static struct mlx5_ib_flow_handler *_create_flow_rule(struct mlx5_ib_dev *dev,
+ 		handler->ibcounters = flow_act.counters;
+ 		dest_arr[dest_num].type =
+ 			MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		dest_arr[dest_num].counter_id =
+-			mlx5_fc_id(mcounters->hw_cntrs_hndl);
++		dest_arr[dest_num].counter =
++			mcounters->hw_cntrs_hndl;
+ 		dest_num++;
+ 	}
+ 
+@@ -1603,7 +1603,7 @@ static bool raw_fs_is_multicast(struct mlx5_ib_flow_matcher *fs_matcher,
+ static struct mlx5_ib_flow_handler *raw_fs_rule_add(
+ 	struct mlx5_ib_dev *dev, struct mlx5_ib_flow_matcher *fs_matcher,
+ 	struct mlx5_flow_context *flow_context, struct mlx5_flow_act *flow_act,
+-	u32 counter_id, void *cmd_in, int inlen, int dest_id, int dest_type)
++	struct mlx5_fc *counter, void *cmd_in, int inlen, int dest_id, int dest_type)
+ {
+ 	struct mlx5_flow_destination *dst;
+ 	struct mlx5_ib_flow_prio *ft_prio;
+@@ -1652,8 +1652,12 @@ static struct mlx5_ib_flow_handler *raw_fs_rule_add(
+ 	}
+ 
+ 	if (flow_act->action & MLX5_FLOW_CONTEXT_ACTION_COUNT) {
++		if (WARN_ON(!counter)) {
++			err = -EINVAL;
++			goto unlock;
++		}
+ 		dst[dst_num].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		dst[dst_num].counter_id = counter_id;
++		dst[dst_num].counter = counter;
+ 		dst_num++;
+ 	}
+ 
+@@ -1878,7 +1882,8 @@ static int get_dests(struct uverbs_attr_bundle *attrs,
+ 	return 0;
+ }
+ 
+-static bool is_flow_counter(void *obj, u32 offset, u32 *counter_id)
++static bool
++is_flow_counter(void *obj, u32 offset, u32 *counter_id, u32 *fc_bulk_size)
+ {
+ 	struct devx_obj *devx_obj = obj;
+ 	u16 opcode = MLX5_GET(general_obj_in_cmd_hdr, devx_obj->dinbox, opcode);
+@@ -1888,6 +1893,7 @@ static bool is_flow_counter(void *obj, u32 offset, u32 *counter_id)
+ 		if (offset && offset >= devx_obj->flow_counter_bulk_size)
+ 			return false;
+ 
++		*fc_bulk_size = devx_obj->flow_counter_bulk_size;
+ 		*counter_id = MLX5_GET(dealloc_flow_counter_in,
+ 				       devx_obj->dinbox,
+ 				       flow_counter_id);
+@@ -1904,13 +1910,13 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW)(
+ {
+ 	struct mlx5_flow_context flow_context = {.flow_tag =
+ 		MLX5_FS_DEFAULT_FLOW_TAG};
+-	u32 *offset_attr, offset = 0, counter_id = 0;
+ 	int dest_id, dest_type = -1, inlen, len, ret, i;
+ 	struct mlx5_ib_flow_handler *flow_handler;
+ 	struct mlx5_ib_flow_matcher *fs_matcher;
+ 	struct ib_uobject **arr_flow_actions;
+ 	struct ib_uflow_resources *uflow_res;
+ 	struct mlx5_flow_act flow_act = {};
++	struct mlx5_fc *counter = NULL;
+ 	struct ib_qp *qp = NULL;
+ 	void *devx_obj, *cmd_in;
+ 	struct ib_uobject *uobj;
+@@ -1937,6 +1943,7 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW)(
+ 	len = uverbs_attr_get_uobjs_arr(attrs,
+ 		MLX5_IB_ATTR_CREATE_FLOW_ARR_COUNTERS_DEVX, &arr_flow_actions);
+ 	if (len) {
++		u32 *offset_attr, fc_bulk_size, offset = 0, counter_id = 0;
+ 		devx_obj = arr_flow_actions[0]->object;
+ 
+ 		if (uverbs_attr_is_valid(attrs,
+@@ -1956,8 +1963,11 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW)(
+ 			offset = *offset_attr;
+ 		}
+ 
+-		if (!is_flow_counter(devx_obj, offset, &counter_id))
++		if (!is_flow_counter(devx_obj, offset, &counter_id, &fc_bulk_size))
+ 			return -EINVAL;
++		counter = mlx5_fc_local_create(counter_id, offset, fc_bulk_size);
++		if (IS_ERR(counter))
++			return PTR_ERR(counter);
+ 
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	}
+@@ -1968,8 +1978,10 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW)(
+ 				    MLX5_IB_ATTR_CREATE_FLOW_MATCH_VALUE);
+ 
+ 	uflow_res = flow_resources_alloc(MLX5_IB_CREATE_FLOW_MAX_FLOW_ACTIONS);
+-	if (!uflow_res)
+-		return -ENOMEM;
++	if (!uflow_res) {
++		ret = -ENOMEM;
++		goto destroy_counter;
++	}
+ 
+ 	len = uverbs_attr_get_uobjs_arr(attrs,
+ 		MLX5_IB_ATTR_CREATE_FLOW_ARR_FLOW_ACTIONS, &arr_flow_actions);
+@@ -1996,7 +2008,7 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW)(
+ 
+ 	flow_handler =
+ 		raw_fs_rule_add(dev, fs_matcher, &flow_context, &flow_act,
+-				counter_id, cmd_in, inlen, dest_id, dest_type);
++				counter, cmd_in, inlen, dest_id, dest_type);
+ 	if (IS_ERR(flow_handler)) {
+ 		ret = PTR_ERR(flow_handler);
+ 		goto err_out;
+@@ -2007,6 +2019,9 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_CREATE_FLOW)(
+ 	return 0;
+ err_out:
+ 	ib_uverbs_flow_resources_free(uflow_res);
++destroy_counter:
++	if (counter)
++		mlx5_fc_local_destroy(counter);
+ 	return ret;
+ }
+ 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/diag/fs_tracepoint.h b/drivers/net/ethernet/mellanox/mlx5/core/diag/fs_tracepoint.h
+index 9aed29fa49006..d6e736c1fb246 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/diag/fs_tracepoint.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/diag/fs_tracepoint.h
+@@ -292,7 +292,7 @@ TRACE_EVENT(mlx5_fs_add_rule,
+ 			   if (rule->dest_attr.type &
+ 			       MLX5_FLOW_DESTINATION_TYPE_COUNTER)
+ 				__entry->counter_id =
+-					rule->dest_attr.counter_id;
++					mlx5_fc_id(rule->dest_attr.counter);
+ 	    ),
+ 	    TP_printk("rule=%p fte=%p index=%u sw_action=<%s> [dst] %s\n",
+ 		      __entry->rule, __entry->fte, __entry->index,
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+index edaa2d2c5d01e..b860e5b8b63cf 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ipsec_fs.c
+@@ -212,7 +212,7 @@ static int rx_add_rule_drop_auth_trailer(struct mlx5e_ipsec_sa_entry *sa_entry,
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_DROP | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	flow_act.flags = FLOW_ACT_NO_APPEND;
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(flow_counter);
++	dest.counter = flow_counter;
+ 	if (rx == ipsec->rx_esw)
+ 		spec->flow_context.flow_source = MLX5_FLOW_CONTEXT_FLOW_SOURCE_UPLINK;
+ 
+@@ -238,7 +238,7 @@ static int rx_add_rule_drop_auth_trailer(struct mlx5e_ipsec_sa_entry *sa_entry,
+ 	}
+ 	sa_entry->ipsec_rule.trailer.fc = flow_counter;
+ 
+-	dest.counter_id = mlx5_fc_id(flow_counter);
++	dest.counter = flow_counter;
+ 	MLX5_SET(fte_match_param, spec->match_value, misc_parameters_2.ipsec_syndrome, 2);
+ 	rule = mlx5_add_flow_rules(ft, spec, &flow_act, &dest, 1);
+ 	if (IS_ERR(rule)) {
+@@ -290,7 +290,7 @@ static int rx_add_rule_drop_replay(struct mlx5e_ipsec_sa_entry *sa_entry, struct
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_DROP | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	flow_act.flags = FLOW_ACT_NO_APPEND;
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(flow_counter);
++	dest.counter = flow_counter;
+ 	if (rx == ipsec->rx_esw)
+ 		spec->flow_context.flow_source = MLX5_FLOW_CONTEXT_FLOW_SOURCE_UPLINK;
+ 
+@@ -361,7 +361,7 @@ static int ipsec_rx_status_drop_all_create(struct mlx5e_ipsec *ipsec,
+ 
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_DROP | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(flow_counter);
++	dest.counter = flow_counter;
+ 	if (rx == ipsec->rx_esw)
+ 		spec->flow_context.flow_source = MLX5_FLOW_CONTEXT_FLOW_SOURCE_UPLINK;
+ 	rule = mlx5_add_flow_rules(ft, spec, &flow_act, &dest, 1);
+@@ -699,7 +699,7 @@ static int rx_create(struct mlx5_core_dev *mdev, struct mlx5e_ipsec *ipsec,
+ 	rx->ft.status = ft;
+ 
+ 	dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest[1].counter_id = mlx5_fc_id(rx->fc->cnt);
++	dest[1].counter = rx->fc->cnt;
+ 	err = mlx5_ipsec_rx_status_create(ipsec, rx, dest);
+ 	if (err)
+ 		goto err_add;
+@@ -891,7 +891,7 @@ static int ipsec_counter_rule_tx(struct mlx5_core_dev *mdev, struct mlx5e_ipsec_
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_ALLOW |
+ 			  MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(tx->fc->cnt);
++	dest.counter = tx->fc->cnt;
+ 	fte = mlx5_add_flow_rules(tx->ft.status, spec, &flow_act, &dest, 1);
+ 	if (IS_ERR(fte)) {
+ 		err = PTR_ERR(fte);
+@@ -1678,7 +1678,7 @@ static int rx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 	dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
+ 	dest[0].ft = rx->ft.status;
+ 	dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest[1].counter_id = mlx5_fc_id(counter);
++	dest[1].counter = counter;
+ 	rule = mlx5_add_flow_rules(rx->ft.sa, spec, &flow_act, dest, 2);
+ 	if (IS_ERR(rule)) {
+ 		err = PTR_ERR(rule);
+@@ -1789,7 +1789,7 @@ static int tx_add_rule(struct mlx5e_ipsec_sa_entry *sa_entry)
+ 	dest[0].ft = tx->ft.status;
+ 	dest[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
+ 	dest[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest[1].counter_id = mlx5_fc_id(counter);
++	dest[1].counter = counter;
+ 	rule = mlx5_add_flow_rules(tx->ft.sa, spec, &flow_act, dest, 2);
+ 	if (IS_ERR(rule)) {
+ 		err = PTR_ERR(rule);
+@@ -1862,7 +1862,7 @@ static int tx_add_policy(struct mlx5e_ipsec_pol_entry *pol_entry)
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP |
+ 				   MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 		dest[dstn].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		dest[dstn].counter_id = mlx5_fc_id(tx->fc->drop);
++		dest[dstn].counter = tx->fc->drop;
+ 		dstn++;
+ 		break;
+ 	default:
+@@ -1940,7 +1940,7 @@ static int rx_add_policy(struct mlx5e_ipsec_pol_entry *pol_entry)
+ 	case XFRM_POLICY_BLOCK:
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_DROP | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 		dest[dstn].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		dest[dstn].counter_id = mlx5_fc_id(rx->fc->drop);
++		dest[dstn].counter = rx->fc->drop;
+ 		dstn++;
+ 		break;
+ 	default:
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+index f1c7d12e11e0b..1a7c99879b915 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tc.c
+@@ -1282,7 +1282,7 @@ mlx5e_add_offloaded_nic_rule(struct mlx5e_priv *priv,
+ 
+ 	if (flow_act.action & MLX5_FLOW_CONTEXT_ACTION_COUNT) {
+ 		dest[dest_ix].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		dest[dest_ix].counter_id = mlx5_fc_id(attr->counter);
++		dest[dest_ix].counter = attr->counter;
+ 		dest_ix++;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/egress_lgcy.c b/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/egress_lgcy.c
+index 6b4c9ffad95b2..7dd1dc3f77c75 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/egress_lgcy.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/egress_lgcy.c
+@@ -135,7 +135,7 @@ int esw_acl_egress_lgcy_setup(struct mlx5_eswitch *esw,
+ 	if (drop_counter) {
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 		drop_ctr_dst.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		drop_ctr_dst.counter_id = mlx5_fc_id(drop_counter);
++		drop_ctr_dst.counter = drop_counter;
+ 		dst = &drop_ctr_dst;
+ 		dest_num++;
+ 	}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/ingress_lgcy.c b/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/ingress_lgcy.c
+index db51c500ed359..49a637829c594 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/ingress_lgcy.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/acl/ingress_lgcy.c
+@@ -260,7 +260,7 @@ int esw_acl_ingress_lgcy_setup(struct mlx5_eswitch *esw,
+ 	if (counter) {
+ 		flow_act.action |= MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 		drop_ctr_dst.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		drop_ctr_dst.counter_id = mlx5_fc_id(counter);
++		drop_ctr_dst.counter = counter;
+ 		dst = &drop_ctr_dst;
+ 		dest_num++;
+ 	}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/esw/bridge.c b/drivers/net/ethernet/mellanox/mlx5/core/esw/bridge.c
+index a89518ed75264..2ac680002dc3f 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/esw/bridge.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/esw/bridge.c
+@@ -570,7 +570,8 @@ mlx5_esw_bridge_egress_table_cleanup(struct mlx5_esw_bridge *bridge)
+ 
+ static struct mlx5_flow_handle *
+ mlx5_esw_bridge_ingress_flow_with_esw_create(u16 vport_num, const unsigned char *addr,
+-					     struct mlx5_esw_bridge_vlan *vlan, u32 counter_id,
++					     struct mlx5_esw_bridge_vlan *vlan,
++					     struct mlx5_fc *counter,
+ 					     struct mlx5_esw_bridge *bridge,
+ 					     struct mlx5_eswitch *esw)
+ {
+@@ -628,7 +629,7 @@ mlx5_esw_bridge_ingress_flow_with_esw_create(u16 vport_num, const unsigned char
+ 	dests[0].type = MLX5_FLOW_DESTINATION_TYPE_FLOW_TABLE;
+ 	dests[0].ft = bridge->egress_ft;
+ 	dests[1].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dests[1].counter_id = counter_id;
++	dests[1].counter = counter;
+ 
+ 	handle = mlx5_add_flow_rules(br_offloads->ingress_ft, rule_spec, &flow_act, dests,
+ 				     ARRAY_SIZE(dests));
+@@ -639,17 +640,19 @@ mlx5_esw_bridge_ingress_flow_with_esw_create(u16 vport_num, const unsigned char
+ 
+ static struct mlx5_flow_handle *
+ mlx5_esw_bridge_ingress_flow_create(u16 vport_num, const unsigned char *addr,
+-				    struct mlx5_esw_bridge_vlan *vlan, u32 counter_id,
++				    struct mlx5_esw_bridge_vlan *vlan,
++				    struct mlx5_fc *counter,
+ 				    struct mlx5_esw_bridge *bridge)
+ {
+-	return mlx5_esw_bridge_ingress_flow_with_esw_create(vport_num, addr, vlan, counter_id,
++	return mlx5_esw_bridge_ingress_flow_with_esw_create(vport_num, addr, vlan, counter,
+ 							    bridge, bridge->br_offloads->esw);
+ }
+ 
+ static struct mlx5_flow_handle *
+ mlx5_esw_bridge_ingress_flow_peer_create(u16 vport_num, u16 esw_owner_vhca_id,
+ 					 const unsigned char *addr,
+-					 struct mlx5_esw_bridge_vlan *vlan, u32 counter_id,
++					 struct mlx5_esw_bridge_vlan *vlan,
++					 struct mlx5_fc *counter,
+ 					 struct mlx5_esw_bridge *bridge)
+ {
+ 	struct mlx5_devcom_comp_dev *devcom = bridge->br_offloads->esw->devcom, *pos;
+@@ -671,7 +674,7 @@ mlx5_esw_bridge_ingress_flow_peer_create(u16 vport_num, u16 esw_owner_vhca_id,
+ 		goto out;
+ 	}
+ 
+-	handle = mlx5_esw_bridge_ingress_flow_with_esw_create(vport_num, addr, vlan, counter_id,
++	handle = mlx5_esw_bridge_ingress_flow_with_esw_create(vport_num, addr, vlan, counter,
+ 							      bridge, peer_esw);
+ 
+ out:
+@@ -1385,10 +1388,9 @@ mlx5_esw_bridge_fdb_entry_init(struct net_device *dev, u16 vport_num, u16 esw_ow
+ 
+ 	handle = peer ?
+ 		mlx5_esw_bridge_ingress_flow_peer_create(vport_num, esw_owner_vhca_id,
+-							 addr, vlan, mlx5_fc_id(counter),
+-							 bridge) :
++							 addr, vlan, counter, bridge) :
+ 		mlx5_esw_bridge_ingress_flow_create(vport_num, addr, vlan,
+-						    mlx5_fc_id(counter), bridge);
++						    counter, bridge);
+ 	if (IS_ERR(handle)) {
+ 		err = PTR_ERR(handle);
+ 		esw_warn(esw->dev, "Failed to create ingress flow(vport=%u,err=%d,peer=%d)\n",
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+index 95d5f5ba00ef0..b5ee6543b27d5 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/eswitch_offloads.c
+@@ -722,7 +722,7 @@ mlx5_eswitch_add_offloaded_rule(struct mlx5_eswitch *esw,
+ 
+ 	if (flow_act.action & MLX5_FLOW_CONTEXT_ACTION_COUNT) {
+ 		dest[i].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-		dest[i].counter_id = mlx5_fc_id(attr->counter);
++		dest[i].counter = attr->counter;
+ 		i++;
+ 	}
+ 
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_cmd.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_cmd.c
+index c115270936774..be6cc23ed35aa 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/fs_cmd.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_cmd.c
+@@ -718,7 +718,7 @@ static int mlx5_cmd_set_fte(struct mlx5_core_dev *dev,
+ 				continue;
+ 
+ 			MLX5_SET(flow_counter_list, in_dests, flow_counter_id,
+-				 dst->dest_attr.counter_id);
++				 mlx5_fc_id(dst->dest_attr.counter));
+ 			in_dests += dst_cnt_size;
+ 			list_size++;
+ 		}
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
+index 7ef0a4af89e48..12b195ed78347 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_core.c
+@@ -663,6 +663,7 @@ static void del_sw_hw_rule(struct fs_node *node)
+ 			BIT(MLX5_SET_FTE_MODIFY_ENABLE_MASK_ACTION) |
+ 			BIT(MLX5_SET_FTE_MODIFY_ENABLE_MASK_FLOW_COUNTERS);
+ 		fte->act_dests.action.action &= ~MLX5_FLOW_CONTEXT_ACTION_COUNT;
++		mlx5_fc_local_destroy(rule->dest_attr.counter);
+ 		goto out;
+ 	}
+ 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c b/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
-index 9892895da9ee2..05d9351ff5771 100644
+index 05d9351ff5771..85984ca24eb29 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/fs_counters.c
-@@ -32,7 +32,6 @@
+@@ -43,6 +43,11 @@
+ #define MLX5_FC_POOL_MAX_THRESHOLD BIT(18)
+ #define MLX5_FC_POOL_USED_BUFF_RATIO 10
  
- #include <linux/mlx5/driver.h>
- #include <linux/mlx5/fs.h>
--#include <linux/rbtree.h>
- #include "mlx5_core.h"
- #include "fs_core.h"
- #include "fs_cmd.h"
-@@ -51,21 +50,13 @@ struct mlx5_fc_cache {
- };
- 
++enum mlx5_fc_type {
++	MLX5_FC_TYPE_ACQUIRED = 0,
++	MLX5_FC_TYPE_LOCAL,
++};
++
+ struct mlx5_fc_cache {
+ 	u64 packets;
+ 	u64 bytes;
+@@ -52,6 +57,7 @@ struct mlx5_fc_cache {
  struct mlx5_fc {
--	struct list_head list;
--	struct llist_node addlist;
--	struct llist_node dellist;
--
--	/* last{packets,bytes} members are used when calculating the delta since
--	 * last reading
--	 */
--	u64 lastpackets;
--	u64 lastbytes;
--
--	struct mlx5_fc_bulk *bulk;
  	u32 id;
  	bool aging;
--
-+	struct mlx5_fc_bulk *bulk;
++	enum mlx5_fc_type type;
+ 	struct mlx5_fc_bulk *bulk;
  	struct mlx5_fc_cache cache ____cacheline_aligned_in_smp;
-+	/* last{packets,bytes} are used for calculating deltas since last reading. */
-+	u64 lastpackets;
-+	u64 lastbytes;
- };
- 
- struct mlx5_fc_pool {
-@@ -80,19 +71,14 @@ struct mlx5_fc_pool {
- };
- 
- struct mlx5_fc_stats {
--	spinlock_t counters_idr_lock; /* protects counters_idr */
--	struct idr counters_idr;
--	struct list_head counters;
--	struct llist_head addlist;
--	struct llist_head dellist;
-+	struct xarray counters;
- 
- 	struct workqueue_struct *wq;
- 	struct delayed_work work;
--	unsigned long next_query;
- 	unsigned long sampling_interval; /* jiffies */
- 	u32 *bulk_query_out;
- 	int bulk_query_len;
--	size_t num_counters;
-+	size_t num_counters;  /* Also protected by xarray->xa_lock. */
- 	bool bulk_query_alloc_failed;
- 	unsigned long next_bulk_query_alloc;
- 	struct mlx5_fc_pool fc_pool;
-@@ -103,78 +89,6 @@ static void mlx5_fc_pool_cleanup(struct mlx5_fc_pool *fc_pool);
- static struct mlx5_fc *mlx5_fc_pool_acquire_counter(struct mlx5_fc_pool *fc_pool);
- static void mlx5_fc_pool_release_counter(struct mlx5_fc_pool *fc_pool, struct mlx5_fc *fc);
- 
--/* locking scheme:
-- *
-- * It is the responsibility of the user to prevent concurrent calls or bad
-- * ordering to mlx5_fc_create(), mlx5_fc_destroy() and accessing a reference
-- * to struct mlx5_fc.
-- * e.g en_tc.c is protected by RTNL lock of its caller, and will never call a
-- * dump (access to struct mlx5_fc) after a counter is destroyed.
-- *
-- * access to counter list:
-- * - create (user context)
-- *   - mlx5_fc_create() only adds to an addlist to be used by
-- *     mlx5_fc_stats_work(). addlist is a lockless single linked list
-- *     that doesn't require any additional synchronization when adding single
-- *     node.
-- *   - spawn thread to do the actual destroy
-- *
-- * - destroy (user context)
-- *   - add a counter to lockless dellist
-- *   - spawn thread to do the actual del
-- *
-- * - dump (user context)
-- *   user should not call dump after destroy
-- *
-- * - query (single thread workqueue context)
-- *   destroy/dump - no conflict (see destroy)
-- *   query/dump - packets and bytes might be inconsistent (since update is not
-- *                atomic)
-- *   query/create - no conflict (see create)
-- *   since every create/destroy spawn the work, only after necessary time has
-- *   elapsed, the thread will actually query the hardware.
-- */
--
--static struct list_head *mlx5_fc_counters_lookup_next(struct mlx5_core_dev *dev,
--						      u32 id)
--{
--	struct mlx5_fc_stats *fc_stats = dev->priv.fc_stats;
--	unsigned long next_id = (unsigned long)id + 1;
--	struct mlx5_fc *counter;
--	unsigned long tmp;
--
--	rcu_read_lock();
--	/* skip counters that are in idr, but not yet in counters list */
--	idr_for_each_entry_continue_ul(&fc_stats->counters_idr,
--				       counter, tmp, next_id) {
--		if (!list_empty(&counter->list))
--			break;
--	}
--	rcu_read_unlock();
--
--	return counter ? &counter->list : &fc_stats->counters;
--}
--
--static void mlx5_fc_stats_insert(struct mlx5_core_dev *dev,
--				 struct mlx5_fc *counter)
--{
--	struct list_head *next = mlx5_fc_counters_lookup_next(dev, counter->id);
--
--	list_add_tail(&counter->list, next);
--}
--
--static void mlx5_fc_stats_remove(struct mlx5_core_dev *dev,
--				 struct mlx5_fc *counter)
--{
--	struct mlx5_fc_stats *fc_stats = dev->priv.fc_stats;
--
--	list_del(&counter->list);
--
--	spin_lock(&fc_stats->counters_idr_lock);
--	WARN_ON(!idr_remove(&fc_stats->counters_idr, counter->id));
--	spin_unlock(&fc_stats->counters_idr_lock);
--}
--
- static int get_init_bulk_query_len(struct mlx5_core_dev *dev)
- {
- 	return min_t(int, MLX5_INIT_COUNTERS_BULK,
-@@ -203,47 +117,64 @@ static void update_counter_cache(int index, u32 *bulk_raw_data,
- 	cache->lastuse = jiffies;
- }
- 
--static void mlx5_fc_stats_query_counter_range(struct mlx5_core_dev *dev,
--					      struct mlx5_fc *first,
--					      u32 last_id)
-+/* Synchronization notes
-+ *
-+ * Access to counter array:
-+ * - create - mlx5_fc_create() (user context)
-+ *   - inserts the counter into the xarray.
-+ *
-+ * - destroy - mlx5_fc_destroy() (user context)
-+ *   - erases the counter from the xarray and releases it.
-+ *
-+ * - query mlx5_fc_query(), mlx5_fc_query_cached{,_raw}() (user context)
-+ *   - user should not access a counter after destroy.
-+ *
-+ * - bulk query (single thread workqueue context)
-+ *   - create: query relies on 'lastuse' to avoid updating counters added
-+ *             around the same time as the current bulk cmd.
-+ *   - destroy: destroyed counters will not be accessed, even if they are
-+ *              destroyed during a bulk query command.
-+ */
-+static void mlx5_fc_stats_query_all_counters(struct mlx5_core_dev *dev)
+ 	/* last{packets,bytes} are used for calculating deltas since last reading. */
+@@ -187,6 +193,9 @@ static void mlx5_fc_release(struct mlx5_core_dev *dev, struct mlx5_fc *counter)
  {
  	struct mlx5_fc_stats *fc_stats = dev->priv.fc_stats;
--	bool query_more_counters = (first->id <= last_id);
--	int cur_bulk_len = fc_stats->bulk_query_len;
-+	u32 bulk_len = fc_stats->bulk_query_len;
-+	XA_STATE(xas, &fc_stats->counters, 0);
- 	u32 *data = fc_stats->bulk_query_out;
--	struct mlx5_fc *counter = first;
-+	struct mlx5_fc *counter;
-+	u32 last_bulk_id = 0;
-+	u64 bulk_query_time;
- 	u32 bulk_base_id;
--	int bulk_len;
- 	int err;
  
--	while (query_more_counters) {
--		/* first id must be aligned to 4 when using bulk query */
--		bulk_base_id = counter->id & ~0x3;
--
--		/* number of counters to query inc. the last counter */
--		bulk_len = min_t(int, cur_bulk_len,
--				 ALIGN(last_id - bulk_base_id + 1, 4));
--
--		err = mlx5_cmd_fc_bulk_query(dev, bulk_base_id, bulk_len,
--					     data);
--		if (err) {
--			mlx5_core_err(dev, "Error doing bulk query: %d\n", err);
--			return;
--		}
--		query_more_counters = false;
--
--		list_for_each_entry_from(counter, &fc_stats->counters, list) {
--			int counter_index = counter->id - bulk_base_id;
--			struct mlx5_fc_cache *cache = &counter->cache;
--
--			if (counter->id >= bulk_base_id + bulk_len) {
--				query_more_counters = true;
--				break;
-+	xas_lock(&xas);
-+	xas_for_each(&xas, counter, U32_MAX) {
-+		if (xas_retry(&xas, counter))
-+			continue;
-+		if (unlikely(counter->id >= last_bulk_id)) {
-+			/* Start new bulk query. */
-+			/* First id must be aligned to 4 when using bulk query. */
-+			bulk_base_id = counter->id & ~0x3;
-+			last_bulk_id = bulk_base_id + bulk_len;
-+			/* The lock is released while querying the hw and reacquired after. */
-+			xas_unlock(&xas);
-+			/* The same id needs to be processed again in the next loop iteration. */
-+			xas_reset(&xas);
-+			bulk_query_time = jiffies;
-+			err = mlx5_cmd_fc_bulk_query(dev, bulk_base_id, bulk_len, data);
-+			if (err) {
-+				mlx5_core_err(dev, "Error doing bulk query: %d\n", err);
-+				return;
- 			}
--
--			update_counter_cache(counter_index, data, cache);
-+			xas_lock(&xas);
-+			continue;
- 		}
-+		/* Do not update counters added after bulk query was started. */
-+		if (time_after64(bulk_query_time, counter->cache.lastuse))
-+			update_counter_cache(counter->id - bulk_base_id, data,
-+					     &counter->cache);
- 	}
-+	xas_unlock(&xas);
- }
- 
- static void mlx5_fc_free(struct mlx5_core_dev *dev, struct mlx5_fc *counter)
-@@ -291,46 +222,19 @@ static void mlx5_fc_stats_work(struct work_struct *work)
- 	struct mlx5_fc_stats *fc_stats = container_of(work, struct mlx5_fc_stats,
- 						      work.work);
- 	struct mlx5_core_dev *dev = fc_stats->fc_pool.dev;
--	/* Take dellist first to ensure that counters cannot be deleted before
--	 * they are inserted.
--	 */
--	struct llist_node *dellist = llist_del_all(&fc_stats->dellist);
--	struct llist_node *addlist = llist_del_all(&fc_stats->addlist);
--	struct mlx5_fc *counter = NULL, *last = NULL, *tmp;
--	unsigned long now = jiffies;
--
--	if (addlist || !list_empty(&fc_stats->counters))
--		queue_delayed_work(fc_stats->wq, &fc_stats->work,
--				   fc_stats->sampling_interval);
--
--	llist_for_each_entry(counter, addlist, addlist) {
--		mlx5_fc_stats_insert(dev, counter);
--		fc_stats->num_counters++;
--	}
-+	int num_counters;
- 
--	llist_for_each_entry_safe(counter, tmp, dellist, dellist) {
--		mlx5_fc_stats_remove(dev, counter);
--
--		mlx5_fc_release(dev, counter);
--		fc_stats->num_counters--;
--	}
--
--	if (time_before(now, fc_stats->next_query) ||
--	    list_empty(&fc_stats->counters))
--		return;
-+	queue_delayed_work(fc_stats->wq, &fc_stats->work, fc_stats->sampling_interval);
- 
-+	/* num_counters is only needed for determining whether to increase the buffer. */
-+	xa_lock(&fc_stats->counters);
-+	num_counters = fc_stats->num_counters;
-+	xa_unlock(&fc_stats->counters);
- 	if (fc_stats->bulk_query_len < get_max_bulk_query_len(dev) &&
--	    fc_stats->num_counters > get_init_bulk_query_len(dev))
-+	    num_counters > get_init_bulk_query_len(dev))
- 		mlx5_fc_stats_bulk_query_buf_realloc(dev, get_max_bulk_query_len(dev));
- 
--	last = list_last_entry(&fc_stats->counters, struct mlx5_fc, list);
--
--	counter = list_first_entry(&fc_stats->counters, struct mlx5_fc,
--				   list);
--	if (counter)
--		mlx5_fc_stats_query_counter_range(dev, counter, last->id);
--
--	fc_stats->next_query = now + fc_stats->sampling_interval;
-+	mlx5_fc_stats_query_all_counters(dev);
- }
- 
- static struct mlx5_fc *mlx5_fc_single_alloc(struct mlx5_core_dev *dev)
-@@ -374,7 +278,6 @@ struct mlx5_fc *mlx5_fc_create_ex(struct mlx5_core_dev *dev, bool aging)
- 	if (IS_ERR(counter))
- 		return counter;
- 
--	INIT_LIST_HEAD(&counter->list);
- 	counter->aging = aging;
- 
- 	if (aging) {
-@@ -384,18 +287,15 @@ struct mlx5_fc *mlx5_fc_create_ex(struct mlx5_core_dev *dev, bool aging)
- 		counter->lastbytes = counter->cache.bytes;
- 		counter->lastpackets = counter->cache.packets;
- 
--		idr_preload(GFP_KERNEL);
--		spin_lock(&fc_stats->counters_idr_lock);
-+		xa_lock(&fc_stats->counters);
- 
--		err = idr_alloc_u32(&fc_stats->counters_idr, counter, &id, id,
--				    GFP_NOWAIT);
--
--		spin_unlock(&fc_stats->counters_idr_lock);
--		idr_preload_end();
--		if (err)
-+		err = xa_err(__xa_store(&fc_stats->counters, id, counter, GFP_KERNEL));
-+		if (err != 0) {
-+			xa_unlock(&fc_stats->counters);
- 			goto err_out_alloc;
--
--		llist_add(&counter->addlist, &fc_stats->addlist);
-+		}
-+		fc_stats->num_counters++;
-+		xa_unlock(&fc_stats->counters);
- 	}
- 
- 	return counter;
-@@ -407,12 +307,7 @@ struct mlx5_fc *mlx5_fc_create_ex(struct mlx5_core_dev *dev, bool aging)
- 
- struct mlx5_fc *mlx5_fc_create(struct mlx5_core_dev *dev, bool aging)
- {
--	struct mlx5_fc *counter = mlx5_fc_create_ex(dev, aging);
--	struct mlx5_fc_stats *fc_stats = dev->priv.fc_stats;
--
--	if (aging)
--		mod_delayed_work(fc_stats->wq, &fc_stats->work, 0);
--	return counter;
-+	return mlx5_fc_create_ex(dev, aging);
- }
- EXPORT_SYMBOL(mlx5_fc_create);
- 
-@@ -430,11 +325,11 @@ void mlx5_fc_destroy(struct mlx5_core_dev *dev, struct mlx5_fc *counter)
- 		return;
- 
- 	if (counter->aging) {
--		llist_add(&counter->dellist, &fc_stats->dellist);
--		mod_delayed_work(fc_stats->wq, &fc_stats->work, 0);
--		return;
-+		xa_lock(&fc_stats->counters);
-+		fc_stats->num_counters--;
-+		__xa_erase(&fc_stats->counters, counter->id);
-+		xa_unlock(&fc_stats->counters);
- 	}
--
- 	mlx5_fc_release(dev, counter);
- }
- EXPORT_SYMBOL(mlx5_fc_destroy);
-@@ -448,11 +343,7 @@ int mlx5_init_fc_stats(struct mlx5_core_dev *dev)
- 		return -ENOMEM;
- 	dev->priv.fc_stats = fc_stats;
- 
--	spin_lock_init(&fc_stats->counters_idr_lock);
--	idr_init(&fc_stats->counters_idr);
--	INIT_LIST_HEAD(&fc_stats->counters);
--	init_llist_head(&fc_stats->addlist);
--	init_llist_head(&fc_stats->dellist);
-+	xa_init(&fc_stats->counters);
- 
- 	/* Allocate initial (small) bulk query buffer. */
- 	mlx5_fc_stats_bulk_query_buf_realloc(dev, get_init_bulk_query_len(dev));
-@@ -467,7 +358,7 @@ int mlx5_init_fc_stats(struct mlx5_core_dev *dev)
- 	INIT_DELAYED_WORK(&fc_stats->work, mlx5_fc_stats_work);
- 
- 	mlx5_fc_pool_init(&fc_stats->fc_pool, dev);
--
-+	queue_delayed_work(fc_stats->wq, &fc_stats->work, MLX5_FC_STATS_PERIOD);
++	if (WARN_ON(counter->type == MLX5_FC_TYPE_LOCAL))
++		return;
++
+ 	if (counter->bulk)
+ 		mlx5_fc_pool_release_counter(&fc_stats->fc_pool, counter);
+ 	else
+@@ -545,6 +554,50 @@ static int mlx5_fc_bulk_release_fc(struct mlx5_fc_bulk *bulk, struct mlx5_fc *fc
  	return 0;
- 
- err_wq_create:
-@@ -480,23 +371,20 @@ int mlx5_init_fc_stats(struct mlx5_core_dev *dev)
- void mlx5_cleanup_fc_stats(struct mlx5_core_dev *dev)
- {
- 	struct mlx5_fc_stats *fc_stats = dev->priv.fc_stats;
--	struct llist_node *tmplist;
- 	struct mlx5_fc *counter;
--	struct mlx5_fc *tmp;
-+	unsigned long id;
- 
- 	cancel_delayed_work_sync(&fc_stats->work);
- 	destroy_workqueue(fc_stats->wq);
- 	fc_stats->wq = NULL;
- 
--	tmplist = llist_del_all(&fc_stats->addlist);
--	llist_for_each_entry_safe(counter, tmp, tmplist, addlist)
--		mlx5_fc_release(dev, counter);
--
--	list_for_each_entry_safe(counter, tmp, &fc_stats->counters, list)
-+	xa_for_each(&fc_stats->counters, id, counter) {
-+		xa_erase(&fc_stats->counters, id);
- 		mlx5_fc_release(dev, counter);
-+	}
-+	xa_destroy(&fc_stats->counters);
- 
- 	mlx5_fc_pool_cleanup(&fc_stats->fc_pool);
--	idr_destroy(&fc_stats->counters_idr);
- 	kvfree(fc_stats->bulk_query_out);
- 	kfree(fc_stats);
  }
+ 
++/**
++ * mlx5_fc_local_create - Allocate mlx5_fc struct for a counter which
++ * was already acquired using its counter id and bulk data.
++ *
++ * @counter_id: counter acquired counter id
++ * @offset: counter offset from bulk base
++ * @bulk_size: counter's bulk size as was allocated
++ *
++ * Return: Pointer to mlx5_fc on success, ERR_PTR otherwise.
++ */
++struct mlx5_fc *
++mlx5_fc_local_create(u32 counter_id, u32 offset, u32 bulk_size)
++{
++	struct mlx5_fc_bulk *fc_bulk;
++	struct mlx5_fc *counter;
++
++	counter = kzalloc(sizeof(*counter), GFP_KERNEL);
++	if (!counter)
++		return ERR_PTR(-ENOMEM);
++	fc_bulk = kzalloc(sizeof(*fc_bulk), GFP_KERNEL);
++	if (!fc_bulk) {
++		kfree(counter);
++		return ERR_PTR(-ENOMEM);
++	}
++
++	counter->type = MLX5_FC_TYPE_LOCAL;
++	counter->id = counter_id;
++	fc_bulk->base_id = counter_id - offset;
++	fc_bulk->bulk_len = bulk_size;
++	counter->bulk = fc_bulk;
++	return counter;
++}
++EXPORT_SYMBOL(mlx5_fc_local_create);
++
++void mlx5_fc_local_destroy(struct mlx5_fc *counter)
++{
++	if (!counter || counter->type != MLX5_FC_TYPE_LOCAL)
++		return;
++
++	kfree(counter->bulk);
++	kfree(counter);
++}
++EXPORT_SYMBOL(mlx5_fc_local_destroy);
++
+ /* Flow counters pool API */
+ 
+ static void mlx5_fc_pool_init(struct mlx5_fc_pool *fc_pool, struct mlx5_core_dev *dev)
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
+index 41cf27867fa85..d1b573ff9a737 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/macsec_fs.c
+@@ -498,7 +498,7 @@ static int macsec_fs_tx_create(struct mlx5_macsec_fs *macsec_fs)
+ 	memset(&dest, 0, sizeof(struct mlx5_flow_destination));
+ 	memset(&flow_act, 0, sizeof(flow_act));
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(tx_tables->check_miss_rule_counter);
++	dest.counter = tx_tables->check_miss_rule_counter;
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_DROP | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	rule = mlx5_add_flow_rules(tx_tables->ft_check,  NULL, &flow_act, &dest, 1);
+ 	if (IS_ERR(rule)) {
+@@ -520,7 +520,7 @@ static int macsec_fs_tx_create(struct mlx5_macsec_fs *macsec_fs)
+ 	flow_act.flags = FLOW_ACT_NO_APPEND;
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_ALLOW | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(tx_tables->check_rule_counter);
++	dest.counter = tx_tables->check_rule_counter;
+ 	rule = mlx5_add_flow_rules(tx_tables->ft_check, spec, &flow_act, &dest, 1);
+ 	if (IS_ERR(rule)) {
+ 		err = PTR_ERR(rule);
+@@ -1206,7 +1206,7 @@ static int macsec_fs_rx_create_check_decap_rule(struct mlx5_macsec_fs *macsec_fs
+ 	flow_act->action |= MLX5_FLOW_CONTEXT_ACTION_PACKET_REFORMAT |
+ 			    MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	roce_dest[dstn].type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	roce_dest[dstn].counter_id = mlx5_fc_id(rx_tables->check_rule_counter);
++	roce_dest[dstn].counter = rx_tables->check_rule_counter;
+ 	rule = mlx5_add_flow_rules(rx_tables->ft_check, spec, flow_act, roce_dest, dstn + 1);
+ 
+ 	if (IS_ERR(rule)) {
+@@ -1598,7 +1598,7 @@ static int macsec_fs_rx_create(struct mlx5_macsec_fs *macsec_fs)
+ 	memset(&flow_act, 0, sizeof(flow_act));
+ 
+ 	dest.type = MLX5_FLOW_DESTINATION_TYPE_COUNTER;
+-	dest.counter_id = mlx5_fc_id(rx_tables->check_miss_rule_counter);
++	dest.counter = rx_tables->check_miss_rule_counter;
+ 	flow_act.action = MLX5_FLOW_CONTEXT_ACTION_DROP | MLX5_FLOW_CONTEXT_ACTION_COUNT;
+ 	rule = mlx5_add_flow_rules(rx_tables->ft_check,  NULL, &flow_act, &dest, 1);
+ 	if (IS_ERR(rule)) {
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/steering/fs_dr.c b/drivers/net/ethernet/mellanox/mlx5/core/steering/fs_dr.c
+index 833cb68c744f2..37cb9631e2ac1 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/steering/fs_dr.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/steering/fs_dr.c
+@@ -516,7 +516,7 @@ static int mlx5_cmd_dr_create_fte(struct mlx5_flow_root_namespace *ns,
+ 				goto free_actions;
+ 			}
+ 
+-			id = dst->dest_attr.counter_id;
++			id = mlx5_fc_id(dst->dest_attr.counter);
+ 			tmp_action =
+ 				mlx5dr_action_create_flow_counter(id);
+ 			if (!tmp_action) {
+diff --git a/drivers/vdpa/mlx5/net/mlx5_vnet.c b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+index dd577f24bf753..571a0baf5bba1 100644
+--- a/drivers/vdpa/mlx5/net/mlx5_vnet.c
++++ b/drivers/vdpa/mlx5/net/mlx5_vnet.c
+@@ -1950,7 +1950,7 @@ static int mlx5_vdpa_add_mac_vlan_rules(struct mlx5_vdpa_net *ndev, u8 *mac,
+ 		goto out_free;
+ 
+ #if defined(CONFIG_MLX5_VDPA_STEERING_DEBUG)
+-	dests[1].counter_id = mlx5_fc_id(node->ucast_counter.counter);
++	dests[1].counter = node->ucast_counter.counter;
+ #endif
+ 	node->ucast_rule = mlx5_add_flow_rules(ndev->rxft, spec, &flow_act, dests, NUM_DESTS);
+ 	if (IS_ERR(node->ucast_rule)) {
+@@ -1959,7 +1959,7 @@ static int mlx5_vdpa_add_mac_vlan_rules(struct mlx5_vdpa_net *ndev, u8 *mac,
+ 	}
+ 
+ #if defined(CONFIG_MLX5_VDPA_STEERING_DEBUG)
+-	dests[1].counter_id = mlx5_fc_id(node->mcast_counter.counter);
++	dests[1].counter = node->mcast_counter.counter;
+ #endif
+ 
+ 	memset(dmac_c, 0, ETH_ALEN);
+diff --git a/include/linux/mlx5/fs.h b/include/linux/mlx5/fs.h
+index db5c9ddef1702..081920ccde70b 100644
+--- a/include/linux/mlx5/fs.h
++++ b/include/linux/mlx5/fs.h
+@@ -165,7 +165,7 @@ struct mlx5_flow_destination {
+ 		u32			tir_num;
+ 		u32			ft_num;
+ 		struct mlx5_flow_table	*ft;
+-		u32			counter_id;
++		struct mlx5_fc          *counter;
+ 		struct {
+ 			u16		num;
+ 			u16		vhca_id;
+@@ -304,6 +304,8 @@ struct mlx5_fc *mlx5_fc_create(struct mlx5_core_dev *dev, bool aging);
+ struct mlx5_fc *mlx5_fc_create_ex(struct mlx5_core_dev *dev, bool aging);
+ 
+ void mlx5_fc_destroy(struct mlx5_core_dev *dev, struct mlx5_fc *counter);
++struct mlx5_fc *mlx5_fc_local_create(u32 counter_id, u32 offset, u32 bulk_size);
++void mlx5_fc_local_destroy(struct mlx5_fc *counter);
+ u64 mlx5_fc_query_lastuse(struct mlx5_fc *counter);
+ void mlx5_fc_query_cached(struct mlx5_fc *counter,
+ 			  u64 *bytes, u64 *packets, u64 *lastuse);
 -- 
 2.53.0
 
