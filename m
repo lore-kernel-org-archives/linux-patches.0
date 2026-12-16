@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436796;
-	b=zPH/TnhhRwrHvYSTjnLCSzTUNHwnG7vcfklMA4sFcS5HZea5eBk87Hwf9B/syIC4VP2t
-	 WO7ofkxpRI3tLhODhmeGAX3v4OIv3dXdesVp0r9pzbY2zGE5zxPjMHUVksGa9HgkoqnJl
-	 hK5ueovqtImkBq5vliW4HWlR7L6gPr7UMDCX4dOasF9ravxDqVza1leCm99lvDmRWMjqC
-	 k0aLAPdG2KduaCFJPrLWsMR+zV97AA6C/GG6+pcie2udbJtEy3zGf/1HreI1lptP4QnH1
-	 UMdiySq0KvQX5fSrBTP3YbsKpc+aUI9Rj5O7G9zt2uh9mWZOa7bu/wggWRehPNv5P4g==
+	t=1797436799;
+	b=oupiaYR3NAWA6rU1Hihm30zEDBpKLbdQxxQ17WKvmfG1t5CrvcSD4Q0qI/bCqEkXEE7r
+	 rcCuZ15uwy87SzngOLgkReZAG/Q6l2M8NRUBMk9mzVjzAaYKG/Hvj7qaAoOrNv8vjpHUD
+	 5WQr1Vn6voN/An2FzMmTBbrP1bvuiek398YtDhe0Lx3dY06oIO2cruaMyre3rtdAhZY+0
+	 9TD191H4Gw3OMxjUG2xngzNGQHIGYXro/sw3WjgcJp0vJ8kAmB6cCja7dMmuN4s8YUKCG
+	 M6fJAArCqbMP32HBLtiMoQhktmq/ZEetsNjB6XQUYRiLsijU66bvnQtLJl0s6ZUKzdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436799;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zgAFFFF06L6OIYZ4aHQBWkG76xTn908yJH4Vw/jO+RM=;
-	b=MMCJBtUDgAi8E4v3fe6bIA79+24Ko16XmC49xnbP1t4zEa2dTCWDlxTtP9DxzQBknT+D
-	 UOVmBWXKWe78VFyrMzw6Uay7tQ4hh/HgG8T+mlNLpQRT23+49u9wOBfcjOppbJZqXl17V
-	 s72edYhCULqZ0eeszT98em0ibgKB2DJ+HpYAYXu9hkmen2LAjKjZabb0os6LKv2tpNgDt
-	 CE/Kzvkm0x+cNzBGn8wwjNBlHm8l2yQAPgwFzjJoyx1Jt77X630ouidNCmqgpK0QuYx4l
-	 cD+A/o1eSns+RW7qvTlRu59Bqtrcv02NwnCA8YHm576CbtDKXgLgmp+5nb7GhBeHurQ==
+	bh=rL+OxlSGmWFH8p8D6snFWUh6NUHRZKwJT+eaN+9H1gQ=;
+	b=PUS5SY6nn4kodGueVWVjHJu2wqiTXqiUFmaijB7u5Ceclv3fkPQqq8HuchRopth5B91z
+	 f1Z5iib0Em/JWZHqdKtHx2qFtsd9zIbBwnyRZyZgNyXA7cXPLE06ve3z00uw6kiv2Ufg9
+	 QqZVng7f4n2NWlJwTMzHpZ/ozfFt1jMt4efzsXeMGaXddyRb2xZvvGAHxuGJYhi65FeqA
+	 Ddp4y976/A0E6gXAs7bwgW2baZX29IDzwgPA9j1UlpvbfpAi+zamI13xV57kZblRYlOkc
+	 56Le0jDp1hhm2PJsjd3SwBquJ1NzisHSoqZ62ktSbKY6vSp7XfKiqWVyvSvubzOiHiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDCfTrVA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=maLfKiDK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0A4606A333;
-	Wed, 16 Dec 2026 15:59:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB07606A338;
+	Wed, 16 Dec 2026 15:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDCfTrVA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDC291F0156D;
-	Wed, 16 Dec 2026 15:59:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=maLfKiDK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3FA01F01567;
+	Wed, 16 Dec 2026 15:59:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436796;
-	bh=zgAFFFF06L6OIYZ4aHQBWkG76xTn908yJH4Vw/jO+RM=;
+	s=korg; t=1797436799;
+	bh=rL+OxlSGmWFH8p8D6snFWUh6NUHRZKwJT+eaN+9H1gQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FDCfTrVA5ycAxaS4N866OG0S0h8QJztNY72KG1vNLG1jOmxZXdj+572e5lfQfNqe5
-	 w3j+YJz3n9FKxavV1u7VmBa6Y57MbZD8VWuEFYX/TT2tgPr7Ra2oDXNZnjtB598Bc+
-	 37AT77kdQCmvAYvh3lSKkHRf5wpWEnLdnICjMbiQ=
+	b=maLfKiDK5XeR701CNzhcSyJuDGWpO/KKIITD5UT2Slph+/WvMW5J74FWgwlUCTCiu
+	 3Cz9zve16ZLGiC6NAIpUT1m/4QJCKNLrUHqZ6cGu9MCTpV8/Wm/NPn9aCcN8QnL7hb
+	 QcJxV93+WaXGssfpSiWYNrDfgzBfG0J6gsdAacb4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexei Starovoitov <ast@kernel.org>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 023/986] bpf: Fix objects stuck in free_by_rcu_ttrace
-Date: Wed, 16 Dec 2026 15:38:02 +0100
-Message-ID: <20261216145330.001969012@linuxfoundation.org>
+Subject: [PATCH 6.18 024/986] tracing/probes: Zero out faulted dereferenced fields
+Date: Wed, 16 Dec 2026 15:38:03 +0100
+Message-ID: <20261216145330.026811538@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,126 +68,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexei Starovoitov <ast@kernel.org>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-commit fbd97dd1d3ce32d32fb7be86acc3fdb7c04fa043 upstream.
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-do_call_rcu_ttrace() returns early when call_rcu_ttrace_in_progress is set
-and leaves the objects in free_by_rcu_ttrace. __free_rcu() frees
-waiting_for_gp_ttrace only and clears the flag. Hence the objects that
-free_bulk() or __free_by_rcu() added while RCU tasks trace GP was in flight
-stay in free_by_rcu_ttrace until free_bulk() or alloc_bulk() is called for
-the same bpf_mem_cache again, which may never happen. The number of such
-objects is not bounded.
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-Turn call_rcu_ttrace_in_progress into three states:
-0 - idle
-1 - __free_rcu() is queued
-2 - __free_rcu() is queued and free_by_rcu_ttrace got more objects since
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-do_call_rcu_ttrace() sets 2. __free_rcu() does cmpxchg(1 -> 0) and starts
-the next GP when it fails. It cannot clear the flag first and check
-free_by_rcu_ttrace later, since bpf_mem_alloc_destroy() frees bpf_mem_cache
-without waiting for RCU callbacks when the flag is zero.
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Now __free_rcu() queues itself, so the one that didn't see 'draining' may
-do call_rcu_tasks_trace() after rcu_barrier_tasks_trace() in
-free_mem_alloc(). Queue it under rcu_read_lock() and do synchronize_rcu()
-before the barriers. Calling rcu_barrier_tasks_trace() twice works too, but
-creating and destroying hash maps in a loop on many cpus slows down to one
-free_mem_alloc() per GP and kworkers pile up.
+~# trace-cmd start -e tracepoints:sched
 
-Fixes: 8d5a8011b35d ("bpf: Batch call_rcu callbacks instead of SLAB_TYPESAFE_BY_RCU.")
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://lore.kernel.org/bpf/20260930095920.601738-3-alexei.starovoitov@gmail.com
-Signed-off-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
+
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Applied the fault checks directly at the read and store sites in the existing dereference loop, which lacks per-CPU pointer support. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/memalloc.c | 34 ++++++++++++++++++++++++++++++++--
- 1 file changed, 32 insertions(+), 2 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/kernel/bpf/memalloc.c b/kernel/bpf/memalloc.c
-index 2ae1cad68f8d2..1a34dbd2517fa 100644
---- a/kernel/bpf/memalloc.c
-+++ b/kernel/bpf/memalloc.c
-@@ -118,6 +118,11 @@ struct bpf_mem_cache {
- 	struct llist_head free_by_rcu_ttrace;
- 	struct llist_head waiting_for_gp_ttrace;
- 	struct rcu_head rcu_ttrace;
-+	/*
-+	 * 0 - idle
-+	 * 1 - __free_rcu() is queued
-+	 * 2 - __free_rcu() is queued and free_by_rcu_ttrace got more objects since
-+	 */
- 	atomic_t call_rcu_ttrace_in_progress;
- 	raw_spinlock_t lock;
- };
-@@ -276,6 +281,8 @@ static int free_all(struct bpf_mem_cache *c, struct llist_node *llnode, bool per
- 	return cnt;
- }
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 636e0a52383f4..5c8f2af8a30fa 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
-+static void __do_call_rcu_ttrace(struct bpf_mem_cache *c);
-+
- static void __free_rcu(struct rcu_head *head)
- {
- 	struct bpf_mem_cache *c = container_of(head, struct bpf_mem_cache, rcu_ttrace);
-@@ -285,7 +292,19 @@ static void __free_rcu(struct rcu_head *head)
- 		llnode = llist_del_all(&c->waiting_for_gp_ttrace);
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -138,41 +139,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
  
- 	free_all(c, llnode, !!c->percpu_size);
--	atomic_set(&c->call_rcu_ttrace_in_progress, 0);
-+
-+	/*
-+	 * do_call_rcu_ttrace() that ran while GP was in flight left its objects
-+	 * in free_by_rcu_ttrace. This cache may never free or alloc in bulk
-+	 * again, so start the next GP from here.
-+	 * 'c' can be freed as soon as call_rcu_ttrace_in_progress is zero.
-+	 */
-+	if (atomic_cmpxchg(&c->call_rcu_ttrace_in_progress, 1, 0) == 1)
-+		return;
-+
-+	/* Pairs with synchronize_rcu() in free_mem_alloc() */
-+	guard(rcu)();
-+	__do_call_rcu_ttrace(c);
- }
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
  
- static void __free_rcu_tasks_trace(struct rcu_head *head)
-@@ -313,6 +332,12 @@ static void __do_call_rcu_ttrace(struct bpf_mem_cache *c)
- {
- 	struct llist_node *llnode, *t;
- 
-+	/*
-+	 * Must be done before llist_del_all(). Objects that it misses were
-+	 * added by do_call_rcu_ttrace() that will set 2 after this store.
-+	 */
-+	atomic_set(&c->call_rcu_ttrace_in_progress, 1);
-+
- 	WARN_ON_ONCE(!llist_empty(&c->waiting_for_gp_ttrace));
- 	llist_for_each_safe(llnode, t, llist_del_all(&c->free_by_rcu_ttrace))
- 		llist_add(llnode, &c->waiting_for_gp_ttrace);
-@@ -334,7 +359,7 @@ static void do_call_rcu_ttrace(struct bpf_mem_cache *c)
- {
- 	struct llist_node *llnode;
- 
--	if (atomic_xchg(&c->call_rcu_ttrace_in_progress, 1)) {
-+	if (atomic_xchg(&c->call_rcu_ttrace_in_progress, 2)) {
- 		if (unlikely(READ_ONCE(c->draining))) {
- 			scoped_guard(raw_spinlock_irqsave, &c->lock)
- 				llnode = llist_del_all(&c->free_by_rcu_ttrace);
-@@ -718,7 +743,12 @@ static void free_mem_alloc(struct bpf_mem_alloc *ma)
- 	 * so if call_rcu(head, __free_rcu) is skipped due to
- 	 * rcu_trace_implies_rcu_gp(), it will be OK to skip rcu_barrier() by
- 	 * using rcu_trace_implies_rcu_gp() as well.
-+	 *
-+	 * __free_rcu() queues itself again unless it sees 'draining'. After
-+	 * synchronize_rcu() it either did that already or will not do it, so
-+	 * rcu_barrier_tasks_trace() cannot miss it.
- 	 */
-+	synchronize_rcu();
- 	rcu_barrier(); /* wait for __free_by_rcu */
- 	rcu_barrier_tasks_trace(); /* wait for __free_rcu */
- 	if (!rcu_trace_implies_rcu_gp())
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -185,22 +187,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -224,11 +232,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
 
