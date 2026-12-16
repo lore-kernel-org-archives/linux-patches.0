@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435318;
-	b=rXt2X1n4HZQ8GZ8lAE6XAyRngentxvZLB63YX1Hc6dcjDB7NuZtYlcH49vPI3c2JsOMU
-	 MSNoRGdZ/kGN8pFi4T8th+2/V6v2a6uMfZq9HmoHkX7AopgkY3ugZ+5tHNWUZDXAYi0a6
-	 sGWDzPEw4Gd9SLU5uDPOqYPbM0XBk35KMcbftR2HACkCmFMdAfm/JjMdUQ9cDUMdG1/BN
-	 PtnEHcNS+r6zXxYnR8ZieEVs92YlnEuBouJqH7XXyxgnqThplReslJR/KByL91MBRaHGc
-	 Z9Ej4RRbkZXyP94nFRmeU8MxBa5WFA8d48YyycBHMF1IKhhxbhXXpWQEhNjunnbsHIA==
+	t=1797435321;
+	b=Ko57qifBAlgnpOf9VtuGLaPDuWKic4s47caI8I9gYAaqZ3rXh/rTCfbaiw9Ck8fJ4H/f
+	 va5/h0RGYWE+0wfUD8TwfIa2A9exby+LpIeeYJmKF9lit9TbuDjMlq+vcICUaYKY9WoS8
+	 ZFFdSR/3uS51pbUw1Evts/VJYaOBlT1eLux8M8G3JCsSpVDypX6Nr5lyhlhuNblo8wNbk
+	 ZWgraegUPnYpnj1cyPMDCv+lPub1NrXljTvO7zIgcy7KM34gEhQuEV46B0RMKRweiKgWQ
+	 3d4V0WHdJ33OCEVoFFV6Gf8ovX2o6J0CeNSSGqFOIOgWvwVYeJyi8mV3VMTVwXR7xIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kk7wxaXODIEXp1twn++2n97IGK+S0zrv85hVdKq0IoU=;
-	b=S/KWCeHn9V/SWwl6CTDdIxY3bDDaDLNieP099ReJV7JitT/r0aSOy9Y0lIK+1mRg/8c8
-	 HcwV5Rby0b7w0fMFLfn5nGgDzSL28e5UtpnfCNedmjpoXGab4JFDlcyI3LuOLahQhU0ll
-	 HO8ZpaNyKOTseL4xzQBw0oe8yktZbU7dIQJUcC2KLX6qOBkETrpQWNkS+W+Aac52cnmgQ
-	 2gn9xFe24lBHDaSpgVIF4+Q4tL2FLtwnfT+TW7e8GokOBlqcZvnVRTwr7sqXiHLNzKBu/
-	 vPtcmon9qE+EPEveXjZ1cHaFr6uri/2ANG+/Pt3EhJO+dDHRPeDKKbbDN3om1AYkX5g==
+	bh=kEzDOIusqBeheFzAI/881p2XEy6VIUqsAyANujAepPE=;
+	b=3elS02mPyhbG3H1Dgh1O8tlf1XoalF7/WUwFjjyh99CoeiHjgwfBxDPNvRUvQUhw5iLH
+	 bFVVmAMx9w5h3abNszQOgxys+aQXF4gtZqU9J2gqG5PTPUcCyTTbYT/E+LyzBNmIX4l8b
+	 qzCstMzei0sCdQ7nBkUPox7TOfwncW1pgy2IjTPlR/dK45b4Wa+R7f9BeNxe82HtqnLRC
+	 DZgPpkEsfusU7TrlVPSOetgJFcOVsdsqF1z3zInXVxViHnyHbcmRsuRAlLkflAVJWfflX
+	 mBzVulsadyokkAQaafd3OGb6fVpu7Y2aQXWGNLNHeMJiGMHu7Zl/IaAOxqcE4ENscvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LGCpUc//";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="exs/gw1W";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AAF606A31D;
-	Wed, 16 Dec 2026 15:35:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57468606A31D;
+	Wed, 16 Dec 2026 15:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LGCpUc//
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F891F01562;
-	Wed, 16 Dec 2026 15:35:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=exs/gw1W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8DE11F00936;
+	Wed, 16 Dec 2026 15:35:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435318;
-	bh=kk7wxaXODIEXp1twn++2n97IGK+S0zrv85hVdKq0IoU=;
+	s=korg; t=1797435321;
+	bh=kEzDOIusqBeheFzAI/881p2XEy6VIUqsAyANujAepPE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LGCpUc//bZ3YecIUxJAAbGqQkqaq2j1nUuyKGlSdovO1gH5uDoQrXsNuHBRsVn3iC
-	 LMs2Svq1pa34Tdc6bYF9lY2RlbQmExYIx6L1ahCNO2d48IbxznOTi+DFPqDyuXqIoQ
-	 cXIde6aOfyIe6lpzgfNPNUAGVWDkK6Pa91yibP+0=
+	b=exs/gw1WpwKG9GSDuT3nGHempKfBYipSLn4jtNLGsxApvlEqVauxC3RTt5JwKX0L8
+	 bpSn/iSu8nKXDNwjORGfs0a++ADqwqEYpQIuBJAdy7PA09trnqQ8mIFTYKuNADac6C
+	 sfq8NATHeAQ6OWIOusLuZV/DoMHm4EJaDSbRmECQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Dan Wheeler <daniel.wheeler@amd.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
-	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
-	Harry Wentland <harry.wentland@amd.com>,
-	James Lin <pinglei.lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0619/1124] drm/amd/display: Fix DCE crossbar for RGBA8888 surface format
-Date: Wed, 16 Dec 2026 15:46:00 +0100
-Message-ID: <20261216145358.131966794@linuxfoundation.org>
+	Wenjing Liu <wenjing.liu@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Zhikai Zhai <zhikai.zhai@amd.com>,
+	James Lin <pinglei.lin@amd.com>
+Subject: [PATCH 7.3 0620/1124] drm/amd/display: Power up eDP when detect link
+Date: Wed, 16 Dec 2026 15:46:01 +0100
+Message-ID: <20261216145358.158124923@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,126 +72,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Harry Wentland <harry.wentland@amd.com>
+From: Zhikai Zhai <zhikai.zhai@amd.com>
 
-commit 3024a6cb596a5ee5303d8516af8a13260b4a412a upstream.
+commit 44ccd294f3fa7b216a1399e9700464efedd342ff upstream.
 
-[why]
-DCE unpacks all 32bpp graphics formats as ARGB and has no native
-alpha-in-LSB encoding. Channel reordering is done only through the
-GRPH_SWAP_CNTL crossbar, which programmed just the red and blue
-selects. RGBA8888 was therefore scanned out with alpha in the MSB.
+[WHY]
+Previously we would start the asynchronous detection
+timer after resuming from S0i3, the sequence for
+eDP power up when resume from S0i3 is:
+1. eDP power up when link enable
+2. Timer trigger async detect for eDP
+3. The AUPI could read successfully in display detect
+Currently
+1. eDP detection runs from the display detect path
+2. AUPI read fail as HPD low when eDP link detect
+3. Link enable to power up eDP
 
-[how]
-- Program all four GRPH_SWAP_CNTL crossbar selects (red, green, blue,
-  alpha) in program_grph_pixel_format().
-- Keep the existing R/B swap for ABGR formats.
-- Add RGBA8888 with the mapping R<-A, G<-R, B<-G, A<-B.
-- Add the GRPH_GREEN_CROSSBAR and GRPH_ALPHA_CROSSBAR fields to the
-  DCP register mask and field lists.
+[HOW]
+Power up eDP when detect link for aux read.
 
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5339
 Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
-Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Signed-off-by: Harry Wentland <harry.wentland@amd.com>
+Cc: Wenjing Liu <wenjing.liu@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Zhikai Zhai <zhikai.zhai@amd.com>
 Signed-off-by: James Lin <pinglei.lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit e7ea5fde5017045794a3c91ccc7514605adb2a4a)
+(cherry picked from commit c492494bcd0c8708ddcab0261fcae341318bd196)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c |   41 ++++++++++++++-------
- drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.h |    6 +++
- 2 files changed, 34 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/amd/display/dc/link/link_detection.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
---- a/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
-+++ b/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
-@@ -558,25 +558,40 @@ static void program_grph_pixel_format(
- 	struct dce_mem_input *dce_mi,
- 	enum surface_pixel_format format)
- {
--	uint32_t red_xbar = 0, blue_xbar = 0; /* no swap */
-+	/* Crossbar per output channel: 0 R, 1 G, 2 B, 3 A source (see
-+	 * DCP_GRPH_*_CROSSBAR in the enum headers). DCE unpacks all 32bpp
-+	 * as ARGB, so alpha-in-LSB layouts are reordered via the crossbar.
-+	 */
-+	uint32_t red_xbar = 0, green_xbar = 0, blue_xbar = 0, alpha_xbar = 0;
- 	uint32_t grph_depth = 0, grph_format = 0;
- 	uint32_t sign = 0, floating = 0;
+--- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
++++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+@@ -1125,11 +1125,16 @@ static bool detect_link_and_local_sink(s
+ 		(!link->dc->config.allow_edp_hotplug_detection)) &&
+ 		link->local_sink) {
+ 		// need to re-write OUI and brightness in resume case
+-		if (link->connector_signal == SIGNAL_TYPE_EDP &&
+-			(link->dpcd_sink_ext_caps.bits.oled == 1)) {
+-			dpcd_set_source_specific_data(link);
+-			msleep(post_oui_delay);
+-			set_default_brightness_aux(link);
++		if (link->connector_signal == SIGNAL_TYPE_EDP) {
++			if (!link->dc->config.edp_no_power_sequencing)
++				link->dc->hwss.edp_power_control(link, true);
++			link->dc->hwss.edp_wait_for_hpd_ready(link, true);
++
++			if (link->dpcd_sink_ext_caps.bits.oled == 1) {
++				dpcd_set_source_specific_data(link);
++				msleep(post_oui_delay);
++				set_default_brightness_aux(link);
++			}
+ 		}
  
--	if (format == SURFACE_PIXEL_FORMAT_GRPH_ABGR8888 ||
--			/*todo: doesn't look like we handle BGRA here,
--			 *  should problem swap endian*/
--		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010 ||
--		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010_XR_BIAS ||
--		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616 ||
--		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F) {
--		/* ABGR formats */
--		red_xbar = 2;
--		blue_xbar = 2;
-+	switch (format) {
-+	case SURFACE_PIXEL_FORMAT_GRPH_ABGR8888:
-+	case SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010:
-+	case SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010_XR_BIAS:
-+	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616:
-+	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F:
-+		/* ABGR: swap R and B */
-+		red_xbar = 2;  /* R from B */
-+		blue_xbar = 2; /* B from R */
-+		break;
-+	case SURFACE_PIXEL_FORMAT_GRPH_RGBA8888:
-+		/* rotate ARGB -> RGBA */
-+		red_xbar = 3;   /* R from A */
-+		green_xbar = 3; /* G from R */
-+		blue_xbar = 3;  /* B from G */
-+		alpha_xbar = 3; /* A from B */
-+		break;
-+	default:
-+		break;
- 	}
- 
--	REG_SET_2(GRPH_SWAP_CNTL, 0,
-+	REG_SET_4(GRPH_SWAP_CNTL, 0,
- 			GRPH_RED_CROSSBAR, red_xbar,
--			GRPH_BLUE_CROSSBAR, blue_xbar);
-+			GRPH_GREEN_CROSSBAR, green_xbar,
-+			GRPH_BLUE_CROSSBAR, blue_xbar,
-+			GRPH_ALPHA_CROSSBAR, alpha_xbar);
- 
- 	switch (format) {
- 	case SURFACE_PIXEL_FORMAT_GRPH_PALETA_256_COLORS:
---- a/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.h
-+++ b/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.h
-@@ -189,7 +189,9 @@ struct dce_mem_input_registers {
- 	SFB(blk, GRPH_PITCH, GRPH_PITCH, mask_sh),\
- 	SFB(blk, HW_ROTATION, GRPH_ROTATION_ANGLE, mask_sh),\
- 	SFB(blk, GRPH_SWAP_CNTL, GRPH_RED_CROSSBAR, mask_sh),\
-+	SFB(blk, GRPH_SWAP_CNTL, GRPH_GREEN_CROSSBAR, mask_sh),\
- 	SFB(blk, GRPH_SWAP_CNTL, GRPH_BLUE_CROSSBAR, mask_sh),\
-+	SFB(blk, GRPH_SWAP_CNTL, GRPH_ALPHA_CROSSBAR, mask_sh),\
- 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_SELECT, mask_sh),\
- 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_R_SIGN, mask_sh),\
- 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_G_SIGN, mask_sh),\
-@@ -213,7 +215,9 @@ struct dce_mem_input_registers {
- 	SFB(blk, GRPH_Y_END, GRPH_Y_END, mask_sh),\
- 	SFB(blk, GRPH_PITCH, GRPH_PITCH, mask_sh),\
- 	SFB(blk, GRPH_SWAP_CNTL, GRPH_RED_CROSSBAR, mask_sh),\
-+	SFB(blk, GRPH_SWAP_CNTL, GRPH_GREEN_CROSSBAR, mask_sh),\
- 	SFB(blk, GRPH_SWAP_CNTL, GRPH_BLUE_CROSSBAR, mask_sh),\
-+	SFB(blk, GRPH_SWAP_CNTL, GRPH_ALPHA_CROSSBAR, mask_sh),\
- 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_SELECT, mask_sh),\
- 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_R_SIGN, mask_sh),\
- 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_G_SIGN, mask_sh),\
-@@ -344,7 +348,9 @@ struct dce_mem_input_registers {
- 	type GRPH_PITCH; \
- 	type GRPH_ROTATION_ANGLE; \
- 	type GRPH_RED_CROSSBAR; \
-+	type GRPH_GREEN_CROSSBAR; \
- 	type GRPH_BLUE_CROSSBAR; \
-+	type GRPH_ALPHA_CROSSBAR; \
- 	type GRPH_PRESCALE_SELECT; \
- 	type GRPH_PRESCALE_R_SIGN; \
- 	type GRPH_PRESCALE_G_SIGN; \
+ 		return true;
 
 
