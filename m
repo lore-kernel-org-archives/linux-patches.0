@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440780;
-	b=Ibd5mPsyuDA2uISpMXwfoJbbwYJS85IKR9T8QZpYIq0ZpFU0+HqKx3OUnUH3MpKTaPT2
-	 +xuAYyQ6yZ6HUPUZvgpgtzMvR+97BEJTIJlD9eSn7c8wEoPFcg77svdSy6X8GxJ4f84ke
-	 mQ49OJFWsFZnaGbAfpkxqb88fphGpiYudd4HDPI4Q394yhWbUv+CU13nETJiD6TUooAe9
-	 Km+9NWZCqLQjxkjl3cd/XEkJKQVr1g3hhEBPBIxRK926skr6Py0Ql9brpOWTLQpsLKdMR
-	 fOHZEppOcQkxuGM3BO40VQtwma1H3UNzvI4VxrpcwUDaDHnc2Hfxp/LhS643K4o4dew==
+	t=1797440783;
+	b=nksDerAR/6rGELekm7WThOmT4BKC/+38I/eOdOScfNRiA/dcWQQ22OjEgCxOjq+UB7UY
+	 +heo1Ay6uAoIDvKKVZKBYN17HimXbaPTzY5LDNh9EEaG5uKQA/lQbnJ03cNnQdoOGKGuu
+	 7hSK3h80Ii5CSS7RaIrs00NjZDbZ/zQogl5MZ04XlUlrthm2I35VP1TPo40nkRdjuZB2s
+	 02U39IOKWOntAy5trUMBB2t4VHT8RDXoAy6cBTqrlczRaaVNEI3aEeYDVrPb0MM7+DZ66
+	 mSr5JygD1P/Bti86vgiQtLSikJ5f3VKWglxPsQ8wh4ES4rNlt06t2udOtjfgB8Q7k4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440780;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440783;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dNTWvDTQV2/LwG0vBoLGYY3Dw1E5EwLhCODvRGe73l8=;
-	b=hyNYM2eHVpM5PYi8LwK5EIqQLJBvJYjwKU4b45AF/eiwy6z8NR3zkXbW8EAVj9DQF2LI
-	 LD/+9oKvCxokNGqRoXyqR9ZMyvcPFnt4Z26MKffbL98aAUpQd3mKOvuYbhYTH+LBMHWXP
-	 WIRJlylEfIhC+A32UCitSFiZDHJIEeGWiV2KL2ExtyRHgBwlarPuu72wJWC3SNnnQwWOo
-	 +f825QZmQGl7XzXUxlRsv6j7KiizPvq+uI+I+X/rBKqAv33bFOg4Ympd+6dvYcD0w1rNy
-	 6Kh8Bv5dlFrs1Q/zSG3PryJ6GcgWFzpXmNzTzNMgcDlfWeyIlDTrVTD9SGVCO7GY/ig==
+	bh=f9TuoxRaseRlA1k3lTl1FoU6/RUri2LhsSGzgcOxIvQ=;
+	b=hh8DufKgy2Vrp0JYNbZtbJpJZrw21yRBnaxGeJfxYrI0MsO4NOcAIrMzU8jIahVFlyVh
+	 63gzDoS3BLkq/cacScLU0La8wHUcwHT8ALJlLdxt1+Aosy1G3pEbB+5926aSWhO1PsBiM
+	 lsvDRZO6zWmDhqJk+MiAEQ5JpebILiTD2SjMQ/oGwbWiGPhW64cfI+RRkjFVmeU0S+pxY
+	 9WYb/kYxcNL7FVFx+KUPOwy/Lx7bee9Ht2QoefIDv9hLChNMIyt9//f7S//Zc67MTz83V
+	 eZJZMnUESf1eVidLuPMo5scR7YSoQTquN4Jfk2kjmEngUHfKK9IgfbsJbq9lo+zJtSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRX4DJtS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVNqBu75;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C141A606A33F;
-	Wed, 16 Dec 2026 17:06:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD00606A324;
+	Wed, 16 Dec 2026 17:06:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RRX4DJtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3D591F01565;
-	Wed, 16 Dec 2026 17:06:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sVNqBu75
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935C11F01569;
+	Wed, 16 Dec 2026 17:06:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440780;
-	bh=dNTWvDTQV2/LwG0vBoLGYY3Dw1E5EwLhCODvRGe73l8=;
+	s=korg; t=1797440783;
+	bh=f9TuoxRaseRlA1k3lTl1FoU6/RUri2LhsSGzgcOxIvQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RRX4DJtSRXChpSoAJCjcXVXSCdcO463mzE8rkNjnIT2RAVq3/bffhdgb2VVG7Ya7a
-	 XVrkCRyDJ2gS7Pw4v7Hs4SoijqYNg+YgB+2rq8awRAZqT6i6qkNLOQFbJ3jt52t5HE
-	 KQZj7Hiz/gs0b3uJ0hVOCTsvJFcn681jn1mK67F8=
+	b=sVNqBu75fe7t27/6c/nwgxCYwwIkallflxyn9nL4hzfj53TpR8z9ZeODpe0IokFuH
+	 uZ3p8aXLjFUq0m/LRPcgrW99QzpJp0LY28XezQt1armt80NFs6cbL77rW6Wivec6F+
+	 vnf9/wAKItzgv7CLh+XppASuLzPMyHH2mRU+jnfw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
 	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 191/747] btrfs: fix zeroing tail of copied inline extent when reflinking
-Date: Wed, 16 Dec 2026 15:44:21 +0100
-Message-ID: <20261216145310.864880179@linuxfoundation.org>
+Subject: [PATCH 6.12 192/747] btrfs: zoned: fix possible race for reserved_active_zones
+Date: Wed, 16 Dec 2026 15:44:22 +0100
+Message-ID: <20261216145310.890540451@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,48 +70,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
-[ Upstream commit 5e41512e1134e5695149e264951a79dcac958fd2 ]
+[ Upstream commit e595d77ef1be9562b2aab7f8aeccf03df91fbe26 ]
 
-When the fs block size is smaller than the page size or we are using large
-folios, we are zeroing the tail part of a block in the wrong range of the
-folio because we are not taking into account that the folio can contain
-multiple blocks. That is, we are ignoring the offset in the folio for
-the end offset of the inline extent's data.
+In call_zone_finish() the counter for reserved active zones is
+incremented without holding the per filesystem zone_active_bgs_lock
+potentially leading to a race for the active zone count.
 
-Fix this by computing the correct folio offset.
-
-Link: https://sashiko.dev/#/bug/linux-7e417e9c-465a-41aa-884e-d1c65fc614cb
-Fixes: 3115deb381e9 ("btrfs: reflink: make copy_inline_to_page() to be subpage compatible")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Reviewed-by: David Sterba <dsterba@suse.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/reflink.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/btrfs/zoned.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
-index d78fd75dc9ac9..129fc82838a86 100644
---- a/fs/btrfs/reflink.c
-+++ b/fs/btrfs/reflink.c
-@@ -149,8 +149,12 @@ static int copy_inline_to_page(struct btrfs_inode *inode,
- 	 *
- 	 * So what's in the range [500, 4095] corresponds to zeroes.
- 	 */
--	if (datal < block_size)
--		folio_zero_range(folio, datal, block_size - datal);
-+	if (datal < block_size) {
-+		const size_t foffset = offset_in_folio(folio, file_offset) + datal;
-+		const size_t zero_len = round_up(foffset, block_size) - foffset;
-+
-+		folio_zero_range(folio, foffset, zero_len);
-+	}
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index cf95d3be20778..7a0420bc69ab6 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2469,6 +2469,7 @@ static void wait_eb_writebacks(struct btrfs_block_group *block_group)
+ static int call_zone_finish(struct btrfs_block_group *block_group,
+ 			    struct btrfs_io_stripe *stripe)
+ {
++	struct btrfs_fs_info *fs_info = block_group->fs_info;
+ 	struct btrfs_device *device = stripe->dev;
+ 	const u64 physical = stripe->physical;
+ 	struct btrfs_zoned_device_info *zinfo = device->zone_info;
+@@ -2494,9 +2495,11 @@ static int call_zone_finish(struct btrfs_block_group *block_group,
+ 			return ret;
+ 	}
  
- 	btrfs_folio_set_uptodate(fs_info, folio, file_offset, block_size);
- 	btrfs_folio_clear_checked(fs_info, folio, file_offset, block_size);
++	spin_lock(&fs_info->zone_active_bgs_lock);
+ 	cleared = btrfs_dev_clear_active_zone(device, physical);
+ 	if (!(block_group->flags & BTRFS_BLOCK_GROUP_DATA) && cleared)
+ 		zinfo->reserved_active_zones++;
++	spin_unlock(&fs_info->zone_active_bgs_lock);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
