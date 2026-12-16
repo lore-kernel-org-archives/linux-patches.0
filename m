@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438868;
-	b=KCNJ0LAsx+EraDiyhI/mQN5AFdlDJP1OsFsfYx2qn7RLz8a33UmAZSnqQTfkV3r63WkB
-	 f31XbxiszxOxwc7fFkLmhNDGrnHi8+phHxciXQFdRApU8hTvmoLPt2t/wazSUUnDQHjnT
-	 onp6Tq6xPT/KikhQBQ/7NOvRNdCtS12yg/xL+o7E6l+2fTaOJCV+7D4JvlyQXKqhONmy0
-	 o4RhTq58wHXNBygJHL8hpoZ0mEAP9iYbnmGAdcVtUIQca2XvSrUKL7OGYiCj0sfNNx2bz
-	 0k+VkNjv8LQqBJk8eck6NlQ2ai87xNZj3TwQmPiiD0GTJ7QQNu6se80mXIh7HyMv4hg==
+	t=1797438870;
+	b=21unPsX3XjfKz4VGPIaesB6QGD3QHWCuLc+COeN40xlxK2KoQXpyHd1XFssJvxJxRmmM
+	 ifGO8tO3NkGSWsSdGNVvFHXeBSv6G8CcfBKeUVpPtC3yta2C9tRwbBcGks4C45ARk6cPj
+	 45Y3qZyl6ilM3H6xIAx9QpU1WAKZ13RnYt7zunZkPHPD73bZhdh1q0xDbVyF0F2650c05
+	 0GD2/qR3pRaOwa3X5OiWRSBa5mBwhRXtRceY6SLUAIwn18LxH1OE9HWmNqIMkiWFiDDua
+	 93nxV4XgGwhtQrsiJznAyXMfOA8vSbAR05KP5gWqSr7+NMbcTAMJ4hsl0tfFruiTmqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438870;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QKR2+VDDN2WZZUk8njBtrcsNfdhffw7SPiiwfGWQKi4=;
-	b=V9/x/ZfdD4eGfmebxVS3zoiULh8R16+hnrTMHycHzLW+W+rOxGRsa+2R0e5x03S7Mwv3
-	 8w/au0m9nrmKAJYA7wKy/0eLyli1FG4EGlp4Ckeibzyt53Y+tf0gpZ6hypASgkMJDJhJY
-	 ANsHX9ULevAMwOGkBhR/XgDg/M2doaJYzaGDWjKbWOtGv6UzrLxy4p+3IUFZ1otXWlj/+
-	 2lSgZTqSZgla7pe2L3+yfbYmH+xcsHWh92Aa1Ak3Pw9J4sp1piH6K5I94toX2ufZSkaCE
-	 Ba7M4IuDOIeU0oBMMQydVDom0Pkq9ArIexKaXelVqWhfIOFCqb3M7EPPhmoiRtj/U6A==
+	bh=p1xnohq8/0BgSbELiatREKpnddCFHt6RHzdaQ92ygdY=;
+	b=Aqia6aZ7q9GHbjepj5iWIk9j/wKvusWawtXW/LrFMlywQ+MGphaoUk61/XW4zzO+J97n
+	 Wdw1XWXN4LwtWRGYhVvbmgUUr9/KgFeJOdCnJOXD08Seg0MnacV9BqZLvxcpwPAKXf+4O
+	 tNDjuAtbDq6tMpjee4+gCk7rT8vjIzqwYyL0uaolFEV0AAi+aomCitYOgSgDdRsOEQxcP
+	 6ADaEDn8pn9q+JvuIYh3amscravZmna4hUgbhSfChvBU/dvwsZNKKpAE5XDCPyJRRwznz
+	 L/mtxyMcqf2JY962Y61+0aiDgL6YXFJCrbPpQ9qD7Mhp1Sq9lzXBpVzhBm9Z0nbn0+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kxqdi+y;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yr1tQEog;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18D9606A31D;
-	Wed, 16 Dec 2026 16:34:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DC8606A31D;
+	Wed, 16 Dec 2026 16:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2kxqdi+y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50E2A1F00936;
-	Wed, 16 Dec 2026 16:34:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yr1tQEog
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13A831F00936;
+	Wed, 16 Dec 2026 16:34:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438867;
-	bh=QKR2+VDDN2WZZUk8njBtrcsNfdhffw7SPiiwfGWQKi4=;
+	s=korg; t=1797438870;
+	bh=p1xnohq8/0BgSbELiatREKpnddCFHt6RHzdaQ92ygdY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2kxqdi+yKgLnKcT5a+Mp24zvYjsBPP4/VPmbSvcp+QlhYeQDrOxEgubsADX4jQymv
-	 dANKbHZ7VEZlyl3/1+KDT+4LDr77LsiOA/rdxHZhIuHilzW+6Sd2mG7Q2NYkfdg0bo
-	 LnvLoqZjwYE6Bap8liBCmLotp7kHtHuahEOdSUpI=
+	b=yr1tQEogBWuCAKHPV72c6s9ldjH7g+OIXsXSXIK02VR7oHPpSyVDCDPVhywe8RmcS
+	 TAQDMe/UP404T4itl7JrI8qs7talAnv2J8eFtvFZOv1oqFZxzDaG/EQXpXWVxVqB6o
+	 cA9PhfR79LEduXZ6XwElHwKMPS9Rq2qpmWRupLDk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arun Iyengar <aiyengar1990@gmail.com>,
+	Lin Tzu Yang <rongh7426@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 495/986] gpio: sysfs: free the chip attribute group name on unexport
-Date: Wed, 16 Dec 2026 15:45:54 +0100
-Message-ID: <20261216145340.887865231@linuxfoundation.org>
+Subject: [PATCH 6.18 496/986] gpio: virtuser: report the right dev_name before the device is live
+Date: Wed, 16 Dec 2026 15:45:55 +0100
+Message-ID: <20261216145340.910427602@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,37 +67,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-commit 5ba3a9580adaa9ad1cf7b0af497934f3d7496307 upstream.
+commit fdbaf1a87ee0e66dc226f8349270ff9281a4349e upstream.
 
-gpiod_export() allocates chip_attr_group.name but gpiod_unexport()
-never frees it, leaking it on every unexport.
+Until the consumer is enabled, dev_name_show() prints the name the
+platform device is going to get, but it uses the gpio-sim prefix:
+"gpio-sim.N". The device is registered as "gpio-virtuser.N", which is
+also what the lookup table built for it uses, and that is what
+dev_name shows once the consumer is live.
 
-Fixes: 4fa93223e03e ("gpio: sysfs: export the GPIO directory locally in the gpiochip<id> directory")
+The wrong name can also belong to a real device: with one gpio-sim
+chip and one consumer, dev_name of the disabled consumer reads
+"gpio-sim.0", the name of the simulated chip.
+
+Print "gpio-virtuser.N" instead.
+
+Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Link: https://patch.msgid.link/20261130-gpio-sysfs-unexport-leak-v1-1-cbee5951fb00@gmail.com
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
+Link: https://patch.msgid.link/20261201142649.900883-1-rongh7426@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpiolib-sysfs.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/gpio/gpio-virtuser.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpiolib-sysfs.c b/drivers/gpio/gpiolib-sysfs.c
-index fc06b0c2881b..5746f7a01967 100644
---- a/drivers/gpio/gpiolib-sysfs.c
-+++ b/drivers/gpio/gpiolib-sysfs.c
-@@ -959,6 +959,7 @@ static void gpiod_unexport_unlocked(struct gpio_desc *desc)
+--- a/drivers/gpio/gpio-virtuser.c
++++ b/drivers/gpio/gpio-virtuser.c
+@@ -1413,7 +1413,7 @@ gpio_virtuser_device_config_dev_name_sho
+ 	if (pdev)
+ 		return sprintf(page, "%s\n", dev_name(&pdev->dev));
  
- 	sysfs_remove_groups(desc_data->parent,
- 			    desc_data->chip_attr_groups);
-+	kfree(desc_data->chip_attr_group.name);
+-	return sprintf(page, "gpio-sim.%d\n", dev->id);
++	return sprintf(page, "gpio-virtuser.%d\n", dev->id);
+ }
  
- 	mutex_destroy(&desc_data->mutex);
- 	kfree(desc_data);
--- 
-2.56.1
-
+ CONFIGFS_ATTR_RO(gpio_virtuser_device_config_, dev_name);
 
 
