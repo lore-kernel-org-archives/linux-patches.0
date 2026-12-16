@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445338;
-	b=iJjSU7bahdh+620a7chIHLhC5eyPP6ti3lb28qtv0aLKIx59yCQMVmPmBlAyEOs88iI0
-	 GAcE9nLkoPRnN4K1X9ziAVAKLuPv2m6fOK6KsmTVTbEAOG8B5xOOMLr99IaHEsBxF4lnQ
-	 D7eRFssFssLUd2P+HlRRUXhhH/Artz17hXeiHRLNwRB+psdo1DBV2KXKvl5Od1Ur0qovP
-	 ix6kbyW3gysmzRhrrYf1GHSjz+8g4bSxSIKO+8mLYA/bNbXNIUU5kf8QA08Su7IaE5XZV
-	 TKg30NFuMk9Hkqpw7jEAAdfFQ48rxe+u7NToE3TsNhN3ov4rcfEP9LuOBPelVsg2pfQ==
+	t=1797445341;
+	b=fzLnOJ0IertDHlCZBe2INVV9Gb28ejrVljCMY8DrTsIczQLndxtXu6NbZQ4ULAxwsguG
+	 C4abSi5PdMW6PIYbaJDLZbcHyh5Dw5hEZlZZv1O4GdwcAGMBIs0gb6e3xXlsdklEpeu9g
+	 SW9Cu2G+b97dT6tKX7DonArJOcDOEL/uwj1wK5WisyKInD9jS06j7PgxDSd+NFXf8cvmN
+	 qM6+L/2byX3fBAYBaIE5b1+e812fZx4jG5DpljvwjeFiO6Vi2Bx1KGeakWZ7LgEo7V70L
+	 fZT0ugT6MIPWBcMx2FunGhIjqNyxzV3xZbBZLjOxBu54bv/bl8uGX5sL3RIQSetue2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445338;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445341;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=McKzAuieGaHWsMYmfdLMGIIzln3oRFt2WYD8alDP5j8=;
-	b=t/HVyMYRHpiLBnaW+6yr8q6oyvRQPKy+Gs9ukXQEmO2fbsq7OLPqWGSdFEVXhMU9jp0U
-	 GqeGfRHON5YlSjJDJbUUTCR8PfpKO7PvqNhTDbi18tf/bh5pd6iFDlvp2JfJQzMAXFNeH
-	 UM27LfA6R8Mf69tcULoT4VjRYaN9QvQep+rEAOYI//Nw0Mx3a4Fzo4NgNyeFIlSYXnqs4
-	 SQbqc6GcMBaJDED2eLCBsvduoT6jma8rm5esn6QrSQI5mn0gDQ76JClLlqd67kviXsjDO
-	 R/ESSxOK64q6VGoEV1/kdPmiHY/gSbRC6zJAooNRCkTdiVnNaiFLSffy+XN6LeZFvjQ==
+	bh=WiGNL8/1M5HVnxtsOQpjmLTgIsmNTmDbCoHS3nBnOBc=;
+	b=4HM97utryhi3qxu8t5kPoshsPlLAfW3BaeVfbts87pWBBE8cMpAsugBb/+CDRYJIv6ZG
+	 MRG1txUh8h0pYtx6yq8l/r9pO3GzPOL7hz//zRi/Hl6eGhPGj+eiTHgM4tmL1xweowjLU
+	 GxdEnzivkLCq1FWcPgiY84xdTy4Bmh9hjia7qfWkACmmlDRklpoJ7he2cIorCRZIAfcBg
+	 SAeQdWNL3v3M5/t+ytQWZENR/0e4wTMj1VwYKN+NUA8y5ZQkUn2DaFsjcw9UR1YQVYwgH
+	 1yPN36fDAwF+4oiHeSDsZqcviCyYvrEDX7A6tft2O7xoH26aUWMqrrMxACFCdhiHUBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xoIT2Kuv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xr6YpdzU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD5E606A31D;
-	Wed, 16 Dec 2026 18:22:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76888606A320;
+	Wed, 16 Dec 2026 18:22:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xoIT2Kuv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068251F00936;
-	Wed, 16 Dec 2026 18:22:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Xr6YpdzU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA86B1F00936;
+	Wed, 16 Dec 2026 18:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445338;
-	bh=McKzAuieGaHWsMYmfdLMGIIzln3oRFt2WYD8alDP5j8=;
+	s=korg; t=1797445341;
+	bh=WiGNL8/1M5HVnxtsOQpjmLTgIsmNTmDbCoHS3nBnOBc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xoIT2KuvzQd0NBb54syjV3On564afRIWN+S4By786rg18MoLFqj6nPxjf2nmgXdAX
-	 sWXUm3ODhu+i+6Daczl3vnzpIh7iCddqfXNoilnG/Rlmc216p1smmfulVSdFpU4JW3
-	 Lrrlw3pflwWg56xz475DyesMKGJAuSRE4V7axThA=
+	b=Xr6YpdzUbAgSmeIDXAMPm7Ju/lknl+3LCwnPjkCnbD8eXhc0NfgYIMHMaae/vusGV
+	 nFiOmVkMRVOUtlYBwx2A/Qkp/OCGL3y/mcVGWOvu82gY5nwQ7XkXvZkNHmMp/bMNVc
+	 5Iuo9FSCRUtrqywqsU1RI0+2QfO4MiyAm4YZeP2s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
-	Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 6.1 425/540] usb: gadget: f_ncm: do not notify from ncm_set_alt()
-Date: Wed, 16 Dec 2026 15:51:22 +0100
-Message-ID: <20261216145258.049523964@linuxfoundation.org>
+	Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Subject: [PATCH 6.1 426/540] usb: gadget: f_ncm: prevent double-free of OS descriptor table
+Date: Wed, 16 Dec 2026 15:51:23 +0100
+Message-ID: <20261216145258.073820814@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,58 +67,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>
+From: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
 
-commit 597d3babb58720a2fe231138f33808e3aae6597f upstream.
+commit 0f02f0a79b33c3e1ce210837b6fcf26819306d5a upstream.
 
-ncm_set_alt() calls ncm_notify() for both altsettings of the data
-interface. So a notification is already queued at SET_CONFIGURATION,
-when altsetting 0 is selected, and it waits until the host reads the
-interrupt endpoint.
+ncm_bind() allocates an OS descriptor table only when
+cdev->use_os_string is enabled. However, ncm_unbind() frees the
+table and resets f->os_desc_n without clearing f->os_desc_table,
+leaving a dangling pointer.
 
-The USB 2.0 LPM ECN (section 2.2.2) lets a device answer NYET to an LPM
-request when it has data pending for the host, and DWC3 does so. So
-when the host loads no class driver, like the USB-IF test tool, the
-device never enters L1 and the LPM L1 test fails.
+When a ConfigFS gadget is unbound, the function object can be reused
+for a subsequent bind. The OS descriptor support can be toggled
+through the ConfigFS os_desc/use attribute, which determines
+cdev->use_os_string on the next bind. If this flag changes from true
+to false between binds, ncm_bind() skips the allocation and leaves
+f->os_desc_table pointing to the previously freed memory.
 
-The CDC NCM spec (version 1.1, section 9.2) [1] asks for the
-notifications only when the host selects altsetting 1. There the call
-is not needed: gether_connect() already calls ncm_open() or
-ncm_close(), and both notify. The extra call only restarts the
-sequence while the first notification is in flight, so the host gets
-two connection notifications before the speed one.
+A subsequent unbind may therefore free the stale pointer again,
+resulting in a double-free.
 
-The old ether.c also notified only for altsetting 1, until commit
-da741b8c56d6 ("usb ethernet gadget: split CDC Ethernet function")
-moved the call out of that branch in f_ecm. f_ncm copied that
-pattern.
+Set f->os_desc_table to NULL after freeing it to prevent the stale
+pointer from being reused across bind/unbind cycles.
 
-Remove the call.
-
-Fixes: 9f6ce4240a2b ("usb: gadget: f_ncm.c added")
+Fixes: 793409292382 ("usb: gadget: f_ncm: Add OS descriptor support")
 Cc: stable <stable@kernel.org>
-Link: https://www.usb.org/sites/default/files/NCM11.pdf # [1]
-Signed-off-by: Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>
-Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20261023-ncm-ecm-lpm-v1-1-d01e81fbf460@leica-geosystems.com
+Signed-off-by: Xinsheng Zhu <xinsheng.zhu.ny@gmail.com>
+Link: https://patch.msgid.link/20261109061110.80422-1-xinsheng.zhu.ny@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_ncm.c |    4 ----
- 1 file changed, 4 deletions(-)
+ drivers/usb/gadget/function/f_ncm.c |    1 +
+ 1 file changed, 1 insertion(+)
 
 --- a/drivers/usb/gadget/function/f_ncm.c
 +++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -926,10 +926,6 @@ static int ncm_set_alt(struct usb_functi
- 				return PTR_ERR(net);
- 			ncm->netdev = net;
- 		}
--
--		spin_lock(&ncm->lock);
--		ncm_notify(ncm);
--		spin_unlock(&ncm->lock);
- 	} else
- 		goto fail;
+@@ -1726,6 +1726,7 @@ static void ncm_unbind(struct usb_config
+ 	hrtimer_cancel(&ncm->task_timer);
  
+ 	kfree(f->os_desc_table);
++	f->os_desc_table = NULL;
+ 	f->os_desc_n = 0;
+ 
+ 	ncm_string_defs[0].id = 0;
 
 
