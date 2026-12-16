@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797437224;
-	b=C+SXp3jTqfiqLDpD705A2ozf9EytUaFaegm4LGRw3ArCMA4+ixPXNXr1z+rIRT3EamrU
-	 sbPGDVH/xooPr8t8NBg6SjHUDy4oxHSkDYu8JirruPqPNju0g4zI5VP5DCwbtEYtvEkax
-	 zQ+QqtmsRLUh4ALM3NuAD1P5+SsXM9LDTrTGj+KKo/WtCvph/p3VtUm5p+0pIwwKlaJmH
-	 9fVDSGUxll7u+ZJsx4S2cdZrKGKNYJtPmMQFiNwv5gdrhvM+DgXWEJDhkQfkOHwcKH4c4
-	 os0YyBg5yRfCAv4KYq/edUGyMIHmVx5CsP/HOp6CIxPr6crTmq64cNI8mL94FBCCgSw==
+	b=eKqDsghgb9AnTRkN+i/7YprjBaBkVg48Sn59r9gICZ9wz7Ef39yB3U+RAMmfGy/qHSPw
+	 XRxk8DIsDye8rWbmFxO34w5uAc0QNFuh3wnEijifysYLWmPzsW5tcMNbqT+Jf1sTz9cSm
+	 7bl3/q6dMnHDtUYX+VYVLydKY860HUSMeB8ZjCzvcadqAoOC+xeA+C3WFAwMCU9k3IzLm
+	 9oN7W6tG/nZdBRMTPm5RjXJMnwpfmuL5H2Z0z+G77tZd8sTBZqFWpnr41/W2gGQQ7QwUs
+	 UAOgjRR3FMoqjZU0ttR06U6P4PqmXqhiGmhc8Kwcj9NFc0W+eELvIppcM0fpF69wClA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797437224;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qzzzPIf5rVOOhOAnsPY6UVoYkn2DxHSV7lG2Vtn/AN4=;
-	b=RbvyMmxV+J/mQZ0/r2vc1teVPX8wfMujI8crv0MLwnGIA1uXrRzzJ/Ed98R3DwbLoMKG
-	 9gMdO+Z9BIdjfleC0xYS5/b2B0/b874RzZcbztxo7zSxGcx9C0Ts9/2yzCx/XyhMQQ1RV
-	 BN1fgaZXH+luOom8CZpGIiKaLH/fGFRIzhEf/j9AiRYkAOStVkQaUR3hHetyyZmwAxTu/
-	 54T9cQ7Shn+NXZyFVtVg3megJpomR6DFG/bzOUTuABXEAb8+vbNoaykAG3F27S7fDulO4
-	 xrbNGDA49qdxuNFwPQbkKFFJKk5G4MvMGo+O3K2GvwrO1GPCqbTZuGxP3AFK+R3ck2g==
+	bh=7Y3bmY5mAWri2JHs8byo9kaoP42aNWprqtjRahzRphQ=;
+	b=y8JrxcT7nFPOp9dtHuxm6Ws5vEWpUNp7Gd0vVv+cmUklt4njiEynm1+Vhv6lARdAaiBu
+	 4huAMGenpwNc+UyHi0PsfUS3Ib9Z7dWQnHlFYoJKth9i4vBA6f0fe4vxMimI54p5xOJYV
+	 R+r4hFMXjAuE+rHZpG4zyVbmnjFF3zXoIicOGbyU+ya7U1jYE0lVIIM5Xaa7uTSTFgDKu
+	 s7GR+LBdEO4HBaaVSpInEr/8x2ujVEPd4mc0fMgkZSuoua4JV/pRYPyboDgt2xqOq0p/5
+	 Qo+BKuBfG16ks7WaHahNhMyRLCVzPAzhlIia6eEdTr0nCg65Zsy8+BatsbkFw9jZXhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=librecast.net;
 	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=Vc2OSfaa;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=lrxXgxv+;
 	arc=none smtp.remote-ip=185.128.210.58
 Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD02606A68B;
-	Wed, 16 Dec 2026 16:07:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BD02606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E24606A336;
+	Wed, 16 Dec 2026 16:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E24606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=Vc2OSfaa
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=lrxXgxv+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
 	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
 	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=qzzzPIf5rVOOhOAnsPY6UVoYkn2DxHSV7lG2Vtn/AN4=; t=1797437223; x=1798301223; 
-	b=Vc2OSfaajnEmpXWsHehL2LD0rboGWFK81OUt1MoFJ35zmM0CMRc2I1m6kGn2dQz5vQFbtKA6XNN
-	GFs9E1cqn3feZkUGrdUbZ/xtVkeolz1Ce6KhVxHIYkkdqTb8z2UzQjEW2STb1rYCWXRSdkPwmTFK8
-	7xB0Thmb2aKArGCA96PAyxBMt3GiZ9hoIJtI1tBarkC7onMURlhuqUuiWq6kyA4+8ZyfceXCugzi5
-	NWCwGx0OMjyeGujINIh59N/S8F00yKKaan0qgy/4C7xhNlQJcl8Fr1920KxQRaj0RPbKSd8OcaXVp
-	uELptdNBblGDbrxKtmp3gKv73BT7qpW8cqcQ==;
+	bh=7Y3bmY5mAWri2JHs8byo9kaoP42aNWprqtjRahzRphQ=; t=1797437222; x=1798301222; 
+	b=lrxXgxv+XpdSLUjoz6m809vAkEg7l+l+EG+rnjz4Lc0pZGddawIC3L9MUabTNtqunym+emO8Z3K
+	0uDhW6HZJP2EsPFxf7drRAxwKWY4C2cHfht8tTa9eAsEDl3X9J5w2cKg3L/pkULkbLOjUHhbGiieu
+	XFP62MmaqdLJF2lJIQ0WZ2il9uYQeMwi1JqWYgzntQ4xwzPh+EExckz0atR/uy/gicWnn1+YtspEn
+	hcdjIlQnkt8gBvTs7WKb7m+J/UsH2Rv7lgDLLcb/EUZwrAehaWY0qW7YavHYw47yxa34APNBH3ZSl
+	w7irZpRw1C2eq7c+XvqhkuqGrD1W2U8zcvgg==;
 From: Brett A C Sheffield <bacs@librecast.net>
 To: gregkh@linuxfoundation.org
 Cc: stable@vger.kernel.org,
@@ -67,12 +67,12 @@ Cc: stable@vger.kernel.org,
 	achill@achill.org,
 	sr@sladewatkins.com,
 	Brett A C Sheffield <bacs@librecast.net>
-Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
-Date: Wed, 16 Dec 2026 15:58:09 +0000
-Message-ID: <20261216155811.34326-1-bacs@librecast.net>
+Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
+Date: Wed, 16 Dec 2026 15:57:57 +0000
+Message-ID: <20261216155802.34194-1-bacs@librecast.net>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-References: <20261216145253.832805489@linuxfoundation.org>
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+References: <20261216145245.998752809@linuxfoundation.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -90,6 +90,6 @@ Content-Transfer-Encoding: 8bit
 010/010 [ OK ] libmld
 124/124 [ OK ] liblibrecast
 
-CPU/kernel: Linux auntie 6.6.166-rc1-g1f6a4a8ff926 #1 SMP PREEMPT_DYNAMIC Wed Dec 16 15:34:02 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
+CPU/kernel: Linux auntie 6.1.196-rc1-00541-gb499061e6983 #1 SMP PREEMPT_DYNAMIC Wed Dec 16 15:24:44 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
 
 Tested-by: Brett A C Sheffield <bacs@librecast.net>
