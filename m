@@ -1,53 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439509;
-	b=2/XTMkrGs3dZ/O4iDw4CDdE0xXKodFdfLBlcAku/cd/JhUxvGh2bCVCKVbWokVi1JNGC
-	 Ytc2J7r/TXgrnh/qz07qKzkDrseDHnqu8bIpN4lVY0epcvgYjOKz9eWLSTxvfOWz3YFVr
-	 rWEcNvluTvzVQJfcg2cPWSJnOpwS8ZYzvgKIUqYlOZ45xxEUOlgtdk0nFqXx8ETMFaiq+
-	 +WFB8yFQ5/KG5tY0XY6lYjGZRvqWxeZI9Ns2mdLvwoBZrL/N9/ZbtQEZmPCnXyqnLfyKM
-	 01ZN1lMP/Xm8FoSoWRNvZ8NZBW+sdfrvJDaUkeKmb7inSk45r7GjJ04lO31TMPP3hIw==
+	t=1797439512;
+	b=xm805z3eDDWRVOJGxFe5q8hACBtqlto3kNlQXKDhuEbreH2cjBbnDiyL62gQAbOsZhYN
+	 DiW52HpocgdU5gR9sKPBpv5qaYxCJoFHgSxRxBBQatD/cBLePzylk/MKaKAkkFTyL8bXS
+	 wlrB1yDVs7XGugb27lVFrW3wVQboP2ZuE/QjjPv5VAX8P5GthvZR15w943CkAa4ON6GVC
+	 oqSIFqNMe80QfGvKZY8zfNIKX7AHw/wQzOMu2cNb3qyT2qNK4RaOcXI0gUhxwWk3Goe1J
+	 drEciQ7nJfvP//uttJ40YiL8hm1GOqP4FUXvUJ4T5TCX6dae1vo+shu1dX2q21mwAPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9NaZSm1zFWTc5do/GuA607FSDr0mPPrwjfZ1I6VulQQ=;
-	b=V7j6sowdyutO2+wZ/VXEeep46a7S2q+cxFA3zESdiveUYQuSHH/PVnKzxsmYT8pF0xRw
-	 r6GlImF2Rb9jVAD7v/lmbNVR+Kdg1qXUG1rtLaUu5YJ6N9/EE9m8Wkz4VR8iVXCAEHTBJ
-	 WJFjUgS95e1KWNOHDtq0rydveV3XGO0WVT94C1srF4EX+NDAyHcdjQ0Ph3RCZi/U1iT4B
-	 4sq/8tyIdsv4QfD54L+9cmxt60Ne5yJ8PtEL8tXIiIUsum9KiS7dGGW7sLI6HnU85DqcZ
-	 FPItO12gQozg14f88VY+RIXy+pfcvnyOCWvL/dlA9yImvUjq7l2LXPt62kkHk9Wr1dQ==
+	bh=UVUwmsUfxxUdGY1voQ1nl5FhgGeQa/C/i20TDnthl0A=;
+	b=m+X/Va/RXwg3kBU3HuYhCeG2BOiQDVnTqW5eHNbCDZbHw+4tdEuFJLRecFMVRwwJHjeV
+	 ftd8S03fdkV4OB3FPSr+WjEy7niwnOBAaP6DhYFXoawh591BYwa0gp+xlUso9hJ5IU6jb
+	 s6Zdhn0SOJU51bF6KSnr+p0kF9MHUraPBq3IfIWIBueONgbov8hMZ44xXx4QqUUJO/0pZ
+	 ThJ96mFQM4NSrBBdLhAksw7TyZ92C5VdSMY/bds9StYnQo+BrH3EYaaQD5ztM643Nj5nt
+	 pT4vJwvCfla6CeYXiUJ0eqk9kENWBa4golR7C+PMBsm9ucfzMAtjOsTV6wfyzjb9ehg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PZ/30PNW";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JbrnpnfE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80676606A321;
-	Wed, 16 Dec 2026 16:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50649606A327;
+	Wed, 16 Dec 2026 16:45:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZ/30PNW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0F851F00936;
-	Wed, 16 Dec 2026 16:45:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JbrnpnfE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2BCF1F00936;
+	Wed, 16 Dec 2026 16:45:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439509;
-	bh=9NaZSm1zFWTc5do/GuA607FSDr0mPPrwjfZ1I6VulQQ=;
+	s=korg; t=1797439512;
+	bh=UVUwmsUfxxUdGY1voQ1nl5FhgGeQa/C/i20TDnthl0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PZ/30PNWf21CjZgrOvqjlM4HuyIzPtxvwAgEhjfNBCNV8o3NL1pGrz6RMCHut4fwx
-	 7IGKzQAjRNXaPqI9Vdp13PL1bRZhc8UTiR9tUqQAmacKyflaGOeLcnimY26fQaKZry
-	 lnrJAChfVLOTXdcMyf4VAXxMfWFg0FePmhmulvk0=
+	b=JbrnpnfEXUtok9tDYU6UspddtZ+AeHBDgEjj9A2vXzVhOUQ3+YcZMNjSZCnrV2x7m
+	 tbGiL4Z3Un7gMndbBEr6KtgfLu7+r39VzdPzuw8HiTqa/EhwDD1WrbX9CAU70zz/H/
+	 G4qqJKlajitpTdyNIrZ8UZhqhik3OBZuaQD12ikU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunho Song <songhh06101@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>
-Subject: [PATCH 6.18 675/986] ipc/msg: serialize receive permission checks with IPC_SET
-Date: Wed, 16 Dec 2026 15:48:54 +0100
-Message-ID: <20261216145345.087306329@linuxfoundation.org>
+	Imre Kaloz <kaloz@kernel.org>
+Subject: [PATCH 6.18 716/986] firewire: ohci: retry page batch allocation in ar_context_init()
+Date: Wed, 16 Dec 2026 15:49:35 +0100
+Message-ID: <20261216145346.073358721@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,65 +66,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunho Song <songhh06101@gmail.com>
+From: Imre Kaloz <kaloz@kernel.org>
 
-commit 3c19a3c827f1c47541dae8a541a35a0606c64cf9 upstream.
+commit 82d9180bdd384e36dc77c1700ab2f1dd18782a9d upstream.
 
-do_msgrcv() checks read permission before taking the queue lock.  IPC_SET
-can revoke access after that check and before the receiver joins
-q_receivers.  It then misses the IPC_SET wakeup and can receive a later
-message despite losing access.
+alloc_pages_bulk() may return fewer pages than requested, e.g. a single
+page when the per-cpu page lists are not used on a CONFIG_SMP=n kernel
+since commit a373f371166d ("mm/page_alloc: effectively disable pcp with
+CONFIG_SMP=n"). ar_context_init() treats any short count as failure, so
+the probe fails with -ENOMEM there.
 
-Take the queue lock before the receive loop so the permission check,
-message lookup and insertion into q_receivers are serialized with IPC_SET.
-The receiver releases the lock before sleeping.  On an -EAGAIN wakeup it
-reacquires the lock, removes itself from q_receivers, and keeps the lock
-for the next permission check.  The earlier revision [1] unlocked at the
-bottom of the loop only to lock again at the top.
+Call alloc_pages_bulk() again until the array is filled, and fail only
+when a call makes no progress.
 
-Signed-off-by: Hyunho Song <songhh06101@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Hyunho Song <songhh06101@gmail.com>
-Suggested-by: Manfred Spraul <manfred@colorfullife.com>
-Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: <stable@vger.kernel.org>
+Cc: stable@vger.kernel.org # v7.1
+Fixes: f2ae92780ab9 ("firewire: ohci: split page allocation from dma mapping")
+Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- ipc/msg.c |    7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
 ---
- ipc/msg.c |    7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ drivers/firewire/ohci.c |   10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
---- a/ipc/msg.c
-+++ b/ipc/msg.c
-@@ -1132,14 +1132,13 @@ static long do_msgrcv(int msqid, void __
- 		return PTR_ERR(msq);
- 	}
+--- a/drivers/firewire/ohci.c
++++ b/drivers/firewire/ohci.c
+@@ -862,7 +862,15 @@ static int ar_context_init(struct ar_con
+ 	// Retrieve noncontiguous pages. The descriptors for 1394 OHCI AR DMA contexts have a set
+ 	// of address and length per each. The reason to use pages is to construct contiguous
+ 	// address range in kernel virtual address space.
+-	unsigned long nr_populated = alloc_pages_bulk(GFP_KERNEL | GFP_DMA32, AR_BUFFERS, pages);
++	// A single call may return fewer pages than requested, e.g. when the per-cpu page lists
++	// are unavailable. Call again until the array is filled, or no progress is made.
++	unsigned long nr_populated = 0;
++	unsigned long last;
++
++	do {
++		last = nr_populated;
++		nr_populated = alloc_pages_bulk(GFP_KERNEL | GFP_DMA32, AR_BUFFERS, pages);
++	} while (nr_populated != AR_BUFFERS && nr_populated != last);
  
-+	ipc_lock_object(&msq->q_perm);
- 	for (;;) {
- 		struct msg_receiver msr_d;
- 
- 		msg = ERR_PTR(-EACCES);
- 		if (ipcperms(ns, &msq->q_perm, S_IRUGO))
--			goto out_unlock1;
--
--		ipc_lock_object(&msq->q_perm);
-+			goto out_unlock0;
- 
- 		/* raced with RMID? */
- 		if (!ipc_valid_object(&msq->q_perm)) {
-@@ -1248,8 +1247,6 @@ static long do_msgrcv(int msqid, void __
- 			msg = ERR_PTR(-ERESTARTNOHAND);
- 			goto out_unlock0;
- 		}
--
--		ipc_unlock_object(&msq->q_perm);
- 	}
- 
- out_unlock0:
+ 	if (nr_populated != AR_BUFFERS) {
+ 		release_pages(pages, nr_populated);
 
 
