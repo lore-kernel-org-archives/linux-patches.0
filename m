@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441946;
-	b=RIr6tvXSbp+iwjnSNFYNL3DLTL8j61ZQeGPW7IfmV8/T6fZmZDrJnVJgudXAshSDwMwk
-	 cGmpy0is6mE8UUTlR31lddNU5Wjm/LbvqB/uMrXube//orTPoD0tb2JhWiCu7KLXJfTVk
-	 4X07BNxGOnIMPz8aVSTUnKFGIjn8rUUBlzTsi4+6m0vICzUa8HVoSCkrkMdN/sBMoGIHI
-	 UKxq5meBWjexmgHcEnDoqOI1G8E7Z5fI/GEu0aMr5Wf+oFBDF9d9wZuzWloL2/bnnMgk/
-	 7K1yA2JqpPO8pdVHS017Tlbuqom/KyDpcXf2Mf24lEzYhadW7cTkA8yUsHxlFyUZudQ==
+	t=1797441949;
+	b=ZrChWd2VDnV7T3YKpTWkneoU+vwBNAa67EH0IGiiM5ph4tR6Ye+5DLH6S00K1PljVmJS
+	 fivY2Y5kmAqXhiuxUD5YNQ320IPg1f78dwL4CUFEx/LEna8zVNBDipBzYTzxnVWXJy+eb
+	 xd8qg8TtWbw3JMiEY7kH6cYsIfYfAQcT5TfmS987lC7DV1OjlIyxl3XWolcAtIF02owCT
+	 ETIgy6EFXNJFXImG0kPKRjxaHpHc3M+r59MVoE+hNpYt5jytM26Ffa8IkqfhI59cUiruR
+	 uMOaRqf5Mm/KA2cHHoASK4pVsx8ICZ8FbC71EDrOnmwoJKdbbCiLLi5RwrL3Sohn+vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441949;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=h6arLlymPBvdws6fFcipeFCzK4ZkPeAdsFodJaoqzLU=;
-	b=qPRbvuguf9EFRJYOZ+raRKItY36h1lClyOXAq1jOIPmDr84l5Qxp36xeXRJnFXRDsBm8
-	 cI7dTRSJgxk5yWrFDfRuwjaJqN5lEhplxXnDpnh2U9uKjD15FcKPL+AeuEW7nAvqAmfkW
-	 QbQMatZhwksHXpWWXs9YzztYQD9E1vh9pUrrwlzBYYuzaPt6zIIwXARYtXRXOOIrCYMqy
-	 jJD2W9YE6uIFXuCfgkfvw++9TeiVfSqg48U8eksdDgTkgbRlM7a5ALc6siOTNno7WbWzI
-	 YqOSSCz/A01R0YK6yXSIe8rY0ivCr8bmntSlZU9nev1yv7TKMDY9q6eRLfox2Huy5Fg==
+	bh=uddfEgWAWvkBTU7qWZ3QAeL0J+nSzsB/0DlPhdmKsGo=;
+	b=b2LZa50zXRZhKKf9UZZ5ndXllE4K5j2pfYeDQqPf/P6anrINa2CDwQFhzhtx6NWfyHrZ
+	 W4pX1leTF9Puid57LaAPc3c2ZRBKStRZstdSGQ8gSQ9abRjv01xlejY6tbYKfvZlRWWob
+	 cK6EKVT9iTyvPVJpfCVbtJex+SOatEtl3nbdqInpvthzqN/wm355snpCcMralRUgEjmYb
+	 FMSrK19qvtCPDbhBq9cgQR2L6KfqxTUmo1VLEdWT7ph2vMwTu0lnTiFEW1RoE/hF3TbXw
+	 iHhjbbsU6z9/tFE0HiZoMk2by/UUlDXLJRF9FUaGcOCgP+5TBXlyBRmZqK9StSWEY1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQkr3xbI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q+Id6yiS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34EA5606A31D;
-	Wed, 16 Dec 2026 17:25:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8902606A31D;
+	Wed, 16 Dec 2026 17:25:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YQkr3xbI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B8571F00936;
-	Wed, 16 Dec 2026 17:25:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q+Id6yiS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C0AC1F01562;
+	Wed, 16 Dec 2026 17:25:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441946;
-	bh=h6arLlymPBvdws6fFcipeFCzK4ZkPeAdsFodJaoqzLU=;
+	s=korg; t=1797441948;
+	bh=uddfEgWAWvkBTU7qWZ3QAeL0J+nSzsB/0DlPhdmKsGo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YQkr3xbIgWjkcV+8Tg9SRAQtA9tBPp8gGaWRnnRtnWEEZueivjfxrA/EitKOLnHAt
-	 TG7C8P8ugvWLyOa7w4wbPDHy4j7Qhfs3BwIFyOXkAYUz9QZUSdV4r5uELO3byTMxnT
-	 wCGMmWqMYBQLyTv2wrSb6d8AuJ6qa0R7LRd5x3hY=
+	b=q+Id6yiS58utvWXyALRahjqdg0DjDwjSoaX3b99Le1VJ2YFwA88AbjWopSjhArNIG
+	 ptFf6C/vn4oLyXcfdKy19NbODBHhCbHDIrebj8s41N4S5+SeumuWIfVqxgFBgQlplV
+	 tw0gCGFXX363OkuXIEcQ5w67Z8JQMmc6rHj2NIyk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunjung Ko <hj351016@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Vinod Koul <vkoul@kernel.org>
-Subject: [PATCH 6.12 606/747] phy: phy-bcm-ns2-usbdrd: cancel extcon work on unbind to avoid use-after-free
-Date: Wed, 16 Dec 2026 15:51:16 +0100
-Message-ID: <20261216145321.940744275@linuxfoundation.org>
+	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
+	Willem de Bruijn <willemb@google.com>
+Subject: [PATCH 6.12 589/747] devlink: fix bus name copy size in notify filter set
+Date: Wed, 16 Dec 2026 15:50:59 +0100
+Message-ID: <20261216145321.531978294@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,65 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunjung Ko <hj351016@gmail.com>
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-commit 7a14efb16083531e442de4c7897bce74ac8635e8 upstream.
+commit 4f9ee510c55e7a476625963816dcf114abfe3d29 upstream.
 
-ns2_drd_phy_probe() schedules driver->wq_extcon (extcon_work), which is
-also queued from the ID/VBUS GPIO interrupt handler gpio_irq_handler().
-The work handler dereferences the driver data via container_of().
+devlink_nl_notify_filter_set_doit() stores the bus name and the device
+name in one buffer of data_size bytes, the sum of both attribute lengths
+plus their terminators. The bus name is copied with nla_strscpy() using
+the whole data_size as the destination size, and the return value plus
+one is added to data_offset without checking it.
 
-struct ns2_phy_driver is allocated with devm_kzalloc() and the driver has
-no remove callback, so on unbind devres frees it after probe's resources
-are released. The GPIO interrupts are requested with devm_request_irq(),
-and so released by devres; free_irq() only stops further interrupts, it
-does not cancel a delayed work that is already queued. probe() queues
-wq_extcon with a debounce delay before returning, and the GPIO interrupt
-can queue it too, so on unbind the pending work can run after
-ns2_phy_driver has been freed, dereferencing freed memory (use-after-free).
+The policy does not limit the length of either string, so the sum can
+exceed U16_MAX. nla_strscpy() then triggers WARN_ON_ONCE() and returns
+-E2BIG without copying. Adding -E2BIG + 1 to data_offset, a size_t,
+makes pos point 6 bytes before flt->data, inside the filter header. The
+device name copy fails the same way and flt->dev_name is set to the bad
+pos. The command still returns 0 and attaches the broken filter. It
+does not require any capability, so an unprivileged user can trigger:
 
-Register the work with devm_delayed_work_autocancel() instead of
-INIT_DELAYED_WORK(). It is set up before the GPIO interrupts are
-requested, so on unwind devres frees the interrupts first - after which
-the work can no longer be queued - and then cancels the work while the
-driver data is still valid. extcon_work() does not re-queue itself, so a
-single cancel drains it.
+  WARNING: lib/nlattr.c:779 at nla_strscpy
+  Call Trace:
+  devlink_nl_notify_filter_set_doit
 
-Found by static analysis and code review; not runtime-reproduced (needs
-Broadcom Northstar2 USB DRD PHY hardware).
+Pass the size of the bus name's own part of the buffer to nla_strscpy()
+and advance by that size. Each copy is now bounded by one attribute
+length plus one, which never exceeds U16_MAX, so nla_strscpy() cannot
+fail.
 
-Fixes: 787f24543c4a ("phy: phy-bcm-ns2-usbdrd: Broadcom USB DRD PHY driver for Northstar2")
+Found by an automated code-checking tool. The warning was reproduced
+in QEMU with an unmodified kernel by sending the command with two 40000
+byte names as an unprivileged user. With the fix the same request
+returns 0 without a warning or KASAN report, and filtering of netdevsim
+notifications by bus and device name works as before.
+
+Fixes: 13b127d25784 ("devlink: add a command to set notification filter and use it for multicasts")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyunjung Ko <hj351016@gmail.com>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Acked-by: Ray Jui <ray.jui@broadcom.com>
-Link: https://patch.msgid.link/20261109170223.1829473-1-hj351016@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Link: https://patch.msgid.link/20261201-kbug-l1233-v1-1-e42766f6d4d9@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/phy/broadcom/phy-bcm-ns2-usbdrd.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ net/devlink/netlink.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/phy/broadcom/phy-bcm-ns2-usbdrd.c
-+++ b/drivers/phy/broadcom/phy-bcm-ns2-usbdrd.c
-@@ -2,6 +2,7 @@
- // Copyright (C) 2017 Broadcom
+--- a/net/devlink/netlink.c
++++ b/net/devlink/netlink.c
+@@ -61,9 +61,8 @@ int devlink_nl_notify_filter_set_doit(st
  
- #include <linux/delay.h>
-+#include <linux/devm-helpers.h>
- #include <linux/extcon-provider.h>
- #include <linux/gpio.h>
- #include <linux/gpio/consumer.h>
-@@ -340,7 +341,9 @@ static int ns2_drd_phy_probe(struct plat
- 	if (ret < 0)
- 		driver->debounce_jiffies = msecs_to_jiffies(GPIO_DELAY);
- 
--	INIT_DELAYED_WORK(&driver->wq_extcon, extcon_work);
-+	ret = devm_delayed_work_autocancel(dev, &driver->wq_extcon, extcon_work);
-+	if (ret)
-+		return ret;
- 
- 	driver->id_irq = gpiod_to_irq(driver->id_gpiod);
- 	if (driver->id_irq < 0) {
+ 	pos = (char *) flt->data;
+ 	if (attrs[DEVLINK_ATTR_BUS_NAME]) {
+-		data_offset += nla_strscpy(pos,
+-					   attrs[DEVLINK_ATTR_BUS_NAME],
+-					   data_size) + 1;
++		data_offset = nla_len(attrs[DEVLINK_ATTR_BUS_NAME]) + 1;
++		nla_strscpy(pos, attrs[DEVLINK_ATTR_BUS_NAME], data_offset);
+ 		flt->bus_name = pos;
+ 		pos += data_offset;
+ 	}
 
 
