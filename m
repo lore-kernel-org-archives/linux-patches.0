@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436111;
-	b=K6GzvZbLEmmMS/B5YxIv9fXE1Dfwb+OMmbbudVc5ZRZ1CY5t/jKwLGGmgpdd0AcJv4oI
-	 ClIPYAzn+PdPzwot27Rf6j8WibedgifXauuFBtPitOj1J6LvAwGGwFI5iMyuvYHatxdRH
-	 5qGVxM7EYXffO9TpRQpUc3SeZh7ppjyVJDuz85aYWYZafOV3MDYfS7ZA4xuEKmt6ITfRd
-	 VyCllV0bStM9LkoFXH42sDEaoJbtCZ7M0RN0vB1QJQvEYXBzE7nd7P/j+StaQzn2FqucG
-	 h01uCRH7oi+EFDVdJpSPPVWgXAFpRtcWcRW5hHiLZjHrXyQ6+N8gwOY8aqy1T69MUEQ==
+	t=1797436114;
+	b=ylzGqMtPd+rxm2UfW3G1AOq3kAkY99AqTP3bPt2jDL2uoEIc9QEHTIdcWE9EdCpHZ3kO
+	 1Z6QND+DMWP9XyBKJPZ4+1+8eRaJwvtahT57T7wINULxpwMKb6k8eaUMlNRJQFQgU7td+
+	 mvwa9TgPobpBXs538qLjSACQShkBGRe6mUKAbIi0KJK4f7R7AHAb4dbsXZfDsSSdC1YWs
+	 c3C75def9me2W2A/BE5lJNMXv52tF8//SJgL3433gvrbomy1OgqdlRHQ+hz7Z0a6jRDTD
+	 Avmv6tcDbyZqypVUQj5WrjmOQLz6INOkcJj+r25Fvwy0iaC5965FPi45esRPNbD8tvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5MRACsVdn2zzVPntTmenHPEA1y1jf+KGTvQdiOkHRzg=;
-	b=pEtuUxvTOAbMlMChfSgjhOfxohUZ2UaZhinrL1b/+EWUXpUJ0cby2kvcMOwpCXNh0Caa
-	 Zx97eeMwHdDpqc4DzOl3uXo9wN2mMHCf59NeDrZ4u8H646+RR+atS9CMBWufCaFEpziXG
-	 umWItTDs3UA+Rex3MixfSufoIy8G+tAu3o9eCv3iOn5LCpdWogt1b6ksuaFBQGHyWUq2b
-	 ZXitdkdOhQn4FD1xdaDf7CtYOpO13k1azI0EmjfC56dFVBfGDfhiIsVAzXl5d8EXvbW2C
-	 Gvuy7S+aQyOMG7KY3GrgjOrWPVawY0nVpkg5wGO78YmKer15WKYNX4PrA7FArUjuIBw==
+	bh=MSod9ENRqYDitDNVTQHtzC41J328UTysOdXq9kCdmH0=;
+	b=klfb39BzM3db0Ngrk6En2QrtXqOu97Bi6ISwJQVXvsrebQzomFvRH6pbD6YNE7FnAEPj
+	 lrE6U+Rgri8nal97tmQcefiN8GL/RvzJ2n3yH2XSe9av0+ZelGb1/uiTVhVYdt4h1O9pI
+	 7GIcZw2EW1BSiDDRmyX2eCI0HiQ2Ow8C7lPR38Rp7IG2FKVrHqDMYBe0QV6iTzs7kSls6
+	 gC6rs3YozDPPOlV4HcRo0InCYFz8BlrRZdW56rjHWlw2NaR0EsE2uw76ND5aK0ic85VX6
+	 2NI2INBJ4ElNquwHQtTz5FC3407aoYhAOqdJe2hY+BNhv2eD52ny6/KqhnfDtv7+/FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mCVEkwAM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XllHNlYA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A327F606A326;
-	Wed, 16 Dec 2026 15:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C89606A320;
+	Wed, 16 Dec 2026 15:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mCVEkwAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0089C1F00936;
-	Wed, 16 Dec 2026 15:48:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XllHNlYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF701F00936;
+	Wed, 16 Dec 2026 15:48:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436111;
-	bh=5MRACsVdn2zzVPntTmenHPEA1y1jf+KGTvQdiOkHRzg=;
+	s=korg; t=1797436114;
+	bh=MSod9ENRqYDitDNVTQHtzC41J328UTysOdXq9kCdmH0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mCVEkwAMXN46ZaDFly4llvbc1XGfhZ33Y3wCqRNt5j53mSV+NMWA9XiyciRoxAdEs
-	 dTiCI6ZVsEnYa+hhTcwR5drt0gqyzfuPTMwA5pucreuf+x4/DlfXV8rEquPT0lOJmR
-	 Y5GtPnKNq94YVdcU9IleX5blg1iQ6Vr9+hsCMmSQ=
+	b=XllHNlYAbK0LHI38wSNz1D0qU+EJw0Tu/tFylrJ2X65ZvZh39K9SDztZDWKMI5W3U
+	 pL4i1jeUmMf8/+2S7sZJ5Y2oegMVc8SrzZ/eegKQBb6mwz+gz0Xk6KlWtCdXMGMmMr
+	 WAcbu2WfHG3OrpsB/qwcjtcvPU+sPW5qrKCkGCNo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ankit Gupta <ankit6791@gmail.com>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 0938/1124] nvme: limit Write Zeroes to 65536 logical blocks
-Date: Wed, 16 Dec 2026 15:51:19 +0100
-Message-ID: <20261216145406.297306872@linuxfoundation.org>
+	Ho Jie Feng <hjf3108@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 7.3 0903/1124] memstick: mspro_block: wait for running dispatches in mspro_block_stop()
+Date: Wed, 16 Dec 2026 15:50:44 +0100
+Message-ID: <20261216145405.411957595@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,64 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ankit Gupta <ankit6791@gmail.com>
+From: Ho Jie Feng <hjf3108@gmail.com>
 
-commit 49a768272ae1445714efc6ab2b23f9de1398d61e upstream.
+commit b2500658fed1be1b79bee3a819164e5f05ae3e26 upstream.
 
-With nvme-tcp connected to nvmet-tcp at default settings, the target
-reports MDTS 0 and WZSL 0. A 33 MiB Write Zeroes request on a
-512-byte-LBA namespace then completes successfully after zeroing only
-the first 1 MiB.
+mspro_block_stop() only calls blk_mq_stop_hw_queues() once it sees that
+msb->block_req is NULL. That marks the queues stopped so that no new
+dispatch starts, but does not wait for dispatches that are already
+running. In this case, a request can start just after
+mspro_block_stop() has returned, causing a race condition.
 
-The native Write Zeroes command encodes the number of logical blocks
-in a zero-based 16-bit field. The namespace queue can advertise a
-larger limit, either through the MDTS fallback or through WZSL. In
-that case the host truncates the count when building the command and
-reports success after zeroing only part of the requested range.
+Stop the queues before checking msb->block_req, and use
+blk_mq_wait_quiesce_done() to wait for running ->queue_rq() calls to
+return. The existing loop then waits for the current request to finish
+before mspro_block_stop() returns.
 
-Cap the native Write Zeroes limit at the number of logical blocks the
-command can encode. Convert that limit to sectors for each namespace
-and retain any smaller controller limit. The DSM deallocation quirk
-continues to use its own limit.
-
-Fixes: b94e8cd2e6a9 ("nvme: fix Write Zeroes limitations")
+Fixes: d0be12274dad ("mspro_block: convert to blk-mq")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ankit Gupta <ankit6791@gmail.com>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/core.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ drivers/memstick/core/mspro_block.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2093,6 +2093,16 @@ static void nvme_set_ctrl_limits(struct
- 		lim->dma_alignment = 3;
- }
+--- a/drivers/memstick/core/mspro_block.c
++++ b/drivers/memstick/core/mspro_block.c
+@@ -727,12 +727,13 @@ static void mspro_block_stop(struct mems
+ 	int rc = 0;
+ 	unsigned long flags;
  
-+static sector_t nvme_max_write_zeroes_sectors(struct nvme_ns *ns)
-+{
-+	const size_t nlb_bytes =
-+		sizeof_field(struct nvme_write_zeroes_cmd, length);
-+	const u64 max_lbas = BIT_ULL(BYTES_TO_BITS(nlb_bytes));
++	blk_mq_stop_hw_queues(msb->queue);
++	blk_mq_wait_quiesce_done(&msb->tag_set);
 +
-+	return min_t(sector_t, ns->ctrl->max_zeroes_sectors,
-+		     nvme_lba_to_sect(ns->head, max_lbas));
-+}
-+
- static bool nvme_update_disk_info(struct nvme_ns *ns, struct nvme_id_ns *id,
- 		struct nvme_id_ns_nvm *nvm, struct queue_limits *lim)
- {
-@@ -2143,7 +2153,8 @@ static bool nvme_update_disk_info(struct
- 	    (ctrl->oncs & NVME_CTRL_ONCS_DSM))
- 		lim->max_write_zeroes_sectors = UINT_MAX;
- 	else
--		lim->max_write_zeroes_sectors = ctrl->max_zeroes_sectors;
-+		lim->max_write_zeroes_sectors =
-+			nvme_max_write_zeroes_sectors(ns);
+ 	while (1) {
+ 		spin_lock_irqsave(&msb->q_lock, flags);
+-		if (!msb->block_req) {
+-			blk_mq_stop_hw_queues(msb->queue);
++		if (!msb->block_req)
+ 			rc = 1;
+-		}
+ 		spin_unlock_irqrestore(&msb->q_lock, flags);
  
- 	if (ctrl->dmrsl && ctrl->dmrsl <= nvme_sect_to_lba(ns->head, UINT_MAX))
- 		lim->max_hw_discard_sectors =
+ 		if (rc)
 
 
