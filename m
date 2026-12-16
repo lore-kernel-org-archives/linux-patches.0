@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438933;
-	b=rzh12alQfcs3HIJ4UAToQ3Rs+z3kA+VlMpQC6bYLFsTs/vEUN5MOSzFWqnodvA/kKrk0
-	 YsMH7i/HqP/dxKdjfWpUy9XftXUbt0sjNTMks8V7c36EcA7IMln4+cFbWmWJ4V/ti+e5F
-	 3FKwt5p9NeS3xdWu4XvOcX0W7qG7Fo1HtHYV4XHEa6DEsZxBifflUz8tH+Uddt3K0cNIF
-	 90uElMv0TEErAWMME9hi2DlsdRJnJ2wa3OPePNMD2cDiC3wxha0XIwptomY2WjfLvwo5A
-	 TSNLOgGD/6TN0+z7DPL+wKHnxrCHT/I2dqZa8XrHp7nzfEzMNYOBqwlcaO36zUnQzpA==
+	t=1797438935;
+	b=sp7pJ0tChlC8bIxWCBpzV6xA3Nt6+B6LeEswkPCNw4lK0qoBQLX7Kyf/C2uNCq97vc8n
+	 rvvh+BOJl+V9hY1i4izM5occhNhnUl5YM/ufQAv4NbrgYcRdf1WhdWZTDuopSeS0eYgtC
+	 TfhnIyr1KIJRHWFBUIQXOhLjeg9mfJ3lc6tWERnXeTPQUP8xBm+1K4dFG8ikgmPnz208g
+	 xDasvFE8PIaAupAfdeu15gNjWVaYMhW2koC1G8i9xJNkjyuCCTNQ+MmHopMHHT6cke9HX
+	 /VfyZCz/Jjvgf+W4KXlsanKMlPFawbeZawCmvohv3aaWYTWOvUADOmUMQWWEd9aw0MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438933;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438935;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bUIMGPutc/MXj0w/iWP8aYJWn6HO2/sNplkA9PlIgA4=;
-	b=DJGgMIidR/C53zLar64a1aOhRTEJ7S0Zt8N3QOlDdrG/EYnUMIS+q6khRlld3qwEgEzl
-	 rrWpklYkYQo2TsHyWGZKaGkvPhYuglgJCe7NSxq00+O6vPtGv/l7C1ibFcc2sHdV4rK1n
-	 oqZPpwxqtMmsfNFGj9ctbVpxMPIr6YyxvrTavBEdVGt9yIfm8Y/t2s1lbDJjaBFKl79/u
-	 Aq7esvBAVk4Pnz6+p6tUORYBQLhO6bRAwwUfd5nTT7MghQuAri5PJo067QfxDfshTXxIB
-	 91AeI78dk/M6CRVkKD0I9GLtrTw8fek8PaKtftTUCR10eL/74zlXoGX5FSEnF2DhfGA==
+	bh=VycsPqzdKJxdv2hWrZMI7rcwsFzrX+IiIuXgW1lzkjI=;
+	b=t85NDRHgGrRiodkaYAykd5Q/KduAFSOMM7FOUZa/Ta1t8JcqIUpBbMa4hfM6jRA+WBTX
+	 3xSzxo/E5jGjtnsjhCxzG+swwlYVixkYr48ShUeJdLO6CKCI6eYm57h90OhgzHUFOa8tb
+	 HOypoZ4Px7qvwbvkw6rkV+nmw0l+Lfw2sUGzxMatrSF/8aSUluHL3j7ga1K3BvTsVQ5yE
+	 r+nfOjlCI30pu31G7rjk4FU7ayNx02FB4y3jT6DZlHyr5BEtZKkaz7jIurQqxgabYElAn
+	 981OfoHTWwF8OnmjeDtNKIf1rw1yA9AvwzHKTwY5QNIGAfa1KmYED/AxLGRT0GOHLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PiCqETnK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="OqmG2O/C";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F0C606A327;
-	Wed, 16 Dec 2026 16:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4FB606A31D;
+	Wed, 16 Dec 2026 16:35:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PiCqETnK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B4F1F0156D;
-	Wed, 16 Dec 2026 16:35:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OqmG2O/C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CE3AD1F0156B;
+	Wed, 16 Dec 2026 16:35:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438932;
-	bh=bUIMGPutc/MXj0w/iWP8aYJWn6HO2/sNplkA9PlIgA4=;
+	s=korg; t=1797438935;
+	bh=VycsPqzdKJxdv2hWrZMI7rcwsFzrX+IiIuXgW1lzkjI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PiCqETnKXBvIzcuK4usQPtZ5Y+5EBoGBN2Nb2SDINR0D2+ZibXQw1XIZ1TjYMQrhR
-	 44VR+0mbHQR7iwU8B+WGHXKSxQoh8GwAuW3ByjzXESg+8up+X6tV9wh12PPrDpzGUw
-	 d2h/XpKJfzkmBaG1fJSIDUQfW01xr5pklekCWoLY=
+	b=OqmG2O/C3ZkgWPmxT07Dl8no1EtJxJ5X+SFVgWnkCXp7duoadRrE95dS/cTV0KyxF
+	 4GmdDmzvDSSaWgo/S5iktTG21hnsqUupcLNCUrRN3z8Hj1fA8Nzefger9pAj7LBMnX
+	 YPFDXXp/poXrh9vziYcByeO5QHbHf7xEE7PdwHFU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Wade <danjwade95@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 471/986] scsi: target: iscsi: Queue login_work under sk_callback_lock
-Date: Wed, 16 Dec 2026 15:45:30 +0100
-Message-ID: <20261216145340.350822882@linuxfoundation.org>
+	Brajesh Gupta <brajesh.gupta@imgtec.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	Guillaume La Roque <glaroque@baylibre.com>,
+	Alessio Belle <alessio.belle@imgtec.com>
+Subject: [PATCH 6.18 512/986] drm/imagination: Fix the value of ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP
+Date: Wed, 16 Dec 2026 15:46:11 +0100
+Message-ID: <20261216145341.267195125@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,95 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Wade <danjwade95@gmail.com>
+From: Ryan Brue <ryanbrue.dev@gmail.com>
 
-commit 1b495c4bf5e65c1707a1b789b382599e91f3ba33 upstream.
+commit c8f6ef3d41ea781227869e11a625a6fae574af57 upstream.
 
-iscsi_target_sk_state_change() drops sk_callback_lock before queueing
-conn->login_work:
+The firmware takes "prevent all overlap" from bit 1 of a compute
+command's flags; bit 2 is FORCE_TPU_CLK. The kernel has used bit 2 since
+the FWIF headers were added, so the firmware has never seen
+DRM_PVR_SUBMIT_JOB_COMPUTE_CMD_PREVENT_ALL_OVERLAP.
 
-	write_unlock_bh(&sk->sk_callback_lock);
-	orig_state_change(sk);
-	if (!state)
-		schedule_delayed_work(&conn->login_work, 0);
+On a GX6250 (MT8173), a compute job overlapping fragment work from
+another context hangs both data masters. With every compute job
+submitted with bit 1 set, a test that hit the hang on every run no longer
+does; with bit 2 set instead it still hangs.
 
-Racing this, iscsi_target_do_login_rx() can take its err: path, which
-restores the socket callbacks, calls cancel_delayed_work() and then frees
-conn. The cancel does not help: the callback read conn from
-sk->sk_user_data before the unlock, so clearing it changes nothing, and
-cancel_delayed_work() cannot cancel a queueing that has not happened
-yet. Nor can the err: path wait for it, being itself login_work.
-
-The callback can therefore queue login_work after the cancel has run, and
-conn is freed with that work still linked on a worker pool's list.  The
-core then unlinks it, reading the list pointers out of the freed object and
-writing through them:
-
-  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report
-  Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32
-  Call Trace:
-   move_linked_works+0xa7/0x2a0
-   assign_work+0x168/0x3c0
-   worker_thread+0x3f2/0xd10
-  Freed by task 32:
-   kfree+0x179/0x530
-   iscsi_target_do_login_rx+0x3b7/0x7e0
-  Last potentially related work creation:
-   queue_delayed_work_on+0x80/0x90
-   tcp_fin+0x238/0x470
-
-CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds.
-
-The window is a couple of microseconds against an idle target, but it
-widens to milliseconds while many logins are in flight. An unauthenticated
-initiator looping logins against 64 portals faulted an unmodified 6.12.117
-once in 19577 attempts, on a stock config with no sanitizers, that time
-inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from
-the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local
-user reaching the portal on loopback hits it far more often, about once per
-258 attempts.
-
-Either path oopses in a kworker. With panic_on_oops set the machine goes
-down with it. No credentials are needed: the race is in login negotiation,
-so any host able to reach the portal can trigger it.
-
-iscsi_target_sk_data_ready() already queues login_work while holding
-sk_callback_lock. Doing the same here makes the read of conn and the
-queueing atomic against iscsi_target_restore_sock_callbacks(), which clears
-sk->sk_user_data under the same lock. Either the work is queued first and
-the following cancel_delayed_work() finds it, or the clear happens first
-and the callback returns at the !conn check without
-queueing. orig_state_change() is still called after the unlock.
-
-With the patch applied that local reproducer makes 11212 attempts without a
-fault.
-
-Fixes: 25cdda95fda7 ("iscsi-target: Fix initial login PDU asynchronous socket close OOPs")
+Fixes: a26f067feac1 ("drm/imagination: Add FWIF headers")
 Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Link: https://patch.msgid.link/20261115073003.9927-1-danjwade95@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
+Tested-by: Guillaume La Roque <glaroque@baylibre.com>
+Link: https://patch.msgid.link/20261120-rbrue-suez-pvr-compute-overlap-flag-v2-1-ca2b0d3adb4e@gmail.com
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/iscsi/iscsi_target_nego.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/imagination/pvr_rogue_fwif_client.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -715,12 +715,12 @@ static void iscsi_target_sk_state_change
- 		pr_debug("iscsi_target_sk_state_change got failed state\n");
- 		set_bit(LOGIN_FLAGS_CLOSED, &conn->login_flags);
- 		state = test_bit(LOGIN_FLAGS_INITIAL_PDU, &conn->login_flags);
-+		if (!state)
-+			schedule_delayed_work(&conn->login_work, 0);
- 		write_unlock_bh(&sk->sk_callback_lock);
+--- a/drivers/gpu/drm/imagination/pvr_rogue_fwif_client.h
++++ b/drivers/gpu/drm/imagination/pvr_rogue_fwif_client.h
+@@ -74,7 +74,7 @@
+  * Flags supported by the compute DM command i.e. &struct rogue_fwif_cmd_compute.
+  */
  
- 		orig_state_change(sk);
+-#define ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP BIT_MASK(2)
++#define ROGUE_COMPUTE_FLAG_PREVENT_ALL_OVERLAP BIT_MASK(1)
+ /*!< Use single core in a multi core setup. */
+ #define ROGUE_COMPUTE_FLAG_SINGLE_CORE BIT_MASK(5)
  
--		if (!state)
--			schedule_delayed_work(&conn->login_work, 0);
- 		return;
- 	}
- 	write_unlock_bh(&sk->sk_callback_lock);
 
 
