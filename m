@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444304;
-	b=fdWigNKAPmO6xWkpwNLLf9k/HzmLJ/R1v1jfTZF03CxzKdSckVcL8K3xB507GEWsf0iu
-	 9nTw9u/KcpryHaV77RddFK9F8MW23A26QZHAiApKrZ5tFmn7a2v/AetOAhCxmmbgneMbV
-	 YTsSbmwCMjN25JLhBhcAeJg6G+9u9at9aZFCAmUcj2OpTEETAaUQBTQVRyOh1XovaHg8w
-	 OKFXlCBYcGuD5mZn9rs6/i8ckInswX3/qk8T8tmYDPRZrvYv/TjFp0ITLA1JC4ZxiHHd9
-	 xXUTkuwrKM3Y0smkBNUaAQztrku3DO4NeSAkB6kDruoNmx+xu8OTQyBKsS3N7R73AOw==
+	t=1797444307;
+	b=0+oyoGxGUpXaSfyMcbzVwuy1i1ykSjqTwQ74/SjE4raiCbJyzR/cfkPhf/tEg6lb2l0t
+	 nLZD7vrh/04xHq38g4Gx1vr9aQNyyuoGh6E6qWorsZDUKOtstw1B3/S0u6Qkuq5bUXY8o
+	 9kGz2z8O7QBEASW4OucZuaHEqKwmoebjIvDeIt+di9Mm2M/sXTSuosGjRyZVDXdRW60gs
+	 VlVB9P5OhmPX8itcOWY8LBtOOqXKG+BXZS5sztqV+UhrI654RrLjfzf83UhV7m6mzjeLJ
+	 8QMZArgV3DXSA2wt05KFa0sv6T/cRbEGhn8pYqR6G47DY6gyeYxFxhOC1OMQ3X+r+wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444307;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=yLgdBM0mc9CiBosAJZe5LcJOGBeIn+Q4sCB0cIOhKC4=;
-	b=ORSWD/m3KDu+LlLoumHFwtw6786zgj7Z0X5tNeVEt36DSlkqbgf0yGoeJLmxV7qfHobl
-	 awG9N47/ZfV4HRE+9VyKKHaazm0XDkfHs8qi9FyxE+iiq32JBi5GDNRFKSY7YIOcraqU1
-	 dkPeHyaeCo1TZB4FrWLl+HYrubHVVcrZ8tIUMYgIAI4UpIpEF5K7bki/yJHns/9lJHftE
-	 wqOJAdmW3CGSqSbNjf7eYjA2lqWEQLFiaOO+iXHA9/Qsto8cBozC0VhsemHoloPBZaXuJ
-	 XMv5SOFeJJ5hiAt52r5ZSVdNRirysEBMMSRxHK+FW9XXQROt/MMZlyTPp0cyDytXmMg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PtMrb3z84E/2WrHSaFtPD9+pgk6lN7xbAVd4AWFRIFU=;
+	b=pDYDD7UC2Y7HkZAjGZuZNag4lfKbMtmYaEJTi2rtS+1VSJ3wmZIHxLeAW0zXxo072XQ5
+	 vSeb0eLJ5wYhJ35vX1C9Mot5Wn4jnHdz6I3fpwEQQPhx7m/qMAvPsAa8u5dxYtpvmeQyW
+	 Cnp1AFTAcLek7HbDU096weLqf+/ylHucR0MJMTUYer5oCPxTSjwfrQqqh0UGS2VldwC9R
+	 RT0fum7IvErK4IF/lMDqa/7IDOdAo/XxX8lXJ0eRL7qHTogeY9PJTUyjy7LK/dS/bTOkI
+	 wl4ofJac3rz3ghhHkskI7pEgvVUbspYOkuNBhvp2NrSvBmFbdxfsnbI8agmHnkhAdNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4oTwI5H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v1M2QQT7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA53606A68E;
-	Wed, 16 Dec 2026 18:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4827E606A680;
+	Wed, 16 Dec 2026 18:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4oTwI5H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA33E1F00936;
-	Wed, 16 Dec 2026 18:05:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v1M2QQT7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 992241F00936;
+	Wed, 16 Dec 2026 18:05:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444304;
-	bh=yLgdBM0mc9CiBosAJZe5LcJOGBeIn+Q4sCB0cIOhKC4=;
+	s=korg; t=1797444307;
+	bh=PtMrb3z84E/2WrHSaFtPD9+pgk6lN7xbAVd4AWFRIFU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j4oTwI5HEpEZH4wn3yVW8biz79MVBaDBPaSGe7sdXTqBuTX7IdNw96XnK14P732Pa
-	 /ZQ0AaJQBgETrx6X4X5gL+LTpKjygeltR1Yu6RvKgXRWcFJA/lyzFZGWXKqDFqliW1
-	 O8FT2//IBCHT/qLmvfR1YG0/lHGp5ACYqLZ77Ayo=
+	b=v1M2QQT7S6pPaw1hVR1IME2DPJ2HuZBgP6Qfs3YRZy2HOCk/ZhQT5HXiyoWBGw91v
+	 OBw7wEYpo1T8UikuQE6RMmNY604UfEOUkd0w4j8As69h2Eaiz4qQC9HDNju0uejM8t
+	 xddNpyrs4daJ7ZwGOH0gnZ+VVhNFLoT3gQNsfVw8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	syzbot+8e498074a794999eb41c@syzkaller.appspotmail.com,
+	=?UTF-8?q?C=C3=A1ssio=20Gabriel?= <cassiogabrielcontato@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 065/540] tracing/probes: Zero out faulted dereferenced fields
-Date: Wed, 16 Dec 2026 15:45:22 +0100
-Message-ID: <20261216145247.930890041@linuxfoundation.org>
+Subject: [PATCH 6.1 039/540] ALSA: pcm: oss: Fix setup list UAF on proc write error
+Date: Wed, 16 Dec 2026 15:44:56 +0100
+Message-ID: <20261216145247.277986544@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,187 +64,91 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Steven Rostedt <rostedt@goodmis.org>
+From: Cássio Gabriel <cassiogabrielcontato@gmail.com>
 
-[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
+commit 4cc54bdd54b337e77115be5b55577d1c58608eae upstream.
 
-While looking at tasks global descriptor tables, I discovered the
-following anomaly:
+snd_pcm_oss_proc_write() links a newly allocated setup entry into the
+OSS setup list before duplicating the task name. If the task-name
+allocation fails, the error path frees the already linked entry and
+leaves setup_list pointing at freed memory.
 
-~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
+A later OSS device open can then walk the stale list entry in
+snd_pcm_oss_look_for_setup() and dereference freed memory.
 
-The above creates a tprobe on the sched_switch tracepoint and records the
-previous task_struct pointer, it's mm_struct and the pgd the mm_struct
-points to.
+Allocate the task name and initialize the setup entry before publishing
+the entry on setup_list. Also fetch the initial proc read iterator only
+after taking setup_mutex, so all setup_list traversal follows the same
+list lifetime rules.
 
-~# trace-cmd start -e tracepoints:sched
-
-            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
-          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
-     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
-
-The first event has is a user task that has both a valid mm_struct and a pgd.
-The second event is a kernel task where the mm_struct is NULL and so is the
-dereferenced pgd pointer.
-
-The third event is where things looked strange. The mm_struct is NULL but
-the dereferenced pgd has a value! That is: NULL->pgd produced something
-other than zero.
-
-The reason for this is that the probe_mem_read() and probe_mem_read_user()
-do not write to the destination on failure. The process_fetch_insn_bottom()
-loop does not check the return value of the dereference (as it is the last
-one), and does not update the event. That leaves the value for that failed
-field to be whatever was in the ring buffer at that time.
-
-Have both probe_mem_read() and probe_mem_read_user() set the destination to
-zero on failure to read the address.
-
-Now all pgd are zero when mm is zero.
-
-Also update the stage 2 of process_fetch_insn_bottom() to not return on
-fault but to just set the value to zero and also do not even bother
-dereferencing the address if the value is already zero. This allows the
-code to continue and fill in the zero into the memory location on the
-ring buffer.
-
-Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
-
-Cc: stable@vger.kernel.org
-Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-[ sashal: Replaced the upstream read and string-store wrappers with inline checks on a precomputed address in process_fetch_insn_bottom(). ]
+Reported-by: syzbot+8e498074a794999eb41c@syzkaller.appspotmail.com
+Closes: https://lore.kernel.org/all/6a1062b7.170a0220.35b2b7.0003.GAE@google.com
+Closes: https://syzkaller.appspot.com/bug?extid=8e498074a794999eb41c
+Fixes: 060d77b9c04a ("[ALSA] Fix / clean up PCM-OSS setup hooks")
+Signed-off-by: Cássio Gabriel <cassiogabrielcontato@gmail.com>
+Link: https://patch.msgid.link/20260522-alsa-pcm-oss-setup-uaf-v1-1-40bdcc4d17e8@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+[ adapted to 6.1.y: retain explicit setup_mutex lock and unlock ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
- 1 file changed, 30 insertions(+), 20 deletions(-)
+ sound/core/oss/pcm_oss.c | 21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
-index 5c6a3fd1bd163..978ba6038d42e 100644
---- a/kernel/trace/trace_probe_tmpl.h
-+++ b/kernel/trace/trace_probe_tmpl.h
-@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
- 		return -ENOMEM;
- 
- 	__dest = get_loc_data(dest, base);
--	len = sprint_symbol(namebuf, addr);
-+	/* Do not dereference NULL pointers */
-+	len = addr ? sprint_symbol(namebuf, addr) : -1;
- 	if (len < 0) {
- 		*(u32 *)dest = make_data_loc(0, __dest - base);
- 		return 0;
-@@ -118,41 +119,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 	struct fetch_insn *s3 = NULL;
- 	int total = 0, ret = 0, i = 0;
- 	u32 loc = 0;
--	unsigned long lval = val;
-+	unsigned long lval = val, addr;
- 
- stage2:
- 	/* 2nd stage: dereference memory if needed */
- 	do {
-+		/* Prevent dereferencing NULL val pointer */
-+		addr = val ? val + code->offset : 0;
- 		if (code->op == FETCH_OP_DEREF) {
- 			lval = val;
--			ret = probe_mem_read(&val, (void *)val + code->offset,
--					     sizeof(val));
-+			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
-+				val = 0;
- 		} else if (code->op == FETCH_OP_UDEREF) {
- 			lval = val;
--			ret = probe_mem_read_user(&val,
--				 (void *)val + code->offset, sizeof(val));
-+			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
-+				val = 0;
- 		} else
- 			break;
--		if (ret)
--			return ret;
- 		code++;
- 	} while (1);
- 
- 	s3 = code;
- stage3:
- 	/* 3rd stage: store value to buffer */
-+	addr = val ? val + code->offset : 0;
- 	if (unlikely(!dest)) {
- 		switch (code->op) {
- 		case FETCH_OP_ST_STRING:
--			ret = fetch_store_strlen(val + code->offset);
-+			ret = val ? fetch_store_strlen(addr) : 0;
- 			code++;
- 			goto array;
- 		case FETCH_OP_ST_USTRING:
--			ret = fetch_store_strlen_user(val + code->offset);
-+			ret = val ? fetch_store_strlen_user(addr) : 0;
- 			code++;
- 			goto array;
- 		case FETCH_OP_ST_SYMSTR:
--			ret = fetch_store_symstrlen(val + code->offset);
-+			ret = val ? fetch_store_symstrlen(addr) : 0;
- 			code++;
- 			goto array;
- 		default:
-@@ -165,22 +167,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 		fetch_store_raw(val, code, dest);
- 		break;
- 	case FETCH_OP_ST_MEM:
--		probe_mem_read(dest, (void *)val + code->offset, code->size);
-+		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
-+			memset(dest, 0, code->size);
- 		break;
- 	case FETCH_OP_ST_UMEM:
--		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
-+		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
-+			memset(dest, 0, code->size);
- 		break;
- 	case FETCH_OP_ST_STRING:
--		loc = *(u32 *)dest;
--		ret = fetch_store_string(val + code->offset, dest, base);
--		break;
- 	case FETCH_OP_ST_USTRING:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_string_user(val + code->offset, dest, base);
-+		if (!addr) {
-+			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
-+			ret = 0;
-+		} else if (code->op == FETCH_OP_ST_STRING) {
-+			ret = fetch_store_string(addr, dest, base);
-+		} else {
-+			ret = fetch_store_string_user(addr, dest, base);
-+		}
- 		break;
- 	case FETCH_OP_ST_SYMSTR:
- 		loc = *(u32 *)dest;
--		ret = fetch_store_symstring(val + code->offset, dest, base);
-+		ret = fetch_store_symstring(addr, dest, base);
- 		break;
- 	default:
- 		return -EILSEQ;
-@@ -204,11 +212,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
- 			if (s3->op != FETCH_OP_ST_STRING &&
- 			    s3->op != FETCH_OP_ST_USTRING) {
- 				dest += s3->size;
--				val += s3->size;
-+				/* Only update a non NULL val */
-+				if (val)
-+					val += s3->size;
- 				goto stage3;
+diff --git a/sound/core/oss/pcm_oss.c b/sound/core/oss/pcm_oss.c
+index 0d948e99b3354..159b111a11f13 100644
+--- a/sound/core/oss/pcm_oss.c
++++ b/sound/core/oss/pcm_oss.c
+@@ -2983,8 +2983,10 @@ static void snd_pcm_oss_proc_read(struct snd_info_entry *entry,
+ 				  struct snd_info_buffer *buffer)
+ {
+ 	struct snd_pcm_str *pstr = entry->private_data;
+-	struct snd_pcm_oss_setup *setup = pstr->oss.setup_list;
++	struct snd_pcm_oss_setup *setup;
++
+ 	mutex_lock(&pstr->oss.setup_mutex);
++	setup = pstr->oss.setup_list;
+ 	while (setup) {
+ 		snd_iprintf(buffer, "%s %u %u%s%s%s%s%s%s\n",
+ 			    setup->task_name,
+@@ -3072,6 +3074,14 @@ static void snd_pcm_oss_proc_write(struct snd_info_entry *entry,
+ 				mutex_unlock(&pstr->oss.setup_mutex);
+ 				return;
  			}
- 			code--;
--			val = lval + sizeof(char *);
-+			val = lval ? lval + sizeof(char *) : 0;
- 			if (dest) {
- 				dest += sizeof(u32);
- 				*(u32 *)dest = update_data_loc(loc, ret);
++			template.task_name = kstrdup(task_name, GFP_KERNEL);
++			if (!template.task_name) {
++				kfree(setup);
++				buffer->error = -ENOMEM;
++				mutex_unlock(&pstr->oss.setup_mutex);
++				return;
++			}
++			*setup = template;
+ 			if (pstr->oss.setup_list == NULL)
+ 				pstr->oss.setup_list = setup;
+ 			else {
+@@ -3079,13 +3089,8 @@ static void snd_pcm_oss_proc_write(struct snd_info_entry *entry,
+ 				     setup1->next; setup1 = setup1->next);
+ 				setup1->next = setup;
+ 			}
+-			template.task_name = kstrdup(task_name, GFP_KERNEL);
+-			if (! template.task_name) {
+-				kfree(setup);
+-				buffer->error = -ENOMEM;
+-				mutex_unlock(&pstr->oss.setup_mutex);
+-				return;
+-			}
++			mutex_unlock(&pstr->oss.setup_mutex);
++			continue;
+ 		}
+ 		*setup = template;
+ 		mutex_unlock(&pstr->oss.setup_mutex);
 -- 
 2.53.0
 
