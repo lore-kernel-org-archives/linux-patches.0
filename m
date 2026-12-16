@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444413;
-	b=V724dTN+HQiKjkGFoR0aoCm36HWNvTTBi2ov/OWGBUZjguKBltovQi72XrsaqT//U5M7
-	 4YD/USd8O6mqwIMeK7MuMSW0X1szdZwN0rjAV45gzuKtLmgBjNMGb3+CqUs68p/GKkQnv
-	 KVygD3Zd6H4W3e2Bdu9jpgHtFsfREjxDJNUfpmy/rIPmNdoet82BwKBHS3tjU649AD4Ed
-	 tA+c7Y/5U5s+YcG2oX5OUMBLgr/psG1fUoFkGnGerygtsP2I2j+60Rc67Bjc7I+60Gq+v
-	 zgN4960SSS7SuEQZPdW8XL3ULzNNe9AAib1oh3dQa3NCc/if9vYlnJm8gKlfitdoK+Q==
+	t=1797444416;
+	b=5FUfQALjZbkNZb2ZzEbURQUncYoypYKn1L1gmOK/1bGG6ohZ+xogOfR6SDOPLIMLfF0y
+	 wIFEGXAA5XFW8ZCeSgSq2CUntnpn+FoI5cklRgTVuPiV5wNB4rJPVVRu8l6oFGIgZsqlM
+	 fLTOjt5m3h5UTuX9n2MOn2zdnxeazcuO4P5B0z/1DGKH4+mssJPpiH6FwCq48d2g/LrE7
+	 SfUJnlpszGyQxqRpwam5V8u9uk8l5Zbc1jBrz8gmaLmm0wxULsNa+S+me7TayNbJQuy+E
+	 yItix2tDEC1d0pFmHUFKS0xrbs/eN+dAEQBNx512ej8/Y4hqUZNBwfYzS/QyqUgbMnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444416;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5sxebmFfuFlbR35Y3hG8MmJD7o/laJTcYXn3r0ja02c=;
-	b=akjABobvASmrkDas+Y8IWi/aBVWZx8170iBgpDgwn1EomX5TkSIi7V1uemJynGmwlMS0
-	 nGqSlYaauvAaQPZryEc9NCpI7Sszr3nZ7Q7BztGLVXmjf3qt9pj37EbIDPQQknDNslqU/
-	 oqflnJtRYqJ9PTnmzejzTPJgFxLO39ThgHiIY8u9jAydk8qCWe86g7jRWxyFNX9BE6syh
-	 NTCMAgcMZudM5kCNi8NJd2g2ywyUvwgX/L31l8kBlSGsM4N6aGeS5mf/X00KIogQ0Qg46
-	 IMDF1r2+3OdQ7HmhnnqdGeMnDETLrXljzUK5002QoBfAFU6wzkvoaEfn3gSOax6qqeA==
+	bh=zJprOPEaLbs3W0/p9KYwweqrz+sfJnrp0KzC4o4DerQ=;
+	b=sjgkno4Z4dEh4DL9ka6UQcl23ND3sNmzhWOL4/hsS8ESINYYjvwMblvyr2f2L1LYCIM3
+	 SJ9d1V6GiYWDCovmhqKXKsZSFUOdhS6+5SMGxAN9W8WFhANu+nY0YYrnooevposFlFiA6
+	 SLwGPm2ENskSPFkst7e2mbDKbxlxksXeG2Wc6hOek9a1q7m1XWT11NSI22Eut736GgZ33
+	 2+HuW/QK1xjWZX/90nCTB/UA1+zl6zjyp65Bts+O3W2bsHsCX0Qsyp21meM5+LxgozA3o
+	 k8NYYI47kbgnSSgNtSEwvlEF4aENbFreCwDig/otqaWl3C39fZEib4Y5Tg1O87x7V/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VXdWAD+S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wyyt09W/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94828606A32F;
-	Wed, 16 Dec 2026 18:06:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5746F606A6A1;
+	Wed, 16 Dec 2026 18:06:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VXdWAD+S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1EA21F00936;
-	Wed, 16 Dec 2026 18:06:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wyyt09W/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC43D1F00936;
+	Wed, 16 Dec 2026 18:06:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444413;
-	bh=5sxebmFfuFlbR35Y3hG8MmJD7o/laJTcYXn3r0ja02c=;
+	s=korg; t=1797444416;
+	bh=zJprOPEaLbs3W0/p9KYwweqrz+sfJnrp0KzC4o4DerQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VXdWAD+SbSDMdREi7HgoBJQ2V3jH5BUPHcBR1k4/RVNSNHzB7jfTk3UfLAEK8K7db
-	 r3c4xZ6sHafm+pocD7ipmHjT920B339b1HxilzvvTwyaooRjWvmAmHqP2Dk2xoUunt
-	 BGhehT3+WVrMZ8ISIx/pnlUm3j/CTZl1U9VYng1w=
+	b=wyyt09W/tRB38kyg2MZeEvZxdXj7sjWigWyYJQqjePaEDOjOvzTrrebdFw5icTVax
+	 vlejXUh1n34yylazm//7Wc+/E6ZUuc9aNHmjF1TiIdvi2xkFvYdPSI4KVEEGPEMOIK
+	 eJpX/3ju1zywZkcwx2q4s11MQyEBII/yeCrepGXE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ido Schimmel <idosch@nvidia.com>,
 	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ido Schimmel <idosch@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 100/540] ip6_gre: clear the optional GRE fields in ip6gre_header()
-Date: Wed, 16 Dec 2026 15:45:57 +0100
-Message-ID: <20261216145248.835988478@linuxfoundation.org>
+Subject: [PATCH 6.1 101/540] ip6_gre: return the full header length from ip6gre_header()
+Date: Wed, 16 Dec 2026 15:45:58 +0100
+Message-ID: <20261216145248.860095681@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,40 +71,70 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit aac2d3a2eb42e55f0e13e42c1d093600a1ef81d4 ]
+[ Upstream commit 52c4864252b005693930fad3b4596be78ccee930 ]
 
-ip6gre_header() pushes the outer IPv6 header and t->hlen bytes of GRE
-header, but fills in only the IPv6 header and the base GRE header. When
-the tunnel sends a checksum, a key or a sequence number, those fields
-keep whatever was in the skb's headroom, and a packet socket bound to
-the device copies them to user space.
+Since commit 76cc0d3282d4 ("ip6_gre: skb_push ipv6hdr before packing
+the header in ip6gre_header"), ip6gre_header() pushes the outer IPv6
+header and the GRE header, t->hlen + sizeof(struct ipv6hdr) bytes, but
+it still returns t->hlen. packet_snd() copies the user's payload at the
+offset dev_hard_header() returns, so an AF_PACKET SOCK_DGRAM send on an
+ip6gre device with header_ops (remote any) writes the payload over the
+outer IPv6 header and leaves the last 40 bytes of the packet
+uninitialized. A packet tap on the device then copies those bytes to
+user space:
 
-Clear the whole header before filling it in.
+  BUG: KMSAN: kernel-infoleak in _copy_to_iter (lib/iov_iter.c:197)
+   _copy_to_iter (lib/iov_iter.c:197)
+   __skb_datagram_iter (net/core/datagram.c:402)
+   packet_recvmsg (net/packet/af_packet.c:3573)
+   sock_recvmsg (net/socket.c:1176)
+   __sys_recvfrom (net/socket.c:2333)
+  Uninit was created at:
+   __alloc_skb (net/core/skbuff.c:716)
+   alloc_skb_with_frags (net/core/skbuff.c:6940)
+   sock_alloc_send_pskb (net/core/sock.c:3096)
+   packet_sendmsg (net/packet/af_packet.c:3023 af_packet.c:3209)
+  Bytes 68-107 of 108 are uninitialized
 
-Fixes: c12b395a4664 ("gre: Support GRE over IPv6")
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
+Return the length that was pushed, as ipgre_header() does. With the
+payload in place, the tap also shows that ip6gre_header() never sets
+payload_len, so set it as well.
+
+Fixes: 76cc0d3282d4 ("ip6_gre: skb_push ipv6hdr before packing the header in ip6gre_header")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/17e06d085fe6b995d91ebea6e46965820acfcb52.1795755931.git.kyuwoncho18@gmail.com
+Link: https://patch.msgid.link/d44228785f9c0173d8671caa36b9c551075e2c8c.1795755931.git.kyuwoncho18@gmail.com
 Reviewed-by: Ido Schimmel <idosch@nvidia.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_gre.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/ipv6/ip6_gre.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/net/ipv6/ip6_gre.c b/net/ipv6/ip6_gre.c
-index 73ec4641f2201..96e36f9e70014 100644
+index 96e36f9e70014..5f443a21a70db 100644
 --- a/net/ipv6/ip6_gre.c
 +++ b/net/ipv6/ip6_gre.c
-@@ -1409,6 +1409,7 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
- 		return -needed;
- 
- 	ipv6h = skb_push(skb, needed);
-+	memset(ipv6h, 0, needed);
+@@ -1413,6 +1413,7 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
  	ip6_flow_hdr(ipv6h, 0, ip6_make_flowlabel(dev_net(dev), skb,
  						  t->fl.u.ip6.flowlabel,
  						  true, &t->fl.u.ip6));
++	ipv6h->payload_len = htons(t->hlen + len);
+ 	ipv6h->hop_limit = t->parms.hop_limit;
+ 	ipv6h->nexthdr = NEXTHDR_GRE;
+ 	ipv6h->saddr = t->parms.laddr;
+@@ -1431,9 +1432,9 @@ static int ip6gre_header(struct sk_buff *skb, struct net_device *dev,
+ 	if (daddr)
+ 		memcpy(&ipv6h->daddr, daddr, sizeof(struct in6_addr));
+ 	if (!ipv6_addr_any(&ipv6h->daddr))
+-		return t->hlen;
++		return needed;
+ 
+-	return -t->hlen;
++	return -needed;
+ }
+ 
+ static const struct header_ops ip6gre_header_ops = {
 -- 
 2.53.0
 
