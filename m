@@ -1,52 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434785;
-	b=YNpVQvT4T6eeOTRTofKsct5V/yNCJ4VJZ5GLEoq2YBYyN9LNpdB7bTRU3nttLoNX4yC3
-	 FvVu2xKmrZ3lJ7CEpC44eDU6Kp4DsitwTl1mhgWugOPFqCUhjdTMk/yKdazBYPkc7ZThn
-	 yty8xnI7CYT9hNjE05zXGleqJOUhO2Hh1YXleTEN5VAXRc3w8SM8OWaT25efEJ0SmVmE+
-	 0nWedz1utGmzvOYgaN4LglAhdzIQzWZcS/xRFNPjZZmKbIG0DW3znl5tlghlpEAv9SwWt
-	 Kj1P/XU82l2fc0oRDGI9L0K0BEBW8wTJSuXP8yAD86kpnt1Vz/dEFLB49MW1hzh9rbw==
+	t=1797434788;
+	b=e31RXuogQuF+oU1I/rj2o9CWE4dobSZVTrtLrIcK4Y81fvxJpSbeQPgPUGUoMLX3o2mt
+	 RJiIfw3ZYbraWotsVKKTrk9+zphBPcmpEJcjgDcl/wddZpfRrNDUjKPLHIhz5d0SAc3OC
+	 5W2PRYT8wH1W4ZMkRjSb7b8CnktRD0p6U1yCcntJhuQe4IYR+fLSpudscNxyQLCwLdVV2
+	 0M+qgIA4w5Mi/whDTHYRWChHMVWQTZg1nU1wmKFTPlTcabBGjRKiolyVBn3sTjEtwosel
+	 SozzZP+C6tQKtF+nZUg4ThuU2YOGZuD3weVn7+XrKb10lOLbRj6WmcFKuREJJVzYtzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=x5KcJHn7TLYQorcQ2tbX5G4Y7AlJUQNus6lZJavWf8Q=;
-	b=08Xdul7uiQdOAfp2vmPYIIFDwHy9EElp05OwgCLzFCH3L41F3cR6nEZSnVnKPRnDy8l3
-	 0/Fn6oCcmYy0RZ6Rt6bayDpujI7MWkimHOtM3dK9ONCJeuS3hs+Ybm02cFBprtZjTFMYl
-	 QqkHgN6dplEA9wZnh1cn2z/oV718qSoIxckIG/iXihrZbDK0bH3d+osWVJzP854RnIln/
-	 afYlCL5OLJUrW6RjEaWq58Fl+91pE5EfGwtjey6yfArn3YIKS53EV7x/HBMd7fCDjyM1Q
-	 vY9huOqbG9xbs+8J98NuEBQvZjJ7ClA1DQIOVhmvIWn0nz95D2IqWL9MXLk+KeU39FA==
+	bh=OjcbdnprSpn5rVqC+Tw2274eUJPsECQZvpB7qgE4e+4=;
+	b=F9yf3zvBEL9Y/pxqT6vtrn9xaA/rXIwkF0M6Ob0PDHriH4rgMxyj9dV1M6LjUz3p8Zhg
+	 lnawQvsX3iivRgbsj8y+XlyTkGKNi7bTxCyEH7k4WjVCok0hSYE8YJ8Wj4EqKOp4i2YFq
+	 6ULl8eyNZbhWSo8UMds7NOHRNJnge9A2MFhPQpEGZe2O9oS2G6vjUI6nCYCDWzmdr79mi
+	 HrD8VJL07wkT3wnFBbTfE9dJ4JN7y0rdAWC1GwVg9Be5wOpCeHOdeUrMB1brAWo/jwg8b
+	 C+Steurd7Oo5W2toTFpuVRZJKKlGGf/n2Qzs3IAlGFtDxZ12KAIvAubboba6UUCZ/gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2tcx0Yo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ZZ/BtFr1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98F43606A31D;
-	Wed, 16 Dec 2026 15:26:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ABD2606A31D;
+	Wed, 16 Dec 2026 15:26:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2tcx0Yo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4FFC1F00936;
-	Wed, 16 Dec 2026 15:26:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZZ/BtFr1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 887ED1F00936;
+	Wed, 16 Dec 2026 15:26:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434785;
-	bh=x5KcJHn7TLYQorcQ2tbX5G4Y7AlJUQNus6lZJavWf8Q=;
+	s=korg; t=1797434788;
+	bh=OjcbdnprSpn5rVqC+Tw2274eUJPsECQZvpB7qgE4e+4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=C2tcx0YoaqMszlLmYXqyMKWipJyT5Qtv7a8V8m28OBvCgLpjiMsGrIMaOeIpOAoGe
-	 ijebh7FIwqRm0b+FniHr3rSqRidE5m15133CQRpl9mYcDrnIKFBtYXQhpCz66LYNv1
-	 GhWwiFPMfxx2zbHad/Vub2JqwHhAVAllPgV67VKM=
+	b=ZZ/BtFr1ECc1sbfsiAOgppku5K5e3+AGHHytLSjcgj+rZFKoyU8FEIjMngJdXqtxp
+	 5TxbFezvJgOw5hQHzg2yw0m0OCOo6TLaZUW7gTnbwOjRkkHVIuuYLb663zrLFe4GsN
+	 mI7sKZoC8g2CB9v802o1Azop65GwqSSzb2pylvcA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Masoud Aghasi <maghasi@disroot.org>,
-	Andrea Righi <arighi@nvidia.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 7.3 0451/1124] sched_ext: Fix unbounded format string reads in the bstr kfuncs
-Date: Wed, 16 Dec 2026 15:43:12 +0100
-Message-ID: <20261216145353.742607998@linuxfoundation.org>
+	Chris Down <chris@chrisdown.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Michal Hocko <mhocko@suse.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	elenchist <elenchist.dev@gmail.com>,
+	Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Muchun Song <muchun.song@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Zhan Xusheng <zhanxusheng1024@gmail.com>
+Subject: [PATCH 7.3 0469/1124] mm: memcontrol: dont lose track of exiting OOM victims
+Date: Wed, 16 Dec 2026 15:43:30 +0100
+Message-ID: <20261216145354.213162179@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,222 +77,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Righi <arighi@nvidia.com>
+From: Chris Down <chris@chrisdown.name>
 
-commit b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70 upstream.
+commit ff056011e9f7604683694c9c4a3daf102c785921 upstream.
 
-The bstr kfuncs pass their format string to bpf_bprintf_prepare() with a
-UINT_MAX length, but the verifier only checks that a single byte is
-readable. An unterminated format makes strnchr() scan past the end of
-the BPF object (overflowing the int parsing index past INT_MAX bytes),
-and a format in writable .data can change between bpf_bprintf_prepare()
-and bstr_printf(), which then interprets unvalidated arguments.
+When oom_evaluate_task() comes across a victim we've already killed, it
+backs off until the victim's mm has MMF_OOM_SKIP.  This gives the victim a
+chance to free some memory before we kill anything else.  However, since
+commit a72f73c4dd9b ("cgroup: Don't expose dead tasks in cgroup"),
+css_task_iter skips exiting tasks once signal->live reaches zero.  That
+happens before exit_mm(), so a single-threaded victim can disappear from
+the memcg scan while it still has all its memory.
 
-Fix this by snapshotting the format into a private kernel buffer with a
-bounded, fault-safe read and using only the snapshot for both steps.
-Formats of SCX_BSTR_FMT_LEN (1024) bytes or more, including the NUL, are
-rejected with -E2BIG. The buffer lives next to the existing output
-buffers in scx_exit_info and scx_bstr_buf, which already have a single
-user at any time, and nested scx_bpf_dump_bstr() calls from tracing
-programs on the dumping CPU are ignored so they can't replace the
-snapshot of the outer call.
+This can kill another process when the first kill would have been enough
+to recover, and we've seen it happen in production.  If the second victim
+is in a cgroup with memory.oom.group enabled, the extra kill can take down
+the whole workload.
 
-The bounded read may still go up to SCX_BSTR_FMT_LEN bytes past the BPF
-object, which is fine since loading struct_ops requires CAP_PERFMON.
-The kfunc prototypes are unchanged, so existing and newly built BPF
-schedulers keep working on both old and fixed kernels.
+In tests I used a 64 MiB memcg with swap disabled.  I started a process
+that faults in 44 MiB of anonymous memory, submits a 4 KiB direct AIO read
+to null_blk, and goes to sleep.  I set null_blk to take 10 seconds to
+complete the read so the victim would have to wait for it in exit_aio().
+Two seconds after starting the first process, I started a second one that
+tries to fault in 40 MiB.
 
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Reported-by: Masoud Aghasi <maghasi@disroot.org>
-Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+The 40 MiB allocation hits memory.max partway through and triggers an OOM
+kill.  The OOM killer picks the first process, which has more resident
+memory.  With the read still pending, the victim blocks in exit_aio()
+before it can tear down its address space.
+
+memory.events showed oom_kill 2 in three runs.  In one of them the first
+process hadn't submitted the read yet when it was killed.  The slow read
+just makes the window easier to hit.
+
+The cgroup iterator hides these tasks so that cgroup.procs doesn't show
+processes that waitpid() may already have reaped.  That's fine for
+cgroup.procs, but the OOM scan needs to see a victim even after its last
+thread has started exiting.  We already have CSS_TASK_ITER_WITH_DEAD for
+sched_ext, so use it for mem_cgroup_scan_tasks() as well.
+
+With this applied, OOM selection backs off while the first victim still
+has memory to free.  The 40 MiB allocation completes and memory.events
+shows oom_kill 1 in three test runs.
+
+Link: https://patch.msgid.link/avA1wXhTMs9eY2NF@chrisdown.name
+Fixes: a72f73c4dd9b ("cgroup: Don't expose dead tasks in cgroup")
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Tested-by: elenchist <elenchist.dev@gmail.com>
+  Link: https://lore.kernel.org/6B8E9261-3FF8-441B-8F47-7D35834A8D35@gmail.com
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Tejun Heo <tj@kernel.org>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- kernel/sched/ext/ext.c      |   68 +++++++++++++++++++++++++++++++++-----------
- kernel/sched/ext/internal.h |    4 ++
- kernel/sched/ext/types.h    |    1 
- 3 files changed, 57 insertions(+), 16 deletions(-)
 
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -209,6 +209,7 @@ static DEFINE_RAW_SPINLOCK(scx_dump_lock
- struct scx_dump_data {
- 	s32			cpu;
- 	bool			first;
-+	bool			busy;
- 	s32			cursor;
- 	struct seq_buf		*s;
- 	const char		*prefix;
-@@ -6684,6 +6685,7 @@ unlock:
- static void free_exit_info(struct scx_exit_info *ei)
- {
- 	kvfree(ei->dump);
-+	kfree(ei->fmt);
- 	kfree(ei->msg);
- 	kfree(ei->bt);
- 	kfree(ei);
-@@ -6700,9 +6702,10 @@ static struct scx_exit_info *alloc_exit_
- 	ei->exit_cpu = -1;
- 	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
- 	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
-+	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
- 	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
+ mm/memcontrol.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+---
+ mm/memcontrol.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+--- a/mm/memcontrol.c
++++ b/mm/memcontrol.c
+@@ -1423,7 +1423,13 @@ void mem_cgroup_scan_tasks(struct mem_cg
+ 		struct css_task_iter it;
+ 		struct task_struct *task;
  
--	if (!ei->bt || !ei->msg || !ei->dump) {
-+	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
- 		free_exit_info(ei);
- 		return NULL;
- 	}
-@@ -10449,14 +10452,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local
- 
- __bpf_kfunc_end_defs();
- 
--__printf(5, 0)
--static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
--			 size_t line_size, char *fmt, unsigned long long *data,
--			 u32 data__sz)
-+/*
-+ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
-+ * @dst to prepare and format the string.
-+ */
-+static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
-+{
-+	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
-+
-+	if (ret < 0)
-+		return ret;
-+	/* @size means truncated or NUL in the last byte, reject both */
-+	if (ret == size)
-+		return -E2BIG;
-+	return 0;
-+}
-+
-+static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
-+			 char *line_buf, size_t line_size, const char *fmt,
-+			 unsigned long long *data, u32 data__sz)
- {
- 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
- 	s32 ret;
- 
-+	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
-+	if (ret < 0) {
-+		scx_error(sch, "failed to read format string (%d)", ret);
-+		return ret;
-+	}
-+
- 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
- 	    (data__sz && !data)) {
- 		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
-@@ -10469,18 +10493,17 @@ static s32 __bstr_format(struct scx_sche
- 		return ret;
- 	}
- 
--	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
--				  &bprintf_data);
-+	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
-+				  data__sz / 8, &bprintf_data);
- 	if (ret < 0) {
- 		scx_error(sch, "format preparation failed (%d)", ret);
- 		return ret;
- 	}
- 
--	ret = bstr_printf(line_buf, line_size, fmt,
--			  bprintf_data.bin_args);
-+	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
- 	bpf_bprintf_cleanup(&bprintf_data);
- 	if (ret < 0) {
--		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
-+		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
- 		return ret;
- 	}
- 
-@@ -10511,8 +10534,8 @@ bool scx_exit_bstr(struct scx_sched *sch
- 	if (!scx_claim_exit(sch, kind))
- 		return false;
- 
--	ret = __bstr_format(fmt_blame, data_buf, ei->msg, SCX_EXIT_MSG_LEN,
--			    fmt, data, data__sz);
-+	ret = __bstr_format(fmt_blame, data_buf, ei->fmt, ei->msg,
-+			    SCX_EXIT_MSG_LEN, fmt, data, data__sz);
- 	if (ret < 0)
- 		scnprintf(ei->msg, SCX_EXIT_MSG_LEN,
- 			  "exit message formatting failed (%d)", ret);
-@@ -10606,20 +10629,30 @@ __bpf_kfunc void scx_bpf_dump_bstr(char
- 		return;
- 	}
- 
-+	/*
-+	 * A tracing program can call this on the dumping CPU in the middle of
-+	 * another invocation. Ignore nested calls, they would clobber the shared
-+	 * buffers of the outer one.
-+	 */
-+	if (READ_ONCE(dd->busy))
-+		return;
-+	WRITE_ONCE(dd->busy, true);
-+	barrier();
-+
- 	/* append the formatted string to the line buf */
--	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
-+	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
- 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
- 	if (ret < 0) {
- 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
--			      dd->prefix, fmt, data, data__sz, ret);
--		return;
-+			      dd->prefix, buf->fmt, data, data__sz, ret);
-+		goto out;
- 	}
- 
- 	dd->cursor += ret;
- 	dd->cursor = min_t(s32, dd->cursor, sizeof(buf->line));
- 
- 	if (!dd->cursor)
--		return;
-+		goto out;
- 
- 	/*
- 	 * If the line buf overflowed or ends in a newline, flush it into the
-@@ -10631,6 +10664,9 @@ __bpf_kfunc void scx_bpf_dump_bstr(char
- 	 */
- 	if (dd->cursor >= sizeof(buf->line) || buf->line[dd->cursor - 1] == '\n')
- 		ops_dump_flush();
-+out:
-+	barrier();
-+	WRITE_ONCE(dd->busy, false);
- }
- 
- /**
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -124,6 +124,9 @@ struct scx_exit_info {
- 	/* informational message */
- 	char			*msg;
- 
-+	/* snapshot of the BPF-supplied format string for @msg */
-+	char			*fmt;
-+
- 	/* debug dump */
- 	char			*dump;
- };
-@@ -2124,6 +2127,7 @@ struct scx_enable_cmd {
- /* string formatting from BPF */
- struct scx_bstr_buf {
- 	u64			data[MAX_BPRINTF_VARARGS];
-+	char			fmt[SCX_BSTR_FMT_LEN];
- 	char			line[SCX_EXIT_MSG_LEN];
- };
- 
---- a/kernel/sched/ext/types.h
-+++ b/kernel/sched/ext/types.h
-@@ -36,6 +36,7 @@ enum scx_consts {
- 
- 	SCX_EXIT_BT_LEN			= 64,
- 	SCX_EXIT_MSG_LEN		= 1024,
-+	SCX_BSTR_FMT_LEN		= 1024,
- 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
- 
- 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
+-		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS, &it);
++		/*
++		 * An OOM victim can start exiting well before its mm is
++		 * torn down. Keep it visible so oom_evaluate_task() can
++		 * back off while there's still memory to free.
++		 */
++		css_task_iter_start(&iter->css, CSS_TASK_ITER_PROCS |
++				    CSS_TASK_ITER_WITH_DEAD, &it);
+ 		while (!ret && (task = css_task_iter_next(&it))) {
+ 			ret = fn(task, arg);
+ 			/* Avoid potential softlockup warning */
 
 
