@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439582;
-	b=jDfTXbhJweeCE1yvbDI2ndljEAC8kEC00jldhN1b3C/kpfQrBcXeRoTcU0Kf1blKi50A
-	 UzeDbjx/UC1L+U+8k8n0jz24OY4AYS2eP5z7h8YESP/ToXDsh7KNPfup8+mw2PFsXUX0R
-	 ukfiftyepcb7PWwrmsc045aXsQ2ih4j1MljP5z5WzhxlUAvY0obvCESlYyDWsYwlr6D5U
-	 97DjIHiNvJUczSygfN5Hl0ztXS8QMzMp32qE7GyE3TuwqqQo0TP4BOXOuQ7Jfs6JUBEUJ
-	 j64RbcSLSClokv4zFBlSZkF8EB0uoEziqBuCrdkMYDr8vXhCAwy+M5aiOHoCgsM+xWw==
+	t=1797439584;
+	b=0AYX1tBdwdgYIVJ1ty9Xq6vcwLGhXg0utb+NG0TqSSrzAViGDCkrdAkL8sJqnS1JrDWa
+	 G0qebRYz/4irdhKhGO52JU90eWoFLmJ5FafsiaEkKYowgpELaxNaSkAo65lnhETYrNlAE
+	 wesHWhEnqbkxCMrBNP+Ne4XchuUCM39cBAWELQdNcCfR2bwTdLAytdSguHY3xb9uErLKE
+	 tvADe35oy5Ym2DjwDzvtCT4sG2XXOMCrRmkH4Bnsu3m1FDT9Ia+w0rsSEw43Cct2YVbq0
+	 wViqQVh/Lu051rsYRlCKXeU+YzFf6ffO4qsRAQitAw0j4IAjqQ1+heDPQYbDzp2LhwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439584;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fYxEheEw/a78zqQJ58zNf6oRYJDumnqhQI+IHnzIARQ=;
-	b=WxRAMIO8ejy3RMx3d+gCtSauVBaFcXi+utDmaiPC89rGv0RUsvf/PKhSNHq9A61EEWWM
-	 SCC+rGL+rQZa3SfZLUV5mvFFfz/A7Hb78G7zOHowcI1LxE6thvyEtsFCtvp6zg326Hyrr
-	 v9WueSdODl/c5Gr3/gSMQL43iOiw7SXg5uz/AUcDdqhf+sNkClh7QZF1Ms0m03bg8mR+z
-	 ibhtZB3deoBJatOaZ0Yzs3lFUaGwwQMPG8zFrFaVySSVxp3a5SdIQZS1yrQDoT5eHwaGb
-	 xYcLEbcEYJVz/Um/Ey7teC1oFvxKdG/oKt/FFuPwv/Kmnk6k17HuJJh62CsODiOLc4Q==
+	bh=fB8+17hONTb1n939wvtLaZ+5ROgtT0O6BpsF8kVnNFE=;
+	b=y5Svc9EH72MQEOQv07NfBtLH39E/e/cNr6csVm4YskJ9zWM643hKQ187DPH3mNwWu/pn
+	 8C+aS1xd3yevW7OUjnolku9OYW4oBMkNm955KkmocDDvT6ssHv8eGf4kRuBggcr2dHX34
+	 heVSi7Aid28HpZNA9TcdD/flX8xugsHCDW5z7V4xgqE/pQLjNqfgbBjJz94fBEbEhLbDs
+	 64DAfXFD4kcTOyvIul8/h11OdrD9SzNs2xKe/lz9JVvYACRonsxb8WVXvn8VLqsJx2fxl
+	 nJsILKPtdOV2n6nKi9C3NCJv9/2v3wX2AgBBzIQGQT1raFJia8Ecp2OJxso6P5iA7Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Qn/fas2n";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nzQ+UzQ/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36164606A327;
-	Wed, 16 Dec 2026 16:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D56BC606A31D;
+	Wed, 16 Dec 2026 16:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qn/fas2n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2E71F00936;
-	Wed, 16 Dec 2026 16:46:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nzQ+UzQ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A031F00936;
+	Wed, 16 Dec 2026 16:46:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439581;
-	bh=fYxEheEw/a78zqQJ58zNf6oRYJDumnqhQI+IHnzIARQ=;
+	s=korg; t=1797439584;
+	bh=fB8+17hONTb1n939wvtLaZ+5ROgtT0O6BpsF8kVnNFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qn/fas2nFVibYh0oub7nvhV9uFd0vkBhoxbgAaUGnxUzgSMvoxLUbLPq0vm3OtKDO
-	 SIIkmEELvDL7F6kHmuvnIuSOfqmjMzTL5oBZLBZXkO1WzToC4UtuDjZT+o2uL4RpPi
-	 XyoBIAIF9flBbFGyhSUdOGaJdORDSQUO4puz5VlI=
+	b=nzQ+UzQ/T8FgAcsxgzVog00mfjevTJYoOGgTDqUDowfXj/QWh8GPIwB8jJfPB7wPX
+	 XGj1WXthOPBoPYujqFj3K7OzY0tsArU8/cBEY1Nq1vPFcR5aM5xSfQXG5bU1EGqcRb
+	 Wi7yReYPFMeOLQc8gRVYMj04EtCMxQLYrBxiAV2w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Antoni Marzec <amarzec@outlook.com>,
+	Guo Zihao <guozh23@xiaopeng.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.18 747/986] Input: xpad - add 8BitDo Ultimate 3-mode PID 201b
-Date: Wed, 16 Dec 2026 15:50:06 +0100
-Message-ID: <20261216145346.818634499@linuxfoundation.org>
+Subject: [PATCH 6.18 748/986] Input: xen-kbdfront - bound the backend-supplied keycode
+Date: Wed, 16 Dec 2026 15:50:07 +0100
+Message-ID: <20261216145346.842630984@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,43 +67,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antoni Marzec <amarzec@outlook.com>
+From: Guo Zihao <guozh23@xiaopeng.com>
 
-commit 8d10f234c04e86a30d75ce3d965a6c339cb88dd4 upstream.
+commit 141bafd1ff19e080676accff7ece4ca8e91017b6 upstream.
 
-The 8BitDo Ultimate 3-mode Controller for Xbox presents USB ID
-2dc8:201b during normal 2.4 GHz operation.
+Keycodes arrive from the shared ring the backend writes:
 
-There is currently no device-specific entry for this PID, so xpad
-falls back to the "Generic X-Box pad" entry without MAP_SHARE_BUTTON.
-As a result, pressing the Share button produces no evdev event.
+	if (test_bit(key->keycode, info->ptr->keybit)) {
+		dev = info->ptr;
+	} else if (test_bit(key->keycode, info->kbd->keybit)) {
+		...
+	} else {
+		pr_warn("unhandled keycode 0x%x\n", key->keycode);
+		return;
+	}
 
-The receiver transiently enumerates as 2dc8:200f while the wireless
-connection is being established or has been lost. This PID already
-has a device-specific xpad entry with MAP_SHARE_BUTTON. Once the
-controller connects, the device re-enumerates as 2dc8:201b.
+The keycode is a plain u32 from the ring page, while the keybit
+bitmaps it is tested against are sized for the KEY_CNT keycode bits
+declared to the input core. A backend that sends a keycode at or
+above KEY_CNT makes test_bit() read past the bitmap to decide which
+device gets the event, and no keycode at or above KEY_MAX is a valid
+EV_KEY code in the first place.
 
-Add a device entry for 2dc8:201b with MAP_SHARE_BUTTON to expose the
-Share button during normal operation.
+Since the event sits in memory the backend keeps writing access to,
+the keycode must also be fetched exactly once: re-reading key->keycode
+after the bounds check would let a concurrent backend write feed an
+unchecked value to test_bit() and input_event(). Snapshot the keycode
+into a local variable with READ_ONCE() before validating it, and use
+the snapshot (as well as the already snapshotted pressed value)
+throughout.
 
-Signed-off-by: Antoni Marzec <amarzec@outlook.com>
-Link: https://patch.msgid.link/MI0P293MB04383ABCF65F9CF75E8C98C0BF572@MI0P293MB0438.ITAP293.PROD.OUTLOOK.COM
+Ignore keycodes the bitmaps cannot hold.
+
+Fixes: 4ee36dc08e5c ("xen pvfb: Para-virtual framebuffer, keyboard and pointer driver")
 Cc: stable@vger.kernel.org
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+Link: https://patch.msgid.link/20261106020217.48481-1-guozh23@xiaopeng.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/joystick/xpad.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/input/misc/xen-kbdfront.c |   16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
---- a/drivers/input/joystick/xpad.c
-+++ b/drivers/input/joystick/xpad.c
-@@ -418,6 +418,7 @@ static const struct xpad_device {
- 	{ 0x2dc8, 0x2000, "8BitDo Pro 2 Wired Controller fox Xbox", 0, XTYPE_XBOXONE },
- 	{ 0x2dc8, 0x200a, "8BitDo M30 Wired Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x2dc8, 0x200f, "8BitDo Ultimate 3-mode Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
-+	{ 0x2dc8, 0x201b, "8BitDo Ultimate 3-mode Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x2dc8, 0x201e, "8BitDo Pro 2 Wired Controller for Xbox", MAP_SHARE_BUTTON, XTYPE_XBOXONE },
- 	{ 0x2dc8, 0x3106, "8BitDo Ultimate Wireless / Pro 2 Wired Controller", 0, XTYPE_XBOX360 },
- 	{ 0x2dc8, 0x3109, "8BitDo Ultimate Wireless Bluetooth", 0, XTYPE_XBOX360 },
+--- a/drivers/input/misc/xen-kbdfront.c
++++ b/drivers/input/misc/xen-kbdfront.c
+@@ -91,22 +91,28 @@ static void xenkbd_handle_key_event(stru
+ {
+ 	struct input_dev *dev;
+ 	int value = key->pressed;
++	u32 keycode = READ_ONCE(key->keycode);
+ 
+-	if (test_bit(key->keycode, info->ptr->keybit)) {
++	if (keycode >= KEY_MAX) {
++		pr_warn("unhandled keycode 0x%x\n", keycode);
++		return;
++	}
++
++	if (test_bit(keycode, info->ptr->keybit)) {
+ 		dev = info->ptr;
+-	} else if (test_bit(key->keycode, info->kbd->keybit)) {
++	} else if (test_bit(keycode, info->kbd->keybit)) {
+ 		dev = info->kbd;
+-		if (key->pressed && test_bit(key->keycode, info->kbd->key))
++		if (value && test_bit(keycode, info->kbd->key))
+ 			value = 2; /* Mark as autorepeat */
+ 	} else {
+-		pr_warn("unhandled keycode 0x%x\n", key->keycode);
++		pr_warn("unhandled keycode 0x%x\n", keycode);
+ 		return;
+ 	}
+ 
+ 	if (unlikely(!dev))
+ 		return;
+ 
+-	input_event(dev, EV_KEY, key->keycode, value);
++	input_event(dev, EV_KEY, keycode, value);
+ 	input_sync(dev);
+ }
+ 
 
 
