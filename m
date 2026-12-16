@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444785;
-	b=AyRsdd3xHFCNI1UMqjiuIE/VK3NBCAZrWk9LWrY/hTjzy0AZfcvbs996WenHHQ+QH3JL
-	 813nN0BvMNu8ezVrhxNOw19YbGURgxHsF5W5OyJGAdZ6wD36dPd7oFQeqJrItpbGA7cyi
-	 mL6AtL3EpckU+KaqJzUVz5gLUHvsTwfnngzqhaXgWjRvKcZrFhNcO0ES/hohXluoObjLe
-	 /1cjY5W+1H8BtekC6LldWpm/D0MxUW162vSjNvygyeEWCx6A2s1FSIR7zEtgbIPNBAeAW
-	 3cu9/g19Sq9uSehHPZ8AZfFZlNw3cGvYFNK+pYe/c0vGiwrd4XOYje+uFHkvAKvV/kA==
+	t=1797444788;
+	b=yjhOAuViTpkDCuK7ZI/4ecjrEm4nW5lUwNSWW9+x73W+/gqBbfrjoc/ZwtsQHPyT7GY2
+	 rUbdjKArGTlrkU0pK7ZoWMOsXCvzkzLcjeFEn2dNKYOP4wZmCee+0B7mU16+qukKhJGRO
+	 J2pBFZSDKaHGMGXZDNAKSx+bosLx6Fq+dunCkxtcmN1pIP7/w74ve17vxw89ixg6MFiPH
+	 0z6LU4MpVl90UURoOtm3ON872NxrlIUvdXr8PaskCZFEphczkyGbey3U/OOvGCYPcbrQ/
+	 //4wpW4D2qoD1KakdhjeQ6AvK7N5R0kQRYuzv+a9qIgTdhyD4QULTn4eUjc6o8nkOyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444785;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444788;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=y7w77T5rOWBOxt5r+/CSIRdnUSAzGnuSkypnZqMiB9s=;
-	b=NnWS+r93MdgztCKP2wOp0KQjsokjkzZVCZSOR5alFitsbHZpDvHhdlc3G3MIRTh6c3Df
-	 bFM4R3KXwwawUd1SkGTC7Jyfa1VE74YKLBlyJDk62Hohj/aWnDvPDenhFGLWQj+phdpy+
-	 y19JqbfM3ip6lKruBp4JexOBAXtNIYtnLWjIQUKBeP4dEbs+jimLemA13zlVhBZg0xRRt
-	 wKb7X3GtiERwWWKsaCqeSlAnKufbge4y48WfNmrSwlVYG4piVck/Qpe93eQsgEYpPQbHU
-	 6ogpq/imo5HPpIujJsBdBpd8qFi/6GLNai1gzhJGjcpEmykfdP8T9i35bBP5gZ5A0gA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=CAn5GBtpgYB12Vr9uNo0Ogzg4xGE8HhrljWaXqtyYXM=;
+	b=awQG5H3gLlX50L2H/T5eX1ReZg6zG3MCKzPTquL7//MGYpDDq/y3YXtE+5XqDaefbYI3
+	 XYX1RhFjySCVx/J7qC4yv8+tC8wsVYeO7g3uKzHh80XhsgLjx1XvggfnME3VPrXi8Ke/R
+	 qk/jNBcKy3cH0KikVNKqU0e6jO81kIim+1Jk2fSMwdOTkLETcaUWp36x7Bj2FdV2FyzxV
+	 5ZDPSwx33GAO0ZEoG1+kwC+EZprnrQTuL6j30l2hHNeUOpf9hOL5lJOU4LcADG/VL+wYu
+	 cVmVCOMKWF2UbqjWdcUldBqsUk9vcl4zsvwLcquM6I+ACxVksI/jOBAXrGNJm1utY9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CkYU0hp+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JPGq+Aah;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A52AD606A332;
-	Wed, 16 Dec 2026 18:13:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79824606A32E;
+	Wed, 16 Dec 2026 18:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CkYU0hp+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1ECD1F00936;
-	Wed, 16 Dec 2026 18:13:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JPGq+Aah
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8B161F00936;
+	Wed, 16 Dec 2026 18:13:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444785;
-	bh=y7w77T5rOWBOxt5r+/CSIRdnUSAzGnuSkypnZqMiB9s=;
+	s=korg; t=1797444788;
+	bh=CAn5GBtpgYB12Vr9uNo0Ogzg4xGE8HhrljWaXqtyYXM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CkYU0hp+ayt3Wc1+8LS10ZWqEoRPqDvDYbUl/LXgKH6nQR5x2iIaiGinZ+HBZl3iz
-	 F8oLkT1Ch4rDx17VtDKHILIEeeX8w6KjxQs43zhgePLYCY1QS0UHIZGr8oMYw27DQa
-	 PzdDOI9x2KUSnA9ifJdty0yb5hL1iBsuLJTxdtx0=
+	b=JPGq+Aahr7c3XlM20A286Vqz6LdfdNvA4UdPYLhyiVzsVX58cqfT06QpLx04u59V5
+	 S6XeAQzDno5CS1AgIeADzXaKUvXnLPhV5AD5KQjqNZB77eYvlETXzrZwxUplhzaOXR
+	 ka0FzT+TikC2x+U2H1DMUWhUKwfmfQUXdc2huYXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+	=?UTF-8?q?Jens=20Emil=20Schulz=20=C3=98stergaard?= <jensemil.schulzostergaard@microchip.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 230/540] virtiofs: zero the reply region of the argument buffer
-Date: Wed, 16 Dec 2026 15:48:07 +0100
-Message-ID: <20261216145252.633671100@linuxfoundation.org>
+Subject: [PATCH 6.1 204/540] pinctrl: ocelot: use a raw spinlock for the GPIO regmap
+Date: Wed, 16 Dec 2026 15:47:41 +0100
+Message-ID: <20261216145251.833229690@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,83 +62,78 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
 
-[ Upstream commit 0d2eb896e634c5c843600780164a9fc0f0cedf72 ]
+[ Upstream commit 754c5f89ae2eafd6aabb4ef01917211faa0485ce ]
 
-copy_args_to_argbuf() allocates one buffer for the fixed in- and out-args
-and fills only the in-arg part.  The remainder is handed to the server as
-a device-writable buffer, and the server is under no obligation to write
-it: the used length it reports is its own claim and
-virtio_fs_verify_response() has nothing to cross-check it against.
+The irq_chip callbacks .irq_mask, .irq_unmask and .irq_ack access the
+GPIO regmap. genirq calls them with the raw spinlock irq_desc::lock
+held, for example from irq_startup() in __setup_irq(). The regmap is
+created with devm_regmap_init_mmio() and guarded by a spinlock_t, which
+is a sleeping lock on PREEMPT_RT and must not be taken under a raw
+spinlock.
 
-A reply that declares its full length without filling the buffer makes
-copy_args_from_argbuf() copy the uninitialized remainder to the caller,
-so a server that fails partway through writing a reply returns stale heap
-contents from e.g. fuse_statfs() or fuse_getxattr() instead of an error.
+Make the GPIO regmap use a raw spinlock. Its accesses are short MMIO
+reads and writes. The other regmaps of the driver are not used from the
+irq_chip callbacks and are left unchanged.
 
-Commit 5364d081125a ("virtiofs: validate fixed-output response length")
-covers the case where the declared length is short.  Zero the reply
-region so that the remaining case yields zeroes rather than whatever the
-allocator last held.  Only that region is zeroed; the in-arg part is
-overwritten by the copy below and the buffer can be as large as
-XATTR_SIZE_MAX.
+The issue was found with CONFIG_PROVE_RAW_LOCK_NESTING on a lan9668
+board (pcb8385), when a level low interrupt on one of its GPIOs is
+requested, and was seen on lan969x when a PHY interrupt on a GPIO is
+requested:
 
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-f0d6d4a3-f5df-4f72-ab09-802e5aab49a6
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+  =============================
+  [ BUG: Invalid wait context ]
+  -----------------------------
+  swapper/0/1 is trying to lock:
+  c3046c10 (pinctrl_ocelot:34:(config)->lock){....}-{3:3}, at: regmap_lock_spinlock+0xc/0x40
+  other info that might help us debug this:
+  context-{5:5}
+  locks held by swapper/0/1: 6, last CPU#0:
+   ...
+   #4: c3200b5c (request_class){+.+.}-{4:4}, at: __setup_irq+0x140/0x840
+   #5: c3200a7c (lock_class){....}-{2:2}, at: __setup_irq+0x168/0x840
+  stack backtrace:
+  ...
+   _raw_spin_lock_irqsave from regmap_lock_spinlock+0xc/0x40
+   regmap_lock_spinlock from regmap_read+0x2c/0x80
+   regmap_read from ocelot_irq_unmask_level+0x6c/0x240
+   ocelot_irq_unmask_level from irq_enable+0x38/0xc0
+   irq_enable from __irq_startup+0x70/0xc0
+   __irq_startup from irq_startup+0xb8/0x180
+   irq_startup from __setup_irq+0x4d0/0x840
+   __setup_irq from request_threaded_irq+0xbc/0x180
+   request_threaded_irq from devm_request_threaded_irq+0x70/0x140
+
+With the fix the report is gone on the lan9668 board.
+
+Fixes: c297561bc98a ("pinctrl: ocelot: Fix interrupt controller")
+Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/virtio_fs.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/pinctrl/pinctrl-ocelot.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index f5a56c92ca404..85546d09d71e7 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -511,15 +511,16 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 	unsigned int offset = 0;
- 	unsigned int num_in;
- 	unsigned int num_out;
--	unsigned int len;
-+	unsigned int in_len;
-+	unsigned int out_len;
- 	unsigned int i;
+diff --git a/drivers/pinctrl/pinctrl-ocelot.c b/drivers/pinctrl/pinctrl-ocelot.c
+index 1152a83b76541..d600e63908b90 100644
+--- a/drivers/pinctrl/pinctrl-ocelot.c
++++ b/drivers/pinctrl/pinctrl-ocelot.c
+@@ -2064,6 +2064,7 @@ static int ocelot_pinctrl_probe(struct platform_device *pdev)
+ 		.reg_bits = 32,
+ 		.val_bits = 32,
+ 		.reg_stride = 4,
++		.use_raw_spinlock = true,
+ 	};
  
- 	num_in = args->in_numargs - args->in_pages;
- 	num_out = args->out_numargs - args->out_pages;
--	len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args) +
--	      fuse_len_args(num_out, args->out_args);
-+	in_len = fuse_len_args(num_in, (struct fuse_arg *) args->in_args);
-+	out_len = fuse_len_args(num_out, args->out_args);
- 
--	req->argbuf = kmalloc(len, gfp);
-+	req->argbuf = kmalloc(in_len + out_len, gfp);
- 	if (!req->argbuf)
- 		return -ENOMEM;
- 
-@@ -530,6 +531,14 @@ static int copy_args_to_argbuf(struct fuse_req *req, gfp_t gfp)
- 		offset += args->in_args[i].size;
- 	}
- 
-+	/*
-+	 * The server is not required to fill the reply region and the length
-+	 * it reports in the used ring cannot confirm that it did.  Zero the
-+	 * region so that an unwritten reply yields zeroes rather than stale
-+	 * heap contents.
-+	 */
-+	memset(req->argbuf + in_len, 0, out_len);
-+
- 	return 0;
- }
- 
+ 	info = devm_kzalloc(dev, sizeof(*info), GFP_KERNEL);
 -- 
 2.53.0
 
