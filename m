@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440881;
-	b=z7yFx+He6m22r4Fer3mSmMw6rxareoj2BZxIIbyslMADKOSRFdKdopDlIlm5rcn3xbK8
-	 KWuGm7LyrPgwuS7fg+hidz8BqvQAGOTeyi33ZafFSWXHiMKfrfNV1R8RZk7m4XNb7R0b1
-	 MLP/Jm3OBWSk7C1i/5yu0q91eYa741UrhSjx0gvJ/8MGkjewyIWeGuT/V9rwhOXWsDjt/
-	 Gz2IvATn8BPJSK9HbznQ8XDvYKh0eOyZhPTf6wUQSOqt330IcJKgL7+BtE0GE1UcZ4eun
-	 yLc7ANMyA0hdxSGq2ZJbuFKdrDhwZk+8bEHW83GfzsqbubXxZ2FzxCDdJ5Ispm8d+qg==
+	t=1797440884;
+	b=J/jnn2PAqrXA9a9GtORQ0nWenSt8AbKPNS+dwNV75MTKYLVZbea13AmhndPjzDfRACrk
+	 auwjNn6tmppu14OZ4xgDkeSmojJMckvX/q/YqkriLItj7Zd1V28/SgwSc4SKahfJNry7v
+	 BQYUzZjBuj0Y41wY+LqXi2riw/MvWS9fhdwDyeK8wNASQhyEgIIzlLl2Iv4wH1T2WgOcW
+	 1oFG1t8Diy3k1Z4O36MuGTzK9jvjpQnBVJgpmBGv2Ic4K0ydylMxOKTb5P0QSqM/YvBGS
+	 Byxdbr7+VRw9walJi7iNMkXbGzlHHKz2hNJR90O5Cbg5rv6MHSRVwVCNzV+fAg9rWdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440884;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ow8jzLm7NnrmryxYEMyePZpgsrVmIvQyonya7KYx2oc=;
-	b=SomJe2Xvnx59E02sAmWwcHU6dih1EGs/Z0d6hotomqBvMmYbZvAhnvY+1htnPz0UK5R5
-	 ndJldKlyx49quXQjdpS1orR1zvV+vCTyTMyDK3WnE2cHu7usl6xq/Mx/VcatZ1Mbtmk9t
-	 YGP7IDkRV38ly69uvD35lB6jceWJ/l6TcSlySzHDcxdixT3KMrVfk34MHdA2yHhaIUy25
-	 zfwRBtBmIK4cKtsfTndaJmPmYFvumLR/AD7GKb542PL3CY38cjbDFMC37qEVVVD9oSC02
-	 jQm9wDEh3YTCPK/MNfHVep6VeKfBO3C8RgQLJ6X47hwxTjs1ePWkWAmGc3ToQ8wmYxQ==
+	bh=UGkQCZ+kCh2iBdq50nCd6pKTrT+iROttgbJ+u6JWb6M=;
+	b=Zw4VtPMxz78e2rcdeqwx77aDCbKEwkLG+yB2aVk/v7iJ8tlz37BVzzI/vi4RzrwaXQu4
+	 MyzO4nBCqLDS3Mkx7tbzScoGe5dsPS6YhKs8uBhGGXFeLeHFumDaLrmfYyIq60xJgHO6S
+	 9d2+dmoAGJPqH6CPe3t4Ob44KNtwzuV8FzFLyADC6s498SMuI/JDNgEknMDul5YZYP2Ec
+	 zX/f9tyJzg1sb+0dxqq9JaKknKotFqscH5uSdYkq1jjRp5JLrHnZ9bMspV//ufApzhaTQ
+	 yqlItgfXasDjSowJgJZiug4ZyZenGI9xeXO0bsVM6gyJVyM47o9Uh8LoDsKSMGPSm2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mxQN41t;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WoXXZNYY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A543606A322;
-	Wed, 16 Dec 2026 17:08:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C489606A31D;
+	Wed, 16 Dec 2026 17:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mxQN41t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB71D1F01562;
-	Wed, 16 Dec 2026 17:08:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WoXXZNYY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35A41F00936;
+	Wed, 16 Dec 2026 17:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440881;
-	bh=Ow8jzLm7NnrmryxYEMyePZpgsrVmIvQyonya7KYx2oc=;
+	s=korg; t=1797440884;
+	bh=UGkQCZ+kCh2iBdq50nCd6pKTrT+iROttgbJ+u6JWb6M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2mxQN41tm7ilwCwbCYf1nbnWFj07QkKdqviCiyS9SZSSsFxJSW/GSftxc2MxuH9cQ
-	 VVoVR2H96bXAax24ckglqyWJxOYN73kZhynRrGpdxhZKsu1iuMpbL6njODEm4Bzrnz
-	 J0HYo2TE91lvXizjaf30AjQUSWwmonVM7/XQmsYE=
+	b=WoXXZNYY79H+MgEMgYEUfWeP4SjKMQJB4QnFIkfHeFV1eRzPUWy/oN7aETA5Ovbta
+	 R+F7b31bpmHds4FO26rIcoQcp5xvv0ysvC0g6dSIfUW5cp03GnIrVeol+HkPQj2wDM
+	 PPnKby0N+PBxGKD+Ypg2j1Cy7r2VEEOzluvr8Xug=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Zhenwen Liang <zhenwenliang@google.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 188/747] fou: unclone skb before changing the outer header on receive
-Date: Wed, 16 Dec 2026 15:44:18 +0100
-Message-ID: <20261216145310.783618236@linuxfoundation.org>
+Subject: [PATCH 6.12 179/747] tracing: Order var_set against the variable value in tracing_map
+Date: Wed, 16 Dec 2026 15:44:09 +0100
+Message-ID: <20261216145310.525410935@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,58 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-[ Upstream commit 89ca1693647dd3118c4185a02044ec913a3e890b ]
+[ Upstream commit bde71e1d3d0548474616697e2dc1869451e4b48d ]
 
-fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
-payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
-holds a copy), that copy sees a wrong outer length.
+tracing_map_set_var() stores a variable's value and then sets its
+var_set flag; resolve_var_refs() tests the flag with
+tracing_map_var_set() and then reads the value. Nothing orders these
+accesses, so a histogram trigger on another CPU can see the flag set
+but read the old value (0 on a fresh element) and record a wrong
+user-visible value, such as a wrong latency. This needs two events
+with the same key on different CPUs that are not otherwise ordered,
+so it should be rare.
 
-Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
-guehdr afterwards in gue_udp_recv().
+Set the flag with smp_store_release(), test it with smp_load_acquire(),
+and use WRITE_ONCE() for the clear in tracing_map_read_var_once().
 
-Found by code review. Tested in a KVM guest with FOU and GUE over IPv4
-and IPv6 while an AF_PACKET socket holds the received frames: the outer
-length it reads is no longer modified.
+The problem was found, and this patch prepared, with the help of a
+formal analysis tool we are developing that uses AI assistance; I have
+reviewed the analysis and the patch.
 
-Fixes: 23461551c006 ("fou: Support for foo-over-udp RX path")
-Fixes: 37dd0247797b ("gue: Receive side for Generic UDP Encapsulation")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Link: https://patch.msgid.link/20261205132441.3471472-1-zhenwenliang@google.com
+Fixes: 2734b629525a ("tracing: Add per-element variable support to tracing_map")
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/fou_core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/trace/tracing_map.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
-index f4c012ad79d3f..0ecdda549b24a 100644
---- a/net/ipv4/fou_core.c
-+++ b/net/ipv4/fou_core.c
-@@ -55,6 +55,9 @@ static inline struct fou *fou_from_sock(struct sock *sk)
- 
- static int fou_recv_pull(struct sk_buff *skb, struct fou *fou, size_t len)
+diff --git a/kernel/trace/tracing_map.c b/kernel/trace/tracing_map.c
+index 0e5b3ea499366..17053ebafe2cc 100644
+--- a/kernel/trace/tracing_map.c
++++ b/kernel/trace/tracing_map.c
+@@ -71,7 +71,8 @@ u64 tracing_map_read_sum(struct tracing_map_elt *elt, unsigned int i)
+ void tracing_map_set_var(struct tracing_map_elt *elt, unsigned int i, u64 n)
  {
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
- 	/* Remove 'len' bytes from the packet (UDP header and
- 	 * FOU header if present).
- 	 */
-@@ -177,6 +180,12 @@ static int gue_udp_recv(struct sock *sk, struct sk_buff *skb)
- 	if (validate_gue_flags(guehdr, optlen))
- 		goto drop;
+ 	atomic64_set(&elt->vars[i], n);
+-	elt->var_set[i] = true;
++	/* Pairs with smp_load_acquire() in tracing_map_var_set() */
++	smp_store_release(&elt->var_set[i], true);
+ }
  
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		goto drop;
-+
-+	/* guehdr may change after unclone */
-+	guehdr = (struct guehdr *)&udp_hdr(skb)[1];
-+
- 	hdrlen = sizeof(struct guehdr) + optlen;
+ /**
+@@ -85,7 +86,8 @@ void tracing_map_set_var(struct tracing_map_elt *elt, unsigned int i, u64 n)
+  */
+ bool tracing_map_var_set(struct tracing_map_elt *elt, unsigned int i)
+ {
+-	return elt->var_set[i];
++	/* Pairs with smp_store_release() in tracing_map_set_var() */
++	return smp_load_acquire(&elt->var_set[i]);
+ }
  
- 	if (fou->family == AF_INET)
+ /**
+@@ -121,7 +123,7 @@ u64 tracing_map_read_var(struct tracing_map_elt *elt, unsigned int i)
+  */
+ u64 tracing_map_read_var_once(struct tracing_map_elt *elt, unsigned int i)
+ {
+-	elt->var_set[i] = false;
++	WRITE_ONCE(elt->var_set[i], false);
+ 	return (u64)atomic64_read(&elt->vars[i]);
+ }
+ 
 -- 
 2.53.0
 
