@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443718;
-	b=oheebf24ZzhtgNf9C1E+dWCaDuYtAebU7V9yNUAQR+ZpQZsF9GQaw62p/df0k5cp0+gc
-	 dTQoRkZi710f2xX82ac0/l6l6u8AoqAqE2cwwL26suMKdxlhlOpFULELvcetBaOo5wu2d
-	 E1L5tqCjw0+Z+2nFwN52aHIQmvVyLOFjdBX3jFBUQnKAtF05kqSO/LpJ57QnckddCdTkY
-	 YgY7U/XVpdPbxWgsZMv9zsx3KKwpCvFbu5V0CgIp+6imcSJNp9ug3NJHjJ5xQC2zj/GH2
-	 Z22Rn4+DJ9wRbo8DpyMS4sbLISfdn7HDSn+z8yUSU0VzKu9z0cThIobx3RPHgjVkIrw==
+	t=1797443721;
+	b=cL/xje8SmZlFk+iEOkl4KIaOInL2A8xhQuAjPf+ivhMk+UuoT/yQW87h802NGfo5hvWd
+	 IsjmrGJpjy8jDI0bpfwIusHyIhQFgzbh4mjwz2U/AKAcFynFwn07gta4ipIT6WmP4jiGX
+	 qlSRpI8zAaB9pLUzgr4TCqcSc7nHKfkp6oWU/F6OJDWWy4aDgHotNi+lD8aBHh0EwHdN6
+	 LpgZwZwTOwBVORZuRt11kI1pNZ8/d7aenwBXznUNMrJFh7zrAhMKr8hBxZ7uGbaPlnTXf
+	 mlhHmJLXCwaWn3rgZFOWBe6ZMGRp1FeA4AuIr5BUW4Vr5Ic6qzcaQ/bGhSXYY49gV+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443721;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BkC3rYptXG23p84OaFcJxIceMRANZQT1l5qsGl5KyQ4=;
-	b=nu9h/AX2ISLFPoMCFhv8ZyFe0bTGtCTx9hAdz9H5rSHHRNtdomnuJvAuxYkOkLiJ8plj
-	 MXotw+WBK3nYvjhyYDYly7P+WFGNuDVyS9nS79mvyxqlrl6YPQqSxgjLLU6ljfoJikRp1
-	 +sgCjv0KX6XnnEr7aY41mU6ad7EKU5lJehdrAcQx59Rf0nIibIwollnXFyKFYHYCHcVIJ
-	 iLe44Ibzve0HWuCMmyo9/OzdkuFwKCezLSyv2xJ4eD/3tu667zdf0CAHyIAVDILS0LTva
-	 qKd8mpBJGg7RC0b68K0HYg2nuV0pgMRR4WujW1I3Zen1J+6VWgViOhmYGwDDyomvLaQ==
+	bh=cbC+QrkwZz5HQV0ME1uJ+duklzHGjI+/TXaSEDhk1Uk=;
+	b=wP6fo0UQA+pJdggtgZf8+9XediwKmc02L/LNu/NGxBge/Ih089I3cLJX4IUnM0QaBH8m
+	 ExXqlhJDBIVW681NwNyA26wy1sEiz49AailevHV7uwH2GPO9wUGT2aU7PT3zkOH0JTTpY
+	 9Nkk+sOStSUfgWUX+iJO4d7QoP/q6PaqqgVis2GA4HexfwbdCAgvF8ACMGdzshwoj+Mau
+	 fMOFvzAiY5VLS4k2auH/2XkFmkxKfhZp4eJkeCpfOt8rInWIh8QE+hQfUgfm/T/G8zQQH
+	 wb+s6/CytVfkNS1XURNYLreUjLp2UfBIdvgUEr74+jfpkSo/VAVq4R7ITZBvRSoDOaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OzA56fhE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMO1SDGI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42FD606A33F;
-	Wed, 16 Dec 2026 17:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938BD606A332;
+	Wed, 16 Dec 2026 17:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OzA56fhE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B501F0156B;
-	Wed, 16 Dec 2026 17:55:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sMO1SDGI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E919D1F01565;
+	Wed, 16 Dec 2026 17:55:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443718;
-	bh=BkC3rYptXG23p84OaFcJxIceMRANZQT1l5qsGl5KyQ4=;
+	s=korg; t=1797443721;
+	bh=cbC+QrkwZz5HQV0ME1uJ+duklzHGjI+/TXaSEDhk1Uk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OzA56fhEmsX8VUkYZetvt55r7XXP9irOz21xZda1/sGkTdnhxenh2TFYPXB2M8XOl
-	 wS8yOTy47Dphol6RL3bBkKJkth8qGB0oIITMDBS6nf0ZdMo7mg8G+kwe2Wipk5ALQ2
-	 JXM6pKathmkgBT0EHUxPo0bb26RFfG4S07fjSkwA=
+	b=sMO1SDGIVk5gW0+N/Auo/gkqVemD+vQ7U5nDtW356IBzJPEhENmZN10xM85rF4Xlv
+	 ND64By1yoQhi1KKD4MjJzoXd3wLWty/ZITxOzCJ6zde6vqGNV98KsrNdeHNRZ3NP5t
+	 A0TEKAZX4K9uXBfI7XEP/XWD+Aq+Gozr81DHdgTQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Haowen Bai <calvin.bai@ugreen.com>
-Subject: [PATCH 6.6 448/631] usb: pci-quirks: abort xHCI handoff if MMIO is inaccessible
-Date: Wed, 16 Dec 2026 15:50:24 +0100
-Message-ID: <20261216145305.951345018@linuxfoundation.org>
+	Miao Li <limiao@kylinos.cn>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.6 449/631] usb: quirks: Add DELAY_INIT quirk for Kingston DataTraveler 3.0
+Date: Wed, 16 Dec 2026 15:50:25 +0100
+Message-ID: <20261216145305.980344426@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,127 +67,35 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haowen Bai <calvin.bai@ugreen.com>
+From: Miao Li <limiao@kylinos.cn>
 
-commit 187b32cd9db4d514b3062ac6647c105ef6a12d15 upstream.
+commit 5bb5661e5317decdefc728431c2d46d1924a8ef8 upstream.
 
-The xHCI early handoff quirk polls the BIOS ownership, CNR, and HALT bits
-with readl_poll_timeout_atomic(). Unlike xhci_handshake(), handshake()
-does not treat an all-ones read as an inaccessible controller.
+The Kingston DataTraveler 3.0 flash drive fails to initialize randomly
+during reboot stress tests on the Huawei HiSilicon platform.
+Adding the USB_QUIRK_DELAY_INIT quirk resolves the initialization failure,
+this has been verified to survive over 1000 reboot cycles without error.
 
-If the controller becomes inaccessible, readl() can return U32_MAX. The CNR
-bit then never clears, and the atomic poll keeps retrying. The atomic poll
-budget is decremented using the requested delay and loop iterations, but
-not the time spent in readl(). Slow failed MMIO reads can therefore keep
-the PCI hotplug thread spinning far beyond the nominal timeout and trigger
-a soft lockup. The 26-second value in the first warning is the watchdog
-threshold, not the handshake timeout; repeated warnings showed the thread
-still stuck up to 260 seconds before a controlled reboot, leaving the
-system unavailable to normal management. Comparing the watchdog timestamps
-with the RBP loop counter in the dumps (about 1,372 iterations in 26 s and
-15,638 in 260 s) implies roughly 16-19 ms per polling iteration, despite
-configured 10 us delay; these values are inferred, not direct measurements
-of an individual readl().
-
-Return -ENODEV when the polled register reads U32_MAX and stop the handoff
-before issuing further accesses. This prevents an inaccessible xHCI from
-keeping the PCI hotplug thread busy and making the system unavailable. An
-eGPU may still fail to enumerate, but that failure must remain controlled
-rather than causing a kernel Soft Lockup and taking down SSH or desktop
-management. The existing timeout behavior for non-all-ones reads is
-preserved, matching xhci_handshake().
-
-A Thunderbolt-attached AMD Radeon Pro W5700 in a Razer Core X enclosure
-reproduced this on an x86_64 UGREEN DXP8800 Plus with an Intel Core
-i5-1235U. The GPU's xHCI function 0000:06:00.2 (1002:7316) triggered
-the soft lockup in irq/123-pciehp; the register dump contained
-RAX=U32_MAX:
-
-  watchdog: BUG: soft lockup - CPU#6 stuck for 26s! [irq/123-pciehp:139]
-  RIP: 0010:quirk_usb_early_handoff+0x552/0x7e0
-  register state: RAX=00000000ffffffff
-
-The call trace was:
-
-  pci_do_fixups
-  pci_bus_add_device
-  pci_bus_add_devices
-  pciehp_configure_device
-  pciehp_handle_presence_or_link_change
-  pciehp_ist
-  irq_thread_fn
-
-The failure reproduced on two hot-plug attempts and did not occur when the
-enclosure was connected before boot.
-
-Fixes: 66d4eadd8d06 ("USB: xhci: BIOS handoff and HW initialization.")
+Signed-off-by: Miao Li <limiao@kylinos.cn>
 Cc: stable <stable@kernel.org>
-Acked-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Signed-off-by: Haowen Bai <calvin.bai@ugreen.com>
-Link: https://patch.msgid.link/02C44DCEA968C75D+20260914022743.30852-1-calvin.bai@ugreen.com
+Link: https://patch.msgid.link/20260728020500.94492-1-limiao870622@163.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/pci-quirks.c |   22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ drivers/usb/core/quirks.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/host/pci-quirks.c
-+++ b/drivers/usb/host/pci-quirks.c
-@@ -1014,15 +1014,22 @@ static void quirk_usb_disable_ehci(struc
-  * Returns 0 when the mask bits have the value done.
-  * Returns -ETIMEDOUT if this condition is not true after
-  * wait_usec microseconds have passed.
-+ * Returns -ENODEV if the register reads as all-ones (hardware removed).
-  */
- static int handshake(void __iomem *ptr, u32 mask, u32 done,
- 		int wait_usec, int delay_usec)
- {
- 	u32	result;
-+	int	ret;
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -424,7 +424,8 @@ static const struct usb_device_id usb_qu
+ 			USB_QUIRK_CONFIG_INTF_STRINGS },
  
--	return readl_poll_timeout_atomic(ptr, result,
--					 ((result & mask) == done),
--					 delay_usec, wait_usec);
-+	ret = readl_poll_timeout_atomic(ptr, result,
-+					(result & mask) == done ||
-+					PCI_POSSIBLE_ERROR(result),
-+					delay_usec, wait_usec);
-+	if (PCI_POSSIBLE_ERROR(result))
-+		return -ENODEV;
-+
-+	return ret;
- }
+ 	/* Kingston DataTraveler 3.0 */
+-	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM },
++	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM |
++			USB_QUIRK_DELAY_INIT },
  
- /*
-@@ -1193,6 +1200,9 @@ static void quirk_usb_handoff_xhci(struc
- 		timeout = handshake(base + ext_cap_offset, XHCI_HC_BIOS_OWNED,
- 				0, 1000000, 10);
- 
-+		if (timeout == -ENODEV)
-+			goto iounmap;
-+
- 		/* Assume a buggy BIOS and take HC ownership anyway */
- 		if (timeout) {
- 			dev_warn(&pdev->dev,
-@@ -1223,6 +1233,9 @@ hc_init:
- 	 */
- 	timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_CNR, 0,
- 			5000000, 10);
-+	if (timeout == -ENODEV)
-+		goto iounmap;
-+
- 	/* Assume a buggy HC and start HC initialization anyway */
- 	if (timeout) {
- 		val = readl(op_reg_base + XHCI_STS_OFFSET);
-@@ -1239,6 +1252,9 @@ hc_init:
- 	/* Wait for the HC to halt - poll every 125 usec (one microframe). */
- 	timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_HALT, 1,
- 			XHCI_MAX_HALT_USEC, 125);
-+	if (timeout == -ENODEV)
-+		goto iounmap;
-+
- 	if (timeout) {
- 		val = readl(op_reg_base + XHCI_STS_OFFSET);
- 		dev_warn(&pdev->dev,
+ 	/* NVIDIA Jetson devices in Force Recovery mode */
+ 	{ USB_DEVICE(0x0955, 0x7018), .driver_info = USB_QUIRK_RESET_RESUME },
 
 
