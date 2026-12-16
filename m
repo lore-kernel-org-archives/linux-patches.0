@@ -1,72 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434686;
-	b=pCqoXKaOu8qTHRL6M9z10JnKt4JiS8ZzRalKlTBwsxrMlDtUisU2+uXow/dz7nQh8Slq
-	 rWmyty9tvGq9MdZF9TGzwJ06bdVc97l7B8VInj2yBpqZlGJfcMDc7H+1P0PkpwsqvSoHr
-	 tCI+4EATtd/8zVA16ljmfNeo/J+GCAj9oXJ4XHsfNma4x9bNko86O1wkY5bUo1KaOD9OF
-	 4peck/pKhgIXqH6UqI6BZM38FPZ5Dp6dJ6C1fg8o64cTkcB/pN4EJn74qGiJFTG0garT2
-	 KKkucpLs6mqa771dyxMvo/x3LGHcuLNaue0oUGfa8JB6L2RAziBqihPQcmV0/68yV2Q==
+	t=1797434687;
+	b=qX6ckPK5SBIW5FeKvO3rxxyd34ZohJ8D+MhMykMeJ6hkwLyyePnC7jOBQWVUDjYQUj8f
+	 aEbJPE/P8Uno+TDHlvYV59To46vc63Qh8CzN89so2ResvVtJMNaFhroKAk4323wdWAUw7
+	 h/vHJif8P/dgpxNb6x4WLctNi9u3p95h5zMRmLdKhbTB3cwTd14zlYKf2O2UoHoixwMFT
+	 ikIgCUXbW8WbJU8M66cTTNmqTAT6xa+a5WmUFOIR23u4sMBWPG87R1yE489hs+CZjI/WG
+	 WTqoLuRp5xqxjhnQmyym9KkIfqaYa1FpwW0baXpkYLesoA597URIN3MplXvPGLgBO2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434687;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SObkicAcYN1zBub4FTwwph+LS0G0yqq81DljG2tF8eI=;
-	b=APCfQIHrTW/Sum2cz81+eewa29WrVE3KtML2mSstX+xJ3a9JfcNnS5cOz47pG0uDl06D
-	 GQcz04AFu5NxLtfYnM7Du5ZaK5DFNVa2f8fRmPNgFBHbKQwHTVfb7lj9i7FDjR7GIbfpu
-	 aKUxbdXjqotuite3VHc3LxR3BOoN7mp1IdxAZYdQL1NnV7s/pSHMdISac+D8Q2pohcHnz
-	 j5sjZMXuIuQ3kHN/U3onuItlJXp58pVEzIOkl9XccICqGffpmoIBlrm+BQLLyeC/bRRP+
-	 NvUQ0haqcmRRZTf+NsdhKZ18PR1QVLBti6Dc3wrrgJGrto/Wf8WfoOHzj+pmAsYnJnw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5oN7uO7Hutl/B6I9fFUJSa8w52/aT/2QdZ6TM+V0iyY=;
+	b=XX8x9F/o8bE3a6VBYggqF6CmUkQhzLrQA6MijR8UmfZyZx9tNAlyNzNSrW9w+MSK3dJX
+	 SBY95rz6SIZJCKD/+PtTW6/vBW3QfSYtPstg+4fz/ic8BZeh34i4O+fon9HMgPEh2ix6Z
+	 f3bEb0ovssoqxA4O52hpZlzHWFxwsSqHL3WxbISqXX0cy1GVqTLizRw7fp+uKl18jtA5L
+	 ysYkZceOBNqsdoAL+vRhJt/19sF8/YJOZs3HEPwkJnYVn7/dxG177DS1b50t+nruobWEi
+	 xe0HnmtV4msCdDOcnJd34/9uTHMqPxVSkc3BIZLQMisBf9NaI232idcfvxpp1pmRISg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ0INw05;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UnbXaL3X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC81A606A33A;
-	Wed, 16 Dec 2026 15:24:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C70606A683;
+	Wed, 16 Dec 2026 15:24:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CZ0INw05
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C94911F00936;
-	Wed, 16 Dec 2026 15:24:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434686;
-	bh=SObkicAcYN1zBub4FTwwph+LS0G0yqq81DljG2tF8eI=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UnbXaL3X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5A0A1F00936;
+	Wed, 16 Dec 2026 15:24:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797434687;
+	bh=5oN7uO7Hutl/B6I9fFUJSa8w52/aT/2QdZ6TM+V0iyY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CZ0INw052ruWFAK3fuYSF4atL63bbZZu/7KSPkFeXbAcd1ukwSb/VE219ps2rGZaE
-	 UJISlWZ1q+OaOv6gaXCdWYz7LHLaCOVRAStKeIyG819Pt1HHQ0nLs3NqNB7kpY6uRk
-	 rSFdKbg4NG8J3NHekisslPmD42OT/Zp+RjLwdscZ0SmflHZU4DkfnmlZY+iu0CwtrN
-	 nOSx/6M5LHaBoBFZbCMw81HSFlTbc2JR0XRh00cj4MTeGjsirVDfuT/YgqhaHR29bj
-	 TbCRwr/9bgsUt8UPUp3PdBxIMtd6GlYpD+eGu7gQW8KXpuyV1kS6gwzsAjtGJThSwt
-	 6Y3JbEg3NU9Sg==
-From: SJ Park <sj@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
+	b=UnbXaL3XMpuocaT88Ya+6HQLct/euMivtqQ0QPloXg+p+LrUV1KNcAXnYsXys/d/M
+	 loHW7mRxF+N5XAy8gROyEU0nifQWNQ6jrnb/CUmMtYKVCcxaIc58XR6tS6C1SvG9F2
+	 0krUM81s4XXbTtgTw3UhcqLWoqkfuZRFmmoQcOcU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-Date: Wed, 16 Dec 2026 07:24:38 -0800
-Message-ID: <20261216152439.120128-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: 
+	Zhang Yi <yi.zhang@huawei.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0433/1124] ext4: add inode to orphan list before extent conversion
+Date: Wed, 16 Dec 2026 15:42:54 +0100
+Message-ID: <20261216145353.268509026@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -78,21 +65,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 15:37:39 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-> This is the start of the stable review cycle for the 6.18.69 release.
-> There are 986 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+------------------
 
-This rc kernel passes DAMON functionality test [1] on my test machine.
+From: Zhang Yi <yi.zhang@huawei.com>
 
-Tested-by: SJ Park <sj@kernel.org>
+commit 390d69dd5c82e402882d690754a72a3e898b701b upstream.
 
-[1] https://github.com/damonitor/damon-tests/tree/next/corr
+ext4_alloc_file_blocks() zeroes the blocks it has just allocated and
+converts their unwritten extents in a handle started with
+ext4_chunk_trans_blocks(), which reserves credits for a single extent.
+The range is allocated with ext4_map_blocks() first and converted
+afterwards, and only the unwritten extent conversion which runs on I/O
+completion can modify the extent tree of that range in between, since
+this path holds i_rwsem. If such a conversion converts part of the
+range first, it splits the extent, and converting the whole range then
+needs more credits than the handle has reserved.
+
+Before commit 10660a0ca7ed ("ext4: rework handle credit accounting for
+unwritten extent conversion"), this race condition led to insufficient
+credits, which made the conversion fail with -ENOSPC in the middle of
+the range. After it, ext4_convert_unwritten_extents() can extend or
+restart the transaction. Restarting commits everything modified so
+far, so the extents converted by the first iterations reach the disk
+before this function adds the inode to the orphan list. A crash in
+between leaves written extents beyond i_disksize on disk with the
+inode not on the orphan list, which fsck complains about.
+
+Add the inode to the orphan list before the conversion instead and keep
+it there until i_disksize has caught up. A restart then commits the
+orphan entry together with the extents converted so far, and the entry
+is only removed by the transaction which raises i_disksize and i_size.
+
+Fixes: 10660a0ca7ed ("ext4: rework handle credit accounting for unwritten extent conversion")
+Fixes: f7237a775c8f ("ext4: protect WRITE_ZEROES written extents with orphan list")
+Signed-off-by: Zhang Yi <yi.zhang@huawei.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20261030021338.1768292-4-yi.zhang@huaweicloud.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ fs/ext4/extents.c |   47 ++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 32 insertions(+), 15 deletions(-)
+
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -4735,6 +4735,23 @@ retry:
+ 				break;
+ 			}
+ 
++			/*
++			 * Add the inode to the orphan list before the
++			 * conversion, as it may restart the transaction and
++			 * commit the extents converted so far.  Written
++			 * extents must stay covered by the orphan list until
++			 * i_disksize catches up.
++			 */
++			if (new_size) {
++				ret2 = ext4_orphan_add(handle, inode);
++				orphan = true;
++				if (unlikely(ret2)) {
++					ret = ret2;
++					ext4_journal_stop(handle);
++					break;
++				}
++			}
++
+ 			ret = ext4_convert_unwritten_extents(handle,
+ 					inode, (loff_t)map.m_lblk << blkbits,
+ 					(loff_t)map.m_len << blkbits,
+@@ -4742,23 +4759,21 @@ retry:
+ 			if (ret)
+ 				map.m_len = converted;
+ 
+-			/*
+-			 * If blocks beyond i_disksize are converted, add
+-			 * the inode to the orphan list and advance the epos.
+-			 */
+-			if (new_size && converted) {
+-				ret2 = ext4_orphan_add(handle, inode);
+-				ret = ret ? ret : ret2;
+-				orphan = true;
+-			}
+-
+ 			ret3 = ext4_journal_stop(handle);
+ 			ret = ret ? ret : ret3;
+ 		}
+ 
++		/*
++		 * The conversion may have failed without converting
++		 * anything. Only move epos over the blocks that were
++		 * actually converted, so that a failure updates
++		 * i_disksize just far enough to cover them.
++		 */
++		if (map.m_len)
++			epos = EXT4_LBLK_TO_B(inode, map.m_lblk + map.m_len);
++
+ 		map.m_lblk += map.m_len;
+ 		map.m_len = len_lblk = len_lblk - map.m_len;
+-		epos = EXT4_LBLK_TO_B(inode, map.m_lblk);
+ 		if (ret)
+ 			break;
+ 	}
+@@ -4766,12 +4781,13 @@ retry:
+ 	if (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
+ 		goto retry;
+ 
+-	if (!epos || !new_size)
++	if (!new_size || (!epos && !orphan))
+ 		return ret;
+ 
+ 	/*
+-	 * Allocate blocks, update the file size to match the size of the
+-	 * already successfully allocated blocks.
++	 * Update the file size to match the size of the already
++	 * successfully allocated blocks, and release the orphan entry
++	 * if we added one.
+ 	 */
+ 	if (epos > new_size)
+ 		epos = new_size;
+@@ -4789,7 +4805,8 @@ retry:
+ 		goto out;
+ 	}
+ 
+-	ext4_update_inode_size(inode, epos);
++	if (epos)
++		ext4_update_inode_size(inode, epos);
+ 	if (orphan && inode->i_nlink)
+ 		ext4_orphan_del(handle, inode);
+ 
 
 
-Thanks,
-SJ
-
-[...]
