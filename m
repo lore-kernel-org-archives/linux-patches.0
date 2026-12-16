@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443016;
-	b=SYez1LXfwwsAuNOz6sWnqFRxKGWwcr6I5FsAn93KjCHhSFDTm0UdLd07JqGAQupAUZQe
-	 ROBfAhIRSeJgTRY7lxG05ShENTmStF75G3Bcj2yiasn5XChKIvU16uKmTrax2fIX6vFH0
-	 bNgAebERMhe/3Stf/RmiVk3+cRfDCyycA77MOKQeH2s+9MhnjhVZkYOaRyg89BZiWS9fh
-	 cKfFflmCrP5BUcF3pabJXIKqZ7sF5LUoCEYAN7CXS7xOJv7MR+gTV4T2FTbS9mAbcWbKM
-	 AV5KvzAJDPl0tvsWtrzgMLmaDZAvNJ8SG/3NbmfKEvCE0u6281YBTV4Xet/J7H+IL5g==
+	t=1797443019;
+	b=MzvLOHHqB4osnvEPHh15ye21MIpGjrj2mkyM9jD7yDBd4tbIQbEDKEUXikybo+ItJg4W
+	 aC6NurwfHiG72zeZBwAw0ieXzoJH/HITW0DST9dXeeQqeO+a0klRu91v2mnuUkBbcTzr9
+	 PbkoGZpXFIKTCN4ALngBFmZ1VcCNOniBVjFYUxzIsYtS1z9pqncIoyqO3lPAXTzyd/pox
+	 AJY/YI2VeEydGXImOCTFtTCXYc6MSB0LTuIln87/KdbdJZE9sLROoNIbJycPuZe1NtWtn
+	 sWdr/lvrKtzqtsxBaNNAt1OE6PAqMksvyEiJ/4QeVMXNeka5cieZOJRMtJogZZ0t6Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443019;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LXRSD0hMQp89onQwWGrZ1JzWwGsQoBA6OoJhP8gMefg=;
-	b=mufQsVA7ifowHzaKhcCCsTE3SJZU5V2NaTkDiYMFFPPQ3a/oNFr3uy/IZzP8CVVvCJdB
-	 Vr+pM8mNoCE46L0xvXhwyQkMk1qypwe57qCYOhcD+yEI/d+Behm+NIbPScNJN8c8aUpGl
-	 ucBXGahIPzzeiJVEInW+0R+QsjG+Btjgfp7wAUKnHm7HHNZ1sn8nyvr3GAFY2x45OYGB3
-	 n25QOnWO66FHQy4yeQFkoMLbUGmdR3dUirKnbKmGj5xCnUSJFYTK45DNHrffL03z/YAqQ
-	 EbaRh+TU1HCW/dnt+Wj3nvTDSYOvRxF1h7a2ZjGTPZnOruGm+eXL2xKa18TWuli3OLQ==
+	bh=tPM/cvwiJEdPW5cYi+p5Eoh7WW5zXJSQ+a0y/RidHsE=;
+	b=z9Ba40BHpVnePR8rSRlS7joDiaAKKyT3J9gpjOLl//i0YKgzEATcZ+3eHk2Gh/eb1KWN
+	 vgIQfeokt7TXR2BZvdZlsr0DQMBOEXAP3YnxSSsDhkgFQO62UZ4F42xN8bLBW1/IMyY9a
+	 4l+dZK3MEVn3LeVvYYaz90An9uL7taVbnX5iOGL2dRVUD6VlJv9HQMJIrcpfn0g/4L3eT
+	 kjYpa2Cg4VMwVd4GTuVi+UbZ0uBNYo108QkdUTSrvozAOL9l9cbCZ47LksLQtrjICKBTl
+	 8OY7ugZB8s+063Tqot1Tt+K4hEzOl3K6Q2ohFwj+cswzytiGv/zHSpXOfbJ8M3mJr0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMJyXxP0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="RL3eI2/m";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843D4606A31D;
-	Wed, 16 Dec 2026 17:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C4E7606A320;
+	Wed, 16 Dec 2026 17:43:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMJyXxP0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 923741F00936;
-	Wed, 16 Dec 2026 17:43:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RL3eI2/m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 861821F00936;
+	Wed, 16 Dec 2026 17:43:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443016;
-	bh=LXRSD0hMQp89onQwWGrZ1JzWwGsQoBA6OoJhP8gMefg=;
+	s=korg; t=1797443019;
+	bh=tPM/cvwiJEdPW5cYi+p5Eoh7WW5zXJSQ+a0y/RidHsE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hMJyXxP0Ehdt8m9YJ0E3y7ogxy1VSMLOo4UO1ZBUV4IdzWZxW0G0D9UmdUSscLJA0
-	 GGCc9dM/0euNQmI4dk+Q+XBzGOzeDWjdG360OTanKLO4W0YkTd164/ltvFU2ATDf3N
-	 9KVZ71ZOKggEAz23t9X8mrjAX1ZkGA3GAlrZiPic=
+	b=RL3eI2/m+OA+O+uLjDyHS+rm9kr5w/ddkfdOP5LH+JnLaWt3HT7/AfvOS0jF5cR92
+	 sk8h6Ioiojh/fl/1g9nwdtUPK/4lY/cSmXq88RDAaJ7bk+kxrfn0Vdda0a2I5Tz5qq
+	 EAtTMGSfx5YIc+di9UzlKQPLvnzXggRnMLP/vjBE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	Hannes Reinecke <hare@kernel.org>,
+	Platon Miller <platon.ksenzenkokk@gmail.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 204/631] nvmet: reject invalid write-protect feature values
-Date: Wed, 16 Dec 2026 15:46:20 +0100
-Message-ID: <20261216145259.554485434@linuxfoundation.org>
+Subject: [PATCH 6.6 205/631] nvme-pci: merge duplicate 1d97:2263 entries in nvme_id_table
+Date: Wed, 16 Dec 2026 15:46:21 +0100
+Message-ID: <20261216145259.582927434@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,41 +69,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+From: Platon Miller <platon.ksenzenkokk@gmail.com>
 
-[ Upstream commit 21f0f264962358f3af6e08805b21d32abdd0e35f ]
+[ Upstream commit cb21777e86a33286badffe5fa76c6a0acb086cd6 ]
 
-The Set Features handler for namespace write protection currently
-accepts unsupported values. The default case in the write-protect
-switch leaves the status unchanged, causing the command to return
-success even though no valid setting was applied.
+The nvme_id_table currently contains two separate entries for PCI ID
+1d97:2263: one for SPCC with NVME_QUIRK_DISABLE_WRITE_ZEROES, and another
+later in the table for Lexar NM610 with NVME_QUIRK_BOGUS_NID.
 
-Return NVME_SC_INVALID_FIELD | NVME_STATUS_DNR for unsupported
-values. This also prevents issuing a namespace-change notification
-for an invalid request.
+Because pci_match_device() returns on the first match, the Lexar NM610
+entry is unreachable, leaving those drives without NVME_QUIRK_BOGUS_NID.
 
-Fixes: 3a1f7c79ae6d ("nvmet: make nvmet_find_namespace() req based")
-Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Merge the quirks for 1d97:2263 into a single entry with both
+NVME_QUIRK_DISABLE_WRITE_ZEROES and NVME_QUIRK_BOGUS_NID, and remove the
+redundant entry.
+
+Fixes: 200dccd07df2 ("nvme-pci: add NVME_QUIRK_BOGUS_NID for Lexar NM610")
+Signed-off-by: Platon Miller <platon.ksenzenkokk@gmail.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/admin-cmd.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/nvme/host/pci.c | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
-index 9e5050fa7a574..4a5c517cb3364 100644
---- a/drivers/nvme/target/admin-cmd.c
-+++ b/drivers/nvme/target/admin-cmd.c
-@@ -809,6 +809,7 @@ static u16 nvmet_set_feat_write_protect(struct nvmet_req *req)
- 		status = 0;
- 		break;
- 	default:
-+		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
- 		break;
- 	}
- 
+diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
+index 2645e504787ab..979f509517c75 100644
+--- a/drivers/nvme/host/pci.c
++++ b/drivers/nvme/host/pci.c
+@@ -3578,8 +3578,9 @@ static const struct pci_device_id nvme_id_table[] = {
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x15b7, 0x2001),   /*  Sandisk Skyhawk */
+ 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
+-	{ PCI_DEVICE(0x1d97, 0x2263),   /* SPCC */
+-		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES, },
++	{ PCI_DEVICE(0x1d97, 0x2263),   /* SPCC / Lexar NM610 */
++		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES |
++				NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x144d, 0xa80b),   /* Samsung PM9B1 256G and 512G */
+ 		.driver_data = NVME_QUIRK_DISABLE_WRITE_ZEROES |
+ 				NVME_QUIRK_BOGUS_NID, },
+@@ -3637,8 +3638,6 @@ static const struct pci_device_id nvme_id_table[] = {
+ 		.driver_data = NVME_QUIRK_NO_DEEPEST_PS, },
+ 	{ PCI_DEVICE(0xc0a9, 0x540a),   /* Crucial P2 */
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+-	{ PCI_DEVICE(0x1d97, 0x2263), /* Lexar NM610 */
+-		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x1d97, 0x1d97), /* Lexar NM620 */
+ 		.driver_data = NVME_QUIRK_BOGUS_NID, },
+ 	{ PCI_DEVICE(0x1d97, 0x2269), /* Lexar NM760 */
 -- 
 2.53.0
 
