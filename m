@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435409;
-	b=J50NLEVzBl+t2rFGdFXI+n/kzygamAYowKcaKYUesc6jlZKbtSc5B6YZdjDYVlKrt6P1
-	 oC/M49B5q/XNkKl8kjaXXljbFlqJ5tj9gzzreLYl3PW8e3VF5PZsHPRovXnXI6j2KxsO/
-	 Fdm+4XzPoOePYJYeGpeXt7lKuC8698yId/PIapXgxi+FQrAzp6Htguj2VZEsM5zyPXtdp
-	 rGShK4ODNsZw5tjNkxpHni0al8LFomx54o8kC6+FmKN+nMBENkzZyMuOWTWZxjdSvCvlr
-	 56b00f73R0X66ZRES6bz219GcRZDcMENHjR7yJ8lz+8NNv9/pYBC3dNjfxVXEtKEwXg==
+	t=1797435412;
+	b=EoMuCQHki0dvfRDc4ydqc/a0DwOYALsQ33uY1qxvivLE7fPySNbfdjoq3c9D0SPLcAMm
+	 WIbPD3GLhWPEcc005xZSmAHjQxaOl6BFfGpOlADTQdngI/B1g9Yh8gi1SL/AUemrOj217
+	 RYejusS5N5d5oIeFFuVbzahikJIbFGcReo+jUE7suskm1dTvAGit0uyB1wwsl3sUPU7+W
+	 oJr0l8GM+x8DbsSMUDrqL8Qd8H85ek+zcRI4sHXjhiwuk3IRiTxTnVhLc7kS0zjDTHmtZ
+	 QjgQhtiluxQCG/qZKwNhVmJa7XwFvA6BK22vlxtrShtIwx5NgyL5riKl83BgnkJ6zLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435409;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435412;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sNRDi4kNBn0zjXT1ZEGBzxVkc7NFOyg46vH61XQbMPU=;
-	b=cmLYa5Kj6gkhaAlIaf+ITMfvFADx2seF9TjRWJMZouwMXoTSIWElK96NupT9yPeI2k6y
-	 ESwXypZJ9NuE3Ca9k71b9aSqHX0DNGRgzaWqiBqpjlGop1nNJz5wIg/xLP9HYczU7t+vV
-	 1M++Gbw3BWE56b7470XyG/zZ7YHVlOoXYBQ8kSmu0OIZN2+G/IB1RYvNEBwGdGEX6oE64
-	 xoXS3zXZu8LEftXotpKwBi7+uP0xLw11x/VDwGfCLOEQ6QV7YcgxYC3vwD2CB6GQZqlhR
-	 c3s1j0tTB0VebiJH5pX6yFo2aw1k69e1d1ikUkeRNWmw5Sf7aAy9Jt/eX/EZSAgt9wQ==
+	bh=4cy0oQDFzXOujixyumzenwVqmGXtkJMFv3aGwXB2hjg=;
+	b=gGr5fvFaB0Oidt00szHK2ujabOp0D28GxYY+levfxueQgfnkWzpX3IcfWt0QSZs4PGZj
+	 GZ7EOTz9t5vgCuZwdq/p+OISZoKV0aZmiKLrn8P4MMCKo/w0CC1YBoxZHLH7KjaidY5wu
+	 rpvHYDZpBcDbNgxm/wq69mCex38hT+dJG5KlB2YGlJKbFwUjmO0BuyPqKeqXX8ArG1Ujx
+	 Jtdxh46Fziwbcd2BUgvThy6+OmN2uff6pdN+YNKBnEWyFqHV51ySA/8QoIaLVTY8NBRIU
+	 5q22ClAoQs5RvUZy8QBQRJM1WwD8VBfj1o0mCvGvcYjJRECr1XLk0DoP+i51cmTIW3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YH8yBh9n;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=daAftFVZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B747A606A320;
-	Wed, 16 Dec 2026 15:36:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F164606A31D;
+	Wed, 16 Dec 2026 15:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YH8yBh9n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 188721F00936;
-	Wed, 16 Dec 2026 15:36:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=daAftFVZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADEB1F00936;
+	Wed, 16 Dec 2026 15:36:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435409;
-	bh=sNRDi4kNBn0zjXT1ZEGBzxVkc7NFOyg46vH61XQbMPU=;
+	s=korg; t=1797435412;
+	bh=4cy0oQDFzXOujixyumzenwVqmGXtkJMFv3aGwXB2hjg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YH8yBh9n0iYrhM5omW0rDBsuX9G17Qsnfo1Ee6ApR1DIZF8fwr16FHxzUnSy/pzqI
-	 8XxOyjPZatJb/9DjEWaQLJbIHTFf18H4hcB3h4KWbIz/4r/m/98+GPUG6QycCETTED
-	 R1FLAzEOkdSQzch6UoKBHRV3JlfsqIk9VINmT7vU=
+	b=daAftFVZIbhY7TlQCj+pfCPIFWjWAsOHCRmyp2f3phFH9HVm6G5U8n1IaKBzaxl7T
+	 cIwm0nYiqFmg5siQ6idLPO7xY7mMQeG6qye7k+6oiVb/7QgIrlTgJcd/62+yvbnTXk
+	 eJVbwZXfzgqvwkRZa27+oEx2nRHhM2Mgbjio5rOY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot@kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
-	Jan Maslak <jan.maslak@intel.com>,
 	Matthew Auld <matthew.auld@intel.com>
-Subject: [PATCH 7.3 0689/1124] drm/xe/migrate: fix pte_update_cmd_size() for non-4K PAGE_SIZE
-Date: Wed, 16 Dec 2026 15:47:10 +0100
-Message-ID: <20261216145400.001242731@linuxfoundation.org>
+Subject: [PATCH 7.3 0690/1124] drm/xe/sa: allow callers to specify interruptible suballocator waits
+Date: Wed, 16 Dec 2026 15:47:11 +0100
+Message-ID: <20261216145400.032973352@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -73,61 +71,171 @@ Content-Transfer-Encoding: 8bit
 
 From: Matthew Auld <matthew.auld@intel.com>
 
-commit 12c25fd4c2db61014c3f80447b94ae49dc1b1685 upstream.
+commit e825028ae19d6cf6af47ee2105c6a7611fc68bf9 upstream.
 
-Fix the bb sizing in pte_update_cmd_size() to match what we emit in
-build_pt_update_batch_sram() on non-4K PAGE_SIZE hosts. For example,
-with 64K PAGE_SIZE we round down the number of GPU PTEs per SDI to
-be naturally aligned to 16, but that means we don't get the full
-MAX_PTE_PER_SDI (510) per packet, so we might need more SDI packets than
-we sized for in the bb.
+__xe_sa_bo_new() currently hardcodes intr=true when calling
+drm_suballoc_new(), making every suballocator wait interruptible even
+when the caller cannot tolerate -ERESTARTSYS.
 
-Reported-by: sashiko-bot@kernel.org
-Closes: https://sashiko.dev/#/message/sashiko-outbox-237412%40kernel.org
-Fixes: 55991d854f65 ("drm/xe: Fix build_pt_update_batch_sram for non-4K PAGE_SIZE")
+Plumb a bool intr parameter through __xe_sa_bo_new(), xe_sa_bo_new(),
+and __xe_bb_new(), while defaulting xe_bb_new() to false for
+kernel-internal callers.
+
+v2:
+  - Add Fixes/stable tags (Thomas)
+
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: stable@vger.kernel.org # v6.12+
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Jan Maslak <jan.maslak@intel.com>
-Cc: stable@vger.kernel.org # v6.19+
+Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Link: https://patch.msgid.link/20261127-migrate-bb-optimise-v2-1-808d0d520ddb@intel.com
 Signed-off-by: Matthew Auld <matthew.auld@intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261130-migrate-sram-pt-size-v1-1-ab3ff81590b1@intel.com
-(cherry picked from commit c8a583952d699168516cbe4387022facaba345d2)
+(cherry picked from commit b4f12bf43927241e8e1fa406e8322c18009f8256)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/xe/xe_migrate.c |   10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/xe/xe_bb.c           |    4 ++--
+ drivers/gpu/drm/xe/xe_bb.h           |    9 ++++++++-
+ drivers/gpu/drm/xe/xe_guc_buf.c      |    4 ++--
+ drivers/gpu/drm/xe/xe_page_reclaim.c |    2 +-
+ drivers/gpu/drm/xe/xe_sa.c           |    6 ++++--
+ drivers/gpu/drm/xe/xe_sa.h           |    9 ++++++---
+ 6 files changed, 23 insertions(+), 11 deletions(-)
 
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -2105,21 +2105,23 @@ void xe_migrate_wait(struct xe_migrate *
+--- a/drivers/gpu/drm/xe/xe_bb.c
++++ b/drivers/gpu/drm/xe/xe_bb.c
+@@ -28,7 +28,7 @@ static int bb_prefetch(struct xe_gt *gt)
+ 		return SZ_512;
+ }
  
- static u32 pte_update_cmd_size(u64 size)
+-struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
++struct xe_bb *__xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm, bool intr)
  {
--	u32 num_dword;
-+	u32 max_pte_per_sdi = ALIGN_DOWN(MAX_PTE_PER_SDI,
-+					 PAGE_SIZE / XE_PAGE_SIZE);
- 	u64 entries = DIV_U64_ROUND_UP(size, XE_PAGE_SIZE);
-+	u32 num_dword;
- 
- 	XE_WARN_ON(size > MAX_PREEMPTDISABLE_TRANSFER);
- 
- 	/*
- 	 * MI_STORE_DATA_IMM command is used to update page table. Each
--	 * instruction can update maximumly MAX_PTE_PER_SDI pte entries. To
--	 * update n (n <= MAX_PTE_PER_SDI) pte entries, we need:
-+	 * instruction can update at most max_pte_per_sdi pte entries. To
-+	 * update n (n <= max_pte_per_sdi) pte entries, we need:
- 	 *
- 	 * - 1 dword for the MI_STORE_DATA_IMM command header (opcode etc)
- 	 * - 2 dword for the page table's physical location
- 	 * - 2*n dword for value of pte to fill (each pte entry is 2 dwords)
+ 	struct xe_tile *tile = gt_to_tile(gt);
+ 	struct xe_bb *bb = kmalloc_obj(*bb);
+@@ -44,7 +44,7 @@ struct xe_bb *xe_bb_new(struct xe_gt *gt
+ 	 * requirements.
  	 */
--	num_dword = (1 + 2) * DIV_U64_ROUND_UP(entries, MAX_PTE_PER_SDI);
-+	num_dword = (1 + 2) * DIV_U64_ROUND_UP(entries, max_pte_per_sdi);
- 	num_dword += entries * 2;
+ 	bb->bo = xe_sa_bo_new(!usm ? tile->mem.kernel_bb_pool : gt->usm.bb_pool,
+-			      4 * (dwords + 1) + bb_prefetch(gt));
++			      4 * (dwords + 1) + bb_prefetch(gt), intr);
+ 	if (IS_ERR(bb->bo)) {
+ 		err = PTR_ERR(bb->bo);
+ 		goto err;
+--- a/drivers/gpu/drm/xe/xe_bb.h
++++ b/drivers/gpu/drm/xe/xe_bb.h
+@@ -6,6 +6,8 @@
+ #ifndef _XE_BB_H_
+ #define _XE_BB_H_
  
- 	return num_dword;
++#include <linux/types.h>
++
+ #include "xe_bb_types.h"
+ 
+ struct dma_fence;
+@@ -15,7 +17,12 @@ struct xe_exec_queue;
+ struct xe_sa_manager;
+ struct xe_sched_job;
+ 
+-struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm);
++struct xe_bb *__xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm, bool intr);
++
++static inline struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
++{
++	return __xe_bb_new(gt, dwords, usm, false);
++}
+ struct xe_bb *xe_bb_alloc(struct xe_gt *gt);
+ int xe_bb_init(struct xe_bb *bb, struct xe_sa_manager *bb_pool, u32 dwords);
+ struct xe_sched_job *xe_bb_create_job(struct xe_exec_queue *q,
+--- a/drivers/gpu/drm/xe/xe_guc_buf.c
++++ b/drivers/gpu/drm/xe/xe_guc_buf.c
+@@ -95,7 +95,7 @@ struct xe_guc_buf xe_guc_buf_reserve(str
+ 	struct drm_suballoc *sa;
+ 
+ 	if (cache->sam)
+-		sa = __xe_sa_bo_new(cache->sam, dwords * sizeof(u32), GFP_ATOMIC);
++		sa = __xe_sa_bo_new(cache->sam, dwords * sizeof(u32), GFP_ATOMIC, false);
+ 	else
+ 		sa = ERR_PTR(-EOPNOTSUPP);
+ 
+@@ -117,7 +117,7 @@ struct xe_guc_buf xe_guc_buf_from_data(s
+ {
+ 	struct drm_suballoc *sa;
+ 
+-	sa = __xe_sa_bo_new(cache->sam, size, GFP_ATOMIC);
++	sa = __xe_sa_bo_new(cache->sam, size, GFP_ATOMIC, false);
+ 	if (!IS_ERR(sa))
+ 		memcpy(xe_sa_bo_cpu_addr(sa), data, size);
+ 
+--- a/drivers/gpu/drm/xe/xe_page_reclaim.c
++++ b/drivers/gpu/drm/xe/xe_page_reclaim.c
+@@ -76,7 +76,7 @@ struct drm_suballoc *xe_page_reclaim_cre
+ 
+ 	/* Maximum size of PRL is 1 4K-page */
+ 	prl_sa = __xe_sa_bo_new(tile->mem.reclaim_pool,
+-				prl_size, GFP_ATOMIC);
++				prl_size, GFP_ATOMIC, false);
+ 	if (IS_ERR(prl_sa))
+ 		return prl_sa;
+ 
+--- a/drivers/gpu/drm/xe/xe_sa.c
++++ b/drivers/gpu/drm/xe/xe_sa.c
+@@ -164,12 +164,14 @@ void xe_sa_bo_sync_shadow(struct drm_sub
+  * @sa_manager: the &xe_sa_manager
+  * @size: number of bytes we want to suballocate
+  * @gfp: gfp flags used for memory allocation. Typically GFP_KERNEL.
++ * @intr: whether to wait interruptibly if space is not immediately available
+  *
+  * Try to make a suballocation of size @size.
+  *
+  * Return: a &drm_suballoc, or an ERR_PTR.
+  */
+-struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size, gfp_t gfp)
++struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size,
++				    gfp_t gfp, bool intr)
+ {
+ 	/*
+ 	 * BB to large, return -ENOBUFS indicating user should split
+@@ -178,7 +180,7 @@ struct drm_suballoc *__xe_sa_bo_new(stru
+ 	if (size > sa_manager->base.size)
+ 		return ERR_PTR(-ENOBUFS);
+ 
+-	return drm_suballoc_new(&sa_manager->base, size, gfp, true, 0);
++	return drm_suballoc_new(&sa_manager->base, size, gfp, intr, 0);
+ }
+ 
+ /**
+--- a/drivers/gpu/drm/xe/xe_sa.h
++++ b/drivers/gpu/drm/xe/xe_sa.h
+@@ -17,7 +17,8 @@ struct xe_tile;
+ #define XE_SA_BO_MANAGER_FLAG_SHADOW	BIT(0)
+ struct xe_sa_manager *__xe_sa_bo_manager_init(struct xe_tile *tile, u32 size,
+ 					      u32 guard, u32 align, u32 flags);
+-struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size, gfp_t gfp);
++struct drm_suballoc *__xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size,
++				    gfp_t gfp, bool intr);
+ 
+ static inline struct xe_sa_manager *xe_sa_bo_manager_init(struct xe_tile *tile, u32 size, u32 align)
+ {
+@@ -28,14 +29,16 @@ static inline struct xe_sa_manager *xe_s
+  * xe_sa_bo_new() - Make a suballocation.
+  * @sa_manager: the &xe_sa_manager
+  * @size: number of bytes we want to suballocate
++ * @intr: whether to wait interruptibly if space is not immediately available
+  *
+  * Try to make a suballocation of size @size.
+  *
+  * Return: a &drm_suballoc, or an ERR_PTR.
+  */
+-static inline struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager, u32 size)
++static inline struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager,
++						u32 size, bool intr)
+ {
+-	return __xe_sa_bo_new(sa_manager, size, GFP_KERNEL);
++	return __xe_sa_bo_new(sa_manager, size, GFP_KERNEL, intr);
+ }
+ 
+ struct drm_suballoc *xe_sa_bo_alloc(gfp_t gfp);
 
 
