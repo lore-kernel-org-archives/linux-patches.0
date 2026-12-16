@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440443;
-	b=Mu3AXENcxaiAjjuI3s6QqI0pf0S3siTLsUBKAh0O+4BXzdltScZ/HGmwVqqqGnRicM5a
-	 JFWcH/kYfWi2kEiypNr3FJ3MYVX+S7+rup0SN2PNRyCEhFknvXnlL3Yj8GwYI1hvdww35
-	 RDNO2IdcgHFjOFYZTwFkMAxjy0oAIiScDAd2rpgN1yNH2B8NnkWteMFjSH6HLWcTHBEGs
-	 RKUSkirmTiC+G1sBjKsOFCnM95Zk1PWVmmmmyqZyiiJtLjiWi2o+hoXjxQuhIN5LD6HdU
-	 A9ZilyBQulJCHNgGQboldxjaj1vyQOEbFacgmRyVomlZy8kM8GruZsx5VgTsUqjJoDg==
+	t=1797440446;
+	b=vochtjfNc/34bevvSiO3PGtP0rGPY70QM+M/av7SUCJu36XHwpebEsLxP6M8u9FpjlwF
+	 nL0ogp/EofE+pnvqKeZQtKUiWE0ip2nj1DPIqcbGoOmCtDWI6v2liOYLM/rg4nqvIAZsJ
+	 m2tGk5gS8Jq6M0ccgjfpenm1idTvQA3GuOnCqVLLW4LB+iNm9yLuFDMvfTeaQIrGX6q9O
+	 dKu0OcCv3aqUmp7OMDqpxIhMiqioqPOqr3hpxI0e8sSLL4Mh2FoT+FGK6idUJkesUcKQY
+	 Fg4C2+I3joqZg4YtFZzxdmpf8Waab6sJGywXgLlNzYwpAZbOdVtThicb2QuLWOUyF4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440446;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SUIwPGHElezcsURvmygEi0Qu3ctcs6be1DCQOcVMNvU=;
-	b=jT6iOftjwgvBI301vPvWe36THpG9gdne/v3amTiTj+FUG8QxKDHQFAzljJo0ZAxOyn21
-	 S2p4dAAT8wCzooaBzvJDH3RWseecvNgDUGJY5I9G//IIN2VvqhBcFNtrr6pHgjwcKkM7i
-	 dCuAY6cY0XKzHWfnwy4MBRafv8TTmwstTt3B2a0r/Cei3NdOydmsM56CJku5vMbS+4LfH
-	 5YgnmrMR40iQDL7rbYQq5gT2AyxdayXpZvcU0xOy/VVA6lNPO8yoY5z2DcZGpgUyxCWsr
-	 VsPW4lK4MWeGgAbVZ0BA8V0tPya2JxsWHOToB/K25/QdTIqt/0XtqikaPOlxNkPFzog==
+	bh=sXxJfqXWlFeqVpbuK1Sy2WqC2skVBFwpT6fa8nXw8ms=;
+	b=a1BRyqjc8sNvtqMutuRTfNbwy6hZH36Ubhh2qnQKV/y930tD/281Oj2B5R6dqHuwGxZ0
+	 hKzgJbSV1ALy6z9dyQ+CcLuPclCxUascdCZkcmT4wcmhAjeRkDYtz5Pbl4AA7TKF7hAdL
+	 zStZHinyEC8QeQ6oX8MuPDOfonGW7GqaHdu/pIAx9Erkx8skbXkl3aNCC4WwoWozTMM8b
+	 +k9EkgnVeImzSlaimmuLvj9jO1gv987DetaP961LOmg+slxF6DTtMK2VgR6CSdFghDOte
+	 5sFIkLSQeIeiSERK47I/fsJdqWrYNy23BBIYrzheKNPSZ+hAfhzNQH/uCYrn4OoHgZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Ny6+iOk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lZ+2oG86;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D88606A321;
-	Wed, 16 Dec 2026 17:00:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DC0F606A322;
+	Wed, 16 Dec 2026 17:00:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Ny6+iOk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF96E1F00936;
-	Wed, 16 Dec 2026 17:00:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lZ+2oG86
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B05E61F00936;
+	Wed, 16 Dec 2026 17:00:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440443;
-	bh=SUIwPGHElezcsURvmygEi0Qu3ctcs6be1DCQOcVMNvU=;
+	s=korg; t=1797440446;
+	bh=sXxJfqXWlFeqVpbuK1Sy2WqC2skVBFwpT6fa8nXw8ms=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=2Ny6+iOkDoEpeWq0pQDViIIgqNCsUUua02TWjfzAUj4cuByr0bOMEDypR7rgwwLZJ
-	 Wj2TNUTxtvIWwXZrybwsPm4wfr858aZhYA4uTL7ItUKy6cBkbKsGzAV3gugZyXiqb0
-	 9GykUhRzVdHeHmY2zPKsGlJ311qRZ7dGItc6pWyk=
+	b=lZ+2oG86RAfyCAQr0NXqK6hqk8oqy+ZnfTy+lhYSyr3Yh29dlophhwWB/ITWmwAbe
+	 LiMsxa47eEQBN4tPHI1Xq243yULywIeSyBNFpCmCqnLvn7Px6r2iZJygV2c55DRmh2
+	 10dalqaGEmRswuQ3E/erge3Nq8ybNBOc5JUzOFXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Sasha Levin <sashal@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: [PATCH 6.12 071/747] workqueue: Fix drain_workqueue() missing work items chained across pwqs
-Date: Wed, 16 Dec 2026 15:42:21 +0100
-Message-ID: <20261216145307.593815547@linuxfoundation.org>
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 072/747] mptcp: push queued data on subflows falling back at the handshake
+Date: Wed, 16 Dec 2026 15:42:22 +0100
+Message-ID: <20261216145307.619443649@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,137 +68,79 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tejun Heo <tj@kernel.org>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-[ Upstream commit 94ff2d27fafad99c63c02ab4d7e148c37e4eff80 ]
+[ Upstream commit 595b7d49d4f1295a2be554d1048d6b5cff8d81a4 ]
 
-drain_workqueue() flushes the workqueue, then checks each pwq under its
-pool's lock and returns once a pass finds every pwq empty. Only chained
-queueing is allowed meanwhile, and a chained work item can land on a pwq
-other than the one the queueing work item is executing on. The pass misses
-it when:
+With TCP Fast Open, the data written by an MPTCP server before the 3rd
+ACK is not sent when this ACK arrives without MPTCP options, but only
+when another event triggers a push, e.g. new data from the peer.
 
-1. The pass finds pwq A empty.
-2. A work item executing on pwq B queues a work item on pwq A.
-3. The work item on pwq B finishes.
-4. The pass finds pwq B empty.
+The previous commit pushes this data when the third ACK, with the
+MP_CAPABLE option, makes a passive TFO subflow fully established. If
+this ACK has no MPTCP options, e.g. because a middlebox removed them,
+check_fully_established() falls back to TCP, and returns before this
+push. The fallback case of mptcp_incoming_options(), which pushes the
+pending data, is only reached with the next packets.
 
-drain_workqueue() returns with the work item on pwq A pending, and
-destroy_workqueue() can then trip WARN_ON(pwq_busy()) and leak the
-workqueue.
+The fix used here is to push the pending data after this fallback too.
+Not only for the passive TFO subflows: data can also be pending on the
+client side, when the first ACK from the server has no MPTCP options,
+e.g. if the window announced by the SYN+ACK was too small for it. Same
+here, this data was then only sent when another event triggered a push.
 
-Add pwq->nr_started, which counts the work items a pwq has started
-executing, and check the pwqs twice after each flush. The drain is complete
-only if both passes find every pwq empty and no work item started in
-between. The counter is updated and read under pool->lock, and the queueing
-path is not touched.
+This issue has been found by an AI code review agent (Clashiko), while
+reviewing an earlier version of the previous commit. It has been
+reproduced with a new Packetdrill test, where the MPTCP options are
+removed from the third ACK. Without this patch, and before the earlier
+commit "mptcp: arm the rtx timer if a push leaves data behind", this
+data was not sent:
 
-Verified with reproducers of both shapes: self-requeueing work items on an
-unbound workqueue and chained queue_work_on() of another work item on a
-per-cpu workqueue.
+  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: Timed out waiting for packet
 
-Fixes: c8efcc258946 ("workqueue: allow chained queueing during destruction")
-Cc: stable@vger.kernel.org # v2.6.38+
-Link: https://lore.kernel.org/all/CAHk-=wjm3vbiNYsR+aHxmM3KCEgsSWb379ZQbCuZEsN1dhvbKg@mail.gmail.com/
-Originally-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Adjusted context in struct pool_workqueue, which has no total_in_flight or flush_node here. ]
+Since this earlier commit, this data is sent, but only when the MPTCP
+retransmission timer fires, here after one second, as the test increases
+its interval:
+
+  server-tfo-fallback-write-before-3rd-ack.pkt:26: error handling packet: timing error: expected outbound packet at 0.235869 sec but happened at 1.144189 sec; tolerance 0.100000 sec
+
+The client side case has been reported by Sashiko, while reviewing an
+earlier version of this commit, and confirmed with another new
+Packetdrill test, where the client writes more data than the window of
+the SYN+ACK, before an ACK without MPTCP options. Without this patch:
+
+  v1_connect_fallback_pending_data.pkt:30: error handling packet: timing error: expected outbound packet at 0.251394 sec but happened at 1.195904 sec; tolerance 0.100000 sec
+
+Two Fixes tags: the passive TFO case comes from the first commit, and
+the client side one from the second one.
+
+Fixes: 36b122baf6a8 ("mptcp: add subflow_v(4,6)_send_synack()")
+Fixes: 6f8a612a33e4 ("mptcp: keep track of advertised windows right edge")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261116-net-mptcp-misc-fixes-7-4-rc4-v1-5-bf7656de653e@kernel.org
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Inserted the upstream lines immediately after the existing pr_fallback(msk) call in check_fully_established(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/workqueue.c | 51 ++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 40 insertions(+), 11 deletions(-)
+ net/mptcp/options.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/kernel/workqueue.c b/kernel/workqueue.c
-index 348d7433ce744..3cba9f4059d8f 100644
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -263,6 +263,7 @@ struct pool_workqueue {
- 	int			refcnt;		/* L: reference count */
- 	int			nr_in_flight[WORK_NR_COLORS];
- 						/* L: nr of in_flight works */
-+	unsigned long		nr_started;	/* L: see drain_workqueue() */
- 	bool			plugged;	/* L: execution suspended */
+diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+index 2fd4d37f5f03d..a2ebfaf453c39 100644
+--- a/net/mptcp/options.c
++++ b/net/mptcp/options.c
+@@ -1053,6 +1053,10 @@ static bool check_fully_established(struct mptcp_sock *msk, struct sock *ssk,
+ 			goto reset;
+ 		}
+ 		pr_fallback(msk);
++		/* this ACK will not reach the fallback path: push from here */
++		mptcp_data_lock(sk);
++		__mptcp_check_push(sk, ssk);
++		mptcp_data_unlock(sk);
+ 		return false;
+ 	}
  
- 	/*
-@@ -3241,6 +3242,7 @@ __acquires(&pool->lock)
- 	 */
- 	set_work_pool_and_clear_pending(work, pool->id, pool_offq_flags(pool));
- 
-+	pwq->nr_started++;
- 	pwq->stats[PWQ_STAT_STARTED]++;
- 	raw_spin_unlock_irq(&pool->lock);
- 
-@@ -4130,6 +4132,33 @@ void __flush_workqueue(struct workqueue_struct *wq)
- }
- EXPORT_SYMBOL(__flush_workqueue);
- 
-+/*
-+ * Return 0 if any pwq of @wq is busy. Otherwise, return the sum of nr_started
-+ * of all pwqs encoded as 2 * sum + 1, which is always odd, so that 0 can only
-+ * mean busy.
-+ */
-+static unsigned long pwqs_nr_started(struct workqueue_struct *wq)
-+{
-+	struct pool_workqueue *pwq;
-+	unsigned long sum = 0;
-+
-+	lockdep_assert_held(&wq->mutex);
-+
-+	for_each_pwq(pwq, wq) {
-+		bool empty;
-+
-+		raw_spin_lock_irq(&pwq->pool->lock);
-+		empty = pwq_is_empty(pwq);
-+		sum += pwq->nr_started;
-+		raw_spin_unlock_irq(&pwq->pool->lock);
-+
-+		if (!empty)
-+			return 0;
-+	}
-+
-+	return 2 * sum + 1;
-+}
-+
- /**
-  * drain_workqueue - drain a workqueue
-  * @wq: workqueue to drain
-@@ -4143,8 +4172,8 @@ EXPORT_SYMBOL(__flush_workqueue);
-  */
- void drain_workqueue(struct workqueue_struct *wq)
- {
-+	unsigned long started;
- 	unsigned int flush_cnt = 0;
--	struct pool_workqueue *pwq;
- 
- 	/*
- 	 * __queue_work() needs to test whether there are drainers, is much
-@@ -4160,16 +4189,16 @@ void drain_workqueue(struct workqueue_struct *wq)
- 
- 	mutex_lock(&wq->mutex);
- 
--	for_each_pwq(pwq, wq) {
--		bool drained;
--
--		raw_spin_lock_irq(&pwq->pool->lock);
--		drained = pwq_is_empty(pwq);
--		raw_spin_unlock_irq(&pwq->pool->lock);
--
--		if (drained)
--			continue;
--
-+	/*
-+	 * A pass isn't atomic across pwqs, so a chained work item can land on
-+	 * a pwq it already found empty. Anything slipping past the second pass
-+	 * needs a work item that was in flight at its pwq's first check, or
-+	 * that started between its pwq's two checks. The first makes the first
-+	 * pass fail, the second changes nr_started. wq->mutex keeps the set of
-+	 * pwqs stable across both passes.
-+	 */
-+	started = pwqs_nr_started(wq);
-+	if (!started || pwqs_nr_started(wq) != started) {
- 		if (++flush_cnt == 10 ||
- 		    (flush_cnt % 100 == 0 && flush_cnt <= 1000))
- 			pr_warn("workqueue %s: %s() isn't complete after %u tries\n",
 -- 
 2.53.0
 
