@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445186;
-	b=3JBZ9sFRi04CjKzjjPO+1mO7qT+31kBMf+TdG6aE1HbcTn2ZPfTAna6BdMvvupPSopTk
-	 Pa5byUgXVHLJqpgsqttC9Vyal0TqWP4fHE8loQD0uDR+LBl3lrPR0EI0S0k7RKfp7T8CK
-	 D1DwMKdvBRUL4SR3RhODwZSOllvZgcOn0Da1EKMAxSKs4/LrTI7E5qXqT367OhEKs7LXe
-	 2E8plbG8X6aKQQUBacDXISWz3SoVTdy7VbD+Gh/S0RHAYtZYMstNbxdtkE/CjDsAT1Abx
-	 V4om5E5oLyF8CPVZZ2WiSfZH8l6qeEm+B4CpJUy/ADwB3nKLeRCUMOMip/elPNZ7JnQ==
+	t=1797445189;
+	b=5s0libG3GpWcMB8nZzzqfrYuhukxU+iFpBQz/ZzyUGgGNoS44lwnEJx2x8pdLQy6BqNR
+	 auBFuc7OM7E1GRLMpqGp+KyrhbHiuGuKenafUiYoaZOgaX3PbVGDuPgD9ZTUHi8yZB3mw
+	 hwgvc/ijmtwBktL9V41OdrwBHHMFURPt/lWDa2pWl/YdRqSfLQi6Og7g7YC3wD/7MbYXs
+	 LWX1jG38DqPu8myrtEZG7fG2bQBqiW57EKIlEi0Pg+hWHgnZJRFHwq+RezpgMSR5ehpXi
+	 rRbD0K/qRubmVLlBt1LkjEk0Y/AnR+cbZRajCTrOGABf0FVWLUuh3IXVufh0+CXlksA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NGI+qyxawWtXgJrtBEFjBIPFPAHUNcLLZo0yM2hRL5Q=;
-	b=ys4GNcF99P2jELl0TrtXjQn8VTr+CNO8SxM05eqE3o6F/0X7H8U0HzRX48x7OkUjkf6s
-	 PcuAvhiTRkuVqraCktwaKTep/F97c1A/4JU0Dmqzj/d52m7So172oQ/e7bOM06+VEm490
-	 f0jcd+TYTtkcWvhFR/dn2pskPNy3lfP1mg02EtW9RWQ71fWT/Sohj+gJBvKOV9yz9v5aX
-	 FLCV/nV/Z9wr+D1u6FRWWN6w2WLJtLllZLNh185vkUNxofvjeU6+rBllH2m1tqMGXWrLL
-	 OflszBmK5XtNY7e9EqbSNgFyQk24bCj3w/OZ+eRUB8ofl8GwZ72ulUI0IOZbfRQpjQQ==
+	bh=Dx1SmsTds6I6Pa3idUm5ZhIKeSDG+1RPz+HaJ91P3eA=;
+	b=gQfcnvms9zWz9/becVtbbhvblMgdbBlT7WyZMyYdfxV1xuquhv7GEgFycCAZdZMt/bel
+	 5ETMZHs+WVGMXASQ5mRrErhO0ImlvgtxWHIK0XwlAC0NEqt5o1rYIRWge54/kzPaYzkCD
+	 stQavsrmw6UVKOB2OCIVvy8XbZ/+swSXvXQp0t1G8NssW+H9973EZA79WEEpnln558KAk
+	 2NOAme7PKgVGlUi3th9chnAZttLyYdCiVHUhl9l7Pd8qdvyaqBkR7yQe9t/VhF+5EfWtj
+	 VN8PrYtJ8PtMLsxVgvkyjZOsMOaDOdEZ2OKtGob5uH8HpL1+HC4vXtKxPtA7rUvncog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kA4tdsp6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="q5yBOM/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6861A606A31D;
-	Wed, 16 Dec 2026 18:19:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0438C606A321;
+	Wed, 16 Dec 2026 18:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kA4tdsp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CF411F0156F;
-	Wed, 16 Dec 2026 18:19:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q5yBOM/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558AB1F00936;
+	Wed, 16 Dec 2026 18:19:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445186;
-	bh=NGI+qyxawWtXgJrtBEFjBIPFPAHUNcLLZo0yM2hRL5Q=;
+	s=korg; t=1797445188;
+	bh=Dx1SmsTds6I6Pa3idUm5ZhIKeSDG+1RPz+HaJ91P3eA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kA4tdsp6wi0vprctCEN5lVkDU3dGBSNN14VL8fFImKJmrV2v8b8iHtt+L6B5Om4AY
-	 P7SiLcNrs+JFNKpwjJ8FBU0ia1AHZ6BjVqmmvFOUchFYGtjrO01kQGGiafJs9HZawa
-	 eeMvXWeDQ92e2XkTdPOlyr152lEFIMiXJl2eTie4=
+	b=q5yBOM/HKxh0vHKj88JhIbmf+WOhrE+JrF+XkjYnO5+WLt7tVWHYcqIDFXvO8UgXP
+	 9P+Z8E2qZX70QpSfQQJ4nRzzTCBCjtfT+wd/YuwmsUdak/tCKqdOWjMPTAP3g5Jh5c
+	 FThYUN71tmiiX5lSQHTujR+sXy5X37h939PFpbj4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 372/540] gpio: avoid undersized array bitmap in get fastpath
-Date: Wed, 16 Dec 2026 15:50:29 +0100
-Message-ID: <20261216145256.603676995@linuxfoundation.org>
+Subject: [PATCH 6.1 355/540] btrfs: fix return value to report partial success for direct IO writes
+Date: Wed, 16 Dec 2026 15:50:12 +0100
+Message-ID: <20261216145256.128256245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,45 +69,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 539b7b053a247ccc6cd2eec6978d794730cd6d64 ]
+[ Upstream commit d7e82cd9c99ecc0deedce8f90e2ecd558e3c3255 ]
 
-The array get fast path passes the caller's value bitmap directly to
-get_multiple(). The bitmap is sized for the requested array, but
-providers such as gpio-sim process it for the entire chip. With a
-128-line chip and a one-line array on a 64-bit kernel, gpio-sim's
-bitmap_replace() reads and writes two words when the caller has
-allocated only one. The second word is accessed even though its mask
-is zero.
+When a direct IO write in btrfs_direct_write() is only partially
+successful, the remaining data may trigger a page fault retry or a
+fallback to buffered I/O. If this subsequent operation encounters an
+error (for example -ENOSPC, -EFAULT, or -EAGAIN if we are in a NOWAIT
+context), the  current error handling logic drops the count of already
+successfully written bytes and returns the negative error code to
+user space:
 
-Use the existing per-chip path when the chip needs more bitmap words
-than the caller provides. That path uses a chip-sized temporary bitmap
-and copies only the requested values back.
+    return ret < 0 ? ret : written;
 
-Fixes: b17566a6b08b ("gpiolib: Implement fast processing path in get/set array")
-Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/179599846717.10686.17869004160600605139.c258-v2@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Changed array_info->gdev->ngpio to array_info->chip->ngpio. ]
+This goes against the write(2) semantics, which dictate that if some data
+was successfully written before an error occurs, the system call should
+return the number of bytes written.
+
+By returning the error code instead of the short write count, user space
+applications are misled into believing the entire write operation failed
+and that no data was persisted to disk. For append-only workloads that
+blindly retry the entire buffer upon receiving an error, this results in
+a silent data duplication and corruption, as the initial partially
+successful direct IO write is repeated.
+
+Fix this by always returning the number of written bytes if we wrote
+anything, otherwise return an error.
+
+Fixes: 51bd9563b678 ("btrfs: fix deadlock due to page faults during direct IO reads and writes")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ sashal: Adapted the changes to the existing btrfs_direct_write() implementation using err. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib.c | 1 +
- 1 file changed, 1 insertion(+)
+ fs/btrfs/file.c | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index 965ae20611fc9..aa215a872243f 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -2693,6 +2693,7 @@ int gpiod_get_array_value_complex(bool raw, bool can_sleep,
+diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
+index c57103986952c..2433ea97fb850 100644
+--- a/fs/btrfs/file.c
++++ b/fs/btrfs/file.c
+@@ -1589,20 +1589,36 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
+ 	/*
+ 	 * Ensure all data is persisted. We want the next direct IO read to be
+ 	 * able to read what was just written.
++	 * On success btrfs_buffered_write() incremented iocb->ki_pos already.
  	 */
- 	if (array_info && array_info->desc == desc_array &&
- 	    array_size <= array_info->size &&
-+	    BITS_TO_LONGS(array_info->chip->ngpio) <= BITS_TO_LONGS(array_size) &&
- 	    (void *)array_info == desc_array + array_info->size) {
- 		if (!can_sleep)
- 			WARN_ON(array_info->chip->can_sleep);
+ 	endbyte = pos + written_buffered - 1;
+ 	err = btrfs_fdatawrite_range(inode, pos, endbyte);
+-	if (err)
++	if (err) {
++		iocb->ki_pos = pos;
+ 		goto out;
++	}
+ 	err = filemap_fdatawait_range(inode->i_mapping, pos, endbyte);
+-	if (err)
++	if (err) {
++		iocb->ki_pos = pos;
+ 		goto out;
++	}
+ 	written += written_buffered;
+-	iocb->ki_pos = pos + written_buffered;
+ 	invalidate_mapping_pages(file->f_mapping, pos >> PAGE_SHIFT,
+ 				 endbyte >> PAGE_SHIFT);
+ out:
+-	return err < 0 ? err : written;
++	if (err == -EIOCBQUEUED)
++		return err;
++	/*
++	 * Always report partial writes if we wrote something, otherwise it
++	 * could lead to silent corruption for some applications: for example
++	 * if an application does writes to a file opened with append only mode,
++	 * in case we succeed doing a part of the write and then fallback to
++	 * buffered IO and that fails (or return -EAGAIN because we are in a
++	 * NOWAIT context), we mislead the application into trying to write the
++	 * whole buffer again, resulting in duplicating part of the data and
++	 * therefore a corruption at the application level.
++	 */
++	return written > 0 ? written : err;
+ }
+ 
+ static ssize_t btrfs_encoded_write(struct kiocb *iocb, struct iov_iter *from,
 -- 
 2.53.0
 
