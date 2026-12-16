@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439827;
-	b=VPvZvH8cRQYcz0xjTboUk5kB5ZuBm2kl46kLdn9H2zk1xsVBaEz9naowzwFChLSTNZtc
-	 IM+yLyIc6mw7WQlm0cIXeI/xkN/heO/gW1GqFWRGXMJuw4oPRVQ0ZMTKPwSCUlk82vgd1
-	 On8Mh6D12eD9fFFEseC+jHWxJj1VWRrTefpXUEobnfSzWm6ktb3NPlCoN1Kp6pTK6jE2+
-	 BW+iKfHiZ9jj+y4yH3pt5AW2ptvysWEqH0GBKyXK7ZlU5ocwd5f8g8xUIJV1eEGFUwrYC
-	 EFzdThVIEIOJM8RuzoyTsivrG4N8FEO2OVI/ysaIIqzvU68HXjhbACpy8OshbQPlN/w==
+	t=1797439830;
+	b=AuY42l5fhkZVTfJOaXOQLU/5VFFak2Qj92Sga9x/azMKUTkandK+KqJAMEvZ4lekHhPL
+	 NGWrPjCgwyLk4Mv87eF/HRZentERM1EI7Nbijce7LJDrNkog7LSAWBttWWArpZ8BnLIH3
+	 m+kMuo5ePpleaTkhwLpihPnaRUEkLw7b0CtwAKgpGVtNJrN1wxXhVQykc2Uw3/ktt2OAL
+	 11/+B11/+Wvl1qpYlSpGl0SmBrKcfPz/fG4k0613M3I8Ft2W7kwemeS+6xp8svIPe2odr
+	 +jQTMci7WJO3PsaUa6GpC0OE2UTNNGTFMYeE4l3OScpFbcLX2AwxIz9Igj92COuoCcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=E2LAX7A0RJHBYzE2FVaXsGKFglaOWJpgs35AoYJgkRA=;
-	b=uzmrSoD4J0/8IHknei7Or2kGGEVaVy13mU6yDM5HLO6oxzCnoi6TNoSQ3oro2caRAHMj
-	 KSTn5LvIr4UU9ai0gLZbYCQ+tAvpy4vtOo/IXJJItm5E/VK9cgCvgp8ER0ntKKP6ytY6e
-	 jBySHpzEDKyGxQfUrbbidWJYyEAqajkjJhE+WBdnmc1A6Nn1M2079G05cTO/yxUnM3rIV
-	 C3BXtxXR/eUc7KJIgVW4eeE0dX+vYhZFQpEhSjoYYN6Wh4GC9AFNl8LiWSUIgoiW5zGVM
-	 Au2ntql+F8jTN/mU95JgJWzxQUhIL5+Kx7ntDmKddyExkeXFioCZkaa5sBfD0TkebjQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HyY1HH4DP7moTLnesAIKVbvqzkTkkGDhMwKkYW7ZdnM=;
+	b=HV0zGPQtTDCqJDjsDfajUcliPb+ozzaFTxGOi1HKInyNWqha9pOJHJFrYMhj0ck8nJbW
+	 rOMp9Ll/kwIT6axRJKWCwNYmWNA6GB04JyBbuLHwSMKhATfLt9ttGO/y6FClLY9sW2KuJ
+	 YZGjXJqFZ2I186lh1fcrlIEYG4cHZGH97id72QAT5r07DVUYCALCKI9uin1IgSIe47G/D
+	 hdxT2UaN13by2AEH6S4G32hcP8W6TtGxsbwd28KJp+AJGoVN7IJAw9KnE3YJ/uEb/LD+S
+	 HLNkiH/Sp3G2tr2XZLvbMTaMoYhS7EZh/+NqZAn/ySeZMVGEknmMxaEdeUhoaH7yP/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sxa6wW18;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ujWv4YU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92865606A31D;
-	Wed, 16 Dec 2026 16:50:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AED1606A31D;
+	Wed, 16 Dec 2026 16:50:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sxa6wW18
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E53EF1F00936;
-	Wed, 16 Dec 2026 16:50:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ujWv4YU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5651F00936;
+	Wed, 16 Dec 2026 16:50:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439827;
-	bh=E2LAX7A0RJHBYzE2FVaXsGKFglaOWJpgs35AoYJgkRA=;
+	s=korg; t=1797439830;
+	bh=HyY1HH4DP7moTLnesAIKVbvqzkTkkGDhMwKkYW7ZdnM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sxa6wW18QSU3xAOiVq7H9lgJo9IHV3DyRVQynrROliswkMG7Eyc8JY52G46ypsxMC
-	 eI0O6jeqXmTll+fzNrr+FJWeEWis40YF/j4Qkx/z/IInUcuCk675kgiycX9RKSE7D/
-	 C5UhjCSdyepP23Lajf2Dh2lx1gIOEuQ38DCyzMFA=
+	b=1ujWv4YUS//YPEcepr7uQhXtVKJDSbFe9o9CLU+kZHssKm+A1Ujoo8U3PIAmnXN5W
+	 /TUiN2iVBOynedP5EeJ/C8mbjCD0bfUgnjWItUV7jwFoHigCqBW0L990MV3n5WOZ3O
+	 OsJDHDz0LeiVbGCdbrbgiMoW8D0NABTRzjAh1QnM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Jan=20Sebastian=20G=C3=B6tte?= <linux@jaseg.de>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Anfernee Cao <anferneemelokc5@gmail.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 834/986] pmdomain: core: Wait for device link removals before dropping genpd->dev
-Date: Wed, 16 Dec 2026 15:51:33 +0100
-Message-ID: <20261216145348.912356627@linuxfoundation.org>
+Subject: [PATCH 6.18 835/986] pmdomain: core: clear states after freeing them
+Date: Wed, 16 Dec 2026 15:51:34 +0100
+Message-ID: <20261216145348.936073458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -62,59 +61,61 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Jan Sebastian Götte <linux@jaseg.de>
+From: Anfernee Cao <anferneemelokc5@gmail.com>
 
-commit e279833a5362089b65aa512299782fccfc66e1ea upstream.
+commit 831f98ccaebdb71649519eea75094f16a633fc89 upstream.
 
-genpd->dev is embedded in struct generic_pm_domain and its release
-function is empty, so providers free the containing genpd with a plain
-kfree() once of_genpd_remove_last() returns, ignoring its refcount.
+genpd_free_data() frees the genpd power states through the ->free_states()
+callback, but leaves genpd->states and genpd->state_count pointing at the
+freed memory.
 
-Since genpd->dev is registered on the genpd provider bus, fw_devlink
-creates device links to it, and those are torn down asynchronously.
-Nothing made genpd_remove() wait for those teardowns, so the provider
-could free the memory backing genpd->dev while the queued workers still
-used it.
+Providers that allocate the states themselves hand them over to genpd by
+setting ->free_states().  When they fail after genpd has taken over, they
+still run their own free helper, as psci_pd_init() and the RISC-V SBI idle
+driver do:
 
-This is reachable at boot on qrb2210, where the firmware rejects PC mode
-and psci_cpuidle_domain_probe() removes all the CPU PM domains before
-returning -EPROBE_DEFER. The bug is asymptomatic on defconfig, but shows
-up when enabling KASAN or INIT_ON_FREE_DEFAULT_ON. In some builds, it
-causes the kernel to crash a few hundred ms into the boot.
+    remove_pd:
+            pm_genpd_remove(pd);  /* frees states via ->free_states() */
+    ...
+            dt_idle_pd_free(pd);  /* frees them again */
 
-Call device_link_wait_removal() before dropping the final reference. All
-link removal work is queued from device_del(), via
-device_links_driver_cleanup() and device_links_purge(), which precedes
-genpd_free_data(), and flush_workqueue() waits for it to complete.
+The second call dereferences the freed states array and frees it again,
+causing a use-after-free and a double free.
 
-Fixes: 18a3a510ecfd ("pmdomain: core: Add the genpd->dev to the genpd provider bus")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jan Sebastian Götte <linux@jaseg.de>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Clear genpd->states and genpd->state_count once the states have been
+freed, so that a later free helper becomes a no-op.
+
+This issue was found by manual code inspection.
+
+Fixes: 9d976d6721df ("cpuidle: Factor-out power domain related code from PSCI domain driver")
+Cc: stable@vger.kernel.org # v5.18+
+Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/core.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/pmdomain/core.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 --- a/drivers/pmdomain/core.c
 +++ b/drivers/pmdomain/core.c
-@@ -2339,6 +2339,9 @@ free:
- 
- static void genpd_free_data(struct generic_pm_domain *genpd)
- {
-+	/* Pending device link removals still reference genpd->dev. */
-+	device_link_wait_removal();
-+
- 	put_device(&genpd->dev);
- 	if (genpd->device_id != -ENXIO)
+@@ -2347,8 +2347,11 @@ static void genpd_free_data(struct gener
  		ida_free(&genpd_ida, genpd->device_id);
+ 	if (genpd_is_cpu_domain(genpd))
+ 		free_cpumask_var(genpd->cpus);
+-	if (genpd->free_states)
++	if (genpd->free_states) {
+ 		genpd->free_states(genpd->states, genpd->state_count);
++		genpd->states = NULL;
++		genpd->state_count = 0;
++	}
+ 	kfree(genpd->gd);
+ }
+ 
 
 
