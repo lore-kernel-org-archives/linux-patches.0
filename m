@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437923;
-	b=luhDcobD3Qzi3sc+IynHyc21nDRTCzqtP6xtnMdF9Yv/lmC8Qt/UUjhIoRXs1pw8+iCY
-	 dXOyzPiAp4jEZD3v/eyCxELSdkThgUrjEpEtqIkeBAbT4M6gX6g1y+IIiEAclsGIbfvfE
-	 q/rljoEYO3vcwpht3kcxYWY7yjK4cdPEqTWmwihqiQ4NF2aDI9AAyhz85xNJkeZMr+uIS
-	 jrOH226vBwi4+OdU2tXXuemh9J9YZofkgr8fDXYmCykRLROtoMZJYjYBTzi2S2c2GRJ2J
-	 /U8j7ckVx/PkUIfF5SOUL4YXknQAy+4fgcPLQZ3bKDYrS/OR4sw5bKNh05hP614iRLg==
+	t=1797437926;
+	b=nWOIr+Fhbo8upFtgdu1z4Nb9bXcqfls1eQbmwZmc4eCzK1XNvWayhTmrgsJXcVVALvD4
+	 e4PsLW8Tq11K85l701cj2/s3F36PmlQQEQB9PK+7A/ptbLjO3S5/Fy/ANbBV6W6+xtWVe
+	 4IFTRSGuLNMCveG+ly855R4mLW0MaqNnmHOE+sCULiwZcR9pblo6h0N9tCOJqSKoCxrD5
+	 454mq6izyJZjsTaplz0d6TrN6bcFFvI5EzmURuunYHEa2iLB8iN1faoQzDC8zryZl04YM
+	 QWVnA6TNF7RvAqM2DIUzsox3OvC9YWOFJsejgV1N5HDUQKOZtz0yW+zsxIfERIqF0AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437926;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pI9Ec/XmC8G5Xil2Q+vnskezcog66+xsEHGSlxNM0zg=;
-	b=vLPQWtgVENzoM+W4FdjEXCRSrhbYJcx/6RMGTnzRjMU4AogWDDBviCYElNArJMHem7Io
-	 rVMsxgJrk9GKyxo2BoDsj0z/EFSZ3y+GF0fOiOooxzZ2WH622s0gsqnsMWaYiQ0P0Q/tb
-	 CbMNpJqny5+Ht50U7RblJUmg/EjBpfp8vAn1t0LYv6nWpm8bKQvbTR67W1nKl6yhK3UrV
-	 tSDxRm3X8aAA1/td0x9m6/9izlO9NVi93rw2AtxbCkV3eLzojz8p/NYAeLVccEJoKN8q/
-	 LBzKdKC2yN81hNoLUJL/rZoupDZILToXA35QZjDqgtoqJjUIPjNE1T1WYiJwiSRWuQQ==
+	bh=VC4wBvmW6MGSVMXe2bD7PEdpZJ7yHHSXK5sPAAoUpUc=;
+	b=ddLN6ZytcOk6oYACuixjXk8TVqznSuN6UFODlHzeoys3t3b5YuspcG2WwS4PiJLS6oJK
+	 QVipcF9pJ297dkmFGs8TsrpmQlwwLmW0AO2x0mf8Kxv0Grls0qqzeLRi43ekePaHKdH9Z
+	 LCik7ade9HcbAsk+9qH+LPAS65Y3IvEn6H+s3qZRdYDmhqop7/vT3HHYjGJV54b9HT/yT
+	 YykTGEWrStv+9gMQm5hCmYRfis/OyHnF4y5EmSI+S4J/LfuGLhX/9wjM0XjYC5gS1IK4u
+	 HBJ4BanlLl9pCsFazznIlCBAjWaJMBLSimwKXgfP0exA51Ch4UN5WkSiAAvm3JIYVCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dkEHNbYe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lwXTmYar;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B50606A321;
-	Wed, 16 Dec 2026 16:18:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EC0606A334;
+	Wed, 16 Dec 2026 16:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dkEHNbYe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1D621F00936;
-	Wed, 16 Dec 2026 16:18:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lwXTmYar
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 824841F01565;
+	Wed, 16 Dec 2026 16:18:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437923;
-	bh=pI9Ec/XmC8G5Xil2Q+vnskezcog66+xsEHGSlxNM0zg=;
+	s=korg; t=1797437926;
+	bh=VC4wBvmW6MGSVMXe2bD7PEdpZJ7yHHSXK5sPAAoUpUc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dkEHNbYeCWpJFbZZaUphw3+VdATBgLR34h9rOgG7AEql1xsf7JKXHBFj8pFywfUqk
-	 /Q/JtpIYNZWMWQph2/7v3337CpYEwkCYNkzs0fKOaU+yH/bd5yCayJ/fTb/rg4hgJa
-	 2AqgOHfydj/uWRV8wsjst5t4rsYlKmYCFGWCOdZ0=
+	b=lwXTmYarnZBivLC6UkW4PoxIBjAI23WNPtt+Ojolp5muf90zEUtp4svZffXTGf5+j
+	 Iu2tt4+i8pDdOmrx/fbvj3gQUQRCan6ZxuYUNRf6tuqHikWRM0LFGmLwhE7VwYpavc
+	 7BQuPYP7iY9kmU0sIj83JJLgESwPeFTxfsBNVO0Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Antoine Tenart <atenart@kernel.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Joe Damato <joe@dama.to>,
+	Pavan Chebbi <pavan.chebbi@broadcom.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 160/986] tracing/probes: Fix race between probe execution and event file removal
-Date: Wed, 16 Dec 2026 15:40:19 +0100
-Message-ID: <20261216145333.381897113@linuxfoundation.org>
+Subject: [PATCH 6.18 143/986] bnxt_en: return the RING_FREE status to callers
+Date: Wed, 16 Dec 2026 15:40:02 +0100
+Message-ID: <20261216145333.008068849@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,138 +69,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antoine Tenart <atenart@kernel.org>
+From: Joe Damato <joe@dama.to>
 
-[ Upstream commit 3d72601e0d97ef248b589ca9cd01ca6571526b01 ]
+[ Upstream commit 2588a4508ceb7d31480d32302ef26c00c0ba837f ]
 
-A probe being executed can race with its unregistration happening on a
-different CPU and lead to a UaF, which can trigger KASAN or crash the
-kernel.
+hwrm_ring_free_send_msg() reports failure to its caller, but always as
+-EIO, so a caller cannot tell whether the firmware rejected
+HWRM_RING_FREE or never answered it. The TX, RX and AGG ring free
+helpers discard the value.
 
-  BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
-  Read of size 8 at addr ffff888173328390 by task hammer/1619
-  CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
-  Call Trace:
-   kretprobe_trace_func+0x68d/0x7e0
-   kretprobe_dispatcher+0x128/0x220
-   kretprobe_rethook_handler+0x10f/0x1d0
-   rethook_trampoline_handler+0x181/0x510
-   arch_rethook_trampoline_callback+0xcd/0x160
-   arch_rethook_trampoline+0x2c/0x60
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+Return the errno instead. -EBUSY means the request was sent but no
+response arrived: the wait timed out or was abandoned. An error reported
+by the firmware keeps its own errno, for example a firmware BUSY reply
+becomes -EAGAIN. An error from hwrm_req_init() is returned as is. Return
+the value from the TX, RX and AGG ring free helpers.
 
-The race is the following:
+No caller acts on it yet, so there is no functional change.
 
-          CPU 0                             CPU 1
-
-  kretprobe_dispatcher
-    kretprobe_trace_func
-      file = link->file
-                              disable_trace_kprobe
-                               trace_probe_remove_file
-                                 // Frees link after an RCU grace period.
-                                 kvfree_rcu_mightsleep(link)
-                              unregister_trace_kprobe
-                                unregister_kprobe_event
-                                  probe_remove_event_call
-                                    event_remove
-                                      remove_event_from_tracers
-                                        // Frees link->file.
-                                        event_file_put
-      // UaF.
-      file->...
-
-Looking back at history, disable_trace_kprobe used to have the following
-snippet:
-
-  /* Synchronize with kprobe_trace_func/kretprobe_trace_func
-   * to ensure disabled (all running handlers are finished).
-   * This is not only for kfree(), but also the caller,
-   * trace_remove_event_call() supposes it for releasing
-   * event_call related objects, which will be accessed in
-   * the kprobe_trace_func/kretprobe_trace_func.
-   */
-   synchronize_rcu();
-   kfree(link);
-
-It made clear synchronize_rcu was not only there for link users, but
-also related objects. The comment was lost during refactoring in
-b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
-trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
-
-Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
-synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
-freeing the link but the side effect of protecting related objects was
-lost, leading to the UaF described here.
-
-We do not want to put back the synchronize_rcu call as it has a
-noticeable impact when removing probes. Instead, defer the freeing of
-the link after an RCU grace period.
-
-The other snippet of the commit mentioned in the Fixes tag was fixed in commit
-fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
-
-Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
-Link: https://patch.msgid.link/20261202162333.168965-1-atenart@kernel.org
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Antoine Tenart <atenart@kernel.org>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
+Signed-off-by: Joe Damato <joe@dama.to>
+Link: https://patch.msgid.link/20261202185628.847699-2-joe@dama.to
+Reviewed-by: Pavan Chebbi <pavan.chebbi@broadcom.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe.c | 11 ++++++++++-
- kernel/trace/trace_probe.h |  1 +
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/broadcom/bnxt/bnxt.c | 50 +++++++++++++----------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index 33fb1a42bbad3..512e96c5de356 100644
---- a/kernel/trace/trace_probe.c
-+++ b/kernel/trace/trace_probe.c
-@@ -2373,6 +2373,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
- 		return -ENOMEM;
- 
- 	link->file = file;
-+	event_file_get(file);
- 	INIT_LIST_HEAD(&link->list);
- 	list_add_tail_rcu(&link->list, &tp->event->files);
- 	trace_probe_set_flag(tp, TP_FLAG_TRACE);
-@@ -2392,6 +2393,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
- 	return NULL;
+diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+index 373026630ada7..e1a16c09879fe 100644
+--- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
++++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
+@@ -7545,55 +7545,62 @@ static int hwrm_ring_free_send_msg(struct bnxt *bp,
+ 	if (rc || error_code) {
+ 		netdev_err(bp->dev, "hwrm_ring_free type %d failed. rc:%x err:%x\n",
+ 			   ring_type, rc, error_code);
++		if (rc)
++			return rc;
+ 		return -EIO;
+ 	}
+ 	return 0;
  }
  
-+static void free_link_rcu(struct rcu_head *rcu)
-+{
-+	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
-+
-+	event_file_put(link->file);
-+	kvfree(link);
-+}
-+
- int trace_probe_remove_file(struct trace_probe *tp,
- 			    struct trace_event_file *file)
+-static void bnxt_hwrm_tx_ring_free(struct bnxt *bp,
+-				   struct bnxt_tx_ring_info *txr,
+-				   bool close_path)
++static int bnxt_hwrm_tx_ring_free(struct bnxt *bp,
++				  struct bnxt_tx_ring_info *txr,
++				  bool close_path)
  {
-@@ -2402,7 +2411,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
- 		return -ENOENT;
+ 	struct bnxt_ring_struct *ring = &txr->tx_ring_struct;
+ 	u32 cmpl_ring_id;
++	int rc;
  
- 	list_del_rcu(&link->list);
--	kvfree_rcu_mightsleep(link);
-+	call_rcu(&link->rcu, free_link_rcu);
+ 	if (ring->fw_ring_id == INVALID_HW_RING_ID)
+-		return;
++		return 0;
  
- 	if (list_empty(&tp->event->files))
- 		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
-diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
-index 6ebf1f721f8f5..812625ec7715b 100644
---- a/kernel/trace/trace_probe.h
-+++ b/kernel/trace/trace_probe.h
-@@ -272,6 +272,7 @@ struct trace_probe {
- struct event_file_link {
- 	struct trace_event_file		*file;
- 	struct list_head		list;
-+	struct rcu_head			rcu;
- };
+ 	cmpl_ring_id = close_path ? bnxt_cp_ring_for_tx(bp, txr) :
+ 		       INVALID_HW_RING_ID;
+-	hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
+-				cmpl_ring_id);
++	rc = hwrm_ring_free_send_msg(bp, ring, RING_FREE_REQ_RING_TYPE_TX,
++				     cmpl_ring_id);
+ 	ring->fw_ring_id = INVALID_HW_RING_ID;
++	return rc;
+ }
  
- static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
+-static void bnxt_hwrm_rx_ring_free(struct bnxt *bp,
+-				   struct bnxt_rx_ring_info *rxr,
+-				   bool close_path)
++static int bnxt_hwrm_rx_ring_free(struct bnxt *bp,
++				  struct bnxt_rx_ring_info *rxr,
++				  bool close_path)
+ {
+ 	struct bnxt_ring_struct *ring = &rxr->rx_ring_struct;
+ 	u32 grp_idx = rxr->bnapi->index;
+ 	u32 cmpl_ring_id;
++	int rc;
+ 
+ 	if (ring->fw_ring_id == INVALID_HW_RING_ID)
+-		return;
++		return 0;
+ 
+ 	cmpl_ring_id = bnxt_cp_ring_for_rx(bp, rxr);
+-	hwrm_ring_free_send_msg(bp, ring,
+-				RING_FREE_REQ_RING_TYPE_RX,
+-				close_path ? cmpl_ring_id :
+-				INVALID_HW_RING_ID);
++	rc = hwrm_ring_free_send_msg(bp, ring,
++				     RING_FREE_REQ_RING_TYPE_RX,
++				     close_path ? cmpl_ring_id :
++				     INVALID_HW_RING_ID);
+ 	ring->fw_ring_id = INVALID_HW_RING_ID;
+ 	bp->grp_info[grp_idx].rx_fw_ring_id = INVALID_HW_RING_ID;
++	return rc;
+ }
+ 
+-static void bnxt_hwrm_rx_agg_ring_free(struct bnxt *bp,
+-				       struct bnxt_rx_ring_info *rxr,
+-				       bool close_path)
++static int bnxt_hwrm_rx_agg_ring_free(struct bnxt *bp,
++				      struct bnxt_rx_ring_info *rxr,
++				      bool close_path)
+ {
+ 	struct bnxt_ring_struct *ring = &rxr->rx_agg_ring_struct;
+ 	u32 grp_idx = rxr->bnapi->index;
+ 	u32 type, cmpl_ring_id;
++	int rc;
+ 
+ 	if (bp->flags & BNXT_FLAG_CHIP_P5_PLUS)
+ 		type = RING_FREE_REQ_RING_TYPE_RX_AGG;
+@@ -7601,14 +7608,15 @@ static void bnxt_hwrm_rx_agg_ring_free(struct bnxt *bp,
+ 		type = RING_FREE_REQ_RING_TYPE_RX;
+ 
+ 	if (ring->fw_ring_id == INVALID_HW_RING_ID)
+-		return;
++		return 0;
+ 
+ 	cmpl_ring_id = bnxt_cp_ring_for_rx(bp, rxr);
+-	hwrm_ring_free_send_msg(bp, ring, type,
+-				close_path ? cmpl_ring_id :
+-				INVALID_HW_RING_ID);
++	rc = hwrm_ring_free_send_msg(bp, ring, type,
++				     close_path ? cmpl_ring_id :
++				     INVALID_HW_RING_ID);
+ 	ring->fw_ring_id = INVALID_HW_RING_ID;
+ 	bp->grp_info[grp_idx].agg_fw_ring_id = INVALID_HW_RING_ID;
++	return rc;
+ }
+ 
+ static void bnxt_hwrm_cp_ring_free(struct bnxt *bp,
 -- 
 2.53.0
 
