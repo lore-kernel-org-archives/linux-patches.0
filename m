@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444293;
-	b=VDdryCNQjCvrB98oLh2qA0PWJDHuZ1wwIle29PVE+TJGLUoMB1ab0rCQBx+5xeR89rSj
-	 DuiOvKMdzS7Yk9H1HdieugfrvizGwjBoS52kwu8c9gERwF43zcTqzJZChfRwmb95wsf/l
-	 0mHzQs8Q1P1fM4WmorhD/3+mgEpcxW5Iu3vqnCovI2yKW8pDjEFQ44RfuZ01nCajJk8k7
-	 +D6dwHu4EqdCUOX62GLmaMtkmB6T8ISipvCnyi4fee5sYPczfxuI842M8ZxI6Y8J15pUj
-	 D9rEKT8WYuZQxZH14HE9Wq+jIQBauCarloW2N8L9fEVOO3l3lmEGR3qK4y9iTL5z1Mw==
+	t=1797444296;
+	b=Z6i0vittQK9vk/NWFc+ozAPvGcx3iRRiJp8Gb4CPcGcaAnDan7T4+OUQ9e+rQBjy7RjR
+	 TgrAjen+DSCImP/I1ybKIj5XxVl3Pm+YjKMe0+IYo9WHutZ61YnybKURvwc5nViLovuxE
+	 idRjlOpQDrFj2H/bwD/hqELMEUHW0Q9taIzZUfrLIFtlEQ3qh4ohwoZUSjEkK+mSNDktE
+	 h9PPZPWRSIKSXH417ErcWWL6LGATOirECYchjxaM/ZkzpNtbFO4McN5PJbesvfdV9UIYE
+	 TxTO9EVHbEcTKnYGtJH2mONN9KtWf24W7iNXQSukMUfnRGRnEX0IXvrkk2QwKhlguCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444296;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TxkFtB1ELrANQ/pokjJ4e6DASfZ2ywzYJO16XtmOx8Y=;
-	b=00Cx8CvDHcpNT890CuWwzvJylNSTbu/xNhWokvq+XzbLFa/K51nHH+m3O3UuJ6A/3ZSe
-	 yo5Igx5Xt+/ww6NYx6QUIIi9elCMxWpYVI4v/pY5/s8bWG9SG5aTHm/cvPdp4M0B4iT4W
-	 lMzebkPVQ6hV92TGFFfb010+o8hEj0ADR3HBBTW226Pec/VT5Kvl4kk0JCbMhLF9oTQzM
-	 r+FS85xtRoFhwW1p4XSTP78ATXA5Sa09skGG0daRacVfba91Tl/nLKYdGbd001358KIg1
-	 P4xRbesh4bkkwn10uS0ed9jxZg14mMk95XSk+6iA/BrJUDfERc2TTLc2CJD6bHEyOcw==
+	bh=Oah5AgVCfo8VTZgKMPQY8ngc6xAMOjvufn5r0lNwDSc=;
+	b=0DyQtRycniqFRbjFTuziRtl+RQIq8JbTWi3Goz4WO0gzYokXEFLxQx0mv2MS/SQg2xpM
+	 3+uEAyY9XcvPg9w12RVXvanEdxAqYR8UTAxMRsnbco52p7h65YLYNOJNf+fpj4w0Pl3eM
+	 UjlsB6KlfHCEwO0xBzoDgnPWHfJ124hDks1IUUm8aVt4AQ9kxj5TlO0cFi0DwAdf1F+ic
+	 Bnwptc2iaMiFOvusJ1jE4P4e8PpAmdlRrs2IGNgK5SG3sFvyrPq+x5nMenr2Dvxiyz5JT
+	 fHIR+b27AumdoV6C0xg4rBlOR3WlojnxPf4Cxd0KZQdxKpkylTN7b00YI+rS/Lsx0fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i8YCYCnf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GyF8UsCY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7BB606A6AD;
-	Wed, 16 Dec 2026 18:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45831606A6B3;
+	Wed, 16 Dec 2026 18:04:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i8YCYCnf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EABC1F00936;
-	Wed, 16 Dec 2026 18:04:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GyF8UsCY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52CB81F00936;
+	Wed, 16 Dec 2026 18:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444293;
-	bh=TxkFtB1ELrANQ/pokjJ4e6DASfZ2ywzYJO16XtmOx8Y=;
+	s=korg; t=1797444295;
+	bh=Oah5AgVCfo8VTZgKMPQY8ngc6xAMOjvufn5r0lNwDSc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i8YCYCnfuw79WhTpH4Jzjei4IToVkBsAdk41nhFhHLTUJ068QZ3iAZ7tFh0So1TKJ
-	 ldSffrPF8dFg2kY8zbcxOqNUS1DbZ4GvbAoxFhXHkY51N58r/azQe7PRxcJNLBjZ9B
-	 gPJ+CqDKHhft+3dI0wORRhVBownTZy6xWcLeYHoI=
+	b=GyF8UsCYFjuSzf65q6Zs8PWRd43sh7uPiEfwgwBSQWBff8It8ARVIvZXmSq0Loi6i
+	 sXvToXvaBzwbC9JpyiGZ30nqhzY4/y6w3l1Nx9Z1NGxMi6AR0n01q23tbeWDBX1BmZ
+	 91M11v1b+5FRtiF4llLAIfSZvrJgooGw1r3pA5tk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	sashiko-bot <sashiko-bot@kernel.org>,
-	Yige Jiang <yigejiang86@gmail.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
+	Yao Zi <me@ziyao.cc>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 061/540] virtio: Release the OF node when unregistering the device
-Date: Wed, 16 Dec 2026 15:45:18 +0100
-Message-ID: <20261216145247.828954597@linuxfoundation.org>
+Subject: [PATCH 6.1 062/540] pmdomain: rockchip: Only put clocks that have been successfully obtained
+Date: Wed, 16 Dec 2026 15:45:19 +0100
+Message-ID: <20261216145247.855052492@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,59 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yige Jiang <yigejiang86@gmail.com>
+From: Yao Zi <me@ziyao.cc>
 
-[ Upstream commit b31ad78b6fc87209556621f615020fc02390f005 ]
+[ Upstream commit c671660ea0afeada9b6694a5a25a276bbb81e2dc ]
 
-virtio_device_of_init() acquires the OF node reference once during device
-registration. virtio_dev_remove() currently puts it on each driver unbind,
-although rebinding the driver does not acquire a new reference. Repeated
-unbinds can therefore consume references not owned by the virtio device.
-Conversely, unregistering a device that never bound to a driver leaves
-the reference held.
+Since pd->num_clks represents the number of clocks described in
+devicetree, invoking clk_bulk_put() with it will put invalid pointers
+when some clocks cannot be obtained, triggering a warning in CCF like,
 
-Move the put to unregister_virtio_device() so it is paired with device
-registration. Save the node pointer before device_unregister(), which
-can free the virtio device, and put it after unregister has completed the
-driver removal.
+  WARNING: drivers/clk/clk.c:4844 at __clk_put+0xf8/0x12c, CPU#0: swapper/0/1
+  Call trace:
+    __clk_put+0xf8/0x12c (P)
+    clk_put+0x10/0x20
+    clk_bulk_put+0x38/0x60
+    rockchip_pm_add_one_domain+0x2b0/0x468
+    rockchip_pm_domain_probe+0xd4/0x2f0
+    platform_probe+0x80/0xac
+    ...
 
-Fixes: 694a1116b405 ("virtio: Bind virtio device to device-tree node")
-Reported-by: sashiko-bot <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/sashiko-outbox-203883@kernel.org/
+Invoke clk_bulk_put() with the counter used in the loop of obtaining
+clocks instead.
+
+Fixes: d8b384777066 ("pmdomain: rockchip: fix clock leak on domain probe failure")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-Signed-off-by: Michael S. Tsirkin <mst@redhat.com>
-Message-ID: <20261119085343.virtio-of-node-a02bd3cf522b@gmail.com>
+Signed-off-by: Yao Zi <me@ziyao.cc>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/virtio/virtio.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/soc/rockchip/pm_domains.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/virtio/virtio.c b/drivers/virtio/virtio.c
-index 0856ea73e83a8..3a063b3a561a4 100644
---- a/drivers/virtio/virtio.c
-+++ b/drivers/virtio/virtio.c
-@@ -338,8 +338,6 @@ static void virtio_dev_remove(struct device *_d)
- 
- 	/* Acknowledge the device's existence again. */
- 	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
--
--	of_node_put(dev->dev.of_node);
+diff --git a/drivers/soc/rockchip/pm_domains.c b/drivers/soc/rockchip/pm_domains.c
+index 2697977cf24c3..7f20fea08dacc 100644
+--- a/drivers/soc/rockchip/pm_domains.c
++++ b/drivers/soc/rockchip/pm_domains.c
+@@ -667,7 +667,7 @@ static int rockchip_pm_add_one_domain(struct rockchip_pmu *pmu,
+ err_unprepare_clocks:
+ 	clk_bulk_unprepare(pd->num_clks, pd->clks);
+ err_put_clocks:
+-	clk_bulk_put(pd->num_clks, pd->clks);
++	clk_bulk_put(i, pd->clks);
+ 	return error;
  }
  
- static void virtio_dev_shutdown(struct device *_d)
-@@ -509,9 +507,11 @@ EXPORT_SYMBOL_GPL(is_virtio_device);
- 
- void unregister_virtio_device(struct virtio_device *dev)
- {
-+	struct device_node *np = dev->dev.of_node;
- 	int index = dev->index; /* save for after device release */
- 
- 	device_unregister(&dev->dev);
-+	of_node_put(np);
- 	ida_free(&virtio_index_ida, index);
- }
- EXPORT_SYMBOL_GPL(unregister_virtio_device);
 -- 
 2.53.0
 
