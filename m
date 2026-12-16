@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443775;
-	b=NABNAu98Q+p9WjjpFssm6XOTToAnRc622rv0VmlrthPsjH3b9hq7GlgM0bWxS0wKR0aG
-	 wssaGuze6StrFpL/J58I9ZFzg4YgkcNVg2tqNU8D8lRQQeDexlW/SvKdzOcxCTldWb6ts
-	 xQUF+TVvRqhbfuJ6eb3ZSKn6Ws9mukXA/8Ui18sPeFC2ss/9UV0EJ3K7csIm6XbgrlgkQ
-	 H3zMTHf2eMPNdASfK9/K9pAgVbwCCg7dFja4P7d4fFEFhpmc+gt2FY/OhRQLtIKbYWgKS
-	 GoKdxqg8Gr3vytbJ/ykH80o6TBS66luuYIc28+6+oEMXtjXRqoCkp+VNhMMpl1jXzVw==
+	t=1797443778;
+	b=RSt5xvqDnwrfuy7DGor2PCCm0fup0SVP7G2zujn2xwviYIUa5gS3Ibr7g2Se0WUc7SJx
+	 Qjz14mvzZVn5tPMOIkw6CxSk5GWLvYONgsJbkbWWt1FxsmOibi/Rct30YoLHq6kf75Y8J
+	 9J2X3pphMzcKTVJNjfdk9x+9b1m1E0sU5lm/R5rjw3sz7Kjltgfn4xXxT22e2zH0hlhDK
+	 Dbn6vDTUW0/tK9r7WrGEmvnCws+c7VcqRicrnatUbfGb3H+SGk/j9sZLU0sf3qcyMwMI6
+	 OEKuRxA7JRxi70LUrjfqTp8LPN1pvU2sH1yJxZOE61qB5GaCaxy7+BLappdXMb2j+9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443778;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ctMSn+PIbT0VXLHfI1oip/vQ1WJRLTIw0tJX4CSM70g=;
-	b=rt4+G3+0ROOTPnSOKKxpsBS1E7qlzBISQmECyYT9KWa+qCEi/5xPlQC4M/zuXqEu6Lbj
-	 r8l2IOGB9Ch1hQD+FC9p5YLw+H4utbAfHJNJWzBOuLhKzO8u74HARX0gMfbPyq9R8CmN7
-	 CjSWYIz1AFAt4oHuLteBx40pIHNRG1hntxpwzLlvKSLyWTRODqRdLPG3yfd+u36dK11o8
-	 plfQqo0NXWhO09NKlGUItFLCqkzMTK1Ydf6xVRliE8YfwqNioaEAPrxPh1dMJYyg/jgV1
-	 joY8HJG86JtSYywpUKnijeKS3hYEaXsxDovcMwbfgxrjeE5YTRJWs3JVrMEt6WBINhw==
+	bh=5zD/tElXtDa8oHYOH1R8V2+MbHlfqmNaiRuxk3Cg1Ks=;
+	b=oJO/4rZsa/xJ7QlkvmFl+2ENuF1gxPr+hwnwFCApfE2brzvmLzbQvtZe6gLFQtzMk1Lp
+	 DxPN1wrhKGo1JONICOZnJl5jksLUF9D8DCxZsMPnJzD4BCTZ7XLWzRYPPdxYu/niDSLPu
+	 0GVwZXAvg/pBBqMwsIqgbac+fGEhIEyUlRO63JF3xK1d8nICMktawrxTIVV8xgNWuFjqO
+	 a0N2M0vu8OA9Bg0Cx68W89tt5sMovJKxeNRHtSGnZYjlDGDWkse47mXgJd01tlOs6oNBh
+	 wttpwVPRkw7/OoSiwTiazZ8yOYXcf4SrR8+ZhbWIiUh6QoJZcTUQYkXSPUMrriZl73g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxuCA5o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dMRQ8Kfx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF5BB606A31D;
-	Wed, 16 Dec 2026 17:56:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB456606A31D;
+	Wed, 16 Dec 2026 17:56:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBxuCA5o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C501F00936;
-	Wed, 16 Dec 2026 17:56:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dMRQ8Kfx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE3F11F00936;
+	Wed, 16 Dec 2026 17:56:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443775;
-	bh=ctMSn+PIbT0VXLHfI1oip/vQ1WJRLTIw0tJX4CSM70g=;
+	s=korg; t=1797443778;
+	bh=5zD/tElXtDa8oHYOH1R8V2+MbHlfqmNaiRuxk3Cg1Ks=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JBxuCA5o1t63oNCw2gr7DMFQsMQv67oQeocGRuWitZchkBBezL76Jibai5sRHVLUo
-	 xOc81c8/A2BrykiEH7VQUYX1XEBQo3G8CV3U8aVgChI7HY2xleL7TbLC8n/e/au8/V
-	 smUOwz2GosribxeXa1Xd3b5lI+dQFzjqMmWRxpFI=
+	b=dMRQ8KfxX94aEGvPsf5Gz4BSR7hCiukbJtUIwBJlAeA7gxJ5Us0mPjVwtwC2UyQ4n
+	 p7UfmoWH///pPJ1P+AwFcjHvkfqB0Q9ZDqCK74AxrEiSD3UKhKGGxWv5KXwSWI43Of
+	 fQowxamZS0wg/e4P73XkDeUH3/sQ93qHpfAUPc8A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	Manfred Spraul <manfred@colorfullife.com>,
 	Davidlohr Bueso <dave@stgolabs.net>
-Subject: [PATCH 6.6 506/631] ipc/msg: keep expelled receivers from taking new messages
-Date: Wed, 16 Dec 2026 15:51:22 +0100
-Message-ID: <20261216145307.644398065@linuxfoundation.org>
+Subject: [PATCH 6.6 507/631] ipc/msg: serialize receive permission checks with IPC_SET
+Date: Wed, 16 Dec 2026 15:51:23 +0100
+Message-ID: <20261216145307.672291334@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -71,93 +71,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Hyunho Song <songhh06101@gmail.com>
 
-commit c24a7b1e6914a04910b2a3a88a37f723b6cd78dd upstream.
+commit 3c19a3c827f1c47541dae8a541a35a0606c64cf9 upstream.
 
-Patch series "ipc/msg: prevent reads after queue permission revocation".
+do_msgrcv() checks read permission before taking the queue lock.  IPC_SET
+can revoke access after that check and before the receiver joins
+q_receivers.  It then misses the IPC_SET wakeup and can receive a later
+message despite losing access.
 
-A process whose read access to a SysV message queue was revoked by IPC_SET
-can receive a message sent afterward.  A blocked receiver needs no
-capability and can have a different UID from the queue owner.  Patch 1
-prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
-window between the read permission check and waiter insertion.
-
-IPC_SET wakes all blocked receivers, including those whose read access is
-unchanged.  Each leaves q_receivers when it runs; a receiver that must
-wait again rejoins at the tail, so IPC_SET can change their FIFO order.
-Until they run, a sender queues a message instead of handing it to one of
-them.  An authorized receiver may then take it from the queue.
-
-Waking only receivers whose access was revoked is not a small change.
-IPC_SET runs in the setter's context, but ipcperms() checks current's
-credentials and invokes the security hook.  Deciding which waiters lost
-access would need a way to check each receiver's credentials and security
-policy, with appropriate audit behavior.  Leave that separate from this
-fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
-
-This patch (of 2):
-
-IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
-permission check.  expunge_all() leaves the receiver on q_receivers; a
-sender can hand it a new message before it wakes.  If IPC_SET revoked its
-read access, it receives data that was sent after the revocation.
-
-Mark every receiver that expunge_all() touched and skip it in
-pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
-find it and change its result to -EIDRM.  The sender queues the message
-instead.  On retry, a receiver with read access can take it from the
-queue; a receiver whose read access was revoked gets -EACCES.
+Take the queue lock before the receive loop so the permission check,
+message lookup and insertion into q_receivers are serialized with IPC_SET.
+The receiver releases the lock before sleeping.  On an -EAGAIN wakeup it
+reacquires the lock, removes itself from q_receivers, and keeps the lock
+for the next permission check.  The earlier revision [1] unlocked at the
+bottom of the loop only to lock again at the top.
 
 Signed-off-by: Hyunho Song <songhh06101@gmail.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Hyunho Song <songhh06101@gmail.com>
+Suggested-by: Manfred Spraul <manfred@colorfullife.com>
 Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
 Cc: Davidlohr Bueso <dave@stgolabs.net>
 Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
- ipc/msg.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ ipc/msg.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 ---
- ipc/msg.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ ipc/msg.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 --- a/ipc/msg.c
 +++ b/ipc/msg.c
-@@ -82,6 +82,7 @@ struct msg_receiver {
- 	long			r_maxsize;
+@@ -1132,14 +1132,13 @@ static long do_msgrcv(int msqid, void __
+ 		return PTR_ERR(msq);
+ 	}
  
- 	struct msg_msg		*r_msg;
-+	bool			r_expunge;
- };
++	ipc_lock_object(&msq->q_perm);
+ 	for (;;) {
+ 		struct msg_receiver msr_d;
  
- /* one msg_sender for each sleeping sender */
-@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
- 		struct task_struct *r_tsk;
+ 		msg = ERR_PTR(-EACCES);
+ 		if (ipcperms(ns, &msq->q_perm, S_IRUGO))
+-			goto out_unlock1;
+-
+-		ipc_lock_object(&msq->q_perm);
++			goto out_unlock0;
  
- 		r_tsk = get_task_struct(msr->r_tsk);
-+		/* IPC_RMID must still find this waiter and set -EIDRM. */
-+		msr->r_expunge = true;
- 
- 		/* see MSG_BARRIER for purpose/pairing */
- 		smp_store_release(&msr->r_msg, ERR_PTR(res));
-@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
- 	struct msg_receiver *msr, *t;
- 
- 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
-+		/* IPC_SET needs the receiver to recheck its access. */
-+		if (msr->r_expunge)
-+			continue;
- 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
- 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
- 					       msr->r_msgtype, msr->r_mode)) {
-@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
+ 		/* raced with RMID? */
+ 		if (!ipc_valid_object(&msq->q_perm)) {
+@@ -1248,8 +1247,6 @@ static long do_msgrcv(int msqid, void __
+ 			msg = ERR_PTR(-ERESTARTNOHAND);
  			goto out_unlock0;
  		}
+-
+-		ipc_unlock_object(&msq->q_perm);
+ 	}
  
-+		msr_d.r_expunge = false;
- 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
- 		msr_d.r_tsk = current;
- 		msr_d.r_msgtype = msgtyp;
+ out_unlock0:
 
 
