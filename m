@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432963;
-	b=uw/voZVtottqMSRZkmugUmAJTudR5jOl7msGP9vVUAbYeLQdtvvxLKhxqRaKdM/3cvEf
-	 G5c/upEpQ067NqEJor9YvQxHvfp0GrAnQnpnwcw9sqCj+0LnMb2x3K56xAZ0My1BW61DK
-	 Xic3G45/I3ISeEoFVs0GQi7HXs68OtwBRHBrSRPvhvwvebknMouHNdLTm0nWrcg1l1SNz
-	 PIRwSAEHgG4A09ncN97an00UptoU+MWxoaCqh0ERmJ+XLny13OFW4+UBh4EwUHbASbph4
-	 Qg3X6AB8EqgN9dTYGcNKeOa+CLvEVPfbmBiPZob5ugVo+s6/Eok9YDNMD7FM+3Mejgw==
+	t=1797432966;
+	b=MtNqLNkRYx9u8TZRvKEHGCxqRUiHCtAqsXvZJb5GpFJevKY6J9m2Sw1CtmCDMKjywSI4
+	 gUPANJn4rqPeAxwKf55uRGbLXqH0SoP2gU8twZh0H+sowyLq1Mscl3spD+LZOOZvRQvr7
+	 GufsaRDSAmHgPUmMGzNGJAA4XJsSP6MIF73BdNts5X8NKSu8QHIF4Pjl+y4Uc+Eb/7B3B
+	 ZNtWdn8EtjA3kQCpsBlOnW5P16gTHV+82zBDaNZv17Y7PccpmtDSuNdIh7x36kOTdT3Jf
+	 1VsjGJ7wq1MaNJDicskUFs5tAqHl7SldmA1u2Wwzl5+dgmpNE8kE4QdxRIk4rkMKi4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=o75dltbKBy+loSzur1hWcGGGbUbYN8Oj5lJYbHPDQV8=;
-	b=Tp05m/V0oaklhPZ+IbDmBk9tlOKp+OstMx9njoGD3DwEO/FnRru/ebdjKszcCRriuirc
-	 Pnpvm7wW/SOKVkOcuYqxH3KxDCe0esnacoB5eAhnYSdb9ygnRBSgEZ/YV2AnDlc8v6x2W
-	 heGz5sPCNfrjXdrlCdC6YVVzyG9RGwcFttdMZLJ+0OIsp5wxRUl3JyYSjOizQob1rq6I3
-	 zNc4NGxJmOPoqDpzdVlXPZYcUmeDpyZXyp+9xdFUf7c/HEBlteDFTy62M7xMB+kB0phk6
-	 CiALlj/kbtmGtix4QQAAjL33kJt2a45hMepgrpjjD9bnlwDUHusUPcfB+dbjGrrvhAw==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dXSBs9p1kUG4s/UAHwsRuY3/nocDm5LWtTw4U+CbOsE=;
+	b=ucYXv5qvJIJN6+jFGMcDAooXmNDDFUaZINYR1MAp6WxtXtcW0MzrK0b6Mar7HotDBUCj
+	 1QXp3nHNtRLQU6uqyn408sHmhakGS8T4hljObI46UQa43Dn5SRWSev9thOricijDJ5sSZ
+	 qAFQ5CZn3cmNBiL6DaUlJNGvil3VrZqGJQz1MiV0elw2ihAtOuvcFA7rLcDFLyLqVd6eG
+	 rzLOBxf1EA37/MV4Ds8i3DGl20FH3xjYLd8Dste77OMGwWkLVFDMPi3w8vV4I7QxK31ih
+	 sgmAfU8gH8AhlI5Lyxj0d6x6ONoEjDAyXBcGSIiTTeZeQQ6H2G0kdAcMDn/hxxsmJrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BF7na6+k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v3xMTpUb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8EC4606A31D;
-	Wed, 16 Dec 2026 14:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5FE606A31D;
+	Wed, 16 Dec 2026 14:56:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BF7na6+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44A371F01562;
-	Wed, 16 Dec 2026 14:56:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v3xMTpUb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEB0A1F00936;
+	Wed, 16 Dec 2026 14:56:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432963;
-	bh=o75dltbKBy+loSzur1hWcGGGbUbYN8Oj5lJYbHPDQV8=;
+	s=korg; t=1797432966;
+	bh=dXSBs9p1kUG4s/UAHwsRuY3/nocDm5LWtTw4U+CbOsE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BF7na6+kemR5ShvaxDr1mWZkV4LMiWAwcgf8jzYHUjxTkkEUEq8taFILWr9Wbw4w/
-	 VoCOHNxr8S50NffXZGanuZLJFAyfWSeRRPV2l1lI/RjEoqhIPVZfFIewNwbN22gr9/
-	 WdbLiKzA694EKNDZHyGFN8VNoA1a0mN+HGxwPWpY=
+	b=v3xMTpUbSuWfuii/Iy8Cmyeoa/A+P/HNy7mMXbJh/fhLewPMtX7i/M6OMyyGQicBp
+	 xociEN/6mXOF9FU9C7pxsafPh1YHoW3qXcG9AhNpRaqzWjIIOoCJblhSzYjKI+aSEi
+	 eWrplBargFrqah8bfCt3jQl0XZAAgZCfjmTO1TyQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Tom=C3=A1s=20Senart?= <ts@perfloop.ai>,
+	JongHyuk Kim <malhyuk97@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 7.3 0011/1124] io_uring/net: recheck buffer exhaustion after bundled receives
-Date: Wed, 16 Dec 2026 15:35:52 +0100
-Message-ID: <20261216145342.998570182@linuxfoundation.org>
+Subject: [PATCH 7.3 0012/1124] io_uring/rsrc: dont coalesce folios that dont fit in a bvec
+Date: Wed, 16 Dec 2026 15:35:53 +0100
+Message-ID: <20261216145343.021872523@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -61,88 +61,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Tomás Senart <ts@perfloop.ai>
+From: Jens Axboe <axboe@kernel.dk>
 
-Commit 493c207696962f0914aadeaf14ae6e423f34bfce upstream.
+Commit b24e8943f90105a06677ab3c187ee8f93a4f2183 upstream.
 
-A bundle preview can reach the published tail without consuming all of
-its buffers. A short receive into an incremental buffer can leave that
-same buffer available, yet REQ_F_BL_EMPTY ends the multishot request
-without IORING_CQE_F_MORE. A short receive can also leave unused
-ordinary ring entries from a multi-entry preview.
+When a registered buffer is backed by huge pages, the pages of each
+folio are coalesced into a single bvec, with the offset into the first
+folio and the length of each folio stored in bv_offset and bv_len. Both
+are unsigned int, while the import side works with the full 64-bit
+folio_shift.
 
-Validate the empty hint against the committed head before ending a
-bundled receive. Keep the ring check in kbuf and leave buffer
-consumption and the other receive completion paths unchanged. An empty
-hint left by an -EAGAIN attempt also no longer ends the request after
-the application adds buffers.
+For a buffer that starts 4G or more into such a folio, bv_offset is
+truncated and fixed buffer IO goes to the wrong place in the folio.
 
-This affects single-shot bundles too: with 8192 bytes queued and one 64
-KiB incremental buffer, a receive with len 4096 now returns 8192 instead
-of stopping at 4096. With len 2048 and a 6144-byte multishot limit, the
-first two completions keep MORE and the third is terminal, instead of
-requiring a new SQE for each completion.
+Since the 1G cap on registered buffers was lifted, bv_len can be
+truncated as well. A buffer that covers a whole 16G folio ends up with
+a bv_len of 0, and io_import_fixed() then does:
 
-Commit 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties
-the buffer ring") also made these bounded receives end early, so this is
-in part a v7.4-rc1 regression. Real exhaustion and other terminal
-conditions still end the request. No CPU or latency improvement is
-claimed.
+	if (offset >= bvec->bv_len) {
+		...
+		seg_skip = 1 + (offset >> imu->folio_shift);
+		bvec += seg_skip;
 
-Tested the bounded cases in QEMU with the liburing-based
-recv-bundle-exhaustion.c reproducer. Bundle/incremental testing was also
-performed in QEMU on master and for-next.
+for any offset, which isn't when the buffer is a single folio. A folio
+of that size can't be described by a single bvec, so don't coalesce
+those and leave them as one bvec per page.
 
-Fixes: 2f9c9515bdfd ("io_uring/net: support bundles for recv")
-Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
-Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
-Link: https://patch.msgid.link/20261210-hjct-bundle-exhaustion-v1-1-d2cb10e55d91@perfloop.ai
+Cc: stable@vger.kernel.org
+Fixes: a8edbb424b13 ("io_uring/rsrc: enable multi-hugepage buffer coalescing")
+Fixes: b4e41050b212 ("io_uring/rsrc: raise registered buffer 1GB limit")
+Reported-by: JongHyuk Kim <malhyuk97@gmail.com>
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/kbuf.h |   12 ++++++++++++
- io_uring/net.c  |    2 +-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ io_uring/rsrc.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/io_uring/kbuf.h
-+++ b/io_uring/kbuf.h
-@@ -94,6 +94,18 @@ bool io_kbuf_commit(struct io_kiocb *req
- struct io_mapped_region *io_pbuf_get_region(struct io_ring_ctx *ctx,
- 					    unsigned int bgid);
+--- a/io_uring/rsrc.c
++++ b/io_uring/rsrc.c
+@@ -903,9 +903,15 @@ static struct io_rsrc_node *io_sqe_buffe
+ 		goto done;
+ 	}
  
-+/* Validate a selection's empty hint after committing the consumed buffers. */
-+static inline bool io_kbuf_is_empty(struct io_kiocb *req,
-+				    struct io_buffer_list *bl)
-+{
-+	if (!(req->flags & REQ_F_BL_EMPTY))
-+		return false;
-+	if (!bl || !(bl->flags & IOBL_BUF_RING))
-+		return true;
-+	/* Paired with the producer's release-store of the tail. */
-+	return bl->head == smp_load_acquire(&bl->buf_ring->tail);
-+}
-+
- static inline bool io_kbuf_recycle_ring(struct io_kiocb *req,
- 					struct io_buffer_list *bl)
- {
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -903,7 +903,7 @@ static inline bool io_recv_finish(struct
- 		if (sr->mshot_len && sel->val >= sr->mshot_len)
- 			sr->flags |= IORING_RECV_MSHOT_CAP;
- 		/* bundle with no more immediate buffers, we're done */
--		if (req->flags & REQ_F_BL_EMPTY)
-+		if (io_kbuf_is_empty(req, sel->buf_list))
- 			goto finish;
- 		/*
- 		 * If more is available AND it was a full transfer, retry and
+-	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
++	/*
++	 * If it's huge page(s), try to coalesce them into fewer bvec entries.
++	 * A bvec has 32-bit bv_len and bv_offset and can't describe a folio
++	 * of 4G or more (16G hugetlb on arm64 64K pages and powerpc), leave
++	 * those as one bvec per page.
++	 */
+ 	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
+-		if (data.nr_pages_mid != 1)
++		if (data.nr_pages_mid != 1 &&
++		    data.folio_shift < BITS_PER_TYPE(unsigned int))
+ 			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
+ 	}
+ 
 
 
