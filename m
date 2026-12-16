@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439059;
-	b=NVHOrKyIuIsVzd09HLeq8ujtzzKeFD18O+MfZ7CfvU6xUDs11QXxugW7PphEWWp1/Ofw
-	 E0tw4Odpy5S/oGPiZH6XGMBZjAV/nhmeyCb1RkCW3qm+9XcoB7vkODi43walD8YtkEuj7
-	 bxEXmxt1o1r2I0v1/WqWSZRnFRCDSiTlB5FficEKcGtPf8yg3xHO1hs/eiHIG+QiWxdGN
-	 rWxDQGdQPNuZuYoj6F2iIkPtCPW1z400rGKi/zkfgpGXC+a85TfV9YyFki2Pljd3T62Q1
-	 3fMrIZog+ymGF8orCx1YybN+sa9zGIQakYiIJ7rMW7IdWAMCNL4R8ARB2RD5zN7d2ug==
+	t=1797439062;
+	b=FTNN3t74HNIzrIHA8Dax4/4WJL0FywxGVP5aaFsg3SrGg0uxun5DwSTahTfBNLRIFBU3
+	 FDpjmCPo/UNpbYsZ2QWd9tmtilpHBeS7fSMVd5BewQtWZ5QjkIktHdVmS/jx/P+ZIFojE
+	 RVPhddI2Y4eNCk9wRtNy0KqrnaaB4SREOHFdjRwx1mbmbKNHrsgGkIlAwRbxamB13d19N
+	 AcHfAQPLVe3y+bk7fgh2ofj8ckl1s9i50u7FZF4DzK/NbGnCUgQ/c1UPJpsBJlkG92PyJ
+	 Ebl56J9dqmUs3bMmom4ObPJTQpXAs3pjEdXMma4Esl/4IxYQiU0ANOSXG9KXtBmxRkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439062;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=y9o7QBIfP3DPynCNNDzF2ZSxmWxXV6IHZjstG8bAxpE=;
-	b=jNW3g21ohWsqNU3VxS1laajmAPyBDuzo/+YvvImPD8wA8le3rSbLBU1HEX9rQ/HzhXSO
-	 JhQAMmWKNJW2yjW5oPzDfSRjDRzv3Dz6XqOyk3BJ4jX5gigNnLD2hEo4vtVPiOvvEsn7a
-	 PiF+v/tgoRxVgTRrS4Pwu0/lZSfs6ASkQlvUXrfB07bLIKGgpmfOBAdt3GFVnP9jrq7zE
-	 ss1HEzmcFS+fyojr2Jf9v1K4L1GCiryoUQAkVFIk6YxwuiJHxIErA6uo5s3uTli1F9Mwj
-	 ockhQMGkfNzbnDfl1fH6q4GbHwOF1/gonYUD/1Gfj1dg7HjAz9l5vl60RvgyTFsO0Ag==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=K2hPFzhbnKy0bwGaS0y1tuSq0R7GXYmBUHeo6DDfzvQ=;
+	b=dHGeGE/rg5Yj/IaMPlgHDmur4lf18JXNGXXp21mj7GcD8j+YsMujJJ6XzzoEQLJGfhpH
+	 D5cqMW91uo94y9CeErw3PSWOjP0iTENetCgWtiQ9MPLnldjWF5enSR1lTeBXLDALGxOfB
+	 bRd9ukggQyud8DHvHOkuPaFnnXLmB30Y7Mv9cDMbIg8tG/ilD1LQfHpx4rZMmGbcinNyE
+	 eNIjb80eG59vrpZ2c3Zjt1yR925bi1ZFXi1j4JWEvFhIJ1B5VW03wTZ/dPNnsiSA7hoMg
+	 CnnMMpDQkuz0jAtzUVSDiuEh/vuTLRLG/cD8Gj46t+NIQ1Xj78O+b7tN90rcfYG9oMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="JBb/7zZ8";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uEku8aTi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79A1D606A32C;
-	Wed, 16 Dec 2026 16:37:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E07F606A31D;
+	Wed, 16 Dec 2026 16:37:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JBb/7zZ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5DEA1F01568;
-	Wed, 16 Dec 2026 16:37:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uEku8aTi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 997FA1F00936;
+	Wed, 16 Dec 2026 16:37:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439059;
-	bh=y9o7QBIfP3DPynCNNDzF2ZSxmWxXV6IHZjstG8bAxpE=;
+	s=korg; t=1797439062;
+	bh=K2hPFzhbnKy0bwGaS0y1tuSq0R7GXYmBUHeo6DDfzvQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JBb/7zZ8e/EM0PPvbU5y76UiGSU030yGLiy4TVvdytEvYv6Yt5XP1SATA2kwqMNHo
-	 3tQmQf6EHntrjXPR2jbF0EeBMZgh046zFoQJ8CB4yY3cZJ0PeZSoPkmeqIzsIQ2waP
-	 OflgfAtw9yLRneSE5Xjb2UAXObaCOHkEFqPEHHLY=
+	b=uEku8aTiMdWXzD+vmiyZ/n6ZRnEOdxEMxgUqjCsSsHNMOwEeou7pIF1L0lFjKcihT
+	 sA17ZKzwTDV8VGNmEakFKtwGLhG0tjXgm6j6UanCikIh5IE0iz39p3W8MQbqsO3sqS
+	 POhcWPCO+buEVcng+cKq5G8590n+ohKHbNkO598E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Xiao Lu <xiaolu.xie@intel.com>,
-	=?UTF-8?q?Ville=20Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>,
-	Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 6.18 564/986] drm/i915/dip: Write the DIP header last
-Date: Wed, 16 Dec 2026 15:47:03 +0100
-Message-ID: <20261216145342.439662311@linuxfoundation.org>
+	Frederik Schwan <freswa@archlinux.org>,
+	Imre Deak <imre.deak@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Ronald Rechenmacher <ron@fnal.gov>
+Subject: [PATCH 6.18 565/986] drm/i915/dp: Fix source PHY updates for UHBR links with LTTPRs
+Date: Wed, 16 Dec 2026 15:47:04 +0100
+Message-ID: <20261216145342.462687031@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -65,91 +63,106 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
+From: Frederik Schwan <freswa@archlinux.org>
 
-commit 05a8c5ba73a4ff24b76dca0bc1d3bacb638d7def upstream.
+commit c68fd850e226fc93a41d92cdf8dcc397766cc079 upstream.
 
-On platforms with SDP transmission line registers, the packets anchored
-to them are double buffered in the transcoder (TC) clock domain. The packet
-registers are in the core display (CD) clock domain and the whole packet is
-clock crossed on the write of the header (dword 0), so Bspec requires the
-data to be programmed first and the header last.
+128b/132b links use LTTPR-transparent training even when LTTPRs are
+present. The DPRX is trained directly in a single phase, without first
+training each LTTPR PHY separately. The source must therefore program
+its FFE parameters during this DPRX training phase.
 
-hsw_write_infoframe() writes the header first, so the packet is crossed
-before its payload is in place and the previous payload keeps being sent.
-This hits the AS SDP, and the VSC SDP whenever an AS SDP is enabled, which
-is whenever VRR is possible since commit 6a1712052859 ("drm/i915/dp: Enable
-AS SDP whenever VRR is possible or PR !async"). With CMN_SDP_TL, enabled by
-commit bfa597238073 ("drm/i915/dip: Enable Common SDP Transmission line"),
-it also hits the GMP and VSC SDPs: on NVL, entering HDR on an eDP panel
-leaves the image discoloured and scaled until the headers are rewritten.
+The source signal-level update is currently guarded by
+intel_dp_phy_is_downstream_of_source(). With LTTPRs present, this only
+accepts the source-adjacent LTTPR PHY and rejects DP_PHY_DPRX. That is
+appropriate for non-transparent 8b/10b training, but skips the source
+FFE update during 128b/132b training. This affects legacy and DP-alt
+port modes; in TBT-alt mode the Thunderbolt subsystem owns and programs
+the source PHY.
 
-Write the payload, including the ECC zero fill, first and the header last
-for all packets. Packets double buffered in the CD domain have no ordering
-requirement and Bspec recommends using the same order for all packets, so
-use it on all platforms.
+Program the source signal levels for UHBR regardless of the detected
+LTTPRs. Also make the per-lane capability check used by
+intel_dp_get_lane_adjust_tx_ffe_preset() use the source PHY's capability
+for UHBR, rather than treating the DPRX as a separately trained
+receiver behind an LTTPR. Preserve the existing 8b/10b behavior.
 
-v2: Always write the header last, without the platform check. (Ville)
+Enabling UHBR tunneling exposed this older bug on a ThinkPad P1 Gen 8
+with a ThinkPad Thunderbolt 5 Smart Dock 7500. Updating the source FFE
+presets restores four-lane UHBR20 training and both DP displays.
 
-Bspec: 75640, 71197, 74384
-Fixes: e1123e617e51 ("drm/i915/vrr: Program EMP_AS_SDP_TL for DP AS SDP")
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17732
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9746
-Cc: <stable@vger.kernel.org> # v6.17+
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Suraj Kandpal <suraj.kandpal@intel.com>
-Cc: Xiao Lu <xiaolu.xie@intel.com>
-Cc: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Chaitanya Kumar Borah <chaitanya.kumar.borah@intel.com>
-Reviewed-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Link: https://patch.msgid.link/20261113074849.30768-1-chaitanya.kumar.borah@intel.com
-(cherry picked from commit ac7db76062c72cf95c713eb48788f08cbcf18f11)
+Fixes: a421d8a99216 ("drm/i915/dp: rewrite DP 2.0 128b/132b link training based on errata")
+Cc: stable@vger.kernel.org # v5.18+
+Link: https://lore.kernel.org/regressions/40e2af4139b94eaeecd41fcdccb4ec1ef3dc098a@intel.com/
+Assisted-by: Codex:gpt-6
+Signed-off-by: Frederik Schwan <freswa@archlinux.org>
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17848
+Reported-and-tested-by: Ronald Rechenmacher <ron@fnal.gov>
+Link: https://lore.kernel.org/all/DS5PR09MB1353241C0DFC9781B60E696C2DC442@DS5PR09MB13532.namprd09.prod.outlook.com
+Acked-by: Imre Deak <imre.deak@intel.com>
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+Link: https://patch.msgid.link/20261123120954.1115838-1-imre.deak@intel.com
+(cherry picked from commit 2ce1acf5ecdb445fa3bc9b4ccb96f349d08216e6)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/display/intel_hdmi.c |   17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/i915/display/intel_dp_link_training.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
---- a/drivers/gpu/drm/i915/display/intel_hdmi.c
-+++ b/drivers/gpu/drm/i915/display/intel_hdmi.c
-@@ -522,18 +522,27 @@ void hsw_write_infoframe(struct intel_en
- 	val &= ~hsw_infoframe_enable(type);
- 	intel_de_write(display, ctl_reg, val);
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+@@ -377,11 +377,14 @@ static u8 intel_dp_phy_preemph_max(struc
+ }
  
--	for (i = 0; i < len; i += 4) {
-+	/* Program the payload first, the header (dword 0) is written last. */
-+	for (i = 4; i < len; i += 4)
- 		intel_de_write(display,
- 			       hsw_dip_data_reg(display, cpu_transcoder, type, i >> 2),
--			       *data);
--		data++;
--	}
-+			       data[i >> 2]);
- 	/* Write every possible data byte to force correct ECC calculation. */
- 	for (; i < data_size; i += 4)
- 		intel_de_write(display,
- 			       hsw_dip_data_reg(display, cpu_transcoder, type, i >> 2),
- 			       0);
+ static bool has_per_lane_signal_levels(struct intel_dp *intel_dp,
++				       const struct intel_crtc_state *crtc_state,
+ 				       enum drm_dp_phy dp_phy)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
  
+-	return !intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy) ||
++	/* UHBR training always adjusts the source PHY, even with LTTPRs. */
++	return (!intel_dp_is_uhbr(crtc_state) &&
++		!intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy)) ||
+ 		DISPLAY_VER(display) >= 10 || display->platform.broxton;
+ }
+ 
+@@ -394,7 +397,7 @@ static u8 intel_dp_get_lane_adjust_tx_ff
+ {
+ 	u8 tx_ffe = 0;
+ 
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 		tx_ffe = drm_dp_get_adjust_tx_ffe_preset(link_status, lane);
+ 	} else {
+@@ -417,7 +420,7 @@ static u8 intel_dp_get_lane_adjust_vswin
+ 	u8 voltage_max;
+ 	u8 preemph_max;
+ 
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 
+ 		v = drm_dp_get_adjust_request_voltage(link_status, lane);
+@@ -623,7 +626,12 @@ void intel_dp_set_signal_levels(struct i
+ 		       TRAIN_SET_PREEMPH_ARGS(intel_dp->train_set));
+ 	}
+ 
+-	if (intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
 +	/*
-+	 * Packets double buffered in the transcoder clock domain are clock
-+	 * crossed on the write of the header, so it has to come after the
-+	 * payload. Packets double buffered in the core display clock domain
-+	 * have no ordering requirement, so use the same order for all of them.
++	 * UHBR links use transparent training, so the source PHY must be
++	 * programmed during the DPRX training phase even with LTTPRs present.
 +	 */
-+	intel_de_write(display,
-+		       hsw_dip_data_reg(display, cpu_transcoder, type, 0),
-+		       data[0]);
-+
- 	/* Wa_14013475917 */
- 	if (!(IS_DISPLAY_VER(display, 13, 14) && crtc_state->has_psr &&
- 	      !crtc_state->has_panel_replay && type == DP_SDP_VSC))
++	if (intel_dp_is_uhbr(crtc_state) ||
++	    intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
+ 		encoder->set_signal_levels(encoder, crtc_state);
+ }
+ 
 
 
