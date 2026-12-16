@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440571;
-	b=usYA0adG0gYlaY/FkoTctRnFLglUebtEm3zFhDXk/GWdr5exL+PeppcZIijvleODkcTf
-	 5SeHbS1qRLUviQFexz7hN5d+qrprfaUhuNt1bjUKzV0pEB6rkqiPP4+Gxy4JUZ8CECaqD
-	 12nTqLk3eYB1cPR6UapYar7hTc/S6XDArFMfzB31ewTxkkVxn3qS6sefRBlyhLurPYMdS
-	 Jx/n2/Y8VhRaeHbxZSg//WQVyXTAf7nZqfZCDTAB4ughdxM/nn+KfIUBuzpKf4+HmSd8w
-	 ckyygxqic9Sne744qMgkVtjRt7vE2KRmIDAUw74o2N0xbpq23GCRNdIubwW/a2SBOrg==
+	t=1797440577;
+	b=tb7qMJZAvrhqsU5BQTcchSAjIs1fflf4vjeKJld2QXY8sbXOFw39WSeagsFM/v6WEsfO
+	 8+FcTzCjX+371zm3zuit1hsSvM4Rs8CjtCiLmwLslv+VQ2roCE74gUnMsiRuwnd2/F+P6
+	 OJj+HkfSHdIM5mH1gH94LYaHSUcMHUq/dtcjde6FLPJUBUTkqZt5SXFGz7cv53DvJ7TVR
+	 vWhPBE/3QdFQ7SigrVkydJmnlgBrb3n38LSVDQLGZ7it6tJ4AOV6DYyLKdw/weOTQ30PQ
+	 iewVaY+bqAU9TBH83KT2foQsuVvVF1GL7GnWvERWAKFS+a09e/BRfrYfzsirlOnhdyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440577;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O7vhooFKDocLuQ2+LvwoWw0MqWn2Iywu7+owDjvueKE=;
-	b=YVRI1BxyEpfMIqFfMBg1Ugwvn/LmvHguB4zlSbyl3PfZYNc1XQ/Hrju605kqznkhFTym
-	 Ze5Hxl9BQoEOyIzwIty4QmonKPtO+3M79Z4hoo/Y/g8txDUKWZSU/Fm2ATAQZLv2MiOzj
-	 MPL2yZXNCknXO4Dje9hvUmPyQ9iYvaEVYoTzM7IONGkJqU8humIghPDg17jCsX9hufFtU
-	 t/r8Jf1febgoo0nFqzIdpgroFPSoqSLJAfpZndbG718/f0wRN48zvPPWHrfae1hapSoq9
-	 JKHhGVBz5TCokStjBCOAPDNkwVTH8yLkgSdYZ7JIk3+GOs3JDzxjGt5BhPen55KteBQ==
+	bh=J7RvANT/lsiAuiWXDfx9lFRHkSOXkWsZ6FFb0ut4pJE=;
+	b=yrerlgZE8mlOygDI0WoM/lOoAK8nrKlHBLwWAAhGw/FruQGsiFsU29ZvlypqgjV9pfJE
+	 NggRozZYOE6z7u6EqYUDypd8/r6ZoDb9/AQpPGomSm+tuEm7XkYD02VwYDRKi2EafYd6j
+	 efUTfPx3YBp3iUzoAeMac+PR2C9VdiRYTZv06EB6F2U+arARum7ZsJx43ak9HumWrGKYY
+	 jAxUPkxX44fUF1Y/3NzVdbAVA64cRRMcvwh1UEZMyJbDXggd0Pqlkz87wLDOAoEOP+Mz3
+	 jtn26wgW91Cen5WANfKXo/hMC+dnp1kV+3H83yn7+mLnk5jPhdajbQ+Ae8ZkD0yoA0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OPpwyyfD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDYOwQ3P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96485606A31D;
-	Wed, 16 Dec 2026 17:02:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A08606A321;
+	Wed, 16 Dec 2026 17:02:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OPpwyyfD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF1A1F00936;
-	Wed, 16 Dec 2026 17:02:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDYOwQ3P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4FA1F00936;
+	Wed, 16 Dec 2026 17:02:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440571;
-	bh=O7vhooFKDocLuQ2+LvwoWw0MqWn2Iywu7+owDjvueKE=;
+	s=korg; t=1797440577;
+	bh=J7RvANT/lsiAuiWXDfx9lFRHkSOXkWsZ6FFb0ut4pJE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OPpwyyfDvrY8YbfhfLr3L54BR6yk7CRUIBAOyVhasbja7jSTXZfQIoLTOVOTgku9/
-	 CWuiVb4qrB/GEfzrb8vG6uqX89FAb/ciCbedHymD5C+lF5iKGLzv/pzALWFYmAd3uw
-	 YPik24bFd1x0L62/fcNmxphRDRNenkzFcuDkof3o=
+	b=FDYOwQ3Pamabq6pVrDM0Uztd3xiR43R1nPPPdsCI45tPGN+UGJPRmn7fXu3Y9WmFs
+	 mWHgD+lC7hX1x6w/S7jTxiZS73Ytj/f0jGgfgbgDL4IO5yS9OSdD0Npx6703aR7Dvs
+	 lehJnZUlXrSa4XM/d1y9BqI5cwTqm/vJdCcW9Q6k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jinke Han <jinkehan@didiglobal.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Ping Li <leeonion.muyu@gmail.com>,
+	Yifan Feng <evanfengff@gmail.com>,
+	Gao Xiang <xiang@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 116/747] x86/kprobes: Fix boundary check in insn_jump_into_range()
-Date: Wed, 16 Dec 2026 15:43:06 +0100
-Message-ID: <20261216145308.791501357@linuxfoundation.org>
+Subject: [PATCH 6.12 118/747] erofs: keep the current mount options on remount
+Date: Wed, 16 Dec 2026 15:43:08 +0100
+Message-ID: <20261216145308.844059408@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,64 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jinke Han <jinkehan@didiglobal.com>
+From: Yifan Feng <evanfengff@gmail.com>
 
-[ Upstream commit 0877c04c701d93b01bcb006b5e81e11e55246e0b ]
+[ Upstream commit 6a23c95c701cb51f2a0d31636ba0751aa05e4b70 ]
 
-The range checked by insn_jump_into_range() is half-open:
-[start, start + len). However, the current check treats the upper
-bound as inclusive, so a jump target at `probe address +
-JMP32_INSN_SIZE` is incorrectly considered to jump into the
-optimized region.
+erofs_init_fs_context() fills every new context with the default
+options, and erofs_fc_reconfigure() installs them as they are.  So a
+remount that does not repeat nouser_xattr, noacl, cache_strategy= and
+the other options kept in struct erofs_mount_opts resets them, and the
+user xattrs that nouser_xattr hid can be read again:
 
-A valid jump target must be an instruction boundary. A target at
-`probe address + JMP32_INSN_SIZE` lies just outside the overwritten
-region, so allow the jmp optimization in this case.
+  # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  ro,relatime,nouser_xattr,acl,cache_strategy=disabled
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  ro,noatime,user_xattr,acl,cache_strategy=readaround
 
-For example, with a kprobe at queued_spin_lock_slowpath+17, the
-optimized region covers queued_spin_lock_slowpath+17..+21, and the
-next instruction boundary is queued_spin_lock_slowpath+22. A branch
-target at queued_spin_lock_slowpath+22 is therefore outside the
-half-open range [probe, probe + JMP32_INSN_SIZE).
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API a remount changed only the options that it named.
 
-Before this patch, the kprobe falls back to an int3 kprobe because
-the boundary target is wrongly considered to be inside the range:
+For a remount, start from the options in use.
 
-  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
-  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
-  0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
-  0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
-  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-
-With this patch, jump optimization can be used:
-
-  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
-  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
-  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-
-Link: https://lore.kernel.org/r/20261204051704.GA28748%40didi-ThinkCentre-M920t-N000
-
-Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
-Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
+Reported-by: Ping Li <leeonion.muyu@gmail.com>
+Closes: https://lore.kernel.org/r/20261118112523.3824782-1-leeonion.muyu@gmail.com
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Reviewed-by: Gao Xiang <xiang@kernel.org>
+Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/kprobes/opt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/erofs/super.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-index 36d6809c6c9e1..58ea87ebb7c18 100644
---- a/arch/x86/kernel/kprobes/opt.c
-+++ b/arch/x86/kernel/kprobes/opt.c
-@@ -257,7 +257,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
- 	}
- 	target = (unsigned long)insn->next_byte + insn->immediate.value;
+diff --git a/fs/erofs/super.c b/fs/erofs/super.c
+index e34bdaa48666d..a8212839b32cc 100644
+--- a/fs/erofs/super.c
++++ b/fs/erofs/super.c
+@@ -883,7 +883,10 @@ static int erofs_init_fs_context(struct fs_context *fc)
  
--	return (start <= target && target <= start + len);
-+	return (start <= target && target < start + len);
+ 	idr_init(&sbi->devs->tree);
+ 	init_rwsem(&sbi->devs->rwsem);
+-	erofs_default_options(sbi);
++	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
++		sbi->opt = EROFS_SB(fc->root->d_sb)->opt;
++	else
++		erofs_default_options(sbi);
+ 	fc->ops = &erofs_context_ops;
+ 	return 0;
  }
- 
- /* Decode whole function to ensure any instructions don't jump into target */
 -- 
 2.53.0
 
