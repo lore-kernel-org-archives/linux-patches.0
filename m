@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442716;
-	b=b18q+oFdire0dWByndRkF4Zk/VqeMVYsGL5qm8ytTr9EqmClrlw9s5v3Y7HBGkyzdjJB
-	 fR/XV35FzSAmatqhIrlNAnn4bxYY4e5OwmSSji+bGQKRe00it91t0Lc61F6WC+tOdfpMR
-	 GFDWVqkaLlskJ9py/NYvhVpc+Sr745TNAHeiBxZC1jBJuoDx6D5CRGT1cLcNuUzmP4hBi
-	 tm6fsNkcDtdV6Vjcc3AqLSz2J8IXcltrq+Iehf9DUlnQ7QG1xXbzh6grLhxIAArhxV98d
-	 8CCPiQYvmqWo1VD2CZstVn630g01glFuBVG4HPlB74how4Ni5y2ErfTiapKde/jxbkA==
+	t=1797442718;
+	b=AU7ZWl8G3hoR19lFAnfxI0H2VG1Uv8ougSwS4BZ+78VMntmpvZgJzXw1LUkrrv4RZ9x9
+	 tz+teK782zHTUkxOhQEJFJ/4sLC9CQUZ9rO7NKURh70pfl1rkyo2+YVsmwP8a5UsEzxW0
+	 2VS4W9/x3VVrU7BVg7IljaKMRRJBre9Fpy7rBkkzx8lnZzVxYx8zeTeJCfmLdEddrGYO8
+	 J5akP+hN6Jq7eoglJTWy5asoXBnUjg+i4fwIJNusFHbFtPlZWz0k5hzg9DV/Wuy4rXpP5
+	 f2bMH8xhPpDieqXnVW7nVpiaodIzpb9pqo5Q9Ql5uZ6sg6yw6ahnOlJCVXlEvQx+VKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442718;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ahTqAHUWb0LyqUAT7PkGvO14IjliNaM8ONZhqzjptZM=;
-	b=4UNoX7dQObn2Lv+Fv0R8Zif63Ph9WiW7h5btIgr8vN2REq5ww+2VCgrIuXt5lCVZmbKZ
-	 j2w2j/qAfWj8iKkO2Qj0EmH8lo/DHenhHtqYbLNQnLhCmMSGKL34hY08cUTubZBaeLGlm
-	 aANDtdQST0BbslbtfQ1yN0Ehqywz5UbNpHxKLUM3hVuq6Tj9n92w55rR6tXUcz71NXufW
-	 cmh4KCGn5ycqwjeNeNMGdOH6oRSasXcKlkktBeitX2bjaU85x3uVQkt4HfVKeoqZXN2Kb
-	 aYxCYj65jwbms3ufWgpTYF8yRDEHqvkDXmwM2heCsnzkGvULhJx3ajI3l5vmwc30FNQ==
+	bh=pAy3hs8snolbjwn4YmNHVQxjtYzA4rd6QKJz3txFyAI=;
+	b=hdhNlI0KnI/FUKkYiR2KtRIzN4eK8mkrWaU+ha9NZysisGgEZq0AZPIAckh6BshaWXPq
+	 eGbf3Jar4ehJXnNu2dCArecOi8hkW0CRkfPuq/YK0yJgT8L4EdHMctsNi6LgCQLuACnYW
+	 YPysja7JvVG5DI5JO/N3Xv5fUn4vsThWkgwu3iUxjLxuxHhzUJ5Dsc9tuBTncnKdTyB6d
+	 zIYYoOcgY5vz0MzhDhaFukYSIE27FBici0/4pMwMaJedA73NBRR5n05ELHFjPWWh20UnE
+	 XllPNgfX+1V7yJutn4x3iMwv+6TXTQdSIQUl+d6caU/EeLvgobEFefA7rej/FhRPJuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KgRoUdMS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0+tBLgcQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 317FE606A31D;
-	Wed, 16 Dec 2026 17:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF75606A320;
+	Wed, 16 Dec 2026 17:38:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KgRoUdMS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29A3E1F01579;
-	Wed, 16 Dec 2026 17:38:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0+tBLgcQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6A7E1F00936;
+	Wed, 16 Dec 2026 17:38:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442715;
-	bh=ahTqAHUWb0LyqUAT7PkGvO14IjliNaM8ONZhqzjptZM=;
+	s=korg; t=1797442718;
+	bh=pAy3hs8snolbjwn4YmNHVQxjtYzA4rd6QKJz3txFyAI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KgRoUdMS+mHtPPC+Lg0ooAGv7/nDlkeJCTmsrwIiVN6MEdpEaPGP/7jixOvScCoic
-	 EYQ/zss81oXeCw35qrRH3i7Hl5am/DZ3hUwYxj4DF1J4Wdttf+z/mB+eLzZqj+00+I
-	 tBhEjVwfMp34I7O/MpwLVfQai/hGG2+6dUlqO2W0=
+	b=0+tBLgcQXJ/6cLD18Um6Q3xmLrl9BnEQvH7ZeMHI9iG+p03lEzvRIZbu6fn0oCs1B
+	 xRZs6E/9mxUh9eaW5ptcaAGWtmrFTwoRZxbseYJpxc9L0XtXd9q5libk2PFsvCWSv2
+	 r1/es53+tiVsDR4+KSf4AT3MhtyFqtyKuiHyQTcg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 135/631] gpio: mvebu: dont request the PWM GPIO under a spinlock
-Date: Wed, 16 Dec 2026 15:45:11 +0100
-Message-ID: <20261216145257.721715004@linuxfoundation.org>
+Subject: [PATCH 6.6 136/631] gpio: mvebu: report the PWM lines own enable bit
+Date: Wed, 16 Dec 2026 15:45:12 +0100
+Message-ID: <20261216145257.746781981@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -71,85 +71,43 @@ Content-Transfer-Encoding: 8bit
 
 From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 5576f17a4cca87864ec975492e442e1636b7d743 ]
+[ Upstream commit 7808026a0a3e5236f216e1cf41e665484632cf48 ]
 
-mvebu_pwm_request() calls gpiochip_request_own_desc() with mvpwm->lock
-held and interrupts disabled, and mvebu_pwm_free() does the same with
-gpiochip_free_own_desc().  Both can sleep: requesting the line goes
-through gpiochip_generic_request() and sets the direction through
-pinctrl, which takes the pinctrl mutex.
+mvebu_pwm_get_state() reads GPIO_BLINK_EN and reports the PWM as
+enabled if any bit in it is set.  The register has one bit per line,
+so any blink bit on another line of the bank, for example one left set
+by the boot loader, makes a disabled PWM read back as enabled.  The PWM
+core uses get_state() to read the initial state of the PWM, so a
+consumer then starts from the wrong state.
 
-The PWM core already calls .request and .free with pwm_lock held, so
-the spinlock adds nothing there.  Drop it from both callbacks.
+Check only the bit for this PWM's line.
 
 Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
 Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261206092341.951083-5-rosenp@gmail.com
+Link: https://patch.msgid.link/20261206092341.951083-6-rosenp@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 36 ++++++++++++++----------------------
- 1 file changed, 14 insertions(+), 22 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index c3feea58c6dc7..9c7284306d367 100644
+index 9c7284306d367..8dbecc3e72696 100644
 --- a/drivers/gpio/gpio-mvebu.c
 +++ b/drivers/gpio/gpio-mvebu.c
-@@ -640,39 +640,31 @@ static int mvebu_pwm_request(struct pwm_chip *chip, struct pwm_device *pwm)
- 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
- 	struct mvebu_gpio_chip *mvchip = mvpwm->mvchip;
- 	struct gpio_desc *desc;
--	unsigned long flags;
--	int ret = 0;
+@@ -698,10 +698,7 @@ static int mvebu_pwm_get_state(struct pwm_chip *chip,
+ 	state->period = DIV_ROUND_UP_ULL(val * NSEC_PER_SEC, mvpwm->clk_rate);
  
--	spin_lock_irqsave(&mvpwm->lock, flags);
-+	/*
-+	 * The PWM core calls .request and .free with pwm_lock held, which
-+	 * serialises them; gpiochip_request_own_desc() may sleep, so it must
-+	 * not run under mvpwm->lock.
-+	 */
-+	if (mvpwm->gpiod)
-+		return -EBUSY;
+ 	regmap_read(mvchip->regs, GPIO_BLINK_EN_OFF + mvchip->offset, &u);
+-	if (u)
+-		state->enabled = true;
+-	else
+-		state->enabled = false;
++	state->enabled = !!(u & BIT(pwm->hwpwm));
  
--	if (mvpwm->gpiod) {
--		ret = -EBUSY;
--	} else {
--		desc = gpiochip_request_own_desc(&mvchip->chip,
--						 pwm->hwpwm, "mvebu-pwm",
--						 GPIO_ACTIVE_HIGH,
--						 GPIOD_OUT_LOW);
--		if (IS_ERR(desc)) {
--			ret = PTR_ERR(desc);
--			goto out;
--		}
-+	desc = gpiochip_request_own_desc(&mvchip->chip, pwm->hwpwm, "mvebu-pwm",
-+					 GPIO_ACTIVE_HIGH, GPIOD_OUT_LOW);
-+	if (IS_ERR(desc))
-+		return PTR_ERR(desc);
+ 	spin_unlock_irqrestore(&mvpwm->lock, flags);
  
--		mvpwm->gpiod = desc;
--	}
--out:
--	spin_unlock_irqrestore(&mvpwm->lock, flags);
--	return ret;
-+	mvpwm->gpiod = desc;
-+
-+	return 0;
- }
- 
- static void mvebu_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
- {
- 	struct mvebu_pwm *mvpwm = to_mvebu_pwm(chip);
--	unsigned long flags;
- 
--	spin_lock_irqsave(&mvpwm->lock, flags);
- 	gpiochip_free_own_desc(mvpwm->gpiod);
- 	mvpwm->gpiod = NULL;
--	spin_unlock_irqrestore(&mvpwm->lock, flags);
- }
- 
- static int mvebu_pwm_get_state(struct pwm_chip *chip,
 -- 
 2.53.0
 
