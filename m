@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441326;
-	b=LHTUlz1nMNMhAHf4abSxXj5XGxI09dlVfU1vw7Ak1W1fpsZhYl+dJUVQhASpYLnRvAp3
-	 accblUJddxMKPT+1XKo5QJZWHaSf30cYNrfUGwJshMpmH046pyWsmjjY912H2WCSwFt8s
-	 oyrn76VKxOxDy3YQP1kxEJ8pH0dQ4zrwM4CuuzkISyUcLWQ14tXhHYgN6roJ90Ymz1DCG
-	 BYm4E0YfIO9KXBMogVeSQXakmoK0sLdXRdGJUEhONvoJMj5rOrL03+Dsw1xAJnGifSiYo
-	 oriFBJIZ+wos3eljSrsNluhg3eIS5hYCix+ci5rXNDUd+MzxPdheOLfblXvg097Hrxw==
+	t=1797441329;
+	b=vAyEKd0OHr+7XRMb8RLzVtAVNMWC2f1c+B4tVdGW+ugDlnFyTD8VA4PQLsG3+H6+HS5A
+	 lyybTfiCvT43b7uoL0GvQwlG6U8qgOLaN/7TVGCNyPgb37tKe3xz1tUGzgG1mVgDmKe/i
+	 GLnpmLx10uTHpifcoqIhLPqXNh4PX+Om24tIGK73Qjl9DHvnGZ0hM+k/w8TK7nnI4a4pQ
+	 sGrLi/hcpHIGpqxvqt/GiPIKcc5Mv5l0X3sDnSJ8Mg7ukUbzExQo6aYpaAlIyRserEjB8
+	 dmvYEHMgmg+VrLN9EIjY41CJI4nMNn75OihsoFZC7AJ4yOU2kHu6KIaXOKXTFUQWhGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441329;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rAqgwTaF/SR4zTvOWs6HMDlNGrwiZeARukad00BQox4=;
-	b=1MGRntcENrRy6KXx96u0zz82fe7nPN6z72bw3MGYofJYS9bp+BsDHCLaxXVQMcVaMBHE
-	 KecydQbJ8oiHQCFBduXZUKLx/ztT8eIjjz2PZv5gdtIysbwIUiUYcUp6X7W9DIQNs3qf6
-	 Ke7d/bQCxF12Pz7f5ypvO9jkjcO5cWXqt50+bNAT7iNuboNmFW9v9/+2r72qh0TPRehny
-	 4s5caZnqi/jyBpPZBMWx7NR9oIZB86yduQwzhwE9Y3pO6iAc9gQhLAfJFRrJ0HOWskNnn
-	 YqolrUkMmPk8kvlhDXjVJVlPnWKxSHnR7J+wpjOMe2wuIbObZv3c0tghfH1uE5u03+g==
+	bh=LPAkQgVHmEJPkxNF78ChC2vnOWow8G/GIj9yh3d6i9o=;
+	b=l6LBdF+HpyiEZvCG4h6ZapNa6JpybvLsdxjN5hYvj/NAxs/Hp3/rn8sUGwcbpqGtpj96
+	 zoiTqg7VE0CEAyFWs5L4SRXbfKYixI958GGQXssO5pn1D73iOuUi9b203kynzp1x9qpIM
+	 1d3XtexYKjNbys7KFRf1fksl3hpvU42A3EYJ19hRtfuowlsOEsF3qI8cFliL+A21igW2I
+	 brTFfBqxjXK5CRmMdR1adUR2tHEa/08uk7+36ztH49m4awrlMGuquRu57Pv8/+wa8/lOr
+	 I5gM/chOrvAPLYMWiUkpMqNqV5vfUdyAavex3fr38aM3+EhziQFIuLgWm3dKl/WJt4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OJ3SkCyv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVekIE+S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7670606A31D;
-	Wed, 16 Dec 2026 17:15:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB06606A320;
+	Wed, 16 Dec 2026 17:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OJ3SkCyv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 234E91F00936;
-	Wed, 16 Dec 2026 17:15:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bVekIE+S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25761F00936;
+	Wed, 16 Dec 2026 17:15:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441326;
-	bh=rAqgwTaF/SR4zTvOWs6HMDlNGrwiZeARukad00BQox4=;
+	s=korg; t=1797441329;
+	bh=LPAkQgVHmEJPkxNF78ChC2vnOWow8G/GIj9yh3d6i9o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OJ3SkCyv5T+Dw1117J1kAAIae7Z4yb/WjdWSwU8oENX6Kyb08lH5k8SpGOhNu1uT+
-	 7jEwBJsMU+Db4SwacfIFftFwDW21P9dgbeDBGFl7N2iqRoy8fbQz9hyg6xobiZV2+i
-	 npMKTlyfWxNW/E8A+ihzDIHWrGBzt/wKi9caWJPM=
+	b=bVekIE+S+WyXBN9Euf4u7p/sW3XZq9roHNUyBGKw/iNuIhhWxCjasermlAdFyVzz4
+	 nYeWX7D7V2idhM5UiCoCeZBOkDnw6zriHwT8po4ow8H4XJqWA9AFyALAFjW4EGE5md
+	 YdazMFDVArrc9tc666rJwimJyDal8lkdS1f54m3c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	lty <781735889@qq.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.12 347/747] ext4: propagate errors from fast commit create replay
-Date: Wed, 16 Dec 2026 15:46:57 +0100
-Message-ID: <20261216145315.357619186@linuxfoundation.org>
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 6.12 383/747] ALSA: pcm: Prohibit linking from/to OSS substream
+Date: Wed, 16 Dec 2026 15:47:33 +0100
+Message-ID: <20261216145316.365087799@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,65 +66,33 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: lty <781735889@qq.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit 489b444770b16cfdde86e10c05766da976a57928 upstream.
+commit 38d4c914df0b5511274ce68271d4bb736052012b upstream.
 
-During fast-commit replay, ext4_fc_replay_create() can fail while
-looking up the parent directory, initializing a new directory, or
-dirtying the replayed inode.  The parent lookup error jumps to the
-cleanup path while ret is still zero.  Errors from ext4_init_new_dir()
-are explicitly converted to zero, and the return value from
-ext4_mark_inode_dirty() is ignored.
+The linked PCM is provided only for ALSA-native substreams.  Since OSS
+emulation layer has exceptions and complications, we should avoid
+mixing with OSS substream.  For more safety, add a sanity check to
+snd_pcm_link() and prune the OSS substreams.
 
-Consequently, replay can report success and mount the filesystem even
-though the directory creation was not completely replayed.  A failed
-parent lookup, for example, leaves an unconnected directory inode.
-
-Propagate these errors so journal recovery aborts rather than completing
-with inconsistent metadata.
-
-Tested with QEMU fast-commit directory replay and injected failures in
-the parent lookup, directory initialization, and inode dirtying paths.
-Before the change, recovery completed and e2fsck reported an unconnected
-directory inode or inconsistent inode metadata.  With the change, JBD2
-reports recovery failure and the mount fails in all three cases.
-
-Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
-Cc: stable@vger.kernel.org
-Signed-off-by: lty <781735889@qq.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_46A95D4281B70962D6EC1D523A85C448DC09@qq.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261203113501.1222374-1-tiwai@suse.de
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/fast_commit.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/core/pcm_native.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/fs/ext4/fast_commit.c
-+++ b/fs/ext4/fast_commit.c
-@@ -1683,12 +1683,12 @@ static int ext4_fc_replay_create(struct
- 		dir = ext4_iget(sb, darg.parent_ino, EXT4_IGET_NORMAL);
- 		if (IS_ERR(dir)) {
- 			ext4_debug("Dir %d not found.", darg.ino);
-+			ret = PTR_ERR(dir);
- 			goto out;
- 		}
- 		ret = ext4_init_new_dir(NULL, dir, inode);
- 		iput(dir);
- 		if (ret) {
--			ret = 0;
- 			goto out;
- 		}
- 	}
-@@ -1696,7 +1696,7 @@ static int ext4_fc_replay_create(struct
- 	if (ret)
- 		goto out;
- 	set_nlink(inode, 1);
--	ext4_mark_inode_dirty(NULL, inode);
-+	ret = ext4_mark_inode_dirty(NULL, inode);
- out:
- 	iput(inode);
- 	return ret;
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2335,6 +2335,8 @@ static int snd_pcm_link(struct snd_pcm_s
+ 	    substream->runtime->state != substream1->runtime->state ||
+ 	    substream->pcm->nonatomic != substream1->pcm->nonatomic)
+ 		return -EBADFD;
++	if (is_oss_stream(substream) || is_oss_stream(substream1))
++		return -EBADFD;
+ 	if (snd_pcm_stream_linked(substream1))
+ 		return -EALREADY;
+ 
 
 
