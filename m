@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440663;
-	b=bY5C0pCfkVieCzv8qzVZ/kwnDdTZLT44ADljlFA1C1djQIeV5oHht6JScwZWBBIiVOPJ
-	 Is/Zq61cDsbQqodlMS+pVjAfHwVJkaV+z2O+cEpDnrvK8B0aJgbKGyWS8y9C12CdOwLzh
-	 NOJ8AXkfrBrYf9uXjbdcl3dbbQPPUaTmDCLppQNfnDjg+JyMrAn/eSxKjn8Z4VyvEWlgX
-	 uMtWBjrsnhjolM5ClMCvjNeVMXpbFO0Kn1tH7dBy4VE6KEXoAS5sbUWhi5VvqSLnXFlfs
-	 wIqL/+xBIbYHIxJrl/BfuHV9Knnb98SsMgZ8qKwrHv6JhqW3JuUcJZf3kL7DP+Xgcsg==
+	t=1797440666;
+	b=NcziRc0tn9+Z5nyX4UVIQdwkNCFxitLGpRVg82b1rdxbUiF/hicCBUiL5GR3moNG4n8B
+	 ZoAJqmlgdN2BeCcIZ7x+3YalVIzuP4SZZc8CUsYtMCAQWYynnJ6nN2yrpY51GUPSgTS0S
+	 YYvdLNATR0lW5wCbbaVQcwrJpDJIF4mQHXL0EL0QAxN24kLkqggZmkGBWm9noG7qPoqnP
+	 /NiSYSvJk7F7j++JDrpw3Xw3RRiBy8gYTlM3DPc4wpEBZaZ7mQwef3C5FFMUvrnjqDrAm
+	 riKFXhi1i/5zCsB+5YX+lwAucAfw8wTid8mS8hEofMVX3oIv66TgEzLCGW1BwtTwq5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440666;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+k+cIlIu9hlkKFBURV1SOGgqS9N5RQ/oyuV/iE13uXQ=;
-	b=oTsNy6I2mV+7bqHPSnVuHxfSD90sOUrev4UWf0PKSuelaZvEt8++M37IbMf0btAcYLPj
-	 5ZuplIaoeUDzG6xqShsVQnAOQbzZjv6UtFXx8q9LTSq0oqY+JzU7LxioYBvZguVu8Xi7L
-	 gnTVoxqvbfGvDYvPNHQvfratURscF+W54SIX90Kusx7GvpHuHFhiDWlqnjYCGHNFy/HyW
-	 7m8byj7Or/EpOc1QCHxbHLKMk7AxXpURneBNkg/JKOWhP6+dMCjG0eLsS/7AHNrRJziTs
-	 xzFiLoTC6Jr4GfizPoez+SsEHDzeiGgjWT0h4DPW9c9opVavffDZANGVshWIXxaR6Kg==
+	bh=ZFvxDwMOWGqSVnz1L2Nt7FI62twi9wEtDaC4p+sSOsA=;
+	b=TD/N6GnsXT/VCdCrK/T+KJR8c0U3yMEtSJhRvHGbA+TupLqeVfbRo6v1tequ46Rq9Y/X
+	 4j5Hp2DNBb5gyhrH9FK4QcX+DzvUMT55Ziew6+VRkl8MGUwXSaU7LeWQJteUAUbNXJV1l
+	 jS98c94Kk+pwZJ9FGFvtBi+Jsnxf8esLPMHA8BDxhF3V7Guxrt79Y6l/plPb1EyTcNnCx
+	 5LwQn1+VmXIjb0bWDMAv3SwpDgR/uzjHY6rB+pq1O36hbKouS/wJWVbqID4w7IuGFd8ki
+	 0DyL7G37fGfwTI7CHYoLvf/mjE6QjHv8eVBNySvYpB9UQNtJ041QAVVpRO6oPi8sLeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yk5dxnnE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UhNzomgO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F41606A31D;
-	Wed, 16 Dec 2026 17:04:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C333E606A322;
+	Wed, 16 Dec 2026 17:04:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yk5dxnnE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167411F01565;
-	Wed, 16 Dec 2026 17:04:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UhNzomgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC811F01562;
+	Wed, 16 Dec 2026 17:04:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440663;
-	bh=+k+cIlIu9hlkKFBURV1SOGgqS9N5RQ/oyuV/iE13uXQ=;
+	s=korg; t=1797440666;
+	bh=ZFvxDwMOWGqSVnz1L2Nt7FI62twi9wEtDaC4p+sSOsA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yk5dxnnE3W2HnqupWieH8aIClOnchdWnUbFNuJMBwoPw1kj2yE6ESv9rqzyiHvdGJ
-	 wnzjiCy04A9kD8y8CSkKS9eqmXxVoI/4w0E1o9otkDCFk8XVQ7PTvnQgn6Rk1JvdMb
-	 7OOxBU1unrSCBBsf7nvp00paosCCVx1a/hUvkpsI=
+	b=UhNzomgOsDrubLKWt8fIjfpdD/i+7HyoyofMo8sbxmGfVXcuK1H1CHcAz2Jehd16A
+	 awADmoCUoaNz+aPqnAwX1ihSF4lXOwBE/nPac9VzCADHd93IQSa4Nad7K4CjaI6T+W
+	 IqF3GPYWmIyswKcjPjRyHlIXYAHpCBwdHafHqmlc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
+	Gwanhyun Lee <gwanhyunlee@gmail.com>,
+	Junyoung Jang <graypanda.inzag@gmail.com>,
+	Florian Westphal <fw@strlen.de>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 150/747] cgroup/freezer: test the freeze trap bit under siglock
-Date: Wed, 16 Dec 2026 15:43:40 +0100
-Message-ID: <20261216145309.716164215@linuxfoundation.org>
+Subject: [PATCH 6.12 151/747] netfilter: nfnetlink_queue: drain cleanup work on netns exit
+Date: Wed, 16 Dec 2026 15:43:41 +0100
+Message-ID: <20261216145309.750953013@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,54 +70,70 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Junyoung Jang <graypanda.inzag@gmail.com>
 
-[ Upstream commit 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe ]
+[ Upstream commit 60c6d3f41fd2dc22e1782f2a1ba9cf1cd498cb1b ]
 
-When a task leaves the frozen state while its cgroup is still freezing,
-for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
-and TIF_SIGPENDING so that the task traps again. It tests
-JOBCTL_TRAP_FREEZE without siglock.
+NETLINK_URELEASE unlinks an NFQUEUE instance and schedules its
+destruction through queue_rcu_work(). The RCU callback queues
+instance_destroy_work() on nfq_cleanup_wq. Queued entries retain
+entry->state.net, but nf_queue_entry_get_refs() pins only their
+sockets and network devices.
 
-cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
-siglock. If the task sees only the first store, it can return to user
-space while it is counted as frozen, until the wakeup kick arrives. Take
-siglock before the test. The window is a few instructions wide, and this
-was not reproduced.
+A migratable device can return to init_net as the old namespace exits.
+cleanup_net() waits for the RCU callback but not the work it queued.
+It can free the namespace before instance_destroy_work() calls
+nfqnl_reinject(entry, NF_DROP), which dereferences the old state.net
+in nf_hook_entries_head().
 
-Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+A reproducer on unmodified mainline with KASAN and lockdep enabled
+reported:
+
+  BUG: KASAN: slab-use-after-free in nfqnl_reinject
+  Workqueue: nfq_workqueue instance_destroy_work
+
+The free stack included cleanup_net(). The trigger used
+initial-namespace CAP_NET_ADMIN and a migratable virtio-net device;
+it required no kernel modification or fault injection.
+
+Drain NFQUEUE cleanup in the pernet exit batch. rcu_barrier() waits
+for pending RCU callbacks to enqueue their work; flush_workqueue()
+then completes that work before cleanup_net() frees the namespace.
+The batch hook avoids a barrier for each exiting namespace.
+
+Fixes: 936206e3f6ff ("netfilter: nfnetlink_queue: make hash table per queue")
+Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
+Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
+Reviewed-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/freezer.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ net/netfilter/nfnetlink_queue.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index 617861a547935..22e193cd1e7c0 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -139,10 +139,17 @@ void cgroup_leave_frozen(bool always_leave)
- 		cgroup_update_frozen(cgrp);
- 		WARN_ON_ONCE(!current->frozen);
- 		current->frozen = false;
--	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+	} else {
-+		/*
-+		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
-+		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
-+		 * parent returns to user space right after this.
-+		 */
- 		spin_lock(&current->sighand->siglock);
--		current->jobctl |= JOBCTL_TRAP_FREEZE;
--		set_thread_flag(TIF_SIGPENDING);
-+		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
-+			current->jobctl |= JOBCTL_TRAP_FREEZE;
-+			set_thread_flag(TIF_SIGPENDING);
-+		}
- 		spin_unlock(&current->sighand->siglock);
- 	}
- 	spin_unlock_irq(&css_set_lock);
+diff --git a/net/netfilter/nfnetlink_queue.c b/net/netfilter/nfnetlink_queue.c
+index 1d827858155f9..589d57b6d2d19 100644
+--- a/net/netfilter/nfnetlink_queue.c
++++ b/net/netfilter/nfnetlink_queue.c
+@@ -1911,9 +1911,17 @@ static void __net_exit nfnl_queue_net_exit(struct net *net)
+ 		WARN_ON_ONCE(!hlist_empty(&q->instance_table[i]));
+ }
+ 
++static void __net_exit nfnl_queue_net_exit_batch(struct list_head *net_exit_list)
++{
++	/* Wait for RCU callbacks to queue instance cleanup work. */
++	rcu_barrier();
++	flush_workqueue(nfq_cleanup_wq);
++}
++
+ static struct pernet_operations nfnl_queue_net_ops = {
+ 	.init		= nfnl_queue_net_init,
+ 	.exit		= nfnl_queue_net_exit,
++	.exit_batch	= nfnl_queue_net_exit_batch,
+ 	.id		= &nfnl_queue_net_id,
+ 	.size		= sizeof(struct nfnl_queue_net),
+ };
 -- 
 2.53.0
 
