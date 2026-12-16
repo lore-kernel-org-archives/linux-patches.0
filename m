@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440530;
-	b=iGxiR3cVkCuTReLwq7mbTVJo6czVDGB302CKABlUZwhZU2S72b+qllvVWyCxXEeuC59Z
-	 6cMm0otDxD9vYw6fzklrgWgubUy42tRbuftF5d5GIrWohr0Qyy/AAiKQrclFCuIKwKrQd
-	 /6enoxzMFHDwXeZFygkus6wGD4h4G+q4dmIeALvu2c2McFqrW3pGlfNr0eLmMsxkl/T8u
-	 qMSLCci4g5rWiBOIp8tBl4/YvuAgAM+Xp6VMIXU1sPwiw9a6Rp6RdsWVmgVrJ/my7/FGj
-	 Cf2Zeqnt1GL4gp7668WVbkKOAz3c+t7YnsJkxCioql1xR5qO17dyouo/VLRz/aoyQJg==
+	t=1797440532;
+	b=DvcfcFBk1hfdbYJFvbYypNhuyGTl7aSZljMxW2OrUAfb7K8jOkDJJMoYFSTBnh0k0mH0
+	 kZjPrXt4LddTNg51YviTM2LK9K1TWfzK7oEenDPbwGcQpmFmr20G13olOeWOAGsStCHDV
+	 RJs67rWK6Vw6OsX8R0q3W2r1L5oydbrXK4o6qVUJfq/5O4agZv0i4J2dXvdjvXWDE3a0Q
+	 OVx284R/dqFm3D4RZwntqo0CO1EVb1imyGXOs077BaKXedS8UgXbguxvqOovZTpsNLTru
+	 FLIMVAIda/KNHmww/nF8+fCWgs6BghySUuLNBf0/FF9KCAvOPm0CbtQ1n/9OENtV6Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440532;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fy/SNiMRwkqdUIBOEIOKMV2t6WIGYC6R/OhwSi1WxG4=;
-	b=0gVXbEsQRGfBMTrg/Izg7awvzpXwp0cOrORA7pFuGMfy3AkP33iY15FzP1FRZRK9qfAW
-	 dkMXIdH2GJKzRq4HxuFv1gbk4U0hWqAv+XqZU1qZvQkLHz0F9CeIZMwkjKW2FeQ3u+xGQ
-	 oyYi3CVAtT31Juq6xBKw2J7Lh3vYjOAh7fmqJS4/UYSG+SwIc1+LyKSa/QKcKIkMPH8WP
-	 ZfJqNZWpeC1rnsUEOOetcmEglUv5l+u5nW+EGtHOg3VQinmTxW6+5v473Yafa0nAwS83N
-	 0KpN35ffAp6HXoVPi4yOnT3t1yQj+mpRPwSyOw58RKE2Gmdv2Pxk0NVP/wWJIZotVkA==
+	bh=XAOJJHvMhR26qBHKVy25q22Pudj4U9Q6BDxEfVReOoc=;
+	b=jAF8NFXNzJszUKay60NjubqXMAkhiYrLKUfUWbT6mvFJ0zkwp5H1qjYbNpCCG+pEq8Ww
+	 9MzimGBAExWaB+gMGHhaOcglH5cx2vgNrTdoZ6CDMHDMTYqzwBQbI98gcqG2yCxnnX39n
+	 rd2F4J6RRpFJxtjwscO+gz4y+g3bb4TiOMdnA8J4D3Jylz7ySwaThreqCNiaYfHE6oE4G
+	 6tkua+3Ckoyxo4v3HBSGGK/t6ek1gvgSu//IkI1bBMsGWxyRkleW82fc0NmunTBOm9bOA
+	 CnSjItesBJJwkUMV8LBiQ60B5Q9yeOygQnvVRFP84NXMegXXdE+cAyoaB+f1jwiBvug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yrf2O+QN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pjCiZvBX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26020606A31D;
-	Wed, 16 Dec 2026 17:02:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86E5606A31D;
+	Wed, 16 Dec 2026 17:02:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yrf2O+QN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9B21F00936;
-	Wed, 16 Dec 2026 17:02:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pjCiZvBX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380E71F01566;
+	Wed, 16 Dec 2026 17:02:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440530;
-	bh=Fy/SNiMRwkqdUIBOEIOKMV2t6WIGYC6R/OhwSi1WxG4=;
+	s=korg; t=1797440532;
+	bh=XAOJJHvMhR26qBHKVy25q22Pudj4U9Q6BDxEfVReOoc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yrf2O+QNaLC2demDsh4x/ALki4NS2O7yfErfRpVILRcDELRKOxJwzop+BUODJPv9Z
-	 eBYVHUEBQANahRWoi97ASSCce6JeONeZR0iPcD+NQ9gwVUjyvHH6vnJTqNgY2lYFhP
-	 qPt/bfiUHWp9vnnUqyDAcWMM5k64TfdvfQI9gSNo=
+	b=pjCiZvBXX+DRXrZzgqsD+nY/r6X3Kc5kSgS9ExpAaGPD1fjsPY45qpp2+2iYgNFuT
+	 ddeDlySAFvS5FxxOz609JgkHdzW57A2Vxqic0UnO6AeVikHZ0V5KvxoXNrKsrTl6Mt
+	 xlmYGbzqwccDdMn44jlZUSM0lFHTevPdncSKfQJg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Burton <jamesburton@meta.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
+	syzbot+c5f8a81e794d4a4f2014@syzkaller.appspotmail.com,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 063/747] af_unix: Unify scc_index when finalising SCC in __unix_walk_scc().
-Date: Wed, 16 Dec 2026 15:42:13 +0100
-Message-ID: <20261216145307.345364461@linuxfoundation.org>
+Subject: [PATCH 6.12 054/747] wifi: cfg80211: get the wiphy out of a dying network namespace
+Date: Wed, 16 Dec 2026 15:42:04 +0100
+Message-ID: <20261216145307.027177653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,129 +68,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Johannes Berg <johannes.berg@intel.com>
 
-commit 4a4263dfeabad72f95e8ab6e15146861fa4144dd upstream.
+[ Upstream commit 4635b1a1c1d693178a537446a6e09963f0fdae52 ]
 
-Commit bfdb01283ee8 ("af_unix: Assign a unique index to SCC.")
-changed Tarjan's algorithm to update lowlink with lowlink,
-which is called lowpoint (unix_vertex.scc_index).
+When a network namespace is destroyed, cfg80211_pernet_exit() moves any
+wiphy back to the initial namespace, and just warns if that fails. But
+moving an interface can fail (due to allocation failures), and then the
+wiphy is left behind with a garbage netns pointer:
 
-unix_vertex_dead() assumes all vertices in an SCC share the same
-lowpoint, but this is not always true if an SCC has two or more
-back edges, depending on the order of DFS.
+  Kernel mode fault at addr 0x30
+  genlmsg_multicast_netns.constprop.0+0x46/0xcf [cfg80211]
+  nl80211_notify_wiphy+0xcd/0xe8 [cfg80211]
+  wiphy_unregister+0x169/0x3fc [cfg80211]
 
-For example, the graph below has two back edges from B to A
-and from C to B.
+Note that commit debac3a20dec ("net: Remove conflicting altnames for
+dying netns in __dev_change_net_namespace().") fixed another path
+that could reach it without allocation failures.
 
-  A --> B --> C
-  ^    | ^    |
-  `----' `----'
+Remove interfaces that cannot be moved instead of failing the switch,
+so that the wiphy always ends up in the initial namespace. In this
+case the netdev core will unregister the interfaces anyway.
 
-If DFS walks through A -> B -> C -> B (-> C -> B) -> A (-> B -> A),
-each index and scc_index will be updated as follows.
-
-  A --> B --> C    C = (3, 3)  (index, scc_index)
-                   B = (2, 2)
-                   A = (1, 1)
-
-  A ... B ... C    C = (3, 2)<-.
-         ^    |    B = (2, 2) -'
-         `----'    A = (1, 1)
-
-  A ... B ... C    C = (3, 2)
-  ^    | .    .    B = (2, 1)<-.
-  `----'  ....     A = (1, 1) -'
-
-Then, unix_vertex_dead() thinks that B is passed to another
-SCC with scc_index 2, and the SCC is not garbage-collected.
-
-This does not happen if DFS walks in a different order below
-or starts from B.
-
-    1      3
-  A --> B --> C
-  ^    | ^    |
-  `----' `----'
-     2      4
-
-Let's unify scc_index across the SCC when finalising it.
-
-Note that updating v->index was previously done in unix_scc_dead(),
-when called from __unix_walk_scc(), just to save one loop.  Since
-__unix_walk_scc() now iterates over the SCC anyway, the update is
-moved back to __unix_walk_scc() and 'fast' argument is dropped.
-
-Fixes: 4090fa373f0e ("af_unix: Replace garbage collection algorithm.")
-Reported-by: James Burton <jamesburton@meta.com>
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20260912030852.1467872-2-kuniyu@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-[ adapted to 6.12.y: retain unix_graph_maybe_cyclic fast path ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-[ sashal: Adjusted context for the u64 GC vertex indexes on this tree. ]
+Assisted-by: LLM
+Reported-by: syzbot+c5f8a81e794d4a4f2014@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=c5f8a81e794d4a4f2014
+Fixes: 463d018323851 ("cfg80211: make aware of net namespaces")
+Link: https://patch.msgid.link/20260904170220.7f3edc6d9992.I5e57921011244d3d8ef14d89e738aa19a5d972a0@changeid
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/unix/garbage.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ net/wireless/core.c | 37 +++++++++++++++++++++++++------------
+ 1 file changed, 25 insertions(+), 12 deletions(-)
 
-diff --git a/net/unix/garbage.c b/net/unix/garbage.c
-index 229c77f0b7e1a..ad12968eb16a3 100644
---- a/net/unix/garbage.c
-+++ b/net/unix/garbage.c
-@@ -359,7 +359,7 @@ static bool unix_vertex_dead(struct unix_vertex *vertex)
- static LIST_HEAD(unix_visited_vertices);
- static u64 unix_vertex_grouped_index = UNIX_VERTEX_INDEX_MARK2;
+diff --git a/net/wireless/core.c b/net/wireless/core.c
+index de6c3ef4d2e76..c49cc75ed70ed 100644
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -168,20 +168,24 @@ static int cfg80211_switch_wdev_netns(struct wireless_dev *wdev,
+ 	return err;
+ }
  
--static bool unix_scc_dead(struct list_head *scc, bool fast)
-+static bool unix_scc_dead(struct list_head *scc)
+-int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
+-			  struct net *net)
++static int __cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
++				   struct net *net, bool force)
  {
- 	struct unix_vertex *vertex;
- 	bool scc_dead = true;
-@@ -371,10 +371,6 @@ static bool unix_scc_dead(struct list_head *scc, bool fast)
- 		/* Don't restart DFS from this vertex. */
- 		list_move_tail(&vertex->entry, &unix_visited_vertices);
+ 	struct net *old_net = wiphy_net(&rdev->wiphy);
+-	struct wireless_dev *wdev;
++	struct wireless_dev *wdev, *tmp;
+ 	int err = 0;
  
--		/* Mark vertex as off-stack for __unix_walk_scc(). */
--		if (!fast)
--			vertex->index = unix_vertex_grouped_index;
+-	if (!(rdev->wiphy.flags & WIPHY_FLAG_NETNS_OK))
+-		return -EOPNOTSUPP;
 -
- 		if (scc_dead)
- 			scc_dead = unix_vertex_dead(vertex);
+-	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
++	list_for_each_entry_safe(wdev, tmp, &rdev->wiphy.wdev_list, list) {
+ 		err = cfg80211_switch_wdev_netns(wdev, net);
+-		if (err)
++		if (!err)
++			continue;
++		if (!force)
+ 			goto undo;
++		/* remove interfaces that fail to allow wiphy switching */
++		dev_close(wdev->netdev);
++		scoped_guard(wiphy, &rdev->wiphy)
++			cfg80211_unregister_wdev(wdev);
++		err = 0;
  	}
-@@ -504,6 +500,7 @@ static void __unix_walk_scc(struct unix_vertex *vertex, u64 *last_index,
+ 
+ 	scoped_guard(wiphy, &rdev->wiphy) {
+@@ -199,7 +203,7 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
+ 		/* this only fails on allocation failure */
+ 		err = device_rename(&rdev->wiphy.dev,
+ 				    dev_name(&rdev->wiphy.dev));
+-		if (err)
++		if (err && !force)
+ 			wiphy_net_set(&rdev->wiphy, old_net);
+ 
+ 		nl80211_notify_wiphy(rdev, NL80211_CMD_NEW_WIPHY);
+@@ -212,8 +216,8 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
+ 		}
  	}
  
- 	if (vertex->index == vertex->scc_index) {
-+		struct unix_vertex *v;
- 		struct list_head scc;
+-	if (!err)
+-		return 0;
++	if (!err || force)
++		return err;
  
- 		/* SCC finalised.
-@@ -513,7 +510,13 @@ static void __unix_walk_scc(struct unix_vertex *vertex, u64 *last_index,
- 		 */
- 		__list_cut_position(&scc, &vertex_stack, &vertex->scc_entry);
+ 	/* set to the last one to undo all of them */
+ 	wdev = list_entry(&rdev->wiphy.wdev_list, typeof(*wdev), list);
+@@ -229,6 +233,15 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
+ 	return err;
+ }
  
--		if (unix_scc_dead(&scc, false)) {
-+		list_for_each_entry_reverse(v, &scc, scc_entry) {
-+			/* Mark vertex as off-stack and assign a unique ID. */
-+			v->index = unix_vertex_grouped_index;
-+			v->scc_index = vertex->scc_index;
-+		}
++int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
++			  struct net *net)
++{
++	if (!(rdev->wiphy.flags & WIPHY_FLAG_NETNS_OK))
++		return -EOPNOTSUPP;
 +
-+		if (unix_scc_dead(&scc)) {
- 			unix_collect_skb(&scc, hitlist);
- 		} else {
- 			if (unix_vertex_max_scc_index < vertex->scc_index)
-@@ -565,7 +568,7 @@ static void unix_walk_scc_fast(struct sk_buff_head *hitlist)
- 		vertex = list_first_entry(&unix_unvisited_vertices, typeof(*vertex), entry);
- 		list_add(&scc, &vertex->scc_entry);
- 
--		if (unix_scc_dead(&scc, true))
-+		if (unix_scc_dead(&scc))
- 			unix_collect_skb(&scc, hitlist);
- 		else if (!unix_graph_maybe_cyclic)
- 			unix_graph_maybe_cyclic = unix_scc_cyclic(&scc);
++	return __cfg80211_switch_netns(rdev, net, false);
++}
++
+ static void cfg80211_rfkill_poll(struct rfkill *rfkill, void *data)
+ {
+ 	struct cfg80211_registered_device *rdev = data;
+@@ -1688,7 +1701,7 @@ static void __net_exit cfg80211_pernet_exit(struct net *net)
+ 	rtnl_lock();
+ 	for_each_rdev(rdev) {
+ 		if (net_eq(wiphy_net(&rdev->wiphy), net))
+-			WARN_ON(cfg80211_switch_netns(rdev, &init_net));
++			WARN_ON(__cfg80211_switch_netns(rdev, &init_net, true));
+ 	}
+ 	rtnl_unlock();
+ }
 -- 
 2.53.0
 
