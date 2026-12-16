@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445445;
-	b=OHDah3btr2U9Xwhz5IPqZdSgZa/gJaLkypNfFyhaDgzNoMieFdrm6Ba+HkUk0YJcgK68
-	 5dJGLFxij7DyBann1bfDaPxzVkmWvsnqbKgZWlTyXnrpaaZHIKPJn6SuGVbviHmpmEp7p
-	 tXzuvdlumk2GRj7yL3+guoYVkamrDoQAKbFRd0TjqcM8DMhyyArGNHgbrOIf9tylvTQe/
-	 ASU1cSR8zpn/pIpkb5T66VF++5m9gJEhFHDeItGuFALapY+zpqTSUPklWZtp29Mf8nUBU
-	 L5hzhNW+LR6+hnO73o+IMej+J+r31YG8UA6xAeL1UhYuu+js0IbY6gxw+8cnsRgxT3Q==
+	t=1797445447;
+	b=QnOqsVJ2ch6XMhk7Hjp3JC/EwBmjKLewc4JtM6e42ZQJcAw2+zd1LwjvbUxHF62lsKHW
+	 k7YqHkmX9Hd33X/o5RipH35yCvQyjRriWd4Lpfwqmzxnh7pPhF9A1ZarNpqor8GrRYqtV
+	 W59SZY38E8kJel4dvfmjtsbOMw+I5Ohkmki+VJ/cD5NucV30JPwwf2pByaDg5dM57h/uy
+	 NsgJfLjKj3PGYGjThu9J/2dwOhwWf9O78/CPgQLNehZ5gLUG+mbcK8coWJKFOYkpWtF2V
+	 QjC4GbvnSdJZgFk1M58DHd9J6BgImRAwh76mtOmSuPQFvAYk8UWQCfvbLvUhEzNoZZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445445;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445447;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QlFx7jOHb+mN3CYdg8fU1nazvGIbF4/f4hFwoeHa7FY=;
-	b=mGGpbCUxrlimFZBowQJ+EciMWlWkswLex6EeKg3/SS+4W1bhLWL/EKxt9Hoa6QZN/XfP
-	 QvJZDHgh8JGQLozjCxKGJI+FbsqwATJ+HPBxlBH+1qT0NqkCq/jXu+KhfFKySa3i1vSpP
-	 hY4U9NAxQViIbTL8ATcpLIvcOoJW9HHWmsAzstcHoWDhXTRlvo1gCLeDWvidE3XEmqTRk
-	 Pod508BXzBB3o5KUcUeo/6/6Np2r66OuaMf15buicT5ixnDjkoqddL5Tyvdg4Na1Fl05v
-	 kMcVhUXnUL0MDWQliGfAo8BYnkFsh3qkvn2/7XjbqQq7/XRdOwx27ibp+y0Ya/P6KUQ==
+	bh=kU/0TR2X10RebV+etpGhl6hYLiAwV49E8DnnJf4THkc=;
+	b=ZjskSseQuqYOMtfpBAXvB1toR3G1XDWxM+sEk5dmoQytv6lZjOwxgzclyb+t94gIIEA5
+	 QPATe+lelOAvDDby4O3JCbXu4MpHGj1TrwTNQv3+0LUCvPld3JzbZLkbH6n0EvpRC1r04
+	 NGpNdIaapuQ0gly/5tN/KwolxD2QIeX6kIBu+TalR0TdXS12p4ucTQqSaapLN9x3GZqGh
+	 egAFJ4KEdcHwJORcH8taa4aNghFzhQh7wExYMtMOCazFTqomzZ7nczExqaI/1Dzw4zNiF
+	 2F+qTWwokCDepnDgV7JnjRm+OQ9nwfLowuFAeeQHJk/QDkqfMBOi656bQgmRu1GyrpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X0dPFEdN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jxFJcGLL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2192606A31D;
-	Wed, 16 Dec 2026 18:24:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2BC5606A31D;
+	Wed, 16 Dec 2026 18:24:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X0dPFEdN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F40E1F00936;
-	Wed, 16 Dec 2026 18:24:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jxFJcGLL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 286951F00936;
+	Wed, 16 Dec 2026 18:24:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445444;
-	bh=QlFx7jOHb+mN3CYdg8fU1nazvGIbF4/f4hFwoeHa7FY=;
+	s=korg; t=1797445447;
+	bh=kU/0TR2X10RebV+etpGhl6hYLiAwV49E8DnnJf4THkc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X0dPFEdNKqvWCSJuk5/tZF+/uNRuOydb87gXrpOVxlshpU+B7t2q/pufgvrobidOH
-	 ejw1gkxFqXz29Cs2zfluZOjUw0q49z2JHwy34EJC/hU9DzrVy0vXTDsD/tjjqlZXqe
-	 NZtpoZ15B8g0EXaHZhjTrpX+PYGUebXDJw4m6wyM=
+	b=jxFJcGLLF0ZPSsBDTh0SypTHSv1tiL5iTH9UT8mlaihNrNk0qSRhdeab2R93LjcMz
+	 /1dUlaJ3Cn4lowrxf+3h7T8BcQMwV/H57N/9ZVW3cPahHSSofKM51xUSWl2tvpl3qR
+	 UnzJ54rJKIh4ZulfWbBgWDb/9h0+9hebt97YqFn4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Martin Schiller <ms@dev.tdt.de>,
+	Keisuke Tsukuda <tkdkei@outlook.jp>,
+	Wei Fang <wei.fang@nxp.com>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.1 464/540] net/x25: release the route on a nonblocking connect
-Date: Wed, 16 Dec 2026 15:52:01 +0100
-Message-ID: <20261216145259.091726828@linuxfoundation.org>
+Subject: [PATCH 6.1 465/540] net: fec: fix TSO DMA mapping failure handling
+Date: Wed, 16 Dec 2026 15:52:02 +0100
+Message-ID: <20261216145259.117746476@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,57 +68,121 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Keisuke Tsukuda <tkdkei@outlook.jp>
 
-commit d7125270506fc835861b11c289d2202fea9fc777 upstream.
+commit ca35739fb53ea494c12e82a5fada934b4cec1fc8 upstream.
 
-x25_connect() takes a reference on the route with x25_get_route() and
-drops it at out_put_route.  The nonblocking path after
-x25_write_internal() jumps straight to out instead, so the reference
-is leaked on every nonblocking connect.
+The TSO descriptor helpers free the skb and return NETDEV_TX_OK when
+dma_map_single() fails. As this is zero, fec_enet_txq_submit_tso()
+continues after the failure. A failed data mapping then reaches
+tso_build_data() with the freed skb, causing a use-after-free.
 
-That path cannot use out_put_neigh because the neighbour is still
-needed by the pending call, but the route is no longer referenced
-once the neighbour has been looked up.
+Return -ENOMEM from the helpers without freeing the skb. The caller
+can unmap staged descriptors, free the skb once, and return
+NETDEV_TX_OK after consuming the failed packet.
 
-Jump to out_put_route so only the route reference is dropped.
+That cleanup must retain BD_ENET_TX_WRAP at the end of the ring.
+It must also avoid touching descriptors already owned by the MAC:
+the helpers currently set READY as each descriptor is built, so a
+prior transmission can advance into a partly mapped TSO packet before
+a later mapping fails. Leave the first descriptor unready until all
+mappings succeed, then publish it after dma_wmb().
 
-The leak is easy to trigger without kernel changes: after a single
-nonblocking connect() and deleting the route with SIOCDELRT, kmemleak
-reports the route, which was allocated in x25_route_ioctl():
+The error cleanup in fec_enet_txq_submit_tso() came from commit
+61dc1fd9205b ("net: fec: implement TSO descriptor cleanup").
+Backports to older trees need that cleanup or an equivalent.
 
-  unreferenced object 0xffff8880008cf940 (size 64):
-    comm "x25test", pid 26, jiffies 4294892916
-    backtrace (crc 40ba0c57):
-      __kmalloc_cache_noprof+0x3c/0x69
-      x25_route_ioctl+0xe8/0x1bf
-      sock_ioctl+0x2d4/0x35d
-      __x64_sys_ioctl+0x56a/0x77c
+The mismatch was found by inspecting the TSO error path. On an i.MX6Q
+board, test-only 7.4.0-rc2 RAM kernels injected a failure before
+the first data DMA mapping using an unregistered netdev and fake TX
+ring. The unfixed full caller produced a KASAN use-after-free in
+tso_build_data(). With this change, a ring-end test kept the first
+descriptor unready, retained WRAP, and freed the skb once without a
+KASAN report. The probes performed no real DMA map or transmission.
+The hardware race and header mapping failure were not reproduced.
+Network selftests were not run.
+The updated FEC object built under ARM allyesconfig and allmodconfig
+with W=1 using GCC 13.3.
 
-With this patch, kmemleak reports nothing in the same test.
-
-Fixes: e21dba7a4df4 ("net/x25: fix nonblocking connect")
+Fixes: 06a4df5863f7 ("net: fec: fix improper use of NETDEV_TX_BUSY")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-[ms: describe how the leak shows up, drop the Assisted-by tag]
-Signed-off-by: Martin Schiller <ms@dev.tdt.de>
-Link: https://patch.msgid.link/20261130-x25-route-leak-v2-1-dec62d76bfbc@dev.tdt.de
+Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
+Reviewed-by: Wei Fang <wei.fang@nxp.com>
+Link: https://patch.msgid.link/20261128120520.20974-1-tkdkei@outlook.jp
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/x25/af_x25.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/freescale/fec_main.c |   21 +++++++++++++--------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
---- a/net/x25/af_x25.c
-+++ b/net/x25/af_x25.c
-@@ -820,7 +820,7 @@ static int x25_connect(struct socket *so
- 	/* Now the loop */
- 	rc = -EINPROGRESS;
- 	if (sk->sk_state != TCP_ESTABLISHED && (flags & O_NONBLOCK))
--		goto out;
-+		goto out_put_route;
+--- a/drivers/net/ethernet/freescale/fec_main.c
++++ b/drivers/net/ethernet/freescale/fec_main.c
+@@ -730,10 +730,9 @@ fec_enet_txq_put_data_tso(struct fec_ene
  
- 	rc = x25_wait_for_connection_establishment(sk);
- 	if (rc)
+ 	addr = dma_map_single(&fep->pdev->dev, data, size, DMA_TO_DEVICE);
+ 	if (dma_mapping_error(&fep->pdev->dev, addr)) {
+-		dev_kfree_skb_any(skb);
+ 		if (net_ratelimit())
+ 			netdev_err(ndev, "Tx DMA memory map failed\n");
+-		return NETDEV_TX_OK;
++		return -ENOMEM;
+ 	}
+ 
+ 	bdp->cbd_datlen = cpu_to_fec16(size);
+@@ -776,8 +775,11 @@ fec_enet_txq_put_hdr_tso(struct fec_enet
+ 	unsigned int estatus = 0;
+ 
+ 	status = fec16_to_cpu(bdp->cbd_sc);
+-	status &= ~BD_ENET_TX_STATS;
+-	status |= (BD_ENET_TX_TC | BD_ENET_TX_READY);
++	status &= ~(BD_ENET_TX_STATS | BD_ENET_TX_READY);
++	status |= BD_ENET_TX_TC;
++	/* Keep the first descriptor unavailable until all mappings succeed. */
++	if (bdp != txq->bd.cur)
++		status |= BD_ENET_TX_READY;
+ 
+ 	bufaddr = txq->tso_hdrs + index * TSO_HEADER_SIZE;
+ 	dmabuf = txq->tso_hdrs_dma + index * TSO_HEADER_SIZE;
+@@ -792,10 +794,9 @@ fec_enet_txq_put_hdr_tso(struct fec_enet
+ 		dmabuf = dma_map_single(&fep->pdev->dev, bufaddr,
+ 					hdr_len, DMA_TO_DEVICE);
+ 		if (dma_mapping_error(&fep->pdev->dev, dmabuf)) {
+-			dev_kfree_skb_any(skb);
+ 			if (net_ratelimit())
+ 				netdev_err(ndev, "Tx DMA memory map failed\n");
+-			return NETDEV_TX_OK;
++			return -ENOMEM;
+ 		}
+ 	}
+ 
+@@ -885,6 +886,10 @@ static int fec_enet_txq_submit_tso(struc
+ 	txq->tx_skbuff[index] = skb;
+ 
+ 	skb_tx_timestamp(skb);
++	dma_wmb();
++	txq->bd.cur->cbd_sc |= cpu_to_fec16(BD_ENET_TX_READY);
++	/* Make the READY update visible before advancing the ring cursor. */
++	dma_wmb();
+ 	txq->bd.cur = bdp;
+ 
+ 	/* Trigger transmission start */
+@@ -911,7 +916,7 @@ err_release:
+ 					 DMA_TO_DEVICE);
+ 
+ 		/* Clear standard buffer descriptor fields */
+-		tmp_bdp->cbd_sc = 0;
++		tmp_bdp->cbd_sc &= cpu_to_fec16(BD_ENET_TX_WRAP);
+ 		tmp_bdp->cbd_datlen = 0;
+ 		tmp_bdp->cbd_bufaddr = 0;
+ 
+@@ -926,7 +931,7 @@ err_release:
+ 
+ 	dev_kfree_skb_any(skb);
+ 
+-	return ret;
++	return NETDEV_TX_OK;
+ }
+ 
+ static netdev_tx_t
 
 
