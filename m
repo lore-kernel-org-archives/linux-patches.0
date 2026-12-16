@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441466;
-	b=VQeXCxL3G/V2uhmhGrRu2U62Qg5w2o46Cj1ILX8IbgPMHvJmwwEZM2wFLMwCCUVl9aZl
-	 rcyYB5lShlzlLMeuFm94FWGx5uqie569fclXCKjm7mwl4vsqSST/Vqqb5W2BAqBXuJj+9
-	 vYf1hbmcFdcKio8lb8FMUOcSiQSIWoanfo3cJW+Kw2QeBeYNWCWQe4HyS3xrvFdy615VG
-	 xd6utxDSytTkMxpa9DZhJnJoUDheOxoKMIxTPvASOIznVRSba4lxEeZ9saL1oLoz91HX9
-	 cHPbTIUgtrKE8OIWBEcl3XgUxyZP9p8f/tThuV1/X/1ET99/n3dgPsSrH19xwWje+xw==
+	t=1797441469;
+	b=DfpVdgCE6PQA0m5QYronPRlfBAkImo5rZXAZ7ASteUhl9bT8NNrYJcbvU4NzHaoYulgP
+	 ZDivuqE7NLmV7InLtu0MgSMIa3LUi8Jjd9jAmRcCmylC8BPb1CebQ0TG0zT3UeGpv8k0z
+	 mao8yDkX5vxYBCo3d2mTLfZHS8OwRjQPGpbONFafO3VJpD+meXOkHvHEVeOmC6+B9oH11
+	 rtDpe5sB2s8/6Hp8Nv64kyCk/H6RGl4T6VSwwQbzHIFWmOdVxR/A3WXhWhKWYVDCz5cQ4
+	 LXpVaWO0wQqFFC50m+sU4cp0QDL1+Cydkj2YrM9eOZrxrgDFeZDg7V4eXhF1HnkdrBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441469;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qxHiP8uL4L+8r13Mg2fffTXOoJJa1nU1aSERn1CBVwY=;
-	b=xloaLvlBsbdcbIAS87j2nQvK+DrYja0f57F+qg6rC3UVBDFhkreu74ISHLlS830xWee7
-	 k+iPYSAAAG17WX8XyDZwkNQwhL5UIjZfFl0KmqFsYvgHYjaZlM+BX14jONDK/vPI7xeGR
-	 Qj5o2jU2AqOP04dw3H5E06u7H/cB84a52TdsQ8L2DIVoMnQlWXzXmS/uVaatDkWIJn9Kq
-	 PH/mcCxCPDVPgdrVCW73qXYL6ibk5EyzZM0mVHVOQei0fb6U565Dv+Dj8BJIf7wDngMMe
-	 2Zv7LXI61gcJP9hSjgDS/SfM9gqKdW0dAHKEA/t1BrHiK0cKVNUFIxv9cpNJ5uvSfCw==
+	bh=CTAZC8p0PlO+k0wAD7PjWPQL+b5m2YBYtTeuC0osJf0=;
+	b=C/afIJzkjaTyU4/7V5LCO0vhqoaYi2TzBek62oDXmTUtAT+SuZPGUu2lPZaupKReU8E+
+	 HbKG4EaSKGC+riJ0fodTA6PUpTZ/n9SY7VEdTA8V2yPGnVYZibRnLgWgB2Ghzuhmbm1Qh
+	 xQGgiQ6Spz2PoEiq9Q5M6VPEkBspRNPE2Re0LeLfhtwE/btx/76O1zzlgwXb9g9l/GlJo
+	 0Gpw7p2VeuhKpXJeVNU3fiXf5cz3lM0m4RmFdezpHWwCk737s+GpgaQ6nBcvSCIrYS5DE
+	 3JdYoCkGhwsxbT77MQ506WvNBGKB8Q7LJdCTwEYOG/FpNuyQPL9RTBTQatRFcVwUWtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YpqKJFlV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QK8d5QT6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6451B606A31D;
-	Wed, 16 Dec 2026 17:17:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27EED606A31D;
+	Wed, 16 Dec 2026 17:17:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YpqKJFlV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43831F00936;
-	Wed, 16 Dec 2026 17:17:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QK8d5QT6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C0181F00936;
+	Wed, 16 Dec 2026 17:17:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441466;
-	bh=qxHiP8uL4L+8r13Mg2fffTXOoJJa1nU1aSERn1CBVwY=;
+	s=korg; t=1797441469;
+	bh=CTAZC8p0PlO+k0wAD7PjWPQL+b5m2YBYtTeuC0osJf0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YpqKJFlVIho8MHBmzGLLq3xM5l0XozR28+JuOiEFQE9qKnXkvFPwh1+I8fyKF+se6
-	 Z6J8B3aO85PTBtjWl15zslfNWcvWBYBCty03qzemDNtMoZ20ofP6Ketbo8bM58PZ+o
-	 8PJCKrrjsBE6ytLfqoGQWKMjOeXzTShjnmal6h5U=
+	b=QK8d5QT6ORRxglzmeZgEckuMso2QesuuGVAcCC/WZExiQFk+V+lchOF04d/Y6Bcsd
+	 vgbffJ2MFlMWBlWakASzmWOTAsd8pzlTJ5VcTuOtlVRO21r0EdA23IuNofKwXkSEZg
+	 cuabdaZlJGrOpzjYUg3QVlfyAz0+oU2gYIc+8xVc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>
-Subject: [PATCH 6.12 435/747] usb: phy: gpio-vbus: free the interrupt before cancelling the work
-Date: Wed, 16 Dec 2026 15:48:25 +0100
-Message-ID: <20261216145317.841652791@linuxfoundation.org>
+	Kent Gibson <warthog618@gmail.com>,
+	Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH 6.12 436/747] gpiolib: cdev: dont sleep in the SRCU read section in read()
+Date: Wed, 16 Dec 2026 15:48:26 +0100
+Message-ID: <20261216145317.869379847@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,52 +68,150 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 
-commit cee5aea1d1e98c1e29d74a72058013eb1cfec4f4 upstream.
+commit a3a1dbaf7460ad69d3c8d01d42832411531bc4d8 upstream.
 
-gpio_vbus_remove() cancels gpio_vbus->work while the VBUS sensing GPIO
-interrupt is still live: it is devm-managed and freed only at detach,
-and gpio_vbus_irq() schedules the work with a 100 ms debounce delay.
-A plug event landing after the cancel re-arms the work, and its timer
-then fires on the freed gpio_vbus_data.
+linereq_read(), lineevent_read() and lineinfo_watch_read() stay in the
+gdev->srcu read section while they sleep waiting for an event, so
+gpiochip_remove() blocks in synchronize_srcu() until an event arrives
+or the reader is signalled. The device lock is held meanwhile, which
+also blocks device_shutdown():
 
-Free the interrupt first, which also waits for any running handler,
-so nothing can re-arm the work past the cancel.
+  task:init state:D stack:0 pid:1 tgid:1 ppid:0
+  Call Trace:
+   __synchronize_srcu
+   gpiochip_remove
+   devres_release_all
+   device_release_driver_internal
+   platform_device_unregister
+   gpio_sim_device_deactivate
 
-Found by static analysis and confirmed with a KASAN reproducer:
-slab-use-after-free write in __run_timer_base() within one debounce
-interval of unregistering the device while its VBUS GPIO is toggled
-(object allocated by gpio_vbus_probe() via devm_kmalloc(), freed by
-devres_release_all() at unbind).
+Check the chip in a scoped SRCU section only; nothing after the check
+dereferences it. End the wait once the chip is gone, and return -ENODEV
+if there is no event to report.
 
-Fixes: c2344f13b59e ("USB: gpio_vbus: add delayed vbus_session calls")
+Reproduced with gpio-sim: setting "live" to 0 hangs while a reader is
+blocked in read() on a line request; with this change, the write
+returns at once and read() fails with -ENODEV.
+
+Fixes: bdbbae241a04 ("gpiolib: protect the GPIO device against being dropped while in use by user-space")
 Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-5-lui2012qwq@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-4-aambrozewicz@nvidia.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/phy/phy-gpio-vbus-usb.c |    8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpio/gpiolib-cdev.c |   50 ++++++++++++++++++++++++++++++--------------
+ 1 file changed, 35 insertions(+), 15 deletions(-)
 
---- a/drivers/usb/phy/phy-gpio-vbus-usb.c
-+++ b/drivers/usb/phy/phy-gpio-vbus-usb.c
-@@ -330,6 +330,14 @@ static void gpio_vbus_remove(struct plat
- 	struct gpio_vbus_data *gpio_vbus = platform_get_drvdata(pdev);
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -1625,6 +1625,20 @@ static __poll_t linereq_poll(struct file
+ 	return events;
+ }
  
- 	device_init_wakeup(&pdev->dev, 0);
++/*
++ * For the read() paths, which must not stay in the SRCU read section while
++ * sleeping: that would stall gpiochip_remove() until an event arrives.
++ */
++static int gpiodev_check_chip(struct gpio_device *gdev)
++{
++	guard(srcu)(&gdev->srcu);
 +
-+	/*
-+	 * The VBUS sensing GPIO interrupt is devm-managed and freed only
-+	 * at detach, and its handler schedules the work with a 100ms
-+	 * delay; free the interrupt before cancelling the work so a
-+	 * late plug event cannot re-arm it past the cancel.
-+	 */
-+	devm_free_irq(&pdev->dev, gpio_vbus->irq, pdev);
- 	cancel_delayed_work_sync(&gpio_vbus->work);
++	if (!rcu_access_pointer(gdev->chip))
++		return -ENODEV;
++
++	return 0;
++}
++
+ static ssize_t linereq_read(struct file *file, char __user *buf,
+ 			    size_t count, loff_t *f_ps)
+ {
+@@ -1633,10 +1647,9 @@ static ssize_t linereq_read(struct file
+ 	ssize_t bytes_read = 0;
+ 	int ret;
  
- 	usb_remove_phy(&gpio_vbus->phy);
+-	guard(srcu)(&lr->gdev->srcu);
+-
+-	if (!rcu_access_pointer(lr->gdev->chip))
+-		return -ENODEV;
++	ret = gpiodev_check_chip(lr->gdev);
++	if (ret)
++		return ret;
+ 
+ 	if (count < sizeof(le))
+ 		return -EINVAL;
+@@ -1651,9 +1664,12 @@ static ssize_t linereq_read(struct file
+ 					return -EAGAIN;
+ 
+ 				ret = wait_event_interruptible_locked(lr->wait,
+-						!kfifo_is_empty(&lr->events));
++						!kfifo_is_empty(&lr->events) ||
++						!rcu_access_pointer(lr->gdev->chip));
+ 				if (ret)
+ 					return ret;
++				if (kfifo_is_empty(&lr->events))
++					return -ENODEV;
+ 			}
+ 
+ 			if (kfifo_out(&lr->events, &le, 1) != 1) {
+@@ -1972,10 +1988,9 @@ static ssize_t lineevent_read(struct fil
+ 	ssize_t ge_size;
+ 	int ret;
+ 
+-	guard(srcu)(&le->gdev->srcu);
+-
+-	if (!rcu_access_pointer(le->gdev->chip))
+-		return -ENODEV;
++	ret = gpiodev_check_chip(le->gdev);
++	if (ret)
++		return ret;
+ 
+ 	/*
+ 	 * When compatible system call is being used the struct gpioevent_data,
+@@ -2003,9 +2018,12 @@ static ssize_t lineevent_read(struct fil
+ 					return -EAGAIN;
+ 
+ 				ret = wait_event_interruptible_locked(le->wait,
+-						!kfifo_is_empty(&le->events));
++						!kfifo_is_empty(&le->events) ||
++						!rcu_access_pointer(le->gdev->chip));
+ 				if (ret)
+ 					return ret;
++				if (kfifo_is_empty(&le->events))
++					return -ENODEV;
+ 			}
+ 
+ 			if (kfifo_out(&le->events, &ge, 1) != 1) {
+@@ -2701,10 +2719,9 @@ static ssize_t lineinfo_watch_read(struc
+ 	int ret;
+ 	size_t event_size;
+ 
+-	guard(srcu)(&cdev->gdev->srcu);
+-
+-	if (!rcu_access_pointer(cdev->gdev->chip))
+-		return -ENODEV;
++	ret = gpiodev_check_chip(cdev->gdev);
++	if (ret)
++		return ret;
+ 
+ #ifndef CONFIG_GPIO_CDEV_V1
+ 	event_size = sizeof(struct gpio_v2_line_info_changed);
+@@ -2722,9 +2739,12 @@ static ssize_t lineinfo_watch_read(struc
+ 					return -EAGAIN;
+ 
+ 				ret = wait_event_interruptible_locked(cdev->wait,
+-						!kfifo_is_empty(&cdev->events));
++						!kfifo_is_empty(&cdev->events) ||
++						!rcu_access_pointer(cdev->gdev->chip));
+ 				if (ret)
+ 					return ret;
++				if (kfifo_is_empty(&cdev->events))
++					return -ENODEV;
+ 			}
+ #ifdef CONFIG_GPIO_CDEV_V1
+ 			/* must be after kfifo check so watch_abi_version is set */
 
 
