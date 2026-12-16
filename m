@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435293;
-	b=4q1pQMtCtgGSmcx21H2j9uFbFyWAqYtjZyj06eKjOXX9ckeFJmsGLwGBLjwRq2C3rdJM
-	 YBGsFCLv4UG1XsZrXKZ4sFJV/X1QIPDgSwaX/fOMKKG0fzJBUe+3SAPhwhFBK7ZGumMmh
-	 IBg5/7P3vJ57wqQgliXhookJuIg1GZjE8xWJGD5V4C4zBcsfVIpFtgw6gr5LSTFSMxw65
-	 xELRGNnFsRqnrk/zTwsXzngaUnLabFP9xa1bVpBD53Ma7NmXKX60Y8bsFNBOjwLo+TT/1
-	 QSV91Tp43pued5YVyZ751Fke32OHESnQspFbUi3N7R74e/iaUz5YUC7Zm7p1gc2XZ6g==
+	t=1797435296;
+	b=sVVcaHKqQ3iyZ7g0B2FS81ZJsvRKamA2f49RglhsHecuuEct/HQp1geRL4kyr/UCMnGn
+	 b8y7kK7lIE6pHaM+Lk7mCBfyx0FraOS0jvnvBNecQfbyabYGaEbm0+z0beqY9mqA6kAyX
+	 xtHoctuiYsKauiFAn0Ta2UarUPXsGGpIk+tfXKibiNzqppK6yEXlz4LgBeejBEgkH8XF7
+	 LKOEG3xLezKGmkfj4uWYoHhCgM+srIFcwv4kIR0S8ET79n1LIL0vC8JZLh3RpY2Y+laq9
+	 Tk1tFQ+tkk/JY6b6iUyA3vd/0YTiAS+iQTaejAZ7sGdipMNpaarymEdffYqVpQa8qbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435293;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435296;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6Y6vby7sNkGKQPNCIuzUcXpU7cg4GTVPF8LbJM/8oPk=;
-	b=yUyt66IR/+dx3cq/bTamh9FDA4gMwmPTV45wKMoeah/upPaV7jeSIG0H4lx8JvefQa8g
-	 vTsLt/d3HDAC3b7cpitiFSZrHBvxyiOqcJvvbCJZZsIVHlhl3IatEloVzawgpSCYQB8CJ
-	 BV+OUdrA78QVQEFCk69rPuP0i//9dIYLQREo8ZaqyUF5ibHfvBXvgq0Zzok3NT03Ks+yX
-	 UXE1C95kVbQ16kVitKatQxCT/ftSgers6veS9w5QvbezVgMPLbF1ecDVuWTlaeJEfRBqB
-	 +ez3JFaTeC/C2sQkiFRhPArcG9FYZ1LIYNzYhVNPsmLEmNXNIt+HD5Q0GaXpuy1ffnA==
+	bh=ZNbmUh1/C2Fu5Pfm5NjdScg/yRLRtEPL4C0chVCp22w=;
+	b=Eqrk1G5WgxZc6mr1eOCFLgfAVFP6oJIQAqXsN013tMDBr/46Nume7o7hvdRu1Y0TUBr8
+	 b7fy02c4C6eEmulWCVlMa+Ts+Ao5AlhVPtN3SWcSvvLx9Lpj0L/zek1wnspFIY3uDFmJc
+	 xFl1cf8gHizfhfEy1/0WFU3rXPrQjdGU+V/X3NcvmPJkO5ksyyuWtdb/epGxA4V7UqYEk
+	 X08znDTrqMQXcn+AURyz3mv107CQ0E3+W3EJHVcVobEGk5/j6ZDVI9l+bySPJwz4o//jS
+	 9QMfkQqCWBrPK+cv9BUlT0ZZWldcgYQIsMUk63PGP44y5ToeeYntpKYFVUKXyRU2NSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=owmbucUD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="GgZzxm8/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69942606A320;
-	Wed, 16 Dec 2026 15:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DDF606A320;
+	Wed, 16 Dec 2026 15:34:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=owmbucUD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB8471F01565;
-	Wed, 16 Dec 2026 15:34:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GgZzxm8/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 872281F01565;
+	Wed, 16 Dec 2026 15:34:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435293;
-	bh=6Y6vby7sNkGKQPNCIuzUcXpU7cg4GTVPF8LbJM/8oPk=;
+	s=korg; t=1797435296;
+	bh=ZNbmUh1/C2Fu5Pfm5NjdScg/yRLRtEPL4C0chVCp22w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=owmbucUDFaFxvGKKjVv9pA3svaxRenqsLwtkutKXsa3DIl38f/Yg8mKwdYDGz62mK
-	 F0EdeJCjNAIGN9vRSJugRUWhyRo0r2BxdZIK81RJ5z2cVKcksR17/VUdLUJdqvAheu
-	 djzACu9t0sgUkpAbagfo09Eum8NvkAwYJ2wZjeNQ=
+	b=GgZzxm8/Va//yuL/+fpPFHSJ2OxyP4dspG9YnpwX2vAY943Y8g1gm7HEvQcbp313F
+	 S4cLjsnClgHMV5WRdr83z9Z38kxWayWzkEChVu0yV1TrFFrc6CV6zP6sKEkgq1Dxxp
+	 udrFrjJo4wH3uPe9HXx1vPWio857ADfAgEf2n+xw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hongyan Xu <getshell@seu.edu.cn>,
-	Felix Kuehling <felix.kuehling@amd.com>,
+	James Zhu <James.Zhu@amd.com>,
+	Vladimir Indic <vladimir.indic@amd.com>,
+	Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>,
+	Philip Yang <philip.yang@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0647/1124] drm/amdkfd: fix use-after-free in create_process() error path
-Date: Wed, 16 Dec 2026 15:46:28 +0100
-Message-ID: <20261216145358.859504339@linuxfoundation.org>
+Subject: [PATCH 7.3 0648/1124] drm/amdkfd: move TBA/TMA back to system memory
+Date: Wed, 16 Dec 2026 15:46:29 +0100
+Message-ID: <20261216145358.884966970@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,130 +70,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hongyan Xu <getshell@seu.edu.cn>
+From: Alex Deucher <alexander.deucher@amd.com>
 
-commit 389ce3e5088d5156921fba809f759dc778d834b4 upstream.
+commit c6250266746952fc8ee9f8eb109084f415a6b41a upstream.
 
-create_process() publishes the process in kfd_processes_table before its
-last failing call (alloc_notifier() must find it there), and its error path
-frees it with a bare kfree(), ignoring the refcount.  find_process() takes
-its reference inside the sRCU critical section but callers use the process
-after leaving it, so synchronize_srcu() misses them, and the error path
-cannot unref once either: it holds two (kref_init() and the one keeping
-free_notifier() from starting kfd_process_wq_release()).
+For non-MI parts, move TBA/TMA back to system memory.
+Results in GPU resets in some apps after suspend.
 
-Release the process as soon as it is visible: take the lead thread
-reference right after lead_thread is assigned, run ida_init() before
-mmu_notifier_get(), so the release work is safe on a half-built object.
-The published error paths unlink with hash_del_rcu(), synchronize_srcu()
-and drop both references, so the last one runs kfd_process_wq_release().
-Both labels hold exactly two references, so nothing is freed early and no
-path falls into the unwind the unpublished labels keep, now with
-put_task_struct()).  Restore pqm_uninit() (kfd_process_queue_manager.c):
-pqm_init()'s 128 byte queue slot bitmap leaked per failure.
+v2: add additional IP versions
 
-Fixes: 3248b6d3cbcd ("drm/amdkfd: Use mmu_notifier_get")
-Signed-off-by: Hongyan Xu <getshell@seu.edu.cn>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-[Felix: dropped changes in kfd_debugfs.c, fixed by a previous patch]
-Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6116
+Fixes: fe5966d4fdcb ("drm/amdkfd: move TBA/TMA from system to device memory")
+Cc: James Zhu <James.Zhu@amd.com>
+Cc: Vladimir Indic <vladimir.indic@amd.com>
+Cc: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Cc: Philip Yang <philip.yang@amd.com>
+Reviewed-by: Harish Kasiviswanathan <Harish.Kasiviswanathan@amd.com>
+Reviewed-by: James Zhu <James.Zhu@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit b5528ff019b07caa7bd1f938a35391528b26dfdb)
+(cherry picked from commit ec2bd41d3c1f4c132752a99513e6c217044705bf)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_process.c |   46 ++++++++++++++++++++++++++++---
- 1 file changed, 43 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -1674,6 +1674,11 @@ struct kfd_process *create_process(const
- 	mutex_init(&process->mutex);
- 	process->mm = thread->mm;
- 	process->lead_thread = thread->group_leader;
-+	/*
-+	 * Take the reference on the lead thread before the process can be
-+	 * released through kfd_process_wq_release(), which drops it again.
-+	 */
-+	get_task_struct(process->lead_thread);
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
+@@ -1523,7 +1523,12 @@ static int kfd_process_device_init_cwsr_
+ 	if (!dev->kfd->cwsr_enabled || !iosys_map_is_null(&qpd->cwsr_map) || !qpd->cwsr_base)
+ 		return 0;
  
-@@ -1723,13 +1728,17 @@ struct kfd_process *create_process(const
- 	 */
- 	if (primary) {
- 		process->context_id = KFD_CONTEXT_ID_PRIMARY;
-+		/*
-+		 * Must be initialized before the process can be given to
-+		 * kfd_process_wq_release(), which destroys it.
-+		 */
-+		ida_init(&process->id_table);
- 		mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
- 		if (IS_ERR(mn)) {
- 			err = PTR_ERR(mn);
- 			goto err_register_notifier;
- 		}
- 		BUG_ON(mn != &process->mmu_notifier);
--		ida_init(&process->id_table);
- 	}
- 
- 	err = kfd_process_alloc_id(process);
-@@ -1739,7 +1748,6 @@ struct kfd_process *create_process(const
- 	}
- 
- 	kfd_unref_process(process);
--	get_task_struct(process->lead_thread);
- 
- 	INIT_WORK(&process->debug_event_workarea, debug_event_write_work_handler);
- 
-@@ -1747,8 +1755,39 @@ struct kfd_process *create_process(const
- 
- err_alloc_id:
- err_register_notifier:
-+	/*
-+	 * The process is already in kfd_processes_table, so find_process()
-+	 * may have handed it out with a reference taken on it.  Unlink it
-+	 * and wait for the readers that are still walking the table before
-+	 * dropping the references held here: afterwards no new reference
-+	 * can be taken and the ones already taken keep the process alive.
-+	 * The memory is then freed by kfd_process_wq_release() when the
-+	 * last reference is dropped.
-+	 */
- 	hash_del_rcu(&process->kfd_processes);
--	svm_range_list_fini(process);
-+	synchronize_srcu(&kfd_processes_srcu);
-+
-+	/*
-+	 * kfd_process_wq_release() frees the memory, but it does not
-+	 * destroy the queue manager: on the normal path that is done by
-+	 * kfd_process_notifier_release_internal(), which neither of these
-+	 * two error paths can reach, because no mmu notifier was
-+	 * registered for the process.  The process is unlinked and no
-+	 * reader can reach the pqm any more, so destroy it here, before
-+	 * the references are dropped.
-+	 */
-+	pqm_uninit(&process->pqm);
-+
-+	/*
-+	 * Drop the reference that keeps a failing free_notifier() from
-+	 * starting kfd_process_wq_release() and the one taken by
-+	 * kref_init().
-+	 */
-+	kfd_unref_process(process);
-+	kfd_unref_process(process);
-+
-+	return ERR_PTR(err);
-+
- err_init_svm_range_list:
- 	kfd_process_free_outstanding_kfd_bos(process);
- 	kfd_process_destroy_pdds(process);
-@@ -1758,6 +1797,7 @@ err_process_pqm_init:
- 	kfd_event_free_process(process);
- err_event_init:
- 	mutex_destroy(&process->mutex);
-+	put_task_struct(process->lead_thread);
- 	kfree(process);
- err_alloc_process:
- 	return ERR_PTR(err);
+-	if (KFD_GC_VERSION(dev) >= IP_VERSION(9, 4, 2) && !dev->adev->apu_prefer_gtt)
++	if ((KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 2) ||
++	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 3) ||
++	     KFD_GC_VERSION(dev) == IP_VERSION(9, 4, 4) ||
++	     KFD_GC_VERSION(dev) == IP_VERSION(9, 5, 0) ||
++	     KFD_GC_VERSION(dev) == IP_VERSION(12, 1, 0)) &&
++	    !dev->adev->apu_prefer_gtt)
+ 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_VRAM;
+ 	else
+ 		flags |= KFD_IOC_ALLOC_MEM_FLAGS_GTT;
 
 
