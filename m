@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436095;
-	b=f0XWs7ap5X/ZhHLhVm3N1Muq67TSGfDH5idGhvQHu9dTdaGCXT8qZsnRHA9VYB+dPcca
-	 i74Ok+RLI0IS7ytAywyeEY7yjkIXNB6qe64zP7weIAo8JtaOd8N/pd0LZ4TBLrHbZSuxq
-	 rgJbwp9KSQwStMr0WNGvli1FapAzFLF5GSTat6o1a0myL6yDE2toThGgcW0D0obajBuyi
-	 wCZLcXoGPBrEzy5xEamqtasrZiKw7QEZeIYksV5GhWL5R4CZGUuXDYCi4j3chi3yrcMbv
-	 fplvY85zIXN3LL6/yD5KO0q6SP3ed5KmIJiF4VhVjoUCbV/oW09VMPtZfkMNWFwzoxA==
+	t=1797436097;
+	b=iyoT/tYcw0jarh3hkwqvKLPE5oL83+2Pg83kPNuIBJNdJmd6OV8a2MW90vysMLMUS1q0
+	 eVsLouYxW5HU0mBnvxILgPhF/ttQFQiFNCe8nq0ghm2Z74O3GbAgw5HU9nrQ81hEcgiE0
+	 Za7Jq2bnSFHJ724b0jn0xijKofON2Rp0Bdv2YRY7kz6S2dWZXjkErZZ8jiu6UG44aOJwr
+	 VHNl04QJWcZHqNPmeGVfupaP7sLz2NRkTikcFR/AWW4nlR1k6hdsqofcxfD5bRNN6nNsQ
+	 FocfG1ZdXkODhY4lQc3/fSgLMv7qzUDKVexHwVnOmbcbxVq2IOssHjqz8lXdfjqY+kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436097;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=89iw2onfXdTA9iBXF32HlhkCMW+ypUZVBOpmx4gq2rI=;
-	b=BjhXTiRqHv+d0YL6/9q3UfkiKBjaIkOBds1MkWQdxHYSldWmPuMjdGUqWCZcuuaSZ+sJ
-	 jNHRUt5Kivs8z7MCjxjji78daTuLwiSgKI0jaO11dPyCMWpq1M1MaKg61QRSxEQKy4UWF
-	 jyYqXLsLeQwCQAaXyPQCxD2slC6lGGdh/K0PlVkSppsj+h7HRQY+qWfLX0u2Lqd8XMUiy
-	 neNYAHjH7jefX08qomrXZ6Y2zQsP8IWw6jdrVerAU2dQxCMwGY6KDwwMYOZyjW7PSg279
-	 SFqNYs5oeAQwWzvjQUQYf0NOj9PtKeff26S0AG59gfIFUJ6cV2f11wDDJcHopy/IDiA==
+	bh=PEoMckMJMSSlOb5upR3LEbI9v6Jf9Nw1VA8yo/it0SU=;
+	b=4o3ISDNRahX0s27uDG45CH2m/QWJRxlcuxU6pb8wXwIhU7yo0ZvJxKW6ElEdJcqM8BiF
+	 ILfr3AP18fHeH583YmAat/NrzvlzoilUgOgLjKlx1F09hNWkqw5J1UGZan6XVtzLT1JgU
+	 q6L7YKI/bFS8Awd4l7SwYI1l8j6yI9Do4NbTv/H9S8CD/qTrpddR9I5PKJJ0rcZcw2s0Q
+	 io8eqE5V4uamA3ASqbVZJOY7T4z2Ly0ZTqGBj0G+bwWo2331782kO4I7PT8St+HGzRFv3
+	 kKw3ea1STQXmS6QSDbMhyWNlNv6PjTZSM/5Wr0os9FS10dNsVHti26ez8zYU5uQ8WfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="osljn/Tv";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jlynMCyP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A1B606A324;
-	Wed, 16 Dec 2026 15:48:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA3D3606A320;
+	Wed, 16 Dec 2026 15:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=osljn/Tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B6361F01566;
-	Wed, 16 Dec 2026 15:48:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jlynMCyP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 059161F01562;
+	Wed, 16 Dec 2026 15:48:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436094;
-	bh=89iw2onfXdTA9iBXF32HlhkCMW+ypUZVBOpmx4gq2rI=;
+	s=korg; t=1797436097;
+	bh=PEoMckMJMSSlOb5upR3LEbI9v6Jf9Nw1VA8yo/it0SU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=osljn/TvO/5bCeQQ5PmJoGjMWbn/FuNneIeqYwobQ8PhR+pbAIIPGdGKo11zQ9ht4
-	 CSFUQCoA1s4xBbgLv9vn+Op2AArmDN+CKFPJFIxila+UBTsie7LuKDt6jdA8gMncZS
-	 07S7whhE/OjqpJz5VOxN4rXRvhOzUtR1qz1GRgIk=
+	b=jlynMCyPOp/0dOFN72A3tTPqTCTK10dM8CpM6UUAu3AeIkLHVbhin6oHjsoch29PT
+	 Ssz55LVM4ZjkETlo52r8Zb6lcPYcoTtn7Cz1SI8edhETJpIA02LV4VYtFGFc5XTdIF
+	 WcVXB/ePOB412XGRwK4HS5pANztXlS+ruDmAOP8k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	Guixin Liu <kanie@linux.alibaba.com>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 0932/1124] nvme-fc: initialize I/O queues added during reconnect
-Date: Wed, 16 Dec 2026 15:51:13 +0100
-Message-ID: <20261216145406.154720923@linuxfoundation.org>
+Subject: [PATCH 7.3 0933/1124] nvme-fcloop: initialize port structures before publishing them
+Date: Wed, 16 Dec 2026 15:51:14 +0100
+Message-ID: <20261216145406.179228821@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,61 +68,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-commit aa8eb1b3cd6fa85e0c3558f9588070f807c6d14d upstream.
+commit d2590da0412eef1b0d625651303bfbc117d06a3c upstream.
 
-nvme_fc_alloc_ctrl() initializes only the admin queue and leaves the
-other nvme_fc_queue entries zeroed.  The initial connect path calls
-nvme_fc_init_io_queues() before creating the tag set, but reconnects go
-through nvme_fc_recreate_io_queues(), which does not initialize the
-queues it adds when the controller grants more I/O queues than the
-previous connection.
+fcloop_create_remote_port() and fcloop_create_target_port() publish the
+new port in nport before initializing its flags, lock, LS work and LS
+list, and do so without fcloop_lock. A concurrent del_remote_port or
+del_target_port write can pick up the half-initialized port and call
+flush_work() on an uninitialized work_struct and list_empty() on an
+uninitialized list head. The private area comes from kmalloc(), so
+these fields contain heap garbage.
 
-blk_mq_update_nr_hw_queues() then publishes the new hardware contexts
-while the corresponding queue entries still have qnum == 0 and
-ctrl == NULL.  nvme_fc_connect_io_queues() builds Create Connection
-commands from qnum, so the new queues are connected with queue ID 0
-(the admin queue), and __nvme_fc_init_request() also classifies their
-requests as admin commands.  Worse, nvme_fc_queue_rq() dereferences
-queue->ctrl, so any request dispatched to a new hardware context before
-the queue is initialized crashes.  This includes the connect requests
-themselves, since connect_q belongs to the same tag set.
+Initialize everything before publishing, and publish under fcloop_lock
+so the unlink side sees either NULL or a fully initialized port.
 
-Initialize the newly added queues before growing the tag set, matching
-what the initial connect path does.  Existing queues are left alone so
-their connection state is preserved, as required by
-nvme_fc_recreate_io_queues().
-
-Fixes: 3e493c00cedb ("nvme-fc: fix nulling of queue data on reconnect")
+Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
+Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/fc.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/nvme/target/fcloop.c |   28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
---- a/drivers/nvme/host/fc.c
-+++ b/drivers/nvme/host/fc.c
-@@ -2934,7 +2934,7 @@ nvme_fc_recreate_io_queues(struct nvme_f
- 	struct nvmf_ctrl_options *opts = ctrl->ctrl.opts;
- 	u32 prior_ioq_cnt = ctrl->ctrl.queue_count - 1;
- 	unsigned int nr_io_queues;
--	int ret;
-+	int ret, i;
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -1445,6 +1445,7 @@ fcloop_create_remote_port(struct device
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_rport *rport;
+ 	struct nvme_fc_port_info pinfo;
++	unsigned long flags;
+ 	int ret;
  
- 	nr_io_queues = min3(opts->nr_io_queues, num_online_cpus(),
- 				ctrl->lport->ops->max_hw_queues);
-@@ -2961,6 +2961,8 @@ nvme_fc_recreate_io_queues(struct nvme_f
- 		dev_info(ctrl->ctrl.device,
- 			"reconnect: revising io queue count from %d to %d\n",
- 			prior_ioq_cnt, nr_io_queues);
-+		for (i = prior_ioq_cnt + 1; i <= nr_io_queues; i++)
-+			nvme_fc_init_queue(ctrl, i);
- 		blk_mq_update_nr_hw_queues(&ctrl->tag_set, nr_io_queues);
- 	}
+ 	nport = fcloop_alloc_nport(buf, count, true);
+@@ -1467,19 +1468,22 @@ fcloop_create_remote_port(struct device
+ 	/* success */
+ 	rport = remoteport->private;
+ 	rport->remoteport = remoteport;
+-	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
+-	if (nport->tport) {
+-		nport->tport->remoteport = remoteport;
+-		nport->tport->lport = nport->lport;
+-	}
+ 	rport->nport = nport;
+ 	rport->lport = nport->lport;
+-	nport->rport = rport;
+ 	rport->flags = 0;
+ 	spin_lock_init(&rport->lock);
+ 	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
+ 	INIT_LIST_HEAD(&rport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
++	if (nport->tport) {
++		nport->tport->remoteport = remoteport;
++		nport->tport->lport = nport->lport;
++	}
++	nport->rport = rport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
+ }
+ 
+@@ -1547,6 +1551,7 @@ fcloop_create_target_port(struct device
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_tport *tport;
+ 	struct nvmet_fc_port_info tinfo;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	nport = fcloop_alloc_nport(buf, count, false);
+@@ -1567,17 +1572,20 @@ fcloop_create_target_port(struct device
+ 	/* success */
+ 	tport = targetport->private;
+ 	tport->targetport = targetport;
+-	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
+-	if (nport->rport)
+-		nport->rport->targetport = targetport;
+ 	tport->nport = nport;
+ 	tport->lport = nport->lport;
+-	nport->tport = tport;
+ 	tport->flags = 0;
+ 	spin_lock_init(&tport->lock);
+ 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
+ 	INIT_LIST_HEAD(&tport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
++	if (nport->rport)
++		nport->rport->targetport = targetport;
++	nport->tport = tport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
+ }
  
 
 
