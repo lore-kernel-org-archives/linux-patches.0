@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443585;
-	b=eQ9FlSyNbbij8T7mJaanSezCa6HLhWjOIR5E/7CwQqdvdyPTssRu3nxHGE1v6hHvyXoh
-	 REojMqm2biFt4RyyTR8WOGrhD5F7Eai+09/qGVF9fkAwIbLU3ZTb2gTpdu45CQNNpq5KJ
-	 8A8B9Qg5N3uyNLZGwkwGSzm34sHhfQH/yOJ33NZ63NVUrSz5uX3twS2mg/pJmgrBvMT6t
-	 ti/0tlPGorjDMMW+NM5rRBw4ZXOoaLjHk1554LTJ0mUjs9ARqfpIHF8Md0uuhRAgBSlw2
-	 XYrL3u3UeghTmVLYpL2D6IKCFcKBKA1CMB9h41mXkCFvtUIQAIXSu/3BR+JY5hlln+Q==
+	t=1797443588;
+	b=ZWKKi5HR8muAZARb2KmbqJ4guxermttpa437dJE+UKPap840ffKpZBByzN9NwYWLN/93
+	 3qLUfJPliEYGS+58alo5WBcbm356RsyszhxZsOCG6qjOezJ5058use54835HYa1qW87h9
+	 K/ruAgO6FCoP5GQU2IVTI7LWMHIll+yj2J/jGROUnfGwM5CzgrmAR2jo9Nx9pjcCHZU7S
+	 B1fyHKWxff1U7z8MxihjF/omHT+tHbtiJsvk5Z1FYquDKdAx6PwArxTBIigstzqTw1h3Q
+	 ERx+BFDqMLrm6GZcE63TllCJNZqYDPZieCHqwwfq7IS4CUeUy12KP6sv+VbAucmp0Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443588;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jsnJtomwcmmNHk5tf7Z+eiQ8mujWmMR8GZClRzWUb8g=;
-	b=25x/oaHaqaDkqk/cy0FOco3UkdpM6DC7eTiNd4kyOyK7t8uscqj6Jo0462RyeZw06QfT
-	 UnNrxQQFEDtpFcr4MyXimNFT98MlslOteRFQRMApLPIWE5lDZ4CepUY7smW+PgE0/M7/t
-	 l5L4ze1YPrYr+8UK5xwPvS3Vg3hRQyi2sKEek3KBXryb95TX0f1Zfs0FWmYFDP77ns29G
-	 FWIVvO408b8WNKDSohwc71Rt1gserXYfo0Z0Zm6aviPZf2qXA53HLKgmMPdIxEoeaKHh1
-	 J5EdEBRpMC9aAYL2sA+C64cEmBGg++5laqIHgC1PZBgZnjUfnMkLY/CVo4vAOmZWA6g==
+	bh=VDvMpaf7pTanX+E2Hd9N0dFyD8mSgGJYbYL4NqA/Dk8=;
+	b=aX6vglzG7Osbuxp8pBEouTxbhAsaUr/lRWAXxsnX1gCNyBbSLHm/sWc40qgrshirvVlB
+	 IqZm65zY7f4rFJUfgQ+VCPvqmicj6QHeNjpiCu3iJPdH6Rhyqz9VRD2aSuSO9uCkT8MR9
+	 KsdLnUTaO4h/XRBVdR9z9CROeDowNiDo+9LzM0KE01O1oPckVi7fkcK+XP7ZLIUzzVhQE
+	 Ic3V7Zpe3WwYsi4ed/1I5QerhM2XALYNJGIYMeqF2gME9M0r0GNC0oi2xjoqagVuzTeBM
+	 BN3CqE9a3S1BLFA8rfv+nh/CmZulEb1N5oUgB+51MuLN2uEGU0vqd1ednlUjX2GAuAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k6AwLCLu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=amhpiwq4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 651ED606A31D;
-	Wed, 16 Dec 2026 17:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0707F606A31D;
+	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k6AwLCLu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2AA1F00936;
-	Wed, 16 Dec 2026 17:53:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=amhpiwq4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AA2D1F00936;
+	Wed, 16 Dec 2026 17:53:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443585;
-	bh=jsnJtomwcmmNHk5tf7Z+eiQ8mujWmMR8GZClRzWUb8g=;
+	s=korg; t=1797443587;
+	bh=VDvMpaf7pTanX+E2Hd9N0dFyD8mSgGJYbYL4NqA/Dk8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k6AwLCLuzgbXwChyWOPJWHOm5btMb2upFm4q+ytCEGMpa0sYp82DPpMl4D3q1gobJ
-	 TtgnQ40GLntPrYEiJkQG+lz6aut2fV4O03iXB3B9B/HlSMG63whzGYq2apiWOw7icz
-	 3AvTNH3wRqFQK+E8rGR8LbNsbiK3fF7hF1kd4QPA=
+	b=amhpiwq41UdOzeNE+TNXJrGjp7gKm09EtnMEEhFGcswtendsR+9zKXPLWME3gcIty
+	 wJWoVpDJEmD5eza2ar9e4sEMK8FUL9um3crcSSKG5o4EuTlKTX0fHdwXlWgSd9OE2+
+	 apvBLA1VBOd4fQXGIDr9r4/KhIZldeGe9ZD5XcBg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Russell King <linux+etnaviv@armlinux.org.uk>,
-	Christian Gmeiner <christian.gmeiner@gmail.com>,
-	etnaviv@lists.freedesktop.org,
-	Christian Gmeiner <cgmeiner@igalia.com>,
-	Tvrtko Ursulin <tursulin@ursulin.net>
-Subject: [PATCH 6.6 437/631] drm/etnaviv: Release context id on failure
-Date: Wed, 16 Dec 2026 15:50:13 +0100
-Message-ID: <20261216145305.609711157@linuxfoundation.org>
+	Krzysztof Karas <krzysztof.karas@intel.com>,
+	Andi Shyti <andi.shyti@linux.intel.com>,
+	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Subject: [PATCH 6.6 438/631] drm/i915/gem: Free sg table on failure to acquire second folio
+Date: Wed, 16 Dec 2026 15:50:14 +0100
+Message-ID: <20261216145305.635851622@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -72,50 +69,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
+From: Krzysztof Karas <krzysztof.karas@intel.com>
 
-commit f6764fb95e197944bdacfdc718a43d7fd6529ee0 upstream.
+commit 4d6c459103197d6a7fe77919b11cf2c682fdc0ed upstream.
 
-Cleanup on the etnaviv_open() failure path is incomplete in that the
-context id is left allocated. Fix it by adding proper onion unwind.
+We should release folios if the first entry was populated, but
+loop failed before sg advanced (st->nents == 1 && sg == st->sgl).
 
-Failure mode is that when more than ETNAVIV_PTA_ENTRIES files are opened,
-subsequent open attempts leak kernel memory via dangling XArray entries.
-
-Signed-off-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
-Fixes: d306788b6e1b ("drm/etnaviv: allocate unique ID per drm_file")
-Cc: Lucas Stach <l.stach@pengutronix.de>
-Cc: Russell King <linux+etnaviv@armlinux.org.uk>
-Cc: Christian Gmeiner <christian.gmeiner@gmail.com>
-Cc: etnaviv@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.3+
-Reviewed-by: Christian Gmeiner <cgmeiner@igalia.com>
-Signed-off-by: Tvrtko Ursulin <tursulin@ursulin.net>
-Link: https://lore.kernel.org/r/20261203143607.7351-1-tvrtko.ursulin@igalia.com
+Fixes: 957ad9a02be6 ("drm/i915/gem: Avoid iterating an empty list")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
+Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
+Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
+Link: https://patch.msgid.link/20261109113758.1491891-4-krzysztof.karas@intel.com
+(cherry picked from commit fafc6928a0626d637a2ff8f055c88534236838c5)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/etnaviv/etnaviv_drv.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/i915/gem/i915_gem_shmem.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-+++ b/drivers/gpu/drm/etnaviv/etnaviv_drv.c
-@@ -67,7 +67,7 @@ static int etnaviv_open(struct drm_devic
- 					      priv->cmdbuf_suballoc);
- 	if (!ctx->mmu) {
- 		ret = -ENOMEM;
--		goto out_free;
-+		goto out_id;
- 	}
- 
- 	for (i = 0; i < ETNA_MAX_PIPES; i++) {
-@@ -86,6 +86,8 @@ static int etnaviv_open(struct drm_devic
- 
+--- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
+@@ -186,7 +186,7 @@ int shmem_sg_alloc_table(struct drm_i915
  	return 0;
- 
-+out_id:
-+	xa_erase(&priv->active_contexts, ctx->id);
- out_free:
- 	kfree(ctx);
- 	return ret;
+ err_sg:
+ 	sg_mark_end(sg);
+-	if (sg != st->sgl) {
++	if (st->nents) {
+ 		shmem_sg_free_table(st, mapping, false, false);
+ 	} else {
+ 		mapping_clear_unevictable(mapping);
 
 
