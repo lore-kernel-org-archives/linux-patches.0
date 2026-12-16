@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435025;
-	b=3uNMGoROEAFfVVm1MvmJBXoBcrzDUbCYXa0rUK1NSdHejqy9xhLzlFAvO1Dc0NxfXnKg
-	 6+ighXHY5qygEkBUqgqUqniKMRY8IbkorpPITaSCgRdKqKPCohTO7vZAwSGQNGzlMruEr
-	 hYvf0EtCapeQeRlF03Z82pJu35MRnQJeCEJ732fQnVnuR6N5HoFUbI7xLOjrQK+14G/Ii
-	 0kAQ5bNN9LXJ5eqP3cl8MwhJdwxwAqctMENHoDreQk3S4rXlhRIG7my+g7sQUCwQBAK5k
-	 0uQvoRw8IfAERiagJxanAJx8g6gTR/qSnAhZiOYi98pT3SHveRyf4oY2WgRq0ays1dQ==
+	t=1797435029;
+	b=xIVOrx15tp8ZGIkkLu06AH+EwiVc8hSqOBBqbJo9n8ANZW9Xj4PL0EiOZ+KK2K/8uhqf
+	 AOQbrg09hSoH53tUe7Q6UIrhmnOvjVRzEqaRWy4PRr+GQED/+gYQzF9XpxeBRe6HVTbfC
+	 T/TtvgWtJpEbV5MPTGOpZ/qVp9/QU2T3EEO7MnjSrBfLe83d1jNTwGoqn/G4G5m+pHPeE
+	 N/RO9k/S6E3aWlRVpnAXcPH0MtqIlqv0R1mpcu8pE6o3KmQkXBUn/sdcaKAcPBOeR5UGR
+	 zVZxoQXmfgGcU/ILAaodRbKL7qSTwkX7sv+GNq+Pnt03UBlNqAFTGcBhjaPutKAXoMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LSiwSj8VgzL31ULk99ip7e78zo3u/QStLHrFqENyYog=;
-	b=Ggb4zeET8jQFwYJiITtRsH2Kt9MXjTfgy9weCDB1AV0W7vOCmb58z3PDWCBhczoDngv2
-	 u10nDbUqxDkj80arLn/70JrJ48ATk8KFZ5G1j+uPECqa9eU6ULtAdVsDRwU0IvBoBzp+E
-	 9VgK8Fu2pDoqMfPxpIVX5Crk0iwTuCbVnz15fBFp2O7Okn4lqUw8Kz2fBP8602eUJNNZ3
-	 oa3NPkD9h6OkkumAy4VIfND05mSfdDOng9gM4H41zYtT82stkRYuRhD7vvxOQggJsjQzW
-	 aGG5KH0rFLh0x8xHUnb6QM1urA5pU2YkTzi2ph4wN3kmukksFj05SUh/qM0zA02H2mA==
+	bh=oZNfjT7nC3jujCQ2Ozyd4Orsk8AkJQel8NdwBsA9Vf4=;
+	b=Zmbdeo1ZRDRvVpE647H82eUWJrMMsNkiOZntSbkb001xKIMW1UPFR1M1pJXrS4Jv/WgJ
+	 /3IfsDcq1zy710eY5grIZKYCNnpRRTHGv5Ee6vHumVPTTDSuOCXTAO3A0/LqUpTdPpNEu
+	 cwfF9c9dObmtMgp8zkjoB8upSLUMpYw35hszNTgP2s6rT4iDEAYVPdSYGFcZisNYBcY5B
+	 30ZrqjMsf8bS+JkZV4t0CSrLCKHay60Pgaa3yuwZVeNw8TOy+tk1Rvgk6ZlAJSt8ECqod
+	 ncclOZ6vieVo2V0plkDM7/kGcMOJVKuScFGgzU4bLswvjJ57wAGN4nwrFONWXHwXpFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CRZwVOkV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3NrBive;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7847606A327;
-	Wed, 16 Dec 2026 15:30:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 077A6606A329;
+	Wed, 16 Dec 2026 15:30:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CRZwVOkV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F390C1F01574;
-	Wed, 16 Dec 2026 15:30:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G3NrBive
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7E371F01562;
+	Wed, 16 Dec 2026 15:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435025;
-	bh=LSiwSj8VgzL31ULk99ip7e78zo3u/QStLHrFqENyYog=;
+	s=korg; t=1797435028;
+	bh=oZNfjT7nC3jujCQ2Ozyd4Orsk8AkJQel8NdwBsA9Vf4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CRZwVOkVBsI8jnfsAK1kIjMy+x5Bzsq9qhVjaW63rD0o+g5lkjg+rvi1DvZ0feCMK
-	 lg08HkqnNAhoj2xPjr4DucYRMXNgqUxclb7hWHNk+d6veXmi1e49xJKw98gXbenY5V
-	 L5Sa4cI2p673kOhfV+FVy8eGz4kAtHGuEN4fggaU=
+	b=G3NrBive251bdWJkCvhjJRLZ9oxAAWAt9KXUCbwXuvmYYXzb51mDCC9/0dJaaUjji
+	 Cmxx8Oa8LZoyTxABpFmPXUohV2iWW3yj/FLwGYxr8nYSJeZBKsIoW8wXxDfORjNuXv
+	 IYsuwiRlTZx8hW7RxhgGtv2Gao07GK7Oiramr2AQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zakaria Belkadi <zakaria.belkadi@inria.fr>,
-	Mike Christie <michael.christie@oracle.com>,
+	John Garry <john.garry@linux.dev>,
+	Bart Van Assche <bvanassche@acm.org>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 7.3 0553/1124] scsi: target: core: Reject emulated data-in commands with a data-out buffer
-Date: Wed, 16 Dec 2026 15:44:54 +0100
-Message-ID: <20261216145356.379492622@linuxfoundation.org>
+Subject: [PATCH 7.3 0554/1124] scsi: core: Clear cmd->flags for terminal queuing error
+Date: Wed, 16 Dec 2026 15:44:55 +0100
+Message-ID: <20261216145356.405696506@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,205 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+From: John Garry <john.garry@linux.dev>
 
-commit 5024fac61bb1733f07a930ccfda9526be45fc849 upstream.
+commit ef6c90a59d5ca5d2cb3ec02b11b65b3407d36a23 upstream.
 
-Some SCSI commands are answered by the target core itself, for example
-INQUIRY, MODE SENSE and READ CAPACITY. Their handlers copy the reply into
-the command's data buffer. They do not check whether that buffer was
-submitted as data-in or data-out.
+If a request can't be queued in scsi_queue_rq(), then we error out with a
+blk_status_t code. Such a scenario may be the scsi_device has its transport
+offline.
 
-With vhost-scsi, the guest chooses the direction, and the host takes the
-pages of a data-out buffer for reading only (no FOLL_WRITE). A guest can
-therefore send INQUIRY with a data-out buffer, and the host writes the
-reply into pages it was only allowed to read.
+For BLK_STS_RESOURCE or BLK_STS_DEV_RESOURCE, the request may be requeued
+in the block layer. For other errors, the block layer ends the request and
+so we won't see it again (until recycled).
 
-Fail such a command before the handler touches the buffer. The check is
-added to every handler that writes a reply. pscsi_complete_cmd() cannot
-return an error, so it skips its MODE SENSE fix-up instead. Handlers that
-only read the buffer (MODE SELECT, UNMAP, ...) are not changed.
+Normally when a request completes scmd->flags is cleared in
+scsi_end_request().
 
-This is analogous to CVE-2026-99587, which was fixed for libata by commit
-a4845f077415 ("ata: libata-scsi: reject data-in commands with a data-out
-buffer").
+However for the error scenario mentioned above, scsi_end_request() is not
+called and so scmd->flags is not cleared. As such, when the request is
+recycled we see the old value in scmd->flags.
 
-Tested on v7.4-rc3 with a vhost-scsi LUN. Before the patch, the INQUIRY
-succeeds and the buffer is overwritten. After the patch, it fails with
-CHECK CONDITION and the buffer is unchanged. Normal use of the LUN still
-works.
+Fix this issue by clearing scmd->flags in the error scenario mentioned by
+calling scsi_cleanup_rq().
 
-Cc: stable@vger.kernel.org
-Fixes: 05d1c7c0d0db ("target: Make all control CDBs scatter-gather")
-Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
-Reviewed-by: Mike Christie <michael.christie@oracle.com>
+Fixes: 54bebe46871d ("scsi: core: Clear flags for scsi_cmnd that did not complete")
+Cc: stable@vger.kernel.org # v6.1+
+Signed-off-by: John Garry <john.garry@linux.dev>
+Reviewed-by: Bart Van Assche <bvanassche@acm.org>
+Link: https://patch.msgid.link/20261130075402.113855-1-john.garry@linux.dev
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/target_core_alua.c  |    8 ++++++++
- drivers/target/target_core_pr.c    |    4 ++++
- drivers/target/target_core_pscsi.c |    5 +++--
- drivers/target/target_core_sbc.c   |    8 ++++++++
- drivers/target/target_core_spc.c   |   24 ++++++++++++++++++++++++
- drivers/target/target_core_xcopy.c |    4 ++++
- 6 files changed, 51 insertions(+), 2 deletions(-)
+ drivers/scsi/scsi_lib.c |    7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
---- a/drivers/target/target_core_alua.c
-+++ b/drivers/target/target_core_alua.c
-@@ -63,6 +63,10 @@ target_emulate_report_referrals(struct s
- 	unsigned char *buf;
- 	u32 rd_len = 0, off;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
+--- a/drivers/scsi/scsi_lib.c
++++ b/drivers/scsi/scsi_lib.c
+@@ -1952,8 +1952,7 @@ out_put_budget:
+ 		break;
+ 	case BLK_STS_AGAIN:
+ 		cmd->result = DID_BUS_BUSY << 16;
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
+ 		break;
+ 	default:
+ 		if (unlikely(!scsi_device_online(sdev)))
+@@ -1965,8 +1964,8 @@ out_put_budget:
+ 		 * we hit an error, as we will never see this command
+ 		 * again.
+ 		 */
+-		if (req->rq_flags & RQF_DONTPREP)
+-			scsi_mq_uninit_cmd(cmd);
++		scsi_cleanup_rq(req);
 +
- 	if (cmd->data_length < 4) {
- 		pr_warn("REPORT REFERRALS allocation length %u too"
- 			" small\n", cmd->data_length);
-@@ -144,6 +148,10 @@ target_emulate_report_target_port_groups
- 	u32 rd_len = 0, off;
- 	int ext_hdr = (cmd->t_task_cdb[1] & 0x20);
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	/*
- 	 * Skip over RESERVED area to first Target port group descriptor
- 	 * depending on the PARAMETER DATA FORMAT type..
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -4167,6 +4167,10 @@ target_scsi3_emulate_pr_in(struct se_cmd
- 	u8 sa = cmd->t_task_cdb[1] & 0x1f;
- 	sense_reason_t ret;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	/*
- 	 * Following spc2r20 5.5.1 Reservations overview:
- 	 *
---- a/drivers/target/target_core_pscsi.c
-+++ b/drivers/target/target_core_pscsi.c
-@@ -600,9 +600,10 @@ static void pscsi_complete_cmd(struct se
- 
- 	/*
- 	 * Hack to make sure that Write-Protect modepage is set if R/O mode is
--	 * forced.
-+	 * forced. A data-out buffer may contain pages taken without write
-+	 * access: leave it alone.
- 	 */
--	if (!cmd->data_length)
-+	if (!cmd->data_length || cmd->data_direction == DMA_TO_DEVICE)
- 		goto after_mode_sense;
- 
- 	if (((cdb[0] == MODE_SENSE) || (cdb[0] == MODE_SENSE_10)) &&
---- a/drivers/target/target_core_sbc.c
-+++ b/drivers/target/target_core_sbc.c
-@@ -38,6 +38,10 @@ sbc_emulate_readcapacity(struct se_cmd *
- 	unsigned char buf[8];
- 	u32 blocks;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	/*
- 	 * SBC-2 says:
- 	 *   If the PMI bit is set to zero and the LOGICAL BLOCK
-@@ -82,6 +86,10 @@ sbc_emulate_readcapacity_16(struct se_cm
- 	unsigned char buf[32];
- 	unsigned long long blocks = dev->transport->get_blocks(dev);
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	memset(buf, 0, sizeof(buf));
- 	put_unaligned_be64(blocks, &buf[0]);
- 	put_unaligned_be32(dev->dev_attrib.block_size, &buf[8]);
---- a/drivers/target/target_core_spc.c
-+++ b/drivers/target/target_core_spc.c
-@@ -769,6 +769,10 @@ spc_emulate_inquiry(struct se_cmd *cmd)
- 	int p;
- 	int len = 0;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	buf = kzalloc(SE_INQUIRY_BUF, GFP_KERNEL);
- 	if (!buf) {
- 		pr_err("Unable to allocate response buffer for INQUIRY\n");
-@@ -1060,6 +1064,10 @@ static sense_reason_t spc_emulate_modese
- 	int ret;
- 	int i;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	memset(buf, 0, SE_MODE_PAGE_BUF);
- 
- 	/*
-@@ -1238,6 +1246,10 @@ static sense_reason_t spc_emulate_reques
- 	unsigned char buf[SE_SENSE_BUF];
- 	bool desc_format = target_sense_desc_format(cmd->se_dev);
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	memset(buf, 0, SE_SENSE_BUF);
- 
- 	if (cdb[1] & 0x01) {
-@@ -1273,6 +1285,10 @@ sense_reason_t spc_emulate_report_luns(s
- 	u32 lun_count = 0, offset = 8;
- 	__be32 len;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	buf = transport_kmap_data_sg(cmd);
- 	if (cmd->data_length && !buf)
- 		return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
-@@ -2273,6 +2289,10 @@ spc_emulate_report_supp_op_codes(struct
- 	if (!cmd->se_dev->dev_attrib.emulate_rsoc)
- 		return TCM_UNSUPPORTED_SCSI_OPCODE;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	rbuf = transport_kmap_data_sg(cmd);
- 	if (cmd->data_length && !rbuf) {
- 		ret = TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
-@@ -2382,6 +2402,10 @@ spc_emulate_report_id_info(struct se_cmd
- 	u8 *cdb = cmd->t_task_cdb;
- 	sense_reason_t rc;
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	switch ((cdb[10] >> 1)) {
- 	case 2:
- 		rc = spc_fill_pd_text_id_info(cmd, cdb);
---- a/drivers/target/target_core_xcopy.c
-+++ b/drivers/target/target_core_xcopy.c
-@@ -1016,6 +1016,10 @@ sense_reason_t target_do_receive_copy_re
- 		return TCM_UNSUPPORTED_SCSI_OPCODE;
+ 		scsi_run_queue_async(sdev);
+ 		break;
  	}
- 
-+	/* A data-out buffer may contain pages taken without write access. */
-+	if (se_cmd->data_direction == DMA_TO_DEVICE)
-+		return TCM_INVALID_FIELD_IN_COMMAND_IU;
-+
- 	pr_debug("Entering target_do_receive_copy_results: SA: 0x%02x, List ID:"
- 		" 0x%02x, AL: %u\n", sa, list_id, se_cmd->data_length);
- 
 
 
