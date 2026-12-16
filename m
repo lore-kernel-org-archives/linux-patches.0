@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442679;
-	b=H21nrIOAZu/sx+qPvbNUm/91pKt0OCkwEmvYET9OqIt5laoKnvFTdP8M44GIbq4lxnCb
-	 Ernd40M0uGUXeMKam7+mUqAQF3Cbln1agi+g7EGSqFrBvKEfKFSKfHfoXsucc3mf3wI5W
-	 CezwZQ0s9HEBxsO6WRLbWoOEXbWKLbyWel6+oW6OrMbR2B1j0PoSWNLSu9DQxnIL85jMS
-	 txoOu8BSqZeNkVQLszOcLDBt2n9+nxu8RSP90RMXK44pg/N6l+3+lgb4cdgnpoTuSYBR0
-	 hpvY+QuJS9NUt23JMAz6Rp+fz230XLpemmFu1oHAprpVBm6VZwWIE6ruv+g11G4h4Zw==
+	t=1797442682;
+	b=V1d94WaioX6jN1FPq/AGv9OQTKA0Yf0Ku5YdL+XOdoypjyEbq6vzZyJcqI1iEOUlvpCY
+	 3g3ayi1CX4q+cAsDSO2sOLE2gkG9+yMIzjNrl2inw2EU6rSwtsobXXbNjwinpDuP7L+8G
+	 xVuwh9PUd+KWBhvUNNQvFUD2oVgVPC1I46g6XYa9CmqlnXEG8bzvW8+DHmBO69qfzCc79
+	 cZU+lqq6b1geQQtJ5EzAc1C++skgM5PnBRvULzVJFLcMdgMfqihLH9Iba8bvleAuAGynw
+	 9/NZChv+AAiOqMh1xGrXce7JX3Gd53W1r6TzWQVynuQOJoW55FwMj5ROH/7f/SLs61Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442679;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442682;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tQO2mublH2/cevUD89opfwVhaSHtkf1pyAUFd9Zg0XU=;
-	b=P7ux51Uit5LTr/XT1v1FIfh1qlEbjxiyNSl7Mtiqw8IVm5tTiqousPj99NwqzB08rsTv
-	 Qpwwe19wTUJxiSt7syUKRNg1kaTmAH6kpbKK8bgd/V2Ptwo+Ozne20m2sKTxWFTGQ34TF
-	 XTAhL//7AHR9D6+TzJ0zxMFw0K8LReDoh7yf6KoMkwGFX1riI2zeluG2u9QBT2jm7Z4J5
-	 tlFtZmRTL3tXwmmn/t9GM3nYgnbcb3+WFahMur8X+e/N6Eoc2g4MJ76NlkyiW7B0b+cgP
-	 vXnoerE51VD1JV5xpsZbAZvO4eiGQ+67yFahIBm+9OqYSZYsevI7rLBiSWs2ckL5pmA==
+	bh=Wi1FMC5V6+5nj11qor7P7jWOYbUBuNoOYDqF9pQa/7M=;
+	b=VTqsYyILhGqlDoaFewVAT1B3rClwFG70QgACzTyo00Ps2+QRlvWoTWVOnGTzWGHaJ40N
+	 4HpaLo6k5J1WxQzqNKMH1QYLJAph4TtW+gGAlppjVwCapejMxxpJXi+ih3XKAc0bWWZog
+	 WFUSDQjQPfUcgzSdmyqTKixGZ2VtdAM+dPxw/tgcmJJimsEw3oXXzqOw/eHE4oZ66FVCh
+	 dieKvPWcZMw5S7Ky9FkbVp7l8C4/4lnVwEKKK9BJe8JBtL8c56h7IJIj2MQdDzcaZoiIg
+	 PpzOQffTe3yQ3xDJY0k1g4pXNFFNw63PFKbuok2KtSEnJpmo4RsZExSvYmaQryT6+/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFyq+NUH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PcxIphpb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D82606A320;
-	Wed, 16 Dec 2026 17:37:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A79606A31D;
+	Wed, 16 Dec 2026 17:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eFyq+NUH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF2E21F00936;
-	Wed, 16 Dec 2026 17:37:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PcxIphpb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C281F00936;
+	Wed, 16 Dec 2026 17:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442679;
-	bh=tQO2mublH2/cevUD89opfwVhaSHtkf1pyAUFd9Zg0XU=;
+	s=korg; t=1797442682;
+	bh=Wi1FMC5V6+5nj11qor7P7jWOYbUBuNoOYDqF9pQa/7M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eFyq+NUHEQaNePbdAqKznJmRGDmL23xHmwX+sDWk+VVCivsTrmOgMnm64tjym4rJL
-	 B/IIYKR3BFqcefba3ocK2LLAVkQNltn91u8nsiSfbKhZoIbyPWww9WhDjQJjF0BU+Y
-	 aynNUJ9a8cHQqFsQNMPmGjB6tqcZbAZXK4gar3Cs=
+	b=PcxIphpb7MA2VwSHUwIvuC1RZjxzOHWr2UiM2lu7BPd1qD/MfYUAUUNsJsxo70O+W
+	 lwi1Cfykfh8oD6ywsKET21mxXCKOM7U+LEoPvS2hds5aesx03++HA3SjrOnnHu7veb
+	 TnaV2fE8WYcfdxLE+TsWzfilXfYA1R69uxgokw+E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ZhaoJinming <zhaojinming@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Zinan Zhou <zinan@mieulab.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 074/631] Bluetooth: hci_serdev: Fix use-after-free in hci_uart_unregister_device()
-Date: Wed, 16 Dec 2026 15:44:10 +0100
-Message-ID: <20261216145256.019220247@linuxfoundation.org>
+Subject: [PATCH 6.6 116/631] drm/meson: constrain the DW-HDMI regmap range
+Date: Wed, 16 Dec 2026 15:44:52 +0100
+Message-ID: <20261216145257.160187546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,108 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: Zinan Zhou <zinan@mieulab.com>
 
-[ Upstream commit 21139b3ac62ab1599d22e5b33cf571f9ea4193cf ]
+[ Upstream commit 8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079 ]
 
-hci_uart_unregister_device() frees the HCI device (hci_free_dev)
-before cancelling write_work via cancel_work_sync(). If write_work
-is executing concurrently on another CPU, it can access hu->hdev
-and write to hdev->stat after the memory has been freed.
+The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
+register. A regmap traversal can consequently read one byte past the
+directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
+from offset 0x8000 as DWC registers. On the older indirect interface, the
+address is truncated to 16 bits and aliases register zero.
 
-Additionally, HCI_UART_PROTO_READY is not cleared until after
-cancel_work_sync, so the write_wakeup serdev callback can still
-schedule write_work via hci_uart_tx_wakeup() even after
-hci_free_dev has freed the device.
+Limit the regmap to 0x7e12, the last register defined by the supported
+Synopsys HDMI controller. This also keeps register iteration below the
+Meson TOP register window at offset 0x8000.
 
-Fix this by mirroring the same ordering used in the tty/ldisc path
-(hci_uart_tty_close, hci_ldisc.c:565-593):
-1. Save the PROTO_READY state and clear it under the write lock so
-   a concurrent hci_uart_tx_wakeup() cannot re-schedule write_work
-2. Cancel write_work (no new work can be scheduled and no work is
-   in flight)
-3. Unregister the HCI device
-4. Close the protocol (may access hu->hdev and the serdev device)
-5. Close the serdev port (safe now that write_work is quiesced and
-   protocol is done)
-6. Free the HCI device
-
-Also free any partially transmitted frame (hu->tx_skb) left over by
-write_work once the transmit path is quiesced, since hci_uart_close()
-would skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 3f68be7d8e96 ("drm/meson: Add support for HDMI encoder and DW-HDMI bridge + PHY")
+Assisted-by: gpt-5.6-sol
+Signed-off-by: Zinan Zhou <zinan@mieulab.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20260718090710.70534-1-zinan@mieulab.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/hci_serdev.c | 46 +++++++++++++++++++++++++++++-----
- 1 file changed, 40 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
-index 753343ca84895..33ccf87623ea9 100644
---- a/drivers/bluetooth/hci_serdev.c
-+++ b/drivers/bluetooth/hci_serdev.c
-@@ -395,20 +395,54 @@ EXPORT_SYMBOL_GPL(hci_uart_register_device_priv);
- void hci_uart_unregister_device(struct hci_uart *hu)
- {
- 	struct hci_dev *hdev = hu->hdev;
-+	bool proto_ready;
+diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+index 5565f7777529f..195728c85e7a3 100644
+--- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+@@ -100,6 +100,8 @@
+ #define HDMITX_DWC_ADDR_REG	0x10
+ #define HDMITX_DWC_DATA_REG	0x14
+ #define HDMITX_DWC_CTRL_REG	0x18
++/* Last DWC register; direct layouts place the TOP block at offset 0x8000. */
++#define HDMITX_DWC_MAX_REGISTER	0x7e12
  
-+	/* Wait for init_ready to finish to prevent registration races */
- 	cancel_work_sync(&hu->init_ready);
--	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
--		hci_unregister_dev(hdev);
--	hci_free_dev(hdev);
+ /* HHI Registers */
+ #define HHI_MEM_PD_REG0		0x100 /* 0x40 */
+@@ -578,7 +580,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
+ 	.val_bits = 8,
+ 	.reg_read = meson_dw_hdmi_reg_read,
+ 	.reg_write = meson_dw_hdmi_reg_write,
+-	.max_register = 0x10000,
++	.max_register = HDMITX_DWC_MAX_REGISTER,
+ 	.fast_io = true,
+ };
  
-+	proto_ready = test_bit(HCI_UART_PROTO_READY, &hu->flags);
-+	if (proto_ready) {
-+		/* Clear HCI_UART_PROTO_READY under the write lock so a
-+		 * concurrent hci_uart_tx_wakeup() cannot re-schedule
-+		 * write_work via the write_wakeup callback once the device
-+		 * is torn down.
-+		 */
-+		percpu_down_write(&hu->proto_lock);
-+		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-+		percpu_up_write(&hu->proto_lock);
-+	}
-+
-+	/* Unconditionally cancel write_work AFTER clearing PROTO_READY.
-+	 * This ensures that concurrent protocol timers cannot requeue
-+	 * write_work, permanently preventing double-free races and UAFs,
-+	 * and guarantees no write_work is in flight before the serdev
-+	 * device is closed.
-+	 */
- 	cancel_work_sync(&hu->write_work);
- 
-+	/* Free any partially transmitted frame left over by write_work now
-+	 * that the transmit path is fully quiesced. hci_uart_close() would
-+	 * skip hci_uart_flush() because HCI_UART_PROTO_READY is cleared.
-+	 */
-+	if (hu->tx_skb) {
-+		kfree_skb(hu->tx_skb);
-+		hu->tx_skb = NULL;
-+	}
-+
-+	if (test_bit(HCI_UART_REGISTERED, &hu->flags))
-+		hci_unregister_dev(hdev);
-+
-+	/* Close the protocol before freeing hdev (intrinsically purges queues).
-+	 * Some protocol close handlers (e.g. qca_close) may still access the
-+	 * serdev device, so keep the serdev port open until this completes.
-+	 */
- 	hu->proto->close(hu);
- 
--	if (test_bit(HCI_UART_PROTO_READY, &hu->flags)) {
--		clear_bit(HCI_UART_PROTO_READY, &hu->flags);
-+	if (proto_ready)
- 		serdev_device_close(hu->serdev);
--	}
-+
-+	hci_free_dev(hdev);
-+
- 	percpu_free_rwsem(&hu->proto_lock);
- }
- EXPORT_SYMBOL_GPL(hci_uart_unregister_device);
 -- 
 2.53.0
 
