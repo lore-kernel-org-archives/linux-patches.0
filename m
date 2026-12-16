@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445281;
-	b=YDJo0CQjJYv0EcPDWsMfEgiEM3oexld49WBeoBIySSJjbTh0kbKV0nl8f+hgkd2bRN1v
-	 DxngkyFpHiSlPkHh5gacdfvaiI/ZnW0/gAXM9gvjfYdaGcrQEFRZP8IWn+PJJPV8IYrqE
-	 z8SFZXNMgPPEWw6synrqGLaJtr5J1NxJcQ2XZHGoqYWgR5HuoVajkmTUOg2IrwW8qmjo8
-	 7LvCa61knxsyRDBQVQ0LTZgehw6SkSuHMlVxjxQEgklKOnN+WE5fO6ZV/olwh5i9OLnxX
-	 8OhJdbbO4mMM8ycgTbd30MmW5MRbCSrKAafadChOTlwc5eSR8IlHi4mNY72rR+rmCtg==
+	t=1797445284;
+	b=lJjOCQh5hC5UJHPtgYMo/IxGbDadEV7dEbmwNYAdjHD0TIFY+YXvZaVBrVhiQj96fRGR
+	 0aYME3tQjWDSTZhfESHNQ3hKSow9K9/9n/kY/56CRU4HfaT6cwbPNZu6KNl1UNF+BUMeQ
+	 FbvlsXCPza2VvdYOnl9lOSk7sazX3TjnItSL6h3y/gG/YSnZjb1XQ8qTaQMMmXhk0uOY4
+	 0SbsA+vf1keQS6zbtnslvrVmE6sG7F39s65vM7Eq9g97WxJClRb7iHa3G6/W6TamYc+MV
+	 Qe2UTqQ7voHEm4IAzo0sE1oa3puP8MOVXEYLZmtO0lqqgKKxZs90YjdvvOaUwHzlOow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445284;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l4DgSKozEl7h4z9WLFWc2kFMla8y1qqX4jrqey3Cqvo=;
-	b=d2C4EOwTKPnQtfCqb2FYiuKz03UqF41fpG3gq79ly9Te+7RJcuQDBUPvHRuuyfW24TAJ
-	 0Rfn4NqggeMG6k/VnXB2p0iGGNc9QZGaTgW5Qv2a4qpeUxqGSZRm7d2uhcSsh+9KEG1op
-	 i8VvIr1YDiiGZAm6VShsJVsNcOfW+d3n91z2XaZDc8fbD5s3dKGVSIVwyWhxsZgy30+/X
-	 Ti0mnDlsFdn24C7BvjmKJ39mRzHVUfAH0QhKIppS22xvDfEt75923ZYrQbrvQXygKLDbJ
-	 fvOHeRnAcgZhMmnIuPGiMDUMeqctWtxC+pBdWgQM7XqjPUHdiorsDHWkT3s8bQPs9Lg==
+	bh=joYACDVl6HKM4Rm7DbuFnHbNXdvJMHgtGjv6gF1R77s=;
+	b=STbcaCzidwhMs+cEJxHA7ROo7bK64dfNR8RO1iWOpob9BthpXEsGpm/y4NKiUd1F2nqv
+	 ZqwR6OJ3NEk8QA1saD/AkkqhG5jbFDYS+s8H/wK2D4prLFdBxsIC39njebn2T+BWktsTv
+	 l7Lh3NCWzZo6H8+qo805o6ZWRIM4sIUmNdaoQHdiwrutWiJRANUK4hn0CVpcbKF6l88e4
+	 DfwseMAYj9xXmAqPGBZBNVrvDC2DKG2SCXG/X7KHxjtMaxGieF2/t/ye6PO7p8tc3aXt/
+	 Cwmka0rtvP3iheJaFtoV7edOk0KEkAGvvz/a6fJ6nn8MzfWXXHd3hVl9lQxeuAfYpsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="J/t202vp";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Me/Wn+5x";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D3C606A332;
-	Wed, 16 Dec 2026 18:21:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33A5C606A31D;
+	Wed, 16 Dec 2026 18:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J/t202vp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE0A21F01567;
-	Wed, 16 Dec 2026 18:21:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Me/Wn+5x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 889051F01562;
+	Wed, 16 Dec 2026 18:21:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445281;
-	bh=l4DgSKozEl7h4z9WLFWc2kFMla8y1qqX4jrqey3Cqvo=;
+	s=korg; t=1797445284;
+	bh=joYACDVl6HKM4Rm7DbuFnHbNXdvJMHgtGjv6gF1R77s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J/t202vp0oJ9Ws5R9+3KJqP3bb7Yb98Yl4z1lTheOo8gaJCx1q6cNtBgqbopvbkH0
-	 D+EoEDTS8azGPRcDbdyo142g9ezYveNq3LLYj6JiSyBGXFihK6nxDR30acOzITmXGL
-	 QkcXdXaDpzpOunBD1v6Qm1RmPCqsSbAd2h4od9VQ=
+	b=Me/Wn+5xKMlLx/ndiMLEiavLs06qXyF0f4i0UG7sBWFYLZKHDYNtivPW3pTld2WXz
+	 ENU0XwEsZ1uYqVRUJWXSqyuCoPVkR6v0Nr1vYks7/FiGl6lEw2ImPiVZl/9AC9xVZO
+	 9q9ZBWuHeKz9bGgpdrlx5QW2EjMZRuKPr38HoD9I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Wenbo Sun <sunwenbo@cmss.chinamobile.com>,
-	Simon Horman <horms@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 358/540] ipvlan: update port flags only after ipvlan_set_port_mode() succeeds
-Date: Wed, 16 Dec 2026 15:50:15 +0100
-Message-ID: <20261216145256.206698639@linuxfoundation.org>
+	stable@kernel.org,
+	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Subject: [PATCH 6.1 403/540] usb: musb: Disable the D+ pullup during system suspend
+Date: Wed, 16 Dec 2026 15:51:00 +0100
+Message-ID: <20261216145257.438111057@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,81 +67,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
+From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
 
-[ Upstream commit 2dc773eeace2600d16e788d788e9e3b5e5b39cef ]
+commit 37f9e28baa834d488095c7676c617dfa509c0bd0 upstream.
 
-In ipvlan_link_new(), port->flags is updated before calling
-ipvlan_set_port_mode(). If ipvlan_set_port_mode() fails (for example,
-when switching to L3S mode without CONFIG_IPVLAN_L3S), error unwinding
-calls unregister_netdevice(dev) via unlink_netdev.
+When musb_suspend() clears DEVCTL, the host sees a disconnect. But VBUS
+is still there, so the controller can start a new session on its own
+and, with SOFTCONN still set, pull D+ up again while its interrupts are
+masked. The host then fails to enumerate the gadget ("unable to
+enumerate USB device") and gives up, and nothing at resume makes it try
+again. On a T113-S3 board the gadget link never survived an s2idle
+cycle.
 
-While unregister_netdevice(dev) destroys the port when creating the
-first ipvlan device on a lower interface, struct ipvl_port is shared
-across all ipvlan interfaces on the same lower device (tracked via
-port->count). If another ipvlan interface already exists,
-unregister_netdevice(dev) only drops the extra reference and leaves the
-shared port alive with the updated port->flags, unintentionally altering
-the flags of existing ipvlan interfaces.
+Clear SOFTCONN once the context is saved; musb_restore_context() puts
+it back on resume. This is what the FIXME asked for, as USB can't wake
+us in time with the interrupts masked. Platforms that power the PHY off
+during suspend, like the AM335x, never showed the problem: D+ drops
+with the PHY.
 
-Defer updating port->flags until after ipvlan_set_port_mode() succeeds
-so that a failure inside ipvlan_link_new() does not modify port->flags,
-matching ipvlan_nl_changelink(). Note that failures occurring in
-rtnl_newlink_create() after ops->newlink() returns 0 (such as
-do_set_master()) roll back via ops->dellink() (which shares the normal
-RTM_DELLINK path and does not revert shared port->mode or port->flags)
-and are outside the scope of ipvlan_link_new().
-
-This issue was identified with the assistance of an LLM-based code
-review tool, confirmed in a User-Mode Linux (UML) environment by
-creating a second ipvlan interface that fails in ipvlan_set_port_mode(),
-and verified in UML that the existing interface's port flags remain
-unchanged upon failure inside ipvlan_link_new().
-
-Fixes: a190d04db937 ("ipvlan: introduce 'private' attribute for all existing modes.")
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Signed-off-by: Wenbo Sun <sunwenbo@cmss.chinamobile.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20261120032438.18789-1-sunwenbo@cmss.chinamobile.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Adjusted context to account for the missing pnodes_lock mutex. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 6fc6f4b87cb3 ("usb: musb: Disable interrupts on suspend, enable them on resume")
+Cc: stable@kernel.org
+Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Link: https://patch.msgid.link/20261008155402.66266-1-tien.nguyenminh@embeddedlinux.blog
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ipvlan/ipvlan_main.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ drivers/usb/musb/musb_core.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ipvlan/ipvlan_main.c b/drivers/net/ipvlan/ipvlan_main.c
-index 9fe2ddec735ea..ef7b5a2698e1c 100644
---- a/drivers/net/ipvlan/ipvlan_main.c
-+++ b/drivers/net/ipvlan/ipvlan_main.c
-@@ -623,12 +623,6 @@ int ipvlan_link_new(struct net *src_net, struct net_device *dev,
- 	if (err)
- 		goto remove_ida;
+--- a/drivers/usb/musb/musb_core.c
++++ b/drivers/usb/musb/musb_core.c
+@@ -2844,18 +2844,26 @@ static int musb_suspend(struct device *d
  
--	/* Flags are per port and latest update overrides. User has
--	 * to be consistent in setting it just like the mode attribute.
--	 */
--	if (data && data[IFLA_IPVLAN_FLAGS])
--		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
--
- 	if (data && data[IFLA_IPVLAN_MODE])
- 		mode = nla_get_u16(data[IFLA_IPVLAN_MODE]);
+ 	spin_lock_irqsave(&musb->lock, flags);
  
-@@ -636,6 +630,12 @@ int ipvlan_link_new(struct net *src_net, struct net_device *dev,
- 	if (err)
- 		goto unlink_netdev;
- 
-+	/* Flags are per port and latest update overrides. User has
-+	 * to be consistent in setting it just like the mode attribute.
-+	 */
-+	if (data && data[IFLA_IPVLAN_FLAGS])
-+		port->flags = nla_get_u16(data[IFLA_IPVLAN_FLAGS]);
++	musb_save_context(musb);
 +
- 	list_add_tail_rcu(&ipvlan->pnode, &port->ipvlans);
- 	netif_stacked_transfer_operstate(phy_dev, dev);
+ 	if (is_peripheral_active(musb)) {
+-		/* FIXME force disconnect unless we know USB will wake
+-		 * the system up quickly enough to respond ...
++		/*
++		 * We can't answer a host with the interrupts off, so disable
++		 * the D+ pullup. musb_restore_context() puts back the state
++		 * saved above. Where the PHY is powered off during suspend
++		 * (AM335x, for one), D+ drops anyway; where it stays powered,
++		 * as on sunxi, the host would see a device that can't answer.
+ 		 */
++		u8 power = musb_readb(musb->mregs, MUSB_POWER);
++
++		musb_writeb(musb->mregs, MUSB_POWER,
++			    power & ~MUSB_POWER_SOFTCONN);
+ 	} else if (is_host_active(musb)) {
+ 		/* we know all the children are suspended; sometimes
+ 		 * they will even be wakeup-enabled.
+ 		 */
+ 	}
+ 
+-	musb_save_context(musb);
+-
+ 	spin_unlock_irqrestore(&musb->lock, flags);
  	return 0;
--- 
-2.53.0
-
+ }
 
 
