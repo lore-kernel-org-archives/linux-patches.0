@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444302;
-	b=EXYaPvnmZS9wg8+v6jrS6SHwAFNuEKFxKuAE0+Gaf9Jv31sBxEMdHx78uxu5uavUJ1g8
-	 O/2/wUbIDoknO75CmiWsP/A8LrfqlkaV64bIxqj3OKooWs7xEMnLijJ3X5sQvTUNpqsgO
-	 qTt2A4IT7JvIRCGgyxq19UvklskSL3CdshzyZ7brMPE+Smdfn+VU2TbOOk7deOlog8S2F
-	 jqzkCjfazGgYMHoeI4z4E+Gb7/KyPNjhlGpXEByBab3B69rwdAikDvxtYi78/QVo7+3Py
-	 Mb/7a/lJ3OT4xDA9uBGvN+mnPWsU2+CxzqwE6qSw2qzjwR3q8uwS5Ocu6md0qLuHnFg==
+	t=1797444304;
+	b=fdWigNKAPmO6xWkpwNLLf9k/HzmLJ/R1v1jfTZF03CxzKdSckVcL8K3xB507GEWsf0iu
+	 9nTw9u/KcpryHaV77RddFK9F8MW23A26QZHAiApKrZ5tFmn7a2v/AetOAhCxmmbgneMbV
+	 YTsSbmwCMjN25JLhBhcAeJg6G+9u9at9aZFCAmUcj2OpTEETAaUQBTQVRyOh1XovaHg8w
+	 OKFXlCBYcGuD5mZn9rs6/i8ckInswX3/qk8T8tmYDPRZrvYv/TjFp0ITLA1JC4ZxiHHd9
+	 xXUTkuwrKM3Y0smkBNUaAQztrku3DO4NeSAkB6kDruoNmx+xu8OTQyBKsS3N7R73AOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ci/c7VaT4aS/RSfWGE+dFz2f46H8lwy34saWCaSizyo=;
-	b=k9J+shZibmCGVj36qHQt8vIt0DZ+Xvh7bVRT85e/k4w5Cv8Xree8coifKZlSN7SvTuIR
-	 uailv6rYRvOLKyttGEQgHndij19WELFWUWEmTqWeb1AJqHmwu/itgEUd2No0KVgSoThOJ
-	 jjqbJ8emZcFGPuMSm7kZ1xIuu7iGA3gw4+TNYwOMg6XokwsMfZ8yqoC8F81pA7NXxgfFr
-	 SHEcT/hx+XZd8X/8eq4Q5ILkArHE6hIVE90lu/4fZSVwNTm2to5ZMrC8teN1NcWGM7sTm
-	 NvN7DwBbueaDOTdsKypuSnDjIPQwR60Zu6CiZRBhp97zxSMnam1bd+1N0XPQR/S9uhg==
+	bh=yLgdBM0mc9CiBosAJZe5LcJOGBeIn+Q4sCB0cIOhKC4=;
+	b=ORSWD/m3KDu+LlLoumHFwtw6786zgj7Z0X5tNeVEt36DSlkqbgf0yGoeJLmxV7qfHobl
+	 awG9N47/ZfV4HRE+9VyKKHaazm0XDkfHs8qi9FyxE+iiq32JBi5GDNRFKSY7YIOcraqU1
+	 dkPeHyaeCo1TZB4FrWLl+HYrubHVVcrZ8tIUMYgIAI4UpIpEF5K7bki/yJHns/9lJHftE
+	 wqOJAdmW3CGSqSbNjf7eYjA2lqWEQLFiaOO+iXHA9/Qsto8cBozC0VhsemHoloPBZaXuJ
+	 XMv5SOFeJJ5hiAt52r5ZSVdNRirysEBMMSRxHK+FW9XXQROt/MMZlyTPp0cyDytXmMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hp449vJ2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4oTwI5H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA760606A6AF;
-	Wed, 16 Dec 2026 18:05:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA53606A68E;
+	Wed, 16 Dec 2026 18:05:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hp449vJ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE70F1F00936;
-	Wed, 16 Dec 2026 18:05:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4oTwI5H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA33E1F00936;
+	Wed, 16 Dec 2026 18:05:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444301;
-	bh=Ci/c7VaT4aS/RSfWGE+dFz2f46H8lwy34saWCaSizyo=;
+	s=korg; t=1797444304;
+	bh=yLgdBM0mc9CiBosAJZe5LcJOGBeIn+Q4sCB0cIOhKC4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Hp449vJ2+zqGQFu12xULrouZAohkyCQdj/W+XVgzAuc+KY7KQyBohwididGZEpzzE
-	 trzD/5sU7BGCqhjXr6/vABhyLmrjIJz3uzGoUsA3CZklHwQmG+++9F9nKTXcFWoQZj
-	 7fUpoYG8bNpFNWloFTEdM7vC6lcrV/X8OtaG0obg=
+	b=j4oTwI5HEpEZH4wn3yVW8biz79MVBaDBPaSGe7sdXTqBuTX7IdNw96XnK14P732Pa
+	 /ZQ0AaJQBgETrx6X4X5gL+LTpKjygeltR1Yu6RvKgXRWcFJA/lyzFZGWXKqDFqliW1
+	 O8FT2//IBCHT/qLmvfR1YG0/lHGp5ACYqLZ77Ayo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Benson Leung <bleung@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 064/540] usb: typec: anx7411: zero on-stack alt mode descriptors
-Date: Wed, 16 Dec 2026 15:45:21 +0100
-Message-ID: <20261216145247.906291233@linuxfoundation.org>
+Subject: [PATCH 6.1 065/540] tracing/probes: Zero out faulted dereferenced fields
+Date: Wed, 16 Dec 2026 15:45:22 +0100
+Message-ID: <20261216145247.930890041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,69 +68,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-[ Upstream commit 7907f2113796db7ef156911255e18976ec5db83e ]
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-typec_port_register_altmodes() and anx7411_typec_register_altmode() fill a
-struct typec_altmode_desc on the stack member by member: svid, vdo, mode.
-typec_register_altmode() reads three more members:
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
- - inactive: a port alternate mode is registered with active = !inactive.
-   If the byte of stack garbage is not 0, the mode starts disabled and
-   typec_altmode_enter() refuses it with -EPERM until somebody writes to
-   the "active" attribute of the port;
- - mode_selection: the DisplayPort and Thunderbolt drivers enter the mode
-   on their own only if it is false. For the partner alternate modes of
-   anx7411, garbage there means that the mode is never entered;
- - roles: decides what supported_roles of the port alternate mode shows.
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-typec_port_register_altmodes() is what tcpm and anx7411 register the
-alternate modes of their ports with.
-CONFIG_INIT_STACK_ALL_ZERO=y hides the problem.
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Fixes: 183b194d8fb6 ("usb: typec: Make active on port altmode writable")
-Fixes: be727d400066 ("usb: typec: Introduce mode_selection bit")
-Fixes: 7b458a4c5d73 ("usb: typec: Add typec_port_register_altmodes()")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Reviewed-by: Benson Leung <bleung@chromium.org>
-Link: https://patch.msgid.link/20261027-llm-usb-v1-13-b9751ddb9c7c@linuxfoundation.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adjusted context in typec_port_register_altmodes(), which still declares altmodes_node next to child here. ]
+~# trace-cmd start -e tracepoints:sched
+
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
+
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
+
+Cc: stable@vger.kernel.org
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Replaced the upstream read and string-store wrappers with inline checks on a precomputed address in process_fetch_insn_bottom(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/anx7411.c | 2 +-
- drivers/usb/typec/class.c   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/usb/typec/anx7411.c b/drivers/usb/typec/anx7411.c
-index 02d6e44c94810..6e38c9602ef64 100644
---- a/drivers/usb/typec/anx7411.c
-+++ b/drivers/usb/typec/anx7411.c
-@@ -551,7 +551,7 @@ static int anx7411_typec_register_altmode(struct anx7411_data *ctx,
- 					  int svid, int vdo)
- {
- 	struct device *dev = &ctx->spi_client->dev;
--	struct typec_altmode_desc desc;
-+	struct typec_altmode_desc desc = {};
- 	int err;
- 	int i;
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 5c6a3fd1bd163..978ba6038d42e 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
-diff --git a/drivers/usb/typec/class.c b/drivers/usb/typec/class.c
-index 95a026d3a0664..cb5950cdea4f1 100644
---- a/drivers/usb/typec/class.c
-+++ b/drivers/usb/typec/class.c
-@@ -2139,7 +2139,7 @@ void typec_port_register_altmodes(struct typec_port *port,
- 	struct typec_altmode **altmodes, size_t n)
- {
- 	struct fwnode_handle *altmodes_node, *child;
--	struct typec_altmode_desc desc;
-+	struct typec_altmode_desc desc = {};
- 	struct typec_altmode *alt;
- 	size_t index = 0;
- 	u32 svid, vdo;
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -118,41 +119,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
+ 
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
+ 
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -165,22 +167,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -204,11 +212,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
 
