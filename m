@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444231;
-	b=z4+De6UHluYfE0AxqjlBRUxP+BxcCFUW6wkjGWpgYpK9OO23yfybGkDEcKNnwkioTr1j
-	 0+Oqtdn7l/bovgBmuFDvNhQrfJ7mJC0Ol5kybZI2FOdKWBjGyhGyxUlpJFPbEYhhc3wjW
-	 oi2Qa7Gqdy6xcG9MzelyD2XncGxcuClL4Rrvdv8KnVeXEJ5bQMLNS1HAv/VceTDRmcfEI
-	 IbTBqVDQsdJV4lmxqzXISDiJH5Ax7Pk2gOyMsolCh86fbtEikUqh0Xy+PynwQs6Z83B30
-	 JLNGauJKGGZAhrEaf6SfYEsAlGl6lpRKeHWQxHZDiLf+/xpSXRCk08rICC0nJlxUdQQ==
+	t=1797444234;
+	b=3nj6P2l3cEM7ZepWfPa99Wa9uMIqG+RCJ2Q6qe6uSdtGH5MFbN7FintSb+37OTOZ8lOA
+	 8sPbTlD0eQPdeGoQB7QpCbTZVyutMTMcflTxGRarR8mBoBk/oIKydIr6kP80T7Z0jAKZV
+	 qfEQlssvW3VURKxCJtRHx6majC+T3DZkiOcCbsgNtCS7JZmL1m7tC5xVS/rLa0a4Mrhqu
+	 SvrckqR2MFIYTCb5pHn/UuYkHIbOKy76UgHwpbchuseeM/xxGf3/v3Mxco8RgjhrEd0GJ
+	 PKiZhe5Lm0MI/JpPQQ2GitAQ1DDAoWoGrle4cXymhZF8+wP52ZZ0a2laFvJ9OHuTUDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444234;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=epgMZvvBGEXDFJlty8R9uQbtV/caQqxHctQ19zAT4qs=;
-	b=QilT74U4DXDW8h9IgRz69Lu68NgSC0MmRHhASZm3Aw5wEsE85OmnQYlnwR6GZs1Izl/x
-	 h/NF4pxQUnuByCwL5uqEm/WbrFhmdB2uwT1yJK4KKy6U1aJ+ctrxQeruLJr/+1iBVwtVc
-	 5sEiGqEekXc5qACOMn/I6y+9CIGQcAPiiyw1pD5KIzeSrjytN6C2n2IshacqaO61O43G3
-	 hlCYPOOuUsmiNt3NcNE7WxJUC4yQFPKQkNq6zGc5bFsJ7v/c1mpDj8/pB29qM+qhlVlqo
-	 Zu4Tv8kX0aiiCmVcY3GSQiwiVa9y2yq505t05MEsN6yBcFwswIvIa+hbjk5j/PaY1Tg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=wvfJHrTLsAn0hWM3u1pw8YqO54U3mYRSjSIaywVaLnk=;
+	b=st8HVpf6MrGRmhNjASfK/59jRg9phOrWZXulkEcOrFCmf+Gl13KFlTAJZmfF/TWNnlgm
+	 wdazM7477EotTjjLz2uPC7JKd1JUgzFWuUWSTnHq6Wgyuo0Iy7PDIYLyv5dW18Qfg9PiU
+	 Kv+mZqf7Bo7czbeLaw8poF3HTAbBq2IGyxu9j8DoEjbU3hvf61X8ieX4gxfzLp+PSzQHk
+	 oDrwV74FnrL3CggiH9tk1ItZrlZ4dc9rt9dSM/Xv2L+I2zTRieJMbSXWmY+RhvJ1TeG8g
+	 eSSQsSi9TpBAkHmFfOUtzdUegw8Jj6z/0xa5BV/cQ2I3dkEo98DBOywRsuHGlh037xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c32yRv6M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqiT2I1R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5CD60A3808;
-	Wed, 16 Dec 2026 18:03:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD08606A32F;
+	Wed, 16 Dec 2026 18:03:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c32yRv6M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1DC1F01826;
-	Wed, 16 Dec 2026 18:03:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sqiT2I1R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C60461F0156E;
+	Wed, 16 Dec 2026 18:03:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444231;
-	bh=epgMZvvBGEXDFJlty8R9uQbtV/caQqxHctQ19zAT4qs=;
+	s=korg; t=1797444234;
+	bh=wvfJHrTLsAn0hWM3u1pw8YqO54U3mYRSjSIaywVaLnk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c32yRv6MwP2vnFqeZPL/gUCTwLf37cCg/xAs/92Slgg4OW8FgrpPW2A5+HZoV/u80
-	 tV+ihDeqE13AFEp9OY5KkZcjertFWIyl/V2RcjmfUFrP8UgCKwoJMyHRGC+x2zpHTp
-	 25PT6jd2JYAUPASTycAh/FFAAfgM0TqkJsmb4VLM=
+	b=sqiT2I1RRII4WZUhaF0HPKA2IB//yM7p+289VC6xG/T81PjTOwoJMED1R4Q3ZoGcp
+	 LJBoSuA1SG61Xt9ZMiU58+hyCAAwDnwBsarSRiWCDU03URaPzJo0+dD7L78Z93/RUN
+	 tIihbfK2GpmD/ntzwLgFV2Ozm/zDlQBdFGLSXBKk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
-	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
-	Zi Yan <ziy@nvidia.com>,
-	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Aleksa Sarai <cyphar@cyphar.com>,
+	Alexander Mikhalitsyn <alex@amutable.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 009/540] mm: flush stale TLB entries before installing a CoWed folio
-Date: Wed, 16 Dec 2026 15:44:26 +0100
-Message-ID: <20261216145246.473073753@linuxfoundation.org>
+Subject: [PATCH 6.1 010/540] namespace: allow bind mounts of ephemeral procfs files again
+Date: Wed, 16 Dec 2026 15:44:27 +0100
+Message-ID: <20261216145246.499453647@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -65,104 +63,104 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit a643a82e27eeb681cff6f8c1270eb565579d6157 ]
+[ Upstream commit aad0a8ec0312234fb5d52598399c5cb7a2ad1a3b ]
 
-Zapping PTEs in zap_pte_range() defers the TLB flush until after dropping
-the PTL for clean page-cache folios.
+Commit 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's
+being removed") made d_set_mounted() refuse dentries that dont_mount()
+was called on. I overlooked that procfs calls dont_mount() on the files
+in /proc/<pid>/{fd,fdinfo,map_files} and below /proc/<pid>/net when it
+creates them and that attach_recursive_mnt() makes a mountpoint out of
+the root of every source in case it goes beneath a mount. So
+bind-mounting one of these files fails with ENOENT now. libpathrs does
+that in its tests, e.g., by bind-mounting /proc/1/fd/0 over
+/proc/self/exe.
 
-A concurrent write fault in a MAP_PRIVATE mapping can then CoW the
-page-cache folio and install a new anon folio without a prior TLB
-flush:
+Nothing may be mounted on top of these files but they can be the source
+of a mount. So drop the check from d_set_mounted() again and refuse such
+a root only if the source or one of its copies would go beneath a mount
+that is already there. attach_recursive_mnt() checks the source and
+propagate_mnt() checks each copy right after making it. The root is a
+mountpoint by then so either we see the flag or detach_mounts() finds
+the mount, same as before.
 
-	CPU0				CPU1
-	LOAD(ADDR)
-	 -> #PF
-	    installs R/O PTE -> A
-					fuse_open()
-					 -> invalidate_inode_pages2()
-					    -> zap_pte_range()
-					       clears R/O PTE
-					       // delayed flush
-	// Other CPUs (incl CPU0) still cache ADDR -> A
-	STORE(ADDR)
-	 -> #PF
-	    do_cow_fault()
-	    copies A to B, installs R/W PTE -> B
-	    // no TLB flush: PTE was none
-
-CPUs with stale TLB entries will still read from the old folio while writes
-go to the new folio, until the TLB is flushed.
-
-We really must process pending TLB flushes if we are not faulting the
-same folio back in.
-
-Fix it by flushing the TLB before installing an anon (CoW'ed) folio in
-set_pte_range() if a TLB flush is pending. Zapping itself stays as fast
-as before.
-
-Other faults are not affected: unmap_mapping_*() users only remove
-folios from the page-cache after their own TLB flush, so until then, a
-refault maps the same folio again. The exception is a concurrent
-invalidation that removes the already-unmapped folio from the
-page-cache before the zapper flushed the TLB; that is an unlikely corner
-case that we'll not handle for now.
-
-Note that we don't care about MADV_DONTNEED followed by a new read
-fault, as MADV_DONTNEED only guarantees its semantics once the operation
-completed. CoW faults will flush the TLB either way.
-
-For example, imagine that MADV_DONTNEED zaps a page-cache folio and
-doesn't flush the TLB (but still holds a reference). If the page-cache
-replaces the folio, a new read fault might map the new folio without
-flushing the TLB. That's okay, as MADV_DONTNEED did not complete yet.
-Same applies to MADV_DONTNEED of CoW'ed folios when re-faulting the
-page-cache folio.
-
-Memory reclaim, which removes folios from the page-cache before performing
-its own batched TLB flush, will be handled separately.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Debugged-by: Cenk Yılmaz <cenk@deepfinresearch.com>
+Fixes: 75f4197f1e11 ("dcache: don't put a mountpoint on a dentry that's being removed")
 Cc: stable@vger.kernel.org
-Tested-by: Cenk Yılmaz <cenk@deepfinresearch.com>
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Reviewed-by: Zi Yan <ziy@nvidia.com>
-Link: https://patch.msgid.link/20261118-file_folio_flush-v1-1-e9e739ed14e0@kernel.org
-Reviewed-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-[ sashal: Moved the private-write flush check from set_pte_range() to the single-PTE helper do_set_pte(). ]
+Reported-by: Aleksa Sarai <cyphar@cyphar.com>
+Link: https://patch.msgid.link/20261126-work-mount-cant_mount-v1-1-781d911a32e1@kernel.org
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Moved the cant_mount() check from d_set_mounted() to propagate_one() because bind mounts reserve a mountpoint on the source root. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/memory.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ fs/dcache.c |  4 +---
+ fs/pnode.c  | 17 ++++++++++++++---
+ 2 files changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/mm/memory.c b/mm/memory.c
-index e1d63349fae30..9655ab40058f7 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -4423,6 +4423,12 @@ void do_set_pte(struct vm_fault *vmf, struct page *page, unsigned long addr)
- 		entry = pte_mkuffd_wp(pte_wrprotect(entry));
- 	/* copy-on-write page */
- 	if (write && !(vma->vm_flags & VM_SHARED)) {
-+		/*
-+		 * Concurrent zapping might have dropped the PTL but not flushed
-+		 * the TLB yet. Flush before installing a new folio.
-+		 */
-+		if (mm_tlb_flush_pending(vma->vm_mm))
-+			flush_tlb_page(vma, addr);
- 		inc_mm_counter_fast(vma->vm_mm, MM_ANONPAGES);
- 		page_add_new_anon_rmap(page, vma, addr);
- 		lru_cache_add_inactive_or_unevictable(page, vma);
+diff --git a/fs/dcache.c b/fs/dcache.c
+index 111ada96c33b0..ea37743bfe9d5 100644
+--- a/fs/dcache.c
++++ b/fs/dcache.c
+@@ -1514,8 +1514,6 @@ EXPORT_SYMBOL(path_has_submounts);
+  *
+  * Only one of d_invalidate() and d_set_mounted() must succeed.  For
+  * this reason take rename_lock and d_lock on dentry and ancestors.
+- * Likewise for dont_mount() which marks a dentry that is being removed
+- * under d_lock.
+  */
+ int d_set_mounted(struct dentry *dentry)
+ {
+@@ -1532,7 +1530,7 @@ int d_set_mounted(struct dentry *dentry)
+ 		spin_unlock(&p->d_lock);
+ 	}
+ 	spin_lock(&dentry->d_lock);
+-	if (!d_unlinked(dentry) && !cant_mount(dentry)) {
++	if (!d_unlinked(dentry)) {
+ 		ret = -EBUSY;
+ 		if (!d_mountpoint(dentry)) {
+ 			dentry->d_flags |= DCACHE_MOUNTED;
+diff --git a/fs/pnode.c b/fs/pnode.c
+index 468e4e65a615d..f4b6508a802cd 100644
+--- a/fs/pnode.c
++++ b/fs/pnode.c
+@@ -224,8 +224,8 @@ static inline bool peers(struct mount *m1, struct mount *m2)
+ 
+ static int propagate_one(struct mount *m)
+ {
+-	struct mount *child;
+-	int type;
++	struct mount *child, *q;
++	int type, err;
+ 	/* skip ones added by this propagate_mnt() */
+ 	if (IS_MNT_NEW(m))
+ 		return 0;
+@@ -269,7 +269,18 @@ static int propagate_one(struct mount *m)
+ 	last_dest = m;
+ 	last_source = child;
+ 	hlist_add_head(&child->mnt_hash, list);
+-	return count_mounts(m->mnt_ns, child);
++	err = count_mounts(m->mnt_ns, child);
++	if (err || !cant_mount(child->mnt.mnt_root))
++		return err;
++
++	/* What is already there would end up on this root. */
++	read_seqlock_excl(&mount_lock);
++	q = __lookup_mnt(&m->mnt, mp->m_dentry);
++	/* A moved first_source is gone from there by then. */
++	if (q && q != first_source)
++		err = -ENOENT;
++	read_sequnlock_excl(&mount_lock);
++	return err;
+ }
+ 
+ /*
 -- 
 2.53.0
 
