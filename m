@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444212;
-	b=P9U2cmoe5dAwf0tkgtu+TcFvaUD3xDHavMUz4Fbq+rsIwri4KaS/JDj0812whEzacnbf
-	 8NjXgbRm4IeOkfUgvW3I2v4B0IAVdI90EA9t1+2Yyu3QXNWIdR4fvJu4fcT87TwRsXbxg
-	 iB2SE1nXN8lB7SUGLheJFQCP6ckubClL6yxO41k55cMAyEZvGhV1SgA9tGxsIkA6ar6sN
-	 j5L8kWDJSBRdJziL5MkbjwmPsb/xtAwjYPq7ixYQeH30yA0Rlnrb51HoMrflkD2Yd+0mb
-	 LRPBYVMaJeJ7p5c3h68ud7XFBYmLBjasp00INHGwniwvVd3pXg1KzabvkHmXxpuWawQ==
+	t=1797444215;
+	b=g/m0O63WURMdx7ycyclga4gA4m8saBRsccQJxxt1MDZF6dzI6n4Uv5zsPbNmSRnR8kTp
+	 a58DyE4rm/R6bU10wW6MMlxpblw4TIB9NQ5LqteJdbHynvUXXDWJl3Dc/YRkInqIkrZzx
+	 rrecZ3L7JRsiSPLrJhU/qPzQ+F4lUcIXLnCCGXqC4QPCGQ9TvjtcWK/VYO+3xH8GBo56n
+	 d5WI2hYf8Fv8y83TxYzCxZaHZgFiUoxjPjEPgDbU94QONrjzpsD3RTvVzgF0ekbbeg11L
+	 VaH5uBVI9MFj+N+zg3Gi04wNtWvC5K8hPy23uLRJkeQgZgaH16Livt2vYU3rtUs8zOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444215;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bgFL1MPwVK6c8P8h18o0lFAKtskULNvpOJwemH8e2z4=;
-	b=Bz8RWL+k0QL9LV6I011o/h1hlgnaokqaK6l7Mnb9ViFJHJLr5xa/Yq4idnCMlpdxpK4Z
-	 HLbjh2haGYScTijJNblbUi+24ndUsG6S798mSIKF3ul3XFCEhYsA2jnLrRlCSlCzhd7EK
-	 yPofa3QjJBwSfM2fBBsuF+vXmgLAXEDoTSISnyAAnG11X4aIONUgpp/+g/mvanFi2kENq
-	 2U4y8M1UjLOtFXENwy2w3iQkcGwY9x8C6tADMTDBBUEKLGh3gxMAkRGL2oPd5hyxYmye4
-	 Rp4iY2CeWj5WeS20mg0piuov6qo3UcNy6c8BB6R/pnMohPASwJwfJQ7/z+4odlupzJA==
+	bh=InrTYLgOS6DlCaMB2AiAcsATWNrBHGbWtoxB6PhINEA=;
+	b=D92J3bINECzBTrl9tQOQCK/LmV8BBCyn8UNoWzewnnIYVU6PIbNCC7HdmmmnnCVD0Zv1
+	 HnpJXueECCbCpM2MUzrXNGSPA5pPXof0Lzk8vwLmjJoFKBynhkORJUZQaUeoLaylqajEh
+	 ta5Xky8Bl5H+Z19hh+Vd5uVCj/MtcoF40bJX2M6sYNhpq8GXRJeIlEk1P/sv3zOFIb6ap
+	 /mnrkS3IY5bV8O9dfd9/cESzOvRv2SK6deo1lyBLdzppQFABKXvawr6VNdwgaZCvGPpzI
+	 9axvyNpI8B1a7ouezRElQwvRX8Ruaen+LbtI83zgByAikl2FVM9ND5qbmiSmecrAJUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vrT624fj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNk1xCMy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BB9606A324;
-	Wed, 16 Dec 2026 18:03:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C4760A261B;
+	Wed, 16 Dec 2026 18:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vrT624fj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E7211F00936;
-	Wed, 16 Dec 2026 18:03:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wNk1xCMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FA0C1F01566;
+	Wed, 16 Dec 2026 18:03:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444211;
-	bh=bgFL1MPwVK6c8P8h18o0lFAKtskULNvpOJwemH8e2z4=;
+	s=korg; t=1797444214;
+	bh=InrTYLgOS6DlCaMB2AiAcsATWNrBHGbWtoxB6PhINEA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vrT624fjQuhbHxyHjaKLLIc5iq+Zw6MCxBoBk+VNjIJWS+rkocJTKS1BTEbaAQ/Qw
-	 N66fuGs0+vRjvlpgjlu9/CzBbJSXTBI5x/nl6hNDyDDydZU7KSB8un/COLCqx/Q/YR
-	 vISPgE4cvk9po0ajwxbTsBF3xIrv1WHlqi+Xx36Y=
+	b=wNk1xCMyeYyYkg+wMEHbqhT+VlJ9f+oPELDlhw8/c+FmVqzdPewhgz1dWEYICvMgb
+	 f3OqUs3YdP0pY7BOePMQonFbmKg+4O0n+YXinsFhOPdyXCqONErLj/zUS+HBGXwg3d
+	 +z3E7Q4550HAA4UpA78iaYlBk2D2Om/HSsyQDmf4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Borislav Petkov <bp@alien8.de>,
-	Vineet Gupta <vineet.gupta@linux.dev>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	Henry Martin <bsdhenrymartin@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 032/540] kbuild: move gccs -Wconstant-logical-operand to W=2
-Date: Wed, 16 Dec 2026 15:44:49 +0100
-Message-ID: <20261216145247.103421100@linuxfoundation.org>
+Subject: [PATCH 6.1 006/540] net: initialize sk_peer_lock in cloned sockets
+Date: Wed, 16 Dec 2026 15:44:23 +0100
+Message-ID: <20261216145246.390836738@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,59 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vineet Gupta <vineet.gupta@linux.dev>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-[ Upstream commit 4d8996081dd19c177c44a83e74715ddf220e3452 ]
+[ Upstream commit ff73a2bb558f1279aa7d9c83285f93d2d644e558 ]
 
-GCC 17 adds -Wconstant-logical-operand to -Wall. It warns when an operand
-of && or || folds to a constant other than 0 or 1. Unlike clang's version,
-it also checks constant left operands and operators that come from a
-macro expansion. With CONFIG_WERROR=y, an x86 defconfig build fails in
-prepare0:
+sock_copy() clones a struct sock with two memcpys that both include
+sk_peer_lock.  sk_clone() re-initializes sk_lock, but nothing resets
+sk_peer_lock, so a clone created while the parent's sk_peer_lock is held
+inherits the lock in the locked state.
 
-  arch/x86/include/asm/cpufeature.h:72:36: error: use of logical '&&' with constant operand '4194304' [-Werror=constant-logical-operand]
+The first getsockopt(SO_PEERCRED) on such a child spins forever in
+queued_spin_lock_slowpath().  spin_lock() disables preemption, so the
+task never schedules and its CPU stops reporting quiescent states; RCU
+grace periods then stop and callers of synchronize_rcu(), such as
+expand_files() from accept(), hang.
 
-The warning is meant to catch && written for &. Kernel history has no
-such catch. Of the 13 earlier kernel fixes for clang's version, only
-commit dd7fe5d9fd6a ("rtc: max31335: Fix comparison in
-max31335_volatile_reg()") fixed a bug that the warning found. Commit
-394b52462020 ("drm/i915/gem: fix bitwise and logical AND mixup") fixed a
-& written for &&, which the warning cannot see. The other fixes rewrote
-correct code. In GCC's own tree, the warning found two sites since it
-was added, and both were false positives.
+Initialize sk_peer_lock explicitly for the clone.
 
-Disable the warning for GCC unless W=2 is given. Keep clang's version,
-which skips macros and constant left operands.
+This issue was discovered by Tencent CodeBuddy Security.
 
-Suggested-by: Borislav Petkov <bp@alien8.de>
-Link: https://lore.kernel.org/all/20261104160722.1637541-1-vineet.gupta@linux.dev/
-Signed-off-by: Vineet Gupta <vineet.gupta@linux.dev>
+Fixes: 35306eb23814 ("af_unix: fix races in sk_peer_pid and sk_peer_cred accesses")
 Cc: stable@vger.kernel.org
-Acked-by: Nick Desaulniers <ndesaulniers@google.com>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-Link: https://patch.msgid.link/20261105175748.3057520-1-vineet.gupta@linux.dev
-Signed-off-by: Nathan Chancellor <nathan@kernel.org>
-[ sashal: Used cc-disable-warning in a GCC-only else branch of the existing W=2 check because the upstream Kbuild files are absent. ]
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20261118101752.1989502-1-bsdhenrymartin@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+[ sashal: Adapted the sk_clone() hunk to sk_clone_lock(), where bh_lock_sock() is unconditional. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- scripts/Makefile.extrawarn | 4 ++++
- 1 file changed, 4 insertions(+)
+ net/core/sock.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/scripts/Makefile.extrawarn b/scripts/Makefile.extrawarn
-index 0971b1222e47d..7d2b6910ac0a5 100644
---- a/scripts/Makefile.extrawarn
-+++ b/scripts/Makefile.extrawarn
-@@ -89,6 +89,10 @@ KBUILD_CFLAGS += $(call cc-option, -Wunused-macros)
- 
- KBUILD_CPPFLAGS += -DKBUILD_EXTRA_WARN2
- 
-+else ifdef CONFIG_CC_IS_GCC
-+
-+KBUILD_CFLAGS += $(call cc-disable-warning, constant-logical-operand)
-+
- endif
- 
- #
+diff --git a/net/core/sock.c b/net/core/sock.c
+index 90d0c50f83e26..7c7dd844a1bfa 100644
+--- a/net/core/sock.c
++++ b/net/core/sock.c
+@@ -2273,6 +2273,7 @@ struct sock *sk_clone_lock(const struct sock *sk, const gfp_t priority)
+ 	}
+ 	sk_node_init(&newsk->sk_node);
+ 	sock_lock_init(newsk);
++	spin_lock_init(&newsk->sk_peer_lock);
+ 	bh_lock_sock(newsk);
+ 	newsk->sk_backlog.head	= newsk->sk_backlog.tail = NULL;
+ 	newsk->sk_backlog.len = 0;
 -- 
 2.53.0
 
