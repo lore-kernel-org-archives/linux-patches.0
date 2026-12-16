@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440156;
-	b=XhaOYb3C+DTTCPXpZ8A8DayKwrcl7+dYxcvgzO1bgcnYfUJKmrQgWZ01748PkFEF1RNq
-	 1R3rjtOD7w9CAM8Oc+Hl+UW5lzhm9vL51+AfGZPSt2Oh/kzExUVNz2Te6Bokyq/XBKFbS
-	 RARX2Rf6DTLimLSzUiDFm/PAlaLIBA5Hp7BRPaMzO7+MH4BaQSaBTMsTz12Pobjvl++lM
-	 CPA5gF4AqVq4BuJNyTC7+N8XHbPI4UBDaVnsyoBVhTmiTor44yAb5g1b3H7AgirZdDxwj
-	 /0fvV0Yf9o3UC6W1BwLdNHr416Cm1bNjvdS4k21x6N9Axd9l7ZFhxHJtroWZ4FHAexg==
+	t=1797440159;
+	b=w5K9H4k0ELV5Raq4klapDJBHGpTXBu4FkeuTHssgYTryW1RcYw3B9g/YvdOH6CQt59ny
+	 0YjJIThf/rwOSE6fNZ5ehqPMarFzsuqGe4v36DbkluIHmfSe0ZigxGxE51t3Kg0FYdfCY
+	 wfi8xAIMjO4b3SRfumkOxmjk3evv9bXc0ZxhcAtx5iqeqDt856X904VXNQ8QGmGA35zya
+	 g9RJKGovBatE+mL5/3/oMvlFE/7+dyXE71BYYVYYnnvlfiqDe31oNwok9Y90ADzWAwsdu
+	 SkAAGp8XTsVIjR7TZnw4g0tNDYxJwqsra9KIhp6jUjX7vlWTEo7YGa9Q25UxoOaxekw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440159;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i0ePzAB0zqv/e5P82gB+45BVR5MjCt1yVz5x+3+yo5A=;
-	b=GfzfDFif1lNuvA/HJcfWOL7mJaqAXxeM93MoM5lBWc/Lbj3jdkBoT7I6tchm1bl+X7Gx
-	 ZPVn70LTTCuHHXZpAMJf00k6hjD2yNJI73AYqk/KWQSlC5ASrviOKjyjZjJNPMGBt8aSg
-	 F0O9bK8fwsT09bwtOZj38eJ3a5f04+JqbdG8pFnkkQF7IwbgH7SAENqBfEko44/Y/xIKz
-	 ilIEmAs9mwKg3+16tT08g9s4DCTYSMeZAkjC9M41KICv91MXkeFOUxPr8/50iqduXWvvm
-	 i2kD5cZ/oULBV3Evmeaeg+bont2VEjXDeYt5aIJbuNPNspiZ4g9m5yVRsllMiqdC3sw==
+	bh=AOIHvFcv/Mk8iag2Bqr77bYIujbz+EKT/IvJlm66kqA=;
+	b=WMEKCpSvPEAzpNCByOL5i3gcqDZswlowxX/giEpwAu58SiaBULzErfDrWECP7/QZb9tK
+	 ZlbRIIMi16jlkYGaONZGtT53iAgof1/T2O7OSOsTTx9C0DBBYYFkmhYmTMdHpAhK56kXR
+	 nARvDTVjiydI4Pi20jcKHjCLJzmrYomfzSi3sPDLUA+hsLGKOhsURZkADZvs2kONDsuTw
+	 MUjfxcVjehlIL6cBiVb15EHArk0pp45D6tiUyuE5Iy5eyeKuqqdGTdZuV4xCGZJMiEFt+
+	 dukya7mlxxqq4CoqIIVJcGjRkg37YxLuj6RL3dfHK2mArywRzJlHFdhNkZ+KapCj/NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/5SQBIC";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8gN0NEw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16B3606A339;
-	Wed, 16 Dec 2026 16:55:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC632606A33F;
+	Wed, 16 Dec 2026 16:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/5SQBIC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32F831F01562;
-	Wed, 16 Dec 2026 16:55:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8gN0NEw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07061F01567;
+	Wed, 16 Dec 2026 16:55:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440156;
-	bh=i0ePzAB0zqv/e5P82gB+45BVR5MjCt1yVz5x+3+yo5A=;
+	s=korg; t=1797440159;
+	bh=AOIHvFcv/Mk8iag2Bqr77bYIujbz+EKT/IvJlm66kqA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a/5SQBICrUnWxzezCOKlkujX5HH1LNAgp/00JqdIZJ7eHiu5Z6ewYxzxsvtrbsb0B
-	 jwuYEElIpf/l/Kaos8ZbasOvCIarrJDMlC/wlug5oq0GDAaMim0HLJwb+2ivECpPXZ
-	 AkRa+mOFRqyEcPAkwvkYaM6JnJCN+vjO1WIP5xRA=
+	b=T8gN0NEw0qA871G5gnemOIxLxazTr9TdxSFaATtUzWVAz6/qfNPiJgo23M4Z7xe0b
+	 TvdUn5JYFSGaKcxKEcWF+z2uw5W/nZ4ZZM/BexYttG+HR6YpTsUAYc2D0V7AZrjmHL
+	 lrO1YQ3aIFwVufmw0Jr7EuR7X7yVI/G/569bp1c0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Olli Salenius <opsalenius@gmail.com>,
-	Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Sumeet Pawnikar <sumeet4linux@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 951/986] xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()
-Date: Wed, 16 Dec 2026 15:53:30 +0100
-Message-ID: <20261216145351.782922018@linuxfoundation.org>
+Subject: [PATCH 6.18 952/986] thermal: Replace sprintf() with sysfs_emit() for sysfs show functions
+Date: Wed, 16 Dec 2026 15:53:31 +0100
+Message-ID: <20261216145351.805130495@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,76 +68,198 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Sumeet Pawnikar <sumeet4linux@gmail.com>
 
-[ Upstream commit 3a8ea89f018971d8b595ebf61022871d991a0299 ]
+[ Upstream commit 7cb776b74c666c04c9fa10482b0e4d9f049d4fc2 ]
 
-xhci_urb_enqueue() checks vdev->rhub_port->link_inactive before queueing
-a URB, but rhub_port is only set in xhci_setup_addressable_virt_dev()
-when the device is enabled or addressed.
+Replace all sprintf() calls with sysfs_emit() and sysfs_emit_at() in
+sysfs show functions.
 
-If the virt device is freed and reallocated for an existing usb device,
-the new virt device has no rhub_port until usb core enables or addresses
-the device again. This happens for example when the xHC is reset during
-resume, and xhci_discover_or_reset_device() reallocates the virt device
-during reset-resume.
+sysfs_emit() and sysfs_emit_at() are preferred over sprintf() for
+formatting sysfs output as they provide better bounds checking and
+prevent potential buffer overflows.
 
-usb core does not send URBs to the device in this window, but a driver
-that keeps submitting I/O across system suspend does. This was reported
-with hid-steelseries-arctis, whose status polling work sends a control
-request during reset-resume after the xHC failed to restore its state:
-
- BUG: kernel NULL pointer dereference, address: 0000000000000020
- Workqueue: events steelseries_status_timer_work_handler [hid_steelseries_arctis]
- RIP: 0010:xhci_urb_enqueue+0x1c8/0x350
- Call Trace:
-  usb_hcd_submit_urb+0x91/0x190
-  usb_start_wait_urb+0x8f/0x1d0
-  usb_control_msg+0xdd/0x150
-  usbhid_raw_request+0x11e/0x140
-  steelseries_arctis_9_request_status+0x63/0xb0 [hid_steelseries_arctis]
-
-Refuse to queue URBs to a device that has no root hub port yet. This
-also ensures no TDs are queued for a device without rhub_port, which the
-transfer event and halted endpoint handling code dereference as well.
-
-Reported-by: Olli Salenius <opsalenius@gmail.com>
-Closes: https://lore.kernel.org/all/CACQx0bG4bvt4bHa+WG4u2UGmUc_YMUnhpWovz5+rzp76Jpb9ZA@mail.gmail.com/
-Suggested-by: Michal Pecio <michal.pecio@gmail.com>
-Fixes: e3d757dc9257 ("xhci: include all root port children in recovery prevention on link error")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-11-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+Link: https://patch.msgid.link/20260110092851.9078-1-sumeet4linux@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Stable-dep-of: 52424a7805a0 ("thermal: sysfs: take the zone lock in the tzp attribute handlers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/thermal/thermal_hwmon.c |    4 ++--
+ drivers/thermal/thermal_sysfs.c |   36 ++++++++++++++++++------------------
+ 2 files changed, 20 insertions(+), 20 deletions(-)
 
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1639,6 +1639,7 @@ static int xhci_check_ep0_maxpacket(stru
- static int xhci_urb_enqueue(struct usb_hcd *hcd, struct urb *urb, gfp_t mem_flags)
+--- a/drivers/thermal/thermal_hwmon.c
++++ b/drivers/thermal/thermal_hwmon.c
+@@ -64,7 +64,7 @@ temp_input_show(struct device *dev, stru
+ 	if (ret)
+ 		return ret;
+ 
+-	return sprintf(buf, "%d\n", temperature);
++	return sysfs_emit(buf, "%d\n", temperature);
+ }
+ 
+ static ssize_t
+@@ -85,7 +85,7 @@ temp_crit_show(struct device *dev, struc
+ 	if (ret)
+ 		return ret;
+ 
+-	return sprintf(buf, "%d\n", temperature);
++	return sysfs_emit(buf, "%d\n", temperature);
+ }
+ 
+ 
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -29,7 +29,7 @@ type_show(struct device *dev, struct dev
  {
- 	struct xhci_hcd *xhci = hcd_to_xhci(hcd);
-+	struct xhci_virt_device *vdev;
- 	unsigned long flags;
- 	int ret = 0;
- 	unsigned int slot_id, ep_index;
-@@ -1691,9 +1692,11 @@ static int xhci_urb_enqueue(struct usb_h
- 		goto free_priv;
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
+-	return sprintf(buf, "%s\n", tz->type);
++	return sysfs_emit(buf, "%s\n", tz->type);
+ }
+ 
+ static ssize_t
+@@ -41,7 +41,7 @@ temp_show(struct device *dev, struct dev
+ 	ret = thermal_zone_get_temp(tz, &temperature);
+ 
+ 	if (!ret)
+-		return sprintf(buf, "%d\n", temperature);
++		return sysfs_emit(buf, "%d\n", temperature);
+ 
+ 	if (ret == -EAGAIN)
+ 		return -ENODATA;
+@@ -57,9 +57,9 @@ mode_show(struct device *dev, struct dev
+ 	guard(thermal_zone)(tz);
+ 
+ 	if (tz->mode == THERMAL_DEVICE_ENABLED)
+-		return sprintf(buf, "enabled\n");
++		return sysfs_emit(buf, "enabled\n");
+ 
+-	return sprintf(buf, "disabled\n");
++	return sysfs_emit(buf, "disabled\n");
+ }
+ 
+ static ssize_t
+@@ -97,7 +97,7 @@ trip_point_type_show(struct device *dev,
+ {
+ 	struct thermal_trip *trip = thermal_trip_of_attr(attr, type);
+ 
+-	return sprintf(buf, "%s\n", thermal_trip_type_name(trip->type));
++	return sysfs_emit(buf, "%s\n", thermal_trip_type_name(trip->type));
+ }
+ 
+ static ssize_t
+@@ -142,7 +142,7 @@ trip_point_temp_show(struct device *dev,
+ {
+ 	struct thermal_trip *trip = thermal_trip_of_attr(attr, temp);
+ 
+-	return sprintf(buf, "%d\n", READ_ONCE(trip->temperature));
++	return sysfs_emit(buf, "%d\n", READ_ONCE(trip->temperature));
+ }
+ 
+ static ssize_t
+@@ -188,7 +188,7 @@ trip_point_hyst_show(struct device *dev,
+ {
+ 	struct thermal_trip *trip = thermal_trip_of_attr(attr, hyst);
+ 
+-	return sprintf(buf, "%d\n", READ_ONCE(trip->hysteresis));
++	return sysfs_emit(buf, "%d\n", READ_ONCE(trip->hysteresis));
+ }
+ 
+ static ssize_t
+@@ -213,7 +213,7 @@ policy_show(struct device *dev, struct d
+ {
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
+-	return sprintf(buf, "%s\n", tz->governor->name);
++	return sysfs_emit(buf, "%s\n", tz->governor->name);
+ }
+ 
+ static ssize_t
+@@ -260,7 +260,7 @@ sustainable_power_show(struct device *de
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
+ 	if (tz->tzp)
+-		return sprintf(buf, "%u\n", tz->tzp->sustainable_power);
++		return sysfs_emit(buf, "%u\n", tz->tzp->sustainable_power);
+ 	else
+ 		return -EIO;
+ }
+@@ -291,7 +291,7 @@ sustainable_power_store(struct device *d
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
+ 									\
+ 	if (tz->tzp)							\
+-		return sprintf(buf, "%d\n", tz->tzp->name);		\
++		return sysfs_emit(buf, "%d\n", tz->tzp->name);		\
+ 	else								\
+ 		return -EIO;						\
+ 	}								\
+@@ -505,7 +505,7 @@ cdev_type_show(struct device *dev, struc
+ {
+ 	struct thermal_cooling_device *cdev = to_cooling_device(dev);
+ 
+-	return sprintf(buf, "%s\n", cdev->type);
++	return sysfs_emit(buf, "%s\n", cdev->type);
+ }
+ 
+ static ssize_t max_state_show(struct device *dev, struct device_attribute *attr,
+@@ -513,7 +513,7 @@ static ssize_t max_state_show(struct dev
+ {
+ 	struct thermal_cooling_device *cdev = to_cooling_device(dev);
+ 
+-	return sprintf(buf, "%ld\n", cdev->max_state);
++	return sysfs_emit(buf, "%ld\n", cdev->max_state);
+ }
+ 
+ static ssize_t cur_state_show(struct device *dev, struct device_attribute *attr,
+@@ -526,7 +526,7 @@ static ssize_t cur_state_show(struct dev
+ 	ret = cdev->ops->get_cur_state(cdev, &state);
+ 	if (ret)
+ 		return ret;
+-	return sprintf(buf, "%ld\n", state);
++	return sysfs_emit(buf, "%ld\n", state);
+ }
+ 
+ static ssize_t
+@@ -638,7 +638,7 @@ static ssize_t total_trans_show(struct d
+ 		return 0;
+ 
+ 	spin_lock(&stats->lock);
+-	ret = sprintf(buf, "%u\n", stats->total_trans);
++	ret = sysfs_emit(buf, "%u\n", stats->total_trans);
+ 	spin_unlock(&stats->lock);
+ 
+ 	return ret;
+@@ -664,8 +664,8 @@ time_in_state_ms_show(struct device *dev
+ 	update_time_in_state(stats);
+ 
+ 	for (i = 0; i <= cdev->max_state; i++) {
+-		len += sprintf(buf + len, "state%u\t%llu\n", i,
+-			       ktime_to_ms(stats->time_in_state[i]));
++		len += sysfs_emit_at(buf, len, "state%u\t%llu\n", i,
++				     ktime_to_ms(stats->time_in_state[i]));
  	}
+ 	spin_unlock(&stats->lock);
  
--	ep_state = &xhci->devs[slot_id]->eps[ep_index].ep_state;
-+	vdev = xhci->devs[slot_id];
-+	ep_state = &vdev->eps[ep_index].ep_state;
+@@ -846,7 +846,7 @@ trip_point_show(struct device *dev, stru
  
--	if (xhci->devs[slot_id]->rhub_port->link_inactive ||
-+	/* rhub_port is only set once the device is enabled or addressed */
-+	if (!vdev->rhub_port || vdev->rhub_port->link_inactive ||
- 	    *ep_state & EP_DROP_PENDING) {
- 		xhci_dbg(xhci, "Can't queue urb, port disconnect or link inactive\n");
- 		ret = -ENODEV;
+ 	instance = container_of(attr, struct thermal_instance, attr);
+ 
+-	return sprintf(buf, "%d\n", thermal_zone_trip_id(tz, instance->trip));
++	return sysfs_emit(buf, "%d\n", thermal_zone_trip_id(tz, instance->trip));
+ }
+ 
+ ssize_t
+@@ -856,7 +856,7 @@ weight_show(struct device *dev, struct d
+ 
+ 	instance = container_of(attr, struct thermal_instance, weight_attr);
+ 
+-	return sprintf(buf, "%d\n", instance->weight);
++	return sysfs_emit(buf, "%d\n", instance->weight);
+ }
+ 
+ ssize_t weight_store(struct device *dev, struct device_attribute *attr,
 
 
