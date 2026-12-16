@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438029;
-	b=M85tGIT3FSs6HafQ/XGxMREOIkBETgUNgiD8R9X0M3UKIK0YFYZirWHLXyg/Yu5qZC+q
-	 cpoRiWBMW9/F9e2n4Vo0TQhTAUnBzci2xJ1iONnvlH7EryDs+Z3WFElq3KFaBVS1aN9PA
-	 6R18MT2GM2K1Pde3/D1FHTUHjVILdSlJFRaszVxMXFkRaQ5Qwuy9ClK0gCbdyTKmm2fA9
-	 3EgDcwGMe0w4fGubLy9pmhd2QG9+uF4Txy/pmX/UjTcxs9m/Xu9n3ivvomYtCYCujTNN/
-	 3H0nC6beMkPsth3sGktLSyyamVQVPUURSiiDeEeid2Me2aIuTePUJtzhfK7ZfzH6znw==
+	t=1797438031;
+	b=S95DYLfVOWmdsPMq7TlZrSenry8F72nEqtW0F3sp/dzVUA80AL6n8Tu8rQ6EVCGYVjmM
+	 4hjyDwx+F252gcSvPUKP3FMsBSCJe2McYMQag4Ds1E/Ew4BA4MoGIInGzQ8kSU7B8Zukr
+	 KSmUTY6nQWWxphK3gVMR/75ZGs8xInY6W8q40T9kzwv9HYBdaj6+FHu+5cqSH8/9URRnH
+	 ddq52SZoL6s2aBeIyHUX9Vksh+sS50Ftlz0E/DSWlKWejNJfjEtiKtNnCS2BMoHkMVGva
+	 7Lmrsygus9Un6lRsGXVh4080qR5yWnNEa0PswkO052zeush2urMw2v3+Ol6W9hdLiaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438031;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=H2BJSayrSr7AjXeuuotknyL+6FpZ0NaevkiM2CH1nMM=;
-	b=qEFH11mmkV8mCLR2L8QN2AvZA8kIOG7nWXLtiQdhO6g3IyPTGkSTR0e0ktmv0Le8XCGR
-	 DTHjZ20FvbDMlxiDxkeInbraUwiDfC3GatHaVygLSb8ZpnSa1hMx+3+08+4iO6L+2xREX
-	 DiW/zvzr4SLcZXRo6+X+jW7G5RfLed0CWumJIeQxbXxaeKWxUG4TxIdplpTj2Y6PSlQmS
-	 q+arw/b+x+/Cas9LtFUYApwe1f7836lfJBovn1GNv7r12IfCI1gOgcbstdBs98FN4przi
-	 J7ZYEDZKWTVGuIkuZHHPIAzkCQnIZEuAHej5ssX66419HHd1KDDyNhogLlM3TbVhqAQ==
+	bh=aF6Kl2P6R89MeOZ629B/j03V69blFv0YOF3736/W3mg=;
+	b=UufC43/0BxQD7LNGWd47gYYA1STk6hI85+KFQz927ocC3lEkaQMWeGZCH6LjBJCP/6pm
+	 V76I8WJYtH+2ho8Tm8+QLGPGkX9/C3vDQSEfr8XkhpNpEVU4SeSMZcUHtX9bEXgRIu/7l
+	 KwzcRpiFVnU9+st9aCfPTEe6byvGl9BsOJlFMEu6UpcmvcLN82vzBFNNSpbgWPGuGPlEQ
+	 dJCXZmnkV5mcV3aELXEAxE89ylPGXCvBNRscT7WlGMJqtk/g/kP72T566P3S+UIUHEGB8
+	 EhlNUVpPKac4VvzLW8pk2CHCfp9Oni8Af4wIUs26Gir4PFXRuO5vH+8jRV5Vz/0WmTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKGJgrI3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0GY/bsLK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0600A606A321;
-	Wed, 16 Dec 2026 16:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F96606A327;
+	Wed, 16 Dec 2026 16:20:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKGJgrI3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24AC51F00936;
-	Wed, 16 Dec 2026 16:20:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0GY/bsLK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0D51F01568;
+	Wed, 16 Dec 2026 16:20:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438028;
-	bh=H2BJSayrSr7AjXeuuotknyL+6FpZ0NaevkiM2CH1nMM=;
+	s=korg; t=1797438031;
+	bh=aF6Kl2P6R89MeOZ629B/j03V69blFv0YOF3736/W3mg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tKGJgrI3/rM242fj4R0zHCIBvAIYziseQRzLMPDZIzkQa4U3BwnXH+bq2nTPFoOuL
-	 6eC1CSjA1C7MzaOQBhBdFGl2shnmaSLf0/m4h66nJm3gstTfGGq0U8D4wQplVU4t8O
-	 e5kgcGii+ljGzjT5Spwx76Bk7u7ipDFj/K0/9bWc=
+	b=0GY/bsLKUcISmvzAj3FPw4oV98Qcfve+itTl4nMnbgPiG4PdMZKv35iud/B0SxATn
+	 yPfJ5XS/oVMA2oSD9z06fCWboZjHrG7dmFwi5kAHbZ79Vu4OIFWoR15Uy2IF6HgCEa
+	 VjM5QUnzojUOWRogh/Y9TTOpgupkkYNDK7u55qlQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Saad Anjum <saadanjum239@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 197/986] pinctrl: mediatek: common-v2: Fix of_iomap() error check
-Date: Wed, 16 Dec 2026 15:40:56 +0100
-Message-ID: <20261216145334.206270084@linuxfoundation.org>
+Subject: [PATCH 6.18 198/986] bpf, sockmap: Write sg.start when recvmsg() faults
+Date: Wed, 16 Dec 2026 15:40:57 +0100
+Message-ID: <20261216145334.227410823@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,51 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Saad Anjum <saadanjum239@gmail.com>
+From: Josef Bacik <josef@toxicpanda.com>
 
-[ Upstream commit 784118478160751016b3bc437d009890fa20f3f7 ]
+[ Upstream commit b889ea1f6dbeab953a3b1e752cc1d4fda2c46927 ]
 
-of_iomap() returns NULL on failure, never an error pointer, so the
-IS_ERR() check in mtk_build_eint() can never be true. The check was
-carried over from the previous devm_platform_ioremap_resource_byname()
-call, which does return an error pointer, when the EINT registers were
-switched to being mapped with of_iomap() to support multiple bases.
+__sk_msg_recvmsg() copies an sk_msg to the user buffer and starts at
+sg.start. After a full copy of an element it calls put_page(), unless an
+skb owns the page. It handles 0 copied bytes as a fault. It writes the new
+sg.start after the loop, but not when copy_page_to_iter() faults.
 
-If mapping one of the EINT register ranges fails, for example because
-the device tree node lists more "reg-names" than "reg" entries so that
-of_address_to_resource() fails, or because ioremap() itself fails, the
-NULL pointer is stored in hw->eint->base[] and probing continues.
-mtk_eint_do_init() then calls mtk_eint_hw_init(), which writes to
-eint->base[i] + regs->dom_en, causing a NULL pointer dereference
-instead of a clean probe failure.
+  element    0: length 0, put_page()   1: fault here   2: not copied
+  sg.start   ^ today                   ^ this patch
 
-Check for NULL and return -ENOMEM instead. The existing error path
-already skips NULL entries when unmapping, so any ranges mapped before
-the failure are still released.
+Each subsequent call copies 0 bytes from element 0 and returns -EFAULT. The
+user cannot read the rest of the data. sk_msg_free() starts at sg.start
+too. It calls put_page() for element 0 again and can free a page in use.
 
-Fixes: 3ef9f710efcb ("pinctrl: mediatek: Add EINT support for multiple addresses")
-Signed-off-by: Saad Anjum <saadanjum239@gmail.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Write sg.start in the fault path too. The commit in the Fixes tag removed
+this write. Do not write it for MSG_PEEK, which changes no element.
+
+Fixes: c9c89dcd872e ("bpf, sockmap: Fix partial copy_page_to_iter so progress can still be made")
+Signed-off-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261102072112.4160195-2-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/core/skmsg.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
-index 4918d38abfc29..31505d2e882db 100644
---- a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
-+++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
-@@ -397,8 +397,8 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
- 
- 	for (i = hw->soc->nbase_names, j = 0; i < count_reg_names; i++, j++) {
- 		hw->eint->base[j] = of_iomap(np, i);
--		if (IS_ERR(hw->eint->base[j])) {
--			ret = PTR_ERR(hw->eint->base[j]);
-+		if (!hw->eint->base[j]) {
-+			ret = -ENOMEM;
- 			goto err_free_eint;
- 		}
- 	}
+diff --git a/net/core/skmsg.c b/net/core/skmsg.c
+index 5a978dd68520d..f2fecfbf68ec5 100644
+--- a/net/core/skmsg.c
++++ b/net/core/skmsg.c
+@@ -444,6 +444,9 @@ int __sk_msg_recvmsg(struct sock *sk, struct sk_psock *psock, struct msghdr *msg
+ 			if (copy)
+ 				copy = copy_page_to_iter(page, sge->offset, copy, iter);
+ 			if (!copy) {
++				/* The elements in front of i are used up */
++				if (!peek)
++					msg_rx->sg.start = i;
+ 				copied = copied ? copied : -EFAULT;
+ 				goto out;
+ 			}
 -- 
 2.53.0
 
