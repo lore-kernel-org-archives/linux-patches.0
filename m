@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438519;
-	b=E2RLH7af5YuJvs6MipJqiVvfX7hu9jF60UDbavSRT9fsgV6Mv4BPPic7TvtaC0yx5MgL
-	 J66LXoXmAGR6nDLLu1p9C5ye5brlNJXzsPJLruxv8IGbe3vdpM65zSomP5VfsJPbCN3G9
-	 S3micp5krVIZzYorOnOGqD4NFdo3bUgG0G5XPAX+r6Bi+SGYqYci3Jd7gzarcD6Zfr8Sp
-	 sZVGujtIhoFVMzhgGcUkfIolVXB96FfYBFyVOUW6p9aT1Hp0OFNzf46EBPBIbEsAbp47B
-	 3url1SR6GA8D7fczAOb8GRSz5sPVW/be/dDxc4//kdYifVxkun/xA5/4wB5gBvUDiKA==
+	t=1797438522;
+	b=FWKW+QhtIqMzOtYEKLMQduXSZRCa+9TwNOWToi4JWtT0Nks9O+NDbO0NqKQ19F2+9qZj
+	 2n4WpiiT3Gnm55GL41MUjpJsYYbxNv5VKcpOfrovvgRhfiplewUFiuiujxMXzxMq6gK8P
+	 t6RJZ70mf7kMYqHPauBQ3xUYtVRHXPKuMMqrJ8aRnoBAAgzDk1A/pp9qo/CD87GLpHdZH
+	 FSykhqLqF4FLDguJpqMxt0N16UHM9yW16EPbMULtR5I5+J0ZJMwl73dPKOM9KUUTcPYrx
+	 b04eLd03R0xdawGHho7Qhb9+X7Nq1atf2JbUGS0BqbqwXl582QswAxhAk99XHtbgMcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438519;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438522;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hPtL3U5kwhg9uFeMhaox0IkJaECKqWv6X1VhBeFFs6k=;
-	b=QSgzG3tVP4r+yGmw1qVK+VpbY59y7xJy35TWYjFwnCi4oSivEo83+W/I+pNxMEBzSk99
-	 P0dI6PXT2NngcH590WT4U1AB6m0kVows1o7Qg9reyUe65+qnSsA6inGiT6tnL+rftjvxZ
-	 jXx7uzH18bZYM/Kb6my3Y6sPZSkwBVuctGAMI2kQZmLhk1HectQ42yFx/u/v105DSVyw6
-	 t/N3qDNJJq0D1eyz35gH7hF5CnM0wi4Z1bsmJNnb+Xb3XJYjNHECQ7L/ITOOqUy/8l588
-	 1lT0YvGQtTCHmMVvQMy+BDVcYK72h4KIM+rY/faAY/Y6pWvu8wbANwsQ+1jQnNNACGA==
+	bh=oHGv+mLKELr2bwPJbCAo2hhcmhA9FgPZQjBNxRM6rAs=;
+	b=Tr5xsNsmjEDRn9TSMBK4IVWnBDBG/znEG6i4qGGDPSxRHJah9KybkrRndY5ujV68oqSN
+	 Y9+ylis23dNmNVPXMTfM5ZNdazxKZMS9b8Rk6Prm+GEbxzbK1Nhlkr99FJESlQdz/cZUD
+	 BEGdlkISnDOPGlNVsc5jjyZbZvPG1Hv+DVrn9md7gVLinTqQwWBCCeJjS0bLO8yOgnG/U
+	 /lnzcmYfv+UNNJKDUFykx4m0rpgawdKpsSCDWbfk2yKQckJxUeirBOpEjK8bItPWY7TCv
+	 OfvxwPIWUWMLL/TvEP/PZb9wWWChnIlw+XmzggMLuNGiZNX9OLpKKwGT/CX8VcQJu/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pMVe1BFN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cUPyc7ay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E568606A31D;
-	Wed, 16 Dec 2026 16:28:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4347D606A320;
+	Wed, 16 Dec 2026 16:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pMVe1BFN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0B3E1F01562;
-	Wed, 16 Dec 2026 16:28:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cUPyc7ay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96A9D1F00936;
+	Wed, 16 Dec 2026 16:28:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438519;
-	bh=hPtL3U5kwhg9uFeMhaox0IkJaECKqWv6X1VhBeFFs6k=;
+	s=korg; t=1797438522;
+	bh=oHGv+mLKELr2bwPJbCAo2hhcmhA9FgPZQjBNxRM6rAs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pMVe1BFNKLLrujgLYifG7j9OdSbB/AN06UPW8xz6UoVvMXP6UeVSMLEZl83mAEp0u
-	 Vc7wo84SYMyuk4qf+xGtyj57JvhDZkYH3gDtwOCz6Jj0zeovmcGvc9Eg/Ze7ULlPXB
-	 OrscNSdEu8Eoz8ga9oDgdP3/Fb+bchR8S2Uo4yQc=
+	b=cUPyc7aybw7j7dgTyMTAOkj5JiXI3MDabWjtutUNaIkZVhKo/TPAnYei8Z2bt1se6
+	 iPscahBMlvosxvB/E7TLRDMoLMQzqADlukkYChdOhQo4EEYKal9re1yJC4RvcVCtBX
+	 AFyGsuzXNkwXKZoUgQdEIxNU//0ZGkqpNIHyWKko=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com,
-	Deepanshu Kartikey <kartikey406@gmail.com>,
+	Yichong Chen <chenyichong@uniontech.com>,
 	Jan Kara <jack@suse.cz>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 6.18 372/986] ext4: add bounds check for e_value_offs in ext4_read_inline_data
-Date: Wed, 16 Dec 2026 15:43:51 +0100
-Message-ID: <20261216145338.140017796@linuxfoundation.org>
+Subject: [PATCH 6.18 373/986] ext4: dont free the tmp_inode tree after a partial migration swap
+Date: Wed, 16 Dec 2026 15:43:52 +0100
+Message-ID: <20261216145338.161911701@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,71 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Deepanshu Kartikey <kartikey406@gmail.com>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-commit 3b9f870a75492c1704448cd27ec13781948033ed upstream.
+commit 337c173f966c1fbb1aad6dfdf4243323e3b7e304 upstream.
 
-ext4_read_inline_data() reads the location of an inline data xattr
-value directly from entry->e_value_offs without validating it against
-the actual bounds of the inode's xattr area. A corrupted filesystem
-image can set e_value_offs to an out-of-range value, causing the
-subsequent memcpy() to read from an address far outside the inode
-buffer, including memory that has already been freed and reused for
-something else. This mirrors the check already performed in
-ext4_xattr_ibody_get(), which is missing here.
+ext4_ext_migrate() cleans up the temporary inode when
+ext4_ext_swap_inode_data() fails:
 
-Add a bounds check on the computed source pointer against the end of
-the inode's xattr area before the memcpy, and reject the read with
--EFSCORRUPTED if it would go out of bounds.
+	retval = ext4_ext_swap_inode_data(handle, inode, tmp_inode);
+	if (retval)
+		free_ext_block(handle, tmp_inode);
 
-Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
-Reported-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=085a394c92518a04fd09
-Tested-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
-Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
+ext4_ext_swap_inode_data() switches the inode to extents and copies the
+tree root into it before it frees the old indirect block map, so it can
+return an error after the swap has already happened.  The copied root
+points at index blocks that tmp_inode allocated, and free_ext_block()
+walks that same tree and frees them, leaving the migrated inode with a
+tree node that the block bitmap considers free.
+
+Only free the tmp_inode tree when the inode has not been switched to
+extents, which is exactly the case where the swap did not happen.
+
+Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260918010558.8210-1-kartikey406@gmail.com
+Link: https://patch.msgid.link/20260918101240.3721805-1-chenyichong@uniontech.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inline.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ fs/ext4/migrate.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -188,6 +188,8 @@ static int ext4_read_inline_data(struct
- 	struct ext4_xattr_ibody_header *header;
- 	int cp_len = 0;
- 	struct ext4_inode *raw_inode;
-+	void *end, *p;
-+	u16 offset;
- 
- 	if (!len)
- 		return 0;
-@@ -206,13 +208,21 @@ static int ext4_read_inline_data(struct
- 		goto out;
- 
- 	header = IHDR(inode, raw_inode);
-+	end = ITAIL(inode, raw_inode);
- 	entry = (struct ext4_xattr_entry *)((void *)raw_inode +
- 					    EXT4_I(inode)->i_inline_off);
- 	len = min_t(unsigned int, len,
- 		    (unsigned int)le32_to_cpu(entry->e_value_size));
- 
--	memcpy(buffer,
--	       (void *)IFIRST(header) + le16_to_cpu(entry->e_value_offs), len);
-+	offset = le16_to_cpu(entry->e_value_offs);
-+	p = (void *)IFIRST(header) + offset;
-+
-+	if (unlikely(p + len > end)) {
-+		EXT4_ERROR_INODE(inode, "corrupt inline xattr entry");
-+		return -EFSCORRUPTED;
-+	}
-+
-+	memcpy(buffer, p, len);
- 	cp_len += len;
- 
- out:
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -561,7 +561,7 @@ err_out:
+ 		free_ext_block(handle, tmp_inode);
+ 	else {
+ 		retval = ext4_ext_swap_inode_data(handle, inode, tmp_inode);
+-		if (retval)
++		if (retval && !ext4_test_inode_flag(inode, EXT4_INODE_EXTENTS))
+ 			/*
+ 			 * if we fail to swap inode data free the extent
+ 			 * details of the tmp inode.  If the tree was already
 
 
