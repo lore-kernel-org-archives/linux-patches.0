@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444028;
-	b=EA5OFJc2B54dksCb/tYWN6xCao8LCXbEN1wkGfSaGnhwsngTxdBI1CNaOpWb1WOTodiJ
-	 YZ+C7xjL2sbOrLyRzH7H6NQZKadjEugeuPzpeQcWYmPqTQF30eqiojTxHvyErIMPfXb2R
-	 +uGRPO082LrF/uGk7uu8Twh2TBj2maZDR5X8NDtTrLQZeFPgmVE+ZfRTRqrRTiAS+szLN
-	 mrnF5GuHuyfM1NYT/XoDKvSEL7oLmd5UMJALDgxplmPthxGuPqrFz0Dt2x6RRMVto4NsG
-	 9VJC0RFisdwRrXGeSDoBQGJkGIiLIVT6+r7CR6pzDTXKYdBaRsQvn/ynEHRBVDX/SxQ==
+	t=1797444031;
+	b=Ij9rOmk/P+6XcI/wZe/aLqswPmFH9ux4LVIMJIZ5K208ClwJg6E61HfWaluw0d7iGnEd
+	 hVAizQlGD/3b4oaUGYOLyBjJjKjMRm0xkvyGDipHsLilwNgbeIuG5wLWVpDwy7bZFlgtv
+	 6hr4IA0mu0kwycOioAIxSrBcxXbafiSsWhEc54Blj4EBn+0WZ9G//tOJqIEt66wuOEWcw
+	 REvNtpTBDEbV7siMRk0mF1GAIf5zArXZYQ8X0zRX43C0YQjHDAe0Zod1d2Fo1RueUNfpw
+	 7bjG4IXM7dtglZwTJZdj6qD6BhVG7CJ6UATsPUIwHfn20KhjopBUdIQ8mQbY5nZb6eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444031;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZPrMOvNkI2INH7bEwb6POfzyiQ09jYWBAT+ofXjhSPg=;
-	b=2osQabHAFZtZvwcQS/HUXnSsW4/hNE9Tws/xH3qzUps/nr+eziiE1fWlEeUTuEOCFxj3
-	 B8bEfF3UStW4mR7g34FimW+HmTb+cusR1E8KL6GsYgrc1mAj40l70cw0Ya9DBb0fVEz13
-	 W5R40+7LPiSGz6tNVqUFJdupCMud+Kvh8LoGOtRrUeFzBoHmgOpWsKB5KGCXkg952t+Qa
-	 kcwXPbGP+RR3WmjhDZ3yLpJyAcgjMHLBt5W1Igst85lPI+kBv9gUPO4wj5Cv/mMvA3ZQn
-	 WuX7IjS9GQACyzpZWhsfIyB4rG/MGRs+auo1H25ExevGhmK+JljuN5oRzsbnnagMTNg==
+	bh=uL6igkxqaSOTZxcU3MsEDyIc5GymeoJdvB6d+4Lj0Tg=;
+	b=Ls1D2Jln7eoQDtb2EbLMa/WmtKrq0L9QHn+GEuk2/J5/DaeIZh8p7sQlwrMDIf3h5SlA
+	 MJSiZOvQ6GzR78OBv0cbsy3QB0UgPtXa282iusQrCictthYBv+KWESWAgpknYm0l3MQ0m
+	 sTSgJD2keHtS+2EQJH9F4NxkTsUFvagl4/9eK121X5GIHKPbEfMml+Hu/Gk/T9Utlt2Yi
+	 kAYNC1vWTkjABcRrR9Xijzta4iurT2ZPAdjB1EqgWgzsu0pEedmRwrUxh7iDHY4+vxScl
+	 FOabH/5g8Jt7IJKHuLlKRuaalRNYrCb6nwZ18IWFl3Sfj893RxQX7EByQi7rDm0axMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yz9e3L3Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpaDpNoF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98D2606A33C;
-	Wed, 16 Dec 2026 18:00:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976FC606A338;
+	Wed, 16 Dec 2026 18:00:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yz9e3L3Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27CD01F00936;
-	Wed, 16 Dec 2026 18:00:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cpaDpNoF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E9A3D1F00936;
+	Wed, 16 Dec 2026 18:00:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444028;
-	bh=ZPrMOvNkI2INH7bEwb6POfzyiQ09jYWBAT+ofXjhSPg=;
+	s=korg; t=1797444031;
+	bh=uL6igkxqaSOTZxcU3MsEDyIc5GymeoJdvB6d+4Lj0Tg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yz9e3L3ZR1is5HxHiTPaQOyJCyDzzqlzdCHn3JILNVFsCCTX/tWYqjKEZ/HxzEcLf
-	 hgDqtjXFlD7Y7Di6deXxi80QAuIZxN9YjqIPG1edcO1D9KdU4Hk4v4/PRCMeGNSeW9
-	 mytX3ME/BhJ9bsN1+mhs0PXT7XKBxRkkLSCOYtYo=
+	b=cpaDpNoFhL+iJgA/hcl18MGwA5QxxDPycn5fCrY6bNpllNqMV7EhWNZf4/5rhK2Br
+	 ZpJJ1h+ee4v+zK2LhX4yR6Is8fvlNI6ADETUHboqADzuZItGVcv3efE8qlFVmNKWtE
+	 v2b1YKrgvqD4H1uQ+xwtIJznL/FVqtUMXJ7slEmA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 596/631] watchdog: dw_wdt: Stop ping worker on system suspend
-Date: Wed, 16 Dec 2026 15:52:52 +0100
-Message-ID: <20261216145310.084764533@linuxfoundation.org>
+	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
+	Linus Walleij <linusw@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.6 570/631] mmc: mmci: do not count a data CRC error as a complete transfer
+Date: Wed, 16 Dec 2026 15:52:26 +0100
+Message-ID: <20261216145309.362607979@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,59 +68,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Mateusz Nowicki <mateusz.nowicki@posteo.net>
 
-commit 050604ae00f10fe8baf633ea403c6a0b94ff5f50 upstream.
+commit f904000c6cd503a7c81c6424dd6bbcccc4043bee upstream.
 
-When the Synopsys DesignWare watchdog is active with the watchdog core
-heartbeat worker running (such as when WDOG_HW_RUNNING is set at boot,
-when the watchdog is left running after /dev/watchdog is closed, or when
-configured with a timeout exceeding wdd->max_hw_heartbeat_ms), the
-watchdog core arms its hrtimer so the non-freezable watchdogd kthread
-worker periodically pings the hardware.
+With datacnt_useless (STM32 variants) success is 0 on a data error and
+a CRC error subtracts one from it. bytes_xfered becomes 0xfffffe00 and
+mmc_blk completes the whole request as successful, although the
+controller stopped at the failing block. Reads return stale data and
+writes are lost without any error.
 
-Because dw_wdt_drv_probe() does not call watchdog_stop_ping_on_suspend(),
-WDOG_NO_PING_ON_SUSPEND is not set and the watchdog core leaves its
-hrtimer and ping work active across system suspend. After
-dw_wdt_suspend() asserts dw_wdt->rst and disables dw_wdt->pclk and
-dw_wdt->clk, an expiring timer queues watchdog_ping_work(), invoking
-dw_wdt_ping() to write WDOG_COUNTER_RESTART_REG_OFFSET while the
-controller is unclocked and in reset. This may trigger a synchronous
-external abort, bus error, or system hang.
+Tested on the STM32MP257F-DK eMMC in HS200 with a forced bad tuning:
+without this change 5 of 14 reads returned zeros, with it all 10 reads
+were correct.
 
-This did not matter and actually worked as expected since the watchdog
-can not be stopped directly. However, commit 1bfe88893808 ("watchdog:
-dw_wdt: add stop watchdog operation") implemented stop functionality by
-resetting the watchdog core, and commit 0b0ff67cbc2aa ("watchdog: dw_wdt:
-manage reset line during system suspend/resume") puts the watchdog hardware
-into reset during suspend, causing the potential problem described above.
-
-Call watchdog_stop_ping_on_suspend() in dw_wdt_drv_probe() so the
-watchdog core cancels its ping timer and work in PM_SUSPEND_PREPARE
-before clocks are gated and resumes pinging in PM_POST_SUSPEND after
-clocks and reset are restored.
-
-Fixes: f29a72c24ad4 ("watchdog: dw_wdt: Convert to use watchdog infrastructure")
-Fixes: 1bfe88893808 ("watchdog: dw_wdt: add stop watchdog operation")
-Fixes: 7985dcee602d ("watchdog: dw_wdt: manage reset line during system suspend/resume")
-Cc: stable@vger.kernel.org # 6737912c236a, 7985dcee602d
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/bug/linux-4cde70aa-2cd0-405d-a626-7b41bfe6bbb7
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Fixes: b79220b3e0af ("mmc: mmci: add variant property to not read datacnt")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/dw_wdt.c |    1 +
- 1 file changed, 1 insertion(+)
+ drivers/mmc/host/mmci.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/drivers/watchdog/dw_wdt.c
-+++ b/drivers/watchdog/dw_wdt.c
-@@ -652,6 +652,7 @@ static int dw_wdt_drv_probe(struct platf
- 
- 	watchdog_set_restart_priority(wdd, 128);
- 	watchdog_stop_on_reboot(wdd);
-+	watchdog_stop_ping_on_suspend(wdd);
- 
- 	ret = watchdog_register_device(wdd);
- 	if (ret)
+--- a/drivers/mmc/host/mmci.c
++++ b/drivers/mmc/host/mmci.c
+@@ -1417,8 +1417,9 @@ mmci_data_irq(struct mmci_host *host, st
+ 		dev_dbg(mmc_dev(host->mmc), "MCI ERROR IRQ, status 0x%08x at 0x%08x\n",
+ 			status_err, success);
+ 		if (status_err & MCI_DATACRCFAIL) {
+-			/* Last block was not successful */
+-			success -= 1;
++			/* Last block was not successful, nothing counted when DATACNT is useless */
++			if (success)
++				success -= 1;
+ 			data->error = -EILSEQ;
+ 		} else if (status_err & MCI_DATATIMEOUT) {
+ 			data->error = -ETIMEDOUT;
 
 
