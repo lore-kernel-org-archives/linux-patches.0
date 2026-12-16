@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443425;
-	b=uSIdRPFDzp/gYB7STWa4Yhnc5j0yWMvuOln0fb6m6R7EYb7YkQu5xJN+FKKTcz3l3m9S
-	 VEIApBZrwLd/IqUgZbNzCIdq76C7sGZ6C7snLoMRd1/uGKXhb6rc9SHFZhsqSZhRrzgsv
-	 z8twoi/fj7pnXDyrHTSarWbZlkxIn1IfrgXosMztrPfJhbSyt1TwvKR+iY08qjoB8etPH
-	 j5ynuC1Ub+X4weQyBUrRXtCs1Tzn/mfsmpYe2tO5lPHWQzYGWxrWygxPU4X2fgqfVkH16
-	 6YLe38boaZDN0cmiSWM7O/FKrn/5M17pacFp//m0cof2OtmPQEPKV75A126zD65YDGA==
+	t=1797443428;
+	b=eAGDMiuFltcPuJRrZbN2F2LhQjMqp+pbMHUhAJ5NP9uagEt6fAToK6OpXthwf5HeJxV2
+	 oJGUAdU0OERMyh01TUed53nJ47Hqf132Dn/X2UfyS3SSeRhhsgiMEanzzebMDV+8LB9aq
+	 SgKdRc1P3eeDXQACWqTuruh7AY0Eo+ngsieQ2VkA5g6uuWPVb5cOIoDp+WNe4Qzh/k1iZ
+	 XVI4Waq1oOhudQXX7FmEWExfDrqBvpmke9jqqG757XWsj97heU7I6G7BRiskeVXSn0r3v
+	 qYl+5Xa1mfUREu6NtCvZBIYMRYLkmGYARyMTR6BN0XqxHz3+4aNOqxLjPIBOkthMFlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443428;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rGjNiDJDGbhZ8K+Afy1HGFR3tub2/9rc1Bqzo6IzMMg=;
-	b=ihWHDc/JQmjpwDPIcqghuZaEiBLao76LuKH9za2lQ1cjMGWfUOL2eORGdAPuWClIc6Yg
-	 A7cCNePOMJm+wJjDdEfnXV8+IB/Tq6HMZpxSdvPpHskg3EM4NS8HLb1y8m+ZxpjBnMFIX
-	 Ef8jEX5bbM/yTs3BcDwsPjcBMNWIgk/Onn9tWWeTDy1eqdLSWNwUpUSJj5pnCG6+WNdY8
-	 u5wHCAXeat23hDP/0WZFA6eRESs3WSUXRxfRVZb0d8TI/GWMUuIaWzoqvF+zK+69V0i/l
-	 7xAIoqCurVYEBIaABK/pgLF8SkDxSjhZkHOhq1K2sc2teAYZfNy9gw42ayNdGgk2CRA==
+	bh=VPNBUgqMzCWomJTWCZlUYfxujdGaJzuMnHLy+Hnxfmk=;
+	b=xXvllbgvuWHwI+gHtpcsg65iUq5vjWJh9ITNFs1g2z3RMuM4NyCAhgV9wp72xW/jaCh/
+	 D/4SHHhkic/B5/cngDb7eKOTDP7Eh9WOHHvDSjiFfi5cmBcI6aLMoI0WvUgg9LykjW4QL
+	 1jrKlGB+x7HKj/QDze2FkvNZRQhZBlN/p+eOOewupJqVvnTZ6z5BI0nnzicO9QM9pRh+6
+	 SQlQ9mkX5WskZ/a3Frg2sGe1AkFBeJpSdf2x8syGuHy8WT2UJHJTIE/n3VAZNs5LWJxqc
+	 Xktop/CFsdXgkK8V22zAJWSRhCsnGDRUcpk7LzCDHH9upqvH6IPZ/iyuEHXI5ZcWZ0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0zNul9q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gBue69l2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888B5606A31D;
-	Wed, 16 Dec 2026 17:50:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41687606A31D;
+	Wed, 16 Dec 2026 17:50:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b0zNul9q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D64001F00936;
-	Wed, 16 Dec 2026 17:50:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gBue69l2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9988B1F01562;
+	Wed, 16 Dec 2026 17:50:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443425;
-	bh=rGjNiDJDGbhZ8K+Afy1HGFR3tub2/9rc1Bqzo6IzMMg=;
+	s=korg; t=1797443428;
+	bh=VPNBUgqMzCWomJTWCZlUYfxujdGaJzuMnHLy+Hnxfmk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=b0zNul9qTs64r70tK3ETStwIlW+BQISpthKKYjOuWUrNKbFdxccL53TbT82Qksfe7
-	 tYz+H6EHgbDv23qWJRH4vmXgDhUpg+r6z1+9J0ao4V2tymDCPBMoG9DCEwP89WDmXU
-	 d2J65aGdltpVgxBlbo81AU++w9wae6TYZXiIit1A=
+	b=gBue69l2z99TYSCa5QJlUDVeB6fagkDTkgRZsrxnc79vo3BWLKIPsz/6g3rSYBh1y
+	 tEXLTNO3KDCtC+4Xq6gv5QidEhUO8brCVzOEKNP9t+hdY22Zzyfb/O/lRKD23ZT/4h
+	 umR5fIzqq3XI0szDtNzhFy8R7874CeflZ+DkyvYE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qu Wenruo <wqu@suse.com>,
-	Filipe Manana <fdmanana@suse.com>,
-	David Sterba <dsterba@suse.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 381/631] btrfs: fix return value to report partial success for direct IO writes
-Date: Wed, 16 Dec 2026 15:49:17 +0100
-Message-ID: <20261216145304.167135975@linuxfoundation.org>
+Subject: [PATCH 6.6 382/631] net: lan966x: return an error for XDP frames that are not queued
+Date: Wed, 16 Dec 2026 15:49:18 +0100
+Message-ID: <20261216145304.204023968@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,89 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Filipe Manana <fdmanana@suse.com>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit d7e82cd9c99ecc0deedce8f90e2ecd558e3c3255 ]
+[ Upstream commit 0651cae60e847cb947311167cf1325bb8ab64d31 ]
 
-When a direct IO write in btrfs_direct_write() is only partially
-successful, the remaining data may trigger a page fault retry or a
-fallback to buffered I/O. If this subsequent operation encounters an
-error (for example -ENOSPC, -EFAULT, or -EAGAIN if we are in a NOWAIT
-context), the  current error handling logic drops the count of already
-successfully written bytes and returns the negative error code to
-user space:
+lan966x_xdp_xmit() counts a frame as transmitted when
+lan966x_fdma_xmit_xdpf() returns 0, and its caller only returns the
+frames that were not counted.
 
-    return ret < 0 ? ret : written;
+Before this patch, lan966x_fdma_xmit_xdpf() returns NETDEV_TX_OK, which
+is 0, when an xdp_frame has less headroom than the IFH or when its DMA
+mapping fails, without queueing the frame. The frame is then counted as
+transmitted and never freed. An xdp_frame can have less headroom than
+the IFH when an XDP program grows the head of a frame with
+bpf_xdp_adjust_head() before redirecting it to a lan966x port.
 
-This goes against the write(2) semantics, which dictate that if some data
-was successfully written before an error occurs, the system call should
-return the number of bytes written.
+Return -EINVAL and -ENOMEM in these cases, so that lan966x_xdp_xmit()
+stops and the frames that were not queued are returned to the caller.
 
-By returning the error code instead of the short write count, user space
-applications are misled into believing the entire write operation failed
-and that no data was persisted to disk. For append-only workloads that
-blindly retry the entire buffer upon receiving an error, this results in
-a silent data duplication and corruption, as the initial partially
-successful direct IO write is repeated.
+Found by an AI code review agent. Reproduced on a lan9668 board with an
+XDP program that grows the head of each frame and redirects it to
+another lan966x port. With the fix the frames are returned to the
+caller.
 
-Fix this by always returning the number of written bytes if we wrote
-anything, otherwise return an error.
-
-Fixes: 51bd9563b678 ("btrfs: fix deadlock due to page faults during direct IO reads and writes")
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Filipe Manana <fdmanana@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-[ sashal: Applied the change to btrfs_direct_write() in its original location, retaining the existing err variable and btrfs_fdatawrite_range() argument. ]
+Fixes: a825b611c7c1 ("net: lan966x: Add support for XDP_REDIRECT")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261123-lan966x-xdp-xmit-errors-v1-1-f25b6661167d@microchip.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: used lan966x->dev instead of lan966x->dma_dev for DMA operations ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/file.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/btrfs/file.c b/fs/btrfs/file.c
-index 729df45bc5e47..7cb539a63e4a1 100644
---- a/fs/btrfs/file.c
-+++ b/fs/btrfs/file.c
-@@ -1616,20 +1616,36 @@ static ssize_t btrfs_direct_write(struct kiocb *iocb, struct iov_iter *from)
- 	/*
- 	 * Ensure all data is persisted. We want the next direct IO read to be
- 	 * able to read what was just written.
-+	 * On success btrfs_buffered_write() incremented iocb->ki_pos already.
- 	 */
- 	endbyte = pos + written_buffered - 1;
- 	err = btrfs_fdatawrite_range(inode, pos, endbyte);
--	if (err)
-+	if (err) {
-+		iocb->ki_pos = pos;
- 		goto out;
-+	}
- 	err = filemap_fdatawait_range(inode->i_mapping, pos, endbyte);
--	if (err)
-+	if (err) {
-+		iocb->ki_pos = pos;
- 		goto out;
-+	}
- 	written += written_buffered;
--	iocb->ki_pos = pos + written_buffered;
- 	invalidate_mapping_pages(file->f_mapping, pos >> PAGE_SHIFT,
- 				 endbyte >> PAGE_SHIFT);
- out:
--	return err < 0 ? err : written;
-+	if (err == -EIOCBQUEUED)
-+		return err;
-+	/*
-+	 * Always report partial writes if we wrote something, otherwise it
-+	 * could lead to silent corruption for some applications: for example
-+	 * if an application does writes to a file opened with append only mode,
-+	 * in case we succeed doing a part of the write and then fallback to
-+	 * buffered IO and that fails (or return -EAGAIN because we are in a
-+	 * NOWAIT context), we mislead the application into trying to write the
-+	 * whole buffer again, resulting in duplicating part of the data and
-+	 * therefore a corruption at the application level.
-+	 */
-+	return written > 0 ? written : err;
- }
+diff --git a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
+index 3590b99a794ed..9f11c33486684 100644
+--- a/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
++++ b/drivers/net/ethernet/microchip/lan966x/lan966x_fdma.c
+@@ -741,7 +741,7 @@ int lan966x_fdma_xmit_xdpf(struct lan966x_port *port, void *ptr, u32 len)
+ 		xdpf = ptr;
  
- static ssize_t btrfs_encoded_write(struct kiocb *iocb, struct iov_iter *from,
+ 		if (xdpf->headroom < IFH_LEN_BYTES) {
+-			ret = NETDEV_TX_OK;
++			ret = -EINVAL;
+ 			goto out;
+ 		}
+ 
+@@ -755,7 +755,7 @@ int lan966x_fdma_xmit_xdpf(struct lan966x_port *port, void *ptr, u32 len)
+ 					  xdpf->len + IFH_LEN_BYTES,
+ 					  DMA_TO_DEVICE);
+ 		if (dma_mapping_error(lan966x->dev, dma_addr)) {
+-			ret = NETDEV_TX_OK;
++			ret = -ENOMEM;
+ 			goto out;
+ 		}
+ 
 -- 
 2.53.0
 
