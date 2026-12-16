@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436584;
-	b=Xd5S4pe/uEN3WTBpRDQbvrW29aK4oWX3sqRBbUTxkdvDrb7qDJ1myEJILORwxfKSYqB0
-	 WKwKEHJbANxyKrWafH7zskP27RZedXtd2AtiYSwJ+9A8oLjlL5IM2Spd9Sr3jtAIJ89fU
-	 cV08K12H1ihjzi+laxMbozKXPeo1gIoJekrw8DHJXpGmNDXWUqaMaZx4LrlaSigflvVVm
-	 cCsw3xpaQCjV5bqYbFKXBUEz3QCZvCXU10xPdq9AccGlzITb79pPpNPtNGaH4nF1i6Ual
-	 uQFHEy8fR5Vmai7yICrrz7z/aLTqKInDnAs9uVoMGgO4U9y0kX1HHfzko6i+bhmvMCQ==
+	t=1797436587;
+	b=3puGy/JsnPiUkiuUyiX+H3v72zb0Wnz7yhOwAsPznnhq9EkNccxhEN24B6hM96IV2rHe
+	 rlNYJ6hnwm4WaRVdFwZ2dK8VbYRM/m63uYbIdVBMgRWhEhmn+qqwL8bcRXbH8a2kz663l
+	 vdrW4ODNqHfbuVLNr1ynznP4mVQrBP1ostizetjY2fay6kylQhjfhEsYZ0juqlD7uZie1
+	 qr8jS9eqsZ4/wUgynrT8/E45JFtzfxhG3ZMpQGqn5TsuuSJvs7KlvZFqdP85+c9nDByBn
+	 HAplLgCI2Vx9ghV3Upy9ok6jMdF3f/c4FAe4vcFw1J2RQGKjZK9kIQPdfslsaOndxVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436587;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8fkhREMyqbBhya0U2tYlGBxybHocbZbzLTQ7nCDzoSE=;
-	b=ON4HYhBLwfduEyB6r1V6pr1to+bLJsh9yBmSEH/QBo3THElFuKNBpjBrnLjRHZ4gVYYA
-	 O5apKgkEQRrHmTDKjA2qZgOnNdxdEqtKYpZT7MTN7ZON4dD1Do0is1MUNtUDYp7xZb9DJ
-	 KEKOTKYi8oN8NRdzqPL+QfOFyHn5+RgoI4uSGyya+AE5s2uXNNR60DJ4KIOSQVAy+BsaL
-	 346hK9/Q23tlVbQFO4krZaZTHABHmRxNBJVe55ppH0RVy5uIiO4CgA1Kjg1jwYg2KJ0Lf
-	 vbVZCmEnBewerLjl+lsVdcf31tQgfhC4yfNZU5jrwz68WfeYWhpV/mGPmZj7kJxL0Mg==
+	bh=Kyg38uA/icDYNG/8NFu78ZtEGYCwHDS6gKa4LgpCiEQ=;
+	b=BuMfM96POQ5ycLzNLLmAJ2Yj02GOsZGUgx8DKKut9GQjLoRR5QknPYwVrx4CSoxtYi3h
+	 X2JI/hKztwq9JJwluOYcYqPSSkTcPbgbzZrvUKMr1WsKBAMEUTdZ2Eahu4nx8XjxYFn+P
+	 GlgGXWKN0F1LMJ5RnPZzkgN1IjW+Gk6C60HvsI3k5vB+MMkq5On91Nrlhs6PWIalhDYio
+	 G6JghlvSVOBdj3+p0WifYUJhW0aNPMJLkOu346FQUVNwCxUfQYJ2HJ4RseSs5GWsYtGPA
+	 S3C1URDguCn1JLRen39FBpXnyVVI/bcmpoP24mKdYuCTc7zjX5aQNwUtSu3fIsKd8rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r7cWpvO9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xdZ9tFwf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CEC606A337;
-	Wed, 16 Dec 2026 15:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF7C9606A683;
+	Wed, 16 Dec 2026 15:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r7cWpvO9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5FA1F01562;
-	Wed, 16 Dec 2026 15:56:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xdZ9tFwf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8E891F01562;
+	Wed, 16 Dec 2026 15:56:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436584;
-	bh=8fkhREMyqbBhya0U2tYlGBxybHocbZbzLTQ7nCDzoSE=;
+	s=korg; t=1797436587;
+	bh=Kyg38uA/icDYNG/8NFu78ZtEGYCwHDS6gKa4LgpCiEQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=r7cWpvO9M9/XJTjXC1N9kuNkyQYfDtfYAyGswkZqskYksUwAGubhV0pag3vXPyPrw
-	 tVxHzGflp9qrI5mUdaNnbva4bFTwC19N5x1T04Ce7gy+kPVKRxjyGSXaMS8NpBlxvj
-	 AN+ssSAD/qHNhl5pe9kjDJX7EfvaDX7i6tf4xGKg=
+	b=xdZ9tFwfkcGUE6VfxJxSt8QOVjeA9I2drLTVMmRzMAITBIJIjitH2JPRuYYE/ear9
+	 xh6RTCyNepMxOlxHcvIsp14Si/g5lWVOCj+rdPwtF4Xcq1pmRuVX8OzWCbNrCpWSfX
+	 mp9uTtmUUM9t2R6iA4BPJwt3inb13BI7FEFo/k8Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuba Piecuch <jpiecuch@google.com>,
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1071/1124] sched_ext: Fix ops_state and ops.dequeue() locking races in dispatch
-Date: Wed, 16 Dec 2026 15:53:32 +0100
-Message-ID: <20261216145409.625127283@linuxfoundation.org>
+Subject: [PATCH 7.3 1072/1124] sched_ext: Dont enable or disable a task being forked on class changes
+Date: Wed, 16 Dec 2026 15:53:33 +0100
+Message-ID: <20261216145409.651918241@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,281 +68,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuba Piecuch <jpiecuch@google.com>
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-[ Upstream commit 6418ae3b17d35d1eae5647256d834b4a9fd3bf0d ]
+[ Upstream commit 8c8dc4ec717f2ec7cb883b691f67c715e7d2b02a ]
 
-When finish_dispatch() inserts a task into a non-local DSQ, the task
-becomes visible on the DSQ while still SCX_OPSS_DISPATCHING: ops_state
-is only cleared after the DSQ is unlocked and, for terminal DSQs, after
-ops.dequeue() returns. A CPU that takes the task off the DSQ in that
-window can requeue it, and the late store then overwrites the new
-QUEUED state, so the task is never dispatched again. Commit 7de9a6fb44ea
-("sched_ext: Wait for SCX_OPSS_DISPATCHING before reenqueueing a task")
-and commit 2935062be771 ("sched_ext: Wait for SCX_OPSS_DISPATCHING before
-moving tasks off DSQs") work around this by spinning wherever a task is
-taken off a DSQ.
+A new task is visible by PID before scx_post_fork() runs and stays in
+SCX_TASK_INIT until then. If another task moves it to or off the ext
+class with sched_setscheduler() in that window, switching_to_scx()
+enables it or switched_from_scx() disables it, and scx_post_fork() then
+makes its own transition. ops.enable() runs twice, or ops.disable() runs
+for a task that was never enabled, and the state check warns:
 
-Also, for a remote task dispatched to SCX_DSQ_GLOBAL (or to a destroyed
-user DSQ, which falls back to the global DSQ), scx_dispatch_enqueue()
-runs with only the dispatching CPU's rq locked. task_leave_custody() then
-does an unlocked RMW of p->scx.flags, which can lose concurrent updates
-made under the task's rq lock (e.g. SCX_TASK_SUB_INIT). ops.dequeue()
-also runs with scx_locked_rq() set to the wrong rq, so for example
-scx_bpf_cpuperf_set(scx_bpf_task_cpu(p), ...) aborts the scheduler with
-"Invalid target CPU".
+  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
 
-Fix both:
+Leave such a task to scx_post_fork() in both callbacks, and make
+scx_post_fork() set READY and check the class under the rq lock that
+the callbacks hold.
 
-- Clear ops_state while the DSQ (or rq) is still locked and before
-  ops.dequeue().
-
-- Insert a remote task into the global DSQ under its rq lock via
-  dispatch_remote_task_to_global_dsq(), using
-  release_dispatching_and_lock_task_rq(). On a destroyed user DSQ,
-  the scheduler is already being ejected: clear ops_state and return
-  from scx_dispatch_enqueue() without falling back to the global DSQ,
-  leaving scx_bypass() to recover the task.
-
-- Only set SCX_TASK_IN_CUSTODY with the task's rq locked, and add
-  lockdep assertions where p->scx.flags is updated and ops.dequeue() is
-  called. Drop the now impossible QUEUED && !IN_CUSTODY retry from
-  ops_dequeue() and the scx_bypass() comment about unlocked
-  p->scx.flags writes by an in-flight dispatch.
-
-Fixes: ebf1ccff79c4 ("sched_ext: Fix ops.dequeue() semantics")
-Fixes: cb86607ada73 ("sched_ext: Don't run ops.dequeue() with a DSQ lock held")
-Cc: stable@vger.kernel.org # v7.1+
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Inlined the locking sequence in finish_dispatch() because release_dispatching_and_lock_task_rq() was unavailable. ]
+[ sashal: Omitted the separate scx_reset_task_fields() call because scx_disable_task() already calls it. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/ext/ext.c |  146 ++++++++++++++++++++++++++++---------------------
- 1 file changed, 84 insertions(+), 62 deletions(-)
+ kernel/sched/ext/ext.c |   50 ++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 33 insertions(+), 17 deletions(-)
 
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -1547,6 +1547,8 @@ static void rq_owned_post_enq(struct scx
- 			      struct scx_dispatch_q *dsq, struct task_struct *p,
- 			      u64 enq_flags)
+@@ -4424,21 +4424,23 @@ int scx_fork(struct task_struct *p, stru
+ void scx_post_fork(struct task_struct *p)
  {
-+	lockdep_assert_rq_held(rq);
-+
- 	if (task_leave_custody(p) && SCX_HAS_OP(sch, dequeue))
- 		SCX_CALL_OP_TASK(sch, dequeue, rq, p, 0);
+ 	if (scx_init_task_enabled) {
+-		scx_set_task_state(p, SCX_TASK_READY);
++		struct rq_flags rf;
++		struct rq *rq;
  
-@@ -1615,11 +1617,17 @@ static void rq_owned_post_enq(struct scx
- 	}
- }
- 
-+/*
-+ * Insert @p into @dsq with @rq locked. Unless finish_dispatch() is inserting a
-+ * remote task into a user DSQ, @rq must be @p's rq.
-+ */
- static void scx_dispatch_enqueue(struct scx_sched *sch, struct rq *rq,
- 				 struct scx_dispatch_q *dsq, struct task_struct *p,
- 				 u64 slice, u64 vtime, u64 enq_flags)
- {
--	bool is_rq_owned = false;
-+	bool is_rq_owned = false, call_dequeue = false;
-+
-+	lockdep_assert_rq_held(rq);
- 
- 	if (dsq->id == SCX_DSQ_LOCAL) {
- 		dsq = scx_resolve_local_dsq(sch, rq, p, &enq_flags);
-@@ -1636,10 +1644,16 @@ static void scx_dispatch_enqueue(struct
- 
- 		if (unlikely(dsq->id == SCX_DSQ_INVALID)) {
- 			scx_error(sch, "attempting to dispatch to a destroyed dsq");
--			/* fall back to the global dsq */
- 			raw_spin_unlock(&dsq->lock);
--			dsq = find_global_dsq(sch, task_cpu(p));
--			raw_spin_lock(&dsq->lock);
-+			/*
-+			 * @sch is being ejected and scx_bypass() will cycle its
-+			 * runnable tasks. Release ownership and let bypass
-+			 * recover @p.
-+			 */
-+			if (enq_flags & SCX_ENQ_CLEAR_OPSS)
-+				atomic_long_set_release(&p->scx.ops_state,
-+							SCX_OPSS_NONE);
-+			return;
- 		}
- 	}
- 
-@@ -1725,45 +1739,47 @@ static void scx_dispatch_enqueue(struct
- 	p->scx.dsq = dsq;
- 
- 	/*
--	 * Update custody and call ops.dequeue() before clearing ops_state:
--	 * once ops_state is cleared, waiters in ops_dequeue() can proceed
--	 * and dequeue_task_scx() will RMW p->scx.flags. If we clear
--	 * ops_state first, both sides would modify p->scx.flags
--	 * concurrently in a non-atomic way.
-+	 * Global and bypass DSQs are terminal - the task leaves the scheduler's
-+	 * custody, so ops.dequeue() fires. A non-terminal DSQ keeps the task in
-+	 * custody. The custody transfer happens under @dsq->lock so that later
-+	 * consumers see the flag clear; the callback runs after @dsq->lock is
-+	 * dropped because it may lock a DSQ itself.
-+	 *
-+	 * @p->scx.flags is protected by @p's rq lock. finish_dispatch() may
-+	 * insert a remote task without it but only into a user DSQ and only
-+	 * with %SCX_TASK_IN_CUSTODY already set, so @p->scx.flags is updated
-+	 * only when @p's rq is locked.
- 	 */
--	if (is_rq_owned) {
--		rq_owned_post_enq(sch, rq, dsq, p, enq_flags);
--	} else {
--		bool call_dequeue = false;
--
--		/*
--		 * Global and bypass DSQs are terminal - the task leaves the
--		 * scheduler's custody, so ops.dequeue() fires. It can run
--		 * without @p's rq lock (finish_dispatch() passes the dispatch
--		 * rq); that's safe because dequeue_task_scx() waits on
--		 * SCX_OPSS_DISPATCHING (see the ops_state note above) and so
--		 * can't race it. A non-terminal DSQ keeps the task in custody.
--		 * The custody transfer happens under @dsq->lock so that later
--		 * consumers see the flag clear; the callback runs after
--		 * @dsq->lock is dropped because it may lock a DSQ itself.
--		 */
--		if (dsq->id == SCX_DSQ_GLOBAL || dsq->id == SCX_DSQ_BYPASS)
-+	if (!is_rq_owned) {
-+		if (dsq->id == SCX_DSQ_GLOBAL || dsq->id == SCX_DSQ_BYPASS) {
-+			lockdep_assert_rq_held(task_rq(p));
- 			call_dequeue = task_leave_custody(p);
--		else
-+		} else if (rq == task_rq(p)) {
- 			p->scx.flags |= SCX_TASK_IN_CUSTODY;
--
--		raw_spin_unlock(&dsq->lock);
--
--		if (call_dequeue && SCX_HAS_OP(sch, dequeue))
--			SCX_CALL_OP_TASK(sch, dequeue, rq, p, 0);
-+		}
- 	}
- 
- 	/*
- 	 * We're transitioning out of QUEUEING or DISPATCHING. store_release to
- 	 * match waiters' load_acquire.
-+	 *
-+	 * Do it while @dsq is still locked and before ops.dequeue() so that @p
-+	 * is never visible on a DSQ while still owned by the dispatcher.
-+	 * Anyone who finds @p on @dsq can take it off without waiting on
-+	 * DISPATCHING. Updating @p->scx.flags and calling ops.dequeue() after
-+	 * the transition is safe as both are done under @p's rq lock.
- 	 */
- 	if (enq_flags & SCX_ENQ_CLEAR_OPSS)
- 		atomic_long_set_release(&p->scx.ops_state, SCX_OPSS_NONE);
-+
-+	if (is_rq_owned) {
-+		rq_owned_post_enq(sch, rq, dsq, p, enq_flags);
-+	} else {
-+		raw_spin_unlock(&dsq->lock);
-+
-+		if (call_dequeue && SCX_HAS_OP(sch, dequeue))
-+			SCX_CALL_OP_TASK(sch, dequeue, rq, p, 0);
-+	}
- }
- 
- void scx_task_unlink_from_dsq(struct task_struct *p, struct scx_dispatch_q *dsq)
-@@ -2249,7 +2265,6 @@ static void ops_dequeue(struct rq *rq, s
- 	 */
- 	clr_task_runnable(p, false);
- 
--retry:
- 	/* acquire ensures that we see the preceding updates on QUEUED */
- 	opss = atomic_long_read_acquire(&p->scx.ops_state);
- 
-@@ -2263,20 +2278,6 @@ retry:
+ 		/*
+-		 * Enable the task immediately if it's running on sched_ext.
+-		 * Otherwise, it'll be enabled in switching_to_scx() if and
+-		 * when it's ever configured to run with a SCHED_EXT policy.
++		 * Enable @p now if it is on the ext class. Otherwise,
++		 * switching_to_scx() enables it if it ever switches over.
++		 *
++		 * A class switch before this point leaves enabling @p to us.
++		 * Set %READY and test the class under the rq lock it holds, so
++		 * that it can't run between the two and enable @p twice or not
++		 * at all.
  		 */
- 		BUG();
- 	case SCX_OPSS_QUEUED:
--		/*
--		 * A queued task must always be in BPF scheduler's custody. If
--		 * SCX_TASK_IN_CUSTODY is clear, finish_dispatch() on another
--		 * CPU has already passed task_leave_custody() (which clears the
--		 * flag), but has not yet written SCX_OPSS_NONE. That final
--		 * store does not require this rq's lock, so retrying with
--		 * cpu_relax() is bounded: we will observe NONE (or DISPATCHING,
--		 * handled by the fallthrough) on a subsequent iteration.
--		 */
--		if (unlikely(!(READ_ONCE(p->scx.flags) & SCX_TASK_IN_CUSTODY))) {
--			cpu_relax();
--			goto retry;
--		}
+-		if (p->sched_class == &ext_sched_class) {
+-			struct rq_flags rf;
+-			struct rq *rq;
 -
- 		if (atomic_long_try_cmpxchg(&p->scx.ops_state, &opss,
- 					    SCX_OPSS_NONE))
- 			break;
-@@ -2301,18 +2302,14 @@ retry:
+-			rq = task_rq_lock(p, &rf);
++		rq = task_rq_lock(p, &rf);
++		scx_set_task_state(p, SCX_TASK_READY);
++		if (p->sched_class == &ext_sched_class)
+ 			scx_enable_task(scx_task_sched(p), p);
+-			task_rq_unlock(rq, p, &rf);
+-		}
++		task_rq_unlock(rq, p, &rf);
  	}
  
- 	/*
--	 * Call ops.dequeue() if the task is still in BPF custody.
-+	 * Call ops.dequeue() if @p is still in BPF custody. @p can be in
-+	 * %SCX_OPSS_NONE with %SCX_TASK_IN_CUSTODY set in three cases:
- 	 *
--	 * The code that clears ops_state to %SCX_OPSS_NONE does not always
--	 * clear %SCX_TASK_IN_CUSTODY: in dispatch_to_local_dsq(), when
--	 * we're moving a task that was in %SCX_OPSS_DISPATCHING to a
--	 * remote CPU's local DSQ, we only set ops_state to %SCX_OPSS_NONE
--	 * so that a concurrent dequeue can proceed, but we clear
--	 * %SCX_TASK_IN_CUSTODY only when we later enqueue or move the
--	 * task. So we can see NONE + IN_CUSTODY here and we must handle
--	 * it. Similarly, after waiting on %SCX_OPSS_DISPATCHING we see
--	 * NONE but the task may still have %SCX_TASK_IN_CUSTODY set until
--	 * it is enqueued on the destination.
-+	 * - @p is on, or being moved off, a user DSQ.
-+	 * - A dispatcher cleared ops_state to let a racing dequeue proceed
-+	 *   before locking @p's rq to finish the dispatch.
-+	 * - scx_dispatch_enqueue() aborted an insert into a destroyed user DSQ
-+	 *   and left @p for scx_bypass() to recover.
- 	 */
- 	if (task_leave_custody(p) && SCX_HAS_OP(sch, dequeue))
- 		SCX_CALL_OP_TASK(sch, dequeue, rq, p, deq_flags);
-@@ -2964,11 +2961,36 @@ retry:
+ 	scoped_guard(raw_spinlock_irq, &scx_tasks_lock) {
+@@ -4575,7 +4577,15 @@ static void switching_to_scx(struct rq *
+ 	if (task_dead_and_done(p))
+ 		return;
  
- 	dsq = find_dsq_for_dispatch(sch, rq, dsq_id, task_cpu(p));
- 
--	if (dsq->id == SCX_DSQ_LOCAL)
-+	if (dsq->id == SCX_DSQ_LOCAL) {
- 		dispatch_to_local_dsq(sch, rq, dsq, p, slice, vtime, enq_flags);
--	else
--		scx_dispatch_enqueue(sch, rq, dsq, p, slice, vtime,
--				     enq_flags | SCX_ENQ_APPLY_SLICE | SCX_ENQ_CLEAR_OPSS);
-+		return;
-+	}
-+
+-	scx_enable_task(sch, p);
 +	/*
-+	 * A remote task can enter a user DSQ without its rq lock. Inserting
-+	 * into the global DSQ ends custody and requires @p's rq lock.
++	 * A task being forked is %INIT until scx_post_fork(), which enables it
++	 * if it is on the ext class by then. Enabling it here as well would
++	 * call ops.enable() twice. Root enable and re-homing take other tasks
++	 * through %INIT without dropping the rq lock, so no other task can be
++	 * %INIT here.
 +	 */
-+	if (dsq->id == SCX_DSQ_GLOBAL && rq != task_rq(p)) {
-+		struct rq *src_rq = task_rq(p);
++	if (scx_get_task_state(p) != SCX_TASK_INIT)
++		scx_enable_task(sch, p);
+ 
+ 	/*
+ 	 * set_cpus_allowed_scx() is not called while @p is associated with a
+@@ -4588,6 +4598,8 @@ static void switching_to_scx(struct rq *
+ 
+ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ {
++	u32 state;
 +
-+		/* See dispatch_to_local_dsq() for the holding_cpu handshake. */
-+		p->scx.holding_cpu = raw_smp_processor_id();
-+		atomic_long_set_release(&p->scx.ops_state, SCX_OPSS_NONE);
-+		switch_rq_lock(rq, src_rq);
-+
-+		if (likely(p->scx.holding_cpu == raw_smp_processor_id()) &&
-+		    !WARN_ON_ONCE(src_rq != task_rq(p))) {
-+			p->scx.holding_cpu = -1;
-+			scx_dispatch_enqueue(sch, src_rq, find_global_dsq(sch, task_cpu(p)),
-+					     p, slice, vtime, enq_flags | SCX_ENQ_APPLY_SLICE);
-+		}
-+
-+		switch_rq_lock(src_rq, rq);
-+		return;
-+	}
-+
-+	scx_dispatch_enqueue(sch, rq, dsq, p, slice, vtime,
-+			     enq_flags | SCX_ENQ_APPLY_SLICE | SCX_ENQ_CLEAR_OPSS);
+ 	/*
+ 	 * A class change of the running task: sched_change_begin() put @p with
+ 	 * no successor, which leaves rq->scx.sched set.
+@@ -4604,11 +4616,15 @@ static void switched_from_scx(struct rq
+ 	 * parent's own teardown). There is nothing to disable; calling
+ 	 * scx_disable_task() would WARN on the non-%ENABLED state and trigger a
+ 	 * NONE -> READY validation failure.
+-	 */
+-	if (scx_get_task_state(p) == SCX_TASK_NONE)
+-		return;
+-
+-	scx_disable_task(scx_task_sched(p), p);
++	 *
++	 * %INIT means @p is being forked and hasn't been enabled.
++	 * scx_disable_task() would WARN and call ops.disable() without a
++	 * matching ops.enable(). scx_post_fork() will find @p off the ext class
++	 * and leave it %READY.
++	 */
++	state = scx_get_task_state(p);
++	if (state != SCX_TASK_NONE && state != SCX_TASK_INIT)
++		scx_disable_task(scx_task_sched(p), p);
  }
  
- void scx_flush_dispatch_buf(struct scx_sched *sch, struct rq *rq)
+ static void switched_to_scx(struct rq *rq, struct task_struct *p) {}
 
 
