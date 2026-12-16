@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442915;
-	b=MWF9OMsAYz8qXsYWgXKbCJOeGD8HxZA5rETjuEMNUJDNPkpLAONnYPhJ+e3DhkTboV0V
-	 SR5OJGcCGrFJbQwtC4S5Ze1eIsfNu6lS6eMkxuaegZ4O43Z4koPgp1valB8bluL0hrJrh
-	 IgidgnAqDTqXvtluR8gQyXRM28rDBoulC28pNASkjBnazT62MtFhtX7cOYPdwQlP4Ree5
-	 QiYjcFdRb/FwTm5A30lu+KHfOyPmphc2WoKJxTKCqRZ+wY/VM9ESpqn8Qh1hU5gy2tcs8
-	 r/SAlFCzecQ9CjwCI88C4f4HGCfr2OGKxJh+CIA4qWVyM7d4mjS7BoPJbEXwhxkE3jw==
+	t=1797442918;
+	b=LbF2C0eKGJOTYDWNRd26Zy2iodm5Hbz76Su6pyXeKEdOR+X7JZvsmrfmqDADCpOb7Ala
+	 fXH7nZVeiqZwsLEFagW4j01nM5l2XAzech6wVKFyuPbXQe9vNxm3wdU3bs97q7mJ5graA
+	 Jh2YQajjOvYZoPRY+rhaFRPIz3tuCdApm6DqxCsRoQKGyBORqU2908lkEXMbGxCGIF+9G
+	 QJ7c6lT3rnlEQjDGW2hK3eI9Ww1E7C55C6+E6WOF6uvz17xwiQMxFxkIUJ4UW8hQK+AMo
+	 dkLFJegwCE7oLAopO1ttJslLnAndrPDV5l6LsXCe2wgbMEJN5S08sAQNXpM7EkuLMTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i2r60vE3adcyPcRexIJyUr635/Wy8BFswoh2ZVfy8io=;
-	b=iMBGQ6WTln/MZDd/YlgGwB6TH9cqxCKmG6zYzk4ieDDOTIQSWNB+KRZgvH7wlkfZ58yw
-	 yydaXXL6f1IwMGP30OVaWxmru93VJozYz0+177jh2SS3rnlTofoBDxvEq/NIbXRA6KRxc
-	 Zw11DF+CHkMJXNoQB1LUUTmMrNwjLixzLhX8H522ktZra0CSX1Jluk/HI8jNFa81s7y1D
-	 dkjhxFh0Y7wd5S2T0XqX8lfGUcyEGtTF/YHBqmfmO7PFNR4r03Ztx2dqwS0N/qsV1O0zC
-	 5Fh+haLBPy8QmfhAYexZ4H9eZXolrj+Um1Ar/dXHQuGPbIHrDZwRJtGuNqhnZrl/iwQ==
+	bh=5BCRp8fw1HZcCYnjzxvgHEC4JNxRb7L3C7iTHCGcmg4=;
+	b=hjaPii/j0dlB9L3lM6Z63R4m5mW6nW5d+c72Zsqc3tQJKKI5XeU8xROyjgxUHMZW/bMS
+	 VaEj/cWJbErPuu/ZHw30wVxE3m1dHCXEWP2ApatyIlQM3O2MomETLVhUcWOCROjyQhD/f
+	 iBCxUlvdQ3iPPlMDvs7sg290XrV6pOZ2Fdngx5tuxwVMMKhqp6sLbBFXmWzo/2yHFWo6t
+	 tCMkuF0Ik15fW3YhyP1e4bc0v0Y+/QE+tjpn0G+Kwh5dJNsnjPAzo+yfHm4ZBSLYN0QbE
+	 tFg0hl7TtFJfDxczDEGhYF6KZaSZsQkcHYfSpNo+pZ+rTEvFtfWx2vyY4+GylNVpZtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o+aguebi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e75Q7mCs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62B01606A32D;
-	Wed, 16 Dec 2026 17:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 356B5606A329;
+	Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o+aguebi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 705F81F00936;
-	Wed, 16 Dec 2026 17:41:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e75Q7mCs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 413231F00936;
+	Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442915;
-	bh=i2r60vE3adcyPcRexIJyUr635/Wy8BFswoh2ZVfy8io=;
+	s=korg; t=1797442917;
+	bh=5BCRp8fw1HZcCYnjzxvgHEC4JNxRb7L3C7iTHCGcmg4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=o+aguebiWvzAL8yv8Z8OTcTWeC6EW+IRhj/oVjhdV6krc+lfCGwRDRAXD+4c660N2
-	 WNgn67Xh3NftY3CBzSLKK83rxuhQjG9dFdzJYoR1G+XF/sFJYIUloG+dFuVRNs5lCd
-	 DfCt2RnvcI/7+TgBYU59BqYQCqUdF/SIQYMeCOTc=
+	b=e75Q7mCsMrnrh/7hHs6CE5hJ13qqTvi+7fIza6WeIcFpBNvyjC/hoibdFF9tBMBNV
+	 d/10UluWe0NWoGzhrjcd7AS8nCrNysfdlYlO2KEKscD8FKzMNwq+BLadMmpjhb0B5Y
+	 W3jMw01+3swqyIvbtm2xiGfZE7w9drjoIKtltFq4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kapil Vaswani <kapil@presceralabs.ai>,
-	Piyus Kedia <piyus@iiitd.ac.in>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 207/631] Bluetooth: L2CAP: clear the SDU before the receive callback
-Date: Wed, 16 Dec 2026 15:46:23 +0100
-Message-ID: <20261216145259.635396758@linuxfoundation.org>
+Subject: [PATCH 6.6 208/631] Bluetooth: 6lowpan: Always consume the skb in chan_recv_cb
+Date: Wed, 16 Dec 2026 15:46:24 +0100
+Message-ID: <20261216145259.661454617@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,211 +67,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Piyus Kedia <piyus@iiitd.ac.in>
+From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 
-[ Upstream commit 76248359ac32e97cd7d1bd55a4c94a2ad4009871 ]
+[ Upstream commit 0d8f6981f55e28d8fac703bbd0e29bd9496c8b5b ]
 
-l2cap_ecred_data_rcv() completes a reassembled SDU by calling
-l2cap_ecred_recv() with chan->sdu still set, and only clears the
-reassembly state after it returns:
+The l2cap_chan_ops recv callback takes ownership of the skb on success and
+leaves it to the caller on failure.  chan_recv_cb() violates this: when
+recv_pkt() fails it returns -EAGAIN even though skb_share_check() may
+already have dropped the caller's reference to a shared skb and replaced
+it with a clone.  The L2CAP caller then calls kfree_skb() on the original
+skb, over-releasing it, while the clone is leaked.
 
-	if (chan->sdu->len == chan->sdu_len) {
-		err = l2cap_ecred_recv(chan, chan->sdu);
-		if (!err) {
-			chan->sdu = NULL;
-			...
+Make recv_pkt() free the skb on its drop path and have chan_recv_cb()
+always consume the skb and return 0, including the lookup failures, so the
+caller never frees it again.  A dropped packet is accounted in rx_dropped
+and no longer reported as a receive error to L2CAP.
 
-l2cap_ecred_recv() hands the SDU to the channel's receive callback,
-which takes ownership of it on success, and then updates the credits:
-
-	err = chan->ops->recv(chan, skb);
-	...
-	l2cap_chan_le_send_credits(chan);
-
-l2cap_chan_le_send_credits() calls l2cap_le_rx_credits(), which reads
-
-	size_t sdu_len = chan->sdu ? chan->sdu->len : 0;
-
-so between the callback consuming the skb and the assignment above,
-chan->sdu is a dangling pointer that is dereferenced.
-
-For the 6LoWPAN channel the callback frees the skb outright -
-chan_recv_cb() -> recv_pkt() ends in consume_skb(skb) and returns
-NET_RX_SUCCESS - so the read is a straightforward use-after-free that
-KASAN reports:
-
-  BUG: KASAN: slab-use-after-free in l2cap_le_rx_credits
-       net/bluetooth/l2cap_core.c:576 [inline]
-  BUG: KASAN: slab-use-after-free in l2cap_chan_le_send_credits+0xa8/0x3e0
-       net/bluetooth/l2cap_core.c:6811
-  Read of size 4 at addr ffff88800e134070 by task kworker/u21:2/11352
-  Workqueue: hci0 hci_rx_work
-   l2cap_le_rx_credits net/bluetooth/l2cap_core.c:576 [inline]
-   l2cap_chan_le_send_credits+0xa8/0x3e0 net/bluetooth/l2cap_core.c:6811
-   l2cap_ecred_recv+0x63/0x120 net/bluetooth/l2cap_core.c:6873
-   l2cap_ecred_data_rcv net/bluetooth/l2cap_core.c:6976 [inline]
-   l2cap_data_channel net/bluetooth/l2cap_core.c:7028 [inline]
-   l2cap_recv_frame+0x6c3c/0x9650 net/bluetooth/l2cap_core.c:7162
-   l2cap_recv_acldata+0x6fd/0xe60 net/bluetooth/l2cap_core.c:7902
-   hci_acldata_packet net/bluetooth/hci_core.c:3865 [inline]
-   hci_rx_work+0x3c0/0xbe0 net/bluetooth/hci_core.c:4092
-  Freed by task 11352:
-   recv_pkt net/bluetooth/6lowpan.c
-   chan_recv_cb+0x88/0x150 net/bluetooth/6lowpan.c:367
-   l2cap_ecred_recv+0x61/0x160 net/bluetooth/l2cap_core.c:6864
-  The buggy address belongs to the object at ffff88800e134000
-   which belongs to the cache skbuff_head_cache of size 240
-  The buggy address is located 112 bytes inside of
-   freed 240-byte region
-
-Offset 112 is sk_buff.len.
-
-Only a multi-frame SDU is affected: the single-frame path already calls
-l2cap_ecred_recv() with chan->sdu NULL, so l2cap_le_rx_credits() reads a
-zero sdu_len there.
-
-l2cap_reassemble_sdu() completes a segmented SDU the same way and has the
-same defect.  On an ERTM or streaming channel l2cap_sock_recv_cb() calls
-l2cap_publish_rx_avail(), which reaches l2cap_chan_le_send_credits()
-through l2cap_chan_rx_avail(), and that function evaluates
-
-	u16 return_credits = l2cap_le_rx_credits(chan);
-
-in its initializer - before the mode test that makes the rest of it a
-no-op for a non-LE channel.  So chan->sdu is dereferenced on that path
-too, and the result is discarded.  What makes it a use-after-free rather
-than a stale read is a consumer that frees the skb from another thread:
-BNEP's session kthread takes it off the socket with a lockless
-skb_dequeue() (net/bluetooth/bnep/core.c:530, freed at :533) and never
-takes the socket lock, so lock_sock() is no defence.
-
-Fix both sites.
-
-Clear the reassembly state before handing the SDU to the callback, which
-makes the fragmented path behave like the single-frame one, and free the
-SDU on the spot if the callback refused it - the error path's
-kfree_skb(chan->sdu) used to do that, and the callbacks leave the skb to
-the caller when they fail.
-
-Clearing it first is also the arithmetically correct input, not merely a
-safe one.  l2cap_le_rx_credits() subtracts sdu_len from chan->rx_avail
-because a partially reassembled SDU will claim that much receive buffer
-once it completes:
-
-	if (chan->rx_avail <= sdu_len)
-		return 0;
-
-	return DIV_ROUND_UP(chan->rx_avail - sdu_len, chan->mps);
-
-A completed SDU is no longer waiting for that space.  If the callback
-queued it, l2cap_sock_recv_cb() has already called
-l2cap_publish_rx_avail(), which recomputes rx_avail from
-sk_rcvbuf - sk_rmem_alloc with that skb included in sk_rmem_alloc; if the
-callback consumed it, as the 6LoWPAN one does, it occupies nothing at
-all.  Either way the reassembly buffer is empty, so zero is the right
-sdu_len, and a NULL chan->sdu is how l2cap_le_rx_credits() expresses
-that - the same value l2cap_le_flowctl_init() depends on when it seeds
-chan->rx_credits on an idle channel.  Carrying the old length into the
-calculation instead would subtract the SDU a second time and under-grant
-credits on every delivery, and once rx_avail fell to the size of one SDU
-the channel would be granted none at all.
-
-Per Documentation/process/generated-content.rst: the use-after-free was
-found by an AI-driven fuzzing harness built on syzkaller, developed
-jointly by Kapil Vaswani and myself, which drove a virtual HCI
-controller and a 6LoWPAN channel under KASAN on x86_64.  The root-cause
-analysis, this changelog and the patch were written with the assistance
-of a large language model over an extended session, and reviewed by
-hand; the before/after testing below the --- was run by us.
-
-Fixes: ce60b9231b66 ("Bluetooth: compute LE flow credits based on recvbuf space")
-Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Fixes: 11e3ff707278 ("6lowpan: Use skb_cow in IPHC decompression.")
+Assisted-by: OpenCode:claude-sonnet-5.5
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/l2cap_core.c | 53 ++++++++++++++++++++++++++++----------
- 1 file changed, 39 insertions(+), 14 deletions(-)
+ net/bluetooth/6lowpan.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index 64e14c9244056..94ae0f4456b01 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -5947,6 +5947,7 @@ static void append_skb_frag(struct sk_buff *skb, struct sk_buff *new_frag,
- static int l2cap_reassemble_sdu(struct l2cap_chan *chan, struct sk_buff *skb,
- 				struct l2cap_ctrl *control)
- {
-+	struct sk_buff *sdu;
- 	int err = -EINVAL;
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index bdd6bc2d169bf..36456f94c6c44 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -344,6 +344,7 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
+ 	return NET_RX_SUCCESS;
  
- 	switch (control->sar) {
-@@ -6007,15 +6008,25 @@ static int l2cap_reassemble_sdu(struct l2cap_chan *chan, struct sk_buff *skb,
- 		if (chan->sdu->len != chan->sdu_len)
- 			break;
+ drop:
++	kfree_skb(skb);
+ 	dev->stats.rx_dropped++;
+ 	return NET_RX_DROP;
+ }
+@@ -355,21 +356,26 @@ static int chan_recv_cb(struct l2cap_chan *chan, struct sk_buff *skb)
+ 	struct lowpan_peer *peer;
+ 	int err;
  
--		err = chan->ops->recv(chan, chan->sdu);
-+		/* Reassembly complete.  Hand the SDU over before the
-+		 * callback, for the reason given in l2cap_ecred_data_rcv():
-+		 * the callback takes ownership and may free it, while
-+		 * l2cap_chan_rx_avail() -> l2cap_chan_le_send_credits() reads
-+		 * chan->sdu->len on the way out - it does so before the mode
-+		 * test that makes the rest of that function a no-op here.
-+		 * Return directly, since the state this leaves is what the
-+		 * trailing error block would otherwise set again.
-+		 */
-+		sdu = chan->sdu;
-+		chan->sdu = NULL;
-+		chan->sdu_last_frag = NULL;
-+		chan->sdu_len = 0;
++	/* The skb is always consumed, so never return an error that would
++	 * make the caller free it again.
++	 */
+ 	peer = lookup_peer(chan->conn);
+ 	if (!peer)
+-		return -ENOENT;
++		goto drop;
  
--		if (!err) {
--			/* Reassembly complete */
--			chan->sdu = NULL;
--			chan->sdu_last_frag = NULL;
--			chan->sdu_len = 0;
--		}
--		break;
-+		err = chan->ops->recv(chan, sdu);
-+		if (err)
-+			kfree_skb(sdu);
+ 	dev = lookup_dev(chan->conn);
+ 	if (!dev || !dev->netdev)
+-		return -ENOENT;
++		goto drop;
+ 
+ 	err = recv_pkt(skb, dev->netdev, peer);
+-	if (err) {
++	if (err)
+ 		BT_DBG("recv pkt %d", err);
+-		err = -EAGAIN;
+-	}
+ 
+-	return err;
++	return 0;
 +
-+		return err;
- 	}
++drop:
++	kfree_skb(skb);
++	return 0;
+ }
  
- 	if (err) {
-@@ -6989,12 +7000,26 @@ static int l2cap_ecred_data_rcv(struct l2cap_chan *chan, struct sk_buff *skb)
- 	skb = NULL;
- 
- 	if (chan->sdu->len == chan->sdu_len) {
--		err = l2cap_ecred_recv(chan, chan->sdu);
--		if (!err) {
--			chan->sdu = NULL;
--			chan->sdu_last_frag = NULL;
--			chan->sdu_len = 0;
--		}
-+		struct sk_buff *sdu = chan->sdu;
-+
-+		/* The receive callback takes ownership of a reassembled SDU and
-+		 * may free it, while l2cap_ecred_recv() goes on to update the
-+		 * credits - which reads chan->sdu->len.  Drop the reassembly
-+		 * state before handing the SDU over, and release it here if the
-+		 * callback refused it, so that it is still freed exactly once.
-+		 * The reassembly state is already clear at that point, so
-+		 * return instead of falling into the failed: block, whose
-+		 * kfree_skb(chan->sdu) would have nothing left to free.
-+		 */
-+		chan->sdu = NULL;
-+		chan->sdu_last_frag = NULL;
-+		chan->sdu_len = 0;
-+
-+		err = l2cap_ecred_recv(chan, sdu);
-+		if (err)
-+			kfree_skb(sdu);
-+
-+		return 0;
- 	}
- 
- failed:
+ static int setup_header(struct sk_buff *skb, struct net_device *netdev,
 -- 
 2.53.0
 
