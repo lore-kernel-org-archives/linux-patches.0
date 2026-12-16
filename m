@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438806;
-	b=IJHgsW76cEc1QGTSwGFGfQ5+sMjY8/kH+Oj2LuHZxR3BNzxgHkQqbuqnI6YDafsfQlSN
-	 QRdKNPtyakNUFjmH5IEEuhZqVyDk+ZoEAwYJIAMpSFBsLyQx3Kgv42525GJbf659Apysl
-	 t1G8WK8eqdftkzIdxk2Og2F40iuJGrfE49Dr4pSrrQV7h9IinrX14pH1DpZsBC3d4TLo2
-	 3XGuee2BYOtX6CnZ7f9VxLKpZqPJ07M9+lZbAZ86dIP0M1Xgn9rHxaonjuaQ8NbMzY77I
-	 po5r4mqpo5J0QqpKd5UqZGHExq9E7svCoie5ZhyEPRgx0PsFyus7Bd7TtXvfWiQ85/A==
+	t=1797438810;
+	b=opnjEpdc12apMTdKHQ/Y2XfH1o5O7IwZvCo3BAgaTK2Cz0MflGau6xvhR3YQi+HaN867
+	 B2D5Vi4oZGN8yWEUZ2AT1G29zmUpHKdB1f2HgJMtf2+bo3j0wFaIfRoiJ0uFxt3oAcZFg
+	 9/1pBHN/+Y0OC2uK8w+WML5zM1FbAo2TjW1PeOrwVcZUKR6ccI8xbuVxqjgJAmj3pz0e6
+	 JFpH7eoRAG5m/kjuWd9rgsmIp1inWtzRUW5XqsJNbJ8bJ4J8FcBOe5NnFJrqKv7eQr76V
+	 AKiqiJdP9BVHCskbA8K9/pmYk+OdFq/kMoexQPiaOZwhdmMCXZpZj0CvcJYVMA/B/cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438806;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438810;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qUM6hibbWrQuJIJhdRGQnAfCRGulsMTObiugSJ8bFG8=;
-	b=WWijayyp/33X3NUX7TqikG9H4ADVr0Ae+Wh1i7VyDWPY7aZ8eYcMHkQqIpwy7m3QxAzK
-	 8dsVCZvIcnobQOYbr+HbPHIZbc5aoTUHGdHnQva5BViEm1EbaFggBe7UgeYXRBHGQ4htb
-	 CsstAsA3+1+T+N7Qm53l1lr1nlu/zbGXxrivMYWRBzswirrRn/IItLpexOTgVeXrPfUbW
-	 K3Bbt6yR4M8i3sQ+CQhfR96Y5UqKSMjhQemNvvICQF5r43dqVezgHkFKzhe4paQHyspe6
-	 9shSQm9cFKkxvqzFlKH1BZDJdjesNbP2waVxeVjgjxUMVcrf14rPBcxjRxmLpwbp55Q==
+	bh=yGI2kaz4OjymdnK8R2VwIpCCe+5nPw0HOKs3pybf8S4=;
+	b=wEA/kgGVcoO7CktPl0j0mjyJbNNLcFXgEzVoEgManpEaXZhC0nWLfFPcYJ/c8GQPeOId
+	 DRPOp4PQadNEtKmoLfmBchJJMXUs/lWlOIkK0yyZx3UvIbiNLt82JqOBt910DOBNWpFAt
+	 hY3K+yUI8dMtiJjn/PhkZs7Z99MDcetfcnLwYjRPyTdmDCRuRcxIok0+W6CoYr8O/NHU4
+	 tV3us6LedsiUSX87hIIz5qMJ1kziYBgrHPJEv5mi6nqXsA8Mkjr3v6HOIdOMXiHXrZ8BG
+	 jjmmqStOP0sJzZYI3d7KcS22bdUkUP+rKjqIAVpjFXW/b7f4H6lAN8n7Y0AgBPnOJkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i4t+VX8b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="vFneJJ/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D10B2606A32C;
-	Wed, 16 Dec 2026 16:33:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BFC606A320;
+	Wed, 16 Dec 2026 16:33:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i4t+VX8b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31C0A1F0156B;
-	Wed, 16 Dec 2026 16:33:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vFneJJ/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 140031F01568;
+	Wed, 16 Dec 2026 16:33:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438806;
-	bh=qUM6hibbWrQuJIJhdRGQnAfCRGulsMTObiugSJ8bFG8=;
+	s=korg; t=1797438809;
+	bh=yGI2kaz4OjymdnK8R2VwIpCCe+5nPw0HOKs3pybf8S4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i4t+VX8bBCxEbf0Djkq4r91FcSNv8h+bVqaLeyInUV+Cd2TcVyyDRkOgVm44vClqW
-	 0t3onPm0wCu2WhymrRTuo0wLYC/AiP24vlmgrplAC3oQmK9mlnFSiC01WHL25xaops
-	 bkkhmdFC4zLE8Kt5qWQzmUVX7HZxDuBjsY7utt6s=
+	b=vFneJJ/rAT/C/Vcr5c35A8E8gsafnLlBtAcRT9pwVctgIq0yddhGE6kc0N8ccUak+
+	 C2eCOj2qQDgmC0nn/vrrqH58xY6to1dgn/kq1XhoRTBTCwnRkh7k4sGskE4Ff1sXdt
+	 HTaUfyeExO6t153QHx587j41vwB7j/8HdokcwtBU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.18 436/986] can: isotp: always start the rx timeout in ISOTP_WAIT_DATA state
-Date: Wed, 16 Dec 2026 15:44:55 +0100
-Message-ID: <20261216145339.562186739@linuxfoundation.org>
+Subject: [PATCH 6.18 437/986] can: raw: use a private mutex instead of lock_sock()
+Date: Wed, 16 Dec 2026 15:44:56 +0100
+Message-ID: <20261216145339.583614568@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,129 +69,208 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit 4b558c0ccb62637788d5b643a17eba5757ce1ba5 upstream.
+commit f7c5b6e1968449bf4c9ca7f25b1d70b385c313e3 upstream.
 
-The rx timeout is only started at the end of isotp_send_fc() and for
-consecutive frames inside a block in isotp_rcv_cf(). So so->rx.state
-can stay in ISOTP_WAIT_DATA without a running rx timeout:
+raw_notify() takes lock_sock() of the sockets that are bound to a
+vanishing CAN device while holding RTNL. Any path that holds the socket
+lock while accessing user space can therefore block RTNL. Since
+commit 43c973a0887d ("can: raw, isotp: copy socket options outside of
+lock_sock()") the CAN_RAW specific socket options copy their values
+outside of the socket lock, but the generic SOL_SOCKET options in
+sk_setsockopt() and sk_getsockopt() still access user space under
+sockopt_lock_sock(), e.g. for SO_ATTACH_FILTER, SO_LINGER or SO_TXTIME.
+A stalled copy, e.g. on a FUSE backed mapping, then blocks raw_notify()
+and RTNL on the unregistration or namespace change of the bound CAN
+device.
 
-- isotp_send_fc() returns early, when it can not allocate the skb or
-  does not find the CAN device anymore
-- isotp_rcv_ff() does not send a flow control frame in listen mode
-- isotp_rcv_cf() has stopped the rx timeout and does not restart it at
-  the end of a block, when the flow control frame is not sent
-- isotp_rcv_cf() has stopped the rx timeout before it drops a
-  consecutive frame with an invalid length (reported by Sashiko)
+CAN_RAW only uses lock_sock() to serialize its own state: the binding,
+the filters and the CAN_RAW socket options. It does not use the socket
+backlog, as raw_rcv() queues the frames directly to the socket.
 
-On a bound socket the next first frame or single frame resets the
-state. But when the CAN device has been removed, no further CAN frame
-is received and so->rx.state remains in ISOTP_WAIT_DATA. isotp_bind()
-then rejects a new binding with -EAGAIN until the socket is closed.
+Replace lock_sock() with the mutex conf_lock in struct raw_sock. The
+generic socket options do not take this mutex, so they can not block
+raw_notify() anymore. No user space access happens while the mutex is
+held. The memory allocations for the CAN receivers in can_rx_register()
+are still done under the mutex, as they have been under lock_sock()
+before.
 
-Start the rx timeout in isotp_rcv_ff() and isotp_rcv_cf() whenever the
-reception continues in ISOTP_WAIT_DATA state, before a flow control
-frame is sent. isotp_send_fc() restarts the rx timeout as before. All
-this runs under so->rx_lock, so the order of the rx timeout start and
-the transmission of the flow control frame does not matter.
+Sashiko suggested to hold not only the filter copy in raw_getsockopt()
+under the new conf_lock mutex but to also protect ro->raw_vcid_opts.
+This change will be addressed in a follow-up patch as it goes beyond a
+simple lock replacement intended for stable.
 
-In listen mode a first frame that is not followed by consecutive
-frames now leads to ETIMEDOUT, like a missing consecutive frame inside
-a block already does. So a listening socket reports a missing
-consecutive frame consistently, independent of its position in the
-PDU.
-
-Check the length of a consecutive frame first in isotp_rcv_cf(), so
-that an invalid frame is dropped without stopping the rx timeout. An
-invalid frame also no longer updates the timestamp for
-CAN_ISOTP_FORCE_RXSTMIN.
-
-Fixes: e057dd3fc20f ("can: add ISO 15765-2:2016 transport protocol")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-can/179504035916.3136.12986898667697830880@kernel.org/
+Fixes: c18ce101f2e4 ("[CAN]: Add raw protocol")
+Cc: stable@vger.kernel.org # depends on "can: raw, isotp: copy socket options outside of lock_sock()"
+Tested-by: Oliver Hartkopp <socketcan@hartkopp.net>
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-6-f6b84f5257b1@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-3-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/can/isotp.c |   37 +++++++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ net/can/raw.c |   41 ++++++++++++++++++++++-------------------
+ 1 file changed, 22 insertions(+), 19 deletions(-)
 
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -629,6 +629,10 @@ static int isotp_rcv_ff(struct sock *sk,
- 	so->rx.sn = 1;
- 	WRITE_ONCE(so->rx.state, ISOTP_WAIT_DATA);
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -103,6 +103,7 @@ struct raw_sock {
+ 	struct can_filter dfilter; /* default/single filter */
+ 	struct can_filter *filter; /* pointer to filter(s) */
+ 	struct uniqframe __percpu *uniq;
++	struct mutex conf_lock; /* protects bind, filters and setsockopt */
+ };
  
-+	/* start rx timeout, isotp_send_fc() restarts it */
-+	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
-+		      HRTIMER_MODE_REL_SOFT);
-+
- 	/* no creation of flow control frames */
- 	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
- 		return 0;
-@@ -645,6 +649,17 @@ static int isotp_rcv_cf(struct sock *sk,
- 	struct sk_buff *nskb;
- 	int i;
+ static LIST_HEAD(raw_notifier_list);
+@@ -315,7 +316,7 @@ static void raw_notify(struct raw_sock *
  
-+	/* CFs are never longer than the FF */
-+	if (cf->len > so->rx.ll_dl)
-+		return 1;
-+
-+	/* CFs have usually the LL_DL length */
-+	if (cf->len < so->rx.ll_dl) {
-+		/* this is only allowed for the last CF */
-+		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
-+			return 1;
-+	}
-+
- 	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
- 		return 0;
+ 	/* Lockless fast path, ro->bind_dev covers a concurrent bind().
+ 	 * Read it before ro->dev, pairs with smp_store_release() in
+-	 * raw_bind(). A stale ro->bind_dev only costs a lock_sock().
++	 * raw_bind(). A stale ro->bind_dev only costs a mutex_lock().
+ 	 */
+ 	bind_dev = smp_load_acquire(&ro->bind_dev);
+ 	if (READ_ONCE(ro->dev) != dev &&
+@@ -324,9 +325,9 @@ static void raw_notify(struct raw_sock *
  
-@@ -657,6 +672,7 @@ static int isotp_rcv_cf(struct sock *sk,
- 		so->lastrxcf_tstamp = skb->tstamp;
+ 	switch (msg) {
+ 	case NETDEV_UNREGISTER:
+-		lock_sock(sk);
++		mutex_lock(&ro->conf_lock);
+ 		if (ro->dev != dev) {
+-			release_sock(sk);
++			mutex_unlock(&ro->conf_lock);
+ 			break;
+ 		}
+ 
+@@ -347,7 +348,7 @@ static void raw_notify(struct raw_sock *
+ 		sk->sk_err = ENODEV;
+ 		if (!sock_flag(sk, SOCK_DEAD))
+ 			sk_error_report(sk);
+-		release_sock(sk);
++		mutex_unlock(&ro->conf_lock);
+ 		break;
+ 
+ 	case NETDEV_DOWN:
+@@ -397,6 +398,7 @@ static int raw_init(struct sock *sk)
+ 	ro->ifindex          = 0;
+ 	ro->dev              = NULL;
+ 	ro->bind_dev         = NULL;
++	mutex_init(&ro->conf_lock);
+ 
+ 	/* set default filter to single entry dfilter */
+ 	ro->dfilter.can_id   = 0;
+@@ -447,7 +449,7 @@ static int raw_release(struct socket *so
+ 	list_del(&ro->notifier);
+ 	spin_unlock(&raw_notifier_lock);
+ 
+-	lock_sock(sk);
++	mutex_lock(&ro->conf_lock);
+ 
+ 	/* remove current filters & unregister
+ 	 * the tracked reference ro->dev keeps the device's receive lists
+@@ -470,11 +472,11 @@ static int raw_release(struct socket *so
+ 	ro->dev = NULL;
+ 	ro->count = 0;
+ 
++	mutex_unlock(&ro->conf_lock);
++
+ 	sock_orphan(sk);
+ 	sock->sk = NULL;
+ 
+-	release_sock(sk);
+-
+ 	sock_prot_inuse_add(net, sk->sk_prot, -1);
+ 	sock_put(sk);
+ 
+@@ -496,8 +498,8 @@ static int raw_bind(struct socket *sock,
+ 	if (addr->can_family != AF_CAN)
+ 		return -EINVAL;
+ 
+-	/* lock_sock() serializes the binding with raw_notify() */
+-	lock_sock(sk);
++	/* ro->conf_lock serializes the binding with raw_notify() */
++	mutex_lock(&ro->conf_lock);
+ 
+ 	if (ro->bound && addr->can_ifindex == ro->ifindex)
+ 		goto out;
+@@ -577,7 +579,7 @@ out:
+ 			sk_error_report(sk);
  	}
  
-+	/* stop the rx timeout only for valid CFs (checked above) */
- 	hrtimer_cancel(&so->rxtimer);
+-	release_sock(sk);
++	mutex_unlock(&ro->conf_lock);
  
- 	/* isotp_rx_timer_handler() may have raced us for so->rx.state
-@@ -665,17 +681,6 @@ static int isotp_rcv_cf(struct sock *sk,
- 	if (READ_ONCE(so->rx.state) != ISOTP_WAIT_DATA)
- 		return 1;
+ 	return err;
+ }
+@@ -617,7 +619,7 @@ static int raw_setsockopt_locked(struct
+ 		 *
+ 		 * The reg_state check is only a shortcut: On a concurrent
+ 		 * unregistration or namespace change raw_notify() waits for
+-		 * lock_sock() and removes the filters set here.
++		 * ro->conf_lock and removes the filters set here.
+ 		 */
+ 		dev = ro->dev;
+ 		if (ro->bound && dev &&
+@@ -726,6 +728,7 @@ static int raw_setsockopt(struct socket
+ 			  sockptr_t optval, unsigned int optlen)
+ {
+ 	struct sock *sk = sock->sk;
++	struct raw_sock *ro = raw_sk(sk);
+ 	struct can_filter *filter = NULL;  /* dyn. alloc'ed filters */
+ 	struct can_filter sfilter;         /* single filter */
+ 	union {
+@@ -740,9 +743,9 @@ static int raw_setsockopt(struct socket
+ 	if (level != SOL_CAN_RAW)
+ 		return -EINVAL;
  
--	/* CFs are never longer than the FF */
--	if (cf->len > so->rx.ll_dl)
--		return 1;
--
--	/* CFs have usually the LL_DL length */
--	if (cf->len < so->rx.ll_dl) {
--		/* this is only allowed for the last CF */
--		if (so->rx.len - so->rx.idx > so->rx.ll_dl - ae - N_PCI_SZ)
--			return 1;
--	}
--
- 	if ((cf->data[ae] & 0x0F) != so->rx.sn) {
- 		/* wrong sn detected - report 'illegal byte sequence' */
- 		sk->sk_err = EILSEQ;
-@@ -721,13 +726,13 @@ static int isotp_rcv_cf(struct sock *sk,
- 		return 0;
+-	/* Copy the option values from user space before lock_sock(), so a
+-	 * stalled copy can not block raw_notify() waiting for lock_sock()
+-	 * under RTNL.
++	/* Copy the option values from user space before taking ro->conf_lock,
++	 * so a stalled copy can not block raw_notify() waiting for
++	 * ro->conf_lock under RTNL.
+ 	 */
+ 	switch (optname) {
+ 	case CAN_RAW_FILTER:
+@@ -794,11 +797,11 @@ static int raw_setsockopt(struct socket
+ 			return -EFAULT;
  	}
  
-+	/* start rx timeout, isotp_send_fc() restarts it */
-+	hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
-+		      HRTIMER_MODE_REL_SOFT);
-+
- 	/* perform blocksize handling, if enabled */
--	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs) {
--		/* start rx timeout watchdog */
--		hrtimer_start(&so->rxtimer, ktime_set(ISOTP_FC_TIMEOUT, 0),
--			      HRTIMER_MODE_REL_SOFT);
-+	if (!so->rxfc.bs || ++so->rx.bs < so->rxfc.bs)
- 		return 0;
--	}
+-	lock_sock(sk);
++	mutex_lock(&ro->conf_lock);
  
- 	/* no creation of flow control frames */
- 	if (so->opt.flags & CAN_ISOTP_LISTEN_MODE)
+ 	err = raw_setsockopt_locked(sock, optname, &val, filter, count);
+ 
+-	release_sock(sk);
++	mutex_unlock(&ro->conf_lock);
+ 
+ 	/* on error free the filters allocated for CAN_RAW_FILTER above */
+ 	if (err && count > 1)
+@@ -829,7 +832,7 @@ static int raw_getsockopt(struct socket
+ 		int fsize = 0;
+ 		int err = 0;
+ 
+-		lock_sock(sk);
++		mutex_lock(&ro->conf_lock);
+ 		if (ro->count > 0) {
+ 			fsize = ro->count * sizeof(struct can_filter);
+ 
+@@ -840,7 +843,7 @@ static int raw_getsockopt(struct socket
+ 			} else {
+ 				if (len > fsize)
+ 					len = fsize;
+-				/* copy to user space after release_sock() */
++				/* copy to user space after mutex_unlock() */
+ 				filter = kmemdup(ro->filter, len, GFP_KERNEL);
+ 				if (!filter)
+ 					err = -ENOMEM;
+@@ -848,7 +851,7 @@ static int raw_getsockopt(struct socket
+ 		} else {
+ 			len = 0;
+ 		}
+-		release_sock(sk);
++		mutex_unlock(&ro->conf_lock);
+ 
+ 		if (err == -ERANGE) {
+ 			if (put_user(fsize, optlen))
 
 
