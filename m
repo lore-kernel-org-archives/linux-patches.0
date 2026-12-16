@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444318;
-	b=jY6sXxy/uW0fKS6/2f6FiSeLFOkKxFV5rQMK6zDHTc7SJPezix9kiVRzaMGXajF8gCkN
-	 naaZrFu1KxUA+DlHcPjMCGbr7D6BQyCJrY/Mo+geBeyhxD0U3DwrFbPgpW6BRabORdBwP
-	 5UewS5kw9SOdMUGKwKBFtdTEZrtscipMWMhtUNisrLW49KU0SD0a7Kpd9IoBKw9NsbOZL
-	 v0W/MPCJu/Vog5bsbFkAWHWmbRe63j8ypNAtIast57pOcFrmGbUhB3PKrTw9GX4VRZra0
-	 u156LQiuqh5e0koVjEyoL/kxx53x6D5m0V55XOOidVNSWqhaU9RsgpOvxbB8Mq1LnyA==
+	t=1797444321;
+	b=B7J7krdeNN8Q9ReTnhCdh8IqRvTHeqkE0eWbTggFkp8OVM1q7iTvXPIy0ZLUSBqe66X0
+	 26yuYo7IcAgbSamqbJRKVN6PYzAb3M16MWGpLqTtTdCni3bgKfF6ebDnRYN7BMGsIoAYZ
+	 PPy0TbOSpVmLvpJY4rLtT8i2xcrTpwA69ZEhpu/teg1E37n1eg9jSOXC4qEf1q78xfiQz
+	 vnvvj3KrIYF4qaTGoIJnTE4xr2CXg342LRFtSgcF3mvE8J08XkbZtt6adkpfnI+TM70od
+	 KCyMwnL2wRB4jbkUEytCqRTJYbBkr2mnZmpUuzukBuAyufMzfrTw5vHXH5QDXRO2JdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YNw5PPM4cMnSG/h4GiUoJoXM2Q8Lnzq7WzrSkwvh7KE=;
-	b=jEWLNpJOUqip5a6gZVVFL77tEUKNRWPTmWhNkRHH+rIgYI9y1G1oh0dF06BAqIMKqHlc
-	 mTGzOdFB2aRFfRh/V2cmB0Zrnmm2pnP5HwAq7HIMViZTIJnj/RymmhaBBykaM7wRlB+KH
-	 y+Uh6xGnWZrCpo5y66OLFfaC6uGVWLV7gMQwGKXo/IDnMSSt4NXN4uL4JaZh9X+8Rg1O4
-	 o52DxASDN5lSx08NT7RJEpAI6NEpfozVT443Arssh1h8vd3viuIj9rjRFJxwYZDb7wN65
-	 m500d7Ob54M1DKCAGRLG4cgwknqu4S4Q6ItNPFgxh62uTyu4/pgLAROjBPWdDDAa/0Q==
+	bh=FU74XcNKIfjIC8G29uUCgX0n16TGIfX5dQNrWtwgNTk=;
+	b=fmeHdzUsazJ+cJJzAvln/ckTV+i9U+n5lxRtJjhm9by/baXW0XKJ5ylb6ICie88AzDZw
+	 l/WIY5lNPDEb0Uew3a4kDEeh5YZYWg8pidk3t+cksjJj1h2XiZHbNGwbYpUx/2wJz1iZq
+	 dtTaWerBG9aU1y8NUpktNXyXJgik00sMcUP9yL2Y2vKUtx4am2CvTolnVScGw6aHH96ec
+	 03xSx9NX6IXRa4ipzLARBSIknte6s17GepRp2GxAZ+y0curODS1hVmpF3EW1Lo7t4P2CP
+	 5xP8eBXEkNSgKjENXuV1N4wgNwC/gvGAfCjfv1370/Sc7acVOXWVVDcyrp1eZTO9m6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWz6bOBH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S6eLWGGP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5221E606A6B5;
-	Wed, 16 Dec 2026 18:05:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DED606A699;
+	Wed, 16 Dec 2026 18:05:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWz6bOBH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4EA21F00936;
-	Wed, 16 Dec 2026 18:05:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S6eLWGGP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A43C1F00936;
+	Wed, 16 Dec 2026 18:05:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444318;
-	bh=YNw5PPM4cMnSG/h4GiUoJoXM2Q8Lnzq7WzrSkwvh7KE=;
+	s=korg; t=1797444320;
+	bh=FU74XcNKIfjIC8G29uUCgX0n16TGIfX5dQNrWtwgNTk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eWz6bOBH5EEN16DG1IXRF3/yZZoa5Mnx/8r4qTV9JpM9iN8KRo18WhSTb0AJcUheE
-	 ogFcX6c7OWkVyf6S3PunMXumMajP0wCZ0RBQ7yHwigSo8+krtsp0PwET/HYTVO5WUA
-	 4JT7M227Dh5bw8ZjLPVFsd3MvRbDDkbq/e9ayt0Q=
+	b=S6eLWGGPkxPvcChT866gqc0fV4BNi6uZ5/QwP3EKJuxE0jQFllx5fcmIFiDcM738m
+	 SbeCjnTkUJuAU279kbZBb9lS1wZo59+tB/RumiH9fh5wa9BZPwVxBS4gckrNLEtu0T
+	 d4q/1FN2DpM23LVUbv79H84LF2rqr302EFGvAIF8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Vega <vega@nebusec.ai>,
-	Zhiling Zou <zhilinz@nebusec.ai>,
+	Zihan Xi <zihanx@nebusec.ai>,
 	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 069/540] xfrm: ipcomp: account full fragment pages in truesize
-Date: Wed, 16 Dec 2026 15:45:26 +0100
-Message-ID: <20261216145248.030720729@linuxfoundation.org>
+Subject: [PATCH 6.1 070/540] xfrm: espintcp: select receive path by skb protocol
+Date: Wed, 16 Dec 2026 15:45:27 +0100
+Message-ID: <20261216145248.055055591@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,47 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+From: Zihan Xi <zihanx@nebusec.ai>
 
-[ Upstream commit 66a8ea84d849423c832910f3be3cabe1f2dd0d56 ]
+[ Upstream commit 2803867cf3defa294710088a4663b434e12b5e93 ]
 
-ipcomp_post_acomp() allocates order-0 pages for decompressed skb
-fragments, but on input charges truesize by the decompressed byte count.
-When the output ends partway through a page, the unused tail of its final
-page is not accounted to the receiving socket. Repeated IPComp packets
-can therefore retain more memory than the socket receive-memory limits
-charge.
+An IPv6 socket can accept an IPv4 connection through a v4-mapped
+address. Such a socket still receives IPv4 skbs, but espintcp selected
+the XFRM receive path from the socket family.
 
-Round the decompressed length up to page size when charging input skb
-truesize, matching the pages attached to the skb. Leave output accounting
-unchanged.
+Use the skb protocol when selecting the receive path so IPv4 packets are
+not passed to the IPv6 XFRM parser.
 
-Fixes: 7d7e5a60c62e ("ipsec: ipcomp - Decompress into frags if necessary")
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
 Cc: stable@vger.kernel.org
 Reported-by: Vega <vega@nebusec.ai>
-Link: https://bugtracker.nebusec.ai/f/13830
-Assisted-by: LLM
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
 Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Replaced the single PAGE_ALIGN(dlen) charge in ipcomp_post_acomp() with a PAGE_SIZE charge per fragment in ipcomp_decompress(). ]
+[ sashal: Adjusted context for the existing ipv6_stub->xfrm6_rcv_encap() call. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_ipcomp.c | 2 +-
+ net/xfrm/espintcp.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_ipcomp.c b/net/xfrm/xfrm_ipcomp.c
-index 7471f22a08ad2..2e09674cd0e6f 100644
---- a/net/xfrm/xfrm_ipcomp.c
-+++ b/net/xfrm/xfrm_ipcomp.c
-@@ -84,7 +84,7 @@ static int ipcomp_decompress(struct xfrm_state *x, struct sk_buff *skb)
- 		skb_frag_size_set(frag, len);
- 		memcpy(skb_frag_address(frag), scratch, len);
- 
--		skb->truesize += len;
-+		skb->truesize += PAGE_SIZE;
- 		skb->data_len += len;
- 		skb->len += len;
- 
+diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
+index d8c3d3d6be7f6..5cefcf6441c63 100644
+--- a/net/xfrm/espintcp.c
++++ b/net/xfrm/espintcp.c
+@@ -49,7 +49,7 @@ static void handle_esp(struct sk_buff *skb, struct sock *sk)
+ 	}
+ 	local_bh_disable();
+ #if IS_ENABLED(CONFIG_IPV6)
+-	if (sk->sk_family == AF_INET6)
++	if (skb->protocol == htons(ETH_P_IPV6))
+ 		ipv6_stub->xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+ 	else
+ #endif
 -- 
 2.53.0
 
