@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432980;
-	b=rmaFQembNTak74bhgZ9Fm46NOqFOByKRVHaL6j7NEhoc3fjuG8JoTVaYbqU8Pf872fFV
-	 C5z3lcvzynPXFzI9KlxNhaNWctqYr1eB6RAWzxsOC9HSHOCZrIYVm60DWJ/gU88UD1tOZ
-	 vnk0DQ4xW/Kdd86t6HBncTPkYmTUdJ1nw32XnA2u6PYaGB/N5dmlAhQr7ZFzOOriVijzM
-	 aTYE0mxWhAZpEZiJTaOgHC9/rbyAYb6k2zfDrUMy6uH0E1bOCY/g+Yav+fuZ9HPJZ6rh3
-	 h3uBFRBvm8PJu1lqd41uqap5ZWn/AA33E98Q4TL9YvTcvsW4vqxzelNbzBWZNfAzuKw==
+	t=1797432983;
+	b=LR4a64SoiQoNk+z0EM61QzCblyanXT3w0o9dF1nfPd/doqCrszgqYQQauPZYDA7T2knB
+	 t0i55P2xB6xp1cbo4V9IHWzXrlI6UbiUZ67J3zJRBhLU1yZBK/r+xMmelOGZbKfdTurUC
+	 buK7QXA7E3EUYdgTi6lfoon2ZOSmez46EBReJTC9wSTBNc3VomL44la/d7DHuICC2cdhU
+	 DBYLGO6dCQiZGrHGBKv33rvgb3BY+AJ1tBM93/DT32OAgO8r6jtgUhngXXiq9WyiaUgPq
+	 yal+cl3qDvQyT8BBDQ1U0v2m1vokM/ItyvE/cd1qDuHGXFDdKNo+FcJ+/5vjHNOn3QA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432983;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TIYpSL8/3oLQn6O/83+e2tVJozNI49SCviEdSPecJ3s=;
-	b=WNaquaI864u8BY4AvNwctN6QrJtb/FUiJAFlgt+2i2W0ygAShkjaDHIp9RiSliG6roe5
-	 9TKaUiQA2dtE5gYfUWWYTtz9mp69QA97VmihNn+eWMWFMFvhVF8f/Vg0gln2rSgZ8v64e
-	 oe5Ux982Jq8lhIYC5dBjrdiDLOhDDMi0yDfncfQBfzvQBw5c+DMH2GN5Qwb2tTwQdt7T6
-	 uchCHQPAq5ONs32vy9sHZpuR/t1tgOfl1p/liTpBjZFDsPCE7d8K+u77OpeiJQvtsv5zJ
-	 TJ0dPEV23yXnkfTirUO1ybVPb6rDoGoBhSFEPwPL2Y1snk9AglQdGgK6T5yAM6nmrCw==
+	bh=ewPyndZUOI2uryacsRqXIsnoKs1FzCBBpIbIvHZssWs=;
+	b=kazqXXgo88HHvuq0jr+gu80OCueONtn3qmgasTdBnpuszgNtBH/ZdloS9joJaUgZXsHk
+	 Nq/BaLcEx4tqgZKwsI2jDvN5SXtN3Wmn216XI/RLQdI5ZvI4fdMXWwolpSLxpZXXBBxY6
+	 tZKSpD16wZWVa+eE0i650po49JtnPq2KTzl0vTn5YHAOvis0uyweEvQSj7fZipGSqh4Uy
+	 K04NM04hUGBWGBgXf8WB+wKMr65QL7+NHTpiW+TDelusdwUOqqNJBKI4tFMOzS8gCoZBo
+	 Nv6iHXJhI5fBc5r/BIngdtERpTDEMHS4XLD31OKyfaHUmGJS9g67l/tBrlhKukfvTIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="U/9FkLoo";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JXGX3B0Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525A0606A324;
-	Wed, 16 Dec 2026 14:56:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5D9606A31D;
+	Wed, 16 Dec 2026 14:56:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U/9FkLoo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5B4D1F00936;
-	Wed, 16 Dec 2026 14:56:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JXGX3B0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93F251F00936;
+	Wed, 16 Dec 2026 14:56:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432980;
-	bh=TIYpSL8/3oLQn6O/83+e2tVJozNI49SCviEdSPecJ3s=;
+	s=korg; t=1797432983;
+	bh=ewPyndZUOI2uryacsRqXIsnoKs1FzCBBpIbIvHZssWs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U/9FkLootwQphub05U5xNw3CSW3hjME3roeqReAoRC6glN2W9rq0d4gEYg5KJ+R1z
-	 u8UeZI1rT2sY8ftv1NNytIjaMG0wLHJu8rXN+Zr1kQGpK/6FW84GnB4glBSLB2xAzV
-	 BiEQ71h+/AQVJRtAdd7APyKeUE3Xk7nDoH+AHhss=
+	b=JXGX3B0ZEt7QUgok3uTBPahZawsBQduvDBQd33W92VnWlY0/MVNglp/diDL0AEITL
+	 XUiL1Od2mw1aE+qhHjx0BnxjZHqENidKfO9ZMnMNOSdEcNVRHLf0JA1WxHMCv01o1W
+	 UW53oBkctaw740h1yoKuG4g6yVawxsdggLgYCqbU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Jon Hunter <jonathanh@nvidia.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0043/1124] xhci: check for halted host before accessing virt devices in xhci_check_args()
-Date: Wed, 16 Dec 2026 15:36:24 +0100
-Message-ID: <20261216145343.764901658@linuxfoundation.org>
+Subject: [PATCH 7.3 0044/1124] usb: xhci: tegra: Fix missing semi-colon
+Date: Wed, 16 Dec 2026 15:36:25 +0100
+Message-ID: <20261216145343.787249747@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,81 +68,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Jon Hunter <jonathanh@nvidia.com>
 
-[ Upstream commit 7d692f99a9e918867c6d8b273608ef426fd715c2 ]
+[ Upstream commit 972454cf4ecb645ab411c15d3e9809cd72877065 ]
 
-xhci_resume() may halt and reset xHC. It then frees all virt devices
-without holding xhci->lock, before the host is reinitialized and
-started again.
+Commit 6d45e9556d4a ("usb: xhci: standardize multi bit-field macros")
+updated the Tegra XHCI driver replacing the HC_LENGTH() macro with the
+FIELD_GET() macro, but in doing so dropped the trailing semi-colon. This
+still compiled because the comma operator joined the assignment with the
+following polling expression. Replace the comma with a semicolon to make
+them separate statements.
 
-xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
-for a halted host after it has dereferenced the virt device.
-
-If an URB is submitted while the virt devices are freed, this can lead
-to a NULL pointer dereference, or a use-after-free of a virt device
-whose rings and contexts were already freed.
-
-This is possible during runtime resume. Userspace can allow a device
-opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
-still submit URBs to it.
-
-Check for a halted host first in xhci_check_args(). XHCI_STATE_HALTED is
-set under xhci->lock by xhci_halt() before the virt devices are freed,
-and cleared only when xhci_start() starts the host again.
-
-Fixes: 203a86613fb3 ("xhci: Avoid NULL pointer deref when host dies.")
+Fixes: 6d45e9556d4a ("usb: xhci: standardize multi bit-field macros")
+Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-3-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20261127121755.281420-8-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/usb/host/xhci-tegra.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index c5000b82b1078..74b2626cad1f8 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1514,6 +1514,14 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
- 	}
+diff --git a/drivers/usb/host/xhci-tegra.c b/drivers/usb/host/xhci-tegra.c
+index 6f235d1e117e8..f1cc719088a78 100644
+--- a/drivers/usb/host/xhci-tegra.c
++++ b/drivers/usb/host/xhci-tegra.c
+@@ -994,7 +994,7 @@ static int tegra_xusb_wait_for_falcon(struct tegra_xusb *tegra)
+ 	u32 value;
  
- 	xhci = hcd_to_xhci(hcd);
-+
-+	/*
-+	 * Check halted before touching virt devices. Resume halts the host and
-+	 * frees all virt devices without xhci->lock if it needs to be reset.
-+	 */
-+	if (xhci->xhc_state & XHCI_STATE_HALTED)
-+		return -ENODEV;
-+
- 	if (check_virt_dev) {
- 		if (!udev->slot_id || !xhci->devs[udev->slot_id]) {
- 			xhci_dbg(xhci, "xHCI %s called with unaddressed device\n",
-@@ -1529,9 +1537,6 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
- 		}
- 	}
+ 	cap_regs = tegra->regs;
+-	op_regs = tegra->regs + FIELD_GET(HC_LENGTH, readl(&cap_regs->hc_capbase)),
++	op_regs = tegra->regs + FIELD_GET(HC_LENGTH, readl(&cap_regs->hc_capbase));
  
--	if (xhci->xhc_state & XHCI_STATE_HALTED)
--		return -ENODEV;
--
- 	return 1;
- }
- 
-@@ -4127,7 +4132,14 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
- 	if (ret <= 0 && ret != -ENODEV)
- 		return;
- 
-+	/* Halted host returns -ENODEV before virt device is checked */
-+	if (!udev->slot_id || !xhci->devs[udev->slot_id])
-+		return;
-+
- 	virt_dev = xhci->devs[udev->slot_id];
-+	if (virt_dev->udev != udev)
-+		return;
-+
- 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
- 	trace_xhci_free_dev(slot_ctx);
+ 	ret = readl_poll_timeout(&op_regs->status, value, !(value & STS_CNR), 1000, 200000);
  
 -- 
 2.53.0
