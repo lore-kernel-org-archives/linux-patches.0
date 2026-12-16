@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433327;
-	b=MMUZZFFDMMNiX+bPz4Y/QK8Aytaj2/t0qYJwrdPpM1VNmSbR0rKT5m7sloq1kycI2gnZ
-	 s4DrcpuFiziZGvop13z8nJt/m0j5edxCdG5zWTPvWDGB8lzDjGkB48sFqv0lUATBHFJ19
-	 77ruVUgEIN+b1uRDoYp4DnIfPx3Yh6XewX8Odlw2jxhxdfLKav02RyGii3issJqyKbjn9
-	 q0UoVaVJc2pZNRrYH5q3Yku9vWphcDnnNKszB610G0yNvW0LHca1agnIG6nEEUN9SnYsi
-	 7trGF8ui+SrrNrmIuHRMAlAhO7rffSbaafFLYFKBnEYd8elS080OOp5KwFuieUsWeYg==
+	t=1797433330;
+	b=MPekti5LJWz8aSR93OzBCVpEF0INJYWvPVjb6CTaSE9PAymdmfkUm2PG2zEFKTj429uO
+	 Y7AnplcGA1lxYZ+KRqU6Wr/fwoh23NaNJ2A7O3RRTRwK+a/koSPX2OtuuWMEwRoEsClPj
+	 RBPT0rJpYbCg3M7Y/eTPwLx3KZvjJB5PndIhoLOnxzKTkDL5bwy7s80t9fANeqYuwXlch
+	 X8Byjn4wGGIC6s47zs0TRSYoReH2femsX3BwZhcBrbv13q+RTYr2R3eCwCguwEfUGPINm
+	 fb7mSpxEEvPACmii1iyzWDVcJAJyxgAchABlEO7gfURN15uFTHK5RpX0CNgvbxYjVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433327;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433330;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sISQS/EGP6Ucn0BBbpxIvCQ0xknqYgHMRMzOKBuxR0M=;
-	b=kYmVGViiKxoK5ukMnQOMEwm4rcAPOXujXCizgrFW6cjx2mphCOZWygjzSbZFN6ZM2+oC
-	 nGdbf2aQMn/qNxBdDUGXSXWuir6eMZzOcaIonYx8MDdFFr0b1fLIW672NIIsfhb6wszve
-	 YyIqtfkqOn9vPGQVPDblJyZeb9Jj0PNATPBJKlAW2Zv8IljNdJmV5cwZ0ek3uLEHUttXJ
-	 rqepxa452TC3yqNHZFKq28oWP2177ONBCzn7Tv0iZ5uf2zZMvUohSVzKE1eD2OSWD9WVk
-	 eM45urn57BFFe9eRLVIsV/9EPmHLXtBObi96ySoXQCjkNcGI9L8gRvhno4g5PSQNrFg==
+	bh=ubd5Q0XMbLGQZbOmGUqMskSuDAd27qivJSpfa4t4VJg=;
+	b=K5NNxgs+I/FZDzXAd8bXX71ySsTqyPmbaR3knzAiRpyYfr96bPLzhyu6rqdM0fQnFbvW
+	 Ya45HwkRNecyt0yqODVcIOZVPDHVRPQOkvlc/BFvt/IQezXInULCYcTsQ0h9+peRe/kK/
+	 FyEtwlhDzpvQLUkv7kwaYW8e7umChPZ1OwZZD2gDuePBxgFThGTg5dUZBPfr/N9p/eye6
+	 laXH8evlXGseHwWXsvDryS/lQgqCUU0+egFEi352iF4DsusW90qIYx7ElViYIqHYuzhPy
+	 NfPknFz3x9NC5jIbj3feRZQD9TiTK60dIaOV9KcBVxAUud4jo08SGsuqUQhiuvlYkPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuuwZg0l;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajAvUhIK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9C4606A333;
-	Wed, 16 Dec 2026 15:02:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FE7606A329;
+	Wed, 16 Dec 2026 15:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuuwZg0l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFA71F00936;
-	Wed, 16 Dec 2026 15:02:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajAvUhIK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEFD1F01565;
+	Wed, 16 Dec 2026 15:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433326;
-	bh=sISQS/EGP6Ucn0BBbpxIvCQ0xknqYgHMRMzOKBuxR0M=;
+	s=korg; t=1797433330;
+	bh=ubd5Q0XMbLGQZbOmGUqMskSuDAd27qivJSpfa4t4VJg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RuuwZg0laZRFQYl8tl+kJzZVthMLxvzdjiSucn5nGvoRuVqX3HzcDKx14RLuOcFpH
-	 9E+SceTjvh9Fs++tHJiLHu3rvcGzv8e3i6l2f8ykOPznB+ESMkBZCBMSVpSIQIvi6c
-	 OM6s+faXLGYuxZmdCeBSrqZlK+0IbQUNtPytisQs=
+	b=ajAvUhIKcOx1E6ibwj9D9sHbZyLn6HSfeEbFRFhkCleEeeFK0BSXu4+c7QQjVa5Q2
+	 SdbOy/BYQKVj3NS/yF7uIypYt0agy1s06Xecn+k4urIeZSUX6Bn8unuZBR7wBperE9
+	 25f3uYmpCeVUkZreOLNYjSzHiufMaRy7phZzLDYU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Kwonyong Lee (Null2Root)" <larips950@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0166/1124] perf: Fix use-after-free read of ctx->task in event_function_call()
-Date: Wed, 16 Dec 2026 15:38:27 +0100
-Message-ID: <20261216145346.722674554@linuxfoundation.org>
+Subject: [PATCH 7.3 0167/1124] btrfs: fix zeroing tail of copied inline extent when reflinking
+Date: Wed, 16 Dec 2026 15:38:28 +0100
+Message-ID: <20261216145346.745523313@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,115 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kwonyong Lee (Null2Root) <larips950@gmail.com>
+From: Filipe Manana <fdmanana@suse.com>
 
-[ Upstream commit 6f85bca6e8f038ddcd82e79e2b139e35a239446c ]
+[ Upstream commit 5e41512e1134e5695149e264951a79dcac958fd2 ]
 
-event_function_call() loads ctx->task without taking a reference and
-passes the pointer to task_function_call(), which reads task_cpu() of
-it on every round of its retry loop. remote_function() reads it once
-more from the IPI.
+When the fs block size is smaller than the page size or we are using large
+folios, we are zeroing the tail part of a block in the wrong range of the
+folio because we are not taking into account that the folio can contain
+multiple blocks. That is, we are ignoring the offset in the folio for
+the end offset of the inline extent's data.
 
-ctx::mutex, which the callers hold, does not keep that task around.
-perf_event_context_sched_out() hands a context to the next task without
-taking ctx::mutex when the two contexts are clones of each other. The
-task that was loaded then owns the other context, so it can exit, be
-reaped and have its task_struct freed while event_function_call() is
-still using the pointer. The reload of ctx->task under ctx::lock has
-the same problem once the lock is dropped for the "goto again".
+Fix this by computing the correct folio offset.
 
-event_function_call() has used ctx->task this way since it was added,
-and the open-coded loops it replaced did the same.
-
-KASAN reports the stale read:
-
-  BUG: KASAN: slab-use-after-free in event_function_call+0x32f/0x3a0
-  Read of size 4 at addr ffff888103340014 by task poc/62
-
-A second report for the same object comes from remote_function().
-
-The context holds a reference on ctx->task and the pointer only changes
-under ctx::lock. Take a reference under that lock, for the initial load
-as well as for the reload, and drop it after task_function_call().
-
-The problem was found by LLM-based code review and confirmed with a
-KASAN reproducer. Tested with that reproducer on KASAN and on KASAN +
-PROVE_LOCKING kernels: the reports are gone and lockdep stays quiet.
-
-[peterz: cleanup patch]
-Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
-Signed-off-by: Kwonyong Lee (Null2Root) <larips950@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261208152038.GT2883950@noisy.programming.kicks-ass.net
+Link: https://sashiko.dev/#/bug/linux-7e417e9c-465a-41aa-884e-d1c65fc614cb
+Fixes: 3115deb381e9 ("btrfs: reflink: make copy_inline_to_page() to be subpage compatible")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 44 ++++++++++++++++++++++++--------------------
- 1 file changed, 24 insertions(+), 20 deletions(-)
+ fs/btrfs/reflink.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 91566db65000b..327066e931f5d 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -334,6 +334,7 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
- 		.func = func,
- 		.data = data,
- 	};
-+	int ret;
- 
- 	if (!event->parent) {
- 		/*
-@@ -353,28 +354,31 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
- 		return;
- 
- again:
--	if (!task_function_call(task, event_function, &efs))
--		return;
-+	scoped_guard (irq) {
-+		cpuctx = this_cpu_ptr(&perf_cpu_context);
-+		guard(perf_ctx_lock)(cpuctx, ctx);
-+		/*
-+		 * Reload the task pointer, it might have been changed by
-+		 * a concurrent perf_event_context_sched_out().
-+		 */
-+		task = ctx->task;
-+		if (task == TASK_TOMBSTONE)
-+			return;
-+		if (ctx->is_active) {
-+			/*
-+			 * event_function() will double-check/validate
-+			 * the task <-> ctx relation.
-+			 */
-+			get_task_struct(task);
-+			break;
-+		}
-+		return func(event, NULL, ctx, data);
+diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
+index d2567ee6e5fa3..c15ee56a53056 100644
+--- a/fs/btrfs/reflink.c
++++ b/fs/btrfs/reflink.c
+@@ -150,8 +150,12 @@ static int copy_inline_to_page(struct btrfs_inode *inode,
+ 	 *
+ 	 * So what's in the range [500, 4095] corresponds to zeroes.
+ 	 */
+-	if (datal < block_size)
+-		folio_zero_range(folio, datal, block_size - datal);
++	if (datal < block_size) {
++		const size_t foffset = offset_in_folio(folio, file_offset) + datal;
++		const size_t zero_len = round_up(foffset, block_size) - foffset;
++
++		folio_zero_range(folio, foffset, zero_len);
 +	}
  
--	local_irq_disable();
--	cpuctx = this_cpu_ptr(&perf_cpu_context);
--	perf_ctx_lock(cpuctx, ctx);
--	/*
--	 * Reload the task pointer, it might have been changed by
--	 * a concurrent perf_event_context_sched_out().
--	 */
--	task = ctx->task;
--	if (task == TASK_TOMBSTONE)
--		goto unlock;
--	if (ctx->is_active) {
--		perf_ctx_unlock(cpuctx, ctx);
--		local_irq_enable();
-+	ret = task_function_call(task, event_function, &efs);
-+	put_task_struct(task);
-+	if (ret)
- 		goto again;
--	}
--	func(event, NULL, ctx, data);
--unlock:
--	perf_ctx_unlock(cpuctx, ctx);
--	local_irq_enable();
- }
- 
- /*
+ 	btrfs_folio_set_uptodate(fs_info, folio, file_offset, block_size);
+ 	btrfs_folio_set_dirty(fs_info, folio, file_offset, block_size);
 -- 
 2.53.0
 
