@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444982;
-	b=iyDeSiTA+SGWnC1VVFyoL2DrgIQgjNAqDQBt+XHNa2XVe00Wac4OHZeCc9PdTkZG1LmG
-	 z/pVUn0f8Nlw2TOtITHyY6cmD/9xu7VnU5sCVR4bgJdGZcCDUfpE5slrhyb5PJGeaOaBI
-	 vKMnctJ+VwaIpOO+bnoH6bRAcz8O9TBEII/3UZ7epo2TVUUvDcCDZZG11QecAiuLtrPnt
-	 s+Ri55UWQqhNzKAGFMSQ64i9VoOgmobfisD0fxjBPeaFGvU0/vB6IoPLT1EIAJnwrpaXm
-	 9zvEZvHaUoo/FH9nbctlBg/lFBeGIze2eXuxa41qlfGpmTxQGEHlbkTQldAlylaGezw==
+	t=1797444985;
+	b=Ym9oMeP8MzmGOIZe4v7OgtPwnx4++3aaLZSfiB9tU6dz2lhKzizKJ2WiL7otgi8tSiH4
+	 8hCjTU/DDH3ekw5zc8njN6qCeF3EGFNPVqGvLyQBqSB0ags6Ork5tFM2ObPrmjkZhRf+q
+	 7OHV6MDml9lIPMH3cdp1xDTPjFeUfdhnUB3rTvk+hmIJD/Qqle7LN2Pj26lnab4xE79qF
+	 idh92ocSYvo4KjgoyvPCiLm/l8sd2fjYncyPFRHKRxlLgpweJ7Bs0qzNya3iE1ESdpbgh
+	 5h1HHAJSq8Qvli99EtF/tSh1wvfSYIrGFrxbL3aeH1Tv7H42isfqMt7uWmVkYL7gFfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444982;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444985;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ouLs33ZFc2geny4bxq4m2bicvOf6KqKS2MRk9CH8Z/g=;
-	b=LJe9slD9VX4jOjoljqYQTqLdXbOIjjerN8Cb2a2nqOiCyVxWvzg4t1kETHKHtcx6XGSd
-	 qqqSwBBuGcPLO17q81P1JipbbEcjrzOZfvemWQKtTUTmsfQAk64hOVu2CDLvuN4kdsVRy
-	 qsGUt0I6VC9iLR2TU7Fzg7RR5dZNQSV+rdLFl1ViIz1vZs1LduwVZgRhg2PtuAFUx923K
-	 +pPsADXsRZi5FcWEXN6mcvc+oGl1deIMt8GqMjxnV98JFq/5sXMR+h/DkD53yNuH7UcWV
-	 pNM9XcxT+RxT3zfxEjRKJw9HmgOzt9zal0r1gw4Ro0XL9uhJVfqVBuE0G6qtn4eiMug==
+	bh=NpMTiJamBpTqdi7SvMf7cDJFN/7vwd7Oc1e+66qvEG8=;
+	b=iZBWI95c2KHLDn3o2DauETu7AQBx6gvgTKjV0yJHkgisfFF2heOsWcrAReV5zrpqGnxG
+	 PhrcCChIhZCgSSurH2E5M6RMGBFAacW3Eo97WECo18lM5YtA3w0XKaKR3ZFlhDIzbaW3q
+	 gWkmIjMFFsAhSYY9UYFmWVL4QPxf+I8i7UWD2Py1ZZPO4DezKB6W9Dr3C/WkMlPDI4mB8
+	 2+wTusAGoizWFyfu/4sCljd3DrqRgu+KqitPNIV+fHWpCQp30bGo/35yjmWAgmXFOSEzt
+	 LGZ+uqio3xtc59ZLh0r206uD/wJfZzuXQUUp9K0K0g2DYXAe6eWCMfbuz/YKCWRmOfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rG5beWPo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Zvdjbm4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881AF606A339;
-	Wed, 16 Dec 2026 18:16:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B570E606A32E;
+	Wed, 16 Dec 2026 18:16:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rG5beWPo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97BA41F00936;
-	Wed, 16 Dec 2026 18:16:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0Zvdjbm4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1038A1F00936;
+	Wed, 16 Dec 2026 18:16:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444982;
-	bh=ouLs33ZFc2geny4bxq4m2bicvOf6KqKS2MRk9CH8Z/g=;
+	s=korg; t=1797444985;
+	bh=NpMTiJamBpTqdi7SvMf7cDJFN/7vwd7Oc1e+66qvEG8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rG5beWPoVGCBCRmgqY4KCAycV1Weha0uGKF7gxS3EDgInH6YgbYKZhJNea65ysaB9
-	 VZdfm416SgJ/eDcg3XaVgl0I2W8YV9F7d4dgCU15VLzz+0zFnKVCxWFsLuS73ONIrd
-	 oxtBCqsyLGARvugbhbThzCZ0a+Ge8hYjyZFQrels=
+	b=0Zvdjbm4NSn/QqKvPIrHaYm/aGqXom60JA89ETLTtaDyXYxsGABmRI1qVgUsCPTxJ
+	 LToUYvtp8pV41okquwEuchBf2yFFEMqRBX10Ai3grIzMB9XHiuD4vHaXPan0eQP/pN
+	 LQVbkRoAm5kNGfeyMvy06xiyJxgpI1V7klpXuB6A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yichong Chen <chenyichong@uniontech.com>,
-	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.1 252/540] ext4: dont clobber the migration error in ext4_ext_migrate()
-Date: Wed, 16 Dec 2026 15:48:29 +0100
-Message-ID: <20261216145253.190890962@linuxfoundation.org>
+	Rosen Penev <rosenp@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.1 297/540] hwmon: (it87) Fix the pwm4 to pwm6 automatic fan control attributes
+Date: Wed, 16 Dec 2026 15:49:14 +0100
+Message-ID: <20261216145254.407831403@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,53 +67,101 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yichong Chen <chenyichong@uniontech.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-commit 82e2a5743b6ada7c77e072ca67c9ec55e9e18923 upstream.
+commit 36b9745b10b71dd94ca5fc856f4ab49e5ce0439f upstream.
 
-ext4_ext_migrate() records the failure of the migration in retval, but
-ext4_journal_ensure_credits() overwrites it: it returns 0 when the handle
-has enough credits or the transaction could be extended, and 1 when the
-transaction had to be restarted.  A failed migration is therefore
-reported as success, and a restart leaks the internal value 1 to
-userspace through EXT4_IOC_MIGRATE and FS_IOC_SETFLAGS.
+The automatic fan control attributes of pwm4 to pwm6 have two bugs:
 
-Fixes: a413036791d0 ("ext4: Provide function to handle transaction restarts")
-Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260910052927.3161092-1-chenyichong@uniontech.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+- The auto_point1_temp_hyst and auto_point{1,2,3}_temp attributes all
+  pass channel index 2, so they read and write the trip points of pwm3
+  instead of their own. Writing pwm4_auto_point2_temp changes the fan
+  curve of pwm3, and the pwm4 to pwm6 curves can't be read or changed.
+
+- pwm4 to pwm6 have no auto_point4_temp attribute, but
+  it87_auto_pwm_is_visible() maps their attributes as if they had one.
+  pwmN_auto_start ends up on the auto_point4_temp slot, which is hidden
+  on chips with the newer automatic fan control, so pwm4_auto_start to
+  pwm6_auto_start never show up there.
+
+Use the right channel index, and skip the missing auto_point4_temp
+slot when mapping the pwm4 to pwm6 attributes.
+
+Fixes: 2cbb9c370fe3 ("hwmon: (it87) Support automatic pwm control on newer chips")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Link: https://patch.msgid.link/20261211042431.787217-3-rosenp@gmail.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/migrate.c |    9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ drivers/hwmon/it87.c |   27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -418,7 +418,7 @@ static int free_ext_block(handle_t *hand
- int ext4_ext_migrate(struct inode *inode)
- {
- 	handle_t *handle;
--	int retval = 0, i;
-+	int retval = 0, err, i;
- 	__le32 *i_data;
- 	struct ext4_inode_info *ei;
- 	struct inode *tmp_inode = NULL;
-@@ -571,9 +571,12 @@ err_out:
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -1754,13 +1754,13 @@ static SENSOR_DEVICE_ATTR(pwm4_freq, S_I
+ static SENSOR_DEVICE_ATTR(pwm4_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 3, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 3, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 3, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 3, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm4_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 3, 0);
+ static SENSOR_DEVICE_ATTR(pwm4_auto_slope, S_IRUGO | S_IWUSR,
+@@ -1773,13 +1773,13 @@ static SENSOR_DEVICE_ATTR(pwm5_freq, S_I
+ static SENSOR_DEVICE_ATTR(pwm5_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 4);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 4, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 4, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 4, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 4, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm5_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 4, 0);
+ static SENSOR_DEVICE_ATTR(pwm5_auto_slope, S_IRUGO | S_IWUSR,
+@@ -1792,13 +1792,13 @@ static SENSOR_DEVICE_ATTR(pwm6_freq, S_I
+ static SENSOR_DEVICE_ATTR(pwm6_auto_channels_temp, S_IRUGO,
+ 			  show_pwm_temp_map, set_pwm_temp_map, 5);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 1);
++			    show_auto_temp, set_auto_temp, 5, 1);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point1_temp_hyst, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 0);
++			    show_auto_temp, set_auto_temp, 5, 0);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point2_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 2);
++			    show_auto_temp, set_auto_temp, 5, 2);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_point3_temp, S_IRUGO | S_IWUSR,
+-			    show_auto_temp, set_auto_temp, 2, 3);
++			    show_auto_temp, set_auto_temp, 5, 3);
+ static SENSOR_DEVICE_ATTR_2(pwm6_auto_start, S_IRUGO | S_IWUSR,
+ 			    show_auto_pwm, set_auto_pwm, 5, 0);
+ static SENSOR_DEVICE_ATTR(pwm6_auto_slope, S_IRUGO | S_IWUSR,
+@@ -2306,6 +2306,9 @@ static umode_t it87_auto_pwm_is_visible(
+ 	if (index >= 33) {	/* pwm 4..6 */
+ 		i = (index - 33) / 6 + 3;
+ 		a = (index - 33) % 6 + 4;
++		/* No auto_point4_temp, so auto_start and auto_slope move up */
++		if (a >= 8)
++			a++;
  	}
  
- 	/* We mark the tmp_inode dirty via ext4_ext_tree_init. */
--	retval = ext4_journal_ensure_credits(handle, 1, 0);
--	if (retval < 0)
-+	err = ext4_journal_ensure_credits(handle, 1, 0);
-+	if (err < 0) {
-+		if (!retval)
-+			retval = err;
- 		goto out_stop;
-+	}
- 	/*
- 	 * Mark the tmp_inode as of size zero
- 	 */
+ 	if (!(data->has_pwm & BIT(i)))
 
 
