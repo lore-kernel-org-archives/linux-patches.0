@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438122;
-	b=eErhmkyZzGk5EhCJFjnFyDqbT8NdS0Xmqma0l4tCBowDNSLb6x7PZLYyu9jkOL3jrK5r
-	 hro0FogtUAslcqwA+8q1UOe5fW5VmHTGqMHP3cGJp4KSlA0UznFjfPQFqStcMshB82jpF
-	 m9BZDhxEOE8PH5FP4KfUGe6vG/bDu6YNT0m9j4z6f/p/BQ7PtG091SyhSDg6t5z27Yv6/
-	 xvTLwP6CYiHlC6dZtyNxBP/bVaFNZWEtSHhJ1VuIaaMJGgVHSoCW2oKp3+W04eXjXnUXs
-	 8cFyuO2RVfsJcG5g0gv35Jzj//3GvUVFZOPtvPjuvsppMDmLk0ZhF27OpeHyPmvpUpQ==
+	t=1797438125;
+	b=1JDe9mS3atzluGrnUxLw2Gmdk606WOmNSxS+5wddKxszlSRN2o0AGEJmGnxSVUTKEGrs
+	 wV/T3jtH9YnDbAzaQbjO41q16GFC8tOOlonTDXmZ5SjBT+QE8O/80HsixczDc5KeqRki0
+	 bculczIRXFTJJLVaw/SlccFI5SAz1VVOqZEVTGqn+YQnfDcPQMa2STglduF5E5qppNiyt
+	 A0CdkZubtLJmv0yaYzNFAB5JPGN0frPSjBX/22rSeXXz/HrO9MEsmc3z1TMuvwvbvkTF9
+	 x0WoxZR0bCbLO7huHR73nwuk9A0e8v0KRPpfWc3e5RFgamXK5EC5bhPFBAuFl3Dp/1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438125;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=C+UooIHjNvNj1kyMVCUb86L+iumVEym7dOjRTj6FWjo=;
-	b=Ax3G2+AVWVxr+ZNWbH2a0lx4bdGHyEpQgZcjIiXfO6NFCzTbW+3hhyQQpI9t2/V29cgl
-	 YRQDaGQC9mf6vBw+T1Wz2uGTPs06kCroTaeNGWrZS/xMP4iLXSRxOXa6rwCzgVBNd2Ah4
-	 qyWUDZSPozP/4AUMZ/S8RCSpLiVTYytAMQnKQ15RfYwITwuhziGXfi6yLajtGM2TxBMQC
-	 anMspBszI8yGEUd3eoH8mrWsj0L+VoT4+UoISI03IjmxuKW5hq4Uz1J/BAskoTRrB59BO
-	 e7HL8L9n5QiltoH3DlCQ1umlaJK97WjMz014VmEgmoMtODnrwG7XS6fuOeMSkPyPFDQ==
+	bh=5iMQu1h3go88CopeiCW3HlxsOjd6YHEPtg9AIpFm7wU=;
+	b=CXJuO8hhKHNX1DVFx0wYQKgubhsaRA86R/gKycPt4JHqApFXksdd21KwbuOxr/NtrYGW
+	 SXgfstVYRGVHXJjd6WRANxKFwkC+Y2xxsZEG4mXZg4Uth955dTRMEnPHo8SWbd6MWlcOp
+	 FCFEaEx6tp+3HXlggoi8ai+R3+4eC7EntzHe6uSmc1Cjqyv4twtcYrA7G6s9G/8p84032
+	 pzo5Ins6gw2ZV4T/BsqQ3tJuct+8/LqOVVW5Ag1mv4roSPvUB9s1twf4cYmcTNUff3lwb
+	 ppdZoPd9O1ZiueaLokcSvQn4g79fse5x58XSrQgIP3DNcOTPshoPQMiXFvfAfrZpWMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Yy2W/3Ag";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjPXKVhP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DD7606A31D;
-	Wed, 16 Dec 2026 16:22:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E6B606A31D;
+	Wed, 16 Dec 2026 16:22:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yy2W/3Ag
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D20D31F00936;
-	Wed, 16 Dec 2026 16:22:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjPXKVhP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A83E31F01562;
+	Wed, 16 Dec 2026 16:22:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438122;
-	bh=C+UooIHjNvNj1kyMVCUb86L+iumVEym7dOjRTj6FWjo=;
+	s=korg; t=1797438125;
+	bh=5iMQu1h3go88CopeiCW3HlxsOjd6YHEPtg9AIpFm7wU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yy2W/3Ag12LoDpPox9/dkQOAXPR8APLlE/AIInUEmO2ddl5te0sUIE3HoWFLw4FKn
-	 LRHT77uW/alFN8fBr+2Ca+hlUjIPWcQpqF9seNe8ljUgzHDdyg8s+R0rhqUzkNaLa9
-	 fukcwGp52NuF4p1toXAaNNLTx8Kw3pzjtijPKArw=
+	b=mjPXKVhP3XeAVV5twLdBwMgEvEhWgqkB4Cb5Dp8lFD8k8WR702++WNMP3R+Q2AUqz
+	 LvvGZNLM+HtNgV29BI2HvL7hRwxwM23R/14II9aS9/f50QQ6ET3Bg1w64WaMqlI6Jc
+	 gQXMQQskIAdQ1SSfo76Yl7nnL7ysJbKi9SRjbA60=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 192/986] RDMA/bnxt_re: Remove shared page mmap entry on alloc_ucontext failure
-Date: Wed, 16 Dec 2026 15:40:51 +0100
-Message-ID: <20261216145334.095960382@linuxfoundation.org>
+Subject: [PATCH 6.18 183/986] iio: adc: mcp3564: reject devices without match data
+Date: Wed, 16 Dec 2026 15:40:42 +0100
+Message-ID: <20261216145333.899414308@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,36 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Selvin Xavier <selvin.xavier@broadcom.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 6be33e5725ee7f0db72577104daaeb569f5938bb ]
+[ Upstream commit 1e50a03490120f1978c323741013457bc5c4582c ]
 
-The uverbs core does not call dealloc_ucontext() when alloc_ucontext()
-fails. If bnxt_re_alloc_ucontext() fails after inserting the shared page
-mmap entry, the entry is leaked. Remove it in the failure path.
+When the chip can't be identified from its ID registers, the driver
+falls back to spi_get_device_match_data() and dereferences the result
+unconditionally. That returns NULL for a device bound through
+driver_override whose name isn't in the id table, causing an oops.
 
-Fixes: 24ce94782c48 ("RDMA/bnxt_re: Use the common mmap helper functions")
-Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-7-selvin.xavier@broadcom.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Return -ENODATA in that case.
+
+Fixes: 33ec3e5fc1ea ("iio: adc: adding support for MCP3564 ADC")
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/ib_verbs.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/iio/adc/mcp3564.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/infiniband/hw/bnxt_re/ib_verbs.c b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-index 256ea094156d1..01f01ec63e568 100644
---- a/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-+++ b/drivers/infiniband/hw/bnxt_re/ib_verbs.c
-@@ -4429,6 +4429,8 @@ int bnxt_re_alloc_ucontext(struct ib_ucontext *ctx, struct ib_udata *udata)
- 
- 	return 0;
- cfail:
-+	rdma_user_mmap_entry_remove(uctx->shpage_mmap);
-+	uctx->shpage_mmap = NULL;
- 	free_page((unsigned long)uctx->shpg);
- 	uctx->shpg = NULL;
- fail:
+diff --git a/drivers/iio/adc/mcp3564.c b/drivers/iio/adc/mcp3564.c
+index cd679ff10a97c..3af39124d35e2 100644
+--- a/drivers/iio/adc/mcp3564.c
++++ b/drivers/iio/adc/mcp3564.c
+@@ -1204,6 +1204,9 @@ static int mcp3564_config(struct iio_dev *indio_dev, bool *use_internal_vref_att
+ 		 * try using fallback compatible in device tree to deal with some newer part number.
+ 		 */
+ 		adc->chip_info = spi_get_device_match_data(adc->spi);
++		if (!adc->chip_info)
++			return -ENODATA;
++
+ 		adc->have_vref = adc->chip_info->have_vref;
+ 	} else {
+ 		adc->chip_info = &mcp3564_chip_infos_tbl[ids];
 -- 
 2.53.0
 
