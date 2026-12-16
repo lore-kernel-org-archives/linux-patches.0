@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434804;
-	b=vcyI/6dkazTySu15vWGUK7nHLbRUnUPdJwSepcyKJ1bDnZ4/aJZ02/jfRBj7eBPoE6cf
-	 +1hu8pqVcx9J9llnd1+CpNdEPHDh1jtxJfpuBxSNd4dkaQzKG7ObFKPHLqF0fqmCogV+p
-	 Wy4vLWAia7EL6s2PWAtMJsBMGAK2cOjcttf4Z0seiVH8lmwn3nE3y3+HbDpJkN4SQNJPC
-	 tyKHQj+Xlv+XmA/6FhaSHYZ5Gr/XN9KUPgLI/pdRhb+WJxFtFLJ+V4Ihy2LYMBiclGxMS
-	 pCkcI9YLO/jr8RXM4dWHuUk7B0LbZYomgI4HABF40MGZlaJKwqriAX+geXiILE3BDUA==
+	t=1797434807;
+	b=Z61WGx816waNHfNK0AOL4dWelMHk/+jn5qpMOf7aSAhu6AhzAJXbPjO58iQLkPr4VGdm
+	 Ycdt/ZTcNgL80GVFBMWTBH5Ta3uZFqX74JOVqXB7xzMqnHgNfxdkdL/AgOPZX/Yui6vSQ
+	 sCy5dmKpgES7VdLA0h7ar0QnVEak4BUuPILisqSFDw5bNWDRaxRDtIMIHewmH13wlATca
+	 J0I5Hu/T78pxYMh652JlQbJWmtIF6xcTR6CrK9gJtZn9QGZLw4NyCZDfEGTcw/2Lp4ALY
+	 TQKDwwO8Zvbnand0AekbcS9l9viLINS1QXxPG2TEvcDrZOfSqCstQmvd2OY/JiQmtHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434804;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434807;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MiiHnDTgO/NgYTk1qPuywtjw880XnylLyOx6NKedRuo=;
-	b=r1VJmzQr2bFTHl2DNZCo5ze1o0pqvWcgBBXKf4BdP7CjukltR+bq0nsgBwSN/XmvfIYX
-	 rHc1jlRhDdNsATNZNTL8la139xdA68yBqWYgbEQ4BwnlOAH6LAd8cvrPonfjiQMINtELl
-	 p97pX1HCqSX0jjGFnvO4hPYJgW5q92anFs4kBtPiAjYRQAsdY4tpREHPiC62Z/RQcMH9l
-	 ghIQ7nJ326Qih+QX0GP8r+U32QV4da86h6q4E2ITu3dQ/cTJQ36b4xJr+IqCq0zCLDZ5j
-	 ffNJPaxaT1uOpy2IgcNhWz32x8DXUKvFOO46tsCPMcjrTeZMq/JBShTic0f7JgaGOBQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lZ3CWD5zqxBTCLRS1dZ+jJzKoEVC+dNWloDY4yuNt4Q=;
+	b=iZhQs9K6rnD4LwiiU4V9PxWK81XDNlFGYw7X1zkfU9PK0ujOQmTsAPRLS3co1fYOXuvX
+	 YR+SqvYMPVto/kk55NGPLXEr7UtZ2VzURSEBFK158YKAzIK0K/xIb1fDKbtpdPy2b11kN
+	 4CSTxB0Nppve18DSMNKh9ufamV3WqITu2FqZBd8MiBmgiB7mFo7VkWN83ZbHOwPbNB0TU
+	 6QvYljopM6DNljteaZvGQeTyqg+2YKEVGLMei/iiYTjgj5BJVo+BVAykDPEfD7YoWiOwu
+	 4vwS3rg4ig6kmGuJfeC7mdDwkceSOTzcx/exBKZmJA9nWcsZc6OjrILoUXZtBw1r9Sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f3oXxDGf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pw7dlb7X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D83FC606A31D;
-	Wed, 16 Dec 2026 15:26:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E7B5606A31D;
+	Wed, 16 Dec 2026 15:26:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f3oXxDGf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 303D01F00936;
-	Wed, 16 Dec 2026 15:26:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pw7dlb7X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D021F00936;
+	Wed, 16 Dec 2026 15:26:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434804;
-	bh=MiiHnDTgO/NgYTk1qPuywtjw880XnylLyOx6NKedRuo=;
+	s=korg; t=1797434807;
+	bh=lZ3CWD5zqxBTCLRS1dZ+jJzKoEVC+dNWloDY4yuNt4Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f3oXxDGfRaFbiaGDQcOZ/I7PpHTiAaXF+pcub2V+xKPSFuB59vhOc9FcmVS/WUDDn
-	 zv1pZyTvPRjBXCNt+RICpHNBZfAfwBLZAU++dNSYBWZR4Qzh6+G+JKTh90oYhmh5wn
-	 LXOKvl6eJcR2s+vAUrsVOpCssf7jrYzWJf7UKOdI=
+	b=Pw7dlb7XXj/jS+SrpJK4r8iq6zxD9gEsHm1WebvSkKCME+wcpLdFcPhdd8mWFQSWo
+	 Ymrx3IeJXUBv9AtAaigkcS4bAM7kaMQ+eUUId9ylvZWtl3ICnWcdBuee635vobiYzV
+	 zGfAGgXkBnW3vh5aHAoMzdQkGHE3tZcropMp2Ppc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?=C3=96zg=C3=BCn=20K=C3=BCltekin?= <ozgunkultekin@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
+	Vega <vega@nebusec.ai>,
+	Ruide Cao <caoruide123@gmail.com>,
+	Ren Wei <weir@nebusec.ai>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0475/1124] ipv6: Do not insert a route whose nexthop device left the netns
-Date: Wed, 16 Dec 2026 15:43:36 +0100
-Message-ID: <20261216145354.371643970@linuxfoundation.org>
+Subject: [PATCH 7.3 0476/1124] ipv6: raw: revalidate flowlabel after ancillary data
+Date: Wed, 16 Dec 2026 15:43:37 +0100
+Message-ID: <20261216145354.397548742@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -64,102 +63,54 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Ruide Cao <caoruide123@gmail.com>
 
-commit 542ad8622023155ced4f0b57d24226563a89d405 upstream.
+commit 0240cf9464ce6afaa5dcf661e17c113bd05b4860 upstream.
 
-Since commit 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in
-inet6_rtm_newroute()."), nothing prevents the nexthop device of a route
-from being moved to another netns between the time the device is looked
-up and the time the route is inserted into the FIB. If the route is
-inserted after __dev_change_net_namespace() flushed the routes using the
-device from the old netns, the route is left in the old netns pointing
-to a device in another netns.
+rawv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
+parsing ancillary data. An IPV6_FLOWINFO cmsg can then replace
+fl6.flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
+is skipped when a flowlabel reference is already held. A raw socket can
+therefore name a label it owns in sin6_flowinfo, override it with
+another socket's exclusive label in the cmsg, and transmit the
+exclusive label, while fl6_merge_options() still uses the options of
+the stale label. Creating the raw socket requires CAP_NET_RAW, which an
+unprivileged user can obtain in its own user and network namespace.
 
-Such a route is never flushed, so the device reference is leaked and
-the route's cached dsts can be used after the device's netns is freed.
-An unprivileged user can trigger a use-after-free of the freed netns
-from its own network namespace [1].
+Release the old reference when the final label differs from the one
+already held, and look up the final label before transmission.
 
-Fix by checking under the table lock that the nexthop device is still
-listed in the netns before inserting the route. The device is unlisted
-before the routes are flushed and both the flush and the insertion take
-the table lock, so either the insertion sees the device as unlisted or
-the flush sees the route. Checking dev_net(dev) is not enough as it is
-only updated after the routes are flushed.
-
-Do the check in fib6_add() so that it covers all the RTNL-less callers:
-RTM_NEWROUTE (single path and multipath), SIOCADDRT and anycast joins.
-fib6_add() is called with BH disabled, so dev_get_by_index_rcu() can be
-used without rcu_read_lock().
-
-[1]
-BUG: KASAN: slab-use-after-free in xfrm_lookup_with_ifid (net/xfrm/xfrm_policy.c:3189)
-Read of size 2 at addr ffff88811665af40 by task ip6rt_netns_uaf/155
-
-CPU: 0 UID: 1000 PID: 155 Comm: ip6rt_netns_uaf [...]
-Call Trace:
- <TASK>
- kasan_report (mm/kasan/report.c:595)
- xfrm_lookup_with_ifid (net/xfrm/xfrm_policy.c:3189)
- xfrm_lookup_route (net/xfrm/xfrm_policy.c:3355)
- ip6_dst_lookup_flow (net/ipv6/ip6_output.c:1299)
- udpv6_sendmsg (net/ipv6/udp.c:1705)
- __sys_sendto (net/socket.c:2283)
- [...]
-
-Allocated by task 155:
- copy_net_ns (net/core/net_namespace.c:571)
- create_new_namespaces (kernel/nsproxy.c:132)
- unshare_nsproxy_namespaces (kernel/nsproxy.c:234)
- ksys_unshare (kernel/fork.c:3321)
- [...]
-
-Freed by task 59:
- cleanup_net (net/core/net_namespace.c:722)
- process_one_work (kernel/workqueue.c:3497)
- worker_thread (kernel/workqueue.c:3580)
- [...]
-
-The buggy address belongs to the object at ffff88811665a240
- which belongs to the cache net_namespace of size 8320
-
-Fixes: 8e5f1bb81274 ("ipv6: Narrow down RCU critical section in inet6_rtm_newroute().")
-Fixes: eb1ac9ff6c4a ("ipv6: anycast: Don't hold RTNL for IPV6_JOIN_ANYCAST.")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
-Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261207160121.679151-1-idosch@nvidia.com
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Ruide Cao <caoruide123@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Link: https://patch.msgid.link/c91c0e8850d0befbd088e68165e52c83b39eb715.1795693858.git.caoruide123@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/ip6_fib.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ net/ipv6/raw.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -1478,6 +1478,13 @@ int fib6_add(struct fib6_node *root, str
- 	if (!allow_create && !replace_required)
- 		pr_warn("RTM_NEWROUTE with no NLM_F_CREATE or NLM_F_REPLACE\n");
- 
-+	if (!rt->nh &&
-+	    dev_get_by_index_rcu(info->nl_net, rt->fib6_nh->fib_nh_oif) !=
-+	    rt->fib6_nh->fib_nh_dev) {
-+		NL_SET_ERR_MSG(extack, "Nexthop device has been removed");
-+		return -ENODEV;
-+	}
-+
- 	fn = fib6_add_1(info->nl_net, table, root,
- 			&rt->fib6_dst.addr, rt->fib6_dst.plen,
- 			offsetof(struct fib6_info, fib6_dst), allow_create,
+--- a/net/ipv6/raw.c
++++ b/net/ipv6/raw.c
+@@ -849,6 +849,11 @@ static int rawv6_sendmsg(struct sock *sk
+ 			fl6_sock_release(flowlabel);
+ 			return err;
+ 		}
++		if (flowlabel &&
++		    flowlabel->label != (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
++			fl6_sock_release(flowlabel);
++			flowlabel = NULL;
++		}
+ 		if ((fl6.flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
+ 			flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
+ 			if (IS_ERR(flowlabel))
 
 
