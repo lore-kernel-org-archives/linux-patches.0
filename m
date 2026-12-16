@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436351;
-	b=NvU+cZGqJyBEP+5avo6tRllodd4UZGPx9qi0CpOlVM1augGQQ+Kl6l6bIFKqmfuBjuVm
-	 D+sIW2SNtxQRUIFgwVb9FY3mCYv2f6nMBiSdWT6lpDt8AmyZgrtqibhPiqQtyXZbuuwen
-	 qyLi0dXr7Lymu7qamIMijVxVbPExUcA0wORB1sttvTL64UnOOVm+AEfG3kcme5bucui0/
-	 1tx/vcwoJ/lHyzSjjSDaN5+gUS8ppLRHxIA017aabqPbsVhmyNDHdYMEoj3G1jvVny9d6
-	 F5c1+pil3fgOfSxkHippUJX85NXGp/aj5FwBILdzDFNEG/MBHunseGENeDh8euHCZdA==
+	t=1797436354;
+	b=ciq4LB2bF7jmnMVS4iOwrR2gmyUZ1KOf3zKxYenQIyp0pVSY5Tig/pcB7ocyU8pchai7
+	 exo1wba7F5hNmpiTRTj0fqUTUhEhmFLCI/gLNU/OrYvtmk8mVmqpAPAxCq80tnScCz6Ex
+	 y22KPe71PcL5IfIIFgU1o7SfvFMo6wrZogF6N65wp/637cn40syhwkNKlO94YxiOpgdKV
+	 xDnQ+2dEOoTInHX73of0yj+ElrvEfrpFGQ7RSD70Qno41oaN1VsD+a1hVjX2HbGELzaps
+	 COSMnEoY4JEtsvTposCBxcMeMGcDYlGa0RQFXdhCjyADTAQJYcExkuOSdGLzx8NlHwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436354;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fSHEqOo9d9kgoUo0ESedY2n7oAvS8HntfGIl5F5QmPo=;
-	b=as4c0zszdpZex5fpo+TRiYjQqOCTiyvT0Z1PqJL/lKpnKZZBYZjHSgi2G7ZZtFN+hHJE
-	 X+UcaIQeWbIcFK0v/32+XyWrckN5q8vw1Ko3m/RPZ57v0JTBNUlyRnN0Pa6xofY8EZp6N
-	 FS7kqAqMW7VBWP3zKmrC9vtpBnitITAnCaoNgVemIC8uf+plDmIynh/Y6+yfBiIHjGNpD
-	 JHrwyencL+CUvwNJSPZ6mAuddp/oPG8qeVfQ7/O9UluuLETNenXX/2WR/CXXvspUETrqk
-	 YADgtVDxRrAlSARUhtw0G6yDL4GO2vnpR6xRdJuR9d7b6HTvsbKgSVftmpjUD3iC9AQ==
+	bh=8ZA6fnfcabJHr9vBhC0N91PCMGYb3Dun+sLPgGFcONk=;
+	b=ojt2KorZwVKvYBPV9o6c7b0SBXicaSQXvH9lto0GdQuGEsotVdxjIo9W+tDsfQr9rWD/
+	 7en1H596y23z/bLh6yJN7KhAdwxqERpYeghkimh8ipmjhVm3zv6hyl+heXsufsDmGiuka
+	 2I4JNyNipDMSvHvZRgblZsMKX0ceKgewmEP/x2bWt/mz7JV5h7mfXb6/emfT5i1bY9yZA
+	 C5kwT44HUh4Hr2aT91s6nMQGGLEVb7mO2lWVflTB5F6sGH2cubrslbeIyPPtA6ezL+AVy
+	 E0sXvCBYUYh7pnpwY8yxq4gU5DXyyb8BZwn156FICD6LJIn6MiOGupY9oXgMmC83jKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OQ5pPpBC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vN8ZXYLN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D81E606A31D;
-	Wed, 16 Dec 2026 15:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20842606A320;
+	Wed, 16 Dec 2026 15:52:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OQ5pPpBC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 974BC1F01562;
-	Wed, 16 Dec 2026 15:52:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vN8ZXYLN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EC0C1F00936;
+	Wed, 16 Dec 2026 15:52:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436351;
-	bh=fSHEqOo9d9kgoUo0ESedY2n7oAvS8HntfGIl5F5QmPo=;
+	s=korg; t=1797436354;
+	bh=8ZA6fnfcabJHr9vBhC0N91PCMGYb3Dun+sLPgGFcONk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OQ5pPpBCP5mpcT+6c8+G4Pj1vhE0FCP58WuAbHPR+LfvQFs0BA2YCHdgV+qqT3cqo
-	 Ppik0ZAwjKZ4CmowC0MJ+V3ZUxGIBciFXBYJj+QeaR7IJTaeSN8teqLZ8725hB8e00
-	 h9cjmT0Q6dt1LMOf7YoBWWvbBX7iJf5QPUgfyPKc=
+	b=vN8ZXYLNH11niqtCUeUJ4Gv1rScJYtEo2R2FRQjvAGE877a3lstA9yd75w4O4z7f6
+	 EZXENk5aV8vi3N4FN7+aXMQSjihUn7lqfH8Sehcvyiomhlfx3zC7V2gT7dmdN5eCZc
+	 6ujGhzuQm3CIK6dXN/GwcXR+7scI2uibkssbrEOo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Dominik Maier <dmnk@google.com>,
+	Usama Arif <usama.arif@linux.dev>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 7.3 0987/1124] perf/core: Check perf_allow_kernel() in PERF_EVENT_IOC_SET_FILTER
-Date: Wed, 16 Dec 2026 15:52:08 +0100
-Message-ID: <20261216145407.519253910@linuxfoundation.org>
+Subject: [PATCH 7.3 0988/1124] perf/core: Dont let BPF programs read an uninitialized sample address
+Date: Wed, 16 Dec 2026 15:52:09 +0100
+Message-ID: <20261216145407.543020134@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,78 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Usama Arif <usama.arif@linux.dev>
 
-commit 037a68742191108e996c6138051032c0182a10b4 upstream.
+commit c9ef606bc68a7bbbaa5fc9cef968a5226c12a283 upstream.
 
-Under perf_event_paranoid = 2, an unprivileged caller can open a
-task-scoped counting trace event (including tracepoints and tracefs
-uprobes) with attr.exclude_kernel = 1 and attach trace event filters via
-PERF_EVENT_IOC_SET_FILTER without passing perf_allow_kernel(). Trace
-event filter predicates are parsed by create_filter() and support kernel
-symbol and address matching (such as the .function modifier), exposing
-kernel address information to callers that are not allowed kernel
-profiling.
+A BPF program attached to a perf event gets a struct
+bpf_perf_event_data, and reading its addr field turns into a load from
+the perf_sample_data the sample is being assembled in. The verifier
+allows that load no matter which fields the event samples.
 
-Require perf_allow_kernel() before applying trace event filters in
-perf_event_set_filter().
+perf_sample_data_init() used to store the address unconditionally, so
+the program read 0 when there was none. To touch fewer cachelines, it
+now stores the address only when it is non-zero, and
+perf_prepare_sample() fills it in only when the event samples it
+(PERF_SAMPLE_ADDR, PHYS_ADDR or DATA_PAGE_SIZE). For all other events,
+including context switches, cpu-clock and hardware counters like
+cycles, the program reads whatever was left in that stack slot, often a
+kernel pointer.
 
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Dominik Maier <dmnk@google.com>
+Kernels built with CONFIG_INIT_STACK_ALL_ZERO, the default when the
+compiler supports it, mostly hide this by clearing the struct on
+function entry. With INIT_STACK_ALL_PATTERN the program reads the fill
+pattern instead.
+
+Clear the address before running the program if nobody filled it in,
+the same way the SIGTRAP path already checks PERF_SAMPLE_ADDR before
+using it. Events without a BPF program are not affected.
+
+Fixes: 7b0846301531 ("perf: Use sample_flags for addr")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: <stable@vger.kernel.org>
-Link: https://patch.msgid.link/20261124180611.75836-1-dmnk@google.com
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261119211235.99805-3-usama.arif@linux.dev
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/events/core.c |   36 +++++++++++++++++++++---------------
- 1 file changed, 21 insertions(+), 15 deletions(-)
+ kernel/events/core.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -12417,22 +12417,28 @@ static int perf_event_set_filter(struct
- 
- #ifdef CONFIG_EVENT_TRACING
- 	if (perf_event_is_tracing(event)) {
--		struct perf_event_context *ctx = event->ctx;
-+		ret = perf_allow_kernel();
-+		if (!ret) {
-+			struct perf_event_context *ctx = event->ctx;
- 
--		/*
--		 * Beware, here be dragons!!
--		 *
--		 * the tracepoint muck will deadlock against ctx->mutex, but
--		 * the tracepoint stuff does not actually need it. So
--		 * temporarily drop ctx->mutex. As per perf_event_ctx_lock() we
--		 * already have a reference on ctx.
--		 *
--		 * This can result in event getting moved to a different ctx,
--		 * but that does not affect the tracepoint state.
--		 */
--		mutex_unlock(&ctx->mutex);
--		ret = ftrace_profile_set_filter(event, event->attr.config, filter_str);
--		mutex_lock(&ctx->mutex);
-+			/*
-+			 * Beware, here be dragons!!
-+			 *
-+			 * the tracepoint muck will deadlock against ctx->mutex,
-+			 * but the tracepoint stuff does not actually need it.
-+			 * So temporarily drop ctx->mutex. As per
-+			 * perf_event_ctx_lock() we already have a reference on
-+			 * ctx.
-+			 *
-+			 * This can result in event getting moved to a different
-+			 * ctx, but that does not affect the tracepoint state.
-+			 */
-+			mutex_unlock(&ctx->mutex);
-+			ret = ftrace_profile_set_filter(event,
-+							event->attr.config,
-+							filter_str);
-+			mutex_lock(&ctx->mutex);
-+		}
- 	} else
- #endif
- 	if (has_addr_filter(event))
+@@ -10853,6 +10853,9 @@ static int bpf_overflow_handler(struct p
+ 	prog = READ_ONCE(event->prog);
+ 	if (prog) {
+ 		perf_prepare_sample(data, event, regs);
++		/* bpf_perf_event_data::addr is readable without PERF_SAMPLE_ADDR */
++		if (!(data->sample_flags & PERF_SAMPLE_ADDR))
++			data->addr = 0;
+ 		ret = bpf_prog_run(prog, &ctx);
+ 	}
+ 	rcu_read_unlock();
 
 
