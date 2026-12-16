@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438280;
-	b=U2fyUVx/1+ls9K3j69VozgFt/SSgsyv9NYm9TPQvPdMQbP3Dx6IxbmkUWRzxxaxVqjdD
-	 DPIcikRfi/MABdZcGlIxfFfBt1gohsHN3Dwq8uQnTNaW1dMIA1WbB8CuQVM/n3SobKQ47
-	 zICgKYJt7LS7xY5kRP2qzv3amBCMa518kyLxJG5Z2PMXSJVuPp1sDGBqV6AtWmoG1m6mS
-	 P1VosfPwdzKOXMbJpxtnc620LtLSOYhGKA5wXW62pfGYDWc0wOy+yvHmW9sjH2z8PYU8k
-	 LG8QGZ3nZe9xemkXQ0+olE7ayOS/Pz2DKbgzP9wBmg6VSop2++mmuXlVPqJ/fBdWBaw==
+	t=1797438282;
+	b=4FPiQIdbrKPAfzaRqsjVP0mnl/CkFhOtlX2TUCa5nGdtnkFgIRMbxJhw9D2oZR5g4Q3T
+	 Grfw9XmkPszlRnB6ruczCxNkY98idDCJ7Z7+h1QV3/hkRlTymPa6xDywSlx0wQUhAPrLP
+	 VPjfROZB4QIVnBxAHdot1vyhlWDj/6GQHwrrwN9SWRaXguJSPR3rNGjO+j0qdgVQEoG5e
+	 uIsuXjOkLNf5Lv4P7jMGhsplNGx+LQwqVZKjFHOW7JuZzudgDs3DZsCkifSLwAL8QQW6l
+	 Gux28ej2dmSWWhCXhHecFli7KquBgoHtm7bk31fXLOeX/Yfa1/GvIxjd+iTLxMMIWnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438282;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=loNYn/2VKY/GoKd9yjvJfJ33qn0wRhTnpg1Dxvei12M=;
-	b=KA0TqIJgByQaYZcla4WllTHTdIYNA4OjWrb37UxjWrvV+mf0Yek5dxC0uUjiCBMju1Qj
-	 GU+UOU4/0s9kcBAOFDCVYO6gHcE8JC9DDIzFY3QU6kiibV7q1icxjf+kvSxSnXVCMenpN
-	 1Wqd2EK5nddudCBHz3UW8tzXmcqrVV3YAu+rjMPnkZ/ixFdfeiuCLF8omXw1sCulYfdUn
-	 s9utUx5gDXMsTfxLXAGtSJnbaE9Y6N7m1DMwF3Fqip157W+EQQySyYgFkgU2uqt+/R0zi
-	 WkQ9iR5RxlOoRnd3z9C5t0dcOtXraui+Y5vLzvhjw5dbqA5oDvPPMEs04FDUyIcvHlQ==
+	bh=1Q9nnYST3y7n06pieYsQZdC99UNQ9Udv5hR36GhUrds=;
+	b=I52IpJypF/eYzcVPjr7D9Io8PH9YXTW2SCHF/+Tvus6PxGgThtHLSqG+SNTA3aG/foxt
+	 QF9gxwLjPqwf3XVnc1hsXx00LilPNBQwFh/L0/fODn4G59lpWt/m9lAezlGaGrmrPpoQs
+	 hUs7bz0eWhoa03mah3C3faIdgIjXxBwncHnM8l+itP3tfEha30G0zUuaChdurwEt3iRFB
+	 sYU5f35tcgumNyvMt6DDGFOPIrgEjaZlly0BH0UqvhauFJB2P8Nfv84AepRkdtsmo7Cg4
+	 q4LHppOyNmVkRHloB8CGEVUXbqPkMIJvUUVZ8UjbVtZiRXL+V7qKd+bdJr3Sm+3tnxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WZCKzUxU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZpD+hzDC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA280606A31D;
-	Wed, 16 Dec 2026 16:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E21606A31D;
+	Wed, 16 Dec 2026 16:24:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WZCKzUxU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 499C61F00936;
-	Wed, 16 Dec 2026 16:24:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZpD+hzDC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3201F00936;
+	Wed, 16 Dec 2026 16:24:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438279;
-	bh=loNYn/2VKY/GoKd9yjvJfJ33qn0wRhTnpg1Dxvei12M=;
+	s=korg; t=1797438282;
+	bh=1Q9nnYST3y7n06pieYsQZdC99UNQ9Udv5hR36GhUrds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WZCKzUxU5+b0M6epjDhhJCt7AwkleeoneLWv790pENh0q54A6IfP0TsKNCqfBd/4f
-	 eF/3VnMDeDubhJt0QJcvSZs57jH6+fzoe1a6rCkg6gkx7xr6I9BKkp8VMK2eEBEqbO
-	 SFV1J+8GJ1Vn9S1awO4O8fispzj2R1zIVcn1/YIc=
+	b=ZpD+hzDCbNJDnIedMM1k1sKha99DXvqOsUwXZDmZQNubnFlvWPFqvJqVTNL5/Q+8k
+	 +VmCyvUjqeYNJtS9mDoe4bqy9LBjxCFG/S7mQVEegDDOXcqgNMQ6L5Tu/9+w+GtrRV
+	 s7MW9sKDw6oe1ohK86CZUn0MJkhHYhe69jZvpyZ8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gu Bin <gubin@cmss.chinamobile.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Arnav Kapoor <kapoorarnav43@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 286/986] tools: gpio: gpio-watch: do not clobber errno on read error
-Date: Wed, 16 Dec 2026 15:42:25 +0100
-Message-ID: <20261216145336.196472666@linuxfoundation.org>
+Subject: [PATCH 6.18 287/986] ALSA: hda/realtek: Dont apply the Legion Slim 7 quirk to Lenovo V14 G2 ITL
+Date: Wed, 16 Dec 2026 15:42:26 +0100
+Message-ID: <20261216145336.219842884@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,45 +68,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gu Bin <gubin@cmss.chinamobile.com>
+From: Arnav Kapoor <kapoorarnav43@gmail.com>
 
-[ Upstream commit 845dbb71d620c8f76ed63fa2cd25008194ad3426 ]
+[ Upstream commit a7c800982bd0cc704a92c3b616e8bb049f2e68fa ]
 
-gpio-watch reads line change events from a gpiochip character device
-and reports a read() error or short read with perror(), which prints
-strerror(errno).  If read() fails, say with EINTR, the inner
+The Lenovo V14 G2 ITL (82KA) has PCI SSID 17aa:380e and an ALC257 with
+codec SSID 17aa:38b7. No entry matches the PCI SSID, so the codec SSID
+fallback picks the Legion Slim 7 16APH8 entry for PCI SSID 17aa:38b7:
 
-	if (rd != sizeof(chg))
-		errno = EIO;
+  ALC257: picked fixup  for codec SSID 17aa:38b7
 
-replaces the real errno with EIO, so the message always reports
-"Input/output error" instead of the actual cause.
+That applies ALC287_FIXUP_CS35L41_I2C_2 and sets up component binding
+for two CS35L41 amplifiers, which this machine doesn't have; its single
+speaker pair is driven by the ALC257 itself (pin 0x14).
 
-Only synthesize EIO for short reads (rd >= 0), keeping the errno
-that read() set when it failed.
+Add a codec SSID entry after the Legion one, so the Legion keeps
+matching on its PCI SSID first and the V14 G2 ITL gets
+ALC269_FIXUP_LENOVO_XPAD_ACPI, the fixup the Lenovo vendor fallback
+gives it when nothing else matches.
 
-Fixes: 33f0c47b8fb4 ("tools: gpio: implement gpio-watch")
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261113035723.2215-1-gubin@cmss.chinamobile.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 99af5b11c57d ("ALSA: hda/realtek: enable SND_PCI_QUIRK for Lenovo Legion Slim 7 Gen 8 (2023) serie")
+Signed-off-by: Arnav Kapoor <kapoorarnav43@gmail.com>
+Link: https://patch.msgid.link/20261116195503.11530-1-kapoorarnav43@gmail.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/gpio/gpio-watch.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/tools/gpio/gpio-watch.c b/tools/gpio/gpio-watch.c
-index 41e76d2441922..e7733cedcf0d6 100644
---- a/tools/gpio/gpio-watch.c
-+++ b/tools/gpio/gpio-watch.c
-@@ -64,7 +64,7 @@ int main(int argc, char **argv)
- 			memset(&chg, 0, sizeof(chg));
- 			rd = read(pfd.fd, &chg, sizeof(chg));
- 			if (rd < 0 || rd != sizeof(chg)) {
--				if (rd != sizeof(chg))
-+				if (rd >= 0 && rd != sizeof(chg))
- 					errno = EIO;
- 
- 				perror("error reading line change event");
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index 69ed93dbff6a9..2809edbd3cace 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7707,6 +7707,10 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x17aa, 0x38b5, "Legion Slim 7 16IRH8", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x38b6, "Legion Slim 7 16APH8", ALC287_FIXUP_CS35L41_I2C_2),
+ 	SND_PCI_QUIRK(0x17aa, 0x38b7, "Legion Slim 7 16APH8", ALC287_FIXUP_CS35L41_I2C_2),
++	/* Lenovo V14 G2 ITL has PCI SSID 17aa:380e and codec SSID 17aa:38b7, which
++	 * falls back to the Legion Slim 7 16APH8 entry above; this must come after it
++	 */
++	HDA_CODEC_QUIRK(0x17aa, 0x38b7, "Lenovo V14 G2 ITL", ALC269_FIXUP_LENOVO_XPAD_ACPI),
+ 	SND_PCI_QUIRK(0x17aa, 0x38b8, "Yoga S780-14.5 proX AMD YC Dual", ALC287_FIXUP_TAS2781_I2C),
+ 	SND_PCI_QUIRK(0x17aa, 0x38b9, "Yoga S780-14.5 proX AMD LX Dual", ALC287_FIXUP_TAS2781_I2C),
+ 	SND_PCI_QUIRK(0x17aa, 0x38ba, "Yoga S780-14.5 Air AMD quad YC", ALC287_FIXUP_TAS2781_I2C),
 -- 
 2.53.0
 
