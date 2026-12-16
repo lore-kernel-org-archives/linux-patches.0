@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440493;
-	b=R2TLY7J1Cv1wEnK976mVmNdYX1VsUDRX8tocVP9v8wZU7bhySKVWsdhkqjuQeiBpwFLm
-	 p+oadQmabVfWOZaRKghxLL7qc8pFqfvAX6oDbf8c0oVVeK8WXEkfEt8/6iM4YUlbrF+/2
-	 d9RwlXXyqM5XxZhrf+3ZfQwCoK3GZ0I05O0ecfove9LHN0zsXc1Jj6E1UHg5eeWVcWH/c
-	 sSIMfXVcVt7hZq/G4CVmAH0pqgKcCHXhrHFqRKz577uGc/zfKqipD/SLZgdwi4LJwmmTF
-	 POb2mYPTpxO4Ea6uaLQ6R9xJ9DdVjUmXVsZYIJzpYWulw/dGL84864S8GHdSJbK14uQ==
+	t=1797440496;
+	b=Z6iWIixoeRXNQ66TOAV0CSJ+cFDmG58wijiw+Y4xQBYV01CVexz2pJ7OUlwuwSHtACVU
+	 1eTV7HtzO9ut+TJ1BbpzmRK8zxgqHa3brUx+kOZ+mXFR8s3rU0ZUw95KoEedcTW9lGjKL
+	 hIl8+MpdVSGATO+x2hpGC+bZ5xmZMPApACX/hmMk9zMiNQDMoKhafUwQb4InS1V8uWDzM
+	 JO4LP3HVzcP0N2Q2DlLnwm/nALz0tsmLAHcsB1tszcHfhTJ7JRRDpHppkSGX5AEuPxyKU
+	 TH5V7Jes1FRjRF/2E7bID0ezLyumbDVBAZgBLX3ahxYo/e2c1iI45R68ZR0cq0kavLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440496;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=67Bkc4DPjLOi+jBrMnOjTEz94lzgmcGYft+HfR/5FAM=;
-	b=wWwfh3+/k5LPrvhCyJf+KDTMor+i4NBtxxXZAtoHO9+cxRdpNlQjQLAEpSYs2BRuehlR
-	 2lzjCSKj5jmGYMzNL6dfh0n3WD+gn4hwT0Iu6kU1f51nOMlVlIYmZfmnjkB+DGM9IOrnU
-	 yfUXpoRZF6y5tAmqqQyZtqrW62nMEKRJ0a0jfhxpQNqLU9qHBmo0mPoVvY0NoO/8Wc9Gg
-	 e1Q5I3SSBNkVsCWg/1Hru1RWSFIbXlE7ghcX3MpAjnq4BGgAtVx48mKiuIyEjUZxD10q+
-	 Fb511VC5joEiKVFBWSTWuV/7wxKuhysWRz+T0jsjwieBUwkQrTe0+2PmTApzlJZAbQw==
+	bh=dyGvIaAtgTRiV4PtqL+ywvTTzAVzdcopZ20X17Kne0U=;
+	b=bNmdiw81GH0w+b8SHHy0oiQyTRn7iiLDzwvPdzBxjndzmQjYWaXF3RNmx3luJeoZDkF/
+	 SnA7BqVrfUcJ/z9vwfNuEcRs3HbC9sUZG/mTC9DftFHlPRqRLmDlyCsJ+dYFTK3alG3wb
+	 8J8x3wiiqDWO+IIRahUgdT3uiIEd8+LAoxBV1qXi2vfgzUCRf0LEu7rd2BSlmTVlHQSBy
+	 tmdqWe91xhzItlnv1gUtyd9+1l+WRi2UUmuG0S5IiMcNGzSeRPf/lYTtuJDXYX0GVpNbF
+	 4Y/Dh4K41QFSEHVQKQL7hxvqDidufiIDR2zKJyDsAst+/Ffb8oKGUFSOvpOH3J2ZMlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="m28p/VgQ";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GXcS+HSZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A017606A327;
-	Wed, 16 Dec 2026 17:01:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7824F606A320;
+	Wed, 16 Dec 2026 17:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m28p/VgQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDDDC1F01566;
-	Wed, 16 Dec 2026 17:01:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GXcS+HSZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C20D91F01566;
+	Wed, 16 Dec 2026 17:01:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440493;
-	bh=67Bkc4DPjLOi+jBrMnOjTEz94lzgmcGYft+HfR/5FAM=;
+	s=korg; t=1797440496;
+	bh=dyGvIaAtgTRiV4PtqL+ywvTTzAVzdcopZ20X17Kne0U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m28p/VgQsWaTJKsiWDwoqjFDQkEnEzjrv07u7NDC9+YeLmL1Rdb7nF+pTVj3nbkMR
-	 T74rBiMP7EKxCqr89RIGzXVBeMjEituT5oZBX5PpQDVghWbdE6JK5lIJ41Ud45Tghd
-	 xewQW1kVBSeW6spEPgEEGcSKIGZVfe/u2+tar9yQ=
+	b=GXcS+HSZCfoGDhBz1HQQi/K9S29UExwqNd5DDVBwRBOMkaKmEECo+4M9XpQlOAkiz
+	 9DJZCdiXRMnccZugnrPh5aav90s34y7Y5SMNeqKezdEPi6/1GUM97GjraQqaVeoNCX
+	 Wo3jhruweO2D2GCkvEo3z97wNuFNJScxtwiJXwiI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Pavel Begunkov <asml.silence@gmail.com>,
 	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 6.12 087/747] io_uring/rsrc: export io_check_coalesce_buffer
-Date: Wed, 16 Dec 2026 15:42:37 +0100
-Message-ID: <20261216145308.024414958@linuxfoundation.org>
+Subject: [PATCH 6.12 088/747] io_uring: dont vmap single page regions
+Date: Wed, 16 Dec 2026 15:42:38 +0100
+Message-ID: <20261216145308.049966546@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,115 +69,56 @@ Content-Transfer-Encoding: 8bit
 
 From: Pavel Begunkov <asml.silence@gmail.com>
 
-Commit 7427b0b49ad51304c041ffb8c413f342e148cdea upstream.
+Commit de3b9e2e48190be28473ea84c384bc64931facf7 upstream.
 
-io_try_coalesce_buffer() is a useful helper collecting useful info about
-a set of pages, I want to reuse it for analysing ring/etc. mappings. I
-don't need the entire thing and only interested if it can be coalesced
-into a single page, but that's better than duplicating the parsing.
+When io_check_coalesce_buffer() meets a single page buffer it bails out
+and tells that it can be coalesced. That's fine for registered buffers
+as io_coalesce_buffer() wouldn't change anything, but the region code
+now uses the function to decided on whether to vmap the buffer or not.
 
+Report that a single page buffer is trivially coalescable and let
+io_sqe_buffer_register() to filter them.
+
+Fixes: c4d0ac1c1567 ("io_uring/memmap: optimise single folio regions")
 Signed-off-by: Pavel Begunkov <asml.silence@gmail.com>
-Link: https://lore.kernel.org/r/353b447953cd5d34c454a7d909bb6024c391d6e2.1732886067.git.asml.silence@gmail.com
+Link: https://lore.kernel.org/r/cb83e053f318857068447d40c95becebcd8aeced.1733689833.git.asml.silence@gmail.com
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/rsrc.c |   22 ++++++++++++----------
- io_uring/rsrc.h |    4 ++++
- 2 files changed, 16 insertions(+), 10 deletions(-)
+ io_uring/rsrc.c |   13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
 --- a/io_uring/rsrc.c
 +++ b/io_uring/rsrc.c
-@@ -877,11 +877,12 @@ static int io_buffer_account_pin(struct
- 	return ret;
- }
- 
--static bool io_do_coalesce_buffer(struct page ***pages, int *nr_pages,
--				struct io_imu_folio_data *data, int nr_folios)
-+static bool io_coalesce_buffer(struct page ***pages, int *nr_pages,
-+				struct io_imu_folio_data *data)
- {
- 	struct page **page_array = *pages, **new_array = NULL;
- 	int nr_pages_left = *nr_pages, i, j;
-+	int nr_folios = data->nr_folios;
- 
- 	/* Store head pages only*/
- 	new_array = kvmalloc_array(nr_folios, sizeof(struct page *),
-@@ -918,15 +919,14 @@ static bool io_do_coalesce_buffer(struct
- 	return true;
- }
- 
--static bool io_try_coalesce_buffer(struct page ***pages, int *nr_pages,
--					 struct io_imu_folio_data *data)
-+bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
-+			      struct io_imu_folio_data *data)
- {
--	struct page **page_array = *pages;
- 	struct folio *folio = page_folio(page_array[0]);
+@@ -926,15 +926,10 @@ bool io_check_coalesce_buffer(struct pag
  	unsigned int count = 1, nr_folios = 1;
  	int i;
  
--	if (*nr_pages <= 1)
-+	if (nr_pages <= 1)
- 		return false;
- 
+-	if (nr_pages <= 1)
+-		return false;
+-
  	data->nr_pages_mid = folio_nr_pages(folio);
-@@ -939,7 +939,7 @@ static bool io_try_coalesce_buffer(struc
+-	if (data->nr_pages_mid == 1)
+-		return false;
+-
+ 	data->folio_shift = folio_shift(folio);
+ 	data->first_folio_page_idx = folio_page_idx(folio, page_array[0]);
++
+ 	/*
  	 * Check if pages are contiguous inside a folio, and all folios have
  	 * the same page count except for the head and tail.
- 	 */
--	for (i = 1; i < *nr_pages; i++) {
-+	for (i = 1; i < nr_pages; i++) {
- 		if (page_folio(page_array[i]) == folio &&
- 			page_array[i] == page_array[i-1] + 1) {
- 			count++;
-@@ -967,7 +967,8 @@ static bool io_try_coalesce_buffer(struc
- 	if (nr_folios == 1)
- 		data->nr_pages_head = count;
- 
--	return io_do_coalesce_buffer(pages, nr_pages, data, nr_folios);
-+	data->nr_folios = nr_folios;
-+	return true;
- }
- 
- static int io_sqe_buffer_register(struct io_ring_ctx *ctx, struct iovec *iov,
-@@ -980,7 +981,7 @@ static int io_sqe_buffer_register(struct
- 	size_t size;
- 	int ret, nr_pages, i;
- 	struct io_imu_folio_data data;
--	bool coalesced;
-+	bool coalesced = false;
- 
- 	*pimu = (struct io_mapped_ubuf *)&dummy_ubuf;
- 	if (!iov->iov_base)
-@@ -996,7 +997,8 @@ static int io_sqe_buffer_register(struct
+@@ -997,8 +992,10 @@ static int io_sqe_buffer_register(struct
  	}
  
  	/* If it's huge page(s), try to coalesce them into fewer bvec entries */
--	coalesced = io_try_coalesce_buffer(&pages, &nr_pages, &data);
-+	if (io_check_coalesce_buffer(pages, nr_pages, &data))
-+		coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
+-	if (io_check_coalesce_buffer(pages, nr_pages, &data))
+-		coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
++	if (nr_pages > 1 && io_check_coalesce_buffer(pages, nr_pages, &data)) {
++		if (data.nr_pages_mid != 1)
++			coalesced = io_coalesce_buffer(&pages, &nr_pages, &data);
++	}
  
  	imu = kvmalloc(struct_size(imu, bvec, nr_pages), GFP_KERNEL_ACCOUNT);
  	if (!imu)
---- a/io_uring/rsrc.h
-+++ b/io_uring/rsrc.h
-@@ -56,6 +56,7 @@ struct io_imu_folio_data {
- 	/* For non-head/tail folios, has to be fully included */
- 	unsigned int	nr_pages_mid;
- 	unsigned int	folio_shift;
-+	unsigned int	nr_folios;
- 	unsigned long	first_folio_page_idx;
- };
- 
-@@ -85,6 +86,9 @@ int io_register_rsrc_update(struct io_ri
- int io_register_rsrc(struct io_ring_ctx *ctx, void __user *arg,
- 			unsigned int size, unsigned int type);
- 
-+bool io_check_coalesce_buffer(struct page **page_array, int nr_pages,
-+			      struct io_imu_folio_data *data);
-+
- static inline void io_put_rsrc_node(struct io_ring_ctx *ctx, struct io_rsrc_node *node)
- {
- 	lockdep_assert_held(&ctx->uring_lock);
 
 
