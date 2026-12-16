@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439830;
-	b=AuY42l5fhkZVTfJOaXOQLU/5VFFak2Qj92Sga9x/azMKUTkandK+KqJAMEvZ4lekHhPL
-	 NGWrPjCgwyLk4Mv87eF/HRZentERM1EI7Nbijce7LJDrNkog7LSAWBttWWArpZ8BnLIH3
-	 m+kMuo5ePpleaTkhwLpihPnaRUEkLw7b0CtwAKgpGVtNJrN1wxXhVQykc2Uw3/ktt2OAL
-	 11/+B11/+Wvl1qpYlSpGl0SmBrKcfPz/fG4k0613M3I8Ft2W7kwemeS+6xp8svIPe2odr
-	 +jQTMci7WJO3PsaUa6GpC0OE2UTNNGTFMYeE4l3OScpFbcLX2AwxIz9Igj92COuoCcw==
+	t=1797439833;
+	b=Xp69mcEKNSd8zjwVkmnp+XSI6vch0exutj1zFy8tmeok/RWHLMFxfdMzEfDu/haYijsy
+	 upr3U6lSujBHlAIfn1UI+9PyZ2ZRnqtnTw2pdbgxbrfJUW6I2vgXD2Iawt7/M7kilI5Z4
+	 Cw4r+vddE1KhdVzNjKVMYE0pNqkxM9IDOnQUihRKXowzhm2j4CBnMUfU4pKxeL+48P3a2
+	 klvuczxhJEATy7aWdJL8kFF2hq5xgPaAfMhO5W/1anxkq8wODl5b/kU4HDprRXCnan5XZ
+	 ofVjPtXou3YHiANuMYnbXgZ5SPmhDJ0Y8l4CmoTwU3txtUZFgfa/zSO1owd+69IX+BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HyY1HH4DP7moTLnesAIKVbvqzkTkkGDhMwKkYW7ZdnM=;
-	b=HV0zGPQtTDCqJDjsDfajUcliPb+ozzaFTxGOi1HKInyNWqha9pOJHJFrYMhj0ck8nJbW
-	 rOMp9Ll/kwIT6axRJKWCwNYmWNA6GB04JyBbuLHwSMKhATfLt9ttGO/y6FClLY9sW2KuJ
-	 YZGjXJqFZ2I186lh1fcrlIEYG4cHZGH97id72QAT5r07DVUYCALCKI9uin1IgSIe47G/D
-	 hdxT2UaN13by2AEH6S4G32hcP8W6TtGxsbwd28KJp+AJGoVN7IJAw9KnE3YJ/uEb/LD+S
-	 HLNkiH/Sp3G2tr2XZLvbMTaMoYhS7EZh/+NqZAn/ySeZMVGEknmMxaEdeUhoaH7yP/g==
+	bh=u+b7/DIQcMVmwm1+D4JdUrEIytaWIYtYezBvXSSBqHM=;
+	b=BkiTJO8JIHOI/2LDkb58OWt2suyBqMxVakqhsekH+6+SheNB/fsz7qjbIBgFPzBe/iXg
+	 UoyuQWMIL9r+ohT0GSeTYYUAZJ/emiY8WyFgDZsc/fJmaH7mSmmfz9eOrtz8/MO7SO/nE
+	 iCZZeHUqM8Tmk4e/Hn0JEnSqiNFGnzQGeoq4BV70bFxL0lPWkNigcwlycs8ffmzYgVItS
+	 /Qlh+WoneoHF42nk9UW5YGVEJm/YsAJIdY1Dp6rr7YSPnc0sPXtEvcqMkx0CQ6lZt2nQO
+	 TJ2QI9k1fp/aeT8z/tL2Jl18ffrw9cq6+ojl6TDJwSV3SzHU1FPJNpXxSR5SQd302RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ujWv4YU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="MlXxv/WZ";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AED1606A31D;
-	Wed, 16 Dec 2026 16:50:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25D0F606A31D;
+	Wed, 16 Dec 2026 16:50:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1ujWv4YU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE5651F00936;
-	Wed, 16 Dec 2026 16:50:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MlXxv/WZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7954A1F00936;
+	Wed, 16 Dec 2026 16:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439830;
-	bh=HyY1HH4DP7moTLnesAIKVbvqzkTkkGDhMwKkYW7ZdnM=;
+	s=korg; t=1797439833;
+	bh=u+b7/DIQcMVmwm1+D4JdUrEIytaWIYtYezBvXSSBqHM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1ujWv4YUS//YPEcepr7uQhXtVKJDSbFe9o9CLU+kZHssKm+A1Ujoo8U3PIAmnXN5W
-	 /TUiN2iVBOynedP5EeJ/C8mbjCD0bfUgnjWItUV7jwFoHigCqBW0L990MV3n5WOZ3O
-	 OsJDHDz0LeiVbGCdbrbgiMoW8D0NABTRzjAh1QnM=
+	b=MlXxv/WZSk66w28fvPn/hCZ8iq8rjo+PYlpGrQKKL+ICf+m0MoFCL+HdVu7WfW/h3
+	 NhNqKtH8PE2B7dj6flEN+vatfXvbO2sAg9IOMFqHsd8tXzAkurcD5UEPwepbadr2Jz
+	 Q251HOoYymfh61UiAEWPYTWUEa62dT1rmQm/PkXY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anfernee Cao <anferneemelokc5@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 835/986] pmdomain: core: clear states after freeing them
-Date: Wed, 16 Dec 2026 15:51:34 +0100
-Message-ID: <20261216145348.936073458@linuxfoundation.org>
+Subject: [PATCH 6.18 836/986] pmdomain: imx8m-blk-ctrl: Remove the power notifier on probe failure
+Date: Wed, 16 Dec 2026 15:51:35 +0100
+Message-ID: <20261216145348.962064302@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,55 +70,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anfernee Cao <anferneemelokc5@gmail.com>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 
-commit 831f98ccaebdb71649519eea75094f16a633fc89 upstream.
+commit 4ea9ccc93ed7c3e220541a668da49d2d3c4c9a04 upstream.
 
-genpd_free_data() frees the genpd power states through the ->free_states()
-callback, but leaves genpd->states and genpd->state_count pointing at the
-freed memory.
+If devm_of_platform_populate() fails, the probe returns leaving the
+power notifier registered on the bus power domain, while the memory
+holding it is released. Remove it.
 
-Providers that allocate the states themselves hand them over to genpd by
-setting ->free_states().  When they fail after genpd has taken over, they
-still run their own free helper, as psci_pd_init() and the RISC-V SBI idle
-driver do:
-
-    remove_pd:
-            pm_genpd_remove(pd);  /* frees states via ->free_states() */
-    ...
-            dt_idle_pd_free(pd);  /* frees them again */
-
-The second call dereferences the freed states array and frees it again,
-causing a use-after-free and a double free.
-
-Clear genpd->states and genpd->state_count once the states have been
-freed, so that a later free helper becomes a no-op.
-
-This issue was found by manual code inspection.
-
-Fixes: 9d976d6721df ("cpuidle: Factor-out power domain related code from PSCI domain driver")
-Cc: stable@vger.kernel.org # v5.18+
-Signed-off-by: Anfernee Cao <anferneemelokc5@gmail.com>
+Fixes: 9cb6d1b39a8f ("soc: imx: imx8m-blk-ctrl: Scan subnodes and bind drivers to them")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-227073@kernel.org
+Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Reviewed-by: Peng Fan <peng.fan@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/core.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/pmdomain/imx/imx8m-blk-ctrl.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/pmdomain/core.c
-+++ b/drivers/pmdomain/core.c
-@@ -2347,8 +2347,11 @@ static void genpd_free_data(struct gener
- 		ida_free(&genpd_ida, genpd->device_id);
- 	if (genpd_is_cpu_domain(genpd))
- 		free_cpumask_var(genpd->cpus);
--	if (genpd->free_states)
-+	if (genpd->free_states) {
- 		genpd->free_states(genpd->states, genpd->state_count);
-+		genpd->states = NULL;
-+		genpd->state_count = 0;
-+	}
- 	kfree(genpd->gd);
- }
+--- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
+@@ -347,10 +347,12 @@ static int imx8m_blk_ctrl_probe(struct p
  
+ 	ret = devm_of_platform_populate(dev);
+ 	if (ret)
+-		goto cleanup_provider;
++		goto cleanup_notifier;
+ 
+ 	return 0;
+ 
++cleanup_notifier:
++	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
+ cleanup_provider:
+ 	of_genpd_del_provider(dev->of_node);
+ cleanup_pds:
 
 
