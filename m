@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444944;
-	b=iGqYj9hLT3Q8zKd4omMLfh+c7rsfZUu2Wja0QJIFEqZvlEOyE108QIBN0MBMjuh2gGb1
-	 W1DdFuOXiNnAxZ+d3dxhBQIPbBrl6DGsYD5qNi0N1PyryxrrerKBtBYtxJUPgDtpUb753
-	 0/Sym+fKQjbcj6LPMS132CitCi/hBWKO/bum3j30yXEMrWB64iZE+1+5xgxMexXX3hIsK
-	 TyYAqYcI1lSB3HqcemJLCNKJ8eydhGZS/9H5C69u22oqIPZJ/iLtc0XIktsFGDPm1b0l5
-	 DMqTD3ZvHgJlSLKY8JXxxf9oeRRGB0qhghCJ5Q1cRhGadJbVjs4golcFTAjGeo1Srmg==
+	t=1797444947;
+	b=C6Nh/45HC6vQOUJnenPs1nGlZcQVwrRcM0VqyVruIiIK8nSf4B3IpTrVLxd3aHqGuXJ4
+	 NGlnVLDjR1C/f7HuxSP1e6BztY0hwrQcSMLcw8GZ94riN0FYVealHG7sMysz+trlcOpn2
+	 5Kj+NrH2o9nDgJDOEPZNbazlEEHWznlZV5zU0RSsvupWnqDDIRx6wDQvXZBpSmOU+YYDl
+	 fAGNcfSnsf0KLHyTfHctxUTdG1DUoxgfP9HQUD3HMTsUTbjZB9YAvBNQo5i/y7ufd7WKR
+	 Bb9CyY77v+IvfV/ehd/eHvK53Brrr9dI/1A+E0c9X3pBYH7vZ5cT8+Jzxi90ly2w29Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GEp/i2rItRTb5xY3MIVdVsLRHG+QvXrAscvipFxTJM=;
-	b=E/wlKX8KgZ+KY/UDTwqeBbiKQ4Yx0q6PJvsXxDw6Dg6S1EfinWrmB2xk6QHcEMuoB52o
-	 vZCe1duYV2tqa5qxrG7Ds5yQfoN2lVimssUK2jcDIpCWKxSYkDk1/0xWyPqq98af7fNFH
-	 hYXcOXS3MvIjUgI1e0wQa1JI4dHzSKLb+rASSueWmXnTqiovcWu/XdrXk7YtbMGJF2W0z
-	 h78ZAsaSGLx5SLfmriZWngg12wilCJltsDvpoi0IIG7kSh7U7mmNpVpmZ1rkoCVJhVi8V
-	 tYXEtlhmMHHV4/2h4H65ORhui/7pniutYLpEUCth6Y8wm3hwxJ/JGp66lbxlZrOSztA==
+	bh=XQw2/9mOktNVZuIkmA7YFlBCKsYcPOg1eegDW7HsuhE=;
+	b=U7uq/+bwRqUOpd2DSi20gMR0EuLk3NArNd759JBd+mg2V4Z+qzq6AvygJm6tvkNdrvGH
+	 ddoCXGl3fwel+8w92buvW6D89i04TvW918jQSnUBpD31yxxCVt2lsNJivK2otBRd/vqa/
+	 go+XDc7Xc9JruXQv7TSYJAEzplIbBEtPyv00jeTfW1Kaj5KGg41nNut2rGfIOx2DmyXSh
+	 ISy1tPRhy/yql0GruiyyRg6cBxeGz9Mnx/Z3VXhfZME7YAG1Cqi9x83QO+EN0UZda2qMW
+	 fOrC8VxPq8uSjyW3ydnJb258QB2gazCDWSe4HdB908HsKm6IEKNGQwF6dnerkIBxXyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUQVsdrH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ped0ipLB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A11606A337;
-	Wed, 16 Dec 2026 18:15:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8773F606A32C;
+	Wed, 16 Dec 2026 18:15:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUQVsdrH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26CAA1F01568;
-	Wed, 16 Dec 2026 18:15:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ped0ipLB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC2E1F01562;
+	Wed, 16 Dec 2026 18:15:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444944;
-	bh=1GEp/i2rItRTb5xY3MIVdVsLRHG+QvXrAscvipFxTJM=;
+	s=korg; t=1797444947;
+	bh=XQw2/9mOktNVZuIkmA7YFlBCKsYcPOg1eegDW7HsuhE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SUQVsdrHSO+kaMTG/w6VizE3SrhhPS8KJaw+EMT9gBHobH44IMJydWpUOEEWvzHwM
-	 1PHUm9+94qziPCZ9XZ5aBvO20KXjc1cs+DndLxKpDcFioUc2VnVF+SGK2+G4pg1D5G
-	 RM5E+TTEOAKuFDzUHtiKnnh5ATOlBjCZ/F486UaA=
+	b=Ped0ipLBydtgB2QzWWtBVOf6gBbXZPcZvpVXDmEzogdFFC+6AjEiFGOxj7KOIf77b
+	 HimUmuxx/+LOvKQwIOquGmAE0u3hRigXnA2ONK9E1XXPMEUem0ndMOG0EhUB2CVMLr
+	 nANJMv1sLdKR19umKqJLNhXY/UpMijvvSh0GtvDQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Felix Hoffmann <f3lix.dev@gmx.de>,
 	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Kapil Vaswani <kapil@presceralabs.ai>,
+	Piyus Kedia <piyus@iiitd.ac.in>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 6.1 285/540] can: j1939: avoid address-claim timer deadlock
-Date: Wed, 16 Dec 2026 15:49:02 +0100
-Message-ID: <20261216145254.068618763@linuxfoundation.org>
+Subject: [PATCH 6.1 286/540] can: j1939: do not pass a NULL skb to the socket layer
+Date: Wed, 16 Dec 2026 15:49:03 +0100
+Message-ID: <20261216145254.097732496@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,131 +69,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Felix Hoffmann <f3lix.dev@gmx.de>
+From: Piyus Kedia <piyus@iiitd.ac.in>
 
-commit 32ef7b4de77b3462b1d784efecd2fcfd79ac9884 upstream.
+commit 0495e9b28d47d73bc8db82f646eb1b4c4ce1f890 upstream.
 
-j1939_ac_process() holds priv->lock while synchronously canceling an
-ECU's address-claim hrtimer. The timer callback takes the same lock. If the
-callback starts on another CPU after the receive path takes the lock, the
-callback waits for priv->lock while hrtimer_cancel() waits for the callback
-to finish. This deadlocks both CPUs and makes the system unresponsive.
+Check for a NULL skb in j1939_session_completed() and end the session
+with EPROTO, so that sockets reading the error queue get an RX abort.
+Print a rate-limited warning, because a peer can cause the missing skb.
 
-Replace the callback's blocking lock acquisition with write_trylock(). If
-the lock is busy, move the expiry forward and restart the timer. This lets
-a concurrent hrtimer_cancel() observe the callback finish and remove the
-requeued timer. Without a cancellation, address mapping is retried shortly.
+A peer can send an ETP DPO at or beyond the end of the message.  When
+the session completes after that, j1939_session_completed() finds no
+skb and passes NULL to j1939_sk_recv(), which dereferences it.  The
+dereference happens in the receive softirq, so it is fatal:
 
-The failed write trylock does not necessarily mean that the address-claim
-writer owns priv->lock. Receive processing also takes its read side for
-other frames, and an active reader prevents write_trylock() from
-succeeding. Document both the address-claim writer and receive-path readers
-as possible sources of contention.
+  BUG: KASAN: null-ptr-deref in j1939_sk_recv+0xd4/0x3c0
+  Read of size 8 at addr 0000000000000018 by task repro/9528
+   <IRQ>
+   j1939_sk_recv+0xd4/0x3c0
+   j1939_xtp_rx_eoma+0x207/0x300
+   j1939_tp_recv+0x64c/0xa10
+   j1939_can_recv+0x51a/0x640
+   can_receive+0x19e/0x2a0
+   __netif_receive_skb+0x120/0x270
+   process_backlog+0x427/0xd50
+   net_rx_action+0x3f7/0x870
+   handle_softirqs+0x1e5/0x6a0
+   </IRQ>
+   netif_rx+0x89/0xa0
+   can_send+0x71f/0x7e0
+   raw_sendmsg+0x9ed/0xab0
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-Name the 1 ms retry interval J1939_ECU_TIMER_RETRY_DELAY_MS instead of
-using a literal in the callback. Track consecutive failures per ECU, reset
-the counter when its timer starts, and emit a warning guarded by
-net_ratelimit() on the fifth retry. Five is a pragmatic threshold for
-detecting unusual delay; it is not specified by J1939.
+This is only a mitigation, and it leaves the transport protocol alone
+on purpose.  The DPO is still not checked when it arrives, and no abort
+frame is sent to the peer.  Those checks need further changes in the
+session code, so they follow as their own patch once this one is in.
 
-The timer uses HRTIMER_MODE_REL_SOFT, so its callback runs from
-HRTIMER_SOFTIRQ with bottom halves already disabled. write_trylock() does
-not change bottom-half state and must therefore pair with write_unlock() on
-success. The write_lock_bh()/write_unlock_bh() pair is unnecessary in this
-context.
-
-This patch was created with LLM assistance.
+Found by AI-driven fuzzing built on top of syzkaller; the analysis was
+then checked by hand against the code.  Measured on current net.git main
+with KASAN and kasan_multi_shot=1, over one vcan pair, with the same
+reproducer each time: without this patch the report above and the panic;
+with it no report and no panic, and the new warning fires once per round
+of the reproducer, so the path is still being reached and is now handled.
 
 Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Suggested-by: Oleksij Rempel <o.rempel@pengutronix.de>
 Cc: stable@vger.kernel.org
-Signed-off-by: Felix Hoffmann <f3lix.dev@gmx.de>
-Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
-Link: https://patch.msgid.link/20260803101503.21023-1-f3lix.dev@gmx.de
-[mkl: convert Assisted-by: tag into prose]
+Co-developed-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+Signed-off-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20261201-ore-j1939-fixes-2026-11-30-v1-1-a40cb7bf9569@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/can/j1939/bus.c        |   34 ++++++++++++++++++++++++++++++++--
- net/can/j1939/j1939-priv.h |    1 +
- 2 files changed, 33 insertions(+), 2 deletions(-)
+ net/can/j1939/transport.c |   14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
---- a/net/can/j1939/bus.c
-+++ b/net/can/j1939/bus.c
-@@ -10,10 +10,19 @@
-  * Since rtnetlink, no real bus is used.
-  */
+--- a/net/can/j1939/transport.c
++++ b/net/can/j1939/transport.c
+@@ -1227,9 +1227,17 @@ static void j1939_session_completed(stru
  
-+#include <linux/net.h>
-+
- #include <net/sock.h>
+ 	if (!session->transmission) {
+ 		se_skb = j1939_session_skb_get(session);
+-		/* distribute among j1939 receivers */
+-		j1939_sk_recv(session->priv, se_skb);
+-		consume_skb(se_skb);
++		if (!se_skb) {
++			if (net_ratelimit())
++				netdev_warn(session->priv->ndev,
++					    "%s: 0x%p: no skb found for completed session\n",
++					    __func__, session);
++			session->err = EPROTO;
++		} else {
++			/* distribute among j1939 receivers */
++			j1939_sk_recv(session->priv, se_skb);
++			consume_skb(se_skb);
++		}
+ 	}
  
- #include "j1939-priv.h"
- 
-+#define J1939_ECU_TIMER_RETRY_DELAY_MS 1
-+/*
-+ * J1939 does not specify a lock-contention retry count. Five retries are a
-+ * pragmatic threshold for warning about an unusual address-claim delay.
-+ */
-+#define J1939_ECU_TIMER_RETRY_WARN 5
-+
- static void __j1939_ecu_release(struct kref *kref)
- {
- 	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
-@@ -109,6 +118,8 @@ void j1939_ecu_unmap_all(struct j1939_pr
- 
- void j1939_ecu_timer_start(struct j1939_ecu *ecu)
- {
-+	ecu->ac_timer_retries = 0;
-+
- 	/* The ECU is held here and released in the
- 	 * j1939_ecu_timer_handler() or j1939_ecu_timer_cancel().
- 	 */
-@@ -131,7 +142,26 @@ static enum hrtimer_restart j1939_ecu_ti
- 		container_of(hrtimer, struct j1939_ecu, ac_timer);
- 	struct j1939_priv *priv = ecu->priv;
- 
--	write_lock_bh(&priv->lock);
-+	/*
-+	 * j1939_ac_process() cancels this timer while holding priv->lock.
-+	 * Don't block here, otherwise the timer and receive paths can
-+	 * deadlock waiting for each other on different CPUs. Retry shortly
-+	 * if the lock is held by the address claim writer or by a reader on
-+	 * the receive path.
-+	 */
-+	if (!write_trylock(&priv->lock)) {
-+		ecu->ac_timer_retries++;
-+		if (ecu->ac_timer_retries == J1939_ECU_TIMER_RETRY_WARN &&
-+		    net_ratelimit())
-+			netdev_warn(priv->ndev,
-+				    "address claim timer retried %u times due to lock contention, name: 0x%016llx\n",
-+				    ecu->ac_timer_retries, ecu->name);
-+
-+		hrtimer_forward_now(hrtimer,
-+				    ms_to_ktime(J1939_ECU_TIMER_RETRY_DELAY_MS));
-+		return HRTIMER_RESTART;
-+	}
-+
- 	/* TODO: can we test if ecu->addr is unicast before starting
- 	 * the timer?
- 	 */
-@@ -141,7 +171,7 @@ static enum hrtimer_restart j1939_ecu_ti
- 	 * j1939_ecu_timer_start().
- 	 */
- 	j1939_ecu_put(ecu);
--	write_unlock_bh(&priv->lock);
-+	write_unlock(&priv->lock);
- 
- 	return HRTIMER_NORESTART;
- }
---- a/net/can/j1939/j1939-priv.h
-+++ b/net/can/j1939/j1939-priv.h
-@@ -36,6 +36,7 @@ struct j1939_ecu {
- 
- 	/* indicates that this ecu successfully claimed @sa as its address */
- 	struct hrtimer ac_timer;
-+	unsigned int ac_timer_retries;
- 	struct kref kref;
- 	struct j1939_priv *priv;
- 	netdevice_tracker priv_dev_tracker;
+ 	j1939_session_deactivate_activate_next(session);
 
 
