@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433423;
-	b=hVRbOJt6e/7VwwfQNsHRtdvmVSas89k5var8lA60jvwY1gxmpyyKfS7/Eo9wG8SWtu53
-	 Od7tTJNQnw7Tqod004Wb9D99WlJtfq2PK5d4vCZcQJFqSxYlFXpY74cZfsahYjOWHqczu
-	 9mlhrl0yFclLyW8hx5UwMipegxTRPd/zMQUc35VujnuYJoEsaOwS2W6UMRTzGuvgDWIco
-	 dkrkWGJ2DJurQ5tt2l5LHBjzKVBfUqWmjnWEcKKRMsoIsNE0OgM+ZEkaEwft32TifqRw9
-	 cdKTjj2VO2nMGJvRgURGBsdSZur0S36U3dy2BcfLUcMcXhSWGNlyYYKObhUEzKc782g==
+	t=1797433426;
+	b=LOa9/IrHcDB5Y4ersjhva2ZTE4AvHXTgwkx+qAJzRo1OhVZW+174jtSZiQ/iQ0mtaBii
+	 yXqboU8hIiO/9AYuk93LdVvZdDwR+pidXESWzTgSNyuE0zovImkOuPa+/D8eqGpL5SLqH
+	 KOKiJ5jDeoW6buERsaeBIS1xJf5pyTvHvDu6uvbyET7mJDbS8fvLXOZLMIXGaG2exIOLV
+	 nktJnq+CsGfOFx3V3Bg2f4KGl9ggri04qcPkgewGP9eTnbDEd4WQHJ81zCqtyCd8jK8ow
+	 vfU4B6E+jTNPdYViDxFBe/gTXQUIQPXrFvtlhYfNOuinc46UN9w6i5QdiH0k1ngAMuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433426;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=16eX0+/xTAFVA1NaywJ2nts92JIErn+aoEoIpS8eb8M=;
-	b=oRGUfgjACS5NsGkGvnOH5Bo6zaxWiFnLgATrqLy2HxQJofExxI8w5Uz1glPM8KhTnQC3
-	 5G3Ei10SO4CzgIxoIWEs6UJltsb28zvHuCY+Iv4+/qEVVtAeOpMKXfzaNrR/o1WPfVexd
-	 Dxt7OVI9j1xbeBDBE5ASwkxqMR0xJ4Qdm33eRBoqhRLukQdUoFalmGMYxXnig3nILw01Q
-	 jziqzwtlBmjBib4WzljMy1b4RWsrCtYWlxZP623FoBeaJAe694DejtHd45LrGprnj3ULx
-	 IwCL6/vswLZlv7V/Os3al4Yw27NgVmd4TuvxpZjQ8Sb8t4GOdhAsenFZARvOD/muvyQ==
+	bh=NVY1SHULyvpVqbtY1sBMvTzJ3c+2IpKo7hC9pokkU40=;
+	b=wX/jAvB4rRCDE+Xgpk5KEv6HnjPKDKez5XZNSUz2gUykN+7X62KAe9qQCauwEAkvH8pf
+	 BYzmjlXdSWR9OJnwds26FKo6n8qk7WXGa8daaz/3qD3X5zRvQXjVRwAp7Ky3FVbirrZ1b
+	 qL0JtR62uzj0TaM8oQWjvmBbkNGoSLKYrvWn/vWDYRd/MHRDCIzc5uBOusj4sG0hO0xaP
+	 8FT3oQmDopS4L7NOotuYXKj7oRByyPmqay0T2SsOY9gGCjgR3oI/9rrxlLxJ4rxbs105h
+	 sIevFWCkeHkQ8lYOHTK6pKYWNwI/g/8SHteu4khorflT/hyeSg/I8hRgPHV1mRCA/aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOw+pjmc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wr8Bjh2g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B787D606A32C;
-	Wed, 16 Dec 2026 15:03:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B3D606A320;
+	Wed, 16 Dec 2026 15:03:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rOw+pjmc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C0F11F01566;
-	Wed, 16 Dec 2026 15:03:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wr8Bjh2g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D165F1F0156A;
+	Wed, 16 Dec 2026 15:03:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433423;
-	bh=16eX0+/xTAFVA1NaywJ2nts92JIErn+aoEoIpS8eb8M=;
+	s=korg; t=1797433426;
+	bh=NVY1SHULyvpVqbtY1sBMvTzJ3c+2IpKo7hC9pokkU40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rOw+pjmcpRH+3atp7XZNKDVLmXG0FouuQ94/7XKQeBOJYtDxrU5AUs+Tjv9UIgTCB
-	 R9CT9X3JT7T9RH4X4mSn0BLNR8DewpKm1c9HK0J75fc/lUvb+lYJkpyxytay+MG4dZ
-	 V9f2gIZi0ujmV1uuh1g4dCRjJo4iM0wa7R4/Pczo=
+	b=Wr8Bjh2gwI9fejg1C6lGdfyF/2dViLJARTEoPLXpQDTKYt+N1z+iFffO246xhpaPZ
+	 0an2Od69PLogfVVD2ltDzcgNodGcf4yL1bxEp9IKE4svQ3GNhljIXAJSYF8iyEO28c
+	 44KZa/LegG3bAMpUc8hbU+Te9Vu1DfQHkBG4nRJA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Nowlin <alexander.nowlin@intel.com>,
-	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
-	Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Kyuwon Cho <kyuwon.cho@skku.edu>,
+	Xin Long <lucien.xin@gmail.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0161/1124] ice: skip the SW pin description on boards with generic DPLL pins
-Date: Wed, 16 Dec 2026 15:38:22 +0100
-Message-ID: <20261216145346.605139383@linuxfoundation.org>
+Subject: [PATCH 7.3 0162/1124] sctp: use GFP_ATOMIC for ASCONF primitives
+Date: Wed, 16 Dec 2026 15:38:23 +0100
+Message-ID: <20261216145346.628910435@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,102 +69,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Oros <poros@redhat.com>
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-[ Upstream commit 5173a63cb747b8fdfa4f546583e234f02b402c88 ]
+[ Upstream commit c6200c8035ef341800264128530210056f498f15 ]
 
-ice_dpll_init_info_sw_pins() describes the SMA and U.FL wrappers by
-pointing them at fixed positions of the input and output arrays, inputs
-4 and 5 and outputs 0 and 1 on an E810-C SFP, and reads the ref-sync
-partner of the input it picked. The arrays are sized by the pin counts
-firmware reports. On a board that does not match the Intel reference
-layout the driver has already fallen back to generic pins, and when
-such a board reports fewer pins than the reference the reads run past
-the end of the arrays.
+The auto-ASCONF address work queue invokes sctp_primitive_ASCONF() from its
+timer while holding the address work queue and socket spinlocks.  The
+generated primitive wrapper passes GFP_KERNEL to sctp_do_sm(), so transmit
+allocation can enter reclaim from softirq context:
 
-The wrappers are never registered on a generic board, but
-ice_dpll_init_pins() still calls ice_dpll_pin_ref_sync_register() on
-them, so a stray nonzero partner from the out of bounds read would pair
-NULL pins.
+  BUG: sleeping function called from invalid context at
+    include/linux/sched/mm.h:322
+  Call Trace:
+   <IRQ>
+   __alloc_skb (net/core/skbuff.c:705)
+   sctp_packet_transmit (net/sctp/output.c:604)
+   sctp_outq_flush (net/sctp/outqueue.c:1177 net/sctp/outqueue.c:1225)
+   sctp_do_sm (net/sctp/sm_sideeffect.c:1826 net/sctp/sm_sideeffect.c:1211)
+   sctp_primitive_ASCONF (net/sctp/primitive.c:198)
+   sctp_send_asconf_add_ip (net/sctp/socket.c:695)
+   sctp_addr_wq_timeout_handler (net/sctp/protocol.c:648)
 
-Describe the wrappers only when the static pin table is in use and keep
-their ref-sync registration under the same condition. The default
-programming of the PCA9575 clock mux stays on the generic path, a board
-that has the mux still needs its SMA connectors switched to inputs.
+Use GFP_ATOMIC for the ASCONF primitive.  Keep GFP_KERNEL for the other
+primitive wrappers, which are not called by this timer path.
 
-Fixes: 2dd5d03c77e2 ("ice: redesign dpll sma/u.fl pins control")
-Tested-by: Alexander Nowlin <alexander.nowlin@intel.com>
-Reviewed-by: Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>
-Signed-off-by: Petr Oros <poros@redhat.com>
-Link: https://patch.msgid.link/20261202211046.3007751-3-poros@redhat.com
-Acked-by: Tony Nguyen <anthony.l.nguyen@intel.com>
+Fixes: 9f7d653b67ae ("sctp: Add Auto-ASCONF support (core).")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+Acked-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/179634185399.673697.10672277502364413487@skku.edu
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/intel/ice/ice_dpll.c | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ net/sctp/primitive.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/ice/ice_dpll.c b/drivers/net/ethernet/intel/ice/ice_dpll.c
-index 8705da46f9e93..887cee304452c 100644
---- a/drivers/net/ethernet/intel/ice/ice_dpll.c
-+++ b/drivers/net/ethernet/intel/ice/ice_dpll.c
-@@ -4125,15 +4125,15 @@ static int ice_dpll_init_pins(struct ice_pf *pf, bool cgu)
- 			if (ret)
- 				goto deinit_sma;
- 			count += ICE_DPLL_PIN_SW_NUM;
-+			ret = ice_dpll_pin_ref_sync_register(pf->dplls.sma,
-+							     ICE_DPLL_PIN_SW_NUM);
-+			if (ret)
-+				goto deinit_ufl;
- 		}
- 		ret = ice_dpll_pin_ref_sync_register(pf->dplls.inputs,
- 						     pf->dplls.num_inputs);
- 		if (ret)
- 			goto deinit_ufl;
--		ret = ice_dpll_pin_ref_sync_register(pf->dplls.sma,
--						     ICE_DPLL_PIN_SW_NUM);
--		if (ret)
--			goto deinit_ufl;
- 	} else {
- 		count += pf->dplls.num_outputs + 2 * ICE_DPLL_PIN_SW_NUM;
- 	}
-@@ -4487,7 +4487,9 @@ static int ice_dpll_init_info_rclk_pin(struct ice_pf *pf)
-  * @pf: board private structure
-  *
-  * Init information for software controlled pins, cache them in
-- * pf->dplls.sma and pf->dplls.ufl.
-+ * pf->dplls.sma and pf->dplls.ufl. The wrappers are only described when
-+ * the board matches the static pin table, a board with generic DPLL pins
-+ * keeps the arrays undescribed and only runs the SMA control setup.
-  *
-  * Return:
-  * * 0 - success
-@@ -4502,6 +4504,8 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
- 	int i, ret;
- 	u8 data;
+diff --git a/net/sctp/primitive.c b/net/sctp/primitive.c
+index 782d673c3fba5..fb35db7122024 100644
+--- a/net/sctp/primitive.c
++++ b/net/sctp/primitive.c
+@@ -48,7 +48,8 @@ int sctp_primitive_ ## name(struct net *net, struct sctp_association *asoc, \
+ 	ep = asoc ? asoc->ep : NULL; \
+ 	\
+ 	error = sctp_do_sm(net, event_type, subtype, state, ep, asoc,	\
+-			   arg, GFP_KERNEL); \
++			   arg, SCTP_PRIMITIVE_ ## name == SCTP_PRIMITIVE_ASCONF ? \
++			   GFP_ATOMIC : GFP_KERNEL); \
+ 	return error; \
+ }
  
-+	if (d->generic)
-+		goto init_sma_ctrl;
- 	if (pf->hw.device_id == ICE_DEV_ID_E810C_QSFP)
- 		input_idx_offset = ICE_E810_RCLK_PINS_NUM;
- 	phase_adj_max = max(d->input_phase_adj_max, d->output_phase_adj_max);
-@@ -4567,6 +4571,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
- 		ice_dpll_phase_range_set(&pin->prop.phase_range, phase_adj_max);
- 	}
- 
-+init_sma_ctrl:
- 	if (!ice_is_feature_supported(pf, ICE_F_SMA_CTRL))
- 		return 0;
- 
-@@ -4585,7 +4590,7 @@ static int ice_dpll_init_info_sw_pins(struct ice_pf *pf)
- 	if (ret)
- 		return ret;
- 
--	ret = ice_dpll_pin_state_update(pf, pin, ICE_DPLL_PIN_TYPE_SOFTWARE,
-+	ret = ice_dpll_pin_state_update(pf, d->sma, ICE_DPLL_PIN_TYPE_SOFTWARE,
- 					NULL);
- 	if (ret)
- 		return ret;
 -- 
 2.53.0
 
