@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445535;
-	b=aQNObBssh7BATctSh/AG7az6tOdpudU16/HHtQdlAbAzzhXiOpRnX2tkjFINLJ0h6AnZ
-	 nxjW61hrpfopd6zy+geCWzvk7gQeMiMC0LX7GHg7ai0/DqCGgJvVftx0xFuVIpc7kBJYw
-	 vixWDwCnYXmMCsAB4Ypc1Sp2qcv+b3bfs89T0rbxTadjaDyQyDxbMc5akWnSnn/1R/tMB
-	 tNb83WAt/aZp/q/ISnKnXesemwkUnJ3M1Kn3Pvg4yaIY0s+zBcIpSooeWSTn7YscHaCq3
-	 4isBiHGZlIiBOE9lGc0Lc/pA/8hnv8fBDVRPwf7Zqz2ZoRoS4WwLgI+mjxE/Js+PTqQ==
+	t=1797445538;
+	b=PadTNQMzkIZWtY/H+c1tULPdw8+hXXkGTBgw6YuSKB7BogeidvIFu/QNJzPsBZmsNGVg
+	 3Nac+4ccfISFUz3/5oImctYLf8eNRIiiy8HlbvMym4GOoExDhwb+xLPD/5I+4Evdf1VjS
+	 iaefDfpKa8ELtLIgpvhYb6Cpy1CBBvjCSxDklSrzXAP1Lc08AIiuCa8B1iOJpIVjbvkT8
+	 kpv2JivSlfFJmxhNWvD8TTTjz8YecpTORatcfxIg0L+we+Phxu3z8X6P7tWrhRbdagwx8
+	 6TZQCY9llkeVwh7V5ffs/oezHMmn1OY/LCaC34Zqq9CRug3IijS9Wxl03u4BKnSeG0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k9a3Hpg56IgmQephUprYkpZvAGeQpmgwY4TibXR0zBU=;
-	b=OxIUStqqQ9JV9tOnNLhBIt2aJtsHeYXIunbJegF63SI0tFiM7g5xaPAUAN6b0hCLY53J
-	 nwFE3Ev/QgSnZHygZ9Zi2/pvTfO0eAZh8BxYNSnTOcUuBFowB1SylAdgmmf2ebHZZ/HXn
-	 4wHTKV+7mkeo84ct72ElquccELWrKptTKzticNZ73bGJG7fMQyJngSmTxactKVoyXHItG
-	 wUYibmQoZq0Oj4XgqvFboH8t+656D4IwGmCmfDEGOmgqnDATaUZqKyRXLXvonx9HaFR60
-	 Z+2x25Mnx7g2ZvMHPC9EO5XVlf3kbtltTjkx2Wzrr82UWjSt/SlvtE4ZFKaoP6fG8vQ==
+	bh=KAlH5OYnPttxoGHpJoml/Sd5vMaSAzlHEcC1aOrQsqo=;
+	b=BPp07jq4hITPg7OjJL+i6cUXtY8cATUcSxMODMd635OPbOpkPaSKllq0zVcjppHMRyfA
+	 AD/k2SHS0WusUMyNVhhiOpyWsHXdywpx42eqCCZXqlMn5iqi4cuvp1LFyCZyzm/JAYVjH
+	 EVAUOvcWoSlLWh6mPErR1zvLjpzLFvsfXXm8sLF8sRgbQpXnJO+u7mVDNGQ05xqtSqXae
+	 hPNIGql3kwgyiM5hKHUawrFPhVAfw0WKIcnLe9/3wsLWUkQ7/sRFSmd2yORmej1XUzwPN
+	 T9XOyttJwKyrU6vi5O8ImBBbYqnfDKt1XDy48T+lZBIDLPLWrxfdOdq0q87OE4y1j7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FehxyAeA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNoWodkt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6348E606A31D;
-	Wed, 16 Dec 2026 18:25:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB1A606A31D;
+	Wed, 16 Dec 2026 18:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FehxyAeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B62A41F01562;
-	Wed, 16 Dec 2026 18:25:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNoWodkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F49F1F01562;
+	Wed, 16 Dec 2026 18:25:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445535;
-	bh=k9a3Hpg56IgmQephUprYkpZvAGeQpmgwY4TibXR0zBU=;
+	s=korg; t=1797445538;
+	bh=KAlH5OYnPttxoGHpJoml/Sd5vMaSAzlHEcC1aOrQsqo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FehxyAeAX0b5/aTNU5U6TU/fdQZdN6BFOsGyflKRqgfpxbf9z3qcL3YAPlLNEdRcw
-	 e2w65uSHIMKJac2XidfzpLbr6niRmvzBTkqMBDqYrTrqker4Lzg8f1Gw6ug/MSrGj7
-	 wq5BFjdO/Um2QzP8XmBP0FGSt+HH5V40NCzS33v0=
+	b=sNoWodktWIWIP2i+vd9JcldhwgF7gmh5LPWDwcEZuZXrZDAMwrukcwrhYF0SQ/dpF
+	 ePQ5+Np/rlMztNa+U5NCkvO+TpA8DO58iS2xlpeFc1ltEK2pSr+XPkhj0OuifORLdL
+	 xPS6mchpBrzBKIdUKiTWWWrWT7DLvaUwq9hrKddM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Gabriel Goller <g.goller@proxmox.com>,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.1 456/540] seg6: check segments_left in the pulled SRH to fix an out-of-bounds read
-Date: Wed, 16 Dec 2026 15:51:53 +0100
-Message-ID: <20261216145258.883887283@linuxfoundation.org>
+	"Oliver F. Brown" <oliver.brown@oss.nxp.com>,
+	Stefan Ghetu <stefan.ghetu@nxp.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
+	Vinod Koul <vkoul@kernel.org>
+Subject: [PATCH 6.1 457/540] phy: freescale: phy-fsl-imx8-mipi-dphy: Fix hs_zero underflow
+Date: Wed, 16 Dec 2026 15:51:54 +0100
+Message-ID: <20261216145258.910171958@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,68 +70,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Oliver F. Brown <oliver.brown@oss.nxp.com>
 
-commit 229a3df3965f65d673a40b89433518812091eee5 upstream.
+commit 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3 upstream.
 
-get_and_validate_srh() relies on ipv6_find_hdr() and IP6_FH_F_SKIP_RH
-to ignore a routing header whose segments_left is 0. ipv6_find_hdr()
-reads the field where the packet data is, which can be a page
-fragment. seg6_get_srh() then pulls the header into the linear area,
-and nothing checks the field in that copy.
+The hs_zero timing is computed as
 
-A sender that can still write to the fragment, as with an AF_PACKET TX
-ring, can change the field from 1 to 0 between the two reads.
-advance_nextseg() then decrements it to 255 and copies
-srh->segments[255] into the IPv6 destination address, an out-of-bounds
-read 4088 bytes past the start of the SRH:
+	n = (144 * (hs_clk_rate / 1000000) - 47500) / 10000;
+	cfg->m_prg_hs_zero = n < 1 ? 1 : n;
 
-  BUG: KASAN: slab-out-of-bounds in advance_nextseg+0x2a7/0x2b0
-  Read of size 16 at addr ff110000128e9030 by task seg6_sl_race/289
+hs_clk_rate is an unsigned long, so the subtraction is done unsigned and
+wraps for any rate below about 330 MHz, where 144 * MHz < 47500. Because
+n is a u32, the wrapped value is never seen as negative and the "n < 1"
+clamp does not take effect. The garbage value is then truncated into the
+8-bit m_prg_hs_zero register field. At the minimum supported rate of
+80 MHz this programs 199 on 64-bit and 181 on 32-bit, instead of the
+intended minimum of 1.
 
-An unprivileged user can trigger this from a user and network
-namespace, with a seg6local End route and a TX ring on loopback. The
-16 bytes are returned in the ICMPv6 error sent for the new destination
-address: a kernel heap memory disclosure.
+Make n signed and do the arithmetic in int so the clamp works on both
+32-bit and 64-bit. The divided rate is at most 1500, so 144 * 1500 fits
+easily in an int.
 
-get_and_validate_srh() used to check the pulled header. Commit
-fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to
-0") replaced that check with the lookup flag.
-
-Fix this by checking segments_left in the pulled header again. The
-other SRH fields are already validated there, by seg6_validate_srh().
-A header that the lookup skips is still skipped, so a packet with a
-second SRH is handled as before.
-
-Fixes: fbbc5bc2ab8c ("seg6: ignore routing header with segments left equal to 0")
+Fixes: f4c8116e294b ("phy: Add driver for mixel mipi dphy found on NXP's i.MX8 SoCs")
 Cc: stable@vger.kernel.org
-Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Reviewed-by: Justin Iurman <justin.iurman@gmail.com>
-Reviewed-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Link: https://patch.msgid.link/20261202063404.6809-1-juanagusnicco@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Oliver F. Brown <oliver.brown@oss.nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+Link: https://patch.msgid.link/20261110120546.6247-1-stefan.ghetu@nxp.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv6/seg6_local.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/net/ipv6/seg6_local.c
-+++ b/net/ipv6/seg6_local.c
-@@ -224,6 +224,13 @@ static struct ipv6_sr_hdr *get_and_valid
- 	if (!srh)
- 		return NULL;
+--- a/drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c
++++ b/drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c
+@@ -191,8 +191,7 @@ static int mixel_dphy_config_from_opts(s
+ 	unsigned long ref_clk = clk_get_rate(priv->phy_ref_clk);
+ 	u32 lp_t, numerator, denominator;
+ 	unsigned long long tmp;
+-	u32 n;
+-	int i;
++	int n, i;
  
-+	/* IP6_FH_F_SKIP_RH makes ipv6_find_hdr() check segments_left in place,
-+	 * possibly in a page fragment that the sender can still write to.
-+	 * Check it again now that the SRH is in the linear area.
-+	 */
-+	if (srh->segments_left == 0)
-+		return NULL;
-+
- #ifdef CONFIG_IPV6_SEG6_HMAC
- 	if (!seg6_hmac_validate_skb(skb, srh))
- 		return NULL;
+ 	if (dphy_opts->hs_clk_rate > DATA_RATE_MAX_SPEED ||
+ 	    dphy_opts->hs_clk_rate < DATA_RATE_MIN_SPEED)
+@@ -276,7 +275,7 @@ static int mixel_dphy_config_from_opts(s
+ 	cfg->mc_prg_hs_prepare = dphy_opts->clk_prepare > lp_t ? 1 : 0;
+ 
+ 	/* hs_zero: formula from NXP BSP */
+-	n = (144 * (dphy_opts->hs_clk_rate / 1000000) - 47500) / 10000;
++	n = (144 * (int)(dphy_opts->hs_clk_rate / 1000000) - 47500) / 10000;
+ 	cfg->m_prg_hs_zero = n < 1 ? 1 : n;
+ 
+ 	/* clk_zero: formula from NXP BSP */
 
 
