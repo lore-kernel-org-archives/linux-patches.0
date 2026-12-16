@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435495;
-	b=jVs3nOT/bQ3yMGD3wRGjox5cFIrVstG4KWFYQYkKuXD0TUcrHZQgwdvo9RItbRoC5yKd
-	 zbCmPBEi/QAybCz39BVwYvRp8Dmm/LYpKdn4TBbF/xx5vv0b9mElQz6kago4uL6wkoWOM
-	 9xXGM+BppsKD92bsu61imZirCEOPYNceVNAfQgN0paqjtWlV4VGm/G6/7ht60DJj16WgB
-	 weogygnGKr185A54a2iStKxlbvwiXtsn7bmkKzUw/nPOp64KDVM6NbTsSBV93iSEzed0+
-	 otXzKwseOy1zFtFceOElMIvhCOL+fIHKlCE19NzNlfXNtPnZjfiSETUyAXinix1vh7g==
+	t=1797435498;
+	b=UwMmSYNoHruomYA20waJF6rRfHMVqS2EKMtUzHOYeNubSIVglHf69Q4qMgYmNxw5E6cq
+	 dz4CR3lWzFzsx9EWTzg3o4M6R2iKHZ/F72469OSNgrz5idS9EwpBrlq/X6zmbFs1ZXx+j
+	 5kXE0PG3WfQzhgEOPuAw0bLds3Tv6a2eYC7pUeMI4mUYJVrGr5m4Fq+y8sksrZWoa0O1n
+	 kn6ZM0IkgEC9ODIuNfuSRs1uh1tuLJIP/4c2IXHjzmXERGGnFbJS21/bbaplczsnbxl6W
+	 zMkuBgpNvR9zXsgWqiy8FXfhqOUvPV3d7AzHUEUDOkQViUa/hw8KK2jUpn2RDCofqZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435498;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o6CkYEPgMut4w+8YX0waRfW5PYS6PkxEgHQ9GgGBp6Q=;
-	b=3TD0P0eF0exttblkg/PWsa2f67m1g2ot/W1zeWEVqFhNqUq7UPVRJI1Ma4qrzHd9l6oT
-	 jX0hzZVJA8/4ojBi9Y2wQFfwBD/fo6xYsTE1Db1einJ7cQTT7cv2KK8yJUQmKQslBHJW5
-	 CnbBU8aLSVZWNeynwqrJxEzvmsN863NwqX1mr3GPZ+xzbx2IK7331CCRDqNkEVoBOXRdm
-	 FTkWTyjRtONgW139rxtF7BCVOxAYRhIUq/fZzS5gyOAxI6/bGQo6zYQNiEuVpoIcdCwzG
-	 MjYE6rld5TW3QPMxiYpym7aNYsCs6t+NBggUCq8DfvpsT4IICoTzTb42wqa2Eo7owJQ==
+	bh=x8ymVhLMb0iQ8ZvhCy7S6S/B1fIUP/F7xFdYp+SzIas=;
+	b=vD/nSu/fs5pYR2wHiX1yGpOnUZIOTnnAehqpUfDIgQ7Yayusqz+rRiu6J7qS64zieACL
+	 c4yA182GWVvAox1ccVYgc4jVm0aspthZCd1Fu8/Gzhh2SyBW5Yps6Jr4QyKGwB5CENQaU
+	 WEJpKlqQPbSSxZ61F8RNkE2ppajVGJz3S1zYW6i7A0fYUsyauCWuShbOjwJNexNEYHXua
+	 ZkqvcbbOasVJcv6SMnE0X212Y7lRGk7HvWAR0b/V58E8K7r2GG5dPKh8ZIvdIHqqPi7K/
+	 /L0iw7ZBoq2HpIYGe+CET7DDV/MiD9GvU39DGEGr6YOTe5ApWWeF8IC4lAAwjdiE7+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BqbS+H7d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RADDM5ux;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2DD606A320;
-	Wed, 16 Dec 2026 15:38:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC271606A31D;
+	Wed, 16 Dec 2026 15:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BqbS+H7d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DF151F00936;
-	Wed, 16 Dec 2026 15:38:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RADDM5ux
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC3C1F00936;
+	Wed, 16 Dec 2026 15:38:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435495;
-	bh=o6CkYEPgMut4w+8YX0waRfW5PYS6PkxEgHQ9GgGBp6Q=;
+	s=korg; t=1797435498;
+	bh=x8ymVhLMb0iQ8ZvhCy7S6S/B1fIUP/F7xFdYp+SzIas=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BqbS+H7d+Tn6RZ3c5o2zjZ27zSJG4GOz74mrz+rhzdw7198ntAbAOIU4mDp9O7BMn
-	 sTbuidORqMCV6AKxyC4xjYxjEcr1dgtu9RaExSSXi2fpH82s58fBQN/HGJZvOn4MC0
-	 eVmEFXeZlrvv+tBJkTuso6lvVreqoeLxJXTI9+AA=
+	b=RADDM5uxLpWl37K3hkO2E7zLJG8u0pgp+WpKWFAjHQ3qcliO1Yn7E/pzpjbZiX2s2
+	 RN4HtekIjSmQiky5httxvzyATOX6aLWpHiwP9ZL0Z+414YNAp2MdvUeZrQC1f8maig
+	 8f9IiL5Un0Eov+qWfTEx7gs8stJUi2+yQp8l6BIU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH 7.3 0720/1124] usb: gadget: udc: Clear a pending connection when starting the UDC
-Date: Wed, 16 Dec 2026 15:47:41 +0100
-Message-ID: <20261216145400.817239425@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Kyle Farrell <kaf@nwlink.com>,
+	Neill Kapron <nkapron@google.com>
+Subject: [PATCH 7.3 0721/1124] usb: gadget: u_audio: dont exceed maxpacket when adding a residue frame
+Date: Wed, 16 Dec 2026 15:47:42 +0100
+Message-ID: <20261216145400.843495888@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,59 +68,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexey Charkov <alchark@flipper.net>
+From: Kyle Farrell <kaf@nwlink.com>
 
-commit 39fbb9ba8831ca5af2792af50d9d9a02dbe710a3 upstream.
+commit d14ac98f16a6bcb9d0b8ec49bfd39e4eef793c7d upstream.
 
-Since commit 62911bc82b03 ("usb: gadget: udc: skip pullup() if already
-connected"), usb_gadget_connect_locked() returns early when
-gadget->connected is set. A connection requested while the UDC is
-stopped sets that flag too, without enabling the pullup. A later
-gadget_bind_driver() or soft_connect "connect" then finds it set and
-never enables the pullup, so the host doesn't see the gadget until it is
-unbound and bound again.
+u_audio_iso_complete() clamps the base packet size to ep->maxpacket
+and accumulates fractional-frame residue in p_residue_mil. Once a
+whole frame has accumulated, it is appended to the packet without
+checking whether it fits within ep->maxpacket.
 
-This happens whenever a UDC driver reports VBUS through
-usb_udc_vbus_handler() while no gadget driver is bound, e.g. when a
-Type-C port controller switches the controller to the device role at
-boot, seconds before userspace binds a configfs gadget.
+Only append the extra frame if it fits. Consume the accumulated
+residue whether or not the frame is sent, preventing it from growing
+when the additional frame cannot fit. When the frame fits, behavior
+is unchanged. Otherwise, the stream cannot sustain the requested
+sample rate.
 
-The pullup is never enabled while the UDC is stopped, so clear
-gadget->connected once it starts. The bind connects according to the
-VBUS state that the core tracks anyway, and a function that deactivates
-the gadget during bind still has the connection recorded for
-usb_gadget_activate().
+For example, with 27 channels of 32-bit samples at 19200 Hz on a
+high-speed link with p_hs_bint=3, the required packet size of 1080
+bytes is capped at 1024. The base packet is 972 bytes, but appending
+a residue frame increases it to 1080 bytes, exceeding the allocated
+request buffer by 56 bytes.
 
-Fixes: 62911bc82b03 ("usb: gadget: udc: skip pullup() if already connected")
-Cc: stable@kernel.org
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
-Link: https://patch.msgid.link/20261117-udc-connect-v3-1-9413b491d213@flipper.net
+Fixes: 9bb87f168931 ("usb: gadget: f_uac2: send reasonably sized packets")
+Cc: stable <stable@kernel.org>
+Link: https://lore.kernel.org/linux-usb/sashiko-outbox-174688@kernel.org/
+Signed-off-by: Kyle Farrell <kaf@nwlink.com>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261026231026.721536-1-kaf@nwlink.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/usb/gadget/function/u_audio.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/udc/core.c
-+++ b/drivers/usb/gadget/udc/core.c
-@@ -1235,8 +1235,16 @@ static inline int usb_gadget_udc_start_l
- 	}
+--- a/drivers/usb/gadget/function/u_audio.c
++++ b/drivers/usb/gadget/function/u_audio.c
+@@ -230,9 +230,13 @@ static void u_audio_iso_complete(struct
+ 		do_div(div_result, uac->p_interval);
+ 		do_div(div_result, 1000000);
+ 		if ((unsigned int) div_result >= uac->p_framesize) {
+-			req->length += uac->p_framesize;
++			/* req->length is bounded by ep->maxpacket above. */
++			if (uac->p_framesize <= ep->maxpacket - req->length) {
++				req->length += uac->p_framesize;
++				pr_debug("increased req length to %d\n", req->length);
++			}
++
+ 			uac->p_residue_mil -= uac->p_framesize * p_interval_mil;
+-			pr_debug("increased req length to %d\n", req->length);
+ 		}
+ 		pr_debug("remains uac->p_residue_mil %llu\n", uac->p_residue_mil);
  
- 	ret = udc->gadget->ops->udc_start(udc->gadget, udc->driver);
--	if (!ret)
-+	if (!ret) {
- 		udc->started = true;
-+		/*
-+		 * The pullup is never enabled while the UDC is stopped, so any
-+		 * connection recorded meanwhile was only a request. Forget it,
-+		 * so that the next usb_gadget_connect_locked() enables the
-+		 * pullup rather than returning early.
-+		 */
-+		udc->gadget->connected = false;
-+	}
- 
- 	return ret;
- }
 
 
