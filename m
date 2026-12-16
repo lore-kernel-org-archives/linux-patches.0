@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439506;
-	b=JaiGmbB72owWjfmdVmOIQm2iRPsBK4TcXlTRy2/Kl0DZp13gG/qLl2FJzOnjElPAUxme
-	 0E2OpL/nbD5RxLQqqRM8iOOLeoonV4JbTaP46W+iS+M84/119V3gO16aTeug/ftoR2dCB
-	 Ae6JIqeZQA3Gk6+ZN2lQavMs15AAEcqjsJgj01D5py16ZxFEf5sy6YmBEWQEKivnjUCnr
-	 XSqRP8e4Wc8/IwUk/r7+3/5TPd1oUC7Sq6wTCrZyOhMiDh4DcEBhya+tMfmHysuJdseT+
-	 TXQ/b2I5OpVjIpv2wr3KaNRsjgd7gvfEkWHqiTn343pFMXnt48dNIo5qfW1oDxS13Jg==
+	t=1797439509;
+	b=2/XTMkrGs3dZ/O4iDw4CDdE0xXKodFdfLBlcAku/cd/JhUxvGh2bCVCKVbWokVi1JNGC
+	 Ytc2J7r/TXgrnh/qz07qKzkDrseDHnqu8bIpN4lVY0epcvgYjOKz9eWLSTxvfOWz3YFVr
+	 rWEcNvluTvzVQJfcg2cPWSJnOpwS8ZYzvgKIUqYlOZ45xxEUOlgtdk0nFqXx8ETMFaiq+
+	 +WFB8yFQ5/KG5tY0XY6lYjGZRvqWxeZI9Ns2mdLvwoBZrL/N9/ZbtQEZmPCnXyqnLfyKM
+	 01ZN1lMP/Xm8FoSoWRNvZ8NZBW+sdfrvJDaUkeKmb7inSk45r7GjJ04lO31TMPP3hIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U2n/ZDl9E5q9KafQL4PTDucqDVgbSNtA+ROILxHoX2g=;
-	b=1AZKWuIZtANpZ+ESZTztM6tV309LmcLc0+6uxNR7+2G8s2xIOULOVtXRTg7cON6xRkK2
-	 xu2A6HO3zIPpiuTezaQXN8ZfPfU69vwV8Zh0fJffW4XG6OFQd0SxSb5FCoS2CPnfZi+mF
-	 4mKk3jXmrIQrJY/Kjku3S/NwjAVzXyWzWQVpnaizX2FxZ9zdMM3sS0SIgRb659zHnQe6b
-	 m+Vm7RdkL4dC6jNoi61L3xe9GlS6ZMt1pfxB9dAgzqrgtnVCckw1yHdKzRiXpNmtEUv0p
-	 iBtSGDpBWV8ZiB28QjgC0aYT/bDtktPJXWiT4A5q4mR2N+czVhpdL+R/YO5cJPi4/tA==
+	bh=9NaZSm1zFWTc5do/GuA607FSDr0mPPrwjfZ1I6VulQQ=;
+	b=V7j6sowdyutO2+wZ/VXEeep46a7S2q+cxFA3zESdiveUYQuSHH/PVnKzxsmYT8pF0xRw
+	 r6GlImF2Rb9jVAD7v/lmbNVR+Kdg1qXUG1rtLaUu5YJ6N9/EE9m8Wkz4VR8iVXCAEHTBJ
+	 WJFjUgS95e1KWNOHDtq0rydveV3XGO0WVT94C1srF4EX+NDAyHcdjQ0Ph3RCZi/U1iT4B
+	 4sq/8tyIdsv4QfD54L+9cmxt60Ne5yJ8PtEL8tXIiIUsum9KiS7dGGW7sLI6HnU85DqcZ
+	 FPItO12gQozg14f88VY+RIXy+pfcvnyOCWvL/dlA9yImvUjq7l2LXPt62kkHk9Wr1dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LpFb6Fsx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PZ/30PNW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AED606A32D;
-	Wed, 16 Dec 2026 16:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80676606A321;
+	Wed, 16 Dec 2026 16:45:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LpFb6Fsx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1138F1F00936;
-	Wed, 16 Dec 2026 16:45:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PZ/30PNW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0F851F00936;
+	Wed, 16 Dec 2026 16:45:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439506;
-	bh=U2n/ZDl9E5q9KafQL4PTDucqDVgbSNtA+ROILxHoX2g=;
+	s=korg; t=1797439509;
+	bh=9NaZSm1zFWTc5do/GuA607FSDr0mPPrwjfZ1I6VulQQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LpFb6FsxtZpFmBFC9HUNONl2faq47dqnvcadjrQTo2Nh8y3Rj0yvmro0LnbuOJTp3
-	 WQAN9vtGB0Gw1bzoyKWwfbr40hBIPREoAce0onsK8dEeAOan7oJ9W+JRHL7PYOYeR7
-	 cxHYK0BCFt4UtohDhnIbRZy55A5R7QDCaI6riRQk=
+	b=PZ/30PNWf21CjZgrOvqjlM4HuyIzPtxvwAgEhjfNBCNV8o3NL1pGrz6RMCHut4fwx
+	 7IGKzQAjRNXaPqI9Vdp13PL1bRZhc8UTiR9tUqQAmacKyflaGOeLcnimY26fQaKZry
+	 lnrJAChfVLOTXdcMyf4VAXxMfWFg0FePmhmulvk0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Oleg Nesterov <oleg@redhat.com>
-Subject: [PATCH 6.18 684/986] uprobes: Add missing read memory barrier in prepare_uprobe()
-Date: Wed, 16 Dec 2026 15:49:03 +0100
-Message-ID: <20261216145345.302839514@linuxfoundation.org>
+	Hyunho Song <songhh06101@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>
+Subject: [PATCH 6.18 675/986] ipc/msg: serialize receive permission checks with IPC_SET
+Date: Wed, 16 Dec 2026 15:48:54 +0100
+Message-ID: <20261216145345.087306329@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,91 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Hyunho Song <songhh06101@gmail.com>
 
-commit 5dacbe2d94faa2bf32c2b577f8536873ad1ea6da upstream.
+commit 3c19a3c827f1c47541dae8a541a35a0606c64cf9 upstream.
 
-prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN to
-serialize concurrent callers (for example, register_for_each_vma() and
-uprobe_mmap()). The writer populates uprobe->arch, issues a memory
-barrier, and sets UPROBE_COPY_INSN in uprobe->flags.
+do_msgrcv() checks read permission before taking the queue lock.  IPC_SET
+can revoke access after that check and before the receiver joins
+q_receivers.  It then misses the IPC_SET wakeup and can receive a later
+message despite losing access.
 
-However, the lockless fast path at the start of prepare_uprobe() tests
-UPROBE_COPY_INSN and returns 0 without a paired read/acquire memory
-barrier. On weakly-ordered architectures, a concurrent caller taking the
-fast path can observe UPROBE_COPY_INSN set while subsequently reading
-stale or uninitialized fields from uprobe->arch (for instance,
-auprobe->bpinsn in ARM's set_swbp()).
+Take the queue lock before the receive loop so the permission check,
+message lookup and insertion into q_receivers are serialized with IPC_SET.
+The receiver releases the lock before sleeping.  On an -EAGAIN wakeup it
+reacquires the lock, removes itself from q_receivers, and keeps the lock
+for the next permission check.  The earlier revision [1] unlocked at the
+bottom of the loop only to lock again at the top.
 
-Use test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) on the fast path
-of prepare_uprobe() and switch the writer side from smp_wmb() to
-smp_mb__before_atomic() before set_bit(UPROBE_COPY_INSN, &uprobe->flags)
-to form a standard release/acquire pair. Also convert handle_swbp() from
-test_bit() + smp_rmb() to test_bit_acquire() for consistency.
-
-Closes: https://sashiko.dev/#/bug/linux-68084e34-bdf9-4e4a-8740-e4208f044e15
-Fixes: 4710f05fd146 ("uprobes: Fix prepare_uprobe() race with itself")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Acked-by: Oleg Nesterov <oleg@redhat.com>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/179636411309.1272823.9341041910865477849.stgit@mhiramat.c.googlers.com
+Signed-off-by: Hyunho Song <songhh06101@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Hyunho Song <songhh06101@gmail.com>
+Suggested-by: Manfred Spraul <manfred@colorfullife.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- kernel/events/uprobes.c |   24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
 
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -1098,7 +1098,11 @@ static int prepare_uprobe(struct uprobe
- {
- 	int ret = 0;
+ ipc/msg.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+---
+ ipc/msg.c |    7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -1132,14 +1132,13 @@ static long do_msgrcv(int msqid, void __
+ 		return PTR_ERR(msq);
+ 	}
  
--	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
-+	/*
-+	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
-+	 * below so stores to &uprobe->arch are visible to callers.
-+	 */
-+	if (test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
- 		return ret;
++	ipc_lock_object(&msq->q_perm);
+ 	for (;;) {
+ 		struct msg_receiver msr_d;
  
- 	/* TODO: move this into _register, until then we abuse this sem. */
-@@ -1118,7 +1122,11 @@ static int prepare_uprobe(struct uprobe
- 	if (ret)
- 		goto out;
- 
--	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
-+	/*
-+	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
-+	 * prepare_uprobe() and handle_swbp().
-+	 */
-+	smp_mb__before_atomic();
- 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
- 
-  out:
-@@ -2772,18 +2780,14 @@ static void handle_swbp(struct pt_regs *
- 	 * TODO: move copy_insn/etc into _register and remove this hack.
- 	 * After we hit the bp, _unregister + _register can install the
- 	 * new and not-yet-analyzed uprobe at the same address, restart.
--	 */
--	if (unlikely(!test_bit(UPROBE_COPY_INSN, &uprobe->flags)))
--		goto out;
+ 		msg = ERR_PTR(-EACCES);
+ 		if (ipcperms(ns, &msq->q_perm, S_IRUGO))
+-			goto out_unlock1;
 -
--	/*
--	 * Pairs with the smp_wmb() in prepare_uprobe().
- 	 *
--	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
-+	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
-+	 * in prepare_uprobe(). Guarantees that if we see UPROBE_COPY_INSN set,
- 	 * we must also see the stores to &uprobe->arch performed by the
- 	 * prepare_uprobe() call.
- 	 */
--	smp_rmb();
-+	if (unlikely(!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags)))
-+		goto out;
+-		ipc_lock_object(&msq->q_perm);
++			goto out_unlock0;
  
- 	/* Tracing handlers use ->utask to communicate with fetch methods */
- 	if (!get_utask())
+ 		/* raced with RMID? */
+ 		if (!ipc_valid_object(&msq->q_perm)) {
+@@ -1248,8 +1247,6 @@ static long do_msgrcv(int msqid, void __
+ 			msg = ERR_PTR(-ERESTARTNOHAND);
+ 			goto out_unlock0;
+ 		}
+-
+-		ipc_unlock_object(&msq->q_perm);
+ 	}
+ 
+ out_unlock0:
 
 
