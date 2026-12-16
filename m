@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443853;
-	b=fLcO12wbIyQ4iSEVV/SbT1/FXwUGLCKorjhfZf6XcXtxFqOWTNs7DJzmIqMLytc5iQyC
-	 BPxUZ76wty9z5iKRHReWdQf6lCbUeY1NhkaUh4/V/cM6gkcwFp9mjvEPDOqMcw0m5qWFB
-	 2cJj7sb6uu651LvvJmjzz+Rmo4Mu2eLOb3zQR9JCBsJh9Fv5zlB0mLiBPvqO3Hf6pbn6R
-	 SxrRHWDrZTLWjwYhlgS4JJ2rAOVzfOO6SDqoTsN8Gzox9zwXFdECvzzeyYVBX+jgEN+hn
-	 jpdnJlLui1xmydfY418WYzAFgJvAfEnBKhAQBtrmMyDcChufspOBoPr9EkBQzQPhCiQ==
+	t=1797443856;
+	b=hfeI7w0gvws5iNg5z8OQ2NDxsXumEA+p1yxPAgx2nsEE8naqfaGoP/VjdzXmuh5ptFeq
+	 fubCIdkp6reHiyWa0sLi3SburzMXVx4Z7KnZhlAVXa/VJS5mN5Ml4YzToky1iVGxGfDnQ
+	 eHQtWqHf0HvTc4uWKQQfvhEpD9/eM8vFquNTmylDAUrba3Dnk2iQ3UzK3ilXtpniC9odm
+	 RSyOybNKjio7Y6zhMZgxjSzpZx91XGim7zzegM97Iq0l6gRfIDWJpTJ3TUXVQ0+O6lfVJ
+	 skglVo5Pysis6X0YRXyu78KeHDhXEBiHiU9xj0OwVnmczkUihT1afB4wBEq15bKH36A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443856;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=F8UObaq3bVmvF077dAQKmori0IBx6gv+gEatG0gSWys=;
-	b=nKcekw+s8bavtKyvURaCm1/lMpxoVryVtiDIQ5M6Otf8MR8iwxNaYRYqkRTYCrQ/BXam
-	 EwrhAx36g0Q6oD4xJ5aGacseA7aj7u5XtWOkIyNrGaKkwvdZvu5kVs5YqMY11bv9iNDtl
-	 W0foJhgCIwH2xfTu39MAWDXy5ngp5Jw31MADsKAUy59ESigdw7CBsgvguvwqerIXhaUmh
-	 stXLOy9RWB/xyV2cefO8ln6letnvPURNdKqfKiq2vJfxemIBmwlXnRL0BULXUftaBHTUC
-	 +RisGzIq7lJkz1j163GEmOpJmku9jDxmnoYhbK5P+ysTH+214SyVFXSlS/L6g9UQsJw==
+	bh=5iyuEjnjhoKCSMoyaSmCOjxeZZrNXMFUsvRdSRHgtUQ=;
+	b=ijtBgFAyTWjPapVJD221Ws5oxFj8PQDVtr28LKfXpkjXVYjZ8wIMFkM3AZJQeK8+8NFy
+	 lW1SAyRqVKI+S+R8gmDfkgR/Ww3ZKK5voRnQpH4bDpkmho18gVjSAqcCl84R4+CySCLD+
+	 XMxLklETWSipQaHLhC/9qVEUAVoQyPWKgswjJX+fsAgtEwIVulHf7ztpCW2+FvYZ68wXH
+	 pdkM5rnaY4tXkSn0tLCBHWXXMzts703QyrOCVVP32DW/w4Ky3Pgqo7BTKGJPIBrlCdY4t
+	 f3/P+Yy6YtJn6SAPWdH/8FO5UL5Xg9tULHTgkBFUQroN0iROtsuXda+KsUBno81+OEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pSLtZTi6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gw4wVtq9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE46D606A33B;
-	Wed, 16 Dec 2026 17:57:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF163606A680;
+	Wed, 16 Dec 2026 17:57:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pSLtZTi6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40AC01F00936;
-	Wed, 16 Dec 2026 17:57:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gw4wVtq9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B431F00936;
+	Wed, 16 Dec 2026 17:57:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443853;
-	bh=F8UObaq3bVmvF077dAQKmori0IBx6gv+gEatG0gSWys=;
+	s=korg; t=1797443856;
+	bh=5iyuEjnjhoKCSMoyaSmCOjxeZZrNXMFUsvRdSRHgtUQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pSLtZTi6YaxRvRVdvHTAXXsmKkMjA6KXEteDHkAEM8KNqWkO5a1nmq6pJtRMvqV77
-	 lOSR09mDsUMetaGIFSLr3jtD3J3NkIFOWWaFA6t357PpMNVyCe6KLoO17T5Mdebx8e
-	 gyzhoXy9tfI3EVg4gVecNDWzOaESuCGnLi8xu2+Q=
+	b=gw4wVtq9sBIpHDX8LgG8ag6CE3HLZf9BzrdTmRn06KyWE3dG3DZIS7UAgMLGf+EmT
+	 Vu9MWfh30Y46wd6Thr5Ylj7zC7zIPD3+GxOlUfoKcUDGnOnOcmFWrRiQQja4ozmILU
+	 n3t3TDJ8ftTSIzsP0VbegKbInacWEMcQ6iMCzadc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ye Weihua <yeweihua4@huawei.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 535/631] ASoC: fsl_asrc: fix lock leak in request_pair() on repeated hw_params
-Date: Wed, 16 Dec 2026 15:51:51 +0100
-Message-ID: <20261216145308.422906439@linuxfoundation.org>
+Subject: [PATCH 6.6 536/631] ASoC: fsl_easrc: fix lock leak in release_context()
+Date: Wed, 16 Dec 2026 15:51:52 +0100
+Message-ID: <20261216145308.447910138@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,59 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Ye Weihua <yeweihua4@huawei.com>
 
-An already-owned pair can be requested again by a repeated hw_params()
-issued without an intervening hw_free().  The 6.6.y backport of the
-upstream pair ownership fix kept this tree's manual
-spin_lock_irqsave()/spin_unlock_irqrestore() locking, so the newly added
-early returns leave asrc->lock held with IRQs disabled:
+The 6.6.y backport of the upstream context ownership fix converted
+upstream's guard(spinlock_irqsave) to manual
+spin_lock_irqsave()/spin_unlock_irqrestore() locking, but the new
+"context is not owned" early return returns with easrc->lock still held:
 
-	if (asrc->pair[pair->index] == pair) {
-		if (asrc->channel_avail + pair->channels < channels)
-			return -EINVAL;
-		...
-		return 0;
-	}
+	if (easrc->pair[ctx->index] != ctx)
+		return;
 
-Once this branch is taken the lock is never released and the local CPU
-stays in IRQ-off context; any later fsl_asrc_request_pair() or
-fsl_asrc_release_pair() on the same controller deadlocks.
+This is precisely the ownership check the commit promises to support, so
+when it is taken the lock is never released and the local CPU keeps IRQs
+disabled; the next easrc lock user deadlocks.
 
-Use guard(spinlock_irqsave), as upstream does, so every return path
-releases the lock.  This is a 6.6.y-only fix; mainline uses guard() and
-is not affected.
+Guard the whole function with guard(spinlock_irqsave), as upstream does,
+so every return path releases the lock.  This is a 6.6.y-only fix;
+mainline uses guard() and is not affected.
 
-Fixes: d2f41139f27c ("ASoC: fsl_asrc: fix pair ownership on repeated or failed hw_params")
+Fixes: a8da2b929a20 ("ASoC: fsl_easrc: fix context ownership on repeated hw_params")
 Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/fsl/fsl_asrc.c | 5 +----
+ sound/soc/fsl/fsl_easrc.c | 5 +----
  1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl_asrc.c b/sound/soc/fsl/fsl_asrc.c
-index 01e3bab9a5d88..960b2bf02a260 100644
---- a/sound/soc/fsl/fsl_asrc.c
-+++ b/sound/soc/fsl/fsl_asrc.c
-@@ -218,10 +218,9 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
- 	enum asrc_pair_index index = ASRC_INVALID_PAIR;
- 	struct fsl_asrc *asrc = pair->asrc;
- 	struct device *dev = &asrc->pdev->dev;
+diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
+index 9fc67b1e79f04..9a0febbddcda2 100644
+--- a/sound/soc/fsl/fsl_easrc.c
++++ b/sound/soc/fsl/fsl_easrc.c
+@@ -1343,7 +1343,6 @@ static int fsl_easrc_request_context(int channels, struct fsl_asrc_pair *ctx)
+  */
+ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+ {
 -	unsigned long lock_flags;
- 	int i, ret = 0;
+ 	struct fsl_asrc *easrc;
  
--	spin_lock_irqsave(&asrc->lock, lock_flags);
-+	guard(spinlock_irqsave)(&asrc->lock);
+ 	if (!ctx)
+@@ -1351,7 +1350,7 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
  
- 	if (asrc->pair[pair->index] == pair) {
- 		if (asrc->channel_avail + pair->channels < channels) {
-@@ -259,8 +258,6 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
- 		pair->index = index;
- 	}
+ 	easrc = ctx->asrc;
  
--	spin_unlock_irqrestore(&asrc->lock, lock_flags);
+-	spin_lock_irqsave(&easrc->lock, lock_flags);
++	guard(spinlock_irqsave)(&easrc->lock);
+ 
+ 	/* Nothing to release if the context is not owned by @ctx */
+ 	if (easrc->pair[ctx->index] != ctx)
+@@ -1361,8 +1360,6 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+ 
+ 	easrc->channel_avail += ctx->channels;
+ 	easrc->pair[ctx->index] = NULL;
 -
- 	return ret;
+-	spin_unlock_irqrestore(&easrc->lock, lock_flags);
  }
  
+ /*
 -- 
 2.53.0
 
