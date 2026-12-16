@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440861;
-	b=Cd6KeWrVzChNHu0Wf1JncUFD+0O2SITwAtdCB2cWnS+RGpn64A+auDZemIqk4vVPG48d
-	 s/+bMwAQ0uhucWQ4zPDljWnbJry1goU5dxfWbZqYiZtCWMUpF58v5e9LAM0GGbwvw2veo
-	 Tm3SDLVWWJiquI5qPH9zXaClbHarzo6KhGO0YIRveQvtEEu0CiFy5yo3WC/A98dh4Hlxp
-	 y56ydW2P8lqTrrHEmSBv5B2DxSNS2oDUFJw3quTo4LzqtegY9a8OETq/Z22LWB7KHBJuz
-	 IM5/yEgNSThv3zlYd5BWhuAm7C+4qSvmbXveDPyXDH9tq8ATzPNEI8B6NAG/TJJ6qlA==
+	t=1797440865;
+	b=VB1L2q6nW6fRKaKGQETKO2oWFJqRYauzfG2HCeHfIQ5nJBTQ/1Hy3Z9NiQMWEu7K0fpL
+	 ywW007/WaBo5jesuTkirXHdgIHEqD3ZAxfHxW0qZCnLtzq4PdpDi+782R6y4IaNLyqoiQ
+	 UXiRnWiNtBOWixjVQ13dn8eWylXFCxrmmjslbheN16LSyD9zxStdbGWKo3ECLAlHJNZ0I
+	 SAc3FxiuC89UlxH4qQlqy8LnkKQ99gr0emPwblgxg23OZlfeSXu+IVruyHUmffqk1hjAX
+	 iQSWGrbpFlgmtR8JmYEkpV+nJs6s6UZ/gpg45RGreUElKsXgQYaQ/NSN0p2DH7KswTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440865;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xkz4cIp1XGtoG4meK/gnYFdFt5j4LP7ozNltUw0klmg=;
-	b=IUzlKJwtjyX8rwFdyKwMgEhO1+K+7KmIC9SvMxIln6CEHPn+YaL6ZE6khuwPEh4pK25U
-	 H5k6pVgJx0IUSW3VCh79G+WYMMXFb1ZioPwMDiJeRJa1ucH6wZ9oc2kEjch+J6YEe3QYB
-	 Mp7OlNDlcnzNYeBzi5pOi5RHqfvHiW3Gwthq3p9n66+h7AJiOFxcT7iXmlCUfz9HWS36j
-	 5eZ5JaSnZ5IdjgjYeyZj7equYWKjILnL4F5ExhxFBVjgubOTE3DmxRU0cLoOAsdmYgoih
-	 296DnW0pMo9lZxOshfrobLXc8adoqDc3ANIwAM0+1RKLxihCkDsGKHrg1fA3HzummMw==
+	bh=g9+TQ+x1hs71lnNzYu7TibDbz7mYpJ+kBr+r3vlmnRc=;
+	b=qFvhPPXtpy0RrqBNWtIIvQUji1pCIMMJKP2RqdBbg88hXtai5c3FLbqv3DgCkuMyniwZ
+	 0ZrR2vQQzpX8TnXfij9qY/PS1oI2+DP2M818Iuilule/AlBHHXp3/IHuCce2qqwa06G46
+	 P/GI0hoHQOg9m/RQKER+/tJWgA7Uz6MHrTOwvfA59uofaoOGO+qERCovn8CNI2qF2hzc2
+	 uExGHude9wW6sfuSe+mZF+ts9pxoPINfbHsuPucdC2RtMWSDz5CLzGYorlR/Vz+X6ag13
+	 7jt6IwxF3j5I2tqPvyVxDK3TxsimQCgjs3UPV6ig7oTwMBQg78fpDpwJoyyvGgmvkvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ewkC9rV7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCeZwDMf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC26F606A33B;
-	Wed, 16 Dec 2026 17:07:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCAF606A31D;
+	Wed, 16 Dec 2026 17:07:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ewkC9rV7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CFD81F01562;
-	Wed, 16 Dec 2026 17:07:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCeZwDMf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EF61F01562;
+	Wed, 16 Dec 2026 17:07:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440861;
-	bh=xkz4cIp1XGtoG4meK/gnYFdFt5j4LP7ozNltUw0klmg=;
+	s=korg; t=1797440864;
+	bh=g9+TQ+x1hs71lnNzYu7TibDbz7mYpJ+kBr+r3vlmnRc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ewkC9rV7CT3+Chn7c9Kvf6H5xhfjJMQcdr9sjcUfIzvGmnKQ2ZgUd3Y6fI2QN6PSq
-	 fpmZtlG9ZEvOg6UvYw14IcQyL9uBRzFgVaeAC1zsAm1l2CA8wCqNgKRFSdxjUOoD9L
-	 jSw7mewFO/bc/LNSWXFCRsEyf4V1MObrL2g8feYY=
+	b=FCeZwDMf6HZKxo1OK7CA9t2ARWyGPbRbtFWUv0RX2Hev1e5cbzygrL3OK2CIlDcWM
+	 HCwrCPbHGB4LpaRosyODowdIi8IhHUxi3LZ4nUfE/AxDaNZWiREv+AqXjKP7r/Z0ws
+	 qiJQYwrY42iCcjfyxQTlV+as/FKklSZim/f2gHIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 218/747] bpf, sockmap: Clear the resume state of a stopped psock
-Date: Wed, 16 Dec 2026 15:44:48 +0100
-Message-ID: <20261216145311.706314017@linuxfoundation.org>
+Subject: [PATCH 6.12 183/747] tipc: check the monitor record length before reading it
+Date: Wed, 16 Dec 2026 15:44:13 +0100
+Message-ID: <20261216145310.650199667@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,50 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 51e0f3d60be57379329b4933a1d63bbdbeb8b99e ]
+[ Upstream commit 8fe5b963ebd5b51df301f70ce2c686987df3af32 ]
 
-sk_psock_backlog() passes the skbs of psock->ingress_skb to the socket of
-the psock. When the socket has no room, the function saves the length and
-offset of the remaining data in psock->work_state. A later run continues at
-this offset and clears the state when the skb is complete.
+tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
+record before it checks that dlen covers the record header. A node
+whose monitor is not active sends its STATE messages without a record
+(tipc_mon_prep() leaves dlen at 0), which is the normal case in a
+cluster below the monitoring threshold, so the receiver reads these
+fields past the end of every such message:
 
-sk_psock_skb_state() saves and clears the state, but only while
-SK_PSOCK_TX_ENABLED is set. sk_psock_backlog() does not test this flag for
-each skb. If the socket closes during the loop, sk_psock_stop() clears the
-flag. The loop continues, but the state of the completed skb stays. The
-loop uses this state for all subsequent skbs and sends only part of their
-data. A closing socket may lose the end of a stream, but not the middle.
+  BUG: KMSAN: uninit-value in tipc_mon_rcv (net/tipc/monitor.c:499)
+   tipc_mon_rcv (net/tipc/monitor.c:499)
+   tipc_link_proto_rcv (net/tipc/link.c:2301)
+   tipc_link_rcv (net/tipc/link.c:1773)
+   tipc_rcv (net/tipc/node.c:2174)
+   tipc_udp_recv (net/tipc/udp_media.c:389)
+   udp_queue_rcv_one_skb (net/ipv4/udp.c:2433)
+  Uninit was created at:
+   __alloc_skb (net/core/skbuff.c:716)
+   tipc_msg_create (net/tipc/msg.c:104)
+   tipc_link_build_proto_msg (net/tipc/link.c:1857)
+   tipc_link_proto_rcv (net/tipc/link.c:2311)
 
-The state belongs to the skb at the head of ingress_skb. Always clear the
-state when this skb is complete. A stopped psock still saves no new state.
+Read the fields only after the dlen check.
 
-Fixes: 3b4f14b79428 ("bpf, sockmap: fix duplicated data transmission")
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: John Fastabend <john.fastabend@gmail.com>
-Link: https://patch.msgid.link/20261102072112.4160195-6-alexei.starovoitov@gmail.com
+Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179636224074.1014632.10566081812466493344@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/skmsg.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/tipc/monitor.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/net/core/skmsg.c b/net/core/skmsg.c
-index ba234b946c311..19539b822885c 100644
---- a/net/core/skmsg.c
-+++ b/net/core/skmsg.c
-@@ -664,7 +664,8 @@ static void sk_psock_skb_state(struct sk_psock *psock,
- 			       int len, int off)
+diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
+index 5e4585b034970..687ee464544b2 100644
+--- a/net/tipc/monitor.c
++++ b/net/tipc/monitor.c
+@@ -481,25 +481,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
+ 		  struct tipc_mon_state *state, int bearer_id)
  {
- 	spin_lock_bh(&psock->ingress_lock);
--	if (sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {
-+	/* No new state once the psock is stopped, but never keep an old one */
-+	if (!len || sk_psock_test_state(psock, SK_PSOCK_TX_ENABLED)) {
- 		state->len = len;
- 		state->off = off;
- 	}
+ 	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
++	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
+ 	struct tipc_mon_domain *arrv_dom = data;
+ 	struct tipc_mon_domain dom_bef;
++	bool probing = state->probing;
++	int i, applied_bef, new_dlen;
+ 	struct tipc_mon_domain *dom;
+ 	struct tipc_peer *peer;
+-	u16 new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
+-	int new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
+-	u16 new_gen = mon_le16_to_cpu(arrv_dom->gen);
+-	u16 acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
+-	u16 arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
+-	bool probing = state->probing;
+-	int i, applied_bef;
+ 
+ 	state->probing = false;
+ 
+ 	/* Sanity check received domain record */
+-	if (new_member_cnt > MAX_MON_DOMAIN)
+-		return;
+ 	if (dlen < dom_rec_len(arrv_dom, 0))
+ 		return;
++	new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
++	new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
++	new_gen = mon_le16_to_cpu(arrv_dom->gen);
++	acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
++	arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
++	if (new_member_cnt > MAX_MON_DOMAIN)
++		return;
+ 	if (dlen != dom_rec_len(arrv_dom, new_member_cnt))
+ 		return;
+ 	if (dlen < new_dlen || arrv_dlen != new_dlen)
 -- 
 2.53.0
 
