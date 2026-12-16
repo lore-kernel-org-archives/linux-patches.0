@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436554;
-	b=YICG1aK5PDHY/1ywntKyVS0t6L19XcIg3eXb5LggtLy1RPrejx8OsUeGeEy91kW/3KVE
-	 f6y94bSlmEJZ5FtH9x5BfxtGWSbGEiASkb5zeSxl5OiDT4AU/lmfGBAKhVRUkGAWytFGR
-	 bxsNPDleMtJBLRGhlzddH9eEUrefIRzg3DhKDKxeU+eV7WvTIV2pgaN5MqbQbC4vsAh8d
-	 EZ1LrydSln9WAaty3di3C+ZGv1D52vdsQXemdj+Yx1mrxPSiwA9fgVZQZ45PDg+yco59T
-	 gIT64beJQe3gumbTjTS5Hr1zwyfzDL+UOk4+UHBSiSdxy5D2RieoPOFSlQMu13SsZgg==
+	t=1797436557;
+	b=xJd/zAY6eL4UyeUwjnE8Yt1xRLhGyrcFNscRrxw93M+OjUCrh8vuR9N4+V24x0iPvKCh
+	 DbFuD8sTsyqJWQRVuGQzfdYjO3+SKMdYONNCnGWittMbx07nosfhQfx6l7Ta3XwesLFpd
+	 vSfsH3ipXmZ+9iLWiN1DZr7cRCfS4GW/pDW8p52gsaGj7riUZsIr1D/I4s1xP6P7ovHII
+	 ajIuC8FwvyZyz9ZNzzd1b5ky1Gp8JvxpWtB7NGPPWskCxRnRUKRf3Bkt9MNQR5IDPrPVb
+	 saaHHky8s0Jw1DO0CQUBjbY+pQQNuE9xSai62Pfi7kMo72EgDnLKr4t6HeZco4ir28A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vnSPjWK+gM5XWAMWyXx+OBBlsZDRCkkmzdBjvA6NXIo=;
-	b=OoEJRetRZRInCJvHmboAhTSwsYPPlG2ySvf8xNA7FU13lSMA5JHXZn2KDPsz+KKNGH1G
-	 BtDdOJsP1U0cDeVIGfPPhV8Y2bae3ji3b2FUqqF7recasd9jRYT+NHS/9azrLaUegLv3c
-	 6c+mRwgffPGZTFOkZ8KGwSAnTbCiOn9KU9zT7WoNcW1MZpbp9i523X8g3POreBvXQN7YO
-	 rrs48JpOpqJZCoghjnITPQEpazVuve7Z2YbJNVJP1MEiLtYEBR1VNqSJ9mbsfgmdi6VeG
-	 gTM9ymle96ycIm80H9VbxJdqQRp3ZcSBwakTZ0zoBC3k5dN8G7yNYBCTq/QVLe/2WZA==
+	bh=z5AU6frkm+j2k1o640DCn57RurZkE/rQ45/5+FQDgOw=;
+	b=tE2hn+AEA9ezSze5DF52nRefAF8ueKenJaEPI+1bXrp3vKQa4lo9hv+OZ+nHjs/cvNbk
+	 WICh4NvNCQaZQw2ksGr1YB4O3m/NblGfeFZP6pBRKs7p7d8Vp+XDqZt37wxb3ilDJHI5f
+	 tQ8XomtdCNVQXi30XmUM52JkXk26U6o/iIDWcuh0vHn5v9DF1aUCs1pAazh1r7juYU5OG
+	 soNrq77gSYw7L9U6R4A1DDiTZ5oo8zTGwLDn9OA5eTBIZ+pAv0tiMnCxcvPFmjk1YmAw/
+	 lWt7neAKIx+UjzpmBafaHILE3xnRlV4R3EVwKqGG8oAA0fT8y92qd1SZoBF/mP/+0lQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zXaM8NQX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T9mCB4+v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BD5606A31D;
-	Wed, 16 Dec 2026 15:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9D13606A31D;
+	Wed, 16 Dec 2026 15:55:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zXaM8NQX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8350E1F00936;
-	Wed, 16 Dec 2026 15:55:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T9mCB4+v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A421F00936;
+	Wed, 16 Dec 2026 15:55:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436554;
-	bh=vnSPjWK+gM5XWAMWyXx+OBBlsZDRCkkmzdBjvA6NXIo=;
+	s=korg; t=1797436556;
+	bh=z5AU6frkm+j2k1o640DCn57RurZkE/rQ45/5+FQDgOw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zXaM8NQXe60eW2E/XOc6C2z6BsTfYPkzY9rrWEoPIoLhFLSu8tM/PsxBgduvXqqfh
-	 Tr9NQhyyidPcpILoAUqICiyBSYy0j2QXNa99tBkwAl70LuVerzD2GzTfdtmI+g8RrX
-	 6Cmcxk/eeHuQT4jE0V4sXmGyXG+0k59iEq05L+4o=
+	b=T9mCB4+vXCZaSatccWZacK6WUyPP952Cqc5L6AO7qJ1w/5xtuMRyC4mTQMWYw+74r
+	 Pp6vCSLr79janu17tZKJTHfaaf69TCMoQb6+IIH9UCTmTKnNgxwdh3wGRN/pibMfHR
+	 obv+TfSR/B09Df029beW1Afq4nYsjE2g96X16JF8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Krzysztof Karas <krzysztof.karas@intel.com>,
-	Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>,
-	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
-	Andi Shyti <andi.shyti@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1096/1124] drm/i915/gem: Count mapped pages in a folio
-Date: Wed, 16 Dec 2026 15:53:57 +0100
-Message-ID: <20261216145410.296059481@linuxfoundation.org>
+	Pan Chuang <panchuang@vivo.com>,
+	Sasha Levin <sashal@kernel.org>,
+	Herve Codina <herve.codina@bootlin.com>
+Subject: [PATCH 7.3 1097/1124] usb: gadget: Remove redundant dev_err()
+Date: Wed, 16 Dec 2026 15:53:58 +0100
+Message-ID: <20261216145410.322404060@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,192 +68,142 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Krzysztof Karas <krzysztof.karas@intel.com>
+From: Pan Chuang <panchuang@vivo.com>
 
-[ Upstream commit 30a4416d49b0e0f37e92e05dad150d3b5d079f32 ]
+[ Upstream commit c936c57e74a1bd6870c4e57d4545ca1a989999d7 ]
 
-Before addition of commit 029ae067431a
-("drm/i915: Fix potential overflow of shmem scatterlist length")
-and after folios were introduced complete folios were always
-allocated, possibly overloading the scatterlist capacity which
-was never truly limited to PAGE_SIZE when requested via
-max_segment. The above commit addressed scatterlist overloading,
-but unintentionally disabled PAGE_SIZE as a valid max_segment
-value and failed to take care of remaining pages from folios
-above max_segment boundary.
-This created a state, where multitude of scatterlists were used
-for the same folio, but never counting enough of its pages to
-jump to the next folio.
+Since commit 55b48e23f5c4 ("genirq/devres: Add error handling in
+devm_request_*_irq()"),
+devm_request_irq() and devm_request_threaded_irq() automatically log
+detailed error messages on failure. Remove the now-redundant
+driver-specific dev_err() calls.
 
-Furthermore, current do-while loop goes over the same folio
-multiple times, increasing the refcount each time, and breaks
-get/put symmetry: many shmem_read_folio_gfp() gets and only one
-put in i915_gem_object_put_pages_shmem() per folio.
-
-Track how many pages have already been counted in a folio and
-use that number as an offset on consecutive allocations from the
-same folio to ensure it is fully covered before reading next
-folio.
-
-Fixes: 029ae067431a ("drm/i915: Fix potential overflow of shmem scatterlist length")
-Cc: stable@vger.kernel.org
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15816
-Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Reviewed-by: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261109113758.1491891-3-krzysztof.karas@intel.com
-(cherry picked from commit 6cf5245f39e72ec5ef7c494c448b66fb7fcf9ec1)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Signed-off-by: Pan Chuang <panchuang@vivo.com>
+Reviewed-by: Herve Codina <herve.codina@bootlin.com> # renesas_usbf.c
+Link: https://patch.msgid.link/20260731035448.252289-6-panchuang@vivo.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: e1af5eba00a4 ("usb: gadget: r8a66597: free the IRQ before deleting the timer")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_shmem.c |  103 +++++++++++++++++-------------
- 1 file changed, 60 insertions(+), 43 deletions(-)
+ drivers/usb/gadget/udc/aspeed-vhub/core.c |    4 +---
+ drivers/usb/gadget/udc/aspeed_udc.c       |    4 +---
+ drivers/usb/gadget/udc/atmel_usba_udc.c   |    5 +----
+ drivers/usb/gadget/udc/r8a66597-udc.c     |    4 +---
+ drivers/usb/gadget/udc/renesas_usbf.c     |    8 ++------
+ drivers/usb/gadget/udc/snps_udc_plat.c    |    4 +---
+ drivers/usb/gadget/udc/tegra-xudc.c       |    5 +----
+ 7 files changed, 8 insertions(+), 26 deletions(-)
 
---- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-@@ -71,6 +71,7 @@ int shmem_sg_alloc_table(struct drm_i915
- 	unsigned long i;
- 	struct scatterlist *sg;
- 	unsigned long next_pfn = 0;	/* suppress gcc warning */
-+	struct folio *folio = NULL;
- 	gfp_t noreclaim;
- 	int ret;
+--- a/drivers/usb/gadget/udc/aspeed-vhub/core.c
++++ b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+@@ -383,10 +383,8 @@ static int ast_vhub_probe(struct platfor
+ 	}
+ 	rc = devm_request_irq(&pdev->dev, vhub->irq, ast_vhub_irq, 0,
+ 			      KBUILD_MODNAME, vhub);
+-	if (rc) {
+-		dev_err(&pdev->dev, "Failed to request interrupt\n");
++	if (rc)
+ 		goto err;
+-	}
  
-@@ -101,7 +102,7 @@ int shmem_sg_alloc_table(struct drm_i915
- 	sg = st->sgl;
- 	st->nents = 0;
- 	for (i = 0; i < page_count; i++) {
--		struct folio *folio;
-+		unsigned long folio_page_index;
- 		unsigned long nr_pages;
- 		const unsigned int shrink[] = {
- 			I915_SHRINK_BOUND | I915_SHRINK_UNBOUND,
-@@ -109,51 +110,61 @@ int shmem_sg_alloc_table(struct drm_i915
- 		}, *s = shrink;
- 		gfp_t gfp = noreclaim;
+ 	dma_mask_ptr = (u64 *)of_device_get_match_data(&pdev->dev);
+ 	if (dma_mask_ptr) {
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1568,10 +1568,8 @@ static int ast_udc_probe(struct platform
  
--		do {
--			cond_resched();
--			folio = shmem_read_folio_gfp(mapping, i, gfp);
--			if (!IS_ERR(folio))
--				break;
--
--			if (!*s) {
--				ret = PTR_ERR(folio);
--				goto err_sg;
--			}
-+		if (!i || (next_pfn >= folio_pfn(folio) + folio_nr_pages(folio))) {
-+			/* Grab the next folio if we exhausted the current one. */
-+			do {
-+				cond_resched();
-+				folio = shmem_read_folio_gfp(mapping, i, gfp);
-+				folio_page_index = 0;
-+				if (!IS_ERR(folio))
-+					break;
-+
-+				if (!*s) {
-+					ret = PTR_ERR(folio);
-+					goto err_sg;
-+				}
+ 	rc = devm_request_irq(&pdev->dev, udc->irq, ast_udc_isr, 0,
+ 			      KBUILD_MODNAME, udc);
+-	if (rc) {
+-		dev_err(&pdev->dev, "Failed to request interrupt\n");
++	if (rc)
+ 		goto err_cleanup;
+-	}
  
--			i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
--
--			/*
--			 * We've tried hard to allocate the memory by reaping
--			 * our own buffer, now let the real VM do its job and
--			 * go down in flames if truly OOM.
--			 *
--			 * However, since graphics tend to be disposable,
--			 * defer the oom here by reporting the ENOMEM back
--			 * to userspace.
--			 */
--			if (!*s) {
--				/* reclaim and warn, but no oom */
--				gfp = mapping_gfp_mask(mapping);
-+				i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
+ 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
+ 	if (rc) {
+--- a/drivers/usb/gadget/udc/atmel_usba_udc.c
++++ b/drivers/usb/gadget/udc/atmel_usba_udc.c
+@@ -2332,11 +2332,8 @@ static int usba_udc_probe(struct platfor
  
- 				/*
--				 * Our bo are always dirty and so we require
--				 * kswapd to reclaim our pages (direct reclaim
--				 * does not effectively begin pageout of our
--				 * buffers on its own). However, direct reclaim
--				 * only waits for kswapd when under allocation
--				 * congestion. So as a result __GFP_RECLAIM is
--				 * unreliable and fails to actually reclaim our
--				 * dirty pages -- unless you try over and over
--				 * again with !__GFP_NORETRY. However, we still
--				 * want to fail this allocation rather than
--				 * trigger the out-of-memory killer and for
--				 * this we want __GFP_RETRY_MAYFAIL.
-+				 * We've tried hard to allocate the memory by reaping
-+				 * our own buffer, now let the real VM do its job and
-+				 * go down in flames if truly OOM.
-+				 *
-+				 * However, since graphics tend to be disposable,
-+				 * defer the oom here by reporting the ENOMEM back
-+				 * to userspace.
- 				 */
--				gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
--			}
--		} while (1);
-+				if (!*s) {
-+					/* reclaim and warn, but no oom */
-+					gfp = mapping_gfp_mask(mapping);
-+
-+					/*
-+					 * Our bo are always dirty and so we require
-+					 * kswapd to reclaim our pages (direct reclaim
-+					 * does not effectively begin pageout of our
-+					 * buffers on its own). However, direct reclaim
-+					 * only waits for kswapd when under allocation
-+					 * congestion. So as a result __GFP_RECLAIM is
-+					 * unreliable and fails to actually reclaim our
-+					 * dirty pages -- unless you try over and over
-+					 * again with !__GFP_NORETRY. However, we still
-+					 * want to fail this allocation rather than
-+					 * trigger the out-of-memory killer and for
-+					 * this we want __GFP_RETRY_MAYFAIL.
-+					 */
-+					gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
-+				}
-+			} while (1);
-+		} else {
-+			/*
-+			 * Otherwise, we are still inside the same folio,
-+			 * so just update its page index.
-+			 */
-+			folio_page_index = next_pfn - folio_pfn(folio);
-+		}
+ 	ret = devm_request_irq(&pdev->dev, irq, usba_udc_irq, 0,
+ 				"atmel_usba_udc", udc);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Cannot request irq %d (error %d)\n",
+-			irq, ret);
++	if (ret)
+ 		return ret;
+-	}
+ 	udc->irq = irq;
  
--		nr_pages = min3(folio_nr_pages(folio),
-+		nr_pages = min3(folio_nr_pages(folio) - folio_page_index,
- 				page_count - i, max_segment / PAGE_SIZE);
+ 	if (udc->vbus_pin) {
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1906,10 +1906,8 @@ static int r8a66597_probe(struct platfor
  
- 		if (!i ||
-@@ -163,13 +174,19 @@ int shmem_sg_alloc_table(struct drm_i915
- 				sg = sg_next(sg);
+ 	ret = devm_request_irq(dev, irq, r8a66597_irq, IRQF_SHARED,
+ 			       udc_name, r8a66597);
+-	if (ret < 0) {
+-		dev_err(dev, "request_irq error (%d)\n", ret);
++	if (ret < 0)
+ 		goto clean_up2;
+-	}
  
- 			st->nents++;
--			sg_set_folio(sg, folio, nr_pages * PAGE_SIZE, 0);
-+			sg_set_page(sg, folio_page(folio, folio_page_index),
-+				    nr_pages * PAGE_SIZE, 0);
- 		} else {
- 			nr_pages = min(nr_pages, (max_segment - sg->length) / PAGE_SIZE);
+ 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
+ 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
+--- a/drivers/usb/gadget/udc/renesas_usbf.c
++++ b/drivers/usb/gadget/udc/renesas_usbf.c
+@@ -3335,19 +3335,15 @@ static int usbf_probe(struct platform_de
+ 	if (irq < 0)
+ 		return irq;
+ 	ret = devm_request_irq(dev, irq, usbf_epc_irq, 0, "usbf-epc", udc);
+-	if (ret) {
+-		dev_err(dev, "cannot request irq %d err %d\n", irq, ret);
++	if (ret)
+ 		return ret;
+-	}
  
- 			sg->length += nr_pages * PAGE_SIZE;
- 		}
--		next_pfn = folio_pfn(folio) + nr_pages;
-+
-+		/*
-+		 * Store the next PFN, so contiguous physical pages
-+		 * can be merged into the same SG entry.
-+		 */
-+		next_pfn = folio_pfn(folio) + folio_page_index + nr_pages;
- 		i += nr_pages - 1;
+ 	irq = platform_get_irq(pdev, 1);
+ 	if (irq < 0)
+ 		return irq;
+ 	ret = devm_request_irq(dev, irq, usbf_ahb_epc_irq, 0, "usbf-ahb-epc", udc);
+-	if (ret) {
+-		dev_err(dev, "cannot request irq %d err %d\n", irq, ret);
++	if (ret)
+ 		return ret;
+-	}
  
- 		/* Check that the i965g/gm workaround works. */
+ 	usbf_reg_bitset(udc, USBF_REG_AHBMCTR, USBF_SYS_WBURST_TYPE);
+ 
+--- a/drivers/usb/gadget/udc/snps_udc_plat.c
++++ b/drivers/usb/gadget/udc/snps_udc_plat.c
+@@ -192,10 +192,8 @@ static int udc_plat_probe(struct platfor
+ 
+ 	ret = devm_request_irq(dev, udc->irq, udc_irq, IRQF_SHARED,
+ 			       "snps-udc", udc);
+-	if (ret < 0) {
+-		dev_err(dev, "Request irq %d failed for UDC\n", udc->irq);
++	if (ret < 0)
+ 		goto exit_dma;
+-	}
+ 
+ 	platform_set_drvdata(pdev, udc);
+ 	udc->chiprev = UDC_BCM_REV;
+--- a/drivers/usb/gadget/udc/tegra-xudc.c
++++ b/drivers/usb/gadget/udc/tegra-xudc.c
+@@ -3803,11 +3803,8 @@ static int tegra_xudc_probe(struct platf
+ 
+ 	err = devm_request_irq(&pdev->dev, xudc->irq, tegra_xudc_irq, 0,
+ 			       dev_name(&pdev->dev), xudc);
+-	if (err < 0) {
+-		dev_err(xudc->dev, "failed to claim IRQ#%u: %d\n", xudc->irq,
+-			err);
++	if (err < 0)
+ 		return err;
+-	}
+ 
+ 	xudc->clks = devm_kcalloc(&pdev->dev, xudc->soc->num_clks, sizeof(*xudc->clks),
+ 				  GFP_KERNEL);
 
 
