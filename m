@@ -1,80 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.227.220.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443415;
-	b=rb5b7811cv7Je/MJBtvi3UmCbp8lR01MDLkX5omGXKzF5xcQwirdE8bVzhYvuo6lvZjb
-	 zV5YnwA1FNct0uvac5L7Xb8U6C+cR9zwZ7HOCYl9AzPkVhwb5q03BWhDLvGE058BY6fIT
-	 IUlgdBXdScZereMkOsX96eyqBftS5AkyEtZF9bRvlEqHi3MH9PuXfhC6wt/oRVMkGcyS7
-	 XcS+5xIIOLmCZ82QV9y+V9peEruT+CmQVvyiMcilHcKL+8Hd11jdXgh8lLvJnydOGUYtp
-	 UPbiB15YFa+SEBiBg0D0q5k3AXswMK2Zfk+PSyjtDpMsetERw1l6i2OFSItRqn7+sJA==
+	t=1797443417;
+	b=KgYlTxCygnHzFvvRJ64pl4FXiprzDsHWg2gRjvNepOWcKRiOTrQ7pD1RKiVHmoTwVHCo
+	 m7nvK8YLkXk2zvoPGdmNoZRPLj8+u28MS2OtyHJO7E1OWoFbEFbzGe+hc6YT7jEctvDek
+	 gbRtY8L8f/Z6FzAwxNKxrGJ+ZsSgnVO4PTYjKXRqg3GXT1+UfwypV5JaNtpJFyeAWVdwt
+	 x+Wv1Jf6CsPcMgMcHowjKuGzrgFE5cxoyW43icHX3yX+nDgsJukf+61gbmc17ATlZFMMG
+	 F0X8SEjl2Lsm9DtdvC43YPbo9yCgHeS76j2QtQQSexW6FSFq4twnOIWCCfKUVj3Ch0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443415;
-	h=DMARC-Filter:Date:DKIM-Signature:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=pARdHlffuCITVL22+xC+l+p0uZOoVsaA9EjUQHzMXUw=;
-	b=vZf+ZZ8Txgj2in4/RSfGjTsRzXMOqmsNESSaL6iN+Moe/03iqWr+T+AHnl08t21cnmts
-	 +niCY6P6JgURIsj7Ah+0+FRFCu1Hy4Qw5kuvF9bRzjM14Xt4HvaVs0NbbDvX9SgGd5VY8
-	 bV0rhImwe2ezKFVMzrQhV9IGF+OZVese39QIpIKNW4MWt8M4uJrqtBhDUnimjavh9AtYJ
-	 FliO/rDY7ckq11rYdL5B3Tl9OBMuQ1gEA55nUDMzKCaAT04fzXSXGZ6BK00AZXM6uvmxX
-	 ZUF/F+Zm+9/RHYhd4pLfbOBnVNImHLLk+ciSI8+tnZ7Cn79a2ZXhWsT39oUmYJMb8wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443417;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=6F276bRnjF+ZBDrqCISlDNI+ad8jefHdvt2HZ3jECus=;
+	b=LgjKew4sC1UmUvMceYjRKMuOgfBA9uAyaWGG8w7/BHrwkUf9RNlANws3yiyHeUYdcdNl
+	 EN9fvFJB12AiH//HA4KiIdJGQKLiqtS0LJYzHJM1wRMN7iHtQU32IyO4fo/cOwIiVtBRT
+	 XxFoFNpusr6F31y5M0+d0m2oPtkVpZTrJJD3toy+7YT0Bl0ntkz7Y7FqpcCsanQSJIZd0
+	 gkhseihU+4fwdNsXsdVzncOQS3w0XY0lEIiIwBdkSJQ4oHBgQD5HXPLsD9IndMyDUHGsj
+	 DSTb9WH0/Qm1Z866blDdrRjAKz9SK6/pgnL+at9s47TGVCFFeJQgr2WbGYDY9vtpOUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mareichelt.com;
-	spf=pass smtp.mailfrom=mareichelt.com;
-	dkim=pass header.d=mareichelt.com header.i=@mareichelt.com header.a=rsa-sha256 header.s=202107 header.b=Pj4c6Y99;
-	arc=none smtp.remote-ip=91.227.220.155
-Received: from mail.antaris-organics.com (mail.antaris-organics.com [91.227.220.155])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tE9DVzP+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0E5606A322
-	for <patches@lists.linux.dev>; Wed, 16 Dec 2026 17:50:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0E5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mareichelt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mareichelt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D9B606A31D;
+	Wed, 16 Dec 2026 17:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mareichelt.com header.i=@mareichelt.com header.a=rsa-sha256 header.s=202107 header.b=Pj4c6Y99
-Date: Wed, 16 Dec 2026 18:50:06 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mareichelt.com;
-	s=202107; t=1797443407;
-	bh=pARdHlffuCITVL22+xC+l+p0uZOoVsaA9EjUQHzMXUw=;
-	h=Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:date:
-	 author:from:to:subject:message-id:in-reply-to:references:
-	 mail-followup-to:openpgp:mime-version:content-type:
-	 content-transfer-encoding:author:from:subject:date:to:cc:
-	 resent-author:resent-date:resent-from:resent-sender:resent-to:
-	 resent-cc:resent-reply-to:resent-message-id:in-reply-to:references:
-	 mime-version:content-type:content-transfer-encoding:
-	 content-disposition:content-id:content-description:message-id:
-	 mail-followup-to:openpgp;
-	b=Pj4c6Y99HMEF2lJ2YL5owGW47XCVqY7gYIjMmmHSv7DsKA3oVnNn+UDyuC2AivtdZ
-	 Z1L8S8EpooyHtVEq8xUJL1tjJ6EHKz1VpQNjoO47R2jMyk7HAiEO5/N/vtNv2O/uI/
-	 p5E1o8HNsfZCKMqQaLvs+HekaeQDaj+Rp2IcYqGvPejX/oY7+ietBwX3uZ70FRl1uX
-	 fuczDWR9gJT+x8naO7kBlebSjQnLRnlvGshw2Jl7vmluWPUCSM+p+GKyZIeJdX5ZAS
-	 8wgBpUa6gbpUcIOOHqv/418t1fp4PQ19gUcDt9vLc3e156auMvhBEZJcYNkqoxO064
-	 Nzkuszr7ihLrQ==
-From: Markus Reichelt <lkt+2023@mareichelt.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
-Message-ID: <20261216175006.GD2942@pc21.mareichelt.com>
-Mail-Followup-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-References: <20261216145342.712504757@linuxfoundation.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tE9DVzP+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2AA1F01562;
+	Wed, 16 Dec 2026 17:50:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797443416;
+	bh=6F276bRnjF+ZBDrqCISlDNI+ad8jefHdvt2HZ3jECus=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=tE9DVzP+pCGer33ooYxtyJzdcAUhEvsK5Jke/q9i1EkwuGyK0XbhRL5b5uwqOyZN6
+	 Nci1tm4/Qo/zGv35BET9a2OoGp/e9x5ARb6ClA52TlfbNGxrNz018DfE43LrrDM8gM
+	 iUkwf9M8HzJqQLrTGXMMRIZvSOHtXPhL1tbyOdHo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Andrey Misiurov <amisiurov@cloudlinux.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 379/631] ieee802154: keep the original error after a netns rollback
+Date: Wed, 16 Dec 2026 15:49:15 +0100
+Message-ID: <20261216145304.118620923@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -84,22 +63,54 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+Content-Transfer-Encoding: 8bit
 
-* Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-> This is the start of the stable review cycle for the 7.3.10 release.
-> There are 1124 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:41 +0000.
-> Anything received after that time might be too late.
+------------------
 
-7.3.10-rc1 compiles on x86_64 (Xeon E5-1620 v2, Slackware64-15.0) with my
-custom config, boots and runs on x86_64 (AMD Ryzen 5 7520U, Slackware64
--current). No regressions observed during boot & my custom tests.
+From: Andrey Misiurov <amisiurov@cloudlinux.com>
 
-Tested-by: Markus Reichelt <lkt+2023@mareichelt.com>
+[ Upstream commit 006dfe9c1d686698e76c72872dac22d3962a9ece ]
+
+cfg802154_switch_netns() moves all of a phy's netdevs into a new netns. If
+one move fails, it jumps to the errout label and moves the already-moved
+netdevs back to the old netns.
+
+That rollback loop overwrites the same 'err' variable with the result of
+each move-back. The move-backs succeed, so 'err' ends up 0 and the function
+returns 0 -- success -- even though nothing moved and the phy stayed in the
+old netns. nl802154_wpan_phy_netns() then tells userspace the move worked.
+
+Give the rollback loop its own 'err' so the original error survives and is
+returned.
+
+Fixes: 66e5c2672cd1 ("ieee802154: add netns support")
+Signed-off-by: Andrey Misiurov <amisiurov@cloudlinux.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20261120065750.3274661-1-amisiurov@cloudlinux.com
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+[ sashal: Adjusted indentation to match the rollback loop nested inside if (err). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/ieee802154/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/net/ieee802154/core.c b/net/ieee802154/core.c
+index 73744459e5e08..c2d301c1f72ad 100644
+--- a/net/ieee802154/core.c
++++ b/net/ieee802154/core.c
+@@ -223,6 +223,8 @@ int cfg802154_switch_netns(struct cfg802154_registered_device *rdev,
+ 		list_for_each_entry_continue_reverse(wpan_dev,
+ 						     &rdev->wpan_dev_list,
+ 						     list) {
++			int err;
++
+ 			if (!wpan_dev->netdev)
+ 				continue;
+ 			wpan_dev->netdev->features &= ~NETIF_F_NETNS_LOCAL;
+-- 
+2.53.0
+
+
+
