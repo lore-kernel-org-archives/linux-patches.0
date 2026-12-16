@@ -1,52 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438100;
-	b=1NK+OqG98joU+Hgf904ymVghfzdXKvFLWMD6obt/BXfO+63ut2wEhuq49kPB+srDixhR
-	 H/J/0n9qiGKRDtaVYQnjHZyQl8GI9Vlb+LgG141puFMm902Z3flziaOPqIXB3+gS1R9e9
-	 sLKw+58lV45pxk0wFeL5XW0pzN6amB3VQ1DgLUG9zzfRlH7+eFioHdUwCiKX42Jbky7Rf
-	 7BqgZ+g8V2g4YCNkl4i4+Gb/dChMFI6wjUb4wssSeHpwDsCTUryGCTmpAloOiWbeE7JPD
-	 Hs1OqhvSTbPhYSd0KYKbCVLxKxkVnZJgSvUTcG182uyHcKSbu3//8VfB1PcVAJNTRUA==
+	t=1797438103;
+	b=VQtX1PLkksYiBRuO9uCu1ne0265Ye1VpN22CQLRXf8KhRL65NVU01hatDrnkysq6uHRk
+	 3nGHtY3Sa5yXnSABZdSKO0oE8hhOAa60+/HMWTCU6f7JeO/HEY991qBmQf8AdOhvnOsiB
+	 ljYQi1pj6bl2gvHYBiEhtJwPFa8nE2SAUytuJep1sh+E6hg8NXfY6zFx+9xQGOn4w0kLm
+	 tLRQMNTFeKgbwkIXRv3fSuzYSwrgymzkTZ90xJT+N7Z6HZ7rhHrfRkOBqTQAzcZkuMopO
+	 HJojWQDLH3UFtG9t1aHPcxlLVu2eejCnvKww62fcTTkZZaxml7sVGn/MgJ8Z/aJpPJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438100;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438103;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3COFhBoQTCX5kibFS3r8sQHY7uL6OGzU20pYt+HJ/AM=;
-	b=TnKsKpbdiR16ixVX1RVjZXKrMyg9nDkr++5k3xo41sbtwH6OHZgIXxycRKNB44b+dzxn
-	 XcLZWA+LCcnsw7MBcyrWrOZIFggqnKHzvFdGD94xm2G1A48Y8wmVBmh6Jv++FiPlVUpvB
-	 c+jWePIqdiqG2jMpmbQQx968O4ap1jiBCF/KQO0g7Ha9K900DyrkMtkzOOdwY70grVRng
-	 6+uXrnuPSTJjEkcuEQxdGd5NCmsSCTkpfhdvp5UN6PSo/hXV/sovtdS6F70TYWX1dPqQ9
-	 /vnQ8C2YLd2nbRSujOyMaOZiV2HFqEsP/RKrjGG5k0x7QS9wVwwW0kJEhjREga+NYPA==
+	bh=3AxJtNTpNevJb5LVTL672H2onybL9ZGItyxUmv3IA+Q=;
+	b=TcWTxQUhjy42egtslRdcVTJUB3UvySh1vtw0n7vkzV8ohaherNqzTr0ek+b+9AySdkQ7
+	 nrgWH5s6ZG4PHXil9y/X/zNvnoOj2YY0wri3eIxTqDfpiV4kRwfcbd6AghvBfMuR3HYGt
+	 v1oOVhW7dMAt2U7m9ZyiKiEWhonrdSHSQjaOeML3kcq6kXDZXtuERYLDfbPawu5LOel6R
+	 P8Y3ISjqAuqTakB0oSfsXL7qy38Mk/3zRnKebjNoeTxp2j2seqXoBZ8iilaqHuhWmgExr
+	 uhmvXwNnkZ4N/TgtJHslW05vdQXHLJ5YOlW+7JH7IEFTq5FlDxX+oJQlEKe2VSABizQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U4iXx8Bs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g2vBkRtj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FA36606A31D;
-	Wed, 16 Dec 2026 16:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F18606A31D;
+	Wed, 16 Dec 2026 16:21:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U4iXx8Bs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4CA71F00936;
-	Wed, 16 Dec 2026 16:21:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g2vBkRtj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B0731F00936;
+	Wed, 16 Dec 2026 16:21:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438100;
-	bh=3COFhBoQTCX5kibFS3r8sQHY7uL6OGzU20pYt+HJ/AM=;
+	s=korg; t=1797438102;
+	bh=3AxJtNTpNevJb5LVTL672H2onybL9ZGItyxUmv3IA+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U4iXx8BsF+a2aLdAV406Xvrmz9XkEL3Yuilv2zi7B4TRN+uhLpPvm6aMpY2XRuOui
-	 WuDKoafmcngLJDMdE6byZPN+rQ44eMlG6uio9dlPxb84X0I7oUszUfUzNZa4pf9LyJ
-	 9SMmVbMGh7DeQkTRNWfbLbexZs6u60I5zVJGD+I4=
+	b=g2vBkRtjMOOAv4vu2vqKwn/jLWkwDyx0KiUCPOV/h/HgzHVuovkmS2ez495VHYleR
+	 C06ZdhTjFLZ2UPoJcRHvuu7hYlM8R7HKHP8/TyhKnVVEp3VxBz0+xjvcfnW07V1LRz
+	 sidI/qW2QSPvbi/AvVx5cbPoCiu3IqSyN3yTxFBY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ian Rogers <irogers@google.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Ingo Molnar <mingo@redhat.com>,
+	James Clark <james.clark@linaro.org>,
+	Jiri Olsa <jolsa@kernel.org>,
 	Namhyung Kim <namhyung@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 221/986] perf tests script dlfilter: Add a dlfilter test
-Date: Wed, 16 Dec 2026 15:41:20 +0100
-Message-ID: <20261216145334.750784074@linuxfoundation.org>
+Subject: [PATCH 6.18 222/986] perf test: Add shell test to validate JUnit XML reporting output
+Date: Wed, 16 Dec 2026 15:41:21 +0100
+Message-ID: <20261216145334.773089642@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,133 +77,100 @@ Content-Transfer-Encoding: 8bit
 
 From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 199d5e872a9ce73728ec0669bb5e31be6f9cf261 ]
+[ Upstream commit 0dd6025171436822e54ae556dc48aed89c42b6a9 ]
 
-Compile a simple dlfilter and make sure it remove samples from
-everything other than a test_loop.
+Add a shell test script (test_test_junit_output.sh) to execute perf test
+with the -j/--junit option and validate that the generated test report
+complies perfectly with standard XML formatting using Python's
+ElementTree XML parser.
 
+Assisted-by: Gemini-CLI:Google Gemini 3
 Signed-off-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Tested-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Cc: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Jiri Olsa <jolsa@kernel.org>
+Cc: Namhyung Kim <namhyung@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Stable-dep-of: 8e2287c5df74 ("perf test probe_vfs_getname: Fix missing debuginfo detection")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/shell/script_dlfilter.sh | 107 ++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100755 tools/perf/tests/shell/script_dlfilter.sh
+ .../tests/shell/test_test_junit_output.sh     | 63 +++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100755 tools/perf/tests/shell/test_test_junit_output.sh
 
-diff --git a/tools/perf/tests/shell/script_dlfilter.sh b/tools/perf/tests/shell/script_dlfilter.sh
+diff --git a/tools/perf/tests/shell/test_test_junit_output.sh b/tools/perf/tests/shell/test_test_junit_output.sh
 new file mode 100755
-index 0000000000000..45c97d4a7d5f9
+index 0000000000000..5104ac1e1e6de
 --- /dev/null
-+++ b/tools/perf/tests/shell/script_dlfilter.sh
-@@ -0,0 +1,107 @@
++++ b/tools/perf/tests/shell/test_test_junit_output.sh
+@@ -0,0 +1,63 @@
 +#!/bin/bash
-+# perf script --dlfilter tests
 +# SPDX-License-Identifier: GPL-2.0
++# perf test junit XML output validation
 +
 +set -e
++
++err=0
 +
 +shelldir=$(dirname "$0")
 +# shellcheck source=lib/setup_python.sh
 +. "${shelldir}"/lib/setup_python.sh
 +
-+# skip if there's no compiler
-+if ! [ -x "$(command -v cc)" ]; then
-+	echo "failed: no compiler, install gcc"
-+	exit 2
-+fi
++result=$(mktemp /tmp/__perf_test.output.xml.XXXXX)
 +
-+err=0
-+perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
-+dlfilter_c=$(mktemp /tmp/__perf_test.dlfilter.test.c.XXXXX)
-+dlfilter_so=$(mktemp /tmp/__perf_test.dlfilter.so.XXXXX)
-+
-+cleanup() {
-+	rm -f "${perfdata}"
-+	rm -f "${dlfilter_c}"
-+	rm -f "${dlfilter_so}"
-+	rm -f "${dlfilter_so}.o"
-+
-+	trap - EXIT TERM INT
++cleanup()
++{
++	rm -f "${result}"
++	trap - exit term int
 +}
 +
-+trap_cleanup() {
++trap_cleanup()
++{
 +	echo "Unexpected signal in ${FUNCNAME[1]}"
 +	cleanup
 +	exit 1
 +}
-+trap trap_cleanup EXIT TERM INT
++trap trap_cleanup exit term int
 +
-+cat <<EOF > "${dlfilter_c}"
-+#include <perf/perf_dlfilter.h>
-+#include <string.h>
-+#include <stdio.h>
-+
-+struct perf_dlfilter_fns perf_dlfilter_fns;
-+
-+int filter_event(void *data, const struct perf_dlfilter_sample *sample, void *ctx)
++test_junit_output()
 +{
-+	const struct perf_dlfilter_al *al;
-+
-+	if (!sample->ip)
-+		return 0;
-+
-+	al = perf_dlfilter_fns.resolve_ip(ctx);
-+	if (!al || !al->sym || strcmp(al->sym, "test_loop"))
-+		return 1;
-+
-+	return 0;
-+}
-+EOF
-+
-+test_dlfilter() {
-+	echo "Basic --dlfilter test"
-+	# Generate perf.data file
-+	if ! perf record -o "${perfdata}" perf test -w thloop 1 2> /dev/null
-+	then
-+		echo "Basic --dlfilter test [Failed record]"
++	echo "Testing perf test JUnit XML output command"
++	perf test -v -j"$result" util || true
++	if [ -s "$result" ] ; then
++		echo "perf test JUnit XML output command [SUCCESS]"
++	else
++		echo "perf test JUnit XML output command [FAILED]"
 +		err=1
-+		return
 +	fi
-+
-+	# Build the dlfilter
-+	if ! cc -c -I tools/perf/include -fpic -x c "${dlfilter_c}" -o "${dlfilter_so}.o"
-+	then
-+		echo "Basic --dlfilter test [Failed to build dlfilter object]"
-+		err=1
-+		return
-+	fi
-+
-+	if ! cc -shared -o "${dlfilter_so}" "${dlfilter_so}.o"
-+	then
-+		echo "Basic --dlfilter test [Failed to link dlfilter shared object]"
-+		err=1
-+		return
-+	fi
-+
-+	# Check that the output contains "test_loop" and nothing else
-+	if ! perf script -i "${perfdata}" --dlfilter "${dlfilter_so}" | grep -q "test_loop"
-+	then
-+		echo "Basic --dlfilter test [Failed missing output]"
-+		err=1
-+		return
-+	fi
-+
-+	# The filter should filter out everything except test_loop, so ensure no other symbols are present
-+	# This is a simple check; we could be more rigorous
-+	if perf script -i "${perfdata}" --dlfilter "${dlfilter_so}" | grep -v "test_loop" | grep -q "perf"
-+	then
-+		echo "Basic --dlfilter test [Failed filtering]"
-+		err=1
-+		return
-+	fi
-+
-+	echo "Basic --dlfilter test [Success]"
 +}
 +
-+test_dlfilter
++validate_xml_format()
++{
++	echo "Validating perf test converted JUnit XML file"
++	if [ -f "$result" ] ; then
++		if $PYTHON -c \
++		    "import xml.etree.ElementTree as ET; ET.parse('$result')" \
++		    >/dev/null 2>&1 ; then
++			echo "The file contains valid XML format [SUCCESS]"
++		else
++			echo "The file does not contain valid XML format [FAILED]"
++			err=1
++		fi
++	else
++		echo "File not found [FAILED]"
++		err=1
++	fi
++}
++
++test_junit_output
++validate_xml_format
++
 +cleanup
-+exit $err
++exit ${err}
 -- 
 2.53.0
 
