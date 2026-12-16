@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433052;
-	b=4hR4tJ7m2GBYLMMwYj0wEpSN/D7Wa7VYRIMCddCWmSARNlQWmKdGTv8gJruGZ9473bWc
-	 DUhnj9gfkoY7rtM6X0bqVkpwM1unCE68sei9c1o+ujs0KvcpTmX8kc9XvuJKtmgOwL2zC
-	 yQkz0rIX2q0QQNWW+OMrMUVAj5kwofAZ42bJpm41rvdgRj9/lGv8ROp/N3mZj67mIuUgb
-	 MQhFy+1lbW9uOkAoRXfHvkvxCJdtT8N91Qp95RFjqVPlGrFTSThsgPjGo3BVS9bSgwiw2
-	 KTYO/kdsSfgMJalKoVG2kM4G36BoTd/bLx1PHOg07PbRv86Yf21OLAu/44ATphqk2bQ==
+	t=1797433054;
+	b=CFf2LqIdPJtMWhe4qYQpRvqhyBTeCeusQnPlf14AA1NmtygFiMUW2dbcpYv7u1DUwTSZ
+	 z41yTx3lvPyM+QdDXdwTD27X23+4ci12YZRwUq9HOfpOY6zOfoNSwilpKFW3FzXfrIEcV
+	 p3He0Ac1wg60hbYxFofYvbGlj9Fj9YyLXidzNDO6MYoLj3bBSkc70u32XXQl7wxn/7UCx
+	 6I4NGxVbMI8gRDeVjUSQSLXK+yM1wMFlsMZeO+zH2x3GCjiRcuFh7NKUbYJ/S5CZgSIU9
+	 +n2Pa7Wdfz61G/APzYynQj6uIAMft/jE5/BMyo6SkeFtQ8lkEgIXPqr8Vw7m7DAEyrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433052;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433054;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iMwZ/NCutZizCrQUkoSrvOYhj3ySbd35LEAVz48b+Ec=;
-	b=iW1RtwtVORYKY87cg8yaxZDRIOz8P5jHZjV0gMyT4S+XO38GmT3aiehqjGrfZHGfqzgv
-	 vRIDqmREii9AWFbaIouYHFuaESDQrCxTL4yGBIJ6YIqC2j9T08Tisjq8dlIauJemkakr+
-	 B6dB8jdfD5Rfud/Y7e1qm/xVd8GozYF8JQjNQLIznRr3b2JD9Sh6eK0dM4VT2N6KWYJyc
-	 W/1AOTDhMQRdwAMY5XFzNWEcXcMpseDhMiZVfVymQmDZ8iMO2fT4BtKjbQODUVDwnDsfQ
-	 6h863hZBn3QwkmGTBfvhsEwgjPSSAB5sHO2fh4QizPRaNZswxl3of16FmpGeOhN23Cg==
+	bh=l4z9tjJmeJycyZN0aXsiXQoeq2+Aq8/cpuPbxtQGtUQ=;
+	b=wCrVWWVor5hbNySp5zEb19xmUzCcDDUiB+TogKku06D72c0S/jJ2kpT2q9Iktq89PIoI
+	 YLSYQ+CyIwatfijOTt5S+cBMk8CvFU1E17OVvjATW1D2madrsio+Uk7ByD+LS0sUWaFeQ
+	 t5j52viFpvVJStz7Y5Mox03x0FD5wJy7LRNPQJW5YD/s/3HpL4UOPgWPxhOlqKHwzegB8
+	 2VQDmikPs/uxsfcciGC8JkDQ3BP5jt9VUrOisl3i+5YYIqP+MiiJ5XH3d0W9rFnn9gd/6
+	 Xk5xDUgWGYoZGUl1KhJ2A+ExqC33DAFDV6RRueFkfNKddpkXGFni5Rt8MPEVVxZL02A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nrkj4XLt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFn6V8Xe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE9F2606A324;
-	Wed, 16 Dec 2026 14:57:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B958D606A31D;
+	Wed, 16 Dec 2026 14:57:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Nrkj4XLt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FB4B1F01565;
-	Wed, 16 Dec 2026 14:57:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dFn6V8Xe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184391F01562;
+	Wed, 16 Dec 2026 14:57:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433051;
-	bh=iMwZ/NCutZizCrQUkoSrvOYhj3ySbd35LEAVz48b+Ec=;
+	s=korg; t=1797433054;
+	bh=l4z9tjJmeJycyZN0aXsiXQoeq2+Aq8/cpuPbxtQGtUQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Nrkj4XLtNddzqId/WEA1MyCSAmugEtqelIeKfQ3Fw8HYhad9Uziw8dl1qT0z3Uxpq
-	 oeH+npuzbocMgumCteOlR/uk+WApBMVBjTbsHS+lHOUB5Wu+XW656T6QxQdXwgtZLL
-	 oA3Lm3lFSf1oH0f08LzZyASLFg/QlYXLMw3GBcuo=
+	b=dFn6V8Xewm6eVwT6jB3WdZPj+DrwhLRJzpSfntMmCF9GQqZRS3R7hxHfZJHu4yCd2
+	 3xb9n7kF3oPu6TDSDgY3KMehZxzKeLAcLRHXGphDKUqC7gMCxKGI4O94KIIbsTWEZS
+	 Mgu2nTAAbKjJGcmUra8Nw5Rx/9CCNNNaE3WUXipg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Westen <davidlwesten@gmail.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0066/1124] net: wwan: iosm: return the callback result of synchronous tasks
-Date: Wed, 16 Dec 2026 15:36:47 +0100
-Message-ID: <20261216145344.309350416@linuxfoundation.org>
+Subject: [PATCH 7.3 0067/1124] tcp: Dont use inner IP TTL for IP_MINTTL in tcp_v4_err().
+Date: Wed, 16 Dec 2026 15:36:48 +0100
+Message-ID: <20261216145344.331377181@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,54 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Westen <davidlwesten@gmail.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 0bb7528278b631f6aecc80eb526d862ffa89cf87 ]
+[ Upstream commit 9fdd3fac63fb9ef94a4a0149a972efef792eb977 ]
 
-ipc_task_queue_send_task() is documented to return the callback's
-result, but returns 0 whenever the callback succeeds.
-ipc_protocol_msg_send() uses that result as the message ring slot that
-points to its on-stack response, so a timeout clears slot 0 and leaves
-the real slot pointing to the returned stack frame. A late reply then
-calls complete() on it:
+RFC 5082 introduced Generalized TTL Security Mechanism (GTSM),
+and IP_MINTTL and IPV6_MINHOPCOUNT follow that.
 
-  BUG: unable to handle page fault for address: fffffffffffffff8
-  RIP: 0010:complete+0x9c/0x2b0
-  Call Trace:
-   <IRQ>
-   ipc_protocol_msg_process
-   ipc_imem_tq_irq_cb
-   ipc_task_queue_handler
+If an incoming IPv4 packet has TTL less than inet_sk(sk)->min_ttl
+configured via IP_MINTTL, the packet is dropped.
 
-Return the callback result. The other callers see the same values as
-before.
+However, tcp_v4_err() checks the TTL extracted from the ICMP
+payload, not the one in the outer IP header.
 
-Reproduced on an XMM7360 by forcing pipe open and close timeouts.
+The minimal repro is:
 
-Fixes: 3b575260cb86 ("net: iosm: bottom half")
-Signed-off-by: David Westen <davidlwesten@gmail.com>
-Link: https://patch.msgid.link/20261127034849.11770-1-davidlwesten@gmail.com
+  --ip_version=ipv4
+   0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
+  +0 setsockopt(3, SOL_IP, 21, [250], 4) = 0
+  +0 fcntl(3, F_SETFL, O_RDWR|O_NONBLOCK) = 0
+  +0 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
+  +0 > S 0:0(0) <...>
+  +0 < (ttl 10) icmp unreachable host_unreachable [0:0(0)]
+  +0 %{assert tcpi_state == TCP_SYN_SENT}%
+
+Let's check ip_hdr(skb)->ttl.
+
+Now GTSM is applied to locally generated ICMP errors with the default
+TTL 64, and an ICMP from intermediate routers with the initial TTL
+will be dropped too, but this behaviour matches tcp_v6_err().
+
+Note that tcp_v6_err() properly checks ipv6_hdr(skb)->hop_limit.
+
+Fixes: 97e3ecd112ba ("TCP: check min TTL on received ICMP packets")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261128080700.3828378-2-kuniyu@google.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 2 --
- 1 file changed, 2 deletions(-)
+ net/ipv4/tcp_ipv4.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-index 7cb2f6a506d9f..069075481825e 100644
---- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-+++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
-@@ -162,10 +162,8 @@ int ipc_task_queue_send_task(struct iosm_imem *imem,
- 			copy, size, is_copy);
- 		if (is_copy)
- 			kfree(copy);
--		goto out;
- 	}
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index 7a04308ed464a..9c4eba46a2093 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -546,7 +546,7 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
  
--	ret = 0;
- out:
- 	return ret;
- }
+ 	if (static_branch_unlikely(&ip4_min_ttl)) {
+ 		/* min_ttl can be changed concurrently from do_ip_setsockopt() */
+-		if (unlikely(iph->ttl < READ_ONCE(inet_sk(sk)->min_ttl))) {
++		if (unlikely(ip_hdr(skb)->ttl < READ_ONCE(inet_sk(sk)->min_ttl))) {
+ 			__NET_INC_STATS(net, LINUX_MIB_TCPMINTTLDROP);
+ 			goto out;
+ 		}
 -- 
 2.53.0
 
