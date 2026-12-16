@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433276;
-	b=y2aVdyzMWe2MFy95mUFknJ7aZ3dRaLA4CJMr9JNsXyf4iNo/27+P5ctCUEp5Aw4USguQ
-	 w8Mien9eg7aTREBqJvRbw4A4R5OK3L5h9mTxzjbXBpaq7PR509Q6bghiXb/KCX2u8KgM7
-	 ltkVsXV2QCEe1YZi6y9dvTsiGzWKHSTnpCekslCqWbtnmMwXV3BHYDIMUnv9/BK43JT8b
-	 ixxbW1t/mgk/6WUmAz4yRsfHmH4HxEfa9wOD/xHjlXg/8SkwCym4jFdNSzuUHfPzsgjbR
-	 h4mThzBDMM74vl1EZendaryRkPhZPuT0p1UoxHWWejvI762/RKzCR84speoYW9ljojA==
+	t=1797433279;
+	b=2B1VxO212lO8SL/UnyL63n0unLTqs12CeKb7HnNLyR/X72l5L77Hslifz+Aoqq8NSirn
+	 /S3vU2KNlcksyfl/U0Yg1LHfVB5i+stR7OiLhk/JpLTPopmqE71JqAv1oyzSSHT3WzrAm
+	 P4XpY/Jo0KxYYvSC/51tDUOdLYA6CpBAA/inPhmrKa71618QQdi6zCdX0TebBD/+UkMHK
+	 vaTiX+GjnsJSZxtVbPIKUmxqeII6kyIh4WeedFzmBeL0LliifN0mYQim/AkYR9OaiY7LL
+	 esqizWUL4PmKC9bOwaUzb3ikXIsFecXpPm3ue6xREFRyDL3bPqH5b1EWmA+Z/3liyJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433276;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433279;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U8KSlBs/wTP1VFvdZe24bf0mLdm9gztQs25BrOeGl90=;
-	b=RrchSKRSNmMzyuhRFCJCplosrAMx5JrJyNFiR4ypQ8w+MxHnKYE8WKlGwaUAzpccg3Yo
-	 G0LMF7LFKhT1cg6r9pZrMXo7ZTa0Tn+oxULeqvlR/vzzpN3WZKvf9UI1gnY/zqteEiHhF
-	 Q4kVdx1AzWC9zat7cSnS00/VPLVh4KC5Mm01wJRWof6MIsSfzNoymCTZ2/sfv9dF1iydu
-	 x3lE+ysH2EJMdedSSndR1LimdGzHpxQKFaTWGiHTwW5fFnW+i/Pwvn08BALffmIP9162M
-	 y3cH40UZxuuhsTNXTJjtl3ra8pIW2M37StzxiK4S/Oo6wFT9WKXaYJUF29+oeTHxqqw==
+	bh=aFInbNxRWzgW5jbwWk4kPa/xdCa7s25JJKSeEa5BTuY=;
+	b=qSYJNocRWiFoL24b/Mww2CKRvsEW9rQ3lWKWdUrzV4HLmjG3d/EcWyWELePIxl2eXzOx
+	 0rvAYOjHXJHYGcioP3oJyfVgkBQSWgrccC+2yhkmbuUHtuAfAKY+obK3vimMdkfPoxJBH
+	 OSfyk6NvS6I/xETHTUPcmQODpjhwytmRATQIzS7CPqU5HIQv+AHvA7i4408d62fCObdiA
+	 ffGENy8gRsVerVd4voWZ3DSBJAqs4Rk+2+qVIZDp8HHii0K/Jo7e2yvVEAdH9rG52Go3r
+	 vE7hW3OpOzLvcyoFpZqB7ZavDuMUx8NX36yuGFbexxLJkcI+mHYrA1L/Rr3eyhYx2/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PV687HdE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1LPYg0E/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B2DE606A31D;
-	Wed, 16 Dec 2026 15:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76BB7606A31D;
+	Wed, 16 Dec 2026 15:01:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PV687HdE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC6B1F00936;
-	Wed, 16 Dec 2026 15:01:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1LPYg0E/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C17C41F00936;
+	Wed, 16 Dec 2026 15:01:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433276;
-	bh=U8KSlBs/wTP1VFvdZe24bf0mLdm9gztQs25BrOeGl90=;
+	s=korg; t=1797433279;
+	bh=aFInbNxRWzgW5jbwWk4kPa/xdCa7s25JJKSeEa5BTuY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PV687HdE6QUSbfYEW9wVT0aUrhslFkAslyg6Opgx0aRKga/QbID5hYMKyD9GXaYS7
-	 uzzMdTV7YXTGf3uW72AIQysisamv4/GG6BHuEoLRngvJIEk9YpNsgKEVdCX6JwEKL8
-	 040QMCxaB4oStLds1/YcLrbhCTzkpkpBQ6C3vrFQ=
+	b=1LPYg0E/PEuvEiUx3fq7TXz/LE8Sj+nmLonWXM7wlA2qWxmxcusPjPNwrq0gRbkQb
+	 m66nK2gFlIk8vKMj9M8eLckTUPpahCytdbafHkq/HmOrTs4z1E/TT9JxhzoEdyhXCN
+	 Tmit30MV9c5abtD39rXhFNy5g/jr6OHjtQWKYJ6Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0146/1124] gpio: mvebu: report the PWM lines own enable bit
-Date: Wed, 16 Dec 2026 15:38:07 +0100
-Message-ID: <20261216145346.240703208@linuxfoundation.org>
+Subject: [PATCH 7.3 0147/1124] ASoC: tas2781: Fix wrong config count used in fw header parsing
+Date: Wed, 16 Dec 2026 15:38:08 +0100
+Message-ID: <20261216145346.264506380@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,45 +68,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Shenghao Ding <shenghao-ding@ti.com>
 
-[ Upstream commit 7808026a0a3e5236f216e1cf41e665484632cf48 ]
+[ Upstream commit 3bb8ef7119298ae3e24cc787d719dd79b60546e1 ]
 
-mvebu_pwm_get_state() reads GPIO_BLINK_EN and reports the PWM as
-enabled if any bit in it is set.  The register has one bit per line,
-so any blink bit on another line of the bank, for example one left set
-by the boot loader, makes a disabled PWM read back as enabled.  The PWM
-core uses get_state() to read the initial state of the PWM, so a
-consumer then starts from the wrong state.
+fw_parse_variable_header_kernel() iterates over tas_fmw->configs[] but
+bounds the loop by tas_fmw->nr_programs. This causes out-of-bounds reads
+when nr_programs exceeds nr_configurations, and leaves cfg_size
+uninitialized when it is smaller. The offset adjustment for skipped
+configs makes the same error.
 
-Check only the bit for this PWM's line.
-
-Fixes: 757642f9a584 ("gpio: mvebu: Add limited PWM support")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261206092341.951083-6-rosenp@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: 915f5eadebd2 ("ASoC: tas2781: firmware lib")
+Signed-off-by: Shenghao Ding <shenghao-ding@ti.com>
+Link: https://patch.msgid.link/20261209120843.810-1-shenghao-ding@ti.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ sound/soc/codecs/tas2781-fmwlib.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 0f2181582eb65..94345bf7f3965 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -720,10 +720,7 @@ static int mvebu_pwm_get_state(struct pwm_chip *chip,
- 	state->period = DIV_ROUND_UP_ULL(val * NSEC_PER_SEC, mvpwm->clk_rate);
+diff --git a/sound/soc/codecs/tas2781-fmwlib.c b/sound/soc/codecs/tas2781-fmwlib.c
+index c2f79c18fcd59..209de6d7dc042 100644
+--- a/sound/soc/codecs/tas2781-fmwlib.c
++++ b/sound/soc/codecs/tas2781-fmwlib.c
+@@ -861,14 +861,14 @@ static int fw_parse_variable_header_kernel(
+ 		goto out;
+ 	}
  
- 	regmap_read(mvchip->regs, GPIO_BLINK_EN_OFF + mvchip->offset, &u);
--	if (u)
--		state->enabled = true;
--	else
--		state->enabled = false;
-+	state->enabled = !!(u & BIT(pwm->hwpwm));
+-	for (i = 0; i < tas_fmw->nr_programs; i++) {
++	for (i = 0; i < tas_fmw->nr_configurations; i++) {
+ 		config = &(tas_fmw->configs[i]);
+ 		config->cfg_size = get_unaligned_be32(&buf[offset]);
+ 		offset += 4;
+ 	}
  
- 	spin_unlock_irqrestore(&mvpwm->lock, flags);
+ 	/* Skip the unused configs */
+-	offset += 4 * (max_confs - tas_fmw->nr_programs);
++	offset += 4 * (max_confs - tas_fmw->nr_configurations);
  
+ out:
+ 	return offset;
 -- 
 2.53.0
 
