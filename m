@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433870;
-	b=GuCajzWVwYtG/Go+gVZjLLJvOWiRkk7Nwadu8KX9A2P2qwSAjz8O/Rjd/QkeJINdR8kn
-	 Zx1NR26SIHfDNi1F44qhcrJr4IytsbxBge+2oGxmr7Yfjjhh+hMj34bDvyaOltbgXa59+
-	 bly/LsJoDqYJ0OenVOk4kTOufQpsgIfysArI0SG2AnjSGXI5pT4mS+8fuPKlfzJMvF61J
-	 mBDfm4uaHwnm+IUMuElbwXiiXYhCNoV0eSXzWIJGHD0bkMVzKFWfg/VmMYMTBINXm7MEQ
-	 044PSqepDQ+ZaCQNPyPOHoEiCZv4e31ygafXqZ+pBtG8QlUsgrIfbY4Gn7IMa8gYmcQ==
+	t=1797433873;
+	b=O+d4riHmeQ6YnISWE2Yjkfyf8O834iM/vO+QrYcJWNU1GJtKSkKhlrvbmXsA0Zct22KO
+	 MUkVDgXMFItiXvpT2zbrXB8xTDk3lr3IRRLsv9MsjrLEZhPQFZ5Pp/tYxhQDii5lqMgaU
+	 UJJqQ+xUlF9UKrPmh6uMniJJdYmhZ6vWOwS3vCdcxPbF09spZJmHkT0k45TTAo9RWb0yV
+	 3rpiGsxXapcoDpofZftK9Fy89uNr/nRh2FQDv5MeJxwevwQe43P329FfL2OSzSZ69FLIH
+	 K5zLN/WhKtZd0otyuTkeqw0LU8qvhsO5g44caiA8+jbC+JWvpZ9mE2yHlS9PByxwhAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433870;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433873;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IVxIrx7I0AKO4j4taSuYUKdZqUO/v1nnbQd9tT/YGr0=;
-	b=Q2XY5x/9nrcwjc6T6gxgh/RZzc2jDKDHo8eN3W1Y6T5Eh1ri2u89LpqpANpL90y3qi8Z
-	 poIabPi0Lv/OlsWHZ7S4GKdKndLCjgQvFoz3tjbe8lyCokyIGLB/L3e7qQMqIAtLoPvRk
-	 Hvbgqec+uACI46Eh8/JVnLuDIER756oVOBWa28Ywsie15FmC08B6WowSsuEQ5M6DmuNpY
-	 TSLTaAQZBNzYYfCQnaY8r/I+nSStMn6h7B+PUlTJ4KGVvpRJclsrDHXVgDBaJT2G2XX1w
-	 mZ3R7RsDb6BC8z9pG4QKVOqLFVrLKd94nB1wvU+o0XEbfvAQWMo5bK9blB0TKCJv5Gw==
+	bh=Nh6+qC1kY//DWqcArk36GDNAfODsfyY2tGV7zt2Fr94=;
+	b=L+Pqu/LAeI9lV+Z3GemKB+W/LoFJtlJbckgzXV/XYxytv9py+4pJL35HEsH91gRF8pxS
+	 yNWnQiVLSHrlJz6RgfeZtjNuXE5OSWK0PNswwJ6OwCiHznO0KnEw9wxS6ZNSeN6fwfwbi
+	 tkHlj7qZRcELVenSWDpUVWH6WInQ3F5Uw43u/WgnAi0z1ycRXdOWlPxEtVgFLmrtUfxLm
+	 yT7S/jSjRH0Ir95MyN2wgYET55uMz1/ZMsydPL6rbsoCfpwf0jXu+JMMlA3n2+I1VKsth
+	 5KYLlNlzIdv0uOBnMmEHzezRp58oHWOpIsM04OA6PUh+2nHK97L8rlKm8CZ+aWXhEMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1T4kZGu9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogjObJUo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BD5606A31D;
-	Wed, 16 Dec 2026 15:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABDC606A31D;
+	Wed, 16 Dec 2026 15:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1T4kZGu9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD4AF1F01565;
-	Wed, 16 Dec 2026 15:11:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ogjObJUo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 985171F01562;
+	Wed, 16 Dec 2026 15:11:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433870;
-	bh=IVxIrx7I0AKO4j4taSuYUKdZqUO/v1nnbQd9tT/YGr0=;
+	s=korg; t=1797433873;
+	bh=Nh6+qC1kY//DWqcArk36GDNAfODsfyY2tGV7zt2Fr94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1T4kZGu9x00s5j61tVfle4swJ6dus+U+P7ZO4MVl9fPxP52tEFrFGPYQjzzhXPuMt
-	 E0S2GEPxcjxdLSwP2/k6wF7Q8lpZZZpALspMBPCBaiBi0VPrjIIUTmJ/NQYcI3IpJJ
-	 wg/PNevyYlCnjkyBw50kMQJWBd8IWzgHhUfKlU2Y=
+	b=ogjObJUoTTfNbFGySHwRZFFD9knUtHhtiMbPPSxRjEvZkNcbAHCZmEddNlMn58b4g
+	 TZFhTAW8gl31IbZJ1ssysrR2y/m8qhxdXWYI5jVpzb3JujZI1dOBq8wqDIWY6cugyF
+	 fAPYIyTNUF6G9pAAkyrnrH00ETo2fi9j6Bk+jznk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Jiawen Liu <1298662399@qq.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Simon Schippers <simon.schippers@tu-dortmund.de>,
+	Tianyi Gao <tianyi@cloudflare.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0350/1124] gpio: omap: handle debounce clock preparation failure
-Date: Wed, 16 Dec 2026 15:41:31 +0100
-Message-ID: <20261216145351.198956286@linuxfoundation.org>
+Subject: [PATCH 7.3 0351/1124] veth: wake a stopped peer txq beyond real_num_tx_queues
+Date: Wed, 16 Dec 2026 15:41:32 +0100
+Message-ID: <20261216145351.223183937@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,72 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jiawen Liu <1298662399@qq.com>
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
 
-[ Upstream commit 9df982f1f283d2f2a9aad764dff92e36ed764e16 ]
+[ Upstream commit 8a0b03058ff700deb74f4b38f5a254238bdf4e07 ]
 
-omap_gpio_probe() ignores the return value of clk_prepare() for the
-debounce clock. If preparation fails, the driver still treats debounce as
-available and may use or unprepare a clock that was not prepared.
+Since commit dc82a33297fc ("veth: apply qdisc backpressure on full
+ptr_ring to reduce TX drops"), only the peer's veth_poll() wakes a txq
+that veth_xmit() stopped on a full ptr_ring. veth_poll() skips txqs at
+or above the peer's real_num_tx_queues.
 
-Use devm_clk_get_prepared() and disable debounce if the clock cannot be
-obtained or prepared. This keeps the existing behavior for clock lookup
-failures. Remove both manual clk_unprepare() calls because the managed
-clock is released on probe failure and device removal.
+If the peer shrinks its TX channels while such a txq is stopped, nothing
+wakes it. netif_set_real_num_tx_queues() keeps its state, so once the
+channels are grown back, its first skb is requeued forever. With a single
+root qdisc this blocks all transmission of the device.
 
-Fixes: 5d9452e7c52a ("gpio: omap: fix clk_prepare/unprepare usage")
-Suggested-by: Andreas Kemnade <andreas@kemnade.info>
-Link: https://lore.kernel.org/r/tencent_B4F504456790E8BA3C4EAB80F4BFB6954E08@qq.com
-Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2412.2/00414.html
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Tested-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Link: https://patch.msgid.link/tencent_D8A4B6EE90931660EB6F586543FD58110E06@qq.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Look the txq up below num_tx_queues instead. Waking a txq that is not in
+use is harmless.
+
+Reproduced in virtme-ng with a UDP flood from veth0 into veth1, which has
+GRO, while switching veth0 between one and two TX channels: without this
+patch veth0 stopped transmitting within 11 cycles in 3 of 3 runs, with
+it veth0 kept transmitting through 30 cycles in 3 of 3 runs.
+
+Fixes: 08f566e8f83b ("veth: fix OOB txq access in veth_poll() with asymmetric queue counts")
+Signed-off-by: Simon Schippers <simon.schippers@tu-dortmund.de>
+Reviewed-by: Tianyi Gao <tianyi@cloudflare.com>
+Tested-by: Tianyi Gao <tianyi@cloudflare.com>
+Link: https://patch.msgid.link/20261113104648.225983-2-simon.schippers@tu-dortmund.de
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-omap.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ drivers/net/veth.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
-index 98a88dfda1954..f646b8513db50 100644
---- a/drivers/gpio/gpio-omap.c
-+++ b/drivers/gpio/gpio-omap.c
-@@ -1458,13 +1458,11 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	}
+diff --git a/drivers/net/veth.c b/drivers/net/veth.c
+index e5ea979005d2a..5d49ee56a71d2 100644
+--- a/drivers/net/veth.c
++++ b/drivers/net/veth.c
+@@ -984,7 +984,7 @@ static int veth_poll(struct napi_struct *napi, int budget)
  
- 	if (bank->dbck_flag) {
--		bank->dbck = devm_clk_get(dev, "dbclk");
-+		bank->dbck = devm_clk_get_prepared(dev, "dbclk");
- 		if (IS_ERR(bank->dbck)) {
- 			dev_err(dev,
--				"Could not get gpio dbck. Disable debounce\n");
-+				"Could not get or prepare gpio dbck. Disable debounce\n");
- 			bank->dbck_flag = false;
--		} else {
--			clk_prepare(bank->dbck);
- 		}
- 	}
+ 	/* NAPI functions as RCU section */
+ 	peer_dev = rcu_dereference_check(priv->peer, rcu_read_lock_bh_held());
+-	peer_txq = (peer_dev && queue_idx < peer_dev->real_num_tx_queues) ?
++	peer_txq = (peer_dev && queue_idx < peer_dev->num_tx_queues) ?
+ 		   netdev_get_tx_queue(peer_dev, queue_idx) : NULL;
  
-@@ -1488,8 +1486,6 @@ static int omap_gpio_probe(struct platform_device *pdev)
- 	if (ret) {
- 		pm_runtime_put_sync(dev);
- 		pm_runtime_disable(dev);
--		if (bank->dbck_flag)
--			clk_unprepare(bank->dbck);
- 		return ret;
- 	}
- 
-@@ -1510,8 +1506,6 @@ static void omap_gpio_remove(struct platform_device *pdev)
- 	cpu_pm_unregister_notifier(&bank->nb);
- 	gpiochip_remove(&bank->chip);
- 	pm_runtime_disable(&pdev->dev);
--	if (bank->dbck_flag)
--		clk_unprepare(bank->dbck);
- }
- 
- static int omap_gpio_runtime_suspend(struct device *dev)
+ 	xdp_set_return_frame_no_direct();
 -- 
 2.53.0
 
