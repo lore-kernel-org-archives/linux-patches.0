@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445538;
-	b=PadTNQMzkIZWtY/H+c1tULPdw8+hXXkGTBgw6YuSKB7BogeidvIFu/QNJzPsBZmsNGVg
-	 3Nac+4ccfISFUz3/5oImctYLf8eNRIiiy8HlbvMym4GOoExDhwb+xLPD/5I+4Evdf1VjS
-	 iaefDfpKa8ELtLIgpvhYb6Cpy1CBBvjCSxDklSrzXAP1Lc08AIiuCa8B1iOJpIVjbvkT8
-	 kpv2JivSlfFJmxhNWvD8TTTjz8YecpTORatcfxIg0L+we+Phxu3z8X6P7tWrhRbdagwx8
-	 6TZQCY9llkeVwh7V5ffs/oezHMmn1OY/LCaC34Zqq9CRug3IijS9Wxl03u4BKnSeG0w==
+	t=1797445541;
+	b=x+Hi+vQS+fVp7l2c9zzLJ7AXxK/QfgD8qu/eK+lgzc3PkuV0YYG4a4lyXFpK0EePmcWh
+	 87pWhLdfG26DvA69pnJQQtNfAZNjr16WP/DYNtD0RSTlHsYM7couGKVQ2Qwlo/nZcVPpA
+	 vBq7kSl8piAi7NxILvPc09ohHMmTgL5gd6fE3c4RGeKQZZ18AJbSX4fs/+RuY+khaq0cS
+	 EtTj4rlnwZjCkce28exRy1miAfi/dJTQo6Q3HdWgIevEFnEX/SbIj+jnTS8Qzdt8h6bbD
+	 0mBgDU81aU552PO/ViwqvyP7OYLb4TPB5fCB4Ook77P12ctghZO13SmIyb9bVDkG5+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445538;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KAlH5OYnPttxoGHpJoml/Sd5vMaSAzlHEcC1aOrQsqo=;
-	b=BPp07jq4hITPg7OjJL+i6cUXtY8cATUcSxMODMd635OPbOpkPaSKllq0zVcjppHMRyfA
-	 AD/k2SHS0WusUMyNVhhiOpyWsHXdywpx42eqCCZXqlMn5iqi4cuvp1LFyCZyzm/JAYVjH
-	 EVAUOvcWoSlLWh6mPErR1zvLjpzLFvsfXXm8sLF8sRgbQpXnJO+u7mVDNGQ05xqtSqXae
-	 hPNIGql3kwgyiM5hKHUawrFPhVAfw0WKIcnLe9/3wsLWUkQ7/sRFSmd2yORmej1XUzwPN
-	 T9XOyttJwKyrU6vi5O8ImBBbYqnfDKt1XDy48T+lZBIDLPLWrxfdOdq0q87OE4y1j7g==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qo6bvNY/RWuhuhz5bmIMWpywfHBtYu6ReTQYYs8KKFs=;
+	b=H2uvPH2IK6VGAssVwMKN7tI2KOHLgkxgsoCaecfHJujVB4gg0dFu+gj+1mzhlFjJaDKt
+	 UnibDyQFFPHfBECXdmVElD2OrO14wnJwbtZlNAiczPKd+ThdZfLBWQMhx04CFev3Z7jrY
+	 1x8sARRztE9DPtxrsXPpCSksyXz7nl1or3uV0lbnuXk0w8cT8IIJQMRyMnsnG1U3wroC/
+	 bCZ/LbzLj0oNjpBqPHSrfOsSihmVeTAGNx4mFfJwdcNmyTJXJfQE635jspqEKvQ067qa3
+	 dO4ccCNvI++YH2aQ8bnbJ4Ob1ozI2TpiOKSR5Dy9TwGp7fA+xA/O//xGiWIMRZ72GJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNoWodkt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R44SyIkD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BB1A606A31D;
-	Wed, 16 Dec 2026 18:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0707E606A336;
+	Wed, 16 Dec 2026 18:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNoWodkt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F49F1F01562;
-	Wed, 16 Dec 2026 18:25:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R44SyIkD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56EB41F01568;
+	Wed, 16 Dec 2026 18:25:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445538;
-	bh=KAlH5OYnPttxoGHpJoml/Sd5vMaSAzlHEcC1aOrQsqo=;
+	s=korg; t=1797445540;
+	bh=Qo6bvNY/RWuhuhz5bmIMWpywfHBtYu6ReTQYYs8KKFs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sNoWodktWIWIP2i+vd9JcldhwgF7gmh5LPWDwcEZuZXrZDAMwrukcwrhYF0SQ/dpF
-	 ePQ5+Np/rlMztNa+U5NCkvO+TpA8DO58iS2xlpeFc1ltEK2pSr+XPkhj0OuifORLdL
-	 xPS6mchpBrzBKIdUKiTWWWrWT7DLvaUwq9hrKddM=
+	b=R44SyIkDnY1bg+ksVhmobu0T6tQ+3TeqsMXBb7X74GzuJX8oIFNMfO4XsvlsF+a1z
+	 aGuygfPIcrRkOd864NVXBkLeFZyBZVsTCYNGnucHBlwy+FotZcmojSIl0mrfrahMZC
+	 q0Gatc2JV+5FbFz05l+Wg3rWXa8RXqpOQ1spjUdI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Oliver F. Brown" <oliver.brown@oss.nxp.com>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
+	=?UTF-8?q?=C5=A0t=C4=9Bp=C3=A1n=20Daleck=C3=BD?= <daleckystepan@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Vinod Koul <vkoul@kernel.org>
-Subject: [PATCH 6.1 457/540] phy: freescale: phy-fsl-imx8-mipi-dphy: Fix hs_zero underflow
-Date: Wed, 16 Dec 2026 15:51:54 +0100
-Message-ID: <20261216145258.910171958@linuxfoundation.org>
+Subject: [PATCH 6.1 458/540] phy: marvell: a3700-comphy: Guard missing polarity argument
+Date: Wed, 16 Dec 2026 15:51:55 +0100
+Message-ID: <20261216145258.935879219@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -64,66 +63,63 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Oliver F. Brown <oliver.brown@oss.nxp.com>
+From: Štěpán Dalecký <daleckystepan@gmail.com>
 
-commit 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3 upstream.
+commit 24314440a82bd2bb66049af4de8f89939a1fd77f upstream.
 
-The hs_zero timing is computed as
+The Armada 3700 COMPHY binding specifies #phy-cells = <1>, so PHY
+references supply only the port argument. However,
+mvebu_a3700_comphy_xlate() unconditionally reads args[1] to select TX
+and RX polarity inversion. The PHY core does not initialize its
+of_phandle_args structure, and the phandle parser fills only the
+supplied cells, leaving args[1] uninitialized.
 
-	n = (144 * (hs_clk_rate / 1000000) - 47500) / 10000;
-	cfg->m_prg_hs_zero = n < 1 ? 1 : n;
+Using the unused cell can program unintended SerDes polarity. On a
+Turris MOX with a Peridot switch running OpenWrt with Linux 6.18.54,
+the CPU link reports RX CRC errors and fails to pass traffic. The
+switch PCS does not record a partner advertisement despite link-up.
 
-hs_clk_rate is an unsigned long, so the subtraction is done unsigned and
-wraps for any rate below about 330 MHz, where 144 * MHz < 47500. Because
-n is a u32, the wrapped value is never seen as negative and the "n < 1"
-clamp does not take effect. The garbage value is then truncated into the
-8-bit m_prg_hs_zero register field. At the minimum supported rate of
-80 MHz this programs 199 on 64-bit and 181 on 32-bit, instead of the
-intended minimum of 1.
+Check args_count before reading args[1], leaving polarity inversion
+disabled when the second argument was not supplied. This does not
+change the binding or introduce a supported two-cell interface.
 
-Make n signed and do the arithmetic in int so the clamp works on both
-32-bit and 64-bit. The divided rate is at most 1500, so 144 * 1500 fits
-easily in an int.
+The same change restores 2500BASE-X communication on the affected
+MOX with no CRC errors. Cold boots, reboots and interface down/up
+cycles were also tested successfully on Linux 6.18.54.
 
-Fixes: f4c8116e294b ("phy: Add driver for mixel mipi dphy found on NXP's i.MX8 SoCs")
+Fixes: 934337080c6c ("phy: marvell: phy-mvebu-a3700-comphy: Add native kernel implementation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Oliver F. Brown <oliver.brown@oss.nxp.com>
-Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-Link: https://patch.msgid.link/20261110120546.6247-1-stefan.ghetu@nxp.com
+Closes: https://github.com/openwrt/openwrt/issues/24069
+Assisted-by: LLM
+Signed-off-by: Štěpán Dalecký <daleckystepan@gmail.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://patch.msgid.link/20261001151939.23658-1-daleckystepan@gmail.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ drivers/phy/marvell/phy-mvebu-a3700-comphy.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c
-+++ b/drivers/phy/freescale/phy-fsl-imx8-mipi-dphy.c
-@@ -191,8 +191,7 @@ static int mixel_dphy_config_from_opts(s
- 	unsigned long ref_clk = clk_get_rate(priv->phy_ref_clk);
- 	u32 lp_t, numerator, denominator;
- 	unsigned long long tmp;
--	u32 n;
--	int i;
-+	int n, i;
+--- a/drivers/phy/marvell/phy-mvebu-a3700-comphy.c
++++ b/drivers/phy/marvell/phy-mvebu-a3700-comphy.c
+@@ -1231,8 +1231,8 @@ static struct phy *mvebu_a3700_comphy_xl
+ 		return ERR_PTR(-EINVAL);
+ 	}
  
- 	if (dphy_opts->hs_clk_rate > DATA_RATE_MAX_SPEED ||
- 	    dphy_opts->hs_clk_rate < DATA_RATE_MIN_SPEED)
-@@ -276,7 +275,7 @@ static int mixel_dphy_config_from_opts(s
- 	cfg->mc_prg_hs_prepare = dphy_opts->clk_prepare > lp_t ? 1 : 0;
+-	lane->invert_tx = args->args[1] & BIT(0);
+-	lane->invert_rx = args->args[1] & BIT(1);
++	lane->invert_tx = args->args_count > 1 && (args->args[1] & BIT(0));
++	lane->invert_rx = args->args_count > 1 && (args->args[1] & BIT(1));
  
- 	/* hs_zero: formula from NXP BSP */
--	n = (144 * (dphy_opts->hs_clk_rate / 1000000) - 47500) / 10000;
-+	n = (144 * (int)(dphy_opts->hs_clk_rate / 1000000) - 47500) / 10000;
- 	cfg->m_prg_hs_zero = n < 1 ? 1 : n;
- 
- 	/* clk_zero: formula from NXP BSP */
+ 	return phy;
+ }
 
 
