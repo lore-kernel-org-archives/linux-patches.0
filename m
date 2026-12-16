@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435126;
-	b=yfwK37FYI+Gp8UVCf6bQx5t7IBlGnPmiypq39XgNlL8E2xYt3R5qgQhirbVl3N5KdXHN
-	 2bAfJkUTybwCLwPb1fZQzt/P8FTXgq0P8ngnAH4cK+gtTV7MmyyOSnnf/v7VpkuWFLkI9
-	 tU7xspnqGg82asgHz9j1JPioC7ynSqiQF7JDFy5dCVKevHhdydOYh6WYAdjwJwji2RESS
-	 SDXxYI8vJOWNB5sq6FO1ADAej++WKwTF6djBOEVeFykQLnHqi4MZEpJ19YAQ8flZITbrB
-	 DICmloi81ZG5dMeg8PKF3r4oaBC808I5KFCc9yl30LO4p/W+2FGnHBu/ldXLkYZF3Fw==
+	t=1797435129;
+	b=T+Zi7iwGHatzRhlGWNmfr02K+QHzLzz77PMYn8zEok5tae2BfjSZeK/OH8MM0B9iEji9
+	 6ik8MwKZVXkytaiuQ2voD6dmW2Ekbi3lbG2sPUjxU1fhMXG/qOaeDBdYNihkLqcJoLNr3
+	 o4w1Iz0XtJX8VUHZGgE1U+dFvHf7Etfy19lEQl5BErQq3ob0adti+z7XWA+0WYO4olFVX
+	 mZVx9nRdLb/0wwnQRB0loU1vWpIT95BppOF8mlTMJs3QNw6jPzuXVOt8Edo+QhFO+Q2v9
+	 Kx4w++Jzd+EjoeRUu42gW14QlImTCTqZfVD94sp7ppzJQzhpIxovhW8QvaW0MhIAPag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435126;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435129;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YA9g7p5FfEdSafO9VJy5odKgos/w7/Qx0S8SeCno09o=;
-	b=mSze3rsXxLrW1Jf8C8F9ybde5VX5bpeg0sH4zjLbzbY3DLCaXuDUzbWGrUFu0jYYWaG9
-	 +tf1K3X7cECMk5qnWaiMQSW/2i2vTqtR9q2JUCrzbx9Voz6E1SjbkZOo/hKPpnnNG61Nl
-	 4AFSBnS+w+oT/807QM3wZfxMAGrt1cKeeMMMSkdXQnDa7UqckHs59IqT7vzDkWxpX6dGx
-	 SjM/pf3nFNQKX6TOqsFs6mszbUQCn/8+7zHoD/FR0dp2w5UJQMXzg5Gv0p+3MA5JZkMEe
-	 yXT4IT7lhYq03E8lo2QK89Kk9nq1Yy3stueMUgqKJD4gOfa4/F6ZU+ij6VN0RxTaVMA==
+	bh=P13R3w4uxK8i/4PUuWSvabnmwoL6bKHpO1Mv7HkyTEU=;
+	b=pVgO2/EmdZiZ7MF88POIYkn8Z6PLG6gHvfkwXlf00K9V3771ohWeygrzpkPhl6srXEKT
+	 hFhveFDfB7ZSfs9AICSST0/8ZiLuV/Wl9LX2agIlpEOperMQlyXLYW8OArkDcbTWkz9nM
+	 JzXMPmTAqn7fUDCkYHEzljeBpIQRfjvnoG7NHcvi9KObJzP3gonW6DTqdQd5buJyKrrRq
+	 /sgyUkdDoTMT6AEneNHGi962B9fKQ6QrmEfQHvxYJkMtzZWNp7vblu+KQi2LQLTMAXi10
+	 BQ8fGPEL1ImPrK0tW6Fzlh+p4h/+ozOAar+V4CSW7jI/sxZqULvw1CYhPEG8tJ/qtuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gQdEoLQ+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kas1UiCr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63A7C606A321;
-	Wed, 16 Dec 2026 15:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33B12606A31D;
+	Wed, 16 Dec 2026 15:32:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gQdEoLQ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B853E1F00936;
-	Wed, 16 Dec 2026 15:32:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kas1UiCr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8465D1F00936;
+	Wed, 16 Dec 2026 15:32:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435126;
-	bh=YA9g7p5FfEdSafO9VJy5odKgos/w7/Qx0S8SeCno09o=;
+	s=korg; t=1797435129;
+	bh=P13R3w4uxK8i/4PUuWSvabnmwoL6bKHpO1Mv7HkyTEU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gQdEoLQ+iti+B8tTtrK8wXEd86K7XgndcUodOLrvU5e/WQfeoNI5AZDvfPmlt3SF9
-	 YgU/Hmn+mLVf9rcTmDR32iv3KA0wPcld+obW9PyqJwchc7BlQOfB7q1TGqYGXig1p4
-	 sfjH1ii/9Gq/zP8R5otjPqEtyHuZazaiODz4dUnI=
+	b=Kas1UiCrg+HFqRndFHGd/624UX+rXNBd7uWYvjRshVMVRDOq8uSgPDTt/hKNPjvRr
+	 hw3at17Ahn15BELC00tjdbS9JtrR9elgxwOgfv9F9uE2UTvRVLLfCPF8KYpnhZp5u2
+	 MSde6wx/7Wl8TsCoySwSRblOdCtHGj/8tqZuiuwo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lin Tzu Yang <rongh7426@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Haocheng Yu <l1za0.sec@gmail.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 0590/1124] gpio: virtuser: fix one-byte overflow in lookup entry key show
-Date: Wed, 16 Dec 2026 15:45:31 +0100
-Message-ID: <20261216145357.375360492@linuxfoundation.org>
+Subject: [PATCH 7.3 0591/1124] gpio: cdev: fix memory leak in lineinfo_changed_notify
+Date: Wed, 16 Dec 2026 15:45:32 +0100
+Message-ID: <20261216145357.404938598@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,50 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lin Tzu Yang <rongh7426@gmail.com>
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-commit 51bd7c3f245efbc473af8a631d73fe0e2f01ed8a upstream.
+commit b7ec917b515d0d3cdafc248d7b823b408ee1181c upstream.
 
-The key attribute of a lookup entry is a configfs simple attribute, so
-its store callback accepts up to 4095 bytes and keeps them in
-entry->key. The show callback then prints it with
+Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
+user-space in error path") made gpio_desc_to_lineinfo() return an error
+when the GPIO chip guard cannot be acquired, introducing a new error
+path in lineinfo_changed_notify().
 
-	sprintf(page, "%s\n", entry->key ?: "");
+This error path can be reached when a watched line changes state while
+its GPIO chip is being removed. The state-change path may decide to
+emit a notification while the chip is still present, but before
+gpio_desc_to_lineinfo() enters its own SRCU read-side critical section,
+gpiochip_remove() may clear gdev->chip. The newly acquired chip guard
+then observes a NULL chip and gpio_desc_to_lineinfo() returns -ENODEV.
+Driver unbind, hot-unplug, or device-tree overlay removal can create
+this race with line request, release, or configuration changes.
 
-With a 4095-byte key this writes 4095 characters, the newline and the
-terminating NUL, 4097 bytes in total, into the 4096-byte page buffer.
-KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the
-attribute is read back.
+At this point lineinfo_changed_notify() drops the file reference and
+returns, but it neither frees the newly allocated notification context
+nor queues the work that normally takes ownership of and frees it.
 
-Use sysfs_emit(), which is bounded by PAGE_SIZE. A key of that length
-is truncated in the output instead of overflowing the buffer.
+Free the context before returning to avoid leaking it whenever the race
+is hit.
 
-Tested in an arm64 QEMU/KVM guest with KASAN: before this change,
-writing a 4095-byte key and reading it back triggers the KASAN report;
-with it, the read returns 4095 bytes and there is no report. Normal
-keys and the other entry attributes read back unchanged.
-
-Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
+Fixes: 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to user-space in error path")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261201024151.872725-1-rongh7426@gmail.com
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+Link: https://patch.msgid.link/20261126124751.3184158-1-l1za0.sec@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-virtuser.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpio/gpiolib-cdev.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/gpio/gpio-virtuser.c
-+++ b/drivers/gpio/gpio-virtuser.c
-@@ -1115,7 +1115,7 @@ gpio_virtuser_lookup_entry_config_key_sh
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -2603,6 +2603,7 @@ static int lineinfo_changed_notify(struc
+ 	ret = gpio_desc_to_lineinfo(desc, &ctx->chg.info, true);
+ 	if (ret) {
+ 		fput(fp);
++		kfree(ctx);
+ 		return NOTIFY_DONE;
+ 	}
  
- 	guard(mutex)(&dev->lock);
- 
--	return sprintf(page, "%s\n", entry->key ?: "");
-+	return sysfs_emit(page, "%s\n", entry->key ?: "");
- }
- 
- static ssize_t
 
 
