@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434860;
-	b=Lts3/caOtuvZlAcrcoqJPm6OxiTgERYdmxtaq7SpBh6b0xyNyKliIg2SKwbMeXiY45QP
-	 OKIkd9REAO/BuxQJIBCTBXXSVT2L+J9N+QeK0v28grAL9EngCvu84A9kGD+45NYa36zfi
-	 H88KEsrwE4c3R/UrwO+XZ1qsuC1CWJBtNu+5bpAA8R6eWzeWuLAP4dykNzBrkf78SBY0H
-	 qikj0cNu5RA/1MZOiSjCPwrQQAmZTSOge+QMI512Zi3/iQN3vchE0syQbodghEZCACl/4
-	 A0veJlzNMliYnKMGsJUO9TyGZfAzu/LMajt021jmXFoMx6qdCyNeAbSjcOR9E1dsXcg==
+	t=1797434864;
+	b=tyFI9sDj8pyYyQr/N9eOa6CeA20uOMOLbUMSH2Xfd00Fo4uRw/DtW7Gd4f8B7RqpDji/
+	 jDEViJC3lDbdrdAsP5kTVYvBTPQjA7Osen+gAy5ICAx70qjzH9WbLOsb972l040loYpFh
+	 xiq3+GvSpPeQGI3BQKW9YCJavodPRoxQ+W8v5vk0pWyzjIqB1X91yji1PUTtZkdsnUiEQ
+	 Xody7qCOdnvOhDjNufulr9VGb+1AdiCi18sZRi2b/Pca4HtqTyoAyVI4uITOHyPSQczZ9
+	 zAHCq+0yCXsgjHvHbOR73gT6WWVMuAZevBE11oOArBY0IdHFQ7zwe7stTH7lREtddgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AL5DnbAPU6DL4ULts9V6RQwLPgirs8DpLd/sYkBuV/k=;
-	b=sqPdHRgTqI6TVBe2xXlh0WwheWJVc2rg4BWe7TNdctJ6PLhIVMaaJ2ttiYhBGl+m0Rc/
-	 5wvoj7ktZdihruCetyafbFiy707VW6lEBtXfk1xlik/k8n8qD60TaIXy3ljzaPmWhL8mg
-	 kppAUozaJwVzGxtir//zZZtTowNgrMafxA4dlnXxU5HoN1/QT05m+0XaABIEPuMBZg8/K
-	 zGv265242jfnNfXrpGUN0iEICcXX7NYrawZ1S0scdqT65+DOfisOoAFC2K/ys7ulUh9sY
-	 jCnCijHyN00h5W6zWSKcsxFjwVJHiWUPotDZgytTYhN72nwZAt+bRe3WCgIM/b/ZeYw==
+	bh=jPbr/6oj3qzjogCwi0EbPhdM4aVCA68UsBGPjluisT0=;
+	b=xbzggHswoCV1in3LWPglLJOVHyGG5evee8kfUs1MfSEIImhzT+aFRRVIlBO99vWz37Tm
+	 vNfEp/JTdz8UzyM8sTxAMVvcQ9+ybn3jytrwYIBwFqQIe+h+YXWV8e/mhcQ/RhaYWKd2v
+	 1M5Kf8Uoz0aglV+9MNhs+RgHqedr3HwmPtBPLL/7FF22JT9nmYOswUNTl4Dyi9w6kI81L
+	 Me82azoz0rSWFaZANwu6Zmmf/R8Z4UzpCsjpXtqr6o7KpiW6JymDEFqOSrLE5nXjLL6oO
+	 EvCCUJJv5eAPlB6GHhM8hbvmUonSQ2HItJeUf19I8kFcPHXdgwUVbR/Ubnil64ebn0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="BfL2/lDe";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A6sSJA2O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E93606A31D;
-	Wed, 16 Dec 2026 15:27:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE2D606A31D;
+	Wed, 16 Dec 2026 15:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BfL2/lDe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7751F00936;
-	Wed, 16 Dec 2026 15:27:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A6sSJA2O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97D171F00936;
+	Wed, 16 Dec 2026 15:27:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434860;
-	bh=AL5DnbAPU6DL4ULts9V6RQwLPgirs8DpLd/sYkBuV/k=;
+	s=korg; t=1797434864;
+	bh=jPbr/6oj3qzjogCwi0EbPhdM4aVCA68UsBGPjluisT0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BfL2/lDeiNm/cQwYdanrVSEpEV1rZk0rgQkPEXsWRYvVyKdLLQQO5zaij4+3YKhRs
-	 IF7zhj6HI+pfwfkyy+9SuxptJLA7MMMY9AxCY0B11kIRDJwB0W8MsivAP5CArdpW/i
-	 skHdJ6CoJ+KdMFVSmjrSlD/7uK8bKHBuIXT/95Hs=
+	b=A6sSJA2O2LEc+teIhBq90UPrH+BPBTRqUDZKMtKpxauzNVvws1Y9pOvUqh6TwMrrX
+	 hNnDHXmCxh/CneRLFhIdxmPwFAUqIYJSObLR/DWq5qNrJBKvAVbZeyEiX4FVxatSYT
+	 omSwxI/XzP7gXIxwjChq9pgpwlmfDoaQji04QQl0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	stable <stable@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>,
-	Carlos Llamas <cmllamas@google.com>
-Subject: [PATCH 7.3 0457/1124] rust_binder: report EINVAL for unknown handles
-Date: Wed, 16 Dec 2026 15:43:18 +0100
-Message-ID: <20261216145353.901538653@linuxfoundation.org>
+	Nguyen Le Duy <inguyen@fit.vut.cz>
+Subject: [PATCH 7.3 0458/1124] rust_binder: make work items of a deleted node a no-op
+Date: Wed, 16 Dec 2026 15:43:19 +0100
+Message-ID: <20261216145353.926914781@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,38 +68,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Nguyen Le Duy <inguyen@fit.vut.cz>
 
-commit 7187db20e64b4413f1faba73d81fb3963a4ebea5 upstream.
+commit 5ebc1e7ee2e906e93bba17e74de264f92819e348 upstream.
 
-Currently unknown handles are reported as ENOENT, which userspace
-doesn't treat as a fatal error. However, providing the wrong handle is a
-fatal API violation, and indicates UAF in the userspace process.
+When a node has no references left, do_work_locked() removes it from
+the owner's nodes tree. However, a Node work item may still be queued
+at that point. This happens when a strong zero2one increment is
+scheduled through a NodeWrapper while the Node is already queued, all
+references are dropped again, and the wrapper runs first and deletes
+the node.
 
-Thus, change it to EINVAL to match C Binder and make userspace treat it
-as a fatal error.
+When the stale work item runs later, do_work_locked() calls
+remove_node(self.ptr) again. If userspace has created a new node with
+the same ptr in the meantime, this removes the new node from the tree.
+The owner can then no longer look it up, so BR_RELEASE and BR_DECREFS
+are never sent for it, and the next BINDER_TYPE_BINDER with that ptr
+creates yet another node. Since update_node() looks nodes up by ptr,
+freeing a buffer that refers to the hidden node decrements the other
+one, and a later NodeRef::absorb() hits:
 
-Cc: stable <stable@kernel.org>
+  rust_kernel: panicked at drivers/android/binder/node.rs:822:17:
+  assertion `left != right` failed
+    left: 0
+   right: 0
+  kernel BUG at rust/helpers/bug.c:7!
+  Call Trace:
+   NodeRef::absorb
+   Process::insert_or_update_handle
+   AllocationView::transfer_binder_object
+   Thread::copy_transaction_data
+   Transaction::new
+   Thread::transaction
+
+No race is needed, and with CONFIG_USER_NS=y an unprivileged user can
+trigger this with a binderfs mount in its own user namespace.
+
+Fix this by tracking in NodeInner whether the node has been deleted,
+and making Node::do_work() and Node::cancel() only clear the delivery
+state of a deleted node. A node is only deleted once it has no
+references, so any BR_RELEASE and BR_DECREFS were already sent, and no
+new reference can be taken on it. NodeWrapper::do_work() does not need
+the check, since the node is never deleted while the wrapper is queued.
+
+The delivery state is cleared by a new DeliveryState::node_done(), which
+also replaces the open-coded reset that Node::do_work() already had.
+
+Found with the Kani model checker. Tested with a reproducer on v7.4-rc3
+in QEMU, x86_64 only.
+
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Acked-by: Carlos Llamas <cmllamas@google.com>
-Link: https://patch.msgid.link/20261118-binder-unknown-einval-v1-1-ef4ece277b26@google.com
+Cc: stable <stable@kernel.org>
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Nguyen Le Duy <inguyen@fit.vut.cz>
+Link: https://patch.msgid.link/20261124211809.3692554-1-inguyen@fit.vut.cz
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/android/binder/process.rs |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/android/binder/node.rs |   28 +++++++++++++++++++++++++---
+ 1 file changed, 25 insertions(+), 3 deletions(-)
 
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -945,7 +945,7 @@ impl Process {
-             .lock()
-             .by_handle
-             .get_mut(&handle)
--            .ok_or(ENOENT)?
-+            .ok_or(EINVAL)?
-             .node_ref()
-             .clone(strong)
+--- a/drivers/android/binder/node.rs
++++ b/drivers/android/binder/node.rs
+@@ -124,6 +124,13 @@ impl DeliveryState {
+         self.has_pushed_wrapper = true;
+         self.has_strong_zero2one = true;
      }
++
++    /// The `Node` was delivered or dropped, and the wrapper is not scheduled.
++    fn node_done(&mut self) {
++        self.has_pushed_node = false;
++        self.has_weak_zero2one = false;
++        self.has_strong_zero2one = false;
++    }
+ }
+ 
+ struct CountState {
+@@ -178,6 +185,8 @@ struct NodeInner {
+     active_inc_refs: u8,
+     /// List of `NodeRefInfo` objects that reference this node.
+     refs: List<NodeRefInfo, { NodeRefInfo::LIST_NODE }>,
++    /// Set when `do_work_locked` removes the node from the owner's `nodes` tree.
++    is_deleted: bool,
+ }
+ 
+ use kernel::bindings::rb_node_layout;
+@@ -238,6 +247,7 @@ impl Node {
+                     has_oneway_transaction: false,
+                     active_inc_refs: 0,
+                     refs: List::new(),
++                    is_deleted: false,
+                 },
+             ),
+             debug_id: super::next_debug_id(),
+@@ -640,6 +650,7 @@ impl Node {
+         }
+         if no_active_inc_refs && !weak {
+             // Remove the node if there are no references to it.
++            inner.is_deleted = true;
+             guard.remove_node(self.ptr);
+         }
+         drop(guard);
+@@ -731,9 +742,13 @@ impl DeliverToRead for Node {
+             return Ok(true);
+         }
+ 
+-        inner.delivery_state.has_pushed_node = false;
+-        inner.delivery_state.has_weak_zero2one = false;
+-        inner.delivery_state.has_strong_zero2one = false;
++        inner.delivery_state.node_done();
++
++        if inner.is_deleted {
++            // Nothing is pending for a deleted node, and userspace may already have reused its
++            // address for a new node, so leave the tree alone.
++            return Ok(true);
++        }
+ 
+         self.do_work_locked(writer, owner_inner)
+     }
+@@ -747,6 +762,13 @@ impl DeliverToRead for Node {
+             return;
+         }
+ 
++        let inner = self.inner.access_mut(&mut owner_inner);
++        if inner.is_deleted {
++            // A deleted node has nothing to deliver, so don't requeue it.
++            inner.delivery_state.node_done();
++            return;
++        }
++
+         // If BINDER_THREAD_EXIT is invoked on a thread with a pending node refcount update, we
+         // should move ourselves to ensure the refcount update is still delivered.
+         if let Some(node) = ListArc::try_from_arc_borrow(self.as_arc_borrow()) {
 
 
