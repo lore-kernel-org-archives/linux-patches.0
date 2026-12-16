@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443307;
-	b=CYLUOO/CL+lnFTYu1BgFoxXkTXuSwG6IPaOL0dP2i1cMd5S8bte63NeRst0N7pOIJave
-	 0i2+oxvSFM/Rcemd0nmdMJuHat10LxXZQ/QhkS4u+zSopPDbRrYPk8qR1TOedZ4DOPuwS
-	 lLezq0suKc2jgNK8r/odcUQt4GSDjvHqFz4/Mhr97XYcA4R3swB8PnoG9RoA+hobT19KN
-	 LM4w/vnqs8BLWxvKOIh4ktNyyCBjtRDJ0I6BzgT79MNfY9SiFu9ryMEyARy0u7pxSlEr9
-	 P2JkwrvohKAqH6cAejoFBzFYOSkjVJNc9O9QXLHSYgfMvPK/J7Gta9BKvxIC6nM3vBg==
+	t=1797443310;
+	b=dZyJzBEIrTbj3NYpD3qThPMF8uLmK6i2Q2ccxiInsNylrnLtRctj11DBmhVVq6QSOnig
+	 gDfSPVIGqgY9r8YQ1WBf10vX1vEEfA/HFCzIBWmCo0CAN3dnmcHKqELt9S+G5FczO3qo+
+	 JSdsq60091SPHMsuaHlnW3mnAZ4FVpjdfYOY/bOQb/kCRHlQ8/HuWSDTOVYlME2fFyoOg
+	 o1qETaIvnAFJT6ziIN2gBkoXfW5K2C1+8lV6gSPn6xHE4o16l6ykyhWePL3Uchg3TRs3X
+	 6MlIe7MT6YnUxSurUB9YRo3gnIpk1vpmKnxH+GstoL5oWktxILmACIcX+RJu7Tn24xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443307;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443310;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1mR0CuwLqtWkFnO7xyh7dVVzGZAf6PszbUc7S3GmTaU=;
-	b=VI0vWkgLj+7UPl8lsLo8ivZBk51sMDo2BaWs+Y0tM2r2g8yhXjIGqntruZs8g9Mng/6N
-	 PL+nij3G5gQu8Bp407xIRIYlPWSTzh4jMbrYVQYqB57pMKlZyxNnMraJ4/gyFici2eH32
-	 ZuaAnJBygIaOesfNgerlm7Ft8NhhZrQjZwT5C7znGUlRZVahMZZVJUV0jFJyZEPZJlJRz
-	 /akU5K/mKmvnFGsnljeauqsDBxzHFH13BNsvIcyYDeL56srbKlZrcA+OU0mZcd8KwrRMy
-	 IdZDIJvV3lCd1JUqhXrLvprkQ8GMgQC4UvC9mqD48XqhUbvLaqRJwXKu8gWmBADVPBg==
+	bh=9KZIzkAY0QusbZ68jaUQDZic60GMtpmq/qmOjgkzgsg=;
+	b=uralvFl9G8FuCCNXfVXxySFmGt1+z+XeafnjqJrYf90ersk6PyVMqbHVCk9AyjjStTj0
+	 qWPk6RugUKq+nwjC7CIchyukRTPHLy5YlNpJzI+qDrzx6ndAbJ51/MJuDFz+ILdKqlbjW
+	 c7VzI7TRXj/WT2sDpZVSf24DdZaD0Gqax+5RuHzEQyar+IxYZZOfDRsIKsTU9O2RXlFL5
+	 D/F7jQxR8k6k5a7PyrWKLFUzWZNxyoZPcvKph2vEEU4eHjz6kPudI/RSIvR3U0xf6sFNb
+	 HYCPAjF7gktoUOTnzWCUb2ncg4CbXRUOBokUkR9d4AKYNvVZG0zmKoqfaixPZEy9QrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CECokcMN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YeIN7mdS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C32606A31D;
-	Wed, 16 Dec 2026 17:48:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421E2606A31D;
+	Wed, 16 Dec 2026 17:48:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CECokcMN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CE761F00936;
-	Wed, 16 Dec 2026 17:48:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YeIN7mdS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8541F00936;
+	Wed, 16 Dec 2026 17:48:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443307;
-	bh=1mR0CuwLqtWkFnO7xyh7dVVzGZAf6PszbUc7S3GmTaU=;
+	s=korg; t=1797443310;
+	bh=9KZIzkAY0QusbZ68jaUQDZic60GMtpmq/qmOjgkzgsg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CECokcMNo8JaUEeJurFHlmOJibcC9+QqtYK04B7aT+EA0Sx4CuGEPiy8EoZH8dG4h
-	 6004GrNha1XMozvGFaUg+8i0brHlo5I7FyTFm4MWgBlPLNUqTyL/MCDkrzNfg+0GxN
-	 WpySsuaE6qhev9BJLuR8ZLsiHk0wtC++ZDVCpKns=
+	b=YeIN7mdSZz3RRV6tA75tsN7ewl+aN7fFNvKh3QY2jg6fNJVFm2Ramgx/VNIORDRDk
+	 aw8gq/4VW4wFWa/PepZX3iK/JH92g9F+davtyLBXN1+145BR64yHMQzGUXGMdiWzC1
+	 iDars78mMLb9lwsZyoruhaiKKJU/f4zTaCfnzwN4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Wade <danjwade95@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.6 339/631] scsi: target: iscsi: Queue login_work under sk_callback_lock
-Date: Wed, 16 Dec 2026 15:48:35 +0100
-Message-ID: <20261216145303.121819048@linuxfoundation.org>
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>
+Subject: [PATCH 6.6 340/631] arm64: mm: Add an ISB after remapping the KPTI page-table slot
+Date: Wed, 16 Dec 2026 15:48:36 +0100
+Message-ID: <20261216145303.148159629@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,95 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Wade <danjwade95@gmail.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-commit 1b495c4bf5e65c1707a1b789b382599e91f3ba33 upstream.
+commit bd63a4741f50844b3f8c2e1159affbf0a44aaa9d upstream.
 
-iscsi_target_sk_state_change() drops sk_callback_lock before queueing
-conn->login_work:
+kpti_map_pgtbl remaps a temporary slot with break-before-make, and
+kpti_mk_tbl_ng then reads the page tables through it. The make ends in
+a DSB alone, so the reads can fault on a translation of the slot made
+speculatively before the new entry was written. With the temporary page
+tables in TTBR1 the kernel's vectors are unmapped, and the boot hangs.
 
-	write_unlock_bh(&sk->sk_callback_lock);
-	orig_state_change(sk);
-	if (!state)
-		schedule_delayed_work(&conn->login_work, 0);
+Add an ISB after the DSB.
 
-Racing this, iscsi_target_do_login_rx() can take its err: path, which
-restores the socket callbacks, calls cancel_delayed_work() and then frees
-conn. The cancel does not help: the callback read conn from
-sk->sk_user_data before the unlock, so clearing it changes nothing, and
-cancel_delayed_work() cannot cancel a queueing that has not happened
-yet. Nor can the err: path wait for it, being itself login_work.
-
-The callback can therefore queue login_work after the cancel has run, and
-conn is freed with that work still linked on a worker pool's list.  The
-core then unlinks it, reading the list pointers out of the freed object and
-writing through them:
-
-  BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report
-  Read of size 8 at addr ffff88800d94c440 by task kworker/1:2/32
-  Call Trace:
-   move_linked_works+0xa7/0x2a0
-   assign_work+0x168/0x3c0
-   worker_thread+0x3f2/0xd10
-  Freed by task 32:
-   kfree+0x179/0x530
-   iscsi_target_do_login_rx+0x3b7/0x7e0
-  Last potentially related work creation:
-   queue_delayed_work_on+0x80/0x90
-   tcp_fin+0x238/0x470
-
-CONFIG_DEBUG_LIST catches it there; without it the unlink proceeds.
-
-The window is a couple of microseconds against an idle target, but it
-widens to milliseconds while many logins are in flight. An unauthenticated
-initiator looping logins against 64 portals faulted an unmodified 6.12.117
-once in 19577 attempts, on a stock config with no sanitizers, that time
-inside iscsi_target_do_login_rx() itself: conn->tpg read back as NULL from
-the freed conn, and tpg_state_lock is at offset 0x1c. An unprivileged local
-user reaching the portal on loopback hits it far more often, about once per
-258 attempts.
-
-Either path oopses in a kworker. With panic_on_oops set the machine goes
-down with it. No credentials are needed: the race is in login negotiation,
-so any host able to reach the portal can trigger it.
-
-iscsi_target_sk_data_ready() already queues login_work while holding
-sk_callback_lock. Doing the same here makes the read of conn and the
-queueing atomic against iscsi_target_restore_sock_callbacks(), which clears
-sk->sk_user_data under the same lock. Either the work is queued first and
-the following cancel_delayed_work() finds it, or the clear happens first
-and the callback returns at the !conn check without
-queueing. orig_state_change() is still called after the unlock.
-
-With the patch applied that local reproducer makes 11212 attempts without a
-fault.
-
-Fixes: 25cdda95fda7 ("iscsi-target: Fix initial login PDU asynchronous socket close OOPs")
+Fixes: 47546a1912fc ("arm64: mm: install KPTI nG mappings with MMU enabled")
 Cc: stable@vger.kernel.org
-Signed-off-by: Daniel Wade <danjwade95@gmail.com>
-Link: https://patch.msgid.link/20261115073003.9927-1-danjwade95@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Ryan Roberts <ryan.roberts@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/target/iscsi/iscsi_target_nego.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/arm64/mm/proc.S |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/target/iscsi/iscsi_target_nego.c
-+++ b/drivers/target/iscsi/iscsi_target_nego.c
-@@ -715,12 +715,12 @@ static void iscsi_target_sk_state_change
- 		pr_debug("iscsi_target_sk_state_change got failed state\n");
- 		set_bit(LOGIN_FLAGS_CLOSED, &conn->login_flags);
- 		state = test_bit(LOGIN_FLAGS_INITIAL_PDU, &conn->login_flags);
-+		if (!state)
-+			schedule_delayed_work(&conn->login_work, 0);
- 		write_unlock_bh(&sk->sk_callback_lock);
+--- a/arch/arm64/mm/proc.S
++++ b/arch/arm64/mm/proc.S
+@@ -254,6 +254,7 @@ SYM_FUNC_END(idmap_cpu_replace_ttbr1)
+ 	orr	pte, pte, pte_flags
+ 	str	pte, [temp_pte, #8 * (\level + 1)]
+ 	dsb	nshst
++	isb
+ 	.endm
  
- 		orig_state_change(sk);
- 
--		if (!state)
--			schedule_delayed_work(&conn->login_work, 0);
- 		return;
- 	}
- 	write_unlock_bh(&sk->sk_callback_lock);
+ /*
 
 
