@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444507;
-	b=nC5DC5uqYpcZI2tL+xiEDuZfAL+k8bo2G5L0Kiaw3t+pe9hsbBcuztSC5d5VwUj5476A
-	 xd0vpAk6eY5E1+vBkbQ1XUyZ4KbZt+zFna1KZTpGympCk7IMoWMSO+dLjuchQaHMy/Lcr
-	 dpAd4IDDRYTdAjZN/5WO5Wd44mXJiVlp1emAWJ4RDrsIiNWUPUDbajaIRa6aJewV4W5e8
-	 33/p1udUP/NepUt9lBcoDReMwUWxqfZJHB/38wwneXkIu0D7l4WAg/OCp9pumbhAAtnJg
-	 xlQKTn6TxzlGhd6lTyZ+BLrYfmhBUoSxFUG3oV7Gj/SPCMNLk9/L/zLMKZE0E24RSrA==
+	t=1797444510;
+	b=H99kWE/zwbjAJNoMcTdMayVzchao0HBurKTNLjZ+euxaiAcAC4/I2xfiTbyWUz490O8H
+	 +KK2V7Iose6kFKqkgCSsc/cF1J37X2ekWXVeoixRMEdG8wbaeGQ9w3Ikcrp33/YMo4evw
+	 MPHeaIZrem532QcOPcFPas4Cw2T3TXvM9AlIM8zFJ4WkM0cEFD2zBmh6jNM6fFd7AVieL
+	 iAhLaS3rucWVR8npXCC98ygB3XmUgZFObTsF8NEW8hZKPz/xOnHkqLgukOKPWhdsTndBB
+	 WCFS6AXjysCsHUTIwcLBDLS3XPC4Z7ddzfFxAM0nrM1HJoaNxWFTUBioKeh8BczqEvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444510;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+EHrbmi1VGN4hQzlcOOwCeX2KoGUCUHZ84w+o7vIBtI=;
-	b=xr+ob72AJ57hRVY4h+ahB69UjRk75hMiuLjz/eRKvhB2sJC50MxK5Zrphci6m+ql/rer
-	 C6B6fejsdS+XfskWV4kKqNYejPqD+qnPPUDRgz/NANUIKysdyaKD3wrXugAyNlkL7jVmp
-	 SRHLgV4iOBOf1gFHA5rARPoXRtkkTtTf1JvXtjzq4d4ZrEi8oSz4kJvArRwqF0S0BLJsp
-	 bnXYSFsOmyFgt6AarGh+b9aw2bIFzCaB0Q3LTBUkDpSzJSQ3IGio5d+1eQ7FBfF6LQR3J
-	 5JMClUJwVxTcDy0yf2uyCF2wwRuT1g67jmpK2Y0CVIPY+aSDybbkU9w4bgxTFwx9juA==
+	bh=iWcq8gt5JTw0N3pTb4oInv/EdUyvGsVfjXKbmGbNt0M=;
+	b=sNOgjTDWDRhOXFIMKvXFDu1W68yTtzvXC+Vom3WWjq+2r+YoWDBzsAXyvfhJSl3o0p4m
+	 XVcH+9QfLLq66sqLY5YJuR8mzqr3xaMepPps72JzL4DOVc7CmNjaI7obK6dgeN3Wqd9YJ
+	 d83u/+a0stxVmSE0L0a9nClciaVeh+LI7H9TVUu6UUC3OCy/IQEMR2AF9AqEZeMQ+cAa5
+	 CCdnFZL0VVzapV0kyfwc1Xp0uEwlaRZPDz6Gpq7Pig7dX7B3GSyeAnHFT7Uh2+JXWL1oz
+	 fPTMK5YKdtdCZtDuI8hvgLPwoVT2QjmVmUEk5mthWXUhlJAsFhokGaTRedPVVXAxJJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1AIMwEF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QSxxd6zc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CA3606A693;
-	Wed, 16 Dec 2026 18:08:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 591CC606A69B;
+	Wed, 16 Dec 2026 18:08:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1AIMwEF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FEA81F00936;
-	Wed, 16 Dec 2026 18:08:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QSxxd6zc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69FC91F00936;
+	Wed, 16 Dec 2026 18:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444507;
-	bh=+EHrbmi1VGN4hQzlcOOwCeX2KoGUCUHZ84w+o7vIBtI=;
+	s=korg; t=1797444509;
+	bh=iWcq8gt5JTw0N3pTb4oInv/EdUyvGsVfjXKbmGbNt0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j1AIMwEFLZUf3rMpwMaZzbRaCEBxTKRlxZhmFuUrF1jtIcKKRcIvVJUq2ltdt3W2l
-	 JPFthBWkkra8YNNNbCN6KYv1tfPm6iQeLoAXpkNRex7iuqZEux42kJqKqKeWExPzhx
-	 y7HGJQcIgM1XgOOABb8Mp6jwVHbAkzHaDQPqpZEU=
+	b=QSxxd6zcpdt4CQCa5yWKexqjifRWukGj3d1iJ1aAlv3Z8zxLjLIqKwcqPJXnKUKkP
+	 scNXvP+GdWSLYUenCDj8zL5Kl+U8uAxKgP8GivLkfsz9SvqU412P1NpNWahL/Jlj8s
+	 ipt+ZD7k5+9gZEueXX6RFcMt6v/SVPoajLoA7XjU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haoxiang Li <haoxiang_li2024@163.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
 	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 134/540] tipc: fix memory leak on error path in tipc_mcast_xmit()
-Date: Wed, 16 Dec 2026 15:46:31 +0100
-Message-ID: <20261216145249.905838056@linuxfoundation.org>
+Subject: [PATCH 6.1 135/540] tipc: check the monitor record length before reading it
+Date: Wed, 16 Dec 2026 15:46:32 +0100
+Message-ID: <20261216145249.932127310@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,45 +69,82 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tung Nguyen <tung.quang.nguyen@est.tech>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 79356be1f0a4eec8912e22472257381332328db5 ]
+[ Upstream commit 8fe5b963ebd5b51df301f70ce2c686987df3af32 ]
 
-If tipc_mcast_send_sync() fails to send a SYN message,
-tipc_mcast_xmit() returns without freeing the SKBs in the
-local queue.
+tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
+record before it checks that dlen covers the record header. A node
+whose monitor is not active sends its STATE messages without a record
+(tipc_mon_prep() leaves dlen at 0), which is the normal case in a
+cluster below the monitoring threshold, so the receiver reads these
+fields past the end of every such message:
 
-This issue was found through code inspection.
+  BUG: KMSAN: uninit-value in tipc_mon_rcv (net/tipc/monitor.c:499)
+   tipc_mon_rcv (net/tipc/monitor.c:499)
+   tipc_link_proto_rcv (net/tipc/link.c:2301)
+   tipc_link_rcv (net/tipc/link.c:1773)
+   tipc_rcv (net/tipc/node.c:2174)
+   tipc_udp_recv (net/tipc/udp_media.c:389)
+   udp_queue_rcv_one_skb (net/ipv4/udp.c:2433)
+  Uninit was created at:
+   __alloc_skb (net/core/skbuff.c:716)
+   tipc_msg_create (net/tipc/msg.c:104)
+   tipc_link_build_proto_msg (net/tipc/link.c:1857)
+   tipc_link_proto_rcv (net/tipc/link.c:2311)
 
-Fix this by freeing the local queue before returning from
-tipc_mcast_xmit().
+Read the fields only after the dlen check.
 
-Fixes: dca4a17d24ee ("tipc: fix potential hanging after b/rcast changing")
-Co-developed-by: Haoxiang Li <haoxiang_li2024@163.com>
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/20261207031024.18775-1-tung.quang.nguyen@est.tech
+Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/179636224074.1014632.10566081812466493344@gmail.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/bcast.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/tipc/monitor.c | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/net/tipc/bcast.c b/net/tipc/bcast.c
-index 4ae097cfcd2dc..74d92a77efad9 100644
---- a/net/tipc/bcast.c
-+++ b/net/tipc/bcast.c
-@@ -424,8 +424,9 @@ int tipc_mcast_xmit(struct net *net, struct sk_buff_head *pkts,
- 		tipc_sk_mcast_rcv(net, &localq, &inputq);
- 	}
- exit:
--	/* This queue should normally be empty by now */
-+	/* These queues should normally be empty by now */
- 	__skb_queue_purge(pkts);
-+	__skb_queue_purge(&localq);
- 	return rc;
- }
+diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
+index e96dcdaa93894..ec91d0a2f723a 100644
+--- a/net/tipc/monitor.c
++++ b/net/tipc/monitor.c
+@@ -481,25 +481,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
+ 		  struct tipc_mon_state *state, int bearer_id)
+ {
+ 	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
++	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
+ 	struct tipc_mon_domain *arrv_dom = data;
+ 	struct tipc_mon_domain dom_bef;
++	bool probing = state->probing;
++	int i, applied_bef, new_dlen;
+ 	struct tipc_mon_domain *dom;
+ 	struct tipc_peer *peer;
+-	u16 new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
+-	int new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
+-	u16 new_gen = mon_le16_to_cpu(arrv_dom->gen);
+-	u16 acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
+-	u16 arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
+-	bool probing = state->probing;
+-	int i, applied_bef;
  
+ 	state->probing = false;
+ 
+ 	/* Sanity check received domain record */
+-	if (new_member_cnt > MAX_MON_DOMAIN)
+-		return;
+ 	if (dlen < dom_rec_len(arrv_dom, 0))
+ 		return;
++	new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
++	new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
++	new_gen = mon_le16_to_cpu(arrv_dom->gen);
++	acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
++	arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
++	if (new_member_cnt > MAX_MON_DOMAIN)
++		return;
+ 	if (dlen != dom_rec_len(arrv_dom, new_member_cnt))
+ 		return;
+ 	if (dlen < new_dlen || arrv_dlen != new_dlen)
 -- 
 2.53.0
 
