@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442301;
-	b=gLtJ581qICXPWLqkP9ptE9cvIZNGlWFO6tnixLcDdSWJdgwakf0YJZjRUTzg44tphaXP
-	 HIiSQiuLK8oTver7Uu6D3Ftw/FwZroJQwRGmHvoeOvSnT3YRbfLJoAefrKmPTBTOF+zg0
-	 jsT4+ijO0GsCjgdtJ66Z6AlKVlw5vAKsVqT9F5k47JnQR5MJ6mzsuOwiAhziEuVg/qvhz
-	 JkztxbzacpFZinIWa+gNTB73dCi6hMdsmvDytT53Yp3RFuo1j7mg2veu6qtEVo6Jt2W94
-	 v2wD60qbe9WLpJd9/LYum9eK+Fwn04Mr6NMi36omrmkXzjOkSY0QStHIusC7l2qT7Hw==
+	t=1797442304;
+	b=ObHNJwnvbFn1jQf04B0KvPn/w7/SHafuGlPx9gcrn2bfXZorQgPmsmf9nFxrz0GuJF76
+	 1K0+rVejTGZPNZdDFPAVU4zqRyxGe2YunGMV0tFhGbMCYDeij+p129q/GOvduBfo0D92R
+	 TMya66/Gm4xRZhsgky9Ky0WxmnK7tfv5mycxyT/biFWf4L3A7MfyRzmqdknFWL37sgp77
+	 krbCqIf1NGIGJZuLXGktVopbxAXQczxxlAfb0gg+U2JE4X5hjLIr9O+JiIU/KUM9SZPOF
+	 VUoER03CqG8y8aSLfyVuiaLBVfg1WoOaOhJXp3CJdBCy+jMraBeL7hBxujiat+jSkGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442301;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442304;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6MlCU1XnBVAIti/Stmy4v+5N/JHwBRvjMkm/THoa9lI=;
-	b=MlwxDYZrWdKqGxMbCqeK5VHEkMdLbH+OTSezacsLd5VibLNWJ7BEJHgLKVWdLrVgYdbt
-	 aaJwZgPAigEqExMOVdmfOTnY0JMqMv0uBXtkNV38/vHw9VkS+Pk8Ewki4ZMJj6cuTaElM
-	 AXm0A7n1YCrHdPAH6YZrhIjKDUrAsq+0EN98YXmN5R3pHju+YSKsSMzV7hm5r6l4c448o
-	 QJISRrig4acq+SRNASDepzvDsp235dtoXK5LiMUEg6EqMvsLNR6GAV5lpIQ3l8BID7EYi
-	 hBPmgSOhpHR4wAC8p90Llx3kOlnFOGwloqwIbtpTaytixNLbXmUDESaIWJQEgynBfeA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=V6oy3DIJwKTBJ6S6/3fFRf+jqwG8KQOFvyjfEPuHDr8=;
+	b=YGEhxPwE0Q9FyobxA0pzXPqY5LDaxaywL7NQm8CqqaUylgZLjXVCP71ZiWSwNjXBGhOp
+	 i9aT9sXIu53ot1PdZmgRgJKQozYOYFu2lsvMDMWnyJ01ijqzggBqJbaHGIZw6UEmIGDX1
+	 p/KDdeY1BvBpxAPGVExBq23cx8EI0lTjMY2xKUnGOxTJVSPf6PQJi4SgibKzAFv0B3sjB
+	 ztFgvuWVK8pjDS0tQuMNFfj/tqTXvgjqWdzWsxuA+fyPWQN0jye8Vw48LJ0nkLI9KVZLG
+	 l+J2HyEr+WuaQEWpj0Kd/bUcqZQ1fmCI1Q7UDTEYOd/VZnOuAJNoX2K8ha/wiCZ9E+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rN2CqBhK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RiJgC1L7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7002E606A31D;
-	Wed, 16 Dec 2026 17:31:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB9D606A31D;
+	Wed, 16 Dec 2026 17:31:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rN2CqBhK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4DDE1F00936;
-	Wed, 16 Dec 2026 17:31:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RiJgC1L7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888BD1F00936;
+	Wed, 16 Dec 2026 17:31:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442301;
-	bh=6MlCU1XnBVAIti/Stmy4v+5N/JHwBRvjMkm/THoa9lI=;
+	s=korg; t=1797442304;
+	bh=V6oy3DIJwKTBJ6S6/3fFRf+jqwG8KQOFvyjfEPuHDr8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rN2CqBhKtHa0rGWghi82rg9BceoKo51mnsUyl8jil2b7SgzMvjVtmh6PfGqqv0FH6
-	 Rr274l3qOuV8LydXZ7tkoA4z0bMePuEbwJ7NJL+TLqdDECumNCtx/a/FCysGt3/riO
-	 PITpr8xlBRxgBwmg2JyzePMWuRHslaOO+r9ylskQ=
+	b=RiJgC1L7U83rsIgtaN4wjBTmuKn2mt4p55QLNSeXYYicyyJS5lrm0HA+ybD/kTmh8
+	 TTCcHwvxb1tU+d4tLZPijG5/URCVVhAnN5nUv/2dlGHPaAbQCdrJ6q178rxq/TZkmj
+	 k3ac66Gf8lb82B+z/BWvIQWO0JsftYdjzTYBNBZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	miklos@szeredi.hu,
+	akpm@linux-foundation.org,
+	18670333770@163.com,
+	guoziyang25@nudt.edu.cn,
 	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 6.12 732/747] selinux: prevent stale AVC insertions after policy changes
-Date: Wed, 16 Dec 2026 15:53:22 +0100
-Message-ID: <20261216145324.905564571@linuxfoundation.org>
+Subject: [PATCH 6.12 733/747] selinux: recheck backing files on remap_file_pages()
+Date: Wed, 16 Dec 2026 15:53:23 +0100
+Message-ID: <20261216145324.928503639@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -62,87 +64,140 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christian Göttsche <cgzones@googlemail.com>
+From: Ziyang Guo <guoziyang25@nudt.edu.cn>
 
-commit de870d5d7396362b521d790cf4c0c70ba4c43d08 upstream.
+commit e4c92daf5c50a040912f15ca47698f165bd85b5c upstream.
 
-A cache miss can compute a decision under the old policy and pass the
-latest_notif check in avc_insert(), then be delayed until after a policy
-change has flushed the AVC and updated latest_notif.  Inserting the old
-decision at that point allows subsequent cache hits to keep using the
-old permissions, including permissions revoked by the new policy.
+remap_file_pages() re-runs the mmap permission check on the file that is
+already installed in the VMA.  On a stacked filesystem that file is the
+backing file, but the check is still the plain mmap_file hook: it checks
+the backing inode with the caller's credentials instead of the mounter's,
+skips the intermediate backing layers, and can deny a valid remap with a
+spurious fd { use } check between the caller and the mounter domain.
 
-Keep security_compute_av() and avc_insert() in one RCU read-side
-critical section.  Both selinux_policy_commit() and security_set_bools()
-publish the new policy and wait for an RCU grace period before flushing
-the AVC.  This ensures that insertions based on the old policy finish
-before the flush.  The sequence-number check alone cannot provide that
-guarantee, even when it takes the notification lock.
+Reuse the backing-file recheck that mprotect() performs: check the user
+file with the caller's credentials, then every saved mounter and the
+lowest backing file with the mounter's credentials.  The helper is shared
+with selinux_file_mprotect() so the two paths cannot drift apart again.
 
-The insertion path uses nonblocking allocations and already runs under
-RCU when called from avc_has_extended_perms(), where the new read-side
-critical section simply nests within the existing one.
+With an overlayfs mount and a policy that grants the user access to the
+top-level file but no fd { use } to the mounter domain,
+remap_file_pages() fails with EACCES and logs the following denial, while
+it succeeds after this change:
+
+  avc:  denied  { use } for pid=123 comm="remap"
+    scontext=...user_t tcontext=...mounter_t tclass=fd
+
+Policies that deny the user file or a backing layer still deny the remap.
 
 Cc: stable@vger.kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: miklos@szeredi.hu
+Cc: akpm@linux-foundation.org
+Cc: 18670333770@163.com
+Cc: guoziyang25@nudt.edu.cn
+Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
+Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
+Signed-off-by: Ziyang Guo <guoziyang25@nudt.edu.cn>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/avc.c         |    7 +++++++
- security/selinux/ss/services.c |    9 +++++++--
- 2 files changed, 14 insertions(+), 2 deletions(-)
+ security/selinux/hooks.c |   56 ++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 41 insertions(+), 15 deletions(-)
 
---- a/security/selinux/avc.c
-+++ b/security/selinux/avc.c
-@@ -996,8 +996,15 @@ static noinline void avc_compute_av(u32
- 				    struct avc_xperms_node *xp_node)
- {
- 	INIT_LIST_HEAD(&xp_node->xpd_head);
-+	/*
-+	 * Compute and insert under one RCU read lock: policy changes wait
-+	 * for a grace period before flushing the AVC, so a decision based
-+	 * on the old policy cannot be inserted after the flush.
-+	 */
-+	rcu_read_lock();
- 	security_compute_av(ssid, tsid, tclass, avd, &xp_node->xp);
- 	avc_insert(ssid, tsid, tclass, avd, xp_node);
-+	rcu_read_unlock();
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -3972,6 +3972,29 @@ static inline int file_map_prot_check(co
+ 	return __file_map_prot_check(file, prot, shared, mounter_check, false);
  }
  
- static noinline int avc_denied(u32 ssid, u32 tsid,
---- a/security/selinux/ss/services.c
-+++ b/security/selinux/ss/services.c
-@@ -2238,7 +2238,10 @@ void selinux_policy_commit(struct selinu
- 		selinux_complete_init();
++/*
++ * Recheck a backing file that is already installed in a VMA.  Operations
++ * which do not go through backing_file_mmap() (mprotect() and
++ * remap_file_pages()) only have the lowest backing file at hand, so check
++ * the user file with the caller's credentials and every saved layer, then
++ * the backing file itself, with the mounter's credentials.
++ */
++static int selinux_backing_file_recheck(const struct file *file,
++					unsigned long prot, bool shared)
++{
++	int rc;
++
++	rc = __file_map_prot_check(file, prot, shared, false, true);
++	if (rc)
++		return rc;
++
++	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
++	if (rc)
++		return rc;
++
++	return file_map_prot_check(file, prot, shared, true);
++}
++
+ static int selinux_mmap_addr(unsigned long addr)
+ {
+ 	int rc = 0;
+@@ -4009,11 +4032,21 @@ static int selinux_mmap_file(struct file
+ 			     unsigned long prot, unsigned long flags)
+ {
+ 	const unsigned long map_type = (flags & MAP_TYPE);
++	bool shared = (map_type == MAP_SHARED ||
++		       map_type == MAP_SHARED_VALIDATE);
+ 
+-	return selinux_mmap_file_common(file, prot,
+-					(map_type == MAP_SHARED ||
+-					 map_type == MAP_SHARED_VALIDATE),
+-					false);
++	/*
++	 * remap_file_pages() passes the backing file that is installed in the
++	 * VMA.  The regular mmap() path checks the user file and then calls
++	 * selinux_mmap_backing_file() from backing_file_mmap(); re-run the
++	 * backing checks here as well, otherwise the backing inode is checked
++	 * with the caller's credentials, the intermediate layers are skipped
++	 * and a valid mapping can be denied by a spurious fd { use } check.
++	 */
++	if (file && (file->f_mode & FMODE_BACKING))
++		return selinux_backing_file_recheck(file, prot, shared);
++
++	return selinux_mmap_file_common(file, prot, shared, false);
+ }
+ 
+ /**
+@@ -4057,7 +4090,6 @@ static int selinux_file_mprotect(struct
+ 	int rc;
+ 	const struct cred *cred = current_cred();
+ 	u32 sid = cred_sid(cred);
+-	u32 av;
+ 	const struct file *file = vma->vm_file;
+ 	bool backing_file;
+ 	bool shared = vma->vm_flags & VM_SHARED;
+@@ -4113,18 +4145,12 @@ static int selinux_file_mprotect(struct
+ 		}
  	}
  
--	/* Free the old policy */
-+	/*
-+	 * Free the old policy.  The grace period must also precede the AVC
-+	 * flush (see avc_compute_av()); do not convert to call_rcu().
-+	 */
- 	synchronize_rcu();
- 	selinux_policy_free(oldpolicy);
- 	kfree(load_state->convert_data);
-@@ -3096,7 +3099,9 @@ int security_set_bools(u32 len, int *val
- 	/*
- 	 * Free the conditional portions of the old policydb
- 	 * that were copied for the new policy, and the oldpolicy
--	 * structure itself but not what it references.
-+	 * structure itself but not what it references.  The grace
-+	 * period must also precede the AVC flush (see avc_compute_av());
-+	 * do not convert to call_rcu().
- 	 */
- 	synchronize_rcu();
- 	selinux_policy_cond_free(oldpolicy);
+-	rc = __file_map_prot_check(file, prot, shared, false, backing_file);
++	if (backing_file)
++		rc = selinux_backing_file_recheck(file, prot, shared);
++	else
++		rc = file_map_prot_check(file, prot, shared, false);
+ 	if (rc)
+ 		return rc;
+-	if (backing_file) {
+-		av = file_map_prot_to_av(prot, shared);
+-		rc = backing_mounters_has_perm(file, av);
+-		if (rc)
+-			return rc;
+-		rc = file_map_prot_check(file, prot, shared, true);
+-		if (rc)
+-			return rc;
+-	}
+ 
+ 	return 0;
+ }
 
 
