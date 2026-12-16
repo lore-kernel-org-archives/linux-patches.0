@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443865;
-	b=ZAzhD/TNOrrxX3atXbmSIrRDMt7cIkRrxI5mDIFwjbxJVtdoRAq+zHJRjjT2tzsBfGbB
-	 tPA4R/3u1x2t55xSyXXKXehcWDoI+P21PhP68+njyZILbdCHkHifofGP5dm2QV0qb/MaK
-	 MC8NCB4vwsG6L8NOETIR8RLUvOAsxhCKQNbwOWLxGG9tSyQeuo18RgBvCttCCWomadG7h
-	 XBPLD/Uhmn4O3abJWGMcPD/uHJS8ugBUqRXNn5pcvLG8USGrv9APWZLwR+QysNkxPjTQV
-	 uZXyrvqZmyAAHKOkEdkpAcGCR8EnhDQBgB2NfyqW9VgNqp4ZnhTYpaOvb/LhO7kaBkA==
+	t=1797443867;
+	b=vh63Vic9iE1pnOXeD+NpnkvkXbOFlJA8RWFsKWh8ao/u4EMOkjQVJM/z4qbySTkwjLt+
+	 56AOCPn6RjhXOHgSKjziF0OsgOPWDBMWCFohD99MJJZC2djJOkE46jNlHIlXxvCvBGfUT
+	 C6UcIPAMKnJPTPcYtrKEVi9zADKsXDixMqOeuD2bKQIQQhqMzK65m9yyMjHjoYpH7IAh5
+	 NpUd2A40ewBFrOyO3juORMWGrOunOtBJVOFnhSxhh028iuhVPczIh+0GlLQisOH4M9odZ
+	 vi6bYFtEFVFImJWI9iYS6Pw/bob5Jf7BZ9JSIhDH8yMnVMlVu8JV7xUk0erx/48PxKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443867;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=W+i4AKThXaQVkpxKXY+PDmhQal3HwQYIflX0rdLdWEU=;
-	b=4H3A7KjgF8c4PEKMygfINDdJxHY/9KgIyQQcuqrDMJ8gAjE2tfoWEcfxWhkizdlGdZzG
-	 0Q65hDBZj/gwMo5hIpCeeq5vB0BmfLFq6H5EDlzxzI8Whh+SHFglIjclxQcRMdGOPoKUF
-	 Lq3uqkPBT0X3qH/rRtLF/I5KQHvrf71pWDoAz9tJPlfL9gA4Z7BHX6LxtZFsAfJ0pkNUg
-	 mRis2IbYQmCDtIuOrn/Lh3RUh5YDQyY4b+7zNq5jMr++7tyC0pT7YRX5PPm+0d3sPWsE6
-	 MsJraMNHBfwxVNv5emKuMFWSWna+VPuIzdbMgtUHRI3fx4QOIQ97CrHE0+h81FzvTZw==
+	bh=Kwo2Hqrvb7qpTD4/WYm3A6RGE5STRzPtXbsA7Tpo4YQ=;
+	b=qX4t2H+ifzvKPwl6q0hGyZ/5KaHCPCSz2HiAEdFvsZ/Jo9HZhf9X86CQ06JGpd/4qTeo
+	 HH7jgi9dALfWKJfiy9PQzWMzSNDq9uNOPZU9dt1GI98KBBJYJJWHuDW/CKCxopqnsEhXs
+	 Vlod50d+x7UUmNr1pKgFh76b404+KhqJZucQUItvergPldKtY4irkaxK3g3Jyoauwc67D
+	 XI3jOlw3JEmxBFYx3YRyAkSbdJA3C/aBFZB+Ff+AAxWZ/Mp/+d+HUiIBp/S2P/40nzROG
+	 tq2VbpytZmy9/niOTQdXMLyS9Y9KZE05tFJVr8JPG2rmPfBllhorxjb4ANpCN2UVUjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jZcpZZtT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s83fozFp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEC2F606A336;
-	Wed, 16 Dec 2026 17:57:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D175A606A338;
+	Wed, 16 Dec 2026 17:57:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jZcpZZtT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528961F00936;
-	Wed, 16 Dec 2026 17:57:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s83fozFp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B9481F01562;
+	Wed, 16 Dec 2026 17:57:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443864;
-	bh=W+i4AKThXaQVkpxKXY+PDmhQal3HwQYIflX0rdLdWEU=;
+	s=korg; t=1797443867;
+	bh=Kwo2Hqrvb7qpTD4/WYm3A6RGE5STRzPtXbsA7Tpo4YQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jZcpZZtTpZrsphGvVT6JxlnJ/FZp/ye9tz4KzceVa2YVcuP960G/dMSLknvyVwUrQ
-	 2vmRTrHDcDWFBv/OiewGX09aVSU5FTA0SqFRAj/U+WMwe2TZd34GMg3vQe1xrGXDF6
-	 KcGE5oWQONkDG54UufU1X/ySxhCdR9/JM6LaTY5A=
+	b=s83fozFpgBIt6vnskMqWoFY1wrYSsRnRBX54seAS88Q7/KKq6TUQDRuOiTgcsfTbF
+	 MqiVgItJ6KifCXc9hQGIyJEajwIgrAyzgwR5IzwISu1BX+n4yAIp3asksW67STYpaD
+	 sbL+g+t//98DfTbVrQw6W+JT2cfonEjhvUhanScs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Lee Jones <lee@kernel.org>,
-	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 6.6 539/631] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
-Date: Wed, 16 Dec 2026 15:51:55 +0100
-Message-ID: <20261216145308.526950315@linuxfoundation.org>
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 6.6 540/631] Input: axp20x-pek - skip IRQ handling during sleep without input device
+Date: Wed, 16 Dec 2026 15:51:56 +0100
+Message-ID: <20261216145308.554422783@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,46 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 From: Lee Jones <lee@kernel.org>
 
-commit fbfde1cf74356d8f400ca672c4930f475a9b3fc6 upstream.
+commit 47d4cbbeb51254e809e0cfd358db2552f89d1d79 upstream.
 
-geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
-gi2c->dma_buf without setting it back to NULL.  If a subsequent
-transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
-gi2c->dma_buf retains the stale pointer from the previous transfer,
-causing the cleanup helper to unprepare and free the buffer a second
-time.
+On Cherry Trail systems where an ACPI GPIO button device already handles
+the power button, axp20x_pek_should_register_input() returns false and
+axp20x_pek_probe() skips axp20x_pek_probe_input_device().  This leaves
+axp20x_pek->input NULL and both irq_dbr and irq_dbf zero-initialised.
 
-Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
+axp20x_pek_suspend() and axp20x_pek_resume() nevertheless pass irq_dbf
+and irq_dbr unconditionally to disable_irq(), enable_irq(), and their
+wakeup counterparts, manipulating IRQ 0 (the legacy x86 system timer)
+across suspend and resume.
 
-Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
-Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
-Cc: <stable@vger.kernel.org> # v5.12+
+Skip interrupt management in axp20x_pek_suspend() and
+axp20x_pek_resume() when no input device was registered.
+
+Fixes: 8a78050ee257 ("Input: axp20x-pek - revert "always register interrupt handlers" change")
+Closes: https://sashiko.dev/#/bug/linux-5ae6851f-784e-481c-900b-2e1686578c89
+Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
-Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208163248.1658285-3-lee@kernel.org
+Link: https://patch.msgid.link/20261123183200.3900004-8-lee@kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-qcom-geni.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/input/misc/axp20x-pek.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/drivers/i2c/busses/i2c-qcom-geni.c
-+++ b/drivers/i2c/busses/i2c-qcom-geni.c
-@@ -387,6 +387,7 @@ static void geni_i2c_rx_msg_cleanup(stru
- 			geni_i2c_rx_fsm_rst(gi2c);
- 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
+--- a/drivers/input/misc/axp20x-pek.c
++++ b/drivers/input/misc/axp20x-pek.c
+@@ -340,6 +340,9 @@ static int axp20x_pek_suspend(struct dev
+ {
+ 	struct axp20x_pek *axp20x_pek = dev_get_drvdata(dev);
  
-@@ -399,6 +400,7 @@ static void geni_i2c_tx_msg_cleanup(stru
- 			geni_i2c_tx_fsm_rst(gi2c);
- 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
- 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
-+		gi2c->dma_buf = NULL;
- 	}
- }
++	if (!axp20x_pek->input)
++		return 0;
++
+ 	/*
+ 	 * As nested threaded IRQs are not automatically disabled during
+ 	 * suspend, we must explicitly disable non-wakeup IRQs.
+@@ -359,6 +362,9 @@ static int axp20x_pek_resume(struct devi
+ {
+ 	struct axp20x_pek *axp20x_pek = dev_get_drvdata(dev);
  
++	if (!axp20x_pek->input)
++		return 0;
++
+ 	if (device_may_wakeup(dev)) {
+ 		disable_irq_wake(axp20x_pek->irq_dbf);
+ 		disable_irq_wake(axp20x_pek->irq_dbr);
 
 
