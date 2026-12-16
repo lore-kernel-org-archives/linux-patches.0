@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439085;
-	b=WP76nrKd9MNK+FTA5UUHGpk6frQxVQCn9H3+WQ3ASioPnJMWBmDwxLQAoA04OhlsexQ7
-	 yGIqzw8BncD5vrggSJCKFrMxbu9MH82wSe/HjoUrYJVjx7yaELCuSR2ClnrSl9QxwfRhB
-	 qERgEkODzPmiFhKw9RXzrHggZe7UKHc2DDKDss6ZjI+8foynLUBEDPkSjSYqTCIdapsk6
-	 uGgkEA8An3/9fH3Bvphu0oOpBOEHUhU9w6nmzMJ5MtXuuxnoD4za9b8u4aw75dzIvNjon
-	 1topGPzGHkMcBcPP945J2AoTtMPkqKsJsBwkaHZOLjEit8/kGoetr0O5uykdtgqwVBw==
+	t=1797439087;
+	b=gEb3vqy69y7hJhG0RuzA8/rzz/3lNp+2Ml+diyO6eYqPNpHkG7a9GNqvjUdZ1wxiNllH
+	 Znqlf0gJGj/ZEnVee3hH5XcjPCvzGuPHKPi2VVE0kWQ4XcFHrMyM1BieU7CC9aggLvHAK
+	 lEIkUKWXydwM5bBYbnN/yF5wsKi4Z3NwE3IBstyuHxUXhir1NpoHstg08oSP2rW2A4LY9
+	 YYka0MqOE031u/IF8Slt9vXMqYJYhiaw2SLbwNvj+KQegtHtra+CR+3oTpQZfakPD7BB6
+	 Czw0Cu5tvSOE2+Dga3mn8noacvWmyJuqFoI9v1oOBp62w/GJckqoousa0pZC5qSKV6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439087;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+o8RZxPenhc5y6JVVOKOr8bKABvd/BQGroTzrmINHj4=;
-	b=DI3os7j06lqaQ+QOj+ieEYkP+k2zzn0u//en4h/XTXCW56GOf1c8MnJu+VzSgWNCJT60
-	 uj5Z4Hg0JlYi6HKPE0OjksQyzw1wdWduNBHeg7kdZGOXto7epjTMVkK7+fD2q7W4JOKgu
-	 udVa3grgMzzXR6mldeIMwH/CHGUt9+3HtvaA9JdDXtY6VhWD7QjKhWAMl95d3m/ToaMOv
-	 H7L94ngLQ/QZaKclB6DRi7FRv6l0xkcZBAlaaH402RhHpCaCzwHFYOXKg2bUMdR4nzzj8
-	 bDK0unJgL9rMsUK7nCnpnarRqomDY8gJYqQgURq1gb9aJzimaeWHiN7L0k6XWqra1Jg==
+	bh=u0D+I/Ro16jyUYU5qZLQclMwuN26VTpJ0vWRuuADrUU=;
+	b=P36vpx1+Csk4oNis6kA5BauYnpQ9ZcCKtkbCLZ/VatI2K4ODdRS4Ma2kj8SJsOXNaHFO
+	 +XkR/8r2O7XhbcTk+SpJBB/0LpHPzTAVoxkKieUfiODtLMW8lSQ8+TkcZfEwLcHjMFpmN
+	 4952jXfxQSXmv/60OSKl/muGjk0G6MVKzoag2KJoGHBpjQKkxWxQgDJkGEtF/BKauZ56l
+	 NRloT/UGessMxK6/zG6dlQ3fSwIqyghYVHzcWULxrOoBg7Z00mHS7OyTS48vzT/ISXc9+
+	 d69vCjD2iQdkH3ZLB2LU8L/a+LZibLhyunS864bi0pvpWVWbXYjAJ8MXy8RRNLjIW7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1TLxKOyG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kkULrRyp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB0E606A31D;
-	Wed, 16 Dec 2026 16:38:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B415D606A31D;
+	Wed, 16 Dec 2026 16:38:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1TLxKOyG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A1211F01565;
-	Wed, 16 Dec 2026 16:38:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kkULrRyp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A0E01F00936;
+	Wed, 16 Dec 2026 16:38:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439084;
-	bh=+o8RZxPenhc5y6JVVOKOr8bKABvd/BQGroTzrmINHj4=;
+	s=korg; t=1797439087;
+	bh=u0D+I/Ro16jyUYU5qZLQclMwuN26VTpJ0vWRuuADrUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1TLxKOyGx9JAQrC4v1pOBVUhUChiHJHoQ/a0tA7v5Ce73RxkkDubz0yVWBR96qQYQ
-	 6AShITRgszCtyyxCJVV6g/TdXOFctegQ4j6OqbU9ZdTlMujg//g3dVOINQfK+I5Xo2
-	 xCN4UdenO4TvAPSzJMUCylQ6PH8jZ6D2tdFoLS74=
+	b=kkULrRypmJ4McfaG4/5dl30M4tDxcgaiB9KhWBjSmqExXGBzijCsx5BZFFScXOv6P
+	 IwACdJ6PlQbrXE9xHSgt9HzwfyFveTAB8WsDghz+W8/6GZ9nTSxMMZZav3gY5xk1nx
+	 8naLC4zqpRc9a3k+MZ9g0PZEgNg5kCIKofxiTbLc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Luigi Santivetti <luigi.santivetti@imgtec.com>,
-	Alessio Belle <alessio.belle@imgtec.com>
-Subject: [PATCH 6.18 572/986] drm/imagination: Dont truncate the layer count in max_rts
-Date: Wed, 16 Dec 2026 15:47:11 +0100
-Message-ID: <20261216145342.620310508@linuxfoundation.org>
+	Ben Grisdale <bengris32@protonmail.ch>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Subject: [PATCH 6.18 573/986] drm/mediatek: dsi: Fix handling of long packet reads
+Date: Wed, 16 Dec 2026 15:47:12 +0100
+Message-ID: <20261216145342.643367880@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,52 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-commit 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe upstream.
+commit cabef82ea8fe03327c35590c2e55625e2874720f upstream.
 
-hwrt_init_kernel_structure() stores the 32-bit args->layers from
-userspace in the 16-bit hwrt->max_rts:
+mtk_dsi_host_transfer() decides where the payload starts in the
+received data based on the byte count returned by mtk_dsi_recv_cnt(),
+treating anything longer than 2 bytes as a long packet.
 
-	hwrt->max_rts = args->layers;
+This breaks long read responses with a 1 or 2 byte payload: they are
+treated as short packets, so the word count from the packet header is
+copied into rx_buf instead of the payload.
 
-hwrt_data_init_fw_structure() then allocates the SRTC and RAA objects
-when args->layers > 1, but hwrt_data_fini_fw_structure() only frees them
-when hwrt->max_rts > 1. With layers = 0x10000 or 0x10001, max_rts ends
-up as 0 or 1, so both firmware objects are leaked when the data set is
-destroyed or its creation fails. Any user who can open the render node
-can do this with DRM_IOCTL_PVR_CREATE_HWRT_DATASET, and the objects
-grow with the layer count.
+Fix this by checking the packet's data type instead of inferring it
+from the length.
 
-Make max_rts a u32, like args->layers and the max_rts field of the
-firmware's struct rogue_fwif_rta_ctl, so that both checks see the same
-value.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 6eedddab733b ("drm/imagination: Implement free list and HWRT create and destroy ioctls")
+Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
 Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
-Link: https://patch.msgid.link/20261121-pvr-hwrt-common-v2-2-9f53bdf954de@gmail.com
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261105-mtk-dsi-long-read-v1-1-0b6d9b67c011@protonmail.ch/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/imagination/pvr_hwrt.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/mediatek/mtk_dsi.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/imagination/pvr_hwrt.h
-+++ b/drivers/gpu/drm/imagination/pvr_hwrt.h
-@@ -74,7 +74,7 @@ struct pvr_hwrt_dataset {
- 	struct pvr_free_list *free_lists[ROGUE_FWIF_NUM_RTDATA_FREELISTS];
+--- a/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -164,6 +164,10 @@
+ 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
+ 	(type == MIPI_DSI_DCS_READ))
  
- 	/** @max_rts: Maximum render targets for this HWRT data set. */
--	u16 max_rts;
-+	u32 max_rts;
- };
++#define MTK_DSI_IS_LONG_RESP(type) \
++	(((type) == MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE) || \
++	((type) == MIPI_DSI_RX_DCS_LONG_READ_RESPONSE))
++
+ struct mtk_phy_timing {
+ 	u32 lpx;
+ 	u32 da_hs_prepare;
+@@ -1156,7 +1160,7 @@ static ssize_t mtk_dsi_host_transfer(str
  
- struct pvr_hwrt_dataset *
+ 	recv_cnt = mtk_dsi_recv_cnt(read_data[0], read_data);
+ 
+-	if (recv_cnt > 2)
++	if (MTK_DSI_IS_LONG_RESP(read_data[0]))
+ 		src_addr = &read_data[4];
+ 	else
+ 		src_addr = &read_data[1];
 
 
