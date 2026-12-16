@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444667;
-	b=OB2eArwk+1C/DBwMzXFrTzStZs6sdI5sE/3YGGFHRkeqXabFXM5VfYRM6kjAVIHsKVDg
-	 QqVmvB4HeTr3qKM02NlUb3VBw2wQCUGoH88H0spm9+Ravxi49tfb16IAc+RAmZS21Wwi9
-	 M76nCxcjFih6VKF18CZ0YwZ0eDdnhFpzvPwPitJzaI5KFe8qddQUg68PObiBKCQYDrKkh
-	 dzSz+j2YXbBoLfo9FcPAi05CO5o0jjYramKvBNZJtjyYDeDSvop9Nmr2ucmjzDN0wudiA
-	 bnZhrSv2nwnD5G1QNWTGRqQmdvAJMtiBsYP4XTYNXkwKNwm8TonUHPpcBlAAHC1lD1Q==
+	t=1797444670;
+	b=2xCw7lBP3l0sRbAcBG0yl1H8tQA/11nb3TrkBS6ifYxotpqm+cYYmCTrjGjfKFq8poDP
+	 ubqMPhg7UX1O/CjdgHW7d3ZN/cf/S+8+rH3eoyMFLn3+qptwHKOs+sAR2LENw22nJpZ6K
+	 JpbMDcHhVRCY2R39yxtJAAXlb/Jsh+XAWcdQ9mv4xIMoXu7oNp9UHk238QTzqq8T5eJFk
+	 8kqMf6hEDwWG2N/bYOWFTxDLBWRf3zdH0yZ47i/510GpljyPfPMNiWC5JW8l90EM7nSAe
+	 brI3Dx/OBS1KTlT/ZJ7kURZGgSTMdJVs+TF9zICNKXexUI8p1B1o2HVSFW34NvIYx+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444670;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CKHnlfd/0NAAaGW/UmHTL2VPx5rRIdQ/6xDHDQtCrr4=;
-	b=N3bY8VKI7XKiC8Eyf2VA/BAt+jYFDxLbUfxb++8QI2Wek9GwzQfv7OLPejXNviN3t0Rq
-	 ynOrww24MBNdozZUsW97Bs07YfiNfSZYS7Vw8Yb/udKgB/iuvMfiE4xFGPmO/UVVKZOgy
-	 LKZTlNYLPiHKHqqxP6PfrBI6zLh1KAEyutZqe0nDUwIWHMYjRL+GpuvJpkTb9jUqjsWS7
-	 6y+s1+zyHyeq86pt3JmUQbRGDvuq3vHVjqdnE15M5xX0K7oGz5pRqEYT0fj1PssPCPJcx
-	 XK35n9x770jiAVaaATw+DkNSvtZhWlcAuqNmLPped0757JIPZpNtXpsbilGPZtLO06Q==
+	bh=/RyrcHfssnVP6ega0vC7PdRWC4vwHNnvqPT5zeus8QM=;
+	b=oZpryJxS15cSD9VoQOZFOm8Yt0yo4apuFiR3R4mXX/hdRbl9Ki3MfOjQ1zVyzI8wR4hE
+	 Eq6d69IW2FbfDY5jtKGPlTthD/UhUS2imgHaUlM4eOL9qVz2FSvV14bzkU+QrxlqD7dox
+	 giEIHpLWRujP3Y3upbHKrFsQdOB9whV9blfH6iGwT207Uxy5ukI8uSSINK6942HabE3M+
+	 ib4SNrlw5aQu23Dk6uEwdPJ95/xLKiZQsF/aS6yyLlGdWTTcz95mj+FlJPJ4MezmuxM9m
+	 5m5r85RMb3WhQTeE88zTsP6H8NRttFNhtplytHngZxeD+EFBHa/QODU+7T3JSOHaE0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fc0ChyPB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sG0ytqdX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382EB606A682;
-	Wed, 16 Dec 2026 18:11:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A079606A33F;
+	Wed, 16 Dec 2026 18:11:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fc0ChyPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3181F00936;
-	Wed, 16 Dec 2026 18:11:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sG0ytqdX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66C511F00936;
+	Wed, 16 Dec 2026 18:11:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444667;
-	bh=CKHnlfd/0NAAaGW/UmHTL2VPx5rRIdQ/6xDHDQtCrr4=;
+	s=korg; t=1797444670;
+	bh=/RyrcHfssnVP6ega0vC7PdRWC4vwHNnvqPT5zeus8QM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fc0ChyPBRe/BDb5IZxqQ7UnUr6PqnbyzUltpFz08V81jSzG5oJW1thj8T5qnlPzyQ
-	 aOZ+slPtuA/c1giZTwNV79xZridHKW6nPj2v9DZFfAFDJjvd2/NCHyj8VNlMOCkRBa
-	 C1THv7Zzca7Pt69Gd7pX0tH6PVSfClMz2SKp/QzM=
+	b=sG0ytqdXRzgLdB44xh74H+t3+kEwA/MNE8Lf/cbvuEzte7peOY0syHK8jFPmFY7Lp
+	 LfRTWLaoQsDhnzC707cHxH3QdoY9mJhQHidvE/w1Sgr9ABCZ2rS8hKniqt6UrCtpBO
+	 UdKk0e0nnRJIhITPX4vzi1paPnC6I3lU9ZnI9Scc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 162/540] bpf, sockmap: Check the TCP state in recvmsg()
-Date: Wed, 16 Dec 2026 15:46:59 +0100
-Message-ID: <20261216145250.628442920@linuxfoundation.org>
+Subject: [PATCH 6.1 189/540] nvmet: clean up DH group state on initialization failure
+Date: Wed, 16 Dec 2026 15:47:26 +0100
+Message-ID: <20261216145251.353803933@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,87 +70,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit 9f5763e6287a7a35a807c527874e7033ba3038cc ]
+[ Upstream commit 920cd269c9228c5f51a8bbd65575010890797afa ]
 
-With an sk_skb verdict prog, tcp_bpf_recvmsg_parser() copies data from the
-psock. Then it calls __tcp_cleanup_rbuf() to calculate the receive window
-and to send an ACK. The window and the ACK need a connection on the socket.
-But tcp_disconnect() keeps the socket in the sockmap and the data on the
-psock. For a TCP socket sock_map_redirect_allowed() rejects only
-TCP_LISTEN. Thus the psock can also get data after tcp_disconnect().
+nvmet_setup_dhgroup() leaves the DH transform and group ID
+initialized when private-key generation, public-key allocation,
+or public-key generation fails.
 
-__tcp_select_window() divides by icsk_ack.rcv_mss, which can be 0 in
-TCP_CLOSE. In TCP_SYN_SENT the new peer can get an ACK with the sequence
-numbers of the old connection.
+A subsequent invocation with the same DH group incorrectly
+returns success because the existing transform and group ID
+are treated as proof of successful initialization.
 
-Call __tcp_cleanup_rbuf() only when tcp_can_send_ack() returns true.
-recvmsg() returns the data as before. Move tcp_can_send_ack() from MPTCP to
-tcp.h. It also returns false for a fastopen child in TCP_SYN_RECV. From its
-peer the child has only the SYN data, and the SYN-ACK acknowledges it.
+Release the transform and reset the group state on initialization
+failures so that subsequent attempts can properly retry setup.
 
-Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261102072112.4160195-10-alexei.starovoitov@gmail.com
+Fixes: 7a277c37d352 ("nvmet-auth: Diffie-Hellman key exchange support")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 6 ++++++
- net/ipv4/tcp_bpf.c   | 3 ++-
- net/mptcp/protocol.c | 6 ------
- 3 files changed, 8 insertions(+), 7 deletions(-)
+ drivers/nvme/target/auth.c | 67 +++++++++++++++++++++-----------------
+ 1 file changed, 37 insertions(+), 30 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 4cb90a020a69f..19782eac94b65 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -1516,6 +1516,12 @@ static inline void tcp_adjust_rcv_ssthresh(struct sock *sk)
- void tcp_cleanup_rbuf(struct sock *sk, int copied);
- void __tcp_cleanup_rbuf(struct sock *sk, int copied);
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index f7fcd5177ed9f..49dce074eaacd 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -77,8 +77,11 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
+ 			return 0;
+ 		}
+ 		crypto_free_kpp(ctrl->dh_tfm);
++		kfree_sensitive(ctrl->dh_key);
+ 		ctrl->dh_tfm = NULL;
+ 		ctrl->dh_gid = 0;
++		ctrl->dh_key = NULL;
++		ctrl->dh_keysize = 0;
+ 	}
  
-+/* Is the socket in a state in which TCP may send an ACK? */
-+static inline bool tcp_can_send_ack(const struct sock *sk)
-+{
-+	return !((1 << inet_sk_state_load(sk)) &
-+	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
-+}
+ 	if (dhgroup_id == NVME_AUTH_DHGROUP_NULL)
+@@ -96,38 +99,42 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
+ 			 __func__, ctrl->cntlid, dhgroup_id,
+ 			 PTR_ERR(ctrl->dh_tfm));
+ 		ret = PTR_ERR(ctrl->dh_tfm);
+-		ctrl->dh_tfm = NULL;
+-		ctrl->dh_gid = 0;
+-	} else {
+-		ctrl->dh_gid = dhgroup_id;
+-		pr_debug("%s: ctrl %d setup DH group %d\n",
+-			 __func__, ctrl->cntlid, ctrl->dh_gid);
+-		ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
+-		if (ret < 0) {
+-			pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
+-				 __func__, ctrl->cntlid, ret);
+-			kfree_sensitive(ctrl->dh_key);
+-			ctrl->dh_key = NULL;
+-			return ret;
+-		}
+-		ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
+-		kfree_sensitive(ctrl->dh_key);
+-		ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
+-		if (!ctrl->dh_key) {
+-			pr_warn("ctrl %d failed to allocate public key\n",
+-				ctrl->cntlid);
+-			return -ENOMEM;
+-		}
+-		ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
+-					   ctrl->dh_keysize);
+-		if (ret < 0) {
+-			pr_warn("ctrl %d failed to generate public key\n",
+-				ctrl->cntlid);
+-			kfree(ctrl->dh_key);
+-			ctrl->dh_key = NULL;
+-		}
++		goto err;
+ 	}
  
- /* We provision sk_rcvbuf around 200% of sk_rcvlowat.
-  * If 87.5 % (7/8) of the space has been consumed, we want to override
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index eaa3e22878fb0..bad979314486f 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -323,7 +323,8 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
- 	if (!peek)
- 		WRITE_ONCE(tcp->copied_seq, seq);
- 	tcp_rcv_space_adjust(sk);
--	if (copied > 0)
-+	/* Data on the psock outlives the connection that it came in on */
-+	if (copied > 0 && tcp_can_send_ack(sk))
- 		__tcp_cleanup_rbuf(sk, copied);
- 
- unlock:
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index ea69285d7f185..a4e87521eea31 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -542,12 +542,6 @@ static void mptcp_set_timeout(struct sock *sk)
- 	__mptcp_set_timeout(sk, tout);
++	ctrl->dh_gid = dhgroup_id;
++	pr_debug("%s: ctrl %d setup DH group %d\n",
++		 __func__, ctrl->cntlid, ctrl->dh_gid);
++	ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
++	if (ret < 0) {
++		pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
++			 __func__, ctrl->cntlid, ret);
++		goto err;
++	}
++	ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
++	ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
++	if (!ctrl->dh_key) {
++		pr_warn("ctrl %d failed to allocate public key\n",
++			ctrl->cntlid);
++		ret = -ENOMEM;
++		goto err;
++	}
++	ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
++				   ctrl->dh_keysize);
++	if (ret < 0) {
++		pr_warn("ctrl %d failed to generate public key\n",
++			ctrl->cntlid);
++		goto err;
++	}
++
++	return 0;
++err:
++	kfree_sensitive(ctrl->dh_key);
++	ctrl->dh_key = NULL;
++	crypto_free_kpp(ctrl->dh_tfm);
++	ctrl->dh_tfm = NULL;
++	ctrl->dh_gid = 0;
++	ctrl->dh_keysize = 0;
+ 	return ret;
  }
  
--static inline bool tcp_can_send_ack(const struct sock *ssk)
--{
--	return !((1 << inet_sk_state_load(ssk)) &
--	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
--}
--
- void __mptcp_subflow_send_ack(struct sock *ssk)
- {
- 	if (tcp_can_send_ack(ssk))
 -- 
 2.53.0
 
