@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432958;
-	b=EJJLJt09UJzRG10/M/MG9dOQuIayZol2NJDSP0vitBSNWQtFSCjR73eyCtq9quwHHrOR
-	 l2HRz7Dt6hOKcY0/xzLKlnFTgYAq088pdWuxdyFe+VrLFkzkJ1es5hMCs1M82iRiA4lF/
-	 DbueB6kBvPwryivgR3fnmsPyf5IhkctCB1DGiTaOATAFnt9x8azxTRd2fKfcWLvYFIzTz
-	 N257kx6HktfkDtjgzU3SzdybcL/kK8u5jKMmXr4P3F85VTdt+HaCEcciY4CqaCMic3WgG
-	 tkg0u11HocyzH25BvHLoHTHY0tClcMlGF6vLkibvsk2NLBMOLD4NQgS+4PLWSigcX3w==
+	t=1797432961;
+	b=mU+sghyvgH+Tq5VU+pvdaD6JWQI2pQkVNQZ0RDKvrY6zdIUM1RCVRnf4vpUa7ap45F+T
+	 m4fTjQttktD6zTZGj8MN9BMGkOr/OdqpXSdWSRDRO2wo3Vr2PGxDULrCVtOrcc2hgA5U4
+	 tziQAmKAAD7CKiLhzWdWIvFbRUKuXlVMG3udpjEsFOFXlk4WNw7JH1nf6r0lWvs7icvAv
+	 L2vYyMI4PKPbqiuaEBmFZh8ufVWL7hQ8OQx48EoVKoq/TDjIA8fW177PdX/WJdtWU9PE4
+	 Ur6S+s34Rx/S4JXklNzi7vGpLTcWfBWqPaZq+4lWFMcYzUG9ATO+oz0HlYcxJDHLOPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q4AMvkYGNqSUFzQP/oUzPHRI78m8CO2FTGn+BH8rvls=;
-	b=W3s9v2KxraZ4TL4RVIFOespNdZcOKvtCJxkew6xsMYDKO+WqIxq4ojkRFDWGMil18Mff
-	 BS5wEEUebGQnN1Nn2gwe0IroT788xP+lIX/ynum55tlZV1ct8nbbOMg6DzEEi4HhmbkyA
-	 pc5BxH0wC+375E5G6T8o2VkoEwjeZqPmn/x8tk3dBTvbyAJz/B4psDHwQAv06GWa+dbbx
-	 VMcsgmepYbmE85A1Cdr7vDpEmOcVoXMdGcmaz7H/H6foAKgesErI1XIr4ejfrN/M1NAxE
-	 L65vbNbZxFgnVd2nTKVflJXZJGuadMMWB8nrhSy9sp6/3T1S4CQtIs7/lIDcMer5H9Q==
+	bh=mhFsVcCzg8P3Oro7GcRB1CDwWy6RpW5JWL/kghOAPBM=;
+	b=pLP7dsdVNO72a3Yk5VB1qxbFZc81TRNeVYTU14zXtifkyHTIWD12umi6a95/wPbJuhUi
+	 xCZ4/AV8i9bgghO81l0GW7q6VFDp+7rJCb+MopyFD56roOxEFNjoe9ZjVtsRZ/ntpRyyr
+	 koIhSyjAunLQf2L8pryoSK8zhOGruhBWmXJSbnUAJguhq+8pmotxP24jrJ3n0RBArkuG6
+	 LUrAlWJnv30kliRE+x213GbG1XaFpS9R5IPbwnxp5wJmuqoJbkhBhxPWmwPJESkURcFhw
+	 0Ux0MJF14VRK3XKVoMMfYtrBOTafcBjJ30i4s3GnpcVZzLehXZXZ9mGrzLgqzoSFfeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3bOw6Z+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WZVUnSxI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BFF606A320;
-	Wed, 16 Dec 2026 14:55:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BE2606A31D;
+	Wed, 16 Dec 2026 14:56:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N3bOw6Z+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95D671F00936;
-	Wed, 16 Dec 2026 14:55:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WZVUnSxI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A397C1F00936;
+	Wed, 16 Dec 2026 14:56:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432958;
-	bh=Q4AMvkYGNqSUFzQP/oUzPHRI78m8CO2FTGn+BH8rvls=;
+	s=korg; t=1797432961;
+	bh=mhFsVcCzg8P3Oro7GcRB1CDwWy6RpW5JWL/kghOAPBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N3bOw6Z+wB1zF3EK71wLqu4B1a3Z2FmIwUR2bfpnvOOviyGYimXNBHGgZZuozfn+P
-	 YkY2uGCkMQjkEYzUhk9QYUmAfGuFDKDziIaUoOXr5j3bFNC7a6X+J71oNYAmWxza6e
-	 iAgyuZi/ZGglqs3pnCVSHZZ3wiXpWOQAnxjuuuKc=
+	b=WZVUnSxIA3mSJFphcRNaOdf/dHRpyXvEoS5JEX9+UAj3kCOWKjb3UYgpMgtCyvEtz
+	 dg/oZa4C8RMCu5S8doyNBDIyf6uirZWsa1/mtM+WSGJd+lL8WMUp5BESdU/Al/QZw5
+	 wKesOArufO2/+NQNWxvlNz11PHoB1XhNqvcYqhhQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jens Axboe <axboe@kernel.dk>,
-	Tuan Phong <phongforwork06@gmail.com>
-Subject: [PATCH 7.3 0009/1124] io_uring/bpf-ops: only let the registering link unregister
-Date: Wed, 16 Dec 2026 15:35:50 +0100
-Message-ID: <20261216145342.950501307@linuxfoundation.org>
+	Sil What <silwhat96@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 7.3 0010/1124] io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL loop
+Date: Wed, 16 Dec 2026 15:35:51 +0100
+Message-ID: <20261216145342.973365696@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,93 +69,60 @@ Content-Transfer-Encoding: 8bit
 
 From: Jens Axboe <axboe@kernel.dk>
 
-Commit bdaa32b0ed9d832ef27486d3ddd6599503003c0e upstream.
+Commit 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd upstream.
 
-A struct_ops link stays attached to its map after the ring it was
-registered with has gone away, as ring teardown only clears ops->priv.
-The BPF core doesn't stop a second link from being created for the same
-map, and bpf_io_reg() looks up ops->ring_fd again each time. If the fd
-number has been reused for a new ring by then, the map gets registered
-with that ring through the new link.
+RCU Tasks only takes a voluntary context switch, the idle loop, or
+running in userspace as a quiescent state. An SQPOLL thread that always
+finds work does none of them. It never sleeps and never returns to
+userspace, being preempted doesn't count, and neither does the
+cond_resched() it calls when need_resched() is set. As long as it stays
+busy it's an RCU Tasks holdout, and anything that waits for an RCU Tasks
+grace period, like attaching a BPF trampoline or unregistering dynamic
+ftrace ops, is stuck until the thread goes idle:
 
-Store the registering link in the ops, and let bpf_io_unreg() only undo
-a registration that was made by the link it's called for. Registrations
-that aren't link based pass in a NULL link for both, and ring teardown
-still ejects unconditionally.
+rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
+INFO: rcu_tasks detected stalls on tasks:
+000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
+task:iou-sqp-2487    state:R  running task     stack:0     pid:2488
+Call Trace:
+ <TASK>
+ ? tctx_task_work_run+0x118/0x270
+ ? io_sq_tw+0x3b/0x80
+ ? io_sq_thread+0x2d5/0x800
+ ? ret_from_fork+0x197/0x2a0
+ ? ret_from_fork_asm+0x1a/0x30
+ </TASK>
+
+Report a quiescent state at the top of each loop iteration. No request
+is being submitted or completed there, and all it costs is a check of
+->rcu_tasks_holdout in the task. This is the same issue that commit
+1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll") fixed
+for threaded NAPI busy polling.
 
 Cc: stable@vger.kernel.org
-Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
-Reported-and-Tested-by: Tuan Phong <phongforwork06@gmail.com>
+Fixes: 6c271ce2f1d5 ("io_uring: add submission polling")
+Reported-by: Sil What <silwhat96@gmail.com>
+Link: https://lore.kernel.org/io-uring/20261208141559.4153-1-silwhat96@gmail.com/
 Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/bpf-ops.c |    9 +++++++--
- io_uring/bpf-ops.h |    4 ++++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ io_uring/sqpoll.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/io_uring/bpf-ops.c
-+++ b/io_uring/bpf-ops.c
-@@ -180,7 +180,8 @@ static int bpf_io_init_member(const stru
- 	return 0;
- }
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -343,6 +343,12 @@ static int io_sq_thread(void *data)
+ 		bool cap_entries, sqt_spin = false;
+ 		struct io_sq_time ist = { };
  
--static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops)
-+static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
-+			  struct bpf_link *link)
- {
- 	if (ctx->flags & (IORING_SETUP_SQPOLL | IORING_SETUP_IOPOLL))
- 		return -EOPNOTSUPP;
-@@ -195,6 +196,7 @@ static int io_install_bpf(struct io_ring
- 		return -EINVAL;
- 
- 	ops->priv = ctx;
-+	ops->link = link;
- 	ctx->bpf_ops = ops;
- 	ctx->loop_step = ops->loop_step;
- 	return 0;
-@@ -214,7 +216,7 @@ static int bpf_io_reg(void *kdata, struc
- 
- 	scoped_guard(mutex, &io_bpf_ctrl_mutex) {
- 		guard(mutex)(&ctx->uring_lock);
--		ret = io_install_bpf(ctx, ops);
-+		ret = io_install_bpf(ctx, ops, link);
- 	}
- 
- 	fput(file);
-@@ -231,6 +233,7 @@ static void io_eject_bpf(struct io_ring_
- 		return;
- 
- 	ops->priv = NULL;
-+	ops->link = NULL;
- 	ctx->bpf_ops = NULL;
- 	ctx->loop_step = NULL;
- }
-@@ -241,6 +244,8 @@ static void bpf_io_unreg(void *kdata, st
- 	struct io_ring_ctx *ctx;
- 
- 	guard(mutex)(&io_bpf_ctrl_mutex);
-+	if (ops->link != link)
-+		return;
- 	ctx = ops->priv;
- 	if (ctx) {
- 		guard(mutex)(&ctx->uring_lock);
---- a/io_uring/bpf-ops.h
-+++ b/io_uring/bpf-ops.h
-@@ -10,11 +10,15 @@ enum {
- 	IOU_REGION_SQ,
- };
- 
-+struct bpf_link;
++		/*
++		 * Ensure that even a busy thread will schedule voluntarily
++		 * when needed, so that RCU quiescent states are handled.
++		 */
++		rcu_tasks_qs(current, false);
 +
- struct io_uring_bpf_ops {
- 	int (*loop_step)(struct iou_ctx *, struct iou_loop_params *lp);
- 
- 	__u32 ring_fd;
- 	void *priv;
-+	/* link that made the registration in ->priv, NULL if not link based */
-+	struct bpf_link *link;
- };
- 
- #ifdef CONFIG_IO_URING_BPF_OPS
+ 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
+ 			if (io_sqd_handle_event(sqd))
+ 				break;
 
 
