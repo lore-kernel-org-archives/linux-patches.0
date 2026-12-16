@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439342;
-	b=jEFeNzUrtGlEAjjrgQ+SdCOFxn/NwiL3v/0wX0F5DDDWANuUk+nr+7R5YnterG68iDhE
-	 ETMN0zGoypE8EsQPoW6odoO+HD8gyBCDoSvyMlQLQ52zecq7UPHzwaNYyH22S0qiXsKk4
-	 twTqcO+NTiyK7kVTpb2ug0uZKjzTec04K+g5fKzzN1IBQwqFTiuPEOHM9jJIUWmbZmz0+
-	 /MZKnpo6pAbnxwabfFuUjaNHr8f/NTMETDmahWwctel+bM5oES+s4CijpUwbC///yuBXz
-	 Ujjs6R7vTDYSViKXoWp/eKrkqpiT7E6K8aLphhZiboWhr+gJL8f1MggbwB6Ff025SaA==
+	t=1797439345;
+	b=X9ypg0Qmy6rEcPiqeiOMUon9PBtF2GtVQcHS+8jgKujzjuE+Fe1sPanX7BcDraWDLtAh
+	 KzEqDsl5JSYiDC5GbVKhL5vD6eCTbw4QSAiIuMo+JLb3RPT/rPuTPP2v02IYrpKc/ErIh
+	 Em8qQwWk4+w2eeYCW0mILbJegBhgkJpM3gpv+5bq1jymLSZOBYM6d/FW+xpNiAaR8bLud
+	 YtDRtFZxRR0jE18MC77AptCwjD+x3uKI39i41N+sIU0HUpecdOXzFAeTQCKi217eLzRqq
+	 NWdNCSgt+iEUpN7wdSiKZ/buNliMJzVypSU1mdx+favXQai+YsIQzxPoC7NbOP3PSBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439345;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8P5k+7RC/pjzAOxb0zeICgWY4TISXwwYrNCJwEGIHnM=;
-	b=lbjTcx9wEMgallOPndWG6NnUH6Wkuuf6yvAcl2/uwMGyaqbNjAcjFz6F8eOTkE7DFCVc
-	 oHJHpAskANC2F3alfw41eX5rPP1HZYBTBS5TtBxles7IFy6T5iR1qSH2zlYH1mQy1/ugm
-	 8fUSo//qdJ0w9zM0FJd8VMjClY/llgE3a7zNbKMnbuzM/NVXtrxz6LzBcKP8jMKKqzLz+
-	 Fd4SGg0GdPQ2OUeByM9ovyR9YB2+RcLyBx0DGVKLWt3HQrW2F9H07Ya+eZd8xPSU8R7Y5
-	 TPmqxHF1fd2xDZQ/ye9zblsf5iXL2fSAROgvLYNaYDmYluXdH6o6zs1WGAwPEUGnv6w==
+	bh=ARMw25IC8RbuIx0zgFMs6Zq+0mhZJKKjrh24BkxJgl0=;
+	b=BsoGVYWmLzuRULZ2wfAyXRnaI5Er7/5mbsfLHGbS2LSgq6edbwdKj4UZOHAfOycezuhk
+	 oMz3AqM1fLi4XM20z2mIm9QmK1sh9/slvM9x+jDQbynaPCJquLPToGWMrFA93VN5jcrII
+	 Ju2h2TfIflwUstNb6PBCnEKRMPFC7+AgegKA7XXw6l9yy9yCWu8bYjfBp4/T3ttGaWPlx
+	 GtIxOJhrZlZUaX/vQUOV/zqlt9xkY5fskPQFQ/rxUWJek8bTu6iIEwdE6UWXN9uvX6JgP
+	 AlPC4zI3vwrPMQux17YAHpmlHX0E74p0UXuaQGrg+pzXj6SkgevkC7zye1wYOBpDSyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WnUpTcx;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nGCKkYNK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A98CB606A31D;
-	Wed, 16 Dec 2026 16:42:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E62D606A31D;
+	Wed, 16 Dec 2026 16:42:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WnUpTcx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089E01F00936;
-	Wed, 16 Dec 2026 16:42:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nGCKkYNK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C13EE1F00936;
+	Wed, 16 Dec 2026 16:42:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439342;
-	bh=8P5k+7RC/pjzAOxb0zeICgWY4TISXwwYrNCJwEGIHnM=;
+	s=korg; t=1797439345;
+	bh=ARMw25IC8RbuIx0zgFMs6Zq+0mhZJKKjrh24BkxJgl0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0WnUpTcxkQV+lb0WoG0rde71WO9Mal5AdhL8ByTc84WLGbGTbPV4LatJBeo7Bkz80
-	 hysRkIKAknHxD8ezCMbO1hKDyerUmdZWXa7YwenuyC5A1iq4xz2hGZU0qUq/aZwQ//
-	 XHb8AF5BdhdVFMPbo51HXXwQybKNjBLG5UTGrmxU=
+	b=nGCKkYNK4ERPORJvZIBGtaqO/W/CBAoky1D2SQdsod0ElV0SLpZcmVOR/POLf3k0I
+	 EFssVgKY8uI6nHFOCTO0G+YOdixNajc119d5xjbX9E3athgmb0dWTiym50A9xdnVpt
+	 iYoZU/kY5kDhwj5HqmfXv4NynvnSJNx9fMq3qKK8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"William A. Kennington III" <william@wkennington.com>,
-	Johan Hovold <johan@kernel.org>
-Subject: [PATCH 6.18 663/986] tty: reset ldisc to N_TTY on reopen after hangup
-Date: Wed, 16 Dec 2026 15:48:42 +0100
-Message-ID: <20261216145344.791479269@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 6.18 637/986] usb: gadget: f_ncm: do not notify from ncm_set_alt()
+Date: Wed, 16 Dec 2026 15:48:16 +0100
+Message-ID: <20261216145344.166818149@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,59 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johan Hovold <johan@kernel.org>
+From: Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>
 
-commit 699fe2b4c55beea9c9a1e98cd429212eeee1fc36 upstream.
+commit 597d3babb58720a2fe231138f33808e3aae6597f upstream.
 
-Line disciplines should not call into a TTY driver for a device that has
-been hung up as the underlying hardware may have been powered down or
-resources may have been freed.
+ncm_set_alt() calls ncm_notify() for both altsettings of the data
+interface. So a notification is already queued at SET_CONFIGURATION,
+when altsetting 0 is selected, and it waits until the host reads the
+interrupt endpoint.
 
-Since commit 638b9648ab51 ("tty: Fix the ldisc hangup race") the line
-discipline is however reinitialised on hangup which means that ldiscs
-that register class devices on initialisation (e.g. N_SLIP) can call
-back into a TTY driver after hangup.
+The USB 2.0 LPM ECN (section 2.2.2) lets a device answer NYET to an LPM
+request when it has data pending for the host, and DWC3 does so. So
+when the host loads no class driver, like the USB-IF test tool, the
+device never enters L1 and the LPM L1 test fails.
 
-Commit 892d1fa7eaae ("tty: Destroy ldisc instance on hangup") later
-moved reinitialisation to open() but that still leaves a small window
-where an ldisc could call into the TTY driver before the device has been
-opened.
+The CDC NCM spec (version 1.1, section 9.2) [1] asks for the
+notifications only when the host selects altsetting 1. There the call
+is not needed: gether_connect() already calls ncm_open() or
+ncm_close(), and both notify. The extra call only restarts the
+sequence while the first notification is in flight, so the host gets
+two connection notifications before the speed one.
 
-For hotpluggable devices, open() can also race with disconnect,
-reinitialise the ldisc and leave a class device registered indefinitely
-after the underlying device and its resources are gone.
+The old ether.c also notified only for altsetting 1, until commit
+da741b8c56d6 ("usb ethernet gadget: split CDC Ethernet function")
+moved the call out of that branch in f_ecm. f_ncm copied that
+pattern.
 
-Fix this by restoring the pre-2004 behaviour of always resetting the
-ldisc to N_TTY when a tty is reopened after hangup.
+Remove the call.
 
-Note that console ldiscs are still reinitialised on hangup but consoles
-are special in that they are not shut down on hangup.
-
-Also note the line disciplines currently affected by this require
-CAP_NET_ADMIN.
-
-Fixes: 638b9648ab51 ("tty: Fix the ldisc hangup race")
-Reported-by: William A. Kennington III <william@wkennington.com>
-Link: https://lore.kernel.org/20261118145636.3534234-1-william@wkennington.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Johan Hovold <johan@kernel.org>
-Link: https://patch.msgid.link/20261120112455.1353962-1-johan@kernel.org
+Fixes: 9f6ce4240a2b ("usb: gadget: f_ncm.c added")
+Cc: stable <stable@kernel.org>
+Link: https://www.usb.org/sites/default/files/NCM11.pdf # [1]
+Signed-off-by: Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>
+Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20261023-ncm-ecm-lpm-v1-1-d01e81fbf460@leica-geosystems.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/tty/tty_io.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/gadget/function/f_ncm.c |    4 ----
+ 1 file changed, 4 deletions(-)
 
---- a/drivers/tty/tty_io.c
-+++ b/drivers/tty/tty_io.c
-@@ -1350,7 +1350,7 @@ static int tty_reopen(struct tty_struct
- 			return retval;
- 
- 		if (!tty->ldisc)
--			retval = tty_ldisc_reinit(tty, tty->termios.c_line);
-+			retval = tty_ldisc_reinit(tty, N_TTY);
- 		tty_ldisc_unlock(tty);
- 	}
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -921,10 +921,6 @@ static int ncm_set_alt(struct usb_functi
+ 				return PTR_ERR(net);
+ 			ncm->netdev = net;
+ 		}
+-
+-		spin_lock(&ncm->lock);
+-		ncm_notify(ncm);
+-		spin_unlock(&ncm->lock);
+ 	} else
+ 		goto fail;
  
 
 
