@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436196;
-	b=s9L3DNtaKQWzwjag+PmFv2CoDlHuzs6t344qIuPqs/3NVy7EIeuGxZlULhTSiYy0+nE1
-	 FHB+l3kcE5sp1PWuItPZqIZCY+IEoAE0vhpIejEPruH6B/NSzUc64GdBiUbIeZq4Xc2IJ
-	 kKwfI/7nsJh+4Nm+elfleRRsLUmoBCtZs1PQPCRpUgIlmZx3DWp+jo5Br8Xp1flq9CGXv
-	 ZzDbj2Zioq5fUW/CbxCZg4Kygki2wuvXsnXZZiX3bsF55id4+h8vmsd+GjS92P0wzb6fA
-	 ZgP2NY9sYMYOu6DH4Bgx+PU/e9f/PJyUFTpl1GbFyctymNWccotumPpIrwZ1FtlZ7+w==
+	t=1797436198;
+	b=d46+qBAK41rRx601LhfNdKzmyrLAmL3SyUqLJlnWhpnjXJAuXzt/3ZjwoCtY5FnzV9sX
+	 KgyogRWvbDUB3GP9pMdPh3sLvhAeJGjBG8NfFcQT9I1vJk2G17BbBAcklVn96SywVfOWR
+	 S2Y1BWp/weiEb3o5Ta/lUBFFjiQnFFLZTvceT3SbK5BfqsEaC9BQcSmDj+pu4TKzChZxk
+	 P1SA/OsD03f0+acwtHZMLDrpmqkpH0VKbrcj3D6IoX5CXDEDz6HMI2X47RS5scRwgxszJ
+	 hP7jkDz2umwhBzhcev+2PxO0kkNk7cj9lfWb5+pSUGGD+CSL/9jR9AHLNO2uCm/ehqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436196;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436198;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/QAMDiMrDvuFGW76Ao3OMOmg/SkklFEGVNCfo+AEWlk=;
-	b=Nx/J/B+S4E82zTffZxPNL1ZZNoZJZlqTT3HBQCyixMQaXyzFGNKCG3lsc4oXGCCGEzfg
-	 T8zWlvZAdC5HzKDXg2VmeMyBLvxtvJaJcEvr9+nkYqE1BzaCDC1es2F9gyKGNGdcADZsf
-	 yJLkF3wboVeuoXWDHKwCcbFaF0cY5TFyBfpPR2w8dHFZcdqgiYMXoqyxZ0TrYbLFgpUF1
-	 1xKkUDvVpNULrp00yGHipTw/q5qRRlfuTL1V6bzWLoEcYETXLKxyysdFKiWcvVTz75wrb
-	 700af8W/10OK9Ur52NcpcyslwPrLkh3J9x3R5bic5b2cQyQj2aSrTfUUKb1yqaMx0SQ==
+	bh=AV+RwtCeZINVJ41sdrRaaivuVJeoLGAjxqc4jMEzy9U=;
+	b=ycfqsUetEbGRVFqmohTY+DvCXu05J9kQ/PlDod/jAyebkqvFQqUeqgUAuGFfNKegvqTU
+	 c10qlIUnVLmTSXRxMw6gWE6AHFbZPoZr1Y8H2A444r9KbI48fk8vG/Y7BMv1je+j9ruMu
+	 1yW2WjAp/MORjH2vHzhZBGZdzMFyqnO3hoAjugfGtYqymHsGmUACR9xHCWtAl/JHwO380
+	 5TALxUsODYfR81Pgkk8tjmIf2ErjEi5wFr01p1vSWhRpXN0t9e7qawC56SHY4Gn79Meoi
+	 lOI42D1BThElZbIdnsBzD/nT0QmlcoQpRFl9i5d3Y+D/n3vKd1uFtHl8MIiDDfrMEig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H86gjRAs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WEKgFrC9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B76D606A31D;
-	Wed, 16 Dec 2026 15:49:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF5E8606A331;
+	Wed, 16 Dec 2026 15:49:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H86gjRAs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7A01F00936;
-	Wed, 16 Dec 2026 15:49:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WEKgFrC9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20E3F1F00936;
+	Wed, 16 Dec 2026 15:49:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436195;
-	bh=/QAMDiMrDvuFGW76Ao3OMOmg/SkklFEGVNCfo+AEWlk=;
+	s=korg; t=1797436198;
+	bh=AV+RwtCeZINVJ41sdrRaaivuVJeoLGAjxqc4jMEzy9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H86gjRAscHMK4HoSPJGLjzQuia7X40pzkdWmyxVolGBOt8BbXNgrW8opmBxRH11Ke
-	 4z0LbomnrPnDHnjOI0UqIsNO3fpaJte01iM4dnXVzFbOdjRyek3ISY+MhUTmefngo/
-	 N/7pAO4HYqXD3mp92kq6ledPQZr1jiEVbW0qvkCU=
+	b=WEKgFrC9s3n13SmnDYzTExsZGM3VlnjwaO5mBQVmKwq1AhRGd8OiAk7VMZmYN/7dE
+	 T4b1s/IpxXwBge5qe8xo3096lU9aC/o2Y+rgNQrkeX2fTXanpfCLNvPbsrFN7nzFrt
+	 OFivFwD4RAgXt/a33QXmak9WTmh3rZub91nJICfs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	co+1bf8a8f813116ec5@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 7.3 0969/1124] wifi: nl80211: reject ADD_LINK for an already valid link ID
-Date: Wed, 16 Dec 2026 15:51:50 +0100
-Message-ID: <20261216145407.075601815@linuxfoundation.org>
+	Sanman Pradhan <psanman@juniper.net>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 7.3 0943/1124] nvmem: sprd: fix out-of-bounds read in sprd_efuse_read()
+Date: Wed, 16 Dec 2026 15:51:24 +0100
+Message-ID: <20261216145406.431820330@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,60 +67,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiang Mei <xmei5@asu.edu>
+From: Sanman Pradhan <psanman@juniper.net>
 
-commit c534437362a4e744ab1e79d91c024996ecfec381 upstream.
+commit 7d30099b8b784aa9c4b6505317ebd0c45c0bf57a upstream.
 
-nl80211_add_link() does not check whether the link ID is already in
-wdev->valid_links.  Re-adding a live link overwrites its address behind
-mac80211's back, leaving two links with the same address.  An AP_VLAN
-on that AP then fails to set up its links, and
-ieee80211_update_apvlan_links() dereferences the missing VLAN link:
+sprd_efuse_read() reads a single four-byte block into the stack variable
+"data" and then copies the caller's full "bytes" length from it. The
+provider advertises word_size and stride of 1, so a whole-device sysfs
+read reaches the callback as a single 96-byte request, and
+__nvmem_cell_read() likewise submits cell->raw_len in one call.
 
-  Oops: general protection fault, probably for non-canonical address ...
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:ieee80211_link_vlan_copy_chanctx (net/mac80211/chan.c:2530)
-  Call Trace:
-   ieee80211_vif_update_links (net/mac80211/link.c:54 ...)
-   ieee80211_vif_set_links (net/mac80211/link.c:473)
-   nl80211_add_link (net/wireless/nl80211.c:19681)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
-   genl_rcv_msg (net/netlink/genetlink.c:1194 net/netlink/genetlink.c:1209)
-   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
-   genl_rcv (net/netlink/genetlink.c:1218)
-   netlink_unicast (net/netlink/af_netlink.c:1362)
-   netlink_sendmsg (net/netlink/af_netlink.c:1921)
-   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
-   __sys_sendto (net/socket.c:2283)
-   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception
+Reading the whole device (96 bytes for ums312_data) therefore copies 92
+bytes past the end of the four-byte stack variable into the caller's
+buffer. The read is reachable from the nvmem sysfs file when
+CONFIG_NVMEM_SYSFS is enabled, and from any DT cell wider than four
+bytes. Only the first block is read, so the returned data is also
+incorrect: later blocks are never fetched.
 
-Reject adding a link that already exists.
+Read and copy one block at a time, capping each copy to the bytes left
+in the block so it cannot exceed sizeof(data), and account for an
+unaligned starting offset.
 
+Fixes: 096030e7f449 ("nvmem: sprd: Add Spreadtrum SoCs eFuse support")
 Cc: stable@vger.kernel.org
-Fixes: 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link APIs")
-Reported-by: co+1bf8a8f813116ec5@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261124020559.1701707-1-xmei5@asu.edu
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-11-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/wireless/nl80211.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/nvmem/sprd-efuse.c |   17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
---- a/net/wireless/nl80211.c
-+++ b/net/wireless/nl80211.c
-@@ -19141,6 +19141,9 @@ static int nl80211_add_link(struct sk_bu
- 		return -EINVAL;
+--- a/drivers/nvmem/sprd-efuse.c
++++ b/drivers/nvmem/sprd-efuse.c
+@@ -5,6 +5,7 @@
+ #include <linux/delay.h>
+ #include <linux/hwspinlock.h>
+ #include <linux/io.h>
++#include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/nvmem-provider.h>
+ #include <linux/of.h>
+@@ -297,6 +298,7 @@ static int sprd_efuse_read(void *context
+ 	bool blk_double = efuse->data->blk_double;
+ 	u32 index = offset / SPRD_EFUSE_BLOCK_WIDTH + efuse->data->blk_offset;
+ 	u32 blk_offset = (offset % SPRD_EFUSE_BLOCK_WIDTH) * BITS_PER_BYTE;
++	u8 *buf = val;
+ 	u32 data;
+ 	int ret;
+ 
+@@ -308,10 +310,19 @@ static int sprd_efuse_read(void *context
+ 	if (ret)
+ 		goto unlock;
+ 
+-	ret = sprd_efuse_raw_read(efuse, index, &data, blk_double);
+-	if (!ret) {
++	while (bytes) {
++		size_t avail = SPRD_EFUSE_BLOCK_WIDTH - blk_offset / BITS_PER_BYTE;
++		size_t count = min(bytes, avail);
++
++		ret = sprd_efuse_raw_read(efuse, index++, &data, blk_double);
++		if (ret)
++			break;
++
+ 		data >>= blk_offset;
+-		memcpy(val, &data, bytes);
++		memcpy(buf, &data, count);
++		buf += count;
++		bytes -= count;
++		blk_offset = 0;
  	}
  
-+	if (wdev->valid_links & BIT(link_id))
-+		return -EALREADY;
-+
- 	if (!info->attrs[NL80211_ATTR_MAC] ||
- 	    !is_valid_ether_addr(nla_data(info->attrs[NL80211_ATTR_MAC])))
- 		return -EINVAL;
+ 	clk_disable_unprepare(efuse->clk);
 
 
