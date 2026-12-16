@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439523;
-	b=QwZhfioCFA7sopfd5RVxDBFktGM8MxJ2r4yH0k0z19Ewux1+4f8drf4eE85mXZENIMlS
-	 4ZG47odGvq3lrSx6eQLPxllMBIQBVXF390A4YjNjcB8FhGpKp64bR1hNMImfCncnkefP9
-	 9AMdK4OGBASbg2prYNCae8kmt/xwy8T4gCIODL6G6doH20SGaj+/YTdUylV4EuHUhZjaF
-	 qNav22yUmsewKciCxO71xN0Q35ZWsy10SezB6X8yo8JlT+wlkkovXyr/Hha30ajXi923p
-	 tgpJ5/cNiTagAyutyYzwg0LoKBPTlilAHjfr6H0eROuxkvQkyTZfd/1pjIlxb4lWnEg==
+	t=1797439526;
+	b=tlNSup9D+S15FGwxw3PwBfgGT7BJsoHvFKxbAvMXFisCYL9CE2xVWmv+3IWUxKkTuW9g
+	 +pkpCKEYJtXovvWkhehTulP7AGaUh1oVolmOzi8Ss7eslPVEOobGMHDu0jAvBLEi/eKxf
+	 uzkEc7P86huSS1edb2lawZOP9WvK1je8kUUSwvGetan1VHV2zfNMu4FTvSilWLLFXaj2j
+	 UO8zxitDPKS5sByuS2wN7hRUeIDGzze2u47NVeeeKs9Jhh/wYlyleNkSiw4tScI5igyL2
+	 wOqWbw7r6h95m0Q7uwPyqcGYgZzMxZ68eh4gefnRXxuGwcohj3QwlctRBMGakNk/pYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439523;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439526;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SRi+NYAeHxZz1hoqJuSpSwjsMRZ2bC5XLw6qnBYujPM=;
-	b=gPBhd0OmgD5TipXMWVWtcWQkvQ+LpSa1pAuFehQldX9PhMB9Sq3h4HeW+0ElkghW/tUt
-	 FXv/KQIuWfrtHgstjdVYsi6k/5glbP+F1lg1IpBfTjWMbQ1pfJ0vjzR2tbPStdhJos3GC
-	 wwMsaTWDjn3RKcgVWMTkDsJM3pjQNLSFSCnnxgbAxHGu8B0e3LVx3vYi3WYKgIfTd7kI+
-	 UFrFJSxbYoTJcHb30nYCpWRsGATU5PrU8XW6SsqEMfIZ1tDGtf6Fms55ElCm7KuLEQ3XJ
-	 IKFKkqZA2TAiObGrDbP1iJKAsYkTUm+Jdjmb4VSwK0qR3O8vzLxVG2OVTOf25WR+NiA==
+	bh=DU4prELY0EuCcfnHyJPA5snk3pVGNcFnr2OSzthma0A=;
+	b=XBizZSwTa2ZI8vExkR+KAjwrqpP0cUYNZQG/ZNvgH+lwHSeZoCUHTU9g9R9d9eOuZCem
+	 Cb51QUX7kDHngNtb4x8hgVfwRIelr+pOKsL/w4YJhb/TBkyZiCS8fQ/p6OYwOLslwgDET
+	 GDJENCdpxCGTYHf1J6KcVjcnmWSwsaPXU9EXBRk/sEMV4xRW0WNOo1EcjzoJGso8M/Pc0
+	 6gLT8xX5naX8xunclQfAiigeJUsyAV/ondToZPle0r16Cvcvq42QOqOlIrYVVocazgpyV
+	 INLHt4v9arX+2oT49Lz/xyCEiXeqLKt0d2y6m6vYs2AiVJZDfVQVJjg0LSPANMqCqRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDbJq3jt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iV6XJQsh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8955A606A31D;
-	Wed, 16 Dec 2026 16:45:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A42606A324;
+	Wed, 16 Dec 2026 16:45:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDbJq3jt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1921F01562;
-	Wed, 16 Dec 2026 16:45:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iV6XJQsh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B211F01569;
+	Wed, 16 Dec 2026 16:45:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439523;
-	bh=SRi+NYAeHxZz1hoqJuSpSwjsMRZ2bC5XLw6qnBYujPM=;
+	s=korg; t=1797439526;
+	bh=DU4prELY0EuCcfnHyJPA5snk3pVGNcFnr2OSzthma0A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BDbJq3jtMekUcTxB3T8bric8oWT42DzKni3DI/JNf3vqGE/0Uc+Bsv+lhzeUSy5zz
-	 Nda82cF5usl5uGH9RJC45khCEbemxVx93gasr+vLEcqm3C910q1U+rRwxOZ1sSmQQN
-	 K8ajebq2TuTHYLav0xnDn8Tox+kW0eHBDjBzCUyk=
+	b=iV6XJQshNdLpc9Smy2NaaVWcEdpQlW8VTrMaBAOBipJtJ1xBFtp1eivv0dhUerDak
+	 PoJULlIZ83UybidO7o9zHxkGyC3psu3vaxoDHpO7Htbl8M+PyGR7AO2b8r8Kg1ReZK
+	 fSMvZSckxHjJwce17aAChTY5NdB53XisBf6YcnA8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tanmay Jagdale <tanmay@marvell.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>,
+	Lee Jones <lee@kernel.org>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
 	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 6.18 728/986] i2c: octeon: Fix infinite loop in clock divisor calculation
-Date: Wed, 16 Dec 2026 15:49:47 +0100
-Message-ID: <20261216145346.365099602@linuxfoundation.org>
+Subject: [PATCH 6.18 729/986] i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+Date: Wed, 16 Dec 2026 15:49:48 +0100
+Message-ID: <20261216145346.390351578@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,44 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tanmay Jagdale <tanmay@marvell.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 7d6a4116629018cc42ea12f337236129cce5c54d upstream.
+commit fbfde1cf74356d8f400ca672c4930f475a9b3fc6 upstream.
 
-When mdiv_min is unsigned, the signed mdiv_idx variable is cast to
-unsigned as well in the inner loop condition comparison, leading to an
-infinite loop.
+geni_i2c_rx_msg_cleanup() and geni_i2c_tx_msg_cleanup() release
+gi2c->dma_buf without setting it back to NULL.  If a subsequent
+transfer fails geni_se_{rx,tx}_dma_prep() and falls back to FIFO mode,
+gi2c->dma_buf retains the stale pointer from the previous transfer,
+causing the cleanup helper to unprepare and free the buffer a second
+time.
 
-Fixes: 114c69f4be3f ("i2c: thunderx: Clock divisor logic changes")
-Cc: <stable@vger.kernel.org> # v6.10+
-Signed-off-by: Tanmay Jagdale <tanmay@marvell.com>
-Co-developed-by: Paul Cercueil <paul.cercueil@bootlin.com>
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Set gi2c->dma_buf to NULL after releasing it in both cleanup functions.
+
+Fixes: 357ee8841d0b ("i2c: qcom-geni: Store DMA mapping data in geni_i2c_dev struct")
+Closes: https://sashiko.dev/#/bug/linux-d60db3da-ca85-40ac-8a6c-62b1d80be7ac
+Cc: <stable@vger.kernel.org> # v5.12+
+Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261113134128.58826-2-paul.cercueil@bootlin.com
+Link: https://patch.msgid.link/20261208163248.1658285-3-lee@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-octeon-core.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/i2c/busses/i2c-qcom-geni.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/drivers/i2c/busses/i2c-octeon-core.c
-+++ b/drivers/i2c/busses/i2c-octeon-core.c
-@@ -823,14 +823,14 @@ out:
- /* calculate and set clock divisors */
- void octeon_i2c_set_clock(struct octeon_i2c *i2c)
- {
--	int tclk, thp_base, inc, thp_idx, mdiv_idx, ndiv_idx, foscl, diff;
-+	int tclk, thp_base, inc, thp_idx, mdiv_idx, mdiv_min, ndiv_idx, foscl, diff;
- 	bool is_plat_otx2;
- 	/*
- 	 * Find divisors to produce target frequency, start with large delta
- 	 * to cover wider range of divisors, note thp = TCLK half period and
- 	 * ds is OSCL output frequency divisor.
- 	 */
--	unsigned int thp, mdiv_min, mdiv = 2, ndiv = 0, ds = 10;
-+	unsigned int thp, mdiv = 2, ndiv = 0, ds = 10;
- 	unsigned int delta_hz = INITIAL_DELTA_HZ;
+--- a/drivers/i2c/busses/i2c-qcom-geni.c
++++ b/drivers/i2c/busses/i2c-qcom-geni.c
+@@ -433,6 +433,7 @@ static void geni_i2c_rx_msg_cleanup(stru
+ 			geni_i2c_rx_fsm_rst(gi2c);
+ 		geni_se_rx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
  
- 	is_plat_otx2 = octeon_i2c_is_otx2(to_pci_dev(i2c->dev));
+@@ -445,6 +446,7 @@ static void geni_i2c_tx_msg_cleanup(stru
+ 			geni_i2c_tx_fsm_rst(gi2c);
+ 		geni_se_tx_dma_unprep(&gi2c->se, gi2c->dma_addr, gi2c->xfer_len);
+ 		i2c_put_dma_safe_msg_buf(gi2c->dma_buf, cur, !gi2c->err);
++		gi2c->dma_buf = NULL;
+ 	}
+ }
+ 
 
 
