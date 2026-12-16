@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441230;
-	b=eHAIupQuIpM3LwwbHcVHwl4Pw/lmaVKSlj+5pVrm/YO7rXUkGstqQee5fYZSwCR9Syrw
-	 Sh7gz/qW3Fczs0Kg8q1bXzNnIqPyKIrKWgCly6t5yTm6DjiLBgSnK3sNqb3M+L6xSvIjr
-	 KyLsyUwqLdNyYi/p697ZoXnXV+AEi6FEr7legFuH7bE2TnNkEuUuJ5oKIvlqcOu+DquAW
-	 eE8wVE+5zz/m1+6e0X9zwXbERMNbhaLoF2I7Esx3dsQq9zjOjZk3qA6eeP/jBZHqGkPpd
-	 jQgY+o6D6tZqcId6Nj9savgqkcNQDyqVbM9s4Ut1ndFTpB6A3I6TNM+AmHS/hHZqQ5Q==
+	t=1797441233;
+	b=hUrmx3wzcvDJjHWJXUhB7CKhJTBgKpHp120PdVTjH/rgLKRhi0EJKDV3MpFtB8IiMw2l
+	 rkXBM+01/TI9Pm8G6n0UmF4KNBGQvKNwl91XS39HBWvc1pWqJzDFsk957HwjDZhcf3ciJ
+	 HSCwm/QdUeQiPEjywSeDyejPFu8cicfTrnjLIR9hrtS/OVdgqnSdOpke0FUa6A9e2LXvL
+	 0z3V8JaF6pmpuYPfqf2r3KzrcMaYiagAzaaZzOWf7WRJdbGj9yNL5hn9DaIPE2lsx5h9G
+	 o31MsgSgqe1D2YskSpMfzNqV71MTQQu466nvMhhfTZLvXzW6KSm4H1vauJ9DYr6A1jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441230;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441233;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r5qA8FoRmi7WpI/CQQBBk3VjAtCiGDAgHW7eYvMCIEQ=;
-	b=DQMplXtTCdkSQYmp44QJgicTBLvxBYZqLHZtMkgcwNVo9rDJZwMS0Y2lDLZRhiVNQ9T9
-	 CFDwO2UcnDzpWXnQPtCu+FApIwfLNCDnDZqLlqKpuQPMeT1+2tLsYV/4GczZftUXAjtkR
-	 HAwIx/Xww8OVmj9wNWQBFcrAeU8WGI3d+VaIfFqi5/YipknpASPfusJlLWtC6Seg+XeV/
-	 sIfv0iSQ8OO8/MlAjhlJFEdjT2rTfc5lm8DvkX3ID9T+l9CCrhqIATHsk5QbuOH8YZRRH
-	 jIVWLTvFZTO/mgG7DR/t4T484xxKC2Wunn1N7N8K2w4lq9cypSdJ7xrzJvNfJ4tQptQ==
+	bh=QuNqPtNg5iLcfyvITAnc8TIS07tvCBK9utKCcNoYxIc=;
+	b=eMLUnd75ZbQ7P0CkhgKDnFHolYHlogaoV7m4YGjBtzvg14twHQO5mwKNxRNePnxid1Zr
+	 CHvn8uw0BMpjraRoOMrWzHJv1l+TQKiOJBfWA4CCiZXwg7pP21rzWnwbtFn2GmGQrxcZd
+	 jiB17N0gxcpC1FczKATw4dtmbtvSQ0NumhAlFthtVq9iPkXVslgeuh3OMcc5IhsPryFjz
+	 fU1kjZ0dVDdyfaFo64n5Sdv5FpElilPgYEli8dScIGrzR/V1E8b+V7Ez+jDDhFPLA6DQj
+	 CwAH8cJFP+QfLtD2ue1gy860iomO+iTNxPt2mtfFHPO7aIxn9ZO6e7nywXUJzboAzcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qVokWkAQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uL4Nqj8A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5FE606B74A;
-	Wed, 16 Dec 2026 17:13:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C405606A68B;
+	Wed, 16 Dec 2026 17:13:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qVokWkAQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5902F1F00936;
-	Wed, 16 Dec 2026 17:13:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uL4Nqj8A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222AC1F01566;
+	Wed, 16 Dec 2026 17:13:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441229;
-	bh=r5qA8FoRmi7WpI/CQQBBk3VjAtCiGDAgHW7eYvMCIEQ=;
+	s=korg; t=1797441232;
+	bh=QuNqPtNg5iLcfyvITAnc8TIS07tvCBK9utKCcNoYxIc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qVokWkAQYwGkk6NGtNq8LDxP0jC23gmrryLiuWzhgoQMkZqgU2iBtLmteIvIz7rV2
-	 rZQvqTGboTIgpMr8tWRUC5/0LMyXWsaqRYa1VztQVaz4NNAW49zJpK6kSL1mLEF41y
-	 2LTYctSVnyargQLX2FN2Fz+OfXk8QzkOQgP8EVgQ=
+	b=uL4Nqj8ADj/CJ3hgEYjlBFV/chRXSn/UKXsVNykPFl+ZGvSjDFU8NBKJB2QafHf2/
+	 ndsYc5Y1m1hdNpSn3VolyGIyiaOaByOFxLl7g5ZetQuQw5LN19r1Wl09LSV4SHdcoa
+	 3Z2Oaoz+slWHi6jTGUTmXxzPmKRtltBl+BF2uT+A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Omar Ramadan <omar@blockcast.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 302/747] amt: require an exact IPv4-sized IFLA_AMT_{LOCAL,DISCOVERY}_IP
-Date: Wed, 16 Dec 2026 15:46:12 +0100
-Message-ID: <20261216145314.086694959@linuxfoundation.org>
+	Jan Kara <jack@suse.cz>,
+	Song Li <songl@zju.edu.cn>,
+	Fan Wu <fanwu01@zju.edu.cn>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.12 344/747] ext4: fix discard work use-after-free on failed mount
+Date: Wed, 16 Dec 2026 15:46:54 +0100
+Message-ID: <20261216145315.274010773@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,61 +69,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Omar Ramadan <omar@blockcast.net>
+From: Fan Wu <fanwu01@zju.edu.cn>
 
-[ Upstream commit 144183ab4b053460ccbe7ca462e1b0527a617cb7 ]
+commit 7d7c94601664d19cea230601f377e5fb8a2ec4fe upstream.
 
-The netlink policy for IFLA_AMT_LOCAL_IP and IFLA_AMT_DISCOVERY_IP is an
-untyped entry with .len set to the size of an IPv4 address, which netlink
-validation treats as a minimum length only.  Any longer payload passes,
-and nla_get_in_addr() then reads just its first four bytes: an iproute2
-that puts a 16-byte IPv6 literal in one of these IPv4 attributes turns
-"2001:db8::" into 32.1.13.184, and the device is created with an address
-the user never asked for.
+ext4_put_super() shuts the journal down before it releases the mballoc
+structures, but the failure unwind of __ext4_fill_super() runs the two
+steps in the opposite order: failed_mount6 calls ext4_mb_release(),
+which flushes sbi->s_discard_work, and the journal is destroyed only
+later, just above failed_mount3a.
 
-Use NLA_POLICY_EXACT_LEN(sizeof(__be32)) for both, so every payload that
-is not exactly four bytes long is refused with a standard extack instead
-of being truncated.  The range check this expands to fails the attribute
-even under the liberal parsing rtnetlink applies to IFLA_INFO_DATA.
-amt_get_size() and amt_fill_info() already emit exactly four bytes for
-these attributes.  IFLA_AMT_REMOTE_IP is only ever reported, never read
-from a request, so it is left unchanged.
+With -o discard, that journal destroy re-arms the work after the flush:
+ext4_journal_destroy() calls ext4_force_commit(), and the commit
+callback, registered once mballoc is initialized, queues s_discard_work
+whenever the discard option is set, even with an empty freed-data list.
+A running transaction can be live at that point: replaying the orphan
+list is the easiest way to get one, and the quota paths on
+failed_mount8/failed_mount9 can leave one too. The final force commit
+is not necessarily a no-op.
 
-Triggered while writing a selftest for the AMT IPv6 outer transport:
-an iproute2 without the IPv6 attributes put all 16 bytes of
-"discovery 2001:db8:a::2" into IFLA_AMT_DISCOVERY_IP. On a stock
-kernel the command exited 0 with no error or warning, and the device
-came up as an IPv4 gateway with discovery address 32.1.13.184, the
-first four bytes. There is no oops or trace; the symptom is the
-silently wrong address, which fooled the selftest's capability probe.
+Nothing drains s_discard_work after that point: failed_mount3 flushes
+only s_sb_upd_work and the s_err_report timer, and ext4_fill_super()
+then frees sbi with a plain kfree() through ext4_free_sbi(). If the
+system_dfl_wq worker is delayed across the rest of the unwind,
+ext4_discard_work() then accesses the freed sbi, first through
+sbi->s_sb and then while taking sbi->s_md_lock.
 
-Fixes: b9022b53adad ("amt: add control plane of amt interface")
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
-Link: https://patch.msgid.link/20261110210538.217936-5-omar@blockcast.net
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+This is the pattern fixed for the s_err_report timer in commit
+0ce160c5bdb6 ("ext4: fix timer use-after-free on failed mount"):
+async state armed after the unwind's last drain point.
+
+Force the commit at failed_mount6, before ext4_mb_release(), so that
+the discard work its commit callback queues is normally already
+pending when the flush_work() in ext4_mb_release() runs.
+disable_work_sync() there then makes this airtight: it also drains an
+instance the flush missed, and no later commit, including the force
+commit inside the journal destroy further down the unwind, can
+requeue the work. The journal destroy stays at its existing position.
+
+This issue was found by an in-house static analysis tool.
+
+Fixes: 55cdd0af2bc5 ("ext4: get discard out of jbd2 commit kthread contex")
+Cc: stable@vger.kernel.org # v6.10+
+Reviewed-by: Jan Kara <jack@suse.cz>
+Assisted-by: Codex:gpt-5.6
+Co-developed-by: Song Li <songl@zju.edu.cn>
+Signed-off-by: Song Li <songl@zju.edu.cn>
+Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
+Link: https://patch.msgid.link/20260909113703.698544-1-fanwu01@zju.edu.cn
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/amt.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/ext4/mballoc.c |    2 ++
+ fs/ext4/super.c   |    6 ++++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 3d560d5dc981f..ff72af481954f 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -3145,9 +3145,9 @@ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
- 	[IFLA_AMT_RELAY_PORT]	= { .type = NLA_U16 },
- 	[IFLA_AMT_GATEWAY_PORT]	= { .type = NLA_U16 },
- 	[IFLA_AMT_LINK]		= { .type = NLA_U32 },
--	[IFLA_AMT_LOCAL_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
-+	[IFLA_AMT_LOCAL_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
- 	[IFLA_AMT_REMOTE_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
--	[IFLA_AMT_DISCOVERY_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
-+	[IFLA_AMT_DISCOVERY_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
- 	[IFLA_AMT_MAX_TUNNELS]	= { .type = NLA_U32 },
- };
+--- a/fs/ext4/mballoc.c
++++ b/fs/ext4/mballoc.c
+@@ -3878,6 +3878,8 @@ void ext4_mb_release(struct super_block
+ 	 * wait the discard work to drain all of ext4_free_data
+ 	 */
+ 	flush_work(&sbi->s_discard_work);
++	/* Prevent the later journal teardown from requeueing discard work. */
++	disable_work_sync(&sbi->s_discard_work);
+ 	WARN_ON_ONCE(!list_empty(&sbi->s_discard_list));
  
--- 
-2.53.0
-
+ 	group_info = rcu_access_pointer(sbi->s_group_info);
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -5644,6 +5644,12 @@ failed_mount8: __maybe_unused
+ failed_mount7:
+ 	ext4_unregister_li_request(sb);
+ failed_mount6:
++	/*
++	 * We can have a running transaction from orphan replay or quota
++	 * setup. Commit it so that discard work after commit runs before
++	 * we shutdown mballoc.
++	 */
++	ext4_force_commit(sb);
+ 	ext4_mb_release(sb);
+ 	ext4_flex_groups_free(sbi);
+ failed_mount5:
 
 
