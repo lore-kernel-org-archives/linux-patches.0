@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435624;
-	b=yNnpTZv5NYM9BXWJt9md5vfI60ibIVTgfBhgX0Bo4mzapyvQ5tm3s6I1Mvo7ErqC0WAo
-	 Ta+0Lyg93eGaMYjsArSxIP0PW/T4ddU2d0XoitM+dPko8uNwsGs+Q7j6HKpaTRHq1YV1q
-	 uQsXrduYu5w2s27VVSQnv57rq4lo816IAZYNhuQIpWJ2W8j6FBMOifVSialPwTKms8jfN
-	 Wur0n9CO3/Qhi9R0lePKVn8UN5GdnoPFe7WTIspgBFXtnowg5LHSRmhBypY9rkDo0r6sS
-	 ziMwznkS5tH3+6YP9vkPQhPXWrNG7T/TEmyK26Q4elMy6UwKcWPjGhapKaWpSByTIhQ==
+	t=1797435627;
+	b=FChnYnYtad/H4kzHEnxLwVPD55YIUcJ29F8vKWxQN9XvqjYV2MODxvj5p1PXV/bxZPQn
+	 BKuMukfsOkk50XNgdM1neBogVjW4wVB5sZaRCiKi3vLKHEB4Wj3OljMi+XEFHvVw9Fya8
+	 SwE4ALzdaf5jrWUkojcAk49NFySKS8WevcC+fwSZGrQ1hzNjbKi5jBNx7bqHjPeOm0Tt6
+	 qCU+3FPbAjpJqBIbpSS392arXgavKu/TAwcy4wZu/WLQDlpAE4i04QB5cAAqVehPQw233
+	 zvE/hPPtJgw3VbTCVGqe9DQcxDmjybtU+a5yclDuzkgwaj3iUFD9s5Idzi4CGFyW3fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rhCYzwL3kWPNu8BiC+bsJPPh4CahaSc3anixUqXYrgA=;
-	b=tRX5vbPUReHiQoFAbso86fpKNm1zaJnbiOZA4PmYI+YCPzyzjUgek/33frEehN7hPDID
-	 qcsZoyUmArlk12cRIdT6vnx18b7SilxyFtWObkp6OrcBck8ZUG65JWZwRjHbR6Rzh2a5r
-	 ZjBU6skrfkhgYXHqKiup5ZX+VAHMj+SPwtbJ3lteWnMfCa5hXk4oWXf8bn0JojXRpmQaB
-	 VEAp8MTGLtUigPNOGbIJGQ425jx4GAcL5qGyQohy43Qm9mGVNxYgKrTa1BsnobAswPo5b
-	 GtT0F865vyytZHjoD3Pt/aivP80oD1f+OVibKdedIqbIQyFDlxjYzJ0OD78AvdnzfVw==
+	bh=nsvTRIrtH4NVWcyNkMUZ15K8dAugWCwn0Y00FaBkP68=;
+	b=OxunTFihEYrQSZ90NR0YPzjHxxzBIMzbQuuhhWLgS0PiHIHknfiYLdhnxVhx0caCdoNc
+	 FzAPn/aJpFC3qXCnIshVShTbLwlYNbbi9TUX02LOz/15IG10sF2nMD41Ur6AfP5tnPJ8J
+	 W3ZyNH4x5ZpKAhlJfa8mMpVy/npjwFwizrW4hHbO6q36MryJtUT+kidF7XGEROT6nba6n
+	 5KD4iODA8iVfEir7ntZg0iuZYNKlHBYX5pJ77KGGcJtk9ZoA/hZsXJenk1uJOcn7/+rne
+	 mHgxoeMVXuJ4nGD+cfYF681H9oATMh024r+voQFl43EgUfttAdxzqPTqZPljBRr43cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTuNhyGY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m6BYd9DS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AC4606A31D;
-	Wed, 16 Dec 2026 15:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E4B606A31D;
+	Wed, 16 Dec 2026 15:40:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTuNhyGY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F201F00936;
-	Wed, 16 Dec 2026 15:40:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=m6BYd9DS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73BBC1F00936;
+	Wed, 16 Dec 2026 15:40:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435624;
-	bh=rhCYzwL3kWPNu8BiC+bsJPPh4CahaSc3anixUqXYrgA=;
+	s=korg; t=1797435627;
+	bh=nsvTRIrtH4NVWcyNkMUZ15K8dAugWCwn0Y00FaBkP68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hTuNhyGYO+mr50lkaRUovlUrpVJ4k2No1HgFMPeIaEBZxD6Za7PrhfM/Aq4oGkh9f
-	 uZzw4ZfD8cfsgA+ntTNMkV5MG85ttbdQOilvz97R0MjXZCfSYY7tN3fz4xqDGNe/Le
-	 aIkVisJORDUREcMQIhVA31Cckl7rzjkbr4ffMYvE=
+	b=m6BYd9DSE0/MyqxcuHSc5dsrwnNh29THkpE72d7rio0LxgYLwr54rDMgkqi2mfsPI
+	 DtRLnu7FjFCX003dQbbEpiPqLc8JWUwqjA1A74xVnz286I+bTv9uQ1Y6hJBA4vI7ra
+	 KZi27qGBPA1Qos0uad9eqyk4jA6wfmStsEaeJLN8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Farrell <kaf@nwlink.com>,
-	stable <stable@kernel.org>,
-	Neill Kapron <nkapron@google.com>
-Subject: [PATCH 7.3 0739/1124] usb: gadget: f_uac2: prevent invalid bInterval auto-selection
-Date: Wed, 16 Dec 2026 15:48:00 +0100
-Message-ID: <20261216145401.297022801@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Subject: [PATCH 7.3 0766/1124] thermal: int3400: Clean up ODVP attributes after unregistering thermal zone
+Date: Wed, 16 Dec 2026 15:48:27 +0100
+Message-ID: <20261216145401.990384990@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,52 +67,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Farrell <kaf@nwlink.com>
+From: Lee Jones <lee@kernel.org>
 
-commit d44e9ddadf4ef9a8ee72da8350d3f3cdef1830b0 upstream.
+commit 38c09e6e349a059cace68d65ff83f840e7951a95 upstream.
 
-When p_hs_bint or c_hs_bint is 0, the driver selects the largest
-bInterval from 4 down to 1 for which the required bandwidth fits the
-maximum packet size. The original implementation intends to keep
-bInterval at 1 when required bandwidth exceeds the single-packet maximum,
-but the search loop instead decrements bInterval to 0 in that case.
+int3400_thermal_remove() calls cleanup_odvp() before
+thermal_zone_device_unregister().  A concurrent sysfs mode write can
+still invoke int3400_thermal_change_mode() -> evaluate_odvp(),
+recreating the odvpN sysfs attributes before priv is freed and leaving
+dangling attributes that trigger a use-after-free in odvp_show().
 
-A bInterval of 0 is invalid for an isochronous endpoint. A Linux host
-reports it and substitutes a default:
+Move cleanup_odvp() after thermal_zone_device_unregister(), matching
+the probe error path.
 
-  usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7
-
-Stop the search at bInterval=1. Maintain existing clamping of
-wMaxPacketSize and warning about possible data loss when the required
-bandwidth cannot be accommodated.
-
-Fixes: 355a05dc8367 ("usb: gadget: f_uac2: Optionally determine bInterval for HS and SS")
-Signed-off-by: Kyle Farrell <kaf@nwlink.com>
-Cc: stable <stable@kernel.org>
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Link: https://patch.msgid.link/20261028222800.782988-1-kaf@nwlink.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 006f006f1e5c ("thermal/int340x_thermal: Export OEM vendor variables")
+Closes: https://sashiko.dev/#/bug/linux-fb387528-ad8f-418c-b2af-878f7ad81af1
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261203195529.3063246-4-lee@kernel.org
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_uac2.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/thermal/intel/int340x_thermal/int3400_thermal.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/function/f_uac2.c
-+++ b/drivers/usb/gadget/function/f_uac2.c
-@@ -728,11 +728,11 @@ static int set_ep_max_packet_size_bint(s
- 			bint = opts_bint;
- 			max_size_bw = get_max_bw_for_bint(uac2_opts, bint, 8000, is_playback);
- 		} else {
--			/* checking bInterval from 4 to 1 whether the required bandwidth fits */
--			for (bint = 4; bint > 0; --bint) {
-+			/* select the largest bInterval that fits, or 1 if none fit */
-+			for (bint = 4; ; --bint) {
- 				max_size_bw = get_max_bw_for_bint(
- 					uac2_opts, bint, 8000, is_playback);
--				if (max_size_bw <= max_size_ep)
-+				if (max_size_bw <= max_size_ep || bint == 1)
- 					break;
- 			}
- 		}
+--- a/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
++++ b/drivers/thermal/intel/int340x_thermal/int3400_thermal.c
+@@ -668,8 +668,6 @@ static void int3400_thermal_remove(struc
+ 			priv->adev->handle, ACPI_DEVICE_NOTIFY,
+ 			int3400_notify);
+ 
+-	cleanup_odvp(priv);
+-
+ 	if (!priv->rel_misc_dev_res)
+ 		acpi_thermal_rel_misc_device_remove(priv->adev->handle);
+ 
+@@ -678,6 +676,7 @@ static void int3400_thermal_remove(struc
+ 	sysfs_remove_group(&pdev->dev.kobj, &uuid_attribute_group);
+ 	sysfs_remove_group(&pdev->dev.kobj, &imok_attribute_group);
+ 	thermal_zone_device_unregister(priv->thermal);
++	cleanup_odvp(priv);
+ 	kfree(priv->data_vault);
+ 	kfree(priv->trts);
+ 	kfree(priv->arts);
 
 
