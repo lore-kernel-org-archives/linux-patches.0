@@ -1,53 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438430;
-	b=0fOcdPkNO0d1/hKZBMGqMGO2R/SkX93Dz89xbnfPQ3IJlvmuWIiARvRG7ycVyn1bq6cR
-	 IAxxs07J74OCNKcSw8RlhaKXoM9q2IK2KpOAZkMDjDkhpmGl2P8hcb+l9R2KAReJdMGdX
-	 qbvUDOudfTkh8i6XgH77jbdxndBvIfYzTVUdpDjcFq/hpQidsgJGa+7e/hlSowhANRzJm
-	 /Eq0j2shMB3fkOv5FwAPS5eevSF+KuznSEqCFokgg4eSX8URUez0uwHigfAyYJNs2ZSUb
-	 rGRuFhyymp9iDKywfixdAMP695wIzRqCy8DXIX/MlKYOs+4CJNk/+1Gey11IpWER+Pw==
+	t=1797438433;
+	b=D0+/5KAP2Vtr4kE8HTmuSN2SKWEccxpUNHSKAfU/RLNFlOL5QR5Jz9jVUqu7atmwGUSH
+	 1XrCQbewrgK1uEnIAYAlXrB3O6zhXyb1bzv+mG1aPraP7+ZiyxENmQaGFDMzUwOuyzWDu
+	 4TMIMuhnQjwZb74fEWDyYRaMl0GCsEeygLD5SO9HQ9G36xB/X40J0SoQ7Z62VWuUda25L
+	 QEfnNlSiQgqCrNyVENZjJrBR9D++l24eBSVZEQBvEIxg+3JgErEqS+GWqBhMwjTSdbyCA
+	 uYzfWhqm0K2gn5X10yAY+XuqVx3UiuPfBOms9Ig2h5+n4xM6vjvGSLjGBMj0RAyZeqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HpV+pWqFNnfgNwe/tofYmVx0TxEpCkyTm+aCpb1O1Gk=;
-	b=g76VRTutLadMm7qrunXzv0Q98+75zV9ix3bGNPy/Y9C7YsHpcaZlFhIN8vhE5DMSPl68
-	 x9z4bOEIcdrwW9nm27alEzhTxtKmlO2pp5Emx1+lAynIfZlO8GPEDbsJYJngQvpTAEmeZ
-	 aKwSgnklFfJxRjWBK402HiDbmgJGcBQCmfjzm6TGc5PvYZXYvJ5rVLD8IQhFZdQOyVJgu
-	 PZdn6bJoH4hZaQh+7Zh13EElTGe9BtwWuIkD69CvBqlrcrI/nE6LWnhRuE7rVsPrZKs5j
-	 GHKJRbvOItLfwmXSUPBjWMN9Bfbzp59QIrgsCsnFyxWF289lcrO5XzCDAj35PXCxORg==
+	bh=nAz+C8nf49YiJUZ6P4OE/OP6e1duuaNBTJpk43Cm9Z4=;
+	b=2JMYlCxrUxrs/ELCu7xmQcuP7YWQ1FugIun07oZUNHJHtSPbj2/f36B9V3xezSsSiQjC
+	 n6KmGwcuq72x0ysXgzrW2aXdviMiMrfQF8pzPgajY56+FpVmWPJ0HaNBq0o2RiwZfyiIQ
+	 WK/O1i1oFgS6MkFAOTIbev3T85Vcbws9uHBpp3qhNqt8YsBVJFCOKXvTgOAkKRmf+rfK8
+	 VplxuLdZpZkH1DPUDeM/I4TkQaoawrY8eUVpiwkcL7ixwvREJorpchQM3FAo50hcWkHe7
+	 hNL2cLuiayf17IXgk7pXN+So/ZNlZhSXocagIr5mCL4MoYSxXk9HZnPKckuHwprPLaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P723Y4Wa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ow/yAjqK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61519606A320;
-	Wed, 16 Dec 2026 16:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FBA606A32F;
+	Wed, 16 Dec 2026 16:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P723Y4Wa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4221F00936;
-	Wed, 16 Dec 2026 16:27:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ow/yAjqK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9741C1F00936;
+	Wed, 16 Dec 2026 16:27:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438430;
-	bh=HpV+pWqFNnfgNwe/tofYmVx0TxEpCkyTm+aCpb1O1Gk=;
+	s=korg; t=1797438433;
+	bh=nAz+C8nf49YiJUZ6P4OE/OP6e1duuaNBTJpk43Cm9Z4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P723Y4Wa15G3tqtmfQpX3MDAa3ccqxVnZrWZmmUQK8ysxnfSYrkxd4Pjc4upChylV
-	 llL8hnV6Yl2va8GVJy4rp6QNnhtynD0PTYmWXvT1aJfyrYGyAzmDbBGrZwWkAEPnRp
-	 aq17szTZOyceAE6c0Pr/yUBRXdXz9QIbhaQ6Pej8=
+	b=ow/yAjqKtapy6Ha/lhhZGB2jY07SNuUUUX2YIe2lg/7tm60QopJGZ3Zc+I0mpiHoT
+	 kqOF/z+QjPFRKSKInxdjnMLAIqEqIyjz4YSfB+qBETi3LQ2y9mTeo1rxRu0lCV0hT4
+	 qEGpb7dVOQimjscWzYsvMP5KL3NjvsuIaxJiSVvY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tejun Heo <tj@kernel.org>,
-	Changwoo Min <changwoo@igalia.com>,
-	Kuba Piecuch <jpiecuch@google.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Luis Chamberalin <mcgrof@kernel.org>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	Gyokhan Kochmarla <gyokhan@amazon.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 339/986] sched_ext: Drop unlocked scx_rq_clock_invalidate() from scx_root_disable()
-Date: Wed, 16 Dec 2026 15:43:18 +0100
-Message-ID: <20261216145337.422190804@linuxfoundation.org>
+Subject: [PATCH 6.18 340/986] mm/execmem: handle potential allocation errors in the maple tree
+Date: Wed, 16 Dec 2026 15:43:19 +0100
+Message-ID: <20261216145337.444583615@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,67 +73,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tejun Heo <tj@kernel.org>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-[ Upstream commit d44093323131a42a85184315bb9b6da4813cc39b ]
+commit d80773cedde2eb66e5702d383b5eff0190e7693d upstream.
 
-scx_root_disable() invalidates each rq's clock before taking the rq lock.
-scx_rq_clock_invalidate() is a plain read-modify-write of rq->scx.flags and
-every other writer of the word runs under the rq lock, so the unlocked
-update can race a concurrent flags update and lose one side's bits.
+execmem_cache_clean() and execmem_cache_alloc_locked() ignore potential
+allocation failures in mas_store_gfp().
 
-The invalidation doesn't matter in the first place. The cached clock is read
-only by scx_bpf_now() from a loaded scheduler's BPF programs, nothing can
-re-validate the clock while sched_ext is disabled as scx_rq_clock_update()
-is gated on scx_enabled() too, and the usual rq lock cycles under the next
-scheduler refresh or invalidate it before it's practically observable. Drop
-the invalidation instead of fixing the locking.
+While in practice they are unlikely to happen, it's better to handle those
+errors and ensure the integrity of the ROX cache.
 
-v2: Description and comment updated - the invalidation is unnecessary rather
-    than subsumed by the rq lock cycle below.
+Preallocate the maple tree nodes for the stores that must not fail and
+order the maple tree updates so that there won't be any failures once a
+tree has been modified.
 
-Fixes: 3a9910b5904d ("sched_ext: Implement scx_bpf_now()")
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Cc: Changwoo Min <changwoo@igalia.com>
-[ jpiecuch: Adapted path from kernel/sched/ext/ext.c to kernel/sched/ext.c.
-  On 6.18.y the for_each_possible_cpu() loop in scx_root_disable() has no
-  dl_server_swap_bw() work and does nothing else, so drop the entire loop
-  and the now-unused local cpu variable. ]
-
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Link: https://lore.kernel.org/20260903-execmem-rox-cache-pmd-v1-v1-2-11beb2a3d249@kernel.org
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Assisted-by: copilot:claude-opus-5
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Luis Chamberalin <mcgrof@kernel.org>
+Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+[ 6.18: 6.18.y still restores the direct map with execmem_set_direct_map_valid()
+  in execmem_cache_clean() because 4c4b2ed5b783 ("mm/execmem: use
+  VM_FLUSH_RESET_PERMS for ROX cache allocations") is absent. Keep that call
+  and move it after the new mas_preallocate() check, so a preallocation
+  failure leaves the chunk in the cache unchanged. ]
+Signed-off-by: Gyokhan Kochmarla <gyokhan@amazon.de>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/ext.c | 10 ----------
- 1 file changed, 10 deletions(-)
+ mm/execmem.c | 32 ++++++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index 793a4e0e509a5..ed1a4465b32f1 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -4094,7 +4094,6 @@ static void scx_root_disable(struct scx_sched *sch)
- 	struct scx_exit_info *ei = sch->exit_info;
- 	struct scx_task_iter sti;
- 	struct task_struct *p;
--	int cpu;
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 9560441e57ab1..cce6a2ac66b46 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -172,8 +172,16 @@ static void execmem_cache_clean(struct work_struct *work)
+ 		    IS_ALIGNED(mas.index, PMD_SIZE)) {
+ 			struct vm_struct *vm = find_vm_area(area);
  
- 	/* guarantee forward progress by bypassing scx_ops */
- 	scx_bypass(true);
-@@ -4165,15 +4164,6 @@ static void scx_root_disable(struct scx_sched *sch)
- 	scx_task_iter_stop(&sti);
- 	percpu_up_write(&scx_fork_rwsem);
++			/*
++			 * Preallocate to ensure mas_store does not fail
++			 * If there is no memory for the tree update, bail out,
++			 * next execmem_free() might be more lucky
++			 */
++			if (mas_preallocate(&mas, NULL, GFP_KERNEL))
++				break;
++
+ 			execmem_set_direct_map_valid(vm, true);
+-			mas_store_gfp(&mas, NULL, GFP_KERNEL);
++			mas_store_prealloc(&mas, NULL);
+ 			vfree(area);
+ 		}
+ 	}
+@@ -243,30 +251,34 @@ static void *execmem_cache_alloc_locked(struct execmem_range *range, size_t size
+ 	addr = mas_free.index;
+ 	last = mas_free.last;
  
--	/*
--	 * Invalidate all the rq clocks to prevent getting outdated
--	 * rq clocks from a previous scx scheduler.
--	 */
--	for_each_possible_cpu(cpu) {
--		struct rq *rq = cpu_rq(cpu);
--		scx_rq_clock_invalidate(rq);
--	}
++	mas_set_range(&mas_free, addr, addr + size - 1);
++	if (mas_preallocate(&mas_free, NULL, GFP_KERNEL))
++		return NULL;
++
+ 	/* insert allocated size to busy_areas at range [addr, addr + size) */
+ 	mas_set_range(&mas_busy, addr, addr + size - 1);
+ 	err = mas_store_gfp(&mas_busy, (void *)addr, GFP_KERNEL);
+ 	if (err)
+-		return NULL;
++		goto err_destroy_mas_free;
+ 
+-	mas_store_gfp(&mas_free, NULL, GFP_KERNEL);
++	mas_store_prealloc(&mas_free, NULL);
+ 	if (area_size > size) {
+-		void *ptr = (void *)(addr + size);
 -
- 	/* no task is on scx, turn off all the switches and flush in-progress calls */
- 	static_branch_disable(&__scx_enabled);
- 	bitmap_zero(sch->has_op, SCX_OPI_END);
+ 		/*
+ 		 * re-insert remaining free size to free_areas at range
+ 		 * [addr + size, last]
++		 * the range matches an existing entry, so this cannot allocate
+ 		 */
++		ptr = (void *)(addr + size);
+ 		mas_set_range(&mas_free, addr + size, last);
+-		err = mas_store_gfp(&mas_free, ptr, GFP_KERNEL);
+-		if (err) {
+-			mas_store_gfp(&mas_busy, NULL, GFP_KERNEL);
+-			return NULL;
+-		}
++		mas_store_gfp(&mas_free, ptr, GFP_KERNEL);
+ 	}
+ 	ptr = (void *)addr;
+ 
+ 	return ptr;
++
++err_destroy_mas_free:
++	mas_destroy(&mas_free);
++	return NULL;
+ }
+ 
+ static void *__execmem_cache_alloc(struct execmem_range *range, size_t size)
 -- 
 2.53.0
 
