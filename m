@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439861;
-	b=htHYP5kHciOkWV1w4EgKceIFRuVhBRHo1nywnocbt77nAHWiu/u+GA6ThhE/Gd6Il3bg
-	 MRlqiZRUcHiYt/72p6fKNnOF/mHqwTAnF/SUvCT/TXO4jZiHEKsG6ymhIDUJHLesX2Se3
-	 CygJX8uzAGchjem3dx1BhM01v1GNpuT3k44i42VPlEkJk2EO+xgN5PXseJ88O+4P/HXZ/
-	 wEzobGS3fY1udL7HL5PwtYNJuhogoewYtRBVKDFbsd8yxdAQ++Td4B7XiSfYnkiJv8lLu
-	 vyHwr1eh6T2Bk1r5HhISgzGeWRhqnFjNWwDjMa1bJ/EI7N1zVyHwyrEWkK23AWyEkgg==
+	t=1797439863;
+	b=a1h7tB3sbQc2fHXFj8ENxfLdOfqLXAer6yO74bWp2rbUnGtzy0rTkX89IDqYUEPNMaCJ
+	 PfITzzeUC6IKifUoAaviiDcwIYgW3xP5lYDzI3NCmjt5gr0JY47uDEvr6Nw9aeB/75PRV
+	 eOdlnORS5+Vd3gKtq29B0sAmFYKsdw2OeobPrLsdc3i4HgkfMu1KJprnINlMpYpyqboNf
+	 U/of3Swnl9pv3cpaYMZadu36LeEk/Hoc0pu+sYMHZeicY6ZCKJw1OKCbXcwvs3GpJqKqJ
+	 RHulOLqffof5BTgeiCTIKk0JQ+pDplhWu8o6ybXHzcXssbgXh47V0Pr4NEcbrRQi2vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439863;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yMhAhs4TXdrMzKfX22+yBwWsMQStgoXIGH02DpJF/T4=;
-	b=bFkWYiC+8ati96HmJC9lKPxiFPa2OQJivsAxZ7BvSPwDCATY1Qo0SPAr6sDQ4fEJtOMw
-	 K35Pc7dMo9wazjG3lGohivctmd+fyIDuQNBy3xdywWPpgKLlq/aWAu8Da8m5RiR2Y+QsD
-	 FKB0Ga1dP6C2BKATJKgAZAUAciGMvMwfhI3SnM9CBmKwy0Zw74XMDwoeYPxtlJMo260Om
-	 C4+Rk7KABvM+t5VarlTaWS73TsA3ovOwlsIBypZlMOjwOelB7JiBpYgLk+P+u7Um5yv3p
-	 gfkDpboFYlaAaaHnt0NSu+SY9owpws4EuugrxBQE9jw6ej3Drgt9eVD1vRCDeQo6Sdg==
+	bh=Ch9/PK9F9vWD9O9ITDnUYEXSE98zMqF99PPp0GBbxbY=;
+	b=Mcr6/wLCgdUQjvR1auiqP9RzvDNZYdn1cqoq9UlDxxnYU9YVdUX1YRHxkQ62UiezeWcc
+	 Z2/g8x/Od7kM5XFQxr28rfzuQVIhTZTSovTBnd5Vm8CbGsjdY8M6I5dztyhoHUwchqupZ
+	 qNvBEjIMgMB5/6vKP0TD5oWTuYikoQkeJaXGvaz15ze1RYeITi9iHAG/tuRmZLauTBrex
+	 ms5v3UdGmaqrRL/GrWAMoo+d4WeKliiUaE7u863Z4DRp1UJRhbHQRAB4Iwqfm22wvOzu/
+	 2ErdGcS9dy0srSNLjEBXLjs+8WQDe2fo7BQXWRzYS3Ko+9cTMrxEBUt7cuO3tGDskyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjvWKd1N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SBgoZk5S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13472606A31D;
-	Wed, 16 Dec 2026 16:51:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0416606A31D;
+	Wed, 16 Dec 2026 16:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qjvWKd1N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F9251F00936;
-	Wed, 16 Dec 2026 16:51:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SBgoZk5S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF931F00936;
+	Wed, 16 Dec 2026 16:51:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439860;
-	bh=yMhAhs4TXdrMzKfX22+yBwWsMQStgoXIGH02DpJF/T4=;
+	s=korg; t=1797439863;
+	bh=Ch9/PK9F9vWD9O9ITDnUYEXSE98zMqF99PPp0GBbxbY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qjvWKd1NZG2Ye1JEyealu3Zu5XH2hr1+wq/qgN3RNz+pRFyFRkWJpe1tTxWyMeQg9
-	 0AV20G0mf86rSEkkclBWGR+a2JRRUUaXO0t7A2RbPbjRSCGQNPZTT/T4B2aI7S8n9Y
-	 Pw+5FVGCZK4oUnIo2CH2QyG0FtAItkdivazrMeZQ=
+	b=SBgoZk5SMyo+nCayAuY3qpLMnumw/GH5Pi1gvOS4Y/CXegkLLymwYz17xNZ2SBwPX
+	 lcwDd7ODCroTvL4cU/WjQldg+OIwHHoeHYs74l9Jia+YnMOE6kzQKhRpnY6WthUSMb
+	 lpII+1c60wAheyqNaYbgRJsBSAFQEqUlNwx2el3A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 848/986] mptcp: reclaim forward memory after coalescing skbs
-Date: Wed, 16 Dec 2026 15:51:47 +0100
-Message-ID: <20261216145349.250918367@linuxfoundation.org>
+Subject: [PATCH 6.18 849/986] mptcp: wake up blocked senders when no sf left
+Date: Wed, 16 Dec 2026 15:51:48 +0100
+Message-ID: <20261216145349.274681826@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,76 +67,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-commit b59b9d8d190a5cc36495071d774657e6e33238ad upstream.
+commit 9b69b178aa4a78e7ef4f14e3624fbf7d1ebed2bc upstream.
 
-If MPTCP sockets receive many small segments whose data stays queued,
-TCP can stall on the whole host, and an MPTCP server can be OOM killed
-in its memory cgroup, although almost no memory is in use.
+When an MPTCP socket moves to TCP_CLOSE because its last subflow is
+closed, after the close timeout or not, sk_shutdown was not updated, and
+no error was set in most cases. A thread blocked in send() was then
+never woken up for good.
 
-When the MPTCP socket (msk) takes over an skb from a subflow,
-mptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the
-msk, and the subflow reserves new memory for the next skb. Both
-sk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory
-cgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing
-the skb does not move to sk_rmem_alloc has to be released. But
-mptcp_try_coalesce() moves only the increase in truesize of the skb that
-receives the data, and skb_condense() in mptcp_data_queue_ofo() can
-lower skb->truesize, so the rest piles up in sk_forward_alloc.
+Set SEND_SHUTDOWN in these cases: no more data can be sent. The blocked
+send() then returns EPIPE, as a send() called after the close timeout
+already does. Reporting another error first, e.g. ETIMEDOUT as TCP does
+after a timeout, would change the behaviour seen by the applications:
+this is left for net-next.
 
-The fix used here is to return every whole page of sk_forward_alloc with
-sk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,
-and in mptcp_data_queue_ofo() once the skb is queued.
+This was reported on GitHub, with a reproducer: the only subflow dies by
+RTO, and send() was never woken up, while it returned ETIMEDOUT after a
+few seconds with TCP. With this patch, send() returns EPIPE after the
+subflow timeout (like TCP) and the close timeout (by default at 60
+seconds). This is also validated with new Packetdrill tests, with the
+close timeout, and with a reset received in CLOSE_WAIT. Without this
+patch, send() stayed blocked in both cases:
 
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-a remote peer sends 33000 segments of one byte after a hole in the data
-sequence, which are merged in the out-of-order queue. Without this
-patch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew
-with each merged segment, above 29 MB, versus 3200 bytes with it:
+  close_timeout_blocked_send.pkt:24: runtime error: exiting while a blocking system call is in progress
+  close_wait_reset_blocked_send.pkt:25: runtime error: exiting while a blocking system call is in progress
 
-  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]
-  [...] OFOQueue=33000 OFOMerge=32862 [...]
-
-With more connections, the original version of this patch reported that
-the TCP memory went above tcp_mem[2], stalling the other TCP
-connections, or that the memory cgroup went above its limit.
-
-Fixes: 9db5b3cec4ec ("mptcp: borrow forward memory from subflow")
+Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ Shorter comment. Commit message: the rest of the borrowed amount has
-  to be released + how the issue was found, and its symptoms. ]
+Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/648
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-6-9f03efcb1a17@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ net/mptcp/protocol.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -194,6 +194,9 @@ static bool mptcp_try_coalesce(struct so
- 	sk_mem_charge(sk, delta);
- 	kfree_skb_partial(from, fragstolen);
+@@ -2574,6 +2574,8 @@ out:
+ 		} else if (sk->sk_state != TCP_ESTABLISHED ||
+ 			   msk->in_accept_queue) {
+ 			mptcp_set_state(sk, TCP_CLOSE);
++			WRITE_ONCE(sk->sk_shutdown,
++				   sk->sk_shutdown | SEND_SHUTDOWN);
+ 			mptcp_close_wake_up(sk);
+ 		} else {
+ 			mptcp_start_tout_timer(sk);
+@@ -2967,6 +2969,7 @@ static void mptcp_worker(struct work_str
+ 		mptcp_do_fastclose(sk);
+ 		mptcp_for_each_subflow_safe(msk, subflow, tmp)
+ 			__mptcp_close_ssk(sk, subflow->tcp_sock, subflow, 0);
++		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
+ 		mptcp_close_wake_up(sk);
+ 	}
  
-+	/* release what is left of the borrowed 'from' truesize */
-+	sk_mem_reclaim(sk);
-+
- 	return true;
- }
- 
-@@ -354,6 +357,9 @@ merge_right:
- end:
- 	skb_condense(skb);
- 	skb_set_owner_r(skb, sk);
-+
-+	/* skb_condense() can shrink the truesize borrowed from the subflow */
-+	sk_mem_reclaim(sk);
- }
- 
- static void mptcp_init_skb(struct sock *ssk, struct sk_buff *skb, int offset,
 
 
