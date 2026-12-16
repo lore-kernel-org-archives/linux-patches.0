@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438092;
-	b=HTN09AR3Rk83pIxbXGRWWUaul7EAlKRmkgvgqIDR/Qf9D1PrfE1ZDGsU9SlRrgbr4cmS
-	 5d8ibLIo8rdF1OqXg8ONUVgz2SqWhbB4n/Z2Ep6dgP/G+fNApYuyscSCY1GYCs3ihpZzA
-	 gIf557gPvT2pGQWLCu9pPCFizcYMnVOuhAsoUEqONgUubTMDzr3LU5qZ0SJDYr7zeuGyY
-	 FalbZFG/nV3SfwKi+YXU7Ati/MMyUPPTMaEiS+63Jp0fY4x81nQl2H1EUKse5QYQw8Jg1
-	 IgoPWpPSJIb2xZArDKN+8Q30FHnvvfOcswJsSHo/CF27YVGn5bAjL4wCzYWLI4Lr8Ig==
+	t=1797438094;
+	b=Keo17nYHbc8bm0O+9lVpFU8VVwULDMc7oTimSrU44X9nybMYKlTHrSh78wljJlkOMc9J
+	 wwiZE+3Cgk2A6P+/ou5AcMMrBAsxAmarvLL299zCDuDIxq3XtfOB6/fKnLGo6tbKhhZ3o
+	 GJ1QYa6g5Ru3+zZaMrv5gB5yqlqKoaY+XR0gfjIqzllDlglbGlJ6uiWM47Pe/jMaIBAya
+	 vz5XtbqUc6qPiOO1F1gsPAP7oCtPxHakl82z5hp3+gikPf+KFcJUnDbMGoV4McARWAgOw
+	 /5vU0sJWMt8x1zzi86qmIRBwn9I94QK7twNLK3RbdcxgL4Cz2imT3CYucRvqqOFx/fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438094;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PzLHgqdJt/acXwbthiLjp88gEtv8YRvHJKjGYWRYcBs=;
-	b=tBJWIjFq6FWK1UNE79c71Axzd0YuI0DeVw0pwrPHtSNnQ+yKUqYlHVn6swizKN2f54iy
-	 BCFtZnVu0TL3miU9T1RFY/tnsaJAmnstHejordX8vmh95OEAUdMBqnoHDQOOsNEsFR716
-	 OsFOsZfwhj2dg3TFyAsibThUuRLswyOkrcIad0vah88nzJoagZ/5mbIJ0KZNXcAehcQbQ
-	 CGZ8X7nWqE/3VGCGnKutZ5eNkmKJ6QyfQmcF+FbNLNDHpOGDO4veBoN7HFkqPq+yCi/IN
-	 X59Nj316n2nincb01OOJ1/xX86Z21xG5fJ7g5SMLvIjUjxwLKmVzBR/AhCGOaJEn1vQ==
+	bh=/2CElzQH4qvfZ+36ZRTmWdW0D4cLQE/cj/Jo/PAjAM4=;
+	b=bHMafVdJftV7YtSOnL5PTFyt8Ys+5PKVOLlq42/l9xaXPkWNB7jAvNuIl/TP3puu+6US
+	 myVw48h5pJoflrpXXChlEUMQ5/F6nMtKcvX+Z3s5c4p8FwwP0bdjjEzU++/VScWRwicdP
+	 deg1OeiOf3Wgd+Qoe0O1DoItNYzllU18wlycCBdqtaEue8w3KOE+wRQz3ur/p3PXZZCy+
+	 n3Yhe1W9jSTCxDlSGX6hO/dYkkziEK2Ctp+4r8n3zr5X1b1PzcakSuFNhg1fs5qyKPz4B
+	 BbEhhGq7Ka/LEF77qFzL2AJuxqNcarlRoX8IUlH24gMTnLneLh9XEVvwJ99zfDEY/8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkKl7rQW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pyYSiZqI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B1C3606A320;
-	Wed, 16 Dec 2026 16:21:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1197606A320;
+	Wed, 16 Dec 2026 16:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkKl7rQW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79EBF1F00936;
-	Wed, 16 Dec 2026 16:21:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pyYSiZqI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29BA11F00936;
+	Wed, 16 Dec 2026 16:21:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438092;
-	bh=PzLHgqdJt/acXwbthiLjp88gEtv8YRvHJKjGYWRYcBs=;
+	s=korg; t=1797438094;
+	bh=/2CElzQH4qvfZ+36ZRTmWdW0D4cLQE/cj/Jo/PAjAM4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tkKl7rQWCtXp0O3PBD7yerqLIYFf0MqQ885zRpyeg9BihjaktrLT7L+LoicUnzwO1
-	 s245SFkMpM60d54j3bl36iqjBD7GSAzsNOSrwO1DDQYjD0GiR9HJdAjHDNrgwg170x
-	 0hafE/mpdC4rT+Q62LRVKcmAE5wP7+VzTx1VZva0=
+	b=pyYSiZqI/v/h4c24DVks2EPszeNmDncAEqNjzgOvLcQyPz6sVBSVt4nlIShaOCqvt
+	 PdC5R58tM+9YYT0AWbKdyZ0TgJqhLZkz3Pi6tAkh7YhVgIR1aPWKsZaxk+BeFyGdKf
+	 Kk0RNJhk9KkhLR+TjAGij0ChMOU1SBTzWJJFZoa4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	TAKANO Mitsuhiro <takano32@gmail.com>,
-	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 218/986] perf vendor events arm64 AmpereOneX: Deprecate BPU_FLUSH_MEM_FAULT
-Date: Wed, 16 Dec 2026 15:41:17 +0100
-Message-ID: <20261216145334.686354733@linuxfoundation.org>
+Subject: [PATCH 6.18 219/986] perf test: Add test that command line period overrides sysfs/json values
+Date: Wed, 16 Dec 2026 15:41:18 +0100
+Message-ID: <20261216145334.707234873@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,49 +68,66 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: TAKANO Mitsuhiro <takano32@gmail.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit a89a17e152c8e78795ba4b2a28583f1e727dd6f3 ]
+[ Upstream commit 081006b7c8e19406dc6674c6b6d086764d415b5c ]
 
-The AmpereOne tables renamed event 0x121 from BPU_FLUSH_MEM_FAULT to
-GPC_FLUSH_MEM_FAULT, but the AmpereOneX tables that followed kept the
-old name in memory.json, so 'perf list' shows both names for that code.
+The behavior of weak terms is subtle, add a test that they aren't
+accidentally broken. The test finds an event with a weak 'period' and
+then overrides it. In no such event is present then the test skips.
 
-The old name has been in every release since v6.8, so scripts using it
-must keep working: mark the entry deprecated, as the x86 tables do,
-instead of deleting it.  It still registers event=0x121.
-
-Fixes: 16438b652b464ef7 ("perf vendor events arm64 AmpereOneX: Add core PMU events and metrics")
-Suggested-by: Ian Rogers <irogers@google.com>
-Link: https://lore.kernel.org/20261021224527.167637-1-takano32@gmail.com
-Link: https://lore.kernel.org/CAP-5=fX+2eRGCHcU43sqU=gi9iKvxqyS6ipwRSnvFcap3D+QzQ@mail.gmail.com
-Link: https://lore.kernel.org/42801873-8908-07a6-aed1-c7076c689e8e@os.amperecomputing.com
-Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
-Acked-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Signed-off-by: Namhyung Kim <namhyung@kernel.org>
+Stable-dep-of: 8e2287c5df74 ("perf test probe_vfs_getname: Fix missing debuginfo detection")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tools/perf/tests/shell/record_weak_term.sh | 37 ++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100755 tools/perf/tests/shell/record_weak_term.sh
 
-diff --git a/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json b/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json
-index 6c06bc928415d..114f95e41e0d5 100644
---- a/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json
-+++ b/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json
-@@ -35,9 +35,10 @@
-         "ArchStdEvent": "MEM_ACCESS_CHECKED_WR"
-     },
-     {
--        "PublicDescription": "Flushes due to memory hazards",
-+        "PublicDescription": "This event is deprecated. Refer to new event GPC_FLUSH_MEM_FAULT Flushes due to memory hazards",
-         "EventCode": "0x121",
-         "EventName": "BPU_FLUSH_MEM_FAULT",
--        "BriefDescription": "Flushes due to memory hazards"
-+        "BriefDescription": "This event is deprecated. Refer to new event GPC_FLUSH_MEM_FAULT",
-+        "Deprecated": "1"
-     }
- ]
+diff --git a/tools/perf/tests/shell/record_weak_term.sh b/tools/perf/tests/shell/record_weak_term.sh
+new file mode 100755
+index 0000000000000..811b00ffb47a1
+--- /dev/null
++++ b/tools/perf/tests/shell/record_weak_term.sh
+@@ -0,0 +1,37 @@
++#!/bin/bash
++# record weak terms
++# SPDX-License-Identifier: GPL-2.0
++# Test that command line options override weak terms from sysfs or inbuilt json.
++set -e
++
++shelldir=$(dirname "$0")
++# shellcheck source=lib/setup_python.sh
++. "${shelldir}"/lib/setup_python.sh
++
++# Find the first event with a specified period, such as
++# "cpu_core/event=0x24,period=200003,umask=0xff/"
++event=$(perf list --json | $PYTHON -c '
++import json, sys
++for e in json.load(sys.stdin):
++    if "EventName" not in e or "/modifier" in e["EventName"]:
++        continue
++    if "Encoding" in e and "period=" in e["Encoding"]:
++        print(e["EventName"])
++        break
++')
++if [[ "$event" = "" ]]
++then
++  echo "Skip: No sysfs/json events with inbuilt period."
++  exit 2
++fi
++
++echo "Testing that for $event the period is overridden with 1000"
++perf list --detail "$event"
++if ! perf record -c 1000 -vv -e "$event" -o /dev/null true 2>&1 | \
++  grep -q -F '{ sample_period, sample_freq }   1000'
++then
++  echo "Fail: Unexpected verbose output and sample period"
++  exit 1
++fi
++echo "Success"
++exit 0
 -- 
 2.53.0
 
