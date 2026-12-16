@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444442;
-	b=zs63CxGoiiVS4wztykMUDwNpxqsky76ZJnOYFOByvH5uC3SByDXeUTSJ6kHfcnQ/XklM
-	 7NfApO3wWilpgZ2zcmf4Ke8dChthp6HoQyHYLI3vA1+5E5ZcmdGoaZ2GoSAYCAovVibA6
-	 h5tpOGuLl3Q9D2ggbEub6ZJL3RM4tf2zJZtCVr69sAlhJ0nybZpAw7Vj54PkpNRGlQsBX
-	 4s6QIEhs0TbVu1rW32NzVTcUShZoUA22sNZR2OGdqcns5Q9xrLobp62EajsW8VrSdkcK4
-	 d2596A83ei3dAmj6DW5bsRthVZmG8QFk4QYDU2UUcFTP5Y64L7/knEG9rknJtPlVOsQ==
+	t=1797444444;
+	b=OsDCMPpyVF3rAdsDE93V1gelgYyQI26zeOVDPr3cBLn6EQivQLq5RYfHeycYf75s1S3n
+	 5ZiolmkSlVhofkiQNWimzuwkknAwpvaWylAnhuo3jjLZPVLilLFu+EZVHzOlfZCUX0/7G
+	 UGRSr1QmSzGon9z1nbNvoH9j3yA5M2cTKSlC41dCTu4OBWt+go2FTLtG/R7oymJ5nAviS
+	 W6iTxZIJyTgsVGzdNIsAnWASFJWJ8Q4U80EEcmI5Qu2mo9Tkx2FE+aD4GghprZnP4ACbl
+	 nxfbafkjnVHitY1kExEaM+BW5qXpPLyFHaZc8lKoEhUlX8zNBM9aUds5NaapRnrX64Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444444;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2xnAn1nznsniPZxxXGdeCE3IZ/2eBugiUKoWSgA1Yyw=;
-	b=RTry5UKWZJGV2iXY6NKlCVykD4B9SXd5JfPp7mi6fnSsmPq9aojAsz1LZfICOBy+nhlq
-	 SUIEfIbw+nbhVHKLQyh+Eli8KkafJNYPWta7uy9I7C3/Kxu2ceN1p+87qqyn+rwUwhwMN
-	 mNNP+VA+vcujOEaalh2sPRUhyQEONxd2wwYO9Wt3iqLCNPOwVmsWOzpoQap7tETkgRNhz
-	 r+qiseOk9+r+3U0TDwAG28xU+fInSCI2lpYhMKqUWcal1NtVImwxS/6O8qHI8rpdp6rDA
-	 VNaRFNm3ZFNw1O0LGzgztXsS74RYU0CLO6qk0cqlYJqQjBUF86iHU1xvK1UkPpL4W1Q==
+	bh=q0ingquLO0XqxidGiINHbAIZCPbyfQK1IIHxmfsDbg4=;
+	b=cnLFcKoA3IbHRzK/+cRGOsOtr8ZCrvmukonhQ0YzLjDY70IF9MX6QgIzJmIHeniQ8/Xf
+	 OwMdZhRwtpscdgcZQqkOdXG1fPyebxSfkl7SX03Nk1KO6iIrn0Ok4UFxf5WqGu0s4QI1B
+	 Vurc8eQXDv+NJLIc3+e5DB4hAixO12/5JIi5fDB/ojjRClDDlNnxPpP32wwvSU8qnHffz
+	 1uQ0gCxjsPUfTO7uXQxiK7dKQ9/qDQMIEG6WJrTr7GJ3LpoCC1Td5OxW4SZRUdHSYzSyI
+	 sUWvWhsDOISti8+xrPxaVold4jiIq4i5HQqh+hdENBh6iNn39fZxHAid5q+aVzKQdyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EyFI2UPu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjHGtfuJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D42A606A6A2;
-	Wed, 16 Dec 2026 18:07:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC15B606A697;
+	Wed, 16 Dec 2026 18:07:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EyFI2UPu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591861F00936;
-	Wed, 16 Dec 2026 18:07:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjHGtfuJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C55D1F00936;
+	Wed, 16 Dec 2026 18:07:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444441;
-	bh=2xnAn1nznsniPZxxXGdeCE3IZ/2eBugiUKoWSgA1Yyw=;
+	s=korg; t=1797444444;
+	bh=q0ingquLO0XqxidGiINHbAIZCPbyfQK1IIHxmfsDbg4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EyFI2UPuSaIJn3DcFUHWw7iaDpKhOftkZXzbNAeex3TxJ1UXnuwzegQ3STiOiSe5y
-	 uJ7uKRalWaxsjb50UbkuvjWvMPEC8/C0Bp0tjHw24PhV9wvSJX9R8NbAy5flDbldR6
-	 BHKlQVwfjY/qQOppqwhI6gROA81Z6Eb5leJB27QE=
+	b=QjHGtfuJPEX+HNaf5kexN+b6APGTIvk94JeBx04f4mUeOFPGRtVC/dLpFll4nRB7X
+	 I7tXwlrCXiv3pOE4PQaQ2Ff4jPeuIjWPPVYx/wBfL11EkELV7qaciCbBUe21w3VyhQ
+	 XdvcTgSZ8xLd3X4E7reGjlnp54Alu5+/9kVBhbEk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Egorenkov <egorenar@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 109/540] s390/sclp_ocf: Fix calculation GDS values length
-Date: Wed, 16 Dec 2026 15:46:06 +0100
-Message-ID: <20261216145249.057970430@linuxfoundation.org>
+Subject: [PATCH 6.1 110/540] tools/bootconfig: Preserve arrays starting with an empty value
+Date: Wed, 16 Dec 2026 15:46:07 +0100
+Message-ID: <20261216145249.083522579@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,43 +68,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Egorenkov <egorenar@linux.ibm.com>
+From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 
-[ Upstream commit 7c102427a00a2521b5a43bd4c9024de6d90b53c5 ]
+[ Upstream commit 1eaf3cfb74c6b4efd1cc76835cd77316ee2b497f ]
 
-Fix length calculation for HMC-network and CPC names in OCF event data
-by excluding the GDS subvector header size. This prevents a potential
-invalid read access beyond the available GDS name data.
+bootconfig -l treats an empty first value as a key without a value.
+When the value is an array, this drops every subsequent entry from the
+output. For example, 'key = "", "value"' is printed as 'key = ""'.
+Reading the list output back loses the second entry.
 
-Signed-off-by: Alexander Egorenkov <egorenar@linux.ibm.com>
-Reviewed-by: Peter Oberparleiter <oberpar@linux.ibm.com>
-Fixes: 7eb9d5bec552 ("[S390] get CPC image name")
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Check for a child value node instead of checking the contents of the
+first string. This lets xbc_show_value() print all the array entries
+and keeps the existing output for keys without a value.
+
+Add tests for direct arrays, appended values, nested keys, empty
+scalars and keys without values. Exercise list output from both a
+configuration file and a test initrd.
+
+Link: https://lore.kernel.org/all/e716b73c17e214705729996a0aa3bc45035a1a01.1795356673.git.edumucelli@gmail.com/
+
+Fixes: e4f70b7badb4 ("tools/bootconfig: Add list option")
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/char/sclp_ocf.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/bootconfig/main.c             |  2 +-
+ tools/bootconfig/test-bootconfig.sh | 27 ++++++++++++++++++++++++++-
+ 2 files changed, 27 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/s390/char/sclp_ocf.c b/drivers/s390/char/sclp_ocf.c
-index d35f10ea5b521..fe4a071013617 100644
---- a/drivers/s390/char/sclp_ocf.c
-+++ b/drivers/s390/char/sclp_ocf.c
-@@ -66,13 +66,13 @@ static void sclp_ocf_handler(struct evbuf_header *evbuf)
- 	/* Copy network name and cpc name. */
- 	spin_lock(&sclp_ocf_lock);
- 	if (netid) {
--		size = min(OCF_LENGTH_HMC_NETWORK, (size_t) netid->length);
-+		size = min(OCF_LENGTH_HMC_NETWORK, (size_t)netid->length - sizeof(*netid));
- 		memcpy(hmc_network, netid + 1, size);
- 		EBCASC(hmc_network, size);
- 		hmc_network[size] = 0;
- 	}
- 	if (cpc) {
--		size = min(OCF_LENGTH_CPC_NAME, (size_t) cpc->length);
-+		size = min(OCF_LENGTH_CPC_NAME, (size_t)cpc->length - sizeof(*cpc));
- 		memset(cpc_name, 0, OCF_LENGTH_CPC_NAME);
- 		memcpy(cpc_name, cpc + 1, size);
- 	}
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index b2f0b7e98f7ab..8385e93fa9955 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -140,7 +140,7 @@ static void xbc_show_list(void)
+ 			break;
+ 		}
+ 		printf("%s = ", key);
+-		if (!val || val[0] == '\0') {
++		if (!val || !xbc_node_get_child(leaf)) {
+ 			printf("\"\"\n");
+ 			continue;
+ 		}
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index d2e9ddc40769a..3d1e5c38ed70f 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -14,10 +14,11 @@ ALIGN=4
+ INITRD=`mktemp ${TESTDIR}/initrd-XXXX`
+ TEMPCONF=`mktemp ${TESTDIR}/temp-XXXX.bconf`
+ OUTFILE=`mktemp ${TESTDIR}/tempout-XXXX`
++EXPECTED=`mktemp ${TESTDIR}/expected-XXXX`
+ NG=0
+ 
+ cleanup() {
+-  rm -f $INITRD $TEMPCONF $OUTFILE
++  rm -f $INITRD $TEMPCONF $OUTFILE $EXPECTED
+   exit $NG
+ }
+ 
+@@ -157,6 +158,30 @@ $BOOTCONF $INITRD > $TEMPCONF
+ cat $TEMPCONF
+ xpass grep \'\"string\"\' $TEMPCONF
+ 
++echo "List output preserves arrays starting with an empty value"
++cat > $TEMPCONF << EOF
++flag
++empty = ""
++array = "", "value", ""
++append = ""
++append += "value"
++nested.array = "", "value"
++EOF
++$BOOTCONF -l $TEMPCONF > $OUTFILE
++cat > $EXPECTED << EOF
++flag = ""
++empty = ""
++array = "", "value", ""
++append = "", "value"
++nested.array = "", "value"
++EOF
++xpass diff -u $EXPECTED $OUTFILE
++
++echo "List output preserves empty array values in an initrd"
++xpass $BOOTCONF -a $TEMPCONF $INITRD
++$BOOTCONF -l $INITRD > $OUTFILE
++xpass diff -u $EXPECTED $OUTFILE
++
+ echo "Repeat same-key tree"
+ cat > $TEMPCONF << EOF
+ foo
 -- 
 2.53.0
 
