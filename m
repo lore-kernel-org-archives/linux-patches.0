@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443086;
-	b=KfvklBQQkGjXejHwAiTLfNLxgjLFpsakNDhO71NBaHWXr+FBRp22FsXZe0zDXpmyhCF7
-	 N//VASdG9+568cshreqAFPUQxcfCAZGFpnNxmIu6AkRF65e0MkJtdFgOFQuDPx2OKEZnC
-	 ww3WanbVnqPj3IpKN75ctrLOSPIF1YQKlKlp+LCHHyhYVkpvXc2I9My6AmtMuQiBYljuh
-	 IE4lB5sfN5UzMreoq2UOXpO3OdMGUyp/l0Of1cBqIggnYw/vAMeLRmGFy1TzcmgX5Ovex
-	 mVw2mPRGdRuwqWulojuJEdxh3jRsA9TV4Do/nk+k/pAZ8jsddYlMZLKdvRW4FX4h0Gw==
+	t=1797443088;
+	b=4U+E/ZVsbdyYYmNxRUt+tUc7RKa0sRWvqDRaXbNjAivwf8CZ+jiuYLWKWB7W/0xtH0ao
+	 syzsrEGFm1LoPRkqTD/tAKDWta/WuKkqUOx3zCEIOS1fdJ03WRgxK7sfICniNGD11AOLR
+	 cPZ4dqjrWgriwUBvHINouuYE4CWtjAEzgiuWRIbDUPAAkZzjF9y4ZpPfRpoqsAqqzQvjc
+	 TmiVTvZ/efrT5vCxF6kW6jKZLEjSV2nYXX7T39kRhb363h1wjesX0Yg3m8csFlhRHtEgC
+	 0JVlBd/T7dex2cpW2IRf2cvgdZslpUNzR9nJ7BmB7O3n0bv3uX6NgDjqPyw2B+74/Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443086;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443088;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5/dHUNvnXXYK+WBwKBDxDKXpOKwNpiLxnzT34GdLwZE=;
-	b=cU9cftBB+9U/LP/5uwET02mWPbylcU/BO6sxV/eXZU0fX5kX0F4A4db5JwEFF0btHwsz
-	 FpbtK55FQpoPDwq4P62QkQrX6Bg7dCm5/HkQILv9/H43/o1WaelC1sX9djyr5YyQ/I+Af
-	 5RVM2zMqEl2fqD7RAn1gsyB9lHOGPheIlXFOietG4oMQbhC68oBzPWk57Hu4+eTs3sEa3
-	 x7I6lmaGAFAx/Je7On9ggBOq4w7oxP/CuDBcZrSRfPXCxbZlzr/+eJry1kKM9UDyCX7ft
-	 7iRbl4J2jSkYn1LL1vGB92ZpzCiZe9FLiycZo+TJW4hIzeb7Q7drEHtC0M/nLkoxFcw==
+	bh=SHQwQHvn08tXgd6I/SNaPUMxHrjcP+XbdR+me++yu9Q=;
+	b=ivubzqdXzn+pkGU/DEPtuAiCitYKqzSahna0XpKvDEt1BGAWAVDKKuFjXlVLgIBPO0P7
+	 iyQd71dzb8AheDsrRXkIFnJ6HJDXHNUiD1pMedklv/tr+M+xt3Eck5y2vW7pgvvsr8c4Z
+	 d6ANjpX3w90zmkUYzULqn1zyaKYPLs6P421/3II/NNjpo5AB55Z0W40KAfE3TkfwJTwk8
+	 j1U6T8DXgM3plKyaHX2ltiEiRR1FbGPeaEsI5iJ6v0UvA93hDFAq7W2yfyLroYNwsx0D7
+	 9hCFMpWuTDX11UJRCDeGcID5QkL5aeTQUsNH/8BArXBKFu13/xaR4OvB6GbuM5RAPCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZatMaaMC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwYdM7lp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B0A8606A31D;
-	Wed, 16 Dec 2026 17:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72965606A31D;
+	Wed, 16 Dec 2026 17:44:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZatMaaMC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED62C1F00936;
-	Wed, 16 Dec 2026 17:44:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zwYdM7lp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C64791F00936;
+	Wed, 16 Dec 2026 17:44:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443085;
-	bh=5/dHUNvnXXYK+WBwKBDxDKXpOKwNpiLxnzT34GdLwZE=;
+	s=korg; t=1797443088;
+	bh=SHQwQHvn08tXgd6I/SNaPUMxHrjcP+XbdR+me++yu9Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZatMaaMCtt3RbSKXenotDIWvQcyJW9k+FxJRY4PKglMx/AcyNSUCtwpIVNX4hj2I+
-	 QhbwTVE3WvUZARaHn5R0+Ha2+4MoYxi1cV9xha9QXuXUcPMma/WvX9JpgLYNNyl48R
-	 +o2R3h5tpLq298B8DZntKUVapVIn4XE51kVBOeCU=
+	b=zwYdM7lpbuLn2WbM4UYTCvsnDtFhQpYuGmRCLM0Jj5jh1+VkeTVqRVhRP9A4I458/
+	 sQ0IMFw/iR/52Yu9zExxwL2iRYBEhZt0nfgT4jLSg8Uef+MQ37rZGr+UPwwCVFQHv/
+	 m6wS4wm5+wdALN4aP3gZjnINErFvOB26ofHDjtGs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jan Kara <jack@suse.cz>,
-	Daejun Park <daejun7.park@samsung.com>,
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.6 267/631] ext4: dont cache unzeroed blocks as written after a failed zeroout
-Date: Wed, 16 Dec 2026 15:47:23 +0100
-Message-ID: <20261216145301.207242311@linuxfoundation.org>
+	Andreas Kemnade <andreas@kemnade.info>,
+	Jiawen Liu <1298662399@qq.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 241/631] gpio: omap: handle debounce clock preparation failure
+Date: Wed, 16 Dec 2026 15:46:57 +0100
+Message-ID: <20261216145300.536520598@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,67 +71,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daejun Park <daejun7.park@samsung.com>
+From: Jiawen Liu <1298662399@qq.com>
 
-commit 79906e00636e7e7831489e9c6a53dad1ec7a3399 upstream.
+[ Upstream commit 9df982f1f283d2f2a9aad764dff92e36ed764e16 ]
 
-ext4_ext_convert_to_initialized() may zero out the blocks before and
-after the range being written and convert them to written together with
-it, instead of splitting them off the unwritten extent. If
-ext4_ext_zeroout() fails for one side, it falls back to splitting the
-extent, so the blocks on that side stay unwritten in the extent tree.
-But zero_ex1 or zero_ex2 keeps its length, and ext4_zeroout_es() still
-inserts those blocks into the extent status tree as written.
+omap_gpio_probe() ignores the return value of clk_prepare() for the
+debounce clock. If preparation fails, the driver still treats debounce as
+available and may use or unprepare a clock that was not prepared.
 
-Until that entry goes away, a read of those blocks returns whatever was
-on the disk before the extent was allocated. A write to them is mapped
-from the cache and goes in place without converting the extent, so its
-data would read back as zeroes once the entry is dropped. To reproduce
-on 4 KiB blocks with -o nodelalloc: fallocate 32 KiB, map the last seven
-blocks of that extent to dm-error, write the first block, restore the
-mapping and read the second block. It returns the old disk contents
-instead of zeroes.
+Use devm_clk_get_prepared() and disable debounce if the clock cannot be
+obtained or prepared. This keeps the existing behavior for clock lookup
+failures. Remove both manual clk_unprepare() calls because the managed
+clock is released on probe failure and device removal.
 
-Clear the length of an extent that could not be zeroed out, so that
-ext4_zeroout_es() skips it, as the comment at the out label intends.
-
-Fixes: 308c57ccf431 ("ext4: if zeroout fails fall back to splitting the extent node")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Link: https://patch.msgid.link/20261008-ext4-fc-zeroout-v2-1-55cab1e24fa3@samsung.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 5d9452e7c52a ("gpio: omap: fix clk_prepare/unprepare usage")
+Suggested-by: Andreas Kemnade <andreas@kemnade.info>
+Link: https://lore.kernel.org/r/tencent_B4F504456790E8BA3C4EAB80F4BFB6954E08@qq.com
+Link: https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2412.2/00414.html
+Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Tested-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Link: https://patch.msgid.link/tencent_D8A4B6EE90931660EB6F586543FD58110E06@qq.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/ext4/extents.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/gpio/gpio-omap.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -3671,8 +3671,10 @@ ext4_ext_convert_to_initialized(handle_t
- 				ext4_ext_pblock(ex) + split_map.m_lblk +
- 				split_map.m_len - ee_block);
- 			err = ext4_ext_zeroout(inode, &zero_ex1);
--			if (err)
-+			if (err) {
-+				zero_ex1.ee_len = 0;
- 				goto fallback;
-+			}
- 			split_map.m_len = *allocated;
- 		}
- 		if (split_map.m_lblk - ee_block + split_map.m_len <
-@@ -3685,8 +3687,10 @@ ext4_ext_convert_to_initialized(handle_t
- 				ext4_ext_store_pblock(&zero_ex2,
- 						      ext4_ext_pblock(ex));
- 				err = ext4_ext_zeroout(inode, &zero_ex2);
--				if (err)
-+				if (err) {
-+					zero_ex2.ee_len = 0;
- 					goto fallback;
-+				}
- 			}
+diff --git a/drivers/gpio/gpio-omap.c b/drivers/gpio/gpio-omap.c
+index 1deb79f7b6de0..ab5c913f0a3c7 100644
+--- a/drivers/gpio/gpio-omap.c
++++ b/drivers/gpio/gpio-omap.c
+@@ -1456,13 +1456,11 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	}
  
- 			split_map.m_len += split_map.m_lblk - ee_block;
+ 	if (bank->dbck_flag) {
+-		bank->dbck = devm_clk_get(dev, "dbclk");
++		bank->dbck = devm_clk_get_prepared(dev, "dbclk");
+ 		if (IS_ERR(bank->dbck)) {
+ 			dev_err(dev,
+-				"Could not get gpio dbck. Disable debounce\n");
++				"Could not get or prepare gpio dbck. Disable debounce\n");
+ 			bank->dbck_flag = false;
+-		} else {
+-			clk_prepare(bank->dbck);
+ 		}
+ 	}
+ 
+@@ -1486,8 +1484,6 @@ static int omap_gpio_probe(struct platform_device *pdev)
+ 	if (ret) {
+ 		pm_runtime_put_sync(dev);
+ 		pm_runtime_disable(dev);
+-		if (bank->dbck_flag)
+-			clk_unprepare(bank->dbck);
+ 		return ret;
+ 	}
+ 
+@@ -1508,8 +1504,6 @@ static void omap_gpio_remove(struct platform_device *pdev)
+ 	cpu_pm_unregister_notifier(&bank->nb);
+ 	gpiochip_remove(&bank->chip);
+ 	pm_runtime_disable(&pdev->dev);
+-	if (bank->dbck_flag)
+-		clk_unprepare(bank->dbck);
+ }
+ 
+ static int __maybe_unused omap_gpio_runtime_suspend(struct device *dev)
+-- 
+2.53.0
+
 
 
