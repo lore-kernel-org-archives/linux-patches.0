@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435918;
-	b=BWpeAWG/wu4mYGkWQeTellKOcnub0gfh9SEwx5Oxib/Cbp3MK1Wj0QMkTz0TruPWVl+i
-	 VQ9TmBNUAXucHjBO7GqNYAF/Z+o8x++NGkDXgGJ/QhAq2dVtdlFnYZ0VjJX+NYknbFStp
-	 BI26mFERfsv+8C6mWU23nTSdV1En3hVSD2FZrsQTPxaXIz+jeLGQXlWx+9XwT7yyfDtWQ
-	 sA/1/Wh5te2ajfQoZctLVCYfic8gx3iaXpBo+hu93EXTYhul+nDuLZHKsybSA5mOlktJL
-	 2bab5EYGzqvxUGfR2zn4cZcoFHlKAUjghqs+thQID2Qqyx5agz8bF5FgdByIVGhzOTg==
+	t=1797435921;
+	b=HUSDuR5kq6toYWrPRpKoyf6hyGKIBAG/mkoShp3wwK/Qh71qphVvW9SJbULKJNB2rNxr
+	 HbqeM+YJ2Ag81e2JWliMX0LjLjotQiYfQGuetyipLs7WoRTCdhQt6M2bcsyWqDeeCXGVp
+	 GiZ/wvLrWy9KM5azBiAu+gtnekGh734cGIY18w4sqnKTO9Ul0AogrSL77XC0uYENydzvM
+	 e+N7Spn5Pf+E4uZMTk3NR0oennj9m7l4EbHghcFi+X1BGuAgBozRI15qKbHEUlm6ANkuq
+	 kd5x8h8J0u9JEs0IdLGBiTw6H1aN6BgQ2I3xu1ROmHjKbudgi+NTQZyyPQe3dtuqoFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435921;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sP4uDqB8THJbGGnDtLiGSIi71UU5XPLtWO8NJxHEtvA=;
-	b=ZOzsy0wUYJP/kI10MNxrmQ8MQnAYRioYwHQ3ng/Hh8ux7F5y9A/RqMhqTIQF/6L92nEB
-	 yHSlHQncvB40LiLhCODbG++CSUipfH9YaYEO9m4v8DzyK1jzWcQXhMCVgBj369HMqwj/3
-	 +sk1yHR+YaztDFzO/9Pe+OLzTd/vePDWiigyvHIp2q0RPTfFrFIl7OZLLjysu9mubw2cM
-	 qFJbI6gf7kSR3M4ZDZ+nFst02pRRjlAe3W65K2hUVtEwxBrNSMBxeHQzH2QUGzojxhfpF
-	 RgCDzcT0v0DFugiNWJP9wjHe2CRgvtpXmkFTL1rVxo0mLDexLduOJPWEww2u6muHknw==
+	bh=SWLVs/bcjfsg9lBlull6tTpHZoWTprcYpbks5g2PVF8=;
+	b=j44nTElMl3SyHf+Tvf+6G5MzhbpcYGRN96Hi+hs8kiY3p3QgrBPCPjDmwC3+JC3StT73
+	 jgTo684G2x3t8fWZF2yesJR754a0i24k647/esWtMtvaeGYIXPRcVWFLpDynlNbY9aneF
+	 orRsOFtjz3NaPeU9zgmsfrXUdT0ZQsNSqXbqQtPPdhlIEVVAte76Yd9Nu36YSQlkpnfcG
+	 RGe0fREp7HJ/NMoljdLeOe7mP0/kBb8vifyZT4aPpwc9tb46EsDANaf4QZXIyUeiZfudU
+	 kJHK9/n8v8tKfeMlBwI38pNWYk1GOXxT3W97Of8thVu73ytY/fMlSK8q78SN1IL4ZXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E7BEzJuP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Y3cm/DJ0";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A0DC606A321;
-	Wed, 16 Dec 2026 15:45:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1D17606A331;
+	Wed, 16 Dec 2026 15:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E7BEzJuP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 789431F00936;
-	Wed, 16 Dec 2026 15:45:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y3cm/DJ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 425FB1F01565;
+	Wed, 16 Dec 2026 15:45:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435918;
-	bh=sP4uDqB8THJbGGnDtLiGSIi71UU5XPLtWO8NJxHEtvA=;
+	s=korg; t=1797435920;
+	bh=SWLVs/bcjfsg9lBlull6tTpHZoWTprcYpbks5g2PVF8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E7BEzJuP/qMBpL+YMnv7svYElGo1iWLWJK7bZrTwxTN+/83wp/Dn0szN2bWOCpt/C
-	 hiSkZiByRcuwJ+td3Emv6ITXPbHlqtb1wIPoVRfBU2952zLioRLYgwaHWa1w74zn46
-	 fexVnxl7/uqUpnVKUXNyP3jno1cm/eKONOoycU40=
+	b=Y3cm/DJ0X7tKmIqN8J4veab3wtcjRYses1wJtLTcYyu3WegsK4BPgAKP5e6xFU+Ot
+	 OBykVWxFTI3DX3+9NkUREbk4aJshBwTipQ/Rf9J4Ef5WFTCtkHDffaLMImh4Dvra3a
+	 arNPnEloSymAkRR7eOxmYm+FfK8qtfbZMiH0U62Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luca Leonardo Scorcia <l.scorcia@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	kernel test robot <lkp@intel.com>,
+	Aibing Chen <chenaibing@cmss.chinamobile.com>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 7.3 0871/1124] Input: goodix - sync the irq controller while starting firmware
-Date: Wed, 16 Dec 2026 15:50:12 +0100
-Message-ID: <20261216145404.646236222@linuxfoundation.org>
+Subject: [PATCH 7.3 0872/1124] Input: ili210x - widen the firmware address types
+Date: Wed, 16 Dec 2026 15:50:13 +0100
+Message-ID: <20261216145404.670176793@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,66 +68,102 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
 
-commit a74c1c7406d06839d0eb15b69bca344e62e729fc upstream.
+commit 08de403f0d57428e749f04ccaf08aa4c1ad8ffbf upstream.
 
-On the Lenovo Tab E7 (TB-7104F), which has a Goodix GT-912 touch screen,
-the touch screen fails to come online after loading firmware, printing
-the error "Error reading 1 bytes from 0x8041: -6".
+The firmware write command carries a 3-byte address, but the address
+variables are all u16, so an address of 0x10000 is truncated to 0.  The
+firmware blob validation explicitly allows the last block to end at
+SZ_64K, so df_end can reach 0x10000 and the dataflash area is then never
+written.
 
-Comparing the upstream code with the Android stock sources, the existing
-call to goodix_int_sync should be moved between the upload of the firmware
-and the watchdog restart. With this change the touchscreen is correctly
-detected and working.
+Widen end, start, fw_addr, ac_end and df_end to u32, from the ihex parser
+down to ili210x_firmware_update(), so that the full 3-byte address range
+reaches the command.  Use put_unaligned_be24() for the address and for
+the CRC instead of the open-coded byte shifts; the CRC is 16 bit, so its
+upper byte is the constant zero.
 
-Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
-Fixes: 09182ed20c04 ("Input: goodix - add support for controllers without flash")
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Link: https://patch.msgid.link/20261124085058.128173-1-l.scorcia@gmail.com
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/all/202112071130.VjoibOrG-lkp@intel.com/
+Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261201035212.105-1-chenaibing@cmss.chinamobile.com
 Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/touchscreen/goodix_fwupload.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/input/touchscreen/ili210x.c |   17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
---- a/drivers/input/touchscreen/goodix_fwupload.c
-+++ b/drivers/input/touchscreen/goodix_fwupload.c
-@@ -153,8 +153,9 @@ static int goodix_enter_upload_mode(stru
- 	return 0;
+--- a/drivers/input/touchscreen/ili210x.c
++++ b/drivers/input/touchscreen/ili210x.c
+@@ -595,7 +595,7 @@ static ssize_t ili210x_calibrate(struct
+ static DEVICE_ATTR(calibrate, S_IWUSR, NULL, ili210x_calibrate);
+ 
+ static const u8 *ili251x_firmware_to_buffer(const struct firmware *fw,
+-					    u16 *ac_end, u16 *df_end)
++					    u32 *ac_end, u32 *df_end)
+ {
+ 	const struct ihex_binrec *rec;
+ 	u32 fw_addr, fw_last_addr = 0;
+@@ -696,14 +696,14 @@ static int ili251x_firmware_busy(struct
  }
  
--static int goodix_start_firmware(struct i2c_client *client)
-+static int goodix_start_firmware(struct goodix_ts_data *ts)
+ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
+-					u16 start, u16 end, u8 dataflash)
++					u32 start, u32 end, u8 dataflash)
  {
-+	struct i2c_client *client = ts->client;
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	struct ili210x *priv = i2c_get_clientdata(client);
+ 	u8 cmd_crc = REG_READ_DATA_CRC;
+ 	u8 crcrb[4] = { 0 };
+ 	u8 fw_data[33];
+-	u16 fw_addr;
++	u32 fw_addr;
  	int error;
- 	u8 val;
  
-@@ -168,6 +169,10 @@ static int goodix_start_firmware(struct
- 	if (error)
- 		return error;
+ 	/*
+@@ -716,10 +716,11 @@ static int ili251x_firmware_write_to_ic(
+ 	/* Unlock write to either AC (application) or DF (dataflash) area */
+ 	u8 cmd_wr[10] = {
+ 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
+-		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
+-		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
+ 	};
  
-+	error = goodix_int_sync(ts);
-+	if (error)
-+		return error;
++	put_unaligned_be24(end, &cmd_wr[4]);
++	put_unaligned_be24(crc, &cmd_wr[7]);
 +
- 	error = goodix_i2c_read(client, GOODIX_REG_SW_WDT, &val, 1);
- 	if (error)
- 		return error;
-@@ -249,11 +254,7 @@ static int goodix_firmware_upload(struct
- 	if (error)
- 		return error;
+ 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
+ 	if (error != sizeof(cmd_wr))
+ 		return -EINVAL;
+@@ -781,7 +782,7 @@ static void ili210x_hardware_reset(struc
+ }
  
--	error = goodix_start_firmware(ts->client);
--	if (error)
--		return error;
--
--	error = goodix_int_sync(ts);
-+	error = goodix_start_firmware(ts);
- 	if (error)
- 		return error;
+ static int ili210x_do_firmware_update(struct ili210x *priv,
+-				      const u8 *fwbuf, u16 ac_end, u16 df_end)
++				      const u8 *fwbuf, u32 ac_end, u32 df_end)
+ {
+ 	struct i2c_client *client = priv->client;
+ 	struct device *dev = &client->dev;
+@@ -842,7 +843,7 @@ static int ili210x_do_firmware_update(st
+ }
  
+ static ssize_t ili210x_firmware_update(struct device *dev, const u8 *fwbuf,
+-				       u16 ac_end, u16 df_end)
++				       u32 ac_end, u32 df_end)
+ {
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	struct ili210x *priv = i2c_get_clientdata(client);
+@@ -868,7 +869,7 @@ static ssize_t ili210x_firmware_update_s
+ {
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	const char *fwname = ILI251X_FW_FILENAME;
+-	u16 ac_end, df_end;
++	u32 ac_end, df_end;
+ 	int error;
+ 
+ 	const struct firmware *fw __free(firmware) = NULL;
 
 
