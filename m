@@ -1,59 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436382;
-	b=xurqwZ92sXgS+QoB1c/MvEuc/j9PKW8EmGBqoQautkTgXtGnV7LWiHOBtPowmZA7N7Es
-	 7NUvatyXyo704RZpJOZtj4GwlQC+qGeZaBZjQYzW1dJPySSgL+iBWxZ/MpFqSmbyZ8QKb
-	 y3c6TEQb0ZiMCF6csIojShh9KTefcFObEKBZ79IRNd2oAmyK8FVLPCqrFvCXm+ppA2Le7
-	 eeA/IUP27FrL1V5Fe3iMriXFZiFwQJ+fMpEQAWBcjF/wu+xnqV2Qd0cUWN1/8KADANGHA
-	 /MejN6L/G3LJtSHqePKyPLmyMjvGaThwP8p+syV0poG4ylDrXkQ0Hu6AIr9JWsEFr/g==
+	t=1797436385;
+	b=V48Avbx97kYp9G672TXLxhFRUxwMzXgvQIk6271DGXSm2rPKXwqbDOp6FhrozpdveQXr
+	 VfCcx6sSYd7VVtRdvKqKXkTsJyHbgPJvz0QOlTLqDyztiMJ4WDw1ukNcvW0kCsN+0YSG1
+	 l+nivOw+nzApr8xpvF/7wuNkivJtwBn3TpG/Xw93R9TjjA0GpxymGI2J5hODOlb2OcqC0
+	 9RH/uyziR3a9xoT33m+kBsKV7FPDCcU1P9pif6UM1RVQZlGd68Yip+6NVcoxuqx/n3MWD
+	 mcbS6dwt+vfPVi7M+UTlyydff7NGShLe/umnnPFa2LDuHGiC3Okop3s2FZ5dfjnE48A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436385;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cIm6rx5lH7eSEyt0PZTLUS1IajCP+t2Mt+LjTEhY6LE=;
-	b=39/WiNrPvcrfaG6Emk9zhifuit93N20eAhMSUg0SzYlwmoiaPdqAdNlZ6nHMdEwqiXN3
-	 bccxsMKbClqFIqgM/Bg4QBtkmjYNp097eBQV8WKT6TuqyL8eGP8bEKELjpTi3BtW9p8bJ
-	 R21cMbrej3JVD92iMN7jV6ygAP62/Na+GIbj8Vi17eGcnSjJ+DO34c1hnLl+k5BoTxQS7
-	 1CD8bB6XaDE5sHj66/Ov0jsysnq9qieI4PyQfxBf9Jdm5S1k/vZripuRd96hoB51xN0V6
-	 A8CamJWuQTjhj79S4nonXD6oVEOIpdQux7KLM62AF7pK9LaInjqevZSN8h+LKDSu24A==
+	bh=ssXFkVAS806RHzC4JJSQCs/ms8yKxgD3MZ9hV9OnMUY=;
+	b=ZScvmQ2PmqRc6P1y2jHtnnTCZXwGMsaGXMaLeihf1u4qgbWYM4DWZorX1w5eLTEFVhe7
+	 XJjcDzHGmhDPA7z/H5S++5HQFE3rr07OdZYAGRzhY14hDdeO47FS5LzSof4tQvh/ovXkP
+	 My+d61yVtXf6Knd1Jr1r17Heh3vDbqbWFopF+nBFjoB3LRXNP/YNXdnLyxrXsL0GEkJkD
+	 4/iG2znRs/h9WWdCu0nEx0IydhdBddhW3Vh0Lm71A58/yBpokat96PuUme6+B/Hk97nWq
+	 /76p3KuLD1VqUnsPk32iQUsZ2Ms4MBhi1tI3m6+KTIfGA+iP732/S6EwHe7kAMqyWvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+xcnX2V;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OTxR5lXq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC40606A327;
-	Wed, 16 Dec 2026 15:53:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A265606A32E;
+	Wed, 16 Dec 2026 15:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+xcnX2V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FC81F01568;
-	Wed, 16 Dec 2026 15:53:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OTxR5lXq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6745B1F00936;
+	Wed, 16 Dec 2026 15:53:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436382;
-	bh=cIm6rx5lH7eSEyt0PZTLUS1IajCP+t2Mt+LjTEhY6LE=;
+	s=korg; t=1797436384;
+	bh=ssXFkVAS806RHzC4JJSQCs/ms8yKxgD3MZ9hV9OnMUY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=x+xcnX2V8kJJFz2N1LCoiqBSLgsXULmuH/BCDsgdazifXkXlIHZLIVCTkCPyDzxKu
-	 PBsu/BP+X4HleHLmABmNozGgEO7NCOTPm8JxkRaVyiWbkyIsrPnoGX/ofIgiNgCdSa
-	 OCKkKhzepeJwyW+NjL7A+Es4dBH6qWckdzzQQtmU=
+	b=OTxR5lXqjL4Iv2Q4On7H4dCmzmFdDwD4dDC2ptb/JA4+2ZJhbmcSDTZ39fJH8HXc3
+	 8JrLvJqyv5SvSao6pqrtpanUi2rUK4qIQg7YKpsTyUQQSRYAoPUO4hHxfsY1PzcWZN
+	 AizNSAcLu1IAkZUfVDlldpaTSkDjGLlQB8PFxUiA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Long Li <longli@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1037/1124] smb: client: return the real error from smbd_get_connection()
-Date: Wed, 16 Dec 2026 15:52:58 +0100
-Message-ID: <20261216145408.741095641@linuxfoundation.org>
+	Elkin Cruz <elkin@google.com>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 7.3 1038/1124] smb: client: unlock reconnect_mutex before putting session on terminate
+Date: Wed, 16 Dec 2026 15:52:59 +0100
+Message-ID: <20261216145408.764679722@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -75,160 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Metzmacher <metze@samba.org>
+From: Elkin Cruz <elkin@google.com>
 
-commit 082c447bbf2b482e116c91af2883a606e91fadcc upstream.
+commit 61c581ea62ee3dcf348b5ba30448b993cf1c1c74 upstream.
 
-smbd_get_connection() returned NULL on failure, so the callers had
-to make up an error: mount returned -ENOENT ("No such file or
-directory") and smbd_reconnect() as well, which hides the real
-reason, e.g. -ECONNREFUSED or -ENODEV if the route to the server
-uses a netdev without an RDMA device.
+In smb2_reconnect_server(), when server->terminate is set, the early
+exit path calls cifs_put_tcp_session(server, true) while still holding
+pserver->reconnect_mutex and unlocks pserver->reconnect_mutex
+afterwards. Dropping the last session reference can free server (which
+equals pserver for primary channels), causing mutex_unlock() to touch
+freed memory; the normal done: label at the end of the same function
+explicitly unlocks reconnect_mutex before calling cifs_put_tcp_session().
 
-Return an ERR_PTR() instead. If both ports fail, return the error of
-SMBD_PORT, unless it's -ENODEV, which is what the attempt with the
-wrong device type returns, as SMBD_PORT only allows iWarp devices and
-SMB_PORT doesn't allow them.
+Unlock pserver->reconnect_mutex before calling cifs_put_tcp_session() in
+the server->terminate branch as well.
 
-Fixes: 2f8946464b11 ("CIFS: SMBD: Upper layer connects to SMBDirect session")
+Fixes: ee1d21794e55 ("cifs: handle when server stops supporting multichannel")
 Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Long Li <longli@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Elkin Cruz <elkin@google.com>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/connect.c   |    5 ++--
- fs/smb/client/smbdirect.c |   48 +++++++++++++++++++++++++++-------------------
- fs/smb/client/smbdirect.h |    2 -
- 3 files changed, 33 insertions(+), 22 deletions(-)
+ fs/smb/client/smb2pdu.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1868,12 +1868,13 @@ cifs_get_tcp_session(struct smb3_fs_cont
- #endif
- 		tcp_ses->smbd_conn = smbd_get_connection(
- 			tcp_ses, (struct sockaddr *)&ctx->dstaddr);
--		if (tcp_ses->smbd_conn) {
-+		if (!IS_ERR(tcp_ses->smbd_conn)) {
- 			cifs_dbg(VFS, "RDMA transport established\n");
- 			rc = 0;
- 			goto smbd_connected;
- 		} else {
--			rc = -ENOENT;
-+			rc = PTR_ERR(tcp_ses->smbd_conn);
-+			tcp_ses->smbd_conn = NULL;
- 			goto out_err_crypto_release;
- 		}
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4375,8 +4375,8 @@ void smb2_reconnect_server(struct work_s
+ 
+ 	/* if the server is marked for termination, drop the ref count here */
+ 	if (server->terminate) {
+-		cifs_put_tcp_session(server, true);
+ 		mutex_unlock(&pserver->reconnect_mutex);
++		cifs_put_tcp_session(server, true);
+ 		return;
  	}
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -220,6 +220,8 @@ void smbd_destroy(struct TCP_Server_Info
-  */
- int smbd_reconnect(struct TCP_Server_Info *server)
- {
-+	struct smbd_connection *conn;
-+
- 	log_rdma_event(INFO, "reconnecting rdma session\n");
  
- 	if (!server->smbd_conn) {
-@@ -236,16 +238,17 @@ int smbd_reconnect(struct TCP_Server_Inf
- 
- create_conn:
- 	log_rdma_event(INFO, "creating rdma session\n");
--	server->smbd_conn = smbd_get_connection(
--		server, (struct sockaddr *) &server->dstaddr);
--
--	if (server->smbd_conn) {
--		cifs_dbg(VFS, "RDMA transport re-established\n");
--		trace_smb3_smbd_connect_done(server->hostname, server->conn_id, &server->dstaddr);
--		return 0;
-+	conn = smbd_get_connection(server, (struct sockaddr *)&server->dstaddr);
-+	if (IS_ERR(conn)) {
-+		server->smbd_conn = NULL;
-+		trace_smb3_smbd_connect_err(server->hostname, server->conn_id, &server->dstaddr);
-+		return PTR_ERR(conn);
- 	}
--	trace_smb3_smbd_connect_err(server->hostname, server->conn_id, &server->dstaddr);
--	return -ENOENT;
-+
-+	server->smbd_conn = conn;
-+	cifs_dbg(VFS, "RDMA transport re-established\n");
-+	trace_smb3_smbd_connect_done(server->hostname, server->conn_id, &server->dstaddr);
-+	return 0;
- }
- 
- /* Create a SMBD connection, called by upper layer */
-@@ -302,7 +305,7 @@ static struct smbd_connection *_smbd_get
- 
- 	info = kzalloc_obj(*info);
- 	if (!info)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 	ret = smbdirect_socket_create_kern(net, &sc);
- 	if (ret)
- 		goto socket_init_failed;
-@@ -337,7 +340,7 @@ set_params_failed:
- 	smbdirect_socket_release(sc);
- socket_init_failed:
- 	kfree(info);
--	return NULL;
-+	return ERR_PTR(ret);
- }
- 
- const struct smbdirect_socket_parameters *smbd_get_parameters(struct TCP_Server_Info *server)
-@@ -358,18 +361,25 @@ struct smbd_connection *smbd_get_connect
- {
- 	struct smbd_connection *ret;
- 	const struct smbdirect_socket_parameters *sp;
--	int port = SMBD_PORT;
- 
--try_again:
--	ret = _smbd_get_connection(server, dstaddr, port);
-+	ret = _smbd_get_connection(server, dstaddr, SMBD_PORT);
- 
- 	/* Try SMB_PORT if SMBD_PORT doesn't work */
--	if (!ret && port == SMBD_PORT) {
--		port = SMB_PORT;
--		goto try_again;
-+	if (IS_ERR(ret)) {
-+		struct smbd_connection *ret2;
-+
-+		ret2 = _smbd_get_connection(server, dstaddr, SMB_PORT);
-+		/*
-+		 * SMBD_PORT only allows iWarp devices and SMB_PORT
-+		 * doesn't allow them, the attempt with the wrong
-+		 * device type fails with -ENODEV, so we return
-+		 * the error of the other one.
-+		 */
-+		if (!IS_ERR(ret2) || PTR_ERR(ret) == -ENODEV)
-+			ret = ret2;
- 	}
--	if (!ret)
--		return NULL;
-+	if (IS_ERR(ret))
-+		return ret;
- 
- 	sp = smbdirect_socket_get_current_parameters(ret->socket);
- 
---- a/fs/smb/client/smbdirect.h
-+++ b/fs/smb/client/smbdirect.h
-@@ -57,7 +57,7 @@ void smbd_debug_proc_show(struct TCP_Ser
- #define cifs_rdma_enabled(server)	0
- struct smbd_connection {};
- static inline void *smbd_get_connection(
--	struct TCP_Server_Info *server, struct sockaddr *dstaddr) {return NULL;}
-+	struct TCP_Server_Info *server, struct sockaddr *dstaddr) {return ERR_PTR(-EOPNOTSUPP); }
- static inline int smbd_reconnect(struct TCP_Server_Info *server) {return -1; }
- static inline void smbd_destroy(struct TCP_Server_Info *server) {}
- static inline int smbd_recv(struct smbd_connection *info, struct msghdr *msg) {return -1; }
 
 
