@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440062;
-	b=Q/qsYDz6nNRKeezxKMNtDV6LBOpwe8DeRGv6ifE9ZQjNDib5milOYhlhG4eRTsjQQGTS
-	 7/VUelNKo+oM2arY3FzG3lJ3RpA4VxR6FLFBA+oGlVxHTaL7x8ksx9NCU7hQqID5xAZnB
-	 t0LUkyG3Eq6SLNFHHJD4u3YiF+Sa9GiB+d7dRCo7oJCPFraIrr5S+igGbrq3lOB8IbXA9
-	 lB26/Ygzp6cdiJ/kkmxZF4QbNGPawaoyZhdsHVgB7QNWiNL6jyzxJVmmIMI34PfGw9EzA
-	 H4Ei+xRcS9jfLdi8kQS/7ZClc52bPymOwzz1v2Uv2Os8ssIenRePSKit/fZszFcmYTw==
+	t=1797440064;
+	b=Qbay9fmyvfT6gw7Ws5h3p7mxU6jYgDkJefTeOtXNlCR0302o9lDSHkFdVkF0P3+hK+hB
+	 xOAhe+JrGLeZL/vJxi0Iw4/6RKKO1hdebRGRltnRaAmoSGGvNmDMfi6Db6CRn00kvR0+d
+	 kS5WV0JUAjIcosDnYYhBhikcM5Tckz+DWhPKxucCi/9/nO6LyzoWYxt73c3Yk3KSzd1jz
+	 KXxRFNTH5f0Uw0h+DXaP1xQJjHEb0V+wdcz60kY0ZPZgH5pBIPZxTehonuwflwIPsvfS4
+	 sdBA2BSEVCOFPWBQ0eiQnodOrl0xTCoAJFjZKWFLUBeQKhLudxnV0LntuY9ZGdrEHHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440064;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pefAtMrpR55J+4JmNcXeiEOpV+gLnYd+YGaVm8h73sg=;
-	b=l/i+NDPR7GpGrnsMjxQc0/tCcXDyswntb+YL5luet595J2qvcv2Lrqhf7XkGqxtpixRd
-	 1zWNRGgdsVxbww7t3EqosQ25zb8GMnTMB3R90tVe4Z+XPY6sTzwfukzzPZEoBKp0Q+GW3
-	 +khEElg/4vz/mm5Q3qy31PUeJs69yza0tj6XqXD4SjCMA5jpLd77u1pY+PPVA/y/Wh/vb
-	 q2JrbyJH+FCb9ZTJRbqrImFztq1s24JG2tAqzJDHsfZqKaq4ixIMJ6FSley0BOmZ1w80O
-	 plpVsZdZW7LuSn5MEKUHOWcxbuhfbsThJtWbU6TTBxdfAcIFJ1+ihGkf93KfdawBVyw==
+	bh=xhkO6GNZTvhfNCu8GQuZJj7w1vTduNauvLTdqcDZElk=;
+	b=EPJ4FFQ+hRbim/yh3tVhafWbRvfqe84r7mivkAcPrt/QDJqTkyMpJdM4TlqvfCstp+R4
+	 eoFOF+IOjhB6h6wUbdVSNq6wPGECsi+C22Bk9e0ko/LK1K4Rh/1CiFC2fDrv/eBT0RPjS
+	 VAITeLbCqQ40QrBURQ1unVrr5UhvVIoxDgo7onjwfTKjr0raHZfmEDUha3jdvuVqrF9YT
+	 B49LhVFeHl0RIe76t7AoLyiCk+kBEYKPCTJTeFs/4utz7XAOYJzAMUf7h0xI0OyxTsG1N
+	 +hR4FcEOpbFo5xuYhYQ/yqMKexBHLp+ncBaz5V38sYCY2EZuoLloi9E1VGzroeqCcSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RgRuFzoX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgCUb5Yf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAA5D606A31D;
-	Wed, 16 Dec 2026 16:54:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4752606A33B;
+	Wed, 16 Dec 2026 16:54:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RgRuFzoX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A4A61F00936;
-	Wed, 16 Dec 2026 16:54:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgCUb5Yf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F1A1F01565;
+	Wed, 16 Dec 2026 16:54:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440061;
-	bh=pefAtMrpR55J+4JmNcXeiEOpV+gLnYd+YGaVm8h73sg=;
+	s=korg; t=1797440064;
+	bh=xhkO6GNZTvhfNCu8GQuZJj7w1vTduNauvLTdqcDZElk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RgRuFzoXFRcDyMhGzcWagQ71G58Yz7uJ225MTYzCNIaS67QhCCqoZkz0yEKYASuS6
-	 L7qm9sO5jgbwJsE7q3uWmIv3icp7dvbBgAHmozpWTRjA0HJx4M/lWQWXpGlg/d1Gjl
-	 amqaxikltpNUYudoF/wa0r3dO1Ri+/YA2ZtrIPns=
+	b=fgCUb5YfsF3AD9KELSELFJ2EtZmzPrqHuFwJ8PrAzbbbWbyd7JE4e97bht5n3L1e/
+	 c5QviikGDHll22c1NS78ZVb+3I7M8ZADyNO/2vbeuiOH6SX4TKX50uTM4CMKRxYFiI
+	 kcCnOXI0Ltj4Yf8MXQJZrit190q0G0EpEDkaIyCQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhu Lingshan <lingshan.zhu@amd.com>,
-	Felix Kuehling <felix.kuehling@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 918/986] amdkfd: mark the first kfd_process as the primary one
-Date: Wed, 16 Dec 2026 15:52:57 +0100
-Message-ID: <20261216145350.981251840@linuxfoundation.org>
+Subject: [PATCH 6.18 883/986] ARM: dts: samsung: exynos4210-trats: fix BCM4330 Bluetooth GPIOs
+Date: Wed, 16 Dec 2026 15:52:22 +0100
+Message-ID: <20261216145350.122601460@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,101 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhu Lingshan <lingshan.zhu@amd.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit 3272cd887f2bc27825a6c053ca174dbb6eabc636 ]
+[ Upstream commit a6b33da67ef16a4bdf359d4e76870b1ba1a1360a ]
 
-The first kfd_process is created through open(),
-this commit marks it as the primary kfd_process
-by assigning a primary id for its context_id.
+According to the board schematic, BT_REG_ON (BT_EN) line of the BCM4330
+WLAN/BT combo chip is connected to GPL0[4], while GPL1[0] is connected
+to BT_RST (BT_nRST). The Bluetooth node however used GPL1[0] as
+shutdown-gpios and left the real BT_REG_ON line undriven, so it was kept
+low by the default SoC pull-down.
 
-Only the primary process should register the mmu_notifier.
+This worked only by accident: the internal regulators of the BCM4330 are
+enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
+was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
+toggling GPL1[0] only released it from reset. Once 'cap-power-off-card'
+was added to the SDIO node, the MMC core started to power off the WLAN
+part (asserting WL_REG_ON low) whenever it was idle, what cut off the
+Bluetooth power as well and resulted in HCI command timeouts:
 
-Signed-off-by: Zhu Lingshan <lingshan.zhu@amd.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-Stable-dep-of: 389ce3e5088d ("drm/amdkfd: fix use-after-free in create_process() error path")
+  Bluetooth: hci0: Opcode 0x0c03 failed: -110
+
+Fix this by using GPL0[4] as shutdown-gpios and describing GPL1[0] as
+active-low reset-gpios, together with the respective pin configuration.
+
+Fixes: 132e900a47b8 ("ARM: dts: exynos: Enable Bluetooth support for Trats board")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261102125811.3111427-1-m.szyprowski@samsung.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |    5 +++++
- drivers/gpu/drm/amd/amdkfd/kfd_process.c |   20 ++++++++++++--------
- 2 files changed, 17 insertions(+), 8 deletions(-)
+Depends on <20261215160659.163459-1-sashal@kernel.org>
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1031,9 +1031,14 @@ struct kfd_process {
+ arch/arm/boot/dts/samsung/exynos4210-trats.dts |   11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+--- a/arch/arm/boot/dts/samsung/exynos4210-trats.dts
++++ b/arch/arm/boot/dts/samsung/exynos4210-trats.dts
+@@ -469,6 +469,12 @@
  
- 	/* if gpu page fault sent to KFD */
- 	bool gpu_page_fault;
+ &pinctrl_1 {
+ 	bt_shutdown: bt-shutdown-pins {
++		samsung,pins = "gpl0-4";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++	};
 +
-+	/*kfd context id */
-+	u16 context_id;
- };
++	bt_reset: bt-reset-pins {
+ 		samsung,pins = "gpl1-0";
+ 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
+ 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
+@@ -548,9 +554,10 @@
  
- #define KFD_PROCESS_TABLE_SIZE 8 /* bits: 256 entries */
-+#define KFD_CONTEXT_ID_PRIMARY	0xFFFF
-+
- extern DECLARE_HASHTABLE(kfd_processes_table, KFD_PROCESS_TABLE_SIZE);
- extern struct srcu_struct kfd_processes_srcu;
+ 		max-speed = <3000000>;
  
---- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -68,7 +68,7 @@ static struct workqueue_struct *kfd_rest
- static struct kfd_process *find_process(const struct task_struct *thread,
- 					bool ref);
- static void kfd_process_ref_release(struct kref *ref);
--static struct kfd_process *create_process(const struct task_struct *thread);
-+static struct kfd_process *create_process(const struct task_struct *thread, bool primary);
- 
- static void evict_process_worker(struct work_struct *work);
- static void restore_process_worker(struct work_struct *work);
-@@ -867,7 +867,7 @@ struct kfd_process *kfd_create_process(s
- 	if (process) {
- 		pr_debug("Process already found\n");
- 	} else {
--		process = create_process(thread);
-+		process = create_process(thread, true);
- 		if (IS_ERR(process))
- 			goto out;
- 
-@@ -1514,7 +1514,7 @@ void kfd_process_set_trap_debug_flag(str
-  * On return the kfd_process is fully operational and will be freed when the
-  * mm is released
-  */
--static struct kfd_process *create_process(const struct task_struct *thread)
-+static struct kfd_process *create_process(const struct task_struct *thread, bool primary)
- {
- 	struct kfd_process *process;
- 	struct mmu_notifier *mn;
-@@ -1530,6 +1530,7 @@ static struct kfd_process *create_proces
- 	process->lead_thread = thread->group_leader;
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
-+
- 	INIT_DELAYED_WORK(&process->eviction_work, evict_process_worker);
- 	INIT_DELAYED_WORK(&process->restore_work, restore_process_worker);
- 	process->last_restore_timestamp = get_jiffies_64();
-@@ -1573,12 +1574,15 @@ static struct kfd_process *create_proces
- 	 * After this point, mmu_notifier_put will trigger the cleanup by
- 	 * dropping the last process reference in the free_notifier.
- 	 */
--	mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
--	if (IS_ERR(mn)) {
--		err = PTR_ERR(mn);
--		goto err_register_notifier;
-+	if (primary) {
-+		process->context_id = KFD_CONTEXT_ID_PRIMARY;
-+		mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
-+		if (IS_ERR(mn)) {
-+			err = PTR_ERR(mn);
-+			goto err_register_notifier;
-+		}
-+		BUG_ON(mn != &process->mmu_notifier);
- 	}
--	BUG_ON(mn != &process->mmu_notifier);
- 
- 	kfd_unref_process(process);
- 	get_task_struct(process->lead_thread);
+-		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
++		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
+ 		pinctrl-names = "default";
+-		shutdown-gpios = <&gpl1 0 GPIO_ACTIVE_HIGH>;
++		shutdown-gpios = <&gpl0 4 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&gpl1 0 GPIO_ACTIVE_LOW>;
+ 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
+ 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
+ 	};
 
 
