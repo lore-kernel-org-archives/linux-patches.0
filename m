@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440505;
-	b=Xav59gFq1PVkcJbMuIPF2wck6+Rdn4eNkygzMGk2c/AXO4Ko1ysjXeddX190VYr4CCRl
-	 BPFgNswl/SKv8rqnWwfnMETmMUXYrXvTviG2OTALhvGcD6ZQ7uD0Lm/Pnec6u7lpWX8Wo
-	 zZlTcvC8gt0KKGvgjP63RB30DsQ9+J/Pzi7KQ/5b/zGHy/kUmDFyPREAUgFDVzElZxBcO
-	 /zuaL98mTYhBDOLOvXPYhR5yqJROvxYohUqErcUi2bjoid/q+qjMthtqeVYX54zo9r42Z
-	 sUYuK4FQJWB/egVDnJAf1hrrytLstZFJ+Z93o8n3yvO5ToDO32+lO9zCqrO+BMYL4Jg==
+	t=1797440507;
+	b=N0HV5cpIsjdCblSv9KY/fk1QW2JtNbC6/EO9zl4Y/7QZ7ICuimg+/Rib7/DpHqLfm4QA
+	 +yAx0f5ViF+fxNg0uwBXWhU59CC4d/Ymc53Y7VQSFCuXZvmmhwcXYLyVNSZbiTUgF0Zu+
+	 uPZudXg9qYYXOSTwlj6j4J0+WjTwclNJt7N3MS6FGiEJJY+CPHbDousRn7y5FA+we3jKd
+	 trpViSeevLGujf7+SexVx11yRu4nV1C0qgZJIXGODZlFGugv4rETPxMDYAVygCXTQS5tb
+	 pq6lLupdlGETecGdHtCUgX6uInaoWLi1zt2E33LuER74KlthuZaIAWApO8eLXfpyssQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l2ynnoRUYZgJ9LLzwC4zSPE2vRVosecDx8i6d60kZ/M=;
-	b=oZyYeG9gJm8KfTLJhMy7h8nmpaIiPNkmxtUYy2gbxB5NjfLfSzRpW6lnSNNXl0vJ12LH
-	 FqsHQJ7gMMqWgPmwbOeSlIL8G49fsc1wB3Uodo+8k8N4u4RnT4OLdXOQvJTBdeQP+7PkX
-	 mV353YFOGdxSIA8ovfgbejrajDmxbaB0cm1l8/HlEJbzlRmbiP9OTWuDr2mAwfGLi3YrM
-	 SFqwDXyHF3rB23JZo30dqt6mpnRp4kym0rfpHKckMKVLKs0rjuaNpM6roSRrS/IUh0e/c
-	 n6fmXEvFkpiV1n0zas+v6BnO6V3gvy5gAxn3S4v7gRGL68Piqt57bNtEvFn2RZdOMWg==
+	bh=pZzeA6GxI5tOXTl8Xhv9ob6Dp1mzHif3nmgH/h0AM3Y=;
+	b=Np3jU0vDk8KSAmSCMbvcuwmJVqUhks+e8LG1Ky2maTVlbsvaAoB3NrZkvq4ae7InmQYG
+	 nZJkvPjvqc8Uiw/y+EXe5tdhIJzMyv2Gw148vOI4jpn8apM8NBqBEMPzVXkIdjwodEmYP
+	 IDt7Oyuut79OA4L4qLVSImdyEazI0XuxxHOZDbRp9jmwJagolgaL0VxBsBSWArteFyfik
+	 o32seelfk/wpXuhwSk3iMJzSG9EmVfxBN93TBqGG79Pk48GXOXWXOabcXTRlpP3TK2+0I
+	 8aR/Djl5O2VRK+cnIFyKkBiyI9eaZ4EvIVPkHB7+rOvD3XiN+zDqFrLj9w70ComaQcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VgTOgzip;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FoFzR6r4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B649606A32C;
-	Wed, 16 Dec 2026 17:01:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB32A606A327;
+	Wed, 16 Dec 2026 17:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VgTOgzip
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484581F01565;
-	Wed, 16 Dec 2026 17:01:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FoFzR6r4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ABA11F01565;
+	Wed, 16 Dec 2026 17:01:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440504;
-	bh=l2ynnoRUYZgJ9LLzwC4zSPE2vRVosecDx8i6d60kZ/M=;
+	s=korg; t=1797440507;
+	bh=pZzeA6GxI5tOXTl8Xhv9ob6Dp1mzHif3nmgH/h0AM3Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VgTOgzipPpuBTMn9JjiZ9K9uxNT+GhDwz+W4twJL/k+Ko2tBmvQWvWIoSg0a5ILsa
-	 UXjaNL59uneQCvleCAzbTQlHERhS8JJZCTxZOsw8CjEVVSIkQ46zndH1vafnwxzo9G
-	 ArDuR4YV6Bu3moCG170ntb1/1rI9CWY5YHueBF4o=
+	b=FoFzR6r4ZnnOi9+8KXaSx/Bb9rJ9QVyAgIMHoEOqpiSE1K4NdvcrJIfLznqcfllfR
+	 yUGhrJjlvg8koQQiDSTcAVhpFxGTBD9vc2hd5AoEbb0HuvvJb5+BOfve6ZiqmA1LfS
+	 Cql1k/LyHbwnU2k0sAOridj5cBl2Q6KPr0hYhUhA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Sumit Garg <sumit.garg@oss.qualcomm.com>,
-	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
+	MD Danish Anwar <danishanwar@ti.com>,
+	Siddharth Vadapalli <s-vadapalli@ti.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 091/747] tee: optee: allocate a bitmap for all valid notification keys
-Date: Wed, 16 Dec 2026 15:42:41 +0100
-Message-ID: <20261216145308.133194594@linuxfoundation.org>
+Subject: [PATCH 6.12 092/747] arm64: dts: ti: k3-j722s-evm: Fix USB2.0_MUX_SEL hog polarity for Type-C
+Date: Wed, 16 Dec 2026 15:42:42 +0100
+Message-ID: <20261216145308.160793549@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,39 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+From: MD Danish Anwar <danishanwar@ti.com>
 
-[ Upstream commit a06ba9d002b09160f99b19996ea244726765811a ]
+[ Upstream commit 566085204d669ed4bd0d8d230b10f94f963e2481 ]
 
-Notification keys are checked against an inclusive maximum, but
-optee_notif_init() passes that maximum to bitmap_zalloc() as the number of
-bits. The bitmap is therefore one bit short. When the maximum key is a
-multiple of BITS_PER_LONG, accessing that key reads or writes beyond the
-allocated bitmap. Word rounding masks the problem.
+According to the "USB Type-C Mux" section of the J722S EVM Schematic
+within the Evaluation Module Design Files package [0], the Type-C
+connector is connected to USB0 when USB2.0_MUX_SEL, Pin P05 of GPIO
+Expander 1 (I2C0/0x23), is low.
 
-Allocate max_key + 1 bits so that the highest valid key has storage.
+Commit 65ba2a6e77e9 ("arm64: dts: ti: k3-j722s-evm: Fix USB gpio-hog
+level for Type-C") changed the p05-hog from output-high to output-low
+while keeping GPIO_ACTIVE_LOW. As the polarity flag is applied before the
+level, output-low with GPIO_ACTIVE_LOW drives the pin physically high.
+USB0 then does not work on the Type-C port: with the gadget bound, the UDC
+stays "not attached" and the host sees no device.
 
-Fixes: 787c80cc7b22 ("optee: separate notification functions")
-Signed-off-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
+Use GPIO_ACTIVE_HIGH with output-low, so that P05 is driven physically
+low as the schematic requires to select Type-C, and the devicetree reads
+the same as the schematic.
+
+[0]: https://www.ti.com/lit/zip/sprr495
+
+Fixes: 65ba2a6e77e9 ("arm64: dts: ti: k3-j722s-evm: Fix USB gpio-hog level for Type-C")
+Signed-off-by: MD Danish Anwar <danishanwar@ti.com>
+Reviewed-by: Siddharth Vadapalli <s-vadapalli@ti.com>
+Link: https://patch.msgid.link/20261120122303.38795-1-danishanwar@ti.com
+Signed-off-by: Vignesh Raghavendra <vigneshr@ti.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tee/optee/notif.c | 2 +-
+ arch/arm64/boot/dts/ti/k3-j722s-evm.dts | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/tee/optee/notif.c b/drivers/tee/optee/notif.c
-index 1970880c796ff..9bc31e0d747fd 100644
---- a/drivers/tee/optee/notif.c
-+++ b/drivers/tee/optee/notif.c
-@@ -115,7 +115,7 @@ int optee_notif_init(struct optee *optee, u_int max_key)
- {
- 	spin_lock_init(&optee->notif.lock);
- 	INIT_LIST_HEAD(&optee->notif.db);
--	optee->notif.bitmap = bitmap_zalloc(max_key, GFP_KERNEL);
-+	optee->notif.bitmap = bitmap_zalloc(max_key + 1, GFP_KERNEL);
- 	if (!optee->notif.bitmap)
- 		return -ENOMEM;
+diff --git a/arch/arm64/boot/dts/ti/k3-j722s-evm.dts b/arch/arm64/boot/dts/ti/k3-j722s-evm.dts
+index 8286ce75a5744..a38bec79c6fcf 100644
+--- a/arch/arm64/boot/dts/ti/k3-j722s-evm.dts
++++ b/arch/arm64/boot/dts/ti/k3-j722s-evm.dts
+@@ -603,7 +603,7 @@ exp1: gpio@23 {
+ 		p05-hog {
+ 			/* P05 - USB2.0_MUX_SEL */
+ 			gpio-hog;
+-			gpios = <5 GPIO_ACTIVE_LOW>;
++			gpios = <5 GPIO_ACTIVE_HIGH>;
+ 			output-low;
+ 		};
  
 -- 
 2.53.0
