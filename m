@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438739;
-	b=eobZ8LtyBIPjoeVaxsJpKYH0jbzJsWdbwLDfek3530rl8f42gwh7UKumzUmUH/rIZ9FT
-	 nkRqtG5s5kLKtlgpaALo2NqCWw2wFAjKyJwzY5yfAGjCKl4vntM2AxG7s7sKTRfmcbeBP
-	 zGxRAOtqIx2bWMXV/Dk+JvFTBc4jWsEaNGBJJQzX8743wev7wnjvzQkEU63Aze5qYaz9Z
-	 JLNaQxInEUWx8tsGlwBtxcX2TWQxfMhyr8vkka55dfwPy35IEgwZl8WD5jBjhD6mPHE8B
-	 9DRRn/zc0/kH35EV6YRkeu9sGWpT5u9fOgJzLtb71fKzS5qpq4BBIchEz0sKWQ0Crig==
+	t=1797438742;
+	b=b44kxZ1GXxTyoT0MMsErC3IHVtSl+RJTNLS/glfcawKImgHozgLROr9TIRS6EzqSE8rw
+	 rMMlMUYKa8AIod3YXl/w4uPz9SG44CgRk6VDPVeLeUOK+qqXpP7S8qgg5MyAxh4K3UFeh
+	 tC19V3SwXLxo9HPsB2nlbDRww3tTn25EBzwK3wH5IBFCpMIfs/Sxu0XLf6VL3EPE+/83g
+	 1Vhr/qd3zKV5IT6EdUNK57EkP0b0J00f9eiHSP0DGiUFrEo+zFylCPGLfjc+rJl8kqbq8
+	 qYxUzpRLNuzc+xEOHKRcUzpIBACTbp0jp93U8LkojwRUxK8701rK9I2HY9sgdXI91rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438739;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438742;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=scCDNpjMMnLXQqxwsyQsh7bjmrtJQYo9H2AyZq+CXhM=;
-	b=RAOL58DKTr+lsDGylXoYM4FcNqk+wHDBIq7TJwG8J2Hy4JqWu/ZBziL8EcZlkITcwyKK
-	 4OshH+aO9dp1vI2RveByv0r2O5RKYhDrY7pOyDoR3Xo2Vfheevzo8pE8WnSYW5ZoBZxYT
-	 0DXzLPOjRsQidkekLYKkEog7NWowSEVUHU49dZwRGZSS1vmbehHO5IZ7HCSgIS7oT5v1n
-	 sriVzLVVJMlArRLsJn+av909ACV8N5ryk/M9ZtjOz2kHs0JeZZLsyWLzseKjr4XrsA27G
-	 ny2eTkvfeln11mdizbjIfcWyWpv6nY9M1GrAebXhpEUn3IdtlyhMYWV0YEcBl1kJQDQ==
+	bh=g2IJ7/xHjPwWPR++I29rf+g/ApekWPD+UC6BLOCvjGA=;
+	b=fKTxQ0u3u7qROfDwYsuxE6IUPCHe0K2+nNRVhbLFcjKrOiESOuMogNaWsTFo/6L094ES
+	 jFezv49ftXI0e94rDVg4QVNmhSYi3ZbFxWjYnj93YpmTsHfmILlwNKtPIUy95LzI1B08/
+	 WjaI7nZWiwMnIDzQqXKu2pnYiR09NdAnct13clnffp4gGzuh27aQYaEeGwCIxJwGrnG96
+	 vJQLBazWihwcyXom2zWy/ScbcxTZ03ThEFygbEoi1WgTk5Qs94IvtwMpKZ+7Yunla8nvY
+	 TnzCQJNmoJGNYSXqlMr2LAg4xEE+3vMl21RzqvL7s2UFnqtbrL5F+H2KsqT8+pmWcEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BsLt3B7w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XLZaeuzS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3CC5606A31D;
-	Wed, 16 Dec 2026 16:32:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6958E606A31D;
+	Wed, 16 Dec 2026 16:32:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BsLt3B7w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043C91F01562;
-	Wed, 16 Dec 2026 16:32:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XLZaeuzS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE18F1F00936;
+	Wed, 16 Dec 2026 16:32:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438739;
-	bh=scCDNpjMMnLXQqxwsyQsh7bjmrtJQYo9H2AyZq+CXhM=;
+	s=korg; t=1797438742;
+	bh=g2IJ7/xHjPwWPR++I29rf+g/ApekWPD+UC6BLOCvjGA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BsLt3B7wySiQQfSd5j1SU4zqPKZiGmHeK1Ti1Y6jxKTQWKlzULZfQ0kCpEezHuxGp
-	 AUvdHp82tUJvMhVop7OdJc7TsgwjrK3C8tgspT7iawJUoZFJFDP9z4sH814EF77tjW
-	 EZKQLwXm8ScLyMBXM19UQW0gOQjEvqY9rQ6xdIi4=
+	b=XLZaeuzSM4sgTSE4N35txHe/j/gWrS/q6PAERF1wEApjHw6/zv26TjgQOaghBe90R
+	 4mC0eG7xXKGVgAcZP2vFzMWbJVRxK2Ver2bv6D3szj1ila39uLS4mU0MEcOwc4gjpf
+	 l4hXeUMFSupMfhP97aWnRcg0zwkau7GDTG6BMfNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Subject: [PATCH 6.18 450/986] wifi: iwlwifi: mvm: fix VHT NSS reporting on pre-MQ devices
-Date: Wed, 16 Dec 2026 15:45:09 +0100
-Message-ID: <20261216145339.881484977@linuxfoundation.org>
+	Markus Haberlander <markus.haberlander@rosenberger.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.18 451/986] hwmon: (cgbc-hwmon) Add module alias
+Date: Wed, 16 Dec 2026 15:45:10 +0100
+Message-ID: <20261216145339.904183004@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,61 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Markus Haberlander <markus.haberlander@rosenberger.com>
 
-commit f77034f1f5b11fa4b2312d21668655fc8bb54145 upstream.
+commit 9c0710316e503275ca4ceb67d1cbfe2d1924f1e8 upstream.
 
-iwl_mvm_rx_rx_mpdu() and iwl_mvm_rx_handle_tcm() parse the rate_n_flags
-they get from struct iwl_rx_phy_info, which is in the version 1 format.
-There, the number of spatial streams minus one is encoded in bits 4-5,
-i.e. RATE_VHT_MCS_NSS_MSK, but both of them used RATE_MCS_NSS_MSK.
+The board controller's core driver adds the hwmon cell as platform
+device "cgbc-hwmon", but the driver declares no matching module alias.
+Built as a module, it is therefore not loaded automatically, unlike the
+GPIO, I2C and backlight drivers, and the sensors stay missing until it
+is loaded by hand.
 
-This used to work by accident: RATE_MCS_NSS_MSK was BIT(4), which
-overlaps the low bit of the version 1 field, and that is enough for our
-2x2 devices. Since the version 3 rate format was introduced,
-RATE_MCS_NSS_MSK is BIT(5), which is always 0 in a version 1 rate, so
-every received VHT frame is now reported as single stream.
+Tested on a conga-PA7: with the alias, the driver loads at boot.
 
-On an 8260 this shows up as half the actual rate being reported:
+The patch and this changelog were drafted with the help of Claude
+Opus 5.5 and reviewed and tested by me.
 
-	rx bitrate: 390.0 MBit/s VHT-MCS 8 80MHz short GI VHT-NSS 1
-
-instead of 780.0 MBit/s with VHT-NSS 2.
-
-Devices using the multi-queue RX path are not affected, they convert the
-rate to the version 3 format before parsing it.
-
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221685
+Fixes: 08ebc9def79f ("hwmon: Add Congatec Board Controller monitoring driver")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Reviewed-by: Johannes Berg <johannes.berg@intel.com>
-Link: https://patch.msgid.link/20260930122439.67a780de1fc6.Ia9429e120ea269c781a36d5fa2fe601c7deb1a39@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Signed-off-by: Markus Haberlander <markus.haberlander@rosenberger.com>
+Link: https://patch.msgid.link/20261123-cgbc-hwmon-alias-v1-1-3054681f984a@rosenberger.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/rx.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hwmon/cgbc-hwmon.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
-@@ -257,7 +257,7 @@ static void iwl_mvm_rx_handle_tcm(struct
- 				ARRAY_SIZE(thresh_tpt)))
- 			return;
- 		thr = thresh_tpt[rate_n_flags & RATE_VHT_MCS_RATE_CODE_MSK];
--		thr *= 1 + FIELD_GET(RATE_MCS_NSS_MSK, rate_n_flags);
-+		thr *= 1 + FIELD_GET(RATE_VHT_MCS_NSS_MSK, rate_n_flags);
- 	}
- 
- 	thr <<= ((rate_n_flags & RATE_MCS_CHAN_WIDTH_MSK_V1) >>
-@@ -502,7 +502,7 @@ void iwl_mvm_rx_rx_mpdu(struct iwl_mvm *
- 		u8 stbc = (rate_n_flags & RATE_MCS_STBC_MSK) >>
- 				RATE_MCS_STBC_POS;
- 		rx_status->nss =
--			FIELD_GET(RATE_MCS_NSS_MSK, rate_n_flags) + 1;
-+			FIELD_GET(RATE_VHT_MCS_NSS_MSK, rate_n_flags) + 1;
- 		rx_status->rate_idx = rate_n_flags & RATE_VHT_MCS_RATE_CODE_MSK;
- 		rx_status->encoding = RX_ENC_VHT;
- 		rx_status->enc_flags |= stbc << RX_ENC_FLAG_STBC_SHIFT;
+--- a/drivers/hwmon/cgbc-hwmon.c
++++ b/drivers/hwmon/cgbc-hwmon.c
+@@ -336,3 +336,4 @@ module_platform_driver(cgbc_hwmon_driver
+ MODULE_AUTHOR("Thomas Richard <thomas.richard@bootlin.com>");
+ MODULE_DESCRIPTION("Congatec Board Controller Hardware Monitoring Driver");
+ MODULE_LICENSE("GPL");
++MODULE_ALIAS("platform:cgbc-hwmon");
 
 
