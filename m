@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436148;
-	b=ifPjmSzC6pg0RvygDFWiaoXOqZAk6OPG9gTVPdzOIuVNCGByiC8KPrMGsN4na7C7EtS5
-	 uD1/q/ha0L2iKEXYutPiK3OaG2yFM72UzqKTZjYhoVQNCGSFz/5hTGqNBVK7O5+aFaq+h
-	 b79+YDqeuRV1FfZOPQxuFpkx9J+lRAkuaSdZoRfzUTJZKRZ8I43QOIgZsXsAYFUqhdto8
-	 vtpBHn5VyNMV5SIvRB7xJ6vJymT9qouaARTI1gakhfHZLWJjNjL7yQPM8uazowtk0vgjK
-	 Ro92P5v6CDtP3ubieBdq9cgPkS3dwUGyCXYG+110VxiF0Z2eZI4Whv3i87hwdgPWLjA==
+	t=1797436151;
+	b=C4t1zNxTrVKEHkhNtI4b9SC72j2kmH0ubJTGzQNn1MW0iwxNW7lWBLM8A+bN3fthd3eX
+	 S9x9zu9t9c7ZousUOpaDnie2CZbk0Jq0Uq+XVRa/ciFyAVaTK530Lz/JUeYF2EcuaZPXG
+	 TB8oVdRa2/tBK2iUsULhz3FHVLh4dh0Pm+NT/JxyXfUlxyrc++e0VC+dbRVQHUYVNU/if
+	 8ZLL3Uj8i3yMAlvLJanI8Cpx2XVeO1ck4ezaVi0e30bACDU7L/KJW5KBsw/SPhMIQyiOO
+	 o7FVHyQM7XDfIzF652J7/6CXG6iBXs6He6+Bzn+q7V2PtI4mwTSsXQXF7aQ3Mh0l5MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436148;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436151;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=gGg9YkaTfOUJ62pDW6nlBWkXOZktzPTG8zvLeyOZI1s=;
-	b=vVPtDEIEGQM5wkIeULXJOSOxAmKtIQt7GIFimzIEKSYfuBb0xxni5Fs3I7Ue75tzu099
-	 flUqhEI8cr88c1hQmkx/fbo6z2U6Z2FHdJ0MyiKSWtpTr3iq76WNx7zXHKSjHGSDBNvBa
-	 nhV3cbnfD1lWifw1dnRfIL/6nblNbkVjgnRn4k/1da2WNaItlt8hIArHTk601WCA5BqRe
-	 kBg9cmUZMCk0sLrUU5I5I5+bXIEcKJFX6BnrXR7miZ8NBNsWazT1nF7Qz/sB403zd1D6K
-	 Ryb4RIVApHGpwvN3d9SOO6lDkQErWQibMG4+GJ9HDPqvZMbDhlcXDnxyhFSf1O8PowQ==
+	bh=esZnHRWax8KaOS9fJZWckHyevL9e+vIBgCo732YxbVA=;
+	b=eOkWe8/GHb780knY2e12TOfGLOGzMBUDg4dQ98PIvGI0bz/qX40+3cXzICFv9wvk+q5q
+	 ymZf0XSvJDVISX+dplOiHvVmCD/UagLKbMCPZLqMIMLFxjQYGnlUqTjENOUHZGhFTh/Df
+	 BcouxyAvZC1CWbNzxdQM/DXtAGVC+gWVWXpMqD1drM/pn9OyG0T562Vp+kRlWHZDRGEXI
+	 5oaNApsaOXTeRYSDN3sAEFPHcp8ygp4ZdzL7/vajiXjjPvCBHbM8YZ8ykZfVzElQmFULd
+	 U+tV4FU7giDjWl5qZSQj04gdtDlwO0qaeC+k2fhUhauYgb4hf+TvtD7sXdBf/mat+RA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IBFqMhK6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FO0pvHJr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2A7606A68D;
-	Wed, 16 Dec 2026 15:49:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33495606A320;
+	Wed, 16 Dec 2026 15:49:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IBFqMhK6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C41A41F00936;
-	Wed, 16 Dec 2026 15:49:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FO0pvHJr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E7F1F00936;
+	Wed, 16 Dec 2026 15:49:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436148;
-	bh=gGg9YkaTfOUJ62pDW6nlBWkXOZktzPTG8zvLeyOZI1s=;
+	s=korg; t=1797436151;
+	bh=esZnHRWax8KaOS9fJZWckHyevL9e+vIBgCo732YxbVA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IBFqMhK6hwwRm9j0ejE9k9YiS6TxIr9rd06rGeChQiOXyMlhRVsFseb/Pamp0MLJu
-	 ga2fT2OhbL/WcITWaXnAEHED6bQpqN2Kqg7knrjPOVIyf7LtEwsVB7MC2RMJw5R+38
-	 0LLrpp5muAKwrfrfWrysSbWVgr29qVzw37wydLm0=
+	b=FO0pvHJrcpDd9M4UumN5A+Mn8/OXxHauxxIKBkUK/dYPKu59Ixk6B/RWhxktqFc1N
+	 5HtTDhJQChSJlKiA2YlIJGcRNu2UZYJdj5tqcBEQ7/pTKif4kuqUx8gcJPjV85+V4t
+	 D048qrF468gKhJC6QJQH+AoVJ/BHWgk8IMb3K4xg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qihang <q.h.hack.winter@gmail.com>,
+	Li Wang <liwang@kylinos.cn>,
 	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 7.3 0953/1124] virtiofs: fix lost wakeup on a full virtqueue
-Date: Wed, 16 Dec 2026 15:51:34 +0100
-Message-ID: <20261216145406.686307953@linuxfoundation.org>
+Subject: [PATCH 7.3 0954/1124] virtiofs: fix potential unmount or device removal hang due to stuck FORGETs
+Date: Wed, 16 Dec 2026 15:51:35 +0100
+Message-ID: <20261216145406.711246470@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,116 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qihang <q.h.hack.winter@gmail.com>
+From: Li Wang <liwang@kylinos.cn>
 
-commit fc4ad17583311d0d2ff2941790724813a83e75c6 upstream.
+commit 74dc246d03885123395dd253c27841b5be10d09d upstream.
 
-virtio_fs_enqueue_req() drops fsvq->lock when virtqueue_add_sgs() fails
-with -ENOSPC, and the caller requeues the request in a second critical
-section.  Completion processing can run in between: it reaps a
-completion, finds queued_reqs empty, and does not schedule dispatch.  If
-the queue then goes idle, the request can remain on queued_reqs and keep
-in_flight above zero.  A subsequent virtio_fs_drain_queue() can wait
-indefinitely.
+virtqueue_add_outbuf() returns -ENOSPC when the virtqueue is full.  On
+this path it can also return -ENOMEM, when a split-ring DMA mapping
+fails, or -EIO, when the virtqueue is broken or a packed-ring mapping
+fails.  send_forget_request() turns only -ENOSPC into 1, so
+virtio_fs_hiprio_dispatch_work() stops and waits for a completion.  Any
+other error frees that FORGET and drops its in_flight count, then
+returns the negative errno.  The worker treats every non-zero return as
+a reason to stop, so the rest of queued_reqs is left unexamined.
 
-On -ENOSPC, add the request to queued_reqs before releasing fsvq->lock,
-as send_forget_request() does.  This prevents
-virtio_fs_requests_done_work() from checking queued_reqs between the
-failed submission and the insertion.  Both callers can then return
-immediately on -ENOSPC.
+hiprio dispatch_work is scheduled only from
+virtio_fs_hiprio_done_work(), which runs from that virtqueue interrupt.
+Once no descriptor is outstanding, the device raises no interrupt and
+nothing walks the list.  virtio_fs_send_forget() submits a new FORGET
+directly and does not schedule the worker.  The queued entries are
+reached again only if that new FORGET is placed on the virtqueue and
+the device completes it.  A new FORGET that itself gets -ENOSPC,
+-ENOMEM or -EIO does not schedule dispatch_work.
 
-Free req->argbuf before adding the request to queued_reqs.  Once
-fsvq->lock is released, the dispatch worker may already have taken the
-request, so the -ENOSPC return path must skip any further access to req.
+-EIO stays -EIO for every later add.  New FORGETs never enter the ring,
+so they never produce the completion that would run the worker.
+Entries already queued still hold in_flight.  virtio_fs_drain_queue()
+waits for in_flight to reach zero before it flushes dispatch_work, and
+unmount or device removal hangs.  -ENOMEM can succeed on a later
+attempt, but with an empty ring the same entries wait until some later
+FORGET both enters the ring and completes.  Each such completion
+retries only the head of the list and stops again when that head fails.
 
-Count the request in in_flight on its first submission.  A retry keeps
-the existing count.
+After the FORGET is dropped, return 0 so this same worker invocation
+continues with the rest of queued_reqs.  A full queue still returns 1.
 
-Fixes: 106e4df1206b ("virtio-fs: improved request latencies when Virtio queue is full")
-Cc: stable@vger.kernel.org # 6.11+
-Link: https://lore.kernel.org/all/sashiko-outbox-204365@kernel.org/
-Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
+Cc: stable@vger.kernel.org
+Signed-off-by: Li Wang <liwang@kylinos.cn>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/virtio_fs.c |   37 ++++++++++++++++++++++++-------------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+ fs/fuse/virtio_fs.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
 --- a/fs/fuse/virtio_fs.c
 +++ b/fs/fuse/virtio_fs.c
-@@ -596,12 +596,8 @@ static void virtio_fs_request_dispatch_w
- 		ret = virtio_fs_enqueue_req(fsvq, req, true, GFP_KERNEL);
- 		memalloc_nofs_restore(flags);
- 		if (ret < 0) {
--			if (ret == -ENOSPC) {
--				spin_lock(&fsvq->lock);
--				list_add_tail(&req->list, &fsvq->queued_reqs);
--				spin_unlock(&fsvq->lock);
-+			if (ret == -ENOSPC)
- 				return;
--			}
- 			req->out.h.error = ret;
- 			spin_lock(&fsvq->lock);
- 			dec_in_flight_req(fsvq);
-@@ -1430,7 +1426,11 @@ static unsigned int sg_init_fuse_args(st
- 	return total_sgs;
- }
- 
--/* Add a request to a virtqueue and kick the device */
-+/*
-+ * Add a request to a virtqueue and kick the device.  If the virtqueue is
-+ * full, queue the request on fsvq->queued_reqs for the dispatch worker and
-+ * return -ENOSPC; the caller must not queue it a second time.
-+ */
- static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
- 				 struct fuse_req *req, bool in_flight,
- 				 gfp_t gfp)
-@@ -1500,6 +1500,20 @@ static int virtio_fs_enqueue_req(struct
- 	vq = fsvq->vq;
- 	ret = virtqueue_add_sgs(vq, sgs, out_sgs, in_sgs, req, GFP_ATOMIC);
- 	if (ret < 0) {
-+		if (ret == -ENOSPC) {
-+			/*
-+			 * Queue the request before dropping fsvq->lock, so
-+			 * virtio_fs_requests_done_work() cannot check
-+			 * queued_reqs between the failed add and the
-+			 * insertion.  Release argbuf first, as dispatch may
-+			 * retry the request as soon as the lock is dropped.
-+			 */
-+			kfree(req->argbuf);
-+			req->argbuf = NULL;
-+			list_add_tail(&req->list, &fsvq->queued_reqs);
-+			if (!in_flight)
-+				inc_in_flight_req(fsvq);
-+		}
- 		spin_unlock(&fsvq->lock);
+@@ -651,6 +651,8 @@ static int send_forget_request(struct vi
+ 			kfree(forget);
+ 			if (in_flight)
+ 				dec_in_flight_req(fsvq);
++			/* Dropped.  Let the worker keep going. */
++			ret = 0;
+ 		}
  		goto out;
  	}
-@@ -1524,7 +1538,8 @@ static int virtio_fs_enqueue_req(struct
- 		virtqueue_notify(vq);
- 
- out:
--	if (ret < 0 && req->argbuf) {
-+	/* On -ENOSPC, dispatch may already have taken req. */
-+	if (ret < 0 && ret != -ENOSPC && req->argbuf) {
- 		kfree(req->argbuf);
- 		req->argbuf = NULL;
- 	}
-@@ -1561,13 +1576,9 @@ static void virtio_fs_send_req(struct fu
- 	if (ret < 0) {
- 		if (ret == -ENOSPC) {
- 			/*
--			 * Virtqueue full. Retry submission from worker
--			 * context as we might be holding fc->chan->bg_lock.
-+			 * Retry from worker context: we might be holding
-+			 * fc->chan->bg_lock here.
- 			 */
--			spin_lock(&fsvq->lock);
--			list_add_tail(&req->list, &fsvq->queued_reqs);
--			inc_in_flight_req(fsvq);
--			spin_unlock(&fsvq->lock);
- 			return;
- 		}
- 		if (ret == -ENOMEM) {
 
 
