@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436762;
-	b=zJzvVm23zCcEfUEZibp3zA4jfLroEW4nuNecXcRKJcb6tryu2X6mNGRXw92CaEeVIUN7
-	 op1gYZfK/Wv1qzyvhzHMCmagnthS7ZPUs4YSbQreiGmVqg6mloI3wX2y0CniKqiHOz8oP
-	 ZOTCn8H+Nh3Y1c6H755Bf0KzCNNnafBDTrnHn25pcnoQ3ArgL93YiGKkvcOJmyQL47LCE
-	 Xb86dpyYNuHIDbVPProHYU85tLHfu3VLozMeeQmTgFDs30zBBAJO8pwxbNembpRQbYCQK
-	 ThBM6AOOTQDpEGx07IS52/oqrcNOfqP/OgSzSzcrtF2w7CZjrGKzMsp+dazFFidnI5Q==
+	t=1797436765;
+	b=41YzYdyO+t+g4H+BCmDcPdCQPorgpj1q71vRmDKcaMgi+jmxGN/vaNZqzfUp8JFcAmno
+	 1MW5Vf5ORycIopIe8k/nGDrZa3PF/kwdlSGazbr2QCORsPcYeQNl+QrvHuI1xYOOafv8p
+	 Y5MRfxLW508fHUAuwnSyQlotl81A7TWOYY1bYrHm8Coj+vlTDA3c5KINc10uoKNRJ+knJ
+	 5RQuUf1uMDy0cPzqgF1rrBRZ0dWyeXx3uQ5diC7H/TIHGiYkgirH7IhSQdhvxBtUdv6Dg
+	 OBa9vgcR3QxznmJZsVrz4KMgv2sSb9ZE7/QSd9wDPGJymZoIWWdHKDFLZLsY8M4WwuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436765;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qBZRPSYldEHljQSJxfk2NAMWIwMbQgrnRXFNmW0RSfI=;
-	b=EtW2vR4LL4nyQpUnMDSC4Q6BcnHVDEqhpIorNMIqT0zkUtwgeepLUWZFyhXUneW5SLKD
-	 vjkEqkqBh9hc1zwGoCS38TAEFEZVe0o/QZlwvrzF70VR9mWH225sJ1OJuFdreIFan9j1H
-	 nIAfQvrPN1FY2m2C0f9Thiy7EXLqCzC7aeupLZUXYf4d/XhA8Hw57jQnzHf29OOJfrYWy
-	 uKe8lmaoGN6TIhV27Dasxeu3yi0WMGq2cYm4kARe6y9bauKzxbI5PyBjQtx24g0AZrKR5
-	 d6prxZNvChCX4UZBU8iiz1rr9+IiMNkLaBWlzopdDNrDEit6pWNbgvlp2cFW1w8g6sQ==
+	bh=nBi7ARM08PyXRn/z8IK4BNvpMeJmGFw/cKDwoQ9STyE=;
+	b=TTBH9+9v8ld8Zba+N5Ukyk1VSwWjv5BxegCMry+BudENwX2wjau69+j/RHMECeKJBlzN
+	 8I6h3gfNCyzluuYBcMDGBaFRGYcg48hl6qt4+o7igQ4GeyPAaC8mhydm6OQvTiKyfANWT
+	 WatTjGxi41Wn6S8I1Xtuk2wF2U76mkaCcoA/McFnm5eAWK5cC1j5r0HCXQ2/MWB9OD70k
+	 dUvy8z+kioWKOGqmMmugvMOUE/FrSkwdCokGoHt+HxEDJC/OvputQmWjc3ZVg+P86M/TZ
+	 kfd1eUbC/VYfQK+JLDMauM8r3ApAD7EomjOO5xkq69mwQvS+ZqF3dOrPZHikOZarMbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LwrIjPeA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ROnsOa7B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A366C606A320;
-	Wed, 16 Dec 2026 15:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93058606A31D;
+	Wed, 16 Dec 2026 15:59:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LwrIjPeA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 002841F00936;
-	Wed, 16 Dec 2026 15:59:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ROnsOa7B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDAA91F01562;
+	Wed, 16 Dec 2026 15:59:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436762;
-	bh=qBZRPSYldEHljQSJxfk2NAMWIwMbQgrnRXFNmW0RSfI=;
+	s=korg; t=1797436765;
+	bh=nBi7ARM08PyXRn/z8IK4BNvpMeJmGFw/cKDwoQ9STyE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LwrIjPeAJQRDkfE5TYoC3ssCXHakartKd+IelHS98lbJUQY/7VLPrT+q4cFHvM1rx
-	 LfdIHMqbATZy1LDvo688J06/T2XmsrQ89qE7xAPibRi9uPcm6PiG/jL7DIkHVw8ZgR
-	 dguWPSBohD4HfZTOZgHfpR6iCrZZwIN3NpUHlXN4=
+	b=ROnsOa7Bcx6BSwFsxVPRbfyvlDzUXM/VMt2CukL0KE5vfiOvr+RxLmEVbUpl883Eh
+	 lq97B8P3UGUEqTKZpZcMkh3c1ieNCPnCLh9WIWQsql9+lMHRExVbwNjdwc3MuDh0Oy
+	 nRh6QSJGKvY0QOwKRfiZ9hy5vXCrKN3Wfv/ZAv1M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manuel Knitza <manuel.knitza@googlemail.com>,
-	stable <stable@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	David Lutz <kpanic@ff3l.net>,
+	Sven Eckelmann <sven@narfation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 048/986] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
-Date: Wed, 16 Dec 2026 15:38:27 +0100
-Message-ID: <20261216145330.717437581@linuxfoundation.org>
+Subject: [PATCH 6.18 049/986] batman-adv: clear skbuff timestamp on send
+Date: Wed, 16 Dec 2026 15:38:28 +0100
+Message-ID: <20261216145330.745897565@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,88 +68,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+From: Sven Eckelmann <sven@narfation.org>
 
-[ Upstream commit b0baaf6cbb16bc773d0c76916aac17c44a6cd557 ]
+[ Upstream commit 29430956eb5720ab86a57cd1b6118eaa795bfdd5 ]
 
-On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
-or extra DisplayPort and Thunderbolt alternate mode entries with
-conflicting and malformed VDOs when querying alternate mode details.
-This causes the kernel to retain an invalid VDO descriptor, breaking
-DisplayPort Alternate Mode functionality during hotplug events.
+When a packet is forwarded, it can contain a tstamp in CLOCK_REALTIME. But
+fq's scheduler expects a the CLOCK_MONOTONIC timestamp. If the timestamp
+wasn't reset, it will simply drop the packet (horizon_drops).
 
-Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
-feature flag in a DMI quirk matching Dell XPS platforms so that the
-driver does not attempt to register alternate modes on these systems.
+commit 8203e2d844d3 ("net: clear skb->tstamp in forwarding paths") already
+fixed this problem for the IPv(4|6) code base. A similar approach is taken
+here with the more skb_clear_tstamp() helper function.
 
-Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Cc: stable <stable@kernel.org>
-Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
-Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Removed msg_out and msg_out_size from the Dell sync_control callback signature and its call to ucsi_sync_control_common() to match the five-argument interface. ]
+Fixes: fb420d5d91c1 ("tcp/fq: move back to CLOCK_MONOTONIC")
+Reported-by: David Lutz <kpanic@ff3l.net>
+Closes: https://www.open-mesh.org/issues/489
+Tested-by: David Lutz <kpanic@ff3l.net>
+Signed-off-by: Sven Eckelmann <sven@narfation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/typec/ucsi/ucsi_acpi.c |   39 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ net/batman-adv/send.c | 1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -196,6 +196,37 @@ static const struct ucsi_operations ucsi
- 	.async_control = ucsi_acpi_async_control
- };
+diff --git a/net/batman-adv/send.c b/net/batman-adv/send.c
+index 20d85c681064a..345cbdc7f38af 100644
+--- a/net/batman-adv/send.c
++++ b/net/batman-adv/send.c
+@@ -92,6 +92,7 @@ int batadv_send_skb_packet(struct sk_buff *skb,
+ 	skb->protocol = htons(ETH_P_BATMAN);
  
-+static int ucsi_dell_sync_control(struct ucsi *ucsi, u64 command, u32 *cci,
-+				  void *val, size_t len)
-+{
-+	int ret;
-+
-+	ret = ucsi_sync_control_common(ucsi, command, cci, val, len);
-+	if (ret < 0)
-+		return ret;
-+
-+	if (UCSI_COMMAND(command) == UCSI_GET_CAPABILITY && val) {
-+		struct ucsi_capability *cap = val;
-+
-+		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
-+			dev_warn(ucsi->dev,
-+				 "Firmware bug: broken altmode details reporting, disabling\n");
-+			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
-+		}
-+	}
-+
-+	return ret;
-+}
-+
-+static const struct ucsi_operations ucsi_dell_ops = {
-+	.read_version = ucsi_acpi_read_version,
-+	.read_cci = ucsi_acpi_read_cci,
-+	.poll_cci = ucsi_acpi_poll_cci,
-+	.read_message_in = ucsi_acpi_read_message_in,
-+	.sync_control = ucsi_dell_sync_control,
-+	.async_control = ucsi_acpi_async_control
-+};
-+
- static const struct dmi_system_id ucsi_acpi_quirks[] = {
- 	{
- 		.matches = {
-@@ -219,6 +250,14 @@ static const struct dmi_system_id ucsi_a
- 		},
- 		.driver_data = (void *)&ucsi_gram_ops,
- 	},
-+	{
-+		.ident = "Dell XPS",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
-+		},
-+		.driver_data = (void *)&ucsi_dell_ops,
-+	},
- 	{ }
- };
+ 	skb->dev = hard_iface->net_dev;
++	skb_clear_tstamp(skb);
  
+ 	/* dev_queue_xmit() returns a negative result on error.	 However on
+ 	 * congestion and traffic shaping, it drops and returns NET_XMIT_DROP
+-- 
+2.53.0
+
 
 
