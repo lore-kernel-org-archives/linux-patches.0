@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443013;
-	b=CotCyy4a3OAWxxjWvnX2erZyngFluh/tQDhyMCOtV+6XptXkNMTHd0/fqukefMOxPT1O
-	 Jht7yvcp7fAvSnbKgDVMCFPyl8VvdfIUkYTze90x9+2B0SctF/+hxFfWpjMLDVGXd6VU5
-	 KoAik6Of7pOaX1c7MGC+edfpLqNjHdFAH8C3K+Q66C5bR3H8jjyKA6engkdHortPV6hG/
-	 5l2MFlrpoR/omDKaVIsT2mDDPi/jYFS2AWZA4zgP+hL0hVYtcU9X59UbVm7EskqTwX53l
-	 Aot6mDJrGfC2FWLHflAut80aGc4oG3eYvPBNMztPjA93WJGcKcO35fH2vdo94KXE4ng==
+	t=1797443016;
+	b=SYez1LXfwwsAuNOz6sWnqFRxKGWwcr6I5FsAn93KjCHhSFDTm0UdLd07JqGAQupAUZQe
+	 ROBfAhIRSeJgTRY7lxG05ShENTmStF75G3Bcj2yiasn5XChKIvU16uKmTrax2fIX6vFH0
+	 bNgAebERMhe/3Stf/RmiVk3+cRfDCyycA77MOKQeH2s+9MhnjhVZkYOaRyg89BZiWS9fh
+	 cKfFflmCrP5BUcF3pabJXIKqZ7sF5LUoCEYAN7CXS7xOJv7MR+gTV4T2FTbS9mAbcWbKM
+	 AV5KvzAJDPl0tvsWtrzgMLmaDZAvNJ8SG/3NbmfKEvCE0u6281YBTV4Xet/J7H+IL5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443013;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443016;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Y8cQhsBxMXwAofb2tbFx7g0easpjilMaDC5rOKla5gc=;
-	b=LfpEuH0gQ4r7mjPjMZIi5d0vSvMjTdO/zyJiGe4R1E7Iw6kBQbVu0/AUmkXnEgvXeKUn
-	 g1J0uofe3a9rJXtsbq3h/z6rWNX/RTHjSq7+7ZdlG7/AOkdixuphfgJ38gBnxdRZcDhFI
-	 81dwxIGmL3LNRwY6ISDC6Mfwnw0eve3zESdYVC8coho0/Sr1iVGiaAr6dfs/5hAGm5Wiv
-	 72jTlQ7J5XeRbOjmaMZFO60SxWk53zs1vbqzzp7UzIPI1ozsDyd0bA1AVX+5GGd90uppM
-	 DXWN9cvK9KIRhQF1P0CZIvgiiHkYuwnC/25T17lCcxgLUjTU7Afr1BmY7T7TTFl5RMg==
+	bh=LXRSD0hMQp89onQwWGrZ1JzWwGsQoBA6OoJhP8gMefg=;
+	b=mufQsVA7ifowHzaKhcCCsTE3SJZU5V2NaTkDiYMFFPPQ3a/oNFr3uy/IZzP8CVVvCJdB
+	 Vr+pM8mNoCE46L0xvXhwyQkMk1qypwe57qCYOhcD+yEI/d+Behm+NIbPScNJN8c8aUpGl
+	 ucBXGahIPzzeiJVEInW+0R+QsjG+Btjgfp7wAUKnHm7HHNZ1sn8nyvr3GAFY2x45OYGB3
+	 n25QOnWO66FHQy4yeQFkoMLbUGmdR3dUirKnbKmGj5xCnUSJFYTK45DNHrffL03z/YAqQ
+	 EbaRh+TU1HCW/dnt+Wj3nvTDSYOvRxF1h7a2ZjGTPZnOruGm+eXL2xKa18TWuli3OLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RYEjCwiK;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMJyXxP0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57285606A31D;
-	Wed, 16 Dec 2026 17:43:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843D4606A31D;
+	Wed, 16 Dec 2026 17:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RYEjCwiK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9231F00936;
-	Wed, 16 Dec 2026 17:43:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hMJyXxP0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 923741F00936;
+	Wed, 16 Dec 2026 17:43:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443013;
-	bh=Y8cQhsBxMXwAofb2tbFx7g0easpjilMaDC5rOKla5gc=;
+	s=korg; t=1797443016;
+	bh=LXRSD0hMQp89onQwWGrZ1JzWwGsQoBA6OoJhP8gMefg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RYEjCwiKEw+RT2hciEbCpjVEr0jwOYAFjF/pRVc7mWSuuwBZv8JC2HK1hRQ/65lqW
-	 2jzkyAxIjVr59JMKlSvo8pqcj2XZNjD4h3ma7dow3Q97WDAk2jUTc0kHp2hX7jVCd2
-	 hjrRh7/gO1QqzSiU1OLPCGKzspK4atkbpjqvDEGE=
+	b=hMJyXxP0Ehdt8m9YJ0E3y7ogxy1VSMLOo4UO1ZBUV4IdzWZxW0G0D9UmdUSscLJA0
+	 GGCc9dM/0euNQmI4dk+Q+XBzGOzeDWjdG360OTanKLO4W0YkTd164/ltvFU2ATDf3N
+	 9KVZ71ZOKggEAz23t9X8mrjAX1ZkGA3GAlrZiPic=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 203/631] nvmet: clean up DH group state on initialization failure
-Date: Wed, 16 Dec 2026 15:46:19 +0100
-Message-ID: <20261216145259.530064470@linuxfoundation.org>
+Subject: [PATCH 6.6 204/631] nvmet: reject invalid write-protect feature values
+Date: Wed, 16 Dec 2026 15:46:20 +0100
+Message-ID: <20261216145259.554485434@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -72,117 +72,38 @@ Content-Transfer-Encoding: 8bit
 
 From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit 920cd269c9228c5f51a8bbd65575010890797afa ]
+[ Upstream commit 21f0f264962358f3af6e08805b21d32abdd0e35f ]
 
-nvmet_setup_dhgroup() leaves the DH transform and group ID
-initialized when private-key generation, public-key allocation,
-or public-key generation fails.
+The Set Features handler for namespace write protection currently
+accepts unsupported values. The default case in the write-protect
+switch leaves the status unchanged, causing the command to return
+success even though no valid setting was applied.
 
-A subsequent invocation with the same DH group incorrectly
-returns success because the existing transform and group ID
-are treated as proof of successful initialization.
+Return NVME_SC_INVALID_FIELD | NVME_STATUS_DNR for unsupported
+values. This also prevents issuing a namespace-change notification
+for an invalid request.
 
-Release the transform and reset the group state on initialization
-failures so that subsequent attempts can properly retry setup.
-
-Fixes: 7a277c37d352 ("nvmet-auth: Diffie-Hellman key exchange support")
+Fixes: 3a1f7c79ae6d ("nvmet: make nvmet_find_namespace() req based")
 Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 Reviewed-by: Hannes Reinecke <hare@kernel.org>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/auth.c | 67 +++++++++++++++++++++-----------------
- 1 file changed, 37 insertions(+), 30 deletions(-)
+ drivers/nvme/target/admin-cmd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-index f7fcd5177ed9f..49dce074eaacd 100644
---- a/drivers/nvme/target/auth.c
-+++ b/drivers/nvme/target/auth.c
-@@ -77,8 +77,11 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
- 			return 0;
- 		}
- 		crypto_free_kpp(ctrl->dh_tfm);
-+		kfree_sensitive(ctrl->dh_key);
- 		ctrl->dh_tfm = NULL;
- 		ctrl->dh_gid = 0;
-+		ctrl->dh_key = NULL;
-+		ctrl->dh_keysize = 0;
+diff --git a/drivers/nvme/target/admin-cmd.c b/drivers/nvme/target/admin-cmd.c
+index 9e5050fa7a574..4a5c517cb3364 100644
+--- a/drivers/nvme/target/admin-cmd.c
++++ b/drivers/nvme/target/admin-cmd.c
+@@ -809,6 +809,7 @@ static u16 nvmet_set_feat_write_protect(struct nvmet_req *req)
+ 		status = 0;
+ 		break;
+ 	default:
++		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
+ 		break;
  	}
- 
- 	if (dhgroup_id == NVME_AUTH_DHGROUP_NULL)
-@@ -96,38 +99,42 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
- 			 __func__, ctrl->cntlid, dhgroup_id,
- 			 PTR_ERR(ctrl->dh_tfm));
- 		ret = PTR_ERR(ctrl->dh_tfm);
--		ctrl->dh_tfm = NULL;
--		ctrl->dh_gid = 0;
--	} else {
--		ctrl->dh_gid = dhgroup_id;
--		pr_debug("%s: ctrl %d setup DH group %d\n",
--			 __func__, ctrl->cntlid, ctrl->dh_gid);
--		ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
--		if (ret < 0) {
--			pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
--				 __func__, ctrl->cntlid, ret);
--			kfree_sensitive(ctrl->dh_key);
--			ctrl->dh_key = NULL;
--			return ret;
--		}
--		ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
--		kfree_sensitive(ctrl->dh_key);
--		ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
--		if (!ctrl->dh_key) {
--			pr_warn("ctrl %d failed to allocate public key\n",
--				ctrl->cntlid);
--			return -ENOMEM;
--		}
--		ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
--					   ctrl->dh_keysize);
--		if (ret < 0) {
--			pr_warn("ctrl %d failed to generate public key\n",
--				ctrl->cntlid);
--			kfree(ctrl->dh_key);
--			ctrl->dh_key = NULL;
--		}
-+		goto err;
- 	}
- 
-+	ctrl->dh_gid = dhgroup_id;
-+	pr_debug("%s: ctrl %d setup DH group %d\n",
-+		 __func__, ctrl->cntlid, ctrl->dh_gid);
-+	ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
-+	if (ret < 0) {
-+		pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
-+			 __func__, ctrl->cntlid, ret);
-+		goto err;
-+	}
-+	ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
-+	ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
-+	if (!ctrl->dh_key) {
-+		pr_warn("ctrl %d failed to allocate public key\n",
-+			ctrl->cntlid);
-+		ret = -ENOMEM;
-+		goto err;
-+	}
-+	ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
-+				   ctrl->dh_keysize);
-+	if (ret < 0) {
-+		pr_warn("ctrl %d failed to generate public key\n",
-+			ctrl->cntlid);
-+		goto err;
-+	}
-+
-+	return 0;
-+err:
-+	kfree_sensitive(ctrl->dh_key);
-+	ctrl->dh_key = NULL;
-+	crypto_free_kpp(ctrl->dh_tfm);
-+	ctrl->dh_tfm = NULL;
-+	ctrl->dh_gid = 0;
-+	ctrl->dh_keysize = 0;
- 	return ret;
- }
  
 -- 
 2.53.0
