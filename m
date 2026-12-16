@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444719;
-	b=PBKuYTC9KuY/2s4fO/m7gNNXnq8hJafD0JXryvxDOotr62bVxFYwjcQiCsxfsNLJ8ENk
-	 pdH5v0lYjvnTw0X3OoavUaSW6nz3lVJUQ9zAVkmo4YUZO1RunZoXxet9fRol0eRZCuc/K
-	 0TDY0rvS3fHoepIO38HzxUhQfZ/vHTcnj/qIiWoVaUi2AD9rMHB3b9meNi1DEHAdTN2ke
-	 RLF3j9DsXkg8fWVMNUAtWVkis0V3iZa+r+brVKRGIh2M39sgT1FxsFALyg+nTjcbzNTBR
-	 JS5d3BORNHEOL745N/zx5f/cs2tGr6V/ibMF2ctTK65VEZ16UJuYyKXyZxkT/cFyVKQ==
+	t=1797444722;
+	b=ZEh2UHW20wBdZOJMoap96DDw9goO6zNRAvNm1fxEdRnzH4l+xp9VQWUPdPxVqMMTWiAn
+	 6Ml9DhoU8F2QIIXo7BUM+u+2OLkjDAyMke4lIBfJizm/k3zvhPIDrHfphPN30WpYv6/U6
+	 QU3O44071/f9KUNJ3RlwIGMY7MNxjrmT/lVmtVZrqX7OUYoMt4ldbBfCEPSAhtEe8548x
+	 B6R8j5IAI6ozRNV7RFo3C6EcXBhUxN2H+Cg4nWdqKT+LY+DMi0SLotHIpjG6AiNHn6JDG
+	 IqxryAMtrX5fKm0CsFrAOraW9z6ajE9L/leHtRYHLDYsr9g905IOvkixKrlegpvWGJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444719;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444722;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=JegKp+/K9NCTpCi6/SFRER24HuujBfI9sny9nNj8XgM=;
-	b=ZBv7SIL40SoUnQtsBOtMHvuqe89oJzJpdD90fjJWRNwO0arBTPQF3D53Fl9vX01D3P/i
-	 h6wwIuTdJ2ib7uye0yyHW9i/ihDK13JJowtiEDsy+Ba7DTborMhs0xj1ayi2u7liSJQJ2
-	 XL0WadQINSBPHlOPNr5ILGjDMtWfQ8ahlnr3HIsafI8zH5rW9UJ07Hz6m72KkquH2GrZ8
-	 FrR9UlI20fRKg+XZHNUhRKa+ZBGl9z/Nsx1M4K08SIS0ROBSyHRra4zSH7KMT+Q+xQCj/
-	 /Pj92jC45xjg5ssvyua1uyYj0VpOjkQJ19UahH13F/mgsymo5fq4cne2UGrKm/G5tHQ==
+	bh=ouDjAsctd4k59LXJ31oCrINPB6D1hBJpsOv936ifDDs=;
+	b=oQ9AC/3vaASHtO51ORuu8HClHqv6a+s7f4IHH/RKPjO+yuNPm7D8N4vlNK16WbQkJtDU
+	 Eh2z/wgWmTVnyO4E7xtCLZXVbMH7krMsndedjg+tE7hgOhGl42WDWK17bvlYTEB8jhoUl
+	 xFaZ60zpgGGt/KNt0m0Hh1jEmoTd9BXJyz33R74n8fPygwLvLmPFSj2CO6KhJjBYYC5vp
+	 0l3R2zSiynMmDorKyzPGsYdwd75HEnout20RHWPn0NOMprDFbP0CnqTCPzjkLNG9zgYp0
+	 V8uE2CVqPs/W6eN8+LsVEAtj9kvaGTiWShKJqeaF233arskw6Yymqbi/XWMeTP8vVng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PnoxMNU/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2bUukSrG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB962606A69B;
-	Wed, 16 Dec 2026 18:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3083606A6AE;
+	Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PnoxMNU/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34F7C1F00936;
-	Wed, 16 Dec 2026 18:11:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2bUukSrG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28A061F0156B;
+	Wed, 16 Dec 2026 18:12:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444719;
-	bh=JegKp+/K9NCTpCi6/SFRER24HuujBfI9sny9nNj8XgM=;
+	s=korg; t=1797444722;
+	bh=ouDjAsctd4k59LXJ31oCrINPB6D1hBJpsOv936ifDDs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PnoxMNU/Z8F3UQh/ERr8DkMz7HnVdURr479RXfKuPFSwDNGGptsPQ6nX9jsJW19tC
-	 UhLqGA1lGG8C453+h4rMkp1qc6EanGD9ovglZhCXjyLhC6MYIhOYw0XJNiO5pBam/o
-	 i5rB/kg+gIAOOgkoMj85Qt8TcQMLq2VaojifJQXI=
+	b=2bUukSrGWCXuoiDp3QcGNnFqt50AsaFhi2sZQXdp52HSrO6Ra8vud4Ct08TALNYus
+	 mPvGg32QQ7945U+M1g6nFZI0gtZj7Vjnqp3YsAAapAB2QtqZcPcCPwYjN6zcvKTwow
+	 d5kheHy7+QnLPsAgRHX8VBpHq2ZhL4F4V7cQ4m4E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuho Choi <oss.patchbox@gmail.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 168/540] nvme-pci: shut down the controller if disabling the HMB fails on suspend
-Date: Wed, 16 Dec 2026 15:47:05 +0100
-Message-ID: <20261216145250.783765381@linuxfoundation.org>
+Subject: [PATCH 6.1 159/540] bpf, sockmap: Subtract all dropped bytes from the return value
+Date: Wed, 16 Dec 2026 15:46:56 +0100
+Message-ID: <20261216145250.552396489@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,55 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuho Choi <oss.patchbox@gmail.com>
+From: Alexei Starovoitov <ast@kernel.org>
 
-[ Upstream commit 82dd68297483afdc3be48e9d77f2dc4adb7a6941 ]
+[ Upstream commit fa84be67b5bc2999c6962e18c5deee2e90483bfb ]
 
-nvme_suspend() disables the host memory buffer before it moves the
-controller to a non-operational power state, as host memory access may
-not work in a system suspend state. It only treats a negative return
-from nvme_set_host_mem() as a failure, though. If the controller fails
-the Set Features command with an NVMe status, the HMB stays enabled and
-the controller is suspended with it in use.
+When an sk_msg prog returns SK_DROP, tcp_bpf_send_verdict() frees the full
+message. It then subtracts tosend bytes from *copied, the return value of
+sendmsg(). But tosend is the number of bytes that the verdict applies to.
+After bpf_msg_apply_bytes() tosend can be less than the message size. Then
+sendmsg() reports dropped bytes as sent.
 
-On resume, nvme_setup_host_mem() then tries to enable the buffer again.
-If the controller rejects that, the buffer is freed while the controller
-can still access it, and the reset that nvme_resume() falls back to is
-not scheduled, as the controller is still LIVE.
+Subtract the number of bytes that sk_msg_free() frees. After an error the
+SK_PASS branch already does this. The SK_REDIRECT branch does the same if
+the message is not the cork. Nothing changes when tosend is equal to the
+message size. Otherwise sendmsg() now returns -EACCES if it sends nothing.
 
-Handle a positive status like the power state change below does: shut
-the controller down, so that it no longer accesses the buffer and is
-reset on resume.
-
-Fixes: e5ad96f388b7 ("nvme-pci: disable hmb on idle suspend")
-Assisted-by: LLM
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Fixes: ca70b8baf2bd ("tcp_bpf: Fix the sk_mem_uncharge logic in tcp_bpf_sendmsg")
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: John Fastabend <john.fastabend@gmail.com>
+Link: https://patch.msgid.link/20261102072112.4160195-5-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/pci.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/ipv4/tcp_bpf.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/nvme/host/pci.c b/drivers/nvme/host/pci.c
-index 88339211c0798..5a7822d1c9c1e 100644
---- a/drivers/nvme/host/pci.c
-+++ b/drivers/nvme/host/pci.c
-@@ -3421,6 +3421,14 @@ static int nvme_suspend(struct device *dev)
- 		ret = nvme_set_host_mem(ndev, 0);
- 		if (ret < 0)
- 			goto unfreeze;
-+		if (ret) {
-+			/*
-+			 * The controller may still access the HMB. Shut it
-+			 * down instead, which forces a reset on resume.
-+			 */
-+			ret = nvme_disable_prepare_reset(ndev, true);
-+			goto unfreeze;
-+		}
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 8f7d27d867d42..eaa3e22878fb0 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -490,12 +490,12 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 		break;
+ 	case __SK_DROP:
+ 	default:
+-		sk_msg_free(sk, msg);
++		/* All of it is thrown away, not only tosend bytes */
++		*copied -= sk_msg_free(sk, msg) + delta;
+ 		sk_msg_apply_bytes(psock, tosend);
+ 		/* The verdict holds for apply_bytes, not for ever */
+ 		if (!psock->apply_bytes)
+ 			psock->eval = __SK_NONE;
+-		*copied -= (tosend + delta);
+ 		return -EACCES;
  	}
  
- 	ret = nvme_get_power_state(ctrl, &ndev->last_ps);
 -- 
 2.53.0
 
