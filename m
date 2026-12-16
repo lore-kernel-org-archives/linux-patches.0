@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443915;
-	b=dSDq2LOg/C8fF3trsva0EGABp4d8PU52KzblWabrxfokVSHh1wlLoRTfTK2R0hDqTTRz
-	 6kh+SimiKAkGMxwLhXB82UxM2OffCTdEhJmMuVfOnpVwo2r3+GWZyBd2qmWMTGLALhhdK
-	 8O3XBYlKLWozd6biW4g5vsS6IgSZepJSluyHJz/qbVWKLS/QmJ02TBBmbjayJWIlT6JYB
-	 4SIv5M6Z7lTgU9tdz1c9bNCQBd5GBAYgrkO3dRCxw10Cg1esRygITe6f5AkgUkdAoupYT
-	 vpOpesFQfrl9H2BOv6bo9TitAX7vw10LK4HAjg7mewRCRKmVdIfKlhUn1Gq2KcMFbtw==
+	t=1797443918;
+	b=AZV0+2KyVfvfl7JeUajMdYzc05yhoVdnxBdES4XD6fRnFpCxqtAsoGh4Tu26EVNf6OIr
+	 U0MFIuLRDn2cB86uA/H3w0oxkrwOCtH6nif/73nXtwFktTYhQf/mb2cN5cY5NFZqh5HJi
+	 /xkCMUY9Jj7s1WvqLX/Q2EcDoj6N2lD4ZCJKTMAG3L6HAMzql3CgEk4cScI+RWyX3SdVf
+	 OVRykz9OXEylp7vxBSsat0AWHoCVdwa0jVcR+ltD95wFxRjkSe+b63kvVglzDCue3OoAY
+	 Inozd8rq4nLevppujm/dgLPDfDEbmTk7DzuAcaDQCRqu3GrxaOzw1TvFn9Gxz8I0mwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443918;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5vk3PiuscDU4iuSszeD+wE+wDkjBY3iQTG1DcJP+5zw=;
-	b=VZlcOnZy4FcZTJdrbbtARHoY1Y3Qh3BS7h+6Xel14eSNeKnQZ1gRC0CtJcINLz3O3ZBp
-	 SMFW15dH/uuYfMuPGIvYEGrK+U0Pu0nIlYBcSCWVngQZ8iRUNPIODbIhat2AOGTZ/TmsQ
-	 o/eUV7Z/sQsHsWtMLRmur442ga5n+Q7SX35Zsd7W+TFFfBsI5NG1WYsjTtE50rMwwDpv+
-	 2O5puIbTjLjHLGVn4JM1W6bd9YfOTyUND/RAWu9efoPTjiyCYLR2l4YIHrzmdNQmIwfJd
-	 xg+htyj7C7dEFQ/L1eRmMlOt6tTvfwrgo5D2RfGrHTmAJUPfZVyr00GX4SrUS/EP6PA==
+	bh=i6MSMnI05Ltggckk+wgYSNpK5JYtXlrLeSUTfdsEiMk=;
+	b=r+4AC9XZBLoLxa/JEBnfk3B6o3LUWyDaKNrDfJWM2K/6IA0JRo3OtEklX0Sm+CnAF2JT
+	 lbXcbR1e9mTj5Pp9cIFyMjb7PDyz6OXVFKkdtCNyRqDZRacoswszcAG0y9VBzBj6Q9uMK
+	 ReBmEPFpdIixg0pW0/KehtPmunV+B8uJyvuR0N4sktvD8qy0fl0EKuAsWEAPWI26xtNYA
+	 HgIotNh62Z/sDQ+CsIUx8lfVfaWHpYtQQRHqjjFnrhiEVY/JPTrLMG/PI4Iy0JuLr9bcK
+	 BH/HomkTGC7LEyYEGPJV5KIwyTsPPsqalCfHIgk9N2qko6VKqnHlEs8LE236SBHJCWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oENMpKdg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nzw17Ek/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF48E606A332;
-	Wed, 16 Dec 2026 17:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75223606A33C;
+	Wed, 16 Dec 2026 17:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oENMpKdg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07C7D1F01565;
-	Wed, 16 Dec 2026 17:58:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nzw17Ek/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D691F01562;
+	Wed, 16 Dec 2026 17:58:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443915;
-	bh=5vk3PiuscDU4iuSszeD+wE+wDkjBY3iQTG1DcJP+5zw=;
+	s=korg; t=1797443918;
+	bh=i6MSMnI05Ltggckk+wgYSNpK5JYtXlrLeSUTfdsEiMk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oENMpKdgnVV2HBsD1HbGcIkpJEu25b2I/Sv2VczjZIH+03PwbCBVR2OkKNgvT9vE6
-	 NuiTlFW92vJIfe86ctZ7gZa6Oh2DJVgUfjsBQkB3zy+dyi7J04EKtIMjc+s9BF9PgK
-	 MJKordFuHD3IU7hWn6s9HyyqxaWNQ/Cl3udHdEx0=
+	b=nzw17Ek/OheXBv5idDhrFaXEPzJLX64kHSEe5IQOUCR+uiqvnUm4uKxqTn2LwRGC7
+	 7euRytnLex9+dPavJgmlS+SfUPHQk0GDXVfmAICPte05gxkvc8R/85GH0I3g/8gXXD
+	 +irhW3qVovswG27WSJCHZ2t11ox+J0cnGlTIfM4I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Zhenwen Liang <zhenwenliang@google.com>,
 	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 555/631] KEYS: encrypted: Wait for RCU callbacks before module unload
-Date: Wed, 16 Dec 2026 15:52:11 +0100
-Message-ID: <20261216145308.950418645@linuxfoundation.org>
+Subject: [PATCH 6.6 556/631] KEYS: trusted: Wait for RCU callbacks before module unload
+Date: Wed, 16 Dec 2026 15:52:12 +0100
+Message-ID: <20261216145308.979007752@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,56 +69,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit 745776f37a149cbded01f22b0416d8e63e42302f upstream.
+commit aa9e16503df947958b35b5d163d5ff28ac48c6ca upstream.
 
-encrypted_update() frees the old payload with call_rcu(), and the
-callback, encrypted_rcu_free(), is part of encrypted-keys.ko.
-cleanup_encrypted() only calls unregister_key_type(), which does not
-wait for callbacks that are already queued. If the module is removed
-shortly after a KEYCTL_UPDATE, the RCU core later calls
-encrypted_rcu_free() in freed module memory.
+trusted_update() frees the old payload with call_rcu(), and the
+callback, trusted_rcu_free(), is part of trusted.ko. cleanup_trusted()
+calls the trust source's exit callback, which unregisters the key type,
+but nothing waits for callbacks that are already queued, so the module
+can be freed while a trusted_rcu_free() callback is still pending.
 
-No new callback can be queued once unregister_key_type() has returned:
-key_create_or_update() holds key_types_sem across __key_update(),
-key_update() checks key->type->update with key->sem held, and the
-garbage collector switches every remaining key of the type to
-key_type_dead under key->sem before unregister_key_type() returns. An
-rcu_barrier() at that point therefore waits for all pending
-encrypted_rcu_free() callbacks, as Documentation/RCU/rcubarrier.rst
-describes for modules that use call_rcu().
+Add an rcu_barrier() after the exit callback. As for encrypted keys, no
+new callback can be queued once unregister_key_type() has returned. If
+no trust source was found, the key type was never registered and
+trusted_key_exit is NULL; the barrier is then harmless.
 
-Tested in QEMU (x86_64, TCG) on mainline (7.4-rc4+) with KASAN,
-ENCRYPTED_KEYS=m and CONFIG_RCU_LAZY=y, so that callbacks are deferred:
-add an encrypted key, update it 20 times, then call delete_module()
-right away. Without this patch, the rcuop kthread hit int3 at
-encrypted_rcu_free+0x1 in the freed module text in 5 of 5 runs. With
-it, 5 of 5 runs were clean, and the unload took about 30 ms longer.
+Tested in QEMU (x86_64, TCG) without a trust source, so only the
+trusted_key_exit == NULL case ran: trusted.ko loads and unloads cleanly
+with this patch (5 runs). The trusted_update() path itself was not run,
+because no TPM was available.
 
 The problem was found, and this patch prepared, with the help of a
 formal analysis tool we are developing that uses AI assistance; I have
 reviewed the analysis and the patch.
 
-Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
+Fixes: d00a1c72f7f4 ("keys: add new trusted key-type")
 Link: https://lore.kernel.org/all/20261126023538.4160950-1-zhenwenliang@google.com/
 Cc: stable@vger.kernel.org
 Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/20261126200103.2806716-1-zhenwenliang@google.com
+Link: https://lore.kernel.org/r/20261126200103.2806716-2-zhenwenliang@google.com
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/encrypted-keys/encrypted.c |    1 +
+ security/keys/trusted-keys/trusted_core.c |    1 +
  1 file changed, 1 insertion(+)
 
---- a/security/keys/encrypted-keys/encrypted.c
-+++ b/security/keys/encrypted-keys/encrypted.c
-@@ -1043,6 +1043,7 @@ static void __exit cleanup_encrypted(voi
+--- a/security/keys/trusted-keys/trusted_core.c
++++ b/security/keys/trusted-keys/trusted_core.c
+@@ -391,6 +391,7 @@ static void __exit cleanup_trusted(void)
  {
- 	crypto_free_shash(hash_tfm);
- 	unregister_key_type(&key_type_encrypted);
+ 	if (trusted_key_exit)
+ 		(*trusted_key_exit)();
 +	rcu_barrier();
  }
  
- late_initcall(init_encrypted);
+ late_initcall(init_trusted);
 
 
