@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438241;
-	b=0QEOBxv1Ksaf3sye0664r1IioPIg7ejPysh6lB3OH0Gqh+03uqJabf/ie4gO9kliIIIz
-	 E0xhqLJ6HalgIYwA+rz86aVqhrDKrjfYnCyVjOhURJt0WSe/UGGHDolWF6PfS+jBK3LZa
-	 L9QlfYkD7IFGZFMmilI4yJntvjPpDa1E/mS1HaqXqXqq/XXWQje2haxRfsqjT/QlLOVl3
-	 LWdySDU3MjnkVXHCAAdcRnlSqKZtPin70j8Den9VX8qIgI3KE/DlC6WX+tdwl2iCovXwe
-	 F7uvvhefudsV1XO01gCtWAcH7R5u6ptwYQecD5NI0IMn2sfJhFL1L67uiBP4mxKx2Og==
+	t=1797438244;
+	b=EB9UdQ5MKETFfW4AheW2cGiROmB7JGkt8n3dCredBBs9uc8pd9OYCUFnvEuSsKAzNPhR
+	 8dOKbk/JNSpkfoyfl01+uHpO+ppq4A5i4JyFxMyatN96Zb4BixVewgCmXKDreWjRAM1sB
+	 4Emmy+M5e7Fwsqs46oNWHo3zh/A3CgriuVhhJb6fQ1ablngHlecmljw1Py022KStr4T72
+	 J0jMJZ0U93ZDTCeYBcTUyFWwVzFiixd/A8s0FL+TfQk1kflqntdCj7jA4vj++7qrvjvUH
+	 JlQe2xroGYGdmwrG+BflHKfsm6HHzUYvbYbzFt1ly21XLbxDGHwZ+9ZXGMg+V8ibPAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438244;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jm43SbdMLT0Wh21JOVHCX7ZfDEtRyXmt4X3A1ymqXjc=;
-	b=D6V513wdUstuEgNnYM8mABRFifC88uY4FzQ8bOYYzS0wTb9ieUfK7CEi/uiZHjhD9p20
-	 P0kSHCVJUXjNlmSyq1E6qH0o4vl6BpYGuYoCWHKmYhpIxOIRhils3ky6ZMas9ZpB1RFG+
-	 32EkTnWUTJCmGtYytPedcC4DvoGlvxgMOGDZc4cVTYnhI0k827or/vKWax/EDHelJTESZ
-	 HtFmX3sXf+UTHQDzxXEKVPK4CwKGueLgey62zo6UVdLYhmzaNAnPbsS0bY7vDSwD7NEDP
-	 cBL3JwBUCw0bjiK8ueDxuHexq/UYQdEE0vsIpjxziehLzYyLoRehi8dDgQnpcng/RLw==
+	bh=c5P9eUMb8pnpYR4Ny1pQ+WWgR/zQ4+1XtYhXeJwUzFE=;
+	b=FxjFx7VTDZiWHvtoh5AVFIsfTekBFZD4M/xndc+s3p0Wf+8pkOwRslUCgiPRsEDLxYK3
+	 OqbTPLZpJX6sF7hHL/5jXEh8b3dC8nVknVjCCIpl0zkhtAMRJ2YM4u4CHI99g95aq/3Cw
+	 CkDXPs457n9Jfmin0/z23LR0afHmqj2psgdUNGq4DNkzHT69s6rtiDqzO3jzVrMyhTBPw
+	 7qXx1TIKeyeWH4Kave4eHNE+C08Tyd652jJXklViBJ9jFfs8wO97eL8/iqvLdlo8fSSIN
+	 xcKnSj5Ln3UkUxgTkcgP3S5K1gbYwKViz6B/kNXPsQL4aI75oSweBYCYTzUDmy3Lh9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W66SIjcD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0hCoXWtD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B2EC606A320;
-	Wed, 16 Dec 2026 16:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D33F606A320;
+	Wed, 16 Dec 2026 16:24:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W66SIjcD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B581C1F00936;
-	Wed, 16 Dec 2026 16:24:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0hCoXWtD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8911F00936;
+	Wed, 16 Dec 2026 16:24:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438241;
-	bh=jm43SbdMLT0Wh21JOVHCX7ZfDEtRyXmt4X3A1ymqXjc=;
+	s=korg; t=1797438243;
+	bh=c5P9eUMb8pnpYR4Ny1pQ+WWgR/zQ4+1XtYhXeJwUzFE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W66SIjcDBl/2+9g8aAuRlRtbWKkX2NIrBZbVbivHKn/M/+eX5u90sJSmH6i1yZnoz
-	 KXaXPE8yDbPZJDgyIx9ripIfvSfOh3oeAhf4R3dJhJ4EI0vWWxVwYFLQ9xM2/FesN5
-	 T+sGLYTpt7GXtF4ujtQJ37Q1tolcGWtah/9+6D5Q=
+	b=0hCoXWtDAFMibRV4KR9Wb1+3Ih09tFSI62XgGyKyIncU7z9HsDiXwaBn+Nyf8HSGy
+	 OLfmxBvNhswqLtXdeRpRPuYqIkwpOvPAENhlpYUEiKU0MwU2qcWrWhPJpgUhIKD/DZ
+	 Ys4DtADSKhvQKfcdcfSyZ11tVvoxbday8UFImJFg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Clark <james.clark@linaro.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 224/986] perf test: Remove redundant shellcheck source paths
-Date: Wed, 16 Dec 2026 15:41:23 +0100
-Message-ID: <20261216145334.820376216@linuxfoundation.org>
+Subject: [PATCH 6.18 266/986] nvmet: clean up DH group state on initialization failure
+Date: Wed, 16 Dec 2026 15:42:05 +0100
+Message-ID: <20261216145335.753399150@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,454 +70,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Clark <james.clark@linaro.org>
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit a9aa5c5e40d9f81d63100cb7820b696ac9a93542 ]
+[ Upstream commit 920cd269c9228c5f51a8bbd65575010890797afa ]
 
-The minimum required shellcheck version treats paths with leading
-variables as starting from the script's current directory, so shellcheck
-is able to source all of these files without needing the extra
-directives:
+nvmet_setup_dhgroup() leaves the DH transform and group ID
+initialized when private-key generation, public-key allocation,
+or public-key generation fails.
 
-  v0.7.2 - 2021-04-19
+A subsequent invocation with the same DH group incorrectly
+returns success because the existing transform and group ID
+are treated as proof of successful initialization.
 
-  Changed
-   * SC1090: A leading $x/ or $(x)/ is now treated as ./ when locating files
+Release the transform and reset the group state on initialization
+failures so that subsequent attempts can properly retry setup.
 
-Remove them to avoid future copy pasting and confusion that they are
-required. Because the paths weren't actually followed, they didn't have
-to be accurate and accepted any string to silence the warning.
-
-Signed-off-by: James Clark <james.clark@linaro.org>
-Acked-by: Namhyung Kim <namhyung@kernel.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Stable-dep-of: 8e2287c5df74 ("perf test probe_vfs_getname: Fix missing debuginfo detection")
+Fixes: 7a277c37d352 ("nvmet-auth: Diffie-Hellman key exchange support")
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/tests/shell/annotate.sh                        | 1 -
- tools/perf/tests/shell/base_probe/test_adding_kernel.sh   | 1 -
- tools/perf/tests/shell/diff.sh                            | 1 -
- tools/perf/tests/shell/inject_aslr.sh                     | 1 -
- tools/perf/tests/shell/jitdump-python.sh                  | 1 -
- tools/perf/tests/shell/list.sh                            | 1 -
- tools/perf/tests/shell/pipe_test.sh                       | 1 -
- tools/perf/tests/shell/probe_vfs_getname.sh               | 2 --
- tools/perf/tests/shell/python-use.sh                      | 1 -
- tools/perf/tests/shell/record+probe_libc_inet_pton.sh     | 2 --
- tools/perf/tests/shell/record+script_probe_vfs_getname.sh | 2 --
- tools/perf/tests/shell/record.sh                          | 2 --
- tools/perf/tests/shell/record_weak_term.sh                | 1 -
- tools/perf/tests/shell/script_dlfilter.sh                 | 1 -
- tools/perf/tests/shell/stat+csv_output.sh                 | 1 -
- tools/perf/tests/shell/stat+json_output.sh                | 1 -
- tools/perf/tests/shell/stat+std_output.sh                 | 1 -
- tools/perf/tests/shell/stat_metrics_values.sh             | 1 -
- tools/perf/tests/shell/test_arm_callgraph_fp.sh           | 1 -
- tools/perf/tests/shell/test_brstack.sh                    | 1 -
- tools/perf/tests/shell/test_data_symbol.sh                | 1 -
- tools/perf/tests/shell/test_intel_pt.sh                   | 1 -
- tools/perf/tests/shell/test_perf_data_converter_json.sh   | 1 -
- tools/perf/tests/shell/test_test_junit_output.sh          | 1 -
- tools/perf/tests/shell/test_uprobe_from_different_cu.sh   | 1 -
- tools/perf/tests/shell/trace+probe_vfs_getname.sh         | 1 -
- tools/perf/tests/shell/trace_btf_enum.sh                  | 1 -
- tools/perf/tests/shell/trace_btf_general.sh               | 1 -
- tools/perf/tests/shell/trace_exit_race.sh                 | 1 -
- tools/perf/tests/shell/trace_record_replay.sh             | 2 --
- tools/perf/tests/shell/trace_summary.sh                   | 1 -
- 31 files changed, 36 deletions(-)
+ drivers/nvme/target/auth.c | 67 +++++++++++++++++++++-----------------
+ 1 file changed, 37 insertions(+), 30 deletions(-)
 
-diff --git a/tools/perf/tests/shell/annotate.sh b/tools/perf/tests/shell/annotate.sh
-index 689de58e92384..26411edf5cb4e 100755
---- a/tools/perf/tests/shell/annotate.sh
-+++ b/tools/perf/tests/shell/annotate.sh
-@@ -6,7 +6,6 @@ set -e
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index 62708a9c2b3f1..151491cb892e1 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -94,8 +94,11 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
+ 			return 0;
+ 		}
+ 		crypto_free_kpp(ctrl->dh_tfm);
++		kfree_sensitive(ctrl->dh_key);
+ 		ctrl->dh_tfm = NULL;
+ 		ctrl->dh_gid = 0;
++		ctrl->dh_key = NULL;
++		ctrl->dh_keysize = 0;
+ 	}
+ 
+ 	if (dhgroup_id == NVME_AUTH_DHGROUP_NULL)
+@@ -113,38 +116,42 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
+ 			 __func__, ctrl->cntlid, dhgroup_id,
+ 			 PTR_ERR(ctrl->dh_tfm));
+ 		ret = PTR_ERR(ctrl->dh_tfm);
+-		ctrl->dh_tfm = NULL;
+-		ctrl->dh_gid = 0;
+-	} else {
+-		ctrl->dh_gid = dhgroup_id;
+-		pr_debug("%s: ctrl %d setup DH group %d\n",
+-			 __func__, ctrl->cntlid, ctrl->dh_gid);
+-		ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
+-		if (ret < 0) {
+-			pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
+-				 __func__, ctrl->cntlid, ret);
+-			kfree_sensitive(ctrl->dh_key);
+-			ctrl->dh_key = NULL;
+-			return ret;
+-		}
+-		ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
+-		kfree_sensitive(ctrl->dh_key);
+-		ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
+-		if (!ctrl->dh_key) {
+-			pr_warn("ctrl %d failed to allocate public key\n",
+-				ctrl->cntlid);
+-			return -ENOMEM;
+-		}
+-		ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
+-					   ctrl->dh_keysize);
+-		if (ret < 0) {
+-			pr_warn("ctrl %d failed to generate public key\n",
+-				ctrl->cntlid);
+-			kfree(ctrl->dh_key);
+-			ctrl->dh_key = NULL;
+-		}
++		goto err;
+ 	}
+ 
++	ctrl->dh_gid = dhgroup_id;
++	pr_debug("%s: ctrl %d setup DH group %d\n",
++		 __func__, ctrl->cntlid, ctrl->dh_gid);
++	ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
++	if (ret < 0) {
++		pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
++			 __func__, ctrl->cntlid, ret);
++		goto err;
++	}
++	ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
++	ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
++	if (!ctrl->dh_key) {
++		pr_warn("ctrl %d failed to allocate public key\n",
++			ctrl->cntlid);
++		ret = -ENOMEM;
++		goto err;
++	}
++	ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
++				   ctrl->dh_keysize);
++	if (ret < 0) {
++		pr_warn("ctrl %d failed to generate public key\n",
++			ctrl->cntlid);
++		goto err;
++	}
++
++	return 0;
++err:
++	kfree_sensitive(ctrl->dh_key);
++	ctrl->dh_key = NULL;
++	crypto_free_kpp(ctrl->dh_tfm);
++	ctrl->dh_tfm = NULL;
++	ctrl->dh_gid = 0;
++	ctrl->dh_keysize = 0;
+ 	return ret;
+ }
  
- shelldir=$(dirname "$0")
- 
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- testsym="noploop"
-diff --git a/tools/perf/tests/shell/base_probe/test_adding_kernel.sh b/tools/perf/tests/shell/base_probe/test_adding_kernel.sh
-index 555a825d55f24..eadac837f1088 100755
---- a/tools/perf/tests/shell/base_probe/test_adding_kernel.sh
-+++ b/tools/perf/tests/shell/base_probe/test_adding_kernel.sh
-@@ -19,7 +19,6 @@ TEST_RESULT=0
- # include working environment
- . "$DIR_PATH/../common/init.sh"
- 
--# shellcheck source=lib/probe_vfs_getname.sh
- . "$DIR_PATH/../lib/probe_vfs_getname.sh"
- 
- TEST_PROBE=${TEST_PROBE:-"inode_permission"}
-diff --git a/tools/perf/tests/shell/diff.sh b/tools/perf/tests/shell/diff.sh
-index fe05fdebcab5e..88f37b8ef8936 100755
---- a/tools/perf/tests/shell/diff.sh
-+++ b/tools/perf/tests/shell/diff.sh
-@@ -11,7 +11,6 @@ perfdata3=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
- testprog="perf test -w thloop"
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- testsym="test_loop"
-diff --git a/tools/perf/tests/shell/inject_aslr.sh b/tools/perf/tests/shell/inject_aslr.sh
-index c00461828ea79..68911777f1059 100755
---- a/tools/perf/tests/shell/inject_aslr.sh
-+++ b/tools/perf/tests/shell/inject_aslr.sh
-@@ -6,7 +6,6 @@ set -e
- set -o pipefail
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- sym="noploop"
-diff --git a/tools/perf/tests/shell/jitdump-python.sh b/tools/perf/tests/shell/jitdump-python.sh
-index ae86203b14a22..265df76ce8569 100755
---- a/tools/perf/tests/shell/jitdump-python.sh
-+++ b/tools/perf/tests/shell/jitdump-python.sh
-@@ -3,7 +3,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- SHELLDIR=$(dirname $0)
--# shellcheck source=lib/setup_python.sh
- . "${SHELLDIR}"/lib/setup_python.sh
- 
- OUTPUT=$(${PYTHON} -Xperf_jit -c 'import os, sys; print(os.getpid(), sys.is_stack_trampoline_active())' 2> /dev/null)
-diff --git a/tools/perf/tests/shell/list.sh b/tools/perf/tests/shell/list.sh
-index 0c04b3159cef0..14a03e0290ed1 100755
---- a/tools/perf/tests/shell/list.sh
-+++ b/tools/perf/tests/shell/list.sh
-@@ -5,7 +5,6 @@
- set -e
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- list_output=$(mktemp /tmp/__perf_test.list_output.json.XXXXX)
-diff --git a/tools/perf/tests/shell/pipe_test.sh b/tools/perf/tests/shell/pipe_test.sh
-index ce68d850c9838..f4eb129afda20 100755
---- a/tools/perf/tests/shell/pipe_test.sh
-+++ b/tools/perf/tests/shell/pipe_test.sh
-@@ -3,7 +3,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- sym="noploop"
-diff --git a/tools/perf/tests/shell/probe_vfs_getname.sh b/tools/perf/tests/shell/probe_vfs_getname.sh
-index 5fe5682c28cef..36dc319eea0e4 100755
---- a/tools/perf/tests/shell/probe_vfs_getname.sh
-+++ b/tools/perf/tests/shell/probe_vfs_getname.sh
-@@ -4,13 +4,11 @@
- # SPDX-License-Identifier: GPL-2.0
- # Arnaldo Carvalho de Melo <acme@kernel.org>, 2017
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- 
- skip_if_no_perf_probe || exit 2
- [ "$(id -u)" = 0 ] || exit 2
- 
--# shellcheck source=lib/probe_vfs_getname.sh
- . "$(dirname $0)"/lib/probe_vfs_getname.sh
- 
- add_probe_vfs_getname
-diff --git a/tools/perf/tests/shell/python-use.sh b/tools/perf/tests/shell/python-use.sh
-index fd2ee53900602..2d6017d5dd9d9 100755
---- a/tools/perf/tests/shell/python-use.sh
-+++ b/tools/perf/tests/shell/python-use.sh
-@@ -5,7 +5,6 @@
- set -e
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- MODULE_DIR=$(dirname "$(which perf)")/python
-diff --git a/tools/perf/tests/shell/record+probe_libc_inet_pton.sh b/tools/perf/tests/shell/record+probe_libc_inet_pton.sh
-index ab99bef556bf0..2f04a589fe644 100755
---- a/tools/perf/tests/shell/record+probe_libc_inet_pton.sh
-+++ b/tools/perf/tests/shell/record+probe_libc_inet_pton.sh
-@@ -10,9 +10,7 @@
- # SPDX-License-Identifier: GPL-2.0
- # Arnaldo Carvalho de Melo <acme@kernel.org>, 2017
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname "$0")/lib/probe.sh"
--# shellcheck source=lib/probe_vfs_getname.sh
- . "$(dirname "$0")/lib/probe_vfs_getname.sh"
- 
- libc=$(grep -w libc /proc/self/maps | head -1 | sed -r 's/.*[[:space:]](\/.*)/\1/g')
-diff --git a/tools/perf/tests/shell/record+script_probe_vfs_getname.sh b/tools/perf/tests/shell/record+script_probe_vfs_getname.sh
-index 002f7037f1820..ce20663601dc5 100755
---- a/tools/perf/tests/shell/record+script_probe_vfs_getname.sh
-+++ b/tools/perf/tests/shell/record+script_probe_vfs_getname.sh
-@@ -9,13 +9,11 @@
- # SPDX-License-Identifier: GPL-2.0
- # Arnaldo Carvalho de Melo <acme@kernel.org>, 2017
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname "$0")/lib/probe.sh"
- 
- skip_if_no_perf_probe || exit 2
- [ "$(id -u)" = 0 ] || exit 2
- 
--# shellcheck source=lib/probe_vfs_getname.sh
- . "$(dirname "$0")/lib/probe_vfs_getname.sh"
- 
- record_open_file() {
-diff --git a/tools/perf/tests/shell/record.sh b/tools/perf/tests/shell/record.sh
-index fc78ca52075c4..d8a8bb05b39d9 100755
---- a/tools/perf/tests/shell/record.sh
-+++ b/tools/perf/tests/shell/record.sh
-@@ -8,10 +8,8 @@ shelldir=$(dirname "$0")
- . "${shelldir}"/lib/perf_record.sh
- 
- 
--# shellcheck source=lib/waiting.sh
- . "${shelldir}"/lib/waiting.sh
- 
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- testsym="test_loop"
-diff --git a/tools/perf/tests/shell/record_weak_term.sh b/tools/perf/tests/shell/record_weak_term.sh
-index 811b00ffb47a1..da418669ab52c 100755
---- a/tools/perf/tests/shell/record_weak_term.sh
-+++ b/tools/perf/tests/shell/record_weak_term.sh
-@@ -5,7 +5,6 @@
- set -e
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- # Find the first event with a specified period, such as
-diff --git a/tools/perf/tests/shell/script_dlfilter.sh b/tools/perf/tests/shell/script_dlfilter.sh
-index 45c97d4a7d5f9..8e3638875ff51 100755
---- a/tools/perf/tests/shell/script_dlfilter.sh
-+++ b/tools/perf/tests/shell/script_dlfilter.sh
-@@ -5,7 +5,6 @@
- set -e
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- # skip if there's no compiler
-diff --git a/tools/perf/tests/shell/stat+csv_output.sh b/tools/perf/tests/shell/stat+csv_output.sh
-index 7a6f6e1774028..bbffd3fa63235 100755
---- a/tools/perf/tests/shell/stat+csv_output.sh
-+++ b/tools/perf/tests/shell/stat+csv_output.sh
-@@ -6,7 +6,6 @@
- 
- set -e
- 
--# shellcheck source=lib/stat_output.sh
- . "$(dirname $0)"/lib/stat_output.sh
- 
- csv_sep=@
-diff --git a/tools/perf/tests/shell/stat+json_output.sh b/tools/perf/tests/shell/stat+json_output.sh
-index 98fb65274ac4f..702c00f345128 100755
---- a/tools/perf/tests/shell/stat+json_output.sh
-+++ b/tools/perf/tests/shell/stat+json_output.sh
-@@ -9,7 +9,6 @@ set -e
- skip_test=0
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- pythonchecker=$(dirname $0)/lib/perf_json_output_lint.py
- 
-diff --git a/tools/perf/tests/shell/stat+std_output.sh b/tools/perf/tests/shell/stat+std_output.sh
-index ec41f24299d9a..493aa28e6ac12 100755
---- a/tools/perf/tests/shell/stat+std_output.sh
-+++ b/tools/perf/tests/shell/stat+std_output.sh
-@@ -6,7 +6,6 @@
- 
- set -e
- 
--# shellcheck source=lib/stat_output.sh
- . "$(dirname $0)"/lib/stat_output.sh
- 
- stat_output=$(mktemp /tmp/__perf_test.stat_output.std.XXXXX)
-diff --git a/tools/perf/tests/shell/stat_metrics_values.sh b/tools/perf/tests/shell/stat_metrics_values.sh
-index 76f1e99d1273f..a23d36335bf35 100755
---- a/tools/perf/tests/shell/stat_metrics_values.sh
-+++ b/tools/perf/tests/shell/stat_metrics_values.sh
-@@ -3,7 +3,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- grep -q GenuineIntel /proc/cpuinfo || { echo Skipping non-Intel; exit 2; }
-diff --git a/tools/perf/tests/shell/test_arm_callgraph_fp.sh b/tools/perf/tests/shell/test_arm_callgraph_fp.sh
-index 9172dd68a81d3..8adfe81fa8dc5 100755
---- a/tools/perf/tests/shell/test_arm_callgraph_fp.sh
-+++ b/tools/perf/tests/shell/test_arm_callgraph_fp.sh
-@@ -3,7 +3,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- if [ "$(uname -m)" != "aarch64" ]; then
-diff --git a/tools/perf/tests/shell/test_brstack.sh b/tools/perf/tests/shell/test_brstack.sh
-index 71550e0b37baa..fd05ebb5ae743 100755
---- a/tools/perf/tests/shell/test_brstack.sh
-+++ b/tools/perf/tests/shell/test_brstack.sh
-@@ -5,7 +5,6 @@
- # German Gomez <german.gomez@arm.com>, 2022
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- # skip the test if the hardware doesn't support branch stack sampling
-diff --git a/tools/perf/tests/shell/test_data_symbol.sh b/tools/perf/tests/shell/test_data_symbol.sh
-index d61b5659a46d9..edc528c11dda8 100755
---- a/tools/perf/tests/shell/test_data_symbol.sh
-+++ b/tools/perf/tests/shell/test_data_symbol.sh
-@@ -6,7 +6,6 @@
- 
- shelldir=$(dirname "$0")
- 
--# shellcheck source=lib/perf_has_symbol.sh
- . "${shelldir}"/lib/perf_has_symbol.sh
- 
- skip_if_no_mem_event() {
-diff --git a/tools/perf/tests/shell/test_intel_pt.sh b/tools/perf/tests/shell/test_intel_pt.sh
-index 8ee761f03c38b..33d7c80da1f69 100755
---- a/tools/perf/tests/shell/test_intel_pt.sh
-+++ b/tools/perf/tests/shell/test_intel_pt.sh
-@@ -8,7 +8,6 @@ set -e
- perf list pmu | grep -q 'intel_pt//' || exit 2
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/waiting.sh
- . "${shelldir}"/lib/waiting.sh
- 
- skip_cnt=0
-diff --git a/tools/perf/tests/shell/test_perf_data_converter_json.sh b/tools/perf/tests/shell/test_perf_data_converter_json.sh
-index c4f1b59d116f6..39d6cf95aea70 100755
---- a/tools/perf/tests/shell/test_perf_data_converter_json.sh
-+++ b/tools/perf/tests/shell/test_perf_data_converter_json.sh
-@@ -7,7 +7,6 @@ set -e
- err=0
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- perfdata=$(mktemp /tmp/__perf_test.perf.data.XXXXX)
-diff --git a/tools/perf/tests/shell/test_test_junit_output.sh b/tools/perf/tests/shell/test_test_junit_output.sh
-index 5104ac1e1e6de..38a29e646906e 100755
---- a/tools/perf/tests/shell/test_test_junit_output.sh
-+++ b/tools/perf/tests/shell/test_test_junit_output.sh
-@@ -7,7 +7,6 @@ set -e
- err=0
- 
- shelldir=$(dirname "$0")
--# shellcheck source=lib/setup_python.sh
- . "${shelldir}"/lib/setup_python.sh
- 
- result=$(mktemp /tmp/__perf_test.output.xml.XXXXX)
-diff --git a/tools/perf/tests/shell/test_uprobe_from_different_cu.sh b/tools/perf/tests/shell/test_uprobe_from_different_cu.sh
-index 7adf9755d6de2..83505093257d0 100755
---- a/tools/perf/tests/shell/test_uprobe_from_different_cu.sh
-+++ b/tools/perf/tests/shell/test_uprobe_from_different_cu.sh
-@@ -4,7 +4,6 @@
- 
- set -e
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- 
- skip_if_no_perf_probe || exit 2
-diff --git a/tools/perf/tests/shell/trace+probe_vfs_getname.sh b/tools/perf/tests/shell/trace+probe_vfs_getname.sh
-index 7a0b1145d0cd7..28d3aa8a9e332 100755
---- a/tools/perf/tests/shell/trace+probe_vfs_getname.sh
-+++ b/tools/perf/tests/shell/trace+probe_vfs_getname.sh
-@@ -10,7 +10,6 @@
- # SPDX-License-Identifier: GPL-2.0
- # Arnaldo Carvalho de Melo <acme@kernel.org>, 2017
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- 
- skip_if_no_perf_probe || exit 2
-diff --git a/tools/perf/tests/shell/trace_btf_enum.sh b/tools/perf/tests/shell/trace_btf_enum.sh
-index 03e9f680a4a69..b1a659e0245fb 100755
---- a/tools/perf/tests/shell/trace_btf_enum.sh
-+++ b/tools/perf/tests/shell/trace_btf_enum.sh
-@@ -9,7 +9,6 @@ non_syscall="timer:hrtimer_start"
- 
- TESTPROG="perf test -w landlock"
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- skip_if_no_perf_trace || exit 2
- [ "$(id -u)" = 0 ] || exit 2
-diff --git a/tools/perf/tests/shell/trace_btf_general.sh b/tools/perf/tests/shell/trace_btf_general.sh
-index ef2da806be6b1..a7d55dca42294 100755
---- a/tools/perf/tests/shell/trace_btf_general.sh
-+++ b/tools/perf/tests/shell/trace_btf_general.sh
-@@ -4,7 +4,6 @@
- 
- err=0
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- 
- file1=$(mktemp /tmp/file1_XXXX)
-diff --git a/tools/perf/tests/shell/trace_exit_race.sh b/tools/perf/tests/shell/trace_exit_race.sh
-index db300cde94fbc..024ff8f1d388c 100755
---- a/tools/perf/tests/shell/trace_exit_race.sh
-+++ b/tools/perf/tests/shell/trace_exit_race.sh
-@@ -6,7 +6,6 @@
- # lost. Specifically, trace the exiting syscall of "true" 10 times and ensure
- # the output contains 10 correct lines.
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- 
- skip_if_no_perf_trace || exit 2
-diff --git a/tools/perf/tests/shell/trace_record_replay.sh b/tools/perf/tests/shell/trace_record_replay.sh
-index 38fcafcdfb91c..76a7bba6ef23a 100755
---- a/tools/perf/tests/shell/trace_record_replay.sh
-+++ b/tools/perf/tests/shell/trace_record_replay.sh
-@@ -4,9 +4,7 @@
- 
- # Check that perf trace works with record and replay
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
--# shellcheck source=lib/perf_record.sh
- . "$(dirname $0)"/lib/perf_record.sh
- 
- skip_if_no_perf_trace || exit 2
-diff --git a/tools/perf/tests/shell/trace_summary.sh b/tools/perf/tests/shell/trace_summary.sh
-index 22e2651d59191..3a6777ddf51d8 100755
---- a/tools/perf/tests/shell/trace_summary.sh
-+++ b/tools/perf/tests/shell/trace_summary.sh
-@@ -4,7 +4,6 @@
- 
- # Check that perf trace works with various summary mode
- 
--# shellcheck source=lib/probe.sh
- . "$(dirname $0)"/lib/probe.sh
- 
- skip_if_no_perf_trace || exit 2
 -- 
 2.53.0
 
