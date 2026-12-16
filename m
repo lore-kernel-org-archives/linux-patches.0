@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433912;
-	b=wdmzptdN6gjjbO3w6hw9b8sxps2r3lO8mXA40rXoShc0Shbobk7hhJtO5cx8cH4mCR+X
-	 yk4jQtWJJrDnPf/EzvblGbw0A3qhkrFPuinCZ2JYu8eIj+JzowLcRjirKZ8OjwpMJnk9h
-	 S45w1xH8wu4VJ7/7DfvlE+antKTELwZ6mw/fZ73vQ2ynwBLSf6Z5Qge+56QZ9EJnfT28S
-	 3uryT5HXcv/tgcd/4QVg3KbA1+jDoa2w0k+O1AaEHmdgWYlsO9jjn9LPbuvlwAwFad6Sg
-	 HTJM9JKVHJGQVs40DC3CRzNwYYah4u3Da0NFhZayVkh/GmWaRJxZuKTLc8Dze+Pybsw==
+	t=1797433915;
+	b=jWzOdTusK5aykY7jDDNKql/csl5pgr6fPHCQQIUQggRGCaagHnDdfwMJ5FpcM/Qyr8J+
+	 ScHpTfUACHyMRrfDHKxoHpoiym5cCxSYmXdyRF7oFrdiX9m+0IBte0Eknzf20aVIwZZbA
+	 8rdLAeZqExsCZL73uQhgFBLP2Dd2vcKgX+GmdB56DnNINAr1tXcGfwWzgrjyvLK8YNKeF
+	 sgKj19Lyv7jXiOeZLm+Xgw1qjIZlnGnKRm7b7KmCenvu9EHOvmljBiNwHFVn5c/HPTUs4
+	 DxD08Ug7hfEpe7bNN9EWVdMQLhRgL9sBdANEsKyi4cUF61H+nag9Uzr/pyPeAjUCr+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DSSMD2jVEezB4RZbqTlMeZ8vH0lCg/0FS/+fCA5L1AA=;
-	b=yMfXx6B4N7PlIO1oCZr6Hy21QYLh5u09ZWRVozCX2EO5Utlidh4iohkzz+rwsh8AN22w
-	 mHRcuyGWY8+z7SAViu2OeNvZTNUkDXiKnGIwn5kV7ce8AyKsf74lJga2NXbLa67at3juS
-	 lJOqOcuxVXeZPhCLwa5Jup9vKnlgnssorzhzOzEF3TqbFE4FpopP5+fzxOorNW2XO2H7b
-	 nko1nYn/cYTSEP8d9UrQVNG2T/4dbIIKlkMxSmjD5G0uCNSzIbNBF1kJ5crRXZv1DGzRb
-	 n4hdF1Iol+mMy/IbgkVd3cAIelaypWfpKVlkWhLXhKj5hvytQuBMxWlSpDt6FF+jqVg==
+	bh=of06ofV1lmAWyioqMLaRuUbF3de8Av87KcmZwoFxlpo=;
+	b=vIEkAUiNcgraM/ukDd2KLmjuGReWoexridAHJRri2qbMu1iNaTtRe+vgRSiyYMBdEuVQ
+	 /WC/pJ5y8rkPxa3/qcGKNnfKrBiDHug22sAF+XPPbegXUfSIWnI8SFGSVCa3IIFNHTDe6
+	 /JmWxYdvp/+XBqiWz9UMxJVqlcmkfSVXNsWtcyuXKZLC9zWhVk8BeKDW/P7k+wTg41sG5
+	 M8iwK63jqew6IhuC9OdP5UyiwT823Kv07/LGsa3OansDnFT09+Y5pzI3tPqwp6DRHpGZj
+	 O6CYpyTKC3ZQlGG/33lf6ZzaKXJ32zgH40kBMkFaw9untbWibbpMhXQQ3332oaobz0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="E/8t229i";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YxIdo3YS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72337606A31D;
-	Wed, 16 Dec 2026 15:11:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDAF606A324;
+	Wed, 16 Dec 2026 15:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=E/8t229i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B39B11F00936;
-	Wed, 16 Dec 2026 15:11:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YxIdo3YS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF761F01567;
+	Wed, 16 Dec 2026 15:11:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433912;
-	bh=DSSMD2jVEezB4RZbqTlMeZ8vH0lCg/0FS/+fCA5L1AA=;
+	s=korg; t=1797433915;
+	bh=of06ofV1lmAWyioqMLaRuUbF3de8Av87KcmZwoFxlpo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E/8t229iw2brl1GdpR9pmOcLqLeS0JzJ0ImuX1QjumP2Wq30Pett5dFHpyYp9VhTv
-	 GCy4vVcnKQKZ+wYLwEOOQW/PVjCQQsyffq+IsXHUNxPY5nf4CcbnrQtW5TztxOQ88A
-	 pfddLfMBQQdQ2RWpNnJIn3PoSKfMuEckUYiulhjo=
+	b=YxIdo3YSobKZv1rMs4D8SnSMBngD4Yl2PpEhLCH6kfzt80uwQ8MvopQGGItuDQJGL
+	 +jwXujsih2f6cgjg7Lgkx4hy7iKUW74byj3dMJpYITQFw/G1zjOUGeR6SBGJRKAuGs
+	 DDvO+zdgxybVnj6LxYhCZGXU7IPgwjMyIg+8oUkc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Jaewon Jung <jaewon8868@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0365/1124] powerpc32/bpf: return false from bpf_jit_supports_fsession() on ppc32
-Date: Wed, 16 Dec 2026 15:41:46 +0100
-Message-ID: <20261216145351.562508130@linuxfoundation.org>
+Subject: [PATCH 7.3 0367/1124] tracing: Keep copying markers when one instance is stopped
+Date: Wed, 16 Dec 2026 15:41:48 +0100
+Message-ID: <20261216145351.610061346@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,47 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Jaewon Jung <jaewon8868@gmail.com>
 
-[ Upstream commit ba4564fc66ae796f5070925b803e8f3039423ffb ]
+[ Upstream commit 09ee6ce0a9496b39cb8682101912e8f9291df61d ]
 
-bpf_jit_supports_fsession() returns bool. Commit 92258b5bf1ec
-("powerpc32/bpf: Add fsession support") made it return -EOPNOTSUPP on
-ppc32 until fsession is validated there. The negative value converts to
-true, so the verifier does not reject fsession programs on ppc32. Such a
-program loads, and only attaching it fails because
-__arch_prepare_bpf_trampoline() returns -EOPNOTSUPP on ppc32.
+When several instances enable copy_trace_marker, stopping one instance
+can prevent the remaining buffers from receiving markers.
 
-Return false instead. The load then fails with "JIT does not support
-fsession". Tested with a ppc32 kernel on QEMU g3beige.
+Continue copying text and raw markers even if one copy fails. Return the
+largest successful write length, or -ENODEV if no write succeeds.
 
-Fixes: 92258b5bf1ec ("powerpc32/bpf: Add fsession support")
-Reported-by: kernel test robot <lkp@intel.com>
-Reported-by: Dan Carpenter <error27@gmail.com>
-Closes: https://lore.kernel.org/r/202608010958.cYfBCQAC-lkp@intel.com/
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
-Link: https://patch.msgid.link/20261003184226.76740-1-kmehltretter@gmail.com
+Link: https://patch.msgid.link/20261104232046.32519-1-jaewon8868@gmail.com
+Fixes: 7b382efd5e8a ("tracing: Allow the top level trace_marker to write into another instances")
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/powerpc/net/bpf_jit_comp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/trace.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/arch/powerpc/net/bpf_jit_comp.c b/arch/powerpc/net/bpf_jit_comp.c
-index cfe01c3544db5..91b4599fd6010 100644
---- a/arch/powerpc/net/bpf_jit_comp.c
-+++ b/arch/powerpc/net/bpf_jit_comp.c
-@@ -584,7 +584,7 @@ bool bpf_jit_supports_fsession(void)
- 	 * for fsession and trampoline on ppc32.
- 	 */
- 	if (IS_ENABLED(CONFIG_PPC32))
--		return -EOPNOTSUPP;
-+		return false;
- 	return true;
- }
- 
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 43547e4165458..095f8111ec8ec 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -6360,9 +6360,10 @@ tracing_mark_write(struct file *filp, const char __user *ubuf,
+ 	if (tr == &global_trace) {
+ 		guard(rcu)();
+ 		list_for_each_entry_rcu(tr, &marker_copies, marker_list) {
+-			written = write_marker_to_buffer(tr, buf, cnt, ip);
+-			if (written < 0)
+-				break;
++			ssize_t w = write_marker_to_buffer(tr, buf, cnt, ip);
++
++			if (w >= 0 && w > written)
++				written = w;
+ 		}
+ 	} else {
+ 		written = write_marker_to_buffer(tr, buf, cnt, ip);
+@@ -6439,9 +6440,10 @@ tracing_mark_raw_write(struct file *filp, const char __user *ubuf,
+ 	if (tr == &global_trace) {
+ 		guard(rcu)();
+ 		list_for_each_entry_rcu(tr, &marker_copies, marker_list) {
+-			written = write_raw_marker_to_buffer(tr, buf, cnt);
+-			if (written < 0)
+-				break;
++			ssize_t w = write_raw_marker_to_buffer(tr, buf, cnt);
++
++			if (w >= 0 && w > written)
++				written = w;
+ 		}
+ 	} else {
+ 		written = write_raw_marker_to_buffer(tr, buf, cnt);
 -- 
 2.53.0
 
