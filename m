@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438313;
-	b=fyZzB5Zn+kRPIS2VzrkPIpbfL4IDgnUiNqsd0ChbbJkeAMnVKI1z8h3cMQN5oo25dURo
-	 2f1SS5PYVIA1lGYMKq1TAFJnioV/C93BRWbX6m1gMVIFLa43z6jZIZxCduTHo/bD7RANk
-	 s8NuM8JCkGb5T5lFc6Lim32WfN5URoRj8kVl2UIMUCVrBoK0i17yy2NEnGkHkrpVwc0J5
-	 RVUMIokNZHoyYE9Jy1rpezlXqFYicdzWHEv0/wNH2tzev9E8zWaU71PGB/4dcqujp9tW/
-	 NpXGKKezFVKoa1i4/zY8UvRmy13DVkrbHyWTL3ZIHMzizPW2eNGdFDPkarLY+nwsJtQ==
+	t=1797438316;
+	b=qpvM81XuTwWD+HXov9YO7mq5hJANLGtgrQRnRYPNao1ocalwa/OFn0O+msReOsbNG9Rt
+	 l1O1e+/qECfxSKRhubYQ2YEGJuW6NouZqSHPBU15F6zh291KNk9UzL6YYsWryNPAMSf15
+	 ZCOl2FASFagT/jcTXeQv2/Ko0L/D0+xErYU+FQjEoN4Za33IzIaubjTW4EDVpnKeTWsPQ
+	 Veqij/zxvw8vZLA+YpSlUejD7g/CLOtPGK9ft5VWKzaZaRhauKzlp4ZJrKmmrA/GaA8fB
+	 SN/jEGFC4TJ/xvawyRKvEB1j1aEOtuMsQK8XEIBSil1pX1KAG6I1ikCEQxYjB6EFeDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438316;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mtx+3zZfsmILTREwkdM1JD65nqFhjwV+bgCItbFGDIA=;
-	b=LaTygqLWGWgHaPeMYmuKuCxxP0ZZaNa+K2uKoPbMIK0M+E3D1jnicrgiluUczyYT+b3m
-	 1RFvrrMZy+NBpOgmOaryJpBTN0+mX80ekH/eiuu7ajLSRab7b1JEN6ZbvUzQjh6+bf6eu
-	 hAueZIIoI/G79/ISXqN9IEHK0aDceirWKcvyjrn9vdHEdG0mvE6TPgKWHKL+x1mdYICTz
-	 JasPGx0UvqfnBkQFKZetlhdnKqy84HshYej4DUAi6RgklvF5Y87eLzY93Iy6f/k8R+xzr
-	 k8fJCw0XMIWM6a5loOY10TGEsrEFefW7Ma7AAnpQNIFDJ5pCzSUYuXybbepEe9Ydcjw==
+	bh=B+1Us9bJhmqda8A5f+u+nFq0k59e/r5uTaFsVdm8uTg=;
+	b=tj5pJdR1h9PBcNRfPA9FBIxjCv4RM2YJ9qNCj4dnCR13MCnnmgEuddQttIOmFcY5WSFT
+	 SIQODMIvKAh6/rangEf2vqJfF2lADdwUI7RfJg/xN18+L3NAkxMkBzXn1oqKm7aLH/268
+	 9apafUKJgn3CvTk4QUoK7oVRCcDMLE2ovSjyceggWBbnK/M6awPu3Yb35zvAqTbK834z6
+	 8SCiwP9SqDPkVnnI724MHWP/DM3R+Xfevt+Us03GVHagXo1oUjptbaYavxqxPipFLL4/A
+	 Zx+y4/B2RAYMfpVGG+jddzxhjhwsxzVqiyboTOPUD34KQW2KSgPmtJKJ7VyqjfGaxnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DMgiquDo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Dz4fNqw/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDC9606A320;
-	Wed, 16 Dec 2026 16:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88760606A324;
+	Wed, 16 Dec 2026 16:25:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DMgiquDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E15351F01562;
-	Wed, 16 Dec 2026 16:25:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dz4fNqw/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEA461F00936;
+	Wed, 16 Dec 2026 16:25:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438313;
-	bh=Mtx+3zZfsmILTREwkdM1JD65nqFhjwV+bgCItbFGDIA=;
+	s=korg; t=1797438316;
+	bh=B+1Us9bJhmqda8A5f+u+nFq0k59e/r5uTaFsVdm8uTg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DMgiquDoSZ4a+Be4P+a0Y7/qXw34hjnjYJGEeC5wkAG9NqzezgggrspEPqiOUnLnJ
-	 TZbYHQ8XNRpiQ3kIYJstpBXBxIqU5Nam6iBo5WFJ4Qnk6gxTfq8mNN8o1J/sh3mGmO
-	 35dhDjmRqixujQCGGWJyiyD0kc1CDKhGpDzBr5LY=
+	b=Dz4fNqw/newpl68K7Wb8z+rVW2/v3I+SvCuPB8mR5UkZz3tlJxd7d9bg6dn9h8Oi8
+	 mDUBjUOiPNYvsZ0rA8lJ2LsLc5dui5NCoSfoTATfPMLHVPDpV/P70f67GM0JxFCan1
+	 RM5dUSsnIP4sMr/fMKKIcuKV70pMEoZkoEoE5Q0s=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com,
-	Jeremy Dean Clifton <deaner92@yahoo.com>,
+	Markus Probst <markus.probst@posteo.de>,
+	Michael McAllister <me@michaelmcallister.org>,
+	Loic Poulain <loic.poulain@oss.qualcomm.com>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 297/986] Bluetooth: hci_sync: Disable connection works before draining
-Date: Wed, 16 Dec 2026 15:42:36 +0100
-Message-ID: <20261216145336.437988790@linuxfoundation.org>
+Subject: [PATCH 6.18 298/986] Bluetooth: hci_mrvl: Leave the serdev port lifetime to hci_serdev
+Date: Wed, 16 Dec 2026 15:42:37 +0100
+Message-ID: <20261216145336.460137013@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,68 +70,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeremy Dean Clifton <deaner92@yahoo.com>
+From: Michael McAllister <me@michaelmcallister.org>
 
-[ Upstream commit 1ea7a0946b9ea0a962640fc314bdef268e7c2791 ]
+[ Upstream commit c9eb955c4fe2c2611a57625767c4cc57ab8c7558 ]
 
-A connection delayed work whose timer was armed before
-hci_dev_close_sync() can expire while drain_workqueue() runs.
-delayed_work_timer_fn() then queues it on the draining workqueue and
-triggers the "cannot queue ... on wq" warning. hci_conn_drop() can also
-queue disc_work from another context during the drain.
+hci_uart_register_device_priv() opens the port before calling mrvl_open(),
+so Marvell opens it twice. Likewise, mrvl_close() closes it before the
+transport closes it again during unregister or registration error cleanup.
 
-Disable the per-connection delayed works under hdev->lock before
-draining. A disabled work is cancelled and any later attempt to queue
-it fails, so neither the timers nor hci_conn_drop() can queue it. The
-connections are deleted by hci_conn_hash_flush() below, so nothing
-needs to re-enable the works.
+Remove the extra calls and let hci_serdev own the port lifetime. This also
+avoids failing probe when serdev rejects a second open with -EALREADY.
 
-Fixes: 76727c02c1e1 ("Bluetooth: Call drain_workqueue() before resetting state")
-Reported-by: syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5897b3c764f5989ea942
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
+Fixes: be70e5e774a6 ("Bluetooth: hci_mrvl: Add serdev support")
+Reported-by: Markus Probst <markus.probst@posteo.de>
+Closes: https://lore.kernel.org/341e56b1ff7d8a5b109e26e30dfed61faa54d603.camel@posteo.de/
+Signed-off-by: Michael McAllister <me@michaelmcallister.org>
+Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/bluetooth/hci_mrvl.c | 14 --------------
+ 1 file changed, 14 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 9337aa6d9f036..e731e9f9d31b7 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5829,6 +5829,7 @@ static int hci_dev_shutdown(struct hci_dev *hdev)
- 
- int hci_dev_close_sync(struct hci_dev *hdev)
+diff --git a/drivers/bluetooth/hci_mrvl.c b/drivers/bluetooth/hci_mrvl.c
+index c0db366502749..275c2d76c53b0 100644
+--- a/drivers/bluetooth/hci_mrvl.c
++++ b/drivers/bluetooth/hci_mrvl.c
+@@ -57,7 +57,6 @@ struct hci_mrvl_pkt {
+ static int mrvl_open(struct hci_uart *hu)
  {
-+	struct hci_conn *conn;
- 	bool auto_off;
- 	int err = 0;
+ 	struct mrvl_data *mrvl;
+-	int ret;
  
-@@ -5898,6 +5899,22 @@ int hci_dev_close_sync(struct hci_dev *hdev)
- 		hci_dev_unlock(hdev);
- 	}
+ 	BT_DBG("hu %p", hu);
  
-+	/* A delayed work whose timer was armed before close would queue
-+	 * itself while the workqueue is draining. Disable the connection
-+	 * works so that hci_conn_drop() and the timers can no longer queue
-+	 * them. The connections are deleted below, so nothing re-enables
-+	 * them. HCI_UP is clear, so no new connection can be added after
-+	 * this walk.
-+	 */
-+	hci_dev_lock(hdev);
-+	list_for_each_entry(conn, &hdev->conn_hash.list, list) {
-+		disable_delayed_work(&conn->disc_work);
-+		disable_delayed_work(&conn->auto_accept_work);
-+		disable_delayed_work(&conn->idle_work);
-+		disable_delayed_work(&conn->le_conn_timeout);
-+	}
-+	hci_dev_unlock(hdev);
-+
- 	/* Avoid potential lockdep warnings from the *_flush() calls by
- 	 * ensuring the workqueue is empty up front.
- 	 */
+@@ -75,17 +74,7 @@ static int mrvl_open(struct hci_uart *hu)
+ 
+ 	hu->priv = mrvl;
+ 
+-	if (hu->serdev) {
+-		ret = serdev_device_open(hu->serdev);
+-		if (ret)
+-			goto err;
+-	}
+-
+ 	return 0;
+-err:
+-	kfree(mrvl);
+-
+-	return ret;
+ }
+ 
+ static int mrvl_close(struct hci_uart *hu)
+@@ -94,9 +83,6 @@ static int mrvl_close(struct hci_uart *hu)
+ 
+ 	BT_DBG("hu %p", hu);
+ 
+-	if (hu->serdev)
+-		serdev_device_close(hu->serdev);
+-
+ 	skb_queue_purge(&mrvl->txq);
+ 	skb_queue_purge(&mrvl->rawq);
+ 	kfree_skb(mrvl->rx_skb);
 -- 
 2.53.0
 
