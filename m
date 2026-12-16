@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442007;
-	b=UOTL1eEH8Xom5HKc4sT6Ex3uu+UzlBnUIGV0qrdHBsC7I3sYCUJTfulqF0s/zIaunJa/
-	 BaXgeU5mlCY3KNLXFOSkLpnoLnNnhnI8LzO0yJ+El0ykSKhYR3jaSwO+1FFo84F0TgECM
-	 dSeUcFVYvJPs8rcBaSgf9DwNS9JLXc1EyZm7TScTRlGoScce3ijMYKZjfDTxQkH36fL+g
-	 9v1ioISy43NvHsMLOo6vgdAH/lMg0yaxLlSyTOAwoaTdVQdifnM8SCYxBddLAQujzpEpB
-	 CYr47pG+ptTmIbXT3gAyCf9UR9S+iHpIppVTUEHuYvbdHR8OZvpfK2UGPfw9aYn3OUQ==
+	t=1797442010;
+	b=nClWuiCcEYP31hOfjtDgbrLChIelma3joFQrLwXxrEwGHSFONvgMp5Ei5TBnvp/N1rHV
+	 JFj7xsz3dzk6ocmnpv4I3XU1L/0HZszkAtWWWMP6MFTCBjopmawoaI8PQch0aJbMcpT2Z
+	 mzJ3moXhEkxkMhdJE4nHTsUslfX7UFCm7VQNvZ0QBmM3u/5coUnxL1szPNaoHJhDWARci
+	 4EtSbV8rBFAXFiUOr8nVVxZL2LHfyhhmldg1ua4ylJXwzNImqZSRUkWYj8ajQpOF/GWsz
+	 7UZIVkZ0QPEa+TOgvMD1EFWAwptKJV8hNSC7XrPr9Oh2g4wFRH6VPOVA7MzFsg4OHiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442007;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442010;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=P0vtBfYJaOrGpn1iBrBG52ondpRXgmQgnpOAHnt3T6I=;
-	b=C9VGNNNt46129eCmBhXZKxn7mEc/F9I940OQ6hQW/du41wbbIATg8a4xkT/EwZF4Pghp
-	 ebcJs01RD+VpjQODr3q5rswe5/VhPop30TU9L7d7ztR7KFdLdbaEloE5dijejbVXftcJQ
-	 gVNPaOC4LMZ39MHduNbLvyvOT62+D8/D0foISG95G5/Dmql/HbZ+loaq8mS3o6enV2hzy
-	 0VF6G0Bw3mhvW8Dn3SVlG8QCskXqqY8KD30HwdQpGFr1e//jR/Nzq89Oef+7uX+5r8xna
-	 211UpVXXv+/eNhDqrX5I62fyyjDMIH8EtfUE1Ai2Qz8WAdP7VPmMUWaSBGytqE46kgQ==
+	bh=S5K8R+KuxEs1b1Y5NsTW9d9dWDTZ0FTgP9nvxeTgf5U=;
+	b=H+p+kvSpZJwwJxUiZlSQaRv+YMyaON8x764/I894p726sK5zq/WQQN/nkokunj/9TgT9
+	 tdVItID0+REtriO3yvzKF/vVm1BYqE3LHTN7w7xAr3yTz6ehQRcm+rVa6gf2BZ0mV8AKw
+	 7Zl9f70lWz3bfcyxqcgo2nHVvvQZRaPbDQyIGe4yJMXC5CtYAveS3x6zXHpoVSt/rIvy2
+	 4I9gIbZjLiH8bxagCXu0DMUgjOgVLehHpSgT198FRTW+DiZ7JbgAC/gUgf+2GYLBBC47n
+	 CgSSspB/qRYrWL9AHwrZX0G2lhwwSaBf1mwVEsQwlDEl9Qbi7YAKI6BGRIlepMzEi1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j2imclU9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YJPjIzW1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D833606A321;
-	Wed, 16 Dec 2026 17:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC289606A31D;
+	Wed, 16 Dec 2026 17:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j2imclU9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8106E1F01568;
-	Wed, 16 Dec 2026 17:26:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YJPjIzW1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BB8B1F01562;
+	Wed, 16 Dec 2026 17:26:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442007;
-	bh=P0vtBfYJaOrGpn1iBrBG52ondpRXgmQgnpOAHnt3T6I=;
+	s=korg; t=1797442009;
+	bh=S5K8R+KuxEs1b1Y5NsTW9d9dWDTZ0FTgP9nvxeTgf5U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j2imclU92MGM9u47zvgDzitpK47AaEFegVfFXbUDRR5DqrsP8VtvYkH3/DVdsQsAV
-	 4b2qMuk4kHZgGUp3LICWR67StizCG5utdniTcwzzbmqWboYt2zwfqzjTbOp2TCRaEJ
-	 K85GYh9drmI1Rb/CZUqbEvjcYCTd6oF/T6CTyf2Q=
+	b=YJPjIzW1vM6m8z/o4jOl4fZdR7tzdvriq5Z3FG62J4YLrBQq621duu1/f/XDAJATx
+	 W5ylqU9JMkrmMm3F8WRlcwu9YbK/w7yu0Rc30Du7cZjoh1qZyhdvr1EaWAoNJO8HjN
+	 MJs/L7AV1lVWkkvIHynDe61KzSnDG02QxmdqS53w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ye Weihua <yeweihua4@huawei.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 626/747] ASoC: fsl_easrc: fix lock leak in release_context()
-Date: Wed, 16 Dec 2026 15:51:36 +0100
-Message-ID: <20261216145322.418241841@linuxfoundation.org>
+	Hyunho Song <songhh06101@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Manfred Spraul <manfred@colorfullife.com>,
+	Davidlohr Bueso <dave@stgolabs.net>
+Subject: [PATCH 6.12 591/747] ipc/msg: keep expelled receivers from taking new messages
+Date: Wed, 16 Dec 2026 15:51:01 +0100
+Message-ID: <20261216145321.584227003@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -67,64 +69,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ye Weihua <yeweihua4@huawei.com>
+From: Hyunho Song <songhh06101@gmail.com>
 
-The 6.6.y backport of the upstream context ownership fix converted
-upstream's guard(spinlock_irqsave) to manual
-spin_lock_irqsave()/spin_unlock_irqrestore() locking, but the new
-"context is not owned" early return returns with easrc->lock still held:
+commit c24a7b1e6914a04910b2a3a88a37f723b6cd78dd upstream.
 
-	if (easrc->pair[ctx->index] != ctx)
-		return;
+Patch series "ipc/msg: prevent reads after queue permission revocation".
 
-This is precisely the ownership check the commit promises to support, so
-when it is taken the lock is never released and the local CPU keeps IRQs
-disabled; the next easrc lock user deadlocks.
+A process whose read access to a SysV message queue was revoked by IPC_SET
+can receive a message sent afterward.  A blocked receiver needs no
+capability and can have a different UID from the queue owner.  Patch 1
+prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
+window between the read permission check and waiter insertion.
 
-Guard the whole function with guard(spinlock_irqsave), as upstream does,
-so every return path releases the lock.  This is a 6.6.y-only fix;
-mainline uses guard() and is not affected.
+IPC_SET wakes all blocked receivers, including those whose read access is
+unchanged.  Each leaves q_receivers when it runs; a receiver that must
+wait again rejoins at the tail, so IPC_SET can change their FIFO order.
+Until they run, a sender queues a message instead of handing it to one of
+them.  An authorized receiver may then take it from the queue.
 
-Fixes: f1d951e88699 ("ASoC: fsl_easrc: fix context ownership on repeated hw_params")
-Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
-[ sashal: 6.12.y has the same leak from its own backport, f1d951e88699; point Fixes: at that commit ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Waking only receivers whose access was revoked is not a small change.
+IPC_SET runs in the setter's context, but ipcperms() checks current's
+credentials and invokes the security hook.  Deciding which waiters lost
+access would need a way to check each receiver's credentials and security
+policy, with appropriate audit behavior.  Leave that separate from this
+fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
+
+This patch (of 2):
+
+IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
+permission check.  expunge_all() leaves the receiver on q_receivers; a
+sender can hand it a new message before it wakes.  If IPC_SET revoked its
+read access, it receives data that was sent after the revocation.
+
+Mark every receiver that expunge_all() touched and skip it in
+pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
+find it and change its result to -EIDRM.  The sender queues the message
+instead.  On retry, a receiver with read access can take it from the
+queue; a receiver whose read access was revoked gets -EACCES.
+
+Signed-off-by: Hyunho Song <songhh06101@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Hyunho Song <songhh06101@gmail.com>
+Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 ---
- sound/soc/fsl/fsl_easrc.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ ipc/msg.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/sound/soc/fsl/fsl_easrc.c b/sound/soc/fsl/fsl_easrc.c
-index 351a165e240d6..a00f905229c4a 100644
---- a/sound/soc/fsl/fsl_easrc.c
-+++ b/sound/soc/fsl/fsl_easrc.c
-@@ -1343,7 +1343,6 @@ static int fsl_easrc_request_context(int channels, struct fsl_asrc_pair *ctx)
-  */
- static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
- {
--	unsigned long lock_flags;
- 	struct fsl_asrc *easrc;
+--- a/ipc/msg.c
++++ b/ipc/msg.c
+@@ -82,6 +82,7 @@ struct msg_receiver {
+ 	long			r_maxsize;
  
- 	if (!ctx)
-@@ -1351,7 +1350,7 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+ 	struct msg_msg		*r_msg;
++	bool			r_expunge;
+ };
  
- 	easrc = ctx->asrc;
+ /* one msg_sender for each sleeping sender */
+@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
+ 		struct task_struct *r_tsk;
  
--	spin_lock_irqsave(&easrc->lock, lock_flags);
-+	guard(spinlock_irqsave)(&easrc->lock);
+ 		r_tsk = get_task_struct(msr->r_tsk);
++		/* IPC_RMID must still find this waiter and set -EIDRM. */
++		msr->r_expunge = true;
  
- 	/* Nothing to release if the context is not owned by @ctx */
- 	if (easrc->pair[ctx->index] != ctx)
-@@ -1361,8 +1360,6 @@ static void fsl_easrc_release_context(struct fsl_asrc_pair *ctx)
+ 		/* see MSG_BARRIER for purpose/pairing */
+ 		smp_store_release(&msr->r_msg, ERR_PTR(res));
+@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
+ 	struct msg_receiver *msr, *t;
  
- 	easrc->channel_avail += ctx->channels;
- 	easrc->pair[ctx->index] = NULL;
--
--	spin_unlock_irqrestore(&easrc->lock, lock_flags);
- }
+ 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
++		/* IPC_SET needs the receiver to recheck its access. */
++		if (msr->r_expunge)
++			continue;
+ 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
+ 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
+ 					       msr->r_msgtype, msr->r_mode)) {
+@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
+ 			goto out_unlock0;
+ 		}
  
- /*
--- 
-2.53.0
-
++		msr_d.r_expunge = false;
+ 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
+ 		msr_d.r_tsk = current;
+ 		msr_d.r_msgtype = msgtyp;
 
 
