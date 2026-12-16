@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439379;
-	b=Kj+of9y/PaxbOF76+2dozgAXJxAhUt3YZlqDL1rwY18MqUxIJPmFOREV3EAscb1N/ydc
-	 6Un5IBsWaMuNM8V6h0mL0GhlPKlmM3M0+05+3eEIL5TXXon0ONDQ3i0OPEAoqyZG7fwoo
-	 7Mp195ujesFnly9nk/D011ir0cH+sy8Qy8aqvCt9ZTrysqCqoSLtno93JN0+V6DHq9O5O
-	 ceIngJp9wzqhtJl8jfX8z/uZmeLx7V9aT9Poowp+MKhGujCmxoKSWeX/IriLj8zA+c8ib
-	 kQ3QTvWd3pMubg+zeJr9xnUNreMsDJ6w+N57SQsArFybk6jCK9RgOfL7A2ANQfANi+g==
+	t=1797439381;
+	b=up5TIVADNIvEacvuKEZdBpIJNjwG279fx7a7PLtAdxJExYqYHC3atsVRP9zRwOJewBic
+	 v5M/uoo8w7ebLRD4cPnqEhh1gIcGKytdawkAB5T8vkdWqbbXTQAryueSNZUAsAmTg6czq
+	 vXgASPl7gYeM1Y2wL6lvaceQ6Gxd74GAxmUNlRqaqDB4ki0KrnKr0mQKgW4KAEvKsEfn2
+	 jrqdDwblBX/ZUCv4nWiIkN2bEvHN2q5DGaAofOJCp4KDW9mhG2IPaCUPxL8ViGZgguBZo
+	 10GFpUZ+11m+cfnlnWFilTcQGnZ9LoNon1nCrqXG6IuZpib7TpcYIVo4nQS1rLK9xCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439379;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439381;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q27mE9jhHo1ISHQWpb3jjkuJ4reB44SWDO0Y2t0mgBM=;
-	b=rPTlSo0MFOGZZmI7GAtQGvrLpQKvv9fXirMP9Dovmw3EtCXrII45YQjtPzvSs3l2IKRe
-	 DRVEJk3ZfhFmExzqnCHnnmVl7k6Rl+sTXV5RPPfLCwHm4llFqCs6PecaEFf+pCqeemIEj
-	 VLwlSkpnSW0ZE4+Y+mjn2wBYuh03tOuwVH/W83hYQWrSCCMBXlLCWlK6XxeTXRFNLgmQo
-	 guGupXsCdhNjtpn/Mnj/5Nrpc13EkrYwa/0W5Z/lq7Dm4LBTm/TbgItbcZKYj8j51fjAK
-	 b98V4jZ28Fj5key5UyEYMrqoIt58jlSUm6Z0LTpAcPvG4UdNaE/+WQ1eFNrkumAfDVQ==
+	bh=QjrWzFb1qNz5jYM1GImjHERL5m24CROtxCHJ/zEwHik=;
+	b=pYs2SpPTrTA9km4WUovTfZNhj0moOZyoSVo8nnOY5Ypvt+f9DBAlYtREMbjNMULv+Ul1
+	 lBSyU1/Ph1VnwiKZ4w6MF2jyfevMmPmrqVxujOp8+OVrLpHaqHHzrmJExUOJN+Dc71Rv8
+	 vs695Xuz3nuqfG3dKveKVqDoWzbeyhpKa3nKCrDosw4NRO9CqvBOWOTJGD7Fke79bzaob
+	 wkPndKH0y2u+eBgcy9jf16q4Beg5MyhLBO0ZI7+ZD9LLJ6Z00hozrtq91L5lCEkNzp1gW
+	 OjxJCT5DI3EVoiCKX7DMX+uNNhUCHsoG5TFRd0zMxxUG/BMd0i4fwp0cTgC1cja3WXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOfxzcqa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ViUBha3n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264BB606A31D;
-	Wed, 16 Dec 2026 16:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5207606A31D;
+	Wed, 16 Dec 2026 16:43:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WOfxzcqa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334201F01562;
-	Wed, 16 Dec 2026 16:42:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ViUBha3n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00DA11F00936;
+	Wed, 16 Dec 2026 16:43:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439378;
-	bh=q27mE9jhHo1ISHQWpb3jjkuJ4reB44SWDO0Y2t0mgBM=;
+	s=korg; t=1797439381;
+	bh=QjrWzFb1qNz5jYM1GImjHERL5m24CROtxCHJ/zEwHik=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WOfxzcqadz4BuEYZoJGuM8OvLaiBJs6UwVxlxA5AcdP8Hw51eh/oSPpL4QWSqikW6
-	 1hvqRLjgGMNrjv1GdQS2u7y+ABEXzIiXgyGzb9eYrk3j/+pWZdKCiKfoVtsOBOHnX8
-	 jcrXK28ghMSQtT8x5Eei9Qa7OSPYWyVcnohL74e8=
+	b=ViUBha3nI0trM7cfXnClKlaEFztXdtnxPC5PzggIiqhRu+LG7zy7UsiJ/8xt1+Bpl
+	 Y2URYWo+STNd9XreP2NnLMIUYovp+IgDR0q8xBVyW9yrgaBc3XQzRhxYneIY0i+8uh
+	 FQgGi1VOc2UAzn3pW0h1K9nOT3uqzo8aMFNcF/Zs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunho Song <songhh06101@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Manfred Spraul <manfred@colorfullife.com>,
-	Davidlohr Bueso <dave@stgolabs.net>
-Subject: [PATCH 6.18 674/986] ipc/msg: keep expelled receivers from taking new messages
-Date: Wed, 16 Dec 2026 15:48:53 +0100
-Message-ID: <20261216145345.061840011@linuxfoundation.org>
+	Ingo Rohloff <ingo.rohloff@lauterbach.com>,
+	stable <stable@kernel.org>,
+	Neill Kapron <nkapron@google.com>,
+	Hongyu Xie <xiehongyu1@kylinos.cn>
+Subject: [PATCH 6.18 639/986] usb: gadget: f_fs: Fix mmgrab()/mmdrop() balance.
+Date: Wed, 16 Dec 2026 15:48:18 +0100
+Message-ID: <20261216145344.214520685@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,95 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunho Song <songhh06101@gmail.com>
+From: Ingo Rohloff <ingo.rohloff@lauterbach.com>
 
-commit c24a7b1e6914a04910b2a3a88a37f723b6cd78dd upstream.
+commit 101813b8015a53f0e7d118f4e201ec368e7902fa upstream.
 
-Patch series "ipc/msg: prevent reads after queue permission revocation".
+This fixes commit 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime
+handling").  The problem is that the previous patch calls mmgrab() for
+reads and writes, but it only calls mmdrop() for reads.  So with each
+completed async IO write (via an USB IN endpoint) the number of mm_count
+increases.
 
-A process whose read access to a SysV message queue was revoked by IPC_SET
-can receive a message sent afterward.  A blocked receiver needs no
-capability and can have a different UID from the queue owner.  Patch 1
-prevents delivery to a receiver awakened by IPC_SET.  Patch 2 closes the
-window between the read permission check and waiter insertion.
-
-IPC_SET wakes all blocked receivers, including those whose read access is
-unchanged.  Each leaves q_receivers when it runs; a receiver that must
-wait again rejoins at the tail, so IPC_SET can change their FIFO order.
-Until they run, a sender queues a message instead of handing it to one of
-them.  An authorized receiver may then take it from the queue.
-
-Waking only receivers whose access was revoked is not a small change.
-IPC_SET runs in the setter's context, but ipcperms() checks current's
-credentials and invokes the security hook.  Deciding which waiters lost
-access would need a way to check each receiver's credentials and security
-policy, with appropriate audit behavior.  Leave that separate from this
-fix; IPC_SET is infrequent, and the existing wake-all behavior remains.
-
-This patch (of 2):
-
-IPC_SET sets a blocked receiver's result to -EAGAIN so it retries its read
-permission check.  expunge_all() leaves the receiver on q_receivers; a
-sender can hand it a new message before it wakes.  If IPC_SET revoked its
-read access, it receives data that was sent after the revocation.
-
-Mark every receiver that expunge_all() touched and skip it in
-pipelined_send().  Keep it linked until it wakes so IPC_RMID can still
-find it and change its result to -EIDRM.  The sender queues the message
-instead.  On retry, a receiver with read access can take it from the
-queue; a receiver whose read access was revoked gets -EACCES.
-
-Signed-off-by: Hyunho Song <songhh06101@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Hyunho Song <songhh06101@gmail.com>
-Reviewed-by: Manfred Spraul <manfred@colorfullife.com>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: <stable@vger.kernel.org>
+Signed-off-by: Ingo Rohloff <ingo.rohloff@lauterbach.com>
+Link: https://lore.kernel.org/r/20260901120908.14386-4-ingo.rohloff@lauterbach.com
+Fixes: 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling")
+Cc: stable <stable@kernel.org>
+Acked-by: Neill Kapron <nkapron@google.com>
+Reviewed-by: Hongyu Xie <xiehongyu1@kylinos.cn>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261109103714.4000-1-ingo.rohloff@lauterbach.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- ipc/msg.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- ipc/msg.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/usb/gadget/function/f_fs.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/ipc/msg.c
-+++ b/ipc/msg.c
-@@ -82,6 +82,7 @@ struct msg_receiver {
- 	long			r_maxsize;
- 
- 	struct msg_msg		*r_msg;
-+	bool			r_expunge;
- };
- 
- /* one msg_sender for each sleeping sender */
-@@ -255,6 +256,8 @@ static void expunge_all(struct msg_queue
- 		struct task_struct *r_tsk;
- 
- 		r_tsk = get_task_struct(msr->r_tsk);
-+		/* IPC_RMID must still find this waiter and set -EIDRM. */
-+		msr->r_expunge = true;
- 
- 		/* see MSG_BARRIER for purpose/pairing */
- 		smp_store_release(&msr->r_msg, ERR_PTR(res));
-@@ -819,6 +822,9 @@ static inline int pipelined_send(struct
- 	struct msg_receiver *msr, *t;
- 
- 	list_for_each_entry_safe(msr, t, &msq->q_receivers, r_list) {
-+		/* IPC_SET needs the receiver to recheck its access. */
-+		if (msr->r_expunge)
-+			continue;
- 		if (testmsg(msg, msr->r_msgtype, msr->r_mode) &&
- 		    !security_msg_queue_msgrcv(&msq->q_perm, msg, msr->r_tsk,
- 					       msr->r_msgtype, msr->r_mode)) {
-@@ -1178,6 +1184,7 @@ static long do_msgrcv(int msqid, void __
- 			goto out_unlock0;
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -871,8 +871,8 @@ static void ffs_user_copy_worker(struct
+ 		} else {
+ 			ret = -EFAULT;
  		}
+-		mmdrop(io_data->mm);
+ 	}
++	mmdrop(io_data->mm);
  
-+		msr_d.r_expunge = false;
- 		list_add_tail(&msr_d.r_list, &msq->q_receivers);
- 		msr_d.r_tsk = current;
- 		msr_d.r_msgtype = msgtyp;
+ 	io_data->kiocb->ki_complete(io_data->kiocb, ret);
+ 
 
 
