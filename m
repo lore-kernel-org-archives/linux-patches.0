@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433184;
-	b=KENctoCTxgZEkqsq3DzuO9nRg49aCAZvpbErDszIaYFQ0VHnfITpXIpQwwfA0I9/SouE
-	 cznnfO3YS9FiP15E0q3u5HmILzvPEFPsqwDjRKIYBcXpG3B8Nni/0IHIObbi2pKl+wGHu
-	 LG63zUmUZr2TA3xKtuHFYSKKJMiGGZZsYrovagtpZKxszq6QbstAYMR26T8djuwSB3a7l
-	 zR7K9uexZk0bciwd6ibdrMgUyfpCvk+onQPgt2crt335nLtWFZDDoIAaHLyfNLzdHbwjG
-	 9Y3V3TPuwuLsppi94GbDqDoIglsTgpBpU6WEykoz+6yoYcK58/pcIhombWRCv3JG6Yg==
+	t=1797433187;
+	b=HdtHpMb90u1fY+xIMMq78IEHOSCn7eJJZ57j9NVtYHhqhwQUgZ2GdmZQWFpoYER5p/fp
+	 0jgzLhoSaD9Wa50Asou4Hv7PBwIeH05IS7EPAqMziSaDlQMAw3i0J6FB2fpz2eluuHUAw
+	 6AlOxXBfC8dq3VsZcgmuEux7xaavvYYr9kK63PQXmJkwyQo6DPr6yiZePKnhfhzIBGwcb
+	 5FrG1Lp7QXC6k02ywtnIsjWQdGIXeBQzmXz23KXh4u0hPVhWHuPCtWLn975B6xl0lbIXZ
+	 xTSlBuXebB27wlmfNQ1kLLcpwykljjWw8Z13aPKNI7nyOAwTF/EECTNW1EsJ9qtENig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433184;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433187;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rTLWTRkhlwPcrtF3yK+X4V9PhVRflxiGIPTmm31Fxtk=;
-	b=qufJo2hUvz5xYfakqYsOMNBB0887hg3fsUHKuDjLF4vSaUtqNQ1oBuRRpBSpbY8/QRPy
-	 Dd3gO8LDgwgKaen+PN/OrjL8hTktAazLSvT+JKqUU1dFrENtyomhYQJHWh7Ur47b3qxRQ
-	 A1FDRhphjq6i/Cf6ahCMD06OmfvdEvZzHoQRWqa/SVXGBmxuQuB+UmHQXMG7+UbQnx9oA
-	 H9xT0xMAPGz4Xgp9zDrkuqMtOG+MQxe4ELRgRtvukJ2so+9HAZA/BTyNpPNgrMEww9yyu
-	 yJisZFBM+O51Pvuq7E4hRpiKym4oGNkqB8b0eEEhPy7yY/OXUkVl4P5tmMUQYYIIPtw==
+	bh=ldyU6YBFMG2WB/Vpn7p2qLhr9/9gxoLLePYzxUc3z3s=;
+	b=h4FJGerqaa7EiMtC5OZUr0q+yG4Hwr1Vy/WBY5lIFR3kpkv25pQ8vjVY0slM8AmcUBdi
+	 jfPWGfhzr9Z78ymthhtVQozCk+TV/sMFpX6XH2NSbeITSAr//xn2vLP7i8my9PaRrX7C3
+	 u3L1Y4JrXLOqCfN6ZggefH9aaLFMw5VK40yY5qvkktpJnXLKDlYt5KwG2Efe32ei2dmJs
+	 4OinbArqU6ZPsJIIRYyBvodXvaeJ8pObuN8yCVMTPMVtfK/S2zDjeQ+SOiDpe7kWgPfQL
+	 C0ylgsJNS2zgzJZuYvtlh1btGWsl4rjsaqpvhxTijFMLKiFJW65MO/OriQPKugwee3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecJB8yxf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEdkwmby;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED19B606A31D;
-	Wed, 16 Dec 2026 14:59:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F5C606A31D;
+	Wed, 16 Dec 2026 14:59:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ecJB8yxf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 352261F00936;
-	Wed, 16 Dec 2026 14:59:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEdkwmby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009321F00936;
+	Wed, 16 Dec 2026 14:59:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433183;
-	bh=rTLWTRkhlwPcrtF3yK+X4V9PhVRflxiGIPTmm31Fxtk=;
+	s=korg; t=1797433186;
+	bh=ldyU6YBFMG2WB/Vpn7p2qLhr9/9gxoLLePYzxUc3z3s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ecJB8yxf8EMDbYPZGo4tx7CIqQU9Pk9bWHOfOUlPzhEYlEbGwTYzHO4zRdKznCjjE
-	 Et6LTHwKr2WiR+7ux8COB69i8DuK4hTSoOFI2Lt7spxILvm86t0WYQqsmZ7ydsCBld
-	 jnyK84qwvjDYcNQm3Rf1Y2PiuyPuWx82iPDVU+Cs=
+	b=YEdkwmbyJzdhqq5yVosPWSKjHAh38yoOfYiyvF0Uyk3MH0mlG1GGWWMI1QpihVRba
+	 UARaPHTXST4L9FsnhTTaxuhrmn75nufHlRflBSdHFDntC5GrDAPxoWL1HEJ1LmeLO2
+	 JfhLqiHvtZx4l+ZNKn7l68IdX8zstcaZhT1kjRrE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Avi Weiss <thnkslprpt@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Oleg Nesterov <oleg@redhat.com>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0077/1124] uprobes: avoid postponing return-probe SRCU lease expiration
-Date: Wed, 16 Dec 2026 15:36:58 +0100
-Message-ID: <20261216145344.572808797@linuxfoundation.org>
+Subject: [PATCH 7.3 0113/1124] tools/bootconfig: Reject extra positional operands
+Date: Wed, 16 Dec 2026 15:37:34 +0100
+Message-ID: <20261216145345.448655523@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,72 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Avi Weiss <thnkslprpt@gmail.com>
+From: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 
-[ Upstream commit be4c8222d931dc63b69d242b843b44b46fa0b193 ]
+[ Upstream commit 2e0832921f48605fc64fc526fb7173cbde7bae9e ]
 
-prepare_uretprobe() reprograms the per-task return-instance timer on every
-successfully installed return probe. If a traced outer function remains
-active while nested traced calls arrive more frequently than the timeout,
-the shared timer keeps moving forward and the outer instance can hold its
-SRCU read-side lease indefinitely. This delays unrelated synchronous uprobe
-unregister operations that wait for the same SRCU grace period.
+The bootconfig CLI accepts one input path but only checks whether a path
+is missing. Commands with several operands act on the first one and can
+report successful completion. For example, bootconfig -d first.img
+second.img removes bootconfig from only the first image and exits zero.
 
-Keep the first pending expiry by arming the per-task timer only when it is
-not pending. prepare_uretprobe() is the only rearming producer for the
-current task's timer. Order return-instance publication before the pending
-check, and order the timer core's detach before the callback reads the
-return-instance list. These full barriers prevent both sides from missing
-an instance at the expiry boundary.
+Reject surplus operands before calling the command handler. Add tests
+for list, apply and delete with an extra path.
 
-Link: https://lore.kernel.org/all/20261124091252.567037-1-thnkslprpt@gmail.com/
+Link: https://lore.kernel.org/all/6e1358cefd6ed85c1c264cfbe195b913a8a0aca1.1795650002.git.edumucelli@gmail.com/
 
-Fixes: dd1a7567784e ("uprobes: SRCU-protect uretprobe lifetime (with timeout)")
-Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
-Acked-by: Andrii Nakryiko <andrii@kernel.org>
-Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/uprobes.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ tools/bootconfig/main.c             | 5 +++++
+ tools/bootconfig/test-bootconfig.sh | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index a5efeea37a1d5..fc2cc0f99bbed 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -2052,6 +2052,13 @@ static void ri_timer(struct timer_list *timer)
- 	 */
- 	raw_write_seqcount_begin(&utask->ri_seqcount);
+diff --git a/tools/bootconfig/main.c b/tools/bootconfig/main.c
+index 91d893e45aaea..d6bc41c587d73 100644
+--- a/tools/bootconfig/main.c
++++ b/tools/bootconfig/main.c
+@@ -596,6 +596,11 @@ int main(int argc, char **argv)
+ 		return usage();
+ 	}
  
-+	/*
-+	 * expire_timers() calls detach_timer() before invoking us.
-+	 * Order its pending-state store before loading return_instances.
-+	 * A publisher that saw the timer pending must be visible here.
-+	 */
-+	smp_mb();
-+
- 	for_each_ret_instance_rcu(ri, utask->return_instances)
- 		hprobe_expire(&ri->hprobe, false);
- 
-@@ -2304,7 +2311,16 @@ static void prepare_uretprobe(struct uprobe *uprobe, struct pt_regs *regs,
- 	ri->next = utask->return_instances;
- 	rcu_assign_pointer(utask->return_instances, ri);
- 
--	mod_timer(&utask->ri_timer, jiffies + RI_TIMER_PERIOD);
-+	/*
-+	 * Order the return-instance store before timer_pending() loads
-+	 * the pending state. Either the callback sees this instance or
-+	 * we rearm the timer.
-+	 */
-+	smp_mb();
-+	if (!timer_pending(&utask->ri_timer)) {
-+		utask->ri_timer.expires = jiffies + RI_TIMER_PERIOD;
-+		add_timer(&utask->ri_timer);
++	if (argc - optind > 1) {
++		pr_err("Error: Specify only one input path.\n");
++		return usage();
 +	}
++
+ 	path = argv[optind];
  
- 	return;
- free:
+ 	if (apply)
+diff --git a/tools/bootconfig/test-bootconfig.sh b/tools/bootconfig/test-bootconfig.sh
+index 8524c2bc4e5d6..2b6d3a36087f1 100755
+--- a/tools/bootconfig/test-bootconfig.sh
++++ b/tools/bootconfig/test-bootconfig.sh
+@@ -72,6 +72,11 @@ xpass $BOOTCONF -a $TEMPCONF $INITRD
+ echo "File size check"
+ xpass test $new_size -eq $(wc -c < $INITRD)
+ 
++echo "Reject an extra positional path"
++xfail $BOOTCONF -l $INITRD $OUTFILE
++xfail $BOOTCONF -a $TEMPCONF $INITRD $OUTFILE
++xfail $BOOTCONF -d $INITRD $OUTFILE
++
+ echo "Delete command check"
+ xpass $BOOTCONF -d $INITRD
+ 
 -- 
 2.53.0
 
