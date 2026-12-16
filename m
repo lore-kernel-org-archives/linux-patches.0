@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433782;
-	b=hPnn0ENbd+zs8tvaX3I62CcO1fC/G9KZ4v4l75ivIqfmcJqfy2YhbRwrgO19g57I7qzH
-	 gIoREvVQ0kYCx98dIFtZldjgYvUZCyGVVBibrkH+nFsLEKli08XRkMAsb4Nv7W8A7xmt2
-	 ZQxQGSfFli6u/0+hSMbv30OyUXbLrVf6gl8jHabqMGVBHhWeYIs0vxwUO8xvGdaVItkmR
-	 pFPuOgZdAsTZV6YoXkt2wH7+8rARQ/hMOe/PvoTumGQiUDV3POsr5IL9jf/q7QtpgnFBS
-	 yLWMDUv7wxi/O8mWw6lC1yK/Rd6DCPf8+yDBhEz6rX+/rKj4lFOIDJEgz9Fvc/E1F0Q==
+	t=1797433785;
+	b=i1+PG5So07dcPPyNX1oAY3qli7rAM84YkJ6Er1Ubqwck+lrlBQZMx1gNOhfz2QuiiQzf
+	 fp9KJRgprYR639gWhl+cQEUFDaq87w0l1qav6qRhiyBPr1jm25KpCVP9jFSMIiHvQ3L+t
+	 XkiDqZDlplHRQki+PgaiCA/DMGpbIFTdz3ewItDoOFhhA0wzD21kLb8Ttt/Wbf3w107Vg
+	 RT2xywkL5xofoSJJ2hlf9c2fboVg45wCNVNzzncsaOZKB/v4vrzNsb+gZkarut4is59nN
+	 Y0wkEqpjZqxUFGwQPnhKob/9m7V5gcrK/+0Wtixgt9CXMqKz4vlmoF5x64UMXPcBGuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433785;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tzMhoOoMov59lRkZr/OB11w4nP1afHpsztpYJE5/Mf4=;
-	b=Mg9iZ/aWBHRHYeCp6j6DwUBAxKlNW4zHnd2x+OlzH03/WU81FFZzZ3eq1jExCb6G1c56
-	 gTIpCYkvjC3oPtil8+5Vf86WnfhjlDFjNpBHnQ0sW1pNBzYCOZnJeylvfCDnuqKoXKstv
-	 x3WpejYrniR68AKdnAQWeKXugF68Or9eM0onjh1i7RTMCMFAmzXa/DBfWo0ljqLwgv8PJ
-	 Sf8b0lKv4HVrQ7LBEI93TrpPBW2/zuYWx+7o/HITsegoZJOfwFTUacDFbnOxmllYxqJKf
-	 cHXoR4yf1FbDK4slQDpCl9wmULkXA7RKyRkqF0nyx4P4vKJ3+oevHycJG5wyON7PhxQ==
+	bh=ta6UXsbuLt7Ub+MJ/ikiQmcIbZ0zFgSzTh6TViKLZ7U=;
+	b=UMVzi/8ui8I44JGE/Jkw3h5KX6nE25Fki3GYu2WZd6XAEflLcPEVA9o4PT5QN4pDre1Z
+	 aU6Fe1vZfBCg3+Scb5J/a23HnG2cTT4KESYhyw0aYps72vImAr71IexS1XWrpgXXvIQVH
+	 xfd2kWE1pYDrUrNGLUIvc9PGNgvXTM94qQ0b5UKk+JA6fPxFmNOhCm8pZ62a6RwCqcPOS
+	 uq0aXMnneGBbDywTe9Tk2j2CXQMjVlT833FISCAepB9yZ2shBgDn61xYz+192HdAcisVM
+	 Gl6h90rkCL0T7pUc/8sVBt9JXlOFuKf6rMRI+BnVJIiJwmjEE4m1dGh2jhmi7NvyvmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D5lynIA7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VukRvHwm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB57606A31D;
-	Wed, 16 Dec 2026 15:09:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80C94606A320;
+	Wed, 16 Dec 2026 15:09:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D5lynIA7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED9381F0156C;
-	Wed, 16 Dec 2026 15:09:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VukRvHwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD5C61F00936;
+	Wed, 16 Dec 2026 15:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433782;
-	bh=tzMhoOoMov59lRkZr/OB11w4nP1afHpsztpYJE5/Mf4=;
+	s=korg; t=1797433785;
+	bh=ta6UXsbuLt7Ub+MJ/ikiQmcIbZ0zFgSzTh6TViKLZ7U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=D5lynIA7nf/5na+ajZNhjoCpgC73975LX8HLLTOj1ZL6e7xZFUSlk2P3Po59nS4ZD
-	 RT6rp//IjrkSGkqubCZQyEk7shK8Ctv+w+5rYcOXYBelGq2Iw2ixm9YEhZvDfdw6Ed
-	 lN6y1wg0NHEemeTiW2wZbDo/Trmkgyf3nRdx882w=
+	b=VukRvHwmJKgPwCbZpyasuLHzZCMsV6DHHVyIXF/qSeRnnC1rjRhVbztyCEe73m0kR
+	 5snYiwgRj2bKKzF/hC/0kn2g0HSXZUy4oaBZBxpw4hX0b2HxZ/YnmmdwdJhYEgRn7k
+	 guCmtqcssaKP4Nc2OSvP/aXH5M6Y0ZjtOjWratQs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Valerio Setti <vsetti@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
 	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0289/1124] ASoC: meson: aiu-fifo: prevent sleeping when spinlock is held
-Date: Wed, 16 Dec 2026 15:40:30 +0100
-Message-ID: <20261216145349.681525938@linuxfoundation.org>
+Subject: [PATCH 7.3 0290/1124] ASoC: cs35l56: Only write ASP1TXn registers when widget is powered-up
+Date: Wed, 16 Dec 2026 15:40:31 +0100
+Message-ID: <20261216145349.705325744@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,181 +68,246 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Valerio Setti <vsetti@baylibre.com>
+From: Richard Fitzgerald <rf@opensource.cirrus.com>
 
-[ Upstream commit 0d40a91ca56e727851fddf3567982e14bcdbde5b ]
+[ Upstream commit 0085428e834ccd7d1dda72bd1e3bd3f74d93645f ]
 
-dai_links in the gx-card are atomic which means that the DAI trigger
-callback is called with the spinlock held. This means that usage of
-potentially sleeping functions (e.g. mutexes) is not allowed here.
+Cache the value written to the "ASP1 TXn Source" controls and write them
+to registers only when the widget is powered-up. Remove them from the
+regmap defaults table so regmap won't write them during a regcache_sync().
 
-'snd_soc_component_write'/'snd_soc_component_read' take the component's
-io_mutex on entry.
+The ASP registers have multiple ownership, depending on the hardware
+design. They can be owned by the firmware, or by a MCU on a secondary
+control interface, or by the driver. If the driver doesn't own control
+of the ASP it must not overwrite the registers.
 
-Replace usage of these functions in:
-- 'aiu_fifo_i2s_trigger'
-- 'fifo_spdif_trigger'
-- 'aiu_fifo_pointer'
+ALSA control read/write now goes to cached values in struct
+cs35l56_private. The values are written out if the widget powers up,
+which can only happen if the machine driver has connected the ASP DAI in
+a DAIlink. If the control value is changed while the widget is powered
+the change will be deferred until the next widget power-up. Changing
+the hardware mux on-the-fly while active is not supported.
 
-This is meant to resolve the following runtime bug found while starting I2S
-playback on an OdroidC2 device where the kernel was built enabling
-CONFIG_DEBUG_ATOMIC_SLEEP and CONFIG_PROVE_LOCKING:
-
-  Playback device is hw:0,0
-  Stream parameters are 44100Hz, S16_LE, 2 channels
-  Sine wave rate is 1000.0000Hz
-  Rate set to 44100Hz (requested 44100Hz)
-  Buffer size range from 128 to 262144
-  Period size range from 64 [   21.012074] BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  [   21.018009] in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 267, name: speaker-test
-  [   21.026184] preempt_count: 1, expected: 0
-  [   21.030151] RCU nest depth: 0, expected: 0
-  [   21.034205] locks held by speaker-test/267: 1, last CPU#3:
-  [   21.039638]  #0: ffff000003dbd910 (&group->lock#2){....}-{3:3}, at: snd_pcm_stream_lock_irq+0x40/0x60
-  [   21.048782] irq event stamp: 5274
-  [   21.052059] hardirqs last  enabled at (5273): [<ffff800081494240>] _raw_spin_unlock_irq+0x38/0x80
-  [   21.060856] hardirqs last disabled at (5274): [<ffff8000814935c8>] _raw_spin_lock_irq+0x80/0x90
-  [   21.069481] softirqs last  enabled at (5238): [<ffff8000800f9aec>] handle_softirqs+0x584/0x5e0
-  [   21.078020] softirqs last disabled at (5231): [<ffff800080010324>] __do_softirq+0x1c/0x28
-  [   21.086133] CPU: 3 UID: 0 PID: 267 Comm: speaker-test Not tainted 7.3.0 #2 PREEMPT
-  [   21.086141] Hardware name: Hardkernel ODROID-C2 (DT)
-  [   21.086145] Call trace:
-  [   21.086149]  show_stack+0x20/0x40 (C)
-  [   21.086160]  dump_stack_lvl+0x6c/0x98
-  [   21.086171]  dump_stack+0x18/0x24
-  [   21.086179]  __might_resched+0x160/0x230
-  [   21.086189]  __might_sleep+0x50/0x90
-  [   21.086197]  __mutex_lock+0x64/0x8a0
-  [   21.086206]  mutex_lock_nested+0x2c/0x40
-  [   21.086215]  snd_soc_component_write+0x38/0x80
-  [   21.086227]  aiu_fifo_i2s_trigger+0x74/0x90
-  [   21.086237]  soc_dai_trigger.part.0+0x44/0x90
-  [   21.086246]  snd_soc_pcm_dai_trigger+0x174/0x280
-  [   21.086255]  soc_pcm_trigger+0xe4/0x1f0
-  [   21.086265]  dpcm_dai_trigger_fe_be+0x30/0xb0
-  [   21.086276]  dpcm_fe_dai_do_trigger+0x11c/0x1a0
-  [   21.086287]  dpcm_fe_dai_trigger+0x40/0x60
-  [   21.086296]  snd_pcm_do_start+0x4c/0x80
-  [   21.086307]  snd_pcm_action_single+0x50/0xc0
-  [   21.086316]  snd_pcm_action+0x88/0xb0
-  [   21.086325]  snd_pcm_start+0x2c/0x40
-  [   21.086335]  __snd_pcm_lib_xfer+0x660/0x810
-  [   21.086345]  snd_pcm_common_ioctl+0xa20/0x17e0
-  [   21.086356]  snd_pcm_ioctl+0x3c/0x60
-  [   21.086366]  __arm64_sys_ioctl+0xac/0x110
-  [   21.086376]  invoke_syscall+0x5c/0x120
-  [   21.086386]  el0_svc_common.constprop.0+0x48/0xf0
-  [   21.086395]  do_el0_svc+0x24/0x40
-  [   21.086404]  el0_svc+0x54/0x3b0
-  [   21.086414]  el0t_64_sync_handler+0xa0/0xf0
-  [   21.086424]  el0t_64_sync+0x198/0x1a0
-
-Note: the return value of 'regmap_read' in 'aiu_fifo_pointer' is
-intentionally ignored. Regmap is MMIO here and read failures shouldn't
-happen. Also 'axg-fifo.c' is doing the same in its 'axg_fifo_pcm_pointer'.
-
-Fixes: e8712315c44d ("ASoC: soc-component: use io_mutex correctly")
-Fixes: 6b59c53c8adc ("ASoC: meson: aiu: fifo-spdif: soft reset the S/PDIF datapath on start/stop")
-Signed-off-by: Valerio Setti <vsetti@baylibre.com>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-Link: https://patch.msgid.link/20261113-aiu-fifo-fix-sleep-on-spinlock-v2-1-f72015c933bf@baylibre.com
+Fixes: 9351cf3fd92dc ("ASoC: cs35l56: Only patch ASP registers if the DAI is part of a DAIlink")
+Signed-off-by: Richard Fitzgerald <rf@opensource.cirrus.com>
+Link: https://patch.msgid.link/20261113112935.2926431-2-rf@opensource.cirrus.com
 Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/meson/aiu-fifo-i2s.c   | 15 ++++++++++++---
- sound/soc/meson/aiu-fifo-spdif.c | 14 ++++++++++----
- sound/soc/meson/aiu-fifo.c       |  3 ++-
- 3 files changed, 24 insertions(+), 8 deletions(-)
+ sound/soc/codecs/cs35l56-shared.c |  12 ----
+ sound/soc/codecs/cs35l56.c        | 104 ++++++++++++++++++++++++------
+ sound/soc/codecs/cs35l56.h        |   1 +
+ 3 files changed, 86 insertions(+), 31 deletions(-)
 
-diff --git a/sound/soc/meson/aiu-fifo-i2s.c b/sound/soc/meson/aiu-fifo-i2s.c
-index eccbc16b293ad..8f785241585df 100644
---- a/sound/soc/meson/aiu-fifo-i2s.c
-+++ b/sound/soc/meson/aiu-fifo-i2s.c
-@@ -5,6 +5,7 @@
+diff --git a/sound/soc/codecs/cs35l56-shared.c b/sound/soc/codecs/cs35l56-shared.c
+index b37f65cd4d336..c44bf8bc4e0cd 100644
+--- a/sound/soc/codecs/cs35l56-shared.c
++++ b/sound/soc/codecs/cs35l56-shared.c
+@@ -39,10 +39,6 @@ static const struct reg_sequence cs35l56_asp_patch[] = {
+ 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
+ 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
+ 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
+-	{ CS35L56_ASP1TX1_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX2_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX3_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX4_INPUT,		0x00000000 },
+ };
  
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-+#include <linux/regmap.h>
- #include <sound/pcm_params.h>
- #include <sound/soc.h>
- #include <sound/soc-dai.h>
-@@ -48,14 +49,22 @@ static int aiu_fifo_i2s_trigger(struct snd_pcm_substream *substream, int cmd,
- 				struct snd_soc_dai *dai)
- {
- 	struct snd_soc_component *component = dai->component;
+ int cs35l56_set_asp_patch(struct cs35l56_base *cs35l56_base)
+@@ -117,10 +113,6 @@ static const struct reg_default cs35l56_reg_defaults[] = {
+ 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
+ 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
+ 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
+-	{ CS35L56_ASP1TX1_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX2_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX3_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX4_INPUT,		0x00000000 },
+ 	{ CS35L56_SWIRE_DP3_CH1_INPUT,		0x00000018 },
+ 	{ CS35L56_SWIRE_DP3_CH2_INPUT,		0x00000019 },
+ 	{ CS35L56_SWIRE_DP3_CH3_INPUT,		0x00000029 },
+@@ -145,10 +137,6 @@ static const struct reg_default cs35l63_reg_defaults[] = {
+ 	{ CS35L56_ASP1_FRAME_CONTROL5,		0x00020100 },
+ 	{ CS35L56_ASP1_DATA_CONTROL1,		0x00000018 },
+ 	{ CS35L56_ASP1_DATA_CONTROL5,		0x00000018 },
+-	{ CS35L56_ASP1TX1_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX2_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX3_INPUT,		0x00000000 },
+-	{ CS35L56_ASP1TX4_INPUT,		0x00000000 },
+ 	{ CS35L56_SWIRE_DP3_CH1_INPUT,		0x00000018 },
+ 	{ CS35L56_SWIRE_DP3_CH2_INPUT,		0x00000019 },
+ 	{ CS35L56_SWIRE_DP3_CH3_INPUT,		0x00000029 },
+diff --git a/sound/soc/codecs/cs35l56.c b/sound/soc/codecs/cs35l56.c
+index 573cc71a1910d..284afc0026cc3 100644
+--- a/sound/soc/codecs/cs35l56.c
++++ b/sound/soc/codecs/cs35l56.c
+@@ -178,41 +178,91 @@ static const struct snd_kcontrol_new cs35l63_controls[] = {
+ 			 SNDRV_CTL_ELEM_ACCESS_READ | SNDRV_CTL_ELEM_ACCESS_VOLATILE),
+ };
+ 
++static int cs35l56_asp_tx_get(struct snd_kcontrol *kcontrol,
++			      struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_soc_dapm_context *dapm = snd_soc_dapm_kcontrol_to_dapm(kcontrol);
++	struct snd_soc_component *component = snd_soc_dapm_to_component(dapm);
++	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
++	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
++
++	snd_soc_dapm_mutex_lock(dapm);
++	ucontrol->value.enumerated.item[0] =
++		snd_soc_enum_val_to_item(e, cs35l56->asp_tx_input[e->shift_l]);
++	snd_soc_dapm_mutex_unlock(dapm);
++
++	return 0;
++}
++
++static int cs35l56_asp_tx_put(struct snd_kcontrol *kcontrol,
++			      struct snd_ctl_elem_value *ucontrol)
++{
++	struct snd_soc_dapm_context *dapm = snd_soc_dapm_kcontrol_to_dapm(kcontrol);
++	struct snd_soc_component *component = snd_soc_dapm_to_component(dapm);
++	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
++	struct soc_enum *e = (struct soc_enum *)kcontrol->private_value;
++	unsigned int item = ucontrol->value.enumerated.item[0];
 +	unsigned int val;
-+	int ret;
- 
- 	switch (cmd) {
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
--		snd_soc_component_write(component, AIU_RST_SOFT,
--					AIU_RST_SOFT_I2S_FAST);
--		snd_soc_component_read(component, AIU_I2S_SYNC);
-+		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_I2S_FAST);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to write register on trigger");
++	bool change = false;
 +
-+		ret = regmap_read(component->regmap, AIU_I2S_SYNC, &val);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to read register on trigger");
- 		break;
++	if (item >= e->items)
++		return -EINVAL;
++
++	val = snd_soc_enum_item_to_val(e, item);
++
++	snd_soc_dapm_mutex_lock(dapm);
++	if (cs35l56->asp_tx_input[e->shift_l] != val)
++		change = true;
++
++	cs35l56->asp_tx_input[e->shift_l] = val;
++	snd_soc_dapm_mutex_unlock(dapm);
++
++	if (change)
++		snd_soc_dapm_mux_update_power(dapm, kcontrol, item, e, NULL);
++
++	return change;
++}
++
++/* The shift field of each virtual enum holds the ASP TX channel index. */
+ static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx1_enum,
+-				  CS35L56_ASP1TX1_INPUT,
++				  SND_SOC_NOPM,
+ 				  0, CS35L56_ASP_TXn_SRC_MASK,
+ 				  cs35l56_tx_input_texts,
+ 				  cs35l56_tx_input_values);
+ 
+ static const struct snd_kcontrol_new asp1_tx1_mux =
+-	SOC_DAPM_ENUM("ASP1TX1 SRC", cs35l56_asp1tx1_enum);
++	SOC_DAPM_ENUM_EXT("ASP1TX1 SRC", cs35l56_asp1tx1_enum,
++			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
+ 
+ static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx2_enum,
+-				  CS35L56_ASP1TX2_INPUT,
+-				  0, CS35L56_ASP_TXn_SRC_MASK,
++				  SND_SOC_NOPM,
++				  1, CS35L56_ASP_TXn_SRC_MASK,
+ 				  cs35l56_tx_input_texts,
+ 				  cs35l56_tx_input_values);
+ 
+ static const struct snd_kcontrol_new asp1_tx2_mux =
+-	SOC_DAPM_ENUM("ASP1TX2 SRC", cs35l56_asp1tx2_enum);
++	SOC_DAPM_ENUM_EXT("ASP1TX2 SRC", cs35l56_asp1tx2_enum,
++			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
+ 
+ static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx3_enum,
+-				  CS35L56_ASP1TX3_INPUT,
+-				  0, CS35L56_ASP_TXn_SRC_MASK,
++				  SND_SOC_NOPM,
++				  2, CS35L56_ASP_TXn_SRC_MASK,
+ 				  cs35l56_tx_input_texts,
+ 				  cs35l56_tx_input_values);
+ 
+ static const struct snd_kcontrol_new asp1_tx3_mux =
+-	SOC_DAPM_ENUM("ASP1TX3 SRC", cs35l56_asp1tx3_enum);
++	SOC_DAPM_ENUM_EXT("ASP1TX3 SRC", cs35l56_asp1tx3_enum,
++			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
+ 
+ static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_asp1tx4_enum,
+-				  CS35L56_ASP1TX4_INPUT,
+-				  0, CS35L56_ASP_TXn_SRC_MASK,
++				  SND_SOC_NOPM,
++				  3, CS35L56_ASP_TXn_SRC_MASK,
+ 				  cs35l56_tx_input_texts,
+ 				  cs35l56_tx_input_values);
+ 
+ static const struct snd_kcontrol_new asp1_tx4_mux =
+-	SOC_DAPM_ENUM("ASP1TX4 SRC", cs35l56_asp1tx4_enum);
++	SOC_DAPM_ENUM_EXT("ASP1TX4 SRC", cs35l56_asp1tx4_enum,
++			  cs35l56_asp_tx_get, cs35l56_asp_tx_put);
+ 
+ static SOC_VALUE_ENUM_SINGLE_DECL(cs35l56_sdw1tx1_enum,
+ 				CS35L56_SWIRE_DP3_CH1_INPUT,
+@@ -282,6 +332,16 @@ static int cs35l56_play_event(struct snd_soc_dapm_widget *w,
  	}
- 
-diff --git a/sound/soc/meson/aiu-fifo-spdif.c b/sound/soc/meson/aiu-fifo-spdif.c
-index a9861c5d66374..297834bce1c7a 100644
---- a/sound/soc/meson/aiu-fifo-spdif.c
-+++ b/sound/soc/meson/aiu-fifo-spdif.c
-@@ -69,15 +69,21 @@ static int fifo_spdif_trigger(struct snd_pcm_substream *substream, int cmd,
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
--		snd_soc_component_write(component, AIU_RST_SOFT,
--					AIU_RST_SOFT_958_FAST);
-+		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_958_FAST);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to write register on trigger");
-+
- 		fifo_spdif_dcu_enable(component, true);
- 		break;
- 	case SNDRV_PCM_TRIGGER_SUSPEND:
- 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
- 	case SNDRV_PCM_TRIGGER_STOP:
--		snd_soc_component_write(component, AIU_RST_SOFT,
--					AIU_RST_SOFT_958_FAST);
-+		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_958_FAST);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to write register on trigger");
-+
- 		fifo_spdif_dcu_enable(component, false);
- 		break;
- 	default:
-diff --git a/sound/soc/meson/aiu-fifo.c b/sound/soc/meson/aiu-fifo.c
-index 8b54f9681d00c..edb47095c059d 100644
---- a/sound/soc/meson/aiu-fifo.c
-+++ b/sound/soc/meson/aiu-fifo.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-+#include <linux/regmap.h>
- #include <linux/dma-mapping.h>
- #include <sound/pcm_params.h>
- #include <sound/soc.h>
-@@ -38,7 +39,7 @@ snd_pcm_uframes_t aiu_fifo_pointer(struct snd_soc_component *component,
- 	struct snd_pcm_runtime *runtime = substream->runtime;
- 	unsigned int addr;
- 
--	addr = snd_soc_component_read(component, fifo->mem_offset + AIU_MEM_RD);
-+	regmap_read(component->regmap, fifo->mem_offset + AIU_MEM_RD, &addr);
- 
- 	return bytes_to_frames(runtime, addr - (unsigned int)runtime->dma_addr);
  }
+ 
++static int cs35l56_asp_tx_event(struct snd_soc_dapm_widget *w,
++				struct snd_kcontrol *kcontrol, int event)
++{
++	struct snd_soc_component *component = snd_soc_dapm_to_component(w->dapm);
++	struct cs35l56_private *cs35l56 = snd_soc_component_get_drvdata(component);
++
++	return regmap_write(cs35l56->base.regmap, CS35L56_ASP1TX1_INPUT + (4 * w->shift),
++			    cs35l56->asp_tx_input[w->shift]);
++}
++
+ static const struct snd_soc_dapm_widget cs35l56_dapm_widgets[] = {
+ 	SND_SOC_DAPM_REGULATOR_SUPPLY("VDD_B", 0, 0),
+ 	SND_SOC_DAPM_REGULATOR_SUPPLY("VDD_AMP", 0, 0),
+@@ -299,14 +359,18 @@ static const struct snd_soc_dapm_widget cs35l56_dapm_widgets[] = {
+ 			    CS35L56_ASP_RX1_EN_SHIFT, 0),
+ 	SND_SOC_DAPM_AIF_IN("ASP1RX2", NULL, 1, CS35L56_ASP1_ENABLES1,
+ 			    CS35L56_ASP_RX2_EN_SHIFT, 0),
+-	SND_SOC_DAPM_AIF_OUT("ASP1TX1", NULL, 0, CS35L56_ASP1_ENABLES1,
+-			     CS35L56_ASP_TX1_EN_SHIFT, 0),
+-	SND_SOC_DAPM_AIF_OUT("ASP1TX2", NULL, 1, CS35L56_ASP1_ENABLES1,
+-			     CS35L56_ASP_TX2_EN_SHIFT, 0),
+-	SND_SOC_DAPM_AIF_OUT("ASP1TX3", NULL, 2, CS35L56_ASP1_ENABLES1,
+-			     CS35L56_ASP_TX3_EN_SHIFT, 0),
+-	SND_SOC_DAPM_AIF_OUT("ASP1TX4", NULL, 3, CS35L56_ASP1_ENABLES1,
+-			     CS35L56_ASP_TX4_EN_SHIFT, 0),
++	SND_SOC_DAPM_AIF_OUT_E("ASP1TX1", NULL, 0, CS35L56_ASP1_ENABLES1,
++			       CS35L56_ASP_TX1_EN_SHIFT, 0,
++			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
++	SND_SOC_DAPM_AIF_OUT_E("ASP1TX2", NULL, 1, CS35L56_ASP1_ENABLES1,
++			       CS35L56_ASP_TX2_EN_SHIFT, 0,
++			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
++	SND_SOC_DAPM_AIF_OUT_E("ASP1TX3", NULL, 2, CS35L56_ASP1_ENABLES1,
++			       CS35L56_ASP_TX3_EN_SHIFT, 0,
++			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
++	SND_SOC_DAPM_AIF_OUT_E("ASP1TX4", NULL, 3, CS35L56_ASP1_ENABLES1,
++			       CS35L56_ASP_TX4_EN_SHIFT, 0,
++			       cs35l56_asp_tx_event, SND_SOC_DAPM_PRE_PMU),
+ 
+ 	SND_SOC_DAPM_MUX("ASP1 TX1 Source", SND_SOC_NOPM, 0, 0, &asp1_tx1_mux),
+ 	SND_SOC_DAPM_MUX("ASP1 TX2 Source", SND_SOC_NOPM, 0, 0, &asp1_tx2_mux),
+@@ -1428,6 +1492,8 @@ static int _cs35l56_component_probe(struct snd_soc_component *component)
+ 
+ 	BUILD_BUG_ON(ARRAY_SIZE(cs35l56_tx_input_texts) != ARRAY_SIZE(cs35l56_tx_input_values));
+ 
++	memset(&cs35l56->asp_tx_input, 0, sizeof(cs35l56->asp_tx_input));
++
+ 	cs35l56->dsp.part = kasprintf(GFP_KERNEL, "cs35l%02x", cs35l56->base.type);
+ 	if (!cs35l56->dsp.part)
+ 		return -ENOMEM;
+diff --git a/sound/soc/codecs/cs35l56.h b/sound/soc/codecs/cs35l56.h
+index b46f410f0e093..020bee21c8066 100644
+--- a/sound/soc/codecs/cs35l56.h
++++ b/sound/soc/codecs/cs35l56.h
+@@ -49,6 +49,7 @@ struct cs35l56_private {
+ 	int speaker_id;
+ 	u32 rx_mask;
+ 	u32 tx_mask;
++	u8 asp_tx_input[4];
+ 	u8 asp_slot_width;
+ 	u8 asp_slot_count;
+ 	bool tdm_mode;
 -- 
 2.53.0
 
