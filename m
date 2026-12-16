@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443332;
-	b=ZPmTmHj+OFyh0kbrqSV2+ZzHwLPwezNtI5RD8HHPdVNDCnWkGL7vHq6ukAYfq5Ba0L14
-	 OeNbtE/nMY7Z+9D0sKD5OXQXu5WR1LI3yUG3jx77HWTeJ49dHFH6bZnCn9Opkqqfj1eOs
-	 cneGVgq62lzPZKslKIW77RbcYaSUAHaqCkMHA6vcwcal9gw/jgHs7kyjmqdv3ApOiBjjF
-	 6FvKGcvv/H+x0Ot26GTKsMD5je5j8LkF0Y7rBH1t70jbWCISpu9iGEG7kqLz+L/1Tc/rx
-	 FdRDpahLEJsK5MTqXDGzwArrFyDPHdoiH3bO6bRAEnXdAyEoGv9Pr39TdJdpo0OFIHg==
+	t=1797443335;
+	b=neTD2t9D53PEGaSo9lpDZckDAX5tODzSCuFFvyuv9oMyCggJbEFS5qX2JolDa3XtDh5u
+	 AaCAbQ6hWhF7KizvxvSSeQq7ToLuvX+0AbsLSu4Aroq+odDE9n+WVl2GMXDvvwfw+zvhs
+	 EYiGdCohfobSt8aVh/bI6bvVKSFBEYlkmoQO2gYoDnoxKgVoA1hNhVMWUG0xgK210L2fT
+	 ertMDJ4kOvpOgkOuuJ8CJ2hyq60Lr2XNhMeuUn3ciOddeOQyo+XV4YbeVlZgq29vOV27X
+	 Nj0Mq21a9vjd6KE2DeYlS7dUz5sRZLPj3QZ9MN14XRSVXnqj3XXU+3zwY6R5vHun2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443335;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2mF4YvoTwdmm1KgCKnkVGs+NjUluDbBEftQKxqjM6DA=;
-	b=VIiwzWB3Kn67k4ncMTxO+I8XWBGvhrN6YipgcE6FYY/UvMKEGoE4ztw5FN/sYl6x+NEY
-	 WOt/b8EaS6zmnXXoEIG9SWVprKow7DdrPd++1hysnFn+gOvshgcKqdL/spzy11WTmnkC1
-	 1s5G5+QzetDNjsuUMpvGgtnJYuXVQ2ahs9b6KWDV36o0lWimQ4ta3Yl0FFcMg8/tdXK6B
-	 8ILFGLkmBfzAnWr9Ot03Nsbix+2CURG2+YVikSFfI3uMz64KSo7vL6tHtIREd86TjlKCl
-	 tZRFNHWBc/JZ1T9J9cXFVl7Q7wAeKucbvGYsdbPsDECjOPvdQgaQDHcUF1X49Uz0/IA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=UZYooXIWdNTNV1y35xeq5iFgDLpiOv1KSzP9tfAdv+0=;
+	b=G4RQpmUVtIUS/TFg3DlI9cwcjdNgEgQDKTBr/JpADaG3QT3DDaTGrlZLM+yMLtVwkW9t
+	 UTIRo4puNSQmLFd8sPiN3p2mAy7tdL+lAg96vhjmWtX4a7oGC4fVc6ES1WIjt/b5drZI6
+	 OwMhy5LebnvMDELBUrHn5DHK/r09LkRjc7d0+2Frntz/9JvekuLxvt8rM6lmVIvAsnZbt
+	 ePigMf3CqRNQ9sht2xtnD9h/117EYswM6ValVk1DQNm1v4uO7B8RT79oM/9v5bKd5v5Ii
+	 P8G3iCJrAdusrliVXZ8Q8OuDgj1yO01UPeccQ0sHB/QTFuCvb4QK/hIJS+02BbWEiHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFHgyWsp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DmejuNlU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D46B5606A31D;
-	Wed, 16 Dec 2026 17:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D71606A31D;
+	Wed, 16 Dec 2026 17:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LFHgyWsp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36F951F00936;
-	Wed, 16 Dec 2026 17:48:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DmejuNlU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27621F00936;
+	Wed, 16 Dec 2026 17:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443332;
-	bh=2mF4YvoTwdmm1KgCKnkVGs+NjUluDbBEftQKxqjM6DA=;
+	s=korg; t=1797443335;
+	bh=UZYooXIWdNTNV1y35xeq5iFgDLpiOv1KSzP9tfAdv+0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LFHgyWspNbr4nsygtfXTWDU/lte8TSiA30ZrLYyRrKoGUcrmW/SAv7pVX5gWC7Hrz
-	 dzcBCIsML+2ifHDxkOzTJMENGOthWWrSZU5XOVKSF06FUjT0VlwUH1oaIg4ckwpNA1
-	 JuKlPrlMkGtD0OjXgF0Nr8IqZTIG0rrmmOp1A4rw=
+	b=DmejuNlUGNc9X4RIcsE0hTEW60xPwttClBWGIwUBkqFOxGb5MgO4g2AOvIM+/WK1N
+	 UhVRWFXWX6+snyf1v3FodbBphm1nx7/KCCl0yGprviwH5PCec11GJzw2UgjSKsDHVe
+	 CZh2kcUSgaEn2GXSI11ZmeMFcCIZN2+JPRQ8HLFs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Yifan Feng <evanfengff@gmail.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Subject: [PATCH 6.6 348/631] ftrace: Reject "!!" in front of a set_ftrace_filter command
-Date: Wed, 16 Dec 2026 15:48:44 +0100
-Message-ID: <20261216145303.349747556@linuxfoundation.org>
+	"Felix K." <fk@mutemail.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH 6.6 322/631] wifi: ath9k_htc: fix beacon slot selection once TSF exceeds 2^42 us
+Date: Wed, 16 Dec 2026 15:48:18 +0100
+Message-ID: <20261216145302.672170890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -62,57 +63,90 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: Felix K. <fk@mutemail.de>
 
-commit 041d89bf5b0135e17fcadf8048c8b7c965c587c0 upstream.
+commit 05497f91c322d00c9cf8f27255090a544223c5fd upstream.
 
-A command written to set_ftrace_filter with two '!' in front of the
-function glob triggers the WARN_ON() in
-unregister_ftrace_function_probe_func():
+ath9k_htc_choose_bslot() derives the beacon slot from the TSF reported
+in the SWBA event as
 
-  # echo '!!vfs_read:traceoff' >> set_ftrace_filter
-  WARNING: kernel/trace/ftrace.c:5675 at unregister_ftrace_function_probe_func+0x662/0x870
+	tsftu = TSF_TO_TU(tsf >> 32, tsf);
+	slot = ((tsftu % intval) * ATH9K_HTC_MAX_BCN_VIF) / intval;
 
-The command callbacks strip the first '!' and pass the rest as the glob
-of the probe to remove. filter_parse_regex() then reports the second
-'!' as a negated glob, which function probes do not support.
+TSF_TO_TU() truncates its result to 32 bits, so tsftu is
+(tsf / 1024) mod 2^32 and wraps every 2^42 us (~50.9 days). 2^32 is not
+a multiple of the beacon interval (2^32 mod 100 = 96 for the default
+of 100 TU), so every wrap shifts the computed position within the
+beacon interval by 4 TU. Depending on where in the interval the SWBA
+event arrives, the wrong slot is chosen after one or more wraps. The
+state only recovers when the TSF is reset.
 
-Return -EINVAL for such input in ftrace_process_regex(), before a
-command callback is called.
+Compute the offset within the beacon interval from the 64-bit TSF
+instead. For TSF values below 2^42 us and an even beacon interval the
+result is identical to the old calculation. TSF_TO_TU() in htc.h has no
+other user and is removed.
 
+This is the same issue as in ath9k_beacon_choose_slot(), which is fixed
+separately. Compile tested only, I do not have ath9k_htc hardware.
+
+Fixes: 832f6a18fc2a ("ath9k_htc: Add beacon slots")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261119191205.32892-1-evanfengff@gmail.com
-Fixes: 23b4ff3aa479 ("ftrace: add traceon traceoff commands to enable/disable the buffers")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Reviewed-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Felix K. <fk@mutemail.de>
+Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
+Link: https://patch.msgid.link/20261022105656.4175421-1-fk@mutemail.de
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/ftrace.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/ath/ath9k/htc.h            |    2 --
+ drivers/net/wireless/ath/ath9k/htc_drv_beacon.c |   10 +++++-----
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
---- a/kernel/trace/ftrace.c
-+++ b/kernel/trace/ftrace.c
-@@ -5198,6 +5198,13 @@ static int ftrace_process_regex(struct f
+--- a/drivers/net/wireless/ath/ath9k/htc.h
++++ b/drivers/net/wireless/ath/ath9k/htc.h
+@@ -39,8 +39,6 @@
+ #define ATH_RESTART_CALINTERVAL   1200000 /* 20 minutes */
  
- 	/* command found */
+ #define ATH_DEFAULT_BMISS_LIMIT 10
+-#define TSF_TO_TU(_h, _l) \
+-	((((u32)(_h)) << 22) | (((u32)(_l)) >> 10))
  
-+	/*
-+	 * A double "!!" confuses the parser. This isn't a boolean operation,
-+	 * simply reject it.
-+	 */
-+	if (func[0] == '!' && func[1] == '!')
-+		return -EINVAL;
-+
- 	command = strsep(&next, ":");
+ extern struct ieee80211_ops ath9k_htc_ops;
+ extern int htc_modparam_nohwcrypt;
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_beacon.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_beacon.c
+@@ -266,20 +266,20 @@ static int ath9k_htc_choose_bslot(struct
+ {
+ 	struct ath_common *common = ath9k_hw_common(priv->ah);
+ 	u64 tsf;
+-	u32 tsftu;
++	u32 offset;
+ 	u16 intval;
+ 	int slot;
  
- 	mutex_lock(&ftrace_cmd_mutex);
+ 	intval = priv->cur_beacon_conf.beacon_interval;
+ 
+ 	tsf = be64_to_cpu(swba->tsf);
+-	tsftu = TSF_TO_TU(tsf >> 32, tsf);
+-	slot = ((tsftu % intval) * ATH9K_HTC_MAX_BCN_VIF) / intval;
++	div_u64_rem(tsf, TU_TO_USEC(intval), &offset);
++	slot = (offset * ATH9K_HTC_MAX_BCN_VIF) / TU_TO_USEC(intval);
+ 	slot = ATH9K_HTC_MAX_BCN_VIF - slot - 1;
+ 
+ 	ath_dbg(common, BEACON,
+-		"Choose slot: %d, tsf: %llu, tsftu: %u, intval: %u\n",
+-		slot, tsf, tsftu, intval);
++		"Choose slot: %d, tsf: %llu, offset: %u, intval: %u\n",
++		slot, tsf, offset, intval);
+ 
+ 	return slot;
+ }
 
 
