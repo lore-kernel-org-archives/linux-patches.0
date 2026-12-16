@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435861;
-	b=ot2zoAoykIosQ5QiTb7oXFwBGi5DWU3Ij0+dy37EBx9dvmAt1Tic+gI53L0bcLca0u/a
-	 nXqdMx43eE2G4ZAuNBLhbJgXIOHSrvrHrznP+JiRR3KX1+5yTFnDl87xxgefzAEWWrooO
-	 RQ/VpBfHHQcjQUqWH25QDzCHUMPnQoK2ZqgUQrDY5+4sjajM9mDP/9ayAjNY73MH1C6Cg
-	 qucjutN8YsK9VTp86Y6Axq60qUkll/qOdMqC/Dgu0uLV0QMb18/zfH0SQlQ2gr2NlXuzr
-	 fCL2/wPL8XTPLbAwAEgDzDkOGVQPePcuNm6JaqWooS9ApU5bEEF0NzQzAAPAYyL+/Ow==
+	t=1797435864;
+	b=bTh6k1pVvEp/XralwpXBKAwKFpdfYDjeo8I0Z2yxVHelSGwtbX6aA94CEUwyQzizLU6C
+	 zgVuC7V/q/GGVTk1sknap0QFpCbwFw6iNvki2tqRuVEAU4jbwXXo2H1Ff/QJmEWVtSoxv
+	 8Tl9VdnTMnP3LgiZuQXRh3yrcYYipwwvjNY6C1VepPSr1/aAfrOyzbdNTLz2QQJ1nR1N0
+	 gXHeTJaAZoT4rJRhCMK3NJKFuw9WqLgxGVD4Xu8kewqn7Nc3dWPyEhUt0y0f10z3NnbEP
+	 AQMONE3DI/bgf7IMN1eEoeqc8DdzQwljNYeWwcWWSRR0XYyw65pG+xUN0KYeedcgU/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435864;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BAqF2/KZHoOgniBdUGVqDy4OpqYCj42kx13/N7wADy0=;
-	b=ObOX7fcuj4N83Aknj0lSkIQat6Pke0zQrpnDUnsutaLQqNqgDsDto6XZ6jzSNsx0P5Pd
-	 w77ZsXLYZK3qLe8bZYL1CXp0Y1SqlnnbVdbzIKyaIATyaydQ/QkCn1epU00Coc3WFpbAk
-	 5+uayTkG4tQSpmJLSJbAI9PaUUhTeKPQBWyIA0kzSQIfoiK6LlqDytGEV0JDm+O5Ev/gZ
-	 iKNMt0BirTneI5N18IsuuM8Cg7j8XCYBArH/JQXC0xlHbR9wCkBF/9QhcR9g/VuQqHqgb
-	 6RkYaqPlFuiZ5syX3QVbaSsfrhJTkdS+yW58aHuSFo2y47FnFKS6YXlXGSIo5hSJoiw==
+	bh=Q7hzMmnnMeY+WVsh1FrN976hknpw12ubfPr7GoAxG2g=;
+	b=utBDe4MKR/x1qvBAtZv1nqEM1bfb7EfrjqYtxRfbJ3wE1BUBxYzrvDyY+WhBn+1SzpRt
+	 UK59zvFK8E8maVN3OQlSw/ZSwnA8pB4NBUa1kznGNB8yRAsmobneBn7Pwp8DA2NRZrOie
+	 pL6TwO0wFciikDa4jqKTYRPl3sBm7HOoz4Gtc/vs5J/bm44eEqfY5UnkkOmb8Ust/5VwG
+	 zHr7SgCfwRlc0JoOHe1lkYYXYmNSCW4slj+dB4uSaJN06wBSTTXDRCv0pkq38B3boS69r
+	 Bc/DAAw7w3VIbylYqI/75Mb3wdLQDtMWuqFw1ccosaovTT+o5e6TMgp+Z7h+rfXAA+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KN3gPTnS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUrc1gMR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDFF3606A324;
-	Wed, 16 Dec 2026 15:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68F6606A31D;
+	Wed, 16 Dec 2026 15:44:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KN3gPTnS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F09D1F00936;
-	Wed, 16 Dec 2026 15:44:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VUrc1gMR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AE4D1F01567;
+	Wed, 16 Dec 2026 15:44:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435861;
-	bh=BAqF2/KZHoOgniBdUGVqDy4OpqYCj42kx13/N7wADy0=;
+	s=korg; t=1797435864;
+	bh=Q7hzMmnnMeY+WVsh1FrN976hknpw12ubfPr7GoAxG2g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KN3gPTnSX1Se3lc4aKm1g/GgzLv3G5EMHFyeiFKqkTzBPKqz8/W3ir9zi5vhm087V
-	 X/ewlaA6487sdvKThk7zXzCeOPxaxWNNJvZP3Sf4gjFRBlObUZmDLD5KjyjontHJmy
-	 IX8kLaRhSB9JQxVXBKx0z4moSlpshlA7M40fZQDU=
+	b=VUrc1gMRxX6QIfL3lkTiBblwRLZHk2XQxhgqgKH+9/UHZnSAXNLbwtfUKD+S2MkS2
+	 H269f2AUDvEHl68XChGI8WNOviVMBKD2SpP572L9ehdYGOItvGvtzWVItjV4up7GVG
+	 4rQ9Oyjbs4BE51qqqVY56A6w+2spr0K4I5xdktpQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Borislav Petkov (AMD)" <bp@alien8.de>,
 	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
 	stable@kernel.org
-Subject: [PATCH 7.3 0849/1124] EDAC/versalnet: Use designated initializer for rpmsg_channel_info
-Date: Wed, 16 Dec 2026 15:49:50 +0100
-Message-ID: <20261216145404.103900392@linuxfoundation.org>
+Subject: [PATCH 7.3 0850/1124] EDAC/versalnet: Fix use-after-free in remove_one_mc()
+Date: Wed, 16 Dec 2026 15:49:51 +0100
+Message-ID: <20261216145404.128197453@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,65 +71,47 @@ Content-Transfer-Encoding: 8bit
 
 From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 
-commit 348730838f0f742ad496d1165eb011b7ecaab031 upstream.
+commit a95cfe28d0d96b68826498aab90e494b9f6bd22c upstream.
 
-Replace field-by-field assignment of struct rpmsg_channel_info with
-a designated initializer. The old strscpy() call used strlen() as the
-destination size, which truncated the channel name. Use the string literal
-(via EDAC_RPMSG_CHAN_NAME) in the initializer so the full name is passed to
-rpmsg_create_ept().
+device_unregister() drops the last reference on the device and invokes
+versal_edac_release() which calls kfree(dev). The subsequent call to
+edac_mc_del_mc(mci->pdev) then dereferences the freed pointer.
 
-  [ bp: Drop EDAC_ prefix and align members vertically. ]
+Save the device pointer, call edac_mc_del_mc() and edac_mc_free() first, then
+device_unregister() last so the device is freed only after all users are done
+with it.
+
+  [ bp: Massage commit message. ]
 
 Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
 Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
 Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
 Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
 Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261118142213.100581-3-shubhrajyoti.datta@amd.com
+Link: https://patch.msgid.link/20261118142213.100581-4-shubhrajyoti.datta@amd.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/edac/versalnet_edac.c |   14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ drivers/edac/versalnet_edac.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 --- a/drivers/edac/versalnet_edac.c
 +++ b/drivers/edac/versalnet_edac.c
-@@ -70,6 +70,8 @@
- #define XDDR5_BUS_WIDTH_32		1
- #define XDDR5_BUS_WIDTH_16		2
+@@ -765,11 +765,14 @@ static void versal_edac_release(struct d
+ static void remove_one_mc(struct mc_priv *priv, int i)
+ {
+ 	struct mem_ctl_info *mci;
++	struct device *dev;
  
-+#define RPMSG_CHAN_NAME	"error_ipc"
+ 	mci = priv->mci[i];
+-	device_unregister(mci->pdev);
+-	edac_mc_del_mc(mci->pdev);
++	dev = mci->pdev;
 +
- /**
-  * struct ecc_error_info - ECC error log information.
-  * @burstpos:		Burst position.
-@@ -713,21 +715,21 @@ static int rpmsg_cb(struct rpmsg_device
++	edac_mc_del_mc(dev);
+ 	edac_mc_free(mci);
++	device_unregister(dev);
  }
  
- static struct rpmsg_device_id amd_rpmsg_id_table[] = {
--	{ .name = "error_ipc" },
-+	{ .name = RPMSG_CHAN_NAME },
- 	{ },
- };
- MODULE_DEVICE_TABLE(rpmsg, amd_rpmsg_id_table);
- 
- static int rpmsg_probe(struct rpmsg_device *rpdev)
- {
--	struct rpmsg_channel_info chinfo;
-+	struct rpmsg_channel_info chinfo = {
-+		.src	= RPMSG_ADDR_ANY,
-+		.dst	= rpdev->dst,
-+		.name	= RPMSG_CHAN_NAME,
-+	};
- 	struct mc_priv *pg;
- 
- 	pg = (struct mc_priv *)amd_rpmsg_id_table[0].driver_data;
--	chinfo.src = RPMSG_ADDR_ANY;
--	chinfo.dst = rpdev->dst;
--	strscpy(chinfo.name, amd_rpmsg_id_table[0].name,
--		strlen(amd_rpmsg_id_table[0].name));
- 
- 	pg->ept = rpmsg_create_ept(rpdev, rpmsg_cb, NULL, chinfo);
- 	if (!pg->ept)
+ static int init_one_mc(struct mc_priv *priv, struct platform_device *pdev, int i)
 
 
