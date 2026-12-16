@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435692;
-	b=Fws7kijiRsg2FcknbkG6876OhCrQqiKjzEhto8jz9yKJpUe4jgChcFbU6i3snWDJgRKf
-	 sypYS7JoWtEcFEfSCGz8ymXwt6TSQKL8QVxkcfMl1gCh/m96ePImyGegS+fjQb5EFmZL0
-	 EYG6mxoe2P9K/PmNrRjiHevHrZiL4kRMVQWIEhF6ZvkizdjMXMqYKeql9uQPs4CVV9NC8
-	 qjN5dpMHrN+X7FClDPGcv3OSmj3KqHsqoMzDBN+uGJSdO+sGzj8JP6XXqK0hM0vEVQgKW
-	 19lFguvOeXMosI9U+TqNG9XY5A/NY3OzEO97gA4Mqhvu7G0T/29d3EIq27JEnEwPafA==
+	t=1797435695;
+	b=PmkcC+gv7bgg+ucKZRbuHPQDTYQ0RSg3Zsyu+s+sgtiBkSFD7IUeT5Krz6F+LJ9uckIC
+	 cHTGvMc6r680ozz4356a9dRvya5px+pgToEP5npg+Tbv5k/IW9hrzZip9nR09WoEjJoHy
+	 YGSDIWGGhZI3MN1ztUK5p37yDvmtuni2+x//qn3iasBTQgXEhI97gVkvbp11Z79tw5nGN
+	 eoAl31ky49LdDKel/dsBWGeBgrd3YjF7o9sbuazTwWmUbTpOLWzkoNPtfdSabOI4SkCem
+	 rduYlukStW354Pb5iChcKDNReqzFufsKPoXXt8ryKPbUCUsf0Cpq/a8Td0y7geDhqDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435695;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nLSxq3bhCXoctOZ5HK8DdCAzxpNzbgMB0gQYXqsUios=;
-	b=kOkcXTNDrgUGjZtRuiODB6qkE1xmLUfgkpDgNizqJHKbMdvAodEwuOFWfF95/C1AApTe
-	 o7LvDbHXg1LK8LqKDJrOoVl1IqYHlT8lfWUesuurs15UGcp3TQAuRAT5F5E13GgNz5uZU
-	 X3ULA7NvKAjWMorzmRdI0ovqnfQlMQw8Q6imJhxiUvp336pIG0g56q03ook8QdYzeRgaH
-	 JquKMBKAmjR/TpRHE2R+xAJWp4Ka+wEA/g9iYJxuO+YDLWXPcZaapQYQD4m5POn/mON5v
-	 /ju5LtZmt8n1JBsyBIxNaRdoXMSwVBlfOiGrXrc65PDEdfokNwqS3cyztEnwqGHjLMA==
+	bh=rBZOKkPQQWinOpePd1p+O0Q1fXZyvvvu2g3SMG8THME=;
+	b=hCv8MM9ZFGv+VybSa4bYWZkVT1XgyU6SQLrPrZrS2/y7mlB0B1DpMAmo4A/eOGcnykZq
+	 k53YxA8XDJ0Q+xgQ5MU+x8aU0Vzu688EczmDtCvIcAnSydkpJu/ve04UChgg9WaRgBycS
+	 nvMRYoYxuER95zr62LvTnp2AR7D4Q2XJWa9W9NNLfnXQSjZbMnqAJa0iTw4XMNefYhp7/
+	 HHo6Vnbf7bGsQvyjXvdLgTJyUEG71E9WeMkuE+6zm95b9iLcfbiOWFJ7H6VyBooq2zB78
+	 vRno4jLcONAJVZRcAhETsYTziE+GefT+LQOqCf0D3tcw+3s6Ll1QGocN/zkdqSnPNQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1HMlg2M;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaugQZ85;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89A16606A31D;
-	Wed, 16 Dec 2026 15:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7335A606A320;
+	Wed, 16 Dec 2026 15:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1HMlg2M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEED81F00936;
-	Wed, 16 Dec 2026 15:41:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaugQZ85
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F241F01562;
+	Wed, 16 Dec 2026 15:41:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435692;
-	bh=nLSxq3bhCXoctOZ5HK8DdCAzxpNzbgMB0gQYXqsUios=;
+	s=korg; t=1797435695;
+	bh=rBZOKkPQQWinOpePd1p+O0Q1fXZyvvvu2g3SMG8THME=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j1HMlg2M3ZFE7hIHFdVREa9G4lc3ZMv6jXMW3CY8jy9bl+kC1wDV5naVhXLStjcpS
-	 11Hr5FGsAX10YR2gme5+9dBx7P1cYIbpN/cx2AWAn2kKFcZ1q3SrT+LR5gjMMSntRw
-	 R0hrZXjURif/gXoqy3mb541DRD1+RQP3IPNH3zf8=
+	b=SaugQZ85Um1ftWV6077FHLVV95xPF+RdacQ2/er9L/HL4qCXcf7Zp7OaLSvWRFo6e
+	 0tFVcfZAPiTEfIlAYpyd4J1DUJhTh07S98pXaewlrzN8xi7HgOMt8b3u+/GEPvfmjK
+	 rijCow2sw/HGbuBgrYdCoFf/CuOX29cLQMZ9081w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0791/1124] devlink: fix bus name copy size in notify filter set
-Date: Wed, 16 Dec 2026 15:48:52 +0100
-Message-ID: <20261216145402.634955357@linuxfoundation.org>
+	Chris Mason <mason@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Subject: [PATCH 7.3 0792/1124] fprobe: Use unique IDs to tell fprobes apart
+Date: Wed, 16 Dec 2026 15:48:53 +0100
+Message-ID: <20261216145402.659188217@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,62 +67,282 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-commit 4f9ee510c55e7a476625963816dcf114abfe3d29 upstream.
+commit 9b053c350a4ab17ac9d7a8da91ad2d0742e4488b upstream.
 
-devlink_nl_notify_filter_set_doit() stores the bus name and the device
-name in one buffer of data_size bytes, the sum of both attribute lengths
-plus their terminators. The bus name is copied with nla_strscpy() using
-the whole data_size as the destination size, and the return value plus
-one is added to data_offset without checking it.
+fprobe_return() can call the wrong fprobe's exit_handler, or a NULL
+pointer, if an fprobe is unregistered while the traced function sleeps.
 
-The policy does not limit the length of either string, so the sum can
-exceed U16_MAX. nla_strscpy() then triggers WARN_ON_ONCE() and returns
--E2BIG without copying. Adding -E2BIG + 1 to data_offset, a size_t,
-makes pos point 6 bytes before flt->data, inside the filter header. The
-device name copy fails the same way and flt->dev_name is set to the bad
-pos. The command still returns 0 and attaches the broken filter. It
-does not require any capability, so an unprivileged user can trigger:
+fprobe_fgraph_entry() stores a pointer to the fprobe on the shadow stack.
+If that fprobe is freed and a new one reuses the memory, fprobe_return()
+can't tell them apart:
 
-  WARNING: lib/nlattr.c:779 at nla_strscpy
-  Call Trace:
-  devlink_nl_notify_filter_set_doit
+    traced function             tracefs
+    ===============             =======
+    fprobe_fgraph_entry()
+      write_fprobe_header(old)
+    schedule()
+                                unregister_fprobe(old)
+                                register_fprobe(new)  /* same memory */
+    fprobe_return()             /* other fprobes still need it */
+      fprobe_registered(old)    /* true, finds new */
+      new->exit_handler()       /* NULL if new is entry-only */
 
-Pass the size of the bus name's own part of the buffer to nla_strscpy()
-and advance by that size. Each copy is now bounded by one attribute
-length plus one, which never exceeds U16_MAX, so nla_strscpy() cannot
-fail.
+The fix used here is to store an ID instead of the pointer. Each
+registration gets a new one.
 
-Found by an automated code-checking tool. The warning was reproduced
-in QEMU with an unmodified kernel by sending the command with two 40000
-byte names as an unprivileged user. With the fix the same request
-returns 0 without a warning or KASAN report, and filtering of netdevsim
-notifications by bus and device name works as before.
+fprobe_return() can find an earlier tracer's timestamp where it expects an
+ID. To tell them apart, IDs are stored with the top bit set.
 
-Fixes: 13b127d25784 ("devlink: add a command to set notification filter and use it for multicasts")
+If an fprobe is registered again while the traced function sleeps, it no
+longer sees that function return.
+
+Link: https://lore.kernel.org/all/20261208213303.15984-2-mason@kernel.org/
+
+Fixes: 4346ba160409 ("fprobe: Rewrite fprobe on function-graph tracer")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Link: https://patch.msgid.link/20261201-kbug-l1233-v1-1-e42766f6d4d9@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/devlink/netlink.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ include/linux/fprobe.h |    4 +
+ kernel/trace/fprobe.c  |  116 +++++++++++++++++++------------------------------
+ 2 files changed, 51 insertions(+), 69 deletions(-)
 
---- a/net/devlink/netlink.c
-+++ b/net/devlink/netlink.c
-@@ -62,9 +62,8 @@ int devlink_nl_notify_filter_set_doit(st
+--- a/include/linux/fprobe.h
++++ b/include/linux/fprobe.h
+@@ -38,6 +38,7 @@ struct fprobe_hlist_node {
+  * @hlist: The hlist node for existence checking hash table.
+  * @rcu: rcu_head for RCU deferred release.
+  * @fp: The fprobe which owns this fprobe_hlist.
++ * @id: The ID of @fp.
+  * @size: The size of @array.
+  * @array: The fprobe_hlist_node for each address to probe.
+  */
+@@ -45,6 +46,7 @@ struct fprobe_hlist {
+ 	struct hlist_node		hlist;
+ 	struct rcu_head			rcu;
+ 	struct fprobe			*fp;
++	u64				id;
+ 	int				size;
+ 	struct fprobe_hlist_node	array[] __counted_by(size);
+ };
+@@ -57,6 +59,7 @@ struct fprobe_hlist {
+  * @entry_data_size: The private data storage size.
+  * @entry_handler: The callback function for function entry.
+  * @exit_handler: The callback function for function exit.
++ * @id: The unique ID of this registration.
+  * @hlist_array: The fprobe_hlist for fprobe search from IP hash table.
+  */
+ struct fprobe {
+@@ -67,6 +70,7 @@ struct fprobe {
+ 	fprobe_entry_cb entry_handler;
+ 	fprobe_exit_cb  exit_handler;
  
- 	pos = (char *) flt->data;
- 	if (attrs[DEVLINK_ATTR_BUS_NAME]) {
--		data_offset += nla_strscpy(pos,
--					   attrs[DEVLINK_ATTR_BUS_NAME],
--					   data_size) + 1;
-+		data_offset = nla_len(attrs[DEVLINK_ATTR_BUS_NAME]) + 1;
-+		nla_strscpy(pos, attrs[DEVLINK_ATTR_BUS_NAME], data_offset);
- 		flt->bus_name = pos;
- 		pos += data_offset;
++	u64			id;
+ 	struct fprobe_hlist	*hlist_array;
+ };
+ 
+--- a/kernel/trace/fprobe.c
++++ b/kernel/trace/fprobe.c
+@@ -15,8 +15,6 @@
+ #include <linux/slab.h>
+ #include <linux/sort.h>
+ 
+-#include <asm/fprobe.h>
+-
+ #include "trace.h"
+ 
+ #define FPROBE_IP_HASH_BITS 8
+@@ -29,7 +27,7 @@
+ 
+ /*
+  * fprobe_table: hold 'fprobe_hlist::hlist' for checking the fprobe still
+- *   exists. The key is the address of fprobe instance.
++ *   exists. The key is the address or the ID of fprobe instance.
+  * fprobe_ip_table: hold 'fprobe_hlist::array[*]' for searching the fprobe
+  *   instance related to the function address. The key is the ftrace IP
+  *   address.
+@@ -124,18 +122,38 @@ static bool fprobe_registered(struct fpr
+ }
+ NOKPROBE_SYMBOL(fprobe_registered);
+ 
++/* Find the registered fprobe with this ID, see add_fprobe_hash() */
++static struct fprobe *find_fprobe(u64 id)
++{
++	struct hlist_head *head;
++	struct fprobe_hlist *fph;
++
++	head = &fprobe_table[id & (FPROBE_TABLE_SIZE - 1)];
++	hlist_for_each_entry_rcu(fph, head, hlist) {
++		if (fph->id == id)
++			return READ_ONCE(fph->fp);
++	}
++	return NULL;
++}
++NOKPROBE_SYMBOL(find_fprobe);
++
+ static int add_fprobe_hash(struct fprobe *fp)
+ {
++	static u64 next_id;
+ 	struct fprobe_hlist *fph = fp->hlist_array;
+-	struct hlist_head *head;
++	unsigned int bucket = hash_ptr(fp, FPROBE_HASH_BITS);
+ 
+ 	lockdep_assert_held(&fprobe_mutex);
+ 
+ 	if (WARN_ON_ONCE(!fph))
+ 		return -EINVAL;
+ 
+-	head = &fprobe_table[hash_ptr(fp, FPROBE_HASH_BITS)];
+-	hlist_add_head_rcu(&fp->hlist_array->hlist, head);
++	/* The low bits of an ID are its bucket in fprobe_table */
++	fp->id = next_id | bucket;
++	fph->id = fp->id;
++	next_id += FPROBE_TABLE_SIZE;
++
++	hlist_add_head_rcu(&fph->hlist, &fprobe_table[bucket]);
+ 	return 0;
+ }
+ 
+@@ -151,85 +169,44 @@ static int del_fprobe_hash(struct fprobe
+ 	if (!fprobe_registered(fp))
+ 		return -ENOENT;
+ 
+-	fph->fp = NULL;
++	WRITE_ONCE(fph->fp, NULL);
+ 	hlist_del_rcu(&fph->hlist);
+ 	return 0;
+ }
+ 
+-#ifdef ARCH_DEFINE_ENCODE_FPROBE_HEADER
+-
+-/* The arch should encode fprobe_header info into one unsigned long */
+-#define FPROBE_HEADER_SIZE_IN_LONG	1
+-
+-static inline bool write_fprobe_header(unsigned long *stack,
+-					struct fprobe *fp, unsigned int size_words)
+-{
+-	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD ||
+-			 !arch_fprobe_header_encodable(fp)))
+-		return false;
+-
+-	*stack = arch_encode_fprobe_header(fp, size_words);
+-	return true;
+-}
+-
+-static inline void read_fprobe_header(unsigned long *stack,
+-					struct fprobe **fp, unsigned int *size_words)
+-{
+-	if (!*stack) {
+-		*fp = NULL;
+-		*size_words = 0;
+-		return;
+-	}
+-	*fp = arch_decode_fprobe_header_fp(*stack);
+-	*size_words = arch_decode_fprobe_header_size(*stack);
+-}
+-
+-#else
+-
+-/* Generic fprobe_header */
+-struct __fprobe_header {
+-	struct fprobe *fp;
+-	unsigned long size_words;
+-};
+-
+-#define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(struct __fprobe_header))
++/*
++ * An fprobe's header on the shadow stack has its ID and the size of its data.
++ * The top bit tells it from the times that other tracers leave there.
++ */
++#define FPROBE_HEADER_FLAG		BIT_ULL(63)
++#define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(u64))
+ 
+ static inline bool write_fprobe_header(unsigned long *stack,
+ 					struct fprobe *fp, unsigned int size_words)
+ {
+-	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
+-
+ 	if (WARN_ON_ONCE(size_words > MAX_FPROBE_DATA_SIZE_WORD))
+ 		return false;
+ 
+-	fph->fp = fp;
+-	fph->size_words = size_words;
++	*(u64 *)stack = FPROBE_HEADER_FLAG | (fp->id << FPROBE_DATA_SIZE_BITS) | size_words;
+ 	return true;
+ }
+ 
+-static inline void read_fprobe_header(unsigned long *stack,
+-					struct fprobe **fp, unsigned int *size_words)
++static inline bool read_fprobe_header(unsigned long *stack, u64 *id,
++				      unsigned int *size_words)
+ {
+-	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
++	u64 header = *(u64 *)stack;
+ 
+-	if (!*stack) {
+-		*fp = NULL;
+-		*size_words = 0;
+-		return;
+-	}
+-
+-	*fp = fph->fp;
+-	*size_words = fph->size_words;
++	*id = (header & ~FPROBE_HEADER_FLAG) >> FPROBE_DATA_SIZE_BITS;
++	*size_words = header & MAX_FPROBE_DATA_SIZE_WORD;
++	return header & FPROBE_HEADER_FLAG;
+ }
+ 
+-#endif
+-
+ /*
+  * fprobe shadow stack management:
+  * Since fprobe shares a single fgraph_ops, it needs to share the stack entry
+  * among the probes on the same function exit. Note that a new probe can be
+- * registered before a target function is returning, we can not use the hash
+- * table to find the corresponding probes. Thus the probe address is stored on
++ * registered before a target function is returning, we can not use the IP hash
++ * table to find the corresponding probes. Thus the probe ID is stored on
+  * the shadow stack with its entry data size.
+  *
+  */
+@@ -651,8 +628,8 @@ static int fprobe_fgraph_entry(struct ft
  	}
+ 
+ 	/* Terminate the list, fgraph_reserve_data() does not clear it. */
+-	if (used && used < reserved_words)
+-		fgraph_data[used] = 0;
++	if (used && used + FPROBE_HEADER_SIZE_IN_LONG <= reserved_words)
++		*(u64 *)&fgraph_data[used] = 0;
+ 
+ 	/* If any exit_handler is set, data must be used. */
+ 	return used != 0;
+@@ -668,6 +645,7 @@ static void fprobe_return(struct ftrace_
+ 	struct fprobe *fp;
+ 	int size, curr;
+ 	int size_words;
++	u64 id;
+ 
+ 	if (!rcu_is_watching())
+ 		return;
+@@ -681,12 +659,12 @@ static void fprobe_return(struct ftrace_
+ 	guard(rcu_sched_notrace)();
+ 
+ 	curr = 0;
+-	while (size_words > curr) {
+-		read_fprobe_header(&fgraph_data[curr], &fp, &size);
+-		if (!fp)
++	while (curr + FPROBE_HEADER_SIZE_IN_LONG <= size_words) {
++		if (!read_fprobe_header(&fgraph_data[curr], &id, &size))
+ 			break;
+ 		curr += FPROBE_HEADER_SIZE_IN_LONG;
+-		if (fprobe_registered(fp) && !fprobe_disabled(fp)) {
++		fp = find_fprobe(id);
++		if (fp && !fprobe_disabled(fp)) {
+ 			if (WARN_ON_ONCE(curr + size > size_words))
+ 				break;
+ 			fp->exit_handler(fp, trace->func, ret_ip, fregs,
 
 
