@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440791;
-	b=frcuMa4HNx+W1LV6LK3HRzi5hE32mmSqpOLxIbNqgXobxwLJz7zDo4pWIUniynbSaSYe
-	 YMB6U3THLvEoO9mlBEZu+5K/oDHqaDlCJyY87aOEOuK8Rey3hukblHDwQFeZlE+9x79Js
-	 a/OMpDkw3MRwdkrma9ZuwveNheTRMj+DlJgjtK0+zYO5meOzDowtkw60jto64NCrkLTSC
-	 n8aQIF9N1xNP1NltszLysQ3lF1YfzD6cxpnaLWJrFwpMjDCLKIxtDCoTCRlQZaRmIerfS
-	 PdMzwKLChUeL6Y9fMsXwqijjQWoVn6VkCxUrfSlKBdEl8pGQzQZNGPLXbq8LsyPSRiQ==
+	t=1797440794;
+	b=jzvzB/DWv3nYDd2lab9ND8t5WD+ghzFqplo/CzXJ0G8yrhOyhg0l5gww2RTii3/JD4Rg
+	 PFeDJC7u3kXfUTBahBbr2bWKObEPQFNXz48m49Rqeh4o0ckhlkq8CMIGQkE96p3DIjlsz
+	 oP9V21tdz/fB+vyVIlzfUHwUuIJ7yH+ES9ZH0GV9slziFaEVLaOTgi2Ss+6ZTQLNEYPTo
+	 hsn2yCoNBD5TmLIpoVCND53K1ml5+a+Rc5pcxdg8Qt9w1SXUnXY8zb+E2fHE+MnJ/ktci
+	 c5G4kyZgVbK/6oHG+ToTw9vKC6FqzE/ugJyoxxDpS5Ho9a+YQIaxBW0UTwgHflAm7Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440791;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440794;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4oV6XXhXdpXJyhJWnKGvXLnLOVDr7RM4EvOq7aXmbUk=;
-	b=06UzsNgV6SDfWZaWNeoDqwcywkrjJLgpKTCuBoE3KW2Eu6/vTzEBRUqddYMY4shi6WjR
-	 WSUMWC+LUyls3xhE9Mav86qTWe5Y9r2B69qsGImAkzTEX0Pww68dOCZa9bgurgC69LlTf
-	 wf87V68eCDY8SXha/QAl2fpMqLkTibPUGUO75iOKD522CEpO3KGsOi8//jezXXfY0SjPL
-	 8q3fUsHnNBYLkwdBntmZY+ED7H3LW57tB2f+9k/fC16R63tHI60/8hW4mdxwx07Jmcq1u
-	 Wikk5RzduRT/P3lGlrhPptJ8SVpYp1fINDAkUd/9DCPNNd3gxVpLGGUy2Pbh+bhKa9w==
+	bh=XOvHSH8+oN4QADDk0zOiYOyRKiQRZte77qc0ucAYmz4=;
+	b=wxq0NOuN/XrIPf3/eXZLyoea3uSUhTPhmPXjq3oGBqmgyLTRnKQ4ZpdC2kNVdds5YYVp
+	 gVuRsKuB7QXKcDzyerwgZbmB2i21BVc3iMpbaQZTtXRSfadtyCWFxyzqo8VV3sQG7t4+V
+	 dD/UDJDTK93sacpIsMF22huSiBaFkcn/VjWY7tpUQu5+mvssKKC67//F62vNIeQUIfNFy
+	 V9tVfCbFHssG7rouzUVSpTXS5dBh/h6Jx2dn3M/wZ3Fq103Lr8yNTEAj2mEm814Zkcb3a
+	 +aMDhXo5rlhzJAASrqrGs/yaaBXhkwx3qsw1XnNYPpGnmI9CQQHozX2y/ovY7FB1jHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ROqQu1JU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vluhIt8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9739606A320;
-	Wed, 16 Dec 2026 17:06:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D035606A322;
+	Wed, 16 Dec 2026 17:06:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ROqQu1JU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F42101F01568;
-	Wed, 16 Dec 2026 17:06:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vluhIt8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0DC1F00936;
+	Wed, 16 Dec 2026 17:06:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440791;
-	bh=4oV6XXhXdpXJyhJWnKGvXLnLOVDr7RM4EvOq7aXmbUk=;
+	s=korg; t=1797440794;
+	bh=XOvHSH8+oN4QADDk0zOiYOyRKiQRZte77qc0ucAYmz4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ROqQu1JU4bUWWwgLcHX8KBqK5EeR2XqqBbsMlqdX8WamGzk5/ohNB7+fM1UoIE4GK
-	 SDiG8mY70qaMuUr63k73/sO8gF0GlCNRbupqYgI0Nm4sDXW8MatgpdzdtaVgK4h7sk
-	 SitjnQm3RdjYP5NreHbvGs6MsjBQBcFpihbNzzV0=
+	b=0vluhIt8MYWs62jhpTgxtcgFvhSeNUHPY1K0Lo4xT5NKwG7suUYRctaDwYFMqOMXD
+	 YR1qoe4XfFEsqfzbRfJD5L8fI0gYPHFMuF5TYnkZcLjDrk0uw68w4NCFUfZ7ErsNV2
+	 xsPeIOqmLuoS4so5d6peS8nQYWH3jL3nkpkSaH4k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Adriana Kobylak <anoo@us.ibm.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 195/747] tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
-Date: Wed, 16 Dec 2026 15:44:25 +0100
-Message-ID: <20261216145310.983135262@linuxfoundation.org>
+Subject: [PATCH 6.12 196/747] tools/bootconfig: Makefile: Create destination directory
+Date: Wed, 16 Dec 2026 15:44:26 +0100
+Message-ID: <20261216145311.027907611@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,43 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vincent Donnefort <vdonnefort@google.com>
+From: Adriana Kobylak <anoo@us.ibm.com>
 
-[ Upstream commit a7d4471f85bf2a01dc6f1c21c6eef79014b7c75d ]
+[ Upstream commit 8a0224da5f808694b1fd0d00e26f0c8dcad179b5 ]
 
-TRACE_MAKE_SYSTEM_STR() defines TRACE_SYSTEM_STRING[] whenever
-<trace/define_trace.h> includes <trace/trace_events.h>, but only
-DECLARE_EVENT_CLASS(), TRACE_DEFINE_ENUM(), and TRACE_DEFINE_SIZEOF()
-reference it. Headers with only DECLARE_TRACE() leave it unreferenced
-and trigger "defined but not used". Mark TRACE_SYSTEM_STRING[]
-__maybe_unused.
+The DESTDIR path may not be available to the caller, such as
+when compiling the bootconfig tool from a Yocto native recipe. If
+the parent directory exists but bindir does not, install instead
+creates an executable file named after the directory.
 
-Link: https://patch.msgid.link/20261210180542.276431-3-vdonnefort@google.com
-Fixes: acd388fd3af3 ("tracing: Give system name a pointer")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261209140231.8CZpEHiw-lkp@intel.com/
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Create the destination directory before installing bootconfig.
+
+Link: https://lore.kernel.org/all/59a5d7371b55a65e09b53273c283c51327d4cd5c.1796744114.git.edumucelli@gmail.com/
+
+Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
+Link: https://lore.kernel.org/lkml/1584373766-3509-1-git-send-email-anoo@linux.ibm.com/
+Signed-off-by: Adriana Kobylak <anoo@us.ibm.com>
+Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
+Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/stages/init.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ tools/bootconfig/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/include/trace/stages/init.h b/include/trace/stages/init.h
-index 000bcfc8dd2e7..13176d7c19544 100644
---- a/include/trace/stages/init.h
-+++ b/include/trace/stages/init.h
-@@ -4,8 +4,8 @@
+diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
+index 566c3e0ee561f..86c14e6fdcf11 100644
+--- a/tools/bootconfig/Makefile
++++ b/tools/bootconfig/Makefile
+@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
+ 	./test-bootconfig.sh $(OUTPUT)
  
- #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+ install: $(ALL_PROGRAMS)
++	install -d $(DESTDIR)$(bindir)
+ 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
  
--#define TRACE_MAKE_SYSTEM_STR()				\
--	static const char TRACE_SYSTEM_STRING[] =	\
-+#define TRACE_MAKE_SYSTEM_STR()					\
-+	static const char __maybe_unused TRACE_SYSTEM_STRING[] = \
- 		__stringify(TRACE_SYSTEM)
- 
- TRACE_MAKE_SYSTEM_STR();
+ clean:
 -- 
 2.53.0
 
