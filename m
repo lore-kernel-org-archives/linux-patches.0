@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440198;
-	b=f2ylAIScVFZw1JccfaRhNIAbs1oKyb4eunnulHcN2MWLRyTloq7ap5InZTi6KLS68zGI
-	 2odRYY3mQImxFmDeCjtDRTX2n4tQNwSakuRciuMwjVJZ8WyjkLzJlzBPonGmq6QjvpYNs
-	 fh3i5t+po0xbFWvXl/1MO5Si73DTE/KfCXdWmr7zk8GpMw2FtR0VmxCg1zhxAxJyf3Pet
-	 JIiU3YLZRoOeC2aUrZd8uc1DozkzuB7BMEDt2jrUsW4GYo5erg9unveznsHGRmJbdmTZ+
-	 Z0bonKeK8yjL6bAhNZtWZIqsBxKAGkMydPrq2UGdWmSYU5QNFETyNt3ybfLC3JYPPpQ==
+	t=1797440201;
+	b=fS9KyQAVbWpq3P5S3HjLPa/c1XQvhjbieJAxl97qsqGPVz0duyYNwlELNsBQGuFDUcCS
+	 7aTQRyC0Gpw0mmvvzNXhBMn8zfBPIgBG7S2epHnUSasTTZSyP03q999iOI5v2Rm3M6F6u
+	 LBRj+ZiTvdQc2ip9mQFc5djiKRt3Cl9wfyI/d20iBIgZydkJAqbTDJo2icL6v/FWwLjMb
+	 ivtRSeGcP7PZlQmHRS4pkcAJPnrLIBgN9UvKBWIcAGNIbK5Hmmnrr+vUbtdkzGcLMdhpp
+	 G8i4Pfl3+07V8EsqShhY48zb2qlvywsNPJXh65Yj0GnxLW1eJTax5R60zAO9cF9bMjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440201;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pMBi8UZU9GMuKQQ70kSf7QWPx1GemVCdFbwu0vSFVq8=;
-	b=qxRQ+icNw89F2YhD6OpQj1/AT5jO4h02uxqlk91VWw99+ZzeFpO5UD6Dv+WPncWgzuFP
-	 v/7ndchWFGUVni6uQrP2JqryQPSz+fvJIe+RKNsdFA3ZDFZFQRp3vr4DvLujbTZew2FS3
-	 0JIvBhnCiu5Q0ji4WF9WeN97hetEyHs07GY9dScUjuBtyGWYQUqi/5hdg0Eg/9qZRBFi7
-	 WLBgNElZrMKDLlWL1fEbqJxpGLxI3Cu1mUtrmNU3P+4peUu0B2Xt9Pl4TtTetO3NgDqeC
-	 HRVzz7gyZ4WdID9jOCL/yy6C2CMexqCS8gwV4yBTQ1dbfJ0qgW8DFOXNQlfrVIW1kaQ==
+	bh=8hUxEu6BlTvCG/RA1nzoH9m2wLaS1Ttfa/xXsJXI4ew=;
+	b=pKtGDYwILLDDHfkWCm76sqlfRXMptC5oenw1vhcIhsrNvNtg/u2cKRueBuNL3sYj6bmm
+	 5tcgBFcVnt1EoWfJf4GPJ3oPGetba+VXbT5d4apfMN27thRnPcvy9xBrG2s3IzIlF6f4/
+	 /OFFyg/oKa2VjBUvZ3KqM34gSd/joxrOpKkL5qWqOcMQNgyvfQCaR8Y2LypWcisPo4Qct
+	 750Hb3Og55sAURB6cFKW8M+7O1ay2iHglzDsHffgvf6eaL1cqVtESu046H/LJ8EyZRQMS
+	 gAbaoLBLCRd2H5V79LcMH5Dc7xgBQS+bBIn+YjPmaNCIyw626UL1S+hefFWEFeoRtfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bui8qwWa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+xydlSY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BEF60A2619;
-	Wed, 16 Dec 2026 16:56:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904CC606A688;
+	Wed, 16 Dec 2026 16:56:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bui8qwWa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D614D1F01567;
-	Wed, 16 Dec 2026 16:56:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+xydlSY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB371F0156A;
+	Wed, 16 Dec 2026 16:56:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440198;
-	bh=pMBi8UZU9GMuKQQ70kSf7QWPx1GemVCdFbwu0vSFVq8=;
+	s=korg; t=1797440201;
+	bh=8hUxEu6BlTvCG/RA1nzoH9m2wLaS1Ttfa/xXsJXI4ew=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bui8qwWaSpGTQZt/6rrPHIBFDvugpumoVOC7gAmYKoHDpNbl1EPKEVv7GX6/v9V4D
-	 Wv4JHxPeIcn7/g8JWzVifDBr9U9HhevRFBK+FpifMeZ9+GYiHbYCo4SOw1ty/M4/Go
-	 f3XKnesKyC2x2XF9bDNiHAy/yhT9gCEu8QVQb4MU=
+	b=A+xydlSYQCy3HhjpJpHW/11PyGnd7u1uYYbCsIde1MjJ/nL++xd5X50SYDGzJpDHB
+	 ujV8O6jg5QWq488tKUlkVXQqvPFoFFRoq9NFLu2N3IsahCyksHEy/51lhEhi01Ep++
+	 luM5fi8pimASgX1vr9SmWU1lPWoyzmirt1Um08xc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Down <chris@chrisdown.name>,
-	Tejun Heo <tj@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 960/986] selftests/cgroup: Test parsing of long fractions in cpu.uclamp.min
-Date: Wed, 16 Dec 2026 15:53:39 +0100
-Message-ID: <20261216145352.000084446@linuxfoundation.org>
+Subject: [PATCH 6.18 969/986] fuse: fix readdir cache size overflow on 32-bit
+Date: Wed, 16 Dec 2026 15:53:48 +0100
+Message-ID: <20261216145352.221064278@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,122 +68,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Down <chris@chrisdown.name>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit af8b797b745780ff011d38e3fe6aeae775248242 ]
+[ Upstream commit 0c3202996b79d2c9fa55e95cc821cee1b37df3df ]
 
-Add a test to test_cpu that writes values to cpu.uclamp.min and reads
-them back, checking that they are rounded to two decimal places and
-that malformed or out of range values are rejected.
+fuse_add_dirent_to_cache() computed the new size of the readdir cache as
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Stable-dep-of: f7d2a428108d ("cgroup: Preserve sign for fractional input")
+	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
+
+where index is a pgoff_t.  On 32-bit architectures the shift is
+evaluated in 32-bit arithmetic, so it wraps once the cache grows beyond
+4GiB (page index 1048576), and the truncated result is then stored into
+the 64-bit fi->rdc.size.
+
+Instead of fixing up the shift, keep the position of the new entry in a
+loff_t from the start and derive the page index from that.  The same
+value is used both for the offset within the folio and for the new cache
+size, so no 32-bit intermediate remains.
+
+Fixes: 69e34551152a ("fuse: allow caching readdir")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-4b4222e6-7496-43b6-a0cd-fbd47bdeddb0
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- tools/testing/selftests/cgroup/config     |    4 +
- tools/testing/selftests/cgroup/test_cpu.c |   71 ++++++++++++++++++++++++++++++
- 2 files changed, 75 insertions(+)
+ fs/fuse/readdir.c |   12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
---- a/tools/testing/selftests/cgroup/config
-+++ b/tools/testing/selftests/cgroup/config
-@@ -2,5 +2,9 @@ CONFIG_CGROUPS=y
- CONFIG_CGROUP_CPUACCT=y
- CONFIG_CGROUP_FREEZER=y
- CONFIG_CGROUP_SCHED=y
-+CONFIG_CPU_FREQ=y
-+CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
- CONFIG_MEMCG=y
- CONFIG_PAGE_COUNTER=y
-+CONFIG_UCLAMP_TASK=y
-+CONFIG_UCLAMP_TASK_GROUP=y
---- a/tools/testing/selftests/cgroup/test_cpu.c
-+++ b/tools/testing/selftests/cgroup/test_cpu.c
-@@ -807,6 +807,76 @@ cleanup:
- 	return ret;
- }
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -37,7 +37,7 @@ static void fuse_add_dirent_to_cache(str
+ 	size_t reclen = FUSE_DIRENT_SIZE(dirent);
+ 	pgoff_t index;
+ 	struct folio *folio;
+-	loff_t size;
++	loff_t size, cache_pos;
+ 	u64 version;
+ 	unsigned int offset;
+ 	size_t folio_offset;
+@@ -58,12 +58,14 @@ static void fuse_add_dirent_to_cache(str
+ 	version = fi->rdc.version;
+ 	size = fi->rdc.size;
+ 	offset = offset_in_page(size);
+-	index = size >> PAGE_SHIFT;
+ 	/* Dirent doesn't fit in current page?  Jump to next page. */
+ 	if (offset + reclen > PAGE_SIZE) {
+-		index++;
++		cache_pos = PAGE_ALIGN(size);
+ 		offset = 0;
++	} else {
++		cache_pos = size;
+ 	}
++	index = cache_pos >> PAGE_SHIFT;
+ 	spin_unlock(&fi->rdc.lock);
  
-+static int test_cpucg_uclamp_parse(const char *root)
-+{
-+	static const struct {
-+		char *input;
-+		char *expected;	/* NULL if the write must fail */
-+	} cases[] = {
-+		{ "12.34", "12.34\n" },
-+		{ "50", "50.00\n" },
-+		{ "0.125", "0.13\n" },
-+		{ "0.999", "1.00\n" },
-+		{ "100.01", NULL },
-+		{ "abc", NULL },
-+		{ "0.5000000000000", "0.50\n" },
-+		{ "0.123456789012", "0.12\n" },
-+		{ "0.99999999999999999999", "1.00\n" },
-+		{ "0.0000000000000000000000000000000000", "0.00\n" },
-+	};
-+	int ret = KSFT_FAIL;
-+	char buf[64];
-+	char *cpucg;
-+	int i, err;
-+
-+	cpucg = cg_name(root, "cpucg_test");
-+	if (!cpucg)
-+		goto cleanup;
-+
-+	if (cg_create(cpucg))
-+		goto cleanup;
-+
-+	if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf))) {
-+		ret = KSFT_SKIP;
-+		goto cleanup;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		err = cg_write(cpucg, "cpu.uclamp.min", cases[i].input);
-+
-+		if (!cases[i].expected) {
-+			if (!err) {
-+				ksft_print_msg("%s was accepted\n", cases[i].input);
-+				goto cleanup;
-+			}
-+			continue;
-+		}
-+
-+		if (err) {
-+			ksft_print_msg("%s was rejected: %s\n", cases[i].input,
-+				       strerror(-err));
-+			goto cleanup;
-+		}
-+
-+		if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf)))
-+			goto cleanup;
-+
-+		if (strcmp(buf, cases[i].expected)) {
-+			ksft_print_msg("%s reads back as %s", cases[i].input,
-+				       buf);
-+			goto cleanup;
-+		}
-+	}
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	cg_destroy(cpucg);
-+	free(cpucg);
-+
-+	return ret;
-+}
-+
- #define T(x) { x, #x }
- struct cpucg_test {
- 	int (*fn)(const char *root);
-@@ -821,6 +891,7 @@ struct cpucg_test {
- 	T(test_cpucg_nested_weight_underprovisioned),
- 	T(test_cpucg_max),
- 	T(test_cpucg_max_nested),
-+	T(test_cpucg_uclamp_parse),
- };
- #undef T
+ 	if (offset)
+@@ -79,7 +81,7 @@ static void fuse_add_dirent_to_cache(str
+ 	    WARN_ON(fi->rdc.pos != pos))
+ 		goto unlock;
  
+-	folio_offset = offset_in_folio(folio, (index << PAGE_SHIFT) + offset);
++	folio_offset = offset_in_folio(folio, cache_pos);
+ 	if (!offset) {
+ 		folio_fill_tail(folio, folio_offset, (const char *)dirent,
+ 				reclen);
+@@ -88,7 +90,7 @@ static void fuse_add_dirent_to_cache(str
+ 		memcpy_to_folio(folio, folio_offset, (const char *)dirent,
+ 				reclen);
+ 	}
+-	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
++	fi->rdc.size = cache_pos + reclen;
+ 	fi->rdc.pos = dirent->off;
+ unlock:
+ 	spin_unlock(&fi->rdc.lock);
 
 
