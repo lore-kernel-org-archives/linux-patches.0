@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442732;
-	b=WwRM8l6B3eHgQpA7oxYqD5R+QWw8jMP3X54rqLkBSSNdFJ4qIk3FodkSrtaZic/DCdsO
-	 EpNybKIXFQCDjXt8hORDo1ClmGxqyGMZ3zr4MxvpWaQQ3bz/nlY/PqpvTofEXUCXZ2oX1
-	 L9aha0+3gUSBv9oql1yi/L4iBs3qQn+YOeXgKEk7T527O6J3z7AEvaHhP5MOF7tvAyGHR
-	 VywHHFoJ4+eZ8dBvLhFLXoyLWLXTi/2YWAVcaTq3wwIhvzjbpmw29oF1hHuXPXwoaCDAr
-	 3NVesZjQ9rYNm+2TAqWPMXt555RJ+LBjbHfl2zo6zwktnDuaiKUe88uS76TzxQmZCRw==
+	t=1797442735;
+	b=m2gC+K99p2NdH63amM6l3Q7dKAG3ByuOcuqd1aACN+XocMvy6xLrjF49OsJU0tl1X8eS
+	 XZjUaRTKlyo+rvApZIIy6Fm94Kd4yQGv94y41fwDwXghlQdIIZDJieKPk1WnRSGB4emLo
+	 b8UeW5cmZOgH5hunwGORQTlKGnEfxitJojybCe72OEghQ0oVB4qiTGdZHOnc8ToSGeUHr
+	 ItMZTEQhzGjRv5weeUUGGjocrNrkv6+PYSKB2S3Dt4NJPp4Qpa5iB/wg5XldtetSDSuMh
+	 g/ylpL48ooz+s5AFlo65XBWuv9kqRZcX1X/AcrEYa+hqFUIz6ahtEN19yr5JC3z92pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442732;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qwE/IPXRMYfA6b2rceq37teuqz46W6bfxg5pGsQBGfA=;
-	b=gGkLbZHcwdh837YFbaaDXKc2+AY8QPrhj41tFAGLxpo0GO+8I2TaoBx7EOY5F1BpIc3N
-	 CTU5khciN5/i7rnAuFIgkUBPIYMXf4EXvPJqFxAR2N5fMp0ssIixw5j0u42OoFDEiQ1zo
-	 IFpiN7vj8p1UCSgGCYmBR+rDfITNSUaEvfPiQal1mOKrfiwHF/86R1JP5zACfEE8UQRGR
-	 oBQZQIZF5BRHUPYyg3EHP7g9Sl52YJ+3+lrtkt6nRLBaF3WPSEAmrvDA4NB/18bC1/omC
-	 LstIEvM/vY/aZRC+N1NfJh/vapDjZJRjtYgRXmUUmlkr2t/eu33Km/rhwAjrvxQYwEg==
+	bh=YJWP5aUtvDFXR9j/dxCliypixBzI4KWv/DznruT5rt0=;
+	b=ilzcY/j9UE0/CUOGOT9M64gZogVdrmYRBxIC8AxStViW3N+RAxfhIXdsJyYAI9FciKYP
+	 vIFSDDfsEMCBVpG45PJ9eAT9AvoVRWvujDnYQtQgulFS4KWJ2pQLtgPU4H9gz1yn0Pcxv
+	 IBDHV1Bk8V8+vROud/nTSwyfVsCJYa+53YCw97QS/J0XdsZI0LLu9l6Zy9O6epc6RmOo2
+	 Om9lICkn2cFJ4kiW3T4lQ3NgDrz1ZMsuZ3kNlKi10BES/p5Nwed/ITxOztzy0mHe+L4ob
+	 AnglfpRteuWMuLqGtdg59/mszps5O3sYghFiIAMpdWKubL4uOzOf8v1LGbke6Gh7Hbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Je1ngXfw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=omKFGrkJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F27C606A327;
-	Wed, 16 Dec 2026 17:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C27D606A333;
+	Wed, 16 Dec 2026 17:38:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Je1ngXfw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADF8B1F01562;
-	Wed, 16 Dec 2026 17:38:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=omKFGrkJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8261F01566;
+	Wed, 16 Dec 2026 17:38:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442732;
-	bh=qwE/IPXRMYfA6b2rceq37teuqz46W6bfxg5pGsQBGfA=;
+	s=korg; t=1797442735;
+	bh=YJWP5aUtvDFXR9j/dxCliypixBzI4KWv/DznruT5rt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Je1ngXfwREctacxUSRM4aLYY1NU9OsIDobbx+eCOnJy9aktPODMeP5wbRvkr8dFhq
-	 g9lJLBlpEsroTepGfQPb1mxBjFCctYOZuXNW0+V/vCNRmyf2Ulsx1XmRrtt9GRI4ld
-	 44/o3vrP+6eccWPJUTpA6AulnBi181Nn4EUHeQmA=
+	b=omKFGrkJuakBu7buHwi/v8/AE57zHeVZvBRrJu3YFk0vMkRtF7m4xkMy2p7yohlH+
+	 Hdf9qP9gRPDRq834s48deRfaJBbULkQKT+32wHz/URxKUuBY6Mg6t7iiJ815Z5Y7tl
+	 EXlu1oY6spESurwFQr+Wv9jG945LkVlL3TCNR/WQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Antoine Tenart <atenart@kernel.org>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Andrew Stellman <astellman@stellman-greene.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 141/631] tracing/probes: Fix race between probe execution and event file removal
-Date: Wed, 16 Dec 2026 15:45:17 +0100
-Message-ID: <20261216145257.880371090@linuxfoundation.org>
+Subject: [PATCH 6.6 142/631] tipc: reject implicit connection using service-range sent from connection-oriented socket
+Date: Wed, 16 Dec 2026 15:45:18 +0100
+Message-ID: <20261216145257.910091353@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,138 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Antoine Tenart <atenart@kernel.org>
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 
-[ Upstream commit 3d72601e0d97ef248b589ca9cd01ca6571526b01 ]
+[ Upstream commit c6a428a9770d6f8a0c66760452fc207d1788b82f ]
 
-A probe being executed can race with its unregistration happening on a
-different CPU and lead to a UaF, which can trigger KASAN or crash the
-kernel.
+For connection-oriented messaging, the address types that can be used are
+service addresses or socket addresses on the client side, and service addresses
+or service ranges on the server side.
 
-  BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
-  Read of size 8 at addr ffff888173328390 by task hammer/1619
-  CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
-  Call Trace:
-   kretprobe_trace_func+0x68d/0x7e0
-   kretprobe_dispatcher+0x128/0x220
-   kretprobe_rethook_handler+0x10f/0x1d0
-   rethook_trampoline_handler+0x181/0x510
-   arch_rethook_trampoline_callback+0xcd/0x160
-   arch_rethook_trampoline+0x2c/0x60
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
+However, the current implementation allows a client to send an implicit
+connection message using a service range. This violates the TIPC protocol
+specification.
 
-The race is the following:
+The issue can be reproduced as follows:
+1. Run a connection-oriented server that binds to a service range.
+2. Run a connection-oriented client that sends (via sendto()) an implicit
+   connection message using a service range to the server.
+3. Read from the server socket. The server still receives the connection
+   message, which is unexpected behavior.
 
-          CPU 0                             CPU 1
+Fix this by returning -EINVAL when a client uses a service range to establish
+a connection.
 
-  kretprobe_dispatcher
-    kretprobe_trace_func
-      file = link->file
-                              disable_trace_kprobe
-                               trace_probe_remove_file
-                                 // Frees link after an RCU grace period.
-                                 kvfree_rcu_mightsleep(link)
-                              unregister_trace_kprobe
-                                unregister_kprobe_event
-                                  probe_remove_event_call
-                                    event_remove
-                                      remove_event_from_tracers
-                                        // Frees link->file.
-                                        event_file_put
-      // UaF.
-      file->...
-
-Looking back at history, disable_trace_kprobe used to have the following
-snippet:
-
-  /* Synchronize with kprobe_trace_func/kretprobe_trace_func
-   * to ensure disabled (all running handlers are finished).
-   * This is not only for kfree(), but also the caller,
-   * trace_remove_event_call() supposes it for releasing
-   * event_call related objects, which will be accessed in
-   * the kprobe_trace_func/kretprobe_trace_func.
-   */
-   synchronize_rcu();
-   kfree(link);
-
-It made clear synchronize_rcu was not only there for link users, but
-also related objects. The comment was lost during refactoring in
-b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
-trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
-
-Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
-synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
-freeing the link but the side effect of protecting related objects was
-lost, leading to the UaF described here.
-
-We do not want to put back the synchronize_rcu call as it has a
-noticeable impact when removing probes. Instead, defer the freeing of
-the link after an RCU grace period.
-
-The other snippet of the commit mentioned in the Fixes tag was fixed in commit
-fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
-
-Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
-Link: https://patch.msgid.link/20261202162333.168965-1-atenart@kernel.org
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Antoine Tenart <atenart@kernel.org>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Fixes: b97bf3fd8f6a ("[TIPC] Initial merge")
+Reported-by: Andrew Stellman <astellman@stellman-greene.com>
+Closes: https://lore.kernel.org/netdev/20261129144901.90934-1-bugs@stellman-greene.com/
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261207051503.97059-2-tung.quang.nguyen@est.tech
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_probe.c | 11 ++++++++++-
- kernel/trace/trace_probe.h |  1 +
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ net/tipc/socket.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
-index 4b48b203133d3..1dcde990f557c 100644
---- a/kernel/trace/trace_probe.c
-+++ b/kernel/trace/trace_probe.c
-@@ -2138,6 +2138,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
- 		return -ENOMEM;
- 
- 	link->file = file;
-+	event_file_get(file);
- 	INIT_LIST_HEAD(&link->list);
- 	list_add_tail_rcu(&link->list, &tp->event->files);
- 	trace_probe_set_flag(tp, TP_FLAG_TRACE);
-@@ -2157,6 +2158,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
- 	return NULL;
- }
- 
-+static void free_link_rcu(struct rcu_head *rcu)
-+{
-+	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
-+
-+	event_file_put(link->file);
-+	kvfree(link);
-+}
-+
- int trace_probe_remove_file(struct trace_probe *tp,
- 			    struct trace_event_file *file)
- {
-@@ -2167,7 +2176,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
- 		return -ENOENT;
- 
- 	list_del_rcu(&link->list);
--	kvfree_rcu_mightsleep(link);
-+	call_rcu(&link->rcu, free_link_rcu);
- 
- 	if (list_empty(&tp->event->files))
- 		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
-diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
-index 735eb665055a0..0a7a223f194c9 100644
---- a/kernel/trace/trace_probe.h
-+++ b/kernel/trace/trace_probe.h
-@@ -269,6 +269,7 @@ struct trace_probe {
- struct event_file_link {
- 	struct trace_event_file		*file;
- 	struct list_head		list;
-+	struct rcu_head			rcu;
- };
- 
- static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
+diff --git a/net/tipc/socket.c b/net/tipc/socket.c
+index 43076407d0551..a904d0504bdb4 100644
+--- a/net/tipc/socket.c
++++ b/net/tipc/socket.c
+@@ -1462,6 +1462,8 @@ static int __tipc_sendmsg(struct socket *sock, struct msghdr *m, size_t dlen)
+ 			return -EISCONN;
+ 		if (tsk->published)
+ 			return -EOPNOTSUPP;
++		if (atype == TIPC_SERVICE_RANGE)
++			return -EINVAL;
+ 		if (atype == TIPC_SERVICE_ADDR)
+ 			tsk->conn_addrtype = atype;
+ 		msg_set_syn(hdr, 1);
 -- 
 2.53.0
 
