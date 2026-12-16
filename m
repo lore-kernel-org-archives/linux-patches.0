@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442655;
-	b=OJxGj5Y9o24XKFdbHF+0/aFLkyFHt5ezvuTe37pM8HNNuZu7t/L/j9aWV4h5EUOugdkf
-	 zqMqoW0gDbzNPV3XMBpq/KB8vNoRRcWWiSzV/Lty+odJPj8k2BZEg9usKKWzfzyqDhnbV
-	 X55QTyJp548qc3dSlO3dlVKcuw32y5zBOXZF/w/985sNhWXpshKQE3vzRRvQcJ5BXH5r0
-	 vAAUSPaL/TaykBCcxQ8bKIAJiCHSSFN3vgoUPVQhgjsRZyMbobjlxdxozjWpn2nAgkIRo
-	 WCgkczxKIg0xRvpHNxCEtwmFpdwRrHPa3T3quAl5g/F+bnEuF/wkqhhsb55+HYLMRHw==
+	t=1797442657;
+	b=dDRlpJQlJKBwTcFhjSmMVY4Uk75EPbKABPXrND09KCWlVtbfV7pWsZQLLCprS/bZadHI
+	 lN1SmNOFXVU/+JFmi2wkEUB8xPzAByqncC4Lzka1wdTY9MaOsC5rK1DMmzIf7xpr1p9P/
+	 r6WiE2VG4j+87oPFe0mhKxquCknGNrsnxjWC2DAPTClYareACwGn03Cg0P71v/6Ds93Ni
+	 gdemGlLSawx4nrzKGCsGzazc9tBVNLCfuXoXkzf45MTVtlhbb3/MJrW212V02zU1pDWL7
+	 YY6A61ZTD/FYVksQ+72yd6TTPCJ+7Y32gsw+dhkVK7jYKsZIzmXSElf4R1rYxh8GAVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442657;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dQHDTtHLS7or7XT1QwsPSiQk/9xznSOGnRpcsuSMH2U=;
-	b=04z91a27FZN5wsflXBbcnsyy/Y/8sjRMojPs2Hl1zI6SkQyjvPgLfK913a3/6G8F0PHL
-	 MNGLHllmJ91ewSEptFwpFpPtDEaAS9FZhNakQV3Dc+8qSdsTkvjxFv07QtGxGBWh91pSz
-	 0A7bQfeF/dF8i579BORjFPM6SYABtkNS3xZmL4+PEmQm8vbZYsVuNOwcy6J5F1sjp1I4x
-	 j3W8yoSBZSni2SbM33z8pX063oq7+ziH+oOc/J+SDVxiw11wgQSqGf6FhQJ6UdeO+HEPV
-	 mftYtnvkqOmex9Fhi/C+tokvIai/ZMZJ8f4mhzvEiDhMa28dp85Wi12JTO7Zab3elWg==
+	bh=+OBKnIDi7GGafLbFP43u+IEq67xyjo3IPPLbTCg4oOo=;
+	b=1v2Z6lSeuvoaVft83ulthJBZdhgnEs1EShJtBOsD6pBQw2ExnSllFmnagzvW/70ubh/Q
+	 uVHRWUH9q/p1lC12qnn5kVyOIWV1XcZUdlYqHN+dCuAkxCvkzmgZ0GhV5b77lbzdUgC01
+	 HHgqVV0I5HqDj0L4dztDIAzCAj7uEmuwOauw/8As7XuDCJMW3TQAQPW1PRFfh0VZm71+J
+	 chuLwdMLzE9NjH4MrVtav5aOwytuUeXHo8+RMVTeTk8c6xSaC1Gal2jsZH0/kjE+Ef5ML
+	 9Jjtgrah7LQV4FoheDNZSBhdCz2c3tqLvVtGDUTMHAN/aNcw/hOuK33IXYRKnoDG2KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5AhlxfL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2g6OQ0QY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D40C606A327;
-	Wed, 16 Dec 2026 17:37:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BC14606A321;
+	Wed, 16 Dec 2026 17:37:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5AhlxfL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D082D1F01567;
-	Wed, 16 Dec 2026 17:37:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2g6OQ0QY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96C0B1F01566;
+	Wed, 16 Dec 2026 17:37:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442654;
-	bh=dQHDTtHLS7or7XT1QwsPSiQk/9xznSOGnRpcsuSMH2U=;
+	s=korg; t=1797442657;
+	bh=+OBKnIDi7GGafLbFP43u+IEq67xyjo3IPPLbTCg4oOo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p5AhlxfL5WjQMVQhLTnUf4yxGL/wQgzn/2pr10tSOD7oJhoxPupbc12dIVS7HWdSv
-	 g36+8B3TgaZ1TAQ5YHvqkNbzSu2ZPkbcV4VM8FH4EEyFiV3f3sTK6agGtjlnPBKU6m
-	 OqPNZqOfCAIlb9yBHiW2vap0RU3O8SnuINp6hzbA=
+	b=2g6OQ0QYT4DDhZm4Io19tL4NNtvmwuc8a6Geix4NZhJDOzQmajhkde9d1s+cn0FJi
+	 se1SNZ6Rcv9e+18AlFfuouJk79dG3CtxKWnZ42p86xDu420RfVHtAzC+ngI+5Lv+BL
+	 SrCJxh9hHbWfjxic1gKwrW57gDx7UY9dnrKYopq4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alexander Egorenkov <egorenar@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
 	Peter Oberparleiter <oberpar@linux.ibm.com>,
 	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 112/631] s390/sclp_tty: Bail out on invalid GDS entry
-Date: Wed, 16 Dec 2026 15:44:48 +0100
-Message-ID: <20261216145257.052143142@linuxfoundation.org>
+Subject: [PATCH 6.6 113/631] s390/sclp_ocf: Fix calculation GDS values length
+Date: Wed, 16 Dec 2026 15:44:49 +0100
+Message-ID: <20261216145257.078523398@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -72,74 +71,41 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexander Egorenkov <egorenar@linux.ibm.com>
 
-[ Upstream commit a121ef2df95e0bfaa36d95dacdb994fc07af216c ]
+[ Upstream commit 7c102427a00a2521b5a43bd4c9024de6d90b53c5 ]
 
-Replace manual and error-prone iteration over entries of a GDS
-{sub}vector with sclp_gds_for_each() which deals with erroneous
-entries in GDS {sub}vectors more safely.
+Fix length calculation for HMC-network and CPC names in OCF event data
+by excluding the GDS subvector header size. This prevents a potential
+invalid read access beyond the available GDS name data.
 
 Signed-off-by: Alexander Egorenkov <egorenar@linux.ibm.com>
-Suggested-by: Christian Borntraeger <borntraeger@linux.ibm.com>
-Fixes: 30c2df51173e ("[S390] sclp: event buffer dissection")
 Reviewed-by: Peter Oberparleiter <oberpar@linux.ibm.com>
+Fixes: 7eb9d5bec552 ("[S390] get CPC image name")
 Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/char/sclp_tty.c | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ drivers/s390/char/sclp_ocf.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/s390/char/sclp_tty.c b/drivers/s390/char/sclp_tty.c
-index d3edacb6ee148..437308e35a209 100644
---- a/drivers/s390/char/sclp_tty.c
-+++ b/drivers/s390/char/sclp_tty.c
-@@ -418,38 +418,35 @@ static void sclp_get_input(struct gds_subvector *sv)
- 
- static inline void sclp_eval_selfdeftextmsg(struct gds_subvector *sv)
- {
--	void *end;
-+	int n;
- 
--	end = (void *) sv + sv->length;
--	for (sv = sv + 1; (void *) sv < end; sv = (void *) sv + sv->length)
-+	sclp_gds_for_each(sv, n, sv + 1, (void *)sv + sv->length) {
- 		if (sv->key == 0x30)
- 			sclp_get_input(sv);
-+	}
- }
- 
- static inline void sclp_eval_textcmd(struct gds_vector *v)
- {
- 	struct gds_subvector *sv;
--	void *end;
-+	int n;
- 
--	end = (void *) v + v->length;
--	for (sv = (struct gds_subvector *) (v + 1);
--	     (void *) sv < end; sv = (void *) sv + sv->length)
-+	sclp_gds_for_each(sv, n, v + 1, (void *)v + v->length) {
- 		if (sv->key == GDS_KEY_SELFDEFTEXTMSG)
- 			sclp_eval_selfdeftextmsg(sv);
--
-+	}
- }
- 
- static inline void sclp_eval_cpmsu(struct gds_vector *v)
- {
--	void *end;
-+	int n;
- 
--	end = (void *) v + v->length;
--	for (v = v + 1; (void *) v < end; v = (void *) v + v->length)
-+	sclp_gds_for_each(v, n, v + 1, (void *)v + v->length) {
- 		if (v->gds_id == GDS_ID_TEXTCMD)
- 			sclp_eval_textcmd(v);
-+	}
- }
- 
--
- static inline void sclp_eval_mdsmu(struct gds_vector *v)
- {
- 	v = sclp_find_gds_vector(v + 1, (void *) v + v->length, GDS_ID_CPMSU);
+diff --git a/drivers/s390/char/sclp_ocf.c b/drivers/s390/char/sclp_ocf.c
+index d35f10ea5b521..fe4a071013617 100644
+--- a/drivers/s390/char/sclp_ocf.c
++++ b/drivers/s390/char/sclp_ocf.c
+@@ -66,13 +66,13 @@ static void sclp_ocf_handler(struct evbuf_header *evbuf)
+ 	/* Copy network name and cpc name. */
+ 	spin_lock(&sclp_ocf_lock);
+ 	if (netid) {
+-		size = min(OCF_LENGTH_HMC_NETWORK, (size_t) netid->length);
++		size = min(OCF_LENGTH_HMC_NETWORK, (size_t)netid->length - sizeof(*netid));
+ 		memcpy(hmc_network, netid + 1, size);
+ 		EBCASC(hmc_network, size);
+ 		hmc_network[size] = 0;
+ 	}
+ 	if (cpc) {
+-		size = min(OCF_LENGTH_CPC_NAME, (size_t) cpc->length);
++		size = min(OCF_LENGTH_CPC_NAME, (size_t)cpc->length - sizeof(*cpc));
+ 		memset(cpc_name, 0, OCF_LENGTH_CPC_NAME);
+ 		memcpy(cpc_name, cpc + 1, size);
+ 	}
 -- 
 2.53.0
 
