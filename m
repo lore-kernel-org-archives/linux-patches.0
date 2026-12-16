@@ -1,48 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406553;
-	b=nPTCpGaC0xQm53/5Jyz5g1jO3smoXcogI4jH8jTnmr9tgQTWREqw00sbFZEP4ZhxcF0j
-	 Ztl4NCC2Kwaa4m9vQJF439/S5+LpBNnOYZJV66sR5ZSJ0I69hP8ua4LjWE2QN0e/94V+a
-	 LqwjylysoDHzq6qJYyZFLtW80DtN9xCln8fJC5rdY9jKj4807xNz5sWbkE+Nfwn/N5upm
-	 39VKFEkQOnFrfBPKzfC7Nea5yDQ6Qgi6blGo8ckw+61mBCdRC4vwqlcQsLZbhNofgfvuF
-	 kupgPTQ7zzfN7qm6ihKUp+A/JE+JQqZRWv+3CHlon+QMVXfyIdUBKmzA+qHM+8Ljpsg==
+	t=1797410138;
+	b=kopZW3SMsfhuCbwhYA9Xv+yMZTfLuNSzDMGqAUm5pbAu8SfgxaqIaJs+/59kkyVWBFmQ
+	 pAEyLOKxZRusNWcBTZ0ciA1dXMuXUst6mH9qiPrW2FcRH3mxCLbgvzUul0pKjFQQ5vx1z
+	 ESj4EgYCFB0ioQGbinQKul7V+wp41Ho3q3dr0+xz96Yr2euHIxrHy58p5G+aWu1+wPKoX
+	 sNrMeHlCWJuIqVAS20/CwieWjk8ssa1Rnkk3m6Le4VDmiBouktq+sQnN/nKAfHdCsSmbC
+	 5yVZd2oQxnZe3kanL/xcm4IyvxIgYUu90bB93o0Hn0/KID3VOos4UcK3HRD6J9mc4ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410138;
 	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
 	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
-	b=n/FwheJNFO42wRxDZoPU68/j5ohIURcgZK+wAZaaq7dvWgUqxzGItsW/kAB0Mg8+SIo5
-	 TGzpT0CwQ3wN7g+vWttfEORCuHMMbVwBUV5JJc76Tgd5fnPBtYvauVQxIpjPk5ADjAKPY
-	 u4CaZHakMcYJga4pymnptk2tFGlwc3iJ8xTRkrcOf+FiMDrCLH/8fDlBMx6zKD1Y13GsO
-	 mn/9IKhrmlwPq0zp0v0a3okN9p47azCLDqXdYksJX02XiWLgAoUlLBzZrY2Aw3zs03Dvr
-	 0KptL56hIAEl0SYvqNPlId5wG02fgx9LaIMDR5fGnQJYvvOgoiOjngcGtP+yPTnC4vg==
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
+	b=rec+zJ91q8HOzgIxxbAVlA44ONVE9Xe8AU9v8yyJxEI8JX12WEEiyZP23I9RPcReLa6l
+	 WDEZ7qxgJjhEwT/4KK/Jie2WISwuuuAjn5yovohf1UxaVFhj6BQBje/2BtMbJdopCnSMu
+	 +6Uh/Xx5vbx4gAEfGk18dKbTRmBoUEbMxl1Gfzo3/nqNJjHyX8/4rMmG/FmjM9rydlv6c
+	 +HfqqhZwwkYI9I5AzcW9aggQOBfKbjdS2rDEqYjgh+ED4mnP5sNV/iQr2Mlpt16FG/mgF
+	 LhWDQdBpf3s3wsq1m3YuTbZiRUQy6TdMc+FG8uQcHs3sO5jG/DKTFsZRLzWpFnIVJJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7070606A324;
-	Wed, 16 Dec 2026 07:35:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0388F606A31F;
+	Wed, 16 Dec 2026 08:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jthAPHOB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3157D1F00936;
-	Wed, 16 Dec 2026 07:35:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lGGwrA0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6D01F01562;
+	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406553;
-	bh=ntKXHdzgINh4BGig0FkiJmrCOZ5FBfY0ag3MD1D+JwU=;
+	s=k20260515; t=1797410137;
+	bh=xc9fE6QMB0DLX7jetZvXu17ZbVE0zqnCRbV5TGxA5Ag=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=jthAPHOB/EEaMX4R84ygxDHedAEjKrjfKLwddr7Nl0dBovAYwTu0FrP4Hu4oHhVkA
-	 jQH53DSnHdMD/twhy9c3mJUOO8ar7Sd79S5sxMv3qOzHMKyPwEfzdNbS9lQKFJyTL3
-	 x/CJdZOjrB7EBNrxtN7HXShkwPEz++YfJZnuCqCn2QOetEptNByUeqlXN9TY5pm+LE
-	 N+AvR/UZOFbgSYAO6MVKs0M78H+es9RO0B0PFhOnFHsseK+DuA8lLGgfiMcepfnM7I
-	 VDoHJfQlzwN5KpoDVq7huCQyQui5xMqGDDmZwNxvKIsvkH8TrMAJRu4sNvioi8EY2U
-	 lWk0Z2prVFtow==
+	b=lGGwrA0ltF4KfwgM2mzlnyoRIUFO6aMQbRHjY9MuUsJ9i7/GKaYfJMihZTWtQA7Pt
+	 MMohCrsexOztSlDw304aHj6uz8/mUt4wqVmriSy7kFznncl0jHTsIuk1TFK1f2qpgz
+	 SYQyUSeL9mZxssQ/fXPyOzmrgiC0nUcA47guw4PvczmLOnddQeOHEHkPFPzPC9kKam
+	 IR2rAHHEuA9pRqymPmYj+X++wVYeEUHulEg+sKeDQ+6GgxBsGAQtfwefYDbAcDyJjJ
+	 nh08TEi+y/Afq1XAStlHytGo31H2AwEMBzQp5StUoO4mWglgqtxw8lfn4iwyLUurv8
+	 L8mumdMkc6o3A==
 X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
 From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+To: Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
@@ -65,7 +68,6 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Paolo Bonzini <pbonzini@redhat.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
 	Haiyang Zhang <haiyangz@microsoft.com>,
 	Wei Liu <wei.liu@kernel.org>,
 	Dexuan Cui <decui@microsoft.com>,
@@ -79,14 +81,14 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-media@vger.kernel.org, linux-mm@kvack.org,
 	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-In-Reply-To: <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
- <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
-Date: Wed, 16 Dec 2026 13:05:35 +0530
-Message-ID: <yq5ah5gdk794.fsf@kernel.org>
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+Date: Wed, 16 Dec 2026 14:05:19 +0530
+Message-ID: <yq5aecbhk4hk.fsf@kernel.org>
 X-Mailing-List: patches@lists.linux.dev
 List-Id: <patches.lists.linux.dev>
 List-Post: <mailto:patches@lists.linux.dev>
@@ -98,56 +100,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+Borislav Petkov <bp@alien8.de> writes:
 
-> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
-
- [ ... 117 lines skipped ... ] 
-
->> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>   		swiotlb_adjust_nareas(num_possible_cpus());
->>   
->>   	nslabs = default_nslabs;
->> -	nareas = limit_nareas(default_nareas, nslabs);
->> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
->> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
->> +					     remap)) == NULL) {
->>   		if (nslabs <= IO_TLB_MIN_SLABS)
->>   			return;
->>   		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
+> On Wed, Dec 16, 2026 at 11:07:39AM +0530, Aneesh Kumar K.V (Arm) wrote:
+>> Clear the final mapping after __set_memory_enc_dec() succeeds.
+>> Conversion may change the contents, so zeroing must follow the
+>> successful transition. This applies to the common x86 wrapper, including
+>> when no encryption change is needed.
+>> 
+>> Cc: Dave Hansen <dave.hansen@linux.intel.com>
+>> Cc: Andy Lutomirski <luto@kernel.org>
+>> Cc: Peter Zijlstra <peterz@infradead.org>
+>> Cc: Thomas Gleixner <tglx@kernel.org>
+>> Cc: Ingo Molnar <mingo@redhat.com>
+>> Cc: Borislav Petkov <bp@alien8.de>
+>> Cc: x86@kernel.org
+>> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>> ---
+>>  arch/x86/mm/pat/set_memory.c | 12 +++++++++++-
+>>  1 file changed, 11 insertions(+), 1 deletion(-)
+>> 
+>> diff --git a/arch/x86/mm/pat/set_memory.c b/arch/x86/mm/pat/set_memory.c
+>> index 2aea3c72dd75..17379586093e 100644
+>> --- a/arch/x86/mm/pat/set_memory.c
+>> +++ b/arch/x86/mm/pat/set_memory.c
+>> @@ -2545,7 +2545,17 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
+>>  
+>>  int set_memory_decrypted(unsigned long addr, int numpages)
+>>  {
+>> -	return __set_memory_enc_dec(addr, numpages, false);
+>> +	int ret = __set_memory_enc_dec(addr, numpages, false);
+>> +
+>> +	/*
+>> +	 * Firmware may scrub pages with nonzero values during private-to-shared
+>> +	 * conversion.
 >
->
-> The loop is trying to allocate 2 times fewer memory on every iteration
-> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
-> the requested memory for nslabs is smaller than
-> cc_shared_granule_size()). Hardly possible in the real life I suppose
-> (although I am considering making cc_shared_granule_size() return 2MB
-> on AMD) but confusing, do I miss something?
+> Which firmware? Where?
 >
 
+I meant the CoCo firmware stack. As you can see from the existing x86
+callers that need zeroed memory, they do memset() after a
+private-to-shared conversion because the conversion can modify the
+contents.
 
-No, you are correct. Once the request becomes smaller than the sharing
-granule, reducing it further does not necessarily reduce the backing
-allocation.
 
-In the series, rounding to cc_shared_granule_size() is internal to the
-allocation APIs. Callers retain their requested sizes and existing
-fallback policies. After a successful allocation, callers that can use
-the additional capacity obtain the actual size with
-cc_shared_alloc_size().
+>
+>>	 * Clear the final shared mapping after the transition so
+>> +	 * that callers receive zeroed memory.
+>> +	 */
+>> +	if (!ret)
+>> +		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
+>
+> So I looked.
+>
+> Lemme see if I understand it correctly:
+>
+> "Zero memory at the point required by each arm64 sharing implementation."
+> - that sounds like some ARM requirement.
+>
+> So you're adding alloc_cc_shared() and basically making it a rule that if some
+> sort of memory encryption is in use, then memory should always be zeroed.
+> I fail to find an explanation why, maybe there is one.
+>
+> Oh and caller should be careful not to zero it twice.
+>
+> Why twice? Because you're basically saying, oh well, set_memory_decrypted() is
+> a good place to unconditionally clear memory - the name is fitting </irony>
+> - so let's do it there. You're basically dancing around a bad choice
+> - something I've been trying to explain so many times already - by toggling
+>  the GFP flags.
+>
+> Dunno, I would've done the straight-forward thing:
+>
+> void *alloc_cc_shared_node(int nid, gfp_t gfp
+>
+> ...
+>
+> 	if (encrypted && cc_make_shared(addr, size)) {
+> 		...
+> 	}
+>
+> 	if (gfp &= __GFP_ZERO)
+> 		memset()
+>
+> That's it. Plain and simple. Clear the memory when the caller requests it.
+>
 
-The dma-buf system heap is the other example. alloc_largest_available()
-tries the existing candidate orders even when rounding produces the same
-backing size. Those attempts are still useful because the final fallback
-allows reclaim and does not set __GFP_NORETRY.
 
-Other examples are atomic_pool_expand(), which reduces the requested
-order, and the SWIOTLB allocation loops, which retain their
-IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
-the requested order rather than the rounded allocation size.
+But pKVM needs to zero the memory in cc_make_shared() before marking it shared.
 
-So these loops still make progress through their requested sizes or
-allocation policies. However, as you point out, some attempts can
-request the same backing size after rounding.
+>
+> No hijacking of existing interfaces, no adding of a _nozero() new ones.
+> Setting memory to decrypted did not really have anything to do with clearing
+> that memory.
+>
+> But maybe I'm missing an aspect and this needs to be that unnecessarily
+> confusing for some reason.
+>
+
+From the SME host memory encryption point of view, I agree that there is
+no requirement for zeroing, and we are overloading that API.
+
+For pKVM, memory needs to be scrubbed before sharing to avoid exposing
+private data to the host. For other CoCo implementations, a page that
+was zeroed before conversion may not remain zeroed afterwards, because
+the conversion can modify its contents. Callers needing zero-filled
+shared memory therefore need a memset() after conversion.
+
+The conclusion from the earlier discussion was that the API converting
+memory from private to shared state would also ensure that the memory is
+zeroed on return. Having this clear guarantee lets callers in different
+parts of the code avoid doing memset() multiple times. The architecture
+backend handles zeroing at the appropriate point in the conversion.
+
+As I mentioned in the other email thread, I can switch this to
+arch_cc_make_shared() for CoCo private-to-shared conversions and leave
+set_memory_decrypted() untouched.
+
+Catalin/Jason, any opinion on adding arch_cc_make_shared() with this
+zeroing guarantee and using that for CoCo private-to-shared conversion?
 
 -aneesh
