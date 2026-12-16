@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443010;
-	b=Yp5NPBZ246N/3JLVTr5eOvELfa+y2ZhIVmfD+gE6DWFj1We8QKIa2Twlp0AsBiWKcr0J
-	 nqO9Js5mXJfho97e5fOY9D/7dJukyRnFR92UFwiUKKC6zD5zaAu5apIZYeUF3s7KJ+skH
-	 056W7l80LL21GcDkvD/Oj54tt5Ip4Qa/lmZzyIgNTXYUAQOKBmToC1RBD5TXh6NQeIe4j
-	 zrbKQJJ5gh91wD/26lc1bro5oaZ89bhsEpZd7XYPowIwBVckfIJH5dz8yAiMLzTAZ3Nos
-	 Nrx0OQaU7GNkusioFzSzz7tToP2VgXdUxZDV5HViSd4QZQ3/xU7z+VCtT7kAOKSCQew==
+	t=1797443013;
+	b=CotCyy4a3OAWxxjWvnX2erZyngFluh/tQDhyMCOtV+6XptXkNMTHd0/fqukefMOxPT1O
+	 Jht7yvcp7fAvSnbKgDVMCFPyl8VvdfIUkYTze90x9+2B0SctF/+hxFfWpjMLDVGXd6VU5
+	 KoAik6Of7pOaX1c7MGC+edfpLqNjHdFAH8C3K+Q66C5bR3H8jjyKA6engkdHortPV6hG/
+	 5l2MFlrpoR/omDKaVIsT2mDDPi/jYFS2AWZA4zgP+hL0hVYtcU9X59UbVm7EskqTwX53l
+	 Aot6mDJrGfC2FWLHflAut80aGc4oG3eYvPBNMztPjA93WJGcKcO35fH2vdo94KXE4ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443013;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sO4i9zXRgpZkSQRVu90lg2AHoNr2+GulEF1TPO6Mi04=;
-	b=LMSkEmAVgH2crhYJay0HaOdIOm9v0abS6jyZChtlHXAygYFdcX8AWn32Cm40+AnLZsW+
-	 +tB+3E2a+ZonrfuqlNa/gzt5QPdugzxCU32H7ExBIeCliWl7rQuf+yYycjZx5DK0fEfgL
-	 QyPXYmDuzqKT3CyQb+2URL4/UQIwldp2I4re6k4psyN8wJwb2WdaQtdWAKEaubObmPRVl
-	 N17/uIvjIbwkYe75tEjZAUJz4a24rKOfCQKAI8USMLFvx6W0kkV676Ur0HQt+Smbce0X9
-	 jmI0VicYXO1dOSvU5sZBGKrRFCGW7YxwbxF+FwehTUlsDX8YED7+asGHveU55UD9suw==
+	bh=Y8cQhsBxMXwAofb2tbFx7g0easpjilMaDC5rOKla5gc=;
+	b=LfpEuH0gQ4r7mjPjMZIi5d0vSvMjTdO/zyJiGe4R1E7Iw6kBQbVu0/AUmkXnEgvXeKUn
+	 g1J0uofe3a9rJXtsbq3h/z6rWNX/RTHjSq7+7ZdlG7/AOkdixuphfgJ38gBnxdRZcDhFI
+	 81dwxIGmL3LNRwY6ISDC6Mfwnw0eve3zESdYVC8coho0/Sr1iVGiaAr6dfs/5hAGm5Wiv
+	 72jTlQ7J5XeRbOjmaMZFO60SxWk53zs1vbqzzp7UzIPI1ozsDyd0bA1AVX+5GGd90uppM
+	 DXWN9cvK9KIRhQF1P0CZIvgiiHkYuwnC/25T17lCcxgLUjTU7Afr1BmY7T7TTFl5RMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+KeCxB7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RYEjCwiK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FDC6606A320;
-	Wed, 16 Dec 2026 17:43:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57285606A31D;
+	Wed, 16 Dec 2026 17:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N+KeCxB7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD9C1F00936;
-	Wed, 16 Dec 2026 17:43:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RYEjCwiK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9231F00936;
+	Wed, 16 Dec 2026 17:43:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443010;
-	bh=sO4i9zXRgpZkSQRVu90lg2AHoNr2+GulEF1TPO6Mi04=;
+	s=korg; t=1797443013;
+	bh=Y8cQhsBxMXwAofb2tbFx7g0easpjilMaDC5rOKla5gc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N+KeCxB7x8b6jml4Imb/yyxf5wFsRrJgwI50fng8jc3nvddnXEK0NNWgNprioTyaX
-	 yd5pBaqgVvbuwS50nw6S86Iwol94IXbEH/CpRUN+F25eCJ5w55r6huD1+Ii59Ymnpy
-	 vuSqjVnWwRPPjgsfbqovy3p41jDmInOh6ztv3HEI=
+	b=RYEjCwiKEw+RT2hciEbCpjVEr0jwOYAFjF/pRVc7mWSuuwBZv8JC2HK1hRQ/65lqW
+	 2jzkyAxIjVr59JMKlSvo8pqcj2XZNjD4h3ma7dow3Q97WDAk2jUTc0kHp2hX7jVCd2
+	 hjrRh7/gO1QqzSiU1OLPCGKzspK4atkbpjqvDEGE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+	Hannes Reinecke <hare@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 202/631] ALSA: compress: Set metadata_set only after successful callback
-Date: Wed, 16 Dec 2026 15:46:18 +0100
-Message-ID: <20261216145259.504647165@linuxfoundation.org>
+Subject: [PATCH 6.6 203/631] nvmet: clean up DH group state on initialization failure
+Date: Wed, 16 Dec 2026 15:46:19 +0100
+Message-ID: <20261216145259.530064470@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,41 +72,116 @@ Content-Transfer-Encoding: 8bit
 
 From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
 
-[ Upstream commit 8794e2454799701bfe658de5bf16936275d68468 ]
+[ Upstream commit 920cd269c9228c5f51a8bbd65575010890797afa ]
 
-Set the metadata_set flag only when the driver's set_metadata()
-callback completes successfully.
+nvmet_setup_dhgroup() leaves the DH transform and group ID
+initialized when private-key generation, public-key allocation,
+or public-key generation fails.
 
-Previously, the flag was set even when the callback returned an
-error. This incorrectly indicated that metadata had been applied
-successfully, potentially causing later operations to skip metadata
-setup.
+A subsequent invocation with the same DH group incorrectly
+returns success because the existing transform and group ID
+are treated as proof of successful initialization.
 
-Update the flag only when the callback returns zero so that its
-state accurately reflects successful metadata submission.
+Release the transform and reset the group state on initialization
+failures so that subsequent attempts can properly retry setup.
 
-Fixes: 9727b490e543 ("ALSA: compress: add support for gapless playback")
+Fixes: 7a277c37d352 ("nvmet-auth: Diffie-Hellman key exchange support")
 Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Link: https://patch.msgid.link/20261113092559.3283-1-sreekuttan2156239@gmail.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/compress_offload.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/nvme/target/auth.c | 67 +++++++++++++++++++++-----------------
+ 1 file changed, 37 insertions(+), 30 deletions(-)
 
-diff --git a/sound/core/compress_offload.c b/sound/core/compress_offload.c
-index 79a10e258c51b..6791931b95897 100644
---- a/sound/core/compress_offload.c
-+++ b/sound/core/compress_offload.c
-@@ -691,8 +691,8 @@ snd_compr_set_metadata(struct snd_compr_stream *stream, unsigned long arg)
- 		return -EFAULT;
+diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
+index f7fcd5177ed9f..49dce074eaacd 100644
+--- a/drivers/nvme/target/auth.c
++++ b/drivers/nvme/target/auth.c
+@@ -77,8 +77,11 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
+ 			return 0;
+ 		}
+ 		crypto_free_kpp(ctrl->dh_tfm);
++		kfree_sensitive(ctrl->dh_key);
+ 		ctrl->dh_tfm = NULL;
+ 		ctrl->dh_gid = 0;
++		ctrl->dh_key = NULL;
++		ctrl->dh_keysize = 0;
+ 	}
  
- 	retval = stream->ops->set_metadata(stream, &metadata);
--	stream->metadata_set = true;
--
-+	if (!retval)
-+		stream->metadata_set = true;
- 	return retval;
+ 	if (dhgroup_id == NVME_AUTH_DHGROUP_NULL)
+@@ -96,38 +99,42 @@ int nvmet_setup_dhgroup(struct nvmet_ctrl *ctrl, u8 dhgroup_id)
+ 			 __func__, ctrl->cntlid, dhgroup_id,
+ 			 PTR_ERR(ctrl->dh_tfm));
+ 		ret = PTR_ERR(ctrl->dh_tfm);
+-		ctrl->dh_tfm = NULL;
+-		ctrl->dh_gid = 0;
+-	} else {
+-		ctrl->dh_gid = dhgroup_id;
+-		pr_debug("%s: ctrl %d setup DH group %d\n",
+-			 __func__, ctrl->cntlid, ctrl->dh_gid);
+-		ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
+-		if (ret < 0) {
+-			pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
+-				 __func__, ctrl->cntlid, ret);
+-			kfree_sensitive(ctrl->dh_key);
+-			ctrl->dh_key = NULL;
+-			return ret;
+-		}
+-		ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
+-		kfree_sensitive(ctrl->dh_key);
+-		ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
+-		if (!ctrl->dh_key) {
+-			pr_warn("ctrl %d failed to allocate public key\n",
+-				ctrl->cntlid);
+-			return -ENOMEM;
+-		}
+-		ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
+-					   ctrl->dh_keysize);
+-		if (ret < 0) {
+-			pr_warn("ctrl %d failed to generate public key\n",
+-				ctrl->cntlid);
+-			kfree(ctrl->dh_key);
+-			ctrl->dh_key = NULL;
+-		}
++		goto err;
+ 	}
+ 
++	ctrl->dh_gid = dhgroup_id;
++	pr_debug("%s: ctrl %d setup DH group %d\n",
++		 __func__, ctrl->cntlid, ctrl->dh_gid);
++	ret = nvme_auth_gen_privkey(ctrl->dh_tfm, ctrl->dh_gid);
++	if (ret < 0) {
++		pr_debug("%s: ctrl %d failed to generate private key, err %d\n",
++			 __func__, ctrl->cntlid, ret);
++		goto err;
++	}
++	ctrl->dh_keysize = crypto_kpp_maxsize(ctrl->dh_tfm);
++	ctrl->dh_key = kzalloc(ctrl->dh_keysize, GFP_KERNEL);
++	if (!ctrl->dh_key) {
++		pr_warn("ctrl %d failed to allocate public key\n",
++			ctrl->cntlid);
++		ret = -ENOMEM;
++		goto err;
++	}
++	ret = nvme_auth_gen_pubkey(ctrl->dh_tfm, ctrl->dh_key,
++				   ctrl->dh_keysize);
++	if (ret < 0) {
++		pr_warn("ctrl %d failed to generate public key\n",
++			ctrl->cntlid);
++		goto err;
++	}
++
++	return 0;
++err:
++	kfree_sensitive(ctrl->dh_key);
++	ctrl->dh_key = NULL;
++	crypto_free_kpp(ctrl->dh_tfm);
++	ctrl->dh_tfm = NULL;
++	ctrl->dh_gid = 0;
++	ctrl->dh_keysize = 0;
+ 	return ret;
  }
  
 -- 
