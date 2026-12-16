@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444916;
-	b=Nr/340LxMunmxtHPQmZ42+zmgAH7Z/ZqAx/vPxlnygAzeGwa87ZVYtCT+ME0JhHswgmd
-	 9nPAhz7yvDaCwIB6i2J/3oDW4MmqFc+ZXCiUmSxvbM3X32IZCyFc5PLzDe8YnTsAgvxAT
-	 lrQQDKUELB5dPt5xvgFI5Qn/Y4WSVTg/erjZkEbBnhH3Af58RJ4jUouDMQoVzmsCzcWP1
-	 69Nsr3Wwz5vNBDHB/S1wJo3q0YgkCCiL2rrEYbUPpMkAdN6RESe7V2OqmIAfgCXITtjEM
-	 jOJFx3HF/cWnD5g09l29hup/KuxHGCwxC5ALxZD5WpJprrGBWDXyV6I54HM9yUS6Owg==
+	t=1797444919;
+	b=Po9YbkEs64r2Rp7+16GzZIk1gj0RZp8zL9aU9iqUMuQZS/ErtrHhDWxdxseuhR/0fEQI
+	 BYJChz1TeRfia1cxYibl4hmpQYgTkIbPLK+fLQ1ToG1PqOFPnW/FfA0fXm9NfnckfN+y/
+	 kammBV0TdZDlNXogNh1KUkXCF2nL7mry3SqctX6NR8wBZTmPYCgfm1WWotpv2HpI7GlGu
+	 SzlIilDVubopnQ0ClN4A/6Iqqzds6Hi5ss3RCnNLPeuvOE5AfGRcBDHJFwRyQJ+oOxw5R
+	 alRtZGy7Rx6YD0WZhuPPLNR6htCMat5D2K/5lKH853+Qvn1Yz29KmqQIVs0BzE58iow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444916;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444919;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GgABMA86vjkTLb3oFuwhkbDUUi14m2TFnfqtCLm4Ghc=;
-	b=eDnw+/504s9daDO4cHpcB6d7aONgYlkLqHwRwkDGuK9WKldsKd1SZ+JDAF+r1WRYjUWd
-	 3BUEs+xNLCaNfFTWh3twJn0GZH38esk0EUuz4LG/b44do/ngFVdsb3kXH4imnp/jg8KTR
-	 7XZ21kJzSkTdTEWK8XqSHQlBLs4iIMER+Ag5y7auQ5TX7uRPTpoM6h+XbKVrUFxJ9Udlq
-	 xc3pwAxIj+j2qsQgh/RsFck3My6QYyeYVH72rYKyOa2s0bk032eFfUnI6sBselLUOJL8I
-	 r0gDIpnS0/ePUUUVkgWzj/5PVLbd+eQALL9sw7yTgDVZOhvo/MSZksgwlka2vzAiCog==
+	bh=Rn0mJWcaL5PDrnpRHwuu1Nd6PDAuVYe7kTgKoLWpp8A=;
+	b=E88LHDW5ND8LUaG5oTz8xs/XcERhvOMoLrJ9rBVmbEgBzKEe7nbXEkRE0R7p/4HuX658
+	 w1Nhzh+PvPfsrBvqdtLrYnn9+5ZHkqhVIOGzyOv1a3lnazF1IyGwjPzftvqJgOQ8PCFy7
+	 r/hvpmvyuzQWIRpTo3EaX0Muk4e0Qc6RfCklmVfBsWLmHHAxNI+mu3oHIsV8ZfeQAMLww
+	 7sPiAQznN30baVDQLaWozoUBKhbv996nstjmE2zByKLei5su1N9SEJLMdBHVghCdhqmcO
+	 jvHgjZusx3s7Tk8JvVEJYVpflEYcso+N1CfaAO6KvnIIcGdodg+D+fE/YZlV5a3P1Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WaPcZreF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nCFyOAYU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A9B8606A327;
-	Wed, 16 Dec 2026 18:15:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7D8606A339;
+	Wed, 16 Dec 2026 18:15:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WaPcZreF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A56B31F00936;
-	Wed, 16 Dec 2026 18:15:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nCFyOAYU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E601F00936;
+	Wed, 16 Dec 2026 18:15:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444916;
-	bh=GgABMA86vjkTLb3oFuwhkbDUUi14m2TFnfqtCLm4Ghc=;
+	s=korg; t=1797444919;
+	bh=Rn0mJWcaL5PDrnpRHwuu1Nd6PDAuVYe7kTgKoLWpp8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WaPcZreFG36Cx42DYTbLfPSQEtdUguzNKVPZqYjUYmrcruBlpMhUbH2zth0RL64rl
-	 e/CGCUG5ULIRgyUcMXitwr3KoHjcoXjwZQzrVKBKnEVcLY6DwT24T92nKnjKB4nqnH
-	 lDiQ6H8OrdHV+et5TrPS1fRTAfS5ShrtByQ198k0=
+	b=nCFyOAYUBSOYtA+ROrzmZaZGSozVkzLeQZm3RItVKfnHA8DIxLH9m3aYOYmQssWB6
+	 k+c5uZ0V8pQ2zyImFdlOp3B65Ryk7uGYKU2GP8bULC32vZLkiZhROvk9GOdqdNPSff
+	 zmr56EXBBowF7NBrmMrEwb2ArlUQImh5hlQMW8Q0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.1 276/540] ALSA: pcm: Reject hw_params with buffer size changes while mmapped
-Date: Wed, 16 Dec 2026 15:48:53 +0100
-Message-ID: <20261216145253.822163820@linuxfoundation.org>
+	guolingxing <guolingxing@tju.edu.cn>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.1 250/540] ext4: fix buffer_head leak in ext4_ind_map_blocks() error path
+Date: Wed, 16 Dec 2026 15:48:27 +0100
+Message-ID: <20261216145253.140266466@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,53 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit 3fc55e92b5ab921591f128f3dbac141de888dca7 upstream.
+commit 79c818505d4a7bee51fb9a5c935e2fc9889c01c5 upstream.
 
-Due to its design, OSS emulation allow switching the access type, etc,
-during the buffer is mmapped, but the actual buffer shouldn't change;
-when its is changed and the buffer is re-allocated, the mapped memory
-may point to a bogus page.  Even a period size or number of periods
-shouldn't be changed, either, as this can influence on the buffer
-allocation in the driver side, too (e.g. cs46xx driver).
+When ext4_ind_map_blocks() is called with EXT4_GET_BLOCKS_CREATE on
+a non-extent mapped inode of a filesystem with the bigalloc feature
+enabled, it fails with -EFSCORRUPTED via 'goto out'.  However, at
+this point ext4_get_branch() has already acquired buffer_head
+references for the chain of indirect blocks, which are stored in
+the stack variable 'chain'.  Since 'goto out' skips the cleanup
+loop that releases these references, they are leaked permanently
+(each failed allocation can leak up to 3 buffer_heads, and repeated
+allocation attempts keep pinning the corresponding pages in memory).
 
-Add a sanity check to restrict the buffer changes with the mmap, and
-avoid the buffer reallocation when mmapped.
+Jump to 'cleanup' instead, so that the chain of buffer_heads is
+properly released before the error is returned.
 
-Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
-Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Cc: stable@vger.kernel.org
-Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261203113424.1222171-3-tiwai@suse.de
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261009062846.327298-1-guolingxing@tju.edu.cn
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/pcm_native.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ fs/ext4/indirect.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -786,7 +786,19 @@ static int snd_pcm_hw_params(struct snd_
- 	if (err < 0)
- 		goto _error;
+--- a/fs/ext4/indirect.c
++++ b/fs/ext4/indirect.c
+@@ -620,7 +620,7 @@ int ext4_ind_map_blocks(handle_t *handle
+ 		EXT4_ERROR_INODE(inode, "Can't allocate blocks for "
+ 				 "non-extent mapped inodes with bigalloc");
+ 		err = -EFSCORRUPTED;
+-		goto out;
++		goto cleanup;
+ 	}
  
--	if (substream->managed_buffer_alloc) {
-+	/* OSS still allows hw_params change during mmap -- except for the case
-+	 * where the buffer needs reallocation (that can go wrong with mmap)
-+	 */
-+	if (atomic_read(&substream->mmap_count)) {
-+		if (params_format(params) != runtime->format ||
-+		    params_channels(params) != runtime->channels ||
-+		    params_period_size(params) != runtime->period_size ||
-+		    params_buffer_size(params) != runtime->buffer_size) {
-+			err = -EBADFD;
-+			goto _error;
-+		}
-+		runtime->buffer_changed = 0;
-+	} else if (substream->managed_buffer_alloc) {
- 		err = snd_pcm_lib_malloc_pages(substream,
- 					       params_buffer_bytes(params));
- 		if (err < 0)
+ 	/* Set up for the direct block allocation */
 
 
