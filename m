@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433071;
-	b=epFiffIBxIIokuOAvNieuHBRpRnW9LAf+WIcA7vA3F0hTH/TsbcaMIMJ5Fg4um7exu4f
-	 aeu9vwOfr1wECKJd9QuVL1+O/8LMNZ4Z32QcpjHknT8IYPdpf8C6A437HUDeftd50aERZ
-	 7KiodX5PkCZmh/SIr77nk5FT5EXMJGVAwiHzNPW3MpVeYeVeuFTq7coRJTGOF9zSycagi
-	 sVZnj/dM84xLyLbhfpHhEdfGyVv0RPcBT4sMcmXSryE5moFy5y/03eiFdjbWrjc2vJLnr
-	 rbTMeNuXdVT2ZHk3OX63hNIVR7Glp4+q4bQPO1ak0CmK8t3fYvkurEkBkOKKBlQQNdQ==
+	t=1797433074;
+	b=3xlrGAzW1yjgsi6pvV2Ix8UG7XoNmtBNXFExc3fsfVv5wa+W5l50j0bx6wuKFYMPFmRZ
+	 uL6FqInvRh7SLWZP/oLKlMhR45aVMGv/gfJdsUpdkTl4x93QBBNv04Ooeiujoz63yb+Ej
+	 eh3kv3XiQRfoy5h8QUlINMTMY7sZK1lXPfAVYwTUYSEm69d11Cl1TIpu3/QcrV6ihInIM
+	 nmieRkO13y5gArY11bZb2vZ1EaCtmZ1jksADv1kGCztP377TQ7zCkKcUABd/4n/XUiiK/
+	 5DO3JHhxhq1fmWbKXT+fmteipKUm0pIGzcn6gJ8Uw1XLqQmZt9MJTGyO95F73X4UrBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433071;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433074;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3j7CpbJ7yV1GCLf9snqkXRHnXSSx3cHl2CAtshL58JU=;
-	b=TpNrgKBVO79GQ8LduRUreV5Jpn8hzKMgjJ+SCl2XGFqfuI3GciQ45xoABXXD1hDSoHAC
-	 1w+PNZxMFHzpEcJ5kGQlqHzEUPgelg7oeoxTbYuOqFEi5tNtEswi1eubp2AfEaD0zRlzw
-	 eEYybvBQA6li0zWM8jRj+sReRG5xiee5KlQede/B4EIBVWO4KBWs0VtCc9uAyRN/D7Gr5
-	 ZgDehAHmJ6kG7CSzYtXh0imkBOl/gLfkUoaGK+AA3uVm5u2eHx1kkA9VN32i9LgjjgO59
-	 8QDVvw5KqB908eEuW+i+20q2PRctxvYVjCPmkLJwUPsjKKUiRamz70dRnmVHjLpCCUQ==
+	bh=5RHKoY0APJ0G+XzGVFqBgtdNTA8qBo7LY8qUWu85LwA=;
+	b=mok51UJI93MgPrKoI6eJl8Q3O5AZgrQBsexyDLezbLOkfwPEEPdAoQ4j4hIdyiUVAL87
+	 8Zp7fpFi/JWOyTNZh+tA8DU5N1QQ9oJNEkH+nDA+OOHuf5jYuHhUVwiFDLqhoYGFkiq6d
+	 W5AbI+j+6/oT1agvfdjlmYqMDVrjusrRcv1/EZFoU3FLC9tcaV5KyFKVeb/Jzy16cnNoU
+	 PpcCMgx2vhncmWUDvFAEvI/Abbsm3PNImfnes5E6Ndt1sNRwbJvtFdMvmXJkKsZzpsR8C
+	 jCA3aOKJanT9237GNI7iI/8hRbgNeRP3ef789xGlqIqSSRpMhTR0RbcQRwkwTpx6JMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHbTjX5h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jxLZ+Vsw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6A0606A32D;
-	Wed, 16 Dec 2026 14:57:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B169606A31D;
+	Wed, 16 Dec 2026 14:57:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHbTjX5h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92BC01F01566;
-	Wed, 16 Dec 2026 14:57:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jxLZ+Vsw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72A1F1F00936;
+	Wed, 16 Dec 2026 14:57:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433071;
-	bh=3j7CpbJ7yV1GCLf9snqkXRHnXSSx3cHl2CAtshL58JU=;
+	s=korg; t=1797433074;
+	bh=5RHKoY0APJ0G+XzGVFqBgtdNTA8qBo7LY8qUWu85LwA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RHbTjX5hsioZL9uGRnjwTYE5/DMZ3Ecztw3g5FdpJ0nYmM4TY64iCowPGLCZdbXL9
-	 WYiisDyyk5oR7Fc3QSS5W+uX90pY1LHNT/13Ds3IwBu3ruOCynW51+Eih8zDUENR/c
-	 KXSShJBekqc2E0fAeuolS1d6yXXmYXaTc4XKzi4s=
+	b=jxLZ+VswLH/uDn949k/FnhAfShWv6DZWcjDF+JdhGKsVKtiiYghpof+qW/09XERuZ
+	 liPM9tXxugebz6VmutBbmkfJEue2EtlE4cJPR3SK3/sZysRbFmtMx7f8795kqCWkJP
+	 4P826dlUtIeJUDULA2V5H10XUEp5cVivptLXSVjg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+	Ian Rogers <irogers@google.com>,
+	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0072/1124] tcp: Pass inet_sdif() to __inet_lookup_established() in tcp_v4_err().
-Date: Wed, 16 Dec 2026 15:36:53 +0100
-Message-ID: <20261216145344.456431512@linuxfoundation.org>
+Subject: [PATCH 7.3 0036/1124] wifi: mac80211: Return NEG_TTLM_RES_REJECT when sdata is not in driver
+Date: Wed, 16 Dec 2026 15:36:17 +0100
+Message-ID: <20261216145343.599859149@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,56 +68,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 5e5ef708e7ca42fe96b3ed5d7a7eddbe54a14ed9 ]
+[ Upstream commit ee30f6a4f316f3b5950bb5243c59f807f3d633ad ]
 
-tcp_v4_err() passes 0 sdif to __inet_lookup_established().
+drv_can_neg_ttlm() returns enum ieee80211_neg_ttlm_res and initializes
+res to NEG_TTLM_RES_REJECT, but returns -EIO if
+!check_sdata_in_driver(sdata).
 
-So, ICMP error coming from VRF can be leaked to a socket not
-bound to the device.
+In ieee80211_process_neg_ttlm_req(), any return value other than
+NEG_TTLM_RES_ACCEPT is passed to ieee80211_send_neg_ttlm_res(), where
+an out-of-range -EIO value hits 'default: WARN_ON(1); return;'.
 
-For example, this test fails at the last assert because the
-socket receives ICMP error:
+Return NEG_TTLM_RES_REJECT instead of -EIO when sdata is not in the
+driver.
 
-  --ip_version=ipv4
-   0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-  +0 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
-  +0 > S 0:0(0) <...>
-  +0 `ip link add vrf0 type vrf table 10`
-  +0 `ip link set vrf0 up`
-  +0 `ip link set dev tun0 master vrf0`
-  +0 `ip route add 192.0.2.0/24 dev tun0 table 10`
-  +0 < icmp unreachable port_unreachable [0:0(0)]
-  +0 %{ assert tcpi_state == TCP_SYN_SENT, tcpi_state }%
+Found via Clang -Wimplicit-int-enum-cast on an x86_64 allyesconfig
+build. Verified by building net/mac80211/mlme.o with LLVM=1 W=1
+(-Werror) and -Wimplicit-int-enum-cast; not runtime-tested on MLO
+hardware.
 
-Let's pass inet_sdif() to __inet_lookup_established().
-
-Fixes: 3fa6f616a7a4 ("net: ipv4: add second dif to inet socket lookups")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Reviewed-by: David Ahern <dsahern@kernel.org>
-Link: https://patch.msgid.link/20261128080700.3828378-8-kuniyu@google.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 8f500fbc6c65 ("wifi: mac80211: process and save negotiated TID to Link mapping request")
+Signed-off-by: Ian Rogers <irogers@google.com>
+Link: https://patch.msgid.link/ae02ab481b5ce8259a22135255de5864777e37d9.1795106967.git.irogers@google.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_ipv4.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ net/mac80211/driver-ops.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
-index c52d4d598678e..8cb8be1293a77 100644
---- a/net/ipv4/tcp_ipv4.c
-+++ b/net/ipv4/tcp_ipv4.c
-@@ -504,7 +504,8 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
- 	int err;
+diff --git a/net/mac80211/driver-ops.h b/net/mac80211/driver-ops.h
+index f1c0b87fddd5f..3b1b3d368a0dd 100644
+--- a/net/mac80211/driver-ops.h
++++ b/net/mac80211/driver-ops.h
+@@ -1750,7 +1750,7 @@ drv_can_neg_ttlm(struct ieee80211_local *local,
  
- 	sk = __inet_lookup_established(net, iph->daddr, th->dest, iph->saddr,
--				       ntohs(th->source), inet_iif(skb), 0);
-+				       ntohs(th->source), inet_iif(skb),
-+				       inet_sdif(skb));
- 	if (!sk) {
- 		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
- 		return -ENOENT;
+ 	might_sleep();
+ 	if (!check_sdata_in_driver(sdata))
+-		return -EIO;
++		return NEG_TTLM_RES_REJECT;
+ 
+ 	trace_drv_can_neg_ttlm(local, sdata, neg_ttlm);
+ 	if (local->ops->can_neg_ttlm)
 -- 
 2.53.0
 
