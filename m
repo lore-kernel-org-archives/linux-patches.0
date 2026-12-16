@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438963;
-	b=PFRQx+b/ugdrub8tdfWeI7+TbyLV7ZRPe1thl3NTj7TXIFsOc1lDbx8Wd9Dow6ZFfdDS
-	 nmHa9v4KFGUTJbZNmkjqLQJc77QEuAfBkENcesikvkKspfAijqgIah19CTz/4r3ntUVCa
-	 f1E+7+lnKTxSrycxuv90H6X4IdLKIr1mf1Og0EEujsq7Vgw6NwHDpyIl1917OKpT3aH/q
-	 zOTa460P0JefLPKfOW9TnO26jxQBTY1lLmwP/N6UQhutU5z6SmORKVqzwYAon6udhEnEU
-	 w7decWzK11001+wSx/YOssEFOyDIV3x2mhWsSCQiqj5rUDXHnsUh6uaIkeuZ5b2XWMg==
+	t=1797438966;
+	b=hRxVBfEXN/JecBmRoautddDtptVb30EIu/O7oscgaFpNL+AI1YgumjwT3TSm0CNjisPw
+	 Th8Dj5YIpK12hYH4cGaXlbOxc7DbfHnSDYA2mutQc2c1vh2Vh6Y/KNw7l+4YU5xg28l14
+	 iFgMue7tv7FeFofADawgbwX0xNVhYSrg1gfqI0+CwtSEOxoHqeQ5fQhLzH4m04xz23PMt
+	 ku1eRRBXr/sinUNS3Lz0gdETL5dnTUJeS4ysj3Q3gayQs8kN3IHXVZucEgMm9kr/Dv7Y5
+	 4ZljgpMrrJIYrbSZfMLGYt0jDaigH8cgSKXw5bJ6dI/4PWDLvocxYX1Urv0gbaww7sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438963;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438966;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iCtIlXR4Lb9QvzMQIafY8xmmokMtyV+VRElmstFTRyc=;
-	b=ZsrSFj4kxubDR3+FpihI8IJ07VxPdnoa8OQGpUY1z8lIV4Q9Io3qisna8CnW0h6HzlgE
-	 7yRv2KWkXewcoR0gRO921LYokox6w9FI8rXTjkSZ4DsZ5gV6R/2MJNBGBBsRE02yR7GlM
-	 ZhzvHLJbYiqwTiVBo0lJc/3Jt6E8csZZbikdYP2Wv/lJifSKnoecEGdFS5J8EBmLqtkgu
-	 RUCfryse3qsh2sFRglPYAeznJjuCEdy4LwgykyCjhOjWANfQpx8jBNo5DyxRjGqHY5fo8
-	 PObLkwFPkGlYytxcQYBgb6VqXhXqlCCIAKHKVv5SXmXAO6iKI7Quk4KEYSWS82etvMA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=A6RCZPQfvQ4WSSQJiGDho3uyYtEqoujNKPFyynvZFw8=;
+	b=fSd/YrIy5yickRyBlqgTrsviKOyQpruiD3Og5ijKgNxlr6d+F9fTrQ6tIEQcvhotg7jY
+	 qYt+PUcoTCsocWFfyZJLIoAlRC0CuMwfcaif2IvQuWvu8YnmD63u1ysGo/QjhSKXJE5wg
+	 YD4AL7/FVBg7/7y27BttSUlv9LA4SgsR6q0JhPbcTuuZPjmAV4NnkvZw06uHtvfpeSaGG
+	 rgTBKfvE4DPLzHOWGyOreuxDSvGIbVe+jZMRLpq+un31RMQF1bVmotktWneh3AK2dtb+u
+	 spkrld1CNULT4b2FBmLos6dh92qPxb8c/N8g+pXnNnVbRq1uq5Y+lltQqg1SVlP2gDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kvcNi7Fh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1jPLI5l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A314F606A320;
-	Wed, 16 Dec 2026 16:36:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9044A606A31D;
+	Wed, 16 Dec 2026 16:36:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kvcNi7Fh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D3B91F00936;
-	Wed, 16 Dec 2026 16:36:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1jPLI5l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB501F01562;
+	Wed, 16 Dec 2026 16:36:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438963;
-	bh=iCtIlXR4Lb9QvzMQIafY8xmmokMtyV+VRElmstFTRyc=;
+	s=korg; t=1797438966;
+	bh=A6RCZPQfvQ4WSSQJiGDho3uyYtEqoujNKPFyynvZFw8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kvcNi7FhXnZS0B1O1a/toLae7/l+mmSnZnr6qlZpycbewBnsQl5PJTE8dPED3YbMP
-	 hz3AVJKdifqK9d8tc4nvQUZ9N6sYtvy8itE0YYP2oDB8CgmYa+eSFKWmmngLfAPUmO
-	 47sGleP5GZGlS593VzjmCAw9UG1oU/y60EVLqbEQ=
+	b=R1jPLI5lV8QE9bqWTHKrpu/uvR+xvE8dIL+FusFhRKXijCzoVRsVk3MoRh1fqlUyt
+	 vGxwHaR8lo+G4D/NCSG/wk8a5FOuUYMY9YW2fk0tn+YSJMByibzule1d4EwYANx6N1
+	 rL2FrMb6XTLErbF6MljxS0lC0+x2XLmbeIK+89i0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karthik Poosa <karthik.poosa@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 530/986] drm/xe/hwmon: Improve mailbox power limit init and visibility
-Date: Wed, 16 Dec 2026 15:46:29 +0100
-Message-ID: <20261216145341.674747598@linuxfoundation.org>
+Subject: [PATCH 6.18 513/986] PCI: Add dword #defines for Bus Number + Secondary Latency Timer
+Date: Wed, 16 Dec 2026 15:46:12 +0100
+Message-ID: <20261216145341.288324924@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,98 +62,117 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Karthik Poosa <karthik.poosa@intel.com>
+From: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
 
-[ Upstream commit 6126421f7b2484144276e83c6246e5ee9f65f961 ]
+[ Upstream commit cad3337bb6c3a2ba2307d6a9061e752e15681d2b ]
 
-On platforms with mailbox power limits, a failed boot-time power limit
-read causes two issues:
+uapi/linux/pci_regs.h defines Primary/Secondary/Subordinate Bus Numbers
+and Secondary Latency Timer (PCIe r7.0, sec. 7.5.1.3) as byte register
+offsets, but in practice the code may read/write the entire dword. In the
+lack of #defines to handle the dword fields, the code ends up using
+literals which are not as easy to read.
 
-- The power, energy and time shifts are only set if all reads succeed.
-  Otherwise they stay 0, while the other reads still fill pl1_on_boot[]
-  and pl2_on_boot[], so power values are reported 8x too high. Since
-  mailbox units are fixed, set them before the reads.
+Add dword field masks for the Bus Number and Secondary Latency Timer
+fields and use them in probe.c.
 
-- Writes to power_max and power_cap are clamped to the boot limits, but
-  visibility comes from a separate pcode read. A channel whose boot read
-  failed (limit 0) can still be visible, and any write sets a 0 limit.
-  Base visibility on the boot limits instead.
-
-Fixes: 7596d839f622 ("drm/xe/hwmon: Add support to manage power limits though mailbox")
-Fixes: c713b9a23c73 ("drm/xe/hwmon: Add support to manage PL2 though mailbox")
-Signed-off-by: Karthik Poosa <karthik.poosa@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
-Link: https://patch.msgid.link/20261126055530.1629019-2-karthik.poosa@intel.com
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-(cherry picked from commit 78dae1efb53e95c0187f2434cd5de66938450f96)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+[bhelgaas: squash new #defines and uses together]
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
+Link: https://patch.msgid.link/20251219174036.16738-21-ilpo.jarvinen@linux.intel.com
+Link: https://patch.msgid.link/20251219174036.16738-22-ilpo.jarvinen@linux.intel.com
+Stable-dep-of: c5f687cb477c ("PCI: Cache bridge firmware secondary bus number")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_hwmon.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ drivers/pci/probe.c           | 25 +++++++++++++------------
+ include/uapi/linux/pci_regs.h |  5 +++++
+ 2 files changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_hwmon.c b/drivers/gpu/drm/xe/xe_hwmon.c
-index 6e7501e5198bd..dac2598bda3e1 100644
---- a/drivers/gpu/drm/xe/xe_hwmon.c
-+++ b/drivers/gpu/drm/xe/xe_hwmon.c
-@@ -696,7 +696,8 @@ static umode_t xe_hwmon_attributes_visible(struct kobject *kobj,
- 	xe_pm_runtime_get(hwmon->xe);
+diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+index 8ba97205be82a..4fdf03dbe6427 100644
+--- a/drivers/pci/probe.c
++++ b/drivers/pci/probe.c
+@@ -523,8 +523,8 @@ static void pci_read_bridge_windows(struct pci_dev *bridge)
  
- 	if (hwmon->xe->info.has_mbx_power_limits) {
--		xe_hwmon_pcode_read_power_limit(hwmon, power_attr, channel, &uval);
-+		uval = power_attr == PL1_HWMON_ATTR ? hwmon->pl1_on_boot[channel] :
-+						      hwmon->pl2_on_boot[channel];
- 	} else if (power_attr != PL2_HWMON_ATTR) {
- 		rapl_limit = xe_hwmon_get_reg(hwmon, REG_PKG_RAPL_LIMIT, channel);
- 		if (xe_reg_is_valid(rapl_limit))
-@@ -867,7 +868,8 @@ xe_hwmon_power_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- 	case hwmon_power_max:
- 	case hwmon_power_cap:
- 		if (hwmon->xe->info.has_mbx_power_limits) {
--			xe_hwmon_pcode_read_power_limit(hwmon, attr, channel, &uval);
-+			uval = attr == hwmon_power_max ? hwmon->pl1_on_boot[channel] :
-+						   hwmon->pl2_on_boot[channel];
- 		} else if (attr != PL2_HWMON_ATTR) {
- 			reg = xe_hwmon_get_reg(hwmon, REG_PKG_RAPL_LIMIT, channel);
- 			if (xe_reg_is_valid(reg))
-@@ -898,7 +900,8 @@ xe_hwmon_power_is_visible(struct xe_hwmon *hwmon, u32 attr, int channel)
- 		break;
- 	case hwmon_power_label:
- 		if (hwmon->xe->info.has_mbx_power_limits) {
--			xe_hwmon_pcode_read_power_limit(hwmon, attr, channel, &uval);
-+			uval = (hwmon->pl1_on_boot[channel] | hwmon->pl2_on_boot[channel]) &
-+			       PWR_LIM_EN;
- 		} else {
- 			reg = xe_hwmon_get_reg(hwmon, REG_PKG_POWER_SKU, channel);
- 			if (xe_reg_is_valid(reg))
-@@ -1273,6 +1276,10 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
- 	struct xe_reg pkg_power_sku_unit;
+ 	pci_read_config_dword(bridge, PCI_PRIMARY_BUS, &buses);
+ 	res.flags = IORESOURCE_BUS;
+-	res.start = (buses >> 8) & 0xff;
+-	res.end = (buses >> 16) & 0xff;
++	res.start = FIELD_GET(PCI_SECONDARY_BUS_MASK, buses);
++	res.end = FIELD_GET(PCI_SUBORDINATE_BUS_MASK, buses);
+ 	pci_info(bridge, "PCI bridge to %pR%s\n", &res,
+ 		 bridge->transparent ? " (subtractive decode)" : "");
  
- 	if (hwmon->xe->info.has_mbx_power_limits) {
-+		/* Mailbox units are fixed; set them even if the limit reads below fail. */
-+		hwmon->scl_shift_power = PWR_UNIT;
-+		hwmon->scl_shift_energy = ENERGY_UNIT;
-+		hwmon->scl_shift_time = TIME_UNIT;
- 		/* Check if GPU firmware support mailbox power limits commands. */
- 		if (xe_hwmon_pcode_read_power_limit(hwmon, PL1_HWMON_ATTR, CHANNEL_CARD,
- 						    &hwmon->pl1_on_boot[CHANNEL_CARD]) |
-@@ -1289,9 +1296,6 @@ xe_hwmon_get_preregistration_info(struct xe_hwmon *hwmon)
- 			/* Write default limits to read from pcode from now on. */
- 			if (xe_hwmon_pcode_set_default_power_limits(hwmon))
- 				drm_warn(&hwmon->xe->drm, "Failed to set default power limits\n");
--			hwmon->scl_shift_power = PWR_UNIT;
--			hwmon->scl_shift_energy = ENERGY_UNIT;
--			hwmon->scl_shift_time = TIME_UNIT;
+@@ -1373,9 +1373,9 @@ static int pci_scan_bridge_extend(struct pci_bus *bus, struct pci_dev *dev,
+ 	pm_runtime_get_sync(&dev->dev);
+ 
+ 	pci_read_config_dword(dev, PCI_PRIMARY_BUS, &buses);
+-	primary = buses & 0xFF;
+-	secondary = (buses >> 8) & 0xFF;
+-	subordinate = (buses >> 16) & 0xFF;
++	primary = FIELD_GET(PCI_PRIMARY_BUS_MASK, buses);
++	secondary = FIELD_GET(PCI_SECONDARY_BUS_MASK, buses);
++	subordinate = FIELD_GET(PCI_SUBORDINATE_BUS_MASK, buses);
+ 
+ 	pci_dbg(dev, "scanning [bus %02x-%02x] behind bridge, pass %d\n",
+ 		secondary, subordinate, pass);
+@@ -1456,7 +1456,7 @@ static int pci_scan_bridge_extend(struct pci_bus *bus, struct pci_dev *dev,
+ 				 * ranges.
+ 				 */
+ 				pci_write_config_dword(dev, PCI_PRIMARY_BUS,
+-						       buses & ~0xffffff);
++						       buses & PCI_SEC_LATENCY_TIMER_MASK);
+ 			goto out;
  		}
- 	} else {
- 		drm_info(&hwmon->xe->drm, "Using register for power limits\n");
+ 
+@@ -1487,18 +1487,19 @@ static int pci_scan_bridge_extend(struct pci_bus *bus, struct pci_dev *dev,
+ 		if (available_buses)
+ 			available_buses--;
+ 
+-		buses = (buses & 0xff000000)
+-		      | ((unsigned int)(child->primary)     <<  0)
+-		      | ((unsigned int)(child->busn_res.start)   <<  8)
+-		      | ((unsigned int)(child->busn_res.end) << 16);
++		buses = (buses & PCI_SEC_LATENCY_TIMER_MASK) |
++			FIELD_PREP(PCI_PRIMARY_BUS_MASK, child->primary) |
++			FIELD_PREP(PCI_SECONDARY_BUS_MASK, child->busn_res.start) |
++			FIELD_PREP(PCI_SUBORDINATE_BUS_MASK, child->busn_res.end);
+ 
+ 		/*
+ 		 * yenta.c forces a secondary latency timer of 176.
+ 		 * Copy that behaviour here.
+ 		 */
+ 		if (is_cardbus) {
+-			buses &= ~0xff000000;
+-			buses |= CARDBUS_LATENCY_TIMER << 24;
++			buses &= ~PCI_SEC_LATENCY_TIMER_MASK;
++			buses |= FIELD_PREP(PCI_SEC_LATENCY_TIMER_MASK,
++					    CARDBUS_LATENCY_TIMER);
+ 		}
+ 
+ 		/* We need to blast all three values with a single write */
+diff --git a/include/uapi/linux/pci_regs.h b/include/uapi/linux/pci_regs.h
+index 1172bda87abff..0cba975aaaac8 100644
+--- a/include/uapi/linux/pci_regs.h
++++ b/include/uapi/linux/pci_regs.h
+@@ -132,6 +132,11 @@
+ #define PCI_SECONDARY_BUS	0x19	/* Secondary bus number */
+ #define PCI_SUBORDINATE_BUS	0x1a	/* Highest bus number behind the bridge */
+ #define PCI_SEC_LATENCY_TIMER	0x1b	/* Latency timer for secondary interface */
++/* Masks for dword-sized processing of Bus Number and Sec Latency Timer fields */
++#define  PCI_PRIMARY_BUS_MASK		0x000000ff
++#define  PCI_SECONDARY_BUS_MASK		0x0000ff00
++#define  PCI_SUBORDINATE_BUS_MASK	0x00ff0000
++#define  PCI_SEC_LATENCY_TIMER_MASK	0xff000000
+ #define PCI_IO_BASE		0x1c	/* I/O range behind the bridge */
+ #define PCI_IO_LIMIT		0x1d
+ #define  PCI_IO_RANGE_TYPE_MASK	0x0fUL	/* I/O bridging type */
 -- 
 2.53.0
 
