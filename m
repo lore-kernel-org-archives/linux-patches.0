@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437873;
-	b=r8kyU5M1t3sFJAFSAsmB0CBtKmOnuYwYt6jbC1HsdD5j+BakthqRiu4vlC/BXDovAEph
-	 AFuS2uymly/4F/P+WB/c3M1g4enN92Y8Vgox17ujV4cH0OlgfejwuoIbM1i1JCP/VZqG0
-	 x6qWxTV410Q2daBZnkVs6rIya8H5XlJQcnVa456s25Evu5RPdtIMwsVclVSHhJFeNReec
-	 iQUcDkU4hYQHlFRFdSX1nLnWQuFHLyGyuamk9+2DvzDMurvviPRyMxbCqIN3iaAb+OkRp
-	 XMBp7l0tjelrljMfFyW9ofi0m3ylyLYqFzog2XuLXWNJ6x45hRa+7EClBxIZeFRtpKQ==
+	t=1797437876;
+	b=YfcT2xNqr9mFlPve8/m888n1i9QRXLMgQvX3BXWlTFTMxxsa4vMoTP0xO7CPSCKBmlHp
+	 pGgyBnvDjOIxtP52hObq9Mz+q4JKuMcdQuL9Iv1wC8E/Df/xY87KOffA0v6jD0oCU7L9a
+	 dOZBCDaHdzT/suk/C8eCZJ58bjvm9Dpo9UMfRYlm0h4GV9fLt08iG7rCeZ0Ygfitd7Grj
+	 y5WqOGw38S37LJ32BnAPV/NcfUXHo1b6sAhDeMf57yxqaL5Hs/fX2QegYfZlmmF2n/v/c
+	 jgLDxHem9CMg4V56GyYdLKpy843G3eHrMaqcyBmSKH2k/YqWtQ59cAA7bgYAOYsrvhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JcucsuB1TP9FCXiUHulIbg8gFf31VIbDd4e4GYQj14Q=;
-	b=xILl1fcfqGwc84DiSWr4FDV+38LI15u0rcYPFHUF9Ufzb7f2KN3iIu6PbrkoZg/UIbA9
-	 aDWCX0rnAvp1C9s21G/5hWhjQh1xmOuWOkXTvuzz8H8vSHtfig6UeNFfSZSBpSlLYVodX
-	 1YPtUEoFZTvANZ7a/A2M2uXW7RefGBJ+3lvu5VtmZ6QDhfqVslo4ajNV8qxt2Tkr/8ka8
-	 fHJRozWDfsNsJE3A22IsocTgON04CMxGiAU5Wl7m5EM9sGNyoTSLhQygojJfj59QDFPt6
-	 p5I/eyTcOoMoz6tXwM/nalRofTtieqsTYEPMEw5IPKYeOY+I37FuVR0h398eS6vZ7rA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=a7ebPL9+i6QD1Pvsx5yaJ5aAS1AMf2+WVlXlrvoDSQ4=;
+	b=k0ZTXV4KGyzHtD8nb0Q2dE1ZW651WM68vAVBr0EZglU+jm7d5WzkwvdzJ4BRBGoJMJ88
+	 xlspJVG0NAxxxQYqcMy83ZKq3bo0hmDHbM3JHamzlKmxS60Dt5t9/7iXia7xy3Vv19cc7
+	 0dAd1mdKmR7SRxClgdyWX+LXC8sldeeaD/2RCj50IiCG+mrhRDIsesUyL4lVFUN9EepgS
+	 TzTkbCmEiDEzeXs1YJ0fH49tXJ+YwN68Ky5T7dlrcB8HY1AYSdTdtRfrKYCmStNsi2UGl
+	 RacbchD4YxF83DSdokiF9rupRgw0qQN9jGQYgOJqyZGQ0WAL9jT1fxB50gCRYzt16Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zZ948p92;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DmwkhJPo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E719C606A31D;
-	Wed, 16 Dec 2026 16:17:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0720F606A31D;
+	Wed, 16 Dec 2026 16:17:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zZ948p92
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 420851F01566;
-	Wed, 16 Dec 2026 16:17:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DmwkhJPo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17C7B1F00936;
+	Wed, 16 Dec 2026 16:17:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437872;
-	bh=JcucsuB1TP9FCXiUHulIbg8gFf31VIbDd4e4GYQj14Q=;
+	s=korg; t=1797437875;
+	bh=a7ebPL9+i6QD1Pvsx5yaJ5aAS1AMf2+WVlXlrvoDSQ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zZ948p92DgyxgUcsuTPOmLgNh16Hszw9YDWVofHmRxmcmoQsS5XIclVY8N1tFNx2O
-	 oyhzJg+k3OGksRC3KrThTGc63fvzkDN7iyHKxQ7OZxiJuy29vv41kn/5fm3KGaGIfG
-	 YFwY292aQUVcfuCw49YVrIml3o6C/NFDYEVxWHrY=
+	b=DmwkhJPoT3z+ZGyWDSAvpa7x9/K8c4BmARYYuN61pR3nMd12ZBVkK/FkH/G0EJRdO
+	 TBwPZIvHNr+obRk4csDRre94Gu8/3lVbZmAgtshtfAlZ6tJ+98zLa/plj5IVruwnsR
+	 1o1GwRtTITaKn+zVcUTAmwp2DNLIivsuH+nm3sz0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Hodo <martin.hodo@intel.com>,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Jesus Narvaez <jesus.narvaez@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Petr Oros <poros@redhat.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 139/986] drm/i915/guc: Reject unsolicited deregister-done G2H
-Date: Wed, 16 Dec 2026 15:39:58 +0100
-Message-ID: <20261216145332.913099105@linuxfoundation.org>
+Subject: [PATCH 6.18 140/986] ice: lock VF config while changing its MSI-X vector count
+Date: Wed, 16 Dec 2026 15:39:59 +0100
+Message-ID: <20261216145332.934444448@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,61 +63,109 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
 
-[ Upstream commit a36b5f39809d551ff3443c1b49179f6090b1bb37 ]
+[ Upstream commit 3ce88c9ab2caa47497304451bcb34a00db43cb3b ]
 
-intel_guc_deregister_done_process_msg() takes the ctx_id straight out of
-the G2H payload, resolves it via g2h_context_lookup() and then calls
-decr_outstanding_submission_g2h() unconditionally. Ensure that we are
-expecting a DEREGISTER_DONE G2H for that context before changing
-outstanding_submission state. Return EPROTO on error.
+ice_sriov_set_msix_vec_count() rebuilds the VF VSI and rewrites the VF
+queue and interrupt mappings without vf->cfg_lock. The PCI core only
+makes sure that no driver is bound to the VF, the PF can still reset the
+VF at the same time, e.g. from ndo_set_vf_mac() or ndo_set_vf_vlan().
+Such a reset rebuilds the same VSI under vf->cfg_lock, and one rebuild
+frees the VSI arrays that the other one still uses. Reproducer, with one
+VF that has no driver bound:
 
-Discovered using AI-assisted static analysis confirmed by Intel Product
-Security.
+  while :; do
+          ip link set $PF vf 0 mac 02:00:00:00:02:01
+          ip link set $PF vf 0 mac 02:00:00:00:02:02
+  done &
+  while :; do
+          echo 33 > /sys/bus/pci/devices/$VF/sriov_vf_msix_count
+          echo 17 > /sys/bus/pci/devices/$VF/sriov_vf_msix_count
+  done
 
-Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: b97060a99b01 ("drm/i915/guc: Update intel_gt_wait_for_idle to work with GuC")
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
-Link: https://patch.msgid.link/20260908232323.1220407-6-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit e83cb74fcf79862fb1034af8c6584ad407f01ed4)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+The first MAC change already oopses, with RTNL held:
+
+  BUG: kernel NULL pointer dereference, address: 0000000000000000
+  RIP: 0010:ice_free_q_vector+0x16/0x140 [ice]
+  Call Trace:
+   ice_vsi_free_q_vectors+0x20/0x40 [ice]
+   ice_vsi_decfg+0x59/0xc0 [ice]
+   ice_reset_vf+0x38f/0x5a0 [ice]
+   __ice_set_vf_mac+0x10a/0x160 [ice]
+   do_setvfinfo+0x5d/0x450
+   do_setlink.constprop.0+0x57f/0xd20
+   rtnl_newlink+0x4a4/0x9b0
+
+Take vf->cfg_lock for the whole change, like the other paths that
+reconfigure a VF do. It nests in the device locks of the PF and the VF,
+which the PCI core holds here; the reset paths take vf->cfg_lock without
+any device lock.
+
+Fixes: 05c16687e0cc ("ice: set MSI-X vector count on VF")
+Reported-by: Petr Oros <poros@redhat.com>
+Closes: https://lore.kernel.org/netdev/20261126094321.40071-1-poros@redhat.com
+Signed-off-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Link: https://patch.msgid.link/20261202124956.18277-3-przemyslaw.kitszel@intel.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ drivers/net/ethernet/intel/ice/ice_sriov.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-index 337816d6c4320..4fa92663c1842 100644
---- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-+++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-@@ -5072,6 +5072,18 @@ int intel_guc_deregister_done_process_msg(struct intel_guc *guc,
- 	if (unlikely(!ce))
- 		return -EPROTO;
+diff --git a/drivers/net/ethernet/intel/ice/ice_sriov.c b/drivers/net/ethernet/intel/ice/ice_sriov.c
+index 38f8356470131..4ddde7d0a7dfc 100644
+--- a/drivers/net/ethernet/intel/ice/ice_sriov.c
++++ b/drivers/net/ethernet/intel/ice/ice_sriov.c
+@@ -957,14 +957,18 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
+ 	if (!vf)
+ 		return -ENOENT;
  
-+	/*
-+	 * A deregister H2G is only ever sent for a context that has been put in
-+	 * one of these two states first, so anything else means this G2H does
-+	 * not correspond to an outstanding request of ours.
-+	 */
-+	if (unlikely(!context_wait_for_deregister_to_register(ce) &&
-+		     !context_destroyed(ce))) {
-+		guc_err(guc, "Unexpected deregister done, ctx_id %u sched_state 0x%x\n",
-+			ctx_id, ce->guc_state.sched_state);
-+		return -EPROTO;
-+	}
++	mutex_lock(&vf->cfg_lock);
 +
- 	trace_intel_context_deregister_done(ce);
+ 	vsi = ice_get_vf_vsi(vf);
+ 	if (!vsi) {
++		mutex_unlock(&vf->cfg_lock);
+ 		ice_put_vf(vf);
+ 		return -ENOENT;
+ 	}
  
- #ifdef CONFIG_DRM_I915_SELFTEST
+ 	/* No need to rebuild if we're setting to the same value */
+ 	if (msix_vec_count == vf->num_msix) {
++		mutex_unlock(&vf->cfg_lock);
+ 		ice_put_vf(vf);
+ 		return 0;
+ 	}
+@@ -998,6 +1002,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
+ 		 vf->vf_id, vf->num_msix, vf->num_vf_qs);
+ 
+ 	ice_ena_vf_mappings(vf);
++	mutex_unlock(&vf->cfg_lock);
+ 	ice_put_vf(vf);
+ 
+ 	return 0;
+@@ -1012,6 +1017,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
+ 
+ 	vf->first_vector_idx = ice_virt_get_irqs(pf, vf->num_msix);
+ 	if (vf->first_vector_idx < 0) {
++		mutex_unlock(&vf->cfg_lock);
+ 		ice_put_vf(vf);
+ 		return -EINVAL;
+ 	}
+@@ -1024,6 +1030,7 @@ int ice_sriov_set_msix_vec_count(struct pci_dev *vf_dev, int msix_vec_count)
+ 	}
+ 
+ 	ice_ena_vf_mappings(vf);
++	mutex_unlock(&vf->cfg_lock);
+ 	ice_put_vf(vf);
+ 
+ 	return -EINVAL;
 -- 
 2.53.0
 
