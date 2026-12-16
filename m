@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434760;
-	b=F7njXmJReVVCRjD6mW112EasYa5LDzvkTlB3aPrxkGPXTDzqvxFIial0JFUy4f/WzKO+
-	 s35SYrppPxHGCUoIFL+fFbpVmSjPsEhFG8KFnYtiV/0UTHjA3CqO1HeFY7lhWyfmBWIVz
-	 Bj6g3v5KvWEJzezfQ967NcKDSWOSKuDfo5zyIeXrAsPMiQiiRvMvzSKTzVqdTPrCxNDj4
-	 JJzsLpB2BdhGLSDKtn4ind2cU9sc5UF3OwJfk62QtaaUCgeu3BYuXqbj4XwXJ1y6DWGp6
-	 NfTPXTtnYhgUDNj0v5D3zFU3Yh57FCzCD2cSlJI1TApajJyETJywHTT182Xu79btxpw==
+	t=1797434763;
+	b=MtDuv+yrOWGMloh82Y252j0qvZKQdDz0ImIZ48RrP3kV/8l/gAjuNiYqqzxpekBsTM0C
+	 mkKoPE4oWQ7e3DaShvOBalAtha6/RaZmMjTAR9T8uTA1SxJlEUA3gQ/MavhtdRJcEsuOg
+	 fk/ubnr/cv2bTJrUVf9nkSTtUAogvcohFN22w5EIStCvNoT+Xqd7+nJ+n2i/L9QEjFwT6
+	 za6EhCb8kYWLDD0f0fzbyrYjFKtcVPcGgd6GtSh+JUXt/dUJFkBVdBILLCbp6WOrlk6my
+	 aWpUnv8FnGyJP4/pdJWXlO6MPSOPl3PJf/A9n6LBTF1QtmYSQmkd29ifrTiDbii4B5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434760;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434763;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=KyvR2neJ8vxtmsGS1MWN6sdUSP2T97VK6Qpi2dYzQ0g=;
-	b=S/rWOkWs38C3EATTmjOPjlfR11Qu+l73IFwg/od4iRzZlFN+YJONHRes/Tv1ZFemdiYv
-	 UstV1sUB1UgLuVv0bDyGRYkMMLPvrwzQLyuq0ztjOMhJi9+OT0YiBt/AsuowybykJOniD
-	 FLBZUDtuZvhtT/lKw0G0Wg61OcaRQeHqsFLzLGg8OG2cXSVXl+K5dilzKOBe7KT7Aqybn
-	 8NQF0nN4FTQ9tM+Tzov6E7RcJ7QsaK9LMnLtLCyNsESr92BEzPZUDIyBDAu8ET2hLdqjL
-	 vgZKeJCBW8+paDwZ5RAN0Wbj1P3PYr8mzYkqcmHeAdiD5I5Cpc0hLk0XYasgXof4hCw==
+	bh=3INdl8vRzix9/HwiRco6d6Z4oBZvSZZLVllAi9TtndM=;
+	b=XW2B1BKwnM0Rxfh+7VkvM0QnH2qYgOIOoopgF4yLKNAhI3JHNszYar9K/HPdEW2e2wdA
+	 HjbzP8Oo5RmExYSXK/v8R3uSGg4ogMiVj/xPsL63MosDh2f8U3ZDPg9wXOkVM96U3xaXX
+	 UdVnTcq5c6BiZ0SNTyTJFDjSduRa+vcZk1bdoYgUEOlLVRzxWCiBUdEH6htkrz3IZv7E2
+	 6j+97R8VAU9iAad3a8JkNfw9H9zF6u3YccY9CnlHOr++2and5NIkH/8TMHhtr9GJogTM0
+	 18jREmduy/aMvcoEAnkC6MUKS1fxwAIupX2ReephGL9g111b47TrMFoR2KPjrWylF2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DV6Dpu+H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="gOtU3/7V";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7586B606A322;
-	Wed, 16 Dec 2026 15:26:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0B6606A31D;
+	Wed, 16 Dec 2026 15:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DV6Dpu+H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8CCE1F01567;
-	Wed, 16 Dec 2026 15:25:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gOtU3/7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 921271F00936;
+	Wed, 16 Dec 2026 15:26:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434760;
-	bh=KyvR2neJ8vxtmsGS1MWN6sdUSP2T97VK6Qpi2dYzQ0g=;
+	s=korg; t=1797434763;
+	bh=3INdl8vRzix9/HwiRco6d6Z4oBZvSZZLVllAi9TtndM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DV6Dpu+Hs3FoLflaiOm82Uf9UsCfkFjFSz7w6uEPR27Z/U34g/oaPagHw/83+vTi/
-	 RYq4/V9+stf3LG3j2/Z7OJOiG16XbXrB7IKMJmsKPrQKUGEHjXlpl6JgB6MBWMQWzi
-	 9v4RTY8s0RjaoO21VgNnNiJg+HAIhGVB7QC/nxTE=
+	b=gOtU3/7VuqVMDE8PHkpA/Bj9xuTjHvmgHNK/+dVekuiwvBiXjo16KGygrIAvVRKU0
+	 yX+FGmSwOlgHUcKvFF/zERmJq/j40po0S4edIUFhLA5mjby2s5BqF8bUGbijGf/ewn
+	 c9a9i3Sf7Y8K9nuQilkyAUVCBR2LvDWsMA+DB3VI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Alice Ryhl <aliceryhl@google.com>
-Subject: [PATCH 7.3 0460/1124] rust_binder: read u64 pointer in BC_FREE_BUFFER
-Date: Wed, 16 Dec 2026 15:43:21 +0100
-Message-ID: <20261216145353.981391619@linuxfoundation.org>
+Subject: [PATCH 7.3 0461/1124] rust_binder: clamp write_read buffer sizes to usize::MAX
+Date: Wed, 16 Dec 2026 15:43:22 +0100
+Message-ID: <20261216145354.009629164@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,37 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Ryhl <aliceryhl@google.com>
 
-commit b8c17faca445929c3c5218ffc371c11ef89faf3e upstream.
+commit fdb387a46ff62d49b7039071cc3749e1eaa62281 upstream.
 
-On 32-bit kernels, BC_FREE_BUFFER reads a usize instead of a 64-bit
-binder_uintptr_t from userspace. This desynchronizes the command stream
-and misinterprets the remaining bytes, causing subsequent commands to
-fail or leaking the buffer. Thus, read a u64 pointer on all platforms.
-
-To match legacy C Binder behavior, out of range pointer values are
-ignored, rather than reported as an error.
+On 32-bit kernels, casting `BinderWriteRead` buffer sizes to `usize`
+silently truncates lengths of 4 GiB or more modulo 2^32. Moreover,
+`Thread::read()` subtracts the remaining writer length from the
+untruncated 64-bit length, inflating `read_consumed` by multiples of
+4 GiB. Thus, clamp these buffer lengths to `usize::MAX` and compute
+`read_consumed` from the clamped length.
 
 Cc: stable@vger.kernel.org
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-1-22fc21baf6f8@google.com
+Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-2-22fc21baf6f8@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/android/binder/process.rs |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/android/binder/thread.rs |   14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -1109,7 +1109,8 @@ impl Process {
-         Ok(NewAllocation(res))
-     }
+--- a/drivers/android/binder/thread.rs
++++ b/drivers/android/binder/thread.rs
+@@ -1481,9 +1481,10 @@ impl Thread {
  
--    pub(crate) fn buffer_get(self: &Arc<Self>, ptr: usize) -> Option<Allocation> {
-+    pub(crate) fn buffer_get(self: &Arc<Self>, ptr: u64) -> Option<Allocation> {
-+        let ptr = usize::try_from(ptr).ok()?;
-         let mut inner = self.inner.lock();
-         let mapping = inner.mapping.as_mut()?;
-         let offset = ptr.checked_sub(mapping.address)?;
+     fn write(self: &Arc<Self>, req: &mut BinderWriteRead) -> Result {
+         let write_start = req.write_buffer.wrapping_add(req.write_consumed);
+-        let write_len = req.write_size.saturating_sub(req.write_consumed);
++        let write_len = usize::try_from(req.write_size.saturating_sub(req.write_consumed))
++            .unwrap_or(usize::MAX);
+         let mut reader =
+-            UserSlice::new(UserPtr::from_addr(write_start as usize), write_len as usize).reader();
++            UserSlice::new(UserPtr::from_addr(write_start as usize), write_len).reader();
+ 
+         while reader.len() >= size_of::<u32>() && self.inner.lock().return_work.is_unused() {
+             let before = reader.len();
+@@ -1552,9 +1553,10 @@ impl Thread {
+ 
+     fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
+         let read_start = req.read_buffer.wrapping_add(req.read_consumed);
+-        let read_len = req.read_size.saturating_sub(req.read_consumed);
++        let read_len =
++            usize::try_from(req.read_size.saturating_sub(req.read_consumed)).unwrap_or(usize::MAX);
+         let mut writer = BinderReturnWriter::new(
+-            UserSlice::new(UserPtr::from_addr(read_start as usize), read_len as usize).writer(),
++            UserSlice::new(UserPtr::from_addr(read_start as usize), read_len).writer(),
+             self,
+         );
+         let (in_pool, has_transaction, thread_todo, use_proc_queue) = {
+@@ -1614,13 +1616,13 @@ impl Thread {
+             }
+         }
+ 
+-        req.read_consumed += read_len - writer.len() as u64;
++        req.read_consumed += (read_len - writer.len()) as u64;
+ 
+         // Write BR_SPAWN_LOOPER if the process needs more threads for its pool.
+         if has_noop_placeholder && in_pool && self.process.needs_thread() {
+             let mut writer = UserSlice::new(
+                 UserPtr::from_addr(req.read_buffer as usize),
+-                req.read_size as usize,
++                usize::try_from(req.read_size).unwrap_or(usize::MAX),
+             )
+             .writer();
+             writer.write(&BR_SPAWN_LOOPER)?;
 
 
