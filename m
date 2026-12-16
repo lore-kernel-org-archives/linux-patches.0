@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439997;
-	b=lQk2g3E+/frFw3cgrOlE1KIUO+WgkcAPcj+GPbcOaLvMJ00yDsDr424KrPK52Gvpggp6
-	 EO+NPgZ0SNXTlUiV2t/ZZrKNK7P1TNQ7Cis49pUwQwEF2zEMSh1Zapo2gY4BkTMuiPOod
-	 G2qR6thlhYxTvang23ZEW4bWkKNlM6nUhunxmwfu6a/hQZ2I/YlpIfzfWo98X3sE7DDBB
-	 HVzumCsUeb6NB9JGjxvbbnjDPf1uamFFA2ux6a1o8wGOkaXjmVhCF+pq5wRAkTE8ACmRJ
-	 fIQVhafdYNmpQ1vWqoyTb1xcRe8LAgKj4ScIQfq+Vkco3lh1UyPgf48pLuqHnGexUcw==
+	t=1797440000;
+	b=aXPrPQbMszB/jJa7JSFssl2Vu4H6ll1R6qebtSC6PaZ6dUNLWgdCcKeroTchYtWJuS0M
+	 UML7S0mvO39rGM5BCxGm4Orip61o1G/f1r8LtQJqT0chSlp+pgTzQkUTSy5a3zK36NPnC
+	 oBjw10MIsGvO/2ahS118yo3837yVwVzHqemNXwcHx1e7xxA/fbkHi7C4DD4qPArlgTpNb
+	 7hDuxaLR+Bn3vVmgSdQOPZsP+8a0ok4VCYZIjIuUXt7FJUfzxld8A0kkDBzjpsWsd6xg/
+	 l5iLicoTL5Ziu380eSXEsuGXb9UKHcSaQnBVhbcspwKpAYJy1ULMiYVsAfQOeyBaOww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440000;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oDagO1IXTn8uGGsa2jOCxYEyNioev4nlZma+1d8zxwg=;
-	b=VrH+yvn3fI1sUZLxVO7TgsLwJiIPEXjaKTI9IiFeQ+zd1qFjjk5vZRJU52sP6A0iQWI5
-	 GUwjCs/EmPGwqM6X9cxody0hn2AuvFdDq+zslMigYtvFyAw2Y6DdFJNiNntegch1RQpUg
-	 LIpyv0AFZWqxpvQITK++J7qQYeOHOg19VB+ldZ1yLEdleA/KhyjDwIsqixjsTipPw89Cy
-	 d2RUzC+MLqkRU9Q8Cmo6/6moYHI67lVq/iD69yr5cAEvgbsP3sh6kok2H0xBUHQCXJGvk
-	 cdQn8O2/ATkxe4OA7auA76rHZYCS75fuod/Jk6eLk3Nb7q7LFWUV+PnjqhGyiM4a9kg==
+	bh=tlyON/gKxBrUKcZcxlElrqXC8yJEjROn/em3VLIY+HY=;
+	b=PzwHG5x24e0SzOGbp8BASmLndK07vwMhkVim0bjZGblFIgERremb0+BLX8uQ3Q6xhy+a
+	 Fa0yJHn21cqwT/noTc54O+VjbRWgle3Db541glY/dZiS1hL+dvq9yHSTTxPUfRJkMjo5I
+	 xYugWIIT50kcs1JvrIHKGqRG/86KzQsZylro00zPLqpLYva7IeF/jm/KV9k35tdlwMUBs
+	 Ne6UCGF5ItdmLbvEtNzeGaiHHonzvZcynVwxO6HrDk68jcKtGv5BN/UlNciQwsvaQAl87
+	 EFvozRzdM2CD5eqoUtDxBka+250kwK1l+ib/Wnk43k/ewP4O/yaQxwK8V/caccAg6ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFBlpHEp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bjQtP1hq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD03D606A31D;
-	Wed, 16 Dec 2026 16:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8348A606A320;
+	Wed, 16 Dec 2026 16:53:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XFBlpHEp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C5EE1F00936;
-	Wed, 16 Dec 2026 16:53:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bjQtP1hq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D43871F00936;
+	Wed, 16 Dec 2026 16:53:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439997;
-	bh=oDagO1IXTn8uGGsa2jOCxYEyNioev4nlZma+1d8zxwg=;
+	s=korg; t=1797440000;
+	bh=tlyON/gKxBrUKcZcxlElrqXC8yJEjROn/em3VLIY+HY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XFBlpHEpBGUVtEoTlGt6K7hfASEF8fIaZ+XBq1aDftldg78IduWtlgOLSqPX7+mI5
-	 LVCiRkd8LFJXOU/W4wEttgJ3x2RTj6/bcXkZ/77ILw37DsV/VPldpsUKoZHlGP7Z/O
-	 1zx99WXC9qIGcoLyZGKHmTZG5AUcfkxkJxIdx4z0=
+	b=bjQtP1hqAyBqS5k8AICKpmOlJtMcW4Tu27IcXRdmBquce/4QNIzzD7UPth1lez83I
+	 mmIGDxRNSoDdeFQzUNrXTG6aVcKS/SVKBP7tziilwiJ63voBjVtABC6ABlRQtA3ChF
+	 PaO8kKmw/ao/XBS7lC52OKyGQ9+4WD6im6waYvT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"William A. Kennington III" <william@wkennington.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Zhu Ling <zhuling0805@qq.com>,
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 897/986] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as MAX34451ETNA6+
-Date: Wed, 16 Dec 2026 15:52:36 +0100
-Message-ID: <20261216145350.466552388@linuxfoundation.org>
+Subject: [PATCH 6.18 898/986] can: netlink: fix static FD-NON-ISO mode validation
+Date: Wed, 16 Dec 2026 15:52:37 +0100
+Message-ID: <20261216145350.490109619@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,54 +69,100 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: "William A. Kennington III" <william@wkennington.com>
+From: Zhu Ling <zhuling0805@qq.com>
 
-[ Upstream commit 11815f8f5b3200e209d495e796b0d600110bab53 ]
+[ Upstream commit 36da93199869c9a04091f2000efa24d5fa18aff8 ]
 
-Per the MAX34451 datasheet, legacy MAX34451 parts return two ISO/IEC
-8859-1 characters in MFR_REVISION (0x9b). On an NPCM730 BMC, both
-MAX34451 devices (MFR_ID 0x4d, MFR_MODEL 0x59) return 0x3236.
+Controllers with a static CAN_CTRLMODE_FD_NON_ISO mode (M_CAN v3.0.x and
+v3.1.x, PEAK pcan_usb_fd with firmware < 2.x) do not require the
+'fd-non-iso' option to be provided when CAN FD is not switched on by the
+IFLA_CAN_CTRLMODE request.
 
-Comparing rv >= MAX34451ETNA6_MFR_REV (0x0012) and rv >=
-MAX34451ETNA8_MFR_REV (0x0014) without checking the upper byte
-misidentifies these legacy chips as MAX34451ETNA8+. That switches
-PSC_VOLTAGE_OUT from 1 mV/LSB to 8 mV/LSB, reporting every voltage
-rail 8x too high, and exposes unsupported VIN channels reading -8 mV.
+Since commit 6742ca18cb41 ("can: netlink: add userland error messages")
+ctrlstatic_missing is calculated before this exception is applied to
+ctrlstatic, which is not evaluated afterwards. As a result every
+IFLA_CAN_CTRLMODE request on such controllers that does not contain
+'fd-non-iso on' is rejected with -EOPNOTSUPP and "missing required
+FD-NON-ISO static control mode", e.g. 'fd off', 'loopback on' or
+'one-shot on', regardless of the current CAN FD state.
 
-Require rv < 0x0100 before applying the ETNA6+/ETNA8+ quirks. Tested
-on that hardware: the voltage rails read 1x again and the bogus VIN
-channels disappear.
+Apply the exception to ctrlstatic_missing instead.
 
-Fixes: 19932f844f3f ("hwmon: (pmbus/max34440) Fix support for max34451")
-Fixes: 596f410c05b1 ("hwmon: (pmbus/max34440): add support for newer version of max34451")
+The exception must only relax the requirement to *provide* the static
+FD-NON-ISO mode. It must not allow to *switch off* a static mode: before
+the above mentioned commit a request like 'fd-non-iso off' passed the
+check and removed the static CAN_CTRLMODE_FD_NON_ISO bit from
+priv->ctrlmode. As can_get_static_ctrlmode() derives the static modes
+from priv->ctrlmode, this information was lost permanently. Therefore
+reject any request that explicitly switches off a static control mode
+with a dedicated error message. With this check in place a static mode
+can never be cleared by the 'priv->ctrlmode &= ~cm->mask' operation as
+every static bit in cm->mask is also set in maskedflags.
+
+The request is rejected independent of the resulting CAN FD state, as
+accepting it while CAN FD is switched off would remove the static mode
+from priv->ctrlmode as well.
+
+Older kernels without the above mentioned commit do not need this fix.
+They can lose the static FD-NON-ISO mode by an explicit 'fd-non-iso off'
+too, but this only changes the reported control mode while the hardware
+keeps using non-ISO CAN FD.
+
+[Hartkopp: reject switching off static control modes instead of restoring
+ them, extend the commit message (Sashiko review)]
+
+Fixes: 6742ca18cb41 ("can: netlink: add userland error messages")
 Cc: stable@vger.kernel.org
-Signed-off-by: William A. Kennington III <william@wkennington.com>
-Link: https://patch.msgid.link/20261128025223.2680033-1-william@wkennington.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Omitted the redundant device ID check because the caller already restricts the helper to MAX34451 devices. ]
+Signed-off-by: Zhu Ling <zhuling0805@qq.com>
+Link: https://lore.kernel.org/all/tencent_3A964832542399A780E646D6A6246335C409@qq.com/
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261115095746.709371-1-mkl%40pengutronix.de
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-8-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+[ sashal: Declared and initialized deactivated because the CAN XL changes that introduced it are absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/pmbus/max34440.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/can/dev/netlink.c |   13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
---- a/drivers/hwmon/pmbus/max34440.c
-+++ b/drivers/hwmon/pmbus/max34440.c
-@@ -265,7 +265,14 @@ static int max34451_set_supported_funcs(
- 	if (rv < 0)
- 		return rv;
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -208,7 +208,7 @@ static int can_ctrlmode_changelink(struc
+ {
+ 	struct can_priv *priv = netdev_priv(dev);
+ 	struct can_ctrlmode *cm;
+-	u32 ctrlstatic, maskedflags, notsupp, ctrlstatic_missing;
++	u32 ctrlstatic, maskedflags, deactivated, notsupp, ctrlstatic_missing;
  
--	if (rv >= MAX34451ETNA6_MFR_REV) {
-+	/*
-+	 * Legacy MAX34451 parts report MFR_REVISION (0x9b) as two ISO/IEC
-+	 * 8859-1 characters (e.g. 0x3236), whereas MAX34451ETNA6+ / ETNA8+
-+	 * use single-byte binary revisions 0x0012 / 0x0014. Require a zero
-+	 * upper byte so legacy parts keep 1 mV/LSB scaling and do not
-+	 * expose unsupported VIN/IIN channels.
-+	 */
-+	if (rv >= MAX34451ETNA6_MFR_REV && rv < 0x0100) {
- 		max34451_na6 = true;
- 		data->info.format[PSC_VOLTAGE_IN] = direct;
- 		data->info.format[PSC_CURRENT_IN] = direct;
+ 	if (!data[IFLA_CAN_CTRLMODE])
+ 		return 0;
+@@ -220,6 +220,7 @@ static int can_ctrlmode_changelink(struc
+ 	cm = nla_data(data[IFLA_CAN_CTRLMODE]);
+ 	ctrlstatic = can_get_static_ctrlmode(priv);
+ 	maskedflags = cm->flags & cm->mask;
++	deactivated = ~cm->flags & cm->mask;
+ 	notsupp = maskedflags & ~(priv->ctrlmode_supported | ctrlstatic);
+ 	ctrlstatic_missing = (maskedflags & ctrlstatic) ^ ctrlstatic;
+ 
+@@ -230,9 +231,17 @@ static int can_ctrlmode_changelink(struc
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	/* static control modes can not be switched off */
++	if (deactivated & ctrlstatic) {
++		NL_SET_ERR_MSG_FMT(extack,
++				   "static control mode %s can not be switched off",
++				   can_get_ctrlmode_str(deactivated & ctrlstatic));
++		return -EOPNOTSUPP;
++	}
++
+ 	/* do not check for static fd-non-iso if 'fd' is disabled */
+ 	if (!(maskedflags & CAN_CTRLMODE_FD))
+-		ctrlstatic &= ~CAN_CTRLMODE_FD_NON_ISO;
++		ctrlstatic_missing &= ~CAN_CTRLMODE_FD_NON_ISO;
+ 
+ 	if (ctrlstatic_missing) {
+ 		NL_SET_ERR_MSG_FMT(extack,
 
 
