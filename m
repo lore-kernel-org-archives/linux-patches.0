@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444274;
-	b=bvK5nJKICdX7YnzuuH/GsQDxLKhGF1cnY0l3cbqixKC4rwLig+1Jex0piTzZxONQ92jL
-	 r8l/KD4GAxFtmVdM58BDVo2vea7VyQ31NDxe0IVpkmuXMAx+KH68lk6dkkWpT08wpGyQh
-	 YAqv8nml7RgdGiAhxDtsatsBpm9MWU/rS1fKLcyuWwIINnN2i8xuyeUyx3M4DkRBepnyx
-	 leYYgHj0JxuxZ5cLAeOKcy3s1lVOFoZKDixLsEW2VkvwuvIAD5dVpMUlHtNondBVzQXWh
-	 B9gIQDL+SjHUxl0NZrIXqIHZl24ghJkqkKPDB4d/ZRKtZLp+eLPa6fetQl9aTfEtHfw==
+	t=1797444276;
+	b=gCYverzlC7OuJCwuGC0gdYzdbuMw7h99f16QpTyl0NxJ7vgbc7pNyPTAYmvnhVDvHGfw
+	 pyAmzJjFNP3sf/oXErL5e5GLcJFmwYtVx5kYd/cxnzCSSiRzhLSm8oKChSIBQqRUV9ING
+	 BEpJauW3O3xfAAt76q4SDg9NfEohUxOueSNIhtZtRlIRfJ4yXKKuo5+6dDSKt/I+OAr5R
+	 iVQAxdPk4+mqNatinQlp4ehIzpDfTzfAZoDk0gspWpv+pr5wrvyncImnisnjZPNR9p/bX
+	 L/gjqn10cdVdL0GQLOe7e6d2T/EqSjperOVO6VAtgK0BPWnkZwvd02xIlmjipuhIGjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444274;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GaqCQHr9xLBRGNiWv/yEXzVslyabUlzVkefYLesvLZU=;
-	b=1V4nUQ8GuKNXFgQO/9tiQiX9aQ0I/n1YEIUo1EX/pr0I9jV4yyu9TJkTMf/bUsscG73O
-	 w5RngClh6/ceKUV0cuO/CeZpq8vDg9mu0eCVGEFXC2GAjg26tVrdUduVtIqdE5QLffbh9
-	 CpOoqNta+w74WBc5RRT/1o8gPepqoBz7ZF/vDmMOKdTLp+SYcxBDaZvt2vLGuR6PY5O6n
-	 xQHWEzztvUsa+T4Zotn6K09kMNNeRJQYqaaMG7gzqEioR/MVGJ0smVLWrHiN7jwnmRSnX
-	 dk7jkXHfrrKZrpr6n5xpEq1dPX5pfq0heLpedKbDoKW7rPmXIzT7w51Y1YsUKaw1kRg==
+	bh=QhSwxJCWcQMybLBlI4UJYbbiyfvhejN9wvs8pPrfjZs=;
+	b=OrZuLUASHNl8iuIFey5sXLgICuKCqrY1gtt++8ljj7BUF9sZFYs2Day4+I3jmesOJBKQ
+	 DiTz4xIewl9oTxkv0Y7HzaAL1l3p51ET9ht7uNlz30phQjqjUruGMozBy7WLwkL67CBay
+	 bJY90qXRICsPrkY59Dw7SWTdeIWs6yNcImjGGpH0kU9hR68OJo5Ad8b/G6tgd/icr1G+W
+	 kWX6hTdJMRmguhwJjK3G36WoyMqEIKFylbQa0hlunnSqeDvmoKXY1fuNf7c9wgcA8GGUt
+	 ae6ECUOqJKzVXAKPAt0jas3oNrkeFZu0GPwDO63b9FD4YSvz0rNTH46OZw/0yuLpGbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RYybWiI8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0PQfB826;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB3D606A686;
-	Wed, 16 Dec 2026 18:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C56C9606A33A;
+	Wed, 16 Dec 2026 18:04:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RYybWiI8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170071F00936;
-	Wed, 16 Dec 2026 18:04:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0PQfB826
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8B8E1F00936;
+	Wed, 16 Dec 2026 18:04:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444273;
-	bh=GaqCQHr9xLBRGNiWv/yEXzVslyabUlzVkefYLesvLZU=;
+	s=korg; t=1797444276;
+	bh=QhSwxJCWcQMybLBlI4UJYbbiyfvhejN9wvs8pPrfjZs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RYybWiI8n1zGIq6rKaeLMQC17pNvLokJkUci+CjExbXwV43b2u5naNjk5U0Up/q6b
-	 dERF237usLLiYut2DdVKhZaqKgwVG4TTcJs5/VWKuQKBadLB815VbOcx+ngtzaf6Aw
-	 8+8de/WvUZPy8AKCVQgQgNnlsXqFiqL4sq0GuTLE=
+	b=0PQfB826S1cZydwAQyHi+y+AIVja4pol8DUcLQY7MdWRFc7TmAw23OICivOvSuFKa
+	 I4k+y6fVVDaHTcTrNIZTCAqsiLtfKnsKkMOYPQSD23/QY9qMYqdvtG8dOOrYK1emqa
+	 /a9jPcjBR1/QkZlobE41m05/fuhnnYRPLRJUl+AY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dominik Maier <dmnk@google.com>,
-	Kalpan Jani <kalpan.jani@mpiricsoftware.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 055/540] mptcp: gate diag sequence counters on CAP_NET_ADMIN
-Date: Wed, 16 Dec 2026 15:45:12 +0100
-Message-ID: <20261216145247.679636980@linuxfoundation.org>
+Subject: [PATCH 6.1 038/540] btrfs: ensure no dirty metadata is written back for an fs with errors
+Date: Wed, 16 Dec 2026 15:44:55 +0100
+Message-ID: <20261216145247.253000138@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,99 +70,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dominik Maier <dmnk@google.com>
+From: Qu Wenruo <wqu@suse.com>
 
-[ Upstream commit 7ed616970b652ae76d99a01b468588e491021648 ]
+commit 2618849f31e7cf51fadd4a5242458501a6d5b315 upstream.
 
-In net/mptcp/diag.c, subflow_get_info() restricts MPTCP sequence-related
-subflow attributes (rel_write_seq, map_seq, map_subflow_seq, ssn_offset)
-to callers holding CAP_NET_ADMIN in the network namespace.
+[BUG]
+During development of a minor feature (make sure all btrfs_bio::end_io()
+is called in task context), I noticed a crash in generic/388, where
+metadata writes triggered new works after btrfs_stop_all_workers().
 
-However, mptcp_diag_get_info() unconditionally exports mptcpi_write_seq,
-mptcpi_snd_una, and mptcpi_rcv_nxt via INET_DIAG_INFO because
-.idiag_get_info does not receive the caller's net_admin status. Any
-unprivileged local user can therefore dump or query cross-UID MPTCP
-sockets by token via SOCK_DIAG_BY_FAMILY and read live 64-bit MPTCP Data
-Sequence Numbers.
+It turns out that it can even happen without any code modification, just
+using RAID5 for metadata and the same workload from generic/388 is going
+to trigger the use-after-free.
 
-Emit INET_DIAG_INFO from an .idiag_get_aux callback in mptcp_diag (which
-already receives net_admin from inet_sk_diag_fill(), while msk never
-sets icsk_ca_ops so netlink attribute ordering is unchanged) and zero
-mptcpi_write_seq, mptcpi_snd_una, and mptcpi_rcv_nxt when !net_admin.
-getsockopt(SOL_MPTCP, MPTCP_INFO) for the socket owner and token-based
-lookup in mptcp_diag_dump_one() remain unchanged.
+[CAUSE]
+If btrfs hits an error, the fs is marked as error, no new
+transaction is allowed thus metadata is in a frozen state.
 
-This issue was discovered with an AI-assisted code review tool (ARTIST)
-and reproduced in QEMU/KVM on an unmodified v7.4-rc3 kernel without
-kernel modifications or error injection.
+But there are some metadata modifications before that error, and they are
+still in the btree inode page cache.
 
-Fixes: ac3b45f60954 ("mptcp: add MPTCP socket diag interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dominik Maier <dmnk@google.com>
-Tested-by: Kalpan Jani <kalpan.jani@mpiricsoftware.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261119192159.2646113-1-dmnk@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Omitted the backlog_len access change because idiag_rqueue uses only sk_rmem_alloc_get(sk). ]
+Since there will be no real transaction commit, all those dirty folios
+are just kept as is in the page cache, and they can not be invalidated
+by invalidate_inode_pages2() call inside close_ctree(), because they are
+dirty.
+
+And finally after btrfs_stop_all_workers(), we call iput() on btree
+inode, which triggers writeback of those dirty metadata.
+
+And if the fs is using RAID56 metadata, this will trigger RMW and queue
+new works into rmw_workers, which is already stopped, causing warning
+from queue_work() and use-after-free.
+
+[FIX]
+Add a special handling for write_one_eb(), that if the fs is already in
+an error state, immediately mark the bbio as failure, instead of really
+submitting them.
+
+Then during close_ctree(), iput() will just discard all those dirty
+tree blocks without really writing them back, thus no more new jobs for
+already stopped-and-freed workqueues.
+
+The extra discard in write_one_eb() also acts as an extra safenet.
+E.g. the transaction abort is triggered by some extent/free space
+tree corruptions, and since extent/free space tree is already corrupted
+some tree blocks may be allocated where they shouldn't be (overwriting
+existing tree blocks). In that case writing them back will further
+corrupting the fs.
+
+CC: stable@vger.kernel.org # 6.6+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+[ adapted to 6.1.y: guard the shared metadata bio submission path ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/mptcp_diag.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
+ fs/btrfs/disk-io.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/net/mptcp/mptcp_diag.c b/net/mptcp/mptcp_diag.c
-index 8df1bdb647e29..8956f2d7a0b3c 100644
---- a/net/mptcp/mptcp_diag.c
-+++ b/net/mptcp/mptcp_diag.c
-@@ -201,7 +201,6 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 				void *_info)
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
--	struct mptcp_info *info = _info;
- 
- 	r->idiag_rqueue = sk_rmem_alloc_get(sk);
- 	r->idiag_wqueue = sk_wmem_alloc_get(sk);
-@@ -217,19 +216,38 @@ static void mptcp_diag_get_info(struct sock *sk, struct inet_diag_msg *r,
- 			r->idiag_wqueue = READ_ONCE(lsk->sk_max_ack_backlog);
- 		}
+diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+index f40548a9aa031..a2e66a1289da4 100644
+--- a/fs/btrfs/disk-io.c
++++ b/fs/btrfs/disk-io.c
+@@ -760,6 +760,15 @@ void btrfs_submit_metadata_bio(struct inode *inode, struct bio *bio, int mirror_
+ 		return;
  	}
-+}
  
--	if (!info)
--		return;
-+static int mptcp_diag_get_aux(struct sock *sk, bool net_admin,
-+			      struct sk_buff *skb)
-+{
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+	struct mptcp_info *info;
-+	struct nlattr *attr;
- 
-+	attr = nla_reserve_64bit(skb, INET_DIAG_INFO,
-+				 sizeof(struct mptcp_info), INET_DIAG_PAD);
-+	if (!attr)
-+		return -EMSGSIZE;
-+
-+	info = nla_data(attr);
- 	mptcp_diag_fill_info(msk, info);
-+	/* Only export seq related counters to user with CAP_NET_ADMIN */
-+	if (!net_admin) {
-+		info->mptcpi_write_seq = 0;
-+		info->mptcpi_snd_una = 0;
-+		info->mptcpi_rcv_nxt = 0;
++	/*
++	 * If the fs is already in error status, do not submit any writeback
++	 * but immediately finish it.
++	 */
++	if (unlikely(BTRFS_FS_ERROR(fs_info))) {
++		btrfs_bio_end_io(bbio, errno_to_blk_status(-EROFS));
++		return;
 +	}
-+	return 0;
- }
- 
- static const struct inet_diag_handler mptcp_diag_handler = {
- 	.dump		 = mptcp_diag_dump,
- 	.dump_one	 = mptcp_diag_dump_one,
- 	.idiag_get_info  = mptcp_diag_get_info,
-+	.idiag_get_aux	 = mptcp_diag_get_aux,
- 	.idiag_type	 = IPPROTO_MPTCP,
--	.idiag_info_size = sizeof(struct mptcp_info),
-+	.idiag_info_size = 0,
- };
- 
- static int __init mptcp_diag_init(void)
++
+ 	/*
+ 	 * Kthread helpers are used to submit writes so that checksumming can
+ 	 * happen in parallel across all CPUs.
 -- 
 2.53.0
 
