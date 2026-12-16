@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435901;
-	b=rZHEmtbt9HbqeZmdgfrGMEoptqVrNxBjneka31/PrtR/nKkr5FV+RqyIS5c5I7q+tf5z
-	 qd/PeD13zj1QCSQ2iZG3xN+4TCIzWEyFVOnKo0ZD3400NxbHer+JiFpe9wGfjZb5GvIzR
-	 EsShKmG2VvMFmgPhIKvqZFebT0/ChRneS/b5jczpcaQo3BnZZyzDsVup+Ew59Qt/qwrC6
-	 NOIEoYPrqN0la+84srQZRLmNYTbmZG72ZJY/jKhO/nKMkaJaSHaZ8WLo/v2vo/Syc1zxr
-	 nCZGC52pCA62MClfYNqMtEswCMnVLdilonJ1QtIdilnJ1jood3fXzmAJuB+VoT9QlPA==
+	t=1797435904;
+	b=hED7Sb4f1HUZjatpwg/4yOpluCcmCBeh8BIPG+ZBdTegpYU3EWoJyC3ApGBJ5ah3tuzp
+	 VtybkwlYgPUcLVovvnfRkaiok8ZoTIY2+FqF6L0h9QqkcC6ZfW/VwSrTbfLy1g9RR8D9x
+	 tBxIX4Tlvk3a3VfXXmZNTryJIBtub6L01Rcl98wKGCRg9JS2zJnAbHn9gBdMcnR57ToId
+	 bskmsQsiPlAFhpBrY/BciNLYF+bN9cPYOXr55uIDocZeBTnPSyFujmUHewpS4hQGC18ZH
+	 bOYVz48UpwotiAEFXS1srjt/+GFQB9ugGdDkKJguw6v62mDaIK4mCy9z3E0aEOgdovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435904;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NMfdtHI8P2zSQLfaoRLclXrMsu74OZEGp4RztUcoSJc=;
-	b=3IXGlkIrifHa5/Ycjs6AwQ0pTPWQ6uMncJtKR0gG1iwu0gp7CtGVtw+Dz7Gp4dL+nxYW
-	 +57jSApxDhvKrf2TYcfvdw2ivNAzdKNQb0RCq4u86E/ooNgRyVRqFFoH+t8B6J5d8gkIp
-	 +tagHOO9NFBbjOpSbhbH2Jh+p+1PmftQe4FJmuHUJmvaYvjNEPu9NdzvQHzwXJMIAMEPU
-	 TrgPocRmJYe4XtotuQPmkxPo2YbmdqPgtBkda3z59E3P2uH1AKabTr24kJGkvBh2SNhPj
-	 7khW+KgcBK9gG2/GKu5Z3gaf07yaqBh3yyzB59DcHL4YK+EURHa/0V0buiAzJI97hmg==
+	bh=rkZJryUhBMOR/SSJWujg5qLCOKlGxx2OE4IjOFlzg+8=;
+	b=RMrVyNeGvWyiLjRh/9+bVlRIG6zXNCaJXdx+03FTeb+gDmBxPqPDmHTdnhsAlmLogUpZ
+	 Rs4LSjfLIMKvczvR9elLQ0aoMG2COfIPF36+SAuOvRUj/wgml/RKdFOlj2KhdDD/+frO2
+	 ULPEtVW3iKpG499LR2Oti/TKVOLGD+HgUblyqV7P8aypH1Jhel1AaNQGjWOFYvA6834i5
+	 sR33CM/Z8uMDgKxYTcXS/G202YU44xKUyn6jf+k2zmmpakB3cVmBGavYn98q/9gSxIF9q
+	 JfyYsuP5TPi9wrF4B5Y4n/unZg+tarkgKI2UKKRAZuflDidnDn4k+X7K04Mk+HStVgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CHs83Smq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AvEON7y8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39795606A31D;
-	Wed, 16 Dec 2026 15:45:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0D3C606A31D;
+	Wed, 16 Dec 2026 15:45:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CHs83Smq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B63991F00936;
-	Wed, 16 Dec 2026 15:45:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AvEON7y8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518281F00936;
+	Wed, 16 Dec 2026 15:45:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435901;
-	bh=NMfdtHI8P2zSQLfaoRLclXrMsu74OZEGp4RztUcoSJc=;
+	s=korg; t=1797435903;
+	bh=rkZJryUhBMOR/SSJWujg5qLCOKlGxx2OE4IjOFlzg+8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CHs83SmqvmG4YG0AIcAkzD9M4yvIBpFYbMV3qiDT6IiPRdFayeqAoKHzoJjGPo8I1
-	 s+f3QcPVn22JqJY1nsXUw7IQ8nn2s+ktG0dhNBlF1FrDUED92lBlbmU20rTCYZPppd
-	 rk7I1YTrDaO6XX4nfFbq2XTZixsnjZhKtkUkd5ac=
+	b=AvEON7y8Hp6dO6DR1Fe4nAzQNHXxC9haFBD1IzB4QeR+xRFYxYoxbMqkubf+42of0
+	 M/AjzB6TThCNbbBvVDjstIIgYfRuNmQzWLdwLl92yJgZwbBCUwt0A09oUmKU4k0Da5
+	 /ADaaWu8Y+SIMwI77fN0kYOCAQVLVYnhB4mm0xh4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Thierry Reding <treding@nvidia.com>
-Subject: [PATCH 7.3 0826/1124] soc/tegra: pmc: Support nested PMC power domains
-Date: Wed, 16 Dec 2026 15:49:27 +0100
-Message-ID: <20261216145403.523018885@linuxfoundation.org>
+	Rui Cao <i@udp0.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>
+Subject: [PATCH 7.3 0817/1124] power: supply: mt6360_charger: Set the input voltage limit in CHG_CTRL6
+Date: Wed, 16 Dec 2026 15:49:18 +0100
+Message-ID: <20261216145403.293605052@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,88 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mikko Perttunen <mperttunen@nvidia.com>
+From: Rui Cao <i@udp0.com>
 
-commit c6935858d13498f24b305aff53bd1123da6a8671 upstream.
+commit 0f281bc667fd465440be7fa67a448f62d717b3f4 upstream.
 
-The PMC power domain provider implementation currently supports having
-parent domains for its domains, but only if the parent domain is
-registered before any of the PMC power partitions. In practice, this is
-the core power domain.
+mt6360_charger_set_mivr() updates the MIVR field (bits 7:1) of
+CHG_CTRL3, but MIVR lives in CHG_CTRL6, where mt6360_charger_get_mivr()
+reads it and MediaTek's own MT6360 charger driver writes it. CHG_CTRL3
+holds the input current limit (AICR, bits 7:2) instead.
 
-On Tegra210, the TRM documents that part of the NVDEC hardware unit is
-in the NVJPG power domain, and that the NVJPG power domain must be kept
-powered while the NVDEC domain is powered on. Hence, we should model the
-NVDEC power domain as a subdomain of NVJPG.
+Writing input_voltage_limit therefore never changed the voltage limit
+and replaced the input current limit with the MIVR selector: 4.5 V, for
+example, set AICR to 250 mA.
 
-To enable this, support one level of self-referential subdomains in the
-driver, by registering all power domains first before adding subdomain
-links, and correspondingly removing all subdomain links before removing
-power domains. Without this, a non-topological ordering of power domains
-in the device tree would cause a probe deferral that would never be
-resolved.
+Write the MIVR field of CHG_CTRL6.
 
-Cc: stable@vger.kernel.org # 6.19.x
-Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
-Link: https://patch.msgid.link/20261015-b4-t210-pd_nvdec-nesting-v1-1-39a36b622eac@nvidia.com
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Tested on a Redmi Note 13 5G (MT6833 with an MT6360): with this change,
+writing 4.6 V to input_voltage_limit only moves CHG_CTRL6 from 0x0d to
+0x0f and reads back as 4.6 V, while CHG_CTRL3 stays at 0x72 and
+input_current_limit at 1.5 A.
+
+Fixes: 0402e8ebb8b8 ("power: supply: mt6360_charger: add MT6360 charger support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rui Cao <i@udp0.com>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Link: https://patch.msgid.link/20261107-mt6360-charger-mivr-v1-1-ae6fcfb21bb9@udp0.com
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/soc/tegra/pmc.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ drivers/power/supply/mt6360_charger.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/soc/tegra/pmc.c
-+++ b/drivers/soc/tegra/pmc.c
-@@ -1524,8 +1524,11 @@ static int tegra_powergate_init(struct t
- 	for_each_child_of_node_scoped(np, child) {
- 		err = tegra_powergate_add(pmc, child);
- 		if (err < 0)
--			break;
-+			goto put;
-+	}
+diff --git a/drivers/power/supply/mt6360_charger.c b/drivers/power/supply/mt6360_charger.c
+index b4d462343151..ccd5c2006299 100644
+--- a/drivers/power/supply/mt6360_charger.c
++++ b/drivers/power/supply/mt6360_charger.c
+@@ -414,7 +414,7 @@ static int mt6360_charger_set_mivr(struct mt6360_chg_info *mci,
  
-+	/* A parent powergate may come after its subdomains in DT order. */
-+	for_each_child_of_node_scoped(np, child) {
- 		if (of_parse_phandle_with_args(child, "power-domains",
- 					       "#power-domain-cells",
- 					       0, &parent_args))
-@@ -1540,6 +1543,7 @@ static int tegra_powergate_init(struct t
- 			break;
- 	}
- 
-+put:
- 	of_node_put(np);
- 
- 	return err;
-@@ -1563,6 +1567,7 @@ static void tegra_powergate_remove(struc
- 
- static void tegra_powergate_remove_all(struct device_node *parent)
- {
-+	struct of_phandle_args child_args, parent_args;
- 	struct generic_pm_domain *genpd;
- 	struct device_node *np, *child;
- 
-@@ -1570,6 +1575,20 @@ static void tegra_powergate_remove_all(s
- 	if (!np)
- 		return;
- 
-+	/* A parent powergate cannot be removed while it has subdomains. */
-+	for_each_child_of_node(np, child) {
-+		if (of_parse_phandle_with_args(child, "power-domains",
-+					       "#power-domain-cells",
-+					       0, &parent_args))
-+			continue;
-+
-+		child_args.np = child;
-+		child_args.args_count = 0;
-+
-+		of_genpd_remove_subdomain(&parent_args, &child_args);
-+		of_node_put(parent_args.np);
-+	}
-+
- 	for_each_child_of_node(np, child) {
- 		of_genpd_del_provider(child);
- 
+ 	linear_range_get_selector_within(&mt6360_chg_range[MT6360_RANGE_VMIVR], val->intval, &sel);
+ 	return regmap_update_bits(mci->regmap,
+-				  MT6360_PMU_CHG_CTRL3,
++				  MT6360_PMU_CHG_CTRL6,
+ 				  MT6360_VMIVR_MASK,
+ 				  sel << MT6360_VMIVR_SHFT);
+ }
+-- 
+2.56.1
+
 
 
