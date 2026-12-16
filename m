@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432931;
-	b=wnqbjqm4e1u0auoKqNVcvY2gk+Tc6g85RAze+PU+AtMden31jp4lIhjW0NkJYpSPQSh2
-	 evdXljyDPnISMgEE7go1f78Hwt3s60f+WpKenjlo7Ur8OIaPfcARkrVoYpefqR0nF5mk3
-	 4h/jXZFlXjNiMy7yO07oUuA1uYtJKC/3YVjbah2/3njtWx2I1O9l8lM+TkA9m23YyJskV
-	 0zunMRZVSdlo+5L05AjUoMRdI+ZwZ9q042tH26HUj9Yo8q8Dvv4TIWTM6S2oz1Jn323N0
-	 +YM7My+xiRF2IlsxidH9w7rXuw3ExPUOxjKsM1LZW0/CosiOrySScEC12jmdl5otrIQ==
+	t=1797432933;
+	b=AGvIePIOo+736sLCB9kB49L87EMSZ0Mdq/aGAgvPmfQ9ui8f29TxkUaJZ2gaYsHNegFh
+	 Ju/edbHbxjeNPC4Y5J7qBuf/tYzAxyeBNA8ZgLT9t/jxQAHXXHn+fUJvrNf3lQeNpi8ar
+	 N2eYl6IfT8tBPrIBKJvjCxyOMX/MgzII6Bg2uZwD5LuWQc+Nuw4lsdZ86LFAk3i3mvrSX
+	 w2B4tbSud8Ld7HZbijiCeu3W5RyycVLM9P1+BNzy025TCV/b7UPYExSzws/DMu01vDhWk
+	 /cb+o7f5CyihzIVbeB9IHuCu6NVB6I5DV9h2QUofoHRweQ2RTHCXqk+rSeG3SyyKlPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432933;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMCL/fawkwvM9DEA0psY/T9nDhwDhP7bLxMisFT/mNg=;
-	b=1xaA50pNkhLwgSQ8L6m3S9rT5olAkPZIPrY8mdFUuAdMhIt8tXpQaxP+T6I9JM8nHTGQ
-	 YVRLYHJI+oy2uM65nA1AwR8uXhoDnmNAYxRNiUMYOWLnUXD0Q50gLqQufW4WnvbI3E+dl
-	 GwFqczCm4mUCfaVNunS3O/nCDFGrf+AHAauwrqwyi+zjO87PPF6HcnYwMrIoByoMI72uf
-	 VpOzh8qPU9gYCdpIjz99wDyB0dl2bhoPx+NVZ0MmpIjuZZOM0Hgg7rGQC3t5INJQC3z6c
-	 GjfRyOlr1rEj+OKWkokJdAqImNSf9w1GecQGexwwwfG+4YDC6qXLDN3YYY7ApndQdew==
+	bh=pW+Pc6oOYBod1xqC3pMEH+FRpNZrdriY8shM66pe/pM=;
+	b=QH8hUAvB53x55ekktcB9Djv7XesCLEAd5K6rRkQtuAxx4xtF2gCOT8JKl4kKoaU+m03D
+	 ov0AcGEhGZ02FaNTweGseylL3PcI9L+eG9/IQta6Inefu6uAfJK+LfDKk6/ZemEF2aZwL
+	 sH2tLZ/3mRrQC0WwY6fyazycB/tZOE+yvuYnUXBuw40fKI+8KkzCHCv6olOFhw8d0ttUT
+	 JC9xmiC1aviIuKbzgFRi/7Cd5CW465E79/zjW/kFA8zP1G+akGLl/letrfM7ZvXiORe6w
+	 cPw6gPiGe+fNQAeAVRBY73r8EX+vsqVJkdEui01EAQGtPK72poxfx8XlarAV7jdJGkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mvxZMmWa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P22QbNHK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5E6606A331;
-	Wed, 16 Dec 2026 14:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A387E606A320;
+	Wed, 16 Dec 2026 14:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mvxZMmWa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 062AF1F01562;
-	Wed, 16 Dec 2026 14:55:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P22QbNHK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2D6F1F00936;
+	Wed, 16 Dec 2026 14:55:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432930;
-	bh=CMCL/fawkwvM9DEA0psY/T9nDhwDhP7bLxMisFT/mNg=;
+	s=korg; t=1797432933;
+	bh=pW+Pc6oOYBod1xqC3pMEH+FRpNZrdriY8shM66pe/pM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mvxZMmWalZgt+ZtStM5BPFps28/v8EkIKxAN0Av+GtFAxSIsw306a84MNZyp+LULo
-	 Aaupso1hBB4PcUEgjai3LqldL7xOtUu/zsOQrM5ExstMUeAetX3GClIRKi3EVplSsn
-	 igNWzWeI/1dO+phlBNIifz0JtKkJWCJN4Ca4S03g=
+	b=P22QbNHKY+Y65+mfAMU4DqEUZobaOGeWGTgvramcu210wkAfL9YRcW6dHDwH+5UbK
+	 y+v3VMxzwghorvLQN0VDMQnPPXjDLIsUXxjeusxLAaoF1Bsp4DNjGc9rKIhGr/FOMm
+	 ELedbwtUK9phCB5brHZC4AzFIEfbDocDPVQAkW8Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Viktor Korsnes <viktor.korsnes@remarkable.no>,
 	Jeff Chen <jeff.chen_1@nxp.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0024/1124] wifi: nxpwifi: fix hex parsing in nxpwifi_parse_cal_cfg()
-Date: Wed, 16 Dec 2026 15:36:05 +0100
-Message-ID: <20261216145343.312922596@linuxfoundation.org>
+Subject: [PATCH 7.3 0025/1124] wifi: nxpwifi: add missing header to HOST_CMD_CFG_DATA
+Date: Wed, 16 Dec 2026 15:36:06 +0100
+Message-ID: <20261216145343.337097517@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,88 +70,93 @@ Content-Transfer-Encoding: 8bit
 
 From: Viktor Korsnes <viktor.korsnes@remarkable.no>
 
-[ Upstream commit ffcb3bbcfd1d94d0c4cfbb28d8997fddc573f680 ]
+[ Upstream commit 87ac0b2fbd146b6d4a5197cc76a6edf50b838134 ]
 
-nxpwifi_parse_cal_cfg() passes a pointer into the raw firmware buffer to
-kstrtou8(). Because kstrtou8() requires a NUL- or newline-terminated
-string, it fails with -EINVAL as soon as it encounters a space after the
-first byte, causing nxpwifi_parse_cal_cfg() to return 0 bytes.
+nxpwifi_cmd_sta_cfg_data() writes the parsed calibration payload
+directly at S_DS_GEN without prepending the 6-byte
+host_cmd_ds_802_11_cfg_data header (action, type, data_len) expected by
+the firmware for HOST_CMD_CFG_DATA (0x008f), matching upstream mwifiex
+commit 9868c4ce9481 ("wifi: mwifiex: Fix RF calibration data download
+from file").
 
-Use hex2bin() instead to parse each two-character hex byte, bound the
-output buffer to the command buffer capacity, and return -EINVAL when
-no calibration data is parsed.
+Add struct host_cmd_ds_802_11_cfg_data to struct host_cmd_ds_command,
+populate the header before the calibration payload, and include its size
+in cmd->size.
 
 Fixes: 73b01e57ed3e ("wifi: nxp: add nxpwifi driver for IW61x")
 Signed-off-by: Viktor Korsnes <viktor.korsnes@remarkable.no>
 Signed-off-by: Jeff Chen <jeff.chen_1@nxp.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/wireless/nxp/nxpwifi/sta_cmd.c | 29 ++++++++++++++--------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+ drivers/net/wireless/nxp/nxpwifi/fw.h      | 10 ++++++++++
+ drivers/net/wireless/nxp/nxpwifi/sta_cmd.c | 12 ++++++++----
+ 2 files changed, 18 insertions(+), 4 deletions(-)
 
+diff --git a/drivers/net/wireless/nxp/nxpwifi/fw.h b/drivers/net/wireless/nxp/nxpwifi/fw.h
+index 188110b020cfa..c096c4c0cf382 100644
+--- a/drivers/net/wireless/nxp/nxpwifi/fw.h
++++ b/drivers/net/wireless/nxp/nxpwifi/fw.h
+@@ -2373,6 +2373,15 @@ struct host_cmd_twt_cfg {
+ 	u8 val[];
+ } __packed;
+ 
++#define NXPWIFI_CFG_TYPE_CAL	0x2
++
++struct host_cmd_ds_802_11_cfg_data {
++	__le16 action;
++	__le16 type;
++	__le16 data_len;
++	u8 data[];
++} __packed;
++
+ struct host_cmd_ds_command {
+ 	__le16 command;
+ 	__le16 size;
+@@ -2380,6 +2389,7 @@ struct host_cmd_ds_command {
+ 	__le16 result;
+ 	union {
+ 		struct host_cmd_ds_get_hw_spec hw_spec;
++		struct host_cmd_ds_802_11_cfg_data cfg_data;
+ 		struct host_cmd_ds_mac_control mac_ctrl;
+ 		struct host_cmd_ds_802_11_mac_address mac_addr;
+ 		struct host_cmd_ds_mac_multicast_adr mc_addr;
 diff --git a/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c b/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c
-index 9bfa4aebc3e55..142354b441e13 100644
+index 142354b441e13..56c2d99722d89 100644
 --- a/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c
 +++ b/drivers/net/wireless/nxp/nxpwifi/sta_cmd.c
-@@ -5,6 +5,8 @@
-  * Copyright 2011-2024 NXP
-  */
- 
-+#include <linux/hex.h>
-+
- #include "cfg.h"
- #include "util.h"
- #include "fw.h"
-@@ -1391,9 +1393,11 @@ nxpwifi_ret_sta_mem_access(struct nxpwifi_private *priv,
- 	return 0;
- }
- 
--static u32 nxpwifi_parse_cal_cfg(u8 *src, size_t len, u8 *dst)
-+static u32 nxpwifi_parse_cal_cfg(const char *src, size_t len, u8 *dst,
-+				 size_t dst_size)
+@@ -1425,24 +1425,28 @@ nxpwifi_cmd_sta_cfg_data(struct nxpwifi_private *priv,
+ 			 u16 cmd_action, u32 cmd_type)
  {
--	u8 *s = src, *d = dst;
-+	const char *s = src;
-+	u8 *d = dst;
- 
- 	while (s - src < len) {
- 		if (*s && (isspace(*s) || *s == '\t')) {
-@@ -1401,7 +1405,8 @@ static u32 nxpwifi_parse_cal_cfg(u8 *src, size_t len, u8 *dst)
- 			continue;
- 		}
- 		if (isxdigit(*s)) {
--			if (kstrtou8(s, 16, d))
-+			if (d - dst >= dst_size || src + len - s < 2 ||
-+			    hex2bin(d, s, 1))
- 				return 0;
- 			d++;
- 			s += 2;
-@@ -1423,14 +1428,18 @@ nxpwifi_cmd_sta_cfg_data(struct nxpwifi_private *priv,
+ 	struct nxpwifi_adapter *adapter = priv->adapter;
++	struct host_cmd_ds_802_11_cfg_data *pcfg_data = &cmd->params.cfg_data;
  	u32 len;
- 	u8 *data = (u8 *)cmd + S_DS_GEN;
+-	u8 *data = (u8 *)cmd + S_DS_GEN;
  
--	if (adapter->cal_data->data && adapter->cal_data->size > 0) {
--		len = nxpwifi_parse_cal_cfg((u8 *)adapter->cal_data->data,
--					    adapter->cal_data->size, data);
--		nxpwifi_dbg(adapter, INFO,
--			    "download cfg_data from config file\n");
--	} else {
-+	if (!adapter->cal_data || !adapter->cal_data->data ||
-+	    !adapter->cal_data->size)
+ 	if (!adapter->cal_data || !adapter->cal_data->data ||
+ 	    !adapter->cal_data->size)
  		return -EINVAL;
--	}
-+
-+	len = nxpwifi_parse_cal_cfg((const char *)adapter->cal_data->data,
-+				    adapter->cal_data->size, data,
-+				    NXPWIFI_SIZE_OF_CMD_BUFFER - S_DS_GEN);
-+	if (!len)
-+		return -EINVAL;
-+
-+	nxpwifi_dbg(adapter, INFO,
-+		    "download cfg_data from config file\n");
+ 
+ 	len = nxpwifi_parse_cal_cfg((const char *)adapter->cal_data->data,
+-				    adapter->cal_data->size, data,
+-				    NXPWIFI_SIZE_OF_CMD_BUFFER - S_DS_GEN);
++				    adapter->cal_data->size, pcfg_data->data,
++				    NXPWIFI_SIZE_OF_CMD_BUFFER - S_DS_GEN -
++				    sizeof(*pcfg_data));
+ 	if (!len)
+ 		return -EINVAL;
+ 
++	pcfg_data->action = cpu_to_le16(cmd_action);
++	pcfg_data->type = cpu_to_le16(NXPWIFI_CFG_TYPE_CAL);
++	pcfg_data->data_len = cpu_to_le16(len);
+ 	nxpwifi_dbg(adapter, INFO,
+ 		    "download cfg_data from config file\n");
  
  	cmd->command = cpu_to_le16(HOST_CMD_CFG_DATA);
- 	cmd->size = cpu_to_le16(S_DS_GEN + len);
+-	cmd->size = cpu_to_le16(S_DS_GEN + len);
++	cmd->size = cpu_to_le16(S_DS_GEN + sizeof(*pcfg_data) + len);
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
