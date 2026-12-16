@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444955;
-	b=bTFRCcgZRt1k254lAO4aeotZ4/RQOE/p+CajswrUoHiktgdiGr/4W5OQmLEkv2VAVzs9
-	 RP9awnRKenHAIcjP+Q6OiVzTYX7Gfp+paUME4Yk48TmjnjbMW1zGFkxVXo1dWLL5FgIM4
-	 +HoUmqYzFfD6JlAJoj+6H/q1EYTip3mWa4uC7jzzjE9OPx++OLJ+9G1WAheDIxPHjtgu4
-	 7fXUR5LUbM06qgECwSvLwC/X0H5zuVXsp8hnOF0JjmLQDk9sIyZsFYEZy53REsNozNOeL
-	 SRgJtyiE1qBz3zLFRqVxTYASF4cchH7oeGWA3lUlIOPvLd4+mGdY89h13DeD1bU0/4w==
+	t=1797444958;
+	b=mJAQJ5nwuUpivtsGCWVHiYA2RCxudGOhyaPHK0F1GA1DQr9O06yYWtcN+HGR9RCuD903
+	 S+znYepTV8VAhrxMoIyRcTkfp8Zn1YB23+xi8wGQVR8CXqh2AtnP6Gbu60fxO0w6jjzwY
+	 HWjkXlmLpYXFUFd3kf/mFzu1ZwpE1g+1Sc1NGxTreo3MUj73gDzz/ZiNZIX/F1GqagRJ6
+	 DjMWmdeOiPGXl7Wz3F5zaXQm4f84vN1eAueTtRC+w6PkNfkew2Y8O+olpkPpYbAUNKLnR
+	 21eRUTdgnsAT100ENFdLIKtpLsDKcyV6QubcxIwHBEIR03rimKofTfyuarQNtYiAMWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444955;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444958;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Rgv/dIf4elBOaWpY25OycuvfvpxMd1up3GfpocrhHz0=;
-	b=Bfez/JHyKO1eNUF7OkZ4q+/7F9X/x1wCgoUoWTnCdiZkM1gDGgZRGX1TCOKC5khUsg1i
-	 xuxxGtzv0w0jY4eHkbw2mxwDTrXuO7cyq2WiOU1cmOYaO0rrK+IW8y0swyhQRk80vNgSK
-	 sJXhSB+S/sGPAJFpB3FQG1f+gaYw02uXBGWvVAgRbe3QzyCAjGZhvoqi1JXJ4e/KlqpJx
-	 Md0P9RvRiPL6GaUVl2TyJaLlD3Z9A1XAikESQTGCuW+PLGhQD1j+7iqZwa+XSGHiUZVJ2
-	 qUWVY6milif4WZSMGTKrybHlU2m/uQLbg8sOe/voseQZMB7yNi0zVjvyf5iSrTwVdnQ==
+	bh=moWjXeyq+nUrCyoQ8XWO38TbV+rgVhdKJuetbufPBU8=;
+	b=KJZkODD/QooYiff0IZyRCV7tnfwQkEfYlbvL7Gehb8DaVZhWUocdWebQM4fp/WPbc3ia
+	 T6SD1tc/NFhooBHv6zJqXOO6mPm36FXxbWFZ4310CCADevOnZ9xyNVd760WKxBP1Dx7uw
+	 e8D3x/+d22/tDLsdHcBh/WNEIVlRg8yJQEGbGkC9m7zbixoXn1g7LEw28g0DEa/gikxjn
+	 FoTAF5bdKUMNIQy7BxkmeFe5aUgPtOVcTxgL6A7FtKvGj4xEq2+ei5850RX1+6Wlmofrh
+	 GzPFJnfD4WpYAlYo6gr6cvpcf8kIX5uu74qk1BXu6txbdf07RPL/n6hr4rGBWOBV8cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zrP5RhWN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a0++ZRY4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5EE4606A33E;
-	Wed, 16 Dec 2026 18:15:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86245606A326;
+	Wed, 16 Dec 2026 18:15:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zrP5RhWN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270281F01566;
-	Wed, 16 Dec 2026 18:15:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a0++ZRY4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4E21F01562;
+	Wed, 16 Dec 2026 18:15:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444955;
-	bh=Rgv/dIf4elBOaWpY25OycuvfvpxMd1up3GfpocrhHz0=;
+	s=korg; t=1797444958;
+	bh=moWjXeyq+nUrCyoQ8XWO38TbV+rgVhdKJuetbufPBU8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zrP5RhWNVkxaisgBtYUESTroOE5STZvL6QO6s/8yzH3MN4/FvMLsHijpuTdtjxAJ/
-	 lVTDp8vXDYKBjMqGw52Dnlbtv5eGHpoXtBfOKcewrEknt2FXJ5Fy4SJVmep0b49WGb
-	 zfdTTthDqCWQvMlCHXBqY0Q5JkBX/UlztQJ5lAAI=
+	b=a0++ZRY4X4DnRtNSROpgq2QLOlMr36BWwBO2vBUAj/LIy9DPalwF86pmGZHGqyIpA
+	 E4JkdjB1bbopsNXoCc6pvXTIVQZ45kiHXmHukJXlGhi+GczsQ0PtjfmKOB0ulMamV3
+	 gNfdLv2Zegy9JRPg/mA5wcWKxjKXswLOspTZRBjo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	"Felix K." <fk@mutemail.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
 	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.1 288/540] wifi: ath9k: fix beacon slot selection once TSF exceeds 2^39 us
-Date: Wed, 16 Dec 2026 15:49:05 +0100
-Message-ID: <20261216145254.153310332@linuxfoundation.org>
+Subject: [PATCH 6.1 289/540] wifi: ath9k_htc: fix beacon slot selection once TSF exceeds 2^42 us
+Date: Wed, 16 Dec 2026 15:49:06 +0100
+Message-ID: <20261216145254.182221383@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -71,114 +72,79 @@ Content-Transfer-Encoding: 8bit
 
 From: Felix K. <fk@mutemail.de>
 
-commit 15a174764be1b201b1a2302ba7d407f168b0c0b7 upstream.
+commit 05497f91c322d00c9cf8f27255090a544223c5fd upstream.
 
-ath9k_beacon_choose_slot() derives the staggered beacon slot from the
-TSF as
+ath9k_htc_choose_bslot() derives the beacon slot from the TSF reported
+in the SWBA event as
 
-	tsftu = TSF_TO_TU((tsf * ATH_BCBUF) >> 32, tsf * ATH_BCBUF);
-	slot = (tsftu % (intval * ATH_BCBUF)) / intval;
+	tsftu = TSF_TO_TU(tsf >> 32, tsf);
+	slot = ((tsftu % intval) * ATH9K_HTC_MAX_BCN_VIF) / intval;
 
 TSF_TO_TU() truncates its result to 32 bits, so tsftu is
-(tsf / 128) mod 2^32 and wraps every 2^39 us (~6.36 days). 2^32 is not
-a multiple of intval * ATH_BCBUF (800 for the default beacon interval
-of 100 TU, 2^32 mod 800 = 96), so every wrap shifts the computed
-position within the beacon interval by 96/100 of a slot.
-
-After the first wrap the SWBA handler therefore picks the vif of the
-previous slot: every BSS sends its beacon one slot (12.8 ms) late,
-while its timestamp is still corrected by the tsf_adjust of its own
-slot, so clients see the beacon 12.8 ms after their expected TBTT.
-After n wraps the beacons are n slots late (up to 89.6 ms), until the
-error wraps around after 8 wraps (~51 days). This affects every AP or
-mesh setup, also with a single vif, since 8 slots are always used.
-
-Internal resets (e.g. on stuck beacon) preserve the TSF, so the state
-only recovers when the interface is restarted and ath9k_start() resets
-the TSF.
+(tsf / 1024) mod 2^32 and wraps every 2^42 us (~50.9 days). 2^32 is not
+a multiple of the beacon interval (2^32 mod 100 = 96 for the default
+of 100 TU), so every wrap shifts the computed position within the
+beacon interval by 4 TU. Depending on where in the interval the SWBA
+event arrives, the wrong slot is chosen after one or more wraps. The
+state only recovers when the TSF is reset.
 
 Compute the offset within the beacon interval from the 64-bit TSF
-instead. For TSF values below 2^39 us the result is identical to the
-old calculation. TSF_TO_TU() in ath9k.h has no other user and is
-removed.
+instead. For TSF values below 2^42 us and an even beacon interval the
+result is identical to the old calculation. TSF_TO_TU() in htc.h has no
+other user and is removed.
 
-Observed on a TP-Link Archer C7 v2 (QCA9558, AHB) running OpenWrt
-25.12.5 (backports 6.18.26) with three AP interfaces on 2.4 GHz. The
-TSF was set via debugfs (regidx/regval 0x804c/0x8050) followed by
-"echo 1 > ath9k/reset", and beacons were captured with a second device
-in monitor mode. Beacon timestamp modulo beacon interval, identical for
-all three BSS:
+This is the same issue as in ath9k_beacon_choose_slot(), which is fixed
+separately. Compile tested only, I do not have ath9k_htc hardware.
 
-  TSF                       offset
-  3.40 days  (0 wraps)        384 us
-  6.36 days  (1 wrap)       13184 us
-  25.45 days (4 wraps)      51584 us
-  44.54 days (7 wraps)      89984 us
-  50.90 days (8 wraps)        384 us
-
-With the beacons 89.6 ms late, a power saving IoT client (EV charger
-controller) went from 40 ms to 1.4 s average ping RTT (max 7.2 s) with
-1.9% packet loss within 9 minutes. Most other clients were not visibly
-affected in that time.
-
-Tested with this patch applied on the same device, using the same
-debugfs TSF method: the beacons are no longer delayed. The offset stays
-at 384 us for all three BSS with the TSF set to 0, 1, 4 and 7 wraps,
-and with the TSF set to 7 wraps the EV charger controller stayed at
-40 ms average ping RTT (max 117 ms, no loss) over 5 minutes.
-
-ath9k_htc_choose_bslot() in htc_drv_beacon.c uses a similar 32-bit
-TU conversion (wrapping every 2^42 us, ~50.9 days); it is addressed
-in a separate patch.
-
-Fixes: dd347f2fb2dd ("ath9k: fix beacon timer handling issues")
+Fixes: 832f6a18fc2a ("ath9k_htc: Add beacon slots")
 Cc: stable@vger.kernel.org
 Signed-off-by: Felix K. <fk@mutemail.de>
+Tested-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
 Acked-by: Toke Høiland-Jørgensen <toke@toke.dk>
-Link: https://patch.msgid.link/20261022105552.4174828-1-fk@mutemail.de
+Link: https://patch.msgid.link/20261022105656.4175421-1-fk@mutemail.de
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath9k/ath9k.h  |    3 ---
- drivers/net/wireless/ath/ath9k/beacon.c |   10 +++++-----
- 2 files changed, 5 insertions(+), 8 deletions(-)
+ drivers/net/wireless/ath/ath9k/htc.h            |    2 --
+ drivers/net/wireless/ath/ath9k/htc_drv_beacon.c |   10 +++++-----
+ 2 files changed, 5 insertions(+), 7 deletions(-)
 
---- a/drivers/net/wireless/ath/ath9k/ath9k.h
-+++ b/drivers/net/wireless/ath/ath9k/ath9k.h
-@@ -690,9 +690,6 @@ void ath9k_set_txpower(struct ath_softc
- #define ATH_DEFAULT_BINTVAL     	100 /* TU */
- #define ATH_DEFAULT_BMISS_LIMIT 	10
+--- a/drivers/net/wireless/ath/ath9k/htc.h
++++ b/drivers/net/wireless/ath/ath9k/htc.h
+@@ -39,8 +39,6 @@
+ #define ATH_RESTART_CALINTERVAL   1200000 /* 20 minutes */
  
--#define TSF_TO_TU(_h,_l) \
+ #define ATH_DEFAULT_BMISS_LIMIT 10
+-#define TSF_TO_TU(_h, _l) \
 -	((((u32)(_h)) << 22) | (((u32)(_l)) >> 10))
--
- struct ath_beacon {
- 	enum {
- 		OK,		/* no change needed */
---- a/drivers/net/wireless/ath/ath9k/beacon.c
-+++ b/drivers/net/wireless/ath/ath9k/beacon.c
-@@ -308,7 +308,7 @@ static int ath9k_beacon_choose_slot(stru
- 	struct ath_common *common = ath9k_hw_common(sc->sc_ah);
- 	struct ath_beacon_config *cur_conf = &sc->cur_chan->beacon;
- 	u16 intval;
+ 
+ extern struct ieee80211_ops ath9k_htc_ops;
+ extern int htc_modparam_nohwcrypt;
+--- a/drivers/net/wireless/ath/ath9k/htc_drv_beacon.c
++++ b/drivers/net/wireless/ath/ath9k/htc_drv_beacon.c
+@@ -266,20 +266,20 @@ static int ath9k_htc_choose_bslot(struct
+ {
+ 	struct ath_common *common = ath9k_hw_common(priv->ah);
+ 	u64 tsf;
 -	u32 tsftu;
 +	u32 offset;
- 	u64 tsf;
+ 	u16 intval;
  	int slot;
  
-@@ -322,11 +322,11 @@ static int ath9k_beacon_choose_slot(stru
- 	intval = cur_conf->beacon_interval ? : ATH_DEFAULT_BINTVAL;
- 	tsf = ath9k_hw_gettsf64(sc->sc_ah);
- 	tsf += TU_TO_USEC(sc->sc_ah->config.sw_beacon_response_time);
--	tsftu = TSF_TO_TU((tsf * ATH_BCBUF) >>32, tsf * ATH_BCBUF);
--	slot = (tsftu % (intval * ATH_BCBUF)) / intval;
-+	div_u64_rem(tsf, TU_TO_USEC(intval), &offset);
-+	slot = offset * ATH_BCBUF / TU_TO_USEC(intval);
+ 	intval = priv->cur_beacon_conf.beacon_interval;
  
--	ath_dbg(common, BEACON, "slot: %d tsf: %llu tsftu: %u\n",
--		slot, tsf, tsftu / ATH_BCBUF);
-+	ath_dbg(common, BEACON, "slot: %d tsf: %llu offset: %u\n",
-+		slot, tsf, offset);
+ 	tsf = be64_to_cpu(swba->tsf);
+-	tsftu = TSF_TO_TU(tsf >> 32, tsf);
+-	slot = ((tsftu % intval) * ATH9K_HTC_MAX_BCN_VIF) / intval;
++	div_u64_rem(tsf, TU_TO_USEC(intval), &offset);
++	slot = (offset * ATH9K_HTC_MAX_BCN_VIF) / TU_TO_USEC(intval);
+ 	slot = ATH9K_HTC_MAX_BCN_VIF - slot - 1;
+ 
+ 	ath_dbg(common, BEACON,
+-		"Choose slot: %d, tsf: %llu, tsftu: %u, intval: %u\n",
+-		slot, tsf, tsftu, intval);
++		"Choose slot: %d, tsf: %llu, offset: %u, intval: %u\n",
++		slot, tsf, offset, intval);
  
  	return slot;
  }
