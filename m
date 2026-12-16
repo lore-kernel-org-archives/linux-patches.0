@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438912;
-	b=BrrV/qlmIsFwqeVSDm8UdFR8W1uwww80/p8vYgpxFC6mbnfhu4v5f+dudiufCzWDEzhA
-	 nneqerLdN0etxKM/m97p/ih7VEjfZShhBa120rpIoNy44QI89+ZPQ50w9l8sA0rVv+pB9
-	 um/DiD5xyat1l6fuuODu/iMP6O9X5wbmzxhe5SjfPaQ8wpeyjyyIVgvoVE729QhQh9OeE
-	 OfGZAJfPNa5u1SIwgsYDn39UalJUWiZb/qEgJfaA5bx4864uPwbbO61YV9PHHlbK4XsZu
-	 O4CEsH0y+1s3V3qED89Pc3bzkCQx5T+J9Ek8HeUd+DlSsyb4n15c3KA/URVRnPzg2vw==
+	t=1797438915;
+	b=GqzANkXkvFvHvctRqJl5xEvV+13RkVydxUrOvcE8fQzWz9Q1bz0dIE3l0fVukO249Qsp
+	 vbVInY4pJptLRY55OafHEqFexUovD1jlkmESsccbbCLvyVKq0e7gMePTDIH/pR6NA5izm
+	 HfNmQSMtoVQKGnN+jYZzNUlLzFp9R1MLau+K/sz+uxZAUCSYge6wycmwO+HdMCV+O2ljh
+	 VsaJTou1gIoaZYL97UPNKevbSnxnGkrUHfrlKNmLpDv0O90Or/HYSn1uBrzRzDR3vCkku
+	 ltfeBL/7k9o0E6fIMoRwNfeto4a0CtCXBTKIdmxHpiD2FTUjNC68r+IueTkUR7tOh7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438915;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2KZwkT7jSggT3bamIxbKmcIXNYYuxGvf1/5amrWi1AI=;
-	b=Vdc5/GkMUdeCnCIGHD0+YcynQLGjuHGY9Q6UcyMG8XOely0niyyH5aSuG1TDe3rMeKSK
-	 tSUNiKJ9ZLmXig5VrGPaNzD0wihCHEEpO2pI11NwVkLbU9ZFRKytjAha+gNq48Gbuzz/o
-	 Krr/q8XHKZ9CpVSHR/AVxJPCGMtVNKkNg6va/jdKrhK1B6H9jf17gy45CwEB22Aw2bOiR
-	 ZtiR3uk1Q/tMq+hVrpaMZu4AMXyMpgQNAgeAZsgiQT/qRp7fTP1zdN2LlXiTrrOODhnj4
-	 X0qrwHyUzpTlwSXp6+Lu7IIh4jPVSgj95Sz9gHDUeC9s4LeP5BQuucmr2H6mwOolPKw==
+	bh=Qa4ucDHl+QchP+whkkrpkCXrwh613curLEKttERsYNA=;
+	b=gtrhTLoL1RqVrVX/R5leRJFmWkXOoN5jkzFbhsnTyXI54kNPTsIWi5LiLiWEeRp6EQh2
+	 FglwTwJJ9tYNx/Ktof10jgB+3SX3XlFTC7VL3mwlzyX+vISsK2j+3bHkjI3rEjhE7iU27
+	 K3gWZldpydOA35bIT7m6y/pNaec83kaMQ4h8kR4M1pO9i0DHdQ1GcbBix08ME0vKYdLFJ
+	 8ss4vEFTTuOmgcy7C/1sg6GRtG+Mb4snfCMaVl3P9c6jmn2dchpoql5o+vcC8pCuT1AW6
+	 m45+TCc8Eqk1T7Z8Q3iZlD54y7odvUzMb7/jpDcHscA3w3HkgWiyq3rNuad4lSr0KJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jBdMOzf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IwNIHmzv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5755606A320;
-	Wed, 16 Dec 2026 16:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9358606A32E;
+	Wed, 16 Dec 2026 16:35:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0jBdMOzf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24AE31F01562;
-	Wed, 16 Dec 2026 16:35:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IwNIHmzv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 043C01F01562;
+	Wed, 16 Dec 2026 16:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438912;
-	bh=2KZwkT7jSggT3bamIxbKmcIXNYYuxGvf1/5amrWi1AI=;
+	s=korg; t=1797438915;
+	bh=Qa4ucDHl+QchP+whkkrpkCXrwh613curLEKttERsYNA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0jBdMOzf2fv6qrvY3D69P3hLHKzp/NPhjtBg9hJsfqxgQ/ECOOyo9v/RHGSR5B5Ug
-	 1xZqxZ1nDykPmS6nB1q1eH3ZxcQj1Zttr2PrvVyXL3OMSc6PxHSVD0Qmf0bpx/6Jcw
-	 vnJLWeIScwecZRZOZaOEKfKVciK3AoDntnM2zXmc=
+	b=IwNIHmzvcV9l5pIr4mQh2X0M98p/T7REIZ6/Q7u2fUmuI4dJtgt7YMkT5NsrwTJnV
+	 E4RK1YZzerEQ7WnKU1b0uTRzNyYpEXHds0fgaIuwGNqDexZ1g1ywYZNvYv95lVOaI6
+	 NI7SL9s7drBYfnu77afLbRVaFVJaFIgv7YnuyGBs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paul Cercueil <paul@crapouillou.net>,
-	"H. Nikolaus Schaller" <hns@goldelico.com>,
-	Linus Walleij <linusw@kernel.org>
-Subject: [PATCH 6.18 510/986] pinctrl: ingenic: Swap ID_X1600 and ID_X1830
-Date: Wed, 16 Dec 2026 15:46:09 +0100
-Message-ID: <20261216145341.222875987@linuxfoundation.org>
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>
+Subject: [PATCH 6.18 475/986] arm64: pi: Add an ISB after mapping the FDT in the initial ID map
+Date: Wed, 16 Dec 2026 15:45:34 +0100
+Message-ID: <20261216145340.437883793@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,108 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Cercueil <paul@crapouillou.net>
+From: Fuad Tabba <fuad.tabba@linux.dev>
 
-commit 9a046b52ee458a276d4ecf5732142b90e45f3184 upstream.
+commit 98032adcb615473d3948f79f7b251d5be2ee6233 upstream.
 
-The X1830 predates the X1600 and uses an older GPIO register layout.
+map_fdt() maps the FDT into the live initial ID map with only a DSB
+before the caller reads it, so the read can fault on a translation made
+speculatively before the mapping was written. This early in boot,
+VBAR_EL1 doesn't yet point at the kernel's vectors, and the kernel fails
+to boot.
 
-Swap their IDs to reflect the hardware evolution. This allows
-is_soc_or_above() to distinguish newer X1600-based GPIO features
-like X2000 (and X2600) from the X1830 register layout.
+Add an ISB after the DSB.
 
-Add an is_soc() helper for features specific to a single SoC
-generation and adjust the existing pin configuration checks
-accordingly.
-
-Fixes: 4da56f9c6f14 ("pinctrl: ingenic: add x1600 support")
+Fixes: 84b04d3e6bdb ("arm64: kernel: Create initial ID map from C code")
 Cc: stable@vger.kernel.org
-Signed-off-by: Paul Cercueil <paul@crapouillou.net>
-Signed-off-by: H. Nikolaus Schaller <hns@goldelico.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+Reviewed-by: Ryan Roberts <ryan.roberts@arm.com>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pinctrl/pinctrl-ingenic.c |   20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ arch/arm64/kernel/pi/map_kernel.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/drivers/pinctrl/pinctrl-ingenic.c
-+++ b/drivers/pinctrl/pinctrl-ingenic.c
-@@ -111,8 +111,8 @@ enum jz_version {
- 	ID_JZ4780,
- 	ID_X1000,
- 	ID_X1500,
--	ID_X1600,
- 	ID_X1830,
-+	ID_X1600,
- 	ID_X2000,
- 	ID_X2100,
- };
-@@ -168,6 +168,12 @@ static const unsigned long enabled_socs
- 	IS_ENABLED(CONFIG_MACH_X2100) << ID_X2100;
+--- a/arch/arm64/kernel/pi/map_kernel.c
++++ b/arch/arm64/kernel/pi/map_kernel.c
+@@ -211,6 +211,7 @@ static void *__init map_fdt(phys_addr_t
+ 		  fdt, PAGE_KERNEL, IDMAP_ROOT_LEVEL,
+ 		  (pte_t *)init_idmap_pg_dir, false, 0);
+ 	dsb(ishst);
++	isb();
  
- static bool
-+is_soc(const struct ingenic_pinctrl *jzpc, enum jz_version version)
-+{
-+	return (enabled_socs & BIT(version)) && jzpc->info->version == version;
-+}
-+
-+static bool
- is_soc_or_above(const struct ingenic_pinctrl *jzpc, enum jz_version version)
- {
- 	return (enabled_socs >> version) &&
-@@ -4090,7 +4096,7 @@ static int ingenic_pinconf_get(struct pi
- 				!ingenic_get_pin_config(jzpc, pin, X2000_GPIO_PEPU) &&
- 				(jzpc->info->pull_downs[offt] & BIT(idx));
- 
--	} else if (is_soc_or_above(jzpc, ID_X1830)) {
-+	} else if (is_soc(jzpc, ID_X1830)) {
- 		unsigned int half = PINS_PER_GPIO_CHIP / 2;
- 		unsigned int idxh = (pin % half) * 2;
- 
-@@ -4142,7 +4148,7 @@ static int ingenic_pinconf_get(struct pi
- 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
- 		if (is_soc_or_above(jzpc, ID_X2000))
- 			reg = X2000_GPIO_SMT;
--		else if (is_soc_or_above(jzpc, ID_X1830))
-+		else if (is_soc(jzpc, ID_X1830))
- 			reg = X1830_GPIO_SMT;
- 		else
- 			return -EINVAL;
-@@ -4153,7 +4159,7 @@ static int ingenic_pinconf_get(struct pi
- 	case PIN_CONFIG_SLEW_RATE:
- 		if (is_soc_or_above(jzpc, ID_X2000))
- 			reg = X2000_GPIO_SR;
--		else if (is_soc_or_above(jzpc, ID_X1830))
-+		else if (is_soc(jzpc, ID_X1830))
- 			reg = X1830_GPIO_SR;
- 		else
- 			return -EINVAL;
-@@ -4190,7 +4196,7 @@ static void ingenic_set_bias(struct inge
- 			ingenic_config_pin(jzpc, pin, X2000_GPIO_PEPD, false);
- 		}
- 
--	} else if (is_soc_or_above(jzpc, ID_X1830)) {
-+	} else if (is_soc(jzpc, ID_X1830)) {
- 		unsigned int idx = pin % PINS_PER_GPIO_CHIP;
- 		unsigned int half = PINS_PER_GPIO_CHIP / 2;
- 		unsigned int idxh = (pin % half) * 2;
-@@ -4298,7 +4304,7 @@ static int ingenic_pinconf_set(struct pi
- 			break;
- 
- 		case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
--			if (!is_soc_or_above(jzpc, ID_X1830))
-+			if (!is_soc(jzpc, ID_X1830) && !is_soc_or_above(jzpc, ID_X2000))
- 				return -EINVAL;
- 
- 			ingenic_set_schmitt_trigger(jzpc, pin, arg);
-@@ -4314,7 +4320,7 @@ static int ingenic_pinconf_set(struct pi
- 			break;
- 
- 		case PIN_CONFIG_SLEW_RATE:
--			if (!is_soc_or_above(jzpc, ID_X1830))
-+			if (!is_soc(jzpc, ID_X1830) && !is_soc_or_above(jzpc, ID_X2000))
- 				return -EINVAL;
- 
- 			ingenic_set_slew_rate(jzpc, pin, arg);
+ 	return (void *)fdt;
+ }
 
 
