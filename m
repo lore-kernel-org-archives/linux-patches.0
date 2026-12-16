@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443649;
-	b=hr1JCP0usrbv/M2IRkc5QtCJ+JBMKSX3+b7gWQu7XeWA0uFkRazSLkuaLp+BpyA1+hyF
-	 w9GsLMgiB6EM78fD29i1Ztn/mdPcyErH4E8Oc476h2tBiEGjJEp51EgxUpc/F7aWQpijM
-	 M26KuYyJaO5epvoWBl68Kv4trd/kKHG1ntMmVWCdknwjmsgKUP47gl44fkyi2VI8TRxOl
-	 09Ex797KSSXxSKCq/VQXn8g7ojxMPiunmeJOeSXMms8V1k2LWhPU8byuNFiiSmzttvQrb
-	 I9vp2puHxFLum+USV6vMPjDsB/ZRCtg4HxKyiqXufGrE7hU9mHoFuTNB8dYwiUj4wsQ==
+	t=1797443652;
+	b=AOgE7XOJAcMCPfSdhwAp68ZvSonfdHOCLBu3M0BNFNvyR3vY7GILz3yFDaUpPnEX3FCN
+	 f5QRR40ZUaaG3K7ClgNc6jgGSP44EfK8cr9InFTO9Pmxc/lYijNwH5Jfan1unFOkegiWV
+	 4qIFZ772swbkdOj0pdE2rw5rJtDtvdCMypYemOSTq0++xclwMML8lPZk6WCDbdBRBtEs4
+	 bBpXG8kCTfYjt5MTIGrLHlCBi5ZsI4q7T0KV7xndtRWGXr5aaJqkpPX/fL+AqefZSJgF2
+	 ReA+6FlNmHDU4FJjydYm6lWtcJMN0KgOhXID+dkQtYmaDal8r9uwLKWth3DHyfactOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443652;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZNCJgWZdUX7693uexBwn0+zJBUg9xD7EkhcSLmr+NKU=;
-	b=sH5GreOiL5uAcLnje5INjWaHn0q9JAdE8/j1jVZiA/StOtF7LfwA0fL5xNDj2fVUZ5tZ
-	 xpL4vArvLo0uP/YSOtc17OsnDbL3qWGYwCjgb6Fmq8E4kwsSbAVwY+18Y7iFYet+KYw/Q
-	 9OulUGQMzsrAmAeQnjWHgQ9UmdJ2bb0HSu6Z5rLQoaC6qX8ShrJgWebjt/V5I8YnjWNrK
-	 Q1RGGcjywWOaW2c4fzSjDfniomga+aE7w/ACy4S8XwwN0t+AO1AYVJMjDyhYDQ8i0dpzy
-	 P+F2RKZcxQk5ERx4br4B2IsTKDY5ElaRaLGJ49B6Y9S/gEdEJNpMAxRbZqsAhrN8HOg==
+	bh=douT9+b86d7mrJt52awkhzpw5R7sJJgfb59m/El7rxo=;
+	b=YqTzYg7n33ACMPjKf8m88CHIg+FiJpo4KzVsYUwV/3GY37slFIZDlE4E5106tW8Z/FLa
+	 jm2dsK+jTXjABK2xiVIqZ/QDG0rXZtjBXA/gfZlAZIT4tjFnGP6KDmJPg7UHPlZzrHo5k
+	 2KkQiWR4vRWYQ5ZCUCKM2mU903dYyJarMwMeZzLG8pEvKq1xQd41+bPJCR6sfnxz4dlH4
+	 aAhbliky1ZfZ1th8DDCs07ynELISAIIxIbuYvdTtvQV7e7nkFVXMjK8gSv0ETwgF+tGXC
+	 5tlTSphwLNTMJfK4/Z/+1Cq6W/TFyyTbbx7J2ljT/QlE3CepQdMfWYKofIUgVvYRrQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFT5Nn0U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDWftGT3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B821606A320;
-	Wed, 16 Dec 2026 17:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0144B606A320;
+	Wed, 16 Dec 2026 17:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFT5Nn0U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EE8B1F01565;
-	Wed, 16 Dec 2026 17:54:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDWftGT3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540081F01562;
+	Wed, 16 Dec 2026 17:54:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443649;
-	bh=ZNCJgWZdUX7693uexBwn0+zJBUg9xD7EkhcSLmr+NKU=;
+	s=korg; t=1797443651;
+	bh=douT9+b86d7mrJt52awkhzpw5R7sJJgfb59m/El7rxo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gFT5Nn0UvcWNjL/O6H1wsvfAk+0fy9fVRamk8tO3noQ6Sm8sfm7vfcUBTopaXnhNr
-	 MGwqbo3Vf3WxPnXUehjDtcqqsmW1GiWTeVrg7QJXSJz/9TqRQkgiZsUX1KRMBAvDgg
-	 WrInIfolx31dh6Tv/hqJx8BTO8wKvNyArfz4O+3w=
+	b=nDWftGT3Tum4Nl6ObU03RPjWcDxUvTR/DD08Bjcxrn9ll9Bim67ctzavGtvHh4Exr
+	 jzPSbsrAQudd0vE2laneoEJYg1yVWBIzCG3ekngOrISOt705U62tT16I7xMB4V+TdS
+	 fXPt/Cl6PkQnM0bsdS9koKEKHn9f6lhf5vTL/SQ4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.6 462/631] usb: core: quirks: add quirks for Kinesis Advantage keyboard and hub
-Date: Wed, 16 Dec 2026 15:50:38 +0100
-Message-ID: <20261216145306.336873949@linuxfoundation.org>
+	Haowen Tu <tuhaowen@uniontech.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 6.6 445/631] USB: serial: f81232: drain work on failed open
+Date: Wed, 16 Dec 2026 15:50:21 +0100
+Message-ID: <20261216145305.839229232@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,45 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+From: Haowen Tu <tuhaowen@uniontech.com>
 
-commit 07d35b715db577f9e75cfef337686f2757b7d185 upstream.
+commit d091d9a05f78af9332785f1767467a0a88d24233 upstream.
 
-The Kinesis Advantage keyboard (05f3:0007) and its integrated USB hub
-(05f3:0081) fail to re-enumerate after suspend/resume or warm reboot
-when VBUS remains supplied, reporting "hub_ext_port_status failed
-(err = 0)" until physically replugged.
+The interrupt URB is submitted before usb_serial_generic_open() starts
+the bulk read URBs. A modem-status notification can therefore queue
+interrupt_work before a bulk read submission fails. A bulk read that
+completes before a later submission fails can also queue lsr_work.
 
-Add USB_QUIRK_DISCONNECT_SUSPEND so the devices disconnect on suspend
-and re-enumerate cleanly on resume, along with USB_QUIRK_DELAY_CTRL_MSG
-to avoid control transfer failures during re-initialization.
+The error path kills the interrupt URB but does not drain either work
+item. The tty port is not initialized after a failed open, so the close
+callback, which normally flushes this work, is not called. If the device
+is then disconnected, the work can outlive the port private data it uses.
 
-Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261123102950.934878-1-shivakumarmar@chromium.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Flush both work items after killing the interrupt URB. The generic open
+error path has already killed any submitted bulk read URBs, so neither
+source can queue more work at this point.
+
+Fixes: 87fe5adcd8de ("USB: f81232: implement read IIR/MSR with endpoint")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+Cc: stable@vger.kernel.org	# 4.1
+Signed-off-by: Johan Hovold <johan@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ drivers/usb/serial/f81232.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -355,6 +355,15 @@ static const struct usb_device_id usb_qu
- 	/* Genesys Logic hub, internally used by Moshi USB to Ethernet Adapter */
- 	{ USB_DEVICE(0x05e3, 0x0616), .driver_info = USB_QUIRK_NO_LPM },
+--- a/drivers/usb/serial/f81232.c
++++ b/drivers/usb/serial/f81232.c
+@@ -698,6 +698,7 @@ static int f81232_tiocmset(struct tty_st
  
-+	/* Kinesis Advantage keyboard */
-+	{ USB_DEVICE(0x05f3, 0x0007), .driver_info =
-+			USB_QUIRK_DISCONNECT_SUSPEND |
-+			USB_QUIRK_DELAY_CTRL_MSG },
-+	/* Kinesis Advantage keyboard integrated hub */
-+	{ USB_DEVICE(0x05f3, 0x0081), .driver_info =
-+			USB_QUIRK_DISCONNECT_SUSPEND |
-+			USB_QUIRK_DELAY_CTRL_MSG },
-+
- 	/* Avision AV600U */
- 	{ USB_DEVICE(0x0638, 0x0a13), .driver_info =
- 	  USB_QUIRK_STRING_FETCH_255 },
+ static int f81232_open(struct tty_struct *tty, struct usb_serial_port *port)
+ {
++	struct f81232_private *priv = usb_get_serial_port_data(port);
+ 	int result;
+ 
+ 	result = f81232_port_enable(port);
+@@ -718,6 +719,8 @@ static int f81232_open(struct tty_struct
+ 	result = usb_serial_generic_open(tty, port);
+ 	if (result) {
+ 		usb_kill_urb(port->interrupt_in_urb);
++		flush_work(&priv->interrupt_work);
++		flush_work(&priv->lsr_work);
+ 		return result;
+ 	}
+ 
 
 
