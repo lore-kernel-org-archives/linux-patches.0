@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442668;
-	b=0cn37mDtR10fEMS30WzGdUgNoHLk6iCLNIxKx3hkqo6txaWTeXgLqGiMQ02brPLpKY74
-	 TYhtM/UleYIkBiG/tP/amAd2YJ96QCeabFaW7gCH7jT42nOQYyYb4Q4Ba1fVgd51KybSp
-	 VCh8CyHxfP2Ei1hHA5b2QV4w5r6+IRlnQ0nI5ePN3E1IIBnN3qCjf7D80BFGcnPvE3FsB
-	 ZXWSiaIcP7TbzNi4SQ39xObDXKT2eviuTibc77CBxXHXD9nmXRK6+VBcxjvhTr7G8i0Us
-	 lfOGHxbgoPtvth9EuzXyFr7Na/N8nXDMPJBey/7WBUW5/EimlsuEEGpWt+EIO2xaZFg==
+	t=1797442671;
+	b=s0SN8f39388pX68VUDGglFP61RZTb77Y1Al4J+XqJ8JEOpnQUOOcs8dyQNiHkOmS1bJn
+	 D4fddN4UUIJtrV1rPiEZufVUpMikv1AZCpZXhEifK1C0dtftb1klj3GAtMuZV9n+Uje6w
+	 IsoIOQUD2kF6uuDIe/4MpUbI9Cv4ZWAqrTThgOzUZTOWHSC16sJDqlD6J1JFrqmXHMN2q
+	 ei9rnI7ixc31OqW2a2SUOaGYcGuKp4g5uXblLK0tNw4D0Htih2BBlYXUuR3N8OWTQ1lYs
+	 rUKo8jcLwqwmMcKNElbayRdiw9gZ5jl5YmkM81A3NFOab6uNSUJchsd/PcPy4wfcK4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442668;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442671;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pKqVVeLMFHT0eDJKuYb73jArJszn2oAn7Z3CDPzNKSo=;
-	b=dsRlQwLQ6wMRaf5zxUtUIrNqbthb6FJyS+olaVaL6SyWyZs1U9AeEiVz3IVSQ/iPviMN
-	 7GDs7lvYfc0qO4yfUB2LD/FQK47zlKZZhnr4gOZvaqcOvOaDpCixfhhQ6B2PkLsG6b+HG
-	 D7HGLCPVIIM1S/fjdBkpRkvPLFRdaR6UJLPO8fXR4j2ajw5jo9LrUB5wb7kTb+sWHdzn5
-	 QafSrYaJ6oOD0YvKFdDPZPKR/+NFoVAIBV/xVrtD/WEzcRRFvmifklO0EQkYxFTt/HWcH
-	 tqkQ0JFZUh1jDhmQKKzI5yKQX4HrtrDObsrwxwS1I6fPxtKT1cGwz2Dh3IY1Q4xNQlA==
+	bh=HieA69Yyv8bilu46Gfbbrq08ckPb/d+49sM6t9fVA0Q=;
+	b=Im9S60XOnWY1FBfatgcQ0Pf+uaJMnlY2C1IiOm23vobXday+GtDDesuqlTrzaIb9vHbf
+	 dHenNcn2YzjZn2uWOFGvHPBH1wwna4UKNTO9OS6Iz1mUDvGYSMFwAc4cTuSCjnnZrWVGZ
+	 XLJ57H02EI1Ark5QtpX0VI3tdL13C0o4lhsc2Wzc00klapn4Ip4hEqtEjDrFZZkdYN3Tb
+	 QlNGGl4RbFkZdizaG7hewqK55gDANLwoMW2zvlOyz0Ar97nKqgzxOL6p9epBeIB1hWV1O
+	 GnDRtoGZKJmgtPU2jM9dLqQbQXbuBMj706fx/QXYipPqhlDChrlxp86cbO+h+V4lhKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DCExV37o;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XYo5PX3t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75A7606A334;
-	Wed, 16 Dec 2026 17:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82101606A31D;
+	Wed, 16 Dec 2026 17:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DCExV37o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60D31F01562;
-	Wed, 16 Dec 2026 17:37:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XYo5PX3t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8315B1F00936;
+	Wed, 16 Dec 2026 17:37:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442668;
-	bh=pKqVVeLMFHT0eDJKuYb73jArJszn2oAn7Z3CDPzNKSo=;
+	s=korg; t=1797442671;
+	bh=HieA69Yyv8bilu46Gfbbrq08ckPb/d+49sM6t9fVA0Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DCExV37odF7bXDnFDW7eUd2uzd+bnI8I28LIMW9DvsYbNFose+LxsDmyjiUz7tCU/
-	 Co6dJSeGtCuuDL3Ai+YS0IHhif+T1QfevRoHgJ6YCiYQrLkl7zsEK4hhRzNAqqXMnD
-	 KH3xg6aAVa56hAirMudRsUViT+3LBBgEmOKRetlE=
+	b=XYo5PX3t7/HjckfVRwD4Tp+lrx1yovzgOxTGDEZixi0FjXLiHSnSmh8j0FcFbyH8x
+	 8xNc2H5SS2DVyqZicjaFWb1dKJ7AiKee97P9zWuNRXIpYIudp6QwdqhM/3xrKbRMMM
+	 Uu9qZ0zJ5ur8if5VvFx1W/144Q6aLINX82M78Pb4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+c38f93f387ac25eabf68@syzkaller.appspotmail.com,
-	Eduard Zateev <hackerowskiy@gmail.com>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 080/631] wifi: mac80211: use owner vif for AP VLAN station TXQs
-Date: Wed, 16 Dec 2026 15:44:16 +0100
-Message-ID: <20261216145256.183929790@linuxfoundation.org>
+Subject: [PATCH 6.6 081/631] wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
+Date: Wed, 16 Dec 2026 15:44:17 +0100
+Message-ID: <20261216145256.209895747@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,47 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduard Zateev <hackerowskiy@gmail.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 6acf038efc458eb1e70c5e9c00b71326b4ca52aa ]
+[ Upstream commit a0f515842cdc5fd690b6251ac3a7adf5f79f335a ]
 
-AP VLAN interfaces are not added to the driver, so their station TXQs
-must wake the queue through the owning AP interface.  Keep the AP VLAN
-interface in skb control data for key selection, but associate its
-station TXQ with the driver-facing AP vif.
+When the associated BSS moves to a new channel,
+cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on
+that channel (new) to the associated BSS and unlinks new. If new is the
+beacon entry of a hidden SSID group, __cfg80211_unlink_bss() refuses
+while the group has probe response entries, so the WARN_ON() fires and
+new stays on the list. The probe response entries keep sharing the
+beacon IEs that now belong to the associated BSS, and read them after
+that BSS is freed:
 
-This avoids calling drv_wake_tx_queue() with an AP VLAN vif that has no
-IEEE80211_SDATA_IN_DRIVER flag.
+  BUG: KASAN: slab-use-after-free in nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
+  Read of size 1 at addr ff1100001428e61c by task test/115
+  Call Trace:
+   nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
+   nl80211_dump_scan (net/wireless/nl80211.c:13105)
+   genl_dumpit (net/netlink/genetlink.c:1026)
+   netlink_dump (net/netlink/af_netlink.c:2360)
 
-Fixes: e937b8da5a59 ("mac80211: Add TXQ scheduling API")
-Reported-by: syzbot+c38f93f387ac25eabf68@syzkaller.appspotmail.com
-Link: https://syzkaller.appspot.com/bug?extid=c38f93f387ac25eabf68
-Signed-off-by: Eduard Zateev <hackerowskiy@gmail.com>
-Link: https://patch.msgid.link/20261026095414.149334-1-hackerowskiy@gmail.com
+Unlink the probe response entries of new before new itself, and clear
+their beacon IEs, which they no longer share with any entry.
+
+Fixes: 0afd425b1b64 ("cfg80211: fix duplicated scan entries after channel switch")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Link: https://patch.msgid.link/179538424838.2896923.3237950934209281172@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/tx.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/wireless/scan.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
-index ac53dd047ee9d..0147cdc7a2eec 100644
---- a/net/mac80211/tx.c
-+++ b/net/mac80211/tx.c
-@@ -1570,6 +1570,13 @@ void ieee80211_txq_init(struct ieee80211_sub_if_data *sdata,
- 	INIT_LIST_HEAD(&txqi->schedule_order);
+diff --git a/net/wireless/scan.c b/net/wireless/scan.c
+index 3f3430bf4ce1f..6f67512cd7182 100644
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -3141,7 +3141,7 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
+ 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
+ 	struct cfg80211_internal_bss *cbss = wdev->links[link_id].client.current_bss;
+ 	struct cfg80211_internal_bss *new = NULL;
+-	struct cfg80211_internal_bss *bss;
++	struct cfg80211_internal_bss *bss, *next;
+ 	struct cfg80211_bss *nontrans_bss;
+ 	struct cfg80211_bss *tmp;
  
- 	txqi->txq.vif = &sdata->vif;
-+	if (sta && sdata->vif.type == NL80211_IFTYPE_AP_VLAN) {
-+		struct ieee80211_sub_if_data *ap;
+@@ -3184,6 +3184,15 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
+ 				rdev->bss_generation++;
+ 		}
+ 
++		if (!new->pub.hidden_beacon_bss) {
++			list_for_each_entry_safe(bss, next, &new->hidden_list,
++						 hidden_list) {
++				RCU_INIT_POINTER(bss->pub.beacon_ies, NULL);
++				if (__cfg80211_unlink_bss(rdev, bss))
++					rdev->bss_generation++;
++			}
++		}
 +
-+		ap = container_of(sdata->bss,
-+				  struct ieee80211_sub_if_data, u.ap);
-+		txqi->txq.vif = &ap->vif;
-+	}
- 
- 	if (!sta) {
- 		sdata->vif.txq = &txqi->txq;
+ 		WARN_ON(atomic_read(&new->hold));
+ 		if (!WARN_ON(!__cfg80211_unlink_bss(rdev, new)))
+ 			rdev->bss_generation++;
 -- 
 2.53.0
 
