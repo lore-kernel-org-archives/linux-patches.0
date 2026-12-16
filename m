@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434730;
-	b=HqYWcZvaVtsJ657pmigaeufHtMZ48OXfZ/62cdX8seVSr5XsG3qW2lO1ql6muQ629XX3
-	 Xchv0BoGsXAbIUsSwIvIIBTWhzKZGxNvIEW8DZm+gpavHmBnLtZ6gA6+7pi45A9Kj73Rh
-	 jK8CPzSSSXLQtUn1+Q9D4UK6JmJK054nU4TA9BhxMMyDBA3IUpfViCUyDYJI5fkuhObV4
-	 JwxfLb9eNAx93966jJA1QDFhCeRyFzg6GB1cBmos32xSJ7WUPx85PZTMptQpQtJi6nzBF
-	 sB4malKPLqDtWgacPiT73cswGJgflsMegZBMKEYqAydtP48oxUcttCccAtxAMJwiQ6w==
+	t=1797434733;
+	b=anUT5pO/StOmLswoRISLXVxiVpGyDTFO3kw+SNj6kTqUPEqrLpwBhQfLP2gIOPaxSZbs
+	 Hf4hY88MmoD/722Y6L7tMAwvTztbOg0Lc3VXPGTSiPTEcRsSS8GZcLdNeYKTEp2EjCJpP
+	 IrSIDMZki+6QGRYzyPKHjo8lRMy5v8I41Z/7x5SzAZo6loEZUQXbAXvzUvEBHw5CHqbzx
+	 61e0QpUFm0YRpkqHRMubDUBUIQbZgAPF6jsCfULgKFiPNfrwpXMEtyNzAkMXDVt8ZjfcC
+	 iRbhZ5CofSDePjvbe9xVHThvW89wiqsxeItsBdXAVtNPKvNtFt8mhRDvXWNLadbd/SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CMInuEbypVes3PvdwiaS84u3V2e+Z5Kd+dlYFNJkDg8=;
-	b=lMgw8Jp4EIXjsKQIsYAcQhvMhcFC06l3I7WNkGI2toMsftgFvxLqr3WSkKSflQr1KaBf
-	 MTN1IFWuursheMZbdf5CDpXfG2dKQOs77ali20GIJ/dg+qxqG8Ahdc80nuOu1ebavHWJ4
-	 KUVDS2hEhVzB1ZzMH0T0W9ZKNKIGrdfxXD+kCGJDLZm5MWeo012H+GE+qA1azc6949NXT
-	 NavOgJnKBItjIBL3TcM6QTS7VOsoXGR/hgpKwYbXSsEXkqOYJIIFCALik6Hzi+rbsFw7o
-	 SeK6f7GYPaBr0TQFmddpNEW/uqeUH5gxMplDxPyzVuyUGj/wUeinos8JbG/uMNGrcaA==
+	bh=NBYZVGZUXk5X2Yoz1r8tUq+JDNCeHKmH8jsAbGNsN2Q=;
+	b=tPf2dP135WEgvhuqXuZXaHdng8s1f9JvXx2DxXUUxf0ivnk/gEq6nqxgzgTRaJ9RWTjz
+	 C+gyvWWoaCJEydcY8yhZ3LAfW42t401Grb38iqT6W08rQsK8lUpAP1tNFhx7lNvoMvAr+
+	 +9turchXKs+YXcSBUB19tXdoG3IjPBDE0A0MrcMcN1dEZ13Sq5g8UT2cv9/I05SxkBChN
+	 Hxul+TV906gm0VP8Ow/DeoDtQBOr4x2oGKnxNco/OHIv/v1nXXoJR/KgU/otEan+bauP4
+	 5Qeh5KaY84sFx1LuJ7xp8mBTO851HJh+S8f7MNTxi/ytGG52/brpY4h1BTPgvXJZxMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQicHa1A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7Tj7bKT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F250606A31D;
-	Wed, 16 Dec 2026 15:25:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A67606A320;
+	Wed, 16 Dec 2026 15:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQicHa1A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83B361F00936;
-	Wed, 16 Dec 2026 15:25:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y7Tj7bKT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47EE21F01562;
+	Wed, 16 Dec 2026 15:25:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434730;
-	bh=CMInuEbypVes3PvdwiaS84u3V2e+Z5Kd+dlYFNJkDg8=;
+	s=korg; t=1797434732;
+	bh=NBYZVGZUXk5X2Yoz1r8tUq+JDNCeHKmH8jsAbGNsN2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XQicHa1ARJ81LsxrwgvpOgWA/Z24RJxArAOOowm8TuhPBfvADnvhuawVp0GY4G0eh
-	 ggbxv7U2TlSRaKnLb4neqMI53kdTbyiasrsA+PTtJkSrSsUS037klxGrM3zbD6DDi9
-	 metTzEYNNBE+16MZvf70S4eBQJ+zR2NMnGMJi5Vw=
+	b=Y7Tj7bKTyKlFVpfMx83FMFGiokn443ijZrWidowm3KTkI0N7xbgh3m1vusgFMMoak
+	 X9X7C5E1jUq9ZTgrft5jPm9x+Nmhfe7Q2BIZAMeZtJxs7bHAYKlF7O9Hdruy8P8aKC
+	 KN3ejkLbTL71tC11bw9MNQf2v76qFsewAinL9K6E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tal Zussman <tz2294@columbia.edu>,
-	Jan Kara <jack@suse.cz>,
-	Baokun Li <libaokun@linux.alibaba.com>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 7.3 0411/1124] ext4: complete dropbehind writeback in task context
-Date: Wed, 16 Dec 2026 15:42:32 +0100
-Message-ID: <20261216145352.683840402@linuxfoundation.org>
+	Roman Kagan <rkagan@amazon.de>,
+	Ibrahim Elshahed <lshahed@amazon.de>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 7.3 0447/1124] sched/core: Clear a stale rq->core_pick after dequeue
+Date: Wed, 16 Dec 2026 15:43:08 +0100
+Message-ID: <20261216145353.640575932@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,71 +69,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tal Zussman <tz2294@columbia.edu>
+From: Ibrahim Elshahed <lshahed@amazon.de>
 
-commit 7d7c9c83c8227c113aa4f1bae9a8d43b8ea6c839 upstream.
+commit b704f052aa943903be7140fa8bd805b1de9d5afb upstream.
 
-ext4_end_bio() ends writeback directly from bio completion, which
-usually runs in interrupt context, unless the io_end has unwritten
-extents to convert and is completed from ext4's workqueue.
-folio_end_dropbehind() only invalidates the folios of an RWF_DONTCACHE
-write when it runs in task context, and silently skips them otherwise.
-So on ext4, dontcache writes that overwrite blocks that are already
-written, or that allocate blocks without unwritten extents, leave their
-folios in the page cache. Dropping them was best effort so far, as there
-was no way to get task context from bio completion.
+A core-wide selection leaves the task chosen for each sibling in that
+sibling's rq->core_pick until pick_next_task() on the sibling consumes
+it. If the task is dequeued before the sibling consumes it, for example
+migrated away, the pointer stays until the sibling's next
+pick_next_task() overwrites it. Until then
+__sched_core_account_forceidle() keeps charging forced idle time to a
+task that no longer runs there and, with schedstats enabled, to its
+cgroup, even after the task has exited.
 
-Use the task-context bio completion infrastructure instead: set
-BIO_COMPLETE_IN_TASK on bios that carry dropbehind folios in
-io_submit_add_bh(), so that bio_endio() runs their completion from a
-worker. ext4's iomap buffered I/O path already gets this from iomap, so
-only the buffer_head based writeback is affected. Skip the flag when the
-io_end already has unwritten extents, as ext4 then defers the completion
-itself. A later extent can still make the io_end unwritten after an
-earlier bio was built. That bio's completion is then deferred twice,
-which is not optimal, but harmless.
+Clear rq->core_pick and rq->core_dl_server in sched_core_dequeue() once
+the pending pick is dequeued, and don't wait for pick_next_task() to
+overwrite them.
 
-This changes behavior only for bios that carry dropbehind folios: their
-completion now runs from a worker instead of in interrupt context.
-
-On the unpatched kernel a dontcache overwrite of already-written blocks,
-or a dontcache write into a new file on a dioread_lock mount, leaves
-every folio in the page cache (16384/16384 for a 64M file). With the
-patch, none remain in the page cache. A dontcache write into a new file
-with unwritten extents already drops its folios on both kernels, as
-expected, and a plain write keeps them.
-
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
-Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261012-ext4-dontcache-complete-in-task-v1-1-6ac801557041@columbia.edu
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+Fixes: 4feee7d12603 ("sched/core: Forced idle accounting")
+Co-developed-by: Roman Kagan <rkagan@amazon.de>
+Signed-off-by: Roman Kagan <rkagan@amazon.de>
+Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261120105822.7770-2-lshahed@amazon.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/page-io.c |   10 ++++++++++
- 1 file changed, 10 insertions(+)
+ kernel/sched/core.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -457,6 +457,16 @@ submit_and_retry:
- 		io_submit_init_bio(io, inode, folio, bh);
- 	if (!bio_add_folio(io->io_bio, folio, bh->b_size, bh_offset(bh)))
- 		goto submit_and_retry;
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -338,6 +338,15 @@ void sched_core_dequeue(struct rq *rq, s
+ 	}
+ 
+ 	/*
++	 * @p left this rq, so it can no longer be the pick a sibling made.
++	 * This also avoids forced idle accounting charging it once it is gone.
++	 */
++	if (rq->core_pick == p) {
++		rq->core_pick = NULL;
++		rq->core_dl_server = NULL;
++	}
 +
 +	/*
-+	 * Dropbehind folios can only be invalidated in task context. An
-+	 * io_end with unwritten extents is completed from ext4's workqueue
-+	 * anyway, so only ask the block layer to defer the others.
-+	 */
-+	if (folio_test_dropbehind(folio) &&
-+	    !(io->io_end->flag & EXT4_IO_END_UNWRITTEN))
-+		bio_set_flag(io->io_bio, BIO_COMPLETE_IN_TASK);
-+
- 	wbc_account_cgroup_owner(io->io_wbc, folio, bh->b_size);
- 	io->io_next_block++;
- }
+ 	 * Migrating the last task off the cpu, with the cpu in forced idle
+ 	 * state. Reschedule to create an accounting edge for forced idle,
+ 	 * and re-examine whether the core is still in forced idle state.
 
 
