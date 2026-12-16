@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437978;
-	b=qCB5pwk63gtlCOghlbDHxfAtWE8T2mp8udNEk4wU3bu+bi7SmrUqjClYpd58iOTQfn0c
-	 2VnQAuqPRvef4GEMYJUG8lpkXag13FCJuWJQuLW5hegs92WS9QJhk2xZ3FEXoux2EyWs8
-	 0swyv35Pv0bzaUCt0s980IABDufA398raOdpLyH8fY39EkSVZciCPUU1umq7n8g5NIDKT
-	 SvgzdKvf6wUE0BYDHLfWom0zMaCyU6uTAwuPAH2SYLrfKnVzuE1o0hE2litmUoPhVxfuq
-	 5NcW1WezpbZFxaL5EnTqZSv9ODe4ConlD7ec62RWg2jhT/PyE4+RgsQIhnFBAY1Nt+g==
+	t=1797437981;
+	b=sioTyue2IQoAlOOc7owD9Ra/LQSS+YRTlZR+ZsW6/T47uSipb8R50f1XFUR8nEkZvV9m
+	 SLcZ/r9n/l6yQtigAS8ES65n9mKCCFVMr5H4UqgT3Hl4R32wjYS9UBzKrI8kwewMnrLCA
+	 6oiK1sSd+1+BUxW+rydisJrgowpGdM/9QPZN9yFNimsipmb5OVi9x+ksupQ9sP0Dqbhyo
+	 Xw+IgnNEigjpGAfRjEjBxb45Mdm8wblFLfz8fRg8g/JflOQMWi2PUA9gTbkeRILHWeGZC
+	 Hf8tfEx9PVwmBvEKrnCd3b5YFXtZGbyeE2DY/Q/QHcxoqgZpE6/2We+9PW482abNyYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437981;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QK9QXcdpTSQKaKzH2GIGLyvuyQYbXCSdcuiW4OubuW4=;
-	b=HB30JqlDN6RIKdgNjagroYzXn7RO7Qkx71+M4IqIJbl+u+ZeKBPYf+9jP9/RyisMCSQn
-	 ZszA8F2bPMvLvxObH7pXMfxaNK8ue8oa18eve70u190DnPLo11GEidHLGnKaLXKvSMrbt
-	 f1VTJfEfAB1o+A2sNQH+D2y2cbbsaxn/6TxAyuH3nUQkL1k3LqDrZaGlXUWf/uyrqRIGn
-	 A8PTu9/7U3mzmVMmOX5lWXkLXuD5uCKMgEbyEyFEM7jSH2gfcC6kRTEJLsw74D6KAWKwy
-	 ywMIAkEIOtK/Ya0mIaG2ksUWAls9tSZMJydbjZL/p5W3r6vbfXDNa3/nf0akbNtc2MA==
+	bh=MR0z7SCwLDnutWjsIYZ1lXonKKs7WG2/jCiwm+GL56Q=;
+	b=mUOoLG58R0kHw6OGyJCqJeOeCkoU0htKgtogg1PvMpow0gsam7g074kqprV7WYz4khYI
+	 qzAwY5/nBOnGZuWlg91bMN6tngrJ35lu8XQto0jCFXkA36IxhMBWyNGcg7ugxAOOPuKBD
+	 2RjMfNuAqbHwtYkLeO8wqULvaBBNQZonF/kJcPol+0IKuVL+A2MklrjDG5uR0D+qU9/jE
+	 wwamPNR23UEXSjsIB7KVfOrOBD3qwNe7RfNYma1oPO6W3on2a7/wSDcMP46Nur3OLRKq6
+	 UQrBdF0zr2njG+HrEFxlqURfIJAHmkW1ASkut8ncIQfD98vDu1HVXBKO0v+oTm/ZKyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05SoM3a3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fADSnliU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E0B606A31D;
-	Wed, 16 Dec 2026 16:19:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A279606A31D;
+	Wed, 16 Dec 2026 16:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=05SoM3a3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF4121F01562;
-	Wed, 16 Dec 2026 16:19:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fADSnliU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CEEE1F00936;
+	Wed, 16 Dec 2026 16:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437978;
-	bh=QK9QXcdpTSQKaKzH2GIGLyvuyQYbXCSdcuiW4OubuW4=;
+	s=korg; t=1797437981;
+	bh=MR0z7SCwLDnutWjsIYZ1lXonKKs7WG2/jCiwm+GL56Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=05SoM3a3zlaKN3pazenGTm6LUZ7QuLqwm2bLS7hhROHr4T9kOYNAOgzPxHYlwQXST
-	 hxhMTFnrXLrCQ8qPq9bYdqGkHogvwvxsSROKZ9jfIPFPErrUjcMkFE5w0Mad0q5d4Q
-	 PavMhirDZvIM/8r2SJR1e2Z13lxRZRHkpBJN7wOk=
+	b=fADSnliUyaQGyUBaMBoopTYaIKkwwtqtVd02ioyFaseMu1C+xmlZVpiRqvtsGypkj
+	 Bd24fhRyLezSDjW4gp6GYsywnRR6BO7+FWF5ubBa2Rhg4+fmL6sC4qyUl7ferVhxcY
+	 kEBA+dcVKBmPqdrULJUxrXC8sE8FmQIJP73IyrTs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	kernel test robot <lkp@intel.com>,
-	Vincent Donnefort <vdonnefort@google.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Francesco Valla <francesco@valla.it>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 177/986] tracing: Mark TRACE_SYSTEM_STRING as __maybe_unused
-Date: Wed, 16 Dec 2026 15:40:36 +0100
-Message-ID: <20261216145333.763809951@linuxfoundation.org>
+Subject: [PATCH 6.18 178/986] spi: virtio: fix DMA alignment
+Date: Wed, 16 Dec 2026 15:40:37 +0100
+Message-ID: <20261216145333.787201831@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,43 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Vincent Donnefort <vdonnefort@google.com>
+From: Francesco Valla <francesco@valla.it>
 
-[ Upstream commit a7d4471f85bf2a01dc6f1c21c6eef79014b7c75d ]
+[ Upstream commit d59338d3f934033afa4c1ef9c28041eedae7aceb ]
 
-TRACE_MAKE_SYSTEM_STR() defines TRACE_SYSTEM_STRING[] whenever
-<trace/define_trace.h> includes <trace/trace_events.h>, but only
-DECLARE_EVENT_CLASS(), TRACE_DEFINE_ENUM(), and TRACE_DEFINE_SIZEOF()
-reference it. Headers with only DECLARE_TRACE() leave it unreferenced
-and trigger "defined but not used". Mark TRACE_SYSTEM_STRING[]
-__maybe_unused.
+The 'result' field is used for DMA_FROM_DEVICE operations but can share
+a cacheline with its neighbors, which are instead written by the CPU.
+On non-cache-coherent platforms where ARCH_DMA_MINALIGN is larger than
+L1_CACHE_BYTES (e.g.: arm64, where they respectively are 128 and 64),
+this can lead to data corruption on 'completion'.
 
-Link: https://patch.msgid.link/20261210180542.276431-3-vdonnefort@google.com
-Fixes: acd388fd3af3 ("tracing: Give system name a pointer")
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/oe-kbuild-all/20261209140231.8CZpEHiw-lkp@intel.com/
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Ensure 'result' is placed in his own cacheline. The ____cacheline_aligned
+marker on 'transfer_head', which is only used for DMA_TO_DEVICE
+operations, can now safely be dropped.
+
+Fixes: f98cabe3f6cf ("SPI: Add virtio SPI driver")
+Signed-off-by: Francesco Valla <francesco@valla.it>
+Link: https://patch.msgid.link/20261211-spi-virtio-dma-fix-v1-1-37aa264e6a1c@valla.it
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/trace/stages/init.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/spi/spi-virtio.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/include/trace/stages/init.h b/include/trace/stages/init.h
-index 000bcfc8dd2e7..13176d7c19544 100644
---- a/include/trace/stages/init.h
-+++ b/include/trace/stages/init.h
-@@ -4,8 +4,8 @@
+diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
+index acf9039839547..6aca31c7c5aad 100644
+--- a/drivers/spi/spi-virtio.c
++++ b/drivers/spi/spi-virtio.c
+@@ -6,6 +6,7 @@
+  */
  
- #define TRACE_SYSTEM_STRING __app(TRACE_SYSTEM_VAR,__trace_system_name)
+ #include <linux/completion.h>
++#include <linux/dma-mapping.h>
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/module.h>
+@@ -22,8 +23,11 @@ struct virtio_spi_req {
+ 	struct completion completion;
+ 	const u8 *tx_buf;
+ 	u8 *rx_buf;
+-	struct spi_transfer_head transfer_head	____cacheline_aligned;
++	struct spi_transfer_head transfer_head;
++
++	__dma_from_device_group_begin();
+ 	struct spi_transfer_result result;
++	__dma_from_device_group_end();
+ };
  
--#define TRACE_MAKE_SYSTEM_STR()				\
--	static const char TRACE_SYSTEM_STRING[] =	\
-+#define TRACE_MAKE_SYSTEM_STR()					\
-+	static const char __maybe_unused TRACE_SYSTEM_STRING[] = \
- 		__stringify(TRACE_SYSTEM)
- 
- TRACE_MAKE_SYSTEM_STR();
+ struct virtio_spi_priv {
 -- 
 2.53.0
 
