@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442500;
-	b=xxNAWGAeJ4UMDPGvmxwlwjHSk0fQ8rq/RgX8Ia4UUcQM0+q1tiEUkz78wZnpW1cfFrgx
-	 pyqMLOHqZsKiBRL3u/vAaB4WlOXtN2NL1Ha25wScpLVoIT818YLx1PDWxuQW4xdHylV6g
-	 7OFWsb1ejV+v/EuyZu4sFvTfPhZHXgvJDXj4dgRs+H3hW83tKrATfN2wCN4OFz3BjOi/q
-	 ffHwg/V+5ALz/Ram7hVi/0/zuvY2nGbybCSpgo6gdZnDda7CW9mraaFf+cc7dzGwyFyZq
-	 9NT5GaLc/tfZ2UyRREld4D7hMpTGoMjUAlE++xqi2b+lWh1v6CU7gJ/ZD7KVtdmoCIQ==
+	t=1797442502;
+	b=Ed2siVnH/Sf4c/vhmVFCm5Y8Xj+uXBOW9mmJLi7e9oZiEn7WBN6prgRiaX8MfZwlA5oa
+	 Gp+/25FI+b7jiN/MGzjGLfHZQuVOD99KwPLF5GedgdSftqueyt2nWYNpqXla70cZTTvKk
+	 P+ck6ToiQrL8eMD0uC+Pz8k2rytiChnV9JqL0D7UIuF7X540T6YfEiJHR67mFSEWKnZhV
+	 sTkrsfqy7ge2B1V6Wi7brYKZ7m2M/QHpqsGiu+VX5Qmiu+Q2wWkzIqcpXnrzdPyiPXp9J
+	 k7NIdQTAbZGwdCAYy/zoRdIuNkD5MWkovIFVGBhxAx3IT6QH7EwgSCQgF7xaUic31iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442500;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7LSYo8ih3B1oU4oWlCpjvIxp3C2V+WJRKhA3ND1mACg=;
-	b=a9mM0fjnfgGRWJ5khwaGcJQlGxplthZD5hRle3HJpFRF+Q3uUkLu+JW3qOsDCQctHpP8
-	 qIKn4jtceME2O8HxZFJc7YZ148/jgSaKAPIhn/HNUtG7AcLdi3lg/CypiIQvA4t0qvVP4
-	 vFXFugSTnkvd10p/VxlTZvFlpjxrRH5hdr+v9PI4Wp7Mkk2xGLI0jCS481XUk68vljRcU
-	 VCxNQSDJKIHxU1ttdX1IItGapn3Rc2vom63OzFYj9Oh/wU6v73C9v5FOFoEWgdt12mWNS
-	 o3yTjOhvEmhyusDWrX74LoHqX2YRqZB6Sp6gBYKnf6M2SKG4f2S3D6JKfU8yTtl9utw==
+	bh=QRgrq13T0jFq1m7lzLM92ctC6D15vi3hr6sdXaDvRTI=;
+	b=2MuH44HQON3kJZ/K39Iw6cmDOrjJLan7jMblS5AE6X04HdjpTauzCeOx1SDKej0yFX2P
+	 A1vNVM7NdTUHoCV91LIzMIDhnod1jS4SqYMG13rO8VdM0Dsh5uusZq/Epy6x2/VkGFC+c
+	 Nh/4NB9r1BkPDoKN7d3QzHahIr4RN9AIVlACuKeFawlxPBqvwxEv83l6kJE5geQAhm4tq
+	 hQ3fppwkApsSFLxNlrlgMYtMvN7a5eC7nKXEIki8+Eh8uOako628r9LuFVudSpi4MRgrY
+	 jLACfVDdtgDrYYThhbqAuJWG9lVnBwOZKk1cLI1cD4ta2P0nvHLqHLhQpU1ua7Gnx8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gswat2Jn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JJP+bAiM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E209C606A31D;
-	Wed, 16 Dec 2026 17:34:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D3E3606A31D;
+	Wed, 16 Dec 2026 17:35:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gswat2Jn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42F051F00936;
-	Wed, 16 Dec 2026 17:34:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JJP+bAiM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 226071F00936;
+	Wed, 16 Dec 2026 17:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442499;
-	bh=7LSYo8ih3B1oU4oWlCpjvIxp3C2V+WJRKhA3ND1mACg=;
+	s=korg; t=1797442502;
+	bh=QRgrq13T0jFq1m7lzLM92ctC6D15vi3hr6sdXaDvRTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gswat2JnIWItvL826zeQdzaWSSuNPRTIoqKxe7imJ+6szxsNxFUlXoBCmlmVOnFeW
-	 +jxcFe/mwyYgd3JFEjUgDNkMEG5Fz0IJA89kZd/MlBYlpvQEEV63XuY9Fc5+5URcig
-	 3qIKMHj3x6MvSvDeFt5e7UPvF90iFVfvDB/Ee6tk=
+	b=JJP+bAiMfC01bRbXOyKhojr3lCZF21fwnuN2yONG2mrFUe17ri+nr5cthe5XQuth3
+	 kF1144xPUA7GA7IcRCMsLiO6rt0q7hCXDX7pwOpTfBCcJo+EDcd7lAmm6Rc7JUScCG
+	 pgmco6qtXkwt/UjBdMb2Bjz06F0QyMDa8UxL//qc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
-	Beau Belgrave <beaub@linux.microsoft.com>,
 	Steven Rostedt <rostedt@goodmis.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 058/631] tracing/user_events: Fail fork when event state duplication fails
-Date: Wed, 16 Dec 2026 15:43:54 +0100
-Message-ID: <20261216145255.564639541@linuxfoundation.org>
+Subject: [PATCH 6.6 059/631] tracing/probes: Zero out faulted dereferenced fields
+Date: Wed, 16 Dec 2026 15:43:55 +0100
+Message-ID: <20261216145255.591906082@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,169 +68,181 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+From: Steven Rostedt <rostedt@goodmis.org>
 
-[ Upstream commit dacbba76c2d0d057772d2c4ac5f253191aa9bf46 ]
+[ Upstream commit 23c8af89aac3feb3867c5eb47aca5b3a2dccb70e ]
 
-Registered user events are retained across fork, but duplicating their
-state for a child with a separate mm can fail. Both user_event_mm_dup() and
-user_events_fork() currently return void, so allocation failure silently
-creates a child without the inherited registration state.
+While looking at tasks global descriptor tables, I discovered the
+following anomaly:
 
-The child can consequently retain a stale copy-on-write enable word and
-miss later event enable and disable updates.
+~# echo 't:sched sched_switch prev=prev mm=(task_struct)prev->mm ppgd=(task_struct)prev->mm->pgd' > /sys/kernel/tracing/dynamic_events
 
-Return an error from user_event_mm_dup() and user_events_fork(), and
-perform the duplication in copy_process() while failure can still be
-unwound. Return -ENOMEM when the child user_event_mm or any of its enablers
-cannot be duplicated.
+The above creates a tprobe on the sched_switch tracepoint and records the
+previous task_struct pointer, it's mm_struct and the pgd the mm_struct
+points to.
 
-Add a cleanup path so successfully acquired user-events state is removed if
-a later fork operation fails. Preserve the existing CLONE_VM behavior and
-its task reference accounting.
+~# trace-cmd start -e tracepoints:sched
 
-A deterministic allocation-failure test on upstream master previously
-allowed fork() to succeed while the child missed an enablement update. With
-this change, the same fork fails with ENOMEM. The complete user_events ABI
-suite passes.
+            bash-1050    [000] d..3.    90.829478: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d30b623600 mm=0xffff88d30108c600 ppgd=0xffff88d33352b000
+          <idle>-0       [002] d..3.    90.836024: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d301870000 mm=0x0 ppgd=0x0
+     rcu_preempt-15      [002] d..3.    90.836031: sched: (__probestub_sched_switch+0x0/0x10) prev=0xffff88d3013ad100 mm=0x0 ppgd=0xffff88d33352b000
+
+The first event has is a user task that has both a valid mm_struct and a pgd.
+The second event is a kernel task where the mm_struct is NULL and so is the
+dereferenced pgd pointer.
+
+The third event is where things looked strange. The mm_struct is NULL but
+the dereferenced pgd has a value! That is: NULL->pgd produced something
+other than zero.
+
+The reason for this is that the probe_mem_read() and probe_mem_read_user()
+do not write to the destination on failure. The process_fetch_insn_bottom()
+loop does not check the return value of the dereference (as it is the last
+one), and does not update the event. That leaves the value for that failed
+field to be whatever was in the ring buffer at that time.
+
+Have both probe_mem_read() and probe_mem_read_user() set the destination to
+zero on failure to read the address.
+
+Now all pgd are zero when mm is zero.
+
+Also update the stage 2 of process_fetch_insn_bottom() to not return on
+fault but to just set the value to zero and also do not even bother
+dereferencing the address if the value is already zero. This allows the
+code to continue and fill in the zero into the memory location on the
+ring buffer.
+
+Link: https://lore.kernel.org/all/20261124092447.4dbf5233@gandalf.local.home/
 
 Cc: stable@vger.kernel.org
-Fixes: 7235759084a4 ("tracing/user_events: Use remote writes for event enablement")
-Link: https://patch.msgid.link/20261002222639.1964370-1-jeffbarnes@linux.microsoft.com
-Signed-off-by: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-Reviewed-by: Beau Belgrave <beaub@linux.microsoft.com>
+Fixes: 533059281ee59 ("tracing: probeevent: Introduce new argument fetching code")
 Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adapted the fork changes to the existing unsigned long clone_flags parameter and exit_task_namespaces() cleanup call. ]
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+[ sashal: Inlined the upstream memory and string helper checks in process_fetch_insn_bottom() using a precomputed addr variable. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/user_events.h      | 18 +++++++++---------
- kernel/fork.c                    |  8 ++++++--
- kernel/trace/trace_events_user.c |  8 +++++---
- 3 files changed, 20 insertions(+), 14 deletions(-)
+ kernel/trace/trace_probe_tmpl.h | 50 ++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 20 deletions(-)
 
-diff --git a/include/linux/user_events.h b/include/linux/user_events.h
-index 8afa8c3a09730..c42dd26f31411 100644
---- a/include/linux/user_events.h
-+++ b/include/linux/user_events.h
-@@ -27,28 +27,27 @@ struct user_event_mm {
- 	struct rcu_work		put_rwork;
- };
+diff --git a/kernel/trace/trace_probe_tmpl.h b/kernel/trace/trace_probe_tmpl.h
+index 6991ab3b9e0b9..8b80f49d840c4 100644
+--- a/kernel/trace/trace_probe_tmpl.h
++++ b/kernel/trace/trace_probe_tmpl.h
+@@ -96,7 +96,8 @@ fetch_store_symstring(unsigned long addr, void *dest, void *base)
+ 		return -ENOMEM;
  
--extern void user_event_mm_dup(struct task_struct *t,
--			      struct user_event_mm *old_mm);
-+int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm);
+ 	__dest = get_loc_data(dest, base);
+-	len = sprint_symbol(namebuf, addr);
++	/* Do not dereference NULL pointers */
++	len = addr ? sprint_symbol(namebuf, addr) : -1;
+ 	if (len < 0) {
+ 		*(u32 *)dest = make_data_loc(0, __dest - base);
+ 		return 0;
+@@ -138,41 +139,42 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 	struct fetch_insn *s3 = NULL;
+ 	int total = 0, ret = 0, i = 0;
+ 	u32 loc = 0;
+-	unsigned long lval = val;
++	unsigned long lval = val, addr;
  
- extern void user_event_mm_remove(struct task_struct *t);
+ stage2:
+ 	/* 2nd stage: dereference memory if needed */
+ 	do {
++		/* Prevent dereferencing NULL val pointer */
++		addr = val ? val + code->offset : 0;
+ 		if (code->op == FETCH_OP_DEREF) {
+ 			lval = val;
+-			ret = probe_mem_read(&val, (void *)val + code->offset,
+-					     sizeof(val));
++			if (!addr || probe_mem_read(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else if (code->op == FETCH_OP_UDEREF) {
+ 			lval = val;
+-			ret = probe_mem_read_user(&val,
+-				 (void *)val + code->offset, sizeof(val));
++			if (!addr || probe_mem_read_user(&val, (void *)addr, sizeof(val)) < 0)
++				val = 0;
+ 		} else
+ 			break;
+-		if (ret)
+-			return ret;
+ 		code++;
+ 	} while (1);
  
--static inline void user_events_fork(struct task_struct *t,
--				    unsigned long clone_flags)
-+static inline int user_events_fork(struct task_struct *t,
-+				   unsigned long clone_flags)
- {
- 	struct user_event_mm *old_mm;
- 
- 	if (!t || !current->user_event_mm)
--		return;
-+		return 0;
- 
- 	old_mm = current->user_event_mm;
- 
- 	if (clone_flags & CLONE_VM) {
- 		t->user_event_mm = old_mm;
- 		refcount_inc(&old_mm->tasks);
--		return;
-+		return 0;
- 	}
- 
--	user_event_mm_dup(t, old_mm);
-+	return user_event_mm_dup(t, old_mm);
- }
- 
- static inline void user_events_execve(struct task_struct *t)
-@@ -67,9 +66,10 @@ static inline void user_events_exit(struct task_struct *t)
- 	user_event_mm_remove(t);
- }
- #else
--static inline void user_events_fork(struct task_struct *t,
--				    unsigned long clone_flags)
-+static inline int user_events_fork(struct task_struct *t,
-+				   unsigned long clone_flags)
- {
-+	return 0;
- }
- 
- static inline void user_events_execve(struct task_struct *t)
-diff --git a/kernel/fork.c b/kernel/fork.c
-index e8ae51d7831e7..fabca6380efec 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2514,9 +2514,12 @@ __latent_entropy struct task_struct *copy_process(
- 	retval = copy_mm(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_signal;
--	retval = copy_namespaces(clone_flags, p);
-+	retval = user_events_fork(p, clone_flags);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
-+	retval = copy_namespaces(clone_flags, p);
-+	if (retval)
-+		goto bad_fork_cleanup_user_events;
- 	retval = copy_io(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_namespaces;
-@@ -2748,7 +2751,6 @@ __latent_entropy struct task_struct *copy_process(
- 
- 	trace_task_newtask(p, clone_flags);
- 	uprobe_copy_process(p, clone_flags);
--	user_events_fork(p, clone_flags);
- 
- 	copy_oom_score_adj(clone_flags, p);
- 
-@@ -2774,6 +2776,8 @@ __latent_entropy struct task_struct *copy_process(
- 		exit_io_context(p);
- bad_fork_cleanup_namespaces:
- 	exit_task_namespaces(p);
-+bad_fork_cleanup_user_events:
-+	user_events_exit(p);
- bad_fork_cleanup_mm:
- 	if (p->mm) {
- 		struct mm_struct *mm = p->mm;
-diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
-index 0251e1a26a975..2db9140077cf8 100644
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -850,7 +850,7 @@ void user_event_mm_remove(struct task_struct *t)
- 	queue_rcu_work(system_wq, &mm->put_rwork);
- }
- 
--void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
-+int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- {
- 	struct user_event_mm *mm = user_event_mm_alloc(t);
- 	struct user_event_enabler *enabler;
-@@ -859,7 +859,7 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- 	t->user_event_mm = NULL;
- 
- 	if (!mm)
--		return;
-+		return -ENOMEM;
- 
- 	rcu_read_lock();
- 
-@@ -871,10 +871,12 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- 	rcu_read_unlock();
- 
- 	user_event_mm_attach(mm, t);
--	return;
-+	return 0;
- error:
- 	rcu_read_unlock();
- 	user_event_mm_destroy(mm);
-+
-+	return -ENOMEM;
- }
- 
- static bool current_user_event_enabler_exists(unsigned long uaddr,
+ 	s3 = code;
+ stage3:
+ 	/* 3rd stage: store value to buffer */
++	addr = val ? val + code->offset : 0;
+ 	if (unlikely(!dest)) {
+ 		switch (code->op) {
+ 		case FETCH_OP_ST_STRING:
+-			ret = fetch_store_strlen(val + code->offset);
++			ret = val ? fetch_store_strlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_USTRING:
+-			ret = fetch_store_strlen_user(val + code->offset);
++			ret = val ? fetch_store_strlen_user(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		case FETCH_OP_ST_SYMSTR:
+-			ret = fetch_store_symstrlen(val + code->offset);
++			ret = val ? fetch_store_symstrlen(addr) : 0;
+ 			code++;
+ 			goto array;
+ 		default:
+@@ -185,22 +187,28 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 		fetch_store_raw(val, code, dest);
+ 		break;
+ 	case FETCH_OP_ST_MEM:
+-		probe_mem_read(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_UMEM:
+-		probe_mem_read_user(dest, (void *)val + code->offset, code->size);
++		if (!addr || probe_mem_read_user(dest, (void *)addr, code->size) < 0)
++			memset(dest, 0, code->size);
+ 		break;
+ 	case FETCH_OP_ST_STRING:
+-		loc = *(u32 *)dest;
+-		ret = fetch_store_string(val + code->offset, dest, base);
+-		break;
+ 	case FETCH_OP_ST_USTRING:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_string_user(val + code->offset, dest, base);
++		if (!addr) {
++			*(u32 *)dest = make_data_loc(0, get_loc_offs(loc));
++			ret = 0;
++		} else if (code->op == FETCH_OP_ST_STRING) {
++			ret = fetch_store_string(addr, dest, base);
++		} else {
++			ret = fetch_store_string_user(addr, dest, base);
++		}
+ 		break;
+ 	case FETCH_OP_ST_SYMSTR:
+ 		loc = *(u32 *)dest;
+-		ret = fetch_store_symstring(val + code->offset, dest, base);
++		ret = fetch_store_symstring(addr, dest, base);
+ 		break;
+ 	default:
+ 		return -EILSEQ;
+@@ -224,11 +232,13 @@ process_fetch_insn_bottom(struct fetch_insn *code, unsigned long val,
+ 			if (s3->op != FETCH_OP_ST_STRING &&
+ 			    s3->op != FETCH_OP_ST_USTRING) {
+ 				dest += s3->size;
+-				val += s3->size;
++				/* Only update a non NULL val */
++				if (val)
++					val += s3->size;
+ 				goto stage3;
+ 			}
+ 			code--;
+-			val = lval + sizeof(char *);
++			val = lval ? lval + sizeof(char *) : 0;
+ 			if (dest) {
+ 				dest += sizeof(u32);
+ 				*(u32 *)dest = update_data_loc(loc, ret);
 -- 
 2.53.0
 
