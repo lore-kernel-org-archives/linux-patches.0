@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433543;
-	b=osCUFHPf/n2oJmwPsQAAxY/WIGvPrmoMDrgrcHPaACpNJ+nyin+NtVglPU+Q8sNPHk3u
-	 X7kOvifUyybzha+O6iHT3AseAE5GsnefAm4VEKDG7n19z7B+WpTNjWoMwZ4fclGaVY+zk
-	 FuSqZo6Qbx5GXb2ADVY45Zv5XYZXZUeD917P2KHdyExPGdWeNI9ysPOn3D+tL3HNJ0Exv
-	 r473RusAiwnhkiRxDPFq9xXmzARh4pV5CfKgBqwRio88KKiGCWtvzU1y+71uOME9Y1W/2
-	 2go5Pb2MEbn69K6YYTu0eQ/AswTZPwihkAWg/6hcnnTDU7gXQ/AGaxLjuBRQoIzA8+Q==
+	t=1797433546;
+	b=WFI/D0WRC5ylqNAL/6NsWf+voNfRZywlmMLfBUPmFH78PmTTaYGq9+s7IlZe+yvYnRiV
+	 hUbXvIVdaXrih5E1b0z7KUCGG4mr9DOuEAKQ39HDrZIfnDtE3E8N4EXFB19uK22OqerNg
+	 cDR8GInRgaDpJ5LYYFBqX9hce8/k5L9L2Q1qlK7P1u7S4aw3DU9tHKSdDxnM3fWZiIJxu
+	 xMpR2MRmgvxI0SP+Iib8Usavnti0vCJbuj4+3+TfZYLux5hUCooVImS93JziIJhHoRsfU
+	 rmVgbmhAh48d/5UX2w2Tk7qUWk88YKNahLxLA0EPpwdRf2PgCBFd1dIhaqM9I1fhS2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ogpMT86Wr2FKWgxC/gHvM6CO/KXx8dtbrcJ3lr9C/cM=;
-	b=zlxM1VrPM+qHklNiFl9IEHlfAK9xJWSxEsLIzDGBtVd5aKdozZE16tmECe+/zBqUhgCy
-	 NjdYUja5hLmXfmsSu6YTWSt+dDbMOn+byd63XEYsfBv5mlgEPFTM4FjhT/a67SrnTiToX
-	 c2gw95mLQvsOWAa++wUs9zcYPWTfUvG8fR1oSUPH3k3Jq10oADzBHSGjg7LiihQ9OuFYi
-	 gXv6XBuFg18s7LundzZZS2Eb4PXDY2SihR9mPrJILFXqXLb/SyGRi4nX7pPfBtOLQ12wv
-	 jFSnfZFwmy46ldLiQTVEQ0l31viO9gS3BydHevINDDc9oa0knqrrFguHVRQhGaC7VJg==
+	bh=vndoJ9iPJn5u0/5+mc5QAb0GEoSMrtBDUwiyUNrhd4M=;
+	b=SaVTuAxr66u/F2TcBHUXfnzMUiPTH+dhMf3+Zh6CLkKQO+kW058CMzcbsT6xxPj3EBUf
+	 scLEKPrUqIVkkuc4c1VwoE2EjPkIcJFWrUEvKPUh/eMUiNmVXPUotXaibe/BzmsGtyvwX
+	 2lxyubmNxcvTuNxmbDlz4HFCTO1NFaXDDtYgDtrXBJvSm3MoAScGmqK7AiakaDDIW/o+Y
+	 rK5oRWi4YA3UBx0j6IisR8FE+NenVCdcvxZzSxxSkMlzaUNv2iNSdSEC3d5dj8cw2yP5O
+	 wmaAR0efoT1pmuCEYABxiUawaP3uXkkeecnE+1ryNElRjZI5AF6sGemqHfxVc8082cA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhUDOT39;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=spIAuaoL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BE00606A31D;
-	Wed, 16 Dec 2026 15:05:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A0C606A31D;
+	Wed, 16 Dec 2026 15:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KhUDOT39
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A11821F00936;
-	Wed, 16 Dec 2026 15:05:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=spIAuaoL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 690931F00936;
+	Wed, 16 Dec 2026 15:05:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433543;
-	bh=ogpMT86Wr2FKWgxC/gHvM6CO/KXx8dtbrcJ3lr9C/cM=;
+	s=korg; t=1797433545;
+	bh=vndoJ9iPJn5u0/5+mc5QAb0GEoSMrtBDUwiyUNrhd4M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KhUDOT39WQS5CWfa13lXKqvcLoIhSefSMhoThjfSLvuHtT3sru6CmTfocvLDhEs86
-	 7mnyR0q0rX8oWcLWIb8AjYR0Wcvkt2a/iCv2l1vwsZwV6FdAz5tB3TcRqwDoDHvAPt
-	 /vN+aPiX+GmRb1COVRck00F3m9L2pRE+zNeXN7h0=
+	b=spIAuaoLdo2d9P553JNPuokueTjVeTIaxWXLu6+zEXiV8vrYhFVCSsmWdgG+ico1T
+	 SLEPUEZSmpilyUDrlAUHXWnjSN+sCbDUvbfH0SE9icjvsbJwgwX4ABqJJ4sSgsV5ss
+	 uEMYsZ6XXDqUshZN9mYVZVGuV/+h7Yo3hGl0uBL4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Chris Mason <mason@kernel.org>,
-	Christoph Hellwig <hch@lst.de>,
-	Carlos Maiolino <cem@kernel.org>,
+	Saad Anjum <saadanjum239@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0240/1124] iomap: dont punch delalloc under a dirty EOF block
-Date: Wed, 16 Dec 2026 15:39:41 +0100
-Message-ID: <20261216145348.505236627@linuxfoundation.org>
+Subject: [PATCH 7.3 0202/1124] pinctrl: mediatek: common-v2: Fix of_iomap() error check
+Date: Wed, 16 Dec 2026 15:39:03 +0100
+Message-ID: <20261216145347.589562554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,91 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Chris Mason <mason@kernel.org>
+From: Saad Anjum <saadanjum239@gmail.com>
 
-[ Upstream commit 6fe08320c38cc1165dc9193dcd3aa5539a6f9e73 ]
+[ Upstream commit 784118478160751016b3bc437d009890fa20f3f7 ]
 
-After a failed buffered write, writeback on XFS can write in place to
-the shared block that contains EOF, and corrupt the other file that
-shares it.
+of_iomap() returns NULL on failure, never an error pointer, so the
+IS_ERR() check in mtk_build_eint() can never be true. The check was
+carried over from the previous devm_platform_ioremap_resource_byname()
+call, which does return an error pointer, when the EINT registers were
+switched to being mapped with of_iomap() to support multiple bases.
 
-After a failed buffered write, iomap_write_delalloc_release() punches
-the delalloc reservation of the write, except under dirty folios, which
-still need it. It looks for dirty folios only up to i_size, and punches
-the rest unconditionally. But XFS rounds that punch down to a block
-boundary, so the block that contains EOF loses its COW fork reservation,
-and writeback goes to the shared block:
+If mapping one of the EINT register ranges fails, for example because
+the device tree node lists more "reg-names" than "reg" entries so that
+of_address_to_resource() fails, or because ioremap() itself fails, the
+NULL pointer is stored in hw->eint->base[] and probing continues.
+mtk_eint_do_init() then calls mtk_eint_hw_init(), which writes to
+eint->base[i] + regs->dom_en, causing a NULL pointer dereference
+instead of a clean probe failure.
 
-    block size 4096, i_size 5000, reservation 4096 to 8192
-    searched for dirty folios:  4096 to 5000
-    punched unconditionally:    5000 to 8192
-    rounded to blocks by XFS:   4096 to 8192
+Check for NULL and return -ENOMEM instead. The existing error path
+already skips NULL entries when unmapping, so any ranges mapped before
+the failure are still released.
 
-The fix used here is to look for dirty folios up to the end of the block
-that contains EOF.
-
-Fixes: f43dc4dc3eff ("iomap: buffered write failure should not truncate the page cache")
-Fixes: f6f91d290c8b ("xfs: punch delalloc extents from the COW fork for COW writes")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Carlos Maiolino <cem@kernel.org>
+Fixes: 3ef9f710efcb ("pinctrl: mediatek: Add EINT support for multiple addresses")
+Signed-off-by: Saad Anjum <saadanjum239@gmail.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/iomap/buffered-io.c | 34 ++++++++++++++++++++++++++++++----
- 1 file changed, 30 insertions(+), 4 deletions(-)
+ drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index 146d2145dfb0c..dd94de34243b8 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -1492,9 +1492,34 @@ static void iomap_write_delalloc_scan(struct inode *inode,
-  * mapping_seek_hole_data() will return it, and we will skip the punch because
-  * the folio is dirty. THis is incorrect - we always need to punch out delalloc
-  * beyond EOF in this case as writeback will never write back and covert that
-- * delalloc block beyond EOF. Hence we limit the cached data scan range to EOF,
-- * resulting in always punching out the range from the EOF to the end of the
-- * range the iomap spans.
-+ * delalloc block beyond EOF. Hence we limit the cached data scan range, and
-+ * always punch out the range from the end of the scan to the end of the range
-+ * the iomap spans.
-+ *
-+ * The scan cannot simply end at EOF, because EOF is a byte offset and a
-+ * delalloc reservation covers whole blocks. If EOF lies inside a block, it
-+ * splits that block in two:
-+ *
-+ *	[block start, EOF)	File data. If it is dirty it will be written
-+ *				back, so the block must keep its delalloc
-+ *				backing.
-+ *	[EOF, block end)	Beyond EOF. By the rule above, this would always
-+ *				be punched out.
-+ *
-+ * Both parts share one reservation, and it cannot be split: a punch of a part
-+ * of a block takes away the reservation for the whole block. If the scan ended
-+ * at EOF, we would skip the punch for the first part because it is dirty, and
-+ * then punch the second part, which takes the reservation away from under the
-+ * dirty data in the first part. On XFS, writeback that has lost a COW fork
-+ * reservation like this writes in place, over a block that is shared with
-+ * another file.
-+ *
-+ * Hence we treat the EOF block as a whole, and let the cached data over it
-+ * decide: the scan range is rounded up to the end of the block that EOF lies
-+ * in. If the data over the EOF block is dirty, the scan moves the punch start
-+ * past the block. If it is clean, the block is punched like any other block in
-+ * the range. Only blocks that start at or beyond EOF are punched
-+ * unconditionally. If EOF is block aligned, the round up changes nothing.
-  *
-  * Intervals are of the form [start_byte, end_byte) (i.e. open ended) because it
-  * matches the intervals returned by mapping_seek_hole_data(). i.e. SEEK_DATA
-@@ -1508,7 +1533,8 @@ void iomap_write_delalloc_release(struct inode *inode, loff_t start_byte,
- 		iomap_punch_t punch)
- {
- 	loff_t punch_start_byte = start_byte;
--	loff_t scan_end_byte = min(i_size_read(inode), end_byte);
-+	loff_t scan_end_byte = min_t(u64, end_byte,
-+			round_up((u64)i_size_read(inode), i_blocksize(inode)));
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+index faa6dbf0f6356..bf9d20b592133 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+@@ -398,8 +398,8 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
  
- 	/*
- 	 * The caller must hold invalidate_lock to avoid races with page faults
+ 	for (i = hw->soc->nbase_names, j = 0; i < count_reg_names; i++, j++) {
+ 		hw->eint->base[j] = of_iomap(np, i);
+-		if (IS_ERR(hw->eint->base[j])) {
+-			ret = PTR_ERR(hw->eint->base[j]);
++		if (!hw->eint->base[j]) {
++			ret = -ENOMEM;
+ 			goto err_free_eint;
+ 		}
+ 	}
 -- 
 2.53.0
 
