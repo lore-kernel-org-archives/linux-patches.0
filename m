@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445549;
-	b=WHTi0O3loV/OgitwuRAlFCKFmJBWa5NKlSzNC2fggAoIW4kFwE4JbmPq4IopbAOGKDRi
-	 P2vXvNUi4kHBuzN/nOLF1I9sdBLxaiCDSoYzVqYNKb0tdsnckd8gV0GhHUs/q9tcjnGsP
-	 7fZ8CxKEEg8aBGVfwKbGD1nEE1EupPaaSa+0SeZSlL/taJTH3N2oeWoQrDkeSGsGSWIYK
-	 3o+qwrs76SyKx+n6miq9ltTdPo6C0s4WCB/IWZ9LAC3igYVtCkrDlQUD4xOsYX8hDSrwa
-	 itGgEs/ydlVJ0BLUH/Nf2G8xGQO0vCy5609s2lsTp7WidwYxghOFm7jYUSFWUAvSeIg==
+	t=1797445552;
+	b=gbhNQB2VD8AYZJBmd+OwuEprw/7XTlgL67nSPSFJGDwZ03ZWylQCbu/QYN+VGOlnk4ns
+	 SEspDw1P2OUCFTMhUbzYq0Y+uj2k6La17sITcZJFRhxG86lwplj5zBJSnx/cs95Q99YTc
+	 slkOZ60iNLnEMcrTdBjoz+b+HsQ/D+Kyf2Y/8Mdo2Lhu5iG1vllwbxD5utXFrr6gH44Jp
+	 FkEliZS2n/p9MJ/YpMUrC9fSUQLoA30LB54uBKJkjMVRKYDm2gPecbnpMYGSLBGCn3stV
+	 Ch/VOC8DEmMib9+C1vbW6s5BPV2jnMds00+arwZvMBp4+n7fQxvNPfNF67IfynVbCIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445552;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ua4iBQYZKrO/i7rmf3F1qMsSRijKG5prM2QkbQb85QE=;
-	b=ksYgLV46quezygjZ1TOaFpCfrChpwE1P4kjC3bXC6kQ+nUXNBNFjaiEDy+SUPsMvwj2+
-	 0N/qxSuhuAEvDQvtd67SavEvrHnstPYqc/LtkVMISEw2GbaPvHw0Lr9NrI+EOHa0T353D
-	 TV3HWp43+GGd5GrDAe2Oc+T1/NpjZKlVw2mM9qihGRNhitnRFE1nlldSqf10nojiJ6Tr7
-	 nakCHpO1CDtskmQjCEDGTVvcTDX8woPhr7ekhQ+2/72wL135U9sqcuPi3/zP1dKFrZnCY
-	 V3TOfPtKmsO9Amz/loAX3QlDE1qfGgp9ARCpXgfVJJWCSBcR4uf7YbxE/7fdVHhLwRQ==
+	bh=tSdXlzQvYOANSlQoyMWXkL1OKCL+xboWaGxxyfT73UY=;
+	b=HSoCbK/7I7n2sqYOH2l6slVcUDDiMK03p9WfqAb4Pyuy4dAylgWZ4rQYAvzqTFED1CXT
+	 UkrVC4bOTlvjfKurrIzeBCpABrd+OpGeayzbNia+/tvkr/MwjUkRj3eH4PfgzFTvuLgSA
+	 WY/OyD0UUly9EK444mLDxMami+uG14LEVgwarvdR7idyE3AEfNTeKJ02Isn9Oi+IE5f66
+	 kqWT8rlKXvFEzMgaRcWs6UHneqoy9pzwGtdUR7hahiehHUj56Z1aLUEIk/ySLBseH0bs3
+	 OMUtdD4+jwkIWxDl7ComrhC39YCX1rQT/SWxo/80QNbDRQOLAcasFYe0NZgWDIcPpvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPNvf4pC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE0RevHY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF2D606A320;
-	Wed, 16 Dec 2026 18:25:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114AF606A31D;
+	Wed, 16 Dec 2026 18:25:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPNvf4pC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC751F00936;
-	Wed, 16 Dec 2026 18:25:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE0RevHY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B781F00936;
+	Wed, 16 Dec 2026 18:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445549;
-	bh=ua4iBQYZKrO/i7rmf3F1qMsSRijKG5prM2QkbQb85QE=;
+	s=korg; t=1797445551;
+	bh=tSdXlzQvYOANSlQoyMWXkL1OKCL+xboWaGxxyfT73UY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yPNvf4pC1eaCUKcQ/19rdaBLYEj1Lh2uLo/ccTN95VSVpsAj6pntlbikxDxUA3voX
-	 gxVf6IRO6U5A75hDE1aAft1yBUl2vBVNwAr1fv83yons2TKyc5Dz1e5o97tJmSWjav
-	 GX82x9qveuiRUi1W7/PNAhygDuPpryx6LsNKX5Hk=
+	b=UE0RevHYfq+/8E8Y5UfRMjui31qvw8OUUZhC/irJHVULtef9qktoJ1BhdWbKsnJbr
+	 napoib+X1ISszFNm+BRGqzbnjwqfCQhr2HvZkYUFeBSpXDJ9PyTm3Dxp95vajngU6a
+	 zSbiKbpbizp3u8ho+aoO9HQU++5bVdUoGxO2sSyo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
-	Linus Walleij <linusw@kernel.org>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 501/540] mmc: mmci: do not count a data CRC error as a complete transfer
-Date: Wed, 16 Dec 2026 15:52:38 +0100
-Message-ID: <20261216145300.051603320@linuxfoundation.org>
+Subject: [PATCH 6.1 502/540] mmc: sdio: Set acpi_device.power.flags.ignore_parent flag on sdio_func companion
+Date: Wed, 16 Dec 2026 15:52:39 +0100
+Message-ID: <20261216145300.076900610@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,43 +68,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mateusz Nowicki <mateusz.nowicki@posteo.net>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-commit f904000c6cd503a7c81c6424dd6bbcccc4043bee upstream.
+commit dfbdcb06fcece552909e9f24e1827ddefad627fe upstream.
 
-With datacnt_useless (STM32 variants) success is 0 on a data error and
-a CRC error subtracts one from it. bytes_xfered becomes 0xfffffe00 and
-mmc_blk completes the whole request as successful, although the
-controller stopped at the failing block. Reads return stale data and
-writes are lost without any error.
+Many MMC host drivers call pm_suspend_ignore_children() which allows
+to keep MMC cards and SDIO-functions on while the host is suspended.
 
-Tested on the STM32MP257F-DK eMMC in HS200 with a forced bad tuning:
-without this change 5 of 14 reads returned zeros, with it all 10 reads
-were correct.
+For SDIO functions which are in the ACPI power-domain this causes a race
+where the host may end up runtime-suspended before the driver for a SDIO
+function loads and probes it. When the probe() loses this race this causes
+the pm_runtime_get_sync() in sdio_bus_probe() to fail in the ACPI pm-domain
+code with e.g. the following error:
 
-Fixes: b79220b3e0af ("mmc: mmci: add variant property to not read datacnt")
+ ACPI: \_SB_.SDHB.WLAN: Cannot transition to D0 for parent in D3hot
+
+Busses using pm_suspend_ignore_children() for their children should set
+acpi_device.power.flags.ignore_parent on the ACPI companion device of
+their children to avoid this.
+
+This is safe to do because drivers for sdio_func devices should always
+call sdio_claim_host() before doing any IO and that runtime-resumes
+the host.
+
+Add the missing setting of the acpi_device.power.flags.ignore_parent flag
+to fix probing of SDIO functions sometimes failing on ACPI systems with
+the error mentioned above.
+
+This brings the SDIO func handling in line with the SPI and I2C handling
+of ACPI fwnodes which both also call pm_suspend_ignore_children().
+
+Also add a sdio_acpi_clear_handle() function to undo this, since the ACPI
+companion device will stay around after removing the sdio_func device.
+This re-does the ACPI handle lookup because acpi_device_notify_remove()
+runs on some device_add() errors and from device_del() clearing func->dev's
+fwnode pointer.
+
+Fixes: eed222aca8d0 ("mmc: sdio: bind acpi with sdio function device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
+Closes: https://github.com/MocLG/rtw/issues/2/
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/mmci.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/mmc/core/sdio_bus.c |   24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -1310,8 +1310,9 @@ mmci_data_irq(struct mmci_host *host, st
- 		dev_dbg(mmc_dev(host->mmc), "MCI ERROR IRQ, status 0x%08x at 0x%08x\n",
- 			status_err, success);
- 		if (status_err & MCI_DATACRCFAIL) {
--			/* Last block was not successful */
--			success -= 1;
-+			/* Last block was not successful, nothing counted when DATACNT is useless */
-+			if (success)
-+				success -= 1;
- 			data->error = -EILSEQ;
- 		} else if (status_err & MCI_DATATIMEOUT) {
- 			data->error = -ETIMEDOUT;
+--- a/drivers/mmc/core/sdio_bus.c
++++ b/drivers/mmc/core/sdio_bus.c
+@@ -348,11 +348,32 @@ static void sdio_acpi_set_handle(struct
+ {
+ 	struct mmc_host *host = func->card->host;
+ 	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
+ 
+-	acpi_preset_companion(&func->dev, ACPI_COMPANION(host->parent), addr);
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev) {
++		adev->power.flags.ignore_parent = true;
++		ACPI_COMPANION_SET(&func->dev, adev);
++	}
++}
++
++static void sdio_acpi_clear_handle(struct sdio_func *func)
++{
++	struct mmc_host *host = func->card->host;
++	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
++
++	/*
++	 * Re-lookup adev because acpi_device_notify_remove() runs first and
++	 * clears the fwnode pointer of func->dev.
++	 */
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev)
++		adev->power.flags.ignore_parent = false;
+ }
+ #else
+ static inline void sdio_acpi_set_handle(struct sdio_func *func) {}
++static inline void sdio_acpi_clear_handle(struct sdio_func *func) {}
+ #endif
+ 
+ static void sdio_set_of_node(struct sdio_func *func)
+@@ -392,6 +413,7 @@ void sdio_remove_func(struct sdio_func *
+ 	if (sdio_func_present(func))
+ 		device_del(&func->dev);
+ 
++	sdio_acpi_clear_handle(func);
+ 	of_node_put(func->dev.of_node);
+ 	put_device(&func->dev);
+ }
 
 
