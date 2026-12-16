@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443375;
-	b=VDi37nOVayNqOwG6IImm1FkXIble7UfUsuQXW4f9s9tEIcrrDBQPbFLGDXXggjfrjDr4
-	 hD8HTuXDnozURkJlYofXWEUi9v8xB9hi4eSvNjDjGT/W0FbwEmGlnzAiH9TbHkuF5LuZL
-	 Z8CaD6DNK4VKdgChdzIGGkeI4bAGYf+B9+oq0z1fxQwxJE5ONfMKcMqFLYnmOdMED+gj2
-	 YV3nfNG2VLjZBgu0kXBZqay+HKdV9Ob/sPbryXkB6CN1ho+4cU9bu7TMSAAGqC5ON4vMd
-	 tUEihSGc/9LAe/8v/u3yBoAYE4FOilFCajUkQYtknLpK1taGsBiInZ+yYk9APfXLjVw==
+	t=1797443377;
+	b=VrO4ay4Wh8tc/+MucwXKpbEBwPq5KLc0YzISTnbNr6RJsd6N6ojfl4oPU925mmT5UtAN
+	 HSP+EZf7Nk8LRxWGBHxGJj62vzH1vKHaNneo4SlwipqAHZF+6lFuI0/7gKFDbkOXEGcg4
+	 NY+j1VIa/1o7KXKTSeWbFut1QnddmKAkebxB8ZkywoqJ8Ly+vBR+IguSgDYQphV4mbjdB
+	 Du2khp7rJsgbfleAFweYaTmb425SI3uhL1Ndf8s6aL47H+io0Ki96IVwEqVwL8AF05p6i
+	 6sCbgnc71r2IfOpf7ELIyoSQqUxZocg0dSqtaPq6s69EuYambgivvtylMBlGQqbv3iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443377;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2kPiuZwJtirGSEzW4LhySWT5hYGp7Y/bfU7rznnE2tA=;
-	b=qcKiE7JbQX2sr3X2qWY8YeU4GnL42kU/HIgqkujnukByqHUBKkD226ofsRXuhNb0hA65
-	 VWZQAD8mRMVu3HpaVwYfsOg43XLNRBzY9V7V6zk5SfvD1dQAEYddCM4PlnvPzkPmfvtcg
-	 cpeAbWX+7oCYeD7DxomtjkouB5Zph82FUBKvo9GGYXBXt3iz9tZKp4a//r3OUNWowpdBm
-	 Vh8Drfy1EjpHejnrCs1+Jv//4L2OkBcSR5+QHnti6VB6lr0Zgw731bXf/zvmZk9jxLQVu
-	 TyR2KpHI8zQUpCTdGiCobTXl9v7MzZiTN/kayJg6UPEbrcLvbZ5vmDdCBnuktCm+akQ==
+	bh=yejXWTV0o9Zi/W37Oe6J7zZKRpzdMm8kZbh5xs1q1jE=;
+	b=QUcv9Fdawrg4frgyyTSc8bzgarhPmrHQpnpeOCScQtZ4/KU6ojw1kW+dxL2kbRwssd2y
+	 /ALawMlvrkBH5h8yDgjVO5JbqcPe0ChXQQinFffV/4O5GZhXHLp2oUtUd47fYzfMg99a/
+	 t6xNTYhFZkk8f58CKKYlmwl4GwIKyMRPVGyWjdDInG9UXUytcqhgSBzKJjyW03keFvoBV
+	 OLGDG2aQr5MNmAd1nytzoIoS0+10fEAekV1zrNbSqTUSCA4Ps47B5Ck8hO8G94zodZwvz
+	 HUaos8fCxKmIO7P6n4skAaASy6hhgfSHZKM+zrVDOw3QSeRSWQVuAOijJ3wLvlcLTGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z4iknIOr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yo6BZmRx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3068606A321;
-	Wed, 16 Dec 2026 17:49:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD6C8606A320;
+	Wed, 16 Dec 2026 17:49:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z4iknIOr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 471001F01562;
-	Wed, 16 Dec 2026 17:49:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yo6BZmRx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A581F00936;
+	Wed, 16 Dec 2026 17:49:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443374;
-	bh=2kPiuZwJtirGSEzW4LhySWT5hYGp7Y/bfU7rznnE2tA=;
+	s=korg; t=1797443377;
+	bh=yejXWTV0o9Zi/W37Oe6J7zZKRpzdMm8kZbh5xs1q1jE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z4iknIOrEgb+kO2i6kClGgnjXzC53w55eOBX5e0H4kmev0YRLrWz7WxHlwf/ljP6V
-	 HPghUE5lkoJqqqiogG6VD16w4zqM5PaY0weIQzb46fyexr5b0mC+3idy7fhDTlJafw
-	 bPKrdmgE/Va53h5HSj4Muh6tk0LPUdv6HVvJDIs8=
+	b=Yo6BZmRxGDclUmiqaQ+Qoo6ZuzbRTP5FNvkbNqATgOEnAl1nQipvtqzXpL2kdDxsZ
+	 1xR5H3dXR7xjyy8D/lniJZz37JhxV828oW+oMtpHL2FWZfHftRArV+CmWCzEdNcY5+
+	 U0dMHZ5/A4YIXYbWEroYaA9JJo7bmKzMI073TBYk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nandor Lieszkovszky <spoon3r73@googlemail.com>,
-	Aleksa Savic <savicaleksa83@gmail.com>,
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.6 324/631] hwmon: (aquacomputer_d5next) Fix collection check for Aquaero devices
-Date: Wed, 16 Dec 2026 15:48:20 +0100
-Message-ID: <20261216145302.722920802@linuxfoundation.org>
+Subject: [PATCH 6.6 325/631] hwmon: (it87) Lock the device while reading the temperature sensor type
+Date: Wed, 16 Dec 2026 15:48:21 +0100
+Message-ID: <20261216145302.747732349@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,63 +67,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guenter Roeck <linux@roeck-us.net>
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-commit 0fa2474dd3d04f31d885c2da82fa5f85ef2bd76c upstream.
+commit ba608a1c473ef0b0704b9b4ac582217f9e2299b5 upstream.
 
-Commit b7743c6dbe3a ("hwmon: (aquacomputer_d5next) Check maxcollection
-when probing AQUAERO devices") added a check rejecting devices with
-hdev->maxcollection < 2 before inspecting hdev->collection[1].type in
-aqc_probe().
+show_temp_type() calls it87_update_device() and then get_temp_type().
+it87_update_device() drops data->update_lock before it returns. Since
+commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
+AMDTSI"), get_temp_type() no longer uses the cached register values but
+reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
+the chip. These reads therefore run without update_lock and with SMBus
+access enabled, while the comment above it87_read_value() requires both.
 
-Aquacomputer Aquaero 5 (0c70:f001) exposes three HID interfaces under
-the same product ID: "keyboard/mouse" (3 collections, with
-collection[1].type == 1), "System Control" (2 collections, with
-collection[1].type == 1), and "aquaero Device", which is the sensor
-interface the driver binds to and only presents a single vendor-defined
-top-level collection (maxcollection == 1).
+it87_read_value() and it87_write_value() go through one address/data
+port pair. If a read of tempN_type races with a sysfs store that holds
+the lock, for example set_temp_type(), the address write of one side can
+land between the address and data accesses of the other. The store can
+then write its value to a different register, or the read returns the
+wrong register.
 
-Prior to that commit, probing "aquaero Device" worked because the HID
-core allocates HID_DEFAULT_NUM_COLLECTIONS (16) zero-filled entries for
-hdev->collection, so hdev->collection[1].type read as 0. Rejecting
-hdev->maxcollection < 2 causes aqc_probe() to return -ENODEV for
-"aquaero Device" and prevents the hwmon device from registering.
+Take the lock with it87_lock() around get_temp_type(), as
+set_temp_type() does. get_temp_type() uses none of the cached values, so
+also replace it87_update_device() with dev_get_drvdata(), again as
+set_temp_type() does. This avoids taking update_lock twice and an unused
+refresh of the cached registers.
 
-Guard the hdev->collection[1].type != 0 check with
-hdev->maxcollection > 1 instead of requiring at least two collections,
-keeping the array access bounds-safe while allowing single-collection
-Aquaero sensor interfaces to probe.
+The missing lock was found by a static check that turns the locking rule
+in a function's comment into a Clang context-analysis requirement on its
+callers.
 
-This commit was prepared with assistance from Gemini based on the bug
-report and proposed fix.
-
-Fixes: b7743c6dbe3a ("hwmon: (aquacomputer_d5next) Check maxcollection when probing AQUAERO devices")
+Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
 Cc: stable@vger.kernel.org
-Reported-by: Nandor Lieszkovszky <spoon3r73@googlemail.com>
-Link: https://lore.kernel.org/linux-hwmon/3b6ce200-ae89-4629-a05b-bcdc503871d3@gmail.com/
-Suggested-by: Nandor Lieszkovszky <spoon3r73@googlemail.com>
-Tested-by: Aleksa Savic <savicaleksa83@gmail.com> # Aquaero 6
-Reviewed-by: Aleksa Savic <savicaleksa83@gmail.com>
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
+Link: https://patch.msgid.link/20261204205016.1788907-1-praneethb2002@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/aquacomputer_d5next.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/hwmon/it87.c |   12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
---- a/drivers/hwmon/aquacomputer_d5next.c
-+++ b/drivers/hwmon/aquacomputer_d5next.c
-@@ -1554,9 +1554,10 @@ static int aqc_probe(struct hid_device *
- 		 *
- 		 * The difference between "aquaero Device" and the other two is in the collections
- 		 * they present. The two other devices have the type of the second element in
--		 * their respective collections set to 1, while the real device has it set to 0.
-+		 * their respective collections set to 1, while the real device either presents
-+		 * a single collection or has the type of the second element set to 0.
- 		 */
--		if (hdev->maxcollection < 2 || hdev->collection[1].type != 0) {
-+		if (hdev->maxcollection > 1 && hdev->collection[1].type != 0) {
- 			ret = -ENODEV;
- 			goto fail_and_close;
- 		}
+--- a/drivers/hwmon/it87.c
++++ b/drivers/hwmon/it87.c
+@@ -1217,12 +1217,16 @@ static ssize_t show_temp_type(struct dev
+ 			      char *buf)
+ {
+ 	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
+-	struct it87_data *data = it87_update_device(dev);
++	struct it87_data *data = dev_get_drvdata(dev);
++	int type, err;
+ 
+-	if (IS_ERR(data))
+-		return PTR_ERR(data);
++	err = it87_lock(data);
++	if (err)
++		return err;
++	type = get_temp_type(data, sensor_attr->index);
++	it87_unlock(data);
+ 
+-	return sprintf(buf, "%d\n", get_temp_type(data, sensor_attr->index));
++	return sprintf(buf, "%d\n", type);
+ }
+ 
+ static ssize_t set_temp_type(struct device *dev, struct device_attribute *attr,
 
 
