@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442994;
-	b=M3yxeJPEarjNjPEL1Lw7AOPxqP3OVsBP+xHDaegfaaQN4iN24Pfup87Ol9vlpGX1I8k+
-	 z8xcRbcC85ChSQ7P8KQXUN1zChBUR4uVLtYcY30NEZ5bjXUTprXWVyhlL5D/2v5gNVYoM
-	 DBltP2+U3aPsbYEQmvTrOwAtlpqDxy+eSo8c4q7oEOtqlV1vCF67kfmvCommTIYfhIPQE
-	 oYO7TXxWJcMlXVfKJnc/w8OcMoStbXgxvbpkHUUp8nLkoYKJqeB6FHDrqmJ7X0mnhK4Oq
-	 OYz9IdbEo3rbgtP1GTjkWFjoGIXgHThWkCyh8NI96Ah71YUORdtY/jbUZCyyp1ZdhOg==
+	t=1797442996;
+	b=cSl+KfgDD7vd/OEIPXPuAMQFI10jWDuJJy8THatJ+byMMZNUZvcZbWYqwUpqZ96cSBgq
+	 DzWtlvEUovyAq4Vc4N+8owU4vq/qzI78+9Yf6+nD8U4xfkFjxGu++1D3g0P5kn4lB9IkU
+	 NP7iVPlsNqQpT/1+nwqOEycnpZfQiaRMDfkbxVC5czAAns55KPCZoTHyWg7E8+5PuSq7n
+	 qh+BDYruzClCxMh8Atv4a16uqeVeHlYaFg5YAWtoGmUew57lNh7ZkJ+jOYJN9kJGN9FpE
+	 epHwe+jsO1XOGnwfWBRRsiNkaTINoBBJZWxJrE9m2BQpuPSViTHJ6axb46k88eAsV6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442994;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442996;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=p59/+qa/q0moBtomH1uZE6tPiG0Q7cJbo1okVVBE2Nw=;
-	b=KScCW2WUbSyXd0VaWn5mYG2BFMS7YY1LcUOvMZYoE7aDhFZaOY/71pzHVt3M0IYMUfrA
-	 wAl6NyiIYSM1q9bLZnNThdTaogNOlpTOa3U11Oy7albRGyNf6A/OoZvHEb9VAZWU3OVcy
-	 wxEdMLWYtlGlYeeLdvbWO8+AvUqeVRSKxEfxAt/6eLB8ECyO29ToX6qA/5iaQbiN2sGqu
-	 /XFQJBQs+MFhj7nPnL47MgXMX8vZKIEtI7Pdq0PEW+fYUeCmpXuaekFsYF4Rop81764kW
-	 Pfv15OhQYQOBKshZFeQu1muOLIm4ZKeXY3qW8MwugiXgXYpyaJepBf/mY07i61S6AFg==
+	bh=jvhQUAWxvs5DJdVViZEZAEJ7C3xVtx1mJskAi3HdVYU=;
+	b=NSWtDe+OhMoTbaShZ/olYO27lZhkKNXpRZtM4W6EUZZmLhvm4NeTtQt3RoXb7usqMvMZ
+	 +CPjjHgpEbMjBw+0sJXx8p6P/bHma5NaNvolj+9sGjOWCVt0bU1X+s/+OiFZ7dEIb2rJE
+	 F3Z+REvn7ELXCRlAgUFqk5RJFHluucaMR30fGek+Ebgb/bWdBNVPeR04ie8QSsPn0cuDm
+	 AhSp1roaNpXdSYA2A8e0mEwNTf8O315d1PKfxRoW4WJ65kt3seuBzILyOLtzGTp0Yg42a
+	 v6mLFryTgw73Q+PwwyAGGaF+BZ+Omr0udKyq7I0alCs/8wUl1eukLReCUmiV3LevYgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OmCHFD1v;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A2q3qojY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28285606A31D;
-	Wed, 16 Dec 2026 17:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98210606A31D;
+	Wed, 16 Dec 2026 17:43:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OmCHFD1v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38E3D1F00936;
-	Wed, 16 Dec 2026 17:43:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A2q3qojY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD2F1F00936;
+	Wed, 16 Dec 2026 17:43:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442993;
-	bh=p59/+qa/q0moBtomH1uZE6tPiG0Q7cJbo1okVVBE2Nw=;
+	s=korg; t=1797442996;
+	bh=jvhQUAWxvs5DJdVViZEZAEJ7C3xVtx1mJskAi3HdVYU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OmCHFD1v/i8bGMDEcCYEKK//6dnn23oPYcRy4N1A4KoY7ZXc/jeFiRSSX8id1LFRf
-	 wDXmBX0FFS+bivEIQrL2gKEfqfNOMBaaJrJTmHT4NZrDpdi7K65FKFQGkdJY6vjVLV
-	 sWKJaXdaxzb33HCFNe3JmnWCTN+fT29tdcGhpL2A=
+	b=A2q3qojYNFboot27XwEV/HtivdtQLAywPJ4N7RxKyqEOHfeUC8U3HJ4ANXhoSilnM
+	 FIHSGnJbsdsYLLwVa8qXB0vNNLsX4gZKmzo1oq19J55Fa6iLNRLqyKzdG5iK66gXzF
+	 Gdxo1ChePONPD5jnK8H5yWOLOUCa49NsuhbtrznA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+fbe07bcf949966f3c00f@syzkaller.appspotmail.com,
-	Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Gaurav Suman <gauravsuman007@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 233/631] ring-buffer: Do not WARN when trace_rb_cpu_prepare() fails to allocate
-Date: Wed, 16 Dec 2026 15:46:49 +0100
-Message-ID: <20261216145300.329599819@linuxfoundation.org>
+Subject: [PATCH 6.6 234/631] ASoC: codecs: wcd934x: keep MCLK enabled so init writes reach the codec
+Date: Wed, 16 Dec 2026 15:46:50 +0100
+Message-ID: <20261216145300.356392900@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,46 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
+From: Gaurav Suman <gauravsuman007@gmail.com>
 
-[ Upstream commit 63714f698ffa52563a8978636c2e05929736b608 ]
+[ Upstream commit 34430741db6b166f5bce6363c93ca6825758db63 ]
 
-Creating a tracing instance allocates the buffers of the other CPUs
-through trace_rb_cpu_prepare(), which WARNs if the allocation fails.
-But __rb_allocate_pages() bails out on purpose when si_mem_available()
-is too low or the task gets killed, so a mkdir in instances/ with a
-large trace_buf_size is enough to trigger it:
+On an LG G8x (SM8150, WCD9340 over SLIMbus) the microphones record
+digital silence on roughly half of all boots. Register dumps look
+correct because they are served from the regmap cache, but the
+writes never reached the hardware: the WCD934x digital core ignores
+register writes while its MCLK/sysclk is off.
 
-  WARNING: kernel/trace/ring_buffer.c:8094 at trace_rb_cpu_prepare+0xf1/0x100
+wcd934x_comp_init() runs with MCLK off unless the SoundWire master
+happened to probe first and enabled the clock through
+wcd934x_swrm_clock(); __wcd934x_cdc_mclk_enable(false) then leaves it
+running because the SWR clock bit is set. Probe ordering is not
+deterministic, which matches the random good and bad boots.
 
-The same failure for the current CPU, or in ring_buffer_resize(), just
-returns -ENOMEM. Use pr_warn() here instead.
+Enable MCLK before wcd934x_comp_init() and leave it enabled, which is
+what the good boots already do. With this change 8 of 8 boots had a
+working microphone (before: about 3 in 5 silent).
 
-Link: https://patch.msgid.link/20261104222558.863948-1-christian.aurichzm@gmail.com
-Fixes: b32614c03413 ("tracing/rb: Convert to hotplug state machine")
-Reported-by: syzbot+fbe07bcf949966f3c00f@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/all/6a707c4f.13bfb6d0.1ecdd5.027e.GAE@google.com/
-Signed-off-by: Christian Aurich Zanettini Martins <christian.aurichzm@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Enabling MCLK only around wcd934x_comp_init() (and disabling it
+again afterwards, as wcd934x_enable_efuse_sensing() does) was not
+enough: 2 of 4 boots were silent again, so later writes made while
+the clock is off are lost as well. An alternative would be to mark
+the cache dirty and resync whenever MCLK goes from off to on; this
+patch takes the simpler route at the cost of keeping MCLK running.
+
+The fault was found, the change written and the boot tests run with the
+help of an AI coding assistant (Claude Opus 5.5, Anthropic); I reviewed
+the change and the test results.
+
+Signed-off-by: Gaurav Suman <gauravsuman007@gmail.com>
+Fixes: a61f3b4f476e ("ASoC: wcd934x: add support to wcd9340/wcd9341 codec")
+Link: https://patch.msgid.link/20261109-wcd934x-mclk-v1-1-ab86342e7ead@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/ring_buffer.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ sound/soc/codecs/wcd934x.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index 046133424ab43..557db2473a968 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -5865,8 +5865,7 @@ int trace_rb_cpu_prepare(unsigned int cpu, struct hlist_node *node)
- 	buffer->buffers[cpu] =
- 		rb_allocate_cpu_buffer(buffer, nr_pages, cpu);
- 	if (!buffer->buffers[cpu]) {
--		WARN(1, "failed to allocate ring buffer on CPU %u\n",
--		     cpu);
-+		pr_warn("failed to allocate ring buffer on CPU %u\n", cpu);
- 		return -ENOMEM;
- 	}
- 	smp_wmb();
+diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
+index c04be088f17a2..2ad3c97f4c5b7 100644
+--- a/sound/soc/codecs/wcd934x.c
++++ b/sound/soc/codecs/wcd934x.c
+@@ -3071,6 +3071,12 @@ static int wcd934x_comp_probe(struct snd_soc_component *component)
+ 	/* Default HPH Mode to Class-H Low HiFi */
+ 	wcd->hph_mode = CLS_H_LOHIFI;
+ 
++	/*
++	 * The digital core drops register writes while MCLK is off, but the
++	 * regmap cache still records them. Keep MCLK running so the init
++	 * sequence below and later mixer/DAPM writes actually reach the codec.
++	 */
++	__wcd934x_cdc_mclk_enable(wcd, true);
+ 	wcd934x_comp_init(component);
+ 
+ 	for (i = 0; i < NUM_CODEC_DAIS; i++)
 -- 
 2.53.0
 
