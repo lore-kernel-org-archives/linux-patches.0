@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443918;
-	b=AZV0+2KyVfvfl7JeUajMdYzc05yhoVdnxBdES4XD6fRnFpCxqtAsoGh4Tu26EVNf6OIr
-	 U0MFIuLRDn2cB86uA/H3w0oxkrwOCtH6nif/73nXtwFktTYhQf/mb2cN5cY5NFZqh5HJi
-	 /xkCMUY9Jj7s1WvqLX/Q2EcDoj6N2lD4ZCJKTMAG3L6HAMzql3CgEk4cScI+RWyX3SdVf
-	 OVRykz9OXEylp7vxBSsat0AWHoCVdwa0jVcR+ltD95wFxRjkSe+b63kvVglzDCue3OoAY
-	 Inozd8rq4nLevppujm/dgLPDfDEbmTk7DzuAcaDQCRqu3GrxaOzw1TvFn9Gxz8I0mwQ==
+	t=1797443921;
+	b=2+6K3GWRMdyiF4boTTmX4wshT2Yp2W96naklf4hRnp9wuiu0yBNFN4n00GFAwVN1UIUk
+	 1WHJWFSSATBQ/tQfrN3WceXEc9DH4xwMnHmxd+KpInOk3xd8DEpbM8pRg1+ZDrb16pbVZ
+	 KdR+o80HB5p48i6rlHdyVp3W37RBCyWNOuJXgMCn4ZR9fZfgxnFOcNOVp88dZRlFY8sE8
+	 IwCPo4afbnk0TLPO5btmk9UCVn1Xgx/E0Ig8xRilXCoVCV9YOus141ofJJBXrIdEWp2Hm
+	 yZ4lwl65zGZf+bu2aoY+DHdPN6+rwjLyaauHichYktpcttaK5xZFOf1vXLsJoFyC3Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443921;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=i6MSMnI05Ltggckk+wgYSNpK5JYtXlrLeSUTfdsEiMk=;
-	b=r+4AC9XZBLoLxa/JEBnfk3B6o3LUWyDaKNrDfJWM2K/6IA0JRo3OtEklX0Sm+CnAF2JT
-	 lbXcbR1e9mTj5Pp9cIFyMjb7PDyz6OXVFKkdtCNyRqDZRacoswszcAG0y9VBzBj6Q9uMK
-	 ReBmEPFpdIixg0pW0/KehtPmunV+B8uJyvuR0N4sktvD8qy0fl0EKuAsWEAPWI26xtNYA
-	 HgIotNh62Z/sDQ+CsIUx8lfVfaWHpYtQQRHqjjFnrhiEVY/JPTrLMG/PI4Iy0JuLr9bcK
-	 BH/HomkTGC7LEyYEGPJV5KIwyTsPPsqalCfHIgk9N2qko6VKqnHlEs8LE236SBHJCWQ==
+	bh=fzXrjyuZYbipXE9QpnWOhwlSwFFKcyhfY84kvjD24HM=;
+	b=cfRLj1v/0lTOthTw0WcTVC36rwPxAQctRz4dT09ZLdaWmVwUcaRnDV6sx5PSue26GT4b
+	 JXWcgVehPdrJEFAVWuGqZnh9T44AEL/FhZZyf0NTFr8cLrYssHpvxHWUA0OoZLvF/Z3X2
+	 SIIQHwb/+nhp4aEuO8edcMR0FsoXQ1fg4tw8WJTbpIlcBWbG3pwkcSWDzO3zkINDuskeT
+	 G6Un1EboH2l/uxcDa3lMo/JZm5AKj3x8Pv49pr/4Qd638L5fJIsRdncl6TXrVLu/DFoFI
+	 eWIib3kq7x1uJ2qJIuNoa+h2JFRY1aiTPY8KwI0bI0UxDUhvf8+MAQ4VHKz5h7cO2pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nzw17Ek/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rUWtZufY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75223606A33C;
-	Wed, 16 Dec 2026 17:58:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34764606A329;
+	Wed, 16 Dec 2026 17:58:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nzw17Ek/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9D691F01562;
-	Wed, 16 Dec 2026 17:58:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rUWtZufY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88B471F00936;
+	Wed, 16 Dec 2026 17:58:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443918;
-	bh=i6MSMnI05Ltggckk+wgYSNpK5JYtXlrLeSUTfdsEiMk=;
+	s=korg; t=1797443921;
+	bh=fzXrjyuZYbipXE9QpnWOhwlSwFFKcyhfY84kvjD24HM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nzw17Ek/OheXBv5idDhrFaXEPzJLX64kHSEe5IQOUCR+uiqvnUm4uKxqTn2LwRGC7
-	 7euRytnLex9+dPavJgmlS+SfUPHQk0GDXVfmAICPte05gxkvc8R/85GH0I3g/8gXXD
-	 +irhW3qVovswG27WSJCHZ2t11ox+J0cnGlTIfM4I=
+	b=rUWtZufYGZYyLLOd7QQbDerRyNn4cNB6tS2Nz0zM+QyCS/+TQ+0DUBIbKxDLUj4kY
+	 N1U/V83Ik72u5gRitlIMksPSL1ppcd4UrSk2BhQLstOirHzIyl75g9udpPtUaVYSXF
+	 SNtwarXK5upP9Bt+bTaDUllDc/hQHHh9kIHupISc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhenwen Liang <zhenwenliang@google.com>,
+	Jann Horn <jannh@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>,
 	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.6 556/631] KEYS: trusted: Wait for RCU callbacks before module unload
-Date: Wed, 16 Dec 2026 15:52:12 +0100
-Message-ID: <20261216145308.979007752@linuxfoundation.org>
+Subject: [PATCH 6.6 557/631] KEYS: Return user session keyring on lookup
+Date: Wed, 16 Dec 2026 15:52:13 +0100
+Message-ID: <20261216145309.005418604@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,51 +68,135 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhenwen Liang <zhenwenliang@google.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit aa9e16503df947958b35b5d163d5ff28ac48c6ca upstream.
+commit 3ade1217e41d3006e87465174492b132bc044b77 upstream.
 
-trusted_update() frees the old payload with call_rcu(), and the
-callback, trusted_rcu_free(), is part of trusted.ko. cleanup_trusted()
-calls the trust source's exit callback, which unregisters the key type,
-but nothing waits for callbacks that are already queued, so the module
-can be freed while a trusted_rcu_free() callback is still pending.
+In lookup_user_key(), looking up KEY_SPEC_SESSION_KEYRING without
+KEY_LOOKUP_CREATE installs the user session keyring into the task's
+credentials when no session keyring is present.
 
-Add an rcu_barrier() after the exit callback. As for encrypted keys, no
-new callback can be queued once unregister_key_type() has returned. If
-no trust source was found, the key type was never registered and
-trusted_key_exit is NULL; the barrier is then harmless.
+Mutating credentials on a read-only lookup leaves credentials cached by
+other subsystems, such as file->f_cred, out of sync with the task.
 
-Tested in QEMU (x86_64, TCG) without a trust source, so only the
-trusted_key_exit == NULL case ran: trusted.ko loads and unloads cleanly
-with this patch (5 runs). The trusted_update() path itself was not run,
-because no TPM was available.
+Return the user session keyring directly without installing it, and check
+the resolved keyring in keyctl_session_to_parent().
 
-The problem was found, and this patch prepared, with the help of a
-formal analysis tool we are developing that uses AI assistance; I have
-reviewed the analysis and the patch.
-
-Fixes: d00a1c72f7f4 ("keys: add new trusted key-type")
-Link: https://lore.kernel.org/all/20261126023538.4160950-1-zhenwenliang@google.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/20261126200103.2806716-2-zhenwenliang@google.com
+Cc: stable@vger.kernel.org # v5.10+
+Fixes: d84f4f992cbd ("CRED: Inaugurate COW credentials")
+Suggested-by: Jann Horn <jannh@google.com>
+Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261127121433.2400766-1-jarkko@kernel.org
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/trusted-keys/trusted_core.c |    1 +
- 1 file changed, 1 insertion(+)
+ Documentation/security/keys/core.rst |    6 +++-
+ security/keys/keyctl.c               |    5 +--
+ security/keys/process_keys.c         |   44 +++++++----------------------------
+ 3 files changed, 16 insertions(+), 39 deletions(-)
 
---- a/security/keys/trusted-keys/trusted_core.c
-+++ b/security/keys/trusted-keys/trusted_core.c
-@@ -391,6 +391,7 @@ static void __exit cleanup_trusted(void)
- {
- 	if (trusted_key_exit)
- 		(*trusted_key_exit)();
-+	rcu_barrier();
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -165,8 +165,10 @@ The key service provides a number of fea
+      When a process changes its real UID, if it used to have no session key, it
+      will be subscribed to the default session key for the new UID.
+ 
+-     If a process attempts to access its session key when it doesn't have one,
+-     it will be subscribed to the default for its current UID.
++     If a process attempts to access its session keyring when it doesn't have
++     one, the default user session keyring for its current UID is returned
++     without being installed into its credentials.  If creation is requested,
++     an anonymous session keyring is installed.
+ 
+   *  Each user has two quotas against which the keys they own are tracked. One
+      limits the total number of keys and keyrings, the other limits the total
+--- a/security/keys/keyctl.c
++++ b/security/keys/keyctl.c
+@@ -1682,8 +1682,7 @@ long keyctl_session_to_parent(void)
+ 	 * there's no point */
+ 	mycred = current_cred();
+ 	pcred = __task_cred(parent);
+-	if (mycred == pcred ||
+-	    mycred->session_keyring == pcred->session_keyring) {
++	if (cred->session_keyring == pcred->session_keyring) {
+ 		ret = 0;
+ 		goto unlock;
+ 	}
+@@ -1701,7 +1700,7 @@ long keyctl_session_to_parent(void)
+ 	/* the keyrings must have the same UID */
+ 	if ((pcred->session_keyring &&
+ 	     !uid_eq(pcred->session_keyring->uid, mycred->euid)) ||
+-	    !uid_eq(mycred->session_keyring->uid, mycred->euid))
++	    !uid_eq(cred->session_keyring->uid, mycred->euid))
+ 		goto unlock;
+ 
+ 	/* cancel an already pending keyring replacement */
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -347,31 +347,6 @@ int install_session_keyring_to_cred(stru
  }
  
- late_initcall(init_trusted);
+ /*
+- * Install the given keyring as the session keyring of the current task,
+- * replacing the existing one if any.  If the given keyring is NULL, then
+- * install a new anonymous session keyring.
+- *
+- * Return: 0 on success; -errno on failure.
+- */
+-static int install_session_keyring(struct key *keyring)
+-{
+-	struct cred *new;
+-	int ret;
+-
+-	new = prepare_creds();
+-	if (!new)
+-		return -ENOMEM;
+-
+-	ret = install_session_keyring_to_cred(new, keyring);
+-	if (ret < 0) {
+-		abort_creds(new);
+-		return ret;
+-	}
+-
+-	return commit_creds(new);
+-}
+-
+-/*
+  * Handle the fsuid changing.
+  */
+ void key_fsuid_changed(struct cred *new_cred)
+@@ -664,20 +639,21 @@ try_again:
+ 
+ 	case KEY_SPEC_SESSION_KEYRING:
+ 		if (!ctx.cred->session_keyring) {
+-			/* always install a session keyring upon access if one
+-			 * doesn't exist yet */
+ 			ret = look_up_user_keyrings(NULL, &user_session);
+ 			if (ret < 0)
+ 				goto error;
+-			if (lflags & KEY_LOOKUP_CREATE)
++
++			if (lflags & KEY_LOOKUP_CREATE) {
++				key_put(user_session);
+ 				ret = join_session_keyring(NULL);
+-			else
+-				ret = install_session_keyring(user_session);
++				if (ret < 0)
++					goto error;
++				goto reget_creds;
++			}
+ 
+-			key_put(user_session);
+-			if (ret < 0)
+-				goto error;
+-			goto reget_creds;
++			key = user_session;
++			key_ref = make_key_ref(key, 1);
++			break;
+ 		} else if (test_bit(KEY_FLAG_UID_KEYRING,
+ 				    &ctx.cred->session_keyring->flags) &&
+ 			   lflags & KEY_LOOKUP_CREATE) {
 
 
