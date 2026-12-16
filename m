@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445634;
-	b=vm0ZgseEpnHzbkmReib42YfsDnic+1fI9kUo0tDwzjVFoeZbo+cqchfBShd7vNmeDUlj
-	 wA3jwLq2GFeXFDTUk5CQkjfwF+LxNDCVJcodfUpjNwElzjpO7H8MAd0O6XLD5H+DPtb3H
-	 adeHnefP9dINuXz+QqgUFYP+MsuI9J5CtJEDgAILLgqC9r7ZvCTUWaOxOte6gamhz6yIQ
-	 mEyhq0YKsE9eb5o/TD3zOnGumiSIhchqOzzolINe32gIPvqc7KjxNHYuNceMMjnCkQId1
-	 jN0J/h88aEYmwBfKBlAKVG66WWc5BSjjfG+vXAqCcSknlVzMQN4bvw11/mRiVP0dFOQ==
+	t=1797445638;
+	b=K5nH94siBYpUqXtD4Kd8DtPQ/Ms5R5sJT224DcJGsne6aIB4RH6OHSIerzWnjAk2U4Bd
+	 QW47VhJp9IxOE1iyRaS9KE5jbf/8lMpNr+Yj+lrPzOpDyo+9QLbkqLIMV5Cyu//85OZRO
+	 bXEJvstdTVu2tfsntdXBC8hNkGAf7f8Myt7Kl/NZ781W8hDY2IKl48iqw94j2t0JT3MnM
+	 9IXGoALcUgqlFPseY2zZGzeZFzJGd5AG3GvNUEyBbelCAlfwHKLh606J/BVXLLcw8OI4P
+	 wzTP0kYCaTL1w5UC361ZYRkVpJra8SBqfItQNYvkBv0kocDvdWQK2Fb8bt6CmeA0IyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445634;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TO9Die8+HVRpiVoxOsYwliZcB3qjstv82NhXFm62LL8=;
-	b=sJNPh9hKniK5ucO2FQLdKB524rogqh0geII+PhGB5U1CKEVA2SuO2yRVfg4BBsDwIRlB
-	 S9w8dIM2giDle9f7kGz1937r6kutNpmjRtbPjmnONWsKuCxomUHUmto9wdoZeAp21jVV9
-	 kAQ7smsIayQgUg47/QcGCTo+309ntg/1sQnIdRLVLsdIG42h3/T77/68j+xQNnuqWM0mc
-	 YUvTIpMq76v/sBHSp5oyWpE7tVdWJif8WzzVUMYQb2x/oTsIjDdMYpBT1SY4gD5RY5ose
-	 oFEs7NzWUaGDrCJNEVWBlW40J+aTvV00gbK3lxynm5B4Ba4euDTiBgSSm3LE67QUobQ==
+	bh=nJ5yQbMSgz1gxzmWVLnAvAJ8eJnx4ISC8IFSC2VIcxw=;
+	b=k+NPfeXyH4kjjmPXQKp40ejKapzqYxHdj79JUpvVsfaj1HUGK9jvOgr/O5ezTksUw2/I
+	 rYvMWRDUBItUUMw39TLww7xp6U6upV3oof4mt2O4UsPZ6gGJYee9L69nsvvw/Qgz+u9gb
+	 N7w1l284+BPny58pvaApvxF2BqxOY9uXQnQ6bIdxyw8FB2lWP9WBVtXeGQLjZL8BQWqVN
+	 WMdCXTe53GjxXPtj0GQrfKUoS80SGFLqF8oITt9TGaSyk/4shP3yHygvdlFOXBbqVEb2k
+	 2k/karePZy2y0fLQBM8pnIVOTvujyRFGomvpAOShy3U9nIjIhR4eb6Ezy7JDor8elfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PVwPxtES;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Pg+/CMzc";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD5D7606A320;
-	Wed, 16 Dec 2026 18:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8D0A606A320;
+	Wed, 16 Dec 2026 18:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PVwPxtES
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CC21F00936;
-	Wed, 16 Dec 2026 18:27:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Pg+/CMzc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DBE1F00936;
+	Wed, 16 Dec 2026 18:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445634;
-	bh=TO9Die8+HVRpiVoxOsYwliZcB3qjstv82NhXFm62LL8=;
+	s=korg; t=1797445637;
+	bh=nJ5yQbMSgz1gxzmWVLnAvAJ8eJnx4ISC8IFSC2VIcxw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PVwPxtESWT8nOjTTTez4izVu5h97SgwfNETUI3TrbY/bBpiooMFic/G+t+HR5SVTX
-	 QqUXOd+awCu3FZJdEk7vgAMDXpd6vGF2IeHYv4yd0BHB21XfFjLm4oWHYsZrs6Pbes
-	 AJR75FNpsEFxt+X4KV1immgBZQyelg+FyZmKLScg=
+	b=Pg+/CMzcI1Ah3dHIg2WDeb0DxXAiBNtLSCQxDooJawSIbzL7CtelbvyrTmSgsU3XP
+	 dH7QqqCVuj8pxgkmFE2JyJ3qLaW9W6w7jL/+4sptBuPbMDiliUwDc2Zy8Sz+Jdn5KD
+	 hZ7ur7gk7OmDtX+EDTGp+WfKGnigMDtQY4JcUC6E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH 6.1 529/540] misc: fastrpc: drop the DSP-response reference on channel removal
-Date: Wed, 16 Dec 2026 15:53:06 +0100
-Message-ID: <20261216145300.789224786@linuxfoundation.org>
+	Phat Dinh <phatdt1116@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>
+Subject: [PATCH 6.1 530/540] perf/core: Fix UAF from remove_on_exec with perf_event_open()
+Date: Wed, 16 Dec 2026 15:53:07 +0100
+Message-ID: <20261216145300.816207503@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,56 +68,87 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+From: Phat Dinh <phatdt1116@gmail.com>
 
-commit 5cb8f2410bee3fe47bb152d0878cfce0ed716930 upstream.
+commit 4aa81df6bb45e9cf693c86849fe90d4e3dd85bbc upstream.
 
-fastrpc_invoke_send() takes a second reference on the invoke context
-before calling rpmsg_send(), to be dropped later by whichever side
-consumes the eventual DSP response: fastrpc_rpmsg_callback() for a
-real reply, via schedule_work(&ctx->put_work).
+perf_event_open() installs the event into the target context and then
+drops the target's exec_update_lock before linking event->owner_entry
+into current->perf_event_list. This leaves a window in which the
+target can exec() while the event is live in its context but not yet
+on the owner's list.
 
-fastrpc_notify_users(), called from fastrpc_rpmsg_remove() when the
-rpmsg channel goes away (e.g. on subsystem restart), only completes
-each pending context with -EPIPE so its waiter can return - it never
-schedules the matching put. Since the channel is gone, no response
-will ever arrive to trigger it through the normal callback path
-either. Every context that was genuinely in flight (successfully
-sent, not yet answered) at the time of an SSR therefore leaks that
-second reference, and with it the context, its DMA maps, and the
-reference it holds on fl and cctx.
+If the event has attr.remove_on_exec set, perf_event_remove_on_exec()
+detaches it in that window through perf_remove_from_owner(), which
+does list_del_init(&event->owner_entry) on the not-yet-linked entry
+and clears event->owner. perf_event_open() then continues and adds
+the now ownerless event to current->perf_event_list:
 
-Schedule the same put_work that a real response would have
-triggered, exactly as fastrpc_rpmsg_callback() does. rpmsg guarantees
-.callback and .remove are mutually exclusive for a given device, so
-there is no concurrent real response that could race with this.
+  CPU 0: perf_event_open()          CPU 1: target task exec()
+  ------------------------          -------------------------
+  perf_install_in_context(event)
+  event->owner = current
+  up_read(exec_update_lock)
+                                    down_write(exec_update_lock)
+                                    perf_event_remove_on_exec()
+                                      perf_remove_from_owner(event)
+                                        list_del_init(&event->owner_entry)
+                                        event->owner = NULL
+                                    up_write(exec_update_lock)
+  list_add_tail(&event->owner_entry,
+                &current->perf_event_list)
 
-Fixes: c68cfb718c8f ("misc: fastrpc: Add support for context Invoke method")
-Cc: stable@kernel.org
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-5-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+When the event fd is closed, perf_release() sees event->owner == NULL,
+skips unlinking owner_entry and frees the event, leaving a dangling
+entry on the opener's perf_event_list. The next walk of that list,
+e.g. perf_event_exit_task() or PR_TASK_PERF_EVENTS_{EN,DIS}ABLE,
+is a use-after-free.
+
+Fix this by linking the event into current->perf_event_list before
+releasing exec_update_lock, so exec() cannot observe the event until
+it is fully published. Lock order is exec_update_lock ->
+perf_event_mutex, the same as perf_event_exit_task() called from
+exec, so no new dependency is introduced.
+
+Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
+Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261103085641.3686424-1-phatdt1116@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/misc/fastrpc.c |    7 +++++++
- 1 file changed, 7 insertions(+)
+ kernel/events/core.c |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -2214,6 +2214,13 @@ static void fastrpc_notify_users(struct
- 	list_for_each_entry(ctx, &user->pending, node) {
- 		ctx->retval = -EPIPE;
- 		complete(&ctx->work);
-+		/*
-+		 * fastrpc_invoke_send() took a second reference for the
-+		 * DSP response that will now never arrive since the
-+		 * channel is gone; schedule the matching put the same
-+		 * way a real response would via fastrpc_rpmsg_callback().
-+		 */
-+		schedule_work(&ctx->put_work);
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12797,15 +12797,22 @@ not_move_group:
+ 		perf_event_ctx_unlock(group_leader, gctx);
+ 	mutex_unlock(&ctx->mutex);
+ 
++	/*
++	 * Publish the event on the owner's list before dropping
++	 * exec_update_lock. Otherwise a concurrent exec() can run
++	 * perf_event_remove_on_exec() and clear event->owner before
++	 * owner_entry is linked, leaving an ownerless event on
++	 * current->perf_event_list that perf_release() won't unlink.
++	 */
++	mutex_lock(&current->perf_event_mutex);
++	list_add_tail(&event->owner_entry, &current->perf_event_list);
++	mutex_unlock(&current->perf_event_mutex);
++
+ 	if (task) {
+ 		up_read(&task->signal->exec_update_lock);
+ 		put_task_struct(task);
  	}
- 	spin_unlock(&user->lock);
- }
+ 
+-	mutex_lock(&current->perf_event_mutex);
+-	list_add_tail(&event->owner_entry, &current->perf_event_list);
+-	mutex_unlock(&current->perf_event_mutex);
+-
+ 	/*
+ 	 * Drop the reference on the group_event after placing the
+ 	 * new event on the sibling_list. This ensures destruction
 
 
