@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439607;
-	b=1U2C7UoyhLb9SpQDiEz7Lbx3I1HIPFl/WVtXX4doIrUKeoOntEEZbLDXemfZGrIVqIjC
-	 jG8tUrqDcMBHxzlBydJudJVAS2Ua2UYtCm2/kF6hP0ac5BupHmE7U5b/v1Jm69PDETaOS
-	 MCmYIw0JAlwUs7wfx5+i9hJvGrWvBtUWSoDCJ2+q/ekq/RBz0AHVoxbU0/T4SA0R8SZkm
-	 HAD7EpfVBtdNQhAh95DsbRRSb/EiSiYBorI6LA0BxguaMSmFoG6FNS4h7oCCIeO/RCGCN
-	 HEzm5t2X+pmX5ZqLOMq68Wt32MSSiXTT80MFFjXo0OGiVPzVRnsHEfcIrlh4mFZdTXA==
+	t=1797439610;
+	b=uMkgUJ5pLSHOyxDFFlCrAGPvGmmmPsvrY8oILyNsdMHuwM6y9o1BSjlckzeD4Y9GEIH+
+	 Nw/rrBE/sffJfGy0hYp8py4DK21SOJqqmkNaKqsCYY9uZKHFq5sTH7/n24TPn+W2w7Ay+
+	 Yu2hy5RxxkM08rwAeTQzA+tZrKCXAUCQebb2vjPVLqRvmduL3grXZE6DVgBQ81MPVlEEF
+	 BCHE0uZWsKuGJMOgSJOVVQJBumglhMmiPL8ZDO9hHoTKjqh9FYXmzL2HomMyx3Ee1B/Aw
+	 ciTPcbmwQ7kKvOvLuKj7rl6gw+zHNUedASMmSf+wqemYVQB3tKrUg5wDsycpzWcBNKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xvgCX8dBimZITCcg2jn/Si5GCJ6bZPA6z4eddZYlsQA=;
-	b=ZxkjB+Gi+HFWzrq2iDXOoK3Xz6vx+n5t7wALF26VeqjUgEnyLKLM2I6SkUhz7zEN38pd
-	 htaOLK779j6aLpoh4mHEDj7EnLje5uGVddCVbkuOVEwikLU+GBC9wPP4z+8JQcv6mzZcL
-	 1stZumPO/Xiue7zyvpy1mOtZPtZKc5Jtt8Wrckr3dGNm5AvMyqOHNzwgZPPcR/QtVgUgE
-	 cCikN3AimfJmvog19SQ1OC3eBlzVtw946wvKmP4IXbvMpLX1s5CI7ma0yrwnhtF5PW0un
-	 MXAdeA1xzTMvRg7AIgpaT0a3TkMTpVrBesI2Y3mDAGrScgiP4dYUB+yuMguhPiG05Aw==
+	bh=+AJbhDpZI0u1psaRUdpb6r8uMpr6uAfvWPAIblzdYZ4=;
+	b=e8TzY0zqN7HmkLZemrj3GoohfTmgpHe5VeK3c585UdRJPcII7J2Shp7oqWrB+G8YK0DX
+	 KfEHReH5g3ekgxhJVwgFlT196zm5l/KntaQXA4epFjOxdj9wfuWDGYGr++wCVD+KhdqIx
+	 FdenoxvqUdLgY6xoe8LVtrXsUxpPlvpyxVKapbsq982JdUJzErX5kIQP2qmfi31e/WVvs
+	 NKfm6Kvz3PQJfDq6NWhj/cxErvZfNBUtXerpmqd+4Y6Y4DIRKKYaOdFwz2ZOUCjewB5C6
+	 k1Eoz7Ub66KMEZ5Trp4rhFRRcsoL+8Ocr2ii7SFw3r0YTH11F4FpE2wetbobuU/2ZXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoyDnJki;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nruToacj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEBE606A31D;
-	Wed, 16 Dec 2026 16:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14355606A31D;
+	Wed, 16 Dec 2026 16:46:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoyDnJki
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B351F00936;
-	Wed, 16 Dec 2026 16:46:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nruToacj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6602F1F00936;
+	Wed, 16 Dec 2026 16:46:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439607;
-	bh=xvgCX8dBimZITCcg2jn/Si5GCJ6bZPA6z4eddZYlsQA=;
+	s=korg; t=1797439609;
+	bh=+AJbhDpZI0u1psaRUdpb6r8uMpr6uAfvWPAIblzdYZ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JoyDnJkifdzMlRUOwWQBtysPXmDlgQMzXVNmr7pIq7LBJTVQ+VHruNxSlyUkUB1KA
-	 wsnwiP8HBv8MIFQ+Z9SX/D8EzATvCfG9mLZ9uDPrz34gpElUJTJnEd9fHTttZgDptx
-	 VPNmnoBczOnhS87mo83xQ2uu5A88efZ6w00ilisg=
+	b=nruToacjo3QC1gzAeOCa/MF8dzOqkvEdlmkSCGsQJgFEauFHty28MyGZJgOXcq2wR
+	 XOtosITuzgEarEg7r5Wnm593YmuglqNghryeNJsVGJD0rPkMrt8LQqxThx4RxEtgEj
+	 2ZtHmTFd3mYcBIb+9iE1JA9NfwWjw3sGkDlV0P2c=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Arpith Alexander <arpith99@gmail.com>,
-	Sergey Zagursky <gvozdoder@gmail.com>,
-	Jake Steinman <j@metarealtyinc.ca>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>
-Subject: [PATCH 6.18 755/986] media: ivsc: csi: Add sensor node in bound callback
-Date: Wed, 16 Dec 2026 15:50:14 +0100
-Message-ID: <20261216145347.017484422@linuxfoundation.org>
+	Arthur Husband <artmoty@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Niklas Cassel <cassel@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 720/986] Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"
+Date: Wed, 16 Dec 2026 15:49:39 +0100
+Message-ID: <20261216145346.170448660@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,85 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Arpith Alexander <arpith99@gmail.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-commit 7260f78c05051fdcfaf337eb1ebef69ec0436c3c upstream.
+[ Upstream commit 6b28e0e7a07353544de517c2c06357260637a6df ]
 
-The IPU6 ISYS creates sub-device nodes in its bound and complete
-callbacks. A sensor behind the IVSC is bound by the IVSC's own notifier,
-after the ISYS's bound callback has already run for the IVSC, and
-mei_csi_notify_bound() doesn't create a node. Unless another device
-binds to the ISYS afterwards, the sensor's node is therefore only
-created by the ISYS's complete callback, which runs once every sensor in
-the graph is bound.
+This reverts commit 105c42566a550e2d05fc14f763216a8765ee5d0e.
 
-Commit 4fdb0342f05e ("media: ipu-bridge: Add Himax HM1092 IR sensor") added
-the HM1092 to the ipu-bridge list. The HM1092 has no driver in mainline
-yet, so it never binds and the complete callback never runs. The OV02C10
-behind the IVSC therefore never gets a sub-device node.
+The 32-bit quirk was incorrectly applied to JMicron JMicron JMB582/JMB585,
+but it turns out that the root cause was actually a problem with BIOS
+configuration of PCIe root ports, enabling a features that causes problems
+with 64-bit DMA.
 
-On a Dell XPS 13 9340, libcamera then fails with:
+This problem has now been fixed in commit 4fde44822512 ("x86/PCI: Disable
+enhanced atomics on AMD NBIO 7.7 and 7.11").
 
-'ov02c10 3-0036': Failed to open V4L2 device '': No such file or directory
-No valid pipeline for sensor 'ov02c10 3-0036', skipping
+Since the real root cause has now been fixed, we can revert this incorrect
+quirk.
 
-Register the sub-device nodes in mei_csi_notify_bound() as well, so that
-the sensor's node is created as soon as it binds. If the complete callback
-runs later, v4l2_device_register_subdev_nodes() skips sub-devices that
-already have a node.
-
-Commit 7456b40bc992 ("media: i2c: cvs: Add sensor node in bound callback")
-is the CVS equivalent of this IVSC fix.
-
-Fixes: 29006e196a56 ("media: pci: intel: ivsc: Add CSI submodule")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arpith Alexander <arpith99@gmail.com>
-Tested-by: Sergey Zagursky <gvozdoder@gmail.com>
-Reviewed-by: Jake Steinman <j@metarealtyinc.ca>
-Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
-Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Arthur Husband <artmoty@gmail.com>
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Link: https://lore.kernel.org/r/20260908190600.226485-3-mario.limonciello@amd.com
+Signed-off-by: Niklas Cassel <cassel@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/media/pci/intel/ivsc/mei_csi.c |   15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ drivers/ata/ahci.c | 14 --------------
+ 1 file changed, 14 deletions(-)
 
---- a/drivers/media/pci/intel/ivsc/mei_csi.c
-+++ b/drivers/media/pci/intel/ivsc/mei_csi.c
-@@ -30,6 +30,7 @@
- #include <media/ipu6-pci-table.h>
- #include <media/v4l2-async.h>
- #include <media/v4l2-ctrls.h>
-+#include <media/v4l2-device.h>
- #include <media/v4l2-fwnode.h>
- #include <media/v4l2-subdev.h>
+diff --git a/drivers/ata/ahci.c b/drivers/ata/ahci.c
+index 8c3d54caa5857..227acd243699f 100644
+--- a/drivers/ata/ahci.c
++++ b/drivers/ata/ahci.c
+@@ -68,7 +68,6 @@ enum board_ids {
+ 	/* board IDs for specific chipsets in alphabetical order */
+ 	board_ahci_al,
+ 	board_ahci_avn,
+-	board_ahci_jmb585,
+ 	board_ahci_mcp65,
+ 	board_ahci_mcp77,
+ 	board_ahci_mcp89,
+@@ -213,15 +212,6 @@ static const struct ata_port_info ahci_port_info[] = {
+ 		.udma_mask	= ATA_UDMA6,
+ 		.port_ops	= &ahci_avn_ops,
+ 	},
+-	/* JMicron JMB582/585: 64-bit DMA is broken, force 32-bit */
+-	[board_ahci_jmb585] = {
+-		AHCI_HFLAGS	(AHCI_HFLAG_IGN_IRQ_IF_ERR |
+-				 AHCI_HFLAG_32BIT_ONLY),
+-		.flags		= AHCI_FLAG_COMMON,
+-		.pio_mask	= ATA_PIO4,
+-		.udma_mask	= ATA_UDMA6,
+-		.port_ops	= &ahci_ops,
+-	},
+ 	[board_ahci_mcp65] = {
+ 		AHCI_HFLAGS	(AHCI_HFLAG_NO_FPDMA_AA | AHCI_HFLAG_NO_PMP |
+ 				 AHCI_HFLAG_YES_NCQ),
+@@ -449,10 +439,6 @@ static const struct pci_device_id ahci_pci_tbl[] = {
+ 	/* Elkhart Lake IDs 0x4b60 & 0x4b62 https://sata-io.org/product/8803 not tested yet */
+ 	{ PCI_VDEVICE(INTEL, 0x4b63), board_ahci_pcs_quirk }, /* Elkhart Lake AHCI */
  
-@@ -513,7 +514,7 @@ static int mei_csi_notify_bound(struct v
- 				struct v4l2_async_connection *asd)
- {
- 	struct mei_csi *csi = notifier_to_csi(notifier);
--	int pad;
-+	int pad, ret;
- 
- 	pad = media_entity_get_fwnode_pad(&subdev->entity, asd->match.fwnode,
- 					  MEDIA_PAD_FL_SOURCE);
-@@ -522,10 +523,14 @@ static int mei_csi_notify_bound(struct v
- 
- 	csi->remote = &subdev->entity.pads[pad];
- 
--	return media_create_pad_link(&subdev->entity, pad,
--				     &csi->subdev.entity, CSI_PAD_SINK,
--				     MEDIA_LNK_FL_ENABLED |
--				     MEDIA_LNK_FL_IMMUTABLE);
-+	ret = media_create_pad_link(&subdev->entity, pad,
-+				    &csi->subdev.entity, CSI_PAD_SINK,
-+				    MEDIA_LNK_FL_ENABLED |
-+				    MEDIA_LNK_FL_IMMUTABLE);
-+	if (ret)
-+		return ret;
-+
-+	return v4l2_device_register_subdev_nodes(subdev->v4l2_dev);
- }
- 
- static void mei_csi_notify_unbind(struct v4l2_async_notifier *notifier,
+-	/* JMicron JMB582/585: force 32-bit DMA (broken 64-bit implementation) */
+-	{ PCI_VDEVICE(JMICRON, 0x0582), board_ahci_jmb585 },
+-	{ PCI_VDEVICE(JMICRON, 0x0585), board_ahci_jmb585 },
+-
+ 	/* JMicron 360/1/3/5/6, match class to avoid IDE function */
+ 	{ PCI_VENDOR_ID_JMICRON, PCI_ANY_ID, PCI_ANY_ID, PCI_ANY_ID,
+ 	  PCI_CLASS_STORAGE_SATA_AHCI, 0xffffff, board_ahci_ign_iferr },
+-- 
+2.53.0
+
 
 
