@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444356;
-	b=jlyPuY6QQ2mFL1MtesAyhRnLsey8N3nE/V5T3VEpY/2Dxmyr+c9u2DK4e3N8d7CDdcPN
-	 vRPP7NYf4aEDwyFN0Fw1XcMN5ZyCOkd+zc3L0QUEqkIhHuZkAZf8B7GMlZhKl81VBubRI
-	 Oln/fJRgtUQyvEBUjKuiA7Pi76xTS/eZtnlDsPUOH6Kct9VtA1qb6pykKX/EzfA4ineRO
-	 ZgcB+pDte62ux0KzzF2Q0HOnt8VePpITbOFOu6M6WjxeJfjzgveJP+zTeCk2jXSFtYA86
-	 jZ+oKy5dt3t8OJK57GwowiaTLROnYJToI1Tf4uBE0re2Uc2r/HT133lAZ+6YoIkLKgQ==
+	t=1797444358;
+	b=vYk7pG0fcTSzySBfIEd30vk3KdPTQ6esJUDjR++0+V6eCdL0qnKBOPIHeg9EoZCFjOyF
+	 0HL5HeDfRJeo92xjb2Zaq/Shl7zwZtpkQELSTCeoJ+diaQy+3RQ5VnnVw4n9oYssx0tz0
+	 RHobS7cV2txosX/TBXtiAqAcfMnOVvK8SYwNvlpjyzxfxdxvyLBuXXF7YW6BoCbTz3I5V
+	 vXuFv4rIe02dWnkOnzdMW6ACjnPZQhaOwFNpaXdAMlqaGFKVn/rdB9SG7in1SN7ZClbkc
+	 8wPGdBSpxCZObjzxm+/DW0Hgui1JHqa0XFEkXf2iBor1pPDFFqSIZTSvg9520cmW2Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444358;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bmgnYKQNs4GCizDk+h5FAPguYGZdVcD6WblqJIBV1kM=;
-	b=hrVjcvUxBQZH85qPVGvhTfWjX0+wdalwRAhQWZnTj0D8Dn0ff/FL7UVmoM1CNcy6JrCa
-	 PcKosdgO/QR2/ByAiR8D3TJw40dV3MgGdctdQIRiCiRtG2ZCaRbJV8fbXPa7sn3QQegYT
-	 ZoNoKKMOdohoLeyUbIcAA6WeoPbqZXrf+sbNmdQzD4twll7Epm9gTDejA8ZzYADGLPQh2
-	 1s0TgMCuvkBKSjmx/fJjMPFLv1NiiK9HahkBkSQBeCPfnN4PBiLQHVq/VPghMhNVxPyI6
-	 KofQsgb39VxiZ/j2LzAU91JRz6XNUNO7gMVbKDDfd0JWN/4Os3o8tsTO/wyK0isQv0w==
+	bh=keFXFZbINXq5C8eJCQ3VCOnWYArX3pGPbfqKMlpde9c=;
+	b=UeOMb5f+d6FVGRstV73Bzivgkp/AJUohyv7WU/yKonKttwP9gsaFD5r3CFFR/AM5J3MF
+	 UVTrwCv0uOw+c27nq9GGLhyzIyyow6Bdf2O54/bl1IoJEKGESughKfHDHEb1mmnPXTmYf
+	 PMwShlw7yOdJQF4vI2alqXFc6rFzNUG86DWuu587c8103D2pyXgYhGIEzWGqn6Ro3YwZH
+	 GxnURwn+WwAO54BrC3Ot9yea1Iz2vh7pG8wY2ZBnaAIJs362lj6QHSyhSHJLOw9ZnIBMZ
+	 201p3ReVbUeMMXMqfhVenE2YvtU8HX/jL9YWZ9sWfBkEcxbYBTr7CQ2SGK8Wga9nYfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="am/vQXVd";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="i/r3YjoI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E41606A33D;
-	Wed, 16 Dec 2026 18:05:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE153606A689;
+	Wed, 16 Dec 2026 18:05:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=am/vQXVd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62B431F00936;
-	Wed, 16 Dec 2026 18:05:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i/r3YjoI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3B21F01562;
+	Wed, 16 Dec 2026 18:05:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444356;
-	bh=bmgnYKQNs4GCizDk+h5FAPguYGZdVcD6WblqJIBV1kM=;
+	s=korg; t=1797444358;
+	bh=keFXFZbINXq5C8eJCQ3VCOnWYArX3pGPbfqKMlpde9c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=am/vQXVdbDRLT7ell0rWjnu22b8T+a90CRkdkf4AN9MPjyo28kbYt8mSWSVEkSPBF
-	 M6OzkiP6PLBd06atDdwu6CVEHqdrT5chEaB0tADhqA5SLDJzzSVecjumxhHlS/92G4
-	 z0N6MEaZ8A4DAG3vOUdI34kaUKYr9h3mu1gyNb+4=
+	b=i/r3YjoIPiL7KiQSVwZGxDPgUJH3//Ds4ElGlTsEw0ktnG0nO93iOFmhars9CUAlr
+	 i2jQJ/t32ZOrDXl3WZOt40o+A58GzIDUkIZNAXWGMwy8DI2kCDE6IKNS2NkQmQ1EmB
+	 Wgi7ciSjcDvsIQ07SAUCvOxe+/s487c5CNGMq1qQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Trond Myklebust <trond.myklebust@hammerspace.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 044/540] netlink: reset skb headers before unicast and multicast filtering
-Date: Wed, 16 Dec 2026 15:45:01 +0100
-Message-ID: <20261216145247.401657194@linuxfoundation.org>
+Subject: [PATCH 6.1 045/540] NFSv4: nfs4_do_open() is incorrectly triggering state recovery
+Date: Wed, 16 Dec 2026 15:45:02 +0100
+Message-ID: <20261216145247.426412545@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,60 +67,155 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyle Zeng <kylebot@openai.com>
+From: Trond Myklebust <trond.myklebust@hammerspace.com>
 
-commit 8bf659bd54e1f00e34cf5244b1d289c506fa47c0 upstream.
+[ Upstream commit 0460253913e50a2aec911fe83090d60397f17664 ]
 
-Socket filters can use SKF_NET_OFF and SKF_LL_OFF to read relative to
-an skb's network and MAC headers. Netlink producers may reserve
-headroom without resetting those headers, allowing a receiving socket's
-filter to read data before the initialized message.
+We're seeing spurious calls to nfs4_schedule_stateid_recovery() from
+nfs4_do_open() in situations where there is no trigger coming from the
+server.
+In theory the code path being triggered is supposed to notice that state
+recovery happened while we were processing the open call result from the
+server, before the open stateid is published. However in the years since
+that code was added, we've also added the 'session draining' mechanism,
+which ensures that the state recovery will wait until all the session
+slots have been returned. In nfs4_do_open() the session slot is only
+returned on exit of the function, so we don't need the legacy mechanism.
 
-For example, IWPM HELLO replies are allocated with dev_alloc_skb(),
-which reserves NET_SKB_PAD bytes. An unprivileged NETLINK_RDMA user can
-attach a classic socket filter and disclose this headroom through the
-length of the delivered reply. The resets in netlink_dump() do not help
-because IWPM sends a separately allocated skb through netlink_unicast().
-
-Reset both headers before running the receiver's filter in unicast and
-broadcast delivery, as is already done for dump skbs. This also covers
-other netlink producers that reserve headroom without changing their
-allocation or message-building code.
-
-Fixes: b1153f29ee07 ("netlink: make socket filters work on netlink")
-Assisted-by: LLM
-Signed-off-by: Kyle Zeng <kylebot@openai.com>
-Link: https://patch.msgid.link/20261006224232.50724-1-kylebot@openai.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ adapted to 6.1.y: retain the older filter context ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Trond Myklebust <trond.myklebust@hammerspace.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netlink/af_netlink.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ fs/nfs/delegation.c |  4 ----
+ fs/nfs/nfs4_fs.h    |  1 -
+ fs/nfs/nfs4proc.c   |  7 +------
+ fs/nfs/nfs4state.c  | 12 +++++++-----
+ 4 files changed, 8 insertions(+), 16 deletions(-)
 
-diff --git a/net/netlink/af_netlink.c b/net/netlink/af_netlink.c
-index 578997a3bc3f1..1afa58e06f2cc 100644
---- a/net/netlink/af_netlink.c
-+++ b/net/netlink/af_netlink.c
-@@ -1343,6 +1343,8 @@ int netlink_unicast(struct sock *ssk, struct sk_buff *skb,
- 	if (netlink_is_kernel(sk))
- 		return netlink_unicast_kernel(sk, skb, ssk);
+diff --git a/fs/nfs/delegation.c b/fs/nfs/delegation.c
+index 64a869d40774b..fb5d184f5b826 100644
+--- a/fs/nfs/delegation.c
++++ b/fs/nfs/delegation.c
+@@ -188,7 +188,6 @@ static int nfs_delegation_claim_opens(struct inode *inode,
+ 	struct nfs_open_context *ctx;
+ 	struct nfs4_state_owner *sp;
+ 	struct nfs4_state *state;
+-	unsigned int seq;
+ 	int err;
  
-+	skb_reset_network_header(skb);
-+	skb_reset_mac_header(skb);
- 	if (sk_filter(sk, skb)) {
- 		err = skb->len;
- 		kfree_skb(skb);
-@@ -1468,6 +1470,8 @@ static void do_one_broadcast(struct sock *sk,
- 			p->delivery_failure = 1;
+ again:
+@@ -209,12 +208,9 @@ static int nfs_delegation_claim_opens(struct inode *inode,
+ 		sp = state->owner;
+ 		/* Block nfs4_proc_unlck */
+ 		mutex_lock(&sp->so_delegreturn_mutex);
+-		seq = raw_seqcount_begin(&sp->so_reclaim_seqcount);
+ 		err = nfs4_open_delegation_recall(ctx, state, stateid);
+ 		if (!err)
+ 			err = nfs_delegation_claim_locks(state, stateid);
+-		if (!err && read_seqcount_retry(&sp->so_reclaim_seqcount, seq))
+-			err = -EAGAIN;
+ 		mutex_unlock(&sp->so_delegreturn_mutex);
+ 		put_nfs_open_context(ctx);
+ 		if (err != 0)
+diff --git a/fs/nfs/nfs4_fs.h b/fs/nfs/nfs4_fs.h
+index 5a52401a60b4a..3e6bdbc0e84ef 100644
+--- a/fs/nfs/nfs4_fs.h
++++ b/fs/nfs/nfs4_fs.h
+@@ -119,7 +119,6 @@ struct nfs4_state_owner {
+ 	unsigned long	     so_flags;
+ 	struct list_head     so_states;
+ 	struct nfs_seqid_counter so_seqid;
+-	seqcount_spinlock_t  so_reclaim_seqcount;
+ 	struct mutex	     so_delegreturn_mutex;
+ };
+ 
+diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
+index 634b4002a0768..2ab185285ad65 100644
+--- a/fs/nfs/nfs4proc.c
++++ b/fs/nfs/nfs4proc.c
+@@ -3070,10 +3070,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+ 	fmode_t acc_mode = _nfs4_ctx_to_accessmode(ctx);
+ 	struct inode *dir = d_inode(opendata->dir);
+ 	unsigned long dir_verifier;
+-	unsigned int seq;
+ 	int ret;
+ 
+-	seq = raw_seqcount_begin(&sp->so_reclaim_seqcount);
+ 	dir_verifier = nfs_save_change_attribute(dir);
+ 
+ 	ret = _nfs4_proc_open(opendata, ctx);
+@@ -3127,11 +3125,8 @@ static int _nfs4_open_and_get_state(struct nfs4_opendata *opendata,
+ 	if (ret != 0)
  		goto out;
+ 
+-	if (d_inode(dentry) == state->inode) {
++	if (d_inode(dentry) == state->inode)
+ 		nfs_inode_attach_open_context(ctx);
+-		if (read_seqcount_retry(&sp->so_reclaim_seqcount, seq))
+-			nfs4_schedule_stateid_recovery(server, state);
+-	}
+ 
+ out:
+ 	if (!opendata->cancelled) {
+diff --git a/fs/nfs/nfs4state.c b/fs/nfs/nfs4state.c
+index 52903757beacc..d9ff0bf2739b3 100644
+--- a/fs/nfs/nfs4state.c
++++ b/fs/nfs/nfs4state.c
+@@ -513,7 +513,6 @@ nfs4_alloc_state_owner(struct nfs_server *server,
+ 	nfs4_init_seqid_counter(&sp->so_seqid);
+ 	atomic_set(&sp->so_count, 1);
+ 	INIT_LIST_HEAD(&sp->so_lru);
+-	seqcount_spinlock_init(&sp->so_reclaim_seqcount, &sp->so_lock);
+ 	mutex_init(&sp->so_delegreturn_mutex);
+ 	return sp;
+ }
+@@ -1693,7 +1692,6 @@ static int nfs4_reclaim_open_state(struct nfs4_state_owner *sp,
+ 	 * server that doesn't support a grace period.
+ 	 */
+ 	spin_lock(&sp->so_lock);
+-	raw_write_seqcount_begin(&sp->so_reclaim_seqcount);
+ restart:
+ 	list_for_each_entry(state, &sp->so_states, open_states) {
+ 		if (!test_and_clear_bit(ops->state_flag_bit, &state->flags))
+@@ -1761,7 +1759,6 @@ static int nfs4_reclaim_open_state(struct nfs4_state_owner *sp,
+ 		spin_lock(&sp->so_lock);
+ 		goto restart;
  	}
-+	skb_reset_network_header(p->skb2);
-+	skb_reset_mac_header(p->skb2);
- 	if (sk_filter(sk, p->skb2)) {
- 		kfree_skb(p->skb2);
- 		p->skb2 = NULL;
+-	raw_write_seqcount_end(&sp->so_reclaim_seqcount);
+ 	spin_unlock(&sp->so_lock);
+ #ifdef CONFIG_NFS_V4_2
+ 	if (found_ssc_copy_state)
+@@ -1771,7 +1768,6 @@ static int nfs4_reclaim_open_state(struct nfs4_state_owner *sp,
+ out_err:
+ 	nfs4_put_open_state(state);
+ 	spin_lock(&sp->so_lock);
+-	raw_write_seqcount_end(&sp->so_reclaim_seqcount);
+ 	spin_unlock(&sp->so_lock);
+ 	return status;
+ }
+@@ -1954,9 +1950,12 @@ static int nfs4_do_reclaim(struct nfs_client *clp, const struct nfs4_state_recov
+ 	struct nfs_server *server;
+ 	struct rb_node *pos;
+ 	LIST_HEAD(freeme);
+-	int status = 0;
+ 	int lost_locks = 0;
++	int status;
+ 
++	status = nfs4_begin_drain_session(clp);
++	if (status < 0)
++		return status;
+ restart:
+ 	rcu_read_lock();
+ 	list_for_each_entry_rcu(server, &clp->cl_superblocks, client_link) {
+@@ -2719,6 +2718,9 @@ static void nfs4_state_manager(struct nfs_client *clp)
+ 		/* Detect expired delegations... */
+ 		if (test_and_clear_bit(NFS4CLNT_DELEGATION_EXPIRED, &clp->cl_state)) {
+ 			section = "detect expired delegations";
++			status = nfs4_begin_drain_session(clp);
++			if (status < 0)
++				goto out_error;
+ 			nfs_reap_expired_delegations(clp);
+ 			continue;
+ 		}
 -- 
 2.53.0
 
