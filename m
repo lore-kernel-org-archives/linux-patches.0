@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439983;
-	b=sqwvUXzPUEArCogmV/CodyH15fsIVmXulT7SmdeReO20YgAoDOb2eeANnYcUvRMSKmqB
-	 OfFLElSRI4aEUXH30UaC4W8AD1JoYg9XY86rHm+o2X6L0pNcajQQZqZ2qmKt9LSM48/yJ
-	 G1uiRFRlT0yI2GnvCMrCgSbmcEHXx70EcA8nUN/faqSYz7sn4Pc2sJu7kqI0C3y0QLdAz
-	 t+FkGuiICy79u18nVloWc/qdBcuPKev+J5yvjr0jUejetWkIgM/+oxS1KPHc3ojK4fAj6
-	 DIQ146HUpOf68vLsxZJIgvBuYP3TFBCk0TlKIn2ikvHx4JlwHohS/EbyAguZdfTf0OQ==
+	t=1797439986;
+	b=KiK8vy3tPRlT6I0m9s7ZAv5OItKnV7L7ET38bCe/ddE0tREPFO5yz6qW591f9NDbn6Ot
+	 4BGWkpL1eaHli1EZq/FOqoqRiuQ5pkRvq64f8UBxjT6t+amnna33GEDUgSjc6V4+zs3/g
+	 KWnwwVfxBnxTgBsl9QMYd7z5d/ffAePMLLm+fMllGzZw4rsKIazpmnyZXHBsxYwIMiVje
+	 WSmVpZmAmIRzPl3LRyY+BlrbabDlP3bFq6I/HxHU0C/txe393rhjS5QKXBR/3x3uAiNHZ
+	 WAx4urqxi4DsyTkDa4Loxfn8NWyEh5gTJYfoqDrgzknjH472man75+9F8fWuNhNrj6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439986;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OF2Q23bS/U/4ttlKBc20A92QC2iJtJDiEy1Dn9hoNX4=;
-	b=PmGEEkDtbnM1tRXhsccetnOP51pI4z9ozwQvwSiung6zqyonxEPFnLDGqbQ+wnBAcRCL
-	 iaRPcBY1YiKwyb3v1rX766dCK5fCwxAhWh7E4pasklfO9eDScfkD3Z/PQs9YKB0rlWaiV
-	 bT5giG0PAfUq02rHP3Zg7xshZzlBdKiTlLEAoeHjHnBoSSk4TdJi7sEzalEySBLyLlFgH
-	 l0V/vdDCwPFh8FeFtHKkFDmliwv+j9qAEINXv1PCBuq1CLm4f43nlYHqSBGKp+8IT4P+I
-	 5F7fINaFhx4ffjxKr5dDoWZk8ZKTKqJ98DMqWXbGdTewGsHZO+ngJ60Pp/gWTmYHQ8A==
+	bh=chx5NKwN5GjJ6ixVVI5enqBOiMyXkGSr1krDJxAWh50=;
+	b=1M6B+3AjJOvOiQwh4C56bupPkSNC0tkLApK/7EhsKoK+rRvxO5ojfNynqlHcXZ7B/lCE
+	 iooWqhYzhx0+wIltzQprD6NhUoVZM83jtzwI1bnt4S3wcegBmH6kESLyXuinzVT6lParM
+	 nW8wFJwnkklquuzRJ2I/TuAPV4AjwoR75co2HJTyq5PKUa26JX4rukTG39ENWBGR4oo+z
+	 UWtSBXX1VCGgAd9o120gE5RhZ4nsn05kuisBqHXfU3r5k6o33CglrzgJ+R8/CHtqAwXNh
+	 VfzZAQzeA63dHGfrR4PhZ1vBc0qNJcQBLbAARHwfQLyeMzCkGCNpjYsd1DjpqiAq6/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z+Y+Utoe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="agR/SyWY";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DED0606A31D;
-	Wed, 16 Dec 2026 16:53:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D50606A321;
+	Wed, 16 Dec 2026 16:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z+Y+Utoe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0323A1F01565;
-	Wed, 16 Dec 2026 16:53:02 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=agR/SyWY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B78B71F01562;
+	Wed, 16 Dec 2026 16:53:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439983;
-	bh=OF2Q23bS/U/4ttlKBc20A92QC2iJtJDiEy1Dn9hoNX4=;
+	s=korg; t=1797439986;
+	bh=chx5NKwN5GjJ6ixVVI5enqBOiMyXkGSr1krDJxAWh50=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z+Y+UtoerHN8U/oVvX3x+Xxv4Fr5lRScELnOLiAIbZpj4WdNnBKZCZuQWP5VgKSKa
-	 oW9SL3xTFD8qbcxRlkKgnGKITvZ/B//S6ofvfsvZgDERxXxJYY2Bc7plAslm6ZjqVm
-	 co+ay+srFAvbmzHNkcERToMoG8NaNZ4OT8+1qGiA=
+	b=agR/SyWYjJ1PYHvKgl0AC8vNyvSNBlf7PgmbOM5tqZUl5X+2JPvvQrGX4FdWsGxht
+	 p4SPvBRvyzjUzC5XDcbZux0oSto07Uj1+goGvEHvFbfGowaZ7aZ7RRDee6CktNcjCR
+	 uB8e0ukP6Gxg9WjD5zRcUvBZs3Z0a7cqWYKmTeNc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jordan Rhee <jordanrhee@google.com>,
-	Praveen Kaligineedi <pkaligineedi@google.com>,
-	Ankit Garg <nktgrg@google.com>,
-	Joshua Washington <joshwash@google.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 892/986] gve: fix checksum state and gso_segs of HW-GRO packets
-Date: Wed, 16 Dec 2026 15:52:31 +0100
-Message-ID: <20261216145350.340172555@linuxfoundation.org>
+Subject: [PATCH 6.18 893/986] Bluetooth: hci_qca: Dont use the serdev port after a failed reopen
+Date: Wed, 16 Dec 2026 15:52:32 +0100
+Message-ID: <20261216145350.366184108@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -72,195 +69,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ankit Garg <nktgrg@google.com>
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 
-[ Upstream commit bda3c8381653343f1b94d26853f531f30b3ddfc9 ]
+[ Upstream commit 45e28b01e4d06282d03f08888f09722709d4b552 ]
 
-With HW-GRO enabled, gve_rx_complete_rsc() turns a coalesced packet into
-a GSO skb by setting gso_size, gso_segs and gso_type, but leaves it
-CHECKSUM_UNNECESSARY with th->check as the device wrote it. Unlike
-tcp4_gro_complete() and tcp6_gro_complete() for a SW-GRO packet, it does
-not seed th->check with the TCP pseudo-header checksum or set
-CHECKSUM_PARTIAL.
+If serdev_device_open() fails in qca_port_reopen(), qca_regulator_init()
+or the qca_setup() retry path, the port is left closed but
+HCI_UART_PROTO_READY stays set. The error reaches qca_setup(), whose
+retry loop calls serdev_device_close() again, and hci_uart_close() or
+hci_uart_unregister_device() close it once more later. The HCI core
+also calls hci_uart_flush() from hci_dev_close_sync() before
+hdev->close(), which writes to the closed port.
 
-The GRO stack completes a HW-GRO skb itself only if it holds the skb for
-merging (since commit 5eddb24901ee ("gro: add support of (hw)gro packets
-to gro stack")). Otherwise the skb is delivered as is, e.g. with rx-gro
-off or for a packet that is flushed immediately (e.g. with PSH set). If
-such an skb is forwarded out of a TSO-capable device, netif_needs_gso()
-accepts it as CHECKSUM_UNNECESSARY and the device segments it with a
-bogus checksum seed, so every segment is dropped by the receiver. This
-blackholes forwarded TCP traffic on VMs acting as routers or NAT
-gateways and was observed on VMs in real use.
+serdev_device_close() and serdev_device_write_flush() have no "not open"
+check. ttyport_open() clears serport->tty when it fails, so both end up
+passing NULL to the tty layer, and the runtime PM usage count is dropped
+once too often.
 
-Fix it in a manner consistent with other drivers with HW-GRO: set the
-network and transport headers and, for packets whose checksum the device
-verified, seed th->check with the pseudo-header checksum and call
-tcp_gro_complete(), passing gso_segs through NAPI_GRO_CB(skb)->count.
-skb->data points at the Ethernet header on the napi_gro_frags() path and
-at the IP header on the header-split and copybreak paths, so account for
-that when setting the network header. Since the header layout now
-matters, tell IPv4 from IPv6 by the EtherType, as qede and bnx2x do,
-rather than by the packet type.
+Keep HCI_UART_PROTO_READY in sync with the port state in hci_qca: clear
+it when the port is closed, set it only after a successful open, and
+only call serdev_device_close() when it was set. hci_uart_open() already
+treats the flag as "port is open" and reopens the port when it is
+clear, so the next power on recovers. Make hci_uart_flush() skip the
+port flush when the flag is clear, as it already does for the proto
+flush.
 
-The device only coalesces TCP directly over IPv4 or IPv6, without VLAN
-tags, IPv6 extension headers or encapsulation, so the IP header always
-follows the Ethernet header and the TCP header always follows the IP
-header. The IP and TCP header lengths are read from the packet, so check
-that the headers are in the linear part before using them, and drop the
-packet otherwise.
-
-Also compute gso_segs from the TCP payload length. It was computed from
-skb->data_len, which is 0 for a packet that rx_copybreak copied whole
-into the linear part, leaving such packets with gso_segs 0 and a
-non-zero gso_size. Such small packets usually carry a single segment, so
-deliver a packet with at most one segment of payload as a non-GSO skb.
-
-Fixes: e637c244b954 ("gve: Advertise NETIF_F_GRO_HW instead of NETIF_F_LRO")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jordan Rhee <jordanrhee@google.com>
-Reviewed-by: Praveen Kaligineedi <pkaligineedi@google.com>
-Signed-off-by: Ankit Garg <nktgrg@google.com>
-Signed-off-by: Joshua Washington <joshwash@google.com>
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://patch.msgid.link/20261118212045.3575303-1-joshwash@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: 62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the port")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/google/gve/gve_rx_dqo.c |   84 +++++++++++++++++++++------
- 1 file changed, 68 insertions(+), 16 deletions(-)
+ drivers/bluetooth/hci_qca.c    |   33 +++++++++++++++++++++++++++------
+ drivers/bluetooth/hci_serdev.c |    6 ++++--
+ 2 files changed, 31 insertions(+), 8 deletions(-)
 
---- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-+++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-@@ -13,6 +13,7 @@
- #include <linux/ipv6.h>
- #include <linux/skbuff.h>
- #include <linux/slab.h>
-+#include <net/gro.h>
- #include <net/ip6_checksum.h>
- #include <net/ipv6.h>
- #include <net/tcp.h>
-@@ -965,13 +966,34 @@ error:
- 	return -ENOMEM;
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1749,6 +1749,27 @@ static bool qca_wakeup(struct hci_dev *h
+ 	return wakeup;
  }
  
-+/* Prepare a HW-GRO packet the way tcp4/6_gro_complete() prepare a SW-GRO
-+ * packet, so that it can be resegmented by GSO or TSO if it is forwarded:
-+ * seed th->check with the TCP pseudo-header checksum and set CHECKSUM_PARTIAL.
-+ */
-+static void gve_rx_fixup_gro_checksum(struct sk_buff *skb)
++static void qca_port_close(struct hci_uart *hu)
 +{
-+	int len = skb->len - skb_transport_offset(skb);
-+	struct tcphdr *th = tcp_hdr(skb);
-+
-+	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCPV4)
-+		th->check = ~tcp_v4_check(len, ip_hdr(skb)->saddr,
-+					  ip_hdr(skb)->daddr, 0);
-+	else
-+		th->check = ~tcp_v6_check(len, &ipv6_hdr(skb)->saddr,
-+					  &ipv6_hdr(skb)->daddr, 0);
-+
-+	NAPI_GRO_CB(skb)->count = skb_shinfo(skb)->gso_segs;
-+	tcp_gro_complete(skb);
++	/* HCI_UART_PROTO_READY tracks whether the port is open, so a port
++	 * left closed by a failed qca_port_open() is not closed again by
++	 * hci_uart_close() or hci_uart_unregister_device().
++	 */
++	if (test_and_clear_bit(HCI_UART_PROTO_READY, &hu->flags))
++		serdev_device_close(hu->serdev);
 +}
 +
- static int gve_rx_complete_rsc(struct sk_buff *skb,
- 			       const struct gve_rx_compl_desc_dqo *desc,
- 			       struct gve_ptype ptype)
++static int qca_port_open(struct hci_uart *hu)
++{
++	int ret;
++
++	ret = serdev_device_open(hu->serdev);
++	if (!ret)
++		set_bit(HCI_UART_PROTO_READY, &hu->flags);
++
++	return ret;
++}
++
+ static int qca_port_reopen(struct hci_uart *hu)
  {
- 	struct skb_shared_info *shinfo = skb_shinfo(skb);
--	int rsc_segments, rsc_seg_len, hdr_len;
-+	int rsc_seg_len, hdr_len, nhoff, thoff, gso_type, payload;
- 	skb_frag_t *frag;
-+	__be16 proto;
- 	void *va;
+ 	int ret;
+@@ -1758,8 +1779,8 @@ static int qca_port_reopen(struct hci_ua
+ 	 * Without this, we will have RTS and CTS synchronization
+ 	 * issues.
+ 	 */
+-	serdev_device_close(hu->serdev);
+-	ret = serdev_device_open(hu->serdev);
++	qca_port_close(hu);
++	ret = qca_port_open(hu);
+ 	if (ret) {
+ 		bt_dev_err(hu->hdev, "failed to open port");
+ 		return ret;
+@@ -1783,12 +1804,12 @@ static int qca_regulator_init(struct hci
+ 	qcadev = serdev_device_get_drvdata(hu->serdev);
  
- 	/* HW-GRO only coalesces TCP. */
-@@ -982,20 +1004,11 @@ static int gve_rx_complete_rsc(struct sk
- 	if (!rsc_seg_len)
- 		return 0;
+ 	if (!qcadev->bt_power->vregs_on) {
+-		serdev_device_close(hu->serdev);
++		qca_port_close(hu);
+ 		ret = qca_regulator_enable(qcadev);
+ 		if (ret)
+ 			return ret;
  
--	switch (ptype.l3_type) {
--	case GVE_L3_TYPE_IPV4:
--		shinfo->gso_type = SKB_GSO_TCPV4;
--		break;
--	case GVE_L3_TYPE_IPV6:
--		shinfo->gso_type = SKB_GSO_TCPV6;
--		break;
--	default:
--		return -EINVAL;
--	}
--
- 	if (skb_headlen(skb)) {
--		/* With header-split, payload is in the non-linear part */
--		rsc_segments = DIV_ROUND_UP(skb->data_len, rsc_seg_len);
-+		/* With header-split or copybreak, eth_type_trans() has already
-+		 * pulled the Ethernet header.
-+		 */
-+		nhoff = 0;
- 	} else {
- 		/* HW-GRO packets are guaranteed to have complete TCP/IP
- 		 * headers in frag[0] when header-split is not enabled.
-@@ -1004,7 +1017,6 @@ static int gve_rx_complete_rsc(struct sk
- 		va = skb_frag_address(frag);
- 		hdr_len =
- 			eth_get_headlen(skb->dev, va, skb_frag_size(frag));
--		rsc_segments = DIV_ROUND_UP(skb->len - hdr_len, rsc_seg_len);
- 		skb_copy_to_linear_data(skb, va, hdr_len);
- 		skb_frag_size_sub(frag, hdr_len);
- 		/* Verify we didn't empty the fragment completely as that could
-@@ -1014,10 +1026,50 @@ static int gve_rx_complete_rsc(struct sk
- 		skb_frag_off_add(frag, hdr_len);
- 		skb->data_len -= hdr_len;
- 		skb->tail += hdr_len;
-+		/* napi_gro_frags() pulls the Ethernet header later. */
-+		nhoff = ETH_HLEN;
+-		ret = serdev_device_open(hu->serdev);
++		ret = qca_port_open(hu);
+ 		if (ret) {
+ 			bt_dev_err(hu->hdev, "failed to open port");
+ 			return ret;
+@@ -2064,8 +2085,8 @@ out:
+ 		if (retries < MAX_INIT_RETRIES) {
+ 			bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
+ 			if (hu->serdev) {
+-				serdev_device_close(hu->serdev);
+-				ret = serdev_device_open(hu->serdev);
++				qca_port_close(hu);
++				ret = qca_port_open(hu);
+ 				if (ret) {
+ 					bt_dev_err(hdev, "failed to open port");
+ 					return ret;
+--- a/drivers/bluetooth/hci_serdev.c
++++ b/drivers/bluetooth/hci_serdev.c
+@@ -101,11 +101,13 @@ static int hci_uart_flush(struct hci_dev
+ 		kfree_skb(hu->tx_skb); hu->tx_skb = NULL;
  	}
-+
-+	/* The header lengths come from the packet, so make sure the headers are
-+	 * in the linear part before reading them and writing th->check.
-+	 */
-+	if (unlikely(skb_headlen(skb) < nhoff + sizeof(struct iphdr)))
-+		return -EINVAL;
-+
-+	skb_set_network_header(skb, nhoff);
-+	proto = nhoff ? ((struct ethhdr *)skb->data)->h_proto : skb->protocol;
-+	switch (proto) {
-+	case htons(ETH_P_IP):
-+		gso_type = SKB_GSO_TCPV4;
-+		thoff = nhoff + ip_hdrlen(skb);
-+		break;
-+	case htons(ETH_P_IPV6):
-+		gso_type = SKB_GSO_TCPV6;
-+		thoff = nhoff + sizeof(struct ipv6hdr);
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+	if (unlikely(skb_headlen(skb) < thoff + sizeof(struct tcphdr)))
-+		return -EINVAL;
-+	skb_set_transport_header(skb, thoff);
-+	if (unlikely(skb->len < thoff + tcp_hdrlen(skb)))
-+		return -EINVAL;
-+
-+	/* With at most one segment of payload, this is not a GSO packet. */
-+	payload = skb->len - thoff - tcp_hdrlen(skb);
-+	if (payload <= rsc_seg_len)
-+		return 0;
-+
-+	shinfo->gso_type = gso_type;
- 	shinfo->gso_size = rsc_seg_len;
--	shinfo->gso_segs = rsc_segments;
-+	shinfo->gso_segs = DIV_ROUND_UP(payload, rsc_seg_len);
-+
-+	if (!IS_ENABLED(CONFIG_INET) ||
-+	    unlikely(skb->ip_summed != CHECKSUM_UNNECESSARY))
-+		return 0;
  
-+	gve_rx_fixup_gro_checksum(skb);
++	if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
++		return 0;
++
+ 	/* Flush any pending characters in the driver and discipline. */
+ 	serdev_device_write_flush(hu->serdev);
+ 
+-	if (test_bit(HCI_UART_PROTO_READY, &hu->flags))
+-		hu->proto->flush(hu);
++	hu->proto->flush(hu);
+ 
  	return 0;
  }
- 
 
 
