@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439520;
-	b=ZYvKBk+Fi+Tth2ULwaaWKdslIVfFWugsMgj2gihUxhOK9WiJfCjBwnUMUaOtohsFUMwf
-	 M5FIXwcS5PdV8tdzB2fOSKj6+H4R1XtdCpljrao1nEjmIQQ4Fx8vIOGbMneEblMAu0Gjf
-	 v4eyQGkPV8coDK+R9j3ro4QLW3erjhUa1kg36k8cZsk5JYx1ml5V8ZZ3xa9eNv4TgZK2e
-	 Eg+FVqIUELVKDXXzdVW1DQuRI1xQ6W/P5Vg7Wy3zMfsKxDQaoeT2t1lWJM3YCruo0VFS+
-	 XCJlAklwhxUTYzzYGWZeaMFZI2SDJwsjKUborlEr1JeavRdxldxgntKbcBG+d7zPKow==
+	t=1797439523;
+	b=QwZhfioCFA7sopfd5RVxDBFktGM8MxJ2r4yH0k0z19Ewux1+4f8drf4eE85mXZENIMlS
+	 4ZG47odGvq3lrSx6eQLPxllMBIQBVXF390A4YjNjcB8FhGpKp64bR1hNMImfCncnkefP9
+	 9AMdK4OGBASbg2prYNCae8kmt/xwy8T4gCIODL6G6doH20SGaj+/YTdUylV4EuHUhZjaF
+	 qNav22yUmsewKciCxO71xN0Q35ZWsy10SezB6X8yo8JlT+wlkkovXyr/Hha30ajXi923p
+	 tgpJ5/cNiTagAyutyYzwg0LoKBPTlilAHjfr6H0eROuxkvQkyTZfd/1pjIlxb4lWnEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439523;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ORdNTyTjTABa3+XJJPgpLalh82P9OmuqJ8RqrH2lKwE=;
-	b=1fdRd67/2PltMSIWl4McofH+WcPi4Eq/VvEQXpY5HW/5KsesCirU0haG1YHLc1Sg5TZT
-	 k8uo1JSojeQoc0quvUz174GlnkKwUP5A6EOvWQVMpw6hJULzMbBeLCXHuT4oLGGb76DKV
-	 9gHz+onuOBhmqJMhbsk0Cvao+PJzTUuydvq3GqoFpySPDu4SOUSVzq9pouLumcQsIhtbz
-	 7SWLXfvS/CqsooFymWUuDC7vuoop/Rb2KFOhdrO467VJWDlVtmqAPwN03AO3RYHWrDkpg
-	 E227bszqZfLu9ygByXx3nBsFcIEMtyGF1jsOdfWkZAQiwnky9aT3qtvdC0c+KcG1TEw==
+	bh=SRi+NYAeHxZz1hoqJuSpSwjsMRZ2bC5XLw6qnBYujPM=;
+	b=gPBhd0OmgD5TipXMWVWtcWQkvQ+LpSa1pAuFehQldX9PhMB9Sq3h4HeW+0ElkghW/tUt
+	 FXv/KQIuWfrtHgstjdVYsi6k/5glbP+F1lg1IpBfTjWMbQ1pfJ0vjzR2tbPStdhJos3GC
+	 wwMsaTWDjn3RKcgVWMTkDsJM3pjQNLSFSCnnxgbAxHGu8B0e3LVx3vYi3WYKgIfTd7kI+
+	 UFrFJSxbYoTJcHb30nYCpWRsGATU5PrU8XW6SsqEMfIZ1tDGtf6Fms55ElCm7KuLEQ3XJ
+	 IKFKkqZA2TAiObGrDbP1iJKAsYkTUm+Jdjmb4VSwK0qR3O8vzLxVG2OVTOf25WR+NiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtKhjHxc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDbJq3jt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C31E6606A31D;
-	Wed, 16 Dec 2026 16:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8955A606A31D;
+	Wed, 16 Dec 2026 16:45:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rtKhjHxc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 221951F01566;
-	Wed, 16 Dec 2026 16:45:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BDbJq3jt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC1921F01562;
+	Wed, 16 Dec 2026 16:45:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439520;
-	bh=ORdNTyTjTABa3+XJJPgpLalh82P9OmuqJ8RqrH2lKwE=;
+	s=korg; t=1797439523;
+	bh=SRi+NYAeHxZz1hoqJuSpSwjsMRZ2bC5XLw6qnBYujPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=rtKhjHxcntH8iltRfVJj3r5/l4ZQnA4Xxv52LYeCCLWXtJErnnOqDg1Gy2+etJyjQ
-	 wEHWLRLcPZcs5bxY4i1WSVhbZalsUBrzJVzuarM66Y7g07rbUHYg/4wauf90igF+gj
-	 4K5goRpMwSnrHr9nfYNRJE+iF25yxGQRqbM4D420=
+	b=BDbJq3jtMekUcTxB3T8bric8oWT42DzKni3DI/JNf3vqGE/0Uc+Bsv+lhzeUSy5zz
+	 Nda82cF5usl5uGH9RJC45khCEbemxVx93gasr+vLEcqm3C910q1U+rRwxOZ1sSmQQN
+	 K8ajebq2TuTHYLav0xnDn8Tox+kW0eHBDjBzCUyk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Frank Li <Frank.Li@nxp.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Lee Jones <lee@kernel.org>,
+	Tanmay Jagdale <tanmay@marvell.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>,
 	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 6.18 727/986] i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in lpi2c_imx_dma_xfer()
-Date: Wed, 16 Dec 2026 15:49:46 +0100
-Message-ID: <20261216145346.339343530@linuxfoundation.org>
+Subject: [PATCH 6.18 728/986] i2c: octeon: Fix infinite loop in clock divisor calculation
+Date: Wed, 16 Dec 2026 15:49:47 +0100
+Message-ID: <20261216145346.365099602@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,45 +68,44 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Tanmay Jagdale <tanmay@marvell.com>
 
-commit d8c3597234f6feb88aa8c56de2f1d5988d08c5ee upstream.
+commit 7d6a4116629018cc42ea12f337236129cce5c54d upstream.
 
-lpi2c_imx->dma persists across transfers.  On a DMA read, the
-disable_dma path frees dma->rx_cmd_buf without clearing the pointer.
-If a subsequent DMA read fails in lpi2c_dma_config() or
-lpi2c_dma_submit() before lpi2c_imx_alloc_rx_cmd_buf() runs, the
-cleanup path calls kfree(dma->rx_cmd_buf) a second time on the stale
-pointer.
+When mdiv_min is unsigned, the signed mdiv_idx variable is cast to
+unsigned as well in the inner loop condition comparison, leading to an
+infinite loop.
 
-Reset dma->rx_cmd_buf to NULL immediately after freeing it.
-
-Fixes: a09c8b3f9047 ("i2c: imx-lpi2c: add eDMA mode support for LPI2C")
-Closes: https://sashiko.dev/#/bug/linux-17d925e1-8c99-4efb-a920-2c90ce2b53b5
-Cc: <stable@vger.kernel.org> # v6.14+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Fixes: 114c69f4be3f ("i2c: thunderx: Clock divisor logic changes")
+Cc: <stable@vger.kernel.org> # v6.10+
+Signed-off-by: Tanmay Jagdale <tanmay@marvell.com>
+Co-developed-by: Paul Cercueil <paul.cercueil@bootlin.com>
+Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20261208163248.1658285-2-lee@kernel.org
+Link: https://patch.msgid.link/20261113134128.58826-2-paul.cercueil@bootlin.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-imx-lpi2c.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-octeon-core.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/i2c/busses/i2c-imx-lpi2c.c
-+++ b/drivers/i2c/busses/i2c-imx-lpi2c.c
-@@ -1074,8 +1074,10 @@ disable_dma:
- 	/* Disable I2C DMA function */
- 	writel(0, lpi2c_imx->base + LPI2C_MDER);
+--- a/drivers/i2c/busses/i2c-octeon-core.c
++++ b/drivers/i2c/busses/i2c-octeon-core.c
+@@ -823,14 +823,14 @@ out:
+ /* calculate and set clock divisors */
+ void octeon_i2c_set_clock(struct octeon_i2c *i2c)
+ {
+-	int tclk, thp_base, inc, thp_idx, mdiv_idx, ndiv_idx, foscl, diff;
++	int tclk, thp_base, inc, thp_idx, mdiv_idx, mdiv_min, ndiv_idx, foscl, diff;
+ 	bool is_plat_otx2;
+ 	/*
+ 	 * Find divisors to produce target frequency, start with large delta
+ 	 * to cover wider range of divisors, note thp = TCLK half period and
+ 	 * ds is OSCL output frequency divisor.
+ 	 */
+-	unsigned int thp, mdiv_min, mdiv = 2, ndiv = 0, ds = 10;
++	unsigned int thp, mdiv = 2, ndiv = 0, ds = 10;
+ 	unsigned int delta_hz = INITIAL_DELTA_HZ;
  
--	if (dma->dma_msg_flag & I2C_M_RD)
-+	if (dma->dma_msg_flag & I2C_M_RD) {
- 		kfree(dma->rx_cmd_buf);
-+		dma->rx_cmd_buf = NULL;
-+	}
- 
- 	if (ret)
- 		i2c_put_dma_safe_msg_buf(dma->dma_buf, msg, false);
+ 	is_plat_otx2 = octeon_i2c_is_otx2(to_pci_dev(i2c->dev));
 
 
