@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441871;
-	b=lkKeLW7EIsiwEFccWGeOAvylnYeEjcImdJLEJeJC54tBTCjxDZRavKRdKFAvfRhxiT7N
-	 MQJvDyYl0eLwlYux93MUTNRpZb+yHXoCMwpc9bAYR9Y5vDqJNTiS1BQflg7qzS+OaQMU7
-	 z7q+gfzh+FL32OdGkeVDqaEwX9E3Sn0VonumEXKJse6QnbKbiI++Vbt2ii6M6A0qZLtKm
-	 G8fyxGyPm28v2xgW3Of6PMn4BTjNU1apCzurv9xsQbB4hDZKCcbyXEbSvl1hMuOhTZ12M
-	 l9aznQqFkGTtCEdAVmEV+XUrRDO2SMGJuEIYvdMhCjARkTJOXBG7U0JTx+YenSKjjZQ==
+	t=1797441874;
+	b=T+t7KVYkhqijOE56d+Zk2PeeJtpPolS8hU1p5CRolFXt9Qhh1bHIzqY/Hkp3+sWb/jTu
+	 Y030McABNgJ+eJUT5jwp50yUY9eLTByHwzvvT00NUW1S92SkQQzr+SMeyNKUaABfqvYtK
+	 Gpl39UkEdZ0yQQT0XdH7LTUpcCnz2xgffpPaijCjuTggGG4IjGxA015npFobjcbYCmMlY
+	 +gBjdYRTpdI+2aUKQlV2VCSP01Y7tYCTp1wVe0jzwMUwM84JsoOMqSyqJJMHdm3Q+eYQm
+	 Bdaur9xIrJXOKbrEm08FTje/AY6usvGdS068yNclObTdZ+Ch72x6HTojou3onXxdxew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441871;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441874;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4eaj1PGcvulRlPOWRKvSot7gRUf5UduWh0gD7UvA67A=;
-	b=HHzFRgYqcQbAG2T/PuVR+IEBQGT317ObWlv9BAba+gxSRQfp/cyBnzud5mKJVfOupr5a
-	 yjuQXntWotcNAoATyevmB3OGNAQpzO4KBOwy/iWr67VBoBzZ6UIJXSfWRQCjNlPmNErVu
-	 5x+j+NtEFLCV1YIESCycBHLLX8whyYNMANrfKJsNISgEHw8Y7IGajyWjAN5AWkWorYdKX
-	 QhPTDXSRk/3r7BUc+XthtgePsisrCLhj+k1YioUD6Q1At0lQ/i/h0v6CB+HphU3xVMXk/
-	 2DtRxaDTzYKaYLtzAuYI8dmNxM5OcMyp1dYCl9hq/jCnLIoFNsBYn5ehJUF33qPaeMw==
+	bh=vXoo0oEOzf/VpO+jUF3PoDls/qpqS3WNH1LyYHtDJ2k=;
+	b=g6QbkdWjE+8WWUuLR2p62mMZZ0M6s8cKSN4LnA9q6UBcsJItW7u+WMZlkAiBPZAEJFZ6
+	 Hrdtpqec+LrA3nxxDJFIbww9jHKOG5KVzatilMv7TkJ3/IikFGkqnh8MURjQeS/sYHisg
+	 ln08ZWt4l1kD0ToopyNOBaDNDOS7TNHDVwMCnrbIqqHlUf0B7R4W9dZoxLW8vw+Gm8fJN
+	 Oy5O4/qSyI5qHpIZg+tdUYnE85PM/RTy55OwHPYdjmnTXmrI9TwsOa4IIRGmpbbkhF0tv
+	 k4IQdbMqA/o2c0oRs/vfhX5F3Hlx/TjotKIZkY0tBv5FWd2SA9jo8x5SaPYOSloXyMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q5A6wSd4;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZR9MIGe2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B039E606A31D;
-	Wed, 16 Dec 2026 17:24:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A062B606A31D;
+	Wed, 16 Dec 2026 17:24:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q5A6wSd4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 103ED1F01566;
-	Wed, 16 Dec 2026 17:24:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZR9MIGe2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E901D1F01562;
+	Wed, 16 Dec 2026 17:24:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441871;
-	bh=4eaj1PGcvulRlPOWRKvSot7gRUf5UduWh0gD7UvA67A=;
+	s=korg; t=1797441874;
+	bh=vXoo0oEOzf/VpO+jUF3PoDls/qpqS3WNH1LyYHtDJ2k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q5A6wSd4MhXCkLic2oh0lihQHkFBKJo6LEsWkgUg1bxvt26QqdPixq43R8oslIK1t
-	 nJaMY6GZ47ZTYLNnrPsxL0BbQJOrBzXYB3/xgcxIp0AhBlsxCGlVEnUDr4V0t5C3tD
-	 m2B7pyghUlk+qQ95xIUj39c1c9WmXGXU781wjeeg=
+	b=ZR9MIGe2dY+/XYaBCQKdSCMpiuzuv/YoGaPz1e4jnqanBZaYvAh+smzA++bZ9KDLP
+	 5UbfkVKeQx5BgBvdASPi8leXpHfOCK+E/cngpvLy12EJk63ceRsSQ7W11zsjYo2aCA
+	 aAJo3isd15aVorqSm5g+bii2w8Xo2/NQVo/aR0pE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Gabor Juhos <j4g8y7@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH 6.12 578/747] mtd: spinand: set request type explicitly in spinand_{is,mark}bad() functions
-Date: Wed, 16 Dec 2026 15:50:48 +0100
-Message-ID: <20261216145321.273661477@linuxfoundation.org>
+	Markus Klotzbuecher <mk@mkio.de>,
+	Mark Brown <broonie@kernel.org>
+Subject: [PATCH 6.12 579/747] spi: omap2-mcspi: lock the DMA request bit updates
+Date: Wed, 16 Dec 2026 15:50:49 +0100
+Message-ID: <20261216145321.296963958@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,53 +67,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gabor Juhos <j4g8y7@gmail.com>
+From: Markus Klotzbuecher <mk@mkio.de>
 
-commit 14b6830335eb6d70dec7a235094d66c22d38eb07 upstream.
+commit a8e3a6453f2a83790fa29b462cd8079667912a18 upstream.
 
-Commit 701981cab016 ("mtd: nand: Add a NAND page I/O request type")
-added a 'type' member to the 'nand_page_io_req' structure and updated
-the request iterators to utilize that, but the spinand_{is,mark}bad()
-functions were not updated by the commit. However in both of these
-functions the new member is implicitly inititalized to zero which
-corresponds to NAND_PAGE_READ. This is correct for the spinand_isbad()
-function since that uses a read request to get the bad block marker
-bytes, but the spinand_markbad() function does a write request so it
-should set the request type to NAND_PAGE_WRITE.
+omap2_mcspi_set_dma_req() does an unlocked read-modify-write of the
+cached CHCONF value to set or clear DMAR/DMAW. On full-duplex DMA
+transfers the RX and TX completion callbacks both call it to clear
+their own bit. The callbacks are invoked from the per-channel dmaengine
+tasklets, which can run concurrently on different CPUs. One of them
+can then write back a stale copy that still has the other's bit set.
 
-Change the spinand_markbad() function to set the request type to the
-correct NAND_PAGE_WRITE value. For consistency, also update the
-spinand_isbad() function to set the request type to NAND_PAGE_READ
-explicitly.
+DMAR or DMAW then stays set in the cached value and is written back by
+every later CHCONF update. With a stale DMAR, the next PIO transfer
+times out waiting for RXS and the next RX DMA completes early.
 
+Protect the read-modify-write in omap2_mcspi_set_dma_req() with a
+spinlock. All other CHCONF updates run in the transfer thread while no
+DMA callback is pending, so only this helper needs the lock.
+
+Tested on a TI AM625 with linux-stable 6.18 PREEMPT_RT, a device on
+McSPI2 CS1 at 50 MHz and four spidev transfers per cycle, the larger
+ones via DMA. An instrumented kernel that flags stale DMAR/DMAW on PIO
+entry reported more than 720 stale bit events and DMA transfer errors
+in 15 minutes without this change, and none over an 11.5 hour soak
+with it.
+
+Fixes: 53741ed8f0a3 ("spi: omap2-mcspi: add DMA engine support")
 Cc: stable@vger.kernel.org
-Fixes: 701981cab016 ("mtd: nand: Add a NAND page I/O request type")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/log/192383 # See "**Investigating `req->type` in NAND Write Operations**"
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
+Link: https://patch.msgid.link/20261125161340.1218564-1-mk@mkio.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mtd/nand/spi/core.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/spi/spi-omap2-mcspi.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -940,6 +940,7 @@ static bool spinand_isbad(struct nand_de
- 	struct spinand_device *spinand = nand_to_spinand(nand);
- 	u8 marker[2] = { };
- 	struct nand_page_io_req req = {
-+		.type = NAND_PAGE_READ,
- 		.pos = *pos,
- 		.ooblen = sizeof(marker),
- 		.ooboffs = 0,
-@@ -975,6 +976,7 @@ static int spinand_markbad(struct nand_d
- 	struct spinand_device *spinand = nand_to_spinand(nand);
- 	u8 marker[2] = { };
- 	struct nand_page_io_req req = {
-+		.type = NAND_PAGE_WRITE,
- 		.pos = *pos,
- 		.ooboffs = 0,
- 		.ooblen = sizeof(marker),
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -119,6 +119,8 @@ struct omap2_mcspi_regs {
+ 
+ struct omap2_mcspi {
+ 	struct completion	txdone;
++	/* serializes the DMAR/DMAW read-modify-write of the cached chconf */
++	spinlock_t		chconf_lock;
+ 	struct spi_controller	*ctlr;
+ 	/* Virtual base address of the controller */
+ 	void __iomem		*base;
+@@ -206,8 +208,11 @@ static inline int mcspi_bytes_per_word(i
+ static void omap2_mcspi_set_dma_req(const struct spi_device *spi,
+ 		int is_read, int enable)
+ {
++	struct omap2_mcspi *mcspi = spi_controller_get_devdata(spi->controller);
++	unsigned long flags;
+ 	u32 l, rw;
+ 
++	spin_lock_irqsave(&mcspi->chconf_lock, flags);
+ 	l = mcspi_cached_chconf0(spi);
+ 
+ 	if (is_read) /* 1 is read, 0 write */
+@@ -221,6 +226,7 @@ static void omap2_mcspi_set_dma_req(cons
+ 		l &= ~rw;
+ 
+ 	mcspi_write_chconf0(spi, l);
++	spin_unlock_irqrestore(&mcspi->chconf_lock, flags);
+ }
+ 
+ static void omap2_mcspi_set_enable(const struct spi_device *spi, int enable)
+@@ -1631,6 +1637,7 @@ static int omap2_mcspi_probe(struct plat
+ 	mcspi->base += regs_offset;
+ 
+ 	mcspi->dev = &pdev->dev;
++	spin_lock_init(&mcspi->chconf_lock);
+ 
+ 	INIT_LIST_HEAD(&mcspi->ctx.cs);
+ 
 
 
