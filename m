@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436757;
-	b=sCvXnWzk4RemKz+BWsjzCRUaq8i4By9gPC+3he3mYYCTJy/XHQqGt6NgGSiEUZy69rW4
-	 RwY9AmP5IjvUT0ASApW0D58T+c6dg8mp0v5cNGCLYanO6G7X09OEkcQfeY36MnD4DIN5f
-	 uivO8UL7wgZbcc7Oujxd6BpClsD6jyNqi1vvg2Qfy1aeOmKBR6+sxbNMPPa9lVp0dFnzw
-	 2d0teIAr+oR8VuK5WbIqnFf7jM6jMUg9Nyzqc+Ike4PUiq2aTy0Z9uBLWZcDpyA4nLkjX
-	 5NIFmBZrRSSP5tPx76sl3oAaXz7tNShz8Qy+sP4Vmbt4vB5Pcfshn+Aayp1mE8Kxf+w==
+	t=1797436759;
+	b=4EI/drN9jsfMWqsgwTiw2V04ZYKZtFKjvxxCZq+KQ6v895HHdfkbSIIbKofXEx8DOtoS
+	 NiwvSyYdMoJonw/VIVZNpYUF0MwduPGIuCte1hOClhGh+kgLXTPPbnoVvs4QGWhU4mTy5
+	 pdJs44RriM0mEjWTlZFngtUHYV33rHzzfnjxCvH9aGcN6WTAiml5AOAnyaquoDcqiwzs9
+	 vDcdEfpguvkC8+eNG+9YzpwzFL/zrzpmdjIuHYc5dYF0iyGLINKilE2tn+LZWBQD7pP23
+	 nLxGXH/qaZbG1059btA3pWz7hk7xN1hGI2Z3C9DZ5l1BrxeBE+lM3RHujxUMe+HdESA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436759;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K0+V2uFk+sn5m2EUvK8PpIapxl3vdVjCSLeJcbh/5tg=;
-	b=PM8tUT53rojRhgGrg0Ak6XZAcZwH2Vz4sFQ6Tl5hDxkUs/+Z6m/gTHRodmBNcMtQVmrK
-	 uN7RHavaYlNzNjSHpT2TTVisX+9+VLXmKGJTMWVFmkE7kOq/Ud9MVKlYHnNc8/MYDOdzR
-	 Yaw87HO5Kw8qfQgwPnpdAPq+IKgpWnj/coaiABbxERSUd1IyU2zB69atz35bY7W81jfyi
-	 1ksRYZ7nPXegHDrCPKmxS4FYfRTo9XRH6NkqYp3UCKFaHIILmt2IOHDCWHwTCsKcnowRQ
-	 2SLKhuTEscLVNjZh7WH1ypY8Y7Cq1I13NxpjM3+YfjJZg7AP7+1PH7wMm+LtG3aJlTQ==
+	bh=rt2kZVn+cv4xAlPMtJh2DL+OUX96kpYYTjpWnwtqHJo=;
+	b=FRkJrHcd6G9S0WjLlXK+6smimz7FKJqLeejC6QBXd+9d7UmnHEjdz8DZ0bJsDEc8MH0f
+	 AfjyaxDZF1W8i0cMEhU+ytFZXvjzyHYPKL16k3WFkYLwKg6eYTG42MKREuxLrFWDtNU/J
+	 jQ/6zxooxvgBJ9giURtM/2WnTr1XnwLuuo+cz8PeNfz2QnLU2uV0IfMUFwa/tQbByfCI2
+	 PzgGwUJ0pRdbsK0VW2IBnlxrmO4R2qgmE8Twi9J7FTNgXHqYduxdBtAlLTLCEPRliGL9v
+	 a9avX/nhZh9JZ3U1wDCGhNGkN1tJhNsTDSKalBwHVXoz5CEZopekdKb0qX8YHKK2LMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IbgvTFnC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oef3IxJz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1595B606A31D;
-	Wed, 16 Dec 2026 15:59:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D04E2606A321;
+	Wed, 16 Dec 2026 15:59:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IbgvTFnC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A18B1F00936;
-	Wed, 16 Dec 2026 15:59:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oef3IxJz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FE401F00936;
+	Wed, 16 Dec 2026 15:59:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436756;
-	bh=K0+V2uFk+sn5m2EUvK8PpIapxl3vdVjCSLeJcbh/5tg=;
+	s=korg; t=1797436759;
+	bh=rt2kZVn+cv4xAlPMtJh2DL+OUX96kpYYTjpWnwtqHJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IbgvTFnCClVTS003rND13fBzCaEiTGqLi4ftE7y0SdFdaq+yuXnUR26Ctp8pyTsBG
-	 md3PMG8ZHXrtJed25RqEkYeEcBbdGd/gMGxOyWPvAV6RLp/RIVTut53Gz6MlYCkF6g
-	 Qk3dUYpQHn2W/Gy36mGK+3P9N71ki8dJ4UvX8bk0=
+	b=oef3IxJzCUHayaVOoZN9WLLt0b/UNJ1V0GHSyNFM7iAVlKtJV5yJSh7MesbG+HB3n
+	 dl/n2mvyuLCrAN71fetHH48+VKiExDTsKowGwBsT3WDkICmwe3lOD9lM5DAH234nic
+	 y9hGLUK+3DE6g6Av8gPqEAfYBdfjSwmlAuLYXVO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Waiman Long <longman@redhat.com>,
-	Guopeng Zhang <zhangguopeng@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 020/986] cgroup/cpuset: Fix incorrect effective_cpus bug in update_cpumasks_hier()
-Date: Wed, 16 Dec 2026 15:37:59 +0100
-Message-ID: <20261216145329.922198702@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <stfrench@microsoft.com>,
+	Wentao Guan <guanwentao@uniontech.com>
+Subject: [PATCH 6.18 047/986] ksmbd: fix durable reconnect context parsing
+Date: Wed, 16 Dec 2026 15:38:26 +0100
+Message-ID: <20261216145330.691701917@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,74 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Waiman Long <longman@redhat.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-commit d3873b45bea4cc99d135922cdc89841164f33855 upstream.
+commit 73cd6295d01d8d49abaa03472878ef133e43d26a upstream.
 
-With the introduction of cpuset.cpus.exclusive, the computation of
-effective_cpus differs depending on if a cpuset is a valid partition
-root or not.
+SMB2 create context DataLength describes only the create context data
+payload. It does not include the create context header, name field, or
+any local padding that exists in ksmbd's helper structures.
 
-In update_cpumasks_hier(), effective_cpus is computed early
-to check if the current subtree can be skipped. Later on
-update_parent_effective_cpumask() may be called which can change the
-partition state from valid to invalid or vice versa. If the partition
-state changes, the previously computed effective_cpus may no longer be
-valid. Fix that by recomputing effective_cpus again when that happens.
+ksmbd validated durable reconnect contexts by comparing
+DataOffset + DataLength against sizeof the whole helper structure. This
+rejects a valid durable v2 reconnect context because the wire DH2C data
+is 36 bytes while struct create_durable_handle_reconnect_v2 contains an
+extra four byte pad.
 
-Also add a new test case into test_cpuset_prs.sh to verify this change.
+Validate the durable context payload length against the corresponding
+payload member instead. Also keep the reconnect context authoritative
+when a later durable request context is present, matching the existing
+durable v1 reconnect behavior.
 
-Fixes: e2ffe502ba45 ("cgroup/cpuset: Add cpuset.cpus.exclusive for v2")
-Signed-off-by: Waiman Long <longman@redhat.com>
-Reviewed-by: Guopeng Zhang <zhangguopeng@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ adapted to 6.18.y: enable cpuset in ancestor matrix cgroups ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+This fixes smbtorture smb2.durable-v2-open.durable-v2-setinfo, where
+the durable v2 reconnect after SET_INFO was rejected with
+STATUS_INVALID_PARAMETER.
+
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Fixes: 542027e123fc ("ksmbd: add bounds check for durable handle context")
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/cgroup/cpuset.c                            | 10 ++++++++--
- tools/testing/selftests/cgroup/test_cpuset_prs.sh |  3 +++
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ fs/smb/server/smb2pdu.c |   15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index f2dd28b8a122b..fcbcd5b449edc 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -2486,10 +2486,16 @@ static void update_cpumasks_hier(struct cpuset *cs, struct tmpmasks *tmp,
- 		if (update_parent) {
- 			update_parent_effective_cpumask(cp, partcmd_update, NULL, tmp);
- 			/*
--			 * The cpuset partition_root_state may become
--			 * invalid. Capture it.
-+			 * Capture current partition_root_state as it may have
-+			 * changed. Recompute effective cpumask if changed.
- 			 */
- 			new_prs = cp->partition_root_state;
-+			if (new_prs != old_prs) {
-+				if (new_prs > 0)
-+					compute_partition_effective_cpumask(cp, tmp->new_cpus);
-+				else
-+					compute_effective_cpumask(tmp->new_cpus, cp, parent);
-+			}
- 		}
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -2841,9 +2841,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
  
- 		spin_lock_irq(&callback_lock);
-diff --git a/tools/testing/selftests/cgroup/test_cpuset_prs.sh b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-index 3a0d7d69a7de8..1359683858c9e 100755
---- a/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-+++ b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
-@@ -296,6 +296,9 @@ TEST_MATRIX=(
- 	" C1-4:X2-4:S+ C2-4:X3-4:S+:P1 C3-4:X4:P2 \
- 				   .      .      X5      .      .    0 A1:1-4|A2:2-4|A3:3-4 \
- 								       A1:P0|A2:P-1|A3:P-2 ."
-+	" C1-5:X3-5:S+:P2 C3-5:X4-5:S+:P2 C4-5:X5:P2 \
-+				   .    X1-4     .       .      .    0 A1:1-3|A2:4|A3:4 \
-+								       A1:P2|A2:P2|A3:P-2 1-4"
- 	" C1-4:X2-4:S+ C1-4:X3-4:S+:P1 C3-4:X4:P2 \
- 				   .      .      .      X1      .    0 A1:1-2|A2:3-4|A3:3-4 \
- 								       A1:P0|A2:P1|A3:P-2 ."
--- 
-2.53.0
-
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_handle_reconnect_v2)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(recon_v2->dcontext)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -2881,9 +2880,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
+ 
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(create_durable_reconn_t)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(recon->Data)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -2913,9 +2911,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
+ 
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_req_v2)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(durable_v2_blob->dcontext)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
 
 
