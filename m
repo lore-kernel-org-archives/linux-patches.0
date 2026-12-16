@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440865;
-	b=VB1L2q6nW6fRKaKGQETKO2oWFJqRYauzfG2HCeHfIQ5nJBTQ/1Hy3Z9NiQMWEu7K0fpL
-	 ywW007/WaBo5jesuTkirXHdgIHEqD3ZAxfHxW0qZCnLtzq4PdpDi+782R6y4IaNLyqoiQ
-	 UXiRnWiNtBOWixjVQ13dn8eWylXFCxrmmjslbheN16LSyD9zxStdbGWKo3ECLAlHJNZ0I
-	 SAc3FxiuC89UlxH4qQlqy8LnkKQ99gr0emPwblgxg23OZlfeSXu+IVruyHUmffqk1hjAX
-	 iQSWGrbpFlgmtR8JmYEkpV+nJs6s6UZ/gpg45RGreUElKsXgQYaQ/NSN0p2DH7KswTA==
+	t=1797440867;
+	b=cpOBMqDD0ha3tOtbg7RCPMXOSXQTTTJe7DrZdYgNEbgR3GfcR3WxkobTg/xHv8nkysQg
+	 NtFa5mh3C/5Zy1hJruoDe9SA1raGSCdq0viZ4ZRBvMXVzHqtFQFqrtM+0aO8yKa/f/7ZC
+	 4PUY0LXwVbPMYqKeuNoDTLvS3rt8nMbmOaUg3GwYwqWo4Lm/X9V4IkehX5XHHZ8tNV4pM
+	 Q5l0kJBtuk7ILRVttzSYOmznjmzAMjPB9AOjsmNCIY8lDE8UPmQlDycSgeTItO6LBdi5e
+	 mveBLhPO6NMhrvgLVG2w2rzIX15rUM9qar9qECoIUDl+9T6HifvSrY3p5tSB/r3WfBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440867;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g9+TQ+x1hs71lnNzYu7TibDbz7mYpJ+kBr+r3vlmnRc=;
-	b=qFvhPPXtpy0RrqBNWtIIvQUji1pCIMMJKP2RqdBbg88hXtai5c3FLbqv3DgCkuMyniwZ
-	 0ZrR2vQQzpX8TnXfij9qY/PS1oI2+DP2M818Iuilule/AlBHHXp3/IHuCce2qqwa06G46
-	 P/GI0hoHQOg9m/RQKER+/tJWgA7Uz6MHrTOwvfA59uofaoOGO+qERCovn8CNI2qF2hzc2
-	 uExGHude9wW6sfuSe+mZF+ts9pxoPINfbHsuPucdC2RtMWSDz5CLzGYorlR/Vz+X6ag13
-	 7jt6IwxF3j5I2tqPvyVxDK3TxsimQCgjs3UPV6ig7oTwMBQg78fpDpwJoyyvGgmvkvw==
+	bh=o9homq4dfm27fJqu4QwKHji42pM59psZXc+MkAb+tM0=;
+	b=QVwx4hpERsiNp/VAFBJhATynvo4QGiV3qPQGtsrp5HCFdgEbE/Ty5g0cvUM9PFRajf1v
+	 GirRIoIl3XTdZNIv8mVYLUbnQZtttFUiCs5raQQ+MGLPNCWm2bdGzkgbBWiZEliJS3Hio
+	 4veCo0TO3l/3Ca/hAOgrOaFhAMgk3enKgdr/56bMjHXL7VyhsuXiRiTTR6+qJcQt+3PQ2
+	 j3UoUvbNUDrxVX5Xe+lGpjXeJ4ni/Egxo3HbafIwNPVYO+2SluIBxh8lrlx6yW+yssM3r
+	 QEpbItgyX8rl+xmOhdsyRfV6iPYfkgJjAAujMT+2aYis9Snqk/SC8JMWmQLa235zg9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCeZwDMf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8kMQf0A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCAF606A31D;
-	Wed, 16 Dec 2026 17:07:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A6F606A31D;
+	Wed, 16 Dec 2026 17:07:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FCeZwDMf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6EF61F01562;
-	Wed, 16 Dec 2026 17:07:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8kMQf0A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B851F00936;
+	Wed, 16 Dec 2026 17:07:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440864;
-	bh=g9+TQ+x1hs71lnNzYu7TibDbz7mYpJ+kBr+r3vlmnRc=;
+	s=korg; t=1797440867;
+	bh=o9homq4dfm27fJqu4QwKHji42pM59psZXc+MkAb+tM0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FCeZwDMf6HZKxo1OK7CA9t2ARWyGPbRbtFWUv0RX2Hev1e5cbzygrL3OK2CIlDcWM
-	 HCwrCPbHGB4LpaRosyODowdIi8IhHUxi3LZ4nUfE/AxDaNZWiREv+AqXjKP7r/Z0ws
-	 qiJQYwrY42iCcjfyxQTlV+as/FKklSZim/f2gHIQ=
+	b=J8kMQf0ACp1/4ggIF+Zm4eGnIxSoxUQO2fRwkU+stDmFAjTr++uBg4W6LhsJGTTC/
+	 //MjyvbTpAtZd26y4TCByRlynuw3haKmM60k4YqaOySMEua/FaFZik4sm4eURA0cSN
+	 jQoH7ybgQtbiDKywkeUzoa0bIw9Jz/q1xAvm0H2Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Tung Nguyen <tung.quang.nguyen@est.tech>,
-	Willem de Bruijn <willemb@google.com>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 183/747] tipc: check the monitor record length before reading it
-Date: Wed, 16 Dec 2026 15:44:13 +0100
-Message-ID: <20261216145310.650199667@linuxfoundation.org>
+Subject: [PATCH 6.12 219/747] bpf, sockmap: Give no progs to a TCP listener
+Date: Wed, 16 Dec 2026 15:44:49 +0100
+Message-ID: <20261216145311.734098161@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,82 +70,112 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 8fe5b963ebd5b51df301f70ce2c686987df3af32 ]
+[ Upstream commit 7c036a39ba293186832436f2e6d2798f397f6fa7 ]
 
-tipc_mon_rcv() reads member_cnt, gen, ack_gen and len from the domain
-record before it checks that dlen covers the record header. A node
-whose monitor is not active sends its STATE messages without a record
-(tipc_mon_prep() leaves dlen at 0), which is the normal case in a
-cluster below the monitoring threshold, so the receiver reads these
-fields past the end of every such message:
+A psock with a verdict prog replaces sk_data_ready and sk_write_space of
+its socket. It saves the old callbacks, and the new callbacks call them.
+sock_map_link() does this to a TCP listener too. Its new sk_data_ready
+cannot read and does not call the old one. Thus it does not wake accept().
 
-  BUG: KMSAN: uninit-value in tipc_mon_rcv (net/tipc/monitor.c:499)
-   tipc_mon_rcv (net/tipc/monitor.c:499)
-   tipc_link_proto_rcv (net/tipc/link.c:2301)
-   tipc_link_rcv (net/tipc/link.c:1773)
-   tipc_rcv (net/tipc/node.c:2174)
-   tipc_udp_recv (net/tipc/udp_media.c:389)
-   udp_queue_rcv_one_skb (net/ipv4/udp.c:2433)
-  Uninit was created at:
-   __alloc_skb (net/core/skbuff.c:716)
-   tipc_msg_create (net/tipc/msg.c:104)
-   tipc_link_build_proto_msg (net/tipc/link.c:1857)
-   tipc_link_proto_rcv (net/tipc/link.c:2311)
+sk_clone() copies the new callbacks to each child, but not the psock.
+tcp_bpf_clone() restores only sk_prot. Without a psock the child loses data
+or does not wake its reader. If it gets a psock, the psock saves the copies
+as the old callbacks. Then sk_psock_verdict_data_ready() calls itself until
+the stack overflows. sk_psock_write_space() calls itself too, without end.
 
-Read the fields only after the dlen check.
+Give no progs to a TCP listener, as before the first commit below. A
+listener receives and sends no data. It stays in the map and keeps its own
+callbacks. Add this exception to map_sockmap.rst. A listener no longer gets
+-EBUSY from a second map with progs of the same kind.
 
-Fixes: 35c55c9877f8 ("tipc: add neighbor monitoring framework")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
-Link: https://patch.msgid.link/179636224074.1014632.10566081812466493344@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Since the second commit below, a socket keeps its psock when TCP unhashes
+it. sock_map_link() does not see the state that the socket gets later. Do
+not depend on TCP to keep such a socket out of TCP_LISTEN. Set both
+callbacks in tcp_bpf_clone() to the TCP defaults.
+
+Fixes: 0c48eefae712 ("sock_map: Lift socket state restriction for datagram sockets")
+Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Reviewed-by: John Fastabend <john.fastabend@gmail.com>
+Link: https://patch.msgid.link/20261102072112.4160195-7-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/tipc/monitor.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ Documentation/bpf/map_sockmap.rst |  4 +++-
+ net/core/sock_map.c               |  9 +++++++++
+ net/ipv4/tcp_bpf.c                | 15 +++++++++++++--
+ 3 files changed, 25 insertions(+), 3 deletions(-)
 
-diff --git a/net/tipc/monitor.c b/net/tipc/monitor.c
-index 5e4585b034970..687ee464544b2 100644
---- a/net/tipc/monitor.c
-+++ b/net/tipc/monitor.c
-@@ -481,25 +481,26 @@ void tipc_mon_rcv(struct net *net, void *data, u16 dlen, u32 addr,
- 		  struct tipc_mon_state *state, int bearer_id)
+diff --git a/Documentation/bpf/map_sockmap.rst b/Documentation/bpf/map_sockmap.rst
+index 2d630686a00ba..eb466b86df170 100644
+--- a/Documentation/bpf/map_sockmap.rst
++++ b/Documentation/bpf/map_sockmap.rst
+@@ -33,7 +33,9 @@ of ``__SK_DROP``, ``__SK_PASS``, or ``__SK_REDIRECT``.
+ 
+ When a socket is inserted into one of these maps, its socket callbacks are
+ replaced and a ``struct sk_psock`` is attached to it. Additionally, this
+-``sk_psock`` inherits the programs that are attached to the map.
++``sk_psock`` inherits the programs that are attached to the map. A TCP listener
++is an exception. It gets a ``struct sk_psock``, but it keeps its callbacks and
++inherits no programs.
+ 
+ A sock object may be in multiple maps, but can only inherit a single
+ parse or verdict program. If adding a sock object to a map would result
+diff --git a/net/core/sock_map.c b/net/core/sock_map.c
+index c95decca306fd..97bc74ed29cd3 100644
+--- a/net/core/sock_map.c
++++ b/net/core/sock_map.c
+@@ -227,6 +227,14 @@ static int sock_map_link(struct bpf_map *map, struct sock *sk)
+ 	struct sk_psock *psock;
+ 	int ret;
+ 
++	/*
++	 * A listener receives no data. With the callbacks of a verdict program
++	 * or a parser it would no longer wake accept(), and its children would
++	 * copy them.
++	 */
++	if (sk_is_tcp(sk) && sk->sk_state == TCP_LISTEN)
++		goto no_progs;
++
+ 	stream_verdict = READ_ONCE(progs->stream_verdict);
+ 	if (stream_verdict) {
+ 		stream_verdict = bpf_prog_inc_not_zero(stream_verdict);
+@@ -261,6 +269,7 @@ static int sock_map_link(struct bpf_map *map, struct sock *sk)
+ 		}
+ 	}
+ 
++no_progs:
+ 	psock = sock_map_psock_get_checked(sk);
+ 	if (IS_ERR(psock)) {
+ 		ret = PTR_ERR(psock);
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index c771e8da485e8..0ca9589533d84 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -788,7 +788,18 @@ void tcp_bpf_clone(const struct sock *sk, struct sock *newsk)
  {
- 	struct tipc_monitor *mon = tipc_monitor(net, bearer_id);
-+	u16 new_member_cnt, new_gen, acked_gen, arrv_dlen;
- 	struct tipc_mon_domain *arrv_dom = data;
- 	struct tipc_mon_domain dom_bef;
-+	bool probing = state->probing;
-+	int i, applied_bef, new_dlen;
- 	struct tipc_mon_domain *dom;
- 	struct tipc_peer *peer;
--	u16 new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
--	int new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
--	u16 new_gen = mon_le16_to_cpu(arrv_dom->gen);
--	u16 acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
--	u16 arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
--	bool probing = state->probing;
--	int i, applied_bef;
+ 	struct proto *prot = newsk->sk_prot;
  
- 	state->probing = false;
- 
- 	/* Sanity check received domain record */
--	if (new_member_cnt > MAX_MON_DOMAIN)
--		return;
- 	if (dlen < dom_rec_len(arrv_dom, 0))
- 		return;
-+	new_member_cnt = mon_le16_to_cpu(arrv_dom->member_cnt);
-+	new_dlen = dom_rec_len(arrv_dom, new_member_cnt);
-+	new_gen = mon_le16_to_cpu(arrv_dom->gen);
-+	acked_gen = mon_le16_to_cpu(arrv_dom->ack_gen);
-+	arrv_dlen = mon_le16_to_cpu(arrv_dom->len);
-+	if (new_member_cnt > MAX_MON_DOMAIN)
+-	if (is_insidevar(prot, tcp_bpf_prots))
+-		newsk->sk_prot = sk->sk_prot_creator;
++	if (!is_insidevar(prot, tcp_bpf_prots))
 +		return;
- 	if (dlen != dom_rec_len(arrv_dom, new_member_cnt))
- 		return;
- 	if (dlen < new_dlen || arrv_dlen != new_dlen)
++
++	newsk->sk_prot = sk->sk_prot_creator;
++	/*
++	 * sock_map_link() gives a listener no programs, but a socket which got
++	 * them in another state and listens now has the psock's sk_data_ready
++	 * and sk_write_space, and sock_copy() has copied them.
++	 * sk_psock_init() refuses a socket that has sk_user_data or a ULP, so
++	 * what the psock replaced were the defaults of a TCP socket.
++	 */
++	newsk->sk_data_ready = sock_def_readable;
++	newsk->sk_write_space = sk_stream_write_space;
+ }
+ #endif /* CONFIG_BPF_SYSCALL */
 -- 
 2.53.0
 
