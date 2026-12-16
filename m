@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433735;
-	b=DEbHxVNwlF7QeUyl0QBuIYGoDtqbdvPurlpnPb45ZYqcP8iaoK9AN6GFluB8TmQZZH7M
-	 NVDgOIVwlSeDs8m2/kZ7R7TFKcHP1ss455qJm9NZvVeZCIlBjv1bDU4yfKmOtMoy83Fne
-	 Og7xRAV93mVc+wxUEhFWSvZM1PdTeIT4kV9c9eDwZKBVhSMTOOYeb8cFK5TZR8lOjU2Zq
-	 Yy24V76iq8zJ7XT1HXTPoMjcxnHVWCrjXFWN9aZcZ3MRU4FDYYZ9NVLQdpHSr0A14hVD5
-	 qFCQe7cKOSi754iLHhMjqvAL32RQcptOvWJ2YHlgVilfsVI7EIPutTdWwWYhg8GQj9g==
+	t=1797433738;
+	b=WnfG+g4p9EY/GKKRoW+7vhD8iV/MzBWL24KqSDwdSsg/69rQ2/J7/jU9J+eoZVjpca8K
+	 3mm2K9GnTGGMS2+API8Syaaj94y7HSRKdy+/3eTYjJ3J55wMTfvW5Bv2M2Wsv7Tp8HL66
+	 I92g2xov4LoDvqfhImUIXA6B5V1JLfjiiKSa3xGPQVDctR+Rlslyy4x/9K0W7DSu5Y0oR
+	 D+mP7gNuzkq1W7LRQnftEJtRghVocpByvLoX77GhXl9F1vkIjYlbcjqqd2QU0nsD2v3qX
+	 G6wsl6HFkqXT80HfAXH7atzK28z5i4n8CfGrp5mcPrPkr289keEU7akL/LsGNEGkxOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433738;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k0h8UV37RY9GwvDeYIuOkhijli13NUz5ZzWuyroMTXw=;
-	b=WfTzKnj769W1FclsokN52Du6a334wH7cpvULVc1p1Aj+KfLcEChzc3jM04iYqkDsSxSP
-	 14SZPeirnRDGVa4wVrNZHSGOgvISvRBCRgUdx2m1CLlCLVOq5JJwE6/3ARYi+pqrz9fvi
-	 6xZyLM20GJtOjRNrn8GQeshwYfYf4dTA8suKuRUEiNKFERFR782Y91n3SxBXsA55C9yJ5
-	 oalBn0xYVa6K5K0fTA3ikB+vPb5S47xuJvgigwQfmaQjI4UxvE0SkcFAYMqlihA5Z2Sj1
-	 CAvi/MzTsJ2etwUdHIDkUCq9NrVKUzqbyQQYM0+k63Pb2uqs/DaN9uBDQums9dbB0cA==
+	bh=9xxUu+3LmgpFMeBp7dAaQYyJxG0xXGH7NyJcP1ODOmA=;
+	b=JoqQHGfasDpPiq/HQllWB3UbZDXFMdSypxaQbxwHrr/nP2355x8+snGvSuZpBRbkPvcZ
+	 NWsQUfYYlcXr7lWOwlJPJ8b9a2aPgMx6/r3oQnP/NJ5qvVb6hMZmcsBRBdTRrmERpzgBL
+	 cjpyJKz+fwgmKyYRyNqpfKRkUY10l23DInfHHopz0qKfEG0z06qMEQcfPAJU5diSCQ+9g
+	 5aO5SaIrPST1S2sgXfgwmJxnfemNBGAwenjI/ZjEAjYXLkoE4ZEnurGTBM6Y32XslG0cK
+	 cWog5EsAnunscL+CTT8EC861N1V/nBWRchDvgAc3aJZFn4piob8ZuMIbwxRJf3FChqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Gg/45FKs";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUx6SoZV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32C1F606A31D;
-	Wed, 16 Dec 2026 15:08:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED6E6606A321;
+	Wed, 16 Dec 2026 15:08:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gg/45FKs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 40E701F00936;
-	Wed, 16 Dec 2026 15:08:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUx6SoZV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0941F00936;
+	Wed, 16 Dec 2026 15:08:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433734;
-	bh=k0h8UV37RY9GwvDeYIuOkhijli13NUz5ZzWuyroMTXw=;
+	s=korg; t=1797433737;
+	bh=9xxUu+3LmgpFMeBp7dAaQYyJxG0xXGH7NyJcP1ODOmA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gg/45FKsUYMVbUNIPe9e5yKAoeCUpMw+aKBI4Gt/2+volEI4SDiHDWigYRBUlOdKE
-	 X9WxyuFNzKJYfhww0cVNpJBxvGAmhoE3WPEk0NmMQDP3YVjxY/Rbz5OKjc4rssMekb
-	 lumeQ7A3xURX8ZIEXWlA1Cb6iOxWoH+qioNuLVxs=
+	b=KUx6SoZVJheFlcAZK7CDbnR7XBXM9JlMjz6GfCZU/rBFsm6B/ieqxpP62fnMEilo4
+	 3Ymxt2RgFSVcF2k2f/WruvkKNi1SDFNkOuqQJIQRVkDn9V6oJrQPm0GXRHgCgIT87n
+	 DRi2uN33k4Ni+Hhdi1rmvAgx1wzOqYk3bH59pGXU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+	Hex Lindqvist <hex@freenixos.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0310/1124] ASoC: mediatek: mt8195: Fix ETDM3_OUT DAI startup error
-Date: Wed, 16 Dec 2026 15:40:51 +0100
-Message-ID: <20261216145350.217589648@linuxfoundation.org>
+Subject: [PATCH 7.3 0311/1124] Bluetooth: btintel: Dont log unsupported debug features as an error
+Date: Wed, 16 Dec 2026 15:40:52 +0100
+Message-ID: <20261216145350.241930902@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,93 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+From: Hex Lindqvist <hex@freenixos.com>
 
-[ Upstream commit 1d1b67dcd40ae9a8dfcc823d913852b2ead05bcb ]
+[ Upstream commit b05fb50e255a3214683ee3f6a9433ea442c0ce04 ]
 
-mtk_dai_hdmitx_dptx_startup(), used by both ETDM3_OUT and DPTX DAI as
-startup callbacks, calls mtk_dai_etdm_enable_mclk() to enable the MCLK
-clock linked to the giveb DAI.
-For ETDM3_OUT DAI case, mtk_dai_etdm_enable_mclk() always returns
-EINVAL error because no clock divider is mapped for this DAI in
-mtk_dai_etdm_get_clkdiv_id_by_dai_id(), contrary to DPTX DAI that has
-one mapped, and this lookup failure is processed as an error.
+Since commit af395330abed ("Bluetooth: btintel: Add Intel devcoredump
+support"), setup sends Read Supported Features (0xfca6) to decide
+whether to register devcoredump. Older controllers such as the 8260
+and 8265 reject it with Command Disallowed, so every probe logs:
 
-Since commit 1d6f1785d903 ("ASoC: mediatek: mt8195: Fix HDMI TX startup
-error handling"), mtk_dai_hdmitx_dptx_startup() now propagates the
-error returned by mtk_dai_etdm_enable_mclk() and it leads the ETDM3_OUT
-DAI startup to fail systematically. The error was previously present
-but since it was silently ignored, the startup sequence could continue
-anyway.
+  Bluetooth: hci0: Reading supported features failed (-16)
+  Bluetooth: hci0: Error reading debug features
 
-Same thing also occurs in mtk_dai_hdmitx_dptx_shutdown(), when calling
-mtk_dai_etdm_disable_mclk(), that also returns EINVAL for this DAI and
-for the same reason. But its return code is not checked in
-mtk_dai_hdmitx_dptx_shutdown, so the error has no effect.
+This is harmless: it happens after the firmware is loaded and only
+means devcoredump is not registered.
 
-Since there is no need to enable or disable the MCLK for ETDM3_OUT DAI,
-and no benefit to handle a systematic error, that could be avoided in
-the first place, add dedicated startup and shutdown callbacks to only
-perform the needed actions for this DAI.
+Log the failure at debug level there, and keep the error in
+btintel_set_quality_report(), where the user asked for the feature.
 
-Fixes: 1d6f1785d903 ("ASoC: mediatek: mt8195: Fix HDMI TX startup error handling")
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Acked-by: bui duc phuc <phucduc.bui@gmail.com>
-Link: https://patch.msgid.link/20261112-mt8195-dai-etdm-fix-startup-v1-1-2a9fb98b9f6e@collabora.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Tested on an 8265 (8087:0a2b): the messages are gone and Bluetooth
+works as before.
+
+AI was used to help write and test this patch.
+
+Fixes: af395330abed ("Bluetooth: btintel: Add Intel devcoredump support")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=219387
+Signed-off-by: Hex Lindqvist <hex@freenixos.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/soc/mediatek/mt8195/mt8195-dai-etdm.c | 30 +++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
+ drivers/bluetooth/btintel.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c b/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c
-index 8fa830a575029..b0c4c3136147e 100644
---- a/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c
-+++ b/sound/soc/mediatek/mt8195/mt8195-dai-etdm.c
-@@ -2355,6 +2355,32 @@ static void mtk_dai_hdmitx_dptx_shutdown(struct snd_pcm_substream *substream,
- 		mt8195_afe_disable_clk(afe, afe_priv->clk[cg_id]);
- }
+diff --git a/drivers/bluetooth/btintel.c b/drivers/bluetooth/btintel.c
+index 85cbcfbea81a7..c0e91de8b83e7 100644
+--- a/drivers/bluetooth/btintel.c
++++ b/drivers/bluetooth/btintel.c
+@@ -1460,11 +1460,8 @@ static int btintel_read_debug_features(struct hci_dev *hdev,
+ 	 */
+ 	skb = __hci_cmd_sync(hdev, 0xfca6, sizeof(page_no), &page_no,
+ 			     HCI_INIT_TIMEOUT);
+-	if (IS_ERR(skb)) {
+-		bt_dev_err(hdev, "Reading supported features failed (%ld)",
+-			   PTR_ERR(skb));
++	if (IS_ERR(skb))
+ 		return PTR_ERR(skb);
+-	}
  
-+static int mtk_dai_etdm3_startup(struct snd_pcm_substream *substream,
-+				       struct snd_soc_dai *dai)
-+{
-+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+	struct mt8195_afe_private *afe_priv = afe->platform_priv;
-+	int cg_id = mtk_dai_etdm_get_cg_id_by_dai_id(dai->id);
-+
-+	if (cg_id < 0)
-+		return -EINVAL;
-+
-+	return mt8195_afe_enable_clk(afe, afe_priv->clk[cg_id]);
-+}
-+
-+static void mtk_dai_etdm3_shutdown(struct snd_pcm_substream *substream,
-+					 struct snd_soc_dai *dai)
-+{
-+	struct mtk_base_afe *afe = snd_soc_dai_get_drvdata(dai);
-+	struct mt8195_afe_private *afe_priv = afe->platform_priv;
-+	int cg_id = mtk_dai_etdm_get_cg_id_by_dai_id(dai->id);
-+
-+	if (cg_id < 0)
-+		return;
-+
-+	mt8195_afe_disable_clk(afe, afe_priv->clk[cg_id]);
-+}
-+
- static unsigned int mtk_dai_get_dptx_ch_en(unsigned int channel)
- {
- 	switch (channel) {
-@@ -2541,8 +2567,8 @@ static const struct snd_soc_dai_ops mtk_dai_hdmitx_dptx_ops = {
+ 	if (skb->len != (sizeof(features->page1) + 3)) {
+ 		bt_dev_err(hdev, "Supported features event size mismatch");
+@@ -1581,8 +1578,10 @@ int btintel_set_quality_report(struct hci_dev *hdev, bool enable)
+ 	 * supported, need to load the additional DDC config to enable.
+ 	 */
+ 	err = btintel_read_debug_features(hdev, &features);
+-	if (err)
++	if (err) {
++		bt_dev_err(hdev, "Reading supported features failed (%d)", err);
+ 		return err;
++	}
  
- static const struct snd_soc_dai_ops mtk_dai_hdmitx_dptx_ops2 = {
- 	.probe		= mtk_dai_etdm_probe,
--	.startup	= mtk_dai_hdmitx_dptx_startup,
--	.shutdown	= mtk_dai_hdmitx_dptx_shutdown,
-+	.startup	= mtk_dai_etdm3_startup,
-+	.shutdown	= mtk_dai_etdm3_shutdown,
- 	.hw_params	= mtk_dai_hdmitx_dptx_hw_params,
- 	.trigger	= mtk_dai_hdmitx_dptx_trigger,
- 	.set_sysclk	= mtk_dai_hdmitx_dptx_set_sysclk,
+ 	/* Set or reset the debug features. */
+ 	if (enable)
+@@ -1633,7 +1632,7 @@ static int btintel_register_devcoredump_support(struct hci_dev *hdev)
+ 
+ 	err = btintel_read_debug_features(hdev, &features);
+ 	if (err) {
+-		bt_dev_info(hdev, "Error reading debug features");
++		bt_dev_dbg(hdev, "Reading supported features failed (%d)", err);
+ 		return err;
+ 	}
+ 
 -- 
 2.53.0
 
