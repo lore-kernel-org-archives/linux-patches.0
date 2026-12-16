@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440159;
-	b=w5K9H4k0ELV5Raq4klapDJBHGpTXBu4FkeuTHssgYTryW1RcYw3B9g/YvdOH6CQt59ny
-	 0YjJIThf/rwOSE6fNZ5ehqPMarFzsuqGe4v36DbkluIHmfSe0ZigxGxE51t3Kg0FYdfCY
-	 wfi8xAIMjO4b3SRfumkOxmjk3evv9bXc0ZxhcAtx5iqeqDt856X904VXNQ8QGmGA35zya
-	 g9RJKGovBatE+mL5/3/oMvlFE/7+dyXE71BYYVYYnnvlfiqDe31oNwok9Y90ADzWAwsdu
-	 SkAAGp8XTsVIjR7TZnw4g0tNDYxJwqsra9KIhp6jUjX7vlWTEo7YGa9Q25UxoOaxekw==
+	t=1797440162;
+	b=TqY+dTzW8yLkLcdJXuD/0/hCsm2pNotvuh9xXPQ/AIc2Flz6ycodeav1lEFVJ1s27HBd
+	 qnmeq8xHFx5vmQmIyoB8phN6RiTD6Z59ySrvBrWRzZ+3ptTUTBDRnSkLhK7MagZHWySe2
+	 eehLuD5AdcTVFdSz/Zeae5RU573LKdfz/BOsBBt51I1PP5c+TsuTkCe78cSSQbdiIiBoF
+	 Gf/gjAx4SCLCCOZLHCkr19H/R5jkSXeEFlHwvOlFFc4LmFGGwINphao5g7XcbGKMXsQHY
+	 +rF/qIMxMnc+61DuzB+Hou4pRUcoR/ieGc5QGW34+SbHK0wcorIJHzO7eigDWc9jNnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440162;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=AOIHvFcv/Mk8iag2Bqr77bYIujbz+EKT/IvJlm66kqA=;
-	b=WMEKCpSvPEAzpNCByOL5i3gcqDZswlowxX/giEpwAu58SiaBULzErfDrWECP7/QZb9tK
-	 ZlbRIIMi16jlkYGaONZGtT53iAgof1/T2O7OSOsTTx9C0DBBYYFkmhYmTMdHpAhK56kXR
-	 nARvDTVjiydI4Pi20jcKHjCLJzmrYomfzSi3sPDLUA+hsLGKOhsURZkADZvs2kONDsuTw
-	 MUjfxcVjehlIL6cBiVb15EHArk0pp45D6tiUyuE5Iy5eyeKuqqdGTdZuV4xCGZJMiEFt+
-	 dukya7mlxxqq4CoqIIVJcGjRkg37YxLuj6RL3dfHK2mArywRzJlHFdhNkZ+KapCj/NQ==
+	bh=NUenTPGWV60pE9Al51YySUBjTf2z/HGjELX6damfk04=;
+	b=XSd8ykK1+GXnDo35hIbZ0Zo72J6G7jv7CNXeB2i2K6EaL+qVMK9pu+RW2Cqqu173c0Ux
+	 vABMV/ked/I8+cJU1AkyLaoo0QjyfoLrHXywqoo96GYKnjpOnSOhvpGypSJiealuwVR9P
+	 VqBBaMnU6MSyAB4IoZmJJLq1DTr2uYAz6vlNY1qgQHYV5Oj9WGDpNBtznnnIlXJWeLmfY
+	 Yw7h9WqNJsREsUBZGFtdePFfoBPx1zoSzuxeMblf3xUzr2L09olOjxg7xQ0atC35sdYRT
+	 nTCI8xTago/DJ0VJMY+AyYuuHk9kErb/0GgQuh49qs1aI06FNaFaqY7eS11x0hA54+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8gN0NEw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WA+L3ipv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC632606A33F;
-	Wed, 16 Dec 2026 16:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99944606A321;
+	Wed, 16 Dec 2026 16:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T8gN0NEw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07061F01567;
-	Wed, 16 Dec 2026 16:55:58 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WA+L3ipv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD6C1F01565;
+	Wed, 16 Dec 2026 16:56:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440159;
-	bh=AOIHvFcv/Mk8iag2Bqr77bYIujbz+EKT/IvJlm66kqA=;
+	s=korg; t=1797440162;
+	bh=NUenTPGWV60pE9Al51YySUBjTf2z/HGjELX6damfk04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T8gN0NEw0qA871G5gnemOIxLxazTr9TdxSFaATtUzWVAz6/qfNPiJgo23M4Z7xe0b
-	 TvdUn5JYFSGaKcxKEcWF+z2uw5W/nZ4ZZM/BexYttG+HR6YpTsUAYc2D0V7AZrjmHL
-	 lrO1YQ3aIFwVufmw0Jr7EuR7X7yVI/G/569bp1c0=
+	b=WA+L3ipvc/il1QpmMnn3viKVctF68Wh9R2DcuF7qYyVSdUQ1zzjAIIk6HUVOBjCy6
+	 oBFpQpidF7u3luvQW38QIYiMHGpM22ZoADTFK0k+Nk2IonXRWGw8mIjepwJUPZ2I4J
+	 nWB8M27CHAj+Dpq2zt6Hmvs7foBj6d/5bkCb0ieI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sumeet Pawnikar <sumeet4linux@gmail.com>,
+	Thorsten Blum <blum@kernel.org>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 952/986] thermal: Replace sprintf() with sysfs_emit() for sysfs show functions
-Date: Wed, 16 Dec 2026 15:53:31 +0100
-Message-ID: <20261216145351.805130495@linuxfoundation.org>
+Subject: [PATCH 6.18 953/986] thermal: sysfs: Fix indentation in create_s32_tzp_attr()
+Date: Wed, 16 Dec 2026 15:53:32 +0100
+Message-ID: <20261216145351.828448084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,198 +68,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sumeet Pawnikar <sumeet4linux@gmail.com>
+From: Thorsten Blum <blum@kernel.org>
 
-[ Upstream commit 7cb776b74c666c04c9fa10482b0e4d9f049d4fc2 ]
+[ Upstream commit 361da59d7909a63b978fa1cd19cde65c34c86ffd ]
 
-Replace all sprintf() calls with sysfs_emit() and sysfs_emit_at() in
-sysfs show functions.
+Indent the show callback consistently with the store callback and use an
+early return if the thermal zone parameters are not available.
 
-sysfs_emit() and sysfs_emit_at() are preferred over sprintf() for
-formatting sysfs output as they provide better bounds checking and
-prevent potential buffer overflows.
-
-Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
-Link: https://patch.msgid.link/20260110092851.9078-1-sumeet4linux@gmail.com
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://patch.msgid.link/20261003000011.58045-3-blum@kernel.org
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Stable-dep-of: 52424a7805a0 ("thermal: sysfs: take the zone lock in the tzp attribute handlers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/thermal/thermal_hwmon.c |    4 ++--
- drivers/thermal/thermal_sysfs.c |   36 ++++++++++++++++++------------------
- 2 files changed, 20 insertions(+), 20 deletions(-)
+ drivers/thermal/thermal_sysfs.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
---- a/drivers/thermal/thermal_hwmon.c
-+++ b/drivers/thermal/thermal_hwmon.c
-@@ -64,7 +64,7 @@ temp_input_show(struct device *dev, stru
- 	if (ret)
- 		return ret;
- 
--	return sprintf(buf, "%d\n", temperature);
-+	return sysfs_emit(buf, "%d\n", temperature);
- }
- 
- static ssize_t
-@@ -85,7 +85,7 @@ temp_crit_show(struct device *dev, struc
- 	if (ret)
- 		return ret;
- 
--	return sprintf(buf, "%d\n", temperature);
-+	return sysfs_emit(buf, "%d\n", temperature);
- }
- 
- 
 --- a/drivers/thermal/thermal_sysfs.c
 +++ b/drivers/thermal/thermal_sysfs.c
-@@ -29,7 +29,7 @@ type_show(struct device *dev, struct dev
- {
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
- 
--	return sprintf(buf, "%s\n", tz->type);
-+	return sysfs_emit(buf, "%s\n", tz->type);
- }
- 
- static ssize_t
-@@ -41,7 +41,7 @@ temp_show(struct device *dev, struct dev
- 	ret = thermal_zone_get_temp(tz, &temperature);
- 
- 	if (!ret)
--		return sprintf(buf, "%d\n", temperature);
-+		return sysfs_emit(buf, "%d\n", temperature);
- 
- 	if (ret == -EAGAIN)
- 		return -ENODATA;
-@@ -57,9 +57,9 @@ mode_show(struct device *dev, struct dev
- 	guard(thermal_zone)(tz);
- 
- 	if (tz->mode == THERMAL_DEVICE_ENABLED)
--		return sprintf(buf, "enabled\n");
-+		return sysfs_emit(buf, "enabled\n");
- 
--	return sprintf(buf, "disabled\n");
-+	return sysfs_emit(buf, "disabled\n");
- }
- 
- static ssize_t
-@@ -97,7 +97,7 @@ trip_point_type_show(struct device *dev,
- {
- 	struct thermal_trip *trip = thermal_trip_of_attr(attr, type);
- 
--	return sprintf(buf, "%s\n", thermal_trip_type_name(trip->type));
-+	return sysfs_emit(buf, "%s\n", thermal_trip_type_name(trip->type));
- }
- 
- static ssize_t
-@@ -142,7 +142,7 @@ trip_point_temp_show(struct device *dev,
- {
- 	struct thermal_trip *trip = thermal_trip_of_attr(attr, temp);
- 
--	return sprintf(buf, "%d\n", READ_ONCE(trip->temperature));
-+	return sysfs_emit(buf, "%d\n", READ_ONCE(trip->temperature));
- }
- 
- static ssize_t
-@@ -188,7 +188,7 @@ trip_point_hyst_show(struct device *dev,
- {
- 	struct thermal_trip *trip = thermal_trip_of_attr(attr, hyst);
- 
--	return sprintf(buf, "%d\n", READ_ONCE(trip->hysteresis));
-+	return sysfs_emit(buf, "%d\n", READ_ONCE(trip->hysteresis));
- }
- 
- static ssize_t
-@@ -213,7 +213,7 @@ policy_show(struct device *dev, struct d
- {
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
- 
--	return sprintf(buf, "%s\n", tz->governor->name);
-+	return sysfs_emit(buf, "%s\n", tz->governor->name);
- }
- 
- static ssize_t
-@@ -260,7 +260,7 @@ sustainable_power_show(struct device *de
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
- 
- 	if (tz->tzp)
--		return sprintf(buf, "%u\n", tz->tzp->sustainable_power);
-+		return sysfs_emit(buf, "%u\n", tz->tzp->sustainable_power);
- 	else
- 		return -EIO;
- }
-@@ -291,7 +291,7 @@ sustainable_power_store(struct device *d
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
+@@ -288,12 +288,12 @@ sustainable_power_store(struct device *d
+ 	name##_show(struct device *dev, struct device_attribute *devattr, \
+ 		char *buf)						\
+ 	{								\
+-	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
++		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
++									\
++		if (!tz->tzp)						\
++			return -EIO;					\
  									\
- 	if (tz->tzp)							\
--		return sprintf(buf, "%d\n", tz->tzp->name);		\
-+		return sysfs_emit(buf, "%d\n", tz->tzp->name);		\
- 	else								\
- 		return -EIO;						\
+-	if (tz->tzp)							\
+ 		return sysfs_emit(buf, "%d\n", tz->tzp->name);		\
+-	else								\
+-		return -EIO;						\
  	}								\
-@@ -505,7 +505,7 @@ cdev_type_show(struct device *dev, struc
- {
- 	struct thermal_cooling_device *cdev = to_cooling_device(dev);
- 
--	return sprintf(buf, "%s\n", cdev->type);
-+	return sysfs_emit(buf, "%s\n", cdev->type);
- }
- 
- static ssize_t max_state_show(struct device *dev, struct device_attribute *attr,
-@@ -513,7 +513,7 @@ static ssize_t max_state_show(struct dev
- {
- 	struct thermal_cooling_device *cdev = to_cooling_device(dev);
- 
--	return sprintf(buf, "%ld\n", cdev->max_state);
-+	return sysfs_emit(buf, "%ld\n", cdev->max_state);
- }
- 
- static ssize_t cur_state_show(struct device *dev, struct device_attribute *attr,
-@@ -526,7 +526,7 @@ static ssize_t cur_state_show(struct dev
- 	ret = cdev->ops->get_cur_state(cdev, &state);
- 	if (ret)
- 		return ret;
--	return sprintf(buf, "%ld\n", state);
-+	return sysfs_emit(buf, "%ld\n", state);
- }
- 
- static ssize_t
-@@ -638,7 +638,7 @@ static ssize_t total_trans_show(struct d
- 		return 0;
- 
- 	spin_lock(&stats->lock);
--	ret = sprintf(buf, "%u\n", stats->total_trans);
-+	ret = sysfs_emit(buf, "%u\n", stats->total_trans);
- 	spin_unlock(&stats->lock);
- 
- 	return ret;
-@@ -664,8 +664,8 @@ time_in_state_ms_show(struct device *dev
- 	update_time_in_state(stats);
- 
- 	for (i = 0; i <= cdev->max_state; i++) {
--		len += sprintf(buf + len, "state%u\t%llu\n", i,
--			       ktime_to_ms(stats->time_in_state[i]));
-+		len += sysfs_emit_at(buf, len, "state%u\t%llu\n", i,
-+				     ktime_to_ms(stats->time_in_state[i]));
- 	}
- 	spin_unlock(&stats->lock);
- 
-@@ -846,7 +846,7 @@ trip_point_show(struct device *dev, stru
- 
- 	instance = container_of(attr, struct thermal_instance, attr);
- 
--	return sprintf(buf, "%d\n", thermal_zone_trip_id(tz, instance->trip));
-+	return sysfs_emit(buf, "%d\n", thermal_zone_trip_id(tz, instance->trip));
- }
- 
- ssize_t
-@@ -856,7 +856,7 @@ weight_show(struct device *dev, struct d
- 
- 	instance = container_of(attr, struct thermal_instance, weight_attr);
- 
--	return sprintf(buf, "%d\n", instance->weight);
-+	return sysfs_emit(buf, "%d\n", instance->weight);
- }
- 
- ssize_t weight_store(struct device *dev, struct device_attribute *attr,
+ 									\
+ 	static ssize_t							\
 
 
