@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438986;
-	b=3ereUB6oD9MosN3PGzX+cgVSda+th2dN1i/oz/ZBwNavTx8K9S+/ucdWE1r5Lw8VwF0w
-	 46q37qfhaG6qj3Y6gwoV779ey0kSEsimiX8zDGkHy3gn47yfr9tceM3o9WEDrF7mc2A58
-	 bnH3zmJVKNhBXftGMCm+EOzpiwRRYxHqCvLQO9LmwkS5co7TUXjjTGOkmE+0HPLYZ7BO/
-	 MxWy4RrzZX5Un1wCBeIyECIevnEvQI3pj0T4BoGP8HkWYR9sHpiHmzNjuTvCi2cjtRNvs
-	 kvKPNUXz3/8f8YM9WeGHRCwDSDEl54LBoJhL9XAEk+VBG2IydM4Wnrt/Aqdc1iwZNuA==
+	t=1797438989;
+	b=zgDURggo0YtErpai/GbNFiW4TTSkcLgxSIlcx4jCKDBr/EpPSHIB8LL5veH+H14mOspN
+	 jMwA0c5XBQJmwMpsFLEFLbqjItFRsoo3Wk21yMtqJPsAv1w9K1dmAMWE1SA9MM7jB4G9c
+	 Dt9aCGzLnoqImJPWAgE4YjeslLbWLHAvJDwvt+DfAJh3LEQzjToZOGjEhGANomqk9+wBV
+	 EZSIjKroKe9BNptGoLHmOdOF9dFxAzVht7nxkoritqslJh06WqWPrCK9qj/kABbhPu5rl
+	 z1cW0veECQxLftph6zfupa2Lq1FGuV+oR7ei+YzliX6KAbXaVltjE8FCgmg/RSIMIAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438986;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438989;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HBUh1iDD2z/WnI1M948B/GvMz3zVy1VYVdObvCGAxa0=;
-	b=hZKbhHRHdjOEXiQQcjAIfHALURYt1t1qd2UFti5/xKUdaLrHWR6SrXP3lRutPi6Izv5c
-	 SWFVSMA+yZLnGp0n6VEEm7ppzlkxTCEOQSX5ZPDPEMkXz78gVBe3n6EZ/tvUfeBicvGbx
-	 vg2OR2XIyOSUs4c7IqoewzH06c+2iYhOR6DD8VM1TIrE2YawQVQrF7PE5tN+4vDPMC9Fy
-	 8aGzACSunmS3KB+64iL1hicXlkh5vrgdJ0LG5ZF/cweLC5SqaP1i8FKzlecHcI5bv12HW
-	 2uwVyIqmy+92U4zu3mMMvdd2/JaSpP2iBOGq1zIgZ1B9Dy6dKEvy9YG1IAaToA7jp2w==
+	bh=kxGm6/D1N2jmuAT6ze0NW13xmgaIkjq9iHJtCXfJwZ4=;
+	b=pyjAQoLzg1JLXseqmgUMsvgSpnvzJPK1/tEJ4ei23J7c5IhBzh0V4RlzF+smKiywA+WL
+	 /0NhwU5ev0fpQsQkqExp1Yk10s9Yln4NEtvmdl0f/6jiK2nIlETm12S06uFSCpOjyR9qK
+	 +KmVTI+n32pD4B9bQq/BxP5urg5H6q3zk+VBNmxxWNe1QxKn03j2XcL0Qc6kYjdWDh5Ny
+	 jq8SUEJhpzzWtIYNMDiVhtogRUZqQ46qWObe0Sn/Q4dOkExMPe2YtdrWw04eLCE7ZzIl7
+	 K5cU4EHTkjX8f6f/3uX5xj0dUNUDfL9ZuOQehGNO4VFAk3myMebQII3jJn8gzyl6xcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BNXruD34;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uix9ASBH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A3C606A324;
-	Wed, 16 Dec 2026 16:36:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28AC1606A31D;
+	Wed, 16 Dec 2026 16:36:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BNXruD34
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86AB71F00936;
-	Wed, 16 Dec 2026 16:36:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Uix9ASBH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F6921F00936;
+	Wed, 16 Dec 2026 16:36:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438986;
-	bh=HBUh1iDD2z/WnI1M948B/GvMz3zVy1VYVdObvCGAxa0=;
+	s=korg; t=1797438989;
+	bh=kxGm6/D1N2jmuAT6ze0NW13xmgaIkjq9iHJtCXfJwZ4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BNXruD34rlIu5QLRgk49MiRSQYapxspqEm992UzcJHY7uw7q8DZsXFZTyXaG6M6N4
-	 x87+Ki1zk2Xpl8TeAwV1gDUt1nofd72AaUKLpADXFWULikV4s+KrG/83scrLeAS1zR
-	 FLUFXA33rM27NQRehKoRh+XstX1ipu5lxcv13OmY=
+	b=Uix9ASBH/zOS2DxGBGf/7ILm6ba3nEdz1nblihkJfLLTny8GLpUlV3zgisGr6vrS4
+	 SrjMTXPEEQKDYxycfMbOPEqjv1vOsVPaqP8nPSaiOtRH3+BsGdbmcdGCHqmb4Fuaif
+	 uiGijezIZ0yzbJidM2uBB92KqjXXPYPw7tiuwWgU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lijo Lazar <lijo.lazar@amd.com>,
-	Priya Hosur <Priya.Hosur@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 537/986] drm/amd/pm: restore the forced performance level after a reset
-Date: Wed, 16 Dec 2026 15:46:36 +0100
-Message-ID: <20261216145341.830898938@linuxfoundation.org>
+	Alex Deucher <alexander.deucher@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>
+Subject: [PATCH 6.18 538/986] drm/amd: Apply the suspend state guard to dGPUs
+Date: Wed, 16 Dec 2026 15:46:37 +0100
+Message-ID: <20261216145341.852833349@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,193 +67,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Priya Hosur <Priya.Hosur@amd.com>
+From: Mario Limonciello <mario.limonciello@amd.com>
 
-commit def748a82ab48c6d1f0f6eae10a9e8b4b01bdbf1 upstream.
+commit e6d737e50a164183cfe899674eded9cd7cc28baf upstream.
 
-After a GPU reset PMFW is reinitialised and comes back on its default
-curve, while smu_dpm.dpm_level still holds the level the user forced. On
-an SMU 14.0.1 APU with the level set to high, gfxclk drops from 2.8GHz to
-600MHz while sysfs still reports high. Writing the same level again does
-not help, as amdgpu_dpm_force_performance_level() returns early when the
-requested level matches the cached one.
+Commit 2aabd44aa8a3 ("drm/amd: Forbid suspending into non-default
+suspend states") refuses to suspend into a different state than the
+previous one, so that a failed 'deep' suspend isn't followed by an
+'s2idle' fallback.  The check lives in the branch taken when neither
+in_s0ix nor in_s3 is set.
 
-smu_late_init() does not re-program the level either, as the
-AMD_PP_TASK_COMPLETE_INIT path compares the cached level against itself.
+amdgpu_acpi_is_s3_active() is always true for a dGPU, so in_s3 is
+always set and the guard is never evaluated.  A dGPU whose S3 attempt
+is aborted (e.g. "Wakeup pending. Abort CPU freeze" after the noirq
+ASIC reset) is then allowed to suspend to s2idle, and fails to resume
+with an unresponsive SMU and a failed GPU reset.
 
-amdgpu_dpm_reapply_umd_profile() replays the retained level after reset
-and resume, but only for the PROFILE_* levels, and returns early for any
-other level.
+Evaluate the guard before in_s0ix/in_s3 are decided so it applies to
+all devices, and so that a rejected suspend doesn't leave a stale flag
+behind.
 
-Restore every level through this common path and rename it to
-amdgpu_dpm_reapply_performance_level(). The PROFILE_* levels keep their
-UMD pstate handling, other levels only replay the level itself. auto is
-skipped, as PMFW comes back in auto, as it does at probe. If replaying a
-non-profile level fails, the failure is logged and the level the user
-asked for is kept.
-
-smu_reapply_power_state_dynamic() duplicates
-smu_adjust_power_state_dynamic() with the display settings skipped and
-the level forced, so call that instead.
-
-v2: restore the forced level instead of reporting the default after the
-    reset (Lijo).
-
-v3: use the force_performance_level argument of
-    smu_adjust_power_state_dynamic() instead of switching the cached level
-    to auto first.
-
-v4: restore the level through the common reapply path instead of
-    smu_handle_task(), rename amdgpu_dpm_reapply_umd_profile() to
-    amdgpu_dpm_reapply_performance_level(), replay non-profile levels
-    directly and replace the body of smu_reapply_power_state_dynamic()
-    (Lijo). Add the Fixes tag (Kevin).
-
-Fixes: 580ad7cbd4b7 ("drm/amdgpu/swsmu: Only force workload setup on init")
-Reviewed-by: Lijo Lazar <lijo.lazar@amd.com>
-Suggested-by: Lijo Lazar <lijo.lazar@amd.com>
-Signed-off-by: Priya Hosur <Priya.Hosur@amd.com>
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6202
+Fixes: 2aabd44aa8a3 ("drm/amd: Forbid suspending into non-default suspend states")
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Link: https://patch.msgid.link/20261202233927.947719-1-mario.limonciello@amd.com
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 3c3e17be85567d74d3ad0ed0b225afd956c395e9)
+(cherry picked from commit a43754c9f2c4dcf0a1168d517d67d36b4f78818f)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |    4 +-
- drivers/gpu/drm/amd/pm/amdgpu_dpm.c        |   21 ++++++++++++---
- drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h    |    2 -
- drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c  |   39 ++++-------------------------
- 4 files changed, 26 insertions(+), 40 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c |   26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -3589,9 +3589,9 @@ static int amdgpu_device_ip_late_init(st
- 	amdgpu_device_set_cg_state(adev, AMD_CG_STATE_GATE);
- 	amdgpu_device_set_pg_state(adev, AMD_PG_STATE_GATE);
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2616,22 +2616,26 @@ static int amdgpu_pmops_suspend(struct d
+ 	struct drm_device *drm_dev = dev_get_drvdata(dev);
+ 	struct amdgpu_device *adev = drm_to_adev(drm_dev);
  
--	r = amdgpu_dpm_reapply_umd_profile(adev);
-+	r = amdgpu_dpm_reapply_performance_level(adev);
- 	if (r) {
--		dev_err(adev->dev, "Failed to restore UMD profile state: %d\n", r);
-+		dev_err(adev->dev, "Failed to restore performance level: %d\n", r);
- 		return r;
- 	}
- 
---- a/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_dpm.c
-@@ -1086,14 +1086,16 @@ static void amdgpu_dpm_exit_umd_state(st
- }
- 
- /**
-- * amdgpu_dpm_reapply_umd_profile - Restore the active UMD profile
-+ * amdgpu_dpm_reapply_performance_level - Restore the retained DPM level
-  * @adev: amdgpu device
-  *
-  * Resume and reset retain the selected DPM level in software, but the
-- * underlying GFX and PMFW state is lost. Reapply a retained UMD profile
-- * after the common resume path has restored its default CG and PG state.
-+ * underlying GFX and PMFW state is lost. Reapply the retained level after
-+ * the common resume path has restored its default CG and PG state. UMD
-+ * profile levels also restore their GFX state, other levels only replay
-+ * the level itself.
-  */
--int amdgpu_dpm_reapply_umd_profile(struct amdgpu_device *adev)
-+int amdgpu_dpm_reapply_performance_level(struct amdgpu_device *adev)
- {
- 	const struct amd_pm_funcs *pp_funcs = adev->powerplay.pp_funcs;
- 	enum amd_dpm_forced_level level;
-@@ -1123,7 +1125,18 @@ int amdgpu_dpm_reapply_umd_profile(struc
- 	case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_MCLK:
- 	case AMD_DPM_FORCED_LEVEL_PROFILE_PEAK:
- 		break;
-+	case AMD_DPM_FORCED_LEVEL_AUTO:
-+		/* PMFW comes back in auto, as it does at probe. */
-+		ret = 0;
-+		goto unlock;
- 	default:
-+		/* No UMD pstate state to restore, only the level itself. */
-+		ret = pp_funcs->reapply_performance_level(adev->powerplay.pp_handle,
-+							     level);
-+		if (ret)
-+			dev_warn(adev->dev,
-+				 "Failed to restore performance level %d: %d\n",
-+				 level, ret);
- 		ret = 0;
- 		goto unlock;
- 	}
---- a/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
-+++ b/drivers/gpu/drm/amd/pm/inc/amdgpu_dpm.h
-@@ -482,7 +482,7 @@ void amdgpu_dpm_set_power_state(struct a
- enum amd_dpm_forced_level amdgpu_dpm_get_performance_level(struct amdgpu_device *adev);
- int amdgpu_dpm_force_performance_level(struct amdgpu_device *adev,
- 				       enum amd_dpm_forced_level level);
--int amdgpu_dpm_reapply_umd_profile(struct amdgpu_device *adev);
-+int amdgpu_dpm_reapply_performance_level(struct amdgpu_device *adev);
- int amdgpu_dpm_get_pp_num_states(struct amdgpu_device *adev,
- 				 struct pp_states_info *states);
- int amdgpu_dpm_dispatch_task(struct amdgpu_device *adev,
---- a/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-+++ b/drivers/gpu/drm/amd/pm/swsmu/amdgpu_smu.c
-@@ -2453,33 +2453,7 @@ static int
- smu_reapply_power_state_dynamic(struct smu_context *smu,
- 				enum amd_dpm_forced_level level)
- {
--	struct smu_dpm_context *smu_dpm_ctx = &smu->smu_dpm;
--	int ret;
--
--	ret = smu_apply_clocks_adjust_rules(smu);
--	if (ret) {
--		dev_err(smu->adev->dev, "Failed to apply clocks adjust rules!");
--		return ret;
--	}
--
--	ret = smu_asic_set_performance_level(smu, level);
--	if (ret) {
--		if (ret == -EOPNOTSUPP)
--			dev_info(smu->adev->dev, "set performance level %d not supported",
--				 level);
--		else
--			dev_err(smu->adev->dev, "Failed to set performance level %d",
--				level);
--		return ret;
--	}
--
--	smu_dpm_ctx->dpm_level = level;
--
--	if (smu_dpm_ctx->dpm_level == AMD_DPM_FORCED_LEVEL_MANUAL ||
--	    smu_dpm_ctx->dpm_level == AMD_DPM_FORCED_LEVEL_PERF_DETERMINISM)
--		return 0;
--
--	return smu_bump_power_profile_mode(smu, NULL, 0);
-+	return smu_adjust_power_state_dynamic(smu, level, true, true);
- }
- 
- static int smu_handle_task(struct smu_context *smu,
-@@ -2644,21 +2618,20 @@ smu_reapply_performance_level(void *hand
- 	if (!smu->is_apu && !smu_dpm_ctx->dpm_context)
- 		return -EINVAL;
- 
-+	if (smu_dpm_ctx->dpm_level != level)
++#if IS_ENABLED(CONFIG_SUSPEND)
++	/*
++	 * Don't allow going deep first time followed by s2idle the next time.
++	 * This needs to be checked before in_s0ix/in_s3 are decided, as
++	 * amdgpu_acpi_is_s3_active() is always true for a dGPU.
++	 */
++	if (adev->last_suspend_state != PM_SUSPEND_ON &&
++	    adev->last_suspend_state != pm_suspend_target_state) {
++		drm_err_once(drm_dev, "Unsupported suspend state %d\n",
++			     pm_suspend_target_state);
 +		return -EINVAL;
++	}
++#endif
 +
- 	switch (level) {
- 	case AMD_DPM_FORCED_LEVEL_PROFILE_STANDARD:
- 	case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_SCLK:
- 	case AMD_DPM_FORCED_LEVEL_PROFILE_MIN_MCLK:
- 	case AMD_DPM_FORCED_LEVEL_PROFILE_PEAK:
-+		smu_enter_umd_pstate(smu);
- 		break;
- 	default:
--		return -EINVAL;
-+		break;
- 	}
+ 	if (amdgpu_acpi_is_s0ix_active(adev))
+ 		adev->in_s0ix = true;
+ 	else if (amdgpu_acpi_is_s3_active(adev))
+ 		adev->in_s3 = true;
+-	if (!adev->in_s0ix && !adev->in_s3) {
+-#if IS_ENABLED(CONFIG_SUSPEND)
+-		/* don't allow going deep first time followed by s2idle the next time */
+-		if (adev->last_suspend_state != PM_SUSPEND_ON &&
+-		    adev->last_suspend_state != pm_suspend_target_state) {
+-			drm_err_once(drm_dev, "Unsupported suspend state %d\n",
+-				     pm_suspend_target_state);
+-			return -EINVAL;
+-		}
+-#endif
++	if (!adev->in_s0ix && !adev->in_s3)
+ 		return 0;
+-	}
  
--	if (smu_dpm_ctx->dpm_level != level)
--		return -EINVAL;
--
--	smu_enter_umd_pstate(smu);
--
- 	return smu_reapply_power_state_dynamic(smu, level);
- }
- 
+ #if IS_ENABLED(CONFIG_SUSPEND)
+ 	/* cache the state last used for suspend */
 
 
