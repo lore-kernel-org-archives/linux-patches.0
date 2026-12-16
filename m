@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439821;
-	b=5ZRRVJda0lus0XU9aUyPxC+kF4vH433r0UL94hh7WxueqzKxofgv7DIbZcXn2rXkP1w5
-	 iPs8arMxxhj7XuJvzxhwPZCEpnnTgT0ujHHEsCNoO/g6F4FNJnrdgv9P4qqxpsg4PIoad
-	 ar+jJEUc6zXFbBH36i7gMKd4nQcKM8H+kp2mQeQODKbkgl59sk5gfx0dcv9G77ITt0sNv
-	 /RL1BtrPwiWHx3Ks6mvB8ztIoeOEYVU02JL/7jHdVBB5T6tSUz1vkIQllX8BonWMyA7JK
-	 wrq1C74RVYmXpdbhliqI9NmUkpMwEKod47BThdF9A9Bh8q6p+43N962xf9MXZf17ZBA==
+	t=1797439824;
+	b=fVBmxJCulD3D0+yL8NuW1H5p9Yqp1pAKjhgMmAAex7nhz7HM8eQeXIWpahBtvVFWelhX
+	 20KvpK+WI8wRmPEpKi0UhDoOPdIttQrSkzJpzPg30aSkLgZlauBMFs0fC2pr1aFgqSuA/
+	 IjvJaqVihz2Q8ti8Ak3YsM6IpI44NsVXK/sco09HhjsNtOZJb5BWXjcqWcJF+73xoHmyJ
+	 dQK8cu9RoHiF9YZ8H9YC0xgSJSNZSE3O4++EcImWII2NA3wnac8bvxNTB3IC0/ObndvgS
+	 k+gPqc3Yd0+tQ0wAK5BhL+A1llDGtpg0BmX1p0ZyWawt4VDrtddDrsGGd9+qEiU02DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439824;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iFQD6eibi39lO35BbvWM232pxC/3Ea3ie8qE3wZXT4E=;
-	b=YHqIKkftanMyBQAriBUhlNWgT3mGeM1fhDtyUKvXng1n9z/Lu2NEGq/wPWfj2KC0bTwG
-	 xe/nQqmLg4O7g+7H6UmLCd2K8xFpOwvmsDkJ5sbcZa8jGs/6lJNMKMLyxtgZ+PcdeYaNf
-	 Lh5iuxjlXaOvTq2wNDYILPVP2Fiz1doNGGXPhL4gvRH32NOh+AgVJbivH5+enXkkLBPwd
-	 ztkV6GUgWCxzzTpgCo14wf9VeQILXRnI/2KUCjYTC8yVTlk2jR8QYXFSF6myLgZk+yz4g
-	 boKq2oHUgAC/33eQk+l6crqYHaxLJkxiIM5Bbus1SUCBf5806wWig+lPdThZy8SWInQ==
+	bh=m2upM91Y8RWHQvYlRQh74EsyvigqrBDOhkKhN8FCtcA=;
+	b=pG2F7hk7QBag4ixNf3Zii1J3w91YhUO0BB15LkIeHQz8lbZFwTCQRNgQEVgULZFGnRTt
+	 +Ocaj3YLWZRe+C9o/c8HBqEPSEew8UyWwkKJXQMmFwMaWyd3kp0Bkad8Dkx8N0xwsskxc
+	 GsmlJRAZuPaL2vF1npgpxJTHjydNHD8KEjP4+H6DqFAOMLFUrza6c467BcL7qHx9QDSEg
+	 92otdrKznwqfciAQQsntc4sZbYNWSMDtFpCT7RCp4Nywr6uEXnrE+eyIilhaF1Vct60Sj
+	 jcnrKPBhNL3DLeJ9cjWh/l0Rs/rJ5CD1FVdwv1TaOYoCZXOY9Y+PHTBMMoNN7wNASAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8kPM2RE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NMcOgTzh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3216606A31D;
-	Wed, 16 Dec 2026 16:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AB8606A31D;
+	Wed, 16 Dec 2026 16:50:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q8kPM2RE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32D361F00936;
-	Wed, 16 Dec 2026 16:50:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NMcOgTzh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C51B1F00936;
+	Wed, 16 Dec 2026 16:50:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439821;
-	bh=iFQD6eibi39lO35BbvWM232pxC/3Ea3ie8qE3wZXT4E=;
+	s=korg; t=1797439824;
+	bh=m2upM91Y8RWHQvYlRQh74EsyvigqrBDOhkKhN8FCtcA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=q8kPM2REAHKGusOenc0X/X51oMmDlWVDaqibLMHDRwqkr7rbJPmvj86yf/32br8iv
-	 aOJxHHFPSx4brk2i+6FUhP1gCp8lBnDpfWY+Za8fHriA3Wqubj9EqtPesw8flfhM8g
-	 PXFH3IksaGCslBUP1ooWdJcD+v/D/iobDoWsQtJg=
+	b=NMcOgTzhVem7wkilxr8eb9Z0UEzKy4KG61uX82dNI0u36VWVKGoJ5yhKyVLuMLLqj
+	 HtgJNff4H3H1ou17fXQvXS/yWMiNEcq2AO6Hz4Ci3dwixLay/bfl0wco8xFkP68ggt
+	 32d6AFHB76wDw6o+kLg2IfxAywm2itkz4qnthRgI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Phat Dinh <phatdt1116@gmail.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 6.18 832/986] perf/core: Fix UAF from remove_on_exec with perf_event_open()
-Date: Wed, 16 Dec 2026 15:51:31 +0100
-Message-ID: <20261216145348.864351692@linuxfoundation.org>
+	Jay Hilton <jahilton@janestreet.com>,
+	Gregg Leventhal <gleventhal@janestreet.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	James Clark <james.clark@linaro.org>,
+	Leo Yan <leo.yan@arm.com>
+Subject: [PATCH 6.18 833/986] perf/core: Use the elapsed period for frequency-mode period adjustment
+Date: Wed, 16 Dec 2026 15:51:32 +0100
+Message-ID: <20261216145348.889614038@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,54 +71,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Phat Dinh <phatdt1116@gmail.com>
+From: Jay Hilton <jahilton@janestreet.com>
 
-commit 4aa81df6bb45e9cf693c86849fe90d4e3dd85bbc upstream.
+commit 67b34211a9eb103aba474bc179fab3dd2912f07e upstream.
 
-perf_event_open() installs the event into the target context and then
-drops the target's exec_update_lock before linking event->owner_entry
-into current->perf_event_list. This leaves a window in which the
-target can exec() while the event is live in its context but not yet
-on the owner's list.
+In frequency mode, __perf_event_account_interrupt() estimates the event
+rate from hwc->last_period and the time since the previous overflow,
+and passes it to perf_adjust_period().
 
-If the event has attr.remove_on_exec set, perf_event_remove_on_exec()
-detaches it in that window through perf_remove_from_owner(), which
-does list_del_init(&event->owner_entry) on the not-yet-linked entry
-and clears event->owner. perf_event_open() then continues and adds
-the now ownerless event to current->perf_event_list:
+The PMU drivers re-arm the counter before they call
+perf_event_overflow(), and re-arming sets hwc->last_period to the
+period of the next interval. The estimator therefore divides the next
+period by the time the previous one took. While the period ramps up
+from its initial value, each period is much larger than the previous
+one, so the rate is overestimated by that ratio and the period
+overshoots its target.
 
-  CPU 0: perf_event_open()          CPU 1: target task exec()
-  ------------------------          -------------------------
-  perf_install_in_context(event)
-  event->owner = current
-  up_read(exec_update_lock)
-                                    down_write(exec_update_lock)
-                                    perf_event_remove_on_exec()
-                                      perf_remove_from_owner(event)
-                                        list_del_init(&event->owner_entry)
-                                        event->owner = NULL
-                                    up_write(exec_update_lock)
-  list_add_tail(&event->owner_entry,
-                &current->perf_event_list)
+On an AMD EPYC 9655P running v7.3, sampling user-mode cycles at 11 Hz,
+the period jumped from 21.9M to 2.3G cycles, 5.6x the target, and the
+next sample arrived after 544 ms instead of 91 ms. When the overshoot
+exceeds 8x, the next tick's perf_adjust_period() resets period_left,
+and the cycles counted before the reset are not attributed to any
+sample (145M in that run). Intel and AMD IBS show the same overshoot.
+On Intel, intel_pmu_freq_start_period() hides it for the default
+hardware events, but not for raw events.
 
-When the event fd is closed, perf_release() sees event->owner == NULL,
-skips unlinking owner_entry and frees the event, leaving a dangling
-entry on the opener's perf_event_list. The next walk of that list,
-e.g. perf_event_exit_task() or PR_TASK_PERF_EVENTS_{EN,DIS}ABLE,
-is a use-after-free.
+Since commit 1734d98fbcce ("perf/arch: Record sample last_period before
+updating on the x86 and PowerPC platforms"), the PMU drivers record the
+elapsed period in data->period before re-arming. Pass that to the
+estimator instead of hwc->last_period. perf_event_account_interrupt(),
+which has no sample data, keeps using hwc->last_period.
 
-Fix this by linking the event into current->perf_event_list before
-releasing exec_update_lock, so exec() cannot observe the event until
-it is fully published. Lock order is exec_update_lock ->
-perf_event_mutex, the same as perf_event_exit_task() called from
-exec, so no new dependency is introduced.
+This fixes the overshoot reported in the Closes: thread.
 
-Fixes: 2e498d0a74e5 ("perf: Add support for event removal on exec")
-Signed-off-by: Phat Dinh <phatdt1116@gmail.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Tested on v7.3 with and without this patch, using the reproducer from
+the report and repeated runs (user mode, 11 Hz unless noted). Runs
+with the bug, i.e. a period over 2x the target or a sample whose period
+doesn't match the cycles counted:
+
+  AMD EPYC 9655P (Zen5), bare metal   v7.3         v7.3 + patch
+    cycles                            50/50        0/50
+    instructions                      50/50        0/50
+    raw cycles                        50/50        0/50
+    cycles, 4000 Hz                   10/10        0/10
+    IBS (ibs_op, incl. kernel)        20/20        0/20
+    max period / target               up to 7.0x   1.00x
+
+  Intel Xeon Platinum 8468, bare metal v7.3         v7.3 + patch
+    raw cycles (0x3c)                 49/50        0/50
+    cycles                            0/50         0/50
+    instructions                      0/50         0/50
+    max period / target               up to 6.8x   1.02x
+
+(On Intel, intel_pmu_freq_start_period() already keeps the default
+events close to the target, so only the raw event shows the bug.)
+
+With the patch, the period approaches the target from below, as the
+low-pass filter intends (9655P, target ~411M cycles):
+
+        period      counted    dt(ms)
+          2371         1791     0.001
+         11854        11880     0.004
+      28341794     28341765     6.284
+     251213029    251213027    55.579
+     411087485    411087548    90.895
+
+All perf_event_overflow() callers under arch/ and drivers/ in v7.3
+initialize the sample data with the period recorded before re-arming,
+so data->period is the elapsed period on every path we checked.
+
+perf_event_account_interrupt() still passes hwc->last_period, and this
+patch doesn't change its callers. Two of them run after the counter
+has been re-armed, so they still feed the estimator the next period:
+perf_ibs_handle_irq() when it discards a sample (user/kernel mode
+filtering, the load-latency and fetch-latency filters, and the
+zero-RIP erratum workaround), and powerpc's record_and_restart() for
+an invalid SIAR. The Intel PEBS error path runs before re-arming and
+is fine. We haven't measured the IBS discard case; if it's worth
+fixing, those callers could pass the elapsed period too, in a
+follow-up.
+
+On kernels without 1734d98fbcce, x86_pmu_handle_irq() and
+handle_pmi_common() still put the next period in data->period, so a
+backport there also needs 1734d98fbcce.
+
+The original change was written by an AI coding assistant in Jay's
+session. This version, the changelog and these notes were prepared
+with an AI coding assistant; Jay and I reviewed them, and I ran the
+tests above.
+
+Fixes: abd50713944c ("perf: Reimplement frequency driven sampling")
+Signed-off-by: Jay Hilton <jahilton@janestreet.com>
+Signed-off-by: Gregg Leventhal <gleventhal@janestreet.com>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261103085641.3686424-1-phatdt1116@gmail.com
+Acked-by: Peter Zijlstra <peterz@infradead.org>
+Cc: <stable@vger.kernel.org>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>
+Link: https://patch.msgid.link/20261117152351.1294050-1-gleventhal@janestreet.com
+Closes: https://lore.kernel.org/all/CAFN_u7G94CC_RGL1La66jX+jRKHSJdAB5PKkTRSWrUvqhM48oQ@mail.gmail.com/
+Assisted-by: LLM
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
  kernel/events/core.c |   15 +++++++++++----
@@ -123,32 +178,49 @@ Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -14287,15 +14287,22 @@ SYSCALL_DEFINE5(perf_event_open,
+@@ -10606,8 +10606,15 @@ void perf_report_aux_output_id(struct pe
+ }
+ EXPORT_SYMBOL_GPL(perf_report_aux_output_id);
  
- 	mutex_unlock(&ctx->mutex);
++/*
++ * @period is the period of the interval that just ended. PMU drivers
++ * re-arm the counter before calling perf_event_overflow(), which sets
++ * hwc->last_period to the period of the next interval, so the overflow
++ * path passes the sample's period instead.
++ */
+ static int
+-__perf_event_account_interrupt(struct perf_event *event, int throttle)
++__perf_event_account_interrupt(struct perf_event *event, int throttle,
++			       u64 period)
+ {
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	int ret = 0;
+@@ -10635,7 +10642,7 @@ __perf_event_account_interrupt(struct pe
+ 		hwc->freq_time_stamp = now;
  
-+	/*
-+	 * Publish the event on the owner's list before dropping
-+	 * exec_update_lock. Otherwise a concurrent exec() can run
-+	 * perf_event_remove_on_exec() and clear event->owner before
-+	 * owner_entry is linked, leaving an ownerless event on
-+	 * current->perf_event_list that perf_release() won't unlink.
-+	 */
-+	mutex_lock(&current->perf_event_mutex);
-+	list_add_tail(&event->owner_entry, &current->perf_event_list);
-+	mutex_unlock(&current->perf_event_mutex);
-+
- 	if (task) {
- 		up_read(&task->signal->exec_update_lock);
- 		put_task_struct(task);
+ 		if (delta > 0 && delta < 2*TICK_NSEC)
+-			perf_adjust_period(event, delta, hwc->last_period, true);
++			perf_adjust_period(event, delta, period, true);
  	}
  
--	mutex_lock(&current->perf_event_mutex);
--	list_add_tail(&event->owner_entry, &current->perf_event_list);
--	mutex_unlock(&current->perf_event_mutex);
--
- 	/*
- 	 * File reference in group guarantees that group_leader has been
- 	 * kept alive until we place the new event on the sibling_list.
+ 	return ret;
+@@ -10643,7 +10650,7 @@ __perf_event_account_interrupt(struct pe
+ 
+ int perf_event_account_interrupt(struct perf_event *event)
+ {
+-	return __perf_event_account_interrupt(event, 1);
++	return __perf_event_account_interrupt(event, 1, event->hw.last_period);
+ }
+ 
+ static inline bool sample_is_allowed(struct perf_event *event, struct pt_regs *regs)
+@@ -10774,7 +10781,7 @@ static int __perf_event_overflow(struct
+ 	if (unlikely(!is_sampling_event(event)))
+ 		return 0;
+ 
+-	ret = __perf_event_account_interrupt(event, throttle);
++	ret = __perf_event_account_interrupt(event, throttle, data->period);
+ 
+ 	if (event->attr.aux_pause)
+ 		perf_event_aux_pause(event->aux_event, true);
 
 
