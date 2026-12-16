@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441280;
-	b=f4/AjSuuSMY/GbFmEckkUgDtlLNmOfpj316/TYINE7Or1uWUbgv95uZN9bOAsVENy/t6
-	 OuOYUGEmtWMVtu2gtD9N4xIXnI639RsChpYtmdiapMSokh0QrFNItNXX05DlYGTlmGXPM
-	 facZomuyq26u+m9r+UlN++kIhSyP4lwKt8XFquAmQcbReO8QRefMAwLj1jT1rJnGoY6+e
-	 HBCKVb4lb1l3mNNbe59QqUryquYwPgO6NrP5k6hSnqki6UpCbescQD8nnpDyeyvMeVc64
-	 WsOlSBT6jM9HvLcMQhJdWMFiF61QGCCHQ4DqW92O2QBoLteQBILSG/Oz9NFjyNfpnjw==
+	t=1797441283;
+	b=kvw0xDf/V8DhjY+pXB5plqqjiyMyZPvNp1UfrIcMAGwtuA87bqs4jJHWwhIQOqwKpKF0
+	 dZCWg+XE5wqPyFhu7z1Ur5/Qpd5RCOyXT5Df+idthXlAcg3DYIMCzOkXzu0XL3GS+LghE
+	 pQE4ezGJXMgR8DP5LtKdWZIQWX1V0bVkpEGaeIueG+TBtcVV2nLhcpUGBPgetwKWozv0G
+	 UX3bgIRuW1P/1SGcoqHwQAlPHjF9zb+F5wNE7XmVq3mX0IyY4tDquTlJs+u//e/zQbK64
+	 kn6mypJeoZ52cAeAwfWjF5d8TVHuK1dfapFugQq6Bzlb8iA4DqF7FLOLphHibO5medg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441283;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Nc/icYzFGNDwtTzlk7HOn/Arh26Ou3zPkLI3gArxJhY=;
-	b=vlHxmk97gpAbSvVnNDGUSqSvoJapI2U3+CUHPI9ZwhaurPppQsS65jDclS7QHePuy2Hl
-	 yxqB3oebYjKu96tKseaGHYMQ+vB6IPev+qY6AHoTSnr5zfmY25bGUV+hi2ljoiWQf57L7
-	 yHH1vufjHS3AgqY5bzuc5FFYewGbQpRbrP4ymkuKkakF0SSsWVzWyJpLe3o6Ayp8itUFt
-	 9F+ltCaUGndj2+mpimT/Nhza3vXIoSUZxaS6UPH1EYuk/YpjXmPPvovG5xfUXteW9p5gL
-	 JbwGnSOg3Jm6lX53erVIsHjEhk/OeAFBaOHJFiq1bxzDSew+Xo+GdWskBFNn0MisIQw==
+	bh=7CGDl4/HoXlFAQOpnCf8JCVaE0enKasm+TqOUxX1xtc=;
+	b=MlMJK5g6Nw3i2uJjI1Hss3UBuolWNzsiktjOixoWE+921Z+Ek+PGxxwvrh0qn2rxYB2I
+	 v2zixd3Ly0xXIyZ6SaX0NaYUf2xhlnlwrRD0j0FLneND/KU976jxvM/zJb8s75e7pgWQq
+	 Fs5Vi4M/C5t4NycWHQg/SpBNigzhcf0BhgBFsNnBLP8YBJW39TweRU2rXSnaCqcn2lTpA
+	 cD6euqbcU4dJTaZrqBKvWK5VjZkQMtFZ8UbuPX3we0em6EZco9KD4R1yz1m5Ee8Bql/ls
+	 TlosA1CdU8M1N5+cwLpeLaT9qeUF75S2HzFs1nE3i2QtvW+D2ITydCqQlM/y/IHMhCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="sT4tiQ/B";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kBM7mfZX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 462FA606A31D;
-	Wed, 16 Dec 2026 17:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42547606A322;
+	Wed, 16 Dec 2026 17:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sT4tiQ/B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 989801F00936;
-	Wed, 16 Dec 2026 17:14:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kBM7mfZX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F7711F00936;
+	Wed, 16 Dec 2026 17:14:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441280;
-	bh=Nc/icYzFGNDwtTzlk7HOn/Arh26Ou3zPkLI3gArxJhY=;
+	s=korg; t=1797441282;
+	bh=7CGDl4/HoXlFAQOpnCf8JCVaE0enKasm+TqOUxX1xtc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sT4tiQ/BtvHikJhsj9FrqigKZkn4AyieevXmBN4Iv+PaE30JBeU4JUTcB9RVQkkSV
-	 5k6KgDp38p4yQnNS6F3WBuAVdpNJF0smuGGxeYAGjLSs/5g3YkpAEpPIX7QkapJ1rX
-	 CpX9dHlcw50kDbHFitMBXNfyelGwDxeUyESJsyo0=
+	b=kBM7mfZXEtJ+nxq0uGdFRzmAZvQ1oEXFnxKehLliVI4VOTt9v+svKcf8xZjaMQ+//
+	 gNrtqao2E+4cXmA6lm/stqFW92fI4br1sDswa3nXT5TA1txN6QtfB2lkQiT9r/1XRg
+	 YZVr8Z/fr0YBWaql4w/isc7Gy/4olavph58+eL1M=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Reid Downing <skibletz@gmail.com>,
+	Wentao Liang <vulab@iscas.ac.cn>,
 	Sashiko <sashiko-bot@kernel.org>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
 	Krzysztof Kozlowski <krzk@kernel.org>
-Subject: [PATCH 6.12 368/747] memory: fsl_ifc: Clear fsl_ifc_ctrl_dev on probe failure and removal
-Date: Wed, 16 Dec 2026 15:47:18 +0100
-Message-ID: <20261216145315.939270875@linuxfoundation.org>
+Subject: [PATCH 6.12 369/747] memory: atmel-ebi: Disable SMC clock on probe failure
+Date: Wed, 16 Dec 2026 15:47:19 +0100
+Message-ID: <20261216145315.968223284@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,183 +71,92 @@ Content-Transfer-Encoding: 8bit
 
 From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-commit a78ee2e05f7c7dd09e58ea615960105f78dc3c75 upstream.
+commit c3cc990de568e949bf6a3cc93c8950bc1bd58dc1 upstream.
 
-Global fsl_ifc_ctrl_dev is allocated with devm_kzalloc(), so it is freed
-when probe fails or when the device is unbound, but the exported global
-pointer is never reset.  Subsequent calls to fsl_ifc_find() or probing
-of fsl_ifc_nand would then pass the NULL check and dereference freed
-memory.  Issue is mostly theoretical, because there are no users/calls
-to fsl_ifc_find().
+Unprepare and drop the SMC clock reference, if probe fails to avoid
+resource leakage e.g. during probe deferral.
 
-Rework the logic, so the global fsl_ifc_ctrl_dev is assigned only after
-device state is properly initialized in probe(), except requesting
-interrupts.  This makes sure that early call to fsl_ifc_find() will not
-use the device driver while it is not fully initialized.
+There is no remove() callback, presumably on purpose so only error paths
+are handled.
 
-Clear the global pointer on exit and error paths, to fix the possible
-use-after-free.
-
-Reported-by: Reid Downing <skibletz@gmail.com>
-Closes: https://lore.kernel.org/all/20261025170833.1316443-1-skibletz@gmail.com/
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-72f58ab4-9f9d-4b00-949c-00929918a3b3
-Fixes: 8e0d09b1232d ("memory: fsl_ifc: fix leak of private memory on probe failure")
-Fixes: a20cbdeffce2 ("powerpc/fsl: Add support for Integrated Flash Controller")
 Cc: stable@vger.kernel.org
+Fixes: 87108dc78eb8 ("memory: atmel-ebi: Enable the SMC clock if specified")
+Reported-by: Wentao Liang <vulab@iscas.ac.cn>
+Closes: https://lore.kernel.org/all/20260917101623.2146392-1-vulab@iscas.ac.cn/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-8e236c81-01b2-4274-a213-11c3f31acfc2
 Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261101120838.36227-2-krzysztof.kozlowski@oss.qualcomm.com
+Link: https://patch.msgid.link/20261030152405.281376-2-krzysztof.kozlowski@oss.qualcomm.com
 Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/memory/fsl_ifc.c |   73 ++++++++++++++++++++++++-----------------------
- 1 file changed, 38 insertions(+), 35 deletions(-)
+ drivers/memory/atmel-ebi.c |   27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
---- a/drivers/memory/fsl_ifc.c
-+++ b/drivers/memory/fsl_ifc.c
-@@ -92,6 +92,7 @@ static void fsl_ifc_ctrl_remove(struct p
- 	if (ctrl->nand_irq)
- 		free_irq(ctrl->nand_irq, ctrl);
- 	free_irq(ctrl->irq, ctrl);
-+	fsl_ifc_ctrl_dev = NULL;
+--- a/drivers/memory/atmel-ebi.c
++++ b/drivers/memory/atmel-ebi.c
+@@ -562,7 +562,7 @@ static int atmel_ebi_probe(struct platfo
+ 	}
+ 	ret = clk_prepare_enable(ebi->smc.clk);
+ 	if (ret)
+-		return ret;
++		goto err_put_clk;
  
- 	irq_dispose_mapping(ctrl->nand_irq);
- 	irq_dispose_mapping(ctrl->irq);
-@@ -205,82 +206,82 @@ static int fsl_ifc_ctrl_probe(struct pla
- 	int ret = 0;
- 	int version, banks;
- 	void __iomem *addr;
-+	struct fsl_ifc_ctrl *ctrl;
- 
- 	dev_info(&dev->dev, "Freescale Integrated Flash Controller\n");
- 
--	fsl_ifc_ctrl_dev = devm_kzalloc(&dev->dev, sizeof(*fsl_ifc_ctrl_dev),
--					GFP_KERNEL);
--	if (!fsl_ifc_ctrl_dev)
-+	ctrl = devm_kzalloc(&dev->dev, sizeof(*ctrl), GFP_KERNEL);
-+	if (!ctrl)
- 		return -ENOMEM;
- 
--	dev_set_drvdata(&dev->dev, fsl_ifc_ctrl_dev);
-+	dev_set_drvdata(&dev->dev, ctrl);
- 
- 	/* IOMAP the entire IFC region */
--	fsl_ifc_ctrl_dev->gregs = of_iomap(dev->dev.of_node, 0);
--	if (!fsl_ifc_ctrl_dev->gregs) {
-+	ctrl->gregs = of_iomap(dev->dev.of_node, 0);
-+	if (!ctrl->gregs) {
- 		dev_err(&dev->dev, "failed to get memory region\n");
- 		return -ENODEV;
+ 	/*
+ 	 * The sama5d3 does not provide an EBICSA register and thus does need
+@@ -572,14 +572,16 @@ static int atmel_ebi_probe(struct platfo
+ 		ebi->regmap =
+ 			syscon_regmap_lookup_by_phandle(np,
+ 							ebi->caps->regmap_name);
+-		if (IS_ERR(ebi->regmap))
+-			return PTR_ERR(ebi->regmap);
++		if (IS_ERR(ebi->regmap)) {
++			ret = PTR_ERR(ebi->regmap);
++			goto err_disable_clk;
++		}
  	}
  
- 	if (of_property_read_bool(dev->dev.of_node, "little-endian")) {
--		fsl_ifc_ctrl_dev->little_endian = true;
-+		ctrl->little_endian = true;
- 		dev_dbg(&dev->dev, "IFC REGISTERS are LITTLE endian\n");
- 	} else {
--		fsl_ifc_ctrl_dev->little_endian = false;
-+		ctrl->little_endian = false;
- 		dev_dbg(&dev->dev, "IFC REGISTERS are BIG endian\n");
+ 	ret = of_property_read_u32(np, "#address-cells", &val);
+ 	if (ret) {
+ 		dev_err(dev, "missing #address-cells property\n");
+-		return ret;
++		goto err_disable_clk;
  	}
  
--	version = ifc_in32(&fsl_ifc_ctrl_dev->gregs->ifc_rev) &
--			FSL_IFC_VERSION_MASK;
-+	version = ifc_in32(&ctrl->gregs->ifc_rev) & FSL_IFC_VERSION_MASK;
- 
- 	banks = (version == FSL_IFC_VERSION_1_0_0) ? 4 : 8;
- 	dev_info(&dev->dev, "IFC version %d.%d, %d banks\n",
- 		version >> 24, (version >> 16) & 0xf, banks);
- 
--	fsl_ifc_ctrl_dev->version = version;
--	fsl_ifc_ctrl_dev->banks = banks;
-+	ctrl->version = version;
-+	ctrl->banks = banks;
- 
--	addr = fsl_ifc_ctrl_dev->gregs;
-+	addr = ctrl->gregs;
- 	if (version >= FSL_IFC_VERSION_2_0_0)
- 		addr += PGOFFSET_64K;
- 	else
- 		addr += PGOFFSET_4K;
--	fsl_ifc_ctrl_dev->rregs = addr;
-+	ctrl->rregs = addr;
- 
- 	/* get the Controller level irq */
--	fsl_ifc_ctrl_dev->irq = irq_of_parse_and_map(dev->dev.of_node, 0);
--	if (fsl_ifc_ctrl_dev->irq == 0) {
-+	ctrl->irq = irq_of_parse_and_map(dev->dev.of_node, 0);
-+	if (ctrl->irq == 0) {
- 		dev_err(&dev->dev, "failed to get irq resource for IFC\n");
- 		ret = -ENODEV;
- 		goto err;
+ 	reg_cells = val;
+@@ -587,7 +589,7 @@ static int atmel_ebi_probe(struct platfo
+ 	ret = of_property_read_u32(np, "#size-cells", &val);
+ 	if (ret) {
+ 		dev_err(dev, "missing #address-cells property\n");
+-		return ret;
++		goto err_disable_clk;
  	}
  
- 	/* get the nand machine irq */
--	fsl_ifc_ctrl_dev->nand_irq =
--			irq_of_parse_and_map(dev->dev.of_node, 1);
-+	ctrl->nand_irq = irq_of_parse_and_map(dev->dev.of_node, 1);
+ 	reg_cells += val;
+@@ -603,11 +605,22 @@ static int atmel_ebi_probe(struct platfo
  
--	fsl_ifc_ctrl_dev->dev = &dev->dev;
-+	ctrl->dev = &dev->dev;
- 
--	ret = fsl_ifc_ctrl_init(fsl_ifc_ctrl_dev);
-+	ret = fsl_ifc_ctrl_init(ctrl);
- 	if (ret < 0)
- 		goto err_unmap_nandirq;
- 
--	init_waitqueue_head(&fsl_ifc_ctrl_dev->nand_wait);
-+	init_waitqueue_head(&ctrl->nand_wait);
- 
--	ret = request_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_irq, IRQF_SHARED,
--			  "fsl-ifc", fsl_ifc_ctrl_dev);
-+	fsl_ifc_ctrl_dev = ctrl;
-+
-+	ret = request_irq(ctrl->irq, fsl_ifc_ctrl_irq, IRQF_SHARED,
-+			  "fsl-ifc", ctrl);
- 	if (ret != 0) {
- 		dev_err(&dev->dev, "failed to install irq (%d)\n",
--			fsl_ifc_ctrl_dev->irq);
--		goto err_unmap_nandirq;
-+			ctrl->irq);
-+		goto err_clear_global;
- 	}
- 
--	if (fsl_ifc_ctrl_dev->nand_irq) {
--		ret = request_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_nand_irq,
--				0, "fsl-ifc-nand", fsl_ifc_ctrl_dev);
-+	if (ctrl->nand_irq) {
-+		ret = request_irq(ctrl->nand_irq, fsl_ifc_nand_irq, 0,
-+				  "fsl-ifc-nand", ctrl);
- 		if (ret != 0) {
- 			dev_err(&dev->dev, "failed to install irq (%d)\n",
--				fsl_ifc_ctrl_dev->nand_irq);
-+				ctrl->nand_irq);
- 			goto err_free_irq;
+ 			ret = atmel_ebi_dev_disable(ebi, child);
+ 			if (ret)
+-				return ret;
++				goto err_disable_clk;
  		}
  	}
-@@ -293,15 +294,17 @@ static int fsl_ifc_ctrl_probe(struct pla
- 	return 0;
  
- err_free_nandirq:
--	if (fsl_ifc_ctrl_dev->nand_irq)
--		free_irq(fsl_ifc_ctrl_dev->nand_irq, fsl_ifc_ctrl_dev);
-+	if (ctrl->nand_irq)
-+		free_irq(ctrl->nand_irq, ctrl);
- err_free_irq:
--	free_irq(fsl_ifc_ctrl_dev->irq, fsl_ifc_ctrl_dev);
-+	free_irq(ctrl->irq, ctrl);
-+err_clear_global:
-+	fsl_ifc_ctrl_dev = NULL;
- err_unmap_nandirq:
--	irq_dispose_mapping(fsl_ifc_ctrl_dev->nand_irq);
--	irq_dispose_mapping(fsl_ifc_ctrl_dev->irq);
-+	irq_dispose_mapping(ctrl->nand_irq);
-+	irq_dispose_mapping(ctrl->irq);
- err:
--	iounmap(fsl_ifc_ctrl_dev->gregs);
-+	iounmap(ctrl->gregs);
- 	return ret;
+-	return of_platform_populate(np, NULL, NULL, dev);
++	ret = of_platform_populate(np, NULL, NULL, dev);
++	if (ret)
++		goto err_disable_clk;
++
++	return 0;
++
++err_disable_clk:
++	clk_disable_unprepare(ebi->smc.clk);
++err_put_clk:
++	clk_put(ebi->smc.clk);
++
++	return ret;
  }
  
+ static __maybe_unused int atmel_ebi_resume(struct device *dev)
 
 
