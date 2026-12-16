@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444996;
-	b=Y+L1f+QON8xmqR6dLAhfzfMPvQh3HlyFJBmM5u7OleTGt62aUeWbeDPVh3WefQp6kE8W
-	 aVDz0npf8zKfAb40wjNhJa6N/NmeWImINEmXVBRgPrQ4eIB9ez+41vwh/+LkOfZ2JBpL7
-	 Cz+Rp4qdNwRjUldUFkSPripYU9z7o/17Qye6WFY26t1LChda47a5BiUihSZSwCxeONqfF
-	 DLMpjllaGg//1jsQ2MUaCLMgbVBddo7ZdTC2gt2cnOw5uWOhoGnezh1U89/szggbjwVXC
-	 6HmZmfsw0BfiNwmG+4k9SuAdA1sJDdbOWwnLwlzo2m1XDjh5nIvJZa7izQpx9jkTVcw==
+	t=1797444999;
+	b=27N4UtIt2DqV109UhizD8g2rbN23gb4l4kS37oVk7Hl9NSMZtOR+sM6gfGrFhvC+sz9U
+	 hsBDb2Zh0Ei+4wLgD+tYLBU9CkqSeXJwpQsow6nhbly2Qw483XNEDtyUUSwVg/m9zHnPT
+	 8NAy/ZWcKuznS3aO1sFUDZ+LPOFmTUGDVySumFlChfn40pcKpTX8o3UKj70CPqtYTWjJA
+	 xataQv0nLhE7j/Y5Oilt9OEmwqINqrK5bhuZw4Qx2piyw397CkyZ3GWatIVBdU/KFK7M4
+	 wAyqocB8SScHK53WfoI1CPeTcrKqEb8CwBolv5CiCVSu8mwkjl0wdO5QIWe/4+MTatA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444999;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j1nEtXoXx2X/owAoJxANmC8H5WE2JFCtshDtVU04rd4=;
-	b=0n/m15wKftQo6lgjj1vVBcjpopu03b1wcicwbu8X5ucwnooE/hoeMvi8ZZAIUxFOB1ip
-	 lWCHvTLCzaahzE5DbeX0+4TlLdBfrqYpSqKmYvd+HOIJNws56uJUfUhIql31fpE8FHUUU
-	 p5pATuLuNV7N/GEkUCtn5I6VQyqxMnFj+rHShWDCunskynjSoR/yYgB5uoAENHvpjzfXV
-	 LahaPizVBSpj1hCxoFCe3qb8KxKmGdpC6wqzkW4ZVua3UyxOfp6En/ay/PwnOCVnvdg2+
-	 iIawj6rrLpnVj6mpZsSbeU2eOgtLab4133JDBnYyf9SN1zgZs5VkZCH1yB4um1q16TQ==
+	bh=DDWJ19OEqskF4+aslyWHEiiWA46GRlWQXdvgKGUerhg=;
+	b=YHzyP2dWYbiX409KBcxw7aG7TR10ARj+GyoUVsL3o03JXA8nmgalujmaPsiN30y+Jd4l
+	 BsacTOUrFqz9rtarQitLNB4QW2Nkw3pH6MWWpJW4V8gxQCytdEtLesKq5jCwWJ7pqjFw2
+	 rGkHnOGP13qrBkUrLGjWNKxsyFu87s5aYudgkJa9FX3Cp/l/lyARw3h7NDmpaNb+0KijN
+	 U1N9F8faHnEP7LCFpnnFtTm4412rf57WJE/UwotHFz7qD7olBAO0KuEAcPiDcR4wU1K7C
+	 jHDS0OI++3rVDOKmuf+GdcTXTcXj4j5KAhsrUyaJOF2fcgwFHXxKd1fEOH1NE66xM+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKY8hJb+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="O/5MVJGw";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8F6B606A338;
-	Wed, 16 Dec 2026 18:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA1AE606A31D;
+	Wed, 16 Dec 2026 18:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nKY8hJb+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349981F00936;
-	Wed, 16 Dec 2026 18:16:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=O/5MVJGw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E591F00936;
+	Wed, 16 Dec 2026 18:16:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444996;
-	bh=j1nEtXoXx2X/owAoJxANmC8H5WE2JFCtshDtVU04rd4=;
+	s=korg; t=1797444999;
+	bh=DDWJ19OEqskF4+aslyWHEiiWA46GRlWQXdvgKGUerhg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nKY8hJb+a0bnbZf9wmCaCDpIKrfACP9ifCo+sIcej+zL6NwyuYBQlPSA40Jhj04y/
-	 ZOQC9UfnA6Ob4wJJgte6ioHXGJymWMk3WeWJl1Nns0t387kBgo9AUAlISoVc+xTsVc
-	 jAnvqT8tLnbZCI/cW0R+dB2S2KDEHrZYpAtyJiy0=
+	b=O/5MVJGwF0rAt2JfEMzfwQf+m44I93R1s+rOzU+DArUfXIBEgaieqUdBKZ2nS+t9h
+	 OZvfsWALfQO/hBZS4zt0aJTTfxO03BeOcxlCFevW7Ru6gqDKWgQhhzx5FE6IsEATRk
+	 ZkMi9iH0wc+JMoEpcQTUyjJNpcD5QE/JRB/XgYbM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com,
+	Mikulas Patocka <mpatocka@redhat.com>,
 	Jan Kara <jack@suse.cz>,
-	ThangNN99 <ngocthang2710.1999@gmail.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.1 254/540] ext4: avoid buffer/folio lock inversion in __ext4_get_inode_loc()
-Date: Wed, 16 Dec 2026 15:48:31 +0100
-Message-ID: <20261216145253.243561153@linuxfoundation.org>
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.1 255/540] ext4: Fix maximum orphan file size check
+Date: Wed, 16 Dec 2026 15:48:32 +0100
+Message-ID: <20261216145253.268707340@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,76 +70,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ThangNN99 <ngocthang2710.1999@gmail.com>
+From: Jan Kara <jack@suse.cz>
 
-commit bb94c7a5d31b9a5ea2237ef53d050ddd29e2cf74 upstream.
+commit daa099ec5ce3fa863886588fbc8a9af1e351e368 upstream.
 
-__ext4_get_inode_loc() looks up the inode bitmap bh while holding the
-lock on the inode table bh:
+Mikulas reported that e2fsprogs 1.47.4 with 1k fs blocksize by default
+creates orphan file of the size the kernel rejects. This is because that
+version of e2fsprogs creates 2MB file by default regardless of the block
+size and with 1k blocks that's more than the limit of 512 fs blocks.
+Fix the check to make kernel accept any file upto those 2MB regardless
+of the number of blocks.
 
-  __ext4_get_inode_loc()
-    lock_buffer(itable block)
-    sb_getblk(inode bitmap block)
-      __find_get_block_nonatomic()
-        folio_lock(bdev folio for bitmap block)
-
-whereas block_read_full_folio() (e.g. userspace reading the bdev inode
-directly) takes the same two locks in the opposite order:
-
-  block_read_full_folio()
-    folio_lock(some folio)
-      lock_buffer(bh in folio)
-
-With blocksize == foliosize this can't overlap, but once foliosize >
-blocksize the inode table block can land in the same folio as the
-inode bitmap block, and the two orders deadlock on each other's lock.
-Use the non-blocking cache lookup for the bitmap probe instead; a miss
-already falls back to make_io exactly as before.
-
-Only ext4_reserve_inode_write() reaches this probe with a real inode
-(ext4_iget() passes NULL, which skips it), and it normally runs right
-after the read that loaded that same inode, so the itable buffer is
-still warm and the early "already uptodate" return skips the probe.
-The window needs the folio reclaimed between load and writeback, which
-is why this is rare and why syzbot's bisection could not pin it down.
-
-Reproduction status: root-caused from source and confirmed against
-both syzbot stacks (inode.c:__ext4_get_inode_loc vs.
-buffer.c:block_read_full_folio); the lock_buffer()/reserve_inode_write
-path was exercised live (orphan cleanup on mount) to confirm reachability
-and to confirm this patch introduces no regression there. The deadlock
-itself was not reproduced locally -- doing so needs the itable buffer
-genuinely reclaimed between inode load and writeback, which a small
-single-shot QEMU test doesn't naturally produce.
-
-Reported-by: syzbot+03afbb29537f0336b7ad@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=03afbb29537f0336b7ad
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: ThangNN99 <ngocthang2710.1999@gmail.com>
-Link: https://patch.msgid.link/20260907155017.75543-1-ngocthang2710.1999@gmail.com
+Fixes: 7c11c56eb32e ("ext4: align max orphan file size with e2fsprogs limit")
+CC: stable@vger.kernel.org
+Reported-by: Mikulas Patocka <mpatocka@redhat.com>
+Link: https://lore.kernel.org/all/e65cdbfe-3ff9-4638-fbd3-4d8f8880966f@redhat.com
+Signed-off-by: Jan Kara <jack@suse.cz>
+Tested-by: Mikulas Patocka <mpatocka@redhat.com>
+Reviewed-by: Mikulas Patocka <mpatocka@redhat.com>
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261002115040.2783654-2-jack@suse.cz
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ fs/ext4/orphan.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -4552,8 +4552,12 @@ static int __ext4_get_inode_loc(struct s
+--- a/fs/ext4/orphan.c
++++ b/fs/ext4/orphan.c
+@@ -578,6 +578,7 @@ int ext4_init_orphan_info(struct super_b
+ 	int inodes_per_ob = ext4_inodes_per_orphan_block(sb);
+ 	struct ext4_orphan_block_tail *ot;
+ 	ino_t orphan_ino = le32_to_cpu(EXT4_SB(sb)->s_es->s_orphan_file_inum);
++	loff_t max_size;
  
- 		start = inode_offset & ~(inodes_per_block - 1);
- 
--		/* Is the inode bitmap in cache? */
--		bitmap_bh = sb_getblk(sb, ext4_inode_bitmap(sb, gdp));
-+		/*
-+		 * Is the inode bitmap in cache? Non-blocking lookup: bh above
-+		 * is locked, and blocking here would folio_lock() against a
-+		 * block_read_full_folio() that locks bh the other way round.
-+		 */
-+		bitmap_bh = sb_find_get_block(sb, ext4_inode_bitmap(sb, gdp));
- 		if (unlikely(!bitmap_bh))
- 			goto make_io;
- 
+ 	if (!ext4_has_feature_orphan_file(sb))
+ 		return 0;
+@@ -591,8 +592,13 @@ int ext4_init_orphan_info(struct super_b
+ 	 * This is just an artificial limit to prevent corrupted fs from
+ 	 * consuming absurd amounts of memory when pinning blocks of orphan
+ 	 * file in memory.
++	 *
++	 * e2fsprogs 1.47.4 produces 2MB orphan files by default regardless
++	 * of the number of blocks so that's where the second limit comes from.
+ 	 */
+-	if (inode->i_size > (EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits)) {
++	max_size = max(EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits,
++		       2 << 20);
++	if (inode->i_size > max_size) {
+ 		ext4_msg(sb, KERN_ERR, "orphan file too big: %llu",
+ 			 (unsigned long long)inode->i_size);
+ 		ret = -EFSCORRUPTED;
 
 
