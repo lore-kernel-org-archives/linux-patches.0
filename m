@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439936;
-	b=g0c7bE5z8HvTlQeEsMhCqNQjQ469KWDUfFn5JClBiJjwHzZzZlyHgU+J9Q9gXN3Mnxnl
-	 OLy6UhVOH8k6GAbw3PhNU9fo2k/fkWxk5SbSGc4v654/Wpfb7KdBCGkoRJLsTPLlAoe6n
-	 kEbjDbgml8878UPd15b2GEgF9kepeh1940Jmif+0jNI9eNGsTjpTl20LB9RJUNBAmlKTc
-	 3g+OHikrGW71fbV7ieAVaVvXppUanunc8UAyNaCpnW2EdX4IERwZAChipo/v1+6laURcT
-	 jlNLX3VHZhB1mDDLmqtVV227wPOhYBJIWNmT1n126/tF3mQDM+WJ69S1AGoIvixFrGA==
+	t=1797439938;
+	b=ms4f0qc9LImO30LLTQIim7MhJwSb1CePYbepgI+wAZBIUGcLRcvBGtaHMjnuRUO0370H
+	 obGJKVlAbBsurZt/2Is1519ymrNjkc9SPw6uYzX1zsHQTX9rEqGbzekPc4FeYInEeGhgB
+	 MIl6u6tqEWQ9SU1iNilX1F8IR5hWHfZXLOAQ81QRF7wgXpQf/qjFfJguwOH9oEcPoO3hn
+	 3/uIg1+kJJnV/CNBsXufm8AScqfTStbagSqPIXeH86JovUlNv7D4KNCoUHRqcmcu07uY4
+	 em7QrpNZSBkNCT6yiNSu89Jjc2y0BgLp1gLAlOhl9gfXVw7mlFCtpmdLntpv67JW0pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439936;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439938;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kVm39qsmdIxNUpKj1gMkk2Vjl9rQEVlDyV8LYQU/R8Q=;
-	b=FempJVVurTHMpXYKamZRZO0tVJZ3NouZrKSMoYaWva0I0sIKzNo5DeNhZTcbPanwaJWs
-	 63jYUjlr47Q8TMilR/lZBgbYbnOQ/JMO9WJolRhv/MwoTaMBTsvkUVbpd6JJ1IROQWqPw
-	 GbLdcvw3XodjNNsVqrU0otr8mv6Hz6XE99AYdMWC/ynwzRrsjlsSk3nB+zkwnAjlLgHvf
-	 su1Wds0hp47L08E2v8Ceiv5CWiBjADukTPqGsp7ZU/WGEgqWucf3fvIHCQf/h8bK1pM8J
-	 rFho9Xj4R6AlC+XKUhecK5p2qu3956pIPOZasQtE1L4NFPHI9XLrN+72UWU9NqBL2DA==
+	bh=fVN0WFmlohlhaR0yZJzx4J5sivowu1q52+WgC/HxYB0=;
+	b=lsRvRTbw4gW7eE98Uin1HWJl4swsfUttvvuybBylg3a6W5pkqfSwr+wei+SbJ4IgjfEU
+	 T06ZQ8ampnXYXgelZXZ+gQW3GjoWhUk5+GRd4xc9Mwnds6+TPGxRBKVXADcYQXiVvc/mq
+	 30e71y/TiVwY+lgabpVfzr/btWsRIQ/8AXULQ2EBFidSEjld/4T7VTH3Mk2felxvBuys3
+	 Y5U95LFREOJCFmH9MwsZdDst/GYP888DUHtT0T8jcxQHbBJmdnYTyNcJ+SoS0Q81PH0F5
+	 mvoll4tvXxqK6adXmnfP3svh8UZbu1bKG6EAZalmho/DGbWxFylacl6sIfN9U20ESkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pnzjX7vE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LuV+fzUx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF792606A31D;
-	Wed, 16 Dec 2026 16:52:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D2E606A31D;
+	Wed, 16 Dec 2026 16:52:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pnzjX7vE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FEB61F00936;
-	Wed, 16 Dec 2026 16:52:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LuV+fzUx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F08FF1F00936;
+	Wed, 16 Dec 2026 16:52:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439935;
-	bh=kVm39qsmdIxNUpKj1gMkk2Vjl9rQEVlDyV8LYQU/R8Q=;
+	s=korg; t=1797439938;
+	bh=fVN0WFmlohlhaR0yZJzx4J5sivowu1q52+WgC/HxYB0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pnzjX7vEByf6D9XTF35mEOrwRQep8sNP4+sVauZpgHCimZuO9jHaLvK4oVrYPs/t9
-	 Y06mLh5KVikinghSt5EjAQwWlXzzXblEYw1OLeawwC66YbEf3n8hELbQB3ukbCTqG8
-	 NanvnbeUfGZHvb4JogPXbG4kxibHozW19KfoKpmo=
+	b=LuV+fzUxtw1p5vTb9Z+CMFljuGDMmpCv4nceKtxyDBl0+MZ18hMwtSlmV4H42Z/W7
+	 CwK0Z6fnxacjMeBG0FWDqlO1OZ7YB1uYM9/XXY8Y9p75sazfq2f3opcJV3DzmNUoYH
+	 bqE4JRr7NnSV+UJAOSIKBmGWshVKxJsEysGYvBNE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
+	Lukas Czerner <lukas@czerner.cz>,
 	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 873/986] ext4: return an error when a journal block is not mapped
-Date: Wed, 16 Dec 2026 15:52:12 +0100
-Message-ID: <20261216145349.859327987@linuxfoundation.org>
+Subject: [PATCH 6.18 874/986] ext4: free fast commit replay state on failed mounts
+Date: Wed, 16 Dec 2026 15:52:13 +0100
+Message-ID: <20261216145349.884769297@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,48 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Karl Mehltretter <kmehltretter@gmail.com>
+From: Lukas Czerner <lukas@czerner.cz>
 
-[ Upstream commit 2cfcd9fa8734c1c526de8a17bda00db0a454e276 ]
+[ Upstream commit f62b22b69aefa031ab65b46794a64e448edaa9ae ]
 
-If the internal journal inode contains a hole, ext4_map_blocks() returns
-0. ext4_journal_bmap() logs "journal bmap failed" and aborts the
-journal, but also returns 0 and leaves *block unchanged.
+ext4_fc_replay_cleanup() is only ever called on the success path of
+__ext4_fill_super(). Fast commit replay runs from jbd2_journal_load(),
+so a mount that fails after that point leaks the fc_regions and
+fc_modified_inodes allocated during replay.
 
-jbd2_journal_bmap() takes that as success and uses the unchanged logical
-journal block number as a physical filesystem block number. Journal I/O
-can then overwrite filesystem blocks outside the journal despite the
-abort.
+Call ext4_fc_replay_cleanup() from the failed_mount3a error path, which
+every failure after jbd2_journal_load() goes through. Do it after
+draining deferred EA inode iputs, so evictions still run with
+EXT4_FC_REPLAY set. On paths where no replay happened both are NULL so
+this would be a no-op.
 
-Return -EFSCORRUPTED for a hole, matching the error passed to
-jbd2_journal_abort(). Keep propagating negative mapping errors.
+Failures after the success path ext4_fc_replay_cleanup() call fall
+through failed_mount3a as well, so set both pointers to NULL after
+freeing them to avoid a double free.
 
-Fixes: 62913ae96de7 ("ext4, jbd2: add an optimized bmap for the journal inode")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261016103726.98553-1-kmehltretter@gmail.com
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Signed-off-by: Lukas Czerner <lukas@czerner.cz>
+Link: https://patch.msgid.link/20261024104407.1037354-1-lukas@czerner.cz
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+[ sashal: Adjusted context at failed_mount3a because deferred EA inode cleanup is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/super.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ fs/ext4/fast_commit.c |    2 ++
+ fs/ext4/super.c       |    1 +
+ 2 files changed, 3 insertions(+)
 
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -2034,7 +2034,9 @@ void ext4_fc_replay_cleanup(struct super
+ 
+ 	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
+ 	kfree(sbi->s_fc_replay_state.fc_regions);
++	sbi->s_fc_replay_state.fc_regions = NULL;
+ 	kfree(sbi->s_fc_replay_state.fc_modified_inodes);
++	sbi->s_fc_replay_state.fc_modified_inodes = NULL;
+ }
+ 
+ static bool ext4_fc_value_len_isvalid(struct ext4_sb_info *sbi,
 --- a/fs/ext4/super.c
 +++ b/fs/ext4/super.c
-@@ -5874,7 +5874,9 @@ static int ext4_journal_bmap(journal_t *
- 		ext4_msg(journal->j_inode->i_sb, KERN_CRIT,
- 			 "journal bmap failed: block %llu ret %d\n",
- 			 *block, ret);
--		jbd2_journal_abort(journal, ret ? ret : -EFSCORRUPTED);
-+		if (!ret)
-+			ret = -EFSCORRUPTED;
-+		jbd2_journal_abort(journal, ret);
- 		return ret;
+@@ -5716,6 +5716,7 @@ failed_mount_wq:
+ 		ext4_journal_destroy(sbi, sbi->s_journal);
  	}
- 	*block = map.m_pblk;
+ failed_mount3a:
++	ext4_fc_replay_cleanup(sb);
+ 	ext4_es_unregister_shrinker(sbi);
+ 	ext4_es_destroy_stats(sbi);
+ failed_mount3:
 
 
