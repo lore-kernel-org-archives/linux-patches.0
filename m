@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439081;
-	b=svAzwgWnbaNdDMZeMDirJ9E562/CZqHnh5dgYN+ZNLH5wKwpYrLU6leDiot2XNyEBrQW
-	 PG54Z5TN+AFHRZDPFwEgE1pFAjWU1RD1y/NBPITuIW2IfKlz8SYzROk9icq5WjzZng9gM
-	 /FpQTpsFn7Vo9LOU66RDgi4gsQKM+EG6wpe+jI3q70GgGFtPW84L33BhVVKMwLFjI3a01
-	 yxTDOeT37mcdx9juonm7AUZteHLa7Ah0Ll3/5i/woXtSzzZ/Q5wi9xDBcyVQ8EIdNna0u
-	 lDyto9gsLeTys52iZB5WmxHH4dN9z79Z5E379xPg/UfScf+GWyXEZLTGaXQ/g41JmUQ==
+	t=1797439085;
+	b=WP76nrKd9MNK+FTA5UUHGpk6frQxVQCn9H3+WQ3ASioPnJMWBmDwxLQAoA04OhlsexQ7
+	 yGIqzw8BncD5vrggSJCKFrMxbu9MH82wSe/HjoUrYJVjx7yaELCuSR2ClnrSl9QxwfRhB
+	 qERgEkODzPmiFhKw9RXzrHggZe7UKHc2DDKDss6ZjI+8foynLUBEDPkSjSYqTCIdapsk6
+	 uGgkEA8An3/9fH3Bvphu0oOpBOEHUhU9w6nmzMJ5MtXuuxnoD4za9b8u4aw75dzIvNjon
+	 1topGPzGHkMcBcPP945J2AoTtMPkqKsJsBwkaHZOLjEit8/kGoetr0O5uykdtgqwVBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=INZa0WmfoszJ1yH8RlcgtgKoVtXMM63Jf3mxUKcQZKw=;
-	b=MVzBPhe8H1c/VpW6ZFgDVNgGFWOkPgb+lHN6XFyZVBgU8BzAQNOYbMGHTNJ5BT/hddFy
-	 bvHRcEn9+ubwDrahAzd7KEuPgdjR5YtZUj9VBCCSvGqt/0EHmGDcNe4rcMEP/UXgc8GFZ
-	 BnHC2095mmi5XUy/h7L4IU3w/wlXwE8rzhn0qQxr64IiTCVLh9BI+YUmVFWYQmOzLkI2M
-	 uEIvUhv29yt8vjSZNGB2iUVTCyRGtd8Dmdg8nmY2N9fM6H09vyg+iEerq2MdLV+IituU3
-	 xWpXVHMCTiMN+X2+EE4FnqP/Gw1pAe3gN6dm1gPIP8668FsDSRRkQhDSm5R3xnYKWAg==
+	bh=+o8RZxPenhc5y6JVVOKOr8bKABvd/BQGroTzrmINHj4=;
+	b=DI3os7j06lqaQ+QOj+ieEYkP+k2zzn0u//en4h/XTXCW56GOf1c8MnJu+VzSgWNCJT60
+	 uj5Z4Hg0JlYi6HKPE0OjksQyzw1wdWduNBHeg7kdZGOXto7epjTMVkK7+fD2q7W4JOKgu
+	 udVa3grgMzzXR6mldeIMwH/CHGUt9+3HtvaA9JdDXtY6VhWD7QjKhWAMl95d3m/ToaMOv
+	 H7L94ngLQ/QZaKclB6DRi7FRv6l0xkcZBAlaaH402RhHpCaCzwHFYOXKg2bUMdR4nzzj8
+	 bDK0unJgL9rMsUK7nCnpnarRqomDY8gJYqQgURq1gb9aJzimaeWHiN7L0k6XWqra1Jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jhvTsQXm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1TLxKOyG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D2D606A31D;
-	Wed, 16 Dec 2026 16:38:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB0E606A31D;
+	Wed, 16 Dec 2026 16:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jhvTsQXm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 341EC1F01562;
-	Wed, 16 Dec 2026 16:38:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1TLxKOyG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A1211F01565;
+	Wed, 16 Dec 2026 16:38:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439081;
-	bh=INZa0WmfoszJ1yH8RlcgtgKoVtXMM63Jf3mxUKcQZKw=;
+	s=korg; t=1797439084;
+	bh=+o8RZxPenhc5y6JVVOKOr8bKABvd/BQGroTzrmINHj4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jhvTsQXmmePm2ZP+FnuYqUYALNi3Cr1j21r3xZIC6sNBbzhbCjioorfWAayOFWQjo
-	 hFAo6q9iEx8eg23anpO1yLQISN/YrCup8l3l2sOo3CJa8XbfCP3t+HbYvZZxGTqSNt
-	 XL+EYzVIMeq9gx7NKMCVe1r7xbgKpGH8ktISNWNU=
+	b=1TLxKOyGx9JAQrC4v1pOBVUhUChiHJHoQ/a0tA7v5Ce73RxkkDubz0yVWBR96qQYQ
+	 6AShITRgszCtyyxCJVV6g/TdXOFctegQ4j6OqbU9ZdTlMujg//g3dVOINQfK+I5Xo2
+	 xCN4UdenO4TvAPSzJMUCylQ6PH8jZ6D2tdFoLS74=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiaogang Chen <xiaogang.chen@amd.com>,
-	Philip Yang <Philip.Yang@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 6.18 554/986] drm/amdkfd: Fix a race issue at svm_migrate_copy_to_ram() error path
-Date: Wed, 16 Dec 2026 15:46:53 +0100
-Message-ID: <20261216145342.215219372@linuxfoundation.org>
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
+	Suyuan Wang <stevewong@hust.edu.cn>,
+	Luigi Santivetti <luigi.santivetti@imgtec.com>,
+	Alessio Belle <alessio.belle@imgtec.com>
+Subject: [PATCH 6.18 572/986] drm/imagination: Dont truncate the layer count in max_rts
+Date: Wed, 16 Dec 2026 15:47:11 +0100
+Message-ID: <20261216145342.620310508@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,69 +69,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiaogang Chen <xiaogang.chen@amd.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-commit affd5345aa4fbda5cc51c5be64958a0dafe851c4 upstream.
+commit 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe upstream.
 
-The destination pages were freed while SDMA copies queued earlier
-could still be writing into them, and while they were still DMA
-mapped. The mappings were only removed later by the caller's
-svm_range_dma_unmap_dev().
+hwrt_init_kernel_structure() stores the 32-bit args->layers from
+userspace in the 16-bit hwrt->max_rts:
 
-With swiotlb, the BIDIRECTIONAL unmap copies the bounce buffer back into
-a page that may already be reused.
+	hwrt->max_rts = args->layers;
 
-With an IOMMU, the GPU still has a valid bus address that points at a page
-now maybe owned by another user. Any SDMA write still in flight, corrupts
-that page.
+hwrt_data_init_fw_structure() then allocates the SRTC and RAA objects
+when args->layers > 1, but hwrt_data_fini_fw_structure() only frees them
+when hwrt->max_rts > 1. With layers = 0x10000 or 0x10001, max_rts ends
+up as 0 or 1, so both firmware objects are leaked when the data set is
+destroyed or its creation fails. Any user who can open the render node
+can do this with DRM_IOCTL_PVR_CREATE_HWRT_DATASET, and the objects
+grow with the layer count.
 
-So, wait on the fence first, then dma unmap before release buffer.
+Make max_rts a u32, like args->layers and the max_rts field of the
+firmware's struct rogue_fwif_rta_ctl, so that both checks see the same
+value.
 
-Signed-off-by: Xiaogang Chen <xiaogang.chen@amd.com>
-Reviewed-by: Philip Yang <Philip.Yang@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit bb85fb52e8a0dba2483dc57d61e6c2789c43f2c0)
+Found with a static analysis tool and checked by hand.
+
+Fixes: 6eedddab733b ("drm/imagination: Implement free list and HWRT create and destroy ioctls")
 Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+Reviewed-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
+Link: https://patch.msgid.link/20261121-pvr-hwrt-common-v2-2-9f53bdf954de@gmail.com
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_migrate.c |   18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/imagination/pvr_hwrt.h |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_migrate.c
-@@ -671,6 +671,17 @@ out_oom:
- 			put_page(dpage);
- 		}
+--- a/drivers/gpu/drm/imagination/pvr_hwrt.h
++++ b/drivers/gpu/drm/imagination/pvr_hwrt.h
+@@ -74,7 +74,7 @@ struct pvr_hwrt_dataset {
+ 	struct pvr_free_list *free_lists[ROGUE_FWIF_NUM_RTDATA_FREELISTS];
  
-+		/*
-+		 * Copies queued before the failure may still be writing into
-+		 * the destination pages. Wait for the last SDMA fence (copies
-+		 * on the entity complete in order), then remove the device DMA
-+		 * mappings, before the pages go back to the allocator.
-+		 */
-+		if (*mfence) {
-+			dma_fence_wait(*mfence, false);
-+			dma_fence_put(*mfence);
-+		}
-+
- 		/* release previous allocated sys pages and unmap dma address */
- 		while (i--) {
+ 	/** @max_rts: Maximum render targets for this HWRT data set. */
+-	u16 max_rts;
++	u32 max_rts;
+ };
  
-@@ -779,11 +790,12 @@ svm_migrate_vma_to_ram(struct kfd_node *
- 	mpages = svm_migrate_successful_pages(&migrate);
- 	pr_debug("migrated/collected/requested 0x%lx/0x%lx/0x%lx\n",
- 		 mpages, cpages, migrate.npages);
--
--	svm_migrate_copy_done(adev, mfence);
-+	if (!r)
-+		svm_migrate_copy_done(adev, mfence);
- 	migrate_vma_finalize(&migrate);
- 
--	svm_range_dma_unmap_dev(adev->dev, scratch, 0, npages);
-+	if (!r)
-+		svm_range_dma_unmap_dev(adev->dev, scratch, 0, npages);
- 
- out_free:
- 	kvfree(buf);
+ struct pvr_hwrt_dataset *
 
 
