@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434847;
-	b=4wLWjgAJuOQh4CExNMDhYm7lkUbRi5gj1mmua0jU6l0kl80ld9FUCxLPHnwwltqTdA8D
-	 WuQ421PUMH/3KXCSJZOAG4mQ1oby35j0OtZ+HLhDcyv4e7O3V914W1xfEI8GC9qCYILrG
-	 BjBV3AVfsdvY4DhSynxPKKKcHqfdhXY95AjE8sDP59TRqNdKocLkWdhEAuMsX0m8iaTJ5
-	 UD/aIg3lB1wwBANru/UprbKXiCWy+oSwakYpXakT/57srIRjtiNUSvuY2envkRYQ3RkkS
-	 lsl3E5f1bNl59XCxuMz6DTmPsASmerpCO6ULWLE+q8W6g/SPIDQ/rNLK9mwOMjDaYvQ==
+	t=1797434849;
+	b=xkq7fNgbTa0pWVkeWnl0UnbtZ1GpDYhOw7z6mZESjXjmuBb/NynjxLez4yd38XhGlKq5
+	 jvpk9hQQOt2d/eN/DlLfJ+oUK/ecsFtTlhIraLLs96VwOxdN9Kcs4Xj6bdUyRAH9PV5Jv
+	 VFHQhEHeDMIbz/Wtb5BwTsRRbfJwAdBuX1uDWgFmnu2vIeB0NMudg5tealKLpWeoNY2r5
+	 Nvk1x6DZAAuQKs16/Vu5n8TxUAtYk5F+qua8w/gBjegP/2Vyc/ocNTihN9YGvw3SwtHwo
+	 Soec8Q1XbO2fps6of71ZOaz/bcowfrio9HWJ+wqCac7rPzZO4grStTRn1r40FtHgK4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434847;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434849;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=V1VRad/06M035ag97sEnOiL8pgxo4mA54j0PTucsOf4=;
-	b=dO/+FMHBUnhqqPHrQ1Uhd9XK5O5ec2LKnmrWnFdp43xpJIgepbzOY72u0aoZkOvk0JDn
-	 CFn3nH4lqtq0kWii0FdxLLwGhkRqdK4PU1kUMK4QDpiigktq4yGi+msHMpsLnIpEFfytd
-	 4b4v0u6KBZh7J5gtBo/XIBYPIlF/lxqxsrCKvrCMK2dYsPIsOZIM5fCtcq8wy6odElC7u
-	 Y1FbBjCR+ALG6qODaa2DsCjSCLwYH6LlrjOBsC4PCyMG7CBDxg9iil+dBdfZoWRwnlkI4
-	 7tz/UAsOU0qVdzrRnE0NunFZyVXx2qkq6y5Ud4F8QZEUqA+Vb++9mw4czfbRVaGHScQ==
+	bh=W8Io34rzr0KhWrCU5oLseD4Q20QwwsRtq/cJhyjMB8E=;
+	b=vGmFnWLx1dH6bIwr1ynUhcU3UB9DhC7QIH4xmZegBH08jDiGyFzjEaKkaBu0cJMlbxlv
+	 uQ66u7Zsb1+F6J86GDmlC+IOxBue9xLFvy9vK+cuZrG8RP4WTGW9MynRRC75QSowK2ETn
+	 hQCa4ics8OWdUy7VlxtRyUqIDfwgJbp2++YSayceO0Bclz+vl76caRP+fIRfRzMT+Fp4i
+	 LrIzGR9CrXqAB8HO0JbAjTnKsWyfBiOhxMEv1x165UpAKmAVWrvZ38xgrbjJhj4Kw0Pas
+	 Abg8e5EC5q3755do+TyTuHqT9I+OUdcfDw/cRkHyc8FwdYBHuDBhy9MkTeH6vlLDgaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jV6drpVO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sSjXZeHw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E9F606A31D;
-	Wed, 16 Dec 2026 15:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA0C606A31D;
+	Wed, 16 Dec 2026 15:27:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jV6drpVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DCF1F00936;
-	Wed, 16 Dec 2026 15:27:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sSjXZeHw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E6201F00936;
+	Wed, 16 Dec 2026 15:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434846;
-	bh=V1VRad/06M035ag97sEnOiL8pgxo4mA54j0PTucsOf4=;
+	s=korg; t=1797434849;
+	bh=W8Io34rzr0KhWrCU5oLseD4Q20QwwsRtq/cJhyjMB8E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jV6drpVOwaaieMzVANkyTQxlwzYG55nZef+mNznBjA6MbtgJwMFL8c3rIIWCiiWb8
-	 XyAHHvYzP8KiwQnxh/KEBeu/g62igUNIoKVUwjpnBIwzUPCR3w2stG/AZ+mL0aKmg0
-	 hceqeP9EMTYdKzTp6c8WxVqyBBefpGDGZZ6plH8o=
+	b=sSjXZeHwSVQLXAfLS8LUKzE7alcmN9/nfMPvrNBJNCt/TX2w6xf4U+cTtfJaSYzZ6
+	 NWVOrl+/6a4oaXtYDq8q1vKR92pLqDS0iuLLQZ44qvBJ8Sz9gaODxQUyDkvJ2kVcCd
+	 3nexyoRVePpbJLIAm1VJNhVFlLnp0Ge5sWwcFrgk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuba Piecuch <jpiecuch@google.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 7.3 0453/1124] sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
-Date: Wed, 16 Dec 2026 15:43:14 +0100
-Message-ID: <20261216145353.796694451@linuxfoundation.org>
+	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
+	Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3 0489/1124] ALSA: pcm: Reject hw_params with buffer size changes while mmapped
+Date: Wed, 16 Dec 2026 15:43:50 +0100
+Message-ID: <20261216145354.723050480@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,110 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuba Piecuch <jpiecuch@google.com>
+From: Takashi Iwai <tiwai@suse.de>
 
-commit 62d3c1bdb8c93af2de1978bfaf3ed80cd553ccb0 upstream.
+commit 3fc55e92b5ab921591f128f3dbac141de888dca7 upstream.
 
-scx_bpf_sub_grant() and scx_bpf_sub_revoke() deliver ops.sub_caps_updated()
-synchronously with locked_rq = NULL, while scx_sub_seed_caps() invokes it
-unlocked. ops.sub_caps_updated() therefore either runs unlocked or inherits
-the parent's rq lock or dump state, rather than providing a known locking
-context.
+Due to its design, OSS emulation allow switching the access type, etc,
+during the buffer is mmapped, but the actual buffer shouldn't change;
+when its is changed and the buffer is re-allocated, the mapped memory
+may point to a bogus page.  Even a period size or number of periods
+shouldn't be changed, either, as this can influence on the buffer
+allocation in the driver side, too (e.g. cs46xx driver).
 
-ops.sub_caps_updated() currently permits every kfunc in scx_kfunc_ids_any.
-As discussed on the list, ops.sub_caps_updated() is only for tracking held
-caps and propagating grants and revokes to children, whereas acting on caps
-belongs in ops.sub_ecaps_updated().
+Add a sanity check to restrict the buffer changes with the mmap, and
+avoid the buffer reallocation when mmapped.
 
-Add scx_kfunc_ids_no_sub_caps and reject kfuncs that depend on being called
-from an rq-holding or dump context from ops.sub_caps_updated() at BPF load
-time in scx_kfunc_context_filter().
-
-Fixes: 5f2a9a4c2e6c ("sched_ext: Add coalescing sub_caps_updated() notifier for sub-schedulers")
-Cc: stable@vger.kernel.org # v7.3+
-Link: https://lore.kernel.org/all/aw2KiAUML23tN-L3@slm.duckdns.org/
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
+Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Cc: stable@vger.kernel.org
+Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Link: https://patch.msgid.link/20261203113424.1222171-3-tiwai@suse.de
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/sched/ext/ext.c |   49 ++++++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 48 insertions(+), 1 deletion(-)
+ sound/core/pcm_native.c |   14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -11390,6 +11390,42 @@ BTF_ID_FLAGS(func, bpf_iter_scx_dsq_dest
- BTF_KFUNCS_END(scx_kfunc_ids_no_tracing)
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -845,7 +845,19 @@ static int snd_pcm_hw_params(struct snd_
+ 	if (err < 0)
+ 		goto _error;
  
- /*
-+ * Kfuncs forbidden from ops.sub_caps_updated().
-+ *
-+ * ops.sub_caps_updated() runs synchronously from the parent's
-+ * scx_bpf_sub_grant() / scx_bpf_sub_revoke() (inheriting whatever rq lock or
-+ * dump state the parent holds) or unlocked from scx_sub_seed_caps(). It is
-+ * meant only for tracking held caps and propagating grants/revokes to
-+ * children; acting on caps belongs in ops.sub_ecaps_updated().
-+ *
-+ * - scx_bpf_cidperf_set() consults scx_locked_rq() and aborts when it points
-+ *   to another CPU's rq, or acquires the target rq lock when unlocked.
-+ *   (scx_bpf_cpuperf_set() is already rejected because ops.sub_caps_updated()
-+ *   only attaches on cid-form schedulers, where scx_kfunc_ids_cpu_only forbids
-+ *   it.)
-+ * - scx_bpf_locked_rq() aborts when unlocked and exposes the parent's rq when
-+ *   locked.
-+ * - scx_bpf_dsq_nr_queued(), scx_bpf_dsq_reenq(),
-+ *   scx_bpf_reenqueue_local___v2(), and bpf_iter_scx_dsq_destroy() consult
-+ *   scx_locked_rq(). Excluding bpf_iter_scx_dsq_destroy() also rejects
-+ *   bpf_for_each(scx_dsq, ...) loops.
-+ * - scx_bpf_dump_bstr() checks scx_dump_data.cpu, aborting outside dump
-+ *   contexts and writing into the parent's dump when called from ops.dump*().
-+ *
-+ * Members must stay in scx_kfunc_ids_any and carry matching KF_* flags (see
-+ * the flag-intersection comment below).
-+ */
-+BTF_KFUNCS_START(scx_kfunc_ids_no_sub_caps)
-+BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_dsq_reenq, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_reenqueue_local___v2, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
-+BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_cidperf_set, KF_IMPLICIT_ARGS)
-+BTF_ID_FLAGS(func, scx_bpf_locked_rq, KF_IMPLICIT_ARGS | KF_RET_NULL)
-+BTF_KFUNCS_END(scx_kfunc_ids_no_sub_caps)
-+
-+/*
-  * cpu-form kfuncs that are forbidden from cid-form schedulers
-  * (bpf_sched_ext_ops_cid). Programs targeting the cid struct_ops type must
-  * use the cid-form alternative (cid/cmask kfuncs).
-@@ -11502,6 +11538,7 @@ int scx_kfunc_context_filter(const struc
- 	bool in_cpu_only = btf_id_set8_contains(&scx_kfunc_ids_cpu_only, kfunc_id);
- 	bool in_cid = btf_id_set8_contains(&scx_kfunc_ids_cid, kfunc_id);
- 	bool in_no_tracing = btf_id_set8_contains(&scx_kfunc_ids_no_tracing, kfunc_id);
-+	bool in_no_sub_caps = btf_id_set8_contains(&scx_kfunc_ids_no_sub_caps, kfunc_id);
- 	u32 moff, flags;
- 
- 	/* Not an SCX kfunc - allow. */
-@@ -11548,11 +11585,21 @@ int scx_kfunc_context_filter(const struc
- 	if (prog->aux->st_ops == &bpf_sched_ext_ops_cid && in_cpu_only)
- 		return -EACCES;
- 
-+	moff = prog->aux->attach_st_ops_member_off;
-+
-+	/*
-+	 * ops.sub_caps_updated() inherits the caller's locking and dump state
-+	 * or runs unlocked. Reject kfuncs that depend on scx_locked_rq() or
-+	 * scx_dump_data.
+-	if (substream->managed_buffer_alloc) {
++	/* OSS still allows hw_params change during mmap -- except for the case
++	 * where the buffer needs reallocation (that can go wrong with mmap)
 +	 */
-+	if (moff == offsetof(struct sched_ext_ops, sub_caps_updated) &&
-+	    in_no_sub_caps)
-+		return -EACCES;
-+
- 	/* SCX struct_ops: check the per-op allow list. */
- 	if (in_any || in_idle || in_cid)
- 		return 0;
- 
--	moff = prog->aux->attach_st_ops_member_off;
- 	flags = scx_kf_allow_flags[SCX_MOFF_IDX(moff)];
- 
- 	if ((flags & SCX_KF_ALLOW_UNLOCKED) && in_unlocked)
++	if (atomic_read(&substream->mmap_count)) {
++		if (params_format(params) != runtime->format ||
++		    params_channels(params) != runtime->channels ||
++		    params_period_size(params) != runtime->period_size ||
++		    params_buffer_size(params) != runtime->buffer_size) {
++			err = -EBADFD;
++			goto _error;
++		}
++		runtime->buffer_changed = 0;
++	} else if (substream->managed_buffer_alloc) {
+ 		err = snd_pcm_lib_malloc_pages(substream,
+ 					       params_buffer_bytes(params));
+ 		if (err < 0)
 
 
