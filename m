@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433477;
-	b=ScG/jZzCSixDuOYhg2Aw4IVXSPx1dU1TJA5PTT/j6wBk7rPToBoW5BLrUGVZr7ICJEcI
-	 OM1fiTaf3HeZQmTFmyni+iaiGbK0YaWd+fY/BVvb4ejBEadbg+JzL1WyTFlQ+qYVn1uZd
-	 EY3kTPuziHiwn9kXxbeygi5YNj8ScfLjM5yOu8FT1mxyO1gkU+1fA0wlTqaHgiOM1lTCg
-	 /ktVBMQhkOMBiRPBXb9QcD8fG4uOqI6ER3ZJOqv5Tw24CfjldDhWBfxI4D7BIPMB4FCza
-	 I3aas3WRHJejI/emyGbPImp5lWy0zG9ukVmKUV31ZG0g0eA1Vk5+Wfo/h8W0UYqXqWA==
+	t=1797433479;
+	b=RWgPcNo169ZP+rQV/YpbQVhyWL3H5+j1zKVzyUNIkJJRF8kTU2m7U4VZlcZIyAv8F3y6
+	 MPRLszf4Z34eCb+oOiWIEeuNF3pp3BIGzQiMRJ6/Z6D4/r2+tNYjU9mcXY0bT9t11gg+B
+	 UQm+IJsYgrIVwFwS3EC1vaO8P0NPcy7HOt/x9Px2Sg0c1sjxB4p7kndve2SkhMxzZwSXm
+	 weAK2f/Dfc/O8tIXLLwWhRbpJBrAcg7EjUUHJoS0L+I6sWCKCJNX+JihWpCxPF5MwjNZs
+	 LjTQ75h/XuMXOhqea0C6Es9aPKa1wlO++aIOjVWKTW9r3TdufU61Ldk6qZWlnd1MqxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433477;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=79KD32mdKyVEWEXRME4zZT3sLr8KdtptxzI9Jd5sGcU=;
-	b=dAGseQf/edi0sC8FvoX6SKNpIwr7ufbQEK/lwkYoHIe5MF2PDextv+VSzBeiZV/1yhoq
-	 iQV2wc2COOQeCM42NqO2onWJMhSdfOcW28buwNjBYqLRXjJLgv90Htskfh753e/lSk9a7
-	 f7lkG1kaTNaDH/IwIzF+TXextVPQ70zMYj50stWLI0d5J9hli4xbXgi0c/SfALasJu+U/
-	 h7KGg4HVxyjdRQLV2dyXzaMRpHzGjhY50hOUpve395kwkQn3bmYY44Flaccc+UUHgd0Xz
-	 x/4V51aDn0QdTU+9+G+C0/iKlcztBg1AsgP5AP4wxVN8WQRj+nT3L2V9MfWgCWeye3Q==
+	bh=5/ZZeoyGTcCfv3TSl83Dr0Rgf/h8REhAw/hKqd+C2Fw=;
+	b=feinrBeSnlPf7NMxqo0dK51aNNnyJ8RZfLbBS1mok6GJLGCfLrzbouxjnPfvA8enZxAZ
+	 WOzV1KeZ6YgszWB+NbUWfviBRtD+2uFinYzQDtCRSF0pm1zQX5v+kY8Dxe2vAByGZM2FZ
+	 Cd1cy6Pgu04lYqFAujFduSOQRgjwhvHJbpNNOuTCrqm3jjvk/pmfdSFZK8fqmBnpdGaHw
+	 QddlVNJ5mbQ+LeEeHO87BmmVBW9OybMaAVTOf+fki4eDEyrbQMuzg4gr94LFuLTc7zZdg
+	 P6cr9miHk8WK6VFeVLbs0sqDHg7rjvzomODa2fTHQA2Jqg5Bb/97xV9DmiEHj6aAiJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0OAQq+eX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gk++IOQE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8E0606A320;
-	Wed, 16 Dec 2026 15:04:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF99C606A31D;
+	Wed, 16 Dec 2026 15:04:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0OAQq+eX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A0261F01562;
-	Wed, 16 Dec 2026 15:04:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gk++IOQE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8AF1F00936;
+	Wed, 16 Dec 2026 15:04:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433476;
-	bh=79KD32mdKyVEWEXRME4zZT3sLr8KdtptxzI9Jd5sGcU=;
+	s=korg; t=1797433479;
+	bh=5/ZZeoyGTcCfv3TSl83Dr0Rgf/h8REhAw/hKqd+C2Fw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0OAQq+eX5cQROogMORy0973ZF+tNK/v8/N3U0c+FgwwTFdb/31u5uTn7HELUD++/y
-	 K2cdGUQMyq3D/sgA91rEuXG+lach0T+IaAdwBP55ulNGEbrMepD63C9Z2t5EHPn2ab
-	 2LFBGoSPqWmbsVppSQBM+oqbQDWf1H4a3OHUWFvc=
+	b=gk++IOQEr2pyBRhBXLikJOQ9tJZwlbSeLd1uJ0jIvS1EUJBP65gXnwt1SjjQqiWVO
+	 5GqS11WMhEVfDsYl4zRVaM0NVS40BKkZ0k6oaOTPEAcv6w3gyes4KPJ+AagGhz6ymj
+	 YVld/u86KMAXIqvVMyUJSSAxB6uMaO140r55kwlM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Dongdong Hao <doubled@leap-io-kernel.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	"Baek Kyu, Kim" <pocj8ur4in@gmail.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0218/1124] scsi: leapraid: Fix init_cmd_priv error handling
-Date: Wed, 16 Dec 2026 15:39:19 +0100
-Message-ID: <20261216145347.975029622@linuxfoundation.org>
+Subject: [PATCH 7.3 0219/1124] pinctrl: realtek: Write the encoded slew rate value
+Date: Wed, 16 Dec 2026 15:39:20 +0100
+Message-ID: <20261216145347.997308901@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,62 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dongdong Hao <doubled@leap-io-kernel.com>
+From: Baek Kyu, Kim <pocj8ur4in@gmail.com>
 
-[ Upstream commit 04feb5fd2c23894ebc2cdaf4a4cc38b8667b17ac ]
+[ Upstream commit ff00e5c03e7efe88f7a50a8673b14e8f0d4b45bb ]
 
-leapraid_init_cmd_priv() ignores the return value of
-leapraid_internal_init_cmd_priv() and always returns success. If
-dma_pool_alloc() fails, io_tracker->chain remains NULL, but the SCSI
-midlayer considers the command successfully initialized.
+rtd_pconf_parse_conf() maps slew-rate arguments 1, 10, 20 and 30 to the
+two-bit field values 0, 1, 2 and 3. However, it shifts the original
+argument into the register value instead of using the computed encoding.
+After masking, these arguments write 1, 2, 0 and 2 respectively. In
+particular, the distinct 10 and 30 settings write the same field value.
 
-A subsequent I/O requiring more than LEAPRAID_SGL_INLINE_THRESHOLD
-DMA-mapped scatter-gather entries dereferences the NULL chain buffer while
-building the chained SGL, causing a kernel crash.
+Use set_val when constructing the register value so that both individual
+pin and group configuration apply the existing conversion. Leave argument
+validation, field offsets, masks and regmap error handling unchanged.
 
-Return the result of leapraid_internal_init_cmd_priv() so that allocation
-failures propagate to the SCSI midlayer and abort initialization of the
-affected request.
-
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Dongdong Hao <doubled@leap-io-kernel.com>
-Link: https://patch.msgid.link/20261104092808.206067-1-doubled@leap-io-kernel.com
-Fixes: 5597088c9e79 ("scsi: leapraid: Add new SCSI driver")
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Fixes: dcc9334435b0 ("pinctrl: realtek: add support for slew rate, input voltage and high VIL")
+Signed-off-by: Baek Kyu, Kim <pocj8ur4in@gmail.com>
+Reviewed-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+Tested-by: Yu-Chun Lin <eleanor.lin@realtek.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/scsi/leapraid/leapraid_os.c | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ drivers/pinctrl/realtek/pinctrl-rtd.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/scsi/leapraid/leapraid_os.c b/drivers/scsi/leapraid/leapraid_os.c
-index 507f11862276f..cbfaf1725bae0 100644
---- a/drivers/scsi/leapraid/leapraid_os.c
-+++ b/drivers/scsi/leapraid/leapraid_os.c
-@@ -936,22 +936,16 @@ static int leapraid_init_cmd_priv(struct Scsi_Host *shost,
- 				  struct scsi_cmnd *scmd)
- {
- 	struct leapraid_adapter *adapter = shost_priv(shost);
--	struct leapraid_io_req_tracker *io_tracker;
+diff --git a/drivers/pinctrl/realtek/pinctrl-rtd.c b/drivers/pinctrl/realtek/pinctrl-rtd.c
+index 60222339726b4..656c281c557ac 100644
+--- a/drivers/pinctrl/realtek/pinctrl-rtd.c
++++ b/drivers/pinctrl/realtek/pinctrl-rtd.c
+@@ -438,7 +438,7 @@ static int rtd_pconf_parse_conf(struct rtd_pinctrl *data,
+ 		sr_off = config_desc->base_bit + config_desc->slew_rate_offset;
+ 		reg_off = config_desc->reg_offset;
+ 		mask = 0x3 << sr_off;
+-		val = arg << sr_off;
++		val = set_val << sr_off;
+ 		break;
  
--	io_tracker = scsi_cmd_priv(scmd);
--	leapraid_internal_init_cmd_priv(adapter, io_tracker);
--
--	return 0;
-+	return leapraid_internal_init_cmd_priv(adapter, scsi_cmd_priv(scmd));
- }
- 
- static int leapraid_exit_cmd_priv(struct Scsi_Host *shost,
- 				  struct scsi_cmnd *scmd)
- {
- 	struct leapraid_adapter *adapter = shost_priv(shost);
--	struct leapraid_io_req_tracker *io_tracker;
- 
--	io_tracker = scsi_cmd_priv(scmd);
--	leapraid_internal_exit_cmd_priv(adapter, io_tracker);
-+	leapraid_internal_exit_cmd_priv(adapter, scsi_cmd_priv(scmd));
- 
- 	return 0;
- }
+ 	case PIN_CONFIG_INPUT_VOLTAGE_UV:
 -- 
 2.53.0
 
