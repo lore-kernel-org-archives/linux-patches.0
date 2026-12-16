@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442909;
-	b=pmj2YyvDRHCxfT5QqLTsrW3Flg9SlNA7YHSxJY8kVMT4oV8zt3YHgsr9WImpYO1zvqoT
-	 L2cGsckxdag1zlsbN/RBvYApSWmnpFhil2gEeP6o7OZSBHLq1VwrNMCTF8fZS0C59QTba
-	 8MYmcuxeYthx35y8R0TMEu2b5cZW3f0AkLcvEVWh3nKpFig0xnm84/v3jX9esjycrisPd
-	 8oJnLfmP87BdxHvKg2KBNLBrbPNWSVfRrX0uZuWyyw+cV/91vwToacJrnTkzOV/7Wz0hv
-	 Evj+pj2cLx46BTEKhxGFiADGRIPOcSR1ydWQUUBj23qhKUIaNpOxD10KeBwXf0te4mg==
+	t=1797442912;
+	b=l6WnV51M5del+mywkgoR0+QIKc7LIoSvUg0gI0z0N+6Zr78+ErbL6lgEaO47Ie4SGpba
+	 YyccW1qI8efKDMqCaKRcpXHlsNasUMB9uH6GoE0N11WKVev9wdJ7LqXR0viqkrGBpZi2O
+	 JZuMM1Ab5rI+jXKB/qJZNxjLgGfnP4WbKfJuSCfCGcPr1TdvdoRY21xMb8A1Df7GYy20M
+	 ssiwH84dqgd5yYdLVkfPyU6zx1bLLnJCPsmMubyI+BiHrZf40iaJF5E8+A9PPtRxFK38B
+	 BCE1DmDBea9fu57YEYQNxYk2JzOe/886io9TbvYaDe7MXZUw050qJEr8R2CBEu/lpRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442909;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442912;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=wittxxuvbcTRqQ8FSokIvYNKDA9NUQ4d5INm6mxgthk=;
-	b=3uWcftpzFfNGns6b2myRIDkwh71opkmp+nYqrgJhvkqDoiIFk2MJcXFMhvpblRnmh3p9
-	 wgZYlrrMqR9/8cO5gyMyElaagxbuRw3Rkd7u2rrDDSWdYT65gHUPuIAzQ2mwTP4zhw5y3
-	 U/rZSKEuzi2qw2yDq/kyVvit0nQO1BG20hl/CvzMe4ebH3bJcZpnLMfsaRF3f9sgk7jgL
-	 TTi84k0hP/jCVoihayn9z7Ww9ZinMAyPB6nZLaULb92pPs8ByeFOzQB+uCXeN3017b7Mo
-	 lbc1eRQNJx2YNwekfcr9B/5WfWLaP305sI6CHZZtkr7ZE1YxFV11ZOpT23PC3ZlyAAA==
+	bh=Vhna/U2pBepw5ejP07lrHufq0i37fAohLuFzB3QbrNc=;
+	b=qCWesuUsBIvQyBhc7rXAfnUdlfd4WwGSbC2FuA/OVoqfdlgb9aDqdsqYfSPq3CtRDQW0
+	 OUsVn9shBgJ44KbPCmomQz9Pmw82dBGxszK0/mWd9cYIRXig2nfbrQ5J+hsGb9dpCrUiQ
+	 O5CIiS2fz5ZkjwyRW909yoGt/eTA4ODtRnEWXjo+5PYOdnF8ALOJZSH0kZdzStP9I4RmN
+	 c9pWmdVOcSjVY3w6x5O8HNfpM9Xj4LL7rWIvhjuKVlL/UhwldRaxaqTyRDkzrrA7WZeHG
+	 iMDPZVfAgANZdYh2QjAZdMjCRSSv9PBjxO0RfhyhLBEeyjDkwp3UuHmsWlymhuDyvuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TGAVv8b6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Tt0SM/O1";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5093606A321;
-	Wed, 16 Dec 2026 17:41:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FB4B606A336;
+	Wed, 16 Dec 2026 17:41:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TGAVv8b6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4BCD1F01562;
-	Wed, 16 Dec 2026 17:41:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tt0SM/O1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B091F01809;
+	Wed, 16 Dec 2026 17:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442909;
-	bh=wittxxuvbcTRqQ8FSokIvYNKDA9NUQ4d5INm6mxgthk=;
+	s=korg; t=1797442912;
+	bh=Vhna/U2pBepw5ejP07lrHufq0i37fAohLuFzB3QbrNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TGAVv8b6cTDK16x4R2NXVeoNOnk1MfUkO9dzAhY8prCIcT7F7ktyfgVHf3ZyrI82g
-	 Dh9KBFUfswu9Gc4jTnR1BNDTtgyZ6IDkfsHCNN7m0Mtp9x8wGvQ/6ctl31OogGgiWB
-	 eVoxalHDFknbhka566MidufNV2QNDqryHMkd/Ls4=
+	b=Tt0SM/O1b35VHUyzoX0GakepaMzIvT9My2m5ROXZr21DscV3ejDaIxZOljfNMkJMn
+	 VcM/El7zWyBkt79fPhTQ9UVu4OUxbN6tgZOKecUHB4wWQvN4LIrb5FrW+E2e+chPSW
+	 9iHEPs8uua22hotvDG4JlGspobtVszlQPeqodGRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Sergei Nizovtsev <snizovtsev@cloudlinux.com>,
+	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 156/631] RDMA/bnxt_re: Honor a completion that races with a wait timeout
-Date: Wed, 16 Dec 2026 15:45:32 +0100
-Message-ID: <20261216145258.288437094@linuxfoundation.org>
+Subject: [PATCH 6.6 198/631] bpf, lsm: Mark backing_file_alloc/free LSM hooks as untrusted
+Date: Wed, 16 Dec 2026 15:46:14 +0100
+Message-ID: <20261216145259.406483730@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,116 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Selvin Xavier <selvin.xavier@broadcom.com>
+From: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
 
-[ Upstream commit 5ea08e2dcf736a7c81cd3c33683a76cc66de10be ]
+[ Upstream commit ab86b62012b9e046b9b7d7f4b637e31eab273549 ]
 
-If the wait helper gives up (timeout or firmware stall) and the CREQ
-tasklet processes the command before the waiter takes hwq->lock, the
-response is already copied into the caller's buffer and is_in_used is
-clear. The waiter still returns -ETIMEDOUT and may set
-FIRMWARE_STALL_DETECTED, and for CREATE_AH the handler skips
-destroy_timedout_ah() because the waiter was alive, so the AH leaks in
-firmware.
+The backing_file_alloc and backing_file_free LSM hooks get the backing
+file as "struct file *backing_file", but its f_path is not populated
+while they run:
 
-Under the lock, if the slot no longer holds this command's response
-buffer, a completion was delivered. Use its status instead of failing.
+ - security_backing_file_alloc() is called from init_backing_file() in
+   alloc_empty_backing_file(), before vfs_open() sets f_path, so
+   backing_file->f_path.dentry is NULL;
+ - security_backing_file_free() can run for a backing file whose open
+   failed and whose f_path was already cleared.
 
-To keep that check valid, never reuse a cookie slot that is still in
-use: __send_message() returns -EAGAIN and __send_message_no_waiter()
-drops the internal command.
+Neither hook is listed in untrusted_lsm_hooks, so bpf_lsm_is_trusted()
+lets BPF LSM programs use the argument as a trusted pointer.  A program
+attached to lsm/backing_file_alloc can pass &backing_file->f_path to the
+trusted-args kfunc bpf_path_d_path(), and d_path() dereferences the NULL
+dentry on the first open of a file on overlayfs.
 
-A slot stays in use only while its completion is outstanding. If that
-completion never arrives, the cause is a PCI error or firmware still
-processing the command, so there is no point in posting more commands.
-Continuing to return -EAGAIN until firmware completes the command in
-order is intended; otherwise recovery is initiated.
+Add both hooks to untrusted_lsm_hooks, next to file_alloc_security and
+file_free_security, which are listed there for the same reason.  The
+program above is then rejected at load time with "R1 must be referenced
+or trusted".
 
-An internal destroy_ah dropped for the same reason leaks the AH in
-firmware; this is accepted and the comment in
-bnxt_qplib_service_creq() is updated to say so.
-
-Fixes: 691eb7c6110f ("RDMA/bnxt_re: handle command completions after driver detect a timedout")
-Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-3-selvin.xavier@broadcom.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Fixes: 6af36aeb147a ("lsm: add backing_file LSM hooks")
+Signed-off-by: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Link: https://patch.msgid.link/20261111203614.1221188-1-snizovtsev@cloudlinux.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/qplib_rcfw.c | 31 ++++++++++++++++++----
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ kernel/bpf/bpf_lsm.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-index 8f3adb2b37c23..27405c15036d2 100644
---- a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-+++ b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-@@ -223,7 +223,7 @@ static int __block_for_resp(struct bnxt_qplib_rcfw *rcfw, u16 cookie)
-  * Current design of this function is -
-  * user must hold the completion queue hwq->lock.
-  * user must have used existing completion and free the resources.
-- * this function will not check queue full condition.
-+ * the command is dropped if the cookie slot is in use or the queue is full.
-  * this function will explicitly set is_waiter_alive=false.
-  * current use case is - send destroy_ah if create_ah is return
-  * after waiter of create_ah is lost. It can be extended for other
-@@ -245,9 +245,17 @@ static void __send_message_no_waiter(struct bnxt_qplib_rcfw *rcfw,
- 	u8 *preq;
- 
- 	cookie = cmdq->seq_num & RCFW_MAX_COOKIE_VALUE;
--	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
- 	crsqe = &rcfw->crsqe_tbl[cookie];
- 
-+	if (crsqe->is_in_used ||
-+	    bnxt_qplib_get_cmd_slots(msg->req) >= HWQ_FREE_SLOTS(hwq)) {
-+		dev_warn_ratelimited(&rcfw->pdev->dev,
-+				     "CMDQ cookie %#x busy or CMDQ full, dropping internal command\n",
-+				     cookie);
-+		return;
-+	}
-+	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
-+
- 	/* Set cmd_size in terms of 16B slots in req. */
- 	bsize = bnxt_qplib_set_cmd_slots(msg->req);
- 	/* GET_CMD_SIZE would return number of slots in either case of tlv
-@@ -314,6 +322,12 @@ static int __send_message(struct bnxt_qplib_rcfw *rcfw,
- 		spin_unlock_bh(&hwq->lock);
- 		return -EAGAIN;
- 	}
-+	if (crsqe->is_in_used) {
-+		dev_info_ratelimited(&pdev->dev,
-+				     "CMDQ cookie %#x still in use\n", cookie);
-+		spin_unlock_bh(&hwq->lock);
-+		return -EAGAIN;
-+	}
- 	if (msg->block)
- 		cookie |= RCFW_CMD_IS_BLOCKING;
- 	__set_cmdq_base_cookie(msg->req, msg->req_sz, cpu_to_le16(cookie));
-@@ -518,6 +532,11 @@ static int __bnxt_qplib_rcfw_send_message(struct bnxt_qplib_rcfw *rcfw,
- 		pending = true;
- 		crsqe->is_waiter_alive = false;
- 		crsqe->resp = NULL;
-+	} else if (rc) {
-+		/* The completion was processed after the wait gave up but
-+		 * before the lock was taken. The response is valid.
-+		 */
-+		rc = 0;
- 	}
- 	if (rc == -ENODEV)
- 		set_bit(FIRMWARE_STALL_DETECTED, &rcfw->cmdq.flags);
-@@ -719,9 +738,11 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
- 		 * so let's destroy the same address vector since it is
- 		 * no more used in stack. We don't care about completion
- 		 * in __send_message_no_waiter.
--		 * If destroy_ah is failued by firmware, there will be AH
--		 * resource leak and relatively not critical +  unlikely
--		 * scenario. Current design is not to handle such case.
-+		 * If destroy_ah is failed by firmware, or is dropped locally
-+		 * because the cookie slot is in use or the CMDQ is full,
-+		 * there will be AH resource leak and relatively not
-+		 * critical + unlikely scenario. Current design is not to
-+		 * handle such case.
- 		 */
- 		if (!is_waiter_alive && !qp_event->status &&
- 		    qp_event->event == CREQ_QP_EVENT_EVENT_CREATE_AH)
+diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
+index 411622162659e..ee07e88008afb 100644
+--- a/kernel/bpf/bpf_lsm.c
++++ b/kernel/bpf/bpf_lsm.c
+@@ -374,6 +374,8 @@ BTF_ID(func, bpf_lsm_bpf_prog_alloc_security)
+ BTF_ID(func, bpf_lsm_bpf_prog_free_security)
+ BTF_ID(func, bpf_lsm_file_alloc_security)
+ BTF_ID(func, bpf_lsm_file_free_security)
++BTF_ID(func, bpf_lsm_backing_file_alloc)
++BTF_ID(func, bpf_lsm_backing_file_free)
+ #ifdef CONFIG_SECURITY_NETWORK
+ BTF_ID(func, bpf_lsm_sk_alloc_security)
+ BTF_ID(func, bpf_lsm_sk_free_security)
 -- 
 2.53.0
 
