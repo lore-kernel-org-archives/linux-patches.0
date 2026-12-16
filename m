@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436873;
-	b=CntoorKe5Vmb9PdJpO5nZ+hjzaDvK9UXmbcatgA9KqfTccSfTwQ+pXqPOdcueMU5a70c
-	 VzjZslpTk8uxSjaRQVqwKudgSl5nKfdV+X+HXrmtJNn/1jxoHlW+/pXShIGqlE7mKqmQ4
-	 m8sPT8TB7lXd1AcHc4+wxDp4tcBJXRTRCZuf75hPJbd4evO9+BvN/Ko1CJEzGFfUbH0KK
-	 /aC64U5Ob96qqHxTPixL5JNDxUdNFel6L1Di93fJ9Ov6sSlrGfGPo1fwxgKGgrnWodHz9
-	 uhz/uwXjRx0ZY/XTNmO+yk7zCFPxZaGsxN1uQ7li7RwA43h9ex+qIYrb46GsfSDEZzg==
+	t=1797436876;
+	b=K/ks02YJmAs0eMk5yAYef7yloUcAjN5gjTmZoPLSDYAxB/rbe9apIOxub1tkCzsAZQTG
+	 vxsmLw5APygThtZltFdfG40zskFzBZQexBiaG79ZWicOCiCfUX8RAa2wfdCjntCYNVwrC
+	 LMNaR25GZpNRUqYd1b2mx3I1Zy0CHwdTHCDlNL436rHXLLhqmBRjeFkdh4LUFMM21Dffm
+	 S+wQ51A1dwVcgbpOaaCgmZgYA2A0dMq/5cVj/0haB+1zesZS9iC2wQgCYusMf8kaqecEE
+	 q8cd8f0iXP1YUiPi5Lo2W+XN3Aw8Hu0V8c2qZw3dHeCULJfMvehHPJhgR/8mdMfD4MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436873;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436876;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gn2CIrJ00DVncYEpgrTMMktUj8d7M2smjXagUHe5Jag=;
-	b=YVWeIuXXptRaTf3FSu0rWP2S3Q0Mr6s2STL/Ep0AADh/ouxZY5LhW1oVj/Xy/02zpOuw
-	 JU8KVw87fgsCoLBQQy2rAJOlEN05loOGl6BPP1ottl9aZ9FFYp6nfwdMloGWTpwLXt9h4
-	 6dHWX//peKtzAqKn3r4GqTxzd6faWF3dCp8g72AFI8/Ycq2JCzxCE8sjFmmdsmxuExfXY
-	 rXL6OEvwlbnsLNTgD/VR/ln73wrFSOpEE4It8zQR8Sm8+ffSWSUtX7MIxvyl1ryafw1iB
-	 Jvfv74GnHSWTypY5LFlRjOWh9dIiu8ORTI6NHym58lxadFkO0RgJZxPBKPLqgLQZEhA==
+	bh=WinuR8IAKvPrPAn2/6t4sVpSRIT3yQsbPMMp5+KGw5o=;
+	b=Ul64hHXgom0Wb1++455eqix7bnGGQomf1yX5PdYdrOGDirGTIL6IZ4PBV1x16i4VoeCi
+	 8wxIV8pwgPi3gdbIBknfUgVSxOwk01wBDtcVuR3/8HXq3p0Cj8vVjrSLi+qSEItktJCjH
+	 Xsu9D7H6cyQP2a1LjkTaRujAJUheP8Oi7gJTqHpW0+Hqj7xXG7smE6LH/2ZP8g6KtSptz
+	 4hxeV+oCcndxYn34oIezmJRDjR87LhDMeZr4GrchBjKm7zVEcYy/cNKxdBB+I2JYBoW0Q
+	 XvKN13aeM3s1MEITun6Gz2OIXOC+GQlQkLP36H1amwbA7uiE+KQ8VQWugfbfHAIdk5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zUP69o10;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DV2+7nJC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DD3606A336;
-	Wed, 16 Dec 2026 16:01:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85249606A32F;
+	Wed, 16 Dec 2026 16:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zUP69o10
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF0AA1F01562;
-	Wed, 16 Dec 2026 16:01:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DV2+7nJC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91A691F00936;
+	Wed, 16 Dec 2026 16:01:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436873;
-	bh=Gn2CIrJ00DVncYEpgrTMMktUj8d7M2smjXagUHe5Jag=;
+	s=korg; t=1797436876;
+	bh=WinuR8IAKvPrPAn2/6t4sVpSRIT3yQsbPMMp5+KGw5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zUP69o10Eq2EC8D22G5BgjmHk3wiqD3+whjg+LfsQ08Ns0A47tXlp4Syw9ZHdYDos
-	 VF5/EaQoQS2f9fTAK12YvbJHd+/hFe/8pAeaCQEta5UMAe+OGCrUEA3vGoDsTBoLrd
-	 9rzHihtOTh2eOUdC+b7epaGtRls7MqmBp0/HWORI=
+	b=DV2+7nJCS5bd5GALzTNRHEB5RmSePt1L1wbUikDspTEvZysa9b27h0mOZZj/+xiYg
+	 E1XKSkbAABT4VfnY3e6HfMHciLgniR5Jsb8RxcJSolJKKA+oNdbSB9R6pyToFLRivR
+	 zI5Fia17COYCLJzTFerEZVJeIGb4ST7WQTGe1m9I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	David Westen <davidlwesten@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 061/986] wifi: mac80211: clear the MBSSID options when starting an AP fails
-Date: Wed, 16 Dec 2026 15:38:40 +0100
-Message-ID: <20261216145331.069974373@linuxfoundation.org>
+Subject: [PATCH 6.18 088/986] net: wwan: iosm: return the callback result of synchronous tasks
+Date: Wed, 16 Dec 2026 15:39:07 +0100
+Message-ID: <20261216145331.768871581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,67 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: David Westen <davidlwesten@gmail.com>
 
-[ Upstream commit 35c42b20ac87165c054c582380aa0ff0de8aeb4a ]
+[ Upstream commit 0bb7528278b631f6aecc80eb526d862ffa89cf87 ]
 
-ieee80211_start_ap() applies the MBSSID configuration with
-ieee80211_set_ap_mbssid_options() before it takes the channel. If
-ieee80211_link_use_channel() or a later step fails, the error paths
-restore the beacon interval and the SSID length but leave
-link_conf->tx_bss_conf and the other MBSSID fields set. cfg80211 does
-not consider the AP started, so STOP_AP does not clear them either.
+ipc_task_queue_send_task() is documented to return the callback's
+result, but returns 0 whenever the callback succeeds.
+ipc_protocol_msg_send() uses that result as the message ring slot that
+points to its on-stack response, so a timeout clears slot 0 and leaves
+the real slot pointing to the returned stack frame. A late reply then
+calls complete() on it:
 
-A retry with the same MBSSID configuration then fails with -EALREADY
-until the interface goes down, and a start without MBSSID succeeds but
-keeps the stale transmitting BSS.
+  BUG: unable to handle page fault for address: fffffffffffffff8
+  RIP: 0010:complete+0x9c/0x2b0
+  Call Trace:
+   <IRQ>
+   ipc_protocol_msg_process
+   ipc_imem_tq_irq_cb
+   ipc_task_queue_handler
 
-Clear the MBSSID options on both error paths.
+Return the callback result. The other callers see the same values as
+before.
 
-Fixes: 171964252189 ("mac80211: MBSSID support in interface handling")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/179552107132.1345245.6487482796651760102@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Reproduced on an XMM7360 by forcing pipe open and close timeouts.
+
+Fixes: 3b575260cb86 ("net: iosm: bottom half")
+Signed-off-by: David Westen <davidlwesten@gmail.com>
+Link: https://patch.msgid.link/20261127034849.11770-1-davidlwesten@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mac80211/cfg.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index 232909de3a2c5..ddcaa8ed88534 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -162,6 +162,15 @@ static int ieee80211_set_mon_options(struct ieee80211_sub_if_data *sdata,
- 	return 0;
- }
- 
-+static void ieee80211_clear_ap_mbssid_options(struct ieee80211_bss_conf *link_conf)
-+{
-+	RCU_INIT_POINTER(link_conf->tx_bss_conf, NULL);
-+	link_conf->bssid_index = 0;
-+	link_conf->nontransmitted = false;
-+	link_conf->ema_ap = false;
-+	link_conf->bssid_indicator = 0;
-+}
-+
- static int ieee80211_set_ap_mbssid_options(struct ieee80211_sub_if_data *sdata,
- 					   struct cfg80211_mbssid_config *params,
- 					   struct ieee80211_bss_conf *link_conf)
-@@ -1646,6 +1655,7 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 		ieee80211_link_copy_chanctx_to_vlans(link, false);
- 	if (err) {
- 		link_conf->beacon_int = prev_beacon_int;
-+		ieee80211_clear_ap_mbssid_options(link_conf);
- 		return err;
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+index 852a99166144f..bf894f32d2373 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+@@ -162,10 +162,8 @@ int ipc_task_queue_send_task(struct iosm_imem *imem,
+ 			copy, size, is_copy);
+ 		if (is_copy)
+ 			kfree(copy);
+-		goto out;
  	}
  
-@@ -1768,6 +1778,7 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 	link_conf->beacon_int = prev_beacon_int;
- 	sdata->vif.cfg.ssid_len = 0;
- 	ieee80211_link_release_channel(link);
-+	ieee80211_clear_ap_mbssid_options(link_conf);
- 
- 	return err;
+-	ret = 0;
+ out:
+ 	return ret;
  }
 -- 
 2.53.0
