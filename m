@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432858;
-	b=fR4H632e/CkV+OIlHnjcD9xSKu3YdVJ7nEBsohQcFCt9G8PfosyJ1hiYkK5n6n79Emzz
-	 7400+ruKnN9yiTaETZeB4qhv3e8mBabNh3DlOapkHJZIrVj701Q0RRDX1LIGh1wmqnXK0
-	 sXuEX2DAuHy0XjgBFRwyQHp+GkGC8khPE4gYY9yNF/VoYJqAka32vwKUzqXwUPFyqmeyV
-	 6hZzyXfhPmuB/c2pBtKsQoP3aIWjgURYW7m6moiRH6qMpjuprielqgl06umj2AC+hsu35
-	 LJ+1vy+NQyP4rwZIJb0gfLAzXTGmhUX9HulU5sy1bvpbSVLG9tuw8fTjjnPLNXjHDUA==
+	t=1797432861;
+	b=n4eDE8SmaMkXXLMpClmPx6MyKbZGZszdbTaovwvw0c93b7AOWi8wHupBDdBou/raVXyd
+	 apjf6KUpj1yb9w31fJ2NERF4Mfxo2LXQPwLBcJpm4xpvCHgd08tiwLQlYcWwVVetwEl+v
+	 Zop5UTtVicLYfkMLInCqebFeLolhsWShvKqiWmaGYxzLDtruFqCfRe1Hvk9j7T/mlGlJE
+	 2erJbQWsyqwdY5fsLpcG2Bs1ggodNkG24ar9xnqmgZ4vEJINgXj6WI94tjs02LIIx0fv4
+	 PJ+QZQZpqVf4TQ6hLDIU1gewc+7qwY3So/KrcZbv5JDslGGu9LpeeHt2YbYlDu6xA4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432861;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=sRmJFg4C1E/4WWGIawqNJK6KhPe1ue4o2k48U8l8ZCI=;
-	b=N+BjXT3GVhFQRvyP3uFdgPP7rB6PEIblYCDluSmfZfZX4efQ4jPTRyfS47oCMnW0gfLL
-	 kpQayhxjRWD/mhwaGf3mJejFR30Wbv4xhMyxdNSL1M/XhfUQAF7S337w/46ckfuh+hco+
-	 MqeXjScpvYSrS/6dhVY23VbUUzmC/7kCx77S81uZvlmsA9MnRrItckjNDmF6uADT2Xhm6
-	 ZRkbSCnVfhcDXmQVk+GZJAThI6eQhDmo/WtHi++lAQtDA9P+eesMwqy5O3l42ZgS1cGxM
-	 wkY9/KUvS36X2TUqszdOh7P39pzMh5V93tekc9HGlmIG3ZBFbFImy3xKpezB53WrFlQ==
+	bh=jrPa/Ukkn7oZlYFVlUZA9tgxceBCX9o+cQU4n06HdP4=;
+	b=jWMM/ZglzBL3AWgOtc45fESlXx1SdIu+0wnonFpcgUqosFLp2osaVIydOMVOiFft9f+y
+	 9MYt+m3bU7zE2VHZQNgE08Ohy09vwZjplWSijHCy1iurLRqBHWa+kcUvgsDevqEByWZ2a
+	 ZLqNtq/5YQtKeOfySqni3SON4IDSMe/U4vIYJjQNJA4Hpl4UIEb8O2p7G8gK1Bybb6oXN
+	 BR1uadfVCdKmUm3UU1WOC6NBXGM96jn6921AElXGl/KPXqdED5nUp602anKzaafini819
+	 LQcFi4XC3Ciy+0oBZzRg8s2kS4+gnkwsuy9b/MUkIHB/pUBrGwkWzmgUu3idm/Jv/GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R8QIFq7H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RvdSe55C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C839A606A329;
-	Wed, 16 Dec 2026 14:54:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B20606A33D;
+	Wed, 16 Dec 2026 14:54:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R8QIFq7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDB9E1F01565;
-	Wed, 16 Dec 2026 14:54:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RvdSe55C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D29BF1F01569;
+	Wed, 16 Dec 2026 14:54:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432858;
-	bh=sRmJFg4C1E/4WWGIawqNJK6KhPe1ue4o2k48U8l8ZCI=;
+	s=korg; t=1797432861;
+	bh=jrPa/Ukkn7oZlYFVlUZA9tgxceBCX9o+cQU4n06HdP4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=R8QIFq7H14vPZB8+s+VPkZviR5lYBf10hrdfTzK6uvP5YUZ1YzWiAK9M6tJGSWHg/
-	 iDNsZkCoAhXm+zz7PY1aqT0bStHc00p9skTeeEnKLy/neb4SczmqCswZ5OuW0x9NsC
-	 Q1Ht74wb981OgDLmUBdFJQnv6f5AXuShgwjryz2s=
+	b=RvdSe55CHMDwWKR7x8zWQ3dlqqWsn0awhShf+5/u2+JgLObixqawXF9Y1zkkco76u
+	 HSMFbonDoSXoeLgtF8z/mOjFrRPlJBw4kaOeKxK/3625jSPV6EA8u4x+mJRcEN8DNP
+	 yglgEvNjIHc3I21uD7J7uMR/dLOK0wvMVRSvh4HI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Jens Axboe <axboe@kernel.dk>,
+	Qi Tang <tpluszz77@gmail.com>,
+	Junxi Qian <qjx1298677004@gmail.com>,
+	Guidong Han <2045gemini@gmail.com>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
+	Sanghyun Park <z2ad0nam@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 001/747] block: remove bio_add_zone_append_page
-Date: Wed, 16 Dec 2026 15:41:11 +0100
-Message-ID: <20261216145305.555226055@linuxfoundation.org>
+Subject: [PATCH 6.18 001/986] eventpoll: pin files while checking reverse paths
+Date: Wed, 16 Dec 2026 15:37:40 +0100
+Message-ID: <20261216145329.397278014@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -65,143 +67,188 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Christoph Hellwig <hch@lst.de>
+From: Guidong Han <2045gemini@gmail.com>
 
-[ Upstream commit f187b9bf1a639090893c31030ddb60f9beae23f0 ]
+commit 8b7e8245e2293078f657521236ac92c045552e5a upstream.
 
-This is only used by the nvmet zns passthrough code, which can trivially
-just use bio_add_pc_page and do the sanity check for the max zone append
-limit itself.
+Commit 319c15174757 ("epoll: take epitem list out of struct file")
+intentionally removed temporary file references from the reverse path
+check list. At the time, both epitems and their files were freed after
+an RCU grace period, so unlist_file() could obtain file->f_lock through
+an epitem while clear_tfile_check_list() held rcu_read_lock().
 
-All future zoned file systems should follow the btrfs lead and let the
-upper layers fill up bios unlimited by hardware constraints and split
-them to the limits in the I/O submission handler.
+Commit 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU") made
+struct file SLAB_TYPESAFE_BY_RCU and removed its RCU-delayed freeing.
+RCU still protects the epitem, but no longer keeps the referenced file
+from being freed and reused. A concurrent close can therefore make
+unlist_file() lock or unlock f_lock in a recycled file object.
 
-Signed-off-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Link: https://lore.kernel.org/r/20241030051859.280923-3-hch@lst.de
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Stable-dep-of: 7c1b4ba4988f ("nvmet: bound zone append to BIO_MAX_VECS segments")
+This violates the documented SLAB_TYPESAFE_BY_RCU rule requiring a
+reference before acquiring an object's lock. The race was reproduced,
+causing a wild unlock of f_lock in a recycled file and breaking its
+mutual exclusion.
+
+Add ->file to epitems_head to remember the pinned file independently of
+->epitems. A concurrent EPOLL_CTL_DEL can empty ->epitems before the head
+is unlisted, leaving no epi->ffd.file from which to drop the reference.
+
+In list_file(), acquire the reference before adding the head to the
+check list. The caller either owns a reference or holds the ep->mtx for
+the epitem leading to the file. In the latter case, file_ref_get() can
+fail after the last reference is dropped, but eventpoll_release_file()
+must acquire the same mutex before the file can be freed. The dying leaf
+can be skipped because removing links cannot increase the reverse path
+count.
+
+In unlist_file(), epnested_mutex excludes another list_file() or
+unlist_file(), while head->next prevents a concurrent EPOLL_CTL_DEL from
+freeing the head. Save head->file locally, clear it with head->next
+under f_lock, and drop the reference after the RCU-protected operation.
+
+Christian Brauner <brauner@kernel.org> quotes:
+
+> SLAB_TYPESAFE_BY_RCU allows a slab slot to be reused while an RCU reader
+> still holds its old address. Once that address contains a new live
+> struct file, KASAN sees valid, unpoisoned memory and cannot distinguish
+> the stale object identity. CONFIG_DEBUG_SPINLOCK exposes the failure
+> instead.
+>
+> The failing interleaving is:
+>
+> CPU0: nested EPOLL_CTL_ADD             CPU1: close/open churn
+> ------------------------------------   ---------------------------------
+> p = hlist_first_rcu(&head->epitems)
+> epi = container_of(p, ...)
+>                                        close(victim)
+>                                          __fput()
+>                                            eventpoll_release_file()
+>                                            file_free(victim)
+>                                        // the slot is free; f_lock remains
+> spin_lock(&epi->ffd.file->f_lock)
+>                                        open() reuses the slot as new_file
+>                                          spin_lock_init(&new_file->f_lock)
+> spin_unlock(&epi->ffd.file->f_lock)     // wild unlock of new_file's lock
+>
+> CONFIG_DEBUG_SPINLOCK reports:
+>
+> BUG: spinlock already unlocked on CPU#0, poc_unlist/150
+>  lock: 0xffff8880067fb200, .magic: dead4ead, .owner: <none>/-1, .owner_cpu: -1
+> CPU: 0 UID: 1000 PID: 150 Comm: poc_unlist Not tainted 7.2.0-rc3-dirty #22 PREEMPTLAZY
+> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+> Call Trace:
+>  <TASK>
+>  dump_stack_lvl+0x64/0x80
+>  do_raw_spin_unlock+0x75/0xb0
+>  _raw_spin_unlock+0xe/0x30
+>  clear_tfile_check_list+0x88/0xe0
+>  do_epoll_ctl_file+0x519/0xcf0
+>  ? __pfx_ep_ptable_queue_proc+0x10/0x10
+>  do_epoll_ctl+0x8f/0x100
+>  __x64_sys_epoll_ctl+0x6f/0xa0
+>  do_syscall_64+0xdc/0x520
+>  ? srso_alias_return_thunk+0x5/0xfbef5
+>  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> RIP: 0033:0x42034e
+> Code: 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48 83 c8 ff c3 66 2e 0f 1f 84 00 00 00 00 00 90 f3 0f 1e fa 49 89 ca b8 e9 00 00 00 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 b8 ff ff ff f7 d8 64 89 01 48
+> RSP: 002b:00007a657ff3c198 EFLAGS: 00000202 ORIG_RAX: 00000000000000e9
+> RAX: ffffffffffffffda RBX: 00007a657ff3ccdc RCX: 000000000042034e
+> RDX: 0000000000000003 RSI: 0000000000000001 RDI: 0000000000000004
+> RBP: 00007a657ff3c2f0 R08: 0000000000000000 R09: 00007a657ff3c6c0
+> R10: 00007a657ff3c1a4 R11: 0000000000000202 R12: 00007a657ff3c6c0
+> R13: ffffffffffffffb8 R14: 000000000000000d R15: 00007fffb7de0210
+>  </TASK>
+> ------------[ cut here ]------------
+>
+> unlist_file() does not appear as a separate frame because it was inlined
+> into clear_tfile_check_list(). This report was obtained with mdelay()
+> instrumentation immediately before spin_lock() and spin_unlock() in
+> unlist_file() to widen the two race windows.
+>
+> More importantly, this is a wild unlock. The stale unlock can target
+> f_lock of a different live file and invalidate mutual exclusion for
+> state protected by that lock. Turning this into a reliable exploit
+> would require precise scheduling and same-slot reuse and is likely
+> difficult, but the primitive is potentially exploitable.
+
+Reported-by: Qi Tang <tpluszz77@gmail.com>
+Reported-by: Junxi Qian <qjx1298677004@gmail.com>
+Fixes: 0ede61d8589c ("file: convert to SLAB_TYPESAFE_BY_RCU")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guidong Han <2045gemini@gmail.com>
+Link: https://patch.msgid.link/20260718104406.27897-1-2045gemini@gmail.com
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ 6.18.y: the upstream patch does not apply because 6.18.y still has the
+  file-scope tfile_check_list instead of struct ep_ctl_ctx, so list_file()
+  keeps its one-argument form and the comment above struct epitems_head
+  is the older one. The change itself is the same: pin the file with
+  file_ref_get() in list_file(), drop it with fput() in unlist_file().
+  This backport was prepared with the help of Claude, an AI coding
+  assistant, which resolved the conflict and tested the result. ]
+Signed-off-by: Sanghyun Park <z2ad0nam@gmail.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- block/bio.c               | 33 ---------------------------------
- drivers/nvme/target/zns.c | 21 +++++++++++++--------
- include/linux/bio.h       |  2 --
- 3 files changed, 13 insertions(+), 43 deletions(-)
+ fs/eventpoll.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/block/bio.c b/block/bio.c
-index a081e2ddf9cf8..2b1c88b49bd50 100644
---- a/block/bio.c
-+++ b/block/bio.c
-@@ -1064,39 +1064,6 @@ int bio_add_pc_page(struct request_queue *q, struct bio *bio,
+diff --git a/fs/eventpoll.c b/fs/eventpoll.c
+index 25eaddff35700..d301feb69c82a 100644
+--- a/fs/eventpoll.c
++++ b/fs/eventpoll.c
+@@ -404,11 +404,13 @@ static struct kmem_cache *pwq_cache __ro_after_init;
+ 
+ /*
+  * List of files with newly added links, where we may need to limit the number
+- * of emanating paths. Protected by the epnested_mutex.
++ * of emanating paths. Protected by the epnested_mutex. The ->file field holds
++ * a reference to the associated file while the head is on the list.
+  */
+ struct epitems_head {
+ 	struct hlist_head epitems;
+ 	struct epitems_head *next;
++	struct file *file;
+ };
+ static struct epitems_head *tfile_check_list = EP_UNACTIVE_PTR;
+ 
+@@ -426,6 +428,16 @@ static void list_file(struct file *file)
+ 
+ 	head = container_of(file->f_ep, struct epitems_head, epitems);
+ 	if (!head->next) {
++		/*
++		 * The caller owns a reference to @file or holds the ep->mtx for the
++		 * epitem that led here. The latter blocks eventpoll_release_file()
++		 * before the file allocation can be freed and reused. A dying leaf
++		 * can be skipped since removing links cannot increase the reverse
++		 * path count.
++		 */
++		if (!file_ref_get(&file->f_ref))
++			return;
++		head->file = file;
+ 		head->next = tfile_check_list;
+ 		tfile_check_list = head;
+ 	}
+@@ -435,15 +447,18 @@ static void unlist_file(struct epitems_head *head)
+ {
+ 	struct epitems_head *to_free = head;
+ 	struct hlist_node *p = rcu_dereference(hlist_first_rcu(&head->epitems));
++	struct file *file = head->file;
+ 	if (p) {
+ 		struct epitem *epi= container_of(p, struct epitem, fllink);
+ 		spin_lock(&epi->ffd.file->f_lock);
+ 		if (!hlist_empty(&head->epitems))
+ 			to_free = NULL;
+ 		head->next = NULL;
++		head->file = NULL;
+ 		spin_unlock(&epi->ffd.file->f_lock);
+ 	}
+ 	free_ephead(to_free);
++	fput(file);
  }
- EXPORT_SYMBOL(bio_add_pc_page);
  
--/**
-- * bio_add_zone_append_page - attempt to add page to zone-append bio
-- * @bio: destination bio
-- * @page: page to add
-- * @len: vec entry length
-- * @offset: vec entry offset
-- *
-- * Attempt to add a page to the bio_vec maplist of a bio that will be submitted
-- * for a zone-append request. This can fail for a number of reasons, such as the
-- * bio being full or the target block device is not a zoned block device or
-- * other limitations of the target block device. The target block device must
-- * allow bio's up to PAGE_SIZE, so it is always possible to add a single page
-- * to an empty bio.
-- *
-- * Returns: number of bytes added to the bio, or 0 in case of a failure.
-- */
--int bio_add_zone_append_page(struct bio *bio, struct page *page,
--			     unsigned int len, unsigned int offset)
--{
--	struct request_queue *q = bdev_get_queue(bio->bi_bdev);
--	bool same_page = false;
--
--	if (WARN_ON_ONCE(bio_op(bio) != REQ_OP_ZONE_APPEND))
--		return 0;
--
--	if (WARN_ON_ONCE(!bdev_is_zoned(bio->bi_bdev)))
--		return 0;
--
--	return bio_add_hw_page(q, bio, page, len, offset,
--			       queue_max_zone_append_sectors(q), &same_page);
--}
--EXPORT_SYMBOL_GPL(bio_add_zone_append_page);
--
- /**
-  * __bio_add_page - add page(s) to a bio in a new segment
-  * @bio: destination bio
-diff --git a/drivers/nvme/target/zns.c b/drivers/nvme/target/zns.c
-index 0b0ee555d78b5..90eb3337c9c4a 100644
---- a/drivers/nvme/target/zns.c
-+++ b/drivers/nvme/target/zns.c
-@@ -554,6 +554,7 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 	u16 status = NVME_SC_SUCCESS;
- 	unsigned int total_len = 0;
- 	struct scatterlist *sg;
-+	u32 data_len = nvmet_rw_data_len(req);
- 	struct bio *bio;
- 	int sg_cnt;
- 
-@@ -561,6 +562,13 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 	if (!nvmet_check_transfer_len(req, nvmet_rw_data_len(req)))
- 		return;
- 
-+	if (data_len >
-+	    bdev_max_zone_append_sectors(req->ns->bdev) << SECTOR_SHIFT) {
-+		req->error_loc = offsetof(struct nvme_rw_command, length);
-+		status = NVME_SC_INVALID_FIELD | NVME_STATUS_DNR;
-+		goto out;
-+	}
-+
- 	if (!req->sg_cnt) {
- 		nvmet_req_complete(req, 0);
- 		return;
-@@ -593,20 +601,17 @@ void nvmet_bdev_execute_zone_append(struct nvmet_req *req)
- 		bio->bi_opf |= REQ_FUA;
- 
- 	for_each_sg(req->sg, sg, req->sg_cnt, sg_cnt) {
--		struct page *p = sg_page(sg);
--		unsigned int l = sg->length;
--		unsigned int o = sg->offset;
--		unsigned int ret;
-+		unsigned int len = sg->length;
- 
--		ret = bio_add_zone_append_page(bio, p, l, o);
--		if (ret != sg->length) {
-+		if (bio_add_pc_page(bdev_get_queue(bio->bi_bdev), bio,
-+				sg_page(sg), len, sg->offset) != len) {
- 			status = NVME_SC_INTERNAL;
- 			goto out_put_bio;
- 		}
--		total_len += sg->length;
-+		total_len += len;
- 	}
- 
--	if (total_len != nvmet_rw_data_len(req)) {
-+	if (total_len != data_len) {
- 		status = NVME_SC_INTERNAL | NVME_STATUS_DNR;
- 		goto out_put_bio;
- 	}
-diff --git a/include/linux/bio.h b/include/linux/bio.h
-index 104a68749ab1e..e6a74423a0004 100644
---- a/include/linux/bio.h
-+++ b/include/linux/bio.h
-@@ -434,8 +434,6 @@ bool __must_check bio_add_folio(struct bio *bio, struct folio *folio,
- 				size_t len, size_t off);
- extern int bio_add_pc_page(struct request_queue *, struct bio *, struct page *,
- 			   unsigned int, unsigned int);
--int bio_add_zone_append_page(struct bio *bio, struct page *page,
--			     unsigned int len, unsigned int offset);
- void __bio_add_page(struct bio *bio, struct page *page,
- 		unsigned int len, unsigned int off);
- void bio_add_folio_nofail(struct bio *bio, struct folio *folio, size_t len,
+ #ifdef CONFIG_SYSCTL
 -- 
 2.53.0
 
