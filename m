@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443027;
-	b=bGuuw0LPgQ0iRhqU3JV8Ovq+aFU0vyGZCKZzkqToeg1K3RqEX3pLn63TRqC4cjTg6n4Y
-	 o1d6SB5EPGL7WJLokxytMKQepJe2UsY4H1e339fXjMztZEnrBy9cgsdREDZcSvubSMibD
-	 gU40OlTZYN0trQ7M8EPoSSDFqK2Kh3MqtxgexmL8GuJG/Ek/DvBfdeTUSxFS2w4JBOENY
-	 4NKjoRK/tEFoX1KAEkYaLMNWWp5MhP2Vdx/B7e0fEhVivCk33/fVILbs67z7c3RdSdLcf
-	 eNKB7YigRM/I+rHxtLy5FomHEI1Ys8ePlV5qPeQZwUPsvMdqQ0ccCUB2yVeQHCBATVw==
+	t=1797443030;
+	b=03G7iov7W2fSJQKKeB9RKnDGLZ8U4aNiqsxAeqW8AOto4CHGYB0ICfis8Ze61ew9Ob7+
+	 dBxpM7FPxWTQuQG73JOnvLgueGHsEimihrkR00r7mWURUmNnnGZu8+gj559Yzkz6ocaMm
+	 JCHVgbQSNY352DhLbgmTDtHk7kCzrN8q1JTL48kkIEm6u4u74TRs3Bf74wpcCHCj5bsU4
+	 HC4YGZZ3GH7n6cPiy3FoQoeB765DbNjyOja31XgYnz4lAwWM4GXiDv9hjaGRCZU1t9nD8
+	 bQpYx8Vw1ZT5hAvjhr+dyXRCii+59IhfbDWpd5TG//tNraMQJrIVdyv6dkZoDBvYxzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443030;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rYpJBw+TDEHiM8mo0PLGSW1pW4rPZdpZFNKBskigJS0=;
-	b=Fx0dtD7Gg+ltvn2qSo0058uNtZudBVgOxQuOFSppn4ytEpoPjfLCNqD0U12BWO/iy/0W
-	 C9q2jEiHJsY2H83+NNDSAlZ7PtZvIjzbeVj8E5zdpeiaROG6aBQTyinFOtpSuJ6ph9hqo
-	 rrqO0m/wa8RS29T8JA0eHIy0LmbIN6v8buGgtxh3fIWO9kbMJAlJiSZN3fppNtA+jU9TE
-	 Ugr/n15/nUWVOrPFgwOwUJrzzL9DqEnIrFjaT6YcJsxVq61j1WqsZRONOnJur2TVyqK94
-	 SoKk7CNnge6kCZnwVzIH23FI2zV4JSqgxJ77IOPTDt0G2pSAWbK5XOBwoRxhEmdah3w==
+	bh=lgChAYD6FN3HbiUVK+Kp+ST39KVVUnPwhjFDQR2X2xk=;
+	b=R0PbjdUER3M5/SfDzy2agAjpxu1brGRy5pll/xhkshYucT7Z9iOo3CCjJBzk85i+DZ3y
+	 yrbCg/FMEHetBP/Q8EdMgR3xAWq6mZlJYrVQZNL382FMBoFFOIhvvd2BQ81xa6M24RdLZ
+	 Pt+Dhh9c2hY5NVLNktT5JGdTBnisqFRzL2LMtC5zF4yJkHKlfHLDgF8ZROxyzFLHRhOF4
+	 4qs5h/9nRbwjA/kpu9K8mpfra88DYo7hAy3rrfZfdKyhdr10HjUKgg3lw8Zp3e9yQD75b
+	 TBq0Tw10/l1Vw7PrByukuxeq/X6FCT4PlD2fMw+F3ehEoEK9SU8WuVZ5qaiHVY/Osyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nt6fOuZz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=awwKv2gw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758E9606A31D;
-	Wed, 16 Dec 2026 17:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B87606A31D;
+	Wed, 16 Dec 2026 17:43:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nt6fOuZz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA06D1F00936;
-	Wed, 16 Dec 2026 17:43:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=awwKv2gw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FFCA1F00936;
+	Wed, 16 Dec 2026 17:43:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443027;
-	bh=rYpJBw+TDEHiM8mo0PLGSW1pW4rPZdpZFNKBskigJS0=;
+	s=korg; t=1797443030;
+	bh=lgChAYD6FN3HbiUVK+Kp+ST39KVVUnPwhjFDQR2X2xk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nt6fOuZzort5EuJOuVgrcj55CPEkcE4zDw4DPEzSb2vox9Ftx3UCbcHxqO0MaSxNf
-	 A9Pl+ISdHsSbpiIXAEoTTpju8T8OSt4eNN6cd+3xelqoSmS+cGlK/Z67+r8qpPNSeI
-	 tvQ5UxbyYQd1xXUvEE0amASGVoaqKYe1pbr7y6zQ=
+	b=awwKv2gwUhqyB22PXAljhkdwwbEQkZr/y6hL1WGPwPhwi5HvATnkc5jtuYNyBzbVH
+	 xm2ZCbbqPBcXkInDj2/Gb6ZkTCxXeCscByUWBqQq9OTVj1SKQUPO9xBkNweKt861Ci
+	 tfXsvYVKPM8qgL9UvH2acogd4vC45T9dCdTJuLDk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Omar Ramadan <omar@blockcast.net>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Wenwu Hou <hwenwur@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 239/631] amt: make pre-query report drops visible
-Date: Wed, 16 Dec 2026 15:46:55 +0100
-Message-ID: <20261216145300.483369081@linuxfoundation.org>
+Subject: [PATCH 6.6 248/631] tracing/hwlat: Do the latency calculations in nanoseconds
+Date: Wed, 16 Dec 2026 15:47:04 +0100
+Message-ID: <20261216145300.713374012@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,203 +68,153 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Omar Ramadan <omar@blockcast.net>
+From: Wenwu Hou <hwenwur@gmail.com>
 
-[ Upstream commit ee58008edb995de5f19222e4aa9a2acf74e80185 ]
+[ Upstream commit 210bc23d47088f4962df85a807b05c5c8fc99215 ]
 
-A gateway cannot forward an IGMP or MLD report until it has received the
-relay's Membership Query for that family.  The Query supplies the
-response MAC the Update echoes, so dropping an early report is required,
-but doing so silently leaves operators with a dark multicast path and no
-indication why the join never happened.
+tr->max_latency is expected to hold nanoseconds: tracing_max_lat_read()
+converts it with nsecs_to_usecs() to print the usecs documented in
+hwlat_detector.rst, and the other latency tracers store nanoseconds there
+too.
 
-Emit a family-specific debug message before taking the drop path.
+Do all the latency calculations in nanoseconds instead, and only convert
+the durations to microseconds when recording the hwlat event.
 
-tx_dropped could not show these drops either: amt_dev_xmit() reaches the
-same tx_dropped increment after amt_send_membership_update() has handed
-the report to the tunnel, so in gateway mode every forwarded report was
-also counted as a drop. Return NETDEV_TX_OK directly once the report has
-been sent, so a report the tunnel accepted is no longer counted in
-tx_dropped.
+This also makes the backward-clock error paths reachable.
+Previously, time_to_us() passed the delta through unsigned div_u64(),
+so a negative delta became a positive value after division. These
+error paths jumped to out without clearing trace_hwlat_callback_enabled.
+Fix this as well.
 
-The device is LLTX, so amt_dev_xmit() can run on several CPUs at once;
-use DEV_STATS_INC() for tx_dropped and tx_errors, there and in the
-control-message senders that update the same counters, so concurrent
-increments are not lost.
-
-Found by code inspection while debugging an IPv6-in-IPv6 forwarding
-failure in a selftest for the AMT IPv6 outer transport. This drop can
-leave one address family dark, so it was a suspect, but that was not
-confirmed: the failure was later traced to the selftest, which sent a
-single datagram without waiting for the relay's multicast routes to
-converge. The drop has not been observed in production, and there is
-no oops or trace. The Sashiko AI review of an earlier posting found the
-tx_dropped miscount and the non-atomic counter updates.
-
-Fixes: cbc21dc1cfe9 ("amt: add data plane of amt interface")
-Signed-off-by: Omar Ramadan <omar@blockcast.net>
-Link: https://patch.msgid.link/20261110210538.217936-6-omar@blockcast.net
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Link: https://patch.msgid.link/20261116032156.3138060-1-hwenwur@gmail.com
+Fixes: e7c15cd8a1133 ("tracing: Added hardware latency tracer")
+Fixes: 7b2c86250122d ("tracing: Add NMI tracing in hwlat detector")
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/amt.c | 42 +++++++++++++++++++++++++-----------------
- 1 file changed, 25 insertions(+), 17 deletions(-)
+ kernel/trace/trace_hwlat.c | 41 +++++++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 81a30a719c261..482747301d8a3 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -626,7 +626,7 @@ static void amt_send_discovery(struct amt_dev *amt)
- 				   IPPROTO_UDP, 0,
- 				   amt->stream_dev->ifindex);
- 	if (IS_ERR(rt)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
+index bc437b6ce8969..d80816814c961 100644
+--- a/kernel/trace/trace_hwlat.c
++++ b/kernel/trace/trace_hwlat.c
+@@ -205,14 +205,12 @@ static int get_sample(void)
+ 	time_type start, t1, t2, last_t2;
+ 	s64 diff, outer_diff, total, last_total = 0;
+ 	u64 sample = 0;
+-	u64 sample_width = READ_ONCE(hwlat_data.sample_width);
++	u64 sample_width = READ_ONCE(hwlat_data.sample_width) * NSEC_PER_USEC;
+ 	u64 thresh = tracing_thresh;
+ 	u64 outer_sample = 0;
+-	int ret = -1;
++	int ret = 0;
+ 	unsigned int count = 0;
  
-@@ -636,7 +636,7 @@ static void amt_send_discovery(struct amt_dev *amt)
- 	skb = netdev_alloc_skb_ip_align(amt->dev, len);
- 	if (!skb) {
- 		ip_rt_put(rt);
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+-	do_div(thresh, NSEC_PER_USEC); /* modifies interval value */
+-
+ 	kdata->nmi_total_ts = 0;
+ 	kdata->nmi_count = 0;
+ 	/* Make sure NMIs see this first */
+@@ -231,28 +229,37 @@ static int get_sample(void)
  
-@@ -681,7 +681,7 @@ static void amt_send_discovery(struct amt_dev *amt)
- 	ip_send_check(iph);
- 	err = ip_local_out(amt->net, sock->sk, skb);
- 	if (unlikely(net_xmit_eval(err)))
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
+ 		if (time_u64(last_t2)) {
+ 			/* Check the delta from outer loop (t2 to next t1) */
+-			outer_diff = time_to_us(time_sub(t1, last_t2));
++			outer_diff = time_sub(t1, last_t2);
+ 			/* This shouldn't happen */
+ 			if (outer_diff < 0) {
+ 				hwlat_err(BANNER "time running backwards\n");
+-				goto out;
++				ret = -1;
++				break;
+ 			}
+ 			if (outer_diff > outer_sample)
+ 				outer_sample = outer_diff;
+ 		}
+ 		last_t2 = t2;
  
- 	amt_update_gw_status(amt, AMT_STATUS_SENT_DISCOVERY, true);
- out:
-@@ -715,7 +715,7 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
- 				   IPPROTO_UDP, 0,
- 				   amt->stream_dev->ifindex);
- 	if (IS_ERR(rt)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+-		total = time_to_us(time_sub(t2, start)); /* sample width */
++		total = time_sub(t2, start); /* sample width */
  
-@@ -725,7 +725,7 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
- 	skb = netdev_alloc_skb_ip_align(amt->dev, len);
- 	if (!skb) {
- 		ip_rt_put(rt);
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+ 		/* Check for possible overflows */
+ 		if (total < last_total) {
+ 			hwlat_err("Time total overflowed\n");
++			/* Keep ret == 0 to preserve any latencies already detected */
+ 			break;
+ 		}
+ 		last_total = total;
  
-@@ -772,7 +772,7 @@ static void amt_send_request(struct amt_dev *amt, bool v6)
- 	ip_send_check(iph);
- 	err = ip_local_out(amt->net, sock->sk, skb);
- 	if (unlikely(net_xmit_eval(err)))
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 
- out:
- 	rcu_read_unlock();
-@@ -794,7 +794,7 @@ static void amt_send_igmp_gq(struct amt_dev *amt,
- 
- 	skb_pull(skb, sizeof(struct ethhdr));
- 	if (amt_send_membership_query(amt, skb, tunnel, false)) {
--		amt->dev->stats.tx_dropped++;
-+		DEV_STATS_INC(amt->dev, tx_dropped);
- 		kfree_skb(skb);
- 	}
- }
-@@ -838,7 +838,7 @@ static struct sk_buff *amt_build_mld_gq(struct amt_dev *amt)
- 
- 	if (ipv6_dev_get_saddr(amt->net, amt->dev, &ip6h->daddr, 0,
- 			       &ip6h->saddr)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		kfree_skb(skb);
- 		return NULL;
- 	}
-@@ -882,7 +882,7 @@ static void amt_send_mld_gq(struct amt_dev *amt, struct amt_tunnel_list *tunnel)
- 
- 	skb_pull(skb, sizeof(struct ethhdr));
- 	if (amt_send_membership_query(amt, skb, tunnel, true)) {
--		amt->dev->stats.tx_dropped++;
-+		DEV_STATS_INC(amt->dev, tx_dropped);
- 		kfree_skb(skb);
- 	}
- }
-@@ -1228,7 +1228,7 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 		group.ip6 = ipv6_hdr(skb)->daddr;
- #endif
- 	} else {
--		dev->stats.tx_errors++;
-+		DEV_STATS_INC(dev, tx_errors);
- 		goto free;
- 	}
- 
-@@ -1241,12 +1241,21 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 		/* Gateway only passes IGMP/MLD packets */
- 		if (!report)
- 			goto free;
-+		/* A validated report can only be forwarded after the relay's
-+		 * family-specific Membership Query supplies the state echoed
-+		 * by the Membership Update. Log this readiness failure before
-+		 * the shared drop path accounts it.
-+		 */
- 		if ((!v6 && !READ_ONCE(amt->ready4)) ||
--		    (v6 && !READ_ONCE(amt->ready6)))
-+		    (v6 && !READ_ONCE(amt->ready6))) {
-+			netdev_dbg(dev, "drop %s report: waiting for Membership Query\n",
-+				   v6 ? "MLD" : "IGMP");
- 			goto free;
+ 		/* This checks the inner loop (t1 to t2) */
+-		diff = time_to_us(time_sub(t2, t1));     /* current diff */
++		diff = time_sub(t2, t1);     /* current diff */
++
++		/* This shouldn't happen: time went backwards between t1 and t2 */
++		if (diff < 0) {
++			hwlat_err(BANNER "time running backwards\n");
++			ret = -1;
++			break;
 +		}
- 		if (amt_send_membership_update(amt, skb,  v6))
- 			goto free;
--		goto unlock;
-+		/* Sent: the tunnel consumed the skb.  Not a drop. */
-+		return NETDEV_TX_OK;
- 	} else if (amt->mode == AMT_MODE_RELAY) {
- 		if (!data)
- 			goto free;
-@@ -1275,8 +1284,7 @@ static netdev_tx_t amt_dev_xmit(struct sk_buff *skb, struct net_device *dev)
- 	return NETDEV_TX_OK;
- free:
- 	dev_kfree_skb(skb);
--unlock:
--	dev->stats.tx_dropped++;
-+	DEV_STATS_INC(dev, tx_dropped);
- 	return NETDEV_TX_OK;
+ 
+ 		if (diff > thresh || outer_diff > thresh) {
+ 			if (!count)
+@@ -260,12 +267,6 @@ static int get_sample(void)
+ 			count++;
+ 		}
+ 
+-		/* This shouldn't happen */
+-		if (diff < 0) {
+-			hwlat_err(BANNER "time running backwards\n");
+-			goto out;
+-		}
+-
+ 		if (diff > sample)
+ 			sample = diff; /* only want highest value */
+ 
+@@ -275,10 +276,11 @@ static int get_sample(void)
+ 	trace_hwlat_callback_enabled = false;
+ 	barrier(); /* Make sure nmi_total_ts is no longer updated */
+ 
+-	ret = 0;
++	if (ret)
++		return ret;
+ 
+ 	/* If we exceed the threshold value, we have found a hardware latency */
+-	if (sample > thresh || outer_sample > thresh) {
++	if (count) {
+ 		u64 latency;
+ 
+ 		ret = 1;
+@@ -288,8 +290,8 @@ static int get_sample(void)
+ 			do_div(kdata->nmi_total_ts, NSEC_PER_USEC);
+ 
+ 		s.seqnum = atomic64_inc_return(&hwlat_data.count);
+-		s.duration = sample;
+-		s.outer_duration = outer_sample;
++		s.duration = time_to_us(sample);
++		s.outer_duration = time_to_us(outer_sample);
+ 		s.nmi_total_ts = kdata->nmi_total_ts;
+ 		s.nmi_count = kdata->nmi_count;
+ 		s.count = count;
+@@ -303,8 +305,6 @@ static int get_sample(void)
+ 			latency_fsnotify(tr);
+ 		}
+ 	}
+-
+-out:
+ 	return ret;
  }
  
-@@ -2596,7 +2604,7 @@ static void amt_send_advertisement(struct amt_dev *amt, __be32 nonce,
- 				   IPPROTO_UDP, 0,
- 				   amt->stream_dev->ifindex);
- 	if (IS_ERR(rt)) {
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+@@ -840,7 +840,6 @@ static int hwlat_tracer_init(struct trace_array *tr)
+ 	tr->max_latency = 0;
+ 	save_tracing_thresh = tracing_thresh;
  
-@@ -2606,7 +2614,7 @@ static void amt_send_advertisement(struct amt_dev *amt, __be32 nonce,
- 	skb = netdev_alloc_skb_ip_align(amt->dev, len);
- 	if (!skb) {
- 		ip_rt_put(rt);
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 		goto out;
- 	}
+-	/* tracing_thresh is in nsecs, we speak in usecs */
+ 	if (!tracing_thresh)
+ 		tracing_thresh = last_tracing_thresh;
  
-@@ -2652,7 +2660,7 @@ static void amt_send_advertisement(struct amt_dev *amt, __be32 nonce,
- 	ip_send_check(iph);
- 	err = ip_local_out(amt->net, sock->sk, skb);
- 	if (unlikely(net_xmit_eval(err)))
--		amt->dev->stats.tx_errors++;
-+		DEV_STATS_INC(amt->dev, tx_errors);
- 
- out:
- 	rcu_read_unlock();
 -- 
 2.53.0
 
