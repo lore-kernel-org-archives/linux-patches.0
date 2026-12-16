@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433794;
-	b=hzHdiM1fV2wqtaIxUhSdV01KZjv3SDueOKpX8UQaPyr0qyVvwyCZu5FzbeAeXUYVPn6n
-	 OFphZkq0oodQ+4uCLveL2zgofEQEFbxp5fxbDop7rqEefM3in/gMvvou8h9ulsgDolg+L
-	 r++doJywgCz3ZYADvKKA/yhO6/5yVvMCrTGN/knC06PY44Ke+o+gG3qiDm8rQN83MJLfZ
-	 L9R5uBmjsTRRNm3hrBwEuY0nqAp1oEGl+cgZcH3bmDfTpo2Z/oUIWo+KTM69WrtHej5Qj
-	 7dlpxIv8006P/vDzrAMFZclO131L6Y0XOe1XUmtdTE5UVlQ/0FSnlNVDezURVNwuBhQ==
+	t=1797433796;
+	b=uKn9lAm3qiheU+aVayOWMbWsdPGgwKcFXaswF7GntBMzub0g6bv4TdnHuy8WeMx3lAPs
+	 aD9TjoiZO/UNkYzOBRdDobeg1HKFoRFfqkFtupITboEybzDn/Grtcv2SNW/8PvnjYBBe3
+	 Cb0hFeyjFjbsdbOePo5fTRVksqjmyQIKPfT9/UhsZXvB+svxFR7trGKyeM7x0KAQR69Qa
+	 eyuZGbAJX8Cx+e7OSTKEE7JxuMG3LRPu25Yuj7ijBN9MJLKd7X7lOdzk5Z0CuyR1wd9oW
+	 QVtbaUcaa+yNNGLltNc0YC//QP3OmO35SLtwY8tDb5WaiPBWjClVlMWrD/5zUwZpovA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433796;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=+AIvjfY/RSPw9wC1Vo3HWR/N7xwnwMXliiEuBZK5EBo=;
-	b=UTInObpFgFs4DAbJIh5tK1zCO9Nqybha0ayivGVgze93p0SL68bU+LSD6uBUjVqKO0XM
-	 wLOLtelwi0GOQFZq8s6mXVh4xdBePRJRMRrr4/2x1485megQFXRbxd5Yj2LIfB+0vEtx1
-	 lJywl0EU9QfRYDG3wQngFt1H1SWK0IYi/BUJ87p4BLbpKg2e7bteMYyS71HI3CJPFrJgE
-	 5jfp2SfJPRbRWvEm75AwGenyN0d+v+q9ykHt7gVBAEL7VBJqH6gcEdrV0ElsPotAoTMtD
-	 91sv8sduFrY+q1U+dLI1CxJkllQRerZ9oaCUwrr2WH9QT91ltKAUXNAy5CKeFo7kUJQ==
+	bh=pREdCYMiWmmx/ckx4RfhRCB3ia8PbF7RixfVdW/pqQg=;
+	b=K+s52RIeVlhdunM/SmY4x4hjIA/LI9PgYnzydBCDV6oxBGmX/eU9jcaXYBQgZMGi3URY
+	 ot5Acb74HjEjwUxzrWnmr90ajcIRn7mqP0eIAlOYs/fBUnp8+etYy1g6HesanEI0g9tto
+	 Gd7P6WYhOXAG0nnVR0mt5AgQnz0+HHK6cUEMcTHeyH7iQU1U4b6eAtpegzYX1NMWedAdk
+	 6hjwGT0mDosnlIwCJ1FE0ZbwV+0xgOCca98Ry3f1SCgqs29ofXsaLZcWBSUe0ONX6vvXe
+	 KYCSm4o1M2uR/3sfPullNI5Fi6+6BERATu97/Ta9uJt+IE04DcSSz8XsoeMq/JwLxxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YA9PpJrm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aQtf2Ffx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015E1606A31D;
-	Wed, 16 Dec 2026 15:09:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C17F6606A31D;
+	Wed, 16 Dec 2026 15:09:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YA9PpJrm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49F141F00936;
-	Wed, 16 Dec 2026 15:09:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aQtf2Ffx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F5481F00936;
+	Wed, 16 Dec 2026 15:09:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433793;
-	bh=+AIvjfY/RSPw9wC1Vo3HWR/N7xwnwMXliiEuBZK5EBo=;
+	s=korg; t=1797433796;
+	bh=pREdCYMiWmmx/ckx4RfhRCB3ia8PbF7RixfVdW/pqQg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YA9PpJrmCU8mn6Xe/E6HTdkL7c80rkQBKHLKJN9NlYXpQ0AN9vtZRp3LKXMzQRSBy
-	 Fxxi0q6SrpU+6AMDEc4VaR2CFbXXTtTZDdYP5K5gHOKCAuL60MbRf0xZ5SyXSOeHXP
-	 Bvkj2/SZJy0DpocOtX7i+ldkn60BMOEwUi2en1mI=
+	b=aQtf2Ffxr160WCXwVeYScn4Y1hw1WB0ynTLloqy3aG0LEsbV6FNA/ziDOIUqrMktH
+	 WEr6GvAH9b5gpP3Jl1CH9o6Z6vPcK9M02usLJhZ+KMfI5gDCHCE5jXkB07S89SQLWg
+	 vopbJ0QMIiIoXUNu3io+MKX3HObwGXFl/KHCv/wE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sinan Turunc <enscrpt@pm.me>,
-	Takashi Iwai <tiwai@suse.de>,
+	Kalpesh Solanki <skalpesh942@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0283/1124] ALSA: usx2y: Count completions apart from the URB array length
-Date: Wed, 16 Dec 2026 15:40:24 +0100
-Message-ID: <20261216145349.538936422@linuxfoundation.org>
+Subject: [PATCH 7.3 0325/1124] tun: disallow setting ARPHRD_MCTP link type via TUNSETLINK
+Date: Wed, 16 Dec 2026 15:41:06 +0100
+Message-ID: <20261216145350.585091335@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,83 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sinan Turunc <enscrpt@pm.me>
+From: Kalpesh Solanki <skalpesh942@gmail.com>
 
-[ Upstream commit bd691dfae024059d79eae38230c883e52ce9842f ]
+[ Upstream commit 0a3778b93be43f80ac529a1305a521ac55207a95 ]
 
-usx2y_rate_set() allocates a snd_usx2y_urb_seq with len set to the
-number of URBs, and i_usx2y_04int() decrements len once per completed
-URB to know when all of them are done. Since len is also the
-__counted_by() bound of the urb[] array, every access to the array after
-the first completion is out of range for UBSAN, and the cleanup loop in
-usx2y_rate_set() trips it on every prepare:
+When an IFF_TUN device is registered as ARPHRD_NONE, mctp_register()
+attaches an mctp_dev context to it. For ARPHRD_NONE and ARPHRD_LOOPBACK
+devices, incoming packets in mctp_pkttype_receive() invoke __mctp_cb(skb),
+which initializes cb->magic = 0x4d435450 and zeros cb->halen.
 
-  UBSAN: array-index-out-of-bounds in sound/usb/usx2y/usbusx2yaudio.c:694:18
-  index 0 is out of range for type 'urb *[*]'
+If a userspace process sets the link type of the TUN device to ARPHRD_MCTP
+via ioctl(fd, TUNSETLINK, ARPHRD_MCTP) and transmits a frame carrying
+protocol ETH_P_MCTP, mctp_pkttype_receive() evaluates dev->type ==
+ARPHRD_MCTP and calls mctp_cb(skb). Because frames allocated in
+tun_get_user() have a cleared skb->cb and were not constructed by an MCTP
+hardware driver, mctp_cb() trips:
 
-Count the completions in a separate field and leave len as the array
-length.
+    WARN_ON(cb->magic != 0x4d435450);
 
-Tested on 7.3-rc7 with CONFIG_UBSAN_BOUNDS and an emulated US-122 over
-USB/IP: before, the report appears on every prepare; after, a 30 s
-capture stream prepares and runs without it and the rate sequence still
-completes.
+On systems configured with panic_on_warn=1, an unprivileged user in a
+user+net namespace can trigger a denial-of-service kernel panic.
 
-Fixes: f5cc9cdfc96f ("ALSA: usx2y: Annotate struct snd_usx2y_urb_seq with __counted_by")
-Signed-off-by: Sinan Turunc <enscrpt@pm.me>
-Link: https://patch.msgid.link/20261115121602.151-1-enscrpt@pm.me
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+MCTP communication over TUN interfaces is designed to use ARPHRD_NONE.
+Setting ARPHRD_MCTP on TUN is invalid and has never functioned. Disallow
+ARPHRD_MCTP in TUNSETLINK by returning -EINVAL.
+
+Fixes: ff4cc3ac93e1 ("[TUNTAP]: Allow setting the linktype of the tap device from userspace")
+Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
+Link: https://patch.msgid.link/20261112131056.234801-1-skalpesh942@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/usx2y/usbusx2y.h      | 1 +
- sound/usb/usx2y/usbusx2yaudio.c | 7 ++++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ drivers/net/tun.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/sound/usb/usx2y/usbusx2y.h b/sound/usb/usx2y/usbusx2y.h
-index 7b6deed17d4b1..17edafdcc8905 100644
---- a/sound/usb/usx2y/usbusx2y.h
-+++ b/sound/usb/usx2y/usbusx2y.h
-@@ -46,6 +46,7 @@ struct snd_usx2y_async_seq {
- struct snd_usx2y_urb_seq {
- 	int	submitted;
- 	int	len;
-+	int	pending;	/* completions still to come */
- 	struct urb	*urb[] __counted_by(len);
- };
- 
-diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
-index 798c9bb5386a2..31e2313cb5026 100644
---- a/sound/usb/usx2y/usbusx2yaudio.c
-+++ b/sound/usb/usx2y/usbusx2yaudio.c
-@@ -672,7 +672,7 @@ static void i_usx2y_04int(struct urb *urb)
- 	if (urb->status)
- 		dev_err(&urb->dev->dev, "%s() urb->status=%i\n",
- 			__func__, urb->status);
--	if (!--usx2y->us04->len)
-+	if (!--usx2y->us04->pending)
- 		wake_up(&usx2y->in04_wait_queue);
- }
- 
-@@ -691,6 +691,7 @@ static int usx2y_rate_set(struct usx2ydev *usx2y, int rate)
- 			goto cleanup;
- 		}
- 		us->len = NOOF_SETRATE_URBS;
-+		us->pending = NOOF_SETRATE_URBS;
- 		usbdata = kmalloc_objs(int, NOOF_SETRATE_URBS);
- 		if (!usbdata) {
- 			err = -ENOMEM;
-@@ -712,9 +713,9 @@ static int usx2y_rate_set(struct usx2ydev *usx2y, int rate)
- 			goto cleanup;
- 		us->submitted =	0;
- 		usx2y->us04 =	us;
--		wait_event_timeout(usx2y->in04_wait_queue, !us->len, HZ);
-+		wait_event_timeout(usx2y->in04_wait_queue, !us->pending, HZ);
- 		usx2y->us04 =	NULL;
--		if (us->len)
-+		if (us->pending)
- 			err = -ENODEV;
- 	cleanup:
- 		if (us) {
+diff --git a/drivers/net/tun.c b/drivers/net/tun.c
+index fc2f0d56bb921..2fa93a38d4639 100644
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3414,7 +3414,8 @@ static long __tun_chr_ioctl(struct file *file, unsigned int cmd,
+ 			ret = -EBUSY;
+ 		} else if ((unsigned short)arg == ARPHRD_IEEE802154 ||
+ 			   (unsigned short)arg == ARPHRD_IEEE802154_MONITOR ||
+-			   (unsigned short)arg == ARPHRD_6LOWPAN) {
++			   (unsigned short)arg == ARPHRD_6LOWPAN ||
++			   (unsigned short)arg == ARPHRD_MCTP) {
+ 			ret = -EINVAL;
+ 		} else {
+ 			unsigned char addr_len = tun_get_addr_len(arg);
 -- 
 2.53.0
 
