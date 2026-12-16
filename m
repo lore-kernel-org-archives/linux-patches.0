@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440485;
-	b=gaKUnD6vgSZtRBdq7ZxhhBEsWO1L4+4Ca/E13g4RYVheuia+P7l+946S3aHXdr4QCnef
-	 uKP9aAra+ee0g0VO0BDhKMFSxCRAyTxh/H0EJTpC18ID/UgZcnspgK1f/Q9aDkvwhnHqe
-	 Ky3CMG9jWMf7kN0iYUH8+WVzB/LWVVgdNeIczfdNVlV9ITKqZeBT2WfiFi4nOdT2NgdE9
-	 v0vzQiVIc7wo3ijW7Jx2qJtR5tZNZfD91w6WPlvqH0I2KT3JlJMTIzYcRvA7P4ZBFRE85
-	 KINHI/yWO61tq5l2MAuZksUMVogMzfakIu+lPAKeMwnc1DE7Tg9ZTlHhxpEubGAmHWw==
+	t=1797440488;
+	b=oTerTJB/ZmYIeYUHf6t/Odu251b8qfby6AiZQ92LGprU9ZekLtPQ2Vy+9Y/W/BblubFq
+	 ZeXIEl6MLWZUkXkY/6h/0BiZtPIEBPVKeGD9/25oyFy6pTm+Jd+iH19zh3HsJJN552KVU
+	 Omu3z7OdZybpURbMTaAU67+oJWsa7dD2g07F3E1fKCQWIYSsDOkjD+6oLmdgWUBvV8lJy
+	 /0yRLVwQqVag8R9svG4y2ExMy/Cf33N8dzLGdQtTguUe6uylV5CUQhIpDlkbbxEOiwgSP
+	 M3DfOR19Ah0cgrOwY1OWfXdtXzOsxzqsHOcrll/LbvMMqQWZH8NihB0vcAB+r+fS4ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440485;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TvIofdWBWcCAMCrWCUCYHNsS5sOmCGSjYcaPYT0kSFw=;
-	b=Pf/XYqjeASB2ZdiIc5aQ4Mx7rb9vTpO5ap4sxWEBg7iW/LpiFto92mxw6tAV3qFvnzrt
-	 ZwfS+YxvVs6OiJkbvtuBt33g28cZ6h/uHya88HLAWTsPZnUqez1tByg/vxXfvSDpGek+w
-	 1ujJ3ujcQg1EZvJ5d5DhoRiFUS7FzohQav32XHEp3QUAQ9cavn9HbVoh4IBtMhWVwtElb
-	 yuTzy7+hYYnNyOTfhmxw/HZuo/PZbqUTe1aGJxCLjdBIv5lnLMR2f+wKaq4kX7zPQR4lB
-	 15+On/I7os2iYI6Tr0PB+juyuuG0zLDhwJ5ceFTr0FbtRpX1L6+d12JGJUR5RDSnywg==
+	bh=M312gi3zbR7X0ypFn8uhC8r6x+akMknX1hQ8m4AIaow=;
+	b=DPWsv2IfhNZXsTR+dbf7/TNyEDyXXuGmR2a2o0dLxPAC0Xdmxud8NW7cGWLxQ1EyLoOD
+	 jc7ULujUjpY446UbbKoxWZFADFiIkcAMmnTnlciaaDuTUwhDX446xZGAVL56RHeZFJwWj
+	 NUfxqq+J7+rbNFlzeF22V2f9u7Mz4UOyNK5YUaSRZ62ITud4l6G4heRaAQd4kC1K0W8+I
+	 dSiRaZo07ZddEJOYvRdnFbOQdyCcSqRJxPzWzoyKMXF5JPp1tMFAzFyAauIexjUmFYehs
+	 MTepy5gTC70LeSd2OC/eWLuweX999PYrEHyHrA7wo+scQMGW6BJ3gUNAJdcDhamlRQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="TV/uhLkO";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMmesdDt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30443606A322;
-	Wed, 16 Dec 2026 17:01:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 021C2606A31D;
+	Wed, 16 Dec 2026 17:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TV/uhLkO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82CBD1F01567;
-	Wed, 16 Dec 2026 17:01:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMmesdDt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CD61F01562;
+	Wed, 16 Dec 2026 17:01:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440485;
-	bh=TvIofdWBWcCAMCrWCUCYHNsS5sOmCGSjYcaPYT0kSFw=;
+	s=korg; t=1797440487;
+	bh=M312gi3zbR7X0ypFn8uhC8r6x+akMknX1hQ8m4AIaow=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TV/uhLkOwZZWuly+qtfW3pfMjA9SubFbQwI7zEwvBBN8fYruqaxMy0TXoBU2DVesV
-	 a8RFtOxOc0lALSZG34Mq3DpZRbfLOzxfYZ/bj/r7Kxjm7ywKryMMYI+fNmOS4IXjwq
-	 vVJDWsxgzw62dpHjOpyN8GBnMlP2xBsb7ozJBVpw=
+	b=PMmesdDtxnSsWQazyj854yC2tdE44IeU57YFceycRUk2Xf7e+Mjv3qR1coQiyEzPz
+	 y1hTJeXjwVal+hdr2m5wa5mnAR0HkDkupbIbBUy7UDMCuy+z3mv37hE769lPOZCZS4
+	 p3++KQKNL9AW/xc7Zh8UYD1tagBGF+iCtr0VMf6g=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Steve French <stfrench@microsoft.com>,
-	Wentao Guan <guanwentao@uniontech.com>
-Subject: [PATCH 6.12 084/747] ksmbd: fix durable reconnect context parsing
-Date: Wed, 16 Dec 2026 15:42:34 +0100
-Message-ID: <20261216145307.935393533@linuxfoundation.org>
+	Sil What <silwhat96@gmail.com>,
+	Jens Axboe <axboe@kernel.dk>
+Subject: [PATCH 6.12 085/747] io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL loop
+Date: Wed, 16 Dec 2026 15:42:35 +0100
+Message-ID: <20261216145307.962059265@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,75 +67,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: Jens Axboe <axboe@kernel.dk>
 
-commit 73cd6295d01d8d49abaa03472878ef133e43d26a upstream.
+Commit 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd upstream.
 
-SMB2 create context DataLength describes only the create context data
-payload. It does not include the create context header, name field, or
-any local padding that exists in ksmbd's helper structures.
+RCU Tasks only takes a voluntary context switch, the idle loop, or
+running in userspace as a quiescent state. An SQPOLL thread that always
+finds work does none of them. It never sleeps and never returns to
+userspace, being preempted doesn't count, and neither does the
+cond_resched() it calls when need_resched() is set. As long as it stays
+busy it's an RCU Tasks holdout, and anything that waits for an RCU Tasks
+grace period, like attaching a BPF trampoline or unregistering dynamic
+ftrace ops, is stuck until the thread goes idle:
 
-ksmbd validated durable reconnect contexts by comparing
-DataOffset + DataLength against sizeof the whole helper structure. This
-rejects a valid durable v2 reconnect context because the wire DH2C data
-is 36 bytes while struct create_durable_handle_reconnect_v2 contains an
-extra four byte pad.
+rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
+INFO: rcu_tasks detected stalls on tasks:
+000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
+task:iou-sqp-2487    state:R  running task     stack:0     pid:2488
+Call Trace:
+ <TASK>
+ ? tctx_task_work_run+0x118/0x270
+ ? io_sq_tw+0x3b/0x80
+ ? io_sq_thread+0x2d5/0x800
+ ? ret_from_fork+0x197/0x2a0
+ ? ret_from_fork_asm+0x1a/0x30
+ </TASK>
 
-Validate the durable context payload length against the corresponding
-payload member instead. Also keep the reconnect context authoritative
-when a later durable request context is present, matching the existing
-durable v1 reconnect behavior.
+Report a quiescent state at the top of each loop iteration. No request
+is being submitted or completed there, and all it costs is a check of
+->rcu_tasks_holdout in the task. This is the same issue that commit
+1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll") fixed
+for threaded NAPI busy polling.
 
-This fixes smbtorture smb2.durable-v2-open.durable-v2-setinfo, where
-the durable v2 reconnect after SET_INFO was rejected with
-STATUS_INVALID_PARAMETER.
-
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Fixes: 542027e123fc ("ksmbd: add bounds check for durable handle context")
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Cc: stable@vger.kernel.org
+Fixes: 6c271ce2f1d5 ("io_uring: add submission polling")
+Reported-by: Sil What <silwhat96@gmail.com>
+Link: https://lore.kernel.org/io-uring/20261208141559.4153-1-silwhat96@gmail.com/
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/server/smb2pdu.c |   15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ io_uring/sqpoll.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2848,9 +2848,8 @@ static int parse_durable_handle_context(
- 				goto out;
- 			}
+--- a/io_uring/sqpoll.c
++++ b/io_uring/sqpoll.c
+@@ -349,6 +349,12 @@ static int io_sq_thread(void *data)
+ 		bool cap_entries, sqt_spin = false;
+ 		struct io_sq_time ist = { };
  
--			if (le16_to_cpu(context->DataOffset) +
--				le32_to_cpu(context->DataLength) <
--			    sizeof(struct create_durable_handle_reconnect_v2)) {
-+			if (le32_to_cpu(context->DataLength) <
-+			    sizeof(recon_v2->dcontext)) {
- 				err = -EINVAL;
- 				goto out;
- 			}
-@@ -2888,9 +2887,8 @@ static int parse_durable_handle_context(
- 				goto out;
- 			}
- 
--			if (le16_to_cpu(context->DataOffset) +
--				le32_to_cpu(context->DataLength) <
--			    sizeof(create_durable_reconn_t)) {
-+			if (le32_to_cpu(context->DataLength) <
-+			    sizeof(recon->Data)) {
- 				err = -EINVAL;
- 				goto out;
- 			}
-@@ -2920,9 +2918,8 @@ static int parse_durable_handle_context(
- 				goto out;
- 			}
- 
--			if (le16_to_cpu(context->DataOffset) +
--				le32_to_cpu(context->DataLength) <
--			    sizeof(struct create_durable_req_v2)) {
-+			if (le32_to_cpu(context->DataLength) <
-+			    sizeof(durable_v2_blob->dcontext)) {
- 				err = -EINVAL;
- 				goto out;
- 			}
++		/*
++		 * Ensure that even a busy thread will schedule voluntarily
++		 * when needed, so that RCU quiescent states are handled.
++		 */
++		rcu_tasks_qs(current, false);
++
+ 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
+ 			if (io_sqd_handle_event(sqd))
+ 				break;
 
 
