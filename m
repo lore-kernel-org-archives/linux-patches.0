@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439504;
-	b=kWMpWPutoxAI1ajxqV7KlAkhaAeQTlFUQ3YnIxeorzcuHphoAWxemxoGGaGBN6keLEci
-	 YYvnwHMNSWFpa0EMBmLIkzy4auy4ezskmZydxAWM8oOo8CYVZ+eIXd6D7jM62658MV3xR
-	 lMvkYr1urrd2qEato/j3gBbX2bZyf3pPYysa2tjj+T41+r3Ta1u1G+nAb09poZ1JrolX8
-	 g9RHkEa+ftixI9N6ZkuwBthb/JVxinbacEXKfTdJCIl0/34RaYsA27LC5E6MW45tm3kbC
-	 ukZks4AtVl2Z2jcaC8MIIg08b2wvV9Oexh7zMHbWwcA9VltXoCnNFk8dSZBz664ZrdA==
+	t=1797439506;
+	b=JaiGmbB72owWjfmdVmOIQm2iRPsBK4TcXlTRy2/Kl0DZp13gG/qLl2FJzOnjElPAUxme
+	 0E2OpL/nbD5RxLQqqRM8iOOLeoonV4JbTaP46W+iS+M84/119V3gO16aTeug/ftoR2dCB
+	 Ae6JIqeZQA3Gk6+ZN2lQavMs15AAEcqjsJgj01D5py16ZxFEf5sy6YmBEWQEKivnjUCnr
+	 XSqRP8e4Wc8/IwUk/r7+3/5TPd1oUC7Sq6wTCrZyOhMiDh4DcEBhya+tMfmHysuJdseT+
+	 TXQ/b2I5OpVjIpv2wr3KaNRsjgd7gvfEkWHqiTn343pFMXnt48dNIo5qfW1oDxS13Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439506;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=WikXGp7o5OeNaiHTsLF8149b5aIADT/L+FumUFBJpzI=;
-	b=a/JWgHTKBKH1g3BA69IYiubYvYr3RInLRljcQJ02+/ksefQHBe5nodBxJ8nZAj79sBdu
-	 BjgypD7lTh710sZRXIPmqHY5NMBZnN6BF0Pz3/L3byr+/PsO/M3XNbt+U3lS9JpvITWLz
-	 nDS1/duC1oXFHnn8YJCyAttnFlYIhytvBKAmgIUsw6ubgoZd62QBXFi1KqxDkJDDnJqNJ
-	 /HL5/3kTqGoj71c+0hHRacB4qZsqUW3m7j8BJl2SQZoii45XU8FonfGKOlu5QHC+aVlNS
-	 ORRm5f0DFQl68txawtcE3NQK26/yVyuE5RcdecEQILPB4YsfLKISmjdOJ5795s9AuLQ==
+	bh=U2n/ZDl9E5q9KafQL4PTDucqDVgbSNtA+ROILxHoX2g=;
+	b=1AZKWuIZtANpZ+ESZTztM6tV309LmcLc0+6uxNR7+2G8s2xIOULOVtXRTg7cON6xRkK2
+	 xu2A6HO3zIPpiuTezaQXN8ZfPfU69vwV8Zh0fJffW4XG6OFQd0SxSb5FCoS2CPnfZi+mF
+	 4mKk3jXmrIQrJY/Kjku3S/NwjAVzXyWzWQVpnaizX2FxZ9zdMM3sS0SIgRb659zHnQe6b
+	 m+Vm7RdkL4dC6jNoi61L3xe9GlS6ZMt1pfxB9dAgzqrgtnVCckw1yHdKzRiXpNmtEUv0p
+	 iBtSGDpBWV8ZiB28QjgC0aYT/bDtktPJXWiT4A5q4mR2N+czVhpdL+R/YO5cJPi4/tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K2yG8DPY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LpFb6Fsx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7F43606A31D;
-	Wed, 16 Dec 2026 16:45:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AED606A32D;
+	Wed, 16 Dec 2026 16:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K2yG8DPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448E81F01562;
-	Wed, 16 Dec 2026 16:45:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LpFb6Fsx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1138F1F00936;
+	Wed, 16 Dec 2026 16:45:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439503;
-	bh=WikXGp7o5OeNaiHTsLF8149b5aIADT/L+FumUFBJpzI=;
+	s=korg; t=1797439506;
+	bh=U2n/ZDl9E5q9KafQL4PTDucqDVgbSNtA+ROILxHoX2g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K2yG8DPYKKYBdOQPvzY64NjSBD0uQ/owm6pYzNb2qMuBboz0F3wA9Zdec+YLMyiq6
-	 G+BpgzR6f7raUyE6nDgvMylitNiTHOf1NmDeZZEPdMQlmrjPcdjjh7MVDhCDNHSKmZ
-	 mFQYPGUhcsOf6nWcnvG17Sm8iqePFo0Q4F/leKxY=
+	b=LpFb6FsxtZpFmBFC9HUNONl2faq47dqnvcadjrQTo2Nh8y3Rj0yvmro0LnbuOJTp3
+	 WQAN9vtGB0Gw1bzoyKWwfbr40hBIPREoAce0onsK8dEeAOan7oJ9W+JRHL7PYOYeR7
+	 cxHYK0BCFt4UtohDhnIbRZy55A5R7QDCaI6riRQk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Carlier <devnexen@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Subject: [PATCH 6.18 683/986] tracing: Do not cache the event across trace_pipe splice calls
-Date: Wed, 16 Dec 2026 15:49:02 +0100
-Message-ID: <20261216145345.279196263@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Oleg Nesterov <oleg@redhat.com>
+Subject: [PATCH 6.18 684/986] uprobes: Add missing read memory barrier in prepare_uprobe()
+Date: Wed, 16 Dec 2026 15:49:03 +0100
+Message-ID: <20261216145345.302839514@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,63 +69,91 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 
-commit fcf0f6e4347a7e4e9f794bba6cc8c3440a2af49e upstream.
+commit 5dacbe2d94faa2bf32c2b577f8536873ad1ea6da upstream.
 
-tracing_fill_pipe_page() leaves iter->ent set when an event does not
-fit, and the next splice prints it without looking it up again. The
-reader page it points into can be freed in between, for instance by a
-write to buffer_subbuf_size_kb.
+prepare_uprobe() uses double-checked locking around UPROBE_COPY_INSN to
+serialize concurrent callers (for example, register_for_each_vma() and
+uprobe_mmap()). The writer populates uprobe->arch, issues a memory
+barrier, and sets UPROBE_COPY_INSN in uprobe->flags.
 
-Look the event up on every call under the reader locks and clear
-iter->ent before dropping them.
+However, the lockless fast path at the start of prepare_uprobe() tests
+UPROBE_COPY_INSN and returns 0 without a paired read/acquire memory
+barrier. On weakly-ordered architectures, a concurrent caller taking the
+fast path can observe UPROBE_COPY_INSN set while subsequently reading
+stale or uninitialized fields from uprobe->arch (for instance,
+auprobe->bpinsn in ARM's set_swbp()).
 
+Use test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags) on the fast path
+of prepare_uprobe() and switch the writer side from smp_wmb() to
+smp_mb__before_atomic() before set_bit(UPROBE_COPY_INSN, &uprobe->flags)
+to form a standard release/acquire pair. Also convert handle_swbp() from
+test_bit() + smp_rmb() to test_bit_acquire() for consistency.
+
+Closes: https://sashiko.dev/#/bug/linux-68084e34-bdf9-4e4a-8740-e4208f044e15
+Fixes: 4710f05fd146 ("uprobes: Fix prepare_uprobe() race with itself")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 Cc: stable@vger.kernel.org
-Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
-Link: https://patch.msgid.link/20261204185056.207092-1-devnexen@gmail.com
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+Link: https://patch.msgid.link/179636411309.1272823.9341041910865477849.stgit@mhiramat.c.googlers.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace.c |   16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ kernel/events/uprobes.c |   24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -6882,14 +6882,20 @@ static ssize_t tracing_splice_read_pipe(
- 	if (ret <= 0)
- 		goto out_err;
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -1098,7 +1098,11 @@ static int prepare_uprobe(struct uprobe
+ {
+ 	int ret = 0;
  
--	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
-+	trace_event_read_lock();
-+	trace_access_lock(iter->cpu_file);
-+
+-	if (test_bit(UPROBE_COPY_INSN, &uprobe->flags))
 +	/*
-+	 * An event that did not fit in the previous call was not consumed
-+	 * so we look it up again in case the buffer changed in the meantime.
++	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
++	 * below so stores to &uprobe->arch are visible to callers.
 +	 */
-+	if (!trace_find_next_entry_inc(iter)) {
-+		trace_access_unlock(iter->cpu_file);
-+		trace_event_read_unlock();
- 		ret = -EFAULT;
- 		goto out_err;
- 	}
++	if (test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
+ 		return ret;
  
--	trace_event_read_lock();
--	trace_access_lock(iter->cpu_file);
+ 	/* TODO: move this into _register, until then we abuse this sem. */
+@@ -1118,7 +1122,11 @@ static int prepare_uprobe(struct uprobe
+ 	if (ret)
+ 		goto out;
+ 
+-	smp_wmb(); /* pairs with the smp_rmb() in handle_swbp() */
++	/*
++	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
++	 * prepare_uprobe() and handle_swbp().
++	 */
++	smp_mb__before_atomic();
+ 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
+ 
+  out:
+@@ -2772,18 +2780,14 @@ static void handle_swbp(struct pt_regs *
+ 	 * TODO: move copy_insn/etc into _register and remove this hack.
+ 	 * After we hit the bp, _unregister + _register can install the
+ 	 * new and not-yet-analyzed uprobe at the same address, restart.
+-	 */
+-	if (unlikely(!test_bit(UPROBE_COPY_INSN, &uprobe->flags)))
+-		goto out;
 -
- 	/* Fill as many pages as possible. */
- 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
- 		spd.pages[i] = alloc_page(GFP_KERNEL);
-@@ -6913,6 +6919,8 @@ static ssize_t tracing_splice_read_pipe(
- 		trace_seq_init(&iter->seq);
- 	}
+-	/*
+-	 * Pairs with the smp_wmb() in prepare_uprobe().
+ 	 *
+-	 * Guarantees that if we see the UPROBE_COPY_INSN bit set, then
++	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
++	 * in prepare_uprobe(). Guarantees that if we see UPROBE_COPY_INSN set,
+ 	 * we must also see the stores to &uprobe->arch performed by the
+ 	 * prepare_uprobe() call.
+ 	 */
+-	smp_rmb();
++	if (unlikely(!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags)))
++		goto out;
  
-+	/* Do not keep a pointer into the ring buffer */
-+	iter->ent = NULL;
- 	trace_access_unlock(iter->cpu_file);
- 	trace_event_read_unlock();
- 	mutex_unlock(&iter->mutex);
+ 	/* Tracing handlers use ->utask to communicate with fetch methods */
+ 	if (!get_utask())
 
 
