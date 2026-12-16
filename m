@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436607;
-	b=w4wkwR2TdjPvOPf0JxpyZIbFPaw7jRGHigJNb96sEAPceYptfH+aSfx+b6go2JWJFJ6e
-	 9nSHm0tD0iyYE/Ca2cMKlGbbIhZctffbWaF0TUhQVM7qG53TIs/GbLwAuTqjSSmF/kjrr
-	 1gNFvCXpkBgEqWfXtUEe14d3TJ9buuqrtiN1WvPlA9KTxTrzzlVF/ql9rvzMSfbai0Y3i
-	 GwDhdQiXnk/4NV0Bu7OA7i5DQ+F+F9NC+XncFUH1E/rmDBr0dKBNtzvqmoD2AbLmtDWGl
-	 q+aFaEGK0s9zfZx1rW6EQoJpjVy1TSQ75CkutmXaIy1GZgoJgNCo4muvhuDA7A7fWGQ==
+	t=1797436610;
+	b=fLHY9mlAgiM835dwnhRQXsKcS1WvKW7Hz2tvkp4r14oWYZFhYhiMpoOdob50x7f2iwpR
+	 kf7vePN+oIlfjVYttbm8UlvVhItOSVpqSBpzwssxtt1cH7nin/JadV+Xiz68L305tYlas
+	 PcdDdBN7eFR3+W58GLz5RDDbcwMS+scpGn0dTxPLAjoGr3ndsOX98HHAx5RqxM7vxz48d
+	 4QetvTns/UzupYM2n3oTaqFGfzjCWBsg4AhVFXg+tmlQnPZfqF6ghZxfC9YjVOuTkl6xR
+	 8QY6h6D46pw4Lllr/soLFCz7uVLtngQj2odveksrAj3ObXzQpJqcFbzt6k6f43cG/sQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436610;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=byPILq7WB09a7ObbO1vIzyAwu/6TiveVfKZJGVTj2Rc=;
-	b=kXZX07gWdBH4jJOWA95f4Ihg/eEyINhU75HL30/cIr8fZNhR/6jTo6EM+CovfbmMZ8Wj
-	 uVQVasCsqB57vN36ZRfMr2a1b5gkQlFxbtsWn5jXQIYGKp5pnzq6ipLy/8cV2zq0YD9Oa
-	 uGqDrwFRoXayK7YCqg+K3J9HjR+Nx/pAaztp4Kq+50n7zZs1a1Chz8UOAdXSvs1iHeX3T
-	 5pyKKGUWtqsQ1Z12AGrlPLv03Psjk4SjHoktucH0Vq60Xv1pbi5Lk3V6yvZuUuH3KBnM8
-	 1BPpfsSF/i7CBecmNaqGs9IUcndc1Ik9I+I1x2lJbDvVnmiKITW5AGQ4YrZygdgU7rw==
+	bh=aXD5mxboP+xQ3OtnGL5o7bEiWa95+t1D1iUxMfvwPzc=;
+	b=PUYvFr7R8nPOwTByEYdJhU5LbLGfJRZoy2b4ZKbQo0yeXmNoyuntxDcQuUnLKzrAOtPe
+	 dk4l71MaRt/oBXhWNAiaXziqoGC6EROBDFnXQgRLjZR55pk+DGY0TAp0ZJZKso41Dq8hH
+	 bes6I0GrClQyB6tlpNC7ZXWNKTsH5bUwABAmwr2nttGD8p/0GE3bv32veRpKH2ydVujHY
+	 vpMfb/8UTEl6UEN2DZDHV8ZXj6ttkCJf0OvCNGQLwqiDLSEfCBXWkgT6JSTW0rbHuKJYE
+	 BwNjM6kSXCDj3DNLMSki0fya6lv2bLQDyuVgab9yHiR/YuK1hfpmJdSHwzAzZ5E+tnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxokr0px;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xQMIXZjq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CD1C606A31D;
-	Wed, 16 Dec 2026 15:56:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58149606A332;
+	Wed, 16 Dec 2026 15:56:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mxokr0px
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B03AE1F00936;
-	Wed, 16 Dec 2026 15:56:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xQMIXZjq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F1FE1F01562;
+	Wed, 16 Dec 2026 15:56:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436607;
-	bh=byPILq7WB09a7ObbO1vIzyAwu/6TiveVfKZJGVTj2Rc=;
+	s=korg; t=1797436610;
+	bh=aXD5mxboP+xQ3OtnGL5o7bEiWa95+t1D1iUxMfvwPzc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mxokr0pxK9889hR3IcyMeQ093wQ3f68UCfrrFka68oDHPc08s3Ty8a5+PW8n4w2Jc
-	 3X8hyct8TkTbcgrnm86h7cz3cSjXalyMm8oUaiBAoUhHQk0axgxsnvVPiXbPD9XfJv
-	 NrwQbgSw4pncVLM7B2tpkvY+LlsTBKkwLeWLNaKg=
+	b=xQMIXZjqFNbStJ/fCayiwENqMrMARxUsaGKR/4bRpCMr8cCxYZ9loyHssODPtHJ3b
+	 i4ZeqYF2wlzMiQUQcbmD17acqMY33ozCTcCxRnzhiO9/qBIIHoQCq+KSWgDHmuasvA
+	 48nil2XrvW8KvHTobTjy5wv9pwotT+MO+AnQLoT0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Oliver Hartkopp <socketcan@hartkopp.net>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1117/1124] can: proc: remove pointers from CAN specific proc output
-Date: Wed, 16 Dec 2026 15:54:18 +0100
-Message-ID: <20261216145410.858018830@linuxfoundation.org>
+Subject: [PATCH 7.3 1118/1124] can: bcm: do not remove the procfs entry in bcm_notify()
+Date: Wed, 16 Dec 2026 15:54:19 +0100
+Message-ID: <20261216145410.882850486@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,270 +70,131 @@ Content-Transfer-Encoding: 8bit
 
 From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit b98179a6e1948c87539f77b387ac785beb5802c6 upstream.
+commit 2caf66eca1bcbe77e47cd52e183bc65c25fa93b7 upstream.
 
-The proc content in /proc/net/can/ and /proc/net/can-bcm/ is intended to
-check the internal filter lists (af_can, can_raw) and the efficiency and
-functionality of can_bcm jobs. While exposing kernel addresses was
-acceptable when this code was written the times have changed and multiple
-attempts have been made to hash or remove such now sensitive data.
+bcm_notify() removes the procfs entry of a CAN_BCM socket that is bound
+to a vanishing CAN device with remove_proc_entry() while holding RTNL.
+remove_proc_entry() waits for all running readers of this entry. A
+reader of /proc/net/can-bcm/<inode> that stalls in its copy to user
+space, e.g. on a FUSE backed mapping, therefore blocks RTNL on the
+unregistration or namespace change of the bound CAN device.
 
-This patch removes the disclosure of pointers and instead provides the
-function names and sock inode numbers when available. When the function
-name can not be resolved (e.g. KALLSYMS=n or stripped module symbols)
-%ps would fall back to the raw text address. Therefore (unknown) is
-printed instead in this case. As there's no known tooling around the CAN
-specific proc output breaking the ABI with this rework creates no issue.
+The entry has been removed in bcm_notify() so that a later
+bcm_connect() of the unbound socket can register it again without a
+"proc_dir_entry already registered" warning.
 
-Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+The CAN_BCM socket itself stays usable after a NETDEV_UNREGISTER:
+bcm_notify() only unbinds it and reports ENODEV, so the application can
+connect() the socket again, e.g. to a re-created CAN device. The name
+of the procfs entry is the inode number of the socket, which does not
+change until the socket is closed.
+
+Keep the procfs entry until bcm_release() instead, which removes it
+after the socket has left the notifier list and without holding RTNL.
+bcm_connect() only creates the entry, if it does not exist yet.
+bcm_proc_show() reports an unbound socket as "unbound" instead of
+showing the cleared ifindex as "any".
+
+As bcm_proc_show() can now run while the socket is bound or unbound, it
+reads bo->ifindex locklessly with READ_ONCE() and the writers use
+WRITE_ONCE(). The NETDEV_DOWN handling in bcm_notify(), which runs
+without lock_sock(), reads bo->bound and bo->ifindex with READ_ONCE()
+as well. bo->ifindex is still only modified under lock_sock(). A
+concurrent bind or unbind may show an intermediate state in the procfs
+output, which is acceptable for this debug information.
+
+Fixes: 76fe372ccb81 ("can: bcm: Remove proc entry when dev is unregistered.")
+Cc: stable@vger.kernel.org
 Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Link: https://patch.msgid.link/20261027-can-rx-lock-v12-7-eb5afc2d8b9b@hartkopp.net
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-2-f6b84f5257b1@hartkopp.net
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Stable-dep-of: 2caf66eca1bc ("can: bcm: do not remove the procfs entry in bcm_notify()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- Documentation/networking/can.rst |   16 ++++++++++------
- include/linux/can/core.h         |    2 +-
- net/can/af_can.c                 |    6 +++---
- net/can/af_can.h                 |    2 +-
- net/can/bcm.c                    |   14 +++++++-------
- net/can/gw.c                     |    2 +-
- net/can/isotp.c                  |    4 ++--
- net/can/j1939/main.c             |    2 +-
- net/can/proc.c                   |   26 ++++++++++++++++----------
- net/can/raw.c                    |    4 ++--
- 10 files changed, 44 insertions(+), 34 deletions(-)
+ net/can/bcm.c |   33 +++++++++++++++------------------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
 
---- a/Documentation/networking/can.rst
-+++ b/Documentation/networking/can.rst
-@@ -1040,17 +1040,21 @@ As described in :ref:`socketcan-receive-
- lists to deliver received CAN frames to CAN protocol modules. These
- receive lists, their filters and the count of filter matches can be
- checked in the appropriate receive list. All entries contain the
--device and a protocol module identifier::
-+CAN network device, the filter (can_id/can_mask), the number of filter
-+matches, the inode number of the subscribing socket and the name of the
-+receive function. A sock_inode of 0 denotes a kernel internal subscriber
-+without a socket (e.g. CAN gateway or J1939). When the function name can
-+not be resolved (e.g. with CONFIG_KALLSYMS=n) "(unknown)" is printed::
- 
-     foo@bar:~$ cat /proc/net/can/rcvlist_all
- 
-     receive list 'rx_all':
--      (vcan3: no entry)
--      (vcan2: no entry)
--      (vcan1: no entry)
--      device   can_id   can_mask  function  userdata   matches  ident
--       vcan0     000    00000000  f88e6370  f6c6f400         0  raw
-       (any: no entry)
-+      device   can_id   can_mask   matches  sock_inode  function
-+       vcan0     000    00000000         0       63586  raw_rcv [can_raw]
-+      (vcan1: no entry)
-+      (vcan2: no entry)
-+      (vcan3: no entry)
- 
- In this example an application requests any CAN traffic from vcan0::
- 
---- a/include/linux/can/core.h
-+++ b/include/linux/can/core.h
-@@ -51,7 +51,7 @@ extern void can_proto_unregister(const s
- int can_rx_register(struct net *net, struct net_device *dev,
- 		    canid_t can_id, canid_t mask,
- 		    void (*func)(struct sk_buff *, void *),
--		    void *data, char *ident, struct sock *sk);
-+		    void *data, u64 ino, struct sock *sk);
- 
- extern void can_rx_unregister(struct net *net, struct net_device *dev,
- 			      canid_t can_id, canid_t mask,
---- a/net/can/af_can.c
-+++ b/net/can/af_can.c
-@@ -418,7 +418,7 @@ static struct hlist_head *can_rcv_list_f
-  * @mask: CAN mask (see description)
-  * @func: callback function on filter match
-  * @data: returned parameter for callback function
-- * @ident: string for calling module identification
-+ * @ino: inode number of sock (0 = unknown)
-  * @sk: socket pointer (might be NULL)
-  *
-  * Description:
-@@ -443,7 +443,7 @@ static struct hlist_head *can_rcv_list_f
-  */
- int can_rx_register(struct net *net, struct net_device *dev, canid_t can_id,
- 		    canid_t mask, void (*func)(struct sk_buff *, void *),
--		    void *data, char *ident, struct sock *sk)
-+		    void *data, u64 ino, struct sock *sk)
- {
- 	struct receiver *rcv;
- 	struct hlist_head *rcv_list;
-@@ -473,7 +473,7 @@ int can_rx_register(struct net *net, str
- 	atomic_long_set(&rcv->matches, 0);
- 	rcv->func = func;
- 	rcv->data = data;
--	rcv->ident = ident;
-+	rcv->ino = ino;
- 	rcv->sk = sk;
- 
- 	hlist_add_head_rcu(&rcv->list, rcv_list);
---- a/net/can/af_can.h
-+++ b/net/can/af_can.h
-@@ -55,7 +55,7 @@ struct receiver {
- 	atomic_long_t matches;
- 	void (*func)(struct sk_buff *skb, void *data);
- 	void *data;
--	char *ident;
-+	u64 ino;
- 	struct sock *sk;
- 	struct rcu_head rcu;
- };
 --- a/net/can/bcm.c
 +++ b/net/can/bcm.c
-@@ -222,9 +222,7 @@ static int bcm_proc_show(struct seq_file
+@@ -220,11 +220,16 @@ static int bcm_proc_show(struct seq_file
+ 	struct net *net = m->private;
+ 	struct sock *sk = (struct sock *)pde_data(m->file->f_inode);
  	struct bcm_sock *bo = bcm_sk(sk);
++	int ifindex = READ_ONCE(bo->ifindex);
  	struct bcm_op *op;
  
--	seq_printf(m, ">>> socket %pK", sk->sk_socket);
--	seq_printf(m, " / sk %pK", sk);
--	seq_printf(m, " / bo %pK", bo);
-+	seq_printf(m, ">>> sock inode %s", bo->procname);
+ 	seq_printf(m, ">>> sock inode %s", bo->procname);
  	seq_printf(m, " / dropped %lu", bo->dropped_usr_msgs);
- 	seq_printf(m, " / bound %s", bcm_proc_getifname(net, ifname, bo->ifindex));
+-	seq_printf(m, " / bound %s", bcm_proc_getifname(net, ifname, bo->ifindex));
++	if (READ_ONCE(bo->bound))
++		seq_printf(m, " / bound %s",
++			   bcm_proc_getifname(net, ifname, ifindex));
++	else
++		seq_puts(m, " / unbound");
  	seq_printf(m, " <<<\n");
-@@ -1527,7 +1525,7 @@ static int bcm_rx_setup(struct bcm_msg_h
- 						      op->can_id,
- 						      REGMASK(op->can_id),
- 						      bcm_rx_handler, op,
--						      "bcm", sk);
-+						      sock_i_ino(sk), sk);
  
- 				/* keep a tracked reference so that a later
- 				 * unregister can safely reach the device even
-@@ -1551,7 +1549,8 @@ static int bcm_rx_setup(struct bcm_msg_h
- 		} else {
- 			err = can_rx_register(sock_net(sk), NULL, op->can_id,
- 					      REGMASK(op->can_id),
--					      bcm_rx_handler, op, "bcm", sk);
-+					      bcm_rx_handler, op,
-+					      sock_i_ino(sk), sk);
+ 	rcu_read_lock();
+@@ -1867,19 +1872,9 @@ static void bcm_notify(struct bcm_sock *
+ 
+ 		/* remove device reference, if this is our bound device */
+ 		if (bo->bound && bo->ifindex == dev->ifindex) {
+-#if IS_ENABLED(CONFIG_PROC_FS)
+-			if (sock_net(sk)->can.bcmproc_dir && bo->bcm_proc_read) {
+-				remove_proc_entry(bo->procname, sock_net(sk)->can.bcmproc_dir);
+-				bo->bcm_proc_read = NULL;
+-			}
+-#endif
+-			/* Paired with the lockless fast-path check in
+-			 * bcm_sendmsg(); bo->ifindex itself is only ever
+-			 * accessed under lock_sock() so it needs no
+-			 * annotation.
+-			 */
++			/* pairs with the lockless check in bcm_sendmsg() */
+ 			WRITE_ONCE(bo->bound, 0);
+-			bo->ifindex = 0;
++			WRITE_ONCE(bo->ifindex, 0);
+ 			notify_enodev = 1;
  		}
  
- 		if (err) {
-@@ -2073,8 +2072,9 @@ static int bcm_connect(struct socket *so
+@@ -1893,7 +1888,8 @@ static void bcm_notify(struct bcm_sock *
+ 		break;
+ 
+ 	case NETDEV_DOWN:
+-		if (bo->bound && bo->ifindex == dev->ifindex) {
++		if (READ_ONCE(bo->bound) &&
++		    READ_ONCE(bo->ifindex) == dev->ifindex) {
+ 			sk->sk_err = ENETDOWN;
+ 			if (!sock_flag(sk, SOCK_DEAD))
+ 				sk_error_report(sk);
+@@ -2014,7 +2010,7 @@ static int bcm_release(struct socket *so
+ 	/* remove device reference */
+ 	if (bo->bound) {
+ 		WRITE_ONCE(bo->bound, 0);
+-		bo->ifindex = 0;
++		WRITE_ONCE(bo->ifindex, 0);
+ 	}
+ 
+ 	mutex_unlock(&bo->conf_lock);
+@@ -2062,16 +2058,17 @@ static int bcm_connect(struct socket *so
+ 			goto fail;
+ 		}
+ 
+-		bo->ifindex = dev->ifindex;
++		WRITE_ONCE(bo->ifindex, dev->ifindex);
+ 		dev_put(dev);
+ 
+ 	} else {
+ 		/* no interface reference for ifindex = 0 ('any' CAN device) */
+-		bo->ifindex = 0;
++		WRITE_ONCE(bo->ifindex, 0);
+ 	}
  
  #if IS_ENABLED(CONFIG_PROC_FS)
- 	if (net->can.bcmproc_dir) {
--		/* unique socket address as filename */
--		sprintf(bo->procname, "%llu", sock_i_ino(sk));
-+		/* use unique socket inode number as filename */
-+		snprintf(bo->procname, sizeof(bo->procname),
-+			 "%llu", sock_i_ino(sk));
- 		bo->bcm_proc_read = proc_create_net_single(bo->procname, 0644,
- 						     net->can.bcmproc_dir,
- 						     bcm_proc_show, sk);
---- a/net/can/gw.c
-+++ b/net/can/gw.c
-@@ -580,7 +580,7 @@ static inline int cgw_register_filter(st
- {
- 	return can_rx_register(net, gwj->src.dev, gwj->ccgw.filter.can_id,
- 			       gwj->ccgw.filter.can_mask, can_can_gw_rcv,
--			       gwj, "gw", NULL);
-+			       gwj, 0, NULL);
- }
- 
- static inline void cgw_unregister_filter(struct net *net, struct cgw_job *gwj)
---- a/net/can/isotp.c
-+++ b/net/can/isotp.c
-@@ -1651,13 +1651,13 @@ static int isotp_bind(struct socket *soc
- 
- 	/* register for echo skb's first (no echo traffic at this point) */
- 	err = can_rx_register(net, dev, tx_id, SINGLE_MASK(tx_id),
--			      isotp_rcv_echo, sk, "isotpe", sk);
-+			      isotp_rcv_echo, sk, sock_i_ino(sk), sk);
- 	if (err)
- 		goto out_put_dev;
- 
- 	if (isotp_register_rxid(so)) {
- 		err = can_rx_register(net, dev, rx_id, SINGLE_MASK(rx_id),
--				      isotp_rcv, sk, "isotp", sk);
-+				      isotp_rcv, sk, sock_i_ino(sk), sk);
- 		if (err) {
- 			/* unregister echo skb subscription */
- 			can_rx_unregister(net, dev, tx_id, SINGLE_MASK(tx_id),
---- a/net/can/j1939/main.c
-+++ b/net/can/j1939/main.c
-@@ -184,7 +184,7 @@ static int j1939_can_rx_register(struct
- 
- 	j1939_priv_get(priv);
- 	ret = can_rx_register(dev_net(ndev), ndev, J1939_CAN_ID, J1939_CAN_MASK,
--			      j1939_can_recv, priv, "j1939", NULL);
-+			      j1939_can_recv, priv, 0, NULL);
- 	if (ret < 0) {
- 		j1939_priv_put(priv);
- 		return ret;
---- a/net/can/proc.c
-+++ b/net/can/proc.c
-@@ -204,26 +204,32 @@ static void can_print_rcvlist(struct seq
- 	struct receiver *r;
- 
- 	hlist_for_each_entry_rcu(r, rx_list, list) {
-+		char symcheck[4];
- 		char *fmt = (r->can_id & CAN_EFF_FLAG)?
--			"   %-5s  %08x  %08x  %pK  %pK  %8ld  %s\n" :
--			"   %-5s     %03x    %08x  %pK  %pK  %8ld  %s\n";
-+			"  %6s  %08x  %08x  %8ld  %10llu" :
-+			"  %6s     %03x    %08x  %8ld  %10llu";
- 
- 		seq_printf(m, fmt, DNAME(dev), r->can_id, r->mask,
--			   r->func, r->data, atomic_long_read(&r->matches),
--			   r->ident);
-+			   atomic_long_read(&r->matches), r->ino);
-+
-+		/* %ps falls back to the raw text address when the symbol
-+		 * can not be resolved (KALLSYMS=n, stripped module symbols)
-+		 */
-+		snprintf(symcheck, sizeof(symcheck), "%ps", r->func);
-+		if (strncmp(symcheck, "0x", 2))
-+			seq_printf(m, "  %ps\n", r->func);
-+		else
-+			seq_puts(m, "  (unknown)\n");
- 	}
- }
- 
- static void can_print_recv_banner(struct seq_file *m)
- {
- 	/*
--	 *                  can1.  00000000  00000000  00000000
--	 *                 .......          0  tp20
-+	 *    device   can_id   can_mask   matches  sock_inode  function
-+	 *     vcan0     000    00000000         0       43798  raw_rcv [can_raw]
- 	 */
--	if (IS_ENABLED(CONFIG_64BIT))
--		seq_puts(m, "  device   can_id   can_mask      function          userdata       matches  ident\n");
--	else
--		seq_puts(m, "  device   can_id   can_mask  function  userdata   matches  ident\n");
-+	seq_puts(m, "  device   can_id   can_mask   matches  sock_inode  function\n");
- }
- 
- static int can_stats_proc_show(struct seq_file *m, void *v)
---- a/net/can/raw.c
-+++ b/net/can/raw.c
-@@ -229,7 +229,7 @@ static int raw_enable_filters(struct net
- 		cond_resched();
- 		err = can_rx_register(net, dev, filter[i].can_id,
- 				      filter[i].can_mask,
--				      raw_rcv, sk, "raw", sk);
-+				      raw_rcv, sk, sock_i_ino(sk), sk);
- 		if (err) {
- 			/* clean up successfully registered filters */
- 			while (--i >= 0)
-@@ -250,7 +250,7 @@ static int raw_enable_errfilter(struct n
- 
- 	if (err_mask)
- 		err = can_rx_register(net, dev, 0, err_mask | CAN_ERR_FLAG,
--				      raw_rcv, sk, "raw", sk);
-+				      raw_rcv, sk, sock_i_ino(sk), sk);
- 
- 	return err;
- }
+-	if (net->can.bcmproc_dir) {
++	/* create the procfs entry once, it is removed in bcm_release() */
++	if (net->can.bcmproc_dir && !bo->bcm_proc_read) {
+ 		/* use unique socket inode number as filename */
+ 		snprintf(bo->procname, sizeof(bo->procname),
+ 			 "%llu", sock_i_ino(sk));
 
 
