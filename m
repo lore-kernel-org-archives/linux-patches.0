@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439635;
-	b=O7oFZcVcxp+i8ubfBQ9FI8mDmjsKyj/ie/fSNqC+stX50t8QY8dh4q+xsbbaj2CpTabr
-	 MBuZ8C4CqkUmR0w8+tkdCEMijTdH5Su0JighWwQ/OKWPCtbsSPp6xDGKv1CgE9AKVH1/C
-	 hJX8lHtlgyz+6bQaBsAwvzrV6A0jjtij2lD6sa9LNOC6jaLp3CdhcM2wfj2DndZoRdoZQ
-	 U8dbHPJj9voOwMcV/2CS9QNfLPht5Ms7XNPX1MOj1oteC4LMWZUESbZ9CkqCO0kmtM1xI
-	 3KrQGFSmXkEKHrK4zHr+z0Yp+Fa7N4LvpwtyWUyCWQNOYAY1h58IpXqu5UsUH2AC+Dg==
+	t=1797439638;
+	b=RZidBN2ferwF9fsVTEKc9Jqt/unuSKP0TJ5h+THet8gsEVIxz51HX1ilik+WnhNkTcEw
+	 2kgJ8svMGuwhNwrzDV2LuwU2E6t+Pt2DC3KBkWheBbYaT+LqC+V2ADdoybrX5F6/22h77
+	 2LfuN5LnUgQn+HAkOOArY7EqG7DkdpHMnozTZZv8vEK+An3ObJulI9BLF8cVEF/wlaTad
+	 zEnRrhmXOlQUjbUABj9e/SRxXN/INvf333a6WWqN0ZfDhd5pRghAc04j+JlQp507X9ZZY
+	 ryPj/L0CUsSiFAqmwwkBSKHKVQxPEwLQnzP0Hg2DsaN6fPxEuHuzuVupZGrpwiglh4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FsxC/cNXD/QMmDFoPsZIJFL4F8f3qVVs1TsEJDXXOcc=;
-	b=gw9VE2dmB/C9dAJs3tPtuXHPTPBfkUFaR8Bq16nCM8c5ollsGqWrbS8Fzmxobj+vxQ8v
-	 R1SXlG5mkedikRAEbPd6h/grH7fGX0bSv2rNlGBFQYtXhcyk56T9YW+sSriz/N5hZXFK6
-	 NVA9OvePU7nht5WF0dfyCYpVNVlBiLuYYmuPVLwYSO2k7KERQpdyhqbF68QvTCdAkRS4n
-	 jpHPUHBv6KZGk7bu9ZVkDtYJHDltjOxlXwNqlAt5NNmXcy+9pjJqYqnSxoNyu51ATd9WL
-	 ZmD4uzOMBpO7tkP70UPT8bxxs6QAPeAoA8+X0Qog2VAcJVGWEwNDdZv9WrmvLB1hxSg==
+	bh=QxVRH2qTpvhkXzNkbtzf+nd7PUcHbmpf0FHUOcTHdEA=;
+	b=ZJtenqhhA7eKezBXq2CJTcAXxeGIN59F8nKXHoQID4Mf2JzWtbj+yBhdGFDhs9DFEsYt
+	 WQZeEGbASRXC+53+ctCyQzo8/Fho1IEjM5O3111bv/mIMg3hNrbMdCdkvvnzthnje315k
+	 q628AIWK+EH7peVTNHN95w1V9Efp+TGSogwFhmII641c8V1gxXEoR/L6elFIRmMwz8y1W
+	 MPvaO7WM1D1qTF3ogag18d+pKsd9QJ3jAf76qN6ay4drh71hrV/u+P6hKMG/RFlg7Tgfq
+	 Bbk6rcDb/R9j7GJhh14kMsWzsU1VH+ECkI8E29H5cx1DycUx1gRjK+ziuMauahUfBDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jbTBEYOh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pEvhaAxA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3964606A31D;
-	Wed, 16 Dec 2026 16:47:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5A0606A31D;
+	Wed, 16 Dec 2026 16:47:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jbTBEYOh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5519D1F0156D;
-	Wed, 16 Dec 2026 16:47:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pEvhaAxA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8F71F0156D;
+	Wed, 16 Dec 2026 16:47:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439634;
-	bh=FsxC/cNXD/QMmDFoPsZIJFL4F8f3qVVs1TsEJDXXOcc=;
+	s=korg; t=1797439637;
+	bh=QxVRH2qTpvhkXzNkbtzf+nd7PUcHbmpf0FHUOcTHdEA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jbTBEYOhOVX9WrY+5HzWuDAxBaEUwlD2N69AFl93HxldbfICoFrZjIZ49M9NNvGxX
-	 vetdpnJlMXMS2funN3HgSyoO5rRVohxEBK+2vqPfZ/FQLPiy8g3agPcO6eAT3rYbid
-	 6smsnYKC3LKIxYNeOTygkJFTcQ2aASGttq0ZnF9I=
+	b=pEvhaAxA608ZVEJ2LAcJmyNC8c4c3fsP+8dGkOLNpYy6+zkIWKY6Jm1nH7vVhQ9k8
+	 tRHGUMS5QsaNM51N3dMp+6YNX7WK5i5qmVCjJ9+9yi+9cT8W8dkf7+Kb3eXYlXhMzD
+	 bBsjpA++s6Y/oDQautQL0WLF4QB+MD8r52O9Sc/8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Haener <michael.haener@siemens.com>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	BeaCox <0xbeac@gmail.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 768/986] mmc: add ISSI IS22TF128G to fixed secure erase time quirk
-Date: Wed, 16 Dec 2026 15:50:27 +0100
-Message-ID: <20261216145347.326318877@linuxfoundation.org>
+Subject: [PATCH 6.18 769/986] mmc: dw_mmc: drain bh_work on host removal
+Date: Wed, 16 Dec 2026 15:50:28 +0100
+Message-ID: <20261216145347.349185750@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,63 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Haener <michael.haener@siemens.com>
+From: BeaCox <0xbeac@gmail.com>
 
-commit ae0bb9b29ecb51f1524f2ad64a596b97362a610a upstream.
+commit 5c9c3f4797759316396958b3b040334fe17766e7 upstream.
 
-The ISSI IS22TF128G eMMC (CID manfid 0x9d, oemid 0x0101, name "IS128G")
-reports SECURE_REMOVAL_TYPE 0x01 (overwrite, then erase) and has a large
-per-command overhead for secure erase. Secure erasing a 33.5GiB
-partition with blkdiscard -s on an NXP i.MX8 (sdhci-esdhc-imx, HS400ES)
-is split into max_discard sized requests of about 3.5MiB, i.e. roughly
-10000 secure erase commands, which takes 5-7 hours once ~27GiB of the
-partition have been written.
+dw_mci_remove() does not drain bh_work before the driver core releases
+the devm-managed host.  The interrupt handler, the fault-injection timer
+and the DMA completion path can queue that work, and its callback
+accesses the host and MMC request state.  A work item that is still
+pending or running after remove returns dereferences freed memory.
 
-Since the per-command overhead dominates, apply
-MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME so secure erase requests are no
-longer limited by max_discard. With the quirk, secure erasing the same
-partition with ~27GiB written takes about 6 minutes.
+This is not a regression from the tasklet-to-BH-workqueue conversion.
+The tasklet that bh_work replaced was never killed in dw_mci_remove()
+either, going back to the original driver.  Commit 921c87ba3893
+("mmc: Convert from tasklet to BH workqueue") only replaced
+tasklet_schedule() with queue_work().
 
-Card parameters: ERASE_GROUP_DEF 0x01, HC_ERASE_GRP_SIZE 0x01 (512KiB),
-ERASE_TIMEOUT_MULT 0x12, SEC_ERASE_MULT 0x64, SEC_TRIM_MULT 0x64.
+After removing the MMC host and masking controller interrupts, drain
+the interrupt handler and disable the work synchronously.  Disabling
+the work also rejects later queue attempts, unlike cancellation alone.
+Stop the fault-injection timer after the work callback has finished so
+that it cannot rearm the timer after teardown has cancelled it.
 
-Cc: stable@vger.kernel.org
-Signed-off-by: Michael Haener <michael.haener@siemens.com>
-Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+Fixes: f95f3850f7a9 ("mmc: dw_mmc: Add Synopsys DesignWare mmc host driver")
+Cc: stable@vger.kernel.org # 6.11+
+Signed-off-by: BeaCox <0xbeac@gmail.com>
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/core/card.h   |    1 +
- drivers/mmc/core/quirks.h |    9 +++++++++
- 2 files changed, 10 insertions(+)
+ drivers/mmc/host/dw_mmc.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/drivers/mmc/core/card.h
-+++ b/drivers/mmc/core/card.h
-@@ -93,6 +93,7 @@ struct mmc_fixup {
- #define CID_MANFID_SWISSBIT     0x5D
- #define CID_MANFID_KINGSTON     0x70
- #define CID_MANFID_HYNIX	0x90
-+#define CID_MANFID_ISSI		0x9D
- #define CID_MANFID_KINGSTON_SD	0x9F
- #define CID_MANFID_NUMONYX	0xFE
+--- a/drivers/mmc/host/dw_mmc.c
++++ b/drivers/mmc/host/dw_mmc.c
+@@ -3591,6 +3591,11 @@ void dw_mci_remove(struct dw_mci *host)
+ 	mci_writel(host, RINTSTS, 0xFFFFFFFF);
+ 	mci_writel(host, INTMASK, 0); /* disable all mmc interrupt first */
  
---- a/drivers/mmc/core/quirks.h
-+++ b/drivers/mmc/core/quirks.h
-@@ -162,6 +162,15 @@ static const struct mmc_fixup __maybe_un
- 	MMC_FIXUP("IB2932", CID_MANFID_KINGSTON, 0x0100, add_quirk_mmc,
- 		  MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME),
- 
-+	/*
-+	 * ISSI IS22TF128G has a large per-command overhead for secure erase
-+	 * once data has been written: splitting a 33GB secure erase into
-+	 * max_discard sized chunks takes hours, while a single command over
-+	 * the same range finishes in about 10 seconds.
-+	 */
-+	MMC_FIXUP("IS128G", CID_MANFID_ISSI, CID_OEMID_ANY, add_quirk_mmc,
-+		  MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME),
++	synchronize_irq(host->irq);
++	/* Stop the work before the timer that it can rearm. */
++	disable_work_sync(&host->bh_work);
++	dw_mci_stop_fault_timer(host);
 +
- 	END_FIXUP
- };
- 
+ 	/* disable clock to CIU */
+ 	mci_writel(host, CLKENA, 0);
+ 	mci_writel(host, CLKSRC, 0);
 
 
