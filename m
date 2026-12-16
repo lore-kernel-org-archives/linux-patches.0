@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438533;
-	b=uHlY/gvTDF1ey7D3+a4AkQ/AC7MDJnjRFx4chHXS/P7x8t1uhxztDB6sVQpiIGE2Yv1R
-	 VJE5FXzgCTOBqYSFfG74srW8j08O8ji82B5si0qgeRsvYO8UwuFCDKov3m4mzVMk2JDrm
-	 anlLhFqP4Fmqgd/bEVXxUcDGboSWRo10OS0+5hafiPfJSMAigBvSO9ACB8hud/5QIHvVK
-	 QctofiOUnI2UemiutMO8SK9lC/PGhigrVOWbXS42KrvKobFuZ1O+4WQQhKz5T3Iif6BpI
-	 dhiyQYcG1xy99Uiqh6ARvNJD3xQ4/E3q/Jn2do3K4cRL8CdJcrm+9SsjJfphl3bMH3Q==
+	t=1797438536;
+	b=XrU0rZojs+wqRPUWvro/uXNx28zJby04KmRwvC8xBrA9W0ttRJyQvDIREUQHPWEfbJjs
+	 NrG+aSAIp2K7vryaNJulJBPw7yF3oA8M+ARPrmEObjxWhGiAuAdxWvmGhrK6RGOY8puZE
+	 uxDpkVp9Tz08Nm9qNkAqPdW4lHXQBFtTa0q3WPI0hyCAqrx412gZwT08k9WN3BWe2+v2G
+	 AqBCoepU+kgDICEQw+2uRPHiRtaHNgxk5wqOLHnYhUdl5ysVL32/0RelmkraNqIdU5WGb
+	 d8knJk/GrC0KFhmVeKZIIERiZ7TcWJHsIM5yIutahYUa9DCxf8MH1Io4ztrSwUFOomA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438533;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438536;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vXZ5n0uRbKZsSmGZIJXgkcKbPQFdt6BGP6S9CIbD7J0=;
-	b=HHwndjmPmKyHkFRwdjhb6ChfLn1NL2h0YvvyDMw3zwvbT7Qc9dH19jzvyQ0kDFSJMX3N
-	 KlACpaciyecUmIjE4gK5jxDTC3UMEU4XDxrJPmKyLDcgkYST+s7kKl4i6QXm+W7izi35r
-	 sP36H2rCoJE1bFM/N7YPh6zRQYwjDouF+HooALGpEGS0Zr89d+vu5GMXlgnfBYqoIn4zh
-	 /D9V6vYS3PMKOILllEazLbaexGYBEI8Ig/NupOh8gjmLC7Ihu5RBeK1OFRL/iJ9Cbf1of
-	 RtsKNNqspx0pYIhvM8WXV4BzzY7fKOlwYYjcUEGeezA+sPifSXS7CYlBcGjWy4SmaxQ==
+	bh=E15PN1sq2TfjsRjDiQWioPjjsouvxXof8Mq1vtNTWIw=;
+	b=HS8DkM3H6v9Q4OvT0/BedNQxatKN+VxLIkMoMWxyIeK7vXENCgYOZ9fx4tHjawfOSkEC
+	 Py5e5huYiOWQmHTCTnvS0nPiO9P6tTKZUOJxQZDSfipV2ZnpKggigJf+LtcNp6ybbU0+d
+	 L+DszVOj2aSPvd0MOHrKiBvdn8Sgpgf/CGMyl/wikv7kPWLEhdrxIiDyuu9gfdYYD5m/3
+	 qnp7kqCVunQWdHsSussf/P9RbwydZA43aygYRoMUeh7FucStp67CdjtU/D7FLP8sdd9Z9
+	 pYrcBNJyN0kcVy69daoMYtLRIlXtjaQAZjA9PWc91xMEngNuUl35pSLkgOQgfIuicmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TDdJ+yC8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ec91WMX5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73601606A31D;
-	Wed, 16 Dec 2026 16:28:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD6A606A31D;
+	Wed, 16 Dec 2026 16:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TDdJ+yC8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C931F1F00936;
-	Wed, 16 Dec 2026 16:28:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ec91WMX5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 99DB81F00936;
+	Wed, 16 Dec 2026 16:28:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438533;
-	bh=vXZ5n0uRbKZsSmGZIJXgkcKbPQFdt6BGP6S9CIbD7J0=;
+	s=korg; t=1797438536;
+	bh=E15PN1sq2TfjsRjDiQWioPjjsouvxXof8Mq1vtNTWIw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TDdJ+yC8crTHl91z+AP3qTAOBmj9mv0IuXR/8tG49wT1ECANGq0kiYKg5rOKGvRwv
-	 WF8Q/tXoHt2o+1JCTj7sRJ84aIyoAPO0lKe6h1LBC7PtUZJ8ZwfTuuKBi2y4nLFTBa
-	 s1NTbUd1B54acboha/K6j87s/jWGTSSFKqOSuOok=
+	b=ec91WMX5ZUHGhP4BbOJdKLbPAM+LIW6mXpog/l3iS7s6Az5zvw7x3H5QqNubsaAW/
+	 oMZ8JSB/dVR+tiBjHOWDM/T5T12WIEwt0EU27MEv7wpaQ8SKKcznTrnO06S6SWOTE6
+	 hNM/QqkNGPF/+NIyfZBZiKXH9zcOTmQ94/AIscZU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Jan Kara <jack@suse.cz>,
-	Farhad Alemi <farhad.alemi@berkeley.edu>,
-	shuo chen <1289151713@qq.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.18 377/986] ext4: fix WARNING in ext4_journalled_invalidate_folio
-Date: Wed, 16 Dec 2026 15:43:56 +0100
-Message-ID: <20261216145338.252443705@linuxfoundation.org>
+	guolingxing <guolingxing@tju.edu.cn>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.18 351/986] jbd2: check return value of blkdev_issue_flush() when checkpointing
+Date: Wed, 16 Dec 2026 15:43:30 +0100
+Message-ID: <20261216145337.686807841@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,46 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: shuo chen <1289151713@qq.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit 263f338d312a7a57ce50591142e743e5782c628f upstream.
+commit 40b2a37f9a7e2264e7f62949ea5b27020a0eacb3 upstream.
 
-Call the ext4_wait_for_tail_page_commit() helper before
-ext4_truncate_failed_write() from ext4_journalled_write_end(),
-which avoids invalidating the folio while it is being committed.
+jbd2_cleanup_journal_tail() calls blkdev_issue_flush() on the file
+system device to make sure all checkpointed data are on permanent
+storage before it updates the log tail in the superblock.  However
+the return value of blkdev_issue_flush() is ignored so if the flush
+fails, we still advance the log tail.  After a crash the journal
+recovery will consider the checkpointed transactions as committed
+and skip the replay while their data may have never reached the
+disk, which may lead to a filesystem corruption.
 
-Closes: https://lore.kernel.org/linux-ext4/CA+0ovCgxFN3TLpdS_O_Z48sARuQ-WR-JLDCqQWEmd9ELtkzddA@mail.gmail.com/T/
-Suggested-by: Jan Kara <jack@suse.cz>
-Reported-by: Farhad Alemi <farhad.alemi@berkeley.edu>
-Signed-off-by: shuo chen <1289151713@qq.com>
+Abort the journal when the flush fails, similar to how we abort
+when detecting writeback errors of the file system device.
+
+Fixes: 79feb521a447 ("jbd2: issue cache flush after checkpointing even with internal journal")
+Cc: stable@vger.kernel.org
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/tencent_87F5A404ED65B0B1349C60E830C485716705@qq.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Link: https://patch.msgid.link/20261013014028.1152277-2-guolingxing@tju.edu.cn
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    2 ++
- 1 file changed, 2 insertions(+)
+ fs/jbd2/checkpoint.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -54,6 +54,7 @@ static void ext4_journalled_zero_new_buf
- 					    struct inode *inode,
- 					    struct folio *folio,
- 					    unsigned from, unsigned to);
-+static void ext4_wait_for_tail_page_commit(struct inode *inode);
+--- a/fs/jbd2/checkpoint.c
++++ b/fs/jbd2/checkpoint.c
+@@ -346,8 +346,14 @@ int jbd2_cleanup_journal_tail(journal_t
+ 	 * need this to guarantee correctness.  Fortunately
+ 	 * jbd2_cleanup_journal_tail() doesn't get called all that often.
+ 	 */
+-	if (journal->j_flags & JBD2_BARRIER)
+-		blkdev_issue_flush(journal->j_fs_dev);
++	if (journal->j_flags & JBD2_BARRIER) {
++		int err = blkdev_issue_flush(journal->j_fs_dev);
++
++		if (err) {
++			jbd2_journal_abort(journal, err);
++			return err;
++		}
++	}
  
- static __u32 ext4_inode_csum(struct inode *inode, struct ext4_inode *raw,
- 			      struct ext4_inode_info *ei)
-@@ -1614,6 +1615,7 @@ static int ext4_journalled_write_end(con
- 	if (!ret)
- 		ret = ret2;
- 	if (pos + len > inode->i_size && !verity) {
-+		ext4_wait_for_tail_page_commit(inode);
- 		ext4_truncate_failed_write(inode);
- 		/*
- 		 * If truncate failed early the inode might still be
+ 	return __jbd2_update_log_tail(journal, first_tid, blocknr);
+ }
 
 
