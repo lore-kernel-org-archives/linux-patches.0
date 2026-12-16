@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436315;
-	b=2ou6Uf11nEYlrzsLycMhBFn7WyU9/QhHW58sUCrFGnJ0QdXgkOtc1SySw/XP4CUFBCQ5
-	 x+Ab6XEKprQepMj1yUR0U5frldza1biASwQ4uPQavsqIg7RGfB3EvNFluDi3lwm5u6dv7
-	 EvZyYfzdPwmYcmRQmsr4wp8m8CK80NA0nsY2PdxLcp0a6xIUzcdtxrJ7Gss8HXWSTd5Bt
-	 MEhv/W3vS06cpRYZZLxD0sCHze+is5BLkS6enzOhvqdg16cWtqhKGNZHmWu+ewQjQAhQs
-	 UctJQko2AjEEzcohBQKQp9PqpCzh2PeLi83kfc2VMBgNBOWvfaPF6gI18xCdroUDh0g==
+	t=1797436318;
+	b=v17bbwApgR8sDXJx0Fr84iumXADHzc1zDKmb4g4KSUcBJAjavbO5AlAqB1SBMOvomqqj
+	 ujox2YMoto9UprgI46FS5vc5Eir5UY2qowde4aBLvjQ8enER+RjGJCB8D7yj5kiHJmTUU
+	 qyMZf/GIHDQ1KIaJ/VR1cdPV0J6XWT13m9RVrlbf8tjHPPBulg4kLdLNhyWTb2pNaCB/p
+	 qgnaOc7Q9mkA6qXbmZ3VINwYNFoD/0BIf4eUz9BDNPikfORmfwqjTW/YqUdkAqy82DiHU
+	 az1HtMLDuLUSAWukCGYrirjKoo5D2o6pFSKF1aPBNxcrhElzGWdwhnWOE4aAxPug63Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436318;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ccT9eMUzw6D8YzYSwns3SpPzutNjVqJZteluID8a1m0=;
-	b=Ky9+vWOebMatFnU4IOIAAMkV14NSrfgc+KrmM/toALXo2xdSnKZvAo2Es6qgYOjNAQry
-	 PAAtoAat34HC9MtRVFd0SbAR4ZRU3KWArmAHch8BwGJj07HDoJb8JxKpicGdo/y7dyowW
-	 xTlKXcRnYyRUZnrxJArCi/Rv7EFDPctkXxMACOE0SFqU6UyzslLJnHj1dwrjuMAQ0iVgH
-	 XNj81mk/YZWmbSUVfT5ZKZaWjhZc46vS6nm+txIpSD4ROel7SIF0SeAr3NwKtn0njVXT1
-	 xN+ln4UCiqkw9RG9eES0iHRZwiNzGvXSolCen5EI96R7PIa32fVFqhLgebAFu+sg9pw==
+	bh=bBDN3BVBjDH/wyKUy40qiGL6zJDitkiMjhlR43ZEgLM=;
+	b=BNOpmz2k90R3exqOXgj7Y4bWz4Tc6+dJhFsHDOCtG/o4kI0QX2LkUOT5evjEAYRtc3EI
+	 suF4WS/T9Ksseyzfj/4Txsgk89e7i+64GEluHihX79UjqKjsgG+/VvzXAhCBRQncHf+fH
+	 n0iDc2M0/YVS7LElcypy0fk4qdIuEP07NZcKJhAUDhHbT9RFM14/rERrwRkvhs0xnGz67
+	 xbl1bZKaHScjOcuMlKLsqotkBa5n2TioDoa6v+kuxT5gO0XAC3Ctc6s2Wcwy/AxRocJEd
+	 ddMtahWf8auRFjFsmx3yBISRll0KaBnwN3slUZ7VfmGX0W0lM9dnFq3rZCBJ+awpBDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kY0g5q6D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8i1ftTu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7549F606A31D;
-	Wed, 16 Dec 2026 15:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B02D606A31D;
+	Wed, 16 Dec 2026 15:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kY0g5q6D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9C7C1F00936;
-	Wed, 16 Dec 2026 15:51:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=r8i1ftTu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F1571F00936;
+	Wed, 16 Dec 2026 15:51:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436315;
-	bh=ccT9eMUzw6D8YzYSwns3SpPzutNjVqJZteluID8a1m0=;
+	s=korg; t=1797436318;
+	bh=bBDN3BVBjDH/wyKUy40qiGL6zJDitkiMjhlR43ZEgLM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kY0g5q6DpDfWI1hd6p14pKknjg725N/LKtENr8FwFDv+OVLyOaOM2SernWjfEr1lY
-	 3cBupwxZGvBaRTbg7DhSUCUTFbGfKXFB7JbZJEdcdEZLGKzv4ECB+GBi5GFU3eOTjb
-	 sf0EgfYS0G9WWFJtWth7IXbM/BsZPfqmnlKVxbCg=
+	b=r8i1ftTuEm2nI+iSB5inFfd0bd52BcA6Q/z+I4JVPOvv3cofQHlLK+xOYauEruEco
+	 qUDcsRiAMYHVcM2ILASCPakV7/rKbIPXZ1eZpsdo49yb/uiXcec3VX9ZGtbX/cp8Dg
+	 2ZCzeYmBFHfvijaOgS6ZLQp6dd7s+0aV1DvDOuKo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Chris Mason <mason@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
 	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 1011/1124] mptcp: dont charge the backlog twice at accept()
-Date: Wed, 16 Dec 2026 15:52:32 +0100
-Message-ID: <20261216145408.094101639@linuxfoundation.org>
+Subject: [PATCH 7.3 1012/1124] mptcp: reclaim forward memory after coalescing skbs
+Date: Wed, 16 Dec 2026 15:52:33 +0100
+Message-ID: <20261216145408.117530890@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,137 +70,74 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-commit 29062f1e5fc65f6f73bebc759dd62d313ef1f3cf upstream.
+commit b59b9d8d190a5cc36495071d774657e6e33238ad upstream.
 
-accept() can permanently overcharge the memory cgroup of an MPTCP
-server, so the server can be OOM killed, if the new connection received
-data while its MPTCP socket was locked.
+If MPTCP sockets receive many small segments whose data stays queued,
+TCP can stall on the whole host, and an MPTCP server can be OOM killed
+in its memory cgroup, although almost no memory is in use.
 
-The sockets of an MPTCP connection have no memory cgroup before
-accept(), which then charges the sk_forward_alloc and the sk_rmem_alloc
-of the MPTCP socket (msk) and of each subflow. mptcp_graft_subflows()
-also charges msk->backlog_unaccounted: the truesize of the skbs that
-__mptcp_add_backlog() queued while the socket lock of the msk was held
-and their subflow had no memory cgroup. But the first charge already
-covers each of these skbs that has not been freed, in the sk_rmem_alloc
-of its subflow or of the msk, so no later uncharge matches the extra
-charge.
+When the MPTCP socket (msk) takes over an skb from a subflow,
+mptcp_borrow_fwdmem() adds skb->truesize to the sk_forward_alloc of the
+msk, and the subflow reserves new memory for the next skb. Both
+sk_forward_alloc and sk_rmem_alloc count against tcp_mem and the memory
+cgroup, but only sk_rmem_alloc has a limit, sk_rcvbuf, so what queueing
+the skb does not move to sk_rmem_alloc has to be released. But
+mptcp_try_coalesce() moves only the increase in truesize of the skb that
+receives the data, and skb_condense() in mptcp_data_queue_ofo() can
+lower skb->truesize, so the rest piles up in sk_forward_alloc.
 
-The fix used here is to remove msk->backlog_unaccounted, its charge in
-mptcp_graft_subflows() and the warning that tests it in
-mptcp_can_spool_backlog(). An RFC patch [1] removes the same lines, as
-part of another approach.
+The fix used here is to return every whole page of sk_forward_alloc with
+sk_mem_reclaim(), in mptcp_try_coalesce() once the merged skb is freed,
+and in mptcp_data_queue_ofo() once the skb is queued.
 
 This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch,
-on a kernel with the previous patch: 100,000 connections to an MPTCP
-server in a memory cgroup. Without this patch, about 63 MB stayed
-charged to this memory cgroup once all the connections were closed, and
-to its parent after its removal:
+VM, with the reproducer shared with the original version of this patch:
+a remote peer sends 33000 segments of one byte after a hole in the data
+sequence, which are merged in the out-of-order queue. Without this
+patch, the memory forward-allocated by the MPTCP socket -- msk_f -- grew
+with each merged segment, above 29 MB, versus 3200 bytes with it:
 
-  SNAP label=after-100000 rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 [...] c_sock=63295488 [...]
-  [...]
-  SNAP label=c-removed rounds=100000 sockets_left_in_srv=0 tcp_mem_pages=0 c=removed [...] p_sock=63295488 [...]
+  SNAP label=stage1-1-connections tcp_mem_pages=7168 [...] msk_f=29445248 [...]
+  [...] OFOQueue=33000 OFOMerge=32862 [...]
 
-And about 12 MB with only 50 connections, each getting 20,000 one-byte
-segments before accept(), new for TCP but with the same data sequence
-number, so the msk drops them as duplicates. Bare ACKs with RM_ADDR,
-sent at the same time, make the MPTCP worker take the socket lock, so
-that some of these segments go through the backlog:
+With more connections, the original version of this patch reported that
+the TCP memory went above tcp_mem[2], stalling the other TCP
+connections, or that the memory cgroup went above its limit.
 
-  SNAP label=after-50 rounds=50 sockets_left_in_srv=0 tcp_mem_pages=256 [...] c_sock=12881920 [...]
-
-Fixes: 6228efe0cc01 ("mptcp: leverage the backlog for RX packet processing")
+Fixes: 9db5b3cec4ec ("mptcp: borrow forward memory from subflow")
 Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/20260924080219.1036588-4-caixinchen1@huawei.com/ [1]
 Signed-off-by: Chris Mason <mason@kernel.org>
-[ No comment change: the commit message explains why the backlog is
-  covered. Commit message: refer to the RFC [1] removing the same lines
-  + how the issue was found, and its symptoms. ]
-Reviewed-by: Mat Martineau <martineau@kernel.org>
+[ Shorter comment. Commit message: the rest of the borrowed amount has
+  to be released + how the issue was found, and its symptoms. ]
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-9-9f03efcb1a17@kernel.org
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-7-9f03efcb1a17@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |   35 +----------------------------------
- net/mptcp/protocol.h |    1 -
- 2 files changed, 1 insertion(+), 35 deletions(-)
+ net/mptcp/protocol.c |    6 ++++++
+ 1 file changed, 6 insertions(+)
 
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -785,12 +785,6 @@ static void __mptcp_add_backlog(struct s
+@@ -196,6 +196,9 @@ static bool mptcp_try_coalesce(struct so
+ 	sk_mem_charge(sk, delta);
+ 	kfree_skb_partial(from, fragstolen);
  
- account:
- 	WRITE_ONCE(msk->backlog_len, msk->backlog_len + delta);
--
--	/* Possibly not accept()ed yet, keep track of memory not CG
--	 * accounted, mptcp_graft_subflows() will handle it.
--	 */
--	if (!mem_cgroup_from_sk(ssk))
--		msk->backlog_unaccounted += delta;
++	/* release what is left of the borrowed 'from' truesize */
++	sk_mem_reclaim(sk);
++
+ 	return true;
  }
  
- static bool __mptcp_move_skbs_from_subflow(struct mptcp_sock *msk,
-@@ -2321,12 +2315,6 @@ static bool mptcp_can_spool_backlog(stru
- {
- 	struct mptcp_sock *msk = mptcp_sk(sk);
- 
--	/* After CG initialization, subflows should never add skb before
--	 * gaining the CG themself.
--	 */
--	DEBUG_NET_WARN_ON_ONCE(msk->backlog_unaccounted && sk->sk_socket &&
--			       mem_cgroup_from_sk(sk));
--
- 	if (list_empty(&msk->backlog_list))
- 		return false;
- 
-@@ -4473,8 +4461,7 @@ static void mptcp_graft_subflows(struct
- 		/* Subflows joining after __inet_accept() will get the
- 		 * mem CG properly initialized at mptcp_finish_join() time,
- 		 * but subflows pending in join_list need explicit
--		 * initialization before flushing `backlog_unaccounted`
--		 * or MPTCP can later unexpectedly observe unaccounted memory.
-+		 * initialization by the loop below.
- 		 */
- 		mptcp_data_lock(sk);
- 		list_splice_init(&msk->join_list, &join_list);
-@@ -4506,26 +4493,6 @@ static void mptcp_graft_subflows(struct
- unlock:
- 		release_sock(ssk);
- 	}
--
--	if (mem_cgroup_sk_enabled(sk)) {
--		gfp_t gfp = GFP_KERNEL | __GFP_NOFAIL;
--		int amt;
--
--		/* Account the backlog memory; prior accept() is aware of
--		 * fwd and rmem only.
--		 */
--		mptcp_data_lock(sk);
--		amt = sk_mem_pages(sk->sk_forward_alloc +
--				   msk->backlog_unaccounted +
--				   atomic_read(&sk->sk_rmem_alloc)) -
--		      sk_mem_pages(sk->sk_forward_alloc +
--				   atomic_read(&sk->sk_rmem_alloc));
--		msk->backlog_unaccounted = 0;
--		mptcp_data_unlock(sk);
--
--		if (amt)
--			mem_cgroup_sk_charge(sk, amt, gfp);
--	}
+@@ -421,6 +424,9 @@ merge_right:
+ end:
+ 	skb_condense(skb);
+ 	skb_set_owner_r(skb, sk);
++
++	/* skb_condense() can shrink the truesize borrowed from the subflow */
++	sk_mem_reclaim(sk);
  }
  
- static int mptcp_stream_accept(struct socket *sock, struct socket *newsock,
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -378,7 +378,6 @@ struct mptcp_sock {
- 
- 	struct list_head backlog_list;	/* protected by the data lock */
- 	u32		backlog_len;
--	u32		backlog_unaccounted;
- };
- 
- #define mptcp_data_lock(sk) spin_lock_bh(&(sk)->sk_lock.slock)
+ static void mptcp_init_skb(struct sock *ssk, struct sk_buff *skb, int offset,
 
 
