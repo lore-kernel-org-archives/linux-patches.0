@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442985;
-	b=CEl1wyjz2ZvnvMCGbzL5JGNdCQ8M9g+Wf4FZYxOh+xBtS+QZmkSm/DbZrYC3dXmAT7qo
-	 omeDuYFGe5CUj1jo1BzG8P/2bYnNB4qhG/aCKykAwC4/p5n3PYcLZyV5Isk6k6LO8P9VK
-	 HfJyLcRlhsf5UvCMpfdHc+i4fL5LE9WlI/ct/bW0CAyjWPapqyItMwOqsZvapItKh/PwQ
-	 wjC/W8lV4pdHkmwUpraGbhKrS4sdU6GxeOCx0WvYF5CxJC1KBVICI27RHharoGXUMR5zk
-	 c+5pCgg1XR12eOuJ7T0lCerS4CIvXCkBU83vd60iFAkUGG3xdUcJoISWERe+q9BnL8g==
+	t=1797442988;
+	b=a2AUbxc4O2lujgs+XPzr9CdDgEc0X9lWJH0t+N+qEfNXcrsNzYD7sBhhW/Pg1RrbgjAy
+	 AT4ZfZUDWSyW4MrH5+3gwIQYBDGE08tXE9fQRaWBoTxunnhqPW6F1wCCsBLtYxtV9gXI9
+	 d+npgC1JpbbB1gb9JwVipLuel5DBVMyyXot3eQfzSe2XPfi5+3EtZoB/dDHo0v6Zxl2TJ
+	 9DabdnWtIYABT+fRHbWRi6FUNKiu7SnYmUNgNtw6aOXdFzvHOqpuk3SNKNTxD5kn+lxBZ
+	 EHNvSBsOqDmJehL+C7Cp5GxPAqasApTUXO3laGnj4bxAT9q3+UZaUuqg8K/wTFZZJiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442988;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=btmmzUZD3h0I73H2SX56tttciepshBfnGHTDK6T+RxQ=;
-	b=egawVouE7djRID7Q+mUoj7fSRAgdP0vqb2xh/luQR5Gk02Rwr0xMsQF1EmntTnMx+5UR
-	 AicfdKETn5PVAAqYKdGr96hMiNqE2BacO8B3QO4KgXjKXbLqBHGpoxevUNocq0ERJqgmG
-	 AtQXm9erLybJ4Y6MXFDBL29vLVivU6lxIKShpwgypOP7W5439Hpnx0zRtlV3QPvb2FAcL
-	 NGDWJS0gXUqGelo4K/uIn3PfgRdofm/cjZTJ3DpAqAXcwesFtC8jtsJ3P1rD0DbEgFe8F
-	 ikdWCGSdmASkHLZy/eGCqbp+Y0gAwWC/ss9lFjkAxMi9cAbV7mAWL2jtSigUys3tBNA==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cGY8D4xv1X71RcJ6iYm6NB0Gz7sPcE3ij8fF7Ew6It8=;
+	b=PDucIr2+ylkL1x+Th6KJ12IyPCfIVm1DVc/MK8d9c6uu6QwMhLDzQ4Cq4pY3CcLCEQoc
+	 Qt1GNgIrwt1oc1d0Rgid5qitSo9YvOP66bs0cNUeFunYWUqICCaN8sp8I9erfSuIQnk+B
+	 tKGLI5kehARdSez78QV1nCSfAy5uAkx2CqbOyeNTblV9uLsRaGh0uG5O48CUmmVLaVdGD
+	 XhhYJyU270EkUNd7l+sMGfIvxdivIslJOX6ueSm/qddPO6KQYS2tWSi7E6WfX+uiaxV8e
+	 wm4yQkh3GfsyuQ3SOrCaRg4MfUFTPPMoyRY5vahWQTtqvXkGUd2FI1ZcQJiezyvwBFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pVR01vLB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ft9LuWo6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80345606A31D;
-	Wed, 16 Dec 2026 17:43:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36040606A31D;
+	Wed, 16 Dec 2026 17:43:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pVR01vLB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87A4E1F00936;
-	Wed, 16 Dec 2026 17:43:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ft9LuWo6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6191F00936;
+	Wed, 16 Dec 2026 17:43:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442985;
-	bh=btmmzUZD3h0I73H2SX56tttciepshBfnGHTDK6T+RxQ=;
+	s=korg; t=1797442988;
+	bh=cGY8D4xv1X71RcJ6iYm6NB0Gz7sPcE3ij8fF7Ew6It8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pVR01vLBKO4okzANSciL7lX6PEeCzTChCtofH/7m37BnQi5YLmAYqtl8SN6pjONtO
-	 srgj2Ti1xUOhOw7f2qqI9n8rYFtV1BqIzGl1z7RqvebdzcPeECVTPjYsVjNF56pLAx
-	 v7ftx2Uu5Dv7QokCdKrppPXqpcBOqCQqyitJ3O18=
+	b=Ft9LuWo68S0nUgitH4sYbDqLiPrSCgwVa316+5VUPJg0iP3BX41YU34460YzeS35Y
+	 BEEEc7cD7D9BbPG4FUNFc6prdF4CC59n3hH+NZ3c/1uqJhn8DsZyafczTG9rcVYL8q
+	 H5C2c81ieKGCiCSAHD5Feii4ptUY4AViyy8LWJXI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhang Hewei <memoriaru@foxmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Henry Zhang <henryzhang62@gmail.com>,
+	=?UTF-8?q?Ma=C3=ADra=20Canal?= <mcanal@igalia.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 230/631] net: sparx5: fix RX ring stall on frames from inactive ports
-Date: Wed, 16 Dec 2026 15:46:46 +0100
-Message-ID: <20261216145300.247176894@linuxfoundation.org>
+Subject: [PATCH 6.6 231/631] drm/vc4: dsi: Register the PHY clock provider with devm
+Date: Wed, 16 Dec 2026 15:46:47 +0100
+Message-ID: <20261216145300.273834361@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -63,65 +62,57 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Henry Zhang <henryzhang62@gmail.com>
 
-[ Upstream commit 81d2cf1c6d567260e3195d2ef049f44446a462a7 ]
+[ Upstream commit db9a489077cbe9217b7bc2b47ebf0fabc5f1a56f ]
 
-If the source port of a received frame does not map to a port with a
-netdev, sparx5_fdma_rx_get_frame() returns false without consuming the
-DB. The DB keeps its DONE bit, so every following poll picks the same
-DB and grows its skb with skb_put() again. This ends in
-skb_over_panic(), or in an RX stall if no more frames arrive.
+vc4_dsi_init_phy_clocks() is called from the component bind. It
+allocates the clock data with devm_kzalloc() and registers the clocks
+with devm_clk_hw_register(), so both are released with the devres group
+that the component framework opens for the bind, when the bind fails
+later or the component is unbound. The OF clock provider that points at
+that data is added with of_clk_add_hw_provider() and never removed:
+after an unbind it stays registered with the freed data, and each new
+bind adds another provider for the same node. A later lookup of one of
+these clocks, such as <&dsi1 0>, would call of_clk_hw_onecell_get() on
+freed memory.
 
-Drop the frame and return true, so that the DB is consumed like any
-other. Remove the extraction queue flush, as the FDMA has already
-extracted the frame, and ratelimit the error, as the source port comes
-from the hardware.
+Use devm_of_clk_add_hw_provider(), so that the provider is removed with
+the same devres group, before the clocks and their data.
 
-Confirmed on Sparx5 (PCB135) with a kernel modified to give received
-frames an out-of-range source port, which made the board reset. The fix
-was tested the same way: only the bad frames are dropped.
-
-Fixes: 10615907e9b5 ("net: sparx5: switchdev: adding frame DMA functionality")
-Reported-by: Zhang Hewei <memoriaru@foxmail.com>
-Closes: https://lore.kernel.org/netdev/tencent_ACC296C1F221C304053BD0F1F4B0D2C2BA06@qq.com/
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261116-sparx5-rx-inactive-port-v1-1-343d8bab58bb@microchip.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 4078f5757144 ("drm/vc4: Add DSI driver")
+Signed-off-by: Henry Zhang <henryzhang62@gmail.com>
+Reviewed-by: Maíra Canal <mcanal@igalia.com>
+Link: https://patch.msgid.link/20261117234107.1298575-1-henryzhang62@gmail.com
+Signed-off-by: Maíra Canal <mcanal@igalia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/vc4/vc4_dsi.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
-index 141897dfe3881..776b97bd812da 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
-@@ -232,9 +232,15 @@ static bool sparx5_fdma_rx_get_frame(struct sparx5 *sparx5, struct sparx5_rx *rx
- 	/* Map to port netdev */
- 	port = fi.src_port < SPX5_PORTS ?  sparx5->ports[fi.src_port] : NULL;
- 	if (!port || !port->ndev) {
--		dev_err(sparx5->dev, "Data on inactive port %d\n", fi.src_port);
--		sparx5_xtr_flush(sparx5, XTR_QUEUE);
--		return false;
-+		dev_err_ratelimited(sparx5->dev, "Data on inactive port %d\n",
-+				    fi.src_port);
-+
-+		/* Drop the frame, but report the DB as consumed so the
-+		 * caller advances past it and recycles the DCB.
-+		 */
-+		kfree_skb(skb);
-+
-+		return true;
+diff --git a/drivers/gpu/drm/vc4/vc4_dsi.c b/drivers/gpu/drm/vc4/vc4_dsi.c
+index 46f6c4ce61c52..0bfa1ffdcf20f 100644
+--- a/drivers/gpu/drm/vc4/vc4_dsi.c
++++ b/drivers/gpu/drm/vc4/vc4_dsi.c
+@@ -1596,9 +1596,8 @@ vc4_dsi_init_phy_clocks(struct vc4_dsi *dsi)
+ 		dsi->clk_onecell->hws[i] = &fix->hw;
  	}
- 	skb->dev = port->ndev;
- 	skb_pull(skb, IFH_LEN * sizeof(u32));
+ 
+-	return of_clk_add_hw_provider(dev->of_node,
+-				      of_clk_hw_onecell_get,
+-				      dsi->clk_onecell);
++	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
++					   dsi->clk_onecell);
+ }
+ 
+ static void vc4_dsi_dma_mem_release(void *ptr)
 -- 
 2.53.0
 
