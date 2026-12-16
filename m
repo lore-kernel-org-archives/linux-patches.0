@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441589;
-	b=QPyieVP9+p0li6btZ6DqJhsbHnmcFFLsG6ELoKY/ylo1UWwLITJ2nwBGmKszuUPHJdBK
-	 POxzcmXFoiLy9wMQQMlLE0aqg5yojblzctdSXQKdHoiVTSvGEX4+JzDIuTJhZzJp4X1/n
-	 DNN1WsK3LR0GNYXvshntdcsNpN10bA8PkGliOK3b8WyN2uZ3YA/Q3gu+FfYsAJ6yDTF8s
-	 nOUKEqaVdhLYaF3wzUlNNdAh018qbdA+4NLw17z1qdbrBZ4CcoNXQfgt7/xnx8L+mbvUb
-	 yvTx27pwCY/KR8H67fAZ7d/AevFLCfOXjtxelDo2iWeR5V9kFHfeatU+yDoff9E1mhQ==
+	t=1797441591;
+	b=aAo/bHJzeQJgcQMGoFQsrUQz9+oxFQS6+NBFts8ehaV9Y0FWdvFIENAAAf2dxLfT7xG0
+	 Df7Lr+n9MRX0gXb3H+1OyU/KU+TMFdBG2/HLzHvemtWmpD7m2lzJFqjWl1eeW6fzmf+or
+	 7mlDVOH0sjyEQOLf0zw75bIQ60GaZgD0Vb53CEZ8OdWssnUWcyFXMzEFnQAIW6U5+wx39
+	 eGpaKWQ0ZAhSmOym8bYPumRcpvVMC2IYfp4w6DOp3P+ou4NYiH8CqfWbs5wdoWaGtPoRv
+	 kT1Kl8cERxeVDxJiL18LX5hq2aujqR48Gb2Am8fE+1LcWtfQ5UWBSOiU6Ecb610Wnbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441589;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441591;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Jl9l8UTP33wQ6avbUz3KjzYkmvLxF+awn1gMPVTOY4A=;
-	b=YjAlICGhkD6tYgL/AoFO/YvTqARF8gC7E8bF+cYxaZX4m/43hcVIIQolC2QRDD/KY70z
-	 e7xncyH4zAxCtCKABKOLceSF+CBT74WE+bkY7qADsrSc9Edvh+XVlj9HB6J7LMLIvvsx7
-	 4kqeyD+CgECbl5x2FoAl4ZV0OlSQnylMChHFdebVI4tCZLRXHrYTsmGNvJrlL8kakiAcZ
-	 ysY17M3KtDBzXWObWRGSEMcKbxeJj0J0lEvZxlkNNfb22fzjp6RO70hH7V/rKoY84F+zl
-	 DfQDaCrH69wJPuWJAyo2B063QKUju02EFPDdj0CGIIR97zPASfvWgg50G5HjOIrBikw==
+	bh=Kws22X/38msXv+XEccPjKHMJ3a0V4ThhIv7n3bG1KWg=;
+	b=cCHezbwrmSmkjB4NuSfWr+jag3oMLPk3EIf5mXfCNbw1dv8lOQKTne5dcMIykngkxAoX
+	 Wn0KfgjUcBENAbwCMO1/2GIu3s322fpEJ5tT4S4HAMkXz8ly4qBA1FHWkjByomsElh9FG
+	 ZbUcvnprKQuKTUU7jJjjwrr1D2I1eXs+VpzOj4ypemBmzfJ0Tjpc3JM+QMVlBG+pmow4l
+	 u4rseqqfOw74kJEoxkn4S9nKaNRx1dGkbcQsBdfrawEaBaM0OZiC6zdzCKH1I5Q935nDB
+	 tS6ndLrRULbcndlj7NJW5NDKk2hODM8s/S6ZV4WUtkMLVc+UD4aYKLiqKImK1wvHnzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWj2l8br;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="mm/mXovO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBA4606A31D;
-	Wed, 16 Dec 2026 17:19:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 954F9606A31D;
+	Wed, 16 Dec 2026 17:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zWj2l8br
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0576A1F00936;
-	Wed, 16 Dec 2026 17:19:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mm/mXovO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF6DB1F00936;
+	Wed, 16 Dec 2026 17:19:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441588;
-	bh=Jl9l8UTP33wQ6avbUz3KjzYkmvLxF+awn1gMPVTOY4A=;
+	s=korg; t=1797441591;
+	bh=Kws22X/38msXv+XEccPjKHMJ3a0V4ThhIv7n3bG1KWg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zWj2l8brVpOPIWnY+6Om+gajUNzSf+J/zwGctf4bOzRuwsI0z9JMpToqMsb0hEXbX
-	 NyueDNzwGZwkTf1epyoZOsJMiPmmsChmGsT6KqPicll/3jnsKvrFlQeQ8EqEn3xaj2
-	 9JMym1D34JI7IuH6qAfLFMUNW5lFEwtc5e6xVnaM=
+	b=mm/mXovOKnPBzji5UQYyjXzDLaGUYSCFR5EfbCuT2SY49y2ja+dQWZsxHFEOKt45o
+	 ZTc9w4Zv5anZfhqdC9RccF/wQtu5TSdYPFo2QxyIAsMp+mpY0xeNMd0zGAlvcveR3W
+	 52qC4LD3P5hkm1wEFzjAQh8CTb/t3lTUaJQey9D8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Hodo <martin.hodo@intel.com>,
-	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
-	Jesus Narvaez <jesus.narvaez@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
+	Haoxiang Li <haoxiang_li2024@163.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 479/747] drm/xe/guc: Sanity check GuC-reported hwconfig table size
-Date: Wed, 16 Dec 2026 15:49:09 +0100
-Message-ID: <20261216145318.951993779@linuxfoundation.org>
+Subject: [PATCH 6.12 480/747] drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
+Date: Wed, 16 Dec 2026 15:49:10 +0100
+Message-ID: <20261216145318.975482491@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,80 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Haoxiang Li <haoxiang_li2024@163.com>
 
-[ Upstream commit 768b0a41fe043deeacca43848f141cb8eff5eaca ]
+[ Upstream commit 0743a8f035c5c4a043712d1e0e34776e7e41bc71 ]
 
-The size of the hwconfig table is reported by the GuC in the DATA0 field
-of the GET_HWCONFIG MMIO response. That field is 28 bits wide, so
-theoretically the firmware can claim a table of up to ~256MB, but in
-reality the table is much smaller.
+mtk_hdmi_get_all_clk() acquires clock references using
+of_clk_get_by_name(), but these references are never released.
+They leak when a later clock lookup or subsequent probe step
+fails, as well as on driver unbind.
 
-Use an upper bound of 4K to check the returned size.
+Use devm_clk_get() to automatically release each successfully acquired
+clock reference on probe failure or driver unbind. Remove the now
+unused device-node parameter from mtk_hdmi_get_all_clk() and update
+its caller.
 
-Discovered using AI-assisted static analysis confirmed by Intel Product
-Security.
-
-Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
-Link: https://patch.msgid.link/20260908231854.1218934-6-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit 264ec299c7001ec40f589d1f71cd5542a04cf65a)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Kept xe_device.h and xe_gt.h instead of their _types.h equivalents. ]
+Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261119031734.2797802-1-haoxiang_li2024@163.com/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+[ sashal: Adapted the change to the original mtk_hdmi_get_all_clk() implementation because the shared HDMI code was absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_guc_hwconfig.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/gpu/drm/mediatek/mtk_hdmi.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_guc_hwconfig.c b/drivers/gpu/drm/xe/xe_guc_hwconfig.c
-index af2c817d552ca..5a9c9baad258d 100644
---- a/drivers/gpu/drm/xe/xe_guc_hwconfig.c
-+++ b/drivers/gpu/drm/xe/xe_guc_hwconfig.c
-@@ -5,6 +5,8 @@
+diff --git a/drivers/gpu/drm/mediatek/mtk_hdmi.c b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+index 93ec81d088a75..1dc3517ce1152 100644
+--- a/drivers/gpu/drm/mediatek/mtk_hdmi.c
++++ b/drivers/gpu/drm/mediatek/mtk_hdmi.c
+@@ -1145,14 +1145,12 @@ static const char * const mtk_hdmi_clk_names[MTK_HDMI_CLK_COUNT] = {
+ 	[MTK_HDMI_CLK_AUD_SPDIF] = "spdif",
+ };
  
- #include "xe_guc_hwconfig.h"
- 
-+#include <linux/sizes.h>
-+
- #include <drm/drm_managed.h>
- #include <drm/drm_print.h>
- 
-@@ -12,9 +14,20 @@
- #include "xe_bo.h"
- #include "xe_device.h"
- #include "xe_gt.h"
-+#include "xe_gt_printk.h"
- #include "xe_guc.h"
- #include "xe_map.h"
- 
-+/*
-+ * The hwconfig table is a small KLV blob, but its length is reported by the
-+ * GuC in the 28-bit DATA0 field of the MMIO response, i.e. it can claim up to
-+ * 256MB. Since the reported size drives both a GGTT-pinned BO allocation that
-+ * lives for the whole device lifetime and several kzalloc()s in the readers,
-+ * sanity check it against a generous upper bound instead of trusting the
-+ * firmware value blindly.
-+ */
-+#define XE_GUC_HWCONFIG_MAX_SIZE	SZ_4K
-+
- static int send_get_hwconfig(struct xe_guc *guc, u64 ggtt_addr, u32 size)
+-static int mtk_hdmi_get_all_clk(struct mtk_hdmi *hdmi,
+-				struct device_node *np)
++static int mtk_hdmi_get_all_clk(struct mtk_hdmi *hdmi)
  {
- 	u32 action[] = {
-@@ -34,6 +47,12 @@ static int guc_hwconfig_size(struct xe_guc *guc, u32 *size)
- 	if (ret < 0)
- 		return ret;
+ 	int i;
  
-+	if (ret > XE_GUC_HWCONFIG_MAX_SIZE) {
-+		xe_gt_err(guc_to_gt(guc), "GuC reported invalid hwconfig table size %u (max %u)\n",
-+			  ret, (u32)XE_GUC_HWCONFIG_MAX_SIZE);
-+		return -EPROTO;
-+	}
-+
- 	*size = ret;
- 	return 0;
- }
+ 	for (i = 0; i < ARRAY_SIZE(mtk_hdmi_clk_names); i++) {
+-		hdmi->clk[i] = of_clk_get_by_name(np,
+-						  mtk_hdmi_clk_names[i]);
++		hdmi->clk[i] = devm_clk_get(hdmi->dev, mtk_hdmi_clk_names[i]);
+ 		if (IS_ERR(hdmi->clk[i]))
+ 			return PTR_ERR(hdmi->clk[i]);
+ 	}
+@@ -1429,7 +1427,7 @@ static int mtk_hdmi_dt_parse_pdata(struct mtk_hdmi *hdmi,
+ 	struct resource *mem;
+ 	int ret;
+ 
+-	ret = mtk_hdmi_get_all_clk(hdmi, np);
++	ret = mtk_hdmi_get_all_clk(hdmi);
+ 	if (ret) {
+ 		if (ret != -EPROBE_DEFER)
+ 			dev_err(dev, "Failed to get clocks: %d\n", ret);
 -- 
 2.53.0
 
