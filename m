@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440532;
-	b=DvcfcFBk1hfdbYJFvbYypNhuyGTl7aSZljMxW2OrUAfb7K8jOkDJJMoYFSTBnh0k0mH0
-	 kZjPrXt4LddTNg51YviTM2LK9K1TWfzK7oEenDPbwGcQpmFmr20G13olOeWOAGsStCHDV
-	 RJs67rWK6Vw6OsX8R0q3W2r1L5oydbrXK4o6qVUJfq/5O4agZv0i4J2dXvdjvXWDE3a0Q
-	 OVx284R/dqFm3D4RZwntqo0CO1EVb1imyGXOs077BaKXedS8UgXbguxvqOovZTpsNLTru
-	 FLIMVAIda/KNHmww/nF8+fCWgs6BghySUuLNBf0/FF9KCAvOPm0CbtQ1n/9OENtV6Wg==
+	t=1797440535;
+	b=bRdOWcc7ma00yqrtcIIs/UM4uUydHQi5gBx1N+BE8o5pza/pds4Y5g0SMT24EbXgDDoN
+	 nS1XlHJyAyUt4BCKnyOvOE9+8obTiNIFJC+xOfY+VD3UifjZvF4Z/xvillJsirOVDWANl
+	 8HLQD4kwmiqBVGjzcqd31c+/p7Q0DR+zQkZHtSdb9EO9Ap2F7ijkd6sJ/Q9rwNixWKWWF
+	 pCHoMfWNVcmHTvs1SIIDuryhwWxZognJ9/7X4qX4XR8m4e3Gm6+ygfwgfiCSciqu0TBN6
+	 kpBFxugknJhGhdmIvlhBpRhXpMNtrp2ehqa7StmKK0C0gXWrfjmvhlNnE4epqVjTc3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440532;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XAOJJHvMhR26qBHKVy25q22Pudj4U9Q6BDxEfVReOoc=;
-	b=jAF8NFXNzJszUKay60NjubqXMAkhiYrLKUfUWbT6mvFJ0zkwp5H1qjYbNpCCG+pEq8Ww
-	 9MzimGBAExWaB+gMGHhaOcglH5cx2vgNrTdoZ6CDMHDMTYqzwBQbI98gcqG2yCxnnX39n
-	 rd2F4J6RRpFJxtjwscO+gz4y+g3bb4TiOMdnA8J4D3Jylz7ySwaThreqCNiaYfHE6oE4G
-	 6tkua+3Ckoyxo4v3HBSGGK/t6ek1gvgSu//IkI1bBMsGWxyRkleW82fc0NmunTBOm9bOA
-	 CnSjItesBJJwkUMV8LBiQ60B5Q9yeOygQnvVRFP84NXMegXXdE+cAyoaB+f1jwiBvug==
+	bh=m3WR/4PhXfUPjsOCapZnZXxELC/XHpPTjKWMehwFoyQ=;
+	b=DCSGJZmJZgzr/ChWsBE8TujejU3lXrNLYhSaJCW1qU4ebD9QrDOdOk3wwmyU0fLDggp7
+	 +fgIjRyA/kHxVja0GMaDA3Xn6DNKrrFE3uPppjJzE3yv8zt9gpN/qIuKfDg4/eZYEmdYI
+	 aYJSzrQBbgELtZ2kvnoN5GgH5cHE8G3mmxeZ971/UMLa/i/fBZbhisLPHafAXXmHzXXz+
+	 CKKAqNsxkGc8c6n+K4qO27d/Pb4bsdSVDXS1ZyPc31M+8MLmuMe7lOZ8CY5YHcIwegmtX
+	 SSjJu1bt5TaW9yVtY++BuhCkDINcatkEAOVabno7FZYC0UOUhP+gWu4Lx8YMYbwgspg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pjCiZvBX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hD6CkBe9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86E5606A31D;
-	Wed, 16 Dec 2026 17:02:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3470606A337;
+	Wed, 16 Dec 2026 17:02:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pjCiZvBX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380E71F01566;
-	Wed, 16 Dec 2026 17:02:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hD6CkBe9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00BFB1F01562;
+	Wed, 16 Dec 2026 17:02:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440532;
-	bh=XAOJJHvMhR26qBHKVy25q22Pudj4U9Q6BDxEfVReOoc=;
+	s=korg; t=1797440535;
+	bh=m3WR/4PhXfUPjsOCapZnZXxELC/XHpPTjKWMehwFoyQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pjCiZvBXX+DRXrZzgqsD+nY/r6X3Kc5kSgS9ExpAaGPD1fjsPY45qpp2+2iYgNFuT
-	 ddeDlySAFvS5FxxOz609JgkHdzW57A2Vxqic0UnO6AeVikHZ0V5KvxoXNrKsrTl6Mt
-	 xlmYGbzqwccDdMn44jlZUSM0lFHTevPdncSKfQJg=
+	b=hD6CkBe9D7B4cxf0ENxndg/wqwPqFq2ZWlxwSQe99Io42f962ZIUqu99mW3dUFXnu
+	 wEMPaKXOpT19b0fIiu911OHHUlr2KRlVqOTzcWrvnpaVmepQwoPrxgS9UdUozLsQFH
+	 XXDvME+9mXnyBlgMyrqXp815DbiQdSs1SlxuxMT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+c5f8a81e794d4a4f2014@syzkaller.appspotmail.com,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
 	Johannes Berg <johannes.berg@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 054/747] wifi: cfg80211: get the wiphy out of a dying network namespace
-Date: Wed, 16 Dec 2026 15:42:04 +0100
-Message-ID: <20261216145307.027177653@linuxfoundation.org>
+Subject: [PATCH 6.12 096/747] wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
+Date: Wed, 16 Dec 2026 15:42:46 +0100
+Message-ID: <20261216145308.265833938@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,121 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Berg <johannes.berg@intel.com>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
 
-[ Upstream commit 4635b1a1c1d693178a537446a6e09963f0fdae52 ]
+[ Upstream commit a0f515842cdc5fd690b6251ac3a7adf5f79f335a ]
 
-When a network namespace is destroyed, cfg80211_pernet_exit() moves any
-wiphy back to the initial namespace, and just warns if that fails. But
-moving an interface can fail (due to allocation failures), and then the
-wiphy is left behind with a garbage netns pointer:
+When the associated BSS moves to a new channel,
+cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on
+that channel (new) to the associated BSS and unlinks new. If new is the
+beacon entry of a hidden SSID group, __cfg80211_unlink_bss() refuses
+while the group has probe response entries, so the WARN_ON() fires and
+new stays on the list. The probe response entries keep sharing the
+beacon IEs that now belong to the associated BSS, and read them after
+that BSS is freed:
 
-  Kernel mode fault at addr 0x30
-  genlmsg_multicast_netns.constprop.0+0x46/0xcf [cfg80211]
-  nl80211_notify_wiphy+0xcd/0xe8 [cfg80211]
-  wiphy_unregister+0x169/0x3fc [cfg80211]
+  BUG: KASAN: slab-use-after-free in nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
+  Read of size 1 at addr ff1100001428e61c by task test/115
+  Call Trace:
+   nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
+   nl80211_dump_scan (net/wireless/nl80211.c:13105)
+   genl_dumpit (net/netlink/genetlink.c:1026)
+   netlink_dump (net/netlink/af_netlink.c:2360)
 
-Note that commit debac3a20dec ("net: Remove conflicting altnames for
-dying netns in __dev_change_net_namespace().") fixed another path
-that could reach it without allocation failures.
+Unlink the probe response entries of new before new itself, and clear
+their beacon IEs, which they no longer share with any entry.
 
-Remove interfaces that cannot be moved instead of failing the switch,
-so that the wiphy always ends up in the initial namespace. In this
-case the netdev core will unregister the interfaces anyway.
-
-Assisted-by: LLM
-Reported-by: syzbot+c5f8a81e794d4a4f2014@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=c5f8a81e794d4a4f2014
-Fixes: 463d018323851 ("cfg80211: make aware of net namespaces")
-Link: https://patch.msgid.link/20260904170220.7f3edc6d9992.I5e57921011244d3d8ef14d89e738aa19a5d972a0@changeid
+Fixes: 0afd425b1b64 ("cfg80211: fix duplicated scan entries after channel switch")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Link: https://patch.msgid.link/179538424838.2896923.3237950934209281172@gmail.com
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/wireless/core.c | 37 +++++++++++++++++++++++++------------
- 1 file changed, 25 insertions(+), 12 deletions(-)
+ net/wireless/scan.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index de6c3ef4d2e76..c49cc75ed70ed 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -168,20 +168,24 @@ static int cfg80211_switch_wdev_netns(struct wireless_dev *wdev,
- 	return err;
- }
+diff --git a/net/wireless/scan.c b/net/wireless/scan.c
+index 36bc1ae69c7e5..ab084752cdd0e 100644
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -3389,7 +3389,7 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
+ 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
+ 	struct cfg80211_internal_bss *cbss = wdev->links[link_id].client.current_bss;
+ 	struct cfg80211_internal_bss *new = NULL;
+-	struct cfg80211_internal_bss *bss;
++	struct cfg80211_internal_bss *bss, *next;
+ 	struct cfg80211_bss *nontrans_bss;
+ 	struct cfg80211_bss *tmp;
  
--int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
--			  struct net *net)
-+static int __cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
-+				   struct net *net, bool force)
- {
- 	struct net *old_net = wiphy_net(&rdev->wiphy);
--	struct wireless_dev *wdev;
-+	struct wireless_dev *wdev, *tmp;
- 	int err = 0;
- 
--	if (!(rdev->wiphy.flags & WIPHY_FLAG_NETNS_OK))
--		return -EOPNOTSUPP;
--
--	list_for_each_entry(wdev, &rdev->wiphy.wdev_list, list) {
-+	list_for_each_entry_safe(wdev, tmp, &rdev->wiphy.wdev_list, list) {
- 		err = cfg80211_switch_wdev_netns(wdev, net);
--		if (err)
-+		if (!err)
-+			continue;
-+		if (!force)
- 			goto undo;
-+		/* remove interfaces that fail to allow wiphy switching */
-+		dev_close(wdev->netdev);
-+		scoped_guard(wiphy, &rdev->wiphy)
-+			cfg80211_unregister_wdev(wdev);
-+		err = 0;
- 	}
- 
- 	scoped_guard(wiphy, &rdev->wiphy) {
-@@ -199,7 +203,7 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
- 		/* this only fails on allocation failure */
- 		err = device_rename(&rdev->wiphy.dev,
- 				    dev_name(&rdev->wiphy.dev));
--		if (err)
-+		if (err && !force)
- 			wiphy_net_set(&rdev->wiphy, old_net);
- 
- 		nl80211_notify_wiphy(rdev, NL80211_CMD_NEW_WIPHY);
-@@ -212,8 +216,8 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
+@@ -3432,6 +3432,15 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
+ 				rdev->bss_generation++;
  		}
- 	}
  
--	if (!err)
--		return 0;
-+	if (!err || force)
-+		return err;
- 
- 	/* set to the last one to undo all of them */
- 	wdev = list_entry(&rdev->wiphy.wdev_list, typeof(*wdev), list);
-@@ -229,6 +233,15 @@ int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
- 	return err;
- }
- 
-+int cfg80211_switch_netns(struct cfg80211_registered_device *rdev,
-+			  struct net *net)
-+{
-+	if (!(rdev->wiphy.flags & WIPHY_FLAG_NETNS_OK))
-+		return -EOPNOTSUPP;
++		if (!new->pub.hidden_beacon_bss) {
++			list_for_each_entry_safe(bss, next, &new->hidden_list,
++						 hidden_list) {
++				RCU_INIT_POINTER(bss->pub.beacon_ies, NULL);
++				if (__cfg80211_unlink_bss(rdev, bss))
++					rdev->bss_generation++;
++			}
++		}
 +
-+	return __cfg80211_switch_netns(rdev, net, false);
-+}
-+
- static void cfg80211_rfkill_poll(struct rfkill *rfkill, void *data)
- {
- 	struct cfg80211_registered_device *rdev = data;
-@@ -1688,7 +1701,7 @@ static void __net_exit cfg80211_pernet_exit(struct net *net)
- 	rtnl_lock();
- 	for_each_rdev(rdev) {
- 		if (net_eq(wiphy_net(&rdev->wiphy), net))
--			WARN_ON(cfg80211_switch_netns(rdev, &init_net));
-+			WARN_ON(__cfg80211_switch_netns(rdev, &init_net, true));
- 	}
- 	rtnl_unlock();
- }
+ 		WARN_ON(atomic_read(&new->hold));
+ 		if (!WARN_ON(!__cfg80211_unlink_bss(rdev, new)))
+ 			rdev->bss_generation++;
 -- 
 2.53.0
 
