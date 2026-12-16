@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436059;
-	b=bbWa1ZZW8KbNHDdIDINOWF/wKIx/wFNOHV7S/BMbg4HsAT3nGMYtWRzwyvlhFLBVdlaJ
-	 2e5K9FwLdJJOvkHYFRsSviMZ37Y0qpR3XzrEcT3AuEZ7JeVQW76QwFitX0G3eoy1xAVnM
-	 WpIE4PhddEehQGvWF3eq0qs9IcuvXjjdV4OGaGvpnKdpE4F5MOmOgj7Cqun8Y2gcoXAhK
-	 wF7f2dVCgzjVJxtXz2DZnX/IMtrVzEu/0qmYhqwI9XNJtVE8TRbeQKpKjtdF52HvRf0WL
-	 bkjtGX4Xl2XuldUbOD9TnI9GUYdAR01ZbAp4NS9yAVRlK5sUUsVeigDWK3LvGLsaBYw==
+	t=1797436062;
+	b=FtT/PbeOvkarKa1DI7GYw8OZ3jtTRgozdBJDgeOd/H0j/DzTBiaV42Yi6DVUm9U4SV1R
+	 LMp4sHABsNThMrkUK0RJK3rivgAkuGpSBsrMKrBgFkUMVjBXwJ+2GB5u9EHTMxYGZixhS
+	 Y6CMb7fhLD0QaUsnBuKAmMs0rz5h6UcgexhxeQjWob9Br47wZp8+025KP8gNezlpPj5Gs
+	 IDV4BH4deV2HP4tQSvRn7gOhenrGvt9PMqHixWDFBrzQwvCcFXdfO1xyjuQL+tkKdgxRd
+	 NMU6AloUAumFTQhzUaH4AWL4aBZaK7EYI0Rv+zdA8RliCuQujG8gee4s08c7TFw19KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436062;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=2PoUFV5YVn4jRuQnG6v6xqc/ZdLgbch3sh6z2UsmYu0=;
-	b=d90B8uiRyZWnda95V94a+ZffYLI5fnuapCSpUIbBjaKJbZQAEIeY510mCXcwVfR75fsR
-	 dmlCGnqY2L29ie220LrbdlG8GdTfst5zklc2mJ6W74ml0zV8/NiuGPOw5q1rhReikmgUN
-	 rFWTK9Ju8gVfrzP33/igUlDF0cC82n04iuYZqUUsIfej+Du3Y2TYy4MmFxvDwFE/OjmNV
-	 5N9dWcbI5rwThHQHSCC7EQZcWXpHNcMUnOBHbWECawoYn+VWIx6z4SkCA4maz/+MOFPCR
-	 IPHr1kflChf2sLC8LwL10esGo6LF4lOJuUNqI/clsjYyIwqJtuXjUIE9JtOI5TMVpgw==
+	bh=z0KnqHRYhN/uh/nz3bzo+gog5SuRuQXEpDfisPtYDRY=;
+	b=mPAM90ovkftHCHtHEhK6yw5NDaZ7CWNiGaZ+g7VjYMteE4AU4RcGwkY+fHgR1B9iXMSZ
+	 a/J8tBblcF1PdAULqYgRF0fAz55gExeA9meymbhUIgYVdbdglr6AsoULDIWALbZL28vAj
+	 X1IikKGpP9lXWCllmTlRauWo64miqhPco0eWEhZFoEmLgbP2StI2Az+LpB+egMoPoVIVV
+	 QLt++IBtmgBQl/UWuDx0An92qzp1RNQIJR1fzdIeO+J1gD9JZOyFZZkKGNOCdxKXZfHKb
+	 mWA1J0VL8gj+Td2x9b+AAewqgnYylhxhS34Zl+3NKMZeaCVdzUcjSUDjG4DjHfxlcEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oQ1CY4Lr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZOXMapIp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4919606A31D;
-	Wed, 16 Dec 2026 15:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCAEC606A320;
+	Wed, 16 Dec 2026 15:47:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oQ1CY4Lr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 156531F00936;
-	Wed, 16 Dec 2026 15:47:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZOXMapIp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CED141F01562;
+	Wed, 16 Dec 2026 15:47:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436059;
-	bh=2PoUFV5YVn4jRuQnG6v6xqc/ZdLgbch3sh6z2UsmYu0=;
+	s=korg; t=1797436062;
+	bh=z0KnqHRYhN/uh/nz3bzo+gog5SuRuQXEpDfisPtYDRY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oQ1CY4LreQGIvVL18z1ly9pOVbpW0DiD0Zdr79RT3oohh9tghjhPumv9dwk4X3RSm
-	 fR2E9gEiX3Vho7wHsJanxhtF/u12aMCz6qF2lXiGleu97lxp2OfvG43ZjHeAVJPn3C
-	 rHfl0UKuAqJ8pTXr4GoDBdUmIj0mMFSWHmhZ58EA=
+	b=ZOXMapIppdE4hrZHcdI72iPk8Yt15wBUPnaIafD2fojSGXWyvgJUE3qn1yDZAAZOS
+	 5iBbdoPj9Slysv0SzPyx7HNlnxfhSPb3VMCXlbcuPcq8JNeBK/en1BWGGkuzIBSb2D
+	 UA9hvXOK+TZSkQsVaivnSf4pSEvTHvCIsCMCr1/E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ben Chuang <ben.chuang@genesyslogic.com.tw>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 0921/1124] mmc: sdhci-pci-gli: GL9767: Wait for UHS-II wakeup before LPM
-Date: Wed, 16 Dec 2026 15:51:02 +0100
-Message-ID: <20261216145405.866788869@linuxfoundation.org>
+Subject: [PATCH 7.3 0922/1124] mmc: sdio: Set acpi_device.power.flags.ignore_parent flag on sdio_func companion
+Date: Wed, 16 Dec 2026 15:51:03 +0100
+Message-ID: <20261216145405.891649289@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,90 +68,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matthew Schwartz <matthew.schwartz@linux.dev>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-commit e2f863aca2c449fda656fdc896c338f3a374830a upstream.
+commit dfbdcb06fcece552909e9f24e1827ddefad627fe upstream.
 
-sdhci_gl9767_set_clock() re-enables low power negotiation right after
-releasing the UHS-II PHY reset. If the bus then goes idle before the
-UHS-II wakeup has finished, every SDHCI MMIO read returns all-ones for
-about 250 us. sdhci_uhs2_interface_detect() takes that as IF_DETECT and
-LANE_SYNC set, so a UHS-I only microSD card is treated as UHS-II. The
-attach then either fails with "SDHCI_UHS2_CAPS_PTR(65535) is wrong" or,
-if the registers come back before the CAPS_PTR read, runs DEVICE_INIT
-30 times with a 10 second timeout each and delays card detection by 5
-minutes.
+Many MMC host drivers call pm_suspend_ignore_children() which allows
+to keep MMC cards and SDIO-functions on while the host is suspended.
 
-Bit 13 of the UHS-II Status register at config offset 0x8CC is
-UHS2_WAKEUP_ACTIVATE. It stays set for about 250-300 us after the PHY
-reset release. Poll it before re-enabling low power negotiation. With
-the wait in place 12 of 12 UHS-II probes of a UHS-I card correctly
-found no UHS-II interface.
+For SDIO functions which are in the ACPI power-domain this causes a race
+where the host may end up runtime-suspended before the driver for a SDIO
+function loads and probes it. When the probe() loses this race this causes
+the pm_runtime_get_sync() in sdio_bus_probe() to fail in the ACPI pm-domain
+code with e.g. the following error:
 
-Fixes: 27dd3b82557a ("mmc: sdhci-pci-gli: enable UHS-II mode for GL9767")
+ ACPI: \_SB_.SDHB.WLAN: Cannot transition to D0 for parent in D3hot
+
+Busses using pm_suspend_ignore_children() for their children should set
+acpi_device.power.flags.ignore_parent on the ACPI companion device of
+their children to avoid this.
+
+This is safe to do because drivers for sdio_func devices should always
+call sdio_claim_host() before doing any IO and that runtime-resumes
+the host.
+
+Add the missing setting of the acpi_device.power.flags.ignore_parent flag
+to fix probing of SDIO functions sometimes failing on ACPI systems with
+the error mentioned above.
+
+This brings the SDIO func handling in line with the SPI and I2C handling
+of ACPI fwnodes which both also call pm_suspend_ignore_children().
+
+Also add a sdio_acpi_clear_handle() function to undo this, since the ACPI
+companion device will stay around after removing the sdio_func device.
+This re-does the ACPI handle lookup because acpi_device_notify_remove()
+runs on some device_add() errors and from device_del() clearing func->dev's
+fwnode pointer.
+
+Fixes: eed222aca8d0 ("mmc: sdio: bind acpi with sdio function device")
 Cc: stable@vger.kernel.org
-Tested-by: Ben Chuang <ben.chuang@genesyslogic.com.tw>
-Acked-by: Adrian Hunter <adrian.hunter@intel.com>
-Signed-off-by: Matthew Schwartz <matthew.schwartz@linux.dev>
+Closes: https://github.com/MocLG/rtw/issues/2/
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/sdhci-pci-gli.c |   29 ++++++++++++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+ drivers/mmc/core/sdio_bus.c |   24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
---- a/drivers/mmc/host/sdhci-pci-gli.c
-+++ b/drivers/mmc/host/sdhci-pci-gli.c
-@@ -205,6 +205,9 @@
- #define   PCIE_GLI_9767_COMBO_MUX_CTL_RST_EN		  BIT(6)
- #define   PCIE_GLI_9767_COMBO_MUX_CTL_WAIT_PERST_EN	  BIT(10)
- 
-+#define PCIE_GLI_9767_UHS2_STS				0x8CC
-+#define   PCIE_GLI_9767_UHS2_STS_WAKEUP_ACTIVATE	  BIT(13)
-+
- #define PCIE_GLI_9767_PWR_MACRO_CTL					0x8D0
- #define   PCIE_GLI_9767_PWR_MACRO_CTL_LOW_VOLTAGE			  GENMASK(3, 0)
- #define   PCIE_GLI_9767_PWR_MACRO_CTL_LD0_LOW_OUTPUT_VOLTAGE		  GENMASK(15, 12)
-@@ -1190,6 +1193,27 @@ static void gl9767_set_low_power_negotia
- 	gl9767_vhs_read(pdev);
- }
- 
-+static u32 gl9767_read_uhs2_sts(struct pci_dev *pdev)
-+{
-+	u32 value;
-+
-+	pci_read_config_dword(pdev, PCIE_GLI_9767_UHS2_STS, &value);
-+
-+	return value;
-+}
-+
-+static void sdhci_gl9767_uhs2_wait_wakeup(struct sdhci_host *host)
-+{
-+	struct sdhci_pci_slot *slot = sdhci_priv(host);
-+	struct pci_dev *pdev = slot->chip->pdev;
-+	u32 value;
-+
-+	if (read_poll_timeout(gl9767_read_uhs2_sts, value,
-+			      !(value & PCIE_GLI_9767_UHS2_STS_WAKEUP_ACTIVATE),
-+			      20, 10000, false, pdev))
-+		pr_warn("%s: UHS-II wakeup did not complete.\n", mmc_hostname(host->mmc));
-+}
-+
- static void sdhci_gl9767_uhs2_phy_reset(struct sdhci_host *host, bool assert)
+--- a/drivers/mmc/core/sdio_bus.c
++++ b/drivers/mmc/core/sdio_bus.c
+@@ -373,11 +373,32 @@ static void sdio_acpi_set_handle(struct
  {
- 	struct sdhci_pci_slot *slot = sdhci_priv(host);
-@@ -1276,9 +1300,12 @@ static void sdhci_gl9767_set_clock(struc
+ 	struct mmc_host *host = func->card->host;
+ 	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
  
- 	sdhci_enable_clk(host, clk);
- 
--	if (mmc_card_uhs2(host->mmc))
-+	if (mmc_card_uhs2(host->mmc)) {
- 		/* De-assert reset */
- 		sdhci_gl9767_uhs2_phy_reset(host, false);
-+		/* Low power negotiation during UHS-II wakeup makes MMIO read all-ones */
-+		sdhci_gl9767_uhs2_wait_wakeup(host);
+-	acpi_preset_companion(&func->dev, ACPI_COMPANION(host->parent), addr);
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev) {
++		adev->power.flags.ignore_parent = true;
++		ACPI_COMPANION_SET(&func->dev, adev);
 +	}
++}
++
++static void sdio_acpi_clear_handle(struct sdio_func *func)
++{
++	struct mmc_host *host = func->card->host;
++	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
++
++	/*
++	 * Re-lookup adev because acpi_device_notify_remove() runs first and
++	 * clears the fwnode pointer of func->dev.
++	 */
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev)
++		adev->power.flags.ignore_parent = false;
+ }
+ #else
+ static inline void sdio_acpi_set_handle(struct sdio_func *func) {}
++static inline void sdio_acpi_clear_handle(struct sdio_func *func) {}
+ #endif
  
- 	gl9767_set_low_power_negotiation(pdev, true);
+ static void sdio_set_of_node(struct sdio_func *func)
+@@ -417,6 +438,7 @@ void sdio_remove_func(struct sdio_func *
+ 	if (sdio_func_present(func))
+ 		device_del(&func->dev);
+ 
++	sdio_acpi_clear_handle(func);
+ 	of_node_put(func->dev.of_node);
+ 	put_device(&func->dev);
  }
 
 
