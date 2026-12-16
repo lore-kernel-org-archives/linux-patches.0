@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399598;
-	b=a1zDjDpaA5mrvckmaVwQaE92PcCzC84XW57mjaz08DNpjMMBowZkZMnj5TnoteRsu319
-	 7KhIhNvfVeq6rNImywdrPaS2Xy/jvNdf/5nrRdwkz0eMO2mmuM88rarsQ4iuuRo1wWXWT
-	 rFFOfBf+OMYcuLvKJhJfX/klX/B/0hmzC45jWzzZVyHIxBlvTlIFuDmXO6G9u9DnMcCxD
-	 H6G5pyxCbU1aIApaAAIcZJu+h+sYVo9yFgYN1LjpdAcPSEgz5In4kZXvz1mq6hvWf/Nef
-	 +5tWebfNUD73Xo9h6jUmlGORuuijID5pNuUgc0hoq3Ldb0AQafR3h/pI03vAcBdNobA==
+	t=1797399613;
+	b=WodlMvrCFp4dTnfSrAhXFIpyd+BgYi1A6kQjkWTHuYO4KlsK7+K/cpzvP0NQxG6c4ix8
+	 EvbSmhxdPdBOB0urrrFpyUGf1/fE3AUYlkDziY0KLukU4s2k8G6UfQMafsFAUKIKET7Fk
+	 g9pfS4uWfG/Fb5lnFmC6VuGkird2WscckSxJrxd+3PRFJl9+c6qYblICj4G6aZ/xEyZYc
+	 OhfcgVt4crN9zS4JZVUKgVrvBx2zsyGxoAXnWtGgTYpUKuHgV2C7zuI/jZ43F5OliOaNa
+	 yl19CknAm41bxF1enbm+Ab31qbHi8L/VLCxCImaU2L0poqnEPivnXZAAIQszmbNefxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399598;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399613;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
-	b=FBUhun3ubVjCqg1DKzPi46HE7U5aaDuKswfjo9Gr2iMnfoKuVIO1xc+qtQe3VXqM0R79
-	 BibR5DiuUjADmVtJV+MOxO1rjmew8k/ZV5ghrYSBFb1agwTn28zXCCcyRvqKjPWAvvUes
-	 68+x6l8yk8DGMNMcPFC9sMpqJ7IMJvBZMZJGL9KoWs8CLpWfsKbhJfziereuSKi0lysHy
-	 7GaauM1X4+ZOBeN8qul77+3peBE+mx3IHDpKc92BFPM0+QUj/aRZ/WHe9/CfNNV6XrTgQ
-	 XihBmhXKjpUb4xBJ0x72FWYDQyZvATNsZjxwNL3bddnwwrh9710JNsbP+O8Fn26I5Zw==
+	bh=IGKtMDKdzwk5keZmJuzM6R8DqaW45bY4vlqAm+lt2j8=;
+	b=mBanftBFzEB/QI6v+t2GPFGK7+0oEJRdK+04AFWF0Tts8pZ9ILMuvDJSvO3kHG11vDCY
+	 sY2vRFU/C3AEKlPSTk2Ku8qzIDqho0HWW2PqfzsCi/aT/QIf6UEQFyQpU+dT9kOWWThFE
+	 +lJ6IqVyDQ5NzzRRbyhXffKEDTumYHev5YAOphGgag2+vnUAp0rxczKsdYMFHS/FpqRF9
+	 0NX7e3wbETMVqjzk+cUmPjdisMZ5Hr6u9TdUj+Ask6F4g5kQAWSUR85BcdSOuPXroW8B9
+	 W6G8fXJbgz2NeG4mBpMFq8Xy1itkLt0k4w+M9l4Fwxq6xz4esxeZEdqZEqFeDdylxww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqPQf3x0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQPDDeEx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C00606A31D;
-	Wed, 16 Dec 2026 05:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B941606A31D;
+	Wed, 16 Dec 2026 05:40:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KqPQf3x0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61DB01F01569;
-	Wed, 16 Dec 2026 05:39:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQPDDeEx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0653E1F01566;
+	Wed, 16 Dec 2026 05:39:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399598;
-	bh=g49VQ8tAMIdfz9m4XFOPlOMsbYUB4YYvVeaQkGiWb4A=;
+	s=k20260515; t=1797399612;
+	bh=IGKtMDKdzwk5keZmJuzM6R8DqaW45bY4vlqAm+lt2j8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KqPQf3x02Z+7F3bi9P729mWNCdiESNRQLZAvX1tbHVEMLbfh7rvhTPfX47pFe7kOf
-	 Q4luPQPd1QwZoFHTPfd2f8RpJCisxxdK1bWIwaWEHwiRr53DEzc5e+EDW13C6fMal1
-	 iVQV3zl+248f94R7djFy1NTZ1XuZmOPGwu0DzHQHJLEFxFnY/IvaHY5UGjImS8QMpp
-	 4M+agap0DsX3IRwsx1l/wTPKZE2+TncYGJ2WWcvC3S3KQZkDP+ZDSQoxw4qx+2+4qB
-	 uVtNnHYJhn99WUHkAlZHL5UwoWjutzv7s5v5hQJj3rfXHrIwOKBilKhbQDBLE15Sqs
-	 0x4eeobkMngig==
+	b=aQPDDeExSG7znz2eVy4c8jFgR/R8gio8NE+BaXXduHbjlOdqRYjVooyJdTWkap4te
+	 zy7UGHKQ8XhNWocx8wfjHMh3EweUeqi4L/95+bWnVKBrEs4HDOI2VtNR410NDTz2YF
+	 2EX36wKUG2wrgX/kNJmv/G7PA1N5G+G1D7w9tmWjZ1R6n3dPB9HVkumDa6BeLhl7j7
+	 dOMzacuJGEIEvZBgmt5sn+IjhDPYJLeXnguZRQz4ox05mlWZiWArMribVPtOwHvkoW
+	 jaufGWyDnvGu80TyALVbUSW46AJMwwwuWGaSb/804yNCPTIGRhQyqJDxM1NNMP7TTW
+	 /+L5BhINmvf2Q==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 06/37] arm64: Zero memory during private-to-shared transitions
-Date: Wed, 16 Dec 2026 11:07:36 +0530
-Message-ID: <20261216053807.127524-7-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 07/37] x86: Preserve nonzeroing behavior for SME mappings
+Date: Wed, 16 Dec 2026 11:07:37 +0530
+Message-ID: <20261216053807.127524-8-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -100,111 +100,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Zero memory at the point required by each arm64 sharing implementation.
-For pKVM, clear and clean the private contents to the point of coherency
-before the host gains access
+Use set_memory_decrypted_nozero() for the real-mode trampoline, KVM PAE
+root and SME kexec pages before set_memory_decrypted() gains explicit
+zeroing.
 
-For CCA, clear after successful conversion because the RMM can modify
-the contents while returning the pages to the host.
+These callers need to change the encryption mapping without introducing
+an unconditional full-range clear. Leave initialization to the existing
+caller-specific paths, including kexec's conditional __GFP_ZERO handling.
 
-Clear the range on the no-encryption path as well.
-
-Cc: Catalin Marinas <catalin.marinas@arm.com>
-Cc: Will Deacon <will@kernel.org>
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- arch/arm64/mm/mem_encrypt.c                   |  8 +++++++-
- drivers/firmware/arm_rmm/rsi.c                |  9 +++++++++
- drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c | 11 +++++++++++
- 3 files changed, 27 insertions(+), 1 deletion(-)
+ arch/x86/kernel/machine_kexec_64.c | 2 +-
+ arch/x86/kvm/mmu/mmu.c             | 2 +-
+ arch/x86/realmode/init.c           | 3 ++-
+ 3 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/arch/arm64/mm/mem_encrypt.c b/arch/arm64/mm/mem_encrypt.c
-index ee3c0ab04384..25eb67138b28 100644
---- a/arch/arm64/mm/mem_encrypt.c
-+++ b/arch/arm64/mm/mem_encrypt.c
-@@ -17,6 +17,7 @@
- #include <linux/compiler.h>
- #include <linux/err.h>
- #include <linux/mm.h>
-+#include <linux/string.h>
- 
- #include <asm/mem_encrypt.h>
- 
-@@ -42,8 +43,13 @@ EXPORT_SYMBOL_GPL(set_memory_encrypted);
- 
- int set_memory_decrypted(unsigned long addr, int numpages)
- {
--	if (likely(!crypt_ops) || WARN_ON(!PAGE_ALIGNED(addr)))
-+	if (likely(!crypt_ops)) {
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
- 		return 0;
-+	}
-+
-+	if (WARN_ON(!PAGE_ALIGNED(addr)))
-+		return -EINVAL;
- 
- 	return crypt_ops->decrypt(addr, numpages);
+diff --git a/arch/x86/kernel/machine_kexec_64.c b/arch/x86/kernel/machine_kexec_64.c
+index c3f4a389992d..6516bb4684fd 100644
+--- a/arch/x86/kernel/machine_kexec_64.c
++++ b/arch/x86/kernel/machine_kexec_64.c
+@@ -693,7 +693,7 @@ int arch_kexec_post_alloc_pages(void *vaddr, unsigned int pages, gfp_t gfp)
+ 	 * pages are not encrypted because when we boot to the new kernel the
+ 	 * pages won't be accessed encrypted (initially).
+ 	 */
+-	return set_memory_decrypted((unsigned long)vaddr, pages);
++	return set_memory_decrypted_nozero((unsigned long)vaddr, pages);
  }
-diff --git a/drivers/firmware/arm_rmm/rsi.c b/drivers/firmware/arm_rmm/rsi.c
-index 0fcc4e33bd92..2c1591028b0e 100644
---- a/drivers/firmware/arm_rmm/rsi.c
-+++ b/drivers/firmware/arm_rmm/rsi.c
-@@ -6,6 +6,7 @@
- #include <linux/jump_label.h>
- #include <linux/memblock.h>
- #include <linux/psci.h>
-+#include <linux/string.h>
- #include <linux/swiotlb.h>
- #include <linux/arm-rsi-cmds.h>
- #include <linux/kobject.h>
-@@ -146,6 +147,14 @@ static int realm_set_memory_decrypted(unsigned long addr, int numpages)
- {
- 	int ret = __set_memory_enc_dec(addr, numpages, false);
  
-+	/*
-+	 * The RMM may scrub pages with nonzero values before returning them to
-+	 * the host. Zeroing before conversion would not guarantee zeroed shared
-+	 * memory, so clear the final shared mapping after the transition.
-+	 */
-+	if (!ret)
-+		memset((void *)addr, 0, (size_t)numpages << PAGE_SHIFT);
-+
- 	WARN(ret, "Failed to decrypt memory, %d pages will be leaked",
- 	     numpages);
+ void arch_kexec_pre_free_pages(void *vaddr, unsigned int pages)
+diff --git a/arch/x86/kvm/mmu/mmu.c b/arch/x86/kvm/mmu/mmu.c
+index b122061b1fab..4498645224b6 100644
+--- a/arch/x86/kvm/mmu/mmu.c
++++ b/arch/x86/kvm/mmu/mmu.c
+@@ -6952,7 +6952,7 @@ static int __kvm_mmu_create(struct kvm_vcpu *vcpu, struct kvm_mmu *mmu, struct k
+ 	 * by 32-bit kernels (when KVM itself uses 32-bit NPT).
+ 	 */
+ 	if (!tdp_enabled)
+-		set_memory_decrypted((unsigned long)mmu->pae_root, 1);
++		set_memory_decrypted_nozero((unsigned long)mmu->pae_root, 1);
+ 	else
+ 		WARN_ON_ONCE(shadow_me_value);
  
-diff --git a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-index 26fe9c3f22e3..819c26004c99 100644
---- a/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-+++ b/drivers/virt/coco/pkvm-guest/arm-pkvm-guest.c
-@@ -9,10 +9,12 @@
+diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
+index 65110b2ee1a1..51086186ba56 100644
+--- a/arch/x86/realmode/init.c
++++ b/arch/x86/realmode/init.c
+@@ -111,7 +111,8 @@ static void __init setup_real_mode(void)
+ 	 * successfully. This is not needed for SEV.
+ 	 */
+ 	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
+-		set_memory_decrypted((unsigned long)base, size >> PAGE_SHIFT);
++		set_memory_decrypted_nozero((unsigned long)base,
++					    size >> PAGE_SHIFT);
  
- #include <linux/arm-smccc.h>
- #include <linux/array_size.h>
-+#include <linux/cacheflush.h>
- #include <linux/io.h>
- #include <linux/mem_encrypt.h>
- #include <linux/mm.h>
- #include <linux/pgtable.h>
-+#include <linux/string.h>
+ 	memcpy(base, real_mode_blob, size);
  
- #include <asm/hypervisor.h>
- 
-@@ -61,6 +63,15 @@ static int pkvm_set_memory_encrypted(unsigned long addr, int numpages)
- 
- static int pkvm_set_memory_decrypted(unsigned long addr, int numpages)
- {
-+	size_t size = numpages * PAGE_SIZE;
-+
-+	/*
-+	 * The host can read the pages as soon as they are shared, possibly
-+	 * through a Non-cacheable mapping. Clear them first.
-+	 */
-+	memset((void *)addr, 0, size);
-+	dcache_clean_poc(addr, addr + size);
-+
- 	return __set_memory_range(ARM_SMCCC_VENDOR_HYP_KVM_MEM_SHARE_FUNC_ID,
- 				  addr, numpages);
- }
 -- 
 2.43.0
 
