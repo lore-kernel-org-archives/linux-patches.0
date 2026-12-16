@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444697;
-	b=OXlz0BCq/1PU+mkyNzk15GHtIGfVkK4OwPAiADlbdKQPftf3CVqlqYSznRKmHbUuRqea
-	 reM4ZGhCP4S+Sy77UxAAgxLRoYL3HseOsj0Uc2x5YekWpg/Nm4s1lcws+32FLDL4AADpq
-	 AvyP22eL8PffW9ubxAQQADxLnZus2Hq2ka0/uPo7AwfSZmmO20FqPNcBFQP6iwDwZpHIY
-	 9x4jA9jsbMLkckJ4c4bs3Enm57JQxUiy6sIeLMCskAkpKJlyYFM+Mw2QzGlUWI64OBdmC
-	 39y4ls8FCu1lUEAlndMOvg8/MPILnZuYMmCc+YTqs8o8aok2va8wpCcwNmYAMg07wCw==
+	t=1797444700;
+	b=YYiR5WQhlGmvl1RUHh3NqyokpoBV7f0qQ4LDhzf1bLG+8zyHNhh+cKak3OLlEnXXhE5w
+	 807L92xUrSVhrG/VLQ6ukhDoDXLTpkjiNBn/La3mWFhCCDru1BogkamvEx7DlBZ1WqHjO
+	 JvwFbZC9rqwOYEsXPSnN5rB2Zqkf154hVsv3AhO/HBm8n5c+n3jr4hmiPNKKKN1ErzlKW
+	 HzpXI/WBcGBPhEmhBhAak8zbx6zImONaUfQ+C1hk624UZLxewoYH9bd9ZA0/mlOcnxOIr
+	 bpuyHAhTDr4b5EfgqoyBeHEepyNFraIA2XYaIolEWHZmC2BhsXWaTzl3rwtRuzAxk8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444700;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Lho9uWEWry/eBnwdegtZvvm5iKf/3ExBS4pMnD25IyA=;
-	b=OGBFWL8E3p1U1AnFDnL+Vcet8y9wVBx/SIdXEugxZE9pq5yqNucbVn9pffpnRXrmcqtb
-	 HGW7Jt86F029SzYosoZ30QuWmYMxcPj9kQ8cu08ZuLsc3NJWizY8j0O9y2TY+WgJ98Jgb
-	 qJu5IKvEWIGEfkJME0dWGftuU3ZtiWvY3zXgN0KrSWJvh5DH8ugfuZD6hmtFAtjAEK3X0
-	 Abgo57xpX+QCk1DHIhJEjbPlNoEEhzn6zOBxbgiubgpunkuwVodhimjuz1obFyBqeP8pH
-	 qJRXLvMzyz3PpdbBLKqo0mWRWbqapcWFtg2/pLCqCDlu/e2ytuUp0jjFyjJ3JdAXNDw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=uV7coyXcFLRVSM2ELACuoFZ4pcgApbXUep0nB+wnpGc=;
+	b=jwcnJWuBAvXpf2lS6C6Kvd7CyFdN1v+SA4BcypBEc4ftArZK+zkx2Pd2fp28M8tY6OCe
+	 oxNN3UVmc2cfwiSypMkDnVw1T+ioerXtNDxFd8BDp2nwwdPGNK/nTj42nR8uZb971o2dh
+	 6ODwZHj+PZKJ4d9o38W1SzE04AjB0cvi2jgvm29uHbVNlKC0cFA1kzbz9q9XCDgIc25L9
+	 y0tF8HGPpNxdmprR4a1uR+BDp+ppO2vRpd2qStGUbnpELV3+yOKNpoBy9i7/3KCa9blFu
+	 /qRmjUh8UB+0/y6CiMZizXmScrlsDcIzP9el54P1vZESNxMnVJYQWcfrd6Bh5zTIsCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y1iUAJph;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="rn/LeHpu";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9025E606A332;
-	Wed, 16 Dec 2026 18:11:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F31606A321;
+	Wed, 16 Dec 2026 18:11:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y1iUAJph
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73691F00936;
-	Wed, 16 Dec 2026 18:11:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rn/LeHpu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77DBD1F00936;
+	Wed, 16 Dec 2026 18:11:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444697;
-	bh=Lho9uWEWry/eBnwdegtZvvm5iKf/3ExBS4pMnD25IyA=;
+	s=korg; t=1797444700;
+	bh=uV7coyXcFLRVSM2ELACuoFZ4pcgApbXUep0nB+wnpGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=y1iUAJph0wF3tEPUBMs3HvsGODNueDD5/BNXWh4rVC4XMcIon4y4vyJL9TYlGX6nA
-	 74MrTJKZAUmknQkIMsxVfGPHzXTZ+TNDWD/S1SiNtk4cxfL6HNXE+BYqeaP46cEfHZ
-	 cCqT2QSZmF5Wok9x5Ixk1zTTj56W42aQmfzinkC0=
+	b=rn/LeHpum6aFTn7q80tGSYGKCE0xf7FWMA5VtgN1wx+O+DFVQJRTLjcINUfoiCXXO
+	 DoyjlVfTCksQEkcc5Y/zlDYkpnQN4kMNNDxyik+p3Y8I6jiJR67NIB589lRngtUBwO
+	 9Ry4MN3c0FqDMCm1ZMcaCp07hJbfIcytmY91ogXE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ben Grisdale <bengris32@protonmail.ch>,
-	Mark Brown <broonie@kernel.org>,
+	Levi Zim <rsworktech@outlook.com>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 198/540] regulator: tps65132: Fix incorrect bits for VNEG/VPOS discharge
-Date: Wed, 16 Dec 2026 15:47:35 +0100
-Message-ID: <20261216145251.630941317@linuxfoundation.org>
+Subject: [PATCH 6.1 163/540] tcp_bpf: Fix copied value in tcp_bpf_sendmsg
+Date: Wed, 16 Dec 2026 15:47:00 +0100
+Message-ID: <20261216145250.652032871@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,48 +64,100 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Ben Grisdale <bengris32@protonmail.ch>
+From: Levi Zim <rsworktech@outlook.com>
 
-[ Upstream commit e9bc5937517b64b0ed34b3e73e4b1630a4505ecf ]
+[ Upstream commit 5153a75ef34b3f7478ca918044d0f05eed8fb3f9 ]
 
-According to the TPS65132 datasheet [1], DISN (VNEG active discharge) is
-bit 0 of register 0x03, while DISP (VPOS active discharge) is bit 1, as
-described in Table 6. The driver currently has them swapped around, so
-setting the active discharge of one output changes it on the other.
+bpf kselftest sockhash::test_txmsg_cork_hangs in test_sockmap.c triggers a
+kernel NULL pointer dereference:
 
-Swap the bit definitions to be consistent with the datasheet.
+BUG: kernel NULL pointer dereference, address: 0000000000000008
+ ? __die_body+0x6e/0xb0
+ ? __die+0x8b/0xa0
+ ? page_fault_oops+0x358/0x3c0
+ ? local_clock+0x19/0x30
+ ? lock_release+0x11b/0x440
+ ? kernelmode_fixup_or_oops+0x54/0x60
+ ? __bad_area_nosemaphore+0x4f/0x210
+ ? mmap_read_unlock+0x13/0x30
+ ? bad_area_nosemaphore+0x16/0x20
+ ? do_user_addr_fault+0x6fd/0x740
+ ? prb_read_valid+0x1d/0x30
+ ? exc_page_fault+0x55/0xd0
+ ? asm_exc_page_fault+0x2b/0x30
+ ? splice_to_socket+0x52e/0x630
+ ? shmem_file_splice_read+0x2b1/0x310
+ direct_splice_actor+0x47/0x70
+ splice_direct_to_actor+0x133/0x300
+ ? do_splice_direct+0x90/0x90
+ do_splice_direct+0x64/0x90
+ ? __ia32_sys_tee+0x30/0x30
+ do_sendfile+0x214/0x300
+ __se_sys_sendfile64+0x8e/0xb0
+ __x64_sys_sendfile64+0x25/0x30
+ x64_sys_call+0xb82/0x2840
+ do_syscall_64+0x75/0x110
+ entry_SYSCALL_64_after_hwframe+0x4b/0x53
 
-Fixes: 77c129bfefc8 ("regulator: tps65132: add regulator driver for TI TPS65132")
-Link: https://www.ti.com/lit/ds/symlink/tps65132.pdf [1]
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-Link: https://patch.msgid.link/20261111-tps65132-discharge-fix-v1-1-c796428a5d43@protonmail.ch
-Signed-off-by: Mark Brown <broonie@kernel.org>
+This is caused by tcp_bpf_sendmsg() returning a larger value(12289) than
+size (8192), which causes the while loop in splice_to_socket() to release
+an uninitialized pipe buf.
+
+The underlying cause is that this code assumes sk_msg_memcopy_from_iter()
+will copy all bytes upon success but it actually might only copy part of
+it.
+
+This commit changes it to use the real copied bytes.
+
+Signed-off-by: Levi Zim <rsworktech@outlook.com>
+Signed-off-by: Daniel Borkmann <daniel@iogearbox.net>
+Tested-by: Björn Töpel <bjorn@kernel.org>
+Reviewed-by: John Fastabend <john.fastabend@gmail.com>
+Link: https://lore.kernel.org/bpf/20241130-tcp-bpf-sendmsg-v1-2-bae583d014f3@outlook.com
+Stable-dep-of: a912358996f8 ("bpf, sockmap: Don't copy 0 bytes into a full cork")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/regulator/tps65132-regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ net/ipv4/tcp_bpf.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/regulator/tps65132-regulator.c b/drivers/regulator/tps65132-regulator.c
-index 0edc83089ba2b..f3af6b1e9f1d8 100644
---- a/drivers/regulator/tps65132-regulator.c
-+++ b/drivers/regulator/tps65132-regulator.c
-@@ -37,8 +37,8 @@
- #define TPS65132_VOUT_VMAX		6000000
- #define TPS65132_VOUT_STEP		100000
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index bad979314486f..4c4cb9a034cb5 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -519,7 +519,7 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ {
+ 	struct sk_msg tmp, *msg_tx = NULL;
+-	int copied = 0, err = 0;
++	int copied = 0, err = 0, ret = 0;
+ 	struct sk_psock *psock;
+ 	long timeo;
+ 	int flags;
+@@ -562,14 +562,14 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 			copy = msg_tx->sg.size - osize;
+ 		}
  
--#define TPS65132_REG_APPS_DIS_VPOS		BIT(0)
--#define TPS65132_REG_APPS_DIS_VNEG		BIT(1)
-+#define TPS65132_REG_APPS_DIS_VNEG		BIT(0)
-+#define TPS65132_REG_APPS_DIS_VPOS		BIT(1)
+-		err = sk_msg_memcopy_from_iter(sk, &msg->msg_iter, msg_tx,
++		ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter, msg_tx,
+ 					       copy);
+-		if (err < 0) {
++		if (ret < 0) {
+ 			sk_msg_trim(sk, msg_tx, osize);
+ 			goto out_err;
+ 		}
  
- #define TPS65132_REGULATOR_ID_VPOS	0
- #define TPS65132_REGULATOR_ID_VNEG	1
+-		copied += copy;
++		copied += ret;
+ 		if (psock->cork_bytes) {
+ 			if (size > psock->cork_bytes)
+ 				psock->cork_bytes = 0;
 -- 
 2.53.0
 
