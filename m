@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440482;
-	b=iOC6n9GXmGQiZcPZfXWbAdUXb7Qedx4Y0leX8rge9CWqvVgQQW7KXxNW/v3hMoSNTPvW
-	 KbXj+3aEmbDjJiclUP7kFy3YJF71ldYqxGsYsIoW72ne+WDq552UP1WjxJMcwKJKSALC3
-	 Kbnhi0cu8zxSg3/c53V3FGp3p5ZzRLGRFNhE/e6RUy8lYFWJEadMKts3EpKWyv3vbT3Vo
-	 gRNEW927Gg+O7gh7jpA9bvaXYLLULB5aTTdTBQP3GiPSLVz1hIrdeYLniABGN+M6QIyol
-	 4hgURuIqGc+4xnQjpZdmHvKm/kLQHh5UNJe2eIl6EZ0UsP9Qud+DHppH1J7H9RJRJIg==
+	t=1797440485;
+	b=gaKUnD6vgSZtRBdq7ZxhhBEsWO1L4+4Ca/E13g4RYVheuia+P7l+946S3aHXdr4QCnef
+	 uKP9aAra+ee0g0VO0BDhKMFSxCRAyTxh/H0EJTpC18ID/UgZcnspgK1f/Q9aDkvwhnHqe
+	 Ky3CMG9jWMf7kN0iYUH8+WVzB/LWVVgdNeIczfdNVlV9ITKqZeBT2WfiFi4nOdT2NgdE9
+	 v0vzQiVIc7wo3ijW7Jx2qJtR5tZNZfD91w6WPlvqH0I2KT3JlJMTIzYcRvA7P4ZBFRE85
+	 KINHI/yWO61tq5l2MAuZksUMVogMzfakIu+lPAKeMwnc1DE7Tg9ZTlHhxpEubGAmHWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440485;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6xeQDa3n9fhZT2FjAZaLAi6LQ2sTgl+y6HeDqrOnUjc=;
-	b=q4/W4kG8+0avU8QR5uO3fqFwtGzVLwRLQE3MGba5sqzAzcBVCCsOp7XyfuP+6Ja4/h/X
-	 goUvManAS6h62BRH9kqjBswSQ7nu5IufltPZ+SUq7jjNiCeOurYT3zvAUf635GKDghMIh
-	 LlZKjFYybPT5m0CsMzyuGcAQmXow/S3gGa+RWvsUWhgpypzfX0AKsQsgA2Nji4HEK+0uM
-	 H4imQZPEiSGsCr7Pp2CDM5g5ZfWAM8cf439oKLVF+uskXbOevCkRCJqZAxQWUS6nsRIW8
-	 eHjHfhX8GHOSH5SkSLbKZkcoyVpv/WUFUkvH2BOx8SPjSdmAeRpB26Awx2oPwDhchpw==
+	bh=TvIofdWBWcCAMCrWCUCYHNsS5sOmCGSjYcaPYT0kSFw=;
+	b=Pf/XYqjeASB2ZdiIc5aQ4Mx7rb9vTpO5ap4sxWEBg7iW/LpiFto92mxw6tAV3qFvnzrt
+	 ZwfS+YxvVs6OiJkbvtuBt33g28cZ6h/uHya88HLAWTsPZnUqez1tByg/vxXfvSDpGek+w
+	 1ujJ3ujcQg1EZvJ5d5DhoRiFUS7FzohQav32XHEp3QUAQ9cavn9HbVoh4IBtMhWVwtElb
+	 yuTzy7+hYYnNyOTfhmxw/HZuo/PZbqUTe1aGJxCLjdBIv5lnLMR2f+wKaq4kX7zPQR4lB
+	 15+On/I7os2iYI6Tr0PB+juyuuG0zLDhwJ5ceFTr0FbtRpX1L6+d12JGJUR5RDSnywg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1VdOVpNQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="TV/uhLkO";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6683E606A689;
-	Wed, 16 Dec 2026 17:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30443606A322;
+	Wed, 16 Dec 2026 17:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1VdOVpNQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0091F01567;
-	Wed, 16 Dec 2026 17:01:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TV/uhLkO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82CBD1F01567;
+	Wed, 16 Dec 2026 17:01:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440482;
-	bh=6xeQDa3n9fhZT2FjAZaLAi6LQ2sTgl+y6HeDqrOnUjc=;
+	s=korg; t=1797440485;
+	bh=TvIofdWBWcCAMCrWCUCYHNsS5sOmCGSjYcaPYT0kSFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=1VdOVpNQH52jxV2Dk/hYKtbX+3L81jvH4RdIVL3Ql0XHOHvfgkSvd88tTnEd0k+pl
-	 gJcuEXVP/q38VajcGoh3FGdKc4BiuZW7Bd+cpPrh5iC0MNPW4rcfANK6pFW6fNFucz
-	 6Dx2guHpkP8epquo5+nlypbn+zCTTOdxZXeMJjIg=
+	b=TV/uhLkOwZZWuly+qtfW3pfMjA9SubFbQwI7zEwvBBN8fYruqaxMy0TXoBU2DVesV
+	 a8RFtOxOc0lALSZG34Mq3DpZRbfLOzxfYZ/bj/r7Kxjm7ywKryMMYI+fNmOS4IXjwq
+	 vVJDWsxgzw62dpHjOpyN8GBnMlP2xBsb7ozJBVpw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+0c89d865531d053abb2d@syzkaller.appspotmail.com,
-	Jan Kara <jack@suse.cz>,
-	Aditya Prakash Srivastava <aditya.ansh182@gmail.com>,
-	Theodore Tso <tytso@mit.edu>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 057/747] ext4: use fsdata to track inline data write state and fix race
-Date: Wed, 16 Dec 2026 15:42:07 +0100
-Message-ID: <20261216145307.116461892@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <stfrench@microsoft.com>,
+	Wentao Guan <guanwentao@uniontech.com>
+Subject: [PATCH 6.12 084/747] ksmbd: fix durable reconnect context parsing
+Date: Wed, 16 Dec 2026 15:42:34 +0100
+Message-ID: <20261216145307.935393533@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,187 +68,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-commit 7edbb323bab2b2a609016014caafdb651c898249 upstream.
+commit 73cd6295d01d8d49abaa03472878ef133e43d26a upstream.
 
-Instead of checking the live inode state (ext4_has_inline_data(inode)
-and ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA)) in the
-write_end handlers, use the fsdata parameter of the address space
-operations to explicitly pass down the state in which write_begin
-prepared the write.
+SMB2 create context DataLength describes only the create context data
+payload. It does not include the create context header, name field, or
+any local padding that exists in ksmbd's helper structures.
 
-A concurrent thread (such as ext4_page_mkwrite()) can convert the
-inline data to an extent between write_begin and write_end. If this
-happens, the write_end handlers would previously miss the inline
-write_end path and fall through to extent-based write_end logic.
-However, since block buffers were never allocated in write_begin,
-this resulted in NULL pointer dereferences or data loss because
-folio_buffers(folio) was NULL.
+ksmbd validated durable reconnect contexts by comparing
+DataOffset + DataLength against sizeof the whole helper structure. This
+rejects a valid durable v2 reconnect context because the wire DH2C data
+is 36 bytes while struct create_durable_handle_reconnect_v2 contains an
+extra four byte pad.
 
-Define EXT4_WRITE_DATA_INLINE (4) as a bit flag (Bit 2), treating
-fsdata as bitwise flags rather than mutually exclusive enums to keep
-states of the write path independent. Communicate this state via
-fsdata:
-1) ext4_write_begin() and ext4_da_write_begin() set the
-   EXT4_WRITE_DATA_INLINE bit in *fsdata via bitwise OR when an inline
-   write is successfully prepared.
-2) On entry, ext4_write_begin() clears the EXT4_WRITE_DATA_INLINE bit
-   to safely handle VFS retries (where generic_perform_write() bypasses
-   the fsdata initialization on its retry jump).
-3) The write_end handlers perform a bitwise AND to check if the
-   EXT4_WRITE_DATA_INLINE bit is set and invoke the inline write_end
-   helper accordingly.
+Validate the durable context payload length against the corresponding
+payload member instead. Also keep the reconnect context authoritative
+when a later durable request context is present, matching the existing
+durable v1 reconnect behavior.
 
-Furthermore, during a buffered write, ext4_write_inline_data_end()
-acquires the xattr lock after preparing the write. If a concurrent
-page fault (ext4_page_mkwrite()) converts the inline data to an extent
-after the write_end handlers check the state but before
-ext4_write_inline_data_end() acquires the xattr write lock, the
-subsequent check will trigger a kernel panic via
-BUG_ON(!ext4_has_inline_data(inode)).
+This fixes smbtorture smb2.durable-v2-open.durable-v2-setinfo, where
+the durable v2 reconnect after SET_INFO was rejected with
+STATUS_INVALID_PARAMETER.
 
-To keep git history working and bisectability clean, replace the
-BUG_ON check in ext4_write_inline_data_end() with a graceful error-
-handling retry path in this same commit. If the inline data is cleared
-after locking the xattr, we safely release all resources (releasing
-iloc.bh, unlocking/putting the folio, stopping the active journal
-transaction handle) and return 0 (VFS retry) to let the generic write
-path retry the operation safely.
-
-Reported-by: syzbot+0c89d865531d053abb2d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=0c89d865531d053abb2d
-Fixes: 3fdcfb668fd7 ("ext4: add journalled write support for inline data")
-Suggested-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Aditya Prakash Srivastava <aditya.ansh182@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260703045414.1768-1-aditya.ansh182@gmail.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Fixes: 542027e123fc ("ksmbd: add bounds check for durable handle context")
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/ext4.h   |  1 +
- fs/ext4/inline.c | 14 +++++++++++++-
- fs/ext4/inode.c  | 24 +++++++++++++-----------
- 3 files changed, 27 insertions(+), 12 deletions(-)
+ fs/smb/server/smb2pdu.c |   15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index e61d5b514e8a1..2296534d5e3de 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2980,6 +2980,7 @@ int do_journal_get_write_access(handle_t *handle, struct inode *inode,
- 				struct buffer_head *bh);
- #define FALL_BACK_TO_NONDELALLOC 1
- #define CONVERT_INLINE_DATA	 2
-+#define EXT4_WRITE_DATA_INLINE	 4
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -2848,9 +2848,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
  
- typedef enum {
- 	EXT4_IGET_NORMAL =	0,
-diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
-index cc6f79a4af8a6..e9adb7b6a5e82 100644
---- a/fs/ext4/inline.c
-+++ b/fs/ext4/inline.c
-@@ -794,7 +794,19 @@ int ext4_write_inline_data_end(struct inode *inode, loff_t pos, unsigned len,
- 			goto out;
- 		}
- 		ext4_write_lock_xattr(inode, &no_expand);
--		BUG_ON(!ext4_has_inline_data(inode));
-+		/*
-+		 * We could have raced with ext4_page_mkwrite() converting
-+		 * the inode and clearing the inline data flag, so we just
-+		 * release resources and retry the whole write.
-+		 */
-+		if (unlikely(!ext4_has_inline_data(inode))) {
-+			ext4_write_unlock_xattr(inode, &no_expand);
-+			brelse(iloc.bh);
-+			folio_unlock(folio);
-+			folio_put(folio);
-+			ext4_journal_stop(handle);
-+			return 0;
-+		}
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_handle_reconnect_v2)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(recon_v2->dcontext)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -2888,9 +2887,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
  
- 		/*
- 		 * ei->i_inline_off may have changed since
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index 5d64c221ca5dd..e8d112c85feb1 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -1155,6 +1155,8 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
- 	if (unlikely(ext4_forced_shutdown(inode->i_sb)))
- 		return -EIO;
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(create_durable_reconn_t)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(recon->Data)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -2920,9 +2918,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
  
-+	*fsdata = (void *)((unsigned long)*fsdata & ~EXT4_WRITE_DATA_INLINE);
-+
- 	trace_ext4_write_begin(inode, pos, len);
- 	/*
- 	 * Reserve one block more for addition to orphan list in case
-@@ -1170,8 +1172,10 @@ static int ext4_write_begin(struct file *file, struct address_space *mapping,
- 						    foliop);
- 		if (ret < 0)
- 			return ret;
--		if (ret == 1)
-+		if (ret == 1) {
-+			*fsdata = (void *)((unsigned long)*fsdata | EXT4_WRITE_DATA_INLINE);
- 			return 0;
-+		}
- 	}
- 
- 	/*
-@@ -1300,8 +1304,7 @@ static int ext4_write_end(struct file *file,
- 
- 	trace_ext4_write_end(inode, pos, len, copied);
- 
--	if (ext4_has_inline_data(inode) &&
--	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
-+	if ((unsigned long)fsdata & EXT4_WRITE_DATA_INLINE)
- 		return ext4_write_inline_data_end(inode, pos, len, copied,
- 						  folio);
- 
-@@ -1411,8 +1414,7 @@ static int ext4_journalled_write_end(struct file *file,
- 
- 	BUG_ON(!ext4_handle_valid(handle));
- 
--	if (ext4_has_inline_data(inode) &&
--	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA))
-+	if ((unsigned long)fsdata & EXT4_WRITE_DATA_INLINE)
- 		return ext4_write_inline_data_end(inode, pos, len, copied,
- 						  folio);
- 
-@@ -2950,8 +2952,10 @@ static int ext4_da_write_begin(struct file *file, struct address_space *mapping,
- 						      foliop, fsdata);
- 		if (ret < 0)
- 			return ret;
--		if (ret == 1)
-+		if (ret == 1) {
-+			*fsdata = (void *)((unsigned long)*fsdata | EXT4_WRITE_DATA_INLINE);
- 			return 0;
-+		}
- 	}
- 
- retry:
-@@ -3083,17 +3087,15 @@ static int ext4_da_write_end(struct file *file,
- 			     struct folio *folio, void *fsdata)
- {
- 	struct inode *inode = mapping->host;
--	int write_mode = (int)(unsigned long)fsdata;
-+	unsigned long write_mode = (unsigned long)fsdata;
- 
--	if (write_mode == FALL_BACK_TO_NONDELALLOC)
-+	if (write_mode & FALL_BACK_TO_NONDELALLOC)
- 		return ext4_write_end(file, mapping, pos,
- 				      len, copied, folio, fsdata);
- 
- 	trace_ext4_da_write_end(inode, pos, len, copied);
- 
--	if (write_mode != CONVERT_INLINE_DATA &&
--	    ext4_test_inode_state(inode, EXT4_STATE_MAY_INLINE_DATA) &&
--	    ext4_has_inline_data(inode))
-+	if (write_mode & EXT4_WRITE_DATA_INLINE)
- 		return ext4_write_inline_data_end(inode, pos, len, copied,
- 						  folio);
- 
--- 
-2.53.0
-
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_req_v2)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(durable_v2_blob->dcontext)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
 
 
