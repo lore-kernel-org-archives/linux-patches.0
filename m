@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436851;
-	b=YtQzXVV46hwYwPh/32mCR6ilgc4RsXrIEbFwBeEu+GN03gAsK2prME18/UXWp/kjV7Z9
-	 zQiiEzBuSF7dnN+RGV1NuYSmninZhyh5gZoueg77G4Cx+QISAShiAT841KhO43LlSrFb6
-	 gs6ft/eVzHEXq/SxJ88EZeJEoK20eSwMcuA9RgmrURMToAWC1Fyb4LiLUeQivC8srRqxa
-	 ekxXcfjIjbaXDVkdIveDjYkEqQzA4Y9Mrq0nskVI1meXIyN44EYSJodPTz+YIVixsbVm7
-	 bPSuYQWz/MzLHSpzP+WQdX20yKHqFDedoUCn4tixn/k5Xvs4k/aLrHhQx6fvhZL7sWg==
+	t=1797436853;
+	b=DLxUCgsPr7rsph7T6J5/+6l1CE2p9GV/0kiEpBsLN0Bqyy5DoPEYrTNQwhyeFVdYWj83
+	 TwYeG3ruskd5EfD4vgMOvJVg8Jx+PvOIuSrNvPhwssioRL46FqBrJinRDAHbzLemb7JG0
+	 VXcfexoK27XXHHK5rlZ8C0FTth0KjT7+7hRUY1yHfx375LM8NhKXYVhCqASke3GuXeo2K
+	 2yifICKLz/Wok7stXQq21qvItYbLXogcD2EzSdDVrfWez/B/hWtpE3hSLAJoV9a4kmkls
+	 B5zwBO+jsCC1AOIBel4/djNuHhkaE/Vekpidf0HSpytDA2s39zF+i+8Jxiiygs6hfUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w0WV4jWbI5B7baPj08GNh4wccHsGS57C93oowQ1s50Y=;
-	b=U+L8m4BaNa221PX9dBBgwwAoYGVGqtkymCPa8Pkvt+bIpp0ZG4XOhmPwBvGO/DaLaIuy
-	 of68ssEhKZQWzhrPrnQQI1Ho6rCJGAct32pwTohCiArUpS1+HcuZ504z3BbrogXOmmPv+
-	 ndZf7s8raDky3tjsvbUIcg3Qocmp+zmb5rsNQK4DK26I9weXTLJ4o1i6/XPnXZQ4gd9lx
-	 groU55l4sKGJAfKgh9ji7wGLCRwqZ5ls361/8VXBP3NECqW6x2/5qNKngJMWcQWtvym8B
-	 R9sTM4sA2Dynd9HN+G2R43LRcFHG/mWJimCy4/4kX36/SN2SozFNTK2nM54PI8D4FXQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=T5Johmk2+ROQetatfbdMBMJktk0nCCnXEk/AfSpFV7Y=;
+	b=0FRYr+dcXtANaFqo4Mjsakw12jtRSmMYjPKfVu7CMmQpficrrTMJmRIxM4dvUPwvZNa0
+	 4HomzhDpfaBITJi2cmISgf1MYgaueI02O2vqQDsCqjqNtmpUhaxt204s6jSw51Rl0mSFr
+	 an9c3HDbKpImX7doQgPYqM35TK6QisaxNSdFVaESU46n/yjp9BG99PXyNCCBsB9aS2QNI
+	 IhlL6I6MhLPTgq7zq0qTO4GxJMfP7mPTEaXKjCOJ5MXNy90OzqcXxkoX9zvN3RI5sQYAp
+	 f6e0bbXkh6Z/hFtKjfyG3yFz1xREt77n8/hvwu50CC31MVQ9GGwdJ1yK3EEVsg3olUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzSZ8cHn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fJPtDsR8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28E9606A31D;
-	Wed, 16 Dec 2026 16:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADBC606A31D;
+	Wed, 16 Dec 2026 16:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qzSZ8cHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3AEC11F00936;
-	Wed, 16 Dec 2026 16:00:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fJPtDsR8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031AD1F01562;
+	Wed, 16 Dec 2026 16:00:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436850;
-	bh=w0WV4jWbI5B7baPj08GNh4wccHsGS57C93oowQ1s50Y=;
+	s=korg; t=1797436853;
+	bh=T5Johmk2+ROQetatfbdMBMJktk0nCCnXEk/AfSpFV7Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qzSZ8cHnq7cbh4ABdErSAJEb+tB9g0hKiwbSX4fRgKs5HhdysyM1Rl9Un1kAsyYNU
-	 Bhihy13FuZ5tPDq+5dyifcIHBjB6ybvl/jC6RxTjOMm8UXiAedxoH15/cdonWx186w
-	 Shx7ISlK9E4pnPhjTlo00Yppg6xDy+5WEQJlHQH8=
+	b=fJPtDsR8f6fRa0wjTs18JM/CPUj5HVDZGz8WNEuJminvweV24ISlJobNoq3UjVaYH
+	 jt5ci+7/8kCN8OsdORHI5TS4j9EmUO1CGzz7wwj956/Sj+d8Lf+j2CBhmnK9yZlmqJ
+	 eIxLd8fFROC+Aj5BtmnNKwUA9TjW2NWBw4rL7/vo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Benjamin Block <bblock@linux.ibm.com>,
-	Gerd Bayer <gbayer@linux.ibm.com>,
 	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 080/986] s390/pci: Fix cyclic dead-lock in zpci_zdev_put() and zpci_scan_devices()
-Date: Wed, 16 Dec 2026 15:38:59 +0100
-Message-ID: <20261216145331.580919357@linuxfoundation.org>
+Subject: [PATCH 6.18 081/986] s390/mm: Complete ptep_get() conversion
+Date: Wed, 16 Dec 2026 15:39:00 +0100
+Message-ID: <20261216145331.606154131@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -64,296 +62,732 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Benjamin Block <bblock@linux.ibm.com>
+From: Alexander Gordeev <agordeev@linux.ibm.com>
 
-[ Upstream commit 4cb92fa763823d813d22b45b7f18fcf6e85a72ad ]
+[ Upstream commit 28da1cce9e699aecd3554915e9d2bac0e3e15b43 ]
 
-When triggering PCI device recovery by writing into the SysFS attribute
-`recover` of a Physical Function with existing child SR-IOV Virtual
-Functions, lockdep is reporting a possible deadlock between three
-threads:
+Finalize commit c33c794828f2 ("mm: ptep_get() conversion") and
+replace direct page table entry dereferencing with the proper
+accessors (ptep_get(), pmdp_get(), etc.).
 
-         Thread (A)             Thread (B)             Thread (C)
-             |                      |                      |
-      recover_store()      zpci_scan_devices()    zpci_scan_devices()
-lock(pci_rescan_remove_lock)        |                      |
-             |                      |                      |
-             |                      |            zpci_bus_scan_busses()
-             |                      |             lock(zbus_list_lock)
-             |              zpci_add_device()              |
-             |          lock(zpci_add_remove_lock)         |
-             |                      |                      ┴
-             |                      |             zpci_bus_scan_bus()
-             |                      |         lock(pci_rescan_remove_lock)
-             ┴                      |
-      zpci_zdev_put()               |
- lock(zpci_add_remove_lock)         |
-                                    ┴
-                              zpci_bus_get()
-                           lock(zbus_list_lock)
+Override the default getter implementations even though they are
+currently identical: pud_clear(), p4d_clear(), and pgd_clear()
+require corresponding architecture-specific getters, but these
+are not yet defined. This avoids a dependency loop.
 
-In zpci_bus_scan_busses() the `zbus_list_lock` is taken for the whole
-duration of the function, which also includes taking
-`pci_rescan_remove_lock`, among other things. But `zbus_list_lock` only
-really needs to protect the modification of the global registration
-`zbus_list`, it can be dropped while the functions within the list
-iteration run; this way we break the cycle above.
-
-Break up zpci_bus_scan_busses() into an "iterator" zpci_bus_get_next()
-that iterates over `zbus_list` element by element, and acquires and
-releases `zbus_list_lock` as necessary, but never keep holding it.
-References to `zpci_bus` objects are also acquired and released.
-
-The reference counting on `zpci_bus` objects is also changed so that all
-put() and get() operations are done under the protection of
-`zbus_list_lock`, and if the operation results in a modification of
-`zpci_bus_list`, this modification is done in the same critical section
-(apart the very first initialization). This way objects are never seen
-on the list that are about to be released and/or half-initialized.
-
-Fixes: 14c87ba8123a ("s390/pci: separate zbus registration from scanning")
-Suggested-by: Niklas Schnelle <schnelle@linux.ibm.com>
-Signed-off-by: Benjamin Block <bblock@linux.ibm.com>
-Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
-Reviewed-by: Gerd Bayer <gbayer@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Acked-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
 Stable-dep-of: 44ae1baa5e5c ("s390/mm: Skip holes in identity mapping in set_memory()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .clang-format           |  1 +
- arch/s390/pci/pci.c     |  6 ++-
- arch/s390/pci/pci_bus.c | 98 +++++++++++++++++++++++++++++------------
- arch/s390/pci/pci_bus.h | 15 ++++++-
- 4 files changed, 91 insertions(+), 29 deletions(-)
+ arch/s390/boot/vmem.c           | 32 +++++++------
+ arch/s390/include/asm/hugetlb.h |  2 +-
+ arch/s390/include/asm/pgtable.h | 60 ++++++++++++++++++------
+ arch/s390/mm/hugetlbpage.c      | 12 ++---
+ arch/s390/mm/pageattr.c         | 45 ++++++++++--------
+ arch/s390/mm/vmem.c             | 82 ++++++++++++++++++---------------
+ 6 files changed, 140 insertions(+), 93 deletions(-)
 
-diff --git a/.clang-format b/.clang-format
-index f371a13b4d192..acf540abab056 100644
---- a/.clang-format
-+++ b/.clang-format
-@@ -747,6 +747,7 @@ ForEachMacros:
-   - 'ynl_attr_for_each_nested'
-   - 'ynl_attr_for_each_payload'
-   - 'zorro_for_each_dev'
-+  - 'zpci_bus_for_each'
+diff --git a/arch/s390/boot/vmem.c b/arch/s390/boot/vmem.c
+index cea3de4dce8c3..fd6e0c0e9fa27 100644
+--- a/arch/s390/boot/vmem.c
++++ b/arch/s390/boot/vmem.c
+@@ -351,7 +351,7 @@ static void pgtable_pte_populate(pmd_t *pmd, unsigned long addr, unsigned long e
  
- IncludeBlocks: Preserve
- IncludeCategories:
-diff --git a/arch/s390/pci/pci.c b/arch/s390/pci/pci.c
-index 13e21b909a0c2..fda7a7ea38497 100644
---- a/arch/s390/pci/pci.c
-+++ b/arch/s390/pci/pci.c
-@@ -1158,6 +1158,7 @@ static void zpci_add_devices(struct list_head *scan_list)
- 
- int zpci_scan_devices(void)
+ 	pte = pte_offset_kernel(pmd, addr);
+ 	for (; addr < end; addr += PAGE_SIZE, pte++) {
+-		if (pte_none(*pte)) {
++		if (pte_none(ptep_get(pte))) {
+ 			if (kasan_pte_populate_zero_shadow(pte, mode))
+ 				continue;
+ 			entry = __pte(resolve_pa_may_alloc(addr, PAGE_SIZE, mode));
+@@ -368,26 +368,27 @@ static void pgtable_pmd_populate(pud_t *pud, unsigned long addr, unsigned long e
+ 				 enum populate_mode mode)
  {
-+	struct zpci_bus *zbus;
- 	LIST_HEAD(scan_list);
- 	int rc;
+ 	unsigned long pa, next, pages = 0;
+-	pmd_t *pmd, entry;
++	pmd_t *pmd, entry, large_entry;
+ 	pte_t *pte;
  
-@@ -1166,7 +1167,10 @@ int zpci_scan_devices(void)
- 		return rc;
- 
- 	zpci_add_devices(&scan_list);
--	zpci_bus_scan_busses();
-+	zpci_bus_for_each(zbus) {
-+		zpci_bus_scan_bus(zbus);
-+		cond_resched();
-+	}
- 	return 0;
- }
- 
-diff --git a/arch/s390/pci/pci_bus.c b/arch/s390/pci/pci_bus.c
-index 02fbb203b9739..f206933486a5a 100644
---- a/arch/s390/pci/pci_bus.c
-+++ b/arch/s390/pci/pci_bus.c
-@@ -152,23 +152,6 @@ int zpci_bus_scan_bus(struct zpci_bus *zbus)
- 	return ret;
- }
- 
--/* zpci_bus_scan_busses - Scan all registered busses
-- *
-- * Scan all available zbusses
-- *
-- */
--void zpci_bus_scan_busses(void)
--{
--	struct zpci_bus *zbus = NULL;
--
--	mutex_lock(&zbus_list_lock);
--	list_for_each_entry(zbus, &zbus_list, bus_next) {
--		zpci_bus_scan_bus(zbus);
--		cond_resched();
--	}
--	mutex_unlock(&zbus_list_lock);
--}
--
- static bool zpci_bus_is_multifunction_root(struct zpci_dev *zdev)
+ 	pmd = pmd_offset(pud, addr);
+ 	for (; addr < end; addr = next, pmd++) {
+ 		next = pmd_addr_end(addr, end);
+-		if (pmd_none(*pmd)) {
++		entry = pmdp_get(pmd);
++		if (pmd_none(entry)) {
+ 			if (kasan_pmd_populate_zero_shadow(pmd, addr, next, mode))
+ 				continue;
+ 			pa = try_get_large_pmd_pa(pmd, addr, next, mode);
+ 			if (pa != INVALID_PHYS_ADDR) {
+-				entry = __pmd(pa);
+-				entry = set_pmd_bit(entry, SEGMENT_KERNEL);
+-				set_pmd(pmd, entry);
++				large_entry = __pmd(pa);
++				large_entry = set_pmd_bit(large_entry, SEGMENT_KERNEL);
++				set_pmd(pmd, large_entry);
+ 				pages++;
+ 				continue;
+ 			}
+ 			pte = boot_pte_alloc();
+ 			pmd_populate(&init_mm, pmd, pte);
+-		} else if (pmd_leaf(*pmd)) {
++		} else if (pmd_leaf(entry)) {
+ 			continue;
+ 		}
+ 		pgtable_pte_populate(pmd, addr, next, mode);
+@@ -400,26 +401,27 @@ static void pgtable_pud_populate(p4d_t *p4d, unsigned long addr, unsigned long e
+ 				 enum populate_mode mode)
  {
- 	return !s390_pci_no_rid && zdev->rid_available &&
-@@ -221,10 +204,29 @@ static int zpci_bus_create_pci_bus(struct zpci_bus *zbus, struct zpci_dev *fr, s
- 	return -ENOMEM;
- }
+ 	unsigned long pa, next, pages = 0;
+-	pud_t *pud, entry;
++	pud_t *pud, entry, large_entry;
+ 	pmd_t *pmd;
  
--static void zpci_bus_release(struct kref *kref)
-+/**
-+ * zpci_bus_release - Un-initialize resources associated with the zbus and
-+ *		      free memory
-+ * @kref:	refcount * that is part of struct zpci_bus
-+ *
-+ * MUST be called with `zbus_list_lock` held, but the lock is released during
-+ * run of the function.
-+ */
-+static inline void zpci_bus_release(struct kref *kref)
-+	__releases(&zbus_list_lock)
+ 	pud = pud_offset(p4d, addr);
+ 	for (; addr < end; addr = next, pud++) {
+ 		next = pud_addr_end(addr, end);
+-		if (pud_none(*pud)) {
++		entry = pudp_get(pud);
++		if (pud_none(entry)) {
+ 			if (kasan_pud_populate_zero_shadow(pud, addr, next, mode))
+ 				continue;
+ 			pa = try_get_large_pud_pa(pud, addr, next, mode);
+ 			if (pa != INVALID_PHYS_ADDR) {
+-				entry = __pud(pa);
+-				entry = set_pud_bit(entry, REGION3_KERNEL);
+-				set_pud(pud, entry);
++				large_entry = __pud(pa);
++				large_entry = set_pud_bit(large_entry, REGION3_KERNEL);
++				set_pud(pud, large_entry);
+ 				pages++;
+ 				continue;
+ 			}
+ 			pmd = boot_crst_alloc(_SEGMENT_ENTRY_EMPTY);
+ 			pud_populate(&init_mm, pud, pmd);
+-		} else if (pud_leaf(*pud)) {
++		} else if (pud_leaf(entry)) {
+ 			continue;
+ 		}
+ 		pgtable_pmd_populate(pud, addr, next, mode);
+@@ -438,7 +440,7 @@ static void pgtable_p4d_populate(pgd_t *pgd, unsigned long addr, unsigned long e
+ 	p4d = p4d_offset(pgd, addr);
+ 	for (; addr < end; addr = next, p4d++) {
+ 		next = p4d_addr_end(addr, end);
+-		if (p4d_none(*p4d)) {
++		if (p4d_none(p4dp_get(p4d))) {
+ 			if (kasan_p4d_populate_zero_shadow(p4d, addr, next, mode))
+ 				continue;
+ 			pud = boot_crst_alloc(_REGION3_ENTRY_EMPTY);
+@@ -464,7 +466,7 @@ static void pgtable_populate(unsigned long addr, unsigned long end, enum populat
+ 	pgd = pgd_offset(&init_mm, addr);
+ 	for (; addr < end; addr = next, pgd++) {
+ 		next = pgd_addr_end(addr, end);
+-		if (pgd_none(*pgd)) {
++		if (pgd_none(pgdp_get(pgd))) {
+ 			if (kasan_pgd_populate_zero_shadow(pgd, addr, next, mode))
+ 				continue;
+ 			p4d = boot_crst_alloc(_REGION2_ENTRY_EMPTY);
+diff --git a/arch/s390/include/asm/hugetlb.h b/arch/s390/include/asm/hugetlb.h
+index 69131736daaa7..083966c1e45f5 100644
+--- a/arch/s390/include/asm/hugetlb.h
++++ b/arch/s390/include/asm/hugetlb.h
+@@ -47,7 +47,7 @@ static inline void arch_clear_hugetlb_flags(struct folio *folio)
+ static inline void huge_pte_clear(struct mm_struct *mm, unsigned long addr,
+ 				  pte_t *ptep, unsigned long sz)
  {
- 	struct zpci_bus *zbus = container_of(kref, struct zpci_bus, kref);
- 
-+	lockdep_assert_held(&zbus_list_lock);
-+
-+	list_del(&zbus->bus_next);
-+	mutex_unlock(&zbus_list_lock);
-+
-+	/*
-+	 * At this point no-one should see this object, or be able to get a new
-+	 * reference to it.
-+	 */
-+
- 	if (zbus->bus) {
- 		pci_lock_rescan_remove();
- 		pci_stop_root_bus(zbus->bus);
-@@ -236,16 +238,19 @@ static void zpci_bus_release(struct kref *kref)
- 		pci_unlock_rescan_remove();
- 	}
- 
--	mutex_lock(&zbus_list_lock);
--	list_del(&zbus->bus_next);
--	mutex_unlock(&zbus_list_lock);
- 	zpci_remove_parent_msi_domain(zbus);
- 	kfree(zbus);
+-	if ((pte_val(*ptep) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3)
++	if ((pte_val(ptep_get(ptep)) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3)
+ 		set_pte(ptep, __pte(_REGION3_ENTRY_EMPTY));
+ 	else
+ 		set_pte(ptep, __pte(_SEGMENT_ENTRY_EMPTY));
+diff --git a/arch/s390/include/asm/pgtable.h b/arch/s390/include/asm/pgtable.h
+index 6663f1619abba..fdb0e7dcef50e 100644
+--- a/arch/s390/include/asm/pgtable.h
++++ b/arch/s390/include/asm/pgtable.h
+@@ -1043,27 +1043,34 @@ static inline void set_pte(pte_t *ptep, pte_t pte)
+ 	WRITE_ONCE(*ptep, pte);
  }
  
--static void zpci_bus_put(struct zpci_bus *zbus)
-+static inline void __zpci_bus_get(struct zpci_bus *zbus)
-+{
-+	lockdep_assert_held(&zbus_list_lock);
-+	kref_get(&zbus->kref);
+-static inline void pgd_clear(pgd_t *pgd)
++#define ptep_get ptep_get
++static inline pte_t ptep_get(pte_t *ptep)
+ {
+-	if ((pgd_val(*pgd) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R1)
+-		set_pgd(pgd, __pgd(_REGION1_ENTRY_EMPTY));
++	return READ_ONCE(*ptep);
+ }
+ 
+-static inline void p4d_clear(p4d_t *p4d)
++#define pmdp_get pmdp_get
++static inline pmd_t pmdp_get(pmd_t *pmdp)
+ {
+-	if ((p4d_val(*p4d) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R2)
+-		set_p4d(p4d, __p4d(_REGION2_ENTRY_EMPTY));
++	return READ_ONCE(*pmdp);
+ }
+ 
+-static inline void pud_clear(pud_t *pud)
++#define pudp_get pudp_get
++static inline pud_t pudp_get(pud_t *pudp)
+ {
+-	if ((pud_val(*pud) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3)
+-		set_pud(pud, __pud(_REGION3_ENTRY_EMPTY));
++	return READ_ONCE(*pudp);
+ }
+ 
+-static inline void pmd_clear(pmd_t *pmdp)
++#define p4dp_get p4dp_get
++static inline p4d_t p4dp_get(p4d_t *p4dp)
+ {
+-	set_pmd(pmdp, __pmd(_SEGMENT_ENTRY_EMPTY));
++	return READ_ONCE(*p4dp);
 +}
 +
-+static inline void zpci_bus_put(struct zpci_bus *zbus)
- {
--	kref_put(&zbus->kref, zpci_bus_release);
-+	kref_put_mutex(&zbus->kref, zpci_bus_release, &zbus_list_lock);
++#define pgdp_get pgdp_get
++static inline pgd_t pgdp_get(pgd_t *pgdp)
++{
++	return READ_ONCE(*pgdp);
  }
  
- static struct zpci_bus *zpci_bus_get(int topo, bool topo_is_tid)
-@@ -257,7 +262,7 @@ static struct zpci_bus *zpci_bus_get(int topo, bool topo_is_tid)
- 		if (!zbus->multifunction)
- 			continue;
- 		if (topo_is_tid == zbus->topo_is_tid && topo == zbus->topo) {
--			kref_get(&zbus->kref);
-+			__zpci_bus_get(zbus);
- 			goto out_unlock;
+ static inline void pte_clear(struct mm_struct *mm, unsigned long addr, pte_t *ptep)
+@@ -1071,6 +1078,29 @@ static inline void pte_clear(struct mm_struct *mm, unsigned long addr, pte_t *pt
+ 	set_pte(ptep, __pte(_PAGE_INVALID));
+ }
+ 
++static inline void pmd_clear(pmd_t *pmdp)
++{
++	set_pmd(pmdp, __pmd(_SEGMENT_ENTRY_EMPTY));
++}
++
++static inline void pud_clear(pud_t *pud)
++{
++	if ((pud_val(pudp_get(pud)) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3)
++		set_pud(pud, __pud(_REGION3_ENTRY_EMPTY));
++}
++
++static inline void p4d_clear(p4d_t *p4d)
++{
++	if ((p4d_val(p4dp_get(p4d)) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R2)
++		set_p4d(p4d, __p4d(_REGION2_ENTRY_EMPTY));
++}
++
++static inline void pgd_clear(pgd_t *pgd)
++{
++	if ((pgd_val(pgdp_get(pgd)) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R1)
++		set_pgd(pgd, __pgd(_REGION1_ENTRY_EMPTY));
++}
++
+ /*
+  * The following pte modification functions only work if
+  * pte_present() is true. Undefined behaviour if not..
+@@ -1222,7 +1252,7 @@ pte_t ptep_xchg_lazy(struct mm_struct *, unsigned long, pte_t *, pte_t);
+ static inline int ptep_test_and_clear_young(struct vm_area_struct *vma,
+ 					    unsigned long addr, pte_t *ptep)
+ {
+-	pte_t pte = *ptep;
++	pte_t pte = ptep_get(ptep);
+ 
+ 	pte = ptep_xchg_direct(vma->vm_mm, addr, ptep, pte_mkold(pte));
+ 	return pte_young(pte);
+@@ -1281,7 +1311,7 @@ static inline pte_t ptep_get_and_clear_full(struct mm_struct *mm,
+ 	pte_t res;
+ 
+ 	if (full) {
+-		res = *ptep;
++		res = ptep_get(ptep);
+ 		set_pte(ptep, __pte(_PAGE_INVALID));
+ 	} else {
+ 		res = ptep_xchg_lazy(mm, addr, ptep, __pte(_PAGE_INVALID));
+@@ -1309,7 +1339,7 @@ static inline pte_t ptep_get_and_clear_full(struct mm_struct *mm,
+ static inline void ptep_set_wrprotect(struct mm_struct *mm,
+ 				      unsigned long addr, pte_t *ptep)
+ {
+-	pte_t pte = *ptep;
++	pte_t pte = ptep_get(ptep);
+ 
+ 	if (pte_write(pte))
+ 		ptep_xchg_lazy(mm, addr, ptep, pte_wrprotect(pte));
+@@ -1345,7 +1375,7 @@ static inline void flush_tlb_fix_spurious_fault(struct vm_area_struct *vma,
+ 	 * PTE does not have _PAGE_PROTECT set, to avoid unnecessary overhead.
+ 	 * A local RDP can be used to do the flush.
+ 	 */
+-	if (cpu_has_rdp() && !(pte_val(*ptep) & _PAGE_PROTECT))
++	if (cpu_has_rdp() && !(pte_val(ptep_get(ptep)) & _PAGE_PROTECT))
+ 		__ptep_rdp(address, ptep, 1);
+ }
+ #define flush_tlb_fix_spurious_fault flush_tlb_fix_spurious_fault
+diff --git a/arch/s390/mm/hugetlbpage.c b/arch/s390/mm/hugetlbpage.c
+index 72e8fa136af56..9461bef5ed0f4 100644
+--- a/arch/s390/mm/hugetlbpage.c
++++ b/arch/s390/mm/hugetlbpage.c
+@@ -167,7 +167,7 @@ void __set_huge_pte_at(struct mm_struct *mm, unsigned long addr,
+ 	rste = __pte_to_rste(pte);
+ 
+ 	/* Set correct table type for 2G hugepages */
+-	if ((pte_val(*ptep) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3) {
++	if ((pte_val(ptep_get(ptep)) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3) {
+ 		if (likely(pte_present(pte)))
+ 			rste |= _REGION3_ENTRY_LARGE;
+ 		rste |= _REGION_ENTRY_TYPE_R3;
+@@ -186,7 +186,7 @@ void set_huge_pte_at(struct mm_struct *mm, unsigned long addr,
+ 
+ pte_t huge_ptep_get(struct mm_struct *mm, unsigned long addr, pte_t *ptep)
+ {
+-	return __rste_to_pte(pte_val(*ptep));
++	return __rste_to_pte(pte_val(ptep_get(ptep)));
+ }
+ 
+ pte_t __huge_ptep_get_and_clear(struct mm_struct *mm,
+@@ -196,7 +196,7 @@ pte_t __huge_ptep_get_and_clear(struct mm_struct *mm,
+ 	pmd_t *pmdp = (pmd_t *) ptep;
+ 	pud_t *pudp = (pud_t *) ptep;
+ 
+-	if ((pte_val(*ptep) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3)
++	if ((pte_val(ptep_get(ptep)) & _REGION_ENTRY_TYPE_MASK) == _REGION_ENTRY_TYPE_R3)
+ 		pudp_xchg_direct(mm, addr, pudp, __pud(_REGION3_ENTRY_EMPTY));
+ 	else
+ 		pmdp_xchg_direct(mm, addr, pmdp, __pmd(_SEGMENT_ENTRY_EMPTY));
+@@ -234,13 +234,13 @@ pte_t *huge_pte_offset(struct mm_struct *mm,
+ 	pmd_t *pmdp = NULL;
+ 
+ 	pgdp = pgd_offset(mm, addr);
+-	if (pgd_present(*pgdp)) {
++	if (pgd_present(pgdp_get(pgdp))) {
+ 		p4dp = p4d_offset(pgdp, addr);
+-		if (p4d_present(*p4dp)) {
++		if (p4d_present(p4dp_get(p4dp))) {
+ 			pudp = pud_offset(p4dp, addr);
+ 			if (sz == PUD_SIZE)
+ 				return (pte_t *)pudp;
+-			if (pud_present(*pudp))
++			if (pud_present(pudp_get(pudp)))
+ 				pmdp = pmd_offset(pudp, addr);
  		}
  	}
-@@ -267,6 +272,44 @@ static struct zpci_bus *zpci_bus_get(int topo, bool topo_is_tid)
- 	return zbus;
- }
- 
-+/**
-+ * zpci_bus_get_next - get the next zbus object from given position in the list
-+ * @pos:	current position/cursor in the global zbus list
-+ *
-+ * Acquires and releases references as the cursor iterates (might also free/
-+ * release the cursor). Is tolerant of concurrent operations on the list.
-+ *
-+ * To begin the iteration, set *@pos to %NULL before calling the function.
-+ *
-+ * *@pos is set to %NULL in cases where either the list is empty, or *@pos is
-+ * the last element in the list.
-+ *
-+ * Context: Process context. May sleep.
-+ */
-+void zpci_bus_get_next(struct zpci_bus **pos)
-+{
-+	struct zpci_bus *curp = *pos, *next = NULL;
-+
-+	mutex_lock(&zbus_list_lock);
-+	if (curp)
-+		next = list_next_entry(curp, bus_next);
-+	else
-+		next = list_first_entry(&zbus_list, typeof(*curp), bus_next);
-+
-+	if (list_entry_is_head(next, &zbus_list, bus_next))
-+		next = NULL;
-+
-+	if (next)
-+		__zpci_bus_get(next);
-+
-+	*pos = next;
-+	mutex_unlock(&zbus_list_lock);
-+
-+	/* zpci_bus_put() might drop refcount to 0 and locks zbus_list_lock */
-+	if (curp)
-+		zpci_bus_put(curp);
-+}
-+
- static struct zpci_bus *zpci_bus_alloc(int topo, bool topo_is_tid)
+diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
+index 01b5191865de7..d552dcb47fc81 100644
+--- a/arch/s390/mm/pageattr.c
++++ b/arch/s390/mm/pageattr.c
+@@ -94,7 +94,7 @@ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
+ 		return 0;
+ 	ptep = pte_offset_kernel(pmdp, addr);
+ 	do {
+-		new = *ptep;
++		new = ptep_get(ptep);
+ 		if (pte_none(new))
+ 			return -EINVAL;
+ 		if (flags & SET_MEMORY_RO)
+@@ -123,15 +123,16 @@ static int split_pmd_page(pmd_t *pmdp, unsigned long addr)
  {
- 	struct zpci_bus *zbus;
-@@ -278,9 +321,6 @@ static struct zpci_bus *zpci_bus_alloc(int topo, bool topo_is_tid)
- 	zbus->topo = topo;
- 	zbus->topo_is_tid = topo_is_tid;
- 	INIT_LIST_HEAD(&zbus->bus_next);
--	mutex_lock(&zbus_list_lock);
--	list_add_tail(&zbus->bus_next, &zbus_list);
--	mutex_unlock(&zbus_list_lock);
+ 	unsigned long pte_addr, prot;
+ 	pte_t *pt_dir, *ptep;
+-	pmd_t new;
++	pmd_t new, pmd;
+ 	int i, ro, nx;
  
- 	kref_init(&zbus->kref);
- 	INIT_LIST_HEAD(&zbus->resources);
-@@ -290,6 +330,10 @@ static struct zpci_bus *zpci_bus_alloc(int topo, bool topo_is_tid)
- 	zbus->bus_resource.flags = IORESOURCE_BUS;
- 	pci_add_resource(&zbus->resources, &zbus->bus_resource);
+ 	pt_dir = vmem_pte_alloc();
+ 	if (!pt_dir)
+ 		return -ENOMEM;
+-	pte_addr = pmd_pfn(*pmdp) << PAGE_SHIFT;
+-	ro = !!(pmd_val(*pmdp) & _SEGMENT_ENTRY_PROTECT);
+-	nx = !!(pmd_val(*pmdp) & _SEGMENT_ENTRY_NOEXEC);
++	pmd = pmdp_get(pmdp);
++	pte_addr = pmd_pfn(pmd) << PAGE_SHIFT;
++	ro = !!(pmd_val(pmd) & _SEGMENT_ENTRY_PROTECT);
++	nx = !!(pmd_val(pmd) & _SEGMENT_ENTRY_NOEXEC);
+ 	prot = pgprot_val(ro ? PAGE_KERNEL_RO : PAGE_KERNEL);
+ 	if (!nx)
+ 		prot &= ~_PAGE_NOEXEC;
+@@ -151,7 +152,7 @@ static int split_pmd_page(pmd_t *pmdp, unsigned long addr)
+ static void modify_pmd_page(pmd_t *pmdp, unsigned long addr,
+ 			    unsigned long flags)
+ {
+-	pmd_t new = *pmdp;
++	pmd_t new = pmdp_get(pmdp);
  
-+	mutex_lock(&zbus_list_lock);
-+	list_add_tail(&zbus->bus_next, &zbus_list);
-+	mutex_unlock(&zbus_list_lock);
-+
- 	return zbus;
+ 	if (flags & SET_MEMORY_RO)
+ 		new = pmd_wrprotect(new);
+@@ -174,16 +175,17 @@ static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
+ 			  unsigned long flags)
+ {
+ 	unsigned long next;
++	pmd_t *pmdp, pmd;
+ 	int need_split;
+-	pmd_t *pmdp;
+ 	int rc = 0;
+ 
+ 	pmdp = pmd_offset(pudp, addr);
+ 	do {
+-		if (pmd_none(*pmdp))
++		pmd = pmdp_get(pmdp);
++		if (pmd_none(pmd))
+ 			return -EINVAL;
+ 		next = pmd_addr_end(addr, end);
+-		if (pmd_leaf(*pmdp)) {
++		if (pmd_leaf(pmd)) {
+ 			need_split  = !!(flags & SET_MEMORY_4K);
+ 			need_split |= !!(addr & ~PMD_MASK);
+ 			need_split |= !!(addr + PMD_SIZE > next);
+@@ -210,15 +212,16 @@ int split_pud_page(pud_t *pudp, unsigned long addr)
+ {
+ 	unsigned long pmd_addr, prot;
+ 	pmd_t *pm_dir, *pmdp;
+-	pud_t new;
++	pud_t new, pud;
+ 	int i, ro, nx;
+ 
+ 	pm_dir = vmem_crst_alloc(_SEGMENT_ENTRY_EMPTY);
+ 	if (!pm_dir)
+ 		return -ENOMEM;
+-	pmd_addr = pud_pfn(*pudp) << PAGE_SHIFT;
+-	ro = !!(pud_val(*pudp) & _REGION_ENTRY_PROTECT);
+-	nx = !!(pud_val(*pudp) & _REGION_ENTRY_NOEXEC);
++	pud = pudp_get(pudp);
++	pmd_addr = pud_pfn(pud) << PAGE_SHIFT;
++	ro = !!(pud_val(pud) & _REGION_ENTRY_PROTECT);
++	nx = !!(pud_val(pud) & _REGION_ENTRY_NOEXEC);
+ 	prot = pgprot_val(ro ? SEGMENT_KERNEL_RO : SEGMENT_KERNEL);
+ 	if (!nx)
+ 		prot &= ~_SEGMENT_ENTRY_NOEXEC;
+@@ -238,7 +241,7 @@ int split_pud_page(pud_t *pudp, unsigned long addr)
+ static void modify_pud_page(pud_t *pudp, unsigned long addr,
+ 			    unsigned long flags)
+ {
+-	pud_t new = *pudp;
++	pud_t new = pudp_get(pudp);
+ 
+ 	if (flags & SET_MEMORY_RO)
+ 		new = pud_wrprotect(new);
+@@ -261,16 +264,17 @@ static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
+ 			  unsigned long flags)
+ {
+ 	unsigned long next;
++	pud_t *pudp, pud;
+ 	int need_split;
+-	pud_t *pudp;
+ 	int rc = 0;
+ 
+ 	pudp = pud_offset(p4d, addr);
+ 	do {
+-		if (pud_none(*pudp))
++		pud = pudp_get(pudp);
++		if (pud_none(pud))
+ 			return -EINVAL;
+ 		next = pud_addr_end(addr, end);
+-		if (pud_leaf(*pudp)) {
++		if (pud_leaf(pud)) {
+ 			need_split  = !!(flags & SET_MEMORY_4K);
+ 			need_split |= !!(addr & ~PUD_MASK);
+ 			need_split |= !!(addr + PUD_SIZE > next);
+@@ -300,7 +304,7 @@ static int walk_p4d_level(pgd_t *pgd, unsigned long addr, unsigned long end,
+ 
+ 	p4dp = p4d_offset(pgd, addr);
+ 	do {
+-		if (p4d_none(*p4dp))
++		if (p4d_none(p4dp_get(p4dp)))
+ 			return -EINVAL;
+ 		next = p4d_addr_end(addr, end);
+ 		rc = walk_pud_level(p4dp, addr, next, flags);
+@@ -322,7 +326,7 @@ static int change_page_attr(unsigned long addr, unsigned long end,
+ 
+ 	pgdp = pgd_offset_k(addr);
+ 	do {
+-		if (pgd_none(*pgdp))
++		if (pgd_none(pgdp_get(pgdp)))
+ 			break;
+ 		next = pgd_addr_end(addr, end);
+ 		rc = walk_p4d_level(pgdp, addr, next, flags);
+@@ -460,7 +464,8 @@ void __kernel_map_pages(struct page *page, int numpages, int enable)
+ 		nr = min(numpages - i, nr);
+ 		if (enable) {
+ 			for (j = 0; j < nr; j++) {
+-				pte = clear_pte_bit(*ptep, __pgprot(_PAGE_INVALID));
++				pte = ptep_get(ptep);
++				pte = clear_pte_bit(pte, __pgprot(_PAGE_INVALID));
+ 				set_pte(ptep, pte);
+ 				address += PAGE_SIZE;
+ 				ptep++;
+diff --git a/arch/s390/mm/vmem.c b/arch/s390/mm/vmem.c
+index 8011eea103ea5..e78067247146a 100644
+--- a/arch/s390/mm/vmem.c
++++ b/arch/s390/mm/vmem.c
+@@ -168,18 +168,19 @@ static int __ref modify_pte_table(pmd_t *pmd, unsigned long addr,
+ {
+ 	unsigned long prot, pages = 0;
+ 	int ret = -ENOMEM;
+-	pte_t *pte;
++	pte_t *pte, entry;
+ 
+ 	prot = pgprot_val(PAGE_KERNEL);
+ 	pte = pte_offset_kernel(pmd, addr);
+ 	for (; addr < end; addr += PAGE_SIZE, pte++) {
++		entry = ptep_get(pte);
+ 		if (!add) {
+-			if (pte_none(*pte))
++			if (pte_none(entry))
+ 				continue;
+ 			if (!direct)
+-				vmem_free_pages((unsigned long)pfn_to_virt(pte_pfn(*pte)), get_order(PAGE_SIZE), altmap);
++				vmem_free_pages((unsigned long)pfn_to_virt(pte_pfn(entry)), get_order(PAGE_SIZE), altmap);
+ 			pte_clear(&init_mm, addr, pte);
+-		} else if (pte_none(*pte)) {
++		} else if (pte_none(entry)) {
+ 			if (!direct) {
+ 				void *new_page = vmemmap_alloc_block_buf(PAGE_SIZE, NUMA_NO_NODE, altmap);
+ 
+@@ -209,10 +210,10 @@ static void try_free_pte_table(pmd_t *pmd, unsigned long start)
+ 	/* We can safely assume this is fully in 1:1 mapping & vmemmap area */
+ 	pte = pte_offset_kernel(pmd, start);
+ 	for (i = 0; i < PTRS_PER_PTE; i++, pte++) {
+-		if (!pte_none(*pte))
++		if (!pte_none(ptep_get(pte)))
+ 			return;
+ 	}
+-	vmem_pte_free((unsigned long *) pmd_deref(*pmd));
++	vmem_pte_free((unsigned long *)pmd_deref(pmdp_get(pmd)));
+ 	pmd_clear(pmd);
  }
  
-diff --git a/arch/s390/pci/pci_bus.h b/arch/s390/pci/pci_bus.h
-index ae3d7a9159bde..e440742e3145f 100644
---- a/arch/s390/pci/pci_bus.h
-+++ b/arch/s390/pci/pci_bus.h
-@@ -15,7 +15,20 @@ int zpci_bus_device_register(struct zpci_dev *zdev, struct pci_ops *ops);
- void zpci_bus_device_unregister(struct zpci_dev *zdev);
+@@ -223,6 +224,7 @@ static int __ref modify_pmd_table(pud_t *pud, unsigned long addr,
+ {
+ 	unsigned long next, prot, pages = 0;
+ 	int ret = -ENOMEM;
++	pmd_t entry;
+ 	pmd_t *pmd;
+ 	pte_t *pte;
  
- int zpci_bus_scan_bus(struct zpci_bus *zbus);
--void zpci_bus_scan_busses(void);
-+void zpci_bus_get_next(struct zpci_bus **pos);
-+
-+/**
-+ * zpci_bus_for_each - iterate over all the registered zbus objects
-+ * @pos:	a struct zpci_bus * as cursor
-+ *
-+ * Acquires and releases references as the cursor iterates over the registered
-+ * objects. Is tolerant against concurrent removals of objects.
-+ *
-+ * Context: Process context. May sleep.
-+ */
-+#define zpci_bus_for_each(pos)					     \
-+	for ((pos) = NULL, zpci_bus_get_next(&(pos)); (pos) != NULL; \
-+	     zpci_bus_get_next(&(pos)))
+@@ -230,23 +232,24 @@ static int __ref modify_pmd_table(pud_t *pud, unsigned long addr,
+ 	pmd = pmd_offset(pud, addr);
+ 	for (; addr < end; addr = next, pmd++) {
+ 		next = pmd_addr_end(addr, end);
++		entry = pmdp_get(pmd);
+ 		if (!add) {
+-			if (pmd_none(*pmd))
++			if (pmd_none(entry))
+ 				continue;
+-			if (pmd_leaf(*pmd)) {
++			if (pmd_leaf(entry)) {
+ 				if (IS_ALIGNED(addr, PMD_SIZE) &&
+ 				    IS_ALIGNED(next, PMD_SIZE)) {
+ 					if (!direct)
+-						vmem_free_pages(pmd_deref(*pmd), get_order(PMD_SIZE), altmap);
++						vmem_free_pages(pmd_deref(entry), get_order(PMD_SIZE), altmap);
+ 					pmd_clear(pmd);
+ 					pages++;
+ 				} else if (!direct && vmemmap_unuse_sub_pmd(addr, next)) {
+-					vmem_free_pages(pmd_deref(*pmd), get_order(PMD_SIZE), altmap);
++					vmem_free_pages(pmd_deref(entry), get_order(PMD_SIZE), altmap);
+ 					pmd_clear(pmd);
+ 				}
+ 				continue;
+ 			}
+-		} else if (pmd_none(*pmd)) {
++		} else if (pmd_none(entry)) {
+ 			if (IS_ALIGNED(addr, PMD_SIZE) &&
+ 			    IS_ALIGNED(next, PMD_SIZE) &&
+ 			    cpu_has_edat1() && direct &&
+@@ -278,7 +281,7 @@ static int __ref modify_pmd_table(pud_t *pud, unsigned long addr,
+ 			if (!pte)
+ 				goto out;
+ 			pmd_populate(&init_mm, pmd, pte);
+-		} else if (pmd_leaf(*pmd)) {
++		} else if (pmd_leaf(entry)) {
+ 			if (!direct)
+ 				vmemmap_use_sub_pmd(addr, next);
+ 			continue;
+@@ -303,9 +306,9 @@ static void try_free_pmd_table(pud_t *pud, unsigned long start)
  
- int zpci_bus_scan_device(struct zpci_dev *zdev);
- void zpci_bus_remove_device(struct zpci_dev *zdev, bool set_error);
+ 	pmd = pmd_offset(pud, start);
+ 	for (i = 0; i < PTRS_PER_PMD; i++, pmd++)
+-		if (!pmd_none(*pmd))
++		if (!pmd_none(pmdp_get(pmd)))
+ 			return;
+-	vmem_free_pages(pud_deref(*pud), CRST_ALLOC_ORDER, NULL);
++	vmem_free_pages(pud_deref(pudp_get(pud)), CRST_ALLOC_ORDER, NULL);
+ 	pud_clear(pud);
+ }
+ 
+@@ -314,21 +317,22 @@ static int modify_pud_table(p4d_t *p4d, unsigned long addr, unsigned long end,
+ {
+ 	unsigned long next, prot, pages = 0;
+ 	int ret = -ENOMEM;
+-	pud_t *pud;
++	pud_t *pud, entry;
+ 	pmd_t *pmd;
+ 
+ 	prot = pgprot_val(REGION3_KERNEL);
+ 	pud = pud_offset(p4d, addr);
+ 	for (; addr < end; addr = next, pud++) {
+ 		next = pud_addr_end(addr, end);
++		entry = pudp_get(pud);
+ 		if (!add) {
+-			if (pud_none(*pud))
++			if (pud_none(entry))
+ 				continue;
+-			if (pud_leaf(*pud)) {
++			if (pud_leaf(entry)) {
+ 				if (IS_ALIGNED(addr, PUD_SIZE) &&
+ 				    IS_ALIGNED(next, PUD_SIZE)) {
+ 					if (!direct)
+-						vmem_free_pages(pud_deref(*pud), get_order(PUD_SIZE), altmap);
++						vmem_free_pages(pud_deref(entry), get_order(PUD_SIZE), altmap);
+ 					pud_clear(pud);
+ 					pages++;
+ 					continue;
+@@ -336,7 +340,7 @@ static int modify_pud_table(p4d_t *p4d, unsigned long addr, unsigned long end,
+ 					split_pud_page(pud, addr & PUD_MASK);
+ 				}
+ 			}
+-		} else if (pud_none(*pud)) {
++		} else if (pud_none(entry)) {
+ 			if (IS_ALIGNED(addr, PUD_SIZE) &&
+ 			    IS_ALIGNED(next, PUD_SIZE) &&
+ 			    cpu_has_edat2() && direct &&
+@@ -349,7 +353,7 @@ static int modify_pud_table(p4d_t *p4d, unsigned long addr, unsigned long end,
+ 			if (!pmd)
+ 				goto out;
+ 			pud_populate(&init_mm, pud, pmd);
+-		} else if (pud_leaf(*pud)) {
++		} else if (pud_leaf(entry)) {
+ 			continue;
+ 		}
+ 		ret = modify_pmd_table(pud, addr, next, add, direct, altmap);
+@@ -372,10 +376,10 @@ static void try_free_pud_table(p4d_t *p4d, unsigned long start)
+ 
+ 	pud = pud_offset(p4d, start);
+ 	for (i = 0; i < PTRS_PER_PUD; i++, pud++) {
+-		if (!pud_none(*pud))
++		if (!pud_none(pudp_get(pud)))
+ 			return;
+ 	}
+-	vmem_free_pages(p4d_deref(*p4d), CRST_ALLOC_ORDER, NULL);
++	vmem_free_pages(p4d_deref(p4dp_get(p4d)), CRST_ALLOC_ORDER, NULL);
+ 	p4d_clear(p4d);
+ }
+ 
+@@ -384,16 +388,17 @@ static int modify_p4d_table(pgd_t *pgd, unsigned long addr, unsigned long end,
+ {
+ 	unsigned long next;
+ 	int ret = -ENOMEM;
+-	p4d_t *p4d;
++	p4d_t *p4d, entry;
+ 	pud_t *pud;
+ 
+ 	p4d = p4d_offset(pgd, addr);
+ 	for (; addr < end; addr = next, p4d++) {
+ 		next = p4d_addr_end(addr, end);
++		entry = p4dp_get(p4d);
+ 		if (!add) {
+-			if (p4d_none(*p4d))
++			if (p4d_none(entry))
+ 				continue;
+-		} else if (p4d_none(*p4d)) {
++		} else if (p4d_none(entry)) {
+ 			pud = vmem_crst_alloc(_REGION3_ENTRY_EMPTY);
+ 			if (!pud)
+ 				goto out;
+@@ -417,10 +422,10 @@ static void try_free_p4d_table(pgd_t *pgd, unsigned long start)
+ 
+ 	p4d = p4d_offset(pgd, start);
+ 	for (i = 0; i < PTRS_PER_P4D; i++, p4d++) {
+-		if (!p4d_none(*p4d))
++		if (!p4d_none(p4dp_get(p4d)))
+ 			return;
+ 	}
+-	vmem_free_pages(pgd_deref(*pgd), CRST_ALLOC_ORDER, NULL);
++	vmem_free_pages(pgd_deref(pgdp_get(pgd)), CRST_ALLOC_ORDER, NULL);
+ 	pgd_clear(pgd);
+ }
+ 
+@@ -429,7 +434,7 @@ static int modify_pagetable(unsigned long start, unsigned long end, bool add,
+ {
+ 	unsigned long addr, next;
+ 	int ret = -ENOMEM;
+-	pgd_t *pgd;
++	pgd_t *pgd, entry;
+ 	p4d_t *p4d;
+ 
+ 	if (WARN_ON_ONCE(!PAGE_ALIGNED(start | end)))
+@@ -440,11 +445,12 @@ static int modify_pagetable(unsigned long start, unsigned long end, bool add,
+ 	for (addr = start; addr < end; addr = next) {
+ 		next = pgd_addr_end(addr, end);
+ 		pgd = pgd_offset_k(addr);
++		entry = pgdp_get(pgd);
+ 
+ 		if (!add) {
+-			if (pgd_none(*pgd))
++			if (pgd_none(entry))
+ 				continue;
+-		} else if (pgd_none(*pgd)) {
++		} else if (pgd_none(entry)) {
+ 			p4d = vmem_crst_alloc(_REGION2_ENTRY_EMPTY);
+ 			if (!p4d)
+ 				goto out;
+@@ -566,6 +572,8 @@ int vmem_add_mapping(unsigned long start, unsigned long size)
+ pte_t *vmem_get_alloc_pte(unsigned long addr, bool alloc)
+ {
+ 	pte_t *ptep = NULL;
++	pud_t pud_entry;
++	pmd_t pmd_entry;
+ 	pgd_t *pgd;
+ 	p4d_t *p4d;
+ 	pud_t *pud;
+@@ -573,7 +581,7 @@ pte_t *vmem_get_alloc_pte(unsigned long addr, bool alloc)
+ 	pte_t *pte;
+ 
+ 	pgd = pgd_offset_k(addr);
+-	if (pgd_none(*pgd)) {
++	if (pgd_none(pgdp_get(pgd))) {
+ 		if (!alloc)
+ 			goto out;
+ 		p4d = vmem_crst_alloc(_REGION2_ENTRY_EMPTY);
+@@ -582,7 +590,7 @@ pte_t *vmem_get_alloc_pte(unsigned long addr, bool alloc)
+ 		pgd_populate(&init_mm, pgd, p4d);
+ 	}
+ 	p4d = p4d_offset(pgd, addr);
+-	if (p4d_none(*p4d)) {
++	if (p4d_none(p4dp_get(p4d))) {
+ 		if (!alloc)
+ 			goto out;
+ 		pud = vmem_crst_alloc(_REGION3_ENTRY_EMPTY);
+@@ -591,25 +599,27 @@ pte_t *vmem_get_alloc_pte(unsigned long addr, bool alloc)
+ 		p4d_populate(&init_mm, p4d, pud);
+ 	}
+ 	pud = pud_offset(p4d, addr);
+-	if (pud_none(*pud)) {
++	pud_entry = pudp_get(pud);
++	if (pud_none(pud_entry)) {
+ 		if (!alloc)
+ 			goto out;
+ 		pmd = vmem_crst_alloc(_SEGMENT_ENTRY_EMPTY);
+ 		if (!pmd)
+ 			goto out;
+ 		pud_populate(&init_mm, pud, pmd);
+-	} else if (WARN_ON_ONCE(pud_leaf(*pud))) {
++	} else if (WARN_ON_ONCE(pud_leaf(pud_entry))) {
+ 		goto out;
+ 	}
+ 	pmd = pmd_offset(pud, addr);
+-	if (pmd_none(*pmd)) {
++	pmd_entry = pmdp_get(pmd);
++	if (pmd_none(pmd_entry)) {
+ 		if (!alloc)
+ 			goto out;
+ 		pte = vmem_pte_alloc();
+ 		if (!pte)
+ 			goto out;
+ 		pmd_populate(&init_mm, pmd, pte);
+-	} else if (WARN_ON_ONCE(pmd_leaf(*pmd))) {
++	} else if (WARN_ON_ONCE(pmd_leaf(pmd_entry))) {
+ 		goto out;
+ 	}
+ 	ptep = pte_offset_kernel(pmd, addr);
 -- 
 2.53.0
 
