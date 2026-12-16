@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440310;
-	b=Ma6c7+cdckwbrJ25zs1IniWV91DPiYpJ3HRrwxjwDiTaGgO9DU3Vkz9XuAl93m8zkKJT
-	 u8dlivizMjeAVjIj26iLv7PHCF2iTdxXvv2T9nMqeK0KH+pA68R1/SJLP/9Hr71frHKyw
-	 YoiIGZCUeKBy7emc2x0NCUeVUctJkGkb6qqZ0ojABBCilDzQeiw7GV8xswI/ksC+cMBcU
-	 Ox48POh6LRtywMehnlGWVfOPH25CMMgBytO0GrD9n6ZYOHc/80NPJDatTeOlA/Hs0M1+U
-	 xVi0pLdr/dPUjJli5qbigegXZMhf1yau7kEEaR8/hJbqYhQCLW275izX5C/vyMMDLig==
+	t=1797440313;
+	b=c3Wgv78UZPP4lnq5rGF+SQnVCI1BHdbwoD4+HWIUkKudF6DA8GwF3eF84yQj+Czj8Dhp
+	 WkB4QAqym4JsUxwDINYoWpNP+9XBjIYXB6CJNZvYZCAdDPaqRlUYPj85f8zuJAEr2KMz2
+	 E+e2TAuV/uLpW7Ha7Wlab4TeTQb6oC3NbCQVco8Rl6LS7ZjAuBMvX1YhAdgebMWimdyx2
+	 sdgnOTfyfSzCxPWhyYDi015hPL1Rad35cZIRdP0hyghsFz2Ht6HvQywo8z0u6QptqQ53b
+	 UtoRdnt7wwG4uazoPk5geAD/RwqnUTM1GQyhy1XAHGyyBMGcjjg5h3ZCQAn2lvj7M5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440310;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440313;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xQVzg7wheb5XPMdiu1823rLbeC7htHILjmhBg1s0ypo=;
-	b=JohH4bScdQQJ49kN+BN3wZHUBYgoUgTTpnXb9QJAFBK4xmIKZLvTJjNdvfCW7DL6tDk9
-	 ziSAPwEg0GCu29lY40wCQp6+ekf92VfwN+BUu9r99myy1SiMMYwE87x3C6sTVIKsdKXu3
-	 dR/QHFi3U3Je0ErWkJwap8fmiVaSvQ6tx5QqV4qGp6hLxlWdeGQJdVk+7SZS85iDfxt1+
-	 S2gin9udLwmedlMtp5euzESR5tqqpkOzk3uZbDXty3Hu3gL65mFA6hLeXZ64H2De3C94x
-	 o5zVRKNP93Sr3n1R3hl8BA21roFleYmav2xufqP45fKvufjjurcX+GrGt4o3iFap1Jg==
+	bh=42oNKorcFKNVvPC2YKDqXTUU70DZ+v+QSGGepnGc0nc=;
+	b=sVfEYGJKM/0149UlVMq7RH2OkXloL92C7MIUg8kE5OrClDcLXZOv6tVqEvXkAP6HC7Zc
+	 vx4wXyHRFj2aLdzu9qJtmMjmtHCbdqMMHiIToiEHY5K92Op/L87OsRE2YFjcnWdH74jE+
+	 k4xPXWs/2gOgOOZGRbsJ+cdroaXZTUrP6AGniHJT74HxtldkAiMWSNL88GF2gWq6xjs+h
+	 d2MuLOnSQsXX9mY80p0z93qpNvVSuZJBHJ3svaOkTZxD4T6uzDSYwLPwK7WL8zcEvtOua
+	 OXUTDj3lK5tvZ++KBvUEiJVJUHHObm3UxRmKKrLVAJ0edE13zMV+yMvQjpcF8SeJ6ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=plf6d9sU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQuYkcO5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85BD606A31D;
-	Wed, 16 Dec 2026 16:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E5C606A321;
+	Wed, 16 Dec 2026 16:58:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=plf6d9sU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8461F00936;
-	Wed, 16 Dec 2026 16:58:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQuYkcO5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBFB1F01565;
+	Wed, 16 Dec 2026 16:58:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440310;
-	bh=xQVzg7wheb5XPMdiu1823rLbeC7htHILjmhBg1s0ypo=;
+	s=korg; t=1797440313;
+	bh=42oNKorcFKNVvPC2YKDqXTUU70DZ+v+QSGGepnGc0nc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=plf6d9sU2ndcuPekJs++e/nK2EBn+iZtm2tba6GRPzgbJQcIZveckU5XPR94hbf/U
-	 QTfduBUMjSrzZgpxXNdGO8zk3vxhna5O8ly8a1JuwMiiLpCnZvwgaYbz6qKAMbtF/e
-	 ypGHaeGTFUBKBXPCcPtvEkHFoTlQ+MF9ZchzJsWg=
+	b=yQuYkcO5uvTkyqM94TKNv/XBN6xuHq1sk12q07DOj/7V9TNadeZCYbAhiHizvEodS
+	 ejj/1GyrT2qVJ5XiqYhRm3sc9JbLg1kmYZvvE6meidBPc4LbWZCCU8RzePquAEwRcV
+	 o1SeNX0KaKXtTjskHGAI/C+17BzVGerM1dJDko/I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Hannes Reinecke <hare@kernel.org>,
+	Lin Tzu Yang <rongh7426@gmail.com>,
 	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 024/747] nvmet-fc: skip hostport handling when the LLDD provides no hosthandle
-Date: Wed, 16 Dec 2026 15:41:34 +0100
-Message-ID: <20261216145306.209372350@linuxfoundation.org>
+Subject: [PATCH 6.12 025/747] nvmet: fix one-byte overflow in configfs string show callbacks
+Date: Wed, 16 Dec 2026 15:41:35 +0100
+Message-ID: <20261216145306.234397098@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,76 +68,78 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+From: Lin Tzu Yang <rongh7426@gmail.com>
 
-[ Upstream commit e1aad0f1130a4057dff78f392f31d934c8b3bbad ]
+[ Upstream commit da4d3b7a809a62d230d05aea80272f7682e890e2 ]
 
-nvmet_fc_alloc_hostport() returns NULL when the LLDD does not implement
-the hosthandle abstraction, but the association lifetime code assumes
-an association always has a hostport:
+The show callbacks for the namespace attribute device_path and the
+host attributes dhchap_key and dhchap_ctrl_key print the stored string
+with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+store, and the store side keeps them all, so with a 4095-byte value the
+show writes the string, the newline and the terminating NUL, one byte
+past the PAGE_SIZE buffer.
 
-  - nvmet_fc_xmt_disconnect_assoc() reads assoc->hostport->invalid
-  - nvmet_fc_target_assoc_free() drops the hostport reference
-    unconditionally
-  - nvmet_fc_invalidate_host() compares assoc->hostport->hosthandle
-    while scanning the association list
+KASAN in a QEMU arm64 guest, after writing 4095 bytes to
+namespaces/1/device_path and reading it back:
 
-The first and the third dereference were introduced by removing the
-NULL checks on the assumption that an association always has a
-hostport, and the second by inlining nvmet_fc_free_hostport(), which
-dropped the pointer check of the inlined helper.  A Create Association
-failure on such a transport then crashes the target.
+  BUG: KASAN: slab-out-of-bounds in vsnprintf+0xdd8/0xdfc
+  Write of size 1 at addr ffff0000127cf000 by task cat/4329
+   vsnprintf+0xdd8/0xdfc
+   sprintf+0xb0/0xec
+   nvmet_ns_device_path_show+0x44/0x68
+   configfs_read_iter+0x284/0x46c
+  The buggy address is located 0 bytes to the right of
+   allocated 4096-byte region
 
-Restore the checks: skip the Disconnect Association exchange, skip the
-hostport reference drop (there is no reference to balance, the
-association never took one), and skip hosthandle matching in the
-invalidation scan.
+dhchap_key and dhchap_ctrl_key with "DHHC-1:00:" followed by 4085
+bytes give the same report.
 
-Fixes: 50b474e1faff5 ("nvmet-fc: remove null hostport pointer check")
-Fixes: 88517565b5929 ("nvmet-fc: inline nvmet_fc_free_hostport")
+Use scnprintf() with PAGE_SIZE, as the passthru device_path show
+already does. A value that does not fit loses its trailing newline
+instead of overflowing the buffer.
+
+Fixes: a07b4970f464 ("nvmet: add a generic NVMe target")
+Fixes: db1312dd9548 ("nvmet: implement basic In-Band Authentication")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Signed-off-by: Lin Tzu Yang <rongh7426@gmail.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/target/fc.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/nvme/target/configfs.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvme/target/fc.c b/drivers/nvme/target/fc.c
-index 02d11097decce..77b639fd7e591 100644
---- a/drivers/nvme/target/fc.c
-+++ b/drivers/nvme/target/fc.c
-@@ -483,6 +483,8 @@ nvmet_fc_xmt_disconnect_assoc(struct nvmet_fc_tgt_assoc *assoc)
- 	 * message is normal. Otherwise, send unless the hostport has
- 	 * already been invalidated by the lldd.
- 	 */
-+	if (!assoc->hostport)
-+		return;
- 	if (!tgtport->ops->ls_req || assoc->hostport->invalid)
- 		return;
+diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
+index ae9bf00af535a..e45c33354b121 100644
+--- a/drivers/nvme/target/configfs.c
++++ b/drivers/nvme/target/configfs.c
+@@ -503,7 +503,8 @@ CONFIGFS_ATTR(nvmet_, addr_tsas);
+  */
+ static ssize_t nvmet_ns_device_path_show(struct config_item *item, char *page)
+ {
+-	return sprintf(page, "%s\n", to_nvmet_ns(item)->device_path);
++	return scnprintf(page, PAGE_SIZE, "%s\n",
++			 to_nvmet_ns(item)->device_path);
+ }
  
-@@ -1191,7 +1193,8 @@ nvmet_fc_target_assoc_free(struct kref *ref)
- 	/* Send Disconnect now that all i/o has completed */
- 	nvmet_fc_xmt_disconnect_assoc(assoc);
- 
--	nvmet_fc_hostport_put(assoc->hostport);
-+	if (assoc->hostport)
-+		nvmet_fc_hostport_put(assoc->hostport);
- 	spin_lock_irqsave(&tgtport->lock, flags);
- 	oldls = assoc->rcv_disconn;
- 	spin_unlock_irqrestore(&tgtport->lock, flags);
-@@ -1533,7 +1536,8 @@ nvmet_fc_invalidate_host(struct nvmet_fc_target_port *target_port,
- 	spin_lock_irqsave(&tgtport->lock, flags);
- 	list_for_each_entry_safe(assoc, next,
- 				&tgtport->assoc_list, a_list) {
--		if (assoc->hostport->hosthandle != hosthandle)
-+		if (!assoc->hostport ||
-+		    assoc->hostport->hosthandle != hosthandle)
- 			continue;
- 		if (!nvmet_fc_tgt_a_get(assoc))
- 			continue;
+ static ssize_t nvmet_ns_device_path_store(struct config_item *item,
+@@ -2127,7 +2128,7 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
+@@ -2160,7 +2161,7 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
+ 	if (!dhchap_secret)
+ 		ret = sprintf(page, "\n");
+ 	else
+-		ret = sprintf(page, "%s\n", dhchap_secret);
++		ret = scnprintf(page, PAGE_SIZE, "%s\n", dhchap_secret);
+ 	up_read(&nvmet_config_sem);
+ 	return ret;
+ }
 -- 
 2.53.0
 
