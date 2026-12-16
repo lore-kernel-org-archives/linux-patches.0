@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440502;
-	b=TswCLTMA9VHOH77D1/WJwVPCTVkwTwBkqpOHs8duxCwzYWROgDu7dyfXPrsU7dEN5AX2
-	 QmXaTlInz8lLIz1mFmrTEBasfZkKuR/zsBrd8kI8QzRb4yorVgEs4u8+S7m5HnYeHuBZ2
-	 4W/TW6EM4e/EOZ1NpebDyi7pPJjFRRTJHUh0AW0uV+E3S8mmMVOZnHrThxwasO2GzOpUq
-	 8UYixIP50v67cu98l5rzmTIg7ofuL0H/zsKszzm7ZdK+/+uVRKpp0YgDam/kit5Nj6k5y
-	 fTMM//fSliYo2OGWFXHNcbUOPyqWS2nKFUpJcaI+r9yP59of58p0gq1snHFYNudijrg==
+	t=1797440505;
+	b=Xav59gFq1PVkcJbMuIPF2wck6+Rdn4eNkygzMGk2c/AXO4Ko1ysjXeddX190VYr4CCRl
+	 BPFgNswl/SKv8rqnWwfnMETmMUXYrXvTviG2OTALhvGcD6ZQ7uD0Lm/Pnec6u7lpWX8Wo
+	 zZlTcvC8gt0KKGvgjP63RB30DsQ9+J/Pzi7KQ/5b/zGHy/kUmDFyPREAUgFDVzElZxBcO
+	 /zuaL98mTYhBDOLOvXPYhR5yqJROvxYohUqErcUi2bjoid/q+qjMthtqeVYX54zo9r42Z
+	 sUYuK4FQJWB/egVDnJAf1hrrytLstZFJ+Z93o8n3yvO5ToDO32+lO9zCqrO+BMYL4Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=mS6QLZ2QShF6hxo4ahrd2wD8iMwV3RXjq9U5lUQw0Cs=;
-	b=NjuERJLlNjemOS8izMXNGlaeRlBBCG99srkFj43k2ptb1D6B0pLpCITOh7j7TEyNT3nq
-	 6ZDh2XhNTRqbUYe/NBOShIxUMIVkWutGv68ObRSqOFdoBYyUx1HGSIgcIgqMB4KA7h7ZU
-	 W81SXV24Fq6BGncT02RU3aARQ7RKjY2bIiuK1sBcPFQRO8SUKDRiwcDr/0K4X8YBIFMSz
-	 8++Y+Fy1E9/bvMH7ldUoabRTCEFl5EjZJI+mM6KTyXtMHF3Ci/ffUhafbNj96UjH2kmQG
-	 la7RqFvwINLufGhNPG0+/T5MQoyKLAVHDgiX1qJBCVWRZPbbpiy90LyP658g7GpcljQ==
+	bh=l2ynnoRUYZgJ9LLzwC4zSPE2vRVosecDx8i6d60kZ/M=;
+	b=oZyYeG9gJm8KfTLJhMy7h8nmpaIiPNkmxtUYy2gbxB5NjfLfSzRpW6lnSNNXl0vJ12LH
+	 FqsHQJ7gMMqWgPmwbOeSlIL8G49fsc1wB3Uodo+8k8N4u4RnT4OLdXOQvJTBdeQP+7PkX
+	 mV353YFOGdxSIA8ovfgbejrajDmxbaB0cm1l8/HlEJbzlRmbiP9OTWuDr2mAwfGLi3YrM
+	 SFqwDXyHF3rB23JZo30dqt6mpnRp4kym0rfpHKckMKVLKs0rjuaNpM6roSRrS/IUh0e/c
+	 n6fmXEvFkpiV1n0zas+v6BnO6V3gvy5gAxn3S4v7gRGL68Piqt57bNtEvFn2RZdOMWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEr+cZmY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VgTOgzip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52D78606A338;
-	Wed, 16 Dec 2026 17:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B649606A32C;
+	Wed, 16 Dec 2026 17:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEr+cZmY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EDFA1F01570;
-	Wed, 16 Dec 2026 17:01:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VgTOgzip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484581F01565;
+	Wed, 16 Dec 2026 17:01:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440501;
-	bh=mS6QLZ2QShF6hxo4ahrd2wD8iMwV3RXjq9U5lUQw0Cs=;
+	s=korg; t=1797440504;
+	bh=l2ynnoRUYZgJ9LLzwC4zSPE2vRVosecDx8i6d60kZ/M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YEr+cZmYZJcGcs/+bM+UN6IFholdhbq8DuXmiX5wYiflcsGk8nE2svgZxfiy9EFVk
-	 0WuUpJGGOL19L1GUqndBENphM5XdO2QxFY7b+dezr4b5zS1VIQ66rDleU/Os5sM4tS
-	 Inp+DkUXrQM2B9IPjRbtIddcsZI9yYVjAq7e7DSM=
+	b=VgTOgzipPpuBTMn9JjiZ9K9uxNT+GhDwz+W4twJL/k+Ko2tBmvQWvWIoSg0a5ILsa
+	 UXjaNL59uneQCvleCAzbTQlHERhS8JJZCTxZOsw8CjEVVSIkQ46zndH1vafnwxzo9G
+	 ArDuR4YV6Bu3moCG170ntb1/1rI9CWY5YHueBF4o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Lutz <kpanic@ff3l.net>,
-	Sven Eckelmann <sven@narfation.org>,
+	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
+	Sumit Garg <sumit.garg@oss.qualcomm.com>,
+	Jens Wiklander <jens.wiklander@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 090/747] batman-adv: clear skbuff timestamp on send
-Date: Wed, 16 Dec 2026 15:42:40 +0100
-Message-ID: <20261216145308.107382907@linuxfoundation.org>
+Subject: [PATCH 6.12 091/747] tee: optee: allocate a bitmap for all valid notification keys
+Date: Wed, 16 Dec 2026 15:42:41 +0100
+Message-ID: <20261216145308.133194594@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,40 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sven Eckelmann <sven@narfation.org>
+From: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
 
-[ Upstream commit 29430956eb5720ab86a57cd1b6118eaa795bfdd5 ]
+[ Upstream commit a06ba9d002b09160f99b19996ea244726765811a ]
 
-When a packet is forwarded, it can contain a tstamp in CLOCK_REALTIME. But
-fq's scheduler expects a the CLOCK_MONOTONIC timestamp. If the timestamp
-wasn't reset, it will simply drop the packet (horizon_drops).
+Notification keys are checked against an inclusive maximum, but
+optee_notif_init() passes that maximum to bitmap_zalloc() as the number of
+bits. The bitmap is therefore one bit short. When the maximum key is a
+multiple of BITS_PER_LONG, accessing that key reads or writes beyond the
+allocated bitmap. Word rounding masks the problem.
 
-commit 8203e2d844d3 ("net: clear skb->tstamp in forwarding paths") already
-fixed this problem for the IPv(4|6) code base. A similar approach is taken
-here with the more skb_clear_tstamp() helper function.
+Allocate max_key + 1 bits so that the highest valid key has storage.
 
-Fixes: fb420d5d91c1 ("tcp/fq: move back to CLOCK_MONOTONIC")
-Reported-by: David Lutz <kpanic@ff3l.net>
-Closes: https://www.open-mesh.org/issues/489
-Tested-by: David Lutz <kpanic@ff3l.net>
-Signed-off-by: Sven Eckelmann <sven@narfation.org>
+Fixes: 787c80cc7b22 ("optee: separate notification functions")
+Signed-off-by: Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Signed-off-by: Jens Wiklander <jens.wiklander@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/batman-adv/send.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/tee/optee/notif.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/batman-adv/send.c b/net/batman-adv/send.c
-index 0379b126865d7..5c03f37ba958e 100644
---- a/net/batman-adv/send.c
-+++ b/net/batman-adv/send.c
-@@ -97,6 +97,7 @@ int batadv_send_skb_packet(struct sk_buff *skb,
- 	skb->protocol = htons(ETH_P_BATMAN);
+diff --git a/drivers/tee/optee/notif.c b/drivers/tee/optee/notif.c
+index 1970880c796ff..9bc31e0d747fd 100644
+--- a/drivers/tee/optee/notif.c
++++ b/drivers/tee/optee/notif.c
+@@ -115,7 +115,7 @@ int optee_notif_init(struct optee *optee, u_int max_key)
+ {
+ 	spin_lock_init(&optee->notif.lock);
+ 	INIT_LIST_HEAD(&optee->notif.db);
+-	optee->notif.bitmap = bitmap_zalloc(max_key, GFP_KERNEL);
++	optee->notif.bitmap = bitmap_zalloc(max_key + 1, GFP_KERNEL);
+ 	if (!optee->notif.bitmap)
+ 		return -ENOMEM;
  
- 	skb->dev = hard_iface->net_dev;
-+	skb_clear_tstamp(skb);
- 
- 	/* Save a clone of the skb to use when decoding coded packets */
- 	batadv_nc_skb_store_for_decoding(bat_priv, skb);
 -- 
 2.53.0
 
