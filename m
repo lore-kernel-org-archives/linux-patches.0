@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444546;
-	b=NtkFoPFyycn4GT8w3Aq/cztDbRz2/UBCVz/fi8XS08qVo84/NHf8fYUqv0+OTVzBrIJt
-	 AT9mzw+y76f5gzkYF/FQLhQfhcMtJcbAMqoQ5Cldil2/pju+irrSLJhvHdCMayNxLSQqb
-	 KFiTGm6Nm6gdSFQqn0s99rKGwzetKUjD1XNNYWgp2aXxx9+//nFM6lu+7B4mCFNXVEuKO
-	 ECCSf4g5QZbPV6aAPQbhMsu5EFnMlub5IvtPVrUntdynjy87TdNPVkDNtfks2Da5JQTTT
-	 IfyxCTpUXVc1QrdIIlqC+o4xs+w7SyRdgfbRJCn9b7MPLz+uXlICxJno5dLFZGDsrdQ==
+	t=1797444550;
+	b=X/xuX8oHF6CQXnm1J2JSJCBrsINqAT1JRI3htyrBtkDILUnAU/yNP9pFKZOMkdTi5MBr
+	 tq5wqn8hoHA9GGXZ6JDlfVkvYUvLMbeev/dmOjI5lbJluzXwo4vvdb4T5wKGz9Tk+XdZB
+	 q5m3td3nfww8r/mH8Fn720cT8brtAuYJnlC97prGxTCdwbJteNpmaXywTCm5yeYAx+rFm
+	 dM/JZtGjDHurg31DFbr9L/J7JmmmasY71+rs5T1zHyXXC+bVO4Lcs6P2/E35c95x2uC5c
+	 SD9CddnyOGBCPenMltVS+xNEnbpWPiFOOvrkG2dCjPtGNh1efrqbQ9sarJk0scuqKjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444546;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iIJYofpOb9K52QxDCrlscvjvYkd63zktxbGcltP0+Co=;
-	b=dCM0J98goujwWHNLQlSSiHhBy4Efb32QdbQHzFVcRQkX0z1RLP15jO7nAy/X1PsvvHhV
-	 7VzKC11xDOdeN8KHadZ6zJJ+0oH5fI+8XpaXeh9jyXQ9P5iM7F38vDG02KxSAeRorDnkm
-	 ZIGGl7C7z162r8DFH9CbXHnsUyAiLLmI0mNDQRLqp4T7dpuJv+Oqz5PMSaN5Vy+nF3aah
-	 oJ0dx9veEl21WnMVJxyMptUMuwnhVuUYxDXfVHrxWALISou/NZP+u7GGQj/h1ynmtQDMe
-	 /LuqgZdMmBIh0bKo41aqGMFn8cElT0hnYqEJaDyvi0IAfzQg0udG6uxWm4qIBqRqZHQ==
+	bh=2aPU3bsyEPlEbb/fuWBJH6GEitidtNi1Rv5vGjFChWE=;
+	b=JegjEBpBN4qQtycapHnS1KlZ6pnAFJJDKZRNLVfuua3tzOFbC5kSYpu7urPbtpea/ioy
+	 MUi6hLZRgE9ckDOUlmjuNEIr//ERt/aQIPPD7F0jF0zM1bFCz4qvy7qrtChai4e71j38k
+	 uoOaEygGgnfCqbyaiMYEIvSA9VD+QSnW1tCJWaMMHkVbBzJtwRfSIvEPkWiKYGPbkMi0D
+	 1N2JX4ye8tWDBed+JlWYChmOTCOHH6yyS/ne31isL6URToDjQnPs6cEoHo4nPfQZBB9ON
+	 nvCb00xGgiuw8PAFET0byBmPDG/dQW+mpLBFqHZRpoAKmoA2asKRHmgz7HzGNP4IFIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBqC8j2Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yLRjIsyV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7886606A31D;
-	Wed, 16 Dec 2026 18:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504A8606A684;
+	Wed, 16 Dec 2026 18:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vBqC8j2Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16FEC1F00936;
-	Wed, 16 Dec 2026 18:09:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yLRjIsyV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2CD21F01562;
+	Wed, 16 Dec 2026 18:09:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444546;
-	bh=iIJYofpOb9K52QxDCrlscvjvYkd63zktxbGcltP0+Co=;
+	s=korg; t=1797444549;
+	bh=2aPU3bsyEPlEbb/fuWBJH6GEitidtNi1Rv5vGjFChWE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vBqC8j2Z4EsV44gXHk+IcUc/5NMJX5vpN/GzD+yZqMT6ZldEharOPtrEiEcOR75lT
-	 vDwHGxoKqJK7bbtDD2RT0cscPFhmChSYkCHpc4r09bK0WNrGZfYg/iuE8813O3QLms
-	 FnBvwcOP5Cqzh1avDZtQOQTlOCCF+/rOGYSl/lLM=
+	b=yLRjIsyVbTjWFgGs26XRUmI6gTG+D6xPLdq2VOWKFxJ5c/HXKpWhnkgL3HwjoDgoX
+	 LZU8VhTq8BuQGcqR0VsZNgucrIkLg5G5r3pePINgbaWZ7sBg0OrmTwkepRnwxsmZvh
+	 MiQea3Vm8Cvf+y19ckXizkgSXVFO0BbaBQ53rlAw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Wang Haoran <haoranwangsec@gmail.com>,
-	Li Ximo <lixicaicai@gmail.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 147/540] IB/usnic: fix wild pointer dereference in usnic_ib_qp_grp_dump_rows()
-Date: Wed, 16 Dec 2026 15:46:44 +0100
-Message-ID: <20261216145250.249867106@linuxfoundation.org>
+Subject: [PATCH 6.1 121/540] net: sparx5/lan969x: dont report host FDB entries to the bridge
+Date: Wed, 16 Dec 2026 15:46:18 +0100
+Message-ID: <20261216145249.362800966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,74 +68,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wang Haoran <haoranwangsec@gmail.com>
+From: Daniel Machon <daniel.machon@microchip.com>
 
-[ Upstream commit 289ea23b7bdeea303d3ac16a0f24a684cb48bdca ]
+[ Upstream commit 8a1263432522e04e3e56b2af6925cae8ab271566 ]
 
-While auditing list_first_entry() users we found that
-usnic_ib_qp_grp_dump_rows() calls list_first_entry() on
-qp_grp->flows_lst without checking whether the list is empty.
-list_first_entry() never returns NULL: on an empty list head->next ==
-head, so container_of() yields a bogus non-NULL pointer derived from
-the list head address. The function then dereferences it twice through
-"default_flow->flow->flow_id", which reads a garbage pointer out of
-the enclosing structure and dereferences that in turn, almost
-certainly causing a kernel oops.
+Since commit 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for
+managing fdb entries"), the driver handles the FDB events of every
+netdev in the system. The entries of a netdev that is not a sparx5 port
+are trapped to the CPU as host entries, and, like port entries,
+reported back to the bridge with SWITCHDEV_FDB_ADD_TO_BRIDGE on that
+netdev.
 
-The empty-list state is reachable on a normal path: transitioning a QP
-group to IB_QPS_RESET via usnic_ib_qp_grp_modify() calls
-release_and_remove_all_flows(), which empties flows_lst, while
-disable_qp_grp() only disables the hardware queues and does not
-release the VNIC resources, so res->owner still points at the qp_grp.
-A later usnic_ib_create_qp() on the same VF unconditionally dumps the
-whole VF via usnic_ib_log_vf() -> usnic_vnic_dump(), which invokes
-this callback for every res->owner != NULL - including the reset
-qp_grp with an empty flows_lst. The existing "if (obj)" guard does not
-help because obj (the qp_grp itself) is non-NULL; nothing checks the
-flow list.
+For a foreign bridge port, such as a veth or tap in the offloaded
+bridge, or a port of an unrelated software bridge, the report makes the
+bridge entry extern_learn. On a VLAN-unaware bridge, where the driver
+maps VID 0 to VID 1, it adds a second, extern_learn entry in VLAN 1
+instead. The bridge does not age extern_learn entries, and the driver
+never deletes them, so the learned entries of software bridges
+accumulate, and `bridge fdb show` lists them as offloaded, although they
+are bridged in software.
 
-Fix it by switching to list_first_entry_or_null() and printing "N/A"
-for the flow ID column when the qp_grp has no flow, mirroring the
-existing all-"N/A" formatting used for a NULL obj. This was found by
-code audit; we do not have Cisco usNIC hardware to reproduce it, but
-the triggering sequence (create QP, modify to RESET, create another QP
-on the same VF) is a plain libibverbs flow.
+Only report the entries of sparx5 ports. Host entries are trapped to
+the CPU and forwarded by the software bridge, so they are not
+offloaded.
 
-Fixes: 256d6a6ac52e ("IB/usnic: Port over usnic_ib_qp_grp.[hc] to new usnic_fwd.h")
-Reported-by: Wang Haoran <haoranwangsec@gmail.com>
-Reported-by: Li Ximo <lixicaicai@gmail.com>
-Signed-off-by: Wang Haoran <haoranwangsec@gmail.com>
-Link: https://patch.msgid.link/20261023073349.1287022-1-lixicaicai@gmail.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+The issue was found by Sashiko while preparing LAG support for sparx5
+and lan969x. It was reproduced on a lan9698 EV board with a static entry
+on a veth in a software bridge, which `bridge fdb show` then lists as
+"vlan 1 extern_learn offload":
+
+  ip link add br1 type bridge
+  ip link add veth0 type veth peer name veth1
+  ip link set veth0 master br1
+  ip link set br1 up
+  ip link set veth0 up
+  bridge fdb add 00:11:22:33:44:55 dev veth0 master static
+  bridge fdb show dev veth0
+
+An entry the bridge learns on the veth is listed the same way.
+
+Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261204-sparx5-host-fdb-report-v1-1-6fb6ec0f9b5f@microchip.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c b/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
-index 59bfbfaee3255..a9cab1893d93f 100644
---- a/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
-+++ b/drivers/infiniband/hw/usnic/usnic_ib_qp_grp.c
-@@ -78,8 +78,17 @@ int usnic_ib_qp_grp_dump_rows(void *obj, char *buf, int buf_sz)
- 	struct usnic_ib_qp_grp *qp_grp = obj;
- 	struct usnic_ib_qp_grp_flow *default_flow;
- 	if (obj) {
--		default_flow = list_first_entry(&qp_grp->flows_lst,
--					struct usnic_ib_qp_grp_flow, link);
-+		default_flow = list_first_entry_or_null(&qp_grp->flows_lst,
-+							struct usnic_ib_qp_grp_flow,
-+							link);
-+		if (!default_flow)
-+			return scnprintf(buf, buf_sz,
-+					"|%d\t|%s\t|%d\t|%hu\t|N/A",
-+					qp_grp->ibqp.qp_num,
-+					usnic_ib_qp_grp_state_to_string(
-+							qp_grp->state),
-+					qp_grp->owner_pid,
-+					usnic_vnic_get_index(qp_grp->vf->vnic));
- 		return scnprintf(buf, buf_sz, "|%d\t|%s\t|%d\t|%hu\t|%d",
- 					qp_grp->ibqp.qp_num,
- 					usnic_ib_qp_grp_state_to_string(
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+index 75868b3f548ec..fadb4fc09aad3 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+@@ -326,8 +326,10 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 	/* New entry? */
+ 	if (mact_entry->flags == 0) {
+ 		mact_entry->flags |= MAC_ENT_LOCK; /* Don't age this */
+-		sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE, addr, vid,
+-					  dev, true);
++		/* Host entries are bridged in software, don't report them */
++		if (sparx5_netdevice_check(dev))
++			sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
++						  addr, vid, dev, true);
+ 	}
+ 
+ 	return ret;
 -- 
 2.53.0
 
