@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439604;
-	b=OaISIcUUE08paLhPF+oJ9bXrCl2NZ3VFw41ql0xXZdQbPvRR8D8nz1kQTlam1ntNK4Cw
-	 Q2vhFFv5WuT3Xf/igKppzqiTGv6Hb8DTHtV6CjIxBvYJZthFFmKG3LizToO9JCXXIrTRF
-	 /boJ7I0uZcEfPBojZLvsxKCOb92I9RgDJujZkC8RbzWL3mUTzTMGi4bF68waH7xmxJpQM
-	 Okl78BdgHEweJA+JttLYhCuEDgdv8+LX+frxTofIoKUXeX5ThjSeaxMNmYXU6vvXyVTWr
-	 8rdCSd8hvkNFVrRGFS0yYlNdCNCeDUfzjsVrBQT0ehbBqdVAZD8nTnpXDpEw2QVnxpg==
+	t=1797439607;
+	b=1U2C7UoyhLb9SpQDiEz7Lbx3I1HIPFl/WVtXX4doIrUKeoOntEEZbLDXemfZGrIVqIjC
+	 jG8tUrqDcMBHxzlBydJudJVAS2Ua2UYtCm2/kF6hP0ac5BupHmE7U5b/v1Jm69PDETaOS
+	 MCmYIw0JAlwUs7wfx5+i9hJvGrWvBtUWSoDCJ2+q/ekq/RBz0AHVoxbU0/T4SA0R8SZkm
+	 HAD7EpfVBtdNQhAh95DsbRRSb/EiSiYBorI6LA0BxguaMSmFoG6FNS4h7oCCIeO/RCGCN
+	 HEzm5t2X+pmX5ZqLOMq68Wt32MSSiXTT80MFFjXo0OGiVPzVRnsHEfcIrlh4mFZdTXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439604;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439607;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qHqJReeS+2SND7xxB9oDwfIeareiDoVXWNRa6wvHBHw=;
-	b=46XYUjnTkprfbi7mIsD+4XeDa0F7mdmpzT3myGLhyGlkuuchNdFC6JSq0bG6x3/3Nwkp
-	 h73Asnb3wYrob+bg1hU32gKxqO5KYyXBw5q+8DIbrA+LBrXez1pvBN5JFcjTU5Hse274f
-	 3/TZArXuRqpU+qfoMeDcYeGPhQtrtICGU9zxddyxPjSi1JhFbY6iQCkucCIR8yjiZn9Cg
-	 m2+uh6SjcAkzwmexkofDmKlg+oOtiUqMWHb3x+VY5kT2YIwvAkd6Km3tAdN44WfedW5h+
-	 OllOuQVewJDTjKtCbf51+GLVEqxSK5WffhN8nJNJeOHijenHHhqX5xExVjNMxhRQ99g==
+	bh=xvgCX8dBimZITCcg2jn/Si5GCJ6bZPA6z4eddZYlsQA=;
+	b=ZxkjB+Gi+HFWzrq2iDXOoK3Xz6vx+n5t7wALF26VeqjUgEnyLKLM2I6SkUhz7zEN38pd
+	 htaOLK779j6aLpoh4mHEDj7EnLje5uGVddCVbkuOVEwikLU+GBC9wPP4z+8JQcv6mzZcL
+	 1stZumPO/Xiue7zyvpy1mOtZPtZKc5Jtt8Wrckr3dGNm5AvMyqOHNzwgZPPcR/QtVgUgE
+	 cCikN3AimfJmvog19SQ1OC3eBlzVtw946wvKmP4IXbvMpLX1s5CI7ma0yrwnhtF5PW0un
+	 MXAdeA1xzTMvRg7AIgpaT0a3TkMTpVrBesI2Y3mDAGrScgiP4dYUB+yuMguhPiG05Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZAUfHwiP;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoyDnJki;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6821606A31D;
-	Wed, 16 Dec 2026 16:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FEBE606A31D;
+	Wed, 16 Dec 2026 16:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZAUfHwiP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7381F01562;
-	Wed, 16 Dec 2026 16:46:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JoyDnJki
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3B351F00936;
+	Wed, 16 Dec 2026 16:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439604;
-	bh=qHqJReeS+2SND7xxB9oDwfIeareiDoVXWNRa6wvHBHw=;
+	s=korg; t=1797439607;
+	bh=xvgCX8dBimZITCcg2jn/Si5GCJ6bZPA6z4eddZYlsQA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZAUfHwiPeE96nH/LXYMo0Sd0umd6hGHiwdWrgUiDwZoSchGiROqTFdMr+k7/5w2Ej
-	 RG5++yDVuAn3QgHwFAVri4U1PW72Vc9wgolLxWJ4m1ifDHK/bz18wKPlJLT0+mhq0L
-	 B9t0jH0B9FsM+zBiTupwgNL/gjVtVL1A+JE67Nqg=
+	b=JoyDnJkifdzMlRUOwWQBtysPXmDlgQMzXVNmr7pIq7LBJTVQ+VHruNxSlyUkUB1KA
+	 wsnwiP8HBv8MIFQ+Z9SX/D8EzATvCfG9mLZ9uDPrz34gpElUJTJnEd9fHTttZgDptx
+	 VPNmnoBczOnhS87mo83xQ2uu5A88efZ6w00ilisg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alice Ryhl <aliceryhl@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 719/986] rust_binder: clamp write_read buffer sizes to usize::MAX
-Date: Wed, 16 Dec 2026 15:49:38 +0100
-Message-ID: <20261216145346.147047342@linuxfoundation.org>
+	Arpith Alexander <arpith99@gmail.com>,
+	Sergey Zagursky <gvozdoder@gmail.com>,
+	Jake Steinman <j@metarealtyinc.ca>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>
+Subject: [PATCH 6.18 755/986] media: ivsc: csi: Add sensor node in bound callback
+Date: Wed, 16 Dec 2026 15:50:14 +0100
+Message-ID: <20261216145347.017484422@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,81 +70,85 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alice Ryhl <aliceryhl@google.com>
+From: Arpith Alexander <arpith99@gmail.com>
 
-commit fdb387a46ff62d49b7039071cc3749e1eaa62281 upstream.
+commit 7260f78c05051fdcfaf337eb1ebef69ec0436c3c upstream.
 
-On 32-bit kernels, casting `BinderWriteRead` buffer sizes to `usize`
-silently truncates lengths of 4 GiB or more modulo 2^32. Moreover,
-`Thread::read()` subtracts the remaining writer length from the
-untruncated 64-bit length, inflating `read_consumed` by multiples of
-4 GiB. Thus, clamp these buffer lengths to `usize::MAX` and compute
-`read_consumed` from the clamped length.
+The IPU6 ISYS creates sub-device nodes in its bound and complete
+callbacks. A sensor behind the IVSC is bound by the IVSC's own notifier,
+after the ISYS's bound callback has already run for the IVSC, and
+mei_csi_notify_bound() doesn't create a node. Unless another device
+binds to the ISYS afterwards, the sensor's node is therefore only
+created by the ISYS's complete callback, which runs once every sensor in
+the graph is bound.
 
+Commit 4fdb0342f05e ("media: ipu-bridge: Add Himax HM1092 IR sensor") added
+the HM1092 to the ipu-bridge list. The HM1092 has no driver in mainline
+yet, so it never binds and the complete callback never runs. The OV02C10
+behind the IVSC therefore never gets a sub-device node.
+
+On a Dell XPS 13 9340, libcamera then fails with:
+
+'ov02c10 3-0036': Failed to open V4L2 device '': No such file or directory
+No valid pipeline for sensor 'ov02c10 3-0036', skipping
+
+Register the sub-device nodes in mei_csi_notify_bound() as well, so that
+the sensor's node is created as soon as it binds. If the complete callback
+runs later, v4l2_device_register_subdev_nodes() skips sub-devices that
+already have a node.
+
+Commit 7456b40bc992 ("media: i2c: cvs: Add sensor node in bound callback")
+is the CVS equivalent of this IVSC fix.
+
+Fixes: 29006e196a56 ("media: pci: intel: ivsc: Add CSI submodule")
 Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-2-22fc21baf6f8@google.com
+Signed-off-by: Arpith Alexander <arpith99@gmail.com>
+Tested-by: Sergey Zagursky <gvozdoder@gmail.com>
+Reviewed-by: Jake Steinman <j@metarealtyinc.ca>
+Signed-off-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+Signed-off-by: Hans Verkuil <hverkuil+cisco@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[aliceryhl: resolve minor conflict in thread.rs due to `as _` vs `as usize`]
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/android/binder/thread.rs | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ drivers/media/pci/intel/ivsc/mei_csi.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index f69c1b412213a..b3d5f6a7d12f3 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -1389,9 +1389,10 @@ fn oneway_transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> Bin
+--- a/drivers/media/pci/intel/ivsc/mei_csi.c
++++ b/drivers/media/pci/intel/ivsc/mei_csi.c
+@@ -30,6 +30,7 @@
+ #include <media/ipu6-pci-table.h>
+ #include <media/v4l2-async.h>
+ #include <media/v4l2-ctrls.h>
++#include <media/v4l2-device.h>
+ #include <media/v4l2-fwnode.h>
+ #include <media/v4l2-subdev.h>
  
-     fn write(self: &Arc<Self>, req: &mut BinderWriteRead) -> Result {
-         let write_start = req.write_buffer.wrapping_add(req.write_consumed);
--        let write_len = req.write_size.saturating_sub(req.write_consumed);
-+        let write_len = usize::try_from(req.write_size.saturating_sub(req.write_consumed))
-+            .unwrap_or(usize::MAX);
-         let mut reader =
--            UserSlice::new(UserPtr::from_addr(write_start as _), write_len as _).reader();
-+            UserSlice::new(UserPtr::from_addr(write_start as usize), write_len).reader();
+@@ -513,7 +514,7 @@ static int mei_csi_notify_bound(struct v
+ 				struct v4l2_async_connection *asd)
+ {
+ 	struct mei_csi *csi = notifier_to_csi(notifier);
+-	int pad;
++	int pad, ret;
  
-         while reader.len() >= size_of::<u32>() && self.inner.lock().return_work.is_unused() {
-             let before = reader.len();
-@@ -1459,9 +1460,10 @@ fn write(self: &Arc<Self>, req: &mut BinderWriteRead) -> Result {
+ 	pad = media_entity_get_fwnode_pad(&subdev->entity, asd->match.fwnode,
+ 					  MEDIA_PAD_FL_SOURCE);
+@@ -522,10 +523,14 @@ static int mei_csi_notify_bound(struct v
  
-     fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
-         let read_start = req.read_buffer.wrapping_add(req.read_consumed);
--        let read_len = req.read_size.saturating_sub(req.read_consumed);
-+        let read_len =
-+            usize::try_from(req.read_size.saturating_sub(req.read_consumed)).unwrap_or(usize::MAX);
-         let mut writer = BinderReturnWriter::new(
--            UserSlice::new(UserPtr::from_addr(read_start as _), read_len as _).writer(),
-+            UserSlice::new(UserPtr::from_addr(read_start as usize), read_len).writer(),
-             self,
-         );
-         let (in_pool, use_proc_queue) = {
-@@ -1514,13 +1516,15 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
-             }
-         }
+ 	csi->remote = &subdev->entity.pads[pad];
  
--        req.read_consumed += read_len - writer.len() as u64;
-+        req.read_consumed += (read_len - writer.len()) as u64;
+-	return media_create_pad_link(&subdev->entity, pad,
+-				     &csi->subdev.entity, CSI_PAD_SINK,
+-				     MEDIA_LNK_FL_ENABLED |
+-				     MEDIA_LNK_FL_IMMUTABLE);
++	ret = media_create_pad_link(&subdev->entity, pad,
++				    &csi->subdev.entity, CSI_PAD_SINK,
++				    MEDIA_LNK_FL_ENABLED |
++				    MEDIA_LNK_FL_IMMUTABLE);
++	if (ret)
++		return ret;
++
++	return v4l2_device_register_subdev_nodes(subdev->v4l2_dev);
+ }
  
-         // Write BR_SPAWN_LOOPER if the process needs more threads for its pool.
-         if has_noop_placeholder && in_pool && self.process.needs_thread() {
--            let mut writer =
--                UserSlice::new(UserPtr::from_addr(req.read_buffer as _), req.read_size as _)
--                    .writer();
-+            let mut writer = UserSlice::new(
-+                UserPtr::from_addr(req.read_buffer as usize),
-+                usize::try_from(req.read_size).unwrap_or(usize::MAX),
-+            )
-+            .writer();
-             writer.write(&BR_SPAWN_LOOPER)?;
-         }
-         Ok(())
--- 
-2.53.0
-
+ static void mei_csi_notify_unbind(struct v4l2_async_notifier *notifier,
 
 
