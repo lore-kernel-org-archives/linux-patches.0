@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445291;
-	b=OeD/yLx17dDqzpPRlMp7+PdgDBuxprUgucu6Mkpx1f1JZ/4SFsKyFJFw70v7ueLuTEgg
-	 P+YUXGSTzzF0LZl+24zVMS3yLcYn7J3W5WZgn4/yvYHK2ScNI6Bpg9CPVD9Pnt/gL952b
-	 5iDjlo29MJtfawubj7rxTQYMuNAinS3fGVrXdEyAb1bIOtsSGUzEX4MV/LVdh+S3iVCiy
-	 cV8F8gqDPClvwUC0dzO86Q8kW3MkgZZ1rcuZ9vEz6jnuO1Lvo1DrWuok/fzFs2Ak4HAM7
-	 yB0NsTdQDGkeI8QYTm0LJI+v9qxIM+v7hiuxtrXFNJG9IVE+o1/BTuze/TDucfn2UEQ==
+	t=1797445294;
+	b=FReqT0MaYd21kWh/U+lOCP7UwC59LzfbSZfg4p2YJagLZujGYLESMzu3ly/esAOdmDRc
+	 vMeexSAk1FDTEodtME06w8W0gem+a8uzcKvs0fkQseYn1i9BUX+pfgh5l3vlfa2ZtLEGP
+	 q03wzQFASqzQpyyLckgLkrhReQbmjhzpSuNWwWxhhq75Ww2c8rQ+nXyaiLzwSq2fZDSkf
+	 wXg9VTI4N0JsCE/PItfGSZwy8plUumWxcWvQSUHkxFs+/XiwPFVDYS7aMQsIIsxfxSCuO
+	 yC5eGmmjOCZt3OHY8qlAOLyIwS0ovr1c1b9GO8QvUlDUHkNuArehXPY1oqH0VxfZWFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445291;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445294;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=O+yTfoGNvY3a+UnbTusNNmL2V/42iv8pleFoEqQ1PRI=;
-	b=WmepfTm+FjulWV2ZCCW12Zs+D5Me2fDXKR3Y6XQTbVXgaGVcYjMqlJwhbeplp6NThobz
-	 9JBvgx4jaPHt8sZia2xszq0vyjfFOj/MaS8QbvhwkoCr/l9QhCKZlVPWdOD+80Zj32fXn
-	 V2Ts7fXQCfspgklDoD39VRTlCg2ArBzTPZHd5JdEeZEYWAYeEIv+2obFx/0MauQ8fevGm
-	 Zwhq+ZMLjhU+a7U/wcJYRmcYaK8S2+5ZBTPS1bUGIX3YASWM64QJUo3eaCJPRng3U+zMo
-	 44Kqov8JW2TJolPKqzWQmQmzA2qbFuj9wsgqnqtzjXDrlYxhYaf2ofhXikFTQ5LDtTg==
+	bh=nol86Fw1nNPJdlLRhC5urBdH6d6nmd9XD7hARVrww6I=;
+	b=swdazais/fEGRRdV01eyd6HYV0MUOhDRwoWErwJJUoNlTuL3sL1DJIKP6d43zaeZc7YK
+	 tHRZMw16iV7ivaKhAJNaBZiu9qL+CZRHuuljc2qMNCrdvFRm53r90S38pD1Z8nCfrnbOk
+	 h0pfDCg3/FRD2Me+jUJchMNcmFIDZwQnhS6jkfK4XIxYxNv8hl18E5u/jFMioLQVoiKxJ
+	 AZk3lAQ3Z7oCtWCoWDAEnR07K+eDSlTUwwHttSJjXbRmjymEOON63N2vTzSawqjYYuF+Z
+	 SiC01uRcS0doP8CqLCrBIvpnTta3Tm+qCtKsvkUZLN5dxUATVyJ0GuVA7Fku3+KYo0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="v/RBDHJO";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jsRUI8Q3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87C89606A31D;
-	Wed, 16 Dec 2026 18:21:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEEB606A334;
+	Wed, 16 Dec 2026 18:21:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v/RBDHJO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA5EE1F0156A;
-	Wed, 16 Dec 2026 18:21:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jsRUI8Q3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A04531F01565;
+	Wed, 16 Dec 2026 18:21:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445291;
-	bh=O+yTfoGNvY3a+UnbTusNNmL2V/42iv8pleFoEqQ1PRI=;
+	s=korg; t=1797445294;
+	bh=nol86Fw1nNPJdlLRhC5urBdH6d6nmd9XD7hARVrww6I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v/RBDHJO5vhaCWQppcZh5vOy3CZW88XOuqqsz7mYZLqDen9uBQeSQf24BtTj3PuLl
-	 DQ4+IwG7VMNbSRSislbn7nEs8S/qzyr8SgKwkmeeUhi9gBVWQs3lGLFUoaHLyFwmSv
-	 2wU92gTTdkHpoJvcYQrbtR8NdD7T1tMoOHpWaslg=
+	b=jsRUI8Q3i+IDA15WLlG3JJ6LW+p/4mYFOhcG2nBt/AszqyDujC8lz6rwIQFoGQHdc
+	 GD6t9S1Y7PAgZm5gT31Pav1WFAGC/3vkh/QVVJAvB8ZEwghxC+euODmI7qfaV8wAOc
+	 qYfKXPup35YiggcAdrCyxDZ6UoDcOIvYdsH35Vqg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Tian Xuechen <202300460064@mail.sdu.edu.cn>,
-	Peng Fan <peng.fan@nxp.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Jianbo Liu <jianbol@nvidia.com>,
+	Carolina Jubran <cjubran@nvidia.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 360/540] gpio: mxc: Register syscore callbacks after the platform driver
-Date: Wed, 16 Dec 2026 15:50:17 +0100
-Message-ID: <20261216145256.261040942@linuxfoundation.org>
+Subject: [PATCH 6.1 361/540] xfrm: Give GC list nodes their own storage
+Date: Wed, 16 Dec 2026 15:50:18 +0100
+Message-ID: <20261216145256.288753581@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,48 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+From: Jianbo Liu <jianbol@nvidia.com>
 
-[ Upstream commit 409a09dd6990f2b97871045a86b2f0cf2ea29b7b ]
+[ Upstream commit ae12bd0175b218deb33f013587d56e17dcd7d2bb ]
 
-If platform driver registration fails, module initialization returns an
-error with the syscore callbacks still registered. Register the
-callbacks only after the driver has been registered successfully.
+gclist currently shares storage with bydst, and dev_gclist
+shares storage with bysrc.
 
-This issue was found by our static analysis tool under development.
+This is unsafe for bydst and bysrc, which can be traversed under
+RCU without holding xfrm_state_lock. __xfrm_state_delete() unlinks
+these nodes with hlist_del_init_rcu(), so a reader that started before
+the unlink may still be following their linkage after the state has
+been removed from the hash table.
 
-Fixes: 1a5287a3dbc3 ("gpio: mxc: move gpio noirq suspend/resume to syscore phase")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Link: https://patch.msgid.link/20261127113331.390479-1-202300460064@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Retained the older register_syscore_ops() API. ]
+Later, when the last reference is dropped, __xfrm_state_destroy()
+adds x->gclist to xfrm_state_gc_list. Since gclist and bydst
+currently share the same storage, adding the state to the GC list can
+overwrite the bydst linkage while an RCU reader is still using it.
+The same issue applies to dev_gclist and bysrc.
+
+Give gclist, bydst, and bysrc separate storage so their hash-list
+linkage remains valid for outstanding RCU readers. Share dev_gclist
+with byseq instead. byseq has no RCU readers, only
+__xfrm_find_acq_byseq() under xfrm_state_lock, and the state is
+unlinked from byseq before dev_gclist is used. Sharing keeps the
+growth of struct xfrm_state at 16 bytes rather than 32.
+
+Fixes: d737a5805581 ("xfrm: state: don't use lock anymore unless acquire operation is needed")
+Signed-off-by: Jianbo Liu <jianbol@nvidia.com>
+Reviewed-by: Carolina Jubran <cjubran@nvidia.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Left bysrc unchanged because dev_gclist is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mxc.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ include/net/xfrm.h    | 6 ++----
+ net/xfrm/xfrm_state.c | 1 +
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mxc.c b/drivers/gpio/gpio-mxc.c
-index 97186bce32bba..ebd8f7bf06e46 100644
---- a/drivers/gpio/gpio-mxc.c
-+++ b/drivers/gpio/gpio-mxc.c
-@@ -649,9 +649,14 @@ static struct platform_driver mxc_gpio_driver = {
+diff --git a/include/net/xfrm.h b/include/net/xfrm.h
+index 72341d066b3fc..362931181dd68 100644
+--- a/include/net/xfrm.h
++++ b/include/net/xfrm.h
+@@ -166,11 +166,9 @@ enum xfrm_replay_mode {
+ /* Full description of state of transformer. */
+ struct xfrm_state {
+ 	possible_net_t		xs_net;
+-	union {
+-		struct hlist_node	gclist;
+-		struct hlist_node	bydst;
+-	};
++	struct hlist_node	bydst;
+ 	struct hlist_node	bysrc;
++	struct hlist_node	gclist;
+ 	struct hlist_node	byspi;
+ 	struct hlist_node	byseq;
  
- static int __init gpio_mxc_init(void)
- {
--	register_syscore_ops(&mxc_gpio_syscore_ops);
-+	int ret;
- 
--	return platform_driver_register(&mxc_gpio_driver);
-+	ret = platform_driver_register(&mxc_gpio_driver);
-+	if (ret)
-+		return ret;
-+
-+	register_syscore_ops(&mxc_gpio_syscore_ops);
-+	return 0;
- }
- subsys_initcall(gpio_mxc_init);
- 
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index 92440bda0fa68..67d8835dfb68b 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -654,6 +654,7 @@ struct xfrm_state *xfrm_state_alloc(struct net *net)
+ 		INIT_LIST_HEAD(&x->km.all);
+ 		INIT_HLIST_NODE(&x->bydst);
+ 		INIT_HLIST_NODE(&x->bysrc);
++		INIT_HLIST_NODE(&x->gclist);
+ 		INIT_HLIST_NODE(&x->byspi);
+ 		INIT_HLIST_NODE(&x->byseq);
+ 		hrtimer_init(&x->mtimer, CLOCK_BOOTTIME, HRTIMER_MODE_ABS_SOFT);
 -- 
 2.53.0
 
