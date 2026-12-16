@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440624;
-	b=jbqepMB2BkCNwuLhDDRW+dU1QCU0Aw1h/yqS0h9sqlj2FO/RALgLlRf3IQo/6mXtDaV4
-	 vtE/rXpiSRoNhy8mQiPKllWuVUvSmX95BFJJ4ZV2kzlQiSUkbUCUhPPsvyIKCe/ClB/Qv
-	 gF+bp/oGEDYKCGJtg4zqOlZo5Xi0e5vvkxwndwfHu3le/3gKlmH4X3JFARi0eDwWgowMw
-	 1Mu1ZIPgJNMe2RYJuEjDIiNAloZRYmGncW0uwXYTjt1thx0r7XuZNogDI+lij4GlvUXHV
-	 Nb7ETJ9TfDnGj1jyRE7rz61KAzV/gFOOAF2jJqMik5MOCeoMzmK+JkQnLRB+lXUoiVQ==
+	t=1797440627;
+	b=D/+8UoXbqRZcR9qafoRdpToetriGDlEK40BTsYnh2Iq+B/8MciD2TS5vAKnjLZo9u0jB
+	 PZ9i+pJDkMRGbbHOt+3zDdN/UWKFNv6IBdeaVQNqamZ2TMxio1hxIjTh2g9ntLn9CtrZG
+	 6ECSv+SCNIZghXyV/uexqBi88JJMGwk8xbIDtNqiPNQo770F6NdZLgohHVdhbiNgK8jb9
+	 XRN7s5Ywlf5WYfgdzzyhYO308yrCTUqunh7ZQ+zlHmMXwdKKKXb16BClPYvaC0Y4I6TZ2
+	 PxjjQmv57GcWK1lKquQyn2ZjTiIwuwK4VACZfrZhYQJiigQnWVaGCIKfEaPn1Ki2Sag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440627;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B5IXvf2f1fxUZA9cUpylbChBMAbF1/xrt5KYJDVRXQc=;
-	b=TWEErXelMyRSH16NHlru0yE3id8oTTSlH9AXSFEDRSKysL+NtfXWu4HWzzk3Vu8LvDSC
-	 su0GGrEAZwIf+PJG5kgSo2KIYr3gFANpMSwC5pV91vhJO5h4QfHILLHOr0M/b4JrhLqT4
-	 ZBPRCZB2LM3DkKRH0mNMizkMwPG1T8BwMhRrQ3+KIVFJu17tcNl3QLFm704HfUeTbaKr6
-	 /Cv/G9iQPLA8v8LmTmd3DqZnwLeplbpwqnDNTzVGBoLoRF24baTy2VwUdYt61L3qxOBuW
-	 R1SJOQhCLhjfxfa1prLHqOPQoteiuQycz2VYkwkEux2TQ80zl/9nL1Onj6njgMTv6tQ==
+	bh=rtluSFmz5NZ9mvZuhz8I9WmJtGeI2U1HtfCnvi8+nZY=;
+	b=HwSxLcJRnMN1w4avp2fmJEcevW0FfsVIaGA8DMmY7uwbux7OyuiTNcLsDKz5GCAE7bSj
+	 dUB7salZesdUfunMcIPu4o8FRC0ZzJLQYZyq1eCy18yh9zN/eb9UMNl9icm/ONFmdqlCf
+	 tMHG/CI0Vj9hpfQ80SBWlM7nxUcZkualdsn4e4bEhVKKdQsLHBOAdm7zYoU6HTRKHzrFN
+	 di+uPf1qvTxfF2q8Bdf/UP+0kQ6IW3ghMsESb6l4W8J7L9xmhIoKPHloJcWtnz58KyC+e
+	 d7AZhx6SU7dJQ10qIfctwhSWoyelkS1YPN6TvOiuIoBIp27dnYQYLvfIXDbgyHLALnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=koZshbht;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mnuVm6d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 532F3606A326;
-	Wed, 16 Dec 2026 17:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA59606A332;
+	Wed, 16 Dec 2026 17:03:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=koZshbht
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB3311F01562;
-	Wed, 16 Dec 2026 17:03:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mnuVm6d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2DB1F01562;
+	Wed, 16 Dec 2026 17:03:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440624;
-	bh=B5IXvf2f1fxUZA9cUpylbChBMAbF1/xrt5KYJDVRXQc=;
+	s=korg; t=1797440627;
+	bh=rtluSFmz5NZ9mvZuhz8I9WmJtGeI2U1HtfCnvi8+nZY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=koZshbhtubSDIIz8/fTFtZWAePmh+noVBmWOpmJS5uJpCUi7hQO1RSIwTAiBeYK/T
-	 sdz4OSRZce8LQ8wEQxuPw4sh+ztHiqmNC0A1dnOQnLqTys4ABFdQh57DSLJPq6ZQrp
-	 29Cfvby0BObZnhmhNWxVrzhbP16W+736p3kDqxHI=
+	b=2mnuVm6dasbODLMZjIarmO6R7Ag+Wcl6MITHNh6V4TAc1UGyWaImbhDqcPNBMrTv9
+	 3aiwexMkxJGCOaUYPzwErm/Gi4kTeAI+s/fTiYJd7lwNOJL/hcOml2GqAVF/fbtdLS
+	 atn+0M5eblMUz+FXLFbjFNg9bxYaH5xyB+V3EXcI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Martin Hodo <martin.hodo@intel.com>,
-	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Liyin Zhang <liyin.zhang.cn@windriver.com>,
+	Srikanth Boyapally <srikanth.boyapally@amd.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 134/747] drm/i915/pxp: access the component data under lock when sending stream messages
-Date: Wed, 16 Dec 2026 15:43:24 +0100
-Message-ID: <20261216145309.284793965@linuxfoundation.org>
+Subject: [PATCH 6.12 099/747] spi: spi-zynqmp-gqspi: Initialize padding in partial TX FIFO words
+Date: Wed, 16 Dec 2026 15:42:49 +0100
+Message-ID: <20261216145308.344419892@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -71,55 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+From: Liyin Zhang <liyin.zhang.cn@windriver.com>
 
-[ Upstream commit 4189cfe1f8295843b7eeae865acd4b516c539883 ]
+[ Upstream commit f1fcf7e295c6355ea54f186272ca113a7b14a7d3 ]
 
-When the mei_pxp component is removed, the pxp_component pointer is
-cleared (under lock) and the pointed memory released by the
-i915_pxp_tee_component_unbind function. The component is not normally
-removed during active driver usage, but a privileged user can explicitly
-remove it with rmmod, so we need to make sure we only access the pointer
-under lock.
+The TX FIFO takes 32-bit writes. When fewer than four bytes remain,
+zynqmp_qspi_filltxfifo() copies only those bytes into the last word.
+The remaining bytes can contain stale data from a previous iteration
+or be uninitialized if this is the first word.
 
-Discovered using AI-assisted static analysis confirmed by Intel Product
-Security.
+Initialize the partial word to 0xff before copying the payload. Add
+the remaining byte count to count before clearing bytes_to_transfer,
+so the final bytes are included in the accounting.
 
-Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: 9058f9d795ea ("drm/i915/pxp: implement function for sending tee stream command")
-Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
-Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>
-Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Link: https://patch.msgid.link/20261202215920.420788-6-daniele.ceraolospurio@intel.com
-(cherry picked from commit a08e6997fa58b24a535134679240c593e8a63a0b)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Fixes: 2530b3df4326 ("spi: spi-zynqmp-gqspi: Resolved slab-out-of-bounds bug")
+Signed-off-by: Liyin Zhang <liyin.zhang.cn@windriver.com>
+Signed-off-by: Srikanth Boyapally <srikanth.boyapally@amd.com>
+Link: https://patch.msgid.link/20261125-zynqmp_padding-v1-1-bc0f925fb898@amd.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/pxp/intel_pxp_tee.c | 3 ++-
+ drivers/spi/spi-zynqmp-gqspi.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-index a42b786b56126..b5c5f8f731233 100644
---- a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-+++ b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
-@@ -115,7 +115,7 @@ int intel_pxp_tee_stream_message(struct intel_pxp *pxp,
- 	/* TODO: for bigger objects we need to use a sg of 4k pages */
- 	const size_t max_msg_size = PAGE_SIZE;
- 	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
--	struct i915_pxp_component *pxp_component = pxp->pxp_component;
-+	struct i915_pxp_component *pxp_component;
- 	unsigned int offset = 0;
- 	struct scatterlist *sg;
- 	int ret;
-@@ -125,6 +125,7 @@ int intel_pxp_tee_stream_message(struct intel_pxp *pxp,
- 
- 	mutex_lock(&pxp->tee_mutex);
- 
-+	pxp_component = pxp->pxp_component;
- 	if (unlikely(!pxp_component || !pxp_component->ops->gsc_command)) {
- 		ret = -ENODEV;
- 		goto unlock;
+diff --git a/drivers/spi/spi-zynqmp-gqspi.c b/drivers/spi/spi-zynqmp-gqspi.c
+index 4fa68b11709b3..4e863a79a7e47 100644
+--- a/drivers/spi/spi-zynqmp-gqspi.c
++++ b/drivers/spi/spi-zynqmp-gqspi.c
+@@ -623,11 +623,12 @@ static void zynqmp_qspi_filltxfifo(struct zynqmp_qspi *xqspi, int size)
+ 			xqspi->bytes_to_transfer -= 4;
+ 			count += 4;
+ 		} else {
++			intermediate = 0xFFFFFFFF;
+ 			memcpy(&intermediate, xqspi->txbuf,
+ 			       xqspi->bytes_to_transfer);
+ 			xqspi->txbuf += xqspi->bytes_to_transfer;
+-			xqspi->bytes_to_transfer = 0;
+ 			count += xqspi->bytes_to_transfer;
++			xqspi->bytes_to_transfer = 0;
+ 		}
+ 		zynqmp_gqspi_write(xqspi, GQSPI_TXD_OFST, intermediate);
+ 	}
 -- 
 2.53.0
 
