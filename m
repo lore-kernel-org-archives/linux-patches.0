@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440003;
-	b=4C8TnCv5ZYWV3xs+oFuXr4pelfzqBaK2uHKUVZ4Xi4S3ksn3UjiUPWK0vZgVlXH90X66
-	 r08E7RRm29LgUZeX7SrN2lMqN0AOZ1In0YK2FBX2k3mbFwIYKCvHlJyypgIuY5mElUCrq
-	 MWbCs61kjlW+Hnk2OODxQcGuNCohR4+8DSYiur2zCd6T5EyH0hcPNjMdAFtcxlW28h1qq
-	 /J6+4kQ9fBxmRpy5XOhQ+CH0ktE5JXoqZhTNdcCIuB3t7zUUgH9WJJvqWT2IMCkk0M8L3
-	 8MXcxvKgCnAz88kOIbCFN5tm0c6g32hnDDV16gK9o/jTNuM2aVCdAxgGJWOx3skUAQA==
+	t=1797440006;
+	b=ILEZ6K7sR4qWSv/jDfHOKxwh9qa4GgQ+0riHT+49fcrPV44Y4PRW2GN1cdOFXD+RpxUg
+	 mg84ei/vwNAwtrTa1V2nPVBfXwy1qUs6GzKvHctYRJD8JAmIT4qRew0TY2Od65TY8pI7l
+	 08RxlwyAz8e7RXmBcfPl4AMQEq2BXoR+tdkC8KpBhhODSJgSApJcG0CD2WUloNIgEr6va
+	 RwtNVU1g3LbtTpeerdUu8Oj5QYUdDBRD+LJNk7y4pCF1rymgVTSZV6U0t81wgsQLEQKdK
+	 DLLP6n3Xs5/L/Nw5iP1k3rpzLiWYqCPOE8lJCRnolFKGn2JOAOKieEk1dvz3k0jicLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440006;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5ZNQPF8tFqccYHfggOTzCCDKVe0PZTyIZ/nf3t98hjw=;
-	b=ldRMCgWOcKh7Nj3IuCHG/3mtMEQGG8OJMhnzqauqDy2Je1MYf6yoWdgVZVDIp24dFA2v
-	 1jTowBJEocdcEaus3xOk+aVvWKnT7LfD9kk/TAzxgCqYWw2IbzBgKfYjkT2t6PUdSvDVJ
-	 rNYlPQKpUI4eApzik6ER1Ebb2Ej45a3SJPRW9eIaa7z1+uaGG7wMjBKK1+W22fpREysAG
-	 qDQktWYSFeh086OTonSMl53bXOBlVO1QgTMO6feKpwxzxN0UZOIQqRT3rYdeWiWYFGp1r
-	 SzmCHiW/DTzsXHo4yIjkPJvWTMiXUYwkkH8s0NwdWLbPXm9wYCd6SuYnjkpkL9+R1ew==
+	bh=B6HhpVZmBv4K+o6LmddzqqKENdx597FdH7ovgjA91Yo=;
+	b=pEQm9lMM7qSDdUm782Bjudv6tCyYfbTFLiOJDMopErTu/6AcZTK18r/cmawKxRaeiisK
+	 D7zOgQZVFG3xDCVAhAaNrSHLEikqbJ3QsidnSPMB2c88WnXU4v3Omc3z3jCxWqHj45BF0
+	 iwOw6VB2JeVjTHK0P63R13kMhaPYY6V8BXm07tD88n6d/KKHCb9SMY3mbpiDSmGQHXixB
+	 nzTyxk+y6Du/Np2+pLn9wwtq+SZCmVX2z4nNVfrsy33APDfKxwhzfgN0d7ZXugUeINjGa
+	 novqqbEZynBC+H8SYGApXVM7c/zT/+gZ/4jgpVfUMXUcU9tIbWX8iGIql1RW/+cAeaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fGIk0X7Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fzlZnTjU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48910606A31D;
-	Wed, 16 Dec 2026 16:53:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE70606A31D;
+	Wed, 16 Dec 2026 16:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fGIk0X7Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D3191F00936;
-	Wed, 16 Dec 2026 16:53:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fzlZnTjU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F3371F00936;
+	Wed, 16 Dec 2026 16:53:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440003;
-	bh=5ZNQPF8tFqccYHfggOTzCCDKVe0PZTyIZ/nf3t98hjw=;
+	s=korg; t=1797440005;
+	bh=B6HhpVZmBv4K+o6LmddzqqKENdx597FdH7ovgjA91Yo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fGIk0X7ZQHiqqFsaEXgK7JP2aB7xjl9xSmf1dCxoy13jXtEHa3gzSqYKQlMKkXEvf
-	 8nfY2TrdZ15RdT7/a2prnx5xgAekJ+xWHeErz9lgQngg7yUoan8zamfHYkN/y2DYMU
-	 8cV/OOfdOFRLaAWo8uduvp09tIqIxYxxAGFxPz/A=
+	b=fzlZnTjUvRzuk+xRja2C4lLFzkIq5dUnEq04IaX6J3kwu1KBSLdrh1wwsci3senT3
+	 hUn9lALvCQKzEc5FCwrVFMwoWuMqGked3u/deJD8ko8H9F7slIOutlyHknJ6v0ORyX
+	 3/e4D0FObvPls2wBkhfjKvRqjAbwr8sxxa0NDzO8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Paul Cercueil <paul@crapouillou.net>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+	Dom Rodriguez <shymega@shymega.org.uk>,
+	Cryolitia PukNgae <cryolitia@uniontech.com>,
+	Guenter Roeck <linux@roeck-us.net>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 881/986] ARM: dts: samsung: exynos4210-*: Fix Bluetooth nodes
-Date: Wed, 16 Dec 2026 15:52:20 +0100
-Message-ID: <20261216145350.070751920@linuxfoundation.org>
+Subject: [PATCH 6.18 899/986] hwmon: (gpd-fan) Allow forcing the Duo board quirk
+Date: Wed, 16 Dec 2026 15:52:38 +0100
+Message-ID: <20261216145350.514535031@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,80 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Paul Cercueil <paul@crapouillou.net>
+From: Cryolitia PukNgae <cryolitia@uniontech.com>
 
-[ Upstream commit b47faa6004d86ade16b90d24fa1e1f179e6f7230 ]
+[ Upstream commit 9f86f7570d6ea8c493b01521cb75e509972eb3a3 ]
 
-The BCM4330 Bluetooth chip is capable of doing 4 Mbps over UART. The
-Exynos 4210 however, can only do a maximum of 3 Mbps. Add this
-information to the Bluetooth nodes using the 'max-speed' property.
+The GPD Duo board data is not listed in gpd_module_drvdata, so the
+gpd_fan_board parameter cannot select its quirk explicitly.
 
-This fixes extremely choppy audio when connected to external Bluetooth
-speakers.
+Add the missing entry.
 
-The BCM4330 is connected using CTS/RTS too, so add the 'uart-has-rtscts'
-property. The driver does not seem to check for it but that still should
-be there.
-
-Signed-off-by: Paul Cercueil <paul@crapouillou.net>
-Link: https://patch.msgid.link/20260918212923.148505-1-paul@crapouillou.net
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
-Stable-dep-of: 78d082e4eb60 ("ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs")
+Reported-by: Dom Rodriguez <shymega@shymega.org.uk>
+Fixes: 0ab88e239439 ("hwmon: add GPD devices sensor driver")
+Cc: stable@vger.kernel.org
+Link: https://github.com/Cryolitia/gpd-fan-driver/issues/27
+Signed-off-by: Cryolitia PukNgae <cryolitia@uniontech.com>
+Link: https://patch.msgid.link/20261210-gpd-v1-1-299f1027eeec@uniontech.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Adjusted the patch context for the missing Micro PC 2 entry in gpd_module_drvdata. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/arm/boot/dts/samsung/exynos4210-i9100.dts          |    4 ++++
- arch/arm/boot/dts/samsung/exynos4210-trats.dts          |    5 +++++
- arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts |    5 +++++
- 3 files changed, 14 insertions(+)
+ drivers/hwmon/gpd-fan.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-i9100.dts
-@@ -877,9 +877,13 @@
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&bt_en>, <&bt_res>, <&uart0_data>, <&uart0_fctl>;
+--- a/drivers/hwmon/gpd-fan.c
++++ b/drivers/hwmon/gpd-fan.c
+@@ -219,7 +219,8 @@ static const struct dmi_system_id dmi_ta
+ };
  
-+	uart-has-rtscts;
-+
- 	bluetooth {
- 		compatible = "brcm,bcm4330-bt";
+ static const struct gpd_fan_drvdata *gpd_module_drvdata[] = {
+-	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata, NULL
++	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata,
++	&gpd_duo_drvdata, NULL
+ };
  
-+		max-speed = <3000000>;
-+
- 		shutdown-gpios = <&gpl0 4 GPIO_ACTIVE_HIGH>;
- 		reset-gpios = <&gpl1 0 GPIO_ACTIVE_LOW>;
- 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
---- a/arch/arm/boot/dts/samsung/exynos4210-trats.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-trats.dts
-@@ -541,8 +541,13 @@
- 	pinctrl-0 = <&uart0_data &uart0_fctl>;
- 	pinctrl-names = "default";
- 
-+	uart-has-rtscts;
-+
- 	bluetooth {
- 		compatible = "brcm,bcm4330-bt";
-+
-+		max-speed = <3000000>;
-+
- 		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
- 		shutdown-gpios = <&gpl1 0 GPIO_ACTIVE_HIGH>;
---- a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-@@ -634,8 +634,13 @@
- 	pinctrl-0 = <&uart0_data &uart0_fctl>;
- 	pinctrl-names = "default";
- 
-+	uart-has-rtscts;
-+
- 	bluetooth {
- 		compatible = "brcm,bcm4330-bt";
-+
-+		max-speed = <3000000>;
-+
- 		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
- 		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
+ // Helper functions to handle EC read/write
 
 
