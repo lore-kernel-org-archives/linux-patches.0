@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435146;
-	b=jk3wRLhsEm03rkJXYo3X4/JnoJ9lwQh6sGlPRjsTJTDTF9vGxyD0SKvCmWwjbGWhpJdG
-	 ygeZeKPywVLY4hYkdwHtwOs9gTlm8MWEoy1M4zBVFl2wODU2YzvzE4kofPk6ll/dh+j0E
-	 CwSuExZ3AnnnyRZCRxO6iG/8cH+C6IwemLANbD0xBdHuhKW+0mq8cChVn8GnHb//NY2xO
-	 iY0K9EOpSL/VjegFcFoHSC2YryE7cHjA1Pye4CMaQNO7+9zuYwmMD6jDB6Vu6dfqlPxyN
-	 mmA8L72wlQTcGHzTpFEJA9LvqoMuBhG8s6UazgfWjRdUYTrLLtVwYrWs7dna03+ul6w==
+	t=1797435149;
+	b=GRyjaKKbGmPHxgIK+2RhjwRgcDakTLv4AEayh1CUNUdKItQ1f2HW32/I5rAeR+IJPM3r
+	 rJyT+/QkNE8/pLpycwZ7VbcR/ZghixnvjNYx6+UokjFvD48vwrTRG0B8EbtoBv9MnP9Xi
+	 Mv/c1a2NRC/vG0lz7OYdVU6nfBGxOcvZ7t3+0Ung0hEEfP/kan76R6l1Lr71Z07BLynhe
+	 m+fi8CdV4j/AYdlOv71AZobAzlF6z3RKk/5Rz0lGkEsGg+nIIPOEb3SkPV6tKKT5J4kGa
+	 uz0DQ1t5eCyliuFkEdIXqrQQglDXidvFKUf3LxuiZR4ixMf8usQ5ruanlnLXa+Oapig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435146;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435149;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HvHlCh2OboSmdZuzz0thNOHx98nxCJtGx4siJvFhsDw=;
-	b=WXmMmSgXmy76/OQoW9QbvDWU7sfHgHIHHamyS1DVVQ1DF9wMkEmbH3RHboM+Ne46yhnZ
-	 JcxEGZ7J/FIQ/Ukdd4irLUNlTMUYhJoEsNiady2U9g5kxiQ/6dg919dhHeXy7siyvKfRF
-	 sYl72/YOlIKUsumOIuyh6uLEFCmzt25jINO7hGSvXiOzXIaTg90IJCdT/Zo4jLiUXU61D
-	 zXQO6LhIOL7EtE/Oy4VqMigPOxredu3OzIKSzlu0Pw1lFbL9uzNtKlXROsoaKkOZ4mWKW
-	 YzIWNHsKhYy+EM4ICC9S3epI+s6aBWPulPmvDxnK6Hgzboh3830MCYVFAY8PbJFyQJA==
+	bh=kyHwCzhORFnnP0wyhRzfmsg1su7gCSY+JAG3GeA/7gQ=;
+	b=QxEEzeOOVcUgfSmE4ouNBYzta1JEulfcqz7T5LrUjZnRwJQPLpMUlQKAjcIKD56OvY5X
+	 2tw6XoqEgyMy+TOWi7bPqMRPwhEHfqC37Az+74jD0lURIhP2plxCas2gC353e2vNVHf9L
+	 Vk5N1jlojOuNkLRQnEZQRbt2p4FuQjQJ30Trdr3n7xTDtrl1aIVuMz+9JMYKNxRAU6gmI
+	 bxPFLZHIlOjdN4CgmvhSpLvz//EhBeR/iVRBNZxNeLnJZFW/a2QF5TY07aLPdt7uSrBgg
+	 2ELVyH2Tmn/wUvGyiHa4gfxGnJIXd2jnsGjwFWOebaVs4Cqd1TTCLw8Y6oy2cMWA0VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dcst9wbi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSHFqGg7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B346606A320;
-	Wed, 16 Dec 2026 15:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11116606A326;
+	Wed, 16 Dec 2026 15:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dcst9wbi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67C481F01562;
-	Wed, 16 Dec 2026 15:32:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VSHFqGg7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3037E1F00936;
+	Wed, 16 Dec 2026 15:32:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435145;
-	bh=HvHlCh2OboSmdZuzz0thNOHx98nxCJtGx4siJvFhsDw=;
+	s=korg; t=1797435148;
+	bh=kyHwCzhORFnnP0wyhRzfmsg1su7gCSY+JAG3GeA/7gQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dcst9wbilTUhInpUotOMuYSDEVV48PszKUBuLMbOFbrcLPYqS4T6CXEsVE/6tY6LP
-	 /vbUt8vC0hnrIXhN9/kPPhu8eirL8wzRdnEntsVz7tRdxB46LwVWBoAYDpaqCo82z9
-	 0OdCXKAlBoRG7qkJvs0goZpfFRRCkfZRHxJN1Tx0=
+	b=VSHFqGg7V78+T9NQMbQYxaZEySWPZmxQc3N9UH4z0/OHBezU713FPSUN1Dw8+Te5R
+	 pH7lasLsFPfbluOkY0c+iymlHnQnmD3QZYQsumtceSEW9NVu3r58EF4BNSyxKWHAJp
+	 x/lni0bgu6jjYavh0nNZoOBixm/G2mcKG4ZghbIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Tzung-Bi Shih <tzungbi@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 7.3 0596/1124] gpio: twl6040: Fix firmware node reference count underflow
-Date: Wed, 16 Dec 2026 15:45:37 +0100
-Message-ID: <20261216145357.543832849@linuxfoundation.org>
+Subject: [PATCH 7.3 0597/1124] gpio: tps6586x: Fix firmware node reference count underflow
+Date: Wed, 16 Dec 2026 15:45:38 +0100
+Message-ID: <20261216145357.569421908@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,9 +71,9 @@ Content-Transfer-Encoding: 8bit
 
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-commit c34e9d5ef37bc50fd37dbb4667c6314140ce8336 upstream.
+commit 50bba14282a4310dee292d6d915454bac4a94825 upstream.
 
-gpo_twl6040_probe() attaches the parent MFD device's firmware node to
+tps6586x_gpio_probe() attaches the parent MFD device's firmware node to
 the child platform device using device_set_node() without taking a
 reference. On teardown, platform_device_release() drops a firmware node
 reference and removes any attached software node, underflowing the
@@ -92,31 +92,31 @@ Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
 Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-4-3899179bf9d1@gmail.com
+Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-2-3899179bf9d1@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-twl6040.c |    3 +--
+ drivers/gpio/gpio-tps6586x.c |    3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/drivers/gpio/gpio-twl6040.c
-+++ b/drivers/gpio/gpio-twl6040.c
-@@ -81,8 +81,6 @@ static int gpo_twl6040_probe(struct plat
- 	struct twl6040 *twl6040 = dev_get_drvdata(twl6040_core_dev);
- 	int ret;
+--- a/drivers/gpio/gpio-tps6586x.c
++++ b/drivers/gpio/gpio-tps6586x.c
+@@ -80,8 +80,6 @@ static int tps6586x_gpio_probe(struct pl
+ 	struct tps6586x_platform_data *pdata;
+ 	struct tps6586x_gpio *tps6586x_gpio;
  
 -	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
 -
- 	twl6040gpo_chip.base = -1;
+ 	pdata = dev_get_platdata(pdev->dev.parent);
+ 	tps6586x_gpio = devm_kzalloc(&pdev->dev,
+ 				sizeof(*tps6586x_gpio), GFP_KERNEL);
+@@ -93,6 +91,7 @@ static int tps6586x_gpio_probe(struct pl
+ 	tps6586x_gpio->gpio_chip.owner = THIS_MODULE;
+ 	tps6586x_gpio->gpio_chip.label = pdev->name;
+ 	tps6586x_gpio->gpio_chip.parent = &pdev->dev;
++	tps6586x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 	tps6586x_gpio->gpio_chip.ngpio = 4;
+ 	tps6586x_gpio->gpio_chip.can_sleep = true;
  
- 	if (twl6040_get_revid(twl6040) < TWL6041_REV_ES2_0)
-@@ -91,6 +89,7 @@ static int gpo_twl6040_probe(struct plat
- 		twl6040gpo_chip.ngpio = 1; /* twl6041 have 1 GPO */
- 
- 	twl6040gpo_chip.parent = &pdev->dev;
-+	twl6040gpo_chip.fwnode = dev_fwnode(twl6040_core_dev);
- 
- 	ret = devm_gpiochip_add_data(&pdev->dev, &twl6040gpo_chip, twl6040);
- 	if (ret < 0) {
 
 
