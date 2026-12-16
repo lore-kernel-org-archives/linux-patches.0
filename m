@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440968;
-	b=crYZU1ruWnt/biZEqxmbzdAG46WdFUvhFamGvHl1J/LoOdmsTMwsbl+Qj6JpVOdChbPa
-	 AfwmsSRJ2GuL0eMy6AKhZFoZJvVHtpCVqE3CdoGR/NdWYphoo/kuQMQbE5nGZiv+SxkGg
-	 f3AGYNns89AybLIgkoXNytEZMC6uhH/BVhp5LUeaqusWlhcFzgr2X6vFgCEAAs35biHjJ
-	 iWHkr7cYGaVST0hUHhcIIfvzCileIXDigV2XLZC0sWqpltblCxNI/wgWBYsequ8348Slv
-	 H+VsP80nGK5wAia1IEcVUpdkCZ3HBRRXfpjBpXOn0JghGLRFug/kEcMTBJ/SHrIwIFg==
+	t=1797440971;
+	b=pHjC+LZP3aM5p0OI9R9NpcjB0bnUY9IcpvV1NFZWXg8l+ByFWni4oHBsb0bAjjZu7ivy
+	 FgLh7I1vmW3nJM+97M/q77uU70pSi1zImBk+CmRhvU9uHqf7a7gOtfO253tjazf/jO5tQ
+	 Er3Vf9zDXNNysgoXr3ydiEznATIM1bHZLzbSiCcatZhdqf1GghxQEcLmDkHOgNrmCPTZW
+	 MMu5cs9F/m4fcCSShTuYIp0t3zs9ioRCalXlKgol3Zk7ztVR7IzL9QpSDVfP9WJd0zHzW
+	 +pVXd0shvukKerq+ev8+XQV+NlK1zaGzGGfqf+gCfX49vd7hOrnkjBzSxpJ7AbFxhcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440971;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=r/CZr5+MJr2IBT69l4Oepvu71FWXFB10PoSg5jYids8=;
-	b=aKM7lPE+PPNLaMUvlmbevHOxIEq7en10xrRjytCclYp9Thb+Aha07L1Foqn1yogytq3I
-	 tX7fDi4nu69wS9pnh0mJlwOYi4je9ChImDL99xmHYm8jBvrLHBP1K1ub3fEU8vkcCspWy
-	 T4iYrRU4mTWywCFfgUz9hh2O8WBW6/JTxePD7qRiLQl+0TR/IWkW9R7bfqJ8NREcJqN4W
-	 bAIhqeSWy0vvnQ9jwu0bNcjxL6DtvQGPaa4MsR1VmkSnRHnZ860lpHjb5x/p4c1Smt9/I
-	 tahc/KkUaP9MUNKC64IYpKZgpvvh+DEpr9pfR6A3e2G7rFcHgkPP1z9O6wnhxMOljkQ==
+	bh=27pTnX7xFlhMn6e1m9a1IzavKtQOpOUyI3b3s14DP4Y=;
+	b=bfi53SckOKcHncwbCp3RfzFXjp/Q49j/M33wb8BgbbO2QhY5UsVZWZQ3YjjNG+p9a2q0
+	 5FdeVSWEhJ8sg+NX/gv/tvuisT1s1AJejcujAm6TpApkIHswBDmenGM84q2MXd5y14smF
+	 AFssmiaVVIzzlvFhA8FM73w8sI0NFQLGVTctabVMUc0GxQE5IbBd8O2k9YPTQSxaszYkZ
+	 yIsIsTLu5oRNwLOETfkCAZk6dZxdebCnQoCRxg27QSHIkIjmgSO1ZozUxr923H5UbINo0
+	 /LsrvkxOih1mBepmBpdvNFB8Jv1Xg+Pa5bsGz5+Bxo3ZbW1jrAqWWkqkxlTPKjgFhjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4cUel8w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fQsqhQpp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792E6606A320;
-	Wed, 16 Dec 2026 17:09:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44600606A31D;
+	Wed, 16 Dec 2026 17:09:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4cUel8w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7B391F01562;
-	Wed, 16 Dec 2026 17:09:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fQsqhQpp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9680E1F01562;
+	Wed, 16 Dec 2026 17:09:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440968;
-	bh=r/CZr5+MJr2IBT69l4Oepvu71FWXFB10PoSg5jYids8=;
+	s=korg; t=1797440971;
+	bh=27pTnX7xFlhMn6e1m9a1IzavKtQOpOUyI3b3s14DP4Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j4cUel8wTy6UoJOJI405VQRmwsSkMYHipYvMQVteTDtZY0RfRSEOV1YpIFXbut/lS
-	 NfdkINGku79GcjMr6k1ZYeDkhCpLsmpkXJbVXhb+CQaV/15OMQBxtBr1Iqi7pUqfG6
-	 +LYAE3uFM5rGLREMpowYBg/gcFUrdNKm9iYbi/0A=
+	b=fQsqhQppvY9s/IcnrAgq0Fy6JSmINydMEndY5sVB0chqZEXEKKQJ1rFgRHV2TBYxh
+	 isOUXEoJvJCCuMypfHKqREnF74Lrs9Iih7N/xtHb9jgfesUj+9GOTiFyYl+F7Xljbo
+	 nPu3toKMW233NZsnH0ibjX9utFJ5EQCCoEE83tso=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	zeroday zhao <zerodayzhao@tencent.com>,
-	Henry Martin <bsdhenrymartin@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 256/747] bpf: Fix verifier model mismatch on __sk_buff.remote_port narrow read
-Date: Wed, 16 Dec 2026 15:45:26 +0100
-Message-ID: <20261216145312.776655615@linuxfoundation.org>
+Subject: [PATCH 6.12 257/747] ipvs: update flags and seqs in backup server under lock
+Date: Wed, 16 Dec 2026 15:45:27 +0100
+Message-ID: <20261216145312.802816128@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,64 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Henry Martin <bsdhenrymartin@gmail.com>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 4722bac72de6f220e3e89fad04588ce606d49e6e ]
+[ Upstream commit f3aff3d80b5793dbec1ad4081e2f3bb40aff5fd3 ]
 
-On little endian, the ctx access conversion for __sk_buff.remote_port
-loads the 16-bit skc_dport and shifts it left by 16, producing a
-4-byte value of up to 0xffff0000.  It reports its width through
-bpf_target_off() as 2, the member size.
+Sashiko reports that we modify the conn flags and seq values in
+the backup server without holding cp->lock. The same is true for
+other fields such as state, old_state and timeout which are
+modified by protocols under lock.
 
-A 2-byte read is a narrower load of this 4-byte ctx field, but the
-fixup pass only masks the result when the access size is smaller
-than the reported width, so the masking is skipped.  The verifier
-models the register as [0, 0xffff] while the runtime value is
-[0, 0xffff0000].  Arithmetic the verifier folds to a constant can
-therefore take any 16-bit port value at runtime, enabling
-out-of-bounds reads and writes relative to map values.
+Extend the locked region in ip_vs_proc_conn() to update the
+fields atomically.
 
-Report the real produced width (4) so the fixup pass applies the
-usual RSH/AND masking to narrow reads.  Full 4-byte reads are
-unaffected.
-
-Fixes: 8a31db5615667 ("bpf: add access to sock fields and pkt data from sk_skb programs")
-Reported-by: zeroday zhao <zerodayzhao@tencent.com>
-Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261105060331.1912252-1-bsdhenrymartin@gmail.com
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/filter.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/netfilter/ipvs/ip_vs_sync.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/filter.c b/net/core/filter.c
-index 8d82e68b49bc3..6541fc7360a48 100644
---- a/net/core/filter.c
-+++ b/net/core/filter.c
-@@ -10049,13 +10049,19 @@ static u32 bpf_convert_ctx_access(enum bpf_access_type type,
- 	case offsetof(struct __sk_buff, remote_port):
- 		BUILD_BUG_ON(sizeof_field(struct sock_common, skc_dport) != 2);
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index 4fa74d4fa0461..3110f3e2e2c08 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -868,6 +868,7 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 			    unsigned long timeout, __u32 fwmark,
+ 			    struct ip_vs_sync_conn_options *opt)
+ {
++	struct ip_vs_conn *cp_new = NULL;
+ 	struct ip_vs_dest *dest;
+ 	struct ip_vs_conn *cp;
  
-+		/*
-+		 * The converted value is 4 bytes wide, not 2: on little
-+		 * endian the 16-bit port is shifted into the high half.
-+		 * Don't use bpf_target_off() here, it would report the
-+		 * member size and the narrow-load masking in the fixup
-+		 * pass would be skipped.
-+		 */
-+		*target_size = 4;
- 		*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct sk_buff, sk),
- 				      si->dst_reg, si->src_reg,
- 				      offsetof(struct sk_buff, sk));
- 		*insn++ = BPF_LDX_MEM(BPF_H, si->dst_reg, si->dst_reg,
--				      bpf_target_off(struct sock_common,
--						     skc_dport,
--						     2, target_size));
-+				      offsetof(struct sock_common, skc_dport));
- #ifndef __BIG_ENDIAN_BITFIELD
- 		*insn++ = BPF_ALU32_IMM(BPF_LSH, si->dst_reg, 16);
- #endif
+@@ -928,9 +929,6 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		flags &= IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		flags |= cp->flags & ~IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		cp->flags = flags;
+-		spin_unlock_bh(&cp->lock);
+-		if (!dest)
+-			ip_vs_try_bind_dest(cp);
+ 	} else {
+ 		/*
+ 		 * Find the appropriate destination for the connection.
+@@ -957,6 +955,8 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		}
+ 		if (!(flags & IP_VS_CONN_F_TEMPLATE))
+ 			kfree(param->pe_data);
++		cp_new = cp;
++		spin_lock_bh(&cp->lock);
+ 	}
+ 
+ 	if (opt) {
+@@ -988,6 +988,9 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		else
+ 			cp->timeout = (3*60*HZ);
+ 	}
++	spin_unlock_bh(&cp->lock);
++	if (!dest && !cp_new)
++		ip_vs_try_bind_dest(cp);
+ 	ip_vs_conn_put(cp);
+ }
+ 
 -- 
 2.53.0
 
