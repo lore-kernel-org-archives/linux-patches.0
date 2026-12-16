@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441782;
-	b=RTjoiWJGCWdv1WYgKzQWoo17GUdjd8JZ1rOYXzJQhXh8FgQXJNl2L5GIALULnUVH5ATB
-	 eSujRRYBSviEjLOopoSQ4AvuiLjC77S0IviJeP/WAgCb7VsEVtJY0yp/9zozLpofMzf89
-	 fHIvW/s0qyC4Oth2VBfMukuQGLVojcZ5pkJcjzFkuujge4ApdDKbsMujReL9S/I68t0nn
-	 ZyZ4QmJsRhyJP7rMAnpHO/loFtGbqllZeay8f7egQHO4+XoABLYcO7doSfSel1gyMAhz4
-	 9RDejAAvqpaHvp+qT94KJMKgs30cynun3S5BEeRtPVIDqZ8kyx9TajNyQxVIbWi6Fqg==
+	t=1797441784;
+	b=4c8gxhKr9CXtK15i9n1i8n+8x5ehmKgFRaY70aAaaaa+T4B+29a/YgLfNsXugmmGOxe3
+	 ocCeBxsZCbyAKNvCfyzof3pbhaRaqTlH5D+odNmw/F2GbHDvpNSGIpqwBFdIzhb5XRBl7
+	 gDPEa1g/HGMn9tHjtFUZn7wBnval9l8DSt+vOWxtD2fY0UtOlVZBxiBuOZmp7LaBG3brH
+	 b9nZot7DsCv8SNamCpgY1HcklwjOMx5amKHSY6vxHNFsfosxPqWeuIHDWYw/HVkJWHP6C
+	 oCASZ+zIqO+JoSvpJmA4qnYuvb7l/xalKOhrLhm3VsNSGAhx0AuCAEc8EON5Lsh3tJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441784;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lUMos1hAs9gtf/v0vg42w/LLFpevA2pxOq1w6mrudWk=;
-	b=MiXTxWnyODHaKaGXNjnjfK1mWikT70WuynmPLuYKd+mMfcdrh85AJpGH8hJU31UJm1CW
-	 ZDmlox6VT0igUlkc6lvup4XoeEXzZRmLcxyYIX0jHyPRLDv/HUQ13cSsC5tr1AqSymhlX
-	 LYeWNDjWWhh0rWv3/Cqtz8TyY9oj7NpFjGbz2NHVqA4VKQUlCM6ldrvvvZWalxUPfMoW8
-	 h69hrLuVA3I0nlZQEtPvjOY23bhu4VQqZoEsfNPwhElGUZUBThQWcQbp+pqb+ZC9JO2we
-	 A13fQqEYhnpH+aWjZ3mcyB52DFFRh+b6mf+HukM8oUkWJUTFNFB5luvpeOoSCOdnebw==
+	bh=5TBnfAjC/u2hZLB/eaQ7vyjZ/7yW3vDM5mDyIIETBWA=;
+	b=DtNz/Ei9Cd5uw6RX6J3UZh8GT3j5XMe5CBDtd9Os4bwJmngm8ueFsUU+dQk5QYJwUDWb
+	 2Kw/7Hq7lgL8h9lIzWAF1nls9/DMRHviR1MkVOXoXiL9YpU+jwLD3tLib0ofj+IXf3cvO
+	 GMgwsVEFuTu4EOYNFvSO9jJelpQQ9T4ytzIwVnkbxuZcvHlnDAkt+H7Vm/sA1duplczYI
+	 h5OdNAstumYZFSR7XomOsy6zjs3k4f0UOwFWOcXI6TVpT8lda6t+9TnWEbaU+rln4qvi+
+	 6CefMbaqDM81+N1YnMZTq772zBxsW4suSa/FXkdfir8lUEV/MsCwt8oEbE5LYHKNJ0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkahn9DX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BblKNdtZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1337B606A31D;
-	Wed, 16 Dec 2026 17:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE39A606A31D;
+	Wed, 16 Dec 2026 17:23:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkahn9DX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 66A8B1F00936;
-	Wed, 16 Dec 2026 17:23:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BblKNdtZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D28C1F01562;
+	Wed, 16 Dec 2026 17:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441781;
-	bh=lUMos1hAs9gtf/v0vg42w/LLFpevA2pxOq1w6mrudWk=;
+	s=korg; t=1797441784;
+	bh=5TBnfAjC/u2hZLB/eaQ7vyjZ/7yW3vDM5mDyIIETBWA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tkahn9DXHnbBBWfkiQ+Ncl1zzffoTLmL/iGZr/0zEmguUFv3TIen43KJ3sAhfRmCp
-	 AI+c6spRZ3JzFMoz3sD9tSzuRMEYxq3lGTAjeIIlDA0zReFzdNCOSjw8Q2f8H0FDR0
-	 aAUhDepiRgYlLeEe/4k+6yM7eoGQwCsGNn42nRwI=
+	b=BblKNdtZa7Xaj+aHl6W8PwtiMfolnJ4B3yGeqKwpZ94bRdyI5kEn0j4kXB+g/j6d6
+	 pROq/6+xbDmUlxpBM4Hv0ry4qaIfjizhEpQopf3OCq+cmQH3u/q40zoegOPxR4eVqT
+	 S574Ja7wOeqK2iYUEeYCNLDfnxmr/IR9KamyFLnE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yige Jiang <yigejiang86@gmail.com>,
-	CK Hu <ck.hu@mediatek.com>,
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Subject: [PATCH 6.12 510/747] drm/mediatek: Keep the mutex node reference across deferred binds
-Date: Wed, 16 Dec 2026 15:49:40 +0100
-Message-ID: <20261216145319.671753761@linuxfoundation.org>
+	stable@kernel.org,
+	Cunhao Lu <1579567540@qq.com>
+Subject: [PATCH 6.12 546/747] usb: core: hcd: Skip PHY rollback on failed autoresume
+Date: Wed, 16 Dec 2026 15:50:16 +0100
+Message-ID: <20261216145320.522683097@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,43 +67,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yige Jiang <yigejiang86@gmail.com>
+From: Cunhao Lu <1579567540@qq.com>
 
-commit 1b1dbdb20548d5f100b00ac14eed793196a9d2ff upstream.
+commit 9d8f8d4d28261bd122afa458d5fabd3323b94c79 upstream.
 
-mtk_drm_probe() acquires private->mutex_node and releases that reference
-on probe failure or in mtk_drm_remove(). The component bind callback does
-not acquire another reference, so it must not put the node when the mutex
-platform device is not available.
+hcd_bus_resume() resumes the root-hub PHYs only for non-automatic PM
+events, but its failure path suspends them unconditionally.
 
-If this bind failure propagates through component_master_add_with_match(),
-the probe error path puts the same reference again. A bind attempted after
-probe has returned can also leave the stored node without its reference
-for a later bind or remove.
+A failed autoresume therefore drops PHY power references without a
+matching acquisition. If wakeup is disabled for the controller, it can
+also drop PHY initialization references. Subsequent cleanup can then
+report unbalanced regulator disables.
 
-Remove the bind-time put and leave the node reference with its probe/remove
-owner.
+Guard the failure-path PHY suspend with !PMSG_IS_AUTO(msg), matching
+the condition used for PHY resume.
 
-Fixes: 119f5173628a ("drm/mediatek: Add DRM Driver for Mediatek SoC MT8173.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-Reviewed-by: CK Hu <ck.hu@mediatek.com>
-Link: https://patchwork.kernel.org/project/linux-mediatek/patch/confirmed-20261105-38-2e09963f1b23@gmail.com/
-Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Fixes: 178a0bce05cb ("usb: core: hcd: integrate the PHY wrapper into the HCD core")
+Cc: stable@kernel.org
+Signed-off-by: Cunhao Lu <1579567540@qq.com>
+Link: https://patch.msgid.link/20261106-fix-usb-hcd-autoresume-phy-rollback-v1-1-1ed900ddcd2d@qq.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/mediatek/mtk_drm_drv.c |    1 -
- 1 file changed, 1 deletion(-)
+ drivers/usb/core/hcd.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-+++ b/drivers/gpu/drm/mediatek/mtk_drm_drv.c
-@@ -642,7 +642,6 @@ static int mtk_drm_bind(struct device *d
- 	if (!pdev) {
- 		dev_err(dev, "Waiting for disp-mutex device %pOF\n",
- 			private->mutex_node);
--		of_node_put(private->mutex_node);
- 		return -EPROBE_DEFER;
- 	}
- 
+--- a/drivers/usb/core/hcd.c
++++ b/drivers/usb/core/hcd.c
+@@ -2359,7 +2359,9 @@ int hcd_bus_resume(struct usb_device *rh
+ 		}
+ 	} else {
+ 		hcd->state = old_state;
+-		usb_phy_roothub_suspend(hcd->self.sysdev, hcd->phy_roothub);
++		if (!PMSG_IS_AUTO(msg))
++			usb_phy_roothub_suspend(hcd->self.sysdev,
++						hcd->phy_roothub);
+ 		dev_dbg(&rhdev->dev, "bus %s fail, err %d\n",
+ 				"resume", status);
+ 		if (status != -ESHUTDOWN)
 
 
