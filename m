@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435518;
-	b=mdJ0ztZ94mL/2SmsMe8E3Db0k0/7ADPkOK9yniyYnSbiAD36vOHchA8rA0tjLKzIGVqD
-	 0QYVnmOfYW4ds9YOrmeeIOYGjZdJkrWK+wANeRL0+4GxCys7YaAqUTSHTdYOyfIRtu9wc
-	 03s/g3FhWROe5mEzdpQlSLVLVVRyQggW7wERFg0Q0zL2hOfXg7SfLCGpgp+6TtK9jq4IU
-	 Si43E16Nzob+DEcSrdOqdJABT5lQpG90eWsEoJVaPnJfYoWYt7P7PpydTL5UXkbPJR6WJ
-	 CQvC6x2Tb3nw0vd17tnX41dVolHeT/onRmp8blUzHNIk8394TybjbJha1NcLrtWM6DQ==
+	t=1797435520;
+	b=ZutTDHFYJ2B17e+y+/YfgP0fHvr4oMxcu2e4bnipXxhnGUvnANiCvyHMw/ERaZiVR8Wf
+	 nBwm56JgbVj5xjEiyU2ytLaK+To1lhkeEFSEBrTqdP0K3DkHVORBnzGaKT9wzDaRWOwoM
+	 +wIvzl8swVBANbMbtEoQ+JBPZIk85RNuBVUQsrzkM9eHBy1FK4xBS6WjdfNB7A6ZC3cyP
+	 tSvSU9dK9A8s8dpllknoRL/G7kG/cCsIkfDLotUPxWje8/1LEGUMtZt6ZdiV1DrAFkzKB
+	 XMmBQoHhHYulhxQ3L/oTFHqaye7Pr3Ua++gkysabOrltUhXsmLsOUDY/TQupYXfdOgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435520;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5PJmwKo0MtlQW+IPXIiw9HiPoQd0oK4S0JASFN/iDfI=;
-	b=a+jLaHvYnfLNSlwGAO4ReqgnuI3heCPRckVdpwuUr9bJAoNFZq8Lb3fOghoZQC9nvL2z
-	 e+y4qNVnSEz7f0l/Qtee17UyGJSW4MMDUHKlnfk0aSfgLLr/pPAqYlQqUgYWqpH5nhs+L
-	 elL65rbIyAYx2ViXvPT4FZrviqbNdj7dSdPqOSrb1A4GlS9bwQe+n18KMihZyr8Izs+WC
-	 BldKAIi7ffSEQ1+71saVwHYkP9nfsexFR/yPP9vTNSOEhkp1c0XcC2xs4lJZPVRxyMVMp
-	 4ZfV8s3faC52iif3bkCsai2PJrVQikvofzW5Dhbgt+5Nwgn6v2CT16S5pX/vg5adrAw==
+	bh=2pSwMVrYDio2gCaBxwCNRKLKk7MREbw0YQmNtLxRywI=;
+	b=zSTftjC7jp6o2fw97OeLnMT/wzidKgaautCGvO+rz4CnegjxV1OKNSPMpUuS07V3ZyJk
+	 4gxhcswdkVZCiCkeLi4R2/O4OKxuZdhJ3V1ePWozfrpcvIgjzOLq0ADw1oruqvOCpOF6H
+	 ob8MXIPjPjdm9yoKcTw1Eu21/D8Xll7OJVTI50hVyooOqK5PWH89UcUQSgbuQ76B1xz5x
+	 Fk3/JJCkHFAssPgyGhOU2Mg4Ke+x7bsxW40BocLbyIOanFV01YCcrOJZ7fKrChYhhIJeh
+	 3CwJxY0PkkOpFU31gEeKkJTqxpwPuied8vZ2r/SIfFoxfA9j81vX1+DDgb4egI0j/7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aBz+WqB0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aZTfl4CA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD3C606A31D;
-	Wed, 16 Dec 2026 15:38:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E54606A31D;
+	Wed, 16 Dec 2026 15:38:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aBz+WqB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B5B91F00936;
-	Wed, 16 Dec 2026 15:38:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aZTfl4CA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17EE11F00936;
+	Wed, 16 Dec 2026 15:38:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435517;
-	bh=5PJmwKo0MtlQW+IPXIiw9HiPoQd0oK4S0JASFN/iDfI=;
+	s=korg; t=1797435520;
+	bh=2pSwMVrYDio2gCaBxwCNRKLKk7MREbw0YQmNtLxRywI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aBz+WqB08yvoCjDUEwQy8jRh2vzZS4p6o99MS8uL3DXmrLXSpFcjHnRmhv0oluezN
-	 1+McWEB8Panoc/B38Z3uSUybZ2zMINPrz+vqQMtdLSeZ00JDF08ch1Ij//bFzATA7h
-	 QDvmI1Y6n8Lhkl0LOayZLUgp40AutN7z26WQiQao=
+	b=aZTfl4CANsM0a82YZ9y4FJLZI4UG2n30xcAizU6nGPkYg8GkJEZhfIYnimCcnOg4y
+	 NhUsWBgfkP++HDTFAqyBlgIsMwZKjLZ/8JwpZ51CODwYiCZpfueBdCQfQpGHAqWx+l
+	 8BeHuO70cO8XcLCSsHu6iPGUFZQiHQ0aklJ+sI20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Weiqin Zhu <zwq939681378@gmail.com>,
+	Lyude Paul <lyude@redhat.com>,
 	stable <stable@kernel.org>
-Subject: [PATCH 7.3 0727/1124] usb: core: quirks: Skip device qualifier for BEITONG BTP-PG01A
-Date: Wed, 16 Dec 2026 15:47:48 +0100
-Message-ID: <20261216145400.995269352@linuxfoundation.org>
+Subject: [PATCH 7.3 0728/1124] usb: core: Add quirk for Gigabyte Aorus Waterforce X II AIO coolers
+Date: Wed, 16 Dec 2026 15:47:49 +0100
+Message-ID: <20261216145401.019284634@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,47 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weiqin Zhu <zwq939681378@gmail.com>
+From: Lyude Paul <lyude@redhat.com>
 
-commit 791019eeea1114bbe2554b2fadcac0dec4e6efe3 upstream.
+commit 5940f76c05c4cef02f4c36f3920d22a6c2114a78 upstream.
 
-The BEITONG BTP-PG01A wireless controller dongle initially enumerates as
-4131:800c. Device qualifier requests fail with -EPIPE, followed by
-failures to read the configuration descriptor. After port recovery,
-the dongle can enumerate as 045e:028e with only two interfaces, leaving
-the vendor configuration software unusable in a Windows guest.
+The "Aorus Waterforce" is one of those fancy gaming water coolers that
+comes with fun LEDs and an entire dedicated LCD screen. A minor issue I've
+noticed with this cooler on Linux, is that we fail to actually
+reset the device when coming out of standby, ish:
 
-Add USB_QUIRK_DEVICE_QUALIFIER for 4131:800c to skip device qualifier
-requests. The dongle then enumerates as 20bc:5162 with five interfaces,
-including three HID interfaces, and the vendor software works through
-USB passthrough to a Windows VM.
+  [  281.652184] usb 7-10.4: reset high-speed USB device number 7 using xhci_hcd
+  [  287.179843] usb 7-10.4: PM: dpm_run_callback(): usb_dev_resume returns -5
+  [  287.179854] usb 7-10.4: PM: failed to resume async: error -5
 
-Tested both usbcore.quirks=4131:800c:i and the built-in entry on an xHCI
-host. The patched kernel was tested without a dynamic usbcore.quirks
-entry. The configuration-request size quirk alone did not resolve the
-enumeration failure.
+Generally this isn't fatal, as even when the water cooler doesn't resume it
+will still reconnect itself moments later:
 
-Signed-off-by: Weiqin Zhu <zwq939681378@gmail.com>
+  15:48:12 GoldenWind kernel: usb 7-10.4: USB disconnect, device number 14
+  15:48:12 GoldenWind kernel: usb 7-10.4: new high-speed USB device number
+     15 using xhci_hcd
+  15:48:14 GoldenWind kernel: usb 7-10.4: New USB device found,
+     idVendor=0414, idProduct=7a5e, bcdDevice= 2.00
+  15:48:14 GoldenWind kernel: usb 7-10.4: New USB device strings: Mfr=1,
+     Product=2, SerialNumber=0
+  15:48:14 GoldenWind kernel: usb 7-10.4: Product: Castor3
+  15:48:14 GoldenWind kernel: usb 7-10.4: Manufacturer: ITE Tech.
+  15:48:14 GoldenWind kernel: hid-generic 0003:0414:7A5E.000D:
+     hiddev98,hidraw2: USB HID v1.01 Device [ITE Tech. Castor3] on
+     usb-0000:74:00.0-10.4/input0
+
+My guess here is that the device simply doesn't support resets properly -
+since that seems to be the only quirk I've found that actually works. Note
+that the device still ends up disconnecting and reconnecting after resume,
+but this seems to be normal behavior.
+
+So, let's fix this by adding the USB_QUIRK_RESET quirk for this USB device.
+This seems to work perfectly fine and prevents us from getting the
+aforementioned errors on resume.
+
+Signed-off-by: Lyude Paul <lyude@redhat.com>
 Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261026151003.16869-1-zwq939681378@gmail.com
+Link: https://patch.msgid.link/20260824195419.234898-1-lyude@redhat.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/usb/core/quirks.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
 --- a/drivers/usb/core/quirks.c
 +++ b/drivers/usb/core/quirks.c
-@@ -640,6 +640,10 @@ static const struct usb_device_id usb_qu
- 	/* GameSir G7 SE */
- 	{ USB_DEVICE(0x3537, 0x10a0), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
+@@ -217,6 +217,9 @@ static const struct usb_device_id usb_qu
+ 	{ USB_DEVICE(0x03f0, 0xa31d), .driver_info =
+ 			USB_QUIRK_DISCONNECT_SUSPEND },
  
-+	/* BEITONG BTP-PG01A wireless controller dongle */
-+	{ USB_DEVICE(0x4131, 0x800c), .driver_info =
-+			USB_QUIRK_DEVICE_QUALIFIER },
++	/* Gigabyte ITE Tech. Castor3 (Aorus Waterforce X II AIO coolers) */
++	{ USB_DEVICE(0x0414, 0x7a5e), .driver_info = USB_QUIRK_RESET },
 +
- 	/* DELL USB GEN2 */
- 	{ USB_DEVICE(0x413c, 0xb062), .driver_info = USB_QUIRK_NO_LPM | USB_QUIRK_RESET_RESUME },
+ 	/* Creative SB Audigy 2 NX */
+ 	{ USB_DEVICE(0x041e, 0x3020), .driver_info = USB_QUIRK_RESET_RESUME },
  
 
 
