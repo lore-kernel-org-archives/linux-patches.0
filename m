@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436693;
-	b=BDUT14v8RDHHZKe+rFMAbLkKuWp7ZoPGnl8cvhyvrvZMrRO9HA1ro58Mp0FcKWaFuPRj
-	 XcIk5IHTswWewjqkOq9sZBGG6jkIlUjKMk0drL2C/ZizZJpQktW15duRZjKCdant3ICKO
-	 /Ah6Y4smetK+j+BE5+2S0iTziXGSFuSfc2BBXsl2zA4S93hchfmzzIrMaFHGvvxwpNv/K
-	 KsvJzPHr7kWOAwXacBpd2dp+5q4fml1QuwtZ0dj72r6czQOwzdJ2ncfyHjExtgJTMTcuG
-	 Q3TstHzjO2IdUJenVrmkG6AZmSE3oDkBssU4wnOqAb6vu9Sx1K48mZUW4bjd59S1AqQ==
+	t=1797436696;
+	b=acjEvSPDTb53XUeyuxY4o/gxYCtANI6KcYaJhaPCGYyVYSDC2xapN5WsPJHUsgqpQ7eK
+	 3fvmjUJIXwOeag6JbeIqtY6eQGOl1xSVbmB5kc5PK8qga/HloOEeG7OCbv+0aSSaZ/on9
+	 lXDHiMjxebbaQrWZGYJoMJPQBcH2vOM844eVTtjesdLS4E6ZciEFX+1ohfI3pHpK9jevH
+	 U42Cld/HSEC7fBh4IFZgxg6maUlty+f4JmSkVIvs3nJEoZQyEVf28S/XHzbItA6vNzc1r
+	 uirZQ3dJkZztVBnmORiKpSP51vxwKmzEvclbK+YZtWVc9xPyY5YcNpHQYwDqm1n+T5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436696;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XHh+a+GdPtj/ThjyQqeR5guTQCnCJdE9X2HxABStkvY=;
-	b=L4f0ckEQY1nRoAZpsiaXTb7r9LqHnHgp3KDfwBx/VLEPQTqeQgGLWT0D8+ktXZjyrf1/
-	 GAImi64w7g8pmWGzjpgum8RC7ZmYA3QuuEV/kUXpAQfbcB4yPxx2m8bjpKHRU8OwsCpzH
-	 woQ/wJ5vPUixhgExldRTRauDhvB5yQTQipH0lx7eAi0LB+oO6Tj79QiJT1yD7nKutoQOD
-	 eg+c135iwpSB7WTlL0cEmBLwDObs08Qpepx1wl6/AnZ33Bw+MHNE8Dytds5oNs/6Naqsn
-	 /QHpjDPPzcvj84ix+7Wzs48W9MVxJ12ekCWNVj4KuTcMBqqZN8DbHp2+6L1LZITidLg==
+	bh=iBXsjlKv7C7hZDHpRZO5m7JuSN1C7MkS3fiw3d6Rxno=;
+	b=zqHVoknXUpBRXRRphkoNILBFFwp11pSf5/pjPHcf4aoJuNR1HKYSz4bmPgiV/p5r8/sj
+	 mO062ViLsimpuWs3J8gtGSz0SerSoynxFOTcQcaqi2UBHxFlgyQolTw82e4X1P0tgRzpA
+	 hP+xi1BHU1wvMvp0dhwccjjxfHYouhXRt7lKFvTfRH1jZ0hjWaVxEWoIIDg6PqoehGx1A
+	 Pae+Wrcm6ToL1q7bVfH+ckt2GUMVHaoxJBo4oWr08yDPu+qWaSPV+ycdvLFgITWQ4M3Dp
+	 Hc15hmEziCYqNiAn0FrSmvPtn7MS2eo/oM2t3DClwyY+uzQXXbxOU19yWlaydoo2vPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lhzVXLap;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F780ukuZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCCE606A31D;
-	Wed, 16 Dec 2026 15:58:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EAED606A31D;
+	Wed, 16 Dec 2026 15:58:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lhzVXLap
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2E11F01562;
-	Wed, 16 Dec 2026 15:58:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F780ukuZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D51051F01562;
+	Wed, 16 Dec 2026 15:58:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436693;
-	bh=XHh+a+GdPtj/ThjyQqeR5guTQCnCJdE9X2HxABStkvY=;
+	s=korg; t=1797436696;
+	bh=iBXsjlKv7C7hZDHpRZO5m7JuSN1C7MkS3fiw3d6Rxno=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lhzVXLapWsyni7wMyodLwjui8qs6SYWEJamdrv80/mOCkx6JGGna8Le7iGCEGADok
-	 qY7PSfu9jUpvduPfsR2QqoJKciL+c61ZHRZ/a+Jk1z5G8mF9AA3TWvaGf3Pdvrt3yC
-	 vKcWeQQ6vYwWpZZL/rPgpGJdl3NZ4a0JyN0KRIXM=
+	b=F780ukuZ05Q/ozFB+wxoXw7suJTijEXnFenrHDw56mUv+9QujEgRAzDiJts3Mwzop
+	 3LKCppawak8pTwhV5Pfj0GAvxgKvXVKX7NbYFsccziMaZkmHKk0Wke20OZ5VlesqlT
+	 +4S1bTyrc/kupkDg3MTYfqmYdafIQiKPG+ZTv4fg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yang Xiuwei <yangxiuwei@kylinos.cn>,
-	David Sterba <dsterba@suse.com>,
-	Dickson Wu <dickson.wu@certik.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Jason Xing <kernelxing@tencent.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 018/986] btrfs: dont stash io_uring encoded data across -EAGAIN
-Date: Wed, 16 Dec 2026 15:37:57 +0100
-Message-ID: <20261216145329.848190059@linuxfoundation.org>
+Subject: [PATCH 6.18 027/986] xsk: fix use-after-free of xs->skb in xsk_build_skb() free_err path
+Date: Wed, 16 Dec 2026 15:38:06 +0100
+Message-ID: <20261216145330.110959154@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,91 +70,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yang Xiuwei <yangxiuwei@kylinos.cn>
+From: Jason Xing <kernelxing@tencent.com>
 
-commit 51562a8cb11628d3a5e105b4c347ec5473e5745f upstream.
+[ Upstream commit 0f3776583d282550dbafe6082a914efcf9094d59 ]
 
-Returning -EAGAIN while leaving btrfs_uring_encoded_data in the cmd PDU
-leaks if the request is cancelled or the ring exits before reissue.
-io_uring does not free driver PDU allocations on cleanup.
+When xsk_build_skb() processes multi-buffer packets in copy mode, the
+first descriptor stores data into the skb linear area without adding
+any frags, so nr_frags stays at 0. The caller then sets xs->skb = skb
+to accumulate subsequent descriptors.
 
-Write: io_queue_sqe() always issues with IO_URING_F_NONBLOCK first, so
-return -EAGAIN before allocating and free data on every exit.
+If a continuation descriptor fails (e.g. alloc_page returns NULL with
+-EAGAIN), we jump to free_err where the condition:
 
-Read: free on nowait -EAGAIN too; only -EIOCBQUEUED keeps the allocation
-for btrfs_uring_read_finished().
+  if (skb && !skb_shinfo(skb)->nr_frags)
+      kfree_skb(skb);
 
-Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
-Fixes: e32dcdb0af9f ("btrfs: add io_uring interface for encoded writes")
-Signed-off-by: Yang Xiuwei <yangxiuwei@kylinos.cn>
-Reviewed-by: David Sterba <dsterba@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+evaluates to true because nr_frags is still 0 (the first descriptor
+used the linear area, not frags). This frees the skb while xs->skb
+still points to it, creating a dangling pointer. On the next transmit
+attempt or socket close, xs->skb is dereferenced, causing a
+use-after-free or double-free.
+
+Fix by using a !xs->skb check to handle first frag situation, ensuring
+we only free skbs that were freshly allocated in this call
+(xs->skb is NULL) and never free an in-progress multi-buffer skb that
+the caller still references.
+
+Closes: https://lore.kernel.org/all/20260415082654.21026-4-kerneljasonxing@gmail.com/
+Fixes: 6b9c129c2f93 ("xsk: remove @first_frag from xsk_build_skb()")
+Acked-by: Stanislav Fomichev <sdf@fomichev.me>
+Signed-off-by: Jason Xing <kernelxing@tencent.com>
+Reviewed-by: Alexander Lobakin <aleksander.lobakin@intel.com>
+Link: https://patch.msgid.link/20260502200722.53960-5-kerneljasonxing@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/ioctl.c | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ net/xdp/xsk.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
-index 4484ac0e1de19..b12992a561fcb 100644
---- a/fs/btrfs/ioctl.c
-+++ b/fs/btrfs/ioctl.c
-@@ -4904,7 +4904,7 @@ static int btrfs_uring_encoded_read(struct io_uring_cmd *cmd, unsigned int issue
- 	ret = btrfs_encoded_read(&kiocb, &data->iter, &data->args, &cached_state,
- 				 &disk_bytenr, &disk_io_size);
- 	if (ret == -EAGAIN)
--		goto out_acct;
-+		goto out_free;
- 	if (ret < 0 && ret != -EIOCBQUEUED)
- 		goto out_free;
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index bcb291e9f89d2..1b538600284c6 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -1077,7 +1077,7 @@ static struct sk_buff *xsk_build_skb(struct xdp_sock *xs,
+ 	return skb;
  
-@@ -4946,8 +4946,10 @@ static int btrfs_uring_encoded_read(struct io_uring_cmd *cmd, unsigned int issue
- 		add_rchar(current, ret);
- 	inc_syscr(current);
+ free_err:
+-	if (skb && !skb_shinfo(skb)->nr_frags)
++	if (skb && !xs->skb)
+ 		kfree_skb(skb);
  
--	if (ret != -EIOCBQUEUED && ret != -EAGAIN)
-+	if (ret != -EIOCBQUEUED) {
- 		kfree(data);
-+		bc->data = NULL;
-+	}
- 
- 	return ret;
- }
-@@ -4982,6 +4984,11 @@ static int btrfs_uring_encoded_write(struct io_uring_cmd *cmd, unsigned int issu
- 		goto out_acct;
- 	}
- 
-+	if (issue_flags & IO_URING_F_NONBLOCK) {
-+		ret = -EAGAIN;
-+		goto out_acct;
-+	}
-+
- 	if (!data) {
- 		data = kzalloc(sizeof(*data), GFP_NOFS);
- 		if (!data) {
-@@ -5050,11 +5057,6 @@ static int btrfs_uring_encoded_write(struct io_uring_cmd *cmd, unsigned int issu
- 		}
- 	}
- 
--	if (issue_flags & IO_URING_F_NONBLOCK) {
--		ret = -EAGAIN;
--		goto out_acct;
--	}
--
- 	pos = data->args.offset;
- 	ret = rw_verify_area(WRITE, file, &pos, data->args.len);
- 	if (ret < 0)
-@@ -5080,8 +5082,8 @@ static int btrfs_uring_encoded_write(struct io_uring_cmd *cmd, unsigned int issu
- 		add_wchar(current, ret);
- 	inc_syscw(current);
- 
--	if (ret != -EAGAIN)
--		kfree(data);
-+	kfree(data);
-+	bc->data = NULL;
- 	return ret;
- }
- 
+ 	if (err == -EOVERFLOW) {
 -- 
 2.53.0
 
