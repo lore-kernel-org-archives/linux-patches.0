@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439194;
-	b=JuDAs1uVH4eOd8OiLBbpUaoPDMZJ3FkNHMC0GcoFbwRdY4O1bAooeZkr24hfV54w8pzH
-	 q3VuE3FeUwXQFGemWY1ZQxeeIy5PdQbG/QkhSMW+sWwO9ELMFn2i2vNTjqb26JDTlsLcF
-	 43nv25ppWWgNP4GWvgxJN7DGUy4lEXF5J9wF6/tEA8OQDiOakhCy3Ov2pc+1po3XIZuJl
-	 wO1mxbf6cSEzIt381ds+MERxyrHs+kKbfLEnHOJp+S5ax1rNPmvfcJnVuoSpNK2ZVlDw4
-	 yNcOEgN0BsSvurCO9FHj9JCsX1I/INiK2IrcYeWAgqHnJ1NnNWn86Y6S6sr/RVF5XqQ==
+	t=1797439196;
+	b=Ao+ECWk+K+rWiobPyvQRoD/6UMAOQ7H/XFC2VrIW94roX2k8RvDcjL9qEG5Ef5V29pTN
+	 hD9trxDFUj/P5AjFAGtXZwYPCl5VG2izB7pPXhtwhPo35elxF7/v1BHjQ1Yf2XDYTyWSa
+	 8L0H8CtvruD80BjJSHuA3JwXQyMIIS2w25PSZSo4bzteS+zN7OOkvwSXQMf+JRn8L+c/7
+	 thB6X738MDObKlirRavvE/3nxlJOtLby8veXj1uWsfQALEvOGtS2PuZedFog1MDEOazY7
+	 NIy+VclwkyRJ6+H5ccb2KkrjlL9VBU3m4xqJVWDP5f/Y3ZLDcN2t3M4nE/0BdRldDdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439194;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439196;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=em7JTvjWOwMd4NlwA0G7LwWnXyXiUG4qfmJQoruoLl0=;
-	b=YaOw/lLDSjHydOogI64N0fZr/pq/ub0XTO6hdS56OaUVbNuEnqitUk9gsAV3bgHzX4CF
-	 G/lEsvYw5f4ODED4nfWwf9BweE/TtAilFf5wG+pQ/twTRlu2x785qX0Nu2zZPH1qlnOVO
-	 6axFX/NlMbdxc44en8Nf/nSOFMNJCi2lKPu56X5LvY5u3wC1C5JvL1hA0QudpJfB2il2c
-	 QCEEvaupzDYQ8fG4goZ9ujqrTPipaOuGk79ZsgTNFa86+KGGO80++cbtV2oj2m+BCQJhf
-	 CYo6aEniGuu2tdAjWboujYQOIywcs9fkwtjux4wgU4XE+mMu9vgPSDcL+aKJKhOrrdA==
+	bh=LhkjGQSga7VLZ2PFQCr6l25OGeskODORKQVWGWuNdE4=;
+	b=4pLk/68x7kHwp91t2A0o+Ondh1Zy0BuI9o6AFLh4YTsJQXJelveMFSN7mfjhcGSeNNwE
+	 kLHHx4jf3DuPhGVU7jpFGlkZuxqDcAyvoIj3LBGB4kdMw4SwoP3yOTU8tGO2KDNRASSCA
+	 15Narjs//AVOrkZJVLF0ac7T1j2Lmbrsjla4NfnNyqdPZc+eTfIFMwEgom6hv/+uHVq2j
+	 YoQUsNVdBiZKwMzrBX3qa8ZQOcZ+gMgFv+mWC3lxhgsuJ4c+6Aeo+VAUqNvVNGZdsXlcK
+	 ln7aV6eydSGjEIq9UjWPYZGbSixNA+9e3Pobdlwd6GPSIKl2XPOmsjRruII1h4xdngA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CkU/T3rd";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=00Ezokhl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C29606A31D;
-	Wed, 16 Dec 2026 16:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A80606A31D;
+	Wed, 16 Dec 2026 16:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CkU/T3rd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D7E1F00936;
-	Wed, 16 Dec 2026 16:39:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=00Ezokhl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E2081F00936;
+	Wed, 16 Dec 2026 16:39:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439193;
-	bh=em7JTvjWOwMd4NlwA0G7LwWnXyXiUG4qfmJQoruoLl0=;
+	s=korg; t=1797439196;
+	bh=LhkjGQSga7VLZ2PFQCr6l25OGeskODORKQVWGWuNdE4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CkU/T3rdz94cTKIuEV8MkZxtl/CVX+sUQTMXw15BwaC5c+x1hIlT79DjjWk1fN+PO
-	 vFOGpLyryCELfaOdApN2BdM5pni8W616bLvpJHILmjWSX3cS22XoNwlX6vEI3OZ+te
-	 d2IZGH3NTUdSa+AgCKrGT8Um6jYACM9LEfPd73/c=
+	b=00Ezokhls/bPr5KilRYijoqnwqMrUDUKFMhL9zCbns4NngEI7h9I76UeBhqJnXWso
+	 VPR/OX4+17oOHPRPg0+iP8MGVIemYQqk9JLq9igP/tqVeemkkgJrPXy+w0PiYcP+SR
+	 L4ffCxrA1b+dEsCHjE4QBQiEh4/UswxgaXEWHDvw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ijae Kim <ae878000@gmail.com>,
-	Myeonghun Pak <mhun512@gmail.com>,
-	stable@kernel.org
-Subject: [PATCH 6.18 611/986] usb: gadget: tegra-xudc: Disable reset delayed works
-Date: Wed, 16 Dec 2026 15:47:50 +0100
-Message-ID: <20261216145343.547886337@linuxfoundation.org>
+	stable@kernel.org,
+	Bram van den Heuvel <bram@vandenheuvel.online>,
+	Alan Stern <stern@rowland.harvard.edu>
+Subject: [PATCH 6.18 594/986] USB: quirks: add NO_LPM for Kingston DataTraveler Duo
+Date: Wed, 16 Dec 2026 15:47:33 +0100
+Message-ID: <20261216145343.144807963@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,45 +68,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Bram van den Heuvel <bram@vandenheuvel.online>
 
-commit e2fe662f2f10f1f46a1b00611b73411760609ed4 upstream.
+commit 273ff735fa91261ad3229552dfb3b9578234ca64 upstream.
 
-The devm port-status IRQ stays registered through remove() and can
-queue port_reset_war_work and plc_reset_work after
-cancel_delayed_work_sync() returns.  remove() never stops the first.
+The Kingston DataTraveler Duo (0951:173c) repeatedly disconnects and
+reconnects when attached to a SuperSpeed root-hub port with USB 3 Link
+Power Management enabled. The kernel logs only a plain "USB disconnect",
+with no I/O errors or resets, and the drive re-enumerates about 0.25 s
+later. On a Framework 13 (Tiger Lake TCSS xHCI, 8086:9a13) running
+7.2.11, one drive re-enumerated 72 times in about 5.5 minutes. The same
+drive also disconnects repeatedly on a Dell XPS from around 2016 with
+older kernels, so the problem is not tied to one host controller.
+Several drives of this model show the same behaviour.
 
-disable_delayed_work_sync() drains both and rejects a later queue.
-usb_role_sw_work stays on cancel_work_sync().  The PHY notifier is its
-producer and is unregistered before this cancel.
+The disconnects happen about 0.45 s after the host sends a command to
+an idle drive, such as the first INQUIRY after enumeration or the
+periodic media-change poll. Sustained reads are unaffected. This points
+to the drive failing to exit U1/U2.
 
-This issue was identified during our ongoing static-analysis research
-while reviewing kernel code.
+Disabling LPM with usbcore.quirks=0951:173c:k stops the disconnects
+completely, including during a 497 MB read and accesses after idle
+periods.
 
-Fixes: 49db427232fe ("usb: gadget: Add UDC driver for tegra XUSB device mode controller")
-Cc: stable@kernel.org # 6.10+
-Assisted-by: LLM
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Link: https://patch.msgid.link/20260921230849.502492-3-mhun512@gmail.com
+Another owner of this drive reported the same problem in 2021
+(linked below).
+
+The Kingston DataTraveler 3.0 (0951:1666) had the same symptom and
+already has this quirk, added in commit afaa2e745a24 ("USB: Add NO_LPM
+quirk for Kingston flash drive") after bugzilla #208257.
+
+Link: https://community.frame.work/t/device-incompatibility-kingston-datatraveler-duo/11477
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222222
+Cc: stable@kernel.org
+Signed-off-by: Bram van den Heuvel <bram@vandenheuvel.online>
+Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Link: https://patch.msgid.link/20261101172944.59384-1-bram@vandenheuvel.online
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/core/quirks.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/usb/gadget/udc/tegra-xudc.c
-+++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -3932,7 +3932,8 @@ static void tegra_xudc_remove(struct pla
- 						&xudc->vbus_nb);
- 	}
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -427,6 +427,9 @@ static const struct usb_device_id usb_qu
+ 	{ USB_DEVICE(0x0951, 0x1666), .driver_info = USB_QUIRK_NO_LPM |
+ 			USB_QUIRK_DELAY_INIT },
  
--	cancel_delayed_work_sync(&xudc->plc_reset_work);
-+	disable_delayed_work_sync(&xudc->port_reset_war_work);
-+	disable_delayed_work_sync(&xudc->plc_reset_work);
- 	cancel_work_sync(&xudc->usb_role_sw_work);
++	/* Kingston DataTraveler Duo */
++	{ USB_DEVICE(0x0951, 0x173c), .driver_info = USB_QUIRK_NO_LPM },
++
+ 	/* TOSHIBA TransMemory-Mx */
+ 	{ USB_DEVICE(0x0930, 0x1408), .driver_info = USB_QUIRK_NO_LPM },
  
- 	usb_del_gadget_udc(&xudc->gadget);
 
 
