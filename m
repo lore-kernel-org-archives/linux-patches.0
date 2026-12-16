@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444050;
-	b=ShUdnV0cUFH+QjUQQcYiD46wHd4pwCdcNLwgtm8F2mU8e/Omp5lviCE7KS5RF1+sYA7h
-	 CCG0nC3XsmOIew6GdM/gjphEHv8Dj5AnT+gN0KAypPsv6fghL2bh29M4EMxz2se0ojWM5
-	 EeqTT+2hF09pS4BxX1rSE/lyvbnxXf36iTvJvExDFfrgMWop5B9DAr/Y6tVBft622bhPp
-	 iRzKAAjgdw0S5qu+kxcK31Exg3pTsA/XB+fVDHCVE8/mj4+XVgoSRjp0F0hshNI0Xlvft
-	 9cZM/j5bDwiS5Ef2JT61OP4q+MYCViHXaeaIs2bQZwlVslI+kIyVTFF3SGHp8zUsc5Q==
+	t=1797444053;
+	b=PmzV/v0VkAQKSacAK3CKmyOqKiGgejJzvsqV4PWSgRP6J3FuW26GKnZtmfZxZ1vb4l8s
+	 Z34r71efaBoc0o5ini3gzgG3pU4ji2Jfa3m65k5EMrZfGLhbNRXBzk+vKGBS0Jb7QbIRz
+	 bZz6BCLnM/fvPwvymm9e8CWJeD0EmdMZsEJkgJdZ9ChI4sRC97jmpsclxMzLXDCqU7SvE
+	 FmnXByZgR+DVPqscLvZLgg9n7AcsxWuh7835TuX3xBNSjmTpyzRimkyMSxkHuchp3WMd8
+	 +RgCrihnlg3+mYLNE5qoMZdvStWVurErUWCdJspj0z8ykCJp2zIXZMOlHnw68FZP8TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444050;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZMTqdm87RYcXU7Ok3pdYkANaTDEF71yUl5Kxa8dqp5E=;
-	b=orSa8O/mjGr6FU3fQUVvdAHyn39q8hSVXkQsGJA0Og2oGaHzTDFoufN/NY5rNu3cz1WC
-	 fS3i5jKyssaq/dXNv0YuuL7BDEupWXybMxwpA/YJMWNRjMOeEs8v0JyvhkHYmBYNGGu/I
-	 ZoKe5ppapUXH+lGcCoj/P0SCXRvkHTUvO5KO3yO0JtwK+O5dilEt0wKTblAebXnbBaCCb
-	 D6ynvfCVtspjpI1ieppiH/Y38cTyCVTvhJwQMweBLObRqJnlW0oYx9+xSuc8pMU0QDar4
-	 aIHMaXKXbYiuYPbBh0lcqbBxq3RmSZ9CPgQi7vGFH8YnichAcrLSVwJVW5MZ04wsYtQ==
+	bh=+IvUVdUZX21Zxl9ddIpU/R/pWdJ4T5Pa4g3iyD1+Spw=;
+	b=SnrWR4y0eSgs9qRf3P1BG4Q8IbxZSOMdT5yak7jK39hdDHdJnhwbMjLgQCSL/ZYd7Kjs
+	 htdugG2bplDi61GUg8drtoAHM3C63Al39RMhrt5sdP1gA/mxeUsotQqdfiC7em8BH9smB
+	 w1lFIYgBwI4J4FVzMMCPHzHc6mcoYc4pzD6PxuzNdx8WkytfBxFS4/YKdkurMmSdB+LjZ
+	 wpPicd6sTNcFOw48oz4NobwUF2rny9AH2/eULis/trcVRwGYbH0gqgFJendFXHyIP6j37
+	 FhKZuXS+xRvyosm/RnKR0Rz7CKdFI6NC0EwqEErMiNlfyYJ6WS3Tn0qLYYVgClmPeSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KxOerZD9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yMngbg73;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15F3606A336;
-	Wed, 16 Dec 2026 18:00:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF99606A331;
+	Wed, 16 Dec 2026 18:00:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KxOerZD9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 311B11F00936;
-	Wed, 16 Dec 2026 18:00:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yMngbg73
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69881F01562;
+	Wed, 16 Dec 2026 18:00:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444050;
-	bh=ZMTqdm87RYcXU7Ok3pdYkANaTDEF71yUl5Kxa8dqp5E=;
+	s=korg; t=1797444053;
+	bh=+IvUVdUZX21Zxl9ddIpU/R/pWdJ4T5Pa4g3iyD1+Spw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KxOerZD9s1G/Ue/BkbnuA8HRaABqwxP66Cbb2x+aHZhozqyYaLo7mOCNJyalozySC
-	 xosbkK0L6YPPpupZz6Y7/3OE9ckyz73ZaOT5Yc8sCrYRMpmx7RRlkYHqZezqlUsgp4
-	 ytBf9ajCLEf+MbJy+zi2MixNkl3AsZVRG2r5oksQ=
+	b=yMngbg739MguuweWlIUe0m8lVMZkNz7BBEgckRN4dfMjNtS6q/RQgYvNmy4jL1NuC
+	 +ZT/ar2KxxSZqvF5gX3ESOD1yQqkxt10Fp+TufaB8V/h+7+5PoC1wSn6T8W0cimfO7
+	 /8VG27x6M21w/BZSZoN++ccXWpOwD4Gk2eOo0RqI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+3d9e2c65bdd43a254924@syzkaller.appspotmail.com,
-	co+0b5d5f4d3472df53@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	Johannes Berg <johannes.berg@intel.com>
-Subject: [PATCH 6.6 603/631] wifi: cfg80211: dont parse the SNAP header of a too-short A-MSDU subframe
-Date: Wed, 16 Dec 2026 15:52:59 +0100
-Message-ID: <20261216145310.273342321@linuxfoundation.org>
+Subject: [PATCH 6.6 604/631] wifi: mac80211: handle failure to re-add interface on address change
+Date: Wed, 16 Dec 2026 15:53:00 +0100
+Message-ID: <20261216145310.298260579@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,57 +69,117 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiang Mei <xmei5@asu.edu>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-commit 1ae7fe607a117e3c3c6e30e485b8c0c026519458 upstream.
+commit ce5d626e5dbd7bce8cf817d68c2213fee894bf71 upstream.
 
-ieee80211_amsdu_to_8023s() bounds a subframe only from above
-(subframe_len > remaining), so an associated peer can declare a payload
-Length of 0..7, yet ieee80211_get_8023_tunnel_proto() always reads 8
-bytes from frame->data. With Length = 6 and payload aa aa 03 00 00 00,
-the rfc1042_header match succeeds on the peer's own bytes, and the two
-bytes past the frame are copied into h_proto and delivered up the stack.
-The frame length sets where they sit in the skb head, so the read is
-aimable and repeatable. Injected over mac80211_hwsim (init_on_alloc=0),
-the delivered EtherType is stale heap content instead of the declared
-0x0006:
+Changing the MAC address of a running station interface makes mac80211
+remove the interface from the driver and add it back with the new
+address.  The code assumes that adding it back cannot fail and only warns
+if it does, which is not true: drivers may legitimately refuse to add the
+interface, for example a USB driver that has concluded its device has
+disappeared.  rt2x00 returns -ENODEV from ->add_interface() once it has
+seen too many consecutive -EPROTO errors and marked the device as gone,
+which produces
 
-  aimed at object offset 410 -> leaked 7372
-  aimed at object offset 410 -> leaked 3d31
-  aimed at object offset 414 -> leaked 225f
-  aimed at object offset 418 -> leaked 7573
+  WARNING: net/mac80211/iface.c:306 at ieee80211_change_mac
 
-With this patch the same frames deliver 0006. syzbot reported the same
-read as a KMSAN uninit-value.
+and, worse, the address change still returns success to userspace even
+though the interface is now running but no longer present in the driver.
+Any further address change then attempts to remove the interface from the
+driver again and trips the check_sdata_in_driver() warning.
 
-Only parse the header when the subframe holds those 8 bytes; a shorter
-one keeps the 802.3 length semantics it already gets on a SNAP mismatch.
+Handle the error properly: keep the remove/add sequence, but propagate
+the driver's error to userspace instead of warning about it, restore the
+previous address so that the failed change is not visible to userspace,
+and reject further address changes on an interface that the driver no
+longer knows about.
 
+Fixes: 3c06e91b40db6 ("wifi: mac80211: Support POWERED_ADDR_CHANGE feature")
 Cc: stable@vger.kernel.org
-Fixes: eaf85ca7fecb ("wireless: add ieee80211_amsdu_to_8023s")
-Reported-by: syzbot+3d9e2c65bdd43a254924@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3d9e2c65bdd43a254924
-Reported-by: co+0b5d5f4d3472df53@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261124083327.2037092-1-xmei5@asu.edu
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Link: https://patch.msgid.link/20261121170346.12440-1-25031212351@stu.xidian.edu.cn
 Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/wireless/util.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ net/mac80211/iface.c |   40 ++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 36 insertions(+), 4 deletions(-)
 
---- a/net/wireless/util.c
-+++ b/net/wireless/util.c
-@@ -949,7 +949,9 @@ void ieee80211_amsdu_to_8023s(struct sk_
- 		frame->priority = skb->priority;
+--- a/net/mac80211/iface.c
++++ b/net/mac80211/iface.c
+@@ -266,6 +266,7 @@ static int _ieee80211_change_mac(struct
+ 	struct sockaddr *sa = addr;
+ 	bool check_dup = true;
+ 	bool live = false;
++	u8 old_addr[ETH_ALEN];
+ 	int ret;
  
- 		if (likely(iftype != NL80211_IFTYPE_MESH_POINT &&
--			   ieee80211_get_8023_tunnel_proto(frame->data, &hdr.eth.h_proto)))
-+			   pskb_may_pull(frame, ETH_ALEN + 2) &&
-+			   ieee80211_get_8023_tunnel_proto(frame->data,
-+							   &hdr.eth.h_proto)))
- 			skb_pull(frame, ETH_ALEN + 2);
+ 	if (ieee80211_sdata_running(sdata)) {
+@@ -273,6 +274,15 @@ static int _ieee80211_change_mac(struct
+ 		if (ret)
+ 			return ret;
  
- 		memcpy(skb_push(frame, sizeof(hdr.eth)), &hdr.eth, sizeof(hdr.eth));
++		/*
++		 * The driver may have refused to add the interface back
++		 * after a previous address change, e.g. because the device
++		 * disappeared. In that case the interface is not in the
++		 * driver, so don't try to remove/add it again.
++		 */
++		if (!(sdata->flags & IEEE80211_SDATA_IN_DRIVER))
++			return -ENODEV;
++
+ 		live = true;
+ 	}
+ 
+@@ -284,8 +294,10 @@ static int _ieee80211_change_mac(struct
+ 	if (ret)
+ 		return ret;
+ 
+-	if (live)
++	if (live) {
++		ether_addr_copy(old_addr, sdata->dev->dev_addr);
+ 		drv_remove_interface(local, sdata);
++	}
+ 	ret = eth_mac_addr(sdata->dev, sa);
+ 
+ 	if (ret == 0) {
+@@ -294,10 +306,30 @@ static int _ieee80211_change_mac(struct
+ 	}
+ 
+ 	/* Regardless of eth_mac_addr() return we still want to add the
+-	 * interface back. This should not fail...
++	 * interface back, but the driver may refuse, e.g. if the device
++	 * disappeared in the meantime.
+ 	 */
+-	if (live)
+-		WARN_ON(drv_add_interface(local, sdata));
++	if (live) {
++		int err = drv_add_interface(local, sdata);
++
++		if (err && !ret) {
++			struct sockaddr old_sa = {
++				.sa_family = sdata->dev->type,
++			};
++
++			/*
++			 * Undo the address update, the change didn't happen.
++			 * This also makes sure that a retry with the same
++			 * address reaches us again instead of being filtered
++			 * out by netif_set_mac_address().
++			 */
++			ether_addr_copy(old_sa.sa_data, old_addr);
++			eth_mac_addr(sdata->dev, &old_sa);
++			memcpy(sdata->vif.addr, old_addr, ETH_ALEN);
++			ether_addr_copy(sdata->vif.bss_conf.addr, old_addr);
++			ret = err;
++		}
++	}
+ 
+ 	return ret;
+ }
 
 
