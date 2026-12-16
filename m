@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440901;
-	b=pPO6IH3qzK5B1trfaLVE5OceRCbULR+aTiQXWG+cbPf+KsB6daIRf8wVvgf6SnDA375E
-	 dlHRI+B1kxJ/7Z117Z1TQNA1YiPndXYITZxk3skKXWi8npPnmUkJ8Npn7rNVPc93KpY2j
-	 D4EDxjWDNGzKhjz4B4gS1Kc0QKwYe8aDOdd1BzGYp7hNJnGpvECl9UAv621jgc/WL2Cf1
-	 6H4VjoIZA5lZ61qpedJXXbd/3cqkwTLhWVH6K4s9Npotth1/xe+C/BN4WXzuvF+cy6DKF
-	 ApNhyA8aYdIaqUtSSnr3Znd4lHXnR94+wiYzJX7/ZU2EtVDgL88+i37mdfr+mPs+HUQ==
+	t=1797440904;
+	b=b5zFyw+P12/wCrMgyyGqiKaBtbDm+jn0CFV5uK7IaXlAlLmToKuMN+WoIKU1l8LRKAIb
+	 /jDZGQdkcoXZJrlsLUdJj22l8SCcMZetEQdK0BYzVvlXtgyXlFDee028Rvg9W4TRloCAl
+	 oqwyyrbmoTgm9gTz29ENdNDf+tJDYIKxsZL037b9TfuawPrEf500lgWsCoqGlqz1o157H
+	 VzM5BZoeCAoJ0BMbktvu4krV6LJs8WxV1CbHafOJQUc9VWQhVqYETEuBb2hTYTyfd/b76
+	 0A4sNGj0RdcslAqhQ04qwYbVAr896LVCjNN/lHup96K7H8r/2/EnzymkllV/Ff0LbPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440904;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=igsPtWgxFwUNRKZUjZzllmE8tdazb3sYmNbvwqRK0VQ=;
-	b=fqv+n3ybDaeGdoWO/dAWP0BVGyGSU3CYwGPXN2WnmjX9bm+LNUrQ29OH8FHp+nIKpbAP
-	 lajNsxRyDJbRhwdxlJztI8G9N+CcXM+fABu9fj0xJYXg5yGARvd1dh4sPszpibXy+89f4
-	 61aarEIEd7DpKp41J2zSckkjb5P1eRHpWyxFo9Ty0ir0BJpIFRMmIGQnpuOuO3C3Sr0+t
-	 Ora099CdrZ9wAh/yAmgA0eF34zBxAmn0Mi6YxjCt3JZZ2Y6qm3PNZLmjXEKiPLm7X2L6C
-	 fk9jtNjwVES+lShxMtAxhrZV0Mdq4fi/TC3U/5M5Erny8BKOsyTxkTtUcEzOcXCkYqQ==
+	bh=roiEpOYu7+tOG6YwlmdWTP6/01kF0Aqf4cwJvjxFGZw=;
+	b=Wvqt7aY70YxOuPFuoTThhGwvnF+GM0R2GgIqXB8LI2Xrcd5aomVkAgAkpAsRS57creJe
+	 ClE6mHcX0XwdTP84YvjOdOOYWHgW+O4r9ZKWY4bTAR/0dcJynkNFfXkT1zH3UmiO8oBPT
+	 uVgSr2iJDT76w9ZwQ6Nj6ayzcbQpKaTU3DitNUfE/Jz7/oPVDTOpCUIrPqzcCi/St3Ii1
+	 tcUG5Afny3vmm6+pYIcCg/fLEeVTQnb1+zBj34S3ZDmptSuS1x1sDgAeCsMX9jaU4lVRY
+	 NL4F6IoaeqZj0S8XElg2frpccbibb3s6dCkz8kZ40tYvc6zrQ8O4+yc8MFFL6qhceiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T3WX7Vo8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mt+iBw5F;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691AD606A324;
-	Wed, 16 Dec 2026 17:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24499606A31D;
+	Wed, 16 Dec 2026 17:08:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T3WX7Vo8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCE941F00936;
-	Wed, 16 Dec 2026 17:08:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Mt+iBw5F
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80ED81F00936;
+	Wed, 16 Dec 2026 17:08:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440901;
-	bh=igsPtWgxFwUNRKZUjZzllmE8tdazb3sYmNbvwqRK0VQ=;
+	s=korg; t=1797440904;
+	bh=roiEpOYu7+tOG6YwlmdWTP6/01kF0Aqf4cwJvjxFGZw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T3WX7Vo81Da0OmfZXKh0LEmY7OMhd6UqWOpXlNZvmnmYCibdcU5tuc9cmmSykk4Vd
-	 L320BN7Nuw5k0E02nacdIOrfO0YgArPza9GuL67N9NG99sonF++zAuJz6Dc9RymGMk
-	 D/qPluLR1vkg0wleJ8C61/Phk8hyB6qOjk6T0p+4=
+	b=Mt+iBw5F+xgPoZl/fn465oOe1TEGVzK6eXf/JdffycmtvgGSSH3K/N+r1qkgEBWOU
+	 rBbJJTmlgUbj5Y6vwM8eNyosiqaZD1pxaugNqG3AXCXoqwN0PIOyOfAPM9m09abdTv
+	 V/bCddaU2slk8D7J5+8VH0Ie+jOv0GIN35iE0cpU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Ian Rogers <irogers@google.com>,
 	James Clark <james.clark@linaro.org>,
-	Gu Bin <gubin@cmss.chinamobile.com>,
-	Andi Kleen <ak@linux.intel.com>,
+	TAKANO Mitsuhiro <takano32@gmail.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 234/747] perf hist: Fix branch_info index for sample weight
-Date: Wed, 16 Dec 2026 15:45:04 +0100
-Message-ID: <20261216145312.150382641@linuxfoundation.org>
+Subject: [PATCH 6.12 235/747] perf vendor events arm64 AmpereOneX: Deprecate BPU_FLUSH_MEM_FAULT
+Date: Wed, 16 Dec 2026 15:45:05 +0100
+Message-ID: <20261216145312.175271614@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,42 +71,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gu Bin <gubin@cmss.chinamobile.com>
+From: TAKANO Mitsuhiro <takano32@gmail.com>
 
-[ Upstream commit 0e263803702d7cdc182f3f9f81f721cdf7569664 ]
+[ Upstream commit a89a17e152c8e78795ba4b2a28583f1e727dd6f3 ]
 
-iter_add_next_branch_entry() is called once per branch and uses &bi[i]
-for the hist entry, but reads the weight from bi->flags.cycles (i.e.
-bi[0]) for every branch, so every entry is weighted with the first
-branch's cycle count.  This is incorrect when the branch stack contains
-more than one entry with different cycle counts, as the weight of each
-hist entry fails to reflect the cycles of its own branch.
+The AmpereOne tables renamed event 0x121 from BPU_FLUSH_MEM_FAULT to
+GPC_FLUSH_MEM_FAULT, but the AmpereOneX tables that followed kept the
+old name in memory.json, so 'perf list' shows both names for that code.
 
-Use bi[i].flags.cycles, as the surrounding code already does.
+The old name has been in every release since v6.8, so scripts using it
+must keep working: mark the entry deprecated, as the x86 tables do,
+instead of deleting it.  It still registers event=0x121.
 
-Fixes: 0e332f033a8216fa ("perf tools: Add support for cycles, weight branch_info field")
+Fixes: 16438b652b464ef7 ("perf vendor events arm64 AmpereOneX: Add core PMU events and metrics")
+Suggested-by: Ian Rogers <irogers@google.com>
+Link: https://lore.kernel.org/20261021224527.167637-1-takano32@gmail.com
+Link: https://lore.kernel.org/CAP-5=fX+2eRGCHcU43sqU=gi9iKvxqyS6ipwRSnvFcap3D+QzQ@mail.gmail.com
+Link: https://lore.kernel.org/42801873-8908-07a6-aed1-c7076c689e8e@os.amperecomputing.com
 Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
-Cc: Andi Kleen <ak@linux.intel.com>
+Signed-off-by: TAKANO Mitsuhiro <takano32@gmail.com>
+Acked-by: Ilkka Koskinen <ilkka@os.amperecomputing.com>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/hist.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
-index 694faf405e11c..e6c201479e369 100644
---- a/tools/perf/util/hist.c
-+++ b/tools/perf/util/hist.c
-@@ -960,7 +960,7 @@ iter_add_next_branch_entry(struct hist_entry_iter *iter, struct addr_location *a
- 	 * and not events sampled. Thus we use a pseudo period of 1.
- 	 */
- 	sample->period = 1;
--	sample->weight = bi->flags.cycles ? bi->flags.cycles : 1;
-+	sample->weight = bi[i].flags.cycles ? bi[i].flags.cycles : 1;
- 
- 	he = hists__add_entry(hists, al, iter->parent, &bi[i], NULL, NULL,
- 			      sample, true);
+diff --git a/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json b/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json
+index a211d94aacde6..c3d5b1444f28e 100644
+--- a/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json
++++ b/tools/perf/pmu-events/arch/arm64/ampere/ampereonex/memory.json
+@@ -33,9 +33,10 @@
+         "ArchStdEvent": "MEM_ACCESS_CHECKED_WR"
+     },
+     {
+-        "PublicDescription": "Flushes due to memory hazards",
++        "PublicDescription": "This event is deprecated. Refer to new event GPC_FLUSH_MEM_FAULT Flushes due to memory hazards",
+         "EventCode": "0x121",
+         "EventName": "BPU_FLUSH_MEM_FAULT",
+-        "BriefDescription": "Flushes due to memory hazards"
++        "BriefDescription": "This event is deprecated. Refer to new event GPC_FLUSH_MEM_FAULT",
++        "Deprecated": "1"
+     }
+ ]
 -- 
 2.53.0
 
