@@ -1,96 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432841;
-	b=xkSefv4s8iZgQJ+kjI7Tfs8NT5WQamTpGtv9u40FL/sRmQifhw/bIg0nh98R2aogLfSC
-	 +/z8/uz5IGUSd6SZYHbo63/qhUg5WaPSDA7RZxGsLEbFrbmVE3ywPS9mDD7SDrEX8lwsx
-	 IMdghBxpeZTf6TFn3aqJx2sfSNx1odscqM5igkVE6hsI7H7Zrj5GB/eC5jUjzH+jMGooM
-	 9+Novs6/fXCJvR7damvZglC0udaJ2FDuaTOsPEUy2+amit/zo8lbpwZyhrTwzJR0//9Sa
-	 BxKpCVOjBt9oVUJyThkf9cp/9w17OLxYkehJnLnxLWja1PtmE1iDkV0vnic80Zb/a2Q==
+	t=1797432844;
+	b=OMYXok8/lGJH4Ch++NbXlDodBzAhcfSVHGjNwWW0zMGYrXSEJNc/rpQ+3Rsu3VVfsrtL
+	 Ks5kuMIMGEMHwCa+aF1/hNDH8/ftNGE6TBCf2wUs3nOMVmFTFet2dpfSIu8lpMJ7+dU78
+	 /Sj/8TWf8HJe8ds01e1UOkP4cyEYVEXB1ktXeq1Bi9VAMhwYNOLI+vZa7jg2NHSSgKtlX
+	 t3YDttpr3TZuRueM4C3rJ4gBjMQdxc6k9C7qxfJS3hgWfARPU1Z3PlVy1/nPlVQX76QXV
+	 3M/BC5A+DVnVPX36VhMQHA6xFme0ry8JCDJ5cKVtnGq4UMf/Bt7f5PRtEnownOiIz8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432844;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=yECBHJF5tJSi4PYkAKLEepR4oqvZaFcVFV55D7U9qdM=;
-	b=N6MuhpM3zyKkLl7cac5c3dL33Qh93IZmAjV6ngNhMJSfA/00zMMZLaAJxMp/eHpwhpqp
-	 B+LU+sK/tTEPOP0F0NQvRZYsIJx8Dx/Y6Assyfh1MVpQzHIt3v69f0FqCVzNyA+x6kG5N
-	 Uknh23X21EnGOJ35HkyerU+vI90bSqaElu29nwgqUyVPWw5avi2RVXGLPBERMq7L7Pv4i
-	 PqffoprB2pWe0yadZe9mKpH1JLZXv50/PDmNrjmUTQQkYZY5Ao9a+BjYjh7nKKZVW6xJg
-	 rFDWn2o+2IF0xkVQJWZh8iWstfbz8UfPgKvCKkpyDpyglthw6bnGkqOfHrQkY/xijtw==
+	bh=GAJfmcYcRUfDijCMaiOMyNji2XC8WoW2QyzKNooQWl8=;
+	b=OJxtzbvwMhXJgKl3E/LMqMYscvOlhiBpUp369Rmk7wIQYDoqgKSaBu+X1q6cEByj4Isn
+	 UJt62xeYSBBbxCl0XiFWI7RvL3OErnv8jFtg9zFs0iHX8fwz/oQKm/P8jPKKJsBfyQ1T0
+	 PbpegkiDqHN1HAGgrc+a6/1Mf/xh4GwnDjnoCKjT5QmJgdBOBTZn9pa9LsOEJOEaQ4wNl
+	 b9a9LzFC/sQQ8NmeWRLCkecqt59P72fiepfdBU9laOVh58+Onpqkp7gvjsORb3TIGWQ6q
+	 KOJ3AiGzYk14tyHwuL57rvrGuKz43eWJ2fZZYN5S07ct1z6m9y+JWl/QkCT6ZpUBgsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJZODqjO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eAwZL+6L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54DDA606A322;
-	Wed, 16 Dec 2026 14:54:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF5B606A327;
+	Wed, 16 Dec 2026 14:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uJZODqjO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7077A1F01565;
-	Wed, 16 Dec 2026 14:54:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eAwZL+6L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339CB1F01565;
+	Wed, 16 Dec 2026 14:54:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797432841;
-	bh=yECBHJF5tJSi4PYkAKLEepR4oqvZaFcVFV55D7U9qdM=;
+	s=korg; t=1797432843;
+	bh=GAJfmcYcRUfDijCMaiOMyNji2XC8WoW2QyzKNooQWl8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uJZODqjO/zJx4swVHcvpu0Us8g5OeUn8GyWzxvHhT450IUUchzCkovYrHu9y4AfP+
-	 x8KDBLFevSdf6TzkuSAPhUraodrcU1QTBG5k4s7kjrv0MSegr6K4ZNa7t/JOQYGz2x
-	 4GjCviJGzcDQof/vsioL86IK8ML9uYplN3+30K/s=
+	b=eAwZL+6LG7CmzVf4WMplXD8wqFlV9ovlJu6a+QyZwx6YjoKQ4w8hUBFvh9XSMSE7s
+	 ZErxhlz/GHSYw3CnY+KG6EY/rFcFttSUPhfTSD2YKLZx3qd962XuJ37Ed+t3/+MjXz
+	 iYr14dHwVQ/Jq60vluS/F97ywCMw/u3tPcdkVQXk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Chris Mason <mason@kernel.org>,
-	Muchun Song <muchun.song@linux.dev>,
-	"Gregory Price (Meta)" <gourry@gourry.net>,
-	"Oscar Salvador (SUSE)" <osalvador@kernel.org>,
-	Oscar Salvador <osalvador@suse.de>,
-	Naoya Horiguchi <nao.horiguchi@gmail.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Andy Whitcroft <apw@canonical.com>,
-	Miaohe Lin <linmiaohe@huawei.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Rik van Riel <riel@surriel.com>,
-	Hugh Dickins <hughd@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Dave Airlie <airlied@redhat.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Peter Xu <peterx@redhat.com>,
-	Breno Leitao <leitao@debian.org>,
-	Will Deacon <will@kernel.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Josef Bacik <josef@toxicpanda.com>,
-	Daehyeon Ko <4ncienth@gmail.com>,
-	luojiajun <luojiajun3@huawei.com>,
-	Ackerley Tng <ackerleytng@google.com>,
+	syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Heming Zhao <heming.zhao@suse.com>,
+	Theodore Tso <tytso@mit.edu>,
+	Jan Kara <jack@suse.cz>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 002/540] mm/hugetlb: fix mremap() racing with page migration
-Date: Wed, 16 Dec 2026 15:44:19 +0100
-Message-ID: <20261216145246.135318522@linuxfoundation.org>
+Subject: [PATCH 6.6 001/631] ocfs2: unregister the JBD2 shrinker before journal shutdown
+Date: Wed, 16 Dec 2026 15:42:57 +0100
+Message-ID: <20261216145253.874975076@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-References: <20261216145245.998752809@linuxfoundation.org>
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
 User-Agent: quilt/0.69
 X-stable: review
 X-Patchwork-Hint: ignore
@@ -105,157 +71,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: David Hildenbrand (Arm) <david@kernel.org>
+From: Andrew Morton <akpm@linux-foundation.org>
 
-[ Upstream commit 39e0ae8bf7291d0ab46b2323acb927dd132ce6ca ]
+[ Upstream commit 3ed969df4756067a7bf633b48a173a2bb3d9b683 ]
 
-Migration of anon hugetlb folios walks the anon_vma, so the file's
-i_mmap_rwsem does not serialize it against move_hugetlb_page_tables().
+sysbot reports a lockdep cycle through shrinker_mutex, filesystem reclaim
+and osb->journal_shutdown_sem.  Unmount holds the superblock's s_umount
+exclusively, while the OCFS2 reclaim path must first get its read side
+with super_trylock_shared().  That excludes the two paths for the same
+superblock; the report does not establish a runtime deadlock.  Still, the
+lock ordering is visible to lockdep and produces the warning.
 
-There are various issues with that. Most importantly, move_huge_pte()
-releases both page table locks before the TLB is flushed. Migration can
-then find the destination entry and finish migration, reusing the old
-folio while the TLB still has entries cached.
+The write side of journal_shutdown_sem must cover all of
+jbd2_journal_destroy(): ocfs2_clear_inode() can otherwise release a JBD2
+inode through a journal that is being destroyed.  Move only the JBD2
+shrinker unregister operation before taking the semaphore.
+shrinker_free() waits for active shrinker users, so the journal and its
+checkpoint counter remain alive while they finish.  A successfully
+initialized JBD2 journal always has a checkpoint counter.  Destroy it
+after unregistering the shrinker, whether unregistering happened here or
+before taking the OCFS2 semaphore.  The semaphore continues to protect
+JBD2 destruction, removal of osb->journal and freeing the OCFS2 journal.
 
-Hold the anon_vma write lock across the move and the final TLB flush.
-This also prevents concurrent rmap walks from missing entries moved
-during rollback.
+The userspace-visible result is removal of this lockdep warning during
+OCFS2 unmount; the report does not demonstrate a hung unmount.
 
-When we must allocate a destination page table, flush the TLB before
-dropping the anon_vma lock, then reacquire it after allocation.
-
-Dropping the lock only works around lockdep: hugetlb folios are not
-reclaimed or migrated by allocation compaction, but their anon_vmas
-share the lock class used by ordinary anonymous memory. Having a
-separate lock class for hugetlb's anon_vma (like already done for
-i_mmap_rwsem via hugetlbfs_i_mmap_rwsem_key) requires more thought.
-
-There is a concern that this can block page migration of anonymous
-folios quite a while ... which is not really different to what happens
-to page-cache folios today. If ever a problem, we can temporarily
-release the lock.
-
-So let's keep it simple for now.
-
-It is a shame that hugetlb has to implement everything core-mm implements
-in a different way that just screams for problems.
-
-Link: https://patch.msgid.link/20261116-fixes_hugetlb-v2-6-4dd9e94ea9ac@kernel.org
-Fixes: 550a7d60bd5e ("mm, hugepages: add mremap() support for hugepage backed vma")
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://lore.kernel.org/6b0257ca.6ccd1e40.868ea.001a.GAE@google.com
+Fixes: f277230d002d ("ocfs2: serialize inode journal access with shutdown")
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Muchun Song <muchun.song@linux.dev>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-  Link: https://lore.kernel.org/179490494079.482102.4618915344813254218.b4-reply@b4
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Acked-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Andy Whitcroft <apw@canonical.com>
-Cc: Miaohe Lin <linmiaohe@huawei.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: Rik van Riel <riel@surriel.com>
-Cc: Hugh Dickins <hughd@google.com>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Dave Airlie <airlied@redhat.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Peter Xu <peterx@redhat.com>
-Cc: Breno Leitao <leitao@debian.org>
-Cc: Will Deacon <will@kernel.org>
-Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Heiko Carstens <hca@linux.ibm.com>
-Cc: Vasily Gorbik <gor@linux.ibm.com>
-Cc: Alexander Gordeev <agordeev@linux.ibm.com>
-Cc: Christian Borntraeger <borntraeger@linux.ibm.com>
-Cc: Sven Schnelle <svens@linux.ibm.com>
-Cc: Arnd Bergmann <arnd@arndb.de>
-Cc: Gerd Hoffmann <kraxel@redhat.com>
-Cc: Josef Bacik <josef@toxicpanda.com>
-Cc: Daehyeon Ko <4ncienth@gmail.com>
-Cc: luojiajun <luojiajun3@huawei.com>
-Cc: Ackerley Tng <ackerleytng@google.com>
+Reported-by: <syzbot+38fdbb551940270021f1@syzkaller.appspotmail.com>
+Closes: https://syzkaller.appspot.com/bug?extid=38fdbb551940270021f1
+Tested-by: Andrew Morton <akpm@linux-foundation.org>
+  Link: https://lore.kernel.org/20261122093400.b726ecddf154f493dec1c892@linux-foundation.org
+Reviewed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Cen Zhang <zzzccc427@gmail.com>
+Cc: Mark Fasheh <mark@fasheh.com>
+Cc: Joel Becker <jlbec@evilplan.org>
+Cc: Heming Zhao <heming.zhao@suse.com>
+Cc: Theodore Ts'o <tytso@mit.edu>
+Cc: Jan Kara <jack@suse.cz>
 Cc: <stable@vger.kernel.org>
-
- mm/hugetlb.c |   21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
-
-[ sashal: Replaced the unavailable hugetlb_walk() with huge_pte_offset() for the destination lookup. ]
+[ sashal: Adapted pointer-based shrinker teardown to the embedded shrinker by relying on unregister_shrinker() to clear SHRINKER_REGISTERED. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/hugetlb.c | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ fs/jbd2/journal.c  | 6 ++----
+ fs/ocfs2/journal.c | 1 +
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index fdd23db12875e..be08d19bb632b 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -5321,6 +5321,7 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- {
- 	struct hstate *h = hstate_vma(vma);
- 	struct address_space *mapping = vma->vm_file->f_mapping;
-+	struct anon_vma *anon_vma = vma->anon_vma;
- 	unsigned long sz = huge_page_size(h);
- 	struct mm_struct *mm = vma->vm_mm;
- 	unsigned long old_end = old_addr + len;
-@@ -5344,6 +5345,8 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	if (anon_vma)
-+		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
- 		const unsigned long offset_to_last_entry =
- 			(old_addr | last_addr_mask) - old_addr;
-@@ -5383,7 +5386,20 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 			continue;
- 		}
- 
--		dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+		dst_pte = huge_pte_offset(mm, new_addr, sz);
-+		if (!dst_pte) {
-+			/*
-+			 * We can allocate memory under anon_vma lock with hugetlb,
-+			 * but lockdep does not know about that. So for now we simply
-+			 * flush the TLB and temporarily drop the lock.
-+			 */
-+			tlb_flush_mmu_tlbonly(&tlb);
-+			if (anon_vma)
-+				anon_vma_unlock_write(anon_vma);
-+			dst_pte = huge_pte_alloc(mm, new_vma, new_addr, sz);
-+			if (anon_vma)
-+				anon_vma_lock_write(anon_vma);
-+		}
- 		if (!dst_pte)
- 			break;
- 
-@@ -5391,7 +5407,10 @@ unsigned long move_hugetlb_page_tables(struct vm_area_struct *vma,
- 		tlb_remove_huge_tlb_entry(h, &tlb, src_pte, old_addr);
+diff --git a/fs/jbd2/journal.c b/fs/jbd2/journal.c
+index d94d272c0092a..64209cc572d93 100644
+--- a/fs/jbd2/journal.c
++++ b/fs/jbd2/journal.c
+@@ -2220,10 +2220,8 @@ int jbd2_journal_destroy(journal_t *journal)
+ 		brelse(journal->j_sb_buffer);
  	}
  
-+	/* Flush pending moves before allowing migration to walk the entries. */
- 	tlb_flush_mmu_tlbonly(&tlb);
-+	if (anon_vma)
-+		anon_vma_unlock_write(anon_vma);
- 	huge_pmd_unshare_flush(&tlb, vma);
+-	if (journal->j_shrinker.flags & SHRINKER_REGISTERED) {
+-		percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+-		unregister_shrinker(&journal->j_shrinker);
+-	}
++	unregister_shrinker(&journal->j_shrinker);
++	percpu_counter_destroy(&journal->j_checkpoint_jh_count);
+ 	if (journal->j_proc_entry)
+ 		jbd2_stats_proc_exit(journal);
+ 	iput(journal->j_inode);
+diff --git a/fs/ocfs2/journal.c b/fs/ocfs2/journal.c
+index c6a53c987fa99..aa356035e4c19 100644
+--- a/fs/ocfs2/journal.c
++++ b/fs/ocfs2/journal.c
+@@ -1119,6 +1119,7 @@ void ocfs2_journal_shutdown(struct ocfs2_super *osb)
+ 			mlog_errno(status);
+ 	}
  
- 	mmu_notifier_invalidate_range_end(&range);
++	unregister_shrinker(&journal->j_journal->j_shrinker);
+ 	/*
+ 	 * Exclude the final JBD2 inode cleanup in ocfs2_clear_inode() while
+ 	 * the journal is destroyed and freed.
 -- 
 2.53.0
 
