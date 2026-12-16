@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439165;
-	b=Q/EBFt03Z4aP3FUpSmdyEOz+CCHBOG5h5/xR7uzunnOwyXLpDjpwsRcA/gmJP4y3282E
-	 XFMB15M4lK6X8W5A2t49HN1Rd3ZegC4FemSPAPQxQBRK2WRUcEQtccYjNzRpuTuU2Bsov
-	 UycIBDGq19xN/xdx6xnKRTqA8H1reHBNOOW7KJQ7deqcgisxQifuER2omcl6uajL01iEx
-	 9tkiS0oya2BxSe9oUdMp3XOvN5aAjkSLgrwJiVeiqMfsfph6M9zont4N/6wwCeMfLb9Fv
-	 6ZAxOMj8MlyLLuL0mw00QUQbyGZeycFHFL2bkn1glpcbvuiFRXRoI5jK06lYlWcHerg==
+	t=1797439168;
+	b=P6AyPfv06CYonpyRyWo1InwTsd30uQw6Cbil3a1ad5dfziljDR4R+7vN5NFP9TSVnRV4
+	 qAEpS3l8tFuGsDxmUkwF1tQnYYtsMqqajY5xJrtVcs6jcUxYvCzDJtKrzYyH0PwkCjrhP
+	 aNNiUCWhcktd+EwXOXPiXgkhr4qQvkdn1c+Mqd8BtxKM43TfuvwjEM0TXFkCCmVKboXAg
+	 79aN8f/sVjp8CB+shpMFNTIwI0705sqTD7mAs6uMveLvXnswl30IaE/MrOljEyQD7lUvB
+	 fsDXZrgwotQjldZ4cf7CHFYFR/bHzexTtmNW2HR9TuL/JondJ6/CkwP/tcnd1T5ij8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=aRV8jnyHOBEubdwyUm+tJISvRkip3B5E2ePYSUOnBRo=;
-	b=XGgMWbiJ2jbBLrG16rc4Zl7wUL4iTSkvZm//o4+jzWujgJ2b9/EdBSb8d9xTgo/n5cB1
-	 bKX+pCoqWq8jiiU8qFNVwQuYtflzhcZGlZMEpC8ZAnvXaevgdllJkNnxRvO/CaXpoW1j3
-	 mxbleQl/LKjNGZADxdKhzeWNwy3rokOmPwA8p3Olxwq9wUw1fb57lOQWBlNy7h9PtuocU
-	 MDZfs5jR1mkI05i44PKuqiJqBLjxt9uLjJR5Q4UP7H6LoROoXf3YJ60+qQorryc1F5spj
-	 310MTjZIN3Ppxi8ttEDNwrSDKrBJIgHeX2eSszfgNg+9sijFi4exr+/aDFuGtJ/q2hw==
+	bh=VwsSa+5IX7qAamzifVI44sMHvSZsaeNewEyOqvkkH2E=;
+	b=xhAPdBVpiDvclkCnwSda1dEESpFHU5ZXuwqVB+JCpGOJDEbVfWX7aJsZ3JxEvKqL8UjP
+	 n5Af/ml5LvHIX5/zLzKcgpXAswAlhSmBsGzrBgy3c+shrV0pUP6n8i9jC8dXit8dh38Bl
+	 JjZu1TblbAj/MhZ/3eXaIuiC7HkmstxRiFP2TKdlpwS2wMHGC43hs2yji7cHMQYtNLV97
+	 jztJtCY9grpk1NFqIJ3WiTVUEo9NxE7iyDUUEVo8z41NfcsZb05Xtju7ziNC010rLxlyV
+	 qSMotClLET2Beb3XPJtrYoAU3wZVt+cLYECqz2HjNlHPUGKcyLsQ8v/7EMoPCOF22Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yMmBD36O;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LU/a8QBD";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C57E606A336;
-	Wed, 16 Dec 2026 16:39:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE49606A31D;
+	Wed, 16 Dec 2026 16:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yMmBD36O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35891F0156A;
-	Wed, 16 Dec 2026 16:39:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LU/a8QBD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ED121F01562;
+	Wed, 16 Dec 2026 16:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439165;
-	bh=aRV8jnyHOBEubdwyUm+tJISvRkip3B5E2ePYSUOnBRo=;
+	s=korg; t=1797439168;
+	bh=VwsSa+5IX7qAamzifVI44sMHvSZsaeNewEyOqvkkH2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yMmBD36ON4bUx21yZcmeajVolrERq5c3Xgu04yiHok/rcPy/n9J9iFrQC/BCxeHk3
-	 jh4rjmo3reEzNLQnKzWDMvR4QAI6Dn5rj4k/Zp+KSIrziW6myaD4fq7yw4pggAEBHY
-	 jHAa+FniRobzuoyG9Yj2c9RJbkehH6M5C0FsTviQ=
+	b=LU/a8QBDWLIQQogt1FSd25gA1ZSlyBM6mnWpqVC1BeCiPzGxcoX3d1wW2uODK4y8A
+	 NKPqdtQaQ8gTaY9cuD+IQx2pm0tbY7NXmExkb+O2w9vInnE5OJdldG5OUGQdet8WO/
+	 RHO/m4roBLIgSpP8vugmDmELNNRtWbnfY8qsE510=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Danny Zimmer <dzimmer50@googlemail.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.18 593/986] USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
-Date: Wed, 16 Dec 2026 15:47:32 +0100
-Message-ID: <20261216145343.120294265@linuxfoundation.org>
+	Neill Kapron <nkapron@google.com>,
+	Chengyu Liu <lui2012qwq@gmail.com>
+Subject: [PATCH 6.18 602/986] usb: musb: dsps: free the VBUS interrupt before the child teardown
+Date: Wed, 16 Dec 2026 15:47:41 +0100
+Message-ID: <20261216145343.335686195@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,45 +67,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Danny Zimmer <dzimmer50@googlemail.com>
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-commit 1b37aebf5f22ee350fc9ae94c8e3f0394dc0972f upstream.
+commit 689f6a638d2e0dd977ac1fe0986a9399ba242504 upstream.
 
-The Mobapad C2 Lite gamepad in its "Xbox 360 Controller for Windows" mode
-(USB ID 2345:e06e) fails to enumerate on Linux and enters an endless
-connect/reset loop. A USB trace shows the device returns its device
-descriptor, but then stalls the Device_Qualifier request and stops
-answering any further control transfers, so the host resets it and the
-cycle repeats indefinitely.
+dsps_remove() unregisters the musb child, which deletes
+musb->dev_timer and frees the structure, while the glue's VBUS
+interrupt is devm-managed and only freed after dsps_remove() returns.
+dsps_vbus_threaded_irq() re-arms the timer via dsps_mod_timer(), so
+a VBUS event in between re-arms dev_timer past its deletion and
+otg_timer() runs on freed memory.
 
-The device works on Windows, which does not issue a Device_Qualifier
-request. Setting USB_QUIRK_DEVICE_QUALIFIER so the host skips that request
-lets the device enumerate normally; the configuration descriptor is then
-read at its usual size without problems and the controller binds as an
-xpad gamepad.
+Free the VBUS interrupt first, which also waits for any in-flight
+handler, so nothing can re-arm the timer once the child teardown
+runs.
 
-Tested on two hosts (x86_64/xhci and Raspberry Pi 3B/dwc_otg).
+Found by static analysis.
 
-Signed-off-by: Danny Zimmer <dzimmer50@googlemail.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261022061214.3497578-1-dzimmer50@googlemail.com
+Fixes: 369469a92393 ("usb: musb: Add support for optional VBUS irq to dsps glue layer")
+Cc: stable@vger.kernel.org
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Link: https://patch.msgid.link/20261113063409.47485-3-lui2012qwq@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/usb/musb/musb_dsps.c |   11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -588,6 +588,9 @@ static const struct usb_device_id usb_qu
- 	/* VIA Labs, Inc. USB2.0 Hub */
- 	{ USB_DEVICE(0x2109, 0x2817), .driver_info = USB_QUIRK_NO_LPM },
+--- a/drivers/usb/musb/musb_dsps.c
++++ b/drivers/usb/musb/musb_dsps.c
+@@ -918,6 +918,17 @@ static void dsps_remove(struct platform_
+ {
+ 	struct dsps_glue *glue = platform_get_drvdata(pdev);
  
-+	/* Mobapad C2 Lite gamepad - stalls on Device_Qualifier request */
-+	{ USB_DEVICE(0x2345, 0xe06e), .driver_info = USB_QUIRK_DEVICE_QUALIFIER },
++	/*
++	 * The VBUS interrupt handler re-arms musb->dev_timer via
++	 * dsps_mod_timer(); the IRQ is devm-managed and would only be
++	 * freed after this function returns, while the child teardown
++	 * below deletes the timer and frees the musb structure.  Free
++	 * the interrupt first so no VBUS event can re-arm the timer
++	 * past that point.
++	 */
++	if (glue->vbus_irq)
++		devm_free_irq(glue->dev, glue->vbus_irq, glue);
 +
- 	/* Raydium Touchscreen */
- 	{ USB_DEVICE(0x2386, 0x3114), .driver_info = USB_QUIRK_NO_LPM },
+ 	platform_device_unregister(glue->musb);
  
+ 	pm_runtime_disable(&pdev->dev);
 
 
