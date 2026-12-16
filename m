@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444817;
-	b=Pz6Hq400OvQg7eJ2TdxUsXCmToI4M4GggaWRZ0BnRPwYe8L74fop5TRlZLXU+pC06Qz9
-	 y6OsKkY9GiOZ7vc9Hv1TuQqV1aeJIFdzfBBOxoT8sTf8HSp28O8Mgvik/8COTaor7+N1X
-	 XRmmwTXfeqeiEzVe4TOJQ8UySoojYG29iJLn8Wt2bLiXa8T1m+6rLkvq3jrUnYncyrZFd
-	 J+1CfBz7i3cQ4zGDxzH2Pf9VK8dmN3s7OSltOkTL2OkaHchrpXyAUD4XsK9J5Nj0KEqgN
-	 rmQ0cE4Ja0k615Z3sEykL54CZrdgWALS8MRyA3Z+v2QUHYggotgwSTRr88TAKqt0tJg==
+	t=1797444819;
+	b=nB3Wvstdn2mtlIRRJqQ+HXeWS4EM9qtlxC5ol4aIAtJKhhdUeSUVCg4LDiwfwFoEvFOR
+	 klM2LExdYdlnLZcgp6BAiET9bgBiaFa6G+gmNHu2qUV6ZYaPgk7DM/H8dGrP0WY5XvxWC
+	 D/1/KIknEOEjpUvkBOjixTbomkiOjKxbuCgJCTHyoaZ9w/FKN7OJoEAQmZPfvfj3TifRf
+	 ihhytT8t7URxxzMP01UgKCAj2/A9Q1VfCPDewUQhT/sc143YSwm4N0YEbBEVuSRlJB2Ep
+	 hRz08IgQFl9mXT3zqv7WZepMhKMK8NsFGtbSBZxuWh7o1PyaXDBS6ifGHJWeAVnWtLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444817;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444819;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EqUGwi0Nb7Y48SzvNpdTTIMcyE8d8dX4AcdhherJ3fc=;
-	b=hjUWpBUAcCVhOaWCpeW1+KC0PqQ5U2I883ByoW3P97HyeODsQDRQEwbc48Ng+IPXlbHs
-	 ISX5qcekF27KXLOS0H6UDnhq9hNP7PuQm3ubYLC2RclMhKxFixedzIqQCvyTk0Bx+TC4N
-	 HIDxS+398XpnVC9DRXXzrH5W66jdmPFFzAb233DtsMliDEodIrhFIQnZa0q4KLiGg9J3U
-	 qTV+nUKuIdP+Xmt0UvCDMUTaClqqHg/niNfF2eFTuo/lbOy/eS31JH5YcBdTffPeM60BI
-	 XPbVLYJPz3Ed+MmNsF5742cswt7Utn4ifU6opHXzpiDFb2wgYgHAIj4KX3znh0vCThQ==
+	bh=Sl7JPyC0Tn/qg8xfP2fD/6uhBmPsED1XT9Cemqn2Ksk=;
+	b=2zFbLz7oGy0BoEMJWVKyLXlETn2b7xnq13EeEreevzoe2i7qVqkuD5ayBHdb7TVIBOpa
+	 3s86jVjGdPrEvF//vRIz3FRO8WX/Fik1RF8h6n5UDeVpGloVbIN4EDoSFZ12JnBNt14sN
+	 O8mFvLV1f4CKx68CfFc1NG79RMPSC4nOoFVbxCeNmVXwRujpuiXdaddnalrfiifOlGyUp
+	 CrSSeOjUh0vntP4n6oLVVXveaKdZ8HqtLXN1qmqMeJHOANFmlJobD0iqgXIksbRhiePj8
+	 QMIEbNSQhICxcXWKtXEuY/LGuW1qLyR3ru8TdXr36vtcm/rNTJaKF7RdVh+7IMYyeZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="aZJhIQ/Y";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bbyg+AX0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B7BA606A332;
-	Wed, 16 Dec 2026 18:13:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B61606A331;
+	Wed, 16 Dec 2026 18:13:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aZJhIQ/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AEDB1F00936;
-	Wed, 16 Dec 2026 18:13:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bbyg+AX0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCB621F00936;
+	Wed, 16 Dec 2026 18:13:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444816;
-	bh=EqUGwi0Nb7Y48SzvNpdTTIMcyE8d8dX4AcdhherJ3fc=;
+	s=korg; t=1797444819;
+	bh=Sl7JPyC0Tn/qg8xfP2fD/6uhBmPsED1XT9Cemqn2Ksk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aZJhIQ/YROhUPGD7yNyBKeNS1YFYIvtGrej+ZXbFbKrmU6+FyfZ/F5AhVldlNpEjN
-	 NNKQMU8sKmG4m7sQX4ZPfHEnKGfd1LAzmSynNrAKlq0r945q4+n24r/cd7dvX9q5jF
-	 yN/+AK/Ne1YlwaE8ntUO/XHdMyrxVqU4o4xpa/XI=
+	b=Bbyg+AX0ZwRtHMTOjeNx90ypxKjvn5g0EL1MU+0D/Jy+cOmFLKoBN5AukSPg6h7DV
+	 7LSZmNAnSAooaGOWGahZC+wMjCOhWhuYsYZGryXr+e/VRbUIYwqK4MQpItpH78l6Sp
+	 akHg8trsLHB8IzknNV+sCa7pdaPFOJ9MxNY3a/Bs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Liam R. Howlett (Google)" <liam@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Chris Mason <mason@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
+	Michael Walle <michael@walle.cc>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 240/540] maple_tree: test emptying tree while RCU reading
-Date: Wed, 16 Dec 2026 15:48:17 +0100
-Message-ID: <20261216145252.890309882@linuxfoundation.org>
+Subject: [PATCH 6.1 205/540] regmap: add regmap_might_sleep()
+Date: Wed, 16 Dec 2026 15:47:42 +0100
+Message-ID: <20261216145251.858857141@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -72,191 +68,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Liam R. Howlett (Google) <liam@infradead.org>
+From: Michael Walle <michael@walle.cc>
 
-commit d46ba9f99dbafe936a2810bfac505f7dc339d7b8 upstream.
+[ Upstream commit a6d99022e56e8c1ddc4c75895ed9e3ce5da88453 ]
 
-Add a test case for the rcu reader being restarted by emptying the tree.
-A reverse walk from index 0 must not return the new root entry.
+With the dawn of MMIO gpio-regmap users, it is desirable to let
+gpio-regmap ask the regmap if it might sleep during an access so
+it can pass that information to gpiochip. Add a new regmap_might_sleep()
+to query the regmap.
 
-Link: https://lore.kernel.org/20261103020724.2614498-3-liam@infradead.org
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Cc: Lorenzo Stoakes <ljs@kernel.org>
-Cc: Chris Mason <mason@kernel.org>
-Cc: Alice Ryhl <aliceryhl@google.com>
-Cc: Andrew Ballance <andrewjballance@gmail.com>
-[ 6.1: The state is in mas->node and there is no mas_find_range_rev(). ]
-Signed-off-by: Liam R. Howlett (Google) <liam@infradead.org>
+Signed-off-by: Michael Walle <michael@walle.cc>
+Link: https://lore.kernel.org/r/20221121150843.1562603-1-michael@walle.cc
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Stable-dep-of: 5cf0969621bc ("pinctrl: ocelot: do not use the chained irqchip behind a sleeping bus")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- lib/test_maple_tree.c |  149 ++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 149 insertions(+)
+ drivers/base/regmap/regmap.c | 13 +++++++++++++
+ include/linux/regmap.h       |  7 +++++++
+ 2 files changed, 20 insertions(+)
 
---- a/lib/test_maple_tree.c
-+++ b/lib/test_maple_tree.c
-@@ -2728,6 +2728,152 @@ static noinline void __init check_empty_
- 	mt_set_non_kernel(0);
+diff --git a/drivers/base/regmap/regmap.c b/drivers/base/regmap/regmap.c
+index 6d8ed7683a387..1b428a3e5166d 100644
+--- a/drivers/base/regmap/regmap.c
++++ b/drivers/base/regmap/regmap.c
+@@ -3532,6 +3532,19 @@ int regmap_get_reg_stride(struct regmap *map)
+ }
+ EXPORT_SYMBOL_GPL(regmap_get_reg_stride);
+ 
++/**
++ * regmap_might_sleep() - Returns whether a regmap access might sleep.
++ *
++ * @map: Register map to operate on.
++ *
++ * Returns true if an access to the register might sleep, else false.
++ */
++bool regmap_might_sleep(struct regmap *map)
++{
++	return map->can_sleep;
++}
++EXPORT_SYMBOL_GPL(regmap_might_sleep);
++
+ int regmap_parse_val(struct regmap *map, const void *buf,
+ 			unsigned int *val)
+ {
+diff --git a/include/linux/regmap.h b/include/linux/regmap.h
+index ca3434dca3a06..3faf5d5dbb26d 100644
+--- a/include/linux/regmap.h
++++ b/include/linux/regmap.h
+@@ -1219,6 +1219,7 @@ static inline int regmap_write_bits(struct regmap *map, unsigned int reg,
+ int regmap_get_val_bytes(struct regmap *map);
+ int regmap_get_max_register(struct regmap *map);
+ int regmap_get_reg_stride(struct regmap *map);
++bool regmap_might_sleep(struct regmap *map);
+ int regmap_async_complete(struct regmap *map);
+ bool regmap_can_raw_write(struct regmap *map);
+ size_t regmap_get_raw_read_max(struct regmap *map);
+@@ -1905,6 +1906,12 @@ static inline int regmap_get_reg_stride(struct regmap *map)
+ 	return -EINVAL;
  }
  
-+/*
-+ * A reader that restarts after its leaf died may find a tree without nodes:
-+ * emptied, or emptied and then given a single entry at 0.  Each case starts
-+ * from a tree with nodes, built by check_seq().  The stores run while the
-+ * reader holds rcu_read_lock, so they use GFP_ATOMIC.
-+ */
-+static noinline void __init check_restart_no_node(struct maple_tree *mt)
++static inline bool regmap_might_sleep(struct regmap *map)
 +{
-+	void *ptr = xa_mk_value(1234);
-+	void *entry;
-+	MA_STATE(mas, mt, 0, 0);
-+
-+	MT_BUG_ON(mt, !mtree_empty(mt));
-+	mt_set_non_kernel(99999);
-+
-+	/* find: the tree is emptied */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, 0);
-+	entry = mas_find(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != xa_mk_value(0));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	entry = mas_find(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_NONE);
-+	MT_BUG_ON(mt, mas.index != 0);
-+	MT_BUG_ON(mt, mas.last != ULONG_MAX);
-+	entry = mas_find(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_NONE);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+
-+	/* next: the tree is emptied */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, 0);
-+	entry = mas_find(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != xa_mk_value(0));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	entry = mas_next(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_NONE);
-+	MT_BUG_ON(mt, mas.index != 0);
-+	MT_BUG_ON(mt, mas.last != ULONG_MAX);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+
-+	/* find: the tree is emptied, then holds one entry at 0 */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, 0);
-+	entry = mas_find(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != xa_mk_value(0));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
-+	entry = mas_find(&mas, ULONG_MAX);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_NONE);
-+	MT_BUG_ON(mt, mas.index != 1);
-+	MT_BUG_ON(mt, mas.last != ULONG_MAX);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+
-+	/* find_rev: the tree is emptied */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, ULONG_MAX);
-+	entry = mas_find_rev(&mas, 0);
-+	MT_BUG_ON(mt, entry != xa_mk_value(100));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	entry = mas_find_rev(&mas, 0);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_NONE);
-+	MT_BUG_ON(mt, mas.index != 0);
-+	MT_BUG_ON(mt, mas.last != ULONG_MAX);
-+	entry = mas_find_rev(&mas, 0);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_NONE);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+
-+	/* prev: the tree is emptied, then holds one entry at 0 */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, ULONG_MAX);
-+	entry = mas_find_rev(&mas, 0);
-+	MT_BUG_ON(mt, entry != xa_mk_value(100));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
-+	entry = mas_prev(&mas, 0);
-+	MT_BUG_ON(mt, entry != ptr);
-+	MT_BUG_ON(mt, mas.node != MAS_ROOT);
-+	MT_BUG_ON(mt, mas.index != 0);
-+	MT_BUG_ON(mt, mas.last != 0);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+
-+	/* find_rev: the entry at 0 is below the minimum */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, ULONG_MAX);
-+	entry = mas_find_rev(&mas, 1);
-+	MT_BUG_ON(mt, entry != xa_mk_value(100));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
-+	entry = mas_find_rev(&mas, 1);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_ROOT);
-+	MT_BUG_ON(mt, mas.index != 0);
-+	MT_BUG_ON(mt, mas.last != 0);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+
-+	/* find_rev: the reader is at 0 when the tree gets one entry at 0 */
-+	mt_init_flags(mt, MT_FLAGS_USE_RCU);
-+	check_seq(mt, 100, false);
-+	rcu_read_lock();
-+	mas_set(&mas, 0);
-+	entry = mas_find_rev(&mas, 0);
-+	MT_BUG_ON(mt, entry != xa_mk_value(0));
-+	MT_BUG_ON(mt, mtree_store_range(mt, 0, ULONG_MAX, NULL, GFP_ATOMIC));
-+	MT_BUG_ON(mt, mtree_store(mt, 0, ptr, GFP_ATOMIC));
-+	entry = mas_find_rev(&mas, 0);
-+	MT_BUG_ON(mt, entry != NULL);
-+	MT_BUG_ON(mt, mas.node != MAS_ROOT);
-+	MT_BUG_ON(mt, mas.index != 0);
-+	MT_BUG_ON(mt, mas.last != 0);
-+	rcu_read_unlock();
-+	mtree_destroy(mt);
-+	rcu_barrier();
-+	mt_set_non_kernel(0);
++	WARN_ONCE(1, "regmap API is disabled");
++	return true;
 +}
 +
- static DEFINE_MTREE(tree);
- static int __init maple_tree_seed(void)
+ static inline int regcache_sync(struct regmap *map)
  {
-@@ -2988,6 +3134,9 @@ static int __init maple_tree_seed(void)
- 	check_empty_area_fill(&tree);
- 	mtree_destroy(&tree);
- 
-+	mt_init_flags(&tree, 0);
-+	check_restart_no_node(&tree);
-+	mtree_destroy(&tree);
- 
- #if defined(BENCH)
- skip:
+ 	WARN_ONCE(1, "regmap API is disabled");
+-- 
+2.53.0
+
 
 
