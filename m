@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439601;
-	b=LWpSizjIdQ6cNXO4RW8ByXY5UBVFwUl46Avg7bANeZB23058gRgbLQjHKfSYP+pRrAz9
-	 t9ruAP+8HwGiSrDx0LsRD+VR7crJiAub+lValeN6uAQRKE0c4IHAGIXMl7KI6pOc+mYyA
-	 rOV8HQSctemIJ0uZAJ3LDFjHQUUvQiiLgk0MlmDjgN/xyTRrKvmM5GfgfBFrXxYs+7e4c
-	 kt5xER7CXy6o08dmuXltSNDIt5+HTuD/C5sytsqGWFwIDc2Rf0Ei4TbMfwy0HCDa9BcfG
-	 rVBcrdMfXvP0+hPwDvcou34rea2ovLdoBki9Vjixqq2Dr4iFXh3IeMgwPPX0fhvW5xA==
+	t=1797439604;
+	b=OaISIcUUE08paLhPF+oJ9bXrCl2NZ3VFw41ql0xXZdQbPvRR8D8nz1kQTlam1ntNK4Cw
+	 Q2vhFFv5WuT3Xf/igKppzqiTGv6Hb8DTHtV6CjIxBvYJZthFFmKG3LizToO9JCXXIrTRF
+	 /boJ7I0uZcEfPBojZLvsxKCOb92I9RgDJujZkC8RbzWL3mUTzTMGi4bF68waH7xmxJpQM
+	 Okl78BdgHEweJA+JttLYhCuEDgdv8+LX+frxTofIoKUXeX5ThjSeaxMNmYXU6vvXyVTWr
+	 8rdCSd8hvkNFVrRGFS0yYlNdCNCeDUfzjsVrBQT0ehbBqdVAZD8nTnpXDpEw2QVnxpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439604;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Q/5kQY+RP/UZGUZn7WN8LH4WMb1eBV6NGuZmKtcovSQ=;
-	b=HJmSsFjvRXOZs1rU4p0UKjvzbcxeArpl77SEWHJQuYVOetYLEoED7tW8sYcK7UlGJVgA
-	 xqXBPeXgcSgN52ajT2hJ+TZYukmkUHs+aBdeTED7OHAvcEY4l47vi+LavK+MQHvrXr8Rn
-	 mMW9XOANczDNZBMZAot+ETpEcMOgZiqs34P71F4O/+QwdRQ2sCGfRbUOXjnQQ0Qk0jmUU
-	 YCvSSTDXtXQpUBqkwsUVfCVKxjr1TonYgWaC6M3R/OmsgcPs5f1RsYJaGHWmD31gpn03d
-	 oo5cEO/gzwnZa30eggSgweAOwWeZg1omeq5/PAWRps2zv5GWKp6XOy2M6sXr6c9LmZw==
+	bh=qHqJReeS+2SND7xxB9oDwfIeareiDoVXWNRa6wvHBHw=;
+	b=46XYUjnTkprfbi7mIsD+4XeDa0F7mdmpzT3myGLhyGlkuuchNdFC6JSq0bG6x3/3Nwkp
+	 h73Asnb3wYrob+bg1hU32gKxqO5KYyXBw5q+8DIbrA+LBrXez1pvBN5JFcjTU5Hse274f
+	 3/TZArXuRqpU+qfoMeDcYeGPhQtrtICGU9zxddyxPjSi1JhFbY6iQCkucCIR8yjiZn9Cg
+	 m2+uh6SjcAkzwmexkofDmKlg+oOtiUqMWHb3x+VY5kT2YIwvAkd6Km3tAdN44WfedW5h+
+	 OllOuQVewJDTjKtCbf51+GLVEqxSK5WffhN8nJNJeOHijenHHhqX5xExVjNMxhRQ99g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbWOhB0e;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZAUfHwiP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB09606A326;
-	Wed, 16 Dec 2026 16:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6821606A31D;
+	Wed, 16 Dec 2026 16:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LbWOhB0e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3F231F00936;
-	Wed, 16 Dec 2026 16:46:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZAUfHwiP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7381F01562;
+	Wed, 16 Dec 2026 16:46:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439601;
-	bh=Q/5kQY+RP/UZGUZn7WN8LH4WMb1eBV6NGuZmKtcovSQ=;
+	s=korg; t=1797439604;
+	bh=qHqJReeS+2SND7xxB9oDwfIeareiDoVXWNRa6wvHBHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LbWOhB0exG6STDiDFE/os7KMc1tEulvXMK20TZpw8/VUceHrzeTXIJuRupirnnbuQ
-	 bjJ8AX9rU64Pk37RIOvpk58HcrAAo681G4lpUGoFLlFp4ffNlDIGx8Hx8XP3L7m2X+
-	 yIXX3MKHM90AjkMtb1uYWHMdvtaBJBgpS9H+JiAQ=
+	b=ZAUfHwiPeE96nH/LXYMo0Sd0umd6hGHiwdWrgUiDwZoSchGiROqTFdMr+k7/5w2Ej
+	 RG5++yDVuAn3QgHwFAVri4U1PW72Vc9wgolLxWJ4m1ifDHK/bz18wKPlJLT0+mhq0L
+	 B9t0jH0B9FsM+zBiTupwgNL/gjVtVL1A+JE67Nqg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jann Horn <jannh@google.com>,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.18 754/986] KEYS: Reject keyring creation with overridden credentials
-Date: Wed, 16 Dec 2026 15:50:13 +0100
-Message-ID: <20261216145346.992360918@linuxfoundation.org>
+	Alice Ryhl <aliceryhl@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 719/986] rust_binder: clamp write_read buffer sizes to usize::MAX
+Date: Wed, 16 Dec 2026 15:49:38 +0100
+Message-ID: <20261216145346.147047342@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,63 +67,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jarkko Sakkinen <jarkko@kernel.org>
+From: Alice Ryhl <aliceryhl@google.com>
 
-commit fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a upstream.
+commit fdb387a46ff62d49b7039071cc3749e1eaa62281 upstream.
 
-Creating a thread, process, or session keyring in lookup_user_key()
-installs new task credentials via commit_creds(), which triggers a
-BUG_ON() when the task runs with overridden credentials.
+On 32-bit kernels, casting `BinderWriteRead` buffer sizes to `usize`
+silently truncates lengths of 4 GiB or more modulo 2^32. Moreover,
+`Thread::read()` subtracts the remaining writer length from the
+untruncated 64-bit length, inflating `read_consumed` by multiples of
+4 GiB. Thus, clamp these buffer lengths to `usize::MAX` and compute
+`read_consumed` from the clamped length.
 
-Reject KEY_LOOKUP_CREATE with -EPERM when credentials are overridden.
-
-Cc: stable@vger.kernel.org # v5.10+
-Fixes: 3b11a1decef0 ("CRED: Differentiate objective and effective subjective credentials on a task")
-Suggested-by: Jann Horn <jannh@google.com>
-Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
-Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
-Tested-by: Guicai Ma <maguicai@kylinos.cn>
-Link: https://lore.kernel.org/r/20261127121433.2400766-2-jarkko@kernel.org
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-2-22fc21baf6f8@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[aliceryhl: resolve minor conflict in thread.rs due to `as _` vs `as usize`]
+Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Documentation/security/keys/core.rst |    3 ++-
- security/keys/process_keys.c         |    6 +++++-
- 2 files changed, 7 insertions(+), 2 deletions(-)
+ drivers/android/binder/thread.rs | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -168,7 +168,8 @@ The key service provides a number of fea
-      If a process attempts to access its session keyring when it doesn't have
-      one, the default user session keyring for its current UID is returned
-      without being installed into its credentials.  If creation is requested,
--     an anonymous session keyring is installed.
-+     an anonymous session keyring is installed, failing with -EPERM if
-+     credentials are overridden.
+diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
+index f69c1b412213a..b3d5f6a7d12f3 100644
+--- a/drivers/android/binder/thread.rs
++++ b/drivers/android/binder/thread.rs
+@@ -1389,9 +1389,10 @@ fn oneway_transaction_inner(self: &Arc<Self>, info: &mut TransactionInfo) -> Bin
  
-   *  Each user has two quotas against which the keys they own are tracked. One
-      limits the total number of keys and keyrings, the other limits the total
---- a/security/keys/process_keys.c
-+++ b/security/keys/process_keys.c
-@@ -577,7 +577,8 @@ bool lookup_user_key_possessed(const str
-  * to a key or the best found key was a negative key; -EKEYREVOKED or
-  * -EKEYEXPIRED if the best found key was revoked or expired; -EACCES if the
-  * found key doesn't grant the requested permit or the LSM denied access to it;
-- * or -ENOMEM if a special keyring couldn't be created.
-+ * -ENOMEM if a special keyring couldn't be created; or -EPERM if KEY_LOOKUP_CREATE
-+ * is requested while credentials are overridden.
-  *
-  * In the case of a successful return, the possession attribute is set on the
-  * returned key reference.
-@@ -596,6 +597,9 @@ key_ref_t lookup_user_key(key_serial_t i
- 	key_ref_t key_ref, skey_ref;
- 	int ret;
+     fn write(self: &Arc<Self>, req: &mut BinderWriteRead) -> Result {
+         let write_start = req.write_buffer.wrapping_add(req.write_consumed);
+-        let write_len = req.write_size.saturating_sub(req.write_consumed);
++        let write_len = usize::try_from(req.write_size.saturating_sub(req.write_consumed))
++            .unwrap_or(usize::MAX);
+         let mut reader =
+-            UserSlice::new(UserPtr::from_addr(write_start as _), write_len as _).reader();
++            UserSlice::new(UserPtr::from_addr(write_start as usize), write_len).reader();
  
-+	if ((lflags & KEY_LOOKUP_CREATE) && current_cred() != current_real_cred())
-+		return ERR_PTR(-EPERM);
-+
- try_again:
- 	ctx.cred = get_current_cred();
- 	key_ref = ERR_PTR(-ENOKEY);
+         while reader.len() >= size_of::<u32>() && self.inner.lock().return_work.is_unused() {
+             let before = reader.len();
+@@ -1459,9 +1460,10 @@ fn write(self: &Arc<Self>, req: &mut BinderWriteRead) -> Result {
+ 
+     fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
+         let read_start = req.read_buffer.wrapping_add(req.read_consumed);
+-        let read_len = req.read_size.saturating_sub(req.read_consumed);
++        let read_len =
++            usize::try_from(req.read_size.saturating_sub(req.read_consumed)).unwrap_or(usize::MAX);
+         let mut writer = BinderReturnWriter::new(
+-            UserSlice::new(UserPtr::from_addr(read_start as _), read_len as _).writer(),
++            UserSlice::new(UserPtr::from_addr(read_start as usize), read_len).writer(),
+             self,
+         );
+         let (in_pool, use_proc_queue) = {
+@@ -1514,13 +1516,15 @@ fn read(self: &Arc<Self>, req: &mut BinderWriteRead, wait: bool) -> Result {
+             }
+         }
+ 
+-        req.read_consumed += read_len - writer.len() as u64;
++        req.read_consumed += (read_len - writer.len()) as u64;
+ 
+         // Write BR_SPAWN_LOOPER if the process needs more threads for its pool.
+         if has_noop_placeholder && in_pool && self.process.needs_thread() {
+-            let mut writer =
+-                UserSlice::new(UserPtr::from_addr(req.read_buffer as _), req.read_size as _)
+-                    .writer();
++            let mut writer = UserSlice::new(
++                UserPtr::from_addr(req.read_buffer as usize),
++                usize::try_from(req.read_size).unwrap_or(usize::MAX),
++            )
++            .writer();
+             writer.write(&BR_SPAWN_LOOPER)?;
+         }
+         Ok(())
+-- 
+2.53.0
+
 
 
