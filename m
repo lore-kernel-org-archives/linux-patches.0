@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435418;
-	b=rm4/z+ITem7RKgVPFqwGWztFu4VPxtOA3lYgyLxZzA98xDq726dsU+TxbBi+kikINyRG
-	 ZIaljSaTfWFVEpnI7OrIM5mfwhWWbB9LCJ7Wrn+PQqDifH6+IIuGryYePjgrY+fl4yKlS
-	 kncEXEcWjYTFXuUSUEABtH2t/BQotiuacIpkikrrXPU7SW8pmdr3FMXpzy4BNn8Emzo8q
-	 hx7fDREzM1By9g/LQqZpvMj38PwQHOMjXQdDqkqmVRJFH6ae01Gz+Eg6ktm6puuIG9rqQ
-	 HRR38qXKS2Cqzx+Z8bprgWVNawrWo9RMUNTjmIpTXJqTPE++XwYw77lVy62OhGw4ysA==
+	t=1797435421;
+	b=VTyh81AZ6172kI/Kg75K4yksL1yG4bBsnIujrunVN1hkWCS8irSFd7QXof++WfOUjK6Q
+	 ockPeuqVm94O+9s20DQqNuuOo93gx/1zripzkQLoDi2+cbkmrHQMyaKMrXcHIM7N/DZtK
+	 NkUglIx4HvWZxQCT/sN0h+uJSO1N3fxYrYyMBuHB1w6W3sY27UsoOm3CsFL0uJl0e6YRs
+	 ik7UBzi/6HU3LQ9CUHY52eM8/retMiJVzTbatf78uGrBF0Ev/5tqosxv7ofEl3sXUasQu
+	 TbEX98bsBaPK8Ab5w9h9Y4Zdu2dGq1pv716qXCabocxa1tn/CbXpVnxUDovzeW48ArQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435421;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Vdk65IOYJU/CvAhHb8adAzCWoOEamkvLFwNnyqN1DLE=;
-	b=K/LpbPgV/fv7ONr+1feUr1o3vkiMTuMTZ1iUs4f1L+8orXDqy92+NsgacqBckR9oHH6s
-	 urtYwMXD01lyUxQjItiw3kQPeu7pO8D6VmEZKlVLyh7gSbeMBD9QMkAe13GbR0pliBCkc
-	 iaNV9JkCesIy3XZyeqaBhUL7FZ/PJixu2JD+QY83ow+h0GdDiVh8vv1KTQ4JWlU8KqFVx
-	 4Ef61yc0zI131P+hFhWL4I21gY8U37CqZgm8E8kw5CfZJtxTGxHCwM5MyDS99euCNfVRI
-	 wMUFyk3fUtpNbvgfjpSbCKZ+hpGEEigZRI+InoWgt4FOjsj/sb3z/rN8kqdn+cCQE3w==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qNFWB78IgvsGCL8JLVxYLCzQjxBO5pirrZnyFNecj9Q=;
+	b=m+47kpQVAlsxXQESij5jj5StNX4mxlCaJPUI4esXYfVtV9G0rRB0w1G2Qu7nytn7jEHL
+	 0zj2he1U2HgL3s4cP3LQmgF1ZcfDl5vfgQNZU71LSqzegIQQidyPuNG9Ini603VvOKufj
+	 3yXra0FVCuWOsOZAJUh2WSRTWUPqIQJL2hHw39lhKjIuypT34C5bwIW9iHjJP/sMGG9TU
+	 3sUsK844Jy8LFsCnK6Rm9hLSByi02rGGQbFrwtcxCRnEm9UoxmdfrNyRTa2YvCEAk1wS0
+	 glnpncD3yP3DKm9595TmTvpKzxcEfwcsj7Jtc8vuATRL01MrZN8uxXvVhATlfng8/Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CZnDJoQq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohrNDOue;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F5D606A31D;
-	Wed, 16 Dec 2026 15:36:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF9D606A32C;
+	Wed, 16 Dec 2026 15:37:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CZnDJoQq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FCD1F01562;
-	Wed, 16 Dec 2026 15:36:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohrNDOue
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D2A61F01566;
+	Wed, 16 Dec 2026 15:37:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435418;
-	bh=Vdk65IOYJU/CvAhHb8adAzCWoOEamkvLFwNnyqN1DLE=;
+	s=korg; t=1797435420;
+	bh=qNFWB78IgvsGCL8JLVxYLCzQjxBO5pirrZnyFNecj9Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CZnDJoQqfODWPPJECdtmc4zH8qzLFBQoGBI3KIMIDgL8Updj4EEC4LTj0oZPpPO6U
-	 AEs3ejbg8n6xxOgShWiDIuBR0IbDr/+SR+W2ACfVdkfJYTE+shThHg6hCLNDFgcYlh
-	 VeMa6Y+uTIHEIG/A2LbUr5OrOOmhUpRXmXwFYbFw=
+	b=ohrNDOueMpa6X6wieN64kzQKDwNuWYOLocGzz/0bNf7Z4z4oRajjavMdi6Trqnwiz
+	 +5885H+FituAY95kg/3JuNl08ssxb4CVInMYWgqU6cLrHAb1CSK16Cu6jE7WTWlFHa
+	 o5rdHUphauKdf17KP04n8016GMQI0RCQ4W6wImjw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Matthew Auld <matthew.auld@intel.com>
-Subject: [PATCH 7.3 0692/1124] drm/xe/vm: restore userptr invalidations on VMA op unwind
-Date: Wed, 16 Dec 2026 15:47:13 +0100
-Message-ID: <20261216145400.089691891@linuxfoundation.org>
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Shekhar Chauhan <shekhar.chauhan@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>
+Subject: [PATCH 7.3 0693/1124] drm/xe/oa: Ignore a HW tail pointer outside the OA buffer
+Date: Wed, 16 Dec 2026 15:47:14 +0100
+Message-ID: <20261216145400.114938106@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -63,141 +62,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Matthew Auld <matthew.auld@intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-commit 9f2f8677e35a3542cb35270fefffc4742a65f056 upstream.
+commit 9b0cdb88f0fc82a4ea1da2793b45b7001f6e2233 upstream.
 
-When xe_vma_op_commit() commits DRM_GPUVA_OP_UNMAP or
-DRM_GPUVA_OP_REMAP, prep_vma_destroy() sets XE_VMA_DESTROYED while the
-old VMA's GPU page tables remain live. If a subsequent step fails and
-unwinds (for example splitting a userptr VMA where new_vma() fails, or a
-later op in an array of binds failing), a concurrent MMU notifier
-invalidation is lost on non-fault-mode VMs:
+A device that stopped responding, e.g. during PCI error recovery or
+after a surprise removal, returns all ones for the OA tail pointer, and
+a reset device returns 0. Subtracting the GGTT address of the OA buffer
+then leaves a tail offset way past the end of the OA buffer.
 
-  CPU0 (VM_BIND / MADVISE)            CPU1 (MMU notifier)
-  ------------------------            -------------------
-  down_write(&vm->lock)
-  xe_vma_op_commit()
-    prep_vma_destroy(vma)
-      flags |= XE_VMA_DESTROYED
-  ...
-  /* later step fails */
-                                      xe_vma_userptr_invalidate_start()
-                                        down_write(&notifier_lock)
-                                        mmu_interval_set_seq()
-                                        /* XE_VMA_DESTROYED set: skips
-                                         * vm->userptr.invalidated
-                                         */
-                                        drm_gpusvm_unmap_pages()
-                                        up_write(&notifier_lock)
-  xe_vma_op_unwind()
-    flags &= ~XE_VMA_DESTROYED
-    xe_vm_insert_vma(vm, vma)
-  up_write(&vm->lock)
+Since xe_oa_circ_diff() replaced the masked OA_TAKEN(), nothing brings
+such an offset back into the OA buffer. xe_oa_buffer_check_unlocked()
+walks backward from it, reading report ids and timestamps out of bounds
+of the OA buffer mapping, from the poll hrtimer in hardirq context and
+with the OA buffer lock held.
 
-Once vm->lock is dropped, the VMA remains in the VM with live GPU PTEs
-pointing at unmapped pages, while neither exec nor the rebind worker
-knows to repin and rebind it.
+Ignore a HW tail outside the OA buffer, as if no new reports landed.
 
-Add unprep_vma_destroy() to check xe_vma_userptr_check_repin() while
-clearing XE_VMA_DESTROYED under the notifier lock and queue invalidated
-non-fault-mode userptr VMAs onto vm->userptr.invalidated.
-
-Fixes: b06d47be7c83 ("drm/xe: Port Xe to GPUVA")
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: stable@vger.kernel.org # v6.12+
-Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261120-userptr-repin-v2-1-65e1f6e582ef@intel.com
-(cherry picked from commit a26465d2077e8a92e1bda9823e2957d8bf10a9d9)
+Fixes: cffd77865f47 ("drm/xe/oa: Enable Xe2+ overrun mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Shekhar Chauhan <shekhar.chauhan@intel.com>
+Link: https://patch.msgid.link/20261124201150.405479-10-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit 47dc94bf41179e3115aea7b363635e87680b7cd2)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/xe/xe_vm.c |   35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+ drivers/gpu/drm/xe/xe_oa.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -41,6 +41,7 @@
- #include "xe_tile.h"
- #include "xe_tlb_inval.h"
- #include "xe_trace_bo.h"
-+#include "xe_userptr.h"
- #include "xe_vm_madvise.h"
- #include "xe_wa.h"
+--- a/drivers/gpu/drm/xe/xe_oa.c
++++ b/drivers/gpu/drm/xe/xe_oa.c
+@@ -271,6 +271,15 @@ static bool xe_oa_buffer_check_unlocked(
+ 	hw_tail -= gtt_offset;
  
-@@ -2366,6 +2367,26 @@ static void prep_vma_destroy(struct xe_v
- 		xe_vm_remove_vma(vm, vma);
- }
- 
-+static void unprep_vma_destroy(struct xe_vm *vm, struct xe_vma *vma,
-+			       bool post_commit)
-+{
-+	xe_svm_notifier_lock(vm);
-+	vma->gpuva.flags &= ~XE_VMA_DESTROYED;
-+	if (IS_ENABLED(CONFIG_DRM_GPUSVM) && !xe_vm_in_fault_mode(vm) &&
-+	    xe_vma_is_userptr(vma) &&
-+	    xe_vma_userptr_check_repin(to_userptr_vma(vma))) {
-+		struct xe_userptr_vma *uvma = to_userptr_vma(vma);
-+
-+		spin_lock(&vm->userptr.invalidated_lock);
-+		list_move_tail(&uvma->userptr.invalidate_link,
-+			       &vm->userptr.invalidated);
-+		spin_unlock(&vm->userptr.invalidated_lock);
+ 	/*
++	 * A device that stopped responding, or was reset, returns a tail outside the OA
++	 * buffer. Don't walk the buffer from there.
++	 */
++	if (hw_tail >= stream->oa_buffer.circ_size) {
++		spin_unlock_irqrestore(&stream->oa_buffer.ptr_lock, flags);
++		return false;
 +	}
-+	xe_svm_notifier_unlock(vm);
-+	if (post_commit)
-+		xe_vm_insert_vma(vm, vma);
-+}
 +
- #undef ULL
- #define ULL	unsigned long long
- 
-@@ -3031,13 +3052,8 @@ static void xe_vma_op_unwind(struct xe_v
- 	{
- 		struct xe_vma *vma = gpuva_to_vma(op->base.unmap.va);
- 
--		if (vma) {
--			xe_svm_notifier_lock(vm);
--			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
--			xe_svm_notifier_unlock(vm);
--			if (post_commit)
--				xe_vm_insert_vma(vm, vma);
--		}
-+		if (vma)
-+			unprep_vma_destroy(vm, vma, post_commit);
- 		break;
- 	}
- 	case DRM_GPUVA_OP_REMAP:
-@@ -3053,9 +3069,6 @@ static void xe_vma_op_unwind(struct xe_v
- 			xe_vma_destroy_unlocked(op->remap.next);
- 		}
- 		if (vma) {
--			xe_svm_notifier_lock(vm);
--			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
--			xe_svm_notifier_unlock(vm);
- 			if (post_commit) {
- 				/*
- 				 * Restore the old va range, in case of the
-@@ -3067,8 +3080,8 @@ static void xe_vma_op_unwind(struct xe_v
- 					op->remap.old_start;
- 				op->base.remap.unmap->va->va.range =
- 					op->remap.old_range;
--				xe_vm_insert_vma(vm, vma);
- 			}
-+			unprep_vma_destroy(vm, vma, post_commit);
- 		}
- 		break;
- 	}
++	/*
+ 	 * The tail pointer increases in 64 byte (cacheline size), not in report_size
+ 	 * increments. Also report size may not be a power of 2. Compute potential
+ 	 * partially landed report in OA buffer.
 
 
