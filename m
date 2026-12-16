@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442827;
-	b=QnyTjBKOGoZbD8ZlRdyOUyAno5skoO+NaTTsEWV/KpKUUu4cyNHbhGARb49jfQFKYhA6
-	 Fo5yN6c3vaLuVoovREB3JSqESQmf9fotoIPeDV3SQkn4z1VYpdn0+YwGafm/g68CN6FQS
-	 /tmIohEoKEwBOLXNHHEhobCQ4mmNLU/ad09crppFPuIXNeOk2N3zL+GCmcWt5MLqVkPcV
-	 f5k+tG0+5pCunQPmJlL9an6OlipTUg44oDhvQNNHgEMLaNh2lEtmQI1MVh0kjKPo6bufb
-	 7v2sFVQs3gqIpcV6LfunQsyXTtQF30nfMbNSNOzKUO3J+Wa4FN6nzfNw2QofBsnmByw==
+	t=1797442830;
+	b=jkfFfZ5nsjbBL5B/gI/qtSW4/QtJtyHNQTECAxyuSrUe+ziXnXw0KV8NLf7MzYAgL9/8
+	 xo0HVZySEzGbOPxXFnU3R5VMxllxZSAuvEJqSdD4ZGNugv94HfhrKjGTibetFVaYzSBBW
+	 r2rC8kgv893m0CcxzXvzYgg35w+VLoNE05PUEoosKAJxarM31BnthxGbx6x/HWqOfp6v1
+	 b0BKetQfBM23rekDwohzejJFs+bSN8l9WQzRgw5B9iJSgnCmy3fFWkUKFKKudO4benBCB
+	 5q408XTBK+qxATvqi2bECfHCb3RJB5CX2CTOen8180SalJKcJXQF3K/RxU3p9383kCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442830;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=UGtYJISZRRUvAXIVAbj8+SglmzCBsXWmcQ9YVYmJhuc=;
-	b=iTHYl5vhqFN7ytlYtXL42crppyBXFAGzN31eolCbcDV0evif6xkyPIVXYpzC/35SgBbg
-	 SnvEPmU+Ul4yLxjCdbDQVfCcBY3umdNn025bsFAuBYrr9CKh40XashfxjtOLXLPXBLK5y
-	 erdpgRZYa1KMdlhQ0e0MTlsrBCPQMwQVL7DCOIxLx4sujQ7NuXYjtz4XDod0oyGCYCXqW
-	 cpdhB2Z4es+rO6spC5TOwV0DPdm6/dVF8lAN39YkCAGwMn4V1WIGj+wWnnHNELG8Y7h1q
-	 3/cgcB6ioQ9OWfAryPz0FpQzy8R0WDL3rNb+HTp5FmsJfq+itguLo1iv5S60JjMvbNQ==
+	bh=c4DPJ+KHPQz1MgjC5bXbrHljJDpYbzZjM0op9E71YtU=;
+	b=XCSHToIVP/oDV5OF5lyxUwlTdnOzhwkQBs6ZglkjSwd0LeXDsbSuu4eBKp7T1AYZNMHX
+	 RUZ2qmUbgNVct4BufRSh0jcSKM/VUSRRPxvg1lo+bBgcH14aVi0dwahzRGXW+ZVyWnGeD
+	 +hH69plOGpG8emYqXugGYczp6U+yzvp82JHgLyZmNa7hmollX/b0IOShVPjkpKYHS80bY
+	 snuWJNA4a86VDEkh3IBaM9K9h88q2SwShUZm6ysqU2iN91xKxRaZWEsq+CQE4po94xoNu
+	 4KKwj8OtnUqma7iJCWpSrGJylO7lMhV/pVjt6WvRO9TpAtpYot66xDf6L7y5nXUkT0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i8Esj9Iy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vptwvHd7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCDF5606A31D;
-	Wed, 16 Dec 2026 17:40:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AF0606A31D;
+	Wed, 16 Dec 2026 17:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=i8Esj9Iy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 113901F01562;
-	Wed, 16 Dec 2026 17:40:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vptwvHd7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E411F0156D;
+	Wed, 16 Dec 2026 17:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442827;
-	bh=UGtYJISZRRUvAXIVAbj8+SglmzCBsXWmcQ9YVYmJhuc=;
+	s=korg; t=1797442830;
+	bh=c4DPJ+KHPQz1MgjC5bXbrHljJDpYbzZjM0op9E71YtU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i8Esj9IyTObA/fbdHDZjtVyaOLctHnHa7rZxaD+bnQ3gfASo1JJstcYcFZLoQuOuI
-	 Ep2QaA+D6zineP0+YhyQU0n/w6AYZH1+YOzSOwS/Z/RLtdRE786QLQN3XAppwFeMmJ
-	 C3bI/niM7nYVlZUOVacawYUoJO+hYN2mOSjKeCAs=
+	b=vptwvHd7b0jWh7KCnut32X4Y6Ht8c7O6vvi9qR0azOsqHlRrE5fNZZy7VJO2x1926
+	 4krMg5eMJII16scoRpgbK15aKIJapzEDTdhnKHz5TQsQ8EVZayIWiGyquFUC72w3+r
+	 AyIGYRcCObnI66p3KqjgMpUdwuFiXI0H+B4G1CNA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Saravanan Vajravel <saravanan.vajravel@broadcom.com>,
-	Selvin Xavier <selvin.xavier@broadcom.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 158/631] RDMA/bnxt_re: Drop RCFW completions for cookies with no outstanding command
-Date: Wed, 16 Dec 2026 15:45:34 +0100
-Message-ID: <20261216145258.338578544@linuxfoundation.org>
+Subject: [PATCH 6.6 176/631] bpf, sockmap: Dont copy 0 bytes into a full cork
+Date: Wed, 16 Dec 2026 15:45:52 +0100
+Message-ID: <20261216145258.831492859@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,43 +69,62 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Saravanan Vajravel <saravanan.vajravel@broadcom.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit fbe33b99673d25cdddb6a019b0b237a3bc39054e ]
+[ Upstream commit a912358996f8f9ac16690c358b05bbcfc59f7666 ]
 
-A duplicate CREQ completion for an idle cookie slot is processed as a
-command response. It can decrement timeout_send a second time and, for
-CREATE_AH, send a spurious DESTROY_AH. Log and drop such completions.
+psock->cork is a ring. sk_msg_memcopy_from_iter() writes at sg.curr.
+sk_msg_alloc() adds room at sg.end, where a full ring has a spare element.
 
-Fixes: 691eb7c6110f ("RDMA/bnxt_re: handle command completions after driver detect a timedout")
-Signed-off-by: Saravanan Vajravel <saravanan.vajravel@broadcom.com>
-Signed-off-by: Selvin Xavier <selvin.xavier@broadcom.com>
-Link: https://patch.msgid.link/20261028113404.33289-5-selvin.xavier@broadcom.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+When only a part of the data fits, tcp_bpf_sendmsg() copies this part and
+flushes the cork. If nothing fits, it copies 0 bytes. This copy writes
+nothing, but it moves sg.curr to sg.end and returns -ENOSPC. Thus sendmsg()
+fails without a flush. sg.curr stays at sg.end, and from there a copy moves
+it past the spare element. Then a copy can skip the first new element, and
+the peer gets memory that nobody wrote.
+
+Skip the copy when sk_msg_alloc() adds nothing, as tls_sw_sendmsg_locked()
+does. This pass of the loop flushes the cork. The flush empties the element
+at sg.curr, thus the copy in the next pass starts at the first new element.
+Now sendmsg() on a full cork does not fail with ENOSPC. The prog runs on
+less data than it wants to cork, as it does when a part fits.
+
+The first Fixes tag is for the -ENOSPC without a flush. The commit in the
+second tag added the spare element. Since then sg.curr can move past it.
+
+Fixes: 604326b41a6f ("bpf, sockmap: convert to generic sk_msg interface")
+Fixes: 031097d9e079 ("net: skmsg: fix TLS 1.3 crash with full sk_msg")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261102072112.4160195-12-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/bnxt_re/qplib_rcfw.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/ipv4/tcp_bpf.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-index 5a07b6ab4b5f9..f2dc814c62c64 100644
---- a/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-+++ b/drivers/infiniband/hw/bnxt_re/qplib_rcfw.c
-@@ -711,6 +711,14 @@ static int bnxt_qplib_process_qp_event(struct bnxt_qplib_rcfw *rcfw,
- 			return rc;
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index f1306583384d2..585269e2dff91 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -618,8 +618,15 @@ static int tcp_bpf_sendmsg(struct sock *sk, struct msghdr *msg, size_t size)
+ 			copy = msg_tx->sg.size - osize;
  		}
  
-+		if (!crsqe->is_in_used) {
-+			dev_warn_ratelimited(&pdev->dev,
-+					     "event %#x for cookie %#x with no outstanding command\n",
-+					     qp_event->event, cookie);
-+			spin_unlock(&hwq->lock);
-+			return rc;
-+		}
-+
- 		if (crsqe->is_internal_cmd && !qp_event->status)
- 			atomic_dec(&rcfw->timeout_send);
- 
+-		ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter, msg_tx,
+-					       copy);
++		/*
++		 * copy is 0 if the ring of the cork was full already and its
++		 * last element could not be extended. Flush the cork below,
++		 * and let the next pass take the data.
++		 */
++		ret = 0;
++		if (copy)
++			ret = sk_msg_memcopy_from_iter(sk, &msg->msg_iter,
++						       msg_tx, copy);
+ 		if (ret < 0) {
+ 			sk_msg_trim(sk, msg_tx, osize);
+ 			goto out_err;
 -- 
 2.53.0
 
