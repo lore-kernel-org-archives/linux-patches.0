@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443216;
-	b=Fh1Bbq8I15g6tcM9zI/r8KdbT6W3x/hpmmGwhAn/9Opkqo6po4W58pRrP5os1tsgca3h
-	 sghkhOpa2WAEy2trx1xNfRCTO0bSB2aosgd8IWcfi3WT1/gz0l7OaY/Tth5emWZXsmXE3
-	 SYGRl4TFQCzxSevf5KULoNMGoCEVh+N8DjYpodi8NijvBRMUwauFcPElbvOwFo9fcjWeC
-	 gjMB+7KkhPkPdu0ZliEvBzI+emx0AGc0KnDW1P9mc6OLqYI3Yr1qBcPUlCjF4Z1+tivCz
-	 AoAslDFVw7720HD818Hup4bjJimWsaZMDqugLRIeJJ4hR7yeOtvJ34g/oh3wht9y+ug==
+	t=1797443219;
+	b=y7ApRsme+IBpHRAV1GZ8IYd7ZqvJ6ScXCHao5IW9u98OGfBladyc4Mg1uXxpTFmdpPbo
+	 QSer4QX1cZ3nzbep1Hd2a9Blqy/hpktQcta/+4BFUqIaP0ezo8SmLyXf9IclFN+kdqVB9
+	 9dGd182j2V4S5BxvOLaRYwSNtCtK+7Eqc/eF+2ZS+pWVqgMjx48IhS++EIAxPAUKiNp/T
+	 Ho9P02x56hL46avHqDYYb2F3Y8yTZmLKXJRZPKdlUysH8c3APT9+D5qh9dKGjW7BfwcKg
+	 9mWVImAJ6LdSEotiX6JHfh8iILW4QFo3TAMT0P5jp7B0dtBL1QT+vVaySQt/cW33d5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443219;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YuC8xpUdrh4NQb4W8cMrb4clgIVbgW+9t/yaAK6ZcPE=;
-	b=MTQqrm3I7EIVpBH4pi8f5IpZ8lMpF+vg2T65DDEPLudV9BLWwL+WmUCMpcg2T+X+ZFX3
-	 UR+47rrIZiVtkfLEB/VJFilG3Hk9kCYGA8OjurVsf7Ahu/gUlU6wIbdJ9fGR2lUehX+YE
-	 M0pj4eR/L+oibOjjqj186u7Wl6DACC+M8geArpgCOwYt8JjQT5dGWu/QGSW8KnBTdGpGI
-	 WBpVGWyyGXn0plqT5l3CigIdPd4XCd8T642p6xNneXyGsJxi42VTJ96UdV9QxSJBtRZY+
-	 6o4FuRgYWvn4vGGsx1dKIcKyEOyWVHM03HZH0rAiyEOVFIrMkkHLFepU/RVshdvZgJg==
+	bh=+orPPOAGG/1OihlJaT0CzP9Ga9a7Z6BSSDsJkCjwggQ=;
+	b=nPuTtd7Nz9HfdJ/r4nqjWE09WJOXZeJNFbykf3Wo4TTsQLIYQLAg1GkN6JzubO7JsIVQ
+	 oUV6g6vGKLtWvB8zJCDjQkijeKlmOQ14F/LNHh4YqUR/8OqrVrivqTNDN7pgM9cd3FcPH
+	 FxGt0Uax+jGkkJMu07ucctpb/dbPcVbFdrptYdfgB5F2+4xiR34jJKHELVRn/PzcvLawo
+	 H+I5nwqTl5dvg/nkVXQncDvkYk2KRjiqZinAwmHIzuwE4tJ7VYTJpKRSbZyZATG/PG8Fb
+	 Cs5OlYzt2SFsmK0E+G7Bo1ELXmGdDLAe2wJms6GQqDzlNgh0qI5w6w5W4cH5DozWgKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZKEOuMKO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MVnuHBf0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77E7606A31D;
-	Wed, 16 Dec 2026 17:46:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB396606A31D;
+	Wed, 16 Dec 2026 17:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZKEOuMKO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF9D1F00936;
-	Wed, 16 Dec 2026 17:46:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MVnuHBf0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20FCE1F00936;
+	Wed, 16 Dec 2026 17:46:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443216;
-	bh=YuC8xpUdrh4NQb4W8cMrb4clgIVbgW+9t/yaAK6ZcPE=;
+	s=korg; t=1797443219;
+	bh=+orPPOAGG/1OihlJaT0CzP9Ga9a7Z6BSSDsJkCjwggQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZKEOuMKO3Y8FRhRldP7KEd5MYv5T0/ozMAxZWQjuueBT9Dx1c7j53RW/pJlZ78y7I
-	 f7oBjnZ28n05ydmm4NnSZw85W7Db5xG02G/Z7Bs23sInV2Jk1sHpZFnFUFADIUUKDX
-	 ARnaRipEqzDfpNtESxBsnqYJ6qVh8mAXIq/7qo+c=
+	b=MVnuHBf06mwdmXf1A0O69Qr6AJvelUGCFreuuxpk87oBdrvgKmj+RFkJgKhb1SY10
+	 5pur+3FlAFT6QLDa6okaLBuwtyU88kaZ1IHaET8w/gLJ6935/p5Ng2iKEpIgYYjT2J
+	 cMafuPufzszQRfO/TsREIRLKM4uI6UiUu4qjpXPQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 6.6 307/631] ALSA: pcm: Reject hw_params with buffer size changes while mmapped
-Date: Wed, 16 Dec 2026 15:48:03 +0100
-Message-ID: <20261216145302.225290383@linuxfoundation.org>
+	syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com,
+	Deepanshu Kartikey <kartikey406@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.6 281/631] ext4: add bounds check for e_value_offs in ext4_read_inline_data
+Date: Wed, 16 Dec 2026 15:47:37 +0100
+Message-ID: <20261216145301.567897037@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,53 +70,71 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Deepanshu Kartikey <kartikey406@gmail.com>
 
-commit 3fc55e92b5ab921591f128f3dbac141de888dca7 upstream.
+commit 3b9f870a75492c1704448cd27ec13781948033ed upstream.
 
-Due to its design, OSS emulation allow switching the access type, etc,
-during the buffer is mmapped, but the actual buffer shouldn't change;
-when its is changed and the buffer is re-allocated, the mapped memory
-may point to a bogus page.  Even a period size or number of periods
-shouldn't be changed, either, as this can influence on the buffer
-allocation in the driver side, too (e.g. cs46xx driver).
+ext4_read_inline_data() reads the location of an inline data xattr
+value directly from entry->e_value_offs without validating it against
+the actual bounds of the inode's xattr area. A corrupted filesystem
+image can set e_value_offs to an out-of-range value, causing the
+subsequent memcpy() to read from an address far outside the inode
+buffer, including memory that has already been freed and reused for
+something else. This mirrors the check already performed in
+ext4_xattr_ibody_get(), which is missing here.
 
-Add a sanity check to restrict the buffer changes with the mmap, and
-avoid the buffer reallocation when mmapped.
+Add a bounds check on the computed source pointer against the end of
+the inode's xattr area before the memcpy, and reject the read with
+-EFSCORRUPTED if it would go out of bounds.
 
-Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
-Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Cc: stable@vger.kernel.org
-Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261203113424.1222171-3-tiwai@suse.de
+Fixes: 67cf5b09a46f ("ext4: add the basic function for inline data support")
+Reported-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=085a394c92518a04fd09
+Tested-by: syzbot+085a394c92518a04fd09@syzkaller.appspotmail.com
+Signed-off-by: Deepanshu Kartikey <kartikey406@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260918010558.8210-1-kartikey406@gmail.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/pcm_native.c |   14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ fs/ext4/inline.c |   14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -803,7 +803,19 @@ static int snd_pcm_hw_params(struct snd_
- 	if (err < 0)
- 		goto _error;
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -183,6 +183,8 @@ static int ext4_read_inline_data(struct
+ 	struct ext4_xattr_ibody_header *header;
+ 	int cp_len = 0;
+ 	struct ext4_inode *raw_inode;
++	void *end, *p;
++	u16 offset;
  
--	if (substream->managed_buffer_alloc) {
-+	/* OSS still allows hw_params change during mmap -- except for the case
-+	 * where the buffer needs reallocation (that can go wrong with mmap)
-+	 */
-+	if (atomic_read(&substream->mmap_count)) {
-+		if (params_format(params) != runtime->format ||
-+		    params_channels(params) != runtime->channels ||
-+		    params_period_size(params) != runtime->period_size ||
-+		    params_buffer_size(params) != runtime->buffer_size) {
-+			err = -EBADFD;
-+			goto _error;
-+		}
-+		runtime->buffer_changed = 0;
-+	} else if (substream->managed_buffer_alloc) {
- 		err = snd_pcm_lib_malloc_pages(substream,
- 					       params_buffer_bytes(params));
- 		if (err < 0)
+ 	if (!len)
+ 		return 0;
+@@ -201,13 +203,21 @@ static int ext4_read_inline_data(struct
+ 		goto out;
+ 
+ 	header = IHDR(inode, raw_inode);
++	end = ITAIL(inode, raw_inode);
+ 	entry = (struct ext4_xattr_entry *)((void *)raw_inode +
+ 					    EXT4_I(inode)->i_inline_off);
+ 	len = min_t(unsigned int, len,
+ 		    (unsigned int)le32_to_cpu(entry->e_value_size));
+ 
+-	memcpy(buffer,
+-	       (void *)IFIRST(header) + le16_to_cpu(entry->e_value_offs), len);
++	offset = le16_to_cpu(entry->e_value_offs);
++	p = (void *)IFIRST(header) + offset;
++
++	if (unlikely(p + len > end)) {
++		EXT4_ERROR_INODE(inode, "corrupt inline xattr entry");
++		return -EFSCORRUPTED;
++	}
++
++	memcpy(buffer, p, len);
+ 	cp_len += len;
+ 
+ out:
 
 
