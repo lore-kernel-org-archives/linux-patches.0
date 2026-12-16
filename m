@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436509;
-	b=lZct/LxjsIbFuoSL5tZQRpVIb8tQbb61DbhHsAt5RLucQSDYhYXIVquwnYeV/q9K+74F
-	 0xJ6qhN2+tESump/pSJ5zEZuceUdMDvBEdYbQObknDXP7QNbge+zD4hF2iYqI+zboC0qF
-	 s5nfuwPGZwjgvGk+hkpncFfdJofIgs1xsupzVEPe7ymQvfKiTACpb7ltRkcmrzDx4DWR/
-	 LlYKem9ANHLTnqQzA1Po5iCEMiox73ahuUsIhEuekKaxKeOe84uLVMrkztoUYgnPxMOkI
-	 mU4GOb2EKtAcVoSz4CM8RWz1nksXiWamoxAkYwoQhRVAQoXQfDXeZUppVVZoFvZhmig==
+	t=1797436512;
+	b=fIvZ4nnvC5UrR65CKbkhgSyfxzjIgzMA0L4mnPfXlS9KFZMf2KdZUrULLP1gmrL65p0T
+	 WGCxDQJTpf1LHxXae2/SYIZoa1MDprFCldmLmOxSOW3nxeNRuXiu2B1tPjRs47bsf8m2H
+	 LokePNFKE4FJJZo77lS0QjpXwqFRT7aRMS5ABZ+08dF6PrPUB3HZ4g5I5yjioKEwvWKD4
+	 5bWfT8F1D3orSi6p0EK9H2qtcxJ+f/AgpwX3n1nkITnZF+NThZz1yITu+vVbyIxtBDf8K
+	 /7jb+sZFGTpHST2c+gWJXn4dxLf9M6QdAsdscLQMT5xvZTe4IBer4ORjVroqyIvb1NA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436509;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HeaHp0bnhPyqzyV0/FdI48b4EYD6MSdBIaa0MYGdg5c=;
-	b=yZZcHw1CI+up7t7ifEfhpi7RWaj7JeQJSSzHYSKe6OoArv5goSgUxqsjGLQHK2RU9l/N
-	 VdmcK0/whT/AaqrZADIbWTMP1POOSpgkaXjj2wWO5QnLCHqJhd6yX3F3dBYSNCul0qe0Q
-	 JEAwZJcrXzxlrT5ANlCG4VQAqhe0Lha03phPZLjfE4Vu66232+nhNqlCnKUT6YBQztqqC
-	 NFafibB/DFle7iioDqXzZiHBnSF+p7hJ4xrwtlb1xK9XhM793b+RrLMfIZfiexMW4Aov8
-	 V9H4PHcrjHyOthh7AbRVeRhIm+M2aHeWTZZX/ORVkzyHB4PmiSDlv/ypbkxwJkFbpQQ==
+	bh=pxcofERzR3T1/IEc9uCxK0AS7y1jSoG7mJB6FI51Gd8=;
+	b=AFrnelHMQLjnZb8EyrcAdIcm5XtIe4FMCqF7Nh+jG9MUEtLqZfnN4VpiYsbwguyRudB1
+	 XfET625xaGctGyrd0Fmt5X5WPZg7msc+KN+A2GPmWJ/goB/yGIqC4IKk3T4JActfDP1a+
+	 6QcILALNNa7i/188CWkqf6WgBX8p2ZLNSJ49nxgyHGulbZg9UOhfl/VDHdvpQros7PoEg
+	 xDmfnrhK3CWO6PJDn1LnL89eEQ0OJPW/tiJqzOyxlsMOZFAoaQGgQDnlijKBm5uDsId8q
+	 HvTgOaNax11hFNTHP82czaxhdoqOvHupytY792i8NL/wUggDv9ZY8WJmbIZHpAc7e0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uYbFEXFW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ooL2vYxb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762CF606A31D;
-	Wed, 16 Dec 2026 15:55:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F658606A32F;
+	Wed, 16 Dec 2026 15:55:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uYbFEXFW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D05501F00936;
-	Wed, 16 Dec 2026 15:55:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ooL2vYxb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 923A01F00936;
+	Wed, 16 Dec 2026 15:55:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436509;
-	bh=HeaHp0bnhPyqzyV0/FdI48b4EYD6MSdBIaa0MYGdg5c=;
+	s=korg; t=1797436512;
+	bh=pxcofERzR3T1/IEc9uCxK0AS7y1jSoG7mJB6FI51Gd8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=uYbFEXFW3nP9I6ddpFt57Mk/w5jxBqz7BDzN4y0uVe7wyGocL4zdaHz2UQ3KoHY49
-	 OOM/A03/UZ+e77ojAT9cVJXG9q8xtz+TC+QzM/CgZsBLgMsrpclGKu0b/gycP1uLco
-	 GGXUz0JcOcqbjLvdPc7TJVggNz1khVsRGJ6d47EE=
+	b=ooL2vYxbMvbYxnX4opW5DwNaSRrLV2bMJObpsO8/XMXNa7I61X77qSIYa9X1iX80A
+	 pARtD4WFn+pSaRz0sIgFlBsJiIwOM7JFB18pl936WiE64vkDZc3798Uo2M0jELJYpO
+	 +QTSbaoQRTgBwLYZUvL2TrWgrElQMfLDrzjD4yPI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1082/1124] gpio: wm831x: Fix firmware node reference count underflow
-Date: Wed, 16 Dec 2026 15:53:43 +0100
-Message-ID: <20261216145409.916768468@linuxfoundation.org>
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Sashiko <sashiko-bot@kernel.org>,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1065/1124] smb: smbdirect: set the listen backlog before calling rdma_listen()
+Date: Wed, 16 Dec 2026 15:53:26 +0100
+Message-ID: <20261216145409.469805129@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,57 +72,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-[ Upstream commit 6c1b116560b1173598d32418526df872fc77c861 ]
+commit 1e54e4d515617980e3c4787c3c6c278cd6c177c4 upstream.
 
-wm831x_gpio_probe() attaches the parent MFD device's firmware node to
-the child platform device using device_set_node() without taking a
-reference. On teardown, platform_device_release() drops a firmware node
-reference and removes any attached software node, underflowing the
-parent's reference count and prematurely tearing down a parent software
-node.
+smbdirect_socket_listen() only set sc->listen.backlog after
+rdma_listen() returned, but rdma_listen() already delivers connect
+requests to smbdirect_listen_connect_request(). There a backlog of -1
+becomes SIZE_MAX, so the backlog limit is not enforced.
 
-Pass the parent device's firmware node directly via gpio_chip.fwnode
-while keeping the platform device as the GPIO chip parent. This avoids
-mutating the registered platform device during probe, preventing
-re-probe reference leaks and platform_device_set_fwnode() warnings on
-software or secondary nodes while remaining backportable to older stable
-kernels.
+For a wildcard address rdma_listen() listens on each device and can
+fail for a later device after a connect request on an earlier one was
+already queued. Then sc->listen.backlog stays at -1, so the cleanup
+skips the pending and ready child sockets and
+smbdirect_socket_release_destroy() frees the listener with kfree()
+instead of kfree_rcu(), while smbdirect_listen_orphan_socket() of a
+child may still dereference it under rcu_read_lock().
 
-Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+Set sc->listen.backlog before calling rdma_listen().
+
+Fixes: dc691b91ad16 ("smb: smbdirect: introduce smbdirect_socket_{listen,accept}()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-5-3899179bf9d1@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adjusted patch context to match the existing devm_kzalloc() call instead of devm_kzalloc_obj(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-2d69ea06-22d7-411a-9dd0-04928cfb513e
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-wm831x.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/smb/smbdirect/listen.c | 26 ++++++++++++++++----------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
---- a/drivers/gpio/gpio-wm831x.c
-+++ b/drivers/gpio/gpio-wm831x.c
-@@ -265,8 +265,6 @@ static int wm831x_gpio_probe(struct plat
- 	struct wm831x_pdata *pdata = &wm831x->pdata;
- 	struct wm831x_gpio *wm831x_gpio;
+diff --git a/fs/smb/smbdirect/listen.c b/fs/smb/smbdirect/listen.c
+index e9c857edb4c5..30b730540e5f 100644
+--- a/fs/smb/smbdirect/listen.c
++++ b/fs/smb/smbdirect/listen.c
+@@ -122,6 +122,18 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
+ 	INIT_WORK(&sc->listen.purge_orphaned_work,
+ 		  smbdirect_listen_purge_orphaned_work);
  
--	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
++	/*
++	 * This is a value > 0, checked above,
++	 * so we are able to use sc->listen.backlog == -1,
++	 * as indication that the socket was never
++	 * a listener.
++	 *
++	 * It needs to be set before rdma_listen(),
++	 * which may already deliver connect requests,
++	 * even if it fails later for another device.
++	 */
++	sc->listen.backlog = backlog;
++
+ 	ret = rdma_listen(sc->rdma.cm_id, backlog);
+ 	if (ret) {
+ 		/*
+@@ -137,8 +149,10 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
+ 		 * smbdirect_socket_destroy() calls rdma_destroy_id(),
+ 		 * via smbdirect_socket_release() of our caller,
+ 		 * which can't run while we are still here.
+-		 * listen.backlog is still -1, so there are no
+-		 * pending or ready child sockets to clean up either.
++		 * As listen.backlog is already set, this also
++		 * cleans up the pending and ready child sockets of
++		 * connect requests that arrived before rdma_listen()
++		 * failed.
+ 		 */
+ 		smbdirect_socket_schedule_cleanup_lvl(sc, SMBDIRECT_LOG_INFO, ret);
+ 		if (sc->rdma.cm_id->device)
+@@ -156,14 +170,6 @@ int smbdirect_socket_listen(struct smbdirect_socket *sc, int backlog)
+ 		return ret;
+ 	}
+ 
+-	/*
+-	 * This is a value > 0, checked above,
+-	 * so we are able to use sc->listen.backlog == -1,
+-	 * as indication that the socket was never
+-	 * a listener.
+-	 */
+-	sc->listen.backlog = backlog;
 -
- 	wm831x_gpio = devm_kzalloc(&pdev->dev, sizeof(*wm831x_gpio),
- 				   GFP_KERNEL);
- 	if (wm831x_gpio == NULL)
-@@ -276,6 +274,7 @@ static int wm831x_gpio_probe(struct plat
- 	wm831x_gpio->gpio_chip = template_chip;
- 	wm831x_gpio->gpio_chip.ngpio = wm831x->num_gpio;
- 	wm831x_gpio->gpio_chip.parent = &pdev->dev;
-+	wm831x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
- 	if (pdata && pdata->gpio_base)
- 		wm831x_gpio->gpio_chip.base = pdata->gpio_base;
- 	else
+ 	if (sc->rdma.cm_id->device)
+ 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_INFO,
+ 			"listening on addr: %pISpsfc dev: %.*s\n",
+-- 
+2.56.1
+
 
 
