@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442710;
-	b=eI+h7Z4tnknq7kVcMM3QlGF5hcIrB2GR3Rwi/R1HMXH+jdzyIT1gbQN3d5Vh2XcF9ri4
-	 TJ3+7s6h/tBfME30rA3Ho7RxwdCxw5R7Yc0z876Es7c5Kn/ErliLOCDqL3RYj8+4q9+pb
-	 zPu0CXa2EdaiN6eBb4Uk/ALv+y/XnexEd2edOEbJY0s1pCPUhY68ULdV3SXsTqgTmbrwy
-	 AF1W1PtAvt+AQXC5n69UGXYSOh9qyNp9wwNNbBI5rObu648Dq1ZMhfQTvBOyS4FFOwiVz
-	 hxAy1RrGQj00pH0dsgKcRDu5ALJjBEMFY2J68LKnlZt60s7xg/dsoMlilf1QmYmpfBg==
+	t=1797442713;
+	b=U6ofLpfvwDScgOVdXXAS6FgHX4sT672nQLYyiKWW3BO7XQZgxvtuvCtoNdDQusi67JjW
+	 V3UUbEGhW4pXkKQz8LrSSRRXjQpoLhIbPoVszWMoxcba1vFvhRDiwdBTGHYV/IJI984sv
+	 z4jOFZPlr8H2QVmAph68MSoh0IZu3hH/PzaXk42iXEIRHVYXRSOpF3kERq7PxBDzhE6GQ
+	 XkxBh2vf/zHyRaEp+zCgc0Na04QJHBkqtaq6i82xrE+Vhctn5BnvyWKu8aUGysIdmDysx
+	 Jd7ew4NYEHwcHzartXR2mfktYva36CCwKvvhgMp7THXLfImLILP4e0uvIzgM1KKyTRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442713;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tJwNk77LSX2UpZbew5C0ZJGxhsE1YtbwlBQAygc7Pnc=;
-	b=ZT35onXz+48D9Ai+vXoL6mDNauu+5DI/t3UyBPBxv7+Y4MCFvfIJIZT7UemSn1m9+Wu3
-	 ddOmWW9T+HEMSesRdJJG/1/n5Xl5L9FTtpjBNQWxnkqcEbMRSRRAnQd595idie/kI44Q3
-	 845MywSoq2B5gg6YAVwI1ew4WuQNSaIotV/2S2auis70xSsOSCrOpHuISN9+YexVuBkW5
-	 sz1Lmj0vKBzI6KQpV21QcwHSdW26J5NrN5cz3q1U9fUn1Tf6siPZnVaMLSdSQcwuct6M9
-	 JpWhY4ziCMz8PzVYku2eWlCMtCR0A8g8ChoFULS10775PEc9ApeWwHjR43cwgon9KSw==
+	bh=YOuB/MD/3DZvoTv/5+FdcjKdRyAANFCW3G6wUS6cmRk=;
+	b=GkAkCYJaC2azG4W2pW/Z5Mdyk3Be9TlkuNKysMrfzIoh5sl1Z7qk3tOvVk0vrs6ZQ153
+	 rBhodyaJssVTOMHxEESiNIoXWWxMNh53tRZ2CK0OqWxO/zRVXk4AZufAKo0x8fXPgd9IJ
+	 iTU7rcXi+UYgIwL+D5gvqpnwW8eaVAyp1g87pJnDOVKZMGHcNazPDWYCYdj4rVq5Y4+FV
+	 wYF7K3DipZn4bXYwwzFzr9/8JM/tnhWHHxrbpsasnNZyc0VIWmC5cVtrq2IBLQghldKuU
+	 dvOk4mqCFxvxhZvzs4igH+k2trMyeBiPp4ZaXFifYZlC2yIPTfsUutBXnRl3vP/BO8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ubhLLJ3K;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oaXUXPbm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81F69606A333;
-	Wed, 16 Dec 2026 17:38:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EFDD606A327;
+	Wed, 16 Dec 2026 17:38:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ubhLLJ3K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95CFD1F01562;
-	Wed, 16 Dec 2026 17:38:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oaXUXPbm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 634FA1F0157D;
+	Wed, 16 Dec 2026 17:38:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442710;
-	bh=tJwNk77LSX2UpZbew5C0ZJGxhsE1YtbwlBQAygc7Pnc=;
+	s=korg; t=1797442712;
+	bh=YOuB/MD/3DZvoTv/5+FdcjKdRyAANFCW3G6wUS6cmRk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ubhLLJ3KTGCk3UdMBw97T7phDCEFtWvKHWdJ/39lBMLq/lm5AsfoUEG+ltkzrIzag
-	 3RWjR4EuAksCV78Gf7Fw3nVqYO2VW++wTxvRBPWbF9Y06FCex/y3taMGHDZCpbwhmo
-	 i+hvgtJzA0DpWeafZ2431SU3HdnjMa16yI5dggds=
+	b=oaXUXPbmA64Na79iY9dcjnoCZCQ99xClmd2FF6+VNTDl/kvRr5gG91iRRKZaLYLJW
+	 REV0CgMzyfMpMLuSpkE9U6691x65AxyKYoddIXC53jyuufj1/7/67JPf1okHZMf2MJ
+	 jLGifN/CR0fSXaauinKlE94gql7EhDp17myOTEHg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rosen Penev <rosenp@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 134/631] gpio: mvebu: dont re-mask irqs unmasked during early resume
-Date: Wed, 16 Dec 2026 15:45:10 +0100
-Message-ID: <20261216145257.697474730@linuxfoundation.org>
+Subject: [PATCH 6.6 117/631] cgroup/freezer: test the freeze trap bit under siglock
+Date: Wed, 16 Dec 2026 15:44:53 +0100
+Message-ID: <20261216145257.183857357@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,120 +68,54 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Shakeel Butt <shakeel.butt@linux.dev>
 
-[ Upstream commit e0c5493e4b3963d56077859f1c3bfcf915a8f185 ]
+[ Upstream commit 1af3dc8e128d80d1c537ffebe31f8ad3051e61fe ]
 
-mvebu_gpio_resume() writes back the mask registers saved at suspend
-time, ANDed with the irqchip mask cache.  A line that was masked at
-suspend time and unmasked before mvebu_gpio_resume() runs, for example
-by enable_irq() in another driver's resume_noirq callback, is set in
-both the cache and the hardware, but not in the saved value.  The
-restore then masks it again behind genirq's back and its interrupts
-are lost.
+When a task leaves the frozen state while its cgroup is still freezing,
+for example a vfork parent, cgroup_leave_frozen() sets JOBCTL_TRAP_FREEZE
+and TIF_SIGPENDING so that the task traps again. It tests
+JOBCTL_TRAP_FREEZE without siglock.
 
-Include the current register value when restoring: keep a line
-unmasked if it was unmasked at suspend time or is unmasked now, and
-only while the cache still has it unmasked.  After a power loss the
-mask registers come back as zero, so this changes nothing there.
+cgroup_freeze_task() sets that bit and then TIF_SIGPENDING, both under
+siglock. If the task sees only the first store, it can return to user
+space while it is counted as frozen, until the wakeup kick arrives. Take
+siglock before the test. The window is a few instructions wide, and this
+was not reproduced.
 
-Fixes: b5b7b487431b ("gpio: mvebu: add suspend/resume support")
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Link: https://patch.msgid.link/20261206092341.951083-4-rosenp@gmail.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Fixes: cb2c4cd87874 ("cgroup: prevent spurious transition into non-frozen state")
+Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-mvebu.c | 55 +++++++++++++++++++++++++++------------
- 1 file changed, 38 insertions(+), 17 deletions(-)
+ kernel/cgroup/freezer.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 4ccbe98edac7b..c3feea58c6dc7 100644
---- a/drivers/gpio/gpio-mvebu.c
-+++ b/drivers/gpio/gpio-mvebu.c
-@@ -974,6 +974,20 @@ static const struct of_device_id mvebu_gpio_of_match[] = {
- 	},
- };
- 
-+/*
-+ * Keep a line unmasked if it was unmasked at suspend time or has been unmasked
-+ * since, for example by enable_irq() from another driver's resume_noirq
-+ * callback, and only while the irqchip cache still has it unmasked.
-+ */
-+static void mvebu_gpio_restore_mask(struct regmap *map, unsigned int reg,
-+				    u32 saved, u32 cache)
-+{
-+	u32 cur;
-+
-+	regmap_read(map, reg, &cur);
-+	regmap_write(map, reg, (saved | cur) & cache);
-+}
-+
- static void
- mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 			     u32 edge_cache)
-@@ -983,29 +997,35 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
- 	switch (mvchip->soc_variant) {
- 	case MVEBU_GPIO_SOC_VARIANT_ORION:
- 	case MVEBU_GPIO_SOC_VARIANT_A8K:
--		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
--			     mvchip->edge_mask_regs[0] & edge_cache);
--		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
--			     mvchip->level_mask_regs[0] & level_cache);
-+		mvebu_gpio_restore_mask(mvchip->regs,
-+					GPIO_EDGE_MASK_OFF + mvchip->offset,
-+					mvchip->edge_mask_regs[0], edge_cache);
-+		mvebu_gpio_restore_mask(mvchip->regs,
-+					GPIO_LEVEL_MASK_OFF + mvchip->offset,
-+					mvchip->level_mask_regs[0], level_cache);
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_MV78200:
- 		for (i = 0; i < 2; i++) {
--			regmap_write(mvchip->regs,
--				     GPIO_EDGE_MASK_MV78200_OFF(i),
--				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->regs,
--				     GPIO_LEVEL_MASK_MV78200_OFF(i),
--				     mvchip->level_mask_regs[i] & level_cache);
-+			mvebu_gpio_restore_mask(mvchip->regs,
-+						GPIO_EDGE_MASK_MV78200_OFF(i),
-+						mvchip->edge_mask_regs[i],
-+						edge_cache);
-+			mvebu_gpio_restore_mask(mvchip->regs,
-+						GPIO_LEVEL_MASK_MV78200_OFF(i),
-+						mvchip->level_mask_regs[i],
-+						level_cache);
- 		}
- 		break;
- 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
- 		for (i = 0; i < 4; i++) {
--			regmap_write(mvchip->percpu_regs,
--				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
--				     mvchip->edge_mask_regs[i] & edge_cache);
--			regmap_write(mvchip->percpu_regs,
--				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
--				     mvchip->level_mask_regs[i] & level_cache);
-+			mvebu_gpio_restore_mask(mvchip->percpu_regs,
-+						GPIO_EDGE_MASK_ARMADAXP_OFF(i),
-+						mvchip->edge_mask_regs[i],
-+						edge_cache);
-+			mvebu_gpio_restore_mask(mvchip->percpu_regs,
-+						GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
-+						mvchip->level_mask_regs[i],
-+						level_cache);
- 		}
- 		break;
- 	default:
-@@ -1081,7 +1101,8 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
- 	/*
- 	 * genirq skips mask_irq() for a line it already considers masked, so
- 	 * unmasking one behind its back leaves an asserted level line that
--	 * nobody masks. Restore only bits the irqchip cache still has set.
-+	 * nobody masks. Restore only bits the irqchip cache still has set; see
-+	 * mvebu_gpio_restore_mask().
- 	 *
- 	 * Hold gc->lock across the writes so the restore cannot race the
- 	 * mask/unmask handlers, which update the cache and write the mask
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index 617861a547935..22e193cd1e7c0 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -139,10 +139,17 @@ void cgroup_leave_frozen(bool always_leave)
+ 		cgroup_update_frozen(cgrp);
+ 		WARN_ON_ONCE(!current->frozen);
+ 		current->frozen = false;
+-	} else if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
++	} else {
++		/*
++		 * Test the trap bit under siglock: cgroup_freeze_task() sets it
++		 * before signal_wake_up() sets TIF_SIGPENDING, and a vfork
++		 * parent returns to user space right after this.
++		 */
+ 		spin_lock(&current->sighand->siglock);
+-		current->jobctl |= JOBCTL_TRAP_FREEZE;
+-		set_thread_flag(TIF_SIGPENDING);
++		if (!(current->jobctl & JOBCTL_TRAP_FREEZE)) {
++			current->jobctl |= JOBCTL_TRAP_FREEZE;
++			set_thread_flag(TIF_SIGPENDING);
++		}
+ 		spin_unlock(&current->sighand->siglock);
+ 	}
+ 	spin_unlock_irq(&css_set_lock);
 -- 
 2.53.0
 
