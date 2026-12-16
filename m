@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440705;
-	b=YHVl2KlxJHWpqKM7Xb9zFTFsG8t6T8xFL4j9wB0NIqBMCklRITz5k2fWxGOmTh+fLXgi
-	 JsUDDPgFrS+vH1Pd4fv8acFuACG1lv+QNdnGJYaAn8IzDeifF2Ug6d0Hg5KXTljxtAkCC
-	 yY6R6NuewvAS2XwvcF2nYr9zwlyx87x56NiErhBO3BQf9Bf67ko49wp/bFGPnIXMe2WGR
-	 NTYCt8jFjfL5CNvw4bmcRyFuNe8LAQeGuDI1sZYRyKA+Ql4Aow2G5dE6cjwdK9uftl/LQ
-	 Ub8Mo8WoBe639M/nv9ZrZaE4dYfvY+/UP+UjtnSVGEBEf3HyF37DE2R8m9wAdtL+ZuA==
+	t=1797440708;
+	b=zf0kAH88WeMV10vT07PcFquhHwvmYyjZdaJmDBzhi0scMe/GVKxxLaRJFA0qv4Zr6RtT
+	 ihDeGIUHZkvN1MVSmBDT5nl1XOEWllsYNHOZRwBcByULUJkiHmfUR2xwYYevT1BkedZzt
+	 XVtb0MhmIi8oCorx4dQMKpF1+NW417z+XEiGN8tEbgW3itlpFw2JWCKPv/1eZH/L1NLad
+	 xirxEron5cyBsQDuZi/d/AWjLVVI26aRnCI5LJebsTLKuNT4I3wmtlSBPKHFziE7wSRPT
+	 6moEvyoSwA21Erni1gLXaYziVjG2oXXHow5N8rjnEnTmxBv8F31D1vC5JIDuXtkILSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440708;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=oMVpXqpQiIMCKfp6lABTugSGxoGWYlCZH7m+tHXbAOA=;
-	b=cBP9DZx3yisAXjJ9i37c/RleAoWa4mPYzu7yAhmtYBgHPd21Fxmxj0gnfbrgYkuaVBl5
-	 +3YYcLcjc7T1dIJ5MpGAlUbQ0bJo55vtUfk1hdhv4cs1Wu6bNHDiuogwfeSf5PyXXnChI
-	 sTJXKhOEdz+daj52ZHnWe+2sGXtjkqILI8GsVXN/D69YT+EXlt/J6CWNPIURfzkng2hGX
-	 kUHpGrjBA/STArASjYXYs/nOqWll8HPwDVx+bn0oaaK4PzLIZOQkks4kytkwPdrxmCoHX
-	 2wac3BBT54MpH16GgdYW8tyjcmT/z/QeaRcr6cwm3BGHICKte8rsuXW+RnsoPyr0oJA==
+	bh=C7sGEaEeyYP5AzKROxn5MQKFTF+ZxgcXDoJj6icY444=;
+	b=5AnJeHpMpZzgVgaBcqU9MdXUILVtirWFy4wKZ5pZn/K10v1IiKur3n65NwZxnNQ+f/95
+	 Fw11umwgh3NXTSYCcCwOwYST0snzl+fzzXjy7YmwLAPCGrbp4ibi3XUTNczWPRGAkn3Bh
+	 aRmaPyVpLObRwpRLcBPyDxEAlFox4mwimLRIks1x7m+VfOcTjmVYAzBwxXeJIedptyhHW
+	 pYjRf6ytggHvoZpjZiFcpC1k1S0MVe3ZkBV4FY0ElnRdiW54K9FDTuG0eKNWBD2oA2yPp
+	 uf+sOQcY0Xs0Zvxttk7nwQd7AGdRNbinMQWBVLwNcEaQo2aEEga2BvKwAyIJInhrTEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Woovneyf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=asrKwlYn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 276FA606A320;
-	Wed, 16 Dec 2026 17:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2C1606A31D;
+	Wed, 16 Dec 2026 17:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Woovneyf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A50B1F01565;
-	Wed, 16 Dec 2026 17:05:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=asrKwlYn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A8D51F01565;
+	Wed, 16 Dec 2026 17:05:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440705;
-	bh=oMVpXqpQiIMCKfp6lABTugSGxoGWYlCZH7m+tHXbAOA=;
+	s=korg; t=1797440707;
+	bh=C7sGEaEeyYP5AzKROxn5MQKFTF+ZxgcXDoJj6icY444=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Woovneyf42ComFL+CkhL2KvJnNsqul+d4Pl6+g+d9yZeEqfpD6qOAN1c3AF6K9uzC
-	 xIjx9moute3yYfT3kNZ10evrHAxs/i2qwAAsvZCUJyNNaG67m30OhcPGbkNzQnHtOU
-	 En1OLfVREJ+FIpWbCsMM67q+7fZLh/9php2jZUlY=
+	b=asrKwlYn2PI9z//wGbmluGC33oPB3alrXDyTtunCVoByoJOBPOZ0u5KmfLpN8gxcY
+	 f+9Q3N5fAajP8o0K6jpMUE1+8aWNG/ikLlcJOjJRlfAI5VtW72Saf4CYF8WFFCqOag
+	 1vMYKAUaTk/le/2nGbXbqHUcc/mPHwoPq4dVaZNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -46,9 +46,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jesus Narvaez <jesus.narvaez@intel.com>,
 	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 163/747] drm/i915/guc: Range check GuC-provided engine class and instance
-Date: Wed, 16 Dec 2026 15:43:53 +0100
-Message-ID: <20261216145310.084661199@linuxfoundation.org>
+Subject: [PATCH 6.12 164/747] drm/i915/guc: Reject unsolicited deregister-done G2H
+Date: Wed, 16 Dec 2026 15:43:54 +0100
+Message-ID: <20261216145310.109354264@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -73,56 +73,52 @@ Content-Transfer-Encoding: 8bit
 
 From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit 8f8c07d1eeaac8e41f41b2acc86f48d7d8a8b7cd ]
+[ Upstream commit a36b5f39809d551ff3443c1b49179f6090b1bb37 ]
 
-intel_guc_lookup_engine() indexes gt->engine_class[][] with a class and
-instance pair that originates from the GuC, guarded only by GEM_BUG_ON.
-That compiles out on production builds, so nothing validates either index
-at runtime.
-
-Range check both indices and return NULL when either is out of range.
-Callers already handle a NULL return, so no caller changes are
-needed.
+intel_guc_deregister_done_process_msg() takes the ctx_id straight out of
+the G2H payload, resolves it via g2h_context_lookup() and then calls
+decr_outstanding_submission_g2h() unconditionally. Ensure that we are
+expecting a DEREGISTER_DONE G2H for that context before changing
+outstanding_submission state. Return EPROTO on error.
 
 Discovered using AI-assisted static analysis confirmed by Intel Product
 Security.
 
 Reported-by: Martin Hodo <martin.hodo@intel.com>
-Fixes: f7957e603cbc ("drm/i915/guc: Handle engine reset failure notification")
+Fixes: b97060a99b01 ("drm/i915/guc: Update intel_gt_wait_for_idle to work with GuC")
 Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 Reviewed-by: Jesus Narvaez <jesus.narvaez@intel.com>
-Link: https://patch.msgid.link/20260908232323.1220407-5-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit 10ebb61d287d80200f637a80ca3c98c755aeb671)
+Link: https://patch.msgid.link/20260908232323.1220407-6-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit e83cb74fcf79862fb1034af8c6584ad407f01ed4)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-index b7fa751f8cf3d..46b428fcc72b9 100644
+index 46b428fcc72b9..1817c7ba2ef53 100644
 --- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
 +++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
-@@ -5303,10 +5303,16 @@ struct intel_engine_cs *
- intel_guc_lookup_engine(struct intel_guc *guc, u8 guc_class, u8 instance)
- {
- 	struct intel_gt *gt = guc_to_gt(guc);
--	u8 engine_class = guc_class_to_engine_class(guc_class);
-+	u8 engine_class;
+@@ -5067,6 +5067,18 @@ int intel_guc_deregister_done_process_msg(struct intel_guc *guc,
+ 	if (unlikely(!ce))
+ 		return -EPROTO;
  
--	/* Class index is checked in class converter */
--	GEM_BUG_ON(instance > MAX_ENGINE_INSTANCE);
 +	/*
-+	 * Both indices come from the GuC, so range check them here rather than
-+	 * relying on the debug-only assertions in the class converter.
++	 * A deregister H2G is only ever sent for a context that has been put in
++	 * one of these two states first, so anything else means this G2H does
++	 * not correspond to an outstanding request of ours.
 +	 */
-+	if (guc_class > GUC_LAST_ENGINE_CLASS || instance > MAX_ENGINE_INSTANCE)
-+		return NULL;
++	if (unlikely(!context_wait_for_deregister_to_register(ce) &&
++		     !context_destroyed(ce))) {
++		guc_err(guc, "Unexpected deregister done, ctx_id %u sched_state 0x%x\n",
++			ctx_id, ce->guc_state.sched_state);
++		return -EPROTO;
++	}
 +
-+	engine_class = guc_class_to_engine_class(guc_class);
+ 	trace_intel_context_deregister_done(ce);
  
- 	return gt->engine_class[engine_class][instance];
- }
+ #ifdef CONFIG_DRM_I915_SELFTEST
 -- 
 2.53.0
 
