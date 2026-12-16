@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439495;
-	b=N0ShDSIkObBe4oKkI9+nThjJIaGLm+r9VfH2AU1rNLAoaiAmkkTVcMEI5KnjSa0P7Eow
-	 tuSaBs/7Xf9q3GNliyEkjXKCM5+/1vDeQUKxptX7vLbS018fXVNjkdmlLxzPpVy1GIV5e
-	 tZWAb6zkcJwYXaFXLUquesw8V6KuCBn2Xm8sOnnrOCU8NeI4w5IdO2taHrhZA64++O+/b
-	 ShS2kFLJ3A4S9U0s+8xbg3hjXb21+Uw6rRmDueYcvtFVWjylcnAdUDzFLX8slYlzvov+B
-	 kcCL9jWde3iikob6d4OGNutJOg0NY4A9nqUnN35/D7/nHKCKtHvQD70/ewFs7T33tEA==
+	t=1797439498;
+	b=tgr1VfQg+H7dSRrHCW+7vo1TZGSRNcREWrcHBmqEeeZkR4D7gNpLP28FhWIJv2SjS5gL
+	 1fNGQjQwVHY6pU6o9nImXgpE3U9tnXMNJgpsPBIQw1brmpz9RlbpfkBh8KOf6hYf2R774
+	 lb396I9pxcbGmPxasBfvLqqTzTdzegCX3spL8MF1yuOzLi5V3KuZP97uae9Q7Angwro8H
+	 C8m5x/FlGgCVa6GHqruAaiap0vPvrmefOywExbPC8vAnylOCPAAmRkdqFVyo1fyVOlFo2
+	 /5hOfPvtL0+reZGjbPdCxnoNLsB7Rwr6Hdts4H9A9GoiJTPGgmYV1o6/2A5UAHgpOYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439498;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=7Azre94ZA9udkoXFN4SrZWwxHN2sCsb6fNr+WycNevA=;
-	b=aZoyOEC36VHTwSADBGMyUqcjBbaHbg6curJX5/QdUnYjQOELe1Q6SM69ExUcOhpf1ozO
-	 l+zYO4+I0IqtIwKWVR3SUdNZ8BlzRDAp03tbEACqwwuusu0zTbIvK+dvOE+Pr+6aYvNwz
-	 nUI4CDAhFoGhCbFJI9AcgDS49oGP8cVK6juoHjNLLclyNZ5rHZGDRl3jDAhzOqjJJftsV
-	 2/kV09LBxuCWxD12+IrW3FObt6cDbiURN5fJIglhbBAPQHRgA9MBXxzPoEv5HC0rcAMEB
-	 v5SsDTBZb0pQUIE8mOC4yXcpw/cMvNrnyitNUDOh6CH1JqD9ks2gSmbAQBQZxq0URmQ==
+	bh=MR9zQ05pBbj8d37NCSVHrWep6OdfYHIwOeMUiY2DYeE=;
+	b=24xeCqdQb+GLukAA2Pqwe6dhsIiecyIW+ZlXq6geyvfmO0v/5mgigOzTMV/85iXrQ/5+
+	 u+SmHuAVuAHqhbGkO7K5gPgCfPvsI1DY9yuAzWLO9EIpnv0QRIRXYm1N7EN57Mjz2Y1Hr
+	 xdSxE+LTvAQkHhJhHHBUQfMnfYgd/Rdv6GDzxZ0OMB10hT5v8HTA6Z0PtiJeylb61oUQs
+	 yK3HVRQ74LiV9xLEBtvtWMj8GBoFTG65nAdG2CBKHv3ymTFjqOqcm1Q9pqki4/M6KOEyK
+	 tWHmvs1WsTd4HQYQWr+3ZUMN5yWOu6HNjf9ODUKYu6Y61Ifs7QnQ4SAHTcoKooesgFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aaXuhrn1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KxY172Mv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FC93606A31D;
-	Wed, 16 Dec 2026 16:44:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C01606A31D;
+	Wed, 16 Dec 2026 16:44:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aaXuhrn1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E234D1F00936;
-	Wed, 16 Dec 2026 16:44:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KxY172Mv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABAB41F00936;
+	Wed, 16 Dec 2026 16:44:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439495;
-	bh=7Azre94ZA9udkoXFN4SrZWwxHN2sCsb6fNr+WycNevA=;
+	s=korg; t=1797439498;
+	bh=MR9zQ05pBbj8d37NCSVHrWep6OdfYHIwOeMUiY2DYeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aaXuhrn1waLMPI8/+ziLXwc8qQglfEcY/+cPdhIQ+/I1zW6jmVyaAMIhKxfpKMhAa
-	 +ZflKld82JMga6LfmByioopR7WXvzyx9W8NwkcsLCg4yFSZujsz1ezfnvreQeE5HMw
-	 fEfrn9FbLE4b2yowea1QagJtxx9kCE7Vraclt1qA=
+	b=KxY172MvnR7j6UCDQceHEbhaMjT2RBLGpTVodJz1/l0H1BQgeCbbeyLjt+wGVRz8T
+	 N8ExZ0ztIsEB9iVQFeweaAtzKlkTG2Q4qG+N5lscA6GCxuYGT7EfyOurb4O+Ex7FxJ
+	 wRLNLSzBs+hwO1rZrQ7uH9nwu8DnoCIqf3oKw/CA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mike Rapoport <rppt@kernel.org>,
-	Amir Hosseini <me@amir.fyi>,
-	"Muchun Song (ByteDance)" <muchun.song@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Paul Moses <p@1g4.org>,
 	Kuniyuki Iwashima <kuniyu@google.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.18 680/986] tcp: avoid table_perturb overflow on single node hosts
-Date: Wed, 16 Dec 2026 15:48:59 +0100
-Message-ID: <20261216145345.205519624@linuxfoundation.org>
+Subject: [PATCH 6.18 681/986] tcp: Skip congestion control updates for the same instance
+Date: Wed, 16 Dec 2026 15:49:00 +0100
+Message-ID: <20261216145345.229763565@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,72 +69,42 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amir Hosseini <me@amir.fyi>
+From: Paul Moses <p@1g4.org>
 
-commit e9d9699e23504269824e7dbb9272576ced3d3b64 upstream.
+commit 39920e20d7e3adea0ae70955bd7984d7f54c9c16 upstream.
 
-Since commit e67b72b90b7e ("tcp: use alloc_large_system_hash() to
-allocate table_perturb"), table_perturb comes from
-alloc_large_system_hash(). On 64-bit hosts with more than one node with
-memory, hashdist is set and the table comes from vmalloc_huge().
-Everywhere else it needs one contiguous 256KB block.
+bpf_struct_ops_map_link_update() invokes the subsystem update callback
+even when the link already uses the new map. For TCP congestion control,
+tcp_update_congestion_control() then adds and removes the same list
+entry, which can corrupt tcp_cong_list.
 
-When that block isn't there, for example after many HugeTLB pages were
-reserved at boot, alloc_large_system_hash() retries with smaller sizes
-and ignores low_limit. The caller is never told. __inet_hash_connect()
-still uses all INET_TABLE_PERTURB_SIZE entries, so the first connect()
-writes past the end of the table.
+Return success without changing the list when the old and new
+congestion control ops are identical.
 
-I hit this on a single node QEMU guest with KASAN, using fail_page_alloc
-to fail just this allocation. The table was halved to 32768 entries and
-the kernel crashed on the first connect().
-
-Switch to kvmalloc_array(). If a contiguous block is free, the table
-comes from the linear map. If not, kvmalloc_array() falls back to
-vmalloc(). Either way the table keeps its full size.
-
-kvmalloc_array() was also proposed in 2022, but
-alloc_large_system_hash() was picked because it spread the table across
-NUMA nodes. That changed with commit a06157804399 ("mm/vmalloc: request
-large order pages from buddy allocator"). Now vmalloc() takes the whole
-table as one block from one node when it can, and only spreads the
-pages when there is no such block. That is the same case where
-kvmalloc_array() falls back to vmalloc(), so NUMA hosts lose nothing.
-
-Fixes: e67b72b90b7e ("tcp: use alloc_large_system_hash() to allocate table_perturb")
+Fixes: 8fb1a76a0f35 ("net: Update an existing TCP congestion control algorithm.")
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Cc: stable@vger.kernel.org
-Suggested-by: Mike Rapoport <rppt@kernel.org>
-Link: https://lore.kernel.org/all/aw7fxwCeHX5jFYW1@kernel.org/
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Amir Hosseini <me@amir.fyi>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Signed-off-by: Paul Moses <p@1g4.org>
+Acked-by: Alexei Starovoitov <ast@kernel.org>
 Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
-Link: https://patch.msgid.link/20261202-tcp-perturb-kvmalloc-v2-1-03af5be7b237@amir.fyi
+Link: https://patch.msgid.link/20261204064347.1236840-1-p@1g4.org
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/inet_hashtables.c |   10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ net/ipv4/tcp_cong.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/net/ipv4/inet_hashtables.c
-+++ b/net/ipv4/inet_hashtables.c
-@@ -1282,12 +1282,10 @@ void __init inet_hashinfo2_init(struct i
- 	init_hashinfo_lhash2(h);
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -148,6 +148,9 @@ int tcp_update_congestion_control(struct
+ 	struct tcp_congestion_ops *existing;
+ 	int ret = 0;
  
- 	/* this one is used for source ports of outgoing connections */
--	table_perturb = alloc_large_system_hash("Table-perturb",
--						sizeof(*table_perturb),
--						INET_TABLE_PERTURB_SIZE,
--						0, 0, NULL, NULL,
--						INET_TABLE_PERTURB_SIZE,
--						INET_TABLE_PERTURB_SIZE);
-+	table_perturb = kvmalloc_array(INET_TABLE_PERTURB_SIZE,
-+				       sizeof(*table_perturb), GFP_KERNEL);
-+	if (!table_perturb)
-+		panic("TCP: failed to alloc table_perturb");
- }
++	if (ca == old_ca)
++		return 0;
++
+ 	ca->key = jhash(ca->name, sizeof(ca->name), strlen(ca->name));
  
- int inet_hashinfo2_init_mod(struct inet_hashinfo *h)
+ 	spin_lock(&tcp_cong_list_lock);
 
 
