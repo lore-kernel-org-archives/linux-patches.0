@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443784;
-	b=deLClPP+8dcGU+7L3c7dxhGR+v4Fhw5ytJRf0DcIl56SGCP2XAz4FKz2AzDI3xjvgls+
-	 Ry0pSctWYUFJFyJrMh39C6ChOBoU03SmZKuuD+GTW+Asz2T+JJrZ9phg65OdqP1jc7Iig
-	 Z6Oy+XfdVAe2++zbOviSqpfkU4HujoZ2k7pN08r0jLVoiQ0v7ttNyr7RU8lhHD148oXYh
-	 22DWVwo75NTuICLC0AZ9RBDnchB9pPoVgB9mmKsWSTBcgPXjb7Dg7GsgkK1d/0Lc8Rl7Y
-	 s96+Emfbckzl95N/CsaFWfezVDnbhDGwrwAPJWjyKhjIrD2LyFTQqWvtBvUcu+jio/w==
+	t=1797443786;
+	b=e+fvMvYE+71K0OrOJrX7F5UpHk7J+bt73f/yxL5nNEvxy0gIkBquI3dNEQ7rB3BQRtyc
+	 WBIPXjDaYt2MpDnxpsx+xBnV3kr/PTy+t3QE31EQlIEMqiqz+1GFgwTieUJZIvX4WiqFg
+	 jBEqq9yPgKaTG+A55aRnMGxSZkJIKb9XmvNawDy+hKO5mx/NVKISP4K946TlwWYqF5MXS
+	 CVxJt5Rc8UHjDcpHjNHn+2ag1nTTX1Fs/rOADRNeYsUAWe0DqVYlPn9dwU8UH9t6VuhYd
+	 Wzfx6v5g/XQGUm9DJRHWi3HQY5bBO3rgMCn948gBNAVofKi6+KhSEE+9jrk8FZ03e5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443784;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443786;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DnnWAyt5qGrtRCU9/zr9mVKiuFpteK1p7+odxCvtaEY=;
-	b=Bt5sIKyjyLJ0xXCRo0hpNOWEMbebZQPmpdu2xyBbJNosUjPsy0EGkCcp2pl46eeQSW6c
-	 p+LVuSiBVvIbQlbEMcHskNeeKGHWWMB0VAitfr5S8kTuKqhmndj+C5jF8raSsKsUwgelo
-	 zf8tYfnHSq14dWFd4Cnqq7gXHbOKE1AUQIrxum1MudB703j6Nf2j8uEixEnEG8tT7vECE
-	 gEYkvbTVtly+m89Am8vRLLtlQf2f8gjzDztnyyozA2FJjRP59GCt+uFOmDUT5pjnihOZZ
-	 M/KJqyVzs8jDp/2REyNnf0F9X2cppSmHwFK6N43CtxOPr1wirZ6wTjyaYnXXHA3/FKw==
+	bh=i1Bg52TNaFRZyGj7NfptJYUAR9Ba4rN5SalBZBPKzEo=;
+	b=VPo6P1mPF1xZQPK4O5kpg3WjW5ohszAyUXfKByqCPbaQ0XjJhizAL1/BpCT4VhTPbsPP
+	 EV/0r+hoO7B6fKIKwZXKcmjmofNfbmd/ef8DcfVi8d/b0aqQ7tb7OHpaaK87KSFe1y4L7
+	 +ubCWGOo81aMVr98VdATeQF328Rql+oa7bEATQdtH4Y6gPrkEKV4nttkbmLsQZ4himNUp
+	 du5ks88XCjy6RgpDdRYIkhtS5InR1JHaSIccgHf83rOT2dXBNa4T3IYPO2OweDdkWQW0F
+	 JpqiYC9L1uWbJCWG3zQTzCjF2jQX79O1YhpxXV+T6g6IjfTwkjY7eVPDdIaJsht7fIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X1p0QMBM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wLUSIUNr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A4E6606A321;
-	Wed, 16 Dec 2026 17:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA41A606A320;
+	Wed, 16 Dec 2026 17:56:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X1p0QMBM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4F71F00936;
-	Wed, 16 Dec 2026 17:56:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wLUSIUNr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36B891F00936;
+	Wed, 16 Dec 2026 17:56:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443784;
-	bh=DnnWAyt5qGrtRCU9/zr9mVKiuFpteK1p7+odxCvtaEY=;
+	s=korg; t=1797443786;
+	bh=i1Bg52TNaFRZyGj7NfptJYUAR9Ba4rN5SalBZBPKzEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X1p0QMBM2ZLCb3gh2u3R+j2IMYPgOKr7QSVgUQm7pu5RMD3x6HA/eI7pi3f0qhbCo
-	 lYaOhQDoB1jJYSttl3J9KxgvRm4HPOxGPLKKyJwlCkQAltoZEi3EO0Jq7LvtPNvfAD
-	 psNA7LH0x+htk016Xn5VZ191Sq0QNk/tKPMC/cuY=
+	b=wLUSIUNr8/S7Uvt6nm1RWVaJ5EwnCBnSD1Jj182B3hCtbuWmoP29Re/yDrSql7PjH
+	 /BvD+8NgiaaFFtOBp0StdO1SW4DueIXgF8tzHgfJ5e4pmiEBH2xLVlclfX2tzBfOjE
+	 mTWA5vxcfLCm79Y/18Qc2sKy1anZf228DbtBijTk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Vaganov <petrvaganoff@gmail.com>,
+	Yifan Zhang <yfzhang23@stu.pku.edu.cn>,
 	Miquel Raynal <miquel.raynal@bootlin.com>,
 	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.6 509/631] mac802154: fix uninit-value in ieee802154_header_create()
-Date: Wed, 16 Dec 2026 15:51:25 +0100
-Message-ID: <20261216145307.723979339@linuxfoundation.org>
+Subject: [PATCH 6.6 510/631] mac802154: validate pinned interface before beacon transmission
+Date: Wed, 16 Dec 2026 15:51:26 +0100
+Message-ID: <20261216145307.751260488@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,116 +68,104 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Vaganov <petrvaganoff@gmail.com>
+From: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 
-commit b2c0ed45f1eabd449b569b0b8d9f1ab0b46164a2 upstream.
+commit 95f8663344549635ca33a5c7448139378f912ee8 upstream.
 
-During fuzz testing, the following issue was discovered:
+mac802154_beacon_worker() selects a beacon request under RCU and pins
+the corresponding netdev before dropping the read lock.  The transmit
+helper used to read the request again, so a concurrent interface switch
+could make it dereference an unpinned netdev.
 
-BUG: KMSAN: uninit-value in ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
-BUG: KMSAN: uninit-value in ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
- ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
- wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
- dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
- ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:711 [inline]
- __sock_sendmsg+0x2f3/0x360 net/socket.c:726
- ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
- ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
- __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
- __do_sys_sendmmsg net/socket.c:2751 [inline]
- __se_sys_sendmmsg net/socket.c:2748 [inline]
- __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
- x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:308
- do_syscall_x64 arch/x86/entry/common.c:47 [inline]
- do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Use the pinned wpan_dev throughout transmission.  Under RTNL, verify that
+the request still belongs to that interface and that the interface is
+running.  Build the beacon from the protected template while still
+holding RTNL, then hand it to the locked MLME transmit helper.  Free the
+skb only on errors before that handoff.
 
-Uninit was stored to memory at:
- ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:51 [inline]
- ieee802154_hdr_push+0xa5b/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
- wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
- dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
- ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:711 [inline]
- __sock_sendmsg+0x2f3/0x360 net/socket.c:726
- ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
- ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
- __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
- __do_sys_sendmmsg net/socket.c:2751 [inline]
- __se_sys_sendmmsg net/socket.c:2748 [inline]
- __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
- x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:310
- do_syscall_x64 arch/x86/entry/common.c:47 [inline]
- do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+This closes the interface-switch use-after-free without transmitting
+through a stopped interface or leaking the skb on the stopped-device
+path.
 
-Both ieee802154_header_create() and mac802154_header_create() declare
-struct ieee802154_hdr hdr on the stack and clear only hdr.fc via
-memset. This leaves hdr.sec uninitialized.
-
-There are two ways uninitialized hdr.sec fields can be read:
-
-1. ieee802154_header_create() had a pre-existing assignment:
-
-       hdr.fc.security_enabled = cb->secen;
-
-   This could set security_enabled = 1 from a stale cb->secen (e.g.,
-   after WPAN_SECURITY_ON followed by WPAN_SECURITY_DEFAULT), even when
-   mac802154_set_header_security() returns without initializing hdr.sec.
-   ieee802154_hdr_push_sechdr() would then read uninitialized hdr.sec.
-
-2. mac802154_set_header_security() never writes sec.frame_counter.
-   ieee802154_hdr_push_sechdr() copies it from the stack into the skb
-   before mac802154_llsec_encrypt() sets the real value. If encryption
-   fails, or via AF_PACKET taps in dev_queue_xmit_nit(), the
-   uninitialized bytes are exposed to userspace.
-
-Fix both issues by replacing memset(&hdr.fc, ...) with
-memset(&hdr, ...) in both functions, which zeros hdr.sec entirely
-before mac802154_set_header_security() is called. The stale
-hdr.fc.security_enabled assignment is also removed as it is now
-superseded by the full zero-initialization.
-
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
-
-Closes: https://syzkaller.appspot.com/bug?extid=60a66d44892b66b56545
-Closes: https://syzkaller.appspot.com/bug?id=23f21e76e9d2d1ed587cb5e71515260d6d025b63
-Fixes: f30be4d53cad ("mac802154: integrate llsec with wpan devices")
+Fixes: 5f26a690e8ef ("mac802154: fix netdev use-after-free in beacon worker")
 Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+Signed-off-by: Yifan Zhang <yfzhang23@stu.pku.edu.cn>
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261120084537.31991-1-petrvaganoff@gmail.com
+Link: https://lore.kernel.org/179378621331.55520.8126896786309171541@stu.pku.edu.cn
 Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac802154/iface.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ net/mac802154/scan.c |   41 +++++++++++++++++++++++------------------
+ 1 file changed, 23 insertions(+), 18 deletions(-)
 
---- a/net/mac802154/iface.c
-+++ b/net/mac802154/iface.c
-@@ -366,9 +366,8 @@ static int ieee802154_header_create(stru
- 	if (!daddr)
- 		return -EINVAL;
+--- a/net/mac802154/scan.c
++++ b/net/mac802154/scan.c
+@@ -354,35 +354,31 @@ static int mac802154_transmit_beacon(str
+ 				     struct wpan_dev *wpan_dev)
+ {
+ 	struct cfg802154_beacon_request *beacon_req;
+-	struct ieee802154_sub_if_data *sdata;
++	struct ieee802154_sub_if_data *sdata =
++		IEEE802154_WPAN_DEV_TO_SUB_IF(wpan_dev);
+ 	struct sk_buff *skb;
+ 	int ret;
  
--	memset(&hdr.fc, 0, sizeof(hdr.fc));
-+	memset(&hdr, 0, sizeof(hdr));
- 	hdr.fc.type = cb->type;
--	hdr.fc.security_enabled = cb->secen;
- 	hdr.fc.ack_request = cb->ackreq;
- 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
+-	/* Update the sequence number */
+-	local->beacon.mhr.seq = atomic_inc_return(&wpan_dev->bsn) & 0xFF;
+-
+ 	skb = alloc_skb(IEEE802154_BEACON_SKB_SZ, GFP_KERNEL);
+ 	if (!skb)
+ 		return -ENOBUFS;
  
-@@ -432,7 +431,7 @@ static int mac802154_header_create(struc
- 	if (!daddr)
- 		return -EINVAL;
+-	rcu_read_lock();
+-	beacon_req = rcu_dereference(local->beacon_req);
+-	if (unlikely(!beacon_req)) {
+-		rcu_read_unlock();
+-		kfree_skb(skb);
+-		return -EINVAL;
++	rtnl_lock();
++	beacon_req = rtnl_dereference(local->beacon_req);
++	if (unlikely(!beacon_req || beacon_req->wpan_dev != wpan_dev ||
++		     !ieee802154_sdata_running(sdata) ||
++		     !netif_running(sdata->dev))) {
++		ret = -ECANCELED;
++		goto out_free;
+ 	}
  
--	memset(&hdr.fc, 0, sizeof(hdr.fc));
-+	memset(&hdr, 0, sizeof(hdr));
- 	hdr.fc.type = IEEE802154_FC_TYPE_DATA;
- 	hdr.fc.ack_request = wpan_dev->ackreq;
- 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
+-	sdata = IEEE802154_WPAN_DEV_TO_SUB_IF(beacon_req->wpan_dev);
++	/* Update the sequence number */
++	local->beacon.mhr.seq = atomic_inc_return(&wpan_dev->bsn) & 0xFF;
+ 	skb->dev = sdata->dev;
+ 
+-	rcu_read_unlock();
+-
+ 	ret = ieee802154_beacon_push(skb, &local->beacon);
+-	if (ret) {
+-		kfree_skb(skb);
+-		return ret;
+-	}
++	if (ret)
++		goto out_free;
+ 
+ 	/* Using the MLME transmission helper for sending beacons is a bit
+ 	 * overkill because we do not really care about the final outcome.
+@@ -402,7 +398,16 @@ static int mac802154_transmit_beacon(str
+ 	 * transmissions, wich anyway does not have a huge impact on the
+ 	 * performances given the current design of the stack.
+ 	 */
+-	return ieee802154_mlme_tx(local, sdata, skb);
++	ret = ieee802154_mlme_tx_locked(local, sdata, skb);
++	rtnl_unlock();
++
++	return ret;
++
++out_free:
++	rtnl_unlock();
++	kfree_skb(skb);
++
++	return ret;
+ }
+ 
+ void mac802154_beacon_worker(struct work_struct *work)
 
 
