@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444164;
-	b=JreoPUYNVfHkIC1fRJwMmzHF8ocucrkdJKylKhWsXhorIOOrKuvSXAZ28ZRjICJIu/tf
-	 PnZ4xGX6dhKsAIDt9lr0qqOat/eP/YMUfJh/6Md18p3Omde11/yefUKnYcSLDUs0BZPWB
-	 ZzgEQd+f1Xa2VfSjP7w5zPxItS8qsKepDVKrlX8kblYKnCKvnKCKt2PaMRjel4jyz7PwN
-	 eO3lv1XT20qSuXWEXAQPR/lxwtCQlgKmltN+uFSTBsHzXd91HCkAwCsHpeqSa557te+SO
-	 6bHyLne9Opo5YYbmFIht8mhIXWzgkqNA3wrQY1D1awWbWNRJEK736RTGnVxF3G30WZQ==
+	t=1797444167;
+	b=bA9Zdh9GeOXFnIXAoDDgvvwBAd8yTrt3XQ9kDYLnkLBP2twytLsEY7xpwRZw1oFUjnBo
+	 iVbR937++Xhbov3c6+IYCylmela+c14c/wruK8q/1hIEC6BLcQHOVHkTnBJZ1kqvRzvC6
+	 ncMufjMgMaLxKcFn47vV2yHnkcmbKemJK1CByVfe1+U9wb7IHH5BZ9jqIS6zR69e43e9k
+	 gUG4zhX+4Scrv+ixG+njC89XRcZXibIxOrCkfrrmkp8V1hKUaztngaojbwCQuzO5Bac/I
+	 T7IxXM4qmII2l3WBiErr6YjlgRGLu5mo7ANZDcZ3Y8iYeWxg3+Zp0inJTb/yVjdLC+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zPimDV+zOyBsAg3kXjO9QSFoul9sz9JGBrKciQCAIV8=;
-	b=fhQaHTEtWia1wm7ss1s56Vgj4mAKuBGZRxmb1AGm98scqdIe6+ea9Y9EWJUozoNIXAKg
-	 pcqj5ip4yxrYYcCjqbT4lx0q+ntgzSS1oq3j7yl45BxFWDQVJGDqVVOTmr8fsr1bbcMSv
-	 n7MAKR3Qc3xJpvbW7xFeXXGXqM1Tmfg1Tgu7qiNu+u+eKK3sJOdYGC4x7YXHL6kwPhVsh
-	 eCKTgOkZt4IuA2qJk2sFBujUzodzJ+NEwlQBEa7avK3VdwFAdwUo87AaceaR9DNIheNak
-	 y+Fgso8utSQyFvg3zHk6QzOBWU3+dv4y4Wb0Z2tDmSqHuI5XahCiVkCZrp98Rbrh8oQ==
+	bh=5pSACmQXxeHQUIAxflEHgMJaJGfnyQTT89deiZyPs2Q=;
+	b=H1A/ZXjJtwmb9NxzQeAHfyMZ/J5CCgN+p2vvegkM539pwaP3g18YB8txim5MgZB8rGIW
+	 ZkwTKjniaSkpW40UdbzUtxmxFRgAf/iu5B+WbmzC470xTT0o6aIMuWIVfuJ3E00hfQ/k7
+	 75KjLyyidNjYh+DUq5JgWePVvwiFrAldtQf7P5TErrsoih6QLOCh0nTPOVLPMQG6g9cHW
+	 AyCfTtdFGkMOiakxtK1ehsO2zA1baLZFdV/nrlRDNc/tMEtTgk3bUrKkADri7NTVBMX00
+	 sPSBwQ16tvK7urVbvfdZFcFB7cv/b4aHGTYZK9Tn2XAr54IpTD9ZWN/OAnBZpcRwm+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1p0gJ+k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jkw+0YB5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D473606A31D;
-	Wed, 16 Dec 2026 18:02:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D75B606A31D;
+	Wed, 16 Dec 2026 18:02:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W1p0gJ+k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C082A1F00936;
-	Wed, 16 Dec 2026 18:02:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jkw+0YB5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8343A1F00936;
+	Wed, 16 Dec 2026 18:02:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444164;
-	bh=zPimDV+zOyBsAg3kXjO9QSFoul9sz9JGBrKciQCAIV8=;
+	s=korg; t=1797444167;
+	bh=5pSACmQXxeHQUIAxflEHgMJaJGfnyQTT89deiZyPs2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W1p0gJ+kY4or2WTdPc/O6WCT/rc+RoyPIJa6i2iAkO4x1xXA0dl6L++Iq60EANIn3
-	 PRWCKGPp2miU3Uq8Y+qCxXFvclKY9M6+I134mAMHlK2XbnS+DO5A53/RU236qI29uW
-	 RoGDySeTKnbjMSEF5wxZm10FREbfQ/satidvTCXE=
+	b=Jkw+0YB5tWwFQMl8ieZDDxXq0D6LTNhYN3LEpDrTkAsJbQwitX0sCo6u8Ez6EX+2z
+	 luVEgMhEZ2zSuKsbda7XBnvVgeMxcFUYmKyRlA6nlXykSuk9ZlsNvzR+GrWYlX+Yuo
+	 xeesmlkIi0ALI0e3Kb3yBPuX0aZ5S1j2jzmYG0pA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Josef Bacik <josef@toxicpanda.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Chris Mason <mason@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 016/540] mptcp: pm: dont let listeners pin their netns
-Date: Wed, 16 Dec 2026 15:44:33 +0100
-Message-ID: <20261216145246.663378916@linuxfoundation.org>
+Subject: [PATCH 6.1 017/540] lsm: put the copy up creds when an LSM hook fails
+Date: Wed, 16 Dec 2026 15:44:34 +0100
+Message-ID: <20261216145246.690756786@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,107 +69,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Josef Bacik <josef@toxicpanda.com>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 724ee40d2dda521f5d558e8905d2a5d503042602 ]
+[ Upstream commit 1868b4bac64325bf0059bd141d0185c0de5469c7 ]
 
-For a "signal" endpoint with a port, the in-kernel path manager creates a
-listening MPTCP socket with sock_create_kern(). This socket is released
-when the endpoint is deleted or, failing that, by pm_nl_exit_net() when the
-network namespace is dismantled.
+security_inode_copy_up() leaks a struct cred when one LSM allocates new
+creds for an overlayfs copy up and a later LSM then denies the copy up.
+One such pair is SELinux and a BPF LSM program that denies
+inode_copy_up. Enabling both LSMs and loading the program requires
+root. After that, each denied copy up leaks one struct cred, no matter
+which user triggers it.
 
-The MPTCP socket itself holds no reference on the namespace. But its first
-subflow is created by mptcp_subflow_create_socket(), which always calls
-sk_net_refcnt_upgrade(). So the namespace cannot be dismantled before
-the listener is released, and the listener is not released before the
-namespace is dismantled: unless somebody deletes the endpoint, both stay
-around for ever once the last process of the namespace is gone.
+The hook calls each enabled LSM in turn. SELinux or Smack allocates the
+creds and returns them through a pointer argument of the hook. A later
+LSM can still return an error, and the hook then returns that error with
+the creds still allocated. Its kernel-doc does not say that the caller
+owns them on error, and the only caller, overlayfs, does not put them.
 
-  unshare -Urn sh -c 'ip link set lo up;
-                      ip mptcp endpoint add 127.0.0.1 port 4321 signal'
+Reproduced with SELinux and such a BPF LSM program: 36000 failed opens
+and chmods by an unprivileged user on an overlayfs mount left 36000
+struct cred objects allocated, which kmemleak reported.
 
-leaks a namespace, with everything it contains, each time it is run. It
-remains charged to the user's max_net_namespaces limit.
+Fix this by putting the creds in security_inode_copy_up() when the hook
+fails, so the caller gets either creds that it owns or none.
 
-Only take the reference if the MPTCP socket has one. A listening TCP
-socket has no timer of its own, and request sockets of a dead namespace are
-taken care of by inet_twsk_purge().
-
-The sockets cloned from that listener for incoming MP_JOIN requests do
-need the reference, for their timers, but inherit sk_net_refcnt == 0. Take
-it when they are created, with __sk_net_refcnt_upgrade(), from the
-previous commit, as this is done in atomic context, and drop the
-connection request if the namespace is already going away.
-
-The TCP listener of such an endpoint is now a plain kernel socket, like
-the MPTCP socket it belongs to: it is not counted in "sockets: used" in
-/proc/net/sockstat any more, and its destruction is not broadcast to the
-listeners of the SKNLGRP_INET*_TCP_DESTROY sock_diag groups.
-
-This issue has been found with the help of an LLM, and reproduced in a
-VM, with the reproducer shared with the original version of this patch:
-the command above, run 1000 times by an unprivileged user. Without this
-patch, all the network namespaces were leaked:
-
-  result: 1000 network namespaces made, 0 taken down, 1000 are left
-
-Fixes: 1729cf186d8a ("mptcp: create the listening socket for new port")
 Cc: stable@vger.kernel.org
-Signed-off-by: Josef Bacik <josef@toxicpanda.com>
-[ Use __sk_net_refcnt_upgrade(), from the previous commit, instead of an
-  open-coded copy of sk_net_refcnt_upgrade(), with maybe_get_net() like
-  rds_tcp_tune(). Shorter comments, and describe the condition: any
-  kernel msk. Commit message: how the issue was found, and its
-  symptoms. ]
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-8-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Used inline namespace reference and socket count updates in place of sk_net_refcnt_upgrade(). ]
+Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook for unioned files")
+Signed-off-by: Chris Mason <mason@kernel.org>
+[amir: put the creds in security_inode_copy_up() instead of in overlayfs]
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+[ sashal: Retained the explicit 0 default return value required by call_int_hook() in security_inode_copy_up(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/subflow.c | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ security/security.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 28f7ecef16fe8..9d60c6689bd53 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -809,6 +809,19 @@ static struct sock *subflow_syn_recv_sock(const struct sock *sk,
+diff --git a/security/security.c b/security/security.c
+index 86c7659fc203b..388d6b802b963 100644
+--- a/security/security.c
++++ b/security/security.c
+@@ -1498,9 +1498,29 @@ void security_inode_getsecid(struct inode *inode, u32 *secid)
+ 	call_void_hook(inode_getsecid, inode, secid);
+ }
  
- 		tcp_rsk(req)->drop_req = false;
- 
-+		/* Children of a kernel listener need a netns ref for their timers */
-+		if (unlikely(!child->sk_net_refcnt)) {
-+			struct net *net = sock_net(child);
++/**
++ * security_inode_copy_up() - Create new creds for an overlayfs copy-up op
++ * @src: union dentry of copy-up file
++ * @new: newly created creds, must point to NULL on entry
++ *
++ * A file is about to be copied up from lower layer to upper layer of overlay
++ * filesystem. Security module can prepare a set of new creds and modify as
++ * need be and return new creds. Caller will switch to new creds temporarily to
++ * create new file and release newly allocated creds.
++ *
++ * Return: Returns 0 on success or a negative error code on error, in which
++ *         case @new is left pointing to NULL.
++ */
+ int security_inode_copy_up(struct dentry *src, struct cred **new)
+ {
+-	return call_int_hook(inode_copy_up, 0, src, new);
++	int rc = call_int_hook(inode_copy_up, 0, src, new);
 +
-+			if (!maybe_get_net(net)) {
-+				subflow_add_reset_reason(skb, MPTCP_RST_EUNSPEC);
-+				goto dispose_child;
-+			}
-+			child->sk_net_refcnt = 1;
-+			netns_tracker_alloc(net, &child->ns_tracker, GFP_ATOMIC);
-+			sock_inuse_add(net, 1);
-+		}
-+
- 		/* we need to fallback on ctx allocation failure and on pre-reqs
- 		 * checking above. In the latter scenario we additionally need
- 		 * to reset the context to non MPTCP status.
-@@ -1694,10 +1707,13 @@ int mptcp_subflow_create_socket(struct sock *sk, unsigned short family,
- 
- 	/* kernel sockets do not by default acquire net ref, but TCP timer
- 	 * needs it.
-+	 * Not for a kernel msk, e.g. a PM listener: it would pin the netns.
- 	 */
--	sf->sk->sk_net_refcnt = 1;
--	get_net_track(net, &sf->sk->ns_tracker, GFP_KERNEL);
--	sock_inuse_add(net, 1);
-+	if (sk->sk_net_refcnt) {
-+		sf->sk->sk_net_refcnt = 1;
-+		get_net_track(net, &sf->sk->ns_tracker, GFP_KERNEL);
-+		sock_inuse_add(net, 1);
++	/* An earlier LSM may have prepared creds before a later one failed */
++	if (unlikely(rc < 0) && *new) {
++		put_cred(*new);
++		*new = NULL;
 +	}
- 	err = tcp_set_ulp(sf->sk, "mptcp");
- 	release_sock(sf->sk);
++	return rc;
+ }
+ EXPORT_SYMBOL(security_inode_copy_up);
  
 -- 
 2.53.0
