@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435795;
-	b=AOH6uuuou2bvJTygrKCjfTll/GOI1ipv95o48j5s+5clP2vUsWhojQSoPXaE5WmITZxs
-	 TF5JF4rF6qqhTOxmrcMyqiodS8MfCwQZqj00WpTlFBOc0rmiCwDiurhx/iPHb0wln56sS
-	 zW5kRr61GVDPRCOQvdVt73dGaqtdAfCWkhLHwJIAB+cSz5Jb5Y8bQ7dliqeVZGtd3/7vw
-	 O6oHVcvpHyYK2IbsptPILDouwf0ZdM/zVRO/AwoOo/bmnpbywVMHTHb8IkIbEZWqswql1
-	 yjxHRfdnU9TvZKruCSEtE1hyZMU431x/odqk319BHrOfEJy54DsO6SBQrBACo7zqHEw==
+	t=1797435798;
+	b=ndTyDsuYRjm7ix9EvM5GIAzPp1Njh7FBr8FZKkK3l+O5cX2z60v2v2n2dAf1PUZH1hqV
+	 ke0faEbbTv80kU5TVtCk56QMMDxkN5ogYFl9CivdVl+GZyVO047vdBJjYwJeUQdCR+LMd
+	 hWLoawyEjQdgrYfk86mgaobT+o+DGmgNuIBWDchVCBbFwtWB9e3PsEwkLgTLPgc1T1UAS
+	 00cCvWtLUQOSSFOD8Uj2wyNpgnEZ+rCjq3586l+thrYKHzchuJ1P4fpOuxt0XvPLkcTi7
+	 +pRLl2Dc0gnmnXaowUDJG7N1XiWCek4AWTeP8xFzflkNYbXtHNPQeGWtyB4LDZuWOGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435798;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mruak8rD74CTz/8pXbplxHQNVdziBMCKLaMNCMTE5fI=;
-	b=f1WMT2fu1jMLnxlGwu30xJ76CmQN8ScMwJ0jmDPxakUP9B/QgP6GpOOWV4Bu5unDYUSx
-	 Jaadq+SEqtW57PeVa7DghsX5NtxQpPaiT4wu4IWwwBEJbvcOZpk8wdGF4nszLPz/0jw9Q
-	 BGL5+eMP6gEEmSTE3Z/YGE9myDOMdh7O9l07VD8vrGyl/mjs7P7DhyrVKipZSioo7tSmg
-	 kSef8BtnffH+hfcL+Ha1uplXSr0cZqSQab88x29tSxREg4RtTvBPf4yXrXn7Fp5Zdfga+
-	 ggkFCIv4OEym1B+0sOHo7sk2IBti6S/Jff4Tt9JykO1Te414Fuw1BrE2nNJDmi1hiTw==
+	bh=pd+f2YaGd0KG56O7mMSb1LmWCgfiOwg042qKZfUYogs=;
+	b=FaHBkoCvn77+r1oCJfoaect/kamdXmz9UHd2QTCQaoX2MK1HgdCEIzlZV6hzNdCCptfy
+	 TW1J7tE7ARaaG/NJ/0lYxfwhYFSjd+3DSiH0d3tzyg1yrIIY6c5yijMhvIFb5lgSJmF/Q
+	 cO63/chfCmqMf8RbZeg1SDVpnOMBTLLAItGg2apTjYEwsSBvtpOKRAbWgiLrXbDliVR/N
+	 m28wIleCvrP7A+n8GyH9v0Y970phPj5WlAGnYTtDOcgjKlpMNfuwSrXAwGhpgl+thJzYq
+	 KAxYXcxifZ5F68SGXkJYfi2WEC+XCtwca1IoTtN2OPIyBX7mrxaV25Bl9ynz8G01gRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QnrOQ1Ri;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Inne/yYk";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE6F606A31D;
-	Wed, 16 Dec 2026 15:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46072606A320;
+	Wed, 16 Dec 2026 15:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QnrOQ1Ri
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A331F00936;
-	Wed, 16 Dec 2026 15:43:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Inne/yYk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9276A1F00936;
+	Wed, 16 Dec 2026 15:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435795;
-	bh=Mruak8rD74CTz/8pXbplxHQNVdziBMCKLaMNCMTE5fI=;
+	s=korg; t=1797435798;
+	bh=pd+f2YaGd0KG56O7mMSb1LmWCgfiOwg042qKZfUYogs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QnrOQ1Riv4GsXPdzdSm0MDbF0i+TE+9TYeLoHYpxB4TZSNMw4jWJAhcobqdpGC1gd
-	 QoxFl16kdUyB01+z7YgJfFRi5+2OGTgj0lsVy1mXz+2f8JEVa18EuC/xCaRmWEQPC1
-	 WLfpL3vtK1eYA0Dz7HVZk1JVaZUnCFEk5OhljWtY=
+	b=Inne/yYkricwyfu5X9RL6rHYJDtmfOr4iLp3tMEq1ZlxMFtLNAIKzPLUWFKqhDl2F
+	 98ypTT8JEd4JiH7FO4bcBjcQL5FSIvqbhR9RaiC45Rvo8DhkhbCY5q7oOW15F01Dz5
+	 U97SVPxzNlJbS1CIkcVC22apug6ER04dNHddJQW8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Zahka <daniel.zahka@gmail.com>,
 	Dragos Tatulea <dtatulea@nvidia.com>,
 	Todd Freed <toddfreed@meta.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0827/1124] net/mlx5e: psp: tso: replace only the length in checksum seed
-Date: Wed, 16 Dec 2026 15:49:28 +0100
-Message-ID: <20261216145403.549119465@linuxfoundation.org>
+Subject: [PATCH 7.3 0828/1124] net/mlx5e: ring the tx doorbell when an accel offload drops a packet
+Date: Wed, 16 Dec 2026 15:49:29 +0100
+Message-ID: <20261216145403.575836303@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,75 +71,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Todd Freed <toddfreed@meta.com>
 
-commit 2e45e2a99a7e93fcc48d679c13824f028f411f48 upstream.
+commit bfc41dd2f61c24a880d3088ff2e2cc64469cbc32 upstream.
 
-For PSP TCP with TSO:
+When mlx5e_accel_tx_begin() drops the skb, e.g. because PSP can't
+encapsulate it, mlx5e_xmit() returns without posting anything. The skbs
+before it in a bulk dequeue may have been posted with xmit_more, which
+defers the doorbell to the next one, and an MPWQE session may be open.
+The device then doesn't see them until the next transmit on that SQ, and
+since the queue isn't stopped, the TX watchdog doesn't fire.
 
- - __tcp_transmit_skb() -> tcp_v6_send_check() or tcp_v4_send_check()
-   computes the checksum seed using the addresses on the socket and the
-   total length, then
+Flush the SQ on this drop like the DMA error paths do: close the MPWQE
+session, post a NOP and ring the doorbell.
 
- - mlx5e_psp_handle_tx_skb() recomputes the checksum seed using
-   addresses from the packet's L3 header, and the length of one segment.
+mlx5e_tx_flush() doesn't check whether the NOP leaves less than
+stop_room in the SQ. For the DMA error paths that is rare, but a run of
+offload drops would post NOPs without stopping the queue, and could
+overrun WQEs in flight. So check it in mlx5e_tx_flush(), like the other
+producers do. The completion of the NOP wakes the queue again.
 
-The length difference is expected by the device. However, the difference
-in addresses is incorrect in cases where the L3 header daddr is an
-intermediate hop, for example:
+The next patch makes the PSP drop reachable from user space, with an
+IPv6 extension header set on a PSP socket.
 
- - IPv4 source route option (IP_OPTIONS with LSRR or SSRR)
- - IPv6 IPV6_RTHDR header (conceptually; IPv6 extension headers are not
-   properly supported on this path yet)
-
-In these cases every segment of the TSO packet goes out with a bad TCP
-checksum.
-
-The fix is to replace only the length in the seed which TCP had already
-computed. This is also what tcp_gso_segment() does.
-
-Tested on ConnectX-7, with a PSP TCP socket whose IPv4 loose source
-route's first hop isn't the final destination, and the peer checking
-TCP checksums in software.
-
-Fixes: e5a1861a298e ("net/mlx5e: Implement PSP Tx data path")
-Acked-by: Daniel Zahka <daniel.zahka@gmail.com>
+Fixes: 2ac9cfe78223 ("net/mlx5e: IPSec, Add Innova IPSec offload TX data path")
 Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
 Cc: stable@vger.kernel.org
 Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-10-toddfreed@meta.com
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261124010601.3995693-2-toddfreed@meta.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c |   19 +++++-------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_tx.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/psp_rxtx.c
-@@ -177,18 +177,15 @@ bool mlx5e_psp_handle_tx_skb(struct net_
- 		return false;
- 	}
- 	if (skb_is_gso(skb)) {
--		int len = skb_shinfo(skb)->gso_size + inner_tcp_hdrlen(skb);
--		struct tcphdr *th = inner_tcp_hdr(skb);
-+		u32 seg_len = skb_shinfo(skb)->gso_size + inner_tcp_hdrlen(skb);
-+		u32 len = skb->len - skb_inner_transport_offset(skb);
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_tx.c
+@@ -365,6 +365,7 @@ static void mlx5e_tx_flush(struct mlx5e_
+ 	};
  
--		if (skb->protocol == htons(ETH_P_IP)) {
--			const struct iphdr *ip = ip_hdr(skb);
--
--			th->check = ~tcp_v4_check(len, ip->saddr, ip->daddr, 0);
--		} else {
--			const struct ipv6hdr *ip6 = ipv6_hdr(skb);
--
--			th->check = ~tcp_v6_check(len, &ip6->saddr, &ip6->daddr, 0);
--		}
-+		/* update just the length component of the checksum seed
-+		 * tcp computed the seed with the total length, but mlx5
-+		 * devices are expecting the segment length
+ 	wqe = mlx5e_post_nop(&sq->wq, sq->sqn, &sq->pc);
++	mlx5e_tx_check_stop(sq);
+ 	mlx5e_notify_hw(&sq->wq, sq->pc, sq->uar_map, &wqe->ctrl);
+ }
+ 
+@@ -672,8 +673,13 @@ netdev_tx_t mlx5e_xmit(struct sk_buff *s
+ 	}
+ 
+ 	/* May send SKBs and WQEs. */
+-	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel)))
++	if (unlikely(!mlx5e_accel_tx_begin(dev, sq, skb, &accel))) {
++		/* The skb was dropped: ring the doorbell which the previous
++		 * ones may have deferred to it
 +		 */
-+		inet_proto_csum_replace4(&inner_tcp_hdr(skb)->check, skb,
-+					 htonl(len), htonl(seg_len), true);
- 	}
++		mlx5e_tx_flush(sq);
+ 		return NETDEV_TX_OK;
++	}
  
- 	return true;
+ 	mlx5e_sq_xmit_prepare(sq, skb, &accel, &attr);
+ 
 
 
