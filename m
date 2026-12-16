@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439225;
-	b=fpdSUQSC21RvvKYOxfMlSCB2CQLDFJuMq9US6BwN6BpO9q16+v6vV2N1fyTK9e7AZSMR
-	 jt6QnEW5XmhRJYO/cXnBIMZJ6CaE5MB+u9ZGTd0ExpnlO0515L768XlGPaV9i/BvxPC6X
-	 GNZME/aWN51HqvxfgCBRjU9eV0a48wu3L5ab4GCOiwusiw7XtncPeRPjXcJAJkxlFzlUb
-	 nYUa6YpVBR21FdZtipLe+OZfQ8q62dwvmMhLHjNTCipKhozLLD1KbHscUahbo5J9cyLcW
-	 h6XWIKITa8u41HO7gx+jUGsJyR0K6MBzHOFuWsLeL/zF8wE9fqotYmU9QOcGuAnKthA==
+	t=1797439228;
+	b=1Nu5bFnMy8yAgQiS0fWnDLV+JTDbDXJmgViPhmzNo1r+2j1DzSFAB3RktKMeb+8iLqBR
+	 JnEhId7EytmKWH9dw90B56B1/eMloNxroBSYzPFeaBWtsBh0On7CwJqgB7ztndgOEU6fq
+	 z+kYPzOGe6VDLoXa3BTBLrrmFSDeaeZrCTbXJAIC8KjrJ+XG+5wUFLb/k0fpd0qYTDLIy
+	 MIrZ5q6QTPw1icPoQuBq0MGXNIQgkledIN6UgOuDKE7XFoSRjJI4c3XVe1b2YTPTKsJIz
+	 LYdKMVZo82dlNQ6WZYuWOQptmCn25nnoZgyRug8e7/JmSlYhI9Fh1fW3cpmJRECgueg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439228;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VTrauk/e4yOE5TPCBnANWlJ+SwydYqkXPcufsq8XTxM=;
-	b=4nTQ1Xco465S/Bty3m6DH0iZkq6XOTHVwNZL0uGcvh69EA0Klw78Thsxd+o8kkzx49J8
-	 +DE7ySMU4H62p26j1xMkxmk4/TekxPk0nCHYYcZPgDFqkW2mLT0uui711eiJhNIEoCmzR
-	 wNlVZJ9oUBvXqt27ImQPlTUJVB2uuaZMbCZZwRVIWvd+MSgMasSiNv5LyWpv3wjRbqx1J
-	 X/TCpIz/r2FAmNrjLmy5OMs8NUGqRwlcI3zbdpxbNB3BYPSwnlGwycLnxUWq6AOGZII4q
-	 BwSK6cdh60O94xnBIzrvWuTS8RxjWLeEeS7VRaWzsQA+pZFrbzKJLxAVqyQ2+PetRjg==
+	bh=vLNbLMlMb84O+M8c+Yx3euRROheeChknd9xVsHLmUps=;
+	b=ZHAvC/5lz4TPv2CPwEXvKakKdDEjE78cFodyNPRiBieAb4bhl84dGIfktFDUuTLbRAvW
+	 F0ibq16KVKZ4NrStLMC7i6t+0WDiLgDieka5sxNK7CJJCMawaGO6VyFtJdWkNciLweJde
+	 pGcCKOg55gwD9HmfHtT+jSEm+HRP4UN9mrvOCB5M+StemLvWZRcKfAyYzcV/blxyxNznY
+	 ydvVDjFoX4lSqBtf9poUNDWjShC8fF/ms6iJ+nJEpx2wbyeMKiJF4y5lBvZLcCf9/dKOP
+	 LrK2OlOr4qx36z2s1+I7e47KonkFzvnYu3X0fspsq37QkCH4aEtvKCSsfDcSQnHqmSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N77fWfud;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PCUAcG7N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11E22606A322;
-	Wed, 16 Dec 2026 16:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A211606A320;
+	Wed, 16 Dec 2026 16:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N77fWfud
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 642331F00936;
-	Wed, 16 Dec 2026 16:40:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PCUAcG7N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547E51F00936;
+	Wed, 16 Dec 2026 16:40:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439224;
-	bh=VTrauk/e4yOE5TPCBnANWlJ+SwydYqkXPcufsq8XTxM=;
+	s=korg; t=1797439227;
+	bh=vLNbLMlMb84O+M8c+Yx3euRROheeChknd9xVsHLmUps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N77fWfudMC6Z3JcgF8+MANt3zuhV5Gn07VM5PMulFNZX9WeR/AJzZDGmcxroKs8Ba
-	 UyOEgAcLkucuoNtwZ2RJv4yRTb7xtWR5XZb9YmFnTb7+8hwsG6cg6hGS9ki/9t0Ya7
-	 JNKZG4tsq/IlREtn/N+OgG+TRspKCSQcDXhYe1wg=
+	b=PCUAcG7NgGLv+6Lg/MiHyDbC589tHKyewicMuYKljxMArH8Ium8ICihPpIAN4Lauz
+	 R3lGzpM+y02oKRBVuaq+VTa5swemWSX4ApmKtcHubjsOFdfM4liioi76I/18JApPP2
+	 7IFrZrprDXZwVEo610GOZYLTIvcy766a6426zwXc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Bingquan Chen <patzilla007@gmail.com>,
-	stable <stable@kernel.org>,
-	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Subject: [PATCH 6.18 621/986] usb: gadget: configfs: zero-terminate Unicode property data
-Date: Wed, 16 Dec 2026 15:48:00 +0100
-Message-ID: <20261216145343.787453279@linuxfoundation.org>
+	David Pieters <davidpieters1978@gmail.com>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.18 595/986] USB: quirks: add USB_QUIRK_NO_LPM for ELECOM DEFT Pro TrackBall
+Date: Wed, 16 Dec 2026 15:47:34 +0100
+Message-ID: <20261216145343.167740629@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,44 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+From: David Pieters <davidpieters1978@gmail.com>
 
-commit 7a7d9a926501ff2c7a11d5cbd86d20b305b71bea upstream.
+commit 4b47b2c660a698c8b4982bd883d4d0cf81760184 upstream.
 
-Unicode extended properties account for a trailing UTF-16 NUL in
-data_len.  The show and descriptor paths consequently consume one more
-source byte than ext_prop_data_store() allocates, exposing the byte
-immediately after the allocation.
+The 2.4GHz wireless USB receiver of the ELECOM DEFT Pro TrackBall
+(056e:0132) and its wired counterpart (056e:0131) fail to handle USB
+Link Power Management (LPM / USB 2.0 L1 sleep states) during initial
+enumeration on modern USB host controllers. When LPM negotiation occurs
+at boot, the device stalls and fails to register any input events until
+it is physically unplugged and replugged.
 
-Allocate an additional zeroed byte for the source string.  This preserves
-the descriptor length, supplies the terminator expected by both consumers,
-and prevents the one-byte out-of-bounds read.
+Applying USB_QUIRK_NO_LPM prevents LPM negotiation and allows the device
+to initialize properly at system boot.
 
-Fixes: 7419485f197c ("usb: gadget: configfs: OS Extended Properties descriptors support")
-Reported-by: Bingquan Chen <patzilla007@gmail.com>
-Link: https://lore.kernel.org/all/20260421141010.5607-1-patzilla007@gmail.com/
+Signed-off-by: David Pieters <davidpieters1978@gmail.com>
 Cc: stable <stable@kernel.org>
-Signed-off-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
-Link: https://patch.msgid.link/20260915040725.2421387-1-qwe.aldo@gmail.com
+Link: https://patch.msgid.link/CAJ3h-bPBQf20naK5VNOMkTR_5opJO9oKg9QvGMiGDvjOtH55XA@mail.gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/configfs.c |    3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/usb/core/quirks.c |    4 ++++
+ 1 file changed, 4 insertions(+)
 
---- a/drivers/usb/gadget/configfs.c
-+++ b/drivers/usb/gadget/configfs.c
-@@ -1351,9 +1351,10 @@ static ssize_t ext_prop_data_store(struc
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -330,6 +330,10 @@ static const struct usb_device_id usb_qu
+ 	{ USB_DEVICE(0x04f3, 0x21b8), .driver_info =
+ 			USB_QUIRK_DEVICE_QUALIFIER },
  
- 	if (page[len - 1] == '\n' || page[len - 1] == '\0')
- 		--len;
--	new_data = kmemdup(page, len, GFP_KERNEL);
-+	new_data = kzalloc(len + 1, GFP_KERNEL);
- 	if (!new_data)
- 		return -ENOMEM;
-+	memcpy(new_data, page, len);
++	/* ELECOM DEFT Pro TrackBall */
++	{ USB_DEVICE(0x056e, 0x0131), .driver_info = USB_QUIRK_NO_LPM },
++	{ USB_DEVICE(0x056e, 0x0132), .driver_info = USB_QUIRK_NO_LPM },
++
+ 	/* Roland SC-8820 */
+ 	{ USB_DEVICE(0x0582, 0x0007), .driver_info = USB_QUIRK_RESET_RESUME },
  
- 	if (desc->opts_mutex)
- 		mutex_lock(desc->opts_mutex);
 
 
