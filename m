@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445272;
-	b=A+ouD9aEBY7js98uZr4lPED5FYx3SfKw2kNQYMZIbA3YS2n6Kb/uLjC9K5JV7E/GEPpY
-	 XnQvhcbsgAhmVFuk27gOVuj+yI0vfycSO4pqPlFKrM37/jD8RB13DqFcgjrHGIy5CsbIw
-	 NqI+FAW98+SxbNzq8ZyLwIPvJI5cEJiGl/cSwLq/kCHATGhrXesfeqipIje82iCdcO4Ho
-	 G4RXT9fUCzCIRFhcBFYHKfWzWEKgfCW8hpJFvWJxLRbhntrWAvx/aUEaeXmKHEonad5RO
-	 9XcAY/HwmB1FbDSWnRZs80eiigW3jQiyswCazsFw9vX0zd3Oof0DX69ebpe0yNn6vbg==
+	t=1797445275;
+	b=zunrpmUz3DgQwCijdwS7j4CMuthzEpL5hhaJ3lobnkrVOUCWfW5fOWl+zKHv1jtTqqND
+	 PnjvHSDZ2ouI8xobwQgc8b63MJ5bFSt1Sw9pKkp5jtv696wjFuwv4S16PfuKAYlSjm2Sj
+	 AuaAjKL7/DB5PQPTlFqP5U921SMXE93NFF0Zzluirry5DYfxzBtZdWhSoZJQ78Npl5NiK
+	 8L9QI6sM2xrQhpsrue3dG8+kxqqmhzNUXLokCL5dwWbz4Ml943jxeeXzsomhBbVZcgodu
+	 ie7BJwB5L2jXHL34WIb/GmIQqeWK51dgfwh0UDyToVWAj9icdOQ/JDIIYQnidGfdiJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RCM95/AC9jnCBy4I2QZ800L8L+/b1ZDUMt3PyO++NJE=;
-	b=1sQnfjVxpRVr7W7PCNeNGR/edb51QQcm1q0tv84BHfV9vA0fmwXJj69sqMKC3ReU7VFp
-	 I7N9jRWoZEedTYzkMGKXtV0GmfwpnRPTpYKEBVlyL0dx8s0PIbmsKhNoew5qtrqaH1qMN
-	 GdMIFidHOTADEx0G1wjmon3fm7A+K3rOa9EonQTH2jPkKRScajyS5ktUf8zzjJBhjJH3u
-	 kVc5f9iBb7nfRLzRHlGHautufhuX1BB1WUXeaJ45HyyGgt9T23Y+Pvf5SEOh7bu5fk8lI
-	 MWm481Hy8jdiSYjksX9UxYJvpa5YIUBsLP8K+scjgiK3ru5Hz3hCNAJnd0gOiEFNjgw==
+	bh=5T5e6EnheRPNbQH2B+yh6tParMO9RhOqrUFUZE1Z2Tg=;
+	b=IDTBfn9p2jlP+yymJOQI8y17LOxJ0jDs8cYaJUcPplW5WNsUWVKC9Ra34v5Itx2jNngS
+	 TBzLKo+4q2SG9Gx/Q9HBArHPvLbppDpRJpM6AjDSpg+T8QbZj+FxRsJAM16BaOH7dd4CZ
+	 o/m6LM4meH0mitRfs1JLT9oHuFC6EWf81l37bS4r7bIwwvLsDBD2MBWcELHl6Mch3QkDj
+	 F2QSfuuoB8PEDVtJCOeYsdZ4UXegRHA0GvEXRdrFgG5ymXRYH9RaGlQtXSYBAWfSI4gEY
+	 CRVxKr3302myMDBduGgMDZSTtH4n55fal7UmPakVQCB6fAD18diOA+mGl6nvsLM8+cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XVgfPqOL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2JSRu8h2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DC09606A31D;
-	Wed, 16 Dec 2026 18:21:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DA6606A321;
+	Wed, 16 Dec 2026 18:21:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XVgfPqOL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB88C1F00936;
-	Wed, 16 Dec 2026 18:21:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2JSRu8h2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9929D1F00936;
+	Wed, 16 Dec 2026 18:21:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445272;
-	bh=RCM95/AC9jnCBy4I2QZ800L8L+/b1ZDUMt3PyO++NJE=;
+	s=korg; t=1797445275;
+	bh=5T5e6EnheRPNbQH2B+yh6tParMO9RhOqrUFUZE1Z2Tg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XVgfPqOL/qRZI2Ee00M5Xzpgl1rMjUPkoqhKZeDt1Kzz2q/HsRI8n9JbvrsSa3mLj
-	 lx7FKLaB1uALL8vX6s/ik9tTIgd2SPdutwgfIBkpq5TG4mjcSm/VfTfy9FuqtUFjy0
-	 TxrZkqZgJldBURWb9li1lwIzuBSlmygy9iy67GHM=
+	b=2JSRu8h2tuHiAo2j7RQQ8gM0M+f1djwnb8BeUVd043gF0exU47bBrdI7fdesunB9u
+	 eVQfi+wkONdoXBmLsJv+xnAZWuxvXIrpd6gM7ju2mxoqSnEKH0WLQXYwYXuX7AaxfR
+	 tQiTP1xnvB+Kesf1dqM8KAdhp0mVlOyE9vb5lpRA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>,
-	stable <stable@kernel.org>
-Subject: [PATCH 6.1 400/540] usb: quirks: add WINDOWS_CONFIG_REQ_SIZE for Razer BlackShark V3
-Date: Wed, 16 Dec 2026 15:50:57 +0100
-Message-ID: <20261216145257.354641647@linuxfoundation.org>
+	stable@kernel.org,
+	Ryan Brue <ryanbrue.dev@gmail.com>
+Subject: [PATCH 6.1 401/540] usb: mtu3: dont run gadget completion callbacks with interrupts disabled
+Date: Wed, 16 Dec 2026 15:50:58 +0100
+Message-ID: <20261216145257.387238364@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,53 +67,95 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
+From: Ryan Brue <ryanbrue.dev@gmail.com>
 
-commit 37e473bce2c908ad276cd1d3ce0e2aba42db2f3a upstream.
+commit 625dd9076e35268f3eedab32391027cf7bd9c6a2 upstream.
 
-The Razer BlackShark V3 and V3 Pro wireless dongles fingerprint the
-USB host by its configuration-descriptor read pattern during
-enumeration. Unless they see a single full-length (wLength=255)
-request like Windows sends, they refuse to bring up the wireless
-telemetry relay and battery, charging and EQ state all read back as
-zero.
+mtu3_irq() is a threaded handler, so it runs in process context, but it
+takes mtu->lock with spin_lock_irqsave(). mtu3_req_complete() then drops
+the lock with a plain spin_unlock() around
+usb_gadget_giveback_request(), which leaves hardware interrupts disabled
+across the gadget function's completion callback.
 
-USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE already implements exactly this
-behaviour, so just register it for the four BlackShark V3 PIDs:
+That breaks any callback that reaches netif_rx(). Since the threaded
+handler is in neither hardirq nor softirq context, netif_rx() takes its
+local_bh_disable()/local_bh_enable() path, and enabling softirqs with
+interrupts disabled is not allowed:
 
-  0x0576  V3 Pro (wired USB-C)
-  0x0577  V3 Pro (2.4GHz dongle)
-  0x0579  V3     (wired USB-C)
-  0x057a  V3     (2.4GHz dongle)
+  WARNING: kernel/softirq.c:430 at __local_bh_enable_ip+0x17c/0x188
+    __local_bh_enable_ip
+    netif_rx
+    rx_complete [u_ether]
+    usb_gadget_giveback_request
+    mtu3_req_complete
+    mtu3_qmu_isr
+    mtu3_irq
+    irq_thread_fn
 
-Both the dongle and the wired transport enumerate the same firmware
-and need the quirk. Verified on 0x057a and 0x0577: with the quirk the
-vendor channel answers and battery/charging/EQ read correctly;
-without it every vendor GET returns zero.
+With CONFIG_TRACE_IRQFLAGS, __local_bh_enable_ip() ends with an
+unconditional local_irq_enable(), so the plain spin_lock() re-taking
+mtu->lock afterwards runs with interrupts on and is recorded
+SOFTIRQ-ON-W, while mtu3_gadget_queue() takes the same lock from a
+softirq (ncm's tx hrtimer), and lockdep follows up with an inconsistent
+lock state report naming mtu->lock.
 
-Tested-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
-Signed-off-by: Mehmet Ilhan Bayoglu <memobayoglu2007@gmail.com>
-Cc: stable <stable@kernel.org>
-Link: https://patch.msgid.link/20261128061910.742824-1-memobayoglu2007@gmail.com
+The locking was right when mtu3_irq() was a hardirq handler. It stopped
+being right when the handler became threaded without a primary handler;
+dwc3 hit the same thing the same way and fixed it in the controller
+driver, in commit 84918a89d6ef ("usb: dwc3: gadget: Let the interrupt
+handler disable bottom halves.").
+
+mtu->lock is never taken in hardirq context: the only handler is
+threaded and has no primary handler, so disabling softirqs is enough.
+Take it with spin_lock_bh() in mtu3_irq(). The completion callback then
+runs with interrupts enabled and softirqs disabled, which is the context
+netif_rx() expects. The other sites keep spin_lock_irqsave(), which is
+strictly stronger and still correct; several of them really can be
+reached from softirq context.
+
+Both reports need lockdep to be seen, but the context violation is real:
+netif_rx() wants either hardirq/softirq context or interrupts enabled,
+and mtu3 gives it neither. The fallout on a PROVE_LOCKING kernel is not
+cosmetic either - copying a 21 MB file over USB ethernet hung and reset
+this board repeatedly before this change. Once interrupts have been
+left enabled while the thread holds mtu->lock, the tx hrtimer softirq on
+the same CPU spins on it forever, which is the "CPU0: lock(&mtu->lock);
+<Interrupt> lock(&mtu->lock);" scenario lockdep names. The same copy is
+reliable after it.
+
+Fixes: 13118959cb1a ("usb: mtu3: register mtu3_irq by threaded irq")
+Cc: stable@kernel.org
+Assisted-by: LLM
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Link: https://patch.msgid.link/20260913-usb-mtu3-gadget-completion-callback-fix-v1-1-e3480004fe23@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/core/quirks.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/mtu3/mtu3_core.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -503,6 +503,11 @@ static const struct usb_device_id usb_qu
- 	/* Razer - Razer Blade Keyboard */
- 	{ USB_DEVICE(0x1532, 0x0116), .driver_info =
- 			USB_QUIRK_LINEAR_UFRAME_INTR_BINTERVAL },
-+	/* Razer - Razer BlackShark V3 / V3 Pro (wired and dongle) */
-+	{ USB_DEVICE(0x1532, 0x0576), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x0577), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x0579), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x1532, 0x057a), .driver_info = USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
- 	/* Razer - Razer Kiyo Pro Webcam */
- 	{ USB_DEVICE(0x1532, 0x0e05), .driver_info = USB_QUIRK_NO_LPM },
+--- a/drivers/usb/mtu3/mtu3_core.c
++++ b/drivers/usb/mtu3/mtu3_core.c
+@@ -790,10 +790,9 @@ static irqreturn_t mtu3_u2_common_isr(st
+ static irqreturn_t mtu3_irq(int irq, void *data)
+ {
+ 	struct mtu3 *mtu = (struct mtu3 *)data;
+-	unsigned long flags;
+ 	u32 level1;
  
+-	spin_lock_irqsave(&mtu->lock, flags);
++	spin_lock_bh(&mtu->lock);
+ 
+ 	/* U3D_LV1ISR is RU */
+ 	level1 = mtu3_readl(mtu->mac_base, U3D_LV1ISR);
+@@ -814,7 +813,7 @@ static irqreturn_t mtu3_irq(int irq, voi
+ 	if (level1 & QMU_INTR)
+ 		mtu3_qmu_isr(mtu);
+ 
+-	spin_unlock_irqrestore(&mtu->lock, flags);
++	spin_unlock_bh(&mtu->lock);
+ 
+ 	return IRQ_HANDLED;
+ }
 
 
