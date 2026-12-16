@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433164;
-	b=n8Dp/+Y69BzzKh9foXCEJyAQuHT3muk72NN7RsL/7wp8QMexvGhw99Xf1aEKd2750U+z
-	 N/8BtTGNS0a/a2/FLtgi9ThZ1FM+1EfXWYLOap49gP7AdQ1ex+vxAVyeo9WBBOs6gCXPF
-	 LuImSvDJkrJK8HNCLmtS2ZSuHhxJn9qy/KQmkcQOZAU2dZ5bDsSgl2G5E09rIx/MYJam+
-	 BcFbX6c40nGfMXrwcjoD19T5GhhirTNDPCVJcvvhPMSTeKq2Vfc7nFrA+NZANWvCB7VnS
-	 ZlKaHldBG98xbG6fBXQYfQTGF+mNsRGqxh2xwhO2hfVa3H5RyQkbAoV3L0IxL9g3elA==
+	t=1797433167;
+	b=qlN1gahXJuHCjTnksGEnZvh/4xOxVGYtaC6WgvgbhoWAeuCFB11DhtX768ejIpQNT4Zu
+	 RoWQL9CB8xX67Hyo9+VbBi2CyO7wnlJtNUXQUrWS+r37vkezcqTknUZf5p10ODsmkh1/t
+	 BWwcRB38mb/Dh6mQnFd4REajKOSpPA4l6cfLFCaa6EpYHjdRuahrl6OAaDH5AQB07fLSS
+	 uPYIayj63KSAigGTwQ4sCKopfBe+nnxbLHpvI1200EI8dUkSa/tiNhrVXxWw/OX/xP+qm
+	 xOfFUeEEATNvB7bnMmmyMsMJMeJNOSnSKR8sE3dTbNF0nDNZ/PXrj+5/RQKD2rIZt3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433164;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YNYjPZcWqvPfs6u4dYXgM4C4ROwukMApclT5vDKAcU8=;
-	b=cMIX6256pU1FVLWQ/v0me6+2/vJqsQ+HZh2KSSBfjwgtAV/WVl8AbKL0qt2oD2U04vLW
-	 whWwL/a5mY8T0nQB5Ixnyx+HrzNlEUonGSO429T6G0yU0mqp7278NcDXPtf7EusIqTJC3
-	 D3hli1hFFGcEbb9yrTju/Yjzd+ZuyAoAena292f0to+qwn+2pDcXZ71CrG331wf+ZjuYy
-	 wG0PdXIr5Dqcd+V2hJNNcXA2E5jINsq+embdau6PCUS05A3Z7tsWUXDV57+oAOKeFzPDf
-	 0BKUcJyQHoz6oVn/QjFUzUkz9ND5Wr0bHcGRRC0rWuxM2Kbe0vbMI3Y0rIdJDdGNx3A==
+	bh=mTOhADs+AJXFQRtYxER/DCny6cDP2WSL0YTcsZDheBw=;
+	b=Qrf/DLRls5JdkI+nJdK5XyLhjqB1ToJuj9lvloK34jByJs51Ibd2YAJA/VZseP5LOyPz
+	 mWyT0zB6mQdaVAIT0N4RmmBJAhnJpNksefTjBa3MbfPDeeRF4ZPIZtvGbq6cRfbBF88aV
+	 tI1U85yWslh3Bjr9UreU5pb1edXDjxEWCW00D9JtdTDXkIX5ID9IT5xZyqj0DQOzzPKg3
+	 YaMmxhIdnu/pAQBJi1omkobAjyKhrmnvi/4fMt2RaHjDNnEg1fMLOOHKBbkqeooY6FEcJ
+	 puEEzjKVM8/lRcSu0Bom16MwFCGSUOLcxt0y6k9MsK82W+l87a1p4oWc7frMq1PteoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v3KwP9db;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xGVRpEbK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33120606A320;
-	Wed, 16 Dec 2026 14:59:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17084606A31D;
+	Wed, 16 Dec 2026 14:59:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v3KwP9db
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEC71F01566;
-	Wed, 16 Dec 2026 14:59:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xGVRpEbK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60D351F00936;
+	Wed, 16 Dec 2026 14:59:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433164;
-	bh=YNYjPZcWqvPfs6u4dYXgM4C4ROwukMApclT5vDKAcU8=;
+	s=korg; t=1797433166;
+	bh=mTOhADs+AJXFQRtYxER/DCny6cDP2WSL0YTcsZDheBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=v3KwP9dbB9wwic8nabpCuUB13OwUrnrM/SFX64zxOuobe8i0kPOvp4fBewRUZ6TFH
-	 HsUxduKnBstf0dJO0M8pgjBJmk6HddJD1pJ5JepW+j4Oteq/xA6yE3OYQoAQ8qHu2h
-	 0CACpOk2DltvpKo4uLGsQYRGDm/WkPgpnrGvMh28=
+	b=xGVRpEbKMzCN5sYUWCyHmvxbW9jXgAk711XNWtfbctERM93U5AlAb/W/XD14ya/L3
+	 BDiwcSTHIczHtN6imdUwS2b5X71oxNwMdOdGD178GFQK0UpLnN4oDQSvgL/23L6PrB
+	 WpVWeFtOu1s1ANA8dewcEfq+k1FPmkF8T6On1Hps=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alexander Egorenkov <egorenar@linux.ibm.com>,
-	Peter Oberparleiter <oberpar@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
+	Javier Martinez Canillas <javierm@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0106/1124] s390/sclp_ocf: Fix calculation GDS values length
-Date: Wed, 16 Dec 2026 15:37:27 +0100
-Message-ID: <20261216145345.277581177@linuxfoundation.org>
+Subject: [PATCH 7.3 0107/1124] drm/verisilicon: disable the output before enabling it
+Date: Wed, 16 Dec 2026 15:37:28 +0100
+Message-ID: <20261216145345.302016287@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,43 +68,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexander Egorenkov <egorenar@linux.ibm.com>
+From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
 
-[ Upstream commit 7c102427a00a2521b5a43bd4c9024de6d90b53c5 ]
+[ Upstream commit c0fb88e2e8ad086cffb4d1f85a8d31cb77ad66a3 ]
 
-Fix length calculation for HMC-network and CPC names in OCF event data
-by excluding the GDS subvector header size. This prevents a potential
-invalid read access beyond the available GDS name data.
+When either of the RUNNING bits are set, change to some timing
+parameters won't take effect.
 
-Signed-off-by: Alexander Egorenkov <egorenar@linux.ibm.com>
-Reviewed-by: Peter Oberparleiter <oberpar@linux.ibm.com>
-Fixes: 7eb9d5bec552 ("[S390] get CPC image name")
-Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+This will lead to failure of the first modeset done by the kernel, if
+the bootloader sets a different mode and keeps the display running
+before it.
+
+Flip these RUNNING bits off before setting it on to fix this problem.
+
+Fixes: dbf21777caa8 ("drm: verisilicon: add a driver for Verisilicon display controllers")
+Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Acked-by: Javier Martinez Canillas <javierm@redhat.com>
+Link: https://patch.msgid.link/20261118153448.375639-2-zhengxingda@iscas.ac.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/s390/char/sclp_ocf.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/verisilicon/vs_bridge.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/s390/char/sclp_ocf.c b/drivers/s390/char/sclp_ocf.c
-index 35f3a4a08b123..a71ba7a0188f7 100644
---- a/drivers/s390/char/sclp_ocf.c
-+++ b/drivers/s390/char/sclp_ocf.c
-@@ -66,13 +66,13 @@ static void sclp_ocf_handler(struct evbuf_header *evbuf)
- 	/* Copy network name and cpc name. */
- 	spin_lock(&sclp_ocf_lock);
- 	if (netid) {
--		size = min(OCF_LENGTH_HMC_NETWORK, (size_t) netid->length);
-+		size = min(OCF_LENGTH_HMC_NETWORK, (size_t)netid->length - sizeof(*netid));
- 		memcpy(hmc_network, netid + 1, size);
- 		EBCASC(hmc_network, size);
- 		hmc_network[size] = 0;
- 	}
- 	if (cpc) {
--		size = min(OCF_LENGTH_CPC_NAME, (size_t) cpc->length);
-+		size = min(OCF_LENGTH_CPC_NAME, (size_t)cpc->length - sizeof(*cpc));
- 		memset(cpc_name, 0, OCF_LENGTH_CPC_NAME);
- 		memcpy(cpc_name, cpc + 1, size);
- 	}
+diff --git a/drivers/gpu/drm/verisilicon/vs_bridge.c b/drivers/gpu/drm/verisilicon/vs_bridge.c
+index dc7c85b07fe32..a095b20e81c00 100644
+--- a/drivers/gpu/drm/verisilicon/vs_bridge.c
++++ b/drivers/gpu/drm/verisilicon/vs_bridge.c
+@@ -162,6 +162,14 @@ static void vs_bridge_enable_common(struct vs_crtc *crtc,
+ 			VSDC_DISP_PANEL_CONFIG_DE_EN |
+ 			VSDC_DISP_PANEL_CONFIG_DAT_EN |
+ 			VSDC_DISP_PANEL_CONFIG_CLK_EN);
++
++	/* Disable it first to prevent stale hardware state */
++	regmap_clear_bits(dc->regs, VSDC_DISP_PANEL_START,
++			  VSDC_DISP_PANEL_START_MULTI_DISP_SYNC |
++			  VSDC_DISP_PANEL_START_RUNNING(output));
++	regmap_clear_bits(dc->regs, VSDC_DISP_PANEL_CONFIG(output),
++			  VSDC_DISP_PANEL_CONFIG_RUNNING);
++
+ 	regmap_set_bits(dc->regs, VSDC_DISP_PANEL_CONFIG(output),
+ 			VSDC_DISP_PANEL_CONFIG_RUNNING);
+ 	regmap_clear_bits(dc->regs, VSDC_DISP_PANEL_START,
 -- 
 2.53.0
 
