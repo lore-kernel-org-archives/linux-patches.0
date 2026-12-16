@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438557;
-	b=jIMo3JE+0Mdo/szJ7EZmdwtSBMkMHLbS/OGVxublT22di+T8WG4TsZ5fCQVir0CGqhA6
-	 BDUieuVBBd2lbA3V6jP+m077xjlEzK3wqmDsZJL0Cuerk6Y5j+f6cwYiCg2WrIWzQIg42
-	 h9BTsnSUUTKUVYSM/6D9HtB4hCKe8lN86WinpGCaoNcFnj7uWLsWIW3xxvvUGlXVkDuqC
-	 EHbHiLgXjnINGZiFkgVWH5zxxzyvbVkwoPMMm3brgYTb8dYCGCDvvHVclVLEAZ348QQXf
-	 A32aBe2ksAbw4aivK31PN3hfVvorb5uM3hQZJ27CveddNlN5CPaNfFSR6kaaIzmgTDQ==
+	t=1797438560;
+	b=Q38+5PoPrtjZhMTLIAyG6xiuxuwWkYV+PDUkppuKOsCt7Hi0iqMHEY5NtD2KCi58R8HQ
+	 HLEAhtBxPGf9fN/fNKNnBZy4xPIvlI0uRgNzP+t0arbGRB1PW7KbAUNYaRJjHC9fzCemA
+	 ZxcJ17pufIAen8BueVJUQCGavlFbErMBGG7TAtcm+k2n0ylQ+OONFWbGZYWkY12v+dgqN
+	 tFjpt8fltqcsuYwBeW0Ipv82P2CtLkDRs6f5sCfdBDwU6aym7Aou5hTRSgAgFsIeIQYsW
+	 7/L1ZBP3FbtN4lu75emJoxEJxM/1tLI3Zdw3lmPt8Kb4C4EEQBy8WhU1XLHdM8NOCMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438560;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/t6cIj99kLxCYzeR6XaM+tRFlLGlvlzuhM0mvr64P0o=;
-	b=ZTnY7a6YmyA36Dm6SBj4tkF2ih1g93fGk+3I+aX0bsxHLvr/ZClqLzE/Acln/z7nDPCY
-	 2d1FKNNOfWg8PtQ7m4v8awh9sqpVnK6w25g74Coe4oV9yazVSidNnqvvyOGugAgsWyqqa
-	 87pFsHP173X07aTOiOe/CVbKcW/RijqTJKNzlRJ7TQk0Kb5Vds6KmWB/CNWtqMOGttW/3
-	 tpTJnS1vel6YRGuoM8989gvE54EcYXJzUBNnqzTtom6opJo0+2T8gelY9c3Tsf0uESl0j
-	 Cs7bq2LtIbylDh24WbUOrH31oYZzRQ67jimozhEZJ82HFPsZkdS5Am586T/ZvEwomWQ==
+	bh=Hi2hf5nXPrFXUv4PFE7nJ9aJZC7HWUGErZC98kzYHJY=;
+	b=ZDyy+dzNUw90+6RLkn6h63Zrwbov5dvnTu9F1ma+8JnecuddDIYcVuUOM4kvALiTywVz
+	 sIK9Uf0MdBUPUbVt8eCxzGfkG6tFynnQX8AYkvuRVLfffh8zK2DsoUB8r6ZKbnCjHzJL0
+	 uz9posEWMiIMMrFgEzkOVfonuqrAbPZ205IuXKlSxCS0TOvq3emF40y1uwTh+wpf6+hrm
+	 UhcAAHmBcV+c9nNSQn3z1BVk7c9Vrlf8PkXh58yT+u9qtRPTbUfZW6GC5Ia5+MmZuQLYb
+	 eg2R/y28cjt52+04YUfqy/QlGjtSHIxCWQVWPcaLDWME0W44VNJpZZ15XtPhKaAYUSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kRAo8sPy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LavC0+Qs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEC1606A31D;
-	Wed, 16 Dec 2026 16:29:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A84C606A320;
+	Wed, 16 Dec 2026 16:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kRAo8sPy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E7C51F00936;
-	Wed, 16 Dec 2026 16:29:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LavC0+Qs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC21B1F00936;
+	Wed, 16 Dec 2026 16:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438557;
-	bh=/t6cIj99kLxCYzeR6XaM+tRFlLGlvlzuhM0mvr64P0o=;
+	s=korg; t=1797438560;
+	bh=Hi2hf5nXPrFXUv4PFE7nJ9aJZC7HWUGErZC98kzYHJY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kRAo8sPyzgcjjdvIbxUJV1Z393UPJjG7zQ7sv/6YoxkhzwVRtuMCuVT2znfulLOuP
-	 klXtSx+X+saYmjNTlOVAPhGb9N39zaNR2hZ8XwZcEv77txboBZSo/dq7rcVredN23W
-	 8zGmPOWh6UWoLPDAKqF4gl6m2sfexZlQUH/sKoBo=
+	b=LavC0+QsIZkYWGs6x1bHNY70kFMwaig+37kX4+fxA0xb1pDhVxo4QW+F3Ibt5ZbFF
+	 +D8NUFvNxla/9MNzQ6yuraGWutmky9f6AAQECtrKrcb1UAn22DStroX63k9NaQ+zwK
+	 KD04iwJGCOHUZirkHVyqtEqlEq74UnY2wJ8chgKc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qiliang Yuan <odys.yuan@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	guolingxing <guolingxing@tju.edu.cn>,
 	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.18 384/986] jbd2: fix shrinker scan budget accounting in jbd2_journal_shrink_scan()
-Date: Wed, 16 Dec 2026 15:44:03 +0100
-Message-ID: <20261216145338.404224923@linuxfoundation.org>
+Subject: [PATCH 6.18 385/986] jbd2: check return value of blkdev_issue_flush() when committing
+Date: Wed, 16 Dec 2026 15:44:04 +0100
+Message-ID: <20261216145338.426610041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,83 +67,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qiliang Yuan <odys.yuan@gmail.com>
+From: guolingxing <guolingxing@tju.edu.cn>
 
-commit 0bc15784860ec2c61ec7abd1ccba6e931ba830b6 upstream.
+commit b8e62a68c59fc6171c51e919beff5dff6e473f4e upstream.
 
-do_shrink_slab() reads count_objects() once per invocation to derive
-a one-shot scan budget, then calls scan_objects() repeatedly until
-that budget is exhausted or scan_objects() returns SHRINK_STOP.
-include/linux/shrinker.h documents that scan_objects() "should track
-its actual progress" in sc->nr_scanned, so do_shrink_slab() can tell
-when there is nothing left to examine and stop early.
+For journals on a separate device, jbd2_commit_transaction() must
+flush the file system device before submitting the commit record,
+otherwise the transaction may get committed while the ordered data
+are still in the device cache.  However the return value of
+blkdev_issue_flush() is ignored so if the flush fails, the commit
+record is still submitted and fsync() reports success although the
+ordered data may have never reached the disk.  After a crash the
+journal recovery will consider such transactions committed and data
+written by fsync() may be lost.
 
-jbd2_journal_shrink_scan() never updates sc->nr_scanned, so it
-defaults to the full sc->nr_to_scan on every call. do_shrink_slab()
-therefore always believes a full batch was examined, regardless of
-what jbd2_journal_shrink_checkpoint_list() actually did, and keeps
-calling scan_objects() until the budget derived from the (possibly
-stale) percpu checkpoint count is drained, even after the checkpoint
-list has already been fully drained.
+Abort the journal when the flush fails.  The commit record is then
+not submitted anymore since journal_submit_commit_record() checks
+for an aborted journal.
 
-jbd2_journal_shrink_checkpoint_list() already tracks examined
-buffers accurately: it decrements its nr_to_scan in/out parameter
-for every journal_head walked, whether or not it gets freed. Derive
-sc->nr_scanned from the difference, and return SHRINK_STOP once it
-comes back zero, since that only happens when the checkpoint list
-had nothing left to walk. Key this off sc->nr_scanned rather than
-nr_shrunk: a batch can find every buffer in its transactions busy
-and free none, while later transactions may still hold buffers
-whose writeback has completed; sc->nr_scanned reflects that real
-work either way.
-
-Tested by creating 20000 small files, running sync, and letting
-checkpointing settle for a few seconds (with systemd-journald and
-cron stopped, since their own writes to the same filesystem keep
-re-populating the checkpoint list and mask the effect being
-measured), then triggering "echo 2 > /proc/sys/vm/drop_caches" while
-tracing jbd2_shrink_scan_enter/exit:
-
-                      total scan_objects()   calls with
-                      calls                  nr_scanned == 0
-  before this patch   22                     10 (45%)
-  after this patch     8                      1 (12%)
-
-Fixes: 4ba3fcdde7e3 ("jbd2,ext4: add a shrinker to release checkpointed buffers")
+Fixes: cc3e1bea5d87 ("ext4, jbd2: Add barriers for file systems with exernal journals")
 Cc: stable@vger.kernel.org
-Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261001-fix-jbd2-shrink-scan-nr-scanned-v5-1-5348b51efce2@gmail.com
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Link: https://patch.msgid.link/20261013014028.1152277-3-guolingxing@tju.edu.cn
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/jbd2/journal.c |   12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ fs/jbd2/commit.c |    8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -1276,10 +1276,22 @@ static unsigned long jbd2_journal_shrink
- 	trace_jbd2_shrink_scan_enter(journal, sc->nr_to_scan, count);
- 
- 	nr_shrunk = jbd2_journal_shrink_checkpoint_list(journal, &nr_to_scan);
-+	sc->nr_scanned = sc->nr_to_scan - nr_to_scan;
- 
- 	count = percpu_counter_read_positive(&journal->j_checkpoint_jh_count);
- 	trace_jbd2_shrink_scan_exit(journal, nr_to_scan, nr_shrunk, count);
- 
-+	/*
-+	 * Key SHRINK_STOP off sc->nr_scanned (buffers actually examined),
-+	 * not nr_shrunk (buffers actually freed): a batch can find every
-+	 * buffer in its transactions busy and free none, while later
-+	 * transactions may still hold buffers whose writeback has
-+	 * completed. sc->nr_scanned only comes back 0 when the checkpoint
-+	 * list had nothing left to walk.
-+	 */
-+	if (sc->nr_scanned == 0)
-+		return SHRINK_STOP;
+--- a/fs/jbd2/commit.c
++++ b/fs/jbd2/commit.c
+@@ -774,8 +774,12 @@ start_journal_io:
+ 	 */
+ 	if ((commit_transaction->t_need_data_flush || update_tail) &&
+ 	    (journal->j_fs_dev != journal->j_dev) &&
+-	    (journal->j_flags & JBD2_BARRIER))
+-		blkdev_issue_flush(journal->j_fs_dev);
++	    (journal->j_flags & JBD2_BARRIER)) {
++		err = blkdev_issue_flush(journal->j_fs_dev);
 +
- 	return nr_shrunk;
- }
++		if (err)
++			jbd2_journal_abort(journal, err);
++	}
  
+ 	/* Done it all: now write the commit record asynchronously. */
+ 	if (jbd2_has_feature_async_commit(journal)) {
 
 
