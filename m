@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440201;
-	b=fS9KyQAVbWpq3P5S3HjLPa/c1XQvhjbieJAxl97qsqGPVz0duyYNwlELNsBQGuFDUcCS
-	 7aTQRyC0Gpw0mmvvzNXhBMn8zfBPIgBG7S2epHnUSasTTZSyP03q999iOI5v2Rm3M6F6u
-	 LBRj+ZiTvdQc2ip9mQFc5djiKRt3Cl9wfyI/d20iBIgZydkJAqbTDJo2icL6v/FWwLjMb
-	 ivtRSeGcP7PZlQmHRS4pkcAJPnrLIBgN9UvKBWIcAGNIbK5Hmmnrr+vUbtdkzGcLMdhpp
-	 G8i4Pfl3+07V8EsqShhY48zb2qlvywsNPJXh65Yj0GnxLW1eJTax5R60zAO9cF9bMjQ==
+	t=1797440204;
+	b=TaJGQEernNJxJ+qCJAROnr/dkJw9dvDfyEtZFZXm5jZrbuox6J77EokwM08LVPdxAYBN
+	 KdFE7KxXOh6kxt9+rocD/9xGRqunAxVnrSepoq52OY/0pxLN0X68ydZTt64pk7nZITCKu
+	 18zplt+0sRmru2IHyISDVEG01NPEF5Cms2gT89NaNc0fOeztyAVZZIXOvgX62dZ01u5/2
+	 8pfD6kIa7yN0HyfazpOTvYvW4bH7Zes6iUWt+VOWg3P3ZPOC4206XspZ3uoBJ3qAbrEXy
+	 eM3GBo3OWVmBwQxfLKkvRvApvADhJiXz/oDEQAfgA6XPmU4diTn+AKUz5g81rfJdyCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440204;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8hUxEu6BlTvCG/RA1nzoH9m2wLaS1Ttfa/xXsJXI4ew=;
-	b=pKtGDYwILLDDHfkWCm76sqlfRXMptC5oenw1vhcIhsrNvNtg/u2cKRueBuNL3sYj6bmm
-	 5tcgBFcVnt1EoWfJf4GPJ3oPGetba+VXbT5d4apfMN27thRnPcvy9xBrG2s3IzIlF6f4/
-	 /OFFyg/oKa2VjBUvZ3KqM34gSd/joxrOpKkL5qWqOcMQNgyvfQCaR8Y2LypWcisPo4Qct
-	 750Hb3Og55sAURB6cFKW8M+7O1ay2iHglzDsHffgvf6eaL1cqVtESu046H/LJ8EyZRQMS
-	 gAbaoLBLCRd2H5V79LcMH5Dc7xgBQS+bBIn+YjPmaNCIyw626UL1S+hefFWEFeoRtfQ==
+	bh=8517mxT+wuHiHBMnBymC1Xb15Wr9ANnjoWATryisBBM=;
+	b=4egvh4wXXYdK0elIG/HVXFVx1jx7+EDH81Fi0prUrMSZymeiwfvhAl2n6Tsn3itQgtwD
+	 vWqPj7hpR5AU2dIVQPJMBltH5GNFNIlF1wuUa7etUJ8ZPkdcBJJPLIb21HnbJtqSKLnz9
+	 PBzgVb9NtHQA1OOj4JqkI25+nqC2kbtqSHI1I/mta1Ew55NqKliBgjB+GxL+dl/DKhfKU
+	 L4lMOoaIciMlouMm94nl8ampScqyRk2ak0ccEzuME2v22oygzIFBl7D97+sB2fsEA+Ul+
+	 SmvtoXGzi+NwGgsM8R0DmSrB8yeBPW8XCE0X6FkJUmcYZMA8ungnPB4+ZUVFzmfEkSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+xydlSY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1QSaJkH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 904CC606A688;
-	Wed, 16 Dec 2026 16:56:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBA8606A322;
+	Wed, 16 Dec 2026 16:56:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=A+xydlSY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EB371F0156A;
-	Wed, 16 Dec 2026 16:56:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F1QSaJkH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 627111F01566;
+	Wed, 16 Dec 2026 16:56:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440201;
-	bh=8hUxEu6BlTvCG/RA1nzoH9m2wLaS1Ttfa/xXsJXI4ew=;
+	s=korg; t=1797440203;
+	bh=8517mxT+wuHiHBMnBymC1Xb15Wr9ANnjoWATryisBBM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=A+xydlSYQCy3HhjpJpHW/11PyGnd7u1uYYbCsIde1MjJ/nL++xd5X50SYDGzJpDHB
-	 ujV8O6jg5QWq488tKUlkVXQqvPFoFFRoq9NFLu2N3IsahCyksHEy/51lhEhi01Ep++
-	 luM5fi8pimASgX1vr9SmWU1lPWoyzmirt1Um08xc=
+	b=F1QSaJkHoGjd6uUNUbL5Zb4TPUWFpQPCg8YFKyDuuSTpntU1pnlFjBF5GSM+km4vr
+	 0OhbzCuZpY6FOkft1yJS7hyKG4O9wd1XMxVEuWM2TQDwNn2LdWsu2Dl5T10/Jg8wil
+	 /pDHZb6LLb5buyOGdsbCG/zud8MPvCO7cyFYPAYM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
+	Dominik Maier <dmnk@google.com>,
+	Amir Goldstein <amir73il@gmail.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
 	Miklos Szeredi <mszeredi@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 969/986] fuse: fix readdir cache size overflow on 32-bit
-Date: Wed, 16 Dec 2026 15:53:48 +0100
-Message-ID: <20261216145352.221064278@linuxfoundation.org>
+Subject: [PATCH 6.18 970/986] fuse: refuse kernel-internal files as passthrough backing files
+Date: Wed, 16 Dec 2026 15:53:49 +0100
+Message-ID: <20261216145352.244493799@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,80 +70,56 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Miklos Szeredi <mszeredi@redhat.com>
+From: Amir Goldstein <amir73il@gmail.com>
 
-[ Upstream commit 0c3202996b79d2c9fa55e95cc821cee1b37df3df ]
+[ Upstream commit 22767ac8b0a55a17e2fa50ea463c2b14e78872d1 ]
 
-fuse_add_dirent_to_cache() computed the new size of the readdir cache as
+The fuse server can register a regular file on a filesystem that only the
+kernel mounts, such as a memfd, as a backing file. Such files were never
+meant to be passthrough backing files, and some come with semantics of
+their own, such as memfd seals, which passthrough does not respect.
 
-	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
+Refuse files on filesystems mounted with SB_KERNMOUNT, as is done for
+files on pseudo filesystems.
 
-where index is a pgoff_t.  On 32-bit architectures the shift is
-evaluated in 32-bit arithmetic, so it wraps once the cache grows beyond
-4GiB (page index 1048576), and the truncated result is then stored into
-the 64-bit fi->rdc.size.
+A fuse server that wants to keep the data of its backing files in memory
+can create them with O_TMPFILE on a tmpfs that it mounts. Such files
+cannot be sealed.
 
-Instead of fixing up the shift, keep the position of the new entry in a
-loff_t from the start and derive the page index from that.  The same
-value is used both for the offset within the folio and for the new cache
-size, so no 32-bit intermediate remains.
-
-Fixes: 69e34551152a ("fuse: allow caching readdir")
+Reported-by: Dominik Maier <dmnk@google.com>
+Closes: https://lore.kernel.org/linux-fsdevel/20261203020416.3569911-1-dmnk@google.com/
+Fixes: 44350256ab94 ("fuse: implement ioctls to manage backing files")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-4b4222e6-7496-43b6-a0cd-fbd47bdeddb0
+Signed-off-by: Amir Goldstein <amir73il@gmail.com>
+Tested-by: Dominik Maier <dmnk@google.com>
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+[ sashal: moved the check from fuse_backing_open_file() to fuse_backing_open() using backing_sb and the out_fput error path ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/fuse/readdir.c |   12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ fs/fuse/backing.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -37,7 +37,7 @@ static void fuse_add_dirent_to_cache(str
- 	size_t reclen = FUSE_DIRENT_SIZE(dirent);
- 	pgoff_t index;
- 	struct folio *folio;
--	loff_t size;
-+	loff_t size, cache_pos;
- 	u64 version;
- 	unsigned int offset;
- 	size_t folio_offset;
-@@ -58,12 +58,14 @@ static void fuse_add_dirent_to_cache(str
- 	version = fi->rdc.version;
- 	size = fi->rdc.size;
- 	offset = offset_in_page(size);
--	index = size >> PAGE_SHIFT;
- 	/* Dirent doesn't fit in current page?  Jump to next page. */
- 	if (offset + reclen > PAGE_SIZE) {
--		index++;
-+		cache_pos = PAGE_ALIGN(size);
- 		offset = 0;
-+	} else {
-+		cache_pos = size;
- 	}
-+	index = cache_pos >> PAGE_SHIFT;
- 	spin_unlock(&fi->rdc.lock);
+--- a/fs/fuse/backing.c
++++ b/fs/fuse/backing.c
+@@ -102,12 +102,16 @@ int fuse_backing_open(struct fuse_conn *
+ 	if (!file)
+ 		goto out;
  
- 	if (offset)
-@@ -79,7 +81,7 @@ static void fuse_add_dirent_to_cache(str
- 	    WARN_ON(fi->rdc.pos != pos))
- 		goto unlock;
++	backing_sb = file_inode(file)->i_sb;
++	res = -EINVAL;
++	if (backing_sb->s_flags & SB_KERNMOUNT)
++		goto out_fput;
++
+ 	/* read/write/splice/mmap passthrough only relevant for regular files */
+ 	res = d_is_dir(file->f_path.dentry) ? -EISDIR : -EINVAL;
+ 	if (!d_is_reg(file->f_path.dentry))
+ 		goto out_fput;
  
--	folio_offset = offset_in_folio(folio, (index << PAGE_SHIFT) + offset);
-+	folio_offset = offset_in_folio(folio, cache_pos);
- 	if (!offset) {
- 		folio_fill_tail(folio, folio_offset, (const char *)dirent,
- 				reclen);
-@@ -88,7 +90,7 @@ static void fuse_add_dirent_to_cache(str
- 		memcpy_to_folio(folio, folio_offset, (const char *)dirent,
- 				reclen);
- 	}
--	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
-+	fi->rdc.size = cache_pos + reclen;
- 	fi->rdc.pos = dirent->off;
- unlock:
- 	spin_unlock(&fi->rdc.lock);
+-	backing_sb = file_inode(file)->i_sb;
+ 	res = -ELOOP;
+ 	if (backing_sb->s_stack_depth >= fc->max_stack_depth)
+ 		goto out_fput;
 
 
