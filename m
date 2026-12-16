@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442699;
-	b=pRk9pnEXTp0g8Zt7MrAkpT2KdXdRL97OuNdPELPO6FUMDYVaYVMk4ude2rAvvgwNw5S7
-	 Xwra/6EGH1Ek2nD2CbJE1QXwLAAqjl5UP8ahJBGXcltRbneZx45U7I6/dH0hn+/XU0N5Q
-	 rzsSGa06kzfZx4wC2MGRN8C8u4tjylW0juGocuUqKGwyJakUyxg+uoVrS20iZVR2RTHU1
-	 Jzr6hSglaa5Tgph/RkAaGFzap5mxhL8nfm2/OC91PsTsZCrt7DF3MdD3prGMNLPaVjdXa
-	 4f5KxGA/C92egXVSwMK+jAA5CyZn+69sM4Dtq+yXszHStzYepawOquNCRxe0OJszXpg==
+	t=1797442702;
+	b=09pweyf0cvalRraYTX4kLIF0fdwPkGpGG/W3uIQkOU/2OzIldhH9FaAVpTmGzpZ861+v
+	 UMRp5hrvQQ3SkDu6jashBHLUUxQGYYN1HftHRSXpYL+XQ/qZaCgSFZ8zc9NnizyO7WrNN
+	 tz65FlaX44gaVA6Xmm90sAG3FZJ+OBe8DbXPQ59yeXFITRCCqWZFeBikNR2e3pW1b5IJy
+	 gxC4YNFzAO4zkcY2iqn7Od1HHIyvjxE1XoQcDY++TtWqNMexdPKQx8IFK/qzYR32ZyTXT
+	 e5WwUJCbZtUJNaKOxm+rmhjdV1KN/RnG3ajkWR9uCfZjpeK9AZgixHVJ6/AywcsaVtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442702;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=68/nfO9RkiGovjNfMN+eYMt/ccGZOa3zW+uqft5/e8M=;
-	b=B7kzUZKF5Ed21f1yx/vg426C3024BmIX7Hekn9eZtRpfKVaRdW/fixQKx+v6e1o2vvFd
-	 WylokXhpSHm2U5o/+uAikgY395UMjmm/IONJsolL626iZmb64pddYDEpBX/16v2MFkPvP
-	 NEwNXX7TEpQw1sx4HLGEyS63ms8quRPktPorbpJH+hdw263sJKXnNRvcEVw+ucaoGc5gS
-	 IHX41rryFvOtHVu2cw/HnOYIbu9LWgrSjCjscd1V2kU+ZQcriYksAbcqn7l7R4XLC6Bbi
-	 W0Y8KKIxdugjD2gwI5nRkSn22QLZftD2f2il/W0IgQfcz7d0IuCOiQ1xAChEAmBn7Yw==
+	bh=2UErjgGNCAiDZ7VAGfee58vPgUDmM8VrJqMh/ZTMkJk=;
+	b=f83LtZW0pA6smV84umMMmKLWYkuYIb6zRpd4Mae52yBmJVumDzzgWjj8ug++UvLRla4+
+	 8aqaws5ivWW26bfo5tjimmZZqkDaSyh+UVgaW55feNE0x+DpvPNgXcSXMKvQ/ZA20cLcE
+	 liEiu5d9c9oIPbFBzwqQrvweWnZxW6cpZwdWtAMG+MY67zklCBtz+Nydr1oYhr26AVR00
+	 SIaBuZmCvLbnuRSWKnQpLuZAmuQjh6OgrS0Gi7+jFVMvB14UjBq4+Cauy5dj7J6RxL6oE
+	 1zM4QRZLQB5UTfCdShSRywtmxv3QieRSZpSNpwBIIpLo3tfos42XMQmSTgGVvRrDNng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ScdYevio;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSeZnLHG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FC6606A31D;
-	Wed, 16 Dec 2026 17:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BED1606A320;
+	Wed, 16 Dec 2026 17:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ScdYevio
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 718021F00936;
-	Wed, 16 Dec 2026 17:38:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iSeZnLHG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 359021F00936;
+	Wed, 16 Dec 2026 17:38:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442699;
-	bh=68/nfO9RkiGovjNfMN+eYMt/ccGZOa3zW+uqft5/e8M=;
+	s=korg; t=1797442701;
+	bh=2UErjgGNCAiDZ7VAGfee58vPgUDmM8VrJqMh/ZTMkJk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ScdYeviohQE7/RuZ0qIF/+OCGAnNYfjdjCTPFHvNw+8HXW9k0oqg9U8rPHkycStUK
-	 ql6Ao9iVhGAFq60XGu9ZfmoA0ze7TUm4mtCAb1KYjJOGOBFp3xhWP2pNIQtMpANPrc
-	 OXq3B06d4htOzN8kxvKyvf3A4gDmEKnIgRLjDlpE=
+	b=iSeZnLHG1RDPVPbyU1M6nwRkcgwL/mxy1/08lwZx3u997T/wLjZAq6PnB3JuzQGwE
+	 bVZoifsEsrhSvrVMsGFFjYs9cEVyJnqKQIgIfL9TXNjOrajX32JuocuuvYP4NuUt69
+	 JMC9xvlrtMvnE7i6djtYeRhdW7mjaNZE+MbWK2bY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Rob Herring <robh@kernel.org>,
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 130/631] gpio: Use device_get_match_data()
-Date: Wed, 16 Dec 2026 15:45:06 +0100
-Message-ID: <20261216145257.594636860@linuxfoundation.org>
+Subject: [PATCH 6.6 131/631] gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+Date: Wed, 16 Dec 2026 15:45:07 +0100
+Message-ID: <20261216145257.622953235@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,122 +69,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Rob Herring <robh@kernel.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 03a975cbcfcd0b3da32a0d55da7d20e7bfdd1827 ]
+[ Upstream commit 8b666b6a7c6e70e22665ab082c5f7b1a15680def ]
 
-Use preferred device_get_match_data() instead of of_match_device() to
-get the driver match data. With this, adjust the includes to explicitly
-include the correct headers.
+Commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in
+mvebu_gpio_level_irq_mask()") made the driver's MMIO regmaps use raw
+spinlocks, because the irq_chip mask/unmask callbacks write the mask
+registers while holding the generic chip's raw gc->lock.  That only
+covers the regmaps the driver creates itself.  On Armada 7K/8K
+("marvell,armada-8k-gpio") the GPIO block sits inside a system
+controller and the driver uses the parent's syscon regmap, which syscon
+creates with an ordinary spinlock.  On PREEMPT_RT that lock sleeps, so
+masking or unmasking a GPIO interrupt there still sleeps in atomic
+context.
 
-Signed-off-by: Rob Herring <robh@kernel.org>
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-Stable-dep-of: 8b666b6a7c6e ("gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too")
+The syscon regmap's lock cannot be changed from here, and nothing else
+accesses the GPIO bank's registers at its offset, so the shared lock is
+not protecting anything this driver needs.  Map the parent's register
+range again and create a regmap of our own with the raw-locked
+mvebu_gpio_regmap_config, as the non-syscon path already does.  The
+mapping is not requested, as syscon does not request it either.
+
+Fixes: b6730b20837e ("gpio: mvebu: Add support for the Armada 7K/8K SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261206092341.951083-2-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpio-davinci.c |  9 +++------
- drivers/gpio/gpio-mmio.c    |  4 ++--
- drivers/gpio/gpio-mvebu.c   | 10 +++-------
- 3 files changed, 8 insertions(+), 15 deletions(-)
+ drivers/gpio/gpio-mvebu.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpio-davinci.c b/drivers/gpio/gpio-davinci.c
-index c7179bcf94b49..d640506f3d943 100644
---- a/drivers/gpio/gpio-davinci.c
-+++ b/drivers/gpio/gpio-davinci.c
-@@ -16,10 +16,10 @@
- #include <linux/irqdomain.h>
- #include <linux/module.h>
- #include <linux/of.h>
--#include <linux/of_device.h>
- #include <linux/pinctrl/consumer.h>
- #include <linux/platform_device.h>
- #include <linux/platform_data/gpio-davinci.h>
-+#include <linux/property.h>
- #include <linux/irqchip/chained_irq.h>
- #include <linux/spinlock.h>
- #include <linux/pm_runtime.h>
-@@ -491,7 +491,6 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
- 	struct davinci_gpio_platform_data *pdata = dev->platform_data;
- 	struct davinci_gpio_regs __iomem *g;
- 	struct irq_domain	*irq_domain = NULL;
--	const struct of_device_id *match;
- 	struct irq_chip *irq_chip;
- 	struct davinci_gpio_irq_data *irqdata;
- 	gpio_get_irq_chip_cb_t gpio_get_irq_chip;
-@@ -500,10 +499,8 @@ static int davinci_gpio_irq_setup(struct platform_device *pdev)
- 	 * Use davinci_gpio_get_irq_chip by default to handle non DT cases
- 	 */
- 	gpio_get_irq_chip = davinci_gpio_get_irq_chip;
--	match = of_match_device(of_match_ptr(davinci_gpio_ids),
--				dev);
--	if (match)
--		gpio_get_irq_chip = (gpio_get_irq_chip_cb_t)match->data;
-+	if (dev->of_node)
-+		gpio_get_irq_chip = (gpio_get_irq_chip_cb_t)device_get_match_data(dev);
- 
- 	ngpio = pdata->ngpio;
- 
-diff --git a/drivers/gpio/gpio-mmio.c b/drivers/gpio/gpio-mmio.c
-index c9f9f4e36c89b..78bf8b36d5a8b 100644
---- a/drivers/gpio/gpio-mmio.c
-+++ b/drivers/gpio/gpio-mmio.c
-@@ -56,9 +56,9 @@ o        `                     ~~~~\___/~~~~    ` controller in FPGA is ,.`
- #include <linux/slab.h>
- #include <linux/bitops.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/mod_devicetable.h>
- #include <linux/of.h>
--#include <linux/of_device.h>
- 
- #include "gpiolib.h"
- 
-@@ -700,7 +700,7 @@ static struct bgpio_pdata *bgpio_parse_dt(struct platform_device *pdev,
- {
- 	struct bgpio_pdata *pdata;
- 
--	if (!of_match_device(bgpio_of_match, &pdev->dev))
-+	if (!pdev->dev.of_node)
- 		return NULL;
- 
- 	pdata = devm_kzalloc(&pdev->dev, sizeof(struct bgpio_pdata),
 diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
-index 69a6ad06fe84c..54f3225e7de57 100644
+index 54f3225e7de57..01a84a748c039 100644
 --- a/drivers/gpio/gpio-mvebu.c
 +++ b/drivers/gpio/gpio-mvebu.c
-@@ -42,9 +42,10 @@
+@@ -41,8 +41,8 @@
+ #include <linux/irq.h>
  #include <linux/irqchip/chained_irq.h>
  #include <linux/irqdomain.h>
- #include <linux/mfd/syscon.h>
--#include <linux/of_device.h>
-+#include <linux/of.h>
+-#include <linux/mfd/syscon.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
  #include <linux/pinctrl/consumer.h>
  #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/pwm.h>
- #include <linux/regmap.h>
- #include <linux/slab.h>
-@@ -1161,7 +1162,6 @@ static void mvebu_gpio_remove_irq_domain(void *data)
- static int mvebu_gpio_probe(struct platform_device *pdev)
+ #include <linux/property.h>
+@@ -1141,7 +1141,29 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
+ static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
+ 				   struct mvebu_gpio_chip *mvchip)
  {
- 	struct mvebu_gpio_chip *mvchip;
--	const struct of_device_id *match;
- 	struct device_node *np = pdev->dev.of_node;
- 	struct irq_chip_generic *gc;
- 	struct irq_chip_type *ct;
-@@ -1171,11 +1171,7 @@ static int mvebu_gpio_probe(struct platform_device *pdev)
- 	int i, cpu, id;
- 	int err;
+-	mvchip->regs = syscon_node_to_regmap(pdev->dev.parent->of_node);
++	struct device_node *np = pdev->dev.parent->of_node;
++	void __iomem *base;
++	struct resource res;
++	int ret;
++
++	/*
++	 * The GPIO registers live inside the parent system controller, but
++	 * don't use its syscon regmap: that one is created with a normal
++	 * spinlock, which sleeps on PREEMPT_RT, and the irq_chip callbacks
++	 * write the mask registers under the raw gc->lock. This driver is
++	 * the only user of the registers at its offset, so map the parent's
++	 * range again and access it through a raw-locked regmap of our own.
++	 */
++	ret = of_address_to_resource(np, 0, &res);
++	if (ret)
++		return ret;
++
++	base = devm_ioremap(&pdev->dev, res.start, resource_size(&res));
++	if (!base)
++		return -ENOMEM;
++
++	mvchip->regs = devm_regmap_init_mmio(&pdev->dev, base,
++					     &mvebu_gpio_regmap_config);
+ 	if (IS_ERR(mvchip->regs))
+ 		return PTR_ERR(mvchip->regs);
  
--	match = of_match_device(mvebu_gpio_of_match, &pdev->dev);
--	if (match)
--		soc_variant = (unsigned long) match->data;
--	else
--		soc_variant = MVEBU_GPIO_SOC_VARIANT_ORION;
-+	soc_variant = (unsigned long)device_get_match_data(&pdev->dev);
- 
- 	/* Some gpio controllers do not provide irq support */
- 	err = platform_irq_count(pdev);
 -- 
 2.53.0
 
