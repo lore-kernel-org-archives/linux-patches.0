@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439034;
-	b=0UUjP0LkgcqLcbPy2bQ5zTPQcyMFrzq3wj+epEb2mWHDfH26VQalRq7u8jLcIozdmA5s
-	 xSJ2PXKeipwEd+PAItmc4lDZqFDMZoQ7aGAdTV5n+LRq/8go0yA/K+H1yeJfExKRxrgWz
-	 8W/f2lfmWyhNN/ge6ejT7T99+Gx6AkSRtXbovEq0aEtle7XUCkXOj+PsBU5VUnqMhwVsJ
-	 VK6Ue8ihA9l0HaKd5twdBRhiQ4YVH7eGydj/adyPiz9MrWY2sSPdT3vUgkuXMgft9j/Dr
-	 n+nU0CdMA7qx53L69r8kzr4yH1iWIOvH0KZk1Zc2D/KCtksTaCBuC5vY57y6qLksa6w==
+	t=1797439037;
+	b=r11bKGh0nmHxL20+5y2F5f43PtWSV1ac0J8YR2Y79qPt9NMAzWQh5SUxYVAeaoFc6NvR
+	 yZCV3Vu/R3+sBnZTUWKp31GI79wI8bUIXEgIVicCbMLk58tMzXWbXIUrHHw1jkvbOqnRr
+	 5UaINiTPD2LlgNI5r8JA/OeaxPMdKIR4/YJhK63ohypzZ6ccBD4qhsAPGE1Y9xoTWkTz6
+	 nOe4JdTGyC5rgj2MzeLMqHX1EBuzHd97hTASFCRpL7eIy12CP4+UAyXGD/wCOXKpeHBQz
+	 zCSTep+UmpyhInyA3rsHsHSf8ifHLkOROWr/eaNlm6oFCIbobSTQH7v09Vo4e3gWlOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=dDAlIXF+sOw4YTWgAWGgcAtYWeuTyOByIrjsrLIgR5I=;
-	b=gUYpO0aUuxJOiMxsGcwtFL6yVo1bq3kUeG1QIJnPveXmtme53G31EW60YmFwGQpQEG/8
-	 7cpFwonImvB8QgmbiduP8EAJhZjWDqTp0sDT2x9yWHYliAXIRVTHPCAUfZEY0xEXgdw+q
-	 TZ6jDZ0lTCtXd5w9Mc2KnP/1ISKQFp8YLkCJLGSGyPMzzJ9iCkXJwFORIzg1r59JyPFjH
-	 0j2JhYDCtEjigfLFr4N1OJdaFTGn3vfhEhnELoMBapg81+FoEn42RrkZIscYinf23vetB
-	 6pvxThqSDt0oMhxSSykawqgZ7liRZzqBoaHLoUl+xYda1d+w+SXZrMvNVw9fs3n7zKA==
+	bh=1pN9CHLwyEq1sPeGr/KZaiJm+HQvAw/GuQogZX6++WA=;
+	b=lrwL6gxTjlT/1F/9qsIWpLfvbGubtVyruTtIXTppNMBQm/Ws1tLrDtt7Wv27hMKJSqPR
+	 +fDXRdA1cINEdr9ttDWmOz89BYIeKgkmUONe2NtHoaDJLOqpbQyjoY3Zl2cy5cH/DsY03
+	 NQyVMUZwx8WiMQVAQQ5igvE9jiJ1+fmwJa3AFsxU4hsl+BOhtlC54wmbem+rI4KcCWWH0
+	 XNPXSNufXnKMkvvsGcbPrRhmMRa8WaeTTSdnMIvk2ELkdmOMm2vuFV+0H6Aq8gEp/G6eh
+	 6X3LH+CrR2KUzDeHTmqUbbfJT54FgJSrvacCcYrEJRZjKybo52sdYSlW1O5Jd7R+IAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="knPc/r1+";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lRO7/2ig";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D3F606A322;
-	Wed, 16 Dec 2026 16:37:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E426606A31D;
+	Wed, 16 Dec 2026 16:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knPc/r1+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CECF1F01565;
-	Wed, 16 Dec 2026 16:37:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lRO7/2ig
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6677D1F01562;
+	Wed, 16 Dec 2026 16:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439034;
-	bh=dDAlIXF+sOw4YTWgAWGgcAtYWeuTyOByIrjsrLIgR5I=;
+	s=korg; t=1797439037;
+	bh=1pN9CHLwyEq1sPeGr/KZaiJm+HQvAw/GuQogZX6++WA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knPc/r1+pKWbw87RDAlz+bOdDCDuMrbSUx13IswUHanzS/px0+YnlQFiVnyu0CYIG
-	 CPELdVYippKzl/XhziubTCJ0Sviirt8l7ymHSijkCrpMwTe2KPeXkdrUS6oGxF7O+A
-	 5ODVe1iZOWBwhqN+C3YJGUxj95+L+cGY9Qk9QvIw=
+	b=lRO7/2igsYRHUm9qJyyweO2U/NuVHlA7ynN7eP16LIpGK1a5kf0NKStwah+5Pg3am
+	 ACN9wH1FB983VfSLVhWesUg9qKeCed5AxubasxREwNr87IH37LAtwob2mHWaEzuH2q
+	 2y292YKcsc7sgJsd7KdMs0tJ3SGgtWzaBRK7QdPg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Steffen Klassert <steffen.klassert@secunet.com>,
+	Fei Shao <fshao@chromium.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 516/986] xfrm: hold migrated states through rollback
-Date: Wed, 16 Dec 2026 15:46:15 +0100
-Message-ID: <20261216145341.355432487@linuxfoundation.org>
+Subject: [PATCH 6.18 517/986] drm/mediatek: Validate gamma_lut size
+Date: Wed, 16 Dec 2026 15:46:16 +0100
+Message-ID: <20261216145341.380114351@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,176 +70,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+From: Fei Shao <fshao@chromium.org>
 
-[ Upstream commit f0e68014f4ac1653b2980ab76744f4dfdffdbac5 ]
+[ Upstream commit 55852b30d5f76746cca7a183d237f2219d91e1a3 ]
 
-xfrm_migrate() needs to keep each new state alive until it either commits
-or rolls back the migration. xfrm_state_migrate() publishes the successor
-using its initial reference as SAD ownership, then returns it without a
-caller reference. The pointer saved in x_new[] can therefore outlive the
-state.
+The DRM core checks that a gamma_lut blob is aligned to
+sizeof(struct drm_color_lut) and at most GAMMA_LUT_SIZE entries, so
+shorter blobs still reach the driver. mtk_aal_gamma_set() and
+mtk_gamma_set() read up to the fixed hardware LUT size, which is an OOB
+read when the blob is shorter.
 
-A legacy migration can find an existing policy with no matching templates,
-install a successor and then fail xfrm_policy_migrate() with -ENODATA. If
-the successor inherits a finite hard lifetime and the migration task is
-delayed before rollback, expiry and GC can finish first:
+Add mtk_crtc_atomic_check() and reject gamma_lut if its entry count does
+not match crtc->gamma_size.
 
-  Migration task                  Timer / GC
-  xfrm_state_migrate()
-    publish xc, arm mtimer
-  save xc in x_new[]
-  xfrm_policy_migrate()
-    return -ENODATA
-  <task delayed>                  xfrm_timer_handler(xc)
-                                    __xfrm_state_delete(xc)
-                                    drop SAD reference
-                                  xfrm_state_gc_task()
-                                    synchronize_rcu()
-                                    free xc
-  xfrm_states_delete(x_new)
-    xfrm_state_delete(xc)
-      spin_lock_bh(&xc->lock)
-
-The control mutex does not serialize the timer or GC, and migration holds
-no RCU read lock across this interval. Rollback consequently accesses the
-freed state's lock. This also affects the PF_KEY migration entry, which
-uses the same helpers.
-
-Take a caller reference before installing the successor, and release it
-on installation failure or after the transaction succeeds. On rollback,
-delete the successors before dropping their caller references. This keeps
-each allocation alive even if its timer has already removed it from the
-SAD.
-
-The reported execution used trace probes and paused the netlink migration
-before the rollback lock access while the normal timer and GC ran. The
-userspace setup installed an SA with a five-second hard lifetime and a
-policy without templates using ordinary XFRM requests.
-
-KASAN report as below:
-
-    ==================================================================
-    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
-    Read of size 1 at addr ffff8881076d6248 by task python3/417
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     kasan_report+0xe0/0x110
-     __kasan_check_byte+0x36/0x50
-     lock_acquire+0x113/0x2f0
-     _raw_spin_lock_bh+0x38/0x50
-     xfrm_state_delete+0x26/0x60
-     xfrm_migrate+0x11af/0x18a0
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-     </TASK>
-
-    Allocated by task 417:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     __kasan_slab_alloc+0x89/0x90
-     kmem_cache_alloc_noprof+0x20b/0x5f0
-     xfrm_state_alloc+0x28/0x5d0
-     xfrm_state_migrate_create+0x55/0x2470
-     xfrm_state_migrate+0x37/0x450
-     xfrm_migrate+0x80b/0x18a0
-     xfrm_do_migrate+0x797/0xad0
-     xfrm_user_rcv_msg+0x3b3/0xc20
-     netlink_rcv_skb+0x133/0x390
-     xfrm_netlink_rcv+0x76/0x90
-     netlink_unicast+0x504/0x840
-     netlink_sendmsg+0x7f7/0xcf0
-     __sys_sendto+0x425/0x470
-     __x64_sys_sendto+0xe5/0x1c0
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-    Freed by task 11:
-     kasan_save_stack+0x33/0x60
-     kasan_save_track+0x14/0x30
-     kasan_save_free_info+0x3b/0x60
-     __kasan_slab_free+0x5f/0x80
-     kmem_cache_free+0x242/0x580
-     xfrm_state_gc_task+0x533/0x730
-     process_one_work+0x908/0x19c0
-     worker_thread+0x65c/0xe40
-     kthread+0x34f/0x460
-     ret_from_fork+0x659/0x940
-     ret_from_fork_asm+0x1a/0x30
-
-    The buggy address belongs to the object at ffff8881076d61c0
-     which belongs to the cache xfrm_state of size 936
-    The buggy address is located 136 bytes inside of
-     freed 936-byte region [ffff8881076d61c0, ffff8881076d6568)
-    ==================================================================
-
-Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
-[ sashal: Adapted reference handling to xfrm_state_migrate(), which still creates and installs states inline. ]
+Fixes: 2f3f4dda747c ("drm/mediatek: Add gamma correction.")
+Signed-off-by: Fei Shao <fshao@chromium.org>
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261106103932.1219696-1-fshao@chromium.org/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+[ sashal: changed the mtk_crtc_atomic_check() parameter type from struct drm_atomic_commit * to struct drm_atomic_state * ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/xfrm/xfrm_policy.c | 5 ++++-
- net/xfrm/xfrm_state.c  | 4 ++++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mediatek/mtk_crtc.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
-index ca08cca9d5ef0..774f89f533398 100644
---- a/net/xfrm/xfrm_policy.c
-+++ b/net/xfrm/xfrm_policy.c
-@@ -4743,6 +4743,7 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
- 	/* Stage 5 - announce */
- 	km_migrate(sel, dir, type, m, num_migrate, k, net, encap);
- 
-+	xfrm_states_put(x_new, nx_new);
- 	xfrm_pol_put(pol);
- 
- 	return 0;
-@@ -4754,8 +4755,10 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
- 		xfrm_pol_put(pol);
- 	if (nx_cur)
- 		xfrm_states_put(x_cur, nx_cur);
--	if (nx_new)
-+	if (nx_new) {
- 		xfrm_states_delete(x_new, nx_new);
-+		xfrm_states_put(x_new, nx_new);
-+	}
- 
- 	return err;
+diff --git a/drivers/gpu/drm/mediatek/mtk_crtc.c b/drivers/gpu/drm/mediatek/mtk_crtc.c
+index b723ce2123866..10ae945a1475e 100644
+--- a/drivers/gpu/drm/mediatek/mtk_crtc.c
++++ b/drivers/gpu/drm/mediatek/mtk_crtc.c
+@@ -837,6 +837,17 @@ static void mtk_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	mtk_crtc->enabled = false;
  }
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index e76e6fd43e133..be62bd6345cd4 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -2194,6 +2194,9 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
- 	if (xuo && xfrm_dev_state_add(net, xc, xuo, extack))
- 		goto error;
  
-+	/* Hold a reference for the caller before publishing the state. */
-+	xfrm_state_hold(xc);
++static int mtk_crtc_atomic_check(struct drm_crtc *crtc, struct drm_atomic_state *state)
++{
++	struct drm_crtc_state *crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
++	struct drm_property_blob *gamma_lut = crtc_state->gamma_lut;
 +
- 	/* add state */
- 	if (xfrm_addr_equal(&x->id.daddr, &m->new_daddr, m->new_family)) {
- 		/* a care is needed when the destination address of the
-@@ -2206,6 +2209,7 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
- 
- 	return xc;
- error_add:
-+	xfrm_state_put(xc);
- 	if (xuo)
- 		xfrm_dev_state_delete(xc);
- error:
++	if (gamma_lut && drm_color_lut_size(gamma_lut) != crtc->gamma_size)
++		return -EINVAL;
++
++	return 0;
++}
++
+ static void mtk_crtc_atomic_begin(struct drm_crtc *crtc,
+ 				  struct drm_atomic_state *state)
+ {
+@@ -890,6 +901,7 @@ static const struct drm_crtc_helper_funcs mtk_crtc_helper_funcs = {
+ 	.mode_fixup	= mtk_crtc_mode_fixup,
+ 	.mode_set_nofb	= mtk_crtc_mode_set_nofb,
+ 	.mode_valid	= mtk_crtc_mode_valid,
++	.atomic_check	= mtk_crtc_atomic_check,
+ 	.atomic_begin	= mtk_crtc_atomic_begin,
+ 	.atomic_flush	= mtk_crtc_atomic_flush,
+ 	.atomic_enable	= mtk_crtc_atomic_enable,
 -- 
 2.53.0
 
