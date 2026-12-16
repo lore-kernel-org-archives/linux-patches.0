@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439863;
-	b=a1h7tB3sbQc2fHXFj8ENxfLdOfqLXAer6yO74bWp2rbUnGtzy0rTkX89IDqYUEPNMaCJ
-	 PfITzzeUC6IKifUoAaviiDcwIYgW3xP5lYDzI3NCmjt5gr0JY47uDEvr6Nw9aeB/75PRV
-	 eOdlnORS5+Vd3gKtq29B0sAmFYKsdw2OeobPrLsdc3i4HgkfMu1KJprnINlMpYpyqboNf
-	 U/of3Swnl9pv3cpaYMZadu36LeEk/Hoc0pu+sYMHZeicY6ZCKJw1OKCbXcwvs3GpJqKqJ
-	 RHulOLqffof5BTgeiCTIKk0JQ+pDplhWu8o6ybXHzcXssbgXh47V0Pr4NEcbrRQi2vg==
+	t=1797439866;
+	b=lWFcZrEZ2+Aa7QNLcAAfwZ4vmViEWnn/364E0tzOrt3Tcq4Gl4x777fgHbcA5xrEcJYR
+	 6IDh2Mm4UnM0AX6TrJuBMOS8fZzV9cq27qohUo7+ixWRKNNlTOcPecZq2v1tuak5alAax
+	 VKpkgndXvgiSdsX0raesNWI4D1efsfC+IJkwI7MZ0N5QT29B1h6Dmmkk3uIspksFzKNRm
+	 xKJoq84JRzgfRYrS/2bb9+8UgExO/inavIeUKRpZLpPjAC0AlDWE40jcvYwNCFgU5G73M
+	 91W3u6s67LVHet0D5nlp3sNgVqQYOvbSz/VwLUhgZlSzTstURcKxMkFzfYlumiJU1vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439863;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439866;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ch9/PK9F9vWD9O9ITDnUYEXSE98zMqF99PPp0GBbxbY=;
-	b=Mcr6/wLCgdUQjvR1auiqP9RzvDNZYdn1cqoq9UlDxxnYU9YVdUX1YRHxkQ62UiezeWcc
-	 Z2/g8x/Od7kM5XFQxr28rfzuQVIhTZTSovTBnd5Vm8CbGsjdY8M6I5dztyhoHUwchqupZ
-	 qNvBEjIMgMB5/6vKP0TD5oWTuYikoQkeJaXGvaz15ze1RYeITi9iHAG/tuRmZLauTBrex
-	 ms5v3UdGmaqrRL/GrWAMoo+d4WeKliiUaE7u863Z4DRp1UJRhbHQRAB4Iwqfm22wvOzu/
-	 2ErdGcS9dy0srSNLjEBXLjs+8WQDe2fo7BQXWRzYS3Ko+9cTMrxEBUt7cuO3tGDskyw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WeMEjlTXTmN348gTp82+UGYxhW/qrpyvgiRKY8D8rQw=;
+	b=ClE07RxYtfMV228SjGQl4hAu1RK+5ax1qOVnxRF1hZQiZD15AWcZwx43/AgjusjVbqbG
+	 FrPAvPCgfmXWTiqO4Snws1nsFpWnsXvmbdB4QCGRPxY3hUOuwy4ctD8dBqf25OX9731c+
+	 L61/KnW5D55f9yV0GcY6PPcibgafcdmelXjPnqfhHNX6kt2hv4YKnoDfzGka8p2VNnslv
+	 zAbe79KUosdZPDos0ZxxkvxgME+IcRJjLwMpxoyD9ed1wzDTzXUE1HsrCIg9DyrR4xAdu
+	 hLy2QSNQ0d5o8Ibsear7m7a2aEIvQgu5rKLlECVba/oAdhO1+tJEgtNEsftcAt5E8sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SBgoZk5S;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xO9F5yEf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0416606A31D;
-	Wed, 16 Dec 2026 16:51:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD26606A31D;
+	Wed, 16 Dec 2026 16:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SBgoZk5S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FF931F00936;
-	Wed, 16 Dec 2026 16:51:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xO9F5yEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E622B1F00936;
+	Wed, 16 Dec 2026 16:51:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439863;
-	bh=Ch9/PK9F9vWD9O9ITDnUYEXSE98zMqF99PPp0GBbxbY=;
+	s=korg; t=1797439866;
+	bh=WeMEjlTXTmN348gTp82+UGYxhW/qrpyvgiRKY8D8rQw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SBgoZk5SMyo+nCayAuY3qpLMnumw/GH5Pi1gvOS4Y/CXegkLLymwYz17xNZ2SBwPX
-	 lcwDd7ODCroTvL4cU/WjQldg+OIwHHoeHYs74l9Jia+YnMOE6kzQKhRpnY6WthUSMb
-	 lpII+1c60wAheyqNaYbgRJsBSAFQEqUlNwx2el3A=
+	b=xO9F5yEfczfgAhXE7ZMfqVv37gmVzB8GvxwLg6kQdTz6zf7b1ZaeWGvrJkFgE4fqK
+	 2YUQVLjbRdu7kBArgIgye+rn6EYmbAKnRsSIucJzFrSgGykLo/oG8OYKtZ0FUz1FCp
+	 KTa6d+y1F01EImykxcmrg9fpoaJuOU4EBDOqxmSo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.18 849/986] mptcp: wake up blocked senders when no sf left
-Date: Wed, 16 Dec 2026 15:51:48 +0100
-Message-ID: <20261216145349.274681826@linuxfoundation.org>
+	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.18 850/986] selinux: do not cache permissive grants after enabling enforcing mode
+Date: Wed, 16 Dec 2026 15:51:49 +0100
+Message-ID: <20261216145349.297624722@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -61,67 +62,77 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+From: Christian Göttsche <cgzones@googlemail.com>
 
-commit 9b69b178aa4a78e7ef4f14e3624fbf7d1ebed2bc upstream.
+commit 0d688f79f6753346ec04e2f2c5583e11a72f27d9 upstream.
 
-When an MPTCP socket moves to TCP_CLOSE because its last subflow is
-closed, after the close timeout or not, sk_shutdown was not updated, and
-no error was set in most cases. A thread blocked in send() was then
-never woken up for good.
+In permissive mode avc_denied() allows a denied access and records the
+grant in the AVC node via avc_update_node(AVC_CALLBACK_GRANT).  Enabling
+enforcing mode relies on the subsequent avc_ss_reset() to flush such
+grants.  The enforcing check and the node update are not atomic though:
 
-Set SEND_SHUTDOWN in these cases: no more data can be sent. The blocked
-send() then returns EPIPE, as a send() called after the close timeout
-already does. Reporting another error first, e.g. ETIMEDOUT as TCP does
-after a timeout, would change the behaviour seen by the applications:
-this is left for net-next.
+  CPU A (permissive check)     CPU B (setenforce 1)  CPU C (same access)
+  avc_denied()
+    enforcing_enabled() false
+                               enforcing_set(1)
+                               avc_flush()
+                                                     cache miss,
+                                                     avc_insert()
+    avc_update_node(GRANT)
+      finds the new node
 
-This was reported on GitHub, with a reproducer: the only subflow dies by
-RTO, and send() was never woken up, while it returned ETIMEDOUT after a
-few seconds with TCP. With this patch, send() returns EPIPE after the
-subflow timeout (like TCP) and the close timeout (by default at 60
-seconds). This is also validated with new Packetdrill tests, with the
-close timeout, and with a reset received in CLOSE_WAIT. Without this
-patch, send() stayed blocked in both cases:
+Toggling enforcing mode does not change the policy seqno, so the node
+inserted by CPU C has the same seqno as the decision CPU A checked, and
+the seqno check in avc_update_node() does not catch it.  The grant then
+stays cached in enforcing mode, and subsequent checks allow the access
+without a denial until the node is flushed or reclaimed.  The same
+applies to extended permission grants.
 
-  close_timeout_blocked_send.pkt:24: runtime error: exiting while a blocking system call is in progress
-  close_wait_reset_blocked_send.pkt:25: runtime error: exiting while a blocking system call is in progress
+Recheck the enforcing mode under the bucket lock before applying a
+grant, unless the domain is permissive.  avc_flush() takes every bucket
+lock after enforcing_set(), so an update that takes the lock after the
+flush of its bucket observes enforcing mode, while any grant applied
+before is removed by the flush.  The current access is still allowed,
+as it was checked before the switch; only the grant is not cached.
 
-Fixes: 27e5ccc2d5a5 ("mptcp: fix dangling connection hang-up")
 Cc: stable@vger.kernel.org
-Closes: https://github.com/multipath-tcp/mptcp_net-next/issues/648
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-6-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mptcp/protocol.c |    3 +++
- 1 file changed, 3 insertions(+)
+ security/selinux/avc.c |   13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2574,6 +2574,8 @@ out:
- 		} else if (sk->sk_state != TCP_ESTABLISHED ||
- 			   msk->in_accept_queue) {
- 			mptcp_set_state(sk, TCP_CLOSE);
-+			WRITE_ONCE(sk->sk_shutdown,
-+				   sk->sk_shutdown | SEND_SHUTDOWN);
- 			mptcp_close_wake_up(sk);
- 		} else {
- 			mptcp_start_tout_timer(sk);
-@@ -2967,6 +2969,7 @@ static void mptcp_worker(struct work_str
- 		mptcp_do_fastclose(sk);
- 		mptcp_for_each_subflow_safe(msk, subflow, tmp)
- 			__mptcp_close_ssk(sk, subflow->tcp_sock, subflow, 0);
-+		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
- 		mptcp_close_wake_up(sk);
+--- a/security/selinux/avc.c
++++ b/security/selinux/avc.c
+@@ -868,6 +868,19 @@ static int avc_update_node(u32 event, u3
  	}
+ 
+ 	/*
++	 * A grant made in permissive mode must not be cached once enforcing
++	 * mode is enabled.  A concurrent switch to enforcing mode can flush
++	 * the node checked by avc_denied(), after which a new node with the
++	 * same seqno can be inserted.  avc_flush() takes every bucket lock
++	 * after enforcing_set(), so checking again under the lock suffices.
++	 */
++	if (event == AVC_CALLBACK_GRANT && enforcing_enabled() &&
++	    !(orig->ae.avd.flags & AVD_FLAGS_PERMISSIVE)) {
++		avc_node_kill(node);
++		goto out_unlock;
++	}
++
++	/*
+ 	 * Copy and replace original node.
+ 	 */
  
 
 
