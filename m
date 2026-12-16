@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434901;
-	b=hOwXSptSgIayc5vVuXZSDv8vzC0LLbNyx+CTarnLq+aJfUYFEYtU+2a1G7u8TEWvcYy0
-	 7b9iMJ2AwhscsSv4pNQcnoL7aL01b/mRLV71295ymG3up2yNvxUf89eTza4Sat5AEPetT
-	 3RJNDbTlMyDY04pOR3YbTqpdYGWCU8hch3MPlYXAlkguYdVcOvyEOYH7+3WWuuuo4XRpj
-	 tFlMHMLlYvOH0GPOHuHuYddQ+GSw4bOpiJ5zUm875jhaQteZYGCXtiPKcLs2hNVGg9DUm
-	 rUjkWyq8Jc3/Ua42zBpKsMM7LTvkClLuz528udCv4E+aSdsvAflOjaYlaiWktgvDkyQ==
+	t=1797434904;
+	b=T9SOof0AJgPFfJib5KoVglKNKr1xcWc6wSgW4vuPIGOXjcnrkPtqOKwEo/95E4XwO+iY
+	 z3zahrJpzL4FGwko1M4w8FPM780UlY6YPqekS4FtHZvPhKHBbX+l45aJyNJbWum2pbfFf
+	 Xz8x54knZd6qUO1K+czn9MrifKRemUsAACabc/068puWT+brq2XfuObC4UiAEG1zU+HyN
+	 vGJN6VyhHsySiNBoqRpNbJkblbsiD+759VMPENXkLsxm8bx17/cWfuBFbmdxidDtFCXBJ
+	 BrpdWdQQGf4YdFBk38mjD9hB2Pq6kB2/eDLTGnpPqXter11fKBpq6zeT6jELA4dD8ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434904;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zddJboygYnKkSmF+LFT/4hqWmVfI9LWtM8zS0ktymhs=;
-	b=i+aQJx3lu8aVSstBFktjq/72yvGunZOduYlQCOIExp0Fbx0kpKCRCDmpBWopkon6LfOe
-	 E+1AgWk/owli8OasnFDLSVg9h96kPRs8PKR20Mmk8CbQLs4CuAZgJSoJYH2cOBGmHtmZH
-	 9Hee8ulNNc1dUcCog62/zhs1LYZnVMY2PmVAyHzlSIQF6oJhNc8sqvN3gfKg3TdHdJN+1
-	 Irh7LGfsHgMcXhXWAB1/WMTFZ8gTfefBru2pI6iISwtsxpcykBL+SwlYxr5GQOLjwXKUt
-	 QkSufZs5ilct1V3qP35HQLWFgF6Pfw+DkHvNuoZ3+hJqz19nkx4jJagjw1qCEFTkjyw==
+	bh=S73WI+XoTlfq+YLTqq1xuRoIQRZ9iee4dHODxq85L7Q=;
+	b=uEt3HtfSdNge2nxEWuGnFKOI4hx7TtPj7rz5zjf9qGMwDdQP9R8mRfiAxTxGP+qHME8g
+	 bcN968S9013ACH/EdzTTG/ezQi88iWtZQ91Q8zCS3SaQrMUgddF6s8LxFatOgAaEFW7bV
+	 C3X0Ihxf9Ch30QFwFveANpYCR1K3A4CpG517Feg2xM+6cleEnrPbP+y0bk2RQLMqKPn6+
+	 US56acQs3a3B6iGzCATjyOOf8j9FeLKOg24nDLAUfexWvJY1iyYS09JGreZBhpnEWPBHv
+	 TUo75GJkatkvEjR8QcCpDFpRqh8fUwvRDX8PqQXCvQZg1KJGZV2acaGxHIAnsSI7MAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lqBYPF/+";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fg1Sl8kA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0AC606A322;
-	Wed, 16 Dec 2026 15:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D30606A324;
+	Wed, 16 Dec 2026 15:28:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lqBYPF/+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C227A1F00936;
-	Wed, 16 Dec 2026 15:28:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fg1Sl8kA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5D621F00936;
+	Wed, 16 Dec 2026 15:28:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434901;
-	bh=zddJboygYnKkSmF+LFT/4hqWmVfI9LWtM8zS0ktymhs=;
+	s=korg; t=1797434904;
+	bh=S73WI+XoTlfq+YLTqq1xuRoIQRZ9iee4dHODxq85L7Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lqBYPF/+hiuH7TGsRs4eAGlevsh79DXdO+g+8nGMob5VSkOSuL0PSKWA/J0FghEPx
-	 ig369xktZbUga/W0Y9gwuohrLjnfp65C3iUOKQLl7AdoTkWW7gRjRuf2AbhDGYKRRn
-	 R4PxWF/DHiqgCD/A+7bPWjKOs1elfuo/9CJPoj3I=
+	b=Fg1Sl8kA77M0SPcmzOuIkC1QfprnJQ3Xd4GjmxXAAvPovfe53o7cG93AHI4x046xz
+	 IGkP1j9Hl/7sfT0m1VCQtVVSDkqyW2KqWNnsEQcbZMlbkqrHxAteV4kwIHyQCf6zNW
+	 bKsOZyToQDFFDgCivtTuWhSqVpoqQwNJ7OXoh4gg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0492/1124] ALSA: pcm: Avoid forcibly changing to OPEN state at hw_params errors
-Date: Wed, 16 Dec 2026 15:43:53 +0100
-Message-ID: <20261216145354.794892000@linuxfoundation.org>
+	Oliver Hartkopp <socketcan@hartkopp.net>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH 7.3 0510/1124] can: bcm: copy the CAN frames outside of lock_sock()
+Date: Wed, 16 Dec 2026 15:44:11 +0100
+Message-ID: <20261216145355.253538493@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,59 +67,143 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Takashi Iwai <tiwai@suse.de>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-commit 66adf342798fd3048eb89fabb141032c6fca2e66 upstream.
+commit a2bdc43c05f92628c824fbee497d0f1e7bc47893 upstream.
 
-When an error happens at snd_pcm_hw_params() call, it tried to degrade
-to SNDRV_PCM_STATE_OPEN, forcibly call hw_free and release memories.
-This, however, shouldn't be done when the buffer is mmapped (happening
-only in OSS); otherwise it may point to stray pages.
+bcm_sendmsg() copies the CAN frames of TX_SETUP, RX_SETUP and TX_SEND
+from user space while holding lock_sock(). A copy that faults or
+stalls, e.g. on a FUSE backed mapping, holds lock_sock() for its whole
+duration.
 
-Add a check of the mmap at the error path and skips the state change
-and the buffer release when mmap is used.  It'll be released at a
-later point (at latest at releasing the file) in anyway.
+bcm_notify() takes lock_sock() of every CAN_BCM socket in the namespace
+of a vanishing CAN device while holding RTNL, independent of the
+binding of the socket. So a stalled copy on any CAN_BCM socket can
+block RTNL on the unregistration or namespace change of a CAN device in
+this namespace, e.g. of a vcan device in an unprivileged user and
+network namespace.
 
-Since there is a small window in snd_pcm_make_ready() between
-snd_pcm_oss_change_param() and snd_pcm_oss_prepare(), an additional
-check is put in snd_pcm_oss_prepare() to catch the failing hw_params
-in the case above, too.
+Copy the CAN frames that the opcode handler reads to kernel memory
+before lock_sock() and hand them to the handlers with a kvec based
+msghdr. bcm_tx_setup(), bcm_rx_setup() and bcm_tx_send() keep their
+checks and read the frames with memcpy_from_msg() as before. Up to
+sizeof(struct canfd_frame) bytes, i.e. a single CAN FD frame or up to
+four CAN CC frames, are copied to a buffer on the stack, more frames to
+a kvmalloc() buffer of up to MAX_NFRAMES + 1 CAN FD frames.
 
-Link: https://lore.kernel.org/20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com
-Reported-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+As the frames are copied before lock_sock() now, a failing copy is
+reported before the error conditions that are checked under
+lock_sock(). This is in line with POSIX, which does not define an
+order in which multiple error conditions are detected and reported.
+
+The generic SOL_SOCKET options in sk_setsockopt() and sk_getsockopt(),
+e.g. SO_ATTACH_FILTER, still access user space under the socket lock.
+This is not specific to CAN_BCM and not addressed by this patch.
+
+Fixes: ffd980f976e7 ("[CAN]: Add broadcast manager (bcm) protocol")
 Cc: stable@vger.kernel.org
-Reviewed-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/20261203113424.1222171-2-tiwai@suse.de
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261120-can-bcmlock-memcg-v7-1-f6b84f5257b1@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/oss/pcm_oss.c |    4 ++++
- sound/core/pcm_native.c  |    2 +-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ net/can/bcm.c |   55 ++++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 3 deletions(-)
 
---- a/sound/core/oss/pcm_oss.c
-+++ b/sound/core/oss/pcm_oss.c
-@@ -1146,6 +1146,10 @@ static int snd_pcm_oss_prepare(struct sn
- 	int err;
- 	struct snd_pcm_runtime *runtime = substream->runtime;
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -1644,6 +1644,11 @@ static int bcm_sendmsg(struct socket *so
+ 	struct bcm_sock *bo = bcm_sk(sk);
+ 	int ifindex;
+ 	struct bcm_msg_head msg_head;
++	struct msghdr fmsg = {};	/* CAN frames copied to kernel memory */
++	struct kvec kv;
++	struct canfd_frame sframe;	/* stack buffer for up to CANFD_MTU bytes */
++	void *frames = &sframe;
++	size_t flen = 0;
+ 	int cfsiz;
+ 	int ret; /* read bytes or error codes as return value */
  
-+	/* previous hw_params failed? */
-+	if (runtime->oss.params)
-+		return -EBADFD;
+@@ -1664,6 +1669,47 @@ static int bcm_sendmsg(struct socket *so
+ 	if ((size - MHSIZ) % cfsiz)
+ 		return -EINVAL;
+ 
++	/* Copy the CAN frames from user space before lock_sock(), so a
++	 * stalled copy can not block bcm_notify() waiting for lock_sock()
++	 * under RTNL. Only the frames the opcode handler reads are copied.
++	 * The handlers keep their checks and read the frames from fmsg.
++	 */
++	switch (msg_head.opcode) {
++	case TX_SETUP:
++		if (msg_head.nframes >= 1 && msg_head.nframes <= MAX_NFRAMES)
++			flen = msg_head.nframes * cfsiz;
++		break;
 +
- 	err = snd_pcm_kernel_ioctl(substream, SNDRV_PCM_IOCTL_PREPARE, NULL);
- 	if (err < 0) {
- 		pcm_dbg(substream->pcm,
---- a/sound/core/pcm_native.c
-+++ b/sound/core/pcm_native.c
-@@ -924,7 +924,7 @@ static int snd_pcm_hw_params(struct snd_
++	case RX_SETUP:
++		if (!(msg_head.flags & RX_FILTER_ID) &&
++		    msg_head.nframes <= MAX_NFRAMES + 1)
++			flen = msg_head.nframes * cfsiz;
++		break;
++
++	case TX_SEND:
++		if (msg_head.nframes == 1 && size == cfsiz + MHSIZ)
++			flen = cfsiz;
++		break;
++	}
++
++	/* a message with missing frames still fails in the handler */
++	flen = min(flen, msg_data_left(msg));
++
++	if (flen > sizeof(sframe)) {
++		frames = kvmalloc(flen, GFP_KERNEL);
++		if (!frames)
++			return -ENOMEM;
++	}
++
++	if (!copy_from_iter_full(frames, flen, &msg->msg_iter)) {
++		ret = -EFAULT;
++		goto out_free;
++	}
++
++	kv.iov_base = frames;
++	kv.iov_len = flen;
++	iov_iter_kvec(&fmsg.msg_iter, ITER_SOURCE, &kv, 1, flen);
++
+ 	lock_sock(sk);
  
- 	err = 0;
-  _error:
--	if (err) {
-+	if (err && !atomic_read(&substream->mmap_count)) {
- 		/* hardware might be unusable from this time,
- 		 * so we force application to retry to set
- 		 * the correct hardware parameter settings
+ 	/* Re-validate under the socket lock: a concurrent bcm_notify()
+@@ -1722,11 +1768,11 @@ static int bcm_sendmsg(struct socket *so
+ 	switch (msg_head.opcode) {
+ 
+ 	case TX_SETUP:
+-		ret = bcm_tx_setup(&msg_head, msg, ifindex, sk);
++		ret = bcm_tx_setup(&msg_head, &fmsg, ifindex, sk);
+ 		break;
+ 
+ 	case RX_SETUP:
+-		ret = bcm_rx_setup(&msg_head, msg, ifindex, sk);
++		ret = bcm_rx_setup(&msg_head, &fmsg, ifindex, sk);
+ 		break;
+ 
+ 	case TX_DELETE:
+@@ -1760,7 +1806,7 @@ static int bcm_sendmsg(struct socket *so
+ 		if ((msg_head.nframes != 1) || (size != cfsiz + MHSIZ))
+ 			ret = -EINVAL;
+ 		else
+-			ret = bcm_tx_send(msg, ifindex, sk, cfsiz);
++			ret = bcm_tx_send(&fmsg, ifindex, sk, cfsiz);
+ 		break;
+ 
+ 	default:
+@@ -1770,6 +1816,9 @@ static int bcm_sendmsg(struct socket *so
+ 
+ out_release:
+ 	release_sock(sk);
++out_free:
++	if (frames != &sframe)
++		kvfree(frames);
+ 
+ 	return ret;
+ }
 
 
