@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442262;
-	b=tgs9feV/ISST/8WQDboDEfb/pzHX2WAYt36Qm+O3pSE2ZC+L17bA3hi1p3aPqkUOfSn9
-	 rvTyKvqFzyJNvIld8Gb41bWWgUfrtdBBlC4UHlxIoePFMzWq1I4EoJ/sTTLKjuxaBaC1I
-	 xtE5gz+ggpYu/DAMxdnY6+AdphUD9Y+kaV1qJM9mLQDUOg3pTxtl4NHN0LJ4Qi17jbLAX
-	 +UdLYO3z49Ev8E/Oof5qJ4khEfOI9/UULfNdvXJTkzVMJvq/ybM24RXm0GaXJDeEcloo8
-	 c+Qx4/G3Oh+/1vdty35Nf4KnUf9PQEzHm5QYgUci3U9p+bcCJC+ul6s5gw3X4OnkIgA==
+	t=1797442265;
+	b=O7+j6tiWSBhEBSH/mmEL5Ik0RlDS8SJUr0K/m7rz/SYIRyHX53Hj1PjrdST345IPZEi0
+	 4vPgYvtJMRYsApzublonoihm/41ruXNXRTrxlFl9WlZnSybmT98wwdMiFKOz/ReEhxAZS
+	 A3TKFYGX1RPx/QJgxJL7Y2hhouD7UzktnJUJCUjUDl3iSmMMbgnUINd+6A6n7+pvO2Qsp
+	 7KAxz37fp472YJ4LYnwu4bzf4PA2eZOFu+YbxdEgkhLT8YUoBHtbRNyOuPduzAnb8UcRa
+	 yhBvUCTu+K8YcFjLZZW+CWHrOGBK54xUM4HqDTrSBZhss0CMFShV7nUxdPc5vHwEasQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442265;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=id8t8dM5RswNKp9mQPziAhXBLjhXv9/uv6jUwD71lfw=;
-	b=i03wsTvDjwiX3HEQUmwH5n3HsNwwc4ELuCFyJ1qbFx0p2cmBrfDmOD1q4Dpmj9/Ug5p5
-	 Cg3XAeK0X7RDfVc/6Gr4cJdG9OvAmjFKdx5cL912/8eDnpdBsuGvdR0Tp4c6eQxJAbHc5
-	 jTRrBgTn/DfpgSInW4NZB8i4WFRqGBDbFUbQryJEMnCHaLYGS/XPrFHaGQ+aY5cpa5rU4
-	 J1fh/1/y3DwmTvo36p/n+Yg4o844PldSuw1EMPEAUcK+NfN3UjSetscFWmnisUaGH9u6E
-	 5N6YiLPKEvipeNtCh4KczHDO0aM54muCxjLEq7yVg6GDPA1h1wGNm1tX9YsPG629dFw==
+	bh=44iQo3FasvK0M21GkpKzYl46Dug9ATgyiYF8TyaVnVI=;
+	b=EJwAe5XN8u4ekGOQUQqShfHtHSgv290lHGuHFdD0cVdz/ruJi1H8wwvpqPP9MPjvYKkF
+	 JpxasqPhTeRaOuti9WgC/w60nc29zdvJnwVTE9idcNLy9iydIuCHmJASgfU1PeCLicQh6
+	 G2+XrDUTlSmOnr+JR8+Yghgt8M8m1Lr+D8ax6EYlCukaAiaYU2mmwq7mrDf2nOuhZCbEQ
+	 hDIFa2mL/koyEAT/kQD45utB7BW+LywytqFQiBstxCe4i5SSA3QliPuTuZO2dlZicQCpr
+	 OyexRxTJzlhe7E4gYzyBFsOyNAx2HXZMrxvBdx7PGR81CtYvYvcqYRIpo9eiKjhvMpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGcImgBy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U1M+4MDM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B5E6606A321;
-	Wed, 16 Dec 2026 17:31:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFAF606A321;
+	Wed, 16 Dec 2026 17:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bGcImgBy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 048C31F00936;
-	Wed, 16 Dec 2026 17:31:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U1M+4MDM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 910461F00936;
+	Wed, 16 Dec 2026 17:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442262;
-	bh=id8t8dM5RswNKp9mQPziAhXBLjhXv9/uv6jUwD71lfw=;
+	s=korg; t=1797442265;
+	bh=44iQo3FasvK0M21GkpKzYl46Dug9ATgyiYF8TyaVnVI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bGcImgBye8kY1RjUaI0ATpUXgoyieavA3qePP/DimXTem3cuuHk7fcVkZEHLYeOti
-	 gxguxG4tCyj89a7R2KeTR1Bzmz5jUSLDPL/FsLaumr9fDI5YcSij55Gn98oTXOSTSy
-	 QiCgJJGq6XGnfV88oUPWUnwTMfJzHSxHggBKeJ7U=
+	b=U1M+4MDME55ZeG54BkSDieu/vNkIyX4kMcnY8mFjLpmI+MKgB7pvGWEo7hHeDtyv6
+	 wqNTVPxdf5OQwBhOxpDJbCXnq9HGyNkBSqLVVz3+UdE3tZf2x9Uysl7frlE/LfwLPp
+	 woV48aV5/XY0tNbxulYbb+SdY6QsQuDc6mV2ir2k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Michael Haener <michael.haener@siemens.com>,
-	Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.12 670/747] mmc: core: saturate erase timeout instead of overflowing
-Date: Wed, 16 Dec 2026 15:52:20 +0100
-Message-ID: <20261216145323.452295827@linuxfoundation.org>
+	co+1bf8a8f813116ec5@bugs.sh,
+	Xiang Mei <xmei5@asu.edu>,
+	Johannes Berg <johannes.berg@intel.com>
+Subject: [PATCH 6.12 712/747] wifi: nl80211: reject ADD_LINK for an already valid link ID
+Date: Wed, 16 Dec 2026 15:53:02 +0100
+Message-ID: <20261216145324.430797966@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,68 +68,60 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Haener <michael.haener@siemens.com>
+From: Xiang Mei <xmei5@asu.edu>
 
-commit 4f34c36696bbafb7d3c94e1f6a562665dc791408 upstream.
+commit c534437362a4e744ab1e79d91c024996ecfec381 upstream.
 
-With MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME, secure erase/trim requests
-are no longer limited by max_discard, so mmc_mmc_erase_timeout() can be
-called with a qty of several thousand erase groups. The timeout is then
-computed as erase_timeout * sec_erase_mult * qty in 32-bit arithmetic.
+nl80211_add_link() does not check whether the link ID is already in
+wdev->valid_links.  Re-adding a live link overwrites its address behind
+mac80211's back, leaving two links with the same address.  An AP_VLAN
+on that AP then fails to set up its links, and
+ieee80211_update_apvlan_links() dereferences the missing VLAN link:
 
-With 512KiB erase groups the block layer limits a request to about 4096
-groups, so the product overflows once ERASE_TIMEOUT_MULT * SEC_ERASE_MULT
-exceeds about 3496. The wrapped value can be much shorter than the real
-erase time, making the busy polling give up early with -ETIMEDOUT. No
-card in the quirk list is known to reach that limit today.
+  Oops: general protection fault, probably for non-canonical address ...
+  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
+  RIP: 0010:ieee80211_link_vlan_copy_chanctx (net/mac80211/chan.c:2530)
+  Call Trace:
+   ieee80211_vif_update_links (net/mac80211/link.c:54 ...)
+   ieee80211_vif_set_links (net/mac80211/link.c:473)
+   nl80211_add_link (net/wireless/nl80211.c:19681)
+   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+   genl_rcv_msg (net/netlink/genetlink.c:1194 net/netlink/genetlink.c:1209)
+   netlink_rcv_skb (net/netlink/af_netlink.c:2585)
+   genl_rcv (net/netlink/genetlink.c:1218)
+   netlink_unicast (net/netlink/af_netlink.c:1362)
+   netlink_sendmsg (net/netlink/af_netlink.c:1921)
+   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
+   __sys_sendto (net/socket.c:2283)
+   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
+   do_syscall_64 (arch/x86/entry/syscall_64.c:89)
+   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+  Kernel panic - not syncing: Fatal exception
 
-Use check_mul_overflow() and saturate at UINT_MAX.
+Reject adding a link that already exists.
 
 Cc: stable@vger.kernel.org
-Signed-off-by: Michael Haener <michael.haener@siemens.com>
-Reviewed-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Fixes: 7b0a0e3c3a88 ("wifi: cfg80211: do some rework towards MLO link APIs")
+Reported-by: co+1bf8a8f813116ec5@bugs.sh
+Signed-off-by: Xiang Mei <xmei5@asu.edu>
+Link: https://patch.msgid.link/20261124020559.1701707-1-xmei5@asu.edu
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/core/core.c |   19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ net/wireless/nl80211.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/mmc/core/core.c
-+++ b/drivers/mmc/core/core.c
-@@ -25,6 +25,7 @@
- #include <linux/random.h>
- #include <linux/slab.h>
- #include <linux/of.h>
-+#include <linux/overflow.h>
- 
- #include <linux/mmc/card.h>
- #include <linux/mmc/host.h>
-@@ -1539,13 +1540,21 @@ static unsigned int mmc_mmc_erase_timeou
- 
- 	/* Multiplier for secure operations */
- 	if (arg & MMC_SECURE_ARGS) {
--		if (arg == MMC_SECURE_ERASE_ARG)
--			erase_timeout *= card->ext_csd.sec_erase_mult;
--		else
--			erase_timeout *= card->ext_csd.sec_trim_mult;
-+		unsigned int mult = arg == MMC_SECURE_ERASE_ARG ?
-+				    card->ext_csd.sec_erase_mult :
-+				    card->ext_csd.sec_trim_mult;
-+
-+		if (check_mul_overflow(erase_timeout, mult, &erase_timeout))
-+			erase_timeout = UINT_MAX;
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -16303,6 +16303,9 @@ static int nl80211_add_link(struct sk_bu
+ 		return -EINVAL;
  	}
  
--	erase_timeout *= qty;
-+	/*
-+	 * With MMC_QUIRK_FIXED_SECURE_ERASE_TRIM_TIME, qty is no longer bound
-+	 * by max_busy_timeout, so the product can exceed 32 bits. Saturate
-+	 * instead of wrapping to a too short timeout.
-+	 */
-+	if (check_mul_overflow(erase_timeout, qty, &erase_timeout))
-+		erase_timeout = UINT_MAX;
- 
- 	/*
- 	 * Ensure at least a 1 second timeout for SPI as per
++	if (wdev->valid_links & BIT(link_id))
++		return -EALREADY;
++
+ 	if (!info->attrs[NL80211_ATTR_MAC] ||
+ 	    !is_valid_ether_addr(nla_data(info->attrs[NL80211_ATTR_MAC])))
+ 		return -EINVAL;
 
 
