@@ -1,52 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438597;
-	b=p2Rqzl3Z0na1TIvyxvzrdlnqaOLWc3yUXrRbRm7U1Nf97v0m4x/vPcRg6G6EAN2pDIPx
-	 iM+YFWlqyi9ZFVUMUV6WzMbdTbU+37z0UH0eTl2shbPzRPWOUqtdQEha4btJZ8KiHCYG3
-	 IisoWo+f4ZpoHAktPSWLQ8mC5cDFVY+/02tmmchIDHlOMD0uEmLlt/Fxlz4LlmF/P9Lzj
-	 p38qdhcKN6L/jElxSErCK9AIKTSiI7Xe2TNotGTyI4kSO2/YBt0Tf1gFooKhYlhnzZ+oz
-	 wIw/DPJeKNaF6gLrmnQRVHjvDKRmhcZb1r5qgisZrEtlUIenIVRfQ2ysn4piJX5UbRA==
+	t=1797438599;
+	b=SXAtLQdbYNkps7rQPa0S6bt0QKW7TsrJx0IxEXBvAYJ1BXi/vtm5x2hBuwo9j5yUFHuO
+	 ct4h3AXkGEeKxjENUIKpJZNlBe18oXes611tGFRlSPCPHnfjdT4M6SXrpjvXtLCq62Bt+
+	 QyWqMsbp7UHbG6vZ0sCDKS9c6uFiJnj6WBtP5QZQh48Evh0ILWKkafZZlJOpTV17KXKKL
+	 ksmxNmaCzNQCM6N/zw7nv0OmPSE5bY/XddtJXyVNV24bz9zRmxsYeOALhEDTJdO5NZ2XM
+	 jvTe9y9DcRuDrF7MVd6Eyo8LQLZKRD2kygrHIzRsg7HmEjfL82wVxFdFUOeH+CAqt7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438599;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=k08DN9kIGworaDwkBdKB5L2mx+LtO3SLaVZ/Uwg8sEA=;
-	b=vst1AytNuMi/qaW2F6aVRLlAST4JQ7fKwsnRcSZ1nSnl31nDhk2DpvYLI1roaXsTaaun
-	 fuK+ZQSWl+qOGyuvnfqF4gPQzvGb45Qekfixzn/LNJCob+SxHTF9fCCGbnIj1FHa8sO1U
-	 ZWFoOi5mWj0quVmfsxLN3W0gjToXfD3P0jB4Qp6HjmuHptEr1Gq2gnMWJDUFZsQn1c19h
-	 aPPCfcor8cYsPoxNpf3cAsNPHJxWGWeGXV8MoEaUL9wUEKv9BUwMN2r0WamQ6SWlkZz64
-	 NP1CFr6FqchRJjLDj9un1OiU/GUKEKnErCVd9niDQbheXqOkPMBzNPQW2bTLqdIEhYg==
+	bh=qBKswxD6GVY90mFjDjmooREAn+W4xFHDuDPMbbiAFhw=;
+	b=ZNnT2wNyw9FNj2dxcCWCZPEt40GnvUuuMk5rrSPgahrezIFYKSFfdKYI3xYQouFDjemy
+	 yOm0t1MHJavXK7y1x/F1R41tguuiN8GUheQYGviciESL9nNzbpDwhhbR7YQAxZ2U1rCdb
+	 8okgSueT1nR8T++5nl6SSSTmjnXtjlMHddvc7vL1hfRYz/MlLAyHrbzN+E3ORXpOjRQp6
+	 jcfDQAi/Af1+Lw/L8fBSActonqj87kWDM/A98XoVTH8ib2bYEtRN8Bb6ES6NRJLs9NLUU
+	 wBfHNoJnijwL84ZGJkHUneDcYVg3nH5II01MmDneXL090eBcEOlBbJj3rrniXFKWWlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a54LNHzX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nM2j4oSR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 097A9606A327;
-	Wed, 16 Dec 2026 16:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64AF606A321;
+	Wed, 16 Dec 2026 16:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a54LNHzX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1889C1F00936;
-	Wed, 16 Dec 2026 16:29:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nM2j4oSR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F215B1F01568;
+	Wed, 16 Dec 2026 16:29:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438596;
-	bh=k08DN9kIGworaDwkBdKB5L2mx+LtO3SLaVZ/Uwg8sEA=;
+	s=korg; t=1797438599;
+	bh=qBKswxD6GVY90mFjDjmooREAn+W4xFHDuDPMbbiAFhw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a54LNHzXrRdVlEeI4s6lrok1TC2UakUVLpYxIZZELj+rC10fxatbIGm0lJUIVd0nB
-	 pRhQbMlKjcwjlRPma3PrLmFPLOXn1qTdxJrhwIcZlDU+1RVMnwFAbapUL0950QmPed
-	 IB9BzsacqmBf1zz4it1O6B17eOduuJez8JS8DCdk=
+	b=nM2j4oSRznzySr/x7mObY/fOR2cHdBpAPYKY8YZmpLuTkOMu7K2wa1A7C4Kt9Aolp
+	 0owBuQZZf0b9MozhL5goVkrYTuw0cLtSmE9fFbTAaQem0ut8LcRmrXH982nStnZuGx
+	 0ed3WS+qq507XVOAxcJMasLieLDFXHTjGO+o7vb4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable <stable@kernel.org>,
 	Alice Ryhl <aliceryhl@google.com>
-Subject: [PATCH 6.18 400/986] rust_binder: validate handle in get_node_info_from_ref()
-Date: Wed, 16 Dec 2026 15:44:19 +0100
-Message-ID: <20261216145338.759917526@linuxfoundation.org>
+Subject: [PATCH 6.18 401/986] rust_binder: read u64 pointer in BC_FREE_BUFFER
+Date: Wed, 16 Dec 2026 15:44:20 +0100
+Message-ID: <20261216145338.782843832@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,41 +68,37 @@ Content-Transfer-Encoding: 8bit
 
 From: Alice Ryhl <aliceryhl@google.com>
 
-commit f19e5829337a6fe5a7628581c70318997d82360d upstream.
+commit b8c17faca445929c3c5218ffc371c11ef89faf3e upstream.
 
-When servicing BINDER_GET_NODE_INFO_FOR_REF, get_node_info_from_ref()
-returns ENOENT for unknown handles and succeeds on handles that only
-hold a weak reference. This diverges from C Binder, which requires a
-strong reference and returns EINVAL in both cases. Thus, return EINVAL
-for unknown or weak-only handles in get_node_info_from_ref().
+On 32-bit kernels, BC_FREE_BUFFER reads a usize instead of a 64-bit
+binder_uintptr_t from userspace. This desynchronizes the command stream
+and misinterprets the remaining bytes, causing subsequent commands to
+fail or leaking the buffer. Thus, read a u64 pointer on all platforms.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-756a00e6-8404-4b56-badf-e15ba0bd93a3
+To match legacy C Binder behavior, out of range pointer values are
+ignored, rather than reported as an error.
+
+Cc: stable@vger.kernel.org
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Cc: stable <stable@kernel.org>
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-node-info-ref-v1-1-efbc97174846@google.com
+Link: https://patch.msgid.link/20261126-binder-32bit-fixes-v1-1-22fc21baf6f8@google.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/android/binder/process.rs |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/android/binder/process.rs |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 --- a/drivers/android/binder/process.rs
 +++ b/drivers/android/binder/process.rs
-@@ -1169,8 +1169,12 @@ impl Process {
+@@ -1039,7 +1039,8 @@ impl Process {
+         Ok(NewAllocation(res))
+     }
  
-         {
-             let mut node_refs = self.node_refs.lock();
--            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(ENOENT)?;
-+            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(EINVAL)?;
-             let node_ref = node_info.node_ref();
-+            if node_ref.get_count().0 == 0 {
-+                binder_debug!(UserError, "tried to use weak ref as strong ref");
-+                return Err(EINVAL);
-+            }
-             let owner_inner = node_ref.node.owner.inner.lock();
-             node_ref.node.populate_counts(&mut out, &owner_inner);
-         }
+-    pub(crate) fn buffer_get(self: &Arc<Self>, ptr: usize) -> Option<Allocation> {
++    pub(crate) fn buffer_get(self: &Arc<Self>, ptr: u64) -> Option<Allocation> {
++        let ptr = usize::try_from(ptr).ok()?;
+         let mut inner = self.inner.lock();
+         let mapping = inner.mapping.as_mut()?;
+         let offset = ptr.checked_sub(mapping.address)?;
 
 
