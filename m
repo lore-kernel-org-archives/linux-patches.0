@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444128;
-	b=bkDLxhbdSYdiuN1+f1nen2TvPHpWnO0blYSqpEcbQd/aKyqEMTPo/9O6m+ivYCp8DxXl
-	 r6ai4i7SIJCzjcymkYCF0RG0WPiI4nQ/2ECUmJuIJqOmtgvIG3CTRLPUNDSPnhbvotCCB
-	 WfmdYrlCwUbaCBB02FWmxPtvAOlXK1t5vn7UJcEshSk4T95oitjdzkCrPPwc3sLZ1sA3a
-	 NTSRW3+al8C7zHEZBF4ccgSkwyYwLTyCHS5uK3ptlBwDlRhdQAlBw71pGD4931HC2wZUS
-	 KBHS/g68X9y/aj4PsPSsx+8USzZ6/gUn1rBG5GUgDpUns8JhI3XDy/UUMbcopnyoxaA==
+	t=1797444131;
+	b=AJjWMRCMgd7LrwTNJ8BfL7YGAQUYSOv0RyYjOu08oSbAwFNaTykLF/DjhmoETUKO12qQ
+	 Pfw8uyZ6i5wf77s04702/B7991Kk8/Qh8MuZ1gryk/bC79bvzjGkhdsSSGmUwmGmM5XYC
+	 YFO4aWnOexvNloopNqc5y7aO8BqQwk0Z10GGynZPiCKghwsEzdX1z/yNm3t8ewnLqFyIb
+	 EUASODEj5Hu7uMZVPdNGG20tjlAQpjyCPSW8av5zRz6xYjHsbOTgTana9DBPj4ytsHgdK
+	 j6+jzsm1xpzE2qtWrh+7qC9dIh8nVphvXvVCZaiDTv5GtamU08ic1Y5sRYXk1TO8QWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444131;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bp+kyyW94MlO8e5+R8aULHxpkeWARr69TS5uyDCxpso=;
-	b=OpsZnyuqnhfteRw/HhVK/GnAK7VKpDqHrekheSu/FwuLS6Qvog6oUX5pGrbYuLcPIjFR
-	 wu6x14djIsiAwSLkmrjZYaWXP42SWIuEW6phTgqQFbnWLwxANbBlngpiPi7JkORXmvhXe
-	 pMxYP1ojjBG3LCj/1qwLjlu10xrf07Fg8Chr+bCa369tVstLWLVtmIZ1ZcpUNPrZlusqz
-	 WJCFE5EnwDxtn9E8Z5qxz/KR1qba9ecRxiX5cyjngqV2mTVEMARphG+/QyOk/5jvm1Z65
-	 j1Nh5Hyp0iBgfN1S9MAiwk6tPBFnxJw/L62l1yz46m1XWuRFLsmQFaypbooVN7KP+YQ==
+	bh=+QzBrJmF81TvKK+VYNHi1aSGZeFwrEvzqu4lX462T1k=;
+	b=xTlgiLoXUWm3hrG34KPJDQQlOyywxujDJZjLEOBtE5n3IODmr1VCLcttDgt7zpCnVok7
+	 GG9FAKu2Sx7TpPQ1qVAXV79vG4D+3CHkB/eTB0AUvK4V6sBiLK3da+k3AAr3/5CWetV9/
+	 x+NxywHra5XfOd3zdGRqNAfr6FoQKd6s6eJ9x+KF7BJy8el+U2p+53dJng1Cm+and8H6T
+	 4FrkZsFENbkyolW6nCkfcru2iCP5WaVdcMvQBx6GWsIrcNTOCSm2UehQb5vR/45LE6jA2
+	 C53Zae6yxZkAPz5B+NI3HE0nP6MUC56nNC9MwSLXvL5Tq8MBh1GMRW0p5IaTBAp3TgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OmVTV9Sz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qpQHlM2W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4097606A320;
-	Wed, 16 Dec 2026 18:02:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D117606A320;
+	Wed, 16 Dec 2026 18:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OmVTV9Sz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DFD1F00936;
-	Wed, 16 Dec 2026 18:02:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qpQHlM2W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97AAF1F01562;
+	Wed, 16 Dec 2026 18:02:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444128;
-	bh=Bp+kyyW94MlO8e5+R8aULHxpkeWARr69TS5uyDCxpso=;
+	s=korg; t=1797444131;
+	bh=+QzBrJmF81TvKK+VYNHi1aSGZeFwrEvzqu4lX462T1k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OmVTV9SzLwG3kMGMQnOQqowyPZ6xv7hLNfS9AyihaTAHxi/eKERcfghmI+jt6sp5z
-	 BZrFDXTOsveuRZicu0fkg/00vTcI+lfEJ17q0V2blLdNyq65iLAtH0nrhVza5/Uegq
-	 71K3mBZRSe8kZa9zBEymCVoOkw1O0uSHyIT+Ty+o=
+	b=qpQHlM2WUcB+4dyYnqyunAumOEWDQefj16Wbmp/H/9EzQw8QUm9D6xh9AxBSF+ua2
+	 oGZDMHxPJdxuIH6NIql/aganXs0GGwEWEgiIxLCuEjlFiFITCbZ4LSFhFb5DYRs3zS
+	 /pn9aXrY8klfYXBbxrGV30+Bg4TYXuSIru9ODnhI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>,
-	Shung-Hsi Yu <shung-hsi.yu@suse.com>,
-	Eduard Zingerman <eddyz87@gmail.com>
-Subject: [PATCH 6.6 631/631] bpf: Simplify sanitize_err() signature
-Date: Wed, 16 Dec 2026 15:53:27 +0100
-Message-ID: <20261216145311.114460016@linuxfoundation.org>
+	Jay Hilton <jahilton@janestreet.com>,
+	Gregg Leventhal <gleventhal@janestreet.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	James Clark <james.clark@linaro.org>,
+	Leo Yan <leo.yan@arm.com>
+Subject: [PATCH 6.6 611/631] perf/core: Use the elapsed period for frequency-mode period adjustment
+Date: Wed, 16 Dec 2026 15:53:07 +0100
+Message-ID: <20261216145310.497638964@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,96 +71,156 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eduard Zingerman <eddyz87@gmail.com>
+From: Jay Hilton <jahilton@janestreet.com>
 
-commit a15970d916b39acc7c60a0a99c27a6e378690aa9 upstream.
+commit 67b34211a9eb103aba474bc179fab3dd2912f07e upstream.
 
-The sanitize_err() function is called when:
-- ptr += scalar
-- scalar += ptr
-- scalar += scalar
-ALU operations are processed.
+In frequency mode, __perf_event_account_interrupt() estimates the event
+rate from hwc->last_period and the time since the previous overflow,
+and passes it to perf_adjust_period().
 
-This commit drops offset and pointer registers parameters from its
-signature to simplify the follow-up changes for 'scalar += ptr' case.
-regs[src].type is safe to access, as it is not mutated by the callers.
+The PMU drivers re-arm the counter before they call
+perf_event_overflow(), and re-arming sets hwc->last_period to the
+period of the next interval. The estimator therefore divides the next
+period by the time the previous one took. While the period ramps up
+from its initial value, each period is much larger than the previous
+one, so the rate is overestimated by that ratio and the period
+overshoots its target.
 
-Signed-off-by: Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>
-Acked-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
-Link: https://patch.msgid.link/20260729-c3-035-public-bpf-v4-v4-1-8ee297e2346b@mails.tsinghua.edu.cn
-Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
-Stable-dep-of: a4c6f804b44c ("bpf: Preserve pointer state for commuted arithmetic")
-[ With upstream commit a4c6f804b44c ("bpf: Preserve pointer state for commuted
-  arithmetic"), the 'scalar += pointer' case now passes a stack copy of dst_reg
-  as off_reg, so the 'off_reg == dst_reg' comparison in sanitize_err() can no
-  longer be true, and printing the wrong register name.
-  This causes BPF selftests' verifier_bounds_deduction and verifier_map_ptr to
-  fail, e.g.
-    2: (1f) r0 -= r1
-    R0 has pointer with unsupported alu operation, ...
-    EXPECTED MSG: 'R1 has pointer with unsupported alu operation' ]
-Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+On an AMD EPYC 9655P running v7.3, sampling user-mode cycles at 11 Hz,
+the period jumped from 21.9M to 2.3G cycles, 5.6x the target, and the
+next sample arrived after 544 ms instead of 91 ms. When the overshoot
+exceeds 8x, the next tick's perf_adjust_period() resets period_left,
+and the cycles counted before the reset are not attributed to any
+sample (145M in that run). Intel and AMD IBS show the same overshoot.
+On Intel, intel_pmu_freq_start_period() hides it for the default
+hardware events, but not for raw events.
+
+Since commit 1734d98fbcce ("perf/arch: Record sample last_period before
+updating on the x86 and PowerPC platforms"), the PMU drivers record the
+elapsed period in data->period before re-arming. Pass that to the
+estimator instead of hwc->last_period. perf_event_account_interrupt(),
+which has no sample data, keeps using hwc->last_period.
+
+This fixes the overshoot reported in the Closes: thread.
+
+Tested on v7.3 with and without this patch, using the reproducer from
+the report and repeated runs (user mode, 11 Hz unless noted). Runs
+with the bug, i.e. a period over 2x the target or a sample whose period
+doesn't match the cycles counted:
+
+  AMD EPYC 9655P (Zen5), bare metal   v7.3         v7.3 + patch
+    cycles                            50/50        0/50
+    instructions                      50/50        0/50
+    raw cycles                        50/50        0/50
+    cycles, 4000 Hz                   10/10        0/10
+    IBS (ibs_op, incl. kernel)        20/20        0/20
+    max period / target               up to 7.0x   1.00x
+
+  Intel Xeon Platinum 8468, bare metal v7.3         v7.3 + patch
+    raw cycles (0x3c)                 49/50        0/50
+    cycles                            0/50         0/50
+    instructions                      0/50         0/50
+    max period / target               up to 6.8x   1.02x
+
+(On Intel, intel_pmu_freq_start_period() already keeps the default
+events close to the target, so only the raw event shows the bug.)
+
+With the patch, the period approaches the target from below, as the
+low-pass filter intends (9655P, target ~411M cycles):
+
+        period      counted    dt(ms)
+          2371         1791     0.001
+         11854        11880     0.004
+      28341794     28341765     6.284
+     251213029    251213027    55.579
+     411087485    411087548    90.895
+
+All perf_event_overflow() callers under arch/ and drivers/ in v7.3
+initialize the sample data with the period recorded before re-arming,
+so data->period is the elapsed period on every path we checked.
+
+perf_event_account_interrupt() still passes hwc->last_period, and this
+patch doesn't change its callers. Two of them run after the counter
+has been re-armed, so they still feed the estimator the next period:
+perf_ibs_handle_irq() when it discards a sample (user/kernel mode
+filtering, the load-latency and fetch-latency filters, and the
+zero-RIP erratum workaround), and powerpc's record_and_restart() for
+an invalid SIAR. The Intel PEBS error path runs before re-arming and
+is fine. We haven't measured the IBS discard case; if it's worth
+fixing, those callers could pass the elapsed period too, in a
+follow-up.
+
+On kernels without 1734d98fbcce, x86_pmu_handle_irq() and
+handle_pmi_common() still put the next period in data->period, so a
+backport there also needs 1734d98fbcce.
+
+The original change was written by an AI coding assistant in Jay's
+session. This version, the changelog and these notes were prepared
+with an AI coding assistant; Jay and I reviewed them, and I ran the
+tests above.
+
+Fixes: abd50713944c ("perf: Reimplement frequency driven sampling")
+Signed-off-by: Jay Hilton <jahilton@janestreet.com>
+Signed-off-by: Gregg Leventhal <gleventhal@janestreet.com>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Acked-by: Peter Zijlstra <peterz@infradead.org>
+Cc: <stable@vger.kernel.org>
+Cc: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>
+Link: https://patch.msgid.link/20261117152351.1294050-1-gleventhal@janestreet.com
+Closes: https://lore.kernel.org/all/CAFN_u7G94CC_RGL1La66jX+jRKHSJdAB5PKkTRSWrUvqhM48oQ@mail.gmail.com/
+Assisted-by: LLM
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/bpf/verifier.c |   16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ kernel/events/core.c |   15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
 
---- a/kernel/bpf/verifier.c
-+++ b/kernel/bpf/verifier.c
-@@ -12631,23 +12631,21 @@ static void sanitize_mark_insn_seen(stru
- 		env->insn_aux_data[env->insn_idx].seen = env->pass_cnt;
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -9568,8 +9568,15 @@ void perf_report_aux_output_id(struct pe
+ }
+ EXPORT_SYMBOL_GPL(perf_report_aux_output_id);
+ 
++/*
++ * @period is the period of the interval that just ended. PMU drivers
++ * re-arm the counter before calling perf_event_overflow(), which sets
++ * hwc->last_period to the period of the next interval, so the overflow
++ * path passes the sample's period instead.
++ */
+ static int
+-__perf_event_account_interrupt(struct perf_event *event, int throttle)
++__perf_event_account_interrupt(struct perf_event *event, int throttle,
++			       u64 period)
+ {
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	int ret = 0;
+@@ -9598,7 +9605,7 @@ __perf_event_account_interrupt(struct pe
+ 		hwc->freq_time_stamp = now;
+ 
+ 		if (delta > 0 && delta < 2*TICK_NSEC)
+-			perf_adjust_period(event, delta, hwc->last_period, true);
++			perf_adjust_period(event, delta, period, true);
+ 	}
+ 
+ 	return ret;
+@@ -9606,7 +9613,7 @@ __perf_event_account_interrupt(struct pe
+ 
+ int perf_event_account_interrupt(struct perf_event *event)
+ {
+-	return __perf_event_account_interrupt(event, 1);
++	return __perf_event_account_interrupt(event, 1, event->hw.last_period);
  }
  
--static int sanitize_err(struct bpf_verifier_env *env,
--			const struct bpf_insn *insn, int reason,
--			const struct bpf_reg_state *off_reg,
--			const struct bpf_reg_state *dst_reg)
-+static int sanitize_err(struct bpf_verifier_env *env, const struct bpf_insn *insn, int reason)
- {
- 	static const char *err = "pointer arithmetic with it prohibited for !root";
- 	const char *op = BPF_OP(insn->code) == BPF_ADD ? "add" : "sub";
- 	u32 dst = insn->dst_reg, src = insn->src_reg;
-+	struct bpf_reg_state *regs = cur_regs(env);
+ static inline bool sample_is_allowed(struct perf_event *event, struct pt_regs *regs)
+@@ -9737,7 +9744,7 @@ static int __perf_event_overflow(struct
+ 	if (unlikely(!is_sampling_event(event)))
+ 		return 0;
  
- 	switch (reason) {
- 	case REASON_BOUNDS:
- 		verbose(env, "R%d has unknown scalar with mixed signed bounds, %s\n",
--			off_reg == dst_reg ? dst : src, err);
-+			regs[src].type == SCALAR_VALUE ? src : dst, err);
- 		break;
- 	case REASON_TYPE:
- 		verbose(env, "R%d has pointer with unsupported alu operation, %s\n",
--			off_reg == dst_reg ? src : dst, err);
-+			regs[src].type == SCALAR_VALUE ? dst : src, err);
- 		break;
- 	case REASON_PATHS:
- 		verbose(env, "R%d tried to %s from different maps, paths or scalars, %s\n",
-@@ -12833,7 +12831,7 @@ static int adjust_ptr_min_max_vals(struc
- 		ret = sanitize_ptr_alu(env, insn, ptr_reg, off_reg, dst_reg,
- 				       &info, false);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, off_reg, dst_reg);
-+			return sanitize_err(env, insn, ret);
- 	}
+-	ret = __perf_event_account_interrupt(event, throttle);
++	ret = __perf_event_account_interrupt(event, throttle, data->period);
  
- 	switch (opcode) {
-@@ -12970,7 +12968,7 @@ static int adjust_ptr_min_max_vals(struc
- 		ret = sanitize_ptr_alu(env, insn, dst_reg, off_reg, dst_reg,
- 				       &info, true);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, off_reg, dst_reg);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	return 0;
-@@ -13602,7 +13600,7 @@ static int adjust_scalar_min_max_vals(st
- 	if (sanitize_needed(opcode)) {
- 		ret = sanitize_val_alu(env, insn);
- 		if (ret < 0)
--			return sanitize_err(env, insn, ret, NULL, NULL);
-+			return sanitize_err(env, insn, ret);
- 	}
- 
- 	/* Calculate sign/unsigned bounds and tnum for alu32 and alu64 bit ops.
+ 	if (event->prog && event->prog->type == BPF_PROG_TYPE_PERF_EVENT &&
+ 	    !bpf_overflow_handler(event, data, regs))
 
 
