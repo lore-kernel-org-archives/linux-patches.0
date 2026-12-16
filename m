@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443881;
-	b=xeplOZhaRqpAx62MZCxW+aBg4BaWObwkhxahJ/CS9uSpLTIDAs6JnC1uuNGTyLizLtxP
-	 Uz5INwELLpIevz8gIh0XTOgYqqvLAEUlHfjJyTw3jR2lcOO4BKujUEF3a638yQNgJox5v
-	 05extuWA0wtQZCbhMhcI377OywOzshexwS25TjiyGzG8CSqtTq9luEqMCJZuQWuNPpjoz
-	 VbwE+O+uVePIevwU1YA4SHO35T2rR73HAQjx4TYNOJIsAazqylS9g8qB2XxwBgkFFvN6V
-	 pBhOBy+Imu9MUGvRCIo8cCJoFPtVPQgJNSpSdrysGIjYltm/p750rvQV391QJ9Lqgrw==
+	t=1797443884;
+	b=Mc2RGf8Lj4ZL5l1kKs7Yd6W8RG8jD7t+hkoMwTsIzLVtaYcdFAWsN5B54zKLqpzVjG7k
+	 YZtWxKqURb5VwOBT7gFDXqV2YxEKIgsAUVOHdKITLI6gmHZeV5CbxOM9O0iTfonHfljt6
+	 fBxbmNVdR0/cidwZcR+gYDw0T/BPg2r8PT72fEvYszrPxrAiTtpNU3wAdA9TPaSUu5RVA
+	 C5tfzEoydp27WsTVCgYjEM5BU2rUXlCWDrj/y1WrPVN9IT6kOoXmYjWuE7V5bTkybLnhr
+	 UdU06L+ozLoEvDNz7W/wk4SKE/YCcDvLjQjBQkkMxvMXjJkhOqzbYIH4WK7jag0gmxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443881;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443884;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nMuYpf2EKl44JcM78kuAYrkkQnFyaYsu5fcpOJr49jA=;
-	b=sfk+HRK624dGyrgPANQ3bD4UVGA0XHfbPah9Y9GR4eiWsJZ5o2va0T6p+thj6PEpsdaQ
-	 7hwqpzyRg7mWp9WNzNQBDGI/DoytsZd3npk0XgzN0ig/DgslHao1d1vtBzkenJyxW3CXw
-	 zA7kDWhwUkP8pibTutsWuDe13Bj2EI02B6N9AUmuoRh6yjG1akbfa/uirrXETOKeF+1jm
-	 okQlckTsNoXQYhCzgy4/OySOrVuHDh9Uf5Ge4TFoErRSx6J3Mpi6S+1kViWQ55D1vJD9W
-	 HmXLI8QwPkQVuk5EdrDEFB+5u1JnaUt4Z0HdBhRC8+488SJDxtgtfnrQn4Xpmvrn5Ww==
+	bh=G2TIbLJBYs3nI3D3SZNPb4A6lFxztVCi6RZVaE2gRFw=;
+	b=OPSBmvaTsdilcnYtSr7zR3MMT4UyOCNGm4W9sXotZnaza17rwS2CiaycVXhDfWIKez4L
+	 eN/17LiFhT2lihDa4tZfoS73c5NYEnCd8Ilkw93c16L+MyC5QNHdq7jSlLZ/AFRIzy0Fo
+	 taLozLfoO2au4v4cVzc4D5gkLPrqwQOZmUI6qA1KhJTuIiHQUsepWvR34n2YqjyKouDNS
+	 S8Om1NhtwDM95YbJQwjIfufrTHvaTXiVHuIIsgn+PAP4TnTMILcXrIcbOd5tm1xk/CCox
+	 0xSNozUkD5OjFls8zYQMGTr7GjUe2HcA7JLzNjrK6FtmTkz3l5YddAthcN7oKdL+dGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gNIpDKJ7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRrgjWTX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B7D606A321;
-	Wed, 16 Dec 2026 17:58:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAF4606A337;
+	Wed, 16 Dec 2026 17:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gNIpDKJ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22FBB1F01562;
-	Wed, 16 Dec 2026 17:58:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DRrgjWTX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F7B31F00936;
+	Wed, 16 Dec 2026 17:58:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443881;
-	bh=nMuYpf2EKl44JcM78kuAYrkkQnFyaYsu5fcpOJr49jA=;
+	s=korg; t=1797443884;
+	bh=G2TIbLJBYs3nI3D3SZNPb4A6lFxztVCi6RZVaE2gRFw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gNIpDKJ7Rot2PiIPyxqTx1gpzmAPHGWJCJjKx+E2w9W5lrcVw0mXlj/FQsulgVdx9
-	 KQ1ySih7zC2jY5L9NL8hCOl5mXiD2bjyvzmgmbADoyPytJyzCCQhWy2/H6rRVFZV8U
-	 7QwgKvVHz10PMfFEQxF9PP2Rz8k7z0y5LEGtYUj8=
+	b=DRrgjWTXRjn7oJyRyK2hx0Pfs67RnJ9LFr9i4ZMzqb4R5unQ8kbn5GWVrmGsoKPZj
+	 +SCPDJJKU3ArDqXZ9tmZqHA21ylelBjv0G95E0Auvi7+x4/IhFGzsDx9h8HWrJlnRZ
+	 8L0YrUKTOfd3FgCQAeuo+uoFUoT2XJq3/Jicbc1E=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.6 527/631] net: dpaa2-eth: recycle the UMEM frame on XDP_PASS in zero-copy
-Date: Wed, 16 Dec 2026 15:51:43 +0100
-Message-ID: <20261216145308.211977207@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 6.6 545/631] Input: matrix_keypad - only stop and start active device across sleep
+Date: Wed, 16 Dec 2026 15:52:01 +0100
+Message-ID: <20261216145308.685475446@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,48 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
+From: Lee Jones <lee@kernel.org>
 
-commit 5a3d7fad06b5ea74280f6b14ad837f45d1f19d0f upstream.
+commit 853cdc5a9518cf7db444dff499ffcb530fe99560 upstream.
 
-dpaa2_xsk_rx() copies the frame into an skb and hands it to the networking
-stack, but never returns the UMEM frame to the hardware buffer pool. The
-frame is neither redirected nor recycled, and ch->buf_count is left
-untouched, so dpaa2_eth_refill_pool() never runs: after
-DPAA2_ETH_NUM_BUFS (1280) XDP_PASS packets per channel the pool is empty
-and the queue stops receiving.
+matrix_keypad_suspend() and matrix_keypad_resume() unconditionally call
+matrix_keypad_stop() and matrix_keypad_start() without holding
+input_dev->mutex or checking whether the input device is active.
 
-The non-zero-copy path does the same copy through dpaa2_eth_copybreak()
-and calls dpaa2_eth_recycle_buf() after dpaa2_eth_receive_skb(); the
-error path of dpaa2_xsk_rx() recycles the buffer as well. Do the same on
-the XDP_PASS success path.
+When the keypad has no open users (or is inhibited), row interrupts are
+already disabled and keypad->stopped is true.  Suspending calls
+disable_row_irqs() a second time, unbalancing the IRQ disable depth, and
+resuming clears keypad->stopped and schedules keypad->work.  If the
+device is subsequently unbound while still unopened, Input core skips
+the close callback (matrix_keypad_stop()) during unregistration, leaving
+keypad->work pending or running after devres frees struct matrix_keypad.
 
-Not tested on DPAA2 hardware: the defect was found by reading the code
-and reproduced with a userspace harness that extracts the real function
-from the tree, compiles it against mocks and simulates the pool
-accounting.
+Acquire input_dev->mutex in both sleep callbacks and only stop or start
+scanning when input_device_enabled() is true.
 
-Fixes: beb1930f966d ("dpaa2-eth: recycle the RX buffer only after all processing done")
+Fixes: bab7614d6d1b ("Input: add support for generic GPIO-based matrix keypad")
+Closes: https://sashiko.dev/#/bug/linux-340f2a74-becb-415d-b1c2-6da8f05a8bd8
 Cc: stable@vger.kernel.org
-Signed-off-by: Pierpaolo Iannelli <pierpaoloiannelli18@gmail.com>
-Link: https://patch.msgid.link/20261126151816.173729-1-pierpaoloiannelli18@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261127145209.2884170-4-lee@kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/freescale/dpaa2/dpaa2-xsk.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/input/keyboard/matrix_keypad.c |   10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
---- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-xsk.c
-+++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-xsk.c
-@@ -142,6 +142,9 @@ static void dpaa2_xsk_rx(struct dpaa2_et
- 	/* Send the skb to the Linux networking stack */
- 	dpaa2_eth_receive_skb(priv, ch, fd, vaddr, fq, percpu_stats, skb);
+--- a/drivers/input/keyboard/matrix_keypad.c
++++ b/drivers/input/keyboard/matrix_keypad.c
+@@ -244,7 +244,10 @@ static int matrix_keypad_suspend(struct
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	struct matrix_keypad *keypad = platform_get_drvdata(pdev);
  
-+	/* The packet was copied into the skb, return the frame to the pool. */
-+	dpaa2_eth_recycle_buf(priv, ch, addr);
+-	matrix_keypad_stop(keypad->input_dev);
++	guard(mutex)(&keypad->input_dev->mutex);
 +
- 	return;
++	if (input_device_enabled(keypad->input_dev))
++		matrix_keypad_stop(keypad->input_dev);
  
- err_alloc_skb:
+ 	if (device_may_wakeup(&pdev->dev))
+ 		matrix_keypad_enable_wakeup(keypad);
+@@ -257,10 +260,13 @@ static int matrix_keypad_resume(struct d
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	struct matrix_keypad *keypad = platform_get_drvdata(pdev);
+ 
++	guard(mutex)(&keypad->input_dev->mutex);
++
+ 	if (device_may_wakeup(&pdev->dev))
+ 		matrix_keypad_disable_wakeup(keypad);
+ 
+-	matrix_keypad_start(keypad->input_dev);
++	if (input_device_enabled(keypad->input_dev))
++		matrix_keypad_start(keypad->input_dev);
+ 
+ 	return 0;
+ }
 
 
