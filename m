@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434978;
-	b=KxDnUTXK6M+Tjh8hgjnc7z9jD+LW1c3j/Cc0P8UqRF77s7kpOFgwqIPzN/iofpMwuOAk
-	 7DmmaOwrSFX9SjzKmQ9qs8qgVnjhkXL4lRQDlKSvBXm0PITsGBHmTO2EYGRiyBHhi7h5/
-	 jKSiD2SQAShrfu2z4JWDjC+Zg0aNkMhrNL3J8OQrPVVILV611tQ+6IOfE63eiGf+QJuYV
-	 3IhW51nmvtyBrf7ja2rpoOJ586FfUz++PkqHAReUtZzvIdeMSBkr+rwfgANjcWlF9lG+5
-	 YynfB6K5XldcQvNj45RbiAmxSYWV2CIPhww7cwBDfzYyh1zWMe2+EVek7Ihj9uIb0zA==
+	t=1797434981;
+	b=xg2TUmLYVaf4AvBGXDKegfBFXvccgXFLGfoPahR2CMCGS7MvkhuHshYtGAqTgIeESbG6
+	 a4GCuunaivkCbb5gElakqVlh/6ka5gQfBR6fRMDtRV1seBS+i72OLVHlzPLVqL9e4p8FJ
+	 n7xLK8KBs/xk8FtjEweS4qFLq8yN9etSvBToCEN+9bBmCnIyMf68ZDMekVhJxDIKoPtN0
+	 5Bun0r6xqTdcQEIfkPmnyORr8lRJExx8RiYZs5AS16q8tGTETESiEd4YNXaa5Gfqdbgke
+	 fMScDgcMaS/s67mjpxrPK0bHxMMMwmwdqusRnz64v9OGATH9iBpSZ81at79g1wgPlqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434981;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kdfuMutsZvwBgKD6MMGC+eAbXHWQ/RyY0gZYZOl8k5A=;
-	b=WJl1IFb9wcAIqoetf6aQbIj/JrVNW226aeKSr2WeaCmANkAFe0mFj/2bXPMWBma+Kvtt
-	 wni+yiQK/k29kOHBgTH5NXB87cwRULiDOj1X4Um799LhJQIOvpa/BiN5kR0Y7WHx40Kmg
-	 oqOs37gBTOvtVDlTDy77t3UcGZ1DLBzR0k3q5bncDXkGGjKhJNUqVW3mEEOojf6maagrR
-	 ubo12DcVhvNUoDXqBN9sT2BnigQXO1Gbk8gsgIAHzQ0/UU5bzCGbtUZujbjZSvcaxJ4t/
-	 +j6xCz67F3DpaZ/cwzG3ID+9VmTHoacluSP3Z5sON5iWiqQiP24q5yAU0QZuYB2N/NA==
+	bh=zjk1iNKkQAQQ1auCKW2RCOxcawSyCK9NoDkIim4/1LU=;
+	b=lrscmqurNeJu6VC1o/PBTcNT9gT5Q0sfiKvd0IGN0WKbTE6nQHas873oTNtXsVGX5XkY
+	 zMZvxJDX0yvFG1vcVHHZYr9yxYd4SRST0RbVpPDBooKiUrA2nch6QqrS8tqnbUpevlH+k
+	 b7bfqQgCrk8SkRFyVsv+SwUIvK74MgEI6j4hWvbFRQxHSF01HZAnm07pGpHHjrm2soxOc
+	 i5Ih+fTj07MzSVhQuyVQ4QnyaJS2KcFVsmVeN1YwDzLYrc36eHrg8E5HpikMCqNNbyGFt
+	 RBEGQoIa38qD37Ot27o1RBUD8PgjWp5ChXjRzlAvlWb0g8SzWMtziPyVuZvDLds4hFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WljQ2yi2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VMIsYNlL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9A9606A320;
-	Wed, 16 Dec 2026 15:29:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C6F2606A31D;
+	Wed, 16 Dec 2026 15:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WljQ2yi2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71E881F01562;
-	Wed, 16 Dec 2026 15:29:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VMIsYNlL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540EC1F00936;
+	Wed, 16 Dec 2026 15:29:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434978;
-	bh=kdfuMutsZvwBgKD6MMGC+eAbXHWQ/RyY0gZYZOl8k5A=;
+	s=korg; t=1797434980;
+	bh=zjk1iNKkQAQQ1auCKW2RCOxcawSyCK9NoDkIim4/1LU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WljQ2yi24z/pFzTJuDjy8EMAoSrg50g1NRh18uj/HENZTewZeSeRiYMH6vx9nqKGT
-	 c5yfmUVYsvlQpOLH6TdR6ise7ag04f666W7+R8WAGMRPzNjkxLX5qBosMLh6ImTxAX
-	 ottgvALmrWcEA4vS19f/2EHzigJMGnOAaMbWzkBk=
+	b=VMIsYNlLmdCnWyzlK4ADWgC2CKt7vEibnU7XQoJQbwkbwrWoBQeSRca/aMozpH+nr
+	 6Foq5eB1gBOoqnhoT2x6+NNrnpsNDrJCbqM1DzB92tCNm4d5A6E6tzcCTHNGJoHKLw
+	 HzxmkBQmUVy8BRXmc/cPieYB/NNsuq9aldI9f6Qs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hanxiang Xu <xuhx@hust.edu.cn>,
+	Jeremy Bryan Smith <helamonster@gmail.com>,
+	Zhang Heng <zhangheng@kylinos.cn>,
 	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0498/1124] ALSA: ctxfi: wait for a running system-timer callback in the free path
-Date: Wed, 16 Dec 2026 15:43:59 +0100
-Message-ID: <20261216145354.954747512@linuxfoundation.org>
+Subject: [PATCH 7.3 0499/1124] ALSA: hda/realtek: Fix mute LEDs on ThinkPad X1 Carbon 6th
+Date: Wed, 16 Dec 2026 15:44:00 +0100
+Message-ID: <20261216145354.980513744@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,52 +68,36 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hanxiang Xu <xuhx@hust.edu.cn>
+From: Zhang Heng <zhangheng@kylinos.cn>
 
-commit 0d5c191586820816616028040f7facb21c2ecef9 upstream.
+commit 715cab5c2b0a4bc8da0799b67993fdf6d7bc6a10 upstream.
 
-Currently, ct_systimer_free is aliased to ct_systimer_prepare, which
-calls timer_delete_sync_try(). While ct_systimer_prepare() must remain
-non-sleeping because it can run under the PCM stream lock, using
-timer_delete_sync_try() in the free path is unsafe: if the timer
-callback is concurrently running on another CPU, timer_delete_sync_try()
-returns -1 without waiting for completion. The caller then proceeds to
-free the ct_timer_instance object, resulting in a use-after-free in the
-still-running timer callback.
+ALC285_LENOVO_DAC_RENAME is not chained to ALC269_FIXUP_THINKPAD_ACPI,
+so the vendor fallback that registers the mute LEDs is skipped.  Chain
+it to restore the LEDs.
 
-Replace the ct_systimer_free macro with a dedicated function that calls
-timer_shutdown_sync(), which waits for any running callback to finish
-and prevents the timer from being rearmed before the instance is freed.
-
+Fixes: 108704eecab9 ("ALSA: hda/realtek: Rename Line Out control to Headphone on ThinkPad X1 Carbon 6th")
 Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
-Link: https://patch.msgid.link/20261126202600.1-1-xuhx@hust.edu.cn
+Reported-by: Jeremy Bryan Smith <helamonster@gmail.com>
+Closes: https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2174970
+Signed-off-by: Zhang Heng <zhangheng@kylinos.cn>
+Link: https://patch.msgid.link/20261126100731.903504-1-zhangheng@kylinos.cn
 Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/pci/ctxfi/cttimer.c |    8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ sound/hda/codecs/realtek/alc269.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/sound/pci/ctxfi/cttimer.c
-+++ b/sound/pci/ctxfi/cttimer.c
-@@ -111,11 +111,17 @@ static void ct_systimer_stop(struct ct_t
- 
- static void ct_systimer_prepare(struct ct_timer_instance *ti)
- {
-+	/* non-sleeping: also runs under the PCM stream lock */
- 	ct_systimer_stop(ti);
- 	timer_delete_sync_try(&ti->timer);
- }
- 
--#define ct_systimer_free	ct_systimer_prepare
-+static void ct_systimer_free(struct ct_timer_instance *ti)
-+{
-+	/* may sleep: wait for a callback running on another CPU */
-+	ct_systimer_stop(ti);
-+	timer_shutdown_sync(&ti->timer);
-+}
- 
- static const struct ct_timer_ops ct_systimer_ops = {
- 	.init = ct_systimer_init,
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -7272,6 +7272,8 @@ static const struct hda_fixup alc269_fix
+ 	[ALC285_LENOVO_DAC_RENAME] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc285_lenovo_dac_rename,
++		.chained = true,
++		.chain_id = ALC269_FIXUP_THINKPAD_ACPI,
+ 	},
+ 	[ALC287_FIXUP_YOGA9_SPEAKER2_TO_DAC1] = {
+ 		.type = HDA_FIXUP_FUNC,
 
 
