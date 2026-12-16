@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445380;
-	b=SQqOCy6pVq/ktaoGpfj4CP0KJxK5/gaqlNz4m16h6zLihkWVxCd+2C4uX9EQH8K3sgff
-	 IV7DhIHwzzd1DvRs+UCK2gdqCqNUYnocGA90Wgf4bHkjG0WKh7RWzn9KA5PTPo8Njc0r/
-	 K009ah3+QTc0LtxDjacES933VquD/xnVDmvQT2oqLKnPbAACkwiH4O5MOBgnU0/7DxGnA
-	 yXm8YvYTnl7P8QYTYVA7Y02YPbMp6mVO6kf59eUY76TJ9WGuN/TIxVwHBnhEySjTwiS9F
-	 3RZlWdUokJxYi8n+fTf1+pdP83usArxTx94/V01lRpoAmg/kbx8H0D10uJauw/+D/eA==
+	t=1797445383;
+	b=Xtw2M4x+TePqpqZ0pov/bIA3WMKhGO2uAbkUpmnEfYIa1RRPhoviiG19AOPImUddK294
+	 QLqkyzyQ8U/fEK0aGXE5ADloxwj5lY0SiYkeY4BVxlWVCNnZKN+Al/XnFKxQXU2EiolIp
+	 sXWKq1bVgQ8uAXCdJuD6PjFmWri/u9g9XTF8qZMTMq24yBx40xmuzok75c2V2VQzdX7Ds
+	 hBTS8RqNpi716mLYNDB9ZvB4SaY02AsZzenjnM/gcxz/dI0Y4IcAMT5lAn5+xdBPujl9S
+	 x6hjsD8fr1xJrXd2FgMFB0QRyvJJ6p0ukVdicql5QtM16fBO7NY4ENTt4RqmiRq8sCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445380;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445383;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Gu0DrXUvXGzB2Cj8tJ7t/TpbBbSuMJcGGYtv6yBLfpE=;
-	b=ksdWtY18otW6nwwtqhPHlqQwZ91OtaQpf2VaZOatElcJHAMTkjM97Im8h4YwFfdXn5al
-	 RwHfnGsw4EtkEQW4SMJpPrwPBLrfNnLhXgSj+PludRweC5a3vkv+TP9SVfVWJl4ql1OQy
-	 y9fK+dJB+DtQ46O/3xNY7DNocnqfsSAzPSoXeFBy/MG7FtXjDuhWsVxyvtLhUNyI3Ckhj
-	 qCoHuQREcZj8IPUqPTvLPYaEEYSmDXT2vm2MTHYjJd/GNBCzjVcO4+w2QTt+DS/qvxkyc
-	 8bl1OLKv08f9OToyQtBvmj4aMo5coyKMsNIMBw5rcP4qyUx31hy9zlfyRL2cZBHHU0w==
+	bh=3n5n6c9V5xLCvxZat/Z/dG+chpbnoK5bs4T0ON5IvBg=;
+	b=F3yWFLSV9mcjzLC3IupqWJCFCnmZqQwFgbPDo/H2s0aAtEYz4o6ZliQ1h2RNlIq4VAA8
+	 YXf8mD4CL/ezhjnvyuyDjPIBwvmr/oFYSzqyoSQkdNE+PEhEmGAYTD9/LjhruJ3jzdZkT
+	 nV+4f3DpE3jJtqTHqwlqX4mNk12aw5P62iZfoQ1MLAe0PbbPN74bpvJDdGxfIZHCLBnen
+	 +pPYccJcxETP73g/S/S8169NGd3FDN5wXxG6hlu4/2sXWl8B49xGa5KQWbU6lwykf+IY/
+	 4RO/rL56wj8T23sT+QkuoW/NK2wPXBCG8NdDDjfgeKPG0QQDpdeTLk0L0HIxro2qqMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IgPCg3BO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEV3vKYf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D73606A321;
-	Wed, 16 Dec 2026 18:23:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 906D9606A31D;
+	Wed, 16 Dec 2026 18:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IgPCg3BO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149D01F00936;
-	Wed, 16 Dec 2026 18:22:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vEV3vKYf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBF61F01562;
+	Wed, 16 Dec 2026 18:23:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445380;
-	bh=Gu0DrXUvXGzB2Cj8tJ7t/TpbBbSuMJcGGYtv6yBLfpE=;
+	s=korg; t=1797445383;
+	bh=3n5n6c9V5xLCvxZat/Z/dG+chpbnoK5bs4T0ON5IvBg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IgPCg3BOi3YC/XfQKoarFf6x16AyQf94pQVQO/mVrm9r1eEC4WaZ2vShy3mdXXbH1
-	 42F28Kxwt+5OVLIBdfH44CRtzKtMj84W2dK1iaMUfStkVhOZdIU8pnbzT15/3dDdpi
-	 U5KYFQ2CVVDmjW4DEVUkOtqEvUd0+uxgALzHx5M8=
+	b=vEV3vKYfxFh1tCbSXBuxLTRpQ8HRvO3MT04KbOa/HiLrV04B+0KoR9/LcpmWHJu4/
+	 EFN3MFa7svXKCkccIHHwWhxxUZc5YXmBdIz+NT72Dx+MV/7HggscK4bh3ncrBLhKl/
+	 Xh2Z/ZVXzm+FsgogGMdlqq9YGlf6RobbB6iidR70=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Orgad Shaneh <orgads@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>
-Subject: [PATCH 6.1 439/540] mtd: cfi_cmdset_0002: also clamp the write buffer of an x16 part strapped to x8
-Date: Wed, 16 Dec 2026 15:51:36 +0100
-Message-ID: <20261216145258.416982325@linuxfoundation.org>
+	Sung Byeongchan <tjdqudcks0424@naver.com>,
+	Serge Hallyn <serge@hallyn.com>,
+	Guicai Ma <maguicai@kylinos.cn>,
+	Micah Morton <mortonm@chromium.org>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.1 440/540] safesetid: use real GID for GID policy lookup
+Date: Wed, 16 Dec 2026 15:51:37 +0100
+Message-ID: <20261216145258.444777259@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,69 +70,76 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Orgad Shaneh <orgads@gmail.com>
+From: Sung Byeongchan <tjdqudcks0424@naver.com>
 
-commit e21e7d66b4ef880df7919d19269057cab08efb9c upstream.
+commit 6fcbf4d870209160f85553f3c8dacef771cec0c0 upstream.
 
-Commit cfc5ebc9540e ("mtd: cfi_cmdset_0002: cap the write-buffer chunk
-at 256 bytes on an x8 device") limits a Write to Buffer to 256 bytes
-when cfi->device_type is CFI_DEVICETYPE_X8, because do_write_buffer()
-sends the word count as a single bus word and an 8-bit data lane
-truncates it.
+SafeSetID policies constrain the ID transitions available to a task for
+each source ID.  id_permitted_for_cred() always builds that source key
+from the old real UID, even when it is checking a GID transition.  If the
+real UID and real GID differ, the policy attached to the real GID is
+therefore missed and the lookup can return the unconstrained default.
 
-The M29EW that commit was written for is an x16 part strapped to x8.
-The probe reports it as
+On current mainline, a test task with real UID 1000, real GID 2000 and
+only CAP_SETGID obtained non-allowlisted GID 2002 despite a 2000:2001 GID
+policy.  The bypass reproduced for setgid(), setegid(), setregid(),
+setresgid(), setfsgid() and setgroups() across three clean QEMU boots,
+and enabled access to a synthetic group-protected resource.  This shows
+a SafeSetID GID policy bypass and group privilege expansion; it does not
+show direct UID 0 elevation or a universal local privilege escalation.
 
-  phys_mapped_flash: Found 1 x16 devices at 0x0 in 8-bit bank.
-  Manufacturer ID 0x000089 Chip ID 0x00007e
+Build the source key from the old real UID for UID policy checks and the
+old real GID for GID policy checks.  In three fixed-kernel boots, all
+tested non-allowlisted transitions were blocked while the allowed target,
+existing-ID, no-policy and UID-policy controls, and the existing SafeSetID
+selftest continued to pass.
 
-so its device_type is CFI_DEVICETYPE_X16, the clamp does not apply, and
-every full 512-byte chunk still times out:
-
-  MTD do_write_buffer_wait(): software timeout, address:0x002203ff.
-
-What limits the count is the width of each device's data lane, not the
-part's type. Test that instead: map_bankwidth(map) / cfi_interleave(cfi)
-is 1 for an x8 part, for x8 parts interleaved on a wider bus, and for an
-x16 part in an 8-bit bank.
-
-On the board (Octeon CN6335, the same M29EW) writes of 1, 2, 32, 64 and
-256 bytes to an erased partition read back correctly and 512, 1024,
-2048 and 4096 failed with the timeout above; with this patch every size
-up to 64 KiB reads back correctly and the u-boot environment can be
-saved from Linux again.
-
-Fixes: cfc5ebc9540e ("mtd: cfi_cmdset_0002: cap the write-buffer chunk at 256 bytes on an x8 device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
-Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Fixes: 5294bac97e12 ("LSM: SafeSetID: Add GID security policy handling")
+Assisted-by: OpenAI Codex
+Signed-off-by: Sung Byeongchan <tjdqudcks0424@naver.com>
+Reviewed-by: Serge Hallyn <serge@hallyn.com>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Acked-by: Micah Morton <mortonm@chromium.org>
+[PM: corrected the subject line]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mtd/chips/cfi_cmdset_0002.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ security/safesetid/lsm.c |    8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
---- a/drivers/mtd/chips/cfi_cmdset_0002.c
-+++ b/drivers/mtd/chips/cfi_cmdset_0002.c
-@@ -288,13 +288,14 @@ static void fixup_use_write_buffers(stru
+--- a/security/safesetid/lsm.c
++++ b/security/safesetid/lsm.c
+@@ -147,13 +147,16 @@ static int safesetid_security_capable(co
+ static bool id_permitted_for_cred(const struct cred *old, kid_t new_id, enum setid_type new_type)
+ {
+ 	bool permitted;
++	kid_t source_id;
+ 
+ 	/* If our old creds already had this ID in it, it's fine. */
+ 	if (new_type == UID) {
++		source_id.uid = old->uid;
+ 		if (uid_eq(new_id.uid, old->uid) || uid_eq(new_id.uid, old->euid) ||
+ 			uid_eq(new_id.uid, old->suid))
+ 			return true;
+ 	} else if (new_type == GID){
++		source_id.gid = old->gid;
+ 		if (gid_eq(new_id.gid, old->gid) || gid_eq(new_id.gid, old->egid) ||
+ 			gid_eq(new_id.gid, old->sgid))
+ 			return true;
+@@ -161,11 +164,10 @@ static bool id_permitted_for_cred(const
+ 		return false;
  
  	/*
- 	 * The word count of the Write to Buffer command is a single bus
--	 * word per device, so an x8 device can be told to program at most
--	 * 256 bytes however large a buffer it advertises - including when
--	 * several of them are interleaved on a wider bus, where CMD()
--	 * replicates the count into each device's lane and it is truncated
--	 * there.
-+	 * word per device, so a device on an 8-bit data lane can be told
-+	 * to program at most 256 bytes however large a buffer it
-+	 * advertises: an x8 part, x8 parts interleaved on a wider bus
-+	 * (CMD() replicates the count into each device's lane and it is
-+	 * truncated there), and an x16 part strapped to x8, which the
-+	 * probe reports as an x16 device in an 8-bit bank.
+-	 * Transitions to new UIDs require a check against the policy of the old
+-	 * RUID.
++	 * Transitions require a check against the policy of the old real ID.
  	 */
--	if (cfi->device_type == CFI_DEVICETYPE_X8 &&
-+	if (map_bankwidth(map) / cfi_interleave(cfi) == 1 &&
- 	    cfi->cfiq->MaxBufWriteSize > 8) {
- 		cfi->cfiq->MaxBufWriteSize = 8;
- 		mtd->writebufsize = cfi_interleave(cfi) <<
+ 	permitted =
+-	    setid_policy_lookup((kid_t){.uid = old->uid}, new_id, new_type) != SIDPOL_CONSTRAINED;
++	    setid_policy_lookup(source_id, new_id, new_type) != SIDPOL_CONSTRAINED;
+ 
+ 	if (!permitted) {
+ 		if (new_type == UID) {
 
 
