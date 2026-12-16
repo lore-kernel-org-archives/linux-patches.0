@@ -1,51 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439888;
-	b=esvR50JdZhdXTUhHurf2IP7qukse0Cnngfi8EH6F6pEldjG5LqrZRaEt/XTCdPCvROIr
-	 YV9B/6Ylnh4TxXoTA1Lm3/DfpmLOMu/ssctUtObgvLyJY1jWPFls9AGiyKPGyEzOFs1BC
-	 YH3Mf8rQE/KIB17Qo+3a80PQyt1C9gN1ukirOTrYeZCFgOG+gZmkJmrwVrlQulIplbrS4
-	 YQf9YfEMJe8eZZwqk6uRHvOdlZJfdhwx/MvrgLXO7FPzHmec2rVcwkVqGgjBwqx+ERNVP
-	 Vh0VYf4a6fRH0XBh4RHDJZorvdpaaaey8belZ+caraCCxhbmsifL8rJjO8GKKfoURaQ==
+	t=1797439891;
+	b=KkVXCajGToxbYO6b1nYBIjGMt8+6XgTdpJmfsNfxWr2jXLqjvpyYfBvBq6XqnfkBuKso
+	 Z9ungi2HpLnKbsKPYLflrdsjEmfYGS89inOF+64muEw35E4TlnKplAEgqMY964DiUyYrF
+	 pm0smVPXngN2C7mwXXga6LoZrbsMbNfZDibclt+qtcSiCBInhsaEa1PAMGdBMOZ0pL4iN
+	 6cPfB5Wca35X7Z8pKPXojUJedjksZ9hkYxzcTkCu/2JcgXx851ZbK0v5Swx1vZmc5F/gS
+	 dR35ntivS4/5z9Ukoct3ZQhAjlY+raNqKdsv4Uw/IPHDz+unApdWsaSPycAuwk6EMpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439888;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439891;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zcbpAad4s7q1F5/DxtxKQovg4DMQ2g5BxQ8DMniiWio=;
-	b=4i3EhUZrVAdUYlpmlPMSKTIT+wtm9L6096Ef7Al20c2UpA5Cq7obRM92Kobhy5Iclywj
-	 mR7q0UCBuR4DAG59/vqHoTRfw3ZDgu4LKcb/I0A3zDxCBxk1yK4a7JQytTu/fU3T/BBV2
-	 QhSiHOUxKIjAtAhy3/91ALPYM3HBiIqsJ3OEo2gQNYUJqXWhV9iuVOspBJZmTaa5FwTHi
-	 cLoqoCG+wibJdV0+fvlU9K2Nu9z6LK3YOISBuOnwgUWUKvVAHjZ2t+Bmv7o3zWPlGhcaY
-	 SYI3KSjRNoazqbAnjzlMXV3u+hmumeiE+5X3VN/AUDnfTRr+wMMi9N7GLxY44M43qgQ==
+	bh=JhhXUKmZkQ348NjDFN+JZRaj76jk62+fJfYHisEqyW4=;
+	b=FBkFMUm9UUGVB3WFkMho4Cbuly/nb8nCGi5oK/hZI8KGKeT5JkyEsWSLN6Kcl5rQpFYV
+	 yVkJUzkTLdSPr/Rkz+nBIAa1/opwRwQHeYv5bfXiVgk8474naeY2ZDP073YsKkn99EfNR
+	 1sp2VhNgBfnfsypA3QEJ4n6oZTnpsl/MI4kmFRrgd6ytDczIYlOrEmsjU2Lvqjbe89ls2
+	 sQ1KY2J7MXSueLSKGXvrLGzzEKxNe939t1DUaatRAmF9PncPa0JhrDv7rAr1s/LUOAyt5
+	 ne8soKRU3/tfo9feM9/fkUtz6MMuVjFXA5Cchq7itC7e/FbxFK3ki542V24XtUHuY7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y9Q+0XY+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ckjSpTEv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB07C606A320;
-	Wed, 16 Dec 2026 16:51:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5B7606A31D;
+	Wed, 16 Dec 2026 16:51:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y9Q+0XY+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 279621F00936;
-	Wed, 16 Dec 2026 16:51:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ckjSpTEv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EA51F00936;
+	Wed, 16 Dec 2026 16:51:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439888;
-	bh=zcbpAad4s7q1F5/DxtxKQovg4DMQ2g5BxQ8DMniiWio=;
+	s=korg; t=1797439891;
+	bh=JhhXUKmZkQ348NjDFN+JZRaj76jk62+fJfYHisEqyW4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y9Q+0XY+8L5R3dGj3PdJ+cNSG21r4fKcAUvA34GXWqSUwBPL4gCwa7I874y3SDOYr
-	 uBF6qfOm0jXSGz9CEpJbV7EyCskq4BnDB5/BiVRX3TyNZymkiq+6w0GlYcmIppHMvV
-	 JbCOe0ofxhzR06ieU3qBltCH0JruzHrpwUYwRw8c=
+	b=ckjSpTEvZYbt25IS9oQUWS1pqgj0wCFw1ONfo4V0vswRCAhfhi7ntsc1hCQv4R0HX
+	 uxf9uubkHnggPNApHnJK7BbnyCCsTNVxZNhEg7WXLf4gt+4zFgQZvprXIrxngQq2fr
+	 xKvunwno3HBJiDPn7ofQx79Y+SVBYUB2lnx4wNnc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuwei Chen <2522445001@qq.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.18 840/986] pmdomain: samsung: fix device node leak in exynos_pd_probe()
-Date: Wed, 16 Dec 2026 15:51:39 +0100
-Message-ID: <20261216145349.056188958@linuxfoundation.org>
+	miklos@szeredi.hu,
+	akpm@linux-foundation.org,
+	18670333770@163.com,
+	guoziyang25@nudt.edu.cn,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.18 858/986] selinux: check FILE__MAP when rechecking remapped backing files
+Date: Wed, 16 Dec 2026 15:51:57 +0100
+Message-ID: <20261216145349.491037127@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,32 +71,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuwei Chen <2522445001@qq.com>
+From: Stephen Smalley <stephen.smalley.work@gmail.com>
 
-commit 249b101e717607a60904d46101916133997e3ceb upstream.
+commit 1c8761d7cd8004646c585f2bfe639ee529a54652 upstream.
 
-exynos_pd_probe() looks up the parent power domain by calling
-of_parse_phandle_with_args() but never drops the reference to the OF node.
-Let's fix it.
+remap_file_pages() establishes a new mapping at a caller-chosen page
+offset, so it must pass the FILE__MAP check that mmap() performs.
+Give selinux_backing_file_recheck() a bool map argument:
+remap_file_pages() requires map on the user-visible file with the
+caller's credentials, and on every saved layer and the lowest backing
+file with the respective mounter's credentials. mprotect() keeps its
+existing checks, where map is not required on any layer.
 
-Fixes: c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular platform driver")
-Cc: stable@vger.kernel.org # v6.6+
-Signed-off-by: Yuwei Chen <2522445001@qq.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Cc: stable@vger.kernel.org
+Cc: miklos@szeredi.hu
+Cc: akpm@linux-foundation.org
+Cc: 18670333770@163.com
+Cc: guoziyang25@nudt.edu.cn
+Link: https://lore.kernel.org/lkml/CAEjxPJ5tOwBfXpqbb_pFkjtHGtrHYL_idAj=es9QDGE1qPLDBA@mail.gmail.com/#r
+Fixes: 82544d36b172 ("selinux: fix overlayfs mmap() and mprotect() access checks")
+Signed-off-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/samsung/exynos-pm-domains.c |    1 +
- 1 file changed, 1 insertion(+)
+ security/selinux/hooks.c |   33 +++++++++++++++++++++++++++------
+ 1 file changed, 27 insertions(+), 6 deletions(-)
 
---- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-+++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -153,6 +153,7 @@ static int exynos_pd_probe(struct platfo
- 		else
- 			pr_info("%pOF has as child subdomain: %pOF.\n",
- 				parent.np, child.np);
-+		of_node_put(parent.np);
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -4134,22 +4134,43 @@ static inline int file_map_prot_check(co
+  * Recheck a backing file that is already installed in a VMA.  Operations
+  * which do not go through backing_file_mmap() (mprotect() and
+  * remap_file_pages()) only have the lowest backing file at hand, so check
+- * the user file with the caller's credentials and every saved layer, then
+- * the backing file itself, with the mounter's credentials.
++ * the user file with the caller's credentials, then every saved mounter
++ * layer and the backing file itself with the mounter's credentials.
++ *
++ * remap_file_pages() establishes a new mapping, so it must also pass the
++ * FILE__MAP checks that mmap() performs, on the same subjects and objects;
++ * mprotect() only changes an existing mapping and must not require them.
+  */
+ static int selinux_backing_file_recheck(const struct file *file,
+-					unsigned long prot, bool shared)
++					unsigned long prot, bool shared,
++					bool map)
+ {
++	u32 av = file_map_prot_to_av(prot, shared);
+ 	int rc;
+ 
++	/* the user-visible file with the caller's credentials */
++	if (map) {
++		rc = __file_has_perm(current_cred(), file, FILE__MAP, true);
++		if (rc)
++			return rc;
++	}
+ 	rc = __file_map_prot_check(file, prot, shared, false, true);
+ 	if (rc)
+ 		return rc;
+ 
+-	rc = backing_mounters_has_perm(file, file_map_prot_to_av(prot, shared));
++	/* every saved intermediate layer with its mounter's credentials */
++	if (map)
++		av |= FILE__MAP;
++	rc = backing_mounters_has_perm(file, av);
+ 	if (rc)
+ 		return rc;
+ 
++	/* the backing file itself with its mounter's credentials */
++	if (map) {
++		rc = file_has_perm(file->f_cred, file, FILE__MAP);
++		if (rc)
++			return rc;
++	}
+ 	return file_map_prot_check(file, prot, shared, true);
+ }
+ 
+@@ -4202,7 +4223,7 @@ static int selinux_mmap_file(struct file
+ 	 * and a valid mapping can be denied by a spurious fd { use } check.
+ 	 */
+ 	if (file && (file->f_mode & FMODE_BACKING))
+-		return selinux_backing_file_recheck(file, prot, shared);
++		return selinux_backing_file_recheck(file, prot, shared, true);
+ 
+ 	return selinux_mmap_file_common(file, prot, shared, false);
+ }
+@@ -4304,7 +4325,7 @@ static int selinux_file_mprotect(struct
  	}
  
- 	pm_runtime_enable(dev);
+ 	if (backing_file)
+-		rc = selinux_backing_file_recheck(file, prot, shared);
++		rc = selinux_backing_file_recheck(file, prot, shared, false);
+ 	else
+ 		rc = file_map_prot_check(file, prot, shared, false);
+ 	if (rc)
 
 
