@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436723;
-	b=G7+/g+5l9vSCDJyECLJukRQZj4FgIpyOPBtpjpHVT+co8WWrX+FGj66Qq7pc6QWdDmm6
-	 1zt99j+7O8vSqcOaQ+Sz4G/OmUKtS/iQW3lMxqytCwNvOkZDcsV+AgIkL8bKyi6mokeOC
-	 SmyEan9/+emFDK0tyGPVqMSCpHIdrjWJnFNkAh3Gi+Ap1BbeXXHAnvsWs1jrZNdyzhV8L
-	 fMDsHXNctDQ18978inE3Ea0kTV+TWZ6JEiw1qikfOlsfMOQGi4ul+sBREsTjM1X7kDM9s
-	 yJcOcx/c3soH8uSB9o9xc4ombTCIeDgqRWVc+tJVBotweY2KPZISnBZ1nWSova6ygEQ==
+	t=1797436726;
+	b=eUa43oryMi6DjpyiFTy3eGBKG3JETP2HaZTeq1mjAr+u6ReIKHd0WQHrsTtQFxGNobxz
+	 fGbcixZGw6iIe+03qi5JIZqy8NUGwYJuE4SyOXu/D8MVN6VY81srWtV+ZmVj8uIEtkSVe
+	 4nGQa9yNFa0FijeG6Pk9CW4iTeEr0qiC3w1N53AFSDS49xE2JQP4zqQEZWHkH7tfcWRif
+	 MIve/pWhhhR06CS5nyF+tPUWHuB/5wSvmn6r5IAJSlNVo0baC31uOVJg6ZhwbyCRKHQnG
+	 MzstP5rAYS8h3NH6kPY0M6ip4u97c/Fw4n06dTaLKmjCDlSQhzqQa4XY4Q0ECMvCjbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436726;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=cvCHwbPHj5a/n6/Imd7zr+CDkfKvcWe9WOXgnuex1MI=;
-	b=mgegVeLLbI+uOWhQEw8YyWsuNmomU2QW/drhVJ/ThZXahmlKJULCixlo/DeeJhyv5/Ls
-	 O8A1zYp9NSe7JqD2oPLePbyAIpSTYbOtGkttwGQohFJrIFBTesQIjAJtejQG7qB2zxzTI
-	 FuviXm9yoESR0WySTJPWP3bKp3FnUY7zo9SLl1FHvkUhJOG6Feeyu++GHn6aJb072OlIq
-	 TNtY4ifbStDiyCS3mzBmryvpl3Btq5Du0jDwqvmUKU53/oEG8alk+UygPhbQK03GFbL33
-	 xqzFmuAdlIoz6CH4ZZay+l9Noy9wyAL/nsVXbrfaTMUDBffM9KesH9FZNF/S0M0pDbQ==
+	bh=6UM1ydI0sgH7BR8TB26dZVGCqSF2w5iV6VM5cyPSSLA=;
+	b=vBVhcZyilSL2Wb04UF5pHll/VrJBBzvHeMH0Ms8BYGTgb6/G7LTc295lSZPBYYw1JUW5
+	 YU/hDnxLG8qjcuwfcyxcfrhMahqxqg74i1c+gP1IxeMHgXPk0ZVIvoX49xaWTHW+CvUSd
+	 I97Jm6vnZ08NxgZ5OQWzTKo4agZW1XmBpY7FyGJ9xuoxW9lYwak4KR9VXZdWPYRvehTz7
+	 Q5EUAUtheROTx+F7TRNC0wymVWW+EiWz9Pl2zexZH4n6Wqb8AV7JCRLLzNFXgSMANdTXj
+	 SlkNWpJ3Moko4EFcsb8tMDYfO54DivIpNKYId3zZ+/yd9VO93VrzgHhKFmnX4xr0JRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bMniSJFE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKWLHElm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8928A606A31D;
-	Wed, 16 Dec 2026 15:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE7B606A320;
+	Wed, 16 Dec 2026 15:58:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bMniSJFE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A17851F00936;
-	Wed, 16 Dec 2026 15:58:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKWLHElm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FE151F01566;
+	Wed, 16 Dec 2026 15:58:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436723;
-	bh=cvCHwbPHj5a/n6/Imd7zr+CDkfKvcWe9WOXgnuex1MI=;
+	s=korg; t=1797436726;
+	bh=6UM1ydI0sgH7BR8TB26dZVGCqSF2w5iV6VM5cyPSSLA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bMniSJFEJ9oWPJmeabQvLYJZ6v2OTnZscvKE4Dhb4EQA9JGlXqs3l9MRakA9LoXTE
-	 eska2HQe+dx7RQDPDnyyn5Pjv7nq5/z86hHwaG3fyjuVTGuVqO/AeOexqrXTqYDiuK
-	 Jymkk77oPW4S/8NInL6LTtqUFN1dzpECJYB69JJI=
+	b=gKWLHElmIydSdTPASDvZgMohR70cRPxPGJUu9F5HDqyORr0GyvoJb3to61fDi/YEM
+	 z2edT5Z3pqaueZthIqD9AeWmCzNPm+m+C3iCFV3tMpNyJhonmHtygu29/DRkdTghXX
+	 m5WfV+a4M+7gO4d9PKUwh6HL2tPyYeBz959UwKk4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Eric Dumazet <edumazet@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Waiman Long <longman@redhat.com>,
+	Tejun Heo <tj@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 036/986] ipv6: annotate data-races around sysctl.ip6_rt_gc_interval
-Date: Wed, 16 Dec 2026 15:38:15 +0100
-Message-ID: <20261216145330.400284875@linuxfoundation.org>
+Subject: [PATCH 6.18 019/986] cgroup/cpuset: Dont allow a child root partition under an isolated parent
+Date: Wed, 16 Dec 2026 15:37:58 +0100
+Message-ID: <20261216145329.898722333@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,71 +69,197 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Eric Dumazet <edumazet@google.com>
+From: Waiman Long <longman@redhat.com>
 
-[ Upstream commit 12eddc68574441b7fe319cf7726f1218f80e4e2b ]
+commit c0189e75d3b8355ed29fea33c184c3eb00dc273d upstream.
 
-Add READ_ONCE() on lockless reads of net->ipv6.sysctl.ip6_rt_gc_interval
+Although it is not typical for real users to create a complicated nested
+partition hierarchy, it is currently allowed to create nested root and
+isolated partitions. In addition, disabling or invalidating a partition
+should always be allowed especially when the cpuset is being deleted.
 
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
-Link: https://patch.msgid.link/20260115094141.3124990-7-edumazet@google.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+With a nested root and isolated partition hierarchy, it is possible
+that all active housekeeping CPUs can be exhausted when disabling or
+invalidating a root partition and returning its CPUs to the isolated
+parent.
+
+One way to avoid this problem is to disallow the creation of a root
+partition under an isolated parent. It is indeed a new limitation imposed
+on the existing cpuset partition functionality. However an isolated
+partition is usually a left node where scheduling and some other kernel
+noises are disabled. It doesn't make much sense to create a child root
+partition under an isolated parent and remove some CPUs from the set
+of isolated CPUs again. Creation of a child isolated partition under a
+root or isolated parent is still allowed.
+
+If a partition with child root partitions is converted to isolated,
+the child root partitions will be invalidated.
+
+The cgroup-v2 documentation is also updated to reflect this new
+limitation. New test cases are added to test_cpuset_prs.sh to verify
+this new behavior. Some existing test cases are also updated accordingly.
+
+Signed-off-by: Waiman Long <longman@redhat.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ adapted to 6.18.y: retain child scan; enable cpuset ancestors ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/ip6_fib.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ Documentation/admin-guide/cgroup-v2.rst       |  4 +++-
+ kernel/cgroup/cpuset-internal.h               |  1 +
+ kernel/cgroup/cpuset.c                        | 24 +++++++++++++++++++
+ .../selftests/cgroup/test_cpuset_prs.sh       | 22 ++++++++++-------
+ 4 files changed, 41 insertions(+), 10 deletions(-)
 
-diff --git a/net/ipv6/ip6_fib.c b/net/ipv6/ip6_fib.c
-index 094de7212b42f..90e48c846b595 100644
---- a/net/ipv6/ip6_fib.c
-+++ b/net/ipv6/ip6_fib.c
-@@ -1409,14 +1409,14 @@ static void fib6_start_gc(struct net *net, struct fib6_info *rt)
- 	if (!timer_pending(&net->ipv6.ip6_fib_timer) &&
- 	    (rt->fib6_flags & RTF_EXPIRES))
- 		mod_timer(&net->ipv6.ip6_fib_timer,
--			  jiffies + net->ipv6.sysctl.ip6_rt_gc_interval);
-+			  jiffies + READ_ONCE(net->ipv6.sysctl.ip6_rt_gc_interval));
- }
+diff --git a/Documentation/admin-guide/cgroup-v2.rst b/Documentation/admin-guide/cgroup-v2.rst
+index a62505e55dd07..929f5d8a9120d 100644
+--- a/Documentation/admin-guide/cgroup-v2.rst
++++ b/Documentation/admin-guide/cgroup-v2.rst
+@@ -2630,7 +2630,9 @@ Cpuset Interface Files
+ 	be retained, but behaves more like a "member".
  
- void fib6_force_start_gc(struct net *net)
- {
- 	if (!timer_pending(&net->ipv6.ip6_fib_timer))
- 		mod_timer(&net->ipv6.ip6_fib_timer,
--			  jiffies + net->ipv6.sysctl.ip6_rt_gc_interval);
-+			  jiffies + READ_ONCE(net->ipv6.sysctl.ip6_rt_gc_interval));
- }
+ 	All possible state transitions among "member", "root" and
+-	"isolated" are allowed.
++	"isolated" are allowed with the exception that a local child
++	"root" partition is not allowed to be created under an "isolated"
++	parent partition.
  
- static void __fib6_update_sernum_upto_root(struct fib6_info *rt,
-@@ -2447,6 +2447,7 @@ static void fib6_gc_all(struct net *net, struct fib6_gc_args *gc_args)
- void fib6_run_gc(unsigned long expires, struct net *net, bool force)
- {
- 	struct fib6_gc_args gc_args;
-+	int ip6_rt_gc_interval;
- 	unsigned long now;
+ 	On read, the "cpuset.cpus.partition" file can show the following
+ 	values.
+diff --git a/kernel/cgroup/cpuset-internal.h b/kernel/cgroup/cpuset-internal.h
+index 89acf907e7354..aa0180af19dde 100644
+--- a/kernel/cgroup/cpuset-internal.h
++++ b/kernel/cgroup/cpuset-internal.h
+@@ -34,6 +34,7 @@ enum prs_errcode {
+ 	PERR_HKEEPING,
+ 	PERR_ACCESS,
+ 	PERR_REMOTE,
++	PERR_ISOPARENT,
+ };
  
- 	if (force) {
-@@ -2455,8 +2456,8 @@ void fib6_run_gc(unsigned long expires, struct net *net, bool force)
- 		mod_timer(&net->ipv6.ip6_fib_timer, jiffies + HZ);
- 		return;
- 	}
--	gc_args.timeout = expires ? (int)expires :
--			  net->ipv6.sysctl.ip6_rt_gc_interval;
-+	ip6_rt_gc_interval = READ_ONCE(net->ipv6.sysctl.ip6_rt_gc_interval);
-+	gc_args.timeout = expires ? (int)expires : ip6_rt_gc_interval;
- 	gc_args.more = 0;
+ /* bits in struct cpuset flags field */
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index e1392c6333cf7..f2dd28b8a122b 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -63,6 +63,7 @@ static const char * const perr_strings[] = {
+ 	[PERR_HKEEPING]  = "partition config conflicts with housekeeping setup",
+ 	[PERR_ACCESS]    = "Enable partition not permitted",
+ 	[PERR_REMOTE]    = "Have remote partition underneath",
++	[PERR_ISOPARENT] = "Root partition is not allowed with isolated parent",
+ };
  
- 	fib6_gc_all(net, &gc_args);
-@@ -2465,8 +2466,7 @@ void fib6_run_gc(unsigned long expires, struct net *net, bool force)
+ /*
+@@ -2038,6 +2039,10 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+ 			part_error = PERR_CPUSEMPTY;
+ 			goto write_error;
+ 		}
++		if ((parent_prs == PRS_ISOLATED) && (old_prs == -PRS_ROOT)) {
++			part_error = PERR_ISOPARENT;
++			goto write_error;
++		}
  
- 	if (gc_args.more)
- 		mod_timer(&net->ipv6.ip6_fib_timer,
--			  round_jiffies(now
--					+ net->ipv6.sysctl.ip6_rt_gc_interval));
-+			  round_jiffies(now + ip6_rt_gc_interval));
- 	else
- 		timer_delete(&net->ipv6.ip6_fib_timer);
- 	spin_unlock_bh(&net->ipv6.fib6_gc_lock);
+ 		/* Check newmask whether cpus are available for parent/cs */
+ 		nocpu = tasks_nocpu_error(parent, cs, newmask);
+@@ -2126,6 +2131,13 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+ 			if (is_partition_valid(cs))
+ 				adding = cpumask_and(tmp->addmask,
+ 						xcpus, parent->effective_xcpus);
++		} else if ((parent_prs == PRS_ISOLATED) &&
++			   ((old_prs == PRS_ROOT) || (old_prs == -PRS_ROOT))) {
++			part_error = PERR_ISOPARENT;
++			if (old_prs == PRS_ROOT) {
++				cpumask_copy(tmp->addmask, cs->effective_xcpus);
++				adding = true;
++			}
+ 		} else if (is_partition_invalid(cs)) {
+ 			struct cgroup_subsys_state *css;
+ 			struct cpuset *child;
+@@ -3174,6 +3186,7 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 	int err = PERR_NONE, old_prs = cs->partition_root_state;
+ 	struct cpuset *parent = parent_cs(cs);
+ 	struct tmpmasks tmpmask;
++	int parent_prs = parent->partition_root_state;
+ 	bool isolcpus_updated = false;
+ 	bool disable_partition = false;
+ 
+@@ -3223,6 +3236,14 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 			enum partition_cmd cmd = (new_prs == PRS_ROOT)
+ 					       ? partcmd_enable : partcmd_enablei;
+ 
++			/*
++			 * It is not allowed to create a root partition under
++			 * an isolated parent partition.
++			 */
++			if ((new_prs == PRS_ROOT) && (parent_prs == PRS_ISOLATED)) {
++				err = PERR_ISOPARENT;
++				goto out;
++			}
+ 			err = update_parent_effective_cpumask(cs, cmd, NULL, &tmpmask);
+ 		} else {
+ 			err = remote_partition_enable(cs, new_prs, &tmpmask);
+@@ -3239,6 +3260,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 						  cs->effective_xcpus, NULL)) {
+ 			disable_partition = true;
+ 			err = PERR_HKEEPING;
++		} else if (parent_prs == PRS_ISOLATED) {
++			disable_partition = true;
++			err = PERR_ISOPARENT;
+ 		} else {
+ 			struct cgroup_subsys_state *css;
+ 			struct cpuset *child;
+diff --git a/tools/testing/selftests/cgroup/test_cpuset_prs.sh b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
+index ea36f24f38fc5..3a0d7d69a7de8 100755
+--- a/tools/testing/selftests/cgroup/test_cpuset_prs.sh
++++ b/tools/testing/selftests/cgroup/test_cpuset_prs.sh
+@@ -289,18 +289,16 @@ TEST_MATRIX=(
+ 								       A1:P0|A2:P1|A3:P0|B1:P1"
+ 	" C0-3:S+ C1-3:S+  C3     C4    X2-3  X2-3:P1   P2     P1    0 A1:0-1|A2:2|A3:3|B1:4 \
+ 								       A1:P0|A2:P1|A3:P2|B1:P1 2-4|3"
+-	" C0-4:S+ C1-4:S+ C2-4     .    X2-4  X2-4:P2  X4:P1    .    0 A1:0-1|A2:2-3|A3:4 \
+-								       A1:P0|A2:P2|A3:P1 2-4|2-3"
+-	" C0-4:S+ C1-4:S+ C2-4     .    X2-4  X2-4:P2 X3-4:P1   .    0 A1:0-1|A2:2|A3:3-4 \
+-								       A1:P0|A2:P2|A3:P1 2"
++	" C1-6:P1:S+ C3-6:P1:S+ C5-6:P1 .      .     P2      .      .    0 A1:1-2|A2:3-6|A3:5-6 \
++								       A1:P1|A2:P2|A3:P-1 3-6"
+ 	"C1-6:P2:S+ C3-6:P2:S+ C3-4:P2 .      .     C5-6     .      .    0 A1:1-4|A2:5-6|A3:5-6 \
+ 								       A1:P2|A2:P2|A3:P-2 1-6"
+ 	" C1-4:X2-4:S+ C2-4:X3-4:S+:P1 C3-4:X4:P2 \
+ 				   .      .      X5      .      .    0 A1:1-4|A2:2-4|A3:3-4 \
+ 								       A1:P0|A2:P-1|A3:P-2 ."
+-	" C0-4:X2-4:S+ C1-4:X2-4:S+:P2 C2-4:X4:P1 \
+-				   .      .      .      X1      .    0 A1:0-1|A2:2-4|A3:2-4 \
+-								       A1:P0|A2:P2|A3:P-1 2-4"
++	" C1-4:X2-4:S+ C1-4:X3-4:S+:P1 C3-4:X4:P2 \
++				   .      .      .      X1      .    0 A1:1-2|A2:3-4|A3:3-4 \
++								       A1:P0|A2:P1|A3:P-2 ."
+ 	" CX1-3:P1 CX1-3  CX1-3    .      .      .      P1      .    0 A1:1-3|A2:1-3|A3:1-3 \
+ 								       A1:P1|A2:P0|A3:P-1"
+ 
+@@ -335,8 +333,8 @@ TEST_MATRIX=(
+ 	" C0-3:X1-3:S+:P2 C1-3:X2-3:S+:P2 C2-3:X3:P2 \
+ 				   .      .    C4:X     .      .     0 A1:1-3|A2:1-3|A3:2-3|XA2:|XA3: A1:P2|A2:P-2|A3:P-2 1-3"
+ 	# Local partition CPU change tests
+-	" C0-5:S+:P2 C4-5:S+:P1 .  .      .    C3-5     .      .     0 A1:0-2|A2:3-5 A1:P2|A2:P1 0-2"
+-	" C0-5:S+:P2 C4-5:S+:P1 .  .    C1-5     .      .      .     0 A1:1-3|A2:4-5 A1:P2|A2:P1 1-3"
++	" C0-5:S+:P1 C4-5:S+:P2 .  .      .    C3-5     .      .     0 A1:0-2|A2:3-5 A1:P1|A2:P2 3-5"
++	" C0-5:S+:P1 C4-5:S+:P2 .  .    C1-5     .      .      .     0 A1:1-3|A2:4-5 A1:P1|A2:P2 4-5"
+ 
+ 	# cpus_allowed/exclusive_cpus update tests
+ 	" C0-3:X2-3:S+ C1-3:X2-3:S+ C2-3:X2-3 \
+@@ -455,6 +453,12 @@ TEST_MATRIX=(
+ 	" C1-6:P1:S+ C3-6:P2:S+ C5-6:P2 .  .    P1      .      .     0 A1:1-2|A2:3-4|A3:5-6 \
+ 								       A1:P1|A2:P1|A3:P2 5-6"
+ 
++	# Creation of root partition under an isolated partition is not allowed
++	"  C1-3:S+:P2 C2      .      .       .     P1     .      .     0 A1:1-3|A2:2 A1:P2|A2:P-1 1-3"
++	"  C1-3:S+:P2 C2      .      .       .     P2     .      .     0 A1:1,3|A2:2 A1:P2|A2:P2  1-3"
++	"  C1-3:S+:P2 C2:S+:P2 .      .       .     P1     .      .     0 A1:1-3|A2:2 A1:P2|A2:P-1 1-3"
++	"  C1-3:S+:P2 C2:S+:P1 .      .       .    C2-3    .      .     0 A1:1-3|A2:2-3 A1:P2|A2:P-1 1-3"
++
+ 	#
+ 	#  old-A1 old-A2 old-A3 old-B1 new-A1 new-A2 new-A3 new-B1 fail ECPUs Pstate ISOLCPUS
+ 	#  ------ ------ ------ ------ ------ ------ ------ ------ ---- ----- ------ --------
 -- 
 2.53.0
 
