@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443002;
-	b=imDLAyQ7zcYBecrNrgO3S+cXAnToH0Prr5hpulqloPtVRJqDQJYkxbNcF6Fs7pqljPEE
-	 BW7S1CfDVzE0jsRlBsml9LemAbU32+b0o/XKtRHwUtOIlgkCOP7IXnf0gurj25/f2Tg9A
-	 QwAAUDfNo96+0KkV8v1IJhnzyUo8C/JArvrfEmRrUT989mdMOhfyBLSZi3RJcgPjxMLUv
-	 47Xp8KS6aR19wXtMQAKTa1BM6LQ1AvILbhMOTIh4wIcV2w9w6pVqSc+nMJYOMqUiv5wSe
-	 7hlkV/JCEuSqiRw+Mry28gIBPVlGQBEB0Vi60aCymqkhJbeBn76V/gVzgT7ju/JzSbg==
+	t=1797443004;
+	b=yiBbqzJX3t+hMX5UCE9cMZMyEmPsykkMdMY40k6/da5r0s1iHZZxAFJRVuOYaCuFle3E
+	 bgyZ9SUthM9s1NigBMnybPfOtST5WZYwASjgjcKcRfFZ+PbPUg47dQMz1/mNrxTwP9pp8
+	 ff+oZ0OanJcj+kw7F2Q6gVc/LsuGOzaJyqKXOmMKrKvmuACfwXazT8d5YAjraKzXDoiDv
+	 lRJo7iq3LDI7HlDWJT5nqJraRQH9YsEU3eznhWQrEZQqzzTxG2kwnSw0YA3O2l+uIa8Jk
+	 GGSg0T/TGOaAhP6ITawoMKXrioXPaZQQvVKWJedILvufqvAV2ISVhb644JHeZ2v7ZBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443002;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443004;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EZcMtICcrUEoMfLOke9iWoD4w9SW6grm7J4HmX44AQ4=;
-	b=u5WevS9LxOIIyGnAuYlWU4XNBTfv8j85kba2llUM68Sqx0pndW2DfL95HFPp3GMD/iLC
-	 u5Wmmwa+UBjAyt55xb2Eb1Gc2fhsmcxMl874/SSouvLO7k4v/ApAqr7cLbuhVtxdkCM9m
-	 m0huqW6BfhC62cIsR4BEnQRzQoj9ApeyJGk61Xdd5iq9q6LtS6kgb9VDlYVQIS1QYSIW6
-	 aoifRL4u5+FPVWrNwW1nyr/W8K51VQhL5ZxEH9V6RVq3N+buME3QShLOKuZ8WEl+y/INg
-	 Ak0rovud4u74iN6MDhIBSL6ddwzN0Q5XrgXFfeF8JMeKyq6XznyJ6bUwbeN+keTKleQ==
+	bh=5FKeybNGq6Ilx3I6dnRnvG3988FeB09ZXCdg0kiO22A=;
+	b=g+PHKXZGikaa15rSfXNoSnduipSS3jl85B8jGZnh4q2Y0FBsjm283gzZfBejgMUmFRpb
+	 SiRgmtTCiRsYoC2ctDh4ROJw3b1uE/wSQWw0nm3vZILcYjfeFQ1lrX1dX5mZFpGj/XxiZ
+	 jY/02WrZgypaXrLb71bgHJvfbRYIpglvvED54Z1mCcIEvDFF9shfvNwXaweGBl2mXiFoi
+	 LjDrN063x3MXDzY/HoqOeA2ZTtRS7pNWj1lvZOi2r3HhW+iPQvo3uAJsQjzYPXg/XS8e/
+	 TFCaGn/4nat8sOimoHWe5JHrBV74JBnE2a4l7C39WNXm5LX8weWtq93dC0xnN2ahvww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yRlyqhb+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQvn7sim;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3581F606A31D;
-	Wed, 16 Dec 2026 17:43:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD395606A320;
+	Wed, 16 Dec 2026 17:43:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yRlyqhb+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7570D1F00936;
-	Wed, 16 Dec 2026 17:43:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tQvn7sim
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D0301F00936;
+	Wed, 16 Dec 2026 17:43:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443002;
-	bh=EZcMtICcrUEoMfLOke9iWoD4w9SW6grm7J4HmX44AQ4=;
+	s=korg; t=1797443004;
+	bh=5FKeybNGq6Ilx3I6dnRnvG3988FeB09ZXCdg0kiO22A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yRlyqhb+ufaoiAQL25SOuAJmZSCPZp2SPlUKUbTWjIgzQfsrzJmDjBYYn31FMTn8Q
-	 ozfMGaNgirMfoOOyYYh1nv2nE4eKMBK3H9M5sY17pIaYXHR4f9sD9hBGAhzaLy6BFr
-	 IVNyfTxIaB8/tmx4/DkYSiW2wr6faftHIc7udYcw=
+	b=tQvn7simMydAyZIBK1ugBhFwMvp9P2q0vLGJfFAtnpxYni9nag52/U06bFAihVnSO
+	 vIMbAlAYilooVKkQ1sThbeFFtICEuI311sCnxYq1jBNECxJvae//5sRVSjSC/WPIQx
+	 wRzP6zlmRmmREB3J9sVJt3iM0UzD1YlWD882WIe8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Changyul Lee <lcy8047@gmail.com>,
-	Tariq Toukan <tariqt@nvidia.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 236/631] net/mlx5e: Hold sync_lock while resetting VXLAN ports
-Date: Wed, 16 Dec 2026 15:46:52 +0100
-Message-ID: <20261216145300.407226299@linuxfoundation.org>
+Subject: [PATCH 6.6 201/631] ipvs: do not create conns from packets with port 0
+Date: Wed, 16 Dec 2026 15:46:17 +0100
+Message-ID: <20261216145259.480831228@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,88 +68,119 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Changyul Lee <lcy8047@gmail.com>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit d61480a622be17e5aa981f7ef4e6a0230b1d9049 ]
+[ Upstream commit 7439e0fed91f55e4b48b9e725ad60575cb881d09 ]
 
-mlx5_vxlan_reset_to_default() walks vxlan->htable without sync_lock
-and calls mlx5_vxlan_del_port() for each user port. mlx5e_nic_disable()
-and mlx5e_uplink_rep_disable() call it after rtnl_unlock(), so the
-udp_tunnel_nic work can run mlx5e_vxlan_unset_port() at the same time.
-If that removes and frees the entry saved as the next one in
-hash_for_each_safe(), the walk then reads freed memory.
+We should disallow normal connections with cport 0 to be
+created from packets by the scheduler (from clients) or
+by ip_vs_new_conn_out (from real servers) because later
+such traffic can not hit the connection due to the
+NO_CPORT requirement. As result, it can lead to duplicate
+connection for every packet. Do the same for vport 0.
 
-Hold sync_lock over the whole walk, and add __mlx5_vxlan_del_port() for
-callers that already hold it.
-
-Fixes: c5eb51adf06b ("net/mlx5e: Fix VXLAN synchronization after function reload")
-Signed-off-by: Changyul Lee <lcy8047@gmail.com>
-Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/20261113040323.2090829-1-lcy8047@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://sashiko.dev/#/patchset/20261104201530.147292-1-ja%40ssi.bg
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261103140308.591690-3-pablo%40netfilter.org
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925141115.16126-1-axel.mierczuk%401password.com
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- .../ethernet/mellanox/mlx5/core/lib/vxlan.c   | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ net/netfilter/ipvs/ip_vs_core.c       | 3 ++-
+ net/netfilter/ipvs/ip_vs_proto_sctp.c | 7 +++++++
+ net/netfilter/ipvs/ip_vs_proto_tcp.c  | 7 +++++++
+ net/netfilter/ipvs/ip_vs_proto_udp.c  | 6 ++++++
+ 4 files changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-index d55e15c1f3801..41b9fdb9ac863 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
-@@ -121,25 +121,29 @@ int mlx5_vxlan_add_port(struct mlx5_vxlan *vxlan, u16 port)
- 	return 0;
- }
+diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
+index 63cb77f291b69..014c8f9b6b58a 100644
+--- a/net/netfilter/ipvs/ip_vs_core.c
++++ b/net/netfilter/ipvs/ip_vs_core.c
+@@ -1128,6 +1128,7 @@ static inline bool is_new_conn_expected(const struct ip_vs_conn *cp,
+  *    In fwmark-VS actual vaddr and vport are unknown to IPVS
+  * 2) Real Server and Virtual Service were NOT configured without port:
+  *    This is to allow match of different VS to the same RS ip-addr
++ * 3) Client port is not 0
+  */
+ struct ip_vs_conn *ip_vs_new_conn_out(struct ip_vs_service *svc,
+ 				      struct ip_vs_dest *dest,
+@@ -1151,7 +1152,7 @@ struct ip_vs_conn *ip_vs_new_conn_out(struct ip_vs_service *svc,
+ 	/* check pre-requisites are satisfied */
+ 	if (svc->fwmark)
+ 		return NULL;
+-	if (!vport || !dport)
++	if (!vport || !dport || !cport)
+ 		return NULL;
  
--int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
-+static int __mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
- {
- 	struct mlx5_vxlan_port *vxlanp;
--	int ret = 0;
+ 	/* for persistent service first create connection template */
+diff --git a/net/netfilter/ipvs/ip_vs_proto_sctp.c b/net/netfilter/ipvs/ip_vs_proto_sctp.c
+index fb8af6b15a399..cb34bcceb4f64 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_sctp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_sctp.c
+@@ -30,6 +30,7 @@ sctp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 			sch = skb_header_pointer(skb, iph->len + sizeof(_sctph),
+ 						 sizeof(_schunkh), &_schunkh);
+ 			if (sch) {
++				/* Accept packet without scheduling? */
+ 				if (sch->type == SCTP_CID_ABORT ||
+ 				    !(sysctl_sloppy_sctp(ipvs) ||
+ 				      sch->type == SCTP_CID_INIT))
+@@ -56,6 +57,12 @@ sctp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (svc) {
+ 		int ignored;
  
--	mutex_lock(&vxlan->sync_lock);
-+	lockdep_assert_held(&vxlan->sync_lock);
- 
- 	vxlanp = vxlan_lookup_port(vxlan, port);
--	if (WARN_ON(!vxlanp)) {
--		ret = -ENOENT;
--		goto out_unlock;
--	}
-+	if (WARN_ON(!vxlanp))
-+		return -ENOENT;
- 
- 	hash_del_rcu(&vxlanp->hlist);
- 	synchronize_rcu();
- 	mlx5_vxlan_core_del_port_cmd(vxlan->mdev, port);
- 	kfree(vxlanp);
-+	return 0;
-+}
++		/* Do not create connection for port 0 */
++		if (!ports[0] || !ports[1]) {
++			*verdict = NF_DROP;
++			return 0;
++		}
 +
-+int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
-+{
-+	int ret;
+ 		if (ip_vs_todrop(ipvs)) {
+ 			/*
+ 			 * It seems that we are very loaded.
+diff --git a/net/netfilter/ipvs/ip_vs_proto_tcp.c b/net/netfilter/ipvs/ip_vs_proto_tcp.c
+index 944efd34290cd..6af4cdd707699 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_tcp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_tcp.c
+@@ -49,6 +49,7 @@ tcp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (likely(!ip_vs_iph_icmp(iph))) {
+ 		th = skb_header_pointer(skb, iph->len, sizeof(_tcph), &_tcph);
+ 		if (th) {
++			/* Accept packet without scheduling? */
+ 			if (th->rst || !(sysctl_sloppy_tcp(ipvs) || th->syn))
+ 				return 1;
+ 			ports = &th->source;
+@@ -75,6 +76,12 @@ tcp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (svc) {
+ 		int ignored;
  
--out_unlock:
-+	mutex_lock(&vxlan->sync_lock);
-+	ret = __mlx5_vxlan_del_port(vxlan, port);
- 	mutex_unlock(&vxlan->sync_lock);
- 	return ret;
- }
-@@ -185,12 +189,14 @@ void mlx5_vxlan_reset_to_default(struct mlx5_vxlan *vxlan)
- 	if (!mlx5_vxlan_allowed(vxlan))
- 		return;
++		/* Do not create connection for port 0 */
++		if (!ports[0] || !ports[1]) {
++			*verdict = NF_DROP;
++			return 0;
++		}
++
+ 		if (ip_vs_todrop(ipvs)) {
+ 			/*
+ 			 * It seems that we are very loaded.
+diff --git a/net/netfilter/ipvs/ip_vs_proto_udp.c b/net/netfilter/ipvs/ip_vs_proto_udp.c
+index 96ac882df15c1..fe3cc17e50923 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_udp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_udp.c
+@@ -63,6 +63,12 @@ udp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
+ 	if (svc) {
+ 		int ignored;
  
-+	mutex_lock(&vxlan->sync_lock);
- 	hash_for_each_safe(vxlan->htable, bkt, tmp, vxlanp, hlist) {
- 		/* Don't delete default UDP port added by the HW.
- 		 * Remove only user configured ports
- 		 */
- 		if (vxlanp->udp_port == IANA_VXLAN_UDP_PORT)
- 			continue;
--		mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
-+		__mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
- 	}
-+	mutex_unlock(&vxlan->sync_lock);
- }
++		/* Do not create connection for port 0 */
++		if (!ports[0] || !ports[1]) {
++			*verdict = NF_DROP;
++			return 0;
++		}
++
+ 		if (ip_vs_todrop(ipvs)) {
+ 			/*
+ 			 * It seems that we are very loaded.
 -- 
 2.53.0
 
