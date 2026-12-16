@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436865;
-	b=uYWtoEnlRxQH22kNWdzAkG6kLsbzarpIIgO066J5R+2mdgThQPmfBUbyoCjVuVmZaQ3J
-	 QxunBMb44OPNsJlDExld8lV6YF7qtHWVRgbetO/XOhy1fWrWa3w7qW66D1yKYiVNX9bVH
-	 /PZyJ69Fn+QtKpbMT73O36vNgx69PSJ2qpHQW4+HaUq6m73ysN37YnbROg+HthJRnDrOF
-	 8ndm8w+yDyjMGgbA8Xl3hzJcJgzk3K+BVY6ghnv1ZgSJ+Cnd9TZgFhK3KSAcrmEx2YGdt
-	 P5vErrAWY8J3VWAHHXoEHpzafW8TPBxtINmBdqXsPYqkvaXvBQHenkZibtL/lcC6q1g==
+	t=1797436868;
+	b=VkWKxmm4YVuqrgqBFEFU0wukGV7PbrvNmS01j8eRy94GyGxI2kXhUwK08l/g/PckDjnD
+	 PRgUXrXjXGx9KYaFjFdbki0XQYe8uzA8nx5V96DjUZpktDBFaCtpxhedCK15vkRW6oxvK
+	 n8rslFKDWD4nZY/DThFpztidKjcSdMcktnTKWV7+vjch4a/7EuOGUeKf2u5Z8UmZDRrLS
+	 BTzDB6QYJ1NXnaClSbFyRuj+Qf90dkdBsvIkOAXsbLM6ygRIvOjJD/4wmnLZeYpcvgIgE
+	 UUkW+QB1S/3XbNogLjbmr8myQGp0RM4Iy0+3pM5awJCnK5SSatgC6c2yF+9AX1Lk18A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436868;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fe+A0MSTNmO15vyeF4lQvz2CTt0op03MOOexvWbDhoA=;
-	b=aPYgg6bbfZ9QRQHdGIGJeeOgWQgrb0jW8jncw5xTAhhJHaHpSEjYoHtfu8opDrvgzDaN
-	 8vwsDM0+uC+5dW0WpoOcDCwZxmsHveLbTVrTKO4LsJ0pbc93lsCUVnQToKioARt3lu7v0
-	 hWWPfAYqsKEpd78MJ2BMCYaMdFKP19otALcs0WjRUWXOR7uUJ7RHdtS2TWmsL/ZNw46ic
-	 ufQZRmF2/vu3eZ80VOowdtTvrL+WLrgUKCfTdZ0hxc/LT8lP8Iv8/YNsE0QyQAe/LfMgY
-	 anfK1QDnR6dvSczz0na+hzy4/ErJFCUrg3lmk0h5S/3ueg9TdFYyGp/R2Op8OkxZBfQ==
+	bh=fJhGnONTiiSSmyVyeaBAbRMv7Q5PzwkjjrXvi0THT+w=;
+	b=DmLMK3ZyCb8gLi+qq1CntMoRwyvj7jXThh6IWt3Pf6uqmEAf9sW04SrxuM8K2W+6FRTb
+	 NlQqv5cC7mIyczMQqlPb5o0jTXIdjOWwjuR7EeuYK5zhUt2L/PRREchjzogNZY2BxSZTc
+	 KMUAb2JZRGJKNqf/gXd15GNc38fa58V+3482bG42S+vIgGiYRkunBNQZden0KPMBzHRKo
+	 eOL8wrUqcx3lAP2KfHQ9XepnhpjfYC9LPTLAy3oQxnzpjxB1Zw2sD7az0PS+lZkfPtwWx
+	 UaiMHxR1LJxLrSLFa+vGLfDIuXaCJj4xZoXXWWx8bRMkchVNR3ns/dsI2NO0KcsrFXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d52hm2SB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OkUl08my;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0957B606A324;
-	Wed, 16 Dec 2026 16:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2569606A33C;
+	Wed, 16 Dec 2026 16:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d52hm2SB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55E391F01562;
-	Wed, 16 Dec 2026 16:01:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OkUl08my
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2749D1F00936;
+	Wed, 16 Dec 2026 16:01:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436864;
-	bh=fe+A0MSTNmO15vyeF4lQvz2CTt0op03MOOexvWbDhoA=;
+	s=korg; t=1797436867;
+	bh=fJhGnONTiiSSmyVyeaBAbRMv7Q5PzwkjjrXvi0THT+w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d52hm2SBV3fU53jmFSVxcXT6lNJF70Eq3gkIZ5CSJWikqnbymN88GsCtuULB6493T
-	 g81c4ymF/OV7FEOpCoV1CujHcxEWVSKSjjpI44M4Wo79YkQivZzRr9ltZlaA7AYNli
-	 gDPw278RW94HNSiUxtSjrpI77k+j/nBYi8fg9+no=
+	b=OkUl08myqkmAo73/afIp+XX6E92z8jVwUFPyhzmF79ViLBH6sXOHyL6RMmcI857gU
+	 Cc0s1aGvaUN+Y7GQvLsKRnjrf/uwLazkHgp5QzQADgVa4XrkG2ITGYEzXe5whDeEZv
+	 C/Z4qL/A84Ut6PGuEbrRhjT3txCwPP7LyHGCdP2I=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jinke Han <jinkehan@didiglobal.com>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Risto Pajula <or.pajula@gmail.com>,
+	Youssef Mahmoud <youssefma255681@gmail.com>,
+	Kush Chandak <kushc451@gmail.com>,
+	Danilo Krummrich <dakr@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 085/986] x86/kprobes: Fix boundary check in insn_jump_into_range()
-Date: Wed, 16 Dec 2026 15:39:04 +0100
-Message-ID: <20261216145331.705135023@linuxfoundation.org>
+Subject: [PATCH 6.18 086/986] drm/nouveau/fifo: use global nonstall event on legacy FIFO
+Date: Wed, 16 Dec 2026 15:39:05 +0100
+Message-ID: <20261216145331.725296672@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,64 +70,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jinke Han <jinkehan@didiglobal.com>
+From: Risto Pajula <or.pajula@gmail.com>
 
-[ Upstream commit 0877c04c701d93b01bcb006b5e81e11e55246e0b ]
+[ Upstream commit 45eaf328e2e7459c44f3eadd52ebc627c61f7f5e ]
 
-The range checked by insn_jump_into_range() is half-open:
-[start, start + len). However, the current check treats the upper
-bound as inclusive, so a jump target at `probe address +
-JMP32_INSN_SIZE` is incorrectly considered to jump into the
-optimized region.
+The per-runlist nonstall interrupt handling change made channel
+nonstall event registration use the runlist ID instead of the global
+event index 0.
 
-A valid jump target must be an instruction boundary. A target at
-`probe address + JMP32_INSN_SIZE` lies just outside the overwritten
-region, so allow the jmp optimization in this case.
+Legacy FIFO implementations do not provide a nonstall constructor.
+They have a single global nonstall event, and their interrupt handlers
+signal event index 0. Registering channel events using runl->id can
+therefore leave fence completion waiting for an event that is never
+signalled.
 
-For example, with a kprobe at queued_spin_lock_slowpath+17, the
-optimized region covers queued_spin_lock_slowpath+17..+21, and the
-next instruction boundary is queued_spin_lock_slowpath+22. A branch
-target at queued_spin_lock_slowpath+22 is therefore outside the
-half-open range [probe, probe + JMP32_INSN_SIZE).
+Use the runlist ID when per-runlist nonstall interrupts have been
+constructed, and keep using event index 0 for legacy FIFO
+implementations.
 
-Before this patch, the kprobe falls back to an int3 kprobe because
-the boundary target is wrongly considered to be inside the range:
-
-  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
-  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
-  0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
-  0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
-  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-
-With this patch, jump optimization can be used:
-
-  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
-  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
-  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
-
-Link: https://lore.kernel.org/r/20261204051704.GA28748%40didi-ThinkCentre-M920t-N000
-
-Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
-Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 55e1a5996085 ("drm/nouveau/fifo/ga100-: add per-runlist nonstall intr handling")
+Signed-off-by: Risto Pajula <or.pajula@gmail.com>
+Tested-by: Youssef Mahmoud <youssefma255681@gmail.com>
+Tested-by: Kush Chandak <kushc451@gmail.com>
+Link: https://patch.msgid.link/20260913201225.5975-3-or.pajula@gmail.com
+[ Fix code indentation. - Danilo ]
+Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/x86/kernel/kprobes/opt.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
-index 0aabd4c4e2c4f..fc490b3948ba6 100644
---- a/arch/x86/kernel/kprobes/opt.c
-+++ b/arch/x86/kernel/kprobes/opt.c
-@@ -257,7 +257,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
- 	}
- 	target = (unsigned long)insn->next_byte + insn->immediate.value;
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c
+index c978b97e10c64..d51c5741c94ca 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/fifo/uchan.c
+@@ -52,7 +52,8 @@ nvkm_uchan_uevent(struct nvkm_object *object, void *argv, u32 argc, struct nvkm_
  
--	return (start <= target && target <= start + len);
-+	return (start <= target && target < start + len);
- }
- 
- /* Decode whole function to ensure any instructions don't jump into target */
+ 	switch (args->v0.type) {
+ 	case NVIF_CHAN_EVENT_V0_NON_STALL_INTR:
+-		return nvkm_uevent_add(uevent, &runl->fifo->nonstall.event, runl->id,
++		return nvkm_uevent_add(uevent, &runl->fifo->nonstall.event,
++				       runl->fifo->func->nonstall_ctor ? runl->id : 0,
+ 				       NVKM_FIFO_NONSTALL_EVENT, NULL);
+ 	case NVIF_CHAN_EVENT_V0_KILLED:
+ 		return nvkm_uevent_add(uevent, &runl->chid->event, chan->id,
 -- 
 2.53.0
 
