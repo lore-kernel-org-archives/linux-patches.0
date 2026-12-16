@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436004;
-	b=XPko25l7OTMVkEUOmAHWZ4E8Ag8CZ+b7on+D+FPhuiA091CJaNDzZCJpu+yljxISmUby
-	 EOJ9Hq+DFYmQE7Gqj1uw5qrLF3bcR4Ng3Zjz2YJ+opdZM1rgotg9VzHLimCitmzIgl3Fz
-	 3Vh/30+CJ5CBBsOP8vm/K6bwKT4epdJ/1KCwVGwyVlT78blgJm1V80pJjA02B13E7pZ6d
-	 bmJCay0qax0pYsSUix/TK32uV+njM+T8kbfKWGUMe/ZSkXuJ8tI3j8IBMUenhY1PhyKKs
-	 87qYp0gwzpNSnQ7/5/SWQa800NjTYzY6NhSzFhDmfKsg007iZ2xltv/UMYtYdGV6LtA==
+	t=1797436007;
+	b=GD/+nwhNL0XM/USQTn7za7t4o2+Wt9Gs8tpXgORDNFefePFDlBryk0ZYlopdBNaChEu9
+	 LKo7SZYCxcYMBXmJalwROKouwgoJsUg2MFzJe5Ba5rB5xZf95IpZTn7gvHWUScSf3ejbQ
+	 9JAaWW0/Lfvf2bt9TH8Vlo9SCREXh/dQM387oZqua9CKGVElIy6jy+7VxST1bWU+IBy2A
+	 m8tVSVv364+zyIM4jgpie1czEZ6qbQudSo38hkVHDqzirTb+RhdVNXLpvfGMA9iLBK4Ky
+	 i+OL61Yyfx2Ss24525ezR720yOy2XdNj5tCoL2Uttuox+yKpf89rEmdqGnOXEBxZTUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436007;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=T+QZcGV5vIT1Oi81PIDviw11k/gh0fKq2z4dYUa6N/4=;
-	b=AGc+i9r4sGsebZi6Q+1yKIwu4lQc494Nc4vxHJpdY6ZNCuzbMP8ODHgR0eHov8XKjs+2
-	 GMpogNzQRD3mqxguTiCuVvsbmw4qJI+aUf/b85/oyJwWjGAjoAB056p1IBpJiFTBRbJdK
-	 zK/0iCOBl31KNbZcYh0LsEuEIgzdBW1B3VRRLl2shxBgMZS9ffHMz4WSnGKOqXD/hv8H9
-	 wfrOpxRSCi0VayPeyJuDp7y5tv2g7AWPDpwnBO5U+bNeEmi3zSnap0FWLbGoHR1LI6ekY
-	 kuAJP0SjNHvpLod9erRY0jWIlQluW08whih+j+2gl1RcXBSJWIlAo9bcKBo0GNJ6fbQ==
+	bh=l/xLGVyr9Z+wA43UmP/IZZwmUY+j9sZ6TQJFnIs2l0s=;
+	b=LqgtL5h8G4E/6Or2ZZCdrPHDvhVT9UhKuwsqb2pzzGbFZkAKDDDSuxb8y5b9cP1VqZKU
+	 4Kahi43N3xsu45r0oF6D7qR9SljjLfOXtESHmGMtCDdlU1BmsHfAWHInzo8i2O7aPQWnm
+	 5GiT3oXmU2gb0i4MBsYAiDP9GQ6p61Awg7rexn8cY2IF0aPbU20pnQgSSJ6dhVtUgVwnX
+	 G6Y5gALO8tKpserSDREFptYNNo8n6cQ1kJ7FxX3ELQ4sqNquT+GzV/yOk77Rlyz4H28BB
+	 uxFmJRa/IjOOFZ9NXRuVA1RQlCMYTOn0r0FT2HG4wVu9wCCu9pgr7UooN/JmZkHFmNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ECxVuefA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KqAVNTNL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432B7606A31D;
-	Wed, 16 Dec 2026 15:46:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F29606A320;
+	Wed, 16 Dec 2026 15:46:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ECxVuefA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 970AB1F00936;
-	Wed, 16 Dec 2026 15:46:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KqAVNTNL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54DE91F00936;
+	Wed, 16 Dec 2026 15:46:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436004;
-	bh=T+QZcGV5vIT1Oi81PIDviw11k/gh0fKq2z4dYUa6N/4=;
+	s=korg; t=1797436006;
+	bh=l/xLGVyr9Z+wA43UmP/IZZwmUY+j9sZ6TQJFnIs2l0s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ECxVuefA3Lzeb2+N2Vq8+AzJGpExvL/ph3/UVcVCHa9G5Vs1qaBOKSajJXexCZPPL
-	 1H8uGJe1IggwAWu92yZrMgLPPVKZZs+RFHfNICS27bKEjWFkbJJaSPcKQ507lNX2cY
-	 rWPXT8gSVEYulG8cjRj8/twFtq81IdORWGH7OK1g=
+	b=KqAVNTNLLSTytZsF64pYFNkCDFACYX4YS6uQeqlotH1uRDCILQQyzTJ5/PrrQD5lS
+	 EYuhyP0+JO2rPiW25sCoM++ph8X9e7UZ5KxyaFf3Uu3QFO30oGd1+UB2P5O7MStTLV
+	 adv8iP1NcyItY6ysoWRS5kB2SfU0/oxDYpIKtk8k=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Stephen Howell <howels@allthatwemight.be>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Anand Moon <linux.amoon@gmail.com>,
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+	Alex Elder <elder@riscstar.com>,
+	Aurelien Jarno <aurelien@aurel32.net>,
 	Andi Shyti <andi.shyti@kernel.org>
-Subject: [PATCH 7.3 0863/1124] i2c: rtl9300: set sda_num before registering adapters
-Date: Wed, 16 Dec 2026 15:50:04 +0100
-Message-ID: <20261216145404.456781704@linuxfoundation.org>
+Subject: [PATCH 7.3 0864/1124] i2c: spacemit: Avoid sleeping during bus reset in atomic context
+Date: Wed, 16 Dec 2026 15:50:05 +0100
+Message-ID: <20261216145404.482176789@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,60 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stephen Howell <howels@allthatwemight.be>
+From: Anand Moon <linux.amoon@gmail.com>
 
-commit 956c5bf1c83eb222b603187cf5ded87215db7cf5 upstream.
+commit e774ecc89d78033aec4934d8fc2c059155e78958 upstream.
 
-rtl9300_i2c_probe() sets i2c->sda_num to 0xff after
-devm_i2c_add_adapter(). Registering an adapter probes the client drivers
-that are already registered, so their first transfers run before the
-assignment. sda_num is still 0 from the zeroed allocation at that point.
+The spacemit_i2c_conditionally_reset_bus() function uses usleep_range()
+to wait after triggering a bus reset request. However, this function can
+be invoked during atomic I2C transfers (such as power-off or restart
+handlers running in atomic notifier chains), where sleeping is illegal.
 
-For a client on SDA 0, rtl9300_i2c_config_chan() sees
-i2c->sda_num == chan->sda_num and returns before it programs the clock,
-the SDA and SCL selection and the SDA output selection. The controller
-stays unconfigured and the transfer fails with -EIO.
+Replace the sleep operation with the driver's internal helper,
+spacemit_i2c_delay(), which conditionally uses udelay() when running in
+an atomic context, avoiding "scheduling while atomic" bugs.
 
-Observed on an RTL9311 board with a built-in pca953x expander on SDA 0.
-Its first transfer failed with -EIO, and the expander stayed unbound
-until it was bound again from userspace.
-
-Set sda_num to 0xff at allocation and drop the later assignment. No
-other code relies on the value before the adapters are registered.
-
-Fixes: c366be720235 ("i2c: Add driver for the RTL9300 I2C controller")
-Signed-off-by: Stephen Howell <howels@allthatwemight.be>
-Cc: <stable@vger.kernel.org> # v6.13+
-Reviewed-by: Chris Packham <chris.packham@alliedtelesis.co.nz>
+Fixes: 5dd75dac1b35 ("i2c: spacemit: introduce pio for k1")
+Signed-off-by: Anand Moon <linux.amoon@gmail.com>
+Cc: Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: Alex Elder <elder@riscstar.com>
+Cc: <stable@vger.kernel.org> # v7.1+
+Reviewed-by: Alex Elder <elder@riscstar.com>
+Reviewed-by: Aurelien Jarno <aurelien@aurel32.net>
+Reviewed-by: Troy Mitchell <troy.mitchell@linux.spacemit.com>
 Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/CAFfD0u3qvKpSntMzhLqs-K9ppoUbFNkxG1gVUX8NBqYvpvpv8g@mail.gmail.com
+Link: https://patch.msgid.link/20261118104935.1716-1-linux.amoon@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/i2c/busses/i2c-rtl9300.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/i2c/busses/i2c-k1.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/i2c/busses/i2c-rtl9300.c
-+++ b/drivers/i2c/busses/i2c-rtl9300.c
-@@ -478,6 +478,12 @@ static int rtl9300_i2c_probe(struct plat
- 	if (!i2c)
- 		return -ENOMEM;
- 
-+	/*
-+	 * No channel is configured yet. Adapter registration probes the client
-+	 * drivers, and their first transfers must configure the controller.
-+	 */
-+	i2c->sda_num = 0xff;
-+
- 	i2c->regmap = syscon_node_to_regmap(dev->parent->of_node);
- 	if (IS_ERR(i2c->regmap))
- 		return PTR_ERR(i2c->regmap);
-@@ -549,7 +555,6 @@ static int rtl9300_i2c_probe(struct plat
- 		if (ret)
- 			return ret;
+diff --git a/drivers/i2c/busses/i2c-k1.c b/drivers/i2c/busses/i2c-k1.c
+index ff32876e24d3..f4b21d7efaaf 100644
+--- a/drivers/i2c/busses/i2c-k1.c
++++ b/drivers/i2c/busses/i2c-k1.c
+@@ -332,7 +332,7 @@ static void spacemit_i2c_conditionally_reset_bus(struct spacemit_i2c_dev *i2c)
+ 		writel(FIELD_PREP(SPACEMIT_RCR_FIELD_RST_CYC, 1),
+ 		       i2c->base + SPACEMIT_IRCR);
+ 		writel(SPACEMIT_CR_RSTREQ, i2c->base + SPACEMIT_ICR);
+-		usleep_range(20, 30);
++		spacemit_i2c_delay(i2c, 20);
  	}
--	i2c->sda_num = 0xff;
  
- 	ret = drv_data->misc_init(i2c);
- 	if (ret)
+ 	/* check sda again here */
+-- 
+2.56.1
+
 
 
