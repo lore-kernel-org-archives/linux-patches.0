@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434744;
-	b=JgwXQ50vc9fZwOBwW/IqFHrrJBtgDZt30/fClpCSxu4dRcxCnJH0pavxbF7VJdA9HCxQ
-	 jKJ/19OQjjbJl+0pO1dOwW9UFqhtToSCWNB4yNyQVdbYjL2sp+nUqOaWre80L2jBDM65G
-	 Q6PEnNbV51RWZzsut42iIjDgSWuCdX5Yp6/rBzFkcBpycHpg5f5yeMB6VFLGHRJ86Wp40
-	 Y382T9cL5lwIn1wUmrucCQz+B6Af+T+Tm0yhsrg9BEluA7Pkq6bLYr+K3t26uM/mFLe5M
-	 t6CHObbb5H0XWuiEJequnWEsYjbUFuTW1sYRPkGqzfIDiW7p9HLe05jcKvANH4Z2T4A==
+	t=1797434746;
+	b=lVMUqg//yj3yb0LpnjDqtOY4ELheeJLGafAeqZ2p8VQ08jnsMqf5zCTlyaErK0e1DNQe
+	 PGZVC0rV1sQQujP4ioq/Z+o9o6W/go+Ogn/EWVqolKcJNu/YOMCyh8lx2zyCxQ7MOvl9i
+	 VlW5zKZHwblkabTqoZrw7oLmpTs81NrMdnXj4/LGihcnIiQ7H+megW0f+Pp9oswgAhRxq
+	 5vHMkOmV+UULoxQF0k7Ip1AycDfJlpkl4SI1ZY/JXflFVJ8utgF77IwDIXWoy5kDO3Bwk
+	 KQsBTfs3/EaBh7QlfYYVDcJI0BJkWYZlP4gCLk3bnOKkX/COdqBLE3z8CiJM0DdQ5eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434744;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434746;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=OB8e+07DUFIWmPW2HcSZ6zfKlaBzg0QexU2uwbIMzOI=;
-	b=gpnkjmUbu5mwsJ3p/hC6L5t08Ags7fkWIdP/XH5JiJ0bF197BsTJ/CyeHX7lmrDVsh0S
-	 8uMq2+DnVgDnkEQuWkJY3XQcseGWeOB6PHVI0kOGMzZa+So6e3cIuUqaJ27Ftr2O5lTpF
-	 JAUbur2V03KDAQkQiusOTH7WZSIHxRLOa9wO6I2N8VU5HLYyPUmcz6a9tFJr3Y2e7HqPD
-	 NCHae7B2E7IGW+LjdDfvMMB4GTfhf688VXAG/FlFE7+u5kRYv38q7Y1W7jBpsTUZLMvxN
-	 dbCgNkpG4ffaJKZvwAwZOsl1M4rV9xS6LmxgiHRFI1L1GwUtnaFRyC86Ua2eRAsVDjw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BTJBr9gwl4owVh6dUC1FYdJQAz61j81+IRf6I/uOa3k=;
+	b=b88yel+hZK38AAdS5dWple9aVUD94DUCBnJ5mFqY0mhaP6g6/4wL7DbknH/napROA30W
+	 glELJLizB3UnMzXf48nyiuwICNxqjrI27uZyLCOnjpZoymkMJZ18n1ljcoMMcyGUqyDWr
+	 olpoROrHicmiSwlj03Dj+UJzdQEITLwhr+vrH95TMbnJFojVXa7Zvq4Sx4o42gJh6Snp1
+	 fyQpCb1bA5HLEjnjhD9sZaZDlWiXKM6w6rS9jEU/bLyN8DQdbfEIuiExDByoorXeAVWX+
+	 Uafb5LQGk55+rXwiUuBfHfmIg21sU8+ITmeJHqOBITgNjmTR5G3sJKYAgMVpHBRYA2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZASwkVF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZV2js1g7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28DC2606A32C;
-	Wed, 16 Dec 2026 15:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9ECD5606A320;
+	Wed, 16 Dec 2026 15:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BZASwkVF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39D5E1F01565;
-	Wed, 16 Dec 2026 15:25:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZV2js1g7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22F21F01562;
+	Wed, 16 Dec 2026 15:25:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434743;
-	bh=OB8e+07DUFIWmPW2HcSZ6zfKlaBzg0QexU2uwbIMzOI=;
+	s=korg; t=1797434746;
+	bh=BTJBr9gwl4owVh6dUC1FYdJQAz61j81+IRf6I/uOa3k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BZASwkVFKRXrAlP2ZF5wQ1SQcJEquPWgZZl+HPe16YHMx8VeHjhvUVhasfXXfkJGw
-	 0TOsUHl+CRDrgCvOfJifItiVEKuPk1ojgPIaxZ+SrsZMIsbGlTLEimuGLJFXUa7rWC
-	 PHvCzVMe67eQGJ58Cpw3M+wFmgRPCLfa953r3a/g=
+	b=ZV2js1g7Vjm+ElNOzazDuKs0zTb0bii+mRnzWaUmYzMYRQzSSbFxA2d6RGDIqmDC1
+	 9kErOI01MeZchdmiuvVYIvi/1eP28UiOkltQnMEUdLif380YJOU+2I1ZpWOxEEgjy7
+	 IeSxly2S3kDf6Fvw6ykUwphYhfrVAfHkz5hr/TNM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qiliang Yuan <odys.yuan@gmail.com>,
-	Jan Kara <jack@suse.cz>,
+	stable@kernel.org,
+	=?UTF-8?q?J=C3=A9r=C3=A9my=20Jean?= <Jeremy.Jean@oss.cyber.gouv.fr>,
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>,
 	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 7.3 0414/1124] ext4: fix shrinker scan budget accounting in ext4_es_scan()
-Date: Wed, 16 Dec 2026 15:42:35 +0100
-Message-ID: <20261216145352.759709852@linuxfoundation.org>
+Subject: [PATCH 7.3 0415/1124] ext4: save converted extent before merging
+Date: Wed, 16 Dec 2026 15:42:36 +0100
+Message-ID: <20261216145352.783193915@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -62,147 +63,67 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Qiliang Yuan <odys.yuan@gmail.com>
+From: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
 
-commit 020035ee8fea4b7ee0cac6197c4bc801c793d889 upstream.
+commit 8d90b9ab0875a6a838125e4980c8c6ab4a021c0a upstream.
 
-do_shrink_slab() reads count_objects() once per invocation to derive
-a one-shot scan budget, then calls scan_objects() repeatedly until
-that budget is exhausted or scan_objects() returns SHRINK_STOP.
-include/linux/shrinker.h documents that scan_objects() "should track
-its actual progress" in sc->nr_scanned, so do_shrink_slab() can tell
-when there is nothing left to examine and stop early.
+In ext4_split_convert_extents(), merging can release the leaf holding
+the extent pointed to by ex. The later extent status cache update can
+then dereference freed memory, causing a use-after-free. KASAN reports:
 
-ext4_es_scan() never updates sc->nr_scanned, so it defaults to the
-full sc->nr_to_scan on every call. do_shrink_slab() therefore always
-believes a full batch was examined, regardless of what __es_shrink()
-actually did, and keeps calling scan_objects() until the budget
-derived from the (possibly stale) percpu extent_status count is
-drained, even after sbi->s_es_list has nothing left to examine.
+  BUG: KASAN: use-after-free in ext4_split_convert_extents.constprop.0+0xb98/0xc80
+  Read of size 2 at addr ff11000002547034 by task fixture/65
 
-Make __es_shrink() report the number of extent_status objects it
-actually examined through a new nr_scanned output parameter, derived
-from the existing per-extent nr_to_scan counter that
-es_reclaim_extents() already decrements as it walks the tree. Have
-ext4_es_scan() copy this into sc->nr_scanned, and return SHRINK_STOP
-once it comes back zero. Key this off nr_scanned rather than
-nr_shrunk: a batch that finds every extent still referenced
-correctly ages them without freeing any, and that is real progress
-nr_shrunk would miss.
+Save the converted extent before merging and use the copy for the cache
+update. This also avoids using the old extent slot after a merge with
+the left neighbour.
 
-nr_scanned can come back zero for more than a genuinely empty list:
-es_stats_shk_cnt is a stale percpu count, an inode can be
-momentarily skipped (precached, lock contended), or durably have
-nothing shrinkable (i_es_shk_nr == 0) without es_reclaim_extents()
-ever touching nr_to_scan. Treat all of these alike: not stopping
-doesn't help the transient cases either, since do_shrink_slab()'s
-budget only decrements by nr_scanned, so retrying forever at
-nr_scanned == 0 never terminates.
-
-Tested by fallocate(2)-ing 10000 4K files (to populate the shrinker
-with reclaimable unwritten extents without also exercising the
-extent_status "referenced" second-chance path, which needs a
-separate two-pass accounting of its own) and triggering
-"echo 2 > /proc/sys/vm/drop_caches", while tracing the
-ext4_es_shrink* tracepoints:
-
-                      total scan_objects()   calls with
-                      calls                  nr_shrunk == 0
-  before this patch   429                    189 (44%)
-  after this patch    239                      1 (0.4%)
-
-Fixes: 1ab6c4997e04 ("fs: convert fs shrinkers to new scan/count API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Qiliang Yuan <odys.yuan@gmail.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261001-fix-ext4-es-scan-nr-scanned-v4-1-b13703714ce2@gmail.com
+Fixes: 716b9c23b862 ("ext4: refactor split and convert extents")
+Cc: stable@kernel.org
+Assisted-by: LLM
+Signed-off-by: Jérémy Jean <Jeremy.Jean@oss.cyber.gouv.fr>
+Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Link: https://patch.msgid.link/20260930134516.397754-2-Jeremy.Jean@oss.cyber.gouv.fr
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/extents_status.c |   32 ++++++++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
+ fs/ext4/extents.c |    5 +++++
+ 1 file changed, 5 insertions(+)
 
---- a/fs/ext4/extents_status.c
-+++ b/fs/ext4/extents_status.c
-@@ -184,7 +184,7 @@ static int __es_remove_extent(struct ino
- 			      struct extent_status *prealloc);
- static int es_reclaim_extents(struct ext4_inode_info *ei, int *nr_to_scan);
- static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
--		       struct ext4_inode_info *locked_ei);
-+		       struct ext4_inode_info *locked_ei, int *nr_scanned);
- static int __revise_pending(struct inode *inode, ext4_lblk_t lblk,
- 			    ext4_lblk_t len,
- 			    struct pending_reservation **prealloc);
-@@ -1670,7 +1670,7 @@ error:
- }
+--- a/fs/ext4/extents.c
++++ b/fs/ext4/extents.c
+@@ -3846,6 +3846,7 @@ static struct ext4_ext_path *ext4_split_
+ 	ext4_lblk_t eof_block;
+ 	ext4_lblk_t ee_block;
+ 	struct ext4_extent *ex;
++	struct ext4_extent converted_ex;
+ 	unsigned int ee_len;
+ 	int split_flag = 0, depth, err = 0;
+ 	bool did_zeroout = false;
+@@ -3903,6 +3904,9 @@ convert:
+ 		else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN)
+ 			ext4_ext_mark_unwritten(ex);
  
- static int __es_shrink(struct ext4_sb_info *sbi, int nr_to_scan,
--		       struct ext4_inode_info *locked_ei)
-+		       struct ext4_inode_info *locked_ei, int *nr_scanned)
- {
- 	struct ext4_inode_info *ei;
- 	struct ext4_es_stats *es_stats;
-@@ -1679,6 +1679,7 @@ static int __es_shrink(struct ext4_sb_in
- 	int nr_to_walk;
- 	int nr_shrunk = 0;
- 	int retried = 0, nr_skipped = 0;
-+	int orig_nr_to_scan = nr_to_scan;
- 
- 	es_stats = &sbi->s_es_stats;
- 	start_time = ktime_get();
-@@ -1738,6 +1739,8 @@ retry:
- 		nr_shrunk = es_reclaim_extents(locked_ei, &nr_to_scan);
- 
- out:
-+	*nr_scanned = orig_nr_to_scan - nr_to_scan;
++		/* Merging can move ex or release the leaf containing it. */
++		converted_ex = *ex;
 +
- 	scan_time = ktime_to_ns(ktime_sub(ktime_get(), start_time));
- 	if (likely(es_stats->es_stats_scan_time))
- 		es_stats->es_stats_scan_time = (scan_time +
-@@ -1774,15 +1777,36 @@ static unsigned long ext4_es_scan(struct
- {
- 	struct ext4_sb_info *sbi = shrink->private_data;
- 	int nr_to_scan = sc->nr_to_scan;
--	int ret, nr_shrunk;
-+	int ret, nr_shrunk, nr_scanned;
+ 		if (!(flags & EXT4_GET_BLOCKS_SPLIT_NOMERGE))
+ 		       /*
+ 			* note: ext4_ext_correct_indexes() isn't needed here because
+@@ -3913,6 +3917,7 @@ convert:
+ 		err = ext4_ext_dirty(handle, inode, path + depth);
+ 		if (err)
+ 			goto err;
++		ex = &converted_ex;
+ 	}
  
- 	ret = percpu_counter_read_positive(&sbi->s_es_stats.es_stats_shk_cnt);
- 	trace_ext4_es_shrink_scan_enter(sbi->s_sb, nr_to_scan, ret);
- 
--	nr_shrunk = __es_shrink(sbi, nr_to_scan, NULL);
-+	nr_shrunk = __es_shrink(sbi, nr_to_scan, NULL, &nr_scanned);
-+	sc->nr_scanned = nr_scanned;
- 
- 	ret = percpu_counter_read_positive(&sbi->s_es_stats.es_stats_shk_cnt);
- 	trace_ext4_es_shrink_scan_exit(sbi->s_sb, nr_shrunk, ret);
-+
-+	/*
-+	 * Key SHRINK_STOP off nr_scanned (extents actually examined), not
-+	 * nr_shrunk (extents actually freed): a batch that finds every
-+	 * extent still referenced correctly ages them without freeing
-+	 * any, and that is real progress nr_shrunk would miss.
-+	 *
-+	 * nr_scanned can come back 0 for more than a genuinely empty
-+	 * sbi->s_es_list: es_stats_shk_cnt is a stale percpu count, an
-+	 * inode can be momentarily skipped (precached, lock contended),
-+	 * or durably have nothing shrinkable (i_es_shk_nr == 0) without
-+	 * es_reclaim_extents() ever touching nr_to_scan. Treat all of
-+	 * these alike: not stopping doesn't help the transient cases
-+	 * either, since do_shrink_slab()'s budget only decrements by
-+	 * nr_scanned, so retrying forever at nr_scanned == 0 never
-+	 * terminates.
-+	 */
-+	if (nr_scanned == 0)
-+		return SHRINK_STOP;
-+
- 	return nr_shrunk;
- }
- 
+ 	/* Lets update the extent status tree after conversion */
 
 
