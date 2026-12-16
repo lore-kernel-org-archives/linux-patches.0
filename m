@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442749;
-	b=5Hp/Wh8oO4PIG9d0wRW80vuJ3WQu6glLzRV5H384lkKAOA3s8N2PJJo8aZxyX6qy//RI
-	 X9+NYImoHA+2ldSRHZowLJUUGV3oPxBS4dLv3P3emVqTyc5QkxLZ9xhLGcS2EmHzsaTLs
-	 gjQDs8B015ZM/HXMXqA9SDn20aZGNhqY8xML3/cKSVJ+hljslFUwK+uJubXCruJ4/sWA5
-	 njtE8Q/s8pIqqTJWrxDS0tLHBrJ1/jSDt7Dcb5gYy7tPDgSfgLtKkQ78SuBQA7Nkr1ubw
-	 TTJG+Z1K3AfHVrcv0ilK/0NwD11YdpP9LW1o9oklzSO+bgEtou4YtEFUjoJSdT2A5vw==
+	t=1797442752;
+	b=oM2M0rHXE61SUZ6ABAr0mMKVbUEp2B+7Of/8zyNN+R4HqA7EOl7W2FKKtXIUG212NU4V
+	 DoSEu6uZ8WmmH/ELYN/Q8Z8Y2TWEbqYsWVz8sxGlEWk8zVx0wf5LVHllI/yYjIee+LMmk
+	 FfJqztpD6gfu3SR5Qj+qFXAeQ/YyGmem2YycVbL8lXyI9bUNrAkwzSpkhF01u8AHjs9Hx
+	 VSrxYx4/YaJn3NLQckREbiis4K3O93Q4zRDZsTzCzgRrb20rPhRuBaj96AtJSJmQSccXM
+	 vSWYwJdUNdxASSXGmWvgC4gHqgEpn1eLWdedGUOoOhy35dAmyekz1xQHsO0SvK5ZGXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=stsBPoShyi+kD1AEIpS8dolceYFpbZaUz56SZgmApek=;
-	b=I7xylsTRcMvk7kPDQvPEiWfYxARReyFZEdC4zZe1UvOPQPAjkbVvB3+vXb51IRJuXROW
-	 nUZyrhqz1h50r2aXQGqAoGTDQHrVMwK3UjIqV8tfLY+v4e3d+WYKKx04U8sNyBUi+bGhC
-	 rQAPSM4OhhfY6/qf+hXWR1Uy5SD5mIRT+K7CBkfhfRbp+LxiNk6wJJ2G/n9h+tMM0Jafr
-	 oTgMZm4/DnymuDD5Z5bwvxfNc70V3iBKHDF8zeKP2eTs4IrAKUb4PuojEtTVE8nu+AJAv
-	 xDCBJT43uWLxv0tOVfLqSHPykeO7UgngyUiDZ0Yd4acQytf+ixtuXUJjT/TEk6z7BMQ==
+	bh=0rAntyb61zBYVkH01C8dv8fNX8eIpHjpOatA8jS8g68=;
+	b=g2aNzynkeOBUf91CzidIXJ99fxIB0Di+9RzELCqz5ntV1sruLMqfsoFZJMtSeBqAH922
+	 ScdjahJ8aMUp6WbQygRdRO13xv/Jet2V0pntVavNpEpEFoDW823A+zLPN0385i40f4dJp
+	 bxETqtumJRiHPO1P6XXy7V3lUvp0gjGAYjvPmw6C1k6XL5Q1P9zuFk6nKMcNcvnmUq4co
+	 OBZQzcN+erB6tV3YSiBd2Eg+mP9mKGL3MtqzcYanUoAVh94CPbVj9IRdn8qT88Bc7Bksi
+	 8RNUvHl1ADPPwkJvnf6sNK2Pi8FevPl4oz0YcGJyTu7L/+eNUhmGjD9bhY2vQ3aEcmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysdDxXbT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cYnyIXVX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F44F606A31D;
-	Wed, 16 Dec 2026 17:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21FFB606A320;
+	Wed, 16 Dec 2026 17:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ysdDxXbT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 925741F00936;
-	Wed, 16 Dec 2026 17:39:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cYnyIXVX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EE8A1F00936;
+	Wed, 16 Dec 2026 17:39:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442749;
-	bh=stsBPoShyi+kD1AEIpS8dolceYFpbZaUz56SZgmApek=;
+	s=korg; t=1797442752;
+	bh=0rAntyb61zBYVkH01C8dv8fNX8eIpHjpOatA8jS8g68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ysdDxXbT/Ei0e6oMg3QJTqqbsPtjnfpJDJ0c75Ost+Gh+GhCPsA4/1kyO3hHk+SMG
-	 BkQ5uvbbZvTP+wzcInbe1VOROwskBFcDNsAbi3L+duC4vQBK8G/cY91XUdo6IqCeNi
-	 LhbrV/qAbIVB+WHZtjdZSm6gOigCnoYVPbENpfrM=
+	b=cYnyIXVXAp+ucv4h+bDzD3gtp7fWHQUu1rJVBOXEZduRdFX7zcVjQIQULH/X4pyqP
+	 UWLtwyiVMab/iUT5UrcyRQQewSCJY01qOh2NtQqG7elYOt0hw6T/ebRFrCHg1gkx1R
+	 Qps5X90INZmtKS4+FIjl0YwzWJlLDPPpx1/xqWP8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Qing Wang <wangqing7171@gmail.com>,
+	"Kwonyong Lee (Null2Root)" <larips950@gmail.com>,
 	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 146/631] perf/core: Preserve parent lost counts in inherited group reads
-Date: Wed, 16 Dec 2026 15:45:22 +0100
-Message-ID: <20261216145258.014385990@linuxfoundation.org>
+Subject: [PATCH 6.6 147/631] perf: Fix use-after-free read of ctx->task in event_function_call()
+Date: Wed, 16 Dec 2026 15:45:23 +0100
+Message-ID: <20261216145258.039033198@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,55 +68,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Qing Wang <wangqing7171@gmail.com>
+From: Kwonyong Lee (Null2Root) <larips950@gmail.com>
 
-[ Upstream commit ec8f9151f5ccc4403ee0e8687104b9bff193d389 ]
+[ Upstream commit 6f85bca6e8f038ddcd82e79e2b139e35a239446c ]
 
-perf_read_group() first reads the parent group's lost counts, then
-reads the inherited child group's lost counts to the same slots in
-the read buffer, overwriting the parent group's values.
+event_function_call() loads ctx->task without taking a reference and
+passes the pointer to task_function_call(), which reads task_cpu() of
+it on every round of its retry loop. remote_function() reads it once
+more from the IPI.
 
-__perf_output_begin() only increments the parent lost_samples count,
-and all the child lost_samples count should be 0. So fix it by the
-easier code '+='.
+ctx::mutex, which the callers hold, does not keep that task around.
+perf_event_context_sched_out() hands a context to the next task without
+taking ctx::mutex when the two contexts are clones of each other. The
+task that was loaded then owns the other context, so it can exit, be
+reaped and have its task_struct freed while event_function_call() is
+still using the pointer. The reload of ctx->task under ctx::lock has
+the same problem once the lock is dropped for the "goto again".
 
-Selftest result, by ARM64 qemu(task-clock event):
+event_function_call() has used ctx->task this way since it was added,
+and the open-coded loops it replaced did the same.
 
-Version     before-fork forked  child-exit
-Base        495         0       495
-`+=`        496         496     496
+KASAN reports the stale read:
 
-Fixes: 119a784c8127 ("perf/core: Add a new read format to get a number of lost samples")
-Suggestions-by: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Qing Wang <wangqing7171@gmail.com>
+  BUG: KASAN: slab-use-after-free in event_function_call+0x32f/0x3a0
+  Read of size 4 at addr ffff888103340014 by task poc/62
+
+A second report for the same object comes from remote_function().
+
+The context holds a reference on ctx->task and the pointer only changes
+under ctx::lock. Take a reference under that lock, for the initial load
+as well as for the reload, and drop it after task_function_call().
+
+The problem was found by LLM-based code review and confirmed with a
+KASAN reproducer. Tested with that reproducer on KASAN and on KASAN +
+PROVE_LOCKING kernels: the reports are gone and lockdep stays quiet.
+
+[peterz: cleanup patch]
+Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
+Signed-off-by: Kwonyong Lee (Null2Root) <larips950@gmail.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261210055944.3521579-1-wangqing7171@gmail.com
+Link: https://patch.msgid.link/20261208152038.GT2883950@noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ kernel/events/core.c | 44 ++++++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 5875a7b94ad13..6a791a5d73a37 100644
+index 6a791a5d73a37..1d0b835da658e 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -5620,14 +5620,14 @@ static int __perf_read_group_add(struct perf_event *leader,
- 	if (read_format & PERF_FORMAT_ID)
- 		values[n++] = primary_event_id(leader);
- 	if (read_format & PERF_FORMAT_LOST)
--		values[n++] = atomic64_read(&leader->lost_samples);
-+		values[n++] += atomic64_read(&leader->lost_samples);
+@@ -283,6 +283,7 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		.func = func,
+ 		.data = data,
+ 	};
++	int ret;
  
- 	for_each_sibling_event(sub, leader) {
- 		values[n++] += perf_event_count(sub);
- 		if (read_format & PERF_FORMAT_ID)
- 			values[n++] = primary_event_id(sub);
- 		if (read_format & PERF_FORMAT_LOST)
--			values[n++] = atomic64_read(&sub->lost_samples);
-+			values[n++] += atomic64_read(&sub->lost_samples);
- 	}
+ 	if (!event->parent) {
+ 		/*
+@@ -302,28 +303,31 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		return;
  
- unlock:
+ again:
+-	if (!task_function_call(task, event_function, &efs))
+-		return;
++	scoped_guard (irq) {
++		cpuctx = this_cpu_ptr(&perf_cpu_context);
++		guard(perf_ctx_lock)(cpuctx, ctx);
++		/*
++		 * Reload the task pointer, it might have been changed by
++		 * a concurrent perf_event_context_sched_out().
++		 */
++		task = ctx->task;
++		if (task == TASK_TOMBSTONE)
++			return;
++		if (ctx->is_active) {
++			/*
++			 * event_function() will double-check/validate
++			 * the task <-> ctx relation.
++			 */
++			get_task_struct(task);
++			break;
++		}
++		return func(event, NULL, ctx, data);
++	}
+ 
+-	local_irq_disable();
+-	cpuctx = this_cpu_ptr(&perf_cpu_context);
+-	perf_ctx_lock(cpuctx, ctx);
+-	/*
+-	 * Reload the task pointer, it might have been changed by
+-	 * a concurrent perf_event_context_sched_out().
+-	 */
+-	task = ctx->task;
+-	if (task == TASK_TOMBSTONE)
+-		goto unlock;
+-	if (ctx->is_active) {
+-		perf_ctx_unlock(cpuctx, ctx);
+-		local_irq_enable();
++	ret = task_function_call(task, event_function, &efs);
++	put_task_struct(task);
++	if (ret)
+ 		goto again;
+-	}
+-	func(event, NULL, ctx, data);
+-unlock:
+-	perf_ctx_unlock(cpuctx, ctx);
+-	local_irq_enable();
+ }
+ 
+ /*
 -- 
 2.53.0
 
