@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445219;
-	b=X/rZnXfA2drEpjcUVJlRgaRMbsmZCXatIeXTCk9DSKa2uoiygFoLlDNuIT9czvcz3fDG
-	 ZG8+tlrTzLdI/Zjt34Ypa7E4VMa5pHHinFFdVfwRS7P9bSAS+yGPlKrsxAQKnKEr0TfdU
-	 oPttXCSQuy431Tl9DSzeztUQIM6vUP4CUst7f64OnZVr1DC/aHtlQzFf0YQdKhZ3bXM4x
-	 d6TA36NFRg1syCIFSt6MuF91+D/qntiPX4sNYOQ1rTWxWKM36NapQhPBS2pHT7SXQA413
-	 Q+LHKfJ69fIyzqx1davnew4k99sEDg+hnnRlnb6qccWWfE4gJiwlVVs3pCU/sA0k6PA==
+	t=1797445222;
+	b=sKZhRs8VXymGv3cBdwvCsYUQgkaTsv/ieAWbyAaslgaWUSRVOxdjb4SABPPxx7W3OGda
+	 +9SwKVsJfdvJ6R45xNzMy9Hg3+1qelBKQBCiCtjDD4/a62hYQm3Kd6VVc97n2NsLl4yXb
+	 BYNzZygDYgEuuWaplUG+uvQ3LLLst8kGkgttG3vqtDraJCdq8FpvExW/mLari2F6vm83d
+	 yHY8OvdIbNYcnfmYPP63fOBg75bxMeysMoMh+EyNRm+ruQT5OJUPP9olbLdD9TCDFbzZC
+	 bEIDk9Ex2LdlAP2hLOtwYW/h6k2H4s4Y1VRmhnNrXSd5b92s9Mbcn8wGXtPFoFeZA6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445219;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445222;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=n7m3ASZ3G8k1hMNJQnxmC+A8HxeSpMy5/TGt/hbEQm0=;
-	b=yipZHn9F5BJJ+elGKS31WVko2O4zx2Eg64OH8VBjLCqT8uTKeF4Iv/s8CuYJntQ2MeHt
-	 g4Ioc8Nl6kcTMS27ESIIVt6Az6AkhEaePcF1IeeBGiqHxzRS1a/qkrEODT9Y/rrDscE3l
-	 3MKik6+8H5Txyq3tnI2vs+++/MZd96MNlJ37eTybr92iqOr1XGBOhLWzrFJDWDU7Myla8
-	 s3+Pg5KuRlsk2XQSv8UhpUZb6mtGJ+4GQxMXvcm9+h7EL1MlNyrJtW+IrDbqHopmboHDP
-	 gifdNrycK2YO77WCHpaIOmJ30oGUTP8jgkjvJttEhDjJTHIhYVeyGmX338xtJx/FSew==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ufXLE+gYk+uR7sLXRxwvZ0LJokvXLSoMuFfpM0RmoNg=;
+	b=hJsfC0rwbO6EewQCNIlx0eKQKn56tZFmYgkd+lxVc3oT2gjOvO4powQJnSfYF0oH7FWW
+	 sqaPnsDhlHKZfv/IAzGUGVDfExogcWA+3bR+RkiTBC7/YI2I+rYDmdVn/XhdhFmnRHZwN
+	 S9wZ9O3Pg2sFFVeZnHnMLxF18zaGaonRFBaLx6ag4hEdZsVW/qcae6tA7ycS0tcow0NVb
+	 O91XQFsLMyHcyl8VxWofoBQyU9PryeysSL1NutF4Vv/u/d7x8VdFMb8LXoct5zWeI/yvR
+	 gHHw+leVpQXQ5Pv3F93h7pGL0hREyiFgi1AsCq+CBtoakQUaxrjzD0LkesW09l5rmpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=isdtxWJp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEPq1aKN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7135A606A31D;
-	Wed, 16 Dec 2026 18:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7AD606A31D;
+	Wed, 16 Dec 2026 18:20:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=isdtxWJp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4C271F00936;
-	Wed, 16 Dec 2026 18:20:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DEPq1aKN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1BA1F00936;
+	Wed, 16 Dec 2026 18:20:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445219;
-	bh=n7m3ASZ3G8k1hMNJQnxmC+A8HxeSpMy5/TGt/hbEQm0=;
+	s=korg; t=1797445222;
+	bh=ufXLE+gYk+uR7sLXRxwvZ0LJokvXLSoMuFfpM0RmoNg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=isdtxWJp+r59pzWqYq3PO/S3cX/RyhPJ5/v1fNM22wLQnu9j4wkHK/ASV6ZBuFvza
-	 6Xk+T26hZCKYlEQxQnmFc57Nuqlg6R68AcjSUh0fHehA24Eqb4smjeTqDC/7oXSGic
-	 9GC2MzDx8sTo81ASd5lamOIuzrAcPudkjSKX5JlE=
+	b=DEPq1aKN8mmHmvocCYPperPAtbUERvdVf5Vdn95c7rZ7nQ5DJpR6szonmCaZeK26t
+	 v+OQ8YRm0jVfvDrO9YMFd7VqgWbpTiHfR40dvLcsUgZPwNTG5Wx4M01sh9rgeaecfk
+	 KzwtBC8X5y0ZWH9o7Eotl+KJDoYmnKG7yhcR/gEk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 356/540] netfilter: synproxy: prevent unbounded recursion in transmit path
-Date: Wed, 16 Dec 2026 15:50:13 +0100
-Message-ID: <20261216145256.154345313@linuxfoundation.org>
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 6.1 383/540] drm/amdgpu: wait for queued user submissions at suspend
+Date: Wed, 16 Dec 2026 15:50:40 +0100
+Message-ID: <20261216145256.888382482@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -62,97 +62,79 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.1-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Fernando Fernandez Mancera <fmancera@suse.de>
+From: Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>
 
-[ Upstream commit 62d0ccd038ec03544d10da71ce8115a252ca9d88 ]
+commit 1d54c8ddb6669ffc9136e87ce03129f90df3cf9f upstream.
 
-Packets generated at synproxy_send_tcp() and synproxy_send_tcp_ipv6()
-are handled by ip_local_out() and ip6_local_out) which traverse
-LOCAL_OUT and POST_ROUTING. As SYNPROXY hooks are registered on
-POST_ROUTING, a payload mangling rule at OUTPUT with priority raw can
-rewrite the generated ACK to SYN|ACK before conntrack sees it.
+amdgpu_device_suspend() doesn't wait on user jobs that are still queued in
+a scheduler entity. Those jobs can reach the rings after the fence wait,
+while the device is already being put to sleep. This can lead to a GPU hang
+or panic on S3 suspend.
 
-This leaves the conntrack state in SYN_RECV state and synproxy sends two
-more ACKs repeating the cycle until the IRQ stack guard page is hit:
+Add amdgpu_vm_flush_entities(), which walks all open DRM
+files and waits for each VM to become idle before suspend continues.
 
-  BUG: IRQ stack guard page was hit
-  Oops: stack guard page: 0000 [#1] SMP NOPTI
-   synproxy_send_tcp
-   ipv4_synproxy_hook
-   nf_hook_slow
-   ip_output
-   ipv4_synproxy_hook
-   ...
-
-Fix this by applying the per-CPU xmit recursion limit. Note that this
-cannot be triggered with iptables as it is not possible to modify the
-TCP flags from raw priority.
-
-Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
-Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[ sashal: Replaced the unavailable nf_dev_xmit_recursion helpers with a SYNPROXY-private per-CPU counter. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Reviewed-by: Christian König <christian.koenig@amd.com>
+Signed-off-by: Logatharshan Thothiralingam <Logatharshan.Thothiralingam@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit cf687ae9c658a5f59ee883857e70136e93c5964b)
+Cc: stable@vger.kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/netfilter/nf_synproxy_core.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |   29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
-index 5dd97d60e2c38..ac7f25e534a10 100644
---- a/net/netfilter/nf_synproxy_core.c
-+++ b/net/netfilter/nf_synproxy_core.c
-@@ -21,6 +21,9 @@
- #include <net/netfilter/nf_conntrack_zones.h>
- #include <net/netfilter/nf_synproxy.h>
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -4333,6 +4333,33 @@ int amdgpu_device_prepare(struct drm_dev
+ }
  
-+#define NF_RECURSION_LIMIT	2
+ /**
++ * amdgpu_vm_flush_entities()  - wait for queued user submissions
++ * @adev: amdgpu device object
++ *
++ * Wait for the VMs of all open files to become idle, so that nothing can slip
++ * into the rings after the hardware fences were waited on at suspend time.
++ *
++ * Every user submission adds its scheduler fence to the root PD reservation
++ * object when it is submitted, so waiting for it covers jobs which are still
++ * queued in an entity as well as jobs on the hardware.
++ */
++static void amdgpu_vm_flush_entities(struct amdgpu_device *adev)
++{
++	struct drm_device *ddev = adev_to_drm(adev);
++	struct drm_file *file;
 +
-+static DEFINE_PER_CPU(u8, synproxy_recursion);
- static DEFINE_MUTEX(synproxy_mutex);
- 
- unsigned int synproxy_net_id;
-@@ -438,7 +441,16 @@ synproxy_send_tcp(struct net *net,
- 		nf_conntrack_get(nfct);
- 	}
- 
-+	local_bh_disable();
-+	if (unlikely(__this_cpu_read(synproxy_recursion) > NF_RECURSION_LIMIT)) {
-+		local_bh_enable();
-+		goto free_nskb;
++	guard(mutex)(&ddev->filelist_mutex);
++	list_for_each_entry(file, &ddev->filelist, lhead) {
++		struct amdgpu_fpriv *fpriv = file->driver_priv;
++		struct amdgpu_vm *vm = &fpriv->vm;
++
++		dma_resv_wait_timeout(vm->root.bo->tbo.base.resv,
++				      DMA_RESV_USAGE_READ, false,
++				      MAX_SCHEDULE_TIMEOUT);
 +	}
++}
 +
-+	__this_cpu_inc(synproxy_recursion);
- 	ip_local_out(net, nskb->sk, nskb);
-+	__this_cpu_dec(synproxy_recursion);
-+	local_bh_enable();
- 	return;
++/**
+  * amdgpu_device_suspend - initiate device suspend
+  *
+  * @dev: drm dev pointer
+@@ -4350,6 +4377,8 @@ int amdgpu_device_suspend(struct drm_dev
+ 	if (dev->switch_power_state == DRM_SWITCH_POWER_OFF)
+ 		return 0;
  
- free_nskb:
-@@ -863,7 +875,16 @@ synproxy_send_tcp_ipv6(struct net *net,
- 		nf_conntrack_get(nfct);
- 	}
- 
-+	local_bh_disable();
-+	if (unlikely(__this_cpu_read(synproxy_recursion) > NF_RECURSION_LIMIT)) {
-+		local_bh_enable();
-+		goto free_nskb;
-+	}
++	amdgpu_vm_flush_entities(adev);
 +
-+	__this_cpu_inc(synproxy_recursion);
- 	ip6_local_out(net, nskb->sk, nskb);
-+	__this_cpu_dec(synproxy_recursion);
-+	local_bh_enable();
- 	return;
+ 	adev->in_suspend = true;
  
- free_nskb:
--- 
-2.53.0
-
+ 	if (amdgpu_sriov_vf(adev)) {
 
 
