@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399757;
-	b=1qlj0wUnGOQ+DViC2/WNCzFHd9zH6b6Je9/j24T71UkAsit+J1UdsUzREEzqV1C7z2rn
-	 xQsgDln14+sOaeFsF0XQxKPhAOxTeYE9R5KI3oUKssqOcFSEF0wPKt+kq4rovXhzxC/Oo
-	 emGya+5hQfBuVwTq8JMlnRqngAJ+QRkipGyvxrFsh0QNeziVwxqPfNlzFjYfcQfM8SIAZ
-	 SDsju5arCewog+VIYIV+Mh7+23MJBSAs+9bIqWGddaFmtA8V12iGe3fPxxXdua4eKtauz
-	 cx9xt+Gg4TF52Ye2nl4QhwaU8Tl1wQQBewAMgZ9gIxgjuuQiqqDIaPOAV+BDZQfsaBQ==
+	t=1797399772;
+	b=Hpq3vVKBDc/duooFyat5fkmEzivDsi5yZ5olHNlgzD3D0exTkpulqvg4INCr6VQavA0n
+	 fMc99bqvtE82xwOlnw70xwnVC3+YBjF5/hcSoaVH091OTwSWVJCdeP7y3sZaROfE+HEE2
+	 DmE0seCTJbigli4fWWSf9p99ipR3raBkWq46pUADwn4ZkDLbyII3ZO/blRF2xZSSYxuzB
+	 GvkIWCQMVBNSWvoDKfk+2pvUUBaL6XDzeL54qi9W+UoQKycb1dOItAESJFqSY5VycAqTl
+	 CfUdTVyFBUu4Xr+JMcJ+XpCnATrw+xDWgC133O8I4Kr4y/60opLrPjg1u2uycDIVZtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399772;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+ydKeO5dix/NkvbeZhzTxlFyVk1+fcLs6+s7LyVWrv8=;
-	b=jD176eCVO73tXN4G9CsDlFMZfL9YOjOTmJR5nj4dHbgVBNjIU9nhKGP54adFfeAj7qj9
-	 zlVuiJRAjPEz5395r13GL3OKC2mj2ARbqjwmS68qWpZN5KcjW/cGVEJyxtDz0/Xaon+pB
-	 30Scyra/uqMAWqxWGNjPRcK1+Y64ufTW2t+AbHmlTRqa1+/ST0rRwcYtLSyVQRwkBvCiW
-	 iorH30+X7ATmZFROyf0RuWJsFMzsM1XQePu8pf4llRtl9TKr63K6KPtOavx6bfWhNFGkX
-	 8sR71tUMz7oWSK9UNKI+GK7eE2bxxZRbki1X9mFoCRGBqcVJnWAXFxBBdiyhF/1lY3A==
+	bh=npQ5X00AIEWmZM8nWMFQpa2q39fnUNdAHxQD48jgONU=;
+	b=r4QQiTOdyx/JPT2V4J1dczSWDXgdd4+YXt09ZHhUF0qgryHqOiQV9HeWOqxnJC/W/z1z
+	 h3jZ5T2gkwMABv5rAZEQU/HMq8GiGUdcH8BlYbKWgDtgWARbddChwWD6PqEjAo6pNsM+u
+	 oftCa4yJwGr3sxzbu9LKs7SNz2CM4xU77razATSyz+sH8cVEmtpo4Op18fQf3bg04clW3
+	 e4uXf8KVKLwOSpo/VyJNiZUU7cwGHlyVeYuVW/WEAPR50kBS03/NSYDDKPKgYYEP4d4NY
+	 XK946/8gQN8b44MmebcGZi8K13BDo2wAS6wI05ENaVd6VRPXspdo27+Uk2BWXcpK2Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc9UmcON;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfSZaCoL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7399C606A31D;
-	Wed, 16 Dec 2026 05:42:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8872D606A31D;
+	Wed, 16 Dec 2026 05:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mc9UmcON
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ADB31F01565;
-	Wed, 16 Dec 2026 05:42:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NfSZaCoL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 126D01F0156C;
+	Wed, 16 Dec 2026 05:42:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399757;
-	bh=+ydKeO5dix/NkvbeZhzTxlFyVk1+fcLs6+s7LyVWrv8=;
+	s=k20260515; t=1797399772;
+	bh=npQ5X00AIEWmZM8nWMFQpa2q39fnUNdAHxQD48jgONU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mc9UmcON/dd7jsfrdS6tWS4LP5UivYlxQBuXUxmcByX/FwaDOpXq2MmZO77tBLA6L
-	 Bfkhx6eh/OSwWthxjOBPh8nE8DJKMFiP3VvCWZpWt4nAyhvGGwif/1+hJhHoa2sp3B
-	 png24Bb1cR4qehpvt+IsaQRAnjCdQKgJsodG8EJjZI1oNyQC+MQxFRVVhYYPnfSj61
-	 AdWhBbZELZjgea9MkQcDWFp7nAqJUxt8Mym1IAJ2kchwYYU/UmUdkhJ/IRyvU8KPw+
-	 EN8QQAG4nL6a8WuiXW/+nJpcdjVuE2iKSYf75Bx5eAQDK75SYdE2eA0eTu1EiERlIB
-	 n5r83cxKXkOXw==
+	b=NfSZaCoLLzGuMMLlbHH83Gecl+HAGy6P1vTuYrBCxMDv96joakX7n5AIRjZaD7uHC
+	 /4DFBVSdLKHCpMuT1++4E/NTTZxzOljs7PNxh1xnYN6U/cDTIKiVX11ufM7QNnNJeA
+	 +EaClfFj7kXyV2yKc/DRzQoaK8egw7nGGVyAMXLUzvzUk0FckWce5o3J8/CWL4aejj
+	 kQAT5vukGxb8IJ0rnBEPPXAD2cRM2/pfMsoMIrP4p3jJbsyAxQLYomWsEA24tGnQ/s
+	 AxSgzCcv59OuBl19czf4BI7q9SOssYcdtIXDGx3VKsT5n9hte2Fc3gINafFdbcdnwD
+	 kY218ar6M5gpg==
 From: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
 To: linux-coco@lists.linux.dev
 Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
@@ -83,9 +83,9 @@ Cc: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
 	linux-mm@kvack.org,
 	kvmarm@lists.linux.dev,
 	patches@lists.linux.dev
-Subject: [PATCH v12 17/37] ptp: kvm: Allocate clock pairing buffer with alloc_cc_shared
-Date: Wed, 16 Dec 2026 11:07:47 +0530
-Message-ID: <20261216053807.127524-18-aneesh.kumar@kernel.org>
+Subject: [PATCH v12 18/37] virt: sev-guest: Allocate certificate buffer with alloc_cc_shared
+Date: Wed, 16 Dec 2026 11:07:48 +0530
+Message-ID: <20261216053807.127524-19-aneesh.kumar@kernel.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216053807.127524-1-aneesh.kumar@kernel.org>
 References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
@@ -100,89 +100,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Use alloc_cc_shared() and free_cc_shared() to handle allocation, zeroing
-and the shared/private transitions.
+Use alloc_cc_shared() and free_cc_shared() for the cert data buffer,
+retaining GFP_KERNEL_ACCOUNT.
 
-Keep the CC_ATTR_GUEST_MEM_ENCRYPT checks, so ordinary KVM guests
-continue to use the static clock pairing buffer. A sharing failure now
-returns -ENOMEM through the allocator rather than propagating the
-transition error.
+The allocator rounds the request up to a power-of-two page count and
+retains the entire compound allocation until it is freed. Transition
+failures now use the generic shared-allocation diagnostics instead of
+snp_leak_pages() tracking. Allocation and sharing failures both return
+-ENOMEM.
 
 Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 ---
- drivers/ptp/ptp_kvm_x86.c | 23 +++++++----------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ drivers/virt/coco/sev-guest/sev-guest.c | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/ptp/ptp_kvm_x86.c b/drivers/ptp/ptp_kvm_x86.c
-index 811758bd8b0d..27ac0617b55b 100644
---- a/drivers/ptp/ptp_kvm_x86.c
-+++ b/drivers/ptp/ptp_kvm_x86.c
-@@ -5,8 +5,11 @@
-  * Copyright (C) 2017 Red Hat Inc.
+diff --git a/drivers/virt/coco/sev-guest/sev-guest.c b/drivers/virt/coco/sev-guest/sev-guest.c
+index 5fade6cc1357..269e9a45c072 100644
+--- a/drivers/virt/coco/sev-guest/sev-guest.c
++++ b/drivers/virt/coco/sev-guest/sev-guest.c
+@@ -7,6 +7,7 @@
+  * Author: Brijesh Singh <brijesh.singh@amd.com>
   */
  
-+#include <linux/cc_platform.h>
 +#include <linux/cc_shared.h>
- #include <linux/device.h>
- #include <linux/kernel.h>
-+#include <linux/pgtable.h>
- #include <asm/pvclock.h>
- #include <asm/kvmclock.h>
  #include <linux/module.h>
-@@ -14,7 +17,6 @@
- #include <uapi/linux/kvm_para.h>
- #include <linux/ptp_clock_kernel.h>
- #include <linux/ptp_kvm.h>
+ #include <linux/kernel.h>
+ #include <linux/types.h>
+@@ -14,7 +15,6 @@
+ #include <linux/io.h>
+ #include <linux/platform_device.h>
+ #include <linux/miscdevice.h>
 -#include <linux/set_memory.h>
+ #include <linux/fs.h>
+ #include <linux/tsm.h>
+ #include <linux/psp-sev.h>
+@@ -175,7 +175,6 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ 	struct snp_guest_req req = {};
+ 	int ret, npages = 0, resp_len;
+ 	sockptr_t certs_address;
+-	u64 pfn;
  
- static phys_addr_t clock_pair_gpa;
- static struct kvm_clock_pairing clock_pair_glbl;
-@@ -22,24 +24,15 @@ static struct kvm_clock_pairing *clock_pair;
+ 	if (sockptr_is_null(io->req_data) || sockptr_is_null(io->resp_data))
+ 		return -EINVAL;
+@@ -210,19 +209,11 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ 	 * zeros to indicate that certificate data was not provided.
+ 	 */
+ 	npages = report_req->certs_len >> PAGE_SHIFT;
+-	req.certs_data = alloc_pages_exact(npages << PAGE_SHIFT,
+-					   GFP_KERNEL_ACCOUNT | __GFP_ZERO);
++	req.certs_data = alloc_cc_shared(GFP_KERNEL_ACCOUNT,
++					 report_req->certs_len);
+ 	if (!req.certs_data)
+ 		return -ENOMEM;
  
- int kvm_arch_ptp_init(void)
- {
--	struct page *p;
- 	long ret;
- 
- 	if (!kvm_para_available())
- 		return -EOPNOTSUPP;
- 
- 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		p = alloc_page(GFP_KERNEL | __GFP_ZERO);
--		if (!p)
-+		clock_pair = alloc_cc_shared(GFP_KERNEL, sizeof(*clock_pair));
-+		if (!clock_pair)
- 			return -ENOMEM;
+-	pfn = PHYS_PFN(virt_to_phys(req.certs_data));
+-	ret = set_memory_decrypted((unsigned long)req.certs_data, npages);
+-	if (ret) {
+-		pr_err("failed to mark page shared, ret=%d\n", ret);
+-		snp_leak_pages(pfn, npages);
+-		return -EFAULT;
+-	}
 -
--		clock_pair = page_address(p);
--		ret = set_memory_decrypted((unsigned long)clock_pair, 1);
--		if (ret) {
--			/* The page may be left shared, so leak it. */
--			clock_pair = NULL;
--			goto nofree;
+ cmd:
+ 	/*
+ 	 * The intermediate response buffer is used while decrypting the
+@@ -272,14 +263,8 @@ static int get_ext_report(struct snp_guest_dev *snp_dev, struct snp_guest_reques
+ e_free:
+ 	kfree(report_resp);
+ e_free_data:
+-	if (npages) {
+-		if (set_memory_encrypted((unsigned long)req.certs_data, npages)) {
+-			WARN_ONCE(ret, "failed to restore encryption mask (leak it)\n");
+-			snp_leak_pages(pfn, npages);
+-		} else {
+-			free_pages_exact(req.certs_data, npages << PAGE_SHIFT);
 -		}
- 	} else {
- 		clock_pair = &clock_pair_glbl;
- 	}
-@@ -61,16 +54,14 @@ int kvm_arch_ptp_init(void)
- 
- err:
- 	kvm_arch_ptp_exit();
--nofree:
+-	}
++	free_cc_shared(req.certs_data);
++
  	return ret;
  }
  
- void kvm_arch_ptp_exit(void)
- {
- 	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT)) {
--		/* Leak the page if it cannot be made private again. */
--		if (!WARN_ON(set_memory_encrypted((unsigned long)clock_pair, 1)))
--			free_page((unsigned long)clock_pair);
-+		free_cc_shared(clock_pair);
-+
- 		clock_pair = NULL;
- 	}
- }
 -- 
 2.43.0
 
