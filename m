@@ -1,52 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433676;
-	b=tbb9jHFas7JLxR2uVenYZ4lgtkqFE6ye/krUVQn3UufJnddq5/rjObUd/Kz8543cBU/G
-	 y08UEfbh/J8yyPiFOSPyBH/k9ZXadJTSzmkx5b388821Mk3Ail5juSIDVQ+Tu0vfBoE+A
-	 Ax0SvccE6p9DMndPJGFuuhq1pq4WWNE7spLgqTE3C6h+RtguQ/D12y4aBMbUTxYIYoYW2
-	 vBx3X9RghXDr8WKqq+3kBt0UUGgcPnGsGP5aZXPJePPZLsGPDS7jbPgT3ChLOuf9cFcMH
-	 85HmKQZVSo/czbGKWfYt//+1hRenx+ChKF5AsqCN27RnXwIf09mCJ/F35YQ3SEL9MIA==
+	t=1797433679;
+	b=HK5NlhzaMA3Q9rnohqknc6SXgGvgVi+hduhKqjWK0Bw2SY75iHOvm2ezzKEjB/XrwReM
+	 7hy5SJjeBTq5acpebvHlhyk6JFQujaTipv0uq7WtczfXpmO7ulBEbAZQXryHEgunyM/7N
+	 zfpnJHlDRVAXrteEuXrhGKz+FY8Q1rD8Vu40GmC9kkkXU3UejDB2B6xgXXbKZ7z8qchVW
+	 vIPDSfrbfUUkoi+A32lh9ohl16OIdPmAm4fk0B8NuN+wZxNPoQwTCqLMibabFC0kKx2Kx
+	 9PxUTOnUdZX0UHuAoa55M4MygZCEQWuvKHYIynlfXrwydTVK13PYEP9G78WH2zrBkeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433679;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LrwfZ4RLZMYjIEU+ydhhRJOXdRGwpT56he/SilhUmWs=;
-	b=02tlu8V9IZP1NLfbo+AjaLwp/1vgv/G1T1H7sG6FrRi3mh/bVlaTBPKR9F1LVQBVRS2U
-	 pR7Oydh5t14CkGihy5c5zI6Xx4Er9SYkvB89ZCKiuJDE4OE4yKyyjddmKisWNwOeYUKxh
-	 nv2RDnDffbLJKjL26FOiAxMw067FqtVu8PA8CKk6gTznC62l+yeupLVd+CpbzzLFESNbN
-	 3PadvKLZysDktbkjvfjIJrjtR2aloddk0hYlLCE83sf51suzZDVfBlPKJ3HIiOVM3e02U
-	 rhad93aC4qWaVSI1z4I+xFkk30sG40ARbNa0YqgrF8Kx3ar/8A8/XkQyMHICWBqvdGA==
+	bh=CaUlhKm4bTG6jXus02hs33F9EKMED1eurO8ejy84XEo=;
+	b=T5hv6Zyr8EEqhcAeDa20xIdgfD3NSzqIbcCZs5y2l5PUC7FQmXBvLtPFBhFB0EI733iX
+	 iCnxplD7l+GuKGBP4g0r8js7EUWV4EJHnqCcJl/dcktnaGOoe59DOlOJu0qtSpt6llSJI
+	 EeKSMOcOUQlmuUVIPgk1yuJCv2iptvd6Y2ebILQXOND5jmh2RCG4AJ/PM3qtS2/DjMOt7
+	 IHnG6xVUuTZezesr9JbcKG44zzVKsl6/q1RDKJqm5RWikV5iadbnldTI6IHCDVc0tqluM
+	 pSES55id85jXtlE4wg7VgMC0FV7t0ykohevz7z5Mq2oZVQOkLUWJZ/DRuyN4i7bdL7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zIvovnZ7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Kkj+d9C/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0216E60A383F;
-	Wed, 16 Dec 2026 15:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21882606A322;
+	Wed, 16 Dec 2026 15:07:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zIvovnZ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5551D1F01D69;
-	Wed, 16 Dec 2026 15:07:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kkj+d9C/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 277461F01577;
+	Wed, 16 Dec 2026 15:07:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433675;
-	bh=LrwfZ4RLZMYjIEU+ydhhRJOXdRGwpT56he/SilhUmWs=;
+	s=korg; t=1797433678;
+	bh=CaUlhKm4bTG6jXus02hs33F9EKMED1eurO8ejy84XEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zIvovnZ7ESugzzUCfWZ2mQADqmO8UCGc6zrVuAhb17bEMar9KNzou6kh7mBtfses4
-	 IltH29dK5AraT6OZps2V7YOeeFv09RTDtOWo8NlH9adLu9XmaokLz1ArJZb5yd8gaf
-	 sgoBEYKJIRmTWXfEtNyQS2qYMqWxjEc1HnkWGbY0=
+	b=Kkj+d9C/eYeViKAcmQldhMaCbmynUN2FDZ16rfwqdpLEmijApOimSHHJWoSPVR7bC
+	 Tg0x/3zOC70bHyycc6x5gONQMykSvRMF0iT/HQYEECboKznor58ssSkLgfNJgiX4sX
+	 ljAJPBGVUZYUjP1rL2KZmSRVJOA+lawhb96+yjn8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Weihong Guan <weihong.guan@gmail.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Darren Stevens <darren@stevens-zone.net>,
+	Christian Zigotzky <chzigotzky@xenosoft.de>,
+	Christian Zigotzky A-EON Open Source <info@xenosoft.de>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0250/1124] Bluetooth: hci_sync: Remove an advertising set by its handle
-Date: Wed, 16 Dec 2026 15:39:51 +0100
-Message-ID: <20261216145348.744835008@linuxfoundation.org>
+Subject: [PATCH 7.3 0241/1124] powerpc/pasemi: Defer Nemo IRQ initialization
+Date: Wed, 16 Dec 2026 15:39:42 +0100
+Message-ID: <20261216145348.528419864@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,122 +71,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weihong Guan <weihong.guan@gmail.com>
+From: Christian Zigotzky A-EON Open Source <info@xenosoft.de>
 
-[ Upstream commit e7e877bf658acd15fc7dda1bff3e66d0fa69a061 ]
+[ Upstream commit 0a7ad2e55ff0de8c13dbe25aa87cecb0243b245e ]
 
-When the controller supports a single advertising set,
-hci_add_adv_instance() gives instance 1 handle 0x00, but
-hci_remove_ext_adv_instance_sync() sends the instance number as the
-handle of LE Remove Advertising Set, so removing instance 1 fails:
+Since pas_pci_init() is now called later during boot, the i8259
+initialization in pas_init_IRQ() happens too early and accesses
+registers that are not yet mapped, preventing the board from booting.
 
-  $ btmgmt rm-adv 1
-  Remove Advertising failed with status 0x03 (Failed)
+Move the Nemo-specific i8259 initialization to pas_add_bridge(),
+after the ISA bridge has been discovered.
 
-  < HCI Command: LE Remove Advertising Set  Handle: 1
-  > HCI Event: Command Complete
-        Status: Unknown Advertising Identifier (0x42)
-
-Send the instance's handle, looked up with hdev->lock held. Two more
-things follow from the instance and the handle differing:
-
- - hci_cc_le_remove_adv_set() removes the instance numbered as the
-   handle it sent, which for handle 0x00 is instance 0, so instance 1
-   would stay in hdev->adv_instances with its RPA timer running, and no
-   MGMT_EV_ADVERTISING_REMOVED. The completion can't tell instance 1
-   from instance 0, which the MGMT Set Advertising path removes on the
-   same handle, so remove instance 1 in
-   hci_remove_ext_adv_instance_sync() once the command succeeds.
-
- - While Global Advertising is on, it owns handle 0x00
-   (adv_overridden_by_global()), and the set may be enabled for it, so
-   the controller would refuse to remove it, with Command Disallowed.
-   Remove only the instance then, leaving the set to Global
-   Advertising.
-
-Fixes: e77f43d531af ("Bluetooth: hci_core: Fix not handling hdev->le_num_of_adv_sets=1")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Suggested-by: Darren Stevens <darren@stevens-zone.net>
+Tested-by: Christian Zigotzky <chzigotzky@xenosoft.de>
+Signed-off-by: Christian Zigotzky A-EON Open Source <info@xenosoft.de>
+Fixes: c144bc719234 ("powerpc/pasemi: Move PHB discovery")
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261024075519.18877-1-chzigotzky@xenosoft.de
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 55 +++++++++++++++++++++++++++++++++++-----
- 1 file changed, 49 insertions(+), 6 deletions(-)
+ arch/powerpc/platforms/pasemi/pasemi.h |  6 ++++++
+ arch/powerpc/platforms/pasemi/pci.c    |  5 +++++
+ arch/powerpc/platforms/pasemi/setup.c  | 12 ++++--------
+ 3 files changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 5a31621de3c2b..a53f604259b86 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -2249,6 +2249,9 @@ int hci_enable_advertising(struct hci_dev *hdev)
- int hci_remove_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 				     struct sock *sk)
- {
-+	struct adv_info *adv = NULL;
-+	u8 handle = instance;
-+	bool global = false;
- 	int err;
+diff --git a/arch/powerpc/platforms/pasemi/pasemi.h b/arch/powerpc/platforms/pasemi/pasemi.h
+index 6f6743b8e48d1..01bcfa258625b 100644
+--- a/arch/powerpc/platforms/pasemi/pasemi.h
++++ b/arch/powerpc/platforms/pasemi/pasemi.h
+@@ -7,6 +7,12 @@ extern void pas_pci_init(void);
+ struct pci_dev;
+ extern void pas_pci_dma_dev_setup(struct pci_dev *dev);
  
- 	if (!ext_adv_capable(hdev))
-@@ -2258,13 +2261,53 @@ int hci_remove_ext_adv_instance_sync(struct hci_dev *hdev, u8 instance,
- 	if (err)
- 		return err;
++#ifdef CONFIG_PPC_PASEMI_NEMO
++void __init nemo_init_IRQ(void);
++#else
++static inline void __init nemo_init_IRQ(void) { }
++#endif
++
+ void __iomem *__init pasemi_pci_getcfgaddr(struct pci_dev *dev, int offset);
  
--	/* If request specifies an instance that doesn't exist, fail */
--	if (instance > 0 && !hci_find_adv_instance(hdev, instance))
--		return -EINVAL;
-+	if (instance) {
-+		hci_dev_lock(hdev);
-+
-+		adv = hci_find_adv_instance(hdev, instance);
-+		if (adv) {
-+			handle = adv->handle;
-+
-+			/* An instance sharing handle 0x00 with Global
-+			 * Advertising doesn't own the set while Global
-+			 * Advertising is on, and the set may still be enabled
-+			 * for it, which the controller would refuse to remove.
-+			 */
-+			global = !handle &&
-+				 (hci_dev_test_flag(hdev, HCI_ADVERTISING) ||
-+				  hci_dev_test_flag(hdev, HCI_LE_ADV_0));
-+		}
-+
-+		hci_dev_unlock(hdev);
-+
-+		/* If request specifies an instance that doesn't exist, fail */
-+		if (!adv)
-+			return -EINVAL;
-+	}
-+
-+	if (!global) {
-+		err = __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_REMOVE_ADV_SET,
-+					       sizeof(handle), &handle, 0,
-+					       HCI_CMD_TIMEOUT, sk);
-+		if (err)
-+			return err;
-+	}
-+
-+	/* hci_cc_le_remove_adv_set() removes the instance numbered as the
-+	 * handle it sent, so remove here an instance using another handle:
-+	 * instance 1 on handle 0x00, on a controller supporting a single
-+	 * advertising set. The completion can't tell it from instance 0.
+ extern void __init pasemi_map_registers(void);
+diff --git a/arch/powerpc/platforms/pasemi/pci.c b/arch/powerpc/platforms/pasemi/pci.c
+index 2df9552746529..fb53782da7ecd 100644
+--- a/arch/powerpc/platforms/pasemi/pci.c
++++ b/arch/powerpc/platforms/pasemi/pci.c
+@@ -265,6 +265,11 @@ static int __init pas_add_bridge(struct device_node *dev)
+ 	 */
+ 	isa_bridge_find_early(hose);
+ 
++	/*
++	 * ISA bridge is now active, add the i8259 cascade (if needed)
 +	 */
-+	if (handle != instance) {
-+		hci_dev_lock(hdev);
++	nemo_init_IRQ();
 +
-+		if (!hci_remove_adv_instance(hdev, instance))
-+			mgmt_advertising_removed(sk, hdev, instance);
- 
--	return __hci_cmd_sync_status_sk(hdev, HCI_OP_LE_REMOVE_ADV_SET,
--					sizeof(instance), &instance, 0,
--					HCI_CMD_TIMEOUT, sk);
-+		hci_dev_unlock(hdev);
-+	}
-+
-+	return 0;
+ 	return 0;
  }
  
- int hci_le_terminate_big_sync(struct hci_dev *hdev, u8 handle, u8 reason)
+diff --git a/arch/powerpc/platforms/pasemi/setup.c b/arch/powerpc/platforms/pasemi/setup.c
+index 45792ecd5dfd7..7a961f2a228f8 100644
+--- a/arch/powerpc/platforms/pasemi/setup.c
++++ b/arch/powerpc/platforms/pasemi/setup.c
+@@ -216,10 +216,12 @@ static void sb600_8259_cascade(struct irq_desc *desc)
+ 	chip->irq_eoi(&desc->irq_data);
+ }
+ 
+-static void __init nemo_init_IRQ(struct mpic *mpic)
++void __init nemo_init_IRQ(void)
+ {
+ 	struct device_node *np;
+ 	int gpio_virq;
++	struct mpic *mpic;
++
+ 	/* Connect the SB600's legacy i8259 controller */
+ 	np = of_find_node_by_path("/pxp@0,e0000000");
+ 	i8259_init(np, 0);
+@@ -230,14 +232,10 @@ static void __init nemo_init_IRQ(struct mpic *mpic)
+ 	irq_set_chained_handler(gpio_virq, sb600_8259_cascade);
+ 	mpic_unmask_irq(irq_get_irq_data(gpio_virq));
+ 
++	mpic = irq_get_chip_data(gpio_virq);
+ 	irq_set_default_domain(mpic->irqhost);
+ }
+ 
+-#else
+-
+-static inline void nemo_init_IRQ(struct mpic *mpic)
+-{
+-}
+ #endif
+ 
+ static __init void pas_init_IRQ(void)
+@@ -300,8 +298,6 @@ static __init void pas_init_IRQ(void)
+ 		mpic_unmask_irq(irq_get_irq_data(nmi_virq));
+ 	}
+ 
+-	nemo_init_IRQ(mpic);
+-
+ 	of_node_put(mpic_node);
+ 	of_node_put(root);
+ }
 -- 
 2.53.0
 
