@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443845;
-	b=KzH7IRza5ktogN0EuJuQA8QQmI7SaUibVWimgYw1mIzA8QlpduyDy6VrAg8Iveb8FFew
-	 20n362RZJnWkL7iQbwTYRdtU2l2gjW1LssUx/G79W5TiR/YNOBx7IlkUU2YA6P8IZqBoX
-	 eBPLVF1HZPxKb5kV+n6UkN/McV+lFU0sv9MalXQR9+Mv1GPdV3pt0zSPJPtPnhV1hMjqm
-	 jqk/pTT0g4oISCfQd7n6Fyo71sHPo2blDrY0ijMaPNbXGvftuwOKicCVOU2x3WuXkQFWz
-	 lhiNrQDTVIu5baoAYBV11cuIzWpc8qySrrrtND/cllCzrQelSlf5usSPSYFKM9gY3jw==
+	t=1797443848;
+	b=nIZkBl7HbURwUQb9EVFkaEjTNRKSlAJXGUYr6g/FhmoKOxyBFhRg5aJVN71uFmcr+QtC
+	 ZdDY/wil3Ov8KHmyf4YT2JUn5oaqXCr/0YVZgMKhwro0EYhcIVzj65nc0JT0jbrA4M8zi
+	 kwRCVQwj9jyR12yF8U8DieqyekFPT0e3rl0RDFSLj1b+MN2Xldw7ajw0knrzvPfWnYIcd
+	 kuMksKy63aG07R5cMG3CrJJHamd7xOnoZco4YN5HmQqv0nNLTorZcR9GkIjIrBcFOpgnn
+	 giuNFYlbk/65qJrKie3W4/eLu6ZyGYU2uYnJK0JhSmke2w3X9lG2titkxzHYTzMwEKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443845;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443848;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4Rly5D6YbuXDQ8QXiQH5X/NF21olLir+m2r0MfIQpuw=;
-	b=nWBOu/qsfQtklOJAN1QQ4dBiz73wPkRjCTYCoXm3+ozJogckaAR5DudC3OqcTDBlRs3l
-	 bVO6KYR6EvVrVK1oJlBqDxhaPTXHAjH7rDc2wmiXDVa6h4HfKYhBUw8HoxxmxzfxwqhI9
-	 rjohBCJZyMq7Wn/K9Lz2WsFqW4WBD2EF27UWKeMrq9X8GrFgSmdtGet13BooKkGHRpDvi
-	 SOSRGvSvV8TJhvTdgldjsWM2FC1velpkVeNnxNrDJOKiGwDu1jU/NxB9PQ8VNem4K8d0o
-	 jjcn5P9IQHDAQMsNOYqGFiECiD4cy/JjDkGZQpcw8mlkExVyINye5PbSa36KZnbxAyw==
+	bh=w5AYGXHptYw3OqtJwyNMs/WDts5ix2GwUwRo82kqGZ8=;
+	b=d+0kg7x/tSmNhKdV6jaRDr1DHVFwBVJPpJX0rV+DA3pBvrenwYnaVlxuvdlbdpSgVAkc
+	 AozLhBxR9aOZpUR90enBzSViMekugiOWBzfV5dIV1mheXiSvDD47Kx2pr0+pCifJPxvDx
+	 2sg3nYHIF1Aowg903XrIJ+GXW+RZXR3jIB/qkr00qv3k1nG3Si+fXIUR2nLqsd/l0FKLt
+	 210/XlgqAWul8SF7O1NbbqiWujQ0hBOzUeu38ETTGxsnBWKNvzh6qFpR8pkWhrAwUCFDp
+	 DX/wq2ugzYgUllBrKS5zacawqKm6h2PgilblZfAxEMXltPSFYtr3bfCwjBfxB0uD8KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLs7ZvVy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ARPopxkR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C29D9606A33F;
-	Wed, 16 Dec 2026 17:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6301E606A31D;
+	Wed, 16 Dec 2026 17:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLs7ZvVy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2362B1F01562;
-	Wed, 16 Dec 2026 17:57:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ARPopxkR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22D11F01562;
+	Wed, 16 Dec 2026 17:57:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443845;
-	bh=4Rly5D6YbuXDQ8QXiQH5X/NF21olLir+m2r0MfIQpuw=;
+	s=korg; t=1797443848;
+	bh=w5AYGXHptYw3OqtJwyNMs/WDts5ix2GwUwRo82kqGZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OLs7ZvVyA7jL5uAQnOY4exBnEUV4nVbmUovnZ0KUoUOWcE2vpfCyjhV4a27Q9R0NP
-	 MAmDH5NV8pfM9mRX+7piwliBGZths33NkVIjNS7+Eg7JO51V9XVOX4+y65qACU1yxe
-	 b1c4FJXiFYJPKFDP03htOI6NApTR7wvlx9lrgbGM=
+	b=ARPopxkR2VaqxdGXhvPJCxVuaXRcvXBhMXJjuMaxeUDumMZwgCUc4sKZZeyuc5AiG
+	 anMTw9rkB55dIP28mNQjI01BxUZkupyQTsD/QMdgVHpeAln5szUiR0jW2VLTN5RBuF
+	 Dn8hY2T7bvDwzX/RibKP72cj/cEUAGe+sjQkaH9w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mika Westerberg <mika.westerberg@linux.intel.com>
-Subject: [PATCH 6.6 493/631] thunderbolt: Return -ETIMEDOUT if XDomain peer returns ERROR_NOT_READY
-Date: Wed, 16 Dec 2026 15:51:09 +0100
-Message-ID: <20261216145307.204208511@linuxfoundation.org>
+	Ingo Rohloff <ingo.rohloff@lauterbach.com>
+Subject: [PATCH 6.6 484/631] usb: gadget: f_fs: register cancellation handler only after request queueing
+Date: Wed, 16 Dec 2026 15:51:00 +0100
+Message-ID: <20261216145306.949005688@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -66,61 +66,129 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
+From: Ingo Rohloff <ingo.rohloff@lauterbach.com>
 
-commit a026947e08d65375df593de2d02fbfacdf34b173 upstream.
+commit 7d242cc34b6f96e5f726754d746721ffc40318bb upstream.
 
-The XDomain protocol retries the message when it gets -EAGAIN from the
-handler. However, this also happens if the remote peer replies with
-ERROR_NOT_READY as tb_xdp_handle_error() also returns -EAGAIN. This can
-lead to infinite retry loop. Fix this by returning -ETIMEDOUT in that
-case.
+Call kiocb_set_cancel_fn() only after usb_ep_queue() completes
+successfully.
 
+This also undoes commit e78dcb1f7ec2 ("usb: gadget: f_fs: Fix
+Use-After-Free in AIO error path"): The described error is avoided by
+making sure the cancellation handler is only registered, if there is
+something to cancel.
+
+Registering the cancellation handler adds the kiocb to the context's
+active request list (active_reqs in aio.c).  If usb_ep_queue() fails, the
+request was never actually submitted to the hardware, which means the
+request is not active.  The aio framework already deals with calling the
+completion function ki_complete() automatically if you do not return
+-EIOCBQUEUED.
+
+Fixes: e78dcb1f7ec2 ("usb: gadget: f_fs: Fix Use-After-Free in AIO error path")
+Link: https://lore.kernel.org/linux-usb/20261110171222.22633-3-ingo.rohloff@lauterbach.com/
 Cc: stable@vger.kernel.org
-Fixes: 8e1de7042596 ("thunderbolt: Add support for XDomain lane bonding")
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Signed-off-by: Ingo Rohloff <ingo.rohloff@lauterbach.com>
+Link: https://patch.msgid.link/20261119151942.44304-2-ingo.rohloff@lauterbach.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/thunderbolt/xdomain.c |    8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/usb/gadget/function/f_fs.c |   30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
---- a/drivers/thunderbolt/xdomain.c
-+++ b/drivers/thunderbolt/xdomain.c
-@@ -1240,7 +1240,7 @@ static int tb_xdomain_get_uuid(struct tb
- 			return -EAGAIN;
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -210,6 +210,7 @@ struct ffs_buffer {
+ struct ffs_io_data {
+ 	bool aio;
+ 	bool read;
++	bool aio_active;
+ 
+ 	struct kiocb *kiocb;
+ 	struct iov_iter data;
+@@ -864,6 +865,8 @@ static void ffs_user_copy_worker(struct
+ 	}
+ 	mmdrop(io_data->mm);
+ 
++	/* Make sure kiocb_set_cancel_fn() was already called. */
++	smp_cond_load_acquire(&io_data->aio_active, VAL == true);
+ 	io_data->kiocb->ki_complete(io_data->kiocb, ret);
+ 
+ 	if (io_data->ffs->ffs_eventfd && !kiocb_has_eventfd)
+@@ -995,8 +998,11 @@ static struct ffs_ep *ffs_epfile_wait_ep
+ 	return ep;
+ }
+ 
++static int ffs_aio_cancel(struct kiocb *kiocb);
++
+ static ssize_t ffs_epfile_io(struct file *file, struct ffs_io_data *io_data)
+ {
++	struct kiocb *kiocb = io_data->kiocb;
+ 	struct ffs_epfile *epfile = file->private_data;
+ 	struct usb_request *req;
+ 	struct ffs_ep *ep;
+@@ -1177,6 +1183,14 @@ static ssize_t ffs_epfile_io(struct file
+ 			usb_ep_free_request(ep->ep, req);
+ 			goto error_lock;
  		}
- 		dev_dbg(&xd->dev, "failed to read remote UUID\n");
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
++		kiocb->private = io_data;
++		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
++		/*
++		 * prevent ffs_user_copy_worker() from calling
++		 *    io_data->kiocb->ki_complete()
++		 * before kiocb_set_cancel_fn() was called.
++		 */
++		smp_store_release(&io_data->aio_active, true);
+ 
+ 		ret = -EIOCBQUEUED;
+ 		/*
+@@ -1269,21 +1283,15 @@ static ssize_t ffs_epfile_write_iter(str
+ 	p->data = *from;
+ 	p->mm = current->mm;
+ 
+-	kiocb->private = p;
+-
+-	if (p->aio) {
++	if (p->aio)
+ 		mmgrab(p->mm);
+-		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
+-	}
+ 
+ 	res = ffs_epfile_io(kiocb->ki_filp, p);
+ 	if (res == -EIOCBQUEUED)
+ 		return res;
+ 	if (p->aio) {
+-		kiocb->ki_complete(kiocb, res);
+ 		mmdrop(p->mm);
+ 		kfree(p);
+-		return -EIOCBQUEUED;
+ 	} else {
+ 		*from = p->data;
  	}
- 
- 	dev_dbg(&xd->dev, "got remote UUID %pUb\n", &uuid);
-@@ -1295,7 +1295,7 @@ static int tb_xdomain_get_link_status(st
- 			return -EAGAIN;
- 		}
- 		dev_dbg(&xd->dev, "failed to receive remote link status\n");
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+@@ -1319,23 +1327,17 @@ static ssize_t ffs_epfile_read_iter(stru
  	}
+ 	p->mm = current->mm;
  
- 	dev_dbg(&xd->dev, "remote link supports width %#x speed %#x\n", slw, sls);
-@@ -1342,7 +1342,7 @@ static int tb_xdomain_link_state_change(
- 			return -EAGAIN;
- 		}
- 		dev_err(&xd->dev, "failed request link state change, aborting\n");
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
+-	kiocb->private = p;
+-
+-	if (p->aio) {
++	if (p->aio)
+ 		mmgrab(p->mm);
+-		kiocb_set_cancel_fn(kiocb, ffs_aio_cancel);
+-	}
+ 
+ 	res = ffs_epfile_io(kiocb->ki_filp, p);
+ 	if (res == -EIOCBQUEUED)
+ 		return res;
+ 
+ 	if (p->aio) {
+-		kiocb->ki_complete(kiocb, res);
+ 		mmdrop(p->mm);
+ 		kfree(p->to_free);
+ 		kfree(p);
+-		return -EIOCBQUEUED;
+ 	} else {
+ 		*to = p->data;
  	}
- 
- 	dev_dbg(&xd->dev, "received link state change response\n");
-@@ -1434,7 +1434,7 @@ static int tb_xdomain_get_properties(str
- 		dev_err(&xd->dev, "failed read XDomain properties from %pUb\n",
- 			xd->remote_uuid);
- 
--		return ret;
-+		return ret != -EAGAIN ? ret : -ETIMEDOUT;
- 	}
- 
- 	mutex_lock(&xd->lock);
 
 
