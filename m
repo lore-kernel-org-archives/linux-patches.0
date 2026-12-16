@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438136;
-	b=xmA1Etw9nWagyE6Bu9rEVpf6kKfgWwVF+X/s/kAT4lAgwN9SkqJzhDZACLmuanz+Sc7W
-	 MBMWluER+GK3KhBhCk9BzxMA2j/oealcQCRUPidCXyfb5GI+Dwe3hThBf7Bd3oATctJ6D
-	 9lwj40ZZ2gw4wMsKSENGRF5gL+HWtK6CzLYxfb0W0TTkod3xyElkmdWNm35uWcFMmwr6E
-	 ZsLazuLBBqmh4VASDUzFtLQCatoKkSMqVzgJHcM/rFIWwiwGexu8nkR6qgEzYPlEUZsSi
-	 xeZJLlqyYzHxJ1zRuipsEefxqfKRhMWTXX1h0G3tjl0FqKYNUetjzyD0MincRYS3noA==
+	t=1797438139;
+	b=K1o88YGTjyJiTeR4Rr5iIn1LOLWGqaVJiTZcFNDU9u3t75Mhrqe0n0WxX5imDTtHScOu
+	 hCO76XHL6pWGfc8JU7pYBUYcmWokI0/sJWjt1ejsyQr5uVC9I6VmoxpH0190PL+CI9aoL
+	 vNTzDRqtxBjT/717vyeCuYCpHKHm0lgde0OTAUAfYjiM+sqGq4gc+oZ5iOdrm1jsND0LW
+	 gwn3suXGz9ZTXVKCgW+rlzvVDLBRGjMPjjFZu9eFS4vofFRf0uk11MQxP98OTVybof4RV
+	 S7sN+t7FH0MmmC09A7B6YhCXUJ7zG+OW4esepDowlONyk+gMRvf3vBOtcKDMnyN++ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438136;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438139;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GrFEo9+VYLQUCO87sLc8fxAVzIBgvjzz2H6uXyEcbd0=;
-	b=SUlBpYMF5w4Au65ehA2Gf4Qj7XWnO6qck1H1dj0ATxC+l8wxlJXtT06kE0PHZiR5tGu8
-	 hDVuRJ0Xn248NIq8zfUd0NgzQQDWCODmRhrzRAx/2qIxW8BXYNowgqo15bsNSUXxucgzf
-	 L7uXnDUOXDBYMWvjNJAtnZ7aEWHOfXDu0yrthCpbgMt+DKkPFRbibdvadbAfQbXlW4Lar
-	 g+ishGhagVISv6FeyaaC7TMFQ/qYcTCdnGQr9mlsNP/2HSf/d0TnyOr1JgjWKV6eFHf9R
-	 +MO+jfVW3E5ZETV5noNDsen3lsZoo1Bqy5cdx526UqVLZPUr6a5lwqpryXp27bdeODA==
+	bh=bWfE7SYnrA4We2ldTBFDWfRb4TWDCfwq1O56PDj7+YY=;
+	b=jW7Wa33RlcIm+oRdtTNFr5Hem5rd5CR665gLC+YOR2L5pLvPU547b5Jmqu7EsPBMOt4A
+	 HqAENnQT7nvJZ75bTbglauhv97sv5SemjviE+Fg+K0IbZObyGaUrirDc3vwLBk0Mvgdu2
+	 /WOhUMoCRT0WN8+Eb17KEgb9vdOmZTn/51O3rZv9F3y2js+Oy3D1DGI8qo30i/RGtLSWR
+	 nD640D04cT1rEkgAq8CeY2P/iw0C4AnAdGEU6d0UkqS3aGtWZUMqbxmALXgPPmXMyR0se
+	 Ez0rTXMNf26zcFLOtebzrX4SPfNsddK+LxQHR/lSWHXxw1ReZYG41E+uetilAvLrwPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UUeBEU88;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0CmJQhMt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E39606A320;
-	Wed, 16 Dec 2026 16:22:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C81606A320;
+	Wed, 16 Dec 2026 16:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UUeBEU88
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B74B91F00936;
-	Wed, 16 Dec 2026 16:22:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0CmJQhMt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759E11F00936;
+	Wed, 16 Dec 2026 16:22:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438136;
-	bh=GrFEo9+VYLQUCO87sLc8fxAVzIBgvjzz2H6uXyEcbd0=;
+	s=korg; t=1797438139;
+	bh=bWfE7SYnrA4We2ldTBFDWfRb4TWDCfwq1O56PDj7+YY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UUeBEU88MF2EIn9L7JbwbH4c0RZg+5UgF7pf9dABHuPuI2oWaanGxXDZRim1EUZg1
-	 cT9PB4qTnqRJwgbdcfODfgxS1jgOrHgPw0dUdKOVoWez+QD+gKkCzA3p8rP6pH3Aby
-	 PfKyMUiLVtLgX6V7seKGo/5NquWxfM11xk5ezYYI=
+	b=0CmJQhMtPQ+ogf9tkG7PAXzIzGkRTd50syjKvnR71MIIaEvJG2qPexNxU33olXWMC
+	 CPmRiDiqjdGYnXMCzgLdMLcaxfBE32ibTcpw8azuJ3ccnqf/HR20z9n2jKxYfklQmj
+	 FR2Ue7pZ4j+9hInSr5ipaXivLjaKB54uIH3Uq2do=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Cen Zhang <zzzccc427@gmail.com>,
-	Chad Aldreda <ca@modelmiser.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 236/986] Bluetooth: vhci: Serialize packet reception with device creation
-Date: Wed, 16 Dec 2026 15:41:35 +0100
-Message-ID: <20261216145335.088470178@linuxfoundation.org>
+	Sasha Levin <sashal@kernel.org>,
+	Michael Ellerman <mpe@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>
+Subject: [PATCH 6.18 237/986] selftests/powerpc: override EMIT_TESTS instead of the emit_tests rule
+Date: Wed, 16 Dec 2026 15:41:36 +0100
+Message-ID: <20261216145335.110017682@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,127 +68,99 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Cen Zhang <zzzccc427@gmail.com>
+[ Upstream commit 6648db997a0b8223fefbee3b4d5391c0d90d0422 ]
 
-[ Upstream commit f8ba3e2e82f06cbd469d6ee249fbf86c138247c9 ]
+The powerpc Makefiles include lib.mk and then define their own
+emit_tests rule, so every selftests build that includes powerpc warns,
+on any architecture:
 
-The hci_dev passed to hci_recv_frame() must stay alive until the receive
-operation finishes. __vhci_create_device() stores data->hdev before
-hci_register_dev() and frees the device if registration fails.
-vhci_get_user() checks and uses that pointer without taking the
-open_mutex held by the creator or a device reference.
+  Makefile:60: warning: overriding recipe for target 'emit_tests'
+  ../lib.mk:183: warning: ignoring old recipe for target 'emit_tests'
 
-An incoming packet write can overlap the delayed default-create work
-scheduled by vhci_open(). If registration fails before acquiring the
-registration reference, the following order is possible:
+lib.mk used to keep the recipe in an EMIT_TESTS variable that Makefiles
+could override, as they still do with RUN_TESTS, INSTALL_RULE and
+CLEAN. Commit d4e59a536f50 ("selftests: Use runner.sh for emit
+targets") dropped the variable, and commit 58b33e78a317
+("selftests/powerpc: Fix emit_tests to work with run_kselftest.sh")
+then replaced the powerpc EMIT_TESTS definitions with rules.
 
-  Default-create work                Packet write
-  vhci_create_device()
-    mutex_lock(open_mutex)
-    data->hdev = hdev
-                                     vhci_get_user()
-                                       load data->hdev
-    hci_register_dev() fails
-    hci_free_dev(hdev)
-      bt_host_release(): kfree(hdev)
-    data->hdev = NULL
-    mutex_unlock(open_mutex)
-                                     hci_recv_frame(hdev, skb)
-                                       read hdev->flags
+Bring EMIT_TESTS back in lib.mk and override it in the powerpc Makefiles
+again. Mark the lib.mk recipe with '+', so that the powerpc sub-makes
+still get the jobserver, as they did when $(MAKE) was in the rule
+itself. The emitted test lists don't change.
 
-The packet retains the pointer before the final put and reads flags
-after the allocation is freed. The HCI_UP/HCI_INIT test therefore
-accesses freed memory before it can reject the packet.
-
-Hold open_mutex from the packet-side pointer check until
-hci_recv_frame() returns. Creation and its error cleanup already hold
-this mutex, so the writer waits until they finish and cannot retain a
-failed device allocation. Release the mutex on the missing-device error
-path too.
-
-KASAN report as below:
-
-    BUG: KASAN: use-after-free in hci_recv_frame+0x4e/0x7e0
-    Read of size 8 at addr ffff888107034138 by task python3/500
-
-    Call Trace:
-     <TASK>
-     dump_stack_lvl+0x93/0xd0
-     print_report+0xce/0x630
-     ? hci_recv_frame+0x4e/0x7e0
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? __virt_addr_valid+0x20d/0x410
-     ? hci_recv_frame+0x4e/0x7e0
-     kasan_report+0xe0/0x110
-     ? hci_recv_frame+0x4e/0x7e0
-     kasan_check_range+0x105/0x1b0
-     hci_recv_frame+0x4e/0x7e0
-     vhci_write+0x35a/0x4c0
-     vfs_write+0x637/0x1010
-     ? __pfx_vhci_write+0x10/0x10
-     ? __might_fault+0xdd/0x190
-     ? __pfx_vfs_write+0x10/0x10
-     ? __pfx_hrtimer_wakeup+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? common_nsleep_timens+0xa8/0x160
-     ksys_write+0x111/0x200
-     ? __pfx_ksys_write+0x10/0x10
-     ? srso_alias_return_thunk+0x5/0xfbef5
-     ? restore_fpregs_from_fpstate+0x55/0x100
-     do_syscall_64+0x115/0x6a0
-     entry_SYSCALL_64_after_hwframe+0x77/0x7f
-    The buggy address belongs to the physical page:
-        page: refcount:0 mapcount:0 mapping:0000000000000000
-    index:0xffff888107036a40 pfn:0x107034
-    flags: 0x200000000000000(node=0|zone=2)
-        raw: 0200000000000000 ffffea00041c0308 ffff8881887bf180
-    0000000000000000
-        raw: ffff888107036a40 0000000000000000 00000000ffffffff
-    0000000000000000
-    page dumped because: kasan: bad access detected
-
-    Memory state around the buggy address:
-     ffff888107034000: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-     ffff888107034080: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-    >ffff888107034100: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-                                            ^
-     ffff888107034180: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-     ffff888107034200: ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff
-    ==================================================================
-
-Fixes: 23424c0d3169 ("Bluetooth: Add support creating virtual AMP controllers")
-Assisted-by: LLM
-Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
-Tested-by: Chad Aldreda <ca@modelmiser.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 58b33e78a317 ("selftests/powerpc: Fix emit_tests to work with run_kselftest.sh")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+Acked-by: Michael Ellerman <mpe@kernel.org>
+Signed-off-by: Madhavan Srinivasan <maddy@linux.ibm.com>
+Link: https://patch.msgid.link/20261103232307.1924618-3-sashal@kernel.org
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/hci_vhci.c | 3 +++
- 1 file changed, 3 insertions(+)
+ tools/testing/selftests/lib.mk               | 6 +++++-
+ tools/testing/selftests/powerpc/Makefile     | 3 ++-
+ tools/testing/selftests/powerpc/pmu/Makefile | 3 ++-
+ 3 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_vhci.c b/drivers/bluetooth/hci_vhci.c
-index 2895d57b11894..02fe952c44f08 100644
---- a/drivers/bluetooth/hci_vhci.c
-+++ b/drivers/bluetooth/hci_vhci.c
-@@ -524,7 +524,9 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
- 	case HCI_ACLDATA_PKT:
- 	case HCI_SCODATA_PKT:
- 	case HCI_ISODATA_PKT:
-+		mutex_lock(&data->open_mutex);
- 		if (!data->hdev) {
-+			mutex_unlock(&data->open_mutex);
- 			kfree_skb(skb);
- 			return -ENODEV;
- 		}
-@@ -532,6 +534,7 @@ static inline ssize_t vhci_get_user(struct vhci_data *data,
- 		hci_skb_pkt_type(skb) = pkt_type;
+diff --git a/tools/testing/selftests/lib.mk b/tools/testing/selftests/lib.mk
+index f02cc8a2e4ae3..79f3a509da494 100644
+--- a/tools/testing/selftests/lib.mk
++++ b/tools/testing/selftests/lib.mk
+@@ -178,11 +178,15 @@ else
+ 	$(error Error: set INSTALL_PATH to use install)
+ endif
  
- 		ret = hci_recv_frame(data->hdev, skb);
-+		mutex_unlock(&data->open_mutex);
- 		break;
+-emit_tests:
++define EMIT_TESTS
+ 	for TEST in $(TEST_GEN_PROGS) $(TEST_CUSTOM_PROGS) $(TEST_PROGS); do \
+ 		BASENAME_TEST=`basename $$TEST`;	\
+ 		echo "$(COLLECTION):$$BASENAME_TEST";	\
+ 	done
++endef
++
++emit_tests:
++	+$(EMIT_TESTS)
  
- 	case HCI_VENDOR_PKT:
+ # define if isn't already. It is undefined in make O= case.
+ ifeq ($(RM),)
+diff --git a/tools/testing/selftests/powerpc/Makefile b/tools/testing/selftests/powerpc/Makefile
+index b175e94e1901d..aeab9366d09bf 100644
+--- a/tools/testing/selftests/powerpc/Makefile
++++ b/tools/testing/selftests/powerpc/Makefile
+@@ -56,11 +56,12 @@ override define INSTALL_RULE
+ 	done;
+ endef
+ 
+-emit_tests:
++override define EMIT_TESTS
+ 	+@for TARGET in $(SUB_DIRS); do \
+ 		BUILD_TARGET=$(OUTPUT)/$$TARGET;	\
+ 		$(MAKE) OUTPUT=$$BUILD_TARGET COLLECTION=$(COLLECTION)/$$TARGET -s -C $$TARGET $@;\
+ 	done;
++endef
+ 
+ override define CLEAN
+ 	+@for TARGET in $(SUB_DIRS); do \
+diff --git a/tools/testing/selftests/powerpc/pmu/Makefile b/tools/testing/selftests/powerpc/pmu/Makefile
+index 7e9dbf3d0d092..3aca10223f0ff 100644
+--- a/tools/testing/selftests/powerpc/pmu/Makefile
++++ b/tools/testing/selftests/powerpc/pmu/Makefile
+@@ -37,7 +37,7 @@ override define RUN_TESTS
+ 	done;
+ endef
+ 
+-emit_tests:
++override define EMIT_TESTS
+ 	for TEST in $(TEST_GEN_PROGS); do \
+ 		BASENAME_TEST=`basename $$TEST`;	\
+ 		echo "$(COLLECTION):$$BASENAME_TEST";	\
+@@ -46,6 +46,7 @@ emit_tests:
+ 		BUILD_TARGET=$(OUTPUT)/$$TARGET; \
+ 		$(MAKE) OUTPUT=$$BUILD_TARGET COLLECTION=$(COLLECTION)/$$TARGET -s -C $$TARGET emit_tests; \
+ 	done;
++endef
+ 
+ DEFAULT_INSTALL_RULE := $(INSTALL_RULE)
+ override define INSTALL_RULE
 -- 
 2.53.0
 
