@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444108;
-	b=b6iHF3Jot+nW0v/pnmKw9zWjiVluIUVk9btrVjObhwHo0u5fmD4usbeHpE07PppLAti2
-	 LWDQHLPgAXEreZWVdClabuuJ7njhCfmHBsFKjlu0h47uCPtO0bzNtCwi3RTdtPWUdWwjB
-	 i6h/cOQ+hX/lfSewRR4NvxM+XayZDD75WtShVS04X86hhTVV+uEpHlqLP7EGjwiRJYx8l
-	 nUbCS7zreb/YPuzPlvimtXUByjzQSMc/9QHGuhitYrsp20Bm4BpQwUu5Mo2PRunDqDMfM
-	 FNSkH3di/PbhtIm6snoK64Mxak4dd59TAqS7/OqHaxGMWkKS6O9XqIhdZb0FPn26Jxw==
+	t=1797444111;
+	b=3KddO9kFBfkqiyKjXDApnThP8ctiuMvI1dXeL9gtPVRr6FJRwG8izQ0wQ9zaKdzapFmB
+	 p47iVMsURVc0IcC7QCWmOinnRQv1h+SKPLCRHGewMLkQh7Kj891p3TAyM9PYg3StRlTid
+	 3E1Qi9esPS9gRukzxXPbWcU9fhRnWVgAF+RmH2ApW/0J2WH2r9IHJ9JA/Ci9G6cPXlsea
+	 yttNx+7+BqW9D2OrI5g3tq2u3zHAmgE4t94PkHPBpAjHP2mGyeDzWmm/5K4Rsvxp4ZV3a
+	 8vCWDXHUbUdeW+CQd0MREx9rLbJz2XmSrz6EiFxKQMRrpCPQlX30ZhHI5D3+LfH76Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=B8SeRr2k0f6Ks12jDI9/+EmUShVPfFzi+s+nfFgHSTA=;
-	b=GCJgdX0b7cAoDddW5a4mRbak7c2LN5wynHL+FqLDEnszGVHNdciZwImwSrByfehWvZJM
-	 ClONEtg+E19crk9Rh1n4DVES3QAnpyoNAZ0IEjv2ynPV/IkgruUEENGFZ1kS6eEFKPpQC
-	 eeIP18UJKzfM4boLfGxv7iQaHAQPzxD33RU9G85V4kRF1SyQshOgFdpZ6gY/gKoFsjHkN
-	 aHi+yVWwMYJdf8/HkuhHnGrAN/NzE+S6mftA4IYDpCAlU64BXPAyAND3sXsyDeXhTghLw
-	 K3YKUiH/I/+xwslmQtH6hn6q+VnaKzUuPkYDzOKrfM2IiNIYNmKvCzuW0bdwSlassZw==
+	bh=cUoZBEd4QBGzQOZT0rHYv7hwiqsdfpH99qCzAdWy+vA=;
+	b=IH+lSnU6cysOF+FKymPCrPxA6dfDMMcRsi/SECpJ1bt+SuL8spzjJaMWqAO+JGSEwITQ
+	 Vq/WNab+MZzSrTVQMJZQ4b3drY6p7Dz3vmz9QnekCj2hEz1sUeMC4jq+wi3NexKZIrAqe
+	 5mrHSRwJTmM0sRp4Yka+pNcHTFvf7dLF8f0MZFdP4o4NxKFYoK1JD+sA0BuhPIh45JHzI
+	 lxkcgS4L5y8Ll5R7v7HmkIFQuFZ12Zd8aJr5PRc7n3pa2rFPsWwHymkFWlGQ+TTWVPg+p
+	 /YOoCL7igjSjQKemaVgXN/yfsIj0OJW456y1AMizcLtv41u4LPSBDvPgtf26UEUppqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pG1nCdmX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybjetfhX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94442606A31D;
-	Wed, 16 Dec 2026 18:01:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80430606A31D;
+	Wed, 16 Dec 2026 18:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pG1nCdmX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5D4C1F01569;
-	Wed, 16 Dec 2026 18:01:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ybjetfhX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAAB01F00936;
+	Wed, 16 Dec 2026 18:01:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444108;
-	bh=B8SeRr2k0f6Ks12jDI9/+EmUShVPfFzi+s+nfFgHSTA=;
+	s=korg; t=1797444111;
+	bh=cUoZBEd4QBGzQOZT0rHYv7hwiqsdfpH99qCzAdWy+vA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pG1nCdmX2xhhSE4npMWy1YgAaUcbcC1hUSaFR8F5q7pFxxobyHoQ94gVB7BOqooTQ
-	 MMy8t4sviUlb3Amd1dOKkmLklep1FU3kjfAkGDvC8iOMcTrBHTvBhQslV58WvhXWEn
-	 hevO20izhL/4iRu3f4c8J6J2STgyu160qufCNj/Y=
+	b=ybjetfhXagJ+n3MR9CJ6NXhLNlpEtRlu8gaa0iyka/XDParXy1zYIuQ2+k2LZ+GgW
+	 GmG42vDgX+2rTd8opIGM9iQXxCL5qi+xq6EekbvlL+I9MfIoFF0pCAMSQMDzXNXJxy
+	 bPEw3klbKWwereIbcfcjkvDyGF9FRb2yBYrSDKuU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	koraynilay <koray.fra@gmail.com>,
-	Ian Bridges <icb@fastmail.org>,
-	Namjae Jeon <linkinjeon@kernel.org>
-Subject: [PATCH 6.6 625/631] ksmbd: fix negative timestamps being saved to disk
-Date: Wed, 16 Dec 2026 15:53:21 +0100
-Message-ID: <20261216145310.893403051@linuxfoundation.org>
+	Anh Nguyen Hoang <anhnh.4work@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 6.6 626/631] smb: client: fix shift of SID authority[0] in sid_to_key_str()
+Date: Wed, 16 Dec 2026 15:53:22 +0100
+Message-ID: <20261216145310.920778907@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,67 +67,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: koraynilay <koray.fra@gmail.com>
+From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-commit f2f961e0983c8f339f842e1a8c351e6963793868 upstream.
+commit b2599ac91a8f489e7c65e3adf999d48cf060173b upstream.
 
-When setting a timestamp before epoch 0, ksmbd converts it from NT
-format to Unix format without normalizing it, leading to the nanoseconds
-field to be saved (on-disk too) as a negative number, which leads to a
-garbled stat command output and a reported +4 seconds in the timestamp.
+sid_to_key_str() builds the description of the cifs.idmap key from a
+SID. The identifier authority is a 48-bit big-endian number held in six
+bytes, and the function assembles it by shifting authority[5]..[1] by 0,
+8, 16, 24 and 32 bits. authority[0] is then shifted by 48 instead of 40,
+which leaves bits 40-47 empty and puts the top byte in bits 48-55.
 
-This bug also violates a struct timespec64 invariant, as documented in
-the set_normalized_timespec64() kernel-doc:
-[...]
- * Note: The tv_nsec part is always in the range of 0 <= tv_nsec < NSEC_PER_SEC.
- * For negative values only the tv_sec field is negative !
- */
+A SID whose first authority byte is not zero is therefore converted to
+the wrong string, and the idmap upcall is asked to map a SID other than
+the one the server sent.
 
-Reproducer, with /tmp as the local filesystem folder exported as [test]
-in ksmbd.conf and /mnt as the smb folder mounted with mount -t cifs:
+The value can also need 14 hex digits, while SID_STRING_BASE_SIZE
+reserves room for "-0x" plus 12. With a revision of two or three digits
+the string no longer fits and sprintf() writes one or two bytes past
+the size requested from kmalloc().
 
-  mount -t cifs //127.0.0.1/test /mnt -o username=user,password=pass
-  touch /mnt/test.txt
-  touch -d "1969-07-20 20:17:40.123456789" /mnt/test.txt
-  stat -c "Server local (/tmp):   %y" /tmp/test.txt
-  stat -c "CIFS client  (/mnt):   %y" /mnt/test.txt --cached=never
-  smbclient //127.0.0.1/test -U user%pass -c "allinfo test.txt"
+Shift authority[0] by 40 so that the authority is the 48-bit value the
+comment and the buffer size expect.
 
-which prints (stat output is garbled because of negative value):
+Found by a static analysis tool.
 
-  Server local (/tmp):   1969-07-20 20:17:41.()*+,--00 +0000
-  CIFS client  (/mnt):   1969-07-20 20:17:45.+(/+)*/00 +0000
-  altname: TESTT~K6.TXT
-  [...]
-  access_time:    Sun Jul 20 20:17:44 1969 UTC
-  write_time:     Sun Jul 20 20:17:44 1969 UTC
-  [...]
-
-Fix this by using set_normalized_timespec64() in ksmbd_NTtimeToUnix().
-
-Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Fixes: 193cdd8a2930 ("cifs: fix SID binary to string conversion")
 Cc: stable@vger.kernel.org
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/server/misc.c |    3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ fs/smb/client/cifsacl.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/smb/server/misc.c
-+++ b/fs/smb/server/misc.c
-@@ -330,8 +330,7 @@ struct timespec64 ksmbd_NTtimeToUnix(__l
- 	if (t < 0) {
- 		abs_t = -t;
- 		ts.tv_nsec = do_div(abs_t, 10000000) * 100;
--		ts.tv_nsec = -ts.tv_nsec;
--		ts.tv_sec = -abs_t;
-+		set_normalized_timespec64(&ts, -abs_t, -ts.tv_nsec);
- 	} else {
- 		abs_t = t;
- 		ts.tv_nsec = do_div(abs_t, 10000000) * 100;
+--- a/fs/smb/client/cifsacl.c
++++ b/fs/smb/client/cifsacl.c
+@@ -149,7 +149,7 @@ sid_to_key_str(struct smb_sid *sidptr, u
+ 	id_auth_val |= (unsigned long long)sidptr->authority[3] << 16;
+ 	id_auth_val |= (unsigned long long)sidptr->authority[2] << 24;
+ 	id_auth_val |= (unsigned long long)sidptr->authority[1] << 32;
+-	id_auth_val |= (unsigned long long)sidptr->authority[0] << 48;
++	id_auth_val |= (unsigned long long)sidptr->authority[0] << 40;
+ 
+ 	/*
+ 	 * MS-DTYP states that if the authority is >= 2^32, then it should be
 
 
