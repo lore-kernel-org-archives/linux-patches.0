@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443273;
-	b=BRegTdmrkTNriQre4r/gvyBvu70/ooZasEg8U+nBvgvgeyar9cR+4ny88c43gieB3pRD
-	 k04G2e6UOAbmCm7EPYtvJ2c+Zqz6C46jKJW5VwTZ6d83JIbKdigS/9A/8uaDEwDaigLqr
-	 to8ynkfX6XIjfuc5pp6ctuHdS3nfvwZVWPrs3HV3KF1kuLCj0T5t6lyNEML7jht8XdiOe
-	 AAqSXwHP0QlO+2LsrVyi2lgUcx5wVXqWH2ehk6K7TuNXynopfJrjCwcxN6AKqD7VaRFtr
-	 aKD4dvh9dQ/Uw7Wdnr4IuYIP4BL87iyA1XQmPjGzq1TOEYHL4pTwjKv3YLbCL/HwdDg==
+	t=1797443276;
+	b=z9+ymjdh39JrpOBec9DtSPzu8xntEfVll5cyOKKakc3fKFfcEEAZ6v0FZRQP3Yb/+Eoc
+	 hR5TuNQoCajiloAlJ4RtsXHST6nF9OfcWmdhQid0481TajXiEFA1JLM0hvcFA82xPrris
+	 r1GOuMLdFKy9RpdyeG6ma7aqPLWZJ5BIJwiDk6U9g49rkFgD1YrHtMApVqs8W+gKtCxWr
+	 6cH95CeB4BIZ63fVAQaxlRsC+WAvcpbN9RTie/04H2/MZu/+tPMi1ngrCZ0t+fg0M7qVN
+	 5b9Oc8oH2reZ+OyTm7qMkY2fxiKD4M1VEYxZbGgZ/aQxhhmp4E/5Rt/aCOH2z+2IZRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443273;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443276;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jaIcRizLR3Flsn4GxXoJtTP2cb7G9XTgWt6voTf1z40=;
-	b=kFMHDLTYLdlK5Psvazoy3hcGg7KrbMORuwv2ZHHxouZtWbFQ8Qgousq97Zf/tkwcZLTz
-	 VFOlKyYOkbeNJpfA6taMjJKIO7Pq17xuLHhCRiuueW4Vv5KMpIfL3CgzzU8Jl4KekU1VH
-	 gfXrLtofjN8JRYfY9yJ9JfH08aHqNfxaD7ZSf84/QnzESFt1NcRKKOxYjZzRTnZHTnlcQ
-	 vJeb+0GA8t6IqZ13afZ6l97D/MJJrvl5Fy+LngO3ggt8MRth1fbRfPAwoLI2hAidSf5uL
-	 1gLRFaOCA7kB5gj4tvRL2Vbb47kc2JV+FvRbPhNB/CwiC4n1y2ZAEl24FpGzNjL897w==
+	bh=YcE9OFMSZx2rLx3gEy3EAntl1JEIVPuJRkZywiYszvg=;
+	b=HGnLPJM7fYNR3SJWW2jbB16NFJ4QaphZX4RQ3tq0l3wkmKs76sSDk4JVJxXZyHcnt4ns
+	 4kYAr4lzOtOArl9oQJRdzigEXF2lWvIUacBp5grLUGriB19/d9SwC1IiYIke6dC/RF2pw
+	 XXpAQ1vz/14mTbBki6agQngim7IuM2XctieZd8tDI9DpJmf7w2UxFIH7C2mQbNWQ8eAoC
+	 2r2hvLpHkMsku8lGC9K8MwtOs+jCn/vIFEI5+HSIu6IAUCnFF5/QQ+yfsqSrJ9/hXCT64
+	 Hzg45kUjV2/W9oAAWHebFwpeTetZk1FCSiD9+4DT3BCka232z8LeXSc5gGpVXpX62VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g8LMVPeT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdJUsq4f;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98136606A31D;
-	Wed, 16 Dec 2026 17:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BEFC606A31D;
+	Wed, 16 Dec 2026 17:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g8LMVPeT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFC5D1F00936;
-	Wed, 16 Dec 2026 17:47:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kdJUsq4f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF81C1F00936;
+	Wed, 16 Dec 2026 17:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443273;
-	bh=jaIcRizLR3Flsn4GxXoJtTP2cb7G9XTgWt6voTf1z40=;
+	s=korg; t=1797443276;
+	bh=YcE9OFMSZx2rLx3gEy3EAntl1JEIVPuJRkZywiYszvg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g8LMVPeTmMldCIftP8JpHUe0A3Gxwq9rLPYzOiygjaAIu//oV0BjK+4uBwHnoLvOj
-	 2wnnn65PM2ddSDhAY6WKe7f/pin2yjPdLTANzBUjHethoCBR1TUgQX9+Q6QTdp7AsV
-	 pKt08uFMN6T7O8+2q2ZqUNGbgk1q174IGy7FuYMk=
+	b=kdJUsq4f9m1dqHF1IfLaWEbsKkxS9NPA/DfIeoAWJCCBsUZIkeHBLWIG4SaUvdcTn
+	 l1miUfjxYKbVrQpsgeeBQGT846rln7zijeKvsis5Y2oBWLkTcML7ebyZhDQTXorlaB
+	 P2aHBF5nhzrdsP8k0c+4RWs3iXC5UCfDO7YQdyNs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shunsuke Nagashima <shunsuke@nagashi.ma>,
-	David Heidelberg <david@ixit.cz>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Jeff Johnson <jeff.johnson@oss.qualcomm.com>
-Subject: [PATCH 6.6 320/631] wifi: ath10k: fix status of bundled mgmt tx completions
-Date: Wed, 16 Dec 2026 15:48:16 +0100
-Message-ID: <20261216145302.618437320@linuxfoundation.org>
+	Pengpeng Hou <hppiscas@163.com>,
+	Guenter Roeck <linux@roeck-us.net>
+Subject: [PATCH 6.6 329/631] hwmon: (lan966x) Select the MMIO regmap backend
+Date: Wed, 16 Dec 2026 15:48:25 +0100
+Message-ID: <20261216145302.848753926@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,42 +67,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shunsuke Nagashima <shunsuke@nagashi.ma>
+From: Pengpeng Hou <hppiscas@163.com>
 
-commit 51222df62c7af2f0f11ec25c9fa8bcaa0f87fac8 upstream.
+commit 432dccc439e82c8cde4ba5e52f820ae356564229 upstream.
 
-ath10k_wmi_event_mgmt_tx_bundle_compl() takes the completion status of
-each report from desc_ids[i] instead of status[i]. Any non-zero status
-is handled as "not acked", so a bundled report is marked as acked if
-and only if its descriptor id is 0, whatever status the firmware
-returned.
+lan966x-hwmon.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Take the status from status[i].
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
-Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c10-00459-QCAHLSWMTPLZ-1
+The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 4b816f170b1f ("ath10k: add support for ack rssi value of management tx packets")
+Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shunsuke Nagashima <shunsuke@nagashi.ma>
-Reviewed-by: David Heidelberg <david@ixit.cz>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260927-ath10k-bundle-status-v1-1-a1eea048ada9@nagashi.ma
-Signed-off-by: Jeff Johnson <jeff.johnson@oss.qualcomm.com>
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Link: https://patch.msgid.link/20261130132053.82864-1-hppiscas@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/wireless/ath/ath10k/wmi.c |    2 +-
+ drivers/hwmon/Kconfig |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/net/wireless/ath/ath10k/wmi.c
-+++ b/drivers/net/wireless/ath/ath10k/wmi.c
-@@ -2507,7 +2507,7 @@ int ath10k_wmi_event_mgmt_tx_bundle_comp
- 	for (i = 0; i < num_reports; i++) {
- 		memset(&param, 0, sizeof(struct mgmt_tx_compl_params));
- 		param.desc_id = __le32_to_cpu(arg.desc_ids[i]);
--		param.status = __le32_to_cpu(arg.desc_ids[i]);
-+		param.status = __le32_to_cpu(arg.status[i]);
- 
- 		if (test_bit(WMI_SERVICE_TX_DATA_ACK_RSSI, ar->wmi.svc_map))
- 			param.ack_rssi = __le32_to_cpu(arg.ack_rssi[i]);
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -855,7 +855,7 @@ config SENSORS_POWR1220
+ config SENSORS_LAN966X
+ 	tristate "Microchip LAN966x Hardware Monitoring"
+ 	depends on SOC_LAN966 || COMPILE_TEST
+-	select REGMAP
++	select REGMAP_MMIO
+ 	select POLYNOMIAL
+ 	help
+ 	  If you say yes here you get support for temperature monitoring
 
 
