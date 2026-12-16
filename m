@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438266;
-	b=b75joff4Y9OgGOzyqwGlxQK9lexZc1u1bIzqmNsOa5iDCiIjoI5batCqJxW9CwUk+hZ3
-	 eGIpHhUcbkGGJTGN47fdk6Zt9GMe7rM3NRAhDnCt6QjuYtyclycaP5Ohsuz9+VuUmxXxy
-	 SGXyBrpEGwCad7gYwS86rBYClOm53sUDBMOWd8yHuqFPaZG73262svb/ozsff0oAWixNx
-	 LXpjaKH5uXxV3ARr7vXT1bGptG47OgMORrzqhRqepsi0mcdkGSATvhX+AQLaJiS2KuOtB
-	 FrOI5mr6kKCT+zxh1ZorkrFewXVrzjku/1bO1cv5YmQXPq7q+CV3SJwhhh65w8h/i9Q==
+	t=1797438269;
+	b=l3yh6eooLA51KdZj4qcH+ccA8GpxX35f9BSE2f6XokFrmtQ/0cFQ4ejyzRPEIo0SwlvH
+	 8VN1ekbV5jrjDVJI+YRxgzsaEi9xIT9v1ZXmApaWLdhT/l25B3sCD3FWDQgZBzNFen7p8
+	 IBY4qoQEN0VIvvYIk5wqgMnf1vLv2Zu97oqZyi4dnkpcVMGfdGf2Bvbu8DI/vEQa2xVaq
+	 74lf5NzJe4lVr6HK6xItPUozOtZ91RcioKAsDZZYlG9x+BAxfZskrXQPW3Cand/aBVMaQ
+	 6bKXcWAcRcf7uwd6T5gqhqRSjyBfKoaT5T+biQgP48DuX8emVGtT8l+f08IEaJPd2KQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438269;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=48BsZvTiF3pk/3zB40K25wYRLS+kn6KsCTkSIH3hAv4=;
-	b=yQDvJIJBaGFmL9hrzkUv4s64rhTmTXmvD8iMXJDlIMkb/xvghSRx1wku07akByy7oXms
-	 KiZclu/0JVtnXucpqN/OWeXk+c7jFNye76c1GMYDlQc8TeiduuDxR+oEFKsuexhxn/PDj
-	 N9CsXDMU6S/zvotDfE4ToO5/EoL0lwuDD34P6f7Bsw7XB4/AQ62XHaRb5mTngkFzj4kTO
-	 B/q4nRlB6wivD1MLfZM6EuKbyFJZnxX9CAoYspX3kPWxTK2BlmHHxFJjRgcUtI/IT0GSp
-	 5N22Yn0Rw/yslRmTn5etMkYeAPLmMOjt4vRkNIW6ZgrxdAm24amV0cvMPeILHP/reYw==
+	bh=w4pCeIq5W9i2rs5ZMzDO7ojavtqiQrDCjyqbe5lZpTo=;
+	b=wpWChISNp8o5jiXiytxQiJMOzzGz2bycnEX6OWVG0uUy41jNwPsHQwEfZ5uu/1XraIj5
+	 /Vkf5DnjBmN70stOK6MSRfdmwUiFSGQg3UPsVwWKxN0hvWz7JAXlUrhnvGHgQoIMTaQXt
+	 qkXNw2yGh/EBz0eKIXMjyI/kE7ogkMK8apxx/RaQM9Vd5mp9rCW4OX0LXrdB5hv7yJNBF
+	 XGNnAZWPyCp58qKq5jzhJWJRyeKFCX0R1nvvgdGT27q/MQp3TBudG+MyI0bmeM903MpvW
+	 SrQQ2tFRxXJGbd87ozHm3xgphzfiEHWFFWfa6m5C9nRq/t5h9RnWSUBhcAR7HkoCK7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eiCWWdlt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iydcu3qs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33BC3606A31D;
-	Wed, 16 Dec 2026 16:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FB76606A31D;
+	Wed, 16 Dec 2026 16:24:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eiCWWdlt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 878B21F01562;
-	Wed, 16 Dec 2026 16:24:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Iydcu3qs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E8241F00936;
+	Wed, 16 Dec 2026 16:24:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438266;
-	bh=48BsZvTiF3pk/3zB40K25wYRLS+kn6KsCTkSIH3hAv4=;
+	s=korg; t=1797438268;
+	bh=w4pCeIq5W9i2rs5ZMzDO7ojavtqiQrDCjyqbe5lZpTo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eiCWWdltqYv5rjZu56NpcN+KgoyPU7dafK00h7gygZzGLI/YynIuOA9fWgp9FGFMd
-	 GZHmxpe+6oLzMmMUnoOc+W9n+4nmxK2uc85o0pNaNStvk80hzuEZj5qA5LbDefOjtN
-	 8ncAt5PXEkgy1fq3kav2VXK9mzr6aDz7/4vHFNQI=
+	b=Iydcu3qsa4Izdse0mHqUwE2elpgTk7pf3pzpXfGWhlz4700WXmZIvXshtlOF9x1QW
+	 fgPA6RrTArnbhEeqCJB3Q6X4fgKly5ywfu3yd05yQj/I4Lt5lSz5uDL1uYdr5hcCb9
+	 zAmyjUbKzmAGvRmVP5e2ewCQFiAY5xUS70pdHizU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
+	on Sim <tlatkdgus1@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 282/986] virtio_net: Disable AF_XDP pools on queues above curr_queue_pairs
-Date: Wed, 16 Dec 2026 15:42:21 +0100
-Message-ID: <20261216145336.108663558@linuxfoundation.org>
+Subject: [PATCH 6.18 283/986] sctp: validate SACK pull length against chunk length, not skb length
+Date: Wed, 16 Dec 2026 15:42:22 +0100
+Message-ID: <20261216145336.130125481@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,67 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+From: Xin Long <lucien.xin@gmail.com>
 
-[ Upstream commit 1932779607d2fc895464c676a2a420aa07403976 ]
+[ Upstream commit 533ec433efdc11196f438da90d683053a57257ff ]
 
-With an XDP program attached, virtnet_xdp_set() adds nr_cpu_ids queue
-pairs for XDP_TX and raises curr_queue_pairs and real_num_rx_queues to
-match. virtnet_xsk_pool_enable() accepts any queue below
-curr_queue_pairs, so an AF_XDP zero-copy socket can be bound to one of
-them.
+sctp_sm_pull_sack() derives its pull length from the num_gap_ack_blocks
+and num_dup_tsns fields in the SACK body, but validates it against
+chunk->skb->len (the remaining packet data) rather than the SACK chunk's
+declared length. A malformed SACK with an inflated num_dup_tsns can pass
+this check when subsequent chunks pad the skb, advancing skb->data past
+the SACK boundary into later chunks.
 
-When the program is removed, the queue count goes down again while the
-pool stays bound to the driver. When the socket is closed afterwards,
-virtnet_xsk_pool_disable() rejects the queue with -EINVAL, and the core
-frees the pool anyway:
+This misaligns the skb cursor for subsequent chunk processing. When an
+AUTH chunk follows, sctp_sf_authenticate() reads and compares the HMAC
+digest from the wrong skb offset while sctp_auth_calculate_hmac() writes
+the computed HMAC through the correct chunk_hdr pointer, bypassing the
+authentication check.
 
-  WARNING: net/xdp/xsk_buff_pool.c:160 at xp_disable_drv_zc+0x1ee/0x260
-  BUG: KASAN: slab-use-after-free in xp_alloc_batch+0x930/0xb40
-  Read of size 8 at addr ffff8880028eb400 by task ksoftirqd/0/14
-   xp_alloc_batch+0x930/0xb40
-   try_fill_recv+0xb27/0x26e0
+Fix by validating the computed pull length against the chunk's declared
+body length instead of the total remaining skb data.
 
-as rq->xsk_pool still points to it and the queue is refilled from it.
-
-The device going away with XDP attached, e.g. on hot-unplug or driver
-unbind, ends the same way without an explicit removal:
-unregister_netdevice_many_notify() removes XDP before the xsk notifier
-unbinds the socket, so the pool is disabled on a queue above
-curr_queue_pairs there as well.
-
-Removing XDP must not fail, so let virtnet_xsk_pool_disable() accept
-any queue the driver has, below max_queue_pairs. The receive and send
-queues above curr_queue_pairs still exist, so they are unbound as usual.
-
-This was pointed out by the Sashiko review of v1 of this series, and
-reproduced in QEMU by binding a socket to an XDP queue and then either
-removing XDP and closing the socket, or unbinding the device from
-virtio_net.
-
-Fixes: 09d2b3182c8e ("virtio_net: xsk: bind/unbind xsk for rx")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261110153003.23731-3-yanhaishuang@cmss.chinamobile.com
+Fixes: 730fc3d05cd4 ("[SCTP]: Implete SCTP-AUTH parameter processing")
+Reported-by: on Sim <tlatkdgus1@gmail.com>
+Signed-off-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/3fbf59d17a91c46098e3d4115e06987918b68c45.1794495702.git.lucien.xin@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/virtio_net.c | 3 ++-
+ net/sctp/sm_statefuns.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-index 254f7ff304399..70047c26cb2dd 100644
---- a/drivers/net/virtio_net.c
-+++ b/drivers/net/virtio_net.c
-@@ -6084,7 +6084,8 @@ static int virtnet_xsk_pool_disable(struct net_device *dev, u16 qid)
- 	struct send_queue *sq;
- 	int err;
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index d747fda4fb60a..c4507590223bb 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -6369,7 +6369,8 @@ static struct sctp_sackhdr *sctp_sm_pull_sack(struct sctp_chunk *chunk)
+ 	num_dup_tsns = ntohs(sack->num_dup_tsns);
+ 	len = sizeof(struct sctp_sackhdr);
+ 	len += (num_blocks + num_dup_tsns) * sizeof(__u32);
+-	if (len > chunk->skb->len)
++	if (len > ntohs(chunk->chunk_hdr->length) -
++		  sizeof(struct sctp_chunkhdr))
+ 		return NULL;
  
--	if (qid >= vi->curr_queue_pairs)
-+	/* Removing XDP can leave the pool on a queue above curr_queue_pairs */
-+	if (qid >= vi->max_queue_pairs)
- 		return -EINVAL;
- 
- 	sq = &vi->sq[qid];
+ 	skb_pull(chunk->skb, len);
 -- 
 2.53.0
 
