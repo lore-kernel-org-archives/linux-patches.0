@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445555;
-	b=tsDuD9QmdM0QRkM2AwGZ6HFo83LjF5kyJoFMz5JHt3ODk29bLZpwY38kB+bZWSohkdf/
-	 dQl4lIDEJg4P0x0lHxYhKdKOOYKEBzTaq3Xby1o4Z+blInojeNHYs808tFhswQq2OeQOA
-	 J6p3DRRmOzBGM7zisHojwnLuUVlvnmti+w5vHWg8w+29hIXPPEMik3DbY9790wRwF7Y82
-	 97nEVBfXZ4yVgLuA52/4Ocv7ijpQLGH7XymYdecqKsKZTiskhRCwHVIdxfzQnWn68IchI
-	 Gox/6udKtWNQS3iEQt3q/D/zwCb1Zagmm4kiHi4ugy1it/j0T/iMiScpV40EQjg8GBQ==
+	t=1797445557;
+	b=uvV+uH6B9njSfaGY7aLtflmnqjGb8ui4ixiJiJCx4P2l+YOczSprkFEdwYulfRvUNWcW
+	 Hd9aMD4NVi0CmCYihP6t/U1dVAzms1yNLhGoQ0RRIPfXNuxhOv62KmDawDe7YYFVuyPFr
+	 L0EvOCCw7m+sySImsRic3u5TvBWsmA2wvSS1jNn7QB4nKuzQfAgsUP0XEFY0XxbSu/m+x
+	 vuFw/6TnSyWC4lBnKxgVHFIKj10OSSNnC0QCDPGCwyeAtMNLGic/L1g7zMjoRv3D9nb79
+	 4Ka+WD11kZhwpqqzZLgjoZeUD6gtq/ciFb0nkJAcOo/r7AUGxUZoEPMN1qfqWKQYRXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445557;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XSfaFxFWkhB47A5D/q9PUezPQHWH8ND5BOIXGnvnzKU=;
-	b=PPKlEIoH2Ndxt2FPoteWzDLsjH3M/D1i8mhObyx6Yf6tzZtcBTD09jO088rZ7RZMd7gx
-	 uUgtA65OlVmqQCaVhw+ssbkCo8YOq7lpCF1hY78kr+Uw7K88ukD3i1csAMx5odglKpJg1
-	 xd4Qg9yDLlqwEqW+10adH9GHGcJN9ygLsmGRK1A8nAd1DfWnPrrW+bJNkGoqhpEU+YWVQ
-	 X2Nk2m18K0g3+rz/kug26mw96kQx3J27w9TBQ4zu/UZxPwHL9i3DGs3VEiS/HNrkjI82/
-	 gPwXrXV4lqJwVwoOWIyQJrkBZ6XWTe57NFxtKRAws39RaqDOTv0flI5aTsb3InanJqg==
+	bh=d3B+pitgOT90weJjcTPQJiNZgilE2byyUJQzA1ft0JE=;
+	b=pltggMlpVDiqxfltfF47yGKEAHfvE1ns+Sq78xsVkUjLC8WdpL07Gqq6cQsGelXLM7eT
+	 PQF56XrIF80GnZf+SnqvMOTmRugys0dg5WsjNgnoyxAtuHODh1bE8RKCpwV25H2FK/XkY
+	 +XOYXiSCy0/AGvEyHpuIh9NZmnCNv05DJYfiGnwzK5Inr4Y8Z5qC5DHX0n96ef+g4kCKh
+	 3Nzp95Ll5DGvpQ2zpzqw0XlCnWeAjIXrqJS/iE0iK9SuCPTuAbOR5U2TtlvrrhQDCtB4Y
+	 Mq4AIGtJqbLrdpQxdoKYtlz6iEudSMDyghQPp1tI296C+crgBrS3ISBvTtP+7m1V8Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="RuBTYVG/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o94P5Jj7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025D6606A31D;
-	Wed, 16 Dec 2026 18:25:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB91606A321;
+	Wed, 16 Dec 2026 18:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuBTYVG/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD941F00936;
-	Wed, 16 Dec 2026 18:25:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o94P5Jj7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3D61F0156D;
+	Wed, 16 Dec 2026 18:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445554;
-	bh=XSfaFxFWkhB47A5D/q9PUezPQHWH8ND5BOIXGnvnzKU=;
+	s=korg; t=1797445557;
+	bh=d3B+pitgOT90weJjcTPQJiNZgilE2byyUJQzA1ft0JE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RuBTYVG/v8WszemRyJ9aLRe1NaFLKJwsgeslQCAIFlGlnIj06VT4lLKbj91tk+pDw
-	 5yWyES9Kpe9wVTL/GnABZux2E079C+f5QSFLRLTIGXPyzyHmsG1MpoIFImI5iymsm0
-	 BCqMWd3BPnDKKjpWcDNoYFt0BjkdmITmhN4cAe5A=
+	b=o94P5Jj7oHDpy6CMqJZ9r1SxnvsKJKq1Z/UR1Bs/xg1gfap6+KFo+pY1AB43HDZE7
+	 66SDRE2ykjwiUOMaEFYvsfi6WNda71O0sUFD5QBjG8q+X7jXJDTK4m+HgjJ7nMZGMG
+	 2kzhvqqKW1UHEPqh/0GRcKnOv6IQWJmolEIzUjiw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Samarth Narang <samarth.colleges@gmail.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 503/540] mmc: sh_mmcif: unmap DMA buffers only after the transfer has stopped
-Date: Wed, 16 Dec 2026 15:52:40 +0100
-Message-ID: <20261216145300.116938582@linuxfoundation.org>
+Subject: [PATCH 6.1 504/540] mmc: sunxi: Report manual stop errors correctly
+Date: Wed, 16 Dec 2026 15:52:41 +0100
+Message-ID: <20261216145300.144236162@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,72 +67,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Samarth Narang <samarth.colleges@gmail.com>
+From: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-commit 702e559583c042e660ca161ed6ce4fc7b668e826 upstream.
+commit 14dbf08fd8492086f375573dd1340992884ae03c upstream.
 
-When sh_mmcif_end_cmd() is woken by a data error interrupt or a DMA
-timeout, the DMA descriptor may still be active. However, the function
-unmaps data->sg before clearing BUF_ACC_DMAREN/DMAWEN and calling
-dmaengine_terminate_sync(), potentially releasing the mapping while the
-controller is still accessing it.
+When a data transfer fails, sunxi_mmc_finalize_request() sets the stop
+command error to -ETIMEDOUT and the threaded interrupt handler sends a
+manual stop command. This has two problems:
 
-Since data errors can be triggered by the card, a faulty or malicious
-card may cause DMA accesses to continue after unmapping, potentially
-affecting reused IOVA or SWIOTLB mappings or causing premature cache
-maintenance on non-coherent systems.
+- If the manual stop command succeeds, its response is stored, but the
+  provisional -ETIMEDOUT error is left in place. The request thus
+  completes with a stop command error that didn't happen, and as the
+  block layer only checks the card status in the stop response when
+  the stop command didn't fail, errors reported there are ignored.
+- If the manual stop command fails, -ETIMEDOUT is stored in the
+  response instead of in the error field. The block layer then decodes
+  it as an R1 card status with random error bits set.
 
-Move the unmap after DMA termination so that the mapping remains valid
-until the transfer has either completed normally or been terminated
-synchronously.
+Store the error of a failed stop command in the error field, and clear
+the provisional error when the manual stop command succeeds.
 
-Fixes: eae309836509 ("mmc: sh_mmcif: Terminate DMA transactions when detecting timeout or error")
+Fixes: 3cbcb16095f9 ("mmc: sunxi: Add driver for SD/MMC hosts found on Allwinner sunxi SoCs")
 Cc: stable@vger.kernel.org
-Signed-off-by: Samarth Narang <samarth.colleges@gmail.com>
+Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/mmc/host/sh_mmcif.c |   23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ drivers/mmc/host/sunxi-mmc.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
---- a/drivers/mmc/host/sh_mmcif.c
-+++ b/drivers/mmc/host/sh_mmcif.c
-@@ -1136,15 +1136,6 @@ static bool sh_mmcif_end_cmd(struct sh_m
- 	time = wait_for_completion_interruptible_timeout(&host->dma_complete,
- 							 host->timeout);
- 
--	if (data->flags & MMC_DATA_READ)
--		dma_unmap_sg(host->chan_rx->device->dev,
--			     data->sg, data->sg_len,
--			     DMA_FROM_DEVICE);
--	else
--		dma_unmap_sg(host->chan_tx->device->dev,
--			     data->sg, data->sg_len,
--			     DMA_TO_DEVICE);
--
- 	if (host->sd_error) {
- 		dev_err(host->mmc->parent,
- 			"Error IRQ while waiting for DMA completion!\n");
-@@ -1171,6 +1162,20 @@ static bool sh_mmcif_end_cmd(struct sh_m
- 			dmaengine_terminate_sync(host->chan_tx);
+--- a/drivers/mmc/host/sunxi-mmc.c
++++ b/drivers/mmc/host/sunxi-mmc.c
+@@ -471,10 +471,12 @@ static void sunxi_mmc_send_manual_stop(s
+ 	if (!(ri & SDXC_COMMAND_DONE) || (ri & SDXC_INTERRUPT_ERROR_BIT)) {
+ 		dev_err(mmc_dev(host->mmc), "send stop command failed\n");
+ 		if (req->stop)
+-			req->stop->resp[0] = -ETIMEDOUT;
++			req->stop->error = -ETIMEDOUT;
+ 	} else {
+-		if (req->stop)
++		if (req->stop) {
+ 			req->stop->resp[0] = mmc_readl(host, REG_RESP0);
++			req->stop->error = 0;
++		}
  	}
  
-+	/*
-+	 * An error IRQ or a timeout wakes us up while the DMA transfer may
-+	 * still be running: only unmap once it has completed or been
-+	 * terminated above.
-+	 */
-+	if (data->flags & MMC_DATA_READ)
-+		dma_unmap_sg(host->chan_rx->device->dev,
-+			     data->sg, data->sg_len,
-+			     DMA_FROM_DEVICE);
-+	else
-+		dma_unmap_sg(host->chan_tx->device->dev,
-+			     data->sg, data->sg_len,
-+			     DMA_TO_DEVICE);
-+
- 	return false;
- }
- 
+ 	mmc_writel(host, REG_RINTR, 0xffff);
 
 
