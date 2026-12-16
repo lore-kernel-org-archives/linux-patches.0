@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439540;
-	b=XFO94ZqlsPhXWLWUB2H2Cdtsl1G4UE5HMCMrxXQ+/MQm+6fdLv6cwdMcFZbbsV/R4nmY
-	 En53znzcnmP3kEZ8CPoJPx+pBMDmHViDUMZqpjn4vP1ZIqRQxcsSyndmJzsyrw2Utu0MC
-	 X61gYGh5xeiUx+kOAsRCh92PV/pAILrOTyQYrkj6mdcrNNOZjBHcC7652Zv7nSoAeFdT1
-	 9CVOh6Fi7U+4Qey14UJ9bhETsxDPKEYiJ9IMDP9/UxGByq3znGMkFFdjGKEKSgDpSOhXp
-	 jhE7BnTqzRvPJ5lgHadXRRTninxezKcyuegCr3F3ChMxv1JORiXntBRwzOMXsGXQG/A==
+	t=1797439543;
+	b=qcM7UZmWtdNMBPeLhK1j/JUB5LOriGw3vrIeA1TxEzwA5jcUPjEF7lnElr5H3/OIl8/l
+	 KIiT7FszUupx5KhX+eh0JgQQnoDmpCwewDxWdKGY5+OLDI/Xjq11rMLpa6Jv+YIHoXKjR
+	 xGoCmT2ZuqqOQ0y8t6ILvf2rVxlvpxeg1B/EJ1dkNgvX5JaZKb3J2Tnk3E5WBUo1QvyfQ
+	 7AuGdfS+xBmogdF+AM49FYKsW2R0okJLi3txxQRHG2nUQ75R/4q5EegvnXQKhWjZJ/HYB
+	 GWN3Q+twazPkFpvqWt7z07W8sQq+LDK0fMrXf9TbLUrfpBRCEEtlEbyauBxSmwrpv4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439543;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3h4vF4BdYDV+JnPmzCt0K2NHtFHJO67jUtZlP7jsTyM=;
-	b=JLcVKkF89PhWsZ1u8BT8R9ylmWL0gcM6c9QsPqAYl0ZcWPY01cW4wqf7J3fDLjWZNJWw
-	 xTA+O9JcfUUvF0rDcxE9k4749AytkTNvODMVCy6T5dArAMQ++3iNUxMPfz7rbY45VA1Lh
-	 ZMBL6DHtBmHlQcQ7RH4Ad37zb0aoBtBxvw4Zx+0acts34Rj3SkFNkFU8HeY/0uovBaPur
-	 N1FFeJDG3QdfRlIEIKvKx3ht6Qoj00EQkQb9DUmxcrVMxg707AYWe7AZ0Gm7ID/ZaVk01
-	 SeCS/yUi3FCKcUuQWrybUxRYlYoUBVvngfmzDjVKSAmkqmsxR5MWyBOE5AyEdKidXfA==
+	bh=37jjqz4r4uz3miNc2xoQC2QB4AssDzUvqVm7Nyf1CNc=;
+	b=BYHx3JVl8G0g+dKpWylDqj1ObvkuyridxbL5yReoc2DpEZfTQJ7JtbkRgmqCREXgkym4
+	 9wtBvqfO4O2WqF3ZU2Yhm/iZW2/DHvdAa5Vp2s7oAlgs/HqUwrvNztfzM0ZxR7HnSa3M3
+	 MFKuVgPrcai7X2PSv+tFo2Bx2eqLOXWI8dIuUyJosn3D9cYEVuBHvevI8/yN1AKQmgVcN
+	 m/R1VY9Hi1TykdhjduSvZTnU8Ik93IJDCQEiBJ4/9oJbZa4lHbDH7/DzH94JH9EQyh5t1
+	 Wfz4cgr4+OGZtafwjkfLuZkhNPgP5a959ek1HdXrHwpvcv+lAtTKwDVDLnPZXvQpmQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKCEhKxb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aqZNZ764;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291B8606A31D;
-	Wed, 16 Dec 2026 16:45:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87B5606A31D;
+	Wed, 16 Dec 2026 16:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gKCEhKxb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B27E1F00936;
-	Wed, 16 Dec 2026 16:45:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aqZNZ764
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 470911F00936;
+	Wed, 16 Dec 2026 16:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439540;
-	bh=3h4vF4BdYDV+JnPmzCt0K2NHtFHJO67jUtZlP7jsTyM=;
+	s=korg; t=1797439542;
+	bh=37jjqz4r4uz3miNc2xoQC2QB4AssDzUvqVm7Nyf1CNc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gKCEhKxbjlTJ6LUIfbIdcttnv7Q7+ZR+HAISP9p9DyGFckfW68tYmmsWVO7kYGT43
-	 sqmtSMBodht30isjchedOYfKJ4YmJHTOE9r1Rwk8Xu0yrb9jV4xBysDSAXuZDKIA0O
-	 /+CzCjmUejaYIZ+ptFATsQr+HI5AkZFmZeaL8O3E=
+	b=aqZNZ764UNHAwbBb41J6VQkAd4Ye415C2UJczPbYCQcPZbjJ6A6r+ZSzdnZufJxNQ
+	 BxBjHhrZBeWKL9pgXx2L2T7baJhO8vR7RGysmeVpnTebFNDxoRbKhoYwbL1DnzMVcq
+	 S7j1jd98Q8unGKYf6c/NoLavR0yDibQ1EiVQjSCU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lee Jones <lee@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Subject: [PATCH 6.18 734/986] Input: axp20x-pek - skip IRQ handling during sleep without input device
-Date: Wed, 16 Dec 2026 15:49:53 +0100
-Message-ID: <20261216145346.512027620@linuxfoundation.org>
+	Ye Weihua <yeweihua4@huawei.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 717/986] ASoC: fsl_asrc: fix lock leak in request_pair() on repeated hw_params
+Date: Wed, 16 Dec 2026 15:49:36 +0100
+Message-ID: <20261216145346.098379392@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,55 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lee Jones <lee@kernel.org>
+From: Ye Weihua <yeweihua4@huawei.com>
 
-commit 47d4cbbeb51254e809e0cfd358db2552f89d1d79 upstream.
+An already-owned pair can be requested again by a repeated hw_params()
+issued without an intervening hw_free().  The 6.6.y backport of the
+upstream pair ownership fix kept this tree's manual
+spin_lock_irqsave()/spin_unlock_irqrestore() locking, so the newly added
+early returns leave asrc->lock held with IRQs disabled:
 
-On Cherry Trail systems where an ACPI GPIO button device already handles
-the power button, axp20x_pek_should_register_input() returns false and
-axp20x_pek_probe() skips axp20x_pek_probe_input_device().  This leaves
-axp20x_pek->input NULL and both irq_dbr and irq_dbf zero-initialised.
+	if (asrc->pair[pair->index] == pair) {
+		if (asrc->channel_avail + pair->channels < channels)
+			return -EINVAL;
+		...
+		return 0;
+	}
 
-axp20x_pek_suspend() and axp20x_pek_resume() nevertheless pass irq_dbf
-and irq_dbr unconditionally to disable_irq(), enable_irq(), and their
-wakeup counterparts, manipulating IRQ 0 (the legacy x86 system timer)
-across suspend and resume.
+Once this branch is taken the lock is never released and the local CPU
+stays in IRQ-off context; any later fsl_asrc_request_pair() or
+fsl_asrc_release_pair() on the same controller deadlocks.
 
-Skip interrupt management in axp20x_pek_suspend() and
-axp20x_pek_resume() when no input device was registered.
+Use guard(spinlock_irqsave), as upstream does, so every return path
+releases the lock.  This is a 6.6.y-only fix; mainline uses guard() and
+is not affected.
 
-Fixes: 8a78050ee257 ("Input: axp20x-pek - revert "always register interrupt handlers" change")
-Closes: https://sashiko.dev/#/bug/linux-5ae6851f-784e-481c-900b-2e1686578c89
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261123183200.3900004-8-lee@kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: bafd7f07f398 ("ASoC: fsl_asrc: fix pair ownership on repeated or failed hw_params")
+Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
+[ sashal: 6.18.y has the same leak from its own backport, bafd7f07f398; point Fixes: at that commit ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/misc/axp20x-pek.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ sound/soc/fsl/fsl_asrc.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
---- a/drivers/input/misc/axp20x-pek.c
-+++ b/drivers/input/misc/axp20x-pek.c
-@@ -331,6 +331,9 @@ static int axp20x_pek_suspend(struct dev
- {
- 	struct axp20x_pek *axp20x_pek = dev_get_drvdata(dev);
+diff --git a/sound/soc/fsl/fsl_asrc.c b/sound/soc/fsl/fsl_asrc.c
+index f9aa1c4dd174b..80959587299d4 100644
+--- a/sound/soc/fsl/fsl_asrc.c
++++ b/sound/soc/fsl/fsl_asrc.c
+@@ -218,10 +218,9 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+ 	enum asrc_pair_index index = ASRC_INVALID_PAIR;
+ 	struct fsl_asrc *asrc = pair->asrc;
+ 	struct device *dev = &asrc->pdev->dev;
+-	unsigned long lock_flags;
+ 	int i, ret = 0;
  
-+	if (!axp20x_pek->input)
-+		return 0;
-+
- 	/*
- 	 * As nested threaded IRQs are not automatically disabled during
- 	 * suspend, we must explicitly disable non-wakeup IRQs.
-@@ -350,6 +353,9 @@ static int axp20x_pek_resume(struct devi
- {
- 	struct axp20x_pek *axp20x_pek = dev_get_drvdata(dev);
+-	spin_lock_irqsave(&asrc->lock, lock_flags);
++	guard(spinlock_irqsave)(&asrc->lock);
  
-+	if (!axp20x_pek->input)
-+		return 0;
-+
- 	if (device_may_wakeup(dev)) {
- 		disable_irq_wake(axp20x_pek->irq_dbf);
- 		disable_irq_wake(axp20x_pek->irq_dbr);
+ 	if (asrc->pair[pair->index] == pair) {
+ 		if (asrc->channel_avail + pair->channels < channels) {
+@@ -259,8 +258,6 @@ static int fsl_asrc_request_pair(int channels, struct fsl_asrc_pair *pair)
+ 		pair->index = index;
+ 	}
+ 
+-	spin_unlock_irqrestore(&asrc->lock, lock_flags);
+-
+ 	return ret;
+ }
+ 
+-- 
+2.53.0
+
 
 
