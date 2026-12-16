@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444015;
-	b=v4pWkhnv009c/6oRcCjdPPnq/SagxWBODMKvqjuq6ZhRMmlb8MxHgXGtBAfnh9JNTh6i
-	 gqyBxIpGMRi1qI/mtITvVRrzEMeSmMsCOuW8JXOVRa98n7QSZ61otmzH5ZcdpYeP3zdiw
-	 B3fxzvPTk56RZp9ky4wC3Nwwat2G34ac3xI1Zyf2Btw6MPCtuFqSW9GX9k/4KaPVyxP8a
-	 X3HTjXnHw3nUdbmh9/YASHV+sZ7okoGrystkNh/A2Ohr6K2dFuKr5fXk8CKRenYqh9ZNx
-	 MEWMApUiji5QgpT0MOqh2bVgtuEYl626fj/VdUSY0HINzH/PejiRNYcLklYuiyE9SNA==
+	t=1797444017;
+	b=KDvzvN/GLi27/SJeIN2Yi20o4BfCenu+uDm5Pwle+ix3pL5/ysBBATUz0bzS7RcYZF0P
+	 Ic4Br0dMzoYs1mD1vre6mLYY807t3zrtjZ0XYmNYQEy5vEC8QubR7XZFnSmYIgPEnsTzn
+	 9qULsHTwyclq4nBh72gEfWE7+LpRh/WIHtPN2E/hY58MSu/qYJ33+cvraNvlhlPp3hCM+
+	 DGi6Yi6tEX8SiODxh48JqUfOT5+dvU9A1oPrMDH6oB0p6i46Okdidrwms4sDHhktk/Ex2
+	 PC4vBoZF6qCMsKV3EAAnK01H4ZBgW+ECmrk5n/INHovRKVga9QtzbyhtjO98cLQSACg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444017;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=3AnmkNTQOQFdQwPwrrXQyDOLEPs3Od+foVe/pZGiCvo=;
-	b=cWa0mhMnO77U5ZgaorAeX8YvRKbjax0dmEXinYlF8PkqjFpQK9MzpZlpuzI5RaHHhC+S
-	 2uWVw73KwAJXADO/a8t1IPBR2zG57+slCzKybI1rd1rZfhGFrlGVfbN+abmKXIb4wqkqT
-	 Ml0Vi3W9ddh4q/Cr0bQgw/OBVKZcgWOlxU8YJyphlv9RhzC3VgBzt/a0bz+ycmagLVDed
-	 q3UplfSqxj18F6XOWHafUByqhNJRJwWMbxAJRP8zrGkASqQtm63NCQg/RjMO7Dj2Vx+8S
-	 hKeE+pafgbj4SZIE7KdAu/czqb98DlnYkId8wURLPfSkS3Y3PfKe/K0MtzmGq5Akz/g==
+	bh=1rM4LBa3tgEeTM6GrZDZ1J19Azzh2M3fIYwPZuNvZ4I=;
+	b=Sy/6L7+DAbqiuEA0L7y6fKMc7tkqeRvgwIfrP6Hrn0NOZJQiTvr7q+YYVlxctdIkIpjj
+	 OA9VU0757WVqRibsjC8NEhuSCaOOTc/Qtg8njVF1sC2MZcjBxXLOTeN10Ks3dT5vO2thZ
+	 p33Sbj66S0jprTxEa2S+7M+upcgb+ngaks7iiptqQXKpuD/pYc9XmnsIqRq0bmyEiGii4
+	 5nQpPKxyklc+HiD4VfpT8kYWIQcWemhM3kTq14O3p5gnamEngLsfHET5gBAnpdjDyEAHQ
+	 KaDyITJetwPg0uk+L911p/n01faY6Uc8nmBQo8YOFrT4+pjX4tnAqO4xPHmfkg8wMaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQa21LDB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILFlwsKF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3322606A33D;
-	Wed, 16 Dec 2026 18:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0D6606A326;
+	Wed, 16 Dec 2026 18:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MQa21LDB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52E421F00936;
-	Wed, 16 Dec 2026 18:00:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ILFlwsKF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D2CE1F00936;
+	Wed, 16 Dec 2026 18:00:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444014;
-	bh=3AnmkNTQOQFdQwPwrrXQyDOLEPs3Od+foVe/pZGiCvo=;
+	s=korg; t=1797444017;
+	bh=1rM4LBa3tgEeTM6GrZDZ1J19Azzh2M3fIYwPZuNvZ4I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MQa21LDBygaJ+mt9Vs57eKfCj2gOB1zeVbJjZq6ZjRhVd7TJgVZkz3jSKqI+8e/F0
-	 z5C0DJNpY4de2pi73EAn3bIKk7OQ2mXsxFnP6elgvlmj0nEac73PjixltZm75oDTkQ
-	 4dCm5JetOG5qU5tMTXbrcAUVtntn5gs1qxC4qYkg=
+	b=ILFlwsKFPYHhdbiHLljGOiLb1OsMMJ2UacZkZpec2C8zpG8b6hOHqYTFVw7MFXhap
+	 PTxk0vzXFJg3jSBYuC9hpH9l7JItstYqwfWWxW6VXvUalF1pfN2lhiG89q+DST+4CZ
+	 YhRrK1AZTeA5LRgow+ivtOBfna0MFdca2WNZME9Q=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Matt Turner <mattst88@gmail.com>,
-	Helge Deller <deller@gmx.de>
-Subject: [PATCH 6.6 591/631] parisc: unwind: Stop at interruptions from user space
-Date: Wed, 16 Dec 2026 15:52:47 +0100
-Message-ID: <20261216145309.953513307@linuxfoundation.org>
+	Li Wang <liwang@kylinos.cn>,
+	Miklos Szeredi <mszeredi@redhat.com>
+Subject: [PATCH 6.6 592/631] virtiofs: fix potential unmount or device removal hang due to stuck FORGETs
+Date: Wed, 16 Dec 2026 15:52:48 +0100
+Message-ID: <20261216145309.978053825@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -67,90 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Matt Turner <mattst88@gmail.com>
+From: Li Wang <liwang@kylinos.cn>
 
-commit 73806deb4cb1e8eb777fc67f99454610056d7c17 upstream.
+commit 74dc246d03885123395dd253c27841b5be10d09d upstream.
 
-When the unwinder reaches handle_interruption() or intr_return, it
-reads the interrupted context's sp and pc from the pt_regs just below
-the frame. That only holds for an interruption from kernel space.
-For one from user space, get_stack_use_cr30 saves the registers in
-task->thread.regs and starts the kernel stack PT_SZ_ALGN bytes above
-the base of the stack, so the unwinder reads whatever stale data is at
-the base of the stack.
+virtqueue_add_outbuf() returns -ENOSPC when the virtqueue is full.  On
+this path it can also return -ENOMEM, when a split-ring DMA mapping
+fails, or -EIO, when the virtqueue is broken or a packed-ring mapping
+fails.  send_forget_request() turns only -ENOSPC into 1, so
+virtio_fs_hiprio_dispatch_work() stops and waits for a completion.  Any
+other error frees that FORGET and drops its in_flight count, then
+returns the negative errno.  The worker treats every non-zero return as
+a reason to stop, so the rest of queued_reqs is left unexamined.
 
-dump_stack() from such a trap then unwinds through a bogus frame into
-stale frames left on the stack, and repeats them:
+hiprio dispatch_work is scheduled only from
+virtio_fs_hiprio_done_work(), which runs from that virtqueue interrupt.
+Once no descriptor is outstanding, the device raises no interrupt and
+nothing walks the list.  virtio_fs_send_forget() submits a new FORGET
+directly and does not schedule the worker.  The queued entries are
+reached again only if that new FORGET is placed on the virtqueue and
+the device completes it.  A new FORGET that itself gets -ENOSPC,
+-ENOMEM or -EIO does not schedule dispatch_work.
 
-  Backtrace:
-   ...
-   handle_interruption+0x674/0x106c
-   __cmpxchg_u64+0x118/0x170
-   unwind_once+0x30/0x74
-   do_show_stack+0x10c/0x170
-   show_stack+0x68/0x80
-   dump_stack_lvl+0x1a8/0x260
-   dump_stack+0x34/0x48
-   check_preemption_disabled+0x18c/0x194
-   __this_cpu_preempt_check+0x38/0x4c
-   handle_interruption+0x674/0x106c
-   __cmpxchg_u64+0x118/0x170
-   ...
+-EIO stays -EIO for every later add.  New FORGETs never enter the ring,
+so they never produce the completion that would run the worker.
+Entries already queued still hold in_flight.  virtio_fs_drain_queue()
+waits for in_flight to reach zero before it flushes dispatch_work, and
+unmount or device removal hangs.  -ENOMEM can succeed on a later
+attempt, but with an empty ring the same entries wait until some later
+FORGET both enters the ring and completes.  Each such completion
+retries only the head of the list and stops again when that head fails.
 
-On a C8000 with lockdep enabled, this left one CPU unwinding forever
-and the other CPUs soft-locked in smp_call_function_many_cond().
+After the FORGET is dropped, return 0 so this same worker invocation
+continues with the rest of queued_reqs.  A full queue still returns 1.
 
-End the unwind when the pt_regs would sit at the base of the stack.
-
-Fixes: 05dc16d6a175 ("[PARISC] unwinder improvements")
-Fixes: c8921d72e390 ("parisc: Fix and improve kernel stack unwinding")
+Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
 Cc: stable@vger.kernel.org
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
+Signed-off-by: Li Wang <liwang@kylinos.cn>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- arch/parisc/kernel/unwind.c |   17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ fs/fuse/virtio_fs.c |    2 ++
+ 1 file changed, 2 insertions(+)
 
---- a/arch/parisc/kernel/unwind.c
-+++ b/arch/parisc/kernel/unwind.c
-@@ -212,6 +212,19 @@ static bool pc_is_kernel_fn(unsigned lon
- 	return (unsigned long)dereference_kernel_function_descriptor(fn) == pc;
- }
- 
-+/*
-+ * An interruption from user space saves its registers in the task struct
-+ * and starts the kernel stack PT_SZ_ALGN bytes above the base of the
-+ * stack, leaving stale data where a pt_regs would be. End the unwind there.
-+ */
-+static bool unwind_stop_at_user_regs(struct unwind_frame_info *info, struct pt_regs *regs)
-+{
-+	if ((unsigned long)regs != (unsigned long)task_stack_page(info->t))
-+		return false;
-+	info->prev_sp = info->prev_ip = 0;
-+	return true;
-+}
-+
- static int unwind_special(struct unwind_frame_info *info, unsigned long pc, int frame_size)
- {
- 	/*
-@@ -232,6 +245,8 @@ static int unwind_special(struct unwind_
- 	if (pc_is_kernel_fn(pc, handle_interruption)) {
- 		struct pt_regs *regs = (struct pt_regs *)(info->sp - frame_size - PT_SZ_ALGN);
- 		dbg("Unwinding through handle_interruption()\n");
-+		if (unwind_stop_at_user_regs(info, regs))
-+			return 1;
- 		info->prev_sp = regs->gr[30];
- 		info->prev_ip = regs->iaoq[0];
- 		return 1;
-@@ -248,6 +263,8 @@ static int unwind_special(struct unwind_
- 
- 		dbg("Found intr_return()\n");
- 		regs = (struct pt_regs *)(info->sp - PT_SZ_ALGN);
-+		if (unwind_stop_at_user_regs(info, regs))
-+			return 1;
- 		info->prev_sp = regs->gr[30];
- 		info->prev_ip = regs->iaoq[0];
- 		info->rp = regs->gr[2];
+--- a/fs/fuse/virtio_fs.c
++++ b/fs/fuse/virtio_fs.c
+@@ -465,6 +465,8 @@ static int send_forget_request(struct vi
+ 			kfree(forget);
+ 			if (in_flight)
+ 				dec_in_flight_req(fsvq);
++			/* Dropped.  Let the worker keep going. */
++			ret = 0;
+ 		}
+ 		goto out;
+ 	}
 
 
