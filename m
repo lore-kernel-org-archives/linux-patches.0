@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433324;
-	b=FNjiCrUggl+1lhdxbh+CverS9ckeDY1mgFyMsumGD3I6aZRmRH2uDOnOm5aN1vJ8umKq
-	 +4r0hznxmWVIGHc4q95zjIiFokAxutIy5uAPSYafDG48r/2jYqcyqYG7cvbKcE5ybtRLz
-	 aQTflXVn87KcsDl0UAWKFYyiNE/VfujUfS84Kfa+vjOX/u1LO+Cd0nHvCgMCBlgFOnsAc
-	 zQOqzdGQ9au7bj1r9S9BSd0DYsUlTIwT3OhXvne7rWBBX02FJDGw0bxUWk/FRe3TWW8+Y
-	 EIfL7okPneb87sumtyBdUd3bCKi7PfC0nLiddCPCdULXZG7zYxnQc2YlBpTalz2ydow==
+	t=1797433327;
+	b=MMUZZFFDMMNiX+bPz4Y/QK8Aytaj2/t0qYJwrdPpM1VNmSbR0rKT5m7sloq1kycI2gnZ
+	 s4DrcpuFiziZGvop13z8nJt/m0j5edxCdG5zWTPvWDGB8lzDjGkB48sFqv0lUATBHFJ19
+	 77ruVUgEIN+b1uRDoYp4DnIfPx3Yh6XewX8Odlw2jxhxdfLKav02RyGii3issJqyKbjn9
+	 q0UoVaVJc2pZNRrYH5q3Yku9vWphcDnnNKszB610G0yNvW0LHca1agnIG6nEEUN9SnYsi
+	 7trGF8ui+SrrNrmIuHRMAlAhO7rffSbaafFLYFKBnEYd8elS080OOp5KwFuieUsWeYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433327;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ST/ECEy/5KjyCBOYomB9J8IvIovNcOEZwPxh3+W+o1U=;
-	b=mXF9nItGuiLmgnHbA8hlKflexpogCssoac07TXijkp9yMlAM2bZ9ZGIu+iXK2sj+9sKP
-	 XWY4aFDcpwfNSW1kRX6sQ1Ary3hNq4IsrfcvDYtT8Ndgc3Dla9OPesG5h/yeergFMO8Lb
-	 AEcpN3CcccjULeauDMSxk40KQgl6JeT5ihvI6qHbwmm2I00G7Z7W+aF2J/nFfIG8DEK/W
-	 dALvI2XR24pXPDN6oKlQgaTWowaB2lzdOmjyq0ZC1dH36KkQSDwQVPIds+1ZpnsCMglYf
-	 CRMVk1a9TtBwEtF8qB6cdroek4fbggx1NBsCKaZAxulJrjEdhvOSFF/uvWns6K8R55w==
+	bh=sISQS/EGP6Ucn0BBbpxIvCQ0xknqYgHMRMzOKBuxR0M=;
+	b=kYmVGViiKxoK5ukMnQOMEwm4rcAPOXujXCizgrFW6cjx2mphCOZWygjzSbZFN6ZM2+oC
+	 nGdbf2aQMn/qNxBdDUGXSXWuir6eMZzOcaIonYx8MDdFFr0b1fLIW672NIIsfhb6wszve
+	 YyIqtfkqOn9vPGQVPDblJyZeb9Jj0PNATPBJKlAW2Zv8IljNdJmV5cwZ0ek3uLEHUttXJ
+	 rqepxa452TC3yqNHZFKq28oWP2177ONBCzn7Tv0iZ5uf2zZMvUohSVzKE1eD2OSWD9WVk
+	 eM45urn57BFFe9eRLVIsV/9EPmHLXtBObi96ySoXQCjkNcGI9L8gRvhno4g5PSQNrFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X+mApDEv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuuwZg0l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47084606A324;
-	Wed, 16 Dec 2026 15:02:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9C4606A333;
+	Wed, 16 Dec 2026 15:02:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X+mApDEv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97AB31F00936;
-	Wed, 16 Dec 2026 15:02:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuuwZg0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFA71F00936;
+	Wed, 16 Dec 2026 15:02:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433324;
-	bh=ST/ECEy/5KjyCBOYomB9J8IvIovNcOEZwPxh3+W+o1U=;
+	s=korg; t=1797433326;
+	bh=sISQS/EGP6Ucn0BBbpxIvCQ0xknqYgHMRMzOKBuxR0M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X+mApDEvlUQFJ2ipKpEk59FNMc2yd0gd6hJjNTRPswmsVOB6uWolFcwI/PEik7qau
-	 oieFp2W7mSlfMXwZtUUFwKYMcWN4V39OKMxlBI6JsAC+EnciZAnGHUFAKe90Jkm7UD
-	 ANSr9UjIrxSw4/S9yW9b7zzdaeWzcYOWwdNqNhhI=
+	b=RuuwZg0laZRFQYl8tl+kJzZVthMLxvzdjiSucn5nGvoRuVqX3HzcDKx14RLuOcFpH
+	 9E+SceTjvh9Fs++tHJiLHu3rvcGzv8e3i6l2f8ykOPznB+ESMkBZCBMSVpSIQIvi6c
+	 OM6s+faXLGYuxZmdCeBSrqZlK+0IbQUNtPytisQs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	"Kwonyong Lee (Null2Root)" <larips950@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0157/1124] tracing/probes: Guard kprobe and fprobe dispatchers with tracepoint_srcu
-Date: Wed, 16 Dec 2026 15:38:18 +0100
-Message-ID: <20261216145346.510498026@linuxfoundation.org>
+Subject: [PATCH 7.3 0166/1124] perf: Fix use-after-free read of ctx->task in event_function_call()
+Date: Wed, 16 Dec 2026 15:38:27 +0100
+Message-ID: <20261216145346.722674554@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,200 +68,115 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+From: Kwonyong Lee (Null2Root) <larips950@gmail.com>
 
-[ Upstream commit 7ca3bd50b02eea46fbddd25d15a26af039bd1240 ]
+[ Upstream commit 6f85bca6e8f038ddcd82e79e2b139e35a239446c ]
 
-Since commit a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of
-__DO_TRACE_CALL() with SRCU-fast"), tracepoint_synchronize_unregister()
-waits only on rcu_tasks_trace and tracepoint_srcu, and no longer waits
-for a standard RCU grace period.
+event_function_call() loads ctx->task without taking a reference and
+passes the pointer to task_function_call(), which reads task_cpu() of
+it on every round of its retry loop. remote_function() reads it once
+more from the IPI.
 
-However, kprobe, kretprobe, fentry, and fexit event dispatchers still
-execute only under standard RCU protection. Because
-trace_probe_remove_file() only unlinks and defers freeing the link
-without an inline synchronize_rcu() since commit a6ed2aee5464
-("tracing: Switch to kvfree_rcu() API"), teardown paths that
-synchronize via tracepoint_synchronize_unregister() -- such as
-event_trace_del_tracer(), __ftrace_clear_event_pids(),
-trigger_data_free(), and perf_trace_event_unreg() -- can free
-trace_array (file->tr), ring buffers, PID filter lists, trigger data,
-or perf state while a kprobe or fprobe handler is running.
+ctx::mutex, which the callers hold, does not keep that task around.
+perf_event_context_sched_out() hands a context to the next task without
+taking ctx::mutex when the two contexts are clones of each other. The
+task that was loaded then owns the other context, so it can exit, be
+reaped and have its task_struct freed while event_function_call() is
+still using the pointer. The reload of ctx->task under ctx::lock has
+the same problem once the lock is dropped for the "goto again".
 
-Guard the kprobe, kretprobe, fentry, and fexit dispatchers with
-guard(srcu_fast_notrace)(&tracepoint_srcu) so that probe execution is
-synchronized with tracepoint_synchronize_unregister() while keeping
-standard RCU protection for RCU-freed objects and avoiding an inline
-synchronize_rcu() in trace_probe_remove_file().
+event_function_call() has used ctx->task this way since it was added,
+and the open-coded loops it replaced did the same.
 
-Before entering tracepoint_srcu (which uses SRCU-fast and relies on
-synchronize_rcu() instead of a read-side smp_mb()), verify that
-rcu_is_watching() and cpu_online(raw_smp_processor_id()) are true so
-probes hitting functions in RCU-idle regions or after
-rcutree_report_cpu_dead() do not race with synchronize_srcu().
+KASAN reports the stale read:
 
-NOTE: Uprobe and uretprobe dispatchers are intentionally not guarded
-with tracepoint_srcu: all callers in kernel/events/uprobes.c already
-hold rcu_read_lock_trace(), which tracepoint_synchronize_unregister()
-waits on via synchronize_rcu_tasks_trace(), and uprobe handlers perform
-faultable user-memory accesses and sleepable BPF execution that must
-not stall non-faultable tracepoint_srcu grace periods.
+  BUG: KASAN: slab-use-after-free in event_function_call+0x32f/0x3a0
+  Read of size 4 at addr ffff888103340014 by task poc/62
 
-Also update the stale synchronization comments in disable_trace_kprobe(),
-disable_trace_fprobe(), and disable_trace_eprobe().
+A second report for the same object comes from remote_function().
 
-Link: https://patch.msgid.link/20261210003246.83683-1-mhiramat@kernel.org
-Fixes: a46023d5616e ("tracing: Guard __DECLARE_TRACE() use of __DO_TRACE_CALL() with SRCU-fast")
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+The context holds a reference on ctx->task and the pointer only changes
+under ctx::lock. Take a reference under that lock, for the initial load
+as well as for the reload, and drop it after task_function_call().
+
+The problem was found by LLM-based code review and confirmed with a
+KASAN reproducer. Tested with that reproducer on KASAN and on KASAN +
+PROVE_LOCKING kernels: the reports are gone and lockdep stays quiet.
+
+[peterz: cleanup patch]
+Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
+Signed-off-by: Kwonyong Lee (Null2Root) <larips950@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261208152038.GT2883950@noisy.programming.kicks-ass.net
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_eprobe.c |  5 ++++-
- kernel/trace/trace_fprobe.c | 24 ++++++++++++++++++------
- kernel/trace/trace_kprobe.c | 21 ++++++++++++++++-----
- kernel/trace/trace_probe.h  | 11 +++++++++++
- 4 files changed, 49 insertions(+), 12 deletions(-)
+ kernel/events/core.c | 44 ++++++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-diff --git a/kernel/trace/trace_eprobe.c b/kernel/trace/trace_eprobe.c
-index f65393fb1c102..7ea0d0189a83f 100644
---- a/kernel/trace/trace_eprobe.c
-+++ b/kernel/trace/trace_eprobe.c
-@@ -711,7 +711,10 @@ static int disable_trace_eprobe(struct trace_event_call *call,
- 	for_each_trace_eprobe_tp(ep, tp)
- 		disable_eprobe(ep, file->tr);
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 91566db65000b..327066e931f5d 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -334,6 +334,7 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		.func = func,
+ 		.data = data,
+ 	};
++	int ret;
  
--	/* Synchronization is done in below function. */
-+	/*
-+	 * disable_eprobe() synchronizes via tracepoint_synchronize_unregister(),
-+	 * and trace_probe_remove_file() only unlinks and defers freeing link.
-+	 */
- 	trace_probe_remove_file(tp, file);
- 
- 	return 0;
-diff --git a/kernel/trace/trace_fprobe.c b/kernel/trace/trace_fprobe.c
-index 9ab0871a64619..0b8af2c223637 100644
---- a/kernel/trace/trace_fprobe.c
-+++ b/kernel/trace/trace_fprobe.c
-@@ -519,9 +519,14 @@ static int fentry_dispatcher(struct fprobe *fp, unsigned long entry_ip,
- 			     void *entry_data)
- {
- 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
--	unsigned int flags = trace_probe_load_flag(&tf->tp);
-+	unsigned int flags;
- 	int ret = 0;
- 
-+	if (!trace_probe_can_trace())
-+		return 0;
-+
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tf->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		fentry_trace_func(tf, entry_ip, fregs);
- 
-@@ -538,8 +543,13 @@ static void fexit_dispatcher(struct fprobe *fp, unsigned long entry_ip,
- 			     void *entry_data)
- {
- 	struct trace_fprobe *tf = container_of(fp, struct trace_fprobe, fp);
--	unsigned int flags = trace_probe_load_flag(&tf->tp);
-+	unsigned int flags;
-+
-+	if (!trace_probe_can_trace())
-+		return;
- 
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tf->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		fexit_trace_func(tf, entry_ip, ret_ip, fregs, entry_data);
- #ifdef CONFIG_PERF_EVENTS
-@@ -1530,10 +1540,12 @@ static int disable_trace_fprobe(struct trace_event_call *call,
-  out:
- 	if (file)
+ 	if (!event->parent) {
  		/*
--		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * trace_probe_remove_file() only unlinks and defers freeing
-+		 * link without waiting for an RCU grace period. Teardown of
-+		 * trace_array, triggers, PID filters, and perf events
-+		 * (e.g. event_trace_del_tracer(), perf_trace_event_unreg())
-+		 * synchronizes with in-flight dispatchers via
-+		 * tracepoint_synchronize_unregister().
- 		 */
- 		trace_probe_remove_file(tp, file);
+@@ -353,28 +354,31 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		return;
  
-diff --git a/kernel/trace/trace_kprobe.c b/kernel/trace/trace_kprobe.c
-index 1dd6a6942eb7d..50c94e7d73584 100644
---- a/kernel/trace/trace_kprobe.c
-+++ b/kernel/trace/trace_kprobe.c
-@@ -437,10 +437,12 @@ static int disable_trace_kprobe(struct trace_event_call *call,
-  out:
- 	if (file)
- 		/*
--		 * Synchronization is done in below function. For perf event,
--		 * file == NULL and perf_trace_event_unreg() calls
--		 * tracepoint_synchronize_unregister() to ensure synchronize
--		 * event. We don't need to care about it.
-+		 * trace_probe_remove_file() only unlinks and defers freeing
-+		 * link without waiting for an RCU grace period. Teardown of
-+		 * trace_array, triggers, PID filters, and perf events
-+		 * (e.g. event_trace_del_tracer(), perf_trace_event_unreg())
-+		 * synchronizes with in-flight dispatchers via
-+		 * tracepoint_synchronize_unregister().
- 		 */
- 		trace_probe_remove_file(tp, file);
+ again:
+-	if (!task_function_call(task, event_function, &efs))
+-		return;
++	scoped_guard (irq) {
++		cpuctx = this_cpu_ptr(&perf_cpu_context);
++		guard(perf_ctx_lock)(cpuctx, ctx);
++		/*
++		 * Reload the task pointer, it might have been changed by
++		 * a concurrent perf_event_context_sched_out().
++		 */
++		task = ctx->task;
++		if (task == TASK_TOMBSTONE)
++			return;
++		if (ctx->is_active) {
++			/*
++			 * event_function() will double-check/validate
++			 * the task <-> ctx relation.
++			 */
++			get_task_struct(task);
++			break;
++		}
++		return func(event, NULL, ctx, data);
++	}
  
-@@ -1834,11 +1836,16 @@ static int kprobe_register(struct trace_event_call *event,
- static int kprobe_dispatcher(struct kprobe *kp, struct pt_regs *regs)
- {
- 	struct trace_kprobe *tk = container_of(kp, struct trace_kprobe, rp.kp);
--	unsigned int flags = trace_probe_load_flag(&tk->tp);
-+	unsigned int flags;
- 	int ret = 0;
- 
- 	raw_cpu_inc(*tk->nhit);
- 
-+	if (!trace_probe_can_trace())
-+		return 0;
-+
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
-+	flags = trace_probe_load_flag(&tk->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		kprobe_trace_func(tk, regs);
- #ifdef CONFIG_PERF_EVENTS
-@@ -1867,6 +1874,10 @@ kretprobe_dispatcher(struct kretprobe_instance *ri, struct pt_regs *regs)
- 	tk = container_of(rp, struct trace_kprobe, rp);
- 	raw_cpu_inc(*tk->nhit);
- 
-+	if (!trace_probe_can_trace())
-+		return 0;
-+
-+	guard(srcu_fast_notrace)(&tracepoint_srcu);
- 	flags = trace_probe_load_flag(&tk->tp);
- 	if (flags & TP_FLAG_TRACE)
- 		kretprobe_trace_func(tk, ri, regs);
-diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
-index aecc9f24951dc..942429427a7e6 100644
---- a/kernel/trace/trace_probe.h
-+++ b/kernel/trace/trace_probe.h
-@@ -312,6 +312,17 @@ static inline bool trace_probe_is_enabled(struct trace_probe *tp)
- 	return trace_probe_test_flag(tp, TP_FLAG_TRACE | TP_FLAG_PROFILE);
+-	local_irq_disable();
+-	cpuctx = this_cpu_ptr(&perf_cpu_context);
+-	perf_ctx_lock(cpuctx, ctx);
+-	/*
+-	 * Reload the task pointer, it might have been changed by
+-	 * a concurrent perf_event_context_sched_out().
+-	 */
+-	task = ctx->task;
+-	if (task == TASK_TOMBSTONE)
+-		goto unlock;
+-	if (ctx->is_active) {
+-		perf_ctx_unlock(cpuctx, ctx);
+-		local_irq_enable();
++	ret = task_function_call(task, event_function, &efs);
++	put_task_struct(task);
++	if (ret)
+ 		goto again;
+-	}
+-	func(event, NULL, ctx, data);
+-unlock:
+-	perf_ctx_unlock(cpuctx, ctx);
+-	local_irq_enable();
  }
  
-+/*
-+ * Check that this CPU is tracked by RCU before entering SRCU-fast
-+ * (tracepoint_srcu) or RCU read-side critical sections. Checking
-+ * cpu_online() is also required because rcutree_report_cpu_dead()
-+ * leaves CT_RCU_WATCHING set after removing the CPU from RCU masks.
-+ */
-+static nokprobe_inline bool trace_probe_can_trace(void)
-+{
-+	return likely(rcu_is_watching() && cpu_online(raw_smp_processor_id()));
-+}
-+
- static inline const char *trace_probe_name(struct trace_probe *tp)
- {
- 	return trace_event_name(&tp->event->call);
+ /*
 -- 
 2.53.0
 
