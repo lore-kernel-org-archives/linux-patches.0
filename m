@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445431;
-	b=VyqgkTErANi6f9EnzoW6tFgWrCMM+pmJAfFiwZlFfxpi3Vq/tbZKG03xW2r9Zg0w7IKy
-	 KkrLKirDSFcKt5RK08jng5tvBuHfxzEpDuGOH/JYI8B/qXXfan+PJalSEnx9p8Oe54cKs
-	 Ixt/lc/yZ0XLfxxbhGOeYWZ/1wgsOt4hrutIMurHDLSoS7c8tUsbtP+4rya+MgugvLpsZ
-	 f4RWOUN9vudF614pI95UPlKtNdyf5nJnA1OCUf7zsomthB+cAyhTbo2kh96xvU/Sguy7F
-	 jQk0GUo1vS0D67qBh4QqUAMjVbTCaJXGOE4sRNFAfz6+WFQpAkvEX9MnMjZjsdOCeNw==
+	t=1797445433;
+	b=lrqOrqbGwwyAJ6TCcfy22axm416QCJeXTw3Fa01Db2YEhMiOXirALGs9uIEF9PyHEE3I
+	 HBnLgKXSApL2piGeMRM7kgIQLtGMg8+ZylSCWK7o2XVRgqilN1rdLllZf0d2qbQgq7k/6
+	 2d0yuWqpoya5IGWB7f0hxPLl851Uvand6ozTVa8/HxLE/U1364e0tYG5mLtxGybzwkn7Q
+	 oMvifyi0iaKqeHYtOV8hJ1xrz8WULSPHEmgXfpXsXge3NZarMp6UfWYuDO3K7cHuwNmkf
+	 HdF6jBqaRCUPx+odNPNB7HJbn5fnZoMx/rNFptCWtqe0fAgD8QiVxraYrixiXpdKANA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445431;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MdrH/C17RsLkiolZj7UNiWaXCEbjaABEuInqoterjBw=;
-	b=lAQuUeFbHUkFz61N0II2CW0XiyMo1ZWYd6cMfyjdSjbUfeoM5D95MIyTXbE2aJRu7rb4
-	 jI0MUaRGYwdRo7poXDelcRxxqa+U/W6cVxfbLeCDZ8YD7UWpQsHVGVPJl/C51k2XxzRpb
-	 e2JsyQmPRAQKtR+QHUQBe885ufvfkGr54IYQflypVs+f+tFd1kCj3SAhMO9jqJGwbqGta
-	 gE/CFBjNVf4rAgIz0NKsnKGSom8v5sQ8/Xg/m7jXVSVCeEjcFnDv/ErFy7vzYOKku6qK4
-	 U+EYrXE5ST2/sSSqCdQqCL5YWJHqVlmIX4xSH4/gu4xGQMCVog1PtEA8/mZYpvxOdMQ==
+	bh=LB6Ob8Q0XI0UDORT+L7DyHNlIffdS/tWEpasIZBo0qk=;
+	b=QLiznG7xKD/fSfsQ9fQ3d9wtHM+jgYLWSeh47c+/z5emSWRz+NsVLeU6Iav90f3D9paf
+	 7QuH8ju2TaEFMkpIqZFm/aUOc9fpzUOCz6iiZd2Ur6BPYY1kRDYFu4iaxFfqPnx4HIWzf
+	 jlg61XyrqVxRG6u+LPC+zc4CINMMEy4s7Z+N3dWUPub7a8uTkiSfAzPmJzM3q1y7KGwa7
+	 wUXbOK3xHKbMT7HXTZK2Z/MltWbs+J5d814DjZp6bJCxs9h98MWzi9B/cb6zJ5MfIeCPr
+	 5Wv6972twiq56Ytg2viw3oy3JnOylMIrWHJSXBqbKxlKKzpjxlevIWoXHRPPAOZAi7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeDxb9IT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HMRthtGq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DD67606A336;
-	Wed, 16 Dec 2026 18:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D82DF606A326;
+	Wed, 16 Dec 2026 18:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeDxb9IT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DF4B1F00936;
-	Wed, 16 Dec 2026 18:23:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HMRthtGq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378DB1F01565;
+	Wed, 16 Dec 2026 18:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445431;
-	bh=MdrH/C17RsLkiolZj7UNiWaXCEbjaABEuInqoterjBw=;
+	s=korg; t=1797445433;
+	bh=LB6Ob8Q0XI0UDORT+L7DyHNlIffdS/tWEpasIZBo0qk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LeDxb9IT/BCwjsTKAVQnf9j1cCA2W1HFbj7n918XUiGJyELNAKqj5WIx/SPsb7b+j
-	 aKdsk0q7gBx4UXipRvycjuGKHYKafSnYgNfQ/3eQsmZ1i6TFhJ1c9Qp9d8Z/YBncyM
-	 49J5N7NrGh/7OqtwbETRX5qVbxwNxJAe5uhnjQoU=
+	b=HMRthtGqQIcIfrDU054GkvfpW4h8KLILp+nVMXyYC5dZ0u6fsBZGpyKB3IAmb8K+U
+	 /QUc5TfACfaH2JCQTRKXHrXy7DroSM34JeBMT3yxlypjDC4CFZYyzD5cQ14L/hZhMm
+	 Eri8QjdTOt7Yy4xEhkYXPMuP+1hgEDoeN2Z56QwY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunjung Ko <hj351016@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <ray.jui@broadcom.com>,
-	Vinod Koul <vkoul@kernel.org>
-Subject: [PATCH 6.1 459/540] phy: phy-bcm-ns2-usbdrd: cancel extcon work on unbind to avoid use-after-free
-Date: Wed, 16 Dec 2026 15:51:56 +0100
-Message-ID: <20261216145258.961316833@linuxfoundation.org>
+	"Jiri Slaby (SUSE)" <jirislaby@kernel.org>,
+	Kevin Cernekee <cernekee@gmail.com>,
+	stable <stable@kernel.org>,
+	"Claude Opus 5.5" <noreply@anthropic.com>
+Subject: [PATCH 6.1 460/540] serial: rp2: remove ports on IRQ request failure in probe
+Date: Wed, 16 Dec 2026 15:51:57 +0100
+Message-ID: <20261216145258.986778993@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,65 +69,48 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunjung Ko <hj351016@gmail.com>
+From: Jiri Slaby (SUSE) <jirislaby@kernel.org>
 
-commit 7a14efb16083531e442de4c7897bce74ac8635e8 upstream.
+commit dd590dea30fb33bf016ad1302e56cccce515f946 upstream.
 
-ns2_drd_phy_probe() schedules driver->wq_extcon (extcon_work), which is
-also queued from the ID/VBUS GPIO interrupt handler gpio_irq_handler().
-The work handler dereferences the driver data via container_of().
+Since commit 016002848c82 ("serial: rp2: use 'request_firmware' instead
+of 'request_firmware_nowait'"), rp2_probe() loads the firmware and
+registers all the UART ports (via rp2_load_firmware()) before requesting
+the IRQ. But if devm_request_irq() fails, probe just returns the error
+and leaves the ports registered with the serial core.
 
-struct ns2_phy_driver is allocated with devm_kzalloc() and the driver has
-no remove callback, so on unbind devres frees it after probe's resources
-are released. The GPIO interrupts are requested with devm_request_irq(),
-and so released by devres; free_irq() only stops further interrupts, it
-does not cancel a delayed work that is already queued. probe() queues
-wq_extcon with a debounce delay before returning, and the GPIO interrupt
-can queue it too, so on unbind the pending work can run after
-ns2_phy_driver has been freed, dereferencing freed memory (use-after-free).
+rp2_remove() is not called for a failed probe, so the ports stay
+registered, pointing to a card whose devm-managed memory (card->ports
+included) and iomaps are freed. Any later access to the tty devices
+then results in a use-after-free.
 
-Register the work with devm_delayed_work_autocancel() instead of
-INIT_DELAYED_WORK(). It is set up before the GPIO interrupts are
-requested, so on unwind devres frees the interrupts first - after which
-the work can no longer be queued - and then cancels the work while the
-driver data is still valid. extcon_work() does not re-queue itself, so a
-single cancel drains it.
+Call rp2_remove_ports() when the IRQ request fails.
 
-Found by static analysis and code review; not runtime-reproduced (needs
-Broadcom Northstar2 USB DRD PHY hardware).
-
-Fixes: 787f24543c4a ("phy: phy-bcm-ns2-usbdrd: Broadcom USB DRD PHY driver for Northstar2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyunjung Ko <hj351016@gmail.com>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Acked-by: Ray Jui <ray.jui@broadcom.com>
-Link: https://patch.msgid.link/20261109170223.1829473-1-hj351016@gmail.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Fixes: 016002848c82 ("serial: rp2: use 'request_firmware' instead of 'request_firmware_nowait'")
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
+Cc: Kevin Cernekee <cernekee@gmail.com>
+Cc: stable <stable@kernel.org>
+Link: https://patch.msgid.link/20261125084059.84951-1-jirislaby@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/phy/broadcom/phy-bcm-ns2-usbdrd.c |    5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/tty/serial/rp2.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/phy/broadcom/phy-bcm-ns2-usbdrd.c
-+++ b/drivers/phy/broadcom/phy-bcm-ns2-usbdrd.c
-@@ -2,6 +2,7 @@
- // Copyright (C) 2017 Broadcom
+--- a/drivers/tty/serial/rp2.c
++++ b/drivers/tty/serial/rp2.c
+@@ -774,9 +774,9 @@ static int rp2_probe(struct pci_dev *pde
+ 	rc = devm_request_irq(&pdev->dev, pdev->irq, rp2_uart_interrupt,
+ 			      IRQF_SHARED, DRV_NAME, card);
+ 	if (rc)
+-		return rc;
++		rp2_remove_ports(card);
  
- #include <linux/delay.h>
-+#include <linux/devm-helpers.h>
- #include <linux/extcon-provider.h>
- #include <linux/gpio.h>
- #include <linux/gpio/consumer.h>
-@@ -340,7 +341,9 @@ static int ns2_drd_phy_probe(struct plat
- 	if (ret < 0)
- 		driver->debounce_jiffies = msecs_to_jiffies(GPIO_DELAY);
+-	return 0;
++	return rc;
+ }
  
--	INIT_DELAYED_WORK(&driver->wq_extcon, extcon_work);
-+	ret = devm_delayed_work_autocancel(dev, &driver->wq_extcon, extcon_work);
-+	if (ret)
-+		return ret;
- 
- 	driver->id_irq = gpiod_to_irq(driver->id_gpiod);
- 	if (driver->id_irq < 0) {
+ static void rp2_remove(struct pci_dev *pdev)
 
 
