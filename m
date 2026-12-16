@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441513;
-	b=dmYdhPaDU0y20PXK5Lx4HsFmmiio82+sBEN9lxx05REoyiNQ3QyiXm9uLWjWAdIxFt6R
-	 aKtH8fSBDb55W6+TwhPcIR+torXVfl5WPOuth5ktCvCNX2zDG+EB2MOaKAyVE+fBlgHPR
-	 cAs2Wm8KkKBM5nNlur9YLz29kEdVOi4n25rRMdGYABvPw5WMAKItVb/LekLNpm1hBinLb
-	 x2+25EdnNEh4WZqCFqcdUg4vOZ+p6Bxq8AN0wCYmf78Q/Jxb8SH4/mvUHg+yuH3lwVM4y
-	 VgXp8NZuovU0Pz5Bd5NIjYXAmCvT8vIT4Csf+09B4+n9fcSrVkdJ03p0ocsVYy4HoYg==
+	t=1797441516;
+	b=FUSEUz2KlkVEBK2WewBDa0Fkc5AvV+ZqRNZHILFy0M8WQlPhkLWJplbrYDSeVy0osCi8
+	 xa+99Qy79+ytWWoct6mjtuOhCulwhnjWKgtXe6GZKvHkKfLtcnPrOi3eH/TZnODUEJ0nq
+	 xNjrlM17Lgr3+sshaaN5F2CvLVXLyJ+jEvL2NxJxtl0Eeqq5UgOgdfPZdRUBqDwSbw6Md
+	 K6SOIi+LBke6+Zi7vR7N+dhwOpz6OrjJKceKcVhjSqEcwV3K6k1DwAwqrD2Bl+GwKmAwG
+	 9SL+rZycE9tmgYVUFLFLMU1ezn1HB9Gm/KAMdTS0LdqYM1zgATyeVdtZK3YRJmTWDlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=l4h4kfqPZ7pz75dqpPz5vjBKCRz95kzIRPRMI8atEGY=;
-	b=LnF8RPpg7SIebYEgMAU1W5DkEZORj5n0gMHgf8FHHD1BQtouVX7TZV0n4qUQopvXK66W
-	 C7RWsaEd3eywzIUMbJZcDYwYiWM5vz7omqutY6VgNth2DLlOp2ROmyN1l8BPK25CP7lim
-	 RsuxjgsHva2mfktkRUD63GFCepKn1JbKVPa2fbywLBdAvflg/tub/1fsSefn7ixsDIzr7
-	 EnVKgK5t5yP39lzUig2JzknyuXC74HXV5Zjd8iGBN8+onqMGDfteL9nMuR3zhN2GRAN1p
-	 piBzBFz2gxoK1Wn3zlQ5DfMOeVJ9OsYAj1lqZp5eLkOUnDY8Wkef7v6sH5hCiItTw9g==
+	bh=89s1BQI7HapwSEXqTN2YeADKLf44sSnnyUnaVJSePmM=;
+	b=yKCrj9NYMMRQt1myJLiSpzg8oM6EPCq49xaCEBw6Jq+vSlVIOPVOZ0g+slhCEhydsg/o
+	 1Dmw5jWtXz4i+daTGm+yJoZqVnoaQWg+PVX/ljHkKFYBCTxsowFvXdFyGv4DfpzGPUzEG
+	 uWDJsltZZDHVyiHGybUNDZ9SgdzhEMdFNR9ltLVrFfxTPVmbh0wnS2qis9G63JiVsx62t
+	 TjpHoMgS2sa+4+QttjfECI6xbi63INwKpJ9RvYkaV46hmazaCPeeKjLkZMN1E5AQaR7TW
+	 350lN5nAZ6qqW+k27X3oLUPkXPQXgRXtXcrS6oEHn3GncyqK5d/RGRxyvyNuD3fIgOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BgUfTup8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXJJLCr7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85938606A31D;
-	Wed, 16 Dec 2026 17:18:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 480A8606A31D;
+	Wed, 16 Dec 2026 17:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BgUfTup8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D80761F00936;
-	Wed, 16 Dec 2026 17:18:32 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mXJJLCr7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DC3F1F01562;
+	Wed, 16 Dec 2026 17:18:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441513;
-	bh=l4h4kfqPZ7pz75dqpPz5vjBKCRz95kzIRPRMI8atEGY=;
+	s=korg; t=1797441516;
+	bh=89s1BQI7HapwSEXqTN2YeADKLf44sSnnyUnaVJSePmM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BgUfTup8K8eiXNwSBlGvb/e2gt48fUAAo6rn/ohWRyjAp5pIq8vWFaeCW1CKKn6zf
-	 +BYWVMfZcljK2WAs20Vn8ioB2dIWQTLdtccfRHawoe5pGVIwo3gY30MrEQ+JiyuImO
-	 +qy4F1LZi2ItFSMTkBJXnzsp0eDRtI7QIlm8vd0w=
+	b=mXJJLCr7z3X4IU9imSp59Qlol45/mZMLrCZIJWqEXFHcrnG4UFz4V4fQgP9QXVYc2
+	 4OYbulz70KKWXvzYyAMHvs9dAVptgyhTYDi7SVSarLjF/Ur8s5G4BjnHewTN4Rq/6S
+	 zxydk81olY2BYh6Oy2PlLH7bpGteWexfQQnpkvLA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
+	stable <stable@kernel.org>,
+	"William A. Kennington III" <william@wkennington.com>,
+	Oliver Neukum <oneukum@suse.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 451/747] PCI: Cache bridge firmware secondary bus number
-Date: Wed, 16 Dec 2026 15:48:41 +0100
-Message-ID: <20261216145318.287925898@linuxfoundation.org>
+Subject: [PATCH 6.12 452/747] USB: cdc-acm: refuse writes after disconnect
+Date: Wed, 16 Dec 2026 15:48:42 +0100
+Message-ID: <20261216145318.313656041@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,62 +69,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mario Limonciello <mario.limonciello@amd.com>
+From: William A. Kennington III <william@wkennington.com>
 
-[ Upstream commit c5f687cb477cb7c541d2421592470392874c14be ]
+[ Upstream commit b92566b2648c5661a571f693336dba7a32d5dc3b ]
 
-Drivers such as amdgpu and radeon need the bus number firmware assigned
-to a device to match it against firmware tables like VFCT. The PCI core
-may renumber buses (e.g. with pci=realloc), after which the runtime
-number no longer reflects what firmware programmed.
+Commit 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep
+warning)") stopped clearing acm->dev in acm_disconnect() and replaced
+ACM_READY() with acm->disconnected, but left the write path checking
+!acm->dev and dropped the disconnect check from acm_tty_write_room().
+Because acm_disconnect() frees the write buffers with
+usb_free_coherent() and acm_probe() only pins acm->control, a late
+acm_tty_write() call dereferences freed memory.
 
-Record the bridge's secondary bus number in its struct pci_dev when
-pci_read_bridge_windows() reads the bus number register. This happens
-once, when the bridge is first enumerated and before any renumbering,
-so the value is what firmware left at FW/OS handoff. Devices behind the
-bridge can then retrieve their firmware bus number via their upstream
-bridge.
+This can happen when a CDC-ACM device disconnects while a file
+descriptor remains open with a line discipline such as mctp-serial
+attached. Hangup closes the line discipline, but a subsequent reopen of
+the hung-up TTY calls tty_reopen() -> tty_ldisc_reinit() from the saved
+c_line before acm_tty_open() fails with -ENODEV. Because the original
+descriptor keeps tty->count non-zero, the reinitialized mctp-serial
+instance stays attached and faults in memcpy() inside acm_tty_write() on
+the freed wb->buf when transmitting.
 
-Fixes: 11c141672045 ("drm/amdgpu: Fix VFCT bus number matching with soft filter")
-Fixes: 4059e2f02c8a ("drm/radeon: Fix VFCT bus number matching with soft filter")
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
-Link: https://patch.msgid.link/20261119-vfct-regression-v8-v8-1-12463194e457@amd.com
-Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 03b711fae4ea6071baf96506f56f78c98fbc045d)
-Cc: stable@vger.kernel.org
+Pin acm->data alongside acm->control until acm_port_destruct() so the
+unlocked dev_vdbg() in acm_tty_write() stays valid across disconnect,
+check acm->disconnected at the start of the write_lock critical section,
+report zero room in acm_tty_write_room() once disconnected, and set
+acm->disconnected under write_lock in acm_disconnect() so any concurrent
+writer finishes before the URBs are poisoned and the buffers are freed.
+
+Fixes: 7fb57a019f94 ("USB: cdc-acm: Fix potential deadlock (lockdep warning)")
+Cc: stable <stable@kernel.org>
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+Acked-by: Oliver Neukum <oneukum@suse.com>
+Link: https://patch.msgid.link/20261120070353.956978-1-william@wkennington.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pci/probe.c | 1 +
- include/linux/pci.h | 2 ++
- 2 files changed, 3 insertions(+)
+ drivers/usb/class/cdc-acm.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index df346b7663316..047d45d3b8c99 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -465,6 +465,7 @@ static void pci_read_bridge_windows(struct pci_dev *bridge)
- 	res.flags = IORESOURCE_BUS;
- 	res.start = FIELD_GET(PCI_SECONDARY_BUS_MASK, buses);
- 	res.end = FIELD_GET(PCI_SUBORDINATE_BUS_MASK, buses);
-+	bridge->fw_sec_busnr = res.start;
- 	pci_info(bridge, "PCI bridge to %pR%s\n", &res,
- 		 bridge->transparent ? " (subtractive decode)" : "");
+diff --git a/drivers/usb/class/cdc-acm.c b/drivers/usb/class/cdc-acm.c
+index 54e949b66e3ff..4b55903d02404 100644
+--- a/drivers/usb/class/cdc-acm.c
++++ b/drivers/usb/class/cdc-acm.c
+@@ -762,6 +762,7 @@ static void acm_port_destruct(struct tty_port *port)
+ 	if (acm->minor != ACM_MINOR_INVALID)
+ 		acm_release_minor(acm);
+ 	usb_put_intf(acm->control);
++	usb_put_intf(acm->data);
+ 	kfree(acm->country_codes);
+ 	kfree(acm);
+ }
+@@ -848,6 +849,11 @@ static ssize_t acm_tty_write(struct tty_struct *tty, const u8 *buf,
+ 	dev_vdbg(&acm->data->dev, "%zu bytes from tty layer\n", count);
  
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 63c24b5bdce56..ee7d893d1c2fd 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -355,6 +355,8 @@ struct pci_dev {
- 	struct pci_slot	*slot;		/* Physical slot this device is in */
+ 	spin_lock_irqsave(&acm->write_lock, flags);
++	if (acm->disconnected) {
++		spin_unlock_irqrestore(&acm->write_lock, flags);
++		return -ENODEV;
++	}
++
+ 	wbn = acm_wb_alloc(acm);
+ 	if (wbn < 0) {
+ 		spin_unlock_irqrestore(&acm->write_lock, flags);
+@@ -855,12 +861,6 @@ static ssize_t acm_tty_write(struct tty_struct *tty, const u8 *buf,
+ 	}
+ 	wb = &acm->wb[wbn];
  
- 	unsigned int	devfn;		/* Encoded device & function index */
-+	/* Bridge secondary bus number at FW/OS handoff */
-+	unsigned char	fw_sec_busnr;
- 	unsigned short	vendor;
- 	unsigned short	device;
- 	unsigned short	subsystem_vendor;
+-	if (!acm->dev) {
+-		wb->use = false;
+-		spin_unlock_irqrestore(&acm->write_lock, flags);
+-		return -ENODEV;
+-	}
+-
+ 	count = (count > acm->writesize) ? acm->writesize : count;
+ 	dev_vdbg(&acm->data->dev, "writing %zu bytes\n", count);
+ 	memcpy(wb->buf, buf, count);
+@@ -890,6 +890,9 @@ static ssize_t acm_tty_write(struct tty_struct *tty, const u8 *buf,
+ static unsigned int acm_tty_write_room(struct tty_struct *tty)
+ {
+ 	struct acm *acm = tty->driver_data;
++
++	if (acm->disconnected)
++		return 0;
+ 	/*
+ 	 * Do not let the line discipline to know that we have a reserve,
+ 	 * or it might get too enthusiastic.
+@@ -1400,6 +1403,7 @@ static int acm_probe(struct usb_interface *intf,
+ 	acm->data = data_interface;
+ 
+ 	usb_get_intf(acm->control); /* undone in destruct() */
++	usb_get_intf(acm->data);
+ 
+ 	minor = acm_alloc_minor(acm);
+ 	if (minor < 0) {
+@@ -1627,7 +1631,9 @@ static void acm_disconnect(struct usb_interface *intf)
+ 	if (!acm)
+ 		return;
+ 
++	spin_lock_irq(&acm->write_lock);
+ 	acm->disconnected = true;
++	spin_unlock_irq(&acm->write_lock);
+ 	/*
+ 	 * there is a circular dependency. acm_softint() can resubmit
+ 	 * the URBs in error handling so we need to block any
 -- 
 2.53.0
 
