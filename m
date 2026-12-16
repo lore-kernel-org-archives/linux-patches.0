@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434844;
-	b=WBF+oKM/xPHyE7TseEMASCThNGiS8mmN2B8N/kbSsMOzF8yWP8P0PeP3kH/F2KMNAh9/
-	 Dac9llkPP9oJcSJiiCmFDCylugpzZtNF6dm0BYiSGrhjQ5Y4+4SynE36I4Jw5vibwYELx
-	 heJTiLaRk7t04og+AFJqOq2vuhcAOF5Tc8R0lKF/cE3hN2+FLsiasLQtDnChTj48fbekk
-	 5IMqUgqcqEekJCJc3Uwv/xN58yRLh4fk/HfDBdrtgs4YUop2FHFnXzrGJRZgU7z6l6hpA
-	 Ki4ZY1Wh4DYYb0X8FrS5TGhLo7gfFL9rqSK3TN739qJAjfMX5xZoPhsFvY0LPenC2rw==
+	t=1797434847;
+	b=4wLWjgAJuOQh4CExNMDhYm7lkUbRi5gj1mmua0jU6l0kl80ld9FUCxLPHnwwltqTdA8D
+	 WuQ421PUMH/3KXCSJZOAG4mQ1oby35j0OtZ+HLhDcyv4e7O3V914W1xfEI8GC9qCYILrG
+	 BjBV3AVfsdvY4DhSynxPKKKcHqfdhXY95AjE8sDP59TRqNdKocLkWdhEAuMsX0m8iaTJ5
+	 UD/aIg3lB1wwBANru/UprbKXiCWy+oSwakYpXakT/57srIRjtiNUSvuY2envkRYQ3RkkS
+	 lsl3E5f1bNl59XCxuMz6DTmPsASmerpCO6ULWLE+q8W6g/SPIDQ/rNLK9mwOMjDaYvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434847;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tmUI5U9pLuEmfxuFFL4xmBNZufEeiLYPtNCwu5J2FM4=;
-	b=syGN/e79xVz+5rkoZJM1TogWqq1fd46wo2UiP7ed/RQVwTkWQYL1cV+HMwGD+pNhxzpP
-	 dLM37T7n8wK9ZFim46OtLa51VWYqSmphez5u8LuHTY/JsUD9XhIz3gddSFChv1sICUfL+
-	 iB+Jf99TZskQuX1dJ3JmUovL/5W1xkmpsEj/MFb44qYPEkZp9FLfx4/d09/1EsWRseQ2U
-	 aaHlVtIuvT+8OcsLJBo+kwfjJhEsNbKjDR7/wHBAQXOyMJBMAn8kT6FWH2PWmfJAOFdEQ
-	 33NsnzqHXeix764CvjMm0P8z34AspbvzJBjlTf+A92d0VNByuHoWAytMkY27vC9soQw==
+	bh=V1VRad/06M035ag97sEnOiL8pgxo4mA54j0PTucsOf4=;
+	b=dO/+FMHBUnhqqPHrQ1Uhd9XK5O5ec2LKnmrWnFdp43xpJIgepbzOY72u0aoZkOvk0JDn
+	 CFn3nH4lqtq0kWii0FdxLLwGhkRqdK4PU1kUMK4QDpiigktq4yGi+msHMpsLnIpEFfytd
+	 4b4v0u6KBZh7J5gtBo/XIBYPIlF/lxqxsrCKvrCMK2dYsPIsOZIM5fCtcq8wy6odElC7u
+	 Y1FbBjCR+ALG6qODaa2DsCjSCLwYH6LlrjOBsC4PCyMG7CBDxg9iil+dBdfZoWRwnlkI4
+	 7tz/UAsOU0qVdzrRnE0NunFZyVXx2qkq6y5Ud4F8QZEUqA+Vb++9mw4czfbRVaGHScQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qs3wvelm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jV6drpVO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256DF606A31D;
-	Wed, 16 Dec 2026 15:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E9F606A31D;
+	Wed, 16 Dec 2026 15:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Qs3wvelm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B17D1F00936;
-	Wed, 16 Dec 2026 15:27:23 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jV6drpVO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DCF1F00936;
+	Wed, 16 Dec 2026 15:27:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434844;
-	bh=tmUI5U9pLuEmfxuFFL4xmBNZufEeiLYPtNCwu5J2FM4=;
+	s=korg; t=1797434846;
+	bh=V1VRad/06M035ag97sEnOiL8pgxo4mA54j0PTucsOf4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Qs3wvelmx9+Fyz+wdZf3vY+W43bxZCfIPnE3zbmEZ3WoX9eHrGZDNTKsqj5cXHmPk
-	 V1lAbUAT0B9VNk0Cv8r/XG80qjvclfQ0UdtjXWaQXIrsuAw8D5f0YQUtoMnsPEoeDQ
-	 Ayd2+0buQ7838haqhc3Ck/Dw1u+hGdPsjhwFEL7g=
+	b=jV6drpVOwaaieMzVANkyTQxlwzYG55nZef+mNznBjA6MbtgJwMFL8c3rIIWCiiWb8
+	 XyAHHvYzP8KiwQnxh/KEBeu/g62igUNIoKVUwjpnBIwzUPCR3w2stG/AZ+mL0aKmg0
+	 hceqeP9EMTYdKzTp6c8WxVqyBBefpGDGZZ6plH8o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hao Ge <hao.ge@linux.dev>,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 7.3 0488/1124] ALSA: pcm: derive the audio timestamp for the DEFAULT type
-Date: Wed, 16 Dec 2026 15:43:49 +0100
-Message-ID: <20261216145354.697866252@linuxfoundation.org>
+	Kuba Piecuch <jpiecuch@google.com>,
+	Tejun Heo <tj@kernel.org>
+Subject: [PATCH 7.3 0453/1124] sched_ext: Reject rq-lock-sensitive kfuncs from ops.sub_caps_updated()
+Date: Wed, 16 Dec 2026 15:43:14 +0100
+Message-ID: <20261216145353.796694451@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,62 +67,110 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hao Ge <hao.ge@linux.dev>
+From: Kuba Piecuch <jpiecuch@google.com>
 
-commit d3c629d40d87696adbcf5b7ae46fe86f5d33ffbb upstream.
+commit 62d3c1bdb8c93af2de1978bfaf3ed80cd553ccb0 upstream.
 
-snd_pcm_update_hw_ptr0() calls ->get_time_info() only when
-audio_tstamp_config.type_requested is not DEFAULT, while
-update_audio_tstamp() derives the timestamp from the buffer position
-only when audio_tstamp_report.actual_type is DEFAULT. The two
-conditions do not line up for a stream that requests the DEFAULT
-type. The callback is never called for such a stream, so actual_type
-stays at SNDRV_PCM_AUDIO_TSTAMP_TYPE_COMPAT, the zero value a
-kzalloc'ed runtime starts with, and update_audio_tstamp() reads the
-local audio_tstamp that was never written. This path never reaches a
-driver, so it cannot be fixed driver-side.
+scx_bpf_sub_grant() and scx_bpf_sub_revoke() deliver ops.sub_caps_updated()
+synchronously with locked_rq = NULL, while scx_sub_seed_caps() invokes it
+unlocked. ops.sub_caps_updated() therefore either runs unlocked or inherits
+the parent's rq lock or dump state, rather than providing a known locking
+context.
 
-  BUG: KMSAN: uninit-value in update_audio_tstamp+0x728/0x880 [snd_pcm]
-   update_audio_tstamp+0x728/0x880 [snd_pcm]
-   snd_pcm_update_hw_ptr0+0x189c/0x1c50 [snd_pcm]
-   snd_pcm_delay+0x258/0x890 [snd_pcm]
-   snd_pcm_common_ioctl+0x2ef/0xbc0 [snd_pcm]
-   snd_pcm_ioctl+0x72/0xd0 [snd_pcm]
-   __se_sys_ioctl+0x1be/0x340
-   do_syscall_64+0x138/0x4b0
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-  Local variable audio_tstamp created at:
-   snd_pcm_update_hw_ptr0+0x9f/0x1c50 [snd_pcm]
+ops.sub_caps_updated() currently permits every kfunc in scx_kfunc_ids_any.
+As discussed on the list, ops.sub_caps_updated() is only for tracking held
+caps and propagating grants and revokes to children, whereas acting on caps
+belongs in ops.sub_ecaps_updated().
 
-The reports come from a PipeWire stream querying
-SNDRV_PCM_IOCTL_DELAY and SNDRV_PCM_IOCTL_STATUS64, and from the
-period elapsed interrupt.
+Add scx_kfunc_ids_no_sub_caps and reject kfuncs that depend on being called
+from an rq-holding or dump context from ops.sub_caps_updated() at BPF load
+time in scx_kfunc_context_filter().
 
-Also take the requested type into account in
-update_audio_tstamp(), and derive the timestamp from the buffer
-position when the caller asked for DEFAULT, which is what the type
-means.
-
-Fixes: 3179f6200188 ("ALSA: core: add .get_time_info")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hao Ge <hao.ge@linux.dev>
-Link: https://patch.msgid.link/20261203100109.170640-1-hao.ge@linux.dev
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Fixes: 5f2a9a4c2e6c ("sched_ext: Add coalescing sub_caps_updated() notifier for sub-schedulers")
+Cc: stable@vger.kernel.org # v7.3+
+Link: https://lore.kernel.org/all/aw2KiAUML23tN-L3@slm.duckdns.org/
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- sound/core/pcm_lib.c |    2 ++
- 1 file changed, 2 insertions(+)
+ kernel/sched/ext/ext.c |   49 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 48 insertions(+), 1 deletion(-)
 
---- a/sound/core/pcm_lib.c
-+++ b/sound/core/pcm_lib.c
-@@ -245,6 +245,8 @@ static void update_audio_tstamp(struct s
- 		return;
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -11390,6 +11390,42 @@ BTF_ID_FLAGS(func, bpf_iter_scx_dsq_dest
+ BTF_KFUNCS_END(scx_kfunc_ids_no_tracing)
  
- 	if (!(substream->ops->get_time_info) ||
-+		(runtime->audio_tstamp_config.type_requested ==
-+			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT) ||
- 		(runtime->audio_tstamp_report.actual_type ==
- 			SNDRV_PCM_AUDIO_TSTAMP_TYPE_DEFAULT)) {
+ /*
++ * Kfuncs forbidden from ops.sub_caps_updated().
++ *
++ * ops.sub_caps_updated() runs synchronously from the parent's
++ * scx_bpf_sub_grant() / scx_bpf_sub_revoke() (inheriting whatever rq lock or
++ * dump state the parent holds) or unlocked from scx_sub_seed_caps(). It is
++ * meant only for tracking held caps and propagating grants/revokes to
++ * children; acting on caps belongs in ops.sub_ecaps_updated().
++ *
++ * - scx_bpf_cidperf_set() consults scx_locked_rq() and aborts when it points
++ *   to another CPU's rq, or acquires the target rq lock when unlocked.
++ *   (scx_bpf_cpuperf_set() is already rejected because ops.sub_caps_updated()
++ *   only attaches on cid-form schedulers, where scx_kfunc_ids_cpu_only forbids
++ *   it.)
++ * - scx_bpf_locked_rq() aborts when unlocked and exposes the parent's rq when
++ *   locked.
++ * - scx_bpf_dsq_nr_queued(), scx_bpf_dsq_reenq(),
++ *   scx_bpf_reenqueue_local___v2(), and bpf_iter_scx_dsq_destroy() consult
++ *   scx_locked_rq(). Excluding bpf_iter_scx_dsq_destroy() also rejects
++ *   bpf_for_each(scx_dsq, ...) loops.
++ * - scx_bpf_dump_bstr() checks scx_dump_data.cpu, aborting outside dump
++ *   contexts and writing into the parent's dump when called from ops.dump*().
++ *
++ * Members must stay in scx_kfunc_ids_any and carry matching KF_* flags (see
++ * the flag-intersection comment below).
++ */
++BTF_KFUNCS_START(scx_kfunc_ids_no_sub_caps)
++BTF_ID_FLAGS(func, scx_bpf_dsq_nr_queued, KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, scx_bpf_dsq_reenq, KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, scx_bpf_reenqueue_local___v2, KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, bpf_iter_scx_dsq_destroy, KF_ITER_DESTROY)
++BTF_ID_FLAGS(func, scx_bpf_dump_bstr, KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, scx_bpf_cidperf_set, KF_IMPLICIT_ARGS)
++BTF_ID_FLAGS(func, scx_bpf_locked_rq, KF_IMPLICIT_ARGS | KF_RET_NULL)
++BTF_KFUNCS_END(scx_kfunc_ids_no_sub_caps)
++
++/*
+  * cpu-form kfuncs that are forbidden from cid-form schedulers
+  * (bpf_sched_ext_ops_cid). Programs targeting the cid struct_ops type must
+  * use the cid-form alternative (cid/cmask kfuncs).
+@@ -11502,6 +11538,7 @@ int scx_kfunc_context_filter(const struc
+ 	bool in_cpu_only = btf_id_set8_contains(&scx_kfunc_ids_cpu_only, kfunc_id);
+ 	bool in_cid = btf_id_set8_contains(&scx_kfunc_ids_cid, kfunc_id);
+ 	bool in_no_tracing = btf_id_set8_contains(&scx_kfunc_ids_no_tracing, kfunc_id);
++	bool in_no_sub_caps = btf_id_set8_contains(&scx_kfunc_ids_no_sub_caps, kfunc_id);
+ 	u32 moff, flags;
  
+ 	/* Not an SCX kfunc - allow. */
+@@ -11548,11 +11585,21 @@ int scx_kfunc_context_filter(const struc
+ 	if (prog->aux->st_ops == &bpf_sched_ext_ops_cid && in_cpu_only)
+ 		return -EACCES;
+ 
++	moff = prog->aux->attach_st_ops_member_off;
++
++	/*
++	 * ops.sub_caps_updated() inherits the caller's locking and dump state
++	 * or runs unlocked. Reject kfuncs that depend on scx_locked_rq() or
++	 * scx_dump_data.
++	 */
++	if (moff == offsetof(struct sched_ext_ops, sub_caps_updated) &&
++	    in_no_sub_caps)
++		return -EACCES;
++
+ 	/* SCX struct_ops: check the per-op allow list. */
+ 	if (in_any || in_idle || in_cid)
+ 		return 0;
+ 
+-	moff = prog->aux->attach_st_ops_member_off;
+ 	flags = scx_kf_allow_flags[SCX_MOFF_IDX(moff)];
+ 
+ 	if ((flags & SCX_KF_ALLOW_UNLOCKED) && in_unlocked)
 
 
