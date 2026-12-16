@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435929;
-	b=UcpgX6tSPMNWUi/pKShP3OgvLWrfdTiks3wa+1mXqr7jFnhe96/VB0Ay20IBM/9X5sbK
-	 kdyr1I+wi8r+9d+FPbeOg7tUZKTOVFaQ1PBcY6/m1esOUcbR0ZSExq+37XGNcFh58gaVx
-	 pM2ApT/Ba1OM2HYKM/GFyK5tTqa9thklFy6+QoYbfUCGc+nEta6+3ltqReQwX/jw0Pejm
-	 uR6a969Lk0mMbHdQCViY+a8ZklvUh/Zi4h+t8isqwVVSWosDiUbwu4X0SXXpyCWIVzYUO
-	 0ri96L0++3St5NbV2U1uXQbJAmCYk0ddZPEUBlA2C54RK8nTSg6aVqpnQ/6jScNww/g==
+	t=1797435932;
+	b=gkysUdATqQlfpghVaVoUC8bdWy0GgRMz0C3pSxucvOBkVhZ7WCtBUz4rOb3ZM35ebaUe
+	 QQiSkJBxNlXiUN+WLqHKVYGAr8OKViqJlFGdkNnWaoVygfmjc8YWka/K96MpeuNqy50nF
+	 h1L7jON2IrBfG2D5AP2ZLx+1wAgYqF/3fIPXCqjvAuiAykLG+cjqdyl0CyWNaOPHS7wP4
+	 5y5NW3s41A5jiInw4wwvSPSZTMYSpF+xTdB74sUTyE6STS6iymY38VongxTvSbV/q55Zl
+	 meCTXE1KbMVEmfNW1zMVe4I5UaB3LzY6Eeq9uuiZHj5dF/MatiYHTLuDH2bjw93wBtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435932;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IKdsFZ/MDG/xspD1ENn6dLOfnyS1jvQgDUg0CE9LVuk=;
-	b=MvD9Rj49tAeuECRRLJnO9CnvyD054WyoLe3BD8s05g3rZpnPAxesGboa1dxES52NF3Qu
-	 /tQxE1r0lACmTXh6DH4tAqBF7aOW4m2F15AkeBKqpic3WwscoAVawdhKZJAVeDX6fvQ9/
-	 MGZPEwkFrrfxXMdZ5IQ8WlI92Gm4LFBIv2VCdC7JK4Zttmuz7/SJ/lDfnTIS2J36gHR3V
-	 VaaELrb9aiIlOAzONnaLZ1T/zYfzi7kijXHZrqfYAEQ1CMAMM6LnFPxJsDnx4PfJKnsSt
-	 fPZp8BW+KsnQq95iHe6aJ606pl2tz19ppDa5ghBsueKnZCPKdMQZUuKEXDLdonolvvQ==
+	bh=wKziey0QqUiMrfxWVjDxmqXlPX7a1h9hwdx3MKYaarE=;
+	b=J6Lao9pL0qRCynKDWd3YBpTUcHcXPVIknEB3y4aZZNE82Wo/OPsP4yLVQ4Y10LIzIj9I
+	 aoIxIEfqNgWOmITqNdpH8IRtTRqnjZGtSpzRb00JsJJyrT9pUiGQ7SQZQrbFO/mcVlwIu
+	 x1/Xi0Yn5INfHIQkwtKM3BYDpiP6jdYksngTObUItpEB5QhYq5MkItvWd1Q9j3EUdc1J5
+	 cltvBT1gxBxTBDoTlHJBxJlP4x8Q4iaac/yvLBNdg+/I0jG9qJVJ+4nuarPcdylxW3iJi
+	 GdGx5+UfzR7cNHSUyil6768xBgbmJa8Aa+V37z8ZJ4+vsCSmLoCQv2BDHkujYLH0Sjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p0ckwyYW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="D8oUE/q+";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F92A606A327;
-	Wed, 16 Dec 2026 15:45:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18E54606A333;
+	Wed, 16 Dec 2026 15:45:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p0ckwyYW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDB81F01566;
-	Wed, 16 Dec 2026 15:45:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=D8oUE/q+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E8D71F01565;
+	Wed, 16 Dec 2026 15:45:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435929;
-	bh=IKdsFZ/MDG/xspD1ENn6dLOfnyS1jvQgDUg0CE9LVuk=;
+	s=korg; t=1797435932;
+	bh=wKziey0QqUiMrfxWVjDxmqXlPX7a1h9hwdx3MKYaarE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=p0ckwyYWeUu0O4SmvBJ6SD+rwkl1dWEcZggUMi7ttpffadXp9B0p38pV1lInw6sgA
-	 sHRQJjL8Zfs/k2SH0i+uOFml5J+7YzdIIcWZ7+vQG1pvL1d5m/cCOhEAtBVgMiRBE3
-	 zm79JsmNaw9TTHYjSSs9cfEzQ4flSMCW+fDmn7wA=
+	b=D8oUE/q+VDJW7uLqpGpe3648b9RWjrt6awPAmGTnHBqZtysamWpU+fpt1OGRTKrnp
+	 DZSYx+f0Q4ukhFslRU7TOGUpzzy7GxIuRBtDIyIYcZSgEWJ79DXVWuRtEaaHT9hy87
+	 9sG1HhgGfx7WzloVK95xBj6Je9hCyYCcfTME/H/4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Wentao Liang <vulab@iscas.ac.cn>
-Subject: [PATCH 7.3 0875/1124] Input: pinephone-keyboard - fix firmware node reference leak
-Date: Wed, 16 Dec 2026 15:50:16 +0100
-Message-ID: <20261216145404.738364567@linuxfoundation.org>
+	Lee Jones <lee@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 7.3 0876/1124] Input: pinephone-keyboard - request IRQ before registering input device
+Date: Wed, 16 Dec 2026 15:50:17 +0100
+Message-ID: <20261216145404.760585215@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,79 +67,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wentao Liang <vulab@iscas.ac.cn>
+From: Lee Jones <lee@kernel.org>
 
-commit 7b4177c6edc89f3626798007704cb730d225fd94 upstream.
+commit 90cc2f75cf72b2480e320f2fe5135cf5df4eb3e3 upstream.
 
-of_get_child_by_name() returns a reference which is stored in the
-adapter's device but never released, leaking one reference on every
-probe.
+ppkb_probe() registers ppkb->input before installing its threaded
+interrupt handler with devm_request_threaded_irq().
 
-The adapter device needs its firmware node while it is registered, so keep
-the reference for as long as the adapter lives: register the release as a
-devres action before the adapter is added, so that it runs after the
-adapter has been removed.
+As soon as input_register_device() exposes the keyboard (including
+synchronous open by the console keyboard handler), ppkb_open() enables
+matrix scanning.  If a key is held during this window, the controller
+asserts its level-triggered interrupt line before the handler is
+registered, causing the kernel to disable the unhandled IRQ.  In
+addition, devres unwinds in reverse order on unbind, freeing the IRQ
+handler before input unregistration invokes ppkb_close() to disable
+scanning.
 
-While here, use device_set_node() so that dev.fwnode and dev.of_node point
-to the same node.
+Request the threaded IRQ before calling input_register_device() so the
+handler is in place before scanning can be enabled and outlives input
+unregistration on teardown.
 
-Fixes: 63c5eb157cfd ("Input: pinephone-keyboard - support the proxied I2C bus")
-Reported-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Closes: https://lore.kernel.org/all/aqwBtYAcIiwSSMmK@google.com/
+Fixes: 17406967ec0f ("Input: pinephone-keyboard - add PinePhone keyboard driver")
+Closes: https://sashiko.dev/#/bug/linux-f24d8390-cd48-42d7-a3ea-c075b69c127a
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20261106110332.422167-1-vulab@iscas.ac.cn
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261123183200.3900004-10-lee@kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/input/keyboard/pinephone-keyboard.c |   18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ drivers/input/keyboard/pinephone-keyboard.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 --- a/drivers/input/keyboard/pinephone-keyboard.c
 +++ b/drivers/input/keyboard/pinephone-keyboard.c
-@@ -317,13 +317,18 @@ static void ppkb_close(struct input_dev
- 	ppkb_set_scan(client, false);
+@@ -422,12 +422,6 @@ static int ppkb_probe(struct i2c_client
+ 		return error;
+ 	}
+ 
+-	error = input_register_device(ppkb->input);
+-	if (error) {
+-		dev_err(dev, "Failed to register input: %d\n", error);
+-		return error;
+-	}
+-
+ 	error = devm_request_threaded_irq(dev, client->irq,
+ 					  NULL, ppkb_irq_thread,
+ 					  IRQF_ONESHOT, client->name, client);
+@@ -436,6 +430,12 @@ static int ppkb_probe(struct i2c_client
+ 		return error;
+ 	}
+ 
++	error = input_register_device(ppkb->input);
++	if (error) {
++		dev_err(dev, "Failed to register input: %d\n", error);
++		return error;
++	}
++
+ 	return 0;
  }
  
-+static void ppkb_put_fwnode(void *data)
-+{
-+	fwnode_handle_put(data);
-+}
-+
- static int ppkb_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
- 	unsigned int phys_rows, phys_cols;
- 	struct pinephone_keyboard *ppkb;
- 	u8 info[PPKB_MATRIX_SIZE + 1];
--	struct device_node *i2c_bus;
-+	struct fwnode_handle *fwnode;
- 	int ret;
- 	int error;
- 
-@@ -371,15 +376,20 @@ static int ppkb_probe(struct i2c_client
- 
- 	i2c_set_clientdata(client, ppkb);
- 
--	i2c_bus = of_get_child_by_name(dev->of_node, "i2c");
--	if (i2c_bus) {
-+	fwnode = device_get_named_child_node(dev, "i2c");
-+	if (fwnode) {
- 		ppkb->adapter.owner = THIS_MODULE;
- 		ppkb->adapter.algo = &ppkb_adap_algo;
- 		ppkb->adapter.algo_data = client;
- 		ppkb->adapter.dev.parent = dev;
--		ppkb->adapter.dev.of_node = i2c_bus;
- 		strscpy(ppkb->adapter.name, DRV_NAME, sizeof(ppkb->adapter.name));
- 
-+		error = devm_add_action_or_reset(dev, ppkb_put_fwnode, fwnode);
-+		if (error)
-+			return error;
-+
-+		device_set_node(&ppkb->adapter.dev, fwnode);
-+
- 		error = devm_i2c_add_adapter(dev, &ppkb->adapter);
- 		if (error) {
- 			dev_err(dev, "Failed to add I2C adapter: %d\n", error);
 
 
