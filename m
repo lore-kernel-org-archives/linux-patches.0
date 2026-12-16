@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443202;
-	b=AycYYvLLA2O6Ip/BdGx1ZfnPFeA7Hf1KiKCRFGhBFlbN0cS++kQ5G7GxPNpUDvEZGS4o
-	 uPCfOg6QAOq/y0dTOK6FVBs22pGSIXgdJmD6onI0bkyedib8BWsXW40XNmiYksbQW+jm4
-	 f1yDHQ6y+h4RuZQdjnxPXbSjSR4nU7EjabWcSj+nz9v6Di+vzEfBK8eSO8kFTbeqzB4pb
-	 IOzwyHlaRnHzKQjR5kUch18N1RHKZAqwcSj7cT9IPFQsutOvj3F13cITMvUgaT/Gjt+uB
-	 wdTTwOaaONLhH/k9aejv/348QhfP4V891ZG+YyoTtDjzu1BNC0FRE8ufxtHJ7U4D8bg==
+	t=1797443205;
+	b=r6Hbqla89jSI1089Ziotl5u2SMfukmGeu5Vx63OZ683ujdP09YGbZRHZb2G7J9OzLkab
+	 0AUd+dRox98yr4eefhZuYZ/TsXraeiwNtli62Y95do3T7oPO1/TdTnNkmaSj3OOGXKcvD
+	 m1GpbVzPGFf53KNVinJaEWWomuebBEJBnAMjqxdAYgHKzMqZJJRgHeqgiA95DOkaIaucY
+	 5kTVO2zcm+jy/4oRz8Jt06CWYxJfyljZXaWe6TM+/cRLlHTF676DIlkAJRqZWC3hR4RMc
+	 179+lcXwV/xoTzDTkLglZ6bWU9NCepVehxNQ7du+k25DKtZvBXEYrEaaB3ubGmVgJUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443205;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jblkTJaid+w2llFZXQW79G5acYKcK2/5Fp8LdvS5jWY=;
-	b=cp2jx/4qZhvHkzWssBVPv5tdKpKqWmqpvwv7xUiwu2yjrewFsJlTZicrbAXVM+yjgFEf
-	 uJihHJDOmxTRNc5ryopNxxs8FlOrrZvfFPHs54/6bafQ20cuf0eS+TJQEjgfPL7qLD+mN
-	 w189DCfTr9DLsP4keiTx5eyJ5k9fsdMAaFBkB6M9GBbKxh3X1KIg9uFkwN0BYRKHrVIfS
-	 XYCCGB07zoYuKkOA0ia2S8DOBqP8JLEjLqnIycKUgBcbge5DEWuh10JxRoskhBS+oS9rW
-	 4/iWA+AnkVoJ15sNLdwhwXQmzRbiuWxehwr/m7DSS/QEeDFvME/XnPiKJ3Hy74ACxRA==
+	bh=TM4L2I3UbcgermfR11o7P8QPWKS2yC7AdBj7A+sS/jg=;
+	b=BiX+Ghj81lbkPZL7MrjWslvw/nrN30Del7VYPrIJ98TQhbV9Nsbvn1lupchG0ShqIuPf
+	 81CTwfxei0WHrXAGPKDPF3V+X74o6/EdNL379ffUaR+Za6PhJQIxdebjq1uKJu9DUGAIP
+	 /KDD7wv8G7zeQZveFUM90q5irbJwoqoHrT38Desw19n9L5v2zGHipSBMrITiAMst6pXtg
+	 nEBZjhVa2y6Djy5/I+jHzAyg/hwIAgZcpp7mLGYssUpixo0bM3kmwy/G58PqQ9RrlFJux
+	 7RKfBMu3aM+qEHemOi9OMggIvEHpkJTnc1Z7C7ZW2Is5n0BfxAnXkMMrNnw7k7AxYmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CUJxhnvU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1v+HF+lW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91AC6606A31D;
-	Wed, 16 Dec 2026 17:46:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5596B606A321;
+	Wed, 16 Dec 2026 17:46:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CUJxhnvU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22F51F01562;
-	Wed, 16 Dec 2026 17:46:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1v+HF+lW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA9951F01565;
+	Wed, 16 Dec 2026 17:46:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443202;
-	bh=jblkTJaid+w2llFZXQW79G5acYKcK2/5Fp8LdvS5jWY=;
+	s=korg; t=1797443205;
+	bh=TM4L2I3UbcgermfR11o7P8QPWKS2yC7AdBj7A+sS/jg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CUJxhnvULOEPo1L/mBOExf9IAc70+rsgdaxmviMY2OK8/TlYeGOmo9fAWzYuxH2BF
-	 NwID3t3GBKBoLeYdGOpsFn/MFGS4Eq2s4Z2P3z36ENHam445hyc1qZfmSiQHFgM3Dx
-	 LVDLrPi7Na8ppGWJraArQIy+RmiBJuB0MVRzgTbw=
+	b=1v+HF+lWYxoVX8dThHYbwE3cLBJfrXMzc2gqBV9MRm8S38xnXfJN8j/y4wxKp3Stb
+	 x6tP61cZcBNuAv5INsX4U9hCF+vAkrzADlkXndV/fm/7knpTVZuKskljPo9lM5GKcm
+	 PZCi/Rbdi5stk9cuzSD30SAsKknaFAYUGnqP3UZk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Ruide Cao <caoruide123@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.6 302/631] l2tp: revalidate IPv6 flowlabel after ancillary data
-Date: Wed, 16 Dec 2026 15:47:58 +0100
-Message-ID: <20261216145302.087671320@linuxfoundation.org>
+	Zhao Li <enderaoelyther@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Subject: [PATCH 6.6 303/631] Bluetooth: MGMT: Retain the selected legacy advertising schedule ID
+Date: Wed, 16 Dec 2026 15:47:59 +0100
+Message-ID: <20261216145302.110641598@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,47 +67,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ruide Cao <caoruide123@gmail.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit 83adde8bf05c2a20e149ea22cb24a385d9b107aa upstream.
+commit 5052141b19fe0ab2863a12a0dcffac9aac6c8006 upstream.
 
-l2tp_ip6_sendmsg() looks up the flowlabel named by
-sockaddr_l2tpip6.l2tp_flowinfo before parsing ancillary data. An
-IPV6_FLOWINFO cmsg can then replace fl6.flowlabel, but the ownership
-lookup after ip6_datagram_send_ctl() is skipped when a flowlabel
-reference is already held. A socket can therefore name a label it owns
-in the sockaddr, override it with another socket's exclusive label in
-the cmsg, and transmit the exclusive label, while fl6_merge_options()
-still uses the options of the stale label.
+Updating the currently advertised legacy instance can schedule that same
+instance again instead of the next selected instance. Add Advertising
+stores the selected ID in the original request after mgmt_pending_new() has
+copied it, so the queued callback still reads the requested ID. Add
+Extended Advertising Data never passes the selected ID to its callback.
 
-Release the old reference when the final label differs from the one
-already held, and look up the final label before transmission.
+Pass the selected ID to both callbacks in the pending command's user
+data, and keep the request ID for the replies and completion cleanup.
+Extended advertising controllers do not rotate instances in software, so
+keep scheduling the requested instance there, as both callbacks do now,
+without cancelling the rotation timeout or looking up the next one.
 
-Fixes: a32e0eec7042 ("l2tp: introduce L2TPv3 IP encapsulation support for IPv6")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Ruide Cao <caoruide123@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Link: https://patch.msgid.link/01d770713a6fd42467f0d955a556149632bb9c4e.1795693858.git.caoruide123@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Found by code review.
+
+Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
+Cc: stable@vger.kernel.org # needs adjustments for <= 6.5
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/l2tp/l2tp_ip6.c |    5 +++++
- 1 file changed, 5 insertions(+)
+ net/bluetooth/mgmt.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
---- a/net/l2tp/l2tp_ip6.c
-+++ b/net/l2tp/l2tp_ip6.c
-@@ -570,6 +570,11 @@ static int l2tp_ip6_sendmsg(struct sock
- 			fl6_sock_release(flowlabel);
- 			return err;
- 		}
-+		if (flowlabel &&
-+		    flowlabel->label != (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
-+			fl6_sock_release(flowlabel);
-+			flowlabel = NULL;
-+		}
- 		if ((fl6.flowlabel & IPV6_FLOWLABEL_MASK) && !flowlabel) {
- 			flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
- 			if (IS_ERR(flowlabel))
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -9100,9 +9100,9 @@ static void add_advertising_complete(str
+ static int add_advertising_sync(struct hci_dev *hdev, void *data)
+ {
+ 	struct mgmt_pending_cmd *cmd = data;
+-	struct mgmt_cp_add_advertising *cp = cmd->param;
++	u8 instance = PTR_UINT(cmd->user_data);
+ 
+-	return hci_schedule_adv_instance_sync(hdev, cp->instance, true);
++	return hci_schedule_adv_instance_sync(hdev, instance, true);
+ }
+ 
+ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
+@@ -9186,7 +9186,9 @@ static int add_advertising(struct sock *
+ 	if (hdev->adv_instance_cnt > prev_instance_cnt)
+ 		mgmt_advertising_added(sk, hdev, cp->instance);
+ 
+-	if (hdev->cur_adv_instance == cp->instance) {
++	if (ext_adv_capable(hdev)) {
++		schedule_instance = cp->instance;
++	} else if (hdev->cur_adv_instance == cp->instance) {
+ 		/* If the currently advertised instance is being changed then
+ 		 * cancel the current advertising and schedule the next
+ 		 * instance. If there is only one instance then the overridden
+@@ -9233,7 +9235,7 @@ static int add_advertising(struct sock *
+ 		goto unlock;
+ 	}
+ 
+-	cp->instance = schedule_instance;
++	cmd->user_data = UINT_PTR(schedule_instance);
+ 
+ 	err = hci_cmd_sync_queue(hdev, add_advertising_sync, cmd,
+ 				 add_advertising_complete);
+@@ -9460,6 +9462,7 @@ static int add_ext_adv_data_sync(struct
+ {
+ 	struct mgmt_pending_cmd *cmd = data;
+ 	struct mgmt_cp_add_ext_adv_data *cp = cmd->param;
++	u8 instance = PTR_UINT(cmd->user_data);
+ 	int err;
+ 
+ 	if (ext_adv_capable(hdev)) {
+@@ -9474,7 +9477,7 @@ static int add_ext_adv_data_sync(struct
+ 		return hci_enable_ext_advertising_sync(hdev, cp->instance);
+ 	}
+ 
+-	return hci_schedule_adv_instance_sync(hdev, cp->instance, true);
++	return hci_schedule_adv_instance_sync(hdev, instance, true);
+ }
+ 
+ static int add_ext_adv_data(struct sock *sk, struct hci_dev *hdev, void *data,
+@@ -9536,7 +9539,9 @@ static int add_ext_adv_data(struct sock
+ 				  cp->data + cp->adv_data_len);
+ 
+ 	/* If using software rotation, determine next instance to use */
+-	if (hdev->cur_adv_instance == cp->instance) {
++	if (ext_adv_capable(hdev)) {
++		schedule_instance = cp->instance;
++	} else if (hdev->cur_adv_instance == cp->instance) {
+ 		/* If the currently advertised instance is being changed
+ 		 * then cancel the current advertising and schedule the
+ 		 * next instance. If there is only one instance then the
+@@ -9577,6 +9582,8 @@ static int add_ext_adv_data(struct sock
+ 		goto clear_new_instance;
+ 	}
+ 
++	cmd->user_data = UINT_PTR(schedule_instance);
++
+ 	err = hci_cmd_sync_queue(hdev, add_ext_adv_data_sync, cmd,
+ 				 add_ext_adv_data_complete);
+ 	if (err < 0) {
 
 
