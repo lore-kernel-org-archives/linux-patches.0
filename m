@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442971;
-	b=fcrwiCrhVMBym8IhpA0u6RB1rAtSaiTuOnebimRWVRIWNpO2KcNMZOZbyOmE+AJfoGXM
-	 cJPv4KwZvfSBPyE3i+lkeAbjOmcUWaZVGr+hxTr9AcaDN26fhwlw9bdMO9DMxA/BfDFbB
-	 c9JwlVj81IScEkq52ZcWVttGLxARYxk555LvYpFeSACw71o+Dq66kFV3HWSJFswkL0Tbl
-	 qKutUMfSoNaikcT1C0/gKj82dZwE5f3BM1LAaEgJ4ENd07yVHuBJ+mxDVpzLWyZ6p9J1k
-	 hMFz7oZsmlVnOCaDstijeXuMwgpqjOcSxP2R1BTwydy7KFNyq3YaiUQZQhnyARJU/aw==
+	t=1797442974;
+	b=hpCh+EmVeoMOYov39t0V7SkoU9meHpA7uKWwDLXtqbhIX5pKzXqGbRBj7SeRvt8DM0bU
+	 PhhGaj2OCPXJUJCw65lb9JXpElSUoyhvvQkaTZR8GA+e31D/9J7uD52kje9quFz4hjGpO
+	 1wFH6H+VqcrE8/wJ4MH11IB1I4dZht/hXADY1b1+kB0m8THtHiH31/yh50o4Yg2TNtjlm
+	 GZ7iW1v+kTpA9y0V/IJHtngFuCVq1rLk/9bBKxY5Y1x/Gz8Rtn0dIBxm2MW6YvMUVus4B
+	 9/zevQJKPtmhroV7+RiFxTAgm+u/0xTD+kNMc+YTzu3XV80+WYdz/pQVV2c8dQyL9xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442974;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bu4PtrTiu5sbXoy+25UEyYUkCAK27Q5oNWnclR4ojFo=;
-	b=Q8HbFFC2ki0Tz5tvqfbLp/8waCEeCcWfcazsFRlDI5JVbBneGCaNRlhG8vj8DaiPRzLD
-	 tik5PYyWhcoSUXXIEm+foqq0caj+kXvo00eJDPG99hyTFtOBuoFa2+qMihkuTZEiQcAoM
-	 6bQhTvMREMJ4lv/1aKsdOstiNRRRf/e1N3RKdYA7RcbSlE4G88gDadNQ7zvwaEuJc0w1I
-	 NK3KupTOSRWbQdhFYjvN2+mijZVNzJ8bSCMw8vN0t6xi13ll+ONJp5bcLL4CZllSF4cjh
-	 MsI7aK/IwVL8HU6GDi779Tiio4Fho4U6yjq5S1HGTclCZfGOkQSc0rEPMSiS7Dk62SA==
+	bh=xwrfqh9jS2k68yf1+iwUQAu7go1vn7OsEJ2eVvGhhtU=;
+	b=eaBlup5exO7lKDbGF6cuuG7Irgf1GOdc1nvmylef9X9/YBos+6+sd0x6OALWBmmWH3kV
+	 EzvPxmPS/Krhh5IAgwggJtf0413U1SSxtZToIVkItXJ3WQaMBiGIHttpLR1g2UhHGvxQT
+	 vGnh/PkoKkpMq+FLqzg/b7rwj8zh1dFM1BOSMkaDEcW/dJVNCCPHcvFxSIP67c92XsD2H
+	 iSBVcJF63dM2tM4zizlHa054zzIAb9GV8WkjeGxKvDn2QJOkPYj/GCAG5+LmxVWkiQs3w
+	 wrO6i2L/AbUcix1BjDC9KRFZwyhO88kSzmW4WacyPLIkHuqfzGAKDWHeBqCiKjbXv9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qxQI2AL9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+P2bJr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41A38606A337;
-	Wed, 16 Dec 2026 17:42:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CAA9606A33A;
+	Wed, 16 Dec 2026 17:42:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qxQI2AL9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 971B31F00936;
-	Wed, 16 Dec 2026 17:42:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wS+P2bJr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53D6F1F00936;
+	Wed, 16 Dec 2026 17:42:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442971;
-	bh=bu4PtrTiu5sbXoy+25UEyYUkCAK27Q5oNWnclR4ojFo=;
+	s=korg; t=1797442973;
+	bh=xwrfqh9jS2k68yf1+iwUQAu7go1vn7OsEJ2eVvGhhtU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qxQI2AL9xoaM7k6MUhrBQWmSxk2dvbDhTQie/sELa9OwAWoOKZuEe2wDF0NK46q8M
-	 vDcdYMuZZ0OS3ILhKD7JXsyOvMzjj+IkLQmxGjSwQZIcrcAR/UPWq/8+Uh745d3slj
-	 482iYqmVNWfjbKL/GjgcjvCkVY8ZsO7Gyk05WtWY=
+	b=wS+P2bJrf7A+4refv8jlIL39vI8b3AuCdT1FfjqtCZVEPnxgg1S8FVTxl4lzmfTCu
+	 vNHBoK5YW2b3So0kcb3LwK+FSb3jpyi6kCTSUkt5AHzdiffctvpuhNNxXDMVvX50a0
+	 nTepwhsCe89qO42UjyeFoe8u+4plmIakczmNelTc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
+	Julian Anastasov <ja@ssi.bg>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 226/631] nvdimm/namespace: Nest mapping locks under the bus lock
-Date: Wed, 16 Dec 2026 15:46:42 +0100
-Message-ID: <20261216145300.142292469@linuxfoundation.org>
+Subject: [PATCH 6.6 200/631] ipvs: update flags and seqs in backup server under lock
+Date: Wed, 16 Dec 2026 15:46:16 +0100
+Message-ID: <20261216145259.455799106@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,65 +68,68 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Jiang <dave.jiang@intel.com>
+From: Julian Anastasov <ja@ssi.bg>
 
-[ Upstream commit 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2 ]
+[ Upstream commit f3aff3d80b5793dbec1ad4081e2f3bb40aff5fd3 ]
 
-create_namespaces() takes every mapping lock in a region with
-mutex_lock_nested() and uses the mapping index as the subclass. Lockdep
-supports only 8 subclasses. A region with more mappings, such as a
-12-way CXL pmem region, triggers:
+Sashiko reports that we modify the conn flags and seq values in
+the backup server without holding cp->lock. The same is true for
+other fields such as state, old_state and timeout which are
+modified by protocols under lock.
 
-  DEBUG_LOCKS_WARN_ON(subclass >= MAX_LOCKDEP_SUBCLASSES)
+Extend the locked region in ip_vs_proc_conn() to update the
+fields atomically.
 
-and lockdep turns itself off.
-
-The caller holds the nvdimm bus reconfig_mutex. Take the mapping locks
-with mutex_lock_nest_lock() under that lock instead. Lockdep then
-tracks any number of mapping locks.
-
-Fixes: ae8219f186d8 ("libnvdimm, label: convert label tracking to a linked list")
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-Tested-by: Alison Schofield <alison.schofield@intel.com>
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-Link: https://patch.msgid.link/20261117223116.3478672-1-dave.jiang@intel.com
-Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260927220816.268206-1-pablo%40netfilter.org
+Signed-off-by: Julian Anastasov <ja@ssi.bg>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvdimm/namespace_devs.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ net/netfilter/ipvs/ip_vs_sync.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_devs.c
-index 1ea8c27e8874d..8633cfe4cadff 100644
---- a/drivers/nvdimm/namespace_devs.c
-+++ b/drivers/nvdimm/namespace_devs.c
-@@ -2036,6 +2036,7 @@ static struct device **scan_labels(struct nd_region *nd_region)
- 
- static struct device **create_namespaces(struct nd_region *nd_region)
+diff --git a/net/netfilter/ipvs/ip_vs_sync.c b/net/netfilter/ipvs/ip_vs_sync.c
+index ae5c4b88cb089..301c9adc5addd 100644
+--- a/net/netfilter/ipvs/ip_vs_sync.c
++++ b/net/netfilter/ipvs/ip_vs_sync.c
+@@ -868,6 +868,7 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 			    unsigned long timeout, __u32 fwmark,
+ 			    struct ip_vs_sync_conn_options *opt)
  {
-+	struct nvdimm_bus *nvdimm_bus = walk_to_nvdimm_bus(&nd_region->dev);
- 	struct nd_mapping *nd_mapping;
- 	struct device **devs;
- 	int i;
-@@ -2043,10 +2044,16 @@ static struct device **create_namespaces(struct nd_region *nd_region)
- 	if (nd_region->ndr_mappings == 0)
- 		return NULL;
++	struct ip_vs_conn *cp_new = NULL;
+ 	struct ip_vs_dest *dest;
+ 	struct ip_vs_conn *cp;
  
--	/* lock down all mappings while we scan labels */
-+	/*
-+	 * Lock down all mappings while we scan labels. A region can have
-+	 * more mappings than lockdep has subclasses, so nest the mapping
-+	 * locks under the bus lock rather than giving each its own subclass.
-+	 */
-+	lockdep_assert_held(&nvdimm_bus->reconfig_mutex);
- 	for (i = 0; i < nd_region->ndr_mappings; i++) {
- 		nd_mapping = &nd_region->mapping[i];
--		mutex_lock_nested(&nd_mapping->lock, i);
-+		mutex_lock_nest_lock(&nd_mapping->lock,
-+				     &nvdimm_bus->reconfig_mutex);
+@@ -928,9 +929,6 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		flags &= IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		flags |= cp->flags & ~IP_VS_CONN_F_BACKUP_UPD_MASK;
+ 		cp->flags = flags;
+-		spin_unlock_bh(&cp->lock);
+-		if (!dest)
+-			ip_vs_try_bind_dest(cp);
+ 	} else {
+ 		/*
+ 		 * Find the appropriate destination for the connection.
+@@ -957,6 +955,8 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		}
+ 		if (!(flags & IP_VS_CONN_F_TEMPLATE))
+ 			kfree(param->pe_data);
++		cp_new = cp;
++		spin_lock_bh(&cp->lock);
  	}
  
- 	devs = scan_labels(nd_region);
+ 	if (opt) {
+@@ -988,6 +988,9 @@ static void ip_vs_proc_conn(struct netns_ipvs *ipvs, struct ip_vs_conn_param *pa
+ 		else
+ 			cp->timeout = (3*60*HZ);
+ 	}
++	spin_unlock_bh(&cp->lock);
++	if (!dest && !cp_new)
++		ip_vs_try_bind_dest(cp);
+ 	ip_vs_conn_put(cp);
+ }
+ 
 -- 
 2.53.0
 
