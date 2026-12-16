@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441597;
-	b=KLrrROZ1Nb5Zc9B4dr0furFSJ3+JtdyGhaVCLbWs4oLMww4nruDxQYIMUOqiQRvvRPZT
-	 6SFyZ0czoHu+hTAjGhPfULLk9DRg740Kf0SLm26ed4KR/33xA2iMC/GD+VyNW0v1r5gNH
-	 fD7X+ysFyT1ghbpLZXO7MYpRX54x1RfrZPwrqPUeKvSvbHj/JyITUgPCDgmM+cOQAOFOS
-	 Ab5cMqRv5vqlxZLULEUqKk4AZtCsszPXTnfqQX1SPRik+3ua9TUEoyirCW8JgxxLhFzBV
-	 uHpjMeFTe5uqp4CB4qwVKpIUuChszlk9u9BWIq/yCNcg+zO9hO2I8EenpdiItTDWiTg==
+	t=1797441600;
+	b=uPL945D0HudL/LYyxS+61eV+P2VHR7f/KzjKT0Mt8WMX4wUVgLAgVdlmZmRBqGgmvH1T
+	 /TCw3E9se1ZbinvfDX3+L67k8+osvc2szrFoMuu3JmNjf1xdC6/mxzkKE0fYqA9ed5c7X
+	 y7OM2W+N+AF+527CMVkNMyhB4IvfBjBve2gN5Mvs/u8Kz/PWwT9R94BbAG0vku7xBTCiU
+	 6ElJypCwgGyYg5N1QkSynMmHCUyQ/x9Sm0QdfUO93vc9JYxAg23Mz3k6i1vA4aP657AMD
+	 30xVMZ3nLnD0TkI9wkT6gktLZPvX+lp8eDgdjBXZ9fHpyRqBPGDUX/D8vYTSmHBCVRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441600;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D12mThPaoDK9Lg9D+/zpVohOj9O+Yko5CmmPoHVugYs=;
-	b=eRD2bMTSXdl4f4tVNEbvkgHNPp7giNRaEN1bzfE7zPlxwwEbiYCVaRRf97J3zcodPyyf
-	 oVLr9rLQEFkOgTRJnT4qXNiXgrz/E7+EqXsp1EF/fXbUwamXq6GlbQPR+/JDncC4yUZn7
-	 xw6s+RCJg43udEdySn0f/XcaGdNIngPHBvJ+9Zp7m5qYMyLM+BlLafYQzxpCC1k7Zuakq
-	 VOHtWoMBS4vNIU+5hxS1xUCBHbKAIdW8FHJTxc7/ab+9GIs+CXmjONkGA2pYI2/TNFrG7
-	 JgxuAr67kc+Fu21SgdKDEFnpvMYqelKDUReT/iqASzzKRMVMRGdXtUPBK0IjtMFmpEw==
+	bh=n7oQ52dURVvwVqkvUb85I+Sf1atKUAzB2a3XaSLtUCw=;
+	b=dDzUpBM9ZWvMPrXJoSKhApB3fJzfCa/likxonQC7OOQDaDfxxjLJTyr0oTBN0HeRx8Ze
+	 OJrGqenjrK4F5NAPGBo8fsyBhRI2rhn4+50QhOQxhQlZKl87z8Zc96in+LyBVZzwNtQWs
+	 JLTS7rEMzHoJqd4qJXIrspr0UB7zD8TtHfMztpqbuXkJHM+D/G1bBKFHLDQ9B1zANdube
+	 dRAdBoLvsKBFqlILYBbb8nvywmM8ccs43E21IQMKa9QGHu6wO7J/Rvc+pYL9l+Z72ZvG/
+	 PtEnI9kmzQo7TxFcY/e+909RekJBzvt8Nuvw2mKY/79pQk/jwKbPagWOR7s5v11p5YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06t36pPf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jv+PRofv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E35C606A31D;
-	Wed, 16 Dec 2026 17:19:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B78606A31D;
+	Wed, 16 Dec 2026 17:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=06t36pPf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733CC1F00936;
-	Wed, 16 Dec 2026 17:19:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jv+PRofv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52F161F00936;
+	Wed, 16 Dec 2026 17:19:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441597;
-	bh=D12mThPaoDK9Lg9D+/zpVohOj9O+Yko5CmmPoHVugYs=;
+	s=korg; t=1797441599;
+	bh=n7oQ52dURVvwVqkvUb85I+Sf1atKUAzB2a3XaSLtUCw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=06t36pPfMfxG7KUXYkDX6FrioMV86AQhXJ2+6zi6GE2YgvmgvyzsXJBSy2uvvgWAv
-	 WLKZPZxEayNB+fbD6YPd30pQDtvGmKLmfCS8bGttWJHr3V1xwNzRE6H0yONI5/bWd9
-	 syJjeq0Q1ZH+WDHTdGLYElY5rHVi+A6GHQXj2eLY=
+	b=Jv+PRofvvA8qOmUlV6rML814vYzjMInqFPjC9te1vsYKIjMFwpTksiGKjw5lh7EZL
+	 yN/+Kejfy4HfVSpLayn3+Clt2uTxSEQfTWqLj+uo1IhF6ImbwnpCguWuMFhW2JDXPi
+	 253n4/l0uVDdBjf5tFdBYRvFgBeWEQ04jA/57XRQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pengpeng Hou <hppiscas@163.com>,
-	Guenter Roeck <linux@roeck-us.net>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Simon Horman <horms@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 482/747] hwmon: (pmbus/ltc4286) support building the sensor as a module
-Date: Wed, 16 Dec 2026 15:49:12 +0100
-Message-ID: <20261216145319.023220123@linuxfoundation.org>
+Subject: [PATCH 6.12 483/747] skbuff: kill skb_flow_get_ports()
+Date: Wed, 16 Dec 2026 15:49:13 +0100
+Message-ID: <20261216145319.046208043@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,66 +69,40 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pengpeng Hou <hppiscas@163.com>
+From: Nicolas Dichtel <nicolas.dichtel@6wind.com>
 
-[ Upstream commit fe9810da12806b2903d9a0f72c6ee21e3106b045 ]
+[ Upstream commit 89ac4a59ca6d98091e8317bc5a342f38669e19e2 ]
 
-With PMBUS=m, Kbuild descends into pmbus/ for modules. An ltc4286 object
-placed in obj-y by the boolean sensor option is not part of that build.
+Since commit a815bde56b15 ("net, bonding: Refactor bond_xmit_hash for use
+with xdp_buff"), this function is not used anymore.
 
-Make the sensor option tristate. Export its existing OF match table as
-well: an I2C client instantiated from a device tree can produce an OF
-modalias rather than an i2c modalias. Keep the existing I2C IDs for
-other clients.
-
-The issue was found by our static-analysis tool and manually reviewed.
-
-Fixes: 0c459759ca97 ("hwmon: (pmbus) Add ltc4286 driver")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Link: https://patch.msgid.link/179634903882.74470.12607115542458648726@163.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Placed the LTC4286 module help text before SENSORS_MAX15301 because SENSORS_LX1308 is absent. ]
+Signed-off-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Link: https://patch.msgid.link/20250221110941.2041629-2-nicolas.dichtel@6wind.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: f0c21f107b22 ("xfrm: fix selector matching for IPv6 atomic fragments")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hwmon/pmbus/Kconfig   | 5 ++++-
- drivers/hwmon/pmbus/ltc4286.c | 1 +
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ include/linux/skbuff.h | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-index a4f02cad92fda..9ed006462e09e 100644
---- a/drivers/hwmon/pmbus/Kconfig
-+++ b/drivers/hwmon/pmbus/Kconfig
-@@ -238,7 +238,7 @@ config SENSORS_LTC3815
- 	  be called ltc3815.
+diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
+index d1831da744815..b1351b3a6cef4 100644
+--- a/include/linux/skbuff.h
++++ b/include/linux/skbuff.h
+@@ -1553,12 +1553,6 @@ u32 __skb_get_poff(const struct sk_buff *skb, const void *data,
+ __be32 __skb_flow_get_ports(const struct sk_buff *skb, int thoff, u8 ip_proto,
+ 			    const void *data, int hlen_proto);
  
- config SENSORS_LTC4286
--	bool "Analog Devices LTC4286"
-+	tristate "Analog Devices LTC4286"
- 	help
- 	  LTC4286 is an integrated solution for hot swap applications that
- 	  allows a board to be safely inserted and removed from a live
-@@ -247,6 +247,9 @@ config SENSORS_LTC4286
- 	  If you say yes here you get hardware monitoring support for Analog
- 	  Devices LTC4286.
- 
-+	  This driver can also be built as a module. If so, the module will
-+	  be called ltc4286.
-+
- config SENSORS_MAX15301
- 	tristate "Maxim MAX15301"
- 	help
-diff --git a/drivers/hwmon/pmbus/ltc4286.c b/drivers/hwmon/pmbus/ltc4286.c
-index 98831a927ffa7..5e14c60d61d80 100644
---- a/drivers/hwmon/pmbus/ltc4286.c
-+++ b/drivers/hwmon/pmbus/ltc4286.c
-@@ -158,6 +158,7 @@ static const struct of_device_id ltc4286_of_match[] = {
- 	{ .compatible = "lltc,ltc4287" },
- 	{}
- };
-+MODULE_DEVICE_TABLE(of, ltc4286_of_match);
- 
- static struct i2c_driver ltc4286_driver = {
- 	.driver = {
+-static inline __be32 skb_flow_get_ports(const struct sk_buff *skb,
+-					int thoff, u8 ip_proto)
+-{
+-	return __skb_flow_get_ports(skb, thoff, ip_proto, NULL, 0);
+-}
+-
+ void skb_flow_dissector_init(struct flow_dissector *flow_dissector,
+ 			     const struct flow_dissector_key *key,
+ 			     unsigned int key_count);
 -- 
 2.53.0
 
