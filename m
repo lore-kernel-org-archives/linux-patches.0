@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440243;
-	b=LPwKbsozWEJD589Pnx+myuZ+Ci5n0kUY4nCzeLIKUEjJKzAYKdLSNn5vmV1pCkCRjhJa
-	 JG+mJ+hBfuDneOUaYiEHmjSAsiBTJmL9qDBQzadputvc+IG534buweV/EstbjxZFk41ZD
-	 iuFwddzdRj9RZ9oyaMDpwnwp3bgM1pE4hUcHSxy2edEyyv96XSyy6D9Cvi+Q1Sik5VUSF
-	 J61+fOAA94aqiLqdzetGH9or28W94XakeIVXRw+7HjspLdQe50clhCOrgvLeHn9l5nEIO
-	 VjrS4dldzucwO5kbjjMXKrU55zRcBu+d4PEH9HiVleeTzVr37cpGF0G73sdJ+FfD/wA==
+	t=1797440246;
+	b=aMfYtXZJiNTxDuWfv/fqe9+4r30ngmBSR7pTgiBnZxvpfbbFiZf2v6nfXcl0PDaCKuee
+	 0YfAt/IPUwIsSskyWUsfUUsOqCIA0jZbeI5/qGkSC2RY1foMQ+SQGcPJrIQDT/SF5B+3b
+	 xR9lM17meCSo79VfhgG0g8XfRW6n7VDY+w+J3sANN6T9YRA0/uXBOV+VJ9mJV4Po1wn8g
+	 BDRULNpS5bu83PazEYjvDvFp2X5vFgHn04yhoQ1Pr2NbdpPDrywIdD5mV4u6Wisfo4LzW
+	 U1i5bEJJdsXVDio+xqplOpOfiTT8zURtFKRrOefou5F1+yOCZFvZpIEtdonOrBMVyuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440243;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440246;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=aT4i2KjiEBNkEo5k5E9OzX1pXcwctPgr4T3CgrcPoWU=;
-	b=Mr5Q/557dSi61Z3bIqkPuJzyAhR3xxTjj2RbvfzlyJL0Pw0GUDDcarFCDPf6Eu27Mhkd
-	 4Q/1nwNKPQod/zXpCiOLxSw+xxs61QpXigoDtzCQfk0so3lKceQmft+o3q7ZF5aFZWhDs
-	 f1Yv7UaZ5C677baPgIqFEDH6h+oWn526tfN9fhhFhgl/8/B9w9bKFHJFRaAc16gG5il/o
-	 fRiT1yN1E8DvJDwucFvVZvokVN93+GYAZwG1ZrlcYa4EyLIW9g09tpdqNw5MIy1xkgijP
-	 Oujq49oUdi6+FqEhZVB15TTbeRFHdTkV4Ypm2LjwOG/iJ9M9Mv9+Y3FnsAWEJq2v5XQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Fd/8Bz10RYVmLVdCAhgkqbqldkVhtHwpWpbuiAhadqw=;
+	b=qCaiTIZsjrdPbu5bGl8pjMaUzB16MHvg8WoQmI4rz12f4Jvzy0LfFWqBWqxihaiOrWo1
+	 WastFFOhPDKKsd/pCR0ZuhobaqKLTA9tWV89VxFxvfJRqEsh7qgzN3XrcofyvofiIEcG/
+	 PcDWU5oyH7eRs3ZYfpxQgqro7PKsNqI7ggaJazpHZsJFImY9oAjf9KF+kcNKw+xs/KOuk
+	 OdrXpaLS55xJan4loa8S6DmF3n1CWhX9A2UBCHXysZZgPJ0EctKvOuy/vU/lyWpreDQVK
+	 TbhrQ7ftKuVB7kKeje8p+4T2/lEaDNULLEZ8Bc0tEjvZCRIJTKEZlesMIeYBrtax1Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jH2Tzynz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DLrJwiPH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87767606A33D;
-	Wed, 16 Dec 2026 16:57:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777DA606A326;
+	Wed, 16 Dec 2026 16:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jH2Tzynz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE4691F01562;
-	Wed, 16 Dec 2026 16:57:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DLrJwiPH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CD861F01565;
+	Wed, 16 Dec 2026 16:57:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440243;
-	bh=aT4i2KjiEBNkEo5k5E9OzX1pXcwctPgr4T3CgrcPoWU=;
+	s=korg; t=1797440246;
+	bh=Fd/8Bz10RYVmLVdCAhgkqbqldkVhtHwpWpbuiAhadqw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jH2TzynzPnDWiwo8npfmQBSMfNyOJY8cIxP+bNLxHH8lPAwjuHchsdRuupccmbx4o
-	 PxpK1HrkDEalMp2EILPEEw/SFUdY1KrbHPghnrtZKUcTW0+FdbCb5yDFKO3TSVs84H
-	 gzvAEXuzzf9nQ5H65zdgjKxB/K3sOqVlzPcPtuSA=
+	b=DLrJwiPH5X6H2g6afBaOLcEdRYug4XSO/eLd+nGwsdnYWuRnv4U2s2B71996LDvjU
+	 6Ev5lvsreLfn3lVH7TfJPoQ9YK43ATG8fYsmT4V+75zzW5zgYFWa0B92vjRWVdNsfO
+	 mwqKIQyWM5ZoW+/MT17tTISUGzshZrvyG2tX8ayw=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvarasu Ganesan <selvarasu.g@samsung.com>,
-	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 983/986] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB access
-Date: Wed, 16 Dec 2026 15:54:02 +0100
-Message-ID: <20261216145352.562176262@linuxfoundation.org>
+	"hang.zhengyang1010@gmail.com, stable@vger.kernel.org, tj@kernel.org, jserv@ccns.ncku.edu.tw, chia7712@gmail.com, Cheng-Yang Chou" <cheng-yang.chou@linux.dev>,
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH 6.18 984/986] sched_ext: Dont enable or disable a task being forked on class changes
+Date: Wed, 16 Dec 2026 15:54:03 +0100
+Message-ID: <20261216145352.586355000@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,151 +63,109 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Selvarasu Ganesan <selvarasu.g@samsung.com>
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 
-[ Upstream commit ba6618a1e7c02f384069f7817133ff8cb5c793b8 ]
+commit 8c8dc4ec717f2ec7cb883b691f67c715e7d2b02a upstream.
 
-The probe loop currently iterates using EXYNOS5_DRDPHYS_NUM (2),
-creating both UTMI and PIPE3 PHY instances regardless of the SoC
-capability. Several SoCs (Exynos2200, Exynos7870, Exynos850, Exynos990,
-and ExynosAutoV920) provide phy_cfg arrays containing only a single
-element.
+A new task is visible by PID before scx_post_fork() runs and stays in
+SCX_TASK_INIT until then. If another task moves it to or off the ext
+class with sched_setscheduler() in that window, switching_to_scx()
+enables it or switched_from_scx() disables it, and scx_post_fork() then
+makes its own transition. ops.enable() runs twice, or ops.disable() runs
+for a task that was never enabled, and the state check warns:
 
-On these SoCs, when the loop reaches index 1, the driver reads past the
-end of the rodata array, populating the second PHY instance with garbage
-data. Since the configuration structure contains critical function
-pointers (phy_isol, phy_init, set_refclk), any subsequent access to this
-PHY instance via exynos5_usbdrd_phy_xlate could result in a kernel oops.
+  [    8.241338] sched_ext: Invalid task state transition 0x4000000 -> 0x8000000 for scxfk[266]
 
-Fix this by adding 'n_phy_cfg' to struct exynos5_usbdrd_phy_drvdata to
-store the actual size of the phy_cfg array for each SoC. Update the
-probe loop and the xlate function to bound their access against this
-value instead of the hardcoded EXYNOS5_DRDPHYS_NUM.
+Leave such a task to scx_post_fork() in both callbacks, and make
+scx_post_fork() set READY and check the class under the rq lock that
+the callbacks hold.
 
-Fixes: 59025887fb08 ("phy: Add new Exynos5 USB 3.0 PHY driver")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
-Tested-by: Łukasz Lebiedziński <kernel@lvkasz.us>
-Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
-Reviewed-by: André Draszik <andre.draszik@linaro.org>
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261020063559.3530901-1-selvarasu.g@samsung.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-[ sashal: Omitted the three n_phy_cfg initializers for the missing ExynosAutoV920 PHY configurations. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ chengyang: 6.18 has no sub-scheduler re-homing, and its root enable
+  inits tasks before any can switch to ext; reword the comment for that ]
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/phy/samsung/phy-exynos5-usbdrd.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ kernel/sched/ext.c |   42 ++++++++++++++++++++++++++++++------------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
 
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -424,6 +424,7 @@ struct exynos5_usbdrd_phy_config {
- 
- struct exynos5_usbdrd_phy_drvdata {
- 	const struct exynos5_usbdrd_phy_config *phy_cfg;
-+	int n_phy_cfg;
- 	const struct exynos5_usbdrd_phy_tuning **phy_tunes;
- 	const struct phy_ops *phy_ops;
- 	const char * const *clk_names;
-@@ -1120,7 +1121,7 @@ static struct phy *exynos5_usbdrd_phy_xl
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -3087,21 +3087,23 @@ int scx_fork(struct task_struct *p)
+ void scx_post_fork(struct task_struct *p)
  {
- 	struct exynos5_usbdrd_phy *phy_drd = dev_get_drvdata(dev);
+ 	if (scx_init_task_enabled) {
+-		scx_set_task_state(p, SCX_TASK_READY);
++		struct rq_flags rf;
++		struct rq *rq;
  
--	if (WARN_ON(args->args[0] >= EXYNOS5_DRDPHYS_NUM))
-+	if (WARN_ON(args->args[0] >= phy_drd->drv_data->n_phy_cfg))
- 		return ERR_PTR(-ENODEV);
+ 		/*
+-		 * Enable the task immediately if it's running on sched_ext.
+-		 * Otherwise, it'll be enabled in switching_to_scx() if and
+-		 * when it's ever configured to run with a SCHED_EXT policy.
++		 * Enable @p now if it is on the ext class. Otherwise,
++		 * switching_to_scx() enables it if it ever switches over.
++		 *
++		 * A class switch before this point leaves enabling @p to us.
++		 * Set %READY and test the class under the rq lock it holds, so
++		 * that it can't run between the two and enable @p twice or not
++		 * at all.
+ 		 */
+-		if (p->sched_class == &ext_sched_class) {
+-			struct rq_flags rf;
+-			struct rq *rq;
+-
+-			rq = task_rq_lock(p, &rf);
++		rq = task_rq_lock(p, &rf);
++		scx_set_task_state(p, SCX_TASK_READY);
++		if (p->sched_class == &ext_sched_class)
+ 			scx_enable_task(p);
+-			task_rq_unlock(rq, p, &rf);
+-		}
++		task_rq_unlock(rq, p, &rf);
+ 	}
  
- 	return phy_drd->phys[args->args[0]].phy;
-@@ -1968,6 +1969,7 @@ static const char * const exynos5_regula
+ 	raw_spin_lock_irq(&scx_tasks_lock);
+@@ -3180,7 +3182,14 @@ static void switching_to_scx(struct rq *
+ {
+ 	struct scx_sched *sch = scx_root;
  
- static const struct exynos5_usbdrd_phy_drvdata exynos2200_usb32drd_phy = {
- 	.phy_cfg		= phy_cfg_exynos2200,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos2200),
- 	.phy_ops		= &exynos2200_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS2200_PHY_CTRL_USB20,
- 	.clk_names		= exynos5_clk_names,
-@@ -1981,6 +1983,7 @@ static const struct exynos5_usbdrd_phy_d
+-	scx_enable_task(p);
++	/*
++	 * A task being forked is %INIT until scx_post_fork(), which enables it
++	 * if it is on the ext class by then. Enabling it here as well would
++	 * call ops.enable() twice. Root enable inits all other tasks before any
++	 * task can switch to the ext class, so no other task can be %INIT here.
++	 */
++	if (scx_get_task_state(p) != SCX_TASK_INIT)
++		scx_enable_task(p);
  
- static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.pmu_offset_usbdrd1_phy	= EXYNOS5420_USBDRD1_PHY_CONTROL,
-@@ -1994,6 +1997,7 @@ static const struct exynos5_usbdrd_phy_d
+ 	/*
+ 	 * set_cpus_allowed_scx() is not called while @p is associated with a
+@@ -3193,6 +3202,15 @@ static void switching_to_scx(struct rq *
  
- static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2006,6 +2010,7 @@ static const struct exynos5_usbdrd_phy_d
+ static void switched_from_scx(struct rq *rq, struct task_struct *p)
+ {
++	/*
++	 * %INIT means @p is being forked and hasn't been enabled.
++	 * scx_disable_task() would WARN and call ops.disable() without a
++	 * matching ops.enable(). scx_post_fork() will find @p off the ext class
++	 * and leave it %READY.
++	 */
++	if (scx_get_task_state(p) == SCX_TASK_INIT)
++		return;
++
+ 	scx_disable_task(p);
+ }
  
- static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.pmu_offset_usbdrd1_phy	= EXYNOS5433_USBHOST30_PHY_CONTROL,
-@@ -2019,6 +2024,7 @@ static const struct exynos5_usbdrd_phy_d
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2031,6 +2037,7 @@ static const struct exynos5_usbdrd_phy_d
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos7870,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos7870),
- 	.phy_tunes		= exynos7870_tunes,
- 	.phy_ops		= &exynos7870_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
-@@ -2044,6 +2051,7 @@ static const struct exynos5_usbdrd_phy_d
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
- 	.phy_ops		= &exynos850_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2072,6 +2080,7 @@ static const struct exynos5_usbdrd_phy_t
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos990_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
- 	.phy_ops		= &exynos850_usbdrd_phy_ops,
- 	.phy_tunes		= exynos990_tunes,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS990_PHY_CTRL_USB20,
-@@ -2249,6 +2258,7 @@ static const char * const gs101_regulato
- 
- static const struct exynos5_usbdrd_phy_drvdata gs101_usbd31rd_phy = {
- 	.phy_cfg			= phy_cfg_gs101,
-+	.n_phy_cfg			= ARRAY_SIZE(phy_cfg_gs101),
- 	.phy_tunes			= gs101_tunes,
- 	.phy_ops			= &gs101_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy		= GS101_PHY_CTRL_USB20,
-@@ -2397,7 +2407,7 @@ static int exynos5_usbdrd_phy_probe(stru
- 
- 	dev_vdbg(dev, "Creating usbdrd_phy phy\n");
- 
--	for (i = 0; i < EXYNOS5_DRDPHYS_NUM; i++) {
-+	for (i = 0; i < drv_data->n_phy_cfg; i++) {
- 		struct phy *phy = devm_phy_create(dev, NULL, drv_data->phy_ops);
- 
- 		if (IS_ERR(phy))
 
 
