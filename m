@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436165;
-	b=dtJk8OLA0Ev1yOR5rBTWmJ2GqxAKQvDcmr+xkGcKkQNL08ShIzHVGbyxZ9tmnvssVUER
-	 uT6a0Fp7Ko8kIMXwICpFYFqyQnGgUZrqTswldUyi/jkkYwZrqRNtNNm3Uuhofx+0HX5TO
-	 obze91l5kxLj0fWKGU8jW2iZDLG03PXm5KFDuquFm4/JdoGm6h2x5Yno8XwbNSc0eMj8D
-	 ZFQyV3+N4B0FnkaVJcDkZi2YdmNcIlF27T/CsFX2skMSR8Vj3HlQzImxnCvYkXddi2uYj
-	 uPuo6tcwWYw70fGB13gbvqF0AYwD12FIUHmQFhPCB7y2t+faVzFUODt51i70Id22+Pg==
+	t=1797436168;
+	b=YQ++xwjErkmugeVzD2M9UMnYnjNvgmuwYEuwnE/m3g6eGI/laxRUynpnaHAraFBtyT4u
+	 6HsqyFRstrehVKKTFBJqwl8jhw1ncpdluAA76jLSrwDbugXFRz3U5TmOXm9A4ScrOikUe
+	 Qw/nT2XWYNzzyYeJCyLU9ZbW0ayZq3UeXy0bGRnlrh9XTFmqExQ5gPCjIAHYJtjLN2zIr
+	 /r1j+N2xH9xOjsskpwcRUDf/XN/NnvIOkZqRtPScvYKrR8Y//6qhpurIYDYR3x/x2OEs0
+	 76W/0AfbF+zP4rCIZgkVQ1diTj3pYgwePeGRdZUeAnzNUwBhhap7PfO42j9tvKAvBHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436165;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436168;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=g1+Rd+JKhyKGyLGttJY1jifV2r/T2FsxBl/GvK1b3uE=;
-	b=mNCBRI3ZH2+D4vl3PDLr0NyVL1k/4wjH4ARqYMRvKW30qQk8S2qelHSxuFxqc9J3cSvW
-	 41e0MaL3CleALO9AHc2yyJLZN+OtOPX3awjVxr0E5HXEkpE8E0jLSjfcnv9ekDyDZ69hB
-	 NlmoaJGM1sOCFJ88FqYln/WHyL3p3st371qZ1sr43/istKgEUYI/9PmBbFIAqEl2BgHg6
-	 C7XiuG7qsFYGY4oLbewq6ZH8RBGIuAd44oUMigh1ohwxhpnqUuRYo10m2FLNdD7i6kSZ0
-	 ah46CH45b5vDDyx99KbPVJYR7kBNDY93TVHQfdMn/ZPr1+oG7hR8vX78l2+IltskUDA==
+	bh=HEPca3OEPM5000EDQWtpF9JXeLskoYINksAyOaHlfjU=;
+	b=3jci9plMZolqwRwSML7Ber65lYEN1g9lWj8U16jenhgw3YMdcnsMAjbDJf1Aeq8us4b8
+	 M9qmulnkpZc2p5gLiPU3pX38/e+3iauljehrA5KPN9gF/sxXn4MXvoZwx4q4sC3mp8jOU
+	 OU1LXHqMvW/VW+ZI33gNYZYMN6CnyxUbvyK+JCDGZhCd1ONNTDnYvCn/iO4sZsrW7PA5c
+	 kkK30haD4pzUB5DZ/Fbnwu4pHLCTyMGZg3l4hneSEJLkhUBCxdB6sMiiqlmAiW73TKybd
+	 4OAZYekIz5EJzMg5F0EIw49oRY/6zauTLBDDf93/GsgVuTDMa6KSQKPNTwjQo/XhqcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vRTnSLbu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ou4XhbqL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 436F2606A338;
-	Wed, 16 Dec 2026 15:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5326E606A32D;
+	Wed, 16 Dec 2026 15:49:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vRTnSLbu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909F31F01566;
-	Wed, 16 Dec 2026 15:49:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ou4XhbqL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 638841F01568;
+	Wed, 16 Dec 2026 15:49:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436165;
-	bh=g1+Rd+JKhyKGyLGttJY1jifV2r/T2FsxBl/GvK1b3uE=;
+	s=korg; t=1797436167;
+	bh=HEPca3OEPM5000EDQWtpF9JXeLskoYINksAyOaHlfjU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vRTnSLbu/wVW1ZbDi43Tad8UTVwzFo93wNj6/8n8Koo71ziEj/36a7V/e50h5WxaH
-	 pH5/wV3HHJSgtQa3Ls01jj1r0ja1CNyOPUuzYy45i/R3WnCRBDg0Dh7c2FRMRGGFHV
-	 SbCav4YW7e0dFK7tcAtV0NWbHVJ+xilp5HpLWiPU=
+	b=ou4XhbqL1P+Y2lMFZvZS3hZ/rWoeLRgS6QE1+9Ie+sHirjONcscz86jfK9cQiLZJF
+	 AbrGWnvD04KHcyBFrTHp1l2Moma7w3ZvJNcV4NzdMqlgIQvS3VtZdIApbgKNz7fEg2
+	 4MKYMatLkBRXyHIT8xMRq/z5y4UZYAT5AubzUyZI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 0959/1124] watchdog: imx2_wdt: request the pretimeout IRQ with the clock enabled
-Date: Wed, 16 Dec 2026 15:51:40 +0100
-Message-ID: <20261216145406.840646188@linuxfoundation.org>
+	James Hilliard <james.hilliard1@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH 7.3 0942/1124] nvmem: core: validate DT cell bits before allocating the name
+Date: Wed, 16 Dec 2026 15:51:23 +0100
+Message-ID: <20261216145406.406817302@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,60 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+From: James Hilliard <james.hilliard1@gmail.com>
 
-commit 0161945c64b04b824e84245bae0c1767e3493520 upstream.
+commit 93d898d682dd0e514dde9ed3af95b0cd81fa1574 upstream.
 
-imx2_wdt_probe() requests the pretimeout interrupt before
-clk_prepare_enable() and before watchdog_set_drvdata().  A pretimeout
-interrupt left pending by the bootloader is delivered as soon as
-devm_request_irq() returns, and imx2_wdt_isr() writes IMX2_WDT_WICR
-while the peripheral clock is still gated.  Registering the IRQ before
-the devres clock action also makes teardown disable the clock before
-freeing the IRQ on probe failure or unbind, leaving the handler able
-to run with the clock off.
+An invalid bits property makes nvmem_add_cells_from_dt() return before
+it frees the cell name. Allocate the name after validating the property,
+and fail before invoking the provider fixup if allocation fails.
 
-Move the IRQ request after clk_prepare_enable(), the devres clock
-action and watchdog_set_drvdata().
-
-Fixes: 39487f6688a5 ("watchdog: imx2_wdt: add pretimeout function support")
+Fixes: def3173d4f17 ("nvmem: core: Print error on wrong bits DT property")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Link: https://patch.msgid.link/20261211122440.1167525-1-yuanfuxie@stu.pku.edu.cn
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Link: https://lore.kernel.org/r/sashiko-outbox-219531@kernel.org/
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-3-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/watchdog/imx2_wdt.c |   13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/nvmem/core.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
---- a/drivers/watchdog/imx2_wdt.c
-+++ b/drivers/watchdog/imx2_wdt.c
-@@ -304,12 +304,6 @@ static int __init imx2_wdt_probe(struct
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -808,7 +808,6 @@ int nvmem_add_cells_from_dt(struct nvmem
  
- 	wdev->data = of_device_get_match_data(dev);
+ 		info.offset = be32_to_cpup(addr++);
+ 		info.bytes = be32_to_cpup(addr);
+-		info.name = kasprintf(GFP_KERNEL, "%pOFn", child);
  
--	ret = platform_get_irq(pdev, 0);
--	if (ret > 0)
--		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
--				      dev_name(dev), wdog))
--			wdog->info = &imx2_wdt_pretimeout_info;
--
- 	ret = clk_prepare_enable(wdev->clk);
- 	if (ret)
- 		return ret;
-@@ -341,6 +335,13 @@ static int __init imx2_wdt_probe(struct
- 	wdev->no_ping = !of_device_is_compatible(dev->of_node, "fsl,imx7d-wdt");
- 	platform_set_drvdata(pdev, wdog);
- 	watchdog_set_drvdata(wdog, wdev);
-+
-+	ret = platform_get_irq(pdev, 0);
-+	if (ret > 0)
-+		if (!devm_request_irq(dev, ret, imx2_wdt_isr, 0,
-+				      dev_name(dev), wdog))
-+			wdog->info = &imx2_wdt_pretimeout_info;
-+
- 	watchdog_set_nowayout(wdog, nowayout);
- 	watchdog_set_restart_priority(wdog, 128);
- 	watchdog_init_timeout(wdog, timeout, dev);
+ 		addr = of_get_property(child, "bits", &len);
+ 		if (addr && len == (2 * sizeof(u32))) {
+@@ -822,6 +821,9 @@ int nvmem_add_cells_from_dt(struct nvmem
+ 			}
+ 		}
+ 
++		info.name = kasprintf(GFP_KERNEL, "%pOFn", child);
++		if (!info.name)
++			return -ENOMEM;
+ 		info.np = of_node_get(child);
+ 
+ 		if (nvmem->fixup_dt_cell_info)
 
 
