@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440974;
-	b=bN8XN/h5dvAn7bOp973An2sPk1hVEAcOvK2FI+MyBDcKgTS6Oq+Sd/lhDypE3UaU4sn1
-	 lsxCij4PkuxobJ3vbY+hxoDY3ZmcQtCT0tMb9AbLF/NYxvLY7BzV9lQXXP0/YYL4H2b4S
-	 96iXffqdKiD+1VwS8inV3ODVpYlG9oPzbFt3vmsgjpIgQshCtq6nMXFO92xPyRudCYgb/
-	 ko9t6cm1Jo7G51ocTfGsyZGRc2YfAVfu+x/yvSOQtZoppAV9bf0Nfw/KvanYc5HqI38cW
-	 bzA4GrfkCAOgcYSBtrcs6RYmqLEcl32oV2UGmR9eMtQ8172VxVD0Qugl/jLcFvgW+GA==
+	t=1797440976;
+	b=NPjAJS2jD1bbseFJ3zDL/x+eQidqfxSUNUrnXqG3BIWWCCJtsXGTeQ/revBN5DPgpnB6
+	 J3BiSnxazqVREcmLvX4L9+2BdktCTLSeAI76FN17ES3UBeCKD/eH+3+QGdOdmjh61ff5Y
+	 tEehjP4yq7cqZ3OBl9DhjjFBrjPR1tAFX6X5onTRRFGoxKiijfduiZLwqNqMJRtteolz7
+	 jj8OjHWMtVs4cj46RQTQlhs69QuQYRDu0K12eH4LrVlvvqW1M4Ey/fRBVINWSZcyCUOPH
+	 uUhTu31SNqELEtpsoi1v+NI2iyNglnDmAboO6JOPcqKE5Exdnt8//e7I1nNMlGdyeig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440976;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=o4R3lQ8x/Yq82vV3p+TuyQi4ykaSkjjfT1LoAk0zz2w=;
-	b=rFl2SI3U/7P8B/XI2j3dFL+KHcQwGiDxSxF0qBQkZDa8sDT9icZPYioteif873VtFa/h
-	 UhEZOlIyxwKTyLOoN3iwHnxxUO46aBFe62l12Jn/8LKw4j9j0AlufbAl00mFiOI8Ka2d7
-	 TI+dy72eGV9uSc/Xyl1zuR/8BjuZwrvgeMFtjzL7dKN8MaM0uiLlU0C7k604dYdIx+8or
-	 fUOxNvT6WiadNQsuK5rgZUfog2Zkp2mfOG3bF+dERh/OHDyScM7dxumFfJmnftusGftX9
-	 y4LcXHBC/8UPNabsZVNjbCfblc0qPTYc5owgfSegmJNBZnuzX4mS1VIO4PC1TW9oZPA==
+	bh=lGfwRMgQ6JqG2uhxF+3jZc9GRI+2cgi8ZJOvfHVlevs=;
+	b=TLGSDtnT5E7kw+fBln4H8UCqe4+VKUysQQSGgukmBS6DLvqZL3ZM+8PIRwZQwyb72UIH
+	 T+m0y2RrzNmC15KlXQWLrhy7/nHu2Txor/mGlAW9PqGgV7hXX535pS+56HWQ2L0ESx1Pr
+	 NnqkEQzmpPizM6VE7igHEE0CdmpBecep8tYTDXaKb1+BrPGt9oivHioA+Lu2JFh1Oeub0
+	 Fs4L0W/muY3e06w1OTMqenmd+S3rp4AZd2Kx/PsIDrHRMvi5Wl6S/Wx/GxC3m9Fea3JHB
+	 Ok3MjbSotsDD7s2MQ3qYqFEmXgHyLgBB2J1c61rfiC+oh4BMGU1XSQaRehxcdzmkS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tB5XbM6m;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y06SPeNH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DED606A31D;
-	Wed, 16 Dec 2026 17:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C46CB606A320;
+	Wed, 16 Dec 2026 17:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tB5XbM6m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C671F01562;
-	Wed, 16 Dec 2026 17:09:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y06SPeNH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21ED31F01565;
+	Wed, 16 Dec 2026 17:09:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440973;
-	bh=o4R3lQ8x/Yq82vV3p+TuyQi4ykaSkjjfT1LoAk0zz2w=;
+	s=korg; t=1797440976;
+	bh=lGfwRMgQ6JqG2uhxF+3jZc9GRI+2cgi8ZJOvfHVlevs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tB5XbM6mPTQh9oPTkO6rGazZxd+Zre8ZOnzWff76k4zanXlb20BQgAJd5T/QPdovY
-	 USyk7ICD2UsWu+b1zZ75OOD51Mzi5JFUrXMFjL1lWsrpua2TK16ioWG0REXnjWi+TH
-	 WANmbBNLXRVDHfsUknm8a7s0g/XKjkpFYTMjokkc=
+	b=Y06SPeNH2BozZoC6iYixB4jGxfGnU7sC9kH/AZAZo5wQ0EinL9rMbwxh/fEHWhDGn
+	 AuQzFwmQR6WZU8Ow+Yc2K0IrTvAQFlZ056kouguiTbWo9udGZGdJmapCnn6trHvmhG
+	 lR1hTKg9s7UmRBCsEsCbpsF3p5EOi8BByMaAf+tI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Julian Anastasov <ja@ssi.bg>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	kernel test robot <lkp@intel.com>,
+	Luigi Santivetti <luigi.santivetti@imgtec.com>,
+	Gyeyoung Baek <gye976@gmail.com>,
+	Alessio Belle <alessio.belle@imgtec.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 258/747] ipvs: do not create conns from packets with port 0
-Date: Wed, 16 Dec 2026 15:45:28 +0100
-Message-ID: <20261216145312.829648212@linuxfoundation.org>
+Subject: [PATCH 6.12 259/747] drm/imagination: use appropriate poll function for non-iomem
+Date: Wed, 16 Dec 2026 15:45:29 +0100
+Message-ID: <20261216145312.858434109@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,119 +70,49 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Julian Anastasov <ja@ssi.bg>
+From: Luigi Santivetti <luigi.santivetti@imgtec.com>
 
-[ Upstream commit 7439e0fed91f55e4b48b9e725ad60575cb881d09 ]
+[ Upstream commit b1e4074bfd00bc7dcf760c8eeb9b694895e5296e ]
 
-We should disallow normal connections with cport 0 to be
-created from packets by the scheduler (from clients) or
-by ip_vs_new_conn_out (from real servers) because later
-such traffic can not hit the connection due to the
-NO_CPORT requirement. As result, it can lead to duplicate
-connection for every packet. Do the same for vport 0.
+pvr_power_send_command() checks the contents of some memory on the CPU
+that's written to by the firmware. readl_poll_timeout() expects the address
+to read from to be qualified with __iomem, that is generally used for
+registers or memory that is accessed through a bus and other than regular
+system memory.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Link: https://sashiko.dev/#/patchset/20261104201530.147292-1-ja%40ssi.bg
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261103140308.591690-3-pablo%40netfilter.org
-Link: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925141115.16126-1-axel.mierczuk%401password.com
-Signed-off-by: Julian Anastasov <ja@ssi.bg>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+For PowerVR in particular, __iomem is not accurate as the memory pointed to
+by can strictly be system memory only.
+
+Fix this by lifting one level of abstraction in the macro expansion chain
+and explicitly provide what routine should be used for reading.
+
+Fixes: cc1aeedb98ad ("drm/imagination: Implement firmware infrastructure and META FW support")
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/oe-kbuild-all/202610302136.3nli2ijx-lkp@intel.com/
+Signed-off-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
+Tested-by: Gyeyoung Baek <gye976@gmail.com>
+Reviewed-by: Alessio Belle <alessio.belle@imgtec.com>
+Link: https://patch.msgid.link/20261105-fix-sparse-iomem-warning-v1-1-35c13069f271@imgtec.com
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/netfilter/ipvs/ip_vs_core.c       | 3 ++-
- net/netfilter/ipvs/ip_vs_proto_sctp.c | 7 +++++++
- net/netfilter/ipvs/ip_vs_proto_tcp.c  | 7 +++++++
- net/netfilter/ipvs/ip_vs_proto_udp.c  | 6 ++++++
- 4 files changed, 22 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/imagination/pvr_power.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/netfilter/ipvs/ip_vs_core.c b/net/netfilter/ipvs/ip_vs_core.c
-index cd6a64e13ffb5..fd433689c1fb7 100644
---- a/net/netfilter/ipvs/ip_vs_core.c
-+++ b/net/netfilter/ipvs/ip_vs_core.c
-@@ -1128,6 +1128,7 @@ static inline bool is_new_conn_expected(const struct ip_vs_conn *cp,
-  *    In fwmark-VS actual vaddr and vport are unknown to IPVS
-  * 2) Real Server and Virtual Service were NOT configured without port:
-  *    This is to allow match of different VS to the same RS ip-addr
-+ * 3) Client port is not 0
-  */
- struct ip_vs_conn *ip_vs_new_conn_out(struct ip_vs_service *svc,
- 				      struct ip_vs_dest *dest,
-@@ -1151,7 +1152,7 @@ struct ip_vs_conn *ip_vs_new_conn_out(struct ip_vs_service *svc,
- 	/* check pre-requisites are satisfied */
- 	if (svc->fwmark)
- 		return NULL;
--	if (!vport || !dport)
-+	if (!vport || !dport || !cport)
- 		return NULL;
+diff --git a/drivers/gpu/drm/imagination/pvr_power.c b/drivers/gpu/drm/imagination/pvr_power.c
+index 077d2651798c8..fa30695ef2e14 100644
+--- a/drivers/gpu/drm/imagination/pvr_power.c
++++ b/drivers/gpu/drm/imagination/pvr_power.c
+@@ -53,7 +53,8 @@ pvr_power_send_command(struct pvr_device *pvr_dev, struct rogue_fwif_kccb_cmd *p
+ 		return err;
  
- 	/* for persistent service first create connection template */
-diff --git a/net/netfilter/ipvs/ip_vs_proto_sctp.c b/net/netfilter/ipvs/ip_vs_proto_sctp.c
-index fb8af6b15a399..cb34bcceb4f64 100644
---- a/net/netfilter/ipvs/ip_vs_proto_sctp.c
-+++ b/net/netfilter/ipvs/ip_vs_proto_sctp.c
-@@ -30,6 +30,7 @@ sctp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
- 			sch = skb_header_pointer(skb, iph->len + sizeof(_sctph),
- 						 sizeof(_schunkh), &_schunkh);
- 			if (sch) {
-+				/* Accept packet without scheduling? */
- 				if (sch->type == SCTP_CID_ABORT ||
- 				    !(sysctl_sloppy_sctp(ipvs) ||
- 				      sch->type == SCTP_CID_INIT))
-@@ -56,6 +57,12 @@ sctp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
- 	if (svc) {
- 		int ignored;
+ 	/* Wait for FW to acknowledge. */
+-	return readl_poll_timeout(pvr_dev->fw_dev.power_sync, value, value != 0, 100,
++	return readx_poll_timeout(READ_ONCE,
++				  *pvr_dev->fw_dev.power_sync, value, value != 0, 100,
+ 				  POWER_SYNC_TIMEOUT_US);
+ }
  
-+		/* Do not create connection for port 0 */
-+		if (!ports[0] || !ports[1]) {
-+			*verdict = NF_DROP;
-+			return 0;
-+		}
-+
- 		if (ip_vs_todrop(ipvs)) {
- 			/*
- 			 * It seems that we are very loaded.
-diff --git a/net/netfilter/ipvs/ip_vs_proto_tcp.c b/net/netfilter/ipvs/ip_vs_proto_tcp.c
-index 944efd34290cd..6af4cdd707699 100644
---- a/net/netfilter/ipvs/ip_vs_proto_tcp.c
-+++ b/net/netfilter/ipvs/ip_vs_proto_tcp.c
-@@ -49,6 +49,7 @@ tcp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
- 	if (likely(!ip_vs_iph_icmp(iph))) {
- 		th = skb_header_pointer(skb, iph->len, sizeof(_tcph), &_tcph);
- 		if (th) {
-+			/* Accept packet without scheduling? */
- 			if (th->rst || !(sysctl_sloppy_tcp(ipvs) || th->syn))
- 				return 1;
- 			ports = &th->source;
-@@ -75,6 +76,12 @@ tcp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
- 	if (svc) {
- 		int ignored;
- 
-+		/* Do not create connection for port 0 */
-+		if (!ports[0] || !ports[1]) {
-+			*verdict = NF_DROP;
-+			return 0;
-+		}
-+
- 		if (ip_vs_todrop(ipvs)) {
- 			/*
- 			 * It seems that we are very loaded.
-diff --git a/net/netfilter/ipvs/ip_vs_proto_udp.c b/net/netfilter/ipvs/ip_vs_proto_udp.c
-index 96ac882df15c1..fe3cc17e50923 100644
---- a/net/netfilter/ipvs/ip_vs_proto_udp.c
-+++ b/net/netfilter/ipvs/ip_vs_proto_udp.c
-@@ -63,6 +63,12 @@ udp_conn_schedule(struct netns_ipvs *ipvs, int af, struct sk_buff *skb,
- 	if (svc) {
- 		int ignored;
- 
-+		/* Do not create connection for port 0 */
-+		if (!ports[0] || !ports[1]) {
-+			*verdict = NF_DROP;
-+			return 0;
-+		}
-+
- 		if (ip_vs_todrop(ipvs)) {
- 			/*
- 			 * It seems that we are very loaded.
 -- 
 2.53.0
 
