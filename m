@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444159;
-	b=vaYYwHCo1UdCiNFpcCpMN+Fr3GDDyWC1XlSUaZE61//+TnM1PUVhgTyzWZvgcjlqFkhJ
-	 j383f/8RW57t7KiOZdthedZG1XOjQ6nBy7xlG6t+wI7gAp0yj+dzZ0qLSjJE3HoM4N98j
-	 g+eWblpKsZxPntzdk8UTVmz6jhTELUje2OKKxwTZLNtstmbBCd3KgtxHtpSOTr1X30wJL
-	 a8KxFZqpMnK9SLFxTOMRn3XXWgwAp4vHW9SKhtrs3pq89XF9O5kymULEVBGCMI9P6OiEy
-	 ++Un+DVQYrDcA91aMH1ZQI/oXc5It8HxsXx9lP4ogcmVfo3lb3OuQU5EB3AUa4ey0kw==
+	t=1797444161;
+	b=MEu0lhaQIVS34uj49z5vXvOouHSr73UHJHFVU19ZaKgYfJR9plwv2vcTsVmUi0JQT9Qo
+	 7XfaMIh6ak8MiYq01tnxPOh8Xo03xKPdbnQo8uY9njDNAvD7iQZp/ZVa3tfAsQcblLQf7
+	 druM9y2+W94yiYZaITM4GoJv8iS5XP3lsjljyBifEt7ksqZYioJLlUGflPf89n13XmZ5q
+	 PcOanM9ayu9XN75TFGoVtCtJNUOAwFT+MDOPHTeKjbyjz0O0FOoEhw1EKx4hleokT8We4
+	 A94ZwTPxF+aeu8LYcg1MziyG5LdcBHmFcoc1EzWvYXiwshdHLZTndMjOzfnDYUl6EWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444159;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444161;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9hdbW7G+dHK7ux2Czu0ZfWbo0a6uEStH4y7KjzN9WWg=;
-	b=TV/n2ORN/LShqw1ZZd+F6QYYwNc7Bfw4cXd6cGWNZcgqshAmr7/cZoWSNKGjjK56bCXn
-	 4cYwcZWG6xNphn+t4jRSDBrdk6T4BJdRclWLYtqtrWS4g1i8CIGGO/eDob3LU7Z7OUCSA
-	 6udzS2EBfp8oDSChuaw53t/m4WtQxb0M9kGhWhGB61OK7/XNq8T45fa0A4u9JSdCSJTge
-	 7RQBcb0gJOft8H1HL8WJtHJgrFpmqZzovjNstTTGFpDIQIR6Yl2EowCqSCOyEeXsnSkvY
-	 UcpRJI6gkPGtlFXeHXoJ7bB7mw0j3KuiqxZBd9uDwu+SST7ArrsZLiIzRtaDUyjuHLg==
+	bh=s5O3pzGatRJBlyB1YpamKR+uQ+xV/Iu6o30T5fdQkIE=;
+	b=lLYbtEv+Y6MBp8G05ep9l8VaRoJQktWyWd+xRhIHLqWX9JWm8vFzuskedwz44knFcqb5
+	 NinXk/Eb+8EdGIvBLZtuW4ctVfvSO8lWsVfxBpAS2yioW1bXgmzr5tN3iNtJek8XaSg+b
+	 KDwu+4Z3rx6QDyAGVdjBuz+mI6zcPtpEr90QeEOy/frOpBHgHYw22B4ZG1lbYfpWQwy8A
+	 LgbSUyI6X2c8fmAfCCFY9JWNixAPMlZk0atZJPSh3Tqzi/vGeQgH20vU2x7rc+uiQWgMx
+	 SEIgs3U7FQM/sxAq3fpXjX4+oODnNE+CrZEjyzH1+97wGbLnNMhkI8bB+wTym0I2EOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Horio361;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfDFxrfC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D35606A31D;
-	Wed, 16 Dec 2026 18:02:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A991B606A320;
+	Wed, 16 Dec 2026 18:02:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Horio361
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A9061F01562;
-	Wed, 16 Dec 2026 18:02:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfDFxrfC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A4C51F01562;
+	Wed, 16 Dec 2026 18:02:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444158;
-	bh=9hdbW7G+dHK7ux2Czu0ZfWbo0a6uEStH4y7KjzN9WWg=;
+	s=korg; t=1797444161;
+	bh=s5O3pzGatRJBlyB1YpamKR+uQ+xV/Iu6o30T5fdQkIE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Horio361mZth5SiaJCLhJkgwJbhgNDJ8cf7sucmZoUm35/KXnuz463YIy4sJPBzns
-	 YJviKZ/oqVl0nrb37AXSGiKvhaLDp4ZsGxS00aLFhwuQiitFcn5pD8fqu3fyRujJMC
-	 wF6PkZyDCzHypr0/viaRjLTIEPzBKRBkPGwrUYk4=
+	b=NfDFxrfCS/h4er/fTEO3xM3jXlIrBeR92sNJoO12r9w+CvrEu4R+BwAPavK73J8gS
+	 4qNP0+rLi+NRFGd9hqrRE2oWcnkwuq+Ukjl9B5y0g5dhEMXXzRt0nLLuFid8i7w8dx
+	 Xeznp2/ePLbnp2RNW/8fITi9gDGyV+L5IF1+PY28=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Hyunwoo Kim <imv4bel@gmail.com>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Anna Schumaker <anna.schumaker@hammerspace.com>,
+	Jeff Layton <jlayton@kernel.org>,
+	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 014/540] mptcp: fix use-after-free of the subflow context on the delegated list
-Date: Wed, 16 Dec 2026 15:44:31 +0100
-Message-ID: <20261216145246.609309155@linuxfoundation.org>
+Subject: [PATCH 6.1 015/540] fs: reintroduce SB_I_MULTIROOT
+Date: Wed, 16 Dec 2026 15:44:32 +0100
+Message-ID: <20261216145246.637785499@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,372 +69,137 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Hyunwoo Kim <imv4bel@gmail.com>
+From: Christian Brauner <brauner@kernel.org>
 
-[ Upstream commit 308bf0d44e1d9e3d28c668f30f81f985c30612ee ]
+[ Upstream commit a9f0be2c5cb901d6a3df1aa59f8fa21bd327c1c5 ]
 
-mptcp_subflow_delegate() links the subflow context into a per-CPU napi
-list and takes a reference on the subflow socket. The context is a
-separate allocation, reached through icsk_ulp_data, and the list holds
-no reference to it.
+On NFSv2 and NFSv3 ".." can walk out of a mount and out of a chroot as
+well (again).
 
-inet_csk_destroy_sock() runs sk_prot->destroy() regardless of the
-outstanding references. That path ends in tcp_cleanup_ulp(), which calls
-subflow_ulp_release(). subflow_ulp_release() frees the context with
-kfree_rcu() but does not remove it from the list. Once the grace period
-elapses and the context is actually freed, the next mptcp_napi_poll()
-dequeues that entry and mptcp_subflow_delegated_next() writes to the
-freed context with list_del_init(). That is the use-after-free.
+path_connected() makes ".." fail with ENOENT when the parent isn't
+reachable from the root of the mount anymore. It was added in
+commit 397d425dc26d ("vfs: Test for and handle paths that are
+unreachable from their mnt_root") for directories that get renamed out
+from under a bind mount. To avoid calling is_subdir() for every ".." it
+takes a shortcut. If the root of the mount is the root of the superblock
+every dentry is assumed to be reachable and the check is skipped.
 
-The decoded KASAN trace is:
+That doesn't hold for nfs. By default the client shares a single
+superblock between mounts of the same server filesystem, i.e. mounts
+that report the same filesystem identifier and use the same mount
+options. Those mounts can be of disjoint subtrees, e.g. two
+subdirectories of one export. NFSv2 and NFSv3 provide no way to find
+the common root of these trees so s_root is simply the root of whatever
+subtree got mounted first. For that mount mnt_root == s_root and
+path_connected() never calls is_subdir().
 
- ==================================================================
- BUG: KASAN: slab-use-after-free in __list_del_entry_valid_or_report (lib/list_debug.c:49)
- Read of size 8 at addr ffff88800cc13cc8 by task poc/88
+This was fixed in commit 95dd77580ccd ("fs: Teach path_connected to
+handle nfs filesystems with multiple roots."). That added SB_I_MULTIROOT
+which nfs raised on every superblock it might share, and
+path_connected() stopped taking the shortcut for such superblocks.
 
- CPU: 3 UID: 65534 PID: 88 Comm: poc Not tainted 7.2.0-rc7 #1 PREEMPT(lazy)
- Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
- Call Trace:
-  <IRQ>
-  dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-  print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
-  ? __pfx__raw_spin_lock_irqsave (include/asm-generic/qrwlock.h:122 (discriminator 4))
-  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  kasan_report (mm/kasan/report.c:595)
-  ? __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  __list_del_entry_valid_or_report (lib/list_debug.c:49)
-  mptcp_napi_poll (include/linux/list.h:132 include/linux/list.h:246 include/linux/list.h:318 net/mptcp/protocol.h:787 net/mptcp/protocol.c:4620)
-  ? call_timer_fn (kernel/time/timer.c:1748)
-  __napi_poll (net/core/dev.c:7735)
-  ? __pfx_delayed_work_timer_fn (include/linux/list.h:404 (discriminator 2))
-  net_rx_action (net/core/dev.c:7798 net/core/dev.c:7955)
-  ? __pfx_net_rx_action (include/net/gro.h:525)
-  ? _raw_spin_lock_irq (include/linux/instrumented.h:55 include/linux/atomic/atomic-instrumented.h:1301 include/asm-generic/qspinlock.h:111 include/linux/spinlock.h:187 include/linux/spinlock_api_smp.h:143 kernel/locking/spinlock.c:174)
-  ? __pfx__raw_spin_lock_irq (kernel/locking/spinlock.c:183)
-  ? try_to_wake_up (include/linux/spinlock.h:571 kernel/sched/core.c:4292)
-  handle_softirqs (kernel/softirq.c:622)
-  ? __pfx_handle_softirqs (include/linux/wait_bit.h:77)
-  ? __hrtimer_rearm_deferred (kernel/time/hrtimer.c:707 kernel/time/hrtimer.c:2141 kernel/time/hrtimer.c:2161)
-  do_softirq (kernel/softirq.c:523 (discriminator 20) kernel/softirq.c:510 (discriminator 20))
-  </IRQ>
-  <TASK>
-  __local_bh_enable_ip (kernel/softirq.c:450)
-  inet_stream_connect (net/ipv4/af_inet.c:756)
-  __sys_connect (net/socket.c:2154)
-  ? __pfx___sys_connect (net/socket.c:2136)
-  ? __sys_setsockopt (include/linux/file.h:63 include/linux/file.h:83 net/socket.c:2385)
-  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
-  ? fpregs_assert_state_consistent (include/linux/instrumented.h:82 include/asm-generic/bitops/instrumented-non-atomic.h:141 include/linux/thread_info.h:133 arch/x86/kernel/fpu/core.c:912)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
- RIP: 0033:0x4216eb
- Code: 48 89 e5 48 83 ec 10 89 55 f8 48 89 75 f0 89 7d fc e8 b9 ec 02 00 8b 55 f8 48 8b 75 f0 41 89 c0 8b 7d fc b8 2a 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 2d 44 89 c7 89 45 fc e8 12 ed 02 00 8b 45 fc
-All code
-========
-   0:	48 89 e5             	mov    %rsp,%rbp
-   3:	48 83 ec 10          	sub    $0x10,%rsp
-   7:	89 55 f8             	mov    %edx,-0x8(%rbp)
-   a:	48 89 75 f0          	mov    %rsi,-0x10(%rbp)
-   e:	89 7d fc             	mov    %edi,-0x4(%rbp)
-  11:	e8 b9 ec 02 00       	call   0x2eccf
-  16:	8b 55 f8             	mov    -0x8(%rbp),%edx
-  19:	48 8b 75 f0          	mov    -0x10(%rbp),%rsi
-  1d:	41 89 c0             	mov    %eax,%r8d
-  20:	8b 7d fc             	mov    -0x4(%rbp),%edi
-  23:	b8 2a 00 00 00       	mov    $0x2a,%eax
-  28:	0f 05                	syscall
-  2a:*	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax		<-- trapping instruction
-  30:	77 2d                	ja     0x5f
-  32:	44 89 c7             	mov    %r8d,%edi
-  35:	89 45 fc             	mov    %eax,-0x4(%rbp)
-  38:	e8 12 ed 02 00       	call   0x2ed4f
-  3d:	8b 45 fc             	mov    -0x4(%rbp),%eax
+When nfs was converted to the new mount api in commit f2aedb713c28
+("NFS: Add fs_context support.") nfs_fs_mount_common() was rewritten
+into nfs_get_tree_common() and the two lines raising SB_I_MULTIROOT got
+lost on the way. The changelog doesn't mention it. Nothing else raised
+the flag so from v5.6 onwards path_connected() took the shortcut for nfs
+again.
 
-Code starting with the faulting instruction
-===========================================
-   0:	48 3d 00 f0 ff ff    	cmp    $0xfffffffffffff000,%rax
-   6:	77 2d                	ja     0x35
-   8:	44 89 c7             	mov    %r8d,%edi
-   b:	89 45 fc             	mov    %eax,-0x4(%rbp)
-   e:	e8 12 ed 02 00       	call   0x2ed25
-  13:	8b 45 fc             	mov    -0x4(%rbp),%eax
- RSP: 002b:00007fbe0147b1d0 EFLAGS: 00000293 ORIG_RAX: 000000000000002a
- RAX: ffffffffffffffda RBX: 000000000000000a RCX: 00000000004216eb
- RDX: 0000000000000010 RSI: 00007fbe0147b200 RDI: 000000000000000a
- RBP: 00007fbe0147b1e0 R08: 0000000000000000 R09: 0000000000000000
- R10: 00007fbe0147b1f8 R11: 0000000000000293 R12: 00007fbe0147b1f8
- R13: 00007fbe0157b678 R14: 00007fbe0147b1f4 R15: 00007fffd4bc16c0
-  </TASK>
+Then commit 402dd2cf46b1 ("fs: remove the unused SB_I_MULTIROOT flag")
+noticed that the flag was dead, named the fs_context conversion as the
+commit that removed its last user, and removed the flag together with
+the check in path_connected().
 
- Allocated by task 90:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_save_track (mm/kasan/common.c:78)
-  __kasan_kmalloc (mm/kasan/common.c:398 mm/kasan/common.c:415)
-  __kmalloc_cache_noprof (include/linux/kasan.h:263 mm/slub.c:5489)
-  subflow_create_ctx (include/linux/slab.h:988 include/linux/slab.h:1309 net/mptcp/subflow.c:1845)
-  subflow_ulp_init (net/mptcp/subflow.c:1977)
-  tcp_set_ulp (net/ipv4/tcp_ulp.c:146 net/ipv4/tcp_ulp.c:167)
-  mptcp_subflow_create_socket (net/mptcp/subflow.c:1806)
-  __mptcp_nmpc_sk.part.0 (net/mptcp/protocol.c:111 net/mptcp/protocol.c:143)
-  mptcp_connect (net/mptcp/protocol.c:139 net/mptcp/protocol.c:4009)
-  __inet_stream_connect (net/ipv4/af_inet.c:684)
-  inet_stream_connect (net/ipv4/af_inet.c:755)
-  __sys_connect (net/socket.c:2154)
-  __x64_sys_connect (net/socket.c:2160 net/socket.c:2157 net/socket.c:2157)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+But the flag was only unused because the conversion had dropped it by
+accident. Et voila, we're back in 2018. Mount two disjoint
+subdirectories of the same export with vers=3 and without nosharecache:
 
- Freed by task 22:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_save_track (mm/kasan/common.c:78)
-  kasan_save_free_info (mm/kasan/generic.c:584)
-  __kasan_slab_free (mm/kasan/common.c:253 mm/kasan/common.c:285)
-  kvfree_rcu_cb (include/linux/kasan.h:235 mm/slub.c:2677 mm/slub.c:6377 mm/slub.c:6662)
-  rcu_core (kernel/rcu/tree.c:2645 kernel/rcu/tree.c:2897)
-  handle_softirqs (kernel/softirq.c:622)
-  run_ksoftirqd (kernel/softirq.c:1076 kernel/softirq.c:1068)
-  smpboot_thread_fn (kernel/smpboot.c:160)
-  kthread (kernel/kthread.c:436)
-  ret_from_fork (arch/x86/kernel/process.c:158)
-  ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+    mount -t nfs -o vers=3 srv:/export/a /mnt/a
+    mount -t nfs -o vers=3 srv:/export/b/sub /mnt/b
 
- Last potentially related work creation:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_record_aux_stack (mm/kasan/generic.c:556)
-  __call_rcu_common.constprop.0 (kernel/rcu/tree.c:3159)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
-  __tcp_close (net/ipv4/tcp.c:3299)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
-  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
-  mptcp_destroy (net/mptcp/protocol.c:3651)
-  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
-  __mptcp_close (net/mptcp/protocol.c:3386)
-  mptcp_close (net/mptcp/protocol.c:3401)
-  inet_release (net/ipv4/af_inet.c:442)
-  __sock_release (net/socket.c:710)
-  sock_close (net/socket.c:1501 (discriminator 1))
-  __fput (fs/file_table.c:512)
-  fput_close_sync (fs/file_table.c:617)
-  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+Both mounts share a superblock and s_root is the root of /mnt/a. A
+process sits in /mnt/a/D1/D. Someone with write access to both trees
+renames D into b/sub, either on the server, through another client or
+through a mount of a common parent on the same client. For a rename on
+the server it's enough that anyone looks up /mnt/b/D afterwards.
+nfs_lookup() finds the cached directory inode and d_splice_alias()
+moves the existing dentry under the root of /mnt/b.
 
- Second to last potentially related work creation:
-  kasan_save_stack (mm/kasan/common.c:57)
-  kasan_record_aux_stack (mm/kasan/generic.c:556)
-  kvfree_call_rcu (mm/slab_common.c:1288)
-  tcp_cleanup_ulp (net/ipv4/tcp_ulp.c:124)
-  tcp_v4_destroy_sock (net/ipv4/tcp_ipv4.c:2437)
-  inet_csk_destroy_sock (net/ipv4/inet_connection_sock.c:1282)
-  __tcp_close (net/ipv4/tcp.c:3299)
-  __mptcp_close_ssk (net/mptcp/protocol.c:2648)
-  mptcp_destroy_common (net/mptcp/protocol.c:3442 (discriminator 1))
-  mptcp_destroy (net/mptcp/protocol.c:3651)
-  __mptcp_destroy_sock (net/mptcp/protocol.c:3284)
-  __mptcp_close (net/mptcp/protocol.c:3386)
-  mptcp_close (net/mptcp/protocol.c:3401)
-  inet_release (net/ipv4/af_inet.c:442)
-  __sock_release (net/socket.c:710)
-  sock_close (net/socket.c:1501 (discriminator 1))
-  __fput (fs/file_table.c:512)
-  fput_close_sync (fs/file_table.c:617)
-  __x64_sys_close (fs/open.c:1511 fs/open.c:1496 fs/open.c:1496)
-  do_syscall_64 (arch/x86/entry/syscall_64.c:63 arch/x86/entry/syscall_64.c:94)
-  entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
+Now ".." from the old working directory lands in /mnt/b which isn't
+reachable from /mnt/a at all. That works from inside a chroot to /mnt/a
+as well. And if the root of the export is mounted too and someone walks
+down to b/sub through it then the root of /mnt/b gets spliced in below
+it and ".." climbs all the way up to the root of the exported
+filesystem.
 
- The buggy address belongs to the object at ffff88800cc13c00
-  which belongs to the cache kmalloc-512 of size 512
- The buggy address is located 200 bytes inside of
-  freed 512-byte region [ffff88800cc13c00, ffff88800cc13e00)
+This reproduces on v7.4-rc3 with a single ext4 filesystem exported by
+knfsd and both subdirectories mounted over loopback. With this patch
+applied ".." fails with ENOENT instead.
 
- The buggy address belongs to the physical page:
- page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0xcc10
- head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
- flags: 0x100000000000040(head|node=0|zone=1)
- page_type: f5(slab)
- raw: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
- raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
- head: 0100000000000040 ffff888007042c80 dead000000000100 dead000000000122
- head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
- head: 0100000000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
- head: 0000000000000000 0000000000000000 00000000ffffffff 0000000000000000
- page dumped because: kasan: bad access detected
+Only mounts whose root is s_root are affected, i.e. the subtree that got
+mounted first and bind mounts of its root. Mounts with nosharecache get
+their own superblock.
 
- Memory state around the buggy address:
-  ffff88800cc13b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-  ffff88800cc13c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- >ffff88800cc13c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                               ^
-  ffff88800cc13d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-  ffff88800cc13d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
- ==================================================================
+Reintroduce SB_I_MULTIROOT and raise it again in nfs_get_tree_common()
+where nfs_fs_mount_common() used to raise it. Like before nfs raises it
+on every superblock it may share, independent of the protocol version.
+That means ".." on such superblocks always goes through is_subdir()
+again.
 
-The freeing path cannot dequeue the entry itself: the list is per-CPU
-and only the CPU that queued the subflow may touch it, as
-tcp_release_cb_override() already notes.
-
-Delay the free instead. Add MPTCP_DELEGATE_DEAD.
-mptcp_subflow_free_ctx() sets it and frees the context only if the
-subflow is not scheduled, while mptcp_napi_poll() frees it if the dead
-bit is set when it clears the scheduled bit. Either
-mptcp_subflow_free_ctx() gets there first, sees the scheduled bit and
-leaves the free to mptcp_napi_poll(), or mptcp_napi_poll() gets there
-first, does not see the dead bit and mptcp_subflow_free_ctx() does the
-free.
-
-Also skip mptcp_subflow_process_delegated() once the dead bit is set.
-subflow_ulp_release() has already dropped the msk reference by then, so
-the pending actions must not run.
-
-Finally, move delegated_status out of struct_group(reset).
-mptcp_subflow_ctx_reset() clears that group on disconnect, and clearing
-the scheduled bit while the entry is still queued would let
-mptcp_subflow_free_ctx() free a context the napi list still points to.
-delegated_node is already outside the group.
-
-Fixes: b19bc2945b40 ("mptcp: implement delegated actions")
+Fixes: f2aedb713c28 ("NFS: Add fs_context support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hyunwoo Kim <imv4bel@gmail.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-4-278042217e8d@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Inlined the upstream helper's atomic check in the three existing teardown paths. ]
+Link: https://patch.msgid.link/20261118-work-nfs-multiroot-v1-1-66e4458b7d32@kernel.org
+Acked-by: Anna Schumaker <anna.schumaker@hammerspace.com>
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
+Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+[ sashal: Moved the SB_I_MULTIROOT definition from the superblock types header to the general filesystem header. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/protocol.c | 17 ++++++++++++++---
- net/mptcp/protocol.h |  8 ++++++--
- net/mptcp/subflow.c  | 13 ++++++++++---
- 3 files changed, 30 insertions(+), 8 deletions(-)
+ fs/namei.c         | 4 ++--
+ fs/nfs/super.c     | 2 ++
+ include/linux/fs.h | 1 +
+ 3 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 0696bce2744ad..9d315b2c2c62e 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2539,8 +2539,12 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 	 * reference owned by msk;
- 	 */
- 	if (!inet_csk(ssk)->icsk_ulp_ops) {
-+		long old;
-+
- 		WARN_ON_ONCE(!sock_flag(ssk, SOCK_DEAD));
--		kfree_rcu(subflow, rcu);
-+		old = set_mask_bits(&subflow->delegated_status, 0, BIT(MPTCP_DELEGATE_DEAD));
-+		if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
-+			kfree_rcu(subflow, rcu);
- 	} else {
- 		/* otherwise tcp will dispose of the ssk and subflow ctx */
- 		__tcp_close(ssk, 0);
-@@ -4229,10 +4233,13 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
- 	delegated = container_of(napi, struct mptcp_delegated_action, napi);
- 	while ((subflow = mptcp_subflow_delegated_next(delegated)) != NULL) {
- 		struct sock *ssk = mptcp_subflow_tcp_sock(subflow);
-+		long status;
- 
- 		bh_lock_sock_nested(ssk);
- 		if (!sock_owned_by_user(ssk)) {
--			mptcp_subflow_process_delegated(ssk, xchg(&subflow->delegated_status, 0));
-+			status = xchg(&subflow->delegated_status, 0);
-+			if (!(status & BIT(MPTCP_DELEGATE_DEAD)))
-+				mptcp_subflow_process_delegated(ssk, status);
- 		} else {
- 			/* tcp_release_cb_override already processed
- 			 * the action or will do at next release_sock().
-@@ -4240,11 +4247,15 @@ static int mptcp_napi_poll(struct napi_struct *napi, int budget)
- 			 * CPU that scheduled it.
- 			 */
- 			smp_wmb();
--			clear_bit(MPTCP_DELEGATE_SCHEDULED, &subflow->delegated_status);
-+			status = set_mask_bits(&subflow->delegated_status,
-+					       BIT(MPTCP_DELEGATE_SCHEDULED), 0);
- 		}
- 		bh_unlock_sock(ssk);
- 		sock_put(ssk);
- 
-+		if (status & BIT(MPTCP_DELEGATE_DEAD))
-+			kfree_rcu(subflow, rcu);
-+
- 		if (++work_done == budget)
- 			return budget;
- 	}
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index d8ff16f337523..4e7590e0aa307 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -448,8 +448,10 @@ DECLARE_PER_CPU(struct mptcp_delegated_action, mptcp_delegated_actions);
- #define MPTCP_DELEGATE_SCHEDULED	0
- #define MPTCP_DELEGATE_SEND		1
- #define MPTCP_DELEGATE_ACK		2
-+#define MPTCP_DELEGATE_DEAD		4
- 
--#define MPTCP_DELEGATE_ACTIONS_MASK	(~BIT(MPTCP_DELEGATE_SCHEDULED))
-+#define MPTCP_DELEGATE_ACTIONS_MASK	(~(BIT(MPTCP_DELEGATE_SCHEDULED) | \
-+					   BIT(MPTCP_DELEGATE_DEAD)))
- /* MPTCP subflow context */
- struct mptcp_subflow_context {
- 	struct	list_head node;/* conn_list of subflows */
-@@ -511,11 +513,11 @@ struct mptcp_subflow_context {
- 	u8	reset_reason:4;
- 	u8	stale_count;
- 
--	long	delegated_status;
- 	unsigned long	fail_tout;
- 
- 	);
- 
-+	long	delegated_status;
- 	struct	list_head delegated_node;   /* link into delegated_action, protected by local BH */
- 
- 	u32	setsockopt_seq;
-@@ -551,6 +553,8 @@ mptcp_subflow_ctx_reset(struct mptcp_subflow_context *subflow)
- 	memset(&subflow->reset, 0, sizeof(subflow->reset));
- 	subflow->request_mptcp = 1;
- 	WRITE_ONCE(subflow->local_id, -1);
-+	set_mask_bits(&subflow->delegated_status,
-+		      MPTCP_DELEGATE_ACTIONS_MASK, 0);
- }
- 
- static inline u64
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index e6fdb4148dda2..28f7ecef16fe8 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -714,6 +714,7 @@ static void subflow_ulp_fallback(struct sock *sk,
- void mptcp_subflow_drop_ctx(struct sock *ssk)
+diff --git a/fs/namei.c b/fs/namei.c
+index d3ce9e1351b51..277b5b9781b2b 100644
+--- a/fs/namei.c
++++ b/fs/namei.c
+@@ -651,8 +651,8 @@ static bool path_connected(struct vfsmount *mnt, struct dentry *dentry)
  {
- 	struct mptcp_subflow_context *ctx = mptcp_subflow_ctx(ssk);
-+	long old;
+ 	struct super_block *sb = mnt->mnt_sb;
  
- 	if (!ctx)
- 		return;
-@@ -725,7 +726,9 @@ void mptcp_subflow_drop_ctx(struct sock *ssk)
- 			sock_put(ctx->conn);
+-	/* Bind mounts can have disconnected paths */
+-	if (mnt->mnt_root == sb->s_root)
++	/* Bind mounts and multi-root filesystems can have disconnected paths */
++	if (!(sb->s_iflags & SB_I_MULTIROOT) && (mnt->mnt_root == sb->s_root))
+ 		return true;
+ 
+ 	return is_subdir(dentry, mnt->mnt_root);
+diff --git a/fs/nfs/super.c b/fs/nfs/super.c
+index 9a81f34362930..d1a8cb82a8b2a 100644
+--- a/fs/nfs/super.c
++++ b/fs/nfs/super.c
+@@ -1309,6 +1309,8 @@ int nfs_get_tree_common(struct fs_context *fc)
+ 		error = nfs_get_cache_cookie(s, ctx);
+ 		if (error < 0)
+ 			goto error_splat_super;
++		if (!(server->flags & NFS_MOUNT_UNSHARED))
++			s->s_iflags |= SB_I_MULTIROOT;
  	}
  
--	kfree_rcu(ctx, rcu);
-+	old = set_mask_bits(&ctx->delegated_status, 0, BIT(MPTCP_DELEGATE_DEAD));
-+	if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
-+		kfree_rcu(ctx, rcu);
- }
+ 	error = nfs_get_root(s, fc);
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 7e8d570ed839b..02b4dfa201122 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1459,6 +1459,7 @@ extern int send_sigurg(struct fown_struct *fown);
+ #define SB_I_PERSB_BDI	0x00000200	/* has a per-sb bdi */
+ #define SB_I_TS_EXPIRY_WARNED 0x00000400 /* warned about timestamp range expiry */
+ #define SB_I_RETIRED	0x00000800	/* superblock shouldn't be reused */
++#define SB_I_MULTIROOT	0x00010000	/* Multiple roots to the dentry tree */
  
- void mptcp_subflow_fully_established(struct mptcp_subflow_context *subflow,
-@@ -1921,8 +1924,12 @@ static void subflow_ulp_release(struct sock *ssk)
- 	}
- 
- 	mptcp_subflow_ops_undo_override(ssk);
--	if (release)
--		kfree_rcu(ctx, rcu);
-+	if (release) {
-+		long old = set_mask_bits(&ctx->delegated_status, 0, BIT(MPTCP_DELEGATE_DEAD));
-+
-+		if (!(old & BIT(MPTCP_DELEGATE_SCHEDULED)))
-+			kfree_rcu(ctx, rcu);
-+	}
- }
- 
- static void subflow_ulp_clone(const struct request_sock *req,
+ /* Possible states of 'frozen' field */
+ enum {
 -- 
 2.53.0
 
