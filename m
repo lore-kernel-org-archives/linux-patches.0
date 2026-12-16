@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440965;
-	b=dSCwWnZNqKyfMtHcv0U/S7OHg3KoddwNy/3npMv7vlS7TQXVtdeey1H16xxucQsS3RYF
-	 VJ48kuQWf87v9wV0W03qOVfy3cHSu1WdZ+vIb05DypLtyuZ9bvbD2uQDyvItPZnVwklin
-	 kO3n2CVgixnjEVPqnNv3AgPv5Ww+FduZl2PYkJCgDOW1pUcAhSGoSA/tpdaGgMvusUcIb
-	 bpqqd5XWpaGIJXqaTgNx4nepRUKQNseF7EpsZ8eUnwOmQ+zQ4oLu5n+ZT9C4dm7jFN3Kn
-	 i1vg/xljg4/pBCJmwwo04sOXPmOCjJkse+3CLHt/B4jAwaAXK9QFIRMbzyAPit+OCsg==
+	t=1797440968;
+	b=crYZU1ruWnt/biZEqxmbzdAG46WdFUvhFamGvHl1J/LoOdmsTMwsbl+Qj6JpVOdChbPa
+	 AfwmsSRJ2GuL0eMy6AKhZFoZJvVHtpCVqE3CdoGR/NdWYphoo/kuQMQbE5nGZiv+SxkGg
+	 f3AGYNns89AybLIgkoXNytEZMC6uhH/BVhp5LUeaqusWlhcFzgr2X6vFgCEAAs35biHjJ
+	 iWHkr7cYGaVST0hUHhcIIfvzCileIXDigV2XLZC0sWqpltblCxNI/wgWBYsequ8348Slv
+	 H+VsP80nGK5wAia1IEcVUpdkCZ3HBRRXfpjBpXOn0JghGLRFug/kEcMTBJ/SHrIwIFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440968;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=c4FTmqOVZ1Z0Jx4ynLLw5axiMzIbvjRjRv130eVmN9w=;
-	b=hCkOz327Nwv+Aoyyw4qoCMaSf8lXzrHGX9D4RwBm0drRG6BdgF39L66n4ybh1FSsZh/H
-	 N4NCovwkiSF6bAQtUMdcXPXNSiC0C2MQjDQvA7JGWZttmpaN4Jk62/e7bHj6Jgk60UIVL
-	 +EKZVr8xsddx/NBsdXJkRNKEujCwVpJ06BUPN9+8HrXRoe3mN6XcQzGsMbAIENELORuco
-	 9lPn2+PENy/YY2s0geNyJ7H+ItY8sTiu1wYnKAZvzB1UB1kVQYy215/npNqflbUCfGHc9
-	 PeKk26acHv6m1GiYXeZ8SViTOTQg3Z1hQ/soabE+Ud9gb3HJPMszM8p+zgBqupCm30g==
+	bh=r/CZr5+MJr2IBT69l4Oepvu71FWXFB10PoSg5jYids8=;
+	b=aKM7lPE+PPNLaMUvlmbevHOxIEq7en10xrRjytCclYp9Thb+Aha07L1Foqn1yogytq3I
+	 tX7fDi4nu69wS9pnh0mJlwOYi4je9ChImDL99xmHYm8jBvrLHBP1K1ub3fEU8vkcCspWy
+	 T4iYrRU4mTWywCFfgUz9hh2O8WBW6/JTxePD7qRiLQl+0TR/IWkW9R7bfqJ8NREcJqN4W
+	 bAIhqeSWy0vvnQ9jwu0bNcjxL6DtvQGPaa4MsR1VmkSnRHnZ860lpHjb5x/p4c1Smt9/I
+	 tahc/KkUaP9MUNKC64IYpKZgpvvh+DEpr9pfR6A3e2G7rFcHgkPP1z9O6wnhxMOljkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="kDyCtSm/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4cUel8w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AA5606A322;
-	Wed, 16 Dec 2026 17:09:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 792E6606A320;
+	Wed, 16 Dec 2026 17:09:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kDyCtSm/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 088671F00936;
-	Wed, 16 Dec 2026 17:09:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j4cUel8w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7B391F01562;
+	Wed, 16 Dec 2026 17:09:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440965;
-	bh=c4FTmqOVZ1Z0Jx4ynLLw5axiMzIbvjRjRv130eVmN9w=;
+	s=korg; t=1797440968;
+	bh=r/CZr5+MJr2IBT69l4Oepvu71FWXFB10PoSg5jYids8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kDyCtSm/Sl5Ec5hgFRq/xE0NsuqeH8/KJRcK/M5l0oq2KkveW8pOJq7CRZUEu6Ykk
-	 o5OfVG7YSe//oN3ngndO4b7pvoiQIeMUJ2DkS0ItAhb8Jpz+Ip2ixIjYvkFA91VQks
-	 xL+5MD4jLudQOMG1v/knrJ0enaNLCamFpkGxWx+0=
+	b=j4cUel8wTy6UoJOJI405VQRmwsSkMYHipYvMQVteTDtZY0RfRSEOV1YpIFXbut/lS
+	 NfdkINGku79GcjMr6k1ZYeDkhCpLsmpkXJbVXhb+CQaV/15OMQBxtBr1Iqi7pUqfG6
+	 +LYAE3uFM5rGLREMpowYBg/gcFUrdNKm9iYbi/0A=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sergei Nizovtsev <snizovtsev@cloudlinux.com>,
+	zeroday zhao <zerodayzhao@tencent.com>,
+	Henry Martin <bsdhenrymartin@gmail.com>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 255/747] bpf, lsm: Mark backing_file_alloc/free LSM hooks as untrusted
-Date: Wed, 16 Dec 2026 15:45:25 +0100
-Message-ID: <20261216145312.749495013@linuxfoundation.org>
+Subject: [PATCH 6.12 256/747] bpf: Fix verifier model mismatch on __sk_buff.remote_port narrow read
+Date: Wed, 16 Dec 2026 15:45:26 +0100
+Message-ID: <20261216145312.776655615@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,53 +69,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
+From: Henry Martin <bsdhenrymartin@gmail.com>
 
-[ Upstream commit ab86b62012b9e046b9b7d7f4b637e31eab273549 ]
+[ Upstream commit 4722bac72de6f220e3e89fad04588ce606d49e6e ]
 
-The backing_file_alloc and backing_file_free LSM hooks get the backing
-file as "struct file *backing_file", but its f_path is not populated
-while they run:
+On little endian, the ctx access conversion for __sk_buff.remote_port
+loads the 16-bit skc_dport and shifts it left by 16, producing a
+4-byte value of up to 0xffff0000.  It reports its width through
+bpf_target_off() as 2, the member size.
 
- - security_backing_file_alloc() is called from init_backing_file() in
-   alloc_empty_backing_file(), before vfs_open() sets f_path, so
-   backing_file->f_path.dentry is NULL;
- - security_backing_file_free() can run for a backing file whose open
-   failed and whose f_path was already cleared.
+A 2-byte read is a narrower load of this 4-byte ctx field, but the
+fixup pass only masks the result when the access size is smaller
+than the reported width, so the masking is skipped.  The verifier
+models the register as [0, 0xffff] while the runtime value is
+[0, 0xffff0000].  Arithmetic the verifier folds to a constant can
+therefore take any 16-bit port value at runtime, enabling
+out-of-bounds reads and writes relative to map values.
 
-Neither hook is listed in untrusted_lsm_hooks, so bpf_lsm_is_trusted()
-lets BPF LSM programs use the argument as a trusted pointer.  A program
-attached to lsm/backing_file_alloc can pass &backing_file->f_path to the
-trusted-args kfunc bpf_path_d_path(), and d_path() dereferences the NULL
-dentry on the first open of a file on overlayfs.
+Report the real produced width (4) so the fixup pass applies the
+usual RSH/AND masking to narrow reads.  Full 4-byte reads are
+unaffected.
 
-Add both hooks to untrusted_lsm_hooks, next to file_alloc_security and
-file_free_security, which are listed there for the same reason.  The
-program above is then rejected at load time with "R1 must be referenced
-or trusted".
-
-Fixes: 6af36aeb147a ("lsm: add backing_file LSM hooks")
-Signed-off-by: Sergei Nizovtsev <snizovtsev@cloudlinux.com>
+Fixes: 8a31db5615667 ("bpf: add access to sock fields and pkt data from sk_skb programs")
+Reported-by: zeroday zhao <zerodayzhao@tencent.com>
+Signed-off-by: Henry Martin <bsdhenrymartin@gmail.com>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Link: https://patch.msgid.link/20261111203614.1221188-1-snizovtsev@cloudlinux.com
+Link: https://patch.msgid.link/20261105060331.1912252-1-bsdhenrymartin@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/bpf/bpf_lsm.c | 2 ++
- 1 file changed, 2 insertions(+)
+ net/core/filter.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/bpf/bpf_lsm.c b/kernel/bpf/bpf_lsm.c
-index 64d1769fd1584..ddca9bf64aef6 100644
---- a/kernel/bpf/bpf_lsm.c
-+++ b/kernel/bpf/bpf_lsm.c
-@@ -387,6 +387,8 @@ BTF_ID(func, bpf_lsm_bpf_map_free)
- BTF_ID(func, bpf_lsm_bpf_prog_free)
- BTF_ID(func, bpf_lsm_file_alloc_security)
- BTF_ID(func, bpf_lsm_file_free_security)
-+BTF_ID(func, bpf_lsm_backing_file_alloc)
-+BTF_ID(func, bpf_lsm_backing_file_free)
- #ifdef CONFIG_SECURITY_NETWORK
- BTF_ID(func, bpf_lsm_sk_alloc_security)
- BTF_ID(func, bpf_lsm_sk_free_security)
+diff --git a/net/core/filter.c b/net/core/filter.c
+index 8d82e68b49bc3..6541fc7360a48 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -10049,13 +10049,19 @@ static u32 bpf_convert_ctx_access(enum bpf_access_type type,
+ 	case offsetof(struct __sk_buff, remote_port):
+ 		BUILD_BUG_ON(sizeof_field(struct sock_common, skc_dport) != 2);
+ 
++		/*
++		 * The converted value is 4 bytes wide, not 2: on little
++		 * endian the 16-bit port is shifted into the high half.
++		 * Don't use bpf_target_off() here, it would report the
++		 * member size and the narrow-load masking in the fixup
++		 * pass would be skipped.
++		 */
++		*target_size = 4;
+ 		*insn++ = BPF_LDX_MEM(BPF_FIELD_SIZEOF(struct sk_buff, sk),
+ 				      si->dst_reg, si->src_reg,
+ 				      offsetof(struct sk_buff, sk));
+ 		*insn++ = BPF_LDX_MEM(BPF_H, si->dst_reg, si->dst_reg,
+-				      bpf_target_off(struct sock_common,
+-						     skc_dport,
+-						     2, target_size));
++				      offsetof(struct sock_common, skc_dport));
+ #ifndef __BIG_ENDIAN_BITFIELD
+ 		*insn++ = BPF_ALU32_IMM(BPF_LSH, si->dst_reg, 16);
+ #endif
 -- 
 2.53.0
 
