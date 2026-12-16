@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440455;
-	b=xx4OiXwJQlKfiZtuyJCSsWC9r9i4ecP0shHkoQP9iev4PO3SbnW43o+uE6HzXR4S3Bdr
-	 I+XlZDqZrgC3UUaDhaa5droaS8KAbnd3atGPmVExylURB1I7A2t137eLOsZYTNHiDnb9v
-	 gvBEiQutj45/+spTObYACgVBKVJd85Bi8w8peTiijRxKJCX1niarQEcLx8AnQdKr6O2aF
-	 6WQigCwuHMrqf/+BhyrjHa4u17NjXzKDB5e/i4sDpPzOQXRrEO9NukmHISl50ptlC+K/x
-	 hvIqDydNm5eCRBGVvVAZT1vgqk3F8/ncz73XjNvao/JkcgfSfYIh/VQZrf3az1UR66Q==
+	t=1797440457;
+	b=UPbpKhp5S3P15cVh8NQg16OPV4Sl4Pkk1nS3rPm4ArdrALMy305ptOjkYH9vZh8qmcdb
+	 5cabLofwjWpM9G6+A3UfkCxVf4JmOKYNaJJWWKrJcHtcT2Ewh/CziEWAfNYSkGgNN/nw3
+	 sPrem/qpyX0FD0JeHHJ1DNjB36LeEn6dAhBfgvl7s63ztunPVMMSHtn9BivpxiNb4VyqA
+	 elcONVZj1mR2kaxwYXzbrktED05B6wB3Pv1Gp/VOZTxak1EYh3yXj2uJBEMDDRD41Jg3h
+	 BlnIiXujZHkW5RTe9tqQpNSlXoCldG6/LUOu1ACO17GA/8FWaFnW2gRnvxwpt0hHA0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440457;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vJCzEb8d5xe1/NDBob4lQ+OCHgAEVck0kHVEB3SeSiM=;
-	b=AN8DJRqK72ItbCCz0L9qL9+lYkuwpZUi26pqx1lRk1eNzHm5x/2ObYu5GfwVaTcj3nro
-	 7szWNBwK6cvHNndWLEJyWHLZJKoiT/lcmnrQSMqgjPiU9dkxFwUrUQwxqhDdiKl+1SgoX
-	 kvHYy02uOfzP8P2MlJ+JPvywWfxJ+vxgkQ5N0Bp9fRWtt4CNB72NFu3xGrfQljzbUzebM
-	 jCgyH3cfJSlQ9fyoe+RlAmYS/FeiI0gd4gkJ08aPburVwzVaHuea/fRLJLjqZu8w9XIux
-	 iOtKLV1uTVEG8deYuQANA542vpI7Sl/YVYsF4DmRiCRrYHCZd5/sQKBLmy1F1cIcxEQ==
+	bh=SDIYootBZFljKfs6p0uIgWLZuZZpvKWqXnyuem+0HzE=;
+	b=QHuh4/rou0RhcDyfdq8sr5NVD1wGO+BALkA/5Qi/dei56F2DcKno2mRLRYOtvWXRPr6e
+	 0yZD3V19uELtOTaFOGJ5++X3NqshsNr9X2zq6p8GCEV9w5r/0zeowS2BacvrLXwpM9NZD
+	 gcC1klm3HX1gv2KJnu91V5pjvUjLpTuIHXAbOhrV2B/BN1pLl4DTxvCwUjtJ4LyOJ0Ubn
+	 Voii18BdrhYH2r7qz7YlWlTVZgINBH1FkN3/CUngtsKjIpABAIZcDNADPCOqECO0n6zw9
+	 PTzH8Hf34BN0yf4vBjLS5ObvQWZAiPh0L4NJhX6k+tD1eH8TpJPa2FxQK/+RqxoXbUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EhWx6Nx8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn6aB+bB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DFD606A320;
-	Wed, 16 Dec 2026 17:00:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FC6606A331;
+	Wed, 16 Dec 2026 17:00:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EhWx6Nx8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EC61F00936;
-	Wed, 16 Dec 2026 17:00:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn6aB+bB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69D31F01569;
+	Wed, 16 Dec 2026 17:00:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440454;
-	bh=vJCzEb8d5xe1/NDBob4lQ+OCHgAEVck0kHVEB3SeSiM=;
+	s=korg; t=1797440457;
+	bh=SDIYootBZFljKfs6p0uIgWLZuZZpvKWqXnyuem+0HzE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EhWx6Nx8QQ092iWokc9PROlLrXgr7eprgCY8MzokeV6+bV0VIIl7vx8+937tqYtPv
-	 ENmTM+of/wDD0RX8gs2RGHwh8xFMHTYPXWtq4G1AWAeOAUpfqxaGmYwb6dSkwukXTp
-	 DfCI0GYRpt0Bvw8Rzaoe7ojuALEw1GrSHoaAQGGU=
+	b=Sn6aB+bBd+jVjsA8NcuOPGl7eGC0qb7+9nh56ErHdZM1HI+9OJ2KzjA5u0dFuoAgc
+	 Lc34KVuqcGQ3mBtUsvsdi3mTnMfIK3uQt/836JboJ/a97HbzfTqw21TucxV/9UHU4J
+	 O5OK0tu0tW9/4czpZFemsAVwdfqyVXAHLU9LRVVA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Yehyeong Lee <yhlee@isslab.korea.ac.kr>,
+	stable@kernel.org,
+	David Collin <davidcollin899@gmail.com>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 074/747] usb: gadget: f_tcm: queue the BOT status requests with GFP_ATOMIC
-Date: Wed, 16 Dec 2026 15:42:24 +0100
-Message-ID: <20261216145307.672306763@linuxfoundation.org>
+Subject: [PATCH 6.12 075/747] usb: dwc3: host: fix dangling xhci pointer on init failure
+Date: Wed, 16 Dec 2026 15:42:25 +0100
+Message-ID: <20261216145307.699187438@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,51 +69,47 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+From: David Collin <davidcollin899@gmail.com>
 
-[ Upstream commit 69b3b657087f9e85ac6c50c36561bf6165f15f1c ]
+[ Upstream commit a3fee4e3cebe7094864b0c9d0a6176fc7941ff45 ]
 
-bot_send_bad_status() and bot_send_status() run from endpoint completion
-callbacks - bot_send_bad_status() via usbg_data_write_cmpl()'s cleanup
-path, and both of them via bot_read_compl() after a BOT read.  Those
-callbacks are called with interrupts disabled and must not sleep, but both
-functions queue the status or drain request with GFP_KERNEL, which can.
+dwc3_host_init()'s error path frees xhci via platform_device_put()
+but never clears dwc->xhci, leaving a dangling pointer that
+dwc3_host_exit() dereferences unconditionally on removal/shutdown.
+Clear dwc->xhci on the error path and return early from
+dwc3_host_exit() if NULL.
 
-Queue with GFP_ATOMIC, like the other usb_ep_queue() calls reached from the
-same callbacks (bot_enqueue_sense_code() and bot_err_compl()).
-
-Fixes: c52661d60f63 ("usb-gadget: Initial merge of target module for UASP + BOT")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
-Link: https://patch.msgid.link/20261118124005.2428068-2-yhlee@isslab.korea.ac.kr
+Fixes: d07e8819a03d ("usb: dwc3: add xHCI Host support")
+Cc: stable@kernel.org
+Signed-off-by: David Collin <davidcollin899@gmail.com>
+Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Link: https://patch.msgid.link/20260905164448.209348-1-davidcollin899@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/function/f_tcm.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/usb/dwc3/host.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/usb/gadget/function/f_tcm.c b/drivers/usb/gadget/function/f_tcm.c
-index 3ab985a29f843..33e8b9f015e8e 100644
---- a/drivers/usb/gadget/function/f_tcm.c
-+++ b/drivers/usb/gadget/function/f_tcm.c
-@@ -137,7 +137,7 @@ static void bot_send_bad_status(struct usbg_cmd *cmd)
- 		req->complete = bot_err_compl;
- 		req->context = cmd;
- 		req->buf = fu->cmd.buf;
--		usb_ep_queue(ep, req, GFP_KERNEL);
-+		usb_ep_queue(ep, req, GFP_ATOMIC);
- 	} else {
- 		bot_enqueue_sense_code(fu, cmd);
- 	}
-@@ -165,7 +165,7 @@ static int bot_send_status(struct usbg_cmd *cmd, bool moved_data)
- 		csw->Status = US_BULK_STAT_OK;
- 		fu->bot_status.req->context = cmd;
+diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
+index 78e391763d72f..1c45399d20b79 100644
+--- a/drivers/usb/dwc3/host.c
++++ b/drivers/usb/dwc3/host.c
+@@ -215,11 +215,15 @@ int dwc3_host_init(struct dwc3 *dwc)
+ 	return 0;
+ err:
+ 	platform_device_put(xhci);
++	dwc->xhci = NULL;
+ 	return ret;
+ }
  
--		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_KERNEL);
-+		ret = usb_ep_queue(fu->ep_in, fu->bot_status.req, GFP_ATOMIC);
- 		if (ret)
- 			pr_err("%s(%d) ERR: %d\n", __func__, __LINE__, ret);
- 	} else {
+ void dwc3_host_exit(struct dwc3 *dwc)
+ {
++	if (!dwc->xhci)
++		return;
++
+ 	if (dwc->sys_wakeup)
+ 		device_init_wakeup(&dwc->xhci->dev, false);
+ 
 -- 
 2.53.0
 
