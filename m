@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440568;
-	b=tCjWRUyqiMPA/sKYoqsQrRg5fYp3Uo4MCWdxLGuYvIN20y/MCTZOi4bO+H8bxNckBFHb
-	 lQv0qLmzJWlraHrjf3t6LnOGprHukJ2Zk4CN3njbe5MRBWyJYs/OjQ8++2bueb4sUACmM
-	 Bzn0YBuGs5wTFAXUcWOy8alWYEVqoDZgZx74pWBEYcvGyPydojr0IgSkamp9PYjAlHWND
-	 0PlE39HEvVOeHX3keDBByeHweB6zI/UuZktCZd7SvJCXl2tCkYEzZDCKe7J1j1QMdJCXo
-	 TVWPpy+NjBifUyjgwMf5NnI3mXZc5kregZq5SkTcQDzV+rireoAP/rIBqoof0gHOl2Q==
+	t=1797440571;
+	b=usYA0adG0gYlaY/FkoTctRnFLglUebtEm3zFhDXk/GWdr5exL+PeppcZIijvleODkcTf
+	 5SeHbS1qRLUviQFexz7hN5d+qrprfaUhuNt1bjUKzV0pEB6rkqiPP4+Gxy4JUZ8CECaqD
+	 12nTqLk3eYB1cPR6UapYar7hTc/S6XDArFMfzB31ewTxkkVxn3qS6sefRBlyhLurPYMdS
+	 Jx/n2/Y8VhRaeHbxZSg//WQVyXTAf7nZqfZCDTAB4ughdxM/nn+KfIUBuzpKf4+HmSd8w
+	 ckyygxqic9Sne744qMgkVtjRt7vE2KRmIDAUw74o2N0xbpq23GCRNdIubwW/a2SBOrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qLa6RghE5IZvoCcLM609wHJo3gNjqu0FfHBdL2hhQvc=;
-	b=TKXLsxfjBSuTcebHmANeQDOSdzo3kLJ2MCRcYq+Dw1i3TTUhjjDdVSjLHFFeGcZo1QXk
-	 B+90Dj1823YRyx7ivKnVk9X1mMd9eeFmPMHVSbk0KYuRgOhGaNCiC8QTOlnGWGSgsX2Lc
-	 xUBxWObYqzn4jJXXc88lSQTDwSciV/oDYa+f5hM6B7Pv5/HE7BP2qqHvH7THB+m/MU5rE
-	 I2xHKoBdZ7TYoW/mH9jLpTSbX+2RAEQ60phNdmlne+nVe16hBqAVQHFo+cdJSivMAAcKQ
-	 rGmFJN2HD5h7/W/P0DNs2Bp/4XyVIqy8xUib4KTy6UpyG2wUlv3VCpMZlFYAVGcwKzg==
+	bh=O7vhooFKDocLuQ2+LvwoWw0MqWn2Iywu7+owDjvueKE=;
+	b=YVRI1BxyEpfMIqFfMBg1Ugwvn/LmvHguB4zlSbyl3PfZYNc1XQ/Hrju605kqznkhFTym
+	 Ze5Hxl9BQoEOyIzwIty4QmonKPtO+3M79Z4hoo/Y/g8txDUKWZSU/Fm2ATAQZLv2MiOzj
+	 MPL2yZXNCknXO4Dje9hvUmPyQ9iYvaEVYoTzM7IONGkJqU8humIghPDg17jCsX9hufFtU
+	 t/r8Jf1febgoo0nFqzIdpgroFPSoqSLJAfpZndbG718/f0wRN48zvPPWHrfae1hapSoq9
+	 JKHhGVBz5TCokStjBCOAPDNkwVTH8yLkgSdYZ7JIk3+GOs3JDzxjGt5BhPen55KteBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EC5hpozV;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OPpwyyfD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8266606A31D;
-	Wed, 16 Dec 2026 17:02:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96485606A31D;
+	Wed, 16 Dec 2026 17:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EC5hpozV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D9A1F00936;
-	Wed, 16 Dec 2026 17:02:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OPpwyyfD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAF1A1F00936;
+	Wed, 16 Dec 2026 17:02:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440568;
-	bh=qLa6RghE5IZvoCcLM609wHJo3gNjqu0FfHBdL2hhQvc=;
+	s=korg; t=1797440571;
+	bh=O7vhooFKDocLuQ2+LvwoWw0MqWn2Iywu7+owDjvueKE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EC5hpozVXW8xARlGPmkwmKKdrGYb4cRIHofdA1Zmqags2snPftbTeHr/Z5oO1+2Z4
-	 XIqG4D7eht6ItAt/x6Wq71rxfgqAD0Y98Y9PqByyCW0jJ/hvEaYDmCYNENQbadvVhe
-	 eHVvnKKCdEmShb2jwk2VDkV0mysnswne4R9ptJTo=
+	b=OPpwyyfDvrY8YbfhfLr3L54BR6yk7CRUIBAOyVhasbja7jSTXZfQIoLTOVOTgku9/
+	 CWuiVb4qrB/GEfzrb8vG6uqX89FAb/ciCbedHymD5C+lF5iKGLzv/pzALWFYmAd3uw
+	 YPik24bFd1x0L62/fcNmxphRDRNenkzFcuDkof3o=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pufan Jin <cyan2254650260@gmail.com>,
-	Lyude Paul <lyude.paul@maintainer.cc>,
+	Jinke Han <jinkehan@didiglobal.com>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 115/747] drm/nouveau/intr: do not unmask hardware interrupts while unarmed
-Date: Wed, 16 Dec 2026 15:43:05 +0100
-Message-ID: <20261216145308.765089623@linuxfoundation.org>
+Subject: [PATCH 6.12 116/747] x86/kprobes: Fix boundary check in insn_jump_into_range()
+Date: Wed, 16 Dec 2026 15:43:06 +0100
+Message-ID: <20261216145308.791501357@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,81 +68,64 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pufan Jin <cyan2254650260@gmail.com>
+From: Jinke Han <jinkehan@didiglobal.com>
 
-[ Upstream commit d6c1a1ed42c251662be6091edf7960210facbfba ]
+[ Upstream commit 0877c04c701d93b01bcb006b5e81e11e55246e0b ]
 
-During device initialization in nvkm_device_init(), nvkm_intr_rearm()
-iterates through legacy subdevices and calls nvkm_intr_subdev_add(),
-which calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
+The range checked by insn_jump_into_range() is half-open:
+[start, start + len). However, the current check treats the upper
+bound as inclusive, so a jump target at `probe address +
+JMP32_INSN_SIZE` is incorrectly considered to jump into the
+optimized region.
 
-nvkm_intr_allow_locked() directly writes to the hardware interrupt
-allow registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask
-the subdevice's interrupt in hardware, and nvkm_inth_allow() then
-restores CPU interrupts via spin_unlock_irqrestore().
+A valid jump target must be an instruction boundary. A target at
+`probe address + JMP32_INSN_SIZE` lies just outside the overwritten
+region, so allow the jmp optimization in this case.
 
-However, at this point, device->intr.armed is still false because arming
-is performed only at the end of nvkm_intr_rearm(). On platforms where
-the GPU interrupt is level-triggered and directly wired to an interrupt
-controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
-assertion immediately triggers the top-level interrupt handler
-nvkm_intr().
+For example, with a kprobe at queued_spin_lock_slowpath+17, the
+optimized region covers queued_spin_lock_slowpath+17..+21, and the
+next instruction boundary is queued_spin_lock_slowpath+22. A branch
+target at queued_spin_lock_slowpath+22 is therefore outside the
+half-open range [probe, probe + JMP32_INSN_SIZE).
 
-In nvkm_intr(), because device->intr.armed is false, the handler bails
-out early and returns IRQ_NONE without reading or clearing the interrupt:
+Before this patch, the kprobe falls back to an int3 kprobe because
+the boundary target is wrongly considered to be inside the range:
 
-    spin_lock(&device->intr.lock);
-    if (!device->intr.armed)
-        goto done_unlock;
+  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
+  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  int3
+  0xffffffff823ebe02 <queued_spin_lock_slowpath+18>:  add  %eax,(%rax)
+  0xffffffff823ebe04 <queued_spin_lock_slowpath+20>:  add  %al,(%rax)
+  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
 
-Because the level-triggered line remains continuously asserted, this
-causes an immediate interrupt storm, leading the kernel to disable
-the IRQ line with "nobody cared":
+With this patch, jump optimization can be used:
 
-    irq 142: nobody cared (try booting with the "irqpoll" option)
-    handlers:
-    [<...>] nvkm_intr [nouveau]
-    Disabling IRQ #142
+  0xffffffff823ebdff <queued_spin_lock_slowpath+15>:  xchg %ax,%ax
+  0xffffffff823ebe01 <queued_spin_lock_slowpath+17>:  jmp  0xffffffffc0401000
+  0xffffffff823ebe06 <queued_spin_lock_slowpath+22>:  mov  0x0(%rbp),%eax
 
-Fix this by only writing to the hardware allow/block registers in
-nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
-device->intr.armed is true. While unarmed, only the software interest
-mask (intr->mask) is updated, and nvkm_intr_rearm() will later program
-and unmask the accumulated mask under spin_lock_irq() when arming the
-device.
+Link: https://lore.kernel.org/r/20261204051704.GA28748%40didi-ThinkCentre-M920t-N000
 
-Fixes: 3ebd64aa3c4f ("drm/nouveau/intr: support multiple trees, and explicit interfaces")
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
-Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
-Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
-Link: https://patch.msgid.link/20261204113358.191974-1-cyan2254650260@gmail.com
+Fixes: c0f7ac3a9edde ("kprobes/x86: Support kprobes jump optimization on x86")
+Signed-off-by: Jinke Han <jinkehan@didiglobal.com>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/nouveau/nvkm/core/intr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/x86/kernel/kprobes/opt.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-index 36a747f0039e3..905ca05d6dcda 100644
---- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
-@@ -91,7 +91,7 @@ static void
- nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
- {
- 	intr->mask[leaf] |= mask;
--	if (intr->func->allow) {
-+	if (intr->subdev->device->intr.armed && intr->func->allow) {
- 		if (intr->func->reset)
- 			intr->func->reset(intr, leaf, mask);
- 		intr->func->allow(intr, leaf, mask);
-@@ -120,7 +120,7 @@ static void
- nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
- {
- 	intr->mask[leaf] &= ~mask;
--	if (intr->func->block)
-+	if (intr->subdev->device->intr.armed && intr->func->block)
- 		intr->func->block(intr, leaf, mask);
+diff --git a/arch/x86/kernel/kprobes/opt.c b/arch/x86/kernel/kprobes/opt.c
+index 36d6809c6c9e1..58ea87ebb7c18 100644
+--- a/arch/x86/kernel/kprobes/opt.c
++++ b/arch/x86/kernel/kprobes/opt.c
+@@ -257,7 +257,7 @@ static int insn_jump_into_range(struct insn *insn, unsigned long start, int len)
+ 	}
+ 	target = (unsigned long)insn->next_byte + insn->immediate.value;
+ 
+-	return (start <= target && target <= start + len);
++	return (start <= target && target < start + len);
  }
  
+ /* Decode whole function to ensure any instructions don't jump into target */
 -- 
 2.53.0
 
