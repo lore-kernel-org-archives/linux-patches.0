@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444850;
-	b=wV531INBwFLKJzyW9WFCN3am3+I9hOF574MbFJjw8yTuFLeDvvQKKSGQayjuGcR563OD
-	 Og7MhsGldFcgnGkm9fkKPV/EiHMXbsNvchK56czI53gjgBjUc3xLTLG28WaWzawjMjmdW
-	 QyGJYkc7xXVAIJoOG3uU41Sf9OGBBllDzyk5qvAhkfF0xeo0ohqHk1yTvMihRrT3hWFXL
-	 mfAEWfuq7sUR8SoabUiIcsFM6KEubqYhv/gNlJwhYN8S7nDC59uZn+6D3enLfI8RlNHzn
-	 Ta+5aJVo601ZkPymIXWbtKxaR3cc60mKHxWpcWWNojJAyVkgU/iwwQUMiln4gVQcufg==
+	t=1797444853;
+	b=WAO92ItRFrJg+5iM6Ybn6U1GsC9TChtRK2zaFHYDDXwYcBdKehWFccCtTWYK46VYYNWG
+	 3vJYT7Tx/ouLpn6AclNwUxLCNvqDCNe5p6HB780AG1C92pDh61SK8EJMRYBpWpQ0jxy3S
+	 vS5bEas6AHVMw5uN8WV6YVex67gxpyzvKFpPSGj9GqhkfZuEYeFOOGoXLvYijXkEra66d
+	 q5gyj/gjvCNAFqpaCXH2sxXKItidp2II/G1zDsM7BZQJTx3oGrJef0Lih+FOTMb6aic9j
+	 +E/pjsg8k5UFFahOs31LUvvZgmGYXI4EZTk+Ob5KunexBbdEpYk1X5JfJ0WjEuX9lxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444850;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444853;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ns/+oJa/cI0BVmmsnFxbIr9lLCpfOVIXQSEC2eBlY0M=;
-	b=evhpKPUNaT76RPfPXP53VOEua7EqrXzBlxYNLK0mMQTEFRS0zJA57SUiNAHDQ9mmtpyk
-	 aC9eCAS+VFzKsaULSq5lQe8K9SBmGkl90Gbev5TfaPUuu8qPP/BOaz8s1Ia1/KFGIcb7t
-	 FATLpV12pp5oeI1qYJ+KjKZFqioW+T8yEYAz9NYMQZDhhQTAo6UGYobKLUiYlna+RiTQP
-	 BTFJGeZ3dXDhfEu4NoxW/eegLeCx3BKvzx0HgzsgDJi8T7WlETRBzY9q9Ns5p4SeeuDjS
-	 wqQ4QKZDhlMgjm9vG/ZhmiodyNr/7MRnpgp4/tSXrd/4LGTSzV8rEITMRCL9QwbBW2g==
+	bh=AJd0e8f/PEm4oSiQZtydZjLUvaEZy0AoKGExvnrzp00=;
+	b=dL/Wq0tFrSwRjT+xr0E7IY8rKZUz4EA2tME7MBC/XpQOvNNNNvdoSVbMTLGmVJDUTcGq
+	 aLgKIvkjuIa5G8haozvs0SwdsEjTttG1KkskGEMg/+a2xo5liTGEEr3Mx29eVHrsvcmN/
+	 xlyc500wFlS+C7/1IKZp+F1PD4sSI8IVkxwiRElFDTT+2fp3gVkMWfvtQ3u+3GtoqoAnq
+	 2kNF2iUzxexmWqmUW+WsZpMr0S7jRpzWr+z57kaIXddrMPc4OBhwB8b5GFzfz8qf+GiwC
+	 85OzTGcDeAg2lEUWMC8BZVOxFZv65+iBYVgDdZi/NOiD346TyKHbenmi/xmuzjNwc8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yDjn4biq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4YBaYWj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DF4606A33A;
-	Wed, 16 Dec 2026 18:14:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF26D606A33B;
+	Wed, 16 Dec 2026 18:14:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yDjn4biq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 33CE81F00936;
-	Wed, 16 Dec 2026 18:14:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y4YBaYWj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17D5B1F00936;
+	Wed, 16 Dec 2026 18:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444850;
-	bh=ns/+oJa/cI0BVmmsnFxbIr9lLCpfOVIXQSEC2eBlY0M=;
+	s=korg; t=1797444853;
+	bh=AJd0e8f/PEm4oSiQZtydZjLUvaEZy0AoKGExvnrzp00=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yDjn4biq/mhrFtyQHbTgHuAqCB5+MCRabDFFV0BfZbm+ydNx6rsWvjEGgMFAuP6vo
-	 QLi0n6okeIawNDtttNEROIqmQp19egN8m5HTNnGnJ73tnp/LfX2lRuL8R65wG0E2T5
-	 YUeC7OfdvzPCFVIeAbC1v4Dy+qqhIetkib3KTMII=
+	b=y4YBaYWj7HovDjgjVRDU42B1xHlj/E++gRHdzhQrRq6EMwK7sdZLz+Pvek+LTAgRR
+	 y31hwC502OMKdOiKundQmvnkQRkuYgUMw+WrNvdxywHX+nsaPOoABKWo5lfgy0LxDN
+	 9TA3XWIYJAa0hCyLizHh3X/rzlIM5rPCkspi8PQs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Dave Jiang <dave.jiang@intel.com>,
-	Alison Schofield <alison.schofield@intel.com>,
+	on Sim <tlatkdgus1@gmail.com>,
+	Xin Long <lucien.xin@gmail.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 210/540] nvdimm/namespace: Nest mapping locks under the bus lock
-Date: Wed, 16 Dec 2026 15:47:47 +0100
-Message-ID: <20261216145251.987491268@linuxfoundation.org>
+Subject: [PATCH 6.1 201/540] sctp: validate SACK pull length against chunk length, not skb length
+Date: Wed, 16 Dec 2026 15:47:38 +0100
+Message-ID: <20261216145251.733992617@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,65 +69,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dave Jiang <dave.jiang@intel.com>
+From: Xin Long <lucien.xin@gmail.com>
 
-[ Upstream commit 5a277aa7eb4d4f1f05534d6c3dcb1a9fa4f6b8f2 ]
+[ Upstream commit 533ec433efdc11196f438da90d683053a57257ff ]
 
-create_namespaces() takes every mapping lock in a region with
-mutex_lock_nested() and uses the mapping index as the subclass. Lockdep
-supports only 8 subclasses. A region with more mappings, such as a
-12-way CXL pmem region, triggers:
+sctp_sm_pull_sack() derives its pull length from the num_gap_ack_blocks
+and num_dup_tsns fields in the SACK body, but validates it against
+chunk->skb->len (the remaining packet data) rather than the SACK chunk's
+declared length. A malformed SACK with an inflated num_dup_tsns can pass
+this check when subsequent chunks pad the skb, advancing skb->data past
+the SACK boundary into later chunks.
 
-  DEBUG_LOCKS_WARN_ON(subclass >= MAX_LOCKDEP_SUBCLASSES)
+This misaligns the skb cursor for subsequent chunk processing. When an
+AUTH chunk follows, sctp_sf_authenticate() reads and compares the HMAC
+digest from the wrong skb offset while sctp_auth_calculate_hmac() writes
+the computed HMAC through the correct chunk_hdr pointer, bypassing the
+authentication check.
 
-and lockdep turns itself off.
+Fix by validating the computed pull length against the chunk's declared
+body length instead of the total remaining skb data.
 
-The caller holds the nvdimm bus reconfig_mutex. Take the mapping locks
-with mutex_lock_nest_lock() under that lock instead. Lockdep then
-tracks any number of mapping locks.
-
-Fixes: ae8219f186d8 ("libnvdimm, label: convert label tracking to a linked list")
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
-Tested-by: Alison Schofield <alison.schofield@intel.com>
-Reviewed-by: Alison Schofield <alison.schofield@intel.com>
-Link: https://patch.msgid.link/20261117223116.3478672-1-dave.jiang@intel.com
-Signed-off-by: Alison Schofield <alison.schofield@intel.com>
+Fixes: 730fc3d05cd4 ("[SCTP]: Implete SCTP-AUTH parameter processing")
+Reported-by: on Sim <tlatkdgus1@gmail.com>
+Signed-off-by: Xin Long <lucien.xin@gmail.com>
+Link: https://patch.msgid.link/3fbf59d17a91c46098e3d4115e06987918b68c45.1794495702.git.lucien.xin@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvdimm/namespace_devs.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ net/sctp/sm_statefuns.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/nvdimm/namespace_devs.c b/drivers/nvdimm/namespace_devs.c
-index a095a4916b02e..a5c7a55fbd706 100644
---- a/drivers/nvdimm/namespace_devs.c
-+++ b/drivers/nvdimm/namespace_devs.c
-@@ -2035,6 +2035,7 @@ static struct device **scan_labels(struct nd_region *nd_region)
- 
- static struct device **create_namespaces(struct nd_region *nd_region)
- {
-+	struct nvdimm_bus *nvdimm_bus = walk_to_nvdimm_bus(&nd_region->dev);
- 	struct nd_mapping *nd_mapping;
- 	struct device **devs;
- 	int i;
-@@ -2042,10 +2043,16 @@ static struct device **create_namespaces(struct nd_region *nd_region)
- 	if (nd_region->ndr_mappings == 0)
+diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+index 628745685affb..b9aab9ab053af 100644
+--- a/net/sctp/sm_statefuns.c
++++ b/net/sctp/sm_statefuns.c
+@@ -6368,7 +6368,8 @@ static struct sctp_sackhdr *sctp_sm_pull_sack(struct sctp_chunk *chunk)
+ 	num_dup_tsns = ntohs(sack->num_dup_tsns);
+ 	len = sizeof(struct sctp_sackhdr);
+ 	len += (num_blocks + num_dup_tsns) * sizeof(__u32);
+-	if (len > chunk->skb->len)
++	if (len > ntohs(chunk->chunk_hdr->length) -
++		  sizeof(struct sctp_chunkhdr))
  		return NULL;
  
--	/* lock down all mappings while we scan labels */
-+	/*
-+	 * Lock down all mappings while we scan labels. A region can have
-+	 * more mappings than lockdep has subclasses, so nest the mapping
-+	 * locks under the bus lock rather than giving each its own subclass.
-+	 */
-+	lockdep_assert_held(&nvdimm_bus->reconfig_mutex);
- 	for (i = 0; i < nd_region->ndr_mappings; i++) {
- 		nd_mapping = &nd_region->mapping[i];
--		mutex_lock_nested(&nd_mapping->lock, i);
-+		mutex_lock_nest_lock(&nd_mapping->lock,
-+				     &nvdimm_bus->reconfig_mutex);
- 	}
- 
- 	devs = scan_labels(nd_region);
+ 	skb_pull(chunk->skb, len);
 -- 
 2.53.0
 
