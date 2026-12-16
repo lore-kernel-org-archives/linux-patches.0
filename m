@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441396;
-	b=F3sQLL/9kfX4bwuK34pz01Ir8hTpwP0I8DSH4DpFKMMrZ1NcQhfyyedJGB8Z9U1j4aSv
-	 dN7ebxGKeURB5dwMBuWL/M9+RhiHC2X2nwezxJKJ7b/B6afPxdBpQJekp9VBroyhFjPY0
-	 oDfhpCq1PhsJplGJiBZbbd5tq5kaOtK7YD8se7vGll2ecJupweM15qE9YKVW2JyKYr7iA
-	 tWy0uoQ+/aHWgsHwbyDg8nINic9IALJ8UvfxcgiXOUOxApSn97oAj921CSJPVknL0D5Sh
-	 tvTiVgnEYiblxsgFu7s67GM1k8Gh6WGQPi1XSEuqUzn7clDun3O1bzvqro5qJNECLRw==
+	t=1797441399;
+	b=bsFKH9VI5jrUKWTexeICr1NHTaLopDAe29v3CZCrGhwriI5mWFelv2rnaa4BM4V4Xm2b
+	 gjtaqicvoEC1p+9WdgHCy7LYXGjvqzEX2d0op6FLxd0ZkY5+/w7foJkSz6jvFpapIxhrs
+	 kBc9lSxKtJWaahFHXD5QOG6v/9x1fK2EmnYYu7nkaFYGTsiiS25EHjCv2Bjp5GDJHA22v
+	 qRIZ8PAm/XYy1Mow8tmZwUwESuyv/elZlJOxgpRxjc+kBTDqK9byCskZdSk92bAdjxIOA
+	 iZGMOSq9XLQMb3U9RLrLzMTWdM0na0Icl5zQ/XJilOrWBeQsvgtY4Puab0j/O8IizNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441399;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ISnBeOnKs0GaplEq0CLSH235Ut6k05UQ4s39pi8Tg6M=;
-	b=h+bPRa3oxh1HatJV5Gxf5+LUDIcX38/Y7qembK5I1/Z6h54dL5U59p7JJ3pWlZHNThxD
-	 M0fTtgJDdyMdnzVg43qkoEl8A3qp0pbhAsUJcyIDxdDFuIPS36I1VDX8DwDvQ54Yudqgt
-	 ooS7NBsV/XEvpT3WpWH9YGaFJrmT72MYutAvc+zMWgaIc8cr6CNtjpznoYfYghVzRikM9
-	 pPPdvAaA3x8QQM66wn6x9ObphALbbZ+qVeucwAvfUbIJwFxjyUBlPxSXWzTktUwvzCR8j
-	 /1HKL3DrzvMQndlSHk1x8l/Q83nZ6sd40vCgzBnbzhSt5h02NjDR0HfrGbVDGgkcWEw==
+	bh=jsM2wC0K7j6sANcVBZUPXAuAKzZ9JH2Doq+ZmfmXW2Q=;
+	b=r+q329G0sgoo+6ON5eTyE9t0MjUyqzJFEsHyCjgjJKPJDlITyFrqmgDNM63EsbYcwyyB
+	 p4Dl7xhzyepWLxQdDIv77cU3VuxaHdQekDZjdsuziayVyYSKfp9XZlmXCzopnah0/WH3N
+	 RExKkIuxnUhnFMkYH30Y70CFFBzOY3+zIQKamNr56fd3D3Rzzc9Mb+I+4wZWQH8bRG6uK
+	 +lND6m2nH4ixPj6FJcj9F38jTOceCWDzAR4iNsq8j/XuXhK70/fEj3VV9CSS9pVWCpXPS
+	 ENle7BrOM8y+Oi/a5JU0W0ihgYDHtbGca7kBQt//0v4UihRDxHG7yOFu4bchJ0zW+HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gs1uX2NR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=umm4Ua8b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C51606A31D;
-	Wed, 16 Dec 2026 17:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E5E606A31D;
+	Wed, 16 Dec 2026 17:16:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gs1uX2NR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6CA91F00936;
-	Wed, 16 Dec 2026 17:16:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=umm4Ua8b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D9E71F00936;
+	Wed, 16 Dec 2026 17:16:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441396;
-	bh=ISnBeOnKs0GaplEq0CLSH235Ut6k05UQ4s39pi8Tg6M=;
+	s=korg; t=1797441399;
+	bh=jsM2wC0K7j6sANcVBZUPXAuAKzZ9JH2Doq+ZmfmXW2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gs1uX2NRbPnNAcY8x84egGS51Mx8ZJYUv6hNLNvmq4ek09Fcy1eoJ3zDqRduQdCUw
-	 SEuYxkMWvUXWARrRBDs4f6Hp+vYwvuBqO8GnsA8Eo6AzA4xm7CeKwohgoR/5Y4C0Za
-	 G2+WLOOJLnFovrBa6EG5HILaEy/EBuMaosaxDlB4=
+	b=umm4Ua8bvchuX5GtdBpafnwRwfOPKKgoQikzUpbC3Kh4hqEUodMk2qHM6/18KgrtS
+	 6rhMw+FAspkBeGfDTxDlrmRVuiPh6q3YenPNC+mynAiMIivabHkHnBs0tVhscY919h
+	 B+SyKEqVNrM095eBprA6yYX8vDl5rVG/v9nGZQnk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Pengpeng Hou <hppiscas@163.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 6.12 409/747] hwmon: (vexpress) use IS_ENABLED() for CONFIG_REGULATOR_VEXPRESS
-Date: Wed, 16 Dec 2026 15:47:59 +0100
-Message-ID: <20261216145317.062333441@linuxfoundation.org>
+Subject: [PATCH 6.12 410/747] hwmon: (lan966x) Select the MMIO regmap backend
+Date: Wed, 16 Dec 2026 15:48:00 +0100
+Message-ID: <20261216145317.092269659@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,47 +69,39 @@ Content-Transfer-Encoding: 8bit
 
 From: Pengpeng Hou <hppiscas@163.com>
 
-commit 555a26ea851f1cc1d494e4f270d7622681bbd535 upstream.
+commit 432dccc439e82c8cde4ba5e52f820ae356564229 upstream.
 
-Both the Versatile Express regulator and hwmon drivers match the voltage
-node. The hwmon driver is intended to expose voltage only when the
-regulator driver is not configured; its current guard still claims
-voltage when the regulator is modular.
+lan966x-hwmon.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SENSORS_LAN966X does not select
+REGMAP_MMIO. The driver can therefore be enabled without the
+required register-transport implementation and fail to build.
 
-Use IS_ENABLED for the voltage attributes and match entry. The other
-hwmon sensors remain available.
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 48ed88772446 ("hwmon: Versatile Express hwmon driver")
+Fixes: c8f55be4a1c7 ("hwmon: add driver for the Microchip LAN966x SoC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
-Link: https://patch.msgid.link/179635096045.74470.14679551183623100373@163.com
+Link: https://patch.msgid.link/20261130132053.82864-1-hppiscas@163.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/vexpress-hwmon.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/hwmon/Kconfig |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/hwmon/vexpress-hwmon.c
-+++ b/drivers/hwmon/vexpress-hwmon.c
-@@ -83,7 +83,7 @@ struct vexpress_hwmon_type {
- 	const struct attribute_group **attr_groups;
- };
- 
--#if !defined(CONFIG_REGULATOR_VEXPRESS)
-+#if !IS_ENABLED(CONFIG_REGULATOR_VEXPRESS)
- static DEVICE_ATTR(in1_label, 0444, vexpress_hwmon_label_show, NULL);
- static SENSOR_DEVICE_ATTR_RO(in1_input, vexpress_hwmon_u32, 1000);
- static struct attribute *vexpress_hwmon_attrs_volt[] = {
-@@ -181,7 +181,7 @@ static struct vexpress_hwmon_type vexpre
- };
- 
- static const struct of_device_id vexpress_hwmon_of_match[] = {
--#if !defined(CONFIG_REGULATOR_VEXPRESS)
-+#if !IS_ENABLED(CONFIG_REGULATOR_VEXPRESS)
- 	{
- 		.compatible = "arm,vexpress-volt",
- 		.data = &vexpress_hwmon_volt,
+--- a/drivers/hwmon/Kconfig
++++ b/drivers/hwmon/Kconfig
+@@ -909,7 +909,7 @@ config SENSORS_POWR1220
+ config SENSORS_LAN966X
+ 	tristate "Microchip LAN966x Hardware Monitoring"
+ 	depends on SOC_LAN966 || COMPILE_TEST
+-	select REGMAP
++	select REGMAP_MMIO
+ 	select POLYNOMIAL
+ 	help
+ 	  If you say yes here you get support for temperature monitoring
 
 
