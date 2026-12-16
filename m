@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440566;
-	b=yCSbwFEe4VFtT9YLmZ4672XgF0yPBxR9nygLT0dfx9TeLiSA8ja+YoFo28MmixJ4M5zd
-	 Phe7bNv32FkVDwWajCapWmGhqGLLVE6x6yGTyfQEA8YX9rv0NzHfiGuUTj199fGYt/0hd
-	 W5u/GrDZBB0QqjHg5wme/ViqjRYv/PpjlSCyc9gRvExcDhvADqYCCSrugTLhWu6IsF0qy
-	 +6vf3cGuYbOXjIec8G3yKTi8AEIrPVB+ytmxT2B7SRUP3WHH9e6+PN5chfgHrGl2uqMUw
-	 aEQMKPiN/1I1yln9LQh7g7GnRHBYhxK7lTt/KIPh3TFwB/xXEmTaQyTAA6/jM6UqjVQ==
+	t=1797440568;
+	b=tCjWRUyqiMPA/sKYoqsQrRg5fYp3Uo4MCWdxLGuYvIN20y/MCTZOi4bO+H8bxNckBFHb
+	 lQv0qLmzJWlraHrjf3t6LnOGprHukJ2Zk4CN3njbe5MRBWyJYs/OjQ8++2bueb4sUACmM
+	 Bzn0YBuGs5wTFAXUcWOy8alWYEVqoDZgZx74pWBEYcvGyPydojr0IgSkamp9PYjAlHWND
+	 0PlE39HEvVOeHX3keDBByeHweB6zI/UuZktCZd7SvJCXl2tCkYEzZDCKe7J1j1QMdJCXo
+	 TVWPpy+NjBifUyjgwMf5NnI3mXZc5kregZq5SkTcQDzV+rireoAP/rIBqoof0gHOl2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=4Z/HP17V7aSqY5Ma1vGiLW4wQwmpNfqnx0jg9kAoROc=;
-	b=OwBMZvd5EZ4G+6rL9DDVvJCxa2Gcuh6llI7VsMKItsarY/RD9/NF4JjGJh+3cEnMs9mb
-	 +eByt5HB0WiX+DtDk0o20Z2zvCox4MagexpcXobEZcoljAcIdVgbvok/q0wQBZ6nk5N6S
-	 +drCQBIqAyO6ZRVRqbFTebvtXIpXRvIrf2R3Sm/jGDLbZDTr32yWcI05DAYwLWgpj1WAX
-	 I1PGp6Utq4lkMVS1UR0YY+05XE8CL5WUzImD9SCHprmyg3F4qBiu3MwOqQs9AEyucYwbh
-	 kPFJWwzJdn70jxoPaVaCdUd04DCMynWi4iRZEVI9mA7z0X+gOsN4QP1OjQBUvHgNLjQ==
+	bh=qLa6RghE5IZvoCcLM609wHJo3gNjqu0FfHBdL2hhQvc=;
+	b=TKXLsxfjBSuTcebHmANeQDOSdzo3kLJ2MCRcYq+Dw1i3TTUhjjDdVSjLHFFeGcZo1QXk
+	 B+90Dj1823YRyx7ivKnVk9X1mMd9eeFmPMHVSbk0KYuRgOhGaNCiC8QTOlnGWGSgsX2Lc
+	 xUBxWObYqzn4jJXXc88lSQTDwSciV/oDYa+f5hM6B7Pv5/HE7BP2qqHvH7THB+m/MU5rE
+	 I2xHKoBdZ7TYoW/mH9jLpTSbX+2RAEQ60phNdmlne+nVe16hBqAVQHFo+cdJSivMAAcKQ
+	 rGmFJN2HD5h7/W/P0DNs2Bp/4XyVIqy8xUib4KTy6UpyG2wUlv3VCpMZlFYAVGcwKzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y4Km+zL3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EC5hpozV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 225F0606A320;
-	Wed, 16 Dec 2026 17:02:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8266606A31D;
+	Wed, 16 Dec 2026 17:02:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y4Km+zL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 777A21F00936;
-	Wed, 16 Dec 2026 17:02:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EC5hpozV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36D9A1F00936;
+	Wed, 16 Dec 2026 17:02:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440566;
-	bh=4Z/HP17V7aSqY5Ma1vGiLW4wQwmpNfqnx0jg9kAoROc=;
+	s=korg; t=1797440568;
+	bh=qLa6RghE5IZvoCcLM609wHJo3gNjqu0FfHBdL2hhQvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y4Km+zL3Ne+yds7V61rUHNux5zUfLC9oRb+838i3LmhTDQatuS+wRxECINidIzDVm
-	 RpaXYW16dOTXhb4G8RZNgA6VVB2yGc+VsXBoCb1HNUO/+eICj6Lj0khBy+rp3iF4/t
-	 PCpYR4oVFeJaG6d5esSFu6FNvbbK6ZOfyKWvrWgg=
+	b=EC5hpozVXW8xARlGPmkwmKKdrGYb4cRIHofdA1Zmqags2snPftbTeHr/Z5oO1+2Z4
+	 XIqG4D7eht6ItAt/x6Wq71rxfgqAD0Y98Y9PqByyCW0jJ/hvEaYDmCYNENQbadvVhe
+	 eHVvnKKCdEmShb2jwk2VDkV0mysnswne4R9ptJTo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+	Pufan Jin <cyan2254650260@gmail.com>,
+	Lyude Paul <lyude.paul@maintainer.cc>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 097/747] scsi: ufs: ufs-sprd: Fix vdd-mphy regulator leak on probe failure and remove
-Date: Wed, 16 Dec 2026 15:42:47 +0100
-Message-ID: <20261216145308.293615257@linuxfoundation.org>
+Subject: [PATCH 6.12 115/747] drm/nouveau/intr: do not unmask hardware interrupts while unarmed
+Date: Wed, 16 Dec 2026 15:43:05 +0100
+Message-ID: <20261216145308.765089623@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,55 +68,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+From: Pufan Jin <cyan2254650260@gmail.com>
 
-[ Upstream commit 4be084ac36f95f95e21a1e39207e87326967a73d ]
+[ Upstream commit d6c1a1ed42c251662be6091edf7960210facbfba ]
 
-ufs_sprd_n6_init() enables the vdd-mphy regulator, but nothing ever
-disables it again: the driver has no .exit callback and no other path calls
-regulator_disable(), so the power rail stays enabled after a failed probe
-as well as after driver removal.
+During device initialization in nvkm_device_init(), nvkm_intr_rearm()
+iterates through legacy subdevices and calls nvkm_intr_subdev_add(),
+which calls nvkm_inth_allow() -> nvkm_intr_allow_locked().
 
-The UFS core calls the vops .exit callback from ufshcd_hba_exit(), which
-runs on probe failure and on remove, so an .exit hook is the natural place
-to release the supply.  All other vendor drivers in drivers/ufs/host/
-already provide one.
+nvkm_intr_allow_locked() directly writes to the hardware interrupt
+allow registers (e.g. PMC register 0x160 on GP100/GP10B) to unmask
+the subdevice's interrupt in hardware, and nvkm_inth_allow() then
+restores CPU interrupts via spin_unlock_irqrestore().
 
-Fixes: df7320bac37e ("scsi: ufs: ufs-unisoc: Add support for Unisoc UFS host controller")
-Signed-off-by: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261110065457.1280-1-laixiangwu@cmss.chinamobile.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+However, at this point, device->intr.armed is still false because arming
+is performed only at the end of nvkm_intr_rearm(). On platforms where
+the GPU interrupt is level-triggered and directly wired to an interrupt
+controller (such as Tegra GP10B using GIC SPI 70), any pending interrupt
+assertion immediately triggers the top-level interrupt handler
+nvkm_intr().
+
+In nvkm_intr(), because device->intr.armed is false, the handler bails
+out early and returns IRQ_NONE without reading or clearing the interrupt:
+
+    spin_lock(&device->intr.lock);
+    if (!device->intr.armed)
+        goto done_unlock;
+
+Because the level-triggered line remains continuously asserted, this
+causes an immediate interrupt storm, leading the kernel to disable
+the IRQ line with "nobody cared":
+
+    irq 142: nobody cared (try booting with the "irqpoll" option)
+    handlers:
+    [<...>] nvkm_intr [nouveau]
+    Disabling IRQ #142
+
+Fix this by only writing to the hardware allow/block registers in
+nvkm_intr_allow_locked() and nvkm_intr_block_locked() when
+device->intr.armed is true. While unarmed, only the software interest
+mask (intr->mask) is updated, and nvkm_intr_rearm() will later program
+and unmask the accumulated mask under spin_lock_irq() when arming the
+device.
+
+Fixes: 3ebd64aa3c4f ("drm/nouveau/intr: support multiple trees, and explicit interfaces")
+Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
+Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
+Signed-off-by: Lyude Paul <lyude.paul@maintainer.cc>
+Link: https://patch.msgid.link/20261204113358.191974-1-cyan2254650260@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/ufs/host/ufs-sprd.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/gpu/drm/nouveau/nvkm/core/intr.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-index d220978c2d8c8..f3a65ac7d4306 100644
---- a/drivers/ufs/host/ufs-sprd.c
-+++ b/drivers/ufs/host/ufs-sprd.c
-@@ -269,6 +269,13 @@ static int ufs_sprd_n6_init(struct ufs_hba *hba)
- 	return 0;
+diff --git a/drivers/gpu/drm/nouveau/nvkm/core/intr.c b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+index 36a747f0039e3..905ca05d6dcda 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/core/intr.c
++++ b/drivers/gpu/drm/nouveau/nvkm/core/intr.c
+@@ -91,7 +91,7 @@ static void
+ nvkm_intr_allow_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] |= mask;
+-	if (intr->func->allow) {
++	if (intr->subdev->device->intr.armed && intr->func->allow) {
+ 		if (intr->func->reset)
+ 			intr->func->reset(intr, leaf, mask);
+ 		intr->func->allow(intr, leaf, mask);
+@@ -120,7 +120,7 @@ static void
+ nvkm_intr_block_locked(struct nvkm_intr *intr, int leaf, u32 mask)
+ {
+ 	intr->mask[leaf] &= ~mask;
+-	if (intr->func->block)
++	if (intr->subdev->device->intr.armed && intr->func->block)
+ 		intr->func->block(intr, leaf, mask);
  }
  
-+static void ufs_sprd_n6_exit(struct ufs_hba *hba)
-+{
-+	struct ufs_sprd_priv *priv = ufs_sprd_get_priv_data(hba);
-+
-+	regulator_disable(priv->vregi[SPRD_UFS_VDD_MPHY].vreg);
-+}
-+
- static int ufs_sprd_n6_phy_init(struct ufs_hba *hba)
- {
- 	int ret = 0;
-@@ -397,6 +404,7 @@ static struct ufs_sprd_priv n6_ufs = {
- 	.ufs_hba_sprd_vops = {
- 		.name = "sprd,ums9620-ufs",
- 		.init = ufs_sprd_n6_init,
-+		.exit = ufs_sprd_n6_exit,
- 		.hce_enable_notify = sprd_ufs_n6_hce_enable_notify,
- 		.pwr_change_notify = sprd_ufs_pwr_change_notify,
- 		.hibern8_notify = sprd_ufs_n6_h8_notify,
 -- 
 2.53.0
 
