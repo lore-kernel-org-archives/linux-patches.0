@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434958;
-	b=m1IdJgv/LD01QligJXwldgB7vb+to6T26HMCuofeZAP05C6ywyi9s7nuHe3XqEMuxBx7
-	 KTskIZhGvdZv1QNIgF87odt92OHe71nkDy8wIIhfF7RE8pWS9AMKfB/3EHpjI5jGlg65q
-	 YwNNs9V1XKz14io/l3qAsJ4qFhkYkCYxoVfrtgzBh+ERUKTgWGoAZY5twDIbzicSumOAU
-	 myf8+UkVjMFkHK/Fo8iQNXP3q6V1zNPPNaP37j7ZrYyqZa3mRPIJQhokvuyzrtMWn2M//
-	 9ZzC+iPM9ncuA/BCjEl0H2ihf2SnpfKeuHQcGvHRcoc9Al0Nd7Ho5oYbAe0UFFc85AQ==
+	t=1797434961;
+	b=cH3yLkWAO1N3TGrJ6IEORicSdk7TfkUsKydNYX3thEVIkakMrBqe+yXSKpJyLgux3T7w
+	 VLdA8qstIaSn1AgwpSSPoAKVAadcu0u/1gMQ2pnPi830Kt3/+n4ljYNs8Xolqj+iGc4OT
+	 UhwcWW7IN6nOQLBvlGVtDt7jnoY6U1d8GR6toyazm5jA8tA0Pr0tK6nKooHlwzwo5FpLR
+	 A1DXdwoSmFY7fGWJe0CZrNysAxlj/sQjlfsU621lMS/qIWbvsC1AYn5g5WgAAMqapZ+O9
+	 gXJ/7JN916P3kBV2cz6yqvIW8bOl8nQPhAiD7i+mBrmr2+Gkrkg11yLb4klfXrZlngg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434961;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=LPZ/L3vJ9JCVwDv3p9y5TtPXlo4QgZxsu6sbFngaE4g=;
-	b=ONg355W+PiWFbhEqVs5d3pJFNOmy6oi1cQU7j3hiAuDXvwnHPaGLNjJCoOWFtzArY35h
-	 7edVJcHOckTZRPY7YD+s1/ZpxbBGAaOD4ll2XF6KdxZJxZo6G4bY+y7lQHwH6vrkxMNIp
-	 0EIh4ul3sNaOUllxomKCJxIr3RMLDjS6jjT7VhjVJipk+rG8O68GgBZLhMuDD+ADUrTOC
-	 Fb7s7groKzxNXGGtCPTnqBRtIndxnpuc8jyY2j/4GsD4kS7ctB9aw9mT3PoHJQXqprK+0
-	 Apq168gB5lOfddKrVyEtOWXD3HMZ3ebhIagSmDXusi4siD7LCUAjpXpIzM2sJB36RDg==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Q8NcG0Y3lTH56fgQuXnIDtH+ifgW0iJdo5jvRYG03Sc=;
+	b=vp9iimi0LfpOni10VrxVIML1y3KI7nI3FTuuY9T6/0WYqqXHD3P0gNJqb5yZlvXqTwJW
+	 NjNnJTf8WbVNIk+k81imkyN6ZHW4YQjinJbF3Sfwy9zGUYer0Pz4RmMvMakolZLm05jST
+	 SzZzzJ5jWC9tQCnm/tRvaGKrY0OHvC+Revg88rMXtL4uAqYy/AJxa/NM8BnUNcE9kfGIA
+	 3RKTwqBCxglTm20VN1K/7lALC0Wz5zWoKb3zE0OTDqYcudbPD95Nx4MtuM5ZmEPL35IrQ
+	 orBSIHdqfJMQuRVfGXNjIEQshpQZec7cI0vC/3zq2S9HT6Ja0oy+wrqyTu7wqTdve3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U14zObB8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nhWiJFK4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C4F606A327;
-	Wed, 16 Dec 2026 15:29:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22139606A322;
+	Wed, 16 Dec 2026 15:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=U14zObB8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6B761F01566;
-	Wed, 16 Dec 2026 15:29:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nhWiJFK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76A461F01565;
+	Wed, 16 Dec 2026 15:29:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434958;
-	bh=LPZ/L3vJ9JCVwDv3p9y5TtPXlo4QgZxsu6sbFngaE4g=;
+	s=korg; t=1797434961;
+	bh=Q8NcG0Y3lTH56fgQuXnIDtH+ifgW0iJdo5jvRYG03Sc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U14zObB8iritfUXJcXfu7IX5+8o54YAUsH/Uhuuv6fs7PNZKbnKAu6vskW9338u3H
-	 qssSLbvvYV5i7lsJRY7WaV2B+HvwVr7LmkT+391KpUY2AYlTSCrGpeDPjT986p19Nx
-	 lJig58dpf9dUpzqNiIzKv6ZWR+8ulWRjCJYRS8zQ=
+	b=nhWiJFK41Bj5C6FHRxde7qQy09TqcxWg490XmZx91ZoGx1bD8/Ej3VVPfyyJqabio
+	 CAzRYiKN6ek2z9V98KifA4d1H9QZRKgnBdVm7NzaQiiApqt4CtCjYmqVrA8LYNQqHA
+	 QlVSPP9TS81EScpQCF6Tpc0TYm8ZSvFiuQBjgJqI=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	=?UTF-8?q?Asaf=20Nuri=20Bertizlio=C4=9Flu?= <asafbertizlioglu@gmail.com>,
+	Aveline Noir <jm5905938@gmail.com>,
 	Guenter Roeck <linux@roeck-us.net>
-Subject: [PATCH 7.3 0528/1124] hwmon: (it87) Lock the device while reading the temperature sensor type
-Date: Wed, 16 Dec 2026 15:44:29 +0100
-Message-ID: <20261216145355.710489490@linuxfoundation.org>
+Subject: [PATCH 7.3 0529/1124] hwmon: (coretemp) Fix missing sensors with uneven core counts
+Date: Wed, 16 Dec 2026 15:44:30 +0100
+Message-ID: <20261216145355.737376769@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -61,73 +63,77 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
+From: Aveline Noir <jm5905938@gmail.com>
 
-commit ba608a1c473ef0b0704b9b4ac582217f9e2299b5 upstream.
+commit 19ed1ea2376ae7b3b36b96c0965ec1c918060360 upstream.
 
-show_temp_type() calls it87_update_device() and then get_temp_type().
-it87_update_device() drops data->update_lock before it returns. Since
-commit 6593eac89920 ("hwmon: (it87) Add support to detect sensor type
-AMDTSI"), get_temp_type() no longer uses the cached register values but
-reads IT87_REG_IFSEL, IT87_REG_TEMP_ENABLE and IT87_REG_TEMP_EXTRA from
-the chip. These reads therefore run without update_lock and with SMBus
-access enabled, while the comment above it87_read_value() requires both.
+topology_num_cores_per_package() returns the core count of the package
+with the lowest APIC ID. If another package has more cores, e.g. because
+the BIOS disabled cores on only one CPU, the extra cores get no
+temperature sensors and "Adding Core N failed" is logged.
 
-it87_read_value() and it87_write_value() go through one address/data
-port pair. If a read of tempN_type races with a sysfs store that holds
-the lock, for example set_temp_type(), the address write of one side can
-land between the address and data accesses of the other. The store can
-then write its value to a different register, or the read returns the
-wrong register.
+Use num_possible_cpus() as the limit instead, and allocate the array
+with kvzalloc_objs() so large systems don't need a high-order
+allocation.
 
-Take the lock with it87_lock() around get_temp_type(), as
-set_temp_type() does. get_temp_type() uses none of the cached values, so
-also replace it87_update_device() with dev_get_drvdata(), again as
-set_temp_type() does. This avoids taking update_lock twice and an unused
-refresh of the cached registers.
-
-The missing lock was found by a static check that turns the locking rule
-in a function's comment into a Clang context-analysis requirement on its
-callers.
-
-Fixes: 6593eac89920 ("hwmon: (it87) Add support to detect sensor type AMDTSI")
+Fixes: b89e1255c92b ("hwmon: (coretemp) replace hardcoded core count with dynamic value")
 Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
-Link: https://patch.msgid.link/20261204205016.1788907-1-praneethb2002@gmail.com
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/linux-hwmon/20260516121622.1E9DAC19425@smtp.kernel.org/
+Tested-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+Reviewed-by: Asaf Nuri Bertizlioğlu <asafbertizlioglu@gmail.com>
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Link: https://patch.msgid.link/20261205-coretemp-core-limit-v2-1-e10810df5a3a@gmail.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/hwmon/it87.c |   12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ drivers/hwmon/coretemp.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
---- a/drivers/hwmon/it87.c
-+++ b/drivers/hwmon/it87.c
-@@ -1229,12 +1229,16 @@ static ssize_t show_temp_type(struct dev
- 			      char *buf)
+diff --git a/drivers/hwmon/coretemp.c b/drivers/hwmon/coretemp.c
+index 96d57fe12de6..936c16310c10 100644
+--- a/drivers/hwmon/coretemp.c
++++ b/drivers/hwmon/coretemp.c
+@@ -491,9 +491,10 @@ init_temp_data(struct platform_data *pdata, unsigned int cpu, int pkg_flag)
+ 	struct temp_data *tdata;
+ 
+ 	if (!pdata->core_data) {
+-		int nr_cores = topology_num_cores_per_package();
++		/* Packages can have different numbers of cores */
++		int nr_cores = num_possible_cpus();
+ 
+-		pdata->core_data = kzalloc_objs(struct temp_data *, nr_cores);
++		pdata->core_data = kvzalloc_objs(struct temp_data *, nr_cores);
+ 		if (!pdata->core_data)
+ 			return NULL;
+ 		pdata->nr_cores = nr_cores;
+@@ -531,7 +532,7 @@ static void destroy_temp_data(struct platform_data *pdata, struct temp_data *tda
  {
- 	struct sensor_device_attribute *sensor_attr = to_sensor_dev_attr(attr);
--	struct it87_data *data = it87_update_device(dev);
-+	struct it87_data *data = dev_get_drvdata(dev);
-+	int type, err;
+ 	if (is_pkg_temp_data(tdata)) {
+ 		pdata->pkg_data = NULL;
+-		kfree(pdata->core_data);
++		kvfree(pdata->core_data);
+ 		pdata->core_data = NULL;
+ 		pdata->nr_cores = 0;
+ 	} else {
+@@ -659,7 +660,7 @@ static void coretemp_device_remove(int zoneid)
+ 	struct platform_data *pdata = platform_get_drvdata(pdev);
  
--	if (IS_ERR(data))
--		return PTR_ERR(data);
-+	err = it87_lock(data);
-+	if (err)
-+		return err;
-+	type = get_temp_type(data, sensor_attr->index);
-+	it87_unlock(data);
- 
--	return sprintf(buf, "%d\n", get_temp_type(data, sensor_attr->index));
-+	return sprintf(buf, "%d\n", type);
+ 	ida_destroy(&pdata->ida);
+-	kfree(pdata->core_data);
++	kvfree(pdata->core_data);
+ 	kfree(pdata);
+ 	platform_device_unregister(pdev);
  }
- 
- static ssize_t set_temp_type(struct device *dev, struct device_attribute *attr,
+-- 
+2.56.1
+
 
 
