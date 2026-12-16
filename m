@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435801;
-	b=Wly5/vvrLQ0XJObDZAuQfX/6Bg4V8cmvpSPApmCPh4LSnCYfxuoAai2XJ/OrdsFWUka8
-	 1fYaxRbLM9aqnijgA/X2J9XSCiYc56lspOAvxQLMyTMpIw/O3aGiyt/LdGfBDsEzoGFBx
-	 cY4FjjojScvX/Hw8NQhL+fvRIFF3c8MgR6ZicQxh85Pj7ksM3xiFWKUWsK2+Vra2GxO1B
-	 CCRrwtpE/Sg6cMZMqTV+QJKdl3dKAv2zcPkOp99m/aGanr/zKxc8YVQ0NS0YRPD2Mw2SL
-	 zDD75M8ycPbn7sjHqBUZ67vt5pd1YI7s4qF1+Fnt9UqR5bsNtyMQ3SdEEGYb/SjeiiA==
+	t=1797435803;
+	b=heOmASO7HZ1oQpIZkEkOHlU9E8iAqcHYZLhKQVeu2y6vKERucJaz7Au3KM1hpmWVMnwx
+	 AKqy6BcH/j+1WL3N+94EOIGXfZZ5vp7aMz9Q1ZHsGyKlD4FketJKeds/mHWRGhJlTwZKt
+	 t2P5lrFRNiyEdmBtz33QZL2AErepi5xvDXx++Ob0svFqrYu2HLPrSGIs3QV6ySxWXefcM
+	 0tfYsiI5X2KL1blmWDzp2iYVvGiiZu4j+qE26WlVWJm+rDee+GVUi8NCIKOy3ei8YikXq
+	 D16G5/Gu2bO0K15Usv3NNs11bwpOk977YXF/DyF1nGiArBH6cOdccF/PxEnhi4qrmSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435803;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5+kHbwu+MbvZ+XvOvc1P7WAcsThuQ3Pck+7svO7pQk8=;
-	b=hA4/LU+Vv1yQqyXB29rpqaXic5Us0Qb6XGtKSJQIfQCkA53CuaneS61z6DsGrWDC3NZG
-	 HxFH4E13GkdR6i/JMqjMVSZJCgsZ6urRVW2z2Uga2aYneHzkhY6Athn/54w7hvDvxpp90
-	 p1OfNc3ARVwSgNTkqr7oX8x23AMTOipdle1nViZbPg+tFbGjCxDr9oBbfJC1+HJaQmtPP
-	 tnSluqCXcn823RrD6j/wuacniPAspl0V0kuilzEqJ0kbhLhCmidjFqL8TCUYP6PSlGFhV
-	 swJUEbI5P4PhXGG/kqnsgbdPJTcFiq0hO+uGZxsXsg0uAmN2NnbViMemrcVsczsHLsg==
+	bh=CRK4tfBfdHFVHuwzfCvzEWPsyh4yTdq8XVyOjDr1dB8=;
+	b=b80l25wdhGKVysObZTEw2DVn2f5/SBCfMamyCKvCaohZVtC5A0CxNbGRk5tMNB8gGvRo
+	 wdUL9Lb33FF3aA50pCKcKCryjxyccIyDgqzmAyoThQmGKoxK6nZJ9UENDi5QMu+6X1VnW
+	 rHsw2BwsN3S9bNSk5j8gusAsIPDMnZ1ABNSZnntRz8EAOyI4wGmK4ZvRCuat9U3Tr441K
+	 BMzpk3IpCxbQArAn9bQdwPYAVJmOQdarsYiIGRdIVacOZ7AHzkwtIU3grR1TFmncxTFBU
+	 PT/7ah717j6Ph6J1PkislcgtZUNz4SMkyqAwA//TlrLBMFYVt9IPruKQZEvV9anH6fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TyhMzUzB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ib+MlFXw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EB1606A31D;
-	Wed, 16 Dec 2026 15:43:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C42A7606A31D;
+	Wed, 16 Dec 2026 15:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TyhMzUzB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E9A61F00936;
-	Wed, 16 Dec 2026 15:43:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ib+MlFXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CA01F00936;
+	Wed, 16 Dec 2026 15:43:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435800;
-	bh=5+kHbwu+MbvZ+XvOvc1P7WAcsThuQ3Pck+7svO7pQk8=;
+	s=korg; t=1797435803;
+	bh=CRK4tfBfdHFVHuwzfCvzEWPsyh4yTdq8XVyOjDr1dB8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TyhMzUzBuWhMVBSFCaHJhrUMngUWIliCS3EaA6A6BdODeg2oUc4w27nppFTLiw0FZ
-	 Nk8AyMI/+Y++8lLTQeJnQO/rEVks/rJcgbtlHNiqdEz6WNkvfHdI0WYOSEn4JrRDfM
-	 U4nEoxp0dRC240RV+s/LHaa4Jaip+slt/WTL1WaU=
+	b=Ib+MlFXwHDd5l0950wPP97u9RH2qJ/DasqdOIGJPjJGKVBHkmxMDn2KODqK6k+bcJ
+	 UEW7ITHtiyCA5c1kSN3QCYOkZRZd5t1mi8oJRLa38Gyc+02+qsjhjF+o0zcjno2wdx
+	 cDq/vid3p3m42e6Zg6ywO08EjCK+GnYGixmlDfHM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zijie Zhao <zijie4@illinois.edu>,
-	Weidong Wang <weidongw@illinois.edu>,
-	Allison Henderson <achender@kernel.org>,
+	syzbot+0054fed3dc9085390f51@syzkaller.appspotmail.com,
+	shaos <shawnq1@163.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Jamal Hadi Salim <jhs@mojatatu.com>,
 	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0829/1124] net/rds: tcp: bound the memory held for an incoming message
-Date: Wed, 16 Dec 2026 15:49:30 +0100
-Message-ID: <20261216145403.600862895@linuxfoundation.org>
+Subject: [PATCH 7.3 0830/1124] net/sched: act_gate: bound the cycle time and start time arithmetic
+Date: Wed, 16 Dec 2026 15:49:31 +0100
+Message-ID: <20261216145403.625448458@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,146 +70,150 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weidong Wang <weidongw@illinois.edu>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
 
-commit 9015a3b827aebccbc8d410acecec29915b780b54 upstream.
+commit 836cbd7b947f195b65c8818b7d9c24da6657cb9d upstream.
 
-rds_tcp_data_recv() queues pskb_extract() clones on the incoming
-message until h_len bytes, taken from the peer's header, have arrived.
-The clones are not charged to the socket, so a peer can make the
-receiver hold up to 4 GiB by announcing a large h_len, or over 1 GiB
-for a 1 MiB message sent one byte per segment, as each clone keeps the
-truesize of the skb it was cut from.
+The issue:
+TCA_GATE_BASE_TIME and TCA_GATE_CYCLE_TIME are u64 attributes read into a
+signed ktime_t; a value above S64_MAX turns negative and the cycle
+arithmetic wraps instead of saturating.
 
-Drop the connection when h_len exceeds RDS_MAX_MSG_SIZE, the limit
-rds_sendmsg() enforces since v4.11, and discard the rest of the stream
-until shutdown. Copy, rather than clone, pieces smaller than a quarter
-of their skb's truesize, appending to a linear skb until it is full, so
-that a message holds at most about four times its size.
+With base_time = 1 and cycle_time = 0xffffffffffffffff the start time
+comes out as 0: the timer is armed in the past and every expiry recomputes
+it, so the softirq never finishes.  Neither attribute has ever been
+bounded, so one request stalls a CPU on any kernel that has the action.
 
-Found by an AI code review agent and reproduced under QEMU. The fix and
-changelog were drafted with AI assistance (Claude), then reviewed and
-tested by the submitter.
+Reported by syzbot and independently by shaos; the request below
+reproduces the stall.
 
-Fixes: 70041088e3b9 ("RDS: Add TCP transport to RDS")
+The Fix:
+Cap base_time and cycle_time at KTIME_MAX in the policy.  Both keep NLA_U64
+and 0 stays accepted (a 0 cycle time derives from the entries); the _EXT
+attribute does not drive the timer and stays unbounded.
+
+Work out the part of the cycle still ahead of now and add it with
+ktime_add_safe(), so an unrepresentable expiry saturates instead of
+wrapping into the past.  gate_timer_func() reuses that helper, stores the
+boundary it computes, and restarts the walk at the first entry.
+
+Conditions to recreate the bug:
+CONFIG_NET_ACT_GATE=y.  The action can also be created from a filter,
+where the only capability check is netns-scoped, so a user namespace of
+its own is enough:
+
+  unshare -Urn
+  ip link set lo up
+  tc qdisc add dev lo clsact
+  tc filter add dev lo ingress matchall action gate base-time 1 \
+      cycle-time -1 sched-entry close 1000000
+
+iproute2 parses the attribute as a signed 64-bit value, so -1 reaches the
+kernel as 0xffffffffffffffff.  The raw RTM_NEWACTION path also tests
+netlink_capable() against the init ns; the reproducer writes those values.
+
+The send never returns and the CPU stays in the timer softirq.  With
+softlockup_panic=1 and watchdog_thresh=5 the kernel reports
+
+  watchdog: BUG: soft lockup - CPU#0 stuck for 13s! [poc:832]
+
+with tcf_gate_init() on the stack; on the fixed kernel both requests are
+refused.
+
+Fixes: a51c328df310 ("net: qos: introduce a gate control flow action")
+Reported-by: syzbot+0054fed3dc9085390f51@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=0054fed3dc9085390f51
+Reported-by: shaos <shawnq1@163.com>
+Link: https://lore.kernel.org/netdev/20261022144732.61188-1-shawnq1@163.com/
+Link: https://lore.kernel.org/netdev/20260827191547.4004973-2-kuba@kernel.org/
+Link: https://lore.kernel.org/netdev/20260827121751.33dac8aa@kernel.org/
+Link: https://lore.kernel.org/netdev/DN37NBGPJJG9.2DSVDCKS3UYTV@gmail.com/
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
 Cc: stable@vger.kernel.org
-Cc: Zijie Zhao <zijie4@illinois.edu>
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-Reviewed-by: Allison Henderson <achender@kernel.org>
-Link: https://patch.msgid.link/20261201-h047-send-v3-1-a70043d448b1@illinois.edu
+Signed-off-by: Jamal Hadi Salim <jhs@mojatatu.com>
+Link: https://patch.msgid.link/ACT-WEXM.v5.r0.20261127063407-1@mojatatu.com
+Acked-by: Alexei Starovoitov <ast@kernel.org>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/rds/tcp.h      |    1 
- net/rds/tcp_recv.c |   66 ++++++++++++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 61 insertions(+), 6 deletions(-)
+ net/sched/act_gate.c |   34 +++++++++++++++++++---------------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
---- a/net/rds/tcp.h
-+++ b/net/rds/tcp.h
-@@ -22,6 +22,7 @@ struct rds_tcp_net {
- struct rds_tcp_incoming {
- 	struct rds_incoming	ti_inc;
- 	struct sk_buff_head	ti_skb_list;
-+	bool			ti_tail_copy;	/* last skb is a copy, can be appended to */
- };
+--- a/net/sched/act_gate.c
++++ b/net/sched/act_gate.c
+@@ -38,8 +38,8 @@ static void gate_get_start_time(struct t
+ 				const struct tcf_gate_params *param,
+ 				ktime_t *start)
+ {
+-	ktime_t now, base, cycle;
+-	u64 n;
++	ktime_t now, base;
++	u64 cycle, rem;
  
- struct rds_tcp_connection {
---- a/net/rds/tcp_recv.c
-+++ b/net/rds/tcp_recv.c
-@@ -147,6 +147,15 @@ static void rds_tcp_cong_recv(struct rds
- 	rds_cong_map_updated(map, ~(u64) 0);
+ 	base = ns_to_ktime(param->tcfg_basetime);
+ 	now = gate_get_time(gact);
+@@ -51,8 +51,8 @@ static void gate_get_start_time(struct t
+ 
+ 	cycle = param->tcfg_cycletime;
+ 
+-	n = div64_u64(ktime_sub_ns(now, base), cycle);
+-	*start = ktime_add_ns(base, (n + 1) * cycle);
++	div64_u64_rem(ktime_sub_ns(now, base), cycle, &rem);
++	*start = ktime_add_safe(now, ns_to_ktime(cycle - rem));
  }
  
-+/*
-+ * A clone made by pskb_extract() keeps the truesize of the skb it is cut
-+ * from, however few bytes it holds, and none of it is charged to a socket.
-+ * Pieces smaller than a quarter of that are copied instead, and once a
-+ * copy has started, data is appended to it until it is full. A message
-+ * then holds at most about four times its size.
-+ */
-+#define RDS_TCP_MAX_CLONE_RATIO	4
-+
- struct rds_tcp_desc_arg {
- 	struct rds_conn_path *conn_path;
- 	gfp_t gfp;
-@@ -189,6 +198,7 @@ static int rds_tcp_data_recv(read_descri
- 			 * we've already serialized at a higher level.
- 			 */
- 			skb_queue_head_init(&tinc->ti_skb_list);
-+			tinc->ti_tail_copy = false;
- 		}
+ static void gate_start_timer(struct tcf_gate *gact, ktime_t start)
+@@ -87,8 +87,8 @@ static enum hrtimer_restart gate_timer_f
+ 	gact->current_entry_octets = 0;
+ 	gact->current_max_octets = next->maxoctets;
  
- 		if (left && tc->t_tinc_hdr_rem) {
-@@ -210,20 +220,64 @@ static int rds_tcp_data_recv(read_descri
- 					be32_to_cpu(tinc->ti_inc.i_hdr.h_len);
- 				tinc->ti_inc.i_rx_lat_trace[RDS_MSG_RX_START] =
- 					local_clock();
-+				/*
-+				 * The payload is queued on tinc until the
-+				 * whole message has arrived, so a peer must
-+				 * not announce more than a sender is allowed
-+				 * to send.
-+				 */
-+				if (tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE)
-+					rds_conn_path_drop(cp, false);
- 			}
- 		}
+-	gact->current_close_time = ktime_add_ns(gact->current_close_time,
+-						next->interval);
++	gact->current_close_time = ktime_add_safe(gact->current_close_time,
++						  next->interval);
  
-+		/*
-+		 * After an oversized header the connection is being dropped:
-+		 * consume and discard the rest of the stream until it is shut
-+		 * down, so that the receive queue drains and the shutdown is
-+		 * not held up.
-+		 */
-+		if (!tc->t_tinc_hdr_rem &&
-+		    tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE) {
-+			left = 0;
-+			break;
-+		}
-+
- 		if (left && tc->t_tinc_data_rem) {
- 			to_copy = min(tc->t_tinc_data_rem, left);
+ 	close_time = gact->current_close_time;
  
--			clone = pskb_extract(skb, offset, to_copy, arg->gfp);
--			if (!clone) {
--				desc->error = -ENOMEM;
--				goto out;
-+			/* unreadable (devmem) frags can only be cloned */
-+			clone = skb_peek_tail(&tinc->ti_skb_list);
-+			if (skb_frags_readable(skb) &&
-+			    ((tinc->ti_tail_copy && skb_tailroom(clone)) ||
-+			     skb->truesize > RDS_TCP_MAX_CLONE_RATIO * to_copy)) {
-+				if (!tinc->ti_tail_copy || !skb_tailroom(clone)) {
-+					clone = alloc_skb(min_t(size_t,
-+								tc->t_tinc_data_rem,
-+								SKB_MAX_ORDER(0, 0)),
-+							  arg->gfp);
-+					if (!clone) {
-+						desc->error = -ENOMEM;
-+						goto out;
-+					}
-+					skb_queue_tail(&tinc->ti_skb_list, clone);
-+					tinc->ti_tail_copy = true;
-+				}
-+				to_copy = min_t(size_t, to_copy,
-+						skb_tailroom(clone));
-+				skb_copy_bits(skb, offset,
-+					      skb_put(clone, to_copy), to_copy);
-+			} else {
-+				clone = pskb_extract(skb, offset, to_copy,
-+						     arg->gfp);
-+				if (!clone) {
-+					desc->error = -ENOMEM;
-+					goto out;
-+				}
-+				skb_queue_tail(&tinc->ti_skb_list, clone);
-+				tinc->ti_tail_copy = false;
- 			}
+@@ -101,13 +101,10 @@ static enum hrtimer_restart gate_timer_f
+ 	now = gate_get_time(gact);
  
--			skb_queue_tail(&tinc->ti_skb_list, clone);
+ 	if (ktime_after(now, close_time)) {
+-		ktime_t cycle, base;
+-		u64 n;
 -
- 			rdsdebug("skb %p data %p len %d off %u to_copy %zu -> "
- 				 "clone %p data %p len %d\n",
- 				 skb, skb->data, skb->len, offset, to_copy,
+-		cycle = p->tcfg_cycletime;
+-		base = ns_to_ktime(p->tcfg_basetime);
+-		n = div64_u64(ktime_sub_ns(now, base), cycle);
+-		close_time = ktime_add_ns(base, (n + 1) * cycle);
++		gate_get_start_time(gact, p, &close_time);
++		gact->current_close_time = close_time;
++		next = list_first_entry(&p->entries,
++					struct tcfg_gate_entry, list);
+ 	}
+ 
+ 	gact->next_entry = next;
+@@ -166,13 +163,20 @@ static const struct nla_policy entry_pol
+ 	[TCA_GATE_ENTRY_MAX_OCTETS]	= { .type = NLA_S32 },
+ };
+ 
++static const struct netlink_range_validation gate_time_range = {
++	.min = 0,
++	.max = KTIME_MAX,
++};
++
+ static const struct nla_policy gate_policy[TCA_GATE_MAX + 1] = {
+ 	[TCA_GATE_PARMS]		=
+ 		NLA_POLICY_EXACT_LEN(sizeof(struct tc_gate)),
+ 	[TCA_GATE_PRIORITY]		= { .type = NLA_S32 },
+ 	[TCA_GATE_ENTRY_LIST]		= { .type = NLA_NESTED },
+-	[TCA_GATE_BASE_TIME]		= { .type = NLA_U64 },
+-	[TCA_GATE_CYCLE_TIME]		= { .type = NLA_U64 },
++	[TCA_GATE_BASE_TIME]		=
++		NLA_POLICY_FULL_RANGE(NLA_U64, &gate_time_range),
++	[TCA_GATE_CYCLE_TIME]		=
++		NLA_POLICY_FULL_RANGE(NLA_U64, &gate_time_range),
+ 	[TCA_GATE_CYCLE_TIME_EXT]	= { .type = NLA_U64 },
+ 	[TCA_GATE_FLAGS]		= { .type = NLA_U32 },
+ 	[TCA_GATE_CLOCKID]		= { .type = NLA_S32 },
 
 
