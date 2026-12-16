@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433429;
-	b=ObH5PtOT2ebT060q9+VkLLebTj8vJXRzdOz4vAIK8pZmwDloGPhvHnYe4J1c5Vw5seX0
-	 qkspykKYXyRuluLtYcn41I2qp1h1wrmGNiQNe0K+VfobBt5y3LaOEu8vgbyJMBCqvF53G
-	 Y6F3GO4nb/GLOCgR4oe5DtajnzPzm/bilr/owyHBpeDtPfC20zqoenUjBvc5S8ciYfvBJ
-	 94GZdNPyBPAIvd4D5xzK0mt4l3QfNRqZDjJUVYhmRJ85wDVhd6gnWG4FGMknA1G/HOnrG
-	 R0982fi+OtQIAqVjKFRcg1IeiOZKix50aeetkOoaQ0qM7b+7ein1qaQYOv6nLIxYRQA==
+	t=1797433432;
+	b=WceC3BXJNTuJ0+TlldcMeNGHe/if8ULEU2D1gqG/y32OS7Fw7KNXjKRHpUdsPFPDi7z9
+	 NUu0KWJgMSlD4UdDHMkCqdvbLPk4ECR/R7iX/gaSmG6XSSjb7mASzevoZ597mgpMxlcjO
+	 mCvcOF6kJzEeBh9cUcWohrJw7hn8Z5ScvUkSEr9QeYRmoS1m8jn3DrkfgHmxZxz1Xy+9q
+	 xWL/14VOlqjvKc6juYi3UftTp4wvyV257GofYDWuTxWHSVajv0facYypo+OMZkpWvcu+D
+	 oyMav/O3KVEdmUgLHfzcH4+7ouRkXrRpHVQ16qOYSf6oGv4t8XLCh0lyl0QwSluMf8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433429;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433432;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/LwskN9t3jVvRO/qWMwTSylTbAW8OD2VJJXY0yVMt4A=;
-	b=2k6SPl6InNDG7KbdewVqlpSPhUV6clpUlwZG8d5Z31LqfrYGSK+BT5dZHdDbHXGBjrmT
-	 7jBlceJYh43hnqsK8eIyBNG/rZrLacVwi0d/XWZiHFJR2wBZPWSiejViuJqaV7a20di6m
-	 9N0Je70aAi1WqePdu86DeQ1uHh5a1uXDip3sMOqls35gXCm/GOQhjyz5PUcaCXRLzmNR5
-	 UUV1CjuTPK0KJ3rVC0Zd11/4StaKpp0Xcrt5Qw6Hq83e2fDvLxXxUhABSFga6Z7FjIk9I
-	 mno1/rkkvFtspcLhrfLot448c5/9UTc15eIc9NMAA7/o/OMRs11rKbldtW7Os3mXmXA==
+	bh=mVyDN3/ZEWZZmsEAYIKB2ipxAHPvFP827OYvQD4ChyA=;
+	b=ipwKpaf0ROwxcJkBDO4KIGq5dmlZg4VmNGOVauE7cShIPAdL7lfWg1P2TzTUp4M/zS6T
+	 PwrF9myQbRPAzJ4aiCiIRTtfKfYfAjyvlVHGZ6tx0PL6Jm35Ql0S3Hy0gQ6otKBqqCera
+	 TALfJkrbJTAyCXpSiKPtTRKKxG3Rx9Tg0fHcGaTtSRoPGXSIuMg3Zd4X7ZQ2HPtuf0aY9
+	 jrEsaDxAIHqCEfP5cG+E6t3GaXjXtmg55jhYHFxG44RFlG39Lc8/V54LrfN1/6nzPR4iX
+	 k3whIXHLfnt7tW4ZoA5iYCElynPddY0PZBqT65VbuojNZ3yxQyA0dpRSoIyn4vlXEJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CXOdERxU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LxDsuNYB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A18606A31D;
-	Wed, 16 Dec 2026 15:03:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE4C606A31D;
+	Wed, 16 Dec 2026 15:03:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CXOdERxU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 957121F01562;
-	Wed, 16 Dec 2026 15:03:48 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LxDsuNYB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D4001F01562;
+	Wed, 16 Dec 2026 15:03:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433429;
-	bh=/LwskN9t3jVvRO/qWMwTSylTbAW8OD2VJJXY0yVMt4A=;
+	s=korg; t=1797433431;
+	bh=mVyDN3/ZEWZZmsEAYIKB2ipxAHPvFP827OYvQD4ChyA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CXOdERxUsS1NKX7VIHPu0QmkE5N77HQCx68oMUbjcbmR19LsJXtMspp/HDIUBLY+M
-	 Ep6VS0lJeIFTiv2gGsc5bntoAiAZLvbujs/X1iE9thxEvbh7eLYBa14sJhKLS00JZC
-	 03jC2tWyu/nDgE/abaP/aegTZcwp0mBEt3ILqQfM=
+	b=LxDsuNYB2NYNX0N46jGwznPBsMASqSMWfEM6ZA06Jp86mgBe9keERc23r34DrGU0x
+	 I6ImGtBCWNWNZRCMEi8Wshk9Ue/XzW6TPMiBJ5EzWBW/1R0OdJUSFGQi22NhNnl7X5
+	 1wFjjXHK3FVrkFBGXfzB+vxphfkaJzqWIcEzX3r4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Haishuang Yan <yanhaishuang@cmss.chinamobile.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Qing Wang <wangqing7171@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0163/1124] fou: unclone skb before changing the outer header on receive
-Date: Wed, 16 Dec 2026 15:38:24 +0100
-Message-ID: <20261216145346.652250828@linuxfoundation.org>
+Subject: [PATCH 7.3 0164/1124] perf/core: Preserve parent lost counts in inherited group reads
+Date: Wed, 16 Dec 2026 15:38:25 +0100
+Message-ID: <20261216145346.676485362@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,58 +68,55 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+From: Qing Wang <wangqing7171@gmail.com>
 
-[ Upstream commit 89ca1693647dd3118c4185a02044ec913a3e890b ]
+[ Upstream commit ec8f9151f5ccc4403ee0e8687104b9bff193d389 ]
 
-fou_recv_pull() and gue_udp_recv() shrink the outer IPv4 tot_len or IPv6
-payload_len in place. If the skb is a clone (e.g. AF_PACKET or tc mirred
-holds a copy), that copy sees a wrong outer length.
+perf_read_group() first reads the parent group's lost counts, then
+reads the inherited child group's lost counts to the same slots in
+the read buffer, overwriting the parent group's values.
 
-Call skb_unclone() first, as xfrm{4,6}_udp_encap_rcv() do, and reload
-guehdr afterwards in gue_udp_recv().
+__perf_output_begin() only increments the parent lost_samples count,
+and all the child lost_samples count should be 0. So fix it by the
+easier code '+='.
 
-Found by code review. Tested in a KVM guest with FOU and GUE over IPv4
-and IPv6 while an AF_PACKET socket holds the received frames: the outer
-length it reads is no longer modified.
+Selftest result, by ARM64 qemu(task-clock event):
 
-Fixes: 23461551c006 ("fou: Support for foo-over-udp RX path")
-Fixes: 37dd0247797b ("gue: Receive side for Generic UDP Encapsulation")
-Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261203100311.50445-1-yanhaishuang@cmss.chinamobile.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Version     before-fork forked  child-exit
+Base        495         0       495
+`+=`        496         496     496
+
+Fixes: 119a784c8127 ("perf/core: Add a new read format to get a number of lost samples")
+Suggestions-by: Peter Zijlstra <peterz@infradead.org>
+Signed-off-by: Qing Wang <wangqing7171@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261210055944.3521579-1-wangqing7171@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/fou_core.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ kernel/events/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/net/ipv4/fou_core.c b/net/ipv4/fou_core.c
-index bff4dc488def7..19d8714aac3bb 100644
---- a/net/ipv4/fou_core.c
-+++ b/net/ipv4/fou_core.c
-@@ -55,6 +55,9 @@ static inline struct fou *fou_from_sock(struct sock *sk)
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 48fee445fb414..4628b27895c51 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -6170,14 +6170,14 @@ static int __perf_read_group_add(struct perf_event *leader,
+ 	if (read_format & PERF_FORMAT_ID)
+ 		values[n++] = primary_event_id(leader);
+ 	if (read_format & PERF_FORMAT_LOST)
+-		values[n++] = atomic64_read(&leader->lost_samples);
++		values[n++] += atomic64_read(&leader->lost_samples);
  
- static int fou_recv_pull(struct sk_buff *skb, struct fou *fou, size_t len)
- {
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		return -ENOMEM;
-+
- 	/* Remove 'len' bytes from the packet (UDP header and
- 	 * FOU header if present).
- 	 */
-@@ -177,6 +180,12 @@ static int gue_udp_recv(struct sock *sk, struct sk_buff *skb)
- 	if (validate_gue_flags(guehdr, optlen))
- 		goto drop;
+ 	for_each_sibling_event(sub, leader) {
+ 		values[n++] += perf_event_count(sub, false);
+ 		if (read_format & PERF_FORMAT_ID)
+ 			values[n++] = primary_event_id(sub);
+ 		if (read_format & PERF_FORMAT_LOST)
+-			values[n++] = atomic64_read(&sub->lost_samples);
++			values[n++] += atomic64_read(&sub->lost_samples);
+ 	}
  
-+	if (skb_unclone(skb, GFP_ATOMIC))
-+		goto drop;
-+
-+	/* guehdr may change after unclone */
-+	guehdr = (struct guehdr *)&udp_hdr(skb)[1];
-+
- 	hdrlen = sizeof(struct guehdr) + optlen;
- 
- 	if (fou->family == AF_INET)
+ unlock:
 -- 
 2.53.0
 
