@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438344;
-	b=5P8Rj4G7eRKMKLXwaaGihyp0gp8uEJPOHk5NS1P5/xXpO+AjUzoSo/rFA9fzvrS8wK//
-	 IzS8D9ElKzo6Jc3NxHcCDSiv+jQIENUqYxcFmnAATTKJr8dGBJ6RpjBosSoLaVyivALHF
-	 Cb+09p8n60Ojyv83I/8uWW2gy6RoAinvRm5SbVkbGKu2Auc+6bcD5W7CkCP8WKfXDs9+E
-	 VXWBG6TVDcoVA6hIGRcs/eL+scgsfPqurqfj72mi3VbLySoBwNJJ+CvE65OGvEYpneHCI
-	 SHGk8cqBfv8Qrj7EN6X1swkmwsAXIWRI8k+7z4z7PHVdS1TbGT/smGa7BrXPoItF/dA==
+	t=1797438347;
+	b=nbRS4WEq4P2rDaIsUZHCRj1P2aIXVLNgdU7fDa1/64YCDLvno6JVAWPhyMU8BwRgzCEz
+	 Zhf4hnTCF9VY2xJg8r+2Fw8J+oxuCZlQCbTPs2LEeKGPZczvzpKAtYPJHUtqUAKomuP5F
+	 o4kdC+sHw6xLQ0CumEvTb/asRDwhmwXhSHxfALWuJCtcA718yo1pGDKB3j+1szbJTxP67
+	 eSNBwg/7qqX0S+KF5WTiOh2IKL19/knBs12pfTVUjauWenAuBZHTOJHk07TmT5BBMKh2n
+	 3rILpSFuFPCi+APNhttGHWjfzNm0Y6k4sqc5IIKJhZcRsvHjXyeltWAsI/h4lmpkJIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=TFNxnPQrv124iQnAqIDlvip1BhJPRIUeLfB3nZ/tyLE=;
-	b=b3NUW6hW2aD4+pRCzQ/HAZWXR9lqDabcZK2zbXBHXt8H+Kxf+UN/NuHsRwkNe/pFYubD
-	 POqt6lgOUjr54ftptt3Zc0vzjBOII1g+ujHRsp+DWtwNjBO4MI1/4IjMCkGCEjmoA/CP8
-	 yr4VvB2bA2Mw/4N4hzVh8y+3T6YrJ5obwv8hWtIrWpPR2EvS3Ql75LCfv635NWD1LsmmS
-	 pt/QUPncbfceu8f9o8Phowx4uN2dEyF/7e019yv0RGW06DA5Wc+0jFuUWQ6nCfmRd+HBp
-	 OSCY4LXiX6r5FEQC0AXC0Cw/z+6jio3luXRFZti6k3EBjbZThz2zGKNmWfNyjzkI9Zg==
+	bh=kgvWSPP4+lR5GkJyF7yo2TB6/Cb5CsSfX+vP9mlPWIQ=;
+	b=KrbtPa6C1md4+kf+8qyPbXy3ugBJKIQyID5MbTAbKsWL6M4JtboNu7qHvr43tFfYDY/Y
+	 laeeYaISwEZzmjOYiqatrpWxT8ckiGhSgs751u4J5Z/NT7V5FOfnKrniGKmoTzT7PrLKi
+	 SSg4OT/icMGkMLptMat2Bx5ozUvX7D4UrLXqammWPAyP+eMd+Pc377ZrecTmHimj/2v8m
+	 QWq44AWqSJdkCrvpTkhTHk3pkTZpZHppb8ozCHJaC0Byp6YFVqtYTiS5SosdYIa/1QDz1
+	 97CRc5+/N7tDa7t1TwIKMGCccgfGMub8F+14N6ivb0psdhivkH/IY+bb9iuGDisxR5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J0ZGDEBt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c7xiVqpw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77333606A321;
-	Wed, 16 Dec 2026 16:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46377606A320;
+	Wed, 16 Dec 2026 16:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J0ZGDEBt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4FF1F00936;
-	Wed, 16 Dec 2026 16:25:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c7xiVqpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D6E91F00936;
+	Wed, 16 Dec 2026 16:25:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438344;
-	bh=TFNxnPQrv124iQnAqIDlvip1BhJPRIUeLfB3nZ/tyLE=;
+	s=korg; t=1797438346;
+	bh=kgvWSPP4+lR5GkJyF7yo2TB6/Cb5CsSfX+vP9mlPWIQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J0ZGDEBth4H7LZ07SSHH/mrP0Ha7TT1orgeAu3vmRMZ3jv7pS/vz3MN2FNFuaiQsG
-	 TOUV5PQBS+lJqDOi3wZK2mrDUUoNPru40wjjOIobSsszLtDHPFd08EHKQgtiar44Qt
-	 NsIy1IQlEF2vu4m/YyGbY+AfwYgoA76WkdX9YjmY=
+	b=c7xiVqpwdFPMDCd+SWP0HvuFP6OjcgYcRc5ePiiAy8tzSCZuvGHkFQ9pQArfawNoM
+	 j6M6TcvUJHuu9W60rTVH5bNNeoPmb+9VOD4gjEGHRLwjgj5KFlNZ1FeGmaL/+xK0xd
+	 RYO9m84OR7Zyl+0i/TVDkC0yiO2kQqOZ3LSHc/6Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Ian Forbes <ian.forbes@broadcom.com>,
+	Zack Rusin <zack.rusin@broadcom.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 271/986] Bluetooth: 6lowpan: Always consume the skb in chan_recv_cb
-Date: Wed, 16 Dec 2026 15:42:10 +0100
-Message-ID: <20261216145335.860730795@linuxfoundation.org>
+Subject: [PATCH 6.18 272/986] drm/vmwgfx: Never destroy STDU zeros Screen Target
+Date: Wed, 16 Dec 2026 15:42:11 +0100
+Message-ID: <20261216145335.883062683@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,75 +68,50 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+From: Ian Forbes <ian.forbes@broadcom.com>
 
-[ Upstream commit 0d8f6981f55e28d8fac703bbd0e29bd9496c8b5b ]
+[ Upstream commit d3cbc7400e075eb8b50845fe0bb9fa2ad560df60 ]
 
-The l2cap_chan_ops recv callback takes ownership of the skb on success and
-leaves it to the caller on failure.  chan_recv_cb() violates this: when
-recv_pkt() fails it returns -EAGAIN even though skb_share_check() may
-already have dropped the caller's reference to a shared skb and replaced
-it with a clone.  The L2CAP caller then calls kfree_skb() on the original
-skb, over-releasing it, while the clone is leaked.
+When some VMware clients connect to a VM they query the existing screen
+target information to create a window of the same size. If the VM
+display is asleep and the CRTC is disabled we don't have a screen target
+and the client will not create a window which may lead it to have no
+way of accepting user input.
 
-Make recv_pkt() free the skb on its drop path and have chan_recv_cb()
-always consume the skb and return 0, including the lookup failures, so the
-caller never frees it again.  A dropped packet is accounted in rx_dropped
-and no longer reported as a receive error to L2CAP.
+Without input the VM cannot be awoken and the user is left with a blank
+screen. This can be overcome by using the 'Send Key' command from the
+client's application menu but this is not an ideal experience for users.
 
-Fixes: 11e3ff707278 ("6lowpan: Use skb_cow in IPHC decompression.")
-Assisted-by: OpenCode:claude-sonnet-5.5
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+This can be fixed by always leaving display unit zero with a screen target.
+
+Fixes: 7ef91dcba172 ("drm/vmwgfx: Don't destroy Screen Target when CRTC is enabled but inactive")
+Signed-off-by: Ian Forbes <ian.forbes@broadcom.com>
+Reviewed-by: Zack Rusin <zack.rusin@broadcom.com>
+Signed-off-by: Zack Rusin <zack.rusin@broadcom.com>
+Link: https://patch.msgid.link/20260514153103.1465013-1-ian.forbes@broadcom.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/6lowpan.c | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
-index 9515b82cda688..52e475e00a9fb 100644
---- a/net/bluetooth/6lowpan.c
-+++ b/net/bluetooth/6lowpan.c
-@@ -345,6 +345,7 @@ static int recv_pkt(struct sk_buff *skb, struct net_device *dev,
- 	return NET_RX_SUCCESS;
+diff --git a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
+index 20aab725e53a8..8dd73d405026c 100644
+--- a/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
++++ b/drivers/gpu/drm/vmwgfx/vmwgfx_stdu.c
+@@ -448,6 +448,13 @@ static void vmw_stdu_crtc_atomic_disable(struct drm_crtc *crtc,
+ 		    !new_crtc_state->mode_changed)
+ 			return;
  
- drop:
-+	kfree_skb(skb);
- 	dev->stats.rx_dropped++;
- 	return NET_RX_DROP;
- }
-@@ -356,21 +357,26 @@ static int chan_recv_cb(struct l2cap_chan *chan, struct sk_buff *skb)
- 	struct lowpan_peer *peer;
- 	int err;
- 
-+	/* The skb is always consumed, so never return an error that would
-+	 * make the caller free it again.
-+	 */
- 	peer = lookup_peer(chan->conn);
- 	if (!peer)
--		return -ENOENT;
-+		goto drop;
- 
- 	dev = lookup_dev(chan->conn);
- 	if (!dev || !dev->netdev)
--		return -ENOENT;
-+		goto drop;
- 
- 	err = recv_pkt(skb, dev->netdev, peer);
--	if (err) {
-+	if (err)
- 		BT_DBG("recv pkt %d", err);
--		err = -EAGAIN;
--	}
- 
--	return err;
-+	return 0;
++		/* Never destroy DU 0's ST so that the VM client always has a
++		 * window to accept input from. Otherwise we may never receive
++		 * input to wake the VM when the CRTC is disabled during idle.
++		 */
++		if (stdu->base.unit == 0)
++			return;
 +
-+drop:
-+	kfree_skb(skb);
-+	return 0;
- }
- 
- static int setup_header(struct sk_buff *skb, struct net_device *netdev,
+ 		ret = vmw_stdu_destroy_st(dev_priv, stdu);
+ 		if (ret)
+ 			DRM_ERROR("Failed to destroy Screen Target\n");
 -- 
 2.53.0
 
