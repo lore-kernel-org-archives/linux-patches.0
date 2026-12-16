@@ -1,54 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444134;
-	b=l6BNat/haV1kBj0sFxGLKVgMsz9rNgn6H9dv+dBivcvmH2aWeiXXayIEEM2TG/Y3zUdQ
-	 aEhCV5IKRcjEvwCEKmYtt8CKiJSjo4zTlOM528qOmj8y2fFd3SyBn/KsBT34+d30OLe33
-	 rCKMInhDsYi9s/DFmAr5Q4UlN3cdS2wW3ukniiOv/KEu3emM7YVk3mBc8CcQLcArCJWtP
-	 r7KK30g5yAa4kJo6deSeFVYRY5ZS9vALhL/tStGMu2zUqc3H3dNZ1QS5fm1iJOjEdLZu+
-	 Qt5Q8RK95BsBQKN7uuQUTJ/vZeqFqMBRvQuXanSBZiAWeEknnncv6oy0emTZ0lu9b7w==
+	t=1797444136;
+	b=4X6z++MOm1MIwCeLz1ifJvis+LJVGzdA+zXfr0yJ0ftLuxNg5sBqqHR1X6oEO7XFfY3i
+	 pYYO923Dsx33Q75W9o6Wx+S/nrq04Hcs/Bkoc43CtYC0pnee0pOnKj81oHPH2vl2KW5Dg
+	 jQnTceOO9NtVON4Rd+szCb+kRRuiaSYYOBgJDEx6NnOPs3JBxJf0LbrCDmdyKE05BscBY
+	 YIF8JKf7BLeveIb6csRy401tuOitLhkp3wK7ZfHFz5DrDUwADydgDkBuh+mxLnpDMNw00
+	 yPynh0E/9johMr+4LwjL7/xvnY1xCmIKoMoZ+6OUHSOXuHRGH4+I5xPIaYsNSu7Q4fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444134;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444136;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rvMVg1k6wY8UQ9Ocgg3ByDUncUZSKSUqiKxSMiVNRWQ=;
-	b=N1fUixb3wHkT9d6tfTQpwqBqqxDAjrF62tdXux1IH6T7/TS0eA3Bi+UmBI6PpFfqvLEd
-	 IQQ9R7ZD/0RsAaiF10gSBZ//CzBmtKpyC9bbDXFv9BhCU8h3vBFwgvi9hyk4iFEbXKaK2
-	 2RZIMmo+WLJdfV/VCmdct1LwU7+pV5FMEHc3eKTuZJgeY+yCQJxwPGK/SG9oMsDdrGiCt
-	 d2o+o162mNsPPJqsjAFSqO9WWeuCt7DljzMWE8Ta9CazMqdn7+eHzEDhXWlm4n/Mz2d72
-	 itCBgtSZhWBJHd1XvWDVzfP0ctTJwdkB9vhjjPAkTwhRz7+EpPOpVTF1lmuAA6NPO4w==
+	bh=mrfK69aF8Alic4c013BhBaetn8tOuTNb/7O6F6YTfCQ=;
+	b=wr/+S95n7p7ffZCmwLWH+QnLS3srKJTU0KjWFmTvefyqGPFKxT+rFm5Ko49uPr0NH7mK
+	 mLY0QY/hST4B6mRViTwNLzJ5+pQ4MccJJiwImY3Upy9opxR73zINuaoLRk1tl1oI4DGjD
+	 zd7StaQiN/+9rZbFEdWsvHQwP3YVJvwaeF/qiqy9Ab0S2PxmKxNdQL696m7q7iBBi9gBZ
+	 r2yebwaDwfgjoxCJGtcK7YNQTncohmBVbfeeHQvukbnN/jqNnDhOoZdBT28/usVl92RxG
+	 mDYBtOH/KS7IN+sVRLndQkFKngMN/Arvh9lP6qLGLIodCjL7ykEA+R1qkVRUA5Aw6ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGMD3Gpy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GOe9VQtn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D0B606A31D;
-	Wed, 16 Dec 2026 18:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB8E5606A31D;
+	Wed, 16 Dec 2026 18:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGMD3Gpy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58C9F1F00936;
-	Wed, 16 Dec 2026 18:02:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GOe9VQtn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BD391F00936;
+	Wed, 16 Dec 2026 18:02:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444133;
-	bh=rvMVg1k6wY8UQ9Ocgg3ByDUncUZSKSUqiKxSMiVNRWQ=;
+	s=korg; t=1797444136;
+	bh=mrfK69aF8Alic4c013BhBaetn8tOuTNb/7O6F6YTfCQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PGMD3GpyuU1/SxWn5cpIABZoUWez6DPLaO+VP/ozt9y8mzA0NuCD5FrGewb/5F/MH
-	 RGeulIdX6v/8LEqTRaUxCKm4ff7T29bS+M1e7I+mzBZugtIUxHs7Mlj5dyMLW9DLrY
-	 BhTPN2PIQzBL/Chy8OQ5A2+Fvx/qv2kYsQne9qus=
+	b=GOe9VQtnDYojRSYKSMFgr1/pezCsZSh9rLWVSuFd0VVQ/hdldl39cGV07E0YUMZqc
+	 WV/SR8DIsZvCAp4vOkrI8AzfskckEtsKrYJC2oBXg9GM34YgLVl920Qw+KLqIqStIi
+	 etLh/sk9Lcu9TSN8c0jZsUJQOrPOF8X1X/m916AA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
 	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.6 612/631] pmdomain: imx8m-blk-ctrl: Remove the power notifier on probe failure
-Date: Wed, 16 Dec 2026 15:53:08 +0100
-Message-ID: <20261216145310.532697979@linuxfoundation.org>
+Subject: [PATCH 6.6 613/631] pmdomain: imx: gpc: remove all initialized power domains
+Date: Wed, 16 Dec 2026 15:53:09 +0100
+Message-ID: <20261216145310.556741053@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -70,42 +67,74 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+From: Guangshuo Li <lgs201920130244@gmail.com>
 
-commit 4ea9ccc93ed7c3e220541a668da49d2d3c4c9a04 upstream.
+commit 13659f7901f2fb0e0651708f0bd6fda8db72b2fe upstream.
 
-If devm_of_platform_populate() fails, the probe returns leaving the
-power notifier registered on the bus power domain, while the memory
-holding it is released. Remove it.
+imx_gpc_old_dt_init() initializes all power domains described by
+of_id_data->num_domains, while imx_gpc_remove() only removes the PU and
+ARM domains.
 
-Fixes: 9cb6d1b39a8f ("soc: imx: imx8m-blk-ctrl: Scan subnodes and bind drivers to them")
+Use the match data to remove all initialized power domains in reverse
+order. Release the PU clocks after the PU domain is removed.
+
+This issue was found by manual code inspection.
+
+Fixes: 5a42d1198901 ("soc: imx: gpc: fix imx6sl gpc power domain regression")
 Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/sashiko-outbox-227073@kernel.org
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Reviewed-by: Peng Fan <peng.fan@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/pmdomain/imx/imx8m-blk-ctrl.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/pmdomain/imx/gpc.c |   28 +++++++++++++++++-----------
+ 1 file changed, 17 insertions(+), 11 deletions(-)
 
---- a/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-+++ b/drivers/pmdomain/imx/imx8m-blk-ctrl.c
-@@ -344,10 +344,12 @@ static int imx8m_blk_ctrl_probe(struct p
+--- a/drivers/pmdomain/imx/gpc.c
++++ b/drivers/pmdomain/imx/gpc.c
+@@ -512,7 +512,9 @@ static int imx_gpc_probe(struct platform
  
- 	ret = devm_of_platform_populate(dev);
- 	if (ret)
--		goto cleanup_provider;
-+		goto cleanup_notifier;
+ static void imx_gpc_remove(struct platform_device *pdev)
+ {
++	const struct imx_gpc_dt_data *of_id_data;
+ 	struct device_node *pgc_node;
++	unsigned int num_domains;
+ 	int ret;
  
- 	return 0;
+ 	pgc_node = of_get_child_by_name(pdev->dev.of_node, "pgc");
+@@ -529,19 +531,23 @@ static void imx_gpc_remove(struct platfo
+ 	if (!pgc_node) {
+ 		of_genpd_del_provider(pdev->dev.of_node);
  
-+cleanup_notifier:
-+	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
- cleanup_provider:
- 	of_genpd_del_provider(dev->of_node);
- cleanup_pds:
+-		ret = pm_genpd_remove(&imx_gpc_domains[GPC_PGC_DOMAIN_PU].base);
+-		if (ret) {
+-			dev_err(&pdev->dev, "Failed to remove PU power domain (%pe)\n",
+-				ERR_PTR(ret));
++		of_id_data = device_get_match_data(&pdev->dev);
++		if (!of_id_data)
+ 			return;
+-		}
+-		imx_pgc_put_clocks(&imx_gpc_domains[GPC_PGC_DOMAIN_PU]);
+ 
+-		ret = pm_genpd_remove(&imx_gpc_domains[GPC_PGC_DOMAIN_ARM].base);
+-		if (ret) {
+-			dev_err(&pdev->dev, "Failed to remove ARM power domain (%pe)\n",
+-				ERR_PTR(ret));
+-			return;
++		num_domains = of_id_data->num_domains;
++		while (num_domains--) {
++			ret = pm_genpd_remove(&imx_gpc_domains[num_domains].base);
++			if (ret) {
++				dev_err(&pdev->dev,
++					"Failed to remove %s power domain (%pe)\n",
++					imx_gpc_domains[num_domains].base.name,
++					ERR_PTR(ret));
++				return;
++			}
++
++			if (num_domains == GPC_PGC_DOMAIN_PU)
++				imx_pgc_put_clocks(&imx_gpc_domains[num_domains]);
+ 		}
+ 	}
+ 
 
 
