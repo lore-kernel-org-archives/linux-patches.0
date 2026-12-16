@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442568;
-	b=Q6yShScaB8XnBY/modBCt2uv5LzrGirckEbMaZxM4elkLKV5FyciF9eWTYJk6YDKWuK1
-	 JX22f/OYndtD2fi/joiXWEYy4TR1H/u/SPG7H+PFLef1kZh8z1fsczzw7W2OYZVNov6Bq
-	 +b6zh3g9K1IkdscbyujWydin1+0kfNkattBMz5ehzTTBlhZcecJUiNkZvlhWLf3qxCx83
-	 JEV4ZAeA9G/uUQspcuSYvPzfwiQzOa7Kitu/1hgVVJULvtb4Q8nNa4GGzWxA093xLm+oQ
-	 R68IMGrM+Kz3xZgfkcPkOoscYKrWtzFJWa5gCYokC9gq/o2/vIz0nC4dFywqFdtZEcA==
+	t=1797442571;
+	b=q/JtGtbNrnHIm8Siz16z5SiGqoT1H8bA1ENfQYrgTeQTuUVyl5cuzH80r4aGlK2h4Pij
+	 0qckzfW5YP6T0OmO7YttLqzDh5FLzAtsuIansO7AVGU1Jv3UJyxWzAQZ3uffyJKyYDErF
+	 /amI1Nz9MUbIPofZKifakYPMgV1sjCl5WFjqoPeNx49HWgjPEoby5CS8XmGwEcMfgF7cQ
+	 l7W3et8E+N+WP+Dd7nNAhfzBbJ9tb0vhX16+BaZqSQEp9Mvtn8jihnxwxuV+aVDm52rst
+	 Cy2mpihe9ku4LbkwlkOOq4+dXkP0ng7eg+72o4kHiaMwkxeIN7OsaG9MYCRU8fhF4MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442568;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442571;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VcNbS+ieikSQCpXzGkqLa1PhYx8OWk7B+75kOsz5fzA=;
-	b=zeGp01MSQmk1maMubJgtbsbCFcarZJXr1Wegri6Nkx2TtOlWVzyunlsEVHjiLHx/oK48
-	 fLIF2OdrfNOpknQ4DJTbHa0V98BUHagW4LO+8rQOY32iZJMhjgL+UjnPqvD1tNJJicPQz
-	 BvvKaPH+t/F17AmglEkIqcB9VGnrqyI089Rg0XkPNo+MurfAExMbApbmuyYzGq/K1+Ujj
-	 vd/ciIpzBR+1ggTgMEY72YIqjcvpNJgRQZDX4V2zQEmWt4KRIEmR86M6KFQvBFx3XtzNs
-	 mBtWoZDLPA2zxxEjQROvpA+u2w4a2iOR4+hBxeqVjiquLXKFReQxiGqDtVwlELAqeSg==
+	bh=JQKaSIfIltyJTh+hm0W/voaazFHQ4i9sxTjNyphYI1s=;
+	b=mBesvWznC/P0VaC2vNT2yRLAlhnziNMUuIyPxkSDp/J7nj6lqVg7WUMC7s3Y53e4hAww
+	 KmvjEUQx96pYaenNcrT0q+PMmy6hka9Ug2+zSCt09MplUqtgN8EAYgqgpr7d+2cT0+WKI
+	 m4wl+on15VMDo/7nVfsvU37wsXAAnanSrGe3Cn1/CSrpcg0j4TcuHKs8bu4mfe6fG3D3T
+	 eYTFJ/cFHWDBF01bs9uPOaVa9izujkSE/9aBEwZRDgmZhZkn2gNueyB66bpxlJtrenuMu
+	 lwtv9sN/KhUeRN4ICuuoas7CK2gDZ4FaRqY/fhbWsmPeRb8FEzliUJkvhGQD+UFQzBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRVcMN5G;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVCC931m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA23606A320;
-	Wed, 16 Dec 2026 17:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29DEA606A31D;
+	Wed, 16 Dec 2026 17:36:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cRVcMN5G
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF0E1F00936;
-	Wed, 16 Dec 2026 17:36:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xVCC931m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F4DD1F00936;
+	Wed, 16 Dec 2026 17:36:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442568;
-	bh=VcNbS+ieikSQCpXzGkqLa1PhYx8OWk7B+75kOsz5fzA=;
+	s=korg; t=1797442571;
+	bh=JQKaSIfIltyJTh+hm0W/voaazFHQ4i9sxTjNyphYI1s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cRVcMN5Ga5nTtmM0mUQ5aZ5GxpNeQakyXSBqMNr1Ye/3+If82xiNfdDyi3HEtFGdr
-	 YhpQaQG45Pq+MkP+FACYahxTGN6gUBXArUqFiuE1lkgPH9wka88/u5jHIFgYwWri2t
-	 Evg58iJvY2MKraFBq5DXAnAnB3zDezJiGRm7w2ZU=
+	b=xVCC931m4+wAdDIGpxS9NbaBQ4IgWdqgVMiDXFzceVnzs+FKu8bfcuxumUrGykJrp
+	 oMq3bbR8We8u0JnpjZhPt2vXrbaMnC3dgDaPtWoVB4fTBwZQMI7CoQ9xaeLyx1Uqh8
+	 Kp6YWALeSmXfOMIBz725FgwZvTbIvvvp1bOqXJA4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Steve French <stfrench@microsoft.com>,
-	Wentao Guan <guanwentao@uniontech.com>
-Subject: [PATCH 6.6 075/631] smb: move create_durable_reconn to common/smb2pdu.h
-Date: Wed, 16 Dec 2026 15:44:11 +0100
-Message-ID: <20261216145256.044521245@linuxfoundation.org>
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 084/631] xhci: check for halted host before accessing virt devices in xhci_check_args()
+Date: Wed, 16 Dec 2026 15:44:20 +0100
+Message-ID: <20261216145256.291425533@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,179 +67,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ChenXiaoSong <chenxiaosong@kylinos.cn>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-commit 5003ad718af7705d6a519445a897843fac88167a upstream.
+[ Upstream commit 7d692f99a9e918867c6d8b273608ef426fd715c2 ]
 
-The fields in struct create_durable_reconn_req and struct create_durable
-are exactly the same, so remove create_durable_reconn_req from server,
-and use typedef to define both create_durable_req_t and
-create_durable_reconn_t for a single struct.
+xhci_resume() may halt and reset xHC. It then frees all virt devices
+without holding xhci->lock, before the host is reinitialized and
+started again.
 
-Rename the following places:
+xhci_check_args() reads xhci->devs[udev->slot_id], and only checks
+for a halted host after it has dereferenced the virt device.
 
-  - struct create_durable -> create_durable_req_t
-  - struct create_durable_reconn_req -> create_durable_reconn_t
+If an URB is submitted while the virt devices are freed, this can lead
+to a NULL pointer dereference, or a use-after-free of a virt device
+whose rings and contexts were already freed.
 
-The documentation references are:
+This is possible during runtime resume. Userspace can allow a device
+opened via usbfs to runtime suspend with USBDEVFS_ALLOW_SUSPEND, and
+still submit URBs to it.
 
-  - SMB2_CREATE_DURABLE_HANDLE_REQUEST   in MS-SMB2 2.2.13.2.3
-  - SMB2_CREATE_DURABLE_HANDLE_RECONNECT in MS-SMB2 2.2.13.2.4
-  - SMB2_FILEID in MS-SMB2 2.2.14.1
+Check for a halted host first in xhci_check_args(). XHCI_STATE_HALTED is
+set under xhci->lock by xhci_halt() before the virt devices are freed,
+and cleared only when xhci_start() starts the host again.
 
-Descriptions of the struct fields:
-
-  - __u8  Reserved[16]: DurableRequest field of SMB2_CREATE_DURABLE_HANDLE_REQUEST.
-                        A 16-byte field that MUST be reserved.
-  - __u64 PersistentFileId: Persistent field of 2.2.14.1 SMB2_FILEID
-  - __u64 VolatileFileId: Volatile field of 2.2.14.1 SMB2_FILEID
-  - struct Fid: Data field of SMB2_CREATE_DURABLE_HANDLE_RECONNECT.
-                An SMB2_FILEID structure, as specified in section 2.2.14.1.
-
-Suggested-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Acked-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Steve French <stfrench@microsoft.com>
-Stable-dep-of: 73cd6295d01d ("ksmbd: fix durable reconnect context parsing")
-Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Fixes: 203a86613fb3 ("xhci: Avoid NULL pointer deref when host dies.")
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://patch.msgid.link/20261127121755.281420-3-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/smb2pdu.c |   23 +++++++++++------------
- fs/smb/common/smb2pdu.h |    4 ++--
- fs/smb/server/smb2pdu.c |    6 +++---
- fs/smb/server/smb2pdu.h |   12 ------------
- 4 files changed, 16 insertions(+), 29 deletions(-)
+ drivers/usb/host/xhci.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -2266,21 +2266,20 @@ SMB2_tdis(const unsigned int xid, struct
- 	return rc;
- }
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 872fc123f52bc..bab988155c224 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1440,6 +1440,14 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
+ 	}
  
--
--static struct create_durable *
-+static create_durable_req_t *
- create_durable_buf(void)
- {
--	struct create_durable *buf;
-+	create_durable_req_t *buf;
- 
--	buf = kzalloc(sizeof(struct create_durable), GFP_KERNEL);
-+	buf = kzalloc(sizeof(create_durable_req_t), GFP_KERNEL);
- 	if (!buf)
- 		return NULL;
- 
- 	buf->ccontext.DataOffset = cpu_to_le16(offsetof
--					(struct create_durable, Data));
-+					(create_durable_req_t, Data));
- 	buf->ccontext.DataLength = cpu_to_le32(16);
- 	buf->ccontext.NameOffset = cpu_to_le16(offsetof
--				(struct create_durable, Name));
-+				(create_durable_req_t, Name));
- 	buf->ccontext.NameLength = cpu_to_le16(4);
- 	/* SMB2_CREATE_DURABLE_HANDLE_REQUEST is "DHnQ" */
- 	buf->Name[0] = 'D';
-@@ -2290,20 +2289,20 @@ create_durable_buf(void)
- 	return buf;
- }
- 
--static struct create_durable *
-+static create_durable_req_t *
- create_reconnect_durable_buf(struct cifs_fid *fid)
- {
--	struct create_durable *buf;
-+	create_durable_req_t *buf;
- 
--	buf = kzalloc(sizeof(struct create_durable), GFP_KERNEL);
-+	buf = kzalloc(sizeof(create_durable_req_t), GFP_KERNEL);
- 	if (!buf)
- 		return NULL;
- 
- 	buf->ccontext.DataOffset = cpu_to_le16(offsetof
--					(struct create_durable, Data));
-+					(create_durable_req_t, Data));
- 	buf->ccontext.DataLength = cpu_to_le32(16);
- 	buf->ccontext.NameOffset = cpu_to_le16(offsetof
--				(struct create_durable, Name));
-+				(create_durable_req_t, Name));
- 	buf->ccontext.NameLength = cpu_to_le16(4);
- 	buf->Data.Fid.PersistentFileId = fid->persistent_fid;
- 	buf->Data.Fid.VolatileFileId = fid->volatile_fid;
-@@ -2611,7 +2610,7 @@ add_durable_context(struct kvec *iov, un
- 		iov[num].iov_base = create_durable_buf();
- 	if (iov[num].iov_base == NULL)
- 		return -ENOMEM;
--	iov[num].iov_len = sizeof(struct create_durable);
-+	iov[num].iov_len = sizeof(create_durable_req_t);
- 	*num_iovec = num + 1;
- 	return 0;
- }
---- a/fs/smb/common/smb2pdu.h
-+++ b/fs/smb/common/smb2pdu.h
-@@ -1263,7 +1263,7 @@ struct create_posix {
- } __packed;
- 
- /* See MS-SMB2 2.2.13.2.3 and MS-SMB2 2.2.13.2.4 */
--struct create_durable {
-+typedef struct {
- 	struct create_context_hdr ccontext;
- 	__u8   Name[8];
- 	union {
-@@ -1273,7 +1273,7 @@ struct create_durable {
- 			__u64 VolatileFileId;
- 		} Fid;
- 	} Data;
--} __packed;
-+} __packed create_durable_req_t, create_durable_reconn_t;
- 
- /* See MS-SMB2 2.2.13.2.5 */
- struct create_mxac_req {
---- a/fs/smb/server/smb2pdu.c
-+++ b/fs/smb/server/smb2pdu.c
-@@ -2852,7 +2852,7 @@ static int parse_durable_handle_context(
+ 	xhci = hcd_to_xhci(hcd);
++
++	/*
++	 * Check halted before touching virt devices. Resume halts the host and
++	 * frees all virt devices without xhci->lock if it needs to be reset.
++	 */
++	if (xhci->xhc_state & XHCI_STATE_HALTED)
++		return -ENODEV;
++
+ 	if (check_virt_dev) {
+ 		if (!udev->slot_id || !xhci->devs[udev->slot_id]) {
+ 			xhci_dbg(xhci, "xHCI %s called with unaddressed device\n",
+@@ -1455,9 +1463,6 @@ static int xhci_check_args(struct usb_hcd *hcd, struct usb_device *udev,
  		}
- 		case DURABLE_RECONN:
- 		{
--			struct create_durable_reconn_req *recon;
-+			create_durable_reconn_t *recon;
+ 	}
  
- 			if (dh_info->type == DURABLE_RECONN_V2 ||
- 			    dh_info->type == DURABLE_REQ_V2) {
-@@ -2862,12 +2862,12 @@ static int parse_durable_handle_context(
- 
- 			if (le16_to_cpu(context->DataOffset) +
- 				le32_to_cpu(context->DataLength) <
--			    sizeof(struct create_durable_reconn_req)) {
-+			    sizeof(create_durable_reconn_t)) {
- 				err = -EINVAL;
- 				goto out;
- 			}
- 
--			recon = (struct create_durable_reconn_req *)context;
-+			recon = (create_durable_reconn_t *)context;
- 			persistent_id = recon->Data.Fid.PersistentFileId;
- 			dh_info->fp = ksmbd_lookup_durable_fd(persistent_id);
- 			if (!dh_info->fp) {
---- a/fs/smb/server/smb2pdu.h
-+++ b/fs/smb/server/smb2pdu.h
-@@ -68,18 +68,6 @@ struct preauth_integrity_info {
- 
- #define DURABLE_HANDLE_MAX_TIMEOUT	300000
- 
--struct create_durable_reconn_req {
--	struct create_context_hdr ccontext;
--	__u8   Name[8];
--	union {
--		__u8  Reserved[16];
--		struct {
--			__u64 PersistentFileId;
--			__u64 VolatileFileId;
--		} Fid;
--	} Data;
--} __packed;
+-	if (xhci->xhc_state & XHCI_STATE_HALTED)
+-		return -ENODEV;
 -
- struct create_alloc_size_req {
- 	struct create_context_hdr ccontext;
- 	__u8   Name[8];
+ 	return 1;
+ }
+ 
+@@ -3928,7 +3933,14 @@ static void xhci_free_dev(struct usb_hcd *hcd, struct usb_device *udev)
+ 	if (ret <= 0 && ret != -ENODEV)
+ 		return;
+ 
++	/* Halted host returns -ENODEV before virt device is checked */
++	if (!udev->slot_id || !xhci->devs[udev->slot_id])
++		return;
++
+ 	virt_dev = xhci->devs[udev->slot_id];
++	if (virt_dev->udev != udev)
++		return;
++
+ 	slot_ctx = xhci_get_slot_ctx(xhci, virt_dev->out_ctx);
+ 	trace_xhci_free_dev(slot_ctx);
+ 
+-- 
+2.53.0
+
 
 
