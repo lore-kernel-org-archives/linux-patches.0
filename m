@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436476;
-	b=4WJ0eK6pQqnY0keQtFOnH6GKlWaHQ9FmBFEIWdTMR3Y2vjaMiD85uLxsqMn64h5bRqVW
-	 KrP/4WfYwc/saqBZN6vrZsy98OgT+XYZwdIEjQq8onyVlQo2Pzr81PE4szBIf60m2Swmq
-	 UtufA4el5gLBrliy4CZn+VD9ntgrZ2fBl1urDte3IKP2UEAQNhhggUc035piaKPP2iO82
-	 LLxSGZ9I1zSdxE+fyfAmSWXd0rrbCQOit79YPozrUgTUs0U8sosUwghaivTRT23yl0ARz
-	 2wDUJECpcza8XPMtj72wvoXRzWd72TLLIiTwMXjSX3OsXZVXIV1jrWb7LB6RYu2ryow==
+	t=1797436479;
+	b=W/fH5vpRX8U+kG2xezAGMuUDK3E3DCLFbkcadf8aVNmzTABM8rk9VJaeVf2b5ZR6iM50
+	 TcnWrflbZ+Fk34LP1PZrNDZ+mqIbmWc3r4svgVG9OdUnqCsL6wuLUD2LmlMudFDp4Vq1T
+	 BVrtfwWKmQqrpCbwT5+7WI2KjNg1+AItDgiqVo1egpUcb9ljipMDpf3O1uUyWsz0W9yr6
+	 +2VbmEJpnrn4blCHLbOjyZ16KdL0AC450WxskqwbV4A7yCf4EE34JNQArMhhUOxQmJhXL
+	 b21iREwOpP+puvOsjGww1uCFbjG1Nt8BufYg1JglmfhcTcmYRwpmWnD59do4UJNKM6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HIyqHd7Fgt+CdVnezLHhLUpqzpsyiLwOLqaRi7mnmlo=;
-	b=QOCYQ2+qL/eedpWufkjcimAnE1d3oV3xRA+QE3v+g3SQCvdu7dFsMuX4ipv4F2tx+9tk
-	 RhIxeWs8dmZuWiYhjqmPymyvQP5lMBhW41BrYcBT4iSyzP6WeI+3NLJIhJGhe5MNselCe
-	 XUhuiyQs2LbR50jzCnq71t8g8NaXWqii8GiQXOhH6UpsVN/oJv310lRoNykJGUfESSHzL
-	 08sHdGiLGC6egDhQwlEu7yAZcgaebJBPLtck95vzIhrESOqTm/zOlK93EB4tJ/TdPajak
-	 UYbXe2M5pHt/UtPgitUNVSJ2H1GxJniyisKGW1I7/p8Ud7BvTR7Je+jr/c2tHAuH4dg==
+	bh=R/05ch1dToDB9K38iSZMF1BXkMVd3WZ7B+42l2vlAZw=;
+	b=xJtfnlfs9F/8Ucsnl0tZvhByw2P6mO5nuedJYyUjmGRSeaPmDXhnXKHh2oZUCg1q9s4r
+	 BD8Gf6k8iWuvPtq5W3D4VjIusQUzTONGmaZ8LkW49X/DzmZU1sQ5esIvYlkwfZYRYQajV
+	 NzOITuBASp37jjVsXDBoKNPJXYc4YLZFMJyJgc0Ppa0qfAVpjDA1/tJAZNPEjSw0iQTYE
+	 AH5K8qmorp3/zcMMRkSoqhkDOdUfsoyxPwT4ZYwarkbjC2on24OiU/kETjRbgo1HFuAaA
+	 dWztfKAQ4Davd6kb3K4Ly71Ih8jLct4siAQMgGzMMOES1Qo4qSV35MZWUJjXt2+K2oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d59GqxT6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLi72y46;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 209F5606A689;
-	Wed, 16 Dec 2026 15:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3E9606A31D;
+	Wed, 16 Dec 2026 15:54:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d59GqxT6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 729D11F00936;
-	Wed, 16 Dec 2026 15:54:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLi72y46
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3D11F00936;
+	Wed, 16 Dec 2026 15:54:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436476;
-	bh=HIyqHd7Fgt+CdVnezLHhLUpqzpsyiLwOLqaRi7mnmlo=;
+	s=korg; t=1797436478;
+	bh=R/05ch1dToDB9K38iSZMF1BXkMVd3WZ7B+42l2vlAZw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d59GqxT6VomlNCkIIssvk+aIJNZyDI5KcIZXfzHyMR38VMXWbPTtx1YVvjy7g6MzV
-	 e89yEtQHBlnaTCaxgruRTOF/SZ+MtCmXrqjFuCaLRYOmRD4mwpzg1OpFT19bV+ql21
-	 4vVo716CD6ugSRRRf345jxaEqO0nT9x+/HxQ8VSM=
+	b=OLi72y46nqxD9lwsLmcde42sEEmn6RKuIjesFKerTK7YQoUUZZQUyOP6iWaNejvou
+	 0ET0RZiAzMqyTPEdQJbiqmxOS/WIpQKZtmNVKhzGWLJ53YHC16HtvIEOByuNV/yGH7
+	 YEIZLLNeCxYF6bHXW1KlimQHANp2XYgTc9A2nzs8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Fredric Cover <fredric.cover.lkernel@gmail.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 1031/1124] smb: client: convert DFS target node name from cache charset on mount
-Date: Wed, 16 Dec 2026 15:52:52 +0100
-Message-ID: <20261216145408.582764342@linuxfoundation.org>
+	Petr Vaganov <petrvaganoff@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 7.3 1022/1124] selinux: fix uninit-value in selinux_socket_connect_helper()
+Date: Wed, 16 Dec 2026 15:52:43 +0100
+Message-ID: <20261216145408.359782688@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,66 +67,89 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Fredric Cover <fredric.cover.lkernel@gmail.com>
+From: Petr Vaganov <petrvaganoff@gmail.com>
 
-commit fa72921a0c9b1ec3d1bcf07a7003cb239a39705c upstream.
+commit 1b1cc7056350690d9408bdd7c097777b29774282 upstream.
 
-parse_dfs_target() converts @path_consumed to the mount charset using
-dfs_consumed_to_local(), but @ref->node_name from the DFS referral cache
-is still encoded in UTF-8 (cache_cp).
+During fuzz testing, the following issue was discovered:
 
-In dfs_parse_target_referral(), passing @ref->node_name directly to
-cifs_build_devname() and smb3_parse_devname() copies UTF-8 bytes into
-ctx->UNC and ctx->prepath (and mixes encodings when @prepath from
-@full_path is also non-empty). On mounts using a non-UTF-8 iocharset
-such as iso8859-1, subsequent path checks re-encode these strings to
-UTF-16LE using local_nls, corrupting non-ASCII characters on the wire
-and causing initial mount to fail with -ENOENT.
+BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
+ net/netlabel/netlabel_kapi.c:1144
+ netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
+ selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569
+ selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597
+ selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
+ selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
+ security_socket_connect+0x83/0x130 security/security.c:4708
+ __sys_connect_file net/socket.c:2049 [inline]
+ __sys_connect+0x19f/0x270 net/socket.c:2066
+ __x64_sys_connect+0x3e/0x50 net/socket.c:2072
 
-Convert @ref->node_name from cache_cp to ctx->local_nls with
-dfs_cache_local_path() before building the device name so ctx->UNC and
-ctx->prepath stay in the mount charset.
+Local variable address created at:
+ __sys_connect+0x94/0x270 net/socket.c:2061
 
-Tested against Samba with iocharset=iso8859-1 and iocharset=utf8 for
-both DFS link referrals with a non-ASCII target subpath and mounts with
-an additional non-ASCII prepath, including reconnects.
+selinux_socket_connect_helper() does not validate addrlen against
+sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
+A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
+uninitialized sin_addr from the kernel stack.
 
-Fixes: c870a8e70e68 ("cifs: handle different charsets in dfs cache")
+Add addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP
+block, folding in the existing AF_UNSPEC early return. Drop the
+now-redundant checks from inside the TCP/SCTP block.
+
+Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+
 Cc: stable@vger.kernel.org
-Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+[PM: backtrace trim due to line length, drop bogus 'Fixes:' tag]
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/dfs.c |   10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ security/selinux/hooks.c |   22 ++++++++++++++--------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
---- a/fs/smb/client/dfs.c
-+++ b/fs/smb/client/dfs.c
-@@ -23,9 +23,10 @@
- int dfs_parse_target_referral(const char *full_path, const struct dfs_info3_param *ref,
- 			      struct smb3_fs_context *ctx)
- {
--	int rc;
- 	const char *prepath = NULL;
-+	char *node_name = NULL;
- 	char *path;
-+	int rc;
- 
- 	if (!full_path || !*full_path || !ref || !ctx)
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -5316,11 +5316,21 @@ static int selinux_socket_connect_helper
+ 	if (addrlen < offsetofend(struct sockaddr, sa_family))
  		return -EINVAL;
-@@ -40,7 +41,12 @@ int dfs_parse_target_referral(const char
- 			prepath++;
- 	}
  
--	path = cifs_build_devname(ref->node_name, prepath);
-+	node_name = dfs_cache_local_path(ref->node_name, ctx->local_nls);
-+	if (IS_ERR(node_name))
-+		return PTR_ERR(node_name);
-+
-+	path = cifs_build_devname(node_name, prepath);
-+	kfree(node_name);
- 	if (IS_ERR(path))
- 		return PTR_ERR(path);
+-	/* connect(AF_UNSPEC) has special handling, as it is a documented
+-	 * way to disconnect the socket
+-	 */
+-	if (address->sa_family == AF_UNSPEC)
++	switch (address->sa_family) {
++	case AF_UNSPEC:
++		/* connect(AF_UNSPEC) has special handling, as it is a documented
++		 * way to disconnect the socket
++		 */
+ 		return 0;
++	case AF_INET:
++		if (addrlen < sizeof(struct sockaddr_in))
++			return -EINVAL;
++		break;
++	case AF_INET6:
++		if (addrlen < SIN6_LEN_RFC2133)
++			return -EINVAL;
++		break;
++	}
  
+ 	/*
+ 	 * If a TCP or SCTP socket, check name_connect permission
+@@ -5343,14 +5353,10 @@ static int selinux_socket_connect_helper
+ 		switch (address->sa_family) {
+ 		case AF_INET:
+ 			addr4 = (struct sockaddr_in *)address;
+-			if (addrlen < sizeof(struct sockaddr_in))
+-				return -EINVAL;
+ 			snum = ntohs(addr4->sin_port);
+ 			break;
+ 		case AF_INET6:
+ 			addr6 = (struct sockaddr_in6 *)address;
+-			if (addrlen < SIN6_LEN_RFC2133)
+-				return -EINVAL;
+ 			snum = ntohs(addr6->sin6_port);
+ 			break;
+ 		default:
 
 
