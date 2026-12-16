@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438175;
-	b=3weYHGoRxBlr7++hWmBRGX2QyDp2+Y0XKgfD94IxkHV74qONH+AMqXONZJFeKNdyhf9C
-	 R53bQXW1z3Y7KIri8XqnWbceC8t/4pV6ChYc3RV02zllXS8ZzO+9vubryD2/rQSHhS9c+
-	 sVVWiCVkzkv1oLUk0YesbHWvYS++B18gPG+lnokaFbM79THDcSPHOpGLon92kI0RSDS9s
-	 Ena95IokNpBBKm6o9Ukt+dNGYb6J1+TDEG1cdeNCP7pXu+1C61BWN47mGG2yiyQze3W26
-	 FyjvzckJdVTk8+QqU5EMXa+hghHuW2t2kta1LkXx6llcyD/4EKc72ZYoK18KBDoAvUg==
+	t=1797438178;
+	b=Ttjd3YHSTY7IweXFi4v1A27SikJm6APS5fFbwy7T1+NK+J/z1XImpHWvhbVnbJUvtdvx
+	 MpF8L/cnvUHqqOYysEsEm0pZTfVoUUaIPH07D1XCsdVuuALisBiK3v+EEVv2vNNi/0zAj
+	 AVIxItuzcp3VtkMIAHSr85NnYM8GziXcWC7ufnmCY9FSPwQ49xJIcoU2OnQL9ajNkdpu2
+	 TiS3+0qL8P2/V1oXJ9nnS2w0p7TwkgrPmBGXm5JoCLsZ/UgSC4tJw/Kea/8ETpG0Z3QiQ
+	 QWb1ES7CM+2S1fQCtcDwu1P2e4DDR2spespSAseWGnFHtDFTVlrPW/qZumCDfgoi2Kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438175;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438178;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=11nxmS5ST79FG6aYIRCW4jcUq5+bctzrQDmPhmEMRss=;
-	b=AC/X0yT3dcnD8o5eV+Ppptse11PonLfzzjB4Vj23lnH44nxVtqgnHzVgt6e9fFWJUXJd
-	 FPiYmG9bPfvyaHQndsKg2bzhTIVVtO66k26PJaYL6fTnyY70JGQ91UwKCjm+mKu3cMZLw
-	 R0kxVFToK6F4qnY8ug2uw35FD2urQ/dRqSeIqnGt0fcdA85V6YyIovbJhWM+Wjtofw+Te
-	 LSaqj0AgiQEz3IMMCmYBFfyCVPxWv+e7jzeVmtTsdwv8Bv6j8s5wtJMxapOdWYNbfv4VC
-	 f7Fxd7kXCpvnpVMryyXuN+xv/jn33PZDI0jsCTZEK/ijRDA708qzrRm/xativUnPbXA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c0ffCz9QF8XPEyuG3dGxqaJDw8RDWGlEkjISqN/02MU=;
+	b=jtvLSwejLOaFjBzAumNk2dBJwLCofKCA6xK8Pv96Lj8iWpptA8BnrEeZKs338luRspnN
+	 uBWYyjj2p3RJ9uPKwVS/rCUIK0UvZ5C9H1epje+l/O5uZlOoOhWhMDkV4qJrqUU8vBa4j
+	 uW+i4MLYqjcpnAdWjM9Yu2WJPQI+sM6VBn+mPG6+6MsJMLg5OtHPmgb6tiQNNyNAKwgEx
+	 bIWgoroUNMiEY2BOeVulX6qvmNXswGoFgdNOyeUwCGMlAtEG44iPX3WSHZmYNqgQRpQhX
+	 9WNs6LdtbF4nMR1z2A/9hr0Imavs2N1R77G5eP6UdK+NW3dDx1+bnBe5Jbt6xvGUSzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zoSS7sm/";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNje1Le1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD578606A320;
-	Wed, 16 Dec 2026 16:22:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E51606A320;
+	Wed, 16 Dec 2026 16:22:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zoSS7sm/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17BB11F01562;
-	Wed, 16 Dec 2026 16:22:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PNje1Le1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E122F1F01562;
+	Wed, 16 Dec 2026 16:22:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438175;
-	bh=11nxmS5ST79FG6aYIRCW4jcUq5+bctzrQDmPhmEMRss=;
+	s=korg; t=1797438178;
+	bh=c0ffCz9QF8XPEyuG3dGxqaJDw8RDWGlEkjISqN/02MU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zoSS7sm/DvjEc0JFe/fc0Wz7fRkFkSPwruCty/6Gf3igPogD//gxB5+t9JOitimn8
-	 235H8W9eVLREisWqlMhl2W/+V0arhyASLkl3NMf2e1fsQCutF1P3opn083UW0ENmfM
-	 WfWnsBCLoFG1hitmLHVsFlPTxuVmEZoITNwhliSE=
+	b=PNje1Le1j6rtI5fssdVw5BhvY7TAeWxTojdmah6zi0lK0VpLKQDcmHpYwk6kUyqGM
+	 ic5XxSmtTuzo9q9Cl3qEq9ss+s/VVuJhYIBSmxyhsv8FUrCobn9D3zeTdbIHR2S+wz
+	 HRm0AmiaAvneg63dHREijgwEpBoAdehVBDmar4v4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clegoffic@baylibre.com>,
-	Cristian Marussi <cristian.marussi@arm.com>,
-	Linus Walleij <linusw@kernel.org>,
+	Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>,
+	Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 249/986] pinctrl: scmi: map the schmitt trigger enable to its SCMI type
-Date: Wed, 16 Dec 2026 15:41:48 +0100
-Message-ID: <20261216145335.376855913@linuxfoundation.org>
+Subject: [PATCH 6.18 250/986] accel/qaic: Harden checks in BO execute and wait IOCTLs
+Date: Wed, 16 Dec 2026 15:41:49 +0100
+Message-ID: <20261216145335.398822895@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,49 +62,69 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Clément Le Goffic <clegoffic@baylibre.com>
+From: Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>
 
-[ Upstream commit 5786097b380d053310ee8a63d8adc047b480bebb ]
+[ Upstream commit d48ea86919434695da12d280dccab72b094397e1 ]
 
-PIN_CONFIG_INPUT_SCHMITT_ENABLE was sent as INPUT_MODE, which drives
-the input buffer, and PIN_CONFIG_INPUT_SCHMITT, a threshold, as
-INPUT_SCHMITT, which only takes 0 or 1. Send the enable as
-INPUT_SCHMITT and refuse the threshold, the protocol has no type for
-it.
+send_bo_list_to_device() does not validate if the BOs the user passes
+through DRM_QAIC_EXECUTE_BO and DRM_QAIC_PARTIAL_EXECUTE_BO IOCTLs are
+attached to the DBC provided. This allows the user to slice and attach
+BOs to one DBC, and execute them over another DBC.
 
-Fixes: eb524cb651b7 ("pinctrl: Implementation of the generic scmi-pinctrl driver")
-Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
-Reviewed-by: Cristian Marussi <cristian.marussi@arm.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+The same case applies for qaic_wait_bo_ioctl() as well, as it neither
+checks if the BO is sliced, nor if it is attached to the passed DBC.
+
+Fixes: ff13be830333 ("accel/qaic: Add datapath")
+Signed-off-by: Youssef Samir <youssef.abdulrahman@oss.qualcomm.com>
+Reviewed-by: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+[jhugo: Fix minor typos in commit text]
+Signed-off-by: Jeff Hugo <jeff.hugo@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261106194434.4062205-1-youssef.abdulrahman@oss.qualcomm.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pinctrl/pinctrl-scmi.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ drivers/accel/qaic/qaic_data.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/drivers/pinctrl/pinctrl-scmi.c b/drivers/pinctrl/pinctrl-scmi.c
-index a98ed20ab3e70..4968379bcf3de 100644
---- a/drivers/pinctrl/pinctrl-scmi.c
-+++ b/drivers/pinctrl/pinctrl-scmi.c
-@@ -246,11 +246,8 @@ static int pinctrl_scmi_map_pinconf_type(enum pin_config_param param,
- 	case PIN_CONFIG_INPUT_ENABLE:
- 		*type = SCMI_PIN_INPUT_MODE;
- 		break;
--	case PIN_CONFIG_INPUT_SCHMITT:
--		*type = SCMI_PIN_INPUT_SCHMITT;
--		break;
- 	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
--		*type = SCMI_PIN_INPUT_MODE;
-+		*type = SCMI_PIN_INPUT_SCHMITT;
- 		break;
- 	case PIN_CONFIG_MODE_LOW_POWER:
- 		*type = SCMI_PIN_LOW_POWER_MODE;
+diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
+index ebb2bab7a4c2b..de8cb4bc158a8 100644
+--- a/drivers/accel/qaic/qaic_data.c
++++ b/drivers/accel/qaic/qaic_data.c
+@@ -1227,6 +1227,11 @@ static int send_bo_list_to_device(struct qaic_device *qdev, struct drm_file *fil
+ 			goto unlock_bo;
+ 		}
+ 
++		if (bo->dbc->id != dbc->id) {
++			ret = -EINVAL;
++			goto unlock_bo;
++		}
++
+ 		if (is_partial && pexec[i].resize > bo->base.size) {
+ 			ret = -EINVAL;
+ 			goto unlock_bo;
+@@ -1741,6 +1746,17 @@ int qaic_wait_bo_ioctl(struct drm_device *dev, void *data, struct drm_file *file
+ 	}
+ 
+ 	bo = to_qaic_bo(obj);
++
++	if (!bo->sliced) {
++		ret = -EINVAL;
++		goto put_obj;
++	}
++
++	if (bo->dbc->id != dbc->id) {
++		ret = -EINVAL;
++		goto put_obj;
++	}
++
+ 	timeout = args->timeout ? args->timeout : wait_exec_default_timeout_ms;
+ 	timeout = msecs_to_jiffies(timeout);
+ 	ret = wait_for_completion_interruptible_timeout(&bo->xfer_done, timeout);
 -- 
 2.53.0
 
