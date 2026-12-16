@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438787;
-	b=OPCctvXon7rZAIbDB6ugEIBTOYZvkPf6AC975KDJbh1M2ylDeCvouVR2/qz38THKQzhT
-	 wwYjA9a7uIlL2I+kLOium7cEAxd/basjt0eBgtJxKL14pG/kFTb1f6J6Rw6952v8qb1JX
-	 TV54DvT/e7+4MG0L3CJGl8iTbyGxS6Brwr8RDgK48NpO6s6OrIXhdd5jzbH5CMWIiNFh9
-	 11VLhOYVJzybTu8Y99vBwa1mwmUYJM2ru8ydIum4JzGWtPapB0KKGbezWHVEmxQkbcvEC
-	 zKpF2TTXMwz2lTJHAJ+pgjZeoFMiyOglZ9EoIiK+nIVgWEVTGysYRC/HlzO/ZyGIvKA==
+	t=1797438790;
+	b=kEjX37kHLZWoE43SnfJSfXn3An3yH4eTgG8xhQ2loUUxWIweuYX2DePc0y+V9gRnxtpL
+	 wDGs1ZR36yYBFZNS7B8bvPUEP7Cz7IU/0TxK+Mo4IqbOCW1YhnwaoRqJ/8yfPzqhOWpDh
+	 1TeVVJqrJ0F9KSKsEsYCy5x07oGb6Uf/AwaLA8r4KLElDejvn9DZmJABvYzp1xqTMkQO9
+	 zg7p9BLWjGAhluO3YH8jlL2yrwC6EK9ifuBCkAHHWMK5JQb0KCGc1dVQDHR51f2poXVxq
+	 v1aiBkvWOXTtszHzi6NsEjNBLuQb0iT9wqamATcJHVj4cKw4q29K49YJfV/CTrEYTdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438790;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rWNzKCMNTE4E4YGNoexg8LKh8Pb8SXyImtBZdypauEA=;
-	b=2LmHiHR5CWzuYjx0MMuzKqrl9ROaP3UcMaqkft+fZ+ijQ1Wcwh4lxA7O9KDP85yYwIvK
-	 6RG4LGbvOAt+/MLiS5cIocyVsimPqABO4PdH4dmRnnSIRczohHulqnnZ4EJbNedfI/8wt
-	 GFMR7r7/W0/XtVEChxxgvN6AzfBKHAtaAjhY7LaAt7GbKmT89F50nlzoJ9HVoAP28sUTW
-	 snvaGsC5g8Z5KuXf4NKUM4OYFlxOvcCHfAfZBs3C2jK7BvHQBZD/J75DavGFu3QPm0xM2
-	 sQE6P+/SAJ4azta0hT0SMJ0HviXecMATOj6H5w83gDnY5Zmcgw15hH4lXeXcxtKclDg==
+	bh=axPaWjypbD1UFIwww4K1Cte63wz7utrdihFUYaQA4Tk=;
+	b=5hXHczazWDd1CbNiW9MlSgXM5HyPbokXGrpdl9i8x2pauq3bu5wKDFhKLIdNibphOtBK
+	 qM53SXsRftUbRQ8wyuPPp7UY+RZeYosi6UOJUH80jJCBjAsLXm5hfDqSz9fGLQZPU/jeR
+	 NOnGrMjWAdNApVi6JsDaY59JlkrbGpA9T0MO0+fPRg2i/InnvzjiBJ5MLj6XUrU6PM/wz
+	 MT5iGJQAiTkvIQZxlUN3Kt5iSmfBXys+c/OUAiApoBzl0bSWbshxIxNXN76OOJmxebNgB
+	 +QMJfPlvqkZJPgYcQg7FZzAY79CqQWa0nGN2qhOMCsJboP37oLpwyj1ZhF1E1svOzaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y3lZO6AD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LZi1vbZo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66A48606A320;
-	Wed, 16 Dec 2026 16:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 400CB606A32C;
+	Wed, 16 Dec 2026 16:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y3lZO6AD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E221F01562;
-	Wed, 16 Dec 2026 16:33:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LZi1vbZo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928DC1F01562;
+	Wed, 16 Dec 2026 16:33:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438787;
-	bh=rWNzKCMNTE4E4YGNoexg8LKh8Pb8SXyImtBZdypauEA=;
+	s=korg; t=1797438790;
+	bh=axPaWjypbD1UFIwww4K1Cte63wz7utrdihFUYaQA4Tk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y3lZO6ADZr/HFZpAk4Sf/jUqSJo1Z8kCKfQchxENxAza3kOV8+KKcmkx0nMRtIt5u
-	 Fquxmb8LdR50wp0Nn7rSuTP7V02stj8ATA532YntylcxTcn8iZjnzDDUJcBa/QMnUS
-	 M3YMFxJ5/v3+sgI/6PzIOfde2XjIzSwlV9C8uDjI=
+	b=LZi1vbZo0QK/0X22Um/Vz494qrGYQm8mDGIdrfO6AuAfmVD2/9Pm9eJXWRvdvbCwi
+	 Cf0W1ekLSyAtzaYNcIwzN/YjIFhI3S6LWsXbsL4lP4VfYnnumcxSWqBaXZG53bYCql
+	 lmiEwExcsdyR0sUywvrRSKZ5DRJDlGE9G8S1F118=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guanglei Zhu <zhugl3@xiaopeng.com>,
-	Weibin Liu <liuwb@xiaopeng.com>,
+	Stanley Jhu <stanleyjhu@google.com>,
+	Alexey Charkov <alchark@flipper.net>,
 	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
-Subject: [PATCH 6.18 466/986] scsi: mpt3sas: Validate data_out size before SMP link-reset check
-Date: Wed, 16 Dec 2026 15:45:25 +0100
-Message-ID: <20261216145340.237545162@linuxfoundation.org>
+Subject: [PATCH 6.18 467/986] scsi: rpmb: core: Guard frame requests and teardown with mutex
+Date: Wed, 16 Dec 2026 15:45:26 +0100
+Message-ID: <20261216145340.261441980@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,84 +68,134 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Weibin Liu <liuwb@xiaopeng.com>
+From: Stanley Jhu <stanleyjhu@google.com>
 
-commit efd68f17acca65f581b9f2fa9ba50c8643ab544d upstream.
+commit e0696bf65006d888c713ff54269c7fd32bbe62a7 upstream.
 
-_ctl_do_mpt_command() handles MPI2_FUNCTION_SMP_PASSTHROUGH by reading
-data[1] and data[10] of the data_out buffer to detect SMP link-reset
-requests. The non-IMMEDIATE path sets data = data_out after checking only
-for a NULL pointer, so a payload shorter than 11 bytes can read past the
-end of the buffer, and out-of-bounds bytes can unexpectedly set
-ioc_link_reset_in_progress and ignore_loginfos.
+rpmb_route_frames() invokes the provider callback without serialization,
+which causes two races:
 
-However, a short SMP request is not invalid: SMP_REPORT_GENERAL, for
-example, can use an 8-byte payload. Rejecting every data_out smaller than
-11 bytes would break valid requests.
+ 1. Concurrent callers on the same rpmb_dev interleave multi-frame
+    authenticated sequences on the region's single result register and
+    receive each other's responses without error.
 
-Instead, require enough data only when checking for a link reset, and keep
-sending the request normally otherwise. The IMMEDIATE path reads from the
-request frame rather than data_out, so data_out_sz does not apply to it.
+ 2. rpmb_dev_unregister() calls device_del() and allows the parent provider
+    device to be freed while an in-flight rpmb_route_frames() call still
+    dereferences rdev->dev.parent, causing a use-after-free.
 
-Fixes: f92363d12359 ("[SCSI] mpt3sas: add new driver supporting 12GB SAS")
-Cc: stable@vger.kernel.org # 3.8+
-Reviewed-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
-Link: https://patch.msgid.link/20261029073316.4188569-1-liuwb@xiaopeng.com
+Serialize rpmb_route_frames() and rpmb_dev_unregister() with a mutex in
+struct rpmb_dev and clear descr.route_frames on unregistration so new
+requests fail with -ENODEV. Also update the stale kerneldoc note advising
+providers to unregister from their parent release callback, which cannot
+run while the child rpmb_dev still holds a parent reference.
+
+Fixes: 1e9046e3a154 ("rpmb: add Replay Protected Memory Block (RPMB) subsystem")
+Cc: stable@vger.kernel.org
+Signed-off-by: Stanley Jhu <stanleyjhu@google.com>
+Tested-by: Alexey Charkov <alchark@flipper.net>
+Link: https://patch.msgid.link/20261112004112.3059801-2-stanleyjhu@google.com
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/scsi/mpt3sas/mpt3sas_ctl.c |   18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ drivers/misc/rpmb-core.c |   20 ++++++++++++++++++--
+ include/linux/rpmb.h     |    3 +++
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
---- a/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-+++ b/drivers/scsi/mpt3sas/mpt3sas_ctl.c
-@@ -57,9 +57,13 @@
- #include <linux/io.h>
- #include <linux/uaccess.h>
+--- a/drivers/misc/rpmb-core.c
++++ b/drivers/misc/rpmb-core.c
+@@ -45,6 +45,8 @@ EXPORT_SYMBOL_GPL(rpmb_dev_put);
+  * @rsp:	rpmb response frames
+  * @rsp_len:	length of rpmb response frames in bytes
+  *
++ * Context: Might sleep.
++ *
+  * Returns: < 0 on failure
+  */
+ int rpmb_route_frames(struct rpmb_dev *rdev, u8 *req,
+@@ -53,6 +55,10 @@ int rpmb_route_frames(struct rpmb_dev *r
+ 	if (!req || !req_len || !rsp || !rsp_len)
+ 		return -EINVAL;
  
-+#include <scsi/sas.h>
++	guard(mutex)(&rdev->lock);
++	if (!rdev->descr.route_frames)
++		return -ENODEV;
 +
- #include "mpt3sas_base.h"
- #include "mpt3sas_ctl.h"
+ 	return rdev->descr.route_frames(rdev->dev.parent, req, req_len,
+ 					rsp, rsp_len);
+ }
+@@ -62,6 +68,7 @@ static void rpmb_dev_release(struct devi
+ {
+ 	struct rpmb_dev *rdev = to_rpmb_dev(dev);
  
-+/* PHY operation byte in an SMP PHY Control request */
-+#define SMP_PHY_CONTROL_OP_OFFSET	10
++	mutex_destroy(&rdev->lock);
+ 	ida_free(&rpmb_ida, rdev->id);
+ 	kfree(rdev->descr.dev_id);
+ 	kfree(rdev);
+@@ -123,8 +130,9 @@ EXPORT_SYMBOL_GPL(rpmb_interface_unregis
+  * rpmb_dev_unregister() - unregister RPMB partition from the RPMB subsystem
+  * @rdev: the rpmb device to unregister
+  *
+- * This function should be called from the release function of the
+- * underlying device used when the RPMB device was registered.
++ * This function should be called from the remove or unbind callback of the
++ * underlying device used when the RPMB device was registered, never from
++ * a device release callback.
+  *
+  * Returns: < 0 on failure
+  */
+@@ -133,6 +141,12 @@ int rpmb_dev_unregister(struct rpmb_dev
+ 	if (!rdev)
+ 		return -EINVAL;
  
- static struct fasync_struct *async_queue;
- static DECLARE_WAIT_QUEUE_HEAD(ctl_poll_wait);
-@@ -959,13 +963,17 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
- 		Mpi2SmpPassthroughRequest_t *smp_request =
- 		    (Mpi2SmpPassthroughRequest_t *)mpi_request;
- 		u8 *data;
-+		bool immediate;
- 
- 		if (!ioc->multipath_on_hba) {
- 			/* ioc determines which port to use */
- 			smp_request->PhysicalPort = 0xFF;
- 		}
--		if (smp_request->PassthroughFlags &
--		    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE)
++	scoped_guard(mutex, &rdev->lock) {
++		if (!rdev->descr.route_frames)
++			return 0;
++		rdev->descr.route_frames = NULL;
++	}
 +
-+		immediate = smp_request->PassthroughFlags &
-+			    MPI2_SMP_PT_REQ_PT_FLAGS_IMMEDIATE;
-+
-+		if (immediate)
- 			data = (u8 *)&smp_request->SGL;
- 		else {
- 			if (unlikely(data_out == NULL)) {
-@@ -978,7 +986,11 @@ _ctl_do_mpt_command(struct MPT3SAS_ADAPT
- 			data = data_out;
- 		}
+ 	device_del(&rdev->dev);
  
--		if (data[1] == 0x91 && (data[10] == 1 || data[10] == 2)) {
-+		if ((immediate ||
-+		     data_out_sz >= SMP_PHY_CONTROL_OP_OFFSET + 1) &&
-+		    data[1] == SMP_PHY_CONTROL &&
-+		    (data[10] == PHY_FUNC_LINK_RESET ||
-+		     data[10] == PHY_FUNC_HARD_RESET)) {
- 			ioc->ioc_link_reset_in_progress = 1;
- 			ioc->ignore_loginfos = 1;
- 		}
+ 	rpmb_dev_put(rdev);
+@@ -164,6 +178,7 @@ struct rpmb_dev *rpmb_dev_register(struc
+ 	rdev = kzalloc(sizeof(*rdev), GFP_KERNEL);
+ 	if (!rdev)
+ 		return ERR_PTR(-ENOMEM);
++	mutex_init(&rdev->lock);
+ 	rdev->descr = *descr;
+ 	rdev->descr.dev_id = kmemdup(descr->dev_id, descr->dev_id_len,
+ 				     GFP_KERNEL);
+@@ -194,6 +209,7 @@ struct rpmb_dev *rpmb_dev_register(struc
+ err_free_dev_id:
+ 	kfree(rdev->descr.dev_id);
+ err_free_rdev:
++	mutex_destroy(&rdev->lock);
+ 	kfree(rdev);
+ 	return ERR_PTR(ret);
+ }
+--- a/include/linux/rpmb.h
++++ b/include/linux/rpmb.h
+@@ -7,6 +7,7 @@
+ #define __RPMB_H__
+ 
+ #include <linux/device.h>
++#include <linux/mutex.h>
+ #include <linux/types.h>
+ 
+ /**
+@@ -48,12 +49,14 @@ struct rpmb_descr {
+  * struct rpmb_dev - device which can support RPMB partition
+  *
+  * @dev              : device
++ * @lock             : serialises requests and protects them against teardown
+  * @id               : device_id
+  * @list_node        : linked list node
+  * @descr            : RPMB description
+  */
+ struct rpmb_dev {
+ 	struct device dev;
++	struct mutex lock;
+ 	int id;
+ 	struct list_head list_node;
+ 	struct rpmb_descr descr;
 
 
