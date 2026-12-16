@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433130;
-	b=zKIVo515eyL4vANceEGcVJVbKmRV9vSHZFnKk0QElUnFbUl522d9+z6CJv4ntrdBjF4X
-	 rD2x3/dLEYB23eDGeKmJ2C42aK4EUpe/xImsXCsLKSqofP71wmrvoUGM8kn+lYjn/oh6N
-	 7unJy4+1/kTvp7MIxfXXoP8cGFml9XUb9LR1MxGgWXzb+QQBPsWMSj4xnb0cz9fHt7jxg
-	 t5rQpmLA8MJfTl3SRx0sfNvVUMqK8tH+dOTTb77DrKIh1FB/zF1r/dF79sLQEGcUCzkKg
-	 ejNJjT7t517xH5jzoy5uLUEw+NDP9PSibs2zR9/nMWTKJSgQ2ba4gLpjR3ipypzbhyQ==
+	t=1797433133;
+	b=XOOcax9MqSTyKVMiRXoYuctWyWsRyw6Qc0s/3eWV6zTMhJsljwuWYgMOwbEeK/f5+D0y
+	 ooDesQdU5s2V8H3ibN0c++PMjghyS09PiQEc3D7SZByQGF8px0CaYoIUfcU+j0A6uXxgQ
+	 hEpQxQwVxsN2yKpVOKhiSDN63r78a/M3jeLi1DO9bpPhn4uIDx3dOuT/sTbMhMEcxVWbv
+	 fxhdEHv85/c9m938kclMdjx5fJQMcVZgUx/kw5E+f2YPES9nk5E6xPAYHW2riFGyVxUcC
+	 /bt6VBcSZCyk+udtj7DC00vCODC+lnzSEiWRC3Wmc4Cj3UOeI9gG801cEyHrlgHvzIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433130;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433133;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uahaGbnhvGF1MKN1WMZFdLQvKAblT3Wix76hJrTE79I=;
-	b=bs4WO2HSrc/aH83K8bG/E6Sq3TA7Me/6UFXFyaP+vB6jcRaS8FDCO1NuF+TEma7Ok6zh
-	 o9QrfeAmNFl+FCgYZt/G0LBhWVhoj9TA7Ym5Cq2KjDvazE6fcpf2NU7lRHT9dJIEvc4EY
-	 rqKYgSC/9AqNK/xQ15cHb6iuI870Q8oZg1eL+rattsJwunnXswqSZFKAAwnnfm0LKPbOu
-	 s49aiH0ixIaswHnSYPt/w2KSy8H3A33iMisWwOHDSPDPBktWyDhLyufb4x5WsnyX+xqm5
-	 NjAuLy6A/98DcX7w3jNpy6FI3ygO0uHxUZGm3my8NhaqKsnaoArIcvcJCCLM6+7+E7g==
+	bh=/vPvSFYYtJzFl384sEPlV965pCuuAaHhk770WzQtGpo=;
+	b=4Y7NC9BMbyBCCHMJxnxK5zdQROApHJ+Bw0fNMeDjoPhPLzCqGRfwBm2OIGeMbTuoaV08
+	 80JQchn5BpVtw9FFw1Ab/TnAaZ5lJw9c4iWzoHVVcJaPxD4z0atu0La8wbxNiC3ly10ew
+	 ffwJuRPet5/veKKcTLdeIVbKEy73Qr+LnmPOuhnP3nshaTCk0+RbYzSEo3PGhA1KqeJ3V
+	 1hgdqCWW8/tXP7YcR/AzrpmNuWFTxEoJcVaBKOugXX1mC7DV21e6IVtYhEJF7d0pReO3t
+	 /6wch3UoJi8/cwEN1GxJUKGdnV5FbR9pUMqXstq5EHi4ceZBHrrAQHTQxRTt5lrRfrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trct9uay;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FPSgilrV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE9E606A31D;
-	Wed, 16 Dec 2026 14:58:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733C9606A320;
+	Wed, 16 Dec 2026 14:58:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=trct9uay
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD15B1F00936;
-	Wed, 16 Dec 2026 14:58:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FPSgilrV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFD1B1F00936;
+	Wed, 16 Dec 2026 14:58:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433130;
-	bh=uahaGbnhvGF1MKN1WMZFdLQvKAblT3Wix76hJrTE79I=;
+	s=korg; t=1797433133;
+	bh=/vPvSFYYtJzFl384sEPlV965pCuuAaHhk770WzQtGpo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=trct9uayOGoBJhGw7vv+jZmKYrLmtQWYsaFm+3OfUsGU9W/Q4aJClgnJYWX4BCzce
-	 l5a5qBt75DqasLajrRSQntQdLOnTjQLeWIp+C/dFlXmnlyPSaFdxnT5xB+2DYv2V58
-	 zqGpikieiHkfCj9xSm87PHsuWvpjcNk2rnNTcsms=
+	b=FPSgilrVUfczDL2PJBEM6rbAzdGrINJaUDspNJK7LQ1jykCPQUe5IU5nKYu2oEqoM
+	 gU1lQT1YYE7tgR1imA7MDMdbxhGhR/jAJwrkW4LOvHdZiNL3QdXb7m7acWJrMKBq6g
+	 fdfgf47VeCBPKS5NQn0lZEFhdU2aTkQB4iMig7q4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	Yuchung Cheng <ycheng@google.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
+	Dragos Tatulea <dtatulea@nvidia.com>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0095/1124] tcp: Skip active TFO blackhole detection for passive sockets.
-Date: Wed, 16 Dec 2026 15:37:16 +0100
-Message-ID: <20261216145345.012858080@linuxfoundation.org>
+Subject: [PATCH 7.3 0096/1124] net/mlx5e: RX, Drop ICOSQ padding NOPs on UMR allocation failure
+Date: Wed, 16 Dec 2026 15:37:17 +0100
+Message-ID: <20261216145345.036747464@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,85 +69,65 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kuniyuki Iwashima <kuniyu@google.com>
+From: Tariq Toukan <tariqt@nvidia.com>
 
-[ Upstream commit a315bda185d4b0b50a387162370ee0b7cca86faf ]
+[ Upstream commit 8e1a31aac17e3fe8bae9d5aa98677edd53dd9029 ]
 
-tcp_fastopen_active_detect_blackhole() checks tp->syn_fastopen,
-tp->syn_data, and tp->syn_data_acked to pause active Fast Open
-globally when an outbound TFO connection hits consecutive timeouts.
+mlx5e_alloc_rx_mpwqe() takes its ICOSQ slot before it allocates the
+pages, and mlx5e_icosq_get_next_pi() may pad the SQ with NOPs up to a
+page boundary on the way. When the allocation fails, the producer
+counter is not restored, and the NOPs stay with no WQE after them to
+request their completion. The ICOSQ recovery flow, which waits for
+the SQ to become empty, can then time out and leave the RQ
+deactivated.
 
-However, tcp_fastopen_add_skb() also sets tp->syn_data_acked
-to 1 on passive child sockets when accepting data in SYN.
+Restore the producer counter when the allocation fails. The NOPs were
+not submitted yet, as the doorbell is rung only after the refill loop.
+The XSK flavor allocates its frames before it takes the slot, so it is
+not affected.
 
-When such a passive socket later hits consecutive RTOs,
-tcp_fastopen_active_detect_blackhole() misidentifies it as an
-active client socket and calls tcp_fastopen_active_disable(),
-disabling active TFO for the entire netns.
+The next patch relies on this: it posts a NOP only on an empty ICOSQ,
+and takes a non-empty one as having a completion to come.
 
-This can be reproduced with the script below:
-
-    0 `sysctl -q net.ipv4.tcp_fastopen=0x203 \
-       net.ipv4.tcp_fastopen_blackhole_timeout_sec=3600 \
-       net.ipv4.tcp_early_retrans=0`
-   +0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
-   +0 setsockopt(3, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
-   +0 bind(3, ..., ...) = 0
-   +0 listen(3, 1) = 0
-   +0 setsockopt(3, SOL_TCP, TCP_FASTOPEN, [1], 4) = 0
-   +0 < S 0:1000(1000) win 32792 <mss 1460,sackOK,nop,nop>
-   +0 > S. 0:0(0) ack 1001 <...>
-   +0 accept(3, ..., ...) = 4
-   +0 %{ assert (tcpi_options & TCPI_OPT_SYN_DATA) != 0, tcpi_options }%
-   +0 read(4, ..., 1024) = 1000
-   +0 < . 1001:1001(0) ack 1 win 5840
-   +0 write(4, ..., 1000) = 1000
-   +0 > P. 1:1001(1000) ack 1001
-  +.2 > P. 1:1001(1000) ack 1001
-  +.4 > P. 1:1001(1000) ack 1001
-  +.8 > P. 1:1001(1000) ack 1001
-   +0 `nstat -z -a TcpExtTCPFastOpenBlackhole TcpExtTCPFastOpenActiveFail \
-       | grep -E "TcpExtTCPFastOpen(Blackhole|ActiveFail)\s+1"`
-
-Without the fix, the last nstat shows these incremented by
-a passive TFO sk:
-
-  TcpExtTCPFastOpenActiveFail     1                  0.0
-  TcpExtTCPFastOpenBlackhole      1                  0.0
-
-Let's skip passive TFO sk in tcp_fastopen_active_detect_blackhole().
-
-Note that tcp_rcv_fastopen_synack() sets tp->syn_data_acked to
-tp->syn_data so there is no path where only tp->syn_data_acked
-is set to 1 on the active side.
-
-We could check tp->syn_fastopen_child and return early but removing
-tp->syn_data_acked check is stable-friendly.
-
-Fixes: 7268586baa53 ("tcp: pause Fast Open globally after third consecutive timeout")
-Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
-Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Reviewed-by: Yuchung Cheng <ycheng@google.com>
-Link: https://patch.msgid.link/20261201104011.2286047-1-kuniyu@google.com
+Fixes: be5323c8379f ("net/mlx5e: Report and recover from CQE error on ICOSQ")
+Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
+Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
+Link: https://patch.msgid.link/20261202110207.3387859-2-tariqt@nvidia.com
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/tcp_fastopen.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en_rx.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv4/tcp_fastopen.c b/net/ipv4/tcp_fastopen.c
-index b621c48a52314..12899a45b7fb8 100644
---- a/net/ipv4/tcp_fastopen.c
-+++ b/net/ipv4/tcp_fastopen.c
-@@ -683,7 +683,7 @@ void tcp_fastopen_active_detect_blackhole(struct sock *sk, bool expired)
- 	 * Fast Open globally after hitting the third consecutive timeout or
- 	 * exceeding the configured timeout limit.
- 	 */
--	if ((tp->syn_fastopen || tp->syn_data || tp->syn_data_acked) &&
-+	if ((tp->syn_fastopen || tp->syn_data) &&
- 	    (timeouts == 2 || (timeouts < 2 && expired))) {
- 		tcp_fastopen_active_disable(sk);
- 		NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPFASTOPENACTIVEFAIL);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+index ffcb6ec760a57..ec1d7409a0640 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_rx.c
+@@ -651,11 +651,12 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 	struct mlx5e_umr_wqe *umr_wqe;
+ 	u32 offset; /* 17-bit value with MTT. */
+ 	bool sync_locked;
+-	u16 pi;
++	u16 pc, pi;
+ 	int err;
+ 	int i;
+ 
+ 	sync_locked = mlx5e_icosq_sync_lock(sq);
++	pc = sq->pc;
+ 	pi = mlx5e_icosq_get_next_pi(sq, rq->mpwqe.umr_wqebbs);
+ 	umr_wqe = mlx5_wq_cyc_get_wqe(wq, pi);
+ 	memcpy(umr_wqe, &rq->mpwqe.umr_wqe, sizeof(struct mlx5e_umr_wqe));
+@@ -710,6 +711,10 @@ static int mlx5e_alloc_rx_mpwqe(struct mlx5e_rq *rq, u16 ix)
+ 	return 0;
+ 
+ err_unmap:
++	/* Drop the padding NOPs of mlx5e_icosq_get_next_pi(), no WQE follows
++	 * them to request their completion.
++	 */
++	sq->pc = pc;
+ 	mlx5e_icosq_sync_unlock(sq, sync_locked);
+ 	while (--i >= 0) {
+ 		frag_page--;
 -- 
 2.53.0
 
