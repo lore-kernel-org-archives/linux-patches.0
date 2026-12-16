@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439395;
-	b=i8ug+ms8csUJDxbbnoUPUlHM6UXsIfGYNbCRRj4hxhu5ieqOtgu0fUYvD+JLwIPJiO7m
-	 u6h9WqCtIK3L7gcsOKmKCC4bcLvHiTRQ9PXW3g7XIRBVJkTFJQVaWijKdSdhLBohepmwB
-	 Gl0vo8taRY+Ig7j8NV8xoc1JxBNOlXMGA5L878ZJpaaZJ7IX2Hu5PIhz/8oW9/YXikdQ8
-	 YgZVGfE/bSBArb1mltMuRrXp6ziYKReqgiNo0DkzrA1xvAOs/ftMuMC7Bp7FCA8/g31sE
-	 gzm7v6VlUgTOsdLZajw1g4GezDTIARH9DeBL0QZ9RZSHZW2xHYJEZWsN53o5PoR6pHA==
+	t=1797439398;
+	b=0xKYYe4H0RxXW8IhcKANN+js2/LOgFSp8pmIDYKJ1rnHnYPQKIFEk+ThhW0+uWNeEnks
+	 Lyzg3JuoI5dwkhmWzrHShgwBCvI0ut/TF0BGWWMc3mwf4rU2aVSDSh8wftkXwvUcdnglb
+	 bsIMQyJaOtKfXUSx3v2gpF7yvrAJjZsJs3yRDKwTj/FqyZxsRURDDCHqkuEYFkoyN98HY
+	 0HBXvvnWc0qAHf/NaunV5VmB5lml+7teTGLnhGdkNDsq/fTEp4xA1jiK838CwW9McXAAz
+	 0pj4ul85ZRslnzLWCgVN+sV6mAorKMz0dQRf/m+FL63MKIY2VzLFwBZ0j6IDE0XjBUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439398;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fVuGCkC9Npo7pI1Ul8JwxH0zfqiqCcIGZ7b5slU9Lpo=;
-	b=RrQbbN8VRWoAJbZC5NQkOMJaXL7HH/RMqHyAD7u1cj96/cLORe353H4Ys59Ez9dYUlSN
-	 mwlRs1EBhL5FmioDu5BmnL9adUz6elzEmdKkjTrOVeoyhpPsPalOpJR5JfoQj/oJPiTXB
-	 lXblK2aSwKh7XjX2PXNNCVpqLivrH+S3qEWu7xhRbPHm1JW8qZJmcfgotFjFIp2J3PPWn
-	 6Xli/VoWYOyabeHZHdvzvQ2oE35WXXGMMcrIo/xehoLhpZcMXuRbIWwzUsvbvfAFNqVIY
-	 nYWNY0YQ2iiqNHMZ2xKvTubC8Frt+XDo/lUC10zhkCNXK9YvqTnwQ+frYLMGDD28AMw==
+	bh=lOdRB72sO5dFn3CfEZuzrWUyCU+xpoIKPGjyCt+jaqc=;
+	b=Azs5WkCT7quzZc9qoT8xNpKK/a4NWCH1qhLYNpIYcMO7kTGdi8oaY/6mR9jqmQaN9rxz
+	 P7bPmRlmAyo9Fi5VTnaEi1tVxp6EQ1mGZinHeGtmq8Cr2Jw9yvmDYQ21yivR6CKeXadWI
+	 MHjICTd4zuQUGpnv4OEgMbg1nnAiQwo+oHxmSbhn4uzh6LdHHSmwyA1kJx8kNu7TwavGy
+	 zXF0lLRhV2D5468tOb2URBGsy/eu2BGlBUfIA4qOzoF4tjwe+2UoJq5KTb+eVCSrFqzNk
+	 W57d1gOoImfU4NnhUD/z4tKJqRN6l1AkZaRaUtLK0vSSHVS418Nv1tXRjDXf/HiPJ6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lH56zYhU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pDvqlSRZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9282606A31D;
-	Wed, 16 Dec 2026 16:43:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 847A2606A31D;
+	Wed, 16 Dec 2026 16:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lH56zYhU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 149EE1F00936;
-	Wed, 16 Dec 2026 16:43:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pDvqlSRZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D83171F00936;
+	Wed, 16 Dec 2026 16:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439395;
-	bh=fVuGCkC9Npo7pI1Ul8JwxH0zfqiqCcIGZ7b5slU9Lpo=;
+	s=korg; t=1797439398;
+	bh=lOdRB72sO5dFn3CfEZuzrWUyCU+xpoIKPGjyCt+jaqc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lH56zYhUqCiwmWro3gofjEYsd618q3UUSJCOIRExQEOQvYck8Zedm6B9SWTT+xofC
-	 DG6p8MOC7kA8eiBfnbv6vR+UAL84yYDIU2JVEDOpSvJDd566MLVOEjdHHj47NJPyI9
-	 R20c8QK8hxaZRA7v46xXtpOrNeZoIaoXFjwPG2v0=
+	b=pDvqlSRZesKBpKYr2knoOh/GgonzpaJh6KsTs2qTSYGEsEu8ADWZ0TzbashaqkxrP
+	 XGAfM4ZMcH2TDCB8yoSoqNyl9efH7oxVS7GQ7YLtms3sRV6407cco4r3sR7sthJcij
+	 vct15Yc5wNlI1uck1Mj+DbQK4hzxBZSlHq3IoklY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Keisuke Tsukuda <tkdkei@outlook.jp>
-Subject: [PATCH 6.18 634/986] usb: gadget: f_hid: keep GET_REPORT request across disable
-Date: Wed, 16 Dec 2026 15:48:13 +0100
-Message-ID: <20261216145344.097812128@linuxfoundation.org>
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 6.18 676/986] mac802154: avoid extra skb references in RX queues
+Date: Wed, 16 Dec 2026 15:48:55 +0100
+Message-ID: <20261216145345.111064928@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -67,115 +68,72 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Keisuke Tsukuda <tkdkei@outlook.jp>
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-commit b9fdbe5124cf609d1ba10083a2a68c8266fc643c upstream.
+commit 6b4e5919526f89f85b2ab6541a824ad6aacf1df6 upstream.
 
-hidg_disable() frees hidg->get_req when a GET_REPORT is waiting for
-userspace. A USB reset disables and re-enables the existing function
-without calling hidg_bind(), so the request remains NULL. Every later
-GET_REPORT then times out until the gadget is unbound and bound again.
+__ieee802154_rx_handle_packet() passes each cloned skb to
+ieee802154_subif_frame() and does not release it after the call. The
+callee consumes the skb on every path: it either frees it, hands it to
+the networking stack, or stores it in a queued RX descriptor.
 
-Keep the request allocated for the lifetime of the bound function and
-free it from hidg_unbind(). Cancel and wake a pending operation during
-disable, and use a request generation counter to stop work from an old
-configuration from replying to a newer control request.
+The beacon and MAC command paths nevertheless call skb_get() before
+storing the skb. The worker drops only that additional reference, leaving
+the original clone reference without an owner and leaking every queued
+skb.
 
-A pending get_req leak fix also adds cleanup at unbind, but it leaves the
-early free in hidg_disable() and therefore does not address this reset
-failure.
+kmemleak report:
 
-The failure was reproduced on usb-testing with dummy_hcd: the interrupted
-request failed with ESHUTDOWN and subsequent requests timed out. It was
-also reproduced with a Linux xHCI host issuing a USB reset to a
-Raspberry Pi 4 using DWC2. The change passed eight reset timings under
-KASAN and the same physical Linux-host test.
+unreferenced object 0xffff0000c1fcd480 (size 232):
+  comm "softirq", pid 0, jiffies 4295683396
+  hex dump (first 32 bytes):
+    00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+    00 60 fd d4 00 00 ff ff 00 00 00 00 00 00 00 00  .`..............
+  backtrace (crc ee03f6a1):
+    kmemleak_alloc+0xcc/0xf8
+    kmem_cache_alloc_noprof+0x240/0x418
+    skb_clone+0x60/0xe0
+    ieee802154_rx+0x19c/0x280 [mac802154]
+    ieee802154_tasklet_handler+0xa8/0xb8 [mac802154]
+    tasklet_action_common+0x148/0x528
+    tasklet_action+0x38/0x50
+    handle_softirqs+0x10c/0x450
+    __do_softirq+0x1c/0x28
 
-Fixes: a139c98f760e ("USB: gadget: f_hid: Add GET_REPORT via userspace IOCTL")
-Link: https://lore.kernel.org/all/tencent_F5AB9201DDA25D8E1925CF818D87258B8D07@qq.com/
-Cc: stable <stable@kernel.org>
-Signed-off-by: Keisuke Tsukuda <tkdkei@outlook.jp>
-Link: https://patch.msgid.link/20260909102802.26181-1-tkdkei@outlook.jp
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Transfer the existing skb reference to the descriptor instead of taking
+another one.
+
+Fixes: 57588c71177f ("mac802154: Handle passive scanning")
+Fixes: d021d218f6d9 ("mac802154: Handle received BEACON_REQ")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+Link: https://lore.kernel.org/20260905061524.91223-1-xuanqiang.luo@linux.dev
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/function/f_hid.c |   26 +++++++++++++++++++++-----
- 1 file changed, 21 insertions(+), 5 deletions(-)
+ net/mac802154/rx.c |    4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
---- a/drivers/usb/gadget/function/f_hid.c
-+++ b/drivers/usb/gadget/function/f_hid.c
-@@ -96,6 +96,9 @@ struct f_hidg {
- 	struct usb_request		*get_req;
- 	void				*get_req_buf;
- 	bool				get_report_returned;
-+	/* Cancel pending work and distinguish requests across reconfiguration. */
-+	bool				get_report_cancelled;
-+	unsigned int			get_report_req_tag;
- 	int				get_report_req_report_id;
- 	int				get_report_req_report_length;
- 	spinlock_t			get_report_spinlock;
-@@ -569,10 +572,16 @@ static void get_report_workqueue_handler
- 	struct usb_request		*req;
- 	struct report_entry *ptr;
- 	unsigned long	flags;
-+	unsigned int	req_tag;
+--- a/net/mac802154/rx.c
++++ b/net/mac802154/rx.c
+@@ -287,7 +287,7 @@ ieee802154_subif_frame(struct ieee802154
+ 		if (!mac_pkt)
+ 			goto fail;
  
- 	int status = 0;
+-		mac_pkt->skb = skb_get(skb);
++		mac_pkt->skb = skb;
+ 		mac_pkt->sdata = sdata;
+ 		mac_pkt->page = sdata->local->scan_page;
+ 		mac_pkt->channel = sdata->local->scan_channel;
+@@ -304,7 +304,7 @@ ieee802154_subif_frame(struct ieee802154
+ 		if (!mac_pkt)
+ 			goto fail;
  
- 	spin_lock_irqsave(&hidg->get_report_spinlock, flags);
-+	if (hidg->get_report_cancelled) {
-+		spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-+		return;
-+	}
-+	req_tag = hidg->get_report_req_tag;
- 	req = hidg->get_req;
- 	if (!req) {
- 		spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-@@ -605,6 +614,11 @@ static void get_report_workqueue_handler
- 		status = wait_event_interruptible_timeout(hidg->get_queue, !GET_REPORT_COND,
- 					msecs_to_jiffies(GET_REPORT_TIMEOUT_MS));
- 		spin_lock_irqsave(&hidg->get_report_spinlock, flags);
-+		if (hidg->get_report_cancelled ||
-+		    req_tag != hidg->get_report_req_tag) {
-+			spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-+			return;
-+		}
- 		req = hidg->get_req;
- 		if (!req) {
- 			spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-@@ -870,6 +884,8 @@ static int hidg_setup(struct usb_functio
- 		 * GET_REPORT the request was actually for.
- 		 */
- 		spin_lock_irqsave(&hidg->get_report_spinlock, flags);
-+		hidg->get_report_cancelled = false;
-+		hidg->get_report_req_tag++;
- 		hidg->get_report_req_report_id = value & 0xff;
- 		hidg->get_report_req_report_length = length;
- 		spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-@@ -1003,12 +1019,11 @@ static void hidg_disable(struct usb_func
- 	}
- 
- 	spin_lock_irqsave(&hidg->get_report_spinlock, flags);
--	if (!hidg->get_report_returned) {
--		usb_ep_free_request(f->config->cdev->gadget->ep0, hidg->get_req);
--		hidg->get_req = NULL;
--		hidg->get_report_returned = true;
--	}
-+	hidg->get_report_cancelled = true;
-+	hidg->get_report_req_tag++;
-+	hidg->get_report_returned = true;
- 	spin_unlock_irqrestore(&hidg->get_report_spinlock, flags);
-+	wake_up(&hidg->get_queue);
- 
- 	spin_lock_irqsave(&hidg->read_spinlock, flags);
- 	hidg->disabled = true;
-@@ -1606,6 +1621,7 @@ static void hidg_unbind(struct usb_confi
- 
- 	cdev_device_del(hidg->cdev, &hidg->dev);
- 	destroy_workqueue(hidg->workqueue);
-+	usb_ep_free_request(c->cdev->gadget->ep0, hidg->get_req);
- 	usb_free_all_descriptors(f);
- }
- 
+-		mac_pkt->skb = skb_get(skb);
++		mac_pkt->skb = skb;
+ 		mac_pkt->sdata = sdata;
+ 		netdev_hold(sdata->dev, &mac_pkt->dev_tracker, GFP_ATOMIC);
+ 		spin_lock(&sdata->local->rx_lock);
 
 
