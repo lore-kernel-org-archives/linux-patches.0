@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442151;
-	b=jD0xXqRK3fPvu7OHFRGZrTfmI3JMBMa3SQqWQNutp1cVrdT42X3hnsVKSYB4vf0QxEO5
-	 mi7vCiFDFo+Tc56ujcxeee/E0rj3hIkxYjSHVttDKAwQmKLG1bL6uqI0+BwiP75KqnExW
-	 tV1LH6Zcrcq4AMk5QJu/CpJR2YZk7v2kNU1sIIEtuikuxLWtPeSe/3RY3BPBlVzSHGDXF
-	 vAJqCj9Yr+9oVlWXz07QdNTCg8eapsDIB9W3m5YBbNpOPgZ1ErcOMB3K7CqDgoDDhvkLQ
-	 /CGDwSojFCL+MvBjpF2ydXQmJshjdk/dshnWa0Acn/shkXZ8o496Y+zmXYlAEh3rq0Q==
+	t=1797442154;
+	b=u/ne2zTcCOWgxJZkAoDPwngmyKyrFIyJ+cE0uwDYTvMSOvbx8eL1ZY893RbRVhB2jJff
+	 p8ysAifiVeuKcLvACCGe+9WWB/5rL19DOCFZu1UwGlwJ+oTx0DbQDz5MrIVNJKS3eN9Gj
+	 Mdw/AWM9yA587HtHRrR/YJrDpYKJk/WRhmz14gZCxmSBQh7XYAFt+MPD21EYQbBMCNLOO
+	 Yz5cOxwfq5DtzU404HlWGSrhxKBivdWEcrsMR6ivIoJCc7iRIwQ3USL5y95U2ON/Fx/io
+	 9Yv5tKcwSPF2wQr3zSIQNxbeAOEF8/DOmdYujeozTMF24PDCbLte/9ou499jsfVvgVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442151;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442154;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ju3uxFz/+xtNrd34TZqVBX7T3JBNZzVbQ0oj4Tx63ig=;
-	b=3qWvkq/IxpEgsa5RjWTi75PdOsfcD+5XIQQApinPDw7eBT84lOPTYhUuEPD8556iHR+k
-	 1udEBPomro67btH8nGY5hVK2un9v5XGp2huw3p7IIfe65amCND6338iibyNWlrJ1s6/zt
-	 RNP0cvelEMGmhCcyo6kO1l09Z4BABStzIhkUcljBrExYJWhv7RYSUAo0ESrDahTghDFoK
-	 6q/6RpjK/y4RABYdPZeXZiB4GZnDYfLN3zPJ/b0/2ibR70ICFQ3lCc7zEuwCTzeChQYRn
-	 1bsOZCe4tSXQ15lS5lpJetLVZAcI6yZIXT36wrhWnjWJgUsnem13Bg6LGT/FIC5smfw==
+	bh=1n1iBkH/sD58+SLdRI7+L4gJO4m9W9gXsCo7jHdATVo=;
+	b=m7NPwsfr7wp5SJd5Z0ZyxZ4IFladp2sYRAaBvG4JPSW7uIpat17Yo4b2DXyac3krNgnq
+	 XlLKmhEKmBTJ5SnUDgbW77PwaXfk+Xp/av9TxL2Ji5y6Lwg82fPLOnXZoeq88YbUiry7r
+	 zb2vzaAFLuletGQYttn3Ti21rGxLDpzX92HZ5EJIlzfQgjw5x/5VFZpGrBylQXR4PU68r
+	 99ZdfRPId7LhSNzx41b/TIPBo4Q07KBpXJDNE3gO+NZ8JhAvSxGOnlosMLGsBRqMx/WSP
+	 RjY9lH74KlfuNSR7zzpBS9wCnon62ltRxHuDsz0jTxjWNdOtY1Txuacy8yvT7IU6H8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IJ7Dt2a9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="EDnk2/2Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6998606A31D;
-	Wed, 16 Dec 2026 17:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94489606A320;
+	Wed, 16 Dec 2026 17:29:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IJ7Dt2a9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36A831F00936;
-	Wed, 16 Dec 2026 17:29:11 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EDnk2/2Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8DA51F00936;
+	Wed, 16 Dec 2026 17:29:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442151;
-	bh=Ju3uxFz/+xtNrd34TZqVBX7T3JBNZzVbQ0oj4Tx63ig=;
+	s=korg; t=1797442154;
+	bh=1n1iBkH/sD58+SLdRI7+L4gJO4m9W9gXsCo7jHdATVo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IJ7Dt2a9FvNOL5RYESp9W6siEB2b5r6eNd2wCk7GpWzxy1xxAuOXQCK0FNjSOu60c
-	 ix6KGMdTJI2u+6towtZaNasAeu68w8C5tZ/liyGOs7N2UBW9Bi8yAUMJmVSJuKlhLv
-	 aafJivTt2T86h1PbKs6pJAQHjp2ilMDNwV8XP0R8=
+	b=EDnk2/2QjWVxUJ23qKZKv/tKnaHGzrons2/4H27iQK+nrUIF6n31gHCE3nmdUO0RW
+	 0bUS3IQrl6auOi1n8EMXhOuvpgBTybu0Zr5SEm/6KIiOEMytOjakhLlPQPW0Ps+p4K
+	 Rv6GHdhw1e1zzfJCcU6p3kBnnjHjjgN5878RrwHs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
 	Christoph Hellwig <hch@lst.de>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.12 680/747] nvme-fc: fix use-after-free in nvme_fc_match_disconn_ls()
-Date: Wed, 16 Dec 2026 15:52:30 +0100
-Message-ID: <20261216145323.681721300@linuxfoundation.org>
+Subject: [PATCH 6.12 681/747] nvme-fc: initialize I/O queues added during reconnect
+Date: Wed, 16 Dec 2026 15:52:31 +0100
+Message-ID: <20261216145323.704309619@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,81 +68,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-commit 02b9aa085f50f0a97d3e52a45a2eea86fbb79be2 upstream.
+commit aa8eb1b3cd6fa85e0c3558f9588070f807c6d14d upstream.
 
-Commit b71cbcf7d170e ("nvme-fc: don't hold rport lock when putting ctrl")
-dropped the rport lock inside the loop to put the reference of a
-non-matching controller, because nvme_fc_ctrl_free() takes the rport
-lock to unlink the controller. But no iterator is sound across that
-drop: with list_for_each_entry_safe() the prefetched next entry can be
-freed in the window, and with a plain iterator the loop's own
-nvme_fc_ctrl_put() can be the final reference, freeing the current
-entry before the iterator reads its ->next pointer.
+nvme_fc_alloc_ctrl() initializes only the admin queue and leaves the
+other nvme_fc_queue entries zeroed.  The initial connect path calls
+nvme_fc_init_io_queues() before creating the tag set, but reconnects go
+through nvme_fc_recreate_io_queues(), which does not initialize the
+queues it adds when the controller grants more I/O queues than the
+previous connection.
 
-The reference dance is unnecessary in the first place. An entry cannot
-leave ctrl_list while rport->lock is held, as the final put unlinks it
-under that very lock, so association_id can be inspected under
-ctrl->lock without holding a reference. Take a reference only for the
-matching controller, still under the rport lock, and hand it to the
-caller as before. The loop then no longer needs to drop the lock at
-all, which also removes the reason the lock was dropped for in the
-first place.
+blk_mq_update_nr_hw_queues() then publishes the new hardware contexts
+while the corresponding queue entries still have qnum == 0 and
+ctrl == NULL.  nvme_fc_connect_io_queues() builds Create Connection
+commands from qnum, so the new queues are connected with queue ID 0
+(the admin queue), and __nvme_fc_init_request() also classifies their
+requests as admin commands.  Worse, nvme_fc_queue_rq() dereferences
+queue->ctrl, so any request dispatched to a new hardware context before
+the queue is initialized crashes.  This includes the connect requests
+themselves, since connect_q belongs to the same tag set.
 
-Fixes: b71cbcf7d170e ("nvme-fc: don't hold rport lock when putting ctrl")
+Initialize the newly added queues before growing the tag set, matching
+what the initial connect path does.  Existing queues are left alone so
+their connection state is preserved, as required by
+nvme_fc_recreate_io_queues().
+
+Fixes: 3e493c00cedb ("nvme-fc: fix nulling of queue data on reconnect")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
 Reviewed-by: Christoph Hellwig <hch@lst.de>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/fc.c |   22 ++++++++++++----------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ drivers/nvme/host/fc.c |    4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 --- a/drivers/nvme/host/fc.c
 +++ b/drivers/nvme/host/fc.c
-@@ -1462,29 +1462,31 @@ nvme_fc_match_disconn_ls(struct nvme_fc_
- {
- 	struct fcnvme_ls_disconnect_assoc_rqst *rqst =
- 					&lsop->rqstbuf->rq_dis_assoc;
--	struct nvme_fc_ctrl *ctrl, *tmp, *ret = NULL;
-+	struct nvme_fc_ctrl *ctrl, *ret = NULL;
- 	struct nvmefc_ls_rcv_op *oldls = NULL;
- 	u64 association_id = be64_to_cpu(rqst->associd.association_id);
- 	unsigned long flags;
+@@ -2926,7 +2926,7 @@ nvme_fc_recreate_io_queues(struct nvme_f
+ 	struct nvmf_ctrl_options *opts = ctrl->ctrl.opts;
+ 	u32 prior_ioq_cnt = ctrl->ctrl.queue_count - 1;
+ 	unsigned int nr_io_queues;
+-	int ret;
++	int ret, i;
  
- 	spin_lock_irqsave(&rport->lock, flags);
- 
--	list_for_each_entry_safe(ctrl, tmp, &rport->ctrl_list, ctrl_list) {
--		if (!nvme_fc_ctrl_get(ctrl))
--			continue;
-+	list_for_each_entry(ctrl, &rport->ctrl_list, ctrl_list) {
- 		spin_lock(&ctrl->lock);
- 		if (association_id == ctrl->association_id) {
--			oldls = ctrl->rcv_disconn;
--			ctrl->rcv_disconn = lsop;
--			ret = ctrl;
-+			/*
-+			 * Entries cannot leave the list while rport->lock is
-+			 * held, so they can be inspected without a reference.
-+			 * Only the match needs one, for the caller.
-+			 */
-+			if (nvme_fc_ctrl_get(ctrl)) {
-+				oldls = ctrl->rcv_disconn;
-+				ctrl->rcv_disconn = lsop;
-+				ret = ctrl;
-+			}
- 		}
- 		spin_unlock(&ctrl->lock);
- 		if (ret)
- 			/* leave the ctrl get reference */
- 			break;
--		spin_unlock_irqrestore(&rport->lock, flags);
--		nvme_fc_ctrl_put(ctrl);
--		spin_lock_irqsave(&rport->lock, flags);
+ 	nr_io_queues = min(min(opts->nr_io_queues, num_online_cpus()),
+ 				ctrl->lport->ops->max_hw_queues);
+@@ -2953,6 +2953,8 @@ nvme_fc_recreate_io_queues(struct nvme_f
+ 		dev_info(ctrl->ctrl.device,
+ 			"reconnect: revising io queue count from %d to %d\n",
+ 			prior_ioq_cnt, nr_io_queues);
++		for (i = prior_ioq_cnt + 1; i <= nr_io_queues; i++)
++			nvme_fc_init_queue(ctrl, i);
+ 		blk_mq_update_nr_hw_queues(&ctrl->tag_set, nr_io_queues);
  	}
  
- 	spin_unlock_irqrestore(&rport->lock, flags);
 
 
