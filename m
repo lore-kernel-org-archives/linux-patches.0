@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434614;
-	b=rdf3746w2Qy9233iQb5dvPWg2RoLc9J4DPxLswEynwk0k4iaO0IdqFHgsJDyll6e/dmb
-	 muMwkxwEQ/wDU/S7RWUJSVywz1nRGP39A1mrKlURLsQViiXW7SltvvHU6YRCi7aPofFaE
-	 E6VtyEh6chfv9ms+VHhmbKDSACjIOS1iGSWXVH2e+VHbn7wAXzKH5RoyJLLFSNuK/MU29
-	 qT1+SjspNAwHbvKkgj4os/n/qjZtwCSEmdwE5mGKqxQy0b2t/2vm9DWlGPmR3zVvXFamB
-	 YqLKqHji4B+NxrmNKX3zPEXkPu04ocFgcPnkeEjIh3b/XF/VY4BS4HKRgQFyi6+lwUg==
+	t=1797434617;
+	b=GvxhoI2MBup4SMkAgmBeED5R0ezWXigDRirxM4PF0xCMAjfru06EYm486PtPiQHT0QSm
+	 UrzDKbb5LpHsEz/T52TR6eBEW7ILeZb2heze/b9SvA5/KMOMXvpncR4OSe/Gcp+uPJ8AW
+	 nF22BXKttGCyDstWaobMkePVZurSWdq6lnFkF27tG5C7Y5qncWnlO5+kHJJN1K2d9ZJHQ
+	 6Wt5+F4oP2RixE8SN0wQj9lUJT8iF2tSl9u5RfcKZiUOAg08aRESOVVr+AQGBtzt2YsXY
+	 RQZoFVC0FKKKs/FC6hL4Z+CghhO52Dg4pb+xajqthFrS6bVKWIiR2GUBHFDHKqRXwvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434614;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434617;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=kCJJa59z5ANZ9iuib6DAbzaMoUs4FjxnkRbX5xN7Hpg=;
-	b=1R+WDmmT5yUe+EEMB3wczBOsqBSf8tJFyTY5qDgLB+37CV6+7RMgEPWnXQ3qDLR62pAP
-	 QpXTie3TPNWkEoia54xM5bnrTxIqm+k0PaNqrdow0x96Au2PNlB7eNvyr5rc446pDgMWz
-	 ae8TE9Vqp/1+zKELRPx32ICPw38tUzW27V7hag0+kI1N2eJJocIBoNBzlsJ65PMQWzYyv
-	 t454wh48AGXHCPdcLC+N8xVJL1twAtZhxkllSC7WqkL9Q1Quvv+kT3EUVwfwiYgm7quN1
-	 hc/2OSjTdt6bhHLJElYC60s1zCaKsEvp/AJ6KhO8g9oYicSTPDyuiUZUbprDhGOGGIQ==
+	bh=kxHwrdFT25MvH9eYTFe23rvMG6n7Y5frG6vHN36fPzY=;
+	b=hW3FgorEc3+i35QpxMePhhBzn34HmpjfJX6ip4t8iG5GeeO1p5hZ862z4/aNPur/R3+5
+	 VFl9MBdZ3i9Pren6/KnzoRJlOBfNzpyNVpBNJBTAk1Qr+C8WYvvq9EgboGhY6aj9I/PDJ
+	 6dCWIrJriyoBwv9AxD85d5EjZYwN2PeRJTGMHKTFOkqT3O9Uh/3AtvhGwhhrpDv1PTF28
+	 6bMsvxnZtXdTljvKWOgvaRoqOIlxTr6Jx1VFNUAQm3NnDwDib15UigLTJhzCkq4piX3tI
+	 O1ZkbFx4u9+e+rp6g9/PudL7Fnqa2DADYLRo5ZteXkcF1drPoiYpPIAPoTfTQ18FZGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="g/rIezYy";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yi0YtxpT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 055FE606A327;
-	Wed, 16 Dec 2026 15:23:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1353606A327;
+	Wed, 16 Dec 2026 15:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=g/rIezYy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58A671F01566;
-	Wed, 16 Dec 2026 15:23:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Yi0YtxpT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C571F01565;
+	Wed, 16 Dec 2026 15:23:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434613;
-	bh=kCJJa59z5ANZ9iuib6DAbzaMoUs4FjxnkRbX5xN7Hpg=;
+	s=korg; t=1797434616;
+	bh=kxHwrdFT25MvH9eYTFe23rvMG6n7Y5frG6vHN36fPzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g/rIezYyKjbMr5QZXB/TFe+4Aoz8qZPxzyp2TrqpuV0OalIOqJUgo1buKH/8BUb0F
-	 hseLpmT1D656lwCfyJ6VOnQOKOr+YoFH3GheV7g7J5Ndyo/vhyEGVd3hN5jBKyOTWS
-	 Dzm3gulZxGIRgpMXXe8LbefZON+puk8gc8hnHwgA=
+	b=Yi0YtxpTk7SIGtxQnJPiJ3gF2JQ7xIM90db8g4Bd4+xNg9x4xt0Kaa+HdHx4BVzN8
+	 G6+eM4riJSugezsendYkPPER6pxi3pu9TtFV6yifb+VMtbU4kR3QbxzdH+D6RmYqzW
+	 mlKy/DUvkm9X0Mjz7bZSsFCk38zZRgmrcO7nmJr4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Wenwu Hou <hwenwur@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0370/1124] tracing/hwlat: Do the latency calculations in nanoseconds
-Date: Wed, 16 Dec 2026 15:41:51 +0100
-Message-ID: <20261216145351.683428583@linuxfoundation.org>
+	Yichong Chen <chenyichong@uniontech.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0406/1124] ext4: clear journal restart indication after inserting extent
+Date: Wed, 16 Dec 2026 15:42:27 +0100
+Message-ID: <20261216145352.560222069@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,155 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Wenwu Hou <hwenwur@gmail.com>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-[ Upstream commit 210bc23d47088f4962df85a807b05c5c8fc99215 ]
+commit 3b6aee59883c3056bb0a5e7491f9dc995bbac964 upstream.
 
-tr->max_latency is expected to hold nanoseconds: tracing_max_lat_read()
-converts it with nsecs_to_usecs() to print the usecs documented in
-hwlat_detector.rst, and the other latency tracers store nanoseconds there
-too.
+ext4_datasem_ensure_credits() returns 1 when it successfully restarts
+the transaction. finish_range() leaves that value in retval when the
+subsequent ext4_ext_insert_extent() succeeds. Its callers interpret any
+nonzero return as a migration failure, so they stop building the extent
+tree and take the cleanup path instead of completing the migration.
 
-Do all the latency calculations in nanoseconds instead, and only convert
-the durations to microseconds when recording the hwlat event.
+Before ext4_ext_insert_extent() was changed to return a path, its integer
+return value overwrote the restart indication. Restore that behavior with
+PTR_ERR_OR_ZERO(), preserving insertion errors and returning zero on
+success.
 
-This also makes the backward-clock error paths reachable.
-Previously, time_to_us() passed the delta through unsigned div_u64(),
-so a negative delta became a positive value after division. These
-error paths jumped to out without clearing trace_hwlat_callback_enabled.
-Fix this as well.
-
-Link: https://patch.msgid.link/20261116032156.3138060-1-hwenwur@gmail.com
-Fixes: e7c15cd8a1133 ("tracing: Added hardware latency tracer")
-Fixes: 7b2c86250122d ("tracing: Add NMI tracing in hwlat detector")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Wenwu Hou <hwenwur@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f7d1331f16a8 ("ext4: get rid of ppath in ext4_ext_insert_extent()")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260909033542.3087876-1-chenyichong@uniontech.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- kernel/trace/trace_hwlat.c | 41 +++++++++++++++++++-------------------
- 1 file changed, 20 insertions(+), 21 deletions(-)
+ fs/ext4/migrate.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/kernel/trace/trace_hwlat.c b/kernel/trace/trace_hwlat.c
-index 3fe274b84f1c2..5be9031f1ffe3 100644
---- a/kernel/trace/trace_hwlat.c
-+++ b/kernel/trace/trace_hwlat.c
-@@ -203,14 +203,12 @@ static int get_sample(void)
- 	time_type start, t1, t2, last_t2;
- 	s64 diff, outer_diff, total, last_total = 0;
- 	u64 sample = 0;
--	u64 sample_width = READ_ONCE(hwlat_data.sample_width);
-+	u64 sample_width = READ_ONCE(hwlat_data.sample_width) * NSEC_PER_USEC;
- 	u64 thresh = tracing_thresh;
- 	u64 outer_sample = 0;
--	int ret = -1;
-+	int ret = 0;
- 	unsigned int count = 0;
- 
--	do_div(thresh, NSEC_PER_USEC); /* modifies interval value */
--
- 	kdata->nmi_total_ts = 0;
- 	kdata->nmi_count = 0;
- 	/* Make sure NMIs see this first */
-@@ -229,28 +227,37 @@ static int get_sample(void)
- 
- 		if (time_u64(last_t2)) {
- 			/* Check the delta from outer loop (t2 to next t1) */
--			outer_diff = time_to_us(time_sub(t1, last_t2));
-+			outer_diff = time_sub(t1, last_t2);
- 			/* This shouldn't happen */
- 			if (outer_diff < 0) {
- 				hwlat_err(BANNER "time running backwards\n");
--				goto out;
-+				ret = -1;
-+				break;
- 			}
- 			if (outer_diff > outer_sample)
- 				outer_sample = outer_diff;
- 		}
- 		last_t2 = t2;
- 
--		total = time_to_us(time_sub(t2, start)); /* sample width */
-+		total = time_sub(t2, start); /* sample width */
- 
- 		/* Check for possible overflows */
- 		if (total < last_total) {
- 			hwlat_err("Time total overflowed\n");
-+			/* Keep ret == 0 to preserve any latencies already detected */
- 			break;
- 		}
- 		last_total = total;
- 
- 		/* This checks the inner loop (t1 to t2) */
--		diff = time_to_us(time_sub(t2, t1));     /* current diff */
-+		diff = time_sub(t2, t1);     /* current diff */
-+
-+		/* This shouldn't happen: time went backwards between t1 and t2 */
-+		if (diff < 0) {
-+			hwlat_err(BANNER "time running backwards\n");
-+			ret = -1;
-+			break;
-+		}
- 
- 		if (diff > thresh || outer_diff > thresh) {
- 			if (!count)
-@@ -258,12 +265,6 @@ static int get_sample(void)
- 			count++;
- 		}
- 
--		/* This shouldn't happen */
--		if (diff < 0) {
--			hwlat_err(BANNER "time running backwards\n");
--			goto out;
--		}
--
- 		if (diff > sample)
- 			sample = diff; /* only want highest value */
- 
-@@ -273,10 +274,11 @@ static int get_sample(void)
- 	trace_hwlat_callback_enabled = false;
- 	barrier(); /* Make sure nmi_total_ts is no longer updated */
- 
--	ret = 0;
-+	if (ret)
-+		return ret;
- 
- 	/* If we exceed the threshold value, we have found a hardware latency */
--	if (sample > thresh || outer_sample > thresh) {
-+	if (count) {
- 		u64 latency;
- 
- 		ret = 1;
-@@ -286,8 +288,8 @@ static int get_sample(void)
- 			do_div(kdata->nmi_total_ts, NSEC_PER_USEC);
- 
- 		s.seqnum = atomic64_inc_return(&hwlat_data.count);
--		s.duration = sample;
--		s.outer_duration = outer_sample;
-+		s.duration = time_to_us(sample);
-+		s.outer_duration = time_to_us(outer_sample);
- 		s.nmi_total_ts = kdata->nmi_total_ts;
- 		s.nmi_count = kdata->nmi_count;
- 		s.count = count;
-@@ -301,8 +303,6 @@ static int get_sample(void)
- 			latency_fsnotify(tr);
- 		}
- 	}
--
--out:
- 	return ret;
- }
- 
-@@ -835,7 +835,6 @@ static int hwlat_tracer_init(struct trace_array *tr)
- 	tr->max_latency = 0;
- 	save_tracing_thresh = tracing_thresh;
- 
--	/* tracing_thresh is in nsecs, we speak in usecs */
- 	if (!tracing_thresh)
- 		tracing_thresh = last_tracing_thresh;
- 
--- 
-2.53.0
-
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -53,8 +53,7 @@ static int finish_range(handle_t *handle
+ 	if (retval < 0)
+ 		goto err_out;
+ 	path = ext4_ext_insert_extent(handle, inode, path, &newext, 0);
+-	if (IS_ERR(path))
+-		retval = PTR_ERR(path);
++	retval = PTR_ERR_OR_ZERO(path);
+ err_out:
+ 	up_write((&EXT4_I(inode)->i_data_sem));
+ 	ext4_free_ext_path(path);
 
 
