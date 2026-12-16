@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445680;
-	b=KvsdcPypkYBew1HGR/S/t4+WOWPLGzHFDDiFiY6jJZXJ/8NaxGB2QC9xJxpNZyzUG5QI
-	 gkcyTAuL0BABO70H9Rda1qFJcnp2NbWGj73ZvttYfeT/eixgfIOpjTDQ8JGe6zixBz8G+
-	 PQmUxnzfpbgPAh3JhSakkgLDC92liVHMo3uliA+6xqQSS3MgpOHlkXuENpojotAefYL9u
-	 8n/i7e8LoVh4+Ulh/vXV3qmy1hSlUC/MUcXLKLe1PGcENUNi2xBTxMBRnuLvGqUq1JkM8
-	 GDwNO+hBuogskpZd9ZgHusRpb4az66ocNrJKchzdb1nVEKmle7KKMe/tYQU+ET+MYtg==
+	t=1797445683;
+	b=dxssZCk+Ew/miIFufPvBzWAWVBROGNtOUDuuGr1uGKjQALLmugkVSv0+AylRV6AYlaa7
+	 JU9/Qf+I7rfVVAb2wbinLabkmQH1SpXo6ib4rSyMIUkR3Fti+fWPC9rgL/I70ECoPpbYJ
+	 HcMmzdX9ObV+rC8tDp4KY+0uoYY6iXgNN3kZOEtAe2vhlzB8RGzrKb3euzgG8jHfDA22s
+	 2oqlbocZE+6dNpt3g5WlHfcDEFqBgCigNd/Uu0sdj+OGXibBL+WHtdpB5GPHBiP0DnmXx
+	 fB22tmeTMWCyhLUtTWndOCTC/mZF3rFF1mF1cL21E/R8pDJ2/SJhrpqD6a0HH9CbAnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445683;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RjIdxGucmhPMCE630UlzAsWEXRPBBT6GFPiE5N5CdNU=;
-	b=dlbEDRN9ciI31cghf0y+uHCeq/qsrrH3HiqCsM5+z6yfhdL0TYKhpazOtJWO49cRPKRG
-	 aukJnz23PpzG2RXj9DnFL625fID5IYG2uUDYVZ6H15shMKoYurG4AONOyx+ygmH3Bwq0E
-	 LfrEiVg3ISVA4CxeblkmJxZd5QxmEJdJOzqBcaEsm0NIJqoLasQ5YOh36028JU74nSdfC
-	 BvwmoVjzCp9zEU3omhjPbI0ua8a4f++BCihZPmMf//m8CpkwunYS6r+OofPRWnxLNO6fl
-	 BkHanj54qQJqc2UjzCxg4RqL+gVxfEIGMP12QuEosw3N7N8TV+0lAbha9341IpXrqig==
+	bh=lMEW3Rnu+jSJh/UGlbO7lM6znuAMpS0UvzS5VGkdPqM=;
+	b=BbmuQUqNvj+ZCpD0Ad9spXSoQE9aXbkDx6vU8HYkMlCGkqym07nfmvwLJSQKwAQHWx9A
+	 S4yMwbTe+A9Hv/LcNSuzIqq1aHmr3t/QjhYSd0LaiOAbx5zrAwvzDJ6EejMiz+jafOCPe
+	 N9qBVsJMjzi36B/4yB+L7BmCj0tgD3gTfruT0snfRrqlWJfAlAQg+N6Pw+LSSOULl3uDb
+	 ovdwRsOnt26XQaWhf8tlKEhfKMj6L2nHDlq4ueu1FIwEahz22DypWymLLB8sncirNZwQ7
+	 s4ErHUKpnvna3s+sVZgSRTtU/T7eZDj5ymkkPFP+4wriW/Qn9VsgEV1tcMs73OBAeqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ONkM521b;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ffoMjjNj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 606EB606A31D;
-	Wed, 16 Dec 2026 18:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58292606A324;
+	Wed, 16 Dec 2026 18:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ONkM521b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4E4A1F00936;
-	Wed, 16 Dec 2026 18:27:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ffoMjjNj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C021F00936;
+	Wed, 16 Dec 2026 18:28:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445680;
-	bh=RjIdxGucmhPMCE630UlzAsWEXRPBBT6GFPiE5N5CdNU=;
+	s=korg; t=1797445682;
+	bh=lMEW3Rnu+jSJh/UGlbO7lM6znuAMpS0UvzS5VGkdPqM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ONkM521b+mHsPz3WkfwWVYGhmYG4UAmFChgTTPezI4k3+SwTJoyboRHKhIm4ZCymN
-	 W9ypA7hzm7p//8OK+7LlXv7PvvkcS0ih39BA277xS8Sw2oRFBl2KtnEojeCTkDxi/r
-	 YaqhqIsrkL4RzG6a9xZWUfbfGGB7ZKbDWiH7cWhk=
+	b=ffoMjjNjcoLxwEwIpoaASe2cazj1hsxAw+zcOW0JM4i/RC1IDWbOrml0itOimWHJK
+	 78SxzQWQAit6GyBnxiZPJaCV12pwF2EQACU6zv9Nnnf/4Enaa39+NLdP+R6t70iTdV
+	 A4/7tbfTt1+i57TcVoO+bIoxWgOUUx9OwqnLnkDo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	ZhangGuoDong <zhangguodong@kylinos.cn>,
-	ChenXiaoSong <chenxiaosong@kylinos.cn>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 6.1 539/540] smb: client: fix file name conversion on big-endian systems
-Date: Wed, 16 Dec 2026 15:53:16 +0100
-Message-ID: <20261216145301.049715026@linuxfoundation.org>
+	Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>,
+	Shung-Hsi Yu <shung-hsi.yu@suse.com>,
+	Eduard Zingerman <eddyz87@gmail.com>
+Subject: [PATCH 6.1 540/540] bpf: Simplify sanitize_err() signature
+Date: Wed, 16 Dec 2026 15:53:17 +0100
+Message-ID: <20261216145301.075990424@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,51 +68,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: ZhangGuoDong <zhangguodong@kylinos.cn>
+From: Eduard Zingerman <eddyz87@gmail.com>
 
-commit 3b709e8700c7c3253fcfe7f94f1e967614d8a354 upstream.
+commit a15970d916b39acc7c60a0a99c27a6e378690aa9 upstream.
 
-Use CPU byte order for temporary UTF-16 buffers to avoid incorrect
-file name conversion on big-endian architectures.
+The sanitize_err() function is called when:
+- ptr += scalar
+- scalar += ptr
+- scalar += scalar
+ALU operations are processed.
 
-Fixes: b29103076bec ("Fix to convert SURROGATE PAIR")
-Cc: stable@vger.kernel.org
-Signed-off-by: ZhangGuoDong <zhangguodong@kylinos.cn>
-Reviewed-by: ChenXiaoSong <chenxiaosong@kylinos.cn>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+This commit drops offset and pointer registers parameters from its
+signature to simplify the follow-up changes for 'scalar += ptr' case.
+regs[src].type is safe to access, as it is not mutated by the callers.
+
+Signed-off-by: Yiyang Chen <chenyy23@mails.tsinghua.edu.cn>
+Acked-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
+Link: https://patch.msgid.link/20260729-c3-035-public-bpf-v4-v4-1-8ee297e2346b@mails.tsinghua.edu.cn
+Signed-off-by: Eduard Zingerman <eddyz87@gmail.com>
+Stable-dep-of: a4c6f804b44c ("bpf: Preserve pointer state for commuted arithmetic")
+[ With upstream commit a4c6f804b44c ("bpf: Preserve pointer state for commuted
+  arithmetic"), the 'scalar += pointer' case now passes a stack copy of dst_reg
+  as off_reg, so the 'off_reg == dst_reg' comparison in sanitize_err() can no
+  longer be true, and printing the wrong register name.
+  This causes BPF selftests' verifier_bounds_deduction and verifier_map_ptr to
+  fail, e.g.
+    2: (1f) r0 -= r1
+    R0 has pointer with unsupported alu operation, ...
+    EXPECTED MSG: 'R1 has pointer with unsupported alu operation' ]
+Signed-off-by: Shung-Hsi Yu <shung-hsi.yu@suse.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifs_unicode.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ kernel/bpf/verifier.c |   16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
---- a/fs/smb/client/cifs_unicode.c
-+++ b/fs/smb/client/cifs_unicode.c
-@@ -107,7 +107,7 @@ convert_sfm_char(const __u16 src_char, c
- /*
-  * cifs_mapchar - convert a host-endian char to proper char in codepage
-  * @target - where converted character should be copied
-- * @src_char - 2 byte host-endian source character
-+ * @from - 2 byte host-endian source character
-  * @cp - codepage to which character should be converted
-  * @map_type - How should the 7 NTFS/SMB reserved characters be mapped to UCS2?
-  *
-@@ -141,7 +141,7 @@ surrogate_pair:
- 	/* convert SURROGATE_PAIR and IVS */
- 	if (strcmp(cp->charset, "utf8"))
- 		goto unknown;
--	len = utf16s_to_utf8s(from, 3, UTF16_LITTLE_ENDIAN, target, 6);
-+	len = utf16s_to_utf8s(from, 3, UTF16_HOST_ENDIAN, target, 6);
- 	if (len <= 0)
- 		goto unknown;
- 	return len;
-@@ -522,7 +522,7 @@ cifsConvertToUTF16(__le16 *target, const
- 			} else
- 				goto unknown;
- 			ret  = utf8s_to_utf16s(source + i, charlen,
--					       UTF16_LITTLE_ENDIAN,
-+					       UTF16_HOST_ENDIAN,
- 					       wchar_to, 6);
- 			if (ret < 0)
- 				goto unknown;
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -8333,23 +8333,21 @@ static void sanitize_mark_insn_seen(stru
+ 		env->insn_aux_data[env->insn_idx].seen = env->pass_cnt;
+ }
+ 
+-static int sanitize_err(struct bpf_verifier_env *env,
+-			const struct bpf_insn *insn, int reason,
+-			const struct bpf_reg_state *off_reg,
+-			const struct bpf_reg_state *dst_reg)
++static int sanitize_err(struct bpf_verifier_env *env, const struct bpf_insn *insn, int reason)
+ {
+ 	static const char *err = "pointer arithmetic with it prohibited for !root";
+ 	const char *op = BPF_OP(insn->code) == BPF_ADD ? "add" : "sub";
+ 	u32 dst = insn->dst_reg, src = insn->src_reg;
++	struct bpf_reg_state *regs = cur_regs(env);
+ 
+ 	switch (reason) {
+ 	case REASON_BOUNDS:
+ 		verbose(env, "R%d has unknown scalar with mixed signed bounds, %s\n",
+-			off_reg == dst_reg ? dst : src, err);
++			regs[src].type == SCALAR_VALUE ? src : dst, err);
+ 		break;
+ 	case REASON_TYPE:
+ 		verbose(env, "R%d has pointer with unsupported alu operation, %s\n",
+-			off_reg == dst_reg ? src : dst, err);
++			regs[src].type == SCALAR_VALUE ? dst : src, err);
+ 		break;
+ 	case REASON_PATHS:
+ 		verbose(env, "R%d tried to %s from different maps, paths or scalars, %s\n",
+@@ -8531,7 +8529,7 @@ static int adjust_ptr_min_max_vals(struc
+ 		ret = sanitize_ptr_alu(env, insn, ptr_reg, off_reg, dst_reg,
+ 				       &info, false);
+ 		if (ret < 0)
+-			return sanitize_err(env, insn, ret, off_reg, dst_reg);
++			return sanitize_err(env, insn, ret);
+ 	}
+ 
+ 	switch (opcode) {
+@@ -8668,7 +8666,7 @@ static int adjust_ptr_min_max_vals(struc
+ 		ret = sanitize_ptr_alu(env, insn, dst_reg, off_reg, dst_reg,
+ 				       &info, true);
+ 		if (ret < 0)
+-			return sanitize_err(env, insn, ret, off_reg, dst_reg);
++			return sanitize_err(env, insn, ret);
+ 	}
+ 
+ 	return 0;
+@@ -9300,7 +9298,7 @@ static int adjust_scalar_min_max_vals(st
+ 	if (sanitize_needed(opcode)) {
+ 		ret = sanitize_val_alu(env, insn);
+ 		if (ret < 0)
+-			return sanitize_err(env, insn, ret, NULL, NULL);
++			return sanitize_err(env, insn, ret);
+ 	}
+ 
+ 	/* Calculate sign/unsigned bounds and tnum for alu32 and alu64 bit ops.
 
 
