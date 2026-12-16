@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444615;
-	b=q6rtcI6HqSiAdKFS38BYrpjSQ79nOyr/qufwYLOh6n0hRCJZkMjEPYciqT+zMV+XLwYP
-	 yvIvlY0G4qWX41QeQO0uaK4Sl4irar854EdZ+6nAFkxQlEY0PAgnFMIYiQ+fo5uMN5YZb
-	 JdV3Dj+YNsUen4TwaVc3NNgfjb2gFxTHg3NaZoyGQUvlxElwodIDvpFp5gssUfW/mgyAq
-	 A/hwww0mKSkhPyVZY9glFDiNVgod2SjBqgJq7M2OalrsfTqOWI6y4FGZC1ykj+SVZU9HE
-	 bOKXbQw/nxzVKmOpmV4oWeofv1WmzbPoYO3HSkZDRNmK5fYwqJvlV6pf+7JTfLWGezg==
+	t=1797444618;
+	b=TGaKxPbso6X3q+gn/RVsMfH+88vqQI62kGFsk+8B1LR47ySLYcunZV7E/oLFIPp5EJE4
+	 q/Z79COVru5UpPm14xp2pxGfsFtbCngomJeLJ//EK9XIqcIKIECl+7hfHYBTJncByS/qt
+	 RIVdueN2iMDgJgyZuCa7dK4wdHK6VgGQpcu67MeO7yF1rxjz4uapVEK122DWPSpd0SlW5
+	 ihH5kXCCET248X4VURbhtG5OfTybF1gfzMhFcB0tnhPB+EDr8lSGVe4KpauPW322jW4Qo
+	 BactjHMU2GlHFCSaAf3cMTo5pJBqzE7opiJqoZgygoRAAIKzw/LapeSaaUDUjG8QHdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444618;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IsHCdrdY+UrrXgUp60EWR/HqI/WDIkBvCzkHSNhbQlo=;
-	b=BNzv+hec5a7iHoCA7FFCPs3tfp9u1CD6xQEBoDEbvlYDjTGJt4Pqh5SIwzVRsEyXZwSK
-	 zG1NA9iW3DSKejDOjbgE/Z8me6/eyaJjxwSCT0J9df1iSBSojrSQx3GQxRZf+/5AAOJvV
-	 d34IJbH/czdpr2NJIKxT+nWfit2hyNBc39VgGjDSmue/T0pn0fE6GfmUojzu1P0SzN2ZT
-	 7z9ZKRLRvXvDn36xE4EXFH/kwoGBRE9X5y/oGZxQeLJ4rxoeDvTgXFK4oaMUn0B/G2ImZ
-	 0Pr6IZ33hXgeZr+lwcwmloZr3f4mV8dE80FIh1AVB+4lQVvSWIghZEdZ8KAPmMLx33g==
+	bh=D2ZTS5kRqsQoWgO9olDhALOzKzFTrImIitAjxr7L14I=;
+	b=guXHdQZenGB4g4mzTmDFB5WXQAuC7J20Zc3OSTcpjIruimF01muGkJNwTMliMJdEBKPV
+	 vPEgQ6cgt0anYzaiAUruhcQctHru1iVTdIM6GK4YeNL1F6iFWHPrFZqUAlP+HVHkK6s4o
+	 DVSk5Ws9tw9TiRyXhFwwVNeG+ccofgtyaNXi6LBp0OvLKZwHBFwvOjq7IvjUoLAviQG8z
+	 ROLJRZweGLNlVdwC0gcoNL3k1KjC18rzJNikafhpVfKD5sKi2HGkNFUyrzI2Z4T7TDAK+
+	 MVQM1xiywLv+/y/4aFoO0Le9fuZtjmAPF/pCMCwNplBZPqrLN1dcrEXksCm6yIOpOHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJvwkCQI;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CIkyqCo2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33095606A33F;
-	Wed, 16 Dec 2026 18:10:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA537606A68A;
+	Wed, 16 Dec 2026 18:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WJvwkCQI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80A651F00936;
-	Wed, 16 Dec 2026 18:10:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CIkyqCo2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FC071F00936;
+	Wed, 16 Dec 2026 18:10:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444615;
-	bh=IsHCdrdY+UrrXgUp60EWR/HqI/WDIkBvCzkHSNhbQlo=;
+	s=korg; t=1797444617;
+	bh=D2ZTS5kRqsQoWgO9olDhALOzKzFTrImIitAjxr7L14I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WJvwkCQIsN5mQTVs4VQsibaL79KgUaN0sW9CHHpD5vuq0aHa4HnUJbGYt0v2dDmqE
-	 0aVCamPx/RxR5R+xXf61j1MPV8xWxuS2EPsItMTkcVWMEEUNH88EJI9coDMAstpvnj
-	 wspBQULjQxfJ1qkHteyerT5oZ8jFbzcPn6uhHbw0=
+	b=CIkyqCo2TGiKuLoLwA2UgCEjPrMBF2wHhZ/EpfYmdwARb+nAaYcoMdc+bRtGqHdfV
+	 a3wL14aai9KPC5Os0MGn7kXh7gluIWSW8J0pChyhDXJZXwWbn6E/jrq+YOI315Al3j
+	 lPemajsNRWIYgR8fAUTJVTOmmyl972NTCozpYUHo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Clark <james.clark@linaro.org>,
-	Gu Bin <gubin@cmss.chinamobile.com>,
-	Andi Kleen <ak@linux.intel.com>,
+	kernel test robot <yi1.lai@intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Ian Rogers <irogers@google.com>,
+	Namhyung Kim <namhyung@kernel.org>,
 	Arnaldo Carvalho de Melo <acme@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 172/540] perf hist: Fix branch_info index for sample weight
-Date: Wed, 16 Dec 2026 15:47:09 +0100
-Message-ID: <20261216145250.916669072@linuxfoundation.org>
+Subject: [PATCH 6.1 173/540] perf jevents: Dont encode MSRs with no value
+Date: Wed, 16 Dec 2026 15:47:10 +0100
+Message-ID: <20261216145250.942173682@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,42 +71,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Gu Bin <gubin@cmss.chinamobile.com>
+From: Ian Rogers <irogers@google.com>
 
-[ Upstream commit 0e263803702d7cdc182f3f9f81f721cdf7569664 ]
+[ Upstream commit 1c264cb18f718bd30f9763de2f0fc65ecc0073fb ]
 
-iter_add_next_branch_entry() is called once per branch and uses &bi[i]
-for the hist entry, but reads the weight from bi->flags.cycles (i.e.
-bi[0]) for every branch, so every entry is weighted with the first
-branch's cycle count.  This is incorrect when the branch stack contains
-more than one entry with different cycle counts, as the weight of each
-hist entry fails to reflect the cycles of its own branch.
+Fixes the events mem_trans_retired.load_latency (EMR) and
+mem_inst_retired.latency_above_threshold_0 (NHM, WSM) that were having
+their ldlat= value encoded as python's None.
 
-Use bi[i].flags.cycles, as the surrounding code already does.
-
-Fixes: 0e332f033a8216fa ("perf tools: Add support for cycles, weight branch_info field")
-Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
-Cc: Andi Kleen <ak@linux.intel.com>
+Fixes: ffc606ada3d7d8b2 ("perf jevents: Add python converter script")
+Reported-by: kernel test robot <yi1.lai@intel.com>
+Closes: https://lore.kernel.org/oe-lkp/202611050801.67bb4af4-lkp@intel.com
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Signed-off-by: Ian Rogers <irogers@google.com>
+Acked-by: Namhyung Kim <namhyung@kernel.org>
 Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/perf/util/hist.c | 2 +-
+ tools/perf/pmu-events/jevents.py | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
-index 2e7977a8ca559..550fabd05523a 100644
---- a/tools/perf/util/hist.c
-+++ b/tools/perf/util/hist.c
-@@ -952,7 +952,7 @@ iter_add_next_branch_entry(struct hist_entry_iter *iter, struct addr_location *a
- 	 * and not events sampled. Thus we use a pseudo period of 1.
- 	 */
- 	sample->period = 1;
--	sample->weight = bi->flags.cycles ? bi->flags.cycles : 1;
-+	sample->weight = bi[i].flags.cycles ? bi[i].flags.cycles : 1;
- 
- 	he = hists__add_entry(hists, al, iter->parent, &bi[i], NULL,
- 			      sample, true);
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index 0daa3e007528f..70116fc4002cf 100755
+--- a/tools/perf/pmu-events/jevents.py
++++ b/tools/perf/pmu-events/jevents.py
+@@ -291,7 +291,7 @@ class JsonEvent:
+         event += ',' + value + jd[key]
+     if filter:
+       event += f',{filter}'
+-    if msr:
++    if msr and msrval:
+       event += f',{msr}{msrval}'
+     if self.desc and extra_desc:
+       self.desc += extra_desc
 -- 
 2.53.0
 
