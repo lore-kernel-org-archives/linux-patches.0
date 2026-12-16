@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433268;
-	b=uXESSuL+0Z0sxwoY37pVMOAaZWhjdWBHluchEGrbv5GlcJtwmc728zk0Qpf+eTolrotX
-	 pJUlEItKKpPhTtktoAuqHed9z+CpIe+j9OpNedjfr/5X8EWpDv0VmjBDNBYVveSvJ/plx
-	 QB7hTF5D/UQInddAKOnsqctrW5uF4Nc7WVevL+lDnmRn9dNYoXtOTq6oeICW5BXQfP5AC
-	 n/69zf5DrzvrvTvO7EKaBc1GhNH/MMr288cZLUT0Zckfz9KQ7oss0/4xBzJQmBKtdCiHO
-	 I5hMkMWnJ/pn4nCTP+6AwizpQKqOryrTZewqqL32e+Igg5OikeHyLJzsBt+TAMT2Ljw==
+	t=1797433271;
+	b=be8P8MipGdB/QZx7/B1b+gt4hpz5Eec37IZsHDqnEUJHEEE3QTWxaIcmZkmTBIz75LnS
+	 H3ZkzbagBJ+cNDFHTjlsew/ZMC7TQ86ePSkHp5IOgZdUBYVtS7SMTABSCWKS+FSkKO0hv
+	 Vx1U3yiH8YWFB/I+/mFKf1FEl+DVMfm65Xh7++gV7UizLRdCMj6NTPLH58M4YV8gVH3nw
+	 Ue2psf6gxPg+bxW7uVZiSKT8rHUzHqSjYQr1LpUYD41oDeMvTyHBijH8y53sgPYP3jcQ1
+	 D3nZozobtC/UqOkbTVqQr8E1JLYXuKpE6H/LvRaRPU5K39BfdChZiRzRnhdDpCNXaIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433271;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=z9z2aXW3EKpG5fdJsR8x8jbLxsd6bMWmn6QP6hk0Iwo=;
-	b=YysNZzuY2P//BKMRNxlt/gbNldLCSVD3rsqyQOIh+AaySwbXm1EZdWl5rOrWoeavRRKA
-	 G2qjH4vFL9KypiQUPg9LO/y0UaWwW04UGP4TQcumtP0jIPF5nrxt9BiSuRex1bamg5qiE
-	 /YewdI8pkSk4upCYEnD5NjNmL9LfwpE0S/3ALeijbqW2EyUo1/4UHRtJbwGd28ZjBc+pf
-	 XhsgFBuzj3b54fCSbpYegq/VVoiEJNWrlfIxVlOuYLbrP2FBvZtoRdqm0zOsEs0RM8KQ+
-	 uy0wnn1lkRcKdAys6ecsFFLmbfPftU2/k64cmDAl6rtlLr9FUoD6NxG4+unJHpfuCIA==
+	bh=3s9Wfb6+2Nop0q2eLrzj2HwGNBvXf3NOVs8mgRy02z0=;
+	b=wvWegW+MW7EW//X5szj/Z73/T2fInTMurNCZFXIx+VMXwIe3W6t5rVmDPa+OCOM536Zk
+	 fRM1BXC728F9C1Gq+GZbf0945P00m1fGD2ZzDHZ2jOkoAJfDTT6t+I5JXy043cKZ9JO5n
+	 GHZe/zkpqZ6t8GZ3LXFaQEvzBvwM47kcOKDFAcOn1CAu69HhNMO4BOFaxITx4MD3IYlDl
+	 KmPuWZklUOM02M+W2l8gQibP+FJaXwvTxkr8/hVDhok1GUjJCi4nLz2zo33lFCf95LFZc
+	 J21/9oLN24uUqJdMYm41+eMw+XbkEpvXSs8TS/yNEwS45BNoTM+02ykFDo5C4HzGYXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gaXLdrQ+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mnXmXuM0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 460C0606A31D;
-	Wed, 16 Dec 2026 15:01:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04786606A31D;
+	Wed, 16 Dec 2026 15:01:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gaXLdrQ+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA611F00936;
-	Wed, 16 Dec 2026 15:01:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mnXmXuM0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 591141F01562;
+	Wed, 16 Dec 2026 15:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433268;
-	bh=z9z2aXW3EKpG5fdJsR8x8jbLxsd6bMWmn6QP6hk0Iwo=;
+	s=korg; t=1797433270;
+	bh=3s9Wfb6+2Nop0q2eLrzj2HwGNBvXf3NOVs8mgRy02z0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gaXLdrQ+Wla0f4VmZWWXFDRNjYrg6y5T/cU9zjZIA0Q+r6SFOuzQUIXUJcdEZjx/t
-	 YDLXYlB+91cvYTa0Fq1I/TgQYfWV2vioFtHQV3MdoM6Q9eczzlMBfrGjCQwISVylED
-	 Ha3fljE9LTEMbKzt1BWqCaRRqn/luQ1gidEn6CJ0=
+	b=mnXmXuM0CHHPnzDlfxjtP8blc4YkYCmD0/DA/8qMceFxDJccMvgIG6xN8TxY9YPyP
+	 sJuZd1umE7LVk6nzuRq4Jo7CBhGg7ErhbVAy//BrqZpHgb+amV0VAXzXXjUAdfqR1c
+	 FENn+cKkJi3UrjFAydcuZsyC7Fs3k8XQ4Na03/pQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0117/1124] netfilter: nf_conntrack_reasm: Implement limits on extension header parsing
-Date: Wed, 16 Dec 2026 15:37:38 +0100
-Message-ID: <20261216145345.543908610@linuxfoundation.org>
+Subject: [PATCH 7.3 0144/1124] gpio: mvebu: dont re-mask irqs unmasked during early resume
+Date: Wed, 16 Dec 2026 15:38:05 +0100
+Message-ID: <20261216145346.194225082@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,50 +69,120 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 1901011103a18bdbc053aed43d82ab725e5fab9e ]
+[ Upstream commit e0c5493e4b3963d56077859f1c3bfcf915a8f185 ]
 
-find_prev_fhdr() is modeled after ipv6_skip_exthdr(), implement limit
-checks here too. This patch is an extension of commit 3744b0964d52
-("ipv6: Implement limits on extension header parsing") that says:
+mvebu_gpio_resume() writes back the mask registers saved at suspend
+time, ANDed with the irqchip mask cache.  A line that was masked at
+suspend time and unmasked before mvebu_gpio_resume() runs, for example
+by enable_irq() in another driver's resume_noirq callback, is set in
+both the cache and the hardware, but not in the saved value.  The
+restore then masks it again behind genirq's back and its interrupts
+are lost.
 
-"The loops have no iteration counter, relying solely on the packet length
-to bound them. For a crafted packet with 8-byte extension headers
-filling a 64KB jumbogram, this means a worst case of up to ~8k
-iterations with a skb_header_pointer call each."
+Include the current register value when restoring: keep a line
+unmasked if it was unmasked at suspend time or is unmasked now, and
+only while the cache still has it unmasked.  After a power loss the
+mask registers come back as zero, so this changes nothing there.
 
-This bug has been found by code inspection.
-
-Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: b5b7b487431b ("gpio: mvebu: add suspend/resume support")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261206092341.951083-4-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/netfilter/nf_conntrack_reasm.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpio/gpio-mvebu.c | 55 +++++++++++++++++++++++++++------------
+ 1 file changed, 38 insertions(+), 17 deletions(-)
 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index f25ff2a12a824..b129cb4b385f4 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -405,6 +405,7 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 	int start = netoff + sizeof(struct ipv6hdr);
- 	int len = skb->len - start;
- 	u8 prevhdr = NEXTHDR_IPV6;
-+	int exthdr_cnt = 0;
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index bba0833b4ea21..973ac34e7ea8a 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -996,6 +996,20 @@ static const struct of_device_id mvebu_gpio_of_match[] = {
+ 	},
+ };
  
- 	while (nexthdr != NEXTHDR_FRAGMENT) {
- 		struct ipv6_opt_hdr hdr;
-@@ -417,6 +418,9 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 			pr_debug("next header is none\n");
- 			return -1;
- 		}
-+		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
-+			return -1;
++/*
++ * Keep a line unmasked if it was unmasked at suspend time or has been unmasked
++ * since, for example by enable_irq() from another driver's resume_noirq
++ * callback, and only while the irqchip cache still has it unmasked.
++ */
++static void mvebu_gpio_restore_mask(struct regmap *map, unsigned int reg,
++				    u32 saved, u32 cache)
++{
++	u32 cur;
 +
- 		if (len < (int)sizeof(struct ipv6_opt_hdr)) {
- 			pr_debug("too short\n");
- 			return -1;
++	regmap_read(map, reg, &cur);
++	regmap_write(map, reg, (saved | cur) & cache);
++}
++
+ static void
+ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
+ 			     u32 edge_cache)
+@@ -1005,29 +1019,35 @@ mvebu_gpio_restore_irq_masks(struct mvebu_gpio_chip *mvchip, u32 level_cache,
+ 	switch (mvchip->soc_variant) {
+ 	case MVEBU_GPIO_SOC_VARIANT_ORION:
+ 	case MVEBU_GPIO_SOC_VARIANT_A8K:
+-		regmap_write(mvchip->regs, GPIO_EDGE_MASK_OFF + mvchip->offset,
+-			     mvchip->edge_mask_regs[0] & edge_cache);
+-		regmap_write(mvchip->regs, GPIO_LEVEL_MASK_OFF + mvchip->offset,
+-			     mvchip->level_mask_regs[0] & level_cache);
++		mvebu_gpio_restore_mask(mvchip->regs,
++					GPIO_EDGE_MASK_OFF + mvchip->offset,
++					mvchip->edge_mask_regs[0], edge_cache);
++		mvebu_gpio_restore_mask(mvchip->regs,
++					GPIO_LEVEL_MASK_OFF + mvchip->offset,
++					mvchip->level_mask_regs[0], level_cache);
+ 		break;
+ 	case MVEBU_GPIO_SOC_VARIANT_MV78200:
+ 		for (i = 0; i < 2; i++) {
+-			regmap_write(mvchip->regs,
+-				     GPIO_EDGE_MASK_MV78200_OFF(i),
+-				     mvchip->edge_mask_regs[i] & edge_cache);
+-			regmap_write(mvchip->regs,
+-				     GPIO_LEVEL_MASK_MV78200_OFF(i),
+-				     mvchip->level_mask_regs[i] & level_cache);
++			mvebu_gpio_restore_mask(mvchip->regs,
++						GPIO_EDGE_MASK_MV78200_OFF(i),
++						mvchip->edge_mask_regs[i],
++						edge_cache);
++			mvebu_gpio_restore_mask(mvchip->regs,
++						GPIO_LEVEL_MASK_MV78200_OFF(i),
++						mvchip->level_mask_regs[i],
++						level_cache);
+ 		}
+ 		break;
+ 	case MVEBU_GPIO_SOC_VARIANT_ARMADAXP:
+ 		for (i = 0; i < 4; i++) {
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_EDGE_MASK_ARMADAXP_OFF(i),
+-				     mvchip->edge_mask_regs[i] & edge_cache);
+-			regmap_write(mvchip->percpu_regs,
+-				     GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
+-				     mvchip->level_mask_regs[i] & level_cache);
++			mvebu_gpio_restore_mask(mvchip->percpu_regs,
++						GPIO_EDGE_MASK_ARMADAXP_OFF(i),
++						mvchip->edge_mask_regs[i],
++						edge_cache);
++			mvebu_gpio_restore_mask(mvchip->percpu_regs,
++						GPIO_LEVEL_MASK_ARMADAXP_OFF(i),
++						mvchip->level_mask_regs[i],
++						level_cache);
+ 		}
+ 		break;
+ 	default:
+@@ -1103,7 +1123,8 @@ static int mvebu_gpio_resume(struct platform_device *pdev)
+ 	/*
+ 	 * genirq skips mask_irq() for a line it already considers masked, so
+ 	 * unmasking one behind its back leaves an asserted level line that
+-	 * nobody masks. Restore only bits the irqchip cache still has set.
++	 * nobody masks. Restore only bits the irqchip cache still has set; see
++	 * mvebu_gpio_restore_mask().
+ 	 *
+ 	 * Hold gc->lock across the writes so the restore cannot race the
+ 	 * mask/unmask handlers, which update the cache and write the mask
 -- 
 2.53.0
 
