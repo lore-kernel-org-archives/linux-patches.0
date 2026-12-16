@@ -1,50 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443321;
-	b=hHGAxWX8LoxzNRmfZfiauMGfkCwcOHLaEzIdze0QVLU+b2P2g8MmhW0PtOVgZybIE2bk
-	 7PWnp5eFB5Ddo93GXFiF7lNC8Zi4EocAs2/S+tvGFJJwLjtPe6Gx/rucCLv9ZlZ9qU/mp
-	 EH/uJTY8b12EqMzWzsQoGpzgophoYnXZfUZtH3c5eXdWoJ2ItfyyHTRM9Z9Sg6+ar9dQY
-	 nrIpjPrE84nXlQ2aFTH+9CS8V+lHk2iPt0rvUeneNRK4kk3/DOUWEWmHC2GwKYauArKP0
-	 QaHQaqPN/v9N3bum8tN46qrbDyMS7195+VnwCrtslJnVx3sWkt/ksz1fGT/NZuRSIgg==
+	t=1797443324;
+	b=u4FFP18ejZJj5VWUp4C7v+S5Ztj0Dz8u8I3HfPBOYIoSFIHjX7rfzHzIsW7V+PDCJFYc
+	 YlI2v08IBaww8Gh3kzZgrpCA+jirzd334rOf75Dr6gIBDZuLHEpLewt+6gGMl4nAFlFU/
+	 +oK04jV5nObYkM2fWw8EFPylVJspH2V9tEqS8i2kVfRh127T/xE1Sg71LDMDKf5xPLkZp
+	 cxwr0bP/bU8yYdVG8NwjL/NZN1JSQjbGyy/u1F3JjmvD4A7ZQxmtUh8ZMw6dPwB5Lp3w8
+	 1EkA6vb9e7JocdnLlNMKkg/ppVpVqoO/e39o69rVpk08AeQHCnyfA5mkzXYgT3Di0Hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443324;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=K+ZQf/6/XKAYPSvCSmyCr2yQIHgv5rgJX9x/6Lv5Cis=;
-	b=Lo4Dwtno6fcB1WL5dxVP8WJ2EXd7vDxP8zEnZb2YX4NgRJTci/gBBvSrzK67wMClxkk+
-	 mRPxKV//H001eBZYCbYSXcCogh0C10DOQPwW4oKijZPNJTABFAeI7PTG5f36vXT4gmXSG
-	 syp/N2EG2ZJpQ/8QFVTKn3pOq2EZ/WgINFUFn90at1hmZ8wFcLnMYKOK+0VZZCa07PyN6
-	 CZ9GLxa5WcCDnhWgr5IwRXivZPO/cKI0dZujCbba/MjRaojzGbHwR4DXA/E6NYRfm09qW
-	 5I0TyrjOXq/fS/FPQMSHl9F8KAuUE1wr/i9mhs787CfdNJYvlRjur45RD0/Qe6POrPw==
+	bh=yc6GUwj3BVHIFV+MBhO+Bsg6dvZ6khirrupzY22FR78=;
+	b=q+uUHVGsQ5EbuJqNzEfmDY9wbwPPTYlD0fWkXMrP/WdA+iu9ymYd0vtLqTk7yrL9wOo+
+	 y78xxWM2s7GkE6fW5csiJpcbzdPgWgA7nF3+eaOkCdahcVpz03QCoxczk4OpViCWpEbdN
+	 8iST0atXDiR1cl9kLZTsabZTuw+bkT5pIFiepjzxca64YL4GUDNO891/BPkjPDJjEAxj5
+	 4q0hqivcFhdXRSYR39b5pzr0Yd82lXmTIqgm8mlqKGMo3RQGTjWrFBqA9FYirygfrgWgw
+	 jUsEpom1k+tcudTelpioUjGEDcYkdneoSEy5DlAe33lBPPNDWJvtumUWQ8pcd5N6ggw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsfkcTh3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fqIvvt+Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716F3606A31D;
-	Wed, 16 Dec 2026 17:48:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38022606A31D;
+	Wed, 16 Dec 2026 17:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IsfkcTh3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0B621F00936;
-	Wed, 16 Dec 2026 17:48:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fqIvvt+Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7DA1F00936;
+	Wed, 16 Dec 2026 17:48:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443321;
-	bh=K+ZQf/6/XKAYPSvCSmyCr2yQIHgv5rgJX9x/6Lv5Cis=;
+	s=korg; t=1797443324;
+	bh=yc6GUwj3BVHIFV+MBhO+Bsg6dvZ6khirrupzY22FR78=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IsfkcTh3H8eb3YfGQtX2Ik4TDAJMqB3Yz9dJs91Yrm57rIbbNl/n6cospgtyGnKWE
-	 qWo0iBjrB0xxcWFtbwjk7ZJDCh0rT3V+6INt4989f/3Ys7W9mszHszqaRuNEOmlN5m
-	 lY8wcf2rL+WilDjcZJnI/r+u0nNjrTy7dcwNDcX0=
+	b=fqIvvt+QdOEJwp0iBA1Rnm7pXCzbUqZd8/bOI4Njyh9VGKgorr/beyTQriuHXV3Pk
+	 Ux5pIQgYR7WjPP1seSZ6VcQ3caEM47vmDKxIzc/uMK+UZ2LbKZJA9xv8A3VYLAFLNr
+	 a2835dOeTPlWDBqZ3Oy8BSNqFbOFuKKbrgPSAsq8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	zhangchujun <zhangchujun@cmss.chinamobile.com>,
 	Ard Biesheuvel <ardb@kernel.org>
-Subject: [PATCH 6.6 344/631] efi: efivars: Dont dereference NULL __efivars in efivar_lock()
-Date: Wed, 16 Dec 2026 15:48:40 +0100
-Message-ID: <20261216145303.251034438@linuxfoundation.org>
+Subject: [PATCH 6.6 345/631] efivarfs: fix off-by-one in efivar_validate() variable name matching
+Date: Wed, 16 Dec 2026 15:48:41 +0100
+Message-ID: <20261216145303.274847869@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -66,50 +67,37 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ard Biesheuvel <ardb@kernel.org>
+From: zhangchujun <zhangchujun@cmss.chinamobile.com>
 
-commit 8f8dc0d419fba286722611dae31119c48280c319 upstream.
+commit 044f27a852ba0658da793f9a45feb9474974674a upstream.
 
-efivar_lock() and efivar_trylock() check __efivars->ops after taking
-efivars_lock, but __efivars itself is NULL whenever no efivars
-implementation is registered.
+efivar_validate() passes utf8_size + 1 to variable_matches(),
+including the terminating NUL in the name length. However,
+variable_matches() expects the number of non-NUL characters.
 
-That happens at runtime, not only before efivars is set up. For example,
-tee_stmm_efi_probe() unregisters the generic efivars ops before
-registering its own, and qcom_uefisecapp_remove() and gsmi_exit()
-unregister efivars outright. A concurrent or subsequent efivarfs
-access, or a write from a pstore backend that is still registered, then
-dereferences a NULL pointer instead of failing with -ENODEV.
+As a result, exact-name entries in variable_validate[] fail to
+match, causing some variables to use the wrong validator or
+bypass their intended validation.
 
-Check __efivars itself as well as __efivars->ops.
-
-Fixes: 472831d4c4b2 ("efi: vars: Add thin wrapper around EFI get/set variable interface")
+Fixes: 630ba0cc7a6d ("efi: Fix out-of-bounds read in variable_matches()")
 Cc: stable@vger.kernel.org
+Signed-off-by: zhangchujun <zhangchujun@cmss.chinamobile.com>
 Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/firmware/efi/vars.c |    4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ fs/efivarfs/vars.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/firmware/efi/vars.c
-+++ b/drivers/firmware/efi/vars.c
-@@ -135,7 +135,7 @@ int efivar_lock(void)
- {
- 	if (down_interruptible(&efivars_lock))
- 		return -EINTR;
--	if (!__efivars->ops) {
-+	if (!__efivars || !__efivars->ops) {
- 		up(&efivars_lock);
- 		return -ENODEV;
- 	}
-@@ -151,7 +151,7 @@ int efivar_trylock(void)
- {
- 	if (down_trylock(&efivars_lock))
- 		 return -EBUSY;
--	if (!__efivars->ops) {
-+	if (!__efivars || !__efivars->ops) {
- 		up(&efivars_lock);
- 		return -ENODEV;
- 	}
+--- a/fs/efivarfs/vars.c
++++ b/fs/efivarfs/vars.c
+@@ -248,7 +248,7 @@ efivar_validate(efi_guid_t vendor, efi_c
+ 		if (efi_guidcmp(vendor, variable_validate[i].vendor))
+ 			continue;
+ 
+-		if (variable_matches(utf8_name, utf8_size+1, name, &match)) {
++		if (variable_matches(utf8_name, utf8_size, name, &match)) {
+ 			if (variable_validate[i].validate == NULL)
+ 				break;
+ 			kfree(utf8_name);
 
 
