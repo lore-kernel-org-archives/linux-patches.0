@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443096;
-	b=S7dt+UsZHphPhskKSPtRRyqkZDP4/Tm/vMOrO3qoU+if034IXP81gzqbioMvImovZ6jM
-	 kOoKKkkQnmQVj4eWxBEqHH2K00JwVqiShDpAn7aGHXmFOH+W6TFZNzkPmfSHe/oKjJcYT
-	 Iq5AxOZwEyJhlCnf/3ROtjr2i4TEIQyvlLJkQRGw2LsjPMpRPqUzCCiwNrDTORu0JRwwI
-	 UE+3/jcmc2/WE0kmGhPxJ6F8nu756EF87cIwRIkcpFVsTkAzOMVETm9gtJiYOqSSIdQOU
-	 1CsS5Pv0bhZOdqbXkhogtPhDitG/yrK13e4TTjZvBAE32HvXxcHzFomryQ3gjAPmqqA==
+	t=1797443099;
+	b=oQI+/mz0PEleq/fn8dkhra364EVHO9V4ItDglMQvlo3ARZmRQzLBQGyMVnIIQ+ljQ87p
+	 dWIXBrflh2BXS8Hlp93nKNV/IX5aOw5cmkMW6K6Dc8cN9GbtDCqv/7ZYGCphmo2ILg7ME
+	 s4LILXSZzEJExFGltwSK5Sb4nQWZVcO/L6wmew4lBoRoZAhWdbGZzy3GQMjBDwfEf3pSO
+	 Lr6xkNAiMrdXcTd7waXo2Zd2dYDW2g0/cAO/P5Qn2Hgeb/6kpU5A+4jYQkGnvtVXWttnS
+	 OzMwOJkuSR6ET6YXSTFQGjdeVGghiYhYGHYuPWtRpbh2j2ikNy1pG5XTfSUFXtu6Ktg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HTEBIYsOlqQQ68GxoYAxa4pV/7bcQVzHDInO3uULD3c=;
-	b=PeKnEDlGHFyKRR5zeacSPzKkYzyvJ73u+ksdQY/Hl/lsIDtCP2RUyHmrPtgzy/s04dbV
-	 hx6DBKaZo0yBXdFUfmDwku8I0fFjshfT2hbRJ79pNSrbloBpMcrdLqCs9naQXvQNC7j+I
-	 NJ0tauiMyenKJpu7ULDWua21Whdo7y/WrmjiQuun04PsN+Io4fBUVIDFZC+x5Nvz6NemT
-	 5ohmMogT/DDoSJnhs6bUplbYwvFWHRkdZ25PsWirNDodyAzg9bpPS8Gm7sqvpyI4zhLVd
-	 cALIKOti9On+ETcyR9u8eUseM1teyKCrWiiqjNZu57/9WyORMyyPywYKMsOqHs3xgIA==
+	bh=S62GvQGKu+GqijvdHCTEu1+rRxbwd5pk/82Xj9r+fn8=;
+	b=kYhqRUhOLYB6pI3yKZL4xAVc82KnEGOM0Z0cO8e3tut5k52S/sK5FZ3ZvjWfUiUuUx8b
+	 W82hzkCutiUymdLfZ3v18sN/XYlEbQqy14hvaTj2uL+K0WLCZr4Q25LlOqG9JP40D7Kba
+	 O1L8m1kXR1NQjFwDi3lad6DSV2pwiBgoREnJDtIZli6C2SfV6XSKQrqjuH+yVnRQWO4TX
+	 L9Tr5m5ie41jp2WciAzzgxLuNEKlq+JwfAtk3znE2VPhk8YeSYE6yQxpCRFWrTI8Ohr87
+	 xj573mmMrGJELW/dahlXa8lNnpPTzGt8oszBqQlxFlajhfBEbt+dwDWCtQslE175vJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFHQllGh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUe17sD7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB34E606A31D;
-	Wed, 16 Dec 2026 17:44:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3828606A31D;
+	Wed, 16 Dec 2026 17:44:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gFHQllGh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19FE31F00936;
-	Wed, 16 Dec 2026 17:44:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WUe17sD7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F01B81F00936;
+	Wed, 16 Dec 2026 17:44:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443096;
-	bh=HTEBIYsOlqQQ68GxoYAxa4pV/7bcQVzHDInO3uULD3c=;
+	s=korg; t=1797443099;
+	bh=S62GvQGKu+GqijvdHCTEu1+rRxbwd5pk/82Xj9r+fn8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gFHQllGh3imxktNol6zjc5qYl9n/MwNISB9v0+QXqZcbgOqABEgaOjpy41EiBK/t2
-	 N4CUl0zlGxBhJbv82/wEF81S9j4vIjXTRLDMHY/GxH8KubVnJGwQ3p996KDFUYa1vf
-	 zFisvNoQkC/Ch36bWNSwvtSKV34mEhpOk/BJDh6Y=
+	b=WUe17sD7iTIah5paWV/f36fJlBHhAFwMUT5MaeYWYDw2vKVto734r/C/21Do6uQVV
+	 Q6UCJLlT8DChfBiS+9WlIK0t10qCb7e8MCN4TkWhySRltooQUT8VNHiZO9/zGoskqM
+	 YM2KvlfRV8OAmC+gZWjhz/SWqA+2oaWG/8iWRCgM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Czerner <lukas@czerner.cz>,
+	Kaixuan Li <kaixuanli0131@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	Theodore Tso <tytso@mit.edu>,
 	stable@kernel.org
-Subject: [PATCH 6.6 270/631] ext4: fix failed migrate freeing extent tree blocks
-Date: Wed, 16 Dec 2026 15:47:26 +0100
-Message-ID: <20261216145301.283227868@linuxfoundation.org>
+Subject: [PATCH 6.6 271/631] ext4: dont read past the UAPI struct in GROUP_ADD
+Date: Wed, 16 Dec 2026 15:47:27 +0100
+Message-ID: <20261216145301.310109255@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -68,111 +69,61 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Lukas Czerner <lukas@czerner.cz>
+From: Kaixuan Li <kaixuanli0131@gmail.com>
 
-commit 6bda1a98b7ce2f88a0e206756999f608f8437722 upstream.
+commit 46b2ccfab37b4040fa27da9d0b0cf068e5875db5 upstream.
 
-In case ext4_ext_swap_inode_data() fails it will clean up a failed
-migration by freeing the extent tree in the tmp_inode. However, in
-case we already copied the temporary inode's extent tree root into
-the original inode, the process has been functionally finished.
-The error case clean up calls free_ext_block() which will free those
-extent tree blocks while the original inode already points at them and
-the filesystem ends up with multiply claimed blocks.
+EXT4_IOC_GROUP_ADD casts the user pointer to struct ext4_new_group_input,
+its UAPI type, but sizes the copy by struct ext4_new_group_data, the
+internal type:
 
-Fix it by resetting the temporary inode's root to an empty tree right
-after copying i_data to the original inode, so free_ext_block() won't
-free the original inode extent tree blocks. Move temporary inode's
-i_blocks as well so eviction won't try to truncate metadata blocks the
-tmp_inode no longer owns.
+	struct ext4_new_group_data input;
 
-Signed-off-by: Lukas Czerner <lukas@czerner.cz>
-Link: https://patch.msgid.link/20261025201803.3043712-2-lukas@czerner.cz
+	if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
+			sizeof(input)))
+
+The UAPI struct is 40 bytes, the internal one 48.  A caller that follows
+the UAPI and allocates 40 bytes gets 8 bytes read past its object, and the
+ioctl returns EFAULT when those bytes are unmapped.  The two structs have
+differed in size for as long as I can see back -- v6.12.9, v7.2.4 and
+current master all have 40 against 48 -- so the copy has been over-reading
+the UAPI object throughout.
+
+The first 40 bytes of the two structs have the same layout, with the UAPI
+'unused' in the slot of mdata_blocks, so copying that much fills every
+field the UAPI defines.  free_clusters_count, the one field past it, is
+overwritten by verify_group_input(), and mdata_blocks is read only on the
+ext4_resize_fs() path, which builds its own group_data array.  Copy the
+UAPI size into a zero-initialised struct.
+
+Reproducible on v6.12.9 and v7.2.4 by placing a 40-byte struct at the end
+of a mapped page whose successor is unmapped: the ioctl returns EFAULT.
+
+Signed-off-by: Kaixuan Li <kaixuanli0131@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20261019131655.2583227-1-kaixuanli0131@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/ext4.h    |    1 +
- fs/ext4/extents.c |   11 ++++++++++-
- fs/ext4/migrate.c |   13 ++++++++++++-
- 3 files changed, 23 insertions(+), 2 deletions(-)
+ fs/ext4/ioctl.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -3702,6 +3702,7 @@ struct ext4_extent;
-  */
- #define EXT_MAX_BLOCKS	0xffffffff
- 
-+extern void ext4_ext_init_root(struct inode *inode);
- extern void ext4_ext_tree_init(handle_t *handle, struct inode *inode);
- extern int ext4_ext_index_trans_blocks(struct inode *inode, int extents);
- extern int ext4_ext_map_blocks(handle_t *handle, struct inode *inode,
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -878,7 +878,11 @@ ext4_ext_binsearch(struct inode *inode,
- 
- }
- 
--void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
-+/*
-+ * Initialize the extent tree of inode. This only changes the in-memory
-+ * inode, the caller has to mark the inode dirty.
-+ */
-+void ext4_ext_init_root(struct inode *inode)
- {
- 	struct ext4_extent_header *eh;
- 
-@@ -888,6 +892,11 @@ void ext4_ext_tree_init(handle_t *handle
- 	eh->eh_magic = EXT4_EXT_MAGIC;
- 	eh->eh_max = cpu_to_le16(ext4_ext_space_root(inode, 0));
- 	eh->eh_generation = 0;
-+}
-+
-+void ext4_ext_tree_init(handle_t *handle, struct inode *inode)
-+{
-+	ext4_ext_init_root(inode);
- 	ext4_mark_inode_dirty(handle, inode);
- }
- 
---- a/fs/ext4/migrate.c
-+++ b/fs/ext4/migrate.c
-@@ -322,6 +322,12 @@ static int ext4_ext_swap_inode_data(hand
- 	 */
- 	ext4_set_inode_flag(inode, EXT4_INODE_EXTENTS);
- 	memcpy(ei->i_data, tmp_ei->i_data, sizeof(ei->i_data));
-+	/*
-+	 * The extent tree belongs to the inode now. Make tmp_inode's extent
-+	 * tree empty, so that cleaning up tmp_inode can't free the tree
-+	 * blocks, if we fail to finish the migration.
-+	 */
-+	ext4_ext_init_root(tmp_inode);
- 
- 	/*
- 	 * Update i_blocks with the new blocks that got
-@@ -331,10 +337,13 @@ static int ext4_ext_swap_inode_data(hand
- 	 * While converting to extents we need not
- 	 * update the original inode i_blocks for extent blocks
- 	 * via quota APIs. The quota update happened via tmp_inode already.
-+	 * Clear tmp_inode i_blocks to avoid truncating original data blocks
-+	 * in case we fail to finish the migration.
- 	 */
- 	spin_lock(&inode->i_lock);
- 	inode->i_blocks += tmp_inode->i_blocks;
- 	spin_unlock(&inode->i_lock);
-+	tmp_inode->i_blocks = 0;
- 	up_write(&EXT4_I(inode)->i_data_sem);
- 
- 	/*
-@@ -555,7 +564,9 @@ err_out:
- 		if (retval)
- 			/*
- 			 * if we fail to swap inode data free the extent
--			 * details of the tmp inode
-+			 * details of the tmp inode.  If the tree was already
-+			 * moved to the original inode, the tmp_inode has an
-+			 * empty tree and there is nothing to free.
- 			 */
- 			free_ext_block(handle, tmp_inode);
+--- a/fs/ext4/ioctl.c
++++ b/fs/ext4/ioctl.c
+@@ -1395,10 +1395,10 @@ mext_out:
  	}
+ 
+ 	case EXT4_IOC_GROUP_ADD: {
+-		struct ext4_new_group_data input;
++		struct ext4_new_group_input __user *uinput = (void __user *)arg;
++		struct ext4_new_group_data input = {};
+ 
+-		if (copy_from_user(&input, (struct ext4_new_group_input __user *)arg,
+-				sizeof(input)))
++		if (copy_from_user(&input, uinput, sizeof(*uinput)))
+ 			return -EFAULT;
+ 
+ 		return ext4_ioctl_group_add(filp, &input);
 
 
