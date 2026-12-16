@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440137;
-	b=JXC251iQszAiReULHvFTdFA2jczwHKX4Vfei5c9gvMI9/QZHWLochkcAgtjIPj8KHqyF
-	 InBL4BRIMRj6/Wn2I9yEfGj2Pyor2EFfqzcPMv4/xp5NtbnN5Arzhd7sAdN7wHHzXCR+4
-	 NWecOHj5MS9BLqzhdC7EO1+QsWfWmq/GgOS11S9c1kLXnRowJnLufyLNMhlVJzOEKaXvL
-	 puWtuLdirhjtFk9v9H7nnrN0yngqUp5v4vR2uGWKBl2rOlKN+t8AS+zX7KK4+JmyaBWmG
-	 B6W0pqludxqjNdk5dsWPHkqH5AuVYF3khJhpYO/wDyYB/7ZxAwl4ZdKzspMmI4r1GtA==
+	t=1797440140;
+	b=1fkbavqByRY1xOMg1H3hqpLoh9WF3Uo505uef6WQ2NhIcnQV+GLWlZKZNW71+WqhoYvn
+	 nlJ/eOSsT7iCwXb/E+JISQLRWn8U7fitHXgM2bshYf+6j4rN654z3yOxXatU9HeNmOOew
+	 N0VG/AXaYF1IjsKBJPvSQrc4Tg/O909s+4YXy+sW3TPLMutl79blWlyxxXQtm/NZG0bH8
+	 e84zkqb/JWShTK2e1TpPihKnS7PaMApn2pBNukARu7o7JrdwAAHvCAqVKK5KqD20/Musd
+	 7nMnUa2wQTOZaCF8MgkiYkQw1LZCAW9hFW7enqogZJphEhwistpkQCg8SUABAR19D/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440140;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=5r9WHkblaOSSwyJTqkN4NlnhOCbuDpKeRzvX4NX8c9w=;
-	b=VFERsegEPVq/6hW7RgJluLyUoZycBWw1VeFiffNYB2XDVBx59hMiV4ztpaVCNocv/EjN
-	 /A5VyYMxDqFqhHoAuFvI7eayx7JswBRZS3lH7ym3q26cToac4h71I7F6y6z2JM/bk1FQe
-	 2us6IFeJ2UsZqceG4i5Xso+G2ZuJK2L7C6GbHNPL5HmEXJx12xAzdMimlMJDbwj3B7yGu
-	 H7bNzXTHjRzAhbMV7ORjzS/RF4L6aE7ApHxoQSCmAcO2/dKcR6uTabovRikxSYeKgi4gO
-	 3bFOQMnkB14ppqStDGRxIhzkospFAMo1DTOhcTpt6fssWd5hxaQV0aFAQOq4E3QV7uw==
+	bh=CAhNHl9oQDg1vv1bJ8S/cQGsrPyiFyzMItMQAMBGOOQ=;
+	b=BNVL0Sdp9dfC3Eu6DmgygaaRwn/S0ZEE/TDqt5IFlm6MS2fNF4RM1DKC8TMbdv5o9XqB
+	 TGlkRvMmOb6682l6+DXFroII6mwC/DuvA4SxHNAgix0jEYnRUZhZTxi4vzbu5rRzfULSB
+	 PTfHe5pv1UwCYE5hJDKPrcB0LdF1mo68hf1iW4PSGCDCO407WTpF7ioDLdxIpf0wRDKeX
+	 avh7QL+XNKl3gEsX9FTC4vMoqKC0HSEO+8AYki7abAlkTH2n6RLz01d9E2elKrfqmqh1b
+	 f93DtuXPzRlnXiuvUBU6PLrQhGlc4Wy7qQ1161HTdzCIAZJUXGo4bBFGVqrqMLfZzDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KkR409rc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ahU3sMWH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0C4606A333;
-	Wed, 16 Dec 2026 16:55:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED048606A326;
+	Wed, 16 Dec 2026 16:55:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KkR409rc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F9CA1F01569;
-	Wed, 16 Dec 2026 16:55:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ahU3sMWH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5071C1F00936;
+	Wed, 16 Dec 2026 16:55:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440137;
-	bh=5r9WHkblaOSSwyJTqkN4NlnhOCbuDpKeRzvX4NX8c9w=;
+	s=korg; t=1797440139;
+	bh=CAhNHl9oQDg1vv1bJ8S/cQGsrPyiFyzMItMQAMBGOOQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KkR409rc/+agV/lEi/LrAqjioKPBFmspCUZbBV+t7wobmSXtBlAHdlKR8Sf7OHUF5
-	 dfJ0ekFErYr0fruweQVa/jIujC3o64F9vJyuNny9fwLMrj6ncyVMdQTuPUpLvIviqV
-	 foVj7dqbYR4auGv0Pspjpw8DP0qbXl1DIbQmJ38s=
+	b=ahU3sMWHT6Qqep1QGRERmig3fDVLWgAUGpr7Q0thrS8FsUnQNa2a10bCDdp+D4AWD
+	 N4dRK/SuD3C/1jBa5HyZ/0Bb+qiMq4IeaknGvRdbwtXO2GchS4Ay+VLuUmXyX8u3TH
+	 3Wgfwz5J1iiqxHRBxhxQP3jCWLxFwIKpd5lSNHFM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,9 +44,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Xu Rao <raoxu@uniontech.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 945/986] xhci: prevent endpoint recovery after roothub disconnect
-Date: Wed, 16 Dec 2026 15:53:24 +0100
-Message-ID: <20261216145351.634705509@linuxfoundation.org>
+Subject: [PATCH 6.18 946/986] xhci: avoid xHC endpoint changes after disconnect or link error.
+Date: Wed, 16 Dec 2026 15:53:25 +0100
+Message-ID: <20261216145351.658740267@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -70,79 +70,123 @@ Content-Transfer-Encoding: 8bit
 
 From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-[ Upstream commit 042aad8d0db6607ac9789fc43b6221909bd6a3bc ]
+[ Upstream commit 7e0ef4332ed9b70309fa1f22ec26a8c3c63686ea ]
 
-Prevent transfer retry and endpoint recovery if the device or its parent
-disconnected from the roothub. Just like link error case.
+Avoid all extra endpoint state changes after the roothub link
+is lost due to disconnect or link error, and endpoint is known
+to be in a non-running state.
 
-There is a suspicion some xHC controllers may stop processing endpoint
-related commands after the last USB device disconnects from the host.
+Rapid endpoint state changes involving endpoint reset, restart, and
+stopping the endpoint have caused xHC failures to complete stop
+endpoint command. xhci driver sees this as a fatal flaw and tears
+down xhci.
 
-Disconnect often causes transaction errors, xhci driver tries to (soft)
-reset and restart the endpoint to recover it.
-Hub driver again will cancel all pending URBs once disconnect is detected,
-stopping the endpoint right after (soft) reset restarted it.
-xHC controller sometimes fail to complete the stop endpoint command,
-leading to driver timing out, and tearing down xhci
+These endpoint state changes are normally part of recovery from
+transaction errors or URB cancel.
+In this case recovery is not needed.
 
-Prevent extra endpoint (soft) reset after xhci driver is aware of the
-parent roothub port disconnect.
+Add an endpoint state called EP_DROP_PENDING.
+Set ep->ep_state |= EP_DROP_PENDING when an endpoint is found in a
+halted or stopped non-running state, and the roothub link is
+lost. Prevent endpoint from restarting.
+
+URB cancel doesn't need to stop the endpoint if EP_DROP_PENDONG is set.
+URBs can be given back directly.
+Endpoint is, and will remain stopped until it's dropped.
 
 Tested-by: Xu Rao <raoxu@uniontech.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20260806142113.2436238-5-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20260806142113.2436238-6-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Stable-dep-of: 3a8ea89f0189 ("xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci-ring.c |   12 ++++++++----
+ drivers/usb/host/xhci-ring.c |   19 ++++++++++++++++---
+ drivers/usb/host/xhci.c      |    5 ++++-
  drivers/usb/host/xhci.h      |    1 +
- 2 files changed, 9 insertions(+), 4 deletions(-)
+ 3 files changed, 21 insertions(+), 4 deletions(-)
 
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -1001,14 +1001,16 @@ static int xhci_handle_halted_endpoint(s
- 				struct xhci_td *td,
- 				enum xhci_ep_reset_type reset_type)
- {
-+	struct xhci_port *rhub_port = ep->vdev->rhub_port;
- 	unsigned int slot_id = ep->vdev->slot_id;
- 	int err;
- 
- 	/*
--	 * Avoid resetting endpoint if link is inactive. Can cause host hang.
--	 * Device will be reset soon to recover the link so don't do anything
-+	 * Avoid resetting endpoint if link is inactive or device disonnected.
-+	 * Can cause host hang.
-+	 * Device will be reset to recover an inactive link, so don't do anything
+@@ -560,8 +560,8 @@ void xhci_ring_ep_doorbell(struct xhci_h
+ 	 * pointer command pending because the device can choose to start any
+ 	 * stream once the endpoint is on the HW schedule.
  	 */
--	if (ep->vdev->rhub_port->link_inactive)
-+	if (rhub_port->link_inactive || !rhub_port->connected)
+-	if ((ep_state & EP_STOP_CMD_PENDING) || (ep_state & SET_DEQ_PENDING) ||
+-	    (ep_state & EP_HALTED) || (ep_state & EP_CLEARING_TT))
++	if (ep_state & (EP_STOP_CMD_PENDING | SET_DEQ_PENDING | EP_HALTED |
++			EP_CLEARING_TT | EP_DROP_PENDING))
+ 		return;
+ 
+ 	trace_xhci_ring_ep_doorbell(slot_id, DB_VALUE(ep_index, stream_id));
+@@ -1010,8 +1010,10 @@ static int xhci_handle_halted_endpoint(s
+ 	 * Can cause host hang.
+ 	 * Device will be reset to recover an inactive link, so don't do anything
+ 	 */
+-	if (rhub_port->link_inactive || !rhub_port->connected)
++	if (rhub_port->link_inactive || !rhub_port->connected) {
++		ep->ep_state |= EP_DROP_PENDING;
  		return -ENODEV;
- 
- 	/* add td to cancelled list and let reset ep handler take care of it */
-@@ -2068,8 +2070,10 @@ static void handle_port_status(struct xh
- 	 * Tag broken links to avoid retries while hub driver sorts it out.
- 	 * Link status is not relible while port is in reset.
- 	 */
--	if (!(portsc & PORT_RESET))
-+	if (!(portsc & PORT_RESET)) {
- 		port->link_inactive = (pls == XDEV_INACTIVE);
-+		port->connected = !!(portsc & PORT_CONNECT);
 +	}
  
- 	if ((portsc & PORT_PLC) && (portsc & PORT_PLS_MASK) == XDEV_RESUME) {
- 		xhci_dbg(xhci, "port resume event for port %d\n", port_id);
+ 	/* add td to cancelled list and let reset ep handler take care of it */
+ 	if (reset_type == EP_HARD_RESET) {
+@@ -1081,6 +1083,13 @@ static int xhci_invalidate_cancelled_tds
+ 				  td->urb, td->urb->stream_id);
+ 			continue;
+ 		}
++
++		/* device disconnected or link error, ep will be dropped */
++		if (ep->ep_state & EP_DROP_PENDING) {
++			td->cancel_status = TD_CLEARED;
++			continue;
++		}
++
+ 		/*
+ 		 * If a ring stopped on the TD we need to cancel then we have to
+ 		 * move the xHC endpoint ring dequeue pointer past this TD.
+@@ -1311,6 +1320,10 @@ reset_done:
+ 		}
+ 	}
+ 
++	/* link is inactive or disconnected, ep is not running and shouldn't be restarted */
++	if (ep->vdev->rhub_port->link_inactive || !ep->vdev->rhub_port->connected)
++		ep->ep_state |= EP_DROP_PENDING;
++
+ 	/* will queue a set TR deq if stopped on a cancelled, uncleared TD */
+ 	xhci_invalidate_cancelled_tds(ep);
+ 	ep->ep_state &= ~EP_STOP_CMD_PENDING;
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1872,7 +1872,7 @@ static int xhci_urb_dequeue(struct usb_h
+ 	}
+ 
+ 	/* In this case no commands are pending but the endpoint is stopped */
+-	if (ep->ep_state & EP_CLEARING_TT) {
++	if (ep->ep_state & (EP_CLEARING_TT | EP_DROP_PENDING)) {
+ 		/* and cancelled TDs can be given back right away */
+ 		xhci_dbg(xhci, "Invalidating TDs instantly on slot %d ep %d in state 0x%x\n",
+ 				urb->dev->slot_id, ep_index, ep->ep_state);
+@@ -4102,6 +4102,9 @@ static int xhci_discover_or_reset_device
+ 	ret = 0;
+ 
+ command_cleanup:
++	for (i = 0; i < EP_CTX_PER_DEV; i++)
++		virt_dev->eps[i].ep_state &= ~EP_DROP_PENDING;
++
+ 	xhci_free_command(xhci, reset_device_cmd);
+ 	return ret;
+ }
 --- a/drivers/usb/host/xhci.h
 +++ b/drivers/usb/host/xhci.h
-@@ -1463,6 +1463,7 @@ struct xhci_port {
- 	struct xhci_hub		*rhub;
- 	struct xhci_port_cap	*port_cap;
- 	unsigned int		link_inactive:1;
-+	unsigned int		connected:1;
- 	unsigned int		lpm_incapable:1;
- 	unsigned long		resume_timestamp;
- 	bool			rexit_active;
+@@ -666,6 +666,7 @@ struct xhci_virt_ep {
+ #define EP_SOFT_CLEAR_TOGGLE	BIT(7)
+ /* usb_hub_clear_tt_buffer is in progress */
+ #define EP_CLEARING_TT		BIT(8)
++#define EP_DROP_PENDING		BIT(9) /* port disconnect or link error, don't restart */
+ 	/* ----  Related to URB cancellation ---- */
+ 	struct list_head	cancelled_td_list;
+ 	struct xhci_hcd		*xhci;
 
 
