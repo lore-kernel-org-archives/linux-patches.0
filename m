@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445566;
-	b=W2yOZ9H81csjL+qb3Y/sViFqlDGB7Yt8Ls8LA2kOkw4QD0iHrdPfyofp85R8VlNUdJbl
-	 GfQ+RyZQjntM5Myv5FlaBTjIOVZe0x5iG3keCshk+Lf5NDsjECmXf3zc2GwZDEPur7MJy
-	 3AxlbnVVVwIAQ3gwImaAoImaVvbSw+fe36paUIb87SAiMXv6lR3QHRdL4SPKDakZ/7N9d
-	 s/AyH5Gkc9iBZwdKNS2ydzSQmCGiqv13HG+8Nnab4S/w5nWjwzqKkT7fFnJrYPpm1ol0s
-	 ModemX/v3xNv/lOuxyqlxgpeDr0qZE08ql4fEEVbPp0ppdfx7J33qWZlFcNrt5j0vWA==
+	t=1797445568;
+	b=dNWc1sjqc43LKSGs2O4xOEpWmEdKlUpwh9SobtOZOXmqvGh+63Mtvmg2zs5xqdp8REim
+	 6oWkTblkNPaKwSetwRmPCE1X6hZFBc0MTBbJNgEo1GM5fMdMPXSjwCADj6bVyfrYLhiHL
+	 tys5SoTzNmVFn5WXOlF3FXJVClZvfB+YMANUUmETeIbOEEMCJQ3vcRldUwlF9YE4wUjVH
+	 0351UHe/dsLafp1BUEmu17NyVEoQSpn/dQGnmVWF1JGdQ107ViR4nH02xxE2OWMEyABg6
+	 GiPZJDmMULe6fQBXz8LMXPgny4Xqkeby56ZICtsI+v+U3vck1/5W2gowJQc6LG2qDsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445566;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445568;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=BltjhpiZNPH7WxPNP1g/ANLIAUOHpmqj7f/s1U45KdQ=;
-	b=MBJ2rko4yOariTx/txavXKLx0OkIwgtl3yiHMetajuWgjB7CodtU4fGmFqaVVfan9pTA
-	 hRykYKaHFMhXczc0yp3OJi6mq6QHzUQ+O0RBUrsZAcrnlU5cAkqAm1F5pHJ/V9rsnpufN
-	 Q2WINQtbnK1KVFjzhby9q4+xSy/FD9cvm8MqU3FVMAJpU697NyFuV7/Sydmb6WggAYFVE
-	 1g0/v2lGWUGVfeczHVM+UbAO0kE7n6lAhKsIz2L0esntrPcZJtctzZcm3+KTPuiTaci8y
-	 GRVvAPGos1MSmgzRiyYiz1Xu6uQkeUozd++C0sdkqh0RzrgA7lZG8EvePmB3bKRmOQg==
+	bh=BeJmIxBa4RKx8axERe5wza5VXNWrHeLhfAjQhOPuwBo=;
+	b=nZMfiorghBQaBaUXG1AsQUBjYP8JHp9Jqrv0pFWSOkTas9X9O5E61c0+jv0RarpeuwEO
+	 K1RVXFGyDW/H9NZ3PWp5gRCflRGt17kcNl3lneWJ/rj9XvSoZcGD6luHmLleAmnx+pbKS
+	 3Hs4FKRdRp9VWlG2c/iHsKle2ilSFdFD4G5o7gYgkZCcIm96dtGKtHadfH25rsd0erlA9
+	 P88m1DmMUM+0YihBHNnmeH3cPNQOtQ18yecbXSNJqlkhYduvu4Ry+Zi0+HDTi7C4Z24mA
+	 foKytPjdertb53+Wy+XQ5Gcef1QzjVQHSG37e+WRytoZOs/6nu42GlB+4Ntg8INEBvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZoC+sMHE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bjQLMWwm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC9D4606A31D;
-	Wed, 16 Dec 2026 18:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABCC6606A31D;
+	Wed, 16 Dec 2026 18:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZoC+sMHE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2A91F01562;
-	Wed, 16 Dec 2026 18:26:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bjQLMWwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AB741F00936;
+	Wed, 16 Dec 2026 18:26:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445565;
-	bh=BltjhpiZNPH7WxPNP1g/ANLIAUOHpmqj7f/s1U45KdQ=;
+	s=korg; t=1797445568;
+	bh=BeJmIxBa4RKx8axERe5wza5VXNWrHeLhfAjQhOPuwBo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZoC+sMHE2+K/7Q43qgsOIGNj7g3FpuYs/c3jxzSSqPA7WtvhIeUn0cg2q0jcMe4rr
-	 PfSyTd4+MdO2dflGJvsw5VNCNYaFupkqmMzVQB2KxcM3s9XzQFdHNiXmvqIxtcjulu
-	 z+hwkKckubh/DDQj0VgYFCCyBsayUffMf10mafFk=
+	b=bjQLMWwmZncq2WL8cbeWRlfSucolub1BHx0rcLqAeW/ScXNQoc+WxBM3kIRbgAQa1
+	 sfZaeZBvCf9zK2mpBA3IvWudj0VAolcmra7U2i4+4ZyhlUt7aeYflsF61fQe5DTFYE
+	 AYC+Rf+Yk8MIqigrgSPBat0hOULXwsYmE/ltkAmg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shao Mingyin <shao.mingyin@zte.com.cn>,
-	Christoph Hellwig <hch@lst.de>,
+	Zhenwen Liang <zhenwenliang@google.com>,
 	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 6.1 507/540] nvme-fc: initialize I/O queues added during reconnect
-Date: Wed, 16 Dec 2026 15:52:44 +0100
-Message-ID: <20261216145300.221119766@linuxfoundation.org>
+Subject: [PATCH 6.1 508/540] nvme-tcp: avoid overflow in the R2T length check
+Date: Wed, 16 Dec 2026 15:52:45 +0100
+Message-ID: <20261216145300.247600760@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,61 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shao Mingyin <shao.mingyin@zte.com.cn>
+From: Zhenwen Liang <zhenwenliang@google.com>
 
-commit aa8eb1b3cd6fa85e0c3558f9588070f807c6d14d upstream.
+commit 08be423d20e892e2606172cf69015d34ac170786 upstream.
 
-nvme_fc_alloc_ctrl() initializes only the admin queue and leaves the
-other nvme_fc_queue entries zeroed.  The initial connect path calls
-nvme_fc_init_io_queues() before creating the tag set, but reconnects go
-through nvme_fc_recreate_io_queues(), which does not initialize the
-queues it adds when the controller grants more I/O queues than the
-previous connection.
+nvme_tcp_handle_r2t() checks the R2T length with
 
-blk_mq_update_nr_hw_queues() then publishes the new hardware contexts
-while the corresponding queue entries still have qnum == 0 and
-ctrl == NULL.  nvme_fc_connect_io_queues() builds Create Connection
-commands from qnum, so the new queues are connected with queue ID 0
-(the admin queue), and __nvme_fc_init_request() also classifies their
-requests as admin commands.  Worse, nvme_fc_queue_rq() dereferences
-queue->ctrl, so any request dispatched to a new hardware context before
-the queue is initialized crashes.  This includes the connect requests
-themselves, since connect_q belongs to the same tag set.
+	if (unlikely(req->data_sent + r2t_length > req->data_len))
 
-Initialize the newly added queues before growing the tag set, matching
-what the initial connect path does.  Existing queues are left alone so
-their connection state is preserved, as required by
-nvme_fc_recreate_io_queues().
+data_sent is a size_t, which is 32 bits wide on 32-bit architectures,
+and r2t_length comes from the controller. A large r2t_length can make
+the sum wrap around and pass the check. Compare against the remaining
+length instead; data_sent never exceeds data_len, so the subtraction
+cannot underflow.
 
-Fixes: 3e493c00cedb ("nvme-fc: fix nulling of queue data on reconnect")
+Fixes: 3f2304f8c6d6 ("nvme-tcp: add NVMe over TCP host driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Zhenwen Liang <zhenwenliang@google.com>
 Signed-off-by: Keith Busch <kbusch@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/nvme/host/fc.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/nvme/host/tcp.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/nvme/host/fc.c
-+++ b/drivers/nvme/host/fc.c
-@@ -2947,7 +2947,7 @@ nvme_fc_recreate_io_queues(struct nvme_f
- 	struct nvmf_ctrl_options *opts = ctrl->ctrl.opts;
- 	u32 prior_ioq_cnt = ctrl->ctrl.queue_count - 1;
- 	unsigned int nr_io_queues;
--	int ret;
-+	int ret, i;
- 
- 	nr_io_queues = min(min(opts->nr_io_queues, num_online_cpus()),
- 				ctrl->lport->ops->max_hw_queues);
-@@ -2974,6 +2974,8 @@ nvme_fc_recreate_io_queues(struct nvme_f
- 		dev_info(ctrl->ctrl.device,
- 			"reconnect: revising io queue count from %d to %d\n",
- 			prior_ioq_cnt, nr_io_queues);
-+		for (i = prior_ioq_cnt + 1; i <= nr_io_queues; i++)
-+			nvme_fc_init_queue(ctrl, i);
- 		blk_mq_update_nr_hw_queues(&ctrl->tag_set, nr_io_queues);
+--- a/drivers/nvme/host/tcp.c
++++ b/drivers/nvme/host/tcp.c
+@@ -729,7 +729,7 @@ static int nvme_tcp_handle_r2t(struct nv
+ 		return -EPROTO;
  	}
  
+-	if (unlikely(req->data_sent + r2t_length > req->data_len)) {
++	if (unlikely(r2t_length > req->data_len - req->data_sent)) {
+ 		dev_err(queue->ctrl->ctrl.device,
+ 			"req %d r2t len %u exceeded data len %u (%zu sent)\n",
+ 			rq->tag, r2t_length, req->data_len, req->data_sent);
 
 
