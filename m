@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443543;
-	b=BWyQrGlKP75d4y1jh+0LHMwDEgIVNKJK6UZ7lvNWm/GTcHyCLW/GWgreDszlRcj/qUr7
-	 r0f6B46tTDqg96KJtRZNu+OS23f8zDfC1i8yPwJ1EbHrqg1AqptaqaxIGdNIo7MqNRRa0
-	 x+la8wDJpzH7BGR91IU8nFz7zYd8zLoRgfanB6xw3hFVLzCOGwVNmAPi/eMaqv/NJnkdN
-	 Zk3Y7PjJY2MbuiHrDOvLCYSLgWpdMn/ZAaUMyspFniMisPGXm0rbnvTbOPtUZYUdVBbgj
-	 agbfUbEJavjxhmRkwrcMW2d6pHl+HNWI7Qlfkviqq/vVmWYgF5/dznPLU+549iNfxFg==
+	t=1797443546;
+	b=c/ok20JFaR9Bf19/sE8vyM9eINTMPTCQnRf4z0/iLw7iNv4bHJrTvCltdUL9r2Iy8Utp
+	 5+pd902euh6/DIQ/MIYZB3oNuePoOlMDRG5Rtk7UVTDz0qSvTpHvp12eQNNVy/aT7GVD3
+	 3l7zS+O8CzAHYGVwWKlsbvVnojLUIXnV5jQc5vjF0E0YliHstAEGAa5NVHDY85w1tD88G
+	 YB+fYyS/zI1UQ/QVOJZxh92dDJo7+Q0JRLsySuDtl+P6u6+99WK11YmZAGga2JNX+u/++
+	 P8U3CtR81/4fYv9pSWDtfKZYGijD+T70y4WtCsLZnMCfC9GdLtp7ezNNwYHJzvq1y7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=noyrPQ0i12RL2PtAULxeBqoLkU0Qy1sNCFaXkkDnmlw=;
-	b=kXYPF6LdUuc9vnfBNvpFE7vPCPjgGFBS87kIrmpAUdEHdj3emXoO99l8CMi347N5DoDQ
-	 6P5sDQJmDI5EnGFVD02uYo0tvz3fpgXdXOIFDBgfKc6M1M350l89r0BmcnEbyp5YQDi7u
-	 x9ohvCDqEVtfASJRRVslkP/ewHvogQMFAnlD8QeA/zw6JAjiGAKaNNkww7u/84/aI4RnB
-	 1qLF1EFCdSOfH2kXuSh7CXFDwOmYF+Y3TOlRGhaUzNHAsOC+63WwCY0UIz6y1DjYJ3EMP
-	 WuayRK6woM3qtLNSsM5NmFnpFzRZfkvb23GOB/iPI2u7lfG9kFaeE3ZJaB+m4xWy0jA==
+	bh=fhD8ZyjWPvI2L6NTiYTUnOlwjnidNME3PKBk5G4dWGc=;
+	b=CY9SqmnBA9S7C5uwOyR0JMQDer0StAiauxdtVG9bRpQiLSMpVBqv50N9sV1XCKZqgy3G
+	 iFH703GZqWC8j37osBUZ1bXznyD1zb3+CwtItk9+rrFeZi7zCbCL8+s2pDgXHFyqb1SwO
+	 ypgE+1FCEGEwGBYkdCBkBhm+ctYyocv3QSWaKcliZ03yvn9JFRInu879Wm8rLqq47UwsZ
+	 D7o74lmtYglMc5ErKP/wWEEgDMYRi79Tn1Bn+75en82ti8gy0yoVQieyvVi3JHksZeigp
+	 XehgzhCQkSJd6ogXBNsIWqn7tptliiUiIs6+N+Vzm2mFB5dY8xlsq2t40mpWS3dr76g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vSKzU2m+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qamRl+/c";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8217C606A321;
-	Wed, 16 Dec 2026 17:52:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5587606A321;
+	Wed, 16 Dec 2026 17:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vSKzU2m+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D059B1F01562;
-	Wed, 16 Dec 2026 17:52:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qamRl+/c
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B59711F01568;
+	Wed, 16 Dec 2026 17:52:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443543;
-	bh=noyrPQ0i12RL2PtAULxeBqoLkU0Qy1sNCFaXkkDnmlw=;
+	s=korg; t=1797443546;
+	bh=fhD8ZyjWPvI2L6NTiYTUnOlwjnidNME3PKBk5G4dWGc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vSKzU2m+AFryW5SvQz5a7DwieEi0u2F4zZsRX9jO5PjDG+QCXx+NxxXiQwViBYIH4
-	 vHwrpwdGPcQParSIoMh9+gej3a2JclCrWtRskmx1htrF5dTtV+YHn3U6+jzpmJAFW3
-	 Yc6cD+0jnTfiXfB4ZfklJMb+OgVIJ2Jse5bVKaZM=
+	b=qamRl+/cmKpU+ttvQAMncknWKJSd/MpTd9JBJ2xA69FQfXgp2ucQFJ/BsdXmJVenm
+	 Doc879YerZrMg52VVfT8L4Qe4zWjJy8n02KFu/jrZZlgdiDeKwkro5h5NiZ5FH5Zw7
+	 iA+BQ0ColM56vT1tpZT5m9oa5x05LxJBkj+dujv4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Manuel Knitza <manuel.knitza@googlemail.com>,
-	stable <stable@kernel.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 423/631] usb: typec: ucsi: acpi: Add DMI quirk for Dell XPS platforms
-Date: Wed, 16 Dec 2026 15:49:59 +0100
-Message-ID: <20261216145305.246770225@linuxfoundation.org>
+	Dan Wheeler <daniel.wheeler@amd.com>,
+	Wayne Lin <Wayne.Lin@amd.com>,
+	Wenjing Liu <wenjing.liu@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Zhikai Zhai <zhikai.zhai@amd.com>,
+	James Lin <pinglei.lin@amd.com>
+Subject: [PATCH 6.6 424/631] drm/amd/display: Power up eDP when detect link
+Date: Wed, 16 Dec 2026 15:50:00 +0100
+Message-ID: <20261216145305.274232684@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
 References: <20261216145253.832805489@linuxfoundation.org>
@@ -69,77 +72,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+From: Zhikai Zhai <zhikai.zhai@amd.com>
 
-[ Upstream commit b0baaf6cbb16bc773d0c76916aac17c44a6cd557 ]
+commit 44ccd294f3fa7b216a1399e9700464efedd342ff upstream.
 
-On Dell XPS systems, the UCSI firmware incorrectly reports duplicate
-or extra DisplayPort and Thunderbolt alternate mode entries with
-conflicting and malformed VDOs when querying alternate mode details.
-This causes the kernel to retain an invalid VDO descriptor, breaking
-DisplayPort Alternate Mode functionality during hotplug events.
+[WHY]
+Previously we would start the asynchronous detection
+timer after resuming from S0i3, the sequence for
+eDP power up when resume from S0i3 is:
+1. eDP power up when link enable
+2. Timer trigger async detect for eDP
+3. The AUPI could read successfully in display detect
+Currently
+1. eDP detection runs from the display detect path
+2. AUPI read fail as HPD low when eDP link detect
+3. Link enable to power up eDP
 
-Work around this issue by clearing the UCSI_CAP_ALT_MODE_DETAILS
-feature flag in a DMI quirk matching Dell XPS platforms so that the
-driver does not attempt to register alternate modes on these systems.
+[HOW]
+Power up eDP when detect link for aux read.
 
-Reported-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Cc: stable <stable@kernel.org>
-Closes: https://lore.kernel.org/linux-usb/CAMRbua4xZfsQ0FXsrfq=SCbyZa1n=Aw5UrD3bEaU41d+J3KmXw@mail.gmail.com/
-Signed-off-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Tested-by: Manuel Knitza <manuel.knitza@googlemail.com>
-Link: https://patch.msgid.link/20260911132850.1580669-1-heikki.krogerus@linux.intel.com
+Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
+Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
+Cc: Wenjing Liu <wenjing.liu@amd.com>
+Cc: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Zhikai Zhai <zhikai.zhai@amd.com>
+Signed-off-by: James Lin <pinglei.lin@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit c492494bcd0c8708ddcab0261fcae341318bd196)
+Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adapted the Dell XPS quirk to use ucsi_acpi_read() because the newer UCSI callbacks are unavailable. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/typec/ucsi/ucsi_acpi.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ drivers/gpu/drm/amd/display/dc/link/link_detection.c |   15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_acpi.c b/drivers/usb/typec/ucsi/ucsi_acpi.c
-index 2da6c14e34a5d..000794387095b 100644
---- a/drivers/usb/typec/ucsi/ucsi_acpi.c
-+++ b/drivers/usb/typec/ucsi/ucsi_acpi.c
-@@ -46,6 +46,17 @@ static int ucsi_acpi_dsm(struct ucsi_acpi *ua, int func)
- 	return 0;
- }
- 
-+static const struct dmi_system_id ucsi_dell_xps[] = {
-+	{
-+		.ident = "Dell XPS",
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "Dell Inc."),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "XPS"),
-+		},
-+	},
-+	{ }
-+};
+--- a/drivers/gpu/drm/amd/display/dc/link/link_detection.c
++++ b/drivers/gpu/drm/amd/display/dc/link/link_detection.c
+@@ -877,11 +877,16 @@ static bool detect_link_and_local_sink(s
+ 		(!link->dc->config.allow_edp_hotplug_detection)) &&
+ 		link->local_sink) {
+ 		// need to re-write OUI and brightness in resume case
+-		if (link->connector_signal == SIGNAL_TYPE_EDP &&
+-			(link->dpcd_sink_ext_caps.bits.oled == 1)) {
+-			dpcd_set_source_specific_data(link);
+-			msleep(post_oui_delay);
+-			set_default_brightness_aux(link);
++		if (link->connector_signal == SIGNAL_TYPE_EDP) {
++			if (!link->dc->config.edp_no_power_sequencing)
++				link->dc->hwss.edp_power_control(link, true);
++			link->dc->hwss.edp_wait_for_hpd_ready(link, true);
 +
- static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
- 			  void *val, size_t val_len)
- {
-@@ -58,6 +69,19 @@ static int ucsi_acpi_read(struct ucsi *ucsi, unsigned int offset,
++			if (link->dpcd_sink_ext_caps.bits.oled == 1) {
++				dpcd_set_source_specific_data(link);
++				msleep(post_oui_delay);
++				set_default_brightness_aux(link);
++			}
+ 		}
  
- 	memcpy(val, ua->base + offset, val_len);
- 
-+	if (offset == UCSI_MESSAGE_IN &&
-+	    UCSI_COMMAND(ua->cmd) == UCSI_GET_CAPABILITY &&
-+	    val_len >= sizeof(struct ucsi_capability) &&
-+	    dmi_first_match(ucsi_dell_xps)) {
-+		struct ucsi_capability *cap = val;
-+
-+		if (cap->features & UCSI_CAP_ALT_MODE_DETAILS) {
-+			dev_warn(ucsi->dev,
-+				 "Firmware bug: broken altmode details reporting, disabling\n");
-+			cap->features &= ~UCSI_CAP_ALT_MODE_DETAILS;
-+		}
-+	}
-+
- 	return 0;
- }
- 
--- 
-2.53.0
-
+ 		return true;
 
 
