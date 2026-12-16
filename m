@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433318;
-	b=sR2TozpAm+XHjele4BKR/VTzq6g7CggTsg0XnM3BCSWwQdciNBpDwKK7HmReOdo6PbWr
-	 RSlFnO7xd/WZywtFOYmzlXK7H8qTHqke7gW/eumPue9NvgbWsT6EjyBJsV1sprE20qZZj
-	 l6Fq602/DZZPgTk25AFV3fomOzulaaPriPw21ULQz+F6OsVvCro5E3QDuMdhEFsoxTKUi
-	 6p10ZxIAvJH6eoEtX8EeweSlwbe4MR8I80BBruWOzrv+BwZIbz9HH28p3cDRw5PHz9Zql
-	 9cw4TU8SPw4yPgYF5juqOEucREaHkCFpxASglV8i9bN2FyAi8B7DMSFmn8N721BEe7g==
+	t=1797433321;
+	b=jy+oKbehLxCs4vGF1E4uSveq8V1MiNl8Lf8Am64y2dYl0JiEJVKEd/ak6JQZE9+Aaqps
+	 wUMFmb/IstpSLd6VbVBi1KZI3Zj+4woCyO11EyOFSEDLOtcdBPdOLAhyeNNq+10MhR+J2
+	 Ub0gJHFIuV7YRe8UEFk2qqRd0c2kLhXRs1kGuM1Hk0QgyYwo3RFP9NJOQ+mtN3W2yFHQH
+	 PMXW0i7Uq7dzAth9MxXDhh0l4ngjzytuaQZMVrukqgu4MQgGPMWa6+peOgF3yvaEjnnjm
+	 MZoZYYfBUOmKWCqujSpRdfForWCs+4k5+z7T9hSuOpELDvL20JU3pd3qbzXp0QfrsyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eYwIq+sH7rVFVVLLdDyPzvUeGC1cF4dm7KA69CCAQ8s=;
-	b=F0b2TCuTLj4MszSJln+AxSF8rt5W/lxR/6COqJSytY8fgqOCM7CNq7zPag2d5kHdrID1
-	 rk0qi+IDwDrSY6yCOd3FzXEs3+L3ATu+XZS1toKoz1Q+yFNF3shE5kKhUnV752oeV8kjl
-	 2iMe5Fm6g5KQ7/wcV3ApjYWdB5PKBc18t5FXLnjvTxFMR+Hr2b9KMG9lSKo3L/XylQQcq
-	 CP9KwQHoTHv0x82jC9jG/3DLgujBy0XKlrmHyVQ5gViAr40WaIDeWPNsvhHSTc/t/zVzV
-	 K8qUNK2j5ou7DAlohT6UFWL2WuMFiPbV3tweJtIUFGg4pCT0ZSCzuWDQEc3LFfqLL+A==
+	bh=sDNEPgopn67Is7DDOTcrq5dQ+sCqLr8UOPlshnXtJuo=;
+	b=SNbnFgtndvXEJmLH8rSwpIIblnL5aA1CJ6kzUHcwydgWqrExyFhuFzSyarlnUuo/+8t1
+	 MzTcer/3rmCSNJ6gprWWj39l3hvq/G9ewvR+WdhV4KDoPAv/w8Of7xjfEHTwt75KFg1PN
+	 hLBMjQDPW1MCLzzmyg70gseT9cg4CwVeqIvOJLyxJCWiRGrL3CUTwJsDWH+Fy9d4UJu7L
+	 HlQM6P8hKfxN7ycWbKh4std/poF0oLiiSkXZzkvjq8Otg+vufwMAmnaigj8ipTOlC3564
+	 jFemp+qLUeINuB3OZbRoT6U6ioeIRwm0JASJZsxdc+KKInWH4iKcVMwBJn/ULwMvVMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ctelJvCw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIf7A44q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACB61606A31D;
-	Wed, 16 Dec 2026 15:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D63E606A31D;
+	Wed, 16 Dec 2026 15:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ctelJvCw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AAB71F00936;
-	Wed, 16 Dec 2026 15:01:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SIf7A44q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8D61F00936;
+	Wed, 16 Dec 2026 15:02:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433318;
-	bh=eYwIq+sH7rVFVVLLdDyPzvUeGC1cF4dm7KA69CCAQ8s=;
+	s=korg; t=1797433321;
+	bh=sDNEPgopn67Is7DDOTcrq5dQ+sCqLr8UOPlshnXtJuo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ctelJvCwZbcp1AXHI3PQeGAPyiYmoNdOSLBmk+Ep64NIsOrTCK64vBwtj3nmkmBtq
-	 4swvhnzTyzuYffDBv+Q4P6qDdG0Mv6jPSc23ZTTESuLYnDrYxWiDlX0K4nmrt1RP8S
-	 2aCM7pQxRGNQmTeM2jeZjoJ7AaAAFt31Nm/Wa8U0=
+	b=SIf7A44qZXm+fhfx31/HyBkoZJGITeDMOvmI3pDStTGPIaVZUO0uhS8ssJCamq9uE
+	 BzTrd92nrxS+WHXeFDadU/GNGwGDZQaujTy1lyvoCEQWdXny924flZ/Syci9fPBF+f
+	 B5Hz1bRkGFi2/wHcOle7lq4xLHeTp6B2zeAtQec4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	James Sawyer <james@jamessawyer.co.uk>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Zinan Zhou <zinan@mieulab.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0123/1124] ipv4: do not trust ICMP-locked PMTU while forwarding
-Date: Wed, 16 Dec 2026 15:37:44 +0100
-Message-ID: <20261216145345.689480819@linuxfoundation.org>
+Subject: [PATCH 7.3 0114/1124] drm/meson: constrain the DW-HDMI regmap range
+Date: Wed, 16 Dec 2026 15:37:35 +0100
+Message-ID: <20261216145345.471160806@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,107 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: James Sawyer <james@jamessawyer.co.uk>
+From: Zinan Zhou <zinan@mieulab.com>
 
-[ Upstream commit f3d14cc756d52b777940c60773c776e47d023154 ]
+[ Upstream commit 8ae1fdeacbe4c5b690e0bd4eba43003bd18f6079 ]
 
-Commit f87c10a8aa1e ("ipv4: introduce ip_dst_mtu_maybe_forward and
-protect forwarding path against pmtu spoofing") made the forwarding
-path ignore path MTUs learned from ICMP, because they can be forged,
-and only honour an MTU the administrator locked on the route.
+The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
+register. A regmap traversal can consequently read one byte past the
+directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
+from offset 0x8000 as DWC registers. On the older indirect interface, the
+address is truncated to 16 bits and aliases register zero.
 
-Commit d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU <
-net.ipv4.route.min_pmtu") made ICMP-learned values below min_pmtu
-"locked" as well, so the host stops setting DF on its own packets, and
-switched ip_dst_mtu_maybe_forward() to ip_mtu_locked(). As a result the
-only learned PMTU that forwarding still trusts is a value below
-min_pmtu, which is the value an off-path attacker would pick.
+Limit the regmap to 0x7e12, the last register defined by the supported
+Synopsys HDMI controller. This also keeps register iteration below the
+Meson TOP register window at offset 0x8000.
 
-One ICMP fragmentation-needed message sent to a router, quoting a UDP
-packet from the router to a destination D with an MTU below 552, makes
-the router clamp to 552 every DF packet it forwards to D, for 600 s,
-renewable. Hosts behind the router get frag-needed (mtu = 552) from
-their gateway, and DF traffic larger than that (for example QUIC, which
-needs 1200 bytes) to D fails; their TCP MSS to D drops to 500. No socket
-has to match the quoted packet: a quoted ICMP echo reply reaches
-ipv4_update_pmtu() through icmp_err(), and a quoted UDP packet does so
-through udp_err_update_exception().
-
-While forwarding, trust only the administrative lock again, in both
-places the helper tests it; the 576-byte clamp for gateway routes
-further down must not apply to an ICMP-induced lock either. Local
-traffic keeps the 2018 behaviour (no DF on its own packets).
-
-Reproduced on 7.0.0-43-generic (Ubuntu 26.04) with network namespaces:
-a NAT gateway with two inside hosts, an attacker that can reach only
-the gateway's public address and D, and UDP 1200-byte payloads with
-IP_PMTUDISC_DO and IP_PMTUDISC_PROBE from both inside hosts: 0 of 3
-delivered after one forged message with MTU 551 (3 runs); delivered
-after a forged MTU of 1000 (unlocked) and with net.ipv4.route.min_pmtu=68
-(the same value stored unlocked). Quoting an echo reply instead of UDP
-gave the same result. The same worked from an inside host against a
-gateway whose input policy trusts its LAN. An independent reproduction
-on a second VM with separately written scripts matched every case.
-
-Tested on v7.4-rc1 in QEMU with the same setup: unpatched, one forged
-MTU 551 left 0 of 3 DF datagrams delivered from each inside host; with
-this patch the exception is still stored ("mtu lock 552") but forwarded
-traffic is unaffected (3 of 3, ping -M do 1400 passes), and the
-router's own output still honours the stored PMTU. Built with W=1
-(ip_forward.o, ip_output.o) without warnings.
-
-The netfilter flowtable uses the same helper and is covered by this
-change. IPVS (dst_mtu() in ip_vs_xmit.c) and ipmr have their own MTU
-logic and are not changed here. A reproducer is available on request.
-
-This issue was found and the fix written with AI assistance.
-
-Fixes: d52e5a7e7ca4 ("ipv4: lock mtu in fnhe when received PMTU < net.ipv4.route.min_pmtu")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20261203-ipv4-fwd-icmp-locked-pmtu-v1-1-e5f48573bbf0@jamessawyer.co.uk
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 3f68be7d8e96 ("drm/meson: Add support for HDMI encoder and DW-HDMI bridge + PHY")
+Assisted-by: gpt-5.6-sol
+Signed-off-by: Zinan Zhou <zinan@mieulab.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20260718090710.70534-1-zinan@mieulab.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/ip.h | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/include/net/ip.h b/include/net/ip.h
-index 29bb02db8782c..b7e3b8e27071e 100644
---- a/include/net/ip.h
-+++ b/include/net/ip.h
-@@ -478,13 +478,21 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
- 	const struct net_device *dev;
- 	unsigned int mtu, res;
- 	struct net *net;
-+	bool locked;
-+
-+	/* While forwarding, trust only an administratively locked route
-+	 * MTU. rt_mtu_locked is also set when an ICMP-learned PMTU is below
-+	 * min_pmtu, and such ICMP messages can be forged off-path.
-+	 */
-+	locked = forwarding ? dst_metric_locked(dst, RTAX_MTU) :
-+			      ip_mtu_locked(dst);
+diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+index fef1702acb145..1004108fb7ca2 100644
+--- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+@@ -100,6 +100,8 @@
+ #define HDMITX_DWC_ADDR_REG	0x10
+ #define HDMITX_DWC_DATA_REG	0x14
+ #define HDMITX_DWC_CTRL_REG	0x18
++/* Last DWC register; direct layouts place the TOP block at offset 0x8000. */
++#define HDMITX_DWC_MAX_REGISTER	0x7e12
  
- 	rcu_read_lock();
+ /* HHI Registers */
+ #define HHI_MEM_PD_REG0		0x100 /* 0x40 */
+@@ -564,7 +566,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
+ 	.val_bits = 8,
+ 	.reg_read = meson_dw_hdmi_reg_read,
+ 	.reg_write = meson_dw_hdmi_reg_write,
+-	.max_register = 0x10000,
++	.max_register = HDMITX_DWC_MAX_REGISTER,
+ 	.fast_io = true,
+ };
  
- 	dev = dst_dev_rcu(dst);
- 	net = dev_net_rcu(dev);
- 	if (READ_ONCE(net->ipv4.sysctl_ip_fwd_use_pmtu) ||
--	    ip_mtu_locked(dst) ||
-+	    locked ||
- 	    !forwarding) {
- 		mtu = rt->rt_pmtu;
- 		if (mtu && time_before(jiffies, READ_ONCE(rt->dst.expires)))
-@@ -498,7 +506,7 @@ static inline unsigned int ip_dst_mtu_maybe_forward(const struct dst_entry *dst,
- 
- 	mtu = READ_ONCE(dev->mtu);
- 
--	if (unlikely(ip_mtu_locked(dst))) {
-+	if (unlikely(locked)) {
- 		if (rt->rt_uses_gateway && mtu > 576)
- 			mtu = 576;
- 	}
 -- 
 2.53.0
 
