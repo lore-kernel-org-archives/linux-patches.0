@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434835;
-	b=1xKLeWbTRJS192zzferR8mpnjlsb7TpF3r5DO2mUVYNKsQouG5iJMYWa9IBpM0Pm2b+i
-	 iG6iVx6lJDyo34E89RTeD4MhB0yKraUWx+bjY41eJFVeCMHUK2f/Qa7nIfiu7hnmcBAXr
-	 aItjBzz+HNU0wnTedNa7semblQTdmMAo8MHtFzi1oD2ggV+HAhXMoq244mXxB8PejwZdN
-	 efsaEdCSfTeU4Pr/gKJdM5sx7PsJ81PbOKmk6RJ4h0BF4jIwSrJqJAPxn1qRKyVuyO9nV
-	 Q/coIYjVG9SgSMe4rt975K9hRgVItwoodyTIKDBUMsCOVMIJti7t4g0VJoEzOOsbPQw==
+	t=1797434838;
+	b=OxtitvG3aySRaeN+wmrOpq6jN5kMZGuaC8WzfnXBPRSz0aAnZ+AH1W4YP5+5YGjwGlpR
+	 i02UB1o1886O69xVmgGVIUdaJZReZ5URz5vNLSHVLSbV9KfeiXkTlJcbOdoV6TvXplpYb
+	 6BGLbLDfkHiJ3JqGg8pQbwlw9dRXekLr0urossgBZB6No8lGByh1026V9Ok7QNy9BiIfM
+	 wJhBKdK4WE7Xat/ndyXzLijayIZ/h9WCmzJKwU+MRAt3iJSOvgzBZ+R8YozcZLzbWjdoK
+	 KHWWNKVptZ2IkMROmZ0ppzKFb7Ja69Ky7MgtAH5MEPZlMiHRoMcPRsUimC0Dlupwx3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434838;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nch7ogbCEN7R6RDNtanmrIYZQHCyN1szVc4FbUm54x0=;
-	b=xdYm10HWBuxpa8H81FR4czpfCi7pp1F4qgbghzaE4zZyIMPNjggchSogm4qm27Qw9Wqb
-	 0rnhZ6CxRnuBVFS3ArTHN+VrlzuUkjKhgwlw3G8eyxSah86c0Eq/VMYCmzebyJptRir5I
-	 RP6Wa63Yrci6L+8o1PtZ5CHVPLTbig1uomVUTshib6Rnk5y1MYIczdnMzgVYAEfJS0miZ
-	 wmPZiC7AiPbUf6tiy6nST/lxMCEREpYoV/Vebln9CgkgAwvV56/zEJOtwlXYd/jxUZBdD
-	 kXijLB8bri63pl0NndLLWg36QzC28eH1mO31gmHFKG6ht8gRHn2mqyKjJHPqIdpAEaQ==
+	bh=E51UgiV6qsoX6N9QTqWaSORVRycizyjIQEY22WaKTeE=;
+	b=TkOKOUAh/dZO5yrEIxEwppiJRNbpUHLu1XsZdZgRMmW/tSn9eK9wCvN6hI5PfRygcI98
+	 f1XYyJZpMXt8qRSom6u5iYyrfdz1X9VrTgjb4sJIMcc8364kgyjMQLh1Ku5Q14JpBZAc2
+	 L4SWmQZ2nEM1YDCZ9ExIeyd3/1mznOekNK2VuAD3WdB5J4oEUPVuGOEU4SSzScRD33Pal
+	 TWCvfeC+pz3osFOIrVsAf4JN+WyoGgKA7YhWtgm1X7mv+Y36fuplAEvqpGlpM2hkWzo3S
+	 q+1TdTTCsyHhZiL26TawxyrKZ/phioyGC6jAIyVkWoZFlq1FThflPMQXUTingaNC57w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LQ6p87Bu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQNxhTfI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC42606A31D;
-	Wed, 16 Dec 2026 15:27:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC82606A31D;
+	Wed, 16 Dec 2026 15:27:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LQ6p87Bu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26BB21F00936;
-	Wed, 16 Dec 2026 15:27:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XQNxhTfI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEEB81F00936;
+	Wed, 16 Dec 2026 15:27:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434835;
-	bh=nch7ogbCEN7R6RDNtanmrIYZQHCyN1szVc4FbUm54x0=;
+	s=korg; t=1797434838;
+	bh=E51UgiV6qsoX6N9QTqWaSORVRycizyjIQEY22WaKTeE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LQ6p87BuS+R72DBX7WhF2cjXs++i1bYPM4FG94QjRe0bL7EX98LqErA9hZfk7OBhh
-	 KWe8B5DIPcLGt1IN2YXj0oA+wFKiAUAPC6B9B19oChmWrJRHD/K1F+RSkyV5KocaUU
-	 X7nKLfQ5YbjAn/xV42HDN1HCsIrAwj04+GE5JuRo=
+	b=XQNxhTfIvLgL+Jo0BbB1py9qgwNzi8QAIW8Kwzrs/H7Rb80ZuPGEtJQT+sqnnQNTs
+	 qzhbdbqOl820sEy0LCH6zzcbgWgnlADv0pbZuw0wjdbxo0tE4v7yyYFniFtz5yhSrZ
+	 Gi8MOdh5OgSB8ugPniF528XcxBpfKLF+Kc8oByAE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Tzung-Bi Shih <tzungbi@kernel.org>,
 	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Subject: [PATCH 7.3 0485/1124] Bluetooth: btrtl: Return -ENOMEM if bt_skb_alloc() fails
-Date: Wed, 16 Dec 2026 15:43:46 +0100
-Message-ID: <20261216145354.626518690@linuxfoundation.org>
+Subject: [PATCH 7.3 0486/1124] Bluetooth: btrtl: Propagate errors if btrtl_vendor_read_reg16() fails
+Date: Wed, 16 Dec 2026 15:43:47 +0100
+Message-ID: <20261216145354.650663825@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,37 +69,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Tzung-Bi Shih <tzungbi@kernel.org>
 
-commit fc4527d1e1b655a61824cb02a9e07753d90fdf47 upstream.
+commit c3cdaaa5cb5bd4c256fd0944a5df938529eb8dce upstream.
 
-If bt_skb_alloc() fails in btrtl_initialize(), it jumps to `err_free`
-without updating `ret` (which is 0 from earlier calls).  As a result, it
-returns ERR_PTR(0) (NULL) to its caller, leading to a NULL pointer
-dereference in btrtl_download_firmware().
+A NULL pointer dereference is observed in btrtl_download_firmware():
 
-Set `ret` to `-ENOMEM` before jumping to `err_free`.
+  [ 2592.730992] Bluetooth: btrtl_vendor_read_reg16() hci0: RTL: RTL: Read reg16 failed (-110)
+  [ 2592.731005] Bluetooth: btusb_rtl_alloc_devcoredump() hci0: RTL: Failed to generate devcoredump
+  [ 2592.731060] BUG: kernel NULL pointer dereference, address: 0000000000000000
+  ...
+  [ 2592.731906] RIP: 0010:btrtl_download_firmware+0x19/0xb10 [btrtl]
+  ...
+  [ 2592.732791] Call Trace:
+  [ 2592.732883]  <TASK>
+  [ 2592.732935]  btrtl_setup_realtek+0x30/0x60 [btrtl]
 
-Fixes: 9a24ce5e29b1 ("Bluetooth: btrtl: Firmware format v2 support")
+When btrtl_vendor_read_reg16() for RTL_SEC_PROJ fails in
+btrtl_initialize(), the error code is stored in `rc` instead of `ret`,
+causing the err_free path to return ERR_PTR(0) (NULL).  As a result,
+IS_ERR(btrtl_dev) in btrtl_setup_realtek() evaluates to false and NULL
+is passed to btrtl_download_firmware(), leading to a NULL pointer
+dereference.
+
+Store the return value in `ret` so the error is properly propagated to
+the caller.
+
+Fixes: cd8dbd9ef600 ("Bluetooth: btrtl: Avoid loading the config file on security chips")
 Cc: stable@vger.kernel.org
 Signed-off-by: Tzung-Bi Shih <tzungbi@kernel.org>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/bluetooth/btrtl.c |    4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/bluetooth/btrtl.c |    5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 --- a/drivers/bluetooth/btrtl.c
 +++ b/drivers/bluetooth/btrtl.c
-@@ -1144,8 +1144,10 @@ next:
+@@ -1073,7 +1073,6 @@ struct btrtl_device_info *btrtl_initiali
+ 	u16 hci_rev, lmp_subver;
+ 	u8 hci_ver, lmp_ver, chip_type = 0;
+ 	int ret;
+-	int rc;
+ 	u8 key_id;
+ 	u8 reg_val[2];
  
- 	if (btrtl_dev->drop_fw) {
- 		skb = bt_skb_alloc(sizeof(*cmd), GFP_KERNEL);
--		if (!skb)
-+		if (!skb) {
-+			ret = -ENOMEM;
- 			goto err_free;
-+		}
+@@ -1187,8 +1186,8 @@ next:
+ 		goto err_free;
+ 	}
  
- 		cmd = skb_put(skb, HCI_COMMAND_HDR_SIZE);
- 		cmd->opcode = cpu_to_le16(0xfc66);
+-	rc = btrtl_vendor_read_reg16(hdev, RTL_SEC_PROJ, reg_val);
+-	if (rc < 0)
++	ret = btrtl_vendor_read_reg16(hdev, RTL_SEC_PROJ, reg_val);
++	if (ret < 0)
+ 		goto err_free;
+ 
+ 	key_id = reg_val[0];
 
 
