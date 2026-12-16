@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444251;
-	b=rV9QsnCkbdOzhy4tzZdS+nw+nirpYP0Yt622Q5woJ2Vmjw59KjPz0OsfOmZS7IYIwiaX
-	 n1Ec8unhMeFKA6LVPTaCEH8Qw09AIX/FWyam9Fx6cZH7zlVKNcI825bfHHrMI9BOjnNey
-	 qTptY8MRW9W6Ppp9kkE/tSvhcHW5WHOaG+vGo58ovz9dqC9+zCMqrag8kVv3Mn4U1UaUQ
-	 A3HWQf2t9u8PFFaJJrqN/lPgyZJKuzwpDH5JQey4IxehBms8pB9wv1ZwkT0K9mYSNHaJQ
-	 9hZSbF6fJaTis+rKWPkGUoNZl+RLmNSeadR21yEznterdztcYUk6GiN5KY8vTyPu3Vw==
+	t=1797444254;
+	b=NIvolBwq+qjjf12xaZSEsdWMPnktBbFh5N98+encsq/iH7jFXn+aq2DnQm4pMa734xEs
+	 5daRNoNkpf7Z0zoW29R8H5JExR8LghCHSHXPuEN1qyOAwUc2qchETq2zSK4f1XkXcwF3m
+	 qLMj51gnD5y1jgkvT2/A+t8096/rn8lkXuC28r5rdCaLtY0DEsmk/kJcBbu/TNI9Y3ofj
+	 yplpHBb3TuWkjwaWyXJF7cjESjoHOuvXU1lldRTZ8PN9YCNA1cudSTrKgbDiggQ6Z3zTK
+	 7rfvAcAy3/0xtgekTKV7CTh8CUe9qxVbcMJGvMYHQaxCVP1AbSsmktj9NozkYBpovPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444254;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=rLtoevuPnHDd6pbCKyHWyALAMV3lxnsRRjFjt8LjjC8=;
-	b=ZE0Lk5jL3/TDPVYGXg8LSg9uK459/QBvD3YhtCaLaZXc6hS4FPis/RbEL+X01yu3VS0S
-	 E8kSd/C8q5vfYEEXxjWJTYaQdFeVotSTmGJB1clKPK9CAc8cDDjUTsxBfrGvCuJ6wVNYS
-	 FUAVgpeGP+J6AwzP/yfE2ahFWvbLNtFIFkf2GYLYzRG9LSB5l3Q8BRFp9lzT0TAeIDEDB
-	 GO5styaKdC9ygyIKYwWvgDLPkDUVLi9P5jOI0CwYyoUwAU5s1y3mx/G7pxsp1wO3vK65w
-	 z89m5sozeKX0epOlWd84i+/szJFc2CRbAUO7RW4ifLVd/D0VRQz4P8ozyXPBRpz/8/A==
+	bh=TDjRv+TiJoM3etjCvK3K/rd/78gIz8Oj6DFOoxV4oZ8=;
+	b=kU4PDjukXdkQ2bpzREIEvt1kGZ/CBB9y30ywLFc9z0/zdidr626lr5PexuXPaiEB+0lT
+	 KC1GYKp37aE/eMLxsmNZfl1QVtqURXACv69np+uq5YFNwWj3kq+9N91/Zt8YD/f4npvPI
+	 pRpids/RlqkpMXL8UYKU7iYWYELWYKPTmNEBaRMUSxMnXTdVTofoNlT9q7fVuz14MUvT7
+	 0Jfijb9uC/nA5wuM5p6ilLlQ7cOo0PDSoURSObEnbhhvC5OwbgzpUScI+X6P5KGNVglCJ
+	 NFMOu0LrGaDHSM10Bx1CvddCzu5aPg4vtX2NUtXAhXkW2A9KeYTHR7Xj+O4kmFgEryQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bpTvAWxW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x8igJ1EJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB7160A2605;
-	Wed, 16 Dec 2026 18:04:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0AA60A2600;
+	Wed, 16 Dec 2026 18:04:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bpTvAWxW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FBCC1F01565;
-	Wed, 16 Dec 2026 18:04:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x8igJ1EJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4AD461F00936;
+	Wed, 16 Dec 2026 18:04:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444251;
-	bh=rLtoevuPnHDd6pbCKyHWyALAMV3lxnsRRjFjt8LjjC8=;
+	s=korg; t=1797444253;
+	bh=TDjRv+TiJoM3etjCvK3K/rd/78gIz8Oj6DFOoxV4oZ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bpTvAWxWVhck/e8YLJY7B/oCxhLcM+cE8GGW9QS7N4cbeJyEquzGbYbLUX3dNAQwi
-	 QABaRUT2RwTRjaHqj2jJw9hEoZIW8xiNsSCNipZ1gtKYOsgAIwsugioiZvz6/T3kg1
-	 haOboVGMgZkVEZSF+2vQFpLhGElWL9GWV6KTRTRQ=
+	b=x8igJ1EJQZlhYCD6Jj/VVXTr7LYib8+0D5881MhGnc5hodtGp7r9wCjUIt8FlZB6x
+	 IdNinHXKYRlSnDB2xpX/fp7t81Emb1BM8wS5lEU0+sKeB9DueF9ka+6QrKTRSKgNtz
+	 AaaGw29DCKs43emmB3oWC9UOpjsvIsnqiXBjLeME=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolas Brainez <nicolas@brainez.net>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Chris Mason <mason@kernel.org>,
+	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 047/540] efistub/x86: Fix the size type of the Apple properties protocol
-Date: Wed, 16 Dec 2026 15:45:04 +0100
-Message-ID: <20261216145247.476441904@linuxfoundation.org>
+Subject: [PATCH 6.1 048/540] mptcp: drain the queues of a listen() that fails
+Date: Wed, 16 Dec 2026 15:45:05 +0100
+Message-ID: <20261216145247.502842959@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -69,102 +69,73 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nicolas Brainez <nicolas@brainez.net>
+From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit b2210d8ad09eaad479a91835493cfbc54e5384f3 ]
+[ Upstream commit 767e6df884410553d22b576302e9b79487978645 ]
 
-The size argument of the get(), set() and get_all() methods of the
-Apple device properties protocol is a UINTN, not a u32. The reverse
-engineered declaration added by commit 58c5475aba67 ("x86/efi: Retrieve
-and assign Apple device properties") uses u32, and
-retrieve_apple_device_properties() passes the address of a u32 on the
-stack to get_all(). 64-bit Apple firmware writes 8 bytes through that
-pointer, so the upper half of the store lands on whatever the compiler
-placed next to the variable. OpenCore's
-Include/Apple/Protocol/DevicePathPropertyDatabase.h declares the same
-methods with UINTN, and a u32 canary placed right after the u32 size
-is zeroed by both get_all() calls on a Mac mini 2018 (Macmini8,1).
+Sockets and their network namespace can leak, if a handshake completes
+while listen() fails on an MPTCP socket that has listened before.
 
-With clang and CONFIG_EFI_MIXED=n, the neighbour is the protocol
-pointer p: the first get_all() call zeroes its low half, the second
-call jumps through the corrupted pointer, and the machine powers off
-before printing anything. A GCC build leaves padding in that slot, and
-a clang build with CONFIG_EFI_MIXED=y places the setup_data pointer
-there; neither crashes, so the bug went unnoticed since 2016. Talos
-Linux, which builds its kernel with clang, reported it on several Mac
-generations.
+mptcp_listen() passes the first subflow through __inet_listen_sk() to
+inet_csk_listen_start(), which sets TCP_LISTEN, then calls get_port()
+and hash(), and sets TCP_CLOSE again if either fails. Until then the
+subflow is in TCP_LISTEN, so a request sock of a previous listen() that
+still points to it can get a new child and be added to the subflow's
+accept queue. But neither close() nor the next listen() frees what is
+queued, and the earlier commit "tcp: drain the queues of a listen() that
+fails" only purges the RST queue of an MPTCP subflow, which needs
+mptcp_subflow_queue_clean() before a drain.
 
-Declare the size as unsigned long, as the stub does for every other
-UINTN. No mixed mode argument mapping is needed: 32-bit firmware
-writes the low 32 bits of the zero-initialised value, and the upper
-half stays zero across both calls.
+The fix used here is to call mptcp_subflow_queue_clean() and then
+inet_csk_listen_stop() on the subflow in mptcp_listen(), if
+__inet_listen_sk() returns an error with the subflow in TCP_CLOSE.
 
-Tested on a Macmini8,1 with v6.18.51, clang 22.1.8 and LLD,
-CONFIG_EFI_MIXED=n, booted as EFI/BOOT/BOOTX64.EFI: the machine powers
-off without the patch and boots with it. Builds with clang and GCC,
-with and without CONFIG_EFI_MIXED. Mixed mode was not boot tested (no
-32-bit EFI Mac at hand).
+This issue has been found with the help of an LLM, and reproduced in a
+VM, with the reproducer of the previous commit, modified to use MPTCP
+sockets, on both sides. Without this patch, sockets were leaked, and
+network namespaces too when each round was in its own one, without any
+message from the kernel:
 
-Claude Code assisted with reading the disassembly, writing the debug
-patches and drafting this changelog; the tests ran on the hardware
-above.
+  result: request socks: 10000 made, 1151 left. Sockets: 64982 made, 5755 left
+  [...]
+  result: namespaces: 1000 made, 923 taken down, 77 left
 
-Fixes: 58c5475aba67 ("x86/efi: Retrieve and assign Apple device properties")
+Fixes: 76e2a55d1625 ("mptcp: better msk-level shutdown.")
 Cc: stable@vger.kernel.org
-Cc: Lukas Wunner <lukas@wunner.de>
-Link: https://github.com/siderolabs/talos/issues/13231
-Link: https://github.com/siderolabs/talos/issues/13579
-Signed-off-by: Nicolas Brainez <nicolas@brainez.net>
-Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
-[ sashal: Adjusted context to match the non-static guid declaration in retrieve_apple_device_properties(). ]
+Signed-off-by: Chris Mason <mason@kernel.org>
+[ Shorter comment. Add a Fixes tag. Commit message: how the issue was
+  found, and its symptoms. ]
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261123-net-mptcp-misc-fixes-7-4-rc5-v1-2-278042217e8d@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Reacquired the subflow lock on listen failure because inet_listen() releases it before returning, unlike __inet_listen_sk(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/firmware/efi/libstub/efistub.h  | 8 +++++---
- drivers/firmware/efi/libstub/x86-stub.c | 4 ++--
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ net/mptcp/protocol.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/drivers/firmware/efi/libstub/efistub.h b/drivers/firmware/efi/libstub/efistub.h
-index f9c76c71ba7d1..08779f9ec929e 100644
---- a/drivers/firmware/efi/libstub/efistub.h
-+++ b/drivers/firmware/efi/libstub/efistub.h
-@@ -756,15 +756,17 @@ union apple_properties_protocol {
- 		unsigned long version;
- 		efi_status_t (__efiapi *get)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32 *);
-+					     efi_char16_t *, void *,
-+					     unsigned long *);
- 		efi_status_t (__efiapi *set)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
--					     efi_char16_t *, void *, u32);
-+					     efi_char16_t *, void *,
-+					     unsigned long);
- 		efi_status_t (__efiapi *del)(apple_properties_protocol_t *,
- 					     struct efi_dev_path *,
- 					     efi_char16_t *);
- 		efi_status_t (__efiapi *get_all)(apple_properties_protocol_t *,
--						 void *buffer, u32 *);
-+						 void *buffer, unsigned long *);
- 	};
- 	struct {
- 		u32 version;
-diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
-index b8246fc7f4122..7028d7b055ff9 100644
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -167,10 +167,10 @@ static void setup_efi_pci(struct boot_params *params)
- static void retrieve_apple_device_properties(struct boot_params *boot_params)
- {
- 	efi_guid_t guid = APPLE_PROPERTIES_PROTOCOL_GUID;
-+	apple_properties_protocol_t *p;
- 	struct setup_data *data, *new;
-+	unsigned long size = 0;
- 	efi_status_t status;
--	u32 size = 0;
--	apple_properties_protocol_t *p;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 9d315b2c2c62e..ea69285d7f185 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -4069,6 +4069,17 @@ static int mptcp_listen(struct socket *sock, int backlog)
+ 	sock_set_flag(sk, SOCK_RCU_FREE);
  
- 	status = efi_bs_call(locate_protocol, &guid, NULL, (void **)&p);
- 	if (status != EFI_SUCCESS)
+ 	err = ssock->ops->listen(ssock, backlog);
++	if (err) {
++		struct sock *ssk = ssock->sk;
++
++		lock_sock_nested(ssk, SINGLE_DEPTH_NESTING);
++		if (ssk->sk_state == TCP_CLOSE) {
++			/* inet_csk_listen_start() leaves this drain to MPTCP */
++			mptcp_subflow_queue_clean(sk, ssk);
++			inet_csk_listen_stop(ssk);
++		}
++		release_sock(ssk);
++	}
+ 	inet_sk_state_store(sk, inet_sk_state_load(ssock->sk));
+ 	if (!err)
+ 		mptcp_copy_inaddrs(sk, ssock->sk);
 -- 
 2.53.0
 
