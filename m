@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435621;
-	b=w3mYbHg17+4g3jM5K6ThZsFBS39MIwLbXCO3h2d/5YVK5cx8nuMfa0i+CqbnpZ+dDbDT
-	 7txJFdllM2R1P2PjEfhXHbVuzEnivmKib5vSwMeDHJ0Xs9Ah1Ttv9Sn45eQLp0moXtmYV
-	 8nkEQwg2Soh/aChyz/VzsbAWicovLb8tHRthmqgNI0BDNVWe+PWx0gVg5NI+ofjRkEeqO
-	 FUg9BrEL0DgCtPUyw2F+5ri6qsIRtm4AjzfsZrRvfLhStvJrm8Jt+TenhHVzGEWm8XGsD
-	 dn9orSHENheywIUQGbtanyZsTWnJQxrMldUIw8ApggEHK0Rf4KrSQbCI6w6PG0RgSUQ==
+	t=1797435624;
+	b=yNnpTZv5NYM9BXWJt9md5vfI60ibIVTgfBhgX0Bo4mzapyvQ5tm3s6I1Mvo7ErqC0WAo
+	 Ta+0Lyg93eGaMYjsArSxIP0PW/T4ddU2d0XoitM+dPko8uNwsGs+Q7j6HKpaTRHq1YV1q
+	 uQsXrduYu5w2s27VVSQnv57rq4lo816IAZYNhuQIpWJ2W8j6FBMOifVSialPwTKms8jfN
+	 Wur0n9CO3/Qhi9R0lePKVn8UN5GdnoPFe7WTIspgBFXtnowg5LHSRmhBypY9rkDo0r6sS
+	 ziMwznkS5tH3+6YP9vkPQhPXWrNG7T/TEmyK26Q4elMy6UwKcWPjGhapKaWpSByTIhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435624;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=OdjPvxU1IrbKZwyLiNmWnHFiN/eKdtbG5xQ6HTdmkHA=;
-	b=eRuOtqFP2+gURtcTzuVtUWresCXTefEf84P0qyzQ5hi20Iz6ghc0kJRLqU1tmvEldGUh
-	 73QP0lxO4xmFms4MjKv2ub72Ci1D8oEadL/lf0FgxoH/MWmfDorezOAB1nDnY6/qemodo
-	 oMAQwdTM9z1BWDCjYjhcCWaIzgCxTXHx9JoSNh8YkhorFUuqpQFprj2lMOxORZFFN18St
-	 ZJBGHVkF8/RrTKOIW9I8FGDPxeVi14JgpfSGe3pElNgS/tx4X9/wowymCz9aw20+lRaVw
-	 K7n1Q3QP2TAdGB50IDzKF2R0VYjhyh9t88WuS7Z5KWByQfatABqNpWMeIy2zrxk4fDg==
+	bh=rhCYzwL3kWPNu8BiC+bsJPPh4CahaSc3anixUqXYrgA=;
+	b=tRX5vbPUReHiQoFAbso86fpKNm1zaJnbiOZA4PmYI+YCPzyzjUgek/33frEehN7hPDID
+	 qcsZoyUmArlk12cRIdT6vnx18b7SilxyFtWObkp6OrcBck8ZUG65JWZwRjHbR6Rzh2a5r
+	 ZjBU6skrfkhgYXHqKiup5ZX+VAHMj+SPwtbJ3lteWnMfCa5hXk4oWXf8bn0JojXRpmQaB
+	 VEAp8MTGLtUigPNOGbIJGQ425jx4GAcL5qGyQohy43Qm9mGVNxYgKrTa1BsnobAswPo5b
+	 GtT0F865vyytZHjoD3Pt/aivP80oD1f+OVibKdedIqbIQyFDlxjYzJ0OD78AvdnzfVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=InsMhUrD;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTuNhyGY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70B13606A31D;
-	Wed, 16 Dec 2026 15:40:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AC4606A31D;
+	Wed, 16 Dec 2026 15:40:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=InsMhUrD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C413F1F01562;
-	Wed, 16 Dec 2026 15:40:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hTuNhyGY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F201F00936;
+	Wed, 16 Dec 2026 15:40:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435621;
-	bh=OdjPvxU1IrbKZwyLiNmWnHFiN/eKdtbG5xQ6HTdmkHA=;
+	s=korg; t=1797435624;
+	bh=rhCYzwL3kWPNu8BiC+bsJPPh4CahaSc3anixUqXYrgA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=InsMhUrD4oQGhHeh0i/BMPJxj82fQoDrS36SOa+zK/JTo973h0FvKdsWJvtKdQ1Jj
-	 +sRgNO77co7EcRqia2k2UdWVtbnO7ngSs+Y5V+dO+3Y6J5F1vm2ysbfTk0LxExIsa+
-	 +piCt63ZkUxOowur7ixp0y7NSlbNWvVfdg4YbFmo=
+	b=hTuNhyGYO+mr50lkaRUovlUrpVJ4k2No1HgFMPeIaEBZxD6Za7PrhfM/Aq4oGkh9f
+	 uZzw4ZfD8cfsgA+ntTNMkV5MG85ttbdQOilvz97R0MjXZCfSYY7tN3fz4xqDGNe/Le
+	 aIkVisJORDUREcMQIhVA31Cckl7rzjkbr4ffMYvE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Selvarasu Ganesan <selvarasu.g@samsung.com>,
-	Akash M <akash.m5@samsung.com>,
-	Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>
-Subject: [PATCH 7.3 0765/1124] xhci: sideband: check virt device under xhci lock when stopping endpoints
-Date: Wed, 16 Dec 2026 15:48:26 +0100
-Message-ID: <20261216145401.965855953@linuxfoundation.org>
+	Kyle Farrell <kaf@nwlink.com>,
+	stable <stable@kernel.org>,
+	Neill Kapron <nkapron@google.com>
+Subject: [PATCH 7.3 0739/1124] usb: gadget: f_uac2: prevent invalid bInterval auto-selection
+Date: Wed, 16 Dec 2026 15:48:00 +0100
+Message-ID: <20261216145401.297022801@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -69,297 +68,52 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Kyle Farrell <kaf@nwlink.com>
 
-commit b40b739367e87f7758be421c64edb09bd9137b5b upstream.
+commit d44e9ddadf4ef9a8ee72da8350d3f3cdef1830b0 upstream.
 
-Start work to protect sideband API functions against the xhci driver
-freeing or reallocating the virt device (vdev) in the middle of an API
-call.
+When p_hs_bint or c_hs_bint is 0, the driver selects the largest
+bInterval from 4 down to 1 for which the required bandwidth fits the
+maximum packet size. The original implementation intends to keep
+bInterval at 1 when required bandwidth exceeds the single-packet maximum,
+but the search loop instead decrements bInterval to 0 in that case.
 
-Make the following sideband API calls hold xhci->lock while validating
-the vdev and its endpoint, and while queueing the stop endpoint command:
+A bInterval of 0 is invalid for an isochronous endpoint. A Linux host
+reports it and substitutes a default:
 
-xhci_sideband_unregister()
-xhci_sideband_stop_endpoint()
-xhci_sideband_remove_endpoint()
+  usb 3-8: ... endpoint 0x1 has an invalid bInterval 0, changing to 7
 
-Locking changes are still needed in several xhci 'core' driver vdev free
-paths before the above calls are fully serialized against vdev free.
-Cases involve xHC reset in resume, enumeration retry, and reset-resume.
+Stop the search at bInterval=1. Maintain existing clamping of
+wMaxPacketSize and warning about possible data loss when the required
+bandwidth cannot be accommodated.
 
-Move the stop endpoint code from xhci_stop_endpoint_sync() in xhci.c to
-a new sideband_stop_endpoint_sync() helper in xhci-sideband.c.
-
-xhci_stop_endpoint_sync() has no other users, so remove it.
-
-Also take sb->mutex in xhci_sideband_stop_endpoint(), and keep holding
-it in xhci_sideband_unregister() until the sideband is detached from the
-vdev.
-
-Fixes: de66754e9f80 ("xhci: sideband: add initial api to register a secondary interrupter entity")
-Cc: stable@vger.kernel.org
-Reviewed-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
-Tested-by: Akash M <akash.m5@samsung.com>
-Tested-by: Wesley Cheng <wesley.cheng@oss.qualcomm.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-7-mathias.nyman@linux.intel.com
+Fixes: 355a05dc8367 ("usb: gadget: f_uac2: Optionally determine bInterval for HS and SS")
+Signed-off-by: Kyle Farrell <kaf@nwlink.com>
+Cc: stable <stable@kernel.org>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Link: https://patch.msgid.link/20261028222800.782988-1-kaf@nwlink.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/host/xhci-sideband.c |  121 ++++++++++++++++++++++++++++-----------
- drivers/usb/host/xhci.c          |   55 -----------------
- drivers/usb/host/xhci.h          |    2 
- 3 files changed, 87 insertions(+), 91 deletions(-)
+ drivers/usb/gadget/function/f_uac2.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/host/xhci-sideband.c
-+++ b/drivers/usb/host/xhci-sideband.c
-@@ -91,20 +91,78 @@ sideband_to_vdev(struct xhci_sideband *s
- 	return NULL;
- }
- 
--/* Caller must hold sb->mutex */
--static void
--__xhci_sideband_remove_endpoint(struct xhci_sideband *sb, struct xhci_virt_ep *ep)
-+/*
-+ * Synchronous xHCI stop endpoint helper. Issues a stop endpoint command and
-+ * waits for the command completion before returning. This does not call
-+ * xhci_handle_cmd_stop_ep(), which has additional handling for 'context error'
-+ * cases, along with transfer ring cleanup.
-+ *
-+ * Caller must hold sb->mutex
-+ */
-+static int
-+sideband_stop_endpoint_sync(struct xhci_sideband *sb, unsigned int ep_index,
-+			    bool remove)
- {
-+	struct xhci_virt_device *vdev;
-+	struct xhci_command *cmd;
-+	struct xhci_virt_ep *ep;
-+	struct xhci_ep_ctx *ctx;
-+	unsigned long flags;
-+	int ret = -ENODEV;
-+
- 	lockdep_assert_held(&sb->mutex);
- 
--	/*
--	 * Issue a stop endpoint command when an endpoint is removed.
--	 * The stop ep cmd handler will handle the ring cleanup.
--	 */
--	xhci_stop_endpoint_sync(sb->xhci, ep, 0, GFP_KERNEL);
-+	cmd = xhci_alloc_command(sb->xhci, true, GFP_KERNEL);
-+
-+	spin_lock_irqsave(&sb->xhci->lock, flags);
-+
-+	vdev = sideband_to_vdev(sb);
-+	ep = sb->eps[ep_index];
-+
-+	/* validate that xhci didn't reallocate vdev during reset or resume */
-+	if (!vdev || !ep || ep->sideband != sb)
-+		goto out_unlock;
-+
-+	if (remove) {
-+		ep->sideband = NULL;
-+		/* endpoint is removed, not running is not an error */
-+		ret = 0;
-+	}
-+
-+	if (!ep->ring)
-+		goto out_unlock;
- 
--	ep->sideband = NULL;
--	sb->eps[ep->ep_index] = NULL;
-+	/* Stop the endpoint if it's running */
-+	ctx = xhci_get_ep_ctx(sb->xhci, vdev->out_ctx, ep_index);
-+	if (GET_EP_CTX_STATE(ctx) == EP_STATE_RUNNING) {
-+		if (!cmd) {
-+			ret = -ENOMEM;
-+			goto out_unlock;
-+		}
-+		ret = xhci_queue_stop_endpoint(sb->xhci, cmd, vdev->slot_id,
-+					       ep_index, 0);
-+		if (ret)
-+			goto out_unlock;
-+
-+		xhci_ring_cmd_db(sb->xhci);
-+		spin_unlock_irqrestore(&sb->xhci->lock, flags);
-+		wait_for_completion(cmd->completion);
-+
-+		if (cmd->status == COMP_COMMAND_ABORTED ||
-+		    cmd->status == COMP_COMMAND_RING_STOPPED) {
-+			xhci_warn(sb->xhci, "Timeout while waiting for stop endpoint command\n");
-+			ret = -ETIME;
-+		}
-+		xhci_free_command(sb->xhci, cmd);
-+		return ret;
-+	}
-+
-+out_unlock:
-+	spin_unlock_irqrestore(&sb->xhci->lock, flags);
-+	if (cmd)
-+		xhci_free_command(sb->xhci, cmd);
-+
-+	return ret;
- }
- 
- /* Caller must hold sb->mutex */
-@@ -212,21 +270,17 @@ int
- xhci_sideband_remove_endpoint(struct xhci_sideband *sb,
- 			      struct usb_host_endpoint *host_ep)
- {
--	struct xhci_virt_ep *ep;
- 	unsigned int ep_index;
-+	int ret;
- 
- 	guard(mutex)(&sb->mutex);
- 
- 	ep_index = xhci_get_endpoint_index(&host_ep->desc);
--	ep = sb->eps[ep_index];
- 
--	if (!sideband_to_vdev(sb) || !ep || ep->sideband != sb) {
--		sb->eps[ep_index] = NULL;
--		return -ENODEV;
--	}
--	__xhci_sideband_remove_endpoint(sb, ep);
-+	ret = sideband_stop_endpoint_sync(sb, ep_index, true);
-+	sb->eps[ep_index] = NULL;
- 
--	return 0;
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(xhci_sideband_remove_endpoint);
- 
-@@ -234,16 +288,13 @@ int
- xhci_sideband_stop_endpoint(struct xhci_sideband *sb,
- 			    struct usb_host_endpoint *host_ep)
- {
--	struct xhci_virt_ep *ep;
- 	unsigned int ep_index;
- 
--	ep_index = xhci_get_endpoint_index(&host_ep->desc);
--	ep = sb->eps[ep_index];
-+	guard(mutex)(&sb->mutex);
- 
--	if (!sideband_to_vdev(sb) || !ep || ep->sideband != sb)
--		return -EINVAL;
-+	ep_index = xhci_get_endpoint_index(&host_ep->desc);
- 
--	return xhci_stop_endpoint_sync(sb->xhci, ep, 0, GFP_KERNEL);
-+	return sideband_stop_endpoint_sync(sb, ep_index, false);
- }
- EXPORT_SYMBOL_GPL(xhci_sideband_stop_endpoint);
- 
-@@ -489,24 +540,26 @@ xhci_sideband_unregister(struct xhci_sid
- 
- 	xhci = sb->xhci;
- 
--	scoped_guard(mutex, &sb->mutex) {
--		vdev = sideband_to_vdev(sb);
--
--		for (i = 0; i < EP_CTX_PER_DEV; i++)
--			if (vdev && sb->eps[i])
--				__xhci_sideband_remove_endpoint(sb, sb->eps[i]);
-+	mutex_lock(&sb->mutex);
- 
--		__xhci_sideband_remove_interrupter(sb);
--
--		sb->udev = NULL;
-+	for (i = 0; i < EP_CTX_PER_DEV; i++) {
-+		if (sb->eps[i]) {
-+			sideband_stop_endpoint_sync(sb, i, true);
-+			sb->eps[i] = NULL;
-+		}
- 	}
-+	__xhci_sideband_remove_interrupter(sb);
- 
- 	spin_lock_irq(&xhci->lock);
--	sb->xhci = NULL;
-+	vdev = sideband_to_vdev(sb);
- 	if (vdev)
- 		vdev->sideband = NULL;
-+	sb->udev = NULL;
-+	sb->xhci = NULL;
- 	spin_unlock_irq(&xhci->lock);
- 
-+	mutex_unlock(&sb->mutex);
-+
- 	kfree(sb);
- }
- EXPORT_SYMBOL_GPL(xhci_sideband_unregister);
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -2899,61 +2899,6 @@ static int xhci_reserve_bandwidth(struct
- }
- 
- /*
-- * Synchronous XHCI stop endpoint helper.  Issues the stop endpoint command and
-- * waits for the command completion before returning.  This does not call
-- * xhci_handle_cmd_stop_ep(), which has additional handling for 'context error'
-- * cases, along with transfer ring cleanup.
-- *
-- * xhci_stop_endpoint_sync() is intended to be utilized by clients that manage
-- * their own transfer ring, such as offload situations.
-- */
--int xhci_stop_endpoint_sync(struct xhci_hcd *xhci, struct xhci_virt_ep *ep, int suspend,
--			    gfp_t gfp_flags)
--{
--	struct xhci_command *command;
--	struct xhci_ep_ctx *ep_ctx;
--	unsigned long flags;
--	int ret = -ENODEV;
--
--	command = xhci_alloc_command(xhci, true, gfp_flags);
--	if (!command)
--		return -ENOMEM;
--
--	spin_lock_irqsave(&xhci->lock, flags);
--
--	/* make sure endpoint exists and is running before stopping it */
--	if (ep->ring) {
--		ep_ctx = xhci_get_ep_ctx(xhci, ep->vdev->out_ctx, ep->ep_index);
--		if (GET_EP_CTX_STATE(ep_ctx) == EP_STATE_RUNNING)
--			ret = xhci_queue_stop_endpoint(xhci, command,
--						       ep->vdev->slot_id,
--						       ep->ep_index, suspend);
--	}
--
--	if (ret < 0) {
--		spin_unlock_irqrestore(&xhci->lock, flags);
--		goto out;
--	}
--
--	xhci_ring_cmd_db(xhci);
--	spin_unlock_irqrestore(&xhci->lock, flags);
--
--	wait_for_completion(command->completion);
--
--	/* No handling for COMP_CONTEXT_STATE_ERROR done at command completion*/
--	if (command->status == COMP_COMMAND_ABORTED ||
--	    command->status == COMP_COMMAND_RING_STOPPED) {
--		xhci_warn(xhci, "Timeout while waiting for stop endpoint command\n");
--		ret = -ETIME;
--	}
--out:
--	xhci_free_command(xhci, command);
--
--	return ret;
--}
--EXPORT_SYMBOL_GPL(xhci_stop_endpoint_sync);
--
--/*
-  * xhci_usb_endpoint_maxp - get endpoint max packet size
-  * @host_ep: USB host endpoint to be checked
-  *
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -1958,8 +1958,6 @@ void xhci_cleanup_command_queue(struct x
- void inc_deq(struct xhci_hcd *xhci, struct xhci_ring *ring);
- unsigned int count_trbs(u64 addr, u64 len);
- unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
--int xhci_stop_endpoint_sync(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
--			    int suspend, gfp_t gfp_flags);
- void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
- void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
- 			      struct xhci_interrupter *ir,
+--- a/drivers/usb/gadget/function/f_uac2.c
++++ b/drivers/usb/gadget/function/f_uac2.c
+@@ -728,11 +728,11 @@ static int set_ep_max_packet_size_bint(s
+ 			bint = opts_bint;
+ 			max_size_bw = get_max_bw_for_bint(uac2_opts, bint, 8000, is_playback);
+ 		} else {
+-			/* checking bInterval from 4 to 1 whether the required bandwidth fits */
+-			for (bint = 4; bint > 0; --bint) {
++			/* select the largest bInterval that fits, or 1 if none fit */
++			for (bint = 4; ; --bint) {
+ 				max_size_bw = get_max_bw_for_bint(
+ 					uac2_opts, bint, 8000, is_playback);
+-				if (max_size_bw <= max_size_ep)
++				if (max_size_bw <= max_size_ep || bint == 1)
+ 					break;
+ 			}
+ 		}
 
 
