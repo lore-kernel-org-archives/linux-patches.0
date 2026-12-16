@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440221;
-	b=Z2btg3+atJQtX6aZoK6I6jXrsx2Mx5lNxZZ0Hu9PenUlhF03EUHkBtXuhDNcW3EOvQRt
-	 ID0z73xQOt1HLdwQupuRPLbZtGno7z4TRk6AhA4QQholWjLhzJbPwbnL3WuRfS2crs9lX
-	 CCJ+G3meUFgxhkPPW7AFNLronNoMuZMS9XCmAaNrW4lNq5avP0UcSU79U4kWMIBCuiTyp
-	 +DguWDP5w+SCF2hLXicm6dFYG+qv6gMBq8aloIsKh4Iys6tVXr4OrFonYmNJ94mOK/C3U
-	 +QKekr38fZ+M4h4zeKhQi45TQkE1RYAU8NRPP7k6vlcHRVUJqoZqlO3/X7ioyhMzBbA==
+	t=1797440224;
+	b=u5fLybvNL8HQZ2VK+uWrkkuduBOL/cDxGlfoEfgyaImlPBbK20syCAViJqFnBmjOh+T3
+	 RNhJrN6nLkqArRBrQqzAqajt+9ftKwGQWWdixnHXhx8LuWdwf2Lcx4yVTfdltsfWTp1bX
+	 ks5+uJhlQ4qM28V0J65fJBlPksk9m1U7EUe/WX7kDPZvT3392juPcIbL96VtJ5xLvm4mK
+	 8FX5qVBcRGKtf5+wXxUvLGRCNmTQmUpGl8gb04ScXJuDF+HdDFk/magOy3Ih1iPqWmOZB
+	 MLthqcwRPBADQb5HJ7+1VrvnyEV5KNemN+5hvuCs5FmJK5iDrlgGYsEeNp14QPS+opQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440224;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NhH7t2Z61MUxeSH95mPnU4l0M3R0Do1acf3p8gucxHA=;
-	b=ryZus07pO4myYV9y3RAUdZQQcNiwvfCvxCY/hrPLkygkVgxVIqyd647zYtHHIhSj7Ew/
-	 nLwqGay3o+BKw7WeiVvvUDKXpL4hQQj9EtTMsO9SsGFXl75e2tmBYw0N08UbL/D/mGC9f
-	 chmFKJ2AxJr+UpRXT7HBr7vjfLXEsz/OHd2Fm081cL6hXmkS+ND88aSdJ325zlvEMgWQN
-	 MCTTKeJ0q9fedWgezX5sxwCgs9OPfOZuYN8vBJs4SifapQjwHzZ4rC0+x0bakWR0Zw+Xa
-	 pEC2rRS9vzXDSbv0iyD9TK6iFvFDHbcLp8bzOLqy3DjuebkC04lPy+ZsiVfUgTMzftw==
+	bh=8YuxfIq60yrm4P7a1oYYrh0gcD5H9E5LP1sI9Fr/B7c=;
+	b=ZhVjvasRCd/NBcKWpybwzjCA5d2M7HvbvG8Ni2fWsJeS/ULS4OTtyaMJODwaunVDJECK
+	 JHZgdg+NJ/asdstEvKXXNyuWDVso2nL9gXMW6o5qkhc9X4A8Qvqj29F35J04yV1ZnU1mD
+	 OOFfJY8/0JyjuVVznMhgZdF1VTE6Qpp2qCXZxJVgGwpaxcMgCiqnqU4HLq6AZKGcublCu
+	 3dTI7a+c5C8EEawo+4zMfZDguxqTk4I1SG6KAFlHMHqwpsnhaVSqD6GBGp661PyPyLUM0
+	 Od0eeiScACpHGwFYFSebFm8fKLg1KlbiYugW/cT6JVKPlGGmC6nFh+cjbvllqaPXU7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gq7gxwmY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ci5gA6qN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294F760A2639;
-	Wed, 16 Dec 2026 16:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED74260A6F4A;
+	Wed, 16 Dec 2026 16:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gq7gxwmY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991131F00936;
-	Wed, 16 Dec 2026 16:57:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ci5gA6qN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370BA1F01568;
+	Wed, 16 Dec 2026 16:57:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440221;
-	bh=NhH7t2Z61MUxeSH95mPnU4l0M3R0Do1acf3p8gucxHA=;
+	s=korg; t=1797440223;
+	bh=8YuxfIq60yrm4P7a1oYYrh0gcD5H9E5LP1sI9Fr/B7c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gq7gxwmYzSkGfs0cN9a6Fdg0XdIRLByAa71/7thgZic20p8FUswoSQppXTnp1MQIw
-	 XlGujZK5bmOIsNfVRcLYBGa9bPCFQNbX8+yVvRTmsMFYkcPpehD5mzfwnbCN9qmF/8
-	 D1mhGpookaCRp6uOj7zG9OyEdseEQsI1dkMKjRMY=
+	b=ci5gA6qNP+87xstcjH1Nz0yX9p3u/RVa04t0Wfkl8gwwrPQgw6gkrSyszS6D7q+3e
+	 YoeVMnkaKVDwatEBjkGzZW2dAkJGvZWjWTDT9ZzbXFfJzjbXHqOpwDZgr/ZknWzA5W
+	 jCYzN9kAcIvMIx/+YiGOQLlYm1soYIMUL9+iCr0Y=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com,
-	Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
+	Bin Luo <luob87709@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 976/986] lsm: dont call d_path() when current->fs is NULL
-Date: Wed, 16 Dec 2026 15:53:55 +0100
-Message-ID: <20261216145352.391969977@linuxfoundation.org>
+Subject: [PATCH 6.18 977/986] tracing: Sync and disable fsnotify_work before removing trace instance
+Date: Wed, 16 Dec 2026 15:53:56 +0100
+Message-ID: <20261216145352.416081319@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,108 +68,83 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+From: Bin Luo <luob87709@gmail.com>
 
-[ Upstream commit cd045136b894113ca6e2a828738ba7c9a018723e ]
+[ Upstream commit a559f93c571944445902b4da4e08ddf7c4f94e3b ]
 
-When the last reference to a file is put from exit_task_work(), the task
-has already run exit_fs(), so current->fs is NULL.
+Dynamic tracefs instances create a "tracing_max_latency" file via
+trace_create_maxlat_file(), which initializes tr->fsnotify_irqwork and
+tr->fsnotify_work. Whenever a snapshot or max latency update triggers
+latency_fsnotify(tr), it queues tr->fsnotify_irqwork, whose handler
+queues tr->fsnotify_work onto fsnotify_wq to call
+fsnotify_inode(tr->d_max_latency->d_inode, FS_MODIFY).
 
-syzbot reported:
+However, __remove_instance() never synchronizes tr->fsnotify_irqwork or
+cancels tr->fsnotify_work before calling tracefs_remove(tr->dir) and
+kfree(tr). When an instance is removed shortly after a snapshot or
+latency update (for example, mkdir + echo 1 > snapshot + rmdir),
+kfree(tr) frees an active work_struct and latency_fsnotify_workfn()
+subsequently runs on the freed trace_array / removed dentry:
 
-Call trace:
- get_fs_root_rcu fs/d_path.c:244 [inline]
- d_path+0x224/0x4dc fs/d_path.c:287
- audit_log_d_path+0xdc/0x19c kernel/audit.c:2221
- audit_log_lsm_data+0xe0/0x12d0 security/lsm_audit.c:199
- dump_common_audit_data security/lsm_audit.c:421 [inline]
-...
- security_file_open+0xec/0x258 security/security.c:2739
- do_dentry_open+0x2a8/0xfbc fs/open.c:973
- vfs_open+0x44/0x2dc fs/open.c:1101
- dentry_open+0x74/0xc0 fs/open.c:1124
-...
- security_file_release+0x84/0x148 security/security.c:2424
- __fput+0x2c4/0x74c fs/file_table.c:506
- ____fput+0x20/0x30 fs/file_table.c:541
- task_work_run+0x1cc/0x25c kernel/task_work.c:233
- exit_task_work include/linux/task_work.h:40 [inline]
- do_exit+0x58c/0x1a74 kernel/exit.c:986
+  [    3.687019] ODEBUG: free active (active state 0) object: 00000000d52f4277 object type: work_struct hint: latency_fsnotify_workfn+0x0/0x170
+  [    3.994370]  kfree+0x2e0/0x530
+  [    4.000631]  __remove_instance+0x6d4/0x960
+  [    4.007053]  instance_rmdir+0x94/0xd0
+  [    4.014144]  tracefs_syscall_rmdir+0xe4/0x1a0
+  ...
+  [    4.983120] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
+  [    5.055845] Workqueue: tr_max_lat_wq latency_fsnotify_workfn
+  [    5.065508] RIP: 0010:latency_fsnotify_workfn+0x66/0x170
 
-d_path() renders a path relative to current->fs->root.  After exit_fs()
-there is no such root, and no substitute root is meaningful: the
-record's pid/comm describe a task that can no longer name the file, and
-the file may have been opened by a different task entirely.  Falling
-back to another root would produce a well-formed but misleading path,
-so report the field as path=?
-
-Handle this in audit_log_lsm_data(), where the meaning of the field is
-known, for LSM_AUDIT_DATA_PATH (Smack file_open), LSM_AUDIT_DATA_FILE
-(SELinux file_open), LSM_AUDIT_DATA_IOCTL_OP and the AF_UNIX path in
-LSM_AUDIT_DATA_NET.
+Add trace_destroy_maxlat_file() to wait for tr->fsnotify_irqwork via
+irq_work_sync() and disable/wait for tr->fsnotify_work via
+disable_work_sync() before clearing tr->d_max_latency. Call it after
+stopping tracers and event triggers and before tracefs_remove(tr->dir)
+in __remove_instance() and in the trace_array_create_dir() error path.
+Also guard latency_fsnotify() against a NULL tr->d_max_latency in case
+trace_create_file() fails or an early trace_array has not created its
+tracefs files yet.
 
 Cc: stable@vger.kernel.org
-Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
-Reported-by: syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=975ace299d6ba2eb1cea
-Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-[ sashal: Inlined the current->fs checks at all four call sites instead of adding two helper functions. ]
+Fixes: 91edde2e6ae1 ("ftrace: Implement fs notification for tracing_max_latency")
+Link: https://patch.msgid.link/20261209043233.384-1-luob87709@gmail.com
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+[ sashal: Inlined cleanup in __remove_instance() because directory creation can only fail before the latency file is initialized. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/lsm_audit.c |   20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+ kernel/trace/trace.c |   13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
---- a/security/lsm_audit.c
-+++ b/security/lsm_audit.c
-@@ -196,7 +196,10 @@ void audit_log_lsm_data(struct audit_buf
- 	case LSM_AUDIT_DATA_PATH: {
- 		struct inode *inode;
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -1937,7 +1937,7 @@ late_initcall_sync(latency_fsnotify_init
  
--		audit_log_d_path(ab, " path=", &a->u.path);
-+		if (current->fs)
-+			audit_log_d_path(ab, " path=", &a->u.path);
-+		else
-+			audit_log_format(ab, " path=?");
- 
- 		inode = d_backing_inode(a->u.path.dentry);
- 		if (inode) {
-@@ -209,7 +212,10 @@ void audit_log_lsm_data(struct audit_buf
- 	case LSM_AUDIT_DATA_FILE: {
- 		struct inode *inode;
- 
--		audit_log_d_path(ab, " path=", &a->u.file->f_path);
-+		if (current->fs)
-+			audit_log_d_path(ab, " path=", &a->u.file->f_path);
-+		else
-+			audit_log_format(ab, " path=?");
- 
- 		inode = file_inode(a->u.file);
- 		if (inode) {
-@@ -222,7 +228,10 @@ void audit_log_lsm_data(struct audit_buf
- 	case LSM_AUDIT_DATA_IOCTL_OP: {
- 		struct inode *inode;
- 
--		audit_log_d_path(ab, " path=", &a->u.op->path);
-+		if (current->fs)
-+			audit_log_d_path(ab, " path=", &a->u.op->path);
-+		else
-+			audit_log_format(ab, " path=?");
- 
- 		inode = a->u.op->path.dentry->d_inode;
- 		if (inode) {
-@@ -321,7 +330,10 @@ void audit_log_lsm_data(struct audit_buf
- 				if (!addr)
- 					break;
- 				if (u->path.dentry) {
--					audit_log_d_path(ab, " path=", &u->path);
-+					if (current->fs)
-+						audit_log_d_path(ab, " path=", &u->path);
-+					else
-+						audit_log_format(ab, " path=?");
- 					break;
- 				}
- 				len = addr->len-sizeof(short);
+ void latency_fsnotify(struct trace_array *tr)
+ {
+-	if (!fsnotify_wq)
++	if (!fsnotify_wq || !tr->d_max_latency)
+ 		return;
+ 	/*
+ 	 * We cannot call queue_work(&tr->fsnotify_work) from here because it's
+@@ -10376,6 +10376,17 @@ static int __remove_instance(struct trac
+ 	event_trace_del_tracer(tr);
+ 	ftrace_clear_pids(tr);
+ 	ftrace_destroy_function_files(tr);
++
++#ifdef CONFIG_TRACER_MAX_TRACE
++#ifdef LATENCY_FS_NOTIFY
++	if (tr->d_max_latency) {
++		irq_work_sync(&tr->fsnotify_irqwork);
++		disable_work_sync(&tr->fsnotify_work);
++	}
++#endif
++	tr->d_max_latency = NULL;
++#endif
++
+ 	tracefs_remove(tr->dir);
+ 	free_percpu(tr->last_func_repeats);
+ 	free_trace_buffers(tr);
 
 
