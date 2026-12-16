@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438582;
-	b=4D9EF6HV6fLMNsKsi1gfJUk92fyTCbuks3ddkXz+6XfaH4UbjKGPo6cPBpZMv8U/UICH
-	 8djN4wXqvRrzMEEhYxh3ILeW4AHvicab+gzzHD+CMLr3QgoEYTidLfFTkUtM/sQo2I/9A
-	 9Rn0mFZgyU4m07mlAxShWJkOsoa692WndFx0w6KEgCACttIsGlbjdukv0km3r6Z+OnLHW
-	 gVdiwFBdaHCO/BkhTzOhgyLF0JeaujT6PfurSqFna/Gv12fQ2CsfhMGE61qZbHz4/3KJz
-	 Vg9vzN9xnhOUV7sbxSndAOo2x3a+JloVTWYgYJBkBI5sa25qYg3SglntDvIrvtB4E6A==
+	t=1797438585;
+	b=ZTvjFHE8J52MMsnhMLSWrIOHnA/XxJkcfZC+XckWVBFWQxq782k4ROPrPl9XEcAKiyTH
+	 bgqeqQRlwxq10fqDUO1uPjTXDwoI11f3dyD/W4iURn+vQ7Ux0P0bB+bRi51J7LE3yKRRd
+	 9u7rPNkn3T4sZhAVfBh5Ei0TePq600+Yq90qque1VZtI2L2hBUc13JL3u/ULu/WdtDxtQ
+	 eFYSzZFLs7dqhOrRGWEKUr9gJoS0NOB48Dd/uP9Ve89CzmfcGWZgoMMYxcY44bg5sytxa
+	 Oxfzr8m6bJCsm2qIk3+VIJR4W6QQZLJlmml22XtKyWVdo+4zAsOg6xDAObiKMqC3STA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438582;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438585;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=v2eH/MG+FOAL0iANPeQ9ijP/u5Ero3OzSpRAVG2Wc8s=;
-	b=UK9tC8QpfOvLgGTIvmzJL/QTEErQmwrVzL2BxEodvbCVJglVCRIrRg0pxVz+aVuRO48H
-	 90vFu1YwCdxbBttZPo7JYkMLQPCKJV7k446mzGLBBdKvV+l+MFQt3TLT1iBdYxxO3ZPzb
-	 RimLW+EJxksR7MT+w1JFge8muvuQNTPvzz7LBCwqwmnf/YOU+GOEl60nDllJ7NoYsn4BR
-	 ju3I9MAmilmMY7AaCTvctFyfHBZHi/AuPegaRUvObwXgUDVEPmVBVWevtngYXh2WXbO4j
-	 yZVjPWjdqWdOt90JrSux5SrMOKcgBdwiIkwQ8Lr9e1PI4q7nUsFIx29J77uOCm5M62w==
+	bh=V3aC6NgSQRnNP4Q4OjMhWJRiKD/EdkiA5uhM/hbfe94=;
+	b=E2N7d0XY0pp779XtuFSa42fnGKkIUvpx9jhglJSyl8yyGc+Nc/1Ng1aC3bprIZBBjeaV
+	 C5roKyV2oE2LbUC2y8ZS9KcMHSfir4fjp3R933JgUCTBdQ2HbPsBRpbjW1vJs+bCazN0E
+	 myYItRuKOwGtqjmLJ9iLdhIDJyrj+Qdau35oMjT0LvGUTuX0Q17np7UyHuF0wfc9UOyEU
+	 u7IBoy1SLgxnsKrGySbeFP9cec40P05U29uT0FYSJ4L7zlH+w+tTDDD1AD2iyPisA7e8t
+	 Z1QzjhXAeBmDmspQGzKrtaRcmgQM5bl2JAp0SyM+TFMGgNwDqAL8l8DaojsxabR19pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ox1Fatuh;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="WYgzUq/I";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A99F1606A32F;
-	Wed, 16 Dec 2026 16:29:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A39A606A32F;
+	Wed, 16 Dec 2026 16:29:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ox1Fatuh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0934F1F01566;
-	Wed, 16 Dec 2026 16:29:41 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WYgzUq/I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB99E1F01565;
+	Wed, 16 Dec 2026 16:29:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438582;
-	bh=v2eH/MG+FOAL0iANPeQ9ijP/u5Ero3OzSpRAVG2Wc8s=;
+	s=korg; t=1797438585;
+	bh=V3aC6NgSQRnNP4Q4OjMhWJRiKD/EdkiA5uhM/hbfe94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ox1FatuhFyLQm7kImC4ETPY8u3pKysEVcsTMGgkq7Lo/RsqQRkmuEPORmdasNRRAN
-	 THYtRg2b/YSYMPHTqqSIQmGRG7ZQH8ERKpizrJLOxOjhKaOdTkDbvg0nVQ5LYOZd6y
-	 BIev5TYXr70TLEAVW/qyo+PSirYZbCiY3C//GKEw=
+	b=WYgzUq/I7/V8YeHaIjRAzto0QqYMH29dgKnK23SwW00W6eHN3by8emf+aZbCbjT0u
+	 D1km8qndj6+Hdtue7OAmugdQl3HFd6ZPpq7Jree+uQI29mwbbuZnFzF1Y5ipm+d75n
+	 SyIBqjilMtYx2Guw2RY7gyVeU/2+I2I0Q1CBtHl8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guolingxing <guolingxing@tju.edu.cn>,
+	Jiaming Zhang <r772577952@gmail.com>,
 	Jan Kara <jack@suse.cz>,
 	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.18 356/986] ext4: record writeback error when discarding pages on failed delalloc
-Date: Wed, 16 Dec 2026 15:43:35 +0100
-Message-ID: <20261216145337.794126111@linuxfoundation.org>
+Subject: [PATCH 6.18 357/986] ext4: clear in-inode xattr space before adding the first xattr
+Date: Wed, 16 Dec 2026 15:43:36 +0100
+Message-ID: <20261216145337.814720854@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,78 +68,80 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: Jiaming Zhang <r772577952@gmail.com>
 
-commit 8eb922c5c4672aa872d1459d74ce5d6fa8846031 upstream.
+commit 356c926061758e4a578f3d42069eca65f13d1e80 upstream.
 
-When mpage_map_and_submit_extent() gives up on a failed block mapping,
-it sets give_up_on_write so that mpage_release_unused_pages() discards
-the remaining dirty folios. However, the error is not recorded in the
-mapping's writeback error state.
+An inode can hold extended attributes in the space that follows its extra
+fields, whose size is given by i_extra_isize.  When ext4 loads an inode,
+ext4_iget_extra_inode() validates that space only if it starts with the
+xattr magic, and only then sets EXT4_STATE_XATTR.  Without the magic, the
+space is treated as empty and is not checked.
 
-If this happens during background writeback, a later fsync() may
-report success even though the dirty data was discarded and never
-written. Returning the error from ext4_writepages() is not sufficient
-to notify a later fsync(). In addition, ext4_do_writepages() may clear
--ENOSPC when committing the journal and retrying, even after the
-affected dirty folios have been discarded.
+ext4_xattr_ibody_set() passes the space to ext4_xattr_set_entry() whether
+or not EXT4_STATE_XATTR is set.  ext4_xattr_set_entry() walks the entries
+there to find min_offs, the lowest value offset.  That offset decides
+whether the new value fits and where the value is copied:
 
-Call mapping_set_error() when deciding to give up on the write,
-before the dirty folios are invalidated, so that fsync() can report
-the writeback failure through the mapping's error state.
+	free = min_offs - ((void *)last - s->base) - sizeof(__u32);
+	...
+	void *val = s->base + min_offs - new_size;
 
-The give_up_on_write flag also persists across writeback loop
-iterations. After a fatal -ENOSPC failure sets it, ext4_do_writepages()
-may commit the journal and retry without clearing the flag. If a
-subsequent iteration encounters a transient error and leaves dirty
-folios pending, mpage_release_unused_pages() invalidates them instead
-of preserving them for retry. Initialize give_up_on_write inside the
-loop so that only a fatal failure in the current iteration causes
-the remaining dirty folios to be discarded.
+A crafted image can leave non-zero bytes in that space without the magic
+where ext4 looks for it, for example by shrinking i_extra_isize.  Those
+bytes are parsed as entries, and an entry that claims an in-inode value at
+offset 0 sets min_offs to 0.  Because free is a size_t, the subtraction
+then wraps around to a huge value, and the free space check passes although
+the value does not fit.  The value is copied new_size bytes before the
+start of the space, over the inode's own fields and, for a large value, the
+memory in front of the inode.
 
-Fixes: c4a0c46ec92c ("ext4: invalidate pages if delalloc block allocation fails.")
-Fixes: cb530541182b ("ext4: fix up error handling for mpage_map_and_submit_extent()")
+On a kernel without KASAN, the copy corrupts memory: it overwrites the
+inode's own fields and, for a large value, also the memory in front of the
+inode.  The bytes and their length are decided by the setxattr() caller.
+Nothing is freed and reused here, so the use-after-free in the report only
+reflects where the write happened to land.
+
+Triggering this issue requires mounting a crafted image, which needs
+CAP_SYS_ADMIN or automounting of removable media; after that, any
+setxattr() on the file reaches this path.  The issue was found by fuzzing
+and has not been seen in production; a reproducer is available in the
+linked report.
+
+When EXT4_STATE_XATTR is not set, zero the first 32 bits of the space in
+ext4_xattr_ibody_set() before calling ext4_xattr_set_entry().  These are
+the bits IS_LAST_ENTRY() reads, so the space is treated as empty and the
+walk stops before reading any stale entry.
+
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Closes: https://lore.kernel.org/lkml/CANypQFZzxTAH=4QRRDoqH6VAw1daAq88NDWiQKoM7QTOnP40sg@mail.gmail.com/
 Cc: stable@vger.kernel.org
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Assisted-by: Claude Code:claude-opus-5-5
+Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20261016110311.71391-1-guolingxing@tju.edu.cn
+Link: https://patch.msgid.link/20261021085635.3633692-1-r772577952@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/inode.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ fs/ext4/xattr.c |    8 ++++++++
+ 1 file changed, 8 insertions(+)
 
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -2526,6 +2526,12 @@ static int mpage_map_and_submit_extent(h
- 				ext4_print_free_blocks(inode);
- 		invalidate_dirty_pages:
- 			*give_up_on_write = true;
-+			/*
-+			 * Record the error so that a subsequent fsync()
-+			 * / errseq check can observe the data loss that
-+			 * discarding these dirty pages implies.
-+			 */
-+			mapping_set_error(inode->i_mapping, err);
- 			return err;
- 		}
- 		progress = 1;
-@@ -2801,7 +2807,6 @@ static int ext4_do_writepages(struct mpa
- 	int needed_blocks, rsv_blocks = 0, ret = 0;
- 	struct ext4_sb_info *sbi = EXT4_SB(mapping->host->i_sb);
- 	struct blk_plug plug;
--	bool give_up_on_write = false;
- 
- 	trace_ext4_writepages(inode, wbc);
- 
-@@ -2919,6 +2924,8 @@ retry:
- 		goto unplug;
- 
- 	while (!mpd->scanned_until_end && wbc->nr_to_write > 0) {
-+		bool give_up_on_write = false;
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -2286,6 +2286,14 @@ int ext4_xattr_ibody_set(handle_t *handl
+ 		if (IS_ERR(ea_inode))
+ 			return PTR_ERR(ea_inode);
+ 	}
 +
- 		/* For each extent of pages we use new io_end */
- 		mpd->io_submit.io_end = ext4_init_io_end(inode, GFP_KERNEL);
- 		if (!mpd->io_submit.io_end) {
++	/*
++	 * Make sure xattr space is properly initialized so that
++	 * IS_LAST_ENTRY() returns true for its first entry
++	 */
++	if (!ext4_test_inode_state(inode, EXT4_STATE_XATTR))
++		*(__u32 *)s->first = 0;
++
+ 	error = ext4_xattr_set_entry(i, s, handle, inode, ea_inode,
+ 				     false /* is_block */);
+ 	if (error) {
 
 
