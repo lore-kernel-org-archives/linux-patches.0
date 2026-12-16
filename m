@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441199;
-	b=RrjH2UTHSH7xda3zkoVD9x6uaxRrJGJkbgkTFE6YMth7YObDwFTNpv5nVMroO2Sf/sQQ
-	 o/UcPX6hNHoChTRFzLYIgMPn5c6KIs29y11h22/D+nhOa5+H7ZZY7zeYZKjFZ6rQ6pTuZ
-	 6Nd2J8DvpXMVSovh1QxF8/a7KHzxd2b7Z3r4Pf+lO4fofcSADlhp53duDoFsDXH3XFFOm
-	 Wj0gpR/bvREtK45z7gHB3/1pQDzBBt4pMaxQQlPgTymbMjz45wzFmt/oHPKaS5+ymeVc1
-	 Vkrr7y4qMWsU6mEkSYoJHkDooWs59jlafJZHq+YoyNSwT0veDbtR9VAfNBubSFoMbXA==
+	t=1797441202;
+	b=cbBbEfQWtJ+oVyaQNVOET+wQPaJgee17YPE6xrjXqyty+OuzlJHzoIQP2MyRm4T7rZQn
+	 EEqB/DY+LEVs5wOWCSc6lUMXcKyXwDz8yR2wFfZvRYsvbt71rVUXequ3jztOunxs4Wkr7
+	 kCIWF6twlqTG5Ql4/kVWGMS1iAr0tpuR75DPDGdacCnoFATASCU/jVpCwiUaLnvpjRWLT
+	 M0ofyhriAZ5hCQ+zCi7IpeH/vSB+HvhXSpBUQ7cO+8G2e5Z0tMMX5FEV7wylkT52u61qS
+	 tLOMDJTzA22HZX6PFhmsDlrMNqPyiXgbfc4vDcyGU4hsywyyfgTCnMn/dul2zSLxNVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441199;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441202;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Zs4bO3GtnLm7cxK7n1Qo+yJmgGR/OzLrxvwGU13wqFE=;
-	b=E8vUCz8hat1p0LF5rqAgeFa7D4Yd6ar1se/iFPYbD7Go9brItQDgNMeZPI5zewBDdeKL
-	 aXLvMRCkoZVvp/Vprc+WuBSIeWBlMnMccDEXfxLV4qrKqVHF5T6IJHwbY+VATnRJemhQ/
-	 xdIn5U+0VojfV2lyxu0/2Y5nXZrIndfG45046sPo7NXkBKZ4pjJcMUuiAQobvEb8/OkBP
-	 LsQsqRThEp/anjz++S/SFsZ9PP5TmiIOyoqXvC1Fcnd6mCw2bSx0VeSi3cuXMB8eudNqi
-	 uiLHtQQZIKT8Dz3d518teKvh3gJ0iQoLL6FLv7JwtrWsAxn9PRvCV9Z8Gup5vr6Y9Og==
+	bh=YuoR8pneaDAkCy/zvOVM2JgTVxDj52uPLbPLPJn87g8=;
+	b=rQ0rsSbLFt+zIp/Y2x3EAOZRSoUU80mwAfe5e1SgtmMwQwVT0lCpxcehttS9BWKWyBCw
+	 JMqgTSRyPIyD9t49sOY8q9nEEIZUbHNptEOJpnjgWyrvnXz4SbjAic4q4R1Ri6vAuUxoz
+	 qDdBupa9DTjpp/NXXbNiH/hNowsb4Eg3Ee1iL9lFh9i81C3db8d8MuxrMQpxZMiqBsaoO
+	 2z3skuEvQ08gVEEPlNiM294dvOvDASwhNJqiimamJEHrlSVRhwnCY/hntNA5r7eZ2H1sQ
+	 eK6hRf7yewa0PHZJGZU4p0MYumZfYQuOATUiz/7r8of2FS9Lm0Oq2WpuOO4063qS1fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u/8k0/IA";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkF9rYOT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D3C1606A324;
-	Wed, 16 Dec 2026 17:13:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CD4606A324;
+	Wed, 16 Dec 2026 17:13:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u/8k0/IA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0C711F00936;
-	Wed, 16 Dec 2026 17:13:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkF9rYOT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943FC1F00936;
+	Wed, 16 Dec 2026 17:13:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441199;
-	bh=Zs4bO3GtnLm7cxK7n1Qo+yJmgGR/OzLrxvwGU13wqFE=;
+	s=korg; t=1797441202;
+	bh=YuoR8pneaDAkCy/zvOVM2JgTVxDj52uPLbPLPJn87g8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=u/8k0/IAsiAt7JIDu0mIZDp8awdBLeUOu+z/lwFDtKCLqPZRHJRvkFG0RBCAWlEur
-	 zlgFloxKA2XR2PYaPTclj91ZYJFc8hAJJAH4dUaDZVzill8Ph+xVoaHDESAdCU4iqH
-	 bnxnXvS4JZEFfPoosaoDy12Afb9jILe3TIvya1O0=
+	b=tkF9rYOTa1b9fu+oGDvMxl/x8Ooil7Bp1A2UEa722CMH0QfWuRob7Pw6Trz6nT4ke
+	 53JuQ94Ab7nfahBFcD5/9F8eEqpCly+P9bh5ehhx5yctUr2STsdKBe+wIOHhgXZGZl
+	 LTxQsJPcJUreGAzxlyBpEIFFSlwybRSenPTlLIOM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	guolingxing <guolingxing@tju.edu.cn>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Theodore Tso <tytso@mit.edu>,
-	stable@kernel.org
-Subject: [PATCH 6.12 338/747] ext4: fix buffer_head leak in ext4_ind_map_blocks() error path
-Date: Wed, 16 Dec 2026 15:46:48 +0100
-Message-ID: <20261216145315.111623995@linuxfoundation.org>
+	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.12 339/747] ext4: fix readdir position truncation on 32-bit kernels
+Date: Wed, 16 Dec 2026 15:46:49 +0100
+Message-ID: <20261216145315.138926273@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,43 +68,69 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: guolingxing <guolingxing@tju.edu.cn>
+From: Zhan Xusheng <zhanxusheng1024@gmail.com>
 
-commit 79c818505d4a7bee51fb9a5c935e2fc9889c01c5 upstream.
+commit c966757ff80fe8407e2e3acdd720964769ddf937 upstream.
 
-When ext4_ind_map_blocks() is called with EXT4_GET_BLOCKS_CREATE on
-a non-extent mapped inode of a filesystem with the bigalloc feature
-enabled, it fails with -EFSCORRUPTED via 'goto out'.  However, at
-this point ext4_get_branch() has already acquired buffer_head
-references for the chain of indirect blocks, which are stored in
-the stack variable 'chain'.  Since 'goto out' skips the cleanup
-loop that releases these references, they are leaked permanently
-(each failed allocation can leak up to 3 buffer_heads, and repeated
-allocation attempts keep pinning the corresponding pages in memory).
+In ext4_readdir(), the directory cookie position is rebuilt with
 
-Jump to 'cleanup' instead, so that the chain of buffer_heads is
-properly released before the error is returned.
+	ctx->pos = (ctx->pos & ~(sb->s_blocksize - 1)) | offset;
 
-Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261009062846.327298-1-guolingxing@tju.edu.cn
+`ctx->pos` is loff_t (signed 64-bit), while `sb->s_blocksize` is
+unsigned long.  On 32-bit kernels unsigned long is 32-bit, so the mask
+
+	~(sb->s_blocksize - 1)
+
+is computed as a 32-bit unsigned value (e.g. 0xfffff000 for a 4 KiB
+block size).  In the AND expression with the 64-bit `ctx->pos`, that
+unsigned operand is zero-extended to 64 bits per the usual arithmetic
+conversions, yielding 0x00000000fffff000.  The high 32 bits of
+`ctx->pos` are silently cleared, even though directory size is
+allowed to exceed 4 GiB on 32-bit (s_maxbytes for ext4 is many TiB).
+
+When readdir() crosses the 4 GiB boundary on a 32-bit kernel the
+position is reset back into the first 4 GiB block, making the
+re-validation path re-enumerate already-returned dirents indefinitely.
+
+ext4_readdir() reaches this linear path for non-indexed directories, and
+as the fallback after ext4_dx_readdir() returns ERR_BAD_DX_DIR, so a
+directory large enough to cross 4 GiB can hit it.
+
+This is the same class of bug that commit 3dce5bb82c97 ("exfat: Fix
+bitwise operation having different size") fixed in exfat.  Cast the
+operand to loff_t so the mask is 64-bit before the AND:
+
+	ctx->pos = (ctx->pos & ~((loff_t)sb->s_blocksize - 1)) | offset;
+
+64-bit kernels are unaffected (unsigned long is 64-bit there, no
+truncation occurs).
+
+The truncation was confirmed with a freestanding 32-bit test program
+mirroring the kernel expression: input ctx->pos = 0x100000100 produces
+output 0x100 with the unfixed expression and 0x100000100 with the
+cast.
+
+Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260806022044.167962-2-zhanxusheng@xiaomi.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/indirect.c |    2 +-
+ fs/ext4/dir.c |    2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/fs/ext4/indirect.c
-+++ b/fs/ext4/indirect.c
-@@ -620,7 +620,7 @@ int ext4_ind_map_blocks(handle_t *handle
- 		EXT4_ERROR_INODE(inode, "Can't allocate blocks for "
- 				 "non-extent mapped inodes with bigalloc");
- 		err = -EFSCORRUPTED;
--		goto out;
-+		goto cleanup;
- 	}
- 
- 	/* Set up for the direct block allocation */
+--- a/fs/ext4/dir.c
++++ b/fs/ext4/dir.c
+@@ -255,7 +255,7 @@ static int ext4_readdir(struct file *fil
+ 							    sb->s_blocksize);
+ 			}
+ 			offset = i;
+-			ctx->pos = (ctx->pos & ~(sb->s_blocksize - 1))
++			ctx->pos = (ctx->pos & ~((loff_t)sb->s_blocksize - 1))
+ 				| offset;
+ 			info->cookie = inode_query_iversion(inode);
+ 		}
 
 
