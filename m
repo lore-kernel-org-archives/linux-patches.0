@@ -1,54 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444757;
-	b=XOJBqUNJ4dELWHqs2KSkmJV/y/Vo2l3xyiIWtUjSWAXnhhskGOD5JHXdyPJ7nVRSay14
-	 tQwlIagtlPpPprqtHO73/wVkb6j6wWKYvvR6hK+PEK7uziNDOkXIeNSc4FBuvhybWc0Db
-	 cltAVLFbjwQmCah8Renef65ztvb9YkLCKChea3AsWAHnibUcRWHeEFG2SBKlWYsDwOSoQ
-	 Rc8lIwgUfcmlmQf9tEOf2+4s1JKmZ5aC0KHWLDkmekY+of/4rVbbSuBqbAarRVs92V4nH
-	 lTTpWrxqiyS5vzvQGal8lLI3J9ZWcmHY9fg+zRbZ20il0/qfbc8MYeScONvUNvfJkpQ==
+	t=1797444759;
+	b=06BCfTF+iyQeE6HEMbQdO51D3FVHOnG/VjBN/9HP5pZozXXznHSLr72TDxsisETtCM7I
+	 L7jswrx6scAQQ7aUdmL1Yzr/FfUkAW6vO3pDAYU94/Ar3fJuCt2SGcNt9O0PfsjRXk36n
+	 Hms9j2zev6DyvSlLwDDFvEuoxXGrLUtyn8mwYoritpjftmjVp8PbClBvDxPRKn7tbSXNC
+	 RPzRUNTEe73ov6prLu7qmGMgpPba24WsWdf+PfxOyo3x+srD3B1GUdQEfFPS2GtRMz15Q
+	 49Tmup23SiuwOVUdcI/9KRNcoGmMLjkeKCXhBOYbcuVo8x0lyHrW7q4nXhhBhtGjVVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444757;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444759;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Eat3HrBOPRjiKL/2pxFXC2b6rfty8rl2q9nGu8eOQP0=;
-	b=WguBi9MR0vdnN56SHleYssRnGM1TpRUZ7KTfMVkeVwk0s2eYcKEcne/bbAt2cJbTsMHa
-	 p1uF2dXMIOsElsxuampe/PAieZIRPxy34nwYSXSMsbqMJI6ovsIfS7iGsJhS373kR69eg
-	 vVfGOBqtsMUQBLRlnAd28a04PdfXq8aUQRrRcdFc+oMO6AmAQcxJyg/4jvr8DQjJGTY6F
-	 gQUqR6+C5//4Gg1j9TOMbgrn6+wpvXt6qYl6P7VTMVl3YZO9jBrIkXB2A+sZeE3Ru/UwE
-	 jodwF4stV1t5EITXfguv1eTrlJfDtbbwvoQHncI7KOnmp+ptUQuPsMjTWk4YYKVBv8g==
+	bh=fs/rKQ2A/aRYGrC1SJltFdRNO6XkaAvSGK8ag9YzWcA=;
+	b=ugRyQ3rFmZdaeWInDVcGxR22rMvgW3O0YIedvQ84+Pf8Ccq9RQMTiwgfIJjxZXvpA7JV
+	 ApSTRh0RvieXsZeCYDJDoKe2lYbm4er7T1atc/oan0/AeIN2YM/3Vm6rkBPl8M536btVy
+	 WVcL5yIjuDQ35jWjGsldyfgE4MAQJoMdwdE12o8O5QmbUIeO36QM3YJbUNXZNHEEbgY6+
+	 zNDB2P5UMVmNtr8RH5mI3rR6iR2xrlZBOumf9NYQ0fLxuwQvdfitiBh9cT+uxmJndieVr
+	 64FArYBry+gn7lPVYJNg/pr/T1mL3OSv4BMZN/hBQW6STAn8Xeym9L40/vxpRsnRtlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qvXVZCm7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2pG1aRC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB8AC606A33D;
-	Wed, 16 Dec 2026 18:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7DBF606A327;
+	Wed, 16 Dec 2026 18:12:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qvXVZCm7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4978A1F00936;
-	Wed, 16 Dec 2026 18:12:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w2pG1aRC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4811F00936;
+	Wed, 16 Dec 2026 18:12:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444756;
-	bh=Eat3HrBOPRjiKL/2pxFXC2b6rfty8rl2q9nGu8eOQP0=;
+	s=korg; t=1797444759;
+	bh=fs/rKQ2A/aRYGrC1SJltFdRNO6XkaAvSGK8ag9YzWcA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qvXVZCm7rB5MLBKwUb5EbNjiDrO+uvsGjFtv7VsFH4CcLsIez9c//YITBU/YyeqKY
-	 ma+/njUfw9sjx6FsVIgfIpeCcKn7hTltzViUXHNdHP7xiHmjBDA7v5tcWsmZgDMAMV
-	 /FRpWSevlLoQGGCdDi6E3qsw8xAR2VnTERhx+InM=
+	b=w2pG1aRCoZSutFv+CakLEpRzzOTUOYWfOj4IE+d1WmKZf+/Fd1toodqe2XhrwenDs
+	 P0g+NU1iDliywZZca3w4h8dFWGAVDAD0iLopVDkkXn+1Mkx0aGc6iZV1aKiz/nhiVl
+	 vnF9sKGvkcHX2BMpmu75+eTSc5VjrwNd7HlFTKqg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kalpesh Solanki <skalpesh942@gmail.com>,
-	Oliver Hartkopp <socketcan@hartkopp.net>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
+	Omar Ramadan <omar@blockcast.net>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1 203/540] bonding: reject IEEE 802.15.4 and 6LoWPAN devices in bond_enslave
-Date: Wed, 16 Dec 2026 15:47:40 +0100
-Message-ID: <20261216145251.807247413@linuxfoundation.org>
+Subject: [PATCH 6.1 221/540] amt: require an exact IPv4-sized IFLA_AMT_{LOCAL,DISCOVERY}_IP
+Date: Wed, 16 Dec 2026 15:47:58 +0100
+Message-ID: <20261216145252.281630653@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -70,64 +68,58 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kalpesh Solanki <skalpesh942@gmail.com>
+From: Omar Ramadan <omar@blockcast.net>
 
-[ Upstream commit 297ae15901733df7562a6781613fb49f3d270401 ]
+[ Upstream commit 144183ab4b053460ccbe7ca462e1b0527a617cb7 ]
 
-When the first non-Ethernet slave is enslaved to a bond,
-bond_setup_by_slave() copies slave_dev->type to the bond device.
-However, the bonding driver does not set up subsystem-specific
-mid-layer contexts or private structures:
+The netlink policy for IFLA_AMT_LOCAL_IP and IFLA_AMT_DISCOVERY_IP is an
+untyped entry with .len set to the size of an IPv4 address, which netlink
+validation treats as a minimum length only.  Any longer payload passes,
+and nla_get_in_addr() then reads just its first four bytes: an iproute2
+that puts a 16-byte IPv6 literal in one of these IPv4 attributes turns
+"2001:db8::" into 32.1.13.184, and the device is created with an address
+the user never asked for.
 
-1. IEEE 802.15.4 routines (such as ieee802154_llsec_dump_table(),
-   nl-phy.c, and socket callbacks) identify WPAN devices by dev->type
-   alone and unconditionally dereference dev->ieee802154_ptr and
-   dev->ml_priv (ieee802154_mlme_ops). Because bonding never allocates
-   these, this results in a NULL pointer dereference.
+Use NLA_POLICY_EXACT_LEN(sizeof(__be32)) for both, so every payload that
+is not exactly four bytes long is refused with a standard extack instead
+of being truncated.  The range check this expands to fails the attribute
+even under the liberal parsing rtnetlink applies to IFLA_INFO_DATA.
+amt_get_size() and amt_fill_info() already emit exactly four bytes for
+these attributes.  IFLA_AMT_REMOTE_IP is only ever reported, never read
+from a request, so it is left unchanged.
 
-2. The 6LoWPAN netdevice notifier (lowpan_event()) identifies devices
-   by dev->type == ARPHRD_6LOWPAN and treats netdev_priv(dev) as
-   struct lowpan_dev. On a bond master, netdev_priv() is struct bonding,
-   so writes to lowpan_dev(dev)->ctx.table flags on events like
-   NETDEV_DOWN corrupt the bonding driver's private state.
+Triggered while writing a selftest for the AMT IPv6 outer transport:
+an iproute2 without the IPv6 attributes put all 16 bytes of
+"discovery 2001:db8:a::2" into IFLA_AMT_DISCOVERY_IP. On a stock
+kernel the command exited 0 with no error or warning, and the device
+came up as an IPv4 gateway with discovery address 32.1.13.184, the
+first four bytes. There is no oops or trace; the symptom is the
+silently wrong address, which fooled the selftest's capability probe.
 
-The team driver closed an identical gap in commit 9043be310c6a ("team:
-reject CAN, IEEE 802.15.4 and 6LoWPAN devices in team_port_add"). Bonding
-previously only blocked CAN devices in commit 8ba68464e478 ("bonding:
-refuse to enslave CAN devices").
-
-Reject ARPHRD_IEEE802154, ARPHRD_IEEE802154_MONITOR, and ARPHRD_6LOWPAN
-devices in bond_enslave().
-
-Fixes: 872254dd6b1f ("net/bonding: Enable bonding to enslave non ARPHRD_ETHER")
-Signed-off-by: Kalpesh Solanki <skalpesh942@gmail.com>
-Reviewed-by: Oliver Hartkopp <socketcan@hartkopp.net>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261112130833.233208-1-skalpesh942@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fixes: b9022b53adad ("amt: add control plane of amt interface")
+Signed-off-by: Omar Ramadan <omar@blockcast.net>
+Link: https://patch.msgid.link/20261110210538.217936-5-omar@blockcast.net
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/bonding/bond_main.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/net/amt.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index 375441075a129..3aaf1a9cdcfda 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -1900,9 +1900,12 @@ int bond_enslave(struct net_device *bond_dev, struct net_device *slave_dev,
- 	int link_reporting;
- 	int res = 0, i;
- 
--	if (slave_dev->type == ARPHRD_CAN) {
-+	if (slave_dev->type == ARPHRD_CAN ||
-+	    slave_dev->type == ARPHRD_IEEE802154 ||
-+	    slave_dev->type == ARPHRD_IEEE802154_MONITOR ||
-+	    slave_dev->type == ARPHRD_6LOWPAN) {
- 		BOND_NL_ERR(bond_dev, extack,
--			    "CAN devices cannot be enslaved");
-+			    "CAN, IEEE 802.15.4 and 6LoWPAN devices cannot be enslaved");
- 		return -EPERM;
- 	}
+diff --git a/drivers/net/amt.c b/drivers/net/amt.c
+index 6d115a20a1a0c..81a30a719c261 100644
+--- a/drivers/net/amt.c
++++ b/drivers/net/amt.c
+@@ -3145,9 +3145,9 @@ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
+ 	[IFLA_AMT_RELAY_PORT]	= { .type = NLA_U16 },
+ 	[IFLA_AMT_GATEWAY_PORT]	= { .type = NLA_U16 },
+ 	[IFLA_AMT_LINK]		= { .type = NLA_U32 },
+-	[IFLA_AMT_LOCAL_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
++	[IFLA_AMT_LOCAL_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
+ 	[IFLA_AMT_REMOTE_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
+-	[IFLA_AMT_DISCOVERY_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
++	[IFLA_AMT_DISCOVERY_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
+ 	[IFLA_AMT_MAX_TUNNELS]	= { .type = NLA_U32 },
+ };
  
 -- 
 2.53.0
