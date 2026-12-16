@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434631;
-	b=ScP9yotgUqH8YusFMIygtt3EJOvlTf7fwjIBf7oEXJKG2voqQXWRQgcjuzGKBu012V/m
-	 zMRiGH3rNE7zqHleqM1Gxx6fmwmcZyrV70w3Ty9Fh86jjIZ62WK+v6rsn8mtqmmtAviL4
-	 mTlXHZFk5BUipKIcUvaoWqPYvaI6z5l6VB39nr2Ne68bZQ7UJBw/Rs4yA8mRaylHZUAEX
-	 qFw7NsON8lIpIgoJCsOAlpUv7WUpRvU1KsImG+28wSNTSlIOC9xtG09JOR7jEOjrbrpmZ
-	 Q50inJ6yFu+Me4LXnDyTbHk+hYZe0X0ZPVnLVW3ecEPEUwZuCYKs5QdzPIRd1RrP28A==
+	t=1797434633;
+	b=sL/x6OxvqCm5oZJliJy4SHgd+AI3y3JfIpBhO+jO437EeNStXVIoDuAfyLKyAHybWKDg
+	 Rl0pfgMhovM3Ri/2Uybgodm4lAKDYLjtUjIHkRhAINzjdDSI21GLWC6vKJtBHvXdMec3G
+	 TYw82RfIu0CuJ7Wq2NzwVHHqzBL1hdMrRN/OW8/MDFglWdT+SEFbtJ5i7EBnyEgyhGHo+
+	 uMSj4kXkX3JpISY5wEymOf7fLYpVnp9AaiWI45zUoOKPaolI39gBjfWa99IDD2UrBUIpi
+	 4njoVZsInW6Lv6iKU8naL3bsLGMKlenM67a1j0gM69wCzufh1C8emhGB7lVglXsu6fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434633;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=q3jr1pxHl7HMGhpsrHwA4RXyE59T9shFSVWLnVGRS4Y=;
-	b=WHgnhWZFaN0fMjnhiR4GJ2fzXMSRhshjhy2LIh2OZXCmpVS/bvk32hQxWAR+om+7PR03
-	 A8ISbnMDTyCMB9bCDmW3e0h2sK6Lzpk7VfZ0eN72txS7s92T/w54K0MTaF2gt5VJAPPjc
-	 hIEa6XHLwZiUpfhEFmIV9faPl98cVkVxSna3MQsbIQFK+3y7EqkIBQ8dILKZmVi9dXFvQ
-	 Li9dMruR39vLZpt64fb1pAG1xZbQphDqN3y/BqXrh9VbDmfah0tCVdTeJ+QVOV8/CNDqd
-	 8Zd5ZlV13GTNbyvMoQ9QR75skcdY/v8X7lh7GFPYy55pFpWYjuMMbtxeC5uvjAOFo6Q==
+	bh=lQmognDnZTxWvBd+AaTI4o2bIhRrPu2rD0A8/kFiwKw=;
+	b=045+SpGni5VMn1cU9BB254sdnUyuauIpKj0trT6aGWmbZo8G2SiQxNrHSVDobdh1tjft
+	 UcPTZIk4ibbv4SZO4+oN0C0t3eSA2T9NLIdcZbWeLFGg/pgc19ibvRsiwS/z7K3HbhaQq
+	 tAq2Jh5AGI2ScPxRUq9p4RDlmeP/cuitS4uVWc1Y5nAMP2a3m8+Mkn/MgGNt8PC0/7PRO
+	 ojaSBBIaTHOEFdVs8+d1lCWuWqzBbvS5kOOOzDkXes/ElWsL9oiOFijRbxAdX3NKPoCfE
+	 xiZfW1aFrHOGgns5qt3mu1V1mcwdrmV8AVxco1np0mVwl1H91I4bKfRECYjw+iRZEqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhaLBZqm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yFa75pRy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F0F606A31D;
-	Wed, 16 Dec 2026 15:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EFD606A329;
+	Wed, 16 Dec 2026 15:23:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bhaLBZqm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6ABD61F00936;
-	Wed, 16 Dec 2026 15:23:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yFa75pRy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3931A1F00936;
+	Wed, 16 Dec 2026 15:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434631;
-	bh=q3jr1pxHl7HMGhpsrHwA4RXyE59T9shFSVWLnVGRS4Y=;
+	s=korg; t=1797434633;
+	bh=lQmognDnZTxWvBd+AaTI4o2bIhRrPu2rD0A8/kFiwKw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bhaLBZqmIOJzX2UK+xtYu8mQBX19W6vBSF7UYM5N3/JAumzLdXurIAqvr6WsYjoBu
-	 sCDl4z0cSc+w3wfgjSsrT//lCzYfbu71Sgx/CTyTH7GVPJVScwSAobGC/5p1IWPZRo
-	 XBnP2nX4F6UaOg90cfkN+3WZnipQtUxRVMpCWVJc=
+	b=yFa75pRyrBSmXT82HilAmpEjmuRwfXvMV6U99ML/Pp5bsdTCocn7peuH1xbFZSIxY
+	 6CExExg95v+jkIfqbZIUrWA2Xl5eZqP4IrHcbDo672Z9f9yN1dqbYKS6ZGrAGUj1re
+	 c2YAAsZmMGufKZA3utIlVlnZ9YSh3FfX0aAQCYsc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	SJ Park <sj@kernel.org>,
+	Igor Velkov <iav@iav.lv>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0375/1124] mm/internal: define mmdrop_async() out of CONFIG_MMU guard
-Date: Wed, 16 Dec 2026 15:41:56 +0100
-Message-ID: <20261216145351.804169589@linuxfoundation.org>
+Subject: [PATCH 7.3 0366/1124] gpio: shared-proxy: propagate -ENOTSUPP from .set_config()
+Date: Wed, 16 Dec 2026 15:41:47 +0100
+Message-ID: <20261216145351.586229729@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,44 +68,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: SJ Park <sj@kernel.org>
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Commit 05ba2b7861c2 ("mm/vma: drop mm asynchronously in
-vma_start_read()") on linux-stable-rc.git fails build when CONFIG_MMU is
-unset, like below:
+[ Upstream commit 31678e68f82636a27fbad58ae40054557da4fd7e ]
 
-    kernel/fork.o: In function `__put_task_struct':
-    fork.c:(.text+0x7e2): undefined reference to `mmdrop_async'
+The gpio-shared-proxy driver does not propagate -ENOTSUPP returned from
+the set_config() callback by real GPIO drivers controlling the shared
+GPIOs. This can lead to a situation where for an open-drain, shared GPIO,
+we take the emulation path on request - ending up setting the direction
+to input for the initial user - and then fail to allow simulated output
+direction for the second user if the driver in question does not
+support using "real" open-drain.
 
-Fix by putting the definition out of the CONFIG_MMU ifdef scope.
+Propagate all errors from the underlying .set_config() call in
+gpio_shared_proxy_set_config().
 
-Signed-off-by: SJ Park <sj@kernel.org>
-[ sashal: 7.3 copy of 6.18.y commit 3fd0dc01a948; the 7.3 commit that needs it is 65d98e2c316a ]
+Reported-by: Igor Velkov <iav@iav.lv>
+Closes: https://lore.kernel.org/all/20261115-hc4-gpio-shared-od-1@iav.lv/
+Fixes: e992d54c6f97 ("gpio: shared-proxy: implement the shared GPIO proxy driver")
+Tested-by: Igor Velkov <iav@iav.lv>
+Link: https://patch.msgid.link/20261118-gpio-shared-proxy-enotsupp-v1-1-39d3fe4d3aa7@oss.qualcomm.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/mmap_lock.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/gpio/gpio-shared-proxy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-index 3b15897661eb7..cdb46e0f51840 100644
---- a/mm/mmap_lock.c
-+++ b/mm/mmap_lock.c
-@@ -526,6 +526,7 @@ void __mm_reset_vma_seqcounts(struct mm_struct *mm)
- EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
- #endif /* CONFIG_PER_VMA_LOCK */
- 
-+#endif /* CONFIG_MMU */
- static void mmdrop_async_fn(struct work_struct *work)
- {
- 	struct mm_struct *mm;
-@@ -541,6 +542,7 @@ void mmdrop_async(struct mm_struct *mm)
- 		schedule_work(&mm->async_put_work);
+diff --git a/drivers/gpio/gpio-shared-proxy.c b/drivers/gpio/gpio-shared-proxy.c
+index b2f2301e9e64c..ae5a6ea550927 100644
+--- a/drivers/gpio/gpio-shared-proxy.c
++++ b/drivers/gpio/gpio-shared-proxy.c
+@@ -186,7 +186,7 @@ static int gpio_shared_proxy_set_config(struct gpio_chip *gc,
  	}
- }
-+#ifdef CONFIG_MMU
  
- #ifdef CONFIG_LOCK_MM_AND_FIND_VMA
- #include <linux/extable.h>
+ 	ret = gpiod_set_config(desc, cfg);
+-	if (ret && ret != -ENOTSUPP)
++	if (ret)
+ 		return ret;
+ 
+ 	shared_desc->cfg = cfg;
 -- 
 2.53.0
 
