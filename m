@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435315;
-	b=X3mQcoAZ8BmCHEu5vG/5I5wfIXqtxwc3Hj1H+r4IYPyim/llZo4u3ys8OvXx40lUUnbe
-	 C+c3/lXRDu9XCqhzqkIeC6qYnMfjK+JzuVcQyJOU7YLSawbfIdnq0tYbG40enVicJU9IU
-	 WZpo8VET279Uw5LcNWBnmYIJs9QpxYq7T0OkVpcnagNiDnyxKt0DBoX7voLmIdT7uxPkG
-	 qr0M9mmZaCVGZ82WTZ11yXRTSq2bIJwG2iMf/VSJS+s6A4bXtswZTAg+lHlT91lAZGElv
-	 TLb2X21WYjZL3D69PeohoG56KUSdlxV9KcjFYGhvJc+rPLaNQKFHIeYll7NluPG7XrA==
+	t=1797435318;
+	b=rXt2X1n4HZQ8GZ8lAE6XAyRngentxvZLB63YX1Hc6dcjDB7NuZtYlcH49vPI3c2JsOMU
+	 MSNoRGdZ/kGN8pFi4T8th+2/V6v2a6uMfZq9HmoHkX7AopgkY3ugZ+5tHNWUZDXAYi0a6
+	 sGWDzPEw4Gd9SLU5uDPOqYPbM0XBk35KMcbftR2HACkCmFMdAfm/JjMdUQ9cDUMdG1/BN
+	 PtnEHcNS+r6zXxYnR8ZieEVs92YlnEuBouJqH7XXyxgnqThplReslJR/KByL91MBRaHGc
+	 Z9Ej4RRbkZXyP94nFRmeU8MxBa5WFA8d48YyycBHMF1IKhhxbhXXpWQEhNjunnbsHIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435318;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PBtXfqysPNB/jvX+i6Jryp+6wheWEsi2NlgnYKa7Ngs=;
-	b=MqNy3q3W6Ls8QrJNSHtSyBc1XXmQgp3eKj1Xr880ipsXrwUgvcHCs07pmmYKnsfqKCj0
-	 U4CnWdc0zHdxSMtxYCAxxnXH/ooPUko5Qgr/JA8XuY+JIxP/Q1IZBElI5bk8F4YRqWM1N
-	 w5NOM0+9gvu8TvrVpARFZEz8BlVQPR+Cn9K/h0rwRr0sjg19bnPDlcX3P/eKezv9a6v4G
-	 +vK5wqg5lTCn2y0Rw7HtzeCRC4s7W8KAllrF87J4fIaJJNmoB7wlEYhToDuIUOQXK738j
-	 grzDLHydoaCA4qtFyTzBVoEbt/Uv8BDSg2Qi21d28uQoxnc8BzvQvAtXAa0zSgn7dKg==
+	bh=kk7wxaXODIEXp1twn++2n97IGK+S0zrv85hVdKq0IoU=;
+	b=S/KWCeHn9V/SWwl6CTDdIxY3bDDaDLNieP099ReJV7JitT/r0aSOy9Y0lIK+1mRg/8c8
+	 HcwV5Rby0b7w0fMFLfn5nGgDzSL28e5UtpnfCNedmjpoXGab4JFDlcyI3LuOLahQhU0ll
+	 HO8ZpaNyKOTseL4xzQBw0oe8yktZbU7dIQJUcC2KLX6qOBkETrpQWNkS+W+Aac52cnmgQ
+	 2gn9xFe24lBHDaSpgVIF4+Q4tL2FLtwnfT+TW7e8GokOBlqcZvnVRTwr7sqXiHLNzKBu/
+	 vPtcmon9qE+EPEveXjZ1cHaFr6uri/2ANG+/Pt3EhJO+dDHRPeDKKbbDN3om1AYkX5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqujwzrt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="LGCpUc//";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7CF606A32E;
-	Wed, 16 Dec 2026 15:35:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AAF606A31D;
+	Wed, 16 Dec 2026 15:35:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqujwzrt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B7A1F01569;
-	Wed, 16 Dec 2026 15:35:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LGCpUc//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F891F01562;
+	Wed, 16 Dec 2026 15:35:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435315;
-	bh=PBtXfqysPNB/jvX+i6Jryp+6wheWEsi2NlgnYKa7Ngs=;
+	s=korg; t=1797435318;
+	bh=kk7wxaXODIEXp1twn++2n97IGK+S0zrv85hVdKq0IoU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gqujwzrtFeCNOVVhj8SZaMB7LXOeT9v9eKhq+wS0QOhEEm4Vb6GJR6M15cKhZhppt
-	 w2G7kGdpu6T6Ve0hjkMAOUIOH75OukBGsL8t1uxJ0yt/IS6uSDdjasy/IQl91tQYhk
-	 sCyh82Wy1HtyaD3rxZhTlnEExH8gKiLoZig1m4IQ=
+	b=LGCpUc//bZ3YecIUxJAAbGqQkqaq2j1nUuyKGlSdovO1gH5uDoQrXsNuHBRsVn3iC
+	 LMs2Svq1pa34Tdc6bYF9lY2RlbQmExYIx6L1ahCNO2d48IbxznOTi+DFPqDyuXqIoQ
+	 cXIde6aOfyIe6lpzgfNPNUAGVWDkK6Pa91yibP+0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
 	Dan Wheeler <daniel.wheeler@amd.com>,
 	Wayne Lin <Wayne.Lin@amd.com>,
-	Aric Cyr <aric.cyr@amd.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	Michael Strauss <michael.strauss@amd.com>,
-	James Lin <pinglei.lin@amd.com>
-Subject: [PATCH 7.3 0618/1124] drm/amd/display: Clear OTG_AUTO_FORCE_VSYNC_MODE on OTG disable
-Date: Wed, 16 Dec 2026 15:45:59 +0100
-Message-ID: <20261216145358.106456434@linuxfoundation.org>
+	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
+	Harry Wentland <harry.wentland@amd.com>,
+	James Lin <pinglei.lin@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: [PATCH 7.3 0619/1124] drm/amd/display: Fix DCE crossbar for RGBA8888 surface format
+Date: Wed, 16 Dec 2026 15:46:00 +0100
+Message-ID: <20261216145358.131966794@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,79 +71,126 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael Strauss <michael.strauss@amd.com>
+From: Harry Wentland <harry.wentland@amd.com>
 
-commit e821744927c984a9dba75c1d78e959ff8374295c upstream.
+commit 3024a6cb596a5ee5303d8516af8a13260b4a412a upstream.
 
-[WHY]
-A frame-lock reset trigger sets OTG_AUTO_FORCE_VSYNC_MODE. If the bit is
-not cleared when the OTG is released, the OTG keeps forcing vsync on
-every trigger event.
+[why]
+DCE unpacks all 32bpp graphics formats as ARGB and has no native
+alpha-in-LSB encoding. Channel reordering is done only through the
+GRPH_SWAP_CNTL crossbar, which programmed just the red and blue
+selects. RGBA8888 was therefore scanned out with alpha in the MSB.
 
-When a display stream later reuses that OTG with DRR enabled, each DRR
-manual trigger forces an early vsync and cuts the frame short. The
-display then runs above its programmed refresh rate and underflows,
-leaving the external monitor with no signal.
+[how]
+- Program all four GRPH_SWAP_CNTL crossbar selects (red, green, blue,
+  alpha) in program_grph_pixel_format().
+- Keep the existing R/B swap for ABGR formats.
+- Add RGBA8888 with the mapping R<-A, G<-R, B<-G, A<-B.
+- Add the GRPH_GREEN_CROSSBAR and GRPH_ALPHA_CROSSBAR fields to the
+  DCP register mask and field lists.
 
-[HOW]
-Clear OTG_AUTO_FORCE_VSYNC_MODE in the DCN31/314/35 disable_crtc so a
-released OTG is left clean.
-
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5339
 Tested-by: Dan Wheeler <daniel.wheeler@amd.com>
 Reviewed-by: Wayne Lin <Wayne.Lin@amd.com>
-Cc: Aric Cyr <aric.cyr@amd.com>
-Cc: Mario Limonciello <mario.limonciello@amd.com>
-Cc: Alex Deucher <alexander.deucher@amd.com>
-Signed-off-by: Michael Strauss <michael.strauss@amd.com>
+Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
+Signed-off-by: Harry Wentland <harry.wentland@amd.com>
 Signed-off-by: James Lin <pinglei.lin@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 87bd02dc5b98e57fa305081680382c8c3a8ecaf7)
+(cherry picked from commit e7ea5fde5017045794a3c91ccc7514605adb2a4a)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c   |    4 ++++
- drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c |    4 ++++
- drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c   |    4 ++++
- 3 files changed, 12 insertions(+)
+ drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c |   41 ++++++++++++++-------
+ drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.h |    6 +++
+ 2 files changed, 34 insertions(+), 13 deletions(-)
 
---- a/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
-+++ b/drivers/gpu/drm/amd/display/dc/optc/dcn31/dcn31_optc.c
-@@ -143,6 +143,10 @@ static bool optc31_disable_crtc(struct t
- 			1, 100000);
- 	optc1_clear_optc_underflow(optc);
+--- a/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
++++ b/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.c
+@@ -558,25 +558,40 @@ static void program_grph_pixel_format(
+ 	struct dce_mem_input *dce_mi,
+ 	enum surface_pixel_format format)
+ {
+-	uint32_t red_xbar = 0, blue_xbar = 0; /* no swap */
++	/* Crossbar per output channel: 0 R, 1 G, 2 B, 3 A source (see
++	 * DCP_GRPH_*_CROSSBAR in the enum headers). DCE unpacks all 32bpp
++	 * as ARGB, so alpha-in-LSB layouts are reordered via the crossbar.
++	 */
++	uint32_t red_xbar = 0, green_xbar = 0, blue_xbar = 0, alpha_xbar = 0;
+ 	uint32_t grph_depth = 0, grph_format = 0;
+ 	uint32_t sign = 0, floating = 0;
  
-+	/* a stale frame-lock force-vsync would cut every DRR-triggered frame short on reuse */
-+	REG_UPDATE(OTG_VERT_SYNC_CONTROL,
-+			OTG_AUTO_FORCE_VSYNC_MODE, 0);
-+
- 	return true;
- }
- /*
---- a/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
-+++ b/drivers/gpu/drm/amd/display/dc/optc/dcn314/dcn314_optc.c
-@@ -142,6 +142,10 @@ static bool optc314_disable_crtc(struct
- 			OTG_BUSY, 0,
- 			1, 100000);
+-	if (format == SURFACE_PIXEL_FORMAT_GRPH_ABGR8888 ||
+-			/*todo: doesn't look like we handle BGRA here,
+-			 *  should problem swap endian*/
+-		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010 ||
+-		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010_XR_BIAS ||
+-		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616 ||
+-		format == SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F) {
+-		/* ABGR formats */
+-		red_xbar = 2;
+-		blue_xbar = 2;
++	switch (format) {
++	case SURFACE_PIXEL_FORMAT_GRPH_ABGR8888:
++	case SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010:
++	case SURFACE_PIXEL_FORMAT_GRPH_ABGR2101010_XR_BIAS:
++	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616:
++	case SURFACE_PIXEL_FORMAT_GRPH_ABGR16161616F:
++		/* ABGR: swap R and B */
++		red_xbar = 2;  /* R from B */
++		blue_xbar = 2; /* B from R */
++		break;
++	case SURFACE_PIXEL_FORMAT_GRPH_RGBA8888:
++		/* rotate ARGB -> RGBA */
++		red_xbar = 3;   /* R from A */
++		green_xbar = 3; /* G from R */
++		blue_xbar = 3;  /* B from G */
++		alpha_xbar = 3; /* A from B */
++		break;
++	default:
++		break;
+ 	}
  
-+	/* a stale frame-lock force-vsync would cut every DRR-triggered frame short on reuse */
-+	REG_UPDATE(OTG_VERT_SYNC_CONTROL,
-+			OTG_AUTO_FORCE_VSYNC_MODE, 0);
-+
- 	return true;
- }
+-	REG_SET_2(GRPH_SWAP_CNTL, 0,
++	REG_SET_4(GRPH_SWAP_CNTL, 0,
+ 			GRPH_RED_CROSSBAR, red_xbar,
+-			GRPH_BLUE_CROSSBAR, blue_xbar);
++			GRPH_GREEN_CROSSBAR, green_xbar,
++			GRPH_BLUE_CROSSBAR, blue_xbar,
++			GRPH_ALPHA_CROSSBAR, alpha_xbar);
  
---- a/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
-+++ b/drivers/gpu/drm/amd/display/dc/optc/dcn35/dcn35_optc.c
-@@ -162,6 +162,10 @@ static bool optc35_disable_crtc(struct t
- 
- 	optc1_clear_optc_underflow(optc);
- 
-+	/* a stale frame-lock force-vsync would cut every DRR-triggered frame short on reuse */
-+	REG_UPDATE(OTG_VERT_SYNC_CONTROL,
-+			OTG_AUTO_FORCE_VSYNC_MODE, 0);
-+
- 	return true;
- }
- 
+ 	switch (format) {
+ 	case SURFACE_PIXEL_FORMAT_GRPH_PALETA_256_COLORS:
+--- a/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.h
++++ b/drivers/gpu/drm/amd/display/dc/dce/dce_mem_input.h
+@@ -189,7 +189,9 @@ struct dce_mem_input_registers {
+ 	SFB(blk, GRPH_PITCH, GRPH_PITCH, mask_sh),\
+ 	SFB(blk, HW_ROTATION, GRPH_ROTATION_ANGLE, mask_sh),\
+ 	SFB(blk, GRPH_SWAP_CNTL, GRPH_RED_CROSSBAR, mask_sh),\
++	SFB(blk, GRPH_SWAP_CNTL, GRPH_GREEN_CROSSBAR, mask_sh),\
+ 	SFB(blk, GRPH_SWAP_CNTL, GRPH_BLUE_CROSSBAR, mask_sh),\
++	SFB(blk, GRPH_SWAP_CNTL, GRPH_ALPHA_CROSSBAR, mask_sh),\
+ 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_SELECT, mask_sh),\
+ 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_R_SIGN, mask_sh),\
+ 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_G_SIGN, mask_sh),\
+@@ -213,7 +215,9 @@ struct dce_mem_input_registers {
+ 	SFB(blk, GRPH_Y_END, GRPH_Y_END, mask_sh),\
+ 	SFB(blk, GRPH_PITCH, GRPH_PITCH, mask_sh),\
+ 	SFB(blk, GRPH_SWAP_CNTL, GRPH_RED_CROSSBAR, mask_sh),\
++	SFB(blk, GRPH_SWAP_CNTL, GRPH_GREEN_CROSSBAR, mask_sh),\
+ 	SFB(blk, GRPH_SWAP_CNTL, GRPH_BLUE_CROSSBAR, mask_sh),\
++	SFB(blk, GRPH_SWAP_CNTL, GRPH_ALPHA_CROSSBAR, mask_sh),\
+ 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_SELECT, mask_sh),\
+ 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_R_SIGN, mask_sh),\
+ 	SFB(blk, PRESCALE_GRPH_CONTROL, GRPH_PRESCALE_G_SIGN, mask_sh),\
+@@ -344,7 +348,9 @@ struct dce_mem_input_registers {
+ 	type GRPH_PITCH; \
+ 	type GRPH_ROTATION_ANGLE; \
+ 	type GRPH_RED_CROSSBAR; \
++	type GRPH_GREEN_CROSSBAR; \
+ 	type GRPH_BLUE_CROSSBAR; \
++	type GRPH_ALPHA_CROSSBAR; \
+ 	type GRPH_PRESCALE_SELECT; \
+ 	type GRPH_PRESCALE_R_SIGN; \
+ 	type GRPH_PRESCALE_G_SIGN; \
 
 
