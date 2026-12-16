@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433670;
-	b=JemxhRxjIBkgOHNJ9UJ8lsO2Yvvm7l2aZxxLYCJ/gf+LLzcTNyyj6oKELPLoeyCYmaIq
-	 +zkRMKQG3HJmO/R8DTMI9mDshyhXERcs/8QR40LtT2MsgnnrKE68fZO1qUPO8PMtTphei
-	 cJKGNJw4v9BmVo0XFQ9jUTfQFtrYdpycGhYNijS4pKBLhOWHmXNW207kIgTnihVHkQfRH
-	 lKmU8qlevdrqsQ2jvium4n4TFzEt/wJk5dlZ/3JTt/gmhDr7iqcW/AdYM2molW6bs5leY
-	 YEIcSfEYqX7To3HVYrZd8/FmybSjgPeRVDxbEswVRf15xz16AXlxmxP0OWyW01bggXA==
+	t=1797433673;
+	b=mnDOpnb/YuTCHPsC5NrKR3XuNwhn7GIdbmJ9nyoCng89/JE8M4Qd8iLvhT/po3e1kMXC
+	 r0gNmXX435wTmx0pj+cVg4jbdtHsOBrX08234jXsKGH9J2Iu70DVEC3jDn2FxQ18FbsTM
+	 yiSliqmtqAhr75p90C3meZhts2287SuNzezDs4RizPooQDVuuwKyIH/QGbDdrRw3bCuDy
+	 +iklDQp/JhBtOa9Ko06FNN3/5XYaMrNbtF6btQsofDpeCBcME4Hejq6k6ivuj3OCNP1zv
+	 aXfwfGb1OLARLV7UpS9vrYIRWMuQAlWUljNgHQIBU4pGkEBuWW8RI+1jlqzospPeCvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433670;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433673;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ICI2tyP3/eeniwcxMf5IIJ+U9tjjJvdcg4E01vdnpmE=;
-	b=PSkfQw8b5CqDUwDQr84Y2HSyXEJKnD/s7NqyI27GFWeWRlr0vL0i9ZR0ZzbejEM+2MnU
-	 0//B+HVlqME/E6pDmH71O29tL/QAk6q3wgx43OGyLUbSc9sJzA1vVRv6BYd+n/QEzyrKL
-	 JFp+THO1TqsRSkkVW3YunGb06Y/3vysIDb1EO7BPZoadNHpPiU2ndMKU1hchAgAiWLe9G
-	 57WYP6TWezqmGF5SXVEdf2o5DLUl0hc90hDJ7YdSS53rzuAGeJeFw68f4/Y8vYqH8uUSx
-	 G53gHkUZm1kkr1GMkwPTRjMfNra2fRDUVm1LTTD99dtHs6HqcTFcZlBF1ScZ/GWx/ig==
+	bh=+EltiJ91T5L1yYGi1QmRtkaEEkU3VcCVcPlX3A3oanU=;
+	b=yBUjDZDLBW55ZL1G+asUUS4la5pBT7/zo3zoFsH8XpdGrwqVtWB/nRwSKZXmCCF1/96y
+	 qD0Eglzr8NHCH3uvGS1XASgxeFV/4YA/HrPjZc7B8rsD5xEYKyF558eIh4v+TNFzseS04
+	 ZAzn+h2KfIUYsE+def5VIpdzq2SrUMUBPxKm4xqTWgYkZTfSizcqwXFlic3QN80216EfP
+	 oFPeFlNOiBrOCMhOPTDTE80XsuJUFTCiyMbslAQo/OyboSBbZ7F9yGO3DDEOji1DRgoHU
+	 tvp7yw0VGjGg4ufghjhjB0M1/VtY9TwS2L7nn1xPEinp3r8x5VQklRMz+hNLFIu4OgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RQyTX4QO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWJCAEQc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71E1D606A6B5;
-	Wed, 16 Dec 2026 15:07:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B19360A381F;
+	Wed, 16 Dec 2026 15:07:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RQyTX4QO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3A7B1F01D75;
-	Wed, 16 Dec 2026 15:07:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NWJCAEQc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D45D1F01572;
+	Wed, 16 Dec 2026 15:07:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433670;
-	bh=ICI2tyP3/eeniwcxMf5IIJ+U9tjjJvdcg4E01vdnpmE=;
+	s=korg; t=1797433673;
+	bh=+EltiJ91T5L1yYGi1QmRtkaEEkU3VcCVcPlX3A3oanU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RQyTX4QOA2Jrwe5zfykwWP8w1nXdG7cOdti/h7Vaq18rDS3NpCT5+ymdxoeaeRsTr
-	 aFCaMqM3l9vsEXkM9cRks5P4GQrQgMwsRlShgCp2dCnJ18OUjPkYbUxNgXhjjS0lqC
-	 hbG3VXrvVPZDnkpPm3EZOqjFnO+zux5tgteCBONw=
+	b=NWJCAEQc+Je44bjSgZiSd6oVEXiVyj7ZnmTF4lmw3iHt/asQmsSSe0VY548FLGpDR
+	 R6QeezMpecnV7MP922DTJoL/VQzOzwS7l3LQgigVMPPF7/vdarQxYh/0MT95kphJJk
+	 6b5BpS1N45qP/AmQbmVPHzb1towfUtNMQyH4pYf0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Shay Drory <shayd@nvidia.com>,
-	Chiara Meiohas <cmeiohas@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>,
-	Edward Srouji <edwards@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Weihong Guan <weihong.guan@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0248/1124] RDMA/mlx5: Add missing error flow in mlx5_ib_set_vport_rep
-Date: Wed, 16 Dec 2026 15:39:49 +0100
-Message-ID: <20261216145348.692632395@linuxfoundation.org>
+Subject: [PATCH 7.3 0249/1124] Bluetooth: hci_sync: Set random address on the sets handle
+Date: Wed, 16 Dec 2026 15:39:50 +0100
+Message-ID: <20261216145348.718006410@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -71,83 +68,107 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Shay Drory <shayd@nvidia.com>
+From: Weihong Guan <weihong.guan@gmail.com>
 
-[ Upstream commit da0c7b9ba5e91b745aeb857be096a60d63c27ec8 ]
+[ Upstream commit daf949c968d485badd6c1fc5b6965ea8175e7dda ]
 
-mlx5_ib_set_vport_rep() attaches the representor netdev to the IB
-device, which takes a netdev reference, and then adds the LAG demux
-rule. If mlx5_lag_demux_rule_add() fails, the error is returned
-without detaching the netdev. The eswitch does not call unload() for a
-representor whose load() failed, so the reference is never dropped and
-a later unregister_netdevice() of the representor waits forever while
-holding the eswitch representors lock.
+When the controller supports a single advertising set,
+hci_add_adv_instance() gives instance 1 handle 0x00, and the parameters,
+data and enable commands for an instance use adv->handle. LE Set
+Advertising Set Random Address, from hci_set_adv_set_random_addr_sync(),
+still sends the instance number, 0x01, a set the controller doesn't
+have, so an instance using a random address, such as a non-connectable
+one, never starts:
 
-Add the demux rule before publishing the rep and attaching its netdev,
-so a failure there leaves nothing to undo. The rep pointers are still
-set before ib_device_set_netdev() sends the netdev attach event, so a
-listener never sees the attached port without its rep.
+  $ btmgmt add-adv -d 0A09434841445654455354 1
+  Add Advertising failed with status 0x0d (Invalid Parameters)
 
-If ib_device_set_netdev() fails, delete the demux rule and clear the
-rep pointers. ib_device_set_netdev() cannot fail here, as the port
-index is always valid and the port data was allocated when the uplink
-rep was loaded, so clearing the pointers does not race with lockless
-readers.
+  < HCI Command: LE Set Extended Advertising Parameters  Handle: 0x00
+  < HCI Command: LE Set Extended Advertising Data        Handle: 0x00
+  < HCI Command: LE Set Advertising Set Random Address
+        Advertising handle: 0x01
 
-Fixes: d6c9b4de8109 ("{net/RDMA}/mlx5: Add LAG demux table API and vport demux rules")
-Signed-off-by: Shay Drory <shayd@nvidia.com>
-Reviewed-by: Chiara Meiohas <cmeiohas@nvidia.com>
-Reviewed-by: Mark Bloch <mbloch@nvidia.com>
-Signed-off-by: Edward Srouji <edwards@nvidia.com>
-Link: https://patch.msgid.link/20261109-rep-netdev-leak-v2-1-9a6d164142e5@nvidia.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Send the instance's handle, looked up with hdev->lock held.
+
+hci_cc_le_set_adv_set_random_addr() records the address in the instance
+numbered as the handle and leaves handle 0x00 alone, as that handle's
+address is hdev->random_addr for instance 0. Instance 1's address on
+handle 0x00 would then go unrecorded, and its RPA timer never start, so
+record it in hci_set_adv_set_random_addr_sync() once the command
+succeeds, as the completion does for the other handles.
+
+Fixes: e77f43d531af ("Bluetooth: hci_core: Fix not handling hdev->le_num_of_adv_sets=1")
+Assisted-by: Claude:claude-opus-5.5
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/hw/mlx5/ib_rep.c | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+ net/bluetooth/hci_sync.c | 39 ++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/infiniband/hw/mlx5/ib_rep.c b/drivers/infiniband/hw/mlx5/ib_rep.c
-index 65d8767d1830c..c460018d04754 100644
---- a/drivers/infiniband/hw/mlx5/ib_rep.c
-+++ b/drivers/infiniband/hw/mlx5/ib_rep.c
-@@ -22,21 +22,30 @@ mlx5_ib_set_vport_rep(struct mlx5_core_dev *dev,
- 	if (!ibdev)
- 		return -EINVAL;
+diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
+index e78fb4b861ac0..5a31621de3c2b 100644
+--- a/net/bluetooth/hci_sync.c
++++ b/net/bluetooth/hci_sync.c
+@@ -1281,6 +1281,8 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
+ 					    bdaddr_t *random_addr)
+ {
+ 	struct hci_cp_le_set_adv_set_rand_addr cp;
++	struct adv_info *adv;
++	u8 handle = instance;
+ 	int err;
  
-+	/* Only Vports that are not native to the LAG master eswitch need to add
-+	 * demux rule.
+ 	if (!instance) {
+@@ -1292,15 +1294,46 @@ static int hci_set_adv_set_random_addr_sync(struct hci_dev *hdev, u8 instance,
+ 		err = hci_set_random_addr_sync(hdev, random_addr);
+ 		if (err)
+ 			return err;
++	} else {
++		hci_dev_lock(hdev);
++		adv = hci_find_adv_instance(hdev, instance);
++		if (adv)
++			handle = adv->handle;
++		hci_dev_unlock(hdev);
+ 	}
+ 
+ 	memset(&cp, 0, sizeof(cp));
+ 
+-	cp.handle = instance;
++	cp.handle = handle;
+ 	bacpy(&cp.bdaddr, random_addr);
+ 
+-	return __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
+-				     sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	err = __hci_cmd_sync_status(hdev, HCI_OP_LE_SET_ADV_SET_RAND_ADDR,
++				    sizeof(cp), &cp, HCI_CMD_TIMEOUT);
++	if (err || handle == instance)
++		return err;
++
++	/* hci_cc_le_set_adv_set_random_addr() records the address of the
++	 * instance numbered as the handle, and leaves handle 0x00 to
++	 * hdev->random_addr, so record it here for an instance using another
++	 * handle: instance 1 on handle 0x00, on a controller supporting a
++	 * single advertising set.
 +	 */
-+	if (mlx5_eswitch_get_total_vports(dev) <= vport_index) {
-+		ret = mlx5_lag_demux_rule_add(rep_dev, rep->vport, vport_index);
-+		if (ret)
-+			return ret;
++	hci_dev_lock(hdev);
++
++	adv = hci_find_adv_instance(hdev, instance);
++	if (adv) {
++		bacpy(&adv->random_addr, random_addr);
++		if (!bacmp(&hdev->rpa, random_addr)) {
++			adv->rpa_expired = false;
++			queue_delayed_work(hdev->workqueue,
++					   &adv->rpa_expired_cb,
++					   secs_to_jiffies(hdev->rpa_timeout));
++		}
 +	}
 +
- 	ibdev->port[vport_index].rep = rep;
- 	rep->rep_data[REP_IB].priv = ibdev;
- 	ndev = mlx5_ib_get_rep_netdev(rep->esw, rep->vport);
- 
- 	ret = ib_device_set_netdev(&ibdev->ib_dev, ndev, vport_index + 1);
- 	if (ret)
--		return ret;
-+		goto err_set_netdev;
- 
--	/* Only Vports that are not native to the LAG master eswitch need to add
--	 * demux rule.
--	 */
--	if (mlx5_eswitch_get_total_vports(dev) > vport_index)
--		return 0;
++	hci_dev_unlock(hdev);
++
 +	return 0;
- 
--	return mlx5_lag_demux_rule_add(rep_dev, rep->vport, vport_index);
-+err_set_netdev:
-+	rep->rep_data[REP_IB].priv = NULL;
-+	ibdev->port[vport_index].rep = NULL;
-+	mlx5_lag_demux_rule_del(rep_dev, vport_index);
-+	return ret;
  }
  
- static void mlx5_ib_register_peer_vport_reps(struct mlx5_core_dev *mdev);
+ static int
 -- 
 2.53.0
 
