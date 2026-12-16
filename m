@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440457;
-	b=UPbpKhp5S3P15cVh8NQg16OPV4Sl4Pkk1nS3rPm4ArdrALMy305ptOjkYH9vZh8qmcdb
-	 5cabLofwjWpM9G6+A3UfkCxVf4JmOKYNaJJWWKrJcHtcT2Ewh/CziEWAfNYSkGgNN/nw3
-	 sPrem/qpyX0FD0JeHHJ1DNjB36LeEn6dAhBfgvl7s63ztunPVMMSHtn9BivpxiNb4VyqA
-	 elcONVZj1mR2kaxwYXzbrktED05B6wB3Pv1Gp/VOZTxak1EYh3yXj2uJBEMDDRD41Jg3h
-	 BlnIiXujZHkW5RTe9tqQpNSlXoCldG6/LUOu1ACO17GA/8FWaFnW2gRnvxwpt0hHA0g==
+	t=1797440460;
+	b=HwvKyann+90IjYvobYZRGE5e5+1NAw4eBJm3DukKt1lE59QPmMzQ5PqwLpTrohqeSkNl
+	 f4sVh91Exkvc0rkFSKGXMhoI21YTllgn2kLC00mfzNrLga/5fGKFAWD7UzrMeG5xKeE80
+	 qxBfkmPMm3g3wn+NXtbzAzNLBybfuoN1MulxSylE3yvB7IQECdOeL/2kUDZb5oi9SyVtT
+	 5Z9qXYxB8QjJp77I4CjfThco53KqUOEsnNavoZUmSwFKCnS8ADeHWj8L24FimxbsJjuyu
+	 6G880kUUEQWHKudm3zzy/m1y3rPgX+Ci/0xzMFFMpFZb9ozNoHgWSewzq4dYYuDBGRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440457;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440460;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SDIYootBZFljKfs6p0uIgWLZuZZpvKWqXnyuem+0HzE=;
-	b=QHuh4/rou0RhcDyfdq8sr5NVD1wGO+BALkA/5Qi/dei56F2DcKno2mRLRYOtvWXRPr6e
-	 0yZD3V19uELtOTaFOGJ5++X3NqshsNr9X2zq6p8GCEV9w5r/0zeowS2BacvrLXwpM9NZD
-	 gcC1klm3HX1gv2KJnu91V5pjvUjLpTuIHXAbOhrV2B/BN1pLl4DTxvCwUjtJ4LyOJ0Ubn
-	 Voii18BdrhYH2r7qz7YlWlTVZgINBH1FkN3/CUngtsKjIpABAIZcDNADPCOqECO0n6zw9
-	 PTzH8Hf34BN0yf4vBjLS5ObvQWZAiPh0L4NJhX6k+tD1eH8TpJPa2FxQK/+RqxoXbUg==
+	bh=xJjyzJjGbwORkazHZJdo+BxTmXdHOQ4eXJGhPrpRntw=;
+	b=5YdqIUAAqcol6JqMnrzScAGm6BOAQCPNWJZ5Exqyd23rP8fAk2L7t4VBlk1WH5fN0RSX
+	 JbQvjpdVYWnt8eywQdbWpPyfRFnXh5WJqoAVg2e7MvhSb9H/bIFs2ArXNRgUiKy3cUNek
+	 ZV+e3FIFkyuNi4hkTJvwPbS6sM8L4egtv3V4Uc3bSPraliXa3pKd8/yQ6RbR+gTvk5iek
+	 JWzSvBqZ4eE1ivNnpoqJW99/H0xinDe/OI6lScrbvXEltKKtmZlKrDW9a6YstYZkiMSuL
+	 rZxrPHqze8yUsSr3tITlHOrcNulm4wkFKDOhiD+yHDcYP8ou/m0TMZZzb4mfF9mwYng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn6aB+bB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEbRJgnz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FC6606A331;
-	Wed, 16 Dec 2026 17:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C7A606A320;
+	Wed, 16 Dec 2026 17:01:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Sn6aB+bB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69D31F01569;
-	Wed, 16 Dec 2026 17:00:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oEbRJgnz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69A541F01565;
+	Wed, 16 Dec 2026 17:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440457;
-	bh=SDIYootBZFljKfs6p0uIgWLZuZZpvKWqXnyuem+0HzE=;
+	s=korg; t=1797440459;
+	bh=xJjyzJjGbwORkazHZJdo+BxTmXdHOQ4eXJGhPrpRntw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Sn6aB+bBd+jVjsA8NcuOPGl7eGC0qb7+9nh56ErHdZM1HI+9OJ2KzjA5u0dFuoAgc
-	 Lc34KVuqcGQ3mBtUsvsdi3mTnMfIK3uQt/836JboJ/a97HbzfTqw21TucxV/9UHU4J
-	 O5OK0tu0tW9/4czpZFemsAVwdfqyVXAHLU9LRVVA=
+	b=oEbRJgnzRsxVdb0c3IZmhJqHjjHN5EHhW1by1+zjbrLAF+wr5XyOazmfQgSoWIzft
+	 grN7ta1iASAvWgCBdujMjgK/v7Pgq36uTPPS12jTh9pYBcDWCaub+YkmW7IyMHMYVD
+	 HPe1wYv7177jNqLVLQLqEdG2o0jPpVJEmfpqjwT8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	David Collin <davidcollin899@gmail.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Henry Hu <huhai@kylinos.cn>,
+	Keith Busch <kbusch@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Jens Axboe <axboe@kernel.dk>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 075/747] usb: dwc3: host: fix dangling xhci pointer on init failure
-Date: Wed, 16 Dec 2026 15:42:25 +0100
-Message-ID: <20261216145307.699187438@linuxfoundation.org>
+Subject: [PATCH 6.12 076/747] blk-mq: set RQF_USE_SCHED when the operation is known
+Date: Wed, 16 Dec 2026 15:42:26 +0100
+Message-ID: <20261216145307.723826502@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,47 +71,183 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Collin <davidcollin899@gmail.com>
+From: Keith Busch <kbusch@kernel.org>
 
-[ Upstream commit a3fee4e3cebe7094864b0c9d0a6176fc7941ff45 ]
+commit ab6c756f28c741d704a7c3e04814bfc3adf6f818 upstream.
 
-dwc3_host_init()'s error path frees xhci via platform_device_put()
-but never clears dwc->xhci, leaving a dangling pointer that
-dwc3_host_exit() dereferences unconditionally on removal/shutdown.
-Clear dwc->xhci on the error path and return early from
-dwc3_host_exit() if NULL.
+The cached requests are allocated for one operation but can be handed
+out for another. A passthrough command has RQF_USE_SCHED cleared, so
+using those flags for a subsequent read/write bio will insert it into
+the scheduler without ->prepare_request() and frees it without
+->finish_request(). For kyber, this leaks the domain token acquired at
+dispatch and stalls the queue.
 
-Fixes: d07e8819a03d ("usb: dwc3: add xHCI Host support")
-Cc: stable@kernel.org
-Signed-off-by: David Collin <davidcollin899@gmail.com>
-Acked-by: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Link: https://patch.msgid.link/20260905164448.209348-1-davidcollin899@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Don't set RQF_USE_SCHED based on the first operation the batch happened
+to be allocated for. Instead, set it after the request is claimed by an
+operation. Introduce a helper function, blk_mq_rq_late_init() for this,
+and absorb blk_mq_rq_time_init() since the two run together.
+
+Fixes: 4b6a5d9cea91 ("block: enable batched allocation for blk_mq_alloc_request()")
+Link: https://lore.kernel.org/linux-block/20260916151655.2588-1-15815827059@163.com/
+Reported-by: Henry Hu <huhai@kylinos.cn>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Link: https://patch.msgid.link/20260922172711.1573186-1-kbusch@meta.com
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+[ adapted to 6.12.y: keep inline depth; stamp after RQF_USE_SCHED ]
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/dwc3/host.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ block/blk-mq.c      | 58 ++++++++++++++++++++++++++++-----------------
+ block/mq-deadline.c |  2 +-
+ 2 files changed, 37 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/usb/dwc3/host.c b/drivers/usb/dwc3/host.c
-index 78e391763d72f..1c45399d20b79 100644
---- a/drivers/usb/dwc3/host.c
-+++ b/drivers/usb/dwc3/host.c
-@@ -215,11 +215,15 @@ int dwc3_host_init(struct dwc3 *dwc)
- 	return 0;
- err:
- 	platform_device_put(xhci);
-+	dwc->xhci = NULL;
- 	return ret;
+diff --git a/block/blk-mq.c b/block/blk-mq.c
+index 72ca10c1bb65e..5b74d5e9d834d 100644
+--- a/block/blk-mq.c
++++ b/block/blk-mq.c
+@@ -480,16 +480,6 @@ static struct request *blk_mq_rq_ctx_init(struct blk_mq_alloc_data *data,
+ 	WRITE_ONCE(rq->deadline, 0);
+ 	req_ref_set(rq, 1);
+ 
+-	if (rq->rq_flags & RQF_USE_SCHED) {
+-		struct elevator_queue *e = data->q->elevator;
+-
+-		INIT_HLIST_NODE(&rq->hash);
+-		RB_CLEAR_NODE(&rq->rb_node);
+-
+-		if (e->type->ops.prepare_request)
+-			e->type->ops.prepare_request(rq);
+-	}
+-
+ 	return rq;
  }
  
- void dwc3_host_exit(struct dwc3 *dwc)
- {
-+	if (!dwc->xhci)
-+		return;
-+
- 	if (dwc->sys_wakeup)
- 		device_init_wakeup(&dwc->xhci->dev, false);
+@@ -526,6 +516,34 @@ __blk_mq_alloc_requests_batch(struct blk_mq_alloc_data *data)
+ 	return rq_list_pop(data->cached_rqs);
+ }
  
++static bool blk_op_bypass_sched(blk_opf_t opf)
++{
++	return (opf & REQ_OP_MASK) == REQ_OP_FLUSH ||
++	       blk_op_is_passthrough(opf);
++}
++
++/*
++ * Finish initializing a request once it has been claimed for an operation.
++ * Cached requests are allocated before that operation is known.
++ */
++static void blk_mq_rq_late_init(struct request *rq, u64 alloc_time_ns)
++{
++	struct elevator_queue *e;
++
++	if ((rq->rq_flags & RQF_SCHED_TAGS) && !(rq->rq_flags & RQF_RESV) &&
++	    !blk_op_bypass_sched(rq->cmd_flags)) {
++		rq->rq_flags |= RQF_USE_SCHED;
++		INIT_HLIST_NODE(&rq->hash);
++		RB_CLEAR_NODE(&rq->rb_node);
++
++		e = rq->q->elevator;
++		if (e->type->ops.prepare_request)
++			e->type->ops.prepare_request(rq);
++	}
++
++	blk_mq_rq_time_init(rq, alloc_time_ns);
++}
++
+ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ {
+ 	struct request_queue *q = data->q;
+@@ -555,13 +573,11 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 		 * Flush/passthrough requests are special and go directly to the
+ 		 * dispatch list.
+ 		 */
+-		if ((data->cmd_flags & REQ_OP_MASK) != REQ_OP_FLUSH &&
+-		    !blk_op_is_passthrough(data->cmd_flags)) {
++		if (!blk_op_bypass_sched(data->cmd_flags)) {
+ 			struct elevator_mq_ops *ops = &q->elevator->type->ops;
+ 
+ 			WARN_ON_ONCE(data->flags & BLK_MQ_REQ_RESERVED);
+ 
+-			data->rq_flags |= RQF_USE_SCHED;
+ 			if (ops->limit_depth)
+ 				ops->limit_depth(data->cmd_flags, data);
+ 		}
+@@ -578,7 +594,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (data->nr_tags > 1) {
+ 		rq = __blk_mq_alloc_requests_batch(data);
+ 		if (rq) {
+-			blk_mq_rq_time_init(rq, alloc_time_ns);
++			blk_mq_rq_late_init(rq, alloc_time_ns);
+ 			return rq;
+ 		}
+ 		data->nr_tags = 1;
+@@ -606,7 +622,7 @@ static struct request *__blk_mq_alloc_requests(struct blk_mq_alloc_data *data)
+ 	if (!(data->rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data->hctx);
+ 	rq = blk_mq_rq_ctx_init(data, blk_mq_tags_from_data(data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	return rq;
+ }
+ 
+@@ -649,8 +665,6 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 		if (plug->nr_ios == 1)
+ 			return NULL;
+ 		rq = blk_mq_rq_cache_fill(q, plug, opf, flags);
+-		if (!rq)
+-			return NULL;
+ 	} else {
+ 		rq = rq_list_peek(&plug->cached_rqs);
+ 		if (!rq || rq->q != q)
+@@ -662,11 +676,11 @@ static struct request *blk_mq_alloc_cached_request(struct request_queue *q,
+ 			return NULL;
+ 
+ 		rq_list_pop(&plug->cached_rqs);
+-		blk_mq_rq_time_init(rq, 0);
++		rq->cmd_flags = opf;
++		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, 0);
+ 	}
+ 
+-	rq->cmd_flags = opf;
+-	INIT_LIST_HEAD(&rq->queuelist);
+ 	return rq;
+ }
+ 
+@@ -767,7 +781,7 @@ struct request *blk_mq_alloc_request_hctx(struct request_queue *q,
+ 	if (!(data.rq_flags & RQF_SCHED_TAGS))
+ 		blk_mq_inc_active_requests(data.hctx);
+ 	rq = blk_mq_rq_ctx_init(&data, blk_mq_tags_from_data(&data), tag);
+-	blk_mq_rq_time_init(rq, alloc_time_ns);
++	blk_mq_rq_late_init(rq, alloc_time_ns);
+ 	rq->__data_len = 0;
+ 	rq->__sector = (sector_t) -1;
+ 	rq->bio = rq->biotail = NULL;
+@@ -3117,9 +3131,9 @@ void blk_mq_submit_bio(struct bio *bio)
+ new_request:
+ 	if (rq) {
+ 		rq_qos_throttle(rq->q, bio);
+-		blk_mq_rq_time_init(rq, blk_time_get_ns());
+ 		rq->cmd_flags = bio->bi_opf;
+ 		INIT_LIST_HEAD(&rq->queuelist);
++		blk_mq_rq_late_init(rq, blk_time_get_ns());
+ 	} else {
+ 		rq = blk_mq_get_new_requests(q, plug, bio, nr_segs);
+ 		if (unlikely(!rq))
+diff --git a/block/mq-deadline.c b/block/mq-deadline.c
+index 74fdc795526ef..ede4d1f77d490 100644
+--- a/block/mq-deadline.c
++++ b/block/mq-deadline.c
+@@ -730,7 +730,7 @@ static void dd_insert_requests(struct blk_mq_hw_ctx *hctx,
+ 	blk_mq_free_requests(&free);
+ }
+ 
+-/* Callback from inside blk_mq_rq_ctx_init(). */
++/* Callback from inside blk_mq_rq_late_init(). */
+ static void dd_prepare_request(struct request *rq)
+ {
+ 	rq->elv.priv[0] = NULL;
 -- 
 2.53.0
 
