@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433334;
-	b=Q4Z0Bhp6a6dZ15LEx5GiME+jinRedpTxLoZEFPrcGENT1aM90c4lAZK1Yau15JkOLRGP
-	 5dH/nqUjJ0KyPwH9dUMrujdjGyHlY9d54v5RA+PuRXBKtKJkq4kpgIOqZvN8jpZZFVdpL
-	 KS7/+WioLEA5rlm0RLNa1BRfsxYdpkKoHBV0Ooke42JT99RBsKD6mYOwECktCcboAyC9x
-	 q/UNGK7y1on1KDFnmCrLKCPE9vSkk/aKeXPWpKDhCIqzHw5GxKXweUawAun6m95QA0Nfp
-	 Xe9Rbs5Lt/E4MDyncGVdQ2LW4nBbu18O4FO4ioJ3FJPgVMtbtCIx00hHctf1nq53W/g==
+	t=1797433337;
+	b=p31GwGgLVdT69UOESo7mGvQOsrWG7bkd33QYNfAPW3tdFJsAfvs79jUW0PP/Ai3lPSPy
+	 PQokbqYUSfOItFryeG7wcFLkixTKVcB/8Z1bgl3XswQrbJYn+7T09O4UiGUSsG2BAJqZ1
+	 EgjU5uXxSfJa4Gd1RdbUPrAufCKQ3CI8ljeghoNi4c0pRleKEQyw4znrdOoWkSRWl/KLS
+	 VmbmSIEQ6I55naiNy+Fy9mfCcdSHPb7rFqpws9pDgzakisdDnpqJyeMWX8adbQTZtpwnq
+	 X9LiRM0DTFvgRdOBdkljF/NrqCX+5Bw6yHT2dYGWFhx/Qkqw+paGNGEtK+tJ1tjCR7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433337;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=eRSyGdlTWI8NkLFyzUH8LqYTsnZ0e7qh1qXkp4+Ersk=;
-	b=RM1E3LgpmqkFDwCuS+wjLOSOpr9oAaS0Mlydvl2gvZSczri29OcEUMhZbhdaKxG2aAkW
-	 vgZJT9IMo6KKKIuA0+X+H+7g32sMbSNAGURlB67oscl+DnPw/RL7PXWbZO2p9Gie1BwFB
-	 w2bOwqfb0IT80Ctxr90wM5oFiyERvnWvA4WyClyrGVQzbHbMRqVT9gJDJRN3MuwCLMhpu
-	 hb0hpSvjdX8Ov1zlYvi70zkVuhc37ETtwVjD+NTFxbiWytFE348Z2bFxUCdfVT/utkKlN
-	 tPuphylXcDPyrK9q4IyWcQl9RR+OL8YwfOaj2L4oZNjB1NV+C/FxpvDd0LrxiojI7VA==
+	bh=55/0zVoebnNdGhbrqvryKFiccGiJCDEpL/SfWNKjvA4=;
+	b=qs+IQGYy57vhprVNvtMGSo38v+RMOJ3PeHWAqoW67vfxQEfqJ7rAAJwzjbkIwN0LI65q
+	 WqQQT8YkOZEGBwRKOi78fxiJ0363YYxgA4L/duTAz6Tod2N1uyy4HhZvX9ESxV1MT9f8T
+	 3vP80sTbkPahE5nUJtgrCs0xg7ueEA1EK+Zt0M7O5MppZXs2LYMHneHkZN3i1jZL6McI2
+	 H2J+3EzNkzZgk+lNOpmchTLk/+ZBhdmgBiBx9tWpl3d0LkwFl+W0+Cb6pEFlsPmNmG5yg
+	 AU0z2OUiz0c/YIpeSIr8EqXOitMdbu7wGF8NYlSLn3fkzxvHCbQUg/FXjiSNs7E4cPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoZDwJk9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFfXVtyZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97759606A32D;
-	Wed, 16 Dec 2026 15:02:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 348A5606A31D;
+	Wed, 16 Dec 2026 15:02:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoZDwJk9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F881F01565;
-	Wed, 16 Dec 2026 15:02:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lFfXVtyZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870341F01565;
+	Wed, 16 Dec 2026 15:02:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433334;
-	bh=eRSyGdlTWI8NkLFyzUH8LqYTsnZ0e7qh1qXkp4+Ersk=;
+	s=korg; t=1797433337;
+	bh=55/0zVoebnNdGhbrqvryKFiccGiJCDEpL/SfWNKjvA4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KoZDwJk9GAVTo4JYgzonbmOqHn+KCyGjfdEnU7N9oLMBAZ70NTCFE/j1rSjE0gPWC
-	 01oSYgouCes6OlLOjjyYzXLZeqm82HZ4NwDbGQfKyKTON1LlaIee1y2/QY+9Fe5Twg
-	 ZdqpyL8RY22Mw0e3uFFHg6UF5uCS3uP7cPKA1U4I=
+	b=lFfXVtyZrjmqnNPqCp0TQseCZrZZPI/Qwc9U1GPPSgfhb9zm1dXlQ6prMdlxRdj8g
+	 0gZU0LYRVWW1p7wkVTLJMDCPDPCc6ObnUjLg0U5bLGyKJKeK7s3yoar1Wr4XtVlTG/
+	 avfXcJcM4a+Kp3xxzd/NU8sfq9zqSAaWP4ujf1n0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	David Sterba <dsterba@suse.com>,
+	on Sim <tlatkdgus1@gmail.com>,
+	Tomasz Figa <tfiga@chromium.org>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0168/1124] btrfs: zoned: fix possible race for reserved_active_zones
-Date: Wed, 16 Dec 2026 15:38:29 +0100
-Message-ID: <20261216145346.771018836@linuxfoundation.org>
+Subject: [PATCH 7.3 0169/1124] media: videobuf2: Attach deduplicated DMA-buf using maximum plane length
+Date: Wed, 16 Dec 2026 15:38:30 +0100
+Message-ID: <20261216145346.794791100@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,48 +69,84 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+From: Tomasz Figa <tfiga@chromium.org>
 
-[ Upstream commit e595d77ef1be9562b2aab7f8aeccf03df91fbe26 ]
+[ Upstream commit 975beab5e8945bfbfc0b824c210a19293f2fba1b ]
 
-In call_zone_finish() the counter for reserved active zones is
-incremented without holding the per filesystem zone_active_bgs_lock
-potentially leading to a race for the active zone count.
+videobuf2 reuses DMA-buf attachments and mappings across planes that
+share the same dma_buf and alloc_dev to avoid redundant attachments and
+IOVA consumption when multiple planes reside at different offsets within
+a single DMA-buf.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
-Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
+Currently, __prepare_dmabuf() passes planes[plane].length of the first
+matching plane to attach_dmabuf() and skips attach_dmabuf() and
+map_dmabuf() for subsequent planes sharing that dma_buf and alloc_dev.
+If a later plane requires a length larger than the first plane, neither
+attach_dmabuf() nor map_dmabuf() validates that the underlying DMA-buf
+(or contiguous segment for dma-contig) is large enough to cover the
+later plane, allowing out-of-bounds access when an undersized DMA-buf is
+imported for multiple planes.
+
+Simply restricting deduplication to planes with length <= the first
+plane's length would defeat deduplication for the standard OUTPUT_MPLANE
+single-DMA-buf layout where planes at increasing data_offset values
+require strictly increasing plane lengths (data_offset + payload).
+
+Fix this by computing max_length across all planes sharing the same
+dma_buf and alloc_dev when attaching the first such plane, and passing
+max_length to attach_dmabuf(). This validates dbuf->size >= max_length
+(and contig_size >= max_length for vb2-dma-contig) once while preserving
+a single attachment and IOVA mapping regardless of plane length
+ordering.
+
+Fixes: 03a979b74dc1 ("media: videobuf2-core: attach once if multiple planes share the same dbuf")
+Reported-by: on Sim <tlatkdgus1@gmail.com>
+Signed-off-by: Tomasz Figa <tfiga@chromium.org>
+Message-ID: <20261111083102.1288423-2-tfiga@chromium.org>
+Signed-off-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/btrfs/zoned.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/media/common/videobuf2/videobuf2-core.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
-index de4096befe0ae..4ee887ee89461 100644
---- a/fs/btrfs/zoned.c
-+++ b/fs/btrfs/zoned.c
-@@ -2535,6 +2535,7 @@ static void wait_eb_writebacks(struct btrfs_block_group *block_group)
- static int call_zone_finish(struct btrfs_block_group *block_group,
- 			    struct btrfs_io_stripe *stripe)
- {
-+	struct btrfs_fs_info *fs_info = block_group->fs_info;
- 	struct btrfs_device *device = stripe->dev;
- 	const u64 physical = stripe->physical;
- 	struct btrfs_zoned_device_info *zinfo = device->zone_info;
-@@ -2560,9 +2561,11 @@ static int call_zone_finish(struct btrfs_block_group *block_group,
- 			return ret;
- 	}
+diff --git a/drivers/media/common/videobuf2/videobuf2-core.c b/drivers/media/common/videobuf2/videobuf2-core.c
+index 29e539ee002e9..f017708e59068 100644
+--- a/drivers/media/common/videobuf2/videobuf2-core.c
++++ b/drivers/media/common/videobuf2/videobuf2-core.c
+@@ -1430,6 +1430,8 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
+ 		}
  
-+	spin_lock(&fs_info->zone_active_bgs_lock);
- 	cleared = btrfs_dev_clear_active_zone(device, physical);
- 	if (!(block_group->flags & BTRFS_BLOCK_GROUP_DATA) && cleared)
- 		zinfo->reserved_active_zones++;
-+	spin_unlock(&fs_info->zone_active_bgs_lock);
+ 		for (plane = 0; plane < vb->num_planes; ++plane) {
++			unsigned int max_length = planes[plane].length;
++
+ 			/*
+ 			 * This is an optimization to reduce dma_buf attachment/mapping.
+ 			 * When the same dma_buf is used for multiple planes, there is no need
+@@ -1448,12 +1450,23 @@ static int __prepare_dmabuf(struct vb2_buffer *vb)
+ 			if (vb->planes[plane].dbuf_duplicated)
+ 				continue;
  
- 	return 0;
- }
++			/*
++			 * Find the maximum length among all planes sharing
++			 * this dma_buf and alloc_dev so that attach_dmabuf()
++			 * and map_dmabuf() validate the full required size.
++			 */
++			for (i = plane + 1; i < vb->num_planes; ++i) {
++				if (planes[i].dbuf == planes[plane].dbuf &&
++				    q->alloc_devs[i] == q->alloc_devs[plane])
++					max_length = max(max_length, planes[i].length);
++			}
++
+ 			/* Acquire each plane's memory */
+ 			mem_priv = call_ptr_memop(attach_dmabuf,
+ 						  vb,
+ 						  q->alloc_devs[plane] ? : q->dev,
+ 						  planes[plane].dbuf,
+-						  planes[plane].length);
++						  max_length);
+ 			if (IS_ERR(mem_priv)) {
+ 				dprintk(q, 1, "failed to attach dmabuf\n");
+ 				ret = PTR_ERR(mem_priv);
 -- 
 2.53.0
 
