@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438358;
-	b=4GN+qQy3VW99oNlXN/MsCTH0HaJXieGze779s+6C+M6RsBHM9goKH9DyFujzJPh8IqGW
-	 Fcud8Eif2s5Q9U13fBoKRK3G4XKow0xJyBMJ4gMYjmPoOf+Y08+Zn6/HfgF13l7rNayDv
-	 PDrEN1WTLDsirnLIKAgn2xWU09D8j993jTR/vtjV1bL4Ka+kiHF2jD4UkeppFQL8dkkcD
-	 HaVpYTNa3YaVOEoxNHFgszgDh792VOCYp4rjTO2Ci2qp8RmzdssqRwGLyVBUDIgv3S9PN
-	 JiYlJBtyOhSJ1VhbuVlr0C63zmFW/fzCIv4K+roZEFVDvV1FNtwtfeHoudhXwOF2HlQ==
+	t=1797438360;
+	b=UvfEwsxjh6Kyd+3DUuiPdTLZgR5eX/EcSUyyBKfEPWWGqQOoTKYJff10I3K9F/lXzPVT
+	 oXg+rbJQtMVipYZduyddA6nbMox/W+gdeT6m1HE5tG6zJtRfh/9WmwT4MdEd9H3UMLz7Q
+	 aBoP+OkHPNYwIaqsqtD4zgMiHvwMEKrEv4ZXPQedXEy5EmfAqtIRl/bPaozW/pRfeQe6C
+	 qn8yDV+/XaeEzCSc0PJ6hsjVFl5oNmgDSJnEyoEQj6laFayxgp8WknlBSPPES4LnO7Peh
+	 uErPFQGLmhq+M3eewhzADPf2x0xk34IpZ6Vlv4mCJC/10qFTC1hVTW/wkkfm6LOmSgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438358;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438360;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9inW1TF/Bxpk91OrulN0+/h9PNxOx+JIPsIlzMgn5Yc=;
-	b=x8kIjqwZpB6UE9luGHrxWuRImWL1sJkhcNJ/2eQMUJCCcgOe97a3FVIJKG924PAP5g30
-	 rKL7M8uXCgPcZ7XEjF8S1s8uPCWFm56hnLLWRxVRhdupSX0nky8cPck//m5m8YcOQ23Ob
-	 me7W/3rWII1+6NhXt3v3V+Wtbuv2R3IrkSWgdy3uX+zXMB0oOXqbELTpKUy720ldCLZg7
-	 aBLuEONJoPxB9BFG5eiymzm8+IO6b63IwfuYk0IdFBVuKJzbpxA4Engkwxy/ZbHbAOBxz
-	 efrdliKYn1+S9uFuGHM0I2ABP7AhqlmEn9fUaxxvfgRzW1WNAeqTKyCuXqbB1VLkt0Q==
+	bh=aP3whlPkm4pJjs6JaMq7+JFb4pPhwhYDIZk2iC1fDqA=;
+	b=l6tiAnj8bhHH68yqfRTwn9n5vbgDSvqZsiFknoElJjVAA48W0ioVgEpQKOXSHPDD5TFh
+	 PnBo0peJRqETtPxcCLpdqfJoy/dYkfeYfKYsnrQbyTEWK0O7YFn2avdOVBkMIjDBuBtBs
+	 xx5hQmE57Wtqo7PZfKwSMtEIGBjLdJyZIVmpX+iiXqDUehF7pYvlHY3MK4aV8xIQi2hro
+	 7Ov2RBENzl02G967d8NbTfvnvSpdmnPFbU7ckkdRnZtOrWGhkBvs+srKMTH6PiJk0wcew
+	 O9iSxz+MLShFHABUILGZgHIgUNt7Bwp16Q5UUoYAtJ7q/mkvkZMYs9l/0q261EupXSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyxxl7tG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OlGYGpVP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A67F606A320;
-	Wed, 16 Dec 2026 16:25:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF44606A31D;
+	Wed, 16 Dec 2026 16:26:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gyxxl7tG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FB6C1F01562;
-	Wed, 16 Dec 2026 16:25:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OlGYGpVP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 214821F00936;
+	Wed, 16 Dec 2026 16:25:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438357;
-	bh=9inW1TF/Bxpk91OrulN0+/h9PNxOx+JIPsIlzMgn5Yc=;
+	s=korg; t=1797438360;
+	bh=aP3whlPkm4pJjs6JaMq7+JFb4pPhwhYDIZk2iC1fDqA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gyxxl7tGnM5L/PNNK3x75OZdM4n/PNp+cYKe6QYhYsQoddycls5+IBc0Pfogv8EnU
-	 j58jKlctGnH6SRQ3E9De40L8cYqwzrGp0kzgQAcCq5gJoB1lJp99/pTu3aDH+qdBoT
-	 EtMyNsIHPZz7/frk5W0dtHxVt5hbG1A3bgRwdLwU=
+	b=OlGYGpVPDTAcSj1UQjaesuNa0Sm6RqSGvNH6AytdHoksLZTsR0QP5hrWDhrUDIpHr
+	 IT7KBgy/u7/Ggth6NNCvUdOQjnzUK3FNdv1RJfgUepvmNbqYTJZMfKkpnO2KUcBZRT
+	 09O33+IxnJIWYJxxTCxyG31k7NY7ejouH2ol5rXs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhang Hewei <memoriaru@foxmail.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
+	Changyul Lee <lcy8047@gmail.com>,
+	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 307/986] net: sparx5: fix RX ring stall on frames from inactive ports
-Date: Wed, 16 Dec 2026 15:42:46 +0100
-Message-ID: <20261216145336.713601762@linuxfoundation.org>
+Subject: [PATCH 6.18 316/986] net/mlx5e: Hold sync_lock while resetting VXLAN ports
+Date: Wed, 16 Dec 2026 15:42:55 +0100
+Message-ID: <20261216145336.914208346@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,59 +69,88 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Changyul Lee <lcy8047@gmail.com>
 
-[ Upstream commit 81d2cf1c6d567260e3195d2ef049f44446a462a7 ]
+[ Upstream commit d61480a622be17e5aa981f7ef4e6a0230b1d9049 ]
 
-If the source port of a received frame does not map to a port with a
-netdev, sparx5_fdma_rx_get_frame() returns false without consuming the
-DB. The DB keeps its DONE bit, so every following poll picks the same
-DB and grows its skb with skb_put() again. This ends in
-skb_over_panic(), or in an RX stall if no more frames arrive.
+mlx5_vxlan_reset_to_default() walks vxlan->htable without sync_lock
+and calls mlx5_vxlan_del_port() for each user port. mlx5e_nic_disable()
+and mlx5e_uplink_rep_disable() call it after rtnl_unlock(), so the
+udp_tunnel_nic work can run mlx5e_vxlan_unset_port() at the same time.
+If that removes and frees the entry saved as the next one in
+hash_for_each_safe(), the walk then reads freed memory.
 
-Drop the frame and return true, so that the DB is consumed like any
-other. Remove the extraction queue flush, as the FDMA has already
-extracted the frame, and ratelimit the error, as the source port comes
-from the hardware.
+Hold sync_lock over the whole walk, and add __mlx5_vxlan_del_port() for
+callers that already hold it.
 
-Confirmed on Sparx5 (PCB135) with a kernel modified to give received
-frames an out-of-range source port, which made the board reset. The fix
-was tested the same way: only the bad frames are dropped.
-
-Fixes: 10615907e9b5 ("net: sparx5: switchdev: adding frame DMA functionality")
-Reported-by: Zhang Hewei <memoriaru@foxmail.com>
-Closes: https://lore.kernel.org/netdev/tencent_ACC296C1F221C304053BD0F1F4B0D2C2BA06@qq.com/
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261116-sparx5-rx-inactive-port-v1-1-343d8bab58bb@microchip.com
+Fixes: c5eb51adf06b ("net/mlx5e: Fix VXLAN synchronization after function reload")
+Signed-off-by: Changyul Lee <lcy8047@gmail.com>
+Reviewed-by: Tariq Toukan <tariqt@nvidia.com>
+Link: https://patch.msgid.link/20261113040323.2090829-1-lcy8047@gmail.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../ethernet/mellanox/mlx5/core/lib/vxlan.c   | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
-index 15ec9b053824f..8675702bf1504 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_fdma.c
-@@ -157,9 +157,15 @@ static bool sparx5_fdma_rx_get_frame(struct sparx5 *sparx5, struct sparx5_rx *rx
- 		       sparx5->ports[fi.src_port] :
- 		       NULL;
- 	if (!port || !port->ndev) {
--		dev_err(sparx5->dev, "Data on inactive port %d\n", fi.src_port);
--		sparx5_xtr_flush(sparx5, XTR_QUEUE);
--		return false;
-+		dev_err_ratelimited(sparx5->dev, "Data on inactive port %d\n",
-+				    fi.src_port);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
+index d55e15c1f3801..41b9fdb9ac863 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/lib/vxlan.c
+@@ -121,25 +121,29 @@ int mlx5_vxlan_add_port(struct mlx5_vxlan *vxlan, u16 port)
+ 	return 0;
+ }
+ 
+-int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
++static int __mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
+ {
+ 	struct mlx5_vxlan_port *vxlanp;
+-	int ret = 0;
+ 
+-	mutex_lock(&vxlan->sync_lock);
++	lockdep_assert_held(&vxlan->sync_lock);
+ 
+ 	vxlanp = vxlan_lookup_port(vxlan, port);
+-	if (WARN_ON(!vxlanp)) {
+-		ret = -ENOENT;
+-		goto out_unlock;
+-	}
++	if (WARN_ON(!vxlanp))
++		return -ENOENT;
+ 
+ 	hash_del_rcu(&vxlanp->hlist);
+ 	synchronize_rcu();
+ 	mlx5_vxlan_core_del_port_cmd(vxlan->mdev, port);
+ 	kfree(vxlanp);
++	return 0;
++}
 +
-+		/* Drop the frame, but report the DB as consumed so the
-+		 * caller advances past it and recycles the DCB.
-+		 */
-+		kfree_skb(skb);
-+
-+		return true;
++int mlx5_vxlan_del_port(struct mlx5_vxlan *vxlan, u16 port)
++{
++	int ret;
+ 
+-out_unlock:
++	mutex_lock(&vxlan->sync_lock);
++	ret = __mlx5_vxlan_del_port(vxlan, port);
+ 	mutex_unlock(&vxlan->sync_lock);
+ 	return ret;
+ }
+@@ -185,12 +189,14 @@ void mlx5_vxlan_reset_to_default(struct mlx5_vxlan *vxlan)
+ 	if (!mlx5_vxlan_allowed(vxlan))
+ 		return;
+ 
++	mutex_lock(&vxlan->sync_lock);
+ 	hash_for_each_safe(vxlan->htable, bkt, tmp, vxlanp, hlist) {
+ 		/* Don't delete default UDP port added by the HW.
+ 		 * Remove only user configured ports
+ 		 */
+ 		if (vxlanp->udp_port == IANA_VXLAN_UDP_PORT)
+ 			continue;
+-		mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
++		__mlx5_vxlan_del_port(vxlan, vxlanp->udp_port);
  	}
- 	skb->dev = port->ndev;
- 	skb_pull(skb, IFH_LEN * sizeof(u32));
++	mutex_unlock(&vxlan->sync_lock);
+ }
 -- 
 2.53.0
 
