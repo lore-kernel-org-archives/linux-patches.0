@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433454;
-	b=d9LlNokoQwRd/VgubqCL+kZzwL89q/SBrF9C3IWia+5Grz3xznBluH0Br85aQV/DfMPR
-	 i2/LEJ+lFLaqVVuOML7BLrAY4JpG3ejHnEzbF53xMebQpFibVBdCyTWWdgm4tcEvFBK9d
-	 NzFRgGyhnmC5hjHaewM9BAWOiLmQXzoQcT+DGWhsruZ+f5+RN3CeFyOQIz4UlucduFGpp
-	 TaWbmXaIN20mBcLxKYwi90pdOmX/Peuzc582RQU0OXJdfP47AbM4upCvFpfB2Hz2T8gx0
-	 AZXUpjw/hCz4DtSq1MM+/idf+GCWZm3K9SVJBMLs0bI+dvusIxDZEkVOZhxcSeIcfUg==
+	t=1797433457;
+	b=wIV4uGrn7d/wppgF3KpteQapYt54hjM8MyEIbaULZ6uWlXzMNwlOK5M015uLiKpzZCQs
+	 HMEqO06juGDsfjYtytRgN/Ngdjt9/9uyhjFF722MkWQpNHejl8mWuLiiy2Zy2jFUWVmOG
+	 uv4ADyuG748pGhShCNdD8DhVHQRVUXOOGdnEAEYYYtARGg7NJiA8QWFuqS/wYU9a4eHO4
+	 rn771p8FPq5L0CbCT55i5G2C4/K2WCYXaoqnkvGNgEnZ4GQ26u6ujQXfLKMyAuCgtC1R5
+	 0WWIdRr0P8k5LjbrfS8HztMJvCDos0abzP703iJv2iRgaNMRHoefqnwXLjxhEZd8inQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433454;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433457;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=D1oKyIZXCpbpkf+yr/0isBQDsXbJTuLtNFMowVdUjoU=;
-	b=msQ6N9j2FxkiaPK70M62Kqxr+fFxBnhBNUbPDqniiBclz6g+kLiqksgPrXH2u5nJfjre
-	 agfKtxBShQGSsL5h4ISiQ9XIceItXiqgEPWNiuVAyUut/EDp2GEDjIKHjMiBW/2AcErnC
-	 K0w47NyDR/fwMbgd4KGXIqucXsMSs/gM7drxCNeisAQSqfoZymttVXDtVkIvI2cN7ISmL
-	 h06XVDX4PErq7BGIa7YBWmD6z5WnCd5dyy7gFImMDinabc6lwadg8lzlcG9MAJGGjrE6v
-	 n5VEMMlQX3KwQzqdq7Y/8/4SOg4okOnyVKlgnsyw80J5LJQVJpkwll0PYfJHKSljcmA==
+	bh=ONmmlv//sPWxvYhDdRfxc/N/ZM4H1Iavyp8VqDZTxe0=;
+	b=ICrox9ZHTDk7leaaptZR0TH9nsRkp1dMjlPDicbXFmdRv4jng78UsxdVegXuae2hql05
+	 L05zFpSjrcf+yfLsy5rhqSSlobLLwp7d88Cspq2yj0Qkd6lgbQDytGasUgV9+Hau9KfAO
+	 bPeBtOTLQa5oCkvbBP1pKwqHu6Ex+XG0Ctsx3k4JBvWCOdE159n5z6T8yhkDwJ45MzRN5
+	 SF0SoBtq/67pMcQDxJZevcSQIZOtNJaPASdHq34wIprJw5CWtxr6WjHJbEZ7NKAa5N0cy
+	 Nw5iha2J675u2A7Hh+SMifj776xTF8rukuA2/k21l0i9LXPti1+MXG1K7fBQ5zxLXQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UUWD9Z9H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUSQeHrz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B8EA606A31D;
-	Wed, 16 Dec 2026 15:04:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57810606A31D;
+	Wed, 16 Dec 2026 15:04:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UUWD9Z9H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDE951F01562;
-	Wed, 16 Dec 2026 15:04:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fUSQeHrz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A87551F00936;
+	Wed, 16 Dec 2026 15:04:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433454;
-	bh=D1oKyIZXCpbpkf+yr/0isBQDsXbJTuLtNFMowVdUjoU=;
+	s=korg; t=1797433457;
+	bh=ONmmlv//sPWxvYhDdRfxc/N/ZM4H1Iavyp8VqDZTxe0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UUWD9Z9Hel9DUpl6OiSLEVTg55GyvZR4CzQxr1ItWTsy642382mMKzst00iaaWANj
-	 /WxOX5BNC/ZieM0myM+5gw1hOr/n2mgf1lenkepEUYeSQH/LFF8yXHebjuaMMQVKCc
-	 pytlAF+zbpvWEJ75b9MRmDr78Fg/1lALZKEBIVm0=
+	b=fUSQeHrzmZW1D+s/qo7zvJrNcpjDoJbn99CIuUYoiAbfZQFvf/7su4r2JMptaMAEc
+	 XoUXj88+mc+KKYuEOnqEIVJIBkemxxzZZPcG2W9aL6guJ+qWtNR7hiY8Vl3qokp1UT
+	 zJ+a72jOJJepJXlF6ct90VAeViAi2hLuP/oYaPZU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -44,11 +44,10 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chris Mason <mason@kernel.org>,
 	Alexei Starovoitov <ast@kernel.org>,
 	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0211/1124] bpf, sockmap: Check the TCP state in recvmsg()
-Date: Wed, 16 Dec 2026 15:39:12 +0100
-Message-ID: <20261216145347.808854744@linuxfoundation.org>
+Subject: [PATCH 7.3 0212/1124] bpf, sockmap: Reset the copy position when corking
+Date: Wed, 16 Dec 2026 15:39:13 +0100
+Message-ID: <20261216145347.833125796@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,85 +71,107 @@ Content-Transfer-Encoding: 8bit
 
 From: Chris Mason <mason@kernel.org>
 
-[ Upstream commit 9f5763e6287a7a35a807c527874e7033ba3038cc ]
+[ Upstream commit 12c45473dfe7b5438d253e67bc7bdf2bb98e3108 ]
 
-With an sk_skb verdict prog, tcp_bpf_recvmsg_parser() copies data from the
-psock. Then it calls __tcp_cleanup_rbuf() to calculate the receive window
-and to send an ACK. The window and the ACK need a connection on the socket.
-But tcp_disconnect() keeps the socket in the sockmap and the data on the
-psock. For a TCP socket sock_map_redirect_allowed() rejects only
-TCP_LISTEN. Thus the psock can also get data after tcp_disconnect().
+sk_msg_memcopy_from_iter() writes to the copy position: byte sg.copybreak
+after the offset of element sg.curr. Both tcp_bpf_push() and sk_msg_xfer()
+remove bytes from the front of an element. They increase its offset, but
+they do not change sg.copybreak when the element is sg.curr.
 
-__tcp_select_window() divides by icsk_ack.rcv_mss, which can be 0 in
-TCP_CLOSE. In TCP_SYN_SENT the new peer can get an ACK with the sequence
-numbers of the old connection.
+tcp_bpf_send_verdict() can send a part of a message and keep the rest as
+the cork. tcp_bpf_sendmsg() appends new data to it. If sk_msg_alloc() then
+extends element sg.curr, the peer can get memory that nobody wrote:
 
-Call __tcp_cleanup_rbuf() only when tcp_can_send_ack() returns true.
-recvmsg() returns the data as before. Move tcp_can_send_ack() from MPTCP to
-tcp.h. It also returns false for a fastopen child in TCP_SYN_RECV. From its
-peer the child has only the SYN data, and the SYN-ACK acknowledges it.
+  old offset    offset    end of data     offset + sg.copybreak
+  | removed     | rest    | not written   | new data
 
-Fixes: e5c6de5fa025 ("bpf, sockmap: Incorrectly handling copied_seq")
+Move sk_msg_reset_curr() from filter.c to skmsg.h. Call it when a message
+becomes the cork, as the helpers that change a message do. It sets the copy
+position to the end of the data. Without removed bytes it changes nothing.
+
+Fixes: 91843d540a13 ("bpf: sockmap, add msg_cork_bytes() helper")
 Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Alexei Starovoitov <ast@kernel.org>
 Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
-Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261102072112.4160195-10-alexei.starovoitov@gmail.com
+Link: https://patch.msgid.link/20261102072112.4160195-11-alexei.starovoitov@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/net/tcp.h    | 6 ++++++
- net/ipv4/tcp_bpf.c   | 3 ++-
- net/mptcp/protocol.c | 6 ------
- 3 files changed, 8 insertions(+), 7 deletions(-)
+ include/linux/skmsg.h | 19 +++++++++++++++++++
+ net/core/filter.c     | 14 --------------
+ net/ipv4/tcp_bpf.c    |  5 +++++
+ 3 files changed, 24 insertions(+), 14 deletions(-)
 
-diff --git a/include/net/tcp.h b/include/net/tcp.h
-index 05d02e15f895d..241cd5531124e 100644
---- a/include/net/tcp.h
-+++ b/include/net/tcp.h
-@@ -1820,6 +1820,12 @@ static inline void tcp_adjust_rcv_ssthresh(struct sock *sk)
- void tcp_cleanup_rbuf(struct sock *sk, int copied);
- void __tcp_cleanup_rbuf(struct sock *sk, int copied);
- 
-+/* Is the socket in a state in which TCP may send an ACK? */
-+static inline bool tcp_can_send_ack(const struct sock *sk)
-+{
-+	return !((1 << inet_sk_state_load(sk)) &
-+	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
-+}
- 
- /* We provision sk_rcvbuf around 200% of sk_rcvlowat.
-  * If 87.5 % (7/8) of the space has been consumed, we want to override
-diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
-index 38376b244c4d9..a416b273b69c5 100644
---- a/net/ipv4/tcp_bpf.c
-+++ b/net/ipv4/tcp_bpf.c
-@@ -345,7 +345,8 @@ static int tcp_bpf_recvmsg_parser(struct sock *sk,
- 	if (!peek)
- 		WRITE_ONCE(tcp->copied_seq, seq);
- 	tcp_rcv_space_adjust(sk);
--	if (copied > 0)
-+	/* Data on the psock outlives the connection that it came in on */
-+	if (copied > 0 && tcp_can_send_ack(sk))
- 		__tcp_cleanup_rbuf(sk, copied);
- 
- unlock:
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 5a5281419c35b..2c94b5b516c91 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -619,12 +619,6 @@ static void mptcp_set_timeout(struct sock *sk)
- 	__mptcp_set_timeout(sk, tout);
+diff --git a/include/linux/skmsg.h b/include/linux/skmsg.h
+index d5e35f24738d5..f0e27b4b929f1 100644
+--- a/include/linux/skmsg.h
++++ b/include/linux/skmsg.h
+@@ -196,6 +196,25 @@ static inline void sk_msg_init(struct sk_msg *msg)
+ 	sg_init_marker(msg->sg.data, NR_MSG_FRAG_IDS);
  }
  
--static inline bool tcp_can_send_ack(const struct sock *ssk)
++/*
++ * sk_msg_memcopy_from_iter() writes to byte sg.copybreak of element sg.curr,
++ * counted from the offset of that element. Point both past the last byte of
++ * the message, after something other than a copy has changed its elements.
++ */
++static inline void sk_msg_reset_curr(struct sk_msg *msg)
++{
++	if (!msg->sg.size) {
++		msg->sg.curr = msg->sg.start;
++		msg->sg.copybreak = 0;
++	} else {
++		u32 i = msg->sg.end;
++
++		sk_msg_iter_var_prev(i);
++		msg->sg.curr = i;
++		msg->sg.copybreak = msg->sg.data[i].length;
++	}
++}
++
+ static inline void sk_msg_xfer(struct sk_msg *dst, struct sk_msg *src,
+ 			       int which, u32 size)
+ {
+diff --git a/net/core/filter.c b/net/core/filter.c
+index e29c925875d05..b116e41f87848 100644
+--- a/net/core/filter.c
++++ b/net/core/filter.c
+@@ -2684,20 +2684,6 @@ BPF_CALL_2(bpf_msg_cork_bytes, struct sk_msg *, msg, u32, bytes)
+ 	return 0;
+ }
+ 
+-static void sk_msg_reset_curr(struct sk_msg *msg)
 -{
--	return !((1 << inet_sk_state_load(ssk)) &
--	       (TCPF_SYN_SENT | TCPF_SYN_RECV | TCPF_TIME_WAIT | TCPF_CLOSE | TCPF_LISTEN));
+-	if (!msg->sg.size) {
+-		msg->sg.curr = msg->sg.start;
+-		msg->sg.copybreak = 0;
+-	} else {
+-		u32 i = msg->sg.end;
+-
+-		sk_msg_iter_var_prev(i);
+-		msg->sg.curr = i;
+-		msg->sg.copybreak = msg->sg.data[i].length;
+-	}
 -}
 -
- void __mptcp_subflow_send_ack(struct sock *ssk)
+ static bool sk_msg_elem_is_copy(const struct sk_msg *msg, u32 i)
  {
- 	if (tcp_can_send_ack(ssk))
+ 	return test_bit(i, msg->sg.copy);
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index a416b273b69c5..7d89d74d43497 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -471,6 +471,11 @@ static int tcp_bpf_send_verdict(struct sock *sk, struct sk_psock *psock,
+ 				return -ENOMEM;
+ 			}
+ 		}
++		/*
++		 * A push or a redirect may have taken bytes off the front of
++		 * element sg.curr. The next sendmsg() appends to the cork.
++		 */
++		sk_msg_reset_curr(msg);
+ 		memcpy(psock->cork, msg, sizeof(*msg));
+ 		return 0;
+ 	}
 -- 
 2.53.0
 
