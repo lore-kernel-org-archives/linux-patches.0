@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440435;
-	b=3pqtyBisADHM1mo1QuHzly5ZZ5auq7ovdmdESatSNHzMxzh4TRn8Ce6GtrTABENhyR3M
-	 vy1qciTWWrKailwF3mjRlPJ7AbYWLEyU3TCUNOCfYieDUySPJx59UbpFpyT1NraCjLOxc
-	 gB25TR3LxKVj1qBEJgF5vi9N6XfPZE5nIZbOHxh6Ehs0kisrunwGci8NTpUVrpce9pRb5
-	 A6OFjekPcrLRUPh3NLpnnk9vPIIGwyAtoWCCC+QlcrS+YEYDhRPxJ6ipYq6Hd4PizYG1W
-	 gE98xM8XGZBh9o+R4inE3jm0qD9XnIFxpyezvkFgwYrrv3MAAX8tNT493oCrMYUGtKg==
+	t=1797440438;
+	b=TTKTC6D3lgI/jZuu8QWQRljrfyuKQohSPfFuu8j1jSsT6SQyjN/xbmVN/aY6dPhMk4oq
+	 kK9acOJ6PJNhzLweFZQb5I4leW+e3AbcMELXRF8Y70KtnE267HU/YhMDyycPhVL5jogQK
+	 amBdWq+54ywBIUbB7N3FiSoqYyXj2nF7FTKyegDbNarq6IMKviRRE+EYL4gc4lh8HUwqB
+	 iC5QT5KzGfTCxumTfXw+ASnu7xCc9OsPl6Y5NlkIpsVNtcgrgn3gA/ysLn2fwpZCRTVHq
+	 pXt6ql8e03jJQ60oPDKZ0j4tVHCSyANGkVpJEx/7lSq7U4f48wLByReKiCh5z9NDwaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440438;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iBlHFsb1dNmk+gfnWO63Tr2bYD5iBc84D3zvSbJighU=;
-	b=RHCAdhT5B/btUu5ddaVriM0/2Y++fPRQZg8AbXiwy2vOAgvClX13O2EUpQmacOaQl1AS
-	 1Bc5IKK9SrPcWhvlsvmT8jH9oURrMPerdahBOqIqV8SplpBbsN7VTseRZgCMHp0Xb1q6I
-	 wjfuqJmZq8SH1f0UqLq8dqk/EGkpZmvqyaq31g4A1cITC6RlpafkFicrDi5ZhXp7cAB0D
-	 DFsNOye5OV1TdiWlBt3K/WgyqbjhgDZHCgqysg72xsioZ3CcMKMHVcOV8ZlRumy5dWCYo
-	 KwGO8WtC6cm0vCEEgoqLT5GGkIWwZVmlyk5c4rlHD1L5Of0M/4CeVbhtffHFLx57TEA==
+	bh=v9tB8anTFBnVpXkXuc6JJ6AGMdc9tKBtQQS7ujHzIFI=;
+	b=AtEOIhXjOJiJaVehP3FBVpulwJhO79MpXtkziIoDy4jnL/VmrB6GkS1Cxph8I6k8KbPO
+	 mfg4FhvWbM3KFlCHJFEMIPg3kOpCB74TO6iP2qS3JyvlrHVjvAOqLEyMCbDhbPYkG9j+U
+	 gknWtQ4NKa8iGUsIAX9tLmtt6YbB07hulujkBe6acE2Uu9M80vris7nLvGwSVlGvqmsdk
+	 hMZ1JL079V7d8HppZzFXYxvB0w2Y+KI6kcE7Q+XvkSEBv2urpy3fh7bpbZPggfldgE3o1
+	 Ndik6lu3yy/WU6gGigDN8UAsWBQdMFbLgLFU8zdh8KPMrls4IO3WgfyM4MZWIniq1/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RpNgx5R1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QzWoZBc6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96480606A320;
-	Wed, 16 Dec 2026 17:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC51606A320;
+	Wed, 16 Dec 2026 17:00:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RpNgx5R1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD24A1F01562;
-	Wed, 16 Dec 2026 17:00:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QzWoZBc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 736041F00936;
+	Wed, 16 Dec 2026 17:00:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440435;
-	bh=iBlHFsb1dNmk+gfnWO63Tr2bYD5iBc84D3zvSbJighU=;
+	s=korg; t=1797440438;
+	bh=v9tB8anTFBnVpXkXuc6JJ6AGMdc9tKBtQQS7ujHzIFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RpNgx5R1zmIGhiPh2inE4uJ+D1uzPelU9P6atMsuzRPOxiXuFMpLsEm6YbYXj/DdC
-	 9J3ZY1EUrfnx/0e2ptVi5Bv8YcgSD9/VMmlk5M0xk4OV9hkRl8bViqxBsWs7rEgj9L
-	 8k/NQKheZELXuBk8F2WuEaixOlk/eJNKA+On7Vn0=
+	b=QzWoZBc61Bz1E284MZ8qPYwn86lyVpLwjKL0gRoWYUv4brNjmrJSXh10wD6KxJ8YJ
+	 8U4dQG+DSkFtLsWShQ9Yx1QK+FeY27j3I3TXChB04V2EI8NbD+tP+NHkkHHNk1kGjb
+	 Qm3hPhi9V/oR6YzQrrVQZEa+zeool+uA8nAE7+rA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Jeff Barnes <jeffbarnes@linux.microsoft.com>,
-	Beau Belgrave <beaub@linux.microsoft.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+	Vega <vega@nebusec.ai>,
+	Zihan Xi <zihanx@nebusec.ai>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 068/747] tracing/user_events: Fail fork when event state duplication fails
-Date: Wed, 16 Dec 2026 15:42:18 +0100
-Message-ID: <20261216145307.505661301@linuxfoundation.org>
+Subject: [PATCH 6.12 069/747] xfrm: espintcp: select receive path by skb protocol
+Date: Wed, 16 Dec 2026 15:42:19 +0100
+Message-ID: <20261216145307.529932083@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,169 +69,41 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeff Barnes <jeffbarnes@linux.microsoft.com>
+From: Zihan Xi <zihanx@nebusec.ai>
 
-[ Upstream commit dacbba76c2d0d057772d2c4ac5f253191aa9bf46 ]
+[ Upstream commit 2803867cf3defa294710088a4663b434e12b5e93 ]
 
-Registered user events are retained across fork, but duplicating their
-state for a child with a separate mm can fail. Both user_event_mm_dup() and
-user_events_fork() currently return void, so allocation failure silently
-creates a child without the inherited registration state.
+An IPv6 socket can accept an IPv4 connection through a v4-mapped
+address. Such a socket still receives IPv4 skbs, but espintcp selected
+the XFRM receive path from the socket family.
 
-The child can consequently retain a stale copy-on-write enable word and
-miss later event enable and disable updates.
+Use the skb protocol when selecting the receive path so IPv4 packets are
+not passed to the IPv6 XFRM parser.
 
-Return an error from user_event_mm_dup() and user_events_fork(), and
-perform the duplication in copy_process() while failure can still be
-unwound. Return -ENOMEM when the child user_event_mm or any of its enablers
-cannot be duplicated.
-
-Add a cleanup path so successfully acquired user-events state is removed if
-a later fork operation fails. Preserve the existing CLONE_VM behavior and
-its task reference accounting.
-
-A deterministic allocation-failure test on upstream master previously
-allowed fork() to succeed while the child missed an enablement update. With
-this change, the same fork fails with ENOMEM. The complete user_events ABI
-suite passes.
-
+Fixes: 26333c37fc28 ("xfrm: add IPv6 support for espintcp")
 Cc: stable@vger.kernel.org
-Fixes: 7235759084a4 ("tracing/user_events: Use remote writes for event enablement")
-Link: https://patch.msgid.link/20261002222639.1964370-1-jeffbarnes@linux.microsoft.com
-Signed-off-by: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-Reviewed-by: Beau Belgrave <beaub@linux.microsoft.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Adapted the fork changes to the existing unsigned long clone_flags parameter and exit_task_namespaces() cleanup call. ]
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zihan Xi <zihanx@nebusec.ai>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adjusted context for the existing call to xfrm6_rcv_encap() through ipv6_stub. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/user_events.h      | 18 +++++++++---------
- kernel/fork.c                    |  8 ++++++--
- kernel/trace/trace_events_user.c |  8 +++++---
- 3 files changed, 20 insertions(+), 14 deletions(-)
+ net/xfrm/espintcp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/include/linux/user_events.h b/include/linux/user_events.h
-index 8afa8c3a09730..c42dd26f31411 100644
---- a/include/linux/user_events.h
-+++ b/include/linux/user_events.h
-@@ -27,28 +27,27 @@ struct user_event_mm {
- 	struct rcu_work		put_rwork;
- };
- 
--extern void user_event_mm_dup(struct task_struct *t,
--			      struct user_event_mm *old_mm);
-+int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm);
- 
- extern void user_event_mm_remove(struct task_struct *t);
- 
--static inline void user_events_fork(struct task_struct *t,
--				    unsigned long clone_flags)
-+static inline int user_events_fork(struct task_struct *t,
-+				   unsigned long clone_flags)
- {
- 	struct user_event_mm *old_mm;
- 
- 	if (!t || !current->user_event_mm)
--		return;
-+		return 0;
- 
- 	old_mm = current->user_event_mm;
- 
- 	if (clone_flags & CLONE_VM) {
- 		t->user_event_mm = old_mm;
- 		refcount_inc(&old_mm->tasks);
--		return;
-+		return 0;
+diff --git a/net/xfrm/espintcp.c b/net/xfrm/espintcp.c
+index 67254678180e8..f12c119a02f89 100644
+--- a/net/xfrm/espintcp.c
++++ b/net/xfrm/espintcp.c
+@@ -51,7 +51,7 @@ static void handle_esp(struct sk_buff *skb, struct sock *sk)
  	}
- 
--	user_event_mm_dup(t, old_mm);
-+	return user_event_mm_dup(t, old_mm);
- }
- 
- static inline void user_events_execve(struct task_struct *t)
-@@ -67,9 +66,10 @@ static inline void user_events_exit(struct task_struct *t)
- 	user_event_mm_remove(t);
- }
- #else
--static inline void user_events_fork(struct task_struct *t,
--				    unsigned long clone_flags)
-+static inline int user_events_fork(struct task_struct *t,
-+				   unsigned long clone_flags)
- {
-+	return 0;
- }
- 
- static inline void user_events_execve(struct task_struct *t)
-diff --git a/kernel/fork.c b/kernel/fork.c
-index 1cc75f9a9824d..c46e7fbf18dd2 100644
---- a/kernel/fork.c
-+++ b/kernel/fork.c
-@@ -2417,9 +2417,12 @@ __latent_entropy struct task_struct *copy_process(
- 	retval = copy_mm(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_signal;
--	retval = copy_namespaces(clone_flags, p);
-+	retval = user_events_fork(p, clone_flags);
- 	if (retval)
- 		goto bad_fork_cleanup_mm;
-+	retval = copy_namespaces(clone_flags, p);
-+	if (retval)
-+		goto bad_fork_cleanup_user_events;
- 	retval = copy_io(clone_flags, p);
- 	if (retval)
- 		goto bad_fork_cleanup_namespaces;
-@@ -2653,7 +2656,6 @@ __latent_entropy struct task_struct *copy_process(
- 
- 	trace_task_newtask(p, clone_flags);
- 	uprobe_copy_process(p, clone_flags);
--	user_events_fork(p, clone_flags);
- 
- 	copy_oom_score_adj(clone_flags, p);
- 
-@@ -2680,6 +2682,8 @@ __latent_entropy struct task_struct *copy_process(
- 		exit_io_context(p);
- bad_fork_cleanup_namespaces:
- 	exit_task_namespaces(p);
-+bad_fork_cleanup_user_events:
-+	user_events_exit(p);
- bad_fork_cleanup_mm:
- 	if (p->mm) {
- 		struct mm_struct *mm = p->mm;
-diff --git a/kernel/trace/trace_events_user.c b/kernel/trace/trace_events_user.c
-index bd3f52950c0bc..d36d4c2eed149 100644
---- a/kernel/trace/trace_events_user.c
-+++ b/kernel/trace/trace_events_user.c
-@@ -868,7 +868,7 @@ void user_event_mm_remove(struct task_struct *t)
- 	queue_rcu_work(system_wq, &mm->put_rwork);
- }
- 
--void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
-+int user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- {
- 	struct user_event_mm *mm = user_event_mm_alloc(t);
- 	struct user_event_enabler *enabler;
-@@ -877,7 +877,7 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- 	t->user_event_mm = NULL;
- 
- 	if (!mm)
--		return;
-+		return -ENOMEM;
- 
- 	rcu_read_lock();
- 
-@@ -889,10 +889,12 @@ void user_event_mm_dup(struct task_struct *t, struct user_event_mm *old_mm)
- 	rcu_read_unlock();
- 
- 	user_event_mm_attach(mm, t);
--	return;
-+	return 0;
- error:
- 	rcu_read_unlock();
- 	user_event_mm_destroy(mm);
-+
-+	return -ENOMEM;
- }
- 
- static bool current_user_event_enabler_exists(unsigned long uaddr,
+ 	local_bh_disable();
+ #if IS_ENABLED(CONFIG_IPV6)
+-	if (sk->sk_family == AF_INET6)
++	if (skb->protocol == htons(ETH_P_IPV6))
+ 		ipv6_stub->xfrm6_rcv_encap(skb, IPPROTO_ESP, 0, TCP_ENCAP_ESPINTCP);
+ 	else
+ #endif
 -- 
 2.53.0
 
