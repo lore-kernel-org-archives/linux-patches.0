@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434633;
-	b=sL/x6OxvqCm5oZJliJy4SHgd+AI3y3JfIpBhO+jO437EeNStXVIoDuAfyLKyAHybWKDg
-	 Rl0pfgMhovM3Ri/2Uybgodm4lAKDYLjtUjIHkRhAINzjdDSI21GLWC6vKJtBHvXdMec3G
-	 TYw82RfIu0CuJ7Wq2NzwVHHqzBL1hdMrRN/OW8/MDFglWdT+SEFbtJ5i7EBnyEgyhGHo+
-	 uMSj4kXkX3JpISY5wEymOf7fLYpVnp9AaiWI45zUoOKPaolI39gBjfWa99IDD2UrBUIpi
-	 4njoVZsInW6Lv6iKU8naL3bsLGMKlenM67a1j0gM69wCzufh1C8emhGB7lVglXsu6fA==
+	t=1797434636;
+	b=gV/IQ1cNVpC2RUIkvA9BDdAvz/f3XBBNUT3jopP8saq5AlvsoNSrVdclBb3tpyKPRJuC
+	 2NYPm19yebYwpD3PiAy/m82MxTcyYkOIjDo0j/rRf7XtH0W8GVu/eln7GThOc4z9wfY0x
+	 NY3ATEoIAVSdv8TTikh9FKxsdiRc/jOlhLoLoigvczc5Uiw629kMC+BWyyDIkvwRqhhKS
+	 3q4AEdvuH4z9/4VVinvIZ4/F48g+74BIhFsSbrwhp7DJnxsUEZASomgan85XRzz0YjVx1
+	 Y4IT3oFPJVDkdSGlBYGIwR5kd/SVKFfOmgrsxlWKYoF5Q2MPVVj7308ObnsOlE0qqkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434633;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434636;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lQmognDnZTxWvBd+AaTI4o2bIhRrPu2rD0A8/kFiwKw=;
-	b=045+SpGni5VMn1cU9BB254sdnUyuauIpKj0trT6aGWmbZo8G2SiQxNrHSVDobdh1tjft
-	 UcPTZIk4ibbv4SZO4+oN0C0t3eSA2T9NLIdcZbWeLFGg/pgc19ibvRsiwS/z7K3HbhaQq
-	 tAq2Jh5AGI2ScPxRUq9p4RDlmeP/cuitS4uVWc1Y5nAMP2a3m8+Mkn/MgGNt8PC0/7PRO
-	 ojaSBBIaTHOEFdVs8+d1lCWuWqzBbvS5kOOOzDkXes/ElWsL9oiOFijRbxAdX3NKPoCfE
-	 xiZfW1aFrHOGgns5qt3mu1V1mcwdrmV8AVxco1np0mVwl1H91I4bKfRECYjw+iRZEqA==
+	bh=7RfIVTt69ez5N4Owu9QQWle7daFZ4e4UgS8FiCJ08GQ=;
+	b=3UCN7zeLC7PYYtIdfbzN/I+qZFHsU41EizjZ6GWoRhlp8t0VhxOuXcZaxDxRLNH7Phqy
+	 zALGDPCHGNdKzb5DbSbpjH6cElLtZZl93Ql8yFoesM5uDDecRA7rQkI5JckNApBgBT4tb
+	 BjDylXzGIQlDFn7lubEjrh0UYx4pwNDSg9NB9BBYhVA77DmbxhjCENVxCXDLdyql7XbPk
+	 MhcbkKhWmiWxjqUtQj5oBSWxg/4cD6q4QLwwTqWa/3U6a165ajE7i7o4KaljoefqT/4H/
+	 EolO+9jAZ8G+e/5PQ1xd581ePK3Yx8583BGPj0fAfsIy9tUFv8pg8yOxyNCg7NR/LcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yFa75pRy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hdemZToI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9EFD606A329;
-	Wed, 16 Dec 2026 15:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C72B8606A336;
+	Wed, 16 Dec 2026 15:23:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yFa75pRy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3931A1F00936;
-	Wed, 16 Dec 2026 15:23:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hdemZToI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ECE71F01568;
+	Wed, 16 Dec 2026 15:23:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434633;
-	bh=lQmognDnZTxWvBd+AaTI4o2bIhRrPu2rD0A8/kFiwKw=;
+	s=korg; t=1797434636;
+	bh=7RfIVTt69ez5N4Owu9QQWle7daFZ4e4UgS8FiCJ08GQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yFa75pRyrBSmXT82HilAmpEjmuRwfXvMV6U99ML/Pp5bsdTCocn7peuH1xbFZSIxY
-	 6CExExg95v+jkIfqbZIUrWA2Xl5eZqP4IrHcbDo672Z9f9yN1dqbYKS6ZGrAGUj1re
-	 c2YAAsZmMGufKZA3utIlVlnZ9YSh3FfX0aAQCYsc=
+	b=hdemZToImAk+MHGVTMEmE9CmcQ1HPiW43XXVWUCVvLgUZ/tREP4MqTGXSmfCzdlPD
+	 ra/uxkipCYK1tPFJZdLEq1vqQBo+/JL6o8gQuXgIyE2OO2ciqPbfTjqcqvlFYdM3t7
+	 +InvijjmrryYaCmSfzyg089Xrk2ppJVSakd7UF0w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Igor Velkov <iav@iav.lv>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0366/1124] gpio: shared-proxy: propagate -ENOTSUPP from .set_config()
-Date: Wed, 16 Dec 2026 15:41:47 +0100
-Message-ID: <20261216145351.586229729@linuxfoundation.org>
+	Yichong Chen <chenyichong@uniontech.com>,
+	Jan Kara <jack@suse.cz>,
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 7.3 0408/1124] ext4: cap migration extent length at EXT_INIT_MAX_LEN
+Date: Wed, 16 Dec 2026 15:42:29 +0100
+Message-ID: <20261216145352.607894539@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -68,47 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-[ Upstream commit 31678e68f82636a27fbad58ae40054557da4fd7e ]
+commit b0a3f2c102e8c718e03be45f831e279ba9f6b112 upstream.
 
-The gpio-shared-proxy driver does not propagate -ENOTSUPP returned from
-the set_config() callback by real GPIO drivers controlling the shared
-GPIOs. This can lead to a situation where for an open-drain, shared GPIO,
-we take the emulation path on request - ending up setting the direction
-to input for the initial user - and then fail to allow simulated output
-direction for the second user if the driver in question does not
-support using "real" open-drain.
+update_extent_range() keeps merging physically and logically contiguous
+blocks without limiting the accumulated range.  The maximum length of an
+initialized extent is EXT_INIT_MAX_LEN, because the MSB of the 16-bit
+ee_len field is used to mark unwritten extents.
 
-Propagate all errors from the underlying .set_config() call in
-gpio_shared_proxy_set_config().
+finish_range() can therefore store a range longer than EXT_INIT_MAX_LEN
+in ee_len.  A range of 32769 blocks is stored as 0x8001, which
+ext4_ext_is_unwritten() treats as an unwritten extent and
+ext4_ext_get_actual_len() reports as 1 block, so the migrated file
+silently loses its data.
 
-Reported-by: Igor Velkov <iav@iav.lv>
-Closes: https://lore.kernel.org/all/20261115-hc4-gpio-shared-od-1@iav.lv/
-Fixes: e992d54c6f97 ("gpio: shared-proxy: implement the shared GPIO proxy driver")
-Tested-by: Igor Velkov <iav@iav.lv>
-Link: https://patch.msgid.link/20261118-gpio-shared-proxy-enotsupp-v1-1-39d3fe4d3aa7@oss.qualcomm.com
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Stop merging once the accumulated range reaches EXT_INIT_MAX_LEN, so
+migration creates several valid extents instead.
+
+Fixes: c14c6fd5c56a ("ext4: Add EXT4_IOC_MIGRATE ioctl")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
+Link: https://patch.msgid.link/20260910034000.3155420-1-chenyichong@uniontech.com
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpio/gpio-shared-proxy.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ext4/migrate.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpio/gpio-shared-proxy.c b/drivers/gpio/gpio-shared-proxy.c
-index b2f2301e9e64c..ae5a6ea550927 100644
---- a/drivers/gpio/gpio-shared-proxy.c
-+++ b/drivers/gpio/gpio-shared-proxy.c
-@@ -186,7 +186,7 @@ static int gpio_shared_proxy_set_config(struct gpio_chip *gc,
- 	}
- 
- 	ret = gpiod_set_config(desc, cfg);
--	if (ret && ret != -ENOTSUPP)
-+	if (ret)
- 		return ret;
- 
- 	shared_desc->cfg = cfg;
--- 
-2.53.0
-
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -70,7 +70,8 @@ static int update_extent_range(handle_t
+ 	 */
+ 	if (lb->first_pblock &&
+ 		(lb->last_pblock+1 == pblock) &&
+-		(lb->last_block+1 == lb->curr_block)) {
++		(lb->last_block+1 == lb->curr_block) &&
++		(lb->last_block - lb->first_block + 1 < EXT_INIT_MAX_LEN)) {
+ 		lb->last_pblock = pblock;
+ 		lb->last_block = lb->curr_block;
+ 		lb->curr_block++;
 
 
