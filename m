@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441673;
-	b=c7jkVGqOo0KVDToBIL0/TirXv4ufD9ASVlufsXZhMrDgBqWVThRwHxCyftMZ9Tej+kp1
-	 QSPW5Qak9rBAQNVR/6xq6yceyKmD+3OSh7FnW9wtrMSGbC2XKtxBFBDaKkE48WEpK4uCI
-	 J+Q+O3tmH5tC/AHRDOyLczOcwLX9uE/5raenzR1hP0ObHxg3A83k162ruoF065UugIbU3
-	 laWgTQ7MaqWjgClBOr66EM+cIKWDof9SQNfnYa335Uwemntx0v3oGFXeAC1e11OskYN8K
-	 mOtbMrC7j6OIQEyppTFpHLHyTWK16HUGECItfh0GxZMQG4VuPqC3d7oSDCbqvfzNmtw==
+	t=1797441676;
+	b=CUBAu0Wd5LEJJyuzWA3fueMHHYBFV/6OC0ER0o0zUIDsH3dTi6UjbomHkfFnd1foa+jo
+	 bxlEAKYxpsdb16mAQ03ld/OeXleIBUioHLceNyOIPRDSPIV+Wwv/0dzsnaM+Gw0R/yXTo
+	 9R8vawXGZEyiz5u+QTap7I6317V97jekrM0LYVxJBcLexOvwSEksKiY1isFX1fYPppSh+
+	 XOO9T9hR6oq1nHc6y1FjfojzebBEdPEhJgaupIsqqNuknZfyfiN7OJe9+37PNkg7CPRZv
+	 /XbG48NlBA6LZwL3SCiteTiESDE8UIjwdxmkFR7yYxp/tpu+l+WSoi/Leu0E+B3VY0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441676;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xmXJcvtb/hWJfmrVj35DHBFYC+KEX6W7yfaaTuz9dZ0=;
-	b=I+Wa0yHmpkP6id7b73SejDPFtLDeKPYixRKimgUR4Cae9nrxnIdSHRrTkKeCnhO59dHU
-	 gTXmwcT/zY5zZPZo+G3liNkIk8n2Qq4Q5+uTjtixT0ZpNzCpYvlGictOf6g0yGswVGWRs
-	 pW/zocnthKy93uM/jeeUori6cKPMSCP2erCXsPLqwKceR/tMjhSgYmFTS7ZU/rkHbw6EG
-	 7m89piz8BcWuE46dTLGC6/pSu7ReHdgopJbZnyFDnvBHyxmY4VxyJfK2mIUXIfUBlJHwf
-	 adOUL1gciYpLani23gVGz9wU+wzR4ITkVzUT143ltfRl5bUsVItIFklpa0xxZ/rUO0g==
+	bh=33B62Qg/ZA7RP7glF2P1TeiFW1CbJO9KrCG8izrTZgo=;
+	b=VvWfF9fm/j9rUBKaDCgOVsvOiaxFP/nfgAcTQojBJILI5xSYghkCt3bZOv3ljoeyATRS
+	 o3zmQnyfZRks6PaWZjqPAo5nd856j5MBFBEnXRLvUISyd9FLEXzs6RU5m0U5lqMMYDA3X
+	 HcfSZS5xSPpuDIZYqDctSwoMeunkc9o4NQjqRGKDpq8y7+gyEj4n6iA4W0MFquJZIPXU2
+	 rsPre2lLbX5vkqAd3EUoevfaIP56ESOaZ90DrQYjxOj+Kby4P5O20Nc8AbsiJIpqNsbJJ
+	 valPMgVpfrz+nsFAjIa7S5mRi46395E/JTwytDO3jSLvSCGRgo2btRh0Bno66p+u/jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EzteVFpy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqIYIE3z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C575B606A31D;
-	Wed, 16 Dec 2026 17:21:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86BD4606A31D;
+	Wed, 16 Dec 2026 17:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EzteVFpy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 266871F01562;
-	Wed, 16 Dec 2026 17:21:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gqIYIE3z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D98601F00936;
+	Wed, 16 Dec 2026 17:21:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441673;
-	bh=xmXJcvtb/hWJfmrVj35DHBFYC+KEX6W7yfaaTuz9dZ0=;
+	s=korg; t=1797441676;
+	bh=33B62Qg/ZA7RP7glF2P1TeiFW1CbJO9KrCG8izrTZgo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EzteVFpyFTyD0im5s0oiA2rPDLW1bTQDhfeVdIbqMq+ppyMEcShIjTh5QCuTEncNm
-	 DLmlztJDKwx3/wFCZQiQqUB0abR0XVmDxsryDPBUkGDFd+v5iZNfQA+0KnJuCHelRu
-	 xuW455WZAwhW3Ire5gP6RrBeRI2+U7q7vKhRQadU=
+	b=gqIYIE3zSeNkL+CoVtLp9wX0+WPGLxPbWXNTtCs0Zbkcw1hL53J24mro7+LeFkjol
+	 VgGK4iPeKzLaz+mMEnM0wdoO6plz29+clFuTujF+bPyEQKB7085LbSKYtjKK17xHRk
+	 XpWxXjyk0ECtvgxc7YyD6DqWszT8aczgBMh/POF8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Christoph Hellwig <hch@lst.de>,
-	"Pankaj Raghav (Samsung)" <pankaj.raghav@linux.dev>,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Ding Feng <dingf3ng@gmail.com>,
+	Jan Kara <jack@suse.cz>,
 	"Christian Brauner (Amutable)" <brauner@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 470/747] iomap: dont update i_size of block devices on buffered write
-Date: Wed, 16 Dec 2026 15:49:00 +0100
-Message-ID: <20261216145318.742476390@linuxfoundation.org>
+Subject: [PATCH 6.12 471/747] statmount: retry an overflowed seq buffer before any other check
+Date: Wed, 16 Dec 2026 15:49:01 +0100
+Message-ID: <20261216145318.765228667@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -70,81 +70,75 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Breno Leitao <leitao@debian.org>
+From: Ding Feng <dingf3ng@gmail.com>
 
-[ Upstream commit dfd4ce60416c46e4ce997300a77c54029d2f25e5 ]
+[ Upstream commit d9a8b561f8d3954b6973b4251d892e3a029ec7e1 ]
 
-We are seeing this warning on an arm64 linux-next host while the ublk
-selftests run (stress_01 deletes the ublk disks under fio buffered
-writes):
+statmount_string() checks whether the seq_file overflowed only after
+two earlier returns, and both can hide the overflow.
 
-  WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x37c/0x490, CPU#40: iou-wrk-3496756/3497370
-  Call trace:
-   pagecache_isize_extended+0x37c/0x490 (P)
-   iomap_file_buffered_write+0x38c/0x5d0
-   blkdev_buffered_write+0xcc/0x138
-   blkdev_write_iter+0x32c/0x4e0
-   io_write+0x77c/0xff8
+The size check runs first. After an overflow, seq->count equals
+seq->size, so every buffer of up to sizeof(struct statmount) +
+seq->size bytes gets -EOVERFLOW, and the retry with a larger seq buffer
+never runs. The result can still fit in such a buffer.
+statmount_mnt_root() and statmount_sb_source() write escaped strings
+and unescape them in place, so the escaped form can overflow the
+3 * PATH_MAX seq buffer while the final string is much shorter. A bind
+mount whose root is a 3765-byte path of spaces needs a 4.3 KiB buffer,
+but STATMOUNT_MNT_ROOT fails with -EOVERFLOW for every buffer up to
+12800 bytes and succeeds from 12801.
 
-The theory is that the disk shrank under the write. del_gendisk() sets
-the capacity to 0, which writes the bdev inode's i_size under
-bd_size_lock only. A writer whose mapping predates that reads
-old_size == 0 in iomap_write_iter(), sets i_size to pos + written and
-calls pagecache_isize_extended(inode, 0, pos). blkdev_buffered_write()
-holds i_rwsem shared, so a writer at a lower offset can store a smaller
-i_size in between, and WARN_ON(to > inode->i_size) fires. Even without
-the warning, the write path regrows the size of a dead disk. The block
-layer owns that size (bdev_set_nr_sectors()), and blkdev_write_end()
-never touched it before the switch to iomap.
+The early return for a string that emits nothing runs before both. The
+NUL written after a string that ends one byte before the end of the seq
+buffer leaves seq->count == seq->size. The next string then emits
+nothing, and the early return drops it with no error and no retry. With
+a tmpfs mounted on a 12278-byte path, statmount() for
+STATMOUNT_FS_TYPE | STATMOUNT_MNT_ROOT | STATMOUNT_MNT_POINT |
+STATMOUNT_SB_SOURCE returns 0 without STATMOUNT_SB_SOURCE.
 
-A reproducer on linux-next supports the theory: 128 threads doing 64K
-buffered writes to a loop device, while another thread flips its
-capacity between 1M and 1G with LOOP_SET_STATUS64, hit the warning 6
-to 18 times per 30 second run (4 runs). With this patch it never fires,
-and data written through the page cache still reads back intact.
+Check for the overflow before both, so the string is regenerated in a
+larger seq buffer.
 
-Skip the size update and pagecache_isize_extended() for block devices.
-
-Fixes: 487c607df790 ("block: use iomap for writes to block devices")
-Signed-off-by: Breno Leitao <leitao@debian.org>
-Link: https://patch.msgid.link/20261120-iomap-bdev-isize-v2-1-f25cc668fbc1@debian.org
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Pankaj Raghav (Samsung) <pankaj.raghav@linux.dev>
+Fixes: 68385d77c05b ("statmount: simplify string option retrieval")
+Fixes: 75ead69a7173 ("fs: don't let statmount return empty strings")
+Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Closes: https://lore.kernel.org/all/179552693473.1490262.10477620788152048784@gmail.com/
+Suggested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+Link: https://patch.msgid.link/20261125-statmount-retry-v2-1-dingf3ng@gmail.com
+Tested-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Reviewed-by: Jan Kara <jack@suse.cz>
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ sashal: Omitted the unavailable IOMAP_F_FSVERITY check from the update_isize condition. ]
+[ sashal: Adjusted context for the missing empty-string early return in statmount_string(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/iomap/buffered-io.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/namespace.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/fs/iomap/buffered-io.c b/fs/iomap/buffered-io.c
-index df1964c1eef4e..289f9d7de13c0 100644
---- a/fs/iomap/buffered-io.c
-+++ b/fs/iomap/buffered-io.c
-@@ -950,6 +950,7 @@ static loff_t iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i)
- 	ssize_t total_written = 0;
- 	long status = 0;
- 	struct address_space *mapping = iter->inode->i_mapping;
-+	bool update_isize = !S_ISBLK(iter->inode->i_mode);
- 	size_t chunk = mapping_max_folio_size(mapping);
- 	unsigned int bdp_flags = (iter->flags & IOMAP_NOWAIT) ? BDP_ASYNC : 0;
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 8c32774b1a556..c172dc31c89f7 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -5226,15 +5226,15 @@ static int statmount_string(struct kstatmount *s, u64 flag)
+ 		return -EINVAL;
+ 	}
  
-@@ -1015,13 +1016,13 @@ static loff_t iomap_write_iter(struct iomap_iter *iter, struct iov_iter *i)
- 		 * unlock and release the folio.
- 		 */
- 		old_size = iter->inode->i_size;
--		if (pos + written > old_size) {
-+		if (pos + written > old_size && update_isize) {
- 			i_size_write(iter->inode, pos + written);
- 			iter->iomap.flags |= IOMAP_F_SIZE_CHANGED;
- 		}
- 		__iomap_put_folio(iter, pos, written, folio);
++	/* signal a retry */
++	if (unlikely(seq_has_overflowed(seq)))
++		return -EAGAIN;
++
+ 	if (unlikely(check_add_overflow(sizeof(*sm), seq->count, &kbufsize)))
+ 		return -EOVERFLOW;
+ 	if (kbufsize >= s->bufsize)
+ 		return -EOVERFLOW;
  
--		if (old_size < pos)
-+		if (old_size < pos && update_isize)
- 			pagecache_isize_extended(iter->inode, old_size, pos);
+-	/* signal a retry */
+-	if (unlikely(seq_has_overflowed(seq)))
+-		return -EAGAIN;
+-
+ 	if (ret)
+ 		return ret;
  
- 		cond_resched();
 -- 
 2.53.0
 
