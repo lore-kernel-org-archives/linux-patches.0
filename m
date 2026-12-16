@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441202;
-	b=cbBbEfQWtJ+oVyaQNVOET+wQPaJgee17YPE6xrjXqyty+OuzlJHzoIQP2MyRm4T7rZQn
-	 EEqB/DY+LEVs5wOWCSc6lUMXcKyXwDz8yR2wFfZvRYsvbt71rVUXequ3jztOunxs4Wkr7
-	 kCIWF6twlqTG5Ql4/kVWGMS1iAr0tpuR75DPDGdacCnoFATASCU/jVpCwiUaLnvpjRWLT
-	 M0ofyhriAZ5hCQ+zCi7IpeH/vSB+HvhXSpBUQ7cO+8G2e5Z0tMMX5FEV7wylkT52u61qS
-	 tLOMDJTzA22HZX6PFhmsDlrMNqPyiXgbfc4vDcyGU4hsywyyfgTCnMn/dul2zSLxNVw==
+	t=1797441205;
+	b=OOT5d7gQmmNkkBv2CUcexJisqhLEnB4S1uZONVwCkSLlqlL9+IwZRT+pKz/A5Nri9Bzz
+	 GGf7rrg2EtOikmnU7/mM2cIZr0kQ5HxVzMR6XFU5J0pQTPdXb2Xxxic3dn05hj7U/dIZV
+	 3zvFejz3VlqAyPz19oNzmUjg4WBSrVnoUobOmwZptiGb8XGzJ49d9J9gaZs4L5CLYdDCd
+	 fAOzfATsRxdnlIj4r+J1JO9X7us1oXI3wb60y3u9XbH06SfC6KBYIgaYVDRQR1Wtcj9TN
+	 Va5iUdHMDL4HjNyRhOr9gTB/h3xxXFnkNqw4kkpTJrBnmfM3kdFM+0NGZEtViE/96/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441202;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441205;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YuoR8pneaDAkCy/zvOVM2JgTVxDj52uPLbPLPJn87g8=;
-	b=rQ0rsSbLFt+zIp/Y2x3EAOZRSoUU80mwAfe5e1SgtmMwQwVT0lCpxcehttS9BWKWyBCw
-	 JMqgTSRyPIyD9t49sOY8q9nEEIZUbHNptEOJpnjgWyrvnXz4SbjAic4q4R1Ri6vAuUxoz
-	 qDdBupa9DTjpp/NXXbNiH/hNowsb4Eg3Ee1iL9lFh9i81C3db8d8MuxrMQpxZMiqBsaoO
-	 2z3skuEvQ08gVEEPlNiM294dvOvDASwhNJqiimamJEHrlSVRhwnCY/hntNA5r7eZ2H1sQ
-	 eK6hRf7yewa0PHZJGZU4p0MYumZfYQuOATUiz/7r8of2FS9Lm0Oq2WpuOO4063qS1fA==
+	bh=Z2c2fYM05uHYFCcUO6xs5RJnJ0sWmmEohkO1Ik4on3o=;
+	b=eZnkYBMfeJVpPwIFseN3rFyaObIDHl3JaKcSDqQYET5csO0kDO9oXCNsQncGqDMeQ2sO
+	 Yw9udOBWzWSCfth0uPKdIeir33MSwwmsiNu0mfUqJsNkYZVfXyrdYSPjUeWa6YfaTly+s
+	 HimsdwqYLbZxzQRrqkMjmXI2g/yHSB8T0zb/a+Iyr+KultBQvMiycOMj8Y8OerfMtzWq1
+	 dv4DRMBRNt626lMuS3GZzETPfiQrRgGSIIEyRA9zc+3cEY9L/oCVdbA0sILuU/v3NYKUr
+	 L2uzOfmproWJ6gf1oDBEy8qXKZCdpMhaK+9krCEwC4Nn/1NCTVzLUco9DV5NW4fj/sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkF9rYOT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNwlWUIA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CD4606A324;
-	Wed, 16 Dec 2026 17:13:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2CF606A334;
+	Wed, 16 Dec 2026 17:13:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tkF9rYOT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 943FC1F00936;
-	Wed, 16 Dec 2026 17:13:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sNwlWUIA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5706A1F00936;
+	Wed, 16 Dec 2026 17:13:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441202;
-	bh=YuoR8pneaDAkCy/zvOVM2JgTVxDj52uPLbPLPJn87g8=;
+	s=korg; t=1797441204;
+	bh=Z2c2fYM05uHYFCcUO6xs5RJnJ0sWmmEohkO1Ik4on3o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=tkF9rYOTa1b9fu+oGDvMxl/x8Ooil7Bp1A2UEa722CMH0QfWuRob7Pw6Trz6nT4ke
-	 53JuQ94Ab7nfahBFcD5/9F8eEqpCly+P9bh5ehhx5yctUr2STsdKBe+wIOHhgXZGZl
-	 LTxQsJPcJUreGAzxlyBpEIFFSlwybRSenPTlLIOM=
+	b=sNwlWUIAO53lfmik1zDbOH2oqqKRqZNiEDKJ88GWLfYu4bTtKlH5MmvIUnA2Ipt21
+	 aUNXgK2aTw51bwNdmmJLIbzaaT+z0KK8D0HfAPGVZ6WAnUWxi6r5V8ogVlFa6KTJeY
+	 qb5M2Q72bUkV8aq44aZsHej4ptW3bNbuIpfViFu4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	Yichong Chen <chenyichong@uniontech.com>,
 	Jan Kara <jack@suse.cz>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.12 339/747] ext4: fix readdir position truncation on 32-bit kernels
-Date: Wed, 16 Dec 2026 15:46:49 +0100
-Message-ID: <20261216145315.138926273@linuxfoundation.org>
+	Theodore Tso <tytso@mit.edu>,
+	stable@kernel.org
+Subject: [PATCH 6.12 340/747] ext4: clear journal restart indication after inserting extent
+Date: Wed, 16 Dec 2026 15:46:50 +0100
+Message-ID: <20261216145315.162636221@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,69 +69,43 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
+From: Yichong Chen <chenyichong@uniontech.com>
 
-commit c966757ff80fe8407e2e3acdd720964769ddf937 upstream.
+commit 3b6aee59883c3056bb0a5e7491f9dc995bbac964 upstream.
 
-In ext4_readdir(), the directory cookie position is rebuilt with
+ext4_datasem_ensure_credits() returns 1 when it successfully restarts
+the transaction. finish_range() leaves that value in retval when the
+subsequent ext4_ext_insert_extent() succeeds. Its callers interpret any
+nonzero return as a migration failure, so they stop building the extent
+tree and take the cleanup path instead of completing the migration.
 
-	ctx->pos = (ctx->pos & ~(sb->s_blocksize - 1)) | offset;
+Before ext4_ext_insert_extent() was changed to return a path, its integer
+return value overwrote the restart indication. Restore that behavior with
+PTR_ERR_OR_ZERO(), preserving insertion errors and returning zero on
+success.
 
-`ctx->pos` is loff_t (signed 64-bit), while `sb->s_blocksize` is
-unsigned long.  On 32-bit kernels unsigned long is 32-bit, so the mask
-
-	~(sb->s_blocksize - 1)
-
-is computed as a 32-bit unsigned value (e.g. 0xfffff000 for a 4 KiB
-block size).  In the AND expression with the 64-bit `ctx->pos`, that
-unsigned operand is zero-extended to 64 bits per the usual arithmetic
-conversions, yielding 0x00000000fffff000.  The high 32 bits of
-`ctx->pos` are silently cleared, even though directory size is
-allowed to exceed 4 GiB on 32-bit (s_maxbytes for ext4 is many TiB).
-
-When readdir() crosses the 4 GiB boundary on a 32-bit kernel the
-position is reset back into the first 4 GiB block, making the
-re-validation path re-enumerate already-returned dirents indefinitely.
-
-ext4_readdir() reaches this linear path for non-indexed directories, and
-as the fallback after ext4_dx_readdir() returns ERR_BAD_DX_DIR, so a
-directory large enough to cross 4 GiB can hit it.
-
-This is the same class of bug that commit 3dce5bb82c97 ("exfat: Fix
-bitwise operation having different size") fixed in exfat.  Cast the
-operand to loff_t so the mask is 64-bit before the AND:
-
-	ctx->pos = (ctx->pos & ~((loff_t)sb->s_blocksize - 1)) | offset;
-
-64-bit kernels are unaffected (unsigned long is 64-bit there, no
-truncation occurs).
-
-The truncation was confirmed with a freestanding 32-bit test program
-mirroring the kernel expression: input ctx->pos = 0x100000100 produces
-output 0x100 with the unfixed expression and 0x100000100 with the
-cast.
-
-Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Fixes: f7d1331f16a8 ("ext4: get rid of ppath in ext4_ext_insert_extent()")
+Signed-off-by: Yichong Chen <chenyichong@uniontech.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Link: https://patch.msgid.link/20260806022044.167962-2-zhanxusheng@xiaomi.com
+Link: https://patch.msgid.link/20260909033542.3087876-1-chenyichong@uniontech.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/ext4/dir.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/ext4/migrate.c |    3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
---- a/fs/ext4/dir.c
-+++ b/fs/ext4/dir.c
-@@ -255,7 +255,7 @@ static int ext4_readdir(struct file *fil
- 							    sb->s_blocksize);
- 			}
- 			offset = i;
--			ctx->pos = (ctx->pos & ~(sb->s_blocksize - 1))
-+			ctx->pos = (ctx->pos & ~((loff_t)sb->s_blocksize - 1))
- 				| offset;
- 			info->cookie = inode_query_iversion(inode);
- 		}
+--- a/fs/ext4/migrate.c
++++ b/fs/ext4/migrate.c
+@@ -53,8 +53,7 @@ static int finish_range(handle_t *handle
+ 	if (retval < 0)
+ 		goto err_out;
+ 	path = ext4_ext_insert_extent(handle, inode, path, &newext, 0);
+-	if (IS_ERR(path))
+-		retval = PTR_ERR(path);
++	retval = PTR_ERR_OR_ZERO(path);
+ err_out:
+ 	up_write((&EXT4_I(inode)->i_data_sem));
+ 	ext4_free_ext_path(path);
 
 
