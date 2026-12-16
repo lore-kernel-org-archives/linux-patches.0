@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445543;
-	b=J5VMOlKlBtE4uncxFdz66gHvdidtHBWYrKedI2ceBJH0QljSOrvrDu47o+woYPkx6UIk
-	 wR39RUBk6uDuR6It+ZbWGZQQM3U3su2BY3He17eapCRjnvUPZsTm0kwKge8c0UJ01wh8t
-	 8z7/MvXFo9cyjX9M9heDmqMp3xYNkAwAXKRjXxsdG4tpmJsbM1XRkViQc/vMm8ukxnlwT
-	 Bb7DfgIraIgzccnYDSNThP8kgqfhqOW3xvXK48SLhVn3lEKrKb8HigA8uMjykXX+6ck9M
-	 HUYKRV6ghteJo9vyByUZx51p5DP89ECzm8OdXblVD3w1zJ5NHPpY9w/1Zk5DQSpsNRQ==
+	t=1797445546;
+	b=aVVkxFKcMRelYcAh1VuK5sKQqwjU5wLGYYJ0Vy3P9QrpjSeKd1vfKMwBytDeatKix1ZO
+	 MHdstKou09A3gW+Gr+DyG8TJ6NLBynh3vippbG6zjMqrSHneXYJCkWpQGSqnN3uV8xX/a
+	 pcZaXEqKJ/+Geu2MpcLZCP6GH8enGrzt/reCeyLFHuNf3/Uh5OBf15uPm6MMP1QFvBdkj
+	 5mDM0/i9xWWq0RHw/PhqzLhYEsbXgcgklZYwAqw/7T+X9CMdIvrhXcXjDtEUZWLS2ffII
+	 zUywBQs/n7hKkhOGSMBTmGWiMM+lAlbRvKuA/esBvgPIToAkj4/CinBuQKdkpHuTrpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445543;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445546;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6bfy+B5bFH3tfvVb/JlUPBLWe6rndkliIEwtVrSEei8=;
-	b=NLKaCFpQxTRu+i2WtH+rZZVnOr47ePFiqfo2V/YRREatfzzswmsK+cxVcqxv0X22Lz4/
-	 3PtcEKBlKj/NMo2CiHJVGmq6AxSuSmKEPax7jQN3hzqcUyT4KS19XkxJBkhPGJ9D4LF5O
-	 KNKHgIYSAIlRWPsj1LIC3z45hI7d4GYrfjY1PvcD5JrwkpWidbaFhtaUBglB6fHUl2ebl
-	 IR9WVQjCU9pUGsAnx/kgzIn8eaEp70zqsCz3yTc4HnBtwVVIxN7n+RNig8KsuVoASKuHI
-	 xT06QMlRw43QIBZSuIh6ZDMkhRcek/S/4eQB1yVJ6JA5QK1zfezfakvQOURh9lKBCuQ==
+	bh=WfKvscaj3qT2y3v36AWQ0EOeqvBGY3lK5jHs1/DMCrE=;
+	b=ESWFflR1/KR0qaDByz/vicmuQzdkH8+70Vxkxq473hE450lviMxxDjqFaDTKOWjifJ83
+	 8ZLuWG8SBIhWTmg6I1ny1pq3hlst6ulB60j94pLLrF7RiOqKZHJyIji7Pm+wkOn+AaC4Y
+	 8N2GMsfTD57mU1IRkAeGtO12Nzmxejr0181X0TcnAagLVlGxsMOZE4/ZoNn1tPpVU5yRl
+	 uHAti44n1E9O84SWyXqYXDwfwsyQMUMaD70ty021VxLpO3sfxWXu56dom8mbYqcqIwSTa
+	 BA5X7S2K3Z563wj7CIjwRCLx7XkJyrb7vNhR2j9vk3+CmWDzHmBjD67khCfo1yvaBEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Upup8wRf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKthI5WT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF48606A32E;
-	Wed, 16 Dec 2026 18:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D433606A31D;
+	Wed, 16 Dec 2026 18:25:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Upup8wRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21AE91F01568;
-	Wed, 16 Dec 2026 18:25:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aKthI5WT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1F821F00936;
+	Wed, 16 Dec 2026 18:25:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445543;
-	bh=6bfy+B5bFH3tfvVb/JlUPBLWe6rndkliIEwtVrSEei8=;
+	s=korg; t=1797445546;
+	bh=WfKvscaj3qT2y3v36AWQ0EOeqvBGY3lK5jHs1/DMCrE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Upup8wRfBiEG67mc/LAX822VSCFmMTxunPF6xLs1S9taKMMhOnOtF9aZ5MTBVasLg
-	 Fv4w/27BJzdb0U/Nn4YYVmY2ppRSjnO4B7DAi8yoy8qGwrxMp7cJlRVNiZC7iyLBL4
-	 h93noCPUfDYp2xua9OeSZr5Smxc97489O29f7pas=
+	b=aKthI5WTXtFwq2AqmpsqqA0S9Rqett75KMayonep/+fpcsGw2RZbBD5zVDLg3eNXf
+	 /4FRh9fSRlEmNuKsRB/uRodNSkaHv1uWQr/A6NerNaHSRiYhgOvi9kl7bjHUz6gMab
+	 ciaHFHvTRIUh0LEpuBgklsh6YEDBZ1OtGBWOIgfQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Vaganov <petrvaganoff@gmail.com>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.1 449/540] mac802154: fix uninit-value in ieee802154_header_create()
-Date: Wed, 16 Dec 2026 15:51:46 +0100
-Message-ID: <20261216145258.701031518@linuxfoundation.org>
+	Jann Horn <jannh@google.com>,
+	Guicai Ma <maguicai@kylinos.cn>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 6.1 492/540] KEYS: Reject keyring creation with overridden credentials
+Date: Wed, 16 Dec 2026 15:52:29 +0100
+Message-ID: <20261216145259.812968572@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -68,116 +68,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Petr Vaganov <petrvaganoff@gmail.com>
+From: Jarkko Sakkinen <jarkko@kernel.org>
 
-commit b2c0ed45f1eabd449b569b0b8d9f1ab0b46164a2 upstream.
+commit fd7e96c6c90bb18c9b23f2bbfbbde4d89ac6d88a upstream.
 
-During fuzz testing, the following issue was discovered:
+Creating a thread, process, or session keyring in lookup_user_key()
+installs new task credentials via commit_creds(), which triggers a
+BUG_ON() when the task runs with overridden credentials.
 
-BUG: KMSAN: uninit-value in ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
-BUG: KMSAN: uninit-value in ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:54 [inline]
- ieee802154_hdr_push+0xa62/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
- wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
- dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
- ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:711 [inline]
- __sock_sendmsg+0x2f3/0x360 net/socket.c:726
- ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
- ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
- __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
- __do_sys_sendmmsg net/socket.c:2751 [inline]
- __se_sys_sendmmsg net/socket.c:2748 [inline]
- __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
- x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:308
- do_syscall_x64 arch/x86/entry/common.c:47 [inline]
- do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
+Reject KEY_LOOKUP_CREATE with -EPERM when credentials are overridden.
 
-Uninit was stored to memory at:
- ieee802154_hdr_push_sechdr net/ieee802154/header_ops.c:51 [inline]
- ieee802154_hdr_push+0xa5b/0xb20 net/ieee802154/header_ops.c:108
- ieee802154_header_create+0xa83/0xd20 net/mac802154/iface.c:396
- wpan_dev_hard_header include/net/cfg802154.h:525 [inline]
- dgram_sendmsg+0xc6d/0x15d0 net/ieee802154/socket.c:677
- ieee802154_sock_sendmsg+0x8f/0xd0 net/ieee802154/socket.c:96
- sock_sendmsg_nosec net/socket.c:711 [inline]
- __sock_sendmsg+0x2f3/0x360 net/socket.c:726
- ____sys_sendmsg+0x960/0xc30 net/socket.c:2581
- ___sys_sendmsg+0x285/0x3e0 net/socket.c:2635
- __sys_sendmmsg+0x33c/0x950 net/socket.c:2724
- __do_sys_sendmmsg net/socket.c:2751 [inline]
- __se_sys_sendmmsg net/socket.c:2748 [inline]
- __x64_sys_sendmmsg+0xc6/0x150 net/socket.c:2748
- x64_sys_call+0x12a8/0x3cf0 arch/x86/include/generated/asm/syscalls_64.h:310
- do_syscall_x64 arch/x86/entry/common.c:47 [inline]
- do_syscall_64+0xd9/0x1c0 arch/x86/entry/common.c:78
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-
-Both ieee802154_header_create() and mac802154_header_create() declare
-struct ieee802154_hdr hdr on the stack and clear only hdr.fc via
-memset. This leaves hdr.sec uninitialized.
-
-There are two ways uninitialized hdr.sec fields can be read:
-
-1. ieee802154_header_create() had a pre-existing assignment:
-
-       hdr.fc.security_enabled = cb->secen;
-
-   This could set security_enabled = 1 from a stale cb->secen (e.g.,
-   after WPAN_SECURITY_ON followed by WPAN_SECURITY_DEFAULT), even when
-   mac802154_set_header_security() returns without initializing hdr.sec.
-   ieee802154_hdr_push_sechdr() would then read uninitialized hdr.sec.
-
-2. mac802154_set_header_security() never writes sec.frame_counter.
-   ieee802154_hdr_push_sechdr() copies it from the stack into the skb
-   before mac802154_llsec_encrypt() sets the real value. If encryption
-   fails, or via AF_PACKET taps in dev_queue_xmit_nit(), the
-   uninitialized bytes are exposed to userspace.
-
-Fix both issues by replacing memset(&hdr.fc, ...) with
-memset(&hdr, ...) in both functions, which zeros hdr.sec entirely
-before mac802154_set_header_security() is called. The stale
-hdr.fc.security_enabled assignment is also removed as it is now
-superseded by the full zero-initialization.
-
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
-
-Closes: https://syzkaller.appspot.com/bug?extid=60a66d44892b66b56545
-Closes: https://syzkaller.appspot.com/bug?id=23f21e76e9d2d1ed587cb5e71515260d6d025b63
-Fixes: f30be4d53cad ("mac802154: integrate llsec with wpan devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
-Link: https://lore.kernel.org/20261120084537.31991-1-petrvaganoff@gmail.com
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Cc: stable@vger.kernel.org # v5.10+
+Fixes: 3b11a1decef0 ("CRED: Differentiate objective and effective subjective credentials on a task")
+Suggested-by: Jann Horn <jannh@google.com>
+Closes: https://lore.kernel.org/keyrings/CAG48ez0XjVSR=M--UBauTm8sJuc+ZbhKzaPa3a6wrSVHyoKevw@mail.gmail.com/
+Reviewed-by: Guicai Ma <maguicai@kylinos.cn>
+Tested-by: Guicai Ma <maguicai@kylinos.cn>
+Link: https://lore.kernel.org/r/20261127121433.2400766-2-jarkko@kernel.org
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/mac802154/iface.c |    5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ Documentation/security/keys/core.rst |    3 ++-
+ security/keys/process_keys.c         |    6 +++++-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
---- a/net/mac802154/iface.c
-+++ b/net/mac802154/iface.c
-@@ -373,9 +373,8 @@ static int ieee802154_header_create(stru
- 	if (!daddr)
- 		return -EINVAL;
+--- a/Documentation/security/keys/core.rst
++++ b/Documentation/security/keys/core.rst
+@@ -168,7 +168,8 @@ The key service provides a number of fea
+      If a process attempts to access its session keyring when it doesn't have
+      one, the default user session keyring for its current UID is returned
+      without being installed into its credentials.  If creation is requested,
+-     an anonymous session keyring is installed.
++     an anonymous session keyring is installed, failing with -EPERM if
++     credentials are overridden.
  
--	memset(&hdr.fc, 0, sizeof(hdr.fc));
-+	memset(&hdr, 0, sizeof(hdr));
- 	hdr.fc.type = cb->type;
--	hdr.fc.security_enabled = cb->secen;
- 	hdr.fc.ack_request = cb->ackreq;
- 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
+   *  Each user has two quotas against which the keys they own are tracked. One
+      limits the total number of keys and keyrings, the other limits the total
+--- a/security/keys/process_keys.c
++++ b/security/keys/process_keys.c
+@@ -577,7 +577,8 @@ bool lookup_user_key_possessed(const str
+  * to a key or the best found key was a negative key; -EKEYREVOKED or
+  * -EKEYEXPIRED if the best found key was revoked or expired; -EACCES if the
+  * found key doesn't grant the requested permit or the LSM denied access to it;
+- * or -ENOMEM if a special keyring couldn't be created.
++ * -ENOMEM if a special keyring couldn't be created; or -EPERM if KEY_LOOKUP_CREATE
++ * is requested while credentials are overridden.
+  *
+  * In the case of a successful return, the possession attribute is set on the
+  * returned key reference.
+@@ -596,6 +597,9 @@ key_ref_t lookup_user_key(key_serial_t i
+ 	key_ref_t key_ref, skey_ref;
+ 	int ret;
  
-@@ -439,7 +438,7 @@ static int mac802154_header_create(struc
- 	if (!daddr)
- 		return -EINVAL;
- 
--	memset(&hdr.fc, 0, sizeof(hdr.fc));
-+	memset(&hdr, 0, sizeof(hdr));
- 	hdr.fc.type = IEEE802154_FC_TYPE_DATA;
- 	hdr.fc.ack_request = wpan_dev->ackreq;
- 	hdr.seq = atomic_inc_return(&dev->ieee802154_ptr->dsn) & 0xFF;
++	if ((lflags & KEY_LOOKUP_CREATE) && current_cred() != current_real_cred())
++		return ERR_PTR(-EPERM);
++
+ try_again:
+ 	ctx.cred = get_current_cred();
+ 	key_ref = ERR_PTR(-ENOKEY);
 
 
