@@ -1,53 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441721;
-	b=HRAxXvkvqb+cDMgj9m9wuy7qY4KMh2rUzzruBt6oGP46bzjmtHxaPx6qGSj/AN26p55e
-	 K2MUz9OiELb5FZzI19F4sHhZ7stTRjQMAFR0bXKHklJ/l+76RDD85GgZ1YBZLDqvcXtnc
-	 sykfzlSFgld8gCW+8T6fVbko3PDJRejTSqzKAmBlIFTEXYev0j1IzYnkFvPdaowvztWXz
-	 4QQYN84s6M9y+SGMhVdW02mEZqvMQBNwT6LGbzS/3gnSUO9aSgdpIEwark8md4IgIDdZY
-	 NSix9Wu5uGg52WMHG6zy3t/qrlb+GFKSZNRoac913ODEG19o1XHaV/IOisnvggtX9RA==
+	t=1797441723;
+	b=3UycqH76Z1BU1pvK+OusvvnbZTrAbQzP8p4s/bp1TOANmyF+Hwy0i4sA/QtyVAdNnLAT
+	 p0eNPUs2a1iEiemmHfQlMRuTUobDUBpBVSchUrj2TLDzf43NGcfult6pFrTFngYD//hAu
+	 vqDFF/CutW6oh5ihqC64XKxl5tUkdJG1F3KAfofkZh84ScrXjB1blmNwEJe3seGL157wq
+	 PPXyyxtYceYH8D0OfzeWvplIDWZLQLHgRQCodS/RdLus1gVOgugiUOvLmrngEasiYLNP+
+	 SdbC6Kkhwgoj6bvN1x8plN3fT/REWUdv2TYk8W1VzZBbwZ8bLdoCaTjJiD0iMNnR4SQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441721;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441723;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ONkhu8NHkRCZogzPTpqauBc3+C7Q0rDQll3K0tjReaw=;
-	b=dD9X51c5BtfJRnqfnLxSCZXqYY1mSfG2Mo/TFkQBSYvG3v4iNxzJNf8ty0ZTTvrNZ2+D
-	 aibzIJukOYp5TjBO+EVg8pPx4QKAMpEkvxj3Qgxqr0zvT/AUMS8gCUHCe3ZAroFN9padY
-	 lM7uWT8e+znMROvgurG9Ibd5hMFMz3/PoGpcs/guKUpqnceCwG8FgGrgE10DDD48nOLnV
-	 hWi1EBcDczAOgnL+PakzaSheoFvjIpLeHYEMH8KKPwKSVaQTzsmCKJvUZHmdget/VXcBV
-	 tvU48GCQ2kPYM7K3yftlN2kqrtx+AFDjqSpwTD+3R44Y0lk2fVkOu810jAOwzRK/gqg==
+	bh=pAtCuIDdVddxRLGcgu03wzI+oyZYwv6dlW2MLQPk/3c=;
+	b=HFAiVM0hs3Vp14RE+QR8qgn3rTJmq1SiY7VF+aZ4G5M0SZ0Sz28l71MLthuYpLvYloeN
+	 KhLePAGR74VIMUOaFcvjJgqS9Ynolwx8JljsK9KAnu9bTFAIGz3JE4jLtqK8NFNFmnqnL
+	 iqW4zG7TSNUGgy1eAMN4SfM4wgbTIdNoe0sHSGqGZvRez1rhFfNRDTdbtuP1wj6FGxHyc
+	 IkFVyS3ZArwPDgG1S0XoGoUzesRhadviKokGsyI+YsL7zflCoAQWAQ3kqqf2ciIXiF0hQ
+	 si9T67nb/ikldTMNfpvNNE4EGhdO/lgWGfbMsBnRJkGCN6Zn95QwPfk+BYT6fKeFyUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B++mi73T;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wlnZS8Tm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E404606A31D;
-	Wed, 16 Dec 2026 17:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A87606A31D;
+	Wed, 16 Dec 2026 17:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B++mi73T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA991F00936;
-	Wed, 16 Dec 2026 17:22:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wlnZS8Tm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3577D1F00936;
+	Wed, 16 Dec 2026 17:22:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441721;
-	bh=ONkhu8NHkRCZogzPTpqauBc3+C7Q0rDQll3K0tjReaw=;
+	s=korg; t=1797441723;
+	bh=pAtCuIDdVddxRLGcgu03wzI+oyZYwv6dlW2MLQPk/3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B++mi73Toxh4+2OHhnoZ+JFUUHuV9euJOVvaq4gMKnd8M5nK0Goeo81O0Pj6kvIBy
-	 bamgV2J9uH5NbG5wlz8iuMlHB9x8HqrYX7t1C8on0uVGz8d7OUeLkeydAcxuEVFJ/n
-	 lzwnbRyggNt+FryKUX6O562M5bLz3UTsKydEqZkg=
+	b=wlnZS8Tm189GErbKNmtlF8/IsEPRafVE7XNKm1Ov7A/qxNG1wa3KWrYR1Qcd5b2W5
+	 FP333ud4P178MgcGmv5XRnhEE6hFpL2RgGDlRvF94OPgdFSuhXlvQ0Wr6pscaC8vKO
+	 +9uqGnP3ZwZPAan/M/DN4P1/tfDfhIB87+YD1Dg0=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
-	Suyuan Wang <stevewong@hust.edu.cn>,
-	Luigi Santivetti <luigi.santivetti@imgtec.com>,
-	Alessio Belle <alessio.belle@imgtec.com>
-Subject: [PATCH 6.12 508/747] drm/imagination: Dont truncate the layer count in max_rts
-Date: Wed, 16 Dec 2026 15:49:38 +0100
-Message-ID: <20261216145319.624755039@linuxfoundation.org>
+	Danny Zimmer <dzimmer50@googlemail.com>,
+	stable <stable@kernel.org>
+Subject: [PATCH 6.12 526/747] USB: quirks: add DEVICE_QUALIFIER quirk for Mobapad C2 Lite gamepad
+Date: Wed, 16 Dec 2026 15:49:56 +0100
+Message-ID: <20261216145320.056535780@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,52 +67,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+From: Danny Zimmer <dzimmer50@googlemail.com>
 
-commit 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe upstream.
+commit 1b37aebf5f22ee350fc9ae94c8e3f0394dc0972f upstream.
 
-hwrt_init_kernel_structure() stores the 32-bit args->layers from
-userspace in the 16-bit hwrt->max_rts:
+The Mobapad C2 Lite gamepad in its "Xbox 360 Controller for Windows" mode
+(USB ID 2345:e06e) fails to enumerate on Linux and enters an endless
+connect/reset loop. A USB trace shows the device returns its device
+descriptor, but then stalls the Device_Qualifier request and stops
+answering any further control transfers, so the host resets it and the
+cycle repeats indefinitely.
 
-	hwrt->max_rts = args->layers;
+The device works on Windows, which does not issue a Device_Qualifier
+request. Setting USB_QUIRK_DEVICE_QUALIFIER so the host skips that request
+lets the device enumerate normally; the configuration descriptor is then
+read at its usual size without problems and the controller binds as an
+xpad gamepad.
 
-hwrt_data_init_fw_structure() then allocates the SRTC and RAA objects
-when args->layers > 1, but hwrt_data_fini_fw_structure() only frees them
-when hwrt->max_rts > 1. With layers = 0x10000 or 0x10001, max_rts ends
-up as 0 or 1, so both firmware objects are leaked when the data set is
-destroyed or its creation fails. Any user who can open the render node
-can do this with DRM_IOCTL_PVR_CREATE_HWRT_DATASET, and the objects
-grow with the layer count.
+Tested on two hosts (x86_64/xhci and Raspberry Pi 3B/dwc_otg).
 
-Make max_rts a u32, like args->layers and the max_rts field of the
-firmware's struct rogue_fwif_rta_ctl, so that both checks see the same
-value.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 6eedddab733b ("drm/imagination: Implement free list and HWRT create and destroy ioctls")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Reviewed-by: Luigi Santivetti <luigi.santivetti@imgtec.com>
-Link: https://patch.msgid.link/20261121-pvr-hwrt-common-v2-2-9f53bdf954de@gmail.com
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Danny Zimmer <dzimmer50@googlemail.com>
+Cc: stable <stable@kernel.org>
+Link: https://patch.msgid.link/20261022061214.3497578-1-dzimmer50@googlemail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/imagination/pvr_hwrt.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/usb/core/quirks.c |    3 +++
+ 1 file changed, 3 insertions(+)
 
---- a/drivers/gpu/drm/imagination/pvr_hwrt.h
-+++ b/drivers/gpu/drm/imagination/pvr_hwrt.h
-@@ -74,7 +74,7 @@ struct pvr_hwrt_dataset {
- 	struct pvr_free_list *free_lists[ROGUE_FWIF_NUM_RTDATA_FREELISTS];
+--- a/drivers/usb/core/quirks.c
++++ b/drivers/usb/core/quirks.c
+@@ -585,6 +585,9 @@ static const struct usb_device_id usb_qu
+ 	/* VIA Labs, Inc. USB2.0 Hub */
+ 	{ USB_DEVICE(0x2109, 0x2817), .driver_info = USB_QUIRK_NO_LPM },
  
- 	/** @max_rts: Maximum render targets for this HWRT data set. */
--	u16 max_rts;
-+	u32 max_rts;
- };
++	/* Mobapad C2 Lite gamepad - stalls on Device_Qualifier request */
++	{ USB_DEVICE(0x2345, 0xe06e), .driver_info = USB_QUIRK_DEVICE_QUALIFIER },
++
+ 	/* Raydium Touchscreen */
+ 	{ USB_DEVICE(0x2386, 0x3114), .driver_info = USB_QUIRK_NO_LPM },
  
- struct pvr_hwrt_dataset *
 
 
