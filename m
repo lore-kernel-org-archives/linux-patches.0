@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433749;
-	b=0GWEiyuaoXGq7RtoPXRIAFOljT33D4uFNPlCOhvxstOJaCdI7owl4ZWichdMzn9ukO/A
-	 XO6cvPnQaw1hgRK0QL3zLouor1wOvdgT54seK9vRQxod9cuI0f4sKgDVmys9kce17Inzj
-	 U9Y59GSbchFPAmClDx0VdGoIXWelT4qsfJGDn+zKvOWkTQB0xVVrpqvrKij15YZgvlm9I
-	 i4nrOolbbLN5/lgrFUEBGVfye6372rQ/wh8wMPCIm0RPr6s876k2uzM+kde0d/nmHm0to
-	 UoDa5scCU1XarGfl5pjoqX7aq/qsk8Vss8LzS9/W7L7Y3qI6jmvtIoRstrvviK5P5Og==
+	t=1797433752;
+	b=CZn4ImRDHdd+SJsslTzsFf/Obirk8ZM8VDrmRl76kG+drMhuG4eRJolpIgGmTzPXFquz
+	 n45f7yIe4OBhyIbdZYp7vsVhJYI/E3B9Ax000spIusRQO75nqtD+qoEVHMFwP8DwhBDSY
+	 q44yvWN8ngnlb+kE2uF7rNRoxyUiflWJJ+utxzCs/KC2pyOfGd9Rcmh2N4yeHa0z8Cxwz
+	 05aCbsDcDCNfcVkHZoc+lk+aFGNVLbJYHuGATYp1NeriWuUSz58tie5A62NjJ7sjiCTCE
+	 PZbXToz15o8CUSIDP493xBkTkxaLxbY7aVrSfpiD1YpB9jCfqYd6sU2k+u/Nxz955fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=os68jVETnz3Fb3VN2Mio707u/Haj+H6Ic9Y+KG0w28s=;
-	b=Gu6CeFefDuvbYXH/JlJB6RwIkgPDWcoBX0O+LStGCZbDcytjGQvGUxoQ1ARr/A0WFTeD
-	 nxnCQ9R7Y66SE52gZyDIKP/wa+4rCkP+3G56HJxwsRNyb8ee0AibKhiAjxDOElMqmt/t4
-	 jVCn4JrPf52XwQGUFRCPbzMaiwoBw1HZz2IaEjFlrxB2ao7PO1THb3v0GvAxVMbs4Y/pa
-	 ZtyzxxwFzJ7ALNEs24GnyD7atLB24wkE4kHkxBS//9K1lunxNae+SAqKjazYXDAlvPmFx
-	 FGrLvcyxY/mmgOIXP+76OM+b+BWm0gIacg7WgiSKR5A263aRApgF4qwYwapdVyJ3jgA==
+	bh=D+/59nAkNDMDO/QW30A/VGbNQ1kdZjRjt/mqBCkS7t0=;
+	b=ZcXjbQ9N2ToXoxPfupvQWeavyAGjXd6ggeGtxE61GXYQorON08zatbCdDyl7xp7OsiiZ
+	 3Izk5CBF416mHdlyxeznrorFWhr/CLiFC3U2kKE+swwrkduwTZb4UHTppclVl+bD7gh/j
+	 QaRrSTSQQKnbV9yZ0BCECHq49/WgQLO7G+wjNgG4mbxivJddo9GqzK3460iZlbObbd+eV
+	 KgaJMrUFGDnaqEwHWgJruqd4JlWA3CzNSduo0GalfugGk2p/3q6TeT2U7377jGuQA2hOD
+	 dIngakLAzY/n2QWVo/poUPVE2ySUQuJQ55oyho+nRQHhTaqan2AmqFj3pTuzPjRG2AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vJpfcrLQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OAbZ4JJu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FD6B606A31D;
-	Wed, 16 Dec 2026 15:09:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3962F606A321;
+	Wed, 16 Dec 2026 15:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vJpfcrLQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8801F01565;
-	Wed, 16 Dec 2026 15:09:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OAbZ4JJu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0871F01562;
+	Wed, 16 Dec 2026 15:09:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433748;
-	bh=os68jVETnz3Fb3VN2Mio707u/Haj+H6Ic9Y+KG0w28s=;
+	s=korg; t=1797433751;
+	bh=D+/59nAkNDMDO/QW30A/VGbNQ1kdZjRjt/mqBCkS7t0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=vJpfcrLQDdcpkuj3uh7IDL2RSlkmw+UYSVAd8CCxrJER2CNbv9pN/2spa4R5/gA2O
-	 3RGoNA7s9ERUa4SCw4TwBjt1wqbk67Rw1OAYqNFK8hJXj0YXdugsanulnK1LyOpSd5
-	 LzM+pPbg4Gdn6wkIqLcv/Ue0Xn4zOV0NJ9DLh4ns=
+	b=OAbZ4JJuX4dJnKW2oEAQLv30QAIPPeQdpbpoK+pS+kyIrtU4ioGZebUlvN/LQqPQX
+	 JM1mqTx3YDohrj/DSqU3EB7BOnKpYyq0IIWznhBFNuUPFsiyycVIGVkjw8uwwR0Ocu
+	 +6LIVQWE7tRwEzDFQ5xgvnK2HtGCPuppyhVcw79U=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Markus Probst <markus.probst@posteo.de>,
-	Michael McAllister <me@michaelmcallister.org>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0314/1124] Bluetooth: hci_mrvl: Leave the serdev port lifetime to hci_serdev
-Date: Wed, 16 Dec 2026 15:40:55 +0100
-Message-ID: <20261216145350.314567326@linuxfoundation.org>
+	Triet Hoang <triet.hoang.dev@gmail.com>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Sasha Levin <sashal@kernel.org>,
+	Igor Paunovic <royalnet026@gmail.com>
+Subject: [PATCH 7.3 0315/1124] accel/rocket: Check allocations before use
+Date: Wed, 16 Dec 2026 15:40:56 +0100
+Message-ID: <20261216145350.340391086@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -70,68 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Michael McAllister <me@michaelmcallister.org>
+From: Triet Hoang <triet.hoang.dev@gmail.com>
 
-[ Upstream commit c9eb955c4fe2c2611a57625767c4cc57ab8c7558 ]
+[ Upstream commit d341ef030f3ceb8bf25e462b23c0b4addc5d7380 ]
 
-hci_uart_register_device_priv() opens the port before calling mrvl_open(),
-so Marvell opens it twice. Likewise, mrvl_close() closes it before the
-transport closes it again during unregister or registration error cleanup.
+Check the result of kmalloc_objs() in rocket_job_open() before using
+the allocated buffer.
 
-Remove the extra calls and let hci_serdev own the port lifetime. This also
-avoids failing probe when serdev rejects a second open with -EALREADY.
-
-Fixes: be70e5e774a6 ("Bluetooth: hci_mrvl: Add serdev support")
-Reported-by: Markus Probst <markus.probst@posteo.de>
-Closes: https://lore.kernel.org/341e56b1ff7d8a5b109e26e30dfed61faa54d603.camel@posteo.de/
-Signed-off-by: Michael McAllister <me@michaelmcallister.org>
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Signed-off-by: Triet Hoang <triet.hoang.dev@gmail.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588, functional, no fault injection
+Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+[tomeu: Rebased and fixed commit message prefix]
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Link: https://patch.msgid.link/20260818041505.1579320-1-triet.hoang.dev@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/bluetooth/hci_mrvl.c | 14 --------------
- 1 file changed, 14 deletions(-)
+ drivers/accel/rocket/rocket_job.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/bluetooth/hci_mrvl.c b/drivers/bluetooth/hci_mrvl.c
-index 5798a8db016ee..def19907c172e 100644
---- a/drivers/bluetooth/hci_mrvl.c
-+++ b/drivers/bluetooth/hci_mrvl.c
-@@ -57,7 +57,6 @@ struct hci_mrvl_pkt {
- static int mrvl_open(struct hci_uart *hu)
- {
- 	struct mrvl_data *mrvl;
--	int ret;
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 46b5f02826704..796e988c5dbd3 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -538,6 +538,9 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ 	unsigned int core;
+ 	int ret;
  
- 	BT_DBG("hu %p", hu);
++	if (!scheds)
++		return -ENOMEM;
++
+ 	for (core = 0; core < rdev->num_cores; core++)
+ 		scheds[core] = &rdev->cores[core].sched;
  
-@@ -75,17 +74,7 @@ static int mrvl_open(struct hci_uart *hu)
+@@ -546,9 +549,9 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ 				    scheds,
+ 				    rdev->num_cores, NULL);
+ 	if (WARN_ON(ret))
+-		return ret;
++		kfree(scheds);
  
- 	hu->priv = mrvl;
- 
--	if (hu->serdev) {
--		ret = serdev_device_open(hu->serdev);
--		if (ret)
--			goto err;
--	}
--
- 	return 0;
--err:
--	kfree(mrvl);
--
--	return ret;
+-	return 0;
++	return ret;
  }
  
- static int mrvl_close(struct hci_uart *hu)
-@@ -94,9 +83,6 @@ static int mrvl_close(struct hci_uart *hu)
- 
- 	BT_DBG("hu %p", hu);
- 
--	if (hu->serdev)
--		serdev_device_close(hu->serdev);
--
- 	skb_queue_purge(&mrvl->txq);
- 	skb_queue_purge(&mrvl->rawq);
- 	kfree_skb(mrvl->rx_skb);
+ void rocket_job_close(struct rocket_file_priv *rocket_priv)
 -- 
 2.53.0
 
