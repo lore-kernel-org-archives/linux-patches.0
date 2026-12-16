@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434830;
-	b=ZoAIY3FLgNo0lh2mpbCRqh+mJSozOvJF5BuPZ5/0MPgz1nBAAzZHtG5O0bUfKFeHUZ6D
-	 c2JDw8fpDlHevaEroeU43AALANEVie2Ds1D6gGANJDONVzOOGp66jIK0UcsAro/HerX2N
-	 K6Uai6ykisLIYAbzYeeCNSYo3HKunHQBw5tczre90aJnllaEZba4Knvbr3gYtj6LS2HMK
-	 ExC4nrZyTO+OXpK3oGyIElsvtNpywcN+Hx/RPpfBxqJj3AbvoL8WaSVGBc+KztIYI90mV
-	 i7feL6dGpFOjp0djnIdnHeE42chB2z3f67r2b2/XAwp1s1lGuU6JYZW6uNXKCPEXt4A==
+	t=1797434833;
+	b=P12MtVffs2t3pLVLeD6ntkfPTlly+BuECiPQSbXM3GY1ovzVCQADu0xOj02JtzTQlawZ
+	 1PEa7cMLYOSU0IhjJ5ugxOI5KkXjaaxmA956NpypVFwmxYr6VWghey9boT47JHsgGa9jQ
+	 fo09vBpAbb2AeT4UBLh48o6Gz6+Euus2M+IZiesQYIigfVYNJKhYY4TcaYxC9h2d/MtRU
+	 zKTZ/L/BcPJocIjADgg7fFObMic+EhQIoOSmEHHMBUl+P9qdKiEz4+8JvzJMUNK3MvLtl
+	 OzHMXGb0d5886PG/6d8lZCMcL73kw6DUsU8MugGClFrXt62o94Euh8BIQRmYA/cGBkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434833;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=a8gTBl1G4uhSVZ00TF13RkpPmSllsbSPAaBxYspTa1s=;
-	b=DcSu5wAYc/Enzvqc1u9vGtjnztfF/yT5pbe5TOZYz1kXuFxIYhl5dvlNic4z5z8OkJic
-	 P/w7IPvGEPtt02qTuJGwGZmtIHldl/viytlmKOTBXvUBR8QYNipK6UJetIE09s/hULZS0
-	 t4k4mbyceBBB0UXVR0Uyt7k2/ri10oRPKn8A6vL1Lz1olZQ9CmuFd13Rm1i5WOqUxd0ti
-	 xEP5oA8S49Xv+0m4LMMfsigttiypa62W3IsEn0qs+N5p8/BlCL50DSwvW0HlaDsn+m2Ip
-	 ZCXD7kvf9dCS/VP0iIS5uQJEivjkMA3hOqdn+yhw3lqSy2c8NL5oz/KSQQzPaAXhddA==
+	bh=wdSu1AMc1mW+Q56+Re/wScbKzeQhDQVxY6m2HCq1a1o=;
+	b=q+wNAI24cDT5hcA1/8vqOnZl5Koa/cncnZIBQ/r7BvwMw/YtffPlk8THw5fN+yfvJ240
+	 yl/I+Dcm/cplb+OEvmvWh/F26OlXXxcUOgGomV1VvB7ExA8ytxy1xNaGfCsTjU92IZ60b
+	 OeUjAK1eEtVzVd4CvUs7O9vhNWNUJrVVjyrttrvmlyUEuFifbYQb2VUMLaZGAkSlBRWrU
+	 KFSf3jM5uinQNXBaOkBvoJavKc3rjzKZC6wHfqWsNwDAG1idVjDIqdzjIgp6rwAY9xax+
+	 zhUYCfNVSLqWjGMuH6BYqMMJs7JTq32V9ATUpfGDqUnvMZ/wyVLs+jkeWVbp2wB864g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dhdck96A;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zl0+Hixf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2384D606A321;
-	Wed, 16 Dec 2026 15:27:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2902606A322;
+	Wed, 16 Dec 2026 15:27:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dhdck96A
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776D71F01565;
-	Wed, 16 Dec 2026 15:27:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zl0+Hixf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 431B81F00936;
+	Wed, 16 Dec 2026 15:27:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434830;
-	bh=a8gTBl1G4uhSVZ00TF13RkpPmSllsbSPAaBxYspTa1s=;
+	s=korg; t=1797434832;
+	bh=wdSu1AMc1mW+Q56+Re/wScbKzeQhDQVxY6m2HCq1a1o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dhdck96ARrMrvIUak425M/Dp2DLe/GsXrnoVMAQJtcjVliz3uaDSopTNvQWubcwIF
-	 MNt9nbvJ+TrZy8lgivnyf0Xl45msdmvY9r9TbT0tepGbaZiMi3OOBYk+kfxj2k6xy6
-	 SLKkGXZ6rfTqOdFIKcmT787ur95TJaA3PSWRgmfg=
+	b=zl0+HixfjmkkhCwAvgfTtpYqv1sqt16Qaea8JmQXXSZb4yeixu50iGGwNxQJP8wde
+	 QCbDzImT+4+6/ylItTf5K50ywPbjdPSyU+ETz+2vpag1JrahMjMNm/WQQg1VmR7rjw
+	 1upbsCIk72+YIRlznAqqLZACwZNNtVmYz/3TDmIQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Amaan Cheval <amaan.cheval@gmail.com>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 7.3 0483/1124] gve: do not verify the XDP configuration on program or pool removal
-Date: Wed, 16 Dec 2026 15:43:44 +0100
-Message-ID: <20261216145354.579398298@linuxfoundation.org>
+	Zhao Li <enderaoelyther@gmail.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Subject: [PATCH 7.3 0484/1124] Bluetooth: MGMT: Retain the selected legacy advertising schedule ID
+Date: Wed, 16 Dec 2026 15:43:45 +0100
+Message-ID: <20261216145354.601796750@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,124 +67,103 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Amaan Cheval <amaan.cheval@gmail.com>
+From: Zhao Li <enderaoelyther@gmail.com>
 
-commit e6df06398b2c6f5ceff6c825bcf3b79794575af7 upstream.
+commit 5052141b19fe0ab2863a12a0dcffac9aac6c8006 upstream.
 
-gve_xdp() runs gve_verify_xdp_configuration() before it looks at the
-command, so the check also applies when a program is removed or an
-AF_XDP zero-copy pool is disabled. gve has no ndo_change_mtu, so the
-MTU can be raised past the XDP limit while a program is attached. From
-then on every removal fails with -EOPNOTSUPP.
+Updating the currently advertised legacy instance can schedule that same
+instance again instead of the next selected instance. Add Advertising
+stores the selected ID in the original request after mgmt_pending_new() has
+copied it, so the queued callback still reads the requested ID. Add
+Extended Advertising Data never passes the selected ID to its callback.
 
-The core does not expect a removal to fail. With a netlink attach the
-program cannot be removed until the MTU is lowered again:
+Pass the selected ID to both callbacks in the pending command's user
+data, and keep the request ID for the replies and completion cleanup.
+Extended advertising controllers do not rotate instances in software, so
+keep scheduling the requested instance there, as both callbacks do now,
+without cancelling the rotation timeout or looking up the next one.
 
-  # ethtool -L eth0 rx 1 tx 1
-  # ip link set dev eth0 mtu 1460
-  # ip link set dev eth0 xdp obj xdp_pass.o sec xdp
-  # ip link set dev eth0 mtu 4000
-  # ip link set dev eth0 xdp off
-  Error: gve: XDP is not supported for mtu 4000.
+Found by code review.
 
-With a bpf_link the release path ignores the error. The core warns and
-drops its reference while the driver keeps running the program:
-
-  WARNING: net/core/dev.c:10824 at bpf_xdp_link_release+0x194/0x1a0, CPU#0: xdp-hold/1293
-
-After that no program is listed on the device, but the driver still
-runs it on received packets and it stays loaded.
-
-Only run the check when a program is installed or a pool is enabled.
-Installing at an unsupported MTU is still refused.
-
-Reproduced on gVNIC in GQI-QPL mode (GCE n2-standard-4) on net at
-commit ef3e21c61baa ("net/tcp-ao: fix reset key lookup for IPv4
-segments on IPv6 listeners") with reproduce.sh at the Link below, on an
-unmodified kernel and without error injection; the output above is from
-that kernel. The script runs the equivalent of the commands above with
-its own XDP program, and the bpf_link case with a small loader. On the
-patched kernel both removals succeed, there is no warning, the program
-stops processing packets, and a new attach at MTU 4000 is still refused.
-gve_xdp() and the check are shared by the two queue formats that support
-XDP. On DQO-RDA (c3-standard-4, HW-GRO off, 2K RX buffers) the
-unmodified kernel fails in the same way and the patched kernel does not.
-Unloading gve there with the program attached at MTU 4000 hits the
-WARN_ON() in dev_xdp_uninstall() on the unmodified kernel and gives no
-warning on the patched kernel.
-
-drivers/net/queues.py passes on the patched kernel; drivers/net/xdp.py
-was not run, it needs a second host.
-
-The AF_XDP pool disable path was tested on a second n2-standard-4 VM
-(GQI-QPL, network MTU 3000), because gve only enables a zero-copy
-pool when one UMEM frame holds the device's maximum MTU. A zero-copy
-socket was bound at MTU 1460 with no program attached, the MTU raised
-to 3000 and the socket closed. The unmodified kernel logs:
-
-  Failed to disable zero-copy!
-  WARNING: net/xdp/xsk_buff_pool.c:160 at xp_disable_drv_zc+0xa7/0xd0, CPU#3: kworker/3:1/64
-
-After the warning the core frees the pool anyway, while gve still has
-it DMA-mapped and, if a program is attached, its queues still point at
-it. That last case was found by reading the code and not reproduced.
-
-On the patched kernel the pool is disabled and there is no warning.
-The same warning appears at an unchanged MTU when the queue counts are
-raised while the pool is bound, which gve allows when no program is
-attached; on the patched kernel it does not.
-
-This bug was found and fixed with the help of an AI coding assistant
-over an interactive session; it read the driver and the XDP core, and
-ran the tests above.
-
-Link: https://github.com/AmaanC/sticky-xdp
-Fixes: 75eaae158b1b ("gve: Add XDP DROP and TX support for GQI-QPL format")
-Fixes: fd8e40321a12 ("gve: Add AF_XDP zero-copy support for GQI-QPL format")
-Cc: stable@vger.kernel.org
-Signed-off-by: Amaan Cheval <amaan.cheval@gmail.com>
-Link: https://patch.msgid.link/20261204062857.730993-2-amaan.cheval@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: cba6b758711c ("Bluetooth: hci_sync: Make use of hci_cmd_sync_queue set 2")
+Cc: stable@vger.kernel.org # needs adjustments for <= 6.5
+Signed-off-by: Zhao Li <enderaoelyther@gmail.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/ethernet/google/gve/gve_main.c |   22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ net/bluetooth/mgmt.c |   19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
---- a/drivers/net/ethernet/google/gve/gve_main.c
-+++ b/drivers/net/ethernet/google/gve/gve_main.c
-@@ -1885,17 +1885,27 @@ static int gve_xdp(struct net_device *de
- 	struct gve_priv *priv = netdev_priv(dev);
+--- a/net/bluetooth/mgmt.c
++++ b/net/bluetooth/mgmt.c
+@@ -9278,9 +9278,9 @@ static void add_advertising_complete(str
+ static int add_advertising_sync(struct hci_dev *hdev, void *data)
+ {
+ 	struct mgmt_pending_cmd *cmd = data;
+-	struct mgmt_cp_add_advertising *cp = cmd->param;
++	u8 instance = PTR_UINT(cmd->user_data);
+ 
+-	return hci_schedule_adv_instance_sync(hdev, cp->instance, true);
++	return hci_schedule_adv_instance_sync(hdev, instance, true);
+ }
+ 
+ static int add_advertising(struct sock *sk, struct hci_dev *hdev,
+@@ -9364,7 +9364,9 @@ static int add_advertising(struct sock *
+ 	if (hdev->adv_instance_cnt > prev_instance_cnt)
+ 		mgmt_advertising_added(sk, hdev, cp->instance);
+ 
+-	if (hdev->cur_adv_instance == cp->instance) {
++	if (ext_adv_capable(hdev)) {
++		schedule_instance = cp->instance;
++	} else if (hdev->cur_adv_instance == cp->instance) {
+ 		/* If the currently advertised instance is being changed then
+ 		 * cancel the current advertising and schedule the next
+ 		 * instance. If there is only one instance then the overridden
+@@ -9411,7 +9413,7 @@ static int add_advertising(struct sock *
+ 		goto unlock;
+ 	}
+ 
+-	cp->instance = schedule_instance;
++	cmd->user_data = UINT_PTR(schedule_instance);
+ 
+ 	err = hci_cmd_sync_queue(hdev, add_advertising_sync, cmd,
+ 				 add_advertising_complete);
+@@ -9640,6 +9642,7 @@ static int add_ext_adv_data_sync(struct
+ {
+ 	struct mgmt_pending_cmd *cmd = data;
+ 	struct mgmt_cp_add_ext_adv_data *cp = cmd->param;
++	u8 instance = PTR_UINT(cmd->user_data);
  	int err;
  
--	err = gve_verify_xdp_configuration(dev, xdp->extack);
--	if (err)
--		return err;
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
-+		/* Removing a program must not depend on the configuration
-+		 * still being valid for XDP: the core does not expect an
-+		 * uninstall to fail.
-+		 */
-+		if (xdp->prog) {
-+			err = gve_verify_xdp_configuration(dev, xdp->extack);
-+			if (err)
-+				return err;
-+		}
- 		return gve_set_xdp(priv, xdp->prog, xdp->extack);
- 	case XDP_SETUP_XSK_POOL:
--		if (xdp->xsk.pool)
--			return gve_xsk_pool_enable(dev, xdp->xsk.pool, xdp->xsk.queue_id);
--		else
-+		if (!xdp->xsk.pool)
- 			return gve_xsk_pool_disable(dev, xdp->xsk.queue_id);
-+
-+		err = gve_verify_xdp_configuration(dev, xdp->extack);
-+		if (err)
-+			return err;
-+		return gve_xsk_pool_enable(dev, xdp->xsk.pool,
-+					   xdp->xsk.queue_id);
- 	default:
- 		return -EINVAL;
+ 	if (ext_adv_capable(hdev)) {
+@@ -9654,7 +9657,7 @@ static int add_ext_adv_data_sync(struct
+ 		return hci_enable_ext_advertising_sync(hdev, cp->instance);
  	}
+ 
+-	return hci_schedule_adv_instance_sync(hdev, cp->instance, true);
++	return hci_schedule_adv_instance_sync(hdev, instance, true);
+ }
+ 
+ static int add_ext_adv_data(struct sock *sk, struct hci_dev *hdev, void *data,
+@@ -9716,7 +9719,9 @@ static int add_ext_adv_data(struct sock
+ 				  cp->data + cp->adv_data_len);
+ 
+ 	/* If using software rotation, determine next instance to use */
+-	if (hdev->cur_adv_instance == cp->instance) {
++	if (ext_adv_capable(hdev)) {
++		schedule_instance = cp->instance;
++	} else if (hdev->cur_adv_instance == cp->instance) {
+ 		/* If the currently advertised instance is being changed
+ 		 * then cancel the current advertising and schedule the
+ 		 * next instance. If there is only one instance then the
+@@ -9758,6 +9763,8 @@ static int add_ext_adv_data(struct sock
+ 		goto clear_new_instance;
+ 	}
+ 
++	cmd->user_data = UINT_PTR(schedule_instance);
++
+ 	err = hci_cmd_sync_queue(hdev, add_ext_adv_data_sync, cmd,
+ 				 add_ext_adv_data_complete);
+ 	if (err < 0) {
 
 
