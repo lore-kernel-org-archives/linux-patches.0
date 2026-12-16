@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437915;
-	b=Pp4hvgv4S2JHe7sG60hYKa2Bv7eB9TalBv710fd/a9o1qbY2GRFeHC0Xa1ZLiTr2oQAt
-	 zcVbPhiJpa0pgaMevx1+jkloNSqucPRBHFIKCwEd3C/LTVDmal/0BYdPxgCp48AzzTDZX
-	 bVqr2l2mToaJ11SKAWCndirur8KQVizZrmVjwCl23z3ujfntJ1GSaUyggJ51f3F36ZIxX
-	 rgVC9u9rn5tKAV2Dj09RDhpT5QzL07D2aKqB/6u6JHwnqUi2CmsgshjTiz8/9PGbZ0M01
-	 uKET/xTNN8AeBcT3y6g7pcdLXcXxzMtG0L6j1GpGvkSutVSgxlNrwNR6AgdhBkEqoRQ==
+	t=1797437917;
+	b=QPDGalsvgB//c6sUF3oRCZj0UAi9eq42nrZ5FukzZaxDAPCAsXbah70wD2WhSWNatgXN
+	 +xgQzgQq46W8G+VYMf7XlXXYdsykzXLaNNfxkfaoAK3209TOZVzeSVsuLJp0E5mkcsooi
+	 uwsRFaqWZz1oLVD00bbPvx/2AafAnWkG1893VWevOlDwU14WR4k9FNE9glH9XYy196wUt
+	 Yb0s+0+IP11ufE7txSUohH0fF3+EuYMhF1A4IwVuwN7vRcGacnktcYTMqo7as5PPZL4B/
+	 VV/Y7OxU9IMuCAq36jd+WReY2CKsemxNa2VEBqXRsre0gnLUkZaf/fp/q82/qPIVZFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437917;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S3x3swy7X/AgNlsfrwahPJ5FUHF51vZ7FUCLlqnj6jo=;
-	b=dVu931VxXh7PZmiI1nN8ZfPM1BP7y7+Hb1EC3TK6BYaVXiO3wHID92ikV1BtD4bd7o8B
-	 HSB+HfdXQhlV4vRcpr9tt+HDVnB6k4B2R56897Q+8J8pJIoXM0J9FfP6oEJeEaUlGZrbW
-	 z/d0BMVYTU54rU48IElI/wp//Mpu8HdCX3BK/7yyWsk39XTT3dvaX/flqrVu6ji3NZQxx
-	 2edt7Fl0dQ9l6g/dEyIzBhCP2jJMMcBnzeKryK9e6Gu3BHaZQ4kZHigNPpyGP5JJwN74f
-	 8RxqNHuSQVQG6eE4q6qOvqbbd0bPg9zv9E3O/cjv9ky37HN9ZZpGG5NFHnVCTBnA5Tg==
+	bh=X11TIx7omKSOlKgFWQbWDljx3VCMer2jlIyHIZI9ix4=;
+	b=v4QfL8B38v9KSR9fwaMa2LRYcOAQqGNfAW6iiFV488uPjEZyvjJPSFwLsaWyoaQV40ih
+	 cy9ilr54CB+6XVnIUCXY4rAGCQKZT/CjSTuMWAN/sFDldfO+z4W6VKeeO87jDaUUvu9WI
+	 mzn70YNt72FMYhj1TCTkEkr1e44DLRvwm0fWgbE9AE/kALOzRB4qPVPCkwGK82MXgW1Da
+	 Ac0JBzQCBPF9OEFPzIzI9SRvqmZWjdFxbXAz/9uRbjfxhYTd5SyS50zj9DIdo7TWuIQ8W
+	 EN1F+atnXy9dTApzDRQg6BB3zv3l9F1IPxH+sWjM3RPoIMVSM69Hics3Oz7qVA+x4aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="P/8nYx2I";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cuMR0YUP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E70606A334;
-	Wed, 16 Dec 2026 16:18:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB3B1606A32C;
+	Wed, 16 Dec 2026 16:18:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P/8nYx2I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2A61F01565;
-	Wed, 16 Dec 2026 16:18:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cuMR0YUP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C4F81F00936;
+	Wed, 16 Dec 2026 16:18:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437915;
-	bh=S3x3swy7X/AgNlsfrwahPJ5FUHF51vZ7FUCLlqnj6jo=;
+	s=korg; t=1797437917;
+	bh=X11TIx7omKSOlKgFWQbWDljx3VCMer2jlIyHIZI9ix4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P/8nYx2ICDfbAi+Feo5uJ3w+kaKTbKYpq/eQPoSI48WrXVvgd1e/+Ld14i1TKIEMG
-	 C1Qz8VyKeoFfP9cjrjKAEdK6ErRON5CCmTJs1dB8c6G3acagpKLvZpyUTDNVjLt1pe
-	 qTwqJS488O/E7oLtM3gZTQ7a2Vj0nrIEEho098dw=
+	b=cuMR0YUPBEiqkczGQIIcDr9w/QtRZ7TDeM2CCv2QjCxIRVmxxCxJemb94goPVAXal
+	 i0Ridosm60lPwQZ20WlJhMNPhi3OfyhAAQPk4Ng0eEbmR7k9nMXu8cjgrcRbjV8p7V
+	 /bfUTUKYRKESTfW8NfmIYPdltWFyvVll2sRkALVg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Andrea Mayer <andrea.mayer@uniroma2.it>,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Haoxiang Li <haoxiang_li2024@163.com>,
+	Tung Nguyen <tung.quang.nguyen@est.tech>,
 	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 157/986] ipv6: rpl: unclone the skb before modifying the packet
-Date: Wed, 16 Dec 2026 15:40:16 +0100
-Message-ID: <20261216145333.315931736@linuxfoundation.org>
+Subject: [PATCH 6.18 158/986] tipc: fix memory leak on error path in tipc_mcast_xmit()
+Date: Wed, 16 Dec 2026 15:40:17 +0100
+Message-ID: <20261216145333.339104354@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,71 +69,45 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
+From: Tung Nguyen <tung.quang.nguyen@est.tech>
 
-[ Upstream commit 322fe17ee64e65bab4788a68f40879fe700a54ba ]
+[ Upstream commit 79356be1f0a4eec8912e22472257381332328db5 ]
 
-ipv6_rpl_srh_rcv() modifies the SRH and the IPv6 destination address
-without ensuring the packet data is writable. The skb may be cloned, for
-example by an AF_PACKET socket receiving on the ingress device.
-ipv6_rpl_srh_rcv() then writes into the packet data shared with the
-clone. A read from that socket can return the modified packet instead of
-the received one.
+If tipc_mcast_send_sync() fails to send a SYN message,
+tipc_mcast_xmit() returns without freeing the SKBs in the
+local queue.
 
-Fix this by replacing the existing pskb_expand_head() with skb_cow(),
-which also unclones a cloned skb, and still makes room for the new
-header. After patch "ipv6: rpl: fix skb->csum updates in
-ipv6_rpl_srh_rcv()", Segments Left and the destination address are
-written into the packet after this call. On failure, the packet is
-dropped with SKB_DROP_REASON_NOMEM.
+This issue was found through code inspection.
 
-Depends on patch "ipv6: rpl: fix skb->csum updates in ipv6_rpl_srh_rcv()".
+Fix this by freeing the local queue before returning from
+tipc_mcast_xmit().
 
-Found by the Sashiko review of an SRv6 patch, and reproduced in a VM
-without kernel changes or error injection: an AF_PACKET socket on the
-ingress device reads the modified packet. With this patch, it reads the
-packet unmodified, as it was received. The failure path was tested with
-failslab.
-
-Fixes: a2f4c143d76b ("ipv6: rpl: Fix Route of Death.")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925133807.32-1-andrea.mayer%40uniroma2.it
-Suggested-by: Kuniyuki Iwashima <kuniyu@google.com>
-Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
-Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
-Link: https://patch.msgid.link/20261206184514.38-3-andrea.mayer@uniroma2.it
+Fixes: dca4a17d24ee ("tipc: fix potential hanging after b/rcast changing")
+Co-developed-by: Haoxiang Li <haoxiang_li2024@163.com>
+Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
+Signed-off-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Link: https://patch.msgid.link/20261207031024.18775-1-tung.quang.nguyen@est.tech
 Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv6/exthdrs.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ net/tipc/bcast.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-index 5a2e222cdf901..8ce6f463228cb 100644
---- a/net/ipv6/exthdrs.c
-+++ b/net/ipv6/exthdrs.c
-@@ -587,15 +587,12 @@ static int ipv6_rpl_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
- 	skb_postpull_rcsum(skb, skb_network_header(skb),
- 			   -skb_network_offset(skb));
- 	chdr_len = sizeof(struct ipv6hdr) + ((chdr->hdrlen + 1) << 3);
--	if (unlikely(!ohdr->segments_left ||
--		     skb_headroom(skb) < chdr_len + skb->mac_len)) {
--		if (pskb_expand_head(skb, chdr_len + skb->mac_len, 0,
--				     GFP_ATOMIC)) {
--			__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)), IPSTATS_MIB_OUTDISCARDS);
--			kfree_skb(skb);
--			kfree(buf);
--			return -1;
--		}
-+	if (unlikely(skb_cow(skb, chdr_len + skb->mac_len))) {
-+		__IP6_INC_STATS(net, ip6_dst_idev(skb_dst(skb)),
-+				IPSTATS_MIB_OUTDISCARDS);
-+		kfree_skb_reason(skb, SKB_DROP_REASON_NOMEM);
-+		kfree(buf);
-+		return -1;
+diff --git a/net/tipc/bcast.c b/net/tipc/bcast.c
+index 4ae097cfcd2dc..74d92a77efad9 100644
+--- a/net/tipc/bcast.c
++++ b/net/tipc/bcast.c
+@@ -424,8 +424,9 @@ int tipc_mcast_xmit(struct net *net, struct sk_buff_head *pkts,
+ 		tipc_sk_mcast_rcv(net, &localq, &inputq);
  	}
+ exit:
+-	/* This queue should normally be empty by now */
++	/* These queues should normally be empty by now */
+ 	__skb_queue_purge(pkts);
++	__skb_queue_purge(&localq);
+ 	return rc;
+ }
  
- 	oldhdr = ipv6_hdr(skb);
 -- 
 2.53.0
 
