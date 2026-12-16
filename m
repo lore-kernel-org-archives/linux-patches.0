@@ -1,51 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444433;
-	b=VnPtziFa4qHylvNpsQracbRsDgbUBAmAZPYfBZ+whNF2eW2OyqpZ3F13PAaR7AYcicsY
-	 NVWGlRsXagOCFYvWZC8fx2smkVnHA12X+WfBWFn34kjMGpZo/1y1kO+37xZPKutqD6DBw
-	 a+TuJFVuPz5myYGtVtuNSh6f9garPL67nqqpPYArHg2yqvAdKjXXPirfMnxI0TrySNdB+
-	 j+4VSsePSmt9uKKI3Yy+18TSDnliqeYOrXqlhaihQES63zcxR6XcmbhLowqFi+sRhpIh6
-	 mXGJGu/Lznekjaph/W6mLz07bn9xWudTJmSXvirRo3frUQslX6GSu62SD03iMKONeVQ==
+	t=1797444436;
+	b=dETcS/b2UFmHgFV22OuCly+JYNkplfn0td0YvbTdsWqhNCKwiY4kfHg7aTbnVXuDxvl4
+	 ILhbdipqpQ+3cfMiBrxVuJwmgNPw10SSw43I92YLW9hRQlYO+xgujZlP2u31DWr99cDQ1
+	 oRR4p+Kabl9u4DZ9Vrb9TEdPZEvU1NJBwc1h2Ov2Bh3dAnEy6RbBhxxVM6cRN/mLmC5Py
+	 5Okooiyf1ZM5AheE0aOkDxH0SsZS1rNbqSo7aiqZ4HrYFhIRlxfLxaahW6jlqXNdsgL5G
+	 rMPT5fWSNrzx9MMQdPQdeZsYLWjWdwBw/WJEBUASOP/BlBtd+xPQMc2ZBHXwexy/1xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444436;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=XT7XqxggqjlrCbZN9OoX56S+jEtbtce9ZVAM059LCJY=;
-	b=ZZJunCfHi+Cy8S8D+vZflGs6CQbQgqGeKVTWJiyQ0aIt8lDxuINUG5MOPpicwkXfYAUF
-	 MhO6OujiQwwAo2cCz0rzRDHe/BoUOd24QxoFY0vDEH0Td8Zvm5OwfzXiZo24dopCDppWq
-	 5zUxv4rPkpZcxkjsqHogxQePn7RpXmsU/Uv2OOFPxCrJNFKSCRwy7xBCydWmz9MeVp2tX
-	 I2BPyZb3WNoPLJN7NzOk/etjsvSe80t+W/GU4LSx5C46372vzekWU2ESGvc6BOLzy0WXE
-	 edn2Wmhm+5k0HB5jWfXpqVYSeFweVxG20fRVqxB3AAthlyGBdhtKRoV2kSYFo5HVUmg==
+	bh=G/92EJaD5dGW1J1g0h8Z+CB/YXN9j9rjPZEnpRwtAJ0=;
+	b=ZA/3SX7IBuM6ojsGr0wZe1IrCk5zSKoxdaFcEFOa97hqBAHVq3l/biImP/VsJUKX/NBH
+	 dWnvygFTQ10Geeq2CHuc7UZGWYq+pdUKhalW7o5r/KrjxtmWcpYEF72K4k5uQFRKf6663
+	 vtF0AKV007iVtGT9FXjaBrZvZcPm5B6ejLQu1lOvdxFaDvLUPH3mzr1hKLoY3OP/G2Bnj
+	 eH3L1ND3S107en+7kNwPbNe1Fneuh3Zdq8wkPDwP0HZL7pj2NF1xAmLuhhlt3sjEE87so
+	 8eFwfzzh0Bo4s1RAaK0d9V5AEY/8DwjgirVdwH1yz4zNsDIgZNd+oVLsdxhtWlewwRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KD9TgwSQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l+TlfiiL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA1E606A695;
-	Wed, 16 Dec 2026 18:07:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5486D606A684;
+	Wed, 16 Dec 2026 18:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KD9TgwSQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8A2A1F01562;
-	Wed, 16 Dec 2026 18:07:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=l+TlfiiL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A6D1F00936;
+	Wed, 16 Dec 2026 18:07:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444433;
-	bh=XT7XqxggqjlrCbZN9OoX56S+jEtbtce9ZVAM059LCJY=;
+	s=korg; t=1797444436;
+	bh=G/92EJaD5dGW1J1g0h8Z+CB/YXN9j9rjPZEnpRwtAJ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KD9TgwSQh4wASWreH8Oom4mYnEB8rpdHvxH8hFjwzrUEF6p2BJkA8u7LXTYYMfPIm
-	 m/GPA+NtOq67FF5GFvSpbJXqwwhzyfVW8wHJxUPfxaSoZ9zvK3I1XAnDL6y6nHqYyw
-	 8LUMzyFMbI8wos0O1Lyh/SqBvUE8DlkqfN4MNEkk=
+	b=l+TlfiiLuRHYuSobium7PfuJKnm2HkadfO/33YiIZ3Sym6AHY1Ak8NLxO6kajMFFM
+	 WgIa1+4UkyitseR3ZZtY5goSn5LWIUGZIWkG1wlj+8K1psuCcM91u0qQ88A7iwwumu
+	 BZY01Pl1JLw+Fr9BOvvr9Ka5sJ+qFteckIip48Cg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Sil What <silwhat96@gmail.com>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 6.1 080/540] io_uring/sqpoll: report an RCU Tasks quiescent state from the SQPOLL loop
-Date: Wed, 16 Dec 2026 15:45:37 +0100
-Message-ID: <20261216145248.308203902@linuxfoundation.org>
+	Alexander Egorenkov <egorenar@linux.ibm.com>,
+	Peter Oberparleiter <oberpar@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 107/540] s390/sclp: Bail out on invalid GDS entry
+Date: Wed, 16 Dec 2026 15:46:04 +0100
+Message-ID: <20261216145249.008010172@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,62 +69,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jens Axboe <axboe@kernel.dk>
+From: Alexander Egorenkov <egorenar@linux.ibm.com>
 
-Commit 9ba31d002f5ff411bc6cb167c319bebd63f6c1fd upstream.
+[ Upstream commit a5ca5e4ba952ffc73da6901399609074465b5cb1 ]
 
-RCU Tasks only takes a voluntary context switch, the idle loop, or
-running in userspace as a quiescent state. An SQPOLL thread that always
-finds work does none of them. It never sleeps and never returns to
-userspace, being preempted doesn't count, and neither does the
-cond_resched() it calls when need_resched() is set. As long as it stays
-busy it's an RCU Tasks holdout, and anything that waits for an RCU Tasks
-grace period, like attaching a BPF trampoline or unregistering dynamic
-ftrace ops, is stuck until the thread goes idle:
+sclp_find_gds_{sub}vector() does not deal well with malformed event
+buffers consisting of GDS {sub}vectors. This can result in an infinite
+loop or an out-of-bounds memory read. Therefore, abort with NULL if
+* the next GDS header would exceed the given end boundary
+* the length in a GDS header contains an invalid value.
+  A valid length value in a GDS header should be at least as large
+  as the size of the corresponding GDS header (2 or 4 bytes)
+  but also not lead to exceeding the given end boundary.
 
-rcu_tasks_wait_gp: rcu_tasks grace period number 25 (since boot) is 10095 jiffies old.
-INFO: rcu_tasks detected stalls on tasks:
-000000009bb34416: .. nvcsw: 0/0 holdout: 1 idle_cpu: -1/31
-task:iou-sqp-2487    state:R  running task     stack:0     pid:2488
-Call Trace:
- <TASK>
- ? tctx_task_work_run+0x118/0x270
- ? io_sq_tw+0x3b/0x80
- ? io_sq_thread+0x2d5/0x800
- ? ret_from_fork+0x197/0x2a0
- ? ret_from_fork_asm+0x1a/0x30
- </TASK>
+Use the new macro in sclp_find_gds_{sub}vector() to iterate over
+entries of a GDS {sub}vector in a safe manner bailing out on the
+first invalid entry.
 
-Report a quiescent state at the top of each loop iteration. No request
-is being submitted or completed there, and all it costs is a check of
-->rcu_tasks_holdout in the task. This is the same issue that commit
-1a86a1f7d889 ("net: Fix rcu_tasks stall in threaded busypoll") fixed
-for threaded NAPI busy polling.
-
-Cc: stable@vger.kernel.org
-Fixes: 6c271ce2f1d5 ("io_uring: add submission polling")
-Reported-by: Sil What <silwhat96@gmail.com>
-Link: https://lore.kernel.org/io-uring/20261208141559.4153-1-silwhat96@gmail.com/
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Alexander Egorenkov <egorenar@linux.ibm.com>
+Suggested-by: Peter Oberparleiter <oberpar@linux.ibm.com>
+Fixes: 30c2df51173e ("[S390] sclp: event buffer dissection")
+Reviewed-by: Peter Oberparleiter <oberpar@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- io_uring/sqpoll.c |    6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/s390/char/sclp.h | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
---- a/io_uring/sqpoll.c
-+++ b/io_uring/sqpoll.c
-@@ -265,6 +265,12 @@ static int io_sq_thread(void *data)
- 	while (1) {
- 		bool cap_entries, sqt_spin = false;
+diff --git a/drivers/s390/char/sclp.h b/drivers/s390/char/sclp.h
+index 86dd2cde0f78b..96169d6b390aa 100644
+--- a/drivers/s390/char/sclp.h
++++ b/drivers/s390/char/sclp.h
+@@ -367,25 +367,35 @@ sclp_ascebc_str(char *str, int nr)
+ 	(MACHINE_IS_VM) ? ASCEBC(str, nr) : ASCEBC_500(str, nr);
+ }
  
-+		/*
-+		 * Ensure that even a busy thread will schedule voluntarily
-+		 * when needed, so that RCU quiescent states are handled.
-+		 */
-+		rcu_tasks_qs(current, false);
+-static inline struct gds_vector *
+-sclp_find_gds_vector(void *start, void *end, u16 id)
++/* Loop over all GDS {sub}vectors in a safe manner. */
++#define sclp_gds_for_each(v, n, start, end)						\
++	for ((n) = (void *)(end) - (void *)(start), (v) = (typeof(v))(start);		\
++	     (n) >= sizeof(*(v)) && (v)->length >= sizeof(*(v)) && (v)->length <= (n);	\
++	     (n) -= (v)->length, (v) = (void *)(v) + (v)->length)
 +
- 		if (io_sqd_events_pending(sqd) || signal_pending(current)) {
- 			if (io_sqd_handle_event(sqd))
- 				break;
++static inline struct gds_vector *sclp_find_gds_vector(void *start,
++						      void *end, u16 id)
+ {
+ 	struct gds_vector *v;
++	int n;
+ 
+-	for (v = start; (void *) v < end; v = (void *) v + v->length)
++	sclp_gds_for_each(v, n, start, end) {
+ 		if (v->gds_id == id)
+ 			return v;
++	}
+ 	return NULL;
+ }
+ 
+-static inline struct gds_subvector *
+-sclp_find_gds_subvector(void *start, void *end, u8 key)
++static inline struct gds_subvector *sclp_find_gds_subvector(void *start,
++							    void *end, u8 key)
+ {
+ 	struct gds_subvector *sv;
++	int n;
+ 
+-	for (sv = start; (void *) sv < end; sv = (void *) sv + sv->length)
++	sclp_gds_for_each(sv, n, start, end) {
+ 		if (sv->key == key)
+ 			return sv;
++	}
+ 	return NULL;
+ }
+ 
+-- 
+2.53.0
+
 
 
