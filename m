@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437984;
-	b=beH2cGykEaTkI4FjSgG68YXIqge7LgoY3b0G3aVXa6v1Or7afSwlTUFih6RJDCMOyDvn
-	 SZj/S9T2odHVvIhgpMvoQet00gOH5RopEdR2SKns1KXuRFEr5DhvwrpQMeb5ulym5UtW/
-	 fZc1ROEt4gB6bDpwypYQ2/kiUofA03oegvbSh7+xSFTC82VTzvDKreXjGdBg8Rz9L7SyN
-	 Ar78vnvFh3+8A0o+6JDp26D26nHZ46WKrklsiifR7vu52va25OU+K37cZi2gkn9Q0xSwJ
-	 Lwk3Jk/bEtg2weD8FTj6QkhjR42hWLxzMYIwCBL4eo61730ZCnuNPUQNJBmeH7xjJQA==
+	t=1797437987;
+	b=32/5BbK8aDPPX6VW+pHzUE5AtLHEWKLejZ6a88+ieu/BuRL82bsW/q+qsIg19uNtS+zI
+	 IfhsPeeUtxdTz9uWHf/qjbZN047ulEAij/IWslJ7WuXOgQBEPZZ9mPVO5AXyWE4qknb2C
+	 ARyTZ691PGVAq+rgg4zSYPXcqjjCqMgTAR/Pm5lfzOYt9p0SPyk9dozar6eyeQkBEP2Xu
+	 2+jur/tU81VXDDRwGsGB2UMEGBMGauRi7PYcJhETsE0q2bvcE4uvFe8kBI4xrOEZB04iy
+	 uYrmKohz86w7EEkAMDbT5aJiSYAz0keNjOfc1+RMt4lEMas68wHBtMTRJKLGRlor+4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437984;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=m2mlJALPHxQgvZlsZSFjH+kCzZ3LiyVL41zDgDFsNq8=;
-	b=aBtDg1s/X/ahAQNAYqOK/SkE9p7Q6SksFEwJ6V7odWv+rq66zHjD46PqY13ejKmaILQD
-	 FkEIIoteu1hkcl3a083p6/LOrKh4UrOCSXJ5m+36YnZ1OrgOFaxEKFEoQQlQTd4OaDx2K
-	 8z8wXnp7tW+XRY9fX6N/ksjXZnLI1+fVRrFEmCeJWePbENNxDvOokqr8zef6EL7UKfGkx
-	 qhP4/jwBoQZo2iiy8euMVvS32TjmQpzggTsLoYRvFfqgnCgqRlWDNJseBl6RxyzSxnIaS
-	 K/wjbLZt377x2WoFZVfsZbAZM3EinWxwtaMA6y+fxWm9KX5h2hqoCDKpPG1PfKnYPhw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=PX5grEW+9jOVcuYqQDsiQS7vpSXdK4c9qAuqk1YRuog=;
+	b=uVcZ5bVdGPYb0RdcNG3138k4SI0AVZaGREFJogxdQiPCGTCeMgxdahyNQKmai65fXtkG
+	 Q5FVDsud81M4gf0pBoRCGUp6TZYTrESABQPyWinzZndGXLeAQ6QpSgpyRxtOVWteI7vFD
+	 flr2y2K3SD4XDFXqajJeEty10WE4Ghx87mM0uigCN+Z9h2pSuXh348BtLtY/DDAcRvL5R
+	 tzKB9o7/lzcNp3xuyqq1mNiexuKCjWyEfypCT2JSphwinWkXYva94ATgf+ODevrf3PL71
+	 nWTkOhOvswLOq+pdrjvhjX/easNlj/jMXDHaD0yjDMUphB3OIo/7WPgg6KNOtV607Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15BXIXPZ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bqE+RL0v;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18CE4606A320;
-	Wed, 16 Dec 2026 16:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A77B606A322;
+	Wed, 16 Dec 2026 16:19:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=15BXIXPZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 698241F00936;
-	Wed, 16 Dec 2026 16:19:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bqE+RL0v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 304511F00936;
+	Wed, 16 Dec 2026 16:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437983;
-	bh=m2mlJALPHxQgvZlsZSFjH+kCzZ3LiyVL41zDgDFsNq8=;
+	s=korg; t=1797437986;
+	bh=PX5grEW+9jOVcuYqQDsiQS7vpSXdK4c9qAuqk1YRuog=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=15BXIXPZofJaMtDXPwxSeuXsZ2mkqOUqzghvf0nVl9Y9np/+o+iC4S+eKtiIOshSz
-	 jGMfblP37hb5kRgkUVXv/ZosTOQ6eA3HpzbRWRyQ7Nozhn7fAL8U93dxvFSf0vcyHr
-	 aiJMiRGguYZ2r2nUPzDC7TVCaIf6/9x+n0COIyqU=
+	b=bqE+RL0vk1zaNZyRZvNsu7rzY/6OITuAFhgvgOuPC9nYcqAsJNPpp0zDeCNgnqVSB
+	 RgybuFg61h8j1P2j36i/D8DjpZQN3FoYK58WL81KOrQcqRN+5/K+3YSCQAoh+zRcbI
+	 qer9vMjJhCaZejjkVTrFsx3x5Xpzd/ILIyZXId+w=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Adriana Kobylak <anoo@us.ibm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
+	Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>,
+	Joshua Crofts <joshua.crofts1@gmail.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 179/986] tools/bootconfig: Makefile: Create destination directory
-Date: Wed, 16 Dec 2026 15:40:38 +0100
-Message-ID: <20261216145333.810322030@linuxfoundation.org>
+Subject: [PATCH 6.18 180/986] iio: accel: adxl345: select IIO_BUFFER and IIO_KFIFO_BUF
+Date: Wed, 16 Dec 2026 15:40:39 +0100
+Message-ID: <20261216145333.832588094@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -63,48 +64,56 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.18-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Adriana Kobylak <anoo@us.ibm.com>
+From: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
 
-[ Upstream commit 8a0224da5f808694b1fd0d00e26f0c8dcad179b5 ]
+[ Upstream commit a107ee273c65414bfcf680b0bf1e9cf3c3365ce1 ]
 
-The DESTDIR path may not be available to the caller, such as
-when compiling the bootconfig tool from a Yocto native recipe. If
-the parent directory exists but bindir does not, install instead
-creates an executable file named after the directory.
+Since the addition of FIFO watermark support, adxl345_core.c calls
+devm_iio_kfifo_buffer_setup() and iio_push_to_buffers(), but the
+ADXL345 Kconfig entry does not select IIO_BUFFER and IIO_KFIFO_BUF.
+Building with CONFIG_ADXL345_I2C=y and CONFIG_IIO_BUFFER=n fails to
+link:
 
-Create the destination directory before installing bootconfig.
+  ld: drivers/iio/accel/adxl345_core.o: in function `adxl345_irq_handler':
+  adxl345_core.c:(.text+0x145c): undefined reference to `iio_push_to_buffers'
+  ld: drivers/iio/accel/adxl345_core.o: in function `adxl345_core_probe':
+  adxl345_core.c:(.text+0x1db6): undefined reference to `devm_iio_kfifo_buffer_setup_ext'
 
-Link: https://lore.kernel.org/all/59a5d7371b55a65e09b53273c283c51327d4cd5c.1796744114.git.edumucelli@gmail.com/
+Add the missing selects on the hidden ADXL345 core symbol, as done for
+ADXL367, ADXL372 and ADXL380, so both the I2C and SPI front-ends are
+covered.
 
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Link: https://lore.kernel.org/lkml/1584373766-3509-1-git-send-email-anoo@linux.ibm.com/
-Signed-off-by: Adriana Kobylak <anoo@us.ibm.com>
-Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: cf04212d1fe7 ("iio: accel: adxl345: add FIFO with watermark events")
+Signed-off-by: Alexis Bouzigues <BouziguesAlexis@JohnDeere.com>
+Tested-by: Joshua Crofts <joshua.crofts1@gmail.com>
+Reviewed-by: Joshua Crofts <joshua.crofts1@gmail.com>
+Reviewed-by: Nuno Sá <nuno.sa@analog.com>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/bootconfig/Makefile | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/iio/accel/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
-index 90eb47c9d8de6..d87eeed6f91ca 100644
---- a/tools/bootconfig/Makefile
-+++ b/tools/bootconfig/Makefile
-@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
- 	./test-bootconfig.sh $(OUTPUT)
+diff --git a/drivers/iio/accel/Kconfig b/drivers/iio/accel/Kconfig
+index 0f61caf129bc1..a0cb146ac25a2 100644
+--- a/drivers/iio/accel/Kconfig
++++ b/drivers/iio/accel/Kconfig
+@@ -63,6 +63,8 @@ config ADXL313_SPI
  
- install: $(ALL_PROGRAMS)
-+	install -d $(DESTDIR)$(bindir)
- 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
+ config ADXL345
+ 	tristate
++	select IIO_BUFFER
++	select IIO_KFIFO_BUF
  
- clean:
+ config ADXL345_I2C
+ 	tristate "Analog Devices ADXL345 3-Axis Digital Accelerometer I2C Driver"
 -- 
 2.53.0
 
