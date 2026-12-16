@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435240;
-	b=1CbAl/ieWNVeQg7nF1+VHXkcetN9HFp15ajsdSs3lRXj/lnkq/YAAsXeLyqC2fawTxHq
-	 PZyIp7YaX//LkoglUi6sLwA2eapZ6XDKF2yZ5OxM8mtnrO09q5uxivyh231fAxmyiLH94
-	 eMEt8xhEsueXfUt2FXX2szHmPH1PQO0pyQkJWVtH/zk6ecu2uR8za6VDjB68/uRzp9Ops
-	 AC2+9oEIdSGIjsJBNFCkiWEte6asAqEAoB6tvvIJHSF5ueVMhieJeRCRrB1gU1B8q7kT4
-	 4CXwriHlMnlogIhujjVGppbZ91slaeWCQjiZIdxf6BEjYeVQ9u9nGi259jRWp+JS68A==
+	t=1797435243;
+	b=fNkPwUdDDPf4dJYGXe3tx5fsClDhLeaCRUvX3NDYhz1oZn4qEm8yxKpPnwkg9v4rQGTd
+	 XREPS66LHehSh/S5IFwPL5YM3iz6ofeAzHgfCqXiGGp0zlyJ1h8eLcCQUcAyau1+o7Tgx
+	 r3CQXhLaNNU6o/uP07QKEVjI/Krzcw1ukhfmGm/z9qEgw87INZu8MIeUuBQQFAe+BjAmb
+	 OsLs0/zF28zvBiTlx4jwhDv8auLe3wT6TNCfKcO6bwXMPJPzAulsP2iQheaYMhq1AQGLV
+	 huVubCeDSa/9h30AL9s5M1dowbAC0WmRabIHHpB1gmNf06lHDdwGGxkHNjpH2DknT0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435243;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HhliKqO5Wk+YRa1455rJi+707dTUDpx4rks1k5WLNr8=;
-	b=lghjgmfRDJyqfs5P75NvXISQfgaeymeh7upSUzgx5NSz2yUeq98rI8T7lsSjHm9+IM3g
-	 3XLMPoZjgU6bdDJ/Ah6W6vLvPkVamswaaTnMMlWcq6wQW+vcKfwoQiJddJkNnAS+xGNDf
-	 Sfj+qWEkW3RVoD79K5heBrXBoh8d0/DmSGBYlNufJzbD63JNjXDu+g/xcfgmWQ2yH7X4C
-	 7Y58wHhtwyuSzI1bpPeuBIDbbzyOVJGj0YI7F0Vuyt38v8j5UJgXijJeP+p7+lKTbs3RF
-	 5Sz9PNsMvaqwSMJHtuEvkpxX3ar9DWB8FsEJfm/A20XIxO/VWew2UkVkc637+mvFPQQ==
+	bh=XztnJ1GsjWyVbf8ru6QfdWTplDGGUh5Yo7uRuPCXbt0=;
+	b=ZY8DsppPYAVCOot/hAPEifYmtus+Gme00+aeFnO4SEtOmTm+vvfzyJUIuKQoV3luHSQA
+	 x33svQf2Vy4fHWezYk6CvkNMUDaIo7/ge2CkHmO2OflFJh9x3nIcS0nRPGvGwrpSkj4Y5
+	 KIBraqzhbOJKPtsOcB/GOiRd5ZpizhRgvpEAX42IoC36sGb6689Ks7EG+HOvW6wY7lwIG
+	 W+9C7G3DsWagU1Ajbp858xO/AkHYmXAzgHLriQx9K6QoH5CWSJJCVcVBEHPjCuNcGa1cK
+	 yTn8n30gk1vsypyn8RV6up+hgbovwb4fMCrFLj//t43GSIfe+N4W/FNtmUsu3UcPm6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dd6xF0Po;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGBy5eIc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 682A9606A31D;
-	Wed, 16 Dec 2026 15:34:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B956606A324;
+	Wed, 16 Dec 2026 15:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dd6xF0Po
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFFD1F00936;
-	Wed, 16 Dec 2026 15:33:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGBy5eIc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 722841F01562;
+	Wed, 16 Dec 2026 15:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435240;
-	bh=HhliKqO5Wk+YRa1455rJi+707dTUDpx4rks1k5WLNr8=;
+	s=korg; t=1797435243;
+	bh=XztnJ1GsjWyVbf8ru6QfdWTplDGGUh5Yo7uRuPCXbt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Dd6xF0Po00y0lkcalRgWZWN2eTTk7i8IfWTVBqAu/t+0QCdwqjzdT7woWX4AfDdyJ
-	 /CwbawuU8Of5ykJh0jbY+8WQKjnNq2SfS86jiQbs9fZvfzxSeddnE/brtO/sgA2Kia
-	 sFRdIIYP9grhgvjldTPsO+NdFqk9jgXG6uPTJsSc=
+	b=HGBy5eIcuOUbU5F63IcsXmYsVbS2kdpQiIL/R56yNy9byEB4wfc0LFTojF6iHPa3L
+	 9QYoOFU7isEqyxbLxiiKczVAPgnsBxyOEa0kfunhvmX0zwKj9rCIZ2GioUOhm/UekR
+	 axUhykUZDtXWPzRsLcF99SY/xISBNmOWQ+2dS3GU=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	chong li <chongli2@amd.com>,
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>
-Subject: [PATCH 7.3 0630/1124] drm/amdgpu: post the ASIC after the reset done at init time
-Date: Wed, 16 Dec 2026 15:46:11 +0100
-Message-ID: <20261216145358.412462033@linuxfoundation.org>
+Subject: [PATCH 7.3 0631/1124] drm/amdgpu: use a single clear entity on some chips
+Date: Wed, 16 Dec 2026 15:46:12 +0100
+Message-ID: <20261216145358.436669245@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,44 +67,39 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: chong li <chongli2@amd.com>
+From: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
 
-commit 458fbc43a2631031219794deaf1e7b67669349b4 upstream.
+commit 84fecc06db52138d196ca9a69d8cbaa514aecf8d upstream.
 
-When the driver is reloaded, amdgpu_device_init() resets the ASIC but
-does not post it again, because BIOS scratch register 7 still reports
-ATOM_S7_ASIC_INIT_COMPLETE after the reset.  psp_sw_init() can then
-read the PSP runtime database before the PSP is ready.  SCPM is
-detected as disabled and the PPTable upload fails with "Failed to
-transfer pptable to SMC!".
+Workaround to fix failing tests until the root cause is
+understood and fixed.
 
-how to fix:
-Set has_hw_reset after a successful reset on init, so that
-amdgpu_device_need_post() returns true and amdgpu_device_asic_init()
-is called.  The ASIC init returns only after the PSP is ready, so the
-PSP runtime database is valid when it is read.
-
-Signed-off-by: chong li <chongli2@amd.com>
-Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Fixes: 3a6f6eeb3db5 ("drm/amdgpu: give ttm entities access to all the sdma scheds")
+Signed-off-by: Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>
+Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit 277773a29c7f24dfae124ec68de1bbcd8531d300)
+(cherry picked from commit ce9e54fa831ba82a0b084b76d7c4d84e689dbd6c)
 Cc: stable@vger.kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c |    7 +++++++
+ 1 file changed, 7 insertions(+)
 
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -4072,6 +4072,9 @@ int amdgpu_device_init(struct amdgpu_dev
- 				amdgpu_reset_method = AMD_RESET_METHOD_NONE;
- 				r = amdgpu_asic_reset(adev);
- 				amdgpu_reset_method = tmp;
-+				/* Post again so that the PSP is ready before it is used */
-+				if (!r)
-+					adev->has_hw_reset = true;
- 		}
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_ttm.c
+@@ -2377,6 +2377,13 @@ void amdgpu_ttm_enable_buffer_funcs(stru
+ 	sdma_ip_version = amdgpu_ip_version(adev, SDMA0_HWIP, 0);
+ 	if (sdma_ip_version == IP_VERSION(7, 0, 0) || sdma_ip_version == IP_VERSION(7, 0, 1))
+ 		num_move_entities = 1;
++	if (amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(9, 4, 1) ||
++	    amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(9, 4, 2) ||
++	    amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(9, 4, 3) ||
++	    amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(9, 4, 4) ||
++	    amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(9, 5, 0) ||
++	    amdgpu_ip_version(adev, GC_HWIP, 0) == IP_VERSION(12, 1, 0))
++		num_clear_entities = 1;
  
- 		if (r) {
+ 	adev->mman.clear_entities = kzalloc_objs(struct amdgpu_ttm_buffer_entity,
+ 						 num_clear_entities);
 
 
