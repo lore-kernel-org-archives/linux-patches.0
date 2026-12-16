@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441748;
-	b=gGZ1NYCYPLVJX6YHeVHRg6cbHNjkQb9tUAl6dSgRjwECOBPFSpxc+fIo7pXgExlbf8si
-	 tMxT34GbnMQtlgj8DYmgKA+sQ0if/jhk3xTbLFEnlMNJeSyvEKBB55EDfFzq0sZkQi8RI
-	 /3whx73N7xIgMipnfL8SxN1olfZ136KnshHPOm2PMZAX+kh08kYgYL/50SqtCxzGcMQ7A
-	 LZMK3jfQ3S0RfmUVgPR9lAOfKd4O3doh7YohwgJwRVxwMUURXmwT/tRDH0/B9gKt2GviR
-	 gOvIUCjH26qS2nVKm9nWXRPcW2QomG+yHw+cT5J+FBw0wrj4K5/xhi2XcyT2894OwUg==
+	t=1797441751;
+	b=2/1G6IVHG/EOMYLytKwjtH+w5FHrDcNged2yCWnKIOolQ8/iPEa/2YS5v4EEOnhcap5i
+	 knurhCaMMvuSlP52hxbTBJYdraMOqh1WkpZnjNaUoYsi4oUk8MOOtnmqV4xKSk2YKPslU
+	 R5avVrlVSCW4qbsF8ZTpefgEvVIYP9xixs8gNMKn8FJF5KpE2gYDibQqtMc0l/XnIhUGb
+	 hxWvLowiMNm4J7jSkn8d1ZnG0VAgaIZCvPCAityF7LDxZ21b5YTZ81RTtvW0mbthrsJ9y
+	 RykwnY5UwB6NzsHXa2aK+H6OSW+eNoBl0q+36mFGHkpZFSVfdbuZmbonoVeqmcFd/JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441751;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=SawVTmnCkqvsTTdOwQtQE49+bJCmxQ86KEBT/A7L/eY=;
-	b=o8OIXggAhS8LAOmnevRqV4pI36YbChX6OUtwbtIx44ouy0XwNetJyioB5xJ13CKGSgpj
-	 nRBYvNQ2SGnnNM4Qexl1rd4tftxLfTDDU0NWacxZT16Ximzz77A8Av814fXIceOsF0FEv
-	 XvJu73kEGwEy4KbVJz8KoXf6Il9bLNTTDvbg0lxO8JCzMSe0NmRNKPZsVNbCXlbKRStY5
-	 34ZRHeCE0f//O3/x67TjtqwCXVscmsntdFRp0BhLCpeVD4jXtAiYR993kQ0v5TEjiqltx
-	 uWQY+HLacg8SH+nJefk+/TZzfXCwcipqF8QS/7jNiMnYKESXwUgltpn8VR+86rg2iHQ==
+	bh=Km8JNbV5EmME0+yHnXHG583MMNC7tOJasqh/me82uIM=;
+	b=TMeI5nk86mus0quE190LeMTr9ymuEAK/8zuvLJ+JS/lFhKv7U+YeywwkjGf4S6c04hH8
+	 b1cubHF9UU2j+Tdm6uopgdZp5KaZRnpVEzqgc6Bsr6g+GtlPfhKhrYIAOzNlvbEX/+K19
+	 iyLMKiRl6lhPHnm/nswWHWCBLx+okxdLwsyUchCH8h4CKqEHUPkyM8a4jG32eFSj1dr5K
+	 +fvPU4zLYFisJe0KUdyNB6ZBpa51aY5TqnPZJrfCTyydcVRRaMyvVnOCuFquOOX5YMUAz
+	 AiiiVZZP5N8HqRXE3Yj6WjdF1RhQ+DujbsfqaFDxz+TMvMGSkZw+nqrmmRbGWiUyctQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n94ZLezu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vN0HkXI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89EE606A31D;
-	Wed, 16 Dec 2026 17:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E3AA606A31D;
+	Wed, 16 Dec 2026 17:22:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n94ZLezu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 365571F00936;
-	Wed, 16 Dec 2026 17:22:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vN0HkXI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F265F1F00936;
+	Wed, 16 Dec 2026 17:22:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441748;
-	bh=SawVTmnCkqvsTTdOwQtQE49+bJCmxQ86KEBT/A7L/eY=;
+	s=korg; t=1797441751;
+	bh=Km8JNbV5EmME0+yHnXHG583MMNC7tOJasqh/me82uIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n94ZLezuh144AMOKlgVLYZntmobha/AfR2M95zfTf/+MjFcxVgPRZhpO0glAIxyBH
-	 HAGPx2tb4XwjCJ8No9jGn/3wkni6Tzo9a2n+oV1WEVJljlGibQ5yg6pwALG9yZpyNF
-	 2i9O75CPhxwwh5go4W5/oVwLyV/9Hc/6kOGcFdVM=
+	b=0vN0HkXIxnpoqNzoHzb8rwknWJ732RNO+IJuiXxgNEb7tQK026B7JaDKkKI5R12PM
+	 kyrFihqKuzijAdQ/dEEPj/NwX8dgC15Wj+xMuaC0kfMiy90FXMeaUPhAGwIBFIq9PT
+	 wV7bMKqgQe6OSOEwle1Y2WBMKSdbX+hJ63AV0yRo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	stable@kernel.org,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH 6.12 535/747] usb: gadget: udc: Clear a pending connection when starting the UDC
-Date: Wed, 16 Dec 2026 15:50:05 +0100
-Message-ID: <20261216145320.268099696@linuxfoundation.org>
+	Ben Grisdale <bengris32@protonmail.ch>,
+	CK Hu <ck.hu@mediatek.com>,
+	Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Subject: [PATCH 6.12 509/747] drm/mediatek: dsi: Fix handling of long packet reads
+Date: Wed, 16 Dec 2026 15:49:39 +0100
+Message-ID: <20261216145319.648465336@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,59 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Alexey Charkov <alchark@flipper.net>
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-commit 39fbb9ba8831ca5af2792af50d9d9a02dbe710a3 upstream.
+commit cabef82ea8fe03327c35590c2e55625e2874720f upstream.
 
-Since commit 62911bc82b03 ("usb: gadget: udc: skip pullup() if already
-connected"), usb_gadget_connect_locked() returns early when
-gadget->connected is set. A connection requested while the UDC is
-stopped sets that flag too, without enabling the pullup. A later
-gadget_bind_driver() or soft_connect "connect" then finds it set and
-never enables the pullup, so the host doesn't see the gadget until it is
-unbound and bound again.
+mtk_dsi_host_transfer() decides where the payload starts in the
+received data based on the byte count returned by mtk_dsi_recv_cnt(),
+treating anything longer than 2 bytes as a long packet.
 
-This happens whenever a UDC driver reports VBUS through
-usb_udc_vbus_handler() while no gadget driver is bound, e.g. when a
-Type-C port controller switches the controller to the device role at
-boot, seconds before userspace binds a configfs gadget.
+This breaks long read responses with a 1 or 2 byte payload: they are
+treated as short packets, so the word count from the packet header is
+copied into rx_buf instead of the payload.
 
-The pullup is never enabled while the UDC is stopped, so clear
-gadget->connected once it starts. The bind connects according to the
-VBUS state that the core tracks anyway, and a function that deactivates
-the gadget during bind still has the connection recorded for
-usb_gadget_activate().
+Fix this by checking the packet's data type instead of inferring it
+from the length.
 
-Fixes: 62911bc82b03 ("usb: gadget: udc: skip pullup() if already connected")
-Cc: stable@kernel.org
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
-Link: https://patch.msgid.link/20261117-udc-connect-v3-1-9413b491d213@flipper.net
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 21898816831f ("drm/mediatek: add dsi transfer function")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+Reviewed-by: CK Hu <ck.hu@mediatek.com>
+Link: https://patchwork.kernel.org/project/linux-mediatek/patch/20261105-mtk-dsi-long-read-v1-1-0b6d9b67c011@protonmail.ch/
+Signed-off-by: Chun-Kuang Hu <chunkuang.hu@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/usb/gadget/udc/core.c |   10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/mediatek/mtk_dsi.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
---- a/drivers/usb/gadget/udc/core.c
-+++ b/drivers/usb/gadget/udc/core.c
-@@ -1235,8 +1235,16 @@ static inline int usb_gadget_udc_start_l
- 	}
+--- a/drivers/gpu/drm/mediatek/mtk_dsi.c
++++ b/drivers/gpu/drm/mediatek/mtk_dsi.c
+@@ -164,6 +164,10 @@
+ 	(type == MIPI_DSI_GENERIC_READ_REQUEST_2_PARAM) || \
+ 	(type == MIPI_DSI_DCS_READ))
  
- 	ret = udc->gadget->ops->udc_start(udc->gadget, udc->driver);
--	if (!ret)
-+	if (!ret) {
- 		udc->started = true;
-+		/*
-+		 * The pullup is never enabled while the UDC is stopped, so any
-+		 * connection recorded meanwhile was only a request. Forget it,
-+		 * so that the next usb_gadget_connect_locked() enables the
-+		 * pullup rather than returning early.
-+		 */
-+		udc->gadget->connected = false;
-+	}
++#define MTK_DSI_IS_LONG_RESP(type) \
++	(((type) == MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE) || \
++	((type) == MIPI_DSI_RX_DCS_LONG_READ_RESPONSE))
++
+ struct mtk_phy_timing {
+ 	u32 lpx;
+ 	u32 da_hs_prepare;
+@@ -1147,7 +1151,7 @@ static ssize_t mtk_dsi_host_transfer(str
  
- 	return ret;
- }
+ 	recv_cnt = mtk_dsi_recv_cnt(read_data[0], read_data);
+ 
+-	if (recv_cnt > 2)
++	if (MTK_DSI_IS_LONG_RESP(read_data[0]))
+ 		src_addr = &read_data[4];
+ 	else
+ 		src_addr = &read_data[1];
 
 
