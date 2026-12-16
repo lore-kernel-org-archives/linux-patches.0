@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438026;
-	b=Jzqvek9FM+AQZtClC3mOm2qPEDKwDNdSD+Q2DDv9o4dHSShCtQBZ4ni4PgO6mBMRCaoq
-	 Ur2qnKjUd3EdQ4f6P0qKTVaY+SesQimyTn5SUlmbOZyUcZszVqrUM+etS2dYSKBn9fe13
-	 ANKiNyZd1ttnRY1BZOARIpWO3oMxypYXb1oHT8aOvxqO3nSWi++qE56uie/x8r0d2/M1x
-	 ibGK+tyeAvTBdtahRYQeSOyMS0ogyxT8kNtxcVIRpeLFCGPxTdJdVl9Y3qRF4MQzO5MLU
-	 BzzXJgaBOINj3eIyC2KciOl6FeuwO/CSkjLdsav/HICufN4iWR7HR4zEKVBtbTOdWgQ==
+	t=1797438029;
+	b=M85tGIT3FSs6HafQ/XGxMREOIkBETgUNgiD8R9X0M3UKIK0YFYZirWHLXyg/Yu5qZC+q
+	 cpoRiWBMW9/F9e2n4Vo0TQhTAUnBzci2xJ1iONnvlH7EryDs+Z3WFElq3KFaBVS1aN9PA
+	 6R18MT2GM2K1Pde3/D1FHTUHjVILdSlJFRaszVxMXFkRaQ5Qwuy9ClK0gCbdyTKmm2fA9
+	 3EgDcwGMe0w4fGubLy9pmhd2QG9+uF4Txy/pmX/UjTcxs9m/Xu9n3ivvomYtCYCujTNN/
+	 3H0nC6beMkPsth3sGktLSyyamVQVPUURSiiDeEeid2Me2aIuTePUJtzhfK7ZfzH6znw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438026;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=boZO5vPzSrWl8HzjWck+NfjO9hpq7lVSWQ+ss59vyGc=;
-	b=SMu+eWlrs4gkul73SqNqRZhtFuJFlUatj3Qv9GKI0xGF1kCJTSBDsvJJewQ0d9gsFk8u
-	 wICIK3nsr3ezoxEGzU2RIaQK3dZj4BeAq6SC4kVyXWSiGXw/s65aVwquptW3AEJl+VWKZ
-	 a3TNX89vlyRAwE60HF1XmFwNZGkXZKnGKhkF0CNsdK6lK86Lpg7FqIFQMfYEg0gg1h++R
-	 +GVqZze/SyyYWcJCSBAuNuSB5jrZZEtZEFjxUaPr7ofaUa5XWv2n1sL7eYChGFxbUfcIH
-	 J0HlVbwcr9WpR6L7XO0cKWizCkyom6Fb9yYsdwhI33ihjamBx+gOsFo6YgqO9xw7fJA==
+	bh=H2BJSayrSr7AjXeuuotknyL+6FpZ0NaevkiM2CH1nMM=;
+	b=qEFH11mmkV8mCLR2L8QN2AvZA8kIOG7nWXLtiQdhO6g3IyPTGkSTR0e0ktmv0Le8XCGR
+	 DTHjZ20FvbDMlxiDxkeInbraUwiDfC3GatHaVygLSb8ZpnSa1hMx+3+08+4iO6L+2xREX
+	 DiW/zvzr4SLcZXRo6+X+jW7G5RfLed0CWumJIeQxbXxaeKWxUG4TxIdplpTj2Y6PSlQmS
+	 q+arw/b+x+/Cas9LtFUYApwe1f7836lfJBovn1GNv7r12IfCI1gOgcbstdBs98FN4przi
+	 J7ZYEDZKWTVGuIkuZHHPIAzkCQnIZEuAHej5ssX66419HHd1KDDyNhogLlM3TbVhqAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S2bbHoDH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKGJgrI3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AB4606A329;
-	Wed, 16 Dec 2026 16:20:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0600A606A321;
+	Wed, 16 Dec 2026 16:20:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S2bbHoDH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5415F1F00936;
-	Wed, 16 Dec 2026 16:20:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tKGJgrI3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24AC51F00936;
+	Wed, 16 Dec 2026 16:20:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438025;
-	bh=boZO5vPzSrWl8HzjWck+NfjO9hpq7lVSWQ+ss59vyGc=;
+	s=korg; t=1797438028;
+	bh=H2BJSayrSr7AjXeuuotknyL+6FpZ0NaevkiM2CH1nMM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S2bbHoDH8nERpr5Lr9MLKIxn7XnM159cIycYvCUu/J36NIWJHNH/7YUfCJgIKimXt
-	 G+rHEdMX76YVusIssGIvceKiBnKQVna7VBIeMcwIfefEKENlEo078gjMDxWMhV6mpG
-	 HlTYir+4Go2XMmYFn70UgsnsN32tcjje+LwQA3WM=
+	b=tKGJgrI3/rM242fj4R0zHCIBvAIYziseQRzLMPDZIzkQa4U3BwnXH+bq2nTPFoOuL
+	 6eC1CSjA1C7MzaOQBhBdFGl2shnmaSLf0/m4h66nJm3gstTfGGq0U8D4wQplVU4t8O
+	 e5kgcGii+ljGzjT5Spwx76Bk7u7ipDFj/K0/9bWc=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Nikolaos Gkarlis <nickgarlis@gmail.com>,
-	Leon Romanovsky <leon@kernel.org>,
+	Saad Anjum <saadanjum239@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 196/986] RDMA/nldev: Reply to RDMA_NLDEV_CMD_STAT_DEL with its own command
-Date: Wed, 16 Dec 2026 15:40:55 +0100
-Message-ID: <20261216145334.184499541@linuxfoundation.org>
+Subject: [PATCH 6.18 197/986] pinctrl: mediatek: common-v2: Fix of_iomap() error check
+Date: Wed, 16 Dec 2026 15:40:56 +0100
+Message-ID: <20261216145334.206270084@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,36 +68,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Nikolaos Gkarlis <nickgarlis@gmail.com>
+From: Saad Anjum <saadanjum239@gmail.com>
 
-[ Upstream commit f3980f8abd2d111c7a9057130e7fa926ae908b0f ]
+[ Upstream commit 784118478160751016b3bc437d009890fa20f3f7 ]
 
-nldev_stat_del_doit() replies with RDMA_NLDEV_CMD_STAT_SET. Use
-RDMA_NLDEV_CMD_STAT_DEL.
+of_iomap() returns NULL on failure, never an error pointer, so the
+IS_ERR() check in mtk_build_eint() can never be true. The check was
+carried over from the previous devm_platform_ioremap_resource_byname()
+call, which does return an error pointer, when the EINT registers were
+switched to being mapped with of_iomap() to support multiple bases.
 
-Fixes: b389327df905 ("RDMA/nldev: Allow counter manual mode configration through RDMA netlink")
-Assisted-by: LLM
-Signed-off-by: Nikolaos Gkarlis <nickgarlis@gmail.com>
-Link: https://patch.msgid.link/20261101141521.2426198-3-nickgarlis@gmail.com
-Signed-off-by: Leon Romanovsky <leon@kernel.org>
+If mapping one of the EINT register ranges fails, for example because
+the device tree node lists more "reg-names" than "reg" entries so that
+of_address_to_resource() fails, or because ioremap() itself fails, the
+NULL pointer is stored in hw->eint->base[] and probing continues.
+mtk_eint_do_init() then calls mtk_eint_hw_init(), which writes to
+eint->base[i] + regs->dom_en, causing a NULL pointer dereference
+instead of a clean probe failure.
+
+Check for NULL and return -ENOMEM instead. The existing error path
+already skips NULL entries when unmapping, so any ranges mapped before
+the failure are still released.
+
+Fixes: 3ef9f710efcb ("pinctrl: mediatek: Add EINT support for multiple addresses")
+Signed-off-by: Saad Anjum <saadanjum239@gmail.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/infiniband/core/nldev.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/infiniband/core/nldev.c b/drivers/infiniband/core/nldev.c
-index b1a6a61490a13..7fcad8b9b05eb 100644
---- a/drivers/infiniband/core/nldev.c
-+++ b/drivers/infiniband/core/nldev.c
-@@ -2242,7 +2242,7 @@ static int nldev_stat_del_doit(struct sk_buff *skb, struct nlmsghdr *nlh,
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+index 4918d38abfc29..31505d2e882db 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.c
+@@ -397,8 +397,8 @@ int mtk_build_eint(struct mtk_pinctrl *hw, struct platform_device *pdev)
+ 
+ 	for (i = hw->soc->nbase_names, j = 0; i < count_reg_names; i++, j++) {
+ 		hw->eint->base[j] = of_iomap(np, i);
+-		if (IS_ERR(hw->eint->base[j])) {
+-			ret = PTR_ERR(hw->eint->base[j]);
++		if (!hw->eint->base[j]) {
++			ret = -ENOMEM;
+ 			goto err_free_eint;
+ 		}
  	}
- 	nlh = nlmsg_put(msg, NETLINK_CB(skb).portid, nlh->nlmsg_seq,
- 			RDMA_NL_GET_TYPE(RDMA_NL_NLDEV,
--					 RDMA_NLDEV_CMD_STAT_SET),
-+					 RDMA_NLDEV_CMD_STAT_DEL),
- 			0, 0);
- 	if (!nlh) {
- 		ret = -EMSGSIZE;
 -- 
 2.53.0
 
