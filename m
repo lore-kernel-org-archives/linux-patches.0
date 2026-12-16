@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439096;
-	b=MI/yCBwJtQrNqbY8a4j6c2qgI5RhDrjLLeqi16Ry14fKQflrGDHnTL5UmWI5T22KB4SL
-	 mr4BZeTspRsbH6csn51VsT7J6rLoE5ArQ8HjTnaPIeIws0bFLPBwzz3ChDw3mM41D8CaK
-	 O0x98ipt1B28UggJijHhpsb76frlRG8v7CHMnww8Q+p/irQo6Ig4jg1z/1nLGtmEvRYhP
-	 eEFq6u8jg1bFDeKQt4pP3RYLZNlIgAX7VMI1wH2EGVUjuUeViUrc/fyi3U5vzXteXvz2e
-	 UYFbZjjOjh1dN1eeI5sYpKwrkK598aC55r2GhEF0fuqFXfmkSVrOHNXr2FeWS4zezQQ==
+	t=1797439099;
+	b=daL7TnhrD1sOO6OgatGhNlqBR3FiEDIQBKFNrYbFEkH8kjiW5YD0qCWBPzeh4ue2auZH
+	 e/i1zj6Bo9g1XZzRO2kr0QKBTm5RK6saRRpivvLdg3YMzgLUTcGUzCkXiXZrZbzibYdkO
+	 dITfjayKk0Jfxqpav0ltq4gY+b57zeDKS5jJRiGLTWeHkOEeIiCOp9J/mKat9FbpJCLk4
+	 xkqTTgnzbpgwT3Jw8rEqhO1fO9DVxhKtml/nKjOwPear/e+GZxLXrnQ459x1UQz6/H8Z4
+	 huV/TqQUnSGRlIlw/23XzdYTypxv9Ma5pznAGnQy4bLd6qZY+cxXwLxAnu9gQsSnfFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439099;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/3wqcO9GZSoQMQJJ9eLDnzAPZ9gzOqtc2Qx/bD27TRc=;
-	b=Wn6vIr2gqUlEwz1AsTeCGmQTjmn+iLQJQEDz4qBbuiM8PHBC8g0a7UjMYEpUP6KwRZm+
-	 LGczoMG0k8qGd6wxhOaIDg9lOZhvHv64lWrLa/KYjHA3kEA+J6hFWQgqeMSFAkwHFUIC4
-	 nBsm5pfCvzGD2MIqqtHLjHj3zOVwfPjfhiJEiKw7DcxJlYDQIJS7mNgXuVntQpeHZgmn2
-	 MOdjseS0p6JQ600jbPb1rN9mzYuA2DCyS0moqoA4yhZ9oakDnbZ56LAK51QTOCGV1iaG6
-	 nRv/rcup85VdF+hiaVya4pwfiYaIOuwmECCq8GFCnokjmxX/U8rHt2X6vS3hXBTPQAg==
+	bh=lZub3ugtPFlMJFZ86LVUVPRLVivpNsuG4uyGITHfrds=;
+	b=zjzyCJtJYJaJWAsXu+kkmNrrox9SD1OdrZVCfqeS86pAo9V9XMTsN/6z1ZRjJSolWiWW
+	 I5NJBLKxuwPkA165mZXTQam5lyZ6Ga8UNKaOiqfLKtgkcFQPACKRf7wNO6xsBt86eGNDG
+	 B6IBbvE7iLfmSdn/PtAu4BBc7ldXZjP3NOKVvQKvBmTXd/2he12xzqFv8Wznvb/CIQXyY
+	 2xmtr9qXx2mlEqA8u5poJqqdPx75NKOAa2eAlpt2ID100Asu3QnKgQg309m963iK8QYsj
+	 oV7OCQAene62c4AQw4ZsVswMh6uM7U/CoAW8c1Qe1xvVIBbKffTS9Svcikl+xMNHyow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYA6NIzt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TtB0xaCm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B443606A31D;
-	Wed, 16 Dec 2026 16:38:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA54606A321;
+	Wed, 16 Dec 2026 16:38:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GYA6NIzt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7B91F00936;
-	Wed, 16 Dec 2026 16:38:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TtB0xaCm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443C81F00936;
+	Wed, 16 Dec 2026 16:38:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439095;
-	bh=/3wqcO9GZSoQMQJJ9eLDnzAPZ9gzOqtc2Qx/bD27TRc=;
+	s=korg; t=1797439098;
+	bh=lZub3ugtPFlMJFZ86LVUVPRLVivpNsuG4uyGITHfrds=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GYA6NIzt2GBVpzLfyNZpHKuQ+Sr1tqDyGQ/Wbc9LU/w3d69JhMNbfWwzNpklqGunO
-	 5gDa7r214bf8yin6j+nCZJNZdDwVquVQ0xqmOZppj3hll/aQeSITq9e8n7WhZ2LV/0
-	 h2WGWzb+Pev36sobH5WvTvzkbkSO/EYRPnaNmiwc=
+	b=TtB0xaCmfD6LG19qlWvcfhHXhYP1XJJmu3TtzbbGGyg6PerKF9E/Jt0UVuBIX5i0d
+	 Nxvudv2ias33iatrEH0OLqKFISJL11+cHvSNks0kSG1URdZOrcof37uS9heua0Vl4X
+	 idmB6skBrW1NOoeJ406biIeMoYgJ2KAZvqGzhlTE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -45,9 +45,9 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
 	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	Rob Clark <robin.clark@oss.qualcomm.com>
-Subject: [PATCH 6.18 576/986] drm/msm/a6xx: Fix GMU shutdown idle check
-Date: Wed, 16 Dec 2026 15:47:15 +0100
-Message-ID: <20261216145342.709039655@linuxfoundation.org>
+Subject: [PATCH 6.18 577/986] drm/msm: Fix sched_prio inversion within a ring
+Date: Wed, 16 Dec 2026 15:47:16 +0100
+Message-ID: <20261216145342.732562401@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -71,50 +71,88 @@ Content-Transfer-Encoding: 8bit
 
 From: Jie Zhang <jie.zhang@oss.qualcomm.com>
 
-commit 575c09d24b6b3759c4a15e6130788ac3dd7ca509 upstream.
+commit 3c3050df314ad790baa5aa719f2c266434bd4dce upstream.
 
-GPUBUSYIGNAHB only indicates GPU hardware busy status and does not cover
-the whole GPU subsystem. Use CXGXCPUBUSYIGNAHB instead so GMU shutdown
-waits until CX/GX/CPU busy activity is cleared.
+Commit 38f922a563aa ("drm/sched: Reverse run-queue priority enumeration")
+reversed the values of each sched priority. But it didn't update
+msm_gpu_convert_priority() to match the new order. This results in
+incorrect sched priorities within a ring.
 
-Also, increase the timeout to 100ms to match the downstream driver.
+To fix this, remove the inversion logic and add an offset of
+DRM_SCHED_PRIORITY_HIGH to keep the range within [HIGH..LOW], reserving
+KERNEL for internal submissions.
 
-Fixes: 4b565ca5a2cb ("drm/msm: Add A6XX device support")
+Fixes: 38f922a563aa ("drm/sched: Reverse run-queue priority enumeration")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762793/
-Message-ID: <20261024-assorted-fixes-oct-v1-2-2977f974ddb7@oss.qualcomm.com>
+Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/762800/
+Message-ID: <20261024-assorted-fixes-oct-v1-5-2977f974ddb7@oss.qualcomm.com>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c             |    4 ++--
- drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml |    1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/msm/msm_gpu.h         |   24 ++++++++++--------------
+ drivers/gpu/drm/msm/msm_submitqueue.c |    2 +-
+ 2 files changed, 11 insertions(+), 15 deletions(-)
 
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -1237,8 +1237,8 @@ static void a6xx_gmu_shutdown(struct a6x
+--- a/drivers/gpu/drm/msm/msm_gpu.h
++++ b/drivers/gpu/drm/msm/msm_gpu.h
+@@ -503,17 +503,18 @@ msm_context_is_vmbind(struct msm_context
+  * @sched_prio: [out] the gpu scheduler priority level which the userspace
+  *              priority maps to
+  *
+- * With drm/scheduler providing it's own level of prioritization, our total
++ * With drm/scheduler providing its own level of prioritization, our total
+  * number of available priority levels is (nr_rings * NR_SCHED_PRIORITIES).
+- * Each ring is associated with it's own scheduler instance.  However, our
+- * UABI is that lower numerical values are higher priority.  So mapping the
+- * single userspace priority level into ring_nr and sched_prio takes some
+- * care.  The userspace provided priority (when a submitqueue is created)
+- * is mapped to ring nr and scheduler priority as such:
++ * Each ring is associated with its own scheduler instance.  Both the MSM
++ * UABI and drm/scheduler use lower-numeric = higher-priority, so the mapping
++ * from a single userspace priority level into ring_nr and sched_prio is:
+  *
+  *   ring_nr    = userspace_prio / NR_SCHED_PRIORITIES
+- *   sched_prio = NR_SCHED_PRIORITIES -
+- *                (userspace_prio % NR_SCHED_PRIORITIES) - 1
++ *   sched_prio = (userspace_prio % NR_SCHED_PRIORITIES) + DRM_SCHED_PRIORITY_HIGH
++ *
++ * The offset by DRM_SCHED_PRIORITY_HIGH keeps the range within [HIGH..LOW],
++ * intentionally excluding DRM_SCHED_PRIORITY_KERNEL which is reserved for
++ * kernel-internal submissions.
+  *
+  * This allows generations without preemption (nr_rings==1) to have some
+  * amount of prioritization, and provides more priority levels for gens
+@@ -526,16 +527,11 @@ static inline int msm_gpu_convert_priori
  
- 	ret = gmu_poll_timeout(gmu,
- 		REG_A6XX_GPU_GMU_AO_GPU_CX_BUSY_STATUS, val,
--		!(val & A6XX_GPU_GMU_AO_GPU_CX_BUSY_STATUS_GPUBUSYIGNAHB),
--		100, 10000);
-+		!(val & A6XX_GPU_GMU_AO_GPU_CX_BUSY_STATUS_CXGXCPUBUSYIGNAHB),
-+		100, 100000);
+ 	rn = div_u64_rem(prio, NR_SCHED_PRIORITIES, &sp);
  
- 	/*
- 	 * Let the user know we failed to slumber but don't worry too
---- a/drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml
-+++ b/drivers/gpu/drm/msm/registers/adreno/a6xx_gmu.xml
-@@ -197,6 +197,7 @@ xsi:schemaLocation="https://gitlab.freed
- 	<reg32 offset="0x23b0b" name="GPU_GMU_AO_GMU_CGC_HYST_CNTL"/>
- 	<reg32 offset="0x23b0c" name="GPU_GMU_AO_GPU_CX_BUSY_STATUS">
- 		<bitfield name = "GPUBUSYIGNAHB" pos="23" type="boolean"/>
-+		<bitfield name = "CXGXCPUBUSYIGNAHB" pos="30" type="boolean"/>
- 	</reg32>
- 	<reg32 offset="0x23b0d" name="GPU_GMU_AO_GPU_CX_BUSY_STATUS2"/>
- 	<reg32 offset="0x23b0e" name="GPU_GMU_AO_GPU_CX_BUSY_MASK"/>
+-	/* invert sched priority to map to higher-numeric-is-higher-
+-	 * priority convention
+-	 */
+-	sp = NR_SCHED_PRIORITIES - sp - 1;
+-
+ 	if (rn >= gpu->nr_rings)
+ 		return -EINVAL;
+ 
+ 	*ring_nr = rn;
+-	*sched_prio = sp;
++	*sched_prio = sp + DRM_SCHED_PRIORITY_HIGH;
+ 
+ 	return 0;
+ }
+--- a/drivers/gpu/drm/msm/msm_submitqueue.c
++++ b/drivers/gpu/drm/msm/msm_submitqueue.c
+@@ -136,7 +136,7 @@ get_sched_entity(struct msm_context *ctx
+ 		 unsigned ring_nr, enum drm_sched_priority sched_prio)
+ {
+ 	static DEFINE_MUTEX(entity_lock);
+-	unsigned idx = (ring_nr * NR_SCHED_PRIORITIES) + sched_prio;
++	unsigned idx = (ring_nr * NR_SCHED_PRIORITIES) + (sched_prio - DRM_SCHED_PRIORITY_HIGH);
+ 
+ 	/* We should have already validated that the requested priority is
+ 	 * valid by the time we get here.
 
 
