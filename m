@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445518;
-	b=vCcwyDUlEW+UH++k4F000bn+bVWMyr61fvadZ36+02oJ8d85K4KGlhJjpvBl8pGJ/0tw
-	 mJs+rlHr9RNZh36KDZpILggzfmcoY51+jiyoTO/miW1CAzJiShe3pFsMGHFHE7alpzofu
-	 8JTNgjz2B4tevAPyPt6uYYsivSrri8aDwGy2zS/6VYz7cw1kTBEkvZd/HQa4ImHeyihMd
-	 nYaQfyF1O9aYJh+UK0cc4gISXtp1SJUOTiHQSwv76g+r+3CJ+bD5azAUwoTaADh9bk1EC
-	 55wBJBkGMGyfSE9Se/42QI0lCm+52LXqj5yEBRGbu642mTCiB+mDSODRRrXihqrnGCw==
+	t=1797445521;
+	b=GBDdksTppC+Bb3scyEDj58vYPA+p0ld3Kpkm2fZ+r97mqKvfbTsTF6FtzUR8/AjOItu3
+	 I/ACE9y47D8blqUV2X/LM2wA3IqBSzmQR6+F3m0/0MKQNAy3OxJ8GKZ6H6h184XyzEOPq
+	 l2z4zN8oL7CiObBSuz5z/h7LxrloxntbgzAQUnw8KZOhgeYrKIKTaHlW2zeAc2Zm58rTn
+	 3RA/6Jte0Zd96F268V1S5AWfN9dDKG0HmWVxM8WHIljha8kI8qwd7C6Aq1NCKWZGRnPcJ
+	 LbRP80ctipUzy1gytZQCT+eiC6YIc2/fLdVAPQlGF+UIk6oL9BA2Vs+krcuEe0NEdSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445518;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445521;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0qAY1CtIX+Cqc02PnY0aJw9krH/xek+w0uOOtTBI9d0=;
-	b=wBIPzWKJKwuhtuTPoOcZfPlYCgWCrQIEJm5wJebNfYvbHh6yc2+k+ydcsRaQ0C+nPU2z
-	 YYQdQYHiTlKy5TIYY3hTu6c8I4KevFVDtFS5BoHnNtQTfzYjtX8i3ii34/sbwudBoLJ99
-	 biPIrlh3Wneb+lA4Cgqt0xcEkpdU/DczErZBzT9j3TCE9kkYzLJG7v/CztbYTyrBmJNOv
-	 AyPNTUbhaSjiOYZiZooIGEKDtzQNEFtomm4nlfEJoFfUA5Mr7r3pFre3RwxeBEIb7TXHj
-	 6AvjvCT0gyORISZV/Xi520ZzGfwu0lua38uzWd0tW8qWIMZ9XysRMpwcjgIWKaikCgg==
+	bh=DNJJaRuxytLuktWyM9TLlOlDlp6seMHvybmTFw83aIo=;
+	b=KApeT7o5+UYHstC2SVBk3sBmGrvmqnjY3/k350dOvRdUJye+FAB5OeNDWBtBIJdenVQH
+	 VNMjada7xkg/BIhV6Q/gy7mo3jZvb0gFhsuLQYscHwxdLdyikaIztx8vmwaq6jCSsgsmd
+	 2alXr7gBM+v+sBfDZcfrjKlliRkeEmsn6qLJX83snjmii1tWlO5o5XL508jjui2nnYPdJ
+	 WM4sgug0p/OsyCHGAtJzHe/AACjccmwgspc+8S1sav9O6WZ3vLx6RNj1Q+d83cmWqJ/jw
+	 jkWCEd/feTEmoXa53uvjF6zU8VKJ373RPM0CfzflzpzK9IrWQcwvJisTN7i4JkgGq5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knakS16L;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2V4Edmb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F63606A31D;
-	Wed, 16 Dec 2026 18:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AB8606A320;
+	Wed, 16 Dec 2026 18:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knakS16L
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87DD01F00936;
-	Wed, 16 Dec 2026 18:25:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2V4Edmb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B891F00936;
+	Wed, 16 Dec 2026 18:25:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445518;
-	bh=0qAY1CtIX+Cqc02PnY0aJw9krH/xek+w0uOOtTBI9d0=;
+	s=korg; t=1797445520;
+	bh=DNJJaRuxytLuktWyM9TLlOlDlp6seMHvybmTFw83aIo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=knakS16LmZZ94nEHyfSswi3/Dn4pJ2+nzJfenEwzsFdlGkaWi3yRxEsW/Ill68lZh
-	 SEqX9EArAKy7LwE2wfODR96bjYL6hhEd7XMP06slkAj6u5PiMCCKs5kDYtBuLepBuU
-	 UbdersW5F7mK8dBnKJVZkI2OGuyGgNkxkRaiM6+8=
+	b=C2V4EdmbU+bFsaFYVQt023fxwAGC8n+k/Wp+3xIckAOGjgxDX2EHb9HLpN699bkoe
+	 JaEoQxPhwMBWZbnQVrEXbdAMDBF9SNJo1yW6rh/PDfqdyB2BuKSuEmRzbmxmgUhjcl
+	 7f0iLX/TYimR+sjrVvTy+oBA7pj1awq34l1/10Rk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Guicai Ma <maguicai@kylinos.cn>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Subject: [PATCH 6.1 488/540] KEYS: Protect key instantiation and rejection against type removal
-Date: Wed, 16 Dec 2026 15:52:25 +0100
-Message-ID: <20261216145259.707564890@linuxfoundation.org>
+	David Carlier <devnexen@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Subject: [PATCH 6.1 453/540] tracing: Do not cache the event across trace_pipe splice calls
+Date: Wed, 16 Dec 2026 15:51:50 +0100
+Message-ID: <20261216145258.805603036@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
 References: <20261216145245.998752809@linuxfoundation.org>
@@ -67,343 +67,63 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Guicai Ma <maguicai@kylinos.cn>
+From: David Carlier <devnexen@gmail.com>
 
-commit 3ffdba7de62c7493b7ea33982bf316092301cabd upstream.
+commit fcf0f6e4347a7e4e9f794bba6cc8c3440a2af49e upstream.
 
-key_instantiate_and_link() and key_reject_and_link() access key->type
-and link keys without synchronizing against unregister_key_type(). If
-the type is removed during construction, key_instantiate_and_link() can
-call key_type_dead.instantiate, which is NULL, and either function can
-link a dead key into the keyring before GC pass 3 retypes it.
+tracing_fill_pipe_page() leaves iter->ent set when an event does not
+fit, and the next splice prints it without looking it up again. The
+reader page it points into can be freed in between, for instance by a
+write to buffer_subbuf_size_kb.
 
-key->sem cannot be used here because it inverts lock order with
-encrypted_instantiate() and uses a freed lockdep class after a modular
-type unloads, while key_types_sem may be held and methods may sleep.
-Guard both paths with key_type_srcu and a KEY_FLAG_DEAD check, waiting
-with synchronize_srcu(&key_type_srcu) after GC pass 1; for a dead key in
-key_reject_and_link(), just wake waiters and invalidate @authkey under
-key_construction_mutex, leaving the key uninstantiated.
+Look the event up on every call under the reader locks and clear
+iter->ent before dropping them.
 
-Fixes: 0c061b5707ab ("KEYS: Correctly destroy key payloads when their keytype is removed")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
-Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
-Link: https://lore.kernel.org/r/20261126023920.1981107-1-maguicai@kylinos.cn
-Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Fixes: 3c56819b14b0 ("tracing: splice support for tracing_pipe")
+Link: https://patch.msgid.link/20261204185056.207092-1-devnexen@gmail.com
+Signed-off-by: David Carlier <devnexen@gmail.com>
+Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/keys/gc.c       |   13 +++
- security/keys/internal.h |    2 
- security/keys/key.c      |  168 +++++++++++++++++++++++++++++++++--------------
- 3 files changed, 133 insertions(+), 50 deletions(-)
+ kernel/trace/trace.c |   16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
---- a/security/keys/gc.c
-+++ b/security/keys/gc.c
-@@ -35,6 +35,8 @@ static unsigned long key_gc_flags;
- #define KEY_GC_REAP_KEYTYPE	1	/* A keytype is being unregistered */
- #define KEY_GC_REAPING_KEYTYPE	2	/* Cleared when keytype reaped */
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -7035,14 +7035,20 @@ static ssize_t tracing_splice_read_pipe(
+ 	if (ret <= 0)
+ 		goto out_err;
  
-+DEFINE_SRCU(key_type_srcu);
-+
- 
- /*
-  * Any key whose type gets unregistered will be re-typed to this if it can't be
-@@ -292,6 +294,17 @@ maybe_resched:
- 		key_schedule_gc(new_timer);
- 	}
- 
-+	if (unlikely((gc_state & KEY_GC_REAPING_DEAD_1) &&
-+		     (gc_state & KEY_GC_FOUND_DEAD_KEY))) {
-+		/* Wait for any in-flight key_instantiate_and_link() or
-+		 * key_reject_and_link() calls that did not observe
-+		 * KEY_FLAG_DEAD before pass 2 unlinks dead keys from keyrings
-+		 * and pass 3 retypes them to key_type_dead.
-+		 */
-+		kdebug("gc dead type sync");
-+		synchronize_srcu(&key_type_srcu);
-+	}
-+
- 	if (unlikely(gc_state & KEY_GC_REAPING_DEAD_2) ||
- 	    !list_empty(&graveyard)) {
- 		/* Make sure that all pending keyring payload destructions are
---- a/security/keys/internal.h
-+++ b/security/keys/internal.h
-@@ -19,6 +19,7 @@
- #include <linux/compat.h>
- #include <linux/mm.h>
- #include <linux/vmalloc.h>
-+#include <linux/srcu.h>
- 
- struct iovec;
- 
-@@ -86,6 +87,7 @@ extern struct kmem_cache *key_jar;
- extern struct rb_root key_serial_tree;
- extern spinlock_t key_serial_lock;
- extern struct mutex key_construction_mutex;
-+extern struct srcu_struct key_type_srcu;
- extern wait_queue_head_t request_key_conswq;
- 
- extern void key_set_index_key(struct keyring_index_key *index_key);
---- a/security/keys/key.c
-+++ b/security/keys/key.c
-@@ -420,9 +420,10 @@ static void mark_key_instantiated(struct
- 
- /*
-  * Instantiate a key and link it into the target keyring atomically.  Must be
-- * called with the target keyring's semaphore writelocked.  The target key's
-- * semaphore need not be locked as instantiation is serialised by
-- * key_construction_mutex.
-+ * called with the target keyring's semaphore writelocked.  The caller must
-+ * hold key_type_srcu (after checking !KEY_FLAG_DEAD) or key_types_sem for
-+ * reading via key_type_lookup(), so the type cannot be retyped to
-+ * key_type_dead or its module unloaded while its methods run.
-  */
- static int __key_instantiate_and_link(struct key *key,
- 				      struct key_preparsed_payload *prep,
-@@ -496,7 +497,9 @@ static int __key_instantiate_and_link(st
-  *
-  * If successful, 0 is returned, the authorisation token is revoked and anyone
-  * waiting for the key is woken up.  If the key was already instantiated,
-- * -EBUSY will be returned.
-+ * -EBUSY will be returned.  If the key's type has been removed, -EKEYREVOKED
-+ * will be returned.  If the key type does not provide an instantiate method,
-+ * -EOPNOTSUPP will be returned.
-  */
- int key_instantiate_and_link(struct key *key,
- 			     const void *data,
-@@ -506,7 +509,25 @@ int key_instantiate_and_link(struct key
- {
- 	struct key_preparsed_payload prep;
- 	struct assoc_array_edit *edit = NULL;
--	int ret;
-+	int ret, srcu_idx;
+-	if (!iter->ent && !trace_find_next_entry_inc(iter)) {
++	trace_event_read_lock();
++	trace_access_lock(iter->cpu_file);
 +
 +	/*
-+	 * Hold key_type_srcu across key->type accesses and linking into
-+	 * @keyring.  Pass 1 of key_garbage_collector() sets KEY_FLAG_DEAD
-+	 * and runs synchronize_srcu(&key_type_srcu) before pass 2 unlinks
-+	 * dead keys and pass 3 retypes them to key_type_dead.
++	 * An event that did not fit in the previous call was not consumed
++	 * so we look it up again in case the buffer changed in the meantime.
 +	 */
-+	srcu_idx = srcu_read_lock(&key_type_srcu);
-+
-+	if (test_bit(KEY_FLAG_DEAD, &key->flags)) {
-+		ret = -EKEYREVOKED;
-+		goto out;
-+	}
-+
-+	if (!key->type->instantiate) {
-+		ret = -EOPNOTSUPP;
-+		goto out;
-+	}
- 
- 	memset(&prep, 0, sizeof(prep));
- 	prep.orig_description = key->description;
-@@ -517,17 +538,17 @@ int key_instantiate_and_link(struct key
- 	if (key->type->preparse) {
- 		ret = key->type->preparse(&prep);
- 		if (ret < 0)
--			goto error;
-+			goto out_free_preparse;
++	if (!trace_find_next_entry_inc(iter)) {
++		trace_access_unlock(iter->cpu_file);
++		trace_event_read_unlock();
+ 		ret = -EFAULT;
+ 		goto out_err;
  	}
  
- 	if (keyring) {
- 		ret = __key_link_lock(keyring, &key->index_key);
- 		if (ret < 0)
--			goto error;
-+			goto out_free_preparse;
- 
- 		ret = __key_link_begin(keyring, &key->index_key, &edit);
- 		if (ret < 0)
--			goto error_link_end;
-+			goto out_link_end;
- 
- 		if (keyring->restrict_link && keyring->restrict_link->check) {
- 			struct key_restriction *keyres = keyring->restrict_link;
-@@ -535,19 +556,22 @@ int key_instantiate_and_link(struct key
- 			ret = keyres->check(keyring, key->type, &prep.payload,
- 					    keyres->key);
- 			if (ret < 0)
--				goto error_link_end;
-+				goto out_link_end;
- 		}
+-	trace_event_read_lock();
+-	trace_access_lock(iter->cpu_file);
+-
+ 	/* Fill as many pages as possible. */
+ 	for (i = 0, rem = len; i < spd.nr_pages_max && rem; i++) {
+ 		spd.pages[i] = alloc_page(GFP_KERNEL);
+@@ -7066,6 +7072,8 @@ static ssize_t tracing_splice_read_pipe(
+ 		trace_seq_init(&iter->seq);
  	}
  
- 	ret = __key_instantiate_and_link(key, &prep, keyring, authkey, &edit);
- 
--error_link_end:
-+out_link_end:
- 	if (keyring)
- 		__key_link_end(keyring, &key->index_key, edit);
- 
--error:
-+out_free_preparse:
- 	if (key->type->preparse)
- 		key->type->free_preparse(&prep);
-+
-+out:
-+	srcu_read_unlock(&key_type_srcu, srcu_idx);
- 	return ret;
- }
- 
-@@ -572,7 +596,10 @@ EXPORT_SYMBOL(key_instantiate_and_link);
-  *
-  * If successful, 0 is returned, the authorisation token is revoked and anyone
-  * waiting for the key is woken up.  If the key was already instantiated,
-- * -EBUSY will be returned.
-+ * -EBUSY will be returned.  If the key's type has been removed, the key is
-+ * left uninstantiated, the authorisation token is revoked, anyone waiting
-+ * for the key is woken up, and -EKEYREVOKED is returned if @keyring was
-+ * given.
-  */
- int key_reject_and_link(struct key *key,
- 			unsigned timeout,
-@@ -581,7 +608,8 @@ int key_reject_and_link(struct key *key,
- 			struct key *authkey)
- {
- 	struct assoc_array_edit *edit = NULL;
--	int ret, awaken, link_ret = 0;
-+	int ret, awaken, link_ret = 0, srcu_idx;
-+	bool dead;
- 
- 	key_check(key);
- 	key_check(keyring);
-@@ -589,51 +617,88 @@ int key_reject_and_link(struct key *key,
- 	awaken = 0;
- 	ret = -EBUSY;
- 
-+	/*
-+	 * Hold key_type_srcu across linking into @keyring and
-+	 * key_set_expiry() (which reads key->type->flags).  If the key is
-+	 * already marked dead, skip linking, key->sem, and negative
-+	 * instantiation so wait_for_key_construction() wakes up and returns
-+	 * -EKEYREVOKED via key_validate().
-+	 */
-+	srcu_idx = srcu_read_lock(&key_type_srcu);
-+	dead = test_bit(KEY_FLAG_DEAD, &key->flags);
-+
- 	if (keyring) {
--		link_ret = __key_link_lock(keyring, &key->index_key);
--		if (link_ret == 0) {
--			/*
--			 * Check the restriction under the keyring semaphore.
--			 * keyring_restrict() installs it while holding the
--			 * semaphore, so testing it beforehand races with a
--			 * concurrent restriction install.
--			 */
--			if (keyring->restrict_link) {
--				__key_link_end(keyring, &key->index_key, edit);
--				return -EPERM;
-+		if (dead) {
-+			link_ret = -EKEYREVOKED;
-+		} else {
-+			link_ret = __key_link_lock(keyring, &key->index_key);
-+			if (link_ret == 0) {
-+				/*
-+				 * Check the restriction under the keyring
-+				 * semaphore. keyring_restrict() installs it
-+				 * while holding the semaphore, so testing it
-+				 * beforehand races with a concurrent
-+				 * restriction install.
-+				 */
-+				if (keyring->restrict_link) {
-+					__key_link_end(keyring, &key->index_key,
-+						       edit);
-+					ret = -EPERM;
-+					goto out;
-+				}
-+				link_ret = __key_link_begin(keyring,
-+							    &key->index_key,
-+							    &edit);
-+				if (link_ret < 0)
-+					__key_link_end(keyring, &key->index_key,
-+						       edit);
- 			}
--			link_ret = __key_link_begin(keyring, &key->index_key, &edit);
--			if (link_ret < 0)
--				__key_link_end(keyring, &key->index_key, edit);
- 		}
- 	}
- 
- 	mutex_lock(&key_construction_mutex);
--	down_write_nested(&key->sem, 2);
- 
--	/* can't instantiate twice */
--	if (key->state == KEY_IS_UNINSTANTIATED) {
--		/* mark the key as being negatively instantiated */
--		atomic_inc(&key->user->nikeys);
--		mark_key_instantiated(key, -error);
--		notify_key(key, NOTIFY_KEY_INSTANTIATED, -error);
--		key_set_expiry(key, ktime_get_real_seconds() + timeout);
--
--		if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT, &key->flags))
--			awaken = 1;
--
--		ret = 0;
--
--		/* and link it into the destination keyring */
--		if (keyring && link_ret == 0)
--			__key_link(keyring, key, &edit);
--
--		/* disable the authorisation key */
--		if (authkey)
--			key_invalidate(authkey);
-+	if (dead) {
-+		if (key->state == KEY_IS_UNINSTANTIATED) {
-+			if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT,
-+					       &key->flags))
-+				awaken = 1;
-+
-+			ret = 0;
-+
-+			/* disable the authorisation key */
-+			if (authkey)
-+				key_invalidate(authkey);
-+		}
-+	} else {
-+		down_write_nested(&key->sem, 2);
-+
-+		/* can't instantiate twice */
-+		if (key->state == KEY_IS_UNINSTANTIATED) {
-+			/* mark the key as being negatively instantiated */
-+			atomic_inc(&key->user->nikeys);
-+			mark_key_instantiated(key, -error);
-+			notify_key(key, NOTIFY_KEY_INSTANTIATED, -error);
-+			key_set_expiry(key, ktime_get_real_seconds() + timeout);
-+
-+			if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT,
-+					       &key->flags))
-+				awaken = 1;
-+
-+			ret = 0;
-+
-+			/* and link it into the destination keyring */
-+			if (keyring && link_ret == 0)
-+				__key_link(keyring, key, &edit);
-+
-+			/* disable the authorisation key */
-+			if (authkey)
-+				key_invalidate(authkey);
-+		}
-+
-+		up_write(&key->sem);
- 	}
- 
--	up_write(&key->sem);
- 	mutex_unlock(&key_construction_mutex);
- 
- 	if (keyring && link_ret == 0)
-@@ -643,7 +708,10 @@ int key_reject_and_link(struct key *key,
- 	if (awaken)
- 		wake_up_bit(&key->flags, KEY_FLAG_USER_CONSTRUCT);
- 
--	return ret == 0 ? link_ret : ret;
-+	ret = ret == 0 ? link_ret : ret;
-+out:
-+	srcu_read_unlock(&key_type_srcu, srcu_idx);
-+	return ret;
- }
- EXPORT_SYMBOL(key_reject_and_link);
- 
++	/* Do not keep a pointer into the ring buffer */
++	iter->ent = NULL;
+ 	trace_access_unlock(iter->cpu_file);
+ 	trace_event_read_unlock();
+ 	mutex_unlock(&iter->mutex);
 
 
