@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440696;
-	b=vDttuNK70u7mdprICj72USSpYqZF9gR+3Llf2lEIHwSsr9V8TE5WiPzUGzvpE8UzkDyA
-	 lGFHZMrxIbbFayWOKUGjpH/juqpmIx0p2m42ZEtr5WYx/RWe0m3XTf+i/GhWjybMeDIdZ
-	 ebRX527C+/oqqdvyul2wp8VsDG6ViAXEa8s3VUVOTIIOFsGOVREqzobfAs8vW5m3hZh3b
-	 L5xAPYqrYpf6BgQ2E9ARxmTv4/CnC74TO6KMSbycGadVSw/GINZTDlH/g+hKxDRnZFJDy
-	 J8BQzfXmfD2uHxiKfsxovrEm7Nj19o9gLHLb3Tri2UcM24B9FToEPHVAoEBz7qm3n6w==
+	t=1797440699;
+	b=A+Eg9/Nbaotoyrx6KgQxNpn8HYGBAY4qyaixBlu85vKUZL+5ny6Dsh+Uyo59eCyeR3Mc
+	 M40qvikTc9a0hA6myKRMyt6A5dOsuaHPvgAv1rJiCOzuBnaz6vxUxg6GrQZrYYtyrIgTO
+	 QabF0D0VniUa834RDlaOfAsvOH9r+VNT3WdWbjxlhFMqGeoBs/dn/HmZyHAOeVUFkH1LG
+	 QIN/IDDCCc8LZeh0Ok1QJWFJjUsub9RTe9+oyDPEt9oGbGgq9a9LI9/ClzCGiSuxrms7T
+	 gFOMzUGD3uiDYwe3WrU4zgRXWnK6nJ7BdoQvE2SgalRm81pY8WNCgOxakSRTPOVvbTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440699;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zfqE75SVTvYB/cVjdflLqZXoprzU+jSLRMbRlN9GIlY=;
-	b=EviEDx0IvWTnxsYdDBLNy6jNqLFrrVRoe5OCxfs2DsZpmdAlaQyWIr8Ip8wIFEV+o5AT
-	 34V8LHAZbC8wqu7AOmZ0NtBTPOxqTZirqlqn6TJKZFHcjgOypOyLycZcGR4nw5oPjtvDM
-	 qKWekS6WfS2RPRb+u4RuodtGmDrM/UU37MFHSqNWNNoKZC5vbC6FXj3dFZyoFZpM2a9KG
-	 /OmW2pO1NKSd0bk7AmL3psXmhlqbIRHxhYz9lhFYt/a3U6asgn6NBNrVaSMrhmg6bzUwZ
-	 B+hWJYkCZevjSPP6Cve5imsDDQrI3OB0Al1rUVShZ4PbBCxvyYENknU8WJLvNMrrK7A==
+	bh=XqYvqNR+t3b+gADWs0up0twni08PxqbCUltjlhAdViA=;
+	b=rAidAHZHQ1vxuJ6WSwEwc+itIANao9YKDlIdVkCOfNPnLVTx+SecLM44HI+VTV/Jlg+X
+	 ckBTgO0TKqH23MXmHqxNYGGdWyW6iLTk6mkvP9z2w+NnbnaVe4fj5v0JzxNCYsrAO8ocg
+	 SsF8RsRoF+B0ukEwJlYoVstS036MyvvvlhglI6860Pqc9SxSP92L5YgHNlDN6/K822md9
+	 ypzZ2nF+HfhuNQuOuYFC6ZmpzpssAeIxCMTtkXg5nAsJbOLNnoLUhszzgRGeep8AFCoUY
+	 XC+YGsjcQO30nFhQHChe7OGHSisp1URi3PURjpoqlVUbxzS47yzvQaTlpYT7astWvwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOEbUWlS;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XR9RX8rk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0534606A31D;
-	Wed, 16 Dec 2026 17:04:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A7A8606A31D;
+	Wed, 16 Dec 2026 17:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jOEbUWlS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 202391F01562;
-	Wed, 16 Dec 2026 17:04:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XR9RX8rk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD02C1F01562;
+	Wed, 16 Dec 2026 17:04:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440696;
-	bh=zfqE75SVTvYB/cVjdflLqZXoprzU+jSLRMbRlN9GIlY=;
+	s=korg; t=1797440699;
+	bh=XqYvqNR+t3b+gADWs0up0twni08PxqbCUltjlhAdViA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jOEbUWlSI6X64fubt/XPcZcLWI/L4ScHE+stZTye6rm0gACyKW8seU2xCBnULugUh
-	 daPSPn9hLu47gyKa4aT+5nr6F6YAy4aDFl8fzqftpKZirDmdJ2rJehBEsXgCiEZhgy
-	 szX0OWAFUs5tXjUy3+ADvUOp8m+hUvv11w1f/Src=
+	b=XR9RX8rk+8X2Yh/LFDlRR8vpHAZU9aoOc8SRy7TdacrjfmSG68HPt+xgjpcadgj4w
+	 rAGkjs0DI9e5WPsX5FrOa+5mFBRD7PXZ7E5OWWeDDGhdVjJMLsbhtmGpGCHSIW06+8
+	 5yqwuRrZb8C7ShuSiuBYEGUi7WyfzxqemopfFP60=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Daniel Machon <daniel.machon@microchip.com>,
-	Willem de Bruijn <willemb@google.com>,
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Vinay Belgaumkar <vinay.belgaumkar@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 160/747] net: sparx5/lan969x: dont report host FDB entries to the bridge
-Date: Wed, 16 Dec 2026 15:43:50 +0100
-Message-ID: <20261216145310.002298748@linuxfoundation.org>
+Subject: [PATCH 6.12 161/747] drm/i915/guc: Use a delayed wakeref put in guc_engine_busyness()
+Date: Wed, 16 Dec 2026 15:43:51 +0100
+Message-ID: <20261216145310.029721082@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,71 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Daniel Machon <daniel.machon@microchip.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit 8a1263432522e04e3e56b2af6925cae8ab271566 ]
+[ Upstream commit 4bb63ec3463abb17d2d86e22a56274d1a4174ab4 ]
 
-Since commit 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for
-managing fdb entries"), the driver handles the FDB events of every
-netdev in the system. The entries of a netdev that is not a sparx5 port
-are trapped to the CPU as host entries, and, like port entries,
-reported back to the bridge with SWITCHDEV_FDB_ADD_TO_BRIDGE on that
-netdev.
+perf can invoke the PMU callbacks from the scheduler with the runqueue
+lock held, e.g. pmu->del() via perf_cgroup_switch() from
+finish_task_switch(). guc_engine_busyness() drops its GT wakeref there
+with intel_gt_pm_put_async(), which lands in mod_delayed_work() with a
+zero delay. That queues the work immediately and wakes a worker via
+try_to_wake_up(), which then deadlocks on the runqueue lock we are
+already holding. The put also happens under guc->timestamp.lock, so the
+stall blocks any concurrent __guc_context_update_stats() too, and the
+machine hard locks up.
 
-For a foreign bridge port, such as a veth or tap in the offloaded
-bridge, or a port of an unrelated software bridge, the report makes the
-bridge entry extern_learn. On a VLAN-unaware bridge, where the driver
-maps VID 0 to VID 1, it adds a second, extern_learn entry in VLAN 1
-instead. The bridge does not age extern_learn entries, and the driver
-never deletes them, so the learned entries of software bridges
-accumulate, and `bridge fdb show` lists them as offloaded, although they
-are bridged in software.
+Only reachable when a concurrent put drops the refcount to 1 inside the
+get_if_awake()/put_async() window, which makes it rare and load
+dependent.
 
-Only report the entries of sparx5 ports. Host entries are trapped to
-the CPU and forwarded by the software bridge, so they are not
-offloaded.
+Add intel_gt_pm_put_delay() and use it with a 1 jiffy delay. A non-zero
+delay takes the add_timer_on() path in __queue_delayed_work() instead,
+so no task is ever woken from here.
 
-The issue was found by Sashiko while preparing LAG support for sparx5
-and lan969x. It was reproduced on a lan9698 EV board with a static entry
-on a veth in a software bridge, which `bridge fdb show` then lists as
-"vlan 1 extern_learn offload":
-
-  ip link add br1 type bridge
-  ip link add veth0 type veth peer name veth1
-  ip link set veth0 master br1
-  ip link set br1 up
-  ip link set veth0 up
-  bridge fdb add 00:11:22:33:44:55 dev veth0 master static
-  bridge fdb show dev veth0
-
-An entry the bridge learns on the veth is listed the same way.
-
-Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
-Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
-Link: https://patch.msgid.link/20261204-sparx5-host-fdb-report-v1-1-6fb6ec0f9b5f@microchip.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Fixes: 77cdd054dd2c ("drm/i915/pmu: Connect engine busyness stats from GuC to pmu")
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/issues/16984
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Vinay Belgaumkar <vinay.belgaumkar@intel.com>
+Link: https://patch.msgid.link/20261203194610.2030696-5-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit af7603ddde508caff831a54fb49df899fe2a9f55)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/i915/gt/intel_gt_pm.h         | 24 +++++++++++++++++++
+ .../gpu/drm/i915/gt/uc/intel_guc_submission.c |  7 +++++-
+ 2 files changed, 30 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-index 75868b3f548ec..fadb4fc09aad3 100644
---- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-+++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
-@@ -326,8 +326,10 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
- 	/* New entry? */
- 	if (mact_entry->flags == 0) {
- 		mact_entry->flags |= MAC_ENT_LOCK; /* Don't age this */
--		sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE, addr, vid,
--					  dev, true);
-+		/* Host entries are bridged in software, don't report them */
-+		if (sparx5_netdevice_check(dev))
-+			sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
-+						  addr, vid, dev, true);
- 	}
+diff --git a/drivers/gpu/drm/i915/gt/intel_gt_pm.h b/drivers/gpu/drm/i915/gt/intel_gt_pm.h
+index 911fd0160221b..a013845282348 100644
+--- a/drivers/gpu/drm/i915/gt/intel_gt_pm.h
++++ b/drivers/gpu/drm/i915/gt/intel_gt_pm.h
+@@ -72,6 +72,30 @@ static inline void intel_gt_pm_put_async(struct intel_gt *gt, intel_wakeref_t ha
+ 	intel_gt_pm_put_async_untracked(gt);
+ }
  
- 	return ret;
++/**
++ * intel_gt_pm_put_delay - release the GT wakeref, deferred by a timer
++ *
++ * @gt: pointer to the gt
++ * @handle: the handle returned by the matching intel_gt_pm_get*()
++ * @delay: delay, in jiffies, before the release is processed
++ *
++ * As intel_gt_pm_put_async(), except that dropping the last reference arms a
++ * timer instead of queueing the release immediately.
++ *
++ * intel_gt_pm_put_async() ends up in mod_delayed_work() with a zero delay,
++ * which queues the work straight away and so wakes a workqueue worker through
++ * try_to_wake_up(). That deadlocks if the caller already holds a runqueue
++ * lock, since try_to_wake_up() then tries to take it again. Callers which can
++ * run from inside the scheduler must use this variant with a non-zero @delay,
++ * which takes the add_timer_on() path and never wakes a task.
++ */
++static inline void intel_gt_pm_put_delay(struct intel_gt *gt, intel_wakeref_t handle,
++					 unsigned long delay)
++{
++	intel_wakeref_untrack(&gt->wakeref, handle);
++	intel_wakeref_put_delay(&gt->wakeref, delay);
++}
++
+ #define with_intel_gt_pm(gt, wf) \
+ 	for (wf = intel_gt_pm_get(gt); wf; intel_gt_pm_put(gt, wf), wf = 0)
+ 
+diff --git a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
+index 355a21eb48443..b7fa751f8cf3d 100644
+--- a/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
++++ b/drivers/gpu/drm/i915/gt/uc/intel_guc_submission.c
+@@ -1364,7 +1364,12 @@ static ktime_t guc_engine_busyness(struct intel_engine_cs *engine, ktime_t *now)
+ 		 */
+ 		guc_update_engine_gt_clks(engine);
+ 		guc_update_pm_timestamp(guc, now);
+-		intel_gt_pm_put_async(gt, wakeref);
++		/*
++		 * We are reached from the perf callbacks, which perf may invoke
++		 * from the scheduler with the runqueue lock held. Defer the put
++		 * on a timer so that it can never wake a task from here.
++		 */
++		intel_gt_pm_put_delay(gt, wakeref, 1);
+ 		if (i915_reset_count(gpu_error) != reset_count) {
+ 			*stats = stats_saved;
+ 			guc->timestamp.gt_stamp = gt_stamp_saved;
 -- 
 2.53.0
 
