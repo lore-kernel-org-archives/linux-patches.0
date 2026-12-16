@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438611;
-	b=nVyWRxExHpi3A9qk4ceig9Thdd72oGQgTpA5DPrwo/Y8JumBx0VTzxx0HqJvsH5hD2qs
-	 +MUEUE1T4wglBINGxXvyKWn6EYA2EUw3iYC1Je0h5B82cvwLWuM0ofNwQ6mlw/lk2Bznm
-	 TjXJKLAVauCZazPS8l3kmRCvT4EK5WqDxT8vxab9xLcqWw5OPVWZKOuCOedt3xiuNxIBm
-	 AMtk8T8U++499Ezn94KMyhqm/EttVRFu1wfXjTQXf9NXa1E8itR5g69KAi4MIrC9QDoa/
-	 vc3gZ72Se1I8M95qD1ABw+709SDBRTIWX7UuCvkALOQCGgXbVzIIMxw3FuOJ0OnJ9dw==
+	t=1797438614;
+	b=tJnDKOOxHNf53b5IMdN7HdHfovShMx1ZRKtAzJVuMVqXqf0HlgI/InxTpe0QRanfNoxh
+	 DGIuhsvBL0+PyfiavaELhe4/8GU9RKGeAb5se1i6j4zpnWDtKEQaCW0jkM/2J3gfcFbJy
+	 ZjqZLv49aeyCsG5McCJsQvtDxjdftxxv8/MwJf8NRfOXfnnNLb+yl80LCPxf1IeaWbie3
+	 ZN6Ynw1J4Ih7QafJ6hBNpK4grRGL8go8Oeg/LPbNqjTXlVqUtVZg1Ue/3fQpRdY3kSHO2
+	 SvDJogE4ml4nBrpYWkJ2IycEObI5pHBFJJKiZFqcy9JQlY5PleMPXmxe8BsT0HxFFJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438614;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0u4HxyQD4WBp0L5BCELeGe2PsTia3XGBFmWGNYiM5/s=;
-	b=WaLjRkm50cAMQlv2NlLwH+lU/Jm07LBJ/v1CxTObd/PE8pZVewM+ZMd9Kxb/NsBIdd9a
-	 HmPSlZjR30iB42qbMfTRERK1++PzC5cosKSyjNJfGakDiVphGU+9bKRF3fSmbfi7xJ4o4
-	 mh6S4ynlTyNtC+Ck7mT0PdD25PP4tVQHLE2F982/DDewJEoZ/vfp05IRZhFxwpSPDM+S/
-	 XJBieundLyw0Ekl8rMfNRePg1kg2uP3zPaGoekazSd2c9ZOHBIBDckkbmT8ovPnS5et07
-	 N7h4N/k4bxbGQmY/hEf5RsRHhj3zwT4HOvwS7hyv0Y/50mrWPmYcxtm8ghZl4NjOfRA==
+	bh=iXPS6b/Tr1Kmox4VPdlZkZI30W9gr7tlNB6mHWIfI6A=;
+	b=bY/Tfs5kPTtoYqx3HOZ4FF6DzoiTSoUXWMgjjVDfCu78Q633A/c34LJ0dGyJF0ncBGfh
+	 bsl9twrjCYM9yoCLbxkzHfKr8GgXpkOzJfJfFHjvvyc86qItQMJOSae7otSef2erq+o+f
+	 2eY2RsNiVhOV9FyOdpm6tYa1Vn70a2tZKuu5t6Y6N2WFODcNiQ46fMQii5zzd7/JjEYOM
+	 b9+op9PzioRUcVCpzOcMxhrfyQNKenX2Tbnv1wbSiQ4o2vqGWJoBrNcGTlVConsiBIhbL
+	 /b+2osADoDlKA4YWLT1D189ZH6uLVGpPrZf2gAUHRp9rvq87k6Lx8YggQSV3wP4cSJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jQdfNqYF;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Orsl6MPJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1964C606A32E;
-	Wed, 16 Dec 2026 16:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F504606A329;
+	Wed, 16 Dec 2026 16:30:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jQdfNqYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7147C1F00936;
-	Wed, 16 Dec 2026 16:30:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Orsl6MPJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30CDA1F01562;
+	Wed, 16 Dec 2026 16:30:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438610;
-	bh=0u4HxyQD4WBp0L5BCELeGe2PsTia3XGBFmWGNYiM5/s=;
+	s=korg; t=1797438613;
+	bh=iXPS6b/Tr1Kmox4VPdlZkZI30W9gr7tlNB6mHWIfI6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jQdfNqYFkc1Oc36x31Nh1NQ96oUKSlKcnMhBsE76W0IJ5HufMhmDr4sKyaZVySUL4
-	 sZ5UsDamTKzbPlVJ2vEpdSI7KpMEVRFWHbp28D/VCY3k3tWc4Dx7yYN7/QaMj9m3RU
-	 zsuqpSffZ82+GY03qM5m1BBSNNl72Iza5c39Zko0=
+	b=Orsl6MPJXgFdzvuLb4Ww3n472ToNvajrGmRDQgOINtS2XKplahXXzg2qAANOpEB+4
+	 gdWEWmFSklrYBJItexRJbwtLq7CV2dwLAUgGhxyDT/IRaqUTmH24cyIeHCBiBQD+bD
+	 g8gSR5jsSL8MXoqYAxw0KmuGJieMt2ZaL8XgECyA=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Oleksandr Natalenko <oleksandr@natalenko.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Rafael Aquini <aquini@redhat.com>,
-	Christopher Li <chrisl@kernel.org>,
-	Kairui Song <kasong@tencent.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>
-Subject: [PATCH 6.18 405/986] mm/swapfile: really fix integer overflow in swap_show() and swapon()
-Date: Wed, 16 Dec 2026 15:44:24 +0100
-Message-ID: <20261216145338.873161142@linuxfoundation.org>
+	Wentao Liang <vulab@iscas.ac.cn>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH 6.18 406/986] memory: atmel-ebi: Disable SMC clock on probe failure
+Date: Wed, 16 Dec 2026 15:44:25 +0100
+Message-ID: <20261216145338.896340733@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -75,60 +69,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Oleksandr Natalenko <oleksandr@natalenko.name>
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-commit 190936e7a5da594ffcc3bee75eabb586a3866443 upstream.
+commit c3cc990de568e949bf6a3cc93c8950bc1bd58dc1 upstream.
 
-One of the enterprise customers uses 6 TiB of swap, and the values
-reported in /proc/swaps as well as in dmesg are still not correct.
+Unprepare and drop the SMC clock reference, if probe fails to avoid
+resource leakage e.g. during probe deferral.
 
-Cast si->pages to long explicitly so that the bitshift in K() doesn't
-truncate the value to 32 bits.
+There is no remove() callback, presumably on purpose so only error paths
+are handled.
 
-Also do the same in swapon() for the same reason.
-
-Link: https://patch.msgid.link/20261118112610.122799-1-oleksandr@natalenko.name
-Fixes: 642929a2ded0 ("mm/swapfile: fix an integer overflow in swap_show()")
-Signed-off-by: Oleksandr Natalenko <oleksandr@natalenko.name>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Reviewed-by: Youngjun Park <youngjun.park@lge.com>
-Cc: Rafael Aquini <aquini@redhat.com>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: stable@vger.kernel.org
+Fixes: 87108dc78eb8 ("memory: atmel-ebi: Enable the SMC clock if specified")
+Reported-by: Wentao Liang <vulab@iscas.ac.cn>
+Closes: https://lore.kernel.org/all/20260917101623.2146392-1-vulab@iscas.ac.cn/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-8e236c81-01b2-4274-a213-11c3f31acfc2
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261030152405.281376-2-krzysztof.kozlowski@oss.qualcomm.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
- mm/swapfile.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 ---
- mm/swapfile.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ drivers/memory/atmel-ebi.c |   27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -3126,7 +3126,7 @@ static int swap_show(struct seq_file *sw
- 		return 0;
+--- a/drivers/memory/atmel-ebi.c
++++ b/drivers/memory/atmel-ebi.c
+@@ -562,7 +562,7 @@ static int atmel_ebi_probe(struct platfo
+ 	}
+ 	ret = clk_prepare_enable(ebi->smc.clk);
+ 	if (ret)
+-		return ret;
++		goto err_put_clk;
+ 
+ 	/*
+ 	 * The sama5d3 does not provide an EBICSA register and thus does need
+@@ -572,14 +572,16 @@ static int atmel_ebi_probe(struct platfo
+ 		ebi->regmap =
+ 			syscon_regmap_lookup_by_phandle(np,
+ 							ebi->caps->regmap_name);
+-		if (IS_ERR(ebi->regmap))
+-			return PTR_ERR(ebi->regmap);
++		if (IS_ERR(ebi->regmap)) {
++			ret = PTR_ERR(ebi->regmap);
++			goto err_disable_clk;
++		}
  	}
  
--	bytes = K(si->pages);
-+	bytes = K((unsigned long)si->pages);
- 	inuse = K(swap_usage_in_pages(si));
+ 	ret = of_property_read_u32(np, "#address-cells", &val);
+ 	if (ret) {
+ 		dev_err(dev, "missing #address-cells property\n");
+-		return ret;
++		goto err_disable_clk;
+ 	}
  
- 	file = si->swap_file;
-@@ -3683,8 +3683,8 @@ SYSCALL_DEFINE2(swapon, const char __use
- 		prio = swap_flags & SWAP_FLAG_PRIO_MASK;
- 	enable_swap_info(si, prio, swap_map, cluster_info, zeromap);
+ 	reg_cells = val;
+@@ -587,7 +589,7 @@ static int atmel_ebi_probe(struct platfo
+ 	ret = of_property_read_u32(np, "#size-cells", &val);
+ 	if (ret) {
+ 		dev_err(dev, "missing #address-cells property\n");
+-		return ret;
++		goto err_disable_clk;
+ 	}
  
--	pr_info("Adding %uk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
--		K(si->pages), name->name, si->prio, nr_extents,
-+	pr_info("Adding %luk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
-+		K((unsigned long)si->pages), name->name, si->prio, nr_extents,
- 		K((unsigned long long)span),
- 		(si->flags & SWP_SOLIDSTATE) ? "SS" : "",
- 		(si->flags & SWP_DISCARDABLE) ? "D" : "",
+ 	reg_cells += val;
+@@ -603,11 +605,22 @@ static int atmel_ebi_probe(struct platfo
+ 
+ 			ret = atmel_ebi_dev_disable(ebi, child);
+ 			if (ret)
+-				return ret;
++				goto err_disable_clk;
+ 		}
+ 	}
+ 
+-	return of_platform_populate(np, NULL, NULL, dev);
++	ret = of_platform_populate(np, NULL, NULL, dev);
++	if (ret)
++		goto err_disable_clk;
++
++	return 0;
++
++err_disable_clk:
++	clk_disable_unprepare(ebi->smc.clk);
++err_put_clk:
++	clk_put(ebi->smc.clk);
++
++	return ret;
+ }
+ 
+ static __maybe_unused int atmel_ebi_resume(struct device *dev)
 
 
