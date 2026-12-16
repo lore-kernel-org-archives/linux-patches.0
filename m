@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441696;
-	b=ZR92HZavAjpvVhoLOJAI56Ozcgigam+1qLQ6VwAVYqVdduS9SVp6MW+DeqffCFD3GNp/
-	 xkM7pSR/cuXnuAQNyMRClAF1o19P+F3+RZBmqXizvnzeXf62/m6Q5zR4EC28CbaSGMecN
-	 7zz2w/OWmUmfQMoAE+lPrF8eV4E8IZ6zIUR1c1pQcHFEnB71/RCIaerXzOLfzArCVep6R
-	 jQFy85/JbRNmwW0bp7i3TzLBedS9/zwU9SmLoFzfVz8uLINejqelv13/Zlmr18pFtr2jM
-	 1p1RLpmsjKs+hdh4zWDdQtztk9OtpiPv8FxsmRAb0wsv+Nke1vsHrB6haNJZAz1a6hg==
+	t=1797441698;
+	b=tOZOe8hF2KNrOv5j/RehsXdIzd6LVPTqP3pyl53nES9DEzpkW5jvigLDGqU8VIFbf/yy
+	 hFZr+XR9rsIEZ0fKoQmO4hewipOW2TvJbAXmRT47uaCjsbzjbs2bE9aLEVAgvlNwEAP00
+	 aQh/BDIRCAqhREuyFkSuEFqgUYapTVViQ9JHrMSpItGqU3ZQVun62jXiDV/RRU++O+CkE
+	 nCff4QfyuHgallc6QTGB7wFTn1COMbr8Cm4sW31dxxIOVuK6Im3vFiboGVPHGl98dk7YC
+	 3pdhoB7c9k2FlO7Ksi5cr8Qi+LERPfvwM3FhP248HhpnaEajF+ZDJAmIuhhaTO4IZ7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441696;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441698;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Xmw0lWyPiLAKJyorO7VIwycc12dledIFYTyUFZ6lI00=;
-	b=1Hsani/+AB8TViHHbkA23OJ6vW9Tv0psZlpFUBY2rVyHKdgE0ez+MYoA0WFK74Qehwmn
-	 qgOvxODl1SZy6dFjcLpCI+2sZ8JyiOEKhyZjMEezqkC9ZFSSYncH+cuL3rymfVNR4wPa1
-	 UXel4dJL2ucZXHy10gUvboOq3Y23bZe5htusVVPc1tmqkDvLmh9+GUbWQdbJOyEMMyiDc
-	 ikVZZm+oq1QrTI18Y2oHt4YiaiKsMMNSDcmajsMTJw4PIRgFQD0a4mjCtbYtLyinISbJ6
-	 yMYC+JBU4NeSAyCInGfBdpGedYikkAcUI3xdj8rWJHZpXeATlBFF+bcIwrposv2W4bQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=f3sDwV5LdjCYRhsCvgsG1o38R3a8alHVxVTYsNOED88=;
+	b=hUYlBwu166Xln7s8yt9tCrJeZMHRzRiMs/xOmHk+kO7baBnyvIuLgCqqQnEWbSYqdMMK
+	 AEMf75jp9LeCox77yPD/okOCF6xiWJe4Od0KO7NHmD873om17CwEzjw0j+9l8x5nWUnQB
+	 WLNVAMBo4QSd2rbm2YB8g+CXXNKeIHk9CmSA8II4cmUna5jeuN31ZlLSxWlgEeWzGhJld
+	 0UtPLq5GlLj6RgX4aGVzsx49ltzB3+tSJ2Al1NBk8o3wYl+uqw3D5NxU/4BmmQF7/iXf0
+	 +OrLcLGljTOuygT7dhz7RaxpKsw2MMJ6qY5KV4KImTF1J+JaK6G4f9uoQ9QyoWDFazg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNqqJ2rY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="IFj4/wCt";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114BF606A321;
-	Wed, 16 Dec 2026 17:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5380606A324;
+	Wed, 16 Dec 2026 17:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KNqqJ2rY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707851F00936;
-	Wed, 16 Dec 2026 17:21:35 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IFj4/wCt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271131F00936;
+	Wed, 16 Dec 2026 17:21:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441695;
-	bh=Xmw0lWyPiLAKJyorO7VIwycc12dledIFYTyUFZ6lI00=;
+	s=korg; t=1797441698;
+	bh=f3sDwV5LdjCYRhsCvgsG1o38R3a8alHVxVTYsNOED88=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KNqqJ2rYIZTgdwdafqvNYR3eqLguf+8Hv3UnaioPqqbC4Ui0bwg2ZJfuHC07oIUVu
-	 OCdWvKhffjLY2CJtbPwVwePrOe5HeQ8RZ2yE6Lp3Lvq7PY1SmoTt77ObsucFUZ6fwk
-	 lh/fX/tU06AhcIkqybaH/wxcjomo8viyXtxh3mz4=
+	b=IFj4/wCt0QEIfpl8XZbU4JQnlN/i7uIdbUukDrCFdHjVoCYlE6loWQl8dlWTERqXn
+	 5EtRpwd2ebpeYdXxdMbmWM4Nmcbd1FVwnELAp70aBfTeT5Q0wmsRv/+lqBb6hyvmsH
+	 g3ky7hwzin+r9FvroZh0fXA0S68Eb46p+OvL8nrY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	dri-devel@lists.freedesktop.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH 6.12 517/747] drm/ttm: Destroy the ttm_tt in ttm_bo_move_null() when its no longer needed
-Date: Wed, 16 Dec 2026 15:49:47 +0100
-Message-ID: <20261216145319.838003620@linuxfoundation.org>
+	Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Shekhar Chauhan <shekhar.chauhan@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>
+Subject: [PATCH 6.12 518/747] drm/xe/oa: Ignore a HW tail pointer outside the OA buffer
+Date: Wed, 16 Dec 2026 15:49:48 +0100
+Message-ID: <20261216145319.865401007@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -65,100 +62,58 @@ List-Unsubscribe: <mailto:patches+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:patches+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 6.12-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-commit e950f467b8adbfb2f460d9b9454280cdbf597885 upstream.
+commit 9b0cdb88f0fc82a4ea1da2793b45b7001f6e2233 upstream.
 
-The xe kmd uses ttm_bo_move_null() when moving an unpopulated bo to
-VRAM. In that case the bo may still carry a ttm_tt that was created
-for its deferred placement, and it is left dangling on a bo whose new
-resource doesn't use a ttm_tt.
+A device that stopped responding, e.g. during PCI error recovery or
+after a surprise removal, returns all ones for the OA tail pointer, and
+a reset device returns 0. Subtracting the GGTT address of the OA buffer
+then leaves a tail offset way past the end of the OA buffer.
 
-Make ttm_bo_move_null() destroy the bo's ttm_tt when @new_mem is NULL
-or its memory type manager doesn't use a ttm_tt.
+Since xe_oa_circ_diff() replaced the masked OA_TAKEN(), nothing brings
+such an offset back into the OA buffer. xe_oa_buffer_check_unlocked()
+walks backward from it, reading report ids and timestamps out of bounds
+of the OA buffer mapping, from the poll hrtimer in hardirq context and
+with the OA buffer lock held.
 
-ttm_bo_tt_destroy() is internal to TTM and not exported. Rather than
-exporting it, move ttm_bo_move_null() out to ttm_bo_util.c and
-export that instead.
+Ignore a HW tail outside the OA buffer, as if no new reports landed.
 
-Patch and commit message was drafted using an LLM.
-
-Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: <stable@vger.kernel.org> # v6.8+
-Signed-off-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261124190954.47690-1-thomas.hellstrom@linux.intel.com
+Fixes: cffd77865f47 ("drm/xe/oa: Enable Xe2+ overrun mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Shekhar Chauhan <shekhar.chauhan@intel.com>
+Link: https://patch.msgid.link/20261124201150.405479-10-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit 47dc94bf41179e3115aea7b363635e87680b7cd2)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/ttm/ttm_bo_util.c |   20 ++++++++++++++++++++
- include/drm/ttm/ttm_bo.h          |   15 ++-------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
+ drivers/gpu/drm/xe/xe_oa.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/drivers/gpu/drm/ttm/ttm_bo_util.c
-+++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
-@@ -198,6 +198,26 @@ out_src_iter:
- }
- EXPORT_SYMBOL(ttm_bo_move_memcpy);
+--- a/drivers/gpu/drm/xe/xe_oa.c
++++ b/drivers/gpu/drm/xe/xe_oa.c
+@@ -247,6 +247,15 @@ static bool xe_oa_buffer_check_unlocked(
+ 	hw_tail -= gtt_offset;
  
-+/**
-+ * ttm_bo_move_null() - assign memory for a buffer object.
-+ * @bo: The bo to assign the memory to.
-+ * @new_mem: The memory to be assigned, or NULL.
-+ *
-+ * Free the current resource of @bo and assign @new_mem to it. If @new_mem is
-+ * NULL or its memory type manager doesn't use a &struct ttm_tt, the bo's
-+ * &struct ttm_tt, if any, is unpopulated and destroyed.
-+ */
-+void ttm_bo_move_null(struct ttm_buffer_object *bo,
-+		      struct ttm_resource *new_mem)
-+{
-+	if (!new_mem || !ttm_manager_type(bo->bdev, new_mem->mem_type)->use_tt)
-+		ttm_bo_tt_destroy(bo);
+ 	/*
++	 * A device that stopped responding, or was reset, returns a tail outside the OA
++	 * buffer. Don't walk the buffer from there.
++	 */
++	if (hw_tail >= stream->oa_buffer.circ_size) {
++		spin_unlock_irqrestore(&stream->oa_buffer.ptr_lock, flags);
++		return false;
++	}
 +
-+	ttm_resource_free(bo, &bo->resource);
-+	ttm_bo_assign_mem(bo, new_mem);
-+}
-+EXPORT_SYMBOL(ttm_bo_move_null);
-+
- static void ttm_transfered_destroy(struct ttm_buffer_object *bo)
- {
- 	struct ttm_transfer_obj *fbo;
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -342,19 +342,8 @@ static inline void ttm_bo_assign_mem(str
- 	bo->resource = new_mem;
- }
- 
--/**
-- * ttm_bo_move_null - assign memory for a buffer object.
-- * @bo: The bo to assign the memory to
-- * @new_mem: The memory to be assigned.
-- *
-- * Assign the memory from new_mem to the memory of the buffer object bo.
-- */
--static inline void ttm_bo_move_null(struct ttm_buffer_object *bo,
--				    struct ttm_resource *new_mem)
--{
--	ttm_resource_free(bo, &bo->resource);
--	ttm_bo_assign_mem(bo, new_mem);
--}
-+void ttm_bo_move_null(struct ttm_buffer_object *bo,
-+		      struct ttm_resource *new_mem);
- 
- /**
-  * ttm_bo_unreserve
++	/*
+ 	 * The tail pointer increases in 64 byte (cacheline size), not in report_size
+ 	 * increments. Also report size may not be a power of 2. Compute potential
+ 	 * partially landed report in OA buffer.
 
 
