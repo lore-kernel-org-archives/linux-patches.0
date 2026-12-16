@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440391;
-	b=tuCWFu4mfkIkrQKIfyiXSwG0ZmFpqWzbq+404L1yQ1S4zKv4IkCikxAyHidX3zJ7iWly
-	 lLJqGV7F/zU6tX98sp27gqzuEb+W8gAu92YpNGpZGTF+Hw+FEzgOusguSoopQLDd+k7KV
-	 Dhvor1eWikODcR0z70ypyORkgwQ4SQM3MlaZR4J+eGpKSv/Ez7hn3BrGEaw1ybDFs4FAL
-	 cPG5pCboOc7O//KfOsAJQEcQ9urti7XhLuz3DQ9gbnrOCPfu+asC5njmgiiNBXJ042KF5
-	 8a8/4HiKulzGTLTAW1VSV0cIsB3ZYZTkCF1ilaE4FEcMqiLs3NsO3GDk2vUJ8vWjMEA==
+	t=1797440393;
+	b=s2OcFckOrspsQ6bOkHCqNnq7G8zlXQTTOUhBxt5YbP1v9nig7xkoeSN2udb/kViej4ZL
+	 osqT2cJcjRMZv7Xb3ToMoBUeZJzyoWrnV06pK7ezSYryU+GWDslPVm7/iPHGgtHW1KSid
+	 AK14Vzq8vMIvpVOHmceJC+bxNCpCkK8kWLmZU/UKAZlCgNUmQrXYnR9akk2Z3UEgZWBOK
+	 yapKZK1KF73aRfnYFG6zVU6fuv6ZLLsvLb0mngUHSvqI24YYuZbLeS6UWfh2K3UP99hHq
+	 iT8tlJeGbVna94DbaPZlyrP15X3qzU9rqlZzFNHBgm49GjPYwe896Gay0+XbnLv94PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440391;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ajxyZ31mIurtSK1J9n7dsZApKK4GQtFzYxWOWq/vTZ0=;
-	b=jKWjQftNp87I1iemBCx5KjcdVxSueGfKhL2k+fc+C9rfMotL6nqlVL1zOzRwr/cfxDVU
-	 k6Ig0hmgI4kpxAGzazAW5EcueLxNu4TH2b6ARdY/0IbRydN1Jigxd91fae7+ubigL+RV5
-	 zPeCcCBfnv9K6PL8IaLMHHcIvUK/4nKYYtu8PJvdBnWEtzHy6mFDP+5tJHRtdmdAOa9uV
-	 BhTGvGFEiCC0GpGwVtNcXEYiPR+Aj92Lnx9v6lSvbD12XSBRnaYvYSpWh4Dgn4a6WA5lP
-	 hsnppx/SrKem3gsNZWJzIYDoQQlC4MfoaIFqjJhmAWlYrFHfj953mlm6Atj4Fg4gNxw==
+	bh=fZZe4gOnGhw1aH13NvYDjlmN3qXsuRJo2AHI2aI7McQ=;
+	b=JZ4QQJpc0B9GEZHMKfitvrks1iZ8W2iFFR5F6Vf4lkmUa70QbmNb521z2l+JHhh2X60O
+	 pzRd7L+zXviwiCaBlnE3C9o7drsgTLu60JfsYSb0sC0YiCpicLcEcRiEhKygCUq3Dm//i
+	 RgH/FPxZKZj2KayAOK7wrEz+u2F4Fcd7B8wjzV7s+BqrHaBEkv+Z4P6UaFCRwbMXaf5Le
+	 l9mh/xVN69R0J3hQHaZ77R8hSlqvqg9kdegIjHRmHP4kzhq2o2a1wyroQcYdIxfadMvGS
+	 AOO6PXY8rSknjASKtBgOMkyOP1fWeJ2wWyYxa02rLf1OSYSkFgVy3VQ03iIvnTRq8kg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qR/BpqyI";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lGAjBojP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C727606A327;
-	Wed, 16 Dec 2026 16:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 741B3606A324;
+	Wed, 16 Dec 2026 16:59:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qR/BpqyI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EDD81F00936;
-	Wed, 16 Dec 2026 16:59:49 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lGAjBojP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C93E51F01568;
+	Wed, 16 Dec 2026 16:59:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440390;
-	bh=ajxyZ31mIurtSK1J9n7dsZApKK4GQtFzYxWOWq/vTZ0=;
+	s=korg; t=1797440393;
+	bh=fZZe4gOnGhw1aH13NvYDjlmN3qXsuRJo2AHI2aI7McQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qR/BpqyI8iGHUpGqKS1HHDH4Iyjycie6aNRpanbwDgEjsIwNT0UnZYQZsQA/am4QJ
-	 glH3A9GSWO1sR4/OaiSEjazj5BEgUTM0wMXy4K3mPZGucAQk0jy/kqA1rrbrlf/bHg
-	 bqVk1rrbu0v14x7ImcLrESMC15cPTxbyKzVqSOv0=
+	b=lGAjBojPAnAY3YRzGP279HUn7IjHbRp4g4Cq3fUQXJ7cDg9KUwOR48w5iaYJ/7IhH
+	 /WiX61X3Impt/eGd56cRIeZEXjogmwWMJ2C+DnKgmowQ8JraRFkDbqeZZQSVHlAF9P
+	 cF+v5bq+qE0AGJDj3kbj56HsqPfxFo598iUcD4LQ=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Christoph Hellwig <hch@lst.de>,
-	Yao Sang <sangyao@kylinos.cn>,
-	Keith Busch <kbusch@kernel.org>,
+	Yuchao Zhang <ndaugoing@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Dickson Wu <dickson.wu@certik.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 050/747] nvme: fix command effects log lifetime for multipath heads
-Date: Wed, 16 Dec 2026 15:42:00 +0100
-Message-ID: <20261216145306.917907916@linuxfoundation.org>
+Subject: [PATCH 6.12 051/747] wifi: mac80211: drop oversized fragments to avoid extra_len overflow
+Date: Wed, 16 Dec 2026 15:42:01 +0100
+Message-ID: <20261216145306.944828297@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,181 +69,96 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yao Sang <sangyao@kylinos.cn>
+From: Yuchao Zhang <ndaugoing@gmail.com>
 
-[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
+commit 5e4f3509793b4db2c0835340224743db680e861f upstream.
 
-KASAN reported a use-after-free when an I/O passthrough command was sent
-through a multipath namespace head after the controller path that first
-created the head had been removed:
+In ieee80211_rx_h_defragment(), fragment payloads are accumulated into
+entry->extra_len as subsequent fragments arrive:
 
-  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
-  Read of size 4 at addr ffff888141b14400 by task nvme/19811
-  nvme_command_effects+0x192/0x200 [nvme_core]
-  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
-  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
-  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
+        entry->extra_len += rx->skb->len;
 
-Move the log cache to the subsystem, with one entry per command set. Both
-controllers and namespace heads hold subsystem references, keeping their
-log pointers valid until subsystem release.
+When the final fragment arrives, the head fragment is dequeued, and
+pskb_expand_head() is called with entry->extra_len to ensure sufficient
+tailroom for all queued fragments before copying:
 
-Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Backport is identical to upstream; the resolution only adapted context to the older tree so the per-subsystem effects log caching applies cleanly. ]
+        if (skb_tailroom(rx->skb) < entry->extra_len) {
+                if (unlikely(pskb_expand_head(rx->skb, 0, entry->extra_len,
+                                              GFP_ATOMIC))) {
+                        ...
+                }
+        }
+        while ((skb = __skb_dequeue(&entry->skb_list))) {
+                skb_put_data(rx->skb, skb->data, skb->len);
+                dev_kfree_skb(skb);
+        }
+
+In commit 69f132236827 ("mac80211: shrink struct
+ieee80211_fragment_entry"), entry->extra_len was narrowed from unsigned
+int to u16 in order to reduce structure memory footprint.
+
+However, an IEEE 802.11 frame sequence can contain up to 16 fragments
+(frag numbers 0..15). If a sequence of large fragments arrives (e.g. from
+a malicious peer or rogue AP), the sum of fragment lengths can exceed
+65535 bytes (for example, 15 fragments of 4400 bytes total 66000 bytes).
+Because extra_len is a u16, this addition overflows and wraps around
+modulo 65536 (e.g. 66000 wraps to 464).
+
+Consequently, pskb_expand_head() allocates only the truncated amount of
+tailroom (or is skipped entirely if the head fragment already has >= 464
+bytes of tailroom). When skb_put_data() subsequently iterates through the
+queued skb list, it appends the full payload into the undersized buffer,
+causing skb_put() to trigger skb_over_panic() and crash the kernel in
+softirq context.
+
+A legitimate MSDU in IEEE 802.11 is at most 2304 bytes (or up to 7935/11454
+bytes for A-MSDU, which is not fragmented), well below U16_MAX.
+
+Fix this without increasing the size of struct ieee80211_fragment_entry by
+checking whether adding the incoming fragment length would exceed U16_MAX.
+If so, purge the queued fragments and drop the frame.
+
+Fixes: 69f132236827 ("mac80211: shrink struct ieee80211_fragment_entry")
+Signed-off-by: Yuchao Zhang <ndaugoing@gmail.com>
+Link: https://patch.msgid.link/20260918034004.85078-2-ndaugoing@gmail.com
+[assign a separate drop reason]
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c | 41 +++++++++++++++++++---------------------
- drivers/nvme/host/nvme.h |  3 ++-
- 2 files changed, 21 insertions(+), 23 deletions(-)
+ net/mac80211/drop.h | 1 +
+ net/mac80211/rx.c   | 6 ++++++
+ 2 files changed, 7 insertions(+)
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f912a7cbdb5a4..77b01aee10967 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2939,9 +2939,16 @@ static void nvme_release_subsystem(struct device *dev)
- {
- 	struct nvme_subsystem *subsys =
- 		container_of(dev, struct nvme_subsystem, dev);
-+	struct nvme_effects_log *cel;
-+	unsigned long i;
+diff --git a/net/mac80211/drop.h b/net/mac80211/drop.h
+index 59e3ec4dc9607..77d18db4a5145 100644
+--- a/net/mac80211/drop.h
++++ b/net/mac80211/drop.h
+@@ -67,6 +67,7 @@ typedef unsigned int __bitwise ieee80211_rx_result;
+ 	R(RX_DROP_U_UNEXPECTED_VLAN_MCAST)	\
+ 	R(RX_DROP_U_NOT_PORT_CONTROL)		\
+ 	R(RX_DROP_U_UNKNOWN_ACTION_REJECTED)	\
++	R(RX_DROP_U_DEFRAG_OVERFLOW)		\
+ /* this line for the trailing \ - add before this */
  
- 	if (subsys->instance >= 0)
- 		ida_free(&nvme_instance_ida, subsys->instance);
-+	xa_for_each(&subsys->cels, i, cel) {
-+		xa_erase(&subsys->cels, i);
-+		kfree(cel);
+ /* having two enums allows for checking ieee80211_rx_result use with sparse */
+diff --git a/net/mac80211/rx.c b/net/mac80211/rx.c
+index 415d16ed08084..cd40f277eabf7 100644
+--- a/net/mac80211/rx.c
++++ b/net/mac80211/rx.c
+@@ -2379,6 +2379,12 @@ ieee80211_rx_h_defragment(struct ieee80211_rx_data *rx)
+ 	}
+ 
+ 	skb_pull(rx->skb, ieee80211_hdrlen(fc));
++	if (unlikely((u32)entry->extra_len + rx->skb->len > U16_MAX)) {
++		I802_DEBUG_INC(rx->local->rx_handlers_drop_defrag);
++		__skb_queue_purge(&entry->skb_list);
++		return RX_DROP_U_DEFRAG_OVERFLOW;
 +	}
-+	xa_destroy(&subsys->cels);
- 	kfree(subsys);
- }
- 
-@@ -3042,6 +3049,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	kref_init(&subsys->ref);
- 	INIT_LIST_HEAD(&subsys->ctrls);
- 	INIT_LIST_HEAD(&subsys->nsheads);
-+	xa_init(&subsys->cels);
- 	nvme_init_subnqn(subsys, ctrl, id);
- 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
- 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -3141,7 +3149,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
- static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 				struct nvme_effects_log **log)
- {
--	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
-+	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
- 	int ret;
- 
- 	if (cel)
-@@ -3158,7 +3166,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 		return ret;
- 	}
- 
--	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(cel);
- 		return xa_err(old);
-@@ -3233,7 +3241,7 @@ static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
- 	if (!effects)
- 		return -ENOMEM;
- 
--	old = xa_store(&ctrl->cels, csi, effects, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, effects, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(effects);
- 		return xa_err(old);
-@@ -3279,23 +3287,27 @@ static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- {
- 	int ret = 0;
- 
-+	mutex_lock(&ctrl->subsys->lock);
-+	ctrl->effects = xa_load(&ctrl->subsys->cels, NVME_CSI_NVM);
- 	if (ctrl->effects)
--		return 0;
-+		goto out_unlock;
- 
- 	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
- 		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	if (!ctrl->effects) {
- 		ret = nvme_init_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
- 		if (ret < 0)
--			return ret;
-+			goto out_unlock;
- 	}
- 
- 	nvme_init_known_nvm_effects(ctrl);
--	return 0;
-+out_unlock:
-+	mutex_unlock(&ctrl->subsys->lock);
-+	return ret;
- }
- 
- static int nvme_check_ctrl_fabric_info(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
-@@ -4830,19 +4842,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
- 
--static void nvme_free_cels(struct nvme_ctrl *ctrl)
--{
--	struct nvme_effects_log	*cel;
--	unsigned long i;
--
--	xa_for_each(&ctrl->cels, i, cel) {
--		xa_erase(&ctrl->cels, i);
--		kfree(cel);
--	}
--
--	xa_destroy(&ctrl->cels);
--}
--
- static void nvme_free_ctrl(struct device *dev)
- {
- 	struct nvme_ctrl *ctrl =
-@@ -4855,7 +4854,6 @@ static void nvme_free_ctrl(struct device *dev)
- 		blk_put_queue(ctrl->fabrics_q);
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
--	nvme_free_cels(ctrl);
- 	nvme_mpath_uninit(ctrl);
- 	cleanup_srcu_struct(&ctrl->srcu);
- 	nvme_auth_stop(ctrl);
-@@ -4901,7 +4899,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
--	xa_init(&ctrl->cels);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
- 	ctrl->quirks = quirks;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 051ef013c4a74..ab1359f086b08 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -359,7 +359,6 @@ struct nvme_ctrl {
- 	unsigned long quirks;
- 	struct nvme_id_power_state psd[32];
- 	struct nvme_effects_log *effects;
--	struct xarray cels;
- 	struct work_struct scan_work;
- 	struct work_struct async_event_work;
- 	struct delayed_work ka_work;
-@@ -444,6 +443,8 @@ struct nvme_subsystem {
- 	struct mutex		lock;
- 	struct list_head	ctrls;
- 	struct list_head	nsheads;
-+	/* Command effects logs, indexed by CSI and protected by lock. */
-+	struct xarray		cels;
- 	char			subnqn[NVMF_NQN_SIZE];
- 	char			serial[20];
- 	char			model[40];
++
+ 	__skb_queue_tail(&entry->skb_list, rx->skb);
+ 	entry->last_frag = frag;
+ 	entry->extra_len += rx->skb->len;
 -- 
 2.53.0
 
